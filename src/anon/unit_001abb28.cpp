@@ -10,19 +10,19 @@ static WList D_01c6ced0 asm("D_01c6ced0");  // all windows, sorted by priority (
 
 namespace c {  // common callees
 void func_00239700(void*) asm("func_00239700");
-u32 func_001ab810(void) asm("func_001ab810");
+u32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 u32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(void*, u32, u32) asm("YI__SEQUENCE__Init");
 void func_00239bf8(void*, u32) asm("func_00239bf8");
 s32 func_00239d10(void*) asm("func_00239d10");
-void func_0023acd8(void*) asm("func_0023acd8");
+void YI__SEQUENCE__Control(void*) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Draw(void*) asm("YI__SEQUENCE__Draw");
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 }
 
 namespace w24 {
 void func_00239700(u32*) asm("func_00239700");
-s32 func_001ab810(void) asm("func_001ab810");
+s32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 s32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(u32*, s32, s32) asm("YI__SEQUENCE__Init");
 // 001abad8 (gap): first copy of the same constructor (C2/C1 twins are byte-identical)
@@ -30,7 +30,7 @@ void func_001abad8(u32* p) asm("func_001abad8");
 void func_001abad8(u32* p) {
     p[0] = 0;
     func_00239700(p + 5);
-    s32 a = func_001ab810();
+    s32 a = YS__FONT__GetSequence();
     s32 b = func_001ab800();
     YI__SEQUENCE__Init(p + 5, a, b);
 }
@@ -38,14 +38,14 @@ void func_001abad8(u32* p) {
 
 namespace w24 {
 void func_00239700(u32*) asm("func_00239700");
-s32 func_001ab810(void) asm("func_001ab810");
+s32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 s32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(u32*, s32, s32) asm("YI__SEQUENCE__Init");
 void func_001abb28(u32* p) asm("func_001abb28");
 void func_001abb28(u32* p) {
     p[0] = 0;
     func_00239700(p + 5);
-    s32 a = func_001ab810();
+    s32 a = YS__FONT__GetSequence();
     s32 b = func_001ab800();
     YI__SEQUENCE__Init(p + 5, a, b);
 }
@@ -64,12 +64,12 @@ u32 func_001abb78(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace w1745 {
 struct Inner_1abba8 { u8 pad[0x148]; s32 a; s32 b; };
 struct A_1abba8 { u32 pad[3]; s32 c; s32 d; Inner_1abba8 in; };
-void func_0023acd8(void*) asm("func_0023acd8");
+void YI__SEQUENCE__Control(void*) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Draw(void*) asm("YI__SEQUENCE__Draw");
 void func_001abba8(A_1abba8* a) asm("func_001abba8");
 void func_001abba8(A_1abba8* a) {
     Inner_1abba8* s = &a->in;
-    func_0023acd8(s);
+    YI__SEQUENCE__Control(s);
     s32 c = a->c;
     s32 d = a->d;
     s->a = c;
@@ -136,7 +136,7 @@ void func_001abd10(u32* p, u32 id, u32 a, u32 b, u32 c) {
 namespace w49 {
 void func_00239700(u8*) asm("func_00239700");
 void func_001abb28(u8*) asm("func_001abb28");
-u32 func_001ab810(void) asm("func_001ab810");
+u32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 u32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(u8*, u32, u32) asm("YI__SEQUENCE__Init");
 void func_001abd30(u8* p) asm("func_001abd30");
@@ -144,7 +144,7 @@ void func_001abd30(u8* p) {
     *(u32*)p = 0;
     func_00239700(p + 4);
     func_001abb28(p + 348);
-    u32 a = func_001ab810();
+    u32 a = YS__FONT__GetSequence();
     YI__SEQUENCE__Init(p + 4, a, func_001ab800());
 }
 void func_001abd90(u8* p) asm("func_001abd90");
@@ -152,7 +152,7 @@ void func_001abd90(u8* p) {
     *(u32*)p = 0;
     func_00239700(p + 4);
     func_001abb28(p + 348);
-    u32 x = func_001ab810();
+    u32 x = YS__FONT__GetSequence();
     YI__SEQUENCE__Init(p + 4, x, func_001ab800());
 }
 }
@@ -160,8 +160,8 @@ void func_001abd90(u8* p) {
 namespace w32 {
 void func_00239bf8(s32*, s32) asm("func_00239bf8");
 void func_001abb78(u8*, s32) asm("func_001abb78");
-void func_001abdf0(s32* p, s32 t) asm("func_001abdf0");
-void func_001abdf0(s32* p, s32 t) {
+void YS__TURNPAGE__set(s32* p, s32 t) asm("YS__TURNPAGE__set");
+void YS__TURNPAGE__set(s32* p, s32 t) {
     p[0] = t;
     switch (t) {
     case 0: break;
@@ -213,7 +213,7 @@ u32 func_001abf00(s32* p) {
 }
 
 namespace wcx1 {
-void func_0023acd8(u8*) asm("func_0023acd8");
+void YI__SEQUENCE__Control(u8*) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Draw(u8*) asm("YI__SEQUENCE__Draw");
 void func_001abba8(u8*, u32, u32) asm("func_001abba8");
 void YS__TURNPAGE__draw(s32* p, u32 a, u32 b) asm("YS__TURNPAGE__draw");
@@ -224,7 +224,7 @@ void YS__TURNPAGE__draw(s32* p, u32 a, u32 b)
     case 0:
         break;
     case 1:
-        func_0023acd8(q);
+        YI__SEQUENCE__Control(q);
         *(u32*)(q + 328) = a;
         *(u32*)(q + 332) = b;
         YI__SEQUENCE__Draw(q);
@@ -238,14 +238,14 @@ void YS__TURNPAGE__draw(s32* p, u32 a, u32 b)
 
 namespace w25 {
 void func_00239700(void*) asm("func_00239700");
-u32 func_001ab810(void) asm("func_001ab810");
+u32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 u32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(void*, u32, u32) asm("YI__SEQUENCE__Init");
 void func_001abfd8(u8* o) asm("func_001abfd8");
 void func_001abfd8(u8* o) {
     o[0] = 0;
     func_00239700(o + 4);
-    u32 x = func_001ab810();
+    u32 x = YS__FONT__GetSequence();
     u32 y = func_001ab800();
     YI__SEQUENCE__Init(o + 4, x, y);
 }
@@ -253,14 +253,14 @@ void func_001abfd8(u8* o) {
 
 namespace w26 {
 void func_00239700(void*) asm("func_00239700");
-void* func_001ab810(void) asm("func_001ab810");
+void* YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 void* font_get_image(void) asm("_ZN2YS4FONT8GetImageEv");
 void YI__SEQUENCE__Init(void*, void*, void*) asm("YI__SEQUENCE__Init");
 void func_001ac028(u8* p) asm("func_001ac028");
 void func_001ac028(u8* p) {
     p[0] = 0;
     func_00239700(p + 4);
-    void* a = func_001ab810();
+    void* a = YS__FONT__GetSequence();
     YI__SEQUENCE__Init(p + 4, a, font_get_image());
 }
 }
@@ -294,7 +294,7 @@ void func_001ac0d0(u8* a0) {
 namespace w89 {
 struct W108 { u8 on; u8 b1; u8 mode : 8; };
 extern f32 D_00350a58[4] asm("D_00350a58");
-void func_0023acd8(u8*) asm("func_0023acd8");
+void YI__SEQUENCE__Control(u8*) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Draw(u8*) asm("YI__SEQUENCE__Draw");
 // Positions a child widget relative to (x, y) using the alignment mode.
 void func_001ac108(W108* o, s32 x, s32 y, s32 w, s32 h) asm("func_001ac108");
@@ -304,7 +304,7 @@ void func_001ac108(W108* o, s32 x, s32 y, s32 w, s32 h) {
     else y += h / 2;
     x += (s32)(w * D_00350a58[o->mode & 3]);
     u8* p = (u8*)o + 4;
-    func_0023acd8(p);
+    YI__SEQUENCE__Control(p);
     *(s32*)(p + 328) = x;
     *(s32*)(p + 332) = y;
     YI__SEQUENCE__Draw(p);
@@ -322,14 +322,14 @@ u32 func_001ac1d0(u8* p) {
 
 namespace w27 {
 void func_00239700(void*) asm("func_00239700");
-u32 func_001ab810(void) asm("func_001ab810");
+u32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 u32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(void*, u32, u32) asm("YI__SEQUENCE__Init");
 void func_001ac208(u32* p) asm("func_001ac208");
 void func_001ac208(u32* p) {
     p[0] = 0;
     func_00239700(p + 3);
-    u32 a = func_001ab810();
+    u32 a = YS__FONT__GetSequence();
     u32 b = func_001ab800();
     YI__SEQUENCE__Init(p + 3, a, b);
 }
@@ -337,14 +337,14 @@ void func_001ac208(u32* p) {
 
 namespace w28 {
 void func_00239700(u8*) asm("func_00239700");
-u32 func_001ab810(void) asm("func_001ab810");
+u32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 u32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(u8*, u32, u32) asm("YI__SEQUENCE__Init");
 void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8* p) asm("YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL");
 void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8* p) {
     *(u32*)p = 0;
     func_00239700(p + 12);
-    u32 a = func_001ab810();
+    u32 a = YS__FONT__GetSequence();
     YI__SEQUENCE__Init(p + 12, a, func_001ab800());
 }
 }
@@ -362,13 +362,13 @@ void wtarget_001ac2a8(u32 a, u32 b, u32 c, u32 d) {
 }
 
 namespace w48 {
-void func_0023acd8(u8*) asm("func_0023acd8");
+void YI__SEQUENCE__Control(u8*) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Draw(u8*) asm("YI__SEQUENCE__Draw");
 void func_001ac310(u8* o) asm("func_001ac310");
 void func_001ac310(u8* o) {
     if (*(u32*)o == 0) return;
     u8* s = o + 12;
-    func_0023acd8(s);
+    YI__SEQUENCE__Control(s);
     u32 a = *(u32*)(o + 4);
     u32 b = *(u32*)(o + 8);
     *(u32*)(s + 328) = a;
@@ -483,8 +483,8 @@ void func_001ac630(void** p) {
     *p = &D_00350c50;
     func_0031fe00(&D_01c6ced0, p);
 }
-void func_001ac660(void** p) asm("func_001ac660");
-void func_001ac660(void** p) {
+void YS__WINDOW__dtor(void** p) asm("YS__WINDOW__dtor");
+void YS__WINDOW__dtor(void** p) {
     *p = &D_00350c50;
     func_0031fe00(&D_01c6ced0, p);
     func_00105110(p);
@@ -534,8 +534,8 @@ void func_001ac728(u32 a0) {
 }
 
 namespace w1 {
-void func_001ac778(void) asm("func_001ac778");
-void func_001ac778(void) {
+void YS__WINDOW__Init(void) asm("YS__WINDOW__Init");
+void YS__WINDOW__Init(void) {
     D_01c6ced0.tail = 0;
     D_01c6ced0.head = 0;
 }
@@ -589,8 +589,8 @@ namespace w35 {
 void func_001ac378(void*, u32, u32, u32, u32, u32, u32) asm("func_001ac378");
 void func_001aa668(void*, void*) asm("func_001aa668");
 extern u8 D_00350bf0[] asm("D_00350bf0");
-void func_001ac8b0(u8* p, u32 a1) asm("func_001ac8b0");
-void func_001ac8b0(u8* p, u32 a1) {
+void YS__WINDOW_CREDIT__WINDOW_CREDIT(u8* p, u32 a1) asm("YS__WINDOW_CREDIT__WINDOW_CREDIT");
+void YS__WINDOW_CREDIT__WINDOW_CREDIT(u8* p, u32 a1) {
     func_001ac378(p, 4, 3, a1, 0, 256, 365);
     *(u32*)(p + 100) = 4;
     *(void**)p = D_00350bf0;
@@ -600,8 +600,8 @@ void func_001ac8b0(u8* p, u32 a1) {
 
 namespace a80 {
 void func_001ac728(u32) asm("func_001ac728");
-void func_001ac908(u32* a0) asm("func_001ac908");
-void func_001ac908(u32* a0) {
+void YS__WINDOW_CREDIT__update(u32* a0) asm("YS__WINDOW_CREDIT__update");
+void YS__WINDOW_CREDIT__update(u32* a0) {
     s32 t6 = (s32)a0[28];
     if (t6 == 1) goto L_state1;
     if (t6 < 2) {
@@ -632,7 +632,7 @@ void func_002395b8(u32) asm("func_002395b8");
 void func_001abd90(u32) asm("func_001abd90");
 void func_001ac028(u32) asm("func_001ac028");
 void func_00239700(u32) asm("func_00239700");
-u32 func_001ab810(void) asm("func_001ab810");
+u32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 u32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(u32, u32, u32) asm("YI__SEQUENCE__Init");
 void func_00239bf8(u32, u32) asm("func_00239bf8");
@@ -660,12 +660,12 @@ void func_001ac970(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
     }
     *(u32*)(self + 2920) = 0;
     {
-        u32 a = func_001ab810();
+        u32 a = YS__FONT__GetSequence();
         YI__SEQUENCE__Init(self + 132, a, func_001ab800());
     }
     func_00239bf8(self + 132, D_00350a38[*(u32*)(self + 476)].c[0]);
     for (s32 i = 0; i < 4; i++) {
-        u32 a = func_001ab810();
+        u32 a = YS__FONT__GetSequence();
         YI__SEQUENCE__Init(self + 1544 + i * 344, a, func_001ab800());
     }
     func_001aa668(self + 12, self);
@@ -678,7 +678,7 @@ void func_002395b8(u8*) asm("func_002395b8");
 void func_001abd90(u8*) asm("func_001abd90");
 void func_001ac028(u8*) asm("func_001ac028");
 void func_00239700(u8*) asm("func_00239700");
-u32 func_001ab810(void) asm("func_001ab810");
+u32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 u32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(u8*, u32, u32) asm("YI__SEQUENCE__Init");
 void func_00239bf8(u8*, u8) asm("func_00239bf8");
@@ -703,12 +703,12 @@ void YS__WINDOW_BASE__WINDOW_BASE(u8* p, u32 a1, u32 a2, u32 a3, s32 a4, u32 a5,
     }
     *(u32*)(p + 2920) = 0;
     {
-        u32 x = func_001ab810();
+        u32 x = YS__FONT__GetSequence();
         YI__SEQUENCE__Init(p + 132, x, func_001ab800());
     }
     func_00239bf8(p + 132, D_00350a38[*(u32*)(p + 476)][0]);
     for (s32 i = 0; i < 4; i++) {
-        u32 x = func_001ab810();
+        u32 x = YS__FONT__GetSequence();
         YI__SEQUENCE__Init(p + 1544 + i * 344, x, func_001ab800());
     }
     func_001aa668(p + 12, p);
@@ -737,8 +737,8 @@ extern Ent3 D_00350a38[] asm("D_00350a38");
 s32 func_00167f18(s32) asm("func_00167f18");
 s32 func_00239d10(void*) asm("func_00239d10");
 void func_00239bf8(void*, u32) asm("func_00239bf8");
-void func_001aa558(void*) asm("func_001aa558");
-void func_001abdf0(void*, s32) asm("func_001abdf0");
+void YS__MESSAGEDRAW__check_open_window(void*) asm("YS__MESSAGEDRAW__check_open_window");
+void YS__TURNPAGE__set(void*, s32) asm("YS__TURNPAGE__set");
 void YS__TURNPAGE__exec(void*, T*, s32) asm("YS__TURNPAGE__exec");
 void func_001ac728(T*) asm("func_001ac728");
 void func_001ac0d0(void*) asm("func_001ac0d0");
@@ -760,10 +760,10 @@ void YS__WINDOW_BASE__update(T* t)
     {
         Sub12* q = &t->s12;
         if (!((u8)q->bit)) return;
-        func_001aa558(q);
-        if (t->f1192) func_001abdf0(t->s480, 0);
-        else if (q->f32 > 0) func_001abdf0(t->s480, 2);
-        else func_001abdf0(t->s480, 1);
+        YS__MESSAGEDRAW__check_open_window(q);
+        if (t->f1192) YS__TURNPAGE__set(t->s480, 0);
+        else if (q->f32 > 0) YS__TURNPAGE__set(t->s480, 2);
+        else YS__TURNPAGE__set(t->s480, 1);
         t->state = 2;
         break;
     }
@@ -821,22 +821,22 @@ namespace wcx2 {
 struct Obj41 { u8 pad[92]; u32 p92; u32 p96; u8 pad2[12]; s32 n112; u8 pad3[2920 - 116]; s32 n2920; };
 u32 func_001ab800(void) asm("func_001ab800");
 void func_00236788(u32) asm("func_00236788");
-void func_002367a0(void) asm("func_002367a0");
-void func_0023bc58(u8*, u32, u32) asm("func_0023bc58");
-void func_0023acd8(u8*) asm("func_0023acd8");
+void YI__IMAGE__ResetGS(void) asm("YI__IMAGE__ResetGS");
+void YI__WIN_SEQ__SetSize(u8*, u32, u32) asm("YI__WIN_SEQ__SetSize");
+void YI__SEQUENCE__Control(u8*) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Draw(u8*) asm("YI__SEQUENCE__Draw");
 void func_001ac108(u8*, u32, u32, u32, u32) asm("func_001ac108");
 void YS__WINDOW__draw(Obj41*) asm("YS__WINDOW__draw");
 void YS__TURNPAGE__draw(u8*, u32, u32) asm("YS__TURNPAGE__draw");
 void func_00239bf8(u8*, s32) asm("func_00239bf8");
-void func_001acdc0(Obj41* o, u32 a, u32 b, u32 c, u32 d, u32 e) asm("func_001acdc0");
-void func_001acdc0(Obj41* o, u32 a, u32 b, u32 c, u32 d, u32 e)
+void YS__WINDOW_BASE___draw(Obj41* o, u32 a, u32 b, u32 c, u32 d, u32 e) asm("YS__WINDOW_BASE___draw");
+void YS__WINDOW_BASE___draw(Obj41* o, u32 a, u32 b, u32 c, u32 d, u32 e)
 {
     func_00236788(func_001ab800());
     if (!e) e = o->p92;
     u8* s = (u8*)o + 132;
-    func_0023bc58(s, e, o->p96);
-    func_0023acd8(s);
+    YI__WIN_SEQ__SetSize(s, e, o->p96);
+    YI__SEQUENCE__Control(s);
     *(u32*)(s + 328) = a;
     *(u32*)(s + 332) = b;
     YI__SEQUENCE__Draw(s);
@@ -846,28 +846,28 @@ void func_001acdc0(Obj41* o, u32 a, u32 b, u32 c, u32 d, u32 e)
         if (o->n112 >= 2) YS__TURNPAGE__draw((u8*)o + 480, c, d);
         s32 i;
         for (i = 0; i < o->n2920; i++) {
-            func_0023acd8((u8*)o + 1544 + i * 344);
+            YI__SEQUENCE__Control((u8*)o + 1544 + i * 344);
             YI__SEQUENCE__Draw((u8*)o + 1544 + i * 344);
         }
         for (i = o->n2920; i < 4; i++) func_00239bf8((u8*)o + 1544 + i * 344, 0);
         o->n2920 = 0;
     }
     func_001ab800();
-    func_002367a0();
+    YI__IMAGE__ResetGS();
 }
 }
 
 namespace w41 {
 struct W41Rect { u32 f0, x, y; u8 pad[0x50]; u32 w, h, mode; };
-void func_001acdc0(W41Rect*, u32, u32, u32, u32, u32) asm("func_001acdc0");
+void YS__WINDOW_BASE___draw(W41Rect*, u32, u32, u32, u32, u32) asm("YS__WINDOW_BASE___draw");
 void YS__WINDOW_BASE__draw(W41Rect* r) asm("YS__WINDOW_BASE__draw");
 void YS__WINDOW_BASE__draw(W41Rect* r) {
     u32 dummy;  // dead store after the second call keeps it from being a tail call
     if (r->mode == 2) {
-        func_001acdc0(r, r->x, r->y + r->h / 2, r->x + r->w / 2, r->y + r->h, 0);
+        YS__WINDOW_BASE___draw(r, r->x, r->y + r->h / 2, r->x + r->w / 2, r->y + r->h, 0);
         return;
     }
-    func_001acdc0(r, r->x, r->y, r->x + r->w / 2, r->y + r->h / 2, 0);
+    YS__WINDOW_BASE___draw(r, r->x, r->y, r->x + r->w / 2, r->y + r->h / 2, 0);
     dummy = 0;
 }
 }
@@ -903,8 +903,8 @@ void YS__WINDOW_BASE__draw_anime(u8* p, s32 x, s32 y, s32 a3)
 namespace w217 {
 extern u32 D_00350b70 asm("D_00350b70");
 void func_001ac970(u32*, u32, u32, u32, u32, u32, u32, u32) asm("func_001ac970");
-void func_001ad098(u32* t, u32 a1, u32 a2) asm("func_001ad098");
-void func_001ad098(u32* t, u32 a1, u32 a2) {
+void YS__WINDOW_BALLOON__WINDOW_BALLOON(u32* t, u32 a1, u32 a2) asm("YS__WINDOW_BALLOON__WINDOW_BALLOON");
+void YS__WINDOW_BALLOON__WINDOW_BALLOON(u32* t, u32 a1, u32 a2) {
     func_001ac970(t, 3, 5, a1, a2, 128, 104, 0);
     *(u32*)t = (u32)&D_00350b70;
     ((f32*)t)[26] = 1.0f;
@@ -921,8 +921,8 @@ namespace w1764 {
 struct W1764ObjB { s32 a, b, c; };
 void* W1764_AREA_Alloc(u32) asm("_ZN4AREA5AllocEj");
 void func_001ad0f8(void*, s32, s32) asm("func_001ad0f8");
-void func_001ad158(u8* a0, s32 a1, s32 a2, s32 a3) asm("func_001ad158");
-void func_001ad158(u8* a0, s32 a1, s32 a2, s32 a3) {
+void YS__WINDOW_BALLOON__open_window(u8* a0, s32 a1, s32 a2, s32 a3) asm("YS__WINDOW_BALLOON__open_window");
+void YS__WINDOW_BALLOON__open_window(u8* a0, s32 a1, s32 a2, s32 a3) {
     W1764ObjB* o = (W1764ObjB*)W1764_AREA_Alloc(0xb6c);
     func_001ad0f8(o, a3, 0);
     *(W1764ObjB**)(a0 + 0x4a8) = o;
@@ -946,8 +946,8 @@ void func_001ad1d0(u8* p, s32 a1) {
 namespace w55 {
 void func_001ac970(u8*, u32, u32, u32, u32, u32, u32, u32) asm("func_001ac970");
 extern u8 D_00350af0[] asm("D_00350af0");
-void func_001ad228(u8* p, u32 b) asm("func_001ad228");
-void func_001ad228(u8* p, u32 b) {
+void YS__WINDOW_CHECK__WINDOW_CHECK(u8* p, u32 b) asm("YS__WINDOW_CHECK__WINDOW_CHECK");
+void YS__WINDOW_CHECK__WINDOW_CHECK(u8* p, u32 b) {
     func_001ac970(p, 3, 4, b, 0, 256, 32, 3);
     *(u32*)(p + 104) = 0;
     *(u32*)(p + 100) = 2;
@@ -960,7 +960,7 @@ extern u8 D_00350ab0[] asm("D_00350ab0");
 void func_001ac970(u8*, s32, s32, u32, s32, s32, s32, s32) asm("func_001ac970");
 void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8*) asm("YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL");
 void func_00239700(u8*) asm("func_00239700");
-void func_001a9970(u8*, s32) asm("func_001a9970");
+void YS__MESSAGEDRAW__set_font_size(u8*, s32) asm("YS__MESSAGEDRAW__set_font_size");
 void func_001ad280(u8* p, u32 a) asm("func_001ad280");
 void func_001ad280(u8* p, u32 a)
 {
@@ -969,7 +969,7 @@ void func_001ad280(u8* p, u32 a)
     YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(p + 2924);
     u8* q = p + 3280;
     for (s32 k = 3; k != -1; k--) { func_00239700(q); q += 344; }
-    func_001a9970(p + 12, 16);
+    YS__MESSAGEDRAW__set_font_size(p + 12, 16);
     *(u32*)(p + 104) = 0;
     *(u32*)(p + 8) += *(u32*)(p + 96) >> 1;
 }
@@ -981,18 +981,18 @@ void func_001ad330(u8* p, u32 a)
     YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(p + 2924);
     u8* q = p + 3280;
     for (s32 k = 3; k != -1; k--) { func_00239700(q); q += 344; }
-    func_001a9970(p + 12, 16);
+    YS__MESSAGEDRAW__set_font_size(p + 12, 16);
     *(u32*)(p + 104) = 0;
     *(u32*)(p + 8) += *(u32*)(p + 96) >> 1;
 }
 }
 
 namespace w29 {
-void func_001acdc0(u32*, u32, u32, u32, u32, u32) asm("func_001acdc0");
+void YS__WINDOW_BASE___draw(u32*, u32, u32, u32, u32, u32) asm("YS__WINDOW_BASE___draw");
 void func_001ac310(u8*) asm("func_001ac310");
 void YS__WINDOW_TUTORIAL__draw(u32* p) asm("YS__WINDOW_TUTORIAL__draw");
 void YS__WINDOW_TUTORIAL__draw(u32* p) {
-    func_001acdc0(p, p[1], p[2], p[1] + (p[23] >> 1), p[2] + (p[24] >> 1), 432);
+    YS__WINDOW_BASE___draw(p, p[1], p[2], p[1] + (p[23] >> 1), p[2] + (p[24] >> 1), 432);
     func_001ac310((u8*)p + 2924);
 }
 }
@@ -1002,8 +1002,8 @@ void func_001ac970(u8*, u32, u32, u32, u32, u32, u32, u32) asm("func_001ac970");
 extern void* D_00350b30[] asm("D_00350b30");
 void func_001ac078(void*, s32, s32, s32) asm("_Z16wtarget_001ac078jjjj");
 void YS__MESSAGEDRAW__set_page(void*, u32) asm("YS__MESSAGEDRAW__set_page");
-void func_001ad430(u8* p, u32 a) asm("func_001ad430");
-void func_001ad430(u8* p, u32 a) {
+void YS__WINDOW_TALK__WINDOW_TALK(u8* p, u32 a) asm("YS__WINDOW_TALK__WINDOW_TALK");
+void YS__WINDOW_TALK__WINDOW_TALK(u8* p, u32 a) {
     func_001ac970(p, 3, 5, a, 0, 256, 336, 0);
     *(u32*)(p + 104) = 0;
     *(u32*)(p + 100) = 3;
@@ -1035,8 +1035,8 @@ namespace w1769 {
 void* func_001050d8(u32) asm("_ZN4AREA5AllocEj");
 void func_001ad0f8(void*, s32, s32) asm("func_001ad0f8");
 void func_001ac7c8(void*, void*) asm("_ZN2YS12WINDOW_OBJ2DC1EPNS_6WINDOWE");
-void func_001ad520(u8* p, s32 a1, s32 a2, s32 a3) asm("func_001ad520");
-void func_001ad520(u8* p, s32 a1, s32 a2, s32 a3) {
+void YS__WINDOW_TALK__open_window(u8* p, s32 a1, s32 a2, s32 a3) asm("YS__WINDOW_TALK__open_window");
+void YS__WINDOW_TALK__open_window(u8* p, s32 a1, s32 a2, s32 a3) {
     u8* o = (u8*)func_001050d8(0xB6C);
     func_001ad0f8(o, a3, 0);
     func_001ac7c8(func_001050d8(0x1C), o);
@@ -1050,21 +1050,21 @@ namespace w31 {
 void func_001ad280(void*) asm("func_001ad280");
 extern void* D_00350a70[] asm("D_00350a70");
 extern u8 D_00350a56 asm("D_00350a56");
-void func_001c1130(int) asm("func_001c1130");
+void YS__SELECTOR__SetPauseMode(int) asm("YS__SELECTOR__SetPauseMode");
 void func_0014c9d8(int) asm("func_0014c9d8");
 void func_001ad5a8(void** p) asm("func_001ad5a8");
 void func_001ad5a8(void** p) {
     func_001ad280(p);
     *p = D_00350a70;
     D_00350a56 = 1;
-    func_001c1130(12);
+    YS__SELECTOR__SetPauseMode(12);
     func_0014c9d8(8);
 }
 }
 
 namespace w32b {
 void func_001ad280(void*) asm("func_001ad280");
-void func_001c1130(s32) asm("func_001c1130");
+void YS__SELECTOR__SetPauseMode(s32) asm("YS__SELECTOR__SetPauseMode");
 void func_0014c9d8(s32) asm("func_0014c9d8");
 extern u8 D_00350a70[] asm("D_00350a70");
 extern u8 D_00350a56 asm("D_00350a56");
@@ -1073,7 +1073,7 @@ void func_001ad5f0(void** p) {
     func_001ad280(p);
     p[0] = D_00350a70;
     D_00350a56 = 1;
-    func_001c1130(12);
+    YS__SELECTOR__SetPauseMode(12);
     func_0014c9d8(8);
 }
 }
@@ -1090,8 +1090,8 @@ void func_00239870(void*) asm("func_00239870");
 void func_0031e668(void*) asm("func_0031e668");
 void func_001ac5b8(void*) asm("func_001ac5b8");
 struct NoTail { ~NoTail() {} };
-void func_001ad638(u8* p) asm("func_001ad638");
-void func_001ad638(u8* p) {
+void YS__WINDOW_SYSTEM_TUTORIAL__dtor(u8* p) asm("YS__WINDOW_SYSTEM_TUTORIAL__dtor");
+void YS__WINDOW_SYSTEM_TUTORIAL__dtor(u8* p) {
     NoTail keep_frame;
     *(void**)p = D_00350a70;
     D_00350a56 = 0;
@@ -1190,8 +1190,8 @@ void func_0014c9f0(u32) asm("func_0014c9f0");
             e_->vt->dtor(e_); \
         } \
     }
-void func_001ad838(u8* o) asm("func_001ad838");
-void func_001ad838(u8* o) {
+void YS__WINDOW_TUTORIAL__dtor(u8* o) asm("YS__WINDOW_TUTORIAL__dtor");
+void YS__WINDOW_TUTORIAL__dtor(u8* o) {
     *(u8**)o = D_00350a70;
     D_00350a56 = 0;
     func_001c11a8(12);

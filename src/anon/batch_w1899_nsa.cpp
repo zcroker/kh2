@@ -106,7 +106,7 @@ void W1638_check_range(W1638Motion*, f32) asm("_ZNK2YS6ANMATR11check_rangeEPNS_6
 u32 W1638_is_player(u32, s32) asm("_ZNK2YS9MOTIONSET9is_playerEv");
 void func_0017fef0(W1638Motion*, f32);
 void YS__ANMATR__Reset(W1638Motion*);
-void func_0019be88(u8*);
+void YS__OBJ__check_battle_to_relax(u8*);
 void YS__MOTION___Capture(u32, u32, u32, u8*, u32, f32);
 void func_0017f268(W1638Motion*, s32, f32, f32);
 void W1638_identity(W1638Mtx*) asm("_Z20fmatrix_set_identityPv");
@@ -119,7 +119,7 @@ void func_0017fff8(W1638Motion*);
 void func_0017fdf8(W1638Motion*);
 void YS__MOTION__make_ik_adjust(W1638Motion*, W1638Node*);
 void func_00124b10(u32, W1638Mtx*);
-u32 func_001b0580(u8*);
+u32 YS__LOOKAT__make_to_face(u8*);
 void func_0011c4e8(u32, u8*, W1638Anim*, u32, W1638Node*, u32, f32);
 void func_00180b98(W1638Motion*);
 void func_00180e28(W1638Motion*);

@@ -282,14 +282,14 @@ void sceVu0UnitMatrix(M4*);  // vu_store_w_splat
 void sceVu0MulMatrix(void*, void*, void*);
 void sceVu0ScaleVector(f32*, f32*, f32);  // vec_scale_by_f12
 void sceVu0MulVector(f32*, f32*, f32*);
-void func_00200830(u8* base, u32, XfCtx* c);  // 0x00200830: definition moved into src/anon/unit_00200578.cpp
+void pppRyjDrawDrawMatrixWorldNoRot(u8* base, u32, XfCtx* c);  // 0x00200830: definition moved into src/anon/unit_00200578.cpp
 
 extern u32 D_01d9ea9c;
 extern u32 D_01d9eab4;
 extern u8* D_01d9e6e0;
 void func_001f0868(OscIn*, Osc*);
 f32 func_002f8b00(f32, f32);  // to_2f9a38
-void func_001f08e0(u8* base, OscIn* in, XfCtx2* c);  // 0x001f08e0: definition moved into src/anon/unit_001f0868.cpp
+void pppDrawMdlLoopZ(u8* base, OscIn* in, XfCtx2* c);  // 0x001f08e0: definition moved into src/anon/unit_001f0868.cpp
 
 union HeapOwnerRef { HeapOwner* p; s32 i; };
 extern HeapOwnerRef D_00347f80;
@@ -297,10 +297,10 @@ extern u8 D_0035e190[];
 extern u8 D_00347f98[];
 extern u8 D_00347e60[];
 extern u8 D_0035e1f8[];
-s32 func_002249b8(void);  // get_global_36dac0
+s32 sa__MUSICAL__getStage(void);  // get_global_36dac0
 void func_0031a838(u8*);
 void func_00239700(u8*);
-void func_002294c8(ItemPanel*, u32, s32*, u8*);
+void sa__MUSICAL_SCORE__create(ItemPanel*, u32, s32*, u8*);
 void func_00229678(ItemPanel*, u32, s32);
 void sa__MUSICAL_INPUT__scorePrint(s32 n, u32 b);  // 0022ad88: moved to src/sasa/musical_input.cpp (linked unit)
 
@@ -317,9 +317,9 @@ extern u8 D_00371798[];
 void func_002fde18(void*, s32, u32);
 void memcpy(void*, const void*, u32);
 void Tz__MCard__MakeTitle(u8*, s32);
-s32 func_00240108(void);  // get_global_36eb68
+s32 Tz__MCard__GetSystemMode(void);  // get_global_36eb68
 void func_002ff2e8(char*, const char*);
-void func_00240450(u8* p, s32 n);  // 0x00240450: definition moved into src/anon/unit_0023f5b8.cpp
+void Tz__MCard__MakeIconsys(u8* p, s32 n);  // 0x00240450: definition moved into src/anon/unit_0023f5b8.cpp
 
 extern SaveSel* D_0035ec94;
 extern SaveList* D_0035ec98;
@@ -346,12 +346,12 @@ extern u32 D_0035f010;
 extern u32 D_0035f01c;
 extern ColSlot* D_0035f12c;
 s32 func_00287bc0(void);
-ColEnt* func_00273180(u32, s32);  // state_dispatch_2_3
+ColEnt* Tz__CmCustom__GetFriendInfo(u32, s32);  // state_dispatch_2_3
 u32 func_002570a0(u32);
 u8* func_00281180(u32, u32);
 s32 func_0028b040(u32);
 u8* func_001145b0(u32);
-void func_00273cb8(s32 sel);  // 0x00273cb8: definition moved into src/anon/unit_00271e08.cpp
+void Tz__CmCustom__ChageAbility(s32 sel);  // 0x00273cb8: definition moved into src/anon/unit_00271e08.cpp
 
 extern u32 D_0035f010;
 extern u32 D_0035f01c;
@@ -362,7 +362,7 @@ void Tz__CmAbility__SetEquip(u32, u32);
 s32 Tz__CmAbility__Cur2AbiltyType(void);  // check_state16_then_loop
 void func_0027aed8(u32, s32*, s32*);
 s32 func_0027c3b8(u32);
-ColEnt* func_00273180(u32, s32);  // state_dispatch_2_3
+ColEnt* Tz__CmCustom__GetFriendInfo(u32, s32);  // state_dispatch_2_3
 u8* func_001145b0(u32);
 u8* func_00281180(u32, u32);
 void Tz__CmAbility__ChgEquipAbility(void);  // 0x0027c1c0: definition moved into src/anon/unit_0027a6d8.cpp

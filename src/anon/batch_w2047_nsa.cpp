@@ -42,8 +42,8 @@ struct CDE58O {
 };
 extern "C" {
 void YS__CHOOSE_ATTACK__check_enemy(CDE58O*);
-void func_001cdbc8(CDE58O*, void*, s32);
-s32 func_001a0920(CDE58Ent*, CDE58A*);
+void YS__CHOOSE_ATTACK__check_collision(CDE58O*, void*, s32);
+s32 YS__PARTYATTACK__is_active(CDE58Ent*, CDE58A*);
 s32 func_0019c090(CDE58A*);
 QV YS__OBJ__calc_land_movement(CDE58A*, QV);
 s32 YS__OBJ__is_fall(CDE58A*, QV*);
@@ -69,11 +69,11 @@ static inline __attribute__((always_inline)) void cde58_scan(CDE58O* o) {
     for (s32 i = 0; i < t->f0; i++, t = o->f44) {
         CDE58Ent* e = (CDE58Ent*)(i * 68 + (u32)t);
         if (e->f5 == 3) {
-            cde58_put(o->bits, i, func_001a0920((CDE58Ent*)&e->f4, o->f40));
+            cde58_put(o->bits, i, YS__PARTYATTACK__is_active((CDE58Ent*)&e->f4, o->f40));
         }
     }
 }
 extern "C" {
 // 001cde58: moved to src/anon/unit_001cd660.cpp
-void func_001cde58(CDE58O* o);
+void YS__CHOOSE_ATTACK__get_attack(CDE58O* o);
 }

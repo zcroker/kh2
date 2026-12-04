@@ -10,7 +10,7 @@ struct Act2d3 {
 };
 struct Hit2d3 { u8 pad[16]; Act2d3* other; };
 static inline u8 IsPos2d3(f32 v) { return v > 0.0f; }
-void func_001ad990(void*, f32, f32, f32);
+void YS__FADE__start(void*, f32, f32, f32);
 extern "C" {
 void YS__OBJ__get_target_pos(QW2d3*, Act2d3*) asm("_Z23YS__OBJ__get_target_posjjjj");
 void YS__BTLOBJ__set_hitback(Act2d3*, QW2d3*, f32) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");

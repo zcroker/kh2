@@ -11,7 +11,7 @@ namespace p0 {
 void func_00185ed8(u8* p, u32 a1, u32 a2, u32 a3) asm("func_00185ed8");
 s32 func_001d7ec8(u32) asm("func_001d7ec8");
 void* func_0016a070(u8*) asm("func_0016a070");
-s32 func_001afe30(void*) asm("func_001afe30");
+s32 YS__VOICE__GetBank(void*) asm("YS__VOICE__GetBank");
 extern u8 D_0034e8b8 asm("D_0034e8b8");
 extern u8 D_00350e60 asm("D_00350e60");
 
@@ -42,7 +42,7 @@ s32 YS__PARTY__ctor_b(u8* p, u32 a1, u32 a2, u32 a3) {
     *(s32*)(p + 2808) = 0;
     *(s32*)(p + 2812) = 0;
     if (*(s32*)(p + 2488) == 0) {
-        v = func_001afe30(func_0016a070(p));
+        v = YS__VOICE__GetBank(func_0016a070(p));
         if (v >= 0) {
             *(s32*)(s + 8) = -1;
             *(s32*)(s + 20) = 6144;
@@ -63,7 +63,7 @@ namespace p1 {
 void func_00185ed8(u8* p, u32 a1, u32 a2, u32 a3) asm("func_00185ed8");
 s32 func_001d7ec8(u32) asm("func_001d7ec8");
 void* func_0016a070(u8*) asm("func_0016a070");
-s32 func_001afe30(void*) asm("func_001afe30");
+s32 YS__VOICE__GetBank(void*) asm("YS__VOICE__GetBank");
 extern u8 D_0034e8b8 asm("D_0034e8b8");
 extern u8 D_00350e60 asm("D_00350e60");
 
@@ -92,7 +92,7 @@ s32 YS__PARTY__PARTY(u8* p, u32 a1, u32 a2, u32 a3) {
     *(s32*)(p + 2808) = 0;
     *(s32*)(p + 2812) = 0;
     if (*(s32*)(p + 2488) == 0) {
-        v = func_001afe30(func_0016a070(p));
+        v = YS__VOICE__GetBank(func_0016a070(p));
         if (v >= 0) {
             *(s32*)(s + 8) = -1;
             *(s32*)(s + 20) = 6144;
@@ -207,7 +207,7 @@ struct VObj { VFn* vt; };
 s32 func_001c0cd8(void*) asm("func_001c0cd8");
 void func_001c0e60(void*) asm("func_001c0e60");
 void func_00177498(void*) asm("func_00177498");
-void func_001a1840(void*) asm("func_001a1840");
+void YS__SHEET__save(void*) asm("YS__SHEET__save");
 void YS__BTLOBJ___OVR_leave_req(void*) asm("YS__BTLOBJ___OVR_leave_req");
 
 void func_00175928(u8* p) {
@@ -219,7 +219,7 @@ void func_00175928(u8* p) {
         VObj* o = *a++;
         if (o) o->vt[8](o);
     }
-    if (*(void**)(p + 1164)) func_001a1840(*(void**)(p + 1164));
+    if (*(void**)(p + 1164)) YS__SHEET__save(*(void**)(p + 1164));
     YS__BTLOBJ___OVR_leave_req(p);
 }
 }  // namespace p3
@@ -231,10 +231,10 @@ typedef void (*ObjFn)(Obj*, ...);
 struct Obj {
     ObjFn* vt;
 };
-u32 func_00198510(u8*) asm("func_00198510");
+u32 YS__STDOBJ___OVR_check_leave(u8*) asm("YS__STDOBJ___OVR_check_leave");
 
 u32 func_001759f0(u8* p) {
-    if (!func_00198510(p)) return 0;
+    if (!YS__STDOBJ___OVR_check_leave(p)) return 0;
     u32** a = (u32**)(p + 2808);
     s32 i;
     for (i = 0; i < 2; i++) {
@@ -422,7 +422,7 @@ extern u32 D_0032b930 asm("D_0032b930");
 void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 void func_0016c5a0(void*, u32) asm("func_0016c5a0");
 void YS__OBJ__set_wish_dir(void*, void*) asm("YS__OBJ__set_wish_dir");  // obj_set_float1644_from_pair
-void func_00198690(void*) asm("func_00198690");
+void YS__STDOBJ___OVR_post_exec(void*) asm("YS__STDOBJ___OVR_post_exec");
 
 void YS__PARTY___OVR_post_exec(void** o) {
     u32 t[4] __attribute__((aligned(16)));
@@ -430,7 +430,7 @@ void YS__PARTY___OVR_post_exec(void** o) {
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(t), "r"((u8*)o + 16) : "$8", "memory");
         YS__OBJ__set_wish_dir(o, t);  // obj_set_float1644_from_pair
     }
-    func_00198690(o);
+    YS__STDOBJ___OVR_post_exec(o);
 }
 }  // namespace p7
 
@@ -890,7 +890,7 @@ u8* func_00177860(u8*) asm("func_00177860");
 void YS__PARTY__blow_recov(u8*) asm("YS__PARTY__blow_recov");
 void YS__PARTY__reset_combo(u8*) asm("YS__PARTY__reset_combo");  // set_bytes_2820_2821
 u8* func_00176fb0(u8*, s32) asm("func_00176fb0");
-s32 func_001a0920(u8*, u8*) asm("func_001a0920");
+s32 YS__PARTYATTACK__is_active(u8*, u8*) asm("YS__PARTYATTACK__is_active");
 void YS__PARTY__partyattack(u8*, u8*, u32) asm("YS__PARTY__partyattack");
 
 s32 YS__PARTY__check_blow_recov(u8* p, u8* a1)
@@ -911,7 +911,7 @@ s32 YS__PARTY__check_blow_recov(u8* p, u8* a1)
         YS__PARTY__reset_combo(p);  // set_bytes_2820_2821
         u8* q = func_00176fb0(p, 40);
         if (q) {
-            if (func_001a0920(q, p)) {
+            if (YS__PARTYATTACK__is_active(q, p)) {
                 YS__PARTY__partyattack(p, q, *(u32*)(p + 2880) + 4);
                 return 1;
             }
@@ -1099,7 +1099,7 @@ typedef void (*VFn1)(void*, u32);
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 u32 func_0016a070(void*) asm("func_0016a070");
 s32 func_001afe70(u32, u32, u32, u32*) asm("func_001afe70");
-void func_00198630(void*, s32, u32) asm("func_00198630");
+void YS__STDOBJ___OVR_voice(void*, s32, u32) asm("YS__STDOBJ___OVR_voice");
 
 void YS__PARTY___OVR_voice(u8* p, u32 a1, u32 a2) {
     if (*(u32*)(p + 2488) == 0) return;
@@ -1107,7 +1107,7 @@ void YS__PARTY___OVR_voice(u8* p, u32 a1, u32 a2) {
     if (YS__OBJ__is_exist(*(u32*)(p + 2548)) && *(u8**)(p + 2548) != p) s2 = func_0016a070(*(u8**)(p + 2548));
     else s2 = 0;
     s32 r = func_001afe70(func_0016a070(p), a1, s2, &a2);
-    if (r >= 0) func_00198630(p, r, a2);
+    if (r >= 0) YS__STDOBJ___OVR_voice(p, r, a2);
 }
 }  // namespace p29
 
@@ -1119,13 +1119,13 @@ void dk__Field__execTitle_task(void) asm("dk__Field__execTitle_task");
 extern u32 D_0032b96c asm("D_0032b96c");
 void TitleStart(bool) asm("_ZN2dk5Field10TitleStartEb");
 void* func_0016a070(void*) asm("func_0016a070");
-u32 func_001afee8(void*, int) asm("func_001afee8");
-void func_00198630(void*, u32, int) asm("func_00198630");
+u32 YS__VOICE__GetPartyNum(void*, int) asm("YS__VOICE__GetPartyNum");
+void YS__STDOBJ___OVR_voice(void*, u32, int) asm("YS__STDOBJ___OVR_voice");
 void voice_part(void*, int) asm("_ZN2YS5PARTY10voice_partEi");
 
 // YS PARTY: play a party member's voice.
 void voice_part(void* self, int n) {
-    func_00198630(self, func_001afee8(func_0016a070(self), n), 0);
+    YS__STDOBJ___OVR_voice(self, YS__VOICE__GetPartyNum(func_0016a070(self), n), 0);
 }
 }  // namespace p30
 
@@ -1405,7 +1405,7 @@ f32 func_001773b8(u32 a0, u32 a1, Vec* out) {
 // 00177460 (src/anon/batch_w12.cpp)
 namespace p39 {
 void YI__IMAGE__Init(void*, void*) asm("YI__IMAGE__Init");
-void func_002367c8(void*) asm("func_002367c8");  // obj_dispatch_bitfield64
+void YI__IMAGE__InitLoadImage(void*) asm("YI__IMAGE__InitLoadImage");  // obj_dispatch_bitfield64
 void func_00138c10(void*, s32) asm("func_00138c10");
 void YS__OBJ__is_valid(u32) asm("YS__OBJ__is_valid");  // list_contains_ptr
 void func_0016bd60(u32, s32) asm("func_0016bd60");
@@ -1415,7 +1415,7 @@ void COUNTER_alertLoop(u8*) asm("_ZN2dk7COUNTER9alertLoopEv");
 void TalkCamera_ensureTask(void*, void*) asm("_ZN2dk10TalkCamera10ensureTaskEP4TASK");
 void trap_obj_idle(u32**) asm("_ZN2YS13trap_obj_idleEP8BD_VALUE");
 void PARTY_hook(u8*, void*) asm("_ZN2YS5PARTY4hookEPNS_2VME");
-void ctarget_001b1328(u32, u32, u32, u32) asm("_Z16ctarget_001b1328jjjj");
+void YS__OBJ__can_look(u32, u32, u32, u32) asm("_Z17YS__OBJ__can_lookjjjj");
 bool EFFECT_is_waiting(u8*) asm("_ZN3ryj6EFFECT10is_waitingEv");
 s32 JmReport_GetData(s16*) asm("_ZN2Tz8JmReport7GetDataEj");
 void ScisSpriteMessage_draw(u8*) asm("_ZN2dk17ScisSpriteMessage4drawEv");
@@ -1665,10 +1665,10 @@ void func_001776a8(void) {
 
 // 001776f8 (src/anon/tiny_wrappers_more.cpp)
 namespace p48 {
-u32 func_001a1840(u32, u32, u32, u32) asm("func_001a1840");
+u32 YS__SHEET__save(u32, u32, u32, u32) asm("YS__SHEET__save");
 
 u32 YS__PARTY___OVR_menu_in(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001a1840(((u32)(*(u32*)((u32)(a0) + 1164u))), a1, a2, a3);
+    return YS__SHEET__save(((u32)(*(u32*)((u32)(a0) + 1164u))), a1, a2, a3);
 }
 }  // namespace p48
 

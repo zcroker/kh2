@@ -158,7 +158,7 @@ void* o2d9810_get_gopher(G2d9810*) asm("_ZN2Ti12MGHachimitsu10get_gopherEv");
 s32 func_002da238(O2d9810*) asm("func_002da238");
 s32 func_002d8898(G2d9810*) asm("func_002d8898");
 s32 o2d9810_IsExec(void) asm("_ZN2YS5EVENT6IsExecEv");
-void o2d9810_001bd3e0(s32, s32, s32, Tgt2d9810*, s32, s32) asm("func_001bd3e0");
+void o2d9810_001bd3e0(s32, s32, s32, Tgt2d9810*, s32, s32) asm("YS__PLAYER_COMMAND__override");
 W2d9810Vec* o2d9810_0016c028(O2d9810*) asm("YS__OBJ__get_pos");
 void o2d9810_0011b6a8(W2d9810Mtx*) asm("fmatrix_set_identity");
 W2d9810Vec* o2d9810_get_xyzrot(O2d9810*) asm("_ZN2YS3OBJ10get_xyzrotEv");

@@ -78,7 +78,7 @@ s32 func_0023f908(LayFile2c90c8*, s32) asm("func_0023f908");
 s32 func_002c9e90(M2c90c8*, s32) asm("func_002c9e90");
 void Tz__Layout__create(void*, s32, s32, s32, s32, s32) asm("Tz__Layout__create");
 void Tz__Layout__SetImageCache(void*) asm("Tz__Layout__SetImageCache");
-void func_0023f0c8(void*, s32) asm("func_0023f0c8");
+void Tz__Layout__setNextNum(void*, s32) asm("Tz__Layout__setNextNum");
 void func_00139570(void*) asm("func_00139570");
 u8* func_0023f1b0(void*) asm("func_0023f1b0");
 s32 func_0023c4b8(u8*, s32) asm("func_0023c4b8");
@@ -153,7 +153,7 @@ void func_002c87f8(M2c90c8* t, s32 course)
     s32 mes = func_0023f908(&lf, 0);
     Tz__Layout__create(t->lay, 0x7581, gra, mes, func_002c9e90(t, 0), 0);
     Tz__Layout__SetImageCache(t->lay);
-    func_0023f0c8(t->lay, func_002c9e90(t, 2));
+    Tz__Layout__setNextNum(t->lay, func_002c9e90(t, 2));
     func_00139570(t->lay);
     course = func_0023c4b8(func_0023f1b0(t->lay), 1);
 
@@ -289,7 +289,7 @@ s32 func_0023f908(LayFile2c90c8*, s32) asm("func_0023f908");
 s32 func_002c9e90(M2c90c8*, s32) asm("func_002c9e90");
 void Tz__Layout__create(void*, s32, s32, s32, s32, s32) asm("Tz__Layout__create");
 void Tz__Layout__SetImageCache(void*) asm("Tz__Layout__SetImageCache");
-void func_0023f0c8(void*, s32) asm("func_0023f0c8");
+void Tz__Layout__setNextNum(void*, s32) asm("Tz__Layout__setNextNum");
 void func_00139570(void*) asm("func_00139570");
 u8* func_0023f1b0(void*) asm("func_0023f1b0");
 s32 func_0023c4b8(u8*, s32) asm("func_0023c4b8");
@@ -364,7 +364,7 @@ void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(M2c90c8* t, s32 course)
     s32 mes = func_0023f908(&lf, 0);
     Tz__Layout__create(t->lay, 0x7581, gra, mes, func_002c9e90(t, 0), 0);
     Tz__Layout__SetImageCache(t->lay);
-    func_0023f0c8(t->lay, func_002c9e90(t, 2));
+    Tz__Layout__setNextNum(t->lay, func_002c9e90(t, 2));
     func_00139570(t->lay);
     course = func_0023c4b8(func_0023f1b0(t->lay), 1);
 

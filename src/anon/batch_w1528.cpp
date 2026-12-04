@@ -2,8 +2,8 @@
 
 extern "C" {
 s32 func_00242a00();
-void func_0023d1d0();
-void func_0023d1e0();
+void YI__VIBRATION__Enable();
+void YI__VIBRATION__Disable();
 s32 func_00242a68();
 void func_002b6bc4(s32);
 

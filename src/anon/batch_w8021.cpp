@@ -16,7 +16,7 @@ void YS__PLAYER___OVR_exec();
 s32 func_00179c08(W8021A*, s32);
 s32 YS__PLAYER__is_changing(W8021A*);
 s32 YS__OBJ__can_decide(W8021A*, s32);
-void func_001b6b10(W8021A*, s32);
+void YS__CHANGEFORM__Start(W8021A*, s32);
 void YS__CHANGEFORM__CaptureEnd(W8021A*);
 s32 YS__COMMAND_ELEM__Get(s32);
 s32 YS__COMMAND_SLOT__GetStatus(s32, W8021A*, s32);
@@ -49,5 +49,5 @@ void YS__MASSEFFECT__MANAGER__MANAGER(W8021Buf* o, s32 a, s32 mode, s32 b, s32 n
 static inline u8 lt4(s32 id, W8021A* a) { return YS__COMMAND_SLOT__GetStatus(id, a, 0) < 4; }
 static inline u32 is12(W8021A* a) { return a->mb50 == 12; }
 
-void func_001d0f08(W8021A* a);  // 0x001d0f08: definition moved into src/anon/unit_001d0cb8.cpp
+void YS__SORA___OVR_exec(W8021A* a);  // 0x001d0f08: definition moved into src/anon/unit_001d0cb8.cpp
 }

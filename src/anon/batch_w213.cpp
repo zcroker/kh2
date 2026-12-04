@@ -12,7 +12,7 @@ u32 func_00146ed8(void* a0, S146* p);  // 0x00146ed8: definition moved into src/
 
 struct E197 { u8 pad[48]; s32 st; };
 extern E197* D_0035037c;
-extern s32 func_002283f8();
+extern s32 sa__EVENT__getRestFrame();
 float GetRestTime_00197b98() asm("_ZN2YS5EVENT11GetRestTimeEv");
 float GetRestTime_00197b98();  // 0x00197b98: definition moved into src/anon/unit_00195d00.cpp
 

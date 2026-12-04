@@ -13,7 +13,7 @@ f32 func_002229a0(void*);  // vec3_length
 void sceVu0Normalize(void*, void*);  // vec4_normalize
 void sceVu0ScaleVector(void*, void*, f32);  // vec_scale_by_f12
 void func_00222750(void*, void*, void*);
-void func_001fbfd8(u8* a, K* k, X* x);  // 0x001fbfd8: definition moved into src/anon/unit_001fb350.cpp
+void pppKeGrvEff(u8* a, K* k, X* x);  // 0x001fbfd8: definition moved into src/anon/unit_001fb350.cpp
 }
 
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")

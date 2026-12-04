@@ -38,8 +38,8 @@ s32 func_0019a480();
 void func_0019a808();
 void func_0019af98();
 void func_0019b4d0();
-void func_0019b500();
-void func_0019b5d8();
+void YS__UNIT_GROUP__appear_npc();
+void YS__UNIT_GROUP__activate();
 void Ti__ACTION_PO_JUMP__exec_jump();
 extern u8* D_0034e948;
 

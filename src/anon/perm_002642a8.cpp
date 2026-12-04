@@ -18,7 +18,7 @@ union BD_VALUE
   void *p;
   u32 u;
 };
-u8 *func_001a80c8(void);
-s32 func_002642a8(void);  // 0x002642a8: definition moved into src/anon/unit_002640a8.cpp
+u8 *YS__ITEM_TABLE__Get(void);
+s32 Tz__IShopInfo__GetItemStat(void);  // 0x002642a8: definition moved into src/anon/unit_002640a8.cpp
 
 }

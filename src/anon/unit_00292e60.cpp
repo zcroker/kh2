@@ -478,7 +478,7 @@ namespace n00293708 {
 struct W1590C4 { u8 b[4]; };
 u32 func_00103570(void) asm("func_00103570");
 void* func_001063c0(s32, u32) asm("func_001063c0");
-void func_001a8bb8(void*) asm("func_001a8bb8");
+void YS__MEMBER__MEMBER(void*) asm("YS__MEMBER__MEMBER");
 W1590C4* func_001a8bd0(s32) asm("func_001a8bd0");
 extern W1590C4* D_0035f4f4 asm("D_0035f4f4");
 extern u8 D_0035f4f8 asm("D_0035f4f8");
@@ -492,7 +492,7 @@ void func_00293708(void) {
     D_0035f4f8 = 0;
     D_0035f4f9 = 0;
     p = (W1590C4*)func_001063c0(4, func_00103570());
-    func_001a8bb8(p);
+    YS__MEMBER__MEMBER(p);
     D_0035f4f4 = p;
     *p = *func_001a8bd0(-1);
 }
@@ -609,7 +609,7 @@ void* func_001a8bd0(s32) asm("func_001a8bd0");
 void func_00170320(s32) asm("func_00170320");
 s32 func_001a8bf8(void*, s32) asm("func_001a8bf8");
 // get_bits5_at
-void func_001a8ff8(void*, s32, s32) asm("func_001a8ff8");
+void YS__MEMBER__swap(void*, s32, s32) asm("YS__MEMBER__swap");
 // swap_bytes
 s32 func_00253598(void) asm("func_00253598");
 SysA* func_00103eb0(void) asm("func_00103eb0");
@@ -627,7 +627,7 @@ u8 func_00293948(void) {
     func_00170320(5100);
     D_0035f4f8 = 1;
     if (func_001a8bf8(cur, 1) != func_001a8bf8(D_0035f4f4, 1) && func_001a8bf8(cur, 2) != func_001a8bf8(D_0035f4f4, 2))
-        func_001a8ff8(cur, 1, 2);  // swap_bytes
+        YS__MEMBER__swap(cur, 1, 2);  // swap_bytes
     s32 k = func_001a8bf8(cur, 3);  // get_bits5_at
     if (k != 18) {
         s32 i;
@@ -643,7 +643,7 @@ u8 func_00293948(void) {
                 o->f8 = v;
                 o->f12 = func_001a8c10(func_001a8bd0(-1), i);
             } else {
-                func_001a8ff8(cur, i, 3);  // swap_bytes
+                YS__MEMBER__swap(cur, i, 3);  // swap_bytes
             }
         }
     }
@@ -654,8 +654,8 @@ u8 func_00293948(void) {
 // 00293b08 (gap: member change task)
 namespace g00293b08 {
 u32* func_001a8bd0(s32) asm("func_001a8bd0");
-void func_001b5ce8(void*, s32, s32, s32) asm("func_001b5ce8");
-void func_001b5cf8(void*, u8*) asm("func_001b5cf8");
+void YS__CHANGEIN__CHANGEIN(void*, s32, s32, s32) asm("YS__CHANGEIN__CHANGEIN");
+void YS__CHANGEIN__exec(void*, u8*) asm("YS__CHANGEIN__exec");
 void func_001a8f68(u32*, s32) asm("func_001a8f68");
 void func_00170888(u8*) asm("func_00170888");
 void task(u8* p) asm("D_00293b08");
@@ -663,8 +663,8 @@ void task(u8* p) {
     u8 buf[16];
     s32 t = *(s32*)(p + 4);
     if (t) {
-        func_001b5ce8(buf, 1, t, *(s32*)(p + 8));
-        func_001b5cf8(buf, p);
+        YS__CHANGEIN__CHANGEIN(buf, 1, t, *(s32*)(p + 8));
+        YS__CHANGEIN__exec(buf, p);
         func_00170888(p);
     }
     func_001a8f68(func_001a8bd0(-1), *(s32*)(p + 12));
@@ -1465,7 +1465,7 @@ void func_002995e8() asm("func_002995e8");
 void func_00294f00() asm("func_00294f00");
 s32 func_00289310(s32) asm("func_00289310");
 s32 func_00276398() asm("func_00276398");
-void func_00275b60() asm("func_00275b60");
+void Tz__Jiminy__SetLoopMainFrame() asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32) asm("func_00287c90");
 void func_00295508() asm("func_00295508");
 void func_002956a0() asm("func_002956a0");
@@ -1515,7 +1515,7 @@ void func_00294b80(void) {
     func_00294f00();
     if ((r != -1 || func_00289310(D_0035f200) != 0) && func_00276398() == 0) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
-        func_00275b60();
+        Tz__Jiminy__SetLoopMainFrame();
     }
     if (st == 0 && func_00276398() != 0) {
         func_00287c90(1);

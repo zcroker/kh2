@@ -47,8 +47,8 @@ void motion_start(void*, void*, f32, f32) asm("_ZN2YS6MOTION5startEPNS_6BINARCEf
 s32 obj_is_attach(u8*) asm("_ZN2YS3OBJ9is_attachEv");
 void obj_set_pos(u8*, W1573_Q*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 /*TARGET 00232f08*/
-void func_00232f08(void) asm("func_00232f08");
-void func_00232f08(void)
+void sa__EVENT__motion_ctrl(void) asm("sa__EVENT__motion_ctrl");
+void sa__EVENT__motion_ctrl(void)
 {
     s32 i;
 
@@ -106,9 +106,9 @@ char* func_002feee8(char*, const char*) asm("func_002feee8");
 void strlen(char*) asm("strlen");
 /*TARGET 002330c8*/
 // strlen
-char* func_002330c8(const char* path, const char* name) asm("func_002330c8");
+char* sa__EVENT__getMotionFileName(const char* path, const char* name) asm("sa__EVENT__getMotionFileName");
 // strlen
-char* func_002330c8(const char* path, const char* name)
+char* sa__EVENT__getMotionFileName(const char* path, const char* name)
 {
     char buf[48];
     D_01dadbd8[0] = 0;
@@ -143,13 +143,13 @@ struct Wk { s32 a; s32 b; u8 c; u8 pad[3]; s32 d; s32 e; s32 f; u8 pad2[8]; char
 Wk* func_00227a28() asm("func_00227a28");
 char* func_0022f4f0(s32) asm("func_0022f4f0");
 char* func_002ff2e8(char*, const char*) asm("func_002ff2e8");
-char* func_002330c8(char*, char*) asm("func_002330c8");
+char* sa__EVENT__getMotionFileName(char*, char*) asm("sa__EVENT__getMotionFileName");
 s32 readBuffAlloc_w8010(char*, Wk*, s32) asm("_ZN2sa5EVENT13readBuffAllocEPcPNS_7READ_WKENS_11EVENT_ALLOC10ALLOC_TYPEE");
 void func_002330b0() asm("func_002330b0");
 void YS__FILE__ReadBarBack(char*, s32, void (*)(), Wk*) asm("YS__FILE__ReadBarBack");
 /*TARGET 002331a0*/
-void func_002331a0(char* name, s32 type, s32 id, s32 d, s32 flag) asm("func_002331a0");
-void func_002331a0(char* name, s32 type, s32 id, s32 d, s32 flag) {
+void sa__EVENT__motion_read_set(char* name, s32 type, s32 id, s32 d, s32 flag) asm("sa__EVENT__motion_read_set");
+void sa__EVENT__motion_read_set(char* name, s32 type, s32 id, s32 d, s32 flag) {
     Wk* w = func_00227a28();
     w->d = d;
     w->a = w->b = 1;
@@ -160,7 +160,7 @@ void func_002331a0(char* name, s32 type, s32 id, s32 d, s32 flag) {
     func_002ff2e8(dst, s);
     func_002ff2e8(w->n2, name);
     s = func_0022f4f0(id);
-    char* p = func_002330c8(name, s);
+    char* p = sa__EVENT__getMotionFileName(name, s);
     s32 r = readBuffAlloc_w8010(p, w, type);
     w->f = r;
     YS__FILE__ReadBarBack(p, r, func_002330b0, w);
@@ -200,12 +200,12 @@ u32 func_0022f4f0(u32) asm("func_0022f4f0");
 u8* func_00227b00(u32, s32, u8*) asm("func_00227b00");
 u8* func_00102c18(s32, s32, void (*)()) asm("func_00102c18");
 void func_00227950() asm("func_00227950");
-void func_00227a08() asm("func_00227a08");
+void sa__EVENT__setDeleteMarkTask() asm("sa__EVENT__setDeleteMarkTask");
 void func_0017f430(u8*, u32, f32, f32) asm("func_0017f430");
 void func_00232ea0(u32, Sn18*, Ev18*, u8*) asm("func_00232ea0");
 /*TARGET 002332a8*/
-void func_002332a8(Sn18* p) asm("func_002332a8");
-void func_002332a8(Sn18* p)
+void sa__EVENT__set_seq_blend_motion(Sn18* p) asm("sa__EVENT__set_seq_blend_motion");
+void sa__EVENT__set_seq_blend_motion(Sn18* p)
 {
     if (sa__EVENT__checkStart(p->id)) return;
     Ev18* e = func_00227d10(p->kind);
@@ -222,7 +222,7 @@ void func_002332a8(Sn18* p)
     }
     u8* s = func_00227b00(func_0022f4f0(e->res), 1, p->arg);
     *(s32*)(func_00102c18(1, 0xa7ee, func_00227950) + 4) = p->kind;
-    if (!s[8]) *(u8**)(func_00102c18(1, 0xa7f3, func_00227a08) + 4) = s;
+    if (!s[8]) *(u8**)(func_00102c18(1, 0xa7f3, sa__EVENT__setDeleteMarkTask) + 4) = s;
     u8* o = e->obj;
     YS__OBJ__is_valid(o);  // list_contains_ptr
     func_0017f430(o + 320, *(u32*)(s + 20), (f32)p->sx * 2.0f, (f32)p->sy * 2.0f);
@@ -239,8 +239,8 @@ u32 func_0016f000(u32, void*, f32) asm("func_0016f000");
 void func_00233280(u32) asm("func_00233280");
 typedef unsigned int u128 __attribute__((mode(TI)));
 /*TARGET 00233410*/
-void func_00233410(u8* p) asm("func_00233410");
-void func_00233410(u8* p) {
+void sa__EVENT__set_seq_save_point(u8* p) asm("sa__EVENT__set_seq_save_point");
+void sa__EVENT__set_seq_save_point(u8* p) {
     if (sa__EVENT__checkStart(*(u16*)(p + 4))) return;
     u32* e = func_00227d10(*(s16*)(p + 6));
     if (e[2]) return;
@@ -265,8 +265,8 @@ u32 func_0016f000(u32, V4*, f32) asm("func_0016f000");
 
 typedef void (*VF233490)(u8*, V4*, u32);
 /*TARGET 00233490*/
-void func_00233490(u8* p) asm("func_00233490");
-void func_00233490(u8* p) {
+void sa__EVENT__set_seq_mob(u8* p) asm("sa__EVENT__set_seq_mob");
+void sa__EVENT__set_seq_mob(u8* p) {
     if (sa__EVENT__checkStart(*(u16*)(p + 4))) return;
     u8* o = func_00227d10(*(s16*)(p + 6));
     if (*(u32*)(o + 8)) return;
@@ -293,7 +293,7 @@ u32 func_00236d10() asm("_Z13func_00236d10v");
 u32 func_00237278() asm("_Z13func_00237278v");
 u32 func_002398d0() asm("_Z13func_002398d0v");
 u32 func_0023c0f8() asm("_Z13func_0023c0f8v");
-u32 func_0023cdb8() asm("_Z13func_0023cdb8v");
+u32 YI__VIBRATION__Reset() asm("_Z20YI__VIBRATION__Resetv");
 /*TARGET 00233580*/
 // 0x001e2bc8: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -316,7 +316,7 @@ u32 func_00233580(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call0_002398d0();
     u32 (*fp_call0_0023c0f8)() = func_0023c0f8;
     r2 = fp_call0_0023c0f8();
-    return func_0023cdb8();
+    return YI__VIBRATION__Reset();
 }
 }  // namespace n00233580
 

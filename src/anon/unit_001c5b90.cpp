@@ -20,13 +20,13 @@ void func_001c5b90(u8* o) {
 
 // ---- 001c5c08 from src/anon/auto80_199_queue.cpp
 namespace n001c5c08 {
-u32 func_001dbd68() asm("_Z13func_001dbd68v");
+u32 YS__CROWDEFFECT__is_culling() asm("_Z27YS__CROWDEFFECT__is_cullingv");
 u32 func_001c6c60(void*) asm("_Z13func_001c6c60Pv");
 extern s32 D_01d498a4 asm("D_01d498a4");
 u32 func_001c5c08(void* a0) asm("_Z13func_001c5c08Pv");
 u32 func_001c5c08(void* a0) {
     if (D_01d498a4 < 50) {
-        if (func_001dbd68() != 0) {
+        if (YS__CROWDEFFECT__is_culling() != 0) {
             func_001c6c60(a0);
             return 1;
         }
@@ -124,10 +124,10 @@ struct V {
     }
 } __attribute__((aligned(16)));
 struct N { V pos; u8 pad0[5]; u8 alpha; u8 pad1[42]; V vel; u8 cnt; u8 pad2[3]; void* fn; };
-s32 func_001dbd68(N*) asm("func_001dbd68");
+s32 YS__CROWDEFFECT__is_culling(N*) asm("YS__CROWDEFFECT__is_culling");
 void func_001c5e18(N* p) asm("func_001c5e18");
 void func_001c5e18(N* p) {
-    if (func_001dbd68(p) != 0 || p->cnt == 0) {
+    if (YS__CROWDEFFECT__is_culling(p) != 0 || p->cnt == 0) {
         p->alpha = 0;
         p->fn = 0;
     } else {
@@ -154,7 +154,7 @@ static inline Vq vscale(const Vq& a, f32 s) {
                  : : "r"(&r), "r"(&a), "f"(s) : "$8", "memory");
     return r;
 }
-s32 func_001dbd68(u8*) asm("func_001dbd68");
+s32 YS__CROWDEFFECT__is_culling(u8*) asm("YS__CROWDEFFECT__is_culling");
 extern Vq D_01d49880 asm("D_01d49880");
 struct Sub1c5 { u32 a; s32 cnt; u8 pad[8]; };
 struct E1c5 { u8 pad[16]; Sub1c5 sub; };
@@ -163,7 +163,7 @@ void func_001c5e18(void) asm("func_001c5e18");
 static inline void dec1c5(Sub1c5* s) { s->cnt--; }
 void YS__CROWD_M_EX760__ActionLeave(u8* p) asm("YS__CROWD_M_EX760__ActionLeave");
 void YS__CROWD_M_EX760__ActionLeave(u8* p) {
-    s32 v = func_001dbd68(p);
+    s32 v = YS__CROWDEFFECT__is_culling(p);
     if (v) {
         p[21] = 0;
         *(u32*)(p + 84) = 0;
@@ -233,20 +233,20 @@ static inline void ScaleTo(QWord* d, const QWord* a, f32 s)
 extern s32 D_01d498b0 asm("D_01d498b0");
 extern QWord D_00352a60 asm("D_00352a60");
 extern QWord D_01d49870 asm("D_01d49870");
-void func_001dbb38(void) asm("func_001dbb38");
+void YS__CROWDOBJ__LeaveSomebody(void) asm("YS__CROWDOBJ__LeaveSomebody");
 s32 func_00197920(void) asm("func_00197920");
 s32 func_001c5f78(void) asm("func_001c5f78");
 void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 s32 func_0016a020(void*) asm("func_0016a020");
-s32 func_001dbe78(void*, QWord*) asm("func_001dbe78");
+s32 YS__CROWDEFFECT__appear_obj(void*, QWord*) asm("YS__CROWDEFFECT__appear_obj");
 struct Ob { QWord pos; u8 pad[72]; s32 x58; };
-s32 func_001c5f90(Ob* o) asm("func_001c5f90");
-s32 func_001c5f90(Ob* o) {
+s32 YS__CROWD_M_EX760__AppearObj(Ob* o) asm("YS__CROWD_M_EX760__AppearObj");
+s32 YS__CROWD_M_EX760__AppearObj(Ob* o) {
     void* ret = 0;
     QWord v;
     if (1000 - D_01d498b0 < 300) {
         o->x58 = 1000;
-        func_001dbb38();
+        YS__CROWDOBJ__LeaveSomebody();
     } else if (func_001c5f78()) {
         s32 cnt = 0;
         while ((ret = YS__OBJ__Each(ret)) != 0) {
@@ -254,14 +254,14 @@ s32 func_001c5f90(Ob* o) {
                 if (++cnt >= 2) return 0;
             }
         }
-        func_001dbb38();
+        YS__CROWDOBJ__LeaveSomebody();
     }
     if (func_00197920()) {
         v = Sub(D_00352a60, o->pos);
-        if (400.0f < Normalize(&v)) ret = (void*)func_001dbe78(o, &v);
+        if (400.0f < Normalize(&v)) ret = (void*)YS__CROWDEFFECT__appear_obj(o, &v);
     } else {
         ScaleTo(&v, &D_01d49870, -1.0f);
-        ret = (void*)func_001dbe78(o, &v);
+        ret = (void*)YS__CROWDEFFECT__appear_obj(o, &v);
     }
     return (s32)ret;
 }
@@ -314,10 +314,10 @@ struct N { V pos; u8 pad0[5]; u8 alpha; u8 pad1[60]; u8 slot; };
 s32 func_001c5f38(N*) asm("func_001c5f38");
 s32 YS__CROWD_M_EX760__CheckAttack(N*) asm("YS__CROWD_M_EX760__CheckAttack");
 s32 func_001c5c08(N*) asm("_Z13func_001c5c08Pv");
-s32 func_001c5f90(N*) asm("func_001c5f90");
+s32 YS__CROWD_M_EX760__AppearObj(N*) asm("YS__CROWD_M_EX760__AppearObj");
 void func_001c6748(N*) asm("func_001c6748");
 void func_001c6400(N*, const V*) asm("func_001c6400");
-void func_001dbb38(void) asm("func_001dbb38");
+void YS__CROWDOBJ__LeaveSomebody(void) asm("YS__CROWDOBJ__LeaveSomebody");
 extern u32 D_0035169c[] asm("D_0035169c");
 extern V D_00352a60 asm("D_00352a60");
 extern M D_01d497f0 asm("D_01d497f0");
@@ -336,10 +336,10 @@ void func_001c6108(N* o) {
         v.y = 0.0f;
         f32 dist = v.normalize();
         if (dist < 700.0f) {
-            if (func_001c5f90(o)) { func_001c6748(o); return; }
+            if (YS__CROWD_M_EX760__AppearObj(o)) { func_001c6748(o); return; }
             if (dist < 400.0f) {
-                func_001dbb38();
-                if (func_001c5f90(o)) { func_001c6748(o); return; }
+                YS__CROWDOBJ__LeaveSomebody();
+                if (YS__CROWD_M_EX760__AppearObj(o)) { func_001c6748(o); return; }
                 {
                     V t = v * -1.0f;
                     func_001c6400(o, &t);
@@ -506,12 +506,12 @@ extern f32 D_00349e10 asm("D_00349e10");
 s32 func_001c5f38(N1c6460*) asm("func_001c5f38");
 s32 func_001c5c08(N1c6460*) asm("func_001c5c08");
 void func_001c6310(N1c6460*) asm("func_001c6310");
-s32 func_001dbd68(N1c6460*) asm("func_001dbd68");
-void func_001c5f90(N1c6460*) asm("func_001c5f90");
+s32 YS__CROWDEFFECT__is_culling(N1c6460*) asm("YS__CROWDEFFECT__is_culling");
+void YS__CROWD_M_EX760__AppearObj(N1c6460*) asm("YS__CROWD_M_EX760__AppearObj");
 double fptodp(f32) asm("fptodp");
 s32 dpcmp(double, double) asm("dpcmp");
-void func_001c6460(N1c6460* n) asm("func_001c6460");
-void func_001c6460(N1c6460* n)
+void YS__CROWD_M_EX760__ActionAppear(N1c6460* n) asm("YS__CROWD_M_EX760__ActionAppear");
+void YS__CROWD_M_EX760__ActionAppear(N1c6460* n)
 {
     if (func_001c5f38(n)) return;
     if (func_001c5c08(n)) return;
@@ -540,18 +540,18 @@ void func_001c6460(N1c6460* n)
         n->timer = 12.0f;
         n->active = 0x80;
     } else if (400.0f < dist) {
-        if (func_001dbd68(n)) func_001c5f90(n);
+        if (YS__CROWDEFFECT__is_culling(n)) YS__CROWD_M_EX760__AppearObj(n);
     }
 }
 }  // namespace n001c6460
 
 // ---- 001c6748 from src/anon/batch_w5.cpp
 namespace n001c6748 {
-void func_001c6460(void) asm("func_001c6460");
+void YS__CROWD_M_EX760__ActionAppear(void) asm("YS__CROWD_M_EX760__ActionAppear");
 void func_001c6748(u8* p) asm("func_001c6748");
 void func_001c6748(u8* p) {
     p[0x50] = 2;
-    *(void (**)(void))(p + 0x54) = func_001c6460;
+    *(void (**)(void))(p + 0x54) = YS__CROWD_M_EX760__ActionAppear;
 }
 }  // namespace n001c6748
 
@@ -598,7 +598,7 @@ void func_001c6760(W1811Part* o) {
 namespace n001c6850 {
 u32 func_001c5f38(void*) asm("func_001c5f38");
 void func_001c6760(void*) asm("func_001c6760");
-u32 func_001dbd68(void*) asm("func_001dbd68");
+u32 YS__CROWDEFFECT__is_culling(void*) asm("YS__CROWDEFFECT__is_culling");
 void func_001c6748(void*) asm("func_001c6748");
 struct T1c6 { u8 p[4]; f32 f4; u8 p2[13]; u8 b21; u8 p3[30]; f32 f52; u8 p4[20]; f32 f76; u8 b80; };
 void func_001c6850(T1c6* t) asm("func_001c6850");
@@ -614,7 +614,7 @@ void func_001c6850(T1c6* t) {
         t->b80--;
         return;
     }
-    if (func_001dbd68(t)) func_001c6748(t);
+    if (YS__CROWDEFFECT__is_culling(t)) func_001c6748(t);
 }
 }  // namespace n001c6850
 
@@ -645,8 +645,8 @@ static inline QW vscale(const QW& a, f32 k) {
 }
 struct Act { u8 p0[0x40]; QW vel; u8 p50; u8 p51[3]; void (*fn)(Act*); };
 s32 func_001c5f78(Act*, QW*) asm("func_001c5f78");
-s32 func_001db5a8(s32) asm("func_001db5a8");
-void func_001b4198(s32, s32, Act*) asm("func_001b4198");
+s32 YS__ENEMYPARAM__Get(s32) asm("YS__ENEMYPARAM__Get");
+void YS__PIERROT__AddExp(s32, s32, Act*) asm("YS__PIERROT__AddExp");
 void YS__SAVERAM_BATTLE__inc_kill_count(void*, s32) asm("YS__SAVERAM_BATTLE__inc_kill_count");
 void addcount_w8017(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
 void func_001c6850(Act*) asm("func_001c6850");
@@ -662,13 +662,13 @@ void YS__CROWD_M_EX760___Blow(Act* a, QW* v) {
     s32 r = 0;
     if (func_001c5f78(a, v) != 0) {
         id = 0x405;
-        if (D_00351674 > 0) r = func_001db5a8(D_0036df78[D_00351674 - 1]);
+        if (D_00351674 > 0) r = YS__ENEMYPARAM__Get(D_0036df78[D_00351674 - 1]);
     } else {
         id = 0x404;
-        if (D_00351670 > 0) r = func_001db5a8(D_0036df78[D_00351670 - 1]);
+        if (D_00351670 > 0) r = YS__ENEMYPARAM__Get(D_0036df78[D_00351670 - 1]);
     }
     if (r != 0) {
-        func_001b4198(r, D_0034e948, a);
+        YS__PIERROT__AddExp(r, D_0034e948, a);
     }
     YS__SAVERAM_BATTLE__inc_kill_count(D_0032e020, id);
     addcount_w8017(1, 0);

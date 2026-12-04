@@ -83,7 +83,7 @@ extern "C" {
 extern DmgPrm* D_00352130;
 extern u32 D_003638d0;  // random seed
 DmgVec* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
-u32 func_001a1e20(u32, DmgSrc*, u8*, u8);
+u32 YS__SHEET__calc_damage(u32, DmgSrc*, u8*, u8);
 
 DamageRec* func_0018c8b8(void) {
     DamagePool* p = &D_01c60bf0;
@@ -115,7 +115,7 @@ void YS__DAMAGE__set(DamageRec* d, DmgSrc* src, u8* prm, u32 target, u32 attr) {
     func_0018ce08(d);
     u32 s1 = *(u32*)(d->target + 1164);
     if (s1 != 0) {
-        d->combo = func_001a1e20(s1, d->src, d->prm, d->attr);
+        d->combo = YS__SHEET__calc_damage(s1, d->src, d->prm, d->attr);
         u32 t2 = *(u8*)(s1 + 430);
         u32 t4 = *(u8*)(*(u8*)(d->prm + 9) + s1 + 424);
         if (t4 * t2 == 0) {

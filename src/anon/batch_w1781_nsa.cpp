@@ -2,7 +2,7 @@
 
 extern "C" {
 
-s32 func_00224910(void);
+s32 sa__MUSICAL__getScore(void);
 void YI__SEQUENCE__SetScaleX(void* p, f32 v);
 
 static inline f32 w1781_clamp(f32 x, f32 lo, f32 hi) {
@@ -13,7 +13,7 @@ static inline f32 w1781_clamp(f32 x, f32 lo, f32 hi) {
     return r;
 }
 
-void func_00228918(u8* self);  // 00228918: moved to src/anon/unit_00228618.cpp (linked unit)
+void sa__MUSICAL_GAUGE4__update(u8* self);  // 00228918: moved to src/anon/unit_00228618.cpp (linked unit)
 
 struct W1781VObj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -25,7 +25,7 @@ extern W1781Ent40* D_0035dcfc;
 void YS__OBJ__is_valid(W1781VObj*);
 void sa__EVENT__clearMotionCtrlWk(s32);
 
-void func_0022d440(void);  // 0x0022d440: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__leaveAllActor(void);  // 0x0022d440: definition moved into src/anon/unit_0022d358.cpp
 
 // FVector-style 16-byte vector; the subtraction is a VU0 macro sequence (asm only for lqc2/vsub/sqc2)
 struct W1781Vec { f32 x, y, z, w; } __attribute__((aligned(16)));

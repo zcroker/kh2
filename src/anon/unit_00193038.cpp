@@ -54,7 +54,7 @@ struct O193038 {
 void YS__OBJ__calc_bounding_box(O193038*) asm("YS__OBJ__calc_bounding_box");
 f32 func_00194690(O193038*) asm("func_00194690");
 void func_0016a070(O193038*) asm("func_0016a070");
-s32 func_0019bad8(O193038*) asm("func_0019bad8");
+s32 YS__OBJ__is_hit_bg(O193038*) asm("YS__OBJ__is_hit_bg");
 f32 func_00184a90(O193038*) asm("func_00184a90");
 s32 func_001bfda0(void*, Rgba193038*) asm("func_001bfda0");
 s32 YS__OBJ__is_mirror(O193038*) asm("YS__OBJ__is_mirror");
@@ -80,7 +80,7 @@ void YS__OBJ__draw(O193038* o)
     o->outColor[2] = c.b;
     o->outColor[3] = (s32)(o->color.a * k);
     func_0016a070(o);
-    if (func_0019bad8(o)) {
+    if (YS__OBJ__is_hit_bg(o)) {
         o->shadow = 0;
         if (o->castsShadow()) {
             f32 d = func_00184a90(o) - o->f1348;

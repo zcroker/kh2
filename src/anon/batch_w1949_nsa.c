@@ -14,7 +14,7 @@ void* memset(void*, int, unsigned int) asm("_Z16wtarget_002fde18jjjj");
 s32 func_00240440(s32);
 void func_00241fd0(void*, s32);
 typedef struct W1949_Hd { s8 a; u8 pad; s16 b; } W1949_Hd;
-void func_0023fe60(void);  // 0x0023fe60: definition moved into src/anon/unit_0023f5b8.cpp
+void Tz__MCard__CreateBuffer(void);  // 0x0023fe60: definition moved into src/anon/unit_0023f5b8.cpp
 
 typedef struct W1949_Flags { u8 pad[80]; u32 f80[3]; u32 f92[8]; } W1949_Flags;
 static inline s32 W1949_Bit(u32* a, u32 n) { return (a[n >> 5] & (1 << (n & 31))) != 0; }

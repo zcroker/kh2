@@ -193,10 +193,10 @@ struct QV_b0a8 {
 struct In13 { u64 x0; u64 x8; u8 p10[0x1c]; f32 x2c; u8 p30[0xc]; f32 x3c; };
 struct Ob13 { u8 p0[0x3a]; u8 x3a; u8 p3b[5]; s32 x40; u8* x44; u8 p48[4]; f32 x4c; f32 x50; u8 p54[0x6c]; f32 xc0; };
 extern f32 D_004573e8 asm("D_004573e8");
-s32 func_0019c498(u8*) asm("func_0019c498");
+s32 YS__OBJ__can_subjective(u8*) asm("YS__OBJ__can_subjective");
 s32 func_0019c4d0(u8*) asm("func_0019c4d0");
 void func_0013fd88(Ob13*) asm("func_0013fd88");
-void func_001ad990(u8*, f32, f32, f32) asm("func_001ad990");
+void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 void dk__ObjCamera__objectiveUpDown(Ob13*, In13*, f32) asm("dk__ObjCamera__objectiveUpDown");
 void func_0013fec0(Ob13*) asm("func_0013fec0");
 s32 func_001585a0(In13*) asm("func_001585a0");
@@ -206,11 +206,11 @@ f32 func_0017ce10(f32) asm("func_0017ce10");
 s32 dk__ObjCamera__objective_control(Ob13* o, In13* in, f32 dt) asm("dk__ObjCamera__objective_control");
 s32 dk__ObjCamera__objective_control(Ob13* o, In13* in, f32 dt) {
   s32 r = 0;
-  if (func_0019c498(o->x44) && (in->x8 & 0x400000)) {
+  if (YS__OBJ__can_subjective(o->x44) && (in->x8 & 0x400000)) {
     o->x40 = 1;
     o->xc0 = o->x4c + 0x1.921fb4p+1f;
     func_0013fd88(o);
-    { f32 c = 30.0f; f32 a = 1.0f; func_001ad990(o->x44 + 0x834, a, 0.0f, c); }
+    { f32 c = 30.0f; f32 a = 1.0f; YS__FADE__start(o->x44 + 0x834, a, 0.0f, c); }
   } else if (in->x8 & 0x20000) {
     func_0013fec0(o);
     r = 0;
@@ -435,7 +435,7 @@ struct V140 {
     }
 } __attribute__((aligned(16)));
 struct In140 { u64 f0; u64 f8; u8 pad[20]; f32 f36; u32 pad2; f32 f44; };
-s32 func_0019c498(u32) asm("func_0019c498");
+s32 YS__OBJ__can_subjective(u32) asm("YS__OBJ__can_subjective");
 s32 func_0019c4d0(u32) asm("func_0019c4d0");
 void dk__ObjCamera__cancelSubjective(f32) asm("dk__ObjCamera__cancelSubjective");
 f32 func_0013fd10(u8*) asm("func_0013fd10");
@@ -448,7 +448,7 @@ extern f32 D_004573ec asm("D_004573ec");
 extern f32 D_00349e10 asm("D_00349e10");
 void dk__ObjCamera__subjective_control(u8* p, In140* in) asm("dk__ObjCamera__subjective_control");
 void dk__ObjCamera__subjective_control(u8* p, In140* in) {
-    if (!func_0019c498(*(u32*)(p + 68)) || (in->f8 & 0x400000)) {
+    if (!YS__OBJ__can_subjective(*(u32*)(p + 68)) || (in->f8 & 0x400000)) {
         dk__ObjCamera__cancelSubjective(30.0f);
         *(f32*)(p + 76) = *(f32*)(p + 80) = func_0013fd10(p);
         func_0013f828(p);
@@ -864,7 +864,7 @@ void func_00140f78(u8* a, u8* b) {
 // ---- 00141010 from src/anon/batch_w49.cpp
 namespace n00141010 {
 s32 func_00141080(f32) asm("func_00141080");
-void func_001ad990(u32, f32, f32, f32) asm("func_001ad990");
+void YS__FADE__start(u32, f32, f32, f32) asm("YS__FADE__start");
 struct S348710 { u8 pad[64]; u32 f64; u32 f68; };
 extern S348710 D_00348710 asm("D_00348710");
 void dk__ObjCamera__cancelSubjective(f32 x) asm("dk__ObjCamera__cancelSubjective");
@@ -872,7 +872,7 @@ void dk__ObjCamera__cancelSubjective(f32 x) {
     if (func_00141080(x)) {
         S348710* s = &D_00348710;
         if (s->f68) {
-            func_001ad990(s->f68 + 2100, 0.0f, 1.0f, x);
+            YS__FADE__start(s->f68 + 2100, 0.0f, 1.0f, x);
             s->f64 = 0;
         }
     }

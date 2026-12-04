@@ -48,7 +48,7 @@ void MENU__initialize(void);
 
 void func_00105d50(void);
 
-void func_0023d260(void);
+void Tz__MenuCommon__BootInit(void);
 
 void GUMIBATTLE__Init(void);
 
@@ -124,7 +124,7 @@ u32 func_0014aba8(void);
 
 u32 func_001050c8(void);
 
-void func_001de7d8(u32, u32, u32);
+void ryj__PAX__Init(u32, u32, u32);
 
 void ryj__SHAKE__Init(void);
 
@@ -142,7 +142,7 @@ void dk__BGM__areaStart(void);
 
 void func_0013f0d0(void);
 
-void func_001bb438(void);
+void YS__MISSION__Activate(void);
 
 extern u8 D_0032bad8;
 

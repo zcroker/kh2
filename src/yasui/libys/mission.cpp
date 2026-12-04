@@ -23,16 +23,16 @@ extern u8* D_0034e948;
 extern u32 D_0034f240;
 extern u8 D_00351ec8;
 u32 func_001baa58(u8*, s32, const char*);
-void func_001bae38(u8*);
+void YS__MISSION__activate(u8*);
 void func_001bb020(u8*);
 void func_001d5470_x8493(u8*, s32, C1bb2c8*) asm("func_001d5470");
 void func_001d8248(u8*, C1bb2c8*);
 void func_001d8550(u8*, C1bb2c8*);
 void func_001d8b68(u8*, C1bb2c8*);
-void func_001d9028(u8*, C1bb2c8*);
+void YS__MISSION__start_combo(u8*, C1bb2c8*);
 void func_001d93f0(u8*, C1bb2c8*);
-void func_001d5370_x8499(u8*, s32, s32) asm("func_001d5370");
-void func_001d4dc0(u8*, s32, s32, s32);
+void func_001d5370_x8499(u8*, s32, s32) asm("YS__IMAGE_DATA__set_by_bar");
+void YS__MISSION_SCORE__open(u8*, s32, s32, s32);
 void func_0019ba60_x8501(u8*) asm("YS__OBJ__is_exist");
 void YS__SHEET__add_drive(u8*, s32);
 void func_001c0890(u8);
@@ -42,25 +42,25 @@ void func_001d4ff0(u32*);
 void func_001bbe18(void*);
 void YS__MISSION__PostEnd(void);
 u32 func_00198d00(s32, s32);
-void func_001d5518(void*, void*, u32);
+void YS__MISSION_CAMERA__start(void*, void*, u32);
 void func_001bc0d0(void*);
 void func_001bb630(u32, u32);
-u8 func_001bba30_u8(void*) asm("func_001bba30");
+u8 func_001bba30_u8(void*) asm("YS__MISSION__ShowHelp");
 void YS__MISSION__complete(Obj1bb*, u32, u32);
 s32 func_001bbb50(void);
 u32 func_001c10f8(s32);
-void func_00253410(u32, s32);
+void Tz__CampMenu__StartSelector(u32, s32);
 s32 func_001991a8(u32, u32);
 void func_001bbc30(void);
 u32 func_001bc090(u32);
-u32 func_00198bd0(s32, u32);
+u32 YS__SIGNAL_HOOK__Search(s32, u32);
 s32 func_00181500(u32);
 s32 func_001bb7f8(void);
 void dk__Timer__end(void);
 void func_001d6c58(void);
 void func_001c11a8(s32);
-void func_001c1130(s32);
-void func_001af9f8(void);
+void YS__SELECTOR__SetPauseMode(s32);
+void YS__GAMEOVER__Abort(void);
 void func_001919a8(void);
 void func_001d6c88(void);
 void func_001bbac0(void);
@@ -69,13 +69,13 @@ void func_001c8d98(u8*, s32);
 s32 w1758_ys_mission_isexec(void) asm("func_001bb4a0");
 u32 w1758_tail4_192048(s32) asm("_Z16u_tail4_00192048jjjj");
 void dk__INFORMATION__openInformationWindow(u32);
-void func_001d5370(u32*, u32, s32);
-void func_002534e0(u32, u32);
+void YS__IMAGE_DATA__set_by_bar(u32*, u32, s32);
+void Tz__CampMenu__StartHelpGra(u32, u32);
 s32 func_001d5460(u32);
 void YS__HE_COLOSSEUM__Start(void);
 void YS__RECOV__Exec(s32);
-void func_00199098(u8*, s32);
-void func_0019f070(u8*, u32);
+void YS__SIGNAL_HOOK__GetJumper(u8*, s32);
+void YS__JUMPER__exec(u8*, u32);
 void func_001af360(s32);
 void func_001af2e8(void);
 void func_001d4e50(u8*, u32);
@@ -86,7 +86,7 @@ u32 func_001bb4a0(void);
 u8* func_001bbcb0(void);
 void func_001bb468(void);
 
-void func_001bb270(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YS__MISSION__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -101,7 +101,7 @@ u32 func_001bb288(s32 id, const char* name) {
     return r;
 }
 
-s32 func_001bb2c8(C1bb2c8* c, u8* x) {
+s32 YS__MISSION__CodeParser(C1bb2c8* c, u8* x) {
     switch (c->type) {
     case 1:
         func_001d5470_x8493(x + 76, *(s32*)(x + 72), c);
@@ -122,12 +122,12 @@ s32 func_001bb2c8(C1bb2c8* c, u8* x) {
         func_001d8b68(x, c);
         break;
     case 7:
-        func_001d9028(x, c);
+        YS__MISSION__start_combo(x, c);
         break;
     case 8: {
         u8* q = x + 740;
         func_001d5370_x8499(x + 744, *(s32*)(x + 72), c->n - 1);
-        func_001d4dc0(q, c->a.i, c->b, c->c);
+        YS__MISSION_SCORE__open(q, c->a.i, c->b, c->c);
         break;
     }
     case 9:
@@ -152,9 +152,9 @@ s32 func_001bb2c8(C1bb2c8* c, u8* x) {
     return 1;
 }
 
-void func_001bb438(void) {
+void YS__MISSION__Activate(void) {
     u8* p = D_01d49320;
-    if (p) func_001bae38(p);
+    if (p) YS__MISSION__activate(p);
 }
 
 void func_001bb468(void) {
@@ -189,10 +189,10 @@ void YS__MISSION__complete(Obj1bb* o, u32 id, u32 arg) {
     if (m[1]) {
         u32 v = func_00198d00(id, -1);
         if (id == 16 || id == 156 || (v && !(o->info->flags & 0x40))) {
-            func_001d5518(m, (u8*)o + 12, 0);
+            YS__MISSION_CAMERA__start(m, (u8*)o + 12, 0);
             o->f728 = 2;
         } else {
-            func_001d5518(m, (u8*)o + 12, v);
+            YS__MISSION_CAMERA__start(m, (u8*)o + 12, v);
             func_001bc0d0(o);
         }
         o->f732 = id;
@@ -213,7 +213,7 @@ void func_001bb630(u32 a0, u32 a1) {
 L001bb660:
     {
         u32 v0 = func_001c10f8(26);  // request_pool_block64
-        return func_00253410(v0, 0);
+        return Tz__CampMenu__StartSelector(v0, 0);
     }
 
 L001bb684:
@@ -231,7 +231,7 @@ void func_001bb6d0(u32 a0) {
     u32 a1_live = s0;
     u32 v0 = func_001bc090(a0);
     if (v0 != 0) {
-        v0 = func_00198bd0(7, a1_live);
+        v0 = YS__SIGNAL_HOOK__Search(7, a1_live);
         if (v0 != 0) {
             u32 t6 = *(u32*)(v0 + 8);
             if (t6 != 0xffff) {
@@ -252,7 +252,7 @@ void func_001bb740(s32 a) {
 void func_001bb768(void) {
     func_001bbe18(*(u32*)(*(u8**)(((u8*)D_01d49320_w) + 8) + 24));
     *(u32*)(((u8*)D_01d49320_w) + 180) = 2;
-    func_001d5518(((u8*)D_01d49320_w) + 160, ((u8*)D_01d49320_w) + 12, 0);
+    YS__MISSION_CAMERA__start(((u8*)D_01d49320_w) + 160, ((u8*)D_01d49320_w) + 12, 0);
     YS__MISSION__PostEnd();
     if (func_001bb7f8()) {
         *(u32*)(((u8*)D_01d49320_w) + 732) = 8;
@@ -282,8 +282,8 @@ void YS__MISSION__PostEnd(void) {
     D_0034f240 |= 2;
     func_001d6c58();
     func_001c11a8(8);
-    func_001c1130(5);  // copy_record_block_to_table
-    func_001af9f8();
+    YS__SELECTOR__SetPauseMode(5);  // copy_record_block_to_table
+    YS__GAMEOVER__Abort();
 }
 
 void func_001bb8f0() {
@@ -298,7 +298,7 @@ void func_001bb8f0() {
     return func_001c8d98((u32)&D_00351ec8, 0);
 }
 
-void func_001bb958(s32 n) {
+void YS__MISSION__ShowInformation(s32 n) {
     if (n == 0) {
         if (!w1758_ys_mission_isexec()) return;
         n = *(u16*)(*(u8**)(D_01d49320 + 8) + 6);
@@ -321,15 +321,15 @@ u8 func_001bb9f0(void) {
     return r;
 }
 
-s32 func_001bba30(u8* o) {
+s32 YS__MISSION__ShowHelp(u8* o) {
     u32 buf[2];
     buf[0] = 0;
     buf[1] = 0;
     u32 a = *(u32*)(o + 72);
     u8 c;
     if (!a || (c = (*(u8**)(o + 8))[12]) == 0) return 0;
-    func_001d5370(buf, a, c - 1);
-    func_002534e0(buf[1], buf[0]);
+    YS__IMAGE_DATA__set_by_bar(buf, a, c - 1);
+    Tz__CampMenu__StartHelpGra(buf[1], buf[0]);
     return 1;
 }
 
@@ -345,7 +345,7 @@ void func_001bbac0(void) {
     }
 }
 
-u32 func_001bbb08(void) {
+u32 YS__MISSION__GetCurrentId(void) {
     u32* p = (u32*)D_01d49320;
     if (p == 0) return 0;
     return *p;
@@ -370,7 +370,7 @@ s32 func_001bbb50(void) {  // type_is_2_or_25
     return 0;
 }
 
-void func_001bbba8(s32 m) {
+void YS__MISSION__Quit(s32 m) {
     s32 id = -1;
     u8 buf[48];
     switch (m) {
@@ -384,8 +384,8 @@ void func_001bbba8(s32 m) {
         break;
     }
     func_001bb468();
-    func_00199098(buf, id);
-    func_0019f070(buf, 0x40000000);
+    YS__SIGNAL_HOOK__GetJumper(buf, id);
+    YS__JUMPER__exec(buf, 0x40000000);
 }
 
 void func_001bbc30(void) {
@@ -504,7 +504,7 @@ u32 func_001bbf40(void) {
     return r;
 }
 
-u32 func_001bbf80(u32 a0) {
+u32 YS__MISSION__SetCountWarningSe(u32 a0) {
     u32 s0 = a0;
     if (func_001bb4a0() != 0) {
         u32 p = func_001bbcb0();

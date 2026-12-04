@@ -49,6 +49,6 @@ extern s32 D_0035f03c;
 extern void *D_0035f024;
 extern W1950Mgr *D_0035f034;
 extern u8 D_00372a10[];
-void func_002571e0(s32 arg0);  // 0x002571e0: definition moved into src/anon/unit_00254020.cpp
+void Tz__CmTop__SetupWarningConfirm(s32 arg0);  // 0x002571e0: definition moved into src/anon/unit_00254020.cpp
 
 }

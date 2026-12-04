@@ -29,8 +29,8 @@ struct E3440 { u8 b0; u8 b1; };
 struct H3440 { u8 pad[8]; s32 n; };
 u8* func_002a9d68(void) asm("func_002a9d68");
 H3440* func_00294000(s32) asm("func_00294000");
-E3440* func_001d9e30(E3440*) asm("func_001d9e30");
-s32 func_001d9d48(E3440*) asm("func_001d9d48");
+E3440* YS__JIGSAW__Each(E3440*) asm("YS__JIGSAW__Each");
+s32 YS__JIGSAW__is_get(E3440*) asm("YS__JIGSAW__is_get");
 s32 func_002b3ac8(s32) asm("func_002b3ac8");
 u32 func_001064a8(s32) asm("func_001064a8");
 /*TARGET 002b3440*/
@@ -58,8 +58,8 @@ void Tz__JmPuzzle__SetPiece(void) {
     q = (u8*)h + 16;
     for (i = 0; i < 10; i++) rows[i].clear();
     e = 0;
-    while ((e = func_001d9e30(e)) != 0) {
-        if (func_001d9d48(e)) rows[e->b0].set(e->b1);
+    while ((e = YS__JIGSAW__Each(e)) != 0) {
+        if (YS__JIGSAW__is_get(e)) rows[e->b0].set(e->b1);
     }
     for (i = 0; i < h->n; i++) {
         s8* p = (s8*)(data + i * 192 + 488);
@@ -79,7 +79,7 @@ void Tz__JmPuzzle__SetPiece(void) {
         if (cnt == 0) continue;
         j = 0;
         e = 0;
-        while ((e = func_001d9e30(e)) != 0) {
+        while ((e = YS__JIGSAW__Each(e)) != 0) {
             if (e->b0 != i) continue;
             u = &used;
             if (u->test(e->b1)) continue;

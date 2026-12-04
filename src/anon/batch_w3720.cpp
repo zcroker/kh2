@@ -24,9 +24,9 @@ extern struct S4f3694 D_004f3694;
 void func_0010a8a8(f32, f32);
 void func_0010a828(f32, f32);
 void func_0010a7d8(u8, u8, u8);
-void func_001dd1e8(u8, u8);
-void func_001dd1b0(f32, f32);
-void func_001dd1c8(u8, u8, u8);
+void ryj__EFFECT__SetFogClamp(u8, u8);
+void ryj__EFFECT__SetFogRange(f32, f32);
+void ryj__EFFECT__SetFogColor(u8, u8, u8);
 static inline __attribute__((always_inline)) void init_4f3694(f32 z, f32 w, f32 y) {
     s32 t;
     register f32 yy asm("$f2") = y;

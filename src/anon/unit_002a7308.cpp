@@ -375,7 +375,7 @@ void Tz__Jiminy__LoadData(s32 a) asm("Tz__Jiminy__LoadData");
 void func_002925c0(void) asm("func_002925c0");
 void func_002995e8(void) asm("func_002995e8");
 s32 func_00276398(void) asm("func_00276398");
-void func_00275b60(void) asm("func_00275b60");
+void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32 a) asm("func_00287c90");
 s32 func_00242848(s32 a) asm("func_00242848");
 void Tz__SelHist__FadeOut(s32 a) asm("Tz__SelHist__FadeOut");
@@ -452,7 +452,7 @@ void Tz__JmMiniGame__Control(void)
     if (!func_00276398())
     {
       Tz__Jiminy__SetParentSeqNum(0, 2);
-      func_00275b60();
+      Tz__Jiminy__SetLoopMainFrame();
     }
   }
   if ((st == 0) && func_00276398())

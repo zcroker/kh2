@@ -8,7 +8,7 @@ void kn__modelSetup(void*);
 void kn__Model__dtor_base(void*);  // set_vtbl_347940
 void func_00106420(void*);
 void YI__IMAGE__Init(void*, void*);
-void func_002367c8(void*);  // obj_dispatch_bitfield64
+void YI__IMAGE__InitLoadImage(void*);  // obj_dispatch_bitfield64
 void func_0014ce20(s32);
 void func_0014ce30(s32);
 void dk__Vsync__initGameSpeed(void);
@@ -22,9 +22,9 @@ void YS__OBJ__is_valid(u32);  // list_contains_ptr
 void func_0016bd60(u32, s32);
 void func_00177498(void*);
 void func_0016cc18(void*, void*, void*, void*, s32);
-s32 func_001afee8(s32, s32);
+s32 YS__VOICE__GetPartyNum(s32, s32);
 void func_0016c2b0(void*);
-void func_001b1100(u32, void*);
+void YS__OBJ__can_look_2(u32, void*);
 void func_00165898(void*);
 void func_001a4e30(void*);
 void func_001c8d80(void*, s32);
@@ -32,14 +32,14 @@ void func_0014c9d8(s32);
 void func_001bbe38(s32);
 void func_0016c5b8(s32, s32);
 void func_001dc9e0(void*);
-s32 func_001e6d08(u32);
+s32 pppPartMngIsWaiting(u32);
 void ryj__LAST_XEMNUS_LASER__init(void*);
 s32 func_00197920(void);
 void func_00226dc8(void);
 void func_00234670(s32, u32, s32, s32, s32);
-void func_0027d008(void*);
+void Tz__CmConfig__UpdateList(void*);
 void func_0027d540(void);
-void func_0027d5d8(void);
+void Tz__CmConfig__UpdateActive(void);
 void func_0027d810(s32);
 void func_002b6adc(s32, u32);
 void func_002b6ab8(void);
@@ -87,7 +87,7 @@ void COUNTER_alertLoop(u8*) asm("_ZN2dk7COUNTER9alertLoopEv");
 void TalkCamera_ensureTask(void*, void*) asm("_ZN2dk10TalkCamera10ensureTaskEP4TASK");
 void trap_obj_idle(u32**) asm("_ZN2YS13trap_obj_idleEP8BD_VALUE");
 void PARTY_hook(u8*, void*) asm("_ZN2YS5PARTY4hookEPNS_2VME");
-void ctarget_001b1328(u32, u32, u32, u32) asm("_Z16ctarget_001b1328jjjj");
+void YS__OBJ__can_look(u32, u32, u32, u32) asm("_Z17YS__OBJ__can_lookjjjj");
 bool EFFECT_is_waiting(u8*) asm("_ZN3ryj6EFFECT10is_waitingEv");
 s32 JmReport_GetData(s16*) asm("_ZN2Tz8JmReport7GetDataEj");
 void ScisSpriteMessage_draw(u8*) asm("_ZN2dk17ScisSpriteMessage4drawEv");
@@ -125,21 +125,21 @@ s32 func_00188398(u8* o, void* a, void* b, void* c);
 
 struct Range { s32 cur, max, min; };
 // Adds d to range i and clamps it to [min, max].
-s32 func_001a1910(Range* r, s32 d, s32 i);  // 0x001a1910: definition moved into src/anon/unit_0019fb70.cpp
+s32 YS__SHEET___add_hp(Range* r, s32 d, s32 i);  // 0x001a1910: definition moved into src/anon/unit_0019fb70.cpp
 
 s32 func_001b0148(s32 x, s32 a, s32 v, s32 b);  // 0x001b0148: definition moved into src/anon/unit_001ada38.cpp
 
 // 001b1328: moved to src/yasui/libys/lookat.cpp
 
-void func_001b2f10(void);  // 0x001b2f10: definition moved into src/anon/unit_001b2780.cpp
+void YS__OBJOCC__Init(void);  // 0x001b2f10: definition moved into src/anon/unit_001b2780.cpp
 
-u8 func_001b8d60(u8* dst);  // 0x001b8d60: definition moved into src/anon/unit_001b87a0.cpp
+u8 YS__WORLDFLAG__GetUpdateFlag(u8* dst);  // 0x001b8d60: definition moved into src/anon/unit_001b87a0.cpp
 
 // 001c11e0: moved to src/anon/unit_001c0638.cpp
-Slot64* func_001c11e0(void);
+Slot64* YS__SELECTOR__GetCurrent(void);
 
 // Clears an 8-word table; the original has a 3-nop pad in the loop (asm).
-void func_001c2b70(void);  // 0x001c2b70: definition moved into src/anon/unit_001c2b58.cpp
+void YS__HITMARK__Init(void);  // 0x001c2b70: definition moved into src/anon/unit_001c2b58.cpp
 
 // Deleting destructor: reset vtable, run base dtor, free.
 // 0x1c7c68: moved to src/anon/unit_001c7bc8.cpp
@@ -156,7 +156,7 @@ u8* func_0022f4f0(s32 id);  // 0x0022f4f0: definition moved into src/anon/unit_0
 
 void func_00232110(s16* p);  // 0x00232110: definition moved into src/anon/unit_00231500.cpp
 
-void func_002375b0(u8* o, s32 i, s32 j, s32 d);  // 0x002375b0: definition moved into src/anon/unit_00237068.cpp
+void YI__SPRITE__SetGroupH(u8* o, s32 i, s32 j, s32 d);  // 0x002375b0: definition moved into src/anon/unit_00237068.cpp
 
 void func_00241568(void);  // 0x00241568: definition moved into src/anon/unit_0023f5b8.cpp
 

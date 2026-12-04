@@ -69,7 +69,7 @@ void func_00138c68(W1630Sprite *, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii"
 void func_00138c40(W1630Sprite *, s32, s32) asm("_ZN2dk6Sprite6setPosEii");
 void YI__SEQUENCE__Init(W1630Seq *, u32, void *);
 void func_00239c38(W1630Seq *, s32) asm("_ZN2YI8SEQUENCE14SetNumberForceEi");
-void func_0023acd8(W1630Seq *);
+void YI__SEQUENCE__Control(W1630Seq *);
 s32 func_0023a950(W1630Seq *) asm("_ZN2YI8SEQUENCE10GetActiveXEv");
 s32 func_0023a988(W1630Seq *) asm("_ZN2YI8SEQUENCE10GetActiveYEv");
 s32 func_0023aa78(W1630Seq *) asm("_ZN2YI8SEQUENCE10GetParamCrEv");

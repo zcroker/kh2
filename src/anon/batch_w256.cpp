@@ -34,9 +34,9 @@ u32 getselpos_w256(s32) asm("_ZN2Tz5CmTop12GetSelectPosEi");
 s32 getitemtbl_w256(s32) asm("_ZN2Tz9CmAbility10GetItemTblEi");
 void func_0027aed8(u32, s32*, s32*);
 s32 Tz__CmAbility__Cur2AbiltyType(void);  // check_state16_then_loop
-I27* func_00273180(s32, s32);  // state_dispatch_2_3
+I27* Tz__CmCustom__GetFriendInfo(s32, s32);  // state_dispatch_2_3
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32);
-void func_0027b248(s32);
+void Tz__CmAbility__UpdateGauge(s32);
 void Tz__CmAbility__SetIndiAbilityDefaultPos(void);  // 0x0027afe0: definition moved into src/anon/unit_0027a6d8.cpp
 
 

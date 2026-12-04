@@ -15,6 +15,6 @@ void func_0021f060(S21f620*);
 extern u8 D_01d9e360;
 extern M21f620 D_01d9e840;
 /* Draw a strip of sprites along a line: per entry, step the position, fade the alpha
-   and scale the sprite matrix, then submit it (sibling of func_0021fa28). */
+   and scale the sprite matrix, then submit it (sibling of KeLnsArnd_Draw). */
 void func_0021f620(A21f620* a, s32 id);  // 0x0021f620: definition moved into src/anon/unit_0021e988.cpp
 }

@@ -10,8 +10,8 @@ struct Mgr { u8 p[0x80]; El* arr; };
 struct Obj { u8 p[4]; s32 owner; };
 struct X { u8 p[0xc]; s32 idx; s32 o16; u8 q[4]; s32 o24; };
 extern Mgr* D_01d9e6e0 asm("D_01d9e6e0");
-Obj* func_001e7a98(Mgr*, El*) asm("func_001e7a98");
-void func_002226b8(void*, V4*) asm("func_002226b8");
+Obj* pppCreatePObject(Mgr*, El*) asm("pppCreatePObject");
+void KeVu0CopyVecXYZ(void*, V4*) asm("KeVu0CopyVecXYZ");
 s32 func_001f6868(V4*, f32*) asm("func_001f6868");
 f32 func_00222978(f32) asm("func_00222978");
 void func_001f69c0(s32 a, X* x, s16* v) asm("func_001f69c0");
@@ -19,7 +19,7 @@ void func_001f69c0(s32 a, X* x, s16* v) {
     Mgr* m = D_01d9e6e0;
     Obj* o = 0;
     El* el = &m->arr[x->idx];
-    if (el) { o = func_001e7a98(m, el); o->owner = a; }
+    if (el) { o = pppCreatePObject(m, el); o->owner = a; }
     V4 p;
     f32 ang;
     u8* d = (u8*)o + x->o16 + 160;
@@ -27,7 +27,7 @@ void func_001f69c0(s32 a, X* x, s16* v) {
     p.y = v[1];
     p.z = v[2];
     p.w = 1.0f;
-    func_002226b8(d, &p);
+    KeVu0CopyVecXYZ(d, &p);
     f32 y = p.y;
     f32 px = p.x;
     s32* r = (s32*)((u8*)o + x->o24 + 160);
@@ -50,10 +50,10 @@ extern u32 D_01d9ea9c asm("D_01d9ea9c");
 extern u32 D_01d9eab4 asm("D_01d9eab4");
 extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 void func_001f69c0(void) asm("func_001f69c0");
-void func_0021ee48(u8*, u8*, void*, u8*, s16, u8, u8) asm("func_0021ee48");
+void KeBornRnd2(u8*, u8*, void*, u8*, s16, u8, u8) asm("KeBornRnd2");
 /*TARGET 001f6b68*/
-void func_001f6b68(u8* base, u8* in, u8* desc) asm("func_001f6b68");
-void func_001f6b68(u8* base, u8* in, u8* desc)
+void pppKeBornRnd6(u8* base, u8* in, u8* desc) asm("pppKeBornRnd6");
+void pppKeBornRnd6(u8* base, u8* in, u8* desc)
 {
     if (D_01d9eab4) return;
     if (D_01d9ea9c) return;
@@ -64,7 +64,7 @@ void func_001f6b68(u8* base, u8* in, u8* desc)
         q[2] = in[7];
         if (*(s32*)(in + 12) == -1) return;
         if (*(s32*)(in + 20) == -1) return;
-        func_0021ee48(base, in, (void*)func_001f69c0, q, *(s16*)(in + 4), in[8], in[6]);
+        KeBornRnd2(base, in, (void*)func_001f69c0, q, *(s16*)(in + 4), in[8], in[6]);
     }
     q[2]--;
 }
@@ -93,8 +93,8 @@ struct X_w1970 { u8 p[4]; u8 n; u8 q[3]; s32 idx; s32 off; };
 struct Cf_w1970 { s32 o0; s32 o4; };
 struct Y_w1970 { u8 p[0xc]; Cf_w1970* c; };
 struct Sl_w1970 { void* p; u8 q[4]; f32 f; };
-Obj_w1970* func_001e7a98(Mgr_w1970*, El_w1970*) asm("func_001e7a98");
-void func_002226b8(void*, void*) asm("func_002226b8");
+Obj_w1970* pppCreatePObject(Mgr_w1970*, El_w1970*) asm("pppCreatePObject");
+void KeVu0CopyVecXYZ(void*, void*) asm("KeVu0CopyVecXYZ");
 void func_00222750(void*, V4_w1970*, V4_w1970*) asm("func_00222750");
 void sceVu0SubVector(V4_w1970*, void*, V4_w1970*) asm("sceVu0SubVector");
 void sceVu0ScaleVector(f32, V4_w1970*, V4_w1970*) asm("sceVu0ScaleVector");
@@ -102,14 +102,14 @@ void sceVu0CopyVector(V4_w1970*, void*) asm("sceVu0CopyVector");
 static inline u8* getp_w1970(Mgr_w1970* m, s32 a, X_w1970* x) {
     Obj_w1970* v = 0;
     El_w1970* el = &m->arr[x->idx];
-    if (el) { v = func_001e7a98(m, el); v->owner = a; }
+    if (el) { v = pppCreatePObject(m, el); v->owner = a; }
     return (u8*)v + x->off + 0xa0;
 }
 /*TARGET 001f6c58*/
 void KeBornPtCmlp(s32 a, X_w1970* x, Y_w1970* y) asm("KeBornPtCmlp");
 void KeBornPtCmlp(s32 a, X_w1970* x, Y_w1970* y) {
     u8* s3 = getp_w1970(D_01d9e6e0, a, x);
-    func_002226b8(s3, (u8*)a + y->c->o4 + 0xa0);
+    KeVu0CopyVecXYZ(s3, (u8*)a + y->c->o4 + 0xa0);
     Sl_w1970* s = (Sl_w1970*)((u8*)a + y->c->o0 + 0xa0);
     if (s->p == 0) {
         s->f = 1.0f / (f32)(x->n + 1);

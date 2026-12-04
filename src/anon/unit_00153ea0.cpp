@@ -33,9 +33,9 @@ void func_00153cc8(u32, u32, u32, u32, u32) asm("func_00153cc8");
 u32 func_0016c060(...) asm("func_0016c060");
 void func_00154100(u32, u32, u32) asm("func_00154100");
 u32 YI__IMAGE__Init(...) asm("YI__IMAGE__Init");
-void func_00236410(u32, u32) asm("func_00236410");
-void func_00236428(u32, u32) asm("func_00236428");
-void func_002367c8(u32) asm("func_002367c8");
+void YI__IMAGE__SetTexBP(u32, u32) asm("YI__IMAGE__SetTexBP");
+void YI__IMAGE__SetClutBP(u32, u32) asm("YI__IMAGE__SetClutBP");
+void YI__IMAGE__InitLoadImage(u32) asm("YI__IMAGE__InitLoadImage");
 u32 func_00154288(u32, u32) asm("func_00154288");
 void func_00154af0(u32) asm("func_00154af0");
 void dk__GAUGE_ENEMY__cure(u32, u32) asm("dk__GAUGE_ENEMY__cure");
@@ -137,7 +137,7 @@ void YI__SEQUENCE__SetScaleX(u8*, f32) asm("YI__SEQUENCE__SetScaleX");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 void dk__Sprite__create(u8*, s32, u32, u32, s32, s32) asm("dk__Sprite__create");
 void YI__IMAGE__Init(u8*, u32) asm("YI__IMAGE__Init");
-void func_002367c8(u8*) asm("func_002367c8");
+void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 s32 func_001541d8(u8*, u32*, u32) asm("func_001541d8");
 u32 func_00154288(u8*, u32, u32) asm("func_00154288");
 void dk__Sprite__create(u8*, u32, u32, u8*, u32, u32) asm("dk__Sprite__create");
@@ -158,7 +158,7 @@ f32 func_0017ce10(f32) asm("func_0017ce10");
 void YI__IMAGE__Init(u8*, u32) asm("YI__IMAGE__Init");
 s32 func_0013a9d0(void) asm("func_0013a9d0");
 void YI__IMAGE__ClutGray(u8*, f32) asm("YI__IMAGE__ClutGray");
-void func_002367c8(u8*) asm("func_002367c8");
+void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 void dk__Sprite__create(u8*, u32, u32, u8*, u32, u32) asm("dk__Sprite__create");
 void func_001395a8(u8*) asm("func_001395a8");
 void func_00139598(u8*) asm("func_00139598");
@@ -190,7 +190,7 @@ void dk__FACE__createSummon(u8* p, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1)
     u8* q = p + 416;
     YI__IMAGE__Init(q, a3);
     if (func_0013a9d0()) YI__IMAGE__ClutGray(q, 1.0f);
-    func_002367c8(q);  // obj_dispatch_bitfield64
+    YI__IMAGE__InitLoadImage(q);  // obj_dispatch_bitfield64
     dk__Sprite__create(p, a1, a2, q, t0, t1);
     p[836] = 1;
 }
@@ -201,8 +201,8 @@ namespace src3 {
 extern s32 D_0034a7d8[] asm("D_0034a7d8");
 extern s32 D_0034a7e8[] asm("D_0034a7e8");
 u32 func_0013d7e0(void*) asm("func_0013d7e0");
-s32 func_00236490(u32) asm("func_00236490");
-s32 func_002364f8(u32) asm("func_002364f8");
+s32 YI__IMAGE__GetTexSize(u32) asm("YI__IMAGE__GetTexSize");
+s32 YI__IMAGE__GetClutSize(u32) asm("YI__IMAGE__GetClutSize");
 
 }
 
@@ -217,8 +217,8 @@ void func_00154100(u8* p, s32* a, s32* b) {
         *b += D_0034a7e8[i];
     }
     u32 o = func_0013d7e0(p);
-    *a += func_00236490(o) + 13568;
-    *b += func_002364f8(o) + 10240;
+    *a += YI__IMAGE__GetTexSize(o) + 13568;
+    *b += YI__IMAGE__GetClutSize(o) + 10240;
 }
 }
 
@@ -244,9 +244,9 @@ u32 func_001541d8(u32 a0, u32 a1, u32 a2) {
             u32 s0 = s1 + 416;
             func_00154100(s1, p1, p2);
             YI__IMAGE__Init(s0, tmp0);
-            func_00236410(s0, tmp1);  // obj_set4_then_call
-            func_00236428(s0, tmp2);  // obj_set32_then_call
-            func_002367c8(s0);  // obj_dispatch_bitfield64
+            YI__IMAGE__SetTexBP(s0, tmp1);  // obj_set4_then_call
+            YI__IMAGE__SetClutBP(s0, tmp2);  // obj_set32_then_call
+            YI__IMAGE__InitLoadImage(s0);  // obj_dispatch_bitfield64
             *(u8*)(s1 + 836) = (u8)s2;
             return 1;
         }

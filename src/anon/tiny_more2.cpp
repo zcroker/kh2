@@ -77,13 +77,13 @@ u32 func_001bdfe0(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001bdfe0: definition moved
 
 void func_001bf100(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001bf100: definition moved into src/anon/unit_001bc568.cpp
 
-void func_001d56f0(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001d56f0: definition moved into src/anon/unit_001d4f40.cpp
+void YS__SINGLETON_SE__SINGLETON_SE(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001d56f0: definition moved into src/anon/unit_001d4f40.cpp
 
 void func_001e2b50(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001e2b50: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_001e7070(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001e7070: definition moved into src/anon/unit_001e0cb8.cpp
+void pppSetReferencePos(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001e7070: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_001e7088(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001e7088: definition moved into src/anon/unit_001e0cb8.cpp
+void pppSetReferenceMatrix(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x001e7088: definition moved into src/anon/unit_001e0cb8.cpp
 
 f32 func_001ed130(f32 a0,f32 a1,u32 a2,u32 a3);  // 0x001ed130: definition moved into src/anon/unit_001ec098.cpp
 
@@ -97,7 +97,7 @@ u32 func_0021e988(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0021e988: definition moved
 
 u32 func_0021e998(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0021e998: definition moved into src/anon/unit_0021e988.cpp
 
-void func_002248f8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002248f8: definition moved into src/anon/unit_00224780.cpp
+void sa__MUSICAL__addScore(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x002248f8: definition moved into src/anon/unit_00224780.cpp
 
 void func_0022d3a8(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0022d3a8: definition moved into src/anon/unit_0022d358.cpp
 

@@ -3,7 +3,7 @@ extern "C" {
 extern void* D_0035f200;
 s32 func_00242848(s32);
 void Tz__Jiminy__LoadData(s32);
-void func_00275b60();
+void Tz__Jiminy__SetLoopMainFrame();
 void Tz__Jiminy__SetParentSeqNum(s32, s32);
 s32 func_00276358();
 s32 func_00276368();
@@ -53,15 +53,15 @@ extern s32 D_0035f03c;
 O26c* func_00287dc0(void);
 s32 func_00139d78(O26c*);
 void func_0023d808(O26c*, s32);
-void func_0023ebd0(O26c*, s32);
+void Tz__MenuObj__SetSyncPos(O26c*, s32);
 s32 func_00281128(s32, s32);
 void func_00138c78(void*, s32*, s32*);
-void func_0023dd28(O26c*, s32, s32, s32);
-void func_0023e738(O26c*, s32, s32, s32);
+void Tz__MenuObj__SetProjectionPos(O26c*, s32, s32, s32);
+void Tz__MenuObj__SetAdjustPos(O26c*, s32, s32, s32);
 void func_0023e9c8(O26c*, s32, void*);
 s32 func_0026d8c0(s32);
 s32 func_00281538(s32, s32);
-s32 func_0023ec18(O26c*, s32);
+s32 Tz__MenuObj__isActive(O26c*, s32);
 s32 func_002811e0(s32, s32);
 s32 func_00281238(s32, s32);
 void func_0023e858(f32, O26c*, s32);
@@ -70,11 +70,11 @@ void func_0023e8d8(f32, O26c*, s32);
 s32 func_002811b0(s32, s32);
 void Tz__MenuObj__SetHidePartAll(O26c*, s32, s32, s32);
 void func_0023eac0(O26c*, s32, s32);
-void func_0023e958(O26c*, s32, s32, s32, s32, s32);
+void Tz__MenuObj__SetColor(O26c*, s32, s32, s32, s32, s32);
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32);
-void func_0023e9e0(O26c*, s32, void*);
+void Tz__MenuObj__SetDelaySprite(O26c*, s32, void*);
 
-void func_0026c140(void);  // 0x0026c140: definition moved into src/anon/unit_0026c140.cpp
+void Tz__CmParty__SetupPartyObj(void);  // 0x0026c140: definition moved into src/anon/unit_0026c140.cpp
 
 extern void* D_0035f01c;
 extern void* D_0035f018;
@@ -87,8 +87,8 @@ void func_00281c50();
 void func_00291288(void*);
 void func_00262cb8();
 void func_002631f8();
-void func_0025ffd0();
-void func_00261000();
+void Tz__CmItem__SetupStock();
+void Tz__CmItem__SetupItemUseParty();
 void func_00257718(s32);
 s32 func_00262f18();
 void func_00262f58();
@@ -104,6 +104,6 @@ void func_00281d48();
 void func_00281e20();
 extern char D_002638e0[];
 
-void func_00260ce0(void);  // 0x00260ce0: definition moved into src/anon/unit_0025f6b8.cpp
+void Tz__CmItem__CtrlItemUse(void);  // 0x00260ce0: definition moved into src/anon/unit_0025f6b8.cpp
 
 }

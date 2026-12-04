@@ -42,10 +42,10 @@ struct Mv {
 };
 struct G1f34 { f32 a, b; };
 extern G1f34* D_00351f34;
-s32 func_001ca448(Mv*);  // type_is_16_44_161
+s32 YS__ACTION_LIGHTCYCLE__IsRun(Mv*);  // type_is_16_44_161
 void YS__ACTION_LIGHTCYCLE__CheckCrash(Mv*);
 void func_0017f540(u8*, s32, f32, f32);
-void func_001c9ee8(void* self, Mv* m);  // 0x001c9ee8: definition moved into src/anon/unit_001c9ea0.cpp
+void YS__ACTION_LIGHTCYCLE__control(void* self, Mv* m);  // 0x001c9ee8: definition moved into src/anon/unit_001c9ea0.cpp
 }
 
 static inline QWord Sub(const QWord& a, const QWord& b)
@@ -64,14 +64,14 @@ extern "C" {
 extern s32 D_01d498b0;
 extern QWord D_00352a60;
 extern QWord D_01d49870;
-void func_001dbb38(void);
+void YS__CROWDOBJ__LeaveSomebody(void);
 s32 func_00197920(void);
 s32 func_001c5f78(void);
 void* YS__OBJ__Each(void*);
 s32 func_0016a020(void*);
-s32 func_001dbe78(void*, QWord*);
+s32 YS__CROWDEFFECT__appear_obj(void*, QWord*);
 struct Ob { QWord pos; u8 pad[72]; s32 x58; };
-s32 func_001c5f90(Ob* o);  // 0x001c5f90: definition moved into src/anon/unit_001c5b90.cpp
+s32 YS__CROWD_M_EX760__AppearObj(Ob* o);  // 0x001c5f90: definition moved into src/anon/unit_001c5b90.cpp
 }
 
 extern "C" {

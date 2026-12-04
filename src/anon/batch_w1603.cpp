@@ -39,7 +39,7 @@ extern Group* D_0035f248;
 extern s8 D_0035f24c;
 extern s8 D_0035f24d;
 extern s8 D_0035f24e;
-void func_0027dd18(void);  // 0x0027dd18: definition moved into src/anon/unit_0027d2e8.cpp
+void Tz__SimpleStat__Exit(void);  // 0x0027dd18: definition moved into src/anon/unit_0027d2e8.cpp
 }
 }
 

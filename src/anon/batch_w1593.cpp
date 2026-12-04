@@ -24,7 +24,7 @@ MenuMode1593* getMenuMode1593() asm("_Z11getMenuModev");
 s32 TASK_MANAGER__hasTask(u32, u32);
 void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32);
 void func_001039f8();
-void func_002530c8();
+void Tz__CampMenu__InitPriority();
 void func_00258a30();
 void func_00287ad0();
 s32 func_00287db0();

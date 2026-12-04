@@ -3202,3 +3202,1237 @@ addr	name	source	confidence	reason
 00366ad0	kernel_SetAlarm	opus-helper	likely	kernel-mode SetAlarm patch: allocates id bit, inserts alarm (T3_COUNT 0xb0001800)
 00366c10	kernel_ReleaseAlarm	opus-helper	likely	kernel-mode ReleaseAlarm patch: removes alarm by id, frees id bit, rearms or stops T3
 00366df8	kernel_alarm_handler	opus-helper	likely	kernel alarm interrupt: pops due alarms, calls each callback with its gp, rearms T3
+001afae0	YS__VOICE__ReadEnd	opus-helper	likely	E3 med YS::VOICE::ReadEnd(); neighbours+callees agree
+001afe30	YS__VOICE__GetBank	opus-helper	likely	E3 sim-rerun-med YS::VOICE::GetBank(int); neighbours+callees agree
+001afee8	YS__VOICE__GetPartyNum	opus-helper	likely	E3 med YS::VOICE::GetPartyNum(int, int); neighbours+callees agree
+001aff90	YS__VOICE__GetTableNum	opus-helper	likely	E3 sim-low YS::VOICE::GetTableNum(int, int, int, int*); neighbours+callees agree
+001b0210	YS__VOICE__request	opus-helper	likely	E3 sim-low YS::VOICE::request(int, int, YS::OBJ*); neighbours+callees agree
+001b0320	YS__VOICE__is_play	opus-helper	likely	E3 sim-sib-med YS::VOICE::is_play(); neighbours+callees agree
+001b0370	YS__VOICE_IOP__play	opus-helper	likely	E3 sim-vt-med YS::VOICE_IOP::play(int, kn::FVector const&); neighbours+callees agree
+001b0448	YS__LOOKAT__set_bone	opus-helper	likely	E3 sim-med YS::LOOKAT::set_bone(YS::OBJ*); neighbours+callees agree
+001b0498	YS__LOOKAT__is_exec	opus-helper	likely	E3 med YS::LOOKAT::is_exec(); neighbours+callees agree
+001b0580	YS__LOOKAT__make_to_face	opus-helper	likely	E3 med YS::LOOKAT::make_to_face(); neighbours+callees agree
+001b0728	YS__LOOKAT__start	opus-helper	likely	E3 sim-med YS::LOOKAT::start(kn::FVector const&, float, unsigned int); neighbours+callees agree
+001b0798	YS__LOOKAT__start_2	opus-helper	likely	E3 sim-med YS::LOOKAT::start(YS::OBJ*, float, unsigned int); neighbours+callees agree
+001b0858	YS__LOOKAT__start_dir	opus-helper	likely	E3 med YS::LOOKAT::start_dir(kn::FVector const&, float, unsigned int); neighbours+callees agree
+001b0940	YS__LOOKAT__set_pos_limit_can_look	opus-helper	likely	E3 med YS::LOOKAT::set_pos_limit_can_look(kn::FVector const&); neighbours+callees agree
+001b1100	YS__OBJ__can_look_2	opus-helper	likely	E3 med YS::OBJ::can_look(kn::FVector const&); neighbours+callees agree
+001b1328	YS__OBJ__can_look	opus-helper	likely	E3 med YS::OBJ::can_look(YS::OBJ*); neighbours+callees agree
+001b1360	YS__LOOKAT__Replace	opus-helper	likely	E3 med YS::LOOKAT::Replace(YS::OBJ*, YS::OBJ*); neighbours+callees agree
+001b14d8	YS__LIGHT__Init	opus-helper	likely	E3 sim-med YS::LIGHT::Init(); neighbours+callees agree
+001b1a30	YS__LIGHT__Create	opus-helper	likely	E3 sim-med YS::LIGHT::Create(YS::LIGHT::TYPE); neighbours+callees agree
+001b1ab8	YS__LIGHT__destroy	opus-helper	likely	E3 sim-low YS::LIGHT::destroy(); neighbours+callees agree
+001b1bb8	YS__LIGHT__set_color	opus-helper	likely	E3 sim-rerun-high YS::LIGHT::set_color(int, int, int, float, int); neighbours+callees agree
+001b1e58	YS__ITEMPIC__Init	opus-helper	likely	E3 med YS::ITEMPIC::Init(void*); neighbours+callees agree
+001b1e80	YS__ITEMPIC__ReadImage	opus-helper	likely	E3 med YS::ITEMPIC::ReadImage(int); neighbours+callees agree
+001b1fc8	YS__ITEMPIC__CanGetImageData	opus-helper	likely	E3 med YS::ITEMPIC::CanGetImageData(int); neighbours+callees agree
+001b1ff0	YS__ITEMPIC__GetImageData	opus-helper	likely	E3 sim-sib-med YS::ITEMPIC::GetImageData(int); neighbours+callees agree
+001b2028	YS__ITEMPIC__FreeImageData	opus-helper	likely	E3 sim-sib-med YS::ITEMPIC::FreeImageData(void*); neighbours+callees agree
+001b20f0	YS__ACTION_HOP__start	opus-helper	likely	E3 sim-med YS::ACTION_HOP::start(YS::OBJ*); neighbours+callees agree
+001b2210	YS__OBJ__prepare_hop	opus-helper	likely	E3 sim-low YS::OBJ::prepare_hop(kn::FVector const&, float, float); neighbours+callees agree
+001b2780	YS__ACTION_CARPET__jump	opus-helper	sure	E3 sim-sandwich YS::ACTION_CARPET::jump(YS::OBJ*, kn::FVector const&); neighbours+callees agree
+001b27c0	YS__ACTION_CARPET__jump_height	opus-helper	sure	E3 sim-sandwich YS::ACTION_CARPET::jump_height(YS::OBJ*, float); neighbours+callees agree
+001b2b58	YS__ACTION_CARPET__calc_movement	opus-helper	likely	E3 sim-low YS::ACTION_CARPET::calc_movement(YS::OBJ*); neighbours+callees agree
+001b2c48	YS__ACTION_CARPETBLOW__calc_movement	opus-helper	likely	E3 sim-low YS::ACTION_CARPETBLOW::calc_movement(YS::OBJ*); neighbours+callees agree
+001b2cf8	YS__ACTION_CARPETJUMP__land	opus-helper	likely	E3 sim-med YS::ACTION_CARPETJUMP::land(YS::OBJ*); neighbours+callees agree
+001b2d10	YS__ACTION_CARPETJUMP__CheckLand	opus-helper	likely	E3 sim-rerun-med YS::ACTION_CARPETJUMP::CheckLand(YS::OBJ*, kn::FVector&); neighbours+callees agree
+001b2f10	YS__OBJOCC__Init	opus-helper	likely	E3 med YS::OBJOCC::Init(); neighbours+callees agree
+001b2f38	YS__OBJOCC__init	opus-helper	likely	E3 med YS::OBJOCC::init(void*, bool); neighbours+callees agree
+001b3018	YS__OBJOCC__dtor	opus-helper	likely	E3 sim-high YS::OBJOCC::~OBJOCC(); neighbours+callees agree
+001b3118	YS__OBJOCC__set_matrix	opus-helper	likely	E3 med YS::OBJOCC::set_matrix(YS::OBJ*); neighbours+callees agree
+001b3388	YS__OBJOCC__RIDE__check	opus-helper	likely	E3 med YS::OBJOCC::RIDE::check(dk::ObjOcc*); neighbours+callees agree
+001b3c58	YS__PIERROT__dup_sheet	opus-helper	likely	E3 med YS::PIERROT::dup_sheet(int); neighbours+callees agree
+001b3cb0	YS__PIERROT__set_attacker	opus-helper	likely	E3 med YS::PIERROT::set_attacker(YS::OBJ*); neighbours+callees agree
+001b3d00	YS__PIERROT___OVR_exec_damage	opus-helper	likely	E3 med YS::PIERROT::_OVR_exec_damage(YS::DAMAGE*); neighbours+callees agree
+001b4198	YS__PIERROT__AddExp	opus-helper	likely	E3 med YS::PIERROT::AddExp(YS::ENEMYPARAM const*, YS::OBJ*, kn::FVector const&); neighbours+callees agree
+001b4340	YS__LIMIT__ExecTask	opus-helper	likely	E3 med YS::LIMIT::ExecTask(TASK*); neighbours+callees agree
+001b43e0	YS__LIMIT__Finalizer	opus-helper	likely	E3 med YS::LIMIT::Finalizer(TASK*); neighbours+callees agree
+001b4430	YS__LIMIT__Start	opus-helper	likely	E3 med YS::LIMIT::Start(int, YS::PLAYER*); neighbours+callees agree
+001b4c48	YS__LIMIT__set_image	opus-helper	likely	E3 sim-med YS::LIMIT::set_image(YS::IMAGE_DATA&, char const*); neighbours+callees agree
+001b4dd0	YS__LIMIT__dtor	opus-helper	likely	E3 sim-high YS::LIMIT::~LIMIT(); neighbours+callees agree
+001b50b0	YS__LIMIT__motion_start	opus-helper	likely	E3 med YS::LIMIT::motion_start(YS::OBJ*, int, float); neighbours+callees agree
+001b50e0	YS__LIMIT__camera_start	opus-helper	likely	E3 med YS::LIMIT::camera_start(char const*, float, bool); neighbours+callees agree
+001b5250	YS__LIMIT__exec	opus-helper	likely	E3 med YS::LIMIT::exec(bool); neighbours+callees agree
+001b5460	YS__LIMIT__destroy	opus-helper	likely	E3 med YS::LIMIT::destroy(); neighbours+callees agree
+001b5680	YS__LIMIT__is_add_time	opus-helper	likely	E3 med YS::LIMIT::is_add_time(); neighbours+callees agree
+001b57f8	YS__LIMIT__reset_special_command	opus-helper	likely	E3 med YS::LIMIT::reset_special_command(); neighbours+callees agree
+001b58f0	YS__LIMIT__start_effect	opus-helper	likely	E3 sim-med YS::LIMIT::start_effect(int, int, YS::OBJ*); neighbours+callees agree
+001b5a60	YS__LIMIT__PlayVoice	opus-helper	likely	E3 sim-low YS::LIMIT::PlayVoice(int, int, YS::OBJ*); neighbours+callees agree
+001b5ab0	YS__LIMIT__ComboHit	opus-helper	likely	E3 sim-low YS::LIMIT::ComboHit(); neighbours+callees agree
+001b5af0	YS__LIMIT__GetExecCommand	opus-helper	likely	E3 sim-low YS::LIMIT::GetExecCommand(); neighbours+callees agree
+001b5ce8	YS__CHANGEIN__CHANGEIN	opus-helper	likely	E3 med YS::CHANGEIN::CHANGEIN(int, YS::FRIEND*, int); neighbours+callees agree
+001b5cf8	YS__CHANGEIN__exec	opus-helper	likely	E3 med YS::CHANGEIN::exec(TASK*); neighbours+callees agree
+001b5f68	YS__CHANGEIN__Thread	opus-helper	likely	E3 med YS::CHANGEIN::Thread(TASK*); neighbours+callees agree
+001b6038	YS__CHANGEIN__Stop	opus-helper	likely	E3 med YS::CHANGEIN::Stop(); neighbours+callees agree
+001b6ab8	YS__CHANGEFORM__dtor	opus-helper	likely	E3 med YS::CHANGEFORM::~CHANGEFORM(); neighbours+callees agree
+001b6b10	YS__CHANGEFORM__Start	opus-helper	likely	E3 med YS::CHANGEFORM::Start(YS::SORA*, int); neighbours+callees agree
+001b6bd8	YS__CHANGEFORM__Capture	opus-helper	likely	E3 med YS::CHANGEFORM::Capture(YS::SORA*, unsigned int); neighbours+callees agree
+001b6d00	YS__CHANGEFORM__End	opus-helper	likely	E3 med YS::CHANGEFORM::End(); neighbours+callees agree
+001b6dd0	YS__OBJ__prepare_flyjump	opus-helper	likely	E3 sim-med YS::OBJ::prepare_flyjump(kn::FVector const&); neighbours+callees agree
+001b6f48	YS__ACTION_FLYJUMP__calc_movement	opus-helper	likely	E3 sim-sandwich YS::ACTION_FLYJUMP::calc_movement(YS::OBJ*); neighbours+callees agree
+001b6f88	YS__ACTION_FLYJUMP__land	opus-helper	likely	E3 sim-med YS::ACTION_FLYJUMP::land(YS::OBJ*); neighbours+callees agree
+001b7038	YS__LEVELUP__CanAddExp	opus-helper	likely	E3 med YS::LEVELUP::CanAddExp(); neighbours+callees agree
+001b72c0	YS__LEVELUP__exec	opus-helper	likely	E3 med YS::LEVELUP::exec(int, int, int) const; neighbours+callees agree
+001b73e8	YS__LEVELUP__get_ap	opus-helper	likely	E3 med YS::LEVELUP::get_ap(int) const; neighbours+callees agree
+001b77d0	YS__OBJPART__GetMessageId	opus-helper	sure	E3 sim-sandwich YS::OBJPART::GetMessageId(int); neighbours+callees agree
+001b77e8	YS__OBJPART__GetTargetCommand	opus-helper	sure	E3 sim-sandwich YS::OBJPART::GetTargetCommand(int); neighbours+callees agree
+001b7800	YS__OBJPART__GetChangeinCommand	opus-helper	sure	E3 sim-sandwich YS::OBJPART::GetChangeinCommand(int); neighbours+callees agree
+001b78b8	YS__OBJCLSN__free	opus-helper	likely	E3 sim-med YS::OBJCLSN::free(); neighbours+callees agree
+001b78d0	YS__OBJCLSN__set	opus-helper	likely	E3 med YS::OBJCLSN::set(); neighbours+callees agree
+001b7958	YS__OBJCLSN__make_space	opus-helper	likely	E3 sim-med YS::OBJCLSN::make_space(YS::COLLISION const&); neighbours+callees agree
+001b7998	YS__OBJCLSN__check_collision	opus-helper	likely	E3 med YS::OBJCLSN::check_collision(YS::COLLISION const&); neighbours+callees agree
+001b7a18	YS__OBJCLSN__check	opus-helper	likely	E3 sim-low YS::OBJCLSN::check(YS::OBJCLSN*, kn::FVector&); neighbours+callees agree
+001b8318	YS__LIBRETTO__Read	opus-helper	likely	E3 med YS::LIBRETTO::Read(); neighbours+callees agree
+001b83f0	YS__LIBRETTO__init	opus-helper	likely	E3 sim-low YS::LIBRETTO::init(int, bool (*)(YS::CODE const*, YS::LIBRETTO*)); neighbours+callees agree
+001b84b8	YS__LIBRETTO__exec	opus-helper	likely	E3 sim-rerun-med YS::LIBRETTO::exec(TASK*); neighbours+callees agree
+001b86e0	YS__LIBRETTO__Free	opus-helper	likely	E3 sim-sib-med YS::LIBRETTO::Free(YS::LIBRETTO*); neighbours+callees agree
+001b8800	YS__WORLDFLAG__Get	opus-helper	likely	E3 sim-sib-high YS::WORLDFLAG::Get(int); neighbours+callees agree
+001b8838	YS__WORLDFLAG__Set	opus-helper	sure	E3 sim-low YS::WORLDFLAG::Set(int); neighbours+callees agree
+001b8988	YS__WORLDFLAG__exec	opus-helper	likely	E3 sim-sib-med YS::WORLDFLAG::exec(bool) const; neighbours+callees agree
+001b8c70	YS__WORLDFLAG__CodeParser	opus-helper	likely	E3 sim-med YS::WORLDFLAG::CodeParser(YS::CODE const*, void*); neighbours+callees agree
+001b8d60	YS__WORLDFLAG__GetUpdateFlag	opus-helper	likely	E3 sim-low YS::WORLDFLAG::GetUpdateFlag(unsigned char*); neighbours+callees agree
+001b8e00	YS__WORLDFLAG__ClearGumiStage	opus-helper	likely	E3 sim-low YS::WORLDFLAG::ClearGumiStage(int); neighbours+callees agree
+001b8f10	YS__COMMAND_ELEM__can_decide	opus-helper	likely	E3 med YS::COMMAND_ELEM::can_decide(YS::OBJ*, YS::TARGET const*) const; neighbours+callees agree
+001b8ff8	YS__COMMAND_ELEM__is_invalid	opus-helper	likely	E3 sim-med YS::COMMAND_ELEM::is_invalid(YS::OBJ*) const; neighbours+callees agree
+001b92d0	YS__OBJ__ExecAllTask	opus-helper	likely	E3 med YS::OBJ::ExecAllTask(TASK*); neighbours+callees agree
+001b92f8	YS__OBJ__ExecAllTaskFinalizer	opus-helper	likely	E3 med YS::OBJ::ExecAllTaskFinalizer(TASK*); neighbours+callees agree
+001b9380	YS__OBJ__link	opus-helper	likely	E3 sim-low YS::OBJ::link(); neighbours+callees agree
+001b9420	YS__OBJ__sys_exec	opus-helper	likely	E3 med YS::OBJ::sys_exec(); neighbours+callees agree
+001b9880	YS__OBJ__DestroyTask	opus-helper	likely	E3 sim-low YS::OBJ::DestroyTask(TASK*); neighbours+callees agree
+001b99d0	YS__OBJ__CalcMotion	opus-helper	likely	E3 med YS::OBJ::CalcMotion(); neighbours+callees agree
+001b9ee8	YS__OBJ__Hide	opus-helper	likely	E3 sim-rerun-med YS::OBJ::Hide(int); neighbours+callees agree
+001b9f80	YS__OBJ__Show	opus-helper	likely	E3 sim-rerun-med YS::OBJ::Show(int); neighbours+callees agree
+001bae08	YS__MISSION__ReadRequest	opus-helper	likely	E3 med YS::MISSION::ReadRequest(); neighbours+callees agree
+001bae38	YS__MISSION__activate	opus-helper	likely	E3 med YS::MISSION::activate(); neighbours+callees agree
+001bb090	YS__MISSION__exec	opus-helper	likely	E3 med YS::MISSION::exec(); neighbours+callees agree
+001bb270	YS__MISSION__Init	opus-helper	likely	E3 med YS::MISSION::Init(); neighbours+callees agree
+001bb2c8	YS__MISSION__CodeParser	opus-helper	likely	E3 med YS::MISSION::CodeParser(YS::CODE const*, void*); neighbours+callees agree
+001bb438	YS__MISSION__Activate	opus-helper	likely	E3 med YS::MISSION::Activate(); neighbours+callees agree
+001bb958	YS__MISSION__ShowInformation	opus-helper	sure	E3 sim-low YS::MISSION::ShowInformation(int); neighbours+callees agree
+001bba30	YS__MISSION__ShowHelp	opus-helper	likely	E3 med YS::MISSION::ShowHelp(); neighbours+callees agree
+001bbb08	YS__MISSION__GetCurrentId	opus-helper	likely	E3 sim-rerun-med YS::MISSION::GetCurrentId(); neighbours+callees agree
+001bbba8	YS__MISSION__Quit	opus-helper	likely	E3 sim-med YS::MISSION::Quit(int); neighbours+callees agree
+001bbf80	YS__MISSION__SetCountWarningSe	opus-helper	likely	E3 sim-rerun2-high YS::MISSION::SetCountWarningSe(int, int); neighbours+callees agree
+001bc568	YS__COMMAND_SLOT__CanDrive	opus-helper	likely	E3 med YS::COMMAND_SLOT::CanDrive(YS::COMMAND_ELEM const*, YS::PLAYER*); neighbours+callees agree
+001bc9e8	YS__COMMAND_MENU__exec	opus-helper	likely	E3 med YS::COMMAND_MENU::exec(); neighbours+callees agree
+001bcc28	YS__COMMAND_MENU__exec_shortcut	opus-helper	likely	E3 med YS::COMMAND_MENU::exec_shortcut(); neighbours+callees agree
+001bce90	YS__COMMAND_MENU__make_by_table	opus-helper	sure	E3 sim-low YS::COMMAND_MENU::make_by_table(YS::COMMAND_MENU::TABLE const*, unsigned int, YS::TARGET const*); neighbours+callees agree
+001bd370	YS__PLAYER_COMMAND__clear_menu	opus-helper	likely	E3 sim-rerun-med YS::PLAYER_COMMAND::clear_menu(); neighbours+callees agree
+001bd3e0	YS__PLAYER_COMMAND__override	opus-helper	likely	E3 med YS::PLAYER_COMMAND::override(int, int, YS::TARGET const&, int, int); neighbours+callees agree
+001bd418	YS__PLAYER_COMMAND__force_override	opus-helper	likely	E3 med YS::PLAYER_COMMAND::force_override(int, int, YS::TARGET const&, int, int); neighbours+callees agree
+001bd4e8	YS__PLAYER_COMMAND__override_top	opus-helper	likely	E3 med YS::PLAYER_COMMAND::override_top(int*, YS::TARGET const&); neighbours+callees agree
+001bd5b0	YS__PLAYER_COMMAND__open	opus-helper	likely	E3 med YS::PLAYER_COMMAND::open(int, bool); neighbours+callees agree
+001bd618	YS__PLAYER_COMMAND__close	opus-helper	likely	E3 med YS::PLAYER_COMMAND::close(bool); neighbours+callees agree
+001bd6a8	YS__PLAYER_COMMAND__exec	opus-helper	likely	E3 med YS::PLAYER_COMMAND::exec(); neighbours+callees agree
+001bd918	YS__PLAYER_COMMAND__decide_command	opus-helper	likely	E3 med YS::PLAYER_COMMAND::decide_command(YS::COMMAND_ELEM const*, YS::TARGET const*); neighbours+callees agree
+001bdab0	YS__PLAYER_COMMAND__close_submenu	opus-helper	likely	E3 med YS::PLAYER_COMMAND::close_submenu(); neighbours+callees agree
+001bdc88	YS__PLAYER_COMMAND__hide	opus-helper	likely	E3 sim-low YS::PLAYER_COMMAND::hide(); neighbours+callees agree
+001bdd20	YS__PLAYER_COMMAND__is_disable_item	opus-helper	likely	E3 med YS::PLAYER_COMMAND::is_disable_item(); neighbours+callees agree
+001bdd50	YS__PLAYER_COMMAND__check_alpha	opus-helper	likely	E3 med YS::PLAYER_COMMAND::check_alpha(); neighbours+callees agree
+001be060	YS__FIELD_COMMAND___exec	opus-helper	likely	E3 med YS::FIELD_COMMAND::_exec(); neighbours+callees agree
+001be410	YS__FIELD_COMMAND__check_shortcut	opus-helper	likely	E3 med YS::FIELD_COMMAND::check_shortcut(); neighbours+callees agree
+001be4e0	YS__FIELD_COMMAND__set_side	opus-helper	likely	E3 med YS::FIELD_COMMAND::set_side(int); neighbours+callees agree
+001be5f0	YS__FIELD_COMMAND__make_top_a	opus-helper	likely	E3 med YS::FIELD_COMMAND::make_top_a(); neighbours+callees agree
+001be778	YS__FIELD_COMMAND__make_top_b	opus-helper	likely	E3 med YS::FIELD_COMMAND::make_top_b(); neighbours+callees agree
+001beb00	YS__FIELD_COMMAND__make_form	opus-helper	likely	E3 med YS::FIELD_COMMAND::make_form(); neighbours+callees agree
+001bec68	YS__FIELD_COMMAND__make	opus-helper	likely	E3 sim-med YS::FIELD_COMMAND::make(); neighbours+callees agree
+001bee78	YS__FIELD_COMMAND__make_changein	opus-helper	likely	E3 med YS::FIELD_COMMAND::make_changein(); neighbours+callees agree
+001bf010	YS__FIELD_COMMAND__make_genie_form	opus-helper	likely	E3 med YS::FIELD_COMMAND::make_genie_form(); neighbours+callees agree
+001bf270	YS__PRIZEBOX__PRIZEBOX	opus-helper	likely	E3 med YS::PRIZEBOX::PRIZEBOX(YS::OBJENTRY const*, kn::FVector const&, int, float); neighbours+callees agree
+001bf378	YS__PRIZEBOX__get	opus-helper	likely	E3 med YS::PRIZEBOX::get(YS::BTLOBJ*); neighbours+callees agree
+001bf6a8	YS__PRIZEBOX__ClearAll	opus-helper	likely	E3 med YS::PRIZEBOX::ClearAll(); neighbours+callees agree
+001bf930	YS__ACTION_PRIZEBOX__land	opus-helper	likely	E3 sim-med YS::ACTION_PRIZEBOX::land(YS::OBJ*); neighbours+callees agree
+001bff88	YS__ATTACK_CHECK__Init	opus-helper	likely	E3 med YS::ATTACK_CHECK::Init(); neighbours+callees agree
+001bffd8	YS__ATTACK_CHECK__NewAttackId	opus-helper	likely	E3 sim-sandwich YS::ATTACK_CHECK::NewAttackId(); neighbours+callees agree
+001c0058	YS__ATTACK_CHECK__FreeAttackId	opus-helper	likely	E3 sim-sandwich YS::ATTACK_CHECK::FreeAttackId(int); neighbours+callees agree
+001c0150	YS__ATTACK_CHECK__ATTACK_CHECK	opus-helper	likely	E3 sim-low YS::ATTACK_CHECK::ATTACK_CHECK(YS::BTLOBJ*); neighbours+callees agree
+001c0268	YS__ATTACK_CHECK__is_strike	opus-helper	likely	E3 sim-sib-med YS::ATTACK_CHECK::is_strike(YS::ATTACK*); neighbours+callees agree
+001c0298	YS__ATTACK_CHECK__is_hit	opus-helper	likely	E3 sim-med YS::ATTACK_CHECK::is_hit(YS::ATTACK*); neighbours+callees agree
+001c0410	YS__ATTACK_CHECK__hit_interval_attack	opus-helper	likely	E3 sim-med YS::ATTACK_CHECK::hit_interval_attack(YS::ATTACK*, YS::ATTACKPARAM const*); neighbours+callees agree
+001c0458	YS__ATTACK_CHECK__unhit	opus-helper	likely	E3 sim-sib-high YS::ATTACK_CHECK::unhit(YS::ATTACK*); neighbours+callees agree
+001c0490	YS__ATTACK_CHECK__exec	opus-helper	likely	E3 sim-med YS::ATTACK_CHECK::exec(); neighbours+callees agree
+001c0560	YS__ATTACK_CHECK__Exec	opus-helper	likely	E3 sim-med YS::ATTACK_CHECK::Exec(); neighbours+callees agree
+001c0690	YS__BONUSLEVEL__up	opus-helper	likely	E3 med YS::BONUSLEVEL::up(YS::SHEET*) const; neighbours+callees agree
+001c0ce8	YS__OBJ__attach_parent_is_player	opus-helper	sure	E3 sim-low YS::OBJ::attach_parent_is_player(); neighbours+callees agree
+001c10c8	YS__SELECTOR__AreaInit	opus-helper	likely	E3 med YS::SELECTOR::AreaInit(); neighbours+callees agree
+001c1130	YS__SELECTOR__SetPauseMode	opus-helper	likely	E3 sim-low YS::SELECTOR::SetPauseMode(int); neighbours+callees agree
+001c11e0	YS__SELECTOR__GetCurrent	opus-helper	likely	E3 sim-sandwich YS::SELECTOR::GetCurrent(); neighbours+callees agree
+001c13e8	YS__MASSEFFECT__MANAGER__dtor	opus-helper	likely	E3 sim-high YS::MASSEFFECT::MANAGER::~MANAGER(); neighbours+callees agree
+001c1428	YS__MASSEFFECT__MANAGER__exec	opus-helper	likely	E3 med YS::MASSEFFECT::MANAGER::exec(); neighbours+callees agree
+001c1708	YS__MASSEFFECT__MANAGER__clear	opus-helper	likely	E3 med YS::MASSEFFECT::MANAGER::clear(); neighbours+callees agree
+001c1808	YS__MASSEFFECT__dtor	opus-helper	likely	E3 sim-low YS::MASSEFFECT::~MASSEFFECT(); neighbours+callees agree
+001c18d0	YS__MASSEFFECT__exec	opus-helper	likely	E3 sim-med YS::MASSEFFECT::exec(); neighbours+callees agree
+001c1938	YS__MASSEFFECT__link_zsort_list	opus-helper	likely	E3 sim-low YS::MASSEFFECT::link_zsort_list(YS::SLIST<YS::MASSEFFECT::ZSORT, 0>&, YS::MASSEFFECT::ZSORT*, kn::FMatrix const&); neighbours+callees agree
+001c1a30	YS__MASSEFFECT__make_reference	opus-helper	likely	E3 sim-med YS::MASSEFFECT::make_reference(YS::MASSEFFECT::REFERENCE&); neighbours+callees agree
+001c1df8	YS__ACTION_TORNADO__CalcMovement	opus-helper	likely	E3 sim-low YS::ACTION_TORNADO::CalcMovement(YS::BTLOBJ*); neighbours+callees agree
+001c1fe0	YS__ACTION_TORNADO__SetDir	opus-helper	likely	E3 sim-low YS::ACTION_TORNADO::SetDir(YS::BTLOBJ*); neighbours+callees agree
+001c28f8	YS__MASSOBJ__APPEAR_ITER__exec	opus-helper	likely	E3 sim-rerun-high YS::MASSOBJ::APPEAR_ITER::exec(kn::FVector&, bool); neighbours+callees agree
+001c2b70	YS__HITMARK__Init	opus-helper	likely	E3 med YS::HITMARK::Init(); neighbours+callees agree
+001c2ba8	YS__HITMARK__Exec	opus-helper	likely	E3 med YS::HITMARK::Exec(); neighbours+callees agree
+001c2f90	YS__ABILITY__init	opus-helper	likely	E3 sim-med YS::ABILITY::init(YS::SHEET*); neighbours+callees agree
+001c35a0	YS__ABILITY__set_level	opus-helper	likely	E3 sim-low YS::ABILITY::set_level(); neighbours+callees agree
+001c3618	YS__ABILITY__get_level	opus-helper	likely	E3 sim-med YS::ABILITY::get_level(int) const; neighbours+callees agree
+001c3b20	YS__ACTION_GLIDEHOVER__calc_movement	opus-helper	sure	E3 sim-low YS::ACTION_GLIDEHOVER::calc_movement(YS::OBJ*); neighbours+callees agree
+001c3ca8	YS__ACTION_GLIDE__start	opus-helper	likely	E3 sim-med YS::ACTION_GLIDE::start(YS::OBJ*); neighbours+callees agree
+001c3cd8	YS__ACTION_GLIDE__end	opus-helper	likely	E3 sim-sandwich YS::ACTION_GLIDE::end(YS::OBJ*); neighbours+callees agree
+001c4520	YS__CROWD_M_EX660__Create	opus-helper	likely	E3 sim-med YS::CROWD_M_EX660::Create(YS::OBJENTRY const*, kn::FVector const&, float); neighbours+callees agree
+001c4e30	YS__CROWD_M_EX660__ActionIdle	opus-helper	likely	E3 sim-low YS::CROWD_M_EX660::ActionIdle(YS::CROWDEFFECT*); neighbours+callees agree
+001c51d8	YS__CROWD_M_EX760__Create	opus-helper	likely	E3 sim-low YS::CROWD_M_EX760::Create(YS::OBJENTRY const*, kn::FVector const&, float); neighbours+callees agree
+001c5f90	YS__CROWD_M_EX760__AppearObj	opus-helper	likely	E3 sim-med YS::CROWD_M_EX760::AppearObj(YS::CROWDEFFECT*); neighbours+callees agree
+001c6460	YS__CROWD_M_EX760__ActionAppear	opus-helper	likely	E3 sim-low YS::CROWD_M_EX760::ActionAppear(YS::CROWDEFFECT*); neighbours+callees agree
+001c7ea8	YS__PRIZEOBJ__VTABLE_PRIZE_MU__check_get	opus-helper	likely	E3 sim-low YS::PRIZEOBJ::VTABLE<YS::PRIZE_MU>::check_get(YS::PRIZEOBJ*, YS::PRIZEEFFECT*); neighbours+callees agree
+001c8290	YS__BTLOBJ__VTABLE_SUMMON__add_hp	opus-helper	likely	E3 sim-low YS::BTLOBJ::VTABLE<YS::SUMMON>::add_hp(YS::BTLOBJ*, int, int, bool); neighbours+callees agree
+001c8710	YS__SUMMON__Start	opus-helper	likely	E3 med YS::SUMMON::Start(YS::PLAYER*, int); neighbours+callees agree
+001c8750	YS__SUMMON__StartThreadFinalizer	opus-helper	likely	E3 med YS::SUMMON::StartThreadFinalizer(TASK*); neighbours+callees agree
+001c8788	YS__SUMMON__IsPlayEvent	opus-helper	likely	E3 med YS::SUMMON::IsPlayEvent(int, YS::PLAYER*); neighbours+callees agree
+001c89a8	YS__SUMMON__EndThread	opus-helper	likely	E3 med YS::SUMMON::EndThread(TASK*); neighbours+callees agree
+001c8a90	YS__SUMMON__Init	opus-helper	likely	E3 med YS::SUMMON::Init(); neighbours+callees agree
+001c8d08	YS__SUMMON__Stop	opus-helper	likely	E3 med YS::SUMMON::Stop(); neighbours+callees agree
+001c8de0	YS__MUTEX__Init	opus-helper	likely	E3 sim-rerun-med YS::MUTEX::Init(); neighbours+callees agree
+001c8e90	YS__DARKNESS__Init	opus-helper	likely	E3 sim-med YS::DARKNESS::Init(); neighbours+callees agree
+001c8ec0	YS__DARKNESS__Set	opus-helper	likely	E3 sim-med YS::DARKNESS::Set(int); neighbours+callees agree
+001c9110	YS__ACTION_LKDASH__check_cancel	opus-helper	likely	E3 sim-med YS::ACTION_LKDASH::check_cancel(YS::OBJ*); neighbours+callees agree
+001c9958	YS__SACRIFICE__CheckForm	opus-helper	likely	E3 med YS::SACRIFICE::CheckForm(int, int); neighbours+callees agree
+001c99b0	YS__SACRIFICE__GetFormStatus	opus-helper	likely	E3 med YS::SACRIFICE::GetFormStatus(int); neighbours+callees agree
+001c9ab8	YS__SACRIFICE__CanSummon	opus-helper	likely	E3 med YS::SACRIFICE::CanSummon(); neighbours+callees agree
+001c9c78	YS__SACRIFICE__Return	opus-helper	likely	E3 med YS::SACRIFICE::Return(int); neighbours+callees agree
+001c9db0	YS__SACRIFICE__IsSacrifice	opus-helper	likely	E3 sim-rerun2-med YS::SACRIFICE::IsSacrifice(int); neighbours+callees agree
+001c9df8	YS__SACRIFICE__IsExec	opus-helper	likely	E3 med YS::SACRIFICE::IsExec(); neighbours+callees agree
+001c9ee8	YS__ACTION_LIGHTCYCLE__control	opus-helper	sure	E3 sim-med YS::ACTION_LIGHTCYCLE::control(YS::OBJ*); neighbours+callees agree
+001ca448	YS__ACTION_LIGHTCYCLE__IsRun	opus-helper	likely	E3 sim-med YS::ACTION_LIGHTCYCLE::IsRun(YS::OBJ*); neighbours+callees agree
+001ca8f8	YS__PRIZEEFFECT_PO__set_get_param	opus-helper	likely	E3 sim-rerun-med YS::PRIZEEFFECT_PO::set_get_param(float, float); neighbours+callees agree
+001ca9e0	YS__PRIZEEFFECT_PO__phase_stop	opus-helper	likely	E3 sim-rerun-med YS::PRIZEEFFECT_PO::phase_stop(); neighbours+callees agree
+001cad60	YS__PRIZEEFFECT_PO__phase_get_po06_rot	opus-helper	likely	E3 sim-rerun-high YS::PRIZEEFFECT_PO::phase_get_po06_rot(); neighbours+callees agree
+001cb180	YS__PRIZEEFFECT_PO__PhaseGetPO06Fall	opus-helper	likely	E3 sim-med YS::PRIZEEFFECT_PO::PhaseGetPO06Fall(YS::MASSEFFECT*); neighbours+callees agree
+001cb6e0	YS__PRIZEEFFECT_PO__PhaseMovePO06Rot	opus-helper	sure	E3 sim-low YS::PRIZEEFFECT_PO::PhaseMovePO06Rot(YS::MASSEFFECT*); neighbours+callees agree
+001cb700	YS__PRIZEEFFECT_PO__PhaseMovePO06Fall	opus-helper	likely	E3 sim-med YS::PRIZEEFFECT_PO::PhaseMovePO06Fall(YS::MASSEFFECT*); neighbours+callees agree
+001cb720	YS__PRIZEEFFECT_PO__phase_get_po08	opus-helper	likely	E3 sim-rerun-high YS::PRIZEEFFECT_PO::phase_get_po08(); neighbours+callees agree
+001cb8c0	YS__PRIZEEFFECT_PO__phase_move_po08	opus-helper	likely	E3 sim-med YS::PRIZEEFFECT_PO::phase_move_po08(); neighbours+callees agree
+001cbab0	YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get	opus-helper	likely	E3 sim-low YS::PRIZEOBJ::VTABLE<YS::PRIZE_PO>::check_get(YS::PRIZEOBJ*, YS::PRIZEEFFECT*); neighbours+callees agree
+001cbb58	YS__PRIZE_PO__PRIZE_PO	opus-helper	likely	E3 sim-low YS::PRIZE_PO::PRIZE_PO(YS::OBJENTRY const*); neighbours+callees agree
+001cbc50	YS__PRIZE_PO__appear	opus-helper	likely	E3 sim-med YS::PRIZE_PO::appear(YS::PRIZEEFFECT::PARAM const*, kn::FVector const&, YS::UNIT_DATA_ZONE const*); neighbours+callees agree
+001cbcf0	YS__PRIZE_PO__Appear	opus-helper	likely	E3 sim-med YS::PRIZE_PO::Appear(kn::FVector const&, kn::FVector const&, int); neighbours+callees agree
+001cbe30	YS__PRIZE_PO__AppearForPO06	opus-helper	likely	E3 sim-rerun-high YS::PRIZE_PO::AppearForPO06(kn::FVector const&, int, int); neighbours+callees agree
+001cbeb8	YS__PRIZE_PO__AppearForPO08	opus-helper	likely	E3 sim-rerun-high YS::PRIZE_PO::AppearForPO08(kn::FVector const&, int); neighbours+callees agree
+001cc3b8	YS__PRIZE_CA__InitAppear	opus-helper	likely	E3 med YS::PRIZE_CA::InitAppear(kn::FVector const&, int); neighbours+callees agree
+001cc5c8	YS__PRIZE_CA__Return	opus-helper	likely	E3 med YS::PRIZE_CA::Return(YS::BTLOBJ*, YS::BTLOBJ*, int); neighbours+callees agree
+001cc888	YS__PRIZE_CA__PhaseReturn	opus-helper	likely	E3 sim-low YS::PRIZE_CA::PhaseReturn(YS::MASSEFFECT*); neighbours+callees agree
+001cc9c8	YS__PRIZE_CA__VacuumRange	opus-helper	likely	E3 med YS::PRIZE_CA::VacuumRange(YS::BTLOBJ*, float); neighbours+callees agree
+001ccac0	YS__PRIZEEFFECT__vacuum_ca	opus-helper	likely	E3 med YS::PRIZEEFFECT::vacuum_ca(YS::BTLOBJ*); neighbours+callees agree
+001ccc38	YS__PRIZEEFFECT__phase_ca_vacuum	opus-helper	likely	E3 med YS::PRIZEEFFECT::phase_ca_vacuum(); neighbours+callees agree
+001ccda0	YS__OBJ__VTABLE_PRIZE_CA__exec	opus-helper	likely	E3 sim-low YS::OBJ::VTABLE<YS::PRIZE_CA>::exec(YS::OBJ*); neighbours+callees agree
+001cd388	YS__CONTINUE__Load	opus-helper	likely	E3 YS::CONTINUE::Load() (sim-med); body checked against class neighbours/callees
+001cd660	YS__PRIORITYTARGET__clear	opus-helper	likely	E3 YS::PRIORITYTARGET::clear() (sim-rerun-med); body checked against class neighbours/callees
+001cd7a8	YS__PRIORITYTARGET__set	opus-helper	likely	E3 YS::PRIORITYTARGET::set(int, YS::OBJ*) (sim-med); body checked against class neighbours/callees
+001cdbc8	YS__CHOOSE_ATTACK__check_collision	opus-helper	likely	E3 YS::CHOOSE_ATTACK::check_collision(YS::COLLISION const&, int) (sim-med); body checked against class neighbours/callees
+001cde58	YS__CHOOSE_ATTACK__get_attack	opus-helper	likely	E3 YS::CHOOSE_ATTACK::get_attack() (sim-med); body checked against class neighbours/callees
+001ce248	YS__PREF__Get	opus-helper	likely	E3 YS::PREF::Get(unsigned int, char const*) (sim-sib-high); body checked against class neighbours/callees
+001ce2d8	YS__PREF__Player	opus-helper	likely	E3 YS::PREF::Player(int) (sim-sib-med); body checked against class neighbours/callees
+001ce328	YS__PREF__Party	opus-helper	likely	E3 YS::PREF::Party(int) (sim-rerun-med); body checked against class neighbours/callees
+001ce3e8	YS__CROWD_EVENT__CROWD_EVENT	opus-helper	likely	E3 YS::CROWD_EVENT::CROWD_EVENT(YS::CROWDOBJ*, YS::OBJENTRY const*, kn::FVector const&, float) (sim-low); body checked against class neighbours/callees
+001ce458	YS__CROWD_EVENT___OVR_leave_req	opus-helper	likely	E3 YS::CROWD_EVENT::_OVR_leave_req() (sim-med); body checked against class neighbours/callees
+001ce488	YS__CROWD_EVENT__Create	opus-helper	likely	E3 YS::CROWD_EVENT::Create(YS::OBJENTRY const*, kn::FVector const&, float) (sim-low); body checked against class neighbours/callees
+001ce820	YS__ACTION_LKDASH_JUMP__land	opus-helper	likely	E3 YS::ACTION_LKDASH_JUMP::land(YS::OBJ*) (sim-med); body checked against class neighbours/callees
+001ce838	YS__ACTION_LKDASH_JUMP__jump	opus-helper	likely	E3 YS::ACTION_LKDASH_JUMP::jump(YS::OBJ*, kn::FVector const&) (sim-sandwich); body checked against class neighbours/callees
+001ce930	YS__LIGHTCYCLE__exec	opus-helper	likely	E3 YS::LIGHTCYCLE::exec() (sim-low); body checked against class neighbours/callees
+001cebb0	YS__LIGHTCYCLE__Init	opus-helper	likely	E3 YS::LIGHTCYCLE::Init() (sim-med); body checked against class neighbours/callees
+001cec08	YS__LIGHTCYCLE__Exec	opus-helper	likely	E3 YS::LIGHTCYCLE::Exec(TASK*) (sim-med); body checked against class neighbours/callees
+001ced68	YS__TRPLAYER__TRPLAYER	opus-helper	likely	E3 YS::TRPLAYER::TRPLAYER(YS::OBJENTRY const*, YS::PAD*, kn::FVector const&, float) (sim-med); body checked against class neighbours/callees
+001cedc0	YS__OBJ__VTABLE_TRPLAYER__initialize	opus-helper	likely	E3 YS::OBJ::VTABLE<YS::TRPLAYER>::initialize(YS::OBJ*) (sim-high); body checked against class neighbours/callees
+001ceef8	YS__TRPLAYER___OVR_exec	opus-helper	likely	E3 YS::TRPLAYER::_OVR_exec() (med); body checked against class neighbours/callees
+001cf0d8	YS__TRPLAYER__ExecDamageReaction	opus-helper	likely	E3 YS::TRPLAYER::ExecDamageReaction(YS::BTLOBJ*, YS::DAMAGE*) (med); body checked against class neighbours/callees
+001cfac0	YS__NMPLAYER__set_param	opus-helper	likely	E3 YS::NMPLAYER::set_param(float, float, float, float) (sim-med); body checked against class neighbours/callees
+001cff48	YS__OBJ__VTABLE_MICKEY___delete	opus-helper	likely	E3 YS::OBJ::VTABLE<YS::MICKEY>::_delete(YS::OBJ*) (med); body checked against class neighbours/callees
+001cffe0	YS__OBJ__VTABLE_MICKEY__initialize	opus-helper	likely	E3 YS::OBJ::VTABLE<YS::MICKEY>::initialize(YS::OBJ*) (med); body checked against class neighbours/callees
+001d00a8	YS__MICKEY__Start	opus-helper	likely	E3 YS::MICKEY::Start() (med); body checked against class neighbours/callees
+001d02c8	YS__MICKEY__recov_elixir	opus-helper	likely	E3 YS::MICKEY::recov_elixir() (med); body checked against class neighbours/callees
+001d03a0	YS__MICKEY___OVR_pre_exec	opus-helper	likely	E3 YS::MICKEY::_OVR_pre_exec() (med); body checked against class neighbours/callees
+001d0820	YS__MICKEY__IsExist	opus-helper	likely	E3 YS::MICKEY::IsExist() (med); body checked against class neighbours/callees
+001d0980	YS__SORA__SORA	opus-helper	likely	E3 YS::SORA::SORA(YS::OBJENTRY const*, int, YS::PAD*, kn::FVector const&, float) (med); body checked against class neighbours/callees
+001d0f08	YS__SORA___OVR_exec	opus-helper	likely	E3 YS::SORA::_OVR_exec() (med); body checked against class neighbours/callees
+001d14b8	YS__STDOBJ__VTABLE_SORA__voice	opus-helper	likely	E3 YS::STDOBJ::VTABLE<YS::SORA>::voice(YS::STDOBJ*, int, int) (sim-med); body checked against class neighbours/callees
+001d1540	YS__LMPLAYER__LMPLAYER	opus-helper	likely	E3 YS::LMPLAYER::LMPLAYER(YS::OBJENTRY const*, YS::PAD*, kn::FVector const&, float) (sim-med); body checked against class neighbours/callees
+001d1678	YS__MISSION2D__init	opus-helper	likely	E3 YS::MISSION2D::init(int) (sim-vt-med); body checked against class neighbours/callees
+001d1878	YS__MISSION2D__disable	opus-helper	likely	E3 YS::MISSION2D::disable() (med); body checked against class neighbours/callees
+001d1998	YS__MISSION_TIMER__get	opus-helper	likely	E3 YS::MISSION_TIMER::get() (med); body checked against class neighbours/callees
+001d1ca8	YS__MISSION_COUNT__is_open	opus-helper	likely	E3 YS::MISSION_COUNT::is_open() (med); body checked against class neighbours/callees
+001d1cd8	YS__MISSION_GAUGE__init	opus-helper	likely	E3 YS::MISSION_GAUGE::init(int) (sim-low); body checked against class neighbours/callees
+001d1d68	YS__MISSION_GAUGE__deactivate	opus-helper	likely	E3 YS::MISSION_GAUGE::deactivate() (sim-med); body checked against class neighbours/callees
+001d1e88	YS__MISSION_GAUGE__reset_warning	opus-helper	likely	E3 YS::MISSION_GAUGE::reset_warning() (sim-low); body checked against class neighbours/callees
+001d2048	YS__COMBOCOUNTER__dtor	opus-helper	likely	E3 YS::COMBOCOUNTER::~COMBOCOUNTER (complete dtor: vtable store + member dtor)
+001d2070	YS__COMBOCOUNTER__dtor_delete	opus-helper	likely	E3 ~COMBOCOUNTER deleting dtor: same body then operator delete
+001d2648	YS__INTERVAL_INFO__start	opus-helper	likely	E3 YS::INTERVAL_INFO::start(int, float) (sim-rerun-med); body checked against class neighbours/callees
+001d2690	YS__INTERVAL_INFO__push	opus-helper	likely	E3 YS::INTERVAL_INFO::push(int, float) (sim-med); body checked against class neighbours/callees
+001d2850	YS__PRIZE_HE__PRIZE_HE	opus-helper	likely	E3 YS::PRIZE_HE::PRIZE_HE(YS::OBJENTRY const*) (sim-rerun-high); body checked against class neighbours/callees
+001d2e28	YS__ACTION_LM_DOLPHIN__calc_movement	opus-helper	likely	E3 YS::ACTION_LM_DOLPHIN::calc_movement(YS::OBJ*) (sim-vt-med); body checked against class neighbours/callees
+001d32e8	YS__EVENT_CAMERA__replace	opus-helper	likely	E3 YS::EVENT_CAMERA::replace(YS::OBJ*, YS::OBJ*) (sim-rerun-med); body checked against class neighbours/callees
+001d3c18	YS__LIMIT_TABLE__SummonRead	opus-helper	likely	E3 YS::LIMIT_TABLE::SummonRead(int) (sim-low); body checked against class neighbours/callees
+001d3c78	YS__LIMIT_TABLE__is_enable	opus-helper	likely	E3 YS::LIMIT_TABLE::is_enable() const (med); body checked against class neighbours/callees
+001d3e40	YS__LIMIT_TABLE__can_exec	opus-helper	likely	E3 YS::LIMIT_TABLE::can_exec() const (med); body checked against class neighbours/callees
+001d3f38	YS__LIMIT_TABLE__is_change_idle	opus-helper	likely	E3 YS::LIMIT_TABLE::is_change_idle() const (sim-rerun-med); body checked against class neighbours/callees
+001d3f98	YS__LIMIT_TABLE__get_filename	opus-helper	likely	E3 YS::LIMIT_TABLE::get_filename() const (sim-rerun2-med); body checked against class neighbours/callees
+001d3fe0	YS__LIMIT_TABLE__Get	opus-helper	likely	E3 YS::LIMIT_TABLE::Get(int) (med); body checked against class neighbours/callees
+001d4180	YS__LIMIT_TABLE__CheckRead	opus-helper	likely	E3 YS::LIMIT_TABLE::CheckRead() (med); body checked against class neighbours/callees
+001d42d0	YS__LIMIT_TABLE__MakeMenu	opus-helper	likely	E3 YS::LIMIT_TABLE::MakeMenu(YS::COMMAND_MENU*) (med); body checked against class neighbours/callees
+001d4420	YS__LIMIT_TABLE__CanExec	opus-helper	likely	E3 YS::LIMIT_TABLE::CanExec() (med); body checked against class neighbours/callees
+001d4570	YS__LIMIT_TABLE__update_score	opus-helper	likely	E3 YS::LIMIT_TABLE::update_score(int) const (sim-low); body checked against class neighbours/callees
+001d45a0	YS__LIMIT_TABLE__GetAutoCommand	opus-helper	likely	E3 YS::LIMIT_TABLE::GetAutoCommand(YS::PLAYER*, int) (med); body checked against class neighbours/callees
+001d4818	YS__SPECIAL_COMMAND__set	opus-helper	likely	E3 YS::SPECIAL_COMMAND::set(int, void*, void*, YS::STDOBJ*) (sim-sib-med); body checked against class neighbours/callees
+001d4ae0	YS__SPECIAL_COMMAND__make_skateboard_menu	opus-helper	likely	E3 YS::SPECIAL_COMMAND::make_skateboard_menu(YS::SORA*, YS::COMMAND_MENU*) (sim-med); body checked against class neighbours/callees
+001d4dc0	YS__MISSION_SCORE__open	opus-helper	likely	E3 YS::MISSION_SCORE::open(int, int, int) (med); body checked against class neighbours/callees
+001d50b8	YS__CA_SHIP__IsSkipArea	opus-helper	likely	E3 YS::CA_SHIP::IsSkipArea(AREA const&, YS::JUMPER&) (sim-med); body checked against class neighbours/callees
+001d5218	YS__CA_SHIP__ProgressCallback	opus-helper	likely	E3 YS::CA_SHIP::ProgressCallback(int) (sim-med); body checked against class neighbours/callees
+001d5370	YS__IMAGE_DATA__set_by_bar	opus-helper	likely	E3 YS::IMAGE_DATA::set_by_bar(YS::BINARC const*, int) (sim-sib-med); body checked against class neighbours/callees
+001d5518	YS__MISSION_CAMERA__start	opus-helper	likely	E3 YS::MISSION_CAMERA::start(ryj::PAX*, bool) (med); body checked against class neighbours/callees
+001d56f0	YS__SINGLETON_SE__SINGLETON_SE	opus-helper	likely	E3 YS::SINGLETON_SE::SINGLETON_SE() (sim-rerun-high); body checked against class neighbours/callees
+001d5718	YS__SINGLETON_SE__dtor	opus-helper	likely	E3 YS::SINGLETON_SE::~SINGLETON_SE() (sim-rerun-high); body checked against class neighbours/callees
+001d5770	YS__SINGLETON_SE__exec	opus-helper	likely	E3 YS::SINGLETON_SE::exec(kn::FVector const&) (sim-low); body checked against class neighbours/callees
+001d5800	YS__LINK_FLAG__FLAG__set	opus-helper	likely	E3 YS::LINK_FLAG::FLAG::set() const (sim-low); body checked against class neighbours/callees
+001d5960	YS__LINK_FLAG__exec	opus-helper	likely	E3 YS::LINK_FLAG::exec() const (sim-low); body checked against class neighbours/callees
+001d5a20	YS__EVENT_SKIP__FieldInit	opus-helper	likely	E3 YS::EVENT_SKIP::FieldInit() (sim-rerun-med); body checked against class neighbours/callees
+001d5a48	YS__EVENT_SKIP__ResetSkipFlag	opus-helper	likely	E3 YS::EVENT_SKIP::ResetSkipFlag() (sim-rerun-med); body checked against class neighbours/callees
+001d5a58	YS__EVENT_SKIP__IsSkip	opus-helper	likely	E3 YS::EVENT_SKIP::IsSkip(AREA const&, YS::JUMPER&) (sim-med); body checked against class neighbours/callees
+001d5af8	YS__SCORE__update	opus-helper	likely	E3 YS::SCORE::update(int, unsigned int) (sim-sib-med); body checked against class neighbours/callees
+001d5cd0	YS__FORM_LEVEL__GetSummonTable	opus-helper	likely	E3 YS::FORM_LEVEL::GetSummonTable() (sim-low); body checked against class neighbours/callees
+001d5d20	YS__FORM_LEVEL__GetSummonExp	opus-helper	likely	E3 YS::FORM_LEVEL::GetSummonExp() (sim-med); body checked against class neighbours/callees
+001d5d80	YS__FORM_LEVEL__LevelUp	opus-helper	likely	E3 YS::FORM_LEVEL::LevelUp(YS::PLAYER*, int) (med); body checked against class neighbours/callees
+001d5f30	YS__FORM_LEVEL__AddExp	opus-helper	likely	E3 YS::FORM_LEVEL::AddExp(YS::PLAYER*, int) (med); body checked against class neighbours/callees
+001d6088	YS__FORM_LEVEL__CheckWisdomAndFinal	opus-helper	likely	E3 YS::FORM_LEVEL::CheckWisdomAndFinal(int, YS::PLAYER*) (med); body checked against class neighbours/callees
+001d6578	YS__CROWD_N_MU060__Create	opus-helper	likely	E3 YS::CROWD_N_MU060::Create(YS::OBJENTRY const*, kn::FVector const&, float) (sim-med); body checked against class neighbours/callees
+001d68e0	YS__INDICATION__init_field	opus-helper	likely	E3 YS::INDICATION::init_field() (sim-low); body checked against class neighbours/callees
+001d68f8	YS__INDICATION__init_area	opus-helper	likely	E3 YS::INDICATION::init_area() (sim-low); body checked against class neighbours/callees
+001d6938	YS__INDICATION__start	opus-helper	likely	E3 YS::INDICATION::start(YS::PLAYER*) (med); body checked against class neighbours/callees
+001d69d0	YS__INDICATION__end	opus-helper	likely	E3 YS::INDICATION::end() (med); body checked against class neighbours/callees
+001d6b40	YS__INDICATION__hide	opus-helper	likely	E3 YS::INDICATION::hide() (sim-med); body checked against class neighbours/callees
+001d6cc8	YS__SUMMON_TABLE__Each	opus-helper	likely	E3 YS::SUMMON_TABLE::Each(YS::SUMMON_TABLE const*) (sim-rerun-med); body checked against class neighbours/callees
+001d6d58	YS__SUMMON_TABLE__Get	opus-helper	likely	E3 YS::SUMMON_TABLE::Get(int) (med); body checked against class neighbours/callees
+001d6da8	YS__SUMMON_TABLE__MakeList	opus-helper	likely	E3 YS::SUMMON_TABLE::MakeList(unsigned short*) (sim-rerun-med); body checked against class neighbours/callees
+001d6e08	YS__SUMMON_TABLE__read	opus-helper	likely	E3 YS::SUMMON_TABLE::read() const (med); body checked against class neighbours/callees
+001d6ec8	YS__SUMMON_LEVEL__GetMax	opus-helper	likely	E3 YS::SUMMON_LEVEL::GetMax() (sim-med); body checked against class neighbours/callees
+001d71f0	YS__MISSION__OptionRead	opus-helper	likely	E3 YS::MISSION::OptionRead(int) (sim-med); body checked against class neighbours/callees
+001d7218	YS__MISSION__OptionStart	opus-helper	likely	E3 YS::MISSION::OptionStart(int) (sim-med); body checked against class neighbours/callees
+001d76e8	YS__PRIZEOBJ__VTABLE_PRIZE_COLOSSEUM__check_get	opus-helper	likely	E3 YS::PRIZEOBJ::VTABLE<YS::PRIZE_COLOSSEUM>::check_get(YS::PRIZEOBJ*, YS::PRIZEEFFECT*) (sim-med); body checked against class neighbours/callees
+001d7bd0	YS__MISSION_WATCH__init	opus-helper	likely	E3 YS::MISSION_WATCH::init(int) (sim-low); body checked against class neighbours/callees
+001d7c00	YS__MISSION_WATCH__set_param	opus-helper	likely	E3 YS::MISSION_WATCH::set_param(int, int, int) (sim-low); body checked against class neighbours/callees
+001d7d68	YS__ENEMYBASE__ENEMYBASE	opus-helper	likely	E3 YS::ENEMYBASE::ENEMYBASE(YS::OBJENTRY const*, kn::FVector const&, float) (sim-med); body checked against class neighbours/callees
+001d7f80	YS__MISSION__activate_2d	opus-helper	likely	E3 YS::MISSION::activate_2d() (med); body checked against class neighbours/callees
+001d8578	YS__MISSION__SetCountParam	opus-helper	likely	E3 YS::MISSION::SetCountParam(int, int, int, int) (sim-sib-high); body checked against class neighbours/callees
+001d8898	YS__MISSION__IsCountWarning	opus-helper	likely	E3 YS::MISSION::IsCountWarning(int) (sim-sib-med); body checked against class neighbours/callees
+001d8bd0	YS__MISSION__SetGaugeParam	opus-helper	likely	E3 YS::MISSION::SetGaugeParam(int, int, int, int) (med); body checked against class neighbours/callees
+001d8c70	YS__MISSION__SetGauge	opus-helper	likely	E3 YS::MISSION::SetGauge(float, int) (med); body checked against class neighbours/callees
+001d8d08	YS__MISSION__AddGauge	opus-helper	likely	E3 YS::MISSION::AddGauge(float, int) (med); body checked against class neighbours/callees
+001d9028	YS__MISSION__start_combo	opus-helper	likely	E3 YS::MISSION::start_combo(YS::MISSION2D::TABLE const*) (sim-med); body checked against class neighbours/callees
+001d9050	YS__MISSION__AddComboCounter	opus-helper	likely	E3 YS::MISSION::AddComboCounter(int, float, int) (med); body checked against class neighbours/callees
+001d9288	YS__MISSION__SetComboCounterParam	opus-helper	likely	E3 YS::MISSION::SetComboCounterParam(int, int, int, int) (sim-med); body checked against class neighbours/callees
+001d9768	YS__BATTLE_REPORT__BATTLE_REPORT	opus-helper	likely	E3 YS::BATTLE_REPORT::BATTLE_REPORT() (sim-rerun-med); body checked against class neighbours/callees
+001d97c8	YS__BATTLE_REPORT__IncrementFriendRecov	opus-helper	likely	E3 YS::BATTLE_REPORT::IncrementFriendRecov() (sim-med); body checked against class neighbours/callees
+001d97f0	YS__BATTLE_REPORT__IncrementFormCount	opus-helper	likely	E3 YS::BATTLE_REPORT::IncrementFormCount(int) (sim-sandwich); body checked against class neighbours/callees
+001d9820	YS__BATTLE_REPORT__IncrementSummonCount	opus-helper	likely	E3 YS::BATTLE_REPORT::IncrementSummonCount(int) (sim-sandwich); body checked against class neighbours/callees
+001d9d28	YS__JIGSAW__get	opus-helper	likely	E3 YS::JIGSAW::get() const (med); body checked against class neighbours/callees
+001d9d48	YS__JIGSAW__is_get	opus-helper	likely	E3 YS::JIGSAW::is_get() const (sim-low); body checked against class neighbours/callees
+001d9dd0	YS__JIGSAW__GetTable	opus-helper	likely	E3 YS::JIGSAW::GetTable(int, int, int) (sim-med); body checked against class neighbours/callees
+001d9e30	YS__JIGSAW__Each	opus-helper	likely	E3 YS::JIGSAW::Each(YS::JIGSAW const*) (med); body checked against class neighbours/callees
+001d9ef0	YS__JIGSAWPIECE__JIGSAWPIECE	opus-helper	likely	E3 YS::JIGSAWPIECE::JIGSAWPIECE(YS::OBJENTRY const*, kn::FVector const&, float) (sim-med); body checked against class neighbours/callees
+001d9f30	YS__JIGSAWPIECE___OVR_initialize	opus-helper	likely	E3 YS::JIGSAWPIECE::_OVR_initialize() (sim-med); body checked against class neighbours/callees
+001da158	YS__OBJ__VTABLE_JIGSAWPIECE__leave_req	opus-helper	likely	E3 YS::OBJ::VTABLE<YS::JIGSAWPIECE>::leave_req(YS::OBJ*) (sim-high); body checked against class neighbours/callees
+001daef8	YS__ZONE__ZONE	opus-helper	likely	E3 YS::ZONE::ZONE(YS::UNIT_DATA_ZONE const*) (sim-rerun-med); body checked against class neighbours/callees
+001db250	YS__ZONE__is_jump	opus-helper	likely	E3 YS::ZONE::is_jump(int) const (sim-med); body checked against class neighbours/callees
+001db298	YS__ZONE_BOX__is_in	opus-helper	likely	E3 YS::ZONE_BOX::is_in(kn::FVector&) const (sim-vt-med); body checked against class neighbours/callees
+001db368	YS__ZONE_CYLINDER__is_in	opus-helper	likely	E3 YS::ZONE_CYLINDER::is_in(kn::FVector&) const (sim-low); body checked against class neighbours/callees
+001db5a8	YS__ENEMYPARAM__Get	opus-helper	likely	E3 YS::ENEMYPARAM::Get(int) (sim-sib-med); body checked against class neighbours/callees
+001db7d0	YS__SIZEBLOCK__dtor	opus-helper	likely	E3 YS::SIZEBLOCK::~SIZEBLOCK (complete dtor)
+001db808	YS__SIZEBLOCK__dtor_delete	opus-helper	likely	E3 ~SIZEBLOCK deleting dtor: calls operator delete 00106420
+001db888	YS__SIZEBLOCK__alloc	opus-helper	likely	E3 YS::SIZEBLOCK::alloc(unsigned int, void*) (sim-sib-high); body checked against class neighbours/callees
+001db950	YS__CROWDOBJ__CROWDOBJ	opus-helper	likely	E3 YS::CROWDOBJ::CROWDOBJ(YS::OBJENTRY const*, int, int) (sim-med); body checked against class neighbours/callees
+001db9a8	YS__CROWDOBJ__Create	opus-helper	likely	E3 YS::CROWDOBJ::Create(YS::OBJENTRY const*, int, int) (sim-med); body checked against class neighbours/callees
+001dba18	YS__CROWDOBJ__Search	opus-helper	likely	E3 YS::CROWDOBJ::Search(YS::OBJENTRY const*) (sim-med); body checked against class neighbours/callees
+001dba88	YS__CROWDOBJ__inc_child	opus-helper	likely	E3 YS::CROWDOBJ::inc_child() (sim-rerun-med); body checked against class neighbours/callees
+001dba98	YS__CROWDOBJ__dec_child	opus-helper	likely	E3 YS::CROWDOBJ::dec_child() (sim-rerun-med); body checked against class neighbours/callees
+001dbb38	YS__CROWDOBJ__LeaveSomebody	opus-helper	likely	E3 YS::CROWDOBJ::LeaveSomebody() (sim-med); body checked against class neighbours/callees
+001dbcd0	YS__CROWDEFFECT__PreExec	opus-helper	likely	E3 YS::CROWDEFFECT::PreExec() (sim-med); body checked against class neighbours/callees
+001dbd68	YS__CROWDEFFECT__is_culling	opus-helper	likely	E3 YS::CROWDEFFECT::is_culling() (sim-med); body checked against class neighbours/callees
+001dbe78	YS__CROWDEFFECT__appear_obj	opus-helper	likely	E3 YS::CROWDEFFECT::appear_obj(kn::FVector const&) (sim-low); body checked against class neighbours/callees
+001dc018	ryj__EFFECT_DATA__no_search	opus-helper	likely	E3 ryj::EFFECT_DATA::no_search(unsigned int, void*&, unsigned int&) (sim-med); body checked against class neighbours/callees
+001dc098	ryj__EFFECT_DATA__Setup	opus-helper	likely	E3 pairs ryj::EFFECT_DATA::Shift/Setup swapped; body adds base to each non-null entry pointer (one-arg setup), so Setup
+001dc140	ryj__EFFECT_DATA__Shift	opus-helper	likely	E3 pairs swapped; body adds (new-old) delta to each entry pointer, so Shift(void*,void*)
+001dc278	ryj__EFFECT__EFFECT	opus-helper	likely	E3 ryj::EFFECT::EFFECT(unsigned int, unsigned int) (sim-low); body checked against class neighbours/callees
+001dca30	ryj__EFFECT__set_reference_pos	opus-helper	likely	E3 ryj::EFFECT::set_reference_pos(kn::FVector*, int) (sim-rerun-high); body checked against class neighbours/callees
+001dca50	ryj__EFFECT__set_reference_matrix	opus-helper	likely	E3 ryj::EFFECT::set_reference_matrix(kn::FMatrix*, int) (sim-rerun-med); body checked against class neighbours/callees
+001dcae0	ryj__EFFECT__fade	opus-helper	likely	E3 ryj::EFFECT::fade() (med); body checked against class neighbours/callees
+001dcb98	ryj__EFFECT__set_color	opus-helper	likely	E3 ryj::EFFECT::set_color(YS::COLOR const&) (med); body checked against class neighbours/callees
+001dcc18	ryj__EFFECT__set_draw_first	opus-helper	likely	E3 ryj::EFFECT::set_draw_first(unsigned int) (sim-med); body checked against class neighbours/callees
+001dcc60	ryj__EFFECT__is_draw	opus-helper	likely	E3 ryj::EFFECT::is_draw() (med); body checked against class neighbours/callees
+001dcd58	ryj__EFFECT__TexCommonLoaded	opus-helper	likely	E3 ryj::EFFECT::TexCommonLoaded() (med); body checked against class neighbours/callees
+001dcdb8	ryj__EFFECT__Init	opus-helper	likely	E3 ryj::EFFECT::Init(ALLOCATOR*, int, int) (sim-low); body checked against class neighbours/callees
+001dd1b0	ryj__EFFECT__SetFogRange	opus-helper	likely	E3 ryj::EFFECT::SetFogRange(float, float) (sim-rerun-high); body checked against class neighbours/callees
+001dd1c8	ryj__EFFECT__SetFogColor	opus-helper	likely	E3 ryj::EFFECT::SetFogColor(unsigned char, unsigned char, unsigned char) (sim-rerun-high); body checked against class neighbours/callees
+001dd1e8	ryj__EFFECT__SetFogClamp	opus-helper	likely	E3 ryj::EFFECT::SetFogClamp(unsigned char, unsigned char) (sim-rerun-high); body checked against class neighbours/callees
+001dd208	ryj__EFFECT__Monochrome	opus-helper	likely	E3 ryj::EFFECT::Monochrome(bool) (med); body checked against class neighbours/callees
+001dd2b8	ryj__EFFECT__CalcTask	opus-helper	likely	E3 ryj::EFFECT::CalcTask(TASK*) (med); body checked against class neighbours/callees
+001dd320	ryj__EFFECT__Calc	opus-helper	likely	E3 ryj::EFFECT::Calc(kn::Projection&, kn::Camera&, bool) (med); body checked against class neighbours/callees
+001dd568	ryj__qsort_effect	opus-helper	likely	E3 ryj::qsort_effect(ryj::EFFECT**, float*, int, int) (sim-low); body checked against class neighbours/callees
+001dd920	ryj__EFFECT__DrawTask	opus-helper	likely	E3 ryj::EFFECT::DrawTask(TASK*) (med); body checked against class neighbours/callees
+001dda78	ryj__EFFECT__DestroyTask	opus-helper	likely	E3 ryj::EFFECT::DestroyTask(TASK*) (med); body checked against class neighbours/callees
+001ddb58	ryj__EFFECT__StopTask	opus-helper	likely	E3 ryj::EFFECT::StopTask() (med); body checked against class neighbours/callees
+001ddb68	ryj__EFFECT__StartTask	opus-helper	likely	E3 ryj::EFFECT::StartTask() (med); body checked against class neighbours/callees
+001ddef0	ryj__PAX__create_user	opus-helper	likely	E3 ryj::PAX::create(ELEM*,int,int,int,void*) (first overload)
+001de0a0	ryj__PAX__create_bind	opus-helper	likely	E3 ryj::PAX::create(ELEM*,int,int,int,USER_BIND_ARG...) (second overload)
+001de3d8	ryj__PAX__kill_group	opus-helper	likely	E3 ryj::PAX::kill_group(int) (med); body checked against class neighbours/callees
+001de450	ryj__PAX__kill_all	opus-helper	likely	E3 ryj::PAX::kill_all() (med); body checked against class neighbours/callees
+001de4b0	ryj__PAX__each_group	opus-helper	likely	E3 ryj::PAX::each_group(int, ryj::EFFECT*) (med); body checked against class neighbours/callees
+001de710	ryj__PAX__WatchTaskFinalizer	opus-helper	likely	E3 ryj::PAX::WatchTaskFinalizer(TASK*) (med); body checked against class neighbours/callees
+001de750	ryj__PAX__Setup	opus-helper	likely	calls ryj__EFFECT_DATA__Setup (001dc098) on its data; E3 Shift/Setup pairing swapped
+001de770	ryj__PAX__Shift	opus-helper	likely	calls ryj__EFFECT_DATA__Shift (001dc140); E3 Shift/Setup pairing swapped
+001de7b0	ryj__PAX__ReadRequest	opus-helper	likely	E3 ryj::PAX::ReadRequest(bool) (med); body checked against class neighbours/callees
+001de7d8	ryj__PAX__Init	opus-helper	likely	E3 ryj::PAX::Init(ALLOCATOR*, int, int) (med); body checked against class neighbours/callees
+001de910	ryj__PAX__Ensure	opus-helper	likely	E3 ryj::PAX::Ensure() (med); body checked against class neighbours/callees
+001dea80	ryj__PAX__MANAGER__MANAGER	opus-helper	likely	E3 ryj::PAX::MANAGER::MANAGER(ryj::EFFECT*, ryj::PAX::ELEM*, void*, float) (sim-med); body checked against class neighbours/callees
+001ded98	ryj__PAX__MANAGER__dtor_delete	opus-helper	likely	E3 ryj::PAX::MANAGER::~MANAGER; deleting dtor (operator delete 001e0158)
+001df2c0	ryj__PAX__MANAGER__bind_camera	opus-helper	likely	E3 ryj::PAX::MANAGER::bind_camera() (med); body checked against class neighbours/callees
+001dfa38	ryj__PAX__MANAGER__exec	opus-helper	likely	E3 ryj::PAX::MANAGER::exec() (med); body checked against class neighbours/callees
+001dfca8	ryj__PAX__MANAGER__set_obj_color	opus-helper	likely	E3 ryj::PAX::MANAGER::set_obj_color(bool) (med); body checked against class neighbours/callees
+001dfdb8	ryj__PAX__MANAGER__set_obj_fade	opus-helper	likely	E3 ryj::PAX::MANAGER::set_obj_fade() (med); body checked against class neighbours/callees
+001dfe88	ryj__PAX__MANAGER__set_bg_color	opus-helper	likely	E3 ryj::PAX::MANAGER::set_bg_color(bool) (med); body checked against class neighbours/callees
+001dffd8	ryj__PAX__MANAGER__bind_effect_off	opus-helper	likely	E3 ryj::PAX::MANAGER::bind_effect_off() (sim-med); body checked against class neighbours/callees
+001e0058	ryj__PAX__watch	opus-helper	likely	E3 ryj::PAX::watch() (sim-med); body checked against class neighbours/callees
+001e0230	ryj__PAX__Rebind	opus-helper	likely	E3 ryj::PAX::Rebind(void*, void*) (med); body checked against class neighbours/callees
+001e1500	ryj__LASER__move	opus-helper	likely	E3 ryj::LASER::move() (sim-rerun-med); body checked against class neighbours/callees
+001e15a8	ryj__LASER__exec	opus-helper	likely	E3 ryj::LASER::exec() (sim-med); body checked against class neighbours/callees
+001e2938	ryj__LAST_XEMNUS_LASER__ExecTask	opus-helper	likely	E3 ryj::LAST_XEMNUS_LASER::ExecTask(TASK*) (sim-med); body checked against class neighbours/callees
+001e2a50	ryj__LAST_XEMNUS_LASER__Optimize	opus-helper	likely	E3 ryj::LAST_XEMNUS_LASER::Optimize() (sim-med); body checked against class neighbours/callees
+001e3330	pppSetUp	opus-helper	likely	E3 pppSetUp(void*) (sim-med); body checked against class neighbours/callees
+001e3590	pppIsDrawFirst	opus-helper	likely	E3 pppIsDrawFirst(void*) (med); body checked against class neighbours/callees
+00242880	Tz__Config__Init	opus-helper	likely	E3 med Tz::Config::Init; writes default bits of config word (save+16804)
+00242a28	Tz__Config__SetVibration	opus-helper	likely	sets bit0 of config word read by Config::isVibration
+00242b10	Tz__Config__SetNaviMode	opus-helper	sure	sets bit3 read by Config::isNaviOn; E3 sandwich SetNaviMode
+00242b88	Tz__Config__SetCameraAuto	opus-helper	sure	sets inverted bit4 read by Config::isCameraAuto; E3 SetCameraAuto
+00242c00	Tz__Config__SetRightStickCamera	opus-helper	sure	sets inverted bit5 read by isRightStickCamera; E3 sim-med
+00242ca0	Tz__Config__SetCommandKH2	opus-helper	sure	sets inverted bit6 read by isCommandKH2; E3 SetCommandKH2
+00242ce8	Tz__Config__isCameraHRev	opus-helper	likely	E3 med; reads bit7 of config word like neighbouring is* getters
+00242d10	Tz__Config__SetCameraHRev	opus-helper	likely	sets bit7 (pair of isCameraHRev); E3 sandwich
+00242d58	Tz__Config__isCameraVRev	opus-helper	likely	E3 med; reads bit8 of config word
+00242d80	Tz__Config__SetCameraVRev	opus-helper	likely	sets bit8 (pair of isCameraVRev); E3 sandwich
+00242dc8	Tz__Config__GetSummonEffect	opus-helper	sure	reads 2-bit field 9-10 written by Config::SetSummonEffect; E3 med
+00242478	Tz__Munny__Set	opus-helper	sure	stores arg to save+9280 (Munny::Get field); E3 sim-sib
+002424c0	Tz__Munny__CanAdd	opus-helper	likely	returns munny+n <= 999999; used by Munny::Add
+00242560	Tz__Munny__isEnough	opus-helper	likely	returns munny >= n; called before subtract
+002425d0	Tz__MenuSound__SetCommonSE	opus-helper	likely	E3 sim-sib; copies 6 SE ids into table read by MenuSound::isBeep
+002423a0	Tz__Crc__MakeTable	opus-helper	sure	builds CRC32 table with poly 0x04C11DB7; next to Crc::Init
+0023fe60	Tz__MCard__CreateBuffer	opus-helper	likely	E3 med; allocates fname/title buffers
+00240108	Tz__MCard__GetSystemMode	opus-helper	likely	E3 med; returns field set by MCard::SetSystemMode
+00240118	Tz__MCard__GetFname	opus-helper	likely	E3 med; sprintf of save file name pattern
+00240240	Tz__MCard__GetFullPathFname	opus-helper	likely	E3 med; "/" + GetFname
+00240430	Tz__MCard__GetFnameBuffer	opus-helper	likely	E3 med; returns fname buffer from CreateBuffer
+00240450	Tz__MCard__MakeIconsys	opus-helper	sure	fills 964-byte icon.sys starting "PS2D"; E3 sim-med
+00240a70	Tz__MCard__CopySaveRam2DataBuff	opus-helper	sure	memcpy 0x10fc0 from save ram to data buffer; E3
+00240b48	Tz__MCard__CopyDataBuff2SaveRam	opus-helper	sure	memcpy 0x10fc0 data buffer to save ram; E3 med
+00240bb0	Tz__MCard__SetFreeSize	opus-helper	likely	E3 med; stores u16 into dir info header
+00240c08	Tz__MCard__SetFileInfo	opus-helper	likely	E3 med; sets per-slot dir info flags
+00240fd8	Tz__MCard__AddDirInfoStat	opus-helper	likely	E3; ORs bits into dir info entry stat
+00241320	Tz__MCard__ClrLocalInfo	opus-helper	likely	E3 sim-med; clears current local info entry
+002413f0	Tz__MCard__GetLoadPos	opus-helper	likely	E3 med; scans 99 dir entries
+00241740	Tz__MCard__SetDataBuff2MCInfo	opus-helper	likely	E3 med; calls SetFileInfo(slot,0,19)
+00241770	Tz__MCard__isFileUse	opus-helper	likely	E3; reads bit4 of dir entry stat (same bit isEnableData scans)
+002417a0	Tz__MCard__SetSizeFullInfo	opus-helper	likely	E3 med
+00241a00	Tz__MCard__isEnableData	opus-helper	likely	E3 med; any of 99 entries has stat bit4
+00241a60	Tz__MCard__ResetFindSystem	opus-helper	likely	E3; clears flag next to isFindSystem
+00241a88	Tz__MCard__CheckSystem	opus-helper	likely	E3 med; GetFname then scans file table
+00241c20	Tz__MCard__isBrokenData	opus-helper	likely	E3 sandwich; reads bit5 of dir entry stat
+002420d8	Tz__McSys__SetGameClear	opus-helper	likely	E3 med; sets/clears bit0 read by isGameClearKH2
+002421e8	Tz__McSys__isGameClearKH2	opus-helper	likely	E3 med; checks game clear bit
+00233ce0	YI__MCARD__Init	opus-helper	likely	E3 med
+00233e70	YI__MCARD__Sync	opus-helper	likely	E3 med
+00234590	YI__MCARD__EntryInfoRoot	opus-helper	likely	E3 med; wraps generic entry like EntryInfoMCard
+002345f0	YI__MCARD__EntryFormat	opus-helper	likely	E3 med; entry wrapper
+00234630	YI__MCARD__EntryChangedir	opus-helper	likely	E3 med; entry wrapper
+002347a8	YI__MCARD__GetResultMakeDir	opus-helper	likely	E3 med; result getter in sequence after GetResultChangeDir
+002347b8	YI__MCARD__GetResultMakeFile	opus-helper	likely	E3 med; next result getter
+002347c8	YI__MCARD__GetResultDelete	opus-helper	likely	E3; result getter between MakeFile and Read
+002347e8	YI__MCARD__GetResultWrite	opus-helper	likely	E3 med; result getter after GetResultRead
+00234888	YI__MCARD__GetFreeCluster	opus-helper	likely	E3 med; per-port/slot table field like GetConnectionStatus
+00236410	YI__IMAGE__SetTexBP	opus-helper	likely	E3 med; stores field +4 and rebuilds
+00236428	YI__IMAGE__SetClutBP	opus-helper	likely	E3 med; stores field +32 and rebuilds
+00236490	YI__IMAGE__GetTexSize	opus-helper	likely	E3; size lookup keyed by tex psm field
+002364f8	YI__IMAGE__GetClutSize	opus-helper	likely	E3; size lookup keyed by clut psm field
+002367a0	YI__IMAGE__ResetGS	opus-helper	likely	E3 med; sends GS DMA packet
+002367c8	YI__IMAGE__InitLoadImage	opus-helper	likely	E3 med; sceGsExecLoadImage for tex and clut
+00237068	YI__SPRITE__Init	opus-helper	likely	E3; stores SPRITE vtable
+00237458	YI__SPRITE__SetGroupX	opus-helper	likely	E3 med; moves x keeping width
+002374c8	YI__SPRITE__SetGroupY	opus-helper	likely	E3 med; moves y keeping height
+00237508	YI__SPRITE__GetGroupW	opus-helper	likely	E3 med; returns x1-x0
+00237540	YI__SPRITE__SetGroupW	opus-helper	likely	E3 med; x1=x0+w
+00237578	YI__SPRITE__GetGroupH	opus-helper	likely	E3 med; returns y1-y0
+002375b0	YI__SPRITE__SetGroupH	opus-helper	likely	E3 med; y1=y0+h
+00237640	YI__SPRITE__SetGroupWH	opus-helper	likely	E3 med; sets both
+00237740	YI__SPRITE__SetRotate	opus-helper	likely	E3; stores xyz and sin/cos
+00237a68	YI__SPRITE__SetScale	opus-helper	likely	E3; stores 3 scale floats
+00237ad8	YI__SPRITE__SetDrawZ	opus-helper	likely	E3 med; stores field +156
+00237ae8	YI__SPRITE__Control	opus-helper	likely	E3 med; time step state machine
+002384f8	YI__SPRITE___GetScrollMode	opus-helper	likely	E3 med; next to SPRITE::_Draw
+00239b50	YI__SEQUENCE__GetAllFrame	opus-helper	likely	E3; sums frame counts (cf LAYOUT::GetAllFrame)
+00239e60	YI__SEQUENCE__SetScale	opus-helper	likely	E3; stores xyz scale and scaled flag
+0023aab8	YI__SEQUENCE__Calc	opus-helper	likely	E3 med
+0023acd8	YI__SEQUENCE__Control	opus-helper	likely	E3 med; time step state machine
+0023bc58	YI__WIN_SEQ__SetSize	opus-helper	likely	E3 med; window frame sizing
+0023c4d8	YI__LAYOUT__GetImageUnit	opus-helper	likely	E3; forwards to IMAGE_FREEZE image
+0023c6f8	YI__LAYOUT__SetNumber	opus-helper	likely	E3 med; calls ChangeNumber then reset
+0023c728	YI__LAYOUT__ChangeNumber	opus-helper	likely	E3 med; selects sequence entry and reallocates items
+0023cdb8	YI__VIBRATION__Reset	opus-helper	likely	E3; clears vibration state
+0023cfb8	YI__VIBRATION__Management	opus-helper	likely	E3; per-frame vibration state machine
+0023d1d0	YI__VIBRATION__Enable	opus-helper	likely	E3 med; sets enable flag
+0023d1e0	YI__VIBRATION__Disable	opus-helper	likely	clears flag set by VIBRATION::Enable; paired in Config apply
+0023d240	YI__VIBRATION__IsBusy	opus-helper	likely	E3 med; state != 0
+0023d260	Tz__MenuCommon__BootInit	opus-helper	likely	E3 med
+0023d2e0	Tz__MenuCommon__GetLastAccessSlot	opus-helper	likely	E3 med; out param, -1 = none
+0023d300	Tz__MenuCommon__GetLastAccessData	opus-helper	likely	E3 med; out param, -1 = none
+0023d320	Tz__MenuCommon__SetOneInter	opus-helper	likely	E3 med; pair of ResetOneInter
+0023d3d0	Tz__MenuCommon__NewGame	opus-helper	likely	E3 med; clears save ram and Config::Init
+0023d820	Tz__MenuObj__DestroyObj	opus-helper	likely	E3 med
+0023dd28	Tz__MenuObj__SetProjectionPos	opus-helper	likely	E3 med; kn::Projection set/setFOV
+0023e738	Tz__MenuObj__SetAdjustPos	opus-helper	likely	E3 med
+0023e788	Tz__MenuObj__GetRot	opus-helper	likely	E3 med
+0023e918	Tz__MenuObj__SetScale	opus-helper	likely	E3 med; writes xyz vector
+0023e958	Tz__MenuObj__SetColor	opus-helper	likely	E3 med
+0023e9e0	Tz__MenuObj__SetDelaySprite	opus-helper	likely	E3 med; sprite table next to SetSyncSprite
+0023e9f0	Tz__MenuObj__SyncAlpha	opus-helper	likely	E3 med
+0023ebd0	Tz__MenuObj__SetSyncPos	opus-helper	likely	E3 med; stores bool
+0023ec18	Tz__MenuObj__isActive	opus-helper	likely	E3 med
+0023ec38	Tz__MenuObj__SetCopyDrawBuff	opus-helper	likely	E3 med; stores bool
+0023f0c8	Tz__Layout__setNextNum	opus-helper	likely	E3; stores field read by Layout::getNextNum
+0023f140	Tz__Layout__isChgNext	opus-helper	likely	E3
+0023f168	Tz__Layout__update	opus-helper	likely	E3
+0023f778	Tz__LayMsg__SetLayNum	opus-helper	likely	E3; copies short list at +44
+0023f7a8	Tz__LayMsg__SetSeqNum	opus-helper	likely	E3; copies short list at +50
+0023f8a8	Tz__LayFile__Init	opus-helper	likely	E3; clears LayFile fields
+00243230	Tz__SubMenu__SetNew	opus-helper	likely	E3 med; sets bit read by SubMenu::isSetNew
+00243f48	Tz__HEFT__LeaveAll	opus-helper	likely	E3
+00244068	Tz__HEFT__Control	opus-helper	likely	E3 med
+00244148	Tz__HEFT__CtrlTop	opus-helper	likely	E3 med
+00244b38	Tz__HEFT__UpdateScore	opus-helper	likely	E3 med
+00245968	Tz__HECO__CreateObj	opus-helper	likely	E3 med
+00245ce8	Tz__HECO__LeaveAll	opus-helper	likely	E3; same shape as HEFT::LeaveAll
+00245eb8	Tz__HECO__CtrlTop	opus-helper	likely	E3 med; same shape as HEFT::CtrlTop
+00246070	Tz__HECO__CtrlSel	opus-helper	likely	E3 med
+00246490	Tz__HECO__DrawSelector	opus-helper	likely	E3 med; cf HEFT::DrawSelector
+00224fa0	sa__EVENT__set_bin_musical_target	opus-helper	likely	E3 med; checkStart handler
+002253a0	sa__EVENT__set_bgm_seq	opus-helper	likely	E3 med; checkStart handler
+00225550	sa__EVENT__initBgmMemory	opus-helper	likely	E3 med; pair of freeBgmMemory
+00225640	sa__EVENT__readBgmBuffAlloc	opus-helper	likely	E3 med; wraps readBuffAlloc
+002256c8	sa__EVENT__read_bgm_data	opus-helper	likely	E3 med; readBuffAlloc/readBgmBuffAlloc
+00225898	sa__EVENT__set_bgm_send	opus-helper	likely	E3 med; checkStart handler
+002259f0	sa__EVENT__waitSoundOn	opus-helper	likely	E3; sets flag cleared by 225a00
+00225a00	sa__EVENT__waitSoundOff	opus-helper	likely	E3; clears flag
+00225a20	sa__EVENT__waitMessageOff	opus-helper	likely	E3 med; clears flag set by waitMessageOn
+00225b88	sa__EVENT__checkEnd	opus-helper	likely	E3 med
+00226ac0	sa__EVENT__event_run	opus-helper	likely	E3 med
+00226f78	sa__EVENT__setJumpMode	opus-helper	likely	E3
+00226fc8	sa__EVENT__Init	opus-helper	likely	E3 med
+00227120	sa__EVENT__getProjectName	opus-helper	likely	E3 med
+00227200	sa__EVENT__event_init	opus-helper	likely	E3
+002272b8	sa__EVENT__event_ctrl	opus-helper	likely	E3 med; event thread loop
+00227a08	sa__EVENT__setDeleteMarkTask	opus-helper	likely	E3
+00227e30	sa__EVENT__event_file	opus-helper	likely	E3 med; thread body created by event_task_create
+00228150	sa__EVENT__event_task_create	opus-helper	likely	E3 med; creates thread on event_file
+002283f8	sa__EVENT__getRestFrame	opus-helper	likely	E3 med
+00228918	sa__MUSICAL_GAUGE4__update	opus-helper	likely	E3; next to GAUGE4 create
+002289f0	sa__MUSICAL_GAUGE4__init	opus-helper	likely	E3
+00228ab0	sa__MUSICAL_GAUGE3__create	opus-helper	likely	E3 med; calls SCORE_BASE::create
+00228bd8	sa__MUSICAL_GAUGE3__calcCursorPos	opus-helper	likely	E3 med; clamps +-10000
+00229120	sa__MUSICAL_SCORE1__init	opus-helper	likely	E3 med
+002294c8	sa__MUSICAL_SCORE__create	opus-helper	likely	E3 med
+002298a8	sa__MUSICAL_COMBO__create	opus-helper	likely	E3 med
+00229d40	sa__MUSICAL_COMBO__updateGauge	opus-helper	likely	E3; calls createCircle
+0022a0f8	sa__CIRCLE_MASK_INPUT__create	opus-helper	likely	E3 med
+0022a7e0	sa__MUSICAL_INPUT__create	opus-helper	likely	E3 med
+0022b898	sa__MUSICAL_2D__init	opus-helper	likely	E3 med; LayFile alloc and Get*Res
+0022bb60	sa__EVENT__movie_end	opus-helper	likely	E3 med
+0022c1f8	sa__ROUND_NUMBER__create	opus-helper	likely	E3 med
+0022c4b8	sa__EVENT__getLayoutFileName	opus-helper	sure	formats "event/layout/%s/%s.2ld"
+0022c508	sa__EVENT__layout_read_set	opus-helper	likely	E3; read request on getLayoutFileName
+0022c8f8	sa__EVENT__callTag	opus-helper	likely	E3 med
+0022cae8	sa__EVENT__set_bin_vib_data	opus-helper	likely	E3 med; creates vibTask
+0022cba0	sa__EVENT__vibTask	opus-helper	likely	E3 med; checks VIBRATION::IsBusy
+0022cc08	sa__EVENT__vibTaskFinalizer	opus-helper	likely	E3 med
+0022cc38	sa__EVENT__set_bin_seq_fade	opus-helper	likely	E3 med
+0022ce50	sa__EVENT__set_bin_seq_glow	opus-helper	likely	E3 med
+0022cf18	sa__shakeTask	opus-helper	likely	E3 med
+0022cf60	sa__EVENT__set_bin_shake	opus-helper	likely	E3 med
+0022d000	sa__EVENT__blackFogTask	opus-helper	likely	E3; next to set_bin_black_fog
+0022d068	sa__EVENT__blackFogTaskFinalizer	opus-helper	likely	E3
+0022d1d8	sa__EVENT__set_bin_fog	opus-helper	likely	calls dk::MapColor::setFog; E3 sandwich
+0022d440	sa__EVENT__leaveAllActor	opus-helper	likely	E3 med
+0022d618	sa__EVENT__set_bin_bg_grupe	opus-helper	likely	E3 med
+0022d688	sa__EVENT__set_bin_wide_mask	opus-helper	likely	E3 med; next to wide_on
+0022d7c8	sa__EVENT__initWide	opus-helper	likely	E3; clears flag read by isWide
+0022d7d8	sa__EVENT__isWide	opus-helper	likely	E3 med
+0022d7e8	sa__EVENT__initMessage	opus-helper	likely	E3 med
+0022d820	sa__EVENT__ensureMessage	opus-helper	likely	E3 med
+0022d880	sa__EVENT__set_bin_seq_mes	opus-helper	likely	E3 med
+0022dd40	sa__EVENT__set_bin_effect_delete	opus-helper	likely	E3 sim-rerun-high
+0022e188	sa__EVENT__getPaxFileName	opus-helper	sure	builds "event/effect/"+name+".pax"
+0022e6b0	sa__EVENT__setScale	opus-helper	likely	E3; writes OBJ scale component
+0022ea28	sa__EVENT__set_turn_seq	opus-helper	likely	E3 med
+0022eb80	sa__EVENT__set_lookat_seq	opus-helper	likely	E3 med
+0022f018	sa__EVENT__set_attach_seq	opus-helper	likely	E3 med
+0022f308	sa__EVENT__set_bin_seq_mem	opus-helper	likely	E3 med
+0022f3a8	sa__EVENT__entry_ctrl	opus-helper	likely	E3 med
+0022f528	sa__EVENT__set_chara	opus-helper	likely	E3 med
+0022f5a0	sa__EVENT__chara_read_set	opus-helper	likely	E3 med; OBJENTRY ReadRequest
+0022f5e8	sa__EVENT__leaveAllObj	opus-helper	likely	E3 med
+0022f6b8	sa__EVENT__set_rot	opus-helper	likely	E3 med
+0022f7c0	sa__EVENT__set_bin_seq_posi	opus-helper	likely	E3 med
+002306a8	sa__EVENT__spline_ctrl	opus-helper	likely	E3 med
+00230b50	sa__EVENT__set_bin_seq_pos_move	opus-helper	likely	E3 med
+00231390	sa__EVENT__calcValue_objDefault	opus-helper	likely	E3; calls calcValue on camera keys
+00232100	sa__EVENT__set_bin_seq_start_camera	opus-helper	likely	E3 med
+00232150	sa__EVENT__playerOffsetCameraTask	opus-helper	likely	E3 med
+002322b8	sa__EVENT__set_player_offset_camera	opus-helper	likely	E3 med
+00232498	sa__EVENT__getAudioFileName	opus-helper	sure	formats "voice/%s/event/"+name+".vag"
+002328c0	sa__EVENT__set_bin_voice_all_fadeout	opus-helper	likely	E3 med
+00232988	sa__EVENT__audio_free	opus-helper	likely	E3 med
+00232d60	sa__EVENT__set_bin_seq_bgse	opus-helper	likely	E3 med
+00232f08	sa__EVENT__motion_ctrl	opus-helper	likely	E3 med
+002330c8	sa__EVENT__getMotionFileName	opus-helper	likely	E3 sim-sib-high; builds path string
+002331a0	sa__EVENT__motion_read_set	opus-helper	likely	E3 med
+002332a8	sa__EVENT__set_seq_blend_motion	opus-helper	likely	E3 med
+00233410	sa__EVENT__set_seq_save_point	opus-helper	likely	E3 med
+00233490	sa__EVENT__set_seq_mob	opus-helper	likely	E3 med
+001e3590	pppIsDrawFirst	opus-helper	likely	E3 pppIsDrawFirst(void*) (med); called by ryj__EFFECT__SortEffect next to pppIsDrawLast
+001e35f0	pppIsDrawLast	opus-helper	likely	E3 pppIsDrawLast(void*) (med); called by ryj__EFFECT__SortEffect
+001e5fd8	ppp_timer0_start	opus-helper	likely	sets T0_MODE (0x10000010) |= 0x83 and clears T0_COUNT; called by pppInitPartRender; perf timing next to pppPrintPerformance
+001e6188	pppPrintPerformance	opus-helper	sure	prints "P4:%d/%d  P3:%d/%d  SHP:%d/%d  WORK:%.2f%%"; E3 pppPrintPerformance() (med)
+001e6648	pppInitDraw	opus-helper	likely	E3 pppInitDraw(); called by ryj::EFFECT::DrawTask (001dd920) and pppPartDrawReady
+001e6688	pppPartDrawReady	opus-helper	likely	E3 pppPartDrawReady() (med); called by ryj::EFFECT::DrawTask, calls pppInitDraw
+001e6280	pppPartCalc	opus-helper	likely	E3 pppPartCalc(void*,int); called by ryj::EFFECT::Calc (001dd320)
+001e6c40	pppStartPartMng	opus-helper	likely	E3 pppStartPartMng (sim-med); called by ryj__EFFECT__start, calls pppStartPart
+001e6cd0	pppPartMngGetPos	opus-helper	likely	E3 (med); returns mng+0, first of four vector getters
+001e6cd8	pppPartMngGetScl	opus-helper	likely	E3 (med); returns mng+32
+001e6ce8	pppPartMngGetAng	opus-helper	likely	E3 (med); returns mng+16
+001e6cf8	pppPartMngGetCol	opus-helper	likely	E3 (med); returns mng+48
+001e6d08	pppPartMngIsWaiting	opus-helper	likely	E3 (med); returns field 164 > 0
+001e6d38	pppInitPartRender	opus-helper	likely	E3 pppInitPartRender; called by ryj::EFFECT::Init, calls pppCreateHeap and ppp_timer0_start
+001e6ed8	pppSetPartMatrix	opus-helper	likely	E3 pppSetPartMatrix (med); called by ryj::EFFECT::Calc
+001e7008	pppSetFrameTime	opus-helper	likely	E3 pppSetFrameTime(float); stores a float global, called by ryj::EFFECT::Calc
+001e7018	pppSetFogParam	opus-helper	sure	E3 pppSetFogParam(float,float); only caller ryj::EFFECT::SetFogRange (001dd1b0)
+001e7030	pppSetFogColor	opus-helper	sure	E3 pppSetFogColor(u8,u8,u8); only caller ryj::EFFECT::SetFogColor (001dd1c8)
+001e7050	pppSetFogClamp	opus-helper	sure	E3 pppSetFogClamp(u8,u8); only caller ryj::EFFECT::SetFogClamp (001dd1e8)
+001e7070	pppSetReferencePos	opus-helper	likely	E3 pppSetReferencePos(void*,int); stores (ptr,int) pair at D_00354680
+001e7088	pppSetReferenceMatrix	opus-helper	likely	E3 pppSetReferenceMatrix(void*,int); stores (ptr,int) pair at D_00354688
+001e70a0	pppSetMonochrome	opus-helper	sure	E3 pppSetMonochrome(int); only caller ryj::EFFECT::Monochrome (001dd208)
+001e7230	pppMemClear	opus-helper	sure	clears a buffer word by word then byte by byte (ptr,size); E3 pppMemClear(void*,int)
+001e7650	pppCreateHeap	opus-helper	likely	E3 pppCreateHeap (sim-sib-med); called once by pppInitPartRender
+001e7698	pppAlloc	opus-helper	sure	prints "pppAlloc error size=%d"; E3 pppAlloc(pppMemMng*,unsigned)
+001e7798	pppFree	opus-helper	likely	E3 pppFree; called by the ppp destruct handlers (pppVtMimeDes, pppEiDrawShipolyDes, ...)
+001e7a98	pppCreatePObject	opus-helper	likely	E3 pppCreatePObject; called by ppp program handlers (apea, pppPointAp, KeBornPtCmlp)
+001e7be0	pppAllFreePObject	opus-helper	likely	E3 pppAllFreePObject (sim-med); calls pppFree
+001e8048	pppStartPart	opus-helper	likely	E3 pppStartPart (sim-med); called by pppStartPartMng
+001e8fe0	pppGetRotMatrixXYZ	opus-helper	likely	E3 pppGetRotMatrixXYZ; called by pppMatrixXYZ, pppMatrixLoop, draw_model
+0021f0d8	KeLnsLp_Update	opus-helper	likely	E3 KeLnsLp_Update (sim-med); only caller pppKeLnsLpDraw
+0021f5d8	KeLnsLp_Init	opus-helper	likely	E3 KeLnsLp_Init; called by pppKeLnsLpTCon and pppKeLnsLpDraw
+0021fa10	KeLnsClm_Init	opus-helper	sure	E3 KeLnsClm_Init; callers pppKeLnsClmCon and pppKeLnsClmTCon
+0021fa28	KeLnsArnd_Draw	opus-helper	likely	E3 KeLnsArnd_Draw; called by pppKeLnsArnd
+0021fbc0	KeLnsArnd_Init	opus-helper	sure	E3 KeLnsArnd_Init; callers pppKeLnsArndCon and pppKeLnsArndTCon
+0021fbd8	KeLnsCrn_Draw	opus-helper	likely	E3 KeLnsCrn_Draw; called by pppKeLnsCrn
+0021fe08	KeLnsCrn_SetShp	opus-helper	likely	E3 KeLnsCrn_SetShp (sandwich); between KeLnsCrn_Draw and KeLnsCrn_Init
+0021fe28	KeLnsCrn_Init	opus-helper	sure	E3 KeLnsCrn_Init; callers pppKeLnsCrnCon and pppKeLnsCrnTCon
+0021fe40	KeLnsFls_Draw	opus-helper	likely	E3 KeLnsFls_Draw; called by pppKeLnsFls
+00220070	KeLnsFls_Init	opus-helper	sure	E3 KeLnsFls_Init; callers pppKeLnsFlsCon and pppKeLnsFlsTCon
+00221e28	KeThBP_Init	opus-helper	likely	E3 KeThBP_Init (sim-med); called by KeThBP_Update and KeThCp_AddBp
+00221ed0	KeThBP_Quit	opus-helper	likely	E3 KeThBP_Quit; called by KeThCp_Update
+00221fb8	KeThResHd_Init	opus-helper	likely	E3 KeThResHd_Init; only caller pppKeThResCon
+00222080	KeThCp_AddBp	opus-helper	likely	E3 KeThCp_AddBp (sim-med); called by pppKeTh
+002223e0	KeThCp_Init	opus-helper	likely	E3 KeThCp_Init; only caller pppKeThCon
+00222568	KeVu0RndI	opus-helper	sure	VU0 vrnext random scaled to int; E3 KeVu0RndI (sim-rerun-high)
+002225a8	KeVu0ItrsBallLine	opus-helper	likely	E3 KeVu0ItrsBallLine; called by pppKeHitChkPxB
+002226b8	KeVu0CopyVecXYZ	opus-helper	sure	VU0 vmove.xyz a1 into a0; E3 KeVu0CopyVecXYZ
+00222730	KeVu0SubVecXYZ	opus-helper	sure	VU0 vsub.xyz a0=a1-a2; E3 KeVu0SubVecXYZ
+0021ee48	KeBornRnd2	opus-helper	likely	E3 KeBornRnd2 (sim-rerun-high); called by pppKeBornRnd2..6
+002247e8	sa__MUSICAL__setSuccessNg	opus-helper	likely	E3 sa::MUSICAL::setSuccessNg; raises the counter read by getSuccessNg (max 5), called by MUSICAL_INPUT::BadScore
+00224828	sa__MUSICAL__setSuccess	opus-helper	likely	E3 sa::MUSICAL::setSuccess; lowers the same counter
+00224860	sa__MUSICAL__getSuccessNg	opus-helper	likely	E3 (med); returns counter D_0035dad4
+002248c0	sa__MUSICAL__clearCombo	opus-helper	likely	E3 sa::MUSICAL::clearCombo; zeroes D_0035dacc
+002248f8	sa__MUSICAL__addScore	opus-helper	sure	E3 sa::MUSICAL::addScore(int); adds to D_0035dac4, read by getScore
+00224910	sa__MUSICAL__getScore	opus-helper	sure	E3 (med); returns D_0035dac4
+00224920	sa__MUSICAL__setScore	opus-helper	sure	E3 (med); writes D_0035dac4
+002249b8	sa__MUSICAL__getStage	opus-helper	likely	E3 (med); returns D_0035dac0
+002249f8	sa__MUSICAL__result	opus-helper	likely	E3 sa::MUSICAL::result (sim-med); reads score/success, isMusicalInputAllOk
+00224c20	sa__EVENT__checkMusicalMemory	opus-helper	likely	E3 (med); strncmp of names, called by musical_2d_init
+00224d48	sa__EVENT__musical_2d_init	opus-helper	likely	E3 (med); isMusical, MUSICAL_TARGET::init, GAUGE3::init; next to musical_2d_free
+001e9078	pppDrawHookDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppDrawHook"
+001e9c28	pppVertexAttend	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppVertexAttend"; E3 symbol pppVertexAttend (sim-med)
+001ea4d8	pppVertexApAt	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppVertexApAt"
+001ea758	pppDrawVtMime	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppVtMime"; E3 symbol pppDrawVtMime (sim-rerun2-med)
+001ea928	pppVtMimeDes	opus-helper	sure	ppp program table D_00354bf0: destruct handler of "pppVtMime"
+001ea970	pppMatrixXYZ	opus-helper	likely	ppp program table D_00354bf0: main handler of "pppMatrix"/"pppMatrixXYZ"
+001eaa58	pppMatrixXZY	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppMatrixXZY"
+001eab40	pppMatrixYZX	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppMatrixYZX"
+001eac28	pppMatrixYXZ	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppMatrixYXZ"
+001ead10	pppMatrixZXY	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppMatrixZXY"
+001eadf8	pppMatrixZYX	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppMatrixZYX"
+001eaee0	pppMatrixLoc	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppMatrixLoc"
+001eaf50	pppMatrixScl	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppMatrixScl"
+001eb000	pppParMatrix	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppParMatrix"; E3 symbol pppParMatrix (sim-med)
+001eb030	pppChrSclXYZMatrix	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppChrSclXYZMatrix"
+001eb0c8	pppChrSclXZMatrix	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppChrSclXZMatrix"
+001eb140	pppChrSclYMatrix	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppChrSclYMatrix"
+001eb1b0	pppChrYSclXYZMatrix	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppChrYSclXYZMatrix"
+001eb228	pppChrXSclXYZMatrix	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppChrXSclXYZMatrix"
+001eb2a0	pppDrawMatrix	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppDrawMatrix"
+001eb368	pppDrawMatrixNoRot	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppDrawMatrixNoRot"
+001eb460	pppDrawMatrixWood	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppDrawMatrixWood"
+001eb528	pppDrawMdlDraw	opus-helper	likely	ppp program table D_00354bf0: draw handler of "pppDrawMdl"/"pppDrawMdlBS"
+001eb668	pppDrawMdlSemiDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppDrawMdlSemi"
+001eb8a8	pppDrawMdlTsDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppDrawMdlTs"
+001ebb30	pppDrawShapeDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppDrawShape"
+001ebcf0	pppPointAp	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppPointAp"; E3 symbol pppPointAp (sim-med)
+001ebe40	pppPointRAp	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppPointRAp"; E3 symbol pppPointRAp (sim-med)
+001ed140	pppRandFV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRandFV"
+001ed2e0	pppRandUpFV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRandUpFV"
+001ed490	pppRandDownFV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRandDownFV"
+001ed658	pppRandIV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRandIV"
+001ed7f0	pppRandUpIV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRandUpIV"
+001ed990	pppRandDownIV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRandDownIV"
+001edb48	pppRandCV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRandCV"
+001edd08	pppRandUpCV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRandUpCV"
+001eded0	pppRandDownCV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRandDownCV"
+001ee0a0	pppRandHCV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRandHCV"
+001ee260	pppRandUpHCV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRandUpHCV"
+001ee428	pppRandDownHCV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRandDownHCV"
+001ee670	pppSRandFV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppSRandFV"
+001ee850	pppSRandUpFV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppSRandUpFV"
+001eea30	pppSRandDownFV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppSRandDownFV"
+001eec28	pppSRandCV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppSRandCV"
+001eee30	pppSRandUpCV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppSRandUpCV"
+001ef038	pppSRandDownCV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppSRandDownCV"
+001ef238	pppSRandHCV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppSRandHCV"
+001ef440	pppSRandUpHCV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppSRandUpHCV"
+001ef648	pppSRandDownHCV	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppSRandDownHCV"
+001ef8e0	pppEiWfacc	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppEiWfacc"
+001efb18	pppMoveLoopCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppMoveLoop"
+001efb40	pppMoveLoopCon2	opus-helper	sure	ppp program table D_00354bf0: construct2 handler of "pppMoveLoop"
+001efc28	pppAngMoveLoopCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppAngMoveLoop"
+001efc48	pppAngMoveLoopCon2	opus-helper	sure	ppp program table D_00354bf0: construct2 handler of "pppAngMoveLoop"
+001efd38	pppSclMoveLoopCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppSclMoveLoop"
+001efd60	pppSclMoveLoopCon2	opus-helper	sure	ppp program table D_00354bf0: construct2 handler of "pppSclMoveLoop"
+001efe48	pppMatrixLoop	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppMatrixLoop"
+001effa8	pppPointLoop	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppPointLoop"
+001f01b8	pppAngleLoop	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppAngleLoop"
+001f0328	pppScaleLoop	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppScaleLoop"
+001f0400	pppDrawMatrixLoop	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppDrawMatrixLoop"
+001f04a8	pppDrawMdlLoop	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppDrawMdlLoop"
+001f0600	pppDrawMdlLoopDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppDrawMdlLoop"
+001f08e0	pppDrawMdlLoopZ	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppDrawMdlLoopZ"
+001f0a38	pppDrawMdlLoopZDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppDrawMdlLoopZ"
+001f0dc0	pppMatrixLoopXZY	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppMatrixLoopXZY"
+001f0ea8	pppMatrixLoopYXZ	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppMatrixLoopYXZ"
+001f0f90	pppMatrixLoopYZX	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppMatrixLoopYZX"
+001f1078	pppMatrixLoopZXY	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppMatrixLoopZXY"
+001f1160	pppMatrixLoopZYX	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppMatrixLoopZYX"
+001f45f8	pppEiDrawShipolyDes	opus-helper	sure	ppp program table D_00354bf0: destruct handler of "pppEiDrawShipoly"; E3 symbol pppEiDrawShipolyDes (sim-sib-high)
+001f46f8	pppKeTh	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeTh"
+001f4e18	pppKeThCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppKeTh"; E3 symbol pppKeThCon (sim-med)
+001f4eb8	pppKeThTp	opus-helper	likely	ppp program table D_00354bf0: main handler of "pppKeThTp"/"pppKeThTp2"
+001f4fe0	pppKeThResCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppKeThRes"
+001f5df8	pppKeBornRnd2	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeBornRnd2"; E3 symbol pppKeBornRnd2 (sim-med)
+001f6030	pppKeBornRnd3	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeBornRnd3"; E3 symbol pppKeBornRnd3 (sim-sandwich)
+001f6778	pppKeBornRnd5	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeBornRnd5"; E3 symbol pppKeBornRnd5 (sim-med)
+001f6b68	pppKeBornRnd6	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeBornRnd6"; E3 symbol pppKeBornRnd6 (sim-med)
+001f7180	pppKeMdlTfdDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppKeMdlTfd"
+001f7398	pppKeMdlTfdUvDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppKeMdlTfdUv"
+001f7660	pppKeMdlTfd2Draw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppKeMdlTfd2"
+001f7878	pppKeMdlTfdUv2Draw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppKeMdlTfdUv2"
+001f7b40	pppKeMdlDttDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppKeMdlDtt"
+001f85b8	pppKeShpTail	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeShpTail"
+001f8dd0	pppKeShpTail2	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeShpTail2"
+001f95d8	pppKeShpTail3	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeShpTail3"
+001fa2b0	pppKeShpDttDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppKeShpDtt"
+001fa610	pppKeLnsLp	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeLnsLp"; E3 symbol pppKeLnsLp (sim-med)
+001fa830	pppKeLnsArnd	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeLnsArnd"
+001fa928	pppKeLnsArndCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppKeLnsArnd"; E3 symbol pppKeLnsArndCon (sim-rerun2-med)
+001fab08	pppKeLnsClmCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppKeLnsClm"; E3 symbol pppKeLnsClmCon (sim-sib-high)
+001fabc8	pppKeLnsCrn	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeLnsCrn"
+001facd0	pppKeLnsCrnCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppKeLnsCrn"; E3 symbol pppKeLnsCrnCon (sim-sib-high)
+001fad78	pppKeLnsFls	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeLnsFls"
+001fae80	pppKeLnsFlsCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppKeLnsFls"; E3 symbol pppKeLnsFlsCon (sim-sib-high)
+001fb3c8	pppKeLnsLpTDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppKeLnsLpT"; E3 symbol pppKeLnsLpTDraw (sim-med)
+001fb478	pppKeLnsLpTCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppKeLnsLpT"; E3 symbol pppKeLnsLpTCon (sim-med)
+001fb558	pppKeLnsArndT	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeLnsArndT"; E3 symbol pppKeLnsArndT (sim-sib-med)
+001fb5b8	pppKeLnsArndTDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppKeLnsArndT"; E3 symbol pppKeLnsArndTDraw (sim-sib-high)
+001fb698	pppKeLnsArndTCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppKeLnsArndT"; E3 symbol pppKeLnsArndTCon (sim-sib-high)
+001fb720	pppKeLnsClmT	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeLnsClmT"; E3 symbol pppKeLnsClmT (sim-med)
+001fb790	pppKeLnsClmTDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppKeLnsClmT"; E3 symbol pppKeLnsClmTDraw (sim-med)
+001fb870	pppKeLnsClmTCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppKeLnsClmT"; E3 symbol pppKeLnsClmTCon (sim-sib-high)
+001fb928	pppKeLnsCrnT	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeLnsCrnT"; E3 symbol pppKeLnsCrnT (sim-med)
+001fb9a8	pppKeLnsCrnTDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppKeLnsCrnT"
+001fba88	pppKeLnsCrnTCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppKeLnsCrnT"; E3 symbol pppKeLnsCrnTCon (sim-rerun2-med)
+001fbb20	pppKeLnsFlsT	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeLnsFlsT"; E3 symbol pppKeLnsFlsT (sim-sib-med)
+001fbb98	pppKeLnsFlsTDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppKeLnsFlsT"; E3 symbol pppKeLnsFlsTDraw (sim-rerun2-med)
+001fbc78	pppKeLnsFlsTCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppKeLnsFlsT"; E3 symbol pppKeLnsFlsTCon (sim-rerun2-med)
+001fbd78	pppKeHmgEff	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeHmgEff"; E3 symbol pppKeHmgEff (sim-low)
+001fbfd8	pppKeGrvEff	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeGrvEff"; E3 symbol pppKeGrvEff (sim-med)
+001fc1a0	pppKeHitBorn	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeHitBorn"; E3 symbol pppKeHitBorn (sim-med)
+001fc320	pppKeHitChkPxB	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeHitChkPxB"; E3 symbol pppKeHitChkPxB (sim-med)
+001fc5b8	pppKeMatSN	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeMatSN"; E3 symbol pppKeMatSN (sim-med)
+001fc678	pppKeParMatR	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeParMatR"; E3 symbol pppKeParMatR (sim-med)
+001fc720	pppKeTkFadeDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppKeTkFade"
+001fcb18	pppKeDMat	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeDMat"
+001fcb90	pppKeDMatFr	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeDMatFr"
+001fcd70	pppKeDMatPht	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeDMatPht"
+001fd368	pppDrawMdlTs2Draw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppDrawMdlTs2"
+001fded0	pppDrawMdlTs3Draw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppDrawMdlTs3"
+001fe398	pppKeMdlTfdUv3Draw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppKeMdlTfdUv3"
+001fe798	pppDrawShapeXDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppDrawShapeX"
+001ff110	pppKeShpTail2X	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppKeShpTail2X"
+00200608	pppRyjDrawMatrixWorldCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppRyjDrawMatrixWorld"
+00200638	pppRyjDrawMatrixWorld	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjDrawMatrixWorld"
+002006b0	pppRyjDrawMatrixWorldFrontCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppRyjDrawMatrixWorldFront"
+00200700	pppRyjDrawDrawMatrixWorldFront	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjDrawMatrixWorldFront"; E3 symbol pppRyjDrawDrawMatrixWorldFront (sim-rerun2-med)
+002007e0	pppRyjDrawMatrixWorldNoRotCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppRyjDrawMatrixWorldNoRot"; E3 symbol pppRyjDrawMatrixWorldNoRotCon (sim-rerun2-sandwich)
+00200830	pppRyjDrawDrawMatrixWorldNoRot	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjDrawMatrixWorldNoRot"; E3 symbol pppRyjDrawDrawMatrixWorldNoRot (sim-rerun2-med)
+00200950	pppRyjDrawMatrixWorldWoodCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppRyjDrawMatrixWorldWood"; E3 symbol pppRyjDrawMatrixWorldWoodCon (sim-rerun2-med)
+00200a78	pppRyjDrawDrawMatrixWorldWood	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjDrawMatrixWorldWood"; E3 symbol pppRyjDrawDrawMatrixWorldWood (sim-rerun2-med)
+00200b78	pppRyjMatrixWorldXYZCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppRyjMatrixWorld"/"pppRyjMatrixWorldXYZ"; E3 symbol pppRyjMatrixWorldXYZCon (sim-rerun2-med)
+00200c50	pppRyjMatrixWorldXYZ	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjMatrixWorld"/"pppRyjMatrixWorldXYZ"; E3 symbol pppRyjMatrixWorldXYZ (sim-rerun2-high)
+00200da8	pppRyjMatrixWorldXZYCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppRyjMatrixWorldXZY"
+00200e80	pppRyjMatrixWorldXZY	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjMatrixWorldXZY"
+00200fd8	pppRyjMatrixWorldYXZCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppRyjMatrixWorldYXZ"
+002010b0	pppRyjMatrixWorldYXZ	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjMatrixWorldYXZ"
+00201208	pppRyjMatrixWorldYZXCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppRyjMatrixWorldYZX"
+002012e0	pppRyjMatrixWorldYZX	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjMatrixWorldYZX"
+00201438	pppRyjMatrixWorldZXYCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppRyjMatrixWorldZXY"
+00201510	pppRyjMatrixWorldZXY	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjMatrixWorldZXY"
+00201668	pppRyjMatrixWorldZYXCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppRyjMatrixWorldZYX"
+00201740	pppRyjMatrixWorldZYX	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjMatrixWorldZYX"
+00201898	pppRyjMatrixNoRot	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjMatrixNoRot"
+002029a0	pppRyjDrawShipolyDes	opus-helper	sure	ppp program table D_00354bf0: destruct handler of "pppRyjDrawShipoly"
+002039f8	pppRyjDrawShipolyBoneDes	opus-helper	sure	ppp program table D_00354bf0: destruct handler of "pppRyjDrawShipolyBone"
+00205178	pppRyjMegaBirthDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppRyjMegaBirth"
+00205d60	pppRyjMegaBirthPrizeDraw	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppRyjMegaBirthPrize"
+002070d0	pppRyjMegaPlaceShape	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjMegaPlaceShape"
+00207150	pppRyjMegaPlaceModel	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjMegaPlaceModel"
+002090f8	pppRyjMegaBirthModelDes	opus-helper	sure	ppp program table D_00354bf0: destruct handler of "pppRyjMegaBirthModel"
+002092e0	pppRyjDrawKekoto	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjDrawKekoto"; E3 symbol pppRyjDrawKekoto (sim-sandwich)
+00209dc0	pppRyjDrawMatrixWorldDttCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppRyjDrawMatrixWorldDtt"
+00209df0	pppRyjDrawDrawMatrixWorldDtt	opus-helper	sure	ppp program table D_00354bf0: main handler of "pppRyjDrawMatrixWorldDtt"; E3 symbol pppRyjDrawDrawMatrixWorldDtt (sim-med)
+00209e80	pppRyjDrawMatrixWorldDttFrCon	opus-helper	sure	ppp program table D_00354bf0: construct handler of "pppRyjDrawMatrixWorldDttFr"; E3 symbol pppRyjDrawMatrixWorldDttFrCon (sim-med)
+0020b3a0	pppRyjMegaBirthFilterDes	opus-helper	sure	ppp program table D_00354bf0: destruct handler of "pppRyjMegaBirthFilter"; E3 symbol pppRyjMegaBirthFilterDes (sim-med)
+0020cdf0	pppRyjMegaBirthModelFilterDes	opus-helper	sure	ppp program table D_00354bf0: destruct handler of "pppRyjMegaBirthModelFilter"; E3 symbol pppRyjMegaBirthModelFilterDes (sim-med)
+0020ce60	pppRyjDrawMegaBirthUserCtrl	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppRyjMegaBirthUserCtrl"; E3 symbol pppRyjDrawMegaBirthUserCtrl (sim-med)
+0020ced0	pppRyjDrawMegaBirthUserCtrl2	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppRyjMegaBirthUserCtrl2"; E3 symbol pppRyjDrawMegaBirthUserCtrl2 (sim-med)
+0020cf60	pppRyjDrawMegaBirthUserCtrl3	opus-helper	sure	ppp program table D_00354bf0: draw handler of "pppRyjMegaBirthUserCtrl3"; E3 symbol pppRyjDrawMegaBirthUserCtrl3 (sim-med)
+002467f0	heco_pop_cursor_pos	opus-helper	sure	Tz::HECO minigame menu: pops the 0x23fcd0 save stack into Select::SetCurrent
+00247bb0	heco_leave_new_marks	opus-helper	sure	Tz::HECO minigame menu: vt[5] on each live NEW-mark sprite made by CreateNewMark
+00247c20	heco_mark_current_seen	opus-helper	sure	Tz::HECO minigame menu: NEW-mark sprite of current item setNum + SubMenu::SetNew bit
+00247e80	Tz__MUMI__Exit	opus-helper	likely	E3 sim-sib-med Tz::MUMI::Exit(); neighbours/callees agree
+00248828	mumi_leave_all	opus-helper	sure	Tz::MUMI minigame menu: destroys Selects, leaves sprites and marks, MenuCursor::DeleteAll; sits where E3 HECO::LeaveAll sits
+00248900	Tz__MUMI__Control	opus-helper	likely	E3 med Tz::MUMI::Control(); neighbours/callees agree
+002489d8	Tz__MUMI__CtrlTop	opus-helper	likely	E3 med Tz::MUMI::CtrlTop(); neighbours/callees agree
+00248b38	mumi_ctrl_sel	opus-helper	sure	Tz::MUMI minigame menu: mode-1 handler called from Control (GetMode switch), like E3 HECO::CtrlSel
+00249098	mumi_clear_select_items	opus-helper	sure	Tz::MUMI minigame menu: if Select created with items, calls Select item reset 0x288e88
+00249148	mumi_push_cursor_pos	opus-helper	sure	Tz::MUMI minigame menu: Select::GetCurrent pushed on the 0x23fc40 save stack
+00249180	mumi_pop_cursor_pos	opus-helper	sure	Tz::MUMI minigame menu: pops the 0x23fcd0 save stack into Select::SetCurrent
+00249358	mumi_leave_new_marks	opus-helper	sure	Tz::MUMI minigame menu: vt[5] on each live NEW-mark sprite made by CreateNewMark
+002493c8	mumi_mark_current_seen	opus-helper	sure	Tz::MUMI minigame menu: NEW-mark sprite of current item setNum + SubMenu::SetNew bit
+00249480	Tz__MUMI__SelCheck	opus-helper	likely	E3 med Tz::MUMI::SelCheck(int); neighbours/callees agree
+0024a270	Tz__TRTE__Control	opus-helper	likely	E3 med Tz::TRTE::Control(); neighbours/callees agree
+0024a348	Tz__TRTE__CtrlTop	opus-helper	likely	E3 med Tz::TRTE::CtrlTop(); neighbours/callees agree
+0024a4d0	trte_ctrl_sel	opus-helper	sure	Tz::TRTE minigame menu: mode-1 handler called from Control (GetMode switch), like E3 HECO::CtrlSel
+0024a948	Tz__TRTE__DrawSelector	opus-helper	likely	E3 med Tz::TRTE::DrawSelector(Tz::Select*, int, int); neighbours/callees agree
+0024ab00	trte_clear_select_items	opus-helper	sure	Tz::TRTE minigame menu: if Select created with items, calls Select item reset 0x288e88
+0024abb0	trte_push_cursor_pos	opus-helper	sure	Tz::TRTE minigame menu: Select::GetCurrent pushed on the 0x23fc40 save stack
+0024abe8	trte_pop_cursor_pos	opus-helper	sure	Tz::TRTE minigame menu: pops the 0x23fcd0 save stack into Select::SetCurrent
+0024b078	trte_leave_new_marks	opus-helper	sure	Tz::TRTE minigame menu: vt[5] on each live NEW-mark sprite made by CreateNewMark
+0024b0e8	trte_mark_current_seen	opus-helper	sure	Tz::TRTE minigame menu: NEW-mark sprite of current item setNum + SubMenu::SetNew bit
+0024b3a0	Tz__HBTE__Exit	opus-helper	likely	E3 sim-sib-med Tz::HBTE::Exit(); neighbours/callees agree
+0024bcb8	hbte_leave_all	opus-helper	sure	Tz::HBTE minigame menu: destroys Selects, leaves sprites and marks, MenuCursor::DeleteAll; sits where E3 HECO::LeaveAll sits
+0024bd90	Tz__HBTE__Control	opus-helper	likely	E3 med Tz::HBTE::Control(); neighbours/callees agree
+0024be68	Tz__HBTE__CtrlTop	opus-helper	likely	E3 med Tz::HBTE::CtrlTop(); neighbours/callees agree
+0024c568	hbte_clear_select_items	opus-helper	sure	Tz::HBTE minigame menu: if Select created with items, calls Select item reset 0x288e88
+0024c618	hbte_push_cursor_pos	opus-helper	sure	Tz::HBTE minigame menu: Select::GetCurrent pushed on the 0x23fc40 save stack
+0024c650	hbte_pop_cursor_pos	opus-helper	sure	Tz::HBTE minigame menu: pops the 0x23fcd0 save stack into Select::SetCurrent
+0024c828	hbte_leave_new_marks	opus-helper	sure	Tz::HBTE minigame menu: vt[5] on each live NEW-mark sprite made by CreateNewMark
+0024c898	hbte_mark_current_seen	opus-helper	sure	Tz::HBTE minigame menu: NEW-mark sprite of current item setNum + SubMenu::SetNew bit
+0024c950	Tz__TTPT__Init	opus-helper	likely	E3 sim-rerun-med Tz::TTPT::Init(); neighbours/callees agree
+0024d6c8	Tz__TTPT__Control	opus-helper	likely	E3 med Tz::TTPT::Control(); neighbours/callees agree
+0024d7a0	Tz__TTPT__CtrlTop	opus-helper	likely	E3 med Tz::TTPT::CtrlTop(); neighbours/callees agree
+0024d910	ttpt_ctrl_sel	opus-helper	sure	Tz::TTPT minigame menu: mode-1 handler called from Control (GetMode switch), like E3 HECO::CtrlSel
+0024df58	ttpt_push_cursor_pos	opus-helper	sure	Tz::TTPT minigame menu: Select::GetCurrent pushed on the 0x23fc40 save stack
+0024df90	ttpt_pop_cursor_pos	opus-helper	sure	Tz::TTPT minigame menu: pops the 0x23fcd0 save stack into Select::SetCurrent
+0024e530	ttpt_leave_new_marks	opus-helper	sure	Tz::TTPT minigame menu: vt[5] on each live NEW-mark sprite made by CreateNewMark
+0024e5b0	ttpt_mark_current_seen	opus-helper	sure	Tz::TTPT minigame menu: NEW-mark sprite of current item setNum + SubMenu::SetNew bit
+0024e678	Tz__TTMY__Init	opus-helper	likely	E3 med Tz::TTMY::Init(); neighbours/callees agree
+0024e9c0	Tz__TTMY__SetupCMark	opus-helper	likely	E3 med Tz::TTMY::SetupCMark(); neighbours/callees agree
+0024eac0	Tz__TTMY__CloseHelpWin	opus-helper	likely	E3 sim-med Tz::TTMY::CloseHelpWin(); neighbours/callees agree
+0024ebc0	Tz__TTMY__Control	opus-helper	likely	E3 med Tz::TTMY::Control(); neighbours/callees agree
+0024ec50	Tz__TTMY__CtrlMenu	opus-helper	likely	E3 med Tz::TTMY::CtrlMenu(); neighbours/callees agree
+0024f070	Tz__TTMY__CreateHelpWin	opus-helper	likely	E3 med Tz::TTMY::CreateHelpWin(int); neighbours/callees agree
+0024f310	ttmy_push_cursor_pos	opus-helper	sure	Tz::TTMY minigame menu: Select::GetCurrent pushed on the 0x23fc40 save stack
+0024f348	ttmy_pop_cursor_pos	opus-helper	sure	Tz::TTMY minigame menu: pops the 0x23fcd0 save stack into Select::SetCurrent
+0024f528	Tz__LMMU__Exit	opus-helper	likely	E3 sim-sib-med Tz::LMMU::Exit(); neighbours/callees agree
+0024fe30	lmmu_leave_all	opus-helper	sure	Tz::LMMU minigame menu: destroys Selects, leaves sprites and marks, MenuCursor::DeleteAll; sits where E3 HECO::LeaveAll sits
+0024ffe0	Tz__LMMU__CtrlTop	opus-helper	likely	E3 med Tz::LMMU::CtrlTop(); neighbours/callees agree
+00250130	lmmu_ctrl_sel	opus-helper	sure	Tz::LMMU minigame menu: mode-1 handler called from Control (GetMode switch), like E3 HECO::CtrlSel
+00250698	lmmu_clear_select_items	opus-helper	sure	Tz::LMMU minigame menu: if Select created with items, calls Select item reset 0x288e88
+002507a0	Tz__LMMU__CreateNewMark	opus-helper	likely	E3 med Tz::LMMU::CreateNewMark(); neighbours/callees agree
+00250928	lmmu_leave_new_marks	opus-helper	sure	Tz::LMMU minigame menu: vt[5] on each live NEW-mark sprite made by CreateNewMark
+00250998	lmmu_mark_current_seen	opus-helper	sure	Tz::LMMU minigame menu: NEW-mark sprite of current item setNum + SubMenu::SetNew bit
+002513b0	Tz__CANA__ControlMenu	opus-helper	likely	E3 med Tz::CANA::ControlMenu(); neighbours/callees agree
+00251780	Tz__CANA__ControlSel	opus-helper	likely	E3 med Tz::CANA::ControlSel(); neighbours/callees agree
+00252020	cana_clear_select_items	opus-helper	sure	Tz::CANA minigame menu: if Select created with items, calls Select item reset 0x288e88
+00252208	Tz__CANA__CreateNewMark	opus-helper	likely	E3 sim-med Tz::CANA::CreateNewMark(); neighbours/callees agree
+00252320	Tz__CANA__CreateMapBlackPerl	opus-helper	likely	E3 sim-med Tz::CANA::CreateMapBlackPerl(); neighbours/callees agree
+00252810	Tz__ALCA__Exit	opus-helper	likely	E3 sim-low Tz::ALCA::Exit(); neighbours/callees agree
+002529a8	Tz__ALCA__SetLayList	opus-helper	likely	E3 med Tz::ALCA::SetLayList(); neighbours/callees agree
+00252ce0	Tz__ALCA__SetNextLay	opus-helper	likely	E3 med Tz::ALCA::SetNextLay(); neighbours/callees agree
+00252fe8	Tz__CampMenu__Init	opus-helper	likely	E3 med Tz::CampMenu::Init(int); neighbours/callees agree
+002530c8	Tz__CampMenu__InitPriority	opus-helper	likely	E3 sim-med Tz::CampMenu::InitPriority(); neighbours/callees agree
+00253410	Tz__CampMenu__StartSelector	opus-helper	likely	E3 med Tz::CampMenu::StartSelector(YS::SELECTOR const*, YS::SELECTOR::ARGS const*); neighbours/callees agree
+002534e0	Tz__CampMenu__StartHelpGra	opus-helper	likely	E3 med Tz::CampMenu::StartHelpGra(void*, void*); neighbours/callees agree
+00253568	Tz__CampMenu__SetWorldMapType	opus-helper	likely	E3 sim-sib-med Tz::CampMenu::SetWorldMapType(int); neighbours/callees agree
+00253578	Tz__CampMenu__GetWorldMapType	opus-helper	likely	E3 sim-rerun-med Tz::CampMenu::GetWorldMapType(); neighbours/callees agree
+00253638	Tz__CMData__Init	opus-helper	likely	E3 med Tz::CMData::Init(); neighbours/callees agree
+00253818	Tz__CMData__FreeDataIdx	opus-helper	likely	E3 sim-med Tz::CMData::FreeDataIdx(int); neighbours/callees agree
+00253978	Tz__CMData__ReadCallback	opus-helper	likely	E3 sim-rerun2-med Tz::CMData::ReadCallback(YS::BINARC*, unsigned int, void*); neighbours/callees agree
+00254568	Tz__CmTop__SaveOrgInfo	opus-helper	likely	E3 med Tz::CmTop::SaveOrgInfo(); neighbours/callees agree
+00254648	Tz__CmTop__PauseThread	opus-helper	likely	E3 med Tz::CmTop::PauseThread(TASK*); neighbours/callees agree
+002551b8	Tz__CmTop__SetupTop	opus-helper	likely	E3 med Tz::CmTop::SetupTop(); neighbours/callees agree
+00255588	Tz__CmTop__Control	opus-helper	likely	E3 med Tz::CmTop::Control(); neighbours/callees agree
+00255900	Tz__CmTop__CtrlTop	opus-helper	likely	E3 med Tz::CmTop::CtrlTop(); neighbours/callees agree
+00255df0	Tz__CmTop__Draw	opus-helper	likely	E3 med Tz::CmTop::Draw(); neighbours/callees agree
+002566f0	Tz__CmTop__DrawSelector	opus-helper	likely	E3 med Tz::CmTop::DrawSelector(Tz::Select*, int, int); neighbours/callees agree
+00257000	Tz__CmTop__ResetCurPos	opus-helper	likely	E3 med Tz::CmTop::ResetCurPos(); neighbours/callees agree
+00257158	Tz__CmTop__GetItemFontColor	opus-helper	likely	E3 med Tz::CmTop::GetItemFontColor(int, int, bool); neighbours/callees agree
+002571e0	Tz__CmTop__SetupWarningConfirm	opus-helper	likely	E3 med Tz::CmTop::SetupWarningConfirm(int); neighbours/callees agree
+00257388	Tz__CmTop__SetupWarningWin	opus-helper	likely	E3 sim-sandwich Tz::CmTop::SetupWarningWin(int, int); a0 is the message id, before FadeOutWarningWin
+00257458	Tz__CmTop__SetupWarningWin_2	opus-helper	likely	E3 sim-sandwich Tz::CmTop::SetupWarningWin(YS::MESSAGE const*, int); stores the message pointer
+00257610	Tz__CmTop__isLoopWarningWin	opus-helper	likely	E3 sim-low Tz::CmTop::isLoopWarningWin(int); neighbours/callees agree
+00257c78	Tz__CmTop__ChkCurPos	opus-helper	likely	E3 med Tz::CmTop::ChkCurPos(); neighbours/callees agree
+00257e00	Tz__CmTop__GetEnbableSelector	opus-helper	likely	E3 med Tz::CmTop::GetEnbableSelector(); neighbours/callees agree
+00258068	Tz__CmTop__isEnableSelector	opus-helper	likely	E3 med Tz::CmTop::isEnableSelector(int); neighbours/callees agree
+00258ce8	Tz__CmComm__InitConfirmMess	opus-helper	likely	E3 med Tz::CmComm::InitConfirmMess(unsigned short const*); neighbours/callees agree
+00258dc8	Tz__CmComm__ResetMunnyAndTime	opus-helper	likely	E3 sim-low Tz::CmComm::ResetMunnyAndTime(); neighbours/callees agree
+00259460	Tz__CmComm__GetItemIcon	opus-helper	likely	E3 sim-sandwich Tz::CmComm::GetItemIcon(int, bool); neighbours/callees agree
+002594b8	Tz__CmComm__GetItemIconMsgId	opus-helper	likely	E3 sim-sandwich Tz::CmComm::GetItemIconMsgId(int); neighbours/callees agree
+00259510	Tz__CmComm__GetPadIcon	opus-helper	likely	E3 med Tz::CmComm::GetPadIcon(int); neighbours/callees agree
+00259710	Tz__CmLoad__Exit	opus-helper	likely	E3 sim-low Tz::CmLoad::Exit(); neighbours/callees agree
+00259c60	Tz__CmSave__Control	opus-helper	likely	E3 med Tz::CmSave::Control(); neighbours/callees agree
+0025a660	Tz__CmSave__CtrlErrorConfirm	opus-helper	likely	E3 med Tz::CmSave::CtrlErrorConfirm(); neighbours/callees agree
+0025aa10	Tz__CmSave__CtrlYesNo	opus-helper	likely	E3 med Tz::CmSave::CtrlYesNo(); neighbours/callees agree
+0025b050	Tz__CmSave__CtrlCheckSys	opus-helper	likely	E3 med Tz::CmSave::CtrlCheckSys(); neighbours/callees agree
+0025b218	Tz__CmSave__CtrlLoadList	opus-helper	likely	E3 med Tz::CmSave::CtrlLoadList(); neighbours/callees agree
+0025b5e0	Tz__CmSave__CtrlChkFreeSize	opus-helper	likely	E3 med Tz::CmSave::CtrlChkFreeSize(); neighbours/callees agree
+0025bbe0	Tz__CmSave__CtrlChkDataSize	opus-helper	likely	E3 med Tz::CmSave::CtrlChkDataSize(); neighbours/callees agree
+0025bd98	Tz__CmSave__CtrlDataSave	opus-helper	likely	E3 med Tz::CmSave::CtrlDataSave(); neighbours/callees agree
+0025c3c0	Tz__CmSave__CtrlSysSave	opus-helper	likely	E3 med Tz::CmSave::CtrlSysSave(); neighbours/callees agree
+0025d620	Tz__CmSave__SelCheck	opus-helper	likely	E3 sim-med Tz::CmSave::SelCheck(int); neighbours/callees agree
+0025d728	Tz__CmSave__Exit	opus-helper	likely	E3 sim-rerun2-med Tz::CmSave::Exit(); neighbours/callees agree
+0025dbd8	Tz__CmLoad__CtrlSlot	opus-helper	likely	E3 med Tz::CmLoad::CtrlSlot(); neighbours/callees agree
+0025dfb0	Tz__CmLoad__CtrlErrorConfirm	opus-helper	likely	E3 med Tz::CmLoad::CtrlErrorConfirm(); neighbours/callees agree
+0025e450	Tz__CmLoad__CtrlLoadList	opus-helper	likely	E3 med Tz::CmLoad::CtrlLoadList(); neighbours/callees agree
+0025ebb0	Tz__CmLoad__CtrlDataLoad	opus-helper	likely	E3 med Tz::CmLoad::CtrlDataLoad(); neighbours/callees agree
+0025f430	Tz__CmLoad__DrawSelector	opus-helper	likely	E3 sim-rerun-high Tz::CmLoad::DrawSelector(Tz::Select*, int, int); neighbours/callees agree
+0025fb48	Tz__CmItem__CtrlTop	opus-helper	likely	E3 med Tz::CmItem::CtrlTop(); neighbours/callees agree
+0025ffd0	Tz__CmItem__SetupStock	opus-helper	likely	E3 med Tz::CmItem::SetupStock(); neighbours/callees agree
+00260418	Tz__CmItem__CtrlStock	opus-helper	likely	E3 med Tz::CmItem::CtrlStock(); neighbours/callees agree
+00260808	Tz__CmItem__SetupItemUse	opus-helper	likely	E3 med Tz::CmItem::SetupItemUse(); neighbours/callees agree
+00260ce0	Tz__CmItem__CtrlItemUse	opus-helper	likely	E3 med Tz::CmItem::CtrlItemUse(); neighbours/callees agree
+00261000	Tz__CmItem__SetupItemUseParty	opus-helper	likely	E3 med Tz::CmItem::SetupItemUseParty(); neighbours/callees agree
+002612c8	Tz__CmItem__CtrlItemUseParty	opus-helper	likely	E3 med Tz::CmItem::CtrlItemUseParty(); neighbours/callees agree
+00261b30	Tz__CmItem__CreateEquipList	opus-helper	likely	E3 med Tz::CmItem::CreateEquipList(); neighbours/callees agree
+00261ce8	Tz__CmItem__GetEquipList	opus-helper	likely	E3 med Tz::CmItem::GetEquipList(int); neighbours/callees agree
+00261d48	Tz__CmItem__UpdateEquipList	opus-helper	likely	E3 med Tz::CmItem::UpdateEquipList(); neighbours/callees agree
+002623c8	Tz__CmItem__CreateCategory	opus-helper	likely	E3 med Tz::CmItem::CreateCategory(); neighbours/callees agree
+00262820	Tz__CmItem__UpdateListMess	opus-helper	likely	E3 med Tz::CmItem::UpdateListMess(); neighbours/callees agree
+00262af8	Tz__CmItem__UpdateHelpMess	opus-helper	likely	E3 med Tz::CmItem::UpdateHelpMess(); neighbours/callees agree
+002630d8	Tz__CmItem__isExistUseList	opus-helper	likely	E3 sim-med Tz::CmItem::isExistUseList(); neighbours/callees agree
+002633a8	Tz__CmItem__UpdateTopSelActive	opus-helper	likely	E3 med Tz::CmItem::UpdateTopSelActive(int, bool); neighbours/callees agree
+002634d8	Tz__CmItem__GetItemInfo	opus-helper	likely	E3 med Tz::CmItem::GetItemInfo(int); neighbours/callees agree
+00263778	Tz__CmItem__UseItem	opus-helper	likely	E3 med Tz::CmItem::UseItem(int); neighbours/callees agree
+002639f8	Tz__CMenuHelp__Exit	opus-helper	likely	E3 med Tz::CMenuHelp::Exit(); neighbours/callees agree
+00263bb0	Tz__CMenuHelp__SetLaySeqNum	opus-helper	likely	E3 sim-low Tz::CMenuHelp::SetLaySeqNum(short const*, short const*); neighbours/callees agree
+00263e18	Tz__ItemGet__PauseThread	opus-helper	likely	E3 med Tz::ItemGet::PauseThread(TASK*); neighbours/callees agree
+00263eb8	Tz__IShopInfo__ChkData	opus-helper	likely	E3 sim-med Tz::IShopInfo::ChkData(void*); neighbours/callees agree
+002641c8	Tz__IShopInfo__AddItemData	opus-helper	likely	E3 sim-low Tz::IShopInfo::AddItemData(Tz::IShopInfo::ShopTbl*, unsigned short*, int, unsigned short); neighbours/callees agree
+002642a8	Tz__IShopInfo__GetItemStat	opus-helper	likely	E3 sim-low Tz::IShopInfo::GetItemStat(int); neighbours/callees agree
+00264318	Tz__IShopInfo__SetDataPtr	opus-helper	likely	E3 sim-rerun-med Tz::IShopInfo::SetDataPtr(void*); neighbours/callees agree
+002643d0	Tz__CmStat__Exit	opus-helper	likely	E3 sim-med Tz::CmStat::Exit(); neighbours/callees agree
+00264458	Tz__CmStat__LeaveAll	opus-helper	likely	E3 sim-med Tz::CmStat::LeaveAll(); neighbours/callees agree
+002655e8	Tz__CmStat__LeaveTopList	opus-helper	likely	E3 sim-med Tz::CmStat::LeaveTopList(); neighbours/callees agree
+002657a8	Tz__CmStat__UpdateTopList	opus-helper	likely	E3 med Tz::CmStat::UpdateTopList(); neighbours/callees agree
+00265c78	Tz__CmStat__UpdateTopListNum	opus-helper	likely	E3 med Tz::CmStat::UpdateTopListNum(); neighbours/callees agree
+00266248	Tz__CmStat__UpdateHelpList	opus-helper	likely	E3 med Tz::CmStat::UpdateHelpList(); neighbours/callees agree
+00266678	Tz__CmStat__DrawUpdate	opus-helper	likely	E3 med Tz::CmStat::DrawUpdate(Tz::Select*, int, int); neighbours/callees agree
+002666a8	Tz__CmStat__UpdateHelpMess	opus-helper	likely	E3 med Tz::CmStat::UpdateHelpMess(); neighbours/callees agree
+00266c90	Tz__CmStat__GetTopSelector	opus-helper	likely	E3 med Tz::CmStat::GetTopSelector(); neighbours/callees agree
+00267320	Tz__CmStat__AllocPlayerSheet	opus-helper	likely	E3 med Tz::CmStat::AllocPlayerSheet(); neighbours/callees agree
+002678a8	Tz__CmEquip__SetupTop	opus-helper	likely	E3 med Tz::CmEquip::SetupTop(); neighbours/callees agree
+00268b30	Tz__CmEquip__SetupTitleAbility	opus-helper	likely	E3 med Tz::CmEquip::SetupTitleAbility(int); neighbours/callees agree
+00268c68	Tz__CmEquip__SetEquipDefaultPos	opus-helper	likely	E3 med Tz::CmEquip::SetEquipDefaultPos(); neighbours/callees agree
+00269a60	Tz__CmEquip__UpdateHelpMess	opus-helper	likely	E3 med Tz::CmEquip::UpdateHelpMess(); neighbours/callees agree
+0026a5a0	Tz__CmEquip__UpdateEquipList	opus-helper	likely	E3 med Tz::CmEquip::UpdateEquipList(); neighbours/callees agree
+0026a9f8	Tz__CmEquip__DrawStockNum	opus-helper	likely	E3 med Tz::CmEquip::DrawStockNum(int, int, unsigned int, unsigned int, dk::SpriteMessage*); neighbours/callees agree
+0026b2c0	Tz__CmEquip__isApFull	opus-helper	likely	E3 med Tz::CmEquip::isApFull(); neighbours/callees agree
+0026b5a0	Tz__CmEquip__SortItem	opus-helper	likely	E3 med Tz::CmEquip::SortItem(int); neighbours/callees agree
+0026ba48	Tz__CmParty__Init	opus-helper	likely	E3 med Tz::CmParty::Init(); neighbours/callees agree
+0026bab8	Tz__CmParty__Exit	opus-helper	likely	E3 sim-med Tz::CmParty::Exit(); neighbours/callees agree
+0026bc10	Tz__CmParty__Setup	opus-helper	likely	E3 med Tz::CmParty::Setup(); neighbours/callees agree
+0026c140	Tz__CmParty__SetupPartyObj	opus-helper	likely	E3 med Tz::CmParty::SetupPartyObj(); neighbours/callees agree
+0026c470	Tz__CmParty__Ctrl	opus-helper	likely	E3 med Tz::CmParty::Ctrl(); neighbours/callees agree
+0026d208	Tz__CmParty__MakeInOutMemberName	opus-helper	likely	E3 med Tz::CmParty::MakeInOutMemberName(); neighbours/callees agree
+0026d620	Tz__CmParty__UpdateTopSelActive	opus-helper	likely	E3 med Tz::CmParty::UpdateTopSelActive(int, bool); neighbours/callees agree
+0026dcb8	Tz__Selector__SelInit	opus-helper	likely	E3 med Tz::Selector::SelInit(); neighbours/callees agree
+0026dd18	Tz__Selector__SetSelectorData	opus-helper	likely	E3 sim-rerun-med Tz::Selector::SetSelectorData(YS::SELECTOR const*, YS::SELECTOR::ARGS const*, int); neighbours/callees agree
+0026e140	Tz__Selector__CreateSeq	opus-helper	likely	E3 sim-med Tz::Selector::CreateSeq(int, int, int); neighbours/callees agree
+0026e1e0	Tz__Selector__CreateObj	opus-helper	likely	E3 med Tz::Selector::CreateObj(); neighbours/callees agree
+0026e638	Tz__Selector__CtrlSelector	opus-helper	likely	E3 med Tz::Selector::CtrlSelector(TASK*); neighbours/callees agree
+0026eda8	Tz__CmCustom__Exit	opus-helper	likely	E3 sim-med Tz::CmCustom::Exit(); neighbours/callees agree
+0026f388	Tz__CmCustom__SetupCustomList	opus-helper	likely	E3 med Tz::CmCustom::SetupCustomList(); neighbours/callees agree
+0026f920	Tz__CmCustom__CtrlCustomList	opus-helper	likely	E3 med Tz::CmCustom::CtrlCustomList(); neighbours/callees agree
+00271ee8	Tz__CmCustom__UpdateCustomList	opus-helper	likely	E3 med Tz::CmCustom::UpdateCustomList(); neighbours/callees agree
+00272340	Tz__CmCustom__FadeOutAll	opus-helper	likely	E3 sim-med Tz::CmCustom::FadeOutAll(); neighbours/callees agree
+00272c90	Tz__CmCustom__UpdateHelpMess	opus-helper	likely	E3 med Tz::CmCustom::UpdateHelpMess(bool); neighbours/callees agree
+00273078	Tz__CmCustom__DrawItemAILv	opus-helper	likely	E3 med Tz::CmCustom::DrawItemAILv(int, int, unsigned int, unsigned int, dk::SpriteMessage*); neighbours/callees agree
+00273180	Tz__CmCustom__GetFriendInfo	opus-helper	likely	E3 sim-sib-high Tz::CmCustom::GetFriendInfo(int, int); neighbours/callees agree
+00273678	Tz__CmCustom__ChangeCustomInfo	opus-helper	likely	E3 med Tz::CmCustom::ChangeCustomInfo(); neighbours/callees agree
+002736f8	Tz__CmCustom__ChageMpDrive	opus-helper	likely	E3 med Tz::CmCustom::ChageMpDrive(); neighbours/callees agree
+00273818	Tz__CmCustom__ChangeAutoReplenishment	opus-helper	likely	E3 med Tz::CmCustom::ChangeAutoReplenishment(); neighbours/callees agree
+00273b30	Tz__CmCustom__isTakeOff	opus-helper	likely	E3 med Tz::CmCustom::isTakeOff(); neighbours/callees agree
+00273cb8	Tz__CmCustom__ChageAbility	opus-helper	likely	E3 med Tz::CmCustom::ChageAbility(int); neighbours/callees agree
+002748a0	Tz__Jiminy__FadeOutAll	opus-helper	likely	E3 med Tz::Jiminy::FadeOutAll(); neighbours/callees agree
+00274b40	Tz__Jiminy__PauseThread	opus-helper	likely	E3 med Tz::Jiminy::PauseThread(TASK*); neighbours/callees agree
+00275180	Tz__Jiminy__Control	opus-helper	likely	E3 med Tz::Jiminy::Control(); neighbours/callees agree
+00275438	Tz__Jiminy__Draw	opus-helper	likely	E3 med Tz::Jiminy::Draw(); neighbours/callees agree
+00275980	Tz__Jiminy__CreateCursor	opus-helper	likely	E3 med Tz::Jiminy::CreateCursor(int, dk::Sprite*); neighbours/callees agree
+00275b60	Tz__Jiminy__SetLoopMainFrame	opus-helper	likely	E3 med Tz::Jiminy::SetLoopMainFrame(); neighbours/callees agree
+00277070	Tz__CmAbility__Exit	opus-helper	likely	E3 sim-med Tz::CmAbility::Exit(); neighbours/callees agree
+00277178	Tz__CmAbility__SetupFromEquip	opus-helper	likely	E3 med Tz::CmAbility::SetupFromEquip(int, int); neighbours/callees agree
+00277708	Tz__CmAbility__SetupFormSelector	opus-helper	likely	E3 med Tz::CmAbility::SetupFormSelector(int); neighbours/callees agree
+00277938	Tz__CmAbility__CtrlSel	opus-helper	likely	E3 med Tz::CmAbility::CtrlSel(); neighbours/callees agree
+00278318	Tz__CmAbility__CtrlTop	opus-helper	likely	E3 med Tz::CmAbility::CtrlTop(); neighbours/callees agree
+002788c0	Tz__CmAbility__SetupAbility	opus-helper	likely	E3 med Tz::CmAbility::SetupAbility(); neighbours/callees agree
+00278dd0	Tz__CmAbility__CtrlAbility	opus-helper	likely	E3 med Tz::CmAbility::CtrlAbility(); neighbours/callees agree
+00279040	Tz__CmAbility__GetAbilityInfo	opus-helper	likely	E3 med Tz::CmAbility::GetAbilityInfo(); neighbours/callees agree
+002793b0	Tz__CmAbility__GetFormAbilityInfo	opus-helper	likely	E3 med Tz::CmAbility::GetFormAbilityInfo(); neighbours/callees agree
+00279620	Tz__CmAbility__GetWeaponAbilityInfo	opus-helper	likely	E3 med Tz::CmAbility::GetWeaponAbilityInfo(); neighbours/callees agree
+002799b0	Tz__CmAbility__CalcEquipAp	opus-helper	likely	E3 med Tz::CmAbility::CalcEquipAp(); neighbours/callees agree
+00279ec8	Tz__CmAbility__UpdateTopList	opus-helper	likely	E3 med Tz::CmAbility::UpdateTopList(); neighbours/callees agree
+0027a208	Tz__CmAbility__UpdateSelList	opus-helper	likely	E3 med Tz::CmAbility::UpdateSelList(); neighbours/callees agree
+0027aaa0	Tz__CmAbility__UpdateIndiAbilityList	opus-helper	likely	E3 med Tz::CmAbility::UpdateIndiAbilityList(); neighbours/callees agree
+0027b0f8	Tz__CmAbility__CreateGauge	opus-helper	likely	E3 med Tz::CmAbility::CreateGauge(); neighbours/callees agree
+0027b248	Tz__CmAbility__UpdateGauge	opus-helper	likely	E3 med Tz::CmAbility::UpdateGauge(bool); neighbours/callees agree
+0027b5d0	Tz__CmAbility__GetTopSelMessage	opus-helper	likely	E3 med Tz::CmAbility::GetTopSelMessage(); neighbours/callees agree
+0027b6b8	Tz__CmAbility__UpdateHelpMess	opus-helper	likely	E3 med Tz::CmAbility::UpdateHelpMess(); neighbours/callees agree
+0027bbe0	Tz__CmAbility__DrawUpdate	opus-helper	likely	E3 med Tz::CmAbility::DrawUpdate(Tz::Select*, int, int); neighbours/callees agree
+0027c2f8	Tz__CmAbility__AdjustInitCurPos	opus-helper	likely	E3 med Tz::CmAbility::AdjustInitCurPos(); neighbours/callees agree
+0027c508	Tz__CmConfig__Exit	opus-helper	likely	E3 sim-med Tz::CmConfig::Exit(); neighbours/callees agree
+0027c9a8	Tz__CmConfig__GetConfig	opus-helper	likely	E3 med Tz::CmConfig::GetConfig(); neighbours/callees agree
+0027ccf8	Tz__CmConfig__CreateList	opus-helper	likely	E3 med Tz::CmConfig::CreateList(); neighbours/callees agree
+0027d008	Tz__CmConfig__UpdateList	opus-helper	likely	E3 med Tz::CmConfig::UpdateList(); neighbours/callees agree
+0027d2e8	Tz__CmConfig__FadeOutAll	opus-helper	likely	E3 sim-med Tz::CmConfig::FadeOutAll(); neighbours/callees agree
+0027d5d8	Tz__CmConfig__UpdateActive	opus-helper	likely	E3 med Tz::CmConfig::UpdateActive(); neighbours/callees agree
+0027d868	Tz__CmConfig__ChgConfig	opus-helper	likely	E3 med Tz::CmConfig::ChgConfig(bool); neighbours/callees agree
+0027da60	Tz__CmGra__Exit	opus-helper	likely	E3 sim-med Tz::CmGra::Exit(); neighbours/callees agree
+0027dab8	Tz__CmGra__PauseThread	opus-helper	likely	E3 med Tz::CmGra::PauseThread(TASK*); neighbours/callees agree
+0027db28	Tz__CmGra__Setup	opus-helper	likely	E3 sim-low Tz::CmGra::Setup(); neighbours/callees agree
+0027dc20	Tz__CmGra__GetData	opus-helper	likely	E3 med Tz::CmGra::GetData(void**, void**); neighbours/callees agree
+0027dd18	Tz__SimpleStat__Exit	opus-helper	likely	E3 sim-low Tz::SimpleStat::Exit(); neighbours/callees agree
+0027dee8	Tz__SimpleStat__Create	opus-helper	likely	E3 med Tz::SimpleStat::Create(int, int, int); neighbours/callees agree
+0027e770	Tz__SimpleStat__Leave	opus-helper	likely	E3 sim-med Tz::SimpleStat::Leave(); neighbours/callees agree
+00196540	YS__WORLDPOINT__ProgressCallback	opus-helper	likely	E3 symbol YS::WORLDPOINT::ProgressCallback(int) (tier sim-med); class agrees with named neighbours
+00196888	YS__UNITSCRIPT__ExecTask	opus-helper	likely	E3 symbol YS::UNITSCRIPT::ExecTask(TASK*) (tier sim-med); class agrees with named neighbours
+001969c0	YS__UNITSCRIPT__Stop	opus-helper	likely	E3 symbol YS::UNITSCRIPT::Stop(int) (tier med); class agrees with named neighbours
+00196a08	YS__UNITSCRIPT__Finalizer	opus-helper	likely	E3 symbol YS::UNITSCRIPT::Finalizer(TASK*) (tier sim-med); class agrees with named neighbours
+00196a40	YS__UNITSCRIPT__Init	opus-helper	likely	E3 symbol YS::UNITSCRIPT::Init() (tier med); class agrees with named neighbours
+00196aa0	YS__UNITSCRIPT__DamageCallback	opus-helper	likely	E3 symbol YS::UNITSCRIPT::DamageCallback(YS::OBJ*, YS::DAMAGE*) (tier med); class agrees with named neighbours
+00196b88	YS__EVENT__Init	opus-helper	likely	E3 symbol YS::EVENT::Init() (tier sim-rerun-med); class agrees with named neighbours
+00196e00	YS__EVENT__dtor	opus-helper	likely	E3 symbol YS::EVENT::~EVENT() (tier sim-high); class agrees with named neighbours
+00197028	YS__EVENT__exec	opus-helper	likely	E3 symbol YS::EVENT::exec() (tier med); class agrees with named neighbours
+00197148	YS__EVENT__phase_fadeout	opus-helper	likely	E3 symbol YS::EVENT::phase_fadeout() (tier med); class agrees with named neighbours
+00197318	YS__EVENT__phase_clear_cache	opus-helper	likely	E3 symbol YS::EVENT::phase_clear_cache() (tier med); class agrees with named neighbours
+00197430	YS__EVENT__phase_fadein	opus-helper	likely	E3 symbol YS::EVENT::phase_fadein() (tier med); class agrees with named neighbours
+001975a0	YS__EVENT__phase_end	opus-helper	likely	E3 symbol YS::EVENT::phase_end() (tier med); class agrees with named neighbours
+001977a0	YS__EVENT__IsExecPreEvent	opus-helper	likely	E3 symbol YS::EVENT::IsExecPreEvent() (tier med); class agrees with named neighbours
+00197800	YS__EVENT__CanStart	opus-helper	likely	E3 symbol YS::EVENT::CanStart() (tier med); class agrees with named neighbours
+00197828	YS__EVENT__StartMainEvent	opus-helper	likely	E3 symbol YS::EVENT::StartMainEvent(float) (tier med); class agrees with named neighbours
+00197930	YS__EVENT__Start	opus-helper	likely	E3 symbol YS::EVENT::Start(unsigned int, int, YS::JUMPER&) (tier med); class agrees with named neighbours
+001979d8	YS__EVENT__GetJumpArea	opus-helper	likely	E3 symbol YS::EVENT::GetJumpArea(AREA&) (tier med); class agrees with named neighbours
+00197a00	YS__EVENT__ExecTask	opus-helper	likely	E3 symbol YS::EVENT::ExecTask(TASK*) (tier med); class agrees with named neighbours
+00197ac0	YS__EVENT__ExecCameraTask	opus-helper	likely	E3 symbol YS::EVENT::ExecCameraTask(TASK*) (tier med); class agrees with named neighbours
+00197c28	YS__EVENT__phase_wait_fade	opus-helper	likely	E3 symbol YS::EVENT::phase_wait_fade() (tier sim-med); class agrees with named neighbours
+00197cc0	YS__EVENT__LayerOn	opus-helper	likely	E3 symbol YS::EVENT::LayerOn() (tier sim-med); class agrees with named neighbours
+00197d18	YS__EVENT__StartLayerOnTask	opus-helper	likely	E3 symbol YS::EVENT::StartLayerOnTask() (tier sim-med); class agrees with named neighbours
+00197e08	YS__EVENT__Replace	opus-helper	likely	E3 symbol YS::EVENT::Replace(YS::OBJ*, YS::OBJ*) (tier med); class agrees with named neighbours
+001984b8	YS__STDOBJ___OVR__destroy	opus-helper	likely	E3 symbol YS::STDOBJ::_OVR__destroy() (tier med); class agrees with named neighbours
+00198510	YS__STDOBJ___OVR_check_leave	opus-helper	likely	E3 symbol YS::STDOBJ::_OVR_check_leave() (tier sim-rerun-med); class agrees with named neighbours
+00198580	YS__STDOBJ__call_se	opus-helper	likely	E3 symbol YS::STDOBJ::call_se(int, kn::FVector const&) (tier med); class agrees with named neighbours
+00198630	YS__STDOBJ___OVR_voice	opus-helper	likely	E3 symbol YS::STDOBJ::_OVR_voice(int, int) (tier sim-med); class agrees with named neighbours
+00198690	YS__STDOBJ___OVR_post_exec	opus-helper	likely	E3 symbol YS::STDOBJ::_OVR_post_exec() (tier med); class agrees with named neighbours
+00198738	YS__STDOBJ__get_camera_data	opus-helper	likely	E3 symbol YS::STDOBJ::get_camera_data(char const*) (tier sim-med); class agrees with named neighbours
+00198a90	YS__STDOBJ__reset_command_image	opus-helper	likely	E3 symbol YS::STDOBJ::reset_command_image() (tier med); class agrees with named neighbours
+00198ae0	YS__STDOBJ__motion_attack_on	opus-helper	likely	E3 symbol YS::STDOBJ::motion_attack_on(int, int, int) (tier sim-med); class agrees with named neighbours
+00198bd0	YS__SIGNAL_HOOK__Search	opus-helper	likely	E3 symbol YS::SIGNAL_HOOK::Search(int, int) (tier sim-rerun-med); class agrees with named neighbours
+00199098	YS__SIGNAL_HOOK__GetJumper	opus-helper	likely	E3 symbol YS::SIGNAL_HOOK::GetJumper(int) (tier sim-med); class agrees with named neighbours
+00199548	YS__SIGNAL__Init	opus-helper	likely	E3 symbol YS::SIGNAL::Init() (tier sim-med); class agrees with named neighbours
+001995b8	YS__SIGNAL__Replace	opus-helper	likely	E3 symbol YS::SIGNAL::Replace(YS::OBJ*, YS::OBJ*) (tier sim-rerun-med); class agrees with named neighbours
+00199688	YS__SOUNDINFO__Init	opus-helper	likely	E3 symbol YS::SOUNDINFO::Init() (tier sim-med); class agrees with named neighbours
+001997c0	YS__UNIT_GROUP__get_level_cost	opus-helper	likely	E3 symbol YS::UNIT_GROUP::get_level_cost() (tier sim-med); class agrees with named neighbours
+00199810	YS__UNIT_GROUP__init_appear_sub	opus-helper	likely	E3 symbol YS::UNIT_GROUP::init_appear_sub(YS::UNIT_DATA_OBJ const*) (tier sim-med); class agrees with named ne
+00199890	YS__UNIT_DATA_OBJ__appear	opus-helper	likely	E3 symbol YS::UNIT_DATA_OBJ::appear(YS::UNIT_GROUP*, kn::FVector const&) const (tier med); class agrees with n
+00199970	YS__UNIT_GROUP__operator_new	opus-helper	likely	E3 symbol YS::UNIT_GROUP::operator new(unsigned int) (tier sim-sib-med); class agrees with named neighbours
+00199d38	YS__UNIT_GROUP__read_request	opus-helper	likely	E3 symbol YS::UNIT_GROUP::read_request() (tier sim-med); class agrees with named neighbours
+00199dc0	YS__UNIT_GROUP__init_appear	opus-helper	likely	E3 symbol YS::UNIT_GROUP::init_appear() (tier med); class agrees with named neighbours
+0019a048	YS__UNIT_GROUP__exec	opus-helper	likely	E3 symbol YS::UNIT_GROUP::exec(kn::FVector&) (tier med); class agrees with named neighbours
+0019a308	YS__UNIT_GROUP__init_minigame	opus-helper	likely	E3 symbol YS::UNIT_GROUP::init_minigame() (tier med); class agrees with named neighbours
+0019aa00	YS__UNIT_GROUP__dead_enemy	opus-helper	likely	E3 symbol YS::UNIT_GROUP::dead_enemy(YS::BTLOBJ*) (tier med); class agrees with named neighbours
+0019aa60	YS__UNIT_GROUP__leave_enemy	opus-helper	likely	E3 symbol YS::UNIT_GROUP::leave_enemy(YS::BTLOBJ*) (tier med); class agrees with named neighbours
+0019ae60	YS__UNIT_GROUP__levelup	opus-helper	likely	E3 symbol YS::UNIT_GROUP::levelup() (tier sim-med); class agrees with named neighbours
+0019aec0	YS__UNIT_GROUP__check_levelup	opus-helper	likely	E3 symbol YS::UNIT_GROUP::check_levelup() (tier sim-med); class agrees with named neighbours
+0019b0e8	YS__UNIT_GROUP__RandomPos	opus-helper	likely	E3 symbol YS::UNIT_GROUP::RandomPos(unsigned int, kn::FVector const&, float, float) (tier med); class agrees w
+0019b180	YS__UNIT_GROUP__exec_battle	opus-helper	likely	E3 symbol YS::UNIT_GROUP::exec_battle() (tier med); class agrees with named neighbours
+0019b260	YS__UNIT_GROUP__Search	opus-helper	likely	E3 symbol YS::UNIT_GROUP::Search(int) (tier med); class agrees with named neighbours
+0019b328	YS__UNIT_GROUP__get_path	opus-helper	likely	E3 symbol YS::UNIT_GROUP::get_path(int) (tier med); class agrees with named neighbours
+0019b380	YS__UNIT_GROUP__get_path_by_id	opus-helper	likely	E3 symbol YS::UNIT_GROUP::get_path_by_id(int) (tier med); class agrees with named neighbours
+0019b500	YS__UNIT_GROUP__appear_npc	opus-helper	likely	E3 symbol YS::UNIT_GROUP::appear_npc() (tier sim-med); class agrees with named neighbours
+0019b5d8	YS__UNIT_GROUP__activate	opus-helper	likely	E3 symbol YS::UNIT_GROUP::activate(YS::ZONE const*) (tier med); class agrees with named neighbours
+0019bad8	YS__OBJ__is_hit_bg	opus-helper	likely	E3 symbol YS::OBJ::is_hit_bg() (tier med); class agrees with named neighbours
+0019bb58	YS__OBJ__is_hit_attack	opus-helper	likely	E3 symbol YS::OBJ::is_hit_attack() (tier med); class agrees with named neighbours
+0019be88	YS__OBJ__check_battle_to_relax	opus-helper	likely	E3 symbol YS::OBJ::check_battle_to_relax() (tier sim-med); class agrees with named neighbours
+0019bf00	YS__OBJ__is_battle_mode	opus-helper	likely	E3 symbol YS::OBJ::is_battle_mode() (tier med); class agrees with named neighbours
+0019bfd0	YS__OBJ__check_hang	opus-helper	likely	E3 symbol YS::OBJ::check_hang(kn::FVector const&) (tier sim-med); class agrees with named neighbours
+0019c170	YS__OBJ__is_straddle	opus-helper	likely	E3 symbol YS::OBJ::is_straddle() (tier med); class agrees with named neighbours
+0019c440	YS__OBJ__is_pirate_shade	opus-helper	likely	E3 symbol YS::OBJ::is_pirate_shade() (tier med); class agrees with named neighbours
+0019c498	YS__OBJ__can_subjective	opus-helper	likely	E3 symbol YS::OBJ::can_subjective() (tier med); class agrees with named neighbours
+0019c778	YS__OBJ__is_jump_area	opus-helper	likely	E3 symbol YS::OBJ::is_jump_area(kn::FVector const&) (tier med); class agrees with named neighbours
+0019c8a8	YS__OBJ__is_kinoko	opus-helper	likely	E3 symbol YS::OBJ::is_kinoko() (tier sim-rerun-high); class agrees with named neighbours
+0019cb48	YS__LOCKON__libra	opus-helper	likely	E3 symbol YS::LOCKON::libra() (tier med); class agrees with named neighbours
+0019cd40	YS__LOCKON__check_release	opus-helper	likely	E3 symbol YS::LOCKON::check_release() (tier med); class agrees with named neighbours
+0019ce48	YS__LOCKON__check_lockon	opus-helper	likely	E3 symbol YS::LOCKON::check_lockon() (tier med); class agrees with named neighbours
+0019d188	YS__LOCKON__exec	opus-helper	likely	E3 symbol YS::LOCKON::exec() (tier med); class agrees with named neighbours
+0019d3b8	YS__LOCKON__Damage	opus-helper	likely	E3 symbol YS::LOCKON::Damage(YS::OBJ*, int, int) (tier med); class agrees with named neighbours
+0019d3f8	YS__LOCKON__Cure	opus-helper	likely	E3 symbol YS::LOCKON::Cure(YS::OBJ*, int, int) (tier med); class agrees with named neighbours
+0019da20	YS__RECOM__release	opus-helper	likely	E3 symbol YS::RECOM::release() (tier sim-med); class agrees with named neighbours
+0019ed48	YS__BLUR__stop	opus-helper	likely	E3 symbol YS::BLUR::stop() (tier med); class agrees with named neighbours
+0019eda0	YS__BLUR__exec	opus-helper	likely	E3 symbol YS::BLUR::exec() (tier med); class agrees with named neighbours
+0019ef60	YS__JUMPER__FieldInit	opus-helper	likely	E3 symbol YS::JUMPER::FieldInit() (tier sim-rerun-med); class agrees with named neighbours
+0019f070	YS__JUMPER__exec	opus-helper	likely	E3 symbol YS::JUMPER::exec(unsigned int) (tier med); class agrees with named neighbours
+0019f2a8	YS__JUMPER__get_jump_area	opus-helper	likely	E3 symbol YS::JUMPER::get_jump_area(AREA&) const (tier med); class agrees with named neighbours
+0019f480	YS__COLLISION_FLAG__clear	opus-helper	likely	E3 symbol YS::COLLISION_FLAG::clear() (tier sim-sib-med); class agrees with named neighbours
+0019f490	YS__COLLISION_FLAG__enable	opus-helper	likely	E3 symbol YS::COLLISION_FLAG::enable(int) (tier sim-sib-high); class agrees with named neighbours
+0019f7d0	YS__PLACE__GetElem	opus-helper	likely	E3 symbol YS::PLACE::GetElem(int, int) (tier med); class agrees with named neighbours
+0019fb48	YS__OBJ_ATTACK__combo_start	opus-helper	likely	E3 symbol YS::OBJ_ATTACK::combo_start() (tier sim-med); class agrees with named neighbours
+0019fb70	YS__ACTION_BLOW__start	opus-helper	likely	E3 symbol YS::ACTION_BLOW::start(YS::OBJ*) (tier sim-rerun-med); class agrees with named neighbours
+0019fbe0	YS__ACTION_BLOW__calc_movement	opus-helper	likely	E3 symbol YS::ACTION_BLOW::calc_movement(YS::OBJ*) (tier sim-med); class agrees with named neighbours
+0019fdb0	YS__ACTION_BLOW__GetLandMotion	opus-helper	likely	E3 symbol YS::ACTION_BLOW::GetLandMotion(YS::OBJ*) (tier sim-rerun-med); class agrees with named neighbours
+0019fee8	YS__ATTACKPARAM__get_combo_param	opus-helper	likely	E3 symbol YS::ATTACKPARAM::get_combo_param(int) const (tier sim-med); class agrees with named neighbours
+0019ff78	YS__ATTACKPARAM__get_reflect_act	opus-helper	likely	E3 symbol YS::ATTACKPARAM::get_reflect_act() const (tier med); class agrees with named neighbours
+001a0800	YS__PARTYATTACK__is_in	opus-helper	likely	E3 symbol YS::PARTYATTACK::is_in(YS::PARTY*, float, float, float, YS::COLLISION const&) const (tier sim-med); 
+001a0920	YS__PARTYATTACK__is_active	opus-helper	likely	E3 symbol YS::PARTYATTACK::is_active(YS::PARTY*) const (tier sim-med); class agrees with named neighbours
+001a0a48	YS__ACTION_DUSKJUMP__calc_movement	opus-helper	likely	E3 symbol YS::ACTION_DUSKJUMP::calc_movement(YS::OBJ*) (tier sim-med); class agrees with named neighbours
+001a0ee0	YS__SHEET__set	opus-helper	likely	E3 symbol YS::SHEET::set(YS::ENEMYPARAM const*) (tier sim-med); class agrees with named neighbours
+001a1658	YS__SHEET__AllocPart	opus-helper	likely	E3 symbol YS::SHEET::AllocPart(int, int) (tier med); class agrees with named neighbours
+001a1840	YS__SHEET__save	opus-helper	likely	E3 symbol YS::SHEET::save() (tier med); class agrees with named neighbours
+001a1910	YS__SHEET___add_hp	opus-helper	likely	E3 symbol YS::SHEET::_add_hp(int, int) (tier med); class agrees with named neighbours
+001a1b30	YS__SHEET__sub_drive_count	opus-helper	likely	E3 symbol YS::SHEET::sub_drive_count(int) (tier sim-med); class agrees with named neighbours
+001a1e20	YS__SHEET__calc_damage	opus-helper	likely	E3 symbol YS::SHEET::calc_damage(YS::ATTACK*, YS::ATTACKPARAM const*, int) const (tier med); class agrees with
+001a2108	YS__SHEET__adjust_game_level	opus-helper	likely	E3 symbol YS::SHEET::adjust_game_level(int, YS::BTLOBJ*) const (tier med); class agrees with named neighbours
+001a2200	YS__SHEET__adjust_lose_count	opus-helper	likely	E3 symbol YS::SHEET::adjust_lose_count(int) const (tier med); class agrees with named neighbours
+001a22b0	YS__SHEET__adjust_element_ability	opus-helper	likely	E3 symbol YS::SHEET::adjust_element_ability(int, YS::SHEET const*, YS::ATTACKPARAM const*) const (tier sim-med
+001a2340	YS__SHEET__adjust_combo_damage	opus-helper	likely	E3 symbol YS::SHEET::adjust_combo_damage(int, YS::SHEET const*, YS::ATTACKPARAM const*) const (tier sim-med); 
+001a24a0	YS__SHEET__apply_item	opus-helper	likely	E3 symbol YS::SHEET::apply_item(int) (tier med); class agrees with named neighbours
+001a2578	YS__SHEET__add_attack	opus-helper	likely	E3 symbol YS::SHEET::add_attack(int) (tier sim-med); class agrees with named neighbours
+001a25c8	YS__SHEET__add_wisdom	opus-helper	likely	E3 symbol YS::SHEET::add_wisdom(int) (tier sim-med); class agrees with named neighbours
+001a2618	YS__SHEET__add_defence	opus-helper	likely	E3 symbol YS::SHEET::add_defence(int) (tier sim-med); class agrees with named neighbours
+001a2668	YS__SHEET__add_ap	opus-helper	likely	E3 symbol YS::SHEET::add_ap(int) (tier sim-med); class agrees with named neighbours
+001a2710	YS__SHEET__hide	opus-helper	likely	E3 symbol YS::SHEET::hide() (tier sim-med); class agrees with named neighbours
+001a2758	YS__SHEET__is_attack_max	opus-helper	likely	reads save-stat byte 9 >=100, same byte add_attack raises (E3 pair is_ap_max/is_attack_max swapped by byte)
+001a2778	YS__SHEET__is_wisdom_max	opus-helper	likely	E3 symbol YS::SHEET::is_wisdom_max() (tier med); class agrees with named neighbours
+001a2798	YS__SHEET__is_defence_max	opus-helper	likely	E3 symbol YS::SHEET::is_defence_max() (tier med); class agrees with named neighbours
+001a27b8	YS__SHEET__is_ap_max	opus-helper	likely	reads save-stat byte 8 >=100, same byte add_ap raises (E3 pair swapped by byte)
+001a28f8	YS__ACTION_FLYBLOW__end	opus-helper	likely	E3 symbol YS::ACTION_FLYBLOW::end(YS::OBJ*) (tier sim-rerun-med); class agrees with named neighbours
+001a2910	YS__ACTION_FLYBLOW__control	opus-helper	likely	E3 symbol YS::ACTION_FLYBLOW::control(YS::OBJ*) (tier sim-med); class agrees with named neighbours
+001a2a18	YS__ACTION_FLYBLOW__Break	opus-helper	likely	E3 symbol YS::ACTION_FLYBLOW::Break(YS::OBJ*) (tier sim-med); class agrees with named neighbours
+001a2b50	YS__ITEM__UseSub	opus-helper	likely	E3 symbol YS::ITEM::UseSub(YS::ITEM_TABLE const*, int, int, int) (tier med); class agrees with named neighbour
+001a35f8	YS__ITEM__GetNum	opus-helper	likely	E3 symbol YS::ITEM::GetNum(int, int) (tier med); class agrees with named neighbours
+001a3820	YS__ITEM__GetCommand	opus-helper	likely	E3 symbol YS::ITEM::GetCommand(int) (tier med); class agrees with named neighbours
+001a38b8	YS__ITEM__GetForm	opus-helper	likely	E3 symbol YS::ITEM::GetForm(YS::ITEM_TABLE const*) (tier med); class agrees with named neighbours
+001a3f08	YS__ATTACK_OBJ__ATTACK_OBJ	opus-helper	likely	E3 symbol YS::ATTACK_OBJ::ATTACK_OBJ(YS::BTLOBJ*, YS::STDOBJ*, int, YS::ATTACK_OBJ**, int, int) (tier sim-med)
+001a4060	YS__ATTACK_OBJ__dtor	opus-helper	likely	E3 symbol YS::ATTACK_OBJ::~ATTACK_OBJ() (tier sim-med); class agrees with named neighbours
+001a48c0	YS__ATTACK_MAGIC__set_pos	opus-helper	likely	E3 symbol YS::ATTACK_MAGIC::set_pos(kn::FVector const&) (tier med); class agrees with named neighbours
+001a49a0	YS__ATTACK_MAGIC__set_line	opus-helper	likely	E3 symbol YS::ATTACK_MAGIC::set_line(kn::FVector const&, kn::FVector const&) (tier sim-rerun-med); class agree
+001a49d8	YS__ATTACK_MAGIC__set_size	opus-helper	likely	E3 symbol YS::ATTACK_MAGIC::set_size(float, float) (tier med); class agrees with named neighbours
+001a4b78	YS__ATTACK_MAGIC__get_reflect_vector	opus-helper	likely	E3 symbol YS::ATTACK_MAGIC::get_reflect_vector() (tier med); class agrees with named neighbours
+001a4d78	YS__ATTACK_MAGIC__set_time	opus-helper	likely	E3 symbol YS::ATTACK_MAGIC::set_time(float, float, float) (tier med); class agrees with named neighbours
+001a4db0	YS__PRIZE__PRIZE	opus-helper	likely	E3 symbol YS::PRIZE::PRIZE(YS::OBJENTRY const*, int, unsigned int) (tier sim-rerun-med); class agrees with nam
+001a4ff8	YS__PRIZE__CanGet	opus-helper	likely	E3 symbol YS::PRIZE::CanGet(YS::BTLOBJ*, kn::FVector const&, float, float) (tier med); class agrees with named
+001a52a8	YS__PRIZE__get_common	opus-helper	likely	E3 symbol YS::PRIZE::get_common(YS::BTLOBJ*, YS::PRIZEEFFECT*) (tier med); class agrees with named neighbours
+001a53d0	YS__PRIZE__AladdinDrain	opus-helper	likely	E3 symbol YS::PRIZE::AladdinDrain() (tier sim-med); class agrees with named neighbours
+001a5990	YS__PRIZE__CheckGetGauge	opus-helper	likely	E3 symbol YS::PRIZE::CheckGetGauge(YS::PRIZEEFFECT*, float, int) (tier med); class agrees with named neighbour
+001a5f50	YS__MAGIC__Init	opus-helper	likely	E3 symbol YS::MAGIC::Init() (tier med); class agrees with named neighbours
+001a6118	YS__MAGIC__Start	opus-helper	likely	E3 symbol YS::MAGIC::Start(YS::VM*, int, BD_VALUE*, int) (tier med); class agrees with named neighbours
+001a6178	YS__MAGIC__Cast	opus-helper	likely	E3 symbol YS::MAGIC::Cast(YS::PLAYER*, int, bool) (tier med); class agrees with named neighbours
+001a6440	YS__MAGIC__shot	opus-helper	likely	E3 symbol YS::MAGIC::shot() (tier med); class agrees with named neighbours
+001a6658	YS__MAGIC__GetTable	opus-helper	likely	E3 symbol YS::MAGIC::GetTable(int) (tier med); class agrees with named neighbours
+001a6850	YS__MAGIC__IsFriendCasting	opus-helper	likely	E3 symbol YS::MAGIC::IsFriendCasting() (tier med); class agrees with named neighbours
+001a6a10	YS__TEAMWORK__Init	opus-helper	likely	E3 symbol YS::TEAMWORK::Init() (tier sim-rerun-med); class agrees with named neighbours
+001a6a20	YS__TEAMWORK__Alloc	opus-helper	likely	E3 symbol YS::TEAMWORK::Alloc(int, int) (tier sim-med); class agrees with named neighbours
+001a6c90	YS__MENUFLAG__Set	opus-helper	likely	E3 symbol YS::MENUFLAG::Set(int) (tier sim-med); class agrees with named neighbours
+001a6d68	YS__SYSRC__dtor	opus-helper	likely	E3 symbol YS::SYSRC::~SYSRC() (tier sim-rerun2-med); class agrees with named neighbours
+001a6d98	YS__TEST_LIBRETTO__ExecThread	opus-helper	likely	E3 symbol YS::TEST_LIBRETTO::ExecThread(TASK*) (tier sim-rerun-med); class agrees with named neighbours
+001a6e88	YS__SYSRC__check	opus-helper	likely	E3 symbol YS::SYSRC::check(YS::PLAYER*, YS::TARGET&) (tier sim-rerun-med); class agrees with named neighbours
+001a70a0	YS__SYSRC__talk	opus-helper	likely	E3 symbol YS::SYSRC::talk(YS::PLAYER*, YS::TARGET&) (tier sim-rerun-med); class agrees with named neighbours
+001a7588	YS__BG__GetCrossPos	opus-helper	likely	E3 symbol YS::BG::GetCrossPos(kn::FVector const&, kn::FVector const&, kn::FVector&, int) (tier med); class agr
+001a7610	YS__BG__GetGroundPos	opus-helper	likely	E3 symbol YS::BG::GetGroundPos(kn::FVector const&, kn::FVector&, float, float, int) (tier med); class agrees w
+001a76c8	YS__BG__GetFootPrintPos	opus-helper	likely	E3 symbol YS::BG::GetFootPrintPos(kn::FVector const&, kn::FVector&, int) (tier med); class agrees with named n
+001a78c0	YS__BG__RandomPosAir	opus-helper	likely	E3 symbol YS::BG::RandomPosAir(kn::FVector const&, float, float, float, float, int) (tier med); class agrees w
+001a7b78	YS__BG__RANDOM_POS__search	opus-helper	likely	E3 symbol YS::BG::RANDOM_POS::search() (tier med); class agrees with named neighbours
+001a80c8	YS__ITEM_TABLE__Get	opus-helper	likely	E3 symbol YS::ITEM_TABLE::Get(int) (tier sim-sib-high); class agrees with named neighbours
+001a81f0	YS__TREASURE__TABLE__Get	opus-helper	likely	E3 symbol YS::TREASURE::TABLE::Get(int, int, int) (tier med); class agrees with named neighbours
+001a8258	YS__TREASURE__TABLE__GetEvent	opus-helper	likely	E3 symbol YS::TREASURE::TABLE::GetEvent(int) (tier med); class agrees with named neighbours
+001a82b0	YS__TREASURE__TABLE__Each	opus-helper	likely	E3 symbol YS::TREASURE::TABLE::Each(YS::TREASURE::TABLE const*) (tier med); class agrees with named neighbours
+001a8498	YS__TREASURE__Init	opus-helper	likely	E3 symbol YS::TREASURE::Init() (tier sim-rerun-med); class agrees with named neighbours
+001a84f0	YS__TREASURE__IsInfoEmpty	opus-helper	likely	E3 symbol YS::TREASURE::IsInfoEmpty() (tier med); class agrees with named neighbours
+001a8510	YS__TREASURE__GetInfoNum	opus-helper	likely	E3 symbol YS::TREASURE::GetInfoNum() (tier med); class agrees with named neighbours
+001a8618	YS__TREASURE_BOX__TREASURE_BOX	opus-helper	likely	E3 symbol YS::TREASURE_BOX::TREASURE_BOX(YS::OBJENTRY const*, kn::FVector const&, float) (tier sim-med); class
+001a86b8	YS__TREASURE_BOX___OVR_initialize	opus-helper	likely	E3 symbol YS::TREASURE_BOX::_OVR_initialize() (tier med); class agrees with named neighbours
+001a8778	YS__TREASURE_BOX__open	opus-helper	likely	E3 symbol YS::TREASURE_BOX::open(YS::PARTY*) (tier med); class agrees with named neighbours
+001a8930	YS__MEMBER__TABLE__InitArea	opus-helper	likely	E3 symbol YS::MEMBER::TABLE::InitArea() (tier med); class agrees with named neighbours
+001a8bb8	YS__MEMBER__MEMBER	opus-helper	likely	E3 symbol YS::MEMBER::MEMBER() (tier med); class agrees with named neighbours
+001a8c78	YS__MEMBER__is_fix	opus-helper	likely	E3 symbol YS::MEMBER::is_fix(int) const (tier sim-sib-high); class agrees with named neighbours
+001a8f10	YS__MEMBER__PartToMemberPart	opus-helper	likely	E3 symbol YS::MEMBER::PartToMemberPart(int) (tier med); class agrees with named neighbours
+001a8ff8	YS__MEMBER__swap	opus-helper	likely	E3 symbol YS::MEMBER::swap(int, int) (tier med); class agrees with named neighbours
+001a9160	YS__SAVEFLAG__Set	opus-helper	likely	E3 symbol YS::SAVEFLAG::Set(unsigned int) (tier sim-sib-med); class agrees with named neighbours
+001a9218	YS__OBJDATA___set	opus-helper	likely	E3 symbol YS::OBJDATA::_set() (tier med); class agrees with named neighbours
+001a92d8	YS__OBJDATA__set	opus-helper	likely	E3 symbol YS::OBJDATA::set(unsigned int, YS::OBJENTRY const*) (tier sim-med); class agrees with named neighbou
+001a9970	YS__MESSAGEDRAW__set_font_size	opus-helper	likely	E3 symbol YS::MESSAGEDRAW::set_font_size(int) (tier sim-med); class agrees with named neighbours
+001aa0a8	YS__MESSAGEDRAW__draw_letter	opus-helper	likely	E3 symbol YS::MESSAGEDRAW::draw_letter(YS::MESSAGEDRAW::ENV*, int, int, int) (tier med); class agrees with nam
+001aa558	YS__MESSAGEDRAW__check_open_window	opus-helper	likely	E3 symbol YS::MESSAGEDRAW::check_open_window() (tier med); class agrees with named neighbours
+001aa6f0	YS__MESSAGEDRAW__AlignDrawPos	opus-helper	likely	E3 symbol YS::MESSAGEDRAW::AlignDrawPos(YS::MESSAGEDRAW::ALIGN, YS::MESSAGE::SIZE&, int&, int&) (tier med); cl
+001aa7f0	YS__MESSAGEDRAW__ENV__ENV	opus-helper	likely	E3 symbol YS::MESSAGEDRAW::ENV::ENV(YS::FONT const*) (tier sim-med); class agrees with named neighbours
+001aa940	YS__MESSAGE__get_max_size	opus-helper	likely	E3 symbol YS::MESSAGE::get_max_size(YS::FONT const*, YS::MESSAGE::STYLE, YS::MESSAGE::SIZE&) const (tier sim-m
+001aaa08	YS__FONT__Init	opus-helper	likely	E3 symbol YS::FONT::Init() (tier med); class agrees with named neighbours
+001aabd8	YS__FONT__InitTexture	opus-helper	likely	E3 symbol YS::FONT::InitTexture() (tier med); class agrees with named neighbours
+001aafe8	YS__FONT__make_packet_italic	opus-helper	likely	E3 symbol YS::FONT::make_packet_italic(YS::DRAWPACKET*, int, int, unsigned int, int, int, float, float) const 
+001ab810	YS__FONT__GetSequence	opus-helper	likely	E3 symbol YS::FONT::GetSequence() (tier sim-rerun-med); class agrees with named neighbours
+001ab820	YS__FONT__get_space_width	opus-helper	likely	E3 symbol YS::FONT::get_space_width() const (tier sim-rerun2-med); class agrees with named neighbours
+001abdf0	YS__TURNPAGE__set	opus-helper	likely	E3 symbol YS::TURNPAGE::set(YS::TURNPAGE::TYPE) (tier sim-med); class agrees with named neighbours
+001ac660	YS__WINDOW__dtor	opus-helper	likely	E3 symbol YS::WINDOW::~WINDOW() (tier high); class agrees with named neighbours
+001ac778	YS__WINDOW__Init	opus-helper	likely	E3 symbol YS::WINDOW::Init() (tier med); class agrees with named neighbours
+001ac8b0	YS__WINDOW_CREDIT__WINDOW_CREDIT	opus-helper	likely	E3 symbol YS::WINDOW_CREDIT::WINDOW_CREDIT(int) (tier sim-med); class agrees with named neighbours
+001ac908	YS__WINDOW_CREDIT__update	opus-helper	likely	E3 symbol YS::WINDOW_CREDIT::update() (tier med); class agrees with named neighbours
+001acdc0	YS__WINDOW_BASE___draw	opus-helper	likely	E3 symbol YS::WINDOW_BASE::_draw(int, int, int, int, int) (tier med); class agrees with named neighbours
+001ad098	YS__WINDOW_BALLOON__WINDOW_BALLOON	opus-helper	likely	E3 symbol YS::WINDOW_BALLOON::WINDOW_BALLOON(int, int) (tier sim-med); class agrees with named neighbours
+001ad158	YS__WINDOW_BALLOON__open_window	opus-helper	likely	E3 symbol YS::WINDOW_BALLOON::open_window(int, int, int) (tier med); class agrees with named neighbours
+001ad228	YS__WINDOW_CHECK__WINDOW_CHECK	opus-helper	likely	E3 symbol YS::WINDOW_CHECK::WINDOW_CHECK(int) (tier sim-med); class agrees with named neighbours
+001ad430	YS__WINDOW_TALK__WINDOW_TALK	opus-helper	likely	E3 symbol YS::WINDOW_TALK::WINDOW_TALK(int) (tier sim-med); class agrees with named neighbours
+001ad520	YS__WINDOW_TALK__open_window	opus-helper	likely	E3 symbol YS::WINDOW_TALK::open_window(int, int, int) (tier sim-med); class agrees with named neighbours
+001ad638	YS__WINDOW_SYSTEM_TUTORIAL__dtor	opus-helper	likely	E3 symbol YS::WINDOW_SYSTEM_TUTORIAL::~WINDOW_SYSTEM_TUTORIAL() (tier sim-high); class agrees with named neigh
+001ad838	YS__WINDOW_TUTORIAL__dtor	opus-helper	likely	E3 symbol YS::WINDOW_TUTORIAL::~WINDOW_TUTORIAL() (tier sim-high); class agrees with named neighbours
+001ad990	YS__FADE__start	opus-helper	likely	E3 symbol YS::FADE::start(float, float, float) (tier sim-sib-high); class agrees with named neighbours
+001ad9c8	YS__FADE__exec	opus-helper	likely	E3 symbol YS::FADE::exec() (tier sim-sib-high); class agrees with named neighbours
+001aeb80	YS__LOCALSET__SysInit	opus-helper	likely	E3 symbol YS::LOCALSET::SysInit() (tier sim-med); class agrees with named neighbours
+001aefa0	YS__GAMEOVER__check_mickey	opus-helper	likely	E3 symbol YS::GAMEOVER::check_mickey() (tier med); class agrees with named neighbours
+001af0c0	YS__GAMEOVER__setup	opus-helper	likely	E3 symbol YS::GAMEOVER::setup() (tier med); class agrees with named neighbours
+001af420	YS__GAMEOVER__exec	opus-helper	likely	E3 symbol YS::GAMEOVER::exec() (tier med); class agrees with named neighbours
+001af7c0	YS__GAMEOVER__get_motion	opus-helper	likely	E3 symbol YS::GAMEOVER::get_motion(unsigned int) (tier med); class agrees with named neighbours
+001af9e8	YS__GAMEOVER__IsExec	opus-helper	likely	E3 symbol YS::GAMEOVER::IsExec() (tier med); class agrees with named neighbours
+001af9f8	YS__GAMEOVER__Abort	opus-helper	likely	E3 symbol YS::GAMEOVER::Abort() (tier med); class agrees with named neighbours

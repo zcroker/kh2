@@ -13,7 +13,7 @@ void func_00138c68(u8*, s32, s32);
 s32 func_00192048(s32);
 s32 func_00291370(u8*, s32);
 void func_0028dcc0(u8*, u8*);
-u8* func_001a80c8(s32);
+u8* YS__ITEM_TABLE__Get(s32);
 void YS__MESSAGE__Sprintf(u8*, u32*, s32);
 void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask);  // 00291510: moved to src/anon/unit_00290f78.cpp
 }

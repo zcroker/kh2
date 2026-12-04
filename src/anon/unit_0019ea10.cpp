@@ -42,13 +42,13 @@ bool YS__RC_SEARCHER__CheckAutoCommand(void* a, u8* b, void* c) {
 // ---- 0019ead0 from src/anon/batch_w52.cpp
 namespace n0019ead0 {
 void func_00190128(void*) asm("func_00190128");
-void* func_001d45a0(u32, u16) asm("func_001d45a0");
+void* YS__LIMIT_TABLE__GetAutoCommand(u32, u16) asm("YS__LIMIT_TABLE__GetAutoCommand");
 void func_00190878(void*, u32, u32) asm("func_00190878");
 void YS__RC_SEARCHER__set(u8*, void*, void*, u32, u32) asm("YS__RC_SEARCHER__set");
 u32 func_0019ead0(u8* p, u32 b) asm("func_0019ead0");
 u32 func_0019ead0(u8* p, u32 b) {
     u8 buf[32];
-    void* o = func_001d45a0(b, *(u16*)(*(u8**)p + 38));
+    void* o = YS__LIMIT_TABLE__GetAutoCommand(b, *(u16*)(*(u8**)p + 38));
     if (o) {
         func_00190128(buf);
         func_00190878(buf, b, 0);
@@ -84,14 +84,14 @@ void func_0019ebc0(void) {
 // ---- 0019ec20 from src/anon/batch_w28.cpp
 namespace n0019ec20 {
 void func_0019ec88(void*) asm("func_0019ec88");
-void func_0019ed48(void*) asm("func_0019ed48");
+void YS__BLUR__stop(void*) asm("YS__BLUR__stop");
 void func_0019ec68(void) asm("func_0019ec68");
 void func_00102c18(u32, u32, void (*)(void)) asm("func_00102c18");
 extern u8 D_00350448[] asm("D_00350448");
 void YS__BLUR__Init(void) asm("YS__BLUR__Init");
 void YS__BLUR__Init(void) {
     func_0019ec88(D_00350448);
-    func_0019ed48(D_00350448);
+    YS__BLUR__stop(D_00350448);
     func_00102c18(1, 0xa410, func_0019ec68);
 }
 }  // namespace n0019ec20
@@ -99,9 +99,9 @@ void YS__BLUR__Init(void) {
 // ---- 0019ec68 gap function (unwritten; runs 0x19eda0 on the object at 0x350448)
 namespace n0019ec68 {
 extern u8 D_00350448[] asm("D_00350448");
-void func_0019eda0(u8*) asm("_Z13func_0019eda0j");
+void YS__BLUR__exec(u8*) asm("_Z14YS__BLUR__execj");
 void func_0019ec68() asm("func_0019ec68");
-void func_0019ec68() { func_0019eda0(D_00350448); }
+void func_0019ec68() { YS__BLUR__exec(D_00350448); }
 }  // namespace n0019ec68
 
 // ---- 0019ec88 from src/anon/tiny_auto80_solver.cpp
@@ -129,7 +129,7 @@ void func_0014a768(u8) asm("func_0014a768");
 void func_0014a788(u16, u16) asm("func_0014a788");
 void dk__Blur__setBlurRot(f32, u32) asm("dk__Blur__setBlurRot");
 void func_0014a7f8(s32) asm("func_0014a7f8");
-void func_001ad990(u8*, f32, f32, f32) asm("func_001ad990");
+void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 struct BlurState { u32 started : 1; u32 rest : 31; void* on; u8 b8; u8 p9[3]; u16 x; u16 p0e; u16 y; u16 p12; f32 f20; u32 i24; u8 tail[4]; };
 void blur_start(BlurState* self, f32 t) asm("_ZN2YS4BLUR5startEf");
 void blur_start(BlurState* self, f32 t)
@@ -140,15 +140,15 @@ void blur_start(BlurState* self, f32 t)
     func_0014a788(self->x + 256, self->y + 208);
     dk__Blur__setBlurRot(self->f20, self->i24);
     func_0014a7f8(1);
-    func_001ad990((u8*)self + 28, 0.0f, 1.0f, t);
+    YS__FADE__start((u8*)self + 28, 0.0f, 1.0f, t);
 }
 }  // namespace n0019ecb0
 
 // ---- 0019ed48 from src/anon/tiny_auto80_fptr4.cpp
 namespace n0019ed48 {
 u32 func_0014a7f8(u32, u32, u32, u32) asm("_Z13func_0014a7f8jjjj");
-u32 func_0019ed48(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0019ed48jjjj");
-u32 func_0019ed48(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__BLUR__stop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14YS__BLUR__stopjjjj");
+u32 YS__BLUR__stop(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13, r14, r15;
     r13 = (u32)((s32)0u + (-2));
     r15 = r4;
@@ -162,18 +162,18 @@ u32 func_0019ed48(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0019ed78 from src/anon/tiny_auto80_queue.cpp
 namespace n0019ed78 {
-void func_001ad990(u32, f32, f32, f32) asm("_Z13func_001ad990jfff");
+void YS__FADE__start(u32, f32, f32, f32) asm("_Z15YS__FADE__startjfff");
 void func_0019ed78(u32 a0, f32 a1) asm("_Z13func_0019ed78jf");
 void func_0019ed78(u32 a0, f32 a1) {
     f32 f14 = a1;
-    func_001ad990((u32)((s32)a0 + (28)), *(f32*)((u32)a0 + (s32)(28)), 0.0f, f14);
+    YS__FADE__start((u32)((s32)a0 + (28)), *(f32*)((u32)a0 + (s32)(28)), 0.0f, f14);
 }
 }  // namespace n0019ed78
 
 // ---- 0019eda0 from src/anon/auto80_199_queue.cpp
 namespace n0019eda0 {
-void func_0019eda0(u32 a0) asm("_Z13func_0019eda0j");
-void func_0019eda0(u32 a0) {
+void YS__BLUR__exec(u32 a0) asm("_Z14YS__BLUR__execj");
+void YS__BLUR__exec(u32 a0) {
     u32 *s0 = (u32 *)a0;
     u32 t7;
     f32 f1;
@@ -185,10 +185,10 @@ void func_0019eda0(u32 a0) {
     if (t7 == 0) {
         return;
     }
-    func_001ad9c8((void *)((u8 *)s0 + 28));                             
+    YS__FADE__exec((void *)((u8 *)s0 + 28));                             
     f1 = *(f32 *)((u8 *)s0 + 28);
     if (f1 == 0.0f) {
-        func_0019ed48((u32)s0);
+        YS__BLUR__stop((u32)s0);
         return;
     }
     i0 = *(s32 *)((u8 *)s0 + 8);

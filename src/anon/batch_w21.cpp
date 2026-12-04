@@ -19,10 +19,10 @@ void pad_unlock(void*);
 void YS__OBJ__is_exist(u32);
 void func_0016c018(u32, u32, u32);
 void func_00177a38(void*);
-u32 func_001b58f0(u32, u32, u32, u32);
+u32 YS__LIMIT__start_effect(u32, u32, u32, u32);
 void YS__TARGET__make_collision(void*, void*);
 void func_0018a970(void*, void*);
-void func_001de450(void*);
+void ryj__PAX__kill_all(void*);
 void ryj__PAX__ensure(void*);
 void func_00170950(u32);
 s32 func_002f71b0(s32);
@@ -33,7 +33,7 @@ void YS__OBJ__prepare_jump(void*, void*);
 void func_001bc778(void*);
 void YS__COMMAND_MENU__make(void*, void*);
 void func_001dc920(u32);
-void func_001db7d0(void*);
+void YS__SIZEBLOCK__dtor(void*);
 void func_001a4e30(void*);
 void func_00190920(void*, s32, void*);
 void YS__STDOBJ___OVR_initialize(void*);
@@ -75,7 +75,7 @@ extern u32 D_00361bf0;
 void* AREA_Alloc(u32) asm("_ZN4AREA5AllocEj");
 void YS_trap_obj_jump_direct(BD_VALUE*) asm("_ZN2YS20trap_obj_jump_directEP8BD_VALUE");
 void YS_EFFECT_Ensure(void) asm("_ZN2YS6EFFECT6EnsureEv");
-void func_001ad990(u32, f32, f32, f32) asm("_Z13func_001ad990jfff");
+void YS__FADE__start(u32, f32, f32, f32) asm("_Z15YS__FADE__startjfff");
 u32 YS_LIMIT_reset_hit_counter(u8*) asm("_ZN2YS5LIMIT17reset_hit_counterEv");
 void Tz_CMenuHelp_Create(s32, bool) asm("_ZN2Tz9CMenuHelp6CreateEib");
 void kn_trap_friend_get_player_attacker(BD_VALUE*) asm("_ZN2kn31trap_friend_get_player_attackerEP8BD_VALUE");
@@ -122,20 +122,20 @@ void YS__OBJ__set_fog(u8* p, u32 a, u32 b, u32 c, f32 x, f32 y);  // 0x001940b8:
 
 // 001a3b08: moved to src/yasui/libys/effect.cpp
 
-void func_001ad990(u32 p, f32 a, f32 b, f32 t);  // 0x001ad990: definition moved into src/anon/unit_001ad990.cpp
+void YS__FADE__start(u32 p, f32 a, f32 b, f32 t);  // 0x001ad990: definition moved into src/anon/unit_001ad990.cpp
 
 void func_001ae620(void);  // 0x001ae620: definition moved into src/anon/unit_001ada38.cpp
 
 u32 YS_LIMIT_reset_hit_counter(u8* self);  // 0x001b5c78: definition moved into src/anon/unit_001b2780.cpp
 
-void func_001b6dd0(u8* p, u128* v);  // 0x001b6dd0: definition moved into src/anon/unit_001b6a50.cpp
+void YS__OBJ__prepare_flyjump(u8* p, u128* v);  // 0x001b6dd0: definition moved into src/anon/unit_001b6a50.cpp
 
 void func_001be900(u8* p);  // 0x001be900: definition moved into src/anon/unit_001bc568.cpp
 
 void func_001bf0c8(u8* p);  // 0x001bf0c8: definition moved into src/anon/unit_001bc568.cpp
 
 // Destructor-shaped: the member at +20 is destroyed last (as a cleanup, so no tail call).
-struct Member20Dtor { u32* self; ~Member20Dtor() { func_001db7d0(self + 5); } };
+struct Member20Dtor { u32* self; ~Member20Dtor() { YS__SIZEBLOCK__dtor(self + 5); } };
 // 001c13a8: moved to src/anon/unit_001c0638.cpp
 void func_001c13a8(u32* p);
 
@@ -149,7 +149,7 @@ void func_001db850(u8* p);  // 0x001db850: definition moved into src/anon/unit_0
 void func_0023f870(void** p);  // 0x0023f870: definition moved into src/anon/unit_0023f5b8.cpp
 
 struct Flags { u32 a; u32 on : 1; };
-void func_00242a28(u8 on);  // 0x00242a28: definition moved into src/anon/unit_00242478.cpp
+void Tz__Config__SetVibration(u8 on);  // 0x00242a28: definition moved into src/anon/unit_00242478.cpp
 
 void Tz_CMenuHelp_Create(s32 i, bool b);  // 0x00263a58: definition moved into src/anon/unit_002632d0.cpp
 

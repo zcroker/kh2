@@ -37,7 +37,7 @@ Tgt1b1100* YS__OBJ__search_collision(Obj1b1100*, s32, s32);
 f32 YS__MATH__VectorAngle(V1b1100, V1b1100);
 Pair1b1100 YS__COLLISION__set(Obj1b1100*, Tgt1b1100*);
 f32 fabsf(f32);
-bool t1b1100(Obj1b1100*, V1b1100*) asm("_Z16ctarget_001b1100jjjj");
+bool t1b1100(Obj1b1100*, V1b1100*) asm("_Z19YS__OBJ__can_look_2jjjj");
 // 001b1100: moved to src/yasui/libys/lookat.cpp
 
 // --------------------
@@ -110,7 +110,7 @@ void g2d1550_make_data_path(G2d1550*, char*, const char*) asm("_ZN2Ti8MiniGame14
 s32 g2d1550_Alloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 Ent2d1550* bar_find_nth(s32, s32, s32);
 Cfg2d1550* g2d1550_config(G2d1550*) asm("_ZN2Ti9MGOarashi6configEv");
-void func_001ca8f8(f32, f32);
+void YS__PRIZEEFFECT_PO__set_get_param(f32, f32);
 void g2d1550_getCount(s32) asm("_ZN2Ti3Afp8getCountEPv");
 s32 func_002e64b8(s32, s32);
 s32 g2d1550_getFieldMode(void) asm("_Z12getFieldModev");
@@ -240,7 +240,7 @@ s32 o2d3b78_appear_prize_ok(void*) asm("_ZN2Ti15MGOarashiPlayer15appear_prize_ok
 Cfg2d3b78* o2d3b78_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 void Ti__MGOarashiGimObj__reserve_fall_prize(O2d3b78*, s32);
 void Ti__MGOarashiGimObj__appear_rot_prize(O2d3b78*, void*, s32);
-void func_001ad990(void*, f32, f32, f32);
+void YS__FADE__start(void*, f32, f32, f32);
 s32 YS__OBJ__start_pax(O2d3b78*, s32, s32, s32, s32);
 void o2d3b78_00186a90(O2d3b78*, V2d3b78*, f32) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");
 V2d3b78 o2d3b78_0016bda8(O2d3b78*) asm("_Z23YS__OBJ__get_target_posjjjj");
@@ -313,7 +313,7 @@ struct Tgt2d4b40 {
     u8 pad[64];
     Tgt2d4b40(void* obj) { func_00190128(this); o2d4b40_set_obj(this, obj, 0); }
 };
-void func_001bd3e0(s32, s32, s32, Tgt2d4b40*, s32, s32);
+void YS__PLAYER_COMMAND__override(s32, s32, s32, Tgt2d4b40*, s32, s32);
 s32 Ti__MGOarashiPlayer__is_combine_ready(O2d4b40*);
 void* Ti__MGOarashi__get_attach_ready_tornado(void*, s32);
 void func_002d4b40(O2d4b40* o);  // 0x002d4b40: definition moved into src/anon/unit_002d4548.cpp
@@ -497,7 +497,7 @@ void* o2d9810_get_gopher(G2d9810*) asm("_ZN2Ti12MGHachimitsu10get_gopherEv");
 s32 func_002da238(O2d9810*);
 s32 func_002d8898(G2d9810*);
 s32 o2d9810_IsExec(void) asm("_ZN2YS5EVENT6IsExecEv");
-void o2d9810_001bd3e0(s32, s32, s32, Tgt2d9810*, s32, s32) asm("func_001bd3e0");
+void o2d9810_001bd3e0(s32, s32, s32, Tgt2d9810*, s32, s32) asm("YS__PLAYER_COMMAND__override");
 W2d9810Vec* o2d9810_0016c028(O2d9810*) asm("YS__OBJ__get_pos");
 void o2d9810_0011b6a8(W2d9810Mtx*) asm("fmatrix_set_identity");
 W2d9810Vec* o2d9810_get_xyzrot(O2d9810*) asm("_ZN2YS3OBJ10get_xyzrotEv");
@@ -795,11 +795,11 @@ extern f32 D_00349e10;
 s32 func_001c5f38(N1c6460*);
 s32 func_001c5c08(N1c6460*);
 void func_001c6310(N1c6460*);
-s32 func_001dbd68(N1c6460*);
-void func_001c5f90(N1c6460*);
+s32 YS__CROWDEFFECT__is_culling(N1c6460*);
+void YS__CROWD_M_EX760__AppearObj(N1c6460*);
 double fptodp(f32);
 s32 dpcmp(double, double);
-void func_001c6460(N1c6460* n);  // 0x001c6460: definition moved into src/anon/unit_001c5b90.cpp
+void YS__CROWD_M_EX760__ActionAppear(N1c6460* n);  // 0x001c6460: definition moved into src/anon/unit_001c5b90.cpp
 }
 
 // --------------------
@@ -1034,8 +1034,8 @@ struct Self1e1988 {
     void* o3552;
 };
 void* func_0016abf8(void*, s32, s32, s32);
-void func_001dca50(void*, M1e1988*, s32);
-void func_001dca30(void*, void*, s32);
+void ryj__EFFECT__set_reference_matrix(void*, M1e1988*, s32);
+void ryj__EFFECT__set_reference_pos(void*, void*, s32);
 f32 cosf(f32);
 void fmatrix_set_identity(M1e1988*);
 void func_0011b720(M1e1988*, f32);
@@ -1072,9 +1072,9 @@ void func_002b57e0(void);
 O2b5* Tz__MenuItem__start(s32, s32, s32, s32, s32, s32);
 void func_0028dcc0(void*, void*);
 void Tz__Select__SetSelectMax(s32, s32);
-s32 func_0023d2e0(s32*);
+s32 Tz__MenuCommon__GetLastAccessSlot(s32*);
 s32 func_00240ba0(void);
-void func_0023d300(s32*);
+void Tz__MenuCommon__GetLastAccessData(s32*);
 s32 func_002418b8(void);
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32);
 void Tz__CmSLBase__UpdateListMess(s32);
@@ -1093,5 +1093,5 @@ typedef void (*Fn1db808)(Obj1db808*, s32);
 extern "C" {
 void func_00106420(void*);
 extern void* D_00352a38;
-void func_001db808(B1db808* b);  // 0x001db808: definition moved into src/anon/unit_001d9d00.cpp
+void YS__SIZEBLOCK__dtor_delete(B1db808* b);  // 0x001db808: definition moved into src/anon/unit_001d9d00.cpp
 }

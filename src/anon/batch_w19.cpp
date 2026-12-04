@@ -17,9 +17,9 @@ void dk__MISSION_GAUGE__forceLeave(void*);
 u8 pad_update_logical(void*);
 void* func_0016f610(const void*, s32);
 void* func_00185890(u32, void*);
-u32 func_001a8258(u32);
+u32 YS__TREASURE__TABLE__GetEvent(u32);
 u32 func_001a8418(u32);
-u32 func_001a8510(void);  // mod8_of_difference
+u32 YS__TREASURE__GetInfoNum(void);  // mod8_of_difference
 void func_001382b8(u32);
 void func_001940f0(void*, s32);
 void YS__BTLOBJ__exec_damage_blow(u32, u32, u32, u32, f32, f32);
@@ -29,9 +29,9 @@ s32 func_001bb4a0(void);
 void* func_001bbcb0(void);
 void* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void func_001980d0(void*, u32, s32, u32);
-void func_0021fa10(void*);
+void KeLnsClm_Init(void*);
 void Tz__MCard__MakeFname(void);
-void func_00234590(s32, u32, s32, u32, s32);
+void YI__MCARD__EntryInfoRoot(s32, u32, s32, u32, s32);
 void func_0014aa58(void*, s32, s32);
 void func_002bd760(s32);
 void func_00287cc0(s32);
@@ -131,13 +131,13 @@ struct Ref0498 { u8* o; u32 x; bool f; };
 struct Flags1bc { u16 a : 14; u16 b : 1; u16 c : 1; };
 // 001bc050: moved to src/yasui/libys/mission.cpp
 
-void func_001d4dc0(u32* p, u32 a, u32 b, u32 c);  // 0x001d4dc0: definition moved into src/anon/unit_001d3c08.cpp
+void YS__MISSION_SCORE__open(u32* p, u32 a, u32 b, u32 c);  // 0x001d4dc0: definition moved into src/anon/unit_001d3c08.cpp
 
 void func_001d5030(u32 a);  // 0x001d5030: definition moved into src/anon/unit_001d4f40.cpp
 
-void func_001d9ef0(u8* p, u32 a, u32 b);  // 0x001d9ef0: definition moved into src/anon/unit_001d9d00.cpp
+void YS__JIGSAWPIECE__JIGSAWPIECE(u8* p, u32 a, u32 b);  // 0x001d9ef0: definition moved into src/anon/unit_001d9d00.cpp
 
-void func_001fab08(u8* p, u8* q);  // 0x001fab08: definition moved into src/anon/unit_001fa1b8.cpp
+void pppKeLnsClmCon(u8* p, u8* q);  // 0x001fab08: definition moved into src/anon/unit_001fa1b8.cpp
 
 void func_0023f6c0(u8* p, u32 a);  // 0x0023f6c0: definition moved into src/anon/unit_0023f5b8.cpp
 
@@ -172,7 +172,7 @@ void func_00320768(u8* p);  // 0x00320768: definition moved into src/anon/unit_0
 
 u32 func_00322ba8(u8* p);  // 0x00322ba8: definition moved into src/anon/unit_00321728.cpp
 
-void func_0022d7e8(void);  // 0x0022d7e8: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__initMessage(void);  // 0x0022d7e8: definition moved into src/anon/unit_0022d358.cpp
 }
 
 void wtarget_001afa50(u32, u32, u32, u32);  // 0x001afa50: definition moved into src/anon/unit_001ada38.cpp

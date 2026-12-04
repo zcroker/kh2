@@ -12,14 +12,14 @@ extern const f32 D_0036dff0[];      // 3 scales
 extern const u8 D_0036e000[][16];   // 3 effect descriptors
 extern const f32 D_0036e030[];      // 3 unit sizes
 
-void func_001a4db0(void*, u32, s32, s32);
+void YS__PRIZE__PRIZE(void*, u32, s32, s32);
 void func_001a4e30(void*);
 void func_00105110(void*);
 f32 func_00191b70(void);
 s32 func_001a5bd0(u32, s32, f32);
 void func_001a5420(void*, const void*, u32);
-void func_001a5990(u8*, u32, f32);
-void func_001c1708(u32);
+void YS__PRIZE__CheckGetGauge(u8*, u32, f32);
+void YS__MASSEFFECT__MANAGER__clear(u32);
 }
 
 extern "C" {
@@ -27,7 +27,7 @@ extern "C" {
 // 0x1c7b88: C2 constructor (same body as the C1).
 void func_001c7b88(void* p, u32 a1)
 {
-    func_001a4db0(p, a1, 256, 96);
+    YS__PRIZE__PRIZE(p, a1, 256, 96);
     *(void**)p = &D_00351da8;
     D_00351d98 = p;
 }
@@ -35,7 +35,7 @@ void func_001c7b88(void* p, u32 a1)
 // 0x1c7bc8: C1 constructor.
 void func_001c7bc8(void* p, u32 a1)
 {
-    func_001a4db0(p, a1, 256, 96);
+    YS__PRIZE__PRIZE(p, a1, 256, 96);
     *(void**)p = &D_00351da8;
     D_00351d98 = p;
 }
@@ -88,15 +88,15 @@ void func_001c7d90(u32 a0, f32 x)
 }
 
 // 0x1c7ea8: virtual method (last vtable slot); `this` is unused.
-void func_001c7ea8(void* self, u8* o)
+void YS__PRIZEOBJ__VTABLE_PRIZE_MU__check_get(void* self, u8* o)
 {
-    func_001a5990(o, 0, D_0036e030[o[20]]);
+    YS__PRIZE__CheckGetGauge(o, 0, D_0036e030[o[20]]);
 }
 
 void YS__PRIZE_MU__ClearAll(void)
 {
     u8* p = (u8*)D_00351d98;
-    if (p) func_001c1708(*(u32*)(p + 2548));
+    if (p) YS__MASSEFFECT__MANAGER__clear(*(u32*)(p + 2548));
 }
 
 }  // extern "C"

@@ -22,5 +22,5 @@ extern W2397Ent* D_0035ec94;
 #define W2397_ENT(i) ((W2397Ent*)(((i) << 5) + (u32)D_0035ec94))
 
 // Copies state flags and properties of object o (default D_0035ec90) into entry i of the D_0035ec94 table.
-void func_00240c08(s32 i, W2397Obj* o, u32 fl);  // 0x00240c08: definition moved into src/anon/unit_0023f5b8.cpp
+void Tz__MCard__SetFileInfo(s32 i, W2397Obj* o, u32 fl);  // 0x00240c08: definition moved into src/anon/unit_0023f5b8.cpp
 }

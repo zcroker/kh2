@@ -53,7 +53,7 @@ void func_00112ab8(s32 mode, W1886Arg* arg);  // 0x00112ab8: definition moved in
 void func_00236560(W1886GDst*);
 void YI__IMAGE__Init(W1886GDst* d, W1886GSrc* s);  // 0x002362b0: definition moved into src/anon/unit_00236180.cpp
 
-void func_002367c8(W1886Gra*);
+void YI__IMAGE__InitLoadImage(W1886Gra*);
 }
 void W1886_SetGraRes(W1886Menu* m, W1886Res* r, u32 heap) asm("_ZN2Tz9MenuBasic9SetGraResEz");
 void W1886_SetGraRes(W1886Menu* m, W1886Res* r, u32 heap);  // 0x00236a58: definition moved into src/anon/unit_00236180.cpp

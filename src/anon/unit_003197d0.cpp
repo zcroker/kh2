@@ -536,7 +536,7 @@ u32 func_00319f88(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00319fb0 (was src/anon/auto200_999.cpp)
 namespace n00319fb0 {
 void func_001b0188(u32) asm("_Z13func_001b0188j");
-void func_001d5718(u32) asm("_Z13func_001d5718j");
+void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
 void func_0016a358(u32) asm("_Z13func_0016a358j");
 extern u32 D_003503e0 asm("D_003503e0");
 extern u32 D_00350e48 asm("D_00350e48");
@@ -556,7 +556,7 @@ void func_00319fb0(u32 self) {  // big_obj_dtor
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -584,11 +584,11 @@ u32 func_0031a030(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0031a048 (was src/anon/tiny_wrappers_more.cpp)
 namespace n0031a048 {
-u32 func_0019fb48(u32, u32, u32, u32) asm("_Z13func_0019fb48jjjj");
+u32 YS__OBJ_ATTACK__combo_start(u32, u32, u32, u32) asm("_Z27YS__OBJ_ATTACK__combo_startjjjj");
 /*TARGET 0031a048*/
 u32 func_0031a048(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031a048jjjj");
 u32 func_0031a048(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0019fb48(((u32)(a0) + 2568u), a1, a2, a3);
+    return YS__OBJ_ATTACK__combo_start(((u32)(a0) + 2568u), a1, a2, a3);
 }
 }  // namespace n0031a048
 

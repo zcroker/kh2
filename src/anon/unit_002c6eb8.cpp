@@ -28,7 +28,7 @@ struct Obj285 { Vq285 v0, v10, v20, v30, v40; s32 f50; f32 f54; };
 void YS__TARGET__make_collision(void*, Loc285*) asm("YS__TARGET__make_collision");
 Vq285* YS__OBJ__get_pos(s32) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
-void func_001a7610(Vq285*, Vq285*, s32, f32, f32) asm("func_001a7610");
+void YS__BG__GetGroundPos(Vq285*, Vq285*, s32, f32, f32) asm("YS__BG__GetGroundPos");
 void func_0016bd60(s32, s32) asm("func_0016bd60");
 
 void worldmap__Warp__start(Obj285* o, s32 id, void* p) asm("worldmap__Warp__start");
@@ -40,7 +40,7 @@ void worldmap__Warp__start(Obj285* o, s32 id, void* p) {
     o->v0 = *YS__OBJ__get_pos(id);  // obj_get_attach_or_alt
     o->v30 = l.v;
     o->v30.z -= l.b;
-    func_001a7610(&o->v30, &o->v30, 0, 5000.0f, 1000.0f);
+    YS__BG__GetGroundPos(&o->v30, &o->v30, 0, 5000.0f, 1000.0f);
     o->v10 = lerp285(o->v0, o->v30, 0.1f);
     o->v10.y -= 1000.0f;
     o->v20 = lerp285(o->v0, o->v30, 0.9f);
@@ -155,7 +155,7 @@ s32 func_0023f908(W1722LayFile*, s32) asm("func_0023f908");
 s32 func_002c83a8(W1722Menu*, s32) asm("func_002c83a8");
 void Tz__Layout__create(W1722Lay*, s32, s32, s32, s32, s32) asm("Tz__Layout__create");
 void Tz__Layout__SetImageCache(W1722Lay*) asm("Tz__Layout__SetImageCache");
-void func_0023f0c8(W1722Lay*, s32) asm("func_0023f0c8");
+void Tz__Layout__setNextNum(W1722Lay*, s32) asm("Tz__Layout__setNextNum");
 void func_00139570(W1722Lay*) asm("func_00139570");
 void* func_0023f1b0(W1722Lay*) asm("func_0023f1b0");
 s32 func_0023c4b8(void*, s32) asm("func_0023c4b8");
@@ -257,7 +257,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
     mes = func_0023f908(&lf, 0);
     Tz__Layout__create(&self->lay, 0x7581, gra, mes, func_002c83a8(self, 0), 0);
     Tz__Layout__SetImageCache(&self->lay);
-    func_0023f0c8(&self->lay, func_002c83a8(self, 2));
+    Tz__Layout__setNextNum(&self->lay, func_002c83a8(self, 2));
     func_00139570(&self->lay);
     self->unit = func_0023c4b8(func_0023f1b0(&self->lay), 1);
     self->image = func_00236ca8(*(s32*)((u8*)func_0023f1b0(&self->lay) + 0x28), 1);
@@ -400,7 +400,7 @@ s32 func_0023f908(W1722LayFile*, s32) asm("func_0023f908");
 s32 func_002c83a8(W1722Menu*, s32) asm("func_002c83a8");
 void Tz__Layout__create(W1722Lay*, s32, s32, s32, s32, s32) asm("Tz__Layout__create");
 void Tz__Layout__SetImageCache(W1722Lay*) asm("Tz__Layout__SetImageCache");
-void func_0023f0c8(W1722Lay*, s32) asm("func_0023f0c8");
+void Tz__Layout__setNextNum(W1722Lay*, s32) asm("Tz__Layout__setNextNum");
 void func_00139570(W1722Lay*) asm("func_00139570");
 void* func_0023f1b0(W1722Lay*) asm("func_0023f1b0");
 s32 func_0023c4b8(void*, s32) asm("func_0023c4b8");
@@ -502,7 +502,7 @@ void func_002c77b8(W1722Menu* self, s32 kind) {
     mes = func_0023f908(&lf, 0);
     Tz__Layout__create(&self->lay, 0x7581, gra, mes, func_002c83a8(self, 0), 0);
     Tz__Layout__SetImageCache(&self->lay);
-    func_0023f0c8(&self->lay, func_002c83a8(self, 2));
+    Tz__Layout__setNextNum(&self->lay, func_002c83a8(self, 2));
     func_00139570(&self->lay);
     self->unit = func_0023c4b8(func_0023f1b0(&self->lay), 1);
     self->image = func_00236ca8(*(s32*)((u8*)func_0023f1b0(&self->lay) + 0x28), 1);

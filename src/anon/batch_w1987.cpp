@@ -12,5 +12,5 @@ struct V41987 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern Mgr1987* D_01d9e6e0;
 extern Body1987 D_01d9e360;
 f32 sceVu0InnerProduct(Body1987*, V41987*);
-void func_001ef8e0(u8* base, Ent1987* e, Ent21987* e2);  // 0x001ef8e0: definition moved into src/anon/unit_001ef780.cpp
+void pppEiWfacc(u8* base, Ent1987* e, Ent21987* e2);  // 0x001ef8e0: definition moved into src/anon/unit_001ef780.cpp
 }

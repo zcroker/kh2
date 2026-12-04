@@ -116,14 +116,14 @@ struct C160 {
 // 00160268: moved to src/harata/libdk/bgobj.cpp
 
 // Destructor with a base chain and a 2-element array member.
-void func_001d5718(void*);  // list_free_nodes
+void YS__SINGLETON_SE__dtor(void*);  // list_free_nodes
 void func_0031e7f8(void*);
 void func_0016a358(void*);
 extern u8 D_003507a0, D_003503e0;
 extern union DU { void* p; u8 c; } D_00350790;
 struct Base4 { void* vt; ~Base4() { func_0016a358(this); } };
 struct M2492 { u8 d[32]; ~M2492() { func_0031e7f8(this); } };
-struct E12 { u8 d[12]; ~E12() { func_001d5718(this); } };
+struct E12 { u8 d[12]; ~E12() { YS__SINGLETON_SE__dtor(this); } };
 struct C4 : Base4 {
     u8 p[2492 - 4]; M2492 m; E12 arr[2];
     ~C4() {
@@ -138,7 +138,7 @@ void u_call4_001a4e30(u32 a, u32, u32, u32) asm("_Z16u_call4_001a4e30jjjj");
 // Release every live entry of the 32-slot table.
 struct Ent22 { void** obj; u32 x; };
 extern Ent22 D_01dad9c0[32];
-void func_0022d820(void);  // 0x0022d820: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__ensureMessage(void);  // 0x0022d820: definition moved into src/anon/unit_0022d358.cpp
 
 u32 func_00138470(void);
 u32 func_00138440(void);
@@ -147,7 +147,7 @@ u32 func_00287db0(void);
 void func_001039f8(void);
 void func_0017a798(void);
 void func_00287da0(void);
-u32 func_00263e18(void);  // 0x00263e18: definition moved into src/anon/unit_002632d0.cpp
+u32 Tz__ItemGet__PauseThread(void);  // 0x00263e18: definition moved into src/anon/unit_002632d0.cpp
 
 // Does any of the 32 records satisfy the predicate?
 u32 func_00139d78(u32);
@@ -209,12 +209,12 @@ void func_001d8070(u8* t);  // 0x001d8070: definition moved into src/anon/unit_0
 // Drop every list entry whose owner is still valid.
 u32 func_001dca20(void*);  // get_bit20_of_field8
 void func_00321ce8(void*, void*);  // list_unlink_node
-void func_001e0058(void*);
+void ryj__PAX__watch(void*);
 void func_001de610(u8* t);  // 0x001de610: definition moved into src/anon/unit_001ddcf0.cpp
 
 u32 func_001c5f38(void*);
 void func_001c6760(void*);
-u32 func_001dbd68(void*);
+u32 YS__CROWDEFFECT__is_culling(void*);
 void func_001c6748(void*);
 struct T1c6 { u8 p[4]; f32 f4; u8 p2[13]; u8 b21; u8 p3[30]; f32 f52; u8 p4[20]; f32 f76; u8 b80; };
 void func_001c6850(T1c6* t);  // 0x001c6850: definition moved into src/anon/unit_001c5b90.cpp

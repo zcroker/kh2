@@ -6,10 +6,10 @@ s32 func_002ab100(s32);  // test_bit_global_c
 extern u8* D_0035f610;
 s32 func_002ab2b0(s32 id);  // 0x002ab2b0: definition moved into src/anon/unit_002a99c8.cpp
 
-void func_001ad990(u32, f32, f32, f32);
+void YS__FADE__start(u32, f32, f32, f32);
 void* func_0017e668(void);
 s32 YS__OBJ__is_exist(void*);
-void* func_001a8f10(void*);  // arg_map_0_1_2
+void* YS__MEMBER__PartToMemberPart(void*);  // arg_map_0_1_2
 extern s32 D_00351f30;
 extern u32 D_01d49980[];
 void YS__SACRIFICE__StartPart(void* a, f32 f) asm("_Z24YS__SACRIFICE__StartPartPvf");

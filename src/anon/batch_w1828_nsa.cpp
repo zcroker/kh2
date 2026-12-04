@@ -45,7 +45,7 @@ extern s32 D_01d5bb04;
 extern s32 D_01d5bb08;
 extern Pair1dc D_00352ae0;
 extern s32 D_00352ae8;
-void func_001e6d38(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, u32 t3, u32 s0, u32 s1, u32 s2, u64 c,
+void pppInitPartRender(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, u32 t3, u32 s0, u32 s1, u32 s2, u64 c,
                    u64 d0, u64 d1, u64 d2, u64 d3, u64 d4, u64 d5);
 extern s32 D_00348804;
 s32 func_00165a10();
@@ -62,8 +62,8 @@ s32 YS__SACRIFICE__GetCommandStatus(E1bc*);
 s32 func_001bbf40(void);
 extern M1f5* D_01d9e6e0;
 extern u8* D_01d9e6e8;
-R1f5* func_001e7a98(M1f5*, u8*);
-void func_002226b8(void*, f32*);
+R1f5* pppCreatePObject(M1f5*, u8*);
+void KeVu0CopyVecXYZ(void*, f32*);
 void sceVu0ApplyMatrix(f32*, void*, f32*);
 void sceVu0SubVector(f32*, f32*, void*);
 void sceVu0Normalize(f32*, f32*);
@@ -84,11 +84,11 @@ union UP { u8* p; u32 u; };
 extern UP D_0035f0dc;
 #define G D_0035f0dc.p
 
-void func_001dcdb8(Obj1dc* o, s32 a, s32 b);  // 0x001dcdb8: definition moved into src/anon/unit_001dbfd8.cpp
+void ryj__EFFECT__Init(Obj1dc* o, s32 a, s32 b);  // 0x001dcdb8: definition moved into src/anon/unit_001dbfd8.cpp
 
 s32 dk__Octree__collisionToMap(O143* o);  // 0x00143928: definition moved into src/anon/unit_00142c90.cpp
 
-s32 func_001bc568(E1bc* e, B1bc* b);  // 0x001bc568: definition moved into src/anon/unit_001bc568.cpp
+s32 YS__COMMAND_SLOT__CanDrive(E1bc* e, B1bc* b);  // 0x001bc568: definition moved into src/anon/unit_001bc568.cpp
 
 void func_001f5f10(s32 id, A1f5* a, S1f5* s);  // 0x001f5f10: definition moved into src/anon/unit_001f5978.cpp
 

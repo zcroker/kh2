@@ -68,7 +68,7 @@ void dk__TREASURE_INFO_BASE__update(u8* p);  // 0x00137560: definition moved int
 void dk__INFO_BASE__update(u8*);
 s32 func_00139538(u8*);
 void func_00138c40(u8*, s32, u32);
-void func_0023acd8(u8*);
+void YI__SEQUENCE__Control(u8*);
 
 void dk__NEXT_EXP__update(u8* p);  // 0x00152318: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -134,7 +134,7 @@ void dk__ReactionCamera__create(u8*);
 struct Ent82e08 { u32 a, b, c; };
 extern Ent82e08 D_01c60588[];
 extern s32 D_0034ed00;
-u32 func_0019b328(u32, u32);
+u32 YS__UNIT_GROUP__get_path(u32, u32);
 
 // 00182e08: moved to src/anon/unit_00182780.cpp
 
@@ -145,19 +145,19 @@ void ys_obj_fly_to_jump(u8* self) asm("_ZN2YS3OBJ11fly_to_jumpEv");
 // 001846f8: moved to src/anon/unit_00183088.cpp
 
 // ---------------------------------------------------------------------------
-void func_001dcb98(u32, u8*);
+void ryj__EFFECT__set_color(u32, u8*);
 
 void func_001942b8(u8* p);  // 0x001942b8: definition moved into src/anon/unit_00193be8.cpp
 
 // ---------------------------------------------------------------------------
-s32 func_00199810(u8*);
+s32 YS__UNIT_GROUP__init_appear_sub(u8*);
 void YS__OBJENTRY__ReadRequest(u32, s32, s32);
 
-void func_00199d38(u8* p);  // 0x00199d38: definition moved into src/anon/unit_00199688.cpp
+void YS__UNIT_GROUP__read_request(u8* p);  // 0x00199d38: definition moved into src/anon/unit_00199688.cpp
 
 // ---------------------------------------------------------------------------
 s32 func_0019ad58(u8*);
-void func_0019ae60(u8*);
+void YS__UNIT_GROUP__levelup(u8*);
 s32 func_0019ad00(u8*, u8);
 
 s32 func_0019ac80(u8* p);  // 0x0019ac80: definition moved into src/anon/unit_00199688.cpp
@@ -166,18 +166,18 @@ s32 func_0019ac80(u8* p);  // 0x0019ac80: definition moved into src/anon/unit_00
 s32 func_001c8ab0(u8*);
 extern u32 D_0034f240;
 void YS__LOCKON__release(u8*);
-void func_0019cd40(u8*);
-void func_0019ce48(u8*);
+void YS__LOCKON__check_release(u8*);
+void YS__LOCKON__check_lockon(u8*);
 void YS__LOCKON__update_mark(u8*);
 
-void func_0019d188(u8* p);  // 0x0019d188: definition moved into src/anon/unit_0019ba60.cpp
+void YS__LOCKON__exec(u8* p);  // 0x0019d188: definition moved into src/anon/unit_0019ba60.cpp
 
 // ---------------------------------------------------------------------------
 struct LightPool { u8 ent[16][40]; s32 idx[16]; s32 count; };
 extern LightPool D_01d44108;
 struct LightList { u8* head; u8* tail; };
 extern LightList D_01d44100;
-void func_001b1a30(u8*, s32);
+void YS__LIGHT__Create(u8*, s32);
 u8* ys_light_create(s32 t) asm("_ZN2YS5LIGHT6CreateEi");
 
 // Takes a light from the free pool, initialises it and appends it to the active list.
@@ -197,8 +197,8 @@ extern u32 D_01d49324;
 void YS__HE_COLOSSEUM__Start(void);
 void YS__RECOV__Exec(s32);
 void func_001bb468(void);
-void func_00199098(u8*, s32);
-void func_0019f070(u8*, u32);
+void YS__SIGNAL_HOOK__GetJumper(u8*, s32);
+void YS__JUMPER__exec(u8*, u32);
 
 // 001bbba8: moved to src/yasui/libys/mission.cpp
 
@@ -218,7 +218,7 @@ void func_00319fb0(u8*);  // big_obj_dtor
 void func_00105110(u8*);
 
 // Deleting destructor.
-void func_001cff48(u8* p);  // 0x001cff48: definition moved into src/anon/unit_001cf0b0.cpp
+void YS__OBJ__VTABLE_MICKEY___delete(u8* p);  // 0x001cff48: definition moved into src/anon/unit_001cf0b0.cpp
 
 // ---------------------------------------------------------------------------
 struct B4 { u8 b[4]; };
@@ -226,7 +226,7 @@ extern B4 D_01d5ba58[];
 extern B4 D_0036e4d0[];
 void dk__COMMAND_DRAW__setSpecialCommandImage(u32, u32);
 
-void func_001d4818(u32* p, s32 a1, u32 a2, u32 a3, u32 a4);  // 0x001d4818: definition moved into src/anon/unit_001d3c08.cpp
+void YS__SPECIAL_COMMAND__set(u32* p, s32 a1, u32 a2, u32 a3, u32 a4);  // 0x001d4818: definition moved into src/anon/unit_001d3c08.cpp
 
 // ---------------------------------------------------------------------------
 u8* func_00102788_p(void*, u32, u32, void*) asm("func_00102788");
@@ -241,7 +241,7 @@ u8* func_001ddb78(void* a0, u32 a1, u32 a2, u32 a3, u32 a4);  // 0x001ddb78: def
 union Word1fb928 { f32 f; u16 h[2]; u32 w; };
 void func_001fab48(u8*, u32*, u8*);
 
-void func_001fb928(u8* p, u32* q, u8* r);  // 0x001fb928: definition moved into src/anon/unit_001fb350.cpp
+void pppKeLnsCrnT(u8* p, u32* q, u8* r);  // 0x001fb928: definition moved into src/anon/unit_001fb350.cpp
 
 // ---------------------------------------------------------------------------
 extern u8* D_01d9e6e8;
@@ -250,7 +250,7 @@ extern char D_01d9e8c0[];
 void sceVu0MulMatrix(void*, void*, void*);
 void sceVu0CopyMatrix(void*, void*);
 
-void func_00209df0(u8* p, u32 a1, u8* r);  // 0x00209df0: definition moved into src/anon/unit_00209d68.cpp
+void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, u8* r);  // 0x00209df0: definition moved into src/anon/unit_00209d68.cpp
 
 // ---------------------------------------------------------------------------
 extern f32 D_00359a20[];
@@ -266,14 +266,14 @@ void func_00239f78(u8* p, f32 f);  // 0x00239f78: definition moved into src/anon
 
 // ---------------------------------------------------------------------------
 void func_0023d2b0(void);
-void func_00253638(void);
-void func_00257000(void);
+void Tz__CMData__Init(void);
+void Tz__CmTop__ResetCurPos(void);
 extern u8 D_00349e20;
 extern u32 D_00349e1c;
 extern u8 D_0035eb50;
 extern u32 D_0035eb54;
 
-void func_0023d260(void);  // 0x0023d260: definition moved into src/anon/unit_0023d260.cpp
+void Tz__MenuCommon__BootInit(void);  // 0x0023d260: definition moved into src/anon/unit_0023d260.cpp
 
 // ---------------------------------------------------------------------------
 struct Ent253330 { s16 id; u8 pad[14]; };
@@ -290,7 +290,7 @@ extern u32 D_0035f020;
 extern u32 D_0035f024;
 void func_0027e920(void);
 
-void func_002630d8(void);  // 0x002630d8: definition moved into src/anon/unit_0025f6b8.cpp
+void Tz__CmItem__isExistUseList(void);  // 0x002630d8: definition moved into src/anon/unit_0025f6b8.cpp
 
 // ---------------------------------------------------------------------------
 u8* func_00167f18(s32);

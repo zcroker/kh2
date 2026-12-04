@@ -42,7 +42,7 @@ extern u8 D_00347e60[] asm("D_00347e60");
 extern u8 D_00347e40[] asm("D_00347e40");
 extern u8 D_0035eb98[] asm("D_0035eb98");
 extern s8 D_00374168[] asm("D_00374168");
-void func_00253818(s32) asm("func_00253818");
+void Tz__CMData__FreeDataIdx(s32) asm("Tz__CMData__FreeDataIdx");
 void Tz__CmComm__DataLoad(s32) asm("Tz__CmComm__DataLoad");
 void SetModeMax(s32, s32) asm("_ZN2Tz8MenuBase10SetModeMaxEii");
 void PlaySE(s32, s32) asm("_ZN2Tz9MenuSound6PlaySEEib");
@@ -84,7 +84,7 @@ static inline void CtorB1(u8* q) {
 void func_0027ee48(void) asm("func_0027ee48");
 void func_0027ee48(void) {
     s32 n = 0;
-    func_00253818(5);
+    Tz__CMData__FreeDataIdx(5);
     Tz__CmComm__DataLoad(5);
     SetModeMax(2, 3);
     PlaySE(11, 1);
@@ -268,9 +268,9 @@ s32 func_0027f2b0(void) asm("func_0027f2b0");
 s32 func_00253918(void) asm("func_00253918");
 FnHolder* func_001040f8(void) asm("func_001040f8");
 s32 func_00242a00(void) asm("func_00242a00");
-void func_0023d1d0(void) asm("func_0023d1d0");
+void YI__VIBRATION__Enable(void) asm("YI__VIBRATION__Enable");
 // set_global_word1
-void func_0023d1e0(void) asm("func_0023d1e0");
+void YI__VIBRATION__Disable(void) asm("YI__VIBRATION__Disable");
 // zero_global_d
 void func_001039f8(void) asm("func_001039f8");
 void func_0027f7f0(void) asm("func_0027f7f0");
@@ -282,8 +282,8 @@ s32 Tz__GumiPause__Control(void) {
         if (func_0027f2b0()) return 0;
         if (func_00253918()) return 0;
         func_001040f8()->fn();
-        if (func_00242a00()) func_0023d1d0();
-        else func_0023d1e0();  // zero_global_d
+        if (func_00242a00()) YI__VIBRATION__Enable();
+        else YI__VIBRATION__Disable();  // zero_global_d
         func_001039f8();
         return 1;
     }
@@ -393,7 +393,7 @@ void func_00287da0(void) asm("func_00287da0");
 s32 func_0028b040(s32) asm("func_0028b040");
 void func_0027fd38(void) asm("func_0027fd38");
 bool func_00242a00(void) asm("func_00242a00");
-void func_00242a28(u8) asm("func_00242a28");
+void Tz__Config__SetVibration(u8) asm("Tz__Config__SetVibration");
 void func_0027f9b0(void) asm("func_0027f9b0");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 /*TARGET 0027f7f0*/
@@ -413,7 +413,7 @@ void func_0027f7f0(void) {
         case 3: { PauseParam1577* p = func_001040f8(); p->b0 = !p->b0; break; }
         case 6: { PauseParam1577* p = func_001040f8(); p->b2 = !p->b2; break; }
         case 5: { PauseParam1577* p = func_001040f8(); p->b1 = !p->b1; break; }
-        case 4: func_00242a28(!func_00242a00()); break;
+        case 4: Tz__Config__SetVibration(!func_00242a00()); break;
         }
         func_0027fd38();
         return;
@@ -1021,7 +1021,7 @@ namespace n00280720 {
 typedef u8* (*AllocFn)(...);
 struct Alloc { AllocFn* vt; };
 void func_002427c0(void) asm("func_002427c0");
-void func_00253818(s32) asm("func_00253818");
+void Tz__CMData__FreeDataIdx(s32) asm("Tz__CMData__FreeDataIdx");
 void Tz__CmComm__DataLoad(s32) asm("Tz__CmComm__DataLoad");
 void func_00287b18(s32, s32) asm("func_00287b18");
 void func_00242618(s32, s32) asm("func_00242618");
@@ -1053,7 +1053,7 @@ void Tz__GumiGameOver__Init(void) {
     // Reference taken up front (before the calls): its store then issues ahead of the D_00347f80 load.
     u8*& inst = D_0035f250;
     func_002427c0();
-    func_00253818(5);
+    Tz__CMData__FreeDataIdx(5);
     Tz__CmComm__DataLoad(5);
     func_00287b18(1, 3);
     func_00242618(11, 1);
@@ -1322,7 +1322,7 @@ void func_002fde18(void*, s32, s32) asm("func_002fde18");
 s32 func_001a8c10(s32, s32) asm("func_001a8c10");
 s32 func_00281108(W1597Obj*, s32) asm("func_00281108");
 s32 func_001b77a8(s32) asm("func_001b77a8");
-s32 func_001a1658(s32, s32) asm("func_001a1658");
+s32 YS__SHEET__AllocPart(s32, s32) asm("YS__SHEET__AllocPart");
 s32 func_001a8bf8(s32, s32) asm("func_001a8bf8");
 void wtarget_00280ef8(W1597Obj* o, s32 key) asm("_Z16wtarget_00280ef8jjjj");
 /*TARGET 00280ef8*/
@@ -1349,7 +1349,7 @@ void wtarget_00280ef8(W1597Obj* o, s32 key)
             if (b) {
                 n++;
                 q->a = func_001b77a8(v);
-                q->c[0] = func_001a1658(v, 0);
+                q->c[0] = YS__SHEET__AllocPart(v, 0);
                 q->w = func_001a8bf8(key, i);
                 q++;
             }
@@ -1453,13 +1453,13 @@ u32 PartyInfo::GetName(s32 index) {
 
 // 00281158 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00281158 {
-u32 func_001b77d0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001b77d0jjjjjjjj");
+u32 YS__OBJPART__GetMessageId(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z25YS__OBJPART__GetMessageIdjjjjjjjj");
 /*TARGET 00281158*/
 u32 func_00281158(u32 a0, u32 a1) asm("_Z13func_00281158jj");
 u32 func_00281158(u32 a0, u32 a1) {  // entry_short_at
     a1 *= 20;
     a1 += a0;
-    return ((u32(*)(s32))func_001b77d0)(*(s16*)(a1 + 6));
+    return ((u32(*)(s32))YS__OBJPART__GetMessageId)(*(s16*)(a1 + 6));
 }
 }  // namespace n00281158
 

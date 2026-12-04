@@ -76,9 +76,9 @@ void func_001f0868(OscIn*, Osc*) asm("func_001f0868");
 f32 func_002f8b00(f32, f32) asm("func_002f8b00");
 /*TARGET 001f08e0*/
 // to_2f9a38
-void func_001f08e0(u8* base, OscIn* in, XfCtx2* c) asm("func_001f08e0");
+void pppDrawMdlLoopZ(u8* base, OscIn* in, XfCtx2* c) asm("pppDrawMdlLoopZ");
 // to_2f9a38
-void func_001f08e0(u8* base, OscIn* in, XfCtx2* c) {
+void pppDrawMdlLoopZ(u8* base, OscIn* in, XfCtx2* c) {
     Osc* o = (Osc*)(base + c->offs[2] + 160);
     if (o->on == 0) func_001f0868(in, o);
     if (D_01d9ea9c) return;

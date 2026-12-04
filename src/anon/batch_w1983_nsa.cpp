@@ -16,8 +16,8 @@ struct O_w1983 {
 struct Q_w1983 { char p[0x8c]; s32 v8c; };
 
 extern "C" {
-s32 func_00222568(void);
-void func_002226b8(void*, void*);
+s32 KeVu0RndI(void);
+void KeVu0CopyVecXYZ(void*, void*);
 f32 func_002229a0(void*);
 void sceVu0Normalize(void*, void*);
 void sceVu0InterVector(void*, void*, void*, f32);
@@ -39,7 +39,7 @@ void Ti__MGObj__reset_all_members(s32);
 void func_002cfb30(void);
 extern f32 D_00349e10;
 
-void func_001fbd78(A0_w1983* a0, A1_w1983* a1, A2_w1983* a2);  // 0x001fbd78: definition moved into src/anon/unit_001fb350.cpp
+void pppKeHmgEff(A0_w1983* a0, A1_w1983* a1, A2_w1983* a2);  // 0x001fbd78: definition moved into src/anon/unit_001fb350.cpp
 }
 
 #define HH_w1983(o) ((H_w1983*)(o))

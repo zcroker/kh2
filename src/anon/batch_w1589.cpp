@@ -28,10 +28,10 @@ extern W1589G D_0035f230;
 
 void Tz__CmAbility__Init(void);  // 0x00277020: definition moved into src/anon/unit_002748a0.cpp
 
-void func_002799b0(void);  // 0x002799b0: definition moved into src/anon/unit_002793b0.cpp
+void Tz__CmAbility__CalcEquipAp(void);  // 0x002799b0: definition moved into src/anon/unit_002793b0.cpp
 
 void func_0029c568(void);  // 0x0029c568: definition moved into src/anon/unit_0029ba88.cpp
 
-void func_002736f8(void);  // 0x002736f8: definition moved into src/anon/unit_00271e08.cpp
+void Tz__CmCustom__ChageMpDrive(void);  // 0x002736f8: definition moved into src/anon/unit_00271e08.cpp
 
 }

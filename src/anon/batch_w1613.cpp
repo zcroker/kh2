@@ -3,11 +3,11 @@ extern "C" {
 
 void Tz__CmTop__UpdateHelpMess(void);
 void func_00263340(s32, s32, s32);
-void func_00266678(s32, s32, s32);
+void Tz__CmStat__DrawUpdate(s32, s32, s32);
 s32 func_00267270(void);
 void Tz__CmEquip__DrawUpdate(s32, s32, s32);
 void Tz__CmCustom__DrawUpdate(s32, s32, s32);
-void func_0027bbe0(s32, s32, s32);
+void Tz__CmAbility__DrawUpdate(s32, s32, s32);
 void func_0027d598(s32, s32, s32);
 s32 func_00287cd0(void);
 void func_00289038(s32, s32, s32, s32, s32, s32, s32);
@@ -22,12 +22,12 @@ void func_0028d660(s32, void*);
 s32 func_0028d6e8(s32);
 extern s32 D_0035f050;
 
-void func_002566f0(s32 a0, s32 a1, s32 a2);  // 0x002566f0: definition moved into src/anon/unit_00254020.cpp
+void Tz__CmTop__DrawSelector(s32 a0, s32 a1, s32 a2);  // 0x002566f0: definition moved into src/anon/unit_00254020.cpp
 
 
 s32 func_00242848(s32);
 void Tz__Jiminy__LoadData(s32);
-void func_00275b60(void);
+void Tz__Jiminy__SetLoopMainFrame(void);
 void Tz__Jiminy__SetParentSeqNum(s32, s32);
 s32 func_00276358(void);
 s32 func_00276368(void);
@@ -70,7 +70,7 @@ extern S374cb0 D_00374cb0[];
 void Tz__JmPuzzle__CtrlTop(void);  // 0x002af0a0: definition moved into src/anon/unit_002aeba0.cpp
 
 s32 func_00233e60(void);
-s32 func_00233e70(s32);
+s32 YI__MCARD__Sync(s32);
 s32 func_002348a8(s32, s32);
 void func_00234570(s32, s32);
 s32 func_00240ba0(void);
@@ -96,7 +96,7 @@ extern u8 D_0035f0b3;
 extern s32 D_0035f650;
 extern u8 D_00373110[];
 
-void func_0025dfb0(void);  // 0x0025dfb0: definition moved into src/anon/unit_0025da20.cpp
+void Tz__CmLoad__CtrlErrorConfirm(void);  // 0x0025dfb0: definition moved into src/anon/unit_0025da20.cpp
 
 
 u8* func_002766d0(void);

@@ -17,7 +17,7 @@ void Tz__SelHist__LeaveAll(void);
 void func_00287c30(void);
 void func_0028af18(s32, s32);
 void func_0028f7e8(s32);
-void func_002551b8(void);
+void Tz__CmTop__SetupTop(void);
 void Tz__CmAbility__SetupSel(void);
 s32 func_002570a0(s32);
 void func_0027aed8(s32, s32*, s32*);
@@ -27,7 +27,7 @@ void func_0028da70(s32, s32);
 void func_0028ab20(s32);
 void func_00256e30(void);
 void func_0028fa98(s32);
-void func_0027b6b8(void);
+void Tz__CmAbility__UpdateHelpMess(void);
 void func_00287c90(s32);
 s32 func_0028afa8(s32);
 void Tz__CmAbility__SelCheck(void);
@@ -49,7 +49,7 @@ s32 func_00288040(void);
 void func_00288018(void);
 
 // 00277938: the common tail is written out in every switch case (cross-jumped back into one block).
-void func_00277938(void);  // 0x00277938: definition moved into src/anon/unit_00277708.cpp
+void Tz__CmAbility__CtrlSel(void);  // 0x00277938: definition moved into src/anon/unit_00277708.cpp
 
 
 

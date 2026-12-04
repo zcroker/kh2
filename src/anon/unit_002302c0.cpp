@@ -160,8 +160,8 @@ void func_0016aeb8(s32, f32) asm("func_0016aeb8");
 s32 func_002302c0(f32, s32, V4*, S2*) asm("func_002302c0");
 f32 func_00230f10(f32, void*, u32, s32) asm("func_00230f10");
 /*TARGET 002306a8*/
-void func_002306a8(void) asm("func_002306a8");
-void func_002306a8(void) {
+void sa__EVENT__spline_ctrl(void) asm("sa__EVENT__spline_ctrl");
+void sa__EVENT__spline_ctrl(void) {
     s32 i;
     if (D_0035dcec != 0) {
         for (i = 0; i < 64; i++) {
@@ -371,14 +371,14 @@ s32 sa__EVENT__checkStart(u16) asm("sa__EVENT__checkStart");
 s32 sa__EVENT__isJumpMode(u16) asm("sa__EVENT__isJumpMode");
 void YS__OBJ__is_valid(s32) asm("YS__OBJ__is_valid");
 void func_0016adc8(s32, W2024c_V4) asm("func_0016adc8");
-void func_0022f6b8(s32, W2024c_V4*) asm("func_0022f6b8");
+void sa__EVENT__set_rot(s32, W2024c_V4*) asm("sa__EVENT__set_rot");
 s32 sa__EVENT__getEventPriority(void) asm("sa__EVENT__getEventPriority");
 void sa__EVENT__objMoveTask(void*) asm("sa__EVENT__objMoveTask");
 void func_00230ae8(void*) asm("func_00230ae8");
 void func_0014f030(W2024c_P3*, f32, f32, f32) asm("func_0014f030");
 /*TARGET 00230b50*/
-void func_00230b50(W2024c_Ev* e) asm("func_00230b50");
-void func_00230b50(W2024c_Ev* e) {
+void sa__EVENT__set_bin_seq_pos_move(W2024c_Ev* e) asm("sa__EVENT__set_bin_seq_pos_move");
+void sa__EVENT__set_bin_seq_pos_move(W2024c_Ev* e) {
     W2024c_V4 a, c, b;
     W2024c_Ent* en;
     W2024c_Tk* t;
@@ -401,7 +401,7 @@ void func_00230b50(W2024c_Ev* e) {
     b.y = W2024c_ev_get_float(e->v0 + 0x1c);
     b.z = W2024c_ev_get_float(e->v0 + 0x20);
     b.w = one;
-    func_0022f6b8(en->h, &b);
+    sa__EVENT__set_rot(en->h, &b);
     c.x = W2024c_ev_get_float(e->v0 + 0xc);
     c.y = W2024c_ev_get_float(e->v0 + 0x10);
     c.z = W2024c_ev_get_float(e->v0 + 0x14);
@@ -604,8 +604,8 @@ void sa__EVENT__calcValue_enc(f32* out, H231* h, f32 t)
 namespace n00231390 {
 f32 func_00230f10(u8*, s32, s32, f32) asm("func_00230f10");
 /*TARGET 00231390*/
-void func_00231390(f32* out, u8* c, f32 t) asm("func_00231390");
-void func_00231390(f32* out, u8* c, f32 t) {
+void sa__EVENT__calcValue_objDefault(f32* out, u8* c, f32 t) asm("sa__EVENT__calcValue_objDefault");
+void sa__EVENT__calcValue_objDefault(f32* out, u8* c, f32 t) {
     out[0] = func_00230f10(c, 2, 0, t);
     out[1] = -func_00230f10(c + 32, 2, 0, t);
     out[2] = -func_00230f10(c + 64, 2, 0, t);

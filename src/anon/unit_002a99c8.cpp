@@ -1033,7 +1033,7 @@ s32 func_00181500(s32) asm("func_00181500");
 struct Flags236 { u8 pad[236]; u32 bits[42]; };
 extern Flags236* D_0035f610 asm("D_0035f610");
 Flags236* func_002a9d68(void) asm("func_002a9d68");
-u8* func_001a82b0(u8*) asm("func_001a82b0");
+u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 void* Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 s32 func_002954e0(void*) asm("func_002954e0");
 void Tz__JmNewInfo__CheckTreasure(void) asm("Tz__JmNewInfo__CheckTreasure");
@@ -1041,7 +1041,7 @@ void Tz__JmNewInfo__CheckTreasure(void) {
     u32* bits = func_002a9d68()->bits;
     u8* it = 0;
     for (u32 i = 0;; i++) {
-        it = func_001a82b0(it);
+        it = YS__TREASURE__TABLE__Each(it);
         if (!it) return;
         if (it[4]) continue;
         u16 id = *(u16*)(it + 8);
@@ -1067,14 +1067,14 @@ namespace n002ab540 {
 // --- 002ab540
 static inline bool tbit91(u32* a, u32 i) { return (a[i >> 5] & (1 << (i & 31))) != 0; }
 extern u8* D_0035f610 asm("D_0035f610");
-u8* func_001a82b0(u8*) asm("func_001a82b0");
+u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 u32 Tz__JmNewInfo__isTreasureNew(s32 who) asm("Tz__JmNewInfo__isTreasureNew");
 u32 Tz__JmNewInfo__isTreasureNew(s32 who) {
     u8* p = 0;
     u32 r = 0;
     for (u32 i = 0;; i++) {
-        p = func_001a82b0(p);
+        p = YS__TREASURE__TABLE__Each(p);
         if (!p) break;
         if (p[4]) continue;
         u16 t = *(u16*)(p + 8);
@@ -1091,7 +1091,7 @@ u32 Tz__JmNewInfo__isTreasureNew(s32 who) {
 namespace n002ab620 {
 u8* func_002a9d68() asm("func_002a9d68");
 extern u8* D_0035f610 asm("D_0035f610");
-u8* func_001a82b0(u8*) asm("func_001a82b0");
+u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 // Walks every entry and checks that each one selected (not hidden, kind not 0 or 0x800, matching key
 // when key >= 0) whose bit is set in the global flag set is also set in the save data's flag set.
@@ -1106,7 +1106,7 @@ s32 func_002ab620(s32 key)
     u8* save = func_002a9d68();
     u32* sb = (u32*)(save + 236);
     for (;;) {
-        e = func_001a82b0(e);
+        e = YS__TREASURE__TABLE__Each(e);
         if (e == 0) break;
         if (e[4] == 0 && *(u16*)(e + 8) != 0 && *(u16*)(e + 8) != 0x800
             && (key < 0 || Tz__Jiminy__AreaWorld2JmWorld(e[5]) == key)) {
@@ -1128,7 +1128,7 @@ namespace n002ab728 {
 void func_002ab728(s32) asm("func_002ab728");
 u8* func_002a9d68(s32) asm("func_002a9d68");
 extern u8* D_0035f610 asm("D_0035f610");
-u8* func_001a82b0(u8*) asm("func_001a82b0");
+u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void func_002ab728(s32 id) asm("func_002ab728");
 void func_002ab728(s32 id) {
@@ -1136,7 +1136,7 @@ void func_002ab728(s32 id) {
     u8* e = 0;
     u32 i = 0;
     for (;; i++) {
-        e = func_001a82b0(e);
+        e = YS__TREASURE__TABLE__Each(e);
         if (!e) break;
         if (e[4]) continue;
         if (*(u16*)(e + 8) == 0) continue;
@@ -1157,8 +1157,8 @@ namespace n002ab818 {
 // ---- func_002ab818 ----
 struct W1799E { u8 a, b; u16 id; };
 struct W1799T { u8 a, b, type; };
-W1799T* func_001a80c8(u16) asm("func_001a80c8");
-W1799E* func_001a82b0(W1799E*) asm("func_001a82b0");
+W1799T* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
+W1799E* YS__TREASURE__TABLE__Each(W1799E*) asm("YS__TREASURE__TABLE__Each");
 s32 func_002a43b0(W1799E*) asm("func_002a43b0");
 s32 func_002a9d68() asm("func_002a9d68");
 extern s32 D_0035f610 asm("D_0035f610");
@@ -1169,9 +1169,9 @@ void func_002ab818(void) {
     s32 bits = func_002a9d68() + 300;
     for (;;) {
         do {
-            p = func_001a82b0(p);
+            p = YS__TREASURE__TABLE__Each(p);
             if (p == 0) return;
-        } while (func_001a80c8(p->id)->type != 22);
+        } while (YS__ITEM_TABLE__Get(p->id)->type != 22);
         {
             s32 r = func_002a43b0(p);
             u32 w = (i >> 5) * 4;
@@ -1189,9 +1189,9 @@ void func_002ab818(void) {
 namespace n002ab8e8 {
 static inline bool TestBit(u32* bits, u32 i) { return (bits[i >> 5] & (1 << (i & 31))) != 0; }
 extern u8* D_0035f610 asm("D_0035f610");
-u8* func_001a82b0(u8*) asm("func_001a82b0");
+u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
-u8* func_001a80c8(u16) asm("func_001a80c8");
+u8* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 bool Tz__JmNewInfo__isNaviNew(s32 who) asm("Tz__JmNewInfo__isNaviNew");
 // table24_find_by_id
@@ -1201,9 +1201,9 @@ bool Tz__JmNewInfo__isNaviNew(s32 who)
     u32 idx = 0;
     bool r = false;
     for (;;) {
-        e = func_001a82b0(e);
+        e = YS__TREASURE__TABLE__Each(e);
         if (!e) break;
-        if (func_001a80c8(*(u16*)(e + 2))[2] != 22) continue;
+        if (YS__ITEM_TABLE__Get(*(u16*)(e + 2))[2] != 22) continue;
         if (who >= 0 && Tz__Jiminy__AreaWorld2JmWorld(e[5]) != who) { idx++; continue; }
         if (TestBit((u32*)(D_0035f610 + 300), idx)) { r = true; break; }
         idx++;
@@ -1218,8 +1218,8 @@ s32 func_002ab9c8(s32) asm("func_002ab9c8");
 // --------------------
 u8* func_002a9d68_2ab9c8() asm("func_002a9d68");
 extern u8* D_0035f610_2ab9c8 asm("D_0035f610");
-u8* func_001a82b0_2ab9c8(u8*) asm("func_001a82b0");
-u8* func_001a80c8_2ab9c8(u16) asm("func_001a80c8");
+u8* func_001a82b0_2ab9c8(u8*) asm("YS__TREASURE__TABLE__Each");
+u8* func_001a80c8_2ab9c8(u16) asm("YS__ITEM_TABLE__Get");
 s32 func_002764b0_2ab9c8(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 s32 func_002ab9c8(s32 key) asm("func_002ab9c8");
 s32 func_002ab9c8(s32 key)
@@ -1250,8 +1250,8 @@ namespace n002abac8 {
 // --------------------
 u8* func_002a9d68_2abac8() asm("func_002a9d68");
 extern u8* D_0035f610_2abac8 asm("D_0035f610");
-u8* func_001a82b0_2abac8(u8*) asm("func_001a82b0");
-u8* func_001a80c8_2abac8(u16) asm("func_001a80c8");
+u8* func_001a82b0_2abac8(u8*) asm("YS__TREASURE__TABLE__Each");
+u8* func_001a80c8_2abac8(u16) asm("YS__ITEM_TABLE__Get");
 s32 func_002764b0_2abac8(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void func_002abac8(s32 key) asm("func_002abac8");
 void func_002abac8(s32 key)
@@ -1560,15 +1560,15 @@ struct Bits {
 struct Flags { u8 pad[0x144]; Bits x[10]; Bits y[10]; };
 extern Flags* D_0035f610 asm("D_0035f610");
 Flags* func_002a9d68(void) asm("func_002a9d68");
-Ent* func_001d9e30(Ent*) asm("func_001d9e30");
-s32 func_001d9d48(Ent*) asm("func_001d9d48");
+Ent* YS__JIGSAW__Each(Ent*) asm("YS__JIGSAW__Each");
+s32 YS__JIGSAW__is_get(Ent*) asm("YS__JIGSAW__is_get");
 s32 func_00181500(u16) asm("func_00181500");
 void func_002ac2e8(void) asm("func_002ac2e8");
 void func_002ac2e8(void) {
     Ent* e = 0;
     Flags* f = func_002a9d68();
-    while ((e = func_001d9e30(e)) != 0) {
-        if (func_001d9d48(e)) {
+    while ((e = YS__JIGSAW__Each(e)) != 0) {
+        if (YS__JIGSAW__is_get(e)) {
             if (!f->x[e->a].Test(e->b)) D_0035f610->x[e->a].Set(e->b);
         }
         if (func_00181500(e->id)) {
@@ -1665,7 +1665,7 @@ namespace n002ac748 {
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32) asm("Tz__JmNewInfo__isPuzzleInfoNew");
 // --------------------
 extern u8* D_0035f610_2ac748 asm("D_0035f610");
-u8* func_001d9e30(u8*) asm("func_001d9e30");
+u8* YS__JIGSAW__Each(u8*) asm("YS__JIGSAW__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32 key) asm("Tz__JmNewInfo__isPuzzleInfoNew");
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32 key)
@@ -1673,7 +1673,7 @@ s32 Tz__JmNewInfo__isPuzzleInfoNew(s32 key)
     u8* e = 0;
     s32 r = 0;
     for (;;) {
-        e = func_001d9e30(e);
+        e = YS__JIGSAW__Each(e);
         if (e == 0) break;
         if (key >= 0 && Tz__Jiminy__AreaWorld2JmWorld(e[4]) != key) continue;
         u8 b = e[1];
@@ -1695,7 +1695,7 @@ extern u8* D_0035f610 asm("D_0035f610");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 // --- 002ac800
 u8* func_002a9d68(void) asm("func_002a9d68");
-u8* func_001d9e30(u8*) asm("func_001d9e30");
+u8* YS__JIGSAW__Each(u8*) asm("YS__JIGSAW__Each");
 // record_range_check_or_first
 u32 func_002ac800(s32 who) asm("func_002ac800");
 // record_range_check_or_first
@@ -1704,7 +1704,7 @@ u32 func_002ac800(s32 who) {
     u32 r = 1;
     u8* x = func_002a9d68();
     for (;;) {
-        p = func_001d9e30(p);  // record_range_check_or_first
+        p = YS__JIGSAW__Each(p);  // record_range_check_or_first
         if (!p) break;
         if (who >= 0 && Tz__Jiminy__AreaWorld2JmWorld(p[4]) != who) continue;
         if (!tbit91((u32*)(D_0035f610 + p[0] * 8 + 404), p[1])) continue;
@@ -1719,7 +1719,7 @@ u32 func_002ac800(s32 who) {
 namespace n002ac8e0 {
 // --------------------
 extern u8* D_0035f610_2ac8e0 asm("D_0035f610");
-u8* func_001d9e30_2ac8e0(u8*) asm("func_001d9e30");
+u8* func_001d9e30_2ac8e0(u8*) asm("YS__JIGSAW__Each");
 s32 func_002764b0_2ac8e0(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 u8* func_002a9d68_2ac8e0() asm("func_002a9d68");
 void func_002ac8e0(s32 key) asm("func_002ac8e0");
@@ -2371,7 +2371,7 @@ namespace n002ad9f8 {
 
 s32 func_00181500(u32) asm("func_00181500");
 struct Ev2ad { u8 p0[4]; u8 done; u8 p5[3]; u16 id; };
-Ev2ad* func_001a82b0(Ev2ad*) asm("func_001a82b0");
+Ev2ad* YS__TREASURE__TABLE__Each(Ev2ad*) asm("YS__TREASURE__TABLE__Each");
 s32 func_002a4390(Ev2ad*) asm("func_002a4390");
 extern s32 D_0035f628 asm("D_0035f628");
 extern s32 D_0035f62c asm("D_0035f62c");
@@ -2383,7 +2383,7 @@ void Tz__JmComplete__CheckTreasure(void) {
     Ev2ad* p = 0;
     u32 idx = 0;
     for (;;) {
-        p = func_001a82b0(p);
+        p = YS__TREASURE__TABLE__Each(p);
         if (!p) break;
         if (!p->done && p->id && p->id != 2048 && func_00181500(p->id)) {
             D_0035f628++;
@@ -2401,7 +2401,7 @@ void Tz__JmComplete__CheckTreasure(void) {
 namespace n002adaf0 {
 static inline bool TestBit(u32* bits, u32 i) { return (bits[i >> 5] & (1 << (i & 31))) != 0; }
 extern u8* D_0035f620 asm("D_0035f620");
-u8* func_001a82b0(u8*) asm("func_001a82b0");
+u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 bool Tz__JmComplete__isTreasureComp(s32 who) asm("Tz__JmComplete__isTreasureComp");
 bool Tz__JmComplete__isTreasureComp(s32 who)
@@ -2410,7 +2410,7 @@ bool Tz__JmComplete__isTreasureComp(s32 who)
     u32 idx = 0;
     bool r = true;
     for (;;) {
-        e = func_001a82b0(e);
+        e = YS__TREASURE__TABLE__Each(e);
         if (!e) break;
         if (e[4] == 0) {
             u16 k = *(u16*)(e + 8);
@@ -2437,8 +2437,8 @@ extern union { U18_GotBits* p; s32 v; } U18_D_0035f620_u asm("D_0035f620");
 extern s32 D_0035f62c asm("D_0035f62c");
 struct U18_Evt { u8 pad[2]; u16 id; };
 struct U18_EvtInfo { u8 pad[2]; u8 type; };
-U18_Evt* func_001a82b0(U18_Evt*) asm("func_001a82b0");
-U18_EvtInfo* func_001a80c8(u32) asm("func_001a80c8");
+U18_Evt* YS__TREASURE__TABLE__Each(U18_Evt*) asm("YS__TREASURE__TABLE__Each");
+U18_EvtInfo* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 s32 func_002a43b0(U18_Evt*) asm("func_002a43b0");
 void func_002adbd0(void) asm("func_002adbd0");
@@ -2446,9 +2446,9 @@ void func_002adbd0(void) {
     U18_Evt* e = 0;
     s32 n = 0;
     for (;;) {
-        e = func_001a82b0(e);
+        e = YS__TREASURE__TABLE__Each(e);
         if (!e) break;
-        if (func_001a80c8(e->id)->type != 22) continue;
+        if (YS__ITEM_TABLE__Get(e->id)->type != 22) continue;
         U18_D_0035f628++;
         if (func_002a43b0(e)) {
             u32* b = U18_D_0035f620->bits300;
@@ -2465,8 +2465,8 @@ void func_002adbd0(void) {
 namespace n002adcb0 {
 // --- 002adcb0: 1 unless an entry of type 22 (matching id, if id >= 0) has its flag bit clear
 extern u8* D_0035f620 asm("D_0035f620");
-u8* func_001a82b0(u8*) asm("func_001a82b0");
-u8* func_001a80c8(u16) asm("func_001a80c8");
+u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
+u8* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 s32 Tz__JmComplete__isNaviComp(s32 id) asm("Tz__JmComplete__isNaviComp");
@@ -2475,9 +2475,9 @@ s32 Tz__JmComplete__isNaviComp(s32 id) {
     u32 i = 0;
     s32 r = 1;
     for (;;) {
-        e = func_001a82b0(e);
+        e = YS__TREASURE__TABLE__Each(e);
         if (!e) break;
-        if (func_001a80c8(*(u16*)(e + 2))[2] != 22) continue;
+        if (YS__ITEM_TABLE__Get(*(u16*)(e + 2))[2] != 22) continue;
         if (id >= 0 && Tz__Jiminy__AreaWorld2JmWorld(e[5]) != id) { i++; continue; }
         u32* f = (u32*)(D_0035f620 + 300);
         if (!(f[i >> 5] & (1 << (i & 31)))) { r = 0; break; }
@@ -2689,8 +2689,8 @@ extern s32 D_0035f628 asm("D_0035f628");
 extern s32 D_0035f62c asm("D_0035f62c");
 Tbl* func_00294000(s32) asm("func_00294000");
 Flags* func_002a9d68(void) asm("func_002a9d68");
-Ent* func_001d9e30(Ent*) asm("func_001d9e30");
-s32 func_001d9d48(Ent*) asm("func_001d9d48");
+Ent* YS__JIGSAW__Each(Ent*) asm("YS__JIGSAW__Each");
+s32 YS__JIGSAW__is_get(Ent*) asm("YS__JIGSAW__is_get");
 s32 func_002b3ac8(s32) asm("func_002b3ac8");
 static inline s32 T1(u8 a, u8 b) { return D_0035f624[a].Test(b); }
 static inline void S1(u8 a, u8 b) { D_0035f624[a].Set(b); }
@@ -2714,11 +2714,11 @@ void Tz__JmComplete__CheckPuzzle(void) {
         i++;
     }
     for (;; i++) {
-        e = func_001d9e30(e);
+        e = YS__JIGSAW__Each(e);
         if (e == 0) break;
         if (!T1(e->a, e->b)) D_0035f628++;
         S1(e->a, e->b);
-        if (func_001d9d48(e)) {
+        if (YS__JIGSAW__is_get(e)) {
             D_0035f620->x[e->a].Set(e->b);
             if (!TY(e->a, e->b)) D_0035f62c++;
             SY(e->a, e->b);
@@ -2806,10 +2806,10 @@ s32 Tz__JmComplete__isPuzzleGameComp(s32 a0) {
 
 // 002ae890 (was src/tozawa/jm_complete.cpp)
 namespace Tz { // method 002ae890
-u32 func_001d9e30(u32) asm("func_001d9e30");
+u32 YS__JIGSAW__Each(u32) asm("YS__JIGSAW__Each");
 // record_range_check_or_first
 extern "C" s32 Tz__Jiminy__AreaWorld2JmWorld(u32) asm("Tz__Jiminy__AreaWorld2JmWorld");
-u32 func_001d9d48(void*) asm("func_001d9d48");
+u32 YS__JIGSAW__is_get(void*) asm("YS__JIGSAW__is_get");
 u32 JmComplete::isPuzzleInfoComp(s32 a0) {
     u32 s0 = 0;
     s32 s1 = a0;
@@ -2817,7 +2817,7 @@ u32 JmComplete::isPuzzleInfoComp(s32 a0) {
 
 L_loop:
     {
-        u32 v0 = func_001d9e30(s0);  // record_range_check_or_first
+        u32 v0 = YS__JIGSAW__Each(s0);  // record_range_check_or_first
         if (v0 == 0) {
             goto L_ret;
         }
@@ -2830,7 +2830,7 @@ L_loop:
             }
         }
 
-        v0 = func_001d9d48((void*)s0);
+        v0 = YS__JIGSAW__is_get((void*)s0);
         if (v0 != 0) {
             goto L_loop;
         }

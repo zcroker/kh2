@@ -32,7 +32,7 @@ void func_002fde18(void*, s32, s32) asm("func_002fde18");
 u8* func_00273140(s32) asm("func_00273140");
 void Tz__CmCustom__MakeItemMess(s32, u8*, s32, s32, s32) asm("Tz__CmCustom__MakeItemMess");
 void func_00271828(s32, u8*) asm("func_00271828");
-u8* func_00273180(s32, s32) asm("func_00273180");
+u8* Tz__CmCustom__GetFriendInfo(s32, s32) asm("Tz__CmCustom__GetFriendInfo");
 void func_002595b8(s32, u8*, s32) asm("func_002595b8");
 extern u32 D_0035f01c asm("D_0035f01c");
 extern u8* D_0035f12c asm("D_0035f12c");
@@ -98,7 +98,7 @@ void ttarget0_002713c8() {
             if (flag) {
                 s32 a0 = D_01e21ed0[i];
                 if (a0 == 2 || a0 == 4) {
-                    func_002595b8(func_00273180(a0, *(s8*)(D_0035f12c + j * 8 + 3))[4], base + k * 4 + 0xb110, 1);
+                    func_002595b8(Tz__CmCustom__GetFriendInfo(a0, *(s8*)(D_0035f12c + j * 8 + 3))[4], base + k * 4 + 0xb110, 1);
                 }
             }
         }
@@ -111,10 +111,10 @@ namespace n00271710 {
 // 00271710: refresh a message slot; returns a1
 struct W1597It { u16 h0; u8 b2; u8 pad[5]; u16 h8; };
 struct W1597Rec { u8 pad[8]; s32 f8; };
-W1597It* func_001a80c8(s32) asm("func_001a80c8");
+W1597It* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 void func_00259570(u8, s32, u8, s32) asm("func_00259570");
 void func_002595b8(s32, s32, s32) asm("func_002595b8");
-s32 func_001a3820(u16) asm("func_001a3820");
+s32 YS__ITEM__GetCommand(u16) asm("YS__ITEM__GetCommand");
 W1597Rec* YS__COMMAND_ELEM__Get(s32) asm("YS__COMMAND_ELEM__Get");
 s32 func_002595e0() asm("func_002595e0");
 u32 func_00192048(u32) asm("func_00192048");
@@ -124,7 +124,7 @@ s32 Tz__CmCustom__MakeItemMess(s32 a0, u32 a1, u8 a2, u8 a3, s32 t0) asm("Tz__Cm
 s32 Tz__CmCustom__MakeItemMess(s32 a0, u32 a1, u8 a2, u8 a3, s32 t0)
 {
     W1597It* p;
-    if (a0) p = func_001a80c8(a0); else p = 0;
+    if (a0) p = YS__ITEM_TABLE__Get(a0); else p = 0;
     u32 v = 0x8448;
     if (t0 < 0) {
         if (p) func_00259570(p->b2, a1, a3, 1);
@@ -132,7 +132,7 @@ s32 Tz__CmCustom__MakeItemMess(s32 a0, u32 a1, u8 a2, u8 a3, s32 t0)
         func_002595b8(t0, a1, 1);
     }
     if (a2) {
-        if (a0) v = YS__COMMAND_ELEM__Get(func_001a3820(p->h0))->f8;
+        if (a0) v = YS__COMMAND_ELEM__Get(YS__ITEM__GetCommand(p->h0))->f8;
     } else if (a0) {
         v = p->h8;
     }
@@ -168,7 +168,7 @@ u32 func_00271828(u32 i, u32 b) {
 // 00271870 (was src/anon/batch_w52.cpp)
 namespace n00271870 {
 u8* func_001a8110(u8*) asm("func_001a8110");
-u32 func_001a3820(u16) asm("func_001a3820");
+u32 YS__ITEM__GetCommand(u16) asm("YS__ITEM__GetCommand");
 /*TARGET 00271870*/
 u32 Tz__CmCustom__Command2Item(u32 key) asm("Tz__CmCustom__Command2Item");
 u32 Tz__CmCustom__Command2Item(u32 key) {
@@ -177,7 +177,7 @@ u32 Tz__CmCustom__Command2Item(u32 key) {
     if (!key) return 0;
     while ((e = func_001a8110(e)) != 0) {
         if (e[2] == 18 || e[2] == 0) {
-            if (func_001a3820(*(u16*)e) == key) {
+            if (YS__ITEM__GetCommand(*(u16*)e) == key) {
                 r = *(u16*)e;
                 break;
             }

@@ -126,7 +126,7 @@ void func_001664c0(u32);
 void func_0015bbc8(u8* p, s32 a1);  // 0x0015bbc8: definition moved into src/anon/unit_0015bab8.cpp
 
 s32 func_00177860(void);
-s32 func_001c3618(s32, s32);
+s32 YS__ABILITY__get_level(s32, s32);
 f32* func_001ce300(s32);  // to_1ce2a0_index_minus1
 f32 func_0016c460(u8* p, S32c* out);  // 0x0016c460: definition moved into src/anon/unit_00169f98.cpp
 
@@ -134,7 +134,7 @@ void* func_0014aba8(void);
 void func_0014aa58(void*, s32, s32);
 // 0016df28: moved to src/anon/unit_0016d2e0.cpp
 
-s32 func_001a35f8(u32, s32);
+s32 YS__ITEM__GetNum(u32, s32);
 void func_00194070(void*, u8);
 extern u16 D_0036c4e8[3];
 extern u8 D_0036c4f0[];
@@ -152,17 +152,17 @@ struct Pair8 {
 };
 extern Pair8 D_00350338[8];
 void func_0016cce8(void*, void*, s32, s32, s32);
-void func_00196aa0(void* a0, s32 a1, s32 a2);  // 0x00196aa0: definition moved into src/anon/unit_00195d00.cpp
+void YS__UNITSCRIPT__DamageCallback(void* a0, s32 a1, s32 a2);  // 0x00196aa0: definition moved into src/anon/unit_00195d00.cpp
 
 void YS__PRIZEEFFECT__get(void*, void*, s32);
-void func_001a52a8(void*, void*, void*);
+void YS__PRIZE__get_common(void*, void*, void*);
 // 001a5380: moved to src/anon/unit_001a4db0.cpp
 
 void func_00177998(void*);
 void func_0016cbc8(void*, s32, s32, s32);
 // 001a6440: moved to src/yasui/libys/magic.cpp
 
-s32 func_001a8f10(void*);  // arg_map_0_1_2
+s32 YS__MEMBER__PartToMemberPart(void*);  // arg_map_0_1_2
 s32 func_001a8bf8(void*, s32);  // get_bits5_at
 void func_001a8c60(void*, s32, s32);  // masked_byte_store
 // move the entry matching a1 into slot 3, swapping with whatever was there
@@ -188,18 +188,18 @@ extern u8 D_0036e278[][16];
 u8* func_001a5420(void*, void*, void*);
 // 001ccf18: moved to src/anon/unit_001cc868.cpp
 
-s32 func_001db9a8(void*, s32, s32);
+s32 YS__CROWDOBJ__Create(void*, s32, s32);
 void* func_001050d8(u32);
-void func_001ce3e8(void*, s32, void*, void*, f32);
+void YS__CROWD_EVENT__CROWD_EVENT(void*, s32, void*, void*, f32);
 // 001ce488: moved to src/anon/unit_001cd660.cpp
-void* func_001ce488(void* a0, void* a1, f32 f);
+void* YS__CROWD_EVENT__Create(void* a0, void* a1, f32 f);
 
 void sceVu0UnitMatrix(f32*);  // vu_store_w_splat
 void sceVu0MulMatrix(void*, f32*, void*);
 extern u8* D_01d9e6e0;
 extern u8* D_01d9e6e8;
 // scale matrix built from two clamped factors
-void func_001eb030(void* a0, f32* s);  // 0x001eb030: definition moved into src/anon/unit_001e8ac8.cpp
+void pppChrSclXYZMatrix(void* a0, f32* s);  // 0x001eb030: definition moved into src/anon/unit_001e8ac8.cpp
 
 // VU0 random float in [0,1) (R register); one or two samples
 f32 func_001ee5d8(u8 two);  // 0x001ee5d8: definition moved into src/anon/unit_001ec098.cpp
@@ -211,7 +211,7 @@ struct Obj232 {
     char name[16];
 };
 Obj232* func_00227a60(void*, s32);
-char* func_00232498(void*);
+char* sa__EVENT__getAudioFileName(void*);
 char* func_002ff2e8(char*, const char*);
 u32 func_00227870(char*, void*, void*);
 void func_00226030(void);
@@ -225,11 +225,11 @@ struct Obj408 {
     u8 pad[404];
 };
 extern Obj408* D_0035ede8;
-void func_0024e530(void);  // 0x0024e530: definition moved into src/anon/unit_0024cda8.cpp
+void ttpt_leave_new_marks(void);  // 0x0024e530: definition moved into src/anon/unit_0024cda8.cpp
 
 extern u8* D_0035ee18[5];
 void func_00138c10(void*, s32);
-void func_0024eac0(void);  // 0x0024eac0: definition moved into src/anon/unit_0024e7e8.cpp
+void Tz__TTMY__CloseHelpWin(void);  // 0x0024eac0: definition moved into src/anon/unit_0024e7e8.cpp
 
 u8* Tz__CmItem__isSoraOnly(void);
 s32 func_002635d8(void);  // 0x002635d8: definition moved into src/anon/unit_002632d0.cpp

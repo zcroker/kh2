@@ -29,11 +29,11 @@ u8* func_00102c18(s32, s32, void (*)(void));
 void func_00161818(void);
 void func_001433e8(void);
 void kn__camera_task(void);
-void func_001dd2b8(void);
+void ryj__EFFECT__CalcTask(void);
 void func_00144250(void);
 void func_00161880(void);
 void func_001618a0(void);
-void func_001dd920(void);
+void ryj__EFFECT__DrawTask(void);
 void func_00167228(void);
 void func_0015de18(void);
 // registers this module's handlers
@@ -82,17 +82,17 @@ struct Sub184 { Sub184vt* vt; };
 struct Obj184 { Obj184vt* vt; u8 p4[8]; Sub184* f12; u8 p16[248]; u32 flags; u8 p268[500]; u8 f768[388]; void* f1156; };
 // 001841f0: moved to src/anon/unit_00183088.cpp
 
-u32 func_001a80c8(u32);  // table24_find_by_id
+u32 YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 u8* YS__ITEM_TABLE__get_param(u32);
 void YS__ABILITY__set_item(void*, u16);
 struct St1a2 { u8 pad[392]; u16 s[4]; u8 p400[24]; u8 r[8]; u8 p432[28]; u8 f460[4]; };
-void func_001a24a0(St1a2* o, u32 id);  // 0x001a24a0: definition moved into src/anon/unit_0019fb70.cpp
+void YS__SHEET__apply_item(St1a2* o, u32 id);  // 0x001a24a0: definition moved into src/anon/unit_0019fb70.cpp
 
 s32 func_00181500(u32);
 u8* YS__AREAINFO__Get(u32, u32);
 struct Cond1a8 { u16 id, need, without; u8 lv; };
 // checks an entry's requirements (id, required/forbidden flags, level)
-s32 func_001a8930(Cond1a8* c, u32 id, u32 a2);  // 0x001a8930: definition moved into src/anon/unit_001a8618.cpp
+s32 YS__MEMBER__TABLE__InitArea(Cond1a8* c, u32 id, u32 a2);  // 0x001a8930: definition moved into src/anon/unit_001a8618.cpp
 
 extern s32 D_00350f18;
 extern u32 D_00350f1c;
@@ -122,16 +122,16 @@ extern V3f D_00354bd0;
 extern V3f D_00354bc0;
 void func_0021ebe8(void*, s32*);
 // converts the current rotation (radians) to fixed-point angles and applies it
-void func_00201668(u8* o, u8* a1);  // 0x00201668: definition moved into src/anon/unit_00200578.cpp
+void pppRyjMatrixWorldZYXCon(u8* o, u8* a1);  // 0x00201668: definition moved into src/anon/unit_00200578.cpp
 
-char* func_00227120(void);  // get_data_1dbd8f8
+char* sa__EVENT__getProjectName(void);  // get_data_1dbd8f8
 s32 strncmp(const char*, const char*, s32);
 extern char D_00370cd8[];
 extern char D_00370ce8[];
 extern char D_00370cf8[];
 extern char D_00370d08[];
 extern char D_00370d18[];
-s32 func_00224c20(void);  // 0x00224c20: definition moved into src/anon/unit_00224780.cpp
+s32 sa__EVENT__checkMusicalMemory(void);  // 0x00224c20: definition moved into src/anon/unit_00224780.cpp
 
 struct Blk225 { Blk225* next; Blk225* prev; u8 used; u32 size; u8 pad[48]; };
 struct Heap225 { u8 pad[8]; Blk225* head; };
@@ -146,13 +146,13 @@ struct Ent22f { s32 id; u32 f4; Obj22f* obj; u8 pad[28]; };
 union Tbl22f { Ent22f* p; u8 c; };
 extern Tbl22f D_0035dcfc;
 // releases every live entry; returns whether any was released
-s32 func_0022f5e8(void);  // 0x0022f5e8: definition moved into src/anon/unit_0022d358.cpp
+s32 sa__EVENT__leaveAllObj(void);  // 0x0022f5e8: definition moved into src/anon/unit_0022d358.cpp
 
 f32 sinf(f32);
 f32 cosf(f32);
 struct Rot237 { u8 p0[28]; f32 m28, m32, m36, m40; u8 p44[68]; f32 x, y, z; };
 // sets euler angles and rebuilds the matrix rows that depend on them
-void func_00237740(Rot237* r, f32 x, f32 y, f32 z);  // 0x00237740: definition moved into src/anon/unit_00237068.cpp
+void YI__SPRITE__SetRotate(Rot237* r, f32 x, f32 y, f32 z);  // 0x00237740: definition moved into src/anon/unit_00237068.cpp
 
 extern void* D_0035ed54;
 extern void* D_0035ed4c;
@@ -178,7 +178,7 @@ void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, u32, u32, s32);
 s32 func_0023aa98(void*);
 u32 func_0023a918(void*);
 void YS__MESSAGEDRAW__draw(void*, u8*, u32, u32);
-void func_00273078(u8* base, u32 a1, u32 a2, u32 a3, u8* p);  // 0x00273078: definition moved into src/anon/unit_00271e08.cpp
+void Tz__CmCustom__DrawItemAILv(u8* base, u32 a1, u32 a2, u32 a3, u8* p);  // 0x00273078: definition moved into src/anon/unit_00271e08.cpp
 
 extern s16 D_00373d60[];
 extern s16 D_00373d68[];
@@ -253,7 +253,7 @@ void func_00138c10(void*, s32);
 void Tz__JmWorldSel__DrawUpdate(void);  // 0x002955a8: definition moved into src/anon/unit_00292e60.cpp
 
 struct Ev2ad { u8 p0[4]; u8 done; u8 p5[3]; u16 id; };
-Ev2ad* func_001a82b0(Ev2ad*);
+Ev2ad* YS__TREASURE__TABLE__Each(Ev2ad*);
 
 s32 func_002a4390(Ev2ad*);
 extern s32 D_0035f628;
@@ -365,12 +365,12 @@ void func_0016c698(void*, u16, It180*);
 // 00180a10: moved to src/anon/unit_00180408.cpp
 
 extern u8* D_00352130;
-u32 func_0019fdb0(u8*);
-void func_001a2a18(u8*);
+u32 YS__ACTION_BLOW__GetLandMotion(u8*);
+void YS__ACTION_FLYBLOW__Break(u8*);
 // 001a2910: moved to src/anon/unit_001a28f8.cpp
 
 // transforms a point into the volume's space and tests it against the ellipse/height bounds
-s32 func_001db368(u8* o, const Vec4* in);  // 0x001db368: definition moved into src/anon/unit_001d9d00.cpp
+s32 YS__ZONE_CYLINDER__is_in(u8* o, const Vec4* in);  // 0x001db368: definition moved into src/anon/unit_001d9d00.cpp
 
 f32 func_002f8b30(f32, f32);
 static inline u32 pos186(f32 f) { return 0.0f < f; }

@@ -69,17 +69,17 @@ void YS__trap_mission_warning_gauge(BD_VALUE* bd);  // 0x001a04f8: definition mo
 u8 func_001a8bf8(u8* p, s32 i);  // 0x001a8bf8: definition moved into src/anon/unit_001a8618.cpp
 
 void YS__ACTION_JUMP__end(u8*, u8*);
-void func_001c3cd8(u8* a, u8* b);  // 0x001c3cd8: definition moved into src/anon/unit_001c2b58.cpp
+void YS__ACTION_GLIDE__end(u8* a, u8* b);  // 0x001c3cd8: definition moved into src/anon/unit_001c2b58.cpp
 
-void func_001c6460(void);
+void YS__CROWD_M_EX760__ActionAppear(void);
 void func_001c6748(u8* p);  // 0x001c6748: definition moved into src/anon/unit_001c5b90.cpp
 
 extern u32 D_01d49960[2];
 extern u32 D_01d49968;
 // 0x1c8a90: moved to src/yasui/libys/summon.cpp
 
-void func_0021fe28(u8*);
-void func_001facd0(u8* base, u8* o);  // 0x001facd0: definition moved into src/anon/unit_001fa1b8.cpp
+void KeLnsCrn_Init(u8*);
+void pppKeLnsCrnCon(u8* base, u8* o);  // 0x001facd0: definition moved into src/anon/unit_001fa1b8.cpp
 
 extern u8 D_00359150[3];
 void func_0020ea48(u8 a, u8 b, u8 c);  // 0x0020ea48: definition moved into src/anon/unit_0020e9f8.cpp
@@ -100,7 +100,7 @@ u8 func_00139d78(u8*);
 u32 func_00256ef0(void);  // 0x00256ef0: definition moved into src/anon/unit_00254020.cpp
 
 u32 func_00287dc0(void);
-void func_0023d820(u32);
+void Tz__MenuObj__DestroyObj(u32);
 void func_0026c450(void);  // 0x0026c450: definition moved into src/anon/unit_0026c450.cpp
 
 u8* func_002766d0(void);
@@ -156,7 +156,7 @@ class FRIEND { public: static void Init(); };
 // 0x00197760 YS::EVENT::ControlOff: definition moved into src/anon/unit_00195d00.cpp
 }  // namespace YS
 
-extern "C" void func_0026bc10(void);
+extern "C" void Tz__CmParty__Setup(void);
 extern "C" void func_00257708(u32);
 extern "C" void func_0026ceb0(void);
 extern "C" u32 Tz__JmWorldSel__GetId2Info(s32);

@@ -47,7 +47,7 @@ W1962QVb func_001422a0(W1962OcF*, u16);
 void* YS__EFFECT__CategoryStart(W1962Cnt*, u64, W1962QVb*, s32, s32, s32);
 W1962QVb YS__MATH__VectorToAngle(const W1962QVb&);
 void YS__HITMARK__Add(void*);
-void func_00198580(W1962Pl*, s32);
+void YS__STDOBJ__call_se(W1962Pl*, s32);
 void YS__ATTACK__hit_bg(W1962Ob* o, u16 id, W1962QVb* pos, W1962Hit* h);  // 0x0018ddc0: definition moved into src/anon/unit_0018d050.cpp
 
 // ---- _Z25YS__MESSAGEDRAW__set_pagejjjj

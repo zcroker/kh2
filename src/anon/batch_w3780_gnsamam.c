@@ -12,7 +12,7 @@ s32 func_002570a0(s32);
 void func_0027aed8(s32, s32*, s32*);
 s32 func_001058e8(void);
 u8* YS__SAVERAM_BATTLE__get_formram(s32, s32);
-u8* func_001a80c8(u16);
+u8* YS__ITEM_TABLE__Get(u16);
 extern s32 D_0035f01c;
 typedef struct Ent { u16 id; s8 on; s8 slot; s8 col; s8 x11; s8 x12; s8 kind; } Ent;
 typedef struct Tbl { s16 mask; u8 pad[5]; s8 n; u8 pad2[4]; Ent e[1]; } Tbl;
@@ -20,7 +20,7 @@ extern Tbl* D_0035f230;
 typedef struct Rows { u8 pad[0x5F0]; u16 r[1][48]; } Rows;
 
 extern Tbl* D2_0035f230 asm("D_0035f230");
-void func_002793b0(void);  // 0x002793b0: definition moved into src/anon/unit_002793b0.cpp
+void Tz__CmAbility__GetFormAbilityInfo(void);  // 0x002793b0: definition moved into src/anon/unit_002793b0.cpp
 
 
 

@@ -5,7 +5,7 @@ typedef void (*VV)(...);
 #define VT(o,i) ((VF)((*(void***)(o))[i]))
 #define VTv(o,i) ((VV)((*(void***)(o))[i]))
 extern "C" {
-s32 func_001c0298(void*, void*);  // state_check5or6
+s32 YS__ATTACK_CHECK__is_hit(void*, void*);  // state_check5or6
 void* YS__ATTACK__strike(void*, void*, u32, u32);
 void YS__ATTACK_WORK__hitmark(void*, void*, void*, void*, s32);
 void func_0018ef68(void*, void*, s32);
@@ -162,7 +162,7 @@ union FU { f32 f; s32 i; };
 struct P1 { s32 n0; s32 n1; f32 f8; f32 f12; f32 f16; f32 f20; };
 extern "C" {
 QWord func_002d38e8(u32);
-u8* func_001cbe30(QWord*, u32, s32);
+u8* YS__PRIZE_PO__AppearForPO06(QWord*, u32, s32);
 void Ti__MGOarashiGimObj__appear_rot_prize(u32 a, P1* p, u32 c);  // 0x002d3568: definition moved into src/anon/unit_002d2498.cpp
 }
 }
@@ -182,6 +182,6 @@ extern "C" s32 D_01d9e360[];
 union FU { f32 f; s32 i; };
 extern "C" {
 s32 func_001ed7d8(void*, f32);  // int_float_mul_m1_b
-void func_001ed7f0(u8* o, S1* s, T1* t);  // 0x001ed7f0: definition moved into src/anon/unit_001ec098.cpp
+void pppRandUpIV(u8* o, S1* s, T1* t);  // 0x001ed7f0: definition moved into src/anon/unit_001ec098.cpp
 }
 }

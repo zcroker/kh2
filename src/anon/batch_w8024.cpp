@@ -41,7 +41,7 @@ void Ti__MGObj__reset_all_members(s32);
 s32 Ti__MGObj__get_prize_count(s32);
 void func_002d9220(O2d_w8024*, s32);
 P2d_w8024* func_002d73f0(O2d_w8024*);
-void func_001ca8f8(f32, f32);
+void YS__PRIZEEFFECT_PO__set_get_param(f32, f32);
 
 void func_002cf320(s32 n);  // 0x002cf320: definition moved into src/anon/unit_002cf260.cpp
 

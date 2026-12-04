@@ -68,13 +68,13 @@ u32 func_001d7b90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d7b90: definition mo
 
 u32 func_001d96e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d96e8: definition moved into src/anon/unit_001d7458.cpp
 
-void func_001dba88(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dba88: definition moved into src/anon/unit_001d9d00.cpp
+void YS__CROWDOBJ__inc_child(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dba88: definition moved into src/anon/unit_001d9d00.cpp
 
 u32 func_001dca20(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dca20: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001dca30(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dca30: definition moved into src/anon/unit_001dbfd8.cpp
+void ryj__EFFECT__set_reference_pos(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dca30: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001dca50(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dca50: definition moved into src/anon/unit_001dbfd8.cpp
+void ryj__EFFECT__set_reference_matrix(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dca50: definition moved into src/anon/unit_001dbfd8.cpp
 
 u32 func_001e0cc8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e0cc8: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -96,11 +96,11 @@ u32 func_00236cc0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00236cc0: definition mo
 
 u32 func_0023c4b8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023c4b8: definition moved into src/anon/unit_0023bc58.cpp
 
-void func_0023e9e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023e9e0: definition moved into src/anon/unit_0023e5d0.cpp
+void Tz__MenuObj__SetDelaySprite(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023e9e0: definition moved into src/anon/unit_0023e5d0.cpp
 
 void func_0023ebe0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023ebe0: definition moved into src/anon/unit_0023e5d0.cpp
 
-void func_0023ec38(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023ec38: definition moved into src/anon/unit_0023e5d0.cpp
+void Tz__MenuObj__SetCopyDrawBuff(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023ec38: definition moved into src/anon/unit_0023e5d0.cpp
 
 u32 func_002827e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002827e0: definition moved into src/anon/unit_00282620.cpp
 

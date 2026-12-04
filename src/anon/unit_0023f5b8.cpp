@@ -148,8 +148,8 @@ void func_0023f740(u8* p, u32 a) {
 // 0023f778 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023f778 {
 /*TARGET 0023f778*/
-void func_0023f778(u32 a0, u32 a1) asm("_Z13func_0023f778jj");
-void func_0023f778(u32 a0, u32 a1) {  // copy_3halfwords_44
+void Tz__LayMsg__SetLayNum(u32 a0, u32 a1) asm("_Z21Tz__LayMsg__SetLayNumjj");
+void Tz__LayMsg__SetLayNum(u32 a0, u32 a1) {  // copy_3halfwords_44
     a0 += 44;
     s32 t5 = 0;
     while (1) {
@@ -169,8 +169,8 @@ void func_0023f778(u32 a0, u32 a1) {  // copy_3halfwords_44
 // 0023f7a8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023f7a8 {
 /*TARGET 0023f7a8*/
-void func_0023f7a8(u32 a0, u32 a1) asm("_Z13func_0023f7a8jj");
-void func_0023f7a8(u32 a0, u32 a1) {  // copy_3halfwords_50
+void Tz__LayMsg__SetSeqNum(u32 a0, u32 a1) asm("_Z21Tz__LayMsg__SetSeqNumjj");
+void Tz__LayMsg__SetSeqNum(u32 a0, u32 a1) {  // copy_3halfwords_50
     a0 += 50;
     s32 t5 = 0;
     while (1) {
@@ -195,25 +195,25 @@ s32 LayMsg::getSequence() { return reinterpret_cast<LayMsgLayout*>(this)->sequen
 
 // 0023f7e0 (was src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n0023f7e0 {
-u32 func_0023f8a8(u32, u32, u32, u32) asm("_Z13func_0023f8a8jjjj");
+u32 Tz__LayFile__Init(u32, u32, u32, u32) asm("_Z17Tz__LayFile__Initjjjj");
 extern u8 D_0035ebd8 asm("D_0035ebd8");
 /*TARGET 0023f7e0*/
 u32 func_0023f7e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f7e0jjjj");
 u32 func_0023f7e0(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)(a0) + 0u) = (u32)((u32)&D_0035ebd8);
-    return func_0023f8a8(a0, a1, a2, a3);
+    return Tz__LayFile__Init(a0, a1, a2, a3);
 }
 }  // namespace n0023f7e0
 
 // 0023f800 (was src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n0023f800 {
-u32 func_0023f8a8(u32, u32, u32, u32) asm("_Z13func_0023f8a8jjjj");
+u32 Tz__LayFile__Init(u32, u32, u32, u32) asm("_Z17Tz__LayFile__Initjjjj");
 extern u8 D_0035ebd8 asm("D_0035ebd8");
 /*TARGET 0023f800*/
 u32 func_0023f800(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f800jjjj");
 u32 func_0023f800(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)(a0) + 0u) = (u32)((u32)&D_0035ebd8);
-    return func_0023f8a8(a0, a1, a2, a3);
+    return Tz__LayFile__Init(a0, a1, a2, a3);
 }
 }  // namespace n0023f800
 
@@ -265,14 +265,14 @@ void func_0023f870(void** p) {
 
 // 0023f8a8 (was src/anon/tiny_auto80.cpp)
 namespace n0023f8a8 {
-void func_0023f8a8(u32, u32, u32, u32) asm("_Z13func_0023f8a8jjjj");
+void Tz__LayFile__Init(u32, u32, u32, u32) asm("_Z17Tz__LayFile__Initjjjj");
 /*TARGET 0023f8a8*/
 // 0022c410: moved to src/sasa/event_countdown.cpp (linked unit)
 
-void func_0023f8a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f8a8jjjj");
+void Tz__LayFile__Init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17Tz__LayFile__Initjjjj");
 // 0022c410: moved to src/sasa/event_countdown.cpp (linked unit)
 
-void func_0023f8a8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void Tz__LayFile__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     *(volatile u32*)((u32)r4 + (s32)(20)) = 0u;
     *(u32*)((u32)r4 + (s32)(4)) = 0u;
@@ -633,7 +633,7 @@ void func_0023fd40(u32 a0) {
     u32 s16 = a0;
     D_0035ec84 = s16;
     func_002422b8(s16);
-    func_0023fe60();
+    Tz__MCard__CreateBuffer();
     func_002400f8(0);
 
     u8* v0 = (u8*)func_001058e8();
@@ -717,8 +717,8 @@ s32 func_00240440(s32) asm("func_00240440");
 void func_00241fd0(void*, s32) asm("func_00241fd0");
 typedef struct W1949_Hd { s8 a; u8 pad; s16 b; } W1949_Hd;
 /*TARGET 0023fe60*/
-void func_0023fe60(void) asm("func_0023fe60");
-void func_0023fe60(void) {
+void Tz__MCard__CreateBuffer(void) asm("Tz__MCard__CreateBuffer");
+void Tz__MCard__CreateBuffer(void) {
     D_0035ec88 = func_001063f0(0x50, D_0035ec84); memset(D_0035ec88, 0, 0x50);
     D_0035ec8c = func_001063f0(0x1a, D_0035ec84); memset(D_0035ec8c, 0, 0x1a);
     s32 a = func_00240440(0x8a58);
@@ -786,9 +786,9 @@ void MCard::SetSystemMode(s32 mode) {
 // 00240108 (was src/anon/tiny.cpp)
 namespace n00240108 {
 /*TARGET 00240108*/
-u32 func_00240108(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00240108jjjj");
+u32 Tz__MCard__GetSystemMode(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24Tz__MCard__GetSystemModejjjj");
 extern u32 D_0035eca8 asm("D_0035eca8");
-u32 func_00240108(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36eb68
+u32 Tz__MCard__GetSystemMode(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36eb68
     (void)a0;
     (void)a1;
     (void)a2;
@@ -821,9 +821,9 @@ extern char D_00371680[] asm("D_00371680");
 extern u32 D_0035ec04 asm("D_0035ec04");
 /*TARGET 00240118*/
 // Formats the version/build string for the given mode.
-void func_00240118(char* buf, s32 a, s32 mode) asm("func_00240118");
+void Tz__MCard__GetFname(char* buf, s32 a, s32 mode) asm("Tz__MCard__GetFname");
 // Formats the version/build string for the given mode.
-void func_00240118(char* buf, s32 a, s32 mode)
+void Tz__MCard__GetFname(char* buf, s32 a, s32 mode)
 {
     W93Ver* v = func_00105c48(func_00105c30());  // entry12_34cae4
     if (a < 0) {
@@ -847,16 +847,16 @@ extern char D_00371698[] asm("D_00371698");
 
 void strcpy_w1776(char*, const char*) asm("_ZN2Tz16LayFileBuildDataEPvj");
 s32 strlen(const char*) asm("strlen");
-void func_00240118(char*, u32, u32) asm("func_00240118");
+void Tz__MCard__GetFname(char*, u32, u32) asm("Tz__MCard__GetFname");
 /*TARGET 00240240*/
-// Builds "/" + func_00240118's text in a buffer and copies it twice to dst.
-void func_00240240(char* dst, u32 a, u32 b) asm("func_00240240");
-// Builds "/" + func_00240118's text in a buffer and copies it twice to dst.
-void func_00240240(char* dst, u32 a, u32 b) {
+// Builds "/" + Tz__MCard__GetFname's text in a buffer and copies it twice to dst.
+void Tz__MCard__GetFullPathFname(char* dst, u32 a, u32 b) asm("Tz__MCard__GetFullPathFname");
+// Builds "/" + Tz__MCard__GetFname's text in a buffer and copies it twice to dst.
+void Tz__MCard__GetFullPathFname(char* dst, u32 a, u32 b) {
     char buf[80];
     strcpy_w1776(buf, D_00371698);
     s32 l = strlen(buf);
-    func_00240118(&buf[l], a, b);
+    Tz__MCard__GetFname(&buf[l], a, b);
     l = strlen(buf);
     for (s32 i = 0; i < 2; i++)
         strcpy_w1776(&dst[l * i], buf);
@@ -902,9 +902,9 @@ extern char* D_0035ebf8 asm("D_0035ebf8");
 extern char* D_0035ebfc asm("D_0035ebfc");
 extern char* D_0035ec00 asm("D_0035ec00");
 void func_002ff2e8(void*, const char*) asm("func_002ff2e8");
-s32 func_00240108(void) asm("func_00240108");
+s32 Tz__MCard__GetSystemMode(void) asm("Tz__MCard__GetSystemMode");
 // get_global_36eb68
-void func_00240118(void*, s32, s32) asm("func_00240118");
+void Tz__MCard__GetFname(void*, s32, s32) asm("Tz__MCard__GetFname");
 /*TARGET 00240360*/
 void Tz__MCard__MakeFname(s32 k) asm("Tz__MCard__MakeFname");
 void Tz__MCard__MakeFname(s32 k) {
@@ -913,20 +913,20 @@ void Tz__MCard__MakeFname(s32 k) {
     if (k == -3) { func_002ff2e8(D_0035ec88, D_0035ebf8); return; }
     if (k == -2) {
         const char* s;
-        if (func_00240108()) s = D_0035ec00; else s = D_0035ebfc;
+        if (Tz__MCard__GetSystemMode()) s = D_0035ec00; else s = D_0035ebfc;
         func_002ff2e8(D_0035ec88, s);
         return;
     }
-    func_00240118(D_0035ec88, k, func_00240108());
+    Tz__MCard__GetFname(D_0035ec88, k, Tz__MCard__GetSystemMode());
 }
 }  // namespace n00240360
 
 // 00240430 (was src/anon/tiny.cpp)
 namespace n00240430 {
 /*TARGET 00240430*/
-u32 func_00240430(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00240430jjjj");
+u32 Tz__MCard__GetFnameBuffer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Tz__MCard__GetFnameBufferjjjj");
 extern u32 D_0035ec88 asm("D_0035ec88");
-u32 func_00240430(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Tz__MCard__GetFnameBuffer(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -964,12 +964,12 @@ extern u8 D_00371798[] asm("D_00371798");
 void func_002fde18(void*, s32, u32) asm("func_002fde18");
 void memcpy(void*, const void*, u32) asm("memcpy");
 void Tz__MCard__MakeTitle(u8*, s32) asm("Tz__MCard__MakeTitle");
-s32 func_00240108(void) asm("func_00240108");
+s32 Tz__MCard__GetSystemMode(void) asm("Tz__MCard__GetSystemMode");
 // get_global_36eb68
 void func_002ff2e8(char*, const char*) asm("func_002ff2e8");
 /*TARGET 00240450*/
-void func_00240450(u8* p, s32 n) asm("func_00240450");
-void func_00240450(u8* p, s32 n) {
+void Tz__MCard__MakeIconsys(u8* p, s32 n) asm("Tz__MCard__MakeIconsys");
+void Tz__MCard__MakeIconsys(u8* p, s32 n) {
     if (!p) p = D_0035ec90;
     func_002fde18(p, 0, 964);
     memcpy(p, D_003716c0, 4);
@@ -980,7 +980,7 @@ void func_00240450(u8* p, s32 n) {
     memcpy(p + 128, D_00371768, 48);
     memcpy(p + 176, D_00371798, 16);
     Tz__MCard__MakeTitle(p + 192, n + 1);
-    char* s = func_00240108() ? D_0035ec00 : D_0035ebfc;
+    char* s = Tz__MCard__GetSystemMode() ? D_0035ec00 : D_0035ebfc;
     func_002ff2e8((char*)p + 260, s);
     func_002ff2e8((char*)p + 324, s);
     func_002ff2e8((char*)p + 388, s);
@@ -1008,7 +1008,7 @@ struct W3800_Item {
 void W3800_memset(void*, s32, u32) asm("_Z16wtarget_002fde18jjjj");
 s32 strlen(const char*) asm("strlen");
 void memcpy(void*, const void*, u32) asm("memcpy");
-s32 func_00240108(void) asm("func_00240108");
+s32 Tz__MCard__GetSystemMode(void) asm("Tz__MCard__GetSystemMode");
 s32 W3800_GetGameLevel(W3800_SaveRam*) asm("_ZN7SAVERAM12GetGameLevelEPv");
 W3800_SaveRam* W3800_getSaveRam(void) asm("_Z10getSaveRamv");
 s32 W3800_isGameComplete(W3800_SaveRam*) asm("_ZN7SAVERAM14isGameCompleteEv");
@@ -1039,13 +1039,13 @@ void Tz__MCard__MakeTitle(char* buf, s32 slot)
         asm("move %0,$2" : "=r"(len) : "r"(a0), "r"(a2));
         memcpy(a0, D_0035ec0c, a2);
     }
-    if (func_00240108() == 0) {
+    if (Tz__MCard__GetSystemMode() == 0) {
         memcpy(buf + len - 4, D_0035ec18[W3800_GetGameLevel(save)], 2);
         if (W3800_isGameComplete(W3800_getSaveRam())) {
             memcpy(buf + len - 2, D_0035ec2c, 2);
         }
     }
-    if (func_00240108()) {
+    if (Tz__MCard__GetSystemMode()) {
         memcpy(buf + len, D_0035ec14, len);
         return;
     }
@@ -1163,8 +1163,8 @@ struct B240 { u64 lo : 32; u64 b : 8; u64 f : 1; u64 rest : 23; };
 extern u8* D_0035ec90 asm("D_0035ec90");
 extern S84 D_0035ec30 asm("D_0035ec30");
 /*TARGET 00240a70*/
-void func_00240a70(u8* p) asm("func_00240a70");
-void func_00240a70(u8* p) {
+void Tz__MCard__CopySaveRam2DataBuff(u8* p) asm("Tz__MCard__CopySaveRam2DataBuff");
+void Tz__MCard__CopySaveRam2DataBuff(u8* p) {
     if (!p) p = D_0035ec90;
     memcpy(p, func_001058e8(), 0x10fc0);
     p[16796] = func_00241e18();
@@ -1182,10 +1182,10 @@ extern u32 D_0035ec90 asm("D_0035ec90");
 /*TARGET 00240b48*/
 // 0022ae98: moved to src/sasa/musical_input.cpp (linked unit)
 
-void func_00240b48(u32 a) asm("func_00240b48");
+void Tz__MCard__CopyDataBuff2SaveRam(u32 a) asm("Tz__MCard__CopyDataBuff2SaveRam");
 // 0022ae98: moved to src/sasa/musical_input.cpp (linked unit)
 
-void func_00240b48(u32 a) {
+void Tz__MCard__CopyDataBuff2SaveRam(u32 a) {
     if (!a) a = D_0035ec90;
     memcpy(func_001058e8(), a, 0x10fc0);
 }
@@ -1214,9 +1214,9 @@ s32 MCard::GetSlot() {
 // 00240bb0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00240bb0 {
 /*TARGET 00240bb0*/
-void func_00240bb0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00240bb0jjjj");
+void Tz__MCard__SetFreeSize(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Tz__MCard__SetFreeSizejjjj");
 extern u8* D_0035ec94 asm("D_0035ec94");
-void func_00240bb0(u32 a0, u32 a1, u32 a2, u32 a3) {  // global_store_half2
+void Tz__MCard__SetFreeSize(u32 a0, u32 a1, u32 a2, u32 a3) {  // global_store_half2
     *(u16*)(D_0035ec94 + 2) = (u16)a0;
 }
 }  // namespace n00240bb0
@@ -1270,9 +1270,9 @@ extern W2397Ent* D_0035ec94 asm("D_0035ec94");
 #define W2397_ENT(i) ((W2397Ent*)(((i) << 5) + (u32)D_0035ec94))
 /*TARGET 00240c08*/
 // Copies state flags and properties of object o (default D_0035ec90) into entry i of the D_0035ec94 table.
-void func_00240c08(s32 i, W2397Obj* o, u32 fl) asm("func_00240c08");
+void Tz__MCard__SetFileInfo(s32 i, W2397Obj* o, u32 fl) asm("Tz__MCard__SetFileInfo");
 // Copies state flags and properties of object o (default D_0035ec90) into entry i of the D_0035ec94 table.
-void func_00240c08(s32 i, W2397Obj* o, u32 fl) {
+void Tz__MCard__SetFileInfo(s32 i, W2397Obj* o, u32 fl) {
     if (o == 0) o = D_0035ec90;
     if ((u8)(fl & 1)) D_0035ec94[i].fl |= 1;
     if (fl & 2) D_0035ec94[i].fl |= 2;
@@ -1308,7 +1308,7 @@ void func_00240df8(s32 i) { *(s32*)(D_0035ec94 + i * 32 + 8) = 0; }
 // 00240e10 (was src/anon/batch_w19.cpp)
 namespace n00240e10 {
 void Tz__MCard__MakeFname(void) asm("Tz__MCard__MakeFname");
-void func_00234590(s32, u32, s32, u32, s32) asm("func_00234590");
+void YI__MCARD__EntryInfoRoot(s32, u32, s32, u32, s32) asm("YI__MCARD__EntryInfoRoot");
 extern s8* D_0035ec94 asm("D_0035ec94");
 extern u32 D_0035ec9c asm("D_0035ec9c");
 extern u32 D_0035ec88 asm("D_0035ec88");
@@ -1316,7 +1316,7 @@ extern u32 D_0035ec88 asm("D_0035ec88");
 void Tz__MCard__GetDirInfo(void) asm("Tz__MCard__GetDirInfo");
 void Tz__MCard__GetDirInfo(void) {
     Tz__MCard__MakeFname();
-    func_00234590(*D_0035ec94, D_0035ec9c, 99, D_0035ec88, 0);
+    YI__MCARD__EntryInfoRoot(*D_0035ec94, D_0035ec9c, 99, D_0035ec88, 0);
 }
 }  // namespace n00240e10
 
@@ -1391,11 +1391,11 @@ extern u8* D_0035ec94 asm("D_0035ec94");
 // 0x002367a0: definition moved into src/anon/unit_00236180.cpp
 
 // ORs bits into the flags of entry i (32-byte records); i < 0 means current.
-void func_00240fd8(s32 i, u32 bits) asm("func_00240fd8");
+void Tz__MCard__AddDirInfoStat(s32 i, u32 bits) asm("Tz__MCard__AddDirInfoStat");
 // 0x002367a0: definition moved into src/anon/unit_00236180.cpp
 
 // ORs bits into the flags of entry i (32-byte records); i < 0 means current.
-void func_00240fd8(s32 i, u32 bits) {
+void Tz__MCard__AddDirInfoStat(s32 i, u32 bits) {
     if (i < 0) i = (s8)D_0035ec94[1];
     *(u32*)(D_0035ec94 + i * 32 + 8) |= bits;
 }
@@ -1457,7 +1457,7 @@ namespace n00241160 {
 struct Ent { u32 flags; s32 id; char name[32]; };
 struct EntX { u32 pad[2]; u32 flags; s32 id; char name[32]; };
 struct Tbl { s32 count; s32 pad; Ent e[1]; };
-s32 func_00240108() asm("func_00240108");
+s32 Tz__MCard__GetSystemMode() asm("Tz__MCard__GetSystemMode");
 s32 func_002416d8(s32) asm("func_002416d8");
 s32 strcmp(const char*, const char*) asm("strcmp");
 s32 strlen(const char*) asm("strlen");
@@ -1486,7 +1486,7 @@ s32 func_00241160(void) {
             }
         } else {
             const char* s;
-            if (func_00240108()) s = D_0035ec00; else s = D_0035ebfc;
+            if (Tz__MCard__GetSystemMode()) s = D_0035ec00; else s = D_0035ebfc;
             if (strcmp(D_0035ec98->e[i].name, s) == 0) {
                 r |= 2;
                 if (D_0035ec98->e[i].id != 0x8a58) {
@@ -1515,9 +1515,9 @@ void func_002fde18(void*, u32, u32) asm("func_002fde18");
 extern u8* D_0035ec98 asm("D_0035ec98");
 /*TARGET 00241320*/
 // Clears the current 40-byte slot.
-void func_00241320(void) asm("func_00241320");
+void Tz__MCard__ClrLocalInfo(void) asm("Tz__MCard__ClrLocalInfo");
 // Clears the current 40-byte slot.
-void func_00241320(void) {
+void Tz__MCard__ClrLocalInfo(void) {
     u8* p = D_0035ec98;
     func_002fde18(p + *(s32*)(p + 4) * 40 + 8, 0, 40);
 }
@@ -1558,9 +1558,9 @@ extern T241* D_0035ec94 asm("D_0035ec94");
 static inline bool e241_off(E241* e) { return !(e->f.b & 1); }
 /*TARGET 002413f0*/
 // First entry from start that is enabled and not busy, or -1.
-s32 func_002413f0(void) asm("func_002413f0");
+s32 Tz__MCard__GetLoadPos(void) asm("Tz__MCard__GetLoadPos");
 // First entry from start that is enabled and not busy, or -1.
-s32 func_002413f0(void) {  // find_next_free_slot
+s32 Tz__MCard__GetLoadPos(void) {  // find_next_free_slot
     T241* t = D_0035ec94;
     s32 i;
     for (i = t->start; i < 99; i++) {
@@ -1579,7 +1579,7 @@ extern u32 D_0035ec8c asm("D_0035ec8c");
 void strlen(...) asm("strlen");
 // strlen
 extern "C" void func_002feee8(...) asm("func_002feee8");
-u32 func_00234630(...) asm("func_00234630");
+u32 YI__MCARD__EntryChangedir(...) asm("YI__MCARD__EntryChangedir");
 /*TARGET 00241450*/
 u32 MCard::ChgDir(s32 doSync) {
     u32 t5 = D_0035ec8c;
@@ -1591,7 +1591,7 @@ u32 MCard::ChgDir(s32 doSync) {
         func_002feee8(D_0035ec8c, D_0035ec88);
     }
     u8* q = (u8*)D_0035ec94;
-    return func_00234630((s32)*(s8*)(q + 0), D_0035ec8c, 0);
+    return YI__MCARD__EntryChangedir((s32)*(s8*)(q + 0), D_0035ec8c, 0);
 }
 }  // Tz
 
@@ -1728,10 +1728,10 @@ u32 func_002416d8(u32 a0) {
         s16 = 0x8A58;
         if (a0 != s17) {
             s16 = 0x10FC0;
-            if (func_00240108() == s17) {  // get_global_36eb68
+            if (Tz__MCard__GetSystemMode() == s17) {  // get_global_36eb68
                 s16 = 1024;
             } else {
-                u32 v0 = func_00240108();  // get_global_36eb68
+                u32 v0 = Tz__MCard__GetSystemMode();  // get_global_36eb68
                 if (v0 == 2) {
                     s16 = 1024;
                 }
@@ -1744,13 +1744,13 @@ u32 func_002416d8(u32 a0) {
 
 // 00241740 (was src/anon/batch_w8.cpp)
 namespace n00241740 {
-void func_00240c08(s32, u32, u32) asm("func_00240c08");
+void Tz__MCard__SetFileInfo(s32, u32, u32) asm("Tz__MCard__SetFileInfo");
 extern s8* D_0035ec94 asm("D_0035ec94");
 /*TARGET 00241740*/
-void func_00241740(s32 x) asm("func_00241740");
-void func_00241740(s32 x) {
+void Tz__MCard__SetDataBuff2MCInfo(s32 x) asm("Tz__MCard__SetDataBuff2MCInfo");
+void Tz__MCard__SetDataBuff2MCInfo(s32 x) {
     if (x < 0) x = D_0035ec94[1];
-    func_00240c08(x, 0, 19);
+    Tz__MCard__SetFileInfo(x, 0, 19);
 }
 }  // namespace n00241740
 
@@ -1758,8 +1758,8 @@ void func_00241740(s32 x) {
 namespace n00241770 {
 extern u8* D_0035ec94 asm("D_0035ec94");
 /*TARGET 00241770*/
-u32 func_00241770(s32 i) asm("func_00241770");
-u32 func_00241770(s32 i) {
+u32 Tz__MCard__isFileUse(s32 i) asm("Tz__MCard__isFileUse");
+u32 Tz__MCard__isFileUse(s32 i) {
     if (i < 0) i = (s8)D_0035ec94[1];
     return (*(s32*)(D_0035ec94 + i * 32 + 8) >> 4) & 1;
 }
@@ -1774,8 +1774,8 @@ union G2417a0 { T2417a0* p; u32 u; };
 extern G2417a0 D_0035ec94 asm("D_0035ec94");
 s32 func_002408d0(s32) asm("func_002408d0");
 /*TARGET 002417a0*/
-void func_002417a0() asm("func_002417a0");
-void func_002417a0()
+void Tz__MCard__SetSizeFullInfo() asm("Tz__MCard__SetSizeFullInfo");
+void Tz__MCard__SetSizeFullInfo()
 {
     T2417a0* t = D_0035ec94.p;
     if (t == 0) return;
@@ -1911,11 +1911,11 @@ extern u8* D_0035ec94 asm("D_0035ec94");
 // 0022aef0: moved to src/sasa/musical_input.cpp (linked unit)
 
 // Any of the 99 32-byte entries has flag 0x10 set.
-u32 func_00241a00(void) asm("func_00241a00");
+u32 Tz__MCard__isEnableData(void) asm("Tz__MCard__isEnableData");
 // 0022aef0: moved to src/sasa/musical_input.cpp (linked unit)
 
 // Any of the 99 32-byte entries has flag 0x10 set.
-u32 func_00241a00(void) {
+u32 Tz__MCard__isEnableData(void) {
     u32 r = 0;
     u32* p = (u32*)(D_0035ec94 + 8);
     for (s32 i = 0; i < 99; i++) {
@@ -1941,8 +1941,8 @@ bool MCard::isFindSystem() {
 namespace n00241a60 {
 extern u32 D_0035ec94 asm("D_0035ec94");
 /*TARGET 00241a60*/
-void func_00241a60(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00241a60jjjj");
-void func_00241a60(u32 a0, u32 a1, u32 a2, u32 a3) {
+void Tz__MCard__ResetFindSystem(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26Tz__MCard__ResetFindSystemjjjj");
+void Tz__MCard__ResetFindSystem(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -1972,14 +1972,14 @@ extern char D_003716e0[] asm("D_003716e0");
 extern char D_003716e8[] asm("D_003716e8");
 s32 strcmp(const char*, const char*) asm("strcmp");
 // strcmp
-void func_00240118(char*, s32, s32) asm("func_00240118");
+void Tz__MCard__GetFname(char*, s32, s32) asm("Tz__MCard__GetFname");
 s32 W283_GetFileTableMax(s32, s32) asm("_ZN2YI5MCARD15GetFileTableMaxEii");
 /*TARGET 00241a88*/
-s32 func_00241a88(u8 a) asm("func_00241a88");
-s32 func_00241a88(u8 a) {
+s32 Tz__MCard__CheckSystem(u8 a) asm("Tz__MCard__CheckSystem");
+s32 Tz__MCard__CheckSystem(u8 a) {
     W283_FE* e = D_0035ec9c;
     u32 got = 0;
-    func_00240118(D_0035ec88, 0, a ? 1 : 2);
+    Tz__MCard__GetFname(D_0035ec88, 0, a ? 1 : 2);
     s32 n = W283_GetFileTableMax(*D_0035ec94, 0);
     if (n < 3) return 0;
     for (s32 i = 0; i < n; i++, e++) {
@@ -2001,9 +2001,9 @@ s32 func_00241a88(u8 a) {
 // 00241c20 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00241c20 {
 /*TARGET 00241c20*/
-u32 func_00241c20(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00241c20jjjj");
+u32 Tz__MCard__isBrokenData(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23Tz__MCard__isBrokenDatajjjj");
 extern u8* D_0035ec94 asm("D_0035ec94");
-u32 func_00241c20(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Tz__MCard__isBrokenData(u32 a0, u32 a1, u32 a2, u32 a3) {
     return (*(s32*)((a0 << 5) + (u32)D_0035ec94 + 8) >> 5) & 1;
 }
 }  // namespace n00241c20

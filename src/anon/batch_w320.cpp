@@ -33,7 +33,7 @@ using namespace w320_b;
 extern Cfg* D_00352130;
 extern "C" {
 s32 func_001c90f0(void);  // id_in_201_204
-void func_001c9110(void*, Ob*);
+void YS__ACTION_LKDASH__check_cancel(void*, Ob*);
 void func_0017f540(void*, s32, f32, f32);
 void func_0017f5e0(void*, s32, s32, f32, f32);
 void func_0016bd60(Ob*, s32);
@@ -79,7 +79,7 @@ void sceVu0ScaleVector(V4r*, V4r*, f32);  // vec_scale_by_f12
 void sceVu0MulMatrix(M4r*, void*, M4r*);
 void func_0021efc0(DrawReq*);
 void func_0021f060(DrawReq*);
-void func_0021fe40(DrawArg* a, u32 id);  // 0x0021fe40: definition moved into src/anon/unit_0021e988.cpp
+void KeLnsFls_Draw(DrawArg* a, u32 id);  // 0x0021fe40: definition moved into src/anon/unit_0021e988.cpp
 }
 extern "C" {
 extern u16* D_0035f230;
@@ -237,7 +237,7 @@ void func_001396b0(u8*);
 void func_0031a260(u8*, s32);
 u8* func_002891d0(u32);
 void func_0028d660(u8*, s32);  // record_set_value_refresh
-void func_0027d5d8(void);  // 0x0027d5d8: definition moved into src/anon/unit_0027d2e8.cpp
+void Tz__CmConfig__UpdateActive(void);  // 0x0027d5d8: definition moved into src/anon/unit_0027d2e8.cpp
 }
 struct Heap2bd310;
 struct Heap2bd310Vt { void* (*alloc)(Heap2bd310*, u32, s32); void (*free)(Heap2bd310*, void*); };
@@ -292,7 +292,7 @@ extern "C" {
 extern Ob2* D_00351068;
 extern f32 D_00349e10;
 void YS__OBJ__get_dir(QWord*);
-s32 func_001b2b58(Ob*);
+s32 YS__ACTION_CARPET__calc_movement(Ob*);
 void func_0017f540(void*, s32, f32, f32);
 void YS__ACTION_CARPET__control(void* self, Ob* o);  // 0x001b2860: definition moved into src/anon/unit_001b2780.cpp
 }

@@ -29,7 +29,7 @@ struct H16 { u8 pad0[6]; s16 count; u8 pad8[8]; E24 e[1]; };
 struct Sub8 { s16 a; u16 b; u32 off; };
 H16* func_00263ea8(void) asm("func_00263ea8");
 u32 func_001a6d08(s32) asm("func_001a6d08");
-void func_002641c8(u32, u8*, u32, u32) asm("func_002641c8");
+void Tz__IShopInfo__AddItemData(u32, u8*, u32, u32) asm("Tz__IShopInfo__AddItemData");
 /*TARGET 002640a8*/
 void func_002640a8(s32 a0, u16 a1, u32 a2) asm("func_002640a8");
 void func_002640a8(s32 a0, u16 a1, u32 a2) {
@@ -43,7 +43,7 @@ void func_002640a8(s32 a0, u16 a1, u32 a2) {
         Sub8* s = (Sub8*)((u8*)h + e->off);
         s32 j;
         for (j = 0; j < e->n; j++, s++) {
-            if (s->a < 0) func_002641c8(a2, (u8*)h + s->off, s->b, a1);
+            if (s->a < 0) Tz__IShopInfo__AddItemData(a2, (u8*)h + s->off, s->b, a1);
         }
     }
 }
@@ -52,11 +52,11 @@ void func_002640a8(s32 a0, u16 a1, u32 a2) {
 // 002641c8 (was src/anon/batch_w84.cpp)
 namespace n002641c8 {
 // Adds each id from the list that is not present yet and passes the mask.
-u16 func_002642a8(u16) asm("func_002642a8");
+u16 Tz__IShopInfo__GetItemStat(u16) asm("Tz__IShopInfo__GetItemStat");
 struct Lst { u8 _0[10]; u16 cnt; u8 _12[4]; u16 ids[1]; };
 /*TARGET 002641c8*/
-void func_002641c8(Lst* p, u16* list, s32 n, u16 mask) asm("func_002641c8");
-void func_002641c8(Lst* p, u16* list, s32 n, u16 mask) {
+void Tz__IShopInfo__AddItemData(Lst* p, u16* list, s32 n, u16 mask) asm("Tz__IShopInfo__AddItemData");
+void Tz__IShopInfo__AddItemData(Lst* p, u16* list, s32 n, u16 mask) {
     for (s32 i = 0; i < n; i++) {
         u16 id = list[i];
         s32 j;
@@ -64,7 +64,7 @@ void func_002641c8(Lst* p, u16* list, s32 n, u16 mask) {
             if (id == ((u16*)((u8*)p + 16))[j]) break;
         }
         if (j < p->cnt) continue;
-        if (mask & func_002642a8(id)) {
+        if (mask & Tz__IShopInfo__GetItemStat(id)) {
             p->ids[p->cnt] = id;
             p->cnt++;
         }
@@ -76,14 +76,14 @@ void func_002641c8(Lst* p, u16* list, s32 n, u16 mask) {
 namespace n002642a8 {
 typedef unsigned char u8;
 typedef signed int s32;
-u8 *func_001a80c8(void) asm("func_001a80c8");
+u8 *YS__ITEM_TABLE__Get(void) asm("YS__ITEM_TABLE__Get");
 /*TARGET 002642a8*/
-s32 func_002642a8(void) asm("func_002642a8");
-s32 func_002642a8(void)
+s32 Tz__IShopInfo__GetItemStat(void) asm("Tz__IShopInfo__GetItemStat");
+s32 Tz__IShopInfo__GetItemStat(void)
 {
   s32 r;
   u8 *new_var;
-  new_var = func_001a80c8();
+  new_var = YS__ITEM_TABLE__Get();
   r = 0;
   switch (new_var[2])
   {
@@ -140,8 +140,8 @@ s32 func_002642a8(void)
 // 00264318 (was src/anon/tiny.cpp)
 namespace n00264318 {
 /*TARGET 00264318*/
-void func_00264318(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00264318jjjj");
-void func_00264318(u32 a0, u32 a1, u32 a2, u32 a3) {
+void Tz__IShopInfo__SetDataPtr(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Tz__IShopInfo__SetDataPtrjjjj");
+void Tz__IShopInfo__SetDataPtr(u32 a0, u32 a1, u32 a2, u32 a3) {
     SR_0035f0e0 = (u32)a0;
 }
 }  // namespace n00264318
@@ -187,8 +187,8 @@ void Tz__CmStat__Init(void) {  // alloc_global_buffer
 namespace n002643d0 {
 u32 func_00106420(...) asm("func_00106420");
 /*TARGET 002643d0*/
-void func_002643d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002643d0jjjjjjjj");
-void func_002643d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // release_global_buffer
+void Tz__CmStat__Exit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16Tz__CmStat__Exitjjjjjjjj");
+void Tz__CmStat__Exit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // release_global_buffer
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
     r15 = SR_0035f0e4;
     r4 = r15;
@@ -223,17 +223,17 @@ void func_00264408() {
 
 // 00264458 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00264458 {
-void func_002655e8(...) asm("func_002655e8");
+void Tz__CmStat__LeaveTopList(...) asm("Tz__CmStat__LeaveTopList");
 void func_00265ab8(...) asm("func_00265ab8");
 void func_00256ea8(...) asm("_ZN2Tz5CmTop12LeavePadHelpEv");
 u32 func_00287bc0(...) asm("func_00287bc0");
 /*TARGET 00264458*/
-void func_00264458() asm("_Z13func_00264458v");
-void func_00264458() {
+void Tz__CmStat__LeaveAll() asm("_Z20Tz__CmStat__LeaveAllv");
+void Tz__CmStat__LeaveAll() {
     if ((u32)(func_00287bc0() - 23u) >= 2u) {
         return;
     }
-    func_002655e8();
+    Tz__CmStat__LeaveTopList();
     func_00265ab8();
     func_00256ea8();
 }
@@ -255,9 +255,9 @@ extern s32 D_0035ef6c asm("D_0035ef6c");
 extern s32 D_003734f8 asm("D_003734f8");
 extern s32 D_003734fc asm("D_003734fc");
 u8* func_00257770(void) asm("func_00257770");
-void func_00267320(void) asm("func_00267320");
+void Tz__CmStat__AllocPlayerSheet(void) asm("Tz__CmStat__AllocPlayerSheet");
 void func_0028f4d8(s32, s32, s32) asm("func_0028f4d8");
-void func_00266c90(void) asm("func_00266c90");
+void Tz__CmStat__GetTopSelector(void) asm("Tz__CmStat__GetTopSelector");
 s32 func_00257100(s32) asm("func_00257100");
 s32 func_00257118(s32) asm("func_00257118");
 void Tz__Select__SetItem(u32, s32, u32, u32, u32, s32, s32, s32) asm("Tz__Select__SetItem");
@@ -281,9 +281,9 @@ s32 func_00257070(s32) asm("func_00257070");
 s32 func_002670f8(s32) asm("func_002670f8");
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void Tz__CmStat__CreateTopList(void) asm("Tz__CmStat__CreateTopList");
-void func_002657a8(void) asm("func_002657a8");
+void Tz__CmStat__UpdateTopList(void) asm("Tz__CmStat__UpdateTopList");
 void Tz__CmStat__UpdateNew(void) asm("Tz__CmStat__UpdateNew");
-void func_002666a8(void) asm("func_002666a8");
+void Tz__CmStat__UpdateHelpMess(void) asm("Tz__CmStat__UpdateHelpMess");
 void func_00287cc0(s32) asm("func_00287cc0");
 /*TARGET 002644a0*/
 void Tz__CmStat__SetupTop(u8 flag) asm("Tz__CmStat__SetupTop");
@@ -291,12 +291,12 @@ void Tz__CmStat__SetupTop(u8 flag)
 {
     s32 saved;
     u8* base = func_00257770();
-    if (flag) func_00267320();
+    if (flag) Tz__CmStat__AllocPlayerSheet();
     func_0028f4d8(0, -1, 0);
     s32 y = 0;
     s32 n = 0;
     s32 f;
-    func_00266c90();
+    Tz__CmStat__GetTopSelector();
     s32 i;
     u8* o;
     saved = D_0035f3d4;
@@ -379,9 +379,9 @@ void Tz__CmStat__SetupTop(u8 flag)
     if (v < 0) v = 0;
     Tz__Select__SetCurrent(D_0035f01c, v, 1, 0, 2);
     Tz__CmStat__CreateTopList();
-    func_002657a8();
+    Tz__CmStat__UpdateTopList();
     Tz__CmStat__UpdateNew();
-    func_002666a8();
+    Tz__CmStat__UpdateHelpMess();
     D_0035f0e8 = 0;
     func_00287cc0(0);
 }
@@ -414,12 +414,12 @@ s32 func_0028f930(s32 a) asm("func_0028f930");
 s32 func_002656c0(void) asm("func_002656c0");
 s32 func_00257970(void) asm("func_00257970");
 void func_00287f90(s32 a) asm("func_00287f90");
-void func_002655e8(void) asm("func_002655e8");
+void Tz__CmStat__LeaveTopList(void) asm("Tz__CmStat__LeaveTopList");
 void func_0028f7e8(s32 a) asm("func_0028f7e8");
 void func_00287c30(void) asm("func_00287c30");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void func_00267398(void) asm("func_00267398");
-void func_002551b8(void) asm("func_002551b8");
+void Tz__CmTop__SetupTop(void) asm("Tz__CmTop__SetupTop");
 void Tz__CmStat__SetupHelp(void) asm("Tz__CmStat__SetupHelp");
 s32 func_0028ae28(void* s, s32 a) asm("func_0028ae28");
 s32 func_00265740(void) asm("func_00265740");
@@ -462,7 +462,7 @@ void Tz__CmStat__CtrlTop(void) {
         if (func_002656c0() || r || func_00257970()) {
             if (cur == -1 && !func_00289310_48b8(D_0035f01c_48b8)) return;
             func_00287f90(0);
-            func_002655e8();
+            Tz__CmStat__LeaveTopList();
             if (next == 0) func_0028f7e8(0);
             return;
         }
@@ -471,7 +471,7 @@ void Tz__CmStat__CtrlTop(void) {
         if (m == 0) {
             func_0028f7e8(0);
             func_00267398();
-            func_002551b8();
+            Tz__CmTop__SetupTop();
         } else if (m == 24) {
             Tz__CmStat__SetupHelp();
         }

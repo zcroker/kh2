@@ -21,7 +21,7 @@ union BD_VALUE
 };
 extern s32 D_00361f60;
 extern u8 D_00362c08[];
-s32 func_001b0320(s32);
+s32 YS__VOICE__is_play(s32);
 u8 *func_002dc7c8(s32);
 void func_002e7568(f32, void *, s32, void *);
 typedef struct W

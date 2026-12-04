@@ -27,7 +27,7 @@ extern w1805_b::Mgr* D_01d9e6e0;
 extern s32 D_01d9ea9c;
 extern u8* D_01d9e6e8;
 extern w1805_b::Sub D_01d9e360;
-void func_002226b8(w1805_b::Sub*, u8*);
+void KeVu0CopyVecXYZ(w1805_b::Sub*, u8*);
 
-void func_001f4eb8(w1805_b::Obj* obj, w1805_b::In* in, w1805_b::Ctx* ctx);  // 0x001f4eb8: definition moved into src/anon/unit_001f45f8.cpp
+void pppKeThTp(w1805_b::Obj* obj, w1805_b::In* in, w1805_b::Ctx* ctx);  // 0x001f4eb8: definition moved into src/anon/unit_001f45f8.cpp
 }

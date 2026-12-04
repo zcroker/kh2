@@ -15,9 +15,9 @@ extern s32 D_0035ef6c;
 extern s32 D_003734f8;
 extern s32 D_003734fc;
 u8* func_00257770(void);
-void func_00267320(void);
+void Tz__CmStat__AllocPlayerSheet(void);
 void func_0028f4d8(s32, s32, s32);
-void func_00266c90(void);
+void Tz__CmStat__GetTopSelector(void);
 s32 func_00257100(s32);
 s32 func_00257118(s32);
 void Tz__Select__SetItem(u32, s32, u32, u32, u32, s32, s32, s32);
@@ -41,9 +41,9 @@ s32 func_00257070(s32);
 s32 func_002670f8(s32);
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32);
 void Tz__CmStat__CreateTopList(void);
-void func_002657a8(void);
+void Tz__CmStat__UpdateTopList(void);
 void Tz__CmStat__UpdateNew(void);
-void func_002666a8(void);
+void Tz__CmStat__UpdateHelpMess(void);
 void func_00287cc0(s32);
 void Tz__CmStat__SetupTop(u8 flag);  // 0x002644a0: definition moved into src/anon/unit_002640a8.cpp
 }

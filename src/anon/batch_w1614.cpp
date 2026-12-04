@@ -18,7 +18,7 @@ extern s32 D_0037296c;
 void func_002937c0(void);
 void func_00288f48(u32, s32, s32, s32, s32);
 void func_0028b1e8(u32, s32);
-s32 func_00257e00(void);
+s32 Tz__CmTop__GetEnbableSelector(void);
 void Tz__Select__SetItem(u32, s32, u32, u32, u32, u16, Ent36*, u8*);
 void Tz__Select__SetExOffset(u32, s32, u32, s32);
 u8* func_002891b8(u32, s32);
@@ -43,11 +43,11 @@ s32 func_00257070(s32);
 s32 func_00257ff8(s32);
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32);
 void Tz__CmTop__SetupPartyObj(void);
-void func_0027dee8(s32, s32, s32);
+void Tz__SimpleStat__Create(s32, s32, s32);
 s32 func_00287bc0(void);
 void func_00287bd0(s32, s32);
 void func_002831e0(s32, s32);
-void func_002551b8(void);  // 0x002551b8: definition moved into src/anon/unit_00254020.cpp
+void Tz__CmTop__SetupTop(void);  // 0x002551b8: definition moved into src/anon/unit_00254020.cpp
 extern s32 D_0035f650;
 extern s32 D_0035f64c;
 s32 func_00287cd0(void);
@@ -58,7 +58,7 @@ s32 func_002b4fb8(void);
 s32 func_00289310(s32);
 void func_0028abe0(s32);
 void func_002b4f50(void);
-void func_00233e70(s32);
+void YI__MCARD__Sync(s32);
 s32 func_00233e60(void);
 void func_00287c30(void);
 void func_00287d20(s32);
@@ -70,11 +70,11 @@ void func_0025a1d0(void);
 void func_00288018(void);
 void Tz__CmSLBase__SetupWarningConfirm(s32);
 void func_002b5108(s32, s32);
-void func_002345f0(s32, s32);
+void YI__MCARD__EntryFormat(s32, s32);
 void func_00241450(s32);
 void func_002400f8(s32);
 bool func_0028acc8b(s32) asm("func_0028acc8");
-s32 func_00233e70b(s32) asm("func_00233e70");
+s32 func_00233e70b(s32) asm("YI__MCARD__Sync");
 void func_002b50f8(void);
 s32 func_002348a8(s32, s32);
 void func_00234570(s32, s32);
@@ -93,7 +93,7 @@ static inline __attribute__((always_inline)) bool chk(s32 st)
     if (st == 1) return !func_0028acc8b(D_0035f64c);
     return true;
 }
-void func_0025aa10(void);  // 0x0025aa10: definition moved into src/anon/unit_002588e8.cpp
+void Tz__CmSave__CtrlYesNo(void);  // 0x0025aa10: definition moved into src/anon/unit_002588e8.cpp
 s32 func_00289380(s32);
 s32 func_00287cd0(void);
 s32 func_00287c10(void);
@@ -113,8 +113,8 @@ s32 func_00287bc0(void);
 void func_0028af18(s32, s32);
 void func_0028f7e8(s32);
 void func_0025f7f0(s32);
-void func_0025ffd0(void);
-void func_00260808(void);
+void Tz__CmItem__SetupStock(void);
+void Tz__CmItem__SetupItemUse(void);
 s32 func_00262300(void);
 void func_00262360(void);
 void func_00262730(void);
@@ -139,7 +139,7 @@ void func_00281d48(void);
 void func_00281e20(void);
 s32 func_00288040(void);
 void func_00288018(void);
-void func_00260418(void);  // 0x00260418: definition moved into src/anon/unit_0025f6b8.cpp
+void Tz__CmItem__CtrlStock(void);  // 0x00260418: definition moved into src/anon/unit_0025f6b8.cpp
 struct LE8 { s16 a; s16 b; s16 c; s16 x; };
 struct LL8 { s16 n; s16 pad[3]; LE8 e[1]; };
 extern LL8* D_0035f594;

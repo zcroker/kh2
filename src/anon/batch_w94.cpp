@@ -120,7 +120,7 @@ void func_0015bab8(u8* p);  // 0x0015bab8: definition moved into src/anon/unit_0
 // ---- 00179308
 extern "C" {
 u32 func_00177860(u8*);
-s32 func_001c3618(u32, s32);
+s32 YS__ABILITY__get_level(u32, s32);
 s32 func_0019c090(u8*);  // obj_is_enabled
 s32 YS__OBJ__can_control(u8*);  // vtable_call_slot64_flags
 u8* func_001ce300(s32);  // to_1ce2a0_index_minus1
@@ -140,8 +140,8 @@ static inline u8 busy(u8* p) {
 extern "C" {
 s32 func_00181500(u32);
 void func_00181178(u32);
-void func_001a6c90(s32);  // set_bit_in_array_b
-u32 func_001a8258(u32);
+void YS__MENUFLAG__Set(s32);  // set_bit_in_array_b
+u32 YS__TREASURE__TABLE__GetEvent(u32);
 void func_001a8438(u32);
 void func_0019b2b0(u32);
 void func_0019b2d8(u32);
@@ -219,7 +219,7 @@ extern s32 D_01d9ea9c;
 extern u8* D_01d9e6e0;
 extern s32 D_01d9eab4;
 
-void func_001f04a8(u8* self, u8* ent, u8* desc);  // 0x001f04a8: definition moved into src/anon/unit_001ef780.cpp
+void pppDrawMdlLoop(u8* self, u8* ent, u8* desc);  // 0x001f04a8: definition moved into src/anon/unit_001ef780.cpp
 }
 // ---- 00225898
 extern "C" {
@@ -236,15 +236,15 @@ void func_00136b78(s32, s32);  // entry16_set_field8
 void func_00225738(void);
 void func_002baf48(s32, s32, u32, u32, void (*)(void), u8*);
 
-void func_00225898(u8* p);  // 0x00225898: definition moved into src/anon/unit_00224780.cpp
+void sa__EVENT__set_bgm_send(u8* p);  // 0x00225898: definition moved into src/anon/unit_00224780.cpp
 }
 // ---- 00226ac0
 extern "C" {
 s32 func_00197920(void);
 void func_00226ea0(void);
-void func_00227200(s32);
+void sa__EVENT__event_init(s32);
 void func_00227130(u32);
-void func_00228150(s32);
+void sa__EVENT__event_task_create(s32);
 void func_002272a8(void);
 extern u32 D_0035de8c;
 extern u32 D_0035de18;
@@ -259,7 +259,7 @@ extern u8 D_0035de15;
 extern u8 D_0035de0c;
 extern u8 D_0035de44;
 
-s32 func_00226ac0(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);  // 0x00226ac0: definition moved into src/anon/unit_00224780.cpp
+s32 sa__EVENT__event_run(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);  // 0x00226ac0: definition moved into src/anon/unit_00224780.cpp
 }
 // ---- 0022ea28
 extern "C" {
@@ -279,7 +279,7 @@ void func_0016aeb8(u32, f32);
 
 union Slot { u8* p; s16 h; };
 
-void func_0022ea28(u8* p);  // 0x0022ea28: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__set_turn_seq(u8* p);  // 0x0022ea28: definition moved into src/anon/unit_0022d358.cpp
 }
 // ---- 00243e30
 extern "C" {
@@ -321,7 +321,7 @@ typedef void (*VFn243)(void*);
 #define VCALL20(o) (*(VFn243*)(*(u8**)(o) + 20))(o)
 
 extern "C" {
-void func_00243f48(void);  // 0x00243f48: definition moved into src/anon/unit_00242478.cpp
+void Tz__HEFT__LeaveAll(void);  // 0x00243f48: definition moved into src/anon/unit_00242478.cpp
 }
 // ---- 00268b30
 extern "C" {
@@ -330,7 +330,7 @@ s32 func_00287bc0(void);
 u32 func_002570a0(s32);
 u32 Tz__CmEquip__GetItemTbl(u32, s32);
 u16* YS__ITEM_TABLE__get_param(u32);
-u16* func_001a80c8(u16);  // table24_find_by_id
+u16* YS__ITEM_TABLE__Get(u16);  // table24_find_by_id
 u32 func_00257140(s32);
 void func_0028d980(u8*, s32, u32, u32, u32, u32, s32, s32, s32);
 u32 func_00192048(u16);
@@ -345,7 +345,7 @@ extern u32 D_0035ef64;
 extern u32 D_0035ef68;
 extern u32 D_0035f03c;
 
-void func_00268b30(s32 idx);  // 0x00268b30: definition moved into src/anon/unit_00268b30.cpp
+void Tz__CmEquip__SetupTitleAbility(s32 idx);  // 0x00268b30: definition moved into src/anon/unit_00268b30.cpp
 }
 // ---- 00284538
 extern "C" {
@@ -367,7 +367,7 @@ s32 func_00284538(void);  // 0x00284538: definition moved into src/anon/unit_002
 extern "C" {
 s32 func_00276638(s32);
 u8* func_0029da68(s16);
-void func_0023e788(f32*, u32, s32);
+void Tz__MenuObj__GetRot(f32*, u32, s32);
 s32 func_0029ec40(u16);
 double fptodp(f32);  // float_to_double
 s32 dpcmp(double, double);  // double_compare
@@ -385,7 +385,7 @@ void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32);
 void func_00139620(u8*);
 void func_0028dcc0(u8*, u8*);
 void func_00138c68(u8*, u32, u32);
-void func_00275980(s32, u8*);
+void Tz__Jiminy__CreateCursor(s32, u8*);
 void func_002759e8(u8*);
 s32 func_002a4990(s32);
 void func_00138c10(u8*, u32);

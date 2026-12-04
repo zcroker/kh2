@@ -57,10 +57,10 @@ extern u8* D_0035f248 asm("D_0035f248");
 s32 func_00139d78(u8*) asm("func_00139d78");
 void func_00139510(u8*) asm("func_00139510");
 static inline void vstop(u8* o) { (*(VFn10*)((*(u8**)o) + 20))(o); }
-void func_0027e770(void) asm("func_0027e770");
+void Tz__SimpleStat__Leave(void) asm("Tz__SimpleStat__Leave");
 /*TARGET 0027e770*/
-void func_0027e770(void) asm("func_0027e770");
-void func_0027e770(void) {
+void Tz__SimpleStat__Leave(void) asm("Tz__SimpleStat__Leave");
+void Tz__SimpleStat__Leave(void) {
     s32 g, j, off;
     if (func_00139d78(D_0035f244)) vstop(D_0035f244);
     for (g = 0; g < 4; g++) {

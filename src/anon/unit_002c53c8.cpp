@@ -137,10 +137,10 @@ void dk__WM_OBJ___OVR_pre_exec(u32 a0) {
 
 // 002c55f0 (from src/anon/tiny_wrappers_more.cpp)
 namespace n002c55f0 {
-u32 func_00198690(u32, u32, u32, u32) asm("_Z16wtarget_00198690jjjj");
+u32 YS__STDOBJ___OVR_post_exec(u32, u32, u32, u32) asm("_Z26YS__STDOBJ___OVR_post_execjjjj");
 u32 func_002c55f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002c55f0");
 u32 func_002c55f0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00198690(a0, a1, a2, a3);
+    return YS__STDOBJ___OVR_post_exec(a0, a1, a2, a3);
 }
 }  // namespace n002c55f0
 
@@ -185,7 +185,7 @@ void func_002c5658(u8* p, u32 a, u32 b) {
 
 // 002c56d0 (from src/anon/tiny_auto80_queue.cpp)
 namespace n002c56d0 {
-u32 func_001984b8(...) asm("func_001984b8");
+u32 YS__STDOBJ___OVR__destroy(...) asm("YS__STDOBJ___OVR__destroy");
 u32 func_001dc920(...) asm("_ZN3ryj6EFFECT4killEv");
 u32 dk__WM_OBJ___OVR__destroy(u32 a0) asm("dk__WM_OBJ___OVR__destroy");
 u32 dk__WM_OBJ___OVR__destroy(u32 a0) {
@@ -198,7 +198,7 @@ u32 dk__WM_OBJ___OVR__destroy(u32 a0) {
         *(u32*)((u32)r16 + (s32)(2552)) = 0u;
     }
     r4 = r16;
-    return ((u32(*)(u32))func_001984b8)(r4);
+    return ((u32(*)(u32))YS__STDOBJ___OVR__destroy)(r4);
 }
 }  // namespace n002c56d0
 

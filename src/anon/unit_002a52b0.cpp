@@ -23,7 +23,7 @@ void func_002995e8(void) asm("func_002995e8");
 s32 func_00289310(u32) asm("func_00289310");
 s32 func_00276398(void) asm("func_00276398");
 // state_is_150
-void func_00275b60(void) asm("func_00275b60");
+void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32) asm("func_00287c90");
 s32 func_00287df0(s32, s32, s32, s32, s32) asm("func_00287df0");
 s32 func_00242848(s32) asm("func_00242848");
@@ -81,7 +81,7 @@ void Tz__JmBattle__CtrlTop(void)
     }
     if ((sel != -1 || func_00289310(D_0035f200)) && !func_00276398()) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
-        func_00275b60();
+        Tz__Jiminy__SetLoopMainFrame();
     }
     if (st == 0 && func_00276398()) func_00287c90(1);  // state_is_150
     if (func_00242848(func_00287df0(sel, func_00289310(D_0035f200), 1, (s32)func_002a6878, 1)) == 0) {

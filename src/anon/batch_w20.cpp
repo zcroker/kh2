@@ -29,14 +29,14 @@ u32 func_00190208(const u8*, u32);
 u32 func_00239d10(u8*);
 void YS__OBJ__prepare_jump(void*, Q16*);
 void func_0016bd60(void*, s32);
-u32 func_001bd418(u8*);
-void func_001bd618(u8*, u32);
+u32 YS__PLAYER_COMMAND__force_override(u8*);
+void YS__PLAYER_COMMAND__close(u8*, u32);
 void func_001bc688(u8*);
 void func_00190128(u8*);
 void func_001ce378(void*);
 extern void* D_01d5ba78[];
 u8 func_002fd248(u32, u8*, u32, u32, void*);
-void func_0021fa10(u8*);
+void KeLnsClm_Init(u8*);
 void func_00236c38(void*);
 void func_00106420(void*);
 void func_00139d78(void*);
@@ -120,9 +120,9 @@ u32 target_is_exist(const u8* t);  // 0x00190140: definition moved into src/anon
 
 // 001b1ff0: moved to src/anon/unit_001b1d20.cpp
 
-void func_001b2780(void* a0, void* a1, Q16* a2);  // 0x001b2780: definition moved into src/anon/unit_001b2780.cpp
+void YS__ACTION_CARPET__jump(void* a0, void* a1, Q16* a2);  // 0x001b2780: definition moved into src/anon/unit_001b2780.cpp
 
-u32 func_001bd3e0(u8* p);  // 0x001bd3e0: definition moved into src/anon/unit_001bc568.cpp
+u32 YS__PLAYER_COMMAND__override(u8* p);  // 0x001bd3e0: definition moved into src/anon/unit_001bc568.cpp
 
 void func_001bd668(u8* p);  // 0x001bd668: definition moved into src/anon/unit_001bc568.cpp
 
@@ -135,7 +135,7 @@ u8 func_001d7980(u32 a);  // 0x001d7980: definition moved into src/anon/unit_001
 // Clears flag 0x4000000 on every node of the list at D_00352ae0 (next at +0x28).
 void func_001ddc48(void);  // 0x001ddc48: definition moved into src/anon/unit_001dd920.cpp
 
-void func_001fb870(u8* a, u8* b);  // 0x001fb870: definition moved into src/anon/unit_001fb350.cpp
+void pppKeLnsClmTCon(u8* a, u8* b);  // 0x001fb870: definition moved into src/anon/unit_001fb350.cpp
 
 void func_00236a18(void** p);  // 0x00236a18: definition moved into src/anon/unit_00236180.cpp
 

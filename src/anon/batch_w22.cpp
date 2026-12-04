@@ -110,7 +110,7 @@ void func_001af328(u32 a);  // 0x001af328: definition moved into src/anon/unit_0
 extern u8* D_00351184;
 extern u32 D_00351214;
 void func_00102670(u32, u32);  // to_1025f8
-void func_001b6d00(void);  // 0x001b6d00: definition moved into src/anon/unit_001b6a50.cpp
+void YS__CHANGEFORM__End(void);  // 0x001b6d00: definition moved into src/anon/unit_001b6a50.cpp
 
 // --- 001b8228
 extern u8 D_003a99f0[];
@@ -129,22 +129,22 @@ extern G1d48cc8 D_01d48cc8;
 
 // --- 001c0458
 // Clear bit o->id in the bitset at bits+4.
-void func_001c0458(u8* bits, u8* o);  // 0x001c0458: definition moved into src/anon/unit_001bff88.cpp
+void YS__ATTACK_CHECK__unhit(u8* bits, u8* o);  // 0x001c0458: definition moved into src/anon/unit_001bff88.cpp
 
 // --- 001c13e8
 void func_001dc920(u32);
-u8 func_001db7d0(void*);
+u8 YS__SIZEBLOCK__dtor(void*);
 // 001c13e8: moved to src/anon/unit_001c0638.cpp
-u32 func_001c13e8(u32* p);
+u32 YS__MASSEFFECT__MANAGER__dtor(u32* p);
 
 // --- 001c1708
 // Walk a linked list (next at +36) and process each node.
 void func_001c1890(u8*);
 // 001c1708: moved to src/anon/unit_001c0638.cpp
-void func_001c1708(u8* p);
+void YS__MASSEFFECT__MANAGER__clear(u8* p);
 
 // --- 001d7e78
-void func_0019aa00(u32, void*);
+void YS__UNIT_GROUP__dead_enemy(u32, void*);
 void YS__PIERROT___OVR__dead(void*);
 void YS__ENEMYBASE___OVR__dead(u8* p);  // 0x001d7e78: definition moved into src/anon/unit_001d7458.cpp
 
@@ -164,7 +164,7 @@ void func_001e0f90(u8* p);  // 0x001e0f90: definition moved into src/anon/unit_0
 extern s32 D_0035de20;
 extern s32 D_0035dad8;
 extern s32 D_0035dad4;
-void func_002247e8(void);  // 0x002247e8: definition moved into src/anon/unit_00224780.cpp
+void sa__MUSICAL__setSuccessNg(void);  // 0x002247e8: definition moved into src/anon/unit_00224780.cpp
 
 // --- 00227a28
 extern u8* D_0035dcf0;
@@ -178,7 +178,7 @@ void func_0022be28(u32 a);  // 0022be28: moved to src/sasa/event_countdown.cpp (
 // --- 00237508
 struct E237 { s32 a, b, c, d, e; };
 struct T237 { u32 pad[2]; E237* ent; u16* idx; };
-s32 func_00237508(T237* t, s32 i, s32 j);  // 0x00237508: definition moved into src/anon/unit_00237068.cpp
+s32 YI__SPRITE__GetGroupW(T237* t, s32 i, s32 j);  // 0x00237508: definition moved into src/anon/unit_00237068.cpp
 
 // --- 00243150
 // Last table entry whose id matches (table ends with a negative id).

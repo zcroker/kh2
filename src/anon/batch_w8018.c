@@ -8,7 +8,7 @@ s32 func_0028b040(s32);
 s32 func_002570a0(s32);
 void func_0027aed8(s32, s32*, s32*);
 u8* func_00281180(s32, s32);
-u8* func_001a80c8(u16);
+u8* YS__ITEM_TABLE__Get(u16);
 s32 func_001145b0(u16);
 
 typedef struct E8 { u32 a, b; } E8;

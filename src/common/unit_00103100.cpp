@@ -15,7 +15,7 @@ void func_00103748(void) asm("func_00103748");
 void MENU__CreateAllocator(s32, void*) asm("MENU__CreateAllocator");
 u32 func_001031b0(void) asm("_ZN4MENU17CreateTaskManagerEv");
 s32 func_001033d8(s32) asm("func_001033d8");
-void func_00252fe8(s32) asm("func_00252fe8");
+void Tz__CampMenu__Init(s32) asm("Tz__CampMenu__Init");
 void func_00242f00(s32) asm("func_00242f00");
 void func_001ddc08(void) asm("func_001ddc08");
 void func_001e0310(s32) asm("func_001e0310");
@@ -35,7 +35,7 @@ void func_00103100(void)
     D_0032b9e8.task = func_001031b0();
     cur = D_003a6a50;
     if ((u32)(cur - 100) >= 800) {
-        func_00252fe8(func_001033d8(cur));
+        Tz__CampMenu__Init(func_001033d8(cur));
     } else {
         func_00242f00(func_001033d8(cur));
     }

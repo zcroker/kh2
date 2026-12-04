@@ -123,7 +123,7 @@ f32 kn__FMatrix__inverse44(M269* m);  // 0x0011be50: definition moved into src/a
 
 u16* YS__COMMAND_ELEM__Get(s32);
 s32 YS__COMMAND_ELEM__can_use(u16*, s32);
-s32 func_001c11e0(void);
+s32 YS__SELECTOR__GetCurrent(void);
 s32 func_00190140(u32*);
 s32 YS__OBJ__is_disable_rc(u32);
 void YS__RC_SEARCHER__set(u8*, u16*, u32*, s32, s32);
@@ -142,9 +142,9 @@ s32 func_00281100(s32);
 s32 func_0027aa78(void);
 s32 func_00281140(s32, s32);
 void func_0028fb68(s32, s32);
-void func_00279040(void);
+void Tz__CmAbility__GetAbilityInfo(void);
 void Tz__CmAbility__SetupSel(void);
-void func_00277178(s32 a0, s32 a1);  // 0x00277178: definition moved into src/anon/unit_002748a0.cpp
+void Tz__CmAbility__SetupFromEquip(s32 a0, s32 a1);  // 0x00277178: definition moved into src/anon/unit_002748a0.cpp
 
 extern u8* D_0035f2c8;
 extern u8* D_0035f2cc;

@@ -36,7 +36,7 @@ void func_002cb3f8(u8* p, u32 a1, u32 a2);  // 0x002cb3f8: definition moved into
 void f17f488_w1672(u8*, int, float, float) asm("_Z19YS__MOTION__start_2iiff");
 u32 GetSystemPax_w1672(void) asm("_ZN2YS6EFFECT12GetSystemPaxEv");
 u32 ryj__PAX__start(u32, u32, u32, u32, u32, u8*);
-void func_001a1b30(u32, u32);
+void YS__SHEET__sub_drive_count(u32, u32);
 void func_001c8300(u8*, u32);
 void func_001d1380(u8* p, u8* q);  // 0x001d1380: definition moved into src/anon/unit_001d12e8.cpp
 

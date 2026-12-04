@@ -609,9 +609,9 @@ void func_0016de08(f32* p) {
     D_0034d8a8 = seed;
     *p = (f32)seed * 2.3283064365386963e-10f * (p[1] - p[0]) + p[0];
 }
-void func_001b8838(s32) asm("func_001b8838");
+void YS__WORLDFLAG__Set(s32) asm("YS__WORLDFLAG__Set");
 void func_0016de78(BD_VALUE* bd) asm("func_0016de78");
-void func_0016de78(BD_VALUE* bd) { func_001b8838(bd->i); }
+void func_0016de78(BD_VALUE* bd) { YS__WORLDFLAG__Set(bd->i); }
 }  // namespace g0016dda8
 
 // 0016de90 (from ys/traps.cpp)
@@ -644,9 +644,9 @@ void method_blur_start(BD_VALUE* bd) { YS_BLUR_start(bd->i, 0.0f); }
 
 // 0016df10 (never written before)
 namespace g0016df10 {
-void func_0019ed48(s32) asm("func_0019ed48");
+void YS__BLUR__stop(s32) asm("YS__BLUR__stop");
 void func_0016df10(BD_VALUE* bd) asm("func_0016df10");
-void func_0016df10(BD_VALUE* bd) { func_0019ed48(bd->i); }
+void func_0016df10(BD_VALUE* bd) { YS__BLUR__stop(bd->i); }
 }  // namespace g0016df10
 
 // 0016df28 (from anon/batch_w54.cpp)
@@ -761,9 +761,9 @@ void trap_saveram_set_form_ability(u32* v) {
 
 // 0016e168 (from ys/traps.cpp)
 namespace n0016e168 {
-extern void func_001d97c8(BD_VALUE*) asm("func_001d97c8");
+extern void YS__BATTLE_REPORT__IncrementFriendRecov(BD_VALUE*) asm("YS__BATTLE_REPORT__IncrementFriendRecov");
 void trap_effect_set_pos(BD_VALUE* bd) asm("_ZN2YS19trap_effect_set_posEP8BD_VALUE");
-void trap_effect_set_pos(BD_VALUE* bd) { func_001d97c8(bd); }
+void trap_effect_set_pos(BD_VALUE* bd) { YS__BATTLE_REPORT__IncrementFriendRecov(bd); }
 }  // namespace n0016e168
 
 // 0016e180 (never written before: set effect position from a vector)
@@ -1022,9 +1022,9 @@ void func_0016e600(BD_VALUE* bd) {
     dk__Timer__setCountUp(bd->i);
     dk_Timer_start();
 }
-void func_001a9160(s32) asm("func_001a9160");
+void YS__SAVEFLAG__Set(s32) asm("YS__SAVEFLAG__Set");
 void func_0016e620(BD_VALUE* bd) asm("func_0016e620");
-void func_0016e620(BD_VALUE* bd) { func_001a9160(bd->i); }
+void func_0016e620(BD_VALUE* bd) { YS__SAVEFLAG__Set(bd->i); }
 }  // namespace g0016e600
 
 // 0016e638 (from ys/traps.cpp)
@@ -1100,9 +1100,9 @@ void func_0016e778(BD_VALUE* bd) {
     if (bd->i > 0) SOUND__silentBgSeOff();
     else func_002bbed0();
 }
-void func_001a6c90(s32) asm("func_001a6c90");
+void YS__MENUFLAG__Set(s32) asm("YS__MENUFLAG__Set");
 void func_0016e7a0(BD_VALUE* bd) asm("func_0016e7a0");
-void func_0016e7a0(BD_VALUE* bd) { func_001a6c90(bd->i); }
+void func_0016e7a0(BD_VALUE* bd) { YS__MENUFLAG__Set(bd->i); }
 }  // namespace g0016e758
 
 // 0016e7b8 (from ys/traps.cpp)

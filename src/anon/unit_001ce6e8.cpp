@@ -69,8 +69,8 @@ Vq func_001ce7e8(u32 a, u8* o) {
 // ---- 001ce820 from src/anon/tiny_wrappers_more.cpp
 namespace n001ce820 {
 u32 YS__ACTION_JUMP___land(u32, u32, u32, u32) asm("_Z22YS__ACTION_JUMP___landjjjj");
-u32 func_001ce820(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001ce820jjjj");
-u32 func_001ce820(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__ACTION_LKDASH_JUMP__land(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28YS__ACTION_LKDASH_JUMP__landjjjj");
+u32 YS__ACTION_LKDASH_JUMP__land(u32 a0, u32 a1, u32 a2, u32 a3) {
     return YS__ACTION_JUMP___land(a0, a1, 0x00000016u, a3);
 }
 }  // namespace n001ce820
@@ -78,8 +78,8 @@ u32 func_001ce820(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001ce838 from src/anon/tiny.cpp
 namespace n001ce838 {
 void YS__ACTION__jump(void*) asm("_Z16YS__ACTION__jumpPv");
-void func_001ce838(BD_VALUE* bd) asm("_Z13func_001ce838P8BD_VALUE");
-void func_001ce838(BD_VALUE* bd) { YS__ACTION__jump(bd); }
+void YS__ACTION_LKDASH_JUMP__jump(BD_VALUE* bd) asm("_Z28YS__ACTION_LKDASH_JUMP__jumpP8BD_VALUE");
+void YS__ACTION_LKDASH_JUMP__jump(BD_VALUE* bd) { YS__ACTION__jump(bd); }
 }  // namespace n001ce838
 
 // ---- 001ce850 gap (never-written function)
@@ -162,7 +162,7 @@ void func_001ceb40(S1ce*, s32) asm("func_001ceb40");
 s32 YS__BTLOBJ__is_damage_motion(u8*) asm("YS__BTLOBJ__is_damage_motion");
 void YS__LIGHTCYCLE__check_turn(S1ce*, u8*, u32) asm("YS__LIGHTCYCLE__check_turn");
 extern u8* D_0034e948 asm("D_0034e948");
-void wt_001ce930(S1ce*) asm("_Z16wtarget_001ce930jjjj");
+void wt_001ce930(S1ce*) asm("_Z20YS__LIGHTCYCLE__execjjjj");
 void wt_001ce930(S1ce* s) {
     s32 on = 2;
     s32 one = 1;
@@ -256,7 +256,7 @@ void* W2365_AreaAlloc(u32) asm("_ZN4AREA5AllocEj");
 W2365_Task* W2365_CreateTask(s32, s32, W2365_TaskFn) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 struct W2365_Obj;
 void func_001ce8b8(W2365_Obj*) asm("func_001ce8b8");
-void func_001cec08(TASK*) asm("func_001cec08");
+void YS__LIGHTCYCLE__Exec(TASK*) asm("YS__LIGHTCYCLE__Exec");
 void func_001cec28(TASK*) asm("func_001cec28");
 struct W2365_Obj {
     u8 data[60];
@@ -264,24 +264,24 @@ struct W2365_Obj {
     W2365_Obj() { func_001ce8b8(this); }
 };
 extern W2365_Obj* D_003521d0 asm("D_003521d0");
-void func_001cebb0(void) asm("func_001cebb0");
-void func_001cebb0(void)
+void YS__LIGHTCYCLE__Init(void) asm("YS__LIGHTCYCLE__Init");
+void YS__LIGHTCYCLE__Init(void)
 {
     D_003521d0 = new W2365_Obj;
-    W2365_CreateTask(1, 14001, func_001cec08)->next = func_001cec28;
+    W2365_CreateTask(1, 14001, YS__LIGHTCYCLE__Exec)->next = func_001cec28;
 }
 }  // namespace n001cebb0
 
 // ---- 001cec08 from src/anon/tiny_wrappers_imp.cpp
 namespace n001cec08 {
-u32 func_001ce930(u32, u32, u32, u32) asm("_Z13func_001ce930jjjj");
-u32 func_001cec08(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001cec08jjjj");
+u32 YS__LIGHTCYCLE__exec(u32, u32, u32, u32) asm("_Z20YS__LIGHTCYCLE__execjjjj");
+u32 YS__LIGHTCYCLE__Exec(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__LIGHTCYCLE__Execjjjj");
 extern u32 D_003521d0_g asm("D_003521d0");
-u32 func_001cec08(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__LIGHTCYCLE__Exec(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     r4 = D_003521d0_g;
 
-    return func_001ce930(r4, r5, r6, r7);
+    return YS__LIGHTCYCLE__exec(r4, r5, r6, r7);
 }
 }  // namespace n001cec08
 
@@ -376,7 +376,7 @@ ret52:
 // ---- 001ced10 from src/anon/batch_w34.cpp
 namespace n001ced10 {
 void func_00177dc8(void*, u32, u32, u32, u32) asm("func_00177dc8");
-void func_001d56f0(void*) asm("func_001d56f0");
+void YS__SINGLETON_SE__SINGLETON_SE(void*) asm("YS__SINGLETON_SE__SINGLETON_SE");
 extern void* D_003521e0[] asm("D_003521e0");
 void func_001ced10(u8* p, u32 a, u32 b, u32 c) asm("func_001ced10");
 void func_001ced10(u8* p, u32 a, u32 b, u32 c) {
@@ -384,7 +384,7 @@ void func_001ced10(u8* p, u32 a, u32 b, u32 c) {
     *(u32*)(p + 2920) = 0;
     *(u32*)(p + 2928) = 0;
     *(void**)p = D_003521e0;
-    func_001d56f0(p + 2932);
+    YS__SINGLETON_SE__SINGLETON_SE(p + 2932);
     *(u32*)(p + 1420) |= 4;
 }
 }  // namespace n001ced10
@@ -392,15 +392,15 @@ void func_001ced10(u8* p, u32 a, u32 b, u32 c) {
 // ---- 001ced68 from src/anon/batch_w35.cpp
 namespace n001ced68 {
 void func_00177dc8(void*, u32, u32, u32, u32) asm("func_00177dc8");
-void func_001d56f0(void*) asm("func_001d56f0");
+void YS__SINGLETON_SE__SINGLETON_SE(void*) asm("YS__SINGLETON_SE__SINGLETON_SE");
 extern u8 D_003521e0[] asm("D_003521e0");
-void func_001ced68(u8* p, u32 a1, u32 a2, u32 a3) asm("func_001ced68");
-void func_001ced68(u8* p, u32 a1, u32 a2, u32 a3) {
+void YS__TRPLAYER__TRPLAYER(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__TRPLAYER__TRPLAYER");
+void YS__TRPLAYER__TRPLAYER(u8* p, u32 a1, u32 a2, u32 a3) {
     func_00177dc8(p, a1, 0, a2, a3);
     *(u32*)(p + 2920) = 0;
     *(u32*)(p + 2928) = 0;
     *(void**)p = D_003521e0;
-    func_001d56f0(p + 2932);
+    YS__SINGLETON_SE__SINGLETON_SE(p + 2932);
     *(u32*)(p + 1420) |= 4;
 }
 }  // namespace n001ced68
@@ -435,8 +435,8 @@ void func_0017f488_edc0(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, u32, u32, f32, f32) asm("func_0017f5e0");
 void func_0016bd60_edc0(u8*, u32) asm("func_0016bd60");
 void func_00198860(u8*, u32) asm("func_00198860");
-void func_001cedc0(u8* p) asm("func_001cedc0");
-void func_001cedc0(u8* p) {
+void YS__OBJ__VTABLE_TRPLAYER__initialize(u8* p) asm("YS__OBJ__VTABLE_TRPLAYER__initialize");
+void YS__OBJ__VTABLE_TRPLAYER__initialize(u8* p) {
     func_001780d8(p);
     u8* r = func_0016b740_edc0(1620);
     *(u8**)(p + 2924) = r;
@@ -478,8 +478,8 @@ void YS__OBJ__get_dir(W1789Vec*, W1789Obj*) asm("YS__OBJ__get_dir");
 void YS__MATH__VectorRotY(W1789Vec*, W1789Vec*, f32) asm("YS__MATH__VectorRotY");
 void func_0016aef0(W1789Obj*, W1789Vec*) asm("func_0016aef0");
 void YS__PLAYER___OVR_exec(W1789Obj*) asm("YS__PLAYER___OVR_exec");
-void func_001ceef8(W1789Obj* p) asm("func_001ceef8");
-void func_001ceef8(W1789Obj* p) {
+void YS__TRPLAYER___OVR_exec(W1789Obj* p) asm("YS__TRPLAYER___OVR_exec");
+void YS__TRPLAYER___OVR_exec(W1789Obj* p) {
     if (p->flags & 4) return;
     s32 s = p->state;
     if (s != 0) {

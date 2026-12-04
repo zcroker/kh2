@@ -59,10 +59,10 @@ extern "C" {
 struct In13 { u64 x0; u64 x8; u8 p10[0x1c]; f32 x2c; u8 p30[0xc]; f32 x3c; };
 struct Ob13 { u8 p0[0x3a]; u8 x3a; u8 p3b[5]; s32 x40; u8* x44; u8 p48[4]; f32 x4c; f32 x50; u8 p54[0x6c]; f32 xc0; };
 extern f32 D_004573e8;
-s32 func_0019c498(u8*);
+s32 YS__OBJ__can_subjective(u8*);
 s32 func_0019c4d0(u8*);
 void func_0013fd88(Ob13*);
-void func_001ad990(u8*, f32, f32, f32);
+void YS__FADE__start(u8*, f32, f32, f32);
 void dk__ObjCamera__objectiveUpDown(Ob13*, In13*, f32);
 void func_0013fec0(Ob13*);
 s32 func_001585a0(In13*);
@@ -85,7 +85,7 @@ void func_00135aa0(void*);
 void YS__OBJ__attach(Ch_b0a8*, Ch_b0a8*, s32, s32);
 void func_0016ace0(Ch_b0a8*, const QV_b0a8&);
 void func_00198860(Ch_b0a8*, s32);
-void func_001ad990(u8*, f32, f32, f32);
+void YS__FADE__start(u8*, f32, f32, f32);
 void func_00190128(u8*);
 void func_0019ca90(void*, s32, s32);
 Fx_b0a8* func_0013e610(s32);
@@ -135,5 +135,5 @@ static inline void setParent_2294c8(Nd94* n, Nd94* p) {
     if (n->x190) func_0031a260(n, 0);
   }
 }
-void func_002294c8(Ow94* o, s32 n, s32 b, Desc94* d);  // 002294c8: moved to src/sasa/musical_score.cpp (linked unit)
+void sa__MUSICAL_SCORE__create(Ow94* o, s32 n, s32 b, Desc94* d);  // 002294c8: moved to src/sasa/musical_score.cpp (linked unit)
 }

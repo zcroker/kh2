@@ -69,14 +69,14 @@ void func_001375f0(u8* p, u32 a, u32 b) {
 namespace n00137630 {
 s32 func_00139d78(void*) asm("func_00139d78");
 void func_00139510(void*) asm("func_00139510");
-void func_001b2028(u32) asm("func_001b2028");
+void YS__ITEMPIC__FreeImageData(u32) asm("YS__ITEMPIC__FreeImageData");
 void func_001991a8(s32, s32) asm("func_001991a8");
 void dk__TREASURE_BOX_INFO__destroy(u8* p) asm("dk__TREASURE_BOX_INFO__destroy");
 void dk__TREASURE_BOX_INFO__destroy(u8* p) {
     if (*(u32*)(p + 1304)) {
         if (func_00139d78(p + 448)) func_00139510(p + 448);
         if (func_00139d78(p + 896)) func_00139510(p + 896);
-        func_001b2028(*(u32*)(p + 1304));
+        YS__ITEMPIC__FreeImageData(*(u32*)(p + 1304));
     }
     func_001991a8(36, 0);
 }
@@ -112,14 +112,14 @@ struct VB30 {
 struct Sub4 { u8 pad[396]; void* owner; s32 f400; };
 extern f32 D_00349e14 asm("D_00349e14");
 void func_00139598(u8*) asm("func_00139598");
-s32 func_001b1fc8(s32) asm("func_001b1fc8");
-u32 func_001b1ff0(s32) asm("func_001b1ff0");
+s32 YS__ITEMPIC__CanGetImageData(s32) asm("YS__ITEMPIC__CanGetImageData");
+u32 YS__ITEMPIC__GetImageData(s32) asm("YS__ITEMPIC__GetImageData");
 u32 func_001b1e70(void) asm("func_001b1e70");
 void dk__SpriteImage__create(u8*, s32, u32, s32) asm("dk__SpriteImage__create");
 void dk__Sprite__create(Sub4*, s32, u32, u8*, s32, s32) asm("dk__Sprite__create");
-void func_00236410(u8*, s32) asm("func_00236410");
-void func_00236428(u8*, s32) asm("func_00236428");
-void func_002367c8(u8*) asm("func_002367c8");
+void YI__IMAGE__SetTexBP(u8*, s32) asm("YI__IMAGE__SetTexBP");
+void YI__IMAGE__SetClutBP(u8*, s32) asm("YI__IMAGE__SetClutBP");
+void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 void func_001396b0(Sub4*) asm("func_001396b0");
 void func_0031a260(Sub4*, s32) asm("func_0031a260");
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
@@ -134,18 +134,18 @@ void dk__TREASURE_BOX_INFO__update(u8* p)
         return;
     }
     if (*(s32*)(p + 440) != -1 && !*(u32*)(p + 1304)) {
-        if (!func_001b1fc8(*(s32*)(p + 440))) {
+        if (!YS__ITEMPIC__CanGetImageData(*(s32*)(p + 440))) {
             func_00139598(p);
             return;
         }
         u8* w = p + 480;
-        *(u32*)(p + 1304) = func_001b1ff0(*(s32*)(p + 440));
+        *(u32*)(p + 1304) = YS__ITEMPIC__GetImageData(*(s32*)(p + 440));
         u32 h = func_001b1e70();
         dk__SpriteImage__create(p + 448, 11100, *(u32*)(p + 1304), 0);
         dk__Sprite__create((Sub4*)(p + 896), 11100, h, w, 6, 0);
-        func_00236410(w, 14080);
-        func_00236428(w, 10752);
-        func_002367c8(w);
+        YI__IMAGE__SetTexBP(w, 14080);
+        YI__IMAGE__SetClutBP(w, 10752);
+        YI__IMAGE__InitLoadImage(w);
         Sub4* s = (Sub4*)(p + 896);
         s->owner = p;
         func_001396b0(s);
@@ -207,7 +207,7 @@ struct VObj { void (**vt)(VObj*); };
 extern VObj* D_00347d5c asm("D_00347d5c");
 extern s32 D_00347d58 asm("D_00347d58");
 extern u32 D_00347d60 asm("D_00347d60");
-void func_001b2028(u32) asm("func_001b2028");
+void YS__ITEMPIC__FreeImageData(u32) asm("YS__ITEMPIC__FreeImageData");
 void dk__TREASURE_EVENT_INFO__destroy(u8* p) asm("dk__TREASURE_EVENT_INFO__destroy");
 void dk__TREASURE_EVENT_INFO__destroy(u8* p) {
     u8* b = p + 896;
@@ -216,7 +216,7 @@ void dk__TREASURE_EVENT_INFO__destroy(u8* p) {
         if (func_00139d78(a)) func_00139510(a);
         if (func_00139d78(b)) func_00139510(b);
         (*(void (**)(VObj*))((u8*)D_00347d5c->vt + 20))(D_00347d5c);
-        func_001b2028(*(u32*)(p + 1304));
+        YS__ITEMPIC__FreeImageData(*(u32*)(p + 1304));
     }
     D_00347d58--;
     D_00347d60 = 0;
@@ -236,14 +236,14 @@ static inline void settle(u8* m) {
 extern f32 D_00349e14 asm("D_00349e14");
 void func_001396b0(u8*) asm("func_001396b0");
 void func_0031a260(u8*, s32) asm("func_0031a260");
-s32 func_001b1fc8(s32) asm("func_001b1fc8");
-u32 func_001b1ff0(s32) asm("func_001b1ff0");
+s32 YS__ITEMPIC__CanGetImageData(s32) asm("YS__ITEMPIC__CanGetImageData");
+u32 YS__ITEMPIC__GetImageData(s32) asm("YS__ITEMPIC__GetImageData");
 u32 func_001b1e70(void) asm("func_001b1e70");
 void dk__SpriteImage__create(u8*, s32, u32, s32) asm("dk__SpriteImage__create");
 void dk__Sprite__create(u8*, s32, u32, u8*, s32, s32) asm("dk__Sprite__create");
-void func_00236410(u8*, s32) asm("func_00236410");
-void func_00236428(u8*, s32) asm("func_00236428");
-void func_002367c8(u8*) asm("func_002367c8");
+void YI__IMAGE__SetTexBP(u8*, s32) asm("YI__IMAGE__SetTexBP");
+void YI__IMAGE__SetClutBP(u8*, s32) asm("YI__IMAGE__SetClutBP");
+void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 void func_00139598(u8*) asm("func_00139598");
 void func_001395a8(u8*) asm("func_001395a8");
 void dk__Sprite__update(u8*) asm("dk__Sprite__update");
@@ -255,19 +255,19 @@ void dk__TREASURE_EVENT_INFO__update(u8* p) asm("dk__TREASURE_EVENT_INFO__update
 void dk__TREASURE_EVENT_INFO__update(u8* p) {
     if (*(s32*)(p + 440) != -1) {
         if (*(u32*)(p + 1304) == 0) {
-            if (func_001b1fc8(*(s32*)(p + 440)) == 0) {
+            if (YS__ITEMPIC__CanGetImageData(*(s32*)(p + 440)) == 0) {
                 func_00139598(p);
                 return;
             }
             u8* m = p + 480;
-            *(u32*)(p + 1304) = func_001b1ff0(*(s32*)(p + 440));
+            *(u32*)(p + 1304) = YS__ITEMPIC__GetImageData(*(s32*)(p + 440));
             u32 t = func_001b1e70();
             dk__SpriteImage__create(p + 448, 11100, *(u32*)(p + 1304), 0);
             u8* q = p + 896;
             dk__Sprite__create(q, 11100, t, m, 2, 0);
-            func_00236410(m, 14080);
-            func_00236428(m, 10752);
-            func_002367c8(m);
+            YI__IMAGE__SetTexBP(m, 14080);
+            YI__IMAGE__SetClutBP(m, 10752);
+            YI__IMAGE__InitLoadImage(m);
             *(u8**)(q + 396) = p;
             settle(q);
         } else {
@@ -606,7 +606,7 @@ extern u8 D_00347d90[] asm("D_00347d90");
 extern u8* D_00347d5c asm("D_00347d5c");
 extern u8* D_00347d60 asm("D_00347d60");
 u8** func_001a84b0(void) asm("func_001a84b0");
-void func_001b1e80(u8*) asm("func_001b1e80");
+void YS__ITEMPIC__ReadImage(u8*) asm("YS__ITEMPIC__ReadImage");
 void func_002361a0(u8*) asm("func_002361a0");
 u32 func_0013a7d0(s32) asm("func_0013a7d0");
 void dk__SpriteImage__create(u8*, s32, u32, s32) asm("dk__SpriteImage__create");
@@ -621,7 +621,7 @@ void dk__TREASURE_INFO__createEventInfo(void) asm("dk__TREASURE_INFO__createEven
 void dk__TREASURE_INFO__createEventInfo(void)
 {
     u8** cfg = func_001a84b0();
-    func_001b1e80(cfg[2]);
+    YS__ITEMPIC__ReadImage(cfg[2]);
     u8* a = Alloc1382n(448);
     *(u8**)a = D_00347f98;
     *(u32*)(a + 12) = 0;

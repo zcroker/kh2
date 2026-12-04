@@ -74,7 +74,7 @@ struct VObj { void (**vt)(VObj*); };
 extern VObj* D_00347d5c;
 extern s32 D_00347d58;
 extern u32 D_00347d60;
-void func_001b2028(u32);
+void YS__ITEMPIC__FreeImageData(u32);
 void dk__TREASURE_EVENT_INFO__destroy(u8* p);  // 0x00137930: definition moved into src/anon/unit_001374c8.cpp
 // ---- 001435a0
 // Looks up an entry's 2-bit attribute (bits 14-15) in the current table.
@@ -159,7 +159,7 @@ struct O1b9 { u8 pad[2228]; O1b9* next; u8 pad2[245]; u8 prio; };
 struct List1b9 { O1b9* head; O1b9* tail; };
 extern List1b9 D_01d48da0;
 static inline O1b9* Next1b9(O1b9* n) { if (!n) return D_01d48da0.head; return n->next; }
-void func_001b9380(O1b9* o);  // 0x001b9380: definition moved into src/anon/unit_001b87a0.cpp
+void YS__OBJ__link(O1b9* o);  // 0x001b9380: definition moved into src/anon/unit_001b87a0.cpp
 // ---- 001b9c90
 u32 func_0016a040(u8*);
 s32 func_00105300(void);
@@ -168,14 +168,14 @@ s32 YS__OBJ___OVR_is_control(u8* p);  // 0x001b9c90: definition moved into src/a
 // ---- 001bf930
 u32 YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 void func_002bc188(s32, u32);
-void func_001bf930(u32, u8* p);  // 0x001bf930: definition moved into src/anon/unit_001bc568.cpp
+void YS__ACTION_PRIZEBOX__land(u32, u8* p);  // 0x001bf930: definition moved into src/anon/unit_001bc568.cpp
 // ---- 001c38c0
 extern f32 D_00349e10;
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
 void YS__ACTION_AIRSLIDE__control(u32, u8* p);  // 0x001c38c0: definition moved into src/anon/unit_001c2b58.cpp
 // ---- 001c5e88
-s32 func_001dbd68(u8*);
+s32 YS__CROWDEFFECT__is_culling(u8*);
 extern Vq D_01d49880;
 struct Sub1c5 { u32 a; s32 cnt; u8 pad[8]; };
 struct E1c5 { u8 pad[16]; Sub1c5 sub; };
@@ -184,10 +184,10 @@ void func_001c5e18(void);
 static inline void dec1c5(Sub1c5* s) { s->cnt--; }
 void YS__CROWD_M_EX760__ActionLeave(u8* p);  // 0x001c5e88: definition moved into src/anon/unit_001c5b90.cpp
 // ---- 001cbc50
-u8* func_001db888(u8*, s32, void*);  // record_index_calc
+u8* YS__SIZEBLOCK__alloc(u8*, s32, void*);  // record_index_calc
 void func_001ca988(u8*, u8*, u32, u32, void*, u32);
 void func_001cab08(void);
-u8* func_001cbc50(u8* p, u32 a, u32 b, u32 c);  // 0x001cbc50: definition moved into src/anon/unit_001ca8e0.cpp
+u8* YS__PRIZE_PO__appear(u8* p, u32 a, u32 b, u32 c);  // 0x001cbc50: definition moved into src/anon/unit_001ca8e0.cpp
 // ---- 001eed88
 static inline f32 rnd01(void) {
     f32 r;
@@ -205,7 +205,7 @@ f32 func_001eed88(u8 a);  // 0x001eed88: definition moved into src/anon/unit_001
 f32 func_001eef90(u8 a);  // 0x001eef90: definition moved into src/anon/unit_001ec098.cpp
 // ---- 00229120
 void sa__MUSICAL_SCORE_BASE__create(u8*, s32);  // to_1391c8_arg11
-u32 func_00224860(void);  // get_global_36daf4
+u32 sa__MUSICAL__getSuccessNg(void);  // get_global_36daf4
 u32 func_0022b9e0(void);
 u32 func_0022b720(void);
 void dk__Sprite__create(u8*, s32, u32, u32, s32, s32);
@@ -213,26 +213,26 @@ void func_001396b0(u8*);
 void func_0031a260(u8*, s32);
 struct S229 { u8 pad[392]; s32 f392; u32 f396; u32 f400; };
 static inline void init229(S229* s, u32 x, u32 y) { dk__Sprite__create((u8*)s, 2800, x, y, 21, 11); s->f396 = 0; s->f392 = 22; }
-void func_00229120(u8* p);  // 00229120: moved to src/sasa/musical_score.cpp (linked unit)
+void sa__MUSICAL_SCORE1__init(u8* p);  // 00229120: moved to src/sasa/musical_score.cpp (linked unit)
 // ---- 0022cae8
 s32 sa__EVENT__checkStart(s16);
 s32 sa__EVENT__isJumpMode(s16);  // flag_query_by_index
 u32 sa__EVENT__getEventPriority(void);  // limit_15000_or_25000
 u8* func_00102c18(s32, u32, void*);
-void func_0022cba0(void);
-void func_0022cc08(void);
+void sa__EVENT__vibTask(void);
+void sa__EVENT__vibTaskFinalizer(void);
 u32 func_001050c8(void);
 u8* func_001063c0(s32, u32);
 void func_0023cd68(u8*);
 void YI__VIBRATION__Create(u8*);
-void func_0022cae8(u8* p);  // 0022cae8: moved to src/sasa/event_layout.cpp (linked unit)
+void sa__EVENT__set_bin_vib_data(u8* p);  // 0022cae8: moved to src/sasa/event_layout.cpp (linked unit)
 // ---- 00249098 / 002b6418
 s32 func_002892f8(u32);
 s32 func_0028acc8(u32);
 void func_00288e88(u32);
 extern u32 D_0035ed4c;
 extern u32 D_0035ed50;
-void func_00249098(void);  // 0x00249098: definition moved into src/anon/unit_00247ff0.cpp
+void mumi_clear_select_items(void);  // 0x00249098: definition moved into src/anon/unit_00247ff0.cpp
 extern u32 D_0035f64c;
 extern u32 D_0035f650;
 void func_002b6418(void);  // 0x002b6418: definition moved into src/anon/unit_002b60e8.cpp
@@ -242,7 +242,7 @@ extern u32 D_0035f3d4;
 extern u32 D_0035f100;
 void func_0028d980(u8*, u32, s32, s32, u32, u32, s32, s32, s32);
 u32 func_00192048(s32);
-void func_0026e140(s32 i, u32 b, s32 c);  // 0x0026e140: definition moved into src/anon/unit_0026c450.cpp
+void Tz__Selector__CreateSeq(s32 i, u32 b, s32 c);  // 0x0026e140: definition moved into src/anon/unit_0026c450.cpp
 // ---- 0027a7e0
 u8* func_00257770(void);
 s32 func_00287bc0(void);

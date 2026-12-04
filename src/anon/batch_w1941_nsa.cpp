@@ -83,7 +83,7 @@ s32 func_00180cd0(Obj1941*);
 void func_0011c4b0(void*);
 void YS__MOTION__make_ik_adjust(Obj1941*, E1941*);
 void YS__MOTION__check_ik(Obj1941*, E1941*);
-s32 func_001b0580(void*);
+s32 YS__LOOKAT__make_to_face(void*);
 void func_0011c6a8(f32, void*, s32, s32, s32, s32, E1941*, s32);
 void func_0011c4e8(f32, void*, s32, s32, s32, E1941*, s32);
 // 0017fba0: moved to src/yasui/libys/motion.cpp
@@ -96,6 +96,6 @@ s32 YS__OBJ__is_exist(Tgt1941*);
 f32 func_001cbf50(f32);
 f32 cosf(f32);
 f32 sinf(f32);
-s32 func_001cad60(Ob1941* self);  // 0x001cad60: definition moved into src/anon/unit_001ca8e0.cpp
+s32 YS__PRIZEEFFECT_PO__phase_get_po06_rot(Ob1941* self);  // 0x001cad60: definition moved into src/anon/unit_001ca8e0.cpp
 
 }

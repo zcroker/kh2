@@ -37,10 +37,10 @@ f32 fabsf(f32);
 Obj_b* func_001b6d70(u16);
 void func_001b6d88(Obj_b*, s32);
 void func_001b8bf8(Cmd_b*, s32);
-void func_001b8c70(Cmd_b*, s32);
+void YS__WORLDFLAG__CodeParser(Cmd_b*, s32);
 void func_001c3670(u16);
 void func_001c36e8(u16);
-void func_001c8ec0(u16);
+void YS__DARKNESS__Set(u16);
 extern u8 D_0032fcc9;
 extern u8 D_01d48d94;
 

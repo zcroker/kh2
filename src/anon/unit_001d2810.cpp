@@ -19,7 +19,7 @@
 // ---- 001d2810 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n001d2810 {
 extern u8 D_00352668 asm("D_00352668");
-u32 func_001a4db0(u32, u32, u32, u32) asm("_Z13func_001a4db0jjjj");
+u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 D_00352678 asm("D_00352678");
 u32 func_001d2810(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d2810jjjj");
 u32 func_001d2810(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -27,7 +27,7 @@ u32 func_001d2810(u32 a0, u32 a1, u32 a2, u32 a3) {
     r6 = (u32)((s32)0u + (100));
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
-    r2 = func_001a4db0(r4, r5, r6, r7);
+    r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&D_00352678;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     *(u32*)&D_00352668 = r16;
@@ -38,15 +38,15 @@ u32 func_001d2810(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001d2850 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n001d2850 {
 extern u8 D_00352668 asm("D_00352668");
-u32 func_001a4db0(u32, u32, u32, u32) asm("_Z13func_001a4db0jjjj");
+u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 D_00352678 asm("D_00352678");
-u32 func_001d2850(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d2850jjjj");
-u32 func_001d2850(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_HE__PRIZE_HE(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__PRIZE_HE__PRIZE_HEjjjj");
+u32 YS__PRIZE_HE__PRIZE_HE(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (100));
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
-    r2 = func_001a4db0(r4, r5, r6, r7);
+    r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&D_00352678;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     *(u32*)&D_00352668 = r16;
@@ -138,10 +138,10 @@ struct PoolI {
     PoolI() { func_00134668(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
-void func_001a5990(u8*, f32, s32) asm("func_001a5990");
+void YS__PRIZE__CheckGetGauge(u8*, f32, s32) asm("YS__PRIZE__CheckGetGauge");
 void func_001d29a0(u8* a, u8* b) asm("func_001d29a0");
 void func_001d29a0(u8* a, u8* b) {
-    func_001a5990(b, 1.0f, 0);
+    YS__PRIZE__CheckGetGauge(b, 1.0f, 0);
 }
 }  // namespace n001d29a0
 
@@ -312,8 +312,8 @@ void YS__ACTION_LM_DOLPHIN__control(void* a0, Obj1d2* o) {
 namespace n001d2e28 {
 extern u8  D_00350000 asm("D_00350000");
 void kn__MotionPrototype0__calcLimitValue(u32, u32, f32, f32) asm("_Z36kn__MotionPrototype0__calcLimitValuejjff");
-void* func_001d2e28(void* a0, u32 a1, u32 a2) asm("_Z13func_001d2e28Pvjj");
-void* func_001d2e28(void* a0, u32 a1, u32 a2) {
+void* YS__ACTION_LM_DOLPHIN__calc_movement(void* a0, u32 a1, u32 a2) asm("_Z36YS__ACTION_LM_DOLPHIN__calc_movementPvjj");
+void* YS__ACTION_LM_DOLPHIN__calc_movement(void* a0, u32 a1, u32 a2) {
     (void)a1;
     u8* t6 = *(u8**)((u8*)&D_00350000 + 8496u);
     f32 f12 = *(f32*)(t6 + 236);

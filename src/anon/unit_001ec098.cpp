@@ -524,8 +524,8 @@ extern s32 D_01d9ea9c asm("D_01d9ea9c");
 extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 extern f32 D_01d9e360[] asm("D_01d9e360");
 /*TARGET 001ed140*/
-void func_001ed140(u8* p, A1ed140* __restrict a, B1ed140* b) asm("func_001ed140");
-void func_001ed140(u8* p, A1ed140* __restrict a, B1ed140* b) {
+void pppRandFV(u8* p, A1ed140* __restrict a, B1ed140* b) asm("pppRandFV");
+void pppRandFV(u8* p, A1ed140* __restrict a, B1ed140* b) {
     f32* base;
     f32* d;
     if (D_01d9ea9c != 0) return;
@@ -578,10 +578,10 @@ f32 func_001ed2d8(f32, f32) asm("func_001ed2d8");
 /*TARGET 001ed2e0*/
 // 0x001bcf80: definition moved into src/anon/unit_001bc568.cpp
 
-void func_001ed2e0(u8* o, W1573_RandArg* __restrict__ s, W1573_T1* t) asm("func_001ed2e0");
+void pppRandUpFV(u8* o, W1573_RandArg* __restrict__ s, W1573_T1* t) asm("pppRandUpFV");
 // 0x001bcf80: definition moved into src/anon/unit_001bc568.cpp
 
-void func_001ed2e0(u8* o, W1573_RandArg* __restrict__ s, W1573_T1* t)
+void pppRandUpFV(u8* o, W1573_RandArg* __restrict__ s, W1573_T1* t)
 {
     W1573_FU* pr;
     f32* d;
@@ -628,8 +628,8 @@ extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 extern f32 D_01d9e360[] asm("D_01d9e360");
 f32 func_001ed488(f32, f32) asm("func_001ed488");
 /*TARGET 001ed490*/
-void func_001ed490(u8* o, W1573_RandArg* __restrict__ s, W1573_T1* t) asm("func_001ed490");
-void func_001ed490(u8* o, W1573_RandArg* __restrict__ s, W1573_T1* t)
+void pppRandDownFV(u8* o, W1573_RandArg* __restrict__ s, W1573_T1* t) asm("pppRandDownFV");
+void pppRandDownFV(u8* o, W1573_RandArg* __restrict__ s, W1573_T1* t)
 {
     W1573_FU* pr;
     f32* d;
@@ -688,9 +688,9 @@ extern s32 D_01d9e360[] asm("D_01d9e360");
 s32 func_001ed638(f32, void*) asm("func_001ed638");
 /*TARGET 001ed658*/
 // int_float_mul_sub
-void func_001ed658(u8* o, JEnt278* e, JRef278* r) asm("func_001ed658");
+void pppRandIV(u8* o, JEnt278* e, JRef278* r) asm("pppRandIV");
 // int_float_mul_sub
-void func_001ed658(u8* o, JEnt278* e, JRef278* r) {
+void pppRandIV(u8* o, JEnt278* e, JRef278* r) {
     if (D_01d9ea9c) return;
     if (D_01d9e6e0->bits & 0xff0000ff00ULL) return;
     if (e->id != ((JOwn278*)o)->id) return;
@@ -737,9 +737,9 @@ union FU { f32 f; s32 i; };
 s32 func_001ed7d8(void*, f32) asm("func_001ed7d8");
 /*TARGET 001ed7f0*/
 // int_float_mul_m1_b
-void func_001ed7f0(u8* o, S1* s, T1* t) asm("func_001ed7f0");
+void pppRandUpIV(u8* o, S1* s, T1* t) asm("pppRandUpIV");
 // int_float_mul_m1_b
-void func_001ed7f0(u8* o, S1* s, T1* t)
+void pppRandUpIV(u8* o, S1* s, T1* t)
 {
     if (D_01d9ea9c) return;
     if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
@@ -784,8 +784,8 @@ struct P2_w1568_ed990 { u8 pad[0xc]; s32* off; };
 union U_w1568_ed990 { f32 f; s32 v[3]; };
 struct Ent_w1568_ed990 { u8 pad[0xa0]; U_w1568_ed990 u; };
 /*TARGET 001ed990*/
-void func_001ed990(u8* obj, P1_w1568_ed990* p, P2_w1568_ed990* q) asm("func_001ed990");
-void func_001ed990(u8* obj, P1_w1568_ed990* p, P2_w1568_ed990* q)
+void pppRandDownIV(u8* obj, P1_w1568_ed990* p, P2_w1568_ed990* q) asm("pppRandDownIV");
+void pppRandDownIV(u8* obj, P1_w1568_ed990* p, P2_w1568_ed990* q)
 {
     if (D_01d9ea9c != 0) return;
     if (*(u64*)(D_01d9e6e0 + 0xa8) & 0xff0000ff00ULL) return;
@@ -844,9 +844,9 @@ extern u8 D_01d9e360[] asm("D_01d9e360");
 u8 func_001edb18(s32, f32) asm("func_001edb18");
 /*TARGET 001edb48*/
 // fix16_mul_e
-void func_001edb48(u8* a0, W283_Arg8* a1, u8* a2) asm("func_001edb48");
+void pppRandCV(u8* a0, W283_Arg8* a1, u8* a2) asm("pppRandCV");
 // fix16_mul_e
-void func_001edb48(u8* a0, W283_Arg8* a1, u8* a2) {
+void pppRandCV(u8* a0, W283_Arg8* a1, u8* a2) {
     if (D_01d9ea9c != 0) return;
     if ((*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) != 0) return;
     if (a1->id != *(s32*)(a0 + 12)) return;
@@ -901,8 +901,8 @@ extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360[] asm("D_01d9e360");
 u8 func_001edce0(s32, f32) asm("func_001edce0");
 /*TARGET 001edd08*/
-void func_001edd08(u8* a0, W1572_Arg8* a1, u8* a2) asm("func_001edd08");
-void func_001edd08(u8* a0, W1572_Arg8* a1, u8* a2) {
+void pppRandUpCV(u8* a0, W1572_Arg8* a1, u8* a2) asm("pppRandUpCV");
+void pppRandUpCV(u8* a0, W1572_Arg8* a1, u8* a2) {
     if (D_01d9ea9c != 0) return;
     if ((*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) != 0) return;
     if (a1->id != *(s32*)(a0 + 12)) return;
@@ -957,8 +957,8 @@ extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360[] asm("D_01d9e360");
 u8 func_001edea8(s32, f32) asm("func_001edea8");
 /*TARGET 001eded0*/
-void func_001eded0(u8* a0, W1572_Arg8* a1, u8* a2) asm("func_001eded0");
-void func_001eded0(u8* a0, W1572_Arg8* a1, u8* a2) {
+void pppRandDownCV(u8* a0, W1572_Arg8* a1, u8* a2) asm("pppRandDownCV");
+void pppRandDownCV(u8* a0, W1572_Arg8* a1, u8* a2) {
     if (D_01d9ea9c != 0) return;
     if ((*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) != 0) return;
     if (a1->id != *(s32*)(a0 + 12)) return;
@@ -1016,8 +1016,8 @@ extern u8 D_01d9e360[] asm("D_01d9e360");
 // fix8_mul_e
 u16 func_001ee070(s32, f32) asm("func_001ee070");
 /*TARGET 001ee0a0*/
-void func_001ee0a0(u8* a0, W283_Arg16* a1, u8* a2) asm("func_001ee0a0");
-void func_001ee0a0(u8* a0, W283_Arg16* a1, u8* a2) {
+void pppRandHCV(u8* a0, W283_Arg16* a1, u8* a2) asm("pppRandHCV");
+void pppRandHCV(u8* a0, W283_Arg16* a1, u8* a2) {
     if (D_01d9ea9c != 0) return;
     if ((*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) != 0) return;
     if (a1->id != *(s32*)(a0 + 12)) return;
@@ -1072,8 +1072,8 @@ extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360[] asm("D_01d9e360");
 u16 func_001ee238(s32, f32) asm("func_001ee238");
 /*TARGET 001ee260*/
-void func_001ee260(u8* a0, W1572_Arg16* a1, u8* a2) asm("func_001ee260");
-void func_001ee260(u8* a0, W1572_Arg16* a1, u8* a2) {
+void pppRandUpHCV(u8* a0, W1572_Arg16* a1, u8* a2) asm("pppRandUpHCV");
+void pppRandUpHCV(u8* a0, W1572_Arg16* a1, u8* a2) {
     if (D_01d9ea9c != 0) return;
     if ((*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) != 0) return;
     if (a1->id != *(s32*)(a0 + 12)) return;
@@ -1128,8 +1128,8 @@ extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8 D_01d9e360[] asm("D_01d9e360");
 u16 func_001ee400(s32, f32) asm("func_001ee400");
 /*TARGET 001ee428*/
-void func_001ee428(u8* a0, W1572_Arg16* a1, u8* a2) asm("func_001ee428");
-void func_001ee428(u8* a0, W1572_Arg16* a1, u8* a2) {
+void pppRandDownHCV(u8* a0, W1572_Arg16* a1, u8* a2) asm("pppRandDownHCV");
+void pppRandDownHCV(u8* a0, W1572_Arg16* a1, u8* a2) {
     if (D_01d9ea9c != 0) return;
     if ((*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) != 0) return;
     if (a1->id != *(s32*)(a0 + 12)) return;
@@ -1201,8 +1201,8 @@ extern W1835V3 D_01d9e360 asm("D_01d9e360");
 f32 func_001ee5d8(u8) asm("func_001ee5d8");
 f32 func_001ee5c8(f32, f32) asm("func_001ee5c8");
 /*TARGET 001ee670*/
-void func_001ee670(W1835Obj* self, W1835Src* p, W1835Idx* q) asm("func_001ee670");
-void func_001ee670(W1835Obj* self, W1835Src* p, W1835Idx* q) {
+void pppSRandFV(W1835Obj* self, W1835Src* p, W1835Idx* q) asm("pppSRandFV");
+void pppSRandFV(W1835Obj* self, W1835Src* p, W1835Idx* q) {
     f32* t;
     W1835V3* d;
     if (D_01d9ea9c != 0) return;
@@ -1263,8 +1263,8 @@ extern W1835V3 D_01d9e360 asm("D_01d9e360");
 f32 func_001ee7a8(u8) asm("func_001ee7a8");
 f32 func_001ee7a0(f32, f32) asm("func_001ee7a0");
 /*TARGET 001ee850*/
-void func_001ee850(W1835Obj* self, W1835Src* p, W1835Idx* q) asm("func_001ee850");
-void func_001ee850(W1835Obj* self, W1835Src* p, W1835Idx* q) {
+void pppSRandUpFV(W1835Obj* self, W1835Src* p, W1835Idx* q) asm("pppSRandUpFV");
+void pppSRandUpFV(W1835Obj* self, W1835Src* p, W1835Idx* q) {
     f32* t;
     W1835V3* d;
     if (D_01d9ea9c != 0) return;
@@ -1326,8 +1326,8 @@ extern W1835V3 D_01d9e360 asm("D_01d9e360");
 f32 func_001ee988(u8) asm("func_001ee988");
 f32 func_001ee980(f32, f32) asm("func_001ee980");
 /*TARGET 001eea30*/
-void func_001eea30(W1835Obj* self, W1835Src* p, W1835Idx* q) asm("func_001eea30");
-void func_001eea30(W1835Obj* self, W1835Src* p, W1835Idx* q) {
+void pppSRandDownFV(W1835Obj* self, W1835Src* p, W1835Idx* q) asm("pppSRandDownFV");
+void pppSRandDownFV(W1835Obj* self, W1835Src* p, W1835Idx* q) {
     f32* t;
     W1835V3* d;
     if (D_01d9ea9c != 0) return;
@@ -1399,9 +1399,9 @@ f32 func_001eeb90(u8) asm("func_001eeb90");
 s8 func_001eeb60(s8, f32) asm("func_001eeb60");
 /*TARGET 001eec28*/
 // fix8_mul_sub
-void func_001eec28(u8* base, const W264In8* in, u8* desc) asm("func_001eec28");
+void pppSRandCV(u8* base, const W264In8* in, u8* desc) asm("pppSRandCV");
 // fix8_mul_sub
-void func_001eec28(u8* base, const W264In8* in, u8* desc)
+void pppSRandCV(u8* base, const W264In8* in, u8* desc)
 {
     if (D_01d9ea9c) return;
     if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
@@ -1474,9 +1474,9 @@ f32 func_001eed88(u8) asm("func_001eed88");
 s8 func_001eed60(s8, f32) asm("func_001eed60");
 /*TARGET 001eee30*/
 // fix8_mul_b
-void func_001eee30(u8* base, const W264In8* in, u8* desc) asm("func_001eee30");
+void pppSRandUpCV(u8* base, const W264In8* in, u8* desc) asm("pppSRandUpCV");
 // fix8_mul_b
-void func_001eee30(u8* base, const W264In8* in, u8* desc)
+void pppSRandUpCV(u8* base, const W264In8* in, u8* desc)
 {
     if (D_01d9ea9c) return;
     if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
@@ -1552,8 +1552,8 @@ extern u8 D_01d9e360[] asm("D_01d9e360");
 f32 func_001eef90(u8) asm("func_001eef90");
 s8 func_001eef68(s32, f32) asm("func_001eef68");
 /*TARGET 001ef038*/
-void func_001ef038(u8* a0, W1840Arg8* a1, u8* a2) asm("func_001ef038");
-void func_001ef038(u8* a0, W1840Arg8* a1, u8* a2) {
+void pppSRandDownCV(u8* a0, W1840Arg8* a1, u8* a2) asm("pppSRandDownCV");
+void pppSRandDownCV(u8* a0, W1840Arg8* a1, u8* a2) {
     if (D_01d9ea9c != 0) return;
     if ((*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) != 0) return;
     if (a1->id != *(s32*)(a0 + 12)) return;
@@ -1621,9 +1621,9 @@ f32 func_001ef1a0(u8) asm("func_001ef1a0");
 s16 func_001ef170(s16, f32) asm("func_001ef170");
 /*TARGET 001ef238*/
 // fix16_mul_sub
-void func_001ef238(u8* base, const W264In16* in, u8* desc) asm("func_001ef238");
+void pppSRandHCV(u8* base, const W264In16* in, u8* desc) asm("pppSRandHCV");
 // fix16_mul_sub
-void func_001ef238(u8* base, const W264In16* in, u8* desc)
+void pppSRandHCV(u8* base, const W264In16* in, u8* desc)
 {
     if (D_01d9ea9c) return;
     if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
@@ -1702,9 +1702,9 @@ f32 func_001ef398(u8) asm("func_001ef398");
 s8 func_001ef370(s16, f32) asm("func_001ef370");
 /*TARGET 001ef440*/
 // fix16_mul_b
-void func_001ef440(u8* base, const W264In16* in, u8* desc) asm("func_001ef440");
+void pppSRandUpHCV(u8* base, const W264In16* in, u8* desc) asm("pppSRandUpHCV");
 // fix16_mul_b
-void func_001ef440(u8* base, const W264In16* in, u8* desc)
+void pppSRandUpHCV(u8* base, const W264In16* in, u8* desc)
 {
     if (D_01d9ea9c) return;
     if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
@@ -1784,9 +1784,9 @@ f32 func_001ef5a0(u8) asm("func_001ef5a0");
 s8 func_001ef578(s16, f32) asm("func_001ef578");
 /*TARGET 001ef648*/
 // fix16_mul
-void func_001ef648(u8* base, const W264In16* in, u8* desc) asm("func_001ef648");
+void pppSRandDownHCV(u8* base, const W264In16* in, u8* desc) asm("pppSRandDownHCV");
 // fix16_mul
-void func_001ef648(u8* base, const W264In16* in, u8* desc)
+void pppSRandDownHCV(u8* base, const W264In16* in, u8* desc)
 {
     if (D_01d9ea9c) return;
     if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;

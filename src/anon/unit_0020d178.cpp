@@ -15,7 +15,7 @@
 
 // 0020d178 (was src/anon/tiny_wrappers_more.cpp)
 namespace n0020d178 {
-u32 func_001e7230(u32, u32, u32, u32) asm("_Z13func_001e7230jjjj");
+u32 pppMemClear(u32, u32, u32, u32) asm("_Z11pppMemClearjjjj");
 /*TARGET 0020d178*/
 // 0x001f4fe0: definition moved into src/anon/unit_001f45f8.cpp
 
@@ -23,7 +23,7 @@ u32 pppSnoScaleAllCon(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17pppSnoScaleAllCon
 // 0x001f4fe0: definition moved into src/anon/unit_001f45f8.cpp
 
 u32 pppSnoScaleAllCon(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001e7230(((u32)(((u32)(a0) + (u32)(((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a1) + 12u)))) + 0u)))))) + 160u), 0x0000003cu, a2, a3);
+    return pppMemClear(((u32)(((u32)(a0) + (u32)(((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a1) + 12u)))) + 0u)))))) + 160u), 0x0000003cu, a2, a3);
 }
 }  // namespace n0020d178
 

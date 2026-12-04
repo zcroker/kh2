@@ -70,6 +70,6 @@ void sceGsSetDefLoadImage(u8* p, u32 a, s32 b, u32 c, s32 d, s32 e, s32 f, s32 g
 void func_00222aa8(s32 a, s32 b, u8* p, f32 x);
 void func_0020e7a8(u8* p, s32 a, s32 b, s32 c);
 void func_00222d40(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, s32 b);
-void func_001f7180(u8* o, F7Req* r, F7Ctx* c);  // 0x001f7180: definition moved into src/anon/unit_001f7010.cpp
-void func_001f7660(u8* o, F7Req* r, F7Ctx* c);  // 0x001f7660: definition moved into src/anon/unit_001f7010.cpp
+void pppKeMdlTfdDraw(u8* o, F7Req* r, F7Ctx* c);  // 0x001f7180: definition moved into src/anon/unit_001f7010.cpp
+void pppKeMdlTfd2Draw(u8* o, F7Req* r, F7Ctx* c);  // 0x001f7660: definition moved into src/anon/unit_001f7010.cpp
 }

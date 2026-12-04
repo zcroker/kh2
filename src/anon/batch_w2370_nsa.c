@@ -20,7 +20,7 @@ typedef struct VifPkt_w2370 {
 typedef struct { u8 d[48]; } VifItem_w2370;
 typedef struct { VifPkt_w2370* pkt; u8 count; } VifOwner_w2370;
 
-void func_00221e28(VifOwner_w2370* o);  // 0x00221e28: definition moved into src/anon/unit_00221e28.cpp
+void KeThBP_Init(VifOwner_w2370* o);  // 0x00221e28: definition moved into src/anon/unit_00221e28.cpp
 
 /* ---- 001fc5b8 (partMng) ---- */
 typedef unsigned int u128_w2370 __attribute__((mode(TI)));
@@ -35,7 +35,7 @@ typedef struct {
 typedef struct { u8 pad[0xc]; s32* offs; } PartCmd_w2370;
 extern PartEnt_w2370* D_01d9ea94;
 extern u128_w2370 D_0035da80;
-void func_001e8fe0(void*, PVec_w2370*);
+void pppGetRotMatrixXYZ(void*, PVec_w2370*);
 
 /* Moves entry 0 to entry 1's position, passing the move delta on. */
-void func_001fc5b8(u8* base, s32 a1, PartCmd_w2370* cmd);  // 0x001fc5b8: definition moved into src/anon/unit_001fb350.cpp
+void pppKeMatSN(u8* base, s32 a1, PartCmd_w2370* cmd);  // 0x001fc5b8: definition moved into src/anon/unit_001fb350.cpp

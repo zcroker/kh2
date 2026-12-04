@@ -4,7 +4,7 @@ extern "C" {
 
 u8* func_002a9d68();
 extern u8* D_0035f610;
-u8* func_001a82b0(u8*);
+u8* YS__TREASURE__TABLE__Each(u8*);
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8);
 
 // Walks every entry and checks that each one selected (not hidden, kind not 0 or 0x800, matching key

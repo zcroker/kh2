@@ -168,10 +168,10 @@ u32 func_00236560() asm("_Z13func_00236560v");
 /*TARGET 00236410*/
 // 0x00233580: definition moved into src/anon/unit_00232f08.cpp
 
-u32 func_00236410(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00236410jjjj");
+u32 YI__IMAGE__SetTexBP(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YI__IMAGE__SetTexBPjjjj");
 // 0x00233580: definition moved into src/anon/unit_00232f08.cpp
 
-u32 func_00236410(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_set4_then_call
+u32 YI__IMAGE__SetTexBP(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_set4_then_call
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     *(u32*)((u32)r4 + (s32)(4)) = r5;
     return func_00236560();
@@ -182,8 +182,8 @@ u32 func_00236410(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_set4_then_call
 namespace n00236428 {
 u32 func_00236560() asm("_Z13func_00236560v");
 /*TARGET 00236428*/
-u32 func_00236428(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00236428jjjj");
-u32 func_00236428(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_set32_then_call
+u32 YI__IMAGE__SetClutBP(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YI__IMAGE__SetClutBPjjjj");
+u32 YI__IMAGE__SetClutBP(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_set32_then_call
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     *(u32*)((u32)r4 + (s32)(32)) = r5;
     return func_00236560();
@@ -230,10 +230,10 @@ namespace n00236490 {
 /*TARGET 00236490*/
 // 0x00233a18: definition moved into src/anon/unit_002335e8.cpp
 
-u32 func_00236490(void* a0) asm("_Z13func_00236490Pv");
+u32 YI__IMAGE__GetTexSize(void* a0) asm("_Z21YI__IMAGE__GetTexSizePv");
 // 0x00233a18: definition moved into src/anon/unit_002335e8.cpp
 
-u32 func_00236490(void* a0) {
+u32 YI__IMAGE__GetTexSize(void* a0) {
     s32 key;
     s32 i;
     DivEntry* p;
@@ -265,8 +265,8 @@ u32 func_00236490(void* a0) {
 // 002364f8 (was src/anon/auto80_199_queue.cpp)
 namespace n002364f8 {
 /*TARGET 002364f8*/
-u32 func_002364f8(void* a0) asm("_Z13func_002364f8Pv");
-u32 func_002364f8(void* a0) {
+u32 YI__IMAGE__GetClutSize(void* a0) asm("_Z22YI__IMAGE__GetClutSizePv");
+u32 YI__IMAGE__GetClutSize(void* a0) {
     s32 key;
     s32 i;
     DivEntry* p;
@@ -372,10 +372,10 @@ extern char D_0035e3f0[] asm("D_0035e3f0");
 /*TARGET 002367a0*/
 // 0x00234590: definition moved into src/anon/unit_002335e8.cpp
 
-void func_002367a0(void) asm("func_002367a0");
+void YI__IMAGE__ResetGS(void) asm("YI__IMAGE__ResetGS");
 // 0x00234590: definition moved into src/anon/unit_002335e8.cpp
 
-void func_002367a0(void) {
+void YI__IMAGE__ResetGS(void) {
     sceDmaSend(sceDmaGetChan(2), D_0035e3f0);
 }
 }  // namespace n002367a0
@@ -386,8 +386,8 @@ namespace n002367c8 {
 
 void sceGsExecLoadImage(u8*, u32) asm("sceGsExecLoadImage");
 /*TARGET 002367c8*/
-void func_002367c8(u8* p) asm("func_002367c8");
-void func_002367c8(u8* p) {  // obj_dispatch_bitfield64
+void YI__IMAGE__InitLoadImage(u8* p) asm("YI__IMAGE__InitLoadImage");
+void YI__IMAGE__InitLoadImage(u8* p) {  // obj_dispatch_bitfield64
     if (((s32)(*(s64*)(p + 48) >> 32) & 1) == 0) sceGsExecLoadImage(p + 64, *(u32*)(p + 56));
     if (((*(u64*)(p + 48) >> 33) & 1) == 0) sceGsExecLoadImage(p + 160, *(u32*)(p + 60));
 }
@@ -578,7 +578,7 @@ struct W1886Ent { s32 off; s32 pad; };
 struct W1886Res { u8 pad[6]; s8 flag; u8 pad2; s32 entOff; s32 n; };
 struct W1886Menu { u8 pad[4]; u32 heap; W1886Res* res; W1886Ent* ents; s32 n; W1886Gra* gra; };
 void YI__IMAGE__Init(W1886GDst* d, W1886GSrc* s) asm("YI__IMAGE__Init");
-void func_002367c8(W1886Gra*) asm("func_002367c8");
+void YI__IMAGE__InitLoadImage(W1886Gra*) asm("YI__IMAGE__InitLoadImage");
 void W1886_SetGraRes(W1886Menu* m, W1886Res* r, u32 heap) asm("_ZN2Tz9MenuBasic9SetGraResEz");
 /*TARGET 00236a58*/
 void W1886_SetGraRes(W1886Menu* m, W1886Res* r, u32 heap) asm("_ZN2Tz9MenuBasic9SetGraResEz");
@@ -593,7 +593,7 @@ void W1886_SetGraRes(W1886Menu* m, W1886Res* r, u32 heap)
     m->gra = new (m->heap) W1886Gra[m->n];
     for (i = 0; i < m->n; i++) {
         YI__IMAGE__Init((W1886GDst*)&m->gra[i], (W1886GSrc*)((u8*)r + m->ents[i].off));
-        func_002367c8(&m->gra[i]);
+        YI__IMAGE__InitLoadImage(&m->gra[i]);
         if (r->flag) m->gra[i].setFlag();
     }
 }
@@ -601,7 +601,7 @@ void W1886_SetGraRes(W1886Menu* m, W1886Res* r, u32 heap)
 
 // 00236bb8 (was src/anon/batch_w52.cpp)
 namespace n00236bb8 {
-void func_002367c8(u8*) asm("func_002367c8");
+void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 // 0x00232070: definition moved into src/anon/unit_00231500.cpp
 
 void YI__IMAGE__ClutGray(u8*, f32) asm("YI__IMAGE__ClutGray");
@@ -611,7 +611,7 @@ void func_00236bb8(u8* p, f32 f) {
     s32 i;
     for (i = 0; i < *(s32*)(p + 16); i++) {
         YI__IMAGE__ClutGray(*(u8**)(p + 20) + i * 416, f);
-        func_002367c8(*(u8**)(p + 20) + i * 416);  // obj_dispatch_bitfield64
+        YI__IMAGE__InitLoadImage(*(u8**)(p + 20) + i * 416);  // obj_dispatch_bitfield64
     }
 }
 }  // namespace n00236bb8

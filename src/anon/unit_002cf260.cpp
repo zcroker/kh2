@@ -450,7 +450,7 @@ void g2cfb30_set(void*, u32, s32) asm("_Z16wtarget_002cf280jjjj");
 Obj2cfb30* func_002cf4a8(Ent2cfb30*) asm("func_002cf4a8");
 Obj2cfb30* func_0016f000(s32, V2cfb30*, f32) asm("func_0016f000");
 void g2cfb30_set_balloon(Obj2cfb30*, Obj2cfb30*) asm("_ZN2Ti18MGHachimitsuGopher11set_balloonEPNS_5MGObjE");
-void func_001cbcf0(V2cfb30*, V2cfb30*, s32) asm("func_001cbcf0");
+void YS__PRIZE_PO__Appear(V2cfb30*, V2cfb30*, s32) asm("YS__PRIZE_PO__Appear");
 s32 g2cfb30_type(void) asm("_ZN2Ti8MiniGame4typeEv");
 Rec2cfb30* func_002e3260(s32, s32, u16) asm("func_002e3260");
 s32 g2cfb30_001c0d38s(Obj2cfb30*, Obj2cfb30*, s32, s32) asm("_Z15YS__OBJ__attachjjjj");
@@ -492,7 +492,7 @@ void func_002cfb30(void)
         if (g2cfb30_check(e->lflag, 4)) {
             V2cfb30 pos(e->item->px, e->item->py, e->item->pz, 0.0f);
             V2cfb30 rot(e->item->rx, -e->item->ry, -e->item->rz, 0.0f);
-            func_001cbcf0(&pos, &rot, e->arg);
+            YS__PRIZE_PO__Appear(&pos, &rot, e->arg);
         } else {
             Obj2cfb30* owner = func_002cf4a8(e);
             if (e->item->kind == 1631) {
@@ -903,7 +903,7 @@ typedef void (*GetBoundsFn1337)(Model1337*, BoxVec1337*, BoxVec1337*);
 s32 JmInfo_GetCharaData(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 s32 func_0016f6f8(s32) asm("func_0016f6f8");
 void YS__OBJDATA__clear(ObjData1337*) asm("YS__OBJDATA__clear");
-void func_001a92d8(ObjData1337*, s32, s32) asm("func_001a92d8");
+void YS__OBJDATA__set(ObjData1337*, s32, s32) asm("YS__OBJDATA__set");
 Model1337* ObjData_get_knm(ObjData1337*) asm("_ZN2YS7OBJDATA7get_knmEv");
 void ObjData_free(ObjData1337*) asm("_ZN2YS7OBJDATA4freeEv");
 void Aabbox_ctor(Box1337*, const BoxVec1337*, const BoxVec1337*) asm("_ZN2dk6AabboxC1ERKN2kn7FVectorES4_");
@@ -919,7 +919,7 @@ Box1337* func_002d0718(Box1337* out, s32* chara) {
         s32 id = *chara;
         Model1337* m;
         YS__OBJDATA__clear(&u.m.obj);
-        func_001a92d8(&u.m.obj, id, data);
+        YS__OBJDATA__set(&u.m.obj, id, data);
         m = ObjData_get_knm(&u.m.obj);
         ((GetBoundsFn1337)m->vtbl[4])(m, &u.m.mn, &u.m.mx);
         u.m.mn.y = -u.m.mn.y;
@@ -1473,7 +1473,7 @@ void MiniGame_make_data_path_W1656(W1656Oarashi* p, char* out, const char* name)
 s32 CACHE_BUFF_Alloc_W1656(const char* path, s32 n) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 W1656Res* bar_find_nth(s32 h, s32 kind, s32 idx) asm("bar_find_nth");
 W1656Cfg* MGOarashi_config_W1656(W1656Oarashi* p) asm("_ZN2Ti9MGOarashi6configEv");
-void func_001ca8f8(f32 a, f32 b) asm("func_001ca8f8");
+void YS__PRIZEEFFECT_PO__set_get_param(f32 a, f32 b) asm("YS__PRIZEEFFECT_PO__set_get_param");
 void Afp_getCount_W1656(s32 a) asm("_ZN2Ti3Afp8getCountEPv");
 s32 func_002e64b8(s32 a, s32 b) asm("func_002e64b8");
 void getFieldMode_W1656(void) asm("_Z12getFieldModev");
@@ -1516,7 +1516,7 @@ void func_002d12b0(W1656Oarashi* p, s32 id, s32 b)
     data = bar_find_nth(r, 42, 1)->data;
     bar_find_nth(r, 42, p->f104 + 2);
     p->f92 = bar_find_nth(r, 42, p->f104 + 2)->data;
-    func_001ca8f8(MGOarashi_config_W1656(p)->scale, z);
+    YS__PRIZEEFFECT_PO__set_get_param(MGOarashi_config_W1656(p)->scale, z);
     Afp_getCount_W1656(data);
     p->afp = func_002e64b8(0, data);
     getFieldMode_W1656();
@@ -1613,7 +1613,7 @@ void g2d1550_make_data_path(G2d1550*, char*, const char*) asm("_ZN2Ti8MiniGame14
 s32 g2d1550_Alloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 Ent2d1550* bar_find_nth(s32, s32, s32) asm("bar_find_nth");
 Cfg2d1550* g2d1550_config(G2d1550*) asm("_ZN2Ti9MGOarashi6configEv");
-void func_001ca8f8(f32, f32) asm("func_001ca8f8");
+void YS__PRIZEEFFECT_PO__set_get_param(f32, f32) asm("YS__PRIZEEFFECT_PO__set_get_param");
 void g2d1550_getCount(s32) asm("_ZN2Ti3Afp8getCountEPv");
 s32 func_002e64b8(s32, s32) asm("func_002e64b8");
 s32 g2d1550_getFieldMode(void) asm("_Z12getFieldModev");
@@ -1652,7 +1652,7 @@ void Ti__MGOarashi__MGOarashi(G2d1550* g, s32 id, s32 arg)
     s32 afp = bar_find_nth(bar, 42, 1)->data;
     bar_find_nth(bar, 42, g->id + 2);
     g->f92 = bar_find_nth(bar, 42, g->id + 2)->data;
-    func_001ca8f8(g2d1550_config(g)->f36, 0.0f);
+    YS__PRIZEEFFECT_PO__set_get_param(g2d1550_config(g)->f36, 0.0f);
     g2d1550_getCount(afp);
     g->afp = func_002e64b8(0, afp);
     g2d1550_getFieldMode();

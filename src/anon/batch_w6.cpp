@@ -34,7 +34,7 @@ void ys_area_read(void* task);  // 0x00169148: definition moved into src/anon/un
 void YS__MOTION__start_2(u32, u32, f32, f32);
 void YS__trap_sysobj_motion_start(u32* p);  // 0x00171150: definition moved into src/anon/unit_00170f58.cpp
 
-void func_001cfac0(u32, f32, f32, f32, f32);
+void YS__NMPLAYER__set_param(u32, f32, f32, f32, f32);
 struct S1a40 { u32* obj; f32 a, b, c, d; };
 void func_00171a40(S1a40* p);  // 0x00171a40: definition moved into src/anon/unit_00170f58.cpp
 
@@ -43,7 +43,7 @@ void func_00172f00(u32* p);  // 0x00172f00: definition moved into src/anon/unit_
 
 // 00178cf8: moved to src/yasui/libys/player.cpp
 
-u32 func_001a6a20(u32, u32);
+u32 YS__TEAMWORK__Alloc(u32, u32);
 void YS__trap_teamwork_alloc(u32* p);  // 0x0018fd10: definition moved into src/anon/unit_0018f140.cpp
 
 void YS__BTLOBJ__exec_reflect_default(u32, u32, u32, u32, f32);
@@ -61,7 +61,7 @@ extern u8 D_0034fa78;
 
 void YS__OBJ__prepare_jump_height(u32);
 void func_0016bd60(u32, u32);
-void func_001b27c0(u32, u32 a);  // 0x001b27c0: definition moved into src/anon/unit_001b2780.cpp
+void YS__ACTION_CARPET__jump_height(u32, u32 a);  // 0x001b27c0: definition moved into src/anon/unit_001b2780.cpp
 
 extern u8 D_003511c3;
 extern u8 D_003511c2;
@@ -72,7 +72,7 @@ extern u32* D_01d48cc4;
 extern u8 D_00320408;
 // 001b83f0: moved to src/anon/unit_001b82d8.cpp
 
-void func_001be4e0(u8*, u32);
+void YS__FIELD_COMMAND__set_side(u8*, u32);
 void func_002ba2e8(u32, u32);
 void func_001be4b0(u8* p);  // 0x001be4b0: definition moved into src/anon/unit_001bc568.cpp
 
@@ -86,7 +86,7 @@ u32 ys_can_end(void);  // 0x001c9d88: definition moved into src/yasui/libys/sacr
 
 // Increment a u16 counter, saturating at 999.
 extern u16 D_0032fafe[];
-void func_001d9820(s32 i);  // 0x001d9820: definition moved into src/anon/unit_001d7458.cpp
+void YS__BATTLE_REPORT__IncrementSummonCount(s32 i);  // 0x001d9820: definition moved into src/anon/unit_001d7458.cpp
 
 u32 YS__DATABUFF__Read(u32);
 extern u32 D_003528fc;
@@ -103,7 +103,7 @@ struct Pair { u32 a, b; };
 void func_001de690(u32);
 void func_001dced0(void);
 extern Pair D_01d9e348;
-void func_001de910(void);  // 0x001de910: definition moved into src/anon/unit_001ddcf0.cpp
+void ryj__PAX__Ensure(void);  // 0x001de910: definition moved into src/anon/unit_001ddcf0.cpp
 
 extern VObj* D_01d9e340;
 u32 func_001e0188(u32 a);  // 0x001e0188: definition moved into src/anon/unit_001deb58.cpp
@@ -112,15 +112,15 @@ u32 func_002fea18(void);
 // Seed the VU0 random generator.
 void func_0020e138(void);  // 0x0020e138: definition moved into src/anon/unit_0020dde8.cpp
 
-void func_00228bd8(VObj*);
+void sa__MUSICAL_GAUGE3__calcCursorPos(VObj*);
 void sa__MUSICAL_GAUGE3__update(VObj* o);  // 00228e28: moved to src/anon/unit_00228618.cpp (linked unit)
 
 void func_002344c0(u32, u32, u32, u32, u32);
 void func_00234720(u32 a, u32 b, u32 c, u32 d);  // 0x00234720: definition moved into src/anon/unit_002335e8.cpp
 
-void func_0023c728(u32*);
+void YI__LAYOUT__ChangeNumber(u32*);
 void func_0023c598(u32*);
-void func_0023c6f8(u32* p);  // 0x0023c6f8: definition moved into src/anon/unit_0023bc58.cpp
+void YI__LAYOUT__SetNumber(u32* p);  // 0x0023c6f8: definition moved into src/anon/unit_0023bc58.cpp
 
 void func_0023fc08(void);
 extern u32 D_0035ebe0;

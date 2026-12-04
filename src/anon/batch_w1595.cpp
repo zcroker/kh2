@@ -13,8 +13,8 @@ s32 func_00283b78(void);  // 0x00283b78: definition moved into src/anon/unit_002
 void func_001039f8();
 s32 func_00139d78(void*);
 s32 func_0028acc8(void*);
-void func_0024ffe0();
-void func_00250130();
+void Tz__LMMU__CtrlTop();
+void lmmu_ctrl_sel();
 void func_00252ba8();
 void func_00252bf0();
 void func_00252c20();
@@ -45,5 +45,5 @@ s32 func_00281388(s32);
 u32 func_002814b0(s32);
 extern s32 D_0035f010;
 
-void func_00254568(void);  // 0x00254568: definition moved into src/anon/unit_00254020.cpp
+void Tz__CmTop__SaveOrgInfo(void);  // 0x00254568: definition moved into src/anon/unit_00254020.cpp
 }

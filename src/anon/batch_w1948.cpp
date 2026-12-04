@@ -7,7 +7,7 @@ struct V1d65f8 {
         return *this;
     }
 } __attribute__((aligned(16)));
-void func_001a7610(unsigned int, unsigned int, unsigned int, float, float);
+void YS__BG__GetGroundPos(unsigned int, unsigned int, unsigned int, float, float);
 extern "C" {
 static inline V1d65f8 sub_1d65f8(const V1d65f8& a, const V1d65f8& b) {
     V1d65f8 r;
@@ -25,8 +25,8 @@ struct S1d65f8 { u8 p0[20]; u8 heap[4]; };
 struct T1d65f8 { u8 p0[2548]; T1d65f8* p9f4; };
 V1d65f8* YS__OBJ__get_pos(void*);
 void func_001c2858(void*, V1d65f8*, void*, void*);
-s32 func_001c28f8(void*, V1d65f8*, s32);
-O1d65f8* func_001db888(void*, s32, void*);
+s32 YS__MASSOBJ__APPEAR_ITER__exec(void*, V1d65f8*, s32);
+O1d65f8* YS__SIZEBLOCK__alloc(void*, s32, void*);
 void func_001dbc58(O1d65f8*, T1d65f8*, V1d65f8*, V1d65f8*);
 void func_001ce618(void);
 extern V1d65f8 D_01d5ba78;

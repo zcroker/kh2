@@ -25,7 +25,7 @@ extern s32 D_0035e364;
 extern s32 D_0035e36c;
 extern s32 D_0035e370;
 
-s32 func_00233e70(s32 id);  // 0x00233e70: definition moved into src/anon/unit_002335e8.cpp
+s32 YI__MCARD__Sync(s32 id);  // 0x00233e70: definition moved into src/anon/unit_002335e8.cpp
 
 /* 0019b3d0: first child node of type-6 owner whose info flag is clear and
    whose vtable slot 2 accepts arg. */

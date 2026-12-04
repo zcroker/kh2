@@ -25,7 +25,7 @@ void func_001a85b8(u32 a0, u32 a1, u32 a2) asm("func_001a85b8");
 void func_001a85b8(u32 a0, u32 a1, u32 a2) {
     func_001980d0(a0, a1, 8, a2);
     *(u32*)a0 = (u32)&D_003509c0;
-    u32 ok = func_00198738(a0, D_003509b0);
+    u32 ok = YS__STDOBJ__get_camera_data(a0, D_003509b0);
     *(u8*)(a0 + 2548) = (ok != 0);
     *(u32*)(a0 + 2552) = 0;
     *(u32*)(a0 + 1416) |= 0x200;
@@ -34,11 +34,11 @@ void func_001a85b8(u32 a0, u32 a1, u32 a2) {
 
 // 001a8618 (from src/anon/auto80_199_queue.cpp)
 namespace n001a8618 {
-void func_001a8618(u32 a0, u32 a1, u32 a2) asm("func_001a8618");
-void func_001a8618(u32 a0, u32 a1, u32 a2) {
+void YS__TREASURE_BOX__TREASURE_BOX(u32 a0, u32 a1, u32 a2) asm("YS__TREASURE_BOX__TREASURE_BOX");
+void YS__TREASURE_BOX__TREASURE_BOX(u32 a0, u32 a1, u32 a2) {
     func_001980d0(a0, a1, 8, a2);
     *(u32*)a0 = (u32)&D_003509c0;
-    u32 ok = func_00198738(a0, D_003509b0);
+    u32 ok = YS__STDOBJ__get_camera_data(a0, D_003509b0);
     *(u8*)(a0 + 2548) = (ok != 0);
     *(u32*)(a0 + 2552) = 0;
     *(u32*)(a0 + 1416) |= 0x200;
@@ -79,16 +79,16 @@ static inline W78Vec operator-(const W78Vec& a, const W78Vec& b) { W78Vec r; vsu
 extern u8 D_0032bae0[] asm("D_0032bae0");
 void YS__STDOBJ___OVR_initialize(u8*) asm("YS__STDOBJ___OVR_initialize");
 u32 func_0016c008(u8*, s32) asm("func_0016c008");
-u8* func_001a81f0(u8, u8, u32) asm("func_001a81f0");
+u8* YS__TREASURE__TABLE__Get(u8, u8, u32) asm("YS__TREASURE__TABLE__Get");
 s32 func_001a8450(u8*) asm("func_001a8450");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_001a8678(u8*) asm("func_001a8678");
-void func_001a86b8(u8* o) asm("func_001a86b8");
-void func_001a86b8(u8* o) {
+void YS__TREASURE_BOX___OVR_initialize(u8* o) asm("YS__TREASURE_BOX___OVR_initialize");
+void YS__TREASURE_BOX___OVR_initialize(u8* o) {
     YS__STDOBJ___OVR_initialize(o);
     u8* d = D_0032bae0;
     u32 v = func_0016c008(o, 1);
-    u8* r = func_001a81f0(d[0], d[1], v);
+    u8* r = YS__TREASURE__TABLE__Get(d[0], d[1], v);
     *(u8**)(o + 2552) = r;
     if (!r) {
         YS__MOTION__start_2(o + 320, 151, 0.0f, 0.0f);
@@ -118,12 +118,12 @@ void YS__MOTION__capture(void*, Ob1a8778*, s32, f32) asm("YS__MOTION__capture");
 void func_0017f5e0(void*, s32, s32, f32, f32) asm("func_0017f5e0");
 void wt_1c0d38(Ob1a8778*, Ob1a8778*, u32, u32) asm("_Z15YS__OBJ__attachjjjj");
 void wt_1987a8(Ob1a8778*, char*, Ob1a8778*) asm("_Z24YS__STDOBJ__start_camerajjjj");
-s32 func_001a81f0(s32, s32, s32) asm("func_001a81f0");
+s32 YS__TREASURE__TABLE__Get(s32, s32, s32) asm("YS__TREASURE__TABLE__Get");
 void func_001a8418(s32) asm("func_001a8418");
 void func_001a8678(Ob1a8778*) asm("func_001a8678");
 void func_001a8548(void) asm("func_001a8548");
-void func_001a8778(Ob1a8778* a, Ob1a8778* b) asm("func_001a8778");
-void func_001a8778(Ob1a8778* a, Ob1a8778* b) {
+void YS__TREASURE_BOX__open(Ob1a8778* a, Ob1a8778* b) asm("YS__TREASURE_BOX__open");
+void YS__TREASURE_BOX__open(Ob1a8778* a, Ob1a8778* b) {
     if (a->flag) {
         YS__MOTION__start_2(a->sub, 153, 0.0f, 0.0f);
         YS__MOTION__capture(a->sub, b, 252, 0.0f);
@@ -139,7 +139,7 @@ void func_001a8778(Ob1a8778* a, Ob1a8778* b) {
         func_001a8418(a->p);
         func_001a8678(a);
     } else {
-        func_001a8418(func_001a81f0(8, 0, 0));
+        func_001a8418(YS__TREASURE__TABLE__Get(8, 0, 0));
         func_0017f5e0(a->sub, 151, 0, 0.0f, 0.0f);
     }
     if (!a->flag) func_001a8548();
@@ -168,8 +168,8 @@ namespace n001a8930 {
 s32 func_00181500(u32) asm("func_00181500");
 u8* YS__AREAINFO__Get(u32, u32) asm("YS__AREAINFO__Get");
 struct Cond1a8 { u16 id, need, without; u8 lv; };
-s32 func_001a8930(Cond1a8* c, u32 id, u32 a2) asm("func_001a8930");
-s32 func_001a8930(Cond1a8* c, u32 id, u32 a2) {
+s32 YS__MEMBER__TABLE__InitArea(Cond1a8* c, u32 id, u32 a2) asm("YS__MEMBER__TABLE__InitArea");
+s32 YS__MEMBER__TABLE__InitArea(Cond1a8* c, u32 id, u32 a2) {
     s32 r = 0;
     if (c->id == 0 || c->id == id) {
         if (c->need == 0 || func_00181500(c->need)) {
@@ -190,7 +190,7 @@ struct G1a8 { u8 pad[16]; u16 h[18]; };
 extern T1a8* D_01c6cc08 asm("D_01c6cc08");
 extern G1a8 D_01c6cc10 asm("D_01c6cc10");
 extern u8 D_0032bae0[] asm("D_0032bae0");
-s32 func_001a8930(E1a8*, u8, u8) asm("func_001a8930");
+s32 YS__MEMBER__TABLE__InitArea(E1a8*, u8, u8) asm("YS__MEMBER__TABLE__InitArea");
 void func_0016fab0(s32, s32) asm("func_0016fab0");
 void func_001a89f0(void) asm("func_001a89f0");
 void func_001a89f0(void) {
@@ -202,7 +202,7 @@ void func_001a89f0(void) {
     for (i = 0; i < 18; i++) D_01c6cc10.h[i] = 0;
     e = D_01c6cc08->e;
     for (i = 0; i < D_01c6cc08->n; i++, e++) {
-        if (func_001a8930(e, k0, p[1])) {
+        if (YS__MEMBER__TABLE__InitArea(e, k0, p[1])) {
             s32 j;
             if (e->w8 > 0) a = e->w8;
             if (e->w12 > 0) b = e->w12;
@@ -275,8 +275,8 @@ void func_001a8ba0(u8* p) {
 
 // 001a8bb8 (from src/anon/batch_w3.cpp)
 namespace n001a8bb8 {
-void func_001a8bb8(u8* p) asm("func_001a8bb8");
-void func_001a8bb8(u8* p) {
+void YS__MEMBER__MEMBER(u8* p) asm("YS__MEMBER__MEMBER");
+void YS__MEMBER__MEMBER(u8* p) {
     p[0] = 0;
     p[1] = 18;
     p[2] = 18;
@@ -343,12 +343,12 @@ void func_001a8c60(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001a8c78 (from src/anon/batch_w34.cpp)
 namespace n001a8c78 {
-s32 func_001c9db0(u32) asm("func_001c9db0");
-s32 func_001a8c78(u8* p, s32 n) asm("func_001a8c78");
-s32 func_001a8c78(u8* p, s32 n) {
+s32 YS__SACRIFICE__IsSacrifice(u32) asm("YS__SACRIFICE__IsSacrifice");
+s32 YS__MEMBER__is_fix(u8* p, s32 n) asm("YS__MEMBER__is_fix");
+s32 YS__MEMBER__is_fix(u8* p, s32 n) {
     s32 r = 0;
     u8* q = p + n;
-    if (n == 0 || (*q & 0x80) || func_001c9db0(*q & 0x1f)) r = 1;
+    if (n == 0 || (*q & 0x80) || YS__SACRIFICE__IsSacrifice(*q & 0x1f)) r = 1;
     return r;
 }
 } // n001a8c78
@@ -372,7 +372,7 @@ s32 func_001a8cd0(u32 a0, u32 a1)
 namespace n001a8d40 {
 struct T4 { u8 b[4]; };
 extern T4* D_01c6cc0c asm("D_01c6cc0c");
-void func_001a8bb8(T4*) asm("func_001a8bb8");
+void YS__MEMBER__MEMBER(T4*) asm("YS__MEMBER__MEMBER");
 s32 func_001a8bf8(T4*, s32) asm("func_001a8bf8");
 void func_001a8c60(T4*, s32, s32) asm("func_001a8c60");
 s32 func_001a8cd0(T4*, s32) asm("func_001a8cd0");
@@ -381,8 +381,8 @@ void func_001a8d40(T4* out, s32 idx)
 {
     T4 a, b;
     s32 i, j;
-    func_001a8bb8(&a);
-    func_001a8bb8(&b);
+    YS__MEMBER__MEMBER(&a);
+    YS__MEMBER__MEMBER(&b);
     a = D_01c6cc0c[idx];
     func_001a8c60(&b, 0, func_001a8bf8(&a, 0));
     j = 1;
@@ -414,8 +414,8 @@ void func_001a8d40(T4* out, s32 idx)
 
 // 001a8f10 (from src/anon/batch_w35.cpp)
 namespace n001a8f10 {
-s32 func_001a8f10(s32 x) asm("func_001a8f10");
-s32 func_001a8f10(s32 x) {
+s32 YS__MEMBER__PartToMemberPart(s32 x) asm("YS__MEMBER__PartToMemberPart");
+s32 YS__MEMBER__PartToMemberPart(s32 x) {
     switch (x) {
     case 1: case 14: return 0;
     case 2: return 1;
@@ -427,12 +427,12 @@ s32 func_001a8f10(s32 x) {
 
 // 001a8f68 (from src/anon/batch_w54.cpp)
 namespace n001a8f68 {
-s32 func_001a8f10(void*) asm("func_001a8f10");
+s32 YS__MEMBER__PartToMemberPart(void*) asm("YS__MEMBER__PartToMemberPart");
 s32 func_001a8bf8(void*, s32) asm("func_001a8bf8");
 void func_001a8c60(void*, s32, s32) asm("func_001a8c60");
 void func_001a8f68(void* a0, void* a1) asm("func_001a8f68");
 void func_001a8f68(void* a0, void* a1) {
-    s32 v = func_001a8f10(a1);
+    s32 v = YS__MEMBER__PartToMemberPart(a1);
     s32 i;
     for (i = 1; i < 3; i++) {
         if (func_001a8bf8(a0, i) == v) {
@@ -446,8 +446,8 @@ void func_001a8f68(void* a0, void* a1) {
 
 // 001a8ff8 (from src/anon/auto200_999.cpp)
 namespace n001a8ff8 {
-void func_001a8ff8(u32 a0, u32 a1, u32 a2) asm("func_001a8ff8");
-void func_001a8ff8(u32 a0, u32 a1, u32 a2) {
+void YS__MEMBER__swap(u32 a0, u32 a1, u32 a2) asm("YS__MEMBER__swap");
+void YS__MEMBER__swap(u32 a0, u32 a1, u32 a2) {
     u8 *p1 = (u8 *)(a0 + a1);
     u8 *p2 = (u8 *)(a0 + a2);
     u8 v1 = *p1;
@@ -486,7 +486,7 @@ u32 MEMBER_is_exist(const void* self, s32 index) {
 
 // 001a90a8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001a90a8 {
-u32 func_001a8c78(...) asm("func_001a8c78");
+u32 YS__MEMBER__is_fix(...) asm("YS__MEMBER__is_fix");
 u32 func_001a9018(...) asm("func_001a9018");
 u32 func_001a90a8(u32 a0, u32 a1) asm("func_001a90a8");
 u32 func_001a90a8(u32 a0, u32 a1) {
@@ -497,7 +497,7 @@ u32 func_001a90a8(u32 a0, u32 a1) {
     r5 = r2;
     r15 = 0u;
     if ((s32)r2 >= 0) {
-        r2 = ((u32(*)(u32,u32))func_001a8c78)(r4, r5);
+        r2 = ((u32(*)(u32,u32))YS__MEMBER__is_fix)(r4, r5);
         r15 = ((u32)0u < (u32)r2);
     }
     r2 = r15;
@@ -507,9 +507,9 @@ u32 func_001a90a8(u32 a0, u32 a1) {
 
 // 001a90f0 (from src/anon/batch_w3.cpp)
 namespace n001a90f0 {
-u32 func_001a8f10() asm("func_001a8f10");
+u32 YS__MEMBER__PartToMemberPart() asm("YS__MEMBER__PartToMemberPart");
 void func_001a8b38(u32) asm("func_001a8b38");
 void func_001a90f0() asm("func_001a90f0");
-void func_001a90f0() { func_001a8b38(func_001a8f10()); }
+void func_001a90f0() { func_001a8b38(YS__MEMBER__PartToMemberPart()); }
 } // n001a90f0
 

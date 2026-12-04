@@ -13,11 +13,11 @@ extern s32 D_01d9ea9c;
 extern W2417Mgr* D_01d9e6e0;
 extern W2417Tab* D_01d9e6e4;
 extern W2417Cam* D_01d9e6e8;
-s32 func_00222568(void);
-W2417Ent* func_001e7a98(W2417Mgr*, u8*);
+s32 KeVu0RndI(void);
+W2417Ent* pppCreatePObject(W2417Mgr*, u8*);
 void sceVu0CopyMatrix(f32*, f32*);
 void sceVu0ApplyMatrix(void*, void*, W2417Vec*);
-void func_00222730(void*, W2417Vec*, void*);
+void KeVu0SubVecXYZ(void*, W2417Vec*, void*);
 
 // 001f59b0: particle emitter variant (partMng): picks a point index (random or sequential), spawns an
 // object per point, transforms the s16 point pairs by two matrices and stores the result.

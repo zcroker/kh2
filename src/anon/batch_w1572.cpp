@@ -29,8 +29,8 @@ extern char D_01d5ba58[];
 void func_00190878(void*, s32, s32);
 s32 YS__OBJ__is_exist(s32);
 void func_001bc778(void*);
-void func_001bce90(void*, const char*, s32, void*);
-s32 func_001d4ae0(void*, void*, void*);
+void YS__COMMAND_MENU__make_by_table(void*, const char*, s32, void*);
+s32 YS__SPECIAL_COMMAND__make_skateboard_menu(void*, void*, void*);
 s32 func_001d4bd8(void*, void*, void*);
 struct S { u32 type; s32 id; s32 pad; char buf[1]; };
 struct NoTail { ~NoTail(){} };
@@ -42,14 +42,14 @@ u8 func_001edce0(s32, f32);
 u8 func_001edea8(s32, f32);
 u16 func_001ee238(s32, f32);
 u16 func_001ee400(s32, f32);
-void func_001edd08(u8* a0, W1572_Arg8* a1, u8* a2);  // 0x001edd08: definition moved into src/anon/unit_001ec098.cpp
-void func_001eded0(u8* a0, W1572_Arg8* a1, u8* a2);  // 0x001eded0: definition moved into src/anon/unit_001ec098.cpp
-void func_001ee260(u8* a0, W1572_Arg16* a1, u8* a2);  // 0x001ee260: definition moved into src/anon/unit_001ec098.cpp
-void func_001ee428(u8* a0, W1572_Arg16* a1, u8* a2);  // 0x001ee428: definition moved into src/anon/unit_001ec098.cpp
+void pppRandUpCV(u8* a0, W1572_Arg8* a1, u8* a2);  // 0x001edd08: definition moved into src/anon/unit_001ec098.cpp
+void pppRandDownCV(u8* a0, W1572_Arg8* a1, u8* a2);  // 0x001eded0: definition moved into src/anon/unit_001ec098.cpp
+void pppRandUpHCV(u8* a0, W1572_Arg16* a1, u8* a2);  // 0x001ee260: definition moved into src/anon/unit_001ec098.cpp
+void pppRandDownHCV(u8* a0, W1572_Arg16* a1, u8* a2);  // 0x001ee428: definition moved into src/anon/unit_001ec098.cpp
 extern s32 D_0035e118[];
 extern s32 D_0035e130[];
 extern s32 D_0035e148[];
-s32 func_00224860(void);
+s32 sa__MUSICAL__getSuccessNg(void);
 s32 func_0022b9e0(void);
 s32 func_0022b720(void);
 s32 func_00139d78(W1572_Obj*);

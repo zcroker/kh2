@@ -10,7 +10,7 @@ extern "C" {
 W2380Ent* func_0019fa08(W2380Mgr*, u32, u32);
 void func_0018f028(W2380Obj*);
 W2380Obj* func_001050d8(u32);
-void func_001a3f08(W2380Obj*, W2380Ctx*, u32, u32, W2380Obj**, s32, u32);
+void YS__ATTACK_OBJ__ATTACK_OBJ(W2380Obj*, W2380Ctx*, u32, u32, W2380Obj**, s32, u32);
 
 // Looks up the slot for (a2, a3); if it already holds an object with the same
 // key/tag it is kept, otherwise the old one is released and a new 0x2e0-byte object built.

@@ -8,12 +8,12 @@
 // ---- 001c9ea0 gap: vtable 0x351f40 slot 0
 namespace n001c9ea0 {
 extern u8* D_00351f34 asm("D_00351f34");
-u8* func_001ce328(s32) asm("func_001ce328");
+u8* YS__PREF__Party(s32) asm("YS__PREF__Party");
 void func_001c9ea0(void* self, u8* o) asm("func_001c9ea0");
 void func_001c9ea0(void* self, u8* o) {
     u8* p = D_00351f34;
     if (p == 0) {
-        p = func_001ce328(54);
+        p = YS__PREF__Party(54);
         D_00351f34 = p;
     }
     *(f32*)(o + 40) = *(f32*)(p + 4);
@@ -62,14 +62,14 @@ struct Mv {
 };
 struct G1f34 { f32 a, b; };
 extern G1f34* D_00351f34 asm("D_00351f34");
-s32 func_001ca448(Mv*) asm("func_001ca448");
+s32 YS__ACTION_LIGHTCYCLE__IsRun(Mv*) asm("YS__ACTION_LIGHTCYCLE__IsRun");
 void YS__ACTION_LIGHTCYCLE__CheckCrash(Mv*) asm("YS__ACTION_LIGHTCYCLE__CheckCrash");
 void func_0017f540(u8*, s32, f32, f32) asm("func_0017f540");
-void func_001c9ee8(void* self, Mv* m) asm("func_001c9ee8");
-void func_001c9ee8(void* self, Mv* m) {
+void YS__ACTION_LIGHTCYCLE__control(void* self, Mv* m) asm("YS__ACTION_LIGHTCYCLE__control");
+void YS__ACTION_LIGHTCYCLE__control(void* self, Mv* m) {
     s32 mot = 0;
     QWord unused;
-    if (func_001ca448(m) && !(m->flags7f8 & 4)) YS__ACTION_LIGHTCYCLE__CheckCrash(m);                      
+    if (YS__ACTION_LIGHTCYCLE__IsRun(m) && !(m->flags7f8 & 4)) YS__ACTION_LIGHTCYCLE__CheckCrash(m);                      
     if (0.0f < m->dir.f[3]) {
         if (m->dir.f[0] < 0.0f) mot = 151;
         else if (0.0f < m->dir.f[0]) mot = 152;
@@ -77,7 +77,7 @@ void func_001c9ee8(void* self, Mv* m) {
     } else {
         Zero(&m->dir);
     }
-    if (func_001ca448(m)) {                      
+    if (YS__ACTION_LIGHTCYCLE__IsRun(m)) {                      
         m->dir.f[2] += D_00351f34->b;
     } else {
         Zero(&m->dir);

@@ -25,20 +25,20 @@ void func_001aea00(void*, W1634CharaData*, void*, f32);
 void func_001b1d60(void*, W1634CharaData*, void*, f32);
 void YS__SAVEPOINT__SAVEPOINT(void*, W1634CharaData*, void*, f32);
 void YS__BTLNPC__BTLNPC(void*, W1634CharaData*, void*, f32);
-void func_001a8618(void*, W1634CharaData*, void*, f32);
+void YS__TREASURE_BOX__TREASURE_BOX(void*, W1634CharaData*, void*, f32);
 void func_001aeb40(void*, W1634CharaData*, void*, f32);
 void func_001b20a0(void*, W1634CharaData*, void*, f32);
 void YS__FIELDOBJ__FIELDOBJ(void*, W1634CharaData*, void*, f32);
 void func_0018aba0(void*, W1634CharaData*, s32, void*, f32);
 void* Ti__MGObj__create(W1634CharaData*, void*, f32);
 void* worldmap__Obj__appear(W1634CharaData*, void*, f32);
-void func_001bf270(void*, W1634CharaData*, void*, s32, f32);
+void YS__PRIZEBOX__PRIZEBOX(void*, W1634CharaData*, void*, s32, f32);
 void YS__SUMMON__SUMMON(void*, W1634CharaData*, void*, f32);
 void func_001c2338(void*, W1634CharaData*, void*, f32);
 void func_001c4120(void*, W1634CharaData*, void*, f32);
 void* YS__MASSOBJ__Create(W1634CharaData*, void*, f32);
 void func_001c2ce8(void*, W1634CharaData*, void*, f32);
-void func_001d9ef0(void*, W1634CharaData*, void*, f32);
+void YS__JIGSAWPIECE__JIGSAWPIECE(void*, W1634CharaData*, void*, f32);
 
 }
 
@@ -67,7 +67,7 @@ static inline __attribute__((always_inline)) void* W1634Create(W1634CharaData* c
     case 9:
         return (void*)W1634New<YS__BTLNPC__BTLNPC, 0xaf0>(cd, pos, rot);
     case 10:
-        return (void*)W1634New<func_001a8618, 0xa00>(cd, pos, rot);
+        return (void*)W1634New<YS__TREASURE_BOX__TREASURE_BOX, 0xa00>(cd, pos, rot);
     case 12:
         return (void*)W1634New<func_001aeb40, 0xb00>(cd, pos, rot);
     case 13:
@@ -81,7 +81,7 @@ static inline __attribute__((always_inline)) void* W1634Create(W1634CharaData* c
     case 17:
         return (void*)worldmap__Obj__appear(cd, pos, rot);
     case 18:
-        { void* p = W1634_AREA_Alloc(0x9f0); func_001bf270(p, cd, pos, 0, 1.0f); return p; }
+        { void* p = W1634_AREA_Alloc(0x9f0); YS__PRIZEBOX__PRIZEBOX(p, cd, pos, 0, 1.0f); return p; }
     case 19:
         return (void*)W1634New<YS__SUMMON__SUMMON, 0xd00>(cd, pos, rot);
     case 20:
@@ -93,7 +93,7 @@ static inline __attribute__((always_inline)) void* W1634Create(W1634CharaData* c
     case 23:
         return (void*)W1634New<func_001c2ce8, 0xaf0>(cd, pos, rot);
     case 24:
-        return (void*)W1634New<func_001d9ef0, 0xa00>(cd, pos, rot);
+        return (void*)W1634New<YS__JIGSAWPIECE__JIGSAWPIECE, 0xa00>(cd, pos, rot);
     case 14:  // same as default; this extra copy reproduces the original's aligned default label
         return (void*)W1634New<YS__FIELDOBJ__FIELDOBJ, 0xaf0>(cd, pos, rot);
     }

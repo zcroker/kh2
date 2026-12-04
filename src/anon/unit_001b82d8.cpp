@@ -48,7 +48,7 @@ void func_001b82d8(char* buf) {
     func_002fee78(buf, D_003511c4, func_00105ee8(D_0032bae0));
 }
 
-void func_001b8318(void) {
+void YS__LIBRETTO__Read(void) {
     char buf[48];
     func_001b82d8(buf);
     func_00170518(buf, 1040, 0);
@@ -75,17 +75,17 @@ void Ensure() {
 
 extern "C" {
 
-u8* func_001b83f0(u32 key) {
+u8* YS__LIBRETTO__init(u32 key) {
     return func_002fd248(key, D_01d48cc4 + 8, *(u32*)(D_01d48cc4 + 4), 8, func_00320408);
 }
 
 u32 func_001b8420(u32 key) {
-    u8* e = func_001b83f0(key);
+    u8* e = YS__LIBRETTO__init(key);
     return (u32)(D_01d48cc4 + *(u32*)(e + 4));
 }
 
 void func_001b8450(LibrettoSlot* s, u32 key, s32 (*fn)(void*, LibrettoSlot*)) {
-    u8* e = func_001b83f0(key);
+    u8* e = YS__LIBRETTO__init(key);
     s->key = key;
     if (e) s->count = *(u16*)(e + 2);
     else s->count = 0;
@@ -100,7 +100,7 @@ struct LibrettoCmd { u16 type; u16 pad; union { f32 f; s32 i; } v; };
 
 extern "C" s32 YS__LIBRETTO__CodeParser(LibrettoCmd* c, LibrettoSlot* x);
 
-u32 func_001b84b8(LibrettoSlot* p, s32 id) {
+u32 YS__LIBRETTO__exec(LibrettoSlot* p, s32 id) {
     if (!p->count) return 0;
     p->id = id;
     if (!p->cur) p->cur = func_001b8420(p->key);
@@ -149,7 +149,7 @@ LibrettoSlot* func_001b8680(u32 key, s32 (*fn)(void*, LibrettoSlot*)) {
     return s;
 }
 
-void func_001b86e0(LibrettoSlot* e) {
+void YS__LIBRETTO__Free(LibrettoSlot* e) {
     s32 n = D_01d48cc8.nfree;
     D_01d48cc8.nfree = n + 1;
     D_01d48cc8.free[n] = e - D_01d48cc8.slot;

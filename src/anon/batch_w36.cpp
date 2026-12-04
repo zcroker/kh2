@@ -45,7 +45,7 @@ s32 func_0016a090(u8*);  // get_byte74
 u32 YS__OBJ__get_pos(void);  // obj_get_attach_or_alt
 u32 func_0018c490(u8*, u32);
 void func_0018c480(u8*, u32);
-u8* func_001b58f0(u32, u32, u32, u32);
+u8* YS__LIMIT__start_effect(u32, u32, u32, u32);
 Q16* func_001dc5f8(u8*);
 struct S1c620c8 { u8 pad[96]; s32 a[4]; };
 extern S1c620c8 D_01c620c8;
@@ -63,7 +63,7 @@ extern u8 D_0036d4e8[];
 void func_001a5420(u32, u8*, u32);
 void func_00239700(u8*);
 void func_001abb28(u8*);
-u32 func_001ab810(void);  // get_global_1c7cec0
+u32 YS__FONT__GetSequence(void);  // get_global_1c7cec0
 u32 func_001ab800(void);
 void YI__SEQUENCE__Init(u8*, u32, u32);
 u8* func_001c10f8(void);  // request_pool_block64
@@ -105,7 +105,7 @@ s32 func_0019eeb8(s32 a, u32 b);  // 0x0019eeb8: definition moved into src/anon/
 // 001abd90: moved to src/anon/unit_001abb28.cpp
 
 // 001c1130: moved to src/anon/unit_001c0638.cpp
-Blk64* func_001c1130(void);
+Blk64* YS__SELECTOR__SetPauseMode(void);
 }
 
 
@@ -113,19 +113,19 @@ Blk64* func_001c1130(void);
 extern "C" {
 void func_0016bd60(u8*, u32);
 void YS__MOTION__start_2(u8*, u32, f32, f32);
-void func_001c1fe0(u8*);
+void YS__ACTION_TORNADO__SetDir(u8*);
 void func_001c9c00(void);
-void func_001c9c78(u32);
+void YS__SACRIFICE__Return(u32);
 extern s32 D_00351f30;
 extern u32 D_01d49980[];
 void func_001980d0(u8*, u32, u32);
 extern u8 D_00352140[];
 extern u8 D_01d5b9e0[];
-void func_001dba88(u32);
-u8* func_001d6cc8(u8*);
+void YS__CROWDOBJ__inc_child(u32);
+u8* YS__SUMMON_TABLE__Each(u8*);
 s32 func_001a3570(u16);
 s32 func_002283e0(void);
-u32 func_00227120(void);  // get_data_1dbd8f8
+u32 sa__EVENT__getProjectName(void);  // get_data_1dbd8f8
 s32 strncmp(u32, const char*, u32);
 extern const char D_003712f0[];
 extern u8 D_0035e359;
@@ -137,7 +137,7 @@ extern Ev32 D_01dadc00[];
 struct Fn18 { u8 pad[16]; s32 (*f)(Fn18*); u8 pad2[3]; u8 b23; u32 pad3; u32* f28; u8* f32; };
 
 // 001c18d0: moved to src/anon/unit_001c0638.cpp
-s32 func_001c18d0(Fn18* p);
+s32 YS__MASSEFFECT__exec(Fn18* p);
 
 // 001c1d90: moved to src/anon/unit_001c0638.cpp
 void YS__ACTION_FLYTORNADO__control(u32, u8* p);
@@ -147,7 +147,7 @@ void func_001c9b90(void);  // 0x001c9b90: definition moved into src/yasui/libys/
 // 001ce378: moved to src/anon/unit_001cd660.cpp
 void func_001ce378(u8* p, u32 a, u32 b);
 
-s32 func_001d6ec8(void);  // 0x001d6ec8: definition moved into src/anon/unit_001d68e0.cpp
+s32 YS__SUMMON_LEVEL__GetMax(void);  // 0x001d6ec8: definition moved into src/anon/unit_001d68e0.cpp
 
 struct Comp { u8 pad[20]; VFn f; };
 struct Mgr { u8 pad[100]; s32 n; u8 pad2[16]; Comp** c; };
@@ -163,12 +163,12 @@ struct Key44 { u8 pad[20]; f32 x, y; u8 pad2[16]; };
 struct Ref20 { u8 pad[16]; s32 idx; };
 struct Tbl { u32 pad; Key44* keys; Ref20* refs; u16* ranges; };
 
-s32 func_002384f8(Tbl* t, s32 i);  // 0x002384f8: definition moved into src/anon/unit_002384f8.cpp
+s32 YI__SPRITE___GetScrollMode(Tbl* t, s32 i);  // 0x002384f8: definition moved into src/anon/unit_002384f8.cpp
 
 struct Ent144 { u32 flags; u32 pad[2]; s32 v; u8 pad2[128]; };
 struct Rng36 { u16 first, count; u8 pad[32]; };
 
-s32 func_00239b50(u8* p, s32 i);  // 0x00239b50: definition moved into src/anon/unit_00239988.cpp
+s32 YI__SEQUENCE__GetAllFrame(u8* p, s32 i);  // 0x00239b50: definition moved into src/anon/unit_00239988.cpp
 }
 
 

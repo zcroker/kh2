@@ -35,8 +35,8 @@ namespace n00209dc0 {
 u32 sceVu0CopyMatrix(u32, u32, u32, u32) asm("_Z16sceVu0CopyMatrixjjjj");
 extern u8 D_01d9e6f0 asm("D_01d9e6f0");
 /*TARGET 00209dc0*/
-u32 func_00209dc0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00209dc0jjjj");
-u32 func_00209dc0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 pppRyjDrawMatrixWorldDttCon(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27pppRyjDrawMatrixWorldDttConjjjj");
+u32 pppRyjDrawMatrixWorldDttCon(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
     r15 = *(u32*)((u32)r5 + (s32)(12));
     r14 = *(u32*)((u32)r15 + (s32)(4));
@@ -60,8 +60,8 @@ extern char D_01d9e8c0[] asm("D_01d9e8c0");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 void sceVu0CopyMatrix(void*, void*) asm("sceVu0CopyMatrix");
 /*TARGET 00209df0*/
-void func_00209df0(u8* p, u32 a1, u8* r) asm("func_00209df0");
-void func_00209df0(u8* p, u32 a1, u8* r) {
+void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, u8* r) asm("pppRyjDrawDrawMatrixWorldDtt");
+void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, u8* r) {
     NoTail nt;
     u8* b = p + *(s32*)(*(u8**)(r + 12) + 4);
     sceVu0MulMatrix(D_01d9e6e8 + 80, b + 224, D_01d9e6e8 + 16);
@@ -81,8 +81,8 @@ void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
 extern u32 D_00354bc0 asm("D_00354bc0");
 extern u32 D_00354be0 asm("D_00354be0");
 /*TARGET 00209e80*/
-void func_00209e80(u8* a, u8* b) asm("func_00209e80");
-void func_00209e80(u8* a, u8* b) {
+void pppRyjDrawMatrixWorldDttFrCon(u8* a, u8* b) asm("pppRyjDrawMatrixWorldDttFrCon");
+void pppRyjDrawMatrixWorldDttFrCon(u8* a, u8* b) {
     NoTail g;
     u8* s = a + *(s32*)(*(u8**)(b + 12) + 4);
     sceVu0CopyVector(s + 224, &D_00354bc0);  // memcpy16

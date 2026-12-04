@@ -37,7 +37,7 @@ void func_0028afd0(s32, s32);
 s32 func_0028b040(s32);
 s32 func_00269508(s32);
 s32 func_0028af88(s32);
-s32 func_00258068(s32);
+s32 Tz__CmTop__isEnableSelector(s32);
 void func_0028af18(s32, s32);
 void Tz__Select__SetPageMode(s32, s32);
 void func_0028b248(s32, s32);
@@ -58,5 +58,5 @@ extern s32 D_0035f010;
 struct Obj { u8 b[436]; };
 #define OBJ(base, i) ((u8*)&((Obj*)(base))[i])
 /* Menu screen setup: base object, 9 items with their cursors, 9 icons, footer. */
-void func_002678a8(void);  // 0x002678a8: definition moved into src/anon/unit_00265580.cpp
+void Tz__CmEquip__SetupTop(void);  // 0x002678a8: definition moved into src/anon/unit_00265580.cpp
 }

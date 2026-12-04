@@ -37,10 +37,10 @@ void func_00177638(void*);
 void func_001dc978(void*, f32);
 void* ryj__PAX__start(u32, u32, u32, u32, u32, void*);  // scan_list_by_half
 s32 func_001b58a8(void);
-s32 func_001a6850(void);
+s32 YS__MAGIC__IsFriendCasting(void);
 void* func_00102c18(u32, u32, void*);
-void func_00196888(void);
-void func_00196a08(void);
+void YS__UNITSCRIPT__ExecTask(void);
+void YS__UNITSCRIPT__Finalizer(void);
 void func_0019d228(void*);
 void func_0019cbe8(void*);
 void func_0019d480(void*);
@@ -49,7 +49,7 @@ s32 func_00239bf8(void*, u32);
 void func_001ac970(void*, u32, u32, u32, u32, u32, u32, u32);
 void func_001ac078(void*, u32, u32, u32);
 void YS__MESSAGEDRAW__set_page(void*, u32);
-void func_001ad990(void*, f32, f32, f32);
+void YS__FADE__start(void*, f32, f32, f32);
 u8 func_00181500(u16);
 u8 func_001b8958(u16);
 u8 func_001a6d08(u16);
@@ -59,12 +59,12 @@ void func_00321c50(void*, void*);
 void func_001dc4b8(void*);
 void* kn__getProjection(s32);  // buffer_get_256
 void* kn__getCamera(s32);  // buffer_get_by_index
-void func_001dd320(void*, void*, s32);
+void ryj__EFFECT__Calc(void*, void*, s32);
 void sceVu0UnitMatrix(void*);  // vu_store_w_splat
 void sceVu0MulMatrix(void*, void*, void*);
-void func_002247e8(s32);
-s32 func_002249b8(void);  // get_global_36dac0
-void func_002248f8(s32);
+void sa__MUSICAL__setSuccessNg(s32);
+s32 sa__MUSICAL__getStage(void);  // get_global_36dac0
+void sa__MUSICAL__addScore(s32);
 s32 func_002ef7b8(void);
 void* func_0014abd8(void);
 void func_0014aa58(void*, s32, s32);
@@ -165,7 +165,7 @@ extern u32 D_0034f240;
 // 001918c8: moved to src/yasui/libys/status.cpp
 
 extern Pair D_00350338[8];
-void func_00196a40(void);  // 0x00196a40: definition moved into src/anon/unit_00195d00.cpp
+void YS__UNITSCRIPT__Init(void);  // 0x00196a40: definition moved into src/anon/unit_00195d00.cpp
 
 void YS__LOCKON__release(s32* p);  // 0x0019cc20: definition moved into src/anon/unit_0019ba60.cpp
 
@@ -190,17 +190,17 @@ void func_001dc418(u8* o);  // 0x001dc418: definition moved into src/anon/unit_0
 
 extern u8 D_00352af0;
 extern u8 D_00352af1;
-void func_001dd2b8(void);  // 0x001dd2b8: definition moved into src/anon/unit_001dd2b8.cpp
+void ryj__EFFECT__CalcTask(void);  // 0x001dd2b8: definition moved into src/anon/unit_001dd2b8.cpp
 
 extern u8* D_01d9e6e0;
 extern u8* D_01d9e6e8;
-void func_001eb140(void*, f32* v);  // 0x001eb140: definition moved into src/anon/unit_001e8ac8.cpp
+void pppChrSclYMatrix(void*, f32* v);  // 0x001eb140: definition moved into src/anon/unit_001e8ac8.cpp
 
-void func_001eb1b0(void*, f32* v);  // 0x001eb1b0: definition moved into src/anon/unit_001e8ac8.cpp
+void pppChrYSclXYZMatrix(void*, f32* v);  // 0x001eb1b0: definition moved into src/anon/unit_001e8ac8.cpp
 
 s32 sa__MUSICAL_INPUT__BadScore(s32 n);  // 0022b028: moved to src/sasa/musical_input.cpp (linked unit)
 
-void func_0022bb60(void* p);  // 0022bb60: moved to src/sasa/event_movie.cpp (linked unit)
+void sa__EVENT__movie_end(void* p);  // 0022bb60: moved to src/sasa/event_movie.cpp (linked unit)
 
 struct B8 { u8 b[8]; };
 extern u8* D_0035ec9c;
@@ -211,7 +211,7 @@ void func_00241850(s32 i, s32 clear);  // 0x00241850: definition moved into src/
 s32 Tz__SubMenu__isSetNew(s32 a, s32 b);  // 0x002431d0: definition moved into src/anon/unit_00242478.cpp
 
 extern u8* D_0035ed8c;
-void func_0024b078(void);  // 0x0024b078: definition moved into src/anon/unit_00249ef0.cpp
+void trte_leave_new_marks(void);  // 0x0024b078: definition moved into src/anon/unit_00249ef0.cpp
 
 extern void* D_0035f04c;
 extern void* D_0035f01c;

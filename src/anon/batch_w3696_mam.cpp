@@ -35,7 +35,7 @@ u8* func_002891b8(u32, s32);
 void func_00138c10(u8*, s32);
 void Tz__Select__SetExOffset(u32, s32, s32, s32);
 void func_0028dcc0(void*, s32);
-s32 func_001a8c78(B4*, s32);
+s32 YS__MEMBER__is_fix(B4*, s32);
 void func_0028d980(Elem*, s32, u32, u32, u32, s32, s32, s32, s32);
 s32 func_0023aa98(void*);
 void func_00138c68(Elem*, s32, s32);
@@ -45,11 +45,11 @@ s32 func_0028af88(u32);
 void func_0028af18(u32, s32);
 void func_00257708(s32);
 void func_00287cc0(s32);
-void func_0026c140(void);
+void Tz__CmParty__SetupPartyObj(void);
 s32 func_00287bc0(void);
 void func_0026c048(void);
 void func_0026cb38(void);
 
-void func_0026bc10(void);  // 0x0026bc10: definition moved into src/anon/unit_0026a900.cpp
+void Tz__CmParty__Setup(void);  // 0x0026bc10: definition moved into src/anon/unit_0026a900.cpp
 
 }

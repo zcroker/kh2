@@ -28,7 +28,7 @@ void func_003058a0(s32);
 void sceGsExecLoadImage(void*, void*);
 void sceGsSyncPath(s32, s32);
 
-void func_001fc720(u8* o, Req_fc7* r, Ctx_fc7* c)
+void pppKeTkFadeDraw(u8* o, Req_fc7* r, Ctx_fc7* c)
 {
     Mot_fc7* m = (Mot_fc7*)(o + c->idx->f0 + 160);
     if (D_01d9ea9c == 0 && !(D_01d9e6e0->st & 0xff0000ff00ULL)) {

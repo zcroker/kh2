@@ -21,7 +21,7 @@ extern u8* D_01d9e6e4 asm("D_01d9e6e4");
 extern f32 D_00354be0[3] asm("D_00354be0");
 extern f32 D_01d9e720[4] asm("D_01d9e720");
 extern f32 D_01d9e6f0[4][4] asm("D_01d9e6f0");
-u8* func_001e7698(u8*, s32) asm("func_001e7698");
+u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void func_001e7188(void*, s32, s32) asm("func_001e7188");
 void sceVu0Normalize(f32*, f32*) asm("sceVu0Normalize");
 void sceVu0UnitMatrix(f32 (*)[4]) asm("sceVu0UnitMatrix");
@@ -36,14 +36,14 @@ void func_00204dd8(u8* base, u8* d, CtxG* c) {
     u8* w = base + c->off[1] + 160;
     if (e->parts == 0) {
         e->count = *(u16*)(d + 28);
-        if ((e->parts = func_001e7698(D_01d9e6e4, e->count * 96)) != 0)
+        if ((e->parts = pppAlloc(D_01d9e6e4, e->count * 96)) != 0)
             func_001e7188(e->parts, 0, e->count * 24);
         if ((u32)(d[204] - 1) < 3) {
-            if ((e->p84 = func_001e7698(D_01d9e6e4, e->count << 6)) != 0)
+            if ((e->p84 = pppAlloc(D_01d9e6e4, e->count << 6)) != 0)
                 func_001e7188(e->p84, 0, e->count << 4);
         }
         if (d[201]) {
-            if ((e->p88 = func_001e7698(D_01d9e6e4, e->count << 5)) != 0)
+            if ((e->p88 = pppAlloc(D_01d9e6e4, e->count << 5)) != 0)
                 func_001e7188(e->p88, 0, e->count << 3);
         }
         e->v[0] = *(f32*)(d + 152);

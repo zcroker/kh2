@@ -66,13 +66,13 @@ void Tz__MenuCursor__SetType(s32, s32);
 void func_0028d660(LightCur*, void*);
 s32 func_0028cf10(s32);
 void func_0028cdb8(s32);
-void func_002566f0(u32, s32, s32);
+void Tz__CmTop__DrawSelector(u32, s32, s32);
 s32 func_00289310(u32);
 void Tz__CmEquip__UpdateTopSelActive(s32, s32);
-void func_0026d620(s32, s32);
+void Tz__CmParty__UpdateTopSelActive(s32, s32);
 void Tz__CmCustom__UpdateTopSelActive(s32, s32);
 void Tz__CmAbility__UpdateTopSelActive(s32, s32);
-void func_002633a8(s32, s32);
+void Tz__CmItem__UpdateTopSelActive(s32, s32);
 
 extern u32 D_0035ef64;
 extern u32 D_0035ef68;
@@ -100,5 +100,5 @@ static inline u8 isBusy(SelItem* it)
         if (!isBusy(func_002891b8(sel, 0))) func_0028aa40(sel);     \
     }
 
-void func_00255df0(void);  // 0x00255df0: definition moved into src/anon/unit_00254020.cpp
+void Tz__CmTop__Draw(void);  // 0x00255df0: definition moved into src/anon/unit_00254020.cpp
 }

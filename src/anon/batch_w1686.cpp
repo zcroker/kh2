@@ -47,7 +47,7 @@ struct W1686Magic {
 
 s32 func_001dc9d0(void*) asm("_ZN3ryj6EFFECT8is_aliveEv");
 W1686Vec* func_001dc5f8(void*) asm("_ZN3ryj6EFFECT3posEv");
-void func_001a48c0(W1686Magic*, W1686Vec*);
+void YS__ATTACK_MAGIC__set_pos(W1686Magic*, W1686Vec*);
 void func_0018f028(W1686Magic*) asm("_ZN2YS6ATTACK7destroyEv");
 f32 sinf(f32);
 void func_0018a958(W1686Col*, s32, f32, f32) asm("_ZN2YS9COLLISION4makeEiff");

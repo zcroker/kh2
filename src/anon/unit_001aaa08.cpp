@@ -32,19 +32,19 @@ extern s32 D_0033caf4 asm("D_0033caf4");
 extern s8 D_0036d740[8] asm("D_0036d740");
 extern s8 D_0036d748[8] asm("D_0036d748");
 extern s8 D_0036d750[8] asm("D_0036d750");
-void func_001aabd8(void) asm("func_001aabd8");
+void YS__FONT__InitTexture(void) asm("YS__FONT__InitTexture");
 void func_002fee78(char*, const char*, ...) asm("func_002fee78");
 void* YS__DATABUFF__ReadBar(void*) asm("YS__DATABUFF__ReadBar");
 W1963Res* bar_find_nth(void*, s32, s32) asm("bar_find_nth");
 W1963Res* bar_find_named(void*, s32, s32, s32) asm("bar_find_named");
 s32 func_00105c30(void) asm("func_00105c30");
 static inline u32 TAG(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
-void func_001aaa08(void) asm("func_001aaa08");
-void func_001aaa08(void)
+void YS__FONT__Init(void) asm("YS__FONT__Init");
+void YS__FONT__Init(void)
 {
     char buf[48];
     W1963Ent* e = D_01c6cc60;
-    func_001aabd8();
+    YS__FONT__InitTexture();
     s32 f = 0;
     func_002fee78(buf, D_00350a28, D_0033caf4);
     void* h = YS__DATABUFF__ReadBar(buf);
@@ -81,8 +81,8 @@ void func_001aad28(u32, u32, u32, u32, u32, u32) asm("func_001aad28");
 void func_00170c00(u32) asm("func_00170c00");
 extern const char* D_00350a2c asm("D_00350a2c");
 extern u32 D_0033caf4 asm("D_0033caf4");
-void func_001aabd8(void) asm("func_001aabd8");
-void func_001aabd8(void) {
+void YS__FONT__InitTexture(void) asm("YS__FONT__InitTexture");
+void YS__FONT__InitTexture(void) {
     char path[48];
     u32 h;
     u32 p;
@@ -118,11 +118,11 @@ void func_001aad28(s16 a0, s16 a1, s16 a2, s16 a3, s16 a4, u32 a5) {
 namespace n001aadb0 {
 extern u8 D_01c6cd20[] asm("D_01c6cd20");
 void YI__IMAGE__Init(void*, u32) asm("YI__IMAGE__Init");
-void func_002367c8(void*) asm("func_002367c8");
+void YI__IMAGE__InitLoadImage(void*) asm("YI__IMAGE__InitLoadImage");
 void func_001aadb0(u32 a) asm("func_001aadb0");
 void func_001aadb0(u32 a) {
     YI__IMAGE__Init(D_01c6cd20, a);
-    func_002367c8(D_01c6cd20);                            
+    YI__IMAGE__InitLoadImage(D_01c6cd20);                            
 }
 } // n001aadb0
 

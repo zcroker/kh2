@@ -14,7 +14,7 @@ extern u8 D_00347e60;
 void YS__TARGET__make_talk_camera_collision(u32* a, u8* b);  // 0x001904f0: definition moved into src/anon/unit_001900d0.cpp
 
 struct K_w225 { s32 a, b, c, d, e; u8 f0, f1, f2, f3; u8 g[24]; };
-void func_0022f528(u8* o);  // 0x0022f528: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__set_chara(u8* o);  // 0x0022f528: definition moved into src/anon/unit_0022d358.cpp
 
 void func_0031bed8(u8* t);  // 0x0031bed8: definition moved into src/anon/unit_0031b9e0.cpp
 }

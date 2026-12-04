@@ -200,7 +200,7 @@ s32 func_00103398(s16) asm("func_00103398");
 s32 func_001033b0(s16) asm("func_001033b0");
 void func_00242fa0(void) asm("func_00242fa0");
 VT288* func_00243150(s32) asm("func_00243150");
-void func_002530c8(void) asm("func_002530c8");
+void Tz__CampMenu__InitPriority(void) asm("Tz__CampMenu__InitPriority");
 // set_state_30012
 VT288* func_00253330(s32) asm("func_00253330");
 void func_00103ea0(void (*)(void)) asm("func_00103ea0");
@@ -223,7 +223,7 @@ void func_00288478(void* ctx) {
     s32 id = func_00103398(D_0035f32a);
     s32 kind = func_001033b0(D_0035f32a);
     if (kind != 1) {
-        func_002530c8();  // set_state_30012
+        Tz__CampMenu__InitPriority();  // set_state_30012
         func_00253330(id)->f4();
     } else {
         func_00242fa0();

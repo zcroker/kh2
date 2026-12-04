@@ -32,8 +32,8 @@ void sceVu0ScaleVector(u8*, u8*, f32) asm("sceVu0ScaleVector");
 // vec_scale_by_f12
 void sceVu0ApplyMatrix(u8*, u8*, u8*) asm("sceVu0ApplyMatrix");
 /*TARGET 001fcd70*/
-void func_001fcd70(void) asm("func_001fcd70");
-void func_001fcd70(void) {
+void pppKeDMatPht(void) asm("pppKeDMatPht");
+void pppKeDMatPht(void) {
     sceVu0MulMatrix(D_01dad890, D_01d9e840, D_01dad8d0);
     sceVu0ScaleVector(D_01d9e6e8.p + 80, D_01d9e6e8.p + 16, D_00354be0[0]);  // vec_scale_by_f12
     sceVu0ScaleVector(D_01d9e6e8.p + 96, D_01d9e6e8.p + 32, D_00354be0[1]);  // vec_scale_by_f12

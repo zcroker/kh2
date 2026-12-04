@@ -42,7 +42,7 @@ u32 func_00139d78(void*);
 void dk__COUNTER__close(void*);
 void* func_001050c8(void*);
 void func_00142940(u32, void*);
-void func_001bdab0(u32);
+void YS__PLAYER_COMMAND__close_submenu(u32);
 void YS__PARTY___OVR_menu_in(void*);
 void func_0016a2e0(void*);
 u32 func_00196e88(void*, u32, u32, f32);
@@ -61,7 +61,7 @@ void* func_001e4248(void*);
 void* func_001e4e18(void*);
 void func_001e4320(void*);
 void func_00226030(u32, u32, u8*);
-void func_001de750(u32);
+void ryj__PAX__Setup(u32);
 void func_002fde18(void*, u32, u32);
 u8* func_001058e8(void);
 void Tz__MenuUtil__GetLaySeq(u32, void*, void*);
@@ -146,11 +146,11 @@ void func_001973f0(u8* p);  // 0x001973f0: definition moved into src/anon/unit_0
 
 // 001a74f8: moved to src/anon/unit_001a6a10.cpp
 
-u8 func_001aa940(u8* p, u32 a, u32 b, u32 c, u32 d);  // 0x001aa940: definition moved into src/anon/unit_001a9130.cpp
+u8 YS__MESSAGE__get_max_size(u8* p, u32 a, u32 b, u32 c, u32 d);  // 0x001aa940: definition moved into src/anon/unit_001a9130.cpp
 
 void YS__LEVELUP__ShowEffectDrive(void* p);  // 0x001b7468: definition moved into src/anon/unit_001b6a50.cpp
 
-u8 func_001b8800(u32 a);  // 0x001b8800: definition moved into src/anon/unit_001b87a0.cpp
+u8 YS__WORLDFLAG__Get(u32 a);  // 0x001b8800: definition moved into src/anon/unit_001b87a0.cpp
 
 // 001bbf00: moved to src/yasui/libys/mission.cpp
 
@@ -175,15 +175,15 @@ struct IdxEnt {
     u16 base;
     u16 pad;
 };
-void func_00237640(u8* p, s32 i, s32 j, s32 dx, s32 dy);  // 0x00237640: definition moved into src/anon/unit_00237068.cpp
+void YI__SPRITE__SetGroupWH(u8* p, s32 i, s32 j, s32 dx, s32 dy);  // 0x00237640: definition moved into src/anon/unit_00237068.cpp
 
-void func_0023f0c8(u8* p, u32 v);  // 0x0023f0c8: definition moved into src/anon/unit_0023e5d0.cpp
+void Tz__Layout__setNextNum(u8* p, u32 v);  // 0x0023f0c8: definition moved into src/anon/unit_0023e5d0.cpp
 
 // Clears the current 40-byte slot.
-void func_00241320(void);  // 0x00241320: definition moved into src/anon/unit_0023f5b8.cpp
+void Tz__MCard__ClrLocalInfo(void);  // 0x00241320: definition moved into src/anon/unit_0023f5b8.cpp
 
 // Whether adding a to the counter stays within 999999.
-u32 func_002424c0(u32 a);  // 0x002424c0: definition moved into src/anon/unit_00242478.cpp
+u32 Tz__Munny__CanAdd(u32 a);  // 0x002424c0: definition moved into src/anon/unit_00242478.cpp
 
 void func_00251e90(s32 i);  // 0x00251e90: definition moved into src/anon/unit_00250fb8.cpp
 

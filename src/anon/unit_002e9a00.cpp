@@ -78,10 +78,10 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
     return r;
 }
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-s32 func_001c0ce8(u8*) asm("func_001c0ce8");
+s32 YS__OBJ__attach_parent_is_player(u8*) asm("YS__OBJ__attach_parent_is_player");
 s32 func_002e9a78(void* self, u8* o, s32 k) asm("func_002e9a78");
 s32 func_002e9a78(void* self, u8* o, s32 k) {
-    if (func_001c0cd8(o) && func_001c0ce8(o)) return 0;
+    if (func_001c0cd8(o) && YS__OBJ__attach_parent_is_player(o)) return 0;
     switch (k) {
     case 0: { u32 m = *(u32*)(o + 0x588) & 0x10; return m != 0; }
     case 1: { u32 m = *(u32*)(o + 0x588) & 4; return m != 0; }
@@ -194,7 +194,7 @@ u8* func_0016bba8(u8*, s32, u8*) asm("func_0016bba8");
 double fptodp(f32) asm("fptodp");
 s32 dpcmp(double, double) asm("dpcmp");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
-s32 func_001c0ce8(u8*) asm("func_001c0ce8");
+s32 YS__OBJ__attach_parent_is_player(u8*) asm("YS__OBJ__attach_parent_is_player");
 s32 func_002e9a78(void* self, u8* o, s32 k) asm("func_002e9a78");
 // --------------------
 // VU0 macro-mode vector helpers (hand-written vu0 library idioms) and lq/sq copy

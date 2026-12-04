@@ -17,13 +17,13 @@ void* func_00102c80(void);
 void TASK_MANAGER__killTasks(u32, u32, u32);
 void func_00183768(u32, u32, f32);  // copy_quad_at16_and_len
 void func_001b1be0(u32, f32);
-void func_001cc9c8(u32, f32);
+void YS__PRIZE_CA__VacuumRange(u32, f32);
 void func_00153e28(u32, f32, f32);
 void func_001a6490(u32, f32);
 u32 YS__DATABUFF__Read(u32);
 void func_002bea60(void);
-void func_0021fbc0(void*);
-void func_00220070(void*);
+void KeLnsArnd_Init(void*);
+void KeLnsFls_Init(void*);
 void* func_00257770(void);
 void func_0028da70(void*, s32);
 void* func_002766d0(void);
@@ -113,16 +113,16 @@ void func_0019fd88(void** o, u32 a);  // 0x0019fd88: definition moved into src/a
 
 s32 func_001c4170(void);  // 0x001c4170: definition moved into src/anon/unit_001c4120.cpp
 
-void func_001d71f0(s32 a);  // 0x001d71f0: definition moved into src/anon/unit_001d68e0.cpp
+void YS__MISSION__OptionRead(s32 a);  // 0x001d71f0: definition moved into src/anon/unit_001d68e0.cpp
 
-void func_001efc28(u8* p, u8* q);  // 0x001efc28: definition moved into src/anon/unit_001ef780.cpp
+void pppAngMoveLoopCon(u8* p, u8* q);  // 0x001efc28: definition moved into src/anon/unit_001ef780.cpp
 
-void func_001fa928(u8* p, u8* q);  // 0x001fa928: definition moved into src/anon/unit_001fa1b8.cpp
+void pppKeLnsArndCon(u8* p, u8* q);  // 0x001fa928: definition moved into src/anon/unit_001fa1b8.cpp
 
-void func_001fbc78(u8* p, u8* q);  // 0x001fbc78: definition moved into src/anon/unit_001fb350.cpp
+void pppKeLnsFlsTCon(u8* p, u8* q);  // 0x001fbc78: definition moved into src/anon/unit_001fb350.cpp
 
 // d.xyz = a.xyz - b.xyz (VU0 macro mode).
-void func_00222730(void* d, void* a, void* b);  // 0x00222730: definition moved into src/anon/unit_00222548.cpp
+void KeVu0SubVecXYZ(void* d, void* a, void* b);  // 0x00222730: definition moved into src/anon/unit_00222548.cpp
 
 void func_00225298(void);  // 0x00225298: definition moved into src/anon/unit_00224780.cpp
 

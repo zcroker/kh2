@@ -20,7 +20,7 @@ extern "C" {
 void W3800_memset(void*, s32, u32) asm("_Z16wtarget_002fde18jjjj");
 s32 strlen(const char*);
 void memcpy(void*, const void*, u32);
-s32 func_00240108(void);
+s32 Tz__MCard__GetSystemMode(void);
 s32 W3800_GetGameLevel(W3800_SaveRam*) asm("_ZN7SAVERAM12GetGameLevelEPv");
 W3800_SaveRam* W3800_getSaveRam(void) asm("_Z10getSaveRamv");
 s32 W3800_isGameComplete(W3800_SaveRam*) asm("_ZN7SAVERAM14isGameCompleteEv");

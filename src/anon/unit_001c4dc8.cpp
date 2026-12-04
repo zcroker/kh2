@@ -65,8 +65,8 @@ extern W290M D_01d49610 asm("D_01d49610");
 extern W290V D_00352a60 asm("D_00352a60");
 s32 func_001c4160(W290Fx*) asm("func_001c4160");
 void func_001c4188(W290Fx*, f32) asm("func_001c4188");
-void func_001c4e30(W290Fx* o) asm("func_001c4e30");
-void func_001c4e30(W290Fx* o) {
+void YS__CROWD_M_EX660__ActionIdle(W290Fx* o) asm("YS__CROWD_M_EX660__ActionIdle");
+void YS__CROWD_M_EX660__ActionIdle(W290Fx* o) {
     W290V l;
     o->pos = o->v48 + D_01d49590[o->idx];
     l = D_01d49610 * o->v48;

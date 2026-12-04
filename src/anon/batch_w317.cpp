@@ -21,11 +21,11 @@ extern s32 D_01d9ea9c;
 extern W317Y D_01d9e360;
 void sceVu0SubVector(void*, void*, void*);  // vec4_sub
 void sceVu0CopyVector(void*, void*);  // memcpy16
-s32 func_002225a8(void*);
+s32 KeVu0ItrsBallLine(void*);
 void sceVu0ScaleVector(void*, void*, f32);  // vec_scale_by_f12
 void sceVu0AddVector(void*, void*, void*);  // vec4_add
-void func_00222730(void*, void*, void*);
-void func_001fc320(u8* self, W317P* p, W317Q* q);  // 0x001fc320: definition moved into src/anon/unit_001fb350.cpp
+void KeVu0SubVecXYZ(void*, void*, void*);
+void pppKeHitChkPxB(u8* self, W317P* p, W317Q* q);  // 0x001fc320: definition moved into src/anon/unit_001fb350.cpp
 
 s32 func_0013cb90(void);
 u32 YS__COMMAND_ELEM__Get(u32);

@@ -80,7 +80,7 @@ void kn__Camera__getReference(void*, V4*);  // vec_copy_at96_if_diff
 s32 YS__OBJ__is_valid(u8*);  // list_contains_ptr
 void kn__Camera__lookAt_2(void*, V4*, V4*);
 void func_001024a8(void*);
-void func_00232150(void* self);  // 0x00232150: definition moved into src/anon/unit_00231500.cpp
+void sa__EVENT__playerOffsetCameraTask(void* self);  // 0x00232150: definition moved into src/anon/unit_00231500.cpp
 extern f32 D_00349e10;
 void worldmap__Camera__initialize(C6490*);
 f32 sinf(f32);
@@ -104,6 +104,6 @@ extern u32 D_0034f240;
 extern u8* D_0034e948;
 s32 YS__OBJ__is_exist(u8*);
 u8* YS__ENEMY__Each(u8*);
-s32 func_0019c8a8(u8*);
+s32 YS__OBJ__is_kinoko(u8*);
 // 00191cd8: moved to src/yasui/libys/status.cpp
 }

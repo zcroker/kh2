@@ -16,5 +16,5 @@ void W1786_wtarget(W1786Vn*, void*, W1786Vn*) asm("_Z17sceVu0ApplyMatrixjjjj");
 void sceVu0ScaleVector(void*, W1786Vn*, f32);
 void func_001faea8(void*, s32, s32);
 extern u8* D_01d9e6e8;
-void func_001fb3c8(u8* a0, s32 a1, W1786A1fb* a2);  // 0x001fb3c8: definition moved into src/anon/unit_001fb350.cpp
+void pppKeLnsLpTDraw(u8* a0, s32 a1, W1786A1fb* a2);  // 0x001fb3c8: definition moved into src/anon/unit_001fb350.cpp
 }

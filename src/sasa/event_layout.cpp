@@ -39,16 +39,16 @@ s32 func_001dc7e8(s32);
 void func_001dc840(s32);
 void func_001dc920(s32);
 void func_001dc978(s32, f32);
-s32 func_001de4b0(W291W22*, s32, s32);
+s32 ryj__PAX__each_group(W291W22*, s32, s32);
 s32 func_00227ca8(void*);
 void func_00144490(Seg*, f32, f32, f32, f32, f32, f32);
 void YS__CROWD_N_MU060__MakeBow(Seg*);
 void func_001024a8(void*);
 void func_001991a8(s32, s32);
-void func_002249f8(s32);
+void sa__MUSICAL__result(s32);
 u32 sa__EVENT__getEventPriority(void);
 u8* func_00102c18(s32, u32, void*);
-void func_001a84f0(void);
+void YS__TREASURE__IsInfoEmpty(void);
 Obj* func_00227d10(s32);
 s32 YS__OBJ__is_valid(Act*);
 s32 func_00227d58(s32);
@@ -56,7 +56,7 @@ u32 func_001050c8(void);
 u8* func_001063c0(s32, u32);
 void func_0023cd68(u8*);
 void YI__VIBRATION__Create(u8*);
-s32 func_0023d240(u8*);
+s32 YI__VIBRATION__IsBusy(u8*);
 s32 func_0014ac08(void);
 s32 func_0014abd8(void);
 s32 func_0014aba8(void);
@@ -86,14 +86,14 @@ extern f32 D_00349e10;
 
 static char D_01dad960[48] asm("D_01dad960");
 
-char* func_0022c4b8(char* name) {
+char* sa__EVENT__getLayoutFileName(char* name) {
     func_002fee78(D_01dad960, "event/layout/%s/%s.2ld", D_0033caf4, name);
     func_002ff3fc(D_01dad960);
     return D_01dad960;
 }
 
-void func_0022c508(char* name) {
-    func_00170518(func_0022c4b8(name), -200, 0);
+void sa__EVENT__layout_read_set(char* name) {
+    func_00170518(sa__EVENT__getLayoutFileName(name), -200, 0);
 }
 
 void sa__EVENT__set_bin_seq_layout_noname(u8* a0) {
@@ -103,7 +103,7 @@ void sa__EVENT__set_bin_seq_layout_noname(u8* a0) {
     if (sa__EVENT__isJumpMode(*(s16*)(a0 + 4)) != 0) {
         return;
     }
-    func_00153f08(func_0022c4b8((char*)(a0 + 8)), *(u16*)(a0 + 6));
+    func_00153f08(sa__EVENT__getLayoutFileName((char*)(a0 + 8)), *(u16*)(a0 + 6));
 }
 
 s32 func_0022c758(void);
@@ -135,13 +135,13 @@ void sa__EVENT__set_bin_seq_mission_effect(W291S22* s) {
 
 s32 func_0022c758(void) {
     s32 v = 0;
-    while ((v = func_001de4b0(D_0035de84, 0, v)) != 0) {
+    while ((v = ryj__PAX__each_group(D_0035de84, 0, v)) != 0) {
         if (D_0035de88 == v) return 1;
     }
     return 0;
 }
 
-void func_0022c8f8(s32 a);
+void sa__EVENT__callTag(s32 a);
 
 void func_0022c7c0(u8* a0) {
     if (sa__EVENT__checkStart(*(s16*)(a0 + 4)) != 0) {
@@ -152,7 +152,7 @@ void func_0022c7c0(u8* a0) {
     }
     s32 v0 = func_00227ca8(a0 + 8);
     if (v0 >= 100) {
-        func_0022c8f8(v0);
+        sa__EVENT__callTag(v0);
         return;
     }
     u32 fp = D_0035de8c;
@@ -173,10 +173,10 @@ void sa__mu060Task(u8* p) {
     if (*(f32*)(p + 4) < z) func_001024a8(p);
 }
 
-void func_0022c8f8(s32 a) {
+void sa__EVENT__callTag(s32 a) {
     switch (a) {
     case 101: func_001991a8(135, 0); break;
-    case 100: func_002249f8(135); break;
+    case 100: sa__MUSICAL__result(135); break;
     case 200: {
         u8* o = func_00102c18(1, sa__EVENT__getEventPriority(), (void*)sa__mu060Task);
         *(f32*)(o + 4) = 64.0f;
@@ -193,7 +193,7 @@ void func_0022c998(u8* a0) {
     if (sa__EVENT__isJumpMode(*(s16*)(a0 + 4)) != 0) {
         return;
     }
-    func_001a84f0();
+    YS__TREASURE__IsInfoEmpty();
     dk::TREASURE_INFO::openEventInfo(*(u16*)(a0 + 6));
 }
 
@@ -221,23 +221,23 @@ void sa__EVENT__light_ctrl(void) {
     }
 }
 
-void func_0022cba0(u8* a0);
-void func_0022cc08(u8* a0);
+void sa__EVENT__vibTask(u8* a0);
+void sa__EVENT__vibTaskFinalizer(u8* a0);
 
-void func_0022cae8(u8* p) {
+void sa__EVENT__set_bin_vib_data(u8* p) {
     if (sa__EVENT__checkStart(*(s16*)(p + 4))) return;
     if (sa__EVENT__isJumpMode(*(s16*)(p + 4))) return;
-    u8* o = func_00102c18(1, sa__EVENT__getEventPriority(), (void*)func_0022cba0);
-    *(void**)(o + 48) = (void*)func_0022cc08;
+    u8* o = func_00102c18(1, sa__EVENT__getEventPriority(), (void*)sa__EVENT__vibTask);
+    *(void**)(o + 48) = (void*)sa__EVENT__vibTaskFinalizer;
     u8* z = func_001063c0(4, func_001050c8());
     func_0023cd68(z);
     *(u8**)(o + 8) = z;
     YI__VIBRATION__Create(p + 8);
 }
 
-void func_0022cba0(u8* a0) {
+void sa__EVENT__vibTask(u8* a0) {
     u8* p = *(u8**)(a0 + 8);
-    if (func_0023d240(a0) != 0) {
+    if (YI__VIBRATION__IsBusy(a0) != 0) {
         return;
     }
     if (p != 0) {
@@ -247,14 +247,14 @@ void func_0022cba0(u8* a0) {
     func_001024a8(a0);
 }
 
-void func_0022cc08(u8* a0) {
+void sa__EVENT__vibTaskFinalizer(u8* a0) {
     u8* p = *(u8**)(a0 + 8);
     if (p != 0) {
         (*(void (**)(u8*))(*(u8**)p + 4))(p);
     }
 }
 
-void func_0022cc38(C22cc38* c) {
+void sa__EVENT__set_bin_seq_fade(C22cc38* c) {
     if (sa__EVENT__checkStart(c->id)) return;
     switch (c->type) {
     case 0: func_0014aa80(func_0014ac08(), c->v, 0); break;
@@ -292,7 +292,7 @@ void sa__EVENT__set_bin_seq_obj_pause(u8* a0) {
     }
 }
 
-void func_0022ce50(u8* a0) {
+void sa__EVENT__set_bin_seq_glow(u8* a0) {
     if (sa__EVENT__checkStart(*(s16*)(a0 + 4)) != 0) {
         return;
     }
@@ -337,23 +337,23 @@ void func_0014f030(f32*, f32, f32, f32);
 void dk__MapColor__setFog(u32, u8, u8, u8, u8, u8);
 void func_0015f700(void);
 void func_0015f6e8(void);
-void func_001b9ee8(s32);
-void func_001b9f80(s32);
+void YS__OBJ__Hide(s32);
+void YS__OBJ__Show(s32);
 }
 
-void func_0022cf18(u8* a) {
+void sa__shakeTask(u8* a) {
     if (!func_002f1670(&D_01dad990)) func_001024a8(a);
 }
 
-void func_0022cf60(s16* p) {
+void sa__EVENT__set_bin_shake(s16* p) {
     if (sa__EVENT__checkStart(p[2])) return;
     if (sa__EVENT__isJumpMode(p[2])) return;
     f32 h = (f32)p[6];
     func_002f1460(&D_01dad990, p[7], (f32)p[3], (f32)p[4], (f32)p[5], h + h);
-    func_00102c18(1, 29999, (void*)func_0022cf18);
+    func_00102c18(1, 29999, (void*)sa__shakeTask);
 }
 
-void func_0022d000(u8* a0) {
+void sa__EVENT__blackFogTask(u8* a0) {
     u8* s = *(u8**)(a0 + 8);
     if (func_0014f0e0(s) != 0) {
         goto done;
@@ -367,7 +367,7 @@ done:
     dk__MapColor__setFogFar(*(f32*)s);
 }
 
-void func_0022d068(u8* a0) {
+void sa__EVENT__blackFogTaskFinalizer(u8* a0) {
     void* p = *(void**)(a0 + 8);
     if (p == 0) {
         return;
@@ -379,8 +379,8 @@ void sa__EVENT__set_bin_black_fog(P22d098* p) {
     if (sa__EVENT__checkStart(p->h4)) return;
     s32 id = sa__EVENT__getEventPriority();
     if (!sa__EVENT__isJumpMode(p->h4)) {
-        u8* s1 = func_00102c18(1, id, (void*)func_0022d000);
-        *(void**)(s1 + 48) = (void*)func_0022d068;
+        u8* s1 = func_00102c18(1, id, (void*)sa__EVENT__blackFogTask);
+        *(void**)(s1 + 48) = (void*)sa__EVENT__blackFogTaskFinalizer;
         f32* o = (f32*)func_001063c0(12, func_001050c8());
         ((UUd098*)o)[0].u = 0; ((UUd098*)o)[1].u = 0; o[2] = 1.0f;
         ((UUd098*)(s1 + 8))->p = o;
@@ -393,7 +393,7 @@ void sa__EVENT__set_bin_black_fog(P22d098* p) {
     }
 }
 
-void func_0022d1d8(u8* p) {
+void sa__EVENT__set_bin_fog(u8* p) {
     if (sa__EVENT__checkStart(*(s16*)(p + 4))) return;
     u32 v = func_00227ca8(p + 8);
     dk__MapColor__setFog(v, p[12], p[13], p[14], p[6], p[7]);
@@ -415,8 +415,8 @@ void sa__EVENT__set_bin_hide_fobj(u8* a0) {
         return;
     }
     if (*(s16*)(a0 + 6) == 0) {
-        func_001b9ee8(2000);
+        YS__OBJ__Hide(2000);
         return;
     }
-    func_001b9f80(2000);
+    YS__OBJ__Show(2000);
 }

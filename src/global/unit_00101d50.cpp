@@ -34,7 +34,7 @@ void TITLE__Init(void);
 void func_00102bd8(void);
 void MENU__initialize(void);
 void func_00105d50(void);
-void func_0023d260(void);
+void Tz__MenuCommon__BootInit(void);
 void GUMIBATTLE__Init(void);
 void GUMIMENU__Init(void);
 void func_002cb530(void);
@@ -147,7 +147,7 @@ void func_00101d68(void) {
     func_00102bd8();
     MENU__initialize();
     func_00105d50();
-    func_0023d260();
+    Tz__MenuCommon__BootInit();
     GUMIBATTLE__Init();
     GUMIMENU__Init();
     func_002cb530();

@@ -3,10 +3,10 @@ extern "C" {
 extern u8 D_0034ef18[];
 extern u8* D_0034e948;
 
-s32 func_001bffd8(void);
+s32 YS__ATTACK_CHECK__NewAttackId(void);
 s32 func_001c0090(void);
 u8* func_0019fe90(s32, s32);
-void func_001c0150(void*, s32);  // obj_init_fields_1c0150
+void YS__ATTACK_CHECK__ATTACK_CHECK(void*, s32);  // obj_init_fields_1c0150
 void YS__ATTACK__set_team(void*, u32);
 s32 YS__LIMIT__GetPax(void);
 
@@ -49,7 +49,7 @@ s32 func_00139d78(u8*);
 s32 func_0023f0c0(u8*);
 void func_0023f070(u8*, s32, s32);
 void func_00288e88(u8*);
-void func_0024eac0(void);
+void Tz__TTMY__CloseHelpWin(void);
 void func_0024f1a0(void);
 void func_0028cdb8(s32);  // record408_alloc_init
 void func_0024f2d0(void);

@@ -18,7 +18,7 @@ void func_00192f78(void*);  // obj_init_float_const
 void func_001ab750(u32, void*);
 extern s32* D_01c94040[];
 extern void* D_01c9408c;
-s32 func_001a4ff8(void*, void*);
+s32 YS__PRIZE__CanGet(void*, void*);
 u8* func_00321728(void*, s32, u32);
 void func_001d4f40(void*, u32, u32);
 void func_001d7b10(u32, u32);
@@ -138,7 +138,7 @@ struct Q3 {
     u32 a, b, c;
 };
 
-void func_001aa7f0(u32* p, u32 a);  // 0x001aa7f0: definition moved into src/anon/unit_001a9130.cpp
+void YS__MESSAGEDRAW__ENV__ENV(u32* p, u32 a);  // 0x001aa7f0: definition moved into src/anon/unit_001a9130.cpp
 
 void func_001aebf0(u8* a);  // 0x001aebf0: definition moved into src/anon/unit_001ada38.cpp
 
@@ -149,11 +149,11 @@ struct F28 {
 
 // 001c7950: moved to src/anon/unit_001c7148.cpp (linked unit)
 
-u8 func_001c9958(s32 a, s32 b);  // 0x001c9958: definition moved into src/yasui/libys/sacrifice.cpp
+u8 YS__SACRIFICE__CheckForm(s32 a, s32 b);  // 0x001c9958: definition moved into src/yasui/libys/sacrifice.cpp
 
 void func_001d4ef0(u8* p, u8* a);  // 0x001d4ef0: definition moved into src/anon/unit_001d3c08.cpp
 
-void func_001db950(u8* p, u32 a, u32 b, u32 c);  // 0x001db950: definition moved into src/anon/unit_001d9d00.cpp
+void YS__CROWDOBJ__CROWDOBJ(u8* p, u32 a, u32 b, u32 c);  // 0x001db950: definition moved into src/anon/unit_001d9d00.cpp
 
 s32 func_0020f188(void);  // 0x0020f188: definition moved into src/anon/unit_0020f118.cpp
 
@@ -163,7 +163,7 @@ void* sa__MUSICAL_INPUT__BadPrint(u8* p);  // 0022af48: moved to src/sasa/musica
 
 void func_00242088(u8* p);  // 0x00242088: definition moved into src/anon/unit_00241fd0.cpp
 
-void func_00258ce8(u16* a);  // 0x00258ce8: definition moved into src/anon/unit_002588e8.cpp
+void Tz__CmComm__InitConfirmMess(u16* a);  // 0x00258ce8: definition moved into src/anon/unit_002588e8.cpp
 
 // Sets bit n in the bitmap returned by func_002a9d68.
 void func_002aa048(u32 n);  // 0x002aa048: definition moved into src/anon/unit_002a99c8.cpp

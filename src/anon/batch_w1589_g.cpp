@@ -10,7 +10,7 @@ s32 func_00103570(void);
 void* func_001063c0(s32, s32);
 void func_0023f800(void*);
 void func_00323408(void*);
-void func_001a8bb8(void*);
+void YS__MEMBER__MEMBER(void*);
 extern u8 D_0035f590;
 extern u8 D_0035f591;
 extern void* D_0035f58c;
@@ -27,6 +27,6 @@ void func_002957b8(void);  // 0x002957b8: definition moved into src/anon/unit_00
 
 void Tz__JmCollection__Init(void);  // 0x002994f8: definition moved into src/anon/unit_002982f0.cpp
 
-void func_0026ba48(void);  // 0x0026ba48: definition moved into src/anon/unit_0026a900.cpp
+void Tz__CmParty__Init(void);  // 0x0026ba48: definition moved into src/anon/unit_0026a900.cpp
 
 }

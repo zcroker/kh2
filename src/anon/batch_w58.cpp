@@ -93,7 +93,7 @@ void YS__OBJ___OVR_leave(u8*);
 // 00175a70: moved to src/yasui/libys/party.cpp
 
 extern u32* D_01c60888;
-u8* func_001a80c8(u32);  // table24_find_by_id
+u8* YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 // 00185890: moved to src/anon/unit_001855e0.cpp
 
 void func_00114580(u8*);
@@ -123,7 +123,7 @@ s32 func_001a3888(u32);  // id_in_range_5_7_131
 // 001ba1f8: moved to src/yasui/libys/itemeffect.cpp
 
 u32 YS__COMMAND_ELEM__Get(u16);
-void func_001bd918(u8*, u32, s32);
+void YS__PLAYER_COMMAND__decide_command(u8*, u32, s32);
 void YS__PLAYER_COMMAND___decide(u8* p);  // 0x001bd8c8: definition moved into src/anon/unit_001bc568.cpp
 
 // Fills 8 angles (k * 2pi/8) into a 16-byte-stride table.
@@ -143,7 +143,7 @@ void func_0019ca20(u8*);
 void func_0013dde8(s32);
 void YS__FIELD_COMMAND__reset_special_command(u8*);
 extern u32 D_003527e0;
-void func_001d69d0(u8* p);  // 0x001d69d0: definition moved into src/anon/unit_001d68e0.cpp
+void YS__INDICATION__end(u8* p);  // 0x001d69d0: definition moved into src/anon/unit_001d68e0.cpp
 
 struct E16b { u8 pad[16]; };
 extern E16b D_0036e600[];
@@ -159,7 +159,7 @@ u8* func_001bbcb0(void);
 void YS__MISSION__WarningGauge(u8 on, s32 i);  // 0x001d8fa8: definition moved into src/anon/unit_001d7458.cpp
 
 void func_001dcfb0(void);
-void func_001dd208(s32);
+void ryj__EFFECT__Monochrome(s32);
 extern VObj* D_01d5bb00;
 extern u32 D_01d5bb04;
 extern u32 D_01d5bb08;
@@ -169,7 +169,7 @@ void func_001dced0(void);  // 0x001dced0: definition moved into src/anon/unit_00
 void func_002bc358(s32, s32);
 void func_001dee10(u8*);
 void func_001de978(u8*);
-void func_001e0058(u8* p);  // 0x001e0058: definition moved into src/anon/unit_001deb58.cpp
+void ryj__PAX__watch(u8* p);  // 0x001e0058: definition moved into src/anon/unit_001deb58.cpp
 
 // Frees up to three buffers from the current heap, then clears the heap.
 void func_00102670(u32, u32);  // to_1025f8
@@ -192,7 +192,7 @@ s32 func_00241358(void);  // 0x00241358: definition moved into src/anon/unit_002
 s32 func_00287bc0(void);
 s32 func_00287db0(void);
 void func_001039f8(void);
-void func_0026e638(void*);
+void Tz__Selector__CtrlSelector(void*);
 void func_0026e8a0(void);
 s32 PauseTaskIsDone(void* a) asm("_ZN2Tz15PauseTaskIsDoneEz");
 s32 PauseTaskIsDone(void* a);  // 0x0026e5b8: definition moved into src/anon/unit_0026c450.cpp

@@ -37,7 +37,7 @@ bool func_001cb0a8(B0a8V* self);  // 0x001cb0a8: definition moved into src/anon/
 /* 00178fe8 */
 Fe8Atk* fe8_get_partyattack(Fe8Party*, s32) asm("_ZN2YS5PARTY15get_partyattackEi");
 bool fe8_is_combo_finish(Fe8Party*, s32) asm("_ZN2YS5PARTY15is_combo_finishEi");
-bool func_001a0920(Fe8Atk*, Fe8Party*);
+bool YS__PARTYATTACK__is_active(Fe8Atk*, Fe8Party*);
 bool func_00177ab8(Fe8Party*, bool);
 void YS__PARTY__partyattack(Fe8Party*, Fe8Atk*, s32);
 // 00178fe8: moved to src/yasui/libys/player.cpp

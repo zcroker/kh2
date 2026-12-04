@@ -92,8 +92,8 @@ void func_001b1e00(u8* o) {
 namespace n001b1e58 {
 extern u32 D_01d48c40 asm("D_01d48c40");
 extern u32 D_01d48c44 asm("D_01d48c44");
-void func_001b1e58(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001b1e58");
-void func_001b1e58(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YS__ITEMPIC__Init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ITEMPIC__Init");
+void YS__ITEMPIC__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -119,8 +119,8 @@ extern s32 D_00350f1c asm("D_00350f1c");
 extern u32 D_0032b91c asm("D_0032b91c");
 extern u32 D_01d48c44 asm("D_01d48c44");
 void YS__ITEMPIC__ReadImageThread(void) asm("YS__ITEMPIC__ReadImageThread");
-void func_001b1e80(s32 id) asm("func_001b1e80");
-void func_001b1e80(s32 id) {
+void YS__ITEMPIC__ReadImage(s32 id) asm("YS__ITEMPIC__ReadImage");
+void YS__ITEMPIC__ReadImage(s32 id) {
     if (id == -1 || id == D_00350f1c) return;
     Tk* t = func_00102818_t(D_0032b91c, 0, 0x55730, (void*)YS__ITEMPIC__ReadImageThread, 4096);
     D_01d48c44 = (u32)t;
@@ -164,8 +164,8 @@ s32 func_001688b8(void) asm("func_001688b8");
 namespace n001b1fc8 {
 extern u32 D_00350f18 asm("D_00350f18");
 extern u32 D_00350f1c asm("D_00350f1c");
-u32 func_001b1fc8(u32 a) asm("func_001b1fc8");
-u32 func_001b1fc8(u32 a) {
+u32 YS__ITEMPIC__CanGetImageData(u32 a) asm("YS__ITEMPIC__CanGetImageData");
+u32 YS__ITEMPIC__CanGetImageData(u32 a) {
     return D_00350f18 == 0 && D_00350f1c == a;
 }
 }  // namespace n001b1fc8
@@ -175,8 +175,8 @@ namespace n001b1ff0 {
 extern u32 D_00350f18 asm("D_00350f18");
 extern u32 D_01d44400 asm("D_01d44400");
 extern u8 D_01d44440[] asm("D_01d44440");
-u8* func_001b1ff0(s32 a) asm("func_001b1ff0");
-u8* func_001b1ff0(s32 a) {
+u8* YS__ITEMPIC__GetImageData(s32 a) asm("YS__ITEMPIC__GetImageData");
+u8* YS__ITEMPIC__GetImageData(s32 a) {
     if (a == -1) return 0;
     D_00350f18 = 2;
     D_01d44400++;
@@ -186,10 +186,10 @@ u8* func_001b1ff0(s32 a) {
 
 // 001b2028 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001b2028 {
-void func_001b2028() asm("func_001b2028");
+void YS__ITEMPIC__FreeImageData() asm("YS__ITEMPIC__FreeImageData");
 extern u32 D_00350f18 asm("D_00350f18");
 extern u32 D_01d44400 asm("D_01d44400");
-void func_001b2028() {
+void YS__ITEMPIC__FreeImageData() {
     u32 v = D_01d44400 - 1;
     if (((D_01d44400 = v), v) == 0) {
         D_00350f18 = 0;
@@ -245,8 +245,8 @@ u32 func_001b20a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n001b20f0 {
 union BD_VALUE;
 void YS__ACTION_JUMP__start(void*) asm("YS__ACTION_JUMP__start");
-void func_001b20f0(BD_VALUE* bd) asm("func_001b20f0");
-void func_001b20f0(BD_VALUE* bd) { YS__ACTION_JUMP__start(bd); }
+void YS__ACTION_HOP__start(BD_VALUE* bd) asm("YS__ACTION_HOP__start");
+void YS__ACTION_HOP__start(BD_VALUE* bd) { YS__ACTION_JUMP__start(bd); }
 }  // namespace n001b20f0
 
 // 001b2108 (gap, never written)
@@ -316,8 +316,8 @@ static inline f32 vu_normalize(void* v) {
     return len;
 }
 void YS__OBJ__set_prepare_jump(u8*, s32) asm("YS__OBJ__set_prepare_jump");
-void func_001b2210(u8* o, Vec4* dir, f32 speed, f32 h) asm("func_001b2210");
-void func_001b2210(u8* o, Vec4* dir, f32 speed, f32 h) {
+void YS__OBJ__prepare_hop(u8* o, Vec4* dir, f32 speed, f32 h) asm("YS__OBJ__prepare_hop");
+void YS__OBJ__prepare_hop(u8* o, Vec4* dir, f32 speed, f32 h) {
     f32 y = dir->y;
     f32 w = dir->w;
     f32 g;

@@ -13,11 +13,11 @@ void dk__COMMAND_DRAW__drawCurrentIcon(void*, void*, s32, s32, u8, u32, u8*, u8*
 
 void dk__COMMAND_DRAW__drawCurrent(u8* p, u8* a1, s32 a2, s32 a3, u8 t0, s32 t1, s32 t2, s32 t3, u8* s6);  // 0x0013c190: definition moved into src/anon/unit_0013a8b8.cpp
 
-s32 func_002384f8(...);
+s32 YI__SPRITE___GetScrollMode(...);
 
 union W319U { u32 w; u16 h[2]; u8* p; };
 struct W319BF { u32 b0:4; u32 b4:1; u32 b5:1; u32 b6:1; u32 b7:1; u32 b8:1; u32 b9:1; u32 b10:1; u32 rest:21; };
-void func_0023aab8(u8* p);  // 0x0023aab8: definition moved into src/anon/unit_00239988.cpp
+void YI__SEQUENCE__Calc(u8* p);  // 0x0023aab8: definition moved into src/anon/unit_00239988.cpp
 
 extern s32 D_0035f3d4;
 extern u16 D_00375850[];

@@ -31,7 +31,7 @@ extern "C" {
 s32 func_00162088(void);
 s32 func_00232328(void);
 void sa__EVENT__calcValue_enc(W1695Key* out, void* track, f32 t);
-void func_00231390(W1695Key* out, void* ctl, f32 t);
+void sa__EVENT__calcValue_objDefault(W1695Key* out, void* ctl, f32 t);
 void func_002314c0(W1695Key* key);
 void func_0015d2e8(W1695Vec eye, W1695Vec target, f32 roll, f32 fov, s32 one, u8 a, u8 b, u8 c);
 void* W1695_GetPlayer(void) asm("_ZN2YS3OBJ9GetPlayerEv");
@@ -48,7 +48,7 @@ extern u8 D_0035de15;
 extern W1695Mtx* D_0035de18;
 extern W1695Camera D_0035db20;
 extern u8 D_0035de90[8][32];
-static inline __attribute__((always_inline)) void W1695_Ctl(W1695Key* k, void* c, f32 t) { func_00231390(k, c, t); }
+static inline __attribute__((always_inline)) void W1695_Ctl(W1695Key* k, void* c, f32 t) { sa__EVENT__calcValue_objDefault(k, c, t); }
 
 void sa__EVENT__camera_ctrl(void);  // 0x00231500: definition moved into src/anon/unit_00231500.cpp
 }

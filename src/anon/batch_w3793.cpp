@@ -6,7 +6,7 @@ struct Ent { u32 flags; s32 id; char name[32]; };
 struct EntX { u32 pad[2]; u32 flags; s32 id; char name[32]; };
 struct Tbl { s32 count; s32 pad; Ent e[1]; };
 extern "C" {
-s32 func_00240108();
+s32 Tz__MCard__GetSystemMode();
 s32 func_002416d8(s32);
 s32 strcmp(const char*, const char*);
 s32 strlen(const char*);

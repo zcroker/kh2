@@ -58,8 +58,8 @@ extern "C" {
 struct Mem { u8 b[4]; };
 struct Sel { u8 a, b, c; u8 pad; u16 d, e, f; };
 struct Cmd { s32 f0; u8 b4; u8 p[11]; s32 f10; s32 f14; s32 f18; s32 f1c; };
-void func_001a8bb8(Mem*);
-s32 func_0019f2a8(Cmd*, Sel*);
+void YS__MEMBER__MEMBER(Mem*);
+s32 YS__JUMPER__get_jump_area(Cmd*, Sel*);
 Mem* func_001a8bd0(s32);
 void func_001a8d40(Mem*, s32);
 void func_001d94f8(Mem, Mem*);
@@ -74,7 +74,7 @@ extern s8 D_01c62fa0;
 extern Mem D_01c62fa8 __attribute__((aligned(4)));
 extern s32 D_01c62f98;
 
-void func_0019f070(Cmd* o, u32 a1);  // 0x0019f070: definition moved into src/anon/unit_0019ee80.cpp
+void YS__JUMPER__exec(Cmd* o, u32 a1);  // 0x0019f070: definition moved into src/anon/unit_0019ee80.cpp
 }
 namespace w2351 {
 struct SprInfo { volatile u16 flags; u8 p2[2]; u8 kind; };

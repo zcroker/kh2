@@ -129,7 +129,7 @@
     KEEP(out/build/src/anon/unit_001e0398.o(.ctors))  /* _GLOBAL__I__ZN7PadWaveC2Ev */
     KEEP(out/build/src/rikeda/saveram_gumibattle.o(.ctors))  /* _GLOBAL__I__ZN3ryj18SAVERAM_GUMIBATTLEC2Ev */
     LONG(ABSOLUTE(_Z13func_00228450jjjj))  /* src/anon/unit_00224780.cpp */
-    KEEP(out/build/src/sasa/event_layout.o(.ctors))  /* _GLOBAL__I__Z13func_0022c4b8Pc */
+    KEEP(out/build/src/sasa/event_layout.o(.ctors))  /* _GLOBAL__I__Z28sa__EVENT__getLayoutFileNamePc */
     KEEP(out/build/src/anon/unit_00241f20.o(.ctors))  /* _GLOBAL__I_src_anon_unit_00241f20.cppoKey7b */
     LONG(ABSOLUTE(_Z13func_00258190jjjj))  /* src/anon/unit_00254020.cpp */
     LONG(ABSOLUTE(_Z13func_0028c838jjjj))  /* src/anon/unit_0028bfc0.cpp */
@@ -217,7 +217,7 @@
     KEEP(out/build/src/anon/unit_001e0398.o(.dtors))  /* _GLOBAL__D__ZN7PadWaveC2Ev */
     KEEP(out/build/src/rikeda/saveram_gumibattle.o(.dtors))  /* _GLOBAL__D__ZN3ryj18SAVERAM_GUMIBATTLEC2Ev */
     LONG(ABSOLUTE(func_00228470))  /* src/anon/unit_00224780.cpp */
-    KEEP(out/build/src/sasa/event_layout.o(.dtors))  /* _GLOBAL__D__Z13func_0022c4b8Pc */
+    KEEP(out/build/src/sasa/event_layout.o(.dtors))  /* _GLOBAL__D__Z28sa__EVENT__getLayoutFileNamePc */
     LONG(ABSOLUTE(func_0028c858))  /* src/anon/unit_0028bfc0.cpp */
     LONG(ABSOLUTE(func_002bc958))  /* src/anon/unit_002bb8b0.cpp */
     LONG(ABSOLUTE(func_002c0840))  /* src/anon/unit_002bebd0.cpp */

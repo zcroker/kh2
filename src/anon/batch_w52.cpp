@@ -25,7 +25,7 @@ void func_00135c50(u8*, u32);
 void func_00135ad0(u8*);
 void func_001391c8(u8*, u32, u32);
 void YI__IMAGE__Init(u8*, u32);
-void func_002367c8(u8*);  // obj_dispatch_bitfield64
+void YI__IMAGE__InitLoadImage(u8*);  // obj_dispatch_bitfield64
 u32 func_00140dc0(void);
 extern u8 D_00348710[];
 void func_0013fd78(u8*);
@@ -101,7 +101,7 @@ struct Ref173 {
 };
 void trap_obj_bone_pos(Ref173* p);  // 0x00173ce8: definition moved into src/anon/unit_00171e58.cpp
 
-u32 func_00198510(u8*);
+u32 YS__STDOBJ___OVR_check_leave(u8*);
 // 001759f0: moved to src/yasui/libys/party.cpp
 
 // 001846a0: moved to src/anon/unit_00183088.cpp
@@ -114,7 +114,7 @@ void func_00195430(u8*);
 void func_00195558(u8* p);  // 0x00195558: definition moved into src/anon/unit_00194790.cpp
 
 void func_00190128(void*);
-void* func_001d45a0(u32, u16);
+void* YS__LIMIT_TABLE__GetAutoCommand(u32, u16);
 void func_00190878(void*, u32, u32);
 void YS__RC_SEARCHER__set(u8*, void*, void*, u32, u32);
 u32 func_0019ead0(u8* p, u32 b);  // 0x0019ead0: definition moved into src/anon/unit_0019ea10.cpp
@@ -131,7 +131,7 @@ struct T1b8 {
     E1b8 e[1];
 };
 extern T1b8* D_01d48d90;
-void func_001b8838(u8);
+void YS__WORLDFLAG__Set(u8);
 void YS__WORLDFLAG__ProgressCallback(u32 key);  // 0x001b8ce0: definition moved into src/anon/unit_001b87a0.cpp
 
 extern u8** D_01d49320;
@@ -147,7 +147,7 @@ extern u32 D_003638d0;
 // 0x1c8c38: moved to src/yasui/libys/summon.cpp
 
 u32 func_001e6b90(void);
-u32 func_001e6c40(u32, u32, u32, u32, f32);
+u32 pppStartPartMng(u32, u32, u32, u32, f32);
 void func_001e2c00(u32);
 void pppDeleteMng(u32);  // alloc_336_align_171
 s32 ryj__EFFECT__start(u32* p, f32 f);  // 0x001dc558: definition moved into src/anon/unit_001dbfd8.cpp
@@ -179,14 +179,14 @@ extern u32 D_0035eb54;
 extern u8 D_0035eb50;
 void func_0014ce20(u32);
 void func_0014ce30(u32);
-void func_0023d320(void);  // 0x0023d320: definition moved into src/anon/unit_0023d260.cpp
+void Tz__MenuCommon__SetOneInter(void);  // 0x0023d320: definition moved into src/anon/unit_0023d260.cpp
 
-u8* func_001a80c8(u32);  // table24_find_by_id
+u8* YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 s32 func_001a6598(u16);
-s32 func_00257158(u32 id, s32 a, u8 b);  // 0x00257158: definition moved into src/anon/unit_00254020.cpp
+s32 Tz__CmTop__GetItemFontColor(u32 id, s32 a, u8 b);  // 0x00257158: definition moved into src/anon/unit_00254020.cpp
 
 u8* func_001a8110(u8*);
-u32 func_001a3820(u16);
+u32 YS__ITEM__GetCommand(u16);
 u32 Tz__CmCustom__Command2Item(u32 key);  // 0x00271870: definition moved into src/anon/unit_002713c8.cpp
 
 extern u8* D_0035f21c;

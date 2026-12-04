@@ -114,8 +114,8 @@ struct W1767Vec {
 struct W1767Obj { u8 pad[0x20]; W1767Vec v20; };
 extern f32 D_00349e10 asm("D_00349e10");
 f32 YS__ACTION_GLIDEHOVER__calc_movement_y(void*, W1767Obj*) asm("YS__ACTION_GLIDEHOVER__calc_movement_y");
-W1767Vec func_001c3b20(void* a, W1767Obj* o) asm("func_001c3b20");
-W1767Vec func_001c3b20(void* a, W1767Obj* o) {
+W1767Vec YS__ACTION_GLIDEHOVER__calc_movement(void* a, W1767Obj* o) asm("YS__ACTION_GLIDEHOVER__calc_movement");
+W1767Vec YS__ACTION_GLIDEHOVER__calc_movement(void* a, W1767Obj* o) {
     o->v20 *= 0.9f;
     W1767Vec t;
     t = o->v20;
@@ -145,8 +145,8 @@ f32 YS__ACTION_GLIDEHOVER__calc_movement_y(u32 unused, RangeObj* o)
 // ---- 001c3ca8 from src/anon/tiny_auto80_queue.cpp
 namespace n001c3ca8 {
 void YS__ACTION_JUMP__start(...) asm("YS__ACTION_JUMP__start");
-void func_001c3ca8(void* a0, u8* a1) asm("_Z13func_001c3ca8PvPh");
-void func_001c3ca8(void* a0, u8* a1) {
+void YS__ACTION_GLIDE__start(void* a0, u8* a1) asm("_Z23YS__ACTION_GLIDE__startPvPh");
+void YS__ACTION_GLIDE__start(void* a0, u8* a1) {
     u8* s0 = a1;
     YS__ACTION_JUMP__start(a0);
     u8* t7 = *(u8**)(s0 + 240);
@@ -157,8 +157,8 @@ void func_001c3ca8(void* a0, u8* a1) {
 // ---- 001c3cd8 from src/anon/batch_w5.cpp
 namespace n001c3cd8 {
 void YS__ACTION_JUMP__end(u8*, u8*) asm("YS__ACTION_JUMP__end");
-void func_001c3cd8(u8* a, u8* b) asm("func_001c3cd8");
-void func_001c3cd8(u8* a, u8* b) {
+void YS__ACTION_GLIDE__end(u8* a, u8* b) asm("YS__ACTION_GLIDE__end");
+void YS__ACTION_GLIDE__end(u8* a, u8* b) {
     *(f32*)(b + 0x11c) = *(f32*)(*(u8**)(b + 0x12c) + 12);
     YS__ACTION_JUMP__end(a, b);
 }

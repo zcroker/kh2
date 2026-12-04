@@ -13,6 +13,6 @@ void func_0028d980(u8*, s32, u32, u32, u32, s32, s32, s32, s32);
 s32 YS__MESSAGE__Sprintf(u8*, u8*, s32, s32);
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32);
 void func_0028dcc0(u8*, u8*);
-void func_0027b248(s32);
-void func_0027b0f8(void);  // 0x0027b0f8: definition moved into src/anon/unit_0027a6d8.cpp
+void Tz__CmAbility__UpdateGauge(s32);
+void Tz__CmAbility__CreateGauge(void);  // 0x0027b0f8: definition moved into src/anon/unit_0027a6d8.cpp
 }

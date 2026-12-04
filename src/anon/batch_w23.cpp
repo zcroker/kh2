@@ -51,7 +51,7 @@ struct E16 { u16 id; u8 pad[14]; };
 struct T168 { u32 pad; s32 n; u32 pad2[2]; E16 e[1]; };
 s32 bar_count_type(T168* t, u32 id);  // 0x00168aa0: definition moved into src/anon/unit_00168aa0.cpp
 
-void func_001b0798(void*, void*, s32, f32);
+void YS__LOOKAT__start_2(void*, void*, s32, f32);
 void func_001727c8(u8** p);  // 0x001727c8: definition moved into src/anon/unit_00171e58.cpp
 
 s32 YS__OBJ__check_step(void*, void*, f32, f32, f32);
@@ -64,8 +64,8 @@ extern Flags3 D_01c60530;
 
 extern u8* D_0035037c;
 
-void func_001d32e8(void*, s32, s32);
-void func_00197e08(s32 a, s32 b);  // 0x00197e08: definition moved into src/anon/unit_00195d00.cpp
+void YS__EVENT_CAMERA__replace(void*, s32, s32);
+void YS__EVENT__Replace(s32 a, s32 b);  // 0x00197e08: definition moved into src/anon/unit_00195d00.cpp
 
 void* func_001050d8(u32);
 void YS__GAMEOVER__GAMEOVER(void*, void*, s32);
@@ -93,7 +93,7 @@ s32 func_001c0c38(void* a);
 struct E64 { u16 h; u8 pad[62]; };
 extern E64 D_01d49388[6];
 // 001c10c8: moved to src/anon/unit_001c0638.cpp
-void func_001c10c8(void);
+void YS__SELECTOR__AreaInit(void);
 
 void func_003208a8(void*, void*);
 u8 func_001db8b8(void*, void*);
@@ -120,7 +120,7 @@ E40* func_00227cd8(s32 id);  // 0x00227cd8: definition moved into src/anon/unit_
 struct E20 { s32 a; s32 pad; s32 c; u8 pad2[8]; };
 struct I4 { u16 idx; u16 pad; };
 struct T237 { u32 pad[2]; E20* e; I4* ix; };
-void func_00237540(T237* t, s32 i, s32 off, s32 add);  // 0x00237540: definition moved into src/anon/unit_00237068.cpp
+void YI__SPRITE__SetGroupW(T237* t, s32 i, s32 off, s32 add);  // 0x00237540: definition moved into src/anon/unit_00237068.cpp
 
 extern void* D_0035ebe0;
 void func_0023fb90(void* a);  // 0x0023fb90: definition moved into src/anon/unit_0023f5b8.cpp

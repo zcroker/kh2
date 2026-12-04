@@ -29,7 +29,7 @@ u32 func_00192048(u16);
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32);
 u16* Tz__CmItem__isSoraOnly(s32);
 void func_00291068(void*, s32, u16, void*, s32, s32);
-void func_00262af8(void);
+void Tz__CmItem__UpdateHelpMess(void);
 s32 func_00281c30(void);
 void func_00281cf0(u16);
 void func_00287cc0(s32);
@@ -45,5 +45,5 @@ extern u16 D_00373298[];
 
 /* Sets up the menu objects for the current level, then one or two entries
    (436-byte objects at base+24304) in a loop. */
-void func_00260808(void);  // 0x00260808: definition moved into src/anon/unit_0025f6b8.cpp
+void Tz__CmItem__SetupItemUse(void);  // 0x00260808: definition moved into src/anon/unit_0025f6b8.cpp
 }

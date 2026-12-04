@@ -24,7 +24,7 @@ void Tz__JmReport__Setup(void);
 void func_002986e0(void);
 s32 func_00289310(s32);
 s32 func_00276398(void);
-void func_00275b60(void);
+void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
 void func_00299408(void);
 s32 func_00287df0(s32, s32, s32, void (*)(void), s32);

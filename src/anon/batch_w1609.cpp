@@ -3,20 +3,20 @@ extern "C" {
 extern u8 D_0035f0b3;
 void func_001cd2b8(void);
 s32 func_00233e60(void);
-s32 func_00233e70(s32);
+s32 YI__MCARD__Sync(s32);
 void func_00234570(s32, s32);
 s32 func_00234798(void);
 s32 YI__MCARD__GetResultRead(void);
 void func_0023d2c8(s32, s32);
 void Tz__MCard__MakeFname(s32);
-void func_00240b48(s32);
+void Tz__MCard__CopyDataBuff2SaveRam(s32);
 s32 func_00240ba0(void);
 s32 Tz__MCard__GetPos(void);
 void func_00241450(s32);
 void func_002415a0(s32, s32, s32);
 void func_00242618(s32, s32);
 void func_00242908(void);
-void func_00257000(void);
+void Tz__CmTop__ResetCurPos(void);
 void func_0025ee58(void);
 s32 func_00287bc0(void);
 void func_00287bd0(s32, s32);
@@ -34,7 +34,7 @@ s32 func_002b4fb8(void);
 s32 func_002b4ff8(void);
 void func_002b5108(s32, s32);
 void Tz__CmSLBase__UpdateListMess(s32);
-void func_0025ebb0(void);  // 0x0025ebb0: definition moved into src/anon/unit_0025da20.cpp
+void Tz__CmLoad__CtrlDataLoad(void);  // 0x0025ebb0: definition moved into src/anon/unit_0025da20.cpp
 struct AllocVt259 { void* (*alloc)(void* self, u32 size, void* ra); };
 struct AllocObj259 { AllocVt259* vt; };
 struct Holder259 { u8 pad[20]; AllocObj259* al; };
@@ -67,7 +67,7 @@ void func_0028fc78(void* p, u32 a, u32 b, u8* c);
 void func_0028fe38(void* p, u32 a, u32 b, u32 c, u32 d);
 void func_00290198(void* p, u32 a, u32 b, u32 c, u8* d);
 void Tz__TimeDraw__Create(void* p, u32 a, u32 b, u32 c, u32 d);
-void func_0023d2e0(s32*);
+void Tz__MenuCommon__GetLastAccessSlot(s32*);
 void func_00240b90(s32);
 void func_00287bd0(s32, s32);
 void func_00287cc0(s32);
@@ -106,6 +106,6 @@ void Tz__Select__SetCurrent(s32, s32, s32, s32, s32);
 void func_00288f48(s32, s32, s32, s32, s32);
 u8* func_00281f20(s32);
 s32 func_0027ed48(u16);
-void func_0027dee8(s32, s32, s32);
-void func_00261000(void);  // 0x00261000: definition moved into src/anon/unit_0025f6b8.cpp
+void Tz__SimpleStat__Create(s32, s32, s32);
+void Tz__CmItem__SetupItemUseParty(void);  // 0x00261000: definition moved into src/anon/unit_0025f6b8.cpp
 }

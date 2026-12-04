@@ -50,10 +50,10 @@ u32 func_0028af88(void*);
 void func_0028af18(void*, u32);
 void func_002713c8(void);
 void func_00272ae0(void);
-void func_00271ee8(void);
+void Tz__CmCustom__UpdateCustomList(void);
 s32 func_00283ab8(s32);
 void Tz__CmTop__CreatePadHelp(s32, s32, s32);
 void func_00287cc0(s32);
 
-void func_0026f388(void);  // 0x0026f388: definition moved into src/anon/unit_0026f0a0.cpp
+void Tz__CmCustom__SetupCustomList(void);  // 0x0026f388: definition moved into src/anon/unit_0026f0a0.cpp
 }

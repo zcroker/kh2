@@ -68,7 +68,7 @@ u32 func_00192048(u32);
 u32 func_0016a070(void*);
 s32 YS__ITEM__WhereGet(u32, u32, u32);
 void YS__ITEM__Get(u32, s32, u32);
-void func_001b1e80(u32);
+void YS__ITEMPIC__ReadImage(u32);
 void dk__TREASURE_INFO__openBoxInfo(u32, u32);
 
 void func_001a8098(ITEM_FILE* f) {
@@ -76,7 +76,7 @@ void func_001a8098(ITEM_FILE* f) {
     func_001d2298(&f->e[f->n]);
 }
 
-YS::ITEM_TABLE* func_001a80c8(u32 id) {
+YS::ITEM_TABLE* YS__ITEM_TABLE__Get(u32 id) {
     ITEM_FILE* t = s_item;
     s32 n = t->n;
     YS::ITEM_TABLE* e = t->e;
@@ -114,7 +114,7 @@ void func_001a81e0(TBOX_FILE* f) {
     s_tbox = f;
 }
 
-TBOX* func_001a81f0(u32 world, u32 room, u32 no) {
+TBOX* YS__TREASURE__TABLE__Get(u32 world, u32 room, u32 no) {
     s32 i;
     TBOX* e = s_tbox->e;
     for (i = 0; i < s_tbox->n; i++, e++) {
@@ -123,7 +123,7 @@ TBOX* func_001a81f0(u32 world, u32 room, u32 no) {
     return 0;
 }
 
-TBOX* func_001a8258(u32 id) {
+TBOX* YS__TREASURE__TABLE__GetEvent(u32 id) {
     TBOX_FILE* t = s_tbox;
     TBOX* e = t->e;
     for (s32 i = 0; i < t->n; i++, e++)

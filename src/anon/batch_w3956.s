@@ -203,7 +203,7 @@ KeThBP_Update:
 	jal	sceVu0CopyVector
 	swc1	$f1,156($29)
 	addiu	$4,$29,80
-	jal	func_002226b8
+	jal	KeVu0CopyVecXYZ
 	move	$5,$17
 	sw	$0,92($29)
 	addiu	$4,$29,96
@@ -253,7 +253,7 @@ KeThBP_Update:
 	jal	sceVu0Normalize
 	move	$5,$4
 .L002216bc:
-	jal	func_00222568
+	jal	KeVu0RndI
 	nop
 	li	$14,1001
 	li	$15,3
@@ -434,7 +434,7 @@ KeThBP_Update:
 	jal	sceVu0CopyVector
 	addiu	$4,$29,176
 	addiu	$4,$29,160
-	jal	func_002226b8
+	jal	KeVu0CopyVecXYZ
 	addiu	$5,$29,80
 	lwc1	$f12,128($29)
 	addiu	$4,$29,192
@@ -445,7 +445,7 @@ KeThBP_Update:
 	jal	sceVu0AddVector
 	move	$5,$4
 	move	$4,$19
-	jal	func_002226b8
+	jal	KeVu0CopyVecXYZ
 	addiu	$5,$29,96
 	lwc1	$f1,132($29)
 	lwc1	$f3,144($29)
@@ -479,7 +479,7 @@ KeThBP_Update:
 	jal	sceVu0Normalize
 	move	$5,$4
 .L002219f8:
-	jal	func_00222568
+	jal	KeVu0RndI
 	nop
 	li	$14,1001
 	li	$15,3
@@ -578,10 +578,10 @@ KeThBP_Update:
 	addu	$16,$18,$16
 	addiu	$17,$16,64
 	move	$4,$17
-	jal	func_002226b8
+	jal	KeVu0CopyVecXYZ
 	addiu	$16,$16,96
 	addiu	$5,$29,160
-	jal	func_002226b8
+	jal	KeVu0CopyVecXYZ
 	move	$4,$16
 	lwc1	$f0,28($19)
 	swc1	$f0,28($17)
@@ -591,7 +591,7 @@ KeThBP_Update:
 	lhu	$16,52($18)
 .L00221b9c:
 	move	$4,$22
-	jal	func_002226b8
+	jal	KeVu0CopyVecXYZ
 	addiu	$5,$29,80
 	b	.L00221780
 	addiu	$5,$29,112
@@ -652,7 +652,7 @@ KeThBP_Update:
 	lw	$12,224($29)
 	lw	$15,72($12)
 	lbu	$14,1($15)
-	jal	func_00221e28
+	jal	KeThBP_Init
 	sb	$14,212($29)
 	lwc1	$f1,244($29)
 	addiu	$4,$16,64
@@ -675,10 +675,10 @@ KeThBP_Update:
 	add.s	$f0,$f0,$f2
 	sb	$13,30($16)
 	sub.s	$f0,$f0,$f3
-	jal	func_002226b8
+	jal	KeVu0CopyVecXYZ
 	swc1	$f0,48($16)
 	addiu	$4,$16,96
-	jal	func_002226b8
+	jal	KeVu0CopyVecXYZ
 	addiu	$5,$29,160
 	lwc1	$f0,28($17)
 	swc1	$f0,92($16)

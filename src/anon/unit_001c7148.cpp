@@ -367,7 +367,7 @@ u32 func_001c7930(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001c7950 (from src/anon/batch_w30.cpp)
 namespace n001c7950 {
-s32 func_001a4ff8(void*, void*) asm("func_001a4ff8");
+s32 YS__PRIZE__CanGet(void*, void*) asm("YS__PRIZE__CanGet");
 struct F28 {
     u8 pad[0x28];
     u32 on : 1;
@@ -378,7 +378,7 @@ s32 YS__PRIZEEFFECT__can_get(u8* p, void* o) {  // copy_quad_if_flag
     f32 v[4] __attribute__((aligned(16)));
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(v), "r"(p) : "$8", "memory");
     v[1] += *(f32*)(*(u8**)(p + 0x4c) + 4);
-    return func_001a4ff8(o, v);
+    return YS__PRIZE__CanGet(o, v);
 }
 } // n001c7950
 

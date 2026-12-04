@@ -13,7 +13,7 @@ struct B3 { f32 v[8]; };
 #define F3(o, off, T) (*(T*)((u8*)(o) + (off)))
 extern u8* D_0034e948;
 s32 func_002eb068(u8*);
-void* func_0019b260(s32);
+void* YS__UNIT_GROUP__Search(s32);
 s32 YS__OBJ__set_path(u8*, s32, void*);
 V3* YS__OBJ__get_pos(u8*);
 void func_002cbec0(void*, V3*);
@@ -22,7 +22,7 @@ V3 func_002eaf48(u8*, s32);
 s32 func_002eaf40(u8*);
 void func_00190128(B3*);
 void func_00190878(B3*, s32, s32);
-s32 func_001bd3e0(s32, s32, s32, B3*, s32, s32);
+s32 YS__PLAYER_COMMAND__override(s32, s32, s32, B3*, s32, s32);
 double fptodp(f32) __attribute__((const));
 s32 dpcmp(double, double) __attribute__((const));
 

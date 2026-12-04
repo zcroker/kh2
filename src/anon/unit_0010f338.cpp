@@ -235,7 +235,7 @@ s32 func_0010f6f8(u8* p, f32 f) {  // count_reached_threshold_b
 // 0010f748 (was src/anon/batch_w43.cpp)
 namespace n0010f748 {
 u8* func_0016a070(void) asm("func_0016a070");
-s32 func_001a35f8(u32, u8*) asm("func_001a35f8");
+s32 YS__ITEM__GetNum(u32, u8*) asm("YS__ITEM__GetNum");
 /*TARGET 0010f748*/
 s32 kn__Friend__canItemAction(u8* p, u32 b) asm("kn__Friend__canItemAction");
 s32 kn__Friend__canItemAction(u8* p, u32 b) {
@@ -244,7 +244,7 @@ s32 kn__Friend__canItemAction(u8* p, u32 b) {
     s32 t = *(s32*)(q + 4);
     if (t != 0 && t != 31) return 0;
     if (!(*(u32*)(p + 352) & 4)) return 0;
-    return func_001a35f8(b, func_0016a070()) > 0;
+    return YS__ITEM__GetNum(b, func_0016a070()) > 0;
 }
 }  // namespace n0010f748
 
@@ -252,7 +252,7 @@ s32 kn__Friend__canItemAction(u8* p, u32 b) {
 namespace n0010f7b0 {
 s32 func_00114620(u32) asm("func_00114620");
 u32 func_0016a070(u32) asm("func_0016a070");
-s32 func_001a35f8(s32, u32) asm("func_001a35f8");
+s32 YS__ITEM__GetNum(s32, u32) asm("YS__ITEM__GetNum");
 u8* func_001058e8(void) asm("func_001058e8");
 u8* YS__SAVERAM_BATTLE__get_partram(u8*, u32) asm("YS__SAVERAM_BATTLE__get_partram");
 struct Entry { u16 id : 15; u16 on : 1; };
@@ -263,7 +263,7 @@ u32 kn__Friend__equipedAbility(u32 a, u32 b, s32 id, u32 d)
 {
     if (id < 0) id = func_00114620(b);
     if (id == 0) return 0;
-    if (func_001a35f8(id, func_0016a070(a)) <= 0) return 0;
+    if (YS__ITEM__GetNum(id, func_0016a070(a)) <= 0) return 0;
     u8* base = func_001058e8() + 9456;
     u8* r = YS__SAVERAM_BATTLE__get_partram(base, func_0016a070(a));
     u16 key = id;

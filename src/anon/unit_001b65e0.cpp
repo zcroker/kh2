@@ -1,6 +1,6 @@
 // Linked unit 0x001b65e0-0x001b6a50 (drive form change task; was whole asm in src/anon/asm_001b65e0.s).
 // Notes for the next reader:
-//  - func_001c9df8 takes no argument (see its definition in src/yasui/libys/sacrifice.cpp). Old drafts passed the task
+//  - YS__SACRIFICE__IsExec takes no argument (see its definition in src/yasui/libys/sacrifice.cpp). Old drafts passed the task
 //    to it, which made the scheduler pull the wait call's arguments of the first loop into the last test block.
 //  - YS__OBJ__is_valid is declared with a 64-bit (long) parameter here. This is a guess that only changes register
 //    allocation order: the load of c->obj becomes a load plus a tied copy inside the second wait loop, which keeps the
@@ -35,7 +35,7 @@ extern W1624Fade D_00350448;
 bool func_001c8db8(void*, s32);
 void func_001c8d80(void*, s32);
 W1624Eff* func_001b1928(s32);
-void func_001b1bb8(W1624Eff*, s32, s32, s32, s32, f32);
+void YS__LIGHT__set_color(W1624Eff*, s32, s32, s32, s32, f32);
 void func_00102470(void*, f32);
 void func_0019ec88(W1624Fade*);
 void func_0019ecb0(W1624Fade*, f32);
@@ -45,7 +45,7 @@ void func_0016ef28(s32);
 void func_00170888(void*);
 s32 YS__OBJ__is_exist(W1624Obj*);
 s32 YS__MOTION__is_in_loop(void*);
-s32 func_001c9df8(void);
+s32 YS__SACRIFICE__IsExec(void);
 void func_00102448(void*, s32);
 void func_001b1c10(W1624Eff*, f32);
 void func_0019ed78(W1624Fade*, f32);
@@ -53,15 +53,15 @@ void func_0019ca20(s32);
 void* func_001050d8(u32);
 void* func_0016e920(s32);
 s32 YS__OBJ__get_pos(W1624Obj*);
-void func_001d0980(W1624Obj*, void*, s32, s32, s32, f32);
+void YS__SORA__SORA(W1624Obj*, void*, s32, s32, s32, f32);
 void YS__MOTION__start_2(void*, s32, f32, f32);
-void func_001b6ab8(W1624Change*);
+void YS__CHANGEFORM__dtor(W1624Change*);
 void YS__TARGET__Replace(W1624Obj*, W1624Obj*);
-void func_001995b8(W1624Obj*, W1624Obj*);
-void func_001e0230(W1624Obj*, W1624Obj*);
+void YS__SIGNAL__Replace(W1624Obj*, W1624Obj*);
+void ryj__PAX__Rebind(W1624Obj*, W1624Obj*);
 void YS__ATTACK__Replace(W1624Obj*, W1624Obj*);
-void func_00197e08(W1624Obj*, W1624Obj*);
-void func_001b1360(W1624Obj*, W1624Obj*);
+void YS__EVENT__Replace(W1624Obj*, W1624Obj*);
+void YS__LOOKAT__Replace(W1624Obj*, W1624Obj*);
 void func_002edca0(W1624Obj*, W1624Obj*);
 void func_00111e50(void);
 s32 YS__OBJ__is_valid(long);
@@ -90,7 +90,7 @@ void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y)
         c->eff = func_001b1928(0);
         c->eff->flags |= 2;
         two = 2;
-        func_001b1bb8(c->eff, 48, 48, 48, 128, 12.0f);
+        YS__LIGHT__set_color(c->eff, 48, 48, 48, 128, 12.0f);
         func_00102470(task, 30.0f);
         func_0019ec88(&D_00350448);
         D_00350448.f0c = two;
@@ -101,7 +101,7 @@ void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y)
         func_0016ef28(c->form);
         func_00170888(task);
         
-                while (YS__OBJ__is_exist(c->obj) && !YS__MOTION__is_in_loop(c->obj->motion) && func_001c9df8())
+                while (YS__OBJ__is_exist(c->obj) && !YS__MOTION__is_in_loop(c->obj->motion) && YS__SACRIFICE__IsExec())
                 func_00102448(task, 0);
 
         func_00102448(task, 2);
@@ -121,7 +121,7 @@ void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y)
     n = (W1624Obj*)func_001050d8(0xb80);
     info = func_0016e920(c->id);
     m = YS__OBJ__get_pos(c->obj);
-    func_001d0980(n, info, c->form, c->obj->fb38, m, c->obj->f55c);
+    YS__SORA__SORA(n, info, c->form, c->obj->fb38, m, c->obj->f55c);
     c->flags |= 8;
     n->fac8 = c->obj->fac8;
     c->obj->fac8 = 0;
@@ -144,13 +144,13 @@ void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y)
             n->mode = 1;
         }
     }
-    func_001b6ab8(c);
+    YS__CHANGEFORM__dtor(c);
     YS__TARGET__Replace(c->obj, n);
-    func_001995b8(c->obj, n);
-    func_001e0230(c->obj, n);
+    YS__SIGNAL__Replace(c->obj, n);
+    ryj__PAX__Rebind(c->obj, n);
     YS__ATTACK__Replace(c->obj, n);
-    func_00197e08(c->obj, n);
-    func_001b1360(c->obj, n);
+    YS__EVENT__Replace(c->obj, n);
+    YS__LOOKAT__Replace(c->obj, n);
     func_002edca0(c->obj, n);
     func_00111e50();
     c->flags |= 4;

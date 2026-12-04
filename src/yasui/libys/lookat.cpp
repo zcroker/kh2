@@ -18,8 +18,8 @@ extern R16* YS__OBJ__search_collision(u32, u32, s32) asm("YS__OBJ__search_collis
 
 // 1b0448
 namespace src0 {
-void func_001b0448(S1b0* a0, u32 a1) asm("func_001b0448");
-void func_001b0448(S1b0* a0, u32 a1) {
+void YS__LOOKAT__set_bone(S1b0* a0, u32 a1) asm("YS__LOOKAT__set_bone");
+void YS__LOOKAT__set_bone(S1b0* a0, u32 a1) {
     R16* v = YS__OBJ__search_collision(a1, 12, -1);
     if (v) { a0->a = a1;  a0->b = v->h; }
 }
@@ -35,8 +35,8 @@ struct Ref0498 { u8* o; u32 x; bool f; };
 
 // 1b0498
 namespace src1 {
-bool func_001b0498(Ref0498* p) asm("func_001b0498");
-bool func_001b0498(Ref0498* p) {  // obj_check_ready_flags
+bool YS__LOOKAT__is_exec(Ref0498* p) asm("YS__LOOKAT__is_exec");
+bool YS__LOOKAT__is_exec(Ref0498* p) {  // obj_check_ready_flags
     u8* o = p->o;
     if (!o) return false;
     return (u8)(!p->f & 1) || (*(u32*)(o + 352) & 0x4000000) != 0;
@@ -46,10 +46,10 @@ bool func_001b0498(Ref0498* p) {  // obj_check_ready_flags
 // ==== from src/anon/auto80_199_queue.cpp
 namespace src2 {
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
-u32 func_001ad9c8(...) asm("func_001ad9c8");
-u32 func_001b0498(u32 a0) asm("func_001b0498");
+u32 YS__FADE__exec(...) asm("YS__FADE__exec");
+u32 YS__LOOKAT__is_exec(u32 a0) asm("YS__LOOKAT__is_exec");
 void func_0016c2b0(void* a0, u32 a1) asm("func_0016c2b0");
-void func_001b0940(u32 a0, void* a1) asm("func_001b0940");
+void YS__LOOKAT__set_pos_limit_can_look(u32 a0, void* a1) asm("YS__LOOKAT__set_pos_limit_can_look");
 
 }
 
@@ -59,7 +59,7 @@ void func_001b04d8(u32 a0) asm("func_001b04d8");
 void func_001b04d8(u32 a0) {
     u32 s0 = a0;
 
-    if (func_001b0498(s0) == 0) {  // obj_check_ready_flags
+    if (YS__LOOKAT__is_exec(s0) == 0) {  // obj_check_ready_flags
         const f32 z = 0.0f;
         u32 t7 = 1;
         if (*(f32*)(s0 + 20) == z) {
@@ -72,7 +72,7 @@ void func_001b04d8(u32 a0) {
         return;
     }
 
-    func_001ad9c8(s0 + 16);  // float_accumulate_clamped
+    YS__FADE__exec(s0 + 16);  // float_accumulate_clamped
 
     if (*(f32*)(s0 + 16) == 0.0f) {
         *(u32*)(s0 + 4) = 0;
@@ -86,7 +86,7 @@ void func_001b04d8(u32 a0) {
     if (v0 != 0) {
         u8 tmp[16];
         func_0016c2b0(tmp, *(u32*)(s0 + 48));
-        func_001b0940(s0, tmp);
+        YS__LOOKAT__set_pos_limit_can_look(s0, tmp);
     } else {
         *(u32*)(s0 + 4) = 0;
     }
@@ -111,20 +111,20 @@ extern s8 D_01c940c0 asm("D_01c940c0");
 extern Res278 D_01c940d0 asm("D_01c940d0");
 void func_001b13d0() asm("func_001b13d0");
 void func_002fd188(void (*)()) asm("func_002fd188");
-s32 func_001b0498(Src278*) asm("func_001b0498");
+s32 YS__LOOKAT__is_exec(Src278*) asm("YS__LOOKAT__is_exec");
 f32 cosf(f32) asm("cosf");
 
 }
 
 // 1b0580
 namespace src3 {
-Res278* func_001b0580(Src278* s) asm("func_001b0580");
-Res278* func_001b0580(Src278* s) {
+Res278* YS__LOOKAT__make_to_face(Src278* s) asm("YS__LOOKAT__make_to_face");
+Res278* YS__LOOKAT__make_to_face(Src278* s) {
     if (!D_01c940c0) {
         D_01c940c0 = 1;
         func_002fd188(func_001b13d0); /* static local dtor registration */
     }
-    if (!func_001b0498(s)) return 0;
+    if (!YS__LOOKAT__is_exec(s)) return 0;
     switch (s->type) {
     case 0:
         return 0;
@@ -150,9 +150,9 @@ Res278* func_001b0580(Src278* s) {
 
 // ==== from src/anon/tiny_auto80_queue.cpp
 namespace src4 {
-void func_001ad990(u32, f32, f32, f32) asm("func_001ad990");
-void func_001ad990(u32, f32, f32, f32) asm("func_001ad990");
-void func_001ad990(u32, f32, f32, f32) asm("func_001ad990");
+void YS__FADE__start(u32, f32, f32, f32) asm("YS__FADE__start");
+void YS__FADE__start(u32, f32, f32, f32) asm("YS__FADE__start");
+void YS__FADE__start(u32, f32, f32, f32) asm("YS__FADE__start");
 
 }
 
@@ -160,7 +160,7 @@ void func_001ad990(u32, f32, f32, f32) asm("func_001ad990");
 namespace src4 {
 void func_001b0700(u8* a0, f32 a1) asm("func_001b0700");
 void func_001b0700(u8* a0, f32 a1) {
-    func_001ad990((u32)(a0 + 16), *(f32*)(a0 + 16), 0.0f, a1);
+    YS__FADE__start((u32)(a0 + 16), *(f32*)(a0 + 16), 0.0f, a1);
 }
 }
 
@@ -169,19 +169,19 @@ namespace src5 {
 
 
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
-void func_001ad990(void*, f32, f32, f32) asm("func_001ad990");
+void YS__FADE__start(void*, f32, f32, f32) asm("YS__FADE__start");
 
 }
 
 // 1b0728
 namespace src5 {
-void func_001b0728(u8* o, Q16* q, u32 c, f32 f) asm("func_001b0728");
-void func_001b0728(u8* o, Q16* q, u32 c, f32 f) {
+void YS__LOOKAT__start(u8* o, Q16* q, u32 c, f32 f) asm("YS__LOOKAT__start");
+void YS__LOOKAT__start(u8* o, Q16* q, u32 c, f32 f) {
     if (*(s32*)(o + 12) >= 0) {
         *(u32*)(o + 4) = 1;
         Q16* d = (Q16*)(o + 32);
         if (d != q) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(q) : "$8", "memory");
-        func_001ad990(o + 16, 0.0f, 1.0f, f);
+        YS__FADE__start(o + 16, 0.0f, 1.0f, f);
         *(u32*)(o + 8) = c;
     }
 }
@@ -213,14 +213,14 @@ struct OBv { u32 f0; s32 f4; s32 f8; s32 f12; u8 pad16[32]; s32 f48; u8 pad52[12
 struct VB { u16 a, b, c, d; };
 void YS__OBJ__get_dir(Q16*, void*) asm("YS__OBJ__get_dir");
 void* YS__OBJ__search_collision(u32, s32, s32) asm("YS__OBJ__search_collision");
-void func_001ad990(void*, f32, f32, f32) asm("func_001ad990");
+void YS__FADE__start(void*, f32, f32, f32) asm("YS__FADE__start");
 
 }
 
 // 1b0798
 namespace src6 {
-void func_001b0798(OBv* o, s32 a, s32 b, f32 t) asm("func_001b0798");
-void func_001b0798(OBv* o, s32 a, s32 b, f32 t) {
+void YS__LOOKAT__start_2(OBv* o, s32 a, s32 b, f32 t) asm("YS__LOOKAT__start_2");
+void YS__LOOKAT__start_2(OBv* o, s32 a, s32 b, f32 t) {
     VB* v;
     Q16 tmp;
     if (*(s32*)((u8*)o + 12) < 0) return;
@@ -235,7 +235,7 @@ void func_001b0798(OBv* o, s32 a, s32 b, f32 t) {
     *d = tmp;
     }
     *(f32*)&o->f80 = 0.0f;
-    func_001ad990(&o->f8 + 2, *(f32*)&o->f80, 1.0f, t);
+    YS__FADE__start(&o->f8 + 2, *(f32*)&o->f80, 1.0f, t);
     o->f8 = b;
 }
 }
@@ -243,18 +243,18 @@ void func_001b0798(OBv* o, s32 a, s32 b, f32 t) {
 // ==== from src/anon/batch_w45.cpp
 namespace src7 {
 void func_001b08e8(u8*, u32) asm("func_001b08e8");
-void func_001ad990(u8*, f32, f32, f32) asm("func_001ad990");
+void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 
 }
 
 // 1b0858
 namespace src7 {
-void func_001b0858(u8* a0, f32 f, u32 a1, u32 a2) asm("func_001b0858");
-void func_001b0858(u8* a0, f32 f, u32 a1, u32 a2) {
+void YS__LOOKAT__start_dir(u8* a0, f32 f, u32 a1, u32 a2) asm("YS__LOOKAT__start_dir");
+void YS__LOOKAT__start_dir(u8* a0, f32 f, u32 a1, u32 a2) {
     if (*(s32*)(a0 + 12) >= 0) {
         *(u32*)(a0 + 4) = 3;
         func_001b08e8(a0, a1);
-        func_001ad990(a0 + 16, 0.0f, 1.0f, f);
+        YS__FADE__start(a0 + 16, 0.0f, 1.0f, f);
         *(u32*)(a0 + 8) = a2;
     }
 }
@@ -389,8 +389,8 @@ f32 dotr(const V09&, const V09&) asm("YS__MATH__VectorAngle");
 
 // 1b0940
 namespace src9 {
-void func_001b0940(Obj09* o, V09* target) asm("func_001b0940");
-void func_001b0940(Obj09* o, V09* target)
+void YS__LOOKAT__set_pos_limit_can_look(Obj09* o, V09* target) asm("YS__LOOKAT__set_pos_limit_can_look");
+void YS__LOOKAT__set_pos_limit_can_look(Obj09* o, V09* target)
 {
     f32 a = 0.017453292f;
     f32 lim = 0.08726646f;
@@ -525,7 +525,7 @@ f32 YS__MATH__VectorAngle(V1b1100, V1b1100) asm("YS__MATH__VectorAngle");
 Pair1b1100 YS__COLLISION__set(Obj1b1100*, Tgt1b1100*) asm("YS__COLLISION__set");
 f32 fabsf(f32) asm("fabsf");
 
-bool t1b1100(Obj1b1100*, V1b1100*) asm("_Z16ctarget_001b1100jjjj");
+bool t1b1100(Obj1b1100*, V1b1100*) asm("_Z19YS__OBJ__can_look_2jjjj");
 }
 
 // 1b1100
@@ -555,17 +555,17 @@ bool t1b1100(Obj1b1100* o, V1b1100* target)
 // ==== from src/anon/batch_w12.cpp
 namespace src11 {
 void func_0016c2b0(void*) asm("func_0016c2b0");
-void func_001b1100(u32, void*) asm("func_001b1100");
+void YS__OBJ__can_look_2(u32, void*) asm("YS__OBJ__can_look_2");
 
-void ctarget_001b1328(u32, u32, u32, u32) asm("_Z16ctarget_001b1328jjjj");
+void YS__OBJ__can_look(u32, u32, u32, u32) asm("_Z17YS__OBJ__can_lookjjjj");
 }
 
 // 1b1328
 namespace src11 {
-void ctarget_001b1328(u32 a, u32 b, u32 c, u32 d) {
+void YS__OBJ__can_look(u32 a, u32 b, u32 c, u32 d) {
     u8 buf[16];
     func_0016c2b0(buf);
-    func_001b1100(a, buf);
+    YS__OBJ__can_look_2(a, buf);
 }
 }
 
@@ -577,8 +577,8 @@ u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 
 // 1b1360
 namespace src12 {
-void func_001b1360(s32 from, s32 to) asm("func_001b1360");
-void func_001b1360(s32 from, s32 to) {
+void YS__LOOKAT__Replace(s32 from, s32 to) asm("YS__LOOKAT__Replace");
+void YS__LOOKAT__Replace(s32 from, s32 to) {
     u8* o = 0;
     while ((o = YS__OBJ__Each(o))) {
         if (*(s32*)(o + 1188) == 2 && *(s32*)(o + 1232) == from) *(s32*)(o + 1232) = to;
@@ -587,7 +587,7 @@ void func_001b1360(s32 from, s32 to) {
 }
 
 
-// 1b13d0: the destructor of func_001b0580's static result (empty), registered with atexit there.
+// 1b13d0: the destructor of YS__LOOKAT__make_to_face's static result (empty), registered with atexit there.
 namespace lookat {
 void func_001b13d0(void) asm("func_001b13d0");
 void func_001b13d0(void) {}

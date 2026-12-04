@@ -9,7 +9,7 @@ extern "C" {
 void* W1764_AREA_Alloc(u32) asm("_ZN4AREA5AllocEj");
 void func_001ad0f8(void*, s32, s32);
 extern u8 D_01d9e8c0[];
-void func_0021fbd8(W1764Arg*, s32);
+void KeLnsCrn_Draw(W1764Arg*, s32);
 void func_001b7e68(W1764Pkt*, s32);
 void func_001b80d8(W1764Pkt*);
 void func_001b7f30(W1764Pkt*);

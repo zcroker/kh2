@@ -17,10 +17,10 @@
 namespace n0018d050 {
 extern u8 D_0034ef18[] asm("D_0034ef18");
 extern u8* D_0034e948 asm("D_0034e948");
-s32 func_001bffd8(void) asm("func_001bffd8");
+s32 YS__ATTACK_CHECK__NewAttackId(void) asm("YS__ATTACK_CHECK__NewAttackId");
 s32 func_001c0090(void) asm("func_001c0090");
 u8* func_0019fe90(s32, s32) asm("func_0019fe90");
-void func_001c0150(void*, s32) asm("func_001c0150");
+void YS__ATTACK_CHECK__ATTACK_CHECK(void*, s32) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
 void YS__ATTACK__set_team(void*, u32) asm("YS__ATTACK__set_team");
 s32 YS__LIMIT__GetPax(void) asm("YS__LIMIT__GetPax");
 struct W296Obj {
@@ -59,10 +59,10 @@ void func_0018d050(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     o->pc = a1;
     o->a14 = a3;
     o->a18 = a4;
-    o->a1c = a5 >= 0 ? a5 : func_001bffd8();
+    o->a1c = a5 >= 0 ? a5 : YS__ATTACK_CHECK__NewAttackId();
     o->p24 = a1 ? a1 + 128 : 0;
     o->p28 = func_0019fe90(a3, a4);
-    func_001c0150(o->sub30, 0);
+    YS__ATTACK_CHECK__ATTACK_CHECK(o->sub30, 0);
     o->p88 = a1;
     o->a84 = 0;
     o->a8c = 0;
@@ -99,10 +99,10 @@ void func_0018d050(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s32 a6) {
 namespace n0018d238 {
 extern u8 D_0034ef18[] asm("D_0034ef18");
 extern u8* D_0034e948 asm("D_0034e948");
-s32 func_001bffd8(void) asm("func_001bffd8");
+s32 YS__ATTACK_CHECK__NewAttackId(void) asm("YS__ATTACK_CHECK__NewAttackId");
 s32 func_001c0090(void) asm("func_001c0090");
 u8* func_0019fe90(s32, s32) asm("func_0019fe90");
-void func_001c0150(void*, s32) asm("func_001c0150");
+void YS__ATTACK_CHECK__ATTACK_CHECK(void*, s32) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
 void YS__ATTACK__set_team(void*, u32) asm("YS__ATTACK__set_team");
 s32 YS__LIMIT__GetPax(void) asm("YS__LIMIT__GetPax");
 struct W296Obj {
@@ -141,10 +141,10 @@ void YS__ATTACK__ATTACK_2(W296Obj* o, u8* a1, u8* a2, s32 a3, s32 a4, s32 a5, s3
     o->pc = a1;
     o->a14 = a3;
     o->a18 = a4;
-    o->a1c = a5 >= 0 ? a5 : func_001bffd8();
+    o->a1c = a5 >= 0 ? a5 : YS__ATTACK_CHECK__NewAttackId();
     o->p24 = a1 ? a1 + 128 : 0;
     o->p28 = func_0019fe90(a3, a4);
-    func_001c0150(o->sub30, 0);
+    YS__ATTACK_CHECK__ATTACK_CHECK(o->sub30, 0);
     o->p88 = a1;
     o->a84 = 0;
     o->a8c = 0;
@@ -185,7 +185,7 @@ struct List18d { Node18d* head; Node18d* tail; };
 extern List18d D_01c60cd8 asm("D_01c60cd8");
 extern u8 D_0034ef18[] asm("D_0034ef18");
 void YS__ATTACK__refresh(Node18d*) asm("YS__ATTACK__refresh");
-void func_001c0058(u32) asm("func_001c0058");
+void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
 void func_001c0248(u8*) asm("func_001c0248");
 void func_0018d420(Node18d* o) asm("func_0018d420");
 void func_0018d420(Node18d* o) {
@@ -210,7 +210,7 @@ void func_0018d420(Node18d* o) {
     o->next = 0;
     if (!(o->flags & 0x400)) {
         YS__ATTACK__refresh(o);
-        func_001c0058(o->h);
+        YS__ATTACK_CHECK__FreeAttackId(o->h);
     }
     func_001c0248(o->sub);
 }
@@ -222,7 +222,7 @@ extern u8 D_0034ef18 asm("D_0034ef18");
 extern u8 D_01c60cd8 asm("D_01c60cd8");
 void func_0031ee68(void*, u8*) asm("func_0031ee68");
 void YS__ATTACK__refresh(u8*) asm("YS__ATTACK__refresh");
-void func_001c0058(u32) asm("func_001c0058");
+void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
 void func_001c0248(u8*) asm("func_001c0248");
 void func_0018d500(u8* p) asm("func_0018d500");
 struct NoTail { ~NoTail() {} };
@@ -236,7 +236,7 @@ void func_0018d500(u8* p) {
     func_0031ee68(&D_01c60cd8, p);
     if (!(*(u32*)(p + 4) & 0x400)) {
         YS__ATTACK__refresh(p);
-        func_001c0058(*(u32*)(p + 28));
+        YS__ATTACK_CHECK__FreeAttackId(*(u32*)(p + 28));
     }
     func_001c0248(p + 48);
 }
@@ -249,7 +249,7 @@ extern u8 D_0034ef18[] asm("D_0034ef18");
 extern u8 D_01c60cd8[] asm("D_01c60cd8");
 void func_0031ee68(void*, void*) asm("func_0031ee68");
 void YS__ATTACK__refresh(void*) asm("YS__ATTACK__refresh");
-void func_001c0058(u32) asm("func_001c0058");
+void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
 void func_001c0248(void*) asm("func_001c0248");
 void func_0018d590(u32* p) asm("func_0018d590");
 void func_0018d590(u32* p) {
@@ -259,7 +259,7 @@ void func_0018d590(u32* p) {
     func_0031ee68(D_01c60cd8, p);
     if (!(p[1] & 0x400)) {
         YS__ATTACK__refresh(p);
-        func_001c0058(p[7]);
+        YS__ATTACK_CHECK__FreeAttackId(p[7]);
     }
     func_001c0248(p + 12);
     func_00105110(p);
@@ -294,15 +294,15 @@ struct W1578Obj {
     u8 pad[0xc0 - 8];
     W1578Obj* next;
 };
-void func_001c2ba8(void) asm("func_001c2ba8");
-void func_001c0560(void) asm("func_001c0560");
+void YS__HITMARK__Exec(void) asm("YS__HITMARK__Exec");
+void YS__ATTACK_CHECK__Exec(void) asm("YS__ATTACK_CHECK__Exec");
 void YS__ATTACK_OBJ__Exec(void) asm("YS__ATTACK_OBJ__Exec");
 void YS__ATTACK_WORK_MANAGER__check(W1578Cont*) asm("YS__ATTACK_WORK_MANAGER__check");
 extern W1578Obj* D_01c60cd8 asm("D_01c60cd8");
 void YS__ATTACK__ExecTask(void) asm("YS__ATTACK__ExecTask");
 void YS__ATTACK__ExecTask(void) {
-    func_001c2ba8();
-    func_001c0560();
+    YS__HITMARK__Exec();
+    YS__ATTACK_CHECK__Exec();
     YS__ATTACK_OBJ__Exec();
     W1578Cont* c = new W1578Cont;
     W1578Obj* o = D_01c60cd8;
@@ -323,16 +323,16 @@ void YS__ATTACK__ExecTask(void) {
 // 0018d738 (from src/anon/batch_w24.cpp)
 namespace n0018d738 {
 struct W2 { u32 a; u32 b; };
-void func_001bff88(void) asm("func_001bff88");
-void func_001c2b70(void) asm("func_001c2b70");
+void YS__ATTACK_CHECK__Init(void) asm("YS__ATTACK_CHECK__Init");
+void YS__HITMARK__Init(void) asm("YS__HITMARK__Init");
 void func_00102c18(s32, s32, void (*)(void)) asm("func_00102c18");
 void YS__ATTACK__ExecTask(void) asm("YS__ATTACK__ExecTask");
 extern W2 D_01c60cd8 asm("D_01c60cd8");
 extern u8 D_01c60ce0 asm("D_01c60ce0");
 void YS__ATTACK__Init(void) asm("YS__ATTACK__Init");
 void YS__ATTACK__Init(void) {
-    func_001bff88();
-    func_001c2b70();
+    YS__ATTACK_CHECK__Init();
+    YS__HITMARK__Init();
     D_01c60cd8.a = 0;
     D_01c60cd8.b = 0;
     func_00102c18(1, 21000, YS__ATTACK__ExecTask);
@@ -430,18 +430,18 @@ namespace n0018d940 {
 struct w243_T { u8 pad[4]; u8 kind; };
 struct w243_B { u8 pad[0x3b0]; u32 idx; };
 struct w243_A { u8 pad[0xc]; w243_B* c; w243_B* d; u8 pad2[0x14]; w243_T* t; u8 pad3; u8 m; };
-s32 func_001af9e8(w243_A*, w243_B*) asm("func_001af9e8");
-s32 func_001c0268(void*, w243_A*) asm("func_001c0268");
-s32 func_0019bb58(w243_B*) asm("func_0019bb58");
+s32 YS__GAMEOVER__IsExec(w243_A*, w243_B*) asm("YS__GAMEOVER__IsExec");
+s32 YS__ATTACK_CHECK__is_strike(void*, w243_A*) asm("YS__ATTACK_CHECK__is_strike");
+s32 YS__OBJ__is_hit_attack(w243_B*) asm("YS__OBJ__is_hit_attack");
 s32 YS__OBJ__is_exist(w243_B*) asm("YS__OBJ__is_exist");
 s32 YS__OBJ__is_stop(w243_B*) asm("YS__OBJ__is_stop");
 static inline bool w243_kind(w243_A* a) { return (u8)(a->t->kind - 5) < 2; }
 s32 w243_ctarget(w243_A* a, w243_B* b) asm("_Z21YS__ATTACK__is_strikejjjj");
 s32 w243_ctarget(w243_A* a, w243_B* b) {
-    if (func_001af9e8(a, b)) return 0;
-    if (!func_001c0268((u8*)b + 0xa50, a)) return 0;
+    if (YS__GAMEOVER__IsExec(a, b)) return 0;
+    if (!YS__ATTACK_CHECK__is_strike((u8*)b + 0xa50, a)) return 0;
     if (w243_kind(a)) return 1;
-    if (!func_0019bb58(b)) return 0;
+    if (!YS__OBJ__is_hit_attack(b)) return 0;
     if (a->c == b || a->d == b) return 0;
     if (((a->m >> b->idx) & 1) == 0) return 0;
     if (YS__OBJ__is_exist(a->c) && YS__OBJ__is_stop(a->c)) return 0;
@@ -456,7 +456,7 @@ static inline u32 ActFlags18d(u8* a) {
     return (f[0] | f[1]) & ~f[2];
 }
 u8* YS__DAMAGE__Alloc(u8*, u8*, u8*) asm("YS__DAMAGE__Alloc");
-void func_00198580(u8*, s32) asm("func_00198580");
+void YS__STDOBJ__call_se(u8*, s32) asm("YS__STDOBJ__call_se");
 s32 func_001de2e0(u32*, u64) asm("func_001de2e0");
 void YS__BTLOBJ__bind_hitmark(u8*, u32*, s32) asm("YS__BTLOBJ__bind_hitmark");
 u8* YS__ATTACK__force_strike(u8* o, u8* act, u8* info) asm("YS__ATTACK__force_strike");
@@ -466,7 +466,7 @@ u8* YS__ATTACK__force_strike(u8* o, u8* act, u8* info) {
     *(u32*)(o + 4) |= 2;
     if (*(u32*)(r + 24) & 4) return r;
     if (ActFlags18d(act) & 0x2000) return r;
-    if (*(s32*)(info + 28) >= 0) func_00198580(*(u8**)(o + 16), *(s32*)(info + 28));
+    if (*(s32*)(info + 28) >= 0) YS__STDOBJ__call_se(*(u8**)(o + 16), *(s32*)(info + 28));
     u32* e = *(u32**)(o + 36);
     if (!e) return r;
     if (!*e) return r;
@@ -587,7 +587,7 @@ W1962QVb func_001422a0(W1962OcF*, u16) asm("func_001422a0");
 void* YS__EFFECT__CategoryStart(W1962Cnt*, u64, W1962QVb*, s32, s32, s32) asm("YS__EFFECT__CategoryStart");
 W1962QVb YS__MATH__VectorToAngle(const W1962QVb&) asm("YS__MATH__VectorToAngle");
 void YS__HITMARK__Add(void*) asm("YS__HITMARK__Add");
-void func_00198580(W1962Pl*, s32) asm("func_00198580");
+void YS__STDOBJ__call_se(W1962Pl*, s32) asm("YS__STDOBJ__call_se");
 void YS__ATTACK__hit_bg(W1962Ob* o, u16 id, W1962QVb* pos, W1962Hit* h) asm("YS__ATTACK__hit_bg");
 void YS__ATTACK__hit_bg(W1962Ob* o, u16 id, W1962QVb* pos, W1962Hit* h) {
     W1962QVb n;
@@ -614,7 +614,7 @@ void YS__ATTACK__hit_bg(W1962Ob* o, u16 id, W1962QVb* pos, W1962Hit* h) {
             }
         }
     }
-    if (o->pl->fl & 0x40) func_00198580(o->pl, 0x7a12a);
+    if (o->pl->fl & 0x40) YS__STDOBJ__call_se(o->pl, 0x7a12a);
     if (!(o->fl & 0x100)) o->hd->vt[28](o->hd, o);
 }
 } // n0018ddc0
@@ -657,17 +657,17 @@ namespace n0018e040 {
 struct W1774Node { u8 pad[0x30]; u8 sub[0x90]; W1774Node* next; };
 extern W1774Node* D_01c60cd8 asm("D_01c60cd8");
 u8* YS__BTLOBJ__Each(u8*) asm("YS__BTLOBJ__Each");
-void func_001c0458(void*, s32) asm("func_001c0458");
+void YS__ATTACK_CHECK__unhit(void*, s32) asm("YS__ATTACK_CHECK__unhit");
 static inline W1774Node* w1774_next(W1774Node* q) { if (!q) return D_01c60cd8; return q->next; }
 void YS__ATTACK__refresh(s32 a0) asm("YS__ATTACK__refresh");
 void YS__ATTACK__refresh(s32 a0) {
     u8* p = 0;
     while ((p = YS__BTLOBJ__Each(p)) != 0) {
-        func_001c0458(p + 0xa50, a0);
+        YS__ATTACK_CHECK__unhit(p + 0xa50, a0);
         if (*(s32*)(p + 0xaac) == a0) *(s32*)(p + 0xaac) = 0;
     }
     W1774Node* q = 0;
-    while ((q = w1774_next(q)) != 0) func_001c0458(q->sub, a0);
+    while ((q = w1774_next(q)) != 0) YS__ATTACK_CHECK__unhit(q->sub, a0);
 }
 } // n0018e040
 
@@ -760,7 +760,7 @@ typedef s32 (*VF)(...);
 typedef void (*VV)(...);
 #define VT(o,i) ((VF)((*(void***)(o))[i]))
 #define VTv(o,i) ((VV)((*(void***)(o))[i]))
-s32 func_001c0298(void*, void*) asm("func_001c0298");
+s32 YS__ATTACK_CHECK__is_hit(void*, void*) asm("YS__ATTACK_CHECK__is_hit");
 void* YS__ATTACK__strike(void*, void*, u32, u32) asm("YS__ATTACK__strike");
 void YS__ATTACK_WORK__hitmark(void*, void*, void*, void*, s32) asm("YS__ATTACK_WORK__hitmark");
 void func_0018ef68(void*, void*, s32) asm("func_0018ef68");
@@ -769,7 +769,7 @@ void YS__ATTACK_WORK__hit(void** a0, void* a1, void* a2) asm("YS__ATTACK_WORK__h
 void YS__ATTACK_WORK__hit(void** a0, void* a1, void* a2)
 {
     s32 mode;
-    if (VT(a1, 24)(a1) != 0 || func_001c0298((u8*)a1 + 2640, *a0) == 0) {
+    if (VT(a1, 24)(a1) != 0 || YS__ATTACK_CHECK__is_hit((u8*)a1 + 2640, *a0) == 0) {
         mode = 4;
     } else {
         mode = 1;
@@ -1082,7 +1082,7 @@ struct Obj9 { u8 pad[12]; u8* owner; u8 pad2[24]; Kind9* kind; u8 team; };
 struct Ent9 { Obj9* obj; u8 pad[12]; u8 sub[32]; };
 struct List9 { s32 n; u8 pad[12]; Ent9 e[1]; };
 extern u8 D_0036cce0[][7] asm("D_0036cce0");
-s32 func_001c0298(u8*, Obj9*) asm("func_001c0298");
+s32 YS__ATTACK_CHECK__is_hit(u8*, Obj9*) asm("YS__ATTACK_CHECK__is_hit");
 s32 func_0018a550(u8*, u8*) asm("func_0018a550");
 s32 YS__ATTACK_WORK__is_reflect_range(Ent9*, Ent9*) asm("YS__ATTACK_WORK__is_reflect_range");
 void func_0018ea40(Ent9*, Ent9*) asm("func_0018ea40");
@@ -1096,10 +1096,10 @@ void YS__ATTACK_WORK_MANAGER__check_reflect(List9* l, Ent9* q)
         Obj9* b = q->obj;
         if (a->team == b->team) continue;
         if (!D_0036cce0[a->kind->k][b->kind->k]) continue;
-        if (!func_001c0298((u8*)a + 48, b)) continue;
-        if (!func_001c0298((u8*)q->obj + 48, e->obj)) continue;
-        if (!func_001c0298(e->obj->owner + 2640, q->obj)) continue;
-        if (!func_001c0298(q->obj->owner + 2640, e->obj)) continue;
+        if (!YS__ATTACK_CHECK__is_hit((u8*)a + 48, b)) continue;
+        if (!YS__ATTACK_CHECK__is_hit((u8*)q->obj + 48, e->obj)) continue;
+        if (!YS__ATTACK_CHECK__is_hit(e->obj->owner + 2640, q->obj)) continue;
+        if (!YS__ATTACK_CHECK__is_hit(q->obj->owner + 2640, e->obj)) continue;
         if (!func_0018a550(e->sub, q->sub)) continue;
         if (!YS__ATTACK_WORK__is_reflect_range(e, q)) continue;
         if (!YS__ATTACK_WORK__is_reflect_range(q, e)) continue;
@@ -1116,23 +1116,23 @@ namespace n0018ed18 {
 struct Ent18e { u8* obj; u8 pad[12]; u8 x[32]; };
 struct List18e { s32 n; u8 pad[12]; Ent18e e[1]; };
 u8* YS__BTLOBJ__Each(u8*) asm("YS__BTLOBJ__Each");
-s32 func_0019bb58(u8*) asm("func_0019bb58");
+s32 YS__OBJ__is_hit_attack(u8*) asm("YS__OBJ__is_hit_attack");
 s32 YS__ATTACK__is_strike(u8*, u8*) asm("YS__ATTACK__is_strike");
 s32 YS__ATTACK__is_guard(u8*) asm("YS__ATTACK__is_guard");
-u32 func_001b7998(u32, u8*) asm("func_001b7998");
+u32 YS__OBJCLSN__check_collision(u32, u8*) asm("YS__OBJCLSN__check_collision");
 void YS__ATTACK_WORK__hit(Ent18e*, u8*, u32) asm("YS__ATTACK_WORK__hit");
 void YS__ATTACK_WORK_MANAGER__check(List18e* l) asm("YS__ATTACK_WORK_MANAGER__check");
 void YS__ATTACK_WORK_MANAGER__check(List18e* l) {
     u8* e = 0;
     while ((e = YS__BTLOBJ__Each(e)) != 0) {
-        if (!func_0019bb58(e)) continue;
+        if (!YS__OBJ__is_hit_attack(e)) continue;
         s32 i;
         for (i = 0; i < l->n; i++) {
             Ent18e* t = &l->e[i];
             if (!YS__ATTACK__is_strike(t->obj, e)) continue;
             if (*(u32*)(t->obj + 4) & 0x40) continue;
             if (YS__ATTACK__is_guard(t->obj)) continue;
-            u32 v = func_001b7998(*(u32*)(e + 1296), t->x);
+            u32 v = YS__OBJCLSN__check_collision(*(u32*)(e + 1296), t->x);
             if (v) { YS__ATTACK_WORK__hit(t, e, v); break; }
         }
     }

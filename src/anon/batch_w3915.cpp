@@ -57,7 +57,7 @@ s32 func_0028ddd8(s32);
 s32 func_002892f8(void*);
 void func_00138c68(u8*, s32, s32);
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32);
-void func_002467f0(void);
+void heco_pop_cursor_pos(void);
 s32 func_002891e8(void*);
 s32 func_002469a0(s32);
 s16* func_002468a0(s32);
@@ -68,7 +68,7 @@ void func_0028d980_b(u8*, s32, s32, s32, u8*, s32, s32, s32, s32) asm("func_0028
 void Tz__HECO__CleateSelInfo(void);
 void Tz__HECO__UpdateScore(void);
 void Tz__HECO__UpdateMaker(s32);
-void func_00245968(void);
+void Tz__HECO__CreateObj(void);
 void func_00287bd0(s32, s32);
 s32 func_002887c8(void);
 void Tz__HECO__LoopAll(void);

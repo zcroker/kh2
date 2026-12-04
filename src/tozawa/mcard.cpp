@@ -7,7 +7,7 @@ extern u32 D_0035ec88 asm("D_0035ec88");
 extern u32 D_0035ec8c asm("D_0035ec8c");
 extern "C" void strlen(...);  // strlen
 extern "C" void func_002feee8(...);
-extern "C" u32 func_00234630(...);
+extern "C" u32 YI__MCARD__EntryChangedir(...);
 extern "C" u32 func_00234650(...);
 extern "C" u32 func_00181500(...);
 extern "C" u32 wtarget_002fde18(u32, u32, u32) asm("_Z16wtarget_002fde18jjjj");

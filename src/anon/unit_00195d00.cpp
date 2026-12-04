@@ -155,9 +155,9 @@ struct Obj196 { s32 a0; s32 a4; u8 pad[0x178]; s32 c180; s32 c184; u8 pad2[0xd4]
   s32 ilt2() { return c180 < c184; } bool full() { return a0 >= a4; }
 };
 struct Self { u8 pad[0x9fc]; u8 f9fc; u8 f9fd; };
-Obj196* func_001a1658(s32, s32) asm("func_001a1658");
+Obj196* YS__SHEET__AllocPart(s32, s32) asm("YS__SHEET__AllocPart");
 void YS__SHEET__Free(Obj196*) asm("YS__SHEET__Free");
-void func_001a1910(Obj196*, s32, s32) asm("func_001a1910");
+void YS__SHEET___add_hp(Obj196*, s32, s32) asm("YS__SHEET___add_hp");
 void YS__SHEET__add_hp(Obj196*, s32, s32, s32) asm("YS__SHEET__add_hp");
 void YS__SHEET__add_mp(Obj196*, s32, s32) asm("YS__SHEET__add_mp");
 void func_001a1a50(Obj196*, s32) asm("func_001a1a50");
@@ -170,7 +170,7 @@ void YS__SAVEPOINT__recover(Self* self) {
     for (s32 i = 0; i < 4; i++) {
         s32 h = func_001a8c10(g, i);
         if (h == 0) continue;
-        Obj196* o = func_001a1658(h, -1);
+        Obj196* o = YS__SHEET__AllocPart(h, -1);
         if (o->c25c != 0) {
             register s32 r asm("$5") = 1;
             if (o->full()) { s32 b = 0; if (!YS__SHEET__is_mpdrive(o, r)) b = !o->ilt2(); u8 c = b; asm volatile(""); r = 1; if (c) goto done; }
@@ -179,7 +179,7 @@ void YS__SAVEPOINT__recover(Self* self) {
             self->f9fc = 1;
         } else {
             func_001a1a50(o, 0);
-            s32 n = o->a4; func_001a1910(o, n, 0);
+            s32 n = o->a4; YS__SHEET___add_hp(o, n, 0);
         }
     done:;
         YS__SHEET__Free(o);
@@ -406,8 +406,8 @@ void func_001964d8(u32 x) {
 // ---- 00196540 from src/anon/batch_w87.cpp
 namespace n00196540 {
 void func_001963c8(s32) asm("func_001963c8");
-void func_00196540(s32 id) asm("func_00196540");
-void func_00196540(s32 id) {
+void YS__WORLDPOINT__ProgressCallback(s32 id) asm("YS__WORLDPOINT__ProgressCallback");
+void YS__WORLDPOINT__ProgressCallback(s32 id) {
     switch (id) {
     case 2232: func_001963c8(47); return;
     case 4193: func_001963c8(30); return;
@@ -549,8 +549,8 @@ u32 YS__VM__exec(u32, s32) asm("YS__VM__exec");
 extern u32 D_0034f240 asm("D_0034f240");
 struct P8 { u32 a; u32 b; };
 extern P8 D_00350338[8] asm("D_00350338");
-void func_00196888(void) asm("func_00196888");
-void func_00196888(void) {
+void YS__UNITSCRIPT__ExecTask(void) asm("YS__UNITSCRIPT__ExecTask");
+void YS__UNITSCRIPT__ExecTask(void) {
     func_0016d110();
     if (D_0034f240 & 0x20) return;
     P8* e = D_00350338;
@@ -587,9 +587,9 @@ s32 YS__UNITSCRIPT__Start(u32 a) {
 namespace n001969c0 {
 u32 YS__VM__list_append(...) asm("YS__VM__list_append");
 extern u8 D_00350338 asm("D_00350338");
-u32 func_001969c0(...) asm("func_001969c0");
-void func_001969c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001969c0");
-void func_001969c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YS__UNITSCRIPT__Stop(...) asm("YS__UNITSCRIPT__Stop");
+void YS__UNITSCRIPT__Stop(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__UNITSCRIPT__Stop");
+void YS__UNITSCRIPT__Stop(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15, r16;
     r15 = (u32)&D_00350338;
     r4 = (u32)(r4 << 3);
@@ -606,12 +606,12 @@ void func_001969c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 // ---- 00196a08 from src/anon/tiny_auto80_queue.cpp
 namespace n00196a08 {
 u32 func_0016d110(...) asm("func_0016d110");
-u32 func_001969c0(...) asm("func_001969c0");
-void func_00196a08(void) asm("_Z13func_00196a08v");
-void func_00196a08(void) {
+u32 YS__UNITSCRIPT__Stop(...) asm("YS__UNITSCRIPT__Stop");
+void YS__UNITSCRIPT__Finalizer(void) asm("_Z25YS__UNITSCRIPT__Finalizerv");
+void YS__UNITSCRIPT__Finalizer(void) {
     u32 s0 = 0u;
 L0:
-    func_001969c0(s0);
+    YS__UNITSCRIPT__Stop(s0);
     s0 = (u32)(s0 + 1u);
     if ((s32)s0 < 8) {
         goto L0;
@@ -623,15 +623,15 @@ L0:
 // ---- 00196a40 from src/anon/batch_w44.cpp
 namespace n00196a40 {
 void* func_00102c18(u32, u32, void*) asm("func_00102c18");
-void func_00196888(void) asm("func_00196888");
-void func_00196a08(void) asm("func_00196a08");
+void YS__UNITSCRIPT__ExecTask(void) asm("YS__UNITSCRIPT__ExecTask");
+void YS__UNITSCRIPT__Finalizer(void) asm("YS__UNITSCRIPT__Finalizer");
 struct Pair { u32 a, b; };
 extern Pair D_00350338[8] asm("D_00350338");
-void func_00196a40(void) asm("func_00196a40");
-void func_00196a40(void) {
+void YS__UNITSCRIPT__Init(void) asm("YS__UNITSCRIPT__Init");
+void YS__UNITSCRIPT__Init(void) {
     for (s32 i = 0; i < 8; i++) D_00350338[i].b = 0;
-    u8* t = (u8*)func_00102c18(1, 14002, (void*)func_00196888);
-    *(void**)(t + 48) = (void*)func_00196a08;
+    u8* t = (u8*)func_00102c18(1, 14002, (void*)YS__UNITSCRIPT__ExecTask);
+    *(void**)(t + 48) = (void*)YS__UNITSCRIPT__Finalizer;
 }
 }  // namespace n00196a40
 
@@ -643,8 +643,8 @@ struct Pair8 {
 };
 extern Pair8 D_00350338[8] asm("D_00350338");
 void func_0016cce8(void*, void*, s32, s32, s32) asm("func_0016cce8");
-void func_00196aa0(void* a0, s32 a1, s32 a2) asm("func_00196aa0");
-void func_00196aa0(void* a0, s32 a1, s32 a2) {
+void YS__UNITSCRIPT__DamageCallback(void* a0, s32 a1, s32 a2) asm("YS__UNITSCRIPT__DamageCallback");
+void YS__UNITSCRIPT__DamageCallback(void* a0, s32 a1, s32 a2) {
     s32 i;
     for (i = 0; i < 8; i++) {
         void* o = D_00350338[i].p;
@@ -655,25 +655,25 @@ void func_00196aa0(void* a0, s32 a1, s32 a2) {
 
 // ---- 00196b28 from src/anon/tiny_auto80_queue.cpp
 namespace n00196b28 {
-u32 func_00196aa0(...) asm("func_00196aa0");
+u32 YS__UNITSCRIPT__DamageCallback(...) asm("YS__UNITSCRIPT__DamageCallback");
 void func_00196b28(u32 a0, u32 a1) asm("_Z13func_00196b28jj");
 void func_00196b28(u32 a0, u32 a1) {
     u32 sp[2];
     sp[0] = a0;
     sp[1] = a1;
-    func_00196aa0(10u, (u32)&sp[0], 2u);
+    YS__UNITSCRIPT__DamageCallback(10u, (u32)&sp[0], 2u);
 }
 }  // namespace n00196b28
 
 // ---- 00196b58 from src/anon/tiny_auto80_queue.cpp
 namespace n00196b58 {
-u32 func_00196aa0(...) asm("func_00196aa0");
+u32 YS__UNITSCRIPT__DamageCallback(...) asm("YS__UNITSCRIPT__DamageCallback");
 void func_00196b58(u32 a0, u32 a1) asm("_Z13func_00196b58jj");
 void func_00196b58(u32 a0, u32 a1) {
     u32 sp[2];
     sp[0] = a0;
     sp[1] = a1;
-    func_00196aa0(6u, (u32)&sp[0], 2u);
+    YS__UNITSCRIPT__DamageCallback(6u, (u32)&sp[0], 2u);
 }
 }  // namespace n00196b58
 
@@ -683,8 +683,8 @@ extern u8 D_00350378 asm("D_00350378");
 extern u8 D_00350379 asm("D_00350379");
 extern u32 D_01c61b40 asm("D_01c61b40");
 u32 func_00198d20(int) asm("func_00198d20");
-void func_00196b88(void) asm("func_00196b88");
-void func_00196b88(void) {
+void YS__EVENT__Init(void) asm("YS__EVENT__Init");
+void YS__EVENT__Init(void) {
     u32 v = func_00198d20(0);
     D_00350379 = 0;
     if ((v & 0x3f) - 2 < 2) {

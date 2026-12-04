@@ -14,9 +14,9 @@ extern "C" {
 s32 func_0019c090(s32);
 s32 W1786_IsBattleMode() asm("_ZN2YS6STATUS12IsBattleModeEv");
 extern s32 D_0034f240;
-s32 func_001b8ff8(W1786Flags* o, s32 a1);  // 0x001b8ff8: definition moved into src/anon/unit_001b87a0.cpp
+s32 YS__COMMAND_ELEM__is_invalid(W1786Flags* o, s32 a1);  // 0x001b8ff8: definition moved into src/anon/unit_001b87a0.cpp
 
-W1786Ob2* func_001cd7a8(void*);
+W1786Ob2* YS__PRIORITYTARGET__set(void*);
 s32 func_0016a090(W1786Ob*);
 s32 W1786_ctarget(W1786Ob2*) asm("_Z17YS__OBJ__is_existjjjj");
 void W1786_set_obj(W1786Tg*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
@@ -25,6 +25,6 @@ extern W1786Ob2* D_0034e948;
 void func_00190a80(W1786Tg* t, W1786Ob* o);  // 0x00190a80: definition moved into src/anon/unit_001900d0.cpp
 
 W1786V4 func_0017c870(f32, f32);
-s32 func_001b2d10(void*, W1786V4*);
-W1786V4 func_001b2c48(W1786VC* c, void* x);  // 0x001b2c48: definition moved into src/anon/unit_001b2780.cpp
+s32 YS__ACTION_CARPETJUMP__CheckLand(void*, W1786V4*);
+W1786V4 YS__ACTION_CARPETBLOW__calc_movement(W1786VC* c, void* x);  // 0x001b2c48: definition moved into src/anon/unit_001b2780.cpp
 }

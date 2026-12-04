@@ -31,22 +31,22 @@ s32 func_00206388(W327Mgr388* m, W327Src388* s) {
 /* 00206470: allocate the shape/model/lamp buffers of a pppRyjMegaPlace work area (written for the unit). */
 typedef struct Buf470 { s32 n0, n1, n2; u8* p0; u8* p1; u8* p2; } Buf470;
 extern u8* D_01d9e6e4_470 asm("D_01d9e6e4");
-u8* func_001e7698(u8*, s32);
+u8* pppAlloc(u8*, s32);
 void func_002fde18(u8*, s32, s32);
 void func_002233f0(char*, char*, s32);
 void func_00206470(u8* base, u8* d, u8* c)
 {
     Buf470* s = (Buf470*)(base + (*(s32**)(c + 12))[0] + 160);
     if (s->p0 == 0 && s->n0 != 0) {
-        if ((s->p0 = func_001e7698(D_01d9e6e4_470, s->n0 << 5)) == 0) func_002233f0("NULL != pVal->pvShape", "ryjProg/pppRyjMegaPlace.c", 184);
+        if ((s->p0 = pppAlloc(D_01d9e6e4_470, s->n0 << 5)) == 0) func_002233f0("NULL != pVal->pvShape", "ryjProg/pppRyjMegaPlace.c", 184);
         func_002fde18(s->p0, 0, s->n0 << 5);
     }
     if (s->p1 == 0 && s->n1 != 0) {
-        if ((s->p1 = func_001e7698(D_01d9e6e4_470, s->n1 << 5)) == 0) func_002233f0("NULL != pVal->pvModel", "ryjProg/pppRyjMegaPlace.c", 190);
+        if ((s->p1 = pppAlloc(D_01d9e6e4_470, s->n1 << 5)) == 0) func_002233f0("NULL != pVal->pvModel", "ryjProg/pppRyjMegaPlace.c", 190);
         func_002fde18(s->p1, 0, s->n1 << 5);
     }
     if (s->p2 == 0 && s->n2 != 0) {
-        if ((s->p2 = func_001e7698(D_01d9e6e4_470, s->n2 * 48)) == 0) func_002233f0("NULL != pVal->pvLamp", "ryjProg/pppRyjMegaPlace.c", 196);
+        if ((s->p2 = pppAlloc(D_01d9e6e4_470, s->n2 * 48)) == 0) func_002233f0("NULL != pVal->pvLamp", "ryjProg/pppRyjMegaPlace.c", 196);
         func_002fde18(s->p2, 0, s->n2 * 48);
     }
 }
@@ -247,7 +247,7 @@ extern u8 D_01d9eac0[];
 extern FMTX206 D_01d9e730;
 extern FMTX206 D_01d9e8c0;
 extern FMTX206 D_01d9ea00;
-void func_001e8fe0(f32 (*m)[4], f32* rot);
+void pppGetRotMatrixXYZ(f32 (*m)[4], f32* rot);
 void sceVu0MulMatrix(f32 (*out)[4], f32 (*a)[4], f32 (*b)[4]); // sceVu0MulMatrix
 void sceVu0CopyVector(f32* out, f32* in);                  // sceVu0CopyVector
 u8* func_0020f1e0(Model206* m, DrawParam206* p, s32 x);
@@ -273,7 +273,7 @@ void draw_model(List206* list) {
         Slot206* slot = &list->slots[i];
         Elem206* e = slot->elem;
         if (e == 0 || e->rgba[3] == 0 || e->model == 0xffff) continue;
-        func_001e8fe0(D_e6e8_206->world, e->rot);
+        pppGetRotMatrixXYZ(D_e6e8_206->world, e->rot);
         scaleRow206(D_e6e8_206->world[0], e->scale[0]);
         scaleRow206(D_e6e8_206->world[1], e->scale[1]);
         scaleRow206(D_e6e8_206->world[2], e->scale[2]);

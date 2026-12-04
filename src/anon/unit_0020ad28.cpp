@@ -21,7 +21,7 @@ struct CtxG { u8 pad0[12]; s32* off; };
 extern u8* D_01d9e6e4 asm("D_01d9e6e4");
 extern VG D_01d9e7f0 asm("D_01d9e7f0");
 extern VG D_00354bc0 asm("D_00354bc0");
-u8* func_001e7698(u8*, s32) asm("func_001e7698");
+u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void wtarget_002fde18(u8*, s32, s32) asm("_Z16wtarget_002fde18jjjj");
 void sceVu0SubVector(VG*, VG*, VG*) asm("sceVu0SubVector");
 s32 func_0020a060(EmG*, u8*) asm("_Z13func_0020a060PhS_");
@@ -33,10 +33,10 @@ void func_0020ad28(u8* base, u8* d, CtxG* c) {
     EmG* e = (EmG*)(b + 160);
     if (*(u8**)(b + 160) == 0) {
         e->count = *(u16*)(d + 14);
-        if ((*(u8**)(b + 160) = func_001e7698(D_01d9e6e4, e->count * 96)) != 0)
+        if ((*(u8**)(b + 160) = pppAlloc(D_01d9e6e4, e->count * 96)) != 0)
             wtarget_002fde18(*(u8**)(b + 160), 0, e->count * 96);
         if (d[182]) {
-            if ((e->work = func_001e7698(D_01d9e6e4, e->count << 5)) != 0)
+            if ((e->work = pppAlloc(D_01d9e6e4, e->count << 5)) != 0)
                 wtarget_002fde18(e->work, 0, e->count << 5);
         }
     }
@@ -235,8 +235,8 @@ void func_0020b358(u8* base, u8* c) {
 // 0020b3a0 (was src/anon/auto80_199_queue.cpp)
 namespace n0020b3a0 {
 /*TARGET 0020b3a0*/
-void func_0020b3a0(u32 a0, u32 a1) asm("_Z13func_0020b3a0jj");
-void func_0020b3a0(u32 a0, u32 a1) {
+void pppRyjMegaBirthFilterDes(u32 a0, u32 a1) asm("_Z24pppRyjMegaBirthFilterDesjj");
+void pppRyjMegaBirthFilterDes(u32 a0, u32 a1) {
     u32 t7 = *(u32*)(a1 + 12);
     u32 t6 = *(u32*)(t7 + 8);
     u32 s0 = a0 + t6;
@@ -244,13 +244,13 @@ void func_0020b3a0(u32 a0, u32 a1) {
 
     u32 p0 = *(u32*)(s0 + 160);
     if (p0 != 0) {
-        func_001e7798(*(u32*)((u32)&D_01da0000 - 6428u), p0);
+        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p0);
         *(u32*)(s0 + 160) = 0;
     }
 
     u32 p1 = *(u32*)(s1 + 4);
     if (p1 != 0) {
-        func_001e7798(*(u32*)((u32)&D_01da0000 - 6428u), p1);
+        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p1);
         *(u32*)(s1 + 4) = 0;
     }
 }

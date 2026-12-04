@@ -160,17 +160,17 @@ struct W78Ent64 { u32 x0; W78Sub s; u8 pad[20]; };
 struct W78List { u8 pad[4]; u16 n; u8 pad2[38]; W78Ent64 e[1]; };
 s32 YS__OBJ__SearchBySerial(u16);
 u8* func_00199938(W78Ent64*, void*);
-void func_001ad990(u8*, f32, f32, f32);
-void func_0019b500(u8* o);  // 0x0019b500: definition moved into src/anon/unit_00199688.cpp
+void YS__FADE__start(u8*, f32, f32, f32);
+void YS__UNIT_GROUP__appear_npc(u8* o);  // 0x0019b500: definition moved into src/anon/unit_00199688.cpp
 
 extern u8 D_0032bae0[];
 void YS__STDOBJ___OVR_initialize(u8*);
 u32 func_0016c008(u8*, s32);
-u8* func_001a81f0(u8, u8, u32);
+u8* YS__TREASURE__TABLE__Get(u8, u8, u32);
 s32 func_001a8450(u8*);
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_001a8678(u8*);
-void func_001a86b8(u8* o);  // 0x001a86b8: definition moved into src/anon/unit_001a8618.cpp
+void YS__TREASURE_BOX___OVR_initialize(u8* o);  // 0x001a86b8: definition moved into src/anon/unit_001a8618.cpp
 
 s32 func_001a9780(u32);
 u8* func_001a97b8(u32, s32);
@@ -184,7 +184,7 @@ struct W78Five { u32 w[5]; };
 struct W78Slot { u16 x0; u16 cnt; u8 pad[8]; W78Five v; u8 lvl; u8 pad2[3]; };
 u32 YS__COMMAND_ELEM__Get(u32);
 void YS__COMMAND_SLOT__set(W78Slot*, u32, u32, W78Five*, u32);
-W78Slot* func_001bd418(u8* o, s32 idx, u32 key, W78Five* src, u32 arg, s32 lvl);  // 0x001bd418: definition moved into src/anon/unit_001bc568.cpp
+W78Slot* YS__PLAYER_COMMAND__force_override(u8* o, s32 idx, u32 key, W78Five* src, u32 arg, s32 lvl);  // 0x001bd418: definition moved into src/anon/unit_001bc568.cpp
 }
 
 // ---- c4
@@ -196,8 +196,8 @@ u8* TASK_MANAGER__create_thread(u32, s32, s32, void*, s32);
 void func_001c83f8(void);
 void func_001c86e8(void);
 void func_001c98f0(f32);
-void func_001c8710(void);
-void func_001d9820(u8);
+void YS__SUMMON__Start(void);
+void YS__BATTLE_REPORT__IncrementSummonCount(u8);
 extern u8 D_00351eb8;
 extern u8 D_0032bb30[];
 extern s32 D_01d49968;
@@ -220,7 +220,7 @@ void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
 
 s32 YS__MISSION__IsNoExp(void);
-u8* func_001d5cd0(void);
+u8* YS__FORM_LEVEL__GetSummonTable(void);
 void func_001d7000(u8, u8*);
 void YS__LEVELUP__ShowEffectDrive(u32);
 extern u8 D_0032e020[];
@@ -274,14 +274,14 @@ void sceVu0ScaleVector(u8*, u8*, f32);  // vec_scale_by_f12
 void sceVu0ApplyMatrix(u8*, W78Vec*, u8*);
 extern u8 D_01d9e730[];
 extern u8 D_01d9e8c0[];
-void func_00200700(u8* o, u32 a1, u8* a2);  // 0x00200700: definition moved into src/anon/unit_00200578.cpp
+void pppRyjDrawDrawMatrixWorldFront(u8* o, u32 a1, u8* a2);  // 0x00200700: definition moved into src/anon/unit_00200578.cpp
 
 void func_00228240(void);
 u32 sa__EVENT__getEventPriority(void);  // limit_15000_or_25000
 u8* func_00102c80(void);
 u8* func_00102788(u32, u32, u32, void*);
-void func_00227e30(void);
-void func_002272b8(void);
+void sa__EVENT__event_file(void);
+void sa__EVENT__event_ctrl(void);
 void func_00228058(void);
 void func_002280f8(void);
 extern u8* D_0035de30;
@@ -289,7 +289,7 @@ extern u8* D_0035de34;
 extern u8* D_0035de38;
 extern u32 D_0035de3c;
 extern u8 D_0035de27;
-void func_00228150(u32 a);  // 0x00228150: definition moved into src/anon/unit_00224780.cpp
+void sa__EVENT__event_task_create(u32 a);  // 0x00228150: definition moved into src/anon/unit_00224780.cpp
 
 struct W78Alloc;
 typedef u8* (*W78AllocFn)(W78Alloc*, s32, s32);
@@ -302,7 +302,7 @@ extern u8 D_00347e60[];
 void func_0031a838(u8*);
 void func_00239700(u8*);
 void sa__MUSICAL_GAUGE4__create(u8*);
-void func_002289f0(void);  // 002289f0: moved to src/anon/unit_00228618.cpp (linked unit)
+void sa__MUSICAL_GAUGE4__init(void);  // 002289f0: moved to src/anon/unit_00228618.cpp (linked unit)
 }
 
 // ---- c6
@@ -373,7 +373,7 @@ extern u8 D_0035f3a8;
 u32 func_0023f948(void*, u32);
 u32 func_0023f908(void*, u32);
 void Tz__Layout__create(u32, u32, u32, u32, u32, u32);
-void func_0023f0c8(u32, u32);
+void Tz__Layout__setNextNum(u32, u32);
 void Tz__MenuUtil__CreateLay(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 x, u32 y, u32 z);  // 0028d7f0: moved to src/anon/unit_0028c878.cpp
 
 void func_00290060(u8*);
@@ -398,7 +398,7 @@ u8* func_002a9d68(s32);
 extern u8* D_0035f610;
 static inline u32 w78_bit(u32* bits, u32 i) { return bits[i >> 5] & (1 << (i & 31)); }
 
-u8* func_001a82b0(u8*);
+u8* YS__TREASURE__TABLE__Each(u8*);
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8);
 void func_002ab728(s32 id);  // 0x002ab728: definition moved into src/anon/unit_002a99c8.cpp
 

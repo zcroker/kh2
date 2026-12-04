@@ -24,8 +24,8 @@
 // 0027d2e8 (was src/anon/auto80_199_queue.cpp)
 namespace n0027d2e8 {
 /*TARGET 0027d2e8*/
-void func_0027d2e8(void) asm("_Z13func_0027d2e8v");
-void func_0027d2e8(void) {
+void Tz__CmConfig__FadeOutAll(void) asm("_Z24Tz__CmConfig__FadeOutAllv");
+void Tz__CmConfig__FadeOutAll(void) {
     u32 s0 = func_00257770();
     u32 t = func_00287bc0();
     if (t == 36) {
@@ -163,17 +163,17 @@ void func_0027d540(void) {
 
 // 0027d598 (was src/anon/batch_w12.cpp)
 namespace n0027d598 {
-void func_0027d008(void*) asm("func_0027d008");
+void Tz__CmConfig__UpdateList(void*) asm("Tz__CmConfig__UpdateList");
 void func_0027d540(void) asm("func_0027d540");
-void func_0027d5d8(void) asm("func_0027d5d8");
+void Tz__CmConfig__UpdateActive(void) asm("Tz__CmConfig__UpdateActive");
 void func_0027d810(s32) asm("func_0027d810");
 s32 JmReport_GetData(s16*) asm("_ZN2Tz8JmReport7GetDataEj");
 /*TARGET 0027d598*/
 void func_0027d598(void* p) asm("func_0027d598");
 void func_0027d598(void* p) {
-    func_0027d008(p);
+    Tz__CmConfig__UpdateList(p);
     func_0027d540();
-    func_0027d5d8();
+    Tz__CmConfig__UpdateActive();
     func_0027d810(JmReport_GetData((s16*)p));
 }
 }  // namespace n0027d598
@@ -207,9 +207,9 @@ u8* func_002891d0(u32) asm("func_002891d0");
 void func_0028d660(u8*, s32) asm("func_0028d660");
 /*TARGET 0027d5d8*/
 // record_set_value_refresh
-void func_0027d5d8(void) asm("func_0027d5d8");
+void Tz__CmConfig__UpdateActive(void) asm("Tz__CmConfig__UpdateActive");
 // record_set_value_refresh
-void func_0027d5d8(void)
+void Tz__CmConfig__UpdateActive(void)
 {
     u8* base = func_00257770();
     s32 mode = func_00287cd0();
@@ -267,14 +267,14 @@ extern s32 D_0035f01c asm("D_0035f01c");
 extern s8* D_0035f234 asm("D_0035f234");
 extern ITbl278 D_00373f10[] asm("D_00373f10");
 s32 func_0028b040(s32) asm("func_0028b040");
-void func_0023d1d0() asm("func_0023d1d0");
+void YI__VIBRATION__Enable() asm("YI__VIBRATION__Enable");
 // set_global_word1
-void func_0023d1e0() asm("func_0023d1e0");
+void YI__VIBRATION__Disable() asm("YI__VIBRATION__Disable");
 // zero_global_d
 void func_002b6bc4(s32) asm("func_002b6bc4");
 /*TARGET 0027d868*/
-void func_0027d868(u8 dir) asm("func_0027d868");
-void func_0027d868(u8 dir) {
+void Tz__CmConfig__ChgConfig(u8 dir) asm("Tz__CmConfig__ChgConfig");
+void Tz__CmConfig__ChgConfig(u8 dir) {
     s32 k = func_0028b040(D_0035f01c);
     s32 v = D_0035f234[k];
     if (dir) {
@@ -286,8 +286,8 @@ void func_0027d868(u8 dir) {
     }
     D_0035f234[k] = v;
     if (k == 6) {
-        if (D_0035f234[6] == 0) func_0023d1d0();  // set_global_word1
-        else func_0023d1e0();  // zero_global_d
+        if (D_0035f234[6] == 0) YI__VIBRATION__Enable();  // set_global_word1
+        else YI__VIBRATION__Disable();  // zero_global_d
     } else if (k == 7) {
         s8 m = D_0035f234[7];
         if (m == 2) v = 0;
@@ -312,7 +312,7 @@ s32 func_0027d9e8(void) { return 0; }
 
 // 0027d9f0 (was src/anon/auto80_199_queue.cpp)
 namespace n0027d9f0 {
-void func_0027dab8(u32 a0) asm("_Z13func_0027dab8j");
+void Tz__CmGra__PauseThread(u32 a0) asm("_Z22Tz__CmGra__PauseThreadj");
 /*TARGET 0027d9f0*/
 void func_0027d9f0(void) asm("_Z13func_0027d9f0v");
 void func_0027d9f0(void) {
@@ -323,7 +323,7 @@ void func_0027d9f0(void) {
     u32 v = func_00290610(s0);
     D_0035f238 = s0;
     v = func_00103eb0();
-    TASK_MANAGER__create_thread(*(u32*)(v + 4), 0, 2000, (u32)func_0027dab8, 4096);
+    TASK_MANAGER__create_thread(*(u32*)(v + 4), 0, 2000, (u32)Tz__CmGra__PauseThread, 4096);
     func_0014acd8();
 }
 }  // namespace n0027d9f0
@@ -331,8 +331,8 @@ void func_0027d9f0(void) {
 // 0027da60 (was src/anon/auto80_199_queue.cpp)
 namespace n0027da60 {
 /*TARGET 0027da60*/
-void func_0027da60(void) asm("_Z13func_0027da60v");
-void func_0027da60(void) {
+void Tz__CmGra__Exit(void) asm("_Z15Tz__CmGra__Exitv");
+void Tz__CmGra__Exit(void) {
     func_0014ace8();
 
     u32 p = D_0035f238;
@@ -351,10 +351,10 @@ void func_0027da60(void) {
 // 0027dab8 (was src/anon/auto80_199_queue.cpp)
 namespace n0027dab8 {
 /*TARGET 0027dab8*/
-void func_0027dab8(u32 a0) asm("_Z13func_0027dab8j");
-void func_0027dab8(u32 a0) {
+void Tz__CmGra__PauseThread(u32 a0) asm("_Z22Tz__CmGra__PauseThreadj");
+void Tz__CmGra__PauseThread(u32 a0) {
     func_00102448(a0, 1);
-    func_0027db28();
+    Tz__CmGra__Setup();
     func_00242618(11, 1);
     while (true) {
         YI__IMAGE_CACHE__Clear();  // clear_64_entries_24
@@ -372,8 +372,8 @@ namespace n0027db28 {
 u32 func_00290668(u32, u32, u32, u32) asm("_Z13func_00290668jjjj");
 extern u8 D_00360000 asm("D_00360000");
 /*TARGET 0027db28*/
-u32 func_0027db28(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0027db28jjjj");
-u32 func_0027db28(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Tz__CmGra__Setup(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16Tz__CmGra__Setupjjjj");
+u32 Tz__CmGra__Setup(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00290668(((u32)(*(u32*)((u32)((u32)&D_00360000) - 3528u))), ((u32)(*(u32*)((u32)((u32)&D_00360000) - 3520u))), ((u32)(*(u32*)((u32)((u32)&D_00360000) - 3524u))), 0x00000000u);
 }
 }  // namespace n0027db28
@@ -444,8 +444,8 @@ namespace n0027dc20 {
 extern u32 D_0035f23c asm("D_0035f23c");
 extern u32 D_0035f240 asm("D_0035f240");
 /*TARGET 0027dc20*/
-void func_0027dc20(u32 *a0, u32 *a1) asm("_Z13func_0027dc20PjS_");
-void func_0027dc20(u32 *a0, u32 *a1) {
+void Tz__CmGra__GetData(u32 *a0, u32 *a1) asm("_Z18Tz__CmGra__GetDataPjS_");
+void Tz__CmGra__GetData(u32 *a0, u32 *a1) {
     *a0 = D_0035f240;
     *a1 = D_0035f23c;
 }
@@ -532,8 +532,8 @@ extern s8 D_0035f24c asm("D_0035f24c");
 extern s8 D_0035f24d asm("D_0035f24d");
 extern s8 D_0035f24e asm("D_0035f24e");
 /*TARGET 0027dd18*/
-void func_0027dd18(void) asm("func_0027dd18");
-void func_0027dd18(void) {
+void Tz__SimpleStat__Exit(void) asm("Tz__SimpleStat__Exit");
+void Tz__SimpleStat__Exit(void) {
     if (D_0035f244) { delete D_0035f244; D_0035f244 = 0; }
     if (D_0035f248) { delete[] D_0035f248; D_0035f248 = 0; }
     D_0035f24c = -1;
@@ -612,8 +612,8 @@ static inline s32& W1714R2() { return D_0035f03c; }
 static inline void W1714SetText(W1714Obj* o, char* s) { o->text = s; }
 static inline void W1714SetSize(W1714Obj* o, s32 v) { o->size = v; }
 static inline void W1714SetMode(W1714Obj* o, s32 v) { o->mode = v; }
-void func_0027dee8(s32 layout, s32 style, s32 type) asm("func_0027dee8");
-void func_0027dee8(s32 layout, s32 style, s32 type) {
+void Tz__SimpleStat__Create(s32 layout, s32 style, s32 type) asm("Tz__SimpleStat__Create");
+void Tz__SimpleStat__Create(s32 layout, s32 style, s32 type) {
     s32 i;
     s32 count;
     s32 h;

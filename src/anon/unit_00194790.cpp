@@ -239,7 +239,7 @@ struct BarEnt194a30 { u32 f0; u32 f4; void* data; };
 void* func_001b1490__194a30(void*) asm("YS__DATABUFF__ReadBar");
 BarEnt194a30* bar_find_named__194a30(void*, s32, s32, s32) asm("bar_find_named");
 BarEnt194a30* bar_find_nth__194a30(void*, s32, s32) asm("bar_find_nth");
-void func_00264318__194a30(void*) asm("func_00264318");
+void Tz__IShopInfo__SetDataPtr__194a30(void*) asm("Tz__IShopInfo__SetDataPtr");
 extern void* D_0034f248 asm("D_0034f248");
 extern void* D_0034f24c asm("D_0034f24c");
 extern void* D_01c61af8 asm("D_01c61af8");
@@ -255,7 +255,7 @@ void func_001a81e0__194a30(void*) asm("func_001a81e0");
 void func_001a8908__194a30(void*) asm("func_001a8908");
 void func_001a97e8__194a30(void*) asm("func_001a97e8");
 void func_001afa30__194a30(void*) asm("func_001afa30");
-void func_001b1e58__194a30(void*) asm("func_001b1e58");
+void YS__ITEMPIC__Init__194a30(void*) asm("YS__ITEMPIC__Init");
 void func_001b6fa0__194a30(void*) asm("func_001b6fa0");
 void func_001b8e78__194a30(void*) asm("func_001b8e78");
 void func_001c0638__194a30(void*) asm("func_001c0638");
@@ -321,9 +321,9 @@ void YS__BATTLE__SysInit(void)
     func_001a81e0__194a30(bar_find_named__194a30(b, 2, Tag194a30(D_0036cf60), 0)->data);
     func_001a8908__194a30(bar_find_named__194a30(b, 2, Tag194a30(D_0036cf68), 0)->data);
     func_001a97e8__194a30(bar_find_named__194a30(b, 2, Tag194a30(D_0036cf70), 0)->data);
-    func_001b1e58__194a30(bar_find_named__194a30(b, 25, Tag194a30(D_0036cf78), 0)->data);
+    YS__ITEMPIC__Init__194a30(bar_find_named__194a30(b, 25, Tag194a30(D_0036cf78), 0)->data);
     e = bar_find_nth__194a30(b, 41, 0);
-    if (e && e->data) func_00264318__194a30(e->data);
+    if (e && e->data) Tz__IShopInfo__SetDataPtr__194a30(e->data);
     func_001c2d38__194a30(bar_find_named__194a30(b, 2, Tag194a30(D_0036cf80), 0)->data);
     func_001d30b0__194a30(bar_find_named__194a30(b, 2, Tag194a30(D_0036cf88), 0)->data);
     D_01c61afc = b = func_001b1490__194a30(D_0034f24c);
@@ -608,13 +608,13 @@ void YS__SPEC__SPEC(f32* p) {
 
 // ---- 00195858 from src/anon/batch_w48.cpp
 namespace n00195858 {
-f32* func_001ce328(u32) asm("_Z13func_001ce328j");
-u32 func_001ce2d8(u32) asm("_Z13func_001ce2d8j");
+f32* YS__PREF__Party(u32) asm("_Z15YS__PREF__Partyj");
+u32 YS__PREF__Player(u32) asm("_Z16YS__PREF__Playerj");
 void u_call4_00195858(u32 a0, u32 a1, u32, u32) asm("_Z16u_call4_00195858jjjj");
 void u_call4_00195858(u32 a0, u32 a1, u32, u32) {
     f32* o = (f32*)a0;
-    *(f32**)(o + 7) = func_001ce328(a1);
-    *(f32**)(o + 8) = (f32*)func_001ce2d8(a1);
+    *(f32**)(o + 7) = YS__PREF__Party(a1);
+    *(f32**)(o + 8) = (f32*)YS__PREF__Player(a1);
 
     f32* m = *(f32**)(o + 7);
     o[0] = m[0];
@@ -704,7 +704,7 @@ W1618V* YS__OBJ__get_pos(W1618Obj*) asm("YS__OBJ__get_pos");
 W1618V YS__OBJ__get_dir(W1618Obj*) asm("YS__OBJ__get_dir");
 s32 func_00143470(W1618V*, W1618Box*, W1618V*, W1618V*, W1618V*, W1618V*, u8*) asm("func_00143470");
 f32 W1618_get_step_height(W1618Obj*) asm("_ZN2YS3OBJ15get_step_heightEv");
-bool func_0019bfd0(W1618Obj*, const W1618V&) asm("func_0019bfd0");
+bool YS__OBJ__check_hang(W1618Obj*, const W1618V&) asm("YS__OBJ__check_hang");
 void W1618_set_dir(W1618Obj*, const W1618V&) asm("_ZN2YS3OBJ7set_dirERKN2kn7FVectorE");
 void W1618_set_pos(W1618Obj*, const W1618V&) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void W1618_change_action(W1618Obj*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
@@ -744,7 +744,7 @@ bool YS__ACTION_HANG__Check(W1618Obj* o) {
     dir.z = d.x;
     d = dir * -b->radius;
     d.y = drop;
-    if (!func_0019bfd0(o, hit + d)) return 0;
+    if (!YS__OBJ__check_hang(o, hit + d)) return 0;
     W1618_set_dir(o, dir);
     W1618_set_pos(o, hit + d);
     W1618_change_action(o, 2);

@@ -18,7 +18,7 @@ extern s32 D_00354684;
 extern char D_003703e0[];
 extern char D_00370398[];
 extern char D_00370378[];
-void* func_001e7698(Res203408*, s32);
+void* pppAlloc(Res203408*, s32);
 void func_002233f0(char*, char*, s32);
 void sceVu0CopyVector(V203408*, V203408*);
 s32 puts(char*);
@@ -36,7 +36,7 @@ s32 func_00203408(u8* base, Ent203408* e, Ctx203408* c)
     if (st->hist == 0) {
         u8 n = e->n;
         st->n = n;
-        st->hist = func_001e7698(D_01d9e6e4, n * 32);
+        st->hist = pppAlloc(D_01d9e6e4, n * 32);
         if (st->hist == 0) func_002233f0(D_003703e0, D_00370398, 551);
         for (i = 0; i < st->n; i++) {
             sceVu0CopyVector(&st->hist[i * 2], &D_00354680[0]);

@@ -273,7 +273,7 @@ extern u8* D_0035f638 asm("D_0035f638");
 extern u8 D_00374ce8[] asm("D_00374ce8");
 u16* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 // list_entry_by_index_checked
-u8* func_001a80c8(u32) asm("func_001a80c8");
+u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 void func_00281cf0(u32) asm("func_00281cf0");
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32) asm("func_0028d8c0");
@@ -302,7 +302,7 @@ void func_002b12a0(void) asm("func_002b12a0");
 void func_002b12a0(void)
 {
     u16 id = *Tz__JmPuzzle__GetImageInfo(-1);  // list_entry_by_index_checked
-    u8* info = func_001a80c8(id);  // table24_find_by_id
+    u8* info = YS__ITEM_TABLE__Get(id);  // table24_find_by_id
     func_00281cf0(*(u16*)(info + 20));
     func_0028d8c0((u8*)D_0035f634 + 21624, 30061, D_0035f14c, D_0035f148, D_0035f210, 125, 126, 0);
     u8* o = (u8*)D_0035f634 + 23776;

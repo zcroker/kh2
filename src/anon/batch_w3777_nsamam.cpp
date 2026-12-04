@@ -18,5 +18,5 @@ f32 func_00230f10(f32, void*, u32, s32);
 
 // Updates the 64 clip players: drops finished ones, samples active ones at the current time and applies the pose.
 extern "C" {
-void func_002306a8(void);  // 0x002306a8: definition moved into src/anon/unit_002302c0.cpp
+void sa__EVENT__spline_ctrl(void);  // 0x002306a8: definition moved into src/anon/unit_002302c0.cpp
 }

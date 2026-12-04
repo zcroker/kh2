@@ -212,9 +212,9 @@ struct Obj18 {
 extern "C" {
 void YS__PARTRAM__PARTRAM(E18a*);
 void func_00189170(E18b*);
-void func_001a8bb8(E18c*);  // obj_set_header_bytes
+void YS__MEMBER__MEMBER(E18c*);  // obj_set_header_bytes
 void func_00319d30(void*);
-void func_001d9768(void*);
+void YS__BATTLE_REPORT__BATTLE_REPORT(void*);
 // Initialises the owner object: constructs its element arrays and clears the tables.
 void func_00188e08(Obj18* o);  // 0x00188e08: definition moved into src/anon/unit_00188848.cpp
 }
@@ -281,7 +281,7 @@ void func_00287da0(void);
 s32 func_00288040(void);
 void func_00288018(void);  // global_zero_4dwords
 // Menu update: handles the confirm/close states and dispatches the chosen entry.
-void func_00251780(void);  // 0x00251780: definition moved into src/anon/unit_00250fb8.cpp
+void Tz__CANA__ControlSel(void);  // 0x00251780: definition moved into src/anon/unit_00250fb8.cpp
 }
 
 extern "C" {
@@ -291,7 +291,7 @@ s32 func_00289380(void*);
 s32 func_00287cd0(void);
 s32 func_002938e0(void);
 s32 func_002938f0(void);
-void func_0026c140(void);
+void Tz__CmParty__SetupPartyObj(void);
 void func_00287bd0(s32, s32);
 void func_00287cc0(s32);
 void func_0026cb38(void);
@@ -303,7 +303,7 @@ s32 func_00242848(s32);
 void func_0026d748(void);
 void func_00287da0(void);
 s32 func_00287dc0(void);
-void func_0023d820(s32);
+void Tz__MenuObj__DestroyObj(s32);
 s32 func_00288040(void);
 void func_00288018(void);  // global_zero_4dwords
 void func_0026d960(void);

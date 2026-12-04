@@ -11,10 +11,10 @@ void YS__BTLOBJ__set_hitback(void*, s32, f32);
 void func_00186378(void*, s32, f32);
 void func_001b0700(void*, f32);
 void YS__PARTRAM__set_item_max(s32, s32);
-void func_001a48c0(s32, s32);
+void YS__ATTACK_MAGIC__set_pos(s32, s32);
 u32* func_001a84b0(void);
 void dk__TREASURE_INFO__openBoxInfo(u32, u32);
-void func_00220070(void*);
+void KeLnsFls_Init(void*);
 void* func_00257770(void);
 void func_0028da70(void*, s32);
 void* func_002766d0(void);
@@ -82,9 +82,9 @@ void func_0018f2d0(BD_VALUE* bd);  // 0x0018f2d0: definition moved into src/anon
 
 // 001ac778: moved to src/anon/unit_001abb28.cpp
 
-// 001c8de0 func_001c8de0: moved to src/yasui/libys/mutex.cpp (linked unit).
+// 001c8de0 YS__MUTEX__Init: moved to src/yasui/libys/mutex.cpp (linked unit).
 
-void func_001fae80(u8* p, u8* q);  // 0x001fae80: definition moved into src/anon/unit_001fa1b8.cpp
+void pppKeLnsFlsCon(u8* p, u8* q);  // 0x001fae80: definition moved into src/anon/unit_001fa1b8.cpp
 
 // VU0: return max(x, y).
 f32 func_00222678(f32 x, f32 y);  // 0x00222678: definition moved into src/anon/unit_00222548.cpp
@@ -97,11 +97,11 @@ void func_00222770(f32* d, f32* a, f32* b);  // 0x00222770: definition moved int
 
 s32 sa__EVENT__getEventPriority(void);  // 0x002282d8: definition moved into src/anon/unit_00224780.cpp
 
-void func_0023cdb8(void);  // 0x0023cdb8: definition moved into src/anon/unit_0023c968.cpp
+void YI__VIBRATION__Reset(void);  // 0x0023cdb8: definition moved into src/anon/unit_0023c968.cpp
 
 void func_00263188(void);  // 0x00263188: definition moved into src/anon/unit_0025f6b8.cpp
 
-void func_0026dd18(s32 a0, s32 a1, s32 a2);  // 0x0026dd18: definition moved into src/anon/unit_0026c450.cpp
+void Tz__Selector__SetSelectorData(s32 a0, s32 a1, s32 a2);  // 0x0026dd18: definition moved into src/anon/unit_0026c450.cpp
 
 void func_00281108(void);  // 0x00281108: definition moved into src/anon/unit_0027f2b0.cpp
 

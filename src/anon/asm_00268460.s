@@ -182,7 +182,7 @@ func_00268460:
 	lbu	$6,3($16)
 	lbu	$5,2($16)
 	lhu	$4,0($16)
-	jal	func_00257158
+	jal	Tz__CmTop__GetItemFontColor
 	sltu	$6,$0,$6
 	jal	func_00257140
 	move	$4,$2
@@ -210,7 +210,7 @@ func_00268460:
 	move	$4,$18
 	jal	func_001395f8
 	move	$4,$18
-	jal	func_00268b30
+	jal	Tz__CmEquip__SetupTitleAbility
 	lw	$4,32($29)
 	blez	$23,.L00268878
 	lw	$15,52($29)
@@ -254,9 +254,9 @@ func_00268460:
 	move	$5,$20
 	jal	func_00139620
 	move	$4,$17
-	lui	$15,%hi(func_0026a9f8)
+	lui	$15,%hi(Tz__CmEquip__DrawStockNum)
 	move	$5,$20
-	addiu	$15,$15,%lo(func_0026a9f8)
+	addiu	$15,$15,%lo(Tz__CmEquip__DrawStockNum)
 	addiu	$20,$20,1
 	sw	$15,436($17)
 	jal	func_002891b8
@@ -411,7 +411,7 @@ func_00268460:
 	jal	Tz__Select__SetSelectMax
 	lw	$4,%lo(D_0035f01c)($15)
 .L00268a58:
-	jal	func_00268c68
+	jal	Tz__CmEquip__SetEquipDefaultPos
 	lui	$16,%hi(D_0035f01c)
 	lw	$4,%lo(D_0035f01c)($16)
 	jal	Tz__Select__SetPageMode
@@ -448,7 +448,7 @@ func_00268460:
 .L00268ad8:
 	jal	func_00287cc0
 	move	$4,$0
-	jal	func_0026a5a0
+	jal	Tz__CmEquip__UpdateEquipList
 	nop
 	jal	func_0026a900
 	nop

@@ -50,7 +50,7 @@ void Tz__MenuUtil__CreateLay(u8 *, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_00288ce0(u32, s32, s32, s32, s32);
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32);
 s32 func_002891e8(u32) asm("_ZN2Tz6Select10GetCurrentEv");
-void func_0024f348(void);
+void ttmy_pop_cursor_pos(void);
 void Tz__LayMsg__create(u8 *, s32, u8 *, void *, void *, s32, s32, s32);
 void func_0023f6c0(u8 *, s32);
 void func_00287cc0(s32) asm("_ZN2Tz8Selector8SetStateEi");

@@ -751,12 +751,12 @@ void func_002d31b0(O2d31b0* o)
 // 002d34d8 (was never written: gap function)
 namespace n002d34d8 {
 extern f32 D_00349e10 asm("D_00349e10");
-void func_00198690(u8*) asm("func_00198690");
+void YS__STDOBJ___OVR_post_exec(u8*) asm("YS__STDOBJ___OVR_post_exec");
 u32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void func_002d34d8(u8* o) asm("func_002d34d8");
 void func_002d34d8(u8* o)
 {
-    func_00198690(o);
+    YS__STDOBJ___OVR_post_exec(o);
     if (func_001c0cd8(o)) *(f32*)(o + 2940) = -1.0f;
     f32 t = *(f32*)(o + 2940);
     if (0.0f < t) {
@@ -785,7 +785,7 @@ struct QWord {
 union FU { f32 f; s32 i; };
 struct P1 { s32 n0; s32 n1; f32 f8; f32 f12; f32 f16; f32 f20; };
 QWord func_002d38e8(u32) asm("func_002d38e8");
-u8* func_001cbe30(QWord*, u32, s32) asm("func_001cbe30");
+u8* YS__PRIZE_PO__AppearForPO06(QWord*, u32, s32) asm("YS__PRIZE_PO__AppearForPO06");
 /*TARGET 002d3568*/
 void Ti__MGOarashiGimObj__appear_rot_prize(u32 a, P1* p, u32 c) asm("Ti__MGOarashiGimObj__appear_rot_prize");
 void Ti__MGOarashiGimObj__appear_rot_prize(u32 a, P1* p, u32 c)
@@ -799,7 +799,7 @@ void Ti__MGOarashiGimObj__appear_rot_prize(u32 a, P1* p, u32 c)
     for (s32 i = 0; i < *pn0; i++) {
         f32 y = (f32)i * *pf8;
         for (s32 j = 0; j < *pn1; j++) {
-            u8* e = func_001cbe30(&q, c, 0);
+            u8* e = YS__PRIZE_PO__AppearForPO06(&q, c, 0);
             if (e) {
                 f32 v = (f32)j * 6.2831854820251465f / (f32)*pn1 - 3.1415927410125732f;
                 *(QWord*)(e + 112) = q;
@@ -855,7 +855,7 @@ struct W1986Tmp { u8 d[16]; };
 extern void* D_00361f60 asm("D_00361f60");
 void func_002d38e8(W1986Tmp*, void*) asm("func_002d38e8");
 W1986Cfg* func_002d1878(void*) asm("func_002d1878");
-W1986Obj* func_001cbe30(W1986Tmp*, s32, s32) asm("func_001cbe30");
+W1986Obj* YS__PRIZE_PO__AppearForPO06(W1986Tmp*, s32, s32) asm("YS__PRIZE_PO__AppearForPO06");
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
 /*TARGET 002d36f0*/
@@ -874,7 +874,7 @@ void Ti__MGOarashiGimObj__appear_fall_prize(void* a)
     for (s32 j = 0; j < 1; j++) {
         f32 z = (f32)j * st;
         for (s32 i = 0; i < n; i++) {
-            W1986Obj* o = func_001cbe30(&t, 1, 1);
+            W1986Obj* o = YS__PRIZE_PO__AppearForPO06(&t, 1, 1);
             if (o) {
                 f32 ang = (wd * (f32)i) / (f32)(n - 1) - wd * 0.5f;
                 f32 cs = sinf(ang);
@@ -951,7 +951,7 @@ struct Act2d3 {
 };
 struct Hit2d3 { u8 pad[16]; Act2d3* other; };
 static inline u8 IsPos2d3(f32 v) { return v > 0.0f; }
-void func_001ad990(void*, f32, f32, f32) asm("_Z13func_001ad990Pvfff");
+void YS__FADE__start(void*, f32, f32, f32) asm("_Z15YS__FADE__startPvfff");
 void YS__OBJ__get_target_pos(QW2d3*, Act2d3*) asm("_Z23YS__OBJ__get_target_posjjjj");
 void YS__BTLOBJ__set_hitback(Act2d3*, QW2d3*, f32) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");
 void YS__OBJ__start_pax(Act2d3*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
@@ -969,7 +969,7 @@ void Ti__MGOarashiGimObj__exec_damage_self(Act2d3* a, Hit2d3* h) {
     s16 hb = b->sub->h;
     if (hb == 0) return;
     if (hb < ha) return;
-    if (!(a->f7f8 & 0x10)) func_001ad990(a->snd, 1.0f, 0.0f, 0.0f);
+    if (!(a->f7f8 & 0x10)) YS__FADE__start(a->snd, 1.0f, 0.0f, 0.0f);
     // s0 for &pa: local-alloc priority gives it to &pb otherwise (partial asm, see asm_review.tsv)
     register QW2d3* ppa asm("$16");
         ppa = &pa;
@@ -1066,7 +1066,7 @@ s32 o2d3b78_appear_prize_ok(void*) asm("_ZN2Ti15MGOarashiPlayer15appear_prize_ok
 Cfg2d3b78* o2d3b78_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 void Ti__MGOarashiGimObj__reserve_fall_prize(O2d3b78*, s32) asm("Ti__MGOarashiGimObj__reserve_fall_prize");
 void Ti__MGOarashiGimObj__appear_rot_prize(O2d3b78*, void*, s32) asm("Ti__MGOarashiGimObj__appear_rot_prize");
-void func_001ad990(void*, f32, f32, f32) asm("func_001ad990");
+void YS__FADE__start(void*, f32, f32, f32) asm("YS__FADE__start");
 s32 YS__OBJ__start_pax(O2d3b78*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void o2d3b78_00186a90(O2d3b78*, V2d3b78*, f32) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");
 V2d3b78 o2d3b78_0016bda8(O2d3b78*) asm("_Z23YS__OBJ__get_target_posjjjj");
@@ -1115,7 +1115,7 @@ void func_002d3b78(O2d3b78* o, Hit2d3b78* h)
         else Ti__MGOarashiGimObj__appear_rot_prize(o, o2d3b78_config(g)->tab40, 2);
     }
     if (need > 0 && !(o->hits < need)) {
-        if (!(o->f2040 & 0x10)) func_001ad990(o->f2092, 1.0f, 0.0f, 0.0f);
+        if (!(o->f2040 & 0x10)) YS__FADE__start(o->f2092, 1.0f, 0.0f, 0.0f);
         YS__OBJ__start_pax(o, 0, 1, 0, 0);
         o->f2944 = 1;
     } else if (*o->kind != 1626) {

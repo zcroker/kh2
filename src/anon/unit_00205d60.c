@@ -35,7 +35,7 @@ void func_002f4000(M205d60*);
 void func_002f3f40(V205d60*, V205d60*, f32);
 void func_001e7538(void);
 void func_0020e0a0(void);
-void func_00205d60(void* unused, Emit205d60* e)
+void pppRyjMegaBirthPrizeDraw(void* unused, Emit205d60* e)
 {
     M205d60 m[10];
     V205d60 pos;

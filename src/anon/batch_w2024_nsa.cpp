@@ -14,10 +14,10 @@ s32 sa__EVENT__checkStart(u16);
 s32 sa__EVENT__isJumpMode(u16);
 void YS__OBJ__is_valid(s32);
 void func_0016adc8(s32, W2024c_V4);
-void func_0022f6b8(s32, W2024c_V4*);
+void sa__EVENT__set_rot(s32, W2024c_V4*);
 s32 sa__EVENT__getEventPriority(void);
 void sa__EVENT__objMoveTask(void*);
 void func_00230ae8(void*);
 void func_0014f030(W2024c_P3*, f32, f32, f32);
-void func_00230b50(W2024c_Ev* e);  // 0x00230b50: definition moved into src/anon/unit_002302c0.cpp
+void sa__EVENT__set_bin_seq_pos_move(W2024c_Ev* e);  // 0x00230b50: definition moved into src/anon/unit_002302c0.cpp
 }

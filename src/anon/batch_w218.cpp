@@ -6,7 +6,7 @@ extern "C" {
 u32 func_00190140(void);
 u32 func_00112d28(u32);
 u32 func_0016a020(u32);
-void func_0019b0e8(V4*, u32, u32, f32, f32);
+void YS__UNIT_GROUP__RandomPos(V4*, u32, u32, f32, f32);
 void func_0016ace0(u32, V4*);
 void func_00185b00(void*);
 extern u8 D_00350ce0[];

@@ -18,7 +18,7 @@ extern s32 D_0035ef54;
 u8* func_00253b30(u8*, u32);
 void func_002ff2e8(u8*);
 s32 func_00253b00();
-void func_00253978(void*);
+void Tz__CMData__ReadCallback(void*);
 void func_002539d0(void*);
 void YS__FILE__ReadBarBack(u8*, s32, void (*)(void*), Slot*);
 void YS__FILE__ReadBack(u8*, s32, void (*)(void*), Slot*);
@@ -38,5 +38,5 @@ void func_00320468(Nd2List*, Nd2*);
 // func_001c0cd8 rejects or whose 0x100 flag is set, until the list is empty.
 // Pins: p in s1 and h in t7 give the original's register rotation; hb is the list's high
 // half held in s5 before the sweep loop's entry test, as the original hoists it.
-void func_001b99d0(void);  // 0x001b99d0: definition moved into src/anon/unit_001b9880.cpp
+void YS__OBJ__CalcMotion(void);  // 0x001b99d0: definition moved into src/anon/unit_001b9880.cpp
 }

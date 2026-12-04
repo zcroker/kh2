@@ -11,7 +11,7 @@ s32 func_00257140(s32);
 s32 func_002892f8(s32);
 u8* func_002891b8(s32, s32);
 void func_0028b040(s32);
-s32 func_00257158(s32, s32, s32);
+s32 Tz__CmTop__GetItemFontColor(s32, s32, s32);
 void func_00138c10(u8*, s32);
 s32 func_00272c20(s32);
 s32 func_00192048(u32);
@@ -30,7 +30,7 @@ extern u16 D_00373a18[];
 extern u16 D_00373a28[];
 
 // Sets up the 9 sprite rows and fills them from the current list.
-void func_00271ee8(void);  // 0x00271ee8: definition moved into src/anon/unit_00271e08.cpp
+void Tz__CmCustom__UpdateCustomList(void);  // 0x00271ee8: definition moved into src/anon/unit_00271e08.cpp
 
 extern s32 D_0035ed20;
 extern u8* D_0035ed40;

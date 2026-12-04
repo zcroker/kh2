@@ -21,7 +21,7 @@ static inline Node139858* next139858(Node139858* o) {
 void Obj2D_showGroup(int group);  // 0x00139858: definition moved into src/anon/unit_001393c8.cpp
 
 s32 func_00141080(f32);
-void func_001ad990(u32, f32, f32, f32);
+void YS__FADE__start(u32, f32, f32, f32);
 struct S348710 { u8 pad[64]; u32 f64; u32 f68; };
 extern S348710 D_00348710;
 void dk__ObjCamera__cancelSubjective(f32 x);  // 0x00141010: definition moved into src/anon/unit_0013fca8.cpp
@@ -52,7 +52,7 @@ static inline Node161248* next161248(Node161248* n) {
 }
 // 00161248: moved to src/anon/unit_001611a8.cpp
 
-u8* func_001a6a20(u32, u32);
+u8* YS__TEAMWORK__Alloc(u32, u32);
 s32 YS__PARTY___OVR_is_star(u32);
 // 00179b68: moved to src/yasui/libys/player.cpp
 
@@ -70,17 +70,17 @@ typedef s32 (*Fn184478)(void*);
 
 void func_00239700(u8*);
 void func_001abb28(u8*);
-u32 func_001ab810(void);  // get_global_1c7cec0
+u32 YS__FONT__GetSequence(void);  // get_global_1c7cec0
 u32 func_001ab800(void);
 void YI__SEQUENCE__Init(u8*, u32, u32);
 // 001abd30: moved to src/anon/unit_001abb28.cpp
 
 u8* YS__OBJ__Each(u8*);
 typedef void (*Fn1bf6a8)(u8*);
-void func_001bf6a8(void);  // 0x001bf6a8: definition moved into src/anon/unit_001bc568.cpp
+void YS__PRIZEBOX__ClearAll(void);  // 0x001bf6a8: definition moved into src/anon/unit_001bc568.cpp
 
 extern u32 D_0034e948;
-void func_001bf378(u8*, u32);
+void YS__PRIZEBOX__get(u8*, u32);
 void ttarget0_001bfc28(void);  // 0x001bfc28: definition moved into src/anon/unit_001bc568.cpp
 
 extern u32 D_01d49328[8];
@@ -106,9 +106,9 @@ extern M1c7148 D_01d498d0;
 void dk__Octree__collisionToMap(M1c7148*);
 // 001c7148: moved to src/anon/unit_001c7148.cpp (linked unit)
 
-u8* func_001d6cc8(u8*);
+u8* YS__SUMMON_TABLE__Each(u8*);
 s32 func_001a3570(u16);
-void func_001d6da8(u16* out);  // 0x001d6da8: definition moved into src/anon/unit_001d68e0.cpp
+void YS__SUMMON_TABLE__MakeList(u16* out);  // 0x001d6da8: definition moved into src/anon/unit_001d68e0.cpp
 
 void func_001e6000(u8*);  // obj_dec_timer
 
@@ -233,7 +233,7 @@ static inline void assert1e8bb8(const char* e, const char* f, s32 l) {
 void func_001e8bb8(u8* p);  // 0x001e8bb8: definition moved into src/anon/unit_001e8ac8.cpp
 
 void sceGsExecLoadImage(u8*, u32);
-void func_002367c8(u8* p);  // 0x002367c8: definition moved into src/anon/unit_00236180.cpp
+void YI__IMAGE__InitLoadImage(u8* p);  // 0x002367c8: definition moved into src/anon/unit_00236180.cpp
 
 // Returns 1 if the current id is in the -1-terminated list.
 u16* Tz__CmItem__isSoraOnly(void);
@@ -249,7 +249,7 @@ extern s8 D_01c60cf0;
 extern Vq D_01c60d00;
 void func_002fd188(void (*)(void));  // pool_alloc_block
 void func_001900c8(void);
-Vq func_001a4b78(u32);
+Vq YS__ATTACK_MAGIC__get_reflect_vector(u32);
 // Function-local static (guarded, destructor registered) refreshed on every call.
 void YS__trap_attack_get_reflect_vector(u32* p);  // 0x0018f940: definition moved into src/anon/unit_0018f140.cpp
 

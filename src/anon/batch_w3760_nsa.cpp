@@ -18,10 +18,10 @@ u8* func_001050d8(s32);
 void func_00105110(u8*);
 QM* kn__getProjection(s32);
 Cam* kn__getCamera(s32);
-s32 func_001c18d0(ONode*);
-void func_001c1938(ONode*, LList*, u8*, QM*);
+s32 YS__MASSEFFECT__exec(ONode*);
+void YS__MASSEFFECT__link_zsort_list(ONode*, LList*, u8*, QM*);
 void func_001c1890(ONode*);
-void func_001c1a30(s32, s32*);
+void YS__MASSEFFECT__make_reference(s32, s32*);
 void func_001c16a0(Mgr*, s32);
 
 // 001c14e0: moved to src/anon/unit_001c0638.cpp

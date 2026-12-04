@@ -29,7 +29,7 @@ extern u32 D_0035f100;
 extern u32 D_0035f10c;
 extern u16* D_0035f114;
 extern s8 D_0035f120;
-void func_0026e140(s32, s32, s32);
+void Tz__Selector__CreateSeq(s32, s32, s32);
 void gspxy_x(void*) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void SetDisableButton_x(void*, u32) asm("_ZN2Tz6Select16SetDisableButtonEj");
 u8* Tz__MenuItem__start(s32, s32, s32, u32, u32, u32);

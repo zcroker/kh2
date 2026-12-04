@@ -76,8 +76,8 @@ extern W1816Act* D_0034e948 asm("D_0034e948");
 s32 YS__OBJ__is_exist(W1816Act*) asm("YS__OBJ__is_exist");
 void func_00190128(W1816Buf*) asm("func_00190128");
 void func_00190878(W1816Buf*, W1816Act*, s32) asm("func_00190878");
-s32 func_001bd418(s32, s32, s32, W1816Buf*, s32, s32) asm("func_001bd418");
-s32 func_001bd3e0(s32, s32, s32, W1816Buf*, s32, s32) asm("func_001bd3e0");
+s32 YS__PLAYER_COMMAND__force_override(s32, s32, s32, W1816Buf*, s32, s32) asm("YS__PLAYER_COMMAND__force_override");
+s32 YS__PLAYER_COMMAND__override(s32, s32, s32, W1816Buf*, s32, s32) asm("YS__PLAYER_COMMAND__override");
 void YS__ANMATR__ReactionCommand(W1816Act* self, s32 a, s32 b) asm("YS__ANMATR__ReactionCommand");
 void YS__ANMATR__ReactionCommand(W1816Act* self, s32 a, s32 b) {
     W1816Act* pl = D_0034e948;
@@ -89,8 +89,8 @@ void YS__ANMATR__ReactionCommand(W1816Act* self, s32 a, s32 b) {
     }
     func_00190878(&v, self, b);
 done:
-    if (pl == self) { if (!func_001bd418(W1816F(pl, 0xb44, s32), 1, a, &v, 1, 100)) return; }
-    else if (!func_001bd3e0(W1816F(pl, 0xb44, s32), 1, a, &v, 1, 100)) return;
+    if (pl == self) { if (!YS__PLAYER_COMMAND__force_override(W1816F(pl, 0xb44, s32), 1, a, &v, 1, 100)) return; }
+    else if (!YS__PLAYER_COMMAND__override(W1816F(pl, 0xb44, s32), 1, a, &v, 1, 100)) return;
     W1816F(pl, 0x50c, s32) = a; W1816F(pl, 0x160, u32) |= 0x20000;
 }
 }  // namespace n00189e18

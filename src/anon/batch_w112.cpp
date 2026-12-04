@@ -148,10 +148,10 @@ void* func_001050d8(u32);
 void func_002d49c0(void*, u32*, u32, u32, f32);
 void func_002d9730(void*, u32*, u32, u32, f32);
 void func_002dd700(void*, u32*, u32, u32, f32);
-void func_001d1540(void*, u32*, u32, u32, f32);
+void YS__LMPLAYER__LMPLAYER(void*, u32*, u32, u32, f32);
 void func_001cf698(void*, u32*, u32, u32, f32);
-void func_001ced68(void*, u32*, u32, u32, f32);
-void func_001d0980(void*, u32*, u32, u32, u32, f32);
+void YS__TRPLAYER__TRPLAYER(void*, u32*, u32, u32, f32);
+void YS__SORA__SORA(void*, u32*, u32, u32, u32, f32);
 }
 extern "C" {
 // 00179fd0: moved to src/yasui/libys/player.cpp
@@ -170,13 +170,13 @@ extern u32 D_0032b9e0;
 void dk__Vsync__initGameSpeed(void);
 void func_00194980(void);
 s32 func_0019f060(u8*);
-void func_0019f070(u8*, u32);
+void YS__JUMPER__exec(u8*, u32);
 u32 func_0014abe8(void);  // get_data_3595a0
 u32 func_0014abf8(void);  // get_data_3596b0
 void func_0014aa80(u32, u32, u32);
 void func_00170320(s32);
 void func_00197780(void);
-void func_00197cc0(void);
+void YS__EVENT__LayerOn(void);
 s32 func_00242ea8(void);
 s32 func_00242ee8(void);
 St* func_0014aba8(void);
@@ -188,7 +188,7 @@ static inline bool B2(Cfg* c) { return c->b2; }
 static inline u8 U0(Cfg* c) { return c->b0; }
 extern "C" {
 // Per-frame field update: runs effects/sounds per config bits, then hands off control.
-void func_001975a0(Obj* o);  // 0x001975a0: definition moved into src/anon/unit_00195d00.cpp
+void YS__EVENT__phase_end(Obj* o);  // 0x001975a0: definition moved into src/anon/unit_00195d00.cpp
 }
 }
 
@@ -288,18 +288,18 @@ void YS__MOTION__start_2(u8*, u32, f32, f32);
 void func_0017f5e0(u8*, u32, u32, f32, f32);
 void func_00190128(Iter*);
 void func_001d0558(Ch*);
-void func_001d2648(u8*, u32, f32);  // clear_fields_0_4_32
-void func_001d2690(u8*, u32, f32);
+void YS__INTERVAL_INFO__start(u8*, u32, f32);  // clear_fields_0_4_32
+void YS__INTERVAL_INFO__push(u8*, u32, f32);
 u32 func_001d14a0(void);
 void func_00190878(Iter*, u32, u32);
-void func_001bd418(u32, u32, u32, Iter*, u32, u32);
+void YS__PLAYER_COMMAND__force_override(u32, u32, u32, Iter*, u32, u32);
 s32 func_00197920(void);
 void YS__INTERVAL_INFO__exec(u8*);
 }
 static inline bool IsFull(Lv* l) { return l->cur >= l->max; }
 extern "C" {
 // Character tick: counts down timers, then reports level-up or normal status for this frame.
-void func_001d03a0(Ch* o);  // 0x001d03a0: definition moved into src/anon/unit_001cf0b0.cpp
+void YS__MICKEY___OVR_pre_exec(Ch* o);  // 0x001d03a0: definition moved into src/anon/unit_001cf0b0.cpp
 }
 }
 

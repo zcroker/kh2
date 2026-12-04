@@ -10,7 +10,7 @@ inline void* operator new(unsigned int, void* p) { return p; }
 extern "C" {
 void func_001ddd10(u8*);
 void func_00320400(u8*);
-void func_001d1678(u8*, s32);
+void YS__MISSION2D__init(u8*, s32);
 void func_001d1fa8(u8*);
 void func_001d4d28(u8*);
 void func_002fee78(u8*, const char*, u32, u32);
@@ -96,7 +96,7 @@ static inline void ObjBase_ctor(ObjBase* o)
     new (&o->f8) OneC;
     *(u32*)&o->vt = (u32)D_003525c8;
     func_00320400(o->body);
-    func_001d1678((u8*)o, -1);
+    YS__MISSION2D__init((u8*)o, -1);
 }
 }  // namespace u1baa58_ctor
 
@@ -122,7 +122,7 @@ extern "C" u32 func_001ba7e0(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a
         *(volatile u32*)&self->objA.f8.v = 0;
         *(volatile u32*)&o->vt = (u32)D_003525c8;
         func_00320400(o->body);
-        func_001d1678((u8*)o, -1);
+        YS__MISSION2D__init((u8*)o, -1);
     }
     *(u32*)&self->objA.vt = (u32)D_003525a8;
     for (i = 2, p = self->objB[0]; i != -1; i--, p += 56) {
@@ -181,7 +181,7 @@ extern "C" u32 ctarget_001baa58(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u3
         self->objA.f8.v = 0;
         *(u32*)&o->vt = (u32)D_003525c8;
         func_00320400(o->body);
-        func_001d1678((u8*)o, -1);
+        YS__MISSION2D__init((u8*)o, -1);
     }
     *(u32*)&self->objA.vt = (u32)D_003525a8;
     for (i = 2, p = self->objB[0]; i != -1; i--, p += 56) {
@@ -260,11 +260,11 @@ void YS_MISSION_Prepare() {
 }
 
 // 0x1bae08
-void func_001d71f0(...);
-void func_001bae08() {
+void YS__MISSION__OptionRead(...);
+void YS__MISSION__ReadRequest() {
     u32* p = (u32*)D_01d49320;
     if (p != 0) {
-        func_001d71f0(p[0]);
+        YS__MISSION__OptionRead(p[0]);
     }
 }
 }
@@ -283,35 +283,35 @@ static inline bool has838(Prm838* p) { return p && p->x8 != 0; }
 extern "C" {
 extern u1baa58_start::Lv838 D_0032bae0;
 void func_001bb220(void*);
-void func_001bb2c8(void*);
+void YS__MISSION__CodeParser(void*);
 void func_001db610(void*, void (*)(void*), void*);
 u1baa58_start::Prm838* bar_find_nth(s32, s32, s32);
 s32 YS__UNITSCRIPT__Start(s32);
 void eff_1dddd0_1971(void*, s32) asm("_Z14ryj__PAX__initjjjj");
-u1baa58_start::Unit838* func_001c1130(u8);
+u1baa58_start::Unit838* YS__SELECTOR__SetPauseMode(u8);
 s32 tail4_192048_1971(u16) asm("_Z16u_tail4_00192048jjjj");
 s32 func_001bbb50(void);
 void YS__RECOV__Exec(s32);
 u64 iscol_1971(void) asm("_ZNK2YS13MISSION_TABLE12is_colosseumEv");
 s32 func_001d5668(u8);
 void func_001d5698(u8);
-void func_001bba30(u1baa58_start::Obj838*);
+void YS__MISSION__ShowHelp(u1baa58_start::Obj838*);
 void func_001bbe18(s32);
-void func_001d5518(void*, void*, s32);
-void func_001d7218(s32);
+void YS__MISSION_CAMERA__start(void*, void*, s32);
+void YS__MISSION__OptionStart(s32);
 void* createtask_1971(s32, s32, void (*)(void*)) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
-void func_001bb958(s32);
+void YS__MISSION__ShowInformation(s32);
 
-void func_001bae38(u1baa58_start::Obj838* o)
+void YS__MISSION__activate(u1baa58_start::Obj838* o)
 {
     using namespace u1baa58_start;
-    func_001db610(o->data->sub1c, func_001bb2c8, o);
+    func_001db610(o->data->sub1c, YS__MISSION__CodeParser, o);
     Prm838* p = bar_find_nth(o->x48, 3, 0);
     if (has838(p)) o->x2cc = YS__UNITSCRIPT__Start(p->x8);
     p = bar_find_nth(o->x48, 18, 0);
     if (has838(p)) eff_1dddd0_1971(o->sub2, p->x8);
     if (o->data->x8) {
-        Unit838* u = func_001c1130(o->data->x8);
+        Unit838* u = YS__SELECTOR__SetPauseMode(o->data->x8);
         if (o->data->xa) u->x18 = tail4_192048_1971(o->data->xa);
         if (func_001bbb50() || u->x0 == 0x23) YS__RECOV__Exec(9);
         if (iscol_1971()) {
@@ -325,20 +325,20 @@ void func_001bae38(u1baa58_start::Obj838* o)
     if (o->data->xc) {
         if (!func_001d5668(o->data->x9)) {
             func_001d5698(o->data->x9);
-            func_001bba30(o);
+            YS__MISSION__ShowHelp(o);
         }
     }
     func_001bbe18(o->data->x10);
-    func_001d5518(&o->sub3, o->sub2, 0);
-    func_001d7218(o->x0);
+    YS__MISSION_CAMERA__start(&o->sub3, o->sub2, 0);
+    YS__MISSION__OptionStart(o->x0);
     createtask_1971(1, 14000, func_001bb220);
-    func_001bb958(0);
+    YS__MISSION__ShowInformation(0);
 }
 
 // 0x1bb020: YS::MISSION::end().
 void YS__MISSION__OptionEnd(u32 a0);
 void dk__Timer__end();
-void func_001969c0(u32 a0);
+void YS__UNITSCRIPT__Stop(u32 a0);
 u32 ryj__PAX__ensure(...);
 u32 func_00170950(...);
 u32 func_001bbb50_v(...) asm("func_001bbb50");
@@ -351,7 +351,7 @@ void YS_MISSION_end(u32 a0) {
 
     s32 t7 = *(s32*)(s0 + 716);
     if (t7 >= 0) {
-        func_001969c0((u32)t7);
+        YS__UNITSCRIPT__Stop((u32)t7);
     }
 
     if (*(u32*)(s0 + 72) != 0) {
@@ -385,11 +385,11 @@ s32 YS__OBJ__is_exist(u1baa58_exit::VObj_w1568*);
 void func_001bb630(s32, s32);
 void func_001bc0d0(u1baa58_exit::O_w1568_bb*);
 void func_001d21c0(void*);
-void func_001d5518_x(u1baa58_exit::Q_w1568*, void*, s32) asm("func_001d5518");
-void func_001d7f80(u1baa58_exit::O_w1568_bb*);
+void func_001d5518_x(u1baa58_exit::Q_w1568*, void*, s32) asm("YS__MISSION_CAMERA__start");
+void YS__MISSION__activate_2d(u1baa58_exit::O_w1568_bb*);
 void func_002bc788(void);
 void func_002bc798(void);
-s32 func_001bb090(u1baa58_exit::O_w1568_bb* o)
+s32 YS__MISSION__exec(u1baa58_exit::O_w1568_bb* o)
 {
     using namespace u1baa58_exit;
     func_001d21c0(o->x260);
@@ -397,7 +397,7 @@ s32 func_001bb090(u1baa58_exit::O_w1568_bb* o)
     case 0: {
         VObj_w1568* v = D_0034e948;
         if (func_00197920() && YS__OBJ__is_exist(v) && !v->vt->fn(v)) return 1;
-        if (!(o->flags & 2)) func_001d7f80(o);
+        if (!(o->flags & 2)) YS__MISSION__activate_2d(o);
         o->state = 1;
         break;
     }
@@ -440,7 +440,7 @@ void func_001024a8(void*);
 void func_001bb220(void* t)
 {
     u8* m = D_01d49320_p;
-    if (m && func_001bb090((u1baa58_exit::O_w1568_bb*)m)) return;
+    if (m && YS__MISSION__exec((u1baa58_exit::O_w1568_bb*)m)) return;
     func_001024a8(t);
 }
 }

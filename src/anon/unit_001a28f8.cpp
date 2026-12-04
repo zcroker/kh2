@@ -24,8 +24,8 @@ void func_001a28b8(u32, u8* o) {
 // 001a28f8
 namespace j0 {
 u32 YS__BTLOBJ__reset_tornado(u32, u32, u32, u32) asm("YS__BTLOBJ__reset_tornado");
-u32 func_001a28f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a28f8");
-u32 func_001a28f8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__ACTION_FLYBLOW__end(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ACTION_FLYBLOW__end");
+u32 YS__ACTION_FLYBLOW__end(u32 a0, u32 a1, u32 a2, u32 a3) {
     return YS__BTLOBJ__reset_tornado(a1, a1, a2, a3);
 }
 }  // namespace j0
@@ -45,17 +45,17 @@ static inline f32 vu_len(void* v) {
 extern u8* D_00352130 asm("D_00352130");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
-u32 func_0019fdb0(u8*) asm("func_0019fdb0");
-void func_001a2a18(u8*) asm("func_001a2a18");
-void func_001a2910(u32, u8* o) asm("func_001a2910");
-void func_001a2910(u32, u8* o) {
+u32 YS__ACTION_BLOW__GetLandMotion(u8*) asm("YS__ACTION_BLOW__GetLandMotion");
+void YS__ACTION_FLYBLOW__Break(u8*) asm("YS__ACTION_FLYBLOW__Break");
+void YS__ACTION_FLYBLOW__control(u32, u8* o) asm("YS__ACTION_FLYBLOW__control");
+void YS__ACTION_FLYBLOW__control(u32, u8* o) {
     u8* v = o + 32;
     vu_scale(v, *(f32*)(D_00352130 + 60));
     if (vu_len(v) < *(f32*)(o + 244)) {
         f32 z = 0.0f;
-        YS__MOTION__start_2(o + 320, func_0019fdb0(o), z, z);
+        YS__MOTION__start_2(o + 320, YS__ACTION_BLOW__GetLandMotion(o), z, z);
         func_0017f5e0(o + 320, 0, 0, z, z);
-        func_001a2a18(o);
+        YS__ACTION_FLYBLOW__Break(o);
     }
 }
 }  // namespace j1
@@ -79,8 +79,8 @@ V4 func_001a29f0(u32, u8* o) {
 // 001a2a18
 namespace j2 {
 void func_0016bd60(void*, u32) asm("func_0016bd60");
-void func_001a2a18(u8* p) asm("func_001a2a18");
-void func_001a2a18(u8* p) {
+void YS__ACTION_FLYBLOW__Break(u8* p) asm("YS__ACTION_FLYBLOW__Break");
+void YS__ACTION_FLYBLOW__Break(u8* p) {
     u8* vec = p + 32;
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(vec) : "memory");
     u32 flags = *(u32*)(p + 352);

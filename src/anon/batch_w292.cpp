@@ -29,9 +29,9 @@ s32 func_0015cc80(Fog15c*);  // test_float12_zero_and_bits
 void func_0010a8a8(f32, f32);  // store_global_float_pair
 void func_0010a828(f32, f32);
 void func_0010a7d8(u8, u8, u8);  // store_triple_bytes
-void func_001dd1e8(u8, u8);
-void func_001dd1b0(f32, f32);  // to_1e7018
-void func_001dd1c8(u8, u8, u8);  // to_1e7030_masked
+void ryj__EFFECT__SetFogClamp(u8, u8);
+void ryj__EFFECT__SetFogRange(f32, f32);  // to_1e7018
+void ryj__EFFECT__SetFogColor(u8, u8, u8);  // to_1e7030_masked
 
 void func_0015c500(void);  // 0x0015c500: definition moved into src/anon/unit_0015bab8.cpp
 

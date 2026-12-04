@@ -25,7 +25,7 @@ extern ObjB* D_00361f60;
 void func_001cb8a0();
 void func_001ca910(S*);
 s32 func_001ca9c0(S*);
-s32 func_001cbab0(S*);
+s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(S*);
 f32 func_001cbf50(f32);
 ObjA* func_002d1260();
 f32 cosf(f32);
@@ -52,6 +52,6 @@ static inline __attribute__((always_inline)) f32 nrm(V4* v) {
 
 // Steps a VU0-driven object toward its target vector; on arrival snaps,
 // normalises the offset and switches state.
-s32 func_001cb8c0(S* o);  // 0x001cb8c0: definition moved into src/anon/unit_001ca8e0.cpp
+s32 YS__PRIZEEFFECT_PO__phase_move_po08(S* o);  // 0x001cb8c0: definition moved into src/anon/unit_001ca8e0.cpp
 
 }

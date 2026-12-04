@@ -33,7 +33,7 @@ s32 func_0023aa18(s32);
 s32 func_0023aa38(s32);
 void func_00138c68(u8*, s32, s32);
 void YI__IMAGE__Init(u8*, s32);
-void func_002367c8(u8*);
+void YI__IMAGE__InitLoadImage(u8*);
 u8* func_0028c2c8(s32, s32, s32, s32, s32);
 void func_001396b0(u8*);
 void func_0031ac78(u8*, s32);
@@ -182,7 +182,7 @@ void func_002c44b8(P44b8* p)
                 }
                 u8* o = e2->obj;
                 YI__IMAGE__Init(o, p->ents[sel].has);
-                func_002367c8(o);
+                YI__IMAGE__InitLoadImage(o);
                 o[400] = 1;
                 u8* v = func_0028c2c8(h, (s32)o, 11, -1, 0);
                 *(u8**)(v + 400) = box;

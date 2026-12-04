@@ -92,7 +92,7 @@ u8 func_0019e6e8(void* a, u8* b);  // 0x0019e6e8: definition moved into src/anon
 struct Pool1a1 { u8 d[600]; s32 timer; u8 _25c[12]; };
 struct PoolMgr1a1 { Pool1a1 items[64]; s32 free[64]; s32 nfree; };
 extern PoolMgr1a1 D_01c62fb8;
-void func_001a1840(void*);
+void YS__SHEET__save(void*);
 void YS__SHEET__Free(Pool1a1* p);  // 0x001a17c8: definition moved into src/anon/unit_0019fb70.cpp
 
 struct Obj1ac { void* vt; u8 _4[120]; Obj1ac* next; };
@@ -108,18 +108,18 @@ extern u32 D_0032fca8[];
 
 extern void* D_00351fe4;
 extern u8 D_0036e180[];
-u8* func_001cbc50(void*, void*, void*, u32);
+u8* YS__PRIZE_PO__appear(void*, void*, void*, u32);
 void func_001cba90(void);
-u8* func_001cbeb8(void* a, s32 i);  // 0x001cbeb8: definition moved into src/anon/unit_001ca8e0.cpp
+u8* YS__PRIZE_PO__AppearForPO08(void* a, s32 i);  // 0x001cbeb8: definition moved into src/anon/unit_001ca8e0.cpp
 
 void func_001980d0(void*, u32, u32);
-void func_001dba88(void*);
+void YS__CROWDOBJ__inc_child(void*);
 extern u8 D_00352140[];
 extern u8 D_01d5b9e0[];
 // 001ce3e8: moved to src/anon/unit_001cd660.cpp
-void func_001ce3e8(u8* p, void* a, u32 b);
+void YS__CROWD_EVENT__CROWD_EVENT(u8* p, void* a, u32 b);
 
-void func_001d1678(void*, s32);  // obj_init_28bytes
+void YS__MISSION2D__init(void*, s32);  // obj_init_28bytes
 void func_001d19e8(void*, s32);
 void func_001d16e8(void*, u32, u32);
 extern u8 D_003525c8[];
@@ -131,8 +131,8 @@ void YS__MISSION_COUNT__set(void*, s32);
 
 void func_00321ce8(void*, void*);  // list_unlink_node
 void func_001dc920(void*);
-void func_001e0058(void*);
-void func_001de450(u8* p);  // 0x001de450: definition moved into src/anon/unit_001ddcf0.cpp
+void ryj__PAX__watch(void*);
+void ryj__PAX__kill_all(u8* p);  // 0x001de450: definition moved into src/anon/unit_001ddcf0.cpp
 
 typedef void (*VFnP)(void*);
 struct Obj1e7 { u8 _0[24]; VFnP fn; };
@@ -143,7 +143,7 @@ void sceVu0UnitMatrix(void*);  // vu_store_w_splat
 void sceVu0MulMatrix(void*, void*, void*);
 extern u8* D_01d9e6e0;
 extern u8* D_01d9e6e8;
-void func_001eb0c8(void* unused, f32* s);  // 0x001eb0c8: definition moved into src/anon/unit_001e8ac8.cpp
+void pppChrSclXZMatrix(void* unused, f32* s);  // 0x001eb0c8: definition moved into src/anon/unit_001e8ac8.cpp
 
 void func_001fa950(void*, void*, void*);
 
@@ -161,8 +161,8 @@ s32 func_00234400(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);  // 0x00234400: def
 u8* func_00236ca8(void*, s32);
 
 s32 func_00242a00(void);
-void func_0023d1d0(void);  // set_global_word1
-void func_0023d1e0(void);  // zero_global_d
+void YI__VIBRATION__Enable(void);  // set_global_word1
+void YI__VIBRATION__Disable(void);  // zero_global_d
 s32 func_00242a68(void);
 void func_002b6bc4(s32);
 
@@ -170,7 +170,7 @@ extern void* D_0035ee5c;
 s32 func_002892f8(void*);
 s32 func_0028acc8(void*);
 void func_00288e88(void*);
-void func_00252020(void);  // 0x00252020: definition moved into src/anon/unit_00250fb8.cpp
+void cana_clear_select_items(void);  // 0x00252020: definition moved into src/anon/unit_00250fb8.cpp
 
 void* func_002570a0(u32);
 u16* Tz__CmItem__isSoraOnly(void*);

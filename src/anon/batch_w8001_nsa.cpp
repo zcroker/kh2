@@ -3,7 +3,7 @@ extern "C" {
 void func_00185ed8(u8* p, u32 a1, u32 a2, u32 a3);
 s32 func_001d7ec8(u32);
 void* func_0016a070(u8*);
-s32 func_001afe30(void*);
+s32 YS__VOICE__GetBank(void*);
 extern u8 D_0034e8b8;
 extern u8 D_00350e60;
 

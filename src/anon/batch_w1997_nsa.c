@@ -12,7 +12,7 @@ void func_00239700(void*);
 void ErrorRaise8(void*) asm("_Z10ErrorRaisePv");
 void Image8(void*) asm("_ZN2YI5IMAGEC1Ev");
 void Create8(void*, s32, s32) asm("_ZN2sa9COUNTDOWN6createEib");
-void func_0022c1f8(void*, s32, void*);
+void sa__ROUND_NUMBER__create(void*, s32, void*);
 extern Mgr8* D_00347f80;
 extern u8 D_00347e60[];
 extern u8 D_00347e80[];

@@ -65,8 +65,8 @@ void func_0019ef30(void) {
 // ---- 0019ef60 from src/anon/tiny.cpp
 namespace n0019ef60 {
 extern u32 D_01c62f98 asm("D_01c62f98");
-void func_0019ef60(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0019ef60jjjj");
-void func_0019ef60(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YS__JUMPER__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__JUMPER__FieldInitjjjj");
+void YS__JUMPER__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -149,8 +149,8 @@ namespace n0019f070 {
 struct Mem { u8 b[4]; };
 struct Sel { u8 a, b, c; u8 pad; u16 d, e, f; };
 struct Cmd { s32 f0; u8 b4; u8 p[11]; s32 f10; s32 f14; s32 f18; s32 f1c; };
-void func_001a8bb8(Mem*) asm("func_001a8bb8");
-s32 func_0019f2a8(Cmd*, Sel*) asm("func_0019f2a8");
+void YS__MEMBER__MEMBER(Mem*) asm("YS__MEMBER__MEMBER");
+s32 YS__JUMPER__get_jump_area(Cmd*, Sel*) asm("YS__JUMPER__get_jump_area");
 Mem* func_001a8bd0(s32) asm("func_001a8bd0");
 void func_001a8d40(Mem*, s32) asm("func_001a8d40");
 void func_001d94f8(Mem, Mem*) asm("func_001d94f8");
@@ -164,15 +164,15 @@ void Tz__CampMenu__Start(s32, s32) asm("Tz__CampMenu__Start");
 extern s8 D_01c62fa0 asm("D_01c62fa0");
 extern Mem D_01c62fa8 asm("D_01c62fa8") __attribute__((aligned(4)));
 extern s32 D_01c62f98 asm("D_01c62f98");
-void func_0019f070(Cmd* o, u32 a1) asm("func_0019f070");
-void func_0019f070(Cmd* o, u32 a1) {
+void YS__JUMPER__exec(Cmd* o, u32 a1) asm("YS__JUMPER__exec");
+void YS__JUMPER__exec(Cmd* o, u32 a1) {
     Sel s;
     s32 ff = 0xffff;
     s.a = ff; s.b = ff; s.c = ff;
     s.d = ff; s.e = ff; s.f = ff;
     s32 mode = 0;
     if (D_01c62fa0 == 0) {
-        func_001a8bb8(&D_01c62fa8);
+        YS__MEMBER__MEMBER(&D_01c62fa8);
         D_01c62fa0 = 1;
     }
     u32 fl = 0;
@@ -181,7 +181,7 @@ void func_0019f070(Cmd* o, u32 a1) {
         if (t & 0x4000) fl = (t & ~0x4000) | 0x80000000;
         else fl = t;
     }
-    s32 v = func_0019f2a8(o, &s);
+    s32 v = YS__JUMPER__get_jump_area(o, &s);
     fl |= a1;
     switch (o->f0) {
     case 4:
@@ -239,8 +239,8 @@ static inline void W1965dv3set(W1965dV3* p, s32 v) { p->x = v; p->y = v; p->z = 
 extern W1965dItem D_0032bb00 asm("D_0032bb00");
 s32 func_00181500(s32) asm("func_00181500");
 W1965dItem func_00199718(s32, s32) asm("func_00199718");
-s32 func_0019f2a8(W1965dSrc* s, W1965dItem* out) asm("func_0019f2a8");
-s32 func_0019f2a8(W1965dSrc* s, W1965dItem* out)
+s32 YS__JUMPER__get_jump_area(W1965dSrc* s, W1965dItem* out) asm("YS__JUMPER__get_jump_area");
+s32 YS__JUMPER__get_jump_area(W1965dSrc* s, W1965dItem* out)
 {
     switch (s->type) {
     case 1:
@@ -282,8 +282,8 @@ fail:
 
 // ---- 0019f480 from src/anon/tiny_auto80.cpp (rewritten without volatile, see 0019ee80)
 namespace n0019f480 {
-void func_0019f480(u32* p) asm("_Z13func_0019f480jjjj");
-void func_0019f480(u32* p) {
+void YS__COLLISION_FLAG__clear(u32* p) asm("_Z25YS__COLLISION_FLAG__clearjjjj");
+void YS__COLLISION_FLAG__clear(u32* p) {
     p[0] = 0;
     p[1] = 0;
 }
@@ -291,8 +291,8 @@ void func_0019f480(u32* p) {
 
 // ---- 0019f490 from src/anon/auto200_999.cpp
 namespace n0019f490 {
-void func_0019f490(u32 a0, u32 a1) asm("_Z13func_0019f490jj");
-void func_0019f490(u32 a0, u32 a1) {
+void YS__COLLISION_FLAG__enable(u32 a0, u32 a1) asm("_Z26YS__COLLISION_FLAG__enablejj");
+void YS__COLLISION_FLAG__enable(u32 a0, u32 a1) {
     u32 idx = a1 >> 5;
     u32 mask = 1;
     idx <<= 2;
@@ -515,8 +515,8 @@ extern void* D_01c62fb0 asm("D_01c62fb0");
 s8* func_00105ee8(s32) asm("func_00105ee8");
 struct Res168 { u32 x0; u32 x4; u32* x8; };
 Res168* bar_find_named(void*, s32, s32, s32) asm("bar_find_named");
-u32* func_0019f7d0(s32 idx, s32 id) asm("func_0019f7d0");
-u32* func_0019f7d0(s32 idx, s32 id)
+u32* YS__PLACE__GetElem(s32 idx, s32 id) asm("YS__PLACE__GetElem");
+u32* YS__PLACE__GetElem(s32 idx, s32 id)
 {
     s32 a = D_0032bae0.a;
     if (idx < 0) idx = D_0032bae0.b;
@@ -534,11 +534,11 @@ u32* func_0019f7d0(s32 idx, s32 id)
 
 // ---- 0019f880 from src/anon/tiny_auto80_queue.cpp
 namespace n0019f880 {
-u32 func_0019f7d0(...) asm("func_0019f7d0");
+u32 YS__PLACE__GetElem(...) asm("YS__PLACE__GetElem");
 u32 func_00192048(...) asm("func_00192048");
 u32 func_0019f880() asm("_Z13func_0019f880v");
 u32 func_0019f880() {
-    u32 t7 = func_0019f7d0();
+    u32 t7 = YS__PLACE__GetElem();
     if (t7 == 0) {
         return 0;
     }
@@ -552,10 +552,10 @@ u32 func_0019f880() {
 
 // ---- 0019f8c0 from src/anon/batch_w13.cpp
 namespace n0019f8c0 {
-u8* func_0019f7d0(void) asm("func_0019f7d0");
+u8* YS__PLACE__GetElem(void) asm("YS__PLACE__GetElem");
 u8* func_0019f8c0(void) asm("func_0019f8c0");
 u8* func_0019f8c0(void) {
-    u8* v = func_0019f7d0();
+    u8* v = YS__PLACE__GetElem();
     if (v) {
         u16 t = *(u16*)(v + 2);
         if (t) return v + t;
@@ -569,12 +569,12 @@ namespace n0019f8f8 {
 struct W1753Pair { u32 a; u32 b; };
 struct W1753Sub { u32 w[16]; };
 struct W1753S1 { u32 x0; u32 x4; W1753Pair arr[8]; W1753Sub sub; };
-void func_001c0150(W1753Sub*, u32) asm("func_001c0150");
+void YS__ATTACK_CHECK__ATTACK_CHECK(W1753Sub*, u32) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
 void func_0019f8f8(W1753S1* p, u32 v) asm("func_0019f8f8");
 void func_0019f8f8(W1753S1* p, u32 v) {
     p->x0 = v;
     p->x4 = 0;
-    func_001c0150(&p->sub, v);
+    YS__ATTACK_CHECK__ATTACK_CHECK(&p->sub, v);
     for (int i = 0; i < 8; i++) p->arr[i].b = 0;
 }
 }  // namespace n0019f8f8
@@ -584,12 +584,12 @@ namespace n0019f950 {
 struct W1753Pair { u32 a; u32 b; };
 struct W1753Sub { u32 w[16]; };
 struct W1753S1 { u32 x0; u32 x4; W1753Pair arr[8]; W1753Sub sub; };
-void func_001c0150(W1753Sub*, u32) asm("func_001c0150");
+void YS__ATTACK_CHECK__ATTACK_CHECK(W1753Sub*, u32) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
 void YS__OBJ_ATTACK__OBJ_ATTACK(W1753S1* p, u32 v) asm("YS__OBJ_ATTACK__OBJ_ATTACK");
 void YS__OBJ_ATTACK__OBJ_ATTACK(W1753S1* p, u32 v) {
     p->x0 = v;
     p->x4 = 0;
-    func_001c0150(&p->sub, v);
+    YS__ATTACK_CHECK__ATTACK_CHECK(&p->sub, v);
     for (int i = 0; i < 8; i++) p->arr[i].b = 0;
 }
 }  // namespace n0019f950
@@ -651,7 +651,7 @@ struct W2380Mgr { W2380Ctx* p0; s32 f4; };
 W2380Ent* func_0019fa08(W2380Mgr*, u32, u32) asm("func_0019fa08");
 void func_0018f028(W2380Obj*) asm("func_0018f028");
 W2380Obj* func_001050d8(u32) asm("func_001050d8");
-void func_001a3f08(W2380Obj*, W2380Ctx*, u32, u32, W2380Obj**, s32, u32) asm("func_001a3f08");
+void YS__ATTACK_OBJ__ATTACK_OBJ(W2380Obj*, W2380Ctx*, u32, u32, W2380Obj**, s32, u32) asm("YS__ATTACK_OBJ__ATTACK_OBJ");
 void wtarget_0019fa58(W2380Mgr* m, u32 key, u32 a2, u32 a3, u32 tag) asm("_Z16wtarget_0019fa58jjjj");
 void wtarget_0019fa58(W2380Mgr* m, u32 key, u32 a2, u32 a3, u32 tag) {
     s32 id = tag ? m->f4 : -1;
@@ -663,7 +663,7 @@ void wtarget_0019fa58(W2380Mgr* m, u32 key, u32 a2, u32 a3, u32 tag) {
     m->p0->faa4 = 0;
     e->f0 = tag;
     W2380Obj* n = func_001050d8(0x2e0);
-    func_001a3f08(n, m->p0, a3, key, &e->p4, id, a2);
+    YS__ATTACK_OBJ__ATTACK_OBJ(n, m->p0, a3, key, &e->p4, id, a2);
     e->p4 = n;
     m->f4 = n->f20;
 }
@@ -672,8 +672,8 @@ void wtarget_0019fa58(W2380Mgr* m, u32 key, u32 a2, u32 a3, u32 tag) {
 // ---- 0019fb48 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n0019fb48 {
 extern "C" u32 YS_ATTACK_CHECK_NewComboGroup(u32, u32, u32, u32) asm("_ZN2YS12ATTACK_CHECK13NewComboGroupEv");
-u32 func_0019fb48(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0019fb48jjjj");
-u32 func_0019fb48(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__OBJ_ATTACK__combo_start(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YS__OBJ_ATTACK__combo_startjjjj");
+u32 YS__OBJ_ATTACK__combo_start(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
     r2 = YS_ATTACK_CHECK_NewComboGroup(r4, r5, r6, r7);

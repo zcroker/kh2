@@ -7,10 +7,10 @@ struct W1761Ent64 { u8 d[64]; };
 struct W1761Pool30 { W1761Ent64 e[30]; s32 idx[30]; s32 n; };
 
 extern "C" {
-void func_0021f5d8(void*);
+void KeLnsLp_Init(void*);
 extern u8 D_003590b0;
 
-void func_001fb478(char* a0, s32** a1);  // 0x001fb478: definition moved into src/anon/unit_001fb350.cpp
+void pppKeLnsLpTCon(char* a0, s32** a1);  // 0x001fb478: definition moved into src/anon/unit_001fb350.cpp
 
 extern s32 D_0035e360;
 extern s32 D_0035e368;

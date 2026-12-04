@@ -10,7 +10,7 @@ struct Elem64x30 {
 };
 
 extern "C" {
-s32 func_00242d58(void);
+s32 Tz__Config__isCameraVRev(void);
 extern u64 D_0034a970[];
 void func_001a5e38(void);
 void func_001ba740(void);
@@ -32,7 +32,7 @@ s32 func_001a1540(s32);
 void func_00239bf8(void*, s32);
 void func_001abb78(void*, s32);
 void func_001ad280(void*);
-void func_001c1130(s32);  // copy_record_block_to_table
+void YS__SELECTOR__SetPauseMode(s32);  // copy_record_block_to_table
 void func_0014c9d8(s32);
 extern u8 D_00350a70[];
 extern u8 D_00350a56;
@@ -40,7 +40,7 @@ void func_001c6ee8(void*);
 void* func_001c16f0(void*, void*);
 void* YS__BTLOBJ__Each(void*);
 extern u32 D_0034f240;
-void func_001e7798(void*, void*);
+void pppFree(void*, void*);
 extern void* D_01d9e6e4;
 void func_001e2c00(void*);
 void pppDeleteMng(void*);  // alloc_336_align_171
@@ -107,10 +107,10 @@ void AreaExit(void);  // 0x00169308: definition moved into src/anon/unit_00168aa
 // Replaces every entry's key `key` with `val`.
 void YS__ATTACK__Replace(s32 key, s32 val);  // 0x0018ef98: definition moved into src/anon/unit_0018d050.cpp
 
-s32 func_001a1658(s32 x);  // 0x001a1658: definition moved into src/anon/unit_0019fb70.cpp
+s32 YS__SHEET__AllocPart(s32 x);  // 0x001a1658: definition moved into src/anon/unit_0019fb70.cpp
 
 // Adds n, capping the sub-object's byte counter at 100.
-void func_001a2578(u8* p, s32 n);  // 0x001a2578: definition moved into src/anon/unit_0019fb70.cpp
+void YS__SHEET__add_attack(u8* p, s32 n);  // 0x001a2578: definition moved into src/anon/unit_0019fb70.cpp
 
 // 001abdf0: moved to src/anon/unit_001abb28.cpp
 
@@ -121,7 +121,7 @@ void func_001a2578(u8* p, s32 n);  // 0x001a2578: definition moved into src/anon
 
 bool func_001dc738(u32* p);  // 0x001dc738: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001ea928(u8* a, u8* b);  // 0x001ea928: definition moved into src/anon/unit_001e8ac8.cpp
+void pppVtMimeDes(u8* a, u8* b);  // 0x001ea928: definition moved into src/anon/unit_001e8ac8.cpp
 
 void EFFECT_free(u8*) asm("_ZN3ryj6EFFECT4freeEv");
 void EFFECT_free(u8* e);  // 0x001dc878: definition moved into src/anon/unit_001dbfd8.cpp

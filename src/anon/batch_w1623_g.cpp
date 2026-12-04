@@ -31,7 +31,7 @@ W1623Vec* effect_angle(void*) asm("_ZN3ryj6EFFECT5angleEv");
 void* ryj__PAX__start(void*, s32, s32, s32, s32, s32);
 W1623Vec func_0016b478(f32, W1623Obj*, u32);
 W1623Vec* YS__OBJ__get_pos(W1623Obj*);
-s32 func_001a76c8(W1623Vec*, W1623Vec*, s32);
+s32 YS__BG__GetFootPrintPos(W1623Vec*, W1623Vec*, s32);
 W1623Vec YS__MATH__VectorToAngle(const W1623Vec&);
 // Spawns the effect for a map trigger of the given type: even types aim from the 0x8028 point
 // towards 0x802c, odd types from 0x8029 towards 0x802d; any other type uses the object itself.

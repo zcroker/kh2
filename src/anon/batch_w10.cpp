@@ -9,11 +9,11 @@ void* kn__ModelMulti__getModel(void*, s32);  // list_nth_node_rel
 void* func_0016e920(void*, void*);
 void func_0016f6a0(void*, void*);
 void func_0016adc8(void*, void*);
-void func_001ad990(void*, f32, f32, f32);
-void func_001b1bb8(void*, u32, u32, u32, s32, f32);
+void YS__FADE__start(void*, f32, f32, f32);
+void YS__LIGHT__set_color(void*, u32, u32, u32, s32, f32);
 void* YS__MOTION__get_motion(void);
 void func_0016cc18(void*, void*, void*, void*, s32);
-void func_001a1840(void*);
+void YS__SHEET__save(void*);
 void YS__SHEET__load(void*, s32);
 void YS__BTLOBJ__add_mp(void*, void*);
 void func_001a1990(void*, void*, u8);
@@ -21,17 +21,17 @@ void* func_0016bff0(void*);
 void YS__HISTORY__set(void*, void*);
 void func_001b7f88(void);
 void func_001bdc18(void*);
-void func_001bd5b0(void*, u32, s32);
+void YS__PLAYER_COMMAND__open(void*, u32, s32);
 void func_0016a9a0(void*);  // to_16a950
-void func_001c1428(void*);
-void func_001dba98(void*);
+void YS__MASSEFFECT__MANAGER__exec(void*);
+void YS__CROWDOBJ__dec_child(void*);
 void func_0016b5b8(void*);
 u8* func_001ba158(void);
 void YS__RECOV__Exec(s32);
 void func_001dc9e0(void*);
-void func_001e6cf8(void*);
+void pppPartMngGetCol(void*);
 s32 func_001e2c78(void*);
-void* func_0022c4b8(void);
+void* sa__EVENT__getLayoutFileName(void);
 void func_00170518(void*, s32, s32);
 void func_00234400(void*, s32, void*, void*, void*, void*);
 void func_0023fbc8(void);
@@ -44,7 +44,7 @@ void func_0014aa58(void*, s32, s32);
 void func_00287cc0(s32);
 void func_0026b470(void);
 void Tz__CmEquip__SortEquip(void);
-void func_0026b5a0(s32);
+void Tz__CmEquip__SortItem(s32);
 void* func_002537c8(s32);
 void* func_0023fa08(void*, void*);
 s32 func_00287bc0(void);
@@ -131,7 +131,7 @@ void YS__SHEET__add_mp(u8* p, void* a, u8 b);  // 0x001a1a20: definition moved i
 
 s32 func_001b81e8(void);  // 0x001b81e8: definition moved into src/anon/unit_001b6a50.cpp
 
-s32 func_001bdd20(u8* p);  // 0x001bdd20: definition moved into src/anon/unit_001bc568.cpp
+s32 YS__PLAYER_COMMAND__is_disable_item(u8* p);  // 0x001bdd20: definition moved into src/anon/unit_001bc568.cpp
 
 void YS__FIELD_COMMAND__reset_special_command(u8* p);  // 0x001befa8: definition moved into src/anon/unit_001bc568.cpp
 
@@ -139,7 +139,7 @@ void YS__FIELD_COMMAND__reset_special_command(u8* p);  // 0x001befa8: definition
 void MASSOBJ_OVR_exec(void* o);
 
 // 001ce458: moved to src/anon/unit_001cd660.cpp
-void func_001ce458(u8* p);
+void YS__CROWD_EVENT___OVR_leave_req(u8* p);
 
 void YS__HE_COLOSSEUM__Start(void);  // 0x001d7940: definition moved into src/anon/unit_001d7458.cpp
 
@@ -154,7 +154,7 @@ void func_00222868(void* d, void* s);  // 0x00222868: definition moved into src/
 
 void wtarget_00228420(u32 a, u32 b, u32, u32);  // 0x00228420: definition moved into src/anon/unit_00224780.cpp
 
-void func_0022c508(void);  // 0022c508: moved to src/sasa/event_layout.cpp (linked unit)
+void sa__EVENT__layout_read_set(void);  // 0022c508: moved to src/sasa/event_layout.cpp (linked unit)
 
 void func_002346c0(void* a, void* b, void* c, void* d, void* e);  // 0x002346c0: definition moved into src/anon/unit_002335e8.cpp
 

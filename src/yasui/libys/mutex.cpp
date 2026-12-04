@@ -29,7 +29,7 @@ YS::MUTEX D_00351ec0;
 YS::MUTEX D_00351ec8;
 
 // Clears all three mutexes.
-void func_001c8de0(void) {
+void YS__MUTEX__Init(void) {
     D_00351eb8.clear();
     D_00351ec0.clear();
     D_00351ec8.clear();

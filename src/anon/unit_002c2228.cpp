@@ -694,8 +694,8 @@ extern u8 D_01e2bd40[] asm("D_01e2bd40");
 u32 func_002c3268(Obj54*) asm("func_002c3268");
 void func_0028b4c0(Ent54*, u32) asm("func_0028b4c0");
 void func_0028b4f0(Ent54*, u8*) asm("func_0028b4f0");
-void func_0023f778__84943(Lyt54*, u32) asm("func_0023f778");
-void func_0023f7a8__84943(Lyt54*, Prm54*) asm("func_0023f7a8");
+void Tz__LayMsg__SetLayNum__84943(Lyt54*, u32) asm("Tz__LayMsg__SetLayNum");
+void Tz__LayMsg__SetSeqNum__84943(Lyt54*, Prm54*) asm("Tz__LayMsg__SetSeqNum");
 s32 func_00139d78(void*) asm("func_00139d78");
 void func_00138c10__84943(u8*, s32) asm("func_00138c10");
 void func_002cb0e8(u8*, u8*, f32) asm("func_002cb0e8");
@@ -712,8 +712,8 @@ void func_002c3368(Obj54* o)
         func_0028b4f0(&o->b[i], D_003755b8);
     }
     for (s32 i = 0; i < 9; i++) {
-        func_0023f778__84943(&o->lyt[i], func_002c3268(o));
-        func_0023f7a8__84943(&o->lyt[i], &D_00375638[i]);
+        Tz__LayMsg__SetLayNum__84943(&o->lyt[i], func_002c3268(o));
+        Tz__LayMsg__SetSeqNum__84943(&o->lyt[i], &D_00375638[i]);
     }
     u8* t = (u8*)o + 11872;
     if (func_00139d78(t)) {
@@ -767,8 +767,8 @@ extern u8 D_01e2bd30[] asm("D_01e2bd30");
 u32 func_002c3268__99908(Obj80*) asm("func_002c3268");
 void func_0028b4c0__99908(Ent80*, u32) asm("func_0028b4c0");
 void func_0028b4f0__99908(Ent80*, u8*) asm("func_0028b4f0");
-void func_0023f778__99908(Lyt80*, u32) asm("func_0023f778");
-void func_0023f7a8__99908(Lyt80*, Prm80*) asm("func_0023f7a8");
+void Tz__LayMsg__SetLayNum__99908(Lyt80*, u32) asm("Tz__LayMsg__SetLayNum");
+void Tz__LayMsg__SetSeqNum__99908(Lyt80*, Prm80*) asm("Tz__LayMsg__SetSeqNum");
 s32 func_00139d78(void*) asm("func_00139d78");
 void func_00138c10__99908(u8*, s32) asm("func_00138c10");
 void func_002cb0e8(u8*, u8*, f32) asm("func_002cb0e8");
@@ -785,8 +785,8 @@ void func_002c34d0(Obj80* o)
         func_0028b4f0__99908(&o->b[i], D_003755a8);
     }
     for (s32 i = 0; i < 9; i++) {
-        func_0023f778__99908(&o->lyt[i], func_002c3268__99908(o));
-        func_0023f7a8__99908(&o->lyt[i], &D_00375640[i]);
+        Tz__LayMsg__SetLayNum__99908(&o->lyt[i], func_002c3268__99908(o));
+        Tz__LayMsg__SetSeqNum__99908(&o->lyt[i], &D_00375640[i]);
     }
     u8* t = (u8*)o + 11872;
     if (func_00139d78(t)) {

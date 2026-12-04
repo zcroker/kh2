@@ -6,7 +6,7 @@ struct Slot236 { u8 used; u8 pad[3]; s32 id; s32 count; s32 pad2; s32 x; s32 y; 
 struct Obj236 { u8 pad[0x194]; s32 slotId; };
 extern Slot236 D_0035e440[64] asm("D_0035e440");
 extern s32 D_0035ea40 asm("D_0035ea40");
-s32 func_00236490(Obj236*) asm("func_00236490");
+s32 YI__IMAGE__GetTexSize(Obj236*) asm("YI__IMAGE__GetTexSize");
 void func_00236440(Obj236*, s32, s32) asm("func_00236440");
 void func_002368b0(Obj236*) asm("func_002368b0");
 /*TARGET 00236d98*/
@@ -37,7 +37,7 @@ void func_00236d98(Obj236* obj) {
         }
     }
 
-    n = (func_00236490(obj) * 64 + 0x1fff) / 0x2000;
+    n = (YI__IMAGE__GetTexSize(obj) * 64 + 0x1fff) / 0x2000;
 
     i = 0;
     if (i < 65 - n) {

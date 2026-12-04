@@ -29,7 +29,7 @@ extern f32 D_00349e10;
 extern f32 D_00349e10_b asm("D_00349e10");
 extern Prmfbe0* D_00352130_b asm("D_00352130");
 // Horizontal speed clamp + vertical step on o->vel; returns the scaled velocity.
-V4fbe0 func_0019fbe0(void* unused, Objfbe0* o);  // 0x0019fbe0: definition moved into src/anon/unit_0019fb70.cpp
+V4fbe0 YS__ACTION_BLOW__calc_movement(void* unused, Objfbe0* o);  // 0x0019fbe0: definition moved into src/anon/unit_0019fb70.cpp
 }
 
 extern "C" {
@@ -71,5 +71,5 @@ QVfe88* func_001dc5f8(s32);
 f32* func_001dc670(s32);
 void dk__Octree__getColorInfo(u8*, QVfe88*);
 // Set an object's colour from a lookup (optionally converted to grey).
-void func_001dfe88(u8* o, u8 flag);  // 0x001dfe88: definition moved into src/anon/unit_001deb58.cpp
+void ryj__PAX__MANAGER__set_bg_color(u8* o, u8 flag);  // 0x001dfe88: definition moved into src/anon/unit_001deb58.cpp
 }

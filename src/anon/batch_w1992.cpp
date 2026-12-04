@@ -45,7 +45,7 @@ void func_0031a838(void*);
 void func_00239700(void*);
 void* func_00224870();
 void* func_00224880();
-void func_002294c8(void*, s32, void*, void*);
+void sa__MUSICAL_SCORE__create(void*, s32, void*, void*);
 }
 
 static inline void* w1992_kalloc(u32 n) { Alc228f18* a = D_00347f80->a; return a->vt->alloc(a, n, 0); }

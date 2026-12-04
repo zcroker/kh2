@@ -25,8 +25,8 @@ void func_001a3e70(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z)
     *(u32*)o = (u32)D_00350758;
     if (!(*(*(u8**)(o + 0x28) + 0x12) & 0xa)) *(u32*)(o + 0x24) = *(u32*)(o + 0x10) + 128;
 }
-void func_001a3f08(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z) asm("func_001a3f08");
-void func_001a3f08(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z)
+void YS__ATTACK_OBJ__ATTACK_OBJ(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z) asm("YS__ATTACK_OBJ__ATTACK_OBJ");
+void YS__ATTACK_OBJ__ATTACK_OBJ(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z)
 {
     func_0018d050(o, p, a2, a3, K1a3f08(p), -1, y);
     *(u32*)(o + 0xc4) = z;
@@ -55,8 +55,8 @@ void func_001a3fa0(Obj1a4060* p) asm("func_001a3fa0");
 void func_001a3fa0(Obj1a4060* p) { p->~Obj1a4060(); }
 void func_001a4000(Obj1a4060* p) asm("func_001a4000");
 void func_001a4000(Obj1a4060* p) { p->~Obj1a4060(); }
-void func_001a4060(Obj1a4060* p) asm("func_001a4060");
-void func_001a4060(Obj1a4060* p) {
+void YS__ATTACK_OBJ__dtor(Obj1a4060* p) asm("YS__ATTACK_OBJ__dtor");
+void YS__ATTACK_OBJ__dtor(Obj1a4060* p) {
     p->~Obj1a4060();
     Obj1a4060::operator delete(p);
 }
@@ -310,7 +310,7 @@ struct W1686Magic {
 };
 s32 func_001dc9d0(void*) asm("_ZN3ryj6EFFECT8is_aliveEv");
 W1686Vec* func_001dc5f8(void*) asm("_ZN3ryj6EFFECT3posEv");
-void func_001a48c0(W1686Magic*, W1686Vec*) asm("func_001a48c0");
+void YS__ATTACK_MAGIC__set_pos(W1686Magic*, W1686Vec*) asm("YS__ATTACK_MAGIC__set_pos");
 void func_0018f028(W1686Magic*) asm("_ZN2YS6ATTACK7destroyEv");
 f32 sinf(f32) asm("sinf");
 void func_0018a958(W1686Col*, s32, f32, f32) asm("_ZN2YS9COLLISION4makeEiff");
@@ -354,7 +354,7 @@ void YS__ATTACK_MAGIC__make_work(W1686Magic* self, void* mgr) {
 
     if (self->effect) {
         if (!func_001dc9d0(self->effect)) { func_0018f028(self); return; }
-        func_001a48c0(self, func_001dc5f8(self->effect));
+        YS__ATTACK_MAGIC__set_pos(self, func_001dc5f8(self->effect));
     }
     if (self->time_max > 0.0f) {
         if (!(D_0034f240 & 0x20)) {
@@ -415,8 +415,8 @@ static inline f32 VLength(const Vq& v) {
 }
 struct Trk { u32 _0; u32 flags; u8 _8[216]; Vq cur; Vq prev; };
 extern f32 D_00349e10 asm("D_00349e10");
-void func_001a48c0(Trk* t, Vq* v) asm("func_001a48c0");
-void func_001a48c0(Trk* t, Vq* v) {
+void YS__ATTACK_MAGIC__set_pos(Trk* t, Vq* v) asm("YS__ATTACK_MAGIC__set_pos");
+void YS__ATTACK_MAGIC__set_pos(Trk* t, Vq* v) {
     u32 f = t->flags & 1;
     if (f) {
         t->prev = t->cur;
@@ -435,8 +435,8 @@ void func_001a48c0(Trk* t, Vq* v) {
 
 // 001a49a0 (from anon/batch_w17.cpp)
 namespace n001a49a0 {
-void func_001a49a0(u8* p, u8* a, u8* b) asm("func_001a49a0");
-void func_001a49a0(u8* p, u8* a, u8* b) {
+void YS__ATTACK_MAGIC__set_line(u8* p, u8* a, u8* b) asm("YS__ATTACK_MAGIC__set_line");
+void YS__ATTACK_MAGIC__set_line(u8* p, u8* a, u8* b) {
     u8* d = p + 224;
     if (d != a) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(a) : "$8", "memory");
     d = p + 240;
@@ -447,8 +447,8 @@ void func_001a49a0(u8* p, u8* a, u8* b) {
 
 // 001a49d8 (from anon/tiny_auto80_queue.cpp)
 namespace n001a49d8 {
-void func_001a49d8(f32 a0, f32 a1, u32 a2) asm("func_001a49d8");
-void func_001a49d8(f32 a0, f32 a1, u32 a2) {
+void YS__ATTACK_MAGIC__set_size(f32 a0, f32 a1, u32 a2) asm("YS__ATTACK_MAGIC__set_size");
+void YS__ATTACK_MAGIC__set_size(f32 a0, f32 a1, u32 a2) {
     *(f32*)(a2 + 0x100) = a0;
     if (!(0.0f < a1)) {
         a1 = a0;
@@ -550,8 +550,8 @@ V58e YS__OBJ__get_target_pos(s32) asm("_Z23YS__OBJ__get_target_posjjjj");
 V58e YS__OBJ__get_dir(S58e*) asm("YS__OBJ__get_dir");
 s32 func_00190140(void*) asm("_ZNK2YS6TARGET8is_existEv");
 V58e YS__TARGET__get_pos(void*) asm("YS__TARGET__get_pos");
-V58e* func_001a4b78(V58e* r, O58e* o) asm("func_001a4b78");
-V58e* func_001a4b78(V58e* r, O58e* o) {
+V58e* YS__ATTACK_MAGIC__get_reflect_vector(V58e* r, O58e* o) asm("YS__ATTACK_MAGIC__get_reflect_vector");
+V58e* YS__ATTACK_MAGIC__get_reflect_vector(V58e* r, O58e* o) {
     V58e d;
     if (YS__OBJ__is_exist(o->xc)) {
         *r = YS__OBJ__get_target_pos(o->xc) - o->xe0;
@@ -592,8 +592,8 @@ void func_001a4d70(u8* p, u32 v) { *(u32*)(p + 196) = v; }
 
 // 001a4d78 (from anon/tiny_auto80_queue.cpp)
 namespace n001a4d78 {
-void func_001a4d78(u32 a0, f32 a1, f32 a2, f32 a3) asm("func_001a4d78");
-void func_001a4d78(u32 a0, f32 a1, f32 a2, f32 a3) {
+void YS__ATTACK_MAGIC__set_time(u32 a0, f32 a1, f32 a2, f32 a3) asm("YS__ATTACK_MAGIC__set_time");
+void YS__ATTACK_MAGIC__set_time(u32 a0, f32 a1, f32 a2, f32 a3) {
     *(u32*)(a0 + 0xC8) = 0;
     *(f32*)(a0 + 0xCC) = a1;
     f32 t = *(f32*)(a0 + 0xC8);

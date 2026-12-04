@@ -38,7 +38,7 @@ void dk__Octree__destroy(void);
 void func_00143060(void);
 void func_001538d8(u8);
 void func_0015c4a0(u32);
-void func_001de3d8(void*, u32);
+void ryj__PAX__kill_group(void*, u32);
 void func_00143110(u32);
 void func_00153948(u8);
 void func_0015c450(u32);
@@ -102,7 +102,7 @@ void Map::setHideGroup(u32 g)
     func_00143060();
     func_001538d8(g);
     func_0015c4a0(g);
-    if (D_0034c70c == 1) func_001de3d8(&D_0034c6f0, g);
+    if (D_0034c70c == 1) ryj__PAX__kill_group(&D_0034c6f0, g);
 }
 
 void Map::setVisibleGroup(u32 g)
@@ -153,12 +153,12 @@ s32 func_0015cc80(Fog*) asm("func_0015cc80");
 void func_0010a8a8(f32, f32) asm("func_0010a8a8");
 void func_0010a828(f32, f32) asm("func_0010a828");
 void func_0010a7d8(u8, u8, u8) asm("func_0010a7d8");
-void func_001dd1e8(u8, u8) asm("func_001dd1e8");
-void func_001dd1b0(f32, f32) asm("func_001dd1b0");
-void func_001dd1c8(u8, u8, u8) asm("func_001dd1c8");
+void ryj__EFFECT__SetFogClamp(u8, u8) asm("ryj__EFFECT__SetFogClamp");
+void ryj__EFFECT__SetFogRange(f32, f32) asm("ryj__EFFECT__SetFogRange");
+void ryj__EFFECT__SetFogColor(u8, u8, u8) asm("ryj__EFFECT__SetFogColor");
 void func_001432f0(u8, u8, u8) asm("func_001432f0");
 void func_001611a8(u8, u8, u8) asm("func_001611a8");
-u8* func_001de4b0(void*, s32, u8*) asm("func_001de4b0");
+u8* ryj__PAX__each_group(void*, s32, u8*) asm("ryj__PAX__each_group");
 s32 func_001dc9e0(u8*) asm("func_001dc9e0");
 f32* func_001dc670(u8*) asm("func_001dc670");
 static inline void SetRgba(Rgba* c, s32 r, s32 g, s32 b, s32 a) {
@@ -173,9 +173,9 @@ inline void Fog::update() {
         func_0010a828(near, far);
         func_0010a7d8(r, g, b);
     }
-    func_001dd1e8((s32)min, (s32)max);
-    func_001dd1b0(near, far);
-    func_001dd1c8(r, g, b);
+    ryj__EFFECT__SetFogClamp((s32)min, (s32)max);
+    ryj__EFFECT__SetFogRange(near, far);
+    ryj__EFFECT__SetFogColor(r, g, b);
 }
 void func_0015efa0(u8 r, u8 g, u8 b) asm("func_0015efa0");
 void func_0015efa0(u8 r, u8 g, u8 b)
@@ -215,7 +215,7 @@ void func_0015efa0(u8 r, u8 g, u8 b)
     func_001611a8(r, g, b);
     if (D_0034c70c != 1) return;
     for (s32 i = 0; i < 64; i++) {
-        while ((o = func_001de4b0(&D_0034c6f0, i, o))) {
+        while ((o = ryj__PAX__each_group(&D_0034c6f0, i, o))) {
             if (func_001dc9e0(o)) {
                 f32* col = func_001dc670(o);
                 col[0] = fr;

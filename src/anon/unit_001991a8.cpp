@@ -165,13 +165,13 @@ void func_001994d8(u32 obj, s32 event, s32 arg) {
     s_list.push_front(e);
 }
 
-void func_00199548(void) {
+void YS__SIGNAL__Init(void) {
     s_pool.reset();
     s_list.clear();
     func_00102c18(1, 14500, (void*)func_00199280);
 }
 
-void func_001995b8(u32 a, u32 b) {
+void YS__SIGNAL__Replace(u32 a, u32 b) {
     WATCH* e = 0;
     while ((e = s_list.next(e)) != 0) {
         if (e->obj == a) e->obj = b;

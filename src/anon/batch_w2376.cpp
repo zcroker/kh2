@@ -59,7 +59,7 @@ s32 func_0019c5d0(Part_1dfdb8*);
 Rec_1dfdb8* func_001dc670(s32);
 
 // Store a factor (1, or the left/right part's value when mode 1 is on and the part is usable) into the record.
-void func_001dfdb8(Obj_1dfdb8* o);  // 0x001dfdb8: definition moved into src/anon/unit_001deb58.cpp
+void ryj__PAX__MANAGER__set_obj_fade(Obj_1dfdb8* o);  // 0x001dfdb8: definition moved into src/anon/unit_001deb58.cpp
 // Modulate an RGBA colour by another (128 = 1.0), clamping each channel to 255.
 #define MOD_CH_233708(i) \
     if (((u8*)&m)[i] != 128) { \

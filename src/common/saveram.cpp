@@ -22,7 +22,7 @@ void func_001e0998(void*) asm("func_001e0998");
 void dk__Clock__newGame(void) asm("dk__Clock__newGame");
 void func_00105860(void*, s32) asm("func_00105860");
 void YS__VMCOMMON__NewGame(void) asm("YS__VMCOMMON__NewGame");
-void func_0023d3d0(void) asm("func_0023d3d0");
+void Tz__MenuCommon__NewGame(void) asm("Tz__MenuCommon__NewGame");
 struct Q { u32 w[4]; u8 b; };
 void SAVERAM__Init(u8* p) asm("SAVERAM__Init");
 void SAVERAM__Init(u8* p) {
@@ -53,7 +53,7 @@ void SAVERAM__Init(u8* p) {
     dk__Clock__newGame();
     func_00105860(p, 1);
     YS__VMCOMMON__NewGame();
-    func_0023d3d0();
+    Tz__MenuCommon__NewGame();
 }
 }  // namespace n00105748
 

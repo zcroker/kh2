@@ -72,7 +72,7 @@ struct O193038 {
 void YS__OBJ__calc_bounding_box(O193038*);
 f32 func_00194690(O193038*);
 void func_0016a070(O193038*);
-s32 func_0019bad8(O193038*);
+s32 YS__OBJ__is_hit_bg(O193038*);
 f32 func_00184a90(O193038*);
 s32 func_001bfda0(void*, Rgba193038*);
 s32 YS__OBJ__is_mirror(O193038*);

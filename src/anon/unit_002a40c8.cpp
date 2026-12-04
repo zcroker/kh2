@@ -282,12 +282,12 @@ u32 JmTreasure_isEnableNavi(const void* entry) {
 
 // 002a43d0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002a43d0 {
-u32 func_001d9d48(u32, u32, u32, u32) asm("_Z13func_001d9d48jjjj");
+u32 YS__JIGSAW__is_get(u32, u32, u32, u32) asm("_Z18YS__JIGSAW__is_getjjjj");
 /*TARGET 002a43d0*/
 u32 func_002a43d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002a43d0jjjj");
 u32 func_002a43d0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call4_001d9d48)(u32, u32, u32, u32) = func_001d9d48;
+    u32 (*fp_call4_001d9d48)(u32, u32, u32, u32) = YS__JIGSAW__is_get;
     r2 = fp_call4_001d9d48(r4, r5, r6, r7);
     return r2;
 }
@@ -330,7 +330,7 @@ void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32) asm("func_0028d8c0");
 void func_00139620(u8*) asm("func_00139620");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c68(u8*, u32, u32) asm("func_00138c68");
-void func_00275980(s32, u8*) asm("func_00275980");
+void Tz__Jiminy__CreateCursor(s32, u8*) asm("Tz__Jiminy__CreateCursor");
 void func_002759e8(u8*) asm("func_002759e8");
 s32 func_002a4990(s32) asm("func_002a4990");
 void func_00138c10(u8*, u32) asm("func_00138c10");
@@ -354,7 +354,7 @@ void func_002a4470(void) {
     func_00139620(o);
     func_0028dcc0(o, x);
     func_00138c68(o, t0, t1);
-    func_00275980(0, o);
+    Tz__Jiminy__CreateCursor(0, o);
     func_002759e8(o);
     u8* g = D_0035f5e4;
     if (!g[func_002a4990(-1) * 8 + 4096]) func_00138c10(o, 66);

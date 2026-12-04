@@ -13,7 +13,7 @@ void func_0028f4d8(s32, s32, s32);
 u8* func_00256b68(s32);
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32);
 void func_002817d8(s32, u32, u32, u32, s32, u8*, s32);
-void func_002634d8(s32);
+void Tz__CmItem__GetItemInfo(s32);
 s32 func_00257130(void);
 s32 func_00281f18(s32);
 void Tz__Select__SetItem(u32, s32, u32, u32, u32, s32, s16*, s16*);
@@ -45,13 +45,13 @@ void func_0028b248(u32, s32);
 s32 func_0028af88(u32);
 void func_0028af18(u32, s32);
 void func_0025f7d8(void);
-void func_00262820(void);
+void Tz__CmItem__UpdateListMess(void);
 void Tz__CmItem__DrawUpdate(void);
 void func_00257708(s32);
 s32 func_00262650(void);
-void func_002623c8(void);
+void Tz__CmItem__CreateCategory(void);
 void func_00287cc0(s32);
 
-void func_0025ffd0(void);  // 0x0025ffd0: definition moved into src/anon/unit_0025f6b8.cpp
+void Tz__CmItem__SetupStock(void);  // 0x0025ffd0: definition moved into src/anon/unit_0025f6b8.cpp
 
 }

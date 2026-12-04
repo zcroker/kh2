@@ -93,7 +93,7 @@ void YS__trap_area_setjump(U32x* p);  // 0x00173008: definition moved into src/a
 s32 YS__OBJ__is_exist(u32);
 u32 func_0016a070(void*);
 s32 func_001afe70(u32, u32, u32, u32*);
-void func_00198630(void*, s32, u32);
+void YS__STDOBJ___OVR_voice(void*, s32, u32);
 
 // 00176cd0: moved to src/yasui/libys/party.cpp
 
@@ -135,7 +135,7 @@ extern u32 D_01c62148[19];
 
 static inline bool hasValue8(u8* r) { return r && *(u32*)(r + 8); }
 
-void func_00199688(void);  // 0x00199688: definition moved into src/anon/unit_00199688.cpp
+void YS__SOUNDINFO__Init(void);  // 0x00199688: definition moved into src/anon/unit_00199688.cpp
 
 struct LNode { u8 pad[12]; LNode* next; };
 extern LNode* D_01c6cb20;
@@ -143,7 +143,7 @@ void func_001a5d48(LNode*);
 void func_00105110(void*);
 struct Ent44 { u32 w0; u8 pad[40]; };
 extern Ent44 D_0035080c[6];
-void func_001de450(Ent44*);
+void ryj__PAX__kill_all(Ent44*);
 
 // 001a5e38: moved to src/yasui/libys/magic.cpp
 
@@ -155,7 +155,7 @@ void YS__BTLNPC__BTLNPC(u8* p, u32 a1, u32 a2);  // 0x001b3a90: definition moved
 
 s32 func_0018a550(void*, u32);  // state_dispatch_0_1_3
 
-void* func_001b7998(s32* p, u32 a1);  // 0x001b7998: definition moved into src/anon/unit_001b6a50.cpp
+void* YS__OBJCLSN__check_collision(s32* p, u32 a1);  // 0x001b7998: definition moved into src/anon/unit_001b6a50.cpp
 
 s32 func_001bb4a0(u32);
 u8* func_001bbcb0(void);
@@ -170,7 +170,7 @@ void func_001db8b8(void*, LItem*);
 
 // Unlink n from its owner's list.
 // 001c1808: moved to src/anon/unit_001c0638.cpp
-void func_001c1808(LItem* n);
+void YS__MASSEFFECT__dtor(LItem* n);
 
 void func_002beb28(void);
 void YS__PARTRAM__pop_weapon(u32, u32);
@@ -197,7 +197,7 @@ u32 func_00222898(void* out, void* m, void* v);  // 0x00222898: definition moved
 
 u32* func_00227a28(u32);
 void func_002ff2e8(void*, u32);
-u32 func_0022e188(u32);
+u32 sa__EVENT__getPaxFileName(u32);
 u32 func_00227870(u32, void*, u32);
 void YS__FILE__ReadBack(u32, u32, void*, void*);
 void func_0022e160(void);
@@ -209,7 +209,7 @@ u32* func_00227d10(s16);
 u32 func_0016f000(u32, void*, f32);
 void func_00233280(u32);
 
-void func_00233410(u8* p);  // 0x00233410: definition moved into src/anon/unit_00232f08.cpp
+void sa__EVENT__set_seq_save_point(u8* p);  // 0x00233410: definition moved into src/anon/unit_00232f08.cpp
 
 void YI__SPRITE__SetDirextUV(u8* p, u16* a, u16* b);  // 0x00239558: definition moved into src/anon/unit_002384f8.cpp
 
@@ -227,7 +227,7 @@ struct Ent36 { u8 pad[32]; s8 ids[4]; };
 extern Ent36 D_00371d90[];
 s32 func_001a6d08(s32);
 
-s32 func_00249480(s32 idx);  // 0x00249480: definition moved into src/anon/unit_00247ff0.cpp
+s32 Tz__MUMI__SelCheck(s32 idx);  // 0x00249480: definition moved into src/anon/unit_00247ff0.cpp
 
 s32 func_002576d0(void);
 s32 func_00139d78(void*);
@@ -266,7 +266,7 @@ u32 func_002bb510(u8* p);  // 0x002bb510: definition moved into src/anon/unit_00
 void func_002edfd8(void*, void*);  // list_unlink_and_clear
 s32 func_002be5b8(void*);
 void func_0015f548(void);
-void func_001c8e90(void);
+void YS__DARKNESS__Init(void);
 void func_002be9b0(void);
 
 void worldmap__Libretto__leaveObj(u8* p, s32 i);  // 0x002be0b0: definition moved into src/anon/unit_002be020.cpp

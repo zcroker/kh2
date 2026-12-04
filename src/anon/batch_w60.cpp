@@ -68,7 +68,7 @@ f32* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
 void func_00167658(void*, s32);
 u64 pad_remap_port(void*);
 void pad_update_button_state(void*, u64);
-void func_001b2210(void*, void*, f32, f32);
+void YS__OBJ__prepare_hop(void*, void*, f32, f32);
 void YS__MOTION__start_2(void*, s32, f32, f32);
 s32 YS__BTLOBJ___OVR_is_star(void*);
 s32 func_00197e40(void);
@@ -88,17 +88,17 @@ void func_001991a8(s32, s32);
 void func_001dc978(void*, f32);
 void* func_0017df58(s32);
 void* func_0016a070(void*);
-s32 func_001c9958(void*, void*);  // state_pair_check
+s32 YS__SACRIFICE__CheckForm(void*, void*);  // state_pair_check
 void func_001c9780(void*, f32);
 u8* func_001c16f0(void*, void*);
 void YS__PRIZEEFFECT__get(void*, void*, s32);
 s32 YS__LINK_FLAG__is_ok(void*);
 s32 func_001d58f0(void*);
-void func_001d5800(void*);
+void YS__LINK_FLAG__FLAG__set(void*);
 void YS__ITEM__Get(u16, s32, s32);
 f32 sceVu0InnerProduct(void*);  // vec3_dot
 void sceVu0Normalize(void*, void*);  // vec4_normalize
-void func_0021fe08(void*, u32);
+void KeLnsCrn_SetShp(void*, u32);
 s32 func_00257070(s32);
 u8* func_00281180(u32, s32);
 u8* func_002859a0(void);
@@ -186,7 +186,7 @@ void YS__SACRIFICE__StartForm(void* p);  // 0x001c9860: definition moved into sr
 void PrizeTrGetAll(void* o) asm("_ZN2YS8PRIZE_TR6GetAllEPNS_6BTLOBJE");
 void PrizeTrGetAll(void* o);  // 0x001d29c8: definition moved into src/anon/unit_001d2810.cpp
 
-void func_001d5960(void* p);  // 0x001d5960: definition moved into src/anon/unit_001d4f40.cpp
+void YS__LINK_FLAG__exec(void* p);  // 0x001d5960: definition moved into src/anon/unit_001d4f40.cpp
 
 void func_001d9630(u16* p, s32 n);  // 0x001d9630: definition moved into src/anon/unit_001d7458.cpp
 

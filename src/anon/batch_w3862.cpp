@@ -40,7 +40,7 @@ void Tz__MenuCursor__SetType(s32, s32);
 s32 func_0028cf10(s32);
 void Tz__LightCur__Create(W3862LightCur*, s32, s32, s32, W3862Layout*, u16*, s32);
 void func_0028d660(W3862LightCur*, s32);
-void func_0025f430(W3862Select*, u32, s32);
+void Tz__CmLoad__DrawSelector(W3862Select*, u32, s32);
 
 static inline s32 W3862_UseSubCursor(W3862Select* sel) {
     if (sel != D_0035f64c && sel_isCreated(D_0035f64c)) return 1;

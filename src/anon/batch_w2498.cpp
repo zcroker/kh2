@@ -1,4 +1,4 @@
-// func_0022c1f8: init three sub-objects from a2 and lay them out (x/y from a2+0x18 helpers).
+// sa__ROUND_NUMBER__create: init three sub-objects from a2 and lay them out (x/y from a2+0x18 helpers).
 #include "../common/types.h"
 struct Sub {
     u8 pad0[0x18];
@@ -33,6 +33,6 @@ void func_00139598(Sub*);
 s32 func_0023aa98(void*);
 void func_00138c68(Sub*, s32, s32);
 
-void func_0022c1f8(Obj* self, void* a1, u8* a2);  // 0022c1f8: moved to src/sasa/event_countdown.cpp (linked unit)
+void sa__ROUND_NUMBER__create(Obj* self, void* a1, u8* a2);  // 0022c1f8: moved to src/sasa/event_countdown.cpp (linked unit)
 
 }

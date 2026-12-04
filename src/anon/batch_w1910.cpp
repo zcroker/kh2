@@ -36,7 +36,7 @@ union TU { Tbl* p; s16 h; u8 c; };
 extern TU D_0035f5e4;
 s32 func_00276c18(void);
 void func_002fde18(void*, s32, s32);
-Ent* func_001d9e30(Ent*);
+Ent* YS__JIGSAW__Each(Ent*);
 s32 func_001d9d88(Ent*);
 s32 func_002a43d0(Ent*);
 u8 Tz__Jiminy__AreaWorld2JmWorld(u8);

@@ -21,7 +21,7 @@ extern u8 D_003637e0[];
 extern f32 D_00349e10;
 void func_002edf28(u8*);
 void YS__OBJDATA__clear(u8*);
-void func_001a92d8(u8*, u32, s32);
+void YS__OBJDATA__set(u8*, u32, s32);
 void kn__Projection__Projection(u8*);
 void func_00108698(u8*);
 void** func_001a93e8(u8*);
@@ -73,7 +73,7 @@ static inline void ViewInit(u8* p, u32 a, u32 b) {
     *(u32*)(p + 36) = 0;
     *(u32*)p = (u32)D_00363860;
     YS__OBJDATA__clear(p + 44);
-    func_001a92d8(p + 44, b, 0);
+    YS__OBJDATA__set(p + 44, b, 0);
     kn__Projection__Projection(p + 80);
     func_00108698(p + 400);
     func_002eeee8((Seq2ee8a8*)(p + 456), p);

@@ -20,7 +20,7 @@ extern V16 D_01d9e6f0 asm("D_01d9e6f0");
 void sceVu0ApplyMatrix(V16*, V16*, V16*) asm("sceVu0ApplyMatrix");
 void sceVu0CopyVector(V16*, V16*) asm("sceVu0CopyVector");
 // memcpy16
-void func_002226b8(V16*, V16*) asm("func_002226b8");
+void KeVu0CopyVecXYZ(V16*, V16*) asm("KeVu0CopyVecXYZ");
 /*TARGET 001fe8d8*/
 void func_001fe8d8(A0* a, A1* b, A2* c) asm("func_001fe8d8");
 void func_001fe8d8(A0* a, A1* b, A2* c)
@@ -44,7 +44,7 @@ void func_001fe8d8(A0* a, A1* b, A2* c)
         sceVu0ApplyMatrix(&e->arr[e->cur], &D_01d9e6f0, &D_01d9e6e8->f64);
         e->arr[e->cur].w = 1.0f;
     } else {
-        func_002226b8(&e->arr[e->cur], &D_01d9e6e8->f64);  // vec3_copy
+        KeVu0CopyVecXYZ(&e->arr[e->cur], &D_01d9e6e8->f64);  // vec3_copy
     }
     {
         T1* t = ((U4*)((u8*)D_01d9e6e4->f20 + (b->f4 << 3)))->t;

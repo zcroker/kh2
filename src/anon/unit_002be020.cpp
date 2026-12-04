@@ -55,7 +55,7 @@ typedef void (*VFn)(void*);
 void func_002edfd8(void*, void*) asm("func_002edfd8");
 s32 func_002be5b8(void*) asm("func_002be5b8");
 void func_0015f548(void) asm("func_0015f548");
-void func_001c8e90(void) asm("func_001c8e90");
+void YS__DARKNESS__Init(void) asm("YS__DARKNESS__Init");
 void func_002be9b0(void) asm("func_002be9b0");
 void worldmap__Libretto__leaveObj(u8* p, s32 i) asm("worldmap__Libretto__leaveObj");
 void worldmap__Libretto__leaveObj(u8* p, s32 i) {
@@ -67,7 +67,7 @@ void worldmap__Libretto__leaveObj(u8* p, s32 i) {
     }
     if (!func_002be5b8(p)) {
         func_0015f548();
-        func_001c8e90();
+        YS__DARKNESS__Init();
         func_002be9b0();
     }
 }
@@ -626,7 +626,7 @@ extern u8 D_00361898 asm("D_00361898");
 struct W230Z { char p[0x4c]; f32 f; };
 extern W230Z* D_00352130 asm("D_00352130");
 void func_002be6f0(void) asm("func_002be6f0");
-void func_001c8e90(void) asm("func_001c8e90");
+void YS__DARKNESS__Init(void) asm("YS__DARKNESS__Init");
 void* func_002c6218(void) asm("func_002c6218");
 void func_002c6190(void*) asm("func_002c6190");
 void* func_001050d8(int) asm("func_001050d8");
@@ -641,7 +641,7 @@ void func_002bea88(void) {
   D_00361898 = 1;
   f32 k = 4.0f;
   func_002be6f0();
-  func_001c8e90();
+  YS__DARKNESS__Init();
   func_002c6190(func_002c6218());
   worldmap__RootWindow__RootWindow(func_001050d8(160));
   func_00191bf0(k);

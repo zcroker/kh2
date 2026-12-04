@@ -409,9 +409,9 @@ extern MapColor D_004f3700 asm("D_004f3700");
 void func_0010a8a8(f32, f32) asm("func_0010a8a8");
 void func_0010a828(f32, f32) asm("func_0010a828");
 void func_0010a7d8(u8, u8, u8) asm("func_0010a7d8");
-void func_001dd1e8(u8, u8) asm("func_001dd1e8");
-void func_001dd1b0(f32, f32) asm("func_001dd1b0");
-void func_001dd1c8(u8, u8, u8) asm("func_001dd1c8");
+void ryj__EFFECT__SetFogClamp(u8, u8) asm("ryj__EFFECT__SetFogClamp");
+void ryj__EFFECT__SetFogRange(f32, f32) asm("ryj__EFFECT__SetFogRange");
+void ryj__EFFECT__SetFogColor(u8, u8, u8) asm("ryj__EFFECT__SetFogColor");
 static inline void SetRgba(Rgba* c, s32 r, s32 g, s32 b, s32 a) {
     c->r = r;
     c->g = g;
@@ -422,9 +422,9 @@ inline void Fog::apply() {
     func_0010a8a8(min, max);
     func_0010a828(near, far);
     func_0010a7d8(r, g, b);
-    func_001dd1e8((s32)min, (s32)max);
-    func_001dd1b0(near, far);
-    func_001dd1c8(r, g, b);
+    ryj__EFFECT__SetFogClamp((s32)min, (s32)max);
+    ryj__EFFECT__SetFogRange(near, far);
+    ryj__EFFECT__SetFogColor(r, g, b);
 }
 s32 func_0015cc80(Fog*) asm("func_0015cc80");
 inline void Fog::update() {
@@ -433,9 +433,9 @@ inline void Fog::update() {
         func_0010a828(near, far);
         func_0010a7d8(r, g, b);
     }
-    func_001dd1e8((s32)min, (s32)max);
-    func_001dd1b0(near, far);
-    func_001dd1c8(r, g, b);
+    ryj__EFFECT__SetFogClamp((s32)min, (s32)max);
+    ryj__EFFECT__SetFogRange(near, far);
+    ryj__EFFECT__SetFogColor(r, g, b);
 }
 }  // namespace nfog
 

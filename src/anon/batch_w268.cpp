@@ -7,7 +7,7 @@ extern s32 func_002891e8(void*);
 extern void func_002890e0(void*, s32, s32, s32, s32);
 extern void func_00289038(void*, s32, s32, s32, s32, s32, s32);
 extern void func_0023f070(void*, s32, s32);
-extern void func_0024c898(void);
+extern void hbte_mark_current_seen(void);
 extern s32 func_0028d008(s32);
 extern s32 func_002891d0(void*);
 extern void Tz__MenuCursor__SetParent(s32, s32);  // record408_set_and_refresh
@@ -19,7 +19,7 @@ extern void* D_0035edb8;
 extern void* D_0035edc0;
 extern W268E36 D_00372030[];
 extern W268E36 D_003720a0[];
-extern void func_00250998(void);
+extern void lmmu_mark_current_seen(void);
 extern W268E6 D_00372448[];
 extern void* D_0035ee44;
 extern void* D_0035ee4c;
@@ -68,14 +68,14 @@ struct W268Item;
 struct W268Owner { W268Desc* desc; W268Item* last; u8 pad8[4]; u16 count; };
 struct W268Item { W268Item* next; u8 p4[4]; W268Owner* owner; s32 f0c; u8 p10[0x80]; s32 f90; s32 f94; u8 p98[4]; u8 b9c; u8 b9d; u8 b9e; };
 struct W268Mgr { u8 pad[0x74]; W268Item* head; };
-W268Item* func_001e7698(void*, s32*);  // alloc_aligned16
+W268Item* pppAlloc(void*, s32*);  // alloc_aligned16
 void func_001e79f0(W268Item*);
 static inline void assert_fail_1e7a98(const char* e, const char* f, s32 l) {
     func_002fdfc8(D_0036ef58, e);  // device_vprintf_va
     func_002fdfc8(D_0036ef98, f, l);  // device_vprintf_va
     asm volatile("break");
 }
-W268Item* func_001e7a98(W268Mgr* mgr, W268Owner* own);  // 0x001e7a98: definition moved into src/anon/unit_001e0cb8.cpp
+W268Item* pppCreatePObject(W268Mgr* mgr, W268Owner* own);  // 0x001e7a98: definition moved into src/anon/unit_001e0cb8.cpp
 
 extern void* D_0035f638;
 extern u8* D_0035f634;

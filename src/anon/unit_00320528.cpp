@@ -21,7 +21,7 @@
 namespace n00320528 {
 void func_001ddd10(void*) asm("func_001ddd10");
 void func_00320400(void*) asm("func_00320400");
-void func_001d1678(void*, s32) asm("func_001d1678");
+void YS__MISSION2D__init(void*, s32) asm("YS__MISSION2D__init");
 void func_001d1fa8(void*) asm("func_001d1fa8");
 void func_001d4d28(void*) asm("func_001d4d28");
 extern u8 D_003525c8[] asm("D_003525c8");
@@ -29,7 +29,7 @@ extern u8 D_003525a8[] asm("D_003525a8");
 extern u8 D_00352588[] asm("D_00352588");
 extern u8 D_00352560[] asm("D_00352560");
 extern u8 D_00352858[] asm("D_00352858");
-static inline void c320528_B(u8* p) { *(u32*)(p + 4) = 0; *(u32*)(p + 8) = 0; *(void**)p = D_003525c8; func_00320400(p + 0xc); func_001d1678(p, -1); }
+static inline void c320528_B(u8* p) { *(u32*)(p + 4) = 0; *(u32*)(p + 8) = 0; *(void**)p = D_003525c8; func_00320400(p + 0xc); YS__MISSION2D__init(p, -1); }
 /*TARGET 00320528*/
 // Constructor: zeroes fields, builds the embedded sub-objects at +0xbc, +0xe8 (x3), +0x190 (x3), +0x22c and +0x260.
 // The +0x5c/+0x78/+0x94/+0xb0 and +0x22c members are pointer-typed (their alias set fixes the store order).
@@ -51,13 +51,13 @@ void __sti___11_mission_cpp_fcee223a(u8* p) {
     *(void**)(p + 0x94) = 0;
     *(void**)(p + 0xb0) = 0;
     *(u32*)(p + 0xc4) = 0;
-    func_00320400(q + 0xc); func_001d1678(q, -1); }
+    func_00320400(q + 0xc); YS__MISSION2D__init(q, -1); }
     *(void**)(p + 0xbc) = D_003525a8;
     { u8* q = p + 0xe8; s32 i = 2; do { c320528_B(q); *(void**)q = D_00352588; *(u32*)(q + 0x30) = 0; i--; q += 0x38; } while (i != -1); }
     { u8* q = p + 0x190; s32 i = 2; do { c320528_B(q); *(void**)q = D_00352560; *(u32*)(q + 0x30) = 0; i--; q += 0x34; } while (i != -1); }
     u8* q;
     q = p + 0x22c;
-    *(u32*)(p + 0x234) = 0; *(void**)(q + 4) = 0; *(void**)q = D_003525c8; func_00320400(q + 0xc); func_001d1678(q, -1); *(void**)(p + 0x22c) = D_00352858;
+    *(u32*)(p + 0x234) = 0; *(void**)(q + 4) = 0; *(void**)q = D_003525c8; func_00320400(q + 0xc); YS__MISSION2D__init(q, -1); *(void**)(p + 0x22c) = D_00352858;
     q = p + 0x260;
     func_001d1fa8(q);
     *(u32*)(p + 0x2d0) = 0;
@@ -293,14 +293,14 @@ void func_003208a8(u32 a0, u32 a1) { UNLINK_BODY(36) }
 
 // 00320908 (gap; copy of 0x00320938, was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00320908 {
-u32 func_001c1df8(u32, u32, u32, u32) asm("_Z13func_001c1df8jjjj");
+u32 YS__ACTION_TORNADO__CalcMovement(u32, u32, u32, u32) asm("_Z32YS__ACTION_TORNADO__CalcMovementjjjj");
 /*TARGET 00320908*/
 u32 func_00320908(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00320908");
 u32 func_00320908(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r5 = r6;
     r16 = r4;
-    r2 = func_001c1df8(r4, r5, r6, r7);
+    r2 = YS__ACTION_TORNADO__CalcMovement(r4, r5, r6, r7);
     r2 = r16;
     return r2;
 }
@@ -308,14 +308,14 @@ u32 func_00320908(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00320938 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00320938 {
-u32 func_001c1df8(u32, u32, u32, u32) asm("_Z13func_001c1df8jjjj");
+u32 YS__ACTION_TORNADO__CalcMovement(u32, u32, u32, u32) asm("_Z32YS__ACTION_TORNADO__CalcMovementjjjj");
 /*TARGET 00320938*/
 u32 func_00320938(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00320938jjjj");
 u32 func_00320938(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r5 = r6;
     r16 = r4;
-    r2 = func_001c1df8(r4, r5, r6, r7);
+    r2 = YS__ACTION_TORNADO__CalcMovement(r4, r5, r6, r7);
     r2 = r16;
     return r2;
 }
@@ -337,7 +337,7 @@ void func_00320968(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -365,7 +365,7 @@ void func_003209e8(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -381,7 +381,7 @@ void func_003209e8(u32 self) {
 // 00320a70 (gap; copy of 0x00319fb0, was src/anon/auto200_999.cpp)
 namespace n00320a70 {
 void func_001b0188(u32) asm("_Z13func_001b0188j");
-void func_001d5718(u32) asm("_Z13func_001d5718j");
+void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
 void func_0016a358(u32) asm("_Z13func_0016a358j");
 extern u32 D_003503e0 asm("D_003503e0");
 extern u32 D_00350e48 asm("D_00350e48");
@@ -401,7 +401,7 @@ void func_00320a70(u32 self) {  // big_obj_dtor
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -429,7 +429,7 @@ void func_00320af0(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -561,7 +561,7 @@ void func_00320cb8(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -588,7 +588,7 @@ void func_00320d30(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -616,7 +616,7 @@ void func_00320da8(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -643,7 +643,7 @@ void func_00320e20(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -671,7 +671,7 @@ void func_00320e98(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -699,7 +699,7 @@ void func_00320f18(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -750,7 +750,7 @@ void func_00320fa8(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -846,7 +846,7 @@ void func_003211c0(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -874,7 +874,7 @@ void func_00321240(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -892,7 +892,7 @@ namespace n003212c8 {
 extern u32 D_003521e0 asm("D_003521e0");
 extern u32 D_0034e8b8 asm("D_0034e8b8");
 extern u32 D_0034ee08 asm("D_0034ee08");
-void func_001d5718(u32) asm("func_001d5718");
+void YS__SINGLETON_SE__dtor(u32) asm("YS__SINGLETON_SE__dtor");
 void func_00319f88(u32) asm("func_00319f88");
 void YS__OBJ_ATTACK__clear(u32) asm("YS__OBJ_ATTACK__clear");
 void func_001c0248(u32) asm("func_001c0248");
@@ -903,7 +903,7 @@ void func_003212c8(u32 self) asm("func_003212c8");
 void func_003212c8(u32 self) {
     u32 s16 = self;
     *(u32*)s16 = (u32)&D_003521e0;
-    func_001d5718(s16 + 2932);
+    YS__SINGLETON_SE__dtor(s16 + 2932);
     *(u32*)s16 = (u32)&D_0034e8b8;
     func_00319f88(s16 + 2824);
     *(u32*)s16 = (u32)&D_0034ee08;
@@ -922,7 +922,7 @@ void func_00321338(u32 self) asm("_Z13func_00321338j");
 void func_00321338(u32 self) {
     u32 s16 = self;
     *(u32*)s16 = addr_D_003521e0();
-    func_001d5718(s16 + 2932);  // list_free_nodes
+    YS__SINGLETON_SE__dtor(s16 + 2932);  // list_free_nodes
 
     *(u32*)s16 = addr_D_0034e8b8();
     func_00319f88(s16 + 2824);

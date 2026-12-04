@@ -39,8 +39,8 @@ void func_00198b88(void) {
 }
 }
 
-EVENT88* ctarget_00198bd0(s32 a, s32 b) asm("_Z16ctarget_00198bd0jjjj");
-EVENT88* ctarget_00198bd0(s32 a, s32 b) {
+EVENT88* YS__SIGNAL_HOOK__Search(s32 a, s32 b) asm("_Z23YS__SIGNAL_HOOK__Searchjjjj");
+EVENT88* YS__SIGNAL_HOOK__Search(s32 a, s32 b) {
     EVENT88* best = 0;
     EVENT88* e;
     for (e = D_01c61b48; (s32)e < (s32)(D_01c61b48 + 16); e++) {
@@ -68,7 +68,7 @@ EVENT88* func_00198c28(s32 a, s32 b) {
 }
 
 s32 func_00198cb8(s32 a, s32 b) {
-    EVENT88* e = ctarget_00198bd0(a, b);
+    EVENT88* e = YS__SIGNAL_HOOK__Search(a, b);
     s32 r;
     if (e != 0) {
         YS__SIGNAL_HOOK__exec(e);
@@ -80,11 +80,11 @@ s32 func_00198cb8(s32 a, s32 b) {
 }
 
 bool func_00198d00(s32 a, s32 b) {
-    return ctarget_00198bd0(a, b) != 0;
+    return YS__SIGNAL_HOOK__Search(a, b) != 0;
 }
 
 s32 func_00198d20(s32 a) {
-    EVENT88* e = ctarget_00198bd0(a, -1);
+    EVENT88* e = YS__SIGNAL_HOOK__Search(a, -1);
     s32 r = -1;
     if (e) r = e->f14;
     return r;

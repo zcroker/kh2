@@ -109,9 +109,9 @@ struct Rel168Hdr { u32 pad; s32 count; u32 base; u32 pad2; Rel168Ent e[1]; };
 void kn__modelSetup(u32) asm("kn__modelSetup");
 void func_00131e80(u32) asm("func_00131e80");
 void func_0013a8b8(u32) asm("func_0013a8b8");
-void func_001dc098(u32) asm("func_001dc098");
+void ryj__EFFECT_DATA__Setup(u32) asm("ryj__EFFECT_DATA__Setup");
 void func_00127d40(u32) asm("func_00127d40");
-void func_001de750(u32) asm("func_001de750");
+void ryj__PAX__Setup(u32) asm("ryj__PAX__Setup");
 /*TARGET 00168be8*/
 void bar_relocate(Rel168Hdr* h) asm("bar_relocate");
 void bar_relocate(Rel168Hdr* h) {
@@ -138,13 +138,13 @@ void bar_relocate(Rel168Hdr* h) {
             func_0013a8b8(p);
             break;
         case 8:
-            func_001dc098(p);
+            ryj__EFFECT_DATA__Setup(p);
             break;
         case 9:
             func_00127d40(p);
             break;
         case 18:
-            func_001de750(p);
+            ryj__PAX__Setup(p);
             break;
         }
     }
@@ -159,9 +159,9 @@ struct W1831Blk { u32 f0; s32 count; W1831Blk* base; u32 fc; };
 void kn__modelShift(u8*) asm("kn__modelShift");
 void func_00131f48(u8*) asm("func_00131f48");
 void func_0013a8b8(u8*) asm("func_0013a8b8");
-void func_001dc140(u8*) asm("func_001dc140");
+void ryj__EFFECT_DATA__Shift(u8*) asm("ryj__EFFECT_DATA__Shift");
 void func_00127dc8(u8*) asm("func_00127dc8");
-void func_001de770(u8*) asm("func_001de770");
+void ryj__PAX__Shift(u8*) asm("ryj__PAX__Shift");
 void func_002bc708(u8*) asm("func_002bc708");
 /*TARGET 00168d08*/
 // The second argument is the entry's old pointer; the code never reads it but passes it on.
@@ -191,13 +191,13 @@ void bar_rebase(W1831Blk* b, u8* x) {
             func_0013a8b8(p);
             break;
         case 8:
-            func_001dc140(p);
+            ryj__EFFECT_DATA__Shift(p);
             break;
         case 9:
             func_00127dc8(p);
             break;
         case 18:
-            func_001de770(p);
+            ryj__PAX__Shift(p);
             break;
         case 34:
             func_002bc708(p);
@@ -259,10 +259,10 @@ u32 func_00168f18() {
     YS__BATTLE__SysInit();
     func_00196170();
     func_00196300();
-    func_00199688();
-    func_001aeb80();
+    YS__SOUNDINFO__Init();
+    YS__LOCALSET__SysInit();
     YS__MISSION_TABLE__Init();
-    func_001aaa08();
+    YS__FONT__Init();
     func_0019f790();
     YS__MESSAGE__SysInit();
     YS__JIGSAW__Init();
@@ -273,8 +273,8 @@ u32 func_00168f18() {
 // 00168fa8 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n00168fa8 {
 u32 YS__PLAYER__FieldInit() asm("_Z21YS__PLAYER__FieldInitv");
-u32 func_0019ef60() asm("_Z13func_0019ef60v");
-u32 func_001d5a20() asm("_Z13func_001d5a20v");
+u32 YS__JUMPER__FieldInit() asm("_Z21YS__JUMPER__FieldInitv");
+u32 YS__EVENT_SKIP__FieldInit() asm("_Z25YS__EVENT_SKIP__FieldInitv");
 /*TARGET 00168fa8*/
 // 0x0014f2d8: definition moved into src/anon/unit_0014ecb8.cpp
 
@@ -288,9 +288,9 @@ u32 func_00168fa8(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_004f6280 = r14;
     u32 (*fp_call0_00179bc8)() = YS__PLAYER__FieldInit;
     r2 = fp_call0_00179bc8();
-    u32 (*fp_call0_0019ef60)() = func_0019ef60;
+    u32 (*fp_call0_0019ef60)() = YS__JUMPER__FieldInit;
     r2 = fp_call0_0019ef60();
-    return func_001d5a20();
+    return YS__EVENT_SKIP__FieldInit();
 }
 }  // namespace n00168fa8
 
@@ -329,17 +329,17 @@ void func_00168fd8(u32) asm("func_00168fd8");
 void func_0016f7b0(void) asm("func_0016f7b0");
 void YS__AREADATA__Init(Area169*) asm("YS__AREADATA__Init");
 void func_00170320(s32) asm("func_00170320");
-void func_001c10c8(void) asm("func_001c10c8");
+void YS__SELECTOR__AreaInit(void) asm("YS__SELECTOR__AreaInit");
 void func_00191758(void) asm("func_00191758");
-void func_001bb270(void) asm("func_001bb270");
+void YS__MISSION__Init(void) asm("YS__MISSION__Init");
 void func_00198b88(void) asm("func_00198b88");
 void func_001aebf0(Area169*) asm("func_001aebf0");
 void func_001947a0(void) asm("func_001947a0");
 void YS__AREADATA__InitSet(void*) asm("YS__AREADATA__InitSet");
 void func_001a89f0(void) asm("func_001a89f0");
-void func_00196b88(void) asm("func_00196b88");
-void func_001a8498(void) asm("func_001a8498");
-void func_001c8de0(void) asm("func_001c8de0");
+void YS__EVENT__Init(void) asm("YS__EVENT__Init");
+void YS__TREASURE__Init(void) asm("YS__TREASURE__Init");
+void YS__MUTEX__Init(void) asm("YS__MUTEX__Init");
 void YS__RECOV__Exec(u32) asm("YS__RECOV__Exec");
 /*TARGET 00169030*/
 void func_00169030(u32 a) asm("func_00169030");
@@ -355,17 +355,17 @@ void func_00169030(u32 a) {
     YS__AREADATA__Init(ar);
     while (func_001688b8()) func_00102448(a, 0);
     func_00170320(-200);
-    func_001c10c8();
+    YS__SELECTOR__AreaInit();
     func_00191758();
-    func_001bb270();
+    YS__MISSION__Init();
     func_00198b88();
     func_001aebf0(ar);
     func_001947a0();
     YS__AREADATA__InitSet(ar->f4);
     func_001a89f0();
-    func_00196b88();
-    func_001a8498();
-    func_001c8de0();
+    YS__EVENT__Init();
+    YS__TREASURE__Init();
+    YS__MUTEX__Init();
     YS__RECOV__Exec(11);
 }
 }  // namespace n00169030
@@ -397,19 +397,19 @@ extern u8 D_0032bae0 asm("D_0032bae0");
 
 extern u32 D_0034f240 asm("D_0034f240");
 void func_00192260(u32, s32) asm("func_00192260");
-void func_001b8318(void) asm("func_001b8318");
+void YS__LIBRETTO__Read(void) asm("YS__LIBRETTO__Read");
 void func_001a3a50(void) asm("func_001a3a50");
 void func_001a64c0(void) asm("func_001a64c0");
 void YS__PRIZE__Read(void) asm("YS__PRIZE__Read");
 void YS__PRIZEBOX__Read(void) asm("YS__PRIZEBOX__Read");
 void YS__UNIT__ReadRequest(void) asm("YS__UNIT__ReadRequest");
 void func_001c8838(s32) asm("func_001c8838");
-void func_001bae08(void) asm("func_001bae08");
+void YS__MISSION__ReadRequest(void) asm("YS__MISSION__ReadRequest");
 /*TARGET 00169178*/
 void func_00169178(void) asm("func_00169178");
 void func_00169178(void) {
     func_00192260(D_0032bae0, 1040);
-    func_001b8318();
+    YS__LIBRETTO__Read();
     func_001a3a50();
     if (!(D_0034f240 & 0x80000)) func_001a64c0();
     YS__PRIZE__Read();
@@ -421,7 +421,7 @@ void func_00169178(void) {
     }
     YS__UNIT__ReadRequest();
     func_001c8838(1);
-    func_001bae08();
+    YS__MISSION__ReadRequest();
 }
 }  // namespace n00169178
 
@@ -430,7 +430,7 @@ namespace n00169210 {
 u32 func_001050c8(void) asm("func_001050c8");
 extern char D_0032bae0[] asm("D_0032bae0");
 void func_00192290(u8, s32) asm("func_00192290");
-void func_001ac778(void) asm("func_001ac778");
+void YS__WINDOW__Init(void) asm("YS__WINDOW__Init");
 void func_001b8348(void) asm("func_001b8348");
 void func_0016c750(u32) asm("func_0016c750");
 void YS__TARGET__Init(void) asm("YS__TARGET__Init");
@@ -438,19 +438,19 @@ void func_001b9230(void) asm("func_001b9230");
 void func_0017dec0(void) asm("func_0017dec0");
 void YS__ENEMY__Init(void) asm("YS__ENEMY__Init");
 void func_001aeae0(void) asm("func_001aeae0");
-void func_00196a40(void) asm("func_00196a40");
+void YS__UNITSCRIPT__Init(void) asm("YS__UNITSCRIPT__Init");
 void func_001a0bc0(void) asm("func_001a0bc0");
 void YS__ATTACK__Init(void) asm("YS__ATTACK__Init");
-void func_001a5f50(void) asm("func_001a5f50");
-void func_00199548(void) asm("func_00199548");
-void func_001a6a10(void) asm("func_001a6a10");
-void func_001b14d8(void) asm("func_001b14d8");
+void YS__MAGIC__Init(void) asm("YS__MAGIC__Init");
+void YS__SIGNAL__Init(void) asm("YS__SIGNAL__Init");
+void YS__TEAMWORK__Init(void) asm("YS__TEAMWORK__Init");
+void YS__LIGHT__Init(void) asm("YS__LIGHT__Init");
 void YS__BLUR__Init(void) asm("YS__BLUR__Init");
 void YS__LIMIT__Init(void) asm("YS__LIMIT__Init");
 void YS__PLAYER__AreaInit(void) asm("YS__PLAYER__AreaInit");
-void func_001c8a90(void) asm("func_001c8a90");
+void YS__SUMMON__Init(void) asm("YS__SUMMON__Init");
 void func_001d3b60(void) asm("func_001d3b60");
-void func_001d5a48(void) asm("func_001d5a48");
+void YS__EVENT_SKIP__ResetSkipFlag(void) asm("YS__EVENT_SKIP__ResetSkipFlag");
 void func_001a3a88(void) asm("func_001a3a88");
 void func_001ba718(void) asm("func_001ba718");
 void YS__PRIZE__Init(void) asm("YS__PRIZE__Init");
@@ -468,7 +468,7 @@ void func_00169210(void) asm("func_00169210");
 
 void func_00169210(void) {
     func_00192290(D_0032bae0[0], 2);
-    func_001ac778();
+    YS__WINDOW__Init();
     func_001b8348();
     func_0016c750(func_001050c8());
     YS__TARGET__Init();
@@ -476,19 +476,19 @@ void func_00169210(void) {
     func_0017dec0();
     YS__ENEMY__Init();
     func_001aeae0();
-    func_00196a40();
+    YS__UNITSCRIPT__Init();
     func_001a0bc0();
     YS__ATTACK__Init();
-    func_001a5f50();
-    func_00199548();
-    func_001a6a10();
-    func_001b14d8();
+    YS__MAGIC__Init();
+    YS__SIGNAL__Init();
+    YS__TEAMWORK__Init();
+    YS__LIGHT__Init();
     YS__BLUR__Init();
     YS__LIMIT__Init();
     YS__PLAYER__AreaInit();
-    func_001c8a90();
+    YS__SUMMON__Init();
     func_001d3b60();
-    func_001d5a48();
+    YS__EVENT_SKIP__ResetSkipFlag();
     func_001a3a88();
     func_001ba718();
     YS__PRIZE__Init();

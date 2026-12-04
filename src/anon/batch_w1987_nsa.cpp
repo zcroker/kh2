@@ -17,7 +17,7 @@ struct MB1987 {
 };
 void f23c598_1987(MB1987*) asm("_Z13func_0023c598Pv");
 void setoff1987(MB1987*, s32, s32) asm("_ZN2YI6LAYOUT9SetOffsetEii");
-void func_0023c6f8(MB1987*, s32);
+void YI__LAYOUT__SetNumber(MB1987*, s32);
 s32 v1(MB1987* self, u8* res, s32 img, u32 heap) asm("_ZN2Tz9MenuBasic9SetMesResEz");
 s32 v1(MB1987* self, u8* res, s32 img, u32 heap);  // 0x0023c100: definition moved into src/anon/unit_0023bc58.cpp
 }

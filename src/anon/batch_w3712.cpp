@@ -47,10 +47,10 @@ void D_001cab08(void);
 void fmatrix_set_identity(Mtx*);
 void func_0011b7b0(Mtx*, void*);
 f32 func_001ca8e0(s32);
-Obj* func_001cbc50(s32, QWord*, QWord*, s32);
+Obj* YS__PRIZE_PO__appear(s32, QWord*, QWord*, s32);
 s32 func_002ceb08(void);
 
-Obj* func_001cbcf0(QWord* p, void* rot, s32 i);  // 0x001cbcf0: definition moved into src/anon/unit_001ca8e0.cpp
+Obj* YS__PRIZE_PO__Appear(QWord* p, void* rot, s32 i);  // 0x001cbcf0: definition moved into src/anon/unit_001ca8e0.cpp
 
 void func_00319bd0(void*);
 void func_00188e08(void*);

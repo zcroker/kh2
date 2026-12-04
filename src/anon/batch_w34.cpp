@@ -21,7 +21,7 @@ void func_0014d308(void);
 void dk__Vsync__vSyncCallback(void);
 void dk__Vsync__vsync_task(void);
 void func_00102788(u32, u32, u32, void*);
-u8 func_00242ce8(void*);
+u8 Tz__Config__isCameraHRev(void*);
 void dk__BgObj__showGroup(u32);
 void func_0015c2a0(u32, u64);
 void func_0011c4e8(u32, void*, u32, u32, u32, u32, f32);
@@ -74,12 +74,12 @@ static inline s32 inRange(s32 v) {
 // 00185e78: moved to src/anon/unit_00185d10.cpp
 void func_00185e78(u32 a);
 
-s32 func_001997c0(u32* p);  // 0x001997c0: definition moved into src/anon/unit_00199688.cpp
+s32 YS__UNIT_GROUP__get_level_cost(u32* p);  // 0x001997c0: definition moved into src/anon/unit_00199688.cpp
 
-void func_001a2618(u8* p, s32 n);  // 0x001a2618: definition moved into src/anon/unit_0019fb70.cpp
+void YS__SHEET__add_defence(u8* p, s32 n);  // 0x001a2618: definition moved into src/anon/unit_0019fb70.cpp
 
 void func_00192800(u32, u32, Words6*);  // to_192528
-s32 func_001c9db0(u32);
+s32 YS__SACRIFICE__IsSacrifice(u32);
 void func_001ac378(void*, u32, u32, u32, u32, u32, u32);
 void func_001aa668(void*, void*);
 u32 func_001b1400(u32);
@@ -89,7 +89,7 @@ void func_001b8450(void*, u32, u32);
 s32 func_001bb4a0(void);
 void func_001c11a8(u32);
 void func_00177dc8(void*, u32, u32, u32, u32);
-void func_001d56f0(void*);  // zero_three_words
+void YS__SINGLETON_SE__SINGLETON_SE(void*);  // zero_three_words
 void func_001d16f8(void*);
 void func_0014f688(u32, u32, u32, u32, u32);
 void YS__MISSION_TIMER__start(void*, u32);
@@ -122,7 +122,7 @@ extern Pair72 D_00354bf0[];
 
 // 00192818: moved to src/yasui/libys/message.cpp
 
-s32 func_001a8c78(u8* p, s32 n);  // 0x001a8c78: definition moved into src/anon/unit_001a8618.cpp
+s32 YS__MEMBER__is_fix(u8* p, s32 n);  // 0x001a8c78: definition moved into src/anon/unit_001a8618.cpp
 
 // 001ac858: moved to src/anon/unit_001abb28.cpp
 
@@ -141,7 +141,7 @@ void func_001e60b0(void);  // 0x001e60b0: definition moved into src/anon/unit_00
 
 void sceVu0UnitMatrix(void*);  // vu_store_w_splat
 s32 func_00139d78(void*);
-void func_0023f0c8(void*, s32);
+void Tz__Layout__setNextNum(void*, s32);
 u8* func_001058e8(void);
 s32 Tz__TRTE__GetSeqInfo(void);
 void func_002839f0(s32);  // entry416_by_masked_index
@@ -196,7 +196,7 @@ extern void* D_0034ee08[];
 // Returns a random float in [0,1) from the VU0 random unit (hand-written VU0 macro code).
 f32 func_00207260(void);  // 0x00207260: definition moved into src/anon/unit_00206be8.cpp
 
-void func_0021f5d8(u8* p);  // 0x0021f5d8: definition moved into src/anon/unit_0021e988.cpp
+void KeLnsLp_Init(u8* p);  // 0x0021f5d8: definition moved into src/anon/unit_0021e988.cpp
 
 struct BitWord {
     u32 lo : 7;
@@ -204,7 +204,7 @@ struct BitWord {
     u32 hi : 24;
 };
 
-void func_00242d10(u8 on);  // 0x00242d10: definition moved into src/anon/unit_00242478.cpp
+void Tz__Config__SetCameraHRev(u8 on);  // 0x00242d10: definition moved into src/anon/unit_00242478.cpp
 
 void* func_0024b1a0(s32 n);  // 0x0024b1a0: definition moved into src/anon/unit_00249ef0.cpp
 

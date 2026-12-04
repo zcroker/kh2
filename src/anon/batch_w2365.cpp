@@ -20,7 +20,7 @@ struct W2365_Obj;
 extern "C" {
 W2365_Res* bar_find_named(u32, s32, s32, s32);  // find_entry16_by_half_word
 void func_001ce8b8(W2365_Obj*);
-void func_001cec08(TASK*);
+void YS__LIGHTCYCLE__Exec(TASK*);
 void func_001cec28(TASK*);
 }
 
@@ -42,8 +42,8 @@ extern "C" {
 s32 func_0019ad00(W2365_Own* o, s32 id);  // 0x0019ad00: definition moved into src/anon/unit_00199688.cpp
 
 // 001ce248: moved to src/anon/unit_001cd660.cpp
-u32 func_001ce248(s32 kind, const s8* p);
+u32 YS__PREF__Get(s32 kind, const s8* p);
 
-void func_001cebb0(void);  // 0x001cebb0: definition moved into src/anon/unit_001ce6e8.cpp
+void YS__LIGHTCYCLE__Init(void);  // 0x001cebb0: definition moved into src/anon/unit_001ce6e8.cpp
 
 }

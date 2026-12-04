@@ -66,12 +66,12 @@ void func_001b1be0(u8*);
 // 001b1bb8: moved to src/anon/unit_001b14d8.cpp
 
 void func_001802d8(u32, u32, void*, u32, u32, void*);
-void func_001b50b0(u8* p, u32 a, u32 b);  // 0x001b50b0: definition moved into src/anon/unit_001b2780.cpp
+void YS__LIMIT__motion_start(u8* p, u32 a, u32 b);  // 0x001b50b0: definition moved into src/anon/unit_001b2780.cpp
 
 void func_001a3c88(void);
 u8 TASK_MANAGER__execAllTasks(u32);
 extern u32 D_00351214;
-u32 func_001b92d0(void);  // 0x001b92d0: definition moved into src/anon/unit_001b87a0.cpp
+u32 YS__OBJ__ExecAllTask(void);  // 0x001b92d0: definition moved into src/anon/unit_001b87a0.cpp
 
 void func_001ba598(void*);
 void func_003204c8(void*, void*);
@@ -80,7 +80,7 @@ void item_effect_dtor(void* self) asm("_ZN2YS11ITEM_EFFECTD1Ev");
 // 001ba310: moved to src/yasui/libys/itemeffect.cpp
 
 // Is bit o->field_1c clear in the bit set (words from +4)?
-u32 func_001c0268(u32* bits, u8* o);  // 0x001c0268: definition moved into src/anon/unit_001bff88.cpp
+u32 YS__ATTACK_CHECK__is_strike(u32* bits, u8* o);  // 0x001c0268: definition moved into src/anon/unit_001bff88.cpp
 
 void YS__STDOBJ__reset_special_command(void*);
 void YS__PLAYER___OVR_leave_req(void*);
@@ -91,7 +91,7 @@ extern void** D_01d5bb00;
 u32 func_001dc488(u32 x);  // 0x001dc488: definition moved into src/anon/unit_001dbfd8.cpp
 
 void func_001dc9e0(void*);
-void func_001e6cd8(u32);
+void pppPartMngGetScl(u32);
 void ryj_effect_scale(u8* self) asm("_ZN3ryj6EFFECT5scaleEv");
 void ryj_effect_scale(u8* self);  // 0x001dc620: definition moved into src/anon/unit_001dbfd8.cpp
 
@@ -103,7 +103,7 @@ struct S354690 { u32 a; s32 b; };
 extern S354690 D_00354690;
 void func_001e6250(void);  // 0x001e6250: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_00229d40(void*);
+void sa__MUSICAL_COMBO__updateGauge(void*);
 void dk__Sprite3D__update(void*);
 void sa__MUSICAL_COMBO__update(void* p);  // 00229d68: moved to src/sasa/musical_combo.cpp (linked unit)
 
@@ -111,11 +111,11 @@ void func_00234188(u32, u32, u32, u32, u32, u32);
 void func_002345c0(u32 a, u32 b, u32 c, u32 d, u32 e);  // 0x002345c0: definition moved into src/anon/unit_002335e8.cpp
 
 struct P23 { s16 a; s16 pad[3]; s16 b; };
-void func_0023e738(u8* p, u32 i, s16 a, s16 b);  // 0x0023e738: definition moved into src/anon/unit_0023e5d0.cpp
+void Tz__MenuObj__SetAdjustPos(u8* p, u32 i, s16 a, s16 b);  // 0x0023e738: definition moved into src/anon/unit_0023e5d0.cpp
 
-void func_00240c08(s32, u32, u32);
+void Tz__MCard__SetFileInfo(s32, u32, u32);
 extern s8* D_0035ec94;
-void func_00241740(s32 x);  // 0x00241740: definition moved into src/anon/unit_0023f5b8.cpp
+void Tz__MCard__SetDataBuff2MCInfo(s32 x);  // 0x00241740: definition moved into src/anon/unit_0023f5b8.cpp
 
 void func_0026d808(const void*);
 void Tz__CampMenu__Start(u32, s32);
@@ -126,10 +126,10 @@ extern s16 D_0035f090;
 extern s16 D_0035f092;
 extern s16 D_0035f094;
 extern s16 D_0035f096;
-void func_00258dc8(void);  // 0x00258dc8: definition moved into src/anon/unit_002588e8.cpp
+void Tz__CmComm__ResetMunnyAndTime(void);  // 0x00258dc8: definition moved into src/anon/unit_002588e8.cpp
 
-void func_00257388(u32, u32);
-void func_002571e0(u32);
+void Tz__CmTop__SetupWarningWin(u32, u32);
+void Tz__CmTop__SetupWarningConfirm(u32);
 void func_00287cc0(u32);
 void func_00269378(void);  // 0x00269378: definition moved into src/anon/unit_00268b30.cpp
 

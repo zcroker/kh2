@@ -37,6 +37,6 @@ void dk__Layout__destroy(W1669VObj* p);  // 0x00153c98: definition moved into sr
 // 001556c0: moved to src/anon/unit_00153ea0.cpp
 void func_001556c0(u8* p);
 void func_0019d518(u8* p);  // 0x0019d518: definition moved into src/anon/unit_0019ba60.cpp
-void func_001a9160(u32 n);  // 0x001a9160: definition moved into src/anon/unit_001a9130.cpp
+void YS__SAVEFLAG__Set(u32 n);  // 0x001a9160: definition moved into src/anon/unit_001a9130.cpp
 void func_002e73a8(u8* p);  // 0x002e73a8: definition moved into src/anon/unit_002e5f70.cpp
 }

@@ -16,5 +16,5 @@ Y* func_00281180(s32, s32);
 // Returns 1 when the selected entry's id is in some slot's b list but not in its a list.
 // Register pins: ok in t7, table base in t4, the GetData&1 result kept in v0 (tie stops combine
 // folding it into ok); without them gcc picks v0 for ok and fills the first branch slot.
-s32 func_00273b30(void);  // 0x00273b30: definition moved into src/anon/unit_00271e08.cpp
+s32 Tz__CmCustom__isTakeOff(void);  // 0x00273b30: definition moved into src/anon/unit_00271e08.cpp
 }

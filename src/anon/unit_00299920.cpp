@@ -254,7 +254,7 @@ void func_002a0908(s32) asm("func_002a0908");
 void func_0029a368(void) asm("func_0029a368");
 s32 func_00289310(s32) asm("func_00289310");
 s32 func_00276398(void) asm("func_00276398");
-void func_00275b60(void) asm("func_00275b60");
+void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32) asm("func_00287c90");
 void Tz__JmCollection__SelCheck(void) asm("Tz__JmCollection__SelCheck");
 s32 func_00287df0(s32, s32, s32, void (*)(void), s32) asm("func_00287df0");
@@ -312,7 +312,7 @@ void func_00299e70(void)
     s32 k;  // also holds the func_00289310 test below (the original reuses it; this keeps k out of mode's register)
     if ((r != -1 || (k = func_00289310(D_0035f200))) && !func_00276398()) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
-        func_00275b60();
+        Tz__Jiminy__SetLoopMainFrame();
     }
     if (mode == 0 && func_00276398()) func_00287c90(1);
     if (!func_00242848(func_00287df0(r, func_00289310(D_0035f200), 1, Tz__JmCollection__SelCheck, 1))) {
@@ -734,7 +734,7 @@ void func_0028f7e8(s32) asm("func_0028f7e8");
 void func_0029ac00(void) asm("func_0029ac00");
 u8* func_00287dc0(void) asm("func_00287dc0");
 s32 func_00139d78(void*) asm("func_00139d78");
-void func_0023d820(u8*) asm("func_0023d820");
+void Tz__MenuObj__DestroyObj(u8*) asm("Tz__MenuObj__DestroyObj");
 void func_0029e9d0(void) asm("func_0029e9d0");
 /*TARGET 0029aac0*/
 void func_0029aac0(s32 k) asm("func_0029aac0");
@@ -747,8 +747,8 @@ void func_0029aac0(s32 k)
     if (!((u32)(k - 15) < 2 || k == 18 || k == 21)) func_0028f7e8(1);
     func_0029ac00();
     u8* o = func_00287dc0();
-    if (func_00139d78(o)) func_0023d820(o);
-    if (func_00139d78(D_0035f5bc)) func_0023d820(D_0035f5bc);
+    if (func_00139d78(o)) Tz__MenuObj__DestroyObj(o);
+    if (func_00139d78(D_0035f5bc)) Tz__MenuObj__DestroyObj(D_0035f5bc);
     func_0029e9d0();
 }
 }  // namespace n0029aac0

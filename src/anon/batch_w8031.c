@@ -9,4 +9,4 @@ static inline u8 W1572_Invalid(s32 id) {
     return r;
 }
 // 001cd7a8: moved to src/anon/unit_001cd660.cpp
-s32 func_001cd7a8(W1572_Cand* arg);
+s32 YS__PRIORITYTARGET__set(W1572_Cand* arg);

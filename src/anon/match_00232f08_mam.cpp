@@ -31,5 +31,5 @@ W1573_Q* YS__OBJ__get_pos(u8*);
 void motion_start(void*, void*, f32, f32) asm("_ZN2YS6MOTION5startEPNS_6BINARCEff");
 s32 obj_is_attach(u8*) asm("_ZN2YS3OBJ9is_attachEv");
 void obj_set_pos(u8*, W1573_Q*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
-void func_00232f08(void);  // 0x00232f08: definition moved into src/anon/unit_00232f08.cpp
+void sa__EVENT__motion_ctrl(void);  // 0x00232f08: definition moved into src/anon/unit_00232f08.cpp
 }

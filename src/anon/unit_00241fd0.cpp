@@ -115,8 +115,8 @@ s32 func_002420d0(void* self) { return (s32)(*(s32*)((char*)self + 4)); }
 namespace n002420d8 {
 extern u32 D_0035ecb8 asm("D_0035ecb8");
 /*TARGET 002420d8*/
-void func_002420d8(u32 a0, u32 a1) asm("_Z13func_002420d8jj");
-void func_002420d8(u32 a0, u32 a1) {
+void Tz__McSys__SetGameClear(u32 a0, u32 a1) asm("_Z23Tz__McSys__SetGameClearjj");
+void Tz__McSys__SetGameClear(u32 a0, u32 a1) {
     (void)a0;
     a1 &= 0xFF;
     if (a1 != 0) {
@@ -136,7 +136,7 @@ namespace n00242110 {
 /*TARGET 00242110*/
 void func_00242110(u32 a0) asm("_Z13func_00242110j");
 void func_00242110(u32 a0) {
-    u32 s18 = func_002421e8(a0);
+    u32 s18 = Tz__McSys__isGameClearKH2(a0);
     u32 s17 = *(u32*)(a0 + 4);
     func_002efb60(s17);
     func_00242258(a0);
@@ -192,8 +192,8 @@ namespace n002421e8 {
 u32 func_002efa40(u32) asm("func_002efa40");
 extern volatile u32 D_0035ecb8 asm("D_0035ecb8");
 /*TARGET 002421e8*/
-s32 func_002421e8(u8* p) asm("func_002421e8");
-s32 func_002421e8(u8* p) {
+s32 Tz__McSys__isGameClearKH2(u8* p) asm("Tz__McSys__isGameClearKH2");
+s32 Tz__McSys__isGameClearKH2(u8* p) {
     s32 r = 0;
     if (func_002efa40(*(u32*)(p + 4)) || (u8)(D_0035ecb8 & 1)) r = 1;
     return r;

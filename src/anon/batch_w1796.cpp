@@ -16,5 +16,5 @@ void func_00220088(Item_w1796*, u16);
 
 s32 Tz__TRTE__GetSeqInfo(void);  // 0x0024ac88: definition moved into src/anon/unit_00249ef0.cpp
 
-void func_00221ed0(Node_w1796* n);  // 0x00221ed0: definition moved into src/anon/unit_00221e28.cpp
+void KeThBP_Quit(Node_w1796* n);  // 0x00221ed0: definition moved into src/anon/unit_00221e28.cpp
 }

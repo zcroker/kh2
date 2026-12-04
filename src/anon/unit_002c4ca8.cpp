@@ -115,7 +115,7 @@ u32 func_0023f908(La98*, s32) asm("func_0023f908");
 u32 func_002c3240_4e98(u8*, s32) asm("func_002c3240");
 void Tz__Layout__create(u8*, s32, u32, u32, u32, s32) asm("Tz__Layout__create");
 void Tz__Layout__SetImageCache(u8*) asm("Tz__Layout__SetImageCache");
-void func_0023f0c8(u8*, u32) asm("func_0023f0c8");
+void Tz__Layout__setNextNum(u8*, u32) asm("Tz__Layout__setNextNum");
 u8* func_0023f1b0_4e98(u8*) asm("func_0023f1b0");
 u32 func_0023c4b8_4e98(u8*, s32) asm("func_0023c4b8");
 u32 func_00236ca8_4e98(u32, s32) asm("func_00236ca8");
@@ -152,7 +152,7 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
     u32 h = func_0023f908(&la, 0);
     Tz__Layout__create(lay, 30001, w, h, func_002c3240_4e98(p, 0), 0);
     Tz__Layout__SetImageCache(lay);
-    func_0023f0c8(lay, func_002c3240_4e98(p, 2));
+    Tz__Layout__setNextNum(lay, func_002c3240_4e98(p, 2));
     *(u32*)(p + 13640) = func_0023c4b8_4e98(func_0023f1b0_4e98(lay), 1);
     *(u32*)(p + 13644) = func_00236ca8_4e98(*(u32*)(func_0023f1b0_4e98(lay) + 40), 1);
     if (func_002c5120(p)) {

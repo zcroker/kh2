@@ -20,7 +20,7 @@ s32 func_002891d0(void*);
 void Tz__MenuCursor__SetParent(void*, s32);  // record408_set_and_refresh
 void func_002b4388(void*, void*, s32);
 void Tz__HEFT__UpdateNewMark(void);
-void func_00244b38(void);
+void Tz__HEFT__UpdateScore(void);
 extern void* D_0035ecf8;
 extern void* D_0035ed08;
 struct W279S6 { s16 a; s16 b; s16 c; };
@@ -30,7 +30,7 @@ extern W279S36 D_003719a0[];
 extern W279S36 D_003719e8[];
 void Tz__HEFT__DrawSelector(void* a0, s32 a1, void* a2);  // 0x00244708: definition moved into src/anon/unit_00242478.cpp
 
-// ---- func_0026b2c0
+// ---- Tz__CmEquip__isApFull
 u8* item_get_info(void*) asm("_ZN2Tz8ItemInfo7GetInfoEv");
 s32 menu_get_mode(void) asm("_ZN2Tz8MenuBase7GetModeEv");
 s32 cmtop_get_select_pos(s32) asm("_ZN2Tz5CmTop12GetSelectPosEi");
@@ -38,7 +38,7 @@ s32 cmtop_get_cur_pos(s32) asm("_ZN2Tz5CmTop9GetCurPosEi");
 s32 jm_report_get_data(u32) asm("_ZN2Tz8JmReport7GetDataEj");
 u8* party_get_sheet(void*, s32) asm("_ZN2Tz9PartyInfo8GetSheetEi");
 u16* Tz__CmEquip__GetItemTbl(s32, s32);
-u8* func_001a80c8(s32);  // table24_find_by_id
+u8* YS__ITEM_TABLE__Get(s32);  // table24_find_by_id
 u8* YS__ITEM_TABLE__get_param(u8*);
 extern void* D_0035f0ec;
 extern u32 D_0035f01c;
@@ -46,9 +46,9 @@ extern void* D_0035f010;
 union W279Slot { u16 raw; struct { u16 id : 15; u16 on : 1; } b; };
 static inline u8 w279_stat(u16 id) {
     if (id == 0) return 0;
-    return YS__ITEM_TABLE__get_param(func_001a80c8(id))[7];
+    return YS__ITEM_TABLE__get_param(YS__ITEM_TABLE__Get(id))[7];
 }
-s32 func_0026b2c0(void);  // 0x0026b2c0: definition moved into src/anon/unit_0026a900.cpp
+s32 Tz__CmEquip__isApFull(void);  // 0x0026b2c0: definition moved into src/anon/unit_0026a900.cpp
 
 // ---- YS__PLAYER__exec_barrier_effect
 s32 map_is_pax_exist(void) asm("_ZN2dk3Map10isPaxExistEv");
@@ -76,7 +76,7 @@ void* area_get_allocator(void) asm("_ZN4AREA12GetAllocatorEv");
 f32* tz_load_data_alloc(u32, void*) asm("_ZN2Tz13LoadDataAllocEjj");
 f32 sa_get_float(void*) asm("_ZN2sa5EVENT9get_floatEPv");
 void func_0014f030(f32*, f32, f32, f32);  // obj_set_lerp_params
-void func_0022e6b0(s32, u32, f32);
+void sa__EVENT__setScale(s32, u32, f32);
 void func_0022e7e8(void*);
 void func_0022e728(void*);
 union W279H { s16 h; u8 c; };

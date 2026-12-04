@@ -44,12 +44,12 @@ void YS__PARTY__reset_combo(u8*);  // set_bytes_2820_2821
 void func_0016bae8(u32, u8*, u16, u8*);
 void func_0016bd60(u8*, s32);
 u32 func_00177860(u8*);
-s32 func_001c3618(u32, s32);
+s32 YS__ABILITY__get_level(u32, s32);
 u8* func_001ce300(s32);  // to_1ce2a0_index_minus1
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 void YS__SACRIFICE__StartPart(u16, f32);
 u32 YS__SUMMON__Appear(u32, f32);
-s32 func_001c9958(u8, u16);  // state_pair_check
+s32 YS__SACRIFICE__CheckForm(u8, u16);  // state_pair_check
 void* func_001050d8(u32);
 void kn__Friend__Friend(void*, u8*, u32, f32);
 s32 bar_count_type(void*, s32);
@@ -64,12 +64,12 @@ void func_0013fdc8(void*);
 void func_0031bc58(void*);
 void dk__COUNTER__create(void*, u32, u32, u32, u32, u32, u32, u32, u32);
 void YS__SHEET__Free(u32);
-void func_001b78b8(u32);  // to_105110
+void YS__OBJCLSN__free(u32);  // to_105110
 void func_002cb708(u32);
 void func_00105110(u32);
 void func_001b3098(void*);
 void func_001a9350(void*);
-void func_001a6d68(void*);
+void YS__SYSRC__dtor(void*);
 void func_00187b90(void*);
 void func_0017eb98(void*);
 void func_001ddd88(void*);
@@ -145,7 +145,7 @@ void YS__OBJ__get_dir(void*, u8*);
 void YS__TARGET__make_collision(u8* a0, u8* a1);  // 0x001902a8: definition moved into src/anon/unit_001900d0.cpp
 
 // True when a0 is active and both its facing vectors point along a1 (cos >= 0.7).
-s32 func_0019c778(u8* a0, u8* a1);  // 0x0019c778: definition moved into src/anon/unit_0019ba60.cpp
+s32 YS__OBJ__is_jump_area(u8* a0, u8* a1);  // 0x0019c778: definition moved into src/anon/unit_0019ba60.cpp
 }
 
 struct Mat82 { f32 m[16]; } __attribute__((aligned(16)));
@@ -164,7 +164,7 @@ void YS__OBJ__get_bone_matrix(u32, u32, u8*);
 void func_00165830(u32, Mat82*);
 
 // Updates each bone matrix into the current double-buffer half, then flips halves.
-void func_001b3118(Bones001b* b, u32 a1);  // 0x001b3118: definition moved into src/anon/unit_001b2780.cpp
+void YS__OBJOCC__set_matrix(Bones001b* b, u32 a1);  // 0x001b3118: definition moved into src/anon/unit_001b2780.cpp
 }
 
 extern f32 D_00349e10;
@@ -177,10 +177,10 @@ void func_001bc778(u8*);
 u8* YS__COMMAND_MENU__add(u8*, s32, s32, s32);
 s32 func_001cf998(void);
 void YS__NMPLAYER__set_lamp(u8*, s32);
-s32 func_001d8898(s32);
+s32 YS__MISSION__IsCountWarning(s32);
 void func_00190128(void*);
 void func_00190878(void*, u8*, s32);
-void func_001bd3e0(u32, s32, s32, void*, s32, s32);
+void YS__PLAYER_COMMAND__override(u32, s32, s32, void*, s32, s32);
 void func_00178888(u8*);
 s32 func_00197920(S001d*);
 void func_001d2668(S001d*, u32, f32);
@@ -198,14 +198,14 @@ struct Ev001f { u8 pad[4]; s16 f4; u8 pad2[6]; u8 f12; u8 f13; u8 f14; u8 pad3; 
 
 extern "C" {
 void func_001e0e40(u8*);
-s32 func_00222568(void);  // vu_const_5f_d
+s32 KeVu0RndI(void);  // vu_const_5f_d
 void pppKeBornRnd2_Born(void);
-void func_0021ee48(u8*, Ev001f*, void*, u8*, s16, u8, u8);
+void KeBornRnd2(u8*, Ev001f*, void*, u8*, s16, u8, u8);
 
 // Drains queued entries in 0.25 steps of the accumulated time.
 void func_001e1d20(u8* a0);  // 0x001e1d20: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_001f5df8(u8* a0, Ev001f* e, u8* a2);  // 0x001f5df8: definition moved into src/anon/unit_001f5978.cpp
+void pppKeBornRnd2(u8* a0, Ev001f* e, u8* a2);  // 0x001f5df8: definition moved into src/anon/unit_001f5978.cpp
 }
 
 extern f32 D_00354be0[3];
@@ -222,10 +222,10 @@ void sceVu0CopyMatrix(u8*, u8*);
 void sceVu0MulMatrix(u8*, u8*, u8*);
 void func_0021ec80(u8*, s32*);
 
-void func_001fcb90(u8* a0, u32, u8* a2);  // 0x001fcb90: definition moved into src/anon/unit_001fcaf8.cpp
+void pppKeDMatFr(u8* a0, u32, u8* a2);  // 0x001fcb90: definition moved into src/anon/unit_001fcaf8.cpp
 
 // Converts the global euler angles (radians) to 16-bit fixed angles and applies them.
-void func_00200fd8(u8* a0, u8* a1);  // 0x00200fd8: definition moved into src/anon/unit_00200578.cpp
+void pppRyjMatrixWorldYXZCon(u8* a0, u8* a1);  // 0x00200fd8: definition moved into src/anon/unit_00200578.cpp
 
 }
 
@@ -242,24 +242,24 @@ extern "C" {
 s32 func_00139d78(void*);
 s32 func_0028acc8(u8*);
 void func_0028abe0(u8*);
-void func_0024c828(void);
+void hbte_leave_new_marks(void);
 void func_0028ce38(void);
 s32 func_00287cd0(void);
 s32 func_002b4fb8(void);
 s32 func_00287c10(void);
-void func_00233e70(s32);
+void YI__MCARD__Sync(s32);
 s32 func_00233e60(void);
 void func_00287c30(void);
 void func_00287d20(s32);
 s32 func_00287bc0(void);
 void func_002b5188(u8*, s32);
 void func_00287cc0(s32);
-void func_00240bb0(s32);  // global_store_half2
-void func_002417a0(void);
+void Tz__MCard__SetFreeSize(s32);  // global_store_half2
+void Tz__MCard__SetSizeFullInfo(void);
 void func_002b4ee0(void);
 void func_00287c00(s32);
 u8* func_00257770(void);
-void func_002634d8(s32);
+void Tz__CmItem__GetItemInfo(s32);
 void func_00257140(s32);
 u32 func_00257130(void);
 u32 func_00281f30(u32);
@@ -268,11 +268,11 @@ void Tz__ItemInfo__MakeMsgTbl(u32, s32, s32);
 void func_00138c10(u8*, u32);
 void func_00139510(u8*);
 
-void func_0024bcb8(void);  // 0x0024bcb8: definition moved into src/anon/unit_0024ba58.cpp
+void hbte_leave_all(void);  // 0x0024bcb8: definition moved into src/anon/unit_0024ba58.cpp
 
 void func_0025e370(void);  // 0x0025e370: definition moved into src/anon/unit_0025da20.cpp
 
-void func_002655e8(void);  // 0x002655e8: definition moved into src/anon/unit_00265580.cpp
+void Tz__CmStat__LeaveTopList(void);  // 0x002655e8: definition moved into src/anon/unit_00265580.cpp
 }
 
 extern u32 D_0035f0ec;
@@ -282,7 +282,7 @@ extern u32 D_0035f250;
 extern "C" {
 u32 func_00257130(void);
 u8* func_00281f20(u32);
-u8* func_001a80c8(u32);  // table24_find_by_id
+u8* YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 s32 func_00281f18(u32);
 void func_0028d980(u8*, s32, s32, s32, u32, s32, s32, s32, s32);
 void func_00139620(u8*);

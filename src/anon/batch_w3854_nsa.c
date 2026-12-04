@@ -20,7 +20,7 @@ void sceVu0CopyVector(Vec95d8*, Vec95d8*);
 /* 001f95d8 (partMng): records the camera-relative position into a 28-entry position history ring
  * (filling the whole ring on first use), then accumulates the u16 colour sums (c2+=c3, c0+=c2,
  * c4+=c5, c1+=c4) and adds the parameter colours when the owner id matches. */
-void func_001f95d8(Own95d8* o, Prm95d8* p, Ctx95d8* c)
+void pppKeShpTail3(Own95d8* o, Prm95d8* p, Ctx95d8* c)
 {
     Trail95d8* t;
     Vec95d8 v;

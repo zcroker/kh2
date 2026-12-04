@@ -17,4 +17,4 @@ static __inline__ f32 VRand(void)
     asm volatile("addi $8, $0, -1\n\tqmtc2 $8, $vf2\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvitof0.x $vf2, $vf2\n\tvadd.x $vf1, $vf1, $vf2\n\tqmfc2 %0, $vf1" : "=r"(u) : : "$8");
     return u;
 }
-void func_001ea4d8(s32 base, Obj4d8* o, Arg4d8* arg);  // 0x001ea4d8: definition moved into src/anon/unit_001e8ac8.cpp
+void pppVertexApAt(s32 base, Obj4d8* o, Arg4d8* arg);  // 0x001ea4d8: definition moved into src/anon/unit_001e8ac8.cpp

@@ -773,7 +773,7 @@ namespace f20 {
 extern u8 D_0032bb30[] asm("D_0032bb30");
 void YS__SACRIFICE__StartPart(u16, f32) asm("YS__SACRIFICE__StartPart");
 u32 YS__SUMMON__Appear(u32, f32) asm("YS__SUMMON__Appear");
-s32 func_001c9958(u8, u16) asm("func_001c9958");  // state_pair_check
+s32 YS__SACRIFICE__CheckForm(u8, u16) asm("YS__SACRIFICE__CheckForm");  // state_pair_check
 void* func_001050d8(u32) asm("func_001050d8");
 void kn__Friend__Friend(void*, u8*, u32, f32) asm("kn__Friend__Friend");
 
@@ -784,7 +784,7 @@ u32 YS__FRIEND__Appear(u8* a0, u32 a1, f32 f)
         YS__SACRIFICE__StartPart(*(u16*)(a0 + 76), 15.0f);
         return YS__SUMMON__Appear(a1, f);
     }
-    if (func_001c9958(D_0032bb30[13604], *(u16*)(a0 + 76))) {  // state_pair_check
+    if (YS__SACRIFICE__CheckForm(D_0032bb30[13604], *(u16*)(a0 + 76))) {  // state_pair_check
         YS__SACRIFICE__StartPart(*(u16*)(a0 + 76), 15.0f);
         return 0;
     }
@@ -926,7 +926,7 @@ extern u8* D_00352130 asm("D_00352130");
 u32 func_001a8bd0(s32) asm("func_001a8bd0");
 u32 func_001a8c10(u32, s32) asm("func_001a8c10");
 s32 func_0017e668(u32) asm("func_0017e668");
-u8* func_001a1658(u32, s32) asm("func_001a1658");  // state_dispatch_0_1_14
+u8* YS__SHEET__AllocPart(u32, s32) asm("YS__SHEET__AllocPart");  // state_dispatch_0_1_14
 void YS__SHEET__add_hp(u8*, s32, s32, s32) asm("YS__SHEET__add_hp");
 void YS__SHEET__Free(u8*) asm("YS__SHEET__Free");
 
@@ -937,7 +937,7 @@ void YS__FRIEND__AutoHeal(void)
         for (s32 i = 1; i < 4; i++) {
             u32 o = func_001a8c10(h, i);
             if (o && !func_0017e668(o)) {
-                u8* q = func_001a1658(o, -1);  // state_dispatch_0_1_14
+                u8* q = YS__SHEET__AllocPart(o, -1);  // state_dispatch_0_1_14
                 if (*(u32*)(q + 476) & 0x10) YS__SHEET__add_hp(q, 1, 0, 0);
                 YS__SHEET__Free(q);
             }

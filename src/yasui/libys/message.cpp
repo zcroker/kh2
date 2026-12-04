@@ -66,7 +66,7 @@ void func_00170950(void*);
 void* YS__DATABUFF__ReadBar(const char*);
 s32 func_001aae80(MsgFont*, s32);       // glyph width
 s32 func_001aae90(u8);
-s32 func_001ab820(MsgFont*);
+s32 YS__FONT__get_space_width(MsgFont*);
 u32 __fixunssfsi(f32);
 void* memcpy(void*, const void*, u32);
 s32 func_00301550(char*, const char*, va_list);
@@ -254,7 +254,7 @@ u8* func_00192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
         if (YS__MESSAGE__is_control_code(p, 0)) {
             switch (*p) {
             case 1:
-                adv = (s32)((f32)func_001ab820(font) * YS__MESSAGE__STYLE__get_h_scale(st) + 0.5f);
+                adv = (s32)((f32)YS__FONT__get_space_width(font) * YS__MESSAGE__STYLE__get_h_scale(st) + 0.5f);
                 out->w += adv;
                 break;
             case 2:

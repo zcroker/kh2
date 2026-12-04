@@ -40,7 +40,7 @@ struct W8007Task { u8 pad[16]; u32 task; };
 void w8007_WinObj2D(void*, W8007Win*) asm("_ZN2YS12WINDOW_OBJ2DC1EPNS_6WINDOWE");
 s32 func_001a74f8(s32);
 void func_00102448(u32, s32);
-void func_001ad228(W8007Win*, u32);
+void YS__WINDOW_CHECK__WINDOW_CHECK(W8007Win*, u32);
 static inline bool w8007_IsOpen(W8007Win* w) { return w->state != 3; }
 // 001a6fe8: moved to src/anon/unit_001a6a10.cpp
 

@@ -3,7 +3,7 @@ extern "C" {
 struct W1590C4 { u8 b[4]; };
 u32 func_00103570(void);
 void* func_001063c0(s32, u32);
-void func_001a8bb8(void*);
+void YS__MEMBER__MEMBER(void*);
 W1590C4* func_001a8bd0(s32);
 void func_0023f800(void*);
 extern W1590C4* D_0035f4f4;

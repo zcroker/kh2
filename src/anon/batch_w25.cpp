@@ -64,20 +64,20 @@ void func_00169398(u8*, u32, u32*, u32, u32);
 
 struct O19b { u8 pad[8]; u8* hdr; u8 pad2[32]; u8* first; };
 // Walks variable-length records (12-byte units) looking for id.
-u8* func_0019b380(O19b* o, u32 id);  // 0x0019b380: definition moved into src/anon/unit_00199688.cpp
+u8* YS__UNIT_GROUP__get_path_by_id(O19b* o, u32 id);  // 0x0019b380: definition moved into src/anon/unit_00199688.cpp
 
 void func_001bc688(void*);
 void func_00190128(void*);
-void func_0019da20(u8* o, u32 a);  // 0x0019da20: definition moved into src/anon/unit_0019ba60.cpp
+void YS__RECOM__release(u8* o, u32 a);  // 0x0019da20: definition moved into src/anon/unit_0019ba60.cpp
 
 void func_00239700(void*);
-u32 func_001ab810(void);  // get_global_1c7cec0
+u32 YS__FONT__GetSequence(void);  // get_global_1c7cec0
 u32 func_001ab800(void);
 void YI__SEQUENCE__Init(void*, u32, u32);
 // 001abfd8: moved to src/anon/unit_001abb28.cpp
 
-void func_001d5370(u32*, u32, s32);
-void func_002534e0(u32, u32);
+void YS__IMAGE_DATA__set_by_bar(u32*, u32, s32);
+void Tz__CampMenu__StartHelpGra(u32, u32);
 // 001bba30: moved to src/yasui/libys/mission.cpp
 
 s32 func_001bb4a0(void);
@@ -95,7 +95,7 @@ void func_001c23a8(void*, u32, u32, u32, u32, u32, u32);
 extern s32 D_00351f30;
 extern u32 D_01d49980[];
 // Returns 1 if x is in the registered list.
-s32 func_001c9db0(u32 x);  // 0x001c9db0: definition moved into src/yasui/libys/sacrifice.cpp
+s32 YS__SACRIFICE__IsSacrifice(u32 x);  // 0x001c9db0: definition moved into src/yasui/libys/sacrifice.cpp
 
 s32 func_00197920(void);
 s32 YS__PLAYER__IsMotionCapture(void*);
@@ -107,18 +107,18 @@ void func_00177dc8(u8*, u32, u32, u32, u32);
 void YS__FIELD_COMMAND__set_minigame(u32, void*, u32);
 void func_001d14e0(u8* o, u32 a, u32 b, u32 c);  // 0x001d14e0: definition moved into src/anon/unit_001d14e0.cpp
 
-u8 func_001ddef0(u32**, u8*);
+u8 ryj__PAX__create_user(u32**, u8*);
 u32 ryj__PAX__start(u32** o, u32 id);  // 0x001de168: definition moved into src/anon/unit_001ddcf0.cpp
 
 extern u8 D_00354bc0;
 extern u8 D_00354be0;
 u8 sceVu0CopyVector(void*, void*);  // memcpy16
-s32 func_002006b0(u8* a, u8* b);  // 0x002006b0: definition moved into src/anon/unit_00200578.cpp
+s32 pppRyjDrawMatrixWorldFrontCon(u8* a, u8* b);  // 0x002006b0: definition moved into src/anon/unit_00200578.cpp
 
 // Clears a 256-entry u64 table; the original has a 3-nop pad in the loop (asm).
 extern u64 D_01dadc00[];
 void sceMcInit(void);
-void func_00233ce0(void);
+void YI__MCARD__Init(void);
 void u_call0_00233c98(void);  // 0x00233c98: definition moved into src/anon/unit_002335e8.cpp
 
 // Sets a 2-bit mode field (bits 9-10).

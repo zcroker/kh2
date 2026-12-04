@@ -42,7 +42,7 @@ extern u8 D_0032bb30[] asm("D_0032bb30");
 extern u32 D_0034f240 asm("D_0034f240");
 void func_001c9770() asm("func_001c9770");
 void func_001adbc0() asm("func_001adbc0");
-s32 func_001a1658_x8414(s32, s32) asm("func_001a1658");
+s32 func_001a1658_x8414(s32, s32) asm("YS__SHEET__AllocPart");
 void func_001adb80(s32, s32) asm("func_001adb80");
 void func_001a17c8_x8416(s32) asm("YS__SHEET__Free");
 void YS__RECOV__Exec(s32 n) asm("YS__RECOV__Exec");
@@ -84,7 +84,7 @@ void YS__RECOV__Exec(s32 n) {
 namespace n001adb80 {
 struct S1adb80 { s32 a; s32 b; };
 u8 ys_max_mp_1adb80(void*, bool) asm("_ZN2YS5SHEET6max_mpEb");
-u8 func_001a1910_u8(void*, s32, s32) asm("func_001a1910");
+u8 func_001a1910_u8(void*, s32, s32) asm("YS__SHEET___add_hp");
 u8 func_001adb80(void* a0, S1adb80* a1) asm("func_001adb80");
 u8 func_001adb80(void* a0, S1adb80* a1) {
     ys_max_mp_1adb80(a1, 0);
@@ -792,8 +792,8 @@ u32 YS__DATABUFF__ReadBar(u32) asm("YS__DATABUFF__ReadBar");
 u8* bar_find_nth(u32, u32, s32) asm("bar_find_nth");
 extern u32 D_00350de8 asm("D_00350de8");
 extern u32 D_01c94040[] asm("D_01c94040");
-void func_001aeb80(void) asm("func_001aeb80");
-void func_001aeb80(void) {
+void YS__LOCALSET__SysInit(void) asm("YS__LOCALSET__SysInit");
+void YS__LOCALSET__SysInit(void) {
     u32 v = YS__DATABUFF__ReadBar(D_00350de8);
     for (s32 i = 0; i < 19; i++) {
         D_01c94040[i] = *(u32*)(bar_find_nth(v, 2, i) + 8);
@@ -845,9 +845,9 @@ extern Mgr* D_00350df0 asm("D_00350df0");
 extern u32 D_0034f240 asm("D_0034f240");
 extern u8 D_00351ec8[] asm("D_00351ec8");
 s32 func_001bb9f0(void) asm("func_001bb9f0");
-void func_001aefa0(Mgr*) asm("func_001aefa0");
+void YS__GAMEOVER__check_mickey(Mgr*) asm("YS__GAMEOVER__check_mickey");
 void func_001c8d80(void*, s32) asm("func_001c8d80");
-void func_001af0c0(Mgr*) asm("func_001af0c0");
+void YS__GAMEOVER__setup(Mgr*) asm("YS__GAMEOVER__setup");
 void dk__BGM__GameOver(void) asm("dk__BGM__GameOver");
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 s32 func_00195328(s32) asm("func_00195328");
@@ -880,12 +880,12 @@ void func_001aec50(Mgr* m, s32 arg1, s32 mode) {
     }
     D_00350df0 = m;
     if (m->mode == 0) {
-        if (func_001bb9f0()) func_001aefa0(m);
+        if (func_001bb9f0()) YS__GAMEOVER__check_mickey(m);
     }
     D_0034f240 |= 2;
     if (m->mode != 2) {
         func_001c8d80(D_00351ec8, 1);
-        func_001af0c0(m);
+        YS__GAMEOVER__setup(m);
     }
     dk__BGM__GameOver();
     switch (m->mode) {
@@ -928,12 +928,12 @@ void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) {
     }
     D_00350df0 = m;
     if (m->mode == 0) {
-        if (func_001bb9f0()) func_001aefa0(m);
+        if (func_001bb9f0()) YS__GAMEOVER__check_mickey(m);
     }
     D_0034f240 |= 2;
     if (m->mode != 2) {
         func_001c8d80(D_00351ec8, 1);
-        func_001af0c0(m);
+        YS__GAMEOVER__setup(m);
     }
     dk__BGM__GameOver();
     switch (m->mode) {
@@ -993,8 +993,8 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 YS__FRIEND__can_sacrifice_leave(u8*) asm("YS__FRIEND__can_sacrifice_leave");
 f32 func_002f8b30(f32, f32) asm("func_002f8b30");
 #define MAX257(a, b) ((a) > (b) ? (a) : (b))
-void func_001aefa0(u8* a0) asm("func_001aefa0");
-void func_001aefa0(u8* a0) {
+void YS__GAMEOVER__check_mickey(u8* a0) asm("YS__GAMEOVER__check_mickey");
+void YS__GAMEOVER__check_mickey(u8* a0) {
     for (s32 i = 0; i < 2; i++) {
         u8* p = func_0017df58(i);
         if (YS__OBJ__is_exist(p)) {
@@ -1018,8 +1018,8 @@ s32 YS__PLAYER__is_changing(u8*) asm("YS__PLAYER__is_changing");
 u32 func_001d1438(s32) asm("func_001d1438");
 u32 func_0016a020(u8*) asm("func_0016a020");
 static inline bool Is12(u8* p) { return *(s32*)(p + 2896) == 12; }
-void func_001af0c0(u8* o) asm("func_001af0c0");
-void func_001af0c0(u8* o)
+void YS__GAMEOVER__setup(u8* o) asm("YS__GAMEOVER__setup");
+void YS__GAMEOVER__setup(u8* o)
 {
     if (*(u8*)(o + 12) == 0) func_001bb468(o);
     else *(void**)(o + 44) = (void*)func_001af638;
@@ -1140,11 +1140,11 @@ void func_001af360(void* a) {
 // ---- 001af398 (gap: GAMEOVER task step callback)
 namespace n001af398 {
 extern u8* D_00350df0 asm("D_00350df0");
-s32 func_001af420(u8*) asm("func_001af420");
+s32 YS__GAMEOVER__exec(u8*) asm("YS__GAMEOVER__exec");
 void func_001024a8(void*) asm("func_001024a8");
 void func_001af398(void* t) asm("func_001af398");
 void func_001af398(void* t) {
-    if (func_001af420(D_00350df0)) return;
+    if (YS__GAMEOVER__exec(D_00350df0)) return;
     func_001024a8(t);
 }
 }  // namespace n001af398
@@ -1192,14 +1192,14 @@ void func_001c98f0(f32) asm("func_001c98f0");
 void YS__MICKEY__ReadRequest(void) asm("YS__MICKEY__ReadRequest");
 void func_001af8d8(W2024d_St*) asm("func_001af8d8");
 void func_00170888(s32) asm("func_00170888");
-s32 func_001c9df8(void) asm("func_001c9df8");
+s32 YS__SACRIFICE__IsExec(void) asm("YS__SACRIFICE__IsExec");
 s32 func_001c10f8(s32) asm("func_001c10f8");
-void func_00253410(s32, void*) asm("func_00253410");
+void Tz__CampMenu__StartSelector(s32, void*) asm("Tz__CampMenu__StartSelector");
 void func_001af778(W2024d_St*) asm("func_001af778");
 void dk__BGM__Continue(void) asm("dk__BGM__Continue");
-void func_001d00a8(void) asm("func_001d00a8");
-s32 func_001af420(W2024d_St* self) asm("func_001af420");
-s32 func_001af420(W2024d_St* self) {
+void YS__MICKEY__Start(void) asm("YS__MICKEY__Start");
+s32 YS__GAMEOVER__exec(W2024d_St* self) asm("YS__GAMEOVER__exec");
+s32 YS__GAMEOVER__exec(W2024d_St* self) {
     switch (self->step) {
     case 1:
         func_002bc788();
@@ -1241,18 +1241,18 @@ s32 func_001af420(W2024d_St* self) {
         break;
     case 5:
         if (self->flag) {
-            if (func_001c9df8() != 0) break;
-            func_00253410(func_001c10f8(10), self->f14);
+            if (YS__SACRIFICE__IsExec() != 0) break;
+            Tz__CampMenu__StartSelector(func_001c10f8(10), self->f14);
         } else {
             if (YS__CACHE_BUFF__IsFlushing() != 0) break;
             func_001af778(self);
-            func_00253410(self->f10, self->f30);
+            Tz__CampMenu__StartSelector(self->f10, self->f30);
         }
         self->step++;
         break;
     case 7:
         dk__BGM__Continue();
-        func_001d00a8();
+        YS__MICKEY__Start();
         return 0;
     case 8:
         return 0;
@@ -1319,12 +1319,12 @@ void func_001af6f0(s32 ev) {
 namespace n001af778 {
 extern void* D_00350dec asm("D_00350dec");
 void* func_001708f8(void*, s32) asm("func_001708f8");
-void* func_001af7c0(void*, void*) asm("func_001af7c0");
+void* YS__GAMEOVER__get_motion(void*, void*) asm("YS__GAMEOVER__get_motion");
 struct Obj1af { u8 pad[4]; void* a; u8 pad2[40]; void* b; void* c; };
 void func_001af778(Obj1af* o) asm("func_001af778");
 void func_001af778(Obj1af* o) {
     o->a = func_001708f8(D_00350dec, -1);
-    o->c = func_001af7c0(o, o->b);
+    o->c = YS__GAMEOVER__get_motion(o, o->b);
 }
 }  // namespace n001af778
 
@@ -1339,8 +1339,8 @@ W8008CD* w8008_GetCharaData(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 s32 w8008_sprintf(char*, const char*, u32) asm("_Z16wtarget_002fee78jjjj");
 W8008Ent* bar_find_nth(void*, s32, s32) asm("bar_find_nth");
 W8008Ent* bar_find_named(s32, s32, s32, s32) asm("bar_find_named");
-s32 func_001af7c0(W8008Arg* a, u32 id) asm("func_001af7c0");
-s32 func_001af7c0(W8008Arg* a, u32 id)
+s32 YS__GAMEOVER__get_motion(W8008Arg* a, u32 id) asm("YS__GAMEOVER__get_motion");
+s32 YS__GAMEOVER__get_motion(W8008Arg* a, u32 id)
 {
     W8008CD* cd = w8008_GetCharaData(id);
     s32 k = 0;
@@ -1407,8 +1407,8 @@ void YS__GAMEOVER__Reraise(void) {
 // ---- 001af9e8 from src/anon/tiny.cpp
 namespace n001af9e8 {
 extern u32 D_00350df0 asm("D_00350df0");
-u32 func_001af9e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001af9e8jjjj");
-u32 func_001af9e8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__GAMEOVER__IsExec(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__GAMEOVER__IsExecjjjj");
+u32 YS__GAMEOVER__IsExec(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -1420,10 +1420,10 @@ u32 func_001af9e8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001af9f8 from src/anon/tiny_auto80_queue.cpp
 namespace n001af9f8 {
 void func_00102670(...) asm("func_00102670");
-void func_001af9f8() asm("_Z13func_001af9f8v");
+void YS__GAMEOVER__Abort() asm("_Z19YS__GAMEOVER__Abortv");
 extern u32 D_00350df0 asm("D_00350df0");
 extern u32 D_0032b96c asm("D_0032b96c");
-void func_001af9f8() {
+void YS__GAMEOVER__Abort() {
     u32 p = D_00350df0;
     if (p == 0) {
         return;
@@ -1476,9 +1476,9 @@ void func_001afa88(u32 a0) {
 
 // ---- 001afae0 from src/anon/tiny.cpp
 namespace n001afae0 {
-void func_001afae0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001afae0jjjj");
+void YS__VOICE__ReadEnd(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18YS__VOICE__ReadEndjjjj");
 extern u32 D_00350df8 asm("D_00350df8");
-void func_001afae0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YS__VOICE__ReadEnd(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_00350df8 = 0;
 
 }
@@ -1503,7 +1503,7 @@ void func_001afaf0(u32 a0) {
     YS__VOICE__ReadEntryId(567, s0);
     YS__VOICE__ReadEntryId(568, s0);
     func_00170c00(s0);
-    return func_001afae0();
+    return YS__VOICE__ReadEnd();
 }
 }  // namespace n001afaf0
 
@@ -1518,14 +1518,14 @@ void func_001afb80(u32 a0, u32 a1, u32 a2, u32 a3) {
 
     func_001afa88(a0);
 
-    s32 idx = func_001afe30(s0);
+    s32 idx = YS__VOICE__GetBank(s0);
     if (idx >= 0) {
         u32* p = (u32*)(D_01c90000 + 16528 + idx * 12);
         *p &= (u32)-2;
     }
 
     YS__VOICE__ReadEntryId(s2, s1);
-    return func_001afae0();
+    return YS__VOICE__ReadEnd();
 }
 }  // namespace n001afb80
 
@@ -1608,8 +1608,8 @@ void func_001afe18(void) {
 namespace n001afe30 {
 struct E1af { u32 a; s32 key; u32 c; };
 extern E1af D_01c94090[3] asm("D_01c94090");
-s32 func_001afe30(s32 key) asm("func_001afe30");
-s32 func_001afe30(s32 key) {
+s32 YS__VOICE__GetBank(s32 key) asm("YS__VOICE__GetBank");
+s32 YS__VOICE__GetBank(s32 key) {
     s32 i;
     for (i = 0; i < 3; i++) {
         if (D_01c94090[i].key == key) return i;
@@ -1620,11 +1620,11 @@ s32 func_001afe30(s32 key) {
 
 // ---- 001afe70 from src/anon/batch_w39.cpp
 namespace n001afe70 {
-u8* func_001aff90(u32, u32, u32) asm("func_001aff90");
+u8* YS__VOICE__GetTableNum(u32, u32, u32) asm("YS__VOICE__GetTableNum");
 int func_001affe0(u8*, u32, u32) asm("func_001affe0");
 int func_001afe70(u32 a, u32 b, u32 c, u32* out) asm("func_001afe70");
 int func_001afe70(u32 a, u32 b, u32 c, u32* out) {
-    u8* r = func_001aff90(a, b, c);
+    u8* r = YS__VOICE__GetTableNum(a, b, c);
     if (!r) return -1;
     *out = r[2];
     return func_001affe0(r, a, c);
@@ -1634,8 +1634,8 @@ int func_001afe70(u32 a, u32 b, u32 c, u32* out) {
 // ---- 001afee8 from src/anon/batch_wcx.cpp
 namespace n001afee8 {
 s32 func_00181500(s32) asm("func_00181500");
-s32 func_001afee8(s32 a, s32 b) asm("func_001afee8");
-s32 func_001afee8(s32 a, s32 b)
+s32 YS__VOICE__GetPartyNum(s32 a, s32 b) asm("YS__VOICE__GetPartyNum");
+s32 YS__VOICE__GetPartyNum(s32 a, s32 b)
 {
     if (a == b) return -1;
     if (!func_00181500(6220) && !func_00181500(6156) && !func_00181500(6190)) {
@@ -1652,8 +1652,8 @@ namespace n001aff90 {
 struct E14 { u8 a; u8 b; u8 pad[12]; };
 struct Tbl { s32 x; s32 n; E14 e[1]; };
 extern Tbl* D_01c940b4 asm("D_01c940b4");
-E14* func_001aff90(s32 a, s32 b) asm("func_001aff90");
-E14* func_001aff90(s32 a, s32 b)
+E14* YS__VOICE__GetTableNum(s32 a, s32 b) asm("YS__VOICE__GetTableNum");
+E14* YS__VOICE__GetTableNum(s32 a, s32 b)
 {
     E14* e = D_01c940b4->e;
     for (s32 i = 0; i < D_01c940b4->n; i++, e++) {
@@ -1706,11 +1706,11 @@ s32 func_001affe0(Tbl273* t, s32 a1, s32 a2) {
 
 // ---- 001b0148 from src/anon/batch_w12.cpp
 namespace n001b0148 {
-s32 func_001afee8(s32, s32) asm("func_001afee8");
+s32 YS__VOICE__GetPartyNum(s32, s32) asm("YS__VOICE__GetPartyNum");
 s32 func_001b0148(s32 x, s32 a, s32 v, s32 b) asm("func_001b0148");
 s32 func_001b0148(s32 x, s32 a, s32 v, s32 b) {
     if (v < 0) {
-        if (v == -3) return func_001afee8(a, b);
+        if (v == -3) return YS__VOICE__GetPartyNum(a, b);
         return -1;
     }
     return v;
@@ -1763,8 +1763,8 @@ void func_001b01d8(void** p) {
 
 // ---- 001b0210 from src/anon/batch_w13.cpp
 namespace n001b0210 {
-void func_001b0210(u8* p, s32 a1, s32 a2, s32 a3) asm("func_001b0210");
-void func_001b0210(u8* p, s32 a1, s32 a2, s32 a3) {
+void YS__VOICE__request(u8* p, s32 a1, s32 a2, s32 a3) asm("YS__VOICE__request");
+void YS__VOICE__request(u8* p, s32 a1, s32 a2, s32 a3) {
     if ((*(s32*)(p + 8) < 0 && *(s32*)(p + 16) == 0) || a2 >= *(s32*)(p + 12)) {
         *(s32*)(p + 8) = a1;
         *(s32*)(p + 12) = a2;
@@ -1779,7 +1779,7 @@ struct Obj;
 typedef u32 (*MkFn)(Obj*, s32, u32);
 struct Obj { void** vt; u32 f4; s32 id; u32 f12; u32 h16; u32 f20; u32 h24; };
 void func_001b0330(Obj*) asm("func_001b0330");
-s32 func_001b0320(Obj*) asm("func_001b0320");
+s32 YS__VOICE__is_play(Obj*) asm("YS__VOICE__is_play");
 u32 YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 s32 func_002bc420(u32) asm("func_002bc420");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
@@ -1793,7 +1793,7 @@ void YS__VOICE__exec(Obj* o)
         o->h16 = ((MkFn)o->vt[2])(o, id, YS__OBJ__get_pos(o->h24));
         return;
     }
-    if (!func_001b0320(o)) return;
+    if (!YS__VOICE__is_play(o)) return;
     if (func_002bc420(o->h16)) {
         if (o->h24 && YS__OBJ__is_exist(o->h24)) {
             func_002bc398(o->h16, YS__OBJ__get_pos(o->h24));
@@ -1809,8 +1809,8 @@ void YS__VOICE__exec(Obj* o)
 
 // ---- 001b0320 from src/anon/tiny.cpp
 namespace n001b0320 {
-u32 func_001b0320(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b0320jjjj");
-u32 func_001b0320(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__VOICE__is_play(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18YS__VOICE__is_playjjjj");
+u32 YS__VOICE__is_play(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -1820,12 +1820,12 @@ u32 func_001b0320(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001b0330 from src/anon/batch_w18.cpp
 namespace n001b0330 {
-u32 func_001b0320(u32, u32, u32, u32) asm("func_001b0320");
+u32 YS__VOICE__is_play(u32, u32, u32, u32) asm("YS__VOICE__is_play");
 void func_002bc358(u32, u32) asm("func_002bc358");
 void u_call4_001b0330(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16u_call4_001b0330jjjj");
 void u_call4_001b0330(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32* p = (u32*)a0;
-    if (func_001b0320(a0, a1, a2, a3)) {
+    if (YS__VOICE__is_play(a0, a1, a2, a3)) {
         func_002bc358(p[4], 0);
         p[4] = 0;
     }
@@ -1836,8 +1836,8 @@ void u_call4_001b0330(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001b0370 from src/anon/tiny_wrappers_more.cpp
 namespace n001b0370 {
 u32 func_002bc588(u32, u32, u32, u32) asm("_Z13func_002bc588jjjj");
-u32 func_001b0370(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b0370jjjj");
-u32 func_001b0370(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__VOICE_IOP__play(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YS__VOICE_IOP__playjjjj");
+u32 YS__VOICE_IOP__play(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_002bc588(((u32)(*(u32*)((u32)(a0) + 28u))), a1, a2, ((u32)(*(u32*)((u32)(a0) + 20u))));
 }
 }  // namespace n001b0370

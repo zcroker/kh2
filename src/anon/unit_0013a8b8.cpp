@@ -44,7 +44,7 @@ void dk__Monochrome__init(void) {
         a0 = 0;
     }
 
-    func_001dd208(a0);
+    ryj__EFFECT__Monochrome(a0);
     D_00347ffc = 1;
 }
 } // n0013a8f8
@@ -102,12 +102,12 @@ u32 func_0013a9f8(void) {
 // 0013aa38 (from src/anon/batch_w2029.cpp)
 namespace n0013aa38 {
 extern s32 D_00347ff8 asm("D_00347ff8");
-void func_001dd208(s32) asm("func_001dd208");
+void ryj__EFFECT__Monochrome(s32) asm("ryj__EFFECT__Monochrome");
 s32 dk__Monochrome__setType(s32 a) asm("dk__Monochrome__setType");
 s32 dk__Monochrome__setType(s32 a) {
     s32 old = D_00347ff8;
     D_00347ff8 = a;
-    if (a == 1) func_001dd208(a); else func_001dd208(0);
+    if (a == 1) ryj__EFFECT__Monochrome(a); else ryj__EFFECT__Monochrome(0);
     return old;
 }
 } // n0013aa38
@@ -148,12 +148,12 @@ void func_0013ab20(E784* r) {
 namespace dk {
 extern u8 D_0034805c asm("D_0034805c");
 extern "C" u32 dk__Sprite__update(...);
-extern "C" u32 func_0023acd8(...);
+extern "C" u32 YI__SEQUENCE__Control(...);
 void COMMAND_ONE::update() {
     u32 s0 = (u32)this;
     dk__Sprite__update((u32)this);
     if (*(s32*)((u32)this + (s32)(780)) >= *(s32*)((u32)&D_0034805c + (s32)(0))) {
-        func_0023acd8((u32)((s32)s0 + (436)));
+        YI__SEQUENCE__Control((u32)((s32)s0 + (436)));
         return;
     }
 }
@@ -465,7 +465,7 @@ void dk__SpriteImage__create(void*, s32, u32, s32) asm("dk__SpriteImage__create"
 s32 func_00242c70(void) asm("func_00242c70");
 s32 func_0013a9d0(void) asm("func_0013a9d0");
 void YI__IMAGE__ClutGray(void*, f32) asm("YI__IMAGE__ClutGray");
-void func_002367c8(void*) asm("func_002367c8");
+void YI__IMAGE__InitLoadImage(void*) asm("YI__IMAGE__InitLoadImage");
 extern u8* D_00348050 asm("D_00348050");
 void dk__COMMAND_DRAW__create(void) asm("dk__COMMAND_DRAW__create");
 void dk__COMMAND_DRAW__create(void) {
@@ -474,7 +474,7 @@ void dk__COMMAND_DRAW__create(void) {
     if (!func_0013a9d0()) return;
     u8* p = D_00348050 + 32;
     YI__IMAGE__ClutGray(p, 0.8f);
-    func_002367c8(p);                            
+    YI__IMAGE__InitLoadImage(p);                            
 }
 } // n0013b1d0
 
@@ -1805,7 +1805,7 @@ void func_0013b348(u32) asm("func_0013b348");
 void YI__IMAGE__Init(u8*, u32) asm("YI__IMAGE__Init");
 s32 func_0013a9d0(void) asm("func_0013a9d0");
 void YI__IMAGE__ClutGray(u8*, f32) asm("YI__IMAGE__ClutGray");
-void func_002367c8(u8*) asm("func_002367c8");
+void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 void func_0013d4c8(void) asm("func_0013d4c8");
 u8* func_0013cb80(void) asm("func_0013cb80");
 void dk__Sprite__initSqd(u8*, u32, u8*, u32) asm("dk__Sprite__initSqd");
@@ -1817,7 +1817,7 @@ void dk__COMMAND_DRAW__setSpecialCommandImage(u32 a, u32 b) {
     s = D_00348050 + 32;
     YI__IMAGE__Init(s, a);
     if (func_0013a9d0()) YI__IMAGE__ClutGray(s, 0.95f);
-    func_002367c8(s);                            
+    YI__IMAGE__InitLoadImage(s);                            
     D_003484a0->f672 = b;
     func_0013d4c8();
     dk__Sprite__initSqd(D_003484a0->sub, b, func_0013cb80() + 32, D_00348578.f8);

@@ -1,16 +1,16 @@
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));
 
-/* func_001e6688 */
+/* pppPartDrawReady */
 typedef struct { s32 a, b, c, d, e, f, g, h; } S8_01da8cd0;
 typedef struct { s32 x, y; } S2_00354690;
 extern S8_01da8cd0 D_01da8cd0;
 extern S2_00354690 D_00354690;
-void func_001e6648(void);
+void pppInitDraw(void);
 void func_001e2b68(void);
-void func_001e6688(void);  // 0x001e6688: definition moved into src/anon/unit_001e0cb8.cpp
+void pppPartDrawReady(void);  // 0x001e6688: definition moved into src/anon/unit_001e0cb8.cpp
 
-/* func_001e6ed8 */
+/* pppSetPartMatrix */
 void f3f98(void*, void*) asm("_Z16sceVu0CopyMatrixjjjj");
 void f3d08(void*, void*, void*) asm("_Z15sceVu0MulMatrixjjjj");
 void sceVu0InversMatrix(void*, void*);  // convert_vectors_to_scalar
@@ -21,7 +21,7 @@ extern u128 D_01d9e7f0, D_01d9e800, D_01d9e810, D_01d9e820;
 typedef union { f32 f; u128 q; } FQ; extern FQ D_01d9e830;
 extern u128 D_01d9e8c0, D_01d9e8d0, D_01d9e8e0, D_01d9e8f0;
 extern u8 D_01d9ea00[];
-void func_001e6ed8(u128* a, u128* b, u128* c, u128* d);  // 0x001e6ed8: definition moved into src/anon/unit_001e0cb8.cpp
+void pppSetPartMatrix(u128* a, u128* b, u128* c, u128* d);  // 0x001e6ed8: definition moved into src/anon/unit_001e0cb8.cpp
 
 /* partMng.c asserts (file name string D_0036e9d0) */
 void func_002fdfc8(const char*, ...);  // device_vprintf_va

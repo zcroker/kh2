@@ -20,7 +20,7 @@ void func_0016bd60(u8*, s32);
 QV* YS__OBJ__get_pos(u8*);
 f32 func_002f8ad0(f32, f32);
 void func_0016aeb8(u8*, f32);
-s32 func_0019bad8(u8*);
+s32 YS__OBJ__is_hit_bg(u8*);
 void dk__Octree__collisionToMap(QV*, QV*);
 void func_0016ace0(u8*, QV*);
 void func_0016cc18(s32, s32, s32*, s32, s32);

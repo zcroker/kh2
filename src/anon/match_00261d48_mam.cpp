@@ -12,14 +12,14 @@ u8* func_00257770(void);
 void func_00139d78(u8*);
 s32 func_00257140(s32);
 s32 func_00257130(void);
-s32 func_00257158(u16, u8, s32);
+s32 Tz__CmTop__GetItemFontColor(u16, u8, s32);
 void func_00138c10(u8*, s32);
 s32 func_002891e8(s32);
 s32 func_00289300(s32);
 void Tz__CmItem__UpdateStockList(void);
-void func_00261ce8(s32);
+void Tz__CmItem__GetEquipList(s32);
 s32 func_002827e0(s32, s32);
 u8* func_00281f30(s32);
 E261d48* func_00281f20(s32);
-void func_00261d48(void);  // 0x00261d48: definition moved into src/anon/unit_0025f6b8.cpp
+void Tz__CmItem__UpdateEquipList(void);  // 0x00261d48: definition moved into src/anon/unit_0025f6b8.cpp
 }

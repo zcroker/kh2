@@ -34,4 +34,4 @@ extern s32 D_00352be4, D_00352be8, D_00352bec, D_00352bf0, D_00352bf8, D_00352bf
 extern u64 D_00352c18;
 void sceVu0ScaleVector(V1f7b40*, V1f7b40*, f32);
 void func_001f7e90(Req1f7b40*);
-void func_001f7b40(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c);  // 0x001f7b40: definition moved into src/anon/unit_001f7b40.cpp
+void pppKeMdlDttDraw(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c);  // 0x001f7b40: definition moved into src/anon/unit_001f7b40.cpp

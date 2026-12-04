@@ -29,7 +29,7 @@ struct W1635Combo {
 extern "C" {
 void* W1635_getImage(void) asm("_ZN2sa14MUSICAL_TARGET8getImageEv");
 void* W1635_getSqd(void) asm("_ZN2sa10MUSICAL_2D6getSqdEv");
-void func_0022a0f8(W1635ComboPart*, s32, s32, s32);
+void sa__CIRCLE_MASK_INPUT__create(W1635ComboPart*, s32, s32, s32);
 void dk__GAUGE_ONE__create(W1635Sel*, s32, void*, void*, s32, s32, s32);
 void dk__Sprite__create(W1635Sel*, s32, void*, void*, s32, s32);
 void W1635_hide(W1635Sel*) asm("_ZN2dk5Obj2D4hideEv");
@@ -51,5 +51,5 @@ static inline void W1635_setParent(W1635Sel* p, void* parent) {
 #define SETPARENT(P, PAR) do { (P)->parent = (PAR); func_001396b0(P); if ((P)->parent) { (P)->flag = 0; func_001396b0(P); if ((P)->flag) func_0031a260(P, 0); } } while (0)
 // sa::MUSICAL_COMBO set-up: builds the two parts, ring, gauge and face sprites and parents them.
 // ring is pinned to s0 (one register asm + empty tie): without it gcc rotates the saved registers.
-void func_002298a8(W1635Combo* c, s32 mode);  // 002298a8: moved to src/sasa/musical_combo.cpp (linked unit)
+void sa__MUSICAL_COMBO__create(W1635Combo* c, s32 mode);  // 002298a8: moved to src/sasa/musical_combo.cpp (linked unit)
 }

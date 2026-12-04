@@ -16,5 +16,5 @@ s32 func_001688b8(void);
 
 // Loads up to two entries (handles from D_0035eec0) into the D_01dae6c0 buffer and records them.
 // The empty asm (no code) keeps total's add after dst's (sched2 order).
-void func_00253638(void);  // 0x00253638: definition moved into src/anon/unit_002530c8.cpp
+void Tz__CMData__Init(void);  // 0x00253638: definition moved into src/anon/unit_002530c8.cpp
 }

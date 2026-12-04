@@ -20,5 +20,5 @@ u8* YS__LEVELUP__Get(void* self, s32 a);  // 0x001b6fb0: definition moved into s
 
 s32 func_0016bba8(W1531_Ob*, s32, s32);
 void YS__COLLISION__set(W1531_E32*, W1531_Ob*, s32);
-void func_001b78d0(W1531_Lst* l);  // 0x001b78d0: definition moved into src/anon/unit_001b6a50.cpp
+void YS__OBJCLSN__set(W1531_Lst* l);  // 0x001b78d0: definition moved into src/anon/unit_001b6a50.cpp
 }

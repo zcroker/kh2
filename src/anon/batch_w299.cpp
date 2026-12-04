@@ -52,7 +52,7 @@ void func_001b7658(void*, s32, s32);
 struct Sub1c0 { u8 pad[16]; u8 f16; u8 f17; u8 f18; };
 struct Obj1c0 { u8 pad0[4]; s32 f4; u8 pad8[388-8]; s32 f388; u8 pad392[434-392]; u8 f434; u8 pad435[580-435]; Sub1c0* f580; u8 pad584[596-584]; s32 f596; u8 pad600[4]; s32 f604; };
 // 001c0690: moved to src/anon/unit_001c0638.cpp
-void func_001c0690(u8* p, Obj1c0* o);
+void YS__BONUSLEVEL__up(u8* p, Obj1c0* o);
 f32 sinf(f32);
 f32 cosf(f32);
 void fmatrix_set_identity(void*) asm("_Z20fmatrix_set_identityPv");

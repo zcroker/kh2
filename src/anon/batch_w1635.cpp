@@ -110,19 +110,19 @@ struct W1635Param {
 
 extern "C" {
 W1635FormInfo* YS__LEVELUP__Get(s32, u8);
-s32 func_001b73e8(W1635FormInfo*, s32);
-void func_001c2f90(void*, W1635Sheet*);
+s32 YS__LEVELUP__get_ap(W1635FormInfo*, s32);
+void YS__ABILITY__init(void*, W1635Sheet*);
 void YS__ABILITY__check(void*);
-void func_001a24a0(W1635Sheet*, u16);
+void YS__SHEET__apply_item(W1635Sheet*, u16);
 extern W1635Int D_01c6cabc;
 extern W1635Param* D_00352130;
 W1635Info* func_00177860(W1635Obj*);
 s32 YS__OBJ__is_exist(W1635Obj*);
 s32 YS__SHEET__is_mpdrive(W1635Sheet*);
-s32 func_001a2108(W1635Sheet*, s32, s32);
-s32 func_001a2200(W1635Sheet*, s32);
-s32 func_001a22b0(W1635Sheet*, s32, W1635Sheet*, W1635AttackData*);
-s32 func_001a2340(W1635Sheet*, s32, W1635Sheet*, W1635AttackData*);
+s32 YS__SHEET__adjust_game_level(W1635Sheet*, s32, s32);
+s32 YS__SHEET__adjust_lose_count(W1635Sheet*, s32);
+s32 YS__SHEET__adjust_element_ability(W1635Sheet*, s32, W1635Sheet*, W1635AttackData*);
+s32 YS__SHEET__adjust_combo_damage(W1635Sheet*, s32, W1635Sheet*, W1635AttackData*);
 s32 func_001a2478(W1635Sheet*);
 // pure: keeps the call heuristic from marking the fallback path as unlikely
 W1635Default* func_001c0cc8(void) __attribute__((pure));
@@ -133,5 +133,5 @@ void YS__SHEET__load(W1635Sheet* s, W1635SheetData* d);  // 0x001a11e0: definiti
 static inline bool W1635_is6(W1635Obj* o) { return o->xb50 == 6; }
 
 // Damage/amount for an attack against this sheet (idx picks the gauge used for the low-gauge bonus).
-s32 func_001a1e20(W1635Sheet* s, W1635Attack* a, W1635AttackData* ad, s32 idx);  // 0x001a1e20: definition moved into src/anon/unit_0019fb70.cpp
+s32 YS__SHEET__calc_damage(W1635Sheet* s, W1635Attack* a, W1635AttackData* ad, s32 idx);  // 0x001a1e20: definition moved into src/anon/unit_0019fb70.cpp
 }

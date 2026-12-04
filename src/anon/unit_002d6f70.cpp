@@ -294,7 +294,7 @@ void Ti__MGObj__reset_all_members(s32) asm("Ti__MGObj__reset_all_members");
 s32 Ti__MGObj__get_prize_count(s32) asm("Ti__MGObj__get_prize_count");
 void func_002d9220(O2d_w8024*, s32) asm("func_002d9220");
 P2d_w8024* func_002d73f0(O2d_w8024*) asm("func_002d73f0");
-void func_001ca8f8(f32, f32) asm("func_001ca8f8");
+void YS__PRIZEEFFECT_PO__set_get_param(f32, f32) asm("YS__PRIZEEFFECT_PO__set_get_param");
 /*TARGET 002d74c8*/
 void func_002d74c8(O2d_w8024* o, s32 a1, u8 a2) asm("func_002d74c8");
 void func_002d74c8(O2d_w8024* o, s32 a1, u8 a2)
@@ -326,7 +326,7 @@ void func_002d74c8(O2d_w8024* o, s32 a1, u8 a2)
     else if (o->ma4 == 6) func_002d9220(o, 1);
     o->fb0 = o->fac - 1.0f;
     P2d_w8024* p = func_002d73f0(o);
-    func_001ca8f8(p->f24, func_002d73f0(o)->f20);
+    YS__PRIZEEFFECT_PO__set_get_param(p->f24, func_002d73f0(o)->f20);
 }
 }  // namespace n002d74c8
 

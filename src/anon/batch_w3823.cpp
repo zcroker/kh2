@@ -9,9 +9,9 @@ struct Obj196 { s32 a0; s32 a4; u8 pad[0x178]; s32 c180; s32 c184; u8 pad2[0xd4]
 };
 struct Self { u8 pad[0x9fc]; u8 f9fc; u8 f9fd; };
 extern "C" {
-Obj196* func_001a1658(s32, s32);
+Obj196* YS__SHEET__AllocPart(s32, s32);
 void YS__SHEET__Free(Obj196*);
-void func_001a1910(Obj196*, s32, s32);
+void YS__SHEET___add_hp(Obj196*, s32, s32);
 void YS__SHEET__add_hp(Obj196*, s32, s32, s32);
 void YS__SHEET__add_mp(Obj196*, s32, s32);
 void func_001a1a50(Obj196*, s32);

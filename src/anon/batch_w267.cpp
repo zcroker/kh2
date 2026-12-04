@@ -1,7 +1,7 @@
 #include "../common/types.h"
 extern "C" {
 extern char D_0035eaf8[];
-void func_00237068(void*);
+void YI__SPRITE__Init(void*);
 struct S239 {
   void* vt; char pad[172];
   u32 a176; u32 a180;

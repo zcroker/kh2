@@ -128,17 +128,17 @@ void func_0014b200(void*, u32);
 void func_00138c10(void*, s32);
 void dk__Sprite3D__update(void*);
 void func_00139510(void*);
-s32 func_002249b8(void);
+s32 sa__MUSICAL__getStage(void);
 void func_0031a838(void*);
 void func_00239700(void*);
-void func_002294c8(void*, u32, s32*, u8*);
+void sa__MUSICAL_SCORE__create(void*, u32, s32*, u8*);
 void func_00229678(void*, u32, s32);
 u32 func_0022b688(s32);
 void func_002251c8(s32);
-void func_00224828(s32);
-void func_002248f8(s32);
-void func_002247e8(s32);
-void func_002248c0(s32);
+void sa__MUSICAL__setSuccess(s32);
+void sa__MUSICAL__addScore(s32);
+void sa__MUSICAL__setSuccessNg(s32);
+void sa__MUSICAL__clearCombo(s32);
 
 void* sa__MUSICAL_INPUT__BadPrint(void*);
 void sa__MUSICAL_INPUT__BadScore(s32);
@@ -146,7 +146,7 @@ void func_0022afe8(s32);
 u32 sa__MUSICAL_INPUT__GoodPrint(void*);
 void func_0022afa0(s32);
 u32 sa__MUSICAL_INPUT__ExcellentPrint(void*);
-void func_0022a7e0(W1636Score* s, s32 type);
+void sa__MUSICAL_INPUT__create(W1636Score* s, s32 type);
 }
 
 s32 D_0035e1f8[14] = { 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x77, 0x78, 0x79, 0x7a, 0x7b, 0x70, -1, 0 };
@@ -210,7 +210,7 @@ done:
     func_001024a8(t);
 }
 
-void func_0022a0f8(u8* p, s32 a1, s32 a2, s32 a3) {
+void sa__CIRCLE_MASK_INPUT__create(u8* p, s32 a1, s32 a2, s32 a3) {
     c_create(p, a1, a3);
     *(s32*)(p + 0x344) = a2;
     c_ftGsPrim(p + 0x20, 4);
@@ -258,7 +258,7 @@ void* func_0022a368(s32 type) {
     u8* h = *(u8**)(*(u8**)(D_00340000 + 32640) + 20);
     u8* o = (**(u8* (***)(u8*, u32, u32))h)(h, 5504, 0);
     func_00322790(o);
-    func_0022a7e0((W1636Score*)o, type);
+    sa__MUSICAL_INPUT__create((W1636Score*)o, type);
     return o;
 }
 
@@ -379,7 +379,7 @@ inline static void W1636_attach(W1636Group* g, W1636Score* s)
     g->owner = s;
 }
 
-void func_0022a7e0(W1636Score* s, s32 type)
+void sa__MUSICAL_INPUT__create(W1636Score* s, s32 type)
 {
     s32 a = 0;
     s32 b = 0;
@@ -426,12 +426,12 @@ void func_0022a7e0(W1636Score* s, s32 type)
         break;
     }
 
-    func_0022a0f8((u8*)&s->grp[0], 2500, 0, 11);
-    func_0022a0f8((u8*)&s->grp[3], 2500, 1, 11);
+    sa__CIRCLE_MASK_INPUT__create((u8*)&s->grp[0], 2500, 0, 11);
+    sa__CIRCLE_MASK_INPUT__create((u8*)&s->grp[3], 2500, 1, 11);
     dk__GAUGE_ONE__create(&s->bar[2], 2500, sqd, img, a, 100, 11);
-    func_0022a0f8((u8*)&s->grp[2], 2500, 1, 11);
+    sa__CIRCLE_MASK_INPUT__create((u8*)&s->grp[2], 2500, 1, 11);
     dk__GAUGE_ONE__create(&s->bar[1], 2500, sqd, img, 101, 500, 11);
-    func_0022a0f8((u8*)&s->grp[1], 2500, 1, 11);
+    sa__CIRCLE_MASK_INPUT__create((u8*)&s->grp[1], 2500, 1, 11);
     dk__GAUGE_ONE__create(&s->bar[0], 2500, sqd, img, 102, 700, 11);
     dk__Sprite__create(&s->face, 2500, sqd, img, c, 11);
     dk__Sprite__create(&s->base, 2499, sqd, img, b, 11);
@@ -523,7 +523,7 @@ void func_0022acf8(u8* a0) {
 
 void sa__MUSICAL_INPUT__scorePrint(s32 n, u32 b) {
     if (n <= 0) return;
-    if (func_002249b8() != 5) return;
+    if (sa__MUSICAL__getStage() != 5) return;
     s32 cnt = n;
     Heap2* h = D_00347f80.p->heap;
     ItemPanel* o = (ItemPanel*)h->vt->alloc(h, 2900, 0);
@@ -537,7 +537,7 @@ void sa__MUSICAL_INPUT__scorePrint(s32 n, u32 b) {
         func_00239700(s->b);
         s++;
     }
-    func_002294c8(o, 6, &cnt, (u8*)D_0035e1f8);
+    sa__MUSICAL_SCORE__create(o, 6, &cnt, (u8*)D_0035e1f8);
     func_00229678(o, b, cnt);
 }
 
@@ -569,32 +569,32 @@ void* sa__MUSICAL_INPUT__BadPrint(void* p) {
 }
 
 void func_0022afa0(s32 a) {
-    func_00224828(a);
+    sa__MUSICAL__setSuccess(a);
     func_0022afe8((s32)((f32)a * 1.5f));
 }
 
 s32 func_0022afe8_impl(s32 a0) asm("func_0022afe8");
 s32 func_0022afe8_impl(s32 a0) {
     s32 s0 = a0;
-    s32 v = func_002249b8();
+    s32 v = sa__MUSICAL__getStage();
     if (v == 5) {
         if (s0 <= 0) {
             s0 = 0;
         }
     }
-    func_002248f8(s0);
+    sa__MUSICAL__addScore(s0);
     return s0;
 }
 
 s32 func_0022b028_impl(s32 n) asm("sa__MUSICAL_INPUT__BadScore");
 s32 func_0022b028_impl(s32 n) {
-    func_002247e8(n);
-    if (func_002249b8() == 3) {
+    sa__MUSICAL__setSuccessNg(n);
+    if (sa__MUSICAL__getStage() == 3) {
         n = -n;
-        func_002248f8(n);
-    } else if (func_002249b8() == 5) {
+        sa__MUSICAL__addScore(n);
+    } else if (sa__MUSICAL__getStage() == 5) {
         n = -n;
-        if (n > 0) func_002248f8(n);
+        if (n > 0) sa__MUSICAL__addScore(n);
     } else {
         n = 0;
     }
@@ -602,7 +602,7 @@ s32 func_0022b028_impl(s32 n) {
 }
 
 void func_0022b0a0(s32 a0, void* a1) {
-    func_002248c0(a0);
+    sa__MUSICAL__clearCombo(a0);
     s32 n = func_0022b028_impl(a0);
     u32 v;
     if (n > 0) {
@@ -619,7 +619,7 @@ s32 func_002247d8(void);
 W1636Pad* func_00167bf0(s32);
 s32 isMusicalInputAllOk(void) asm("_ZN2sa6VIEWER19isMusicalInputAllOkEv");
 void func_002248d0(void);
-void func_002248c0_v(void) asm("func_002248c0");
+void func_002248c0_v(void) asm("sa__MUSICAL__clearCombo");
 s32 func_0022afa0_r(s32) asm("func_0022afa0");
 s32 func_0022afe8_r(s32) asm("func_0022afe8");
 }

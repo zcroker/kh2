@@ -29,7 +29,7 @@ u32 func_0016c770();
 u32 YS__PLAYER__FieldInit();
 u32 func_00182d80();
 u32 func_0018d790();
-u32 func_0019ef60();
+u32 YS__JUMPER__FieldInit();
 u32 func_001a3b08();
 u32 func_001b5400();
 u32 func_001d3b68();
@@ -71,10 +71,10 @@ u32 func_0015c1b0();
 u32 func_0015c1f0();
 u32 func_0015c210();
 u32 func_001a6ae8();
-u32 func_001d5a20();
+u32 YS__EVENT_SKIP__FieldInit();
 u32 func_001d7880();
 u32 func_00236560();
-u32 func_0023cdb8();
+u32 YI__VIBRATION__Reset();
 u32 func_00286628();
 u32 func_002c23f0();
 
@@ -102,7 +102,7 @@ u32 func_00169350(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00169350: definition mo
 
 u32 func_00197c90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00197c90: definition moved into src/anon/unit_00195d00.cpp
 
-u32 func_00197cc0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00197cc0: definition moved into src/anon/unit_00195d00.cpp
+u32 YS__EVENT__LayerOn(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00197cc0: definition moved into src/anon/unit_00195d00.cpp
 
 u32 func_001d7778(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d7778: definition moved into src/anon/unit_001d7458.cpp
 
@@ -110,9 +110,9 @@ u32 func_001e2bc8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e2bc8: definition mo
 
 u32 func_00233580(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00233580: definition moved into src/anon/unit_00232f08.cpp
 
-u32 func_00236410(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00236410: definition moved into src/anon/unit_00236180.cpp
+u32 YI__IMAGE__SetTexBP(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00236410: definition moved into src/anon/unit_00236180.cpp
 
-u32 func_00236428(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00236428: definition moved into src/anon/unit_00236180.cpp
+u32 YI__IMAGE__SetClutBP(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00236428: definition moved into src/anon/unit_00236180.cpp
 
 u32 func_00236478(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00236478: definition moved into src/anon/unit_00236180.cpp
 

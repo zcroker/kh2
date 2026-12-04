@@ -103,7 +103,7 @@ u32 func_0014abe8(void);
 u32 func_0014abf8(void);
 u32 func_0014aba8(void);
 void func_0014aa80(u32, s32, s32);
-void func_001de7d8(void*, u32, u32);
+void ryj__PAX__Init(void*, u32, u32);
 void ryj__SHAKE__Init(void);
 void func_00149c40(u64);
 void func_00169210(void);
@@ -112,19 +112,19 @@ void func_00149cb8(void);
 void func_00226a78(void);
 void dk__BGM__areaStart(void);
 void func_0013f0d0(void);
-void func_001bb438(void);
+void YS__MISSION__Activate(void);
 void func_0019ef70(Jumper*);
-void func_0019f070(Jumper*, s32);
+void YS__JUMPER__exec(Jumper*, s32);
 void dk__Vsync__initGameSpeed(void);
 void func_00109140(void);
 void func_00169030(TASK*);
 void func_0016fa98(s32, u32);
-s32 func_001a84f0(void);
-s32 func_001a8510(Jumper*);
+s32 YS__TREASURE__IsInfoEmpty(void);
+s32 YS__TREASURE__GetInfoNum(Jumper*);
 void func_001382b8(s32);
 void func_00102448(TASK*, s32);  // Tz::TaskYield
 void TASK_MANAGER__killTasks(u32, s32, s32);
-void func_001de910(void);
+void ryj__PAX__Ensure(void);
 void func_00182d80(void);
 s32 func_002283b0(void);
 void SOUND__areaInit(s32);
@@ -135,7 +135,7 @@ void func_00169148(TASK*);
 void dk__Monochrome__init(void);
 void func_00149c08(void);
 s32 func_0013a9f8(void);
-void func_001de7b0(s32);
+void ryj__PAX__ReadRequest(s32);
 void func_00169178(void);
 void func_00170888(TASK*);
 void dk__BGSE__playBackGroundSe(void);
@@ -156,14 +156,14 @@ void func_0013f050(u32);
 s32 func_00103b38(void);
 s32 func_002ee530(void);
 void YS__RECOV__Exec(u32);
-void func_001cd388(void);
+void YS__CONTINUE__Load(void);
 MAPJUMP_TASK* func_00102788(u32, u32, u32, void (*)(TASK*));
 void func_001c8d80(char*, s32);
 const char* func_00105ee8(u32);
 s32 func_002fee78(char*, const char*, ...);
 s32 strlen(const char*);
-s32 func_001d50b8(AREA*, Jumper*);
-s32 func_001d5a58(AREA*, Jumper*);
+s32 YS__CA_SHIP__IsSkipArea(AREA*, Jumper*);
+s32 YS__EVENT_SKIP__IsSkip(AREA*, Jumper*);
 void* func_00106178(void*, u32);
 u8* func_00170b30(u32);
 void draw_buffers_alloc(void*, s32, u32);
@@ -191,7 +191,7 @@ void AREA::start() {
     func_0014aa80(func_0014abf8(), 0, 0);
     func_0014aa80(func_0014abd8(), 0, 0);
     func_0014aa80(func_0014aba8(), 0, 0);
-    func_001de7d8(GetAllocator(), D_0034ecec, D_0034ecf0);
+    ryj__PAX__Init(GetAllocator(), D_0034ecec, D_0034ecf0);
     ryj__SHAKE__Init();
     func_00149c40(D_0034ecc0);
     func_00169210();
@@ -200,7 +200,7 @@ void AREA::start() {
     func_00226a78();
     dk__BGM__areaStart();
     func_0013f0d0();
-    func_001bb438();
+    YS__MISSION__Activate();
 }
 
 extern "C" {
@@ -218,19 +218,19 @@ void AREA__mainThread(TASK* task) {
         if (!func_00105310(&D_0032bae0, &j)) break;
         func_0016fa98(6, 0x8c0000);
         AREA__CreateAllocator(0x380000, 0x100000);
-        func_001de7d8(D_0032bb1c, 0x80000, 0x20000);
-        while (!func_001a84f0()) {
-            func_001382b8(func_001a8510(&j));
+        ryj__PAX__Init(D_0032bb1c, 0x80000, 0x20000);
+        while (!YS__TREASURE__IsInfoEmpty()) {
+            func_001382b8(YS__TREASURE__GetInfoNum(&j));
             func_00102448(task, 0);
         }
         D_003a7b08 = D_0032bae0;
         D_003a7b00 = 1;
         asm volatile("");  // sched2 barrier: keeps move a1,zero after the sb, for the jal delay slot
-        func_0019f070(&j, 0);
+        YS__JUMPER__exec(&j, 0);
         func_00102448(task, 0);
         D_003a7b00 = 0;
         TASK_MANAGER__killTasks(D_0032b968[1], 8, 8);
-        func_001de910();
+        ryj__PAX__Ensure();
         AREA::DestroyAllocator();
         func_0016fa98(6, 0xc0000);
         func_00182d80();
@@ -245,7 +245,7 @@ void AREA__mainThread(TASK* task) {
     func_00169148(task);
     dk__Monochrome__init();
     func_00149c08();
-    func_001de7b0(func_0013a9f8());
+    ryj__PAX__ReadRequest(func_0013a9f8());
     func_00169178();
     func_00170888(task);
     dk__BGSE__playBackGroundSe();
@@ -313,7 +313,7 @@ void func_00104e18(void) {
     TASK_MANAGER__killTasks(D_0032b96c, 1, 1);
     func_00169350();
     func_00149ec0(&D_0032baf0);
-    func_001de910();
+    ryj__PAX__Ensure();
     dk__Monochrome__exit(&D_0032baf0);
     func_00181ba0();
     AREA::DestroyAllocator();
@@ -335,7 +335,7 @@ void AREA::MapJumpTask(TASK* t) {
     if (self->snd != 0) YS__RECOV__Exec(self->snd);
     func_00104e18();
     if (self->flag8 != 0) {
-        func_001cd388();
+        YS__CONTINUE__Load();
         D_0032bb10.world = 0xff;
     }
     func_00104da0(&D_0032baf0);
@@ -428,7 +428,7 @@ extern "C" {
 
 s32 func_00105310(AREA* a, Jumper* j) {
     s32 r = 0;
-    if (func_001d50b8(a, j) || func_001d5a58(a, j)) r = 1;
+    if (YS__CA_SHIP__IsSkipArea(a, j) || YS__EVENT_SKIP__IsSkip(a, j)) r = 1;
     return r;
 }
 

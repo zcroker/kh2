@@ -135,7 +135,7 @@ s32 func_002a4990(s32) asm("func_002a4990");
 s32 func_002a4ad8(s32) asm("func_002a4ad8");
 s32 func_002a4430(void) asm("func_002a4430");
 s32 func_002a43f0(void) asm("func_002a43f0");
-W270It* func_001a80c8(u32) asm("func_001a80c8");
+W270It* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 void Tz__MenuUtil__MakeQuestionStr(u32, u8*, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 void* W270_tail4(u32) asm("_Z16u_tail4_00192048jjjj");
@@ -159,11 +159,11 @@ void func_002a3950(void) {
         } else if (func_002a43f0()) {
             W270_ctarget2(D_0035f5e8 + 0x982c, id, -1);
         } else {
-            W270_dup(W270_tail4(func_001a80c8(id)->h8), D_0035f5e8 + 0x982c);  // table24_find_by_id
+            W270_dup(W270_tail4(YS__ITEM_TABLE__Get(id)->h8), D_0035f5e8 + 0x982c);  // table24_find_by_id
         }
     } else {
         if (func_002a4430()) Tz__MenuUtil__MakeQuestionStr(id, D_0035f5e8 + 0x982c, 64);
-        else Tz__MenuUtil__MakeQuestionStr(func_001a80c8(id)->h8, D_0035f5e8 + 0x982c, 64);
+        else Tz__MenuUtil__MakeQuestionStr(YS__ITEM_TABLE__Get(id)->h8, D_0035f5e8 + 0x982c, 64);
     }
 }
 }  // namespace n002a3950

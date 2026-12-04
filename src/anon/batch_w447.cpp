@@ -3,7 +3,7 @@ extern "C" {
 struct W447E1a1 { u8 p0[600]; s32 cnt; u8 p604[8]; s32 key; };
 struct W447P1a1 { W447E1a1 e[64]; s32 freel[64]; s32 nfree; };
 extern W447P1a1 D_01c62fb8;
-s32 func_001db5a8(u32);
+s32 YS__ENEMYPARAM__Get(u32);
 W447E1a1* func_001a1018(u32);
 static inline __attribute__((always_inline)) W447E1a1* w447_next1a1(W447E1a1* p)
 {

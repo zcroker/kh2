@@ -29,10 +29,10 @@ void func_001c9780(f32 f12) {
 
 // ---- 001c97b0 from src/anon/batch_w239.cpp
 namespace n001c97b0 {
-void func_001ad990(u32, f32, f32, f32) asm("func_001ad990");
+void YS__FADE__start(u32, f32, f32, f32) asm("YS__FADE__start");
 void* func_0017e668(void) asm("func_0017e668");
 s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
-void* func_001a8f10(void*) asm("func_001a8f10");
+void* YS__MEMBER__PartToMemberPart(void*) asm("YS__MEMBER__PartToMemberPart");
 extern s32 D_00351f30 asm("D_00351f30");
 extern u32 D_01d49980[] asm("D_01d49980");
 void YS__SACRIFICE__StartPart(void* a, f32 f) asm("_Z24YS__SACRIFICE__StartPartPvf");
@@ -40,11 +40,11 @@ void YS__SACRIFICE__StartPart(void* a, f32 f) {
     u8* s0 = (u8*)func_0017e668();
     if (YS__OBJ__is_exist(s0)) {
         if (!(*(volatile u32*)(s0 + 2040) & 0x10)) {
-            func_001ad990((u32)(s0 + 2092), 1.0f, 0.0f, f);
+            YS__FADE__start((u32)(s0 + 2092), 1.0f, 0.0f, f);
         }
         *(u32*)(s0 + 2040) |= 0x10;
     }
-    D_01d49980[D_00351f30++] = (u32)func_001a8f10(a);                  
+    D_01d49980[D_00351f30++] = (u32)YS__MEMBER__PartToMemberPart(a);                  
 }
 }  // namespace n001c97b0
 
@@ -53,14 +53,14 @@ namespace n001c9860 {
 s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 void* func_0017df58(s32) asm("func_0017df58");
 void* func_0016a070(void*) asm("func_0016a070");
-s32 func_001c9958(void*, void*) asm("func_001c9958");
+s32 YS__SACRIFICE__CheckForm(void*, void*) asm("YS__SACRIFICE__CheckForm");
 void func_001c9780(void*, f32) asm("func_001c9780");
 void YS__SACRIFICE__StartForm(void* p) asm("YS__SACRIFICE__StartForm");
 void YS__SACRIFICE__StartForm(void* p) {
     s32 i;
     for (i = 0; i < 2; i++) {
         void* o = func_0017df58(i);
-        if (YS__OBJ__is_exist(o) && func_001c9958(p, func_0016a070(o))) func_001c9780(o, 15.0f);
+        if (YS__OBJ__is_exist(o) && YS__SACRIFICE__CheckForm(p, func_0016a070(o))) func_001c9780(o, 15.0f);
     }
 }
 }  // namespace n001c9860
@@ -83,8 +83,8 @@ void func_001c98f0(f32 a0) {
 // ---- 001c9958 from src/anon/batch_w30.cpp
 namespace n001c9958 {
 static inline bool in_1_6(s32 a) { return a != 0 && a < 7; }
-u8 func_001c9958(s32 a, s32 b) asm("func_001c9958");
-u8 func_001c9958(s32 a, s32 b) {                     
+u8 YS__SACRIFICE__CheckForm(s32 a, s32 b) asm("YS__SACRIFICE__CheckForm");
+u8 YS__SACRIFICE__CheckForm(s32 a, s32 b) {                     
     if (!in_1_6(a)) return 0;
     switch (a) {
     case 2: return b == 2;
@@ -101,11 +101,11 @@ f32 func_001bbfd0(s32) asm("func_001bbfd0");
 u32 func_0017df58(s32) asm("func_0017df58");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 u32 func_0016a070(u32) asm("func_0016a070");
-s32 func_001c9958(s32, u32) asm("func_001c9958");
+s32 YS__SACRIFICE__CheckForm(s32, u32) asm("YS__SACRIFICE__CheckForm");
 s32 YS__FRIEND__can_sacrifice(u32) asm("YS__FRIEND__can_sacrifice");
 static inline bool tooFar(s32 mode) { return 1.0f < func_001bbfd0(mode); }
-s32 func_001c99b0(s32 mode) asm("func_001c99b0");
-s32 func_001c99b0(s32 mode) {
+s32 YS__SACRIFICE__GetFormStatus(s32 mode) asm("YS__SACRIFICE__GetFormStatus");
+s32 YS__SACRIFICE__GetFormStatus(s32 mode) {
     s32 cnt = 0;
     s32 res = 0;
     if (tooFar(mode)) return 0;
@@ -115,7 +115,7 @@ s32 func_001c99b0(s32 mode) {
         u32 c;
         if (YS__OBJ__is_exist(m)) c = func_0016a070(m);
         else c = 0;
-        if (!func_001c9958(mode, c)) continue;
+        if (!YS__SACRIFICE__CheckForm(mode, c)) continue;
         if (!c) { res = 2; break; }
         cnt++;
         if (!YS__FRIEND__can_sacrifice(m)) res = 1;
@@ -130,8 +130,8 @@ s32 func_001bc010(void) asm("func_001bc010");
 u32 func_0017df58(s32) asm("func_0017df58");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 s32 func_0017e3b8(u32) asm("func_0017e3b8");
-s32 func_001c9ab8(void) asm("func_001c9ab8");
-s32 func_001c9ab8(void) {
+s32 YS__SACRIFICE__CanSummon(void) asm("YS__SACRIFICE__CanSummon");
+s32 YS__SACRIFICE__CanSummon(void) {
     if (func_001bc010()) return 1;
     s32 i;
     for (i = 0; i < 2; i++) {
@@ -145,17 +145,17 @@ s32 func_001c9ab8(void) {
 
 // ---- 001c9b38 from src/anon/batch_w31.cpp
 namespace n001c9b38 {
-int func_001c9ab8(void*) asm("func_001c9ab8");
-int func_001c99b0(int) asm("func_001c99b0");
+int YS__SACRIFICE__CanSummon(void*) asm("YS__SACRIFICE__CanSummon");
+int YS__SACRIFICE__GetFormStatus(int) asm("YS__SACRIFICE__GetFormStatus");
 int YS__SACRIFICE__GetCommandStatus(u8* p) asm("YS__SACRIFICE__GetCommandStatus");
 int YS__SACRIFICE__GetCommandStatus(u8* p) {
     int r;
     switch (*(u16*)(p + 2)) {
     case 4:
-        return func_001c99b0(*(s16*)(p + 4));
+        return YS__SACRIFICE__GetFormStatus(*(s16*)(p + 4));
     case 72:
         r = 2;
-        if (!func_001c9ab8(p)) goto out;
+        if (!YS__SACRIFICE__CanSummon(p)) goto out;
     default:
         r = 0;
     }
@@ -167,14 +167,14 @@ out:
 // ---- 001c9b90 from src/anon/batch_w36.cpp
 namespace n001c9b90 {
 void func_001c9c00(void) asm("func_001c9c00");
-void func_001c9c78(u32) asm("func_001c9c78");
+void YS__SACRIFICE__Return(u32) asm("YS__SACRIFICE__Return");
 extern s32 D_00351f30 asm("D_00351f30");
 extern u32 D_01d49980[] asm("D_01d49980");
 void func_001c9b90(void) asm("func_001c9b90");
 void func_001c9b90(void) {
     s32 i;
     func_001c9c00();
-    for (i = 0; i < D_00351f30; i++) func_001c9c78(D_01d49980[i]);
+    for (i = 0; i < D_00351f30; i++) YS__SACRIFICE__Return(D_01d49980[i]);
     D_00351f30 = 0;
 }
 }  // namespace n001c9b90
@@ -201,9 +201,9 @@ void* func_001a8bd0(s32) asm("func_001a8bd0");
 s32 func_001a8bf8(void*, s32) asm("func_001a8bf8");
 u8* func_001a8b28(void) asm("func_001a8b28");
 u8* YS__FRIEND__AppearNearPlayer(u16, s32, f32, f32, f32) asm("YS__FRIEND__AppearNearPlayer");
-void func_001ad990(u8*, f32, f32, f32) asm("func_001ad990");
-u8* func_001c9c78(s32 a0) asm("func_001c9c78");
-u8* func_001c9c78(s32 a0) {
+void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
+u8* YS__SACRIFICE__Return(s32 a0) asm("YS__SACRIFICE__Return");
+u8* YS__SACRIFICE__Return(s32 a0) {
     void* m;
     s32 i;
     u8* r;
@@ -218,7 +218,7 @@ u8* func_001c9c78(s32 a0) {
         if (!(*(u32*)(r + 2040) & 0x10)) {
             f32 c = 15.0f;
             f32 b = 1.0f;
-            func_001ad990(r + 2092, 0.0f, b, c);
+            YS__FADE__start(r + 2092, 0.0f, b, c);
         }
     }
     return r;
@@ -239,8 +239,8 @@ u32 ys_can_end(void) {
 namespace n001c9db0 {
 extern s32 D_00351f30 asm("D_00351f30");
 extern u32 D_01d49980[] asm("D_01d49980");
-s32 func_001c9db0(u32 x) asm("func_001c9db0");
-s32 func_001c9db0(u32 x) {
+s32 YS__SACRIFICE__IsSacrifice(u32 x) asm("YS__SACRIFICE__IsSacrifice");
+s32 YS__SACRIFICE__IsSacrifice(u32 x) {
     s32 i;
     for (i = 0; i < D_00351f30; i++)
         if (D_01d49980[i] == x) return 1;
@@ -253,8 +253,8 @@ namespace n001c9df8 {
 inline void* operator new(unsigned int, void* p) { return p; }
 void* friend_get(s32) asm("_ZN2YS6FRIEND3GetEi");
 s32 obj_is_leave(void*) asm("_ZN2YS3OBJ8is_leaveEv");
-s32 func_001c9df8(void) asm("func_001c9df8");
-s32 func_001c9df8(void) {
+s32 YS__SACRIFICE__IsExec(void) asm("YS__SACRIFICE__IsExec");
+s32 YS__SACRIFICE__IsExec(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
         void* f = friend_get(i);

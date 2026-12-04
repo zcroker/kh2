@@ -53,5 +53,5 @@ extern u8 D_0035de56;
 }
 static inline s32 is4_w2387() { return *(s32*)(func_0014ac08() + 0xfc) == 4; }
 extern "C" {
-void func_00225b88(void);  // 0x00225b88: definition moved into src/anon/unit_00224780.cpp
+void sa__EVENT__checkEnd(void);  // 0x00225b88: definition moved into src/anon/unit_00224780.cpp
 }

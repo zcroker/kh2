@@ -55,7 +55,7 @@ s32 func_00257130(void);
 void func_00282240(s32, s32, s32);
 void Tz__ItemInfo__SortItemInfo(s32);
 
-void func_002634d8(s32 a);  // 0x002634d8: definition moved into src/anon/unit_002632d0.cpp
+void Tz__CmItem__GetItemInfo(s32 a);  // 0x002634d8: definition moved into src/anon/unit_002632d0.cpp
 
 }
 

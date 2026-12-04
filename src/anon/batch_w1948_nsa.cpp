@@ -19,5 +19,5 @@ extern s32 D_0035f04c;
 extern u8* D_0035f230;
 extern u8 D_00373de0;
 extern u16 D_00373e60[];
-void func_0027aaa0(void);  // 0x0027aaa0: definition moved into src/anon/unit_0027a6d8.cpp
+void Tz__CmAbility__UpdateIndiAbilityList(void);  // 0x0027aaa0: definition moved into src/anon/unit_0027a6d8.cpp
 }

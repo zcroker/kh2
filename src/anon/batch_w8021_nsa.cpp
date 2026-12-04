@@ -9,8 +9,8 @@ extern "C" {
 extern W8021T* D_00351184;
 extern u32 D_00351214;
 extern u8 D_00351ec0[];
-void func_001b6d00(void);
-s32 func_001a1658(s32, s32);
+void YS__CHANGEFORM__End(void);
+s32 YS__SHEET__AllocPart(s32, s32);
 s32 func_001d1438(s32);
 s32 func_0019c090(W8021Owner*);
 void func_001c8d80(void*, s32);

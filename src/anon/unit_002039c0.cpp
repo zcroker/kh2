@@ -32,14 +32,14 @@ void func_002039c0(u8* base, u8* c) {
 namespace n002039f8 {
 extern u8  D_01da0000 asm("D_01da0000");
 // alloc_aligned16
-extern "C" void func_001e7798(...) asm("func_001e7798");
+extern "C" void pppFree(...) asm("pppFree");
 /*TARGET 002039f8*/
-void func_002039f8(u32 a0, u8* a1) asm("_Z13func_002039f8jPh");
-void func_002039f8(u32 a0, u8* a1) {
+void pppRyjDrawShipolyBoneDes(u32 a0, u8* a1) asm("_Z24pppRyjDrawShipolyBoneDesjPh");
+void pppRyjDrawShipolyBoneDes(u32 a0, u8* a1) {
     u8* s0 = (u8*)(a0 + *(u32*)(*(u32*)(a1 + 12) + 4) + 160);
     u32 v = *(u32*)(s0 + 8);
     if (v != 0) {
-        func_001e7798(*(u32*)((u32)&D_01da0000 - 6428u), v);
+        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), v);
         *(u32*)(s0 + 8) = 0;
     }
 }

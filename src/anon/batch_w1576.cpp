@@ -56,7 +56,7 @@ s32 func_00287cd0(void);
 s32 func_002b4ff8(void);
 void func_00287cc0(s32);
 s32 func_00287d30(void);
-s32 func_00233e70(s32);
+s32 YI__MCARD__Sync(s32);
 s32 func_00234798(void);
 s32 func_00234758(void);
 void func_00241450(s32);
@@ -69,7 +69,7 @@ void Tz__CmSLBase__SetupWarningConfirm(s32);
 void Tz__MCard__GetDirInfo(s32);
 void func_00234570(s32, s32);
 
-void func_0025bbe0(void);  // 0x0025bbe0: definition moved into src/anon/unit_002588e8.cpp
+void Tz__CmSave__CtrlChkDataSize(void);  // 0x0025bbe0: definition moved into src/anon/unit_002588e8.cpp
 
 extern u8* D_00361f60;
 void func_0016a9a0(void);

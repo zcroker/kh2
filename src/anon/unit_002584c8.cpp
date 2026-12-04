@@ -38,7 +38,7 @@ extern VO* D_0035f088 asm("D_0035f088");
 extern u32 D_0035f08c asm("D_0035f08c");
 Ent* func_00253330(s32) asm("func_00253330");
 s32 func_00103560(void) asm("func_00103560");
-void func_0026dd18(s32, s32, s32) asm("func_0026dd18");
+void Tz__Selector__SetSelectorData(s32, s32, s32) asm("Tz__Selector__SetSelectorData");
 void func_0025f578(void) asm("func_0025f578");
 void func_00242790(void) asm("func_00242790");
 void func_002427c0(void) asm("func_002427c0");
@@ -58,7 +58,7 @@ void func_002582f8(void) {
         D_0035f080 = 0;
         D_0035f084 = 0;
     }
-    func_0026dd18(0, 0, -1);
+    Tz__Selector__SetSelectorData(0, 0, -1);
     D_0035f06c = -1;
     D_0035f06e = -1;
     D_0035f069 = 0;
@@ -112,9 +112,9 @@ void YI__LAYOUT__LAYOUT(u8*) asm("YI__LAYOUT__LAYOUT");
 u32 func_0023f948(u32, u32) asm("func_0023f948");
 u32 func_0023f908(u32, u32) asm("func_0023f908");
 void Tz__Layout__create(u8*, u32, u32, u32, u32, u32) asm("Tz__Layout__create");
-void func_0023f0c8(u8*, s32) asm("func_0023f0c8");
+void Tz__Layout__setNextNum(u8*, s32) asm("Tz__Layout__setNextNum");
 void Tz__Layout__SetImageCache(u8*) asm("Tz__Layout__SetImageCache");
-void func_0026dd18(u32, u32, s32) asm("func_0026dd18");
+void Tz__Selector__SetSelectorData(u32, u32, s32) asm("Tz__Selector__SetSelectorData");
 /*TARGET 002584c8*/
 // store_session_globals
 void Tz__Pause__PauseThread(void) asm("Tz__Pause__PauseThread");
@@ -129,9 +129,9 @@ void Tz__Pause__PauseThread(void) {
     D_0035f078 = p;
     u32 a = func_0023f948(D_0035f074, 0);
     Tz__Layout__create(D_0035f078, 30000, a, func_0023f908(D_0035f074, 0), 0, 0);
-    func_0023f0c8(D_0035f078, -1);
+    Tz__Layout__setNextNum(D_0035f078, -1);
     Tz__Layout__SetImageCache(D_0035f078);
-    func_0026dd18(D_0035f080, D_0035f084, -1);  // store_session_globals
+    Tz__Selector__SetSelectorData(D_0035f080, D_0035f084, -1);  // store_session_globals
 }
 }  // namespace n002584c8
 
@@ -152,7 +152,7 @@ extern s32 D_0035f084 asm("D_0035f084");
 extern s16 D_0035f06c asm("D_0035f06c");
 extern u8 D_0035f069 asm("D_0035f069");
 void Tz__Pause__CreateBg(s32) asm("Tz__Pause__CreateBg");
-void func_0026dd18(P *, s32, s32) asm("func_0026dd18");
+void Tz__Selector__SetSelectorData(P *, s32, s32) asm("Tz__Selector__SetSelectorData");
 /*TARGET 002585a0*/
 void func_002585a0(void) asm("func_002585a0");
 void func_002585a0(void)
@@ -168,7 +168,7 @@ void func_002585a0(void)
       new_var = D_0035f080->h14;
       Tz__Pause__CreateBg(new_var = new_var);
       new_var2 = 1;
-      func_0026dd18(*(&D_0035f080), D_0035f084, (D_0035f069) ? (-new_var2) : (D_0035f080->b3));
+      Tz__Selector__SetSelectorData(*(&D_0035f080), D_0035f084, (D_0035f069) ? (-new_var2) : (D_0035f080->b3));
     }
   }
   D_0035f069 = 0;
@@ -183,7 +183,7 @@ MenuMode1593* getMenuMode1593() asm("_Z11getMenuModev");
 s32 TASK_MANAGER__hasTask(u32, u32) asm("TASK_MANAGER__hasTask");
 void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32) asm("TASK_MANAGER__create_thread");
 void func_001039f8() asm("func_001039f8");
-void func_002530c8() asm("func_002530c8");
+void Tz__CampMenu__InitPriority() asm("Tz__CampMenu__InitPriority");
 void func_00258a30() asm("func_00258a30");
 void func_00287ad0() asm("func_00287ad0");
 s32 func_00287db0() asm("func_00287db0");
@@ -201,7 +201,7 @@ s32 func_00258630(void) {
         return 1;
     }
     if (func_00287db0()) func_00287ad0();
-    func_002530c8();
+    Tz__CampMenu__InitPriority();
     TASK_MANAGER__create_thread(getMenuMode1593()->list, 0, 1999, key, 0x1000);
     return 0;
 }
@@ -223,7 +223,7 @@ s32 YS__CACHE_BUFF__IsFlushing() asm("YS__CACHE_BUFF__IsFlushing");
 u32 func_001050c8() asm("func_001050c8");
 void func_00274ee8(u32) asm("func_00274ee8");
 void func_002535b0(s32) asm("func_002535b0");
-void func_00253568(s32) asm("func_00253568");
+void Tz__CampMenu__SetWorldMapType(s32) asm("Tz__CampMenu__SetWorldMapType");
 MenuFn* func_00253330(s32) asm("func_00253330");
 void func_00103ea0(void (*)()) asm("func_00103ea0");
 void func_00258ab0() asm("func_00258ab0");
@@ -243,7 +243,7 @@ void func_002586e0(u32 key) {
         func_00274ee8(func_001050c8());
         func_002535b0(0);
     } else if (D_0035f06c == 1) {
-        func_00253568(2);
+        Tz__CampMenu__SetWorldMapType(2);
     }
     func_00253330(D_0035f06c)->f4();
     D_0035f070 = 0;

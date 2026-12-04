@@ -115,7 +115,7 @@ struct S17f { u8 pad[48]; f32 f30; f32 f34; u8 pad2[104]; Vr v; };
 // 0017ff68: moved to src/yasui/libys/motion.cpp
 
 struct Slot180 { u32 obj; u32 key; };
-u32 func_00198580(u32, u32);  // check_div1000_500
+u32 YS__STDOBJ__call_se(u32, u32);  // check_div1000_500
 // 00180b10: moved to src/anon/unit_00180408.cpp
 
 struct Act { u8 pad[140]; u32 f8c; u8 pad2[8]; s32 f98; u32 f9c; };
@@ -181,7 +181,7 @@ extern u8 D_00351ec0[];
 // Destructor chain: own vtable, then the two base levels.
 void func_001cfeb0(u8* p);  // 0x001cfeb0: definition moved into src/anon/unit_001cf0b0.cpp
 
-void func_001d1678(u8*, s32);  // obj_init_28bytes
+void YS__MISSION2D__init(u8*, s32);  // obj_init_28bytes
 void func_001d19e8(u8*, s32);
 void func_001d16e8(u8*, u32, u32);
 extern u8 D_003525c8[];
@@ -189,15 +189,15 @@ extern u8 D_00352750[];
 void YS__MISSION_SCORE__MISSION_SCORE(u8* p);  // 0x001d4c98: definition moved into src/anon/unit_001d3c08.cpp
 
 s32 func_0019c898(u32);
-void func_001d5f30(u8*, u32);
-void func_001d6088(u32 id, u8* o);  // 0x001d6088: definition moved into src/anon/unit_001d4f40.cpp
+void YS__FORM_LEVEL__AddExp(u8*, u32);
+void YS__FORM_LEVEL__CheckWisdomAndFinal(u32 id, u8* o);  // 0x001d6088: definition moved into src/anon/unit_001d4f40.cpp
 
 extern s32 D_00352b50;
 s32 YS__OBJ__is_exist(u8*);
-s32 func_001dffd8(u8* p);  // 0x001dffd8: definition moved into src/anon/unit_001deb58.cpp
+s32 ryj__PAX__MANAGER__bind_effect_off(u8* p);  // 0x001dffd8: definition moved into src/anon/unit_001deb58.cpp
 
 extern u32 D_01d9e6e4;
-void func_001e7798(u32, u32);
+void pppFree(u32, u32);
 // Releases the three handles at +12/+16/+20 of the sub-block.
 void pppRyjMegaPlaceDes(u8* p, u8* d);  // 0x00207050: definition moved into src/anon/unit_00206be8.cpp
 
@@ -225,7 +225,7 @@ void cm_FadeOutStock(void* self);  // 0x00262fa0: definition moved into src/anon
 
 extern u32 D_0035f010;
 u8* func_00281180(u32, u32);
-u8* func_001a80c8(u16);  // table24_find_by_id
+u8* YS__ITEM_TABLE__Get(u16);  // table24_find_by_id
 struct Ent267 { u16 id : 15; u16 on : 1; };
 // Sums byte 7 of every enabled entry's record over the 80-entry list.
 s32 func_00267150(u32 a);  // 0x00267150: definition moved into src/anon/unit_00265580.cpp
@@ -243,7 +243,7 @@ void func_0028d2a0(u8* p);  // 0028d2a0: moved to src/anon/unit_0028c878.cpp
 struct VObj2b { void (**vt)(VObj2b*); u8 pad[28]; VObj2b* next; };
 void func_002be148(u8*);
 void func_00170950(u32);
-void func_001b86e0(u32);  // alloc_from_pool_magic_c
+void YS__LIBRETTO__Free(u32);  // alloc_from_pool_magic_c
 void func_00170320(s32);
 extern u32 D_003617fc;
 extern u8 D_003637e0[];
@@ -255,7 +255,7 @@ void YS__OBJ__start_pax(u8*, u32, u32, u32, u32);
 void func_002cf280(u8*, u32, u32);
 void Ti__MGOarashiGimObj__force_destroy(u8* p);  // 0x002d3f18: definition moved into src/anon/unit_002d2498.cpp
 
-void func_00198690(u8*);
+void YS__STDOBJ___OVR_post_exec(u8*);
 void func_0016b070(u8*, f32*);
 void func_0016ace0(u8*, f32*);
 void func_002de8e8(u8* p);  // 0x002de8e8: definition moved into src/anon/unit_002de3c8.cpp

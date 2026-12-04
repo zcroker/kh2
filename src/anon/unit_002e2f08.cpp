@@ -315,7 +315,7 @@ s32 func_0018b1b8(void*);
 void YS__NPC__end_rtn_action(void*);
 V3_2e3* func_0018c240(void*);
 FV2e3 YS__NPC__get_rtn_action_dir(void*);
-void* func_0019b260(s32);
+void* YS__UNIT_GROUP__Search(s32);
 void func_002cb7a0(void*, s32, FV2e3*);
 void func_002cb7c0(void*, void*, s32);
 FV2e3 func_002cb7c8(void*, s32);
@@ -554,7 +554,7 @@ void trap_set_path_by_id(BD_VALUE* bd) {
 }
 
 void trap_set_path_by_group(BD_VALUE* bd) {
-    void* g = func_0019b260(bd[1].i & 0xfffeffff);
+    void* g = YS__UNIT_GROUP__Search(bd[1].i & 0xfffeffff);
     if (g)
         bd[0].i = YS__OBJ__set_path(TOBJ(bd), -1, g);
     else

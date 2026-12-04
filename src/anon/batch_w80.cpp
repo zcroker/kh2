@@ -279,7 +279,7 @@ void func_0013b348(u32);
 void YI__IMAGE__Init(u8*, u32);
 s32 func_0013a9d0(void);
 void YI__IMAGE__ClutGray(u8*, f32);
-void func_002367c8(u8*);  // obj_dispatch_bitfield64
+void YI__IMAGE__InitLoadImage(u8*);  // obj_dispatch_bitfield64
 void func_0013d4c8(void);
 u8* func_0013cb80(void);  // get_global_358050
 void dk__Sprite__initSqd(u8*, u32, u8*, u32);
@@ -309,7 +309,7 @@ f32 func_0017ce10(f32);
 void func_0016aeb8(U1_Turn*, f32);
 void func_002cb708(void*);
 void func_00105110(void*);
-void* func_0019b328(void*, u32);
+void* YS__UNIT_GROUP__get_path(void*, u32);
 void* YS__UNIT__GetPath(u32);
 HasF4* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
 void* func_002cd018(U1_Eff*, void*, HasF4*, f32);
@@ -319,13 +319,13 @@ void func_00192e50(u32, char*, u32, char*, char*, char*, char*, char*, char*);
 s32 func_0019f528(u8*, s32);  // test_bit_by_index
 s32 func_0019f550(u8*, s32);  // test_bit_addressable
 U2_Lvl* YS__LEVELUP__Get(void*, u32);
-void func_001b72c0(U2_Lvl*, void*, u32, u32);
+void YS__LEVELUP__exec(U2_Lvl*, void*, u32, u32);
 void YS__LEVELUP__ShowEffect(U2_GrowOwn*);
 void func_001a1460(u32);
 s32 YS__BTLOBJ__is_damage_motion(u32);
 f32 func_00184a90(U4_Mover*);
 void YS__MOTION__start_2(u8*, u32, f32, f32);
-void func_001e8fe0(U5_Rot*, s32*);
+void pppGetRotMatrixXYZ(U5_Rot*, s32*);
 void func_0021efa8(U6_Osc*, u32);
 s32 sa__EVENT__checkStart(s32);
 s32 func_002baa20(u32);
@@ -337,16 +337,16 @@ void Tz__MenuBase__SaveMode(void);  // copy_globals_3words
 s32 func_00287db0(void);
 s32 func_0028acc8(u32);
 s32 func_00139d78(void*);
-void func_00243f48(void);
+void Tz__HEFT__LeaveAll(void);
 void func_001039f8(void);
-void func_00244148(void);
+void Tz__HEFT__CtrlTop(void);
 void func_002442b8(void);
 s32 func_001a6d08(u32);
 void func_0028d980(...);
 void func_00139620(U10_CurObj*);
 void func_001395f8(U10_CurObj*);
 void func_002fde18(void*, s32, u32);
-void func_00244b38(void);
+void Tz__HEFT__UpdateScore(void);
 U11_SprInfo* func_0023f1b0(u32);
 u32 func_0023c4b8(U11_SprInfo*, u32);
 u32 func_00236ca8(u32, u32);
@@ -372,8 +372,8 @@ void func_0028d8c0(U14_CurObj*, u32, u32, u32, u32, s32, s32, u32);
 s32 func_00181500(u32);
 U17_GotList* func_00294000(u32);
 s32 Tz__JmMiniGame__isPlay(u32);
-U18_Evt* func_001a82b0(U18_Evt*);
-U18_EvtInfo* func_001a80c8(u32);  // table24_find_by_id
+U18_Evt* YS__TREASURE__TABLE__Each(U18_Evt*);
+U18_EvtInfo* YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 s32 func_002a43b0(U18_Evt*);
 void func_00139510(void*);
 s32 func_002bb510(U20_Fade*);
@@ -393,7 +393,7 @@ void func_002e1440(U23_W80Obj*, U23_W80Vec*, U23_W80Vec*, U23_W80Vec*);
 U23_W80Vec* w80_pos_vec(void*) asm("YS__OBJ__get_pos");
 U23_AiParam* func_002d73f0(U23_Ai*);
 s32 func_002ceef8(U23_Ai*, U23_AiTgt*);
-U24_W80Eff* func_001db888(U24_W80Heap*, u32, void*);  // record_index_calc
+U24_W80Eff* YS__SIZEBLOCK__alloc(U24_W80Heap*, u32, void*);  // record_index_calc
 void func_002ed8a0(void);
 void func_002ed558(U24_W80Eff*, U24_W80Own*, u32, u32, void (*)(void));
 void func_002ed5a8(U24_W80Eff*);
@@ -429,7 +429,7 @@ s32 YS__OBJ__is_enable_collision(U1_Lk* o, s32 n);  // 0x0019bd08: definition mo
 void YS__LEVELUP__Check(void* o, U2_Grow* g, U2_GrowOwn* own);  // 0x001b71e8: definition moved into src/anon/unit_001b6a50.cpp
 
 #define U3_W80_MAX(a, b) ((a) > (b) ? (a) : (b))
-void func_001c0490(U3_TmrSet* s);  // 0x001c0490: definition moved into src/anon/unit_001bff88.cpp
+void YS__ATTACK_CHECK__exec(U3_TmrSet* s);  // 0x001c0490: definition moved into src/anon/unit_001bff88.cpp
 
 
 void YS__ACTION_GLIDEHOVER___control(void* self, U4_Mover* m);  // 0x001c39d0: definition moved into src/anon/unit_001c2b58.cpp
@@ -437,7 +437,7 @@ void YS__ACTION_GLIDEHOVER___control(void* self, U4_Mover* m);  // 0x001c39d0: d
 static inline void U5_w80_scale_row(f32* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
 }
-void func_00200b78(u8* base, U5_PartRef* r);  // 0x00200b78: definition moved into src/anon/unit_00200578.cpp
+void pppRyjMatrixWorldXYZCon(u8* base, U5_PartRef* r);  // 0x00200b78: definition moved into src/anon/unit_00200578.cpp
 
 static inline void U6_w80_scale_row(f32* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
@@ -452,13 +452,13 @@ static inline void func_0021f908_seed(U6_OscSet* s, u32 seed) {
 void func_0021f908(U6_OscSet* s, u32 a, u32 seed);  // 0x0021f908: definition moved into src/anon/unit_0021e988.cpp
 
 
-void func_002328c0(U7_SeReq* r);  // 0x002328c0: definition moved into src/anon/unit_00231500.cpp
+void sa__EVENT__set_bin_voice_all_fadeout(U7_SeReq* r);  // 0x002328c0: definition moved into src/anon/unit_00231500.cpp
 
 
 void func_00237808(U8_Rot3* o, f32 rx);  // 0x00237808: definition moved into src/anon/unit_00237068.cpp
 
 
-s32 func_00244068(void);  // 0x00244068: definition moved into src/anon/unit_00242478.cpp
+s32 Tz__HEFT__Control(void);  // 0x00244068: definition moved into src/anon/unit_00242478.cpp
 
 static inline void U10_w80_cur_setflag(U10_CurSub* s, u32 f) { s->f184 |= f; }
 void func_00244a60(void);  // 0x00244a60: definition moved into src/anon/unit_00242478.cpp
@@ -474,7 +474,7 @@ void w80_JmBattle_LeaveAllInner(void) asm("_ZN2Tz8JmBattle13LeaveAllInnerEv");
 void w80_JmBattle_LeaveAllInner(void);  // 0x002a67a8: definition moved into src/anon/unit_002a5a90.cpp
 
 
-void func_0024e678(void);  // 0x0024e678: definition moved into src/anon/unit_0024cda8.cpp
+void Tz__TTMY__Init(void);  // 0x0024e678: definition moved into src/anon/unit_0024cda8.cpp
 
 static inline void U14_w80_cur_setflag(U14_CurSub* s, u32 f) { s->f184 |= f; }
 void Tz__CANA__UpdateGra(void);  // 0x00252540: definition moved into src/anon/unit_00250fb8.cpp

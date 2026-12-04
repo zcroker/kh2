@@ -13,7 +13,7 @@ s32 func_00239d10(void*) asm("func_00239d10");
 u32 func_0014aba8() asm("func_0014aba8");
 void func_0014aa58(u32, s32, s32) asm("func_0014aa58");
 void func_0013f020() asm("func_0013f020");
-void func_0023acd8(void*) asm("func_0023acd8");
+void YI__SEQUENCE__Control(void*) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Draw(void*) asm("YI__SEQUENCE__Draw");
 /*TARGET 0015d440*/
 s32 dk__KeyHoleJumpEffect__jumpEffectOut_task() asm("dk__KeyHoleJumpEffect__jumpEffectOut_task");
@@ -26,7 +26,7 @@ s32 dk__KeyHoleJumpEffect__jumpEffectOut_task() {
             return 1;
         }
     }
-    func_0023acd8(&D_0034b0e0);
+    YI__SEQUENCE__Control(&D_0034b0e0);
     D_0034b0e0.f148 = 0;
     D_0034b0e0.f14c = 0;
     YI__SEQUENCE__Draw(&D_0034b0e0);

@@ -52,7 +52,7 @@ extern "C" {
 W1972Vec func_0016be98(W1972Obj*);
 W1972Vec YS__MATH__VectorRotY(f32, const W1972Vec&);
 
-W1972Vec w1972_ctarget(W1972Obj* self) asm("_Z16ctarget_001c1df8jjjj");
+W1972Vec w1972_ctarget(W1972Obj* self) asm("_Z32YS__ACTION_TORNADO__CalcMovementjjjj");
 // 001c1df8: moved to src/anon/unit_001c0638.cpp
 W1972Vec w1972_ctarget(W1972Obj* self);
 }

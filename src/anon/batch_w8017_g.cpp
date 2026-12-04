@@ -12,7 +12,7 @@ u8* func_002891b8(void*, s32);
 void func_0028aa40(void*);
 void func_0028f7a0(void);
 void func_0028d5d0(u32);
-void func_002748a0(void);
+void Tz__Jiminy__FadeOutAll(void);
 void func_00276e28(void);
 void func_0028ce38(void);
 void func_00288018(void);
@@ -20,7 +20,7 @@ void func_00276438(void);
 s32 func_00287cd0(void);
 s32 func_0028d008(s32);
 s32 func_002891d0(void*);
-void func_00275980(s32, s32);
+void Tz__Jiminy__CreateCursor(s32, s32);
 void func_002759e8(s32);
 void func_0028d620(u32);
 void func_0028cdb8(s32);
@@ -35,5 +35,5 @@ extern u8 D_0035f220;
 extern u8 D_0035f221;
 static inline bool busy_00275438(u8* v) { return *(s32*)(v + 400) || *(s32*)(v + 396); }
 static inline void tailL() { if (func_0028d6e8(D_0035f218)) func_0028d5d0(D_0035f218); }
-void func_00275438(void);  // 0x00275438: definition moved into src/anon/unit_002748a0.cpp
+void Tz__Jiminy__Draw(void);  // 0x00275438: definition moved into src/anon/unit_002748a0.cpp
 }

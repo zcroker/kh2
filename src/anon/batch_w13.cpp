@@ -20,11 +20,11 @@ void func_0014e098(s32);
 void func_001024a8(void*);
 u8 func_00176db0(void*, u32);
 u8 func_0016b558(void*, u32);
-u32 func_001a7588(u32, u32, u32, u32);
+u32 YS__BG__GetCrossPos(u32, u32, u32, u32);
 void* bar_find_nth(void*, s32, s32);  // entry_array_find_nth
 void YS__ACT__callback(void*, s32, void*, s32);
 void YS__LOCKON__release(void*);
-u8* func_0019f7d0(void);
+u8* YS__PLACE__GetElem(void);
 void YS__LINK_FLAG__Check(void);
 void func_003201e8(void*, void*);
 s32 func_001bb4a0(void);
@@ -139,7 +139,7 @@ u8* func_0019f8c0(void);  // 0x0019f8c0: definition moved into src/anon/unit_001
 
 // 001a6c90: moved to src/anon/unit_001a6a10.cpp
 
-void func_001b0210(u8* p, s32 a1, s32 a2, s32 a3);  // 0x001b0210: definition moved into src/anon/unit_001ada38.cpp
+void YS__VOICE__request(u8* p, s32 a1, s32 a2, s32 a3);  // 0x001b0210: definition moved into src/anon/unit_001ada38.cpp
 
 // 001b2488: moved to src/anon/unit_001b1d20.cpp
 
@@ -153,7 +153,7 @@ void YS__ACTION_CARPETBLOW__jump(void* a0, void* a1, Q128* a2);  // 0x001c9080: 
 
 void func_001ca718(void** p);  // 0x001ca718: definition moved into src/anon/unit_001ca638.cpp
 
-void func_001d2070(void** p);  // 0x001d2070: definition moved into src/anon/unit_001d14e0.cpp
+void YS__COMBOCOUNTER__dtor_delete(void** p);  // 0x001d2070: definition moved into src/anon/unit_001d14e0.cpp
 
 void func_001dcfb0(void);  // 0x001dcfb0: definition moved into src/anon/unit_001dbfd8.cpp
 
@@ -162,7 +162,7 @@ void func_001e0158(void* a);  // 0x001e0158: definition moved into src/anon/unit
 
 void func_001e27c0(u8* p);  // 0x001e27c0: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_0022dd40(u8* p);  // 0x0022dd40: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__set_bin_effect_delete(u8* p);  // 0x0022dd40: definition moved into src/anon/unit_0022d358.cpp
 
 u32* func_00232e60(void);  // 0x00232e60: definition moved into src/anon/unit_00231500.cpp
 

@@ -87,7 +87,7 @@ struct P1ac { u8 pad[112]; s32 st; u8 pad2[12]; u32 id; };
 
 struct E1af { u32 a; s32 key; u32 c; };
 extern E1af D_01c94090[3];
-s32 func_001afe30(s32 key);  // 0x001afe30: definition moved into src/anon/unit_001ada38.cpp
+s32 YS__VOICE__GetBank(s32 key);  // 0x001afe30: definition moved into src/anon/unit_001ada38.cpp
 
 extern u32 D_00350e78;
 void func_001b0330(void*);
@@ -100,7 +100,7 @@ void YS__LEVELUP__INFO__show_summon(u32* a, void* b);  // 0x001b7768: definition
 
 struct P1be { u8 pad[2728]; u32 a; u32 b; };
 void func_001bd668(void*);
-void func_001bd5b0(void*, s32, s32);
+void YS__PLAYER_COMMAND__open(void*, s32, s32);
 void YS__FIELD_COMMAND__set_minigame(P1be* p, u32 a, u32 b);  // 0x001befd8: definition moved into src/anon/unit_001bc568.cpp
 
 extern u8* D_01d49508;
@@ -116,7 +116,7 @@ s32 func_001c5f38(u8* p);  // 0x001c5f38: definition moved into src/anon/unit_00
 
 extern u16 D_0032fafe[];
 // Bump a saturating counter (max 999).
-void func_001d97f0(s32 i);  // 0x001d97f0: definition moved into src/anon/unit_001d7458.cpp
+void YS__BATTLE_REPORT__IncrementFormCount(s32 i);  // 0x001d97f0: definition moved into src/anon/unit_001d7458.cpp
 
 extern u32 D_00352970;
 extern void* D_00352960;
@@ -124,7 +124,7 @@ void func_001a4e30(void*);
 void func_001da278(void** p);  // 0x001da278: definition moved into src/anon/unit_001d9d00.cpp
 
 typedef void (*VFn)(void*);
-void func_001dba98(u8* p);  // 0x001dba98: definition moved into src/anon/unit_001d9d00.cpp
+void YS__CROWDOBJ__dec_child(u8* p);  // 0x001dba98: definition moved into src/anon/unit_001d9d00.cpp
 
 extern u32 D_0035dd08[64];
 void func_00226050(u32 v);  // 0x00226050: definition moved into src/anon/unit_00224780.cpp
@@ -139,7 +139,7 @@ void func_002314c0(f32* s);  // 0x002314c0: definition moved into src/anon/unit_
 
 struct E237 { u32 a; s32 lo; u32 b; s32 hi; u32 c; };
 struct P237 { u32 pad[2]; E237* e; u16* idx; };
-s32 func_00237578(P237* p, s32 i, s32 j);  // 0x00237578: definition moved into src/anon/unit_00237068.cpp
+s32 YI__SPRITE__GetGroupH(P237* p, s32 i, s32 j);  // 0x00237578: definition moved into src/anon/unit_00237068.cpp
 
 typedef void (*VFn2)(void*, void*);
 extern void* D_0035ec84;

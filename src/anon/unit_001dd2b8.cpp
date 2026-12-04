@@ -19,15 +19,15 @@
 namespace n001dd2b8 {
 void* kn__getProjection(s32) asm("kn__getProjection");
 void* kn__getCamera(s32) asm("kn__getCamera");
-void func_001dd320(void*, void*, s32) asm("func_001dd320");
+void ryj__EFFECT__Calc(void*, void*, s32) asm("ryj__EFFECT__Calc");
 extern u8 D_00352af0 asm("D_00352af0");
 extern u8 D_00352af1 asm("D_00352af1");
-void func_001dd2b8(void) asm("func_001dd2b8");
-void func_001dd2b8(void) {
+void ryj__EFFECT__CalcTask(void) asm("ryj__EFFECT__CalcTask");
+void ryj__EFFECT__CalcTask(void) {
     if (D_00352af1) return;
     if (!D_00352af0) return;
     void* a = kn__getProjection(0);                   
-    func_001dd320(a, kn__getCamera(0), 1);
+    ryj__EFFECT__Calc(a, kn__getCamera(0), 1);
 }
 }  // namespace n001dd2b8
 
@@ -57,31 +57,31 @@ s32 func_001dc790(W2045_Obj*) asm("func_001dc790");
 s32 func_001dc9d0(W2045_Obj*) asm("func_001dc9d0");
 s32 func_001dc9e0(W2045_Obj*) asm("func_001dc9e0");
 void func_001dca70(W2045_Obj*) asm("func_001dca70");
-void func_001dcae0(W2045_Obj*) asm("func_001dcae0");
-s32 func_001dcc60(W2045_Obj*) asm("func_001dcc60");
+void ryj__EFFECT__fade(W2045_Obj*) asm("ryj__EFFECT__fade");
+s32 ryj__EFFECT__is_draw(W2045_Obj*) asm("ryj__EFFECT__is_draw");
 s32 func_001dccc8(W2045_Obj*, u8) asm("func_001dccc8");
 void func_001e2c70(s32, s32) asm("func_001e2c70");
-void func_001e3330(s32) asm("func_001e3330");
+void pppSetUp(s32) asm("pppSetUp");
 void func_001e6250(void) asm("func_001e6250");
-s32 func_001e6280(s32, s32) asm("func_001e6280");
+s32 pppPartCalc(s32, s32) asm("pppPartCalc");
 void func_001e65c8(void) asm("func_001e65c8");
 void pppDeleteMng(s32) asm("pppDeleteMng");
-void func_001e6ed8(W2045_M44*, s32, W2045_V4*, W2045_V4*) asm("func_001e6ed8");
-void func_001e7008(f32) asm("func_001e7008");
+void pppSetPartMatrix(W2045_M44*, s32, W2045_V4*, W2045_V4*) asm("pppSetPartMatrix");
+void pppSetFrameTime(f32) asm("pppSetFrameTime");
 extern f32 D_00349e10 asm("D_00349e10");
 extern W2045_Obj* D_00352ae0 asm("D_00352ae0");
 extern u8 D_00352b00[] asm("D_00352b00");
 static inline bool w2045_flag26(W2045_Obj* o) { u8 b = (o->flags >> 26) & 1; return b; }
 struct W2045_V4b { f32 x, y, z, w; } __attribute__((aligned(16)));
-void func_001dd320(s32 a0, W2045_Arg1* a1, u8 a2) asm("func_001dd320");
-void func_001dd320(s32 a0, W2045_Arg1* a1, u8 a2) {
+void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2) asm("ryj__EFFECT__Calc");
+void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2) {
     W2045_V4 v0;
     W2045_V4 v1;
     W2045_M44 m;
     W2045_M44 r;
     kn__Camera__getPosition(a1, &v0);
     kn__Camera__getReference(a1, &v1);
-    func_001e6ed8(&a1->m, a0, &v0, &v1);
+    pppSetPartMatrix(&a1->m, a0, &v0, &v1);
     m = *func_00106ad0(a0);
     asm volatile(
         "lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\t"
@@ -94,24 +94,24 @@ void func_001dd320(s32 a0, W2045_Arg1* a1, u8 a2) {
         : : "r"(&r), "r"(&m), "r"(&a1->m) : "memory");
     func_00146680(D_00352b00, &r);
     if (a2) func_00143f78(D_00352b00, &v0);
-    func_001e7008(D_00349e10);
+    pppSetFrameTime(D_00349e10);
     func_001b81e8();
     func_001e6250();
     W2045_Obj* next;
     for (W2045_Obj* o = D_00352ae0; o; o = next) {
         next = o->next;
-        if (func_001dc9d0(o) && !w2045_flag26(o) && func_001dcc60(o)) {
+        if (func_001dc9d0(o) && !w2045_flag26(o) && ryj__EFFECT__is_draw(o)) {
             if (o->h) {
                 func_001e2c70(o->h, func_001dc790(o));
                 func_001dca70(o);
-                func_001e3330(o->h);
-                if (!func_001e6280(o->h, func_001dccc8(o, a2))) {
+                pppSetUp(o->h);
+                if (!pppPartCalc(o->h, func_001dccc8(o, a2))) {
                     pppDeleteMng(o->h);
                     o->h = 0;
                     o->flags |= 0x10000;
                 }
             }
-            if (func_001dc9e0(o) && !func_001dc738(o)) func_001dcae0(o);
+            if (func_001dc9e0(o) && !func_001dc738(o)) ryj__EFFECT__fade(o);
         }
     }
     func_001e65c8();
@@ -122,8 +122,8 @@ void func_001dd320(s32 a0, W2045_Arg1* a1, u8 a2) {
 // ---- 001dd568 from src/anon/batch_w96.cpp
 namespace n001dd568 {
 union FU_w96 { f32 f; u32 u; };
-void func_001dd568(u32* ids, FU_w96* keys, s32 lo, s32 hi) asm("func_001dd568");
-void func_001dd568(u32* ids, FU_w96* keys, s32 lo, s32 hi) {
+void ryj__qsort_effect(u32* ids, FU_w96* keys, s32 lo, s32 hi) asm("ryj__qsort_effect");
+void ryj__qsort_effect(u32* ids, FU_w96* keys, s32 lo, s32 hi) {
     s32 i = lo;
     s32 j = hi;
     f32 pivot = keys[(lo + hi) / 2].f;
@@ -143,8 +143,8 @@ void func_001dd568(u32* ids, FU_w96* keys, s32 lo, s32 hi) {
         i++;
         j--;
     }
-    if (lo < i - 1) func_001dd568(ids, keys, lo, i - 1);
-    if (j + 1 < hi) func_001dd568(ids, keys, j + 1, hi);
+    if (lo < i - 1) ryj__qsort_effect(ids, keys, lo, i - 1);
+    if (j + 1 < hi) ryj__qsort_effect(ids, keys, j + 1, hi);
 }
 }  // namespace n001dd568
 

@@ -199,7 +199,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
 u8 *func_002924d0() asm("func_002924d0");
-u8 *func_001a80c8(u32) asm("func_001a80c8");
+u8 *YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 s32 func_002914a8(u32, u32) asm("func_002914a8");
 inline int inline_fn(u8 *arg0, int arg1)
 {
@@ -217,7 +217,7 @@ u32 func_00291380(u32 a, u32 id)
   }
   r = 6;
   p = func_002924d0();
-  q = func_001a80c8(id);
+  q = YS__ITEM_TABLE__Get(id);
   if (!func_002914a8(a, id))
   {
     r = 248;
@@ -272,13 +272,13 @@ u32 func_00291380(u32 a, u32 id)
 
 // 002914a8 (from src/anon/batch_w40.cpp)
 namespace n002914a8 {
-u8* func_001a80c8(u32) asm("func_001a80c8");
+u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 extern s8 D_00374488[] asm("D_00374488");
 // Is the item's kind byte in the -1 terminated list?
 s32 func_002914a8(u32 a0, u32 a1) asm("func_002914a8");
 s32 func_002914a8(u32 a0, u32 a1) {
     s32 r = 0;
-    u8* v = func_001a80c8(a1);  // table24_find_by_id
+    u8* v = YS__ITEM_TABLE__Get(a1);  // table24_find_by_id
     for (s32 i = 0; D_00374488[i] >= 0; i++) {
         if (v[2] == D_00374488[i]) { r = 1; break; }
     }
@@ -301,7 +301,7 @@ void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 s32 func_00192048(s32) asm("func_00192048");
 s32 func_00291370(u8*, s32) asm("func_00291370");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
-u8* func_001a80c8(s32) asm("func_001a80c8");
+u8* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 void YS__MESSAGE__Sprintf(u8*, u32*, s32) asm("YS__MESSAGE__Sprintf");
 void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask) asm("Tz__ItemStat__Update");
 void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
@@ -384,7 +384,7 @@ void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
         }
         *(s32*)(e + 432) = 1;
         if (i == 8) {
-            u8* it = func_001a80c8(t);
+            u8* it = YS__ITEM_TABLE__Get(t);
             if (mode == 1) *(s32*)(e + 432) = 2;
             *(s32*)(e + 408) = func_00192048(*(u16*)(it + 8));
         } else {
@@ -644,7 +644,7 @@ struct Tbl { u8 p0[16]; u8 n0; u8 n1; u8 p12[2]; u16 a[8]; u16 b[8]; };
 struct Obj { u8 p0[424]; u8 r[156]; Tbl* t; };
 struct Rec { u8 p0[2]; u8 kind; };
 u8* func_002924d0(u8*, u32) asm("func_002924d0");
-Rec* func_001a80c8(u32) asm("func_001a80c8");
+Rec* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 void func_00292520(u8*, s32, s32) asm("func_00292520");
 void func_002922e0(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o) asm("func_002922e0");
 void func_002922e0(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o)
@@ -655,7 +655,7 @@ void func_002922e0(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o)
     s32 base = 100 - o->r[k];
     u32 q = id ? id : alt;
     s32 kind;
-    if (q) kind = func_001a80c8(q)->kind;
+    if (q) kind = YS__ITEM_TABLE__Get(q)->kind;
     else kind = -1;
     s32 v = 100;
     s32 i;
@@ -676,11 +676,11 @@ void func_002922e0(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o)
 
 // 002924d0 (from src/anon/batch_w28.cpp)
 namespace n002924d0 {
-u32 func_001a80c8(u32) asm("func_001a80c8");
+u32 YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 u8* YS__ITEM_TABLE__get_param(u32) asm("YS__ITEM_TABLE__get_param");
 u8* func_002924d0(u8* p, u32 a) asm("func_002924d0");
 u8* func_002924d0(u8* p, u32 a) {  // find_or_default_offset
-    u8* r = a ? YS__ITEM_TABLE__get_param(func_001a80c8(a)) : p + 0x2b3c;
+    u8* r = a ? YS__ITEM_TABLE__get_param(YS__ITEM_TABLE__Get(a)) : p + 0x2b3c;
     return r ? r : p + 0x2b3c;
 }
 }  // namespace n002924d0

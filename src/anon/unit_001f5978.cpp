@@ -35,11 +35,11 @@ extern s32 D_01d9ea9c asm("D_01d9ea9c");
 extern W2417Mgr* D_01d9e6e0 asm("D_01d9e6e0");
 extern W2417Tab* D_01d9e6e4 asm("D_01d9e6e4");
 extern W2417Cam* D_01d9e6e8 asm("D_01d9e6e8");
-s32 func_00222568(void) asm("func_00222568");
-W2417Ent* func_001e7a98(W2417Mgr*, u8*) asm("func_001e7a98");
+s32 KeVu0RndI(void) asm("KeVu0RndI");
+W2417Ent* pppCreatePObject(W2417Mgr*, u8*) asm("pppCreatePObject");
 void sceVu0CopyMatrix(f32*, f32*) asm("sceVu0CopyMatrix");
 void sceVu0ApplyMatrix(void*, void*, W2417Vec*) asm("sceVu0ApplyMatrix");
-void func_00222730(void*, W2417Vec*, void*) asm("func_00222730");
+void KeVu0SubVecXYZ(void*, W2417Vec*, void*) asm("KeVu0SubVecXYZ");
 /*TARGET 001f59b0*/
 // 001f59b0: particle emitter variant (partMng): picks a point index (random or sequential), spawns an
 // object per point, transforms the s16 point pairs by two matrices and stores the result.
@@ -69,7 +69,7 @@ void pppKeBornRnd(void* owner, W2417Prm* prm_, W2417Ctx* c)
     W2417Vec v;
     if (D_01d9ea9c != 0) return;
     if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
-    r = func_00222568();
+    r = KeVu0RndI();
     if (prm->mask == 255) return;
     if ((r >> 8) & prm->mask) return;
     if (prm->idx == -1) return;
@@ -95,7 +95,7 @@ void pppKeBornRnd(void* owner, W2417Prm* prm_, W2417Ctx* c)
         asm("" : "+r"(t) : "r"(idx));
         e = 0;
         if (t != 0) {
-            e = func_001e7a98(st, t);
+            e = pppCreatePObject(st, t);
             e->owner = owner;
         }
         k *= 6;
@@ -116,9 +116,9 @@ void pppKeBornRnd(void* owner, W2417Prm* prm_, W2417Ctx* c)
         v.y = *(s16*)((u8*)p1 + k + 2);
         v.z = *(s16*)((u8*)p1 + k + 4);
         sceVu0ApplyMatrix(&v, m, &v);
-        func_00222730(q, &v, D_01d9e6e8->m1);
+        KeVu0SubVecXYZ(q, &v, D_01d9e6e8->m1);
         if (rnd != 0) {
-            idx = func_00222568() % g->cnt;
+            idx = KeVu0RndI() % g->cnt;
         } else {
             if (!(idx < g->cnt)) idx = 0;
         }
@@ -145,9 +145,9 @@ struct W1833Ent { u8 pad[4]; void* owner; };
 struct W1833Prm { u8 pad[8]; f32 scale; u8 padc[4]; s32 idx; s32 o20; u8 pad18[4]; s32 o28; };
 extern W1833Mgr* D_01d9e6e0 asm("D_01d9e6e0");
 extern W1833Cam* D_01d9e6e8 asm("D_01d9e6e8");
-W1833Ent* func_001e7a98(W1833Mgr*, u8*) asm("func_001e7a98");
+W1833Ent* pppCreatePObject(W1833Mgr*, u8*) asm("pppCreatePObject");
 void sceVu0ApplyMatrix(W1833Vec*, void*, W1833Vec*) asm("sceVu0ApplyMatrix");
-void func_002226b8(void*, W1833Vec*) asm("func_002226b8");
+void KeVu0CopyVecXYZ(void*, W1833Vec*) asm("KeVu0CopyVecXYZ");
 void sceVu0SubVector(W1833Vec*, W1833Vec*, void*) asm("sceVu0SubVector");
 void sceVu0Normalize(W1833Vec*, W1833Vec*) asm("sceVu0Normalize");
 void sceVu0ScaleVector(W1833Vec*, W1833Vec*, f32) asm("sceVu0ScaleVector");
@@ -157,7 +157,7 @@ void pppKeBornRnd2_Born(void* owner, W1833Prm* prm, s16* pos) {
     W1833Ent* e = 0;
     u8* t = D_01d9e6e0->tbl + prm->idx * 16;
     if (t != 0) {
-        e = func_001e7a98(D_01d9e6e0, t);
+        e = pppCreatePObject(D_01d9e6e0, t);
         e->owner = owner;
     }
     u8* p1 = (u8*)e + prm->o28 + 160;
@@ -168,11 +168,11 @@ void pppKeBornRnd2_Born(void* owner, W1833Prm* prm, s16* pos) {
     v.z = pos[2];
     v.w = 1.0f;
     sceVu0ApplyMatrix(&v, D_01d9e6e8->m0, &v);
-    func_002226b8(p0, &v);
+    KeVu0CopyVecXYZ(p0, &v);
     sceVu0SubVector(&v, &v, D_01d9e6e8->m1);
     sceVu0Normalize(&v, &v);
     sceVu0ScaleVector(&v, &v, prm->scale);
-    func_002226b8(p1, &v);
+    KeVu0CopyVecXYZ(p1, &v);
 }
 }  // namespace n001f5cc8
 
@@ -182,26 +182,26 @@ extern s32 D_01d9eab4 asm("D_01d9eab4");
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
 extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 struct Ev001f { u8 pad[4]; s16 f4; u8 pad2[6]; u8 f12; u8 f13; u8 f14; u8 pad3; s32 f16; s32 f20; s32 f24; };
-s32 func_00222568(void) asm("func_00222568");
+s32 KeVu0RndI(void) asm("KeVu0RndI");
 // vu_const_5f_d
 void pppKeBornRnd2_Born(void) asm("pppKeBornRnd2_Born");
-void func_0021ee48(u8*, Ev001f*, void*, u8*, s16, u8, u8) asm("func_0021ee48");
+void KeBornRnd2(u8*, Ev001f*, void*, u8*, s16, u8, u8) asm("KeBornRnd2");
 /*TARGET 001f5df8*/
 // 0x001e1d20: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_001f5df8(u8* a0, Ev001f* e, u8* a2) asm("func_001f5df8");
+void pppKeBornRnd2(u8* a0, Ev001f* e, u8* a2) asm("pppKeBornRnd2");
 // 0x001e1d20: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_001f5df8(u8* a0, Ev001f* e, u8* a2)
+void pppKeBornRnd2(u8* a0, Ev001f* e, u8* a2)
 {
     if (D_01d9eab4) return;
     if (D_01d9ea9c) return;
     if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
     if (e->f13 == 255) return;
-    if ((func_00222568() >> 8) & e->f13) return;
+    if ((KeVu0RndI() >> 8) & e->f13) return;
     if (e->f16 == -1) return;
     if (e->f24 == -1) return;
-    func_0021ee48(a0, e, (void*)pppKeBornRnd2_Born, a0 + **(u32**)(a2 + 12) + 160, e->f4, e->f14, e->f12);
+    KeBornRnd2(a0, e, (void*)pppKeBornRnd2_Born, a0 + **(u32**)(a2 + 12) + 160, e->f4, e->f14, e->f12);
 }
 }  // namespace n001f5df8
 
@@ -221,8 +221,8 @@ struct M1f5 { u8 pad[0x80]; u8* tbl; };
 struct R1f5 { s32 f0; s32 f4; };
 extern M1f5* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8* D_01d9e6e8 asm("D_01d9e6e8");
-R1f5* func_001e7a98(M1f5*, u8*) asm("func_001e7a98");
-void func_002226b8(void*, f32*) asm("func_002226b8");
+R1f5* pppCreatePObject(M1f5*, u8*) asm("pppCreatePObject");
+void KeVu0CopyVecXYZ(void*, f32*) asm("KeVu0CopyVecXYZ");
 void sceVu0ApplyMatrix(f32*, void*, f32*) asm("sceVu0ApplyMatrix");
 void sceVu0SubVector(f32*, f32*, void*) asm("sceVu0SubVector");
 void sceVu0Normalize(f32*, f32*) asm("sceVu0Normalize");
@@ -237,7 +237,7 @@ void func_001f5f10(s32 id, A1f5* a, S1f5* s) {
     R1f5* r = 0;
     u8* p = D_01d9e6e0->tbl + a->idx * 16;
     if (p) {
-        r = func_001e7a98(D_01d9e6e0, p);
+        r = pppCreatePObject(D_01d9e6e0, p);
         r->f4 = id;
     }
     u8* d0 = (u8*)r + a->off10 + 0xa0;
@@ -247,10 +247,10 @@ void func_001f5f10(s32 id, A1f5* a, S1f5* s) {
     v[2] = s->z;
     v[3] = 1.0f;
     sceVu0ApplyMatrix(v, D_01d9e6e8 + 16, v);
-    func_002226b8(d0, v);
+    KeVu0CopyVecXYZ(d0, v);
     sceVu0SubVector(v, v, D_01d9e6e8 + 64);
     sceVu0Normalize(v, v);
-    func_002226b8(d1, v);
+    KeVu0CopyVecXYZ(d1, v);
 }
 }  // namespace n001f5f10
 
@@ -260,20 +260,20 @@ extern s32 D_01d9eab4 asm("D_01d9eab4");
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
 extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 void func_001f5f10() asm("func_001f5f10");
-s32 func_00222568(void) asm("func_00222568");
+s32 KeVu0RndI(void) asm("KeVu0RndI");
 // vu_const_5f_d
-void func_0021ee48(void*, void*, void (*)(), void*, s32, u32, u32) asm("func_0021ee48");
+void KeBornRnd2(void*, void*, void (*)(), void*, s32, u32, u32) asm("KeBornRnd2");
 /*TARGET 001f6030*/
-void func_001f6030(u8* p, u8* e, u8* c) asm("func_001f6030");
-void func_001f6030(u8* p, u8* e, u8* c) {
+void pppKeBornRnd3(u8* p, u8* e, u8* c) asm("pppKeBornRnd3");
+void pppKeBornRnd3(u8* p, u8* e, u8* c) {
     if (D_01d9eab4) return;
     if (D_01d9ea9c) return;
     if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ull) return;
     if (e[7] == 255) return;
-    if ((func_00222568() >> 8) & e[7]) return;
+    if ((KeVu0RndI() >> 8) & e[7]) return;
     if (*(s32*)(e + 12) == -1) return;
     if (*(s32*)(e + 20) == -1) return;
-    func_0021ee48(p, e, func_001f5f10, p + **(s32**)(c + 12) + 160, *(s16*)(e + 4), e[8], e[6]);
+    KeBornRnd2(p, e, func_001f5f10, p + **(s32**)(c + 12) + 160, *(s16*)(e + 4), e[8], e[6]);
 }
 }  // namespace n001f6030
 
@@ -293,9 +293,9 @@ struct A6148 { u8 pad[8]; f32 f8; u8 p0[4]; s32 f10; s32 f14; u8 p1[4]; s32 f1c;
 struct R6148 { u8 pad[4]; s32 f4; };
 extern St6148* D_01d9e6e0 asm("D_01d9e6e0");
 extern u8* D_01d9e6e8 asm("D_01d9e6e8");
-R6148* func_001e7a98(St6148*, u8*) asm("func_001e7a98");
+R6148* pppCreatePObject(St6148*, u8*) asm("pppCreatePObject");
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
-void func_002226b8(void*, void*) asm("func_002226b8");
+void KeVu0CopyVecXYZ(void*, void*) asm("KeVu0CopyVecXYZ");
 void sceVu0SubVector(void*, void*, void*) asm("sceVu0SubVector");
 void sceVu0Normalize(void*, void*) asm("sceVu0Normalize");
 void sceVu0ScaleVector(void*, void*, f32) asm("sceVu0ScaleVector");
@@ -310,18 +310,18 @@ void pppKeBornRnd4_Born(s32 a0, A6148* a, s16* pos)
     St6148* st = D_01d9e6e0;
     u8* e = st->tbl + a->f10 * 16;
     R6148* r = 0;
-    if (e) { r = func_001e7a98(st, e); r->f4 = a0; }
+    if (e) { r = pppCreatePObject(st, e); r->f4 = a0; }
     V6148 v; v.x = pos[0]; v.y = pos[1]; v.z = pos[2]; v.w = 1.0f;
     u8* p0 = (u8*)r + a->f14 + 160;
     u8* p2 = (u8*)r + a->f1c + 160;
     u8* p1 = (u8*)r + a->f24 + 160;
     sceVu0ApplyMatrix(&v, D_01d9e6e8 + 16, &v);
-    func_002226b8(p0, &v);
+    KeVu0CopyVecXYZ(p0, &v);
     sceVu0SubVector(&v, &v, D_01d9e6e8 + 64);
     sceVu0Normalize(&v, &v);
-    func_002226b8(p1, &v);
+    KeVu0CopyVecXYZ(p1, &v);
     sceVu0ScaleVector(&v, &v, a->f8);
-    func_002226b8(p2, &v);
+    KeVu0CopyVecXYZ(p2, &v);
 }
 }  // namespace n001f6148
 

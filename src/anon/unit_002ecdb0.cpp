@@ -362,7 +362,7 @@ struct U24_W80Param { u32 a, b, c, d, e; };
 struct U24_W80Eff { u8 pad[64]; U24_W80Vec pos; u8 pad2[100 - 80]; U24_W80Param prm; };
 struct U24_W80Heap { u8 pad[8]; u32 f8; };
 struct U24_W80Own { u8 pad[2548]; u8* heap; };
-U24_W80Eff* func_001db888(U24_W80Heap*, u32, void*) asm("func_001db888");
+U24_W80Eff* YS__SIZEBLOCK__alloc(U24_W80Heap*, u32, void*) asm("YS__SIZEBLOCK__alloc");
 // record_index_calc
 void func_002ed8a0(void) asm("func_002ed8a0");
 void func_002ed558(U24_W80Eff*, U24_W80Own*, u32, u32, void (*)(void)) asm("func_002ed558");
@@ -379,7 +379,7 @@ U24_W80Eff* func_002ed350(U24_W80Own* own, u32 a1, const U24_W80Param* prm, u32 
     U24_W80Heap* h = (U24_W80Heap*)(own->heap + 20);
     U24_W80Eff* e;
     if (!h->f8) return 0;
-    e = func_001db888(h, 128, __builtin_return_address(0));  // record_index_calc
+    e = YS__SIZEBLOCK__alloc(h, 128, __builtin_return_address(0));  // record_index_calc
     func_002ed558(e, own, a1, a3, func_002ed8a0);
     e->prm = *prm;
     e->pos = *pos;

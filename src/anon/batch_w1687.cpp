@@ -10,7 +10,7 @@ s32 YS__OBJ__is_exist(W1687Party*) asm("_Z17YS__OBJ__is_existjjjj");
 W1687PrizeTable* prizetable_Get(s32) asm("_ZN2YS10PRIZETABLE3GetEi");
 s32 status_GetPrizeRatio(W1687PrizeTable*, s32, f32) asm("_ZN2YS6STATUS13GetPrizeRatioEv");
 f32 func_00191b70(void);
-s32 func_001d0820(void);
+s32 YS__MICKEY__IsExist(void);
 s32 func_001a5af0(s32);
 void func_001a5880(u32, s32, s32);
 void YS__PRIZEBOX__Appear(u32, u32);

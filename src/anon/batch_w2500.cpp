@@ -30,7 +30,7 @@ s32 func_0028b040(s32);
 s32 func_002570a0(s32);
 void func_0027aed8(s32, s32*, s32*);
 Obj* func_00281180(s32, s32);
-s32 func_001a80c8(s32);
+s32 YS__ITEM_TABLE__Get(s32);
 Item* YS__ITEM_TABLE__get_param(s32);
 s32 func_00281388(s32);
 s32 func_002814b0(s32);
@@ -47,5 +47,5 @@ static inline void addEnt(s32 n, s32 id) {
     D_0035f230.p->ent[n].f = -1;
 }
 
-void func_00279620(void);  // 0x00279620: definition moved into src/anon/unit_002793b0.cpp
+void Tz__CmAbility__GetWeaponAbilityInfo(void);  // 0x00279620: definition moved into src/anon/unit_002793b0.cpp
 }

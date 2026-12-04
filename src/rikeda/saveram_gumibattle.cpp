@@ -9,7 +9,7 @@ u32 func_00190878(...);              // YS::TARGET::set_obj
 void YS__TARGET__make_collision(u32 a0, u32 a1);
 void wtarget_0016b070(void*, s32) asm("_Z16wtarget_0016b070jjjj");
 void ryj__LAST_XEMNUS_LASER__Start(void*);
-void func_001e2a50(BD_VALUE*);
+void ryj__LAST_XEMNUS_LASER__Optimize(BD_VALUE*);
 void func_001e2a78(BD_VALUE*);
 void func_001e2aa0(BD_VALUE*);
 void func_001e2ac0(BD_VALUE*);
@@ -121,7 +121,7 @@ void trap_player_push_ability_button(BD_VALUE* bd) {
 
 static void trap_1e0b80(BD_VALUE* bd) { func_001e2aa0(bd); }
 static void trap_1e0b98(BD_VALUE* bd) { func_001e2ac0(bd); }
-static void trap_1e0bb0(BD_VALUE* bd) { func_001e2a50(bd); }
+static void trap_1e0bb0(BD_VALUE* bd) { ryj__LAST_XEMNUS_LASER__Optimize(bd); }
 static void trap_1e0bc8(BD_VALUE* bd) { func_001e2a78(bd); }
 
 }  // namespace ryj

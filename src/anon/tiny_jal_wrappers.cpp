@@ -22,13 +22,13 @@ u32 func_00187ab8(u32, u32, u32, u32);
 u32 func_00189068(u32, u32, u32, u32);
 u32 YS__AREAINFO__Get(u32, u32, u32, u32);
 u32 func_00195468(u32, u32, u32, u32);
-u32 func_00198bd0(u32, u32, u32, u32);
-u32 func_0019b260(u32, u32, u32, u32);
+u32 YS__SIGNAL_HOOK__Search(u32, u32, u32, u32);
+u32 YS__UNIT_GROUP__Search(u32, u32, u32, u32);
 u32 YS__ITEM__WhereGet(u32, u32, u32, u32);
 u32 func_001a3570(u32, u32, u32, u32);
 u32 func_001a8b28(u32, u32, u32, u32);  // get_data_1c7cc10
 u32 func_001a9018(u32, u32, u32, u32);
-u32 func_001b83f0(u32, u32, u32, u32);  // to_2fd248_block8
+u32 YS__LIBRETTO__init(u32, u32, u32, u32);  // to_2fd248_block8
 u32 func_001bd570(u32, u32, u32, u32);
 u32 func_001c0c80(u32, u32, u32, u32);
 u32 func_001d52c0(u32, u32, u32, u32);
@@ -36,7 +36,7 @@ u32 func_001d7730(u32, u32, u32, u32);
 u32 func_002431c0(u32, u32, u32, u32);
 u32 func_00257770(u32, u32, u32, u32);
 u32 Tz__CmItem__isSoraOnly(u32, u32, u32, u32);
-u32 func_0026eda8(u32, u32, u32, u32);
+u32 Tz__CmCustom__Exit(u32, u32, u32, u32);
 u32 func_00276368(u32, u32, u32, u32);
 u32 func_0027bba0(u32, u32, u32, u32);
 u32 func_002b79cc(u32, u32, u32, u32);
@@ -116,11 +116,11 @@ u32 func_0020de08(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0020de08: definition mo
 
 u32 func_00242a68(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242a68: definition moved into src/anon/unit_00242478.cpp
 
-u32 func_00242ce8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242ce8: definition moved into src/anon/unit_00242478.cpp
+u32 Tz__Config__isCameraHRev(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242ce8: definition moved into src/anon/unit_00242478.cpp
 
-u32 func_00242d58(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242d58: definition moved into src/anon/unit_00242478.cpp
+u32 Tz__Config__isCameraVRev(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242d58: definition moved into src/anon/unit_00242478.cpp
 
-u32 func_00242dc8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242dc8: definition moved into src/anon/unit_00242478.cpp
+u32 Tz__Config__GetSummonEffect(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242dc8: definition moved into src/anon/unit_00242478.cpp
 
 u32 func_00263160(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00263160: definition moved into src/anon/unit_0025f6b8.cpp
 

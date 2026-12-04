@@ -16,6 +16,6 @@ static inline void ScaleRow1885(f32* row, f32 s)
         : : "r"(row), "r"(s) : "memory");
 }
 
-// 00201510: model node matrix build (rotate, translate, multiply, VU0 row scale). Same shape as func_00200e80.
-void func_00201510(u8* p, u32, u8* a2);  // 0x00201510: definition moved into src/anon/unit_00200578.cpp
+// 00201510: model node matrix build (rotate, translate, multiply, VU0 row scale). Same shape as pppRyjMatrixWorldXZY.
+void pppRyjMatrixWorldZXY(u8* p, u32, u8* a2);  // 0x00201510: definition moved into src/anon/unit_00200578.cpp
 }

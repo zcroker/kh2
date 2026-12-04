@@ -70,15 +70,15 @@ extern Node1995* D_01c62140;
 // 001995b8: moved to src/anon/unit_001991a8.cpp
 
 void func_001a9350(void*);
-void func_001a9218(void*);
+void YS__OBJDATA___set(void*);
 void func_001a93b0(u32* p, u32 v);  // 0x001a93b0: definition moved into src/anon/unit_001a9130.cpp
 
 extern u8 D_01c6cd20[];
 void YI__IMAGE__Init(void*, u32);
-void func_002367c8(void*);  // obj_dispatch_bitfield64
+void YI__IMAGE__InitLoadImage(void*);  // obj_dispatch_bitfield64
 void func_001aadb0(u32 a);  // 0x001aadb0: definition moved into src/anon/unit_001aaa08.cpp
 
-u32 func_001b0320(u32, u32, u32, u32);  // is_field16_set
+u32 YS__VOICE__is_play(u32, u32, u32, u32);  // is_field16_set
 void func_002bc358(u32, u32);
 void u_call4_001b0330(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16u_call4_001b0330jjjj");
 void u_call4_001b0330(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b0330: definition moved into src/anon/unit_001ada38.cpp
@@ -87,7 +87,7 @@ extern u8* D_01d49320;
 u32 func_001bb4a0(void);
 // 001bb4b0: moved to src/yasui/libys/mission.cpp
 
-u8 func_001bba30(void*);
+u8 YS__MISSION__ShowHelp(void*);
 // 001bba88: moved to src/yasui/libys/mission.cpp
 
 u8* func_001bbcb0(void);
@@ -112,7 +112,7 @@ void func_001d9eb0(u8* p, u32 a, u32 b);  // 0x001d9eb0: definition moved into s
 
 extern void* D_01d9e6e4;
 void func_002fde18(void*, u32, u32);
-u8 func_001e7798(void*, void*);
+u8 pppFree(void*, void*);
 u8 pppDeleteMng(void* p);  // 0x001e6c00: definition moved into src/anon/unit_001e0cb8.cpp
 
 extern u32 D_0035db10;

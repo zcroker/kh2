@@ -29,7 +29,7 @@ extern void* D_00352050;
 extern f32 D_0036e228[];   // prize effect parameters ([1]: height above the ground)
 extern u32 D_003638d0;
 extern f32 D_0036d4a8;
-u32 func_001a4db0(u32, u32, u32, u32);
+u32 YS__PRIZE__PRIZE(u32, u32, u32, u32);
 u32 func_001a4e30(...);
 void func_001a4e30_v(void*) asm("func_001a4e30");
 void func_00105110(void*);
@@ -51,7 +51,7 @@ u32 func_001cc008(u32 a0, u32 a1, u32 a2, u32 a3) {
     r6 = (u32)((s32)0u + (256));
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
-    r2 = func_001a4db0(r4, r5, r6, r7);
+    r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&D_00352060;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     SR_00352050 = r16;
@@ -63,7 +63,7 @@ u32 func_001cc048(u32 a0, u32 a1, u32 a2, u32 a3) {
     r6 = (u32)((s32)0u + (256));
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
-    r2 = func_001a4db0(r4, r5, r6, r7);
+    r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&D_00352060;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     SR_00352050 = r16;
@@ -162,7 +162,7 @@ s32 func_001cc358(void)
 struct Prize1cc3b8 { u8 pad[16]; void (*func)(Prize1cc3b8*); u8 pad2[28]; Vn1cc0 vel; };
 f32 func_002f8960(f32);
 f32 func_002f87c0(f32);
-void func_001a7610(Vn1cc0*, Vn1cc0*, s32, f32, f32);
+void YS__BG__GetGroundPos(Vn1cc0*, Vn1cc0*, s32, f32, f32);
 void func_001c7520(Prize1cc3b8*);
 
 // The game's random generator (seed at D_003638d0), written with arithmetic helpers: the
@@ -176,7 +176,7 @@ static inline f32 Rand(f32 range)
 }
 
 // Spawn n prizes on a ring around pos: random radius (0..300) and angle, dropped to the ground.
-void func_001cc3b8(Vn1cc0* pos, s32 n)
+void YS__PRIZE_CA__InitAppear(Vn1cc0* pos, s32 n)
 {
     if (!D_00352050) return;
     Vn1cc0 off;
@@ -189,7 +189,7 @@ void func_001cc3b8(Vn1cc0* pos, s32 n)
         off.x = func_002f8960(a) * r;
         off.z = func_002f87c0(a) * r;
         asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&p), "r"(pos), "r"(&off) : "memory");
-        func_001a7610(&p, &g, 4, 1000.0f, 200.0f);
+        YS__BG__GetGroundPos(&p, &g, 4, 1000.0f, 200.0f);
         g.y -= D_0036e228[1];
         Prize1cc3b8* fx = (Prize1cc3b8*)PrizeSetAppear(D_00352050, &g);
         fx->func = func_001c7520;
@@ -218,7 +218,7 @@ static inline void*& PrizeSet1cc5c8() { return D_00352050; }
 // Moves up to n prizes from one object to another: each one appears at a fixed offset
 // (0, -100, -80) in the source's local frame and flies to a random spot around the target.
 // Returns 1 when the source runs out or no prize could be made.
-s32 func_001cc5c8(u8* from, u8* to, s32 n)
+s32 YS__PRIZE_CA__Return(u8* from, u8* to, s32 n)
 {
     if (D_01d49990 == 0) {
         D_01d49990 = 1;

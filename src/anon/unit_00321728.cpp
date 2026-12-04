@@ -69,7 +69,7 @@ void func_003217b0(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -97,7 +97,7 @@ void func_00321830(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -174,7 +174,7 @@ void func_00321958(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -202,7 +202,7 @@ void func_003219d8(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -369,7 +369,7 @@ void func_00321b48(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 
@@ -397,7 +397,7 @@ void func_00321bc8(u32 self) {
                 break;
             }
             s16 -= 12;
-            func_001d5718(s16);  // list_free_nodes
+            YS__SINGLETON_SE__dtor(s16);  // list_free_nodes
         } while (1);
     }
 

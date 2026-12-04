@@ -66,7 +66,7 @@ void func_001396b0(W1636Spr *);
 void func_0031a260(W1636Spr *, s32);
 u32 func_0022b720(void);
 u32 func_0022b9e0(void);
-void func_0022a0f8(W1636Group *, s32, s32, s32);
+void sa__CIRCLE_MASK_INPUT__create(W1636Group *, s32, s32, s32);
 void dk__GAUGE_ONE__create(W1636Spr *, s32, u32, u32, s32, s32, s32);
 void dk__Sprite__create(W1636Spr *, s32, u32, u32, s32, s32);
 void func_00139d78(W1636Group *);
@@ -98,6 +98,6 @@ inline static void W1636_attach(W1636Group *g, W1636Score *s)
   g->owner = s;
 }
 
-void func_0022a7e0(W1636Score *s, s32 type);  // 0022a7e0: moved to src/sasa/musical_input.cpp (linked unit)
+void sa__MUSICAL_INPUT__create(W1636Score *s, s32 type);  // 0022a7e0: moved to src/sasa/musical_input.cpp (linked unit)
 
 }

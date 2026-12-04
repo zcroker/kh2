@@ -34,7 +34,7 @@ extern s32 D_0035de58;
 u32 func_00225a30(void);
 u32 func_00228378(void);
 s32 func_002ef7b8(void);
-s32 func_001979d8(Area *);
+s32 YS__EVENT__GetJumpArea(Area *);
 s32 func_001051a0(Area *, Area *);
 void func_00168808(u32);
 s32 func_00170e80(void);

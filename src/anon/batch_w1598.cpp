@@ -7,7 +7,7 @@ struct H16 { u8 pad0[6]; s16 count; u8 pad8[8]; E24 e[1]; };
 struct Sub8 { s16 a; u16 b; u32 off; };
 H16* func_00263ea8(void);
 u32 func_001a6d08(s32);
-void func_002641c8(u32, u8*, u32, u32);
+void Tz__IShopInfo__AddItemData(u32, u8*, u32, u32);
 
 void func_002640a8(s32 a0, u16 a1, u32 a2);  // 0x002640a8: definition moved into src/anon/unit_002640a8.cpp
 
@@ -30,7 +30,7 @@ extern u32 D_0035f64c;
 
 void func_0025d3c8(u32 a0, s32 a1, u32 a2);  // 0x0025d3c8: definition moved into src/anon/unit_002588e8.cpp
 
-void func_0025f430(u32 a0, s32 a1, u32 a2);  // 0x0025f430: definition moved into src/anon/unit_0025da20.cpp
+void Tz__CmLoad__DrawSelector(u32 a0, s32 a1, u32 a2);  // 0x0025f430: definition moved into src/anon/unit_0025da20.cpp
 
 struct P6 { s16 x, y, z; };
 extern P6* D_0035f4e8;

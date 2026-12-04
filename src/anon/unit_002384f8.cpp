@@ -233,8 +233,8 @@ struct Key44 { u8 pad[20]; f32 x, y; u8 pad2[16]; };
 struct Ref20 { u8 pad[16]; s32 idx; };
 struct Tbl { u32 pad; Key44* keys; Ref20* refs; u16* ranges; };
 /*TARGET 002384f8*/
-s32 func_002384f8(Tbl* t, s32 i) asm("func_002384f8");
-s32 func_002384f8(Tbl* t, s32 i) {
+s32 YI__SPRITE___GetScrollMode(Tbl* t, s32 i) asm("YI__SPRITE___GetScrollMode");
+s32 YI__SPRITE___GetScrollMode(Tbl* t, s32 i) {
     u16* r = &t->ranges[i * 2];
     Ref20* e = &t->refs[r[0]];
     s32 n = r[1];
@@ -760,7 +760,7 @@ void func_002395a0(Obj237* o) { o->b6 = 0; }
 // 002395b8 (was src/anon/batch_wcx2.cpp)
 namespace n002395b8 {
 extern u8 D_0035eaf8[] asm("D_0035eaf8");
-void func_00237068(void*) asm("func_00237068");
+void YI__SPRITE__Init(void*) asm("YI__SPRITE__Init");
 struct Obj20 {
     void* vt;
     u8 base[172];
@@ -778,7 +778,7 @@ void func_002395b8(Obj20* p) asm("func_002395b8");
 // 002395b8: constructor (base init, then clear all state)
 void func_002395b8(Obj20* p)
 {
-    func_00237068(p);
+    YI__SPRITE__Init(p);
     p->f176 = 0;
     p->f180 = 0;
     p->b0 = 0;
@@ -839,7 +839,7 @@ void func_002395b8(Obj20* p)
 // 00239700 (was src/anon/batch_w267.cpp)
 namespace n00239700 {
 extern char D_0035eaf8[] asm("D_0035eaf8");
-void func_00237068(void*) asm("func_00237068");
+void YI__SPRITE__Init(void*) asm("YI__SPRITE__Init");
 struct S239 {
   void* vt; char pad[172];
   u32 a176; u32 a180;
@@ -856,7 +856,7 @@ void func_00239700(S239* p) asm("_ZN2YI8SEQUENCEC1Ev");
 void func_00239700(S239* p) asm("_ZN2YI8SEQUENCEC1Ev");
 // YI::SEQUENCE::SEQUENCE
 void func_00239700(S239* p) {
-  func_00237068(p); p->vt = D_0035eaf8;
+  YI__SPRITE__Init(p); p->vt = D_0035eaf8;
 
   p->a176 = 0; p->a180 = 0; p->b0 = 0; p->c188 = 0; p->b1 = 0;
   p->a192 = 0; p->a196 = 0; p->b2 = 0; p->a200 = 0; p->a204 = 0; p->b3 = 0;

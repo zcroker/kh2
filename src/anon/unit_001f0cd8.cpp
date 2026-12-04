@@ -48,8 +48,8 @@ extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 void sceVu0MulMatrix(M1f0a38*, M1f0a38*, M1f0a38*) asm("sceVu0MulMatrix");
 s32 func_0020f1e0(Mdl1f0a38*, Req1f0a38*, s32) asm("func_0020f1e0");
 //@a
-void func_001f0a38(u8* base, Ent1f0a38* e, Ctx1f0a38* c) asm("func_001f0a38");
-void func_001f0a38(u8* base, Ent1f0a38* e, Ctx1f0a38* c)
+void pppDrawMdlLoopZDraw(u8* base, Ent1f0a38* e, Ctx1f0a38* c) asm("pppDrawMdlLoopZDraw");
+void pppDrawMdlLoopZDraw(u8* base, Ent1f0a38* e, Ctx1f0a38* c)
 {
     f32* pos = (f32*)(base + c->off[2] + 160);
     Mdl1f0a38* m;
@@ -107,7 +107,7 @@ void func_001f0a38(u8* base, Ent1f0a38* e, Ctx1f0a38* c)
 namespace n001f0cd8 {
 union PtrF247 { u8* p; f32 f; };
 extern PtrF247 D_01d9e6e8 asm("D_01d9e6e8");
-void func_001e8fe0(u8*, u8*) asm("func_001e8fe0");
+void pppGetRotMatrixXYZ(u8*, u8*) asm("pppGetRotMatrixXYZ");
 // VU0 macro: scale row xyz by k.
 static inline void ScaleRow247(u8* row, f32 k)
 {
@@ -128,7 +128,7 @@ void func_001f0cd8(u8* base, u32 unused, u8* desc)
     u8* p2 = base + d[2];
     f32* t = (f32*)(p0 + 160);
     f32* s = (f32*)(p2 + 160);
-    func_001e8fe0(D_01d9e6e8.p + 16, p1 + 160);
+    pppGetRotMatrixXYZ(D_01d9e6e8.p + 16, p1 + 160);
     ScaleRow247(D_01d9e6e8.p + 16, s[0]);
     ScaleRow247(D_01d9e6e8.p + 32, s[1]);
     ScaleRow247(D_01d9e6e8.p + 48, s[2]);
@@ -148,9 +148,9 @@ static inline void W248Scale(void* row, f32 s) {
 }
 /*TARGET 001f0dc0*/
 // 0x001eab40: definition moved into src/anon/unit_001e8ac8.cpp
-void func_001f0dc0(u8* o, u32 a1, u8* x) asm("func_001f0dc0");
+void pppMatrixLoopXZY(u8* o, u32 a1, u8* x) asm("pppMatrixLoopXZY");
 // 0x001eab40: definition moved into src/anon/unit_001e8ac8.cpp
-void func_001f0dc0(u8* o, u32 a1, u8* x) {
+void pppMatrixLoopXZY(u8* o, u32 a1, u8* x) {
     s32* off = *(s32**)(x + 12);
     f32* pos = (f32*)(o + off[0] + 160);
     f32* rot = (f32*)(o + off[1] + 160);
@@ -174,8 +174,8 @@ static inline void W248Scale(void* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
 }
 /*TARGET 001f0ea8*/
-void func_001f0ea8(u8* o, u32 a1, u8* x) asm("func_001f0ea8");
-void func_001f0ea8(u8* o, u32 a1, u8* x) {
+void pppMatrixLoopYXZ(u8* o, u32 a1, u8* x) asm("pppMatrixLoopYXZ");
+void pppMatrixLoopYXZ(u8* o, u32 a1, u8* x) {
     s32* off = *(s32**)(x + 12);
     f32* pos = (f32*)(o + off[0] + 160);
     f32* rot = (f32*)(o + off[1] + 160);
@@ -206,8 +206,8 @@ static inline void ScaleRow247(u8* row, f32 k)
         : : "r"(row), "r"(k) : "memory");
 }
 /*TARGET 001f0f90*/
-void func_001f0f90(u8* base, u32 unused, u8* desc) asm("func_001f0f90");
-void func_001f0f90(u8* base, u32 unused, u8* desc)
+void pppMatrixLoopYZX(u8* base, u32 unused, u8* desc) asm("pppMatrixLoopYZX");
+void pppMatrixLoopYZX(u8* base, u32 unused, u8* desc)
 {
     u32* d = *(u32**)(desc + 12);
     u8* p0 = base + d[0];
@@ -241,8 +241,8 @@ static inline void ScaleRow247(u8* row, f32 k)
         : : "r"(row), "r"(k) : "memory");
 }
 /*TARGET 001f1078*/
-void func_001f1078(u8* base, u32 unused, u8* desc) asm("func_001f1078");
-void func_001f1078(u8* base, u32 unused, u8* desc)
+void pppMatrixLoopZXY(u8* base, u32 unused, u8* desc) asm("pppMatrixLoopZXY");
+void pppMatrixLoopZXY(u8* base, u32 unused, u8* desc)
 {
     u32* d = *(u32**)(desc + 12);
     u8* p0 = base + d[0];
@@ -276,8 +276,8 @@ static inline void ScaleRow247(u8* row, f32 k)
         : : "r"(row), "r"(k) : "memory");
 }
 /*TARGET 001f1160*/
-void func_001f1160(u8* base, u32 unused, u8* desc) asm("func_001f1160");
-void func_001f1160(u8* base, u32 unused, u8* desc)
+void pppMatrixLoopZYX(u8* base, u32 unused, u8* desc) asm("pppMatrixLoopZYX");
+void pppMatrixLoopZYX(u8* base, u32 unused, u8* desc)
 {
     u32* d = *(u32**)(desc + 12);
     u8* p0 = base + d[0];

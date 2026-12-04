@@ -62,14 +62,14 @@ M* func_0011b7b0(M*, V*);
 struct O;
 s32 func_0019c400(O*);
 s32 func_001c0cd8(O*);
-s32 func_0019bad8(O*);
+s32 YS__OBJ__is_hit_bg(O*);
 s32 func_0019c090(O*);
 s32 func_0016a070(O*);
 V func_0017fe10(void*, f32);
 void func_0016b0e0(void*, u32, M*) asm("YS__OBJ__get_bone_matrix");
 void YS__OBJ__make_matrix_sub(O*, V*, void*, M*);
 void func_00193d38(O*, M*) asm("YS__OBJ__make_matrix_lk");
-void func_001b78d0(void*);
+void YS__OBJCLSN__set(void*);
 void YS__OBJ__make_draw_matrix(O*);
 extern u8 D_01c61ae0[];
 struct O12 { u8 pad[8]; u32 flags; };
@@ -141,7 +141,7 @@ void func_00193608(O* o)
         m.r[3].w = 1.0f;
     }
     o->mtx = m;
-    if (func_0019bad8(o) && o->p1636 && NP(o) && !func_001c0cd8(o)) {
+    if (YS__OBJ__is_hit_bg(o) && o->p1636 && NP(o) && !func_001c0cd8(o)) {
         func_00193d38(o, &o->mtx);
         o->mtx.scale(scale);
         V& d = o->mtx.r[3];
@@ -155,7 +155,7 @@ void func_00193608(O* o)
         d = save2;
         d.w = 1.0f;
     }
-    if (o->p2088) func_001b78d0(o->p2088);
+    if (o->p2088) YS__OBJCLSN__set(o->p2088);
     YS__OBJ__make_draw_matrix(o);
 }
 }

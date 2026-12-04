@@ -43,8 +43,8 @@ extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 s32 func_0020f1e0(Mdl1fd368*, Req1fd368*, s32) asm("func_0020f1e0");
-void func_001fd368(u8* base, Ent1fd368* e, Ctx1fd368* c) asm("func_001fd368");
-void func_001fd368(u8* base, Ent1fd368* e, Ctx1fd368* c)
+void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c) asm("pppDrawMdlTs2Draw");
+void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c)
 {
     f32* pos = (f32*)(base + c->off[2] + 160);
     u8* col;
@@ -418,8 +418,8 @@ extern u8 D_01d9e980[] asm("D_01d9e980");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 void sceVu0MulMatrix(M1fded0*, M1fded0*, M1fded0*) asm("sceVu0MulMatrix");
 s32 func_0020f1e0(Mdl1fded0*, Req1fded0*, s32) asm("func_0020f1e0");
-void func_001fded0(u8* base, Ent1fded0* e, Ctx1fded0* c) asm("func_001fded0");
-void func_001fded0(u8* base, Ent1fded0* e, Ctx1fded0* c)
+void pppDrawMdlTs3Draw(u8* base, Ent1fded0* e, Ctx1fded0* c) asm("pppDrawMdlTs3Draw");
+void pppDrawMdlTs3Draw(u8* base, Ent1fded0* e, Ctx1fded0* c)
 {
     f32* pos = (f32*)(base + c->off[2] + 160);
     u8* col;

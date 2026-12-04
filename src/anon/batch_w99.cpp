@@ -68,7 +68,7 @@ extern u8 D_00347d90[];
 extern u8* D_00347d5c;
 extern u8* D_00347d60;
 u8** func_001a84b0(void);
-void func_001b1e80(u8*);
+void YS__ITEMPIC__ReadImage(u8*);
 void func_002361a0(u8*);
 u32 func_0013a7d0(s32);
 void dk__SpriteImage__create(u8*, s32, u32, s32);
@@ -195,7 +195,7 @@ extern "C" {
 union W1791 { f32 f; u32 u; };
 struct D1791 { u8 pad[12]; f32 f12; f32 scale; f32 f20; f32 f24; f32 f28; };
 u32 func_00177860(u8*);
-s32 func_001c3618(u32, s32);
+s32 YS__ABILITY__get_level(u32, s32);
 D1791* func_001ce300(s32);  // to_1ce2a0_index_minus1
 void func_0016aef0(u8*, V1791*);
 void YS__MOTION__start_2(u8*, s32, f32, f32);
@@ -263,14 +263,14 @@ extern "C" {
 struct Buf1b72 { u8 b[80]; };
 void func_001b74b8(Buf1b72*);
 void func_001b7508(Buf1b72*, s32, s32);
-s32 func_001b73e8(u8*, u32);  // compute_avg_state
+s32 YS__LEVELUP__get_ap(u8*, u32);  // compute_avg_state
 void YS__ITEM__Get(u16, u32, s32);
 void func_001b7538(Buf1b72*, u16);
 u32 func_001a8bd0(s32);
 s32 func_001a9080(u32, u32);
 void func_001b75e8(Buf1b72*, u32, u32);
 
-void func_001b72c0(u8* p, u32 b, u32 c, s32 idx);  // 0x001b72c0: definition moved into src/anon/unit_001b6a50.cpp
+void YS__LEVELUP__exec(u8* p, u32 b, u32 c, s32 idx);  // 0x001b72c0: definition moved into src/anon/unit_001b6a50.cpp
 }
 
 // ---- 001c0890
@@ -281,8 +281,8 @@ extern BL1c08 D_0032bb30;
 extern T1c08* D_01d49358;
 u8* func_001c0648(u32);
 s32 func_001c09c0(u32);
-u32 func_001a1658(u8, s32);  // state_dispatch_0_1_14
-void func_001c0690(u8*, u32);
+u32 YS__SHEET__AllocPart(u8, s32);  // state_dispatch_0_1_14
+void YS__BONUSLEVEL__up(u8*, u32);
 void YS__SHEET__Free(u32);
 void YS__PROGRESS__CheckLM(void);
 void bonuslevel_up(u32) asm("_ZN2YS10BONUSLEVEL2UpEi");
@@ -350,7 +350,7 @@ static inline void ScaleRow200e(f32* row, f32 s)
         : : "r"(row), "r"(s) : "memory");
 }
 
-void func_00200e80(u8* p, u32, u8* a2);  // 0x00200e80: definition moved into src/anon/unit_00200578.cpp
+void pppRyjMatrixWorldXZY(u8* p, u32, u8* a2);  // 0x00200e80: definition moved into src/anon/unit_00200578.cpp
 }
 
 // ---- 00222170
@@ -363,9 +363,9 @@ struct H2221 { N2221* first; u8 flags; };
 struct C2221 { H2221* head; u32 a; void* b; N2221* list; u32 c; u32 d; };
 struct W2221 { u8 pad[64]; N2221* node; u32 a; u32 l; void* b; };
 void sceVu0UnitMatrix(W2221*);  // vu_store_w_splat
-void func_002226b8(void*, u32);  // vec3_copy
+void KeVu0CopyVecXYZ(void*, u32);  // vec3_copy
 void KeThBP_Update(W2221*);
-void func_00221ed0(N2221*);
+void KeThBP_Quit(N2221*);
 
 void KeThCp_Update(C2221* c);  // 0x00222170: definition moved into src/anon/unit_00221e28.cpp
 }
@@ -414,7 +414,7 @@ s32 func_002891e8(u32);
 void func_002890e0(u32, s32, s32, s32, s32);
 void func_00289038(u32, s32, s32, s32, s32, s32, s32);
 void func_0023f070(u32, s16, s32);
-void func_002493c8(void);
+void mumi_mark_current_seen(void);
 s32 func_0028d008(u32);
 u32 func_002891d0(u32);
 void Tz__MenuCursor__SetParent(u32, u32);  // record408_set_and_refresh
@@ -469,17 +469,17 @@ void func_002810c8(u32, u32);
 void func_00293bb0(void);
 void YI__IMAGE_CACHE__Clear(void);  // clear_64_entries_24
 void Tz__ChgWeapon__Update(void);
-s32 func_00255588(void);
-void func_00255df0(void);
+s32 Tz__CmTop__Control(void);
+void Tz__CmTop__Draw(void);
 
-void func_00254648(u32 a);  // 0x00254648: definition moved into src/anon/unit_00254020.cpp
+void Tz__CmTop__PauseThread(u32 a);  // 0x00254648: definition moved into src/anon/unit_00254020.cpp
 }
 
 // ---- 00286160
 extern "C" {
 extern u32* D_0035f2e4;
 u32* func_002859a0(void);
-u8* func_001a80c8(s32);  // table24_find_by_id
+u8* YS__ITEM_TABLE__Get(s32);  // table24_find_by_id
 s32 func_00286058(u8);
 
 static inline s32 Check286(u32* got, u32 i)

@@ -12,7 +12,7 @@ void func_002890e0(s32, s32, s32, s32, s32);
 void func_00289038(s32, s32, s32, s32, s32, s32, s32);
 s16* func_0024e008(s32);
 void func_0023f070(s32, s32, s32);
-void func_0024e5b0(void);
+void ttpt_mark_current_seen(void);
 s32 func_0028d008(s32);
 s32 func_002891d0(s32);
 void Tz__MenuCursor__SetParent(s32, s32);
@@ -24,7 +24,7 @@ void Tz__TTPT__DrawSelector(s32 a0, s32 a1, s32 a2);  // 0x0024dd68: definition 
 
 
 s32 func_001a3570(u32);
-s32 func_001c99b0(u32);
+s32 YS__SACRIFICE__GetFormStatus(u32);
 s32 func_00181500(u32);
 u8* func_001b90c8(u32);
 u8* YS__SAVERAM_BATTLE__get_formram(void *, u32);
@@ -72,7 +72,7 @@ void Tz__Jiminy__LoadData(s32 a);
 void func_002925c0(void);
 void func_002995e8(void);
 s32 func_00276398(void);
-void func_00275b60(void);
+void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32 a);
 s32 func_00242848(s32 a);
 void Tz__SelHist__FadeOut(s32 a);
@@ -112,7 +112,7 @@ void Tz__Jiminy__LoadData(s32 a);
 void func_002925c0(void);
 void func_002995e8(void);
 s32 func_00276398(void);
-void func_00275b60(void);
+void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32 a);
 s32 func_00242848(s32 a);
 void Tz__SelHist__FadeOut(s32 a);

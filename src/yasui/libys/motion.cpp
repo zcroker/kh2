@@ -145,7 +145,7 @@ struct Obj
 };
 extern u8 D_0036c5e0[][4] asm("D_0036c5e0");
 s32 YS__MOTIONSET__is_raw(Obj *) asm("YS__MOTIONSET__is_raw");
-s32 func_0019bf00(Chr *) asm("func_0019bf00");
+s32 YS__OBJ__is_battle_mode(Chr *) asm("YS__OBJ__is_battle_mode");
 s32 YS__PARTY__have_weapon(Chr *) asm("YS__PARTY__have_weapon");
 s32 func_001a97b8(void *, s32) asm("_ZNK2YS9MOTIONSET9is_playerEv");
 s32 YS__MOTION__id_to_num(Obj *o, s32 id) asm("YS__MOTION__id_to_num");
@@ -162,7 +162,7 @@ s32 YS__MOTION__id_to_num(Obj *o, s32 id)
   {
     id *= 4;
     s32 k = 1;
-    if (!func_0019bf00(o->c))
+    if (!YS__OBJ__is_battle_mode(o->c))
     {
       new_var = 2;
       k = new_var;
@@ -788,7 +788,7 @@ void W1638_check_range(W1638Motion*, f32) asm("_ZNK2YS6ANMATR11check_rangeEPNS_6
 u32 W1638_is_player(u32, s32) asm("_ZNK2YS9MOTIONSET9is_playerEv");
 void func_0017fef0(W1638Motion*, f32) asm("func_0017fef0");
 void YS__ANMATR__Reset(W1638Motion*) asm("YS__ANMATR__Reset");
-void func_0019be88(u8*) asm("func_0019be88");
+void YS__OBJ__check_battle_to_relax(u8*) asm("YS__OBJ__check_battle_to_relax");
 void YS__MOTION___Capture(u32, u32, u32, u8*, u32, f32) asm("YS__MOTION___Capture");
 void func_0017f268(W1638Motion*, s32, f32, f32) asm("func_0017f268");
 void W1638_identity(W1638Mtx*) asm("_Z20fmatrix_set_identityPv");
@@ -834,9 +834,9 @@ void YS__MOTION__add_time(W1638Motion* m, f32 dt) {
             rot->zero();
             func_0017fef0(m, m->time);
             rot->add(tmp);
-            func_0019be88(m->obj);
+            YS__OBJ__check_battle_to_relax(m->obj);
         } else {
-            if (m->f1c) func_0019be88(m->obj);
+            if (m->f1c) YS__OBJ__check_battle_to_relax(m->obj);
             s32 h = q->pop();
             W1638Req* e = &q->e[h];
             if (e->fn) e->fn(m->obj);
@@ -964,7 +964,7 @@ void func_0017fff8(W1638Motion*) asm("func_0017fff8");
 void func_0017fdf8(W1638Motion*) asm("func_0017fdf8");
 void YS__MOTION__make_ik_adjust(W1638Motion*, W1638Node*) asm("YS__MOTION__make_ik_adjust");
 void func_00124b10(u32, W1638Mtx*) asm("func_00124b10");
-u32 func_001b0580(u8*) asm("func_001b0580");
+u32 YS__LOOKAT__make_to_face(u8*) asm("YS__LOOKAT__make_to_face");
 void func_0011c4e8(u32, u8*, W1638Anim*, u32, W1638Node*, u32, f32) asm("func_0011c4e8");
 void func_00180b98(W1638Motion*) asm("func_00180b98");
 void func_00180e28(W1638Motion*) asm("func_00180e28");
@@ -986,7 +986,7 @@ void YS__MOTION__exec(W1638Motion* m) {
                 func_00124b10(m->fd0, &mtx);
             }
             YS__MOTION__make_ik_adjust(m, nodes);
-            func_0011c4e8(model, m->obj + 0x40, m->anim, func_001b0580(m->obj + 0x4a0), nodes, 0, m->loop_start);
+            func_0011c4e8(model, m->obj + 0x40, m->anim, YS__LOOKAT__make_to_face(m->obj + 0x4a0), nodes, 0, m->loop_start);
             m->fd4 = W1638_copy_pose(model, W1638_get_allocator());
             if (!(m->f104 & 2)) m->fd0 = W1638_copy_pose(model, W1638_get_allocator());
             W1638_matrix_swap(model);
@@ -1024,7 +1024,7 @@ s32 func_00180cd0(Obj1941*) asm("func_00180cd0");
 void func_0011c4b0(void*) asm("func_0011c4b0");
 void YS__MOTION__make_ik_adjust(Obj1941*, E1941*) asm("YS__MOTION__make_ik_adjust");
 void YS__MOTION__check_ik(Obj1941*, E1941*) asm("YS__MOTION__check_ik");
-s32 func_001b0580(void*) asm("func_001b0580");
+s32 YS__LOOKAT__make_to_face(void*) asm("YS__LOOKAT__make_to_face");
 void func_0011c6a8(f32, void*, s32, s32, s32, s32, E1941*, s32) asm("func_0011c6a8");
 void func_0011c4e8(f32, void*, s32, s32, s32, E1941*, s32) asm("func_0011c4e8");
 
@@ -1036,7 +1036,7 @@ void YS__MOTION__calc(Obj1941* self, s32 a) {
         if (func_00180cd0(self) == 0) {
             E1941 arr[16];
             YS__MOTION__make_ik_adjust(self, arr);
-            s32 r = func_001b0580(self->sub->m);
+            s32 r = YS__LOOKAT__make_to_face(self->sub->m);
             f32 d = self->f52;
             bool pos = gt0_1941(d);
             if (pos) {

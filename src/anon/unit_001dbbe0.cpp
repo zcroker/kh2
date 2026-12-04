@@ -86,7 +86,7 @@ Obj1dbc58::Obj1dbc58(u32 a1, const kn::FVector& p, u8* d) {
 
 extern "C" {
 
-void func_001dbcd0(void) {
+void YS__CROWDEFFECT__PreExec(void) {
     if (YS__OBJ__is_exist(D_0034e948)) D_01d5bab0 = *YS__OBJ__get_pos(D_0034e948);
     D_00352ad0 -= D_00349e10;
 }
@@ -96,7 +96,7 @@ s32 func_001dbd38(Obj1dbc58* o) {
     return 1;
 }
 
-void func_001dbd68(const kn::FVector& p) {
+void YS__CROWDEFFECT__is_culling(const kn::FVector& p) {
     static const kn::FVector lo(-256.0f, -512.0f, -256.0f, 0.0f);
     static const kn::FVector hi(256.0f, 0.0f, 256.0f, 0.0f);
     dk::Aabbox box(p + lo, p + hi);
@@ -107,7 +107,7 @@ static inline u32 Rand() { D_003638d0 *= 0x10dcd; return D_003638d0; }
 static inline f32 Rand1() { return (f32)Rand() * 2.3283064365386963e-10f; }
 static inline f32 RandR(f32 lo, f32 w) { return lo + Rand1() * w; }
 
-u8* func_001dbe78(Obj1dbc58* o, kn::FVector* dir) {
+u8* YS__CROWDEFFECT__appear_obj(Obj1dbc58* o, kn::FVector* dir) {
     kn::FVector t;
     t = *(kn::FVector*)o;
     t.y += *(f32*)(o->f92 + 8);

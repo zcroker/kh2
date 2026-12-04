@@ -32,7 +32,7 @@ s32 func_00239d10(void*);
 u8* func_0014aba8(void);
 void func_0014aa58(u8*, s32, s32);
 void func_0013f020(void);
-void func_0023acd8(void*);
+void YI__SEQUENCE__Control(void*);
 void YI__SEQUENCE__Draw(void*);
 void func_00102448(u32, s32);  // Tz::TaskYield
 void func_0014e098(s32);
@@ -71,7 +71,7 @@ void dk__KeyHoleJumpEffect__jumpEffectIn_task(u32 a0) {
     func_00236788(&D_0034af40);
     if (!(u8)func_00239d30(&D_0034b0e0, D_0034b0e0.loop) && !func_00239d10(&D_0034b0e0)
         && !*(s32*)(func_0014aba8() + 252)) { func_001024a8(a0); func_0013f048(); }
-    func_0023acd8(&D_0034b0e0);
+    YI__SEQUENCE__Control(&D_0034b0e0);
     D_0034b0e0.f148 = 0;
     D_0034b0e0.f14c = 0;
     YI__SEQUENCE__Draw(&D_0034b0e0);

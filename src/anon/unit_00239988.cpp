@@ -31,7 +31,7 @@ void func_00239fd0(void*, f32, f32, f32, f32) asm("func_00239fd0");
 void func_00239d50(void*, f32) asm("func_00239d50");
 void func_00239da0(void*, f32) asm("func_00239da0");
 void func_00239df0(void*, f32) asm("func_00239df0");
-void func_00239e60(void*, f32, f32, f32) asm("func_00239e60");
+void YI__SEQUENCE__SetScale(void*, f32, f32, f32) asm("YI__SEQUENCE__SetScale");
 union U9 { u32 u; s32 s; u8 c; };
 #define R(o) (((U9*)(d + (o)))->s)
 #define W(o) (*(u32*)(p + (o)))
@@ -71,7 +71,7 @@ s32 YI__SEQUENCE__Init(u8* p, u8* d) {
     func_00239d50(p, 0.0f);
     func_00239da0(p, 0.0f);
     func_00239df0(p, 0.0f);
-    func_00239e60(p, 1.0f, 1.0f, 1.0f);
+    YI__SEQUENCE__SetScale(p, 1.0f, 1.0f, 1.0f);
     W(328) = 0;
     W(332) = 0;
     W(252) = 0;
@@ -95,7 +95,7 @@ u32 func_00239af8(void* a0, u32 a1) {
     s32 t7;
 
     s1 = (u8*)a0;
-    v0 = (s32)func_00239b50(a0, a1);  // find_entry_in_group
+    v0 = (s32)YI__SEQUENCE__GetAllFrame(a0, a1);  // find_entry_in_group
 
     s0 = (u8*)(a1 * 36u);
     s0 = (u8*)((u32)s0 + *(u32*)(s1 + 0xb4));
@@ -118,8 +118,8 @@ namespace n00239b50 {
 struct Ent144 { u32 flags; u32 pad[2]; s32 v; u8 pad2[128]; };
 struct Rng36 { u16 first, count; u8 pad[32]; };
 /*TARGET 00239b50*/
-s32 func_00239b50(u8* p, s32 i) asm("func_00239b50");
-s32 func_00239b50(u8* p, s32 i) {  // find_entry_in_group
+s32 YI__SEQUENCE__GetAllFrame(u8* p, s32 i) asm("YI__SEQUENCE__GetAllFrame");
+s32 YI__SEQUENCE__GetAllFrame(u8* p, s32 i) {  // find_entry_in_group
     Rng36* r = &(*(Rng36**)(p + 180))[i];
     Ent144* e = &(*(Ent144**)(p + 176))[r->first];
     s32 n = r->count;
@@ -138,7 +138,7 @@ s32 func_00239b50(u8* p, s32 i) {  // find_entry_in_group
 // 00239bb8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00239bb8 {
 extern u8  D_00350000 asm("D_00350000");
-s32 func_00239b50(...) asm("func_00239b50");
+s32 YI__SEQUENCE__GetAllFrame(...) asm("YI__SEQUENCE__GetAllFrame");
 /*TARGET 00239bb8*/
 // 0x00237a68: definition moved into src/anon/unit_00237068.cpp
 
@@ -147,7 +147,7 @@ f32 func_00239bb8(u8* a0) asm("_Z13func_00239bb8Ph");
 
 f32 func_00239bb8(u8* a0) {
     u8* s0 = a0;
-    s32 v0 = func_00239b50((u32)a0);  // find_entry_in_group
+    s32 v0 = YI__SEQUENCE__GetAllFrame((u32)a0);  // find_entry_in_group
     f32 f0 = (f32)v0;
     f32 f1 = *(f32*)((u8*)&D_00350000 - 25068u);
     f32 f2 = *(f32*)(s0 + 68);
@@ -378,8 +378,8 @@ namespace n00239e60 {
 
 struct F184 { u32 b0 : 1; u32 b1 : 1; u32 rest : 30; };
 /*TARGET 00239e60*/
-void func_00239e60(u8* p, f32 x, f32 y, f32 z) asm("func_00239e60");
-void func_00239e60(u8* p, f32 x, f32 y, f32 z) {
+void YI__SEQUENCE__SetScale(u8* p, f32 x, f32 y, f32 z) asm("YI__SEQUENCE__SetScale");
+void YI__SEQUENCE__SetScale(u8* p, f32 x, f32 y, f32 z) {
     *(f32*)(p + 308) = x;
     *(f32*)(p + 312) = y;
     *(f32*)(p + 316) = z;
@@ -803,12 +803,12 @@ u32 func_0023aa98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n0023aab8 {
 // 0x0013c190: definition moved into src/anon/unit_0013a8b8.cpp
 
-s32 func_002384f8(...) asm("func_002384f8");
+s32 YI__SPRITE___GetScrollMode(...) asm("YI__SPRITE___GetScrollMode");
 union W319U { u32 w; u16 h[2]; u8* p; };
 struct W319BF { u32 b0:4; u32 b4:1; u32 b5:1; u32 b6:1; u32 b7:1; u32 b8:1; u32 b9:1; u32 b10:1; u32 rest:21; };
 /*TARGET 0023aab8*/
-void func_0023aab8(u8* p) asm("func_0023aab8");
-void func_0023aab8(u8* p) {
+void YI__SEQUENCE__Calc(u8* p) asm("YI__SEQUENCE__Calc");
+void YI__SEQUENCE__Calc(u8* p) {
     if (*(u8*)(p + 188) == 0) {
         s32 idx = *(s32*)(p + 276);
         u16* e;
@@ -831,7 +831,7 @@ void func_0023aab8(u8* p) {
                 if (!(f & 0x20)) s0 |= 4;
                 if (!(f & 0x40)) s0 |= 8;
                 if (!(f & 0x400)) s0 |= 0x10;
-                if (func_002384f8(p, *(u32*)(s1 + 4))) s0 |= 0x20;
+                if (YI__SPRITE___GetScrollMode(p, *(u32*)(s1 + 4))) s0 |= 0x20;
                 if ((*(u32*)s1 & 0x1010) != 0x1010) s0 |= 0x40;
                 s1 += 144;
                 if (s0 == 127) break;
@@ -856,11 +856,11 @@ namespace n0023acd8 {
 // 0x001b8838: definition moved into src/anon/unit_001b87a0.cpp
 
 extern f32 D_00349e14 asm("D_00349e14");
-void func_0023aab8(u8*) asm("func_0023aab8");
-void func_00237ae8_x421(u8*) asm("func_00237ae8");
+void YI__SEQUENCE__Calc(u8*) asm("YI__SEQUENCE__Calc");
+void func_00237ae8_x421(u8*) asm("YI__SPRITE__Control");
 /*TARGET 0023acd8*/
-void func_0023acd8(u8* p) asm("func_0023acd8");
-void func_0023acd8(u8* p)
+void YI__SEQUENCE__Control(u8* p) asm("YI__SEQUENCE__Control");
+void YI__SEQUENCE__Control(u8* p)
 {
     f32 d = D_00349e14 * *(f32*)(p + 68);
     *(f32*)(p + 256) += d;
@@ -868,7 +868,7 @@ void func_0023acd8(u8* p)
     case 1:
         *(f32*)(p + 260) = 0.0f;
         *(s32*)(p + 252) = 2;
-        func_0023aab8(p);
+        YI__SEQUENCE__Calc(p);
         func_00237ae8_x421(p);
         *(s32*)(p + 272) = 0;
         break;
@@ -888,7 +888,7 @@ void func_0023acd8(u8* p)
                 }
             }
         }
-        func_0023aab8(p);
+        YI__SEQUENCE__Calc(p);
         func_00237ae8_x421(p);
         break;
     case 0:
@@ -956,8 +956,8 @@ void YI_IMAGE_LoadImage(void*) asm("_ZN2YI5IMAGE9LoadImageEv");
 u32 sceDmaGetChan(s32) asm("sceDmaGetChan");
 void sceDmaSend(u32, void*) asm("sceDmaSend");
 void func_002376d8(SprAnim*, s32) asm("func_002376d8");
-void func_00237740(SprAnim*, f32, f32, f32) asm("func_00237740");
-void func_00237a68(SprAnim*, f32, f32, f32) asm("func_00237a68");
+void YI__SPRITE__SetRotate(SprAnim*, f32, f32, f32) asm("YI__SPRITE__SetRotate");
+void YI__SPRITE__SetScale(SprAnim*, f32, f32, f32) asm("YI__SPRITE__SetScale");
 void YI__SPRITE___Draw(SprAnim*, s32, s32, s32, s32) asm("YI__SPRITE___Draw");
 void YI__SPRITE___Draw2(SprAnim*, s32, s32, s32, s32) asm("YI__SPRITE___Draw2");
 f32 sinf(f32) asm("sinf");
@@ -1026,12 +1026,12 @@ void YI__SEQUENCE__Draw(SprAnim* o)
         if ((o->mode & 1) == 1) {
             o->state &= ~8;
             if (k->flags & 0x20) {
-                func_00237740(o, o->ofs[0], o->ofs[1], o->ofs[2]);
+                YI__SPRITE__SetRotate(o, o->ofs[0], o->ofs[1], o->ofs[2]);
             } else {
                 f32 z = FLERP(k->pos[2][0], k->pos[2][1], t) + o->ofs[2];
                 f32 y = FLERP(k->pos[1][0], k->pos[1][1], t) + o->ofs[1];
                 f32 x = FLERP(k->pos[0][0], k->pos[0][1], t) + o->ofs[0];
-                func_00237740(o, x, y, z);
+                YI__SPRITE__SetRotate(o, x, y, z);
             }
         } else if (k->flags & 0x20) {
             o->state |= 8;
@@ -1040,18 +1040,18 @@ void YI__SEQUENCE__Draw(SprAnim* o)
             f32 z = FLERP(k->pos[2][0], k->pos[2][1], t);
             f32 y = FLERP(k->pos[1][0], k->pos[1][1], t);
             f32 x = FLERP(k->pos[0][0], k->pos[0][1], t);
-            func_00237740(o, x, y, z);
+            YI__SPRITE__SetRotate(o, x, y, z);
         }
 
         if (o->mode & 2) {
             o->state &= ~0x10;
             if (k->flags & 0x40) {
-                func_00237a68(o, o->scl[0], o->scl[1], o->scl[2]);
+                YI__SPRITE__SetScale(o, o->scl[0], o->scl[1], o->scl[2]);
             } else {
                 f32 z = o->scl[2] * FLERP(k->scale[2][0], k->scale[2][1], t);
                 f32 y = o->scl[1] * FLERP(k->scale[1][0], k->scale[1][1], t);
                 f32 x = o->scl[0] * FLERP(k->scale[0][0], k->scale[0][1], t);
-                func_00237a68(o, x, y, z);
+                YI__SPRITE__SetScale(o, x, y, z);
             }
         } else if (k->flags & 0x40) {
             o->state |= 0x10;
@@ -1060,7 +1060,7 @@ void YI__SEQUENCE__Draw(SprAnim* o)
             f32 z = FLERP(k->scale[2][0], k->scale[2][1], t);
             f32 y = FLERP(k->scale[1][0], k->scale[1][1], t);
             f32 x = FLERP(k->scale[0][0], k->scale[0][1], t);
-            func_00237a68(o, x, y, z);
+            YI__SPRITE__SetScale(o, x, y, z);
         }
 
         if (o->mode & 4) {
@@ -1154,7 +1154,7 @@ struct Seq {
     s32 loopStart;    // 0x144
 };
 extern f32 D_00349e14 asm("D_00349e14");
-void func_0023aab8(Seq*) asm("func_0023aab8");
+void YI__SEQUENCE__Calc(Seq*) asm("YI__SEQUENCE__Calc");
 void func_00239230(Seq*) asm("func_00239230");
 void func_0023b798(Seq* o) asm("func_0023b798");
 void func_0023b798(Seq* o) {
@@ -1186,7 +1186,7 @@ void func_0023b798(Seq* o) {
                 }
             }
         }
-        func_0023aab8(o);
+        YI__SEQUENCE__Calc(o);
         func_00239230(o);
         o->dirty = 1;
         break;
@@ -1203,7 +1203,7 @@ using n0023ade0::YI_IMAGE_LoadImage;
 using n0023ade0::sceDmaGetChan;
 using n0023ade0::sceDmaSend;
 using n0023ade0::func_002376d8;
-using n0023ade0::func_00237a68;
+using n0023ade0::YI__SPRITE__SetScale;
 using n0023ade0::D_0035e3c0;
 void func_00239250(SprAnim*, s32, s32, s32, s32) asm("func_00239250");
 void func_0023b8a8(SprAnim* o) asm("func_0023b8a8");
@@ -1243,7 +1243,7 @@ void func_0023b8a8(SprAnim* o)
             f32 z = FLERP(k->scale[2][0], k->scale[2][1], t);
             f32 y = FLERP(k->scale[1][0], k->scale[1][1], t);
             f32 x = FLERP(k->scale[0][0], k->scale[0][1], t);
-            func_00237a68(o, x, y, z);
+            YI__SPRITE__SetScale(o, x, y, z);
         }
 
         if (k->flags & 0x400) {

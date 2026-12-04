@@ -8,7 +8,7 @@ extern "C" {
 Res_de0a0* eff_create_001dcff0(f32, void*, u16) asm("_ZN3ryj6EFFECT6CreateERNS_11EFFECT_DATAEjjjif");
 Node_de0a0* func_001de948(s32);
 void ryj__PAX__MANAGER__MANAGER_2(f32, Node_de0a0*, Res_de0a0*, u16*, P_de0a0*);
-Res_de0a0* func_001de0a0(Obj_de0a0* a0, u16* a1, s32 a2, s32 a3, s32 t0, P_de0a0* p);  // 0x001de0a0: definition moved into src/anon/unit_001ddcf0.cpp
+Res_de0a0* ryj__PAX__create_bind(Obj_de0a0* a0, u16* a1, s32 a2, s32 a3, s32 t0, P_de0a0* p);  // 0x001de0a0: definition moved into src/anon/unit_001ddcf0.cpp
 }
 struct S5a48b { u8 pad[4]; u8 v; };
 struct S5a48 { u8 pad[0x588]; s32 a; u32 b; u8 pad2[0xaf8-0x590]; S5a48b* p; };
@@ -64,7 +64,7 @@ extern L1b9880 D_01d48da0;
 extern L1b9880 D_01d48da8;
 extern "C" {
 void func_0016a2e0(O1b9880*);
-void func_001b9880();  // 0x001b9880: definition moved into src/anon/unit_001b9880.cpp
+void YS__OBJ__DestroyTask();  // 0x001b9880: definition moved into src/anon/unit_001b9880.cpp
 }
 struct O160bd8 { void** vt; u8 pad[0x7c]; O160bd8* next; u8 pad2[0xfc]; u32 flags : 1; };
 struct L160bd8 { O160bd8* head; O160bd8* tail; };

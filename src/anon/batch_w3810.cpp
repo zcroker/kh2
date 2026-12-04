@@ -76,7 +76,7 @@ W1df2c0Vec* func_001dc648(void*);
 f32 func_0017ce10(f32);
 W1df2c0Vec* func_001dc620(void*);
 // View-relative transform: inverse camera view times local transform; writes position, normalised rotation axes and scale slots.
-void func_001df2c0(O1df2c0* oo);  // 0x001df2c0: definition moved into src/anon/unit_001deb58.cpp
+void ryj__PAX__MANAGER__bind_camera(O1df2c0* oo);  // 0x001df2c0: definition moved into src/anon/unit_001deb58.cpp
 
 
 

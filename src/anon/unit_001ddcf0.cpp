@@ -129,13 +129,13 @@ struct LNode { u32 used; u32 pad[4]; LNode* next; };
 struct LList { LNode* head; LNode* tail; };
 extern LList D_01d9e348 asm("D_01d9e348");
 s32 func_00321cb0(void*, void*) asm("func_00321cb0");
-void func_001de450(void*) asm("func_001de450");
+void ryj__PAX__kill_all(void*) asm("ryj__PAX__kill_all");
 /*TARGET 001dde40*/
 void ryj__PAX__ensure(LNode* n) asm("ryj__PAX__ensure");
 void ryj__PAX__ensure(LNode* n) {
     LNode* prev;
     if (!func_00321cb0(&D_01d9e348, n)) return;
-    func_001de450(n);
+    ryj__PAX__kill_all(n);
     if (n == D_01d9e348.head) {
         D_01d9e348.head = n->next;
         prev = 0;
@@ -160,15 +160,15 @@ f32* func_001dc5f8(u8*) asm("func_001dc5f8");
 f32* func_001dc648(u8*) asm("func_001dc648");
 f32* func_001dc620(u8*) asm("func_001dc620");
 u8* func_001de948(s32) asm("func_001de948");
-void func_001dea80(u8*, u8*, D1ddef0*, u8*, f32) asm("func_001dea80");
+void ryj__PAX__MANAGER__MANAGER(u8*, u8*, D1ddef0*, u8*, f32) asm("ryj__PAX__MANAGER__MANAGER");
 void ryj__PAX__MANAGER__get_obj_data(u8*) asm("ryj__PAX__MANAGER__get_obj_data");
 void func_00180df8(u8*, u8*) asm("func_00180df8");
 extern s32 D_00352b50 asm("D_00352b50");
 /*TARGET 001ddef0*/
 // Builds an entry from a descriptor and pushes its node onto the owner list head.
-u8* func_001ddef0(u8* self, D1ddef0* d, s32 a2, s32 a3, s32 a4, u8* w) asm("func_001ddef0");
+u8* ryj__PAX__create_user(u8* self, D1ddef0* d, s32 a2, s32 a3, s32 a4, u8* w) asm("ryj__PAX__create_user");
 // Builds an entry from a descriptor and pushes its node onto the owner list head.
-u8* func_001ddef0(u8* self, D1ddef0* d, s32 a2, s32 a3, s32 a4, u8* w) {
+u8* ryj__PAX__create_user(u8* self, D1ddef0* d, s32 a2, s32 a3, s32 a4, u8* w) {
     f32 r = d->radius;
     if (d->flags & 1) r += 0.1f;
     u8* o = func_001dcff0(self + 8, d->id, r);
@@ -183,7 +183,7 @@ u8* func_001ddef0(u8* self, D1ddef0* d, s32 a2, s32 a3, s32 a4, u8* w) {
     func_001dc620(o)[1] = d->v[7];
     func_001dc620(o)[2] = d->v[8];
     u8* n = func_001de948(112);
-    func_001dea80(n, o, d, w, r);
+    ryj__PAX__MANAGER__MANAGER(n, o, d, w, r);
     u8** list = (u8**)(self + 12);
     if (list[0] == 0) {
         list[1] = n;
@@ -212,8 +212,8 @@ Res_de0a0* eff_create_001dcff0(f32, void*, u16) asm("_ZN3ryj6EFFECT6CreateERNS_1
 Node_de0a0* func_001de948(s32) asm("func_001de948");
 void ryj__PAX__MANAGER__MANAGER_2(f32, Node_de0a0*, Res_de0a0*, u16*, P_de0a0*) asm("ryj__PAX__MANAGER__MANAGER_2");
 /*TARGET 001de0a0*/
-Res_de0a0* func_001de0a0(Obj_de0a0* a0, u16* a1, s32 a2, s32 a3, s32 t0, P_de0a0* p) asm("func_001de0a0");
-Res_de0a0* func_001de0a0(Obj_de0a0* a0, u16* a1, s32 a2, s32 a3, s32 t0, P_de0a0* p) {
+Res_de0a0* ryj__PAX__create_bind(Obj_de0a0* a0, u16* a1, s32 a2, s32 a3, s32 t0, P_de0a0* p) asm("ryj__PAX__create_bind");
+Res_de0a0* ryj__PAX__create_bind(Obj_de0a0* a0, u16* a1, s32 a2, s32 a3, s32 t0, P_de0a0* p) {
     f32 f = p->f + 0.1f;
     Res_de0a0* r = eff_create_001dcff0(f, a0->sub, *a1);
     r->owner = a0;
@@ -236,7 +236,7 @@ Res_de0a0* func_001de0a0(Obj_de0a0* a0, u16* a1, s32 a2, s32 a3, s32 t0, P_de0a0
 namespace n001de168 {
 // 0x001d14e0: definition moved into src/anon/unit_001d14e0.cpp
 
-u8 func_001ddef0(u32**, u8*) asm("func_001ddef0");
+u8 ryj__PAX__create_user(u32**, u8*) asm("ryj__PAX__create_user");
 /*TARGET 001de168*/
 u32 ryj__PAX__start(u32** o, u32 id) asm("ryj__PAX__start");
 u32 ryj__PAX__start(u32** o, u32 id) {  // scan_list_by_half
@@ -246,7 +246,7 @@ u32 ryj__PAX__start(u32** o, u32 id) {  // scan_list_by_half
     for (i = 0; i < n; i++) {
         u8* e = (u8*)o[1] + i * 80;
         if (*(u16*)(e + 2) == id) {
-            r = func_001ddef0(o, e);
+            r = ryj__PAX__create_user(o, e);
             break;
         }
     }
@@ -260,7 +260,7 @@ namespace n001de1c0 {
 struct Ent { u16 a; u16 id; u8 pad[76]; };
 struct Hdr { u8 pad[8]; s32 n; };
 struct Obj { Hdr* h; Ent* e; };
-u32 func_001de0a0(Obj*, Ent*, s32, s32, s32, s32) asm("func_001de0a0");
+u32 ryj__PAX__create_bind(Obj*, Ent*, s32, s32, s32, s32) asm("ryj__PAX__create_bind");
 u32 gap_001de1c0(Obj* o, u32 id, s32 a2, s32 a3, s32 a4, s32 a5) asm("gap_001de1c0");
 u32 gap_001de1c0(Obj* o, u32 id, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 n = o->h->n;
@@ -270,7 +270,7 @@ u32 gap_001de1c0(Obj* o, u32 id, s32 a2, s32 a3, s32 a4, s32 a5) {
         Ent* e = o->e;
         do {
             if (e->id == id) {
-                r = func_001de0a0(o, e, a3, a4, a5, a2);
+                r = ryj__PAX__create_bind(o, e, a3, a4, a5, a2);
                 break;
             }
             i++;
@@ -284,7 +284,7 @@ u32 gap_001de1c0(Obj* o, u32 id, s32 a2, s32 a3, s32 a4, s32 a5) {
 // 001de228 (was src/anon/batch_wcx.cpp)
 namespace n001de228 {
 // 0x1c88a8: moved to src/yasui/libys/summon.cpp
-void func_001ddef0(u8**, u8*, u32, u32, u32, u32) asm("func_001ddef0");
+void ryj__PAX__create_user(u8**, u8*, u32, u32, u32, u32) asm("ryj__PAX__create_user");
 /*TARGET 001de228*/
 void ryj__PAX__start_group(u8** p, u32 k, u32 c, u32 d, u32 e, u32 f) asm("ryj__PAX__start_group");
 void ryj__PAX__start_group(u8** p, u32 k, u32 c, u32 d, u32 e, u32 f)
@@ -292,7 +292,7 @@ void ryj__PAX__start_group(u8** p, u32 k, u32 c, u32 d, u32 e, u32 f)
     s32 n = *(s32*)(p[0] + 8);
     for (s32 i = 0; i < n; i++) {
         u8* x = p[1] + i * 80;
-        if (x[4] == k) func_001ddef0(p, x, c, d, e, f);
+        if (x[4] == k) ryj__PAX__create_user(p, x, c, d, e, f);
     }
 }
 }  // namespace n001de228
@@ -347,7 +347,7 @@ struct N1de328 { u8 pad[0x40]; u32 f40; I1de328* info; u8 pad48[0x18]; N1de328* 
 struct L1de328 { N1de328* head; N1de328* tail; };
 struct O1de328 { u8 pad[0xc]; L1de328 list; };
 void func_001dc920(u32) asm("func_001dc920");
-void func_001e0058(N1de328*) asm("func_001e0058");
+void ryj__PAX__watch(N1de328*) asm("ryj__PAX__watch");
 /*TARGET 001de328*/
 void func_001de328(O1de328* o, u32 id) asm("func_001de328");
 void func_001de328(O1de328* o, u32 id)
@@ -370,7 +370,7 @@ void func_001de328(O1de328* o, u32 id)
             if (n == l->tail) l->tail = p;
             n->next = 0;
             func_001dc920(n->f40);
-            func_001e0058(n);
+            ryj__PAX__watch(n);
             return;
         }
         n = next;
@@ -383,10 +383,10 @@ namespace n001de3d8 {
 /*TARGET 001de3d8*/
 // 0x001dd140: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001de3d8(u32 a0, u32 a1) asm("_Z13func_001de3d8jj");
+void ryj__PAX__kill_group(u32 a0, u32 a1) asm("_Z20ryj__PAX__kill_groupjj");
 // 0x001dd140: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001de3d8(u32 a0, u32 a1) {
+void ryj__PAX__kill_group(u32 a0, u32 a1) {
     u32 s2 = a1;
     u32 s3 = a0;
     u32 s0 = *(u32*)(a0 + 12);
@@ -401,7 +401,7 @@ void func_001de3d8(u32 a0, u32 a1) {
         if (t7 == s2) {
             func_00321ce8(s3 + 12, s0);  // list_unlink_node
             func_001dc920(*(u32*)(s0 + 64));
-            func_001e0058(s0);
+            ryj__PAX__watch(s0);
         }
         if (s1 != 0) {
             s0 = s1;
@@ -417,16 +417,16 @@ namespace n001de450 {
 void func_00321ce8(void*, void*) asm("func_00321ce8");
 // list_unlink_node
 void func_001dc920(void*) asm("func_001dc920");
-void func_001e0058(void*) asm("func_001e0058");
+void ryj__PAX__watch(void*) asm("ryj__PAX__watch");
 /*TARGET 001de450*/
-void func_001de450(u8* p) asm("func_001de450");
-void func_001de450(u8* p) {
+void ryj__PAX__kill_all(u8* p) asm("ryj__PAX__kill_all");
+void ryj__PAX__kill_all(u8* p) {
     u8* n = *(u8**)(p + 12);
     while (n) {
         u8* next = *(u8**)(n + 96);
         func_00321ce8(p + 12, n);  // list_unlink_node
         func_001dc920(*(void**)(n + 64));
-        func_001e0058(n);
+        ryj__PAX__watch(n);
         n = next;
     }
 }
@@ -440,9 +440,9 @@ struct DEnt { u8 pad[64]; void* val; u8* info; u8 pad2[24]; DEnt* next; };
 struct DList { u8 pad[12]; DEnt* head; };
 /*TARGET 001de4b0*/
 // Returns the value of the entry (optionally of a type) following `prev`.
-void* func_001de4b0(DList* l, s32 type, void* prev) asm("func_001de4b0");
+void* ryj__PAX__each_group(DList* l, s32 type, void* prev) asm("ryj__PAX__each_group");
 // Returns the value of the entry (optionally of a type) following `prev`.
-void* func_001de4b0(DList* l, s32 type, void* prev) {
+void* ryj__PAX__each_group(DList* l, s32 type, void* prev) {
     s32 found = 0;
     DEnt* e = l->head;
     while (e) {
@@ -509,7 +509,7 @@ namespace n001de590 {
 // ---- 001de590
 extern u8* D_00352b58 asm("D_00352b58");
 s32 func_001dc9e0(u8*) asm("func_001dc9e0");
-void f1de590_update(u8*) asm("func_001dfa38");
+void f1de590_update(u8*) asm("ryj__PAX__MANAGER__exec");
 /*TARGET 001de590*/
 void func_001de590(u8* p) asm("func_001de590");
 void func_001de590(u8* p) {
@@ -539,7 +539,7 @@ u32 func_001dca20(void*) asm("func_001dca20");
 // get_bit20_of_field8
 void func_00321ce8(void*, void*) asm("func_00321ce8");
 // list_unlink_node
-void func_001e0058(void*) asm("func_001e0058");
+void ryj__PAX__watch(void*) asm("ryj__PAX__watch");
 /*TARGET 001de610*/
 void func_001de610(u8* t) asm("func_001de610");
 void func_001de610(u8* t) {
@@ -551,7 +551,7 @@ void func_001de610(u8* t) {
         if (!bit) {
             if (func_001dca20(a)) {  // get_bit20_of_field8
                 func_00321ce8(t + 12, n);  // list_unlink_node
-                func_001e0058(n);
+                ryj__PAX__watch(n);
             }
         }
         n = nx;
@@ -596,8 +596,8 @@ namespace n001de710 {
 extern u32 D_01d9e348 asm("D_01d9e348");
 u32 ryj__PAX__ensure(...) asm("ryj__PAX__ensure");
 /*TARGET 001de710*/
-void func_001de710(void) asm("_Z13func_001de710v");
-void func_001de710(void) {
+void ryj__PAX__WatchTaskFinalizer(void) asm("_Z28ryj__PAX__WatchTaskFinalizerv");
+void ryj__PAX__WatchTaskFinalizer(void) {
     u32 s0 = D_01d9e348;
     while (s0 != 0u) {
         u32 next = *(u32*)(u32)(s0 + 20);
@@ -609,25 +609,25 @@ void func_001de710(void) {
 
 // 001de750 (was src/anon/tiny_wrappers_more.cpp)
 namespace n001de750 {
-u32 func_001dc098(u32, u32, u32, u32) asm("_Z13func_001dc098jjjj");
+u32 ryj__EFFECT_DATA__Setup(u32, u32, u32, u32) asm("_Z23ryj__EFFECT_DATA__Setupjjjj");
 /*TARGET 001de750*/
 // 0x001ddcb0: definition moved into src/anon/unit_001dd920.cpp
 
-u32 func_001de750(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001de750jjjj");
+u32 ryj__PAX__Setup(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15ryj__PAX__Setupjjjj");
 // 0x001ddcb0: definition moved into src/anon/unit_001dd920.cpp
 
-u32 func_001de750(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001dc098(((u32)(((u32)(*(u32*)((u32)(a0) + 12u)))) + (u32)(a0)), a1, a2, a3);
+u32 ryj__PAX__Setup(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return ryj__EFFECT_DATA__Setup(((u32)(((u32)(*(u32*)((u32)(a0) + 12u)))) + (u32)(a0)), a1, a2, a3);
 }
 }  // namespace n001de750
 
 // 001de770 (was src/anon/tiny_wrappers_more.cpp)
 namespace n001de770 {
-u32 func_001dc140(u32, u32, u32, u32) asm("_Z13func_001dc140jjjj");
+u32 ryj__EFFECT_DATA__Shift(u32, u32, u32, u32) asm("_Z23ryj__EFFECT_DATA__Shiftjjjj");
 /*TARGET 001de770*/
-u32 func_001de770(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001de770jjjj");
-u32 func_001de770(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001dc140(((u32)(((u32)(*(u32*)((u32)(a0) + 12u)))) + (u32)(a0)), ((u32)(((u32)(*(u32*)((u32)(a0) + 12u)))) + (u32)(a1)), a2, a3);
+u32 ryj__PAX__Shift(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15ryj__PAX__Shiftjjjj");
+u32 ryj__PAX__Shift(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return ryj__EFFECT_DATA__Shift(((u32)(((u32)(*(u32*)((u32)(a0) + 12u)))) + (u32)(a0)), ((u32)(((u32)(*(u32*)((u32)(a0) + 12u)))) + (u32)(a1)), a2, a3);
 }
 }  // namespace n001de770
 
@@ -640,22 +640,22 @@ s32 gap_001de798() { return func_001dcd88_798(); }
 
 // 001de7b0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001de7b0 {
-u32 func_001dcd58(...) asm("func_001dcd58");
+u32 ryj__EFFECT__TexCommonLoaded(...) asm("ryj__EFFECT__TexCommonLoaded");
 u32 func_001dcd88(...) asm("func_001dcd88");
 /*TARGET 001de7b0*/
-u32 func_001de7b0(u32 a0) asm("_Z13func_001de7b0j");
-u32 func_001de7b0(u32 a0) {
+u32 ryj__PAX__ReadRequest(u32 a0) asm("_Z21ryj__PAX__ReadRequestj");
+u32 ryj__PAX__ReadRequest(u32 a0) {
     a0 = (u32)(a0 & 0xffu);
     if (a0 == 1u) {
         return func_001dcd88();
     }
-    return func_001dcd58();
+    return ryj__EFFECT__TexCommonLoaded();
 }
 }  // namespace n001de7b0
 
 // 001de7d8 (was src/anon/batch_w7.cpp)
 namespace n001de7d8 {
-void func_001dcdb8(void) asm("func_001dcdb8");
+void ryj__EFFECT__Init(void) asm("ryj__EFFECT__Init");
 void ryj__PAX__TaskStart(void) asm("ryj__PAX__TaskStart");
 extern u32 D_01d9e340 asm("D_01d9e340");
 struct ZeroPair { u32 a, b; };
@@ -663,12 +663,12 @@ extern ZeroPair D_01d9e348 asm("D_01d9e348");
 /*TARGET 001de7d8*/
 // 0x001dc5f8: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001de7d8(u32 a0) asm("func_001de7d8");
+void ryj__PAX__Init(u32 a0) asm("ryj__PAX__Init");
 // 0x001dc5f8: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001de7d8(u32 a0) {
+void ryj__PAX__Init(u32 a0) {
     D_01d9e340 = a0;
-    func_001dcdb8();
+    ryj__EFFECT__Init();
     D_01d9e348.a = 0;
     D_01d9e348.b = 0;
     ryj__PAX__TaskStart();
@@ -710,13 +710,13 @@ namespace n001de8a8 {
 u8* func_00102788(u32, u32, u32, void*) asm("func_00102788");
 void func_001de690(void) asm("func_001de690");
 void func_001de6d0(void) asm("func_001de6d0");
-void func_001de710(void) asm("func_001de710");
+void ryj__PAX__WatchTaskFinalizer(void) asm("ryj__PAX__WatchTaskFinalizer");
 /*TARGET 001de8a8*/
 void func_001de8a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001de8a8");
 void func_001de8a8(u32 a0, u32 a1, u32 a2, u32 a3) {
     func_00102788(a0, a1, a2, (void*)func_001de690);
     u8* t = func_00102788(a0, a1, a3, (void*)func_001de6d0);
-    *(void**)(t + 48) = (void*)func_001de710;
+    *(void**)(t + 48) = (void*)ryj__PAX__WatchTaskFinalizer;
 }
 }  // namespace n001de8a8
 
@@ -729,8 +729,8 @@ void func_001de690(u32) asm("func_001de690");
 void func_001dced0(void) asm("func_001dced0");
 extern Pair D_01d9e348 asm("D_01d9e348");
 /*TARGET 001de910*/
-void func_001de910(void) asm("func_001de910");
-void func_001de910(void) {
+void ryj__PAX__Ensure(void) asm("ryj__PAX__Ensure");
+void ryj__PAX__Ensure(void) {
     func_001de690(0);
     D_01d9e348.a = 0;
     D_01d9e348.b = 0;

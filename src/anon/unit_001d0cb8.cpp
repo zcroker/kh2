@@ -151,7 +151,7 @@ void YS__PLAYER___OVR_exec() asm("YS__PLAYER___OVR_exec");
 s32 func_00179c08(W8021A*, s32) asm("func_00179c08");
 s32 YS__PLAYER__is_changing(W8021A*) asm("YS__PLAYER__is_changing");
 s32 YS__OBJ__can_decide(W8021A*, s32) asm("YS__OBJ__can_decide");
-void func_001b6b10(W8021A*, s32) asm("func_001b6b10");
+void YS__CHANGEFORM__Start(W8021A*, s32) asm("YS__CHANGEFORM__Start");
 void YS__CHANGEFORM__CaptureEnd(W8021A*) asm("YS__CHANGEFORM__CaptureEnd");
 s32 YS__COMMAND_ELEM__Get(s32) asm("YS__COMMAND_ELEM__Get");
 s32 YS__COMMAND_SLOT__GetStatus(s32, W8021A*, s32) asm("YS__COMMAND_SLOT__GetStatus");
@@ -159,8 +159,8 @@ s32 func_001c8ab0() asm("func_001c8ab0");
 void func_001d1408(W8021A*) asm("func_001d1408");
 static inline u8 lt4(s32 id, W8021A* a) { return YS__COMMAND_SLOT__GetStatus(id, a, 0) < 4; }
 static inline u32 is12(W8021A* a) { return a->mb50 == 12; }
-void func_001d0f08(W8021A* a) asm("func_001d0f08");
-void func_001d0f08(W8021A* a) {
+void YS__SORA___OVR_exec(W8021A* a) asm("YS__SORA___OVR_exec");
+void YS__SORA___OVR_exec(W8021A* a) {
     YS__PLAYER___OVR_exec();
     if (a->m7f8 & 4) return;
     if (a->maec != 0) return;
@@ -171,7 +171,7 @@ void func_001d0f08(W8021A* a) {
     if (YS__PLAYER__is_changing(a)) {
         s32 r = YS__COMMAND_ELEM__Get(5);
         r = func_00179c08(a, r);
-        if (r) func_001b6b10(a, 0);
+        if (r) YS__CHANGEFORM__Start(a, 0);
     } else if (is12(a)) {
         s32 id = YS__COMMAND_ELEM__Get(5);
         if (YS__OBJ__can_decide(a, id) && lt4(id, a)) YS__CHANGEFORM__CaptureEnd(a);
@@ -194,11 +194,11 @@ struct B1d1 { u32 w[8]; };
 s32 YS__PLAYER__is_changing(u8*) asm("YS__PLAYER__is_changing");
 s32 func_001a2478(u32) asm("func_001a2478");
 u32* func_00177860(u8*) asm("func_00177860");
-T1d1* func_001a80c8(u16) asm("func_001a80c8");
+T1d1* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 void* YS__COMMAND_ELEM__Get(u16) asm("YS__COMMAND_ELEM__Get");
 s32 YS__COMMAND_SLOT__GetStatus(void*, u8*, s32) asm("YS__COMMAND_SLOT__GetStatus");
 void func_00190128(B1d1*) asm("func_00190128");
-void func_001bd3e0(u32, s32, u16, B1d1*, s32, s32) asm("func_001bd3e0");
+void YS__PLAYER_COMMAND__override(u32, s32, u16, B1d1*, s32, s32) asm("YS__PLAYER_COMMAND__override");
 extern u16 D_0036e390[] asm("D_0036e390");
 s32 func_001d1070(u8* self) asm("func_001d1070");
 s32 func_001d1070(u8* self) {
@@ -206,13 +206,13 @@ s32 func_001d1070(u8* self) {
     u32* bits = func_00177860(self);
     u16* ids = D_0036e390;
     for (u32 i = 0; i < 4; i++) {
-        T1d1* t = func_001a80c8(*ids++);                       
+        T1d1* t = YS__ITEM_TABLE__Get(*ids++);                       
         u32 k = t->bit;
         if (bits[k >> 5] & (1 << (k & 31))) {
             if (YS__COMMAND_SLOT__GetStatus(YS__COMMAND_ELEM__Get(t->id), self, 0) < 4) {
             B1d1 b;
             func_00190128(&b);
-            func_001bd3e0(*(u32*)(self + 2884), 1, t->id, &b, 1, 0);
+            YS__PLAYER_COMMAND__override(*(u32*)(self + 2884), 1, t->id, &b, 1, 0);
             return 1;
             }
         }

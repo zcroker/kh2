@@ -77,8 +77,8 @@ extern Mgr1987* D_01d9e6e0 asm("D_01d9e6e0");
 extern Body1987 D_01d9e360 asm("D_01d9e360");
 f32 sceVu0InnerProduct(Body1987*, V41987*) asm("sceVu0InnerProduct");
 /*TARGET 001ef8e0*/
-void func_001ef8e0(u8* base, Ent1987* e, Ent21987* e2) asm("func_001ef8e0");
-void func_001ef8e0(u8* base, Ent1987* e, Ent21987* e2)
+void pppEiWfacc(u8* base, Ent1987* e, Ent21987* e2) asm("pppEiWfacc");
+void pppEiWfacc(u8* base, Ent1987* e, Ent21987* e2)
 {
     Body1987* a = &((Nd1987*)(base + e2->offs[0]))->b;
     Body1987* b0;
@@ -152,8 +152,8 @@ namespace n001efb18 {
 
 struct Vec3f { f32 x, y, z; };
 /*TARGET 001efb18*/
-void wtarget_001efb18(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_001efb18jjjj");
-void wtarget_001efb18(u32 a0, u32 a1, u32, u32) {
+void pppMoveLoopCon(u32 a0, u32 a1, u32, u32) asm("_Z14pppMoveLoopConjjjj");
+void pppMoveLoopCon(u32 a0, u32 a1, u32, u32) {
     Vec3f* v = (Vec3f*)(a0 + *(u32*)(*(u32*)(a1 + 12) + 4) + 160);
     f32 z = 0.0f;
     v->x = z;
@@ -164,15 +164,15 @@ void wtarget_001efb18(u32 a0, u32 a1, u32, u32) {
 
 // 001efb40 (was src/anon/tiny_wrappers_more.cpp)
 namespace n001efb40 {
-u32 func_001efb18(u32, u32, u32, u32) asm("_Z13func_001efb18jjjj");
+u32 pppMoveLoopCon(u32, u32, u32, u32) asm("_Z14pppMoveLoopConjjjj");
 /*TARGET 001efb40*/
 // 0x001e7050: definition moved into src/anon/unit_001e0cb8.cpp
 
-u32 func_001efb40(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001efb40jjjj");
+u32 pppMoveLoopCon2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15pppMoveLoopCon2jjjj");
 // 0x001e7050: definition moved into src/anon/unit_001e0cb8.cpp
 
-u32 func_001efb40(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001efb18(a0, a1, a2, a3);
+u32 pppMoveLoopCon2(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return pppMoveLoopCon(a0, a1, a2, a3);
 }
 }  // namespace n001efb40
 
@@ -212,10 +212,10 @@ struct Vec3u {
 /*TARGET 001efc28*/
 // 0x001d71f0: definition moved into src/anon/unit_001d68e0.cpp
 
-void func_001efc28(u8* p, u8* q) asm("func_001efc28");
+void pppAngMoveLoopCon(u8* p, u8* q) asm("pppAngMoveLoopCon");
 // 0x001d71f0: definition moved into src/anon/unit_001d68e0.cpp
 
-void func_001efc28(u8* p, u8* q) {
+void pppAngMoveLoopCon(u8* p, u8* q) {
     Vec3u* r = (Vec3u*)(p + ((s32*)*(u32*)(q + 12))[1] + 160);
     r->x = 0;
     r->z = 0;
@@ -225,11 +225,11 @@ void func_001efc28(u8* p, u8* q) {
 
 // 001efc48 (was src/anon/tiny_wrappers_more.cpp)
 namespace n001efc48 {
-u32 func_001efc28(u32, u32, u32, u32) asm("_Z13func_001efc28jjjj");
+u32 pppAngMoveLoopCon(u32, u32, u32, u32) asm("_Z17pppAngMoveLoopConjjjj");
 /*TARGET 001efc48*/
-u32 func_001efc48(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001efc48jjjj");
-u32 func_001efc48(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001efc28(a0, a1, a2, a3);
+u32 pppAngMoveLoopCon2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18pppAngMoveLoopCon2jjjj");
+u32 pppAngMoveLoopCon2(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return pppAngMoveLoopCon(a0, a1, a2, a3);
 }
 }  // namespace n001efc48
 
@@ -264,15 +264,15 @@ void func_001efc60(O* o, P* p, C* c) {
 // 001efd38 (was src/anon/batch_w3.cpp)
 namespace n001efd38 {
 // namespace YS
-void wtarget_001efd38(u32, u32, u32, u32) asm("_Z16wtarget_001efd38jjjj");
+void pppSclMoveLoopCon(u32, u32, u32, u32) asm("_Z17pppSclMoveLoopConjjjj");
 // namespace YS
 
 struct Vec3 {
     f32 x, y, z;
 };
 /*TARGET 001efd38*/
-void wtarget_001efd38(u32 a0, u32 a1, u32, u32) asm("_Z16wtarget_001efd38jjjj");
-void wtarget_001efd38(u32 a0, u32 a1, u32, u32) {
+void pppSclMoveLoopCon(u32 a0, u32 a1, u32, u32) asm("_Z17pppSclMoveLoopConjjjj");
+void pppSclMoveLoopCon(u32 a0, u32 a1, u32, u32) {
     a0 += (*(u32**)(a1 + 12))[1];
     Vec3* v = (Vec3*)(a0 + 160);
     v->x = v->y = v->z = 0.0f;
@@ -281,11 +281,11 @@ void wtarget_001efd38(u32 a0, u32 a1, u32, u32) {
 
 // 001efd60 (was src/anon/tiny_wrappers_more.cpp)
 namespace n001efd60 {
-u32 func_001efd38(u32, u32, u32, u32) asm("_Z13func_001efd38jjjj");
+u32 pppSclMoveLoopCon(u32, u32, u32, u32) asm("_Z17pppSclMoveLoopConjjjj");
 /*TARGET 001efd60*/
-u32 func_001efd60(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001efd60jjjj");
-u32 func_001efd60(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001efd38(a0, a1, a2, a3);
+u32 pppSclMoveLoopCon2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18pppSclMoveLoopCon2jjjj");
+u32 pppSclMoveLoopCon2(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return pppSclMoveLoopCon(a0, a1, a2, a3);
 }
 }  // namespace n001efd60
 
@@ -321,7 +321,7 @@ void func_001efd78(O* o, P* p, C* c) {
 namespace n001efe48 {
 union PtrF247 { u8* p; f32 f; };
 extern PtrF247 D_01d9e6e8 asm("D_01d9e6e8");
-void func_001e8fe0(u8*, u8*) asm("func_001e8fe0");
+void pppGetRotMatrixXYZ(u8*, u8*) asm("pppGetRotMatrixXYZ");
 // VU0 macro: scale row xyz by k.
 static inline void ScaleRow247(u8* row, f32 k)
 {
@@ -334,9 +334,9 @@ static inline void ScaleRow247(u8* row, f32 k)
 }
 /*TARGET 001efe48*/
 // 0x001eac28: definition moved into src/anon/unit_001e8ac8.cpp
-void func_001efe48(u8* base, u32 unused, u8* desc) asm("func_001efe48");
+void pppMatrixLoop(u8* base, u32 unused, u8* desc) asm("pppMatrixLoop");
 // 0x001eac28: definition moved into src/anon/unit_001e8ac8.cpp
-void func_001efe48(u8* base, u32 unused, u8* desc)
+void pppMatrixLoop(u8* base, u32 unused, u8* desc)
 {
     u32* d = *(u32**)(desc + 12);
     u8* p0 = base + d[0];
@@ -344,7 +344,7 @@ void func_001efe48(u8* base, u32 unused, u8* desc)
     u8* p2 = base + d[2];
     f32* t = (f32*)(p0 + 160);
     f32* s = (f32*)(p2 + 160);
-    func_001e8fe0(D_01d9e6e8.p + 16, p1 + 160);
+    pppGetRotMatrixXYZ(D_01d9e6e8.p + 16, p1 + 160);
     ScaleRow247(D_01d9e6e8.p + 16, s[0]);
     ScaleRow247(D_01d9e6e8.p + 32, s[1]);
     ScaleRow247(D_01d9e6e8.p + 48, s[2]);
@@ -406,9 +406,9 @@ extern PSys* D_01d9e6e0 asm("D_01d9e6e0");
 void func_001eff30(PAddArg*, PAddWork*) asm("func_001eff30");
 /*TARGET 001effa8*/
 /* 001effa8 */
-void func_001effa8(PObj* obj, PAddArg* arg, PAddDesc* desc) asm("func_001effa8");
+void pppPointLoop(PObj* obj, PAddArg* arg, PAddDesc* desc) asm("pppPointLoop");
 /* 001effa8 */
-void func_001effa8(PObj* obj, PAddArg* arg, PAddDesc* desc)
+void pppPointLoop(PObj* obj, PAddArg* arg, PAddDesc* desc)
 {
     PAddWork* w = (PAddWork*)((u8*)obj + *desc->offs + 0xa0);
     if (D_01d9ea9c != 0) return;
@@ -528,8 +528,8 @@ extern W2381Mng* D_01d9e6e0 asm("D_01d9e6e0");
 void func_001f0080(W2381Move*, W2381Vec*) asm("func_001f0080");
 void func_001f00f8(W2381Vec*) asm("func_001f00f8");
 /*TARGET 001f01b8*/
-void func_001f01b8(W2381Owner* o, W2381Move* m, W2381Desc* d) asm("func_001f01b8");
-void func_001f01b8(W2381Owner* o, W2381Move* m, W2381Desc* d)
+void pppAngleLoop(W2381Owner* o, W2381Move* m, W2381Desc* d) asm("pppAngleLoop");
+void pppAngleLoop(W2381Owner* o, W2381Move* m, W2381Desc* d)
 {
     W2381Vec* v = &((W2381Part*)((u8*)o + *d->off))->pos;
     if (D_01d9ea9c == 0 && D_01d9e6e0->b.f1 == 0 && D_01d9e6e0->b.f4 == 0) {
@@ -592,9 +592,9 @@ extern PSys* D_01d9e6e0 asm("D_01d9e6e0");
 void func_001f02b0(PAddArg*, PAddWork*) asm("func_001f02b0");
 /*TARGET 001f0328*/
 /* 001f0328: same as 001effa8 with its own init helper */
-void func_001f0328(PObj* obj, PAddArg* arg, PAddDesc* desc) asm("func_001f0328");
+void pppScaleLoop(PObj* obj, PAddArg* arg, PAddDesc* desc) asm("pppScaleLoop");
 /* 001f0328: same as 001effa8 with its own init helper */
-void func_001f0328(PObj* obj, PAddArg* arg, PAddDesc* desc)
+void pppScaleLoop(PObj* obj, PAddArg* arg, PAddDesc* desc)
 {
     PAddWork* w = (PAddWork*)((u8*)obj + *desc->offs + 0xa0);
     if (D_01d9ea9c != 0) return;
@@ -615,10 +615,10 @@ extern u8 D_01da0000 asm("D_01da0000");
 /*TARGET 001f0400*/
 // 0x001eb2a0: definition moved into src/anon/unit_001e8ac8.cpp
 
-u32 func_001f0400(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001f0400jjjj");
+u32 pppDrawMatrixLoop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17pppDrawMatrixLoopjjjj");
 // 0x001eb2a0: definition moved into src/anon/unit_001e8ac8.cpp
 
-u32 func_001f0400(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 pppDrawMatrixLoop(u32 a0, u32 a1, u32 a2, u32 a3) {
     return sceVu0MulMatrix(((u32)(((u32)(*(u32*)((u32)((u32)&D_01da0000) - 6424u)))) + 80u), (u32)&D_01d9e900, ((u32)(((u32)(*(u32*)((u32)((u32)&D_01da0000) - 6424u)))) + 16u), a3);
 }
 }  // namespace n001f0400
@@ -672,8 +672,8 @@ extern s32 D_01d9ea9c asm("D_01d9ea9c");
 extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 extern s32 D_01d9eab4 asm("D_01d9eab4");
 /*TARGET 001f04a8*/
-void func_001f04a8(u8* self, u8* ent, u8* desc) asm("func_001f04a8");
-void func_001f04a8(u8* self, u8* ent, u8* desc) {
+void pppDrawMdlLoop(u8* self, u8* ent, u8* desc) asm("pppDrawMdlLoop");
+void pppDrawMdlLoop(u8* self, u8* ent, u8* desc) {
     f32* s = (f32*)(self + *(u32*)(*(u8**)(desc + 12) + 8) + 160);
     if (*(u32*)s == 0) func_001f0430(ent, s);
     if (D_01d9ea9c) return;
@@ -738,8 +738,8 @@ extern u8 D_01d9e980[] asm("D_01d9e980");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 void sceVu0MulMatrix(M1f0600*, M1f0600*, M1f0600*) asm("sceVu0MulMatrix");
 s32 func_0020f1e0(Mdl1f0600*, Req1f0600*, s32) asm("func_0020f1e0");
-void func_001f0600(u8* base, Ent1f0600* e, Ctx1f0600* c) asm("func_001f0600");
-void func_001f0600(u8* base, Ent1f0600* e, Ctx1f0600* c)
+void pppDrawMdlLoopDraw(u8* base, Ent1f0600* e, Ctx1f0600* c) asm("pppDrawMdlLoopDraw");
+void pppDrawMdlLoopDraw(u8* base, Ent1f0600* e, Ctx1f0600* c)
 {
     f32* pos = (f32*)(base + c->off[2] + 160);
     Mdl1f0600* m;

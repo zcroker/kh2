@@ -49,7 +49,7 @@ struct N { V pos; u8 pad0[5]; u8 alpha; u8 pad1[60]; u8 slot; };
 struct HIT { V pos; u8 rest[16]; } __attribute__((aligned(16)));
 s32 YS__BGHIT__check_line(HIT*, const V&, const V&, u32) asm("YS__BGHIT__check_line");
 s32 func_001d36e8(HIT*) asm("func_001d36e8");
-s32 func_001c5f90(N*) asm("func_001c5f90");
+s32 YS__CROWD_M_EX760__AppearObj(N*) asm("YS__CROWD_M_EX760__AppearObj");
 extern u32 D_003638d0 asm("D_003638d0");
 extern M D_01d49830 asm("D_01d49830");
 extern s32 D_01d498a8 asm("D_01d498a8");
@@ -69,7 +69,7 @@ void func_001c6a28(N* o) {
     v.y -= 115.2f;
     o->pos = v;
     if (D_01d498a8 < 1000 - D_01d498b0) {
-        if (func_001c5f90(o)) D_01d498a8++;
+        if (YS__CROWD_M_EX760__AppearObj(o)) D_01d498a8++;
     }
 }
 }  // namespace n001c6a28

@@ -6,7 +6,7 @@ s32 func_002938e0(void);
 s32 func_002938f0(void);
 void Tz__CmTop__SetupPartyObj(void);
 void* func_00287dc0(void);
-void func_0023d820(void*);
+void Tz__MenuObj__DestroyObj(void*);
 s32 func_0028acc8(void*);
 s32 func_00139d78(void*);
 s32 func_0027e920(void);
@@ -14,12 +14,12 @@ s32 func_00257970(void);
 s32 func_00289310(void*);
 void func_00287f90(s32);
 void func_0028abe0(void*);
-void func_0027e770(void);
+void Tz__SimpleStat__Leave(void);
 void func_00287c30(void);
 s32 func_00287bc0(void);
 void func_0025f7f0(s32);
 void Tz__CmAbility__SetupTop(s32);
-void func_0026bc10(void);
+void Tz__CmParty__Setup(void);
 void Tz__CmStat__SetupTop(s32);
 void Tz__CmCustom__SetupTop(void);
 void Tz__CmConfig__Setup(void);
@@ -53,7 +53,7 @@ extern u8 D_0035f056;
 extern u8 D_0035f057;
 extern u8 D_0035ef60;
 
-void func_00255900(void);  // 0x00255900: definition moved into src/anon/unit_00254020.cpp
+void Tz__CmTop__CtrlTop(void);  // 0x00255900: definition moved into src/anon/unit_00254020.cpp
 
 struct VT4020 {
     void* f0;
@@ -104,16 +104,16 @@ void func_00285910(void);
 void func_0026ed20(void);
 void func_0025f6b0(void);
 void func_00267608(void);
-void func_0026bab8(void);
-void func_002643d0(void);
+void Tz__CmParty__Exit(void);
+void Tz__CmStat__Exit(void);
 void func_00277008(void);
-void func_0027c508(void);
+void Tz__CmConfig__Exit(void);
 void func_002830b8(void);
 void Tz__SelHist__Exit(void);
-void func_002639f8(void);
+void Tz__CMenuHelp__Exit(void);
 void Tz__UnitLoad__Exit(void);
 void func_002816f0(void);
-void func_0027dd18(void);
+void Tz__SimpleStat__Exit(void);
 void func_002932f8(void);
 void func_00293780(void);
 void func_001776a8(void);

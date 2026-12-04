@@ -8,5 +8,5 @@ extern "C" {
 extern W1965dItem D_0032bb00;
 s32 func_00181500(s32);
 W1965dItem func_00199718(s32, s32);
-s32 func_0019f2a8(W1965dSrc* s, W1965dItem* out);  // 0x0019f2a8: definition moved into src/anon/unit_0019ee80.cpp
+s32 YS__JUMPER__get_jump_area(W1965dSrc* s, W1965dItem* out);  // 0x0019f2a8: definition moved into src/anon/unit_0019ee80.cpp
 }

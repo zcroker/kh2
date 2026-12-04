@@ -1076,7 +1076,7 @@ void func_00138c68(W1630Sprite *, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii"
 void func_00138c40(W1630Sprite *, s32, s32) asm("_ZN2dk6Sprite6setPosEii");
 void YI__SEQUENCE__Init(W1630Seq *, u32, void *) asm("YI__SEQUENCE__Init");
 void func_00239c38(W1630Seq *, s32) asm("_ZN2YI8SEQUENCE14SetNumberForceEi");
-void func_0023acd8(W1630Seq *) asm("func_0023acd8");
+void YI__SEQUENCE__Control(W1630Seq *) asm("YI__SEQUENCE__Control");
 s32 func_0023a950(W1630Seq *) asm("_ZN2YI8SEQUENCE10GetActiveXEv");
 s32 func_0023a988(W1630Seq *) asm("_ZN2YI8SEQUENCE10GetActiveYEv");
 s32 func_0023aa78(W1630Seq *) asm("_ZN2YI8SEQUENCE10GetParamCrEv");
@@ -1138,7 +1138,7 @@ void dk__COUNTER__create(W1630Menu *self, u32 a1, u32 a2, s32 mode, s32 hasExtra
 
   YI__SEQUENCE__Init(&self->title, a2, s5);
   func_00239c38(&self->title, num);
-  func_0023acd8(&self->title);
+  YI__SEQUENCE__Control(&self->title);
   self->x = func_0023a950(&self->title);
   dk__Sprite__create(&self->base, 3200, a2, s5, 3, 8);
   cr = func_0023aa78(&self->base.seq);
@@ -1738,13 +1738,13 @@ u32 func_00139d78(void*) asm("func_00139d78");
 void dk__SpriteImage__create(W1630Sprite*, u32, u32, u32) asm("dk__SpriteImage__create");
 s32 func_0013a9d0(void) asm("func_0013a9d0");
 void YI__IMAGE__ClutGray(void*, f32) asm("YI__IMAGE__ClutGray");
-void func_002367c8(void*) asm("func_002367c8");
+void YI__IMAGE__InitLoadImage(void*) asm("YI__IMAGE__InitLoadImage");
 s32 func_00139538(W1630Sprite*) asm("func_00139538");
 void func_00139520(W1630Sprite*) asm("func_00139520");
 void dk__Sprite__create(W1630Sprite*, u32, u32, void*, u32, u32) asm("dk__Sprite__create");
 void YI__SEQUENCE__Init(W1630Seq*, u32, void*) asm("YI__SEQUENCE__Init");
 void func_00239c38(W1630Seq*, s32) asm("func_00239c38");
-void func_0023acd8(W1630Seq*) asm("func_0023acd8");
+void YI__SEQUENCE__Control(W1630Seq*) asm("YI__SEQUENCE__Control");
 s32 func_0023a950(W1630Seq*) asm("func_0023a950");
 s32 func_0023aa78(W1630Seq*) asm("func_0023aa78");
 void dk__INFO_BASE__create(W1630Menu2*, u32, s32, u32, u32, s32) asm("dk__INFO_BASE__create");
@@ -1768,7 +1768,7 @@ void wtarget_00150e00(W1630Menu2* self, u32 a1, u32 a2, s32 mode, u32 a4) {
         dk__SpriteImage__create(&self->root, 3600, a1, 9);
         if (func_0013a9d0()) {
             YI__IMAGE__ClutGray((u8*)&self->root + 32, 0.8f);
-            func_002367c8((u8*)&self->root + 32);
+            YI__IMAGE__InitLoadImage((u8*)&self->root + 32);
         }
     } else if (func_00139538(&self->root)) {
         func_00139520(&self->root);
@@ -1784,7 +1784,7 @@ void wtarget_00150e00(W1630Menu2* self, u32 a1, u32 a2, s32 mode, u32 a4) {
     }
     YI__SEQUENCE__Init(&self->seq, a2, s5);
     func_00239c38(&self->seq, num);
-    func_0023acd8(&self->seq);
+    YI__SEQUENCE__Control(&self->seq);
     self->x = func_0023a950(&self->seq);
     dk__Sprite__create(&self->title, 3600, a2, s5, 3, 9);
     if (!func_00139d78(&self->base)) {
@@ -2094,7 +2094,7 @@ void dk__SpriteImage__create(W2418Sprite*, u32, u32, u32) asm("dk__SpriteImage__
 void dk__Sprite__create(W2418Sprite*, u32, u32, void*, u32, u32) asm("dk__Sprite__create");
 s32 func_0013a9d0(void) asm("func_0013a9d0");
 void YI__IMAGE__ClutGray(void*, f32) asm("YI__IMAGE__ClutGray");
-void func_002367c8(void*) asm("func_002367c8");
+void YI__IMAGE__InitLoadImage(void*) asm("YI__IMAGE__InitLoadImage");
 void func_001396b0(W2418Sprite*) asm("func_001396b0");
 void func_0031a260(W2418Sprite*, u32) asm("func_0031a260");
 void func_00139660(W2418Sprite*) asm("func_00139660");
@@ -2103,7 +2103,7 @@ void func_00138c68(W2418Sprite*, s32, s32) asm("func_00138c68");
 void func_00138c40(W2418Sprite*, s32, s32) asm("func_00138c40");
 void YI__SEQUENCE__Init(W2418Seq*, u32, void*) asm("YI__SEQUENCE__Init");
 void func_00239c38(W2418Seq*, s32) asm("func_00239c38");
-void func_0023acd8(W2418Seq*) asm("func_0023acd8");
+void YI__SEQUENCE__Control(W2418Seq*) asm("YI__SEQUENCE__Control");
 s32 func_0023a950(W2418Seq*) asm("func_0023a950");
 s32 func_0023a988(W2418Seq*) asm("func_0023a988");
 s32 func_0023aa18(W2418Seq*) asm("func_0023aa18");
@@ -2138,7 +2138,7 @@ void dk__MISSION_GAUGE__create(W2418Menu3* self, u32 a1, u32 a2, s32 mode, f32* 
     if (r) {
         s5 = (u8*)&self->root + 32;
         YI__IMAGE__ClutGray(s5, 0.8f);
-        func_002367c8(s5);
+        YI__IMAGE__InitLoadImage(s5);
     } else {
         s5 = (u8*)&self->root + 32;
     }
@@ -2151,7 +2151,7 @@ void dk__MISSION_GAUGE__create(W2418Menu3* self, u32 a1, u32 a2, s32 mode, f32* 
     }
     YI__SEQUENCE__Init(&self->title, a2, s5);
     func_00239c38(&self->title, num);
-    func_0023acd8(&self->title);
+    YI__SEQUENCE__Control(&self->title);
     self->x = func_0023a950(&self->title);
     dk__Sprite__create(&self->spr[0], 3400, a2, s5, 3, 10);
     dk__Sprite__create(&self->spr[1], 3400, a2, s5, 12, 10);
@@ -2440,7 +2440,7 @@ typedef void (*VFn)(void*);
 void dk__INFO_BASE__update(void*) asm("dk__INFO_BASE__update");
 s32 func_00139538(void*) asm("func_00139538");
 void func_00138c40(void*, s32, u32) asm("func_00138c40");
-void func_0023acd8(void*) asm("func_0023acd8");
+void YI__SEQUENCE__Control(void*) asm("YI__SEQUENCE__Control");
 /*TARGET 00151f40*/
 void dk__GET_MUNNY__update(u8* p) asm("dk__GET_MUNNY__update");
 void dk__GET_MUNNY__update(u8* p) {
@@ -2451,7 +2451,7 @@ void dk__GET_MUNNY__update(u8* p) {
     }
     func_00138c40(p + 48, 0, *(u32*)(p + 36));
     for (s32 i = 0; i < *(s32*)(p + 2896); i++)
-        func_0023acd8(p + 456 + i * 344);
+        YI__SEQUENCE__Control(p + 456 + i * 344);
 }
 }  // namespace n00151f40
 
@@ -2593,7 +2593,7 @@ typedef void (*VFn)(void*);
 void dk__INFO_BASE__update(u8*) asm("dk__INFO_BASE__update");
 s32 func_00139538(u8*) asm("func_00139538");
 void func_00138c40(u8*, s32, u32) asm("func_00138c40");
-void func_0023acd8(u8*) asm("func_0023acd8");
+void YI__SEQUENCE__Control(u8*) asm("YI__SEQUENCE__Control");
 /*TARGET 00152318*/
 void dk__NEXT_EXP__update(u8* p) asm("dk__NEXT_EXP__update");
 void dk__NEXT_EXP__update(u8* p) {
@@ -2603,7 +2603,7 @@ void dk__NEXT_EXP__update(u8* p) {
         return;
     }
     func_00138c40(p + 48, 0, *(u32*)(p + 36));
-    for (s32 i = 0; i < *(s32*)(p + 2896); i++) func_0023acd8(p + 456 + i * 344);
+    for (s32 i = 0; i < *(s32*)(p + 2896); i++) YI__SEQUENCE__Control(p + 456 + i * 344);
 }
 }  // namespace n00152318
 

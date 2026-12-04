@@ -46,9 +46,9 @@ extern u8* D_00352130;
 extern u16 D_0032bae0;  // room
 s32 YS__OBJ__is_exist(u8*);
 s32 func_001b58a8(void);
-s32 func_001a6850(void);
+s32 YS__MAGIC__IsFriendCasting(void);
 void func_001c11a8(s32);
-void func_001c1130(s32);
+void YS__SELECTOR__SetPauseMode(s32);
 void func_001a3710(void);
 s32 func_00197920(void);
 s32 func_001c8db8(u8*, s32) asm("_Z16ctarget_001c8db8jjjj");
@@ -57,7 +57,7 @@ s32 YS__WEAPON__is_equip(void*);
 u8* func_00177860(u8*);
 V4* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 u8* YS__ENEMY__Each(u8*);
-s32 func_0019c8a8(u8*);
+s32 YS__OBJ__is_kinoko(u8*);
 s32 CanOpenCampMenu_191e40() asm("_ZN2YS8PROGRESS15CanOpenCampMenuEv");
 
 void YS__STATUS__Init(s32 v);
@@ -111,13 +111,13 @@ s32 YS__STATUS__CheckBattleMode(void) {
     }
     if (func_001b58a8()) return 1;
     if (D_0034f240.bits & 0x10000) return 1;
-    return func_001a6850() != 0;
+    return YS__MAGIC__IsFriendCasting() != 0;
 }
 
 void YS__STATUS__Init(s32 v) {
     switch (v) {
     case 0: func_001c11a8(6); break;
-    case 1: case 2: func_001c1130(6); break;
+    case 1: case 2: YS__SELECTOR__SetPauseMode(6); break;
     }
     D_01c61958 = v;
 }
@@ -252,7 +252,7 @@ void YS__STATUS__CheckEnemy(void) {
     while ((e = YS__ENEMY__Each(e)) != 0) {
         if (*(u32*)(e + 1416) & 0x400) { D_0034f240.bits |= 0x10000; return; }
         if (!IsMode2(e)) continue;
-        if (func_0019c8a8(e)) { D_0034f240.bits |= 0x10000; return; }
+        if (YS__OBJ__is_kinoko(e)) { D_0034f240.bits |= 0x10000; return; }
         V4 d = *YS__OBJ__get_pos(e) - a;
         d.y = 0.0f;
         if (Length(&d) < 1200.0f) { D_0034f240.bits |= 0x10000; return; }
@@ -263,7 +263,7 @@ s32 YS__STATUS__IsDisableCampMenu() {
     if (func_00191ab8() || func_001c8db8(D_00351ec0, 0) || !CanOpenCampMenu_191e40()) return 1;
     P191e40* p = (P191e40*)D_0034e948;
     if (!YS__OBJ__is_exist((u8*)p) || p->state == 12 || (p->flags & 0x4000)) return 1;
-    return func_001a6850() != 0;
+    return YS__MAGIC__IsFriendCasting() != 0;
 }
 
 }

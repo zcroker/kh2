@@ -32,6 +32,6 @@ inline static void vdtor(void *e)
   (*((DtorFn *) ((*((u8 **) e)) + 12)))(e);
 }
 
-void func_0026bab8(void);  // 0x0026bab8: definition moved into src/anon/unit_0026a900.cpp
+void Tz__CmParty__Exit(void);  // 0x0026bab8: definition moved into src/anon/unit_0026a900.cpp
 
 }

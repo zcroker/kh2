@@ -62,7 +62,7 @@ extern s8 D_01c940c0;
 extern Res278 D_01c940d0;
 void func_001b13d0();
 void func_002fd188(void (*)());  // pool_alloc_block
-s32 func_001b0498(Src278*);  // obj_check_ready_flags
+s32 YS__LOOKAT__is_exec(Src278*);  // obj_check_ready_flags
 f32 cosf(f32);
 // 001b0580: moved to src/yasui/libys/lookat.cpp
 }
@@ -72,10 +72,10 @@ extern s32 D_0035f01c;
 extern s8* D_0035f234;
 extern ITbl278 D_00373f10[];
 s32 func_0028b040(s32);
-void func_0023d1d0();  // set_global_word1
-void func_0023d1e0();  // zero_global_d
+void YI__VIBRATION__Enable();  // set_global_word1
+void YI__VIBRATION__Disable();  // zero_global_d
 void func_002b6bc4(s32);
-void func_0027d868(u8 dir);  // 0x0027d868: definition moved into src/anon/unit_0027d2e8.cpp
+void Tz__CmConfig__ChgConfig(u8 dir);  // 0x0027d868: definition moved into src/anon/unit_0027d2e8.cpp
 }
 /* VU0 random float in [0,1): vrnext chain seeded by vf2 = -1 (hand-written asm macro) */
 #define VRAND278(out) asm volatile( \
@@ -97,5 +97,5 @@ extern s32 D_01d9ea9c;
 extern JSt278* D_01d9e6e0;
 extern s32 D_01d9e360[];
 s32 func_001ed638(f32, void*);  // int_float_mul_sub
-void func_001ed658(u8* o, JEnt278* e, JRef278* r);  // 0x001ed658: definition moved into src/anon/unit_001ec098.cpp
+void pppRandIV(u8* o, JEnt278* e, JRef278* r);  // 0x001ed658: definition moved into src/anon/unit_001ec098.cpp
 }

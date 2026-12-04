@@ -17,7 +17,7 @@ extern u8 D_00350e8c;
 void YS__LIGHT__Exec();
 void func_001b18e8();
 u8* func_00102c18_14d8(u32, u32, void (*)()) asm("func_00102c18");
-void func_001b14d8() {
+void YS__LIGHT__Init() {
     D_01d44100.a = 0;
     D_01d44100.b = 0;
     for (s32 i = 0; i < 16; i++) D_01d44108.arr[i] = i;
@@ -59,7 +59,7 @@ extern "C" {
 extern u1b14d8_frame::Eff1b1560* D_01d44100_e asm("D_01d44100");
 u1b14d8_frame::Fog1b1560* f1b1560_getFogDefault(void) asm("_ZN2dk8MapColor13getFogDefaultEv");
 s32 func_001b1b58_e(u1b14d8_frame::Eff1b1560*) asm("func_001b1b58");
-void func_001b1ab8_e(u1b14d8_frame::Eff1b1560*) asm("func_001b1ab8");
+void func_001b1ab8_e(u1b14d8_frame::Eff1b1560*) asm("YS__LIGHT__destroy");
 void func_0015efa0(u8, u8, u8);
 void dk__MapColor__setDefaultFog(u8, u8, u8, f32, f32, f32, f32);
 void dk__Map__noDrawAll(void);
@@ -117,13 +117,13 @@ struct List1b { N1b* head; N1b* tail; };
 extern "C" {
 extern u1b14d8_list::List1b D_01d44100_l asm("D_01d44100");
 extern u1b14d8_list::Pool1b D_01d44108_l asm("D_01d44108");
-void func_001b1ab8(u1b14d8_list::N1b* n);
+void YS__LIGHT__destroy(u1b14d8_list::N1b* n);
 void func_001b18e8() {
     using namespace u1b14d8_list;
     N1b* n = D_01d44100_l.head;
     while (n) {
         N1b* nx = n->next;
-        func_001b1ab8(n);
+        YS__LIGHT__destroy(n);
         n = nx;
     }
 }
@@ -133,12 +133,12 @@ struct LightPool { u8 ent[16][40]; s32 idx[16]; s32 count; };
 extern LightPool D_01d44108_c asm("D_01d44108");
 struct LightList { u8* head; u8* tail; };
 extern LightList D_01d44100_c asm("D_01d44100");
-void func_001b1a30(u8*, s32);
+void YS__LIGHT__Create(u8*, s32);
 u8* ys_light_create(s32 t) asm("_ZN2YS5LIGHT6CreateEi");
 u8* ys_light_create(s32 t) {
     s32 n = --D_01d44108_c.count;
     u8* l = D_01d44108_c.ent[D_01d44108_c.idx[n]];
-    func_001b1a30(l, t);
+    YS__LIGHT__Create(l, t);
     if (!D_01d44100_c.tail) {
         D_01d44100_c.tail = l;
         D_01d44100_c.head = l;
@@ -173,7 +173,7 @@ void func_001b19a8(u8* p, s32 a1) {
     }
 }
 
-void func_001b1a30(u8* p, s32 a1) {
+void YS__LIGHT__Create(u8* p, s32 a1) {
     *(s32*)p = a1;
     *(u32*)(p + 12) = 0;
     s32 m = 128;
@@ -194,7 +194,7 @@ void func_001b1a30(u8* p, s32 a1) {
 }
 
 // 0x1b1ab8: releases an effect: back to the free stack, out of the active list.
-void func_001b1ab8(u1b14d8_list::N1b* n) {
+void YS__LIGHT__destroy(u1b14d8_list::N1b* n) {
     using namespace u1b14d8_list;
     D_01d44108_l.freeIdx[D_01d44108_l.nfree++] = n - D_01d44108_l.items;
     N1b* prev;
@@ -211,10 +211,10 @@ void func_001b1ab8(u1b14d8_list::N1b* n) {
 }
 
 // 0x1b1b58: steps the effect's fade; 0 once it has faded out.
-void func_001ad9c8(...);  // float_accumulate_clamped
+void YS__FADE__exec(...);  // float_accumulate_clamped
 u32 func_001b1b58(u8* a0) {
     u8* s0 = a0;
-    func_001ad9c8(s0 + 8);
+    YS__FADE__exec(s0 + 8);
     if (*(f32*)(s0 + 8) == 0.0f) {
         return 0;
     }
@@ -229,7 +229,7 @@ u8 func_001b1b98(u8* p) {
 
 // 0x1b1bb8: sets the effect's colour and fades it in.
 void func_001b1be0(u8*);
-void func_001b1bb8(u8* p, u32 r, u32 g, u32 b, u32 a) {
+void YS__LIGHT__set_color(u8* p, u32 r, u32 g, u32 b, u32 a) {
     u8* c = p + 20;
     p[20] = r;
     c[1] = g;
@@ -239,14 +239,14 @@ void func_001b1bb8(u8* p, u32 r, u32 g, u32 b, u32 a) {
 }
 
 // 0x1b1be0: fades the effect in over x.
-void func_001ad990(u8*, f32, f32, f32);
+void YS__FADE__start(u8*, f32, f32, f32);
 void func_001b1be0_f(u8* p, f32 x) asm("func_001b1be0");
 void func_001b1be0_f(u8* p, f32 x) {
-    func_001ad990(p + 8, 0.0f, 1.0f, x);
+    YS__FADE__start(p + 8, 0.0f, 1.0f, x);
 }
 
 // 0x1b1c10: fades the effect out over a1.
-void func_001ad990_u(u32, f32, f32, f32) asm("func_001ad990");
+void func_001ad990_u(u32, f32, f32, f32) asm("YS__FADE__start");
 void func_001b1c10(u8* a0, f32 a1) {
     func_001ad990_u((u32)(a0 + 8), *(f32*)(a0 + 8), 0.0f, a1);
 }

@@ -32,8 +32,8 @@ struct C8BD8O {
     s32 f4e8;
 };
 extern "C" {
-s32 func_00224910(C8BD8O*);
-void func_00224920(s32);
+s32 sa__MUSICAL__getScore(C8BD8O*);
+void sa__MUSICAL__setScore(s32);
 QV func_0013f6e8(QV, QV, QV, f32, f32, f32, f32);
 void func_00138c68(C8BD8Sel*, s32, s32);
 void func_00138c10(C8BD8Sel*, s32);
@@ -59,7 +59,7 @@ static inline __attribute__((always_inline)) void c8bd8_setflag(C8BD8Sel* s, voi
 extern "C" {
 /* 00228bd8: gauge update - clamp the input to +-10000, ease the gauge position with the spring helper
    (13f6e8), and switch the selector sprites when the value changes. */
-void func_00228bd8(C8BD8O* o);  // 00228bd8: moved to src/anon/unit_00228618.cpp (linked unit)
+void sa__MUSICAL_GAUGE3__calcCursorPos(C8BD8O* o);  // 00228bd8: moved to src/anon/unit_00228618.cpp (linked unit)
 }
 
 

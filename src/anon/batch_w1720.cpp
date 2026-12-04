@@ -21,7 +21,7 @@ void func_00190920(W1720Rec*, s32, W1720Owner*);
 W1720Rec YS__TARGET__change(f32, W1720Rec*, W1720Owner*);
 W1720Rec YS__TARGET__change_dir(W1720Rec*, W1720Owner*, void*);
 W1720Ent* func_00167bf0(s32);
-s32 func_0019bb58(s32);
+s32 YS__OBJ__is_hit_attack(s32);
 s32 YS__OBJ__can_lockon(s32);
 void func_0019ca90(W1720Obj*, s32, W1720Rec*);
 void YS__LOCKON__release(W1720Obj*);
@@ -31,5 +31,5 @@ void func_002ba2e8(s32, s32);
 void func_002c0688(W1720Owner*, W1720Rec*);
 void func_0015a6c8(W1720Rec*);
 
-void func_0019ce48(W1720Obj* self);  // 0x0019ce48: definition moved into src/anon/unit_0019ba60.cpp
+void YS__LOCKON__check_lockon(W1720Obj* self);  // 0x0019ce48: definition moved into src/anon/unit_0019ba60.cpp
 }

@@ -21,8 +21,8 @@ f32 func_001ca8e0(u32 a0) {
 // ---- 001ca8f8 from src/anon/tiny_auto80_queue.cpp
 namespace n001ca8f8 {
 extern u8  D_00350000 asm("D_00350000");
-void func_001ca8f8(f32 a0, f32 a1) asm("_Z13func_001ca8f8ff");
-void func_001ca8f8(f32 a0, f32 a1) {
+void YS__PRIZEEFFECT_PO__set_get_param(f32 a0, f32 a1) asm("_Z33YS__PRIZEEFFECT_PO__set_get_paramff");
+void YS__PRIZEEFFECT_PO__set_get_param(f32 a0, f32 a1) {
     *(f32*)((u8*)&D_00350000 + 8152u) = a0;
     *(f32*)((u8*)&D_00350000 + 8160u) = a1;
 }
@@ -114,14 +114,14 @@ struct Obj1832 {
 extern u8 D_001cad40 asm("D_001cad40");
 extern f32 D_00351fd8 asm("D_00351fd8");
 extern void* D_00361f60 asm("D_00361f60");
-s32 func_001cbab0() asm("func_001cbab0");
+s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get() asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 s32 func_001064a8(s32) asm("func_001064a8");
 void** func_002d1260() asm("func_002d1260");
 bool func_001ca9c0(Obj1832*) asm("func_001ca9c0");
 void func_001ca910(Obj1832*) asm("func_001ca910");
-bool func_001ca9e0(Obj1832* self) asm("func_001ca9e0");
-bool func_001ca9e0(Obj1832* self) {
-    if (func_001cbab0()) {
+bool YS__PRIZEEFFECT_PO__phase_stop(Obj1832* self) asm("YS__PRIZEEFFECT_PO__phase_stop");
+bool YS__PRIZEEFFECT_PO__phase_stop(Obj1832* self) {
+    if (YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get()) {
         QV1832* d = &self->dir;
         self->b8 = func_001064a8(2);
         void** o = func_002d1260();
@@ -141,11 +141,11 @@ bool func_001ca9e0(Obj1832* self) {
 
 // ---- 001cab08 gap: calls 001ca9e0 and returns its result
 namespace n001cab08 {
-s32 func_001ca9e0(void*) asm("func_001ca9e0");
+s32 YS__PRIZEEFFECT_PO__phase_stop(void*) asm("YS__PRIZEEFFECT_PO__phase_stop");
 s32 func_001cab08(void* p) asm("func_001cab08");
 s32 func_001cab08(void* p) {
     struct NoTail { ~NoTail() {} } n;
-    return func_001ca9e0(p);
+    return YS__PRIZEEFFECT_PO__phase_stop(p);
 }
 }  // namespace n001cab08
 
@@ -278,8 +278,8 @@ s32 YS__OBJ__is_exist(Tgt1941*) asm("YS__OBJ__is_exist");
 f32 func_001cbf50(f32) asm("func_001cbf50");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
-s32 func_001cad60(Ob1941* self) asm("func_001cad60");
-s32 func_001cad60(Ob1941* self) {
+s32 YS__PRIZEEFFECT_PO__phase_get_po06_rot(Ob1941* self) asm("YS__PRIZEEFFECT_PO__phase_get_po06_rot");
+s32 YS__PRIZEEFFECT_PO__phase_get_po06_rot(Ob1941* self) {
     Tgt1941* t = func_002d1260();
     self->f64 -= D_00349e10;
     if (self->f64 <= 0.0f || !YS__OBJ__is_exist(t)) return 0;
@@ -303,11 +303,11 @@ s32 func_001cad60(Ob1941* self) {
 
 // ---- 001caee0 gap: calls 001cad60 and returns its result
 namespace n001caee0 {
-s32 func_001cad60(void*) asm("func_001cad60");
+s32 YS__PRIZEEFFECT_PO__phase_get_po06_rot(void*) asm("YS__PRIZEEFFECT_PO__phase_get_po06_rot");
 s32 func_001caee0(void* p) asm("func_001caee0");
 s32 func_001caee0(void* p) {
     struct NoTail { ~NoTail() {} } n;
-    return func_001cad60(p);
+    return YS__PRIZEEFFECT_PO__phase_get_po06_rot(p);
 }
 }  // namespace n001caee0
 
@@ -405,8 +405,8 @@ bool func_001cb0a8(B0a8V* self) {
 // ---- 001cb180 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001cb180 {
 u32 YS__PRIZEEFFECT_PO__phase_get_po06_fall(u32, u32, u32, u32) asm("_Z39YS__PRIZEEFFECT_PO__phase_get_po06_falljjjj");
-u32 func_001cb180(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001cb180jjjj");
-u32 func_001cb180(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZEEFFECT_PO__PhaseGetPO06Fall(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z36YS__PRIZEEFFECT_PO__PhaseGetPO06Falljjjj");
+u32 YS__PRIZEEFFECT_PO__PhaseGetPO06Fall(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call4_001caf00)(u32, u32, u32, u32) = YS__PRIZEEFFECT_PO__phase_get_po06_fall;
     r2 = fp_call4_001caf00(r4, r5, r6, r7);
@@ -423,10 +423,10 @@ struct B1a0Obj { f32 pos[4]; void* fn; u8 pad[0x40 - 0x14]; f32 timer; u8 pad2[0
 extern B1a0Mgr* D_00361f60 asm("D_00361f60");
 extern f32 D_00349e10 asm("D_00349e10");
 f32* func_002d1f30(B1a0Mgr*) asm("func_002d1f30");
-s32 func_001cbab0(B1a0Obj*) asm("func_001cbab0");
+s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(B1a0Obj*) asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 void func_001ca910(B1a0Obj*) asm("func_001ca910");
 bool func_001ca9c0(B1a0Obj*) asm("func_001ca9c0");
-void func_001cb180(void) asm("func_001cb180");
+void YS__PRIZEEFFECT_PO__PhaseGetPO06Fall(void) asm("YS__PRIZEEFFECT_PO__PhaseGetPO06Fall");
 static inline __attribute__((always_inline)) void vadd(f32* d, f32* s) {
     asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(s) : "memory");
 }
@@ -436,8 +436,8 @@ bool func_001cb1a0(B1a0Obj* self) {
         vadd(self->pos, func_002d1f30(D_00361f60));
     }
     if (self->timer <= 0.0f) {
-        if (func_001cbab0(self)) {
-            self->fn = (void*)func_001cb180;
+        if (YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(self)) {
+            self->fn = (void*)YS__PRIZEEFFECT_PO__PhaseGetPO06Fall;
             D_00361f60->vt->f28(D_00361f60, 1, *self->id);
             func_001ca910(self);
             return 1;
@@ -495,7 +495,7 @@ W1985Vec* func_002d1f30(W1985Mgr*) asm("func_002d1f30");
 f32 func_001cbf50(f32) asm("func_001cbf50");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
-s32 func_001cbab0(W1985Self*) asm("func_001cbab0");
+s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(W1985Self*) asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 W1985Pl* func_002d1260(void) asm("func_002d1260");
 void func_001ca910(W1985Self*) asm("func_001ca910");
 bool func_001ca9c0(W1985Self*) asm("func_001ca9c0");
@@ -515,7 +515,7 @@ u32 YS__PRIZEEFFECT_PO__phase_move_po06_rot(W1985Self* self, u32, u32, u32)
     self->pos.z = 0.0f;
     w1985_vscale(&self->pos, self->fac);
     w1985_vadd(&self->pos, (W1985Vec*)self->v70);
-    if (self->time > self->t68 && func_001cbab0(self)) {
+    if (self->time > self->t68 && YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(self)) {
         W1985Pl* p = func_002d1260();
         w1985_vsub((W1985Vec*)self->v70, (W1985Vec*)(p->vt->fn160(p) + 48));
         self->f7c = w1985_vnorm((W1985Vec*)self->v70);
@@ -586,7 +586,7 @@ extern f32 D_00351fd8 asm("D_00351fd8");
 void func_001cb088(void) asm("func_001cb088");
 void func_001ca910(CB470*) asm("func_001ca910");
 bool func_001ca9c0(CB470*) asm("func_001ca9c0");
-s32 func_001cbab0(CB470*) asm("func_001cbab0");
+s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(CB470*) asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 void* func_002d1260(void) asm("func_002d1260");
 QV* func_002d1f30(void*) asm("func_002d1f30");
 typedef void* (*CB470Fa0)(void*);
@@ -604,7 +604,7 @@ s32 u_call4_001cb470(CB470* o) {
     if (D_00361f60) {
         AddIn(&o->pos, *func_002d1f30(D_00361f60));
     }
-    if (o->t > o->f68 && func_001cbab0(o)) {
+    if (o->t > o->f68 && YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(o)) {
         {
             QV* pv = &o->vel;
             void* x = func_002d1260();
@@ -638,8 +638,8 @@ s32 func_001cb6c0(void* p) {
 // ---- 001cb6e0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001cb6e0 {
 u32 YS__PRIZEEFFECT_PO__phase_move_po06_rot(u32, u32, u32, u32) asm("_Z39YS__PRIZEEFFECT_PO__phase_move_po06_rotjjjj");
-u32 func_001cb6e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001cb6e0jjjj");
-u32 func_001cb6e0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZEEFFECT_PO__PhaseMovePO06Rot(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z36YS__PRIZEEFFECT_PO__PhaseMovePO06Rotjjjj");
+u32 YS__PRIZEEFFECT_PO__PhaseMovePO06Rot(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call4_001cb278)(u32, u32, u32, u32) = YS__PRIZEEFFECT_PO__phase_move_po06_rot;
     r2 = fp_call4_001cb278(r4, r5, r6, r7);
@@ -650,8 +650,8 @@ u32 func_001cb6e0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001cb700 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001cb700 {
 u32 func_001cb470(u32, u32, u32, u32) asm("_Z13func_001cb470jjjj");
-u32 func_001cb700(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001cb700jjjj");
-u32 func_001cb700(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZEEFFECT_PO__PhaseMovePO06Fall(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z37YS__PRIZEEFFECT_PO__PhaseMovePO06Falljjjj");
+u32 YS__PRIZEEFFECT_PO__PhaseMovePO06Fall(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call4_001cb470)(u32, u32, u32, u32) = func_001cb470;
     r2 = fp_call4_001cb470(r4, r5, r6, r7);
@@ -704,8 +704,8 @@ s32 YS__OBJ__is_exist(W1944Cam*) asm("YS__OBJ__is_exist");
 f32 func_001cbf50(f32) asm("func_001cbf50");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
-s32 func_001cb720(W1944Fx* o) asm("func_001cb720");
-s32 func_001cb720(W1944Fx* o)
+s32 YS__PRIZEEFFECT_PO__phase_get_po08(W1944Fx* o) asm("YS__PRIZEEFFECT_PO__phase_get_po08");
+s32 YS__PRIZEEFFECT_PO__phase_get_po08(W1944Fx* o)
 {
     W1944Cam* cam = func_002d1260();
     o->time -= D_00349e10;
@@ -727,11 +727,11 @@ s32 func_001cb720(W1944Fx* o)
 
 // ---- 001cb8a0 gap: calls 001cb720 and returns its result
 namespace n001cb8a0 {
-s32 func_001cb720(void*) asm("func_001cb720");
+s32 YS__PRIZEEFFECT_PO__phase_get_po08(void*) asm("YS__PRIZEEFFECT_PO__phase_get_po08");
 s32 func_001cb8a0(void* p) asm("func_001cb8a0");
 s32 func_001cb8a0(void* p) {
     struct NoTail { ~NoTail() {} } n;
-    return func_001cb720(p);
+    return YS__PRIZEEFFECT_PO__phase_get_po08(p);
 }
 }  // namespace n001cb8a0
 
@@ -762,7 +762,7 @@ extern ObjB* D_00361f60 asm("D_00361f60");
 void func_001cb8a0() asm("func_001cb8a0");
 void func_001ca910(S*) asm("func_001ca910");
 s32 func_001ca9c0(S*) asm("func_001ca9c0");
-s32 func_001cbab0(S*) asm("func_001cbab0");
+s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(S*) asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 f32 func_001cbf50(f32) asm("func_001cbf50");
 ObjA* func_002d1260() asm("func_002d1260");
 f32 cosf(f32) asm("cosf");
@@ -785,8 +785,8 @@ static inline __attribute__((always_inline)) f32 nrm(V4* v) {
         : "=f"(len) : "r"(v) : "$8", "memory");
     return len;
 }
-s32 func_001cb8c0(S* o) asm("func_001cb8c0");
-s32 func_001cb8c0(S* o) {
+s32 YS__PRIZEEFFECT_PO__phase_move_po08(S* o) asm("YS__PRIZEEFFECT_PO__phase_move_po08");
+s32 YS__PRIZEEFFECT_PO__phase_move_po08(S* o) {
                                                                            
                                                                    
     register s32 d asm("$16");
@@ -804,7 +804,7 @@ s32 func_001cb8c0(S* o) {
     V4* q = &o->v70;
     add(&o->v, q);
     if (o->f68 < o->t) {
-        if (func_001cbab0(o)) {
+        if (YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(o)) {
             ObjA* c = func_002d1260();
             V4* p = (V4*)((u8*)c->vt->get(c) + 48);
             sub(q, p);
@@ -824,18 +824,18 @@ s32 func_001cb8c0(S* o) {
 
 // ---- 001cba90 gap: calls 001cb8c0 and returns its result
 namespace n001cba90 {
-s32 func_001cb8c0(void*) asm("func_001cb8c0");
+s32 YS__PRIZEEFFECT_PO__phase_move_po08(void*) asm("YS__PRIZEEFFECT_PO__phase_move_po08");
 s32 func_001cba90(void* p) asm("func_001cba90");
 s32 func_001cba90(void* p) {
     struct NoTail { ~NoTail() {} } n;
-    return func_001cb8c0(p);
+    return YS__PRIZEEFFECT_PO__phase_move_po08(p);
 }
 }  // namespace n001cba90
 
 // ---- 001cbab0 from src/anon/auto80_199_queue.cpp
 namespace n001cbab0 {
-u32 func_001cbab0(Arg* a0) asm("_Z13func_001cbab0P3Arg");
-u32 func_001cbab0(Arg* a0) {
+u32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(Arg* a0) asm("_Z40YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_getP3Arg");
+u32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(Arg* a0) {
     Obj* s0 = (Obj*)func_002d1260(a0);
     u32 t6 = 0;
 
@@ -855,7 +855,7 @@ u32 func_001cbab0(Arg* a0) {
 
 // ---- 001cbb18 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n001cbb18 {
-u32 func_001a4db0(u32, u32, u32, u32) asm("_Z13func_001a4db0jjjj");
+u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 D_00351ff0 asm("D_00351ff0");
 u32 func_001cbb18(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001cbb18jjjj");
 u32 func_001cbb18(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -863,7 +863,7 @@ u32 func_001cbb18(u32 a0, u32 a1, u32 a2, u32 a3) {
     r6 = (u32)((s32)0u + (1280));
     r7 = (u32)((s32)0u + (192));
     r16 = r4;
-    r2 = func_001a4db0(r4, r5, r6, r7);
+    r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&D_00351ff0;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     D_00351fe4_g = r16;
@@ -873,15 +873,15 @@ u32 func_001cbb18(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001cbb58 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n001cbb58 {
-u32 func_001a4db0(u32, u32, u32, u32) asm("_Z13func_001a4db0jjjj");
+u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 D_00351ff0 asm("D_00351ff0");
-u32 func_001cbb58(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001cbb58jjjj");
-u32 func_001cbb58(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_PO__PRIZE_PO(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__PRIZE_PO__PRIZE_POjjjj");
+u32 YS__PRIZE_PO__PRIZE_PO(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (1280));
     r7 = (u32)((s32)0u + (192));
     r16 = r4;
-    r2 = func_001a4db0(r4, r5, r6, r7);
+    r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&D_00351ff0;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     D_00351fe4_g = r16;
@@ -938,23 +938,23 @@ void func_001cbbf8(u8* p) {
 
 // ---- 001cbc38 gap: vtable 0x351ff0 last slot
 namespace n001cbc38 {
-s32 func_001cbab0(void*) asm("_Z13func_001cbab0P3Arg");
+s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(void*) asm("_Z40YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_getP3Arg");
 s32 func_001cbc38(void* self, void* o) asm("func_001cbc38");
 s32 func_001cbc38(void* self, void* o) {
-    return func_001cbab0(o);
+    return YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(o);
 }
 }  // namespace n001cbc38
 
 // ---- 001cbc50 from src/anon/batch_w66.cpp
 namespace n001cbc50 {
-u8* func_001db888(u8*, s32, void*) asm("func_001db888");
+u8* YS__SIZEBLOCK__alloc(u8*, s32, void*) asm("YS__SIZEBLOCK__alloc");
 void func_001ca988(u8*, u8*, u32, u32, void*, u32) asm("func_001ca988");
 void func_001cab08(void) asm("func_001cab08");
-u8* func_001cbc50(u8* p, u32 a, u32 b, u32 c) asm("func_001cbc50");
-u8* func_001cbc50(u8* p, u32 a, u32 b, u32 c) {
+u8* YS__PRIZE_PO__appear(u8* p, u32 a, u32 b, u32 c) asm("YS__PRIZE_PO__appear");
+u8* YS__PRIZE_PO__appear(u8* p, u32 a, u32 b, u32 c) {
     u8* q = *(u8**)(p + 2548) + 20;
     if (!*(u32*)(q + 8)) return 0;
-    u8* v = func_001db888(q, 192, __builtin_return_address(0));                      
+    u8* v = YS__SIZEBLOCK__alloc(q, 192, __builtin_return_address(0));                      
     func_001ca988(v, p, a, b, (void*)func_001cab08, c);
     return v;
 }
@@ -989,10 +989,10 @@ void D_001cab08(void) asm("D_001cab08");
 void fmatrix_set_identity(Mtx*) asm("fmatrix_set_identity");
 void func_0011b7b0(Mtx*, void*) asm("func_0011b7b0");
 f32 func_001ca8e0(s32) asm("func_001ca8e0");
-Obj* func_001cbc50(s32, QWord*, QWord*, s32) asm("func_001cbc50");
+Obj* YS__PRIZE_PO__appear(s32, QWord*, QWord*, s32) asm("YS__PRIZE_PO__appear");
 s32 func_002ceb08(void) asm("func_002ceb08");
-Obj* func_001cbcf0(QWord* p, void* rot, s32 i) asm("func_001cbcf0");
-Obj* func_001cbcf0(QWord* p, void* rot, s32 i) {
+Obj* YS__PRIZE_PO__Appear(QWord* p, void* rot, s32 i) asm("YS__PRIZE_PO__Appear");
+Obj* YS__PRIZE_PO__Appear(QWord* p, void* rot, s32 i) {
     Obj* r = 0;
     if (D_00351fe4) {
         Mtx m;
@@ -1006,7 +1006,7 @@ Obj* func_001cbcf0(QWord* p, void* rot, s32 i) {
         SetV(&v, 0.0f, -func_001ca8e0(i), 0.0f, 0.0f);
         MulMV(&t, &m, &v);
         VAdd(&v, p, &t);
-        Obj* o = func_001cbc50(D_00351fe4, &D_0036e180[i], &v, 0);
+        Obj* o = YS__PRIZE_PO__appear(D_00351fe4, &D_0036e180[i], &v, 0);
         o->fn = (void*)D_001cab08;
         o->flags |= 1;
         if (D_00361f60 && func_002ceb08() == 2) {
@@ -1021,24 +1021,24 @@ Obj* func_001cbcf0(QWord* p, void* rot, s32 i) {
 
 // ---- 001cbe30 from src/anon/batch_w2433.c
 namespace n001cbe30 {
-u8* func_001cbc50(s32, void*, s32, s32) asm("func_001cbc50");
-u32 func_001cb6e0(u32, u32, u32, u32) asm("func_001cb6e0");
-u32 func_001cb700(u32, u32, u32, u32) asm("func_001cb700");
+u8* YS__PRIZE_PO__appear(s32, void*, s32, s32) asm("YS__PRIZE_PO__appear");
+u32 YS__PRIZEEFFECT_PO__PhaseMovePO06Rot(u32, u32, u32, u32) asm("YS__PRIZEEFFECT_PO__PhaseMovePO06Rot");
+u32 YS__PRIZEEFFECT_PO__PhaseMovePO06Fall(u32, u32, u32, u32) asm("YS__PRIZEEFFECT_PO__PhaseMovePO06Fall");
 extern s32 D_00351fe4 asm("D_00351fe4");
 extern u8 D_0036e180[] asm("D_0036e180");
 typedef struct W2433_O { u8 pad[0x10]; void* fn; u8 pad2[0x28 - 0x14]; u32 fl; } W2433_O;
-W2433_O* func_001cbe30(s32 a0, s32 a1, s32 a2) asm("func_001cbe30");
-W2433_O* func_001cbe30(s32 a0, s32 a1, s32 a2) {
+W2433_O* YS__PRIZE_PO__AppearForPO06(s32 a0, s32 a1, s32 a2) asm("YS__PRIZE_PO__AppearForPO06");
+W2433_O* YS__PRIZE_PO__AppearForPO06(s32 a0, s32 a1, s32 a2) {
     W2433_O* r = 0;
     if (D_00351fe4 != 0) {
-        W2433_O* o = (W2433_O*)func_001cbc50(D_00351fe4, D_0036e180 + a1 * 16, a0, 0);
+        W2433_O* o = (W2433_O*)YS__PRIZE_PO__appear(D_00351fe4, D_0036e180 + a1 * 16, a0, 0);
         switch (a2) {
         case 0:
         default:
-            o->fn = (void*)func_001cb6e0;
+            o->fn = (void*)YS__PRIZEEFFECT_PO__PhaseMovePO06Rot;
             break;
         case 1:
-            o->fn = (void*)func_001cb700;
+            o->fn = (void*)YS__PRIZEEFFECT_PO__PhaseMovePO06Fall;
             break;
         }
         o->fl |= 1;
@@ -1052,14 +1052,14 @@ W2433_O* func_001cbe30(s32 a0, s32 a1, s32 a2) {
 namespace n001cbeb8 {
 extern void* D_00351fe4 asm("D_00351fe4");
 extern u8 D_0036e180[] asm("D_0036e180");
-u8* func_001cbc50(void*, void*, void*, u32) asm("func_001cbc50");
+u8* YS__PRIZE_PO__appear(void*, void*, void*, u32) asm("YS__PRIZE_PO__appear");
 void func_001cba90(void) asm("func_001cba90");
-u8* func_001cbeb8(void* a, s32 i) asm("func_001cbeb8");
-u8* func_001cbeb8(void* a, s32 i) {
+u8* YS__PRIZE_PO__AppearForPO08(void* a, s32 i) asm("YS__PRIZE_PO__AppearForPO08");
+u8* YS__PRIZE_PO__AppearForPO08(void* a, s32 i) {
     u8* r = 0;
     void* m = D_00351fe4;
     if (m) {
-        u8* v = func_001cbc50(m, D_0036e180 + i * 16, a, 0);
+        u8* v = YS__PRIZE_PO__appear(m, D_0036e180 + i * 16, a, 0);
         *(void**)(v + 16) = (void*)func_001cba90;
         *(u32*)(v + 40) |= 3;
         r = v;

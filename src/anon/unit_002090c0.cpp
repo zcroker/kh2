@@ -170,27 +170,27 @@ void func_002090c0(u8* base, u8* c) {
 // 002090f8 (was src/anon/auto80_199_queue.cpp)
 namespace n002090f8 {
 /*TARGET 002090f8*/
-void func_002090f8(u32 a0, u32 a1) asm("_Z13func_002090f8jj");
-void func_002090f8(u32 a0, u32 a1) {
+void pppRyjMegaBirthModelDes(u32 a0, u32 a1) asm("_Z23pppRyjMegaBirthModelDesjj");
+void pppRyjMegaBirthModelDes(u32 a0, u32 a1) {
     u32 t7 = *(u32*)(a1 + 12);
     u32 t6 = *(u32*)(t7 + 8);
     u32 s0 = a0 + t6 + 160;
 
     u32 p0 = *(u32*)(s0 + 16);
     if (p0 != 0) {
-        func_001e7798(*(u32*)((u32)&D_01da0000 - 6428u), p0);
+        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p0);
         *(u32*)(s0 + 16) = 0;
     }
 
     u32 p1 = *(u32*)(s0 + 20);
     if (p1 != 0) {
-        func_001e7798(*(u32*)((u32)&D_01da0000 - 6428u), p1);
+        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p1);
         *(u32*)(s0 + 20) = 0;
     }
 
     u32 p2 = *(u32*)(s0 + 24);
     if (p2 != 0) {
-        func_001e7798(*(u32*)((u32)&D_01da0000 - 6428u), p2);
+        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p2);
         *(u32*)(s0 + 24) = 0;
     }
 }
@@ -237,8 +237,8 @@ namespace n002092e0 {
 
 u8 get_st(void*, void*) asm("get_st");
 /*TARGET 002092e0*/
-void func_002092e0(u8* a, u32* b, u8* c) asm("func_002092e0");
-void func_002092e0(u8* a, u32* b, u8* c) {
+void pppRyjDrawKekoto(u8* a, u32* b, u8* c) asm("pppRyjDrawKekoto");
+void pppRyjDrawKekoto(u8* a, u32* b, u8* c) {
     u8* t = a + *(s32*)(*(u8**)(c + 12) + 8) + 160;
     if (*b == *(u32*)(a + 12)) {
         struct NoTail { ~NoTail() {} } g; // keeps the call a jal

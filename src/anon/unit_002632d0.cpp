@@ -32,7 +32,7 @@ u32 Tz__CmItem__isSoraOnly(u32 a0) {
     }
 
     u8* p = (u8*)((s1 * 6) + (u32)s0);
-    return func_001a80c8((u32)(*(u16*)p));  // table24_find_by_id
+    return YS__ITEM_TABLE__Get((u32)(*(u16*)p));  // table24_find_by_id
 }
 }  // namespace n002632d0
 
@@ -44,24 +44,24 @@ void func_00263340(u32 a0, u32 a1) {
     (void)a0;
 
     if (a1 == 1) {
-        func_00261d48();
-        func_00262af8();
+        Tz__CmItem__UpdateEquipList();
+        Tz__CmItem__UpdateHelpMess();
         return;
     }
 
     if (a1 != 10) {
-        func_00262af8();
+        Tz__CmItem__UpdateHelpMess();
         return;
     }
 
     if (func_00289358() != 0) {
-        func_00262820();
+        Tz__CmItem__UpdateListMess();
         Tz__CmItem__DrawUpdate();
         return;
     }
 
     Tz__CmItem__DrawUpdate();
-    func_00262af8();
+    Tz__CmItem__UpdateHelpMess();
 }
 }  // namespace n00263340
 
@@ -80,9 +80,9 @@ void func_0028d8c0(u8*, u32, u32, u32, u32, s32, s32, s32) asm("func_0028d8c0");
 void func_0028dcc0(u8*, u32) asm("func_0028dcc0");
 /*TARGET 002633a8*/
 // Shows or hides the help window for an entry.
-void func_002633a8(u32 id, u8 show) asm("func_002633a8");
+void Tz__CmItem__UpdateTopSelActive(u32 id, u8 show) asm("Tz__CmItem__UpdateTopSelActive");
 // Shows or hides the help window for an entry.
-void func_002633a8(u32 id, u8 show) {
+void Tz__CmItem__UpdateTopSelActive(u32 id, u8 show) {
     u8* base = func_00257770(id);
     s32 k = func_00287bc0();
     u8* m = k == 11 ? base + 816 : base + 1224;
@@ -118,8 +118,8 @@ s32 func_00257130(void) asm("func_00257130");
 void func_00282240(s32, s32, s32) asm("func_00282240");
 void Tz__ItemInfo__SortItemInfo(s32) asm("Tz__ItemInfo__SortItemInfo");
 /*TARGET 002634d8*/
-void func_002634d8(s32 a) asm("func_002634d8");
-void func_002634d8(s32 a) {
+void Tz__CmItem__GetItemInfo(s32 a) asm("Tz__CmItem__GetItemInfo");
+void Tz__CmItem__GetItemInfo(s32 a) {
     s32 n;
     if (a < 0) a = D_0035f0b5;
     switch (a) {
@@ -259,8 +259,8 @@ u16 *Tz__CmItem__isSoraOnly(s32) asm("Tz__CmItem__isSoraOnly");
 s32 func_002811b0(s32, s32) asm("func_002811b0");
 extern s32 D_0035f010 asm("D_0035f010");
 /*TARGET 00263778*/
-void func_00263778(s32 a0) asm("func_00263778");
-void func_00263778(s32 a0)
+void Tz__CmItem__UseItem(s32 a0) asm("Tz__CmItem__UseItem");
+void Tz__CmItem__UseItem(s32 a0)
 {
   u16 id = *Tz__CmItem__isSoraOnly(func_002570a0(10));
   s32 v = func_002811b0(D_0035f010, a0);
@@ -351,7 +351,7 @@ extern u8* D_00347f80 asm("D_00347f80");
 extern u8 D_00347e60[] asm("D_00347e60");
 extern u8 D_0035f360[] asm("D_0035f360");
 extern u32* D_0035f0dc asm("D_0035f0dc");
-void func_00263bb0(u32, u32) asm("func_00263bb0");
+void Tz__CMenuHelp__SetLaySeqNum(u32, u32) asm("Tz__CMenuHelp__SetLaySeqNum");
 void func_00239700(u32*) asm("func_00239700");
 /*TARGET 00263960*/
 void Tz__CMenuHelp__Init(u32 a, u32 b, u32 c, u32 d, u32 e) asm("Tz__CMenuHelp__Init");
@@ -359,7 +359,7 @@ void Tz__CMenuHelp__Init(u32 a, u32 b, u32 c, u32 d, u32 e) {  // store_globals_
     D_0035f0b8 = a;
     D_0035f0bc = b;
     D_0035f0c0 = c;
-    func_00263bb0(d, e);
+    Tz__CMenuHelp__SetLaySeqNum(d, e);
     u8* h = *(u8**)(D_00347f80 + 20);
     typedef u32* (*Fn)(u8*, u32, u32);
     u32* o = (**(Fn**)h)(h, 460, 0);
@@ -375,8 +375,8 @@ void Tz__CMenuHelp__Init(u32 a, u32 b, u32 c, u32 d, u32 e) {  // store_globals_
 // 002639f8 (was src/anon/auto80_199_queue.cpp)
 namespace n002639f8 {
 /*TARGET 002639f8*/
-void func_002639f8(void) asm("_Z13func_002639f8v");
-void func_002639f8(void) {
+void Tz__CMenuHelp__Exit(void) asm("_Z19Tz__CMenuHelp__Exitv");
+void Tz__CMenuHelp__Exit(void) {
     D_0035f0bc = -1;
     D_0035f0c0 = 0;
     D_0035f0b8 = -1;
@@ -451,8 +451,8 @@ void Tz__CMenuHelp__Create_2(u32 a0, u8 a1) {
 // 00263bb0 (was src/anon/auto80_199_queue.cpp)
 namespace n00263bb0 {
 /*TARGET 00263bb0*/
-void func_00263bb0(u16* a0, u16* a1) asm("_Z13func_00263bb0PtS_");
-void func_00263bb0(u16* a0, u16* a1) {
+void Tz__CMenuHelp__SetLaySeqNum(u16* a0, u16* a1) asm("_Z27Tz__CMenuHelp__SetLaySeqNumPtS_");
+void Tz__CMenuHelp__SetLaySeqNum(u16* a0, u16* a1) {
     for (s32 i = 0; i < 3; i += 1) {
         D_0035f0c8[i] = a0[i];
     }
@@ -584,7 +584,7 @@ void func_00263db0(u32 a0) {
     func_00263e10();
 
     while (1) {
-        if (func_00263e18() != 0) {
+        if (Tz__ItemGet__PauseThread() != 0) {
             return;
         }
         func_00263e98();
@@ -615,8 +615,8 @@ void func_001039f8(void) asm("func_001039f8");
 void func_0017a798(void) asm("func_0017a798");
 void func_00287da0(void) asm("func_00287da0");
 /*TARGET 00263e18*/
-u32 func_00263e18(void) asm("func_00263e18");
-u32 func_00263e18(void) {
+u32 Tz__ItemGet__PauseThread(void) asm("Tz__ItemGet__PauseThread");
+u32 Tz__ItemGet__PauseThread(void) {
     if (!func_00138470()) {
         if (!func_00138440()) dk__TREASURE_INFO__createEventInfo();
     }
@@ -664,8 +664,8 @@ u32 func_00263ea8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36f1d0
 // 00263eb8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00263eb8 {
 /*TARGET 00263eb8*/
-u32 func_00263eb8(void* a0) asm("_Z13func_00263eb8Pv");
-u32 func_00263eb8(void* a0) {
+u32 Tz__IShopInfo__ChkData(void* a0) asm("_Z22Tz__IShopInfo__ChkDataPv");
+u32 Tz__IShopInfo__ChkData(void* a0) {
     u32 v0 = 0u;
     if (*(u32*)a0 == 0x48535a54u) {
         v0 = (u32)(*(s16*)((u8*)a0 + 4) == 7);

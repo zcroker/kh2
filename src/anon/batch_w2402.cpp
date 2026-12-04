@@ -31,7 +31,7 @@ extern "C" {
 f32 func_0017ce10(f32);
 f32 sinf(f32);
 f32 cosf(f32);
-s32 func_001a7610(const V7b&, V7b*, s32, f32, f32);
+s32 YS__BG__GetGroundPos(const V7b&, V7b*, s32, f32, f32);
 s32 func_001a75d8(O7b*, V7b*, s32);
 /* near-miss: frame/slots right; 100.0f not hoisted twice (orig f24+f26 copy), temp slot order sum/scale swapped */
 // 001a7b78: moved to src/yasui/libys/bg.cpp

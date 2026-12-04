@@ -31,7 +31,7 @@ void func_00170518(const char*, s32, s32);
 s32 func_001708f8(const char*, s32);
 u8* bar_find_nth(s32, s32, s32);
 void ryj__PAX__init(ryj::PAX*, u32);
-void func_001de450(ryj::PAX*);
+void ryj__PAX__kill_all(ryj::PAX*);
 void ryj__PAX__ensure(ryj::PAX*);
 void func_00170950(s32);
 s32 func_001de2e0(u32, u32);
@@ -62,7 +62,7 @@ void EFFECT::Init(void) {
 }
 
 void EFFECT::Ensure(void) {
-    func_001de450(&s_pax);
+    ryj__PAX__kill_all(&s_pax);
     ryj__PAX__ensure(&s_pax);
     func_00170950(s_cache);
 }

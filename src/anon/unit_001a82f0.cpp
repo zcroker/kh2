@@ -61,10 +61,10 @@ u32 func_00192048(u32);
 u32 func_0016a070(void*);
 s32 YS__ITEM__WhereGet(u32, u32, u32);
 void YS__ITEM__Get(u32, s32, u32);
-void func_001b1e80(u32);
+void YS__ITEMPIC__ReadImage(u32);
 void dk__TREASURE_INFO__openBoxInfo(u32, u32);
 
-YS::ITEM_TABLE* func_001a80c8(u32 id);
+YS::ITEM_TABLE* YS__ITEM_TABLE__Get(u32 id);
 }
 
 // Opens a treasure: records it in the ring and sets its opened flag. Returns the item.
@@ -76,7 +76,7 @@ u32 YS__TREASURE__TABLE___get(TBOX* s) {
     RING_ENT* e = (RING_ENT*)(b + 8);
     void* o = D_0034e948;
     s32 r = 100;
-    YS::ITEM_TABLE* inf = func_001a80c8(s->item);
+    YS::ITEM_TABLE* inf = YS__ITEM_TABLE__Get(s->item);
     ((RING_ENT*)(b + 8))->a = func_00192048(inf->a);
     e->b = func_00192048(inf->b);
     e->c = inf->c;
@@ -96,7 +96,7 @@ public:
 };
 
 void TABLE::get_treasurebox() const {
-    func_001b1e80(YS__TREASURE__TABLE___get((TBOX*)this));
+    YS__ITEMPIC__ReadImage(YS__TREASURE__TABLE___get((TBOX*)this));
 }
 
 u32 TABLE::get_event() const {
@@ -119,7 +119,7 @@ u32 call4_001a8450(TBOX* a) {
 }
 
 extern "C" {
-void func_001a8498(void) {
+void YS__TREASURE__Init(void) {
     s_ring.head = 0;
     s_ring.tail = 0;
 }
@@ -132,11 +132,11 @@ RING_ENT* func_001a84b0(void) {
     return (RING_ENT*)((u8*)p + off + 8);
 }
 
-u32 func_001a84f0(void) {
+u32 YS__TREASURE__IsInfoEmpty(void) {
     return s_ring.tail == s_ring.head;
 }
 
-s32 func_001a8510(void) {
+s32 YS__TREASURE__GetInfoNum(void) {
     return (s_ring.head - s_ring.tail + 8) % 8;
 }
 

@@ -17,20 +17,20 @@ void func_001d6a80(u32);
 void YS__PARTY___OVR__dead(u32);
 void func_00180ce0(u32);
 u8 func_0017ee68(u32);
-void func_001b50e0(u32, u32, f32, u32);
+void YS__LIMIT__camera_start(u32, u32, f32, u32);
 void func_00191c30(f32);
-u8 func_0019f2a8(u32, u32);
+u8 YS__JUMPER__get_jump_area(u32, u32);
 void func_002f7e60(void);
 void func_002f71b0(u32);
 void func_002f79c8(u32);
 void YS__OBJ__prepare_jump_height(u32);
 void func_0016bd60(u32, u32);
 u32 func_001a36e0(u32);
-u32 func_001a80c8(u32);  // table24_find_by_id
+u32 YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 void YS__COMMAND_ELEM__Get(u32);
 void func_001dc9e0(u32);
-u32 func_001e6cd0(u32);
-void func_001dcdb8(void);
+u32 pppPartMngGetPos(u32);
+void ryj__EFFECT__Init(void);
 void ryj__PAX__TaskStart(void);
 void sa__MUSICAL_COMBO__createCircle(u32, u32, u32, u32, f32);
 void func_002340f0(u32, u32, u32, u32, u32, u32);
@@ -38,8 +38,8 @@ u32 sceDmaGetChan(u32);
 void sceDmaSend(u32, void*);
 u32 func_002537c8(u32);
 void func_0023fa08(u32, u32);
-void func_00257388(u32, u32);
-void func_002571e0(u32);
+void Tz__CmTop__SetupWarningWin(u32, u32);
+void Tz__CmTop__SetupWarningConfirm(u32);
 void func_00287cc0(u32);
 u8 func_00139d78(u32);
 void func_002ba3e8(u32, u32, u32, u32, u32, s32*, u32, u32);
@@ -108,7 +108,7 @@ void YS__trap_limit_camera_start(Args* a);  // 0x0018fde0: definition moved into
 
 // 00191bf0: moved to src/yasui/libys/status.cpp
 
-u32 func_001979d8(u32 a0);  // 0x001979d8: definition moved into src/anon/unit_00195d00.cpp
+u32 YS__EVENT__GetJumpArea(u32 a0);  // 0x001979d8: definition moved into src/anon/unit_00195d00.cpp
 
 void func_001ae650(void);  // 0x001ae650: definition moved into src/anon/unit_001ada38.cpp
 
@@ -131,23 +131,23 @@ void YS__ACTION_CARPETBLOW__jump_height(u32 a0, u32 a1);  // 0x001c90c0: definit
 // 001cd520: moved to src/anon/unit_001cd078.cpp
 
 // Pops one entry: --count; return base + scale * table[count].
-s32 func_001db888(s32* a0);  // 0x001db888: definition moved into src/anon/unit_001d9d00.cpp
+s32 YS__SIZEBLOCK__alloc(s32* a0);  // 0x001db888: definition moved into src/anon/unit_001d9d00.cpp
 
 u32 effect_pos(u32 self) asm("_ZN3ryj6EFFECT3posEv");
 u32 effect_pos(u32 self);  // 0x001dc5f8: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001de7d8(u32 a0);  // 0x001de7d8: definition moved into src/anon/unit_001ddcf0.cpp
+void ryj__PAX__Init(u32 a0);  // 0x001de7d8: definition moved into src/anon/unit_001ddcf0.cpp
 
 void func_001e01b8(u32 a0);  // 0x001e01b8: definition moved into src/anon/unit_001deb58.cpp
 
-void func_00229d40(u8* a0);  // 00229d40: moved to src/sasa/musical_combo.cpp (linked unit)
+void sa__MUSICAL_COMBO__updateGauge(u8* a0);  // 00229d40: moved to src/sasa/musical_combo.cpp (linked unit)
 
-void func_00234590(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0);  // 0x00234590: definition moved into src/anon/unit_002335e8.cpp
+void YI__MCARD__EntryInfoRoot(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0);  // 0x00234590: definition moved into src/anon/unit_002335e8.cpp
 
-void func_002367a0(void);  // 0x002367a0: definition moved into src/anon/unit_00236180.cpp
+void YI__IMAGE__ResetGS(void);  // 0x002367a0: definition moved into src/anon/unit_00236180.cpp
 
 // ORs bits into the flags of entry i (32-byte records); i < 0 means current.
-void func_00240fd8(s32 i, u32 bits);  // 0x00240fd8: definition moved into src/anon/unit_0023f5b8.cpp
+void Tz__MCard__AddDirInfoStat(s32 i, u32 bits);  // 0x00240fd8: definition moved into src/anon/unit_0023f5b8.cpp
 
 // Index of v in an 11-entry table, or 11.
 u32 func_00243190(u32 v);  // 0x00243190: definition moved into src/anon/unit_00242478.cpp

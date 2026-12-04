@@ -44,7 +44,7 @@ static inline W261En* W261Find(s32 id) {
 }
 // 001a6658: moved to src/yasui/libys/magic.cpp
 
-W261Inf* func_001a80c8(u32);  // table24_find_by_id
+W261Inf* YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 u32 func_00192048(u32);
 u32 func_0016a070(void*);
 s32 YS__ITEM__WhereGet(u32, u32, u32);

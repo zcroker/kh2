@@ -69,7 +69,7 @@ void dk__SpriteImage__create(void*, s32, u32, s32);
 s32 func_00242c70(void);
 s32 func_0013a9d0(void);
 void YI__IMAGE__ClutGray(void*, f32);
-void func_002367c8(void*);  // obj_dispatch_bitfield64
+void YI__IMAGE__InitLoadImage(void*);  // obj_dispatch_bitfield64
 extern u8* D_00348050;
 s32 func_001991a8(s32, s32);
 void func_0013f030(void);
@@ -106,7 +106,7 @@ extern s8 D_004f62f0;
 extern Vec4 D_004f6300;
 void func_0016e888(void);
 void func_002fd188(void*);  // pool_alloc_block
-void func_001b6dd0(void*, void*);
+void YS__OBJ__prepare_flyjump(void*, void*);
 void YS__MOTION__start_2(void*, u32, f32, f32);
 f32 func_002f8ad0(f32, f32);
 s32 func_00181500(s32);
@@ -120,7 +120,7 @@ extern u8 D_0032bb30[];
 u8* YS__AREAINFO__Get(u32, u32);
 void func_001a9110(void*);
 Ent* func_001c16f0(void*, Ent*);
-void func_001a53d0(void*, u32, Ent*);
+void YS__PRIZE__AladdinDrain(void*, u32, Ent*);
 extern u8* D_00350790;
 extern u32 D_0034e948;
 void func_00165768(u32);
@@ -128,15 +128,15 @@ void func_00105110(void*);
 s32 func_001bb4a0(void);
 s32 func_00198d00(s32, s32);
 extern u8* D_01d49320;
-void func_001bdab0(void*);
-void func_001bd3e0(void*, s32, u32, u32, s32, s32);
+void YS__PLAYER_COMMAND__close_submenu(void*);
+void YS__PLAYER_COMMAND__override(void*, s32, u32, u32, s32, s32);
 extern void* D_003527e0;
 void func_0019c9e0(void*);
 void dk__GAUGE__create(s32, void*);
 void YS__FIELD_COMMAND__initialize(void*, void*, u32);
 void func_001d6ab0(void*);
 void func_001b3b70(void*, void*, s32, u32);
-s32 func_0019c8a8(void*);
+s32 YS__OBJ__is_kinoko(void*);
 extern u8 D_00352878[];
 extern F8 D_003590f0;
 extern f32 D_00359a20[];
@@ -224,11 +224,11 @@ void func_001b3098(Arr144* s);  // 0x001b3098: definition moved into src/anon/un
 
 // 001bb7f8: moved to src/yasui/libys/mission.cpp
 
-void func_001bd4e8(u8* o, u32* v, u32 c);  // 0x001bd4e8: definition moved into src/anon/unit_001bc568.cpp
+void YS__PLAYER_COMMAND__override_top(u8* o, u32* v, u32 c);  // 0x001bd4e8: definition moved into src/anon/unit_001bc568.cpp
 
-void func_001d6938(u8* o, u8* p);  // 0x001d6938: definition moved into src/anon/unit_001d68e0.cpp
+void YS__INDICATION__start(u8* o, u8* p);  // 0x001d6938: definition moved into src/anon/unit_001d68e0.cpp
 
-void func_001d7d68(u8* o, u8* a, u32 b);  // 0x001d7d68: definition moved into src/anon/unit_001d7458.cpp
+void YS__ENEMYBASE__ENEMYBASE(u8* o, u8* a, u32 b);  // 0x001d7d68: definition moved into src/anon/unit_001d7458.cpp
 
 // Cubic interpolation between key pairs a[i], b[i] at fraction t (VU0).
 void func_00202ba0(Vec4* out, Vec4* a, Vec4* b, f32 t);  // 0x00202ba0: definition moved into src/anon/unit_002029a0.cpp
@@ -243,9 +243,9 @@ void func_0021ead0(f32* m, u32 ang);  // 0x0021ead0: definition moved into src/a
 // Debug print of a vec4 (floats promoted through the soft-double helper).
 void func_00223608(u32 x, f32* v);  // 0x00223608: definition moved into src/anon/unit_00222aa8.cpp
 
-void func_0022f5a0(u32 a, u32 b, u32 c);  // 0x0022f5a0: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__chara_read_set(u32 a, u32 b, u32 c);  // 0x0022f5a0: definition moved into src/anon/unit_0022d358.cpp
 
-void func_00242880(void);  // 0x00242880: definition moved into src/anon/unit_00242478.cpp
+void Tz__Config__Init(void);  // 0x00242880: definition moved into src/anon/unit_00242478.cpp
 
 void func_00288c58(u8* o, s32 n);  // 0x00288c58: definition moved into src/anon/unit_00288b00.cpp
 

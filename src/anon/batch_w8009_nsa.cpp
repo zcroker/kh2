@@ -47,7 +47,7 @@ void YS__ITEM__Get(s32, s32, s32);
 void func_001b76c8(Buf1d5d80*, void*, s32);
 void func_001a1460(Sub1d5d80*);
 void func_001d7778(void);
-void func_001d5d80(Obj1d5d80* o, void* a);  // 0x001d5d80: definition moved into src/anon/unit_001d4f40.cpp
+void YS__FORM_LEVEL__LevelUp(Obj1d5d80* o, void* a);  // 0x001d5d80: definition moved into src/anon/unit_001d4f40.cpp
 }
 
 // 001d2e68: VU0 macro asm (vsub, normalize) and lq/sq copy. Reading the D_00352130
@@ -105,5 +105,5 @@ extern u8 D_01d9e9c0[];
 extern u8 D_01d9e980[];
 extern "C" {
 s32 func_0020f1e0(u32*, Prm1eb668*, s32);
-void func_001eb668(u8* base, Arg11eb668* a, Arg21eb668* b);  // 0x001eb668: definition moved into src/anon/unit_001e8ac8.cpp
+void pppDrawMdlSemiDraw(u8* base, Arg11eb668* a, Arg21eb668* b);  // 0x001eb668: definition moved into src/anon/unit_001e8ac8.cpp
 }

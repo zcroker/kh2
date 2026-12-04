@@ -23,7 +23,7 @@ s32 func_002891e8(s32) asm("func_002891e8");
 void func_00271b58(s32) asm("_Z13func_00271b58jjjj");
 void func_002713a0(s32, s8**, s32*) asm("func_002713a0");
 s32 func_00257140(s32) asm("_ZN2Tz5CmTop18GetFontColorSeqNumEi");
-s32 func_00257158(s32, s32, s32) asm("func_00257158");
+s32 Tz__CmTop__GetItemFontColor(s32, s32, s32) asm("Tz__CmTop__GetItemFontColor");
 s32 func_00272c20(s32) asm("func_00272c20");
 void setNum(u8*, s32) asm("_ZN2dk6Sprite6setNumEi");
 u8* GetListBuffer() asm("_ZN2Tz5CmTop13GetListBufferEv");
@@ -36,7 +36,7 @@ extern const s16 D_00373990[] asm("D_00373990");
 void Tz__CmCustom__UpdateTopList(void) asm("Tz__CmCustom__UpdateTopList");
 // Font colour of list entry idx in group i (kind 3 has the default colour).
 static inline s32 EntryColor(s32 i, s32 idx) {
-    if (D_01e21ed4[i] != 3) return func_00257140(func_00257158(((Ent8*)(D_0035f12c + idx * 8))->h, 1, D_01e21ed4[i] == 1));
+    if (D_01e21ed4[i] != 3) return func_00257140(Tz__CmTop__GetItemFontColor(((Ent8*)(D_0035f12c + idx * 8))->h, 1, D_01e21ed4[i] == 1));
     return func_00257140(0);
 }
 static inline s8*& Kinds() { return D_01e21ed4; }
@@ -148,7 +148,7 @@ s32 func_00257140(s32) asm("func_00257140");
 s32 func_002892f8(s32) asm("func_002892f8");
 u8* func_002891b8(s32, s32) asm("func_002891b8");
 void func_0028b040(s32) asm("func_0028b040");
-s32 func_00257158(s32, s32, s32) asm("func_00257158");
+s32 Tz__CmTop__GetItemFontColor(s32, s32, s32) asm("Tz__CmTop__GetItemFontColor");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 s32 func_00272c20(s32) asm("func_00272c20");
 s32 func_00192048(u32) asm("func_00192048");
@@ -167,9 +167,9 @@ extern u16 D_00373a18[] asm("D_00373a18");
 extern u16 D_00373a28[] asm("D_00373a28");
 /*TARGET 00271ee8*/
 // Sets up the 9 sprite rows and fills them from the current list.
-void func_00271ee8(void) asm("func_00271ee8");
+void Tz__CmCustom__UpdateCustomList(void) asm("Tz__CmCustom__UpdateCustomList");
 // Sets up the 9 sprite rows and fills them from the current list.
-void func_00271ee8(void) {
+void Tz__CmCustom__UpdateCustomList(void) {
     s32 vals[8];
     s32 cnt;
     s32 v;
@@ -215,7 +215,7 @@ void func_00271ee8(void) {
             func_00138c10(func_002891b8(D_0035f01c, k), v);
             s8 type = D_01e21ed8[i];
             s32 r;
-            if (type != 3) r = func_00257140(func_00257158(((Ent8*)(D_0035f12c + idx * 8))->h, 1, type == 1)); else r = func_00257140(0);
+            if (type != 3) r = func_00257140(Tz__CmTop__GetItemFontColor(((Ent8*)(D_0035f12c + idx * 8))->h, 1, type == 1)); else r = func_00257140(0);
             u8* f = b + k * 436 + 24304;
             func_00138c10(f, r);
             *(u8**)(f + 408) = b + idx * 32 + 0xae10;
@@ -244,9 +244,9 @@ extern Entry373 D_00373a30[] asm("D_00373a30");
 extern u32 D_0035f04c asm("D_0035f04c");
 /*TARGET 00272340*/
 // 00272340
-void func_00272340(void) asm("func_00272340");
+void Tz__CmCustom__FadeOutAll(void) asm("Tz__CmCustom__FadeOutAll");
 // 00272340
-void func_00272340(void)
+void Tz__CmCustom__FadeOutAll(void)
 {
     void* s = func_00257770();
     u32 m = func_00287bc0() - 26;
@@ -404,7 +404,7 @@ void func_00138c10(Ent272*, s32) asm("func_00138c10");
 void* func_00282d58(s32) asm("func_00282d58");
 u8* func_00281f30(s32) asm("func_00281f30");
 Item272* func_00281f20(s32) asm("func_00281f20");
-s32 func_00257158(s32, s32, s32) asm("func_00257158");
+s32 Tz__CmTop__GetItemFontColor(s32, s32, s32) asm("Tz__CmTop__GetItemFontColor");
 /*TARGET 00272758*/
 void func_00272758(void) asm("func_00272758");
 void func_00272758(void) {
@@ -429,7 +429,7 @@ void func_00272758(void) {
         if (i >= skip) {
             Item272* l = func_00281f20(D_0035f014);
             Ent272* e = &b->e[k];
-            func_00138c10(e, func_00257140(func_00257158(l[i].id, 1, 0)));
+            func_00138c10(e, func_00257140(Tz__CmTop__GetItemFontColor(l[i].id, 1, 0)));
             e->data = d + i * 80 + 16;
             k++;
         }
@@ -500,7 +500,7 @@ void func_00138c10(u8*, u32) asm("func_00138c10");
 // --- 00272a00
 u8* func_00257770(void) asm("func_00257770");
 u32 func_00257140(int) asm("func_00257140");
-u16* func_00273180(int, int) asm("func_00273180");
+u16* Tz__CmCustom__GetFriendInfo(int, int) asm("Tz__CmCustom__GetFriendInfo");
 // state_dispatch_2_3
 u32 func_00192048(u16) asm("func_00192048");
 /*TARGET 00272a00*/
@@ -509,7 +509,7 @@ void func_00272a00(void) {
     u8* p = func_00257770() + 24740;
     for (int i = 0; i < 6; i++, p += 436) {
         func_00138c10(p, func_00257140(0));
-        *(u32*)(p + 408) = func_00192048(*func_00273180(3, i));
+        *(u32*)(p + 408) = func_00192048(*Tz__CmCustom__GetFriendInfo(3, i));
     }
 }
 }  // namespace n00272a00
@@ -519,7 +519,7 @@ namespace n00272a70 {
 u32 func_00257770(void) asm("func_00257770");
 u32 func_00257140(u32) asm("func_00257140");
 void func_00138c10(u8*, u32) asm("func_00138c10");
-u16* func_00273180(u32, s32) asm("func_00273180");
+u16* Tz__CmCustom__GetFriendInfo(u32, s32) asm("Tz__CmCustom__GetFriendInfo");
 // state_dispatch_2_3
 u32 func_00192048(u16) asm("func_00192048");
 /*TARGET 00272a70*/
@@ -528,7 +528,7 @@ void func_00272a70(void) {
     u8* s = (u8*)func_00257770() + 24740;
     for (s32 i = 0; i < 3; i++, s += 436) {
         func_00138c10(s, func_00257140(0));
-        *(u32*)(s + 408) = func_00192048(*func_00273180(4, i));
+        *(u32*)(s + 408) = func_00192048(*Tz__CmCustom__GetFriendInfo(4, i));
     }
 }
 }  // namespace n00272a70
@@ -632,20 +632,20 @@ u8* func_00257770(void) asm("func_00257770");
 s32 func_0028b040(s32) asm("func_0028b040");
 s32 func_002570a0(s32) asm("func_002570a0");
 s32 Tz__CmCustom__CurPos2CustomType(s32) asm("Tz__CmCustom__CurPos2CustomType");
-Rec272* func_00273180(s32, s32) asm("func_00273180");
+Rec272* Tz__CmCustom__GetFriendInfo(s32, s32) asm("Tz__CmCustom__GetFriendInfo");
 u8* func_00273140(s32) asm("func_00273140");
 u8* func_00281f20(s32) asm("func_00281f20");
-u8* func_001a80c8(u32) asm("func_001a80c8");
+u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 u32 func_00192048(s32) asm("func_00192048");
 s32 func_00192c90(u32, u8*) asm("func_00192c90");
 void Tz__CMenuHelp__Create_2(u8*, s32) asm("Tz__CMenuHelp__Create_2");
 /*TARGET 00272c90*/
 // Looks up the message id for the current menu mode and draws that message.
 // Partial inline asm (asm_review.tsv): register pins for id/mode/has/k/t/i/o and one pinned subu.
-void func_00272c90(void) asm("func_00272c90");
+void Tz__CmCustom__UpdateHelpMess(void) asm("Tz__CmCustom__UpdateHelpMess");
 // Looks up the message id for the current menu mode and draws that message.
 // Partial inline asm (asm_review.tsv): register pins for id/mode/has/k/t/i/o and one pinned subu.
-void func_00272c90(void)
+void Tz__CmCustom__UpdateHelpMess(void)
 {
     s32 id = -1;
     s32 id2 = -1;
@@ -663,7 +663,7 @@ void func_00272c90(void)
         v = func_0028b040(D_0035f01c);
         register s32 k asm("$20") = Tz__CmCustom__CurPos2CustomType(v);
         if (k == 3) {
-            id = func_00273180(3, ((Slot272*)D_0035f12c)->b3)->id;
+            id = Tz__CmCustom__GetFriendInfo(3, ((Slot272*)D_0035f12c)->b3)->id;
         } else {
             asm("" : "+r"(k));
             register s32 t asm("$15") = has != 0;
@@ -671,11 +671,11 @@ void func_00272c90(void)
             asm("subu %0,%1,%2" : "=r"(i) : "r"(v), "r"(t));
             u8* p = func_00273140(i);
             if (p) id = *(u16*)(p + 10);
-            if (mode == 27) { register u32 o asm("$14") = i * 8; o += (u32)D_0035f12c; id2 = func_00273180(k, ((Slot272*)o)->bb)->id; }
+            if (mode == 27) { register u32 o asm("$14") = i * 8; o += (u32)D_0035f12c; id2 = Tz__CmCustom__GetFriendInfo(k, ((Slot272*)o)->bb)->id; }
         }
     } else if (mode == 29) {
         v = func_0028b040(D_0035f01c);
-        if (v) id = *(u16*)(func_001a80c8(*(u16*)(func_00281f20(D_0035f014) + v * 6 - 6)) + 10);
+        if (v) id = *(u16*)(YS__ITEM_TABLE__Get(*(u16*)(func_00281f20(D_0035f014) + v * 6 - 6)) + 10);
         else id = 0x9df7;
     } else if (mode == 30) {
         v = func_0028b040(D_0035f01c);
@@ -687,10 +687,10 @@ void func_00272c90(void)
         if (has) id2 = D_00373af8[v / 2].b;
     } else if (mode == 32) {
         v = func_0028b040(D_0035f01c);
-        id = func_00273180(3, v)->id;
+        id = Tz__CmCustom__GetFriendInfo(3, v)->id;
     } else {
         v = func_0028b040(D_0035f01c);
-        id = func_00273180(4, v)->id;
+        id = Tz__CmCustom__GetFriendInfo(4, v)->id;
     }
     r = 0;
     if (id > 0) r = func_00192c90(func_00192048(id), base + 0xb1d0);
@@ -749,8 +749,8 @@ s32 func_0023aa98(void*) asm("func_0023aa98");
 u32 func_0023a918(void*) asm("func_0023a918");
 void YS__MESSAGEDRAW__draw(void*, u8*, u32, u32) asm("YS__MESSAGEDRAW__draw");
 /*TARGET 00273078*/
-void func_00273078(u8* base, u32 a1, u32 a2, u32 a3, u8* p) asm("func_00273078");
-void func_00273078(u8* base, u32 a1, u32 a2, u32 a3, u8* p) {
+void Tz__CmCustom__DrawItemAILv(u8* base, u32 a1, u32 a2, u32 a3, u8* p) asm("Tz__CmCustom__DrawItemAILv");
+void Tz__CmCustom__DrawItemAILv(u8* base, u32 a1, u32 a2, u32 a3, u8* p) {
     u8 buf[96];
     s32 v;
     u32 x;
@@ -765,7 +765,7 @@ void func_00273078(u8* base, u32 a1, u32 a2, u32 a3, u8* p) {
 // 00273140 (was src/tozawa/cmenu_custom.cpp)
 namespace Tz { // method 00273140
 extern u32 D_0035f12c asm("D_0035f12c");
-u32 func_001a80c8(...) asm("func_001a80c8");
+u32 YS__ITEM_TABLE__Get(...) asm("YS__ITEM_TABLE__Get");
 /*TARGET 00273140*/
 // table24_find_by_id
 
@@ -774,7 +774,7 @@ u32 Tz_CmCustom_GetItemTbl(s32 index) {
     u32 p = ((u32)index << 3) + D_0035f12c;
     s32 v = *(s16*)(p + 8u);
     if (v != 0) {
-        return func_001a80c8((u32)v);  // table24_find_by_id
+        return YS__ITEM_TABLE__Get((u32)v);  // table24_find_by_id
     }
     return 0u;
 }
@@ -787,8 +787,8 @@ extern u8 D_00373ab0[] asm("D_00373ab0");
 extern u8 D_00373af8[] asm("D_00373af8");
 extern u8 D_00373ae0[] asm("D_00373ae0");
 /*TARGET 00273180*/
-u8* func_00273180(s32 k, s32 id) asm("func_00273180");
-u8* func_00273180(s32 k, s32 id)
+u8* Tz__CmCustom__GetFriendInfo(s32 k, s32 id) asm("Tz__CmCustom__GetFriendInfo");
+u8* Tz__CmCustom__GetFriendInfo(s32 k, s32 id)
 {
     u8* r = 0;
     u8* t = 0;
@@ -809,9 +809,9 @@ u8* func_00273180(s32 k, s32 id)
 namespace n00273228 {
 void Tz__CmCustom__UpdateTopList(void) asm("Tz__CmCustom__UpdateTopList");
 void func_00272ae0(void) asm("func_00272ae0");
-void func_00271ee8(void) asm("func_00271ee8");
+void Tz__CmCustom__UpdateCustomList(void) asm("Tz__CmCustom__UpdateCustomList");
 void Tz__CmCustom__UpdateIndiCustomList(void) asm("Tz__CmCustom__UpdateIndiCustomList");
-void func_00272c90(s32) asm("func_00272c90");
+void Tz__CmCustom__UpdateHelpMess(s32) asm("Tz__CmCustom__UpdateHelpMess");
 s32 func_0028b040(s32) asm("func_0028b040");
 s32 Tz__CmCustom__CurPos2CustomType(s32) asm("Tz__CmCustom__CurPos2CustomType");
 u32 func_0028af88(s32) asm("func_0028af88");
@@ -819,10 +819,10 @@ s32 func_00283ab8(s32) asm("func_00283ab8");
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
 void func_0028af18(s32, u32) asm("func_0028af18");
 /*TARGET 00273228*/
-// One func_00272c90(1) call per branch: crossjumping merges them, and the
+// One Tz__CmCustom__UpdateHelpMess(1) call per branch: crossjumping merges them, and the
 // merged label gets the original's alignment nop after the a1 == 25 path.
 void Tz__CmCustom__DrawUpdate(s32 a0, s32 a1) asm("Tz__CmCustom__DrawUpdate");
-// One func_00272c90(1) call per branch: crossjumping merges them, and the
+// One Tz__CmCustom__UpdateHelpMess(1) call per branch: crossjumping merges them, and the
 // merged label gets the original's alignment nop after the a1 == 25 path.
 void Tz__CmCustom__DrawUpdate(s32 a0, s32 a1)
 {
@@ -831,14 +831,14 @@ void Tz__CmCustom__DrawUpdate(s32 a0, s32 a1)
     s32 snd;
     if (a1 == 25) {
         Tz__CmCustom__UpdateTopList();
-        func_00272c90(1);
+        Tz__CmCustom__UpdateHelpMess(1);
     } else if (a1 == 26 || a1 == 27) {
         func_00272ae0();
-        func_00271ee8();
-        func_00272c90(1);
+        Tz__CmCustom__UpdateCustomList();
+        Tz__CmCustom__UpdateHelpMess(1);
     } else {
         Tz__CmCustom__UpdateIndiCustomList();
-        func_00272c90(1);
+        Tz__CmCustom__UpdateHelpMess(1);
     }
     if (a1 == 26 || a1 == 27) {
         s1 = Tz__CmCustom__CurPos2CustomType(func_0028b040(a0));
@@ -943,11 +943,11 @@ extern E273530* D_0035f12c asm("D_0035f12c");
 s32 func_002570a0(s32) asm("func_002570a0");
 s32 Tz__CmCustom__CurPos2CustomType(s32) asm("Tz__CmCustom__CurPos2CustomType");
 s32 func_0028b040_x9020(s32) asm("func_0028b040");
-void func_00273678() asm("func_00273678");
-void func_002736f8() asm("func_002736f8");
-void func_00273818() asm("func_00273818");
+void Tz__CmCustom__ChangeCustomInfo() asm("Tz__CmCustom__ChangeCustomInfo");
+void Tz__CmCustom__ChageMpDrive() asm("Tz__CmCustom__ChageMpDrive");
+void Tz__CmCustom__ChangeAutoReplenishment() asm("Tz__CmCustom__ChangeAutoReplenishment");
 void func_00273c40(s32) asm("func_00273c40");
-void func_00273cb8(s32) asm("func_00273cb8");
+void Tz__CmCustom__ChageAbility(s32) asm("Tz__CmCustom__ChageAbility");
 void func_00270c70(s32) asm("func_00270c70");
 /*TARGET 00273530*/
 void func_00273530() asm("func_00273530");
@@ -958,23 +958,23 @@ void func_00273530() {
     s32 k;
     switch (m) {
     case 0:
-        func_00273678();
+        Tz__CmCustom__ChangeCustomInfo();
         break;
     case 1:
         k = D_0035f12c[i + 1].a != 0;
-        if (k != cur) func_002736f8();
+        if (k != cur) Tz__CmCustom__ChageMpDrive();
         break;
     case 2:
         if (func_002570a0(25)) i = i - 1;
         k = D_0035f12c[i + 1].a != 0;
         if (func_002570a0(25) && D_0035f12c[i + 1].b == 2) k += 2;
-        if (k != cur) func_00273818();
+        if (k != cur) Tz__CmCustom__ChangeAutoReplenishment();
         break;
     case 3:
         func_00273c40(cur);
         break;
     case 4:
-        func_00273cb8(cur);
+        Tz__CmCustom__ChageAbility(cur);
         break;
     }
     func_00270c70(func_002570a0(25));
@@ -991,7 +991,7 @@ extern s32 D_0035f01c asm("D_0035f01c");
 extern s32 D_0035f014 asm("D_0035f014");
 s32 func_0028b040(s32) asm("_ZN2Tz8JmReport7GetDataEj");
 u8 *func_00281f20(s32) asm("_ZN2Tz8ItemInfo7GetInfoEv");
-s16 func_001a3820(u16) asm("func_001a3820");
+s16 YS__ITEM__GetCommand(u16) asm("YS__ITEM__GetCommand");
 s32 func_002570a0(s32) asm("_ZN2Tz5CmTop12GetSelectPosEi");
 u8 *func_001058e8(void) asm("_Z10getSaveRamv");
 typedef struct S6
@@ -1006,14 +1006,14 @@ typedef struct Q
   s16 a[8];
 } Q;
 /*TARGET 00273678*/
-void func_00273678(void) asm("func_00273678");
-void func_00273678(void)
+void Tz__CmCustom__ChangeCustomInfo(void) asm("Tz__CmCustom__ChangeCustomInfo");
+void Tz__CmCustom__ChangeCustomInfo(void)
 {
   s16 r = 0;
   s32 v = func_0028b040(D_0035f01c);
   if (v != 0)
   {
-    r = func_001a3820(((S6 *) func_00281f20(D_0035f014))[v - 1].a);
+    r = YS__ITEM__GetCommand(((S6 *) func_00281f20(D_0035f014))[v - 1].a);
   }
   v = func_002570a0(0x1a);
   ((Q *) ((func_001058e8() + 0x36f0) + (v * 2)))->a[0] = r;
@@ -1030,8 +1030,8 @@ s32 func_001a6598(u16) asm("func_001a6598");
 void func_00273760(s32, s32) asm("func_00273760");
 extern s32 D_0035f01c asm("D_0035f01c");
 /*TARGET 002736f8*/
-void func_002736f8(void) asm("func_002736f8");
-void func_002736f8(void)
+void Tz__CmCustom__ChageMpDrive(void) asm("Tz__CmCustom__ChageMpDrive");
+void Tz__CmCustom__ChageMpDrive(void)
 {
     s32 s;
     if (func_00287bc0() == 26) s = func_0028b040(D_0035f01c);
@@ -1074,7 +1074,7 @@ s32 func_0028b040(u32) asm("func_0028b040");
 s32 func_002570a0(s32) asm("func_002570a0");
 H818* func_00281180(u32, s32) asm("func_00281180");
 s32 func_001145b0(s32) asm("func_001145b0");
-void func_0026b5a0(s32) asm("func_0026b5a0");
+void Tz__CmEquip__SortItem(s32) asm("Tz__CmEquip__SortItem");
 void func_00270c70(s32) asm("func_00270c70");
 void func_002713c8(void) asm("func_002713c8");
 void func_00273a28(void) asm("func_00273a28");
@@ -1083,8 +1083,8 @@ extern u32 D_0035f010 asm("D_0035f010");
 extern T818* D_0035f12c asm("D_0035f12c");
 static inline s32 tf(s32 x) { return x != 0; }
 /*TARGET 00273818*/
-void func_00273818(void) asm("func_00273818");
-void func_00273818(void) {
+void Tz__CmCustom__ChangeAutoReplenishment(void) asm("Tz__CmCustom__ChangeAutoReplenishment");
+void Tz__CmCustom__ChangeAutoReplenishment(void) {
     s32 m = func_00287bc0();
     s32 idx;
     if ((u32)(m - 26) < 3) idx = func_0028b040(D_0035f01c);
@@ -1119,7 +1119,7 @@ void func_00273818(void) {
         r = func_001145b0(D_0035f12c->e[idx].id);
         o->c[r] = D_0035f12c->e[idx].b;
     }
-    func_0026b5a0(25);
+    Tz__CmEquip__SortItem(25);
     if ((u32)(m - 26) < 3) {
         s32 old = D_0035f12c->x4;
         func_00270c70(v);
@@ -1186,11 +1186,11 @@ Y* func_00281180(s32, s32) asm("func_00281180");
 // Returns 1 when the selected entry's id is in some slot's b list but not in its a list.
 // Register pins: ok in t7, table base in t4, the GetData&1 result kept in v0 (tie stops combine
 // folding it into ok); without them gcc picks v0 for ok and fills the first branch slot.
-s32 func_00273b30(void) asm("func_00273b30");
+s32 Tz__CmCustom__isTakeOff(void) asm("Tz__CmCustom__isTakeOff");
 // Returns 1 when the selected entry's id is in some slot's b list but not in its a list.
 // Register pins: ok in t7, table base in t4, the GetData&1 result kept in v0 (tie stops combine
 // folding it into ok); without them gcc picks v0 for ok and fills the first branch slot.
-s32 func_00273b30(void)
+s32 Tz__CmCustom__isTakeOff(void)
 {
     s32 mode = func_00287bc0();
     s32 k;
@@ -1260,17 +1260,17 @@ extern u32 D_0035f010 asm("D_0035f010");
 extern u32 D_0035f01c asm("D_0035f01c");
 extern ColSlot* D_0035f12c asm("D_0035f12c");
 s32 func_00287bc0(void) asm("func_00287bc0");
-ColEnt* func_00273180(u32, s32) asm("func_00273180");
+ColEnt* Tz__CmCustom__GetFriendInfo(u32, s32) asm("Tz__CmCustom__GetFriendInfo");
 // state_dispatch_2_3
 u32 func_002570a0(u32) asm("func_002570a0");
 u8* func_00281180(u32, u32) asm("func_00281180");
 s32 func_0028b040(u32) asm("func_0028b040");
 u8* func_001145b0(u32) asm("func_001145b0");
 /*TARGET 00273cb8*/
-void func_00273cb8(s32 sel) asm("func_00273cb8");
-void func_00273cb8(s32 sel) {
+void Tz__CmCustom__ChageAbility(s32 sel) asm("Tz__CmCustom__ChageAbility");
+void Tz__CmCustom__ChageAbility(s32 sel) {
     s32 k = func_00287bc0();
-    ColEnt* tbl = func_00273180(4, -1);  // state_dispatch_2_3
+    ColEnt* tbl = Tz__CmCustom__GetFriendInfo(4, -1);  // state_dispatch_2_3
     u32 alt = (u32)(k - 26) < 2;
     u32 off = *(u32*)(func_00281180(D_0035f010, func_002570a0(25)) + 580);
     s32 idx;
@@ -1431,7 +1431,7 @@ extern u8 D_00347e60[] asm("D_00347e60");
 extern u8 D_00347e40[] asm("D_00347e40");
 void func_00292540(void) asm("func_00292540");
 void SetModeMax(s32, s32) asm("_ZN2Tz8MenuBase10SetModeMaxEii");
-void func_00253818(s32) asm("func_00253818");
+void Tz__CMData__FreeDataIdx(s32) asm("Tz__CMData__FreeDataIdx");
 void Tz__CmComm__DataLoad(s32) asm("Tz__CmComm__DataLoad");
 s32 GetPri(s32) asm("_ZN2Tz10MenuCursor6GetPriEi");
 void func_0028d068(s32, s32) asm("_Z16wtarget_0028d068jjjj");
@@ -1477,7 +1477,7 @@ void NextModeToMode(s32, s32) asm("func_00287bd0");
 void SetState(s32) asm("_ZN2Tz8Selector8SetStateEi");
 Mm* getMenuMode(void) asm("func_00103eb0");
 void TASK_MANAGER__create_thread(u32, s32, s32, void (*)(void), s32) asm("TASK_MANAGER__create_thread");
-void PauseThread(void) asm("func_00274b40");
+void PauseThread(void) asm("Tz__Jiminy__PauseThread");
 static inline void CtorA(u8* q) {
     *(u32*)(q + 12) = 0;
     *(u32*)q = (u32)D_00347e60;
@@ -1517,7 +1517,7 @@ void func_00273fa0(void) {
     s32 mode;
     func_00292540();
     SetModeMax(41, 3);
-    func_00253818(3);
+    Tz__CMData__FreeDataIdx(3);
     Tz__CmComm__DataLoad(3);
     D_0035f13c = GetPri(0);
     func_0028d068(30065, -1);

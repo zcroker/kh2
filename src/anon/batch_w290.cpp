@@ -116,5 +116,5 @@ extern W290M D_01d49610;
 extern W290V D_00352a60;
 s32 func_001c4160(W290Fx*);  // get_global_byte_35d60c
 void func_001c4188(W290Fx*, f32);
-void func_001c4e30(W290Fx* o);  // 0x001c4e30: definition moved into src/anon/unit_001c4dc8.cpp
+void YS__CROWD_M_EX660__ActionIdle(W290Fx* o);  // 0x001c4e30: definition moved into src/anon/unit_001c4dc8.cpp
 }

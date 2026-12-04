@@ -55,7 +55,7 @@ extern W260Cam D_01d9e840;
 extern W260Q D_01d9e870, D_01d9e880, D_01d9e890, D_01d9e8a0, D_01d9e8b0;
 extern u8 D_01d9e8c0[], D_01d9e940[];
 
-void func_00200950(u8* p, u8* q);  // 0x00200950: definition moved into src/anon/unit_00200578.cpp
+void pppRyjDrawMatrixWorldWoodCon(u8* p, u8* q);  // 0x00200950: definition moved into src/anon/unit_00200578.cpp
 
 f32 cosf(f32);
 W260V YS__OBJ__get_dir(int);

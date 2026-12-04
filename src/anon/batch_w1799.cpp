@@ -4,8 +4,8 @@ extern "C" {
 // ---- func_002ab818 ----
 struct W1799E { u8 a, b; u16 id; };
 struct W1799T { u8 a, b, type; };
-W1799T* func_001a80c8(u16);
-W1799E* func_001a82b0(W1799E*);
+W1799T* YS__ITEM_TABLE__Get(u16);
+W1799E* YS__TREASURE__TABLE__Each(W1799E*);
 s32 func_002a43b0(W1799E*);
 s32 func_002a9d68();
 extern s32 D_0035f610;

@@ -17,7 +17,7 @@
 // 001d63a8 (from src/anon/batch_w1262.cpp)
 namespace n001d63a8 {
 s32 func_001a3570(u32) asm("func_001a3570");
-s32 func_001c99b0(u32) asm("func_001c99b0");
+s32 YS__SACRIFICE__GetFormStatus(u32) asm("YS__SACRIFICE__GetFormStatus");
 s32 func_00181500(u32) asm("func_00181500");
 u8* func_001b90c8(u32) asm("func_001b90c8");
 u8* YS__SAVERAM_BATTLE__get_formram(void *, u32) asm("YS__SAVERAM_BATTLE__get_formram");
@@ -38,7 +38,7 @@ s32 YS__ANTI_FORM__IsFinal(u8 *a0)
   {
     return 0;
   }
-  if (func_001c99b0(5) != 0)
+  if (YS__SACRIFICE__GetFormStatus(5) != 0)
   {
     return 0;
   }
@@ -101,12 +101,12 @@ void func_001d6538(void** p) {
 
 // 001d6578 (from src/anon/auto80_199_queue.cpp)
 namespace n001d6578 {
-u32 func_001d6578(u32 a0, u32 a1, f32 a2) asm("func_001d6578");
-u32 func_001d6578(u32 a0, u32 a1, f32 a2) {
+u32 YS__CROWD_N_MU060__Create(u32 a0, u32 a1, f32 a2) asm("YS__CROWD_N_MU060__Create");
+u32 YS__CROWD_N_MU060__Create(u32 a0, u32 a1, f32 a2) {
     f32 f20 = a2;
     u32 s19 = a1;
     u32 s18 = a0;
-    u32 s17 = func_001db9a8(a0, 0, 6000);
+    u32 s17 = YS__CROWDOBJ__Create(a0, 0, 6000);
     u32 s16 = func_001050d8(2560);
     func_001d6538(s16, s17, s18, s19, f20);
     return s16;
@@ -123,7 +123,7 @@ struct V1d65f8 {
         return *this;
     }
 } __attribute__((aligned(16)));
-void func_001a7610(unsigned int, unsigned int, unsigned int, float, float) asm("func_001a7610");
+void YS__BG__GetGroundPos(unsigned int, unsigned int, unsigned int, float, float) asm("YS__BG__GetGroundPos");
 static inline V1d65f8 sub_1d65f8(const V1d65f8& a, const V1d65f8& b) {
     V1d65f8 r;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder"
@@ -139,8 +139,8 @@ struct O1d65f8 { u8 p0[64]; V1d65f8 v40; u8 p50[4]; void* cb; void* owner; u8 p5
 struct T1d65f8 { u8 p0[2548]; T1d65f8* p9f4; };
 V1d65f8* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void func_001c2858(void*, V1d65f8*, void*, void*) asm("func_001c2858");
-s32 func_001c28f8(void*, V1d65f8*, s32) asm("func_001c28f8");
-O1d65f8* func_001db888(void*, s32, void*) asm("func_001db888");
+s32 YS__MASSOBJ__APPEAR_ITER__exec(void*, V1d65f8*, s32) asm("YS__MASSOBJ__APPEAR_ITER__exec");
+O1d65f8* YS__SIZEBLOCK__alloc(void*, s32, void*) asm("YS__SIZEBLOCK__alloc");
 void func_001dbc58(O1d65f8*, T1d65f8*, V1d65f8*, V1d65f8*) asm("func_001dbc58");
 void func_001ce618(void) asm("func_001ce618");
 extern V1d65f8 D_01d5ba78 asm("D_01d5ba78");
@@ -151,11 +151,11 @@ void YS__CROWD_N_MU060___OVR_appear(T1d65f8* self, void* a, void* b) {
     V1d65f8 v;
     func_001c2858(obj, YS__OBJ__get_pos(self), a, b);
     T1d65f8* s = self->p9f4->p9f4;
-    while (func_001c28f8(obj, &v, 1)) {
+    while (YS__MASSOBJ__APPEAR_ITER__exec(obj, &v, 1)) {
     V1d65f8* sel = rnd_1d65f8(2) == 0 ? &D_01d5ba78 : &D_01d5ba88;
-    func_001a7610((u32)&v, (u32)&v, 4, 1000.0f, 200.0f);
+    YS__BG__GetGroundPos((u32)&v, (u32)&v, 4, 1000.0f, 200.0f);
     v.y -= sel->z;
-    O1d65f8* o = func_001db888((u8*)s + 20, 96, __builtin_return_address(0));
+    O1d65f8* o = YS__SIZEBLOCK__alloc((u8*)s + 20, 96, __builtin_return_address(0));
     func_001dbc58(o, s, &v, sel);
     o->v40 = sub_1d65f8(v, *YS__OBJ__get_pos(self));
     o->v40.w = 1.0f;
@@ -169,11 +169,11 @@ void YS__CROWD_N_MU060___OVR_appear(T1d65f8* self, void* a, void* b) {
 namespace n001d6790 {
 struct Trig { f32 x, y, z; u8 pad[8]; u8 cnt; u8 pad2[2]; u8 flag; u8 pad3[68]; s32* ref; };
 void* func_0016e920(s32) asm("func_0016e920");
-u8* func_001dba18(void*) asm("func_001dba18");
+u8* YS__CROWDOBJ__Search(void*) asm("YS__CROWDOBJ__Search");
 Trig* func_001c16f0(void*, Trig*) asm("func_001c16f0");
 void YS__CROWD_N_MU060__MakeBow(f32* box) asm("YS__CROWD_N_MU060__MakeBow");
 void YS__CROWD_N_MU060__MakeBow(f32* box) {
-    void* list = *(void**)(func_001dba18(func_0016e920(2120)) + 2548);
+    void* list = *(void**)(YS__CROWDOBJ__Search(func_0016e920(2120)) + 2548);
     Trig* it = 0;
     while ((it = func_001c16f0(list, it))) {
         if (it->cnt != *it->ref) continue;

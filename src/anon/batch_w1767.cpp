@@ -37,9 +37,9 @@ W1767V* func_0016e920(s32);
 s32 func_0016f448(u8);
 f32 YS__ACTION_GLIDEHOVER__calc_movement_y(void*, W1767Obj*);
 
-s32 func_00199810(W1767D* p);  // 0x00199810: definition moved into src/anon/unit_00199688.cpp
+s32 YS__UNIT_GROUP__init_appear_sub(W1767D* p);  // 0x00199810: definition moved into src/anon/unit_00199688.cpp
 
-W1767Vec func_001c3b20(void* a, W1767Obj* o);  // 0x001c3b20: definition moved into src/anon/unit_001c2b58.cpp
+W1767Vec YS__ACTION_GLIDEHOVER__calc_movement(void* a, W1767Obj* o);  // 0x001c3b20: definition moved into src/anon/unit_001c2b58.cpp
 
 void func_002ee380(W1767Node* n);  // 0x002ee380: definition moved into src/anon/unit_002ecdb0.cpp
 }

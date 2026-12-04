@@ -14,6 +14,6 @@ extern W2361Tab* D_01d5ba98;
 void YS__ATTACK__set_team(W2361Mode* p, s32 mode);  // 0x0018e0d8: definition moved into src/anon/unit_0018d050.cpp
 
 // Iterator: first entry for 0, else the next entry, 0 past the end.
-W2361Ent* func_001d6cc8(W2361Ent* e);  // 0x001d6cc8: definition moved into src/anon/unit_001d68e0.cpp
+W2361Ent* YS__SUMMON_TABLE__Each(W2361Ent* e);  // 0x001d6cc8: definition moved into src/anon/unit_001d68e0.cpp
 
 }

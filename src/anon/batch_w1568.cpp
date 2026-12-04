@@ -36,7 +36,7 @@ struct P1_w1568_ed990 { s32 id; s32 off; E_w1568_ed990 a; E_w1568_ed990 b; E_w15
 struct P2_w1568_ed990 { u8 pad[0xc]; s32* off; };
 union U_w1568_ed990 { f32 f; s32 v[3]; };
 struct Ent_w1568_ed990 { u8 pad[0xa0]; U_w1568_ed990 u; };
-void func_001ed990(u8* obj, P1_w1568_ed990* p, P2_w1568_ed990* q);  // 0x001ed990: definition moved into src/anon/unit_001ec098.cpp
+void pppRandDownIV(u8* obj, P1_w1568_ed990* p, P2_w1568_ed990* q);  // 0x001ed990: definition moved into src/anon/unit_001ec098.cpp
 
 
 /* 0019a480 */
@@ -70,8 +70,8 @@ void func_001bb630(s32, s32);
 void func_001bbe18(s32);
 void func_001bc0d0(O_w1568_bb*);
 void func_001d21c0(void*);
-void func_001d5518(Q_w1568*, void*, s32);
-void func_001d7f80(O_w1568_bb*);
+void YS__MISSION_CAMERA__start(Q_w1568*, void*, s32);
+void YS__MISSION__activate_2d(O_w1568_bb*);
 void func_002bc788(void);
 void func_002bc798(void);
 // 001bb090: moved to src/anon/unit_001ba7e0.cpp

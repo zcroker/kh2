@@ -16,7 +16,7 @@ void EIntr(void);  // ee_intr_get_enable
 extern u32 D_0037aa2c;
 extern void* D_0037aa30;
 u8* func_0016a070(void);
-s32 func_001a35f8(u32, u8*);
+s32 YS__ITEM__GetNum(u32, u8*);
 void func_00135d88(void);
 extern u8* D_00341708[];
 void func_001128d0(u32, s32);
@@ -41,7 +41,7 @@ void func_00190878(void*, u32, u32);
 void func_001d6ab0(u32);
 void func_0019ca90(u32, u32, void*);
 u32 YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
-s32 func_001a7610(u32, void*, s32, f32, f32);
+s32 YS__BG__GetGroundPos(u32, void*, s32, f32, f32);
 void func_0016ace0(void*, void*);
 s32 func_001883d8(u8*, void*);
 void func_001880b0(u8*, void*);
@@ -60,21 +60,21 @@ void* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 s32 func_001dcd38(void*);
 s32 func_001c8ab0(void);
 s32 func_001dc790(u32);
-s32 func_001dcc60(u8*);
+s32 ryj__EFFECT__is_draw(u8*);
 u32 func_001dc5f8(u32);
 void func_002bc398(u32, u32);
 void func_002bc3f0(u32);
 u8* func_00102c80(void);
 u8* func_00102788(u32, s32, s32, void*);
 void* func_001050d8(u32);
-void func_001e7be0(void*);
-void func_001e7798(u32, u32);
+void pppAllFreePObject(void*);
+void pppFree(u32, u32);
 extern u32 D_01d9e6e4;
 void func_00225530(void*);
 void func_00225280(u32, u32);
 extern u32 D_00370d88[];
 extern void* D_0035eb08[];
-s32 func_002424c0(u32);
+s32 Tz__Munny__CanAdd(u32);
 u8* func_001058e8(void);
 extern u8* D_0035f0e4;
 s32 func_00257780(void);
@@ -165,17 +165,17 @@ void func_0019ca28(u8* p, u32* s);  // 0x0019ca28: definition moved into src/ano
 
 // 001ad430: moved to src/anon/unit_001abb28.cpp
 
-s32 func_001ad9c8(f32* p);  // 0x001ad9c8: definition moved into src/anon/unit_001ad990.cpp
+s32 YS__FADE__exec(f32* p);  // 0x001ad9c8: definition moved into src/anon/unit_001ad990.cpp
 
 // Init a node from a 16-byte header and append it to the owner's list.
 // 001c1748: moved to src/anon/unit_001c0638.cpp
 void func_001c1748(NdB* n, LsB* l, void* src, u32 a3);
 
-void func_001d5370(u32* out, u32 a, s32 b);  // 0x001d5370: definition moved into src/anon/unit_001d4f40.cpp
+void YS__IMAGE_DATA__set_by_bar(u32* out, u32 a, s32 b);  // 0x001d5370: definition moved into src/anon/unit_001d4f40.cpp
 
-u8* func_001dba18(u32 id);  // 0x001dba18: definition moved into src/anon/unit_001d9d00.cpp
+u8* YS__CROWDOBJ__Search(u32 id);  // 0x001dba18: definition moved into src/anon/unit_001d9d00.cpp
 
-s32 func_001dcc60(u8* p);  // 0x001dcc60: definition moved into src/anon/unit_001dbfd8.cpp
+s32 ryj__EFFECT__is_draw(u8* p);  // 0x001dcc60: definition moved into src/anon/unit_001dbfd8.cpp
 
 void func_001e00b0(u8* p);  // 0x001e00b0: definition moved into src/anon/unit_001deb58.cpp
 
@@ -185,7 +185,7 @@ void func_00225328(u8* p);  // 0x00225328: definition moved into src/anon/unit_0
 
 void YI__LAYOUT__LAYOUT(u32* p);  // 0x0023c008: definition moved into src/anon/unit_0023bc58.cpp
 
-void func_00249358(void);  // 0x00249358: definition moved into src/anon/unit_00247ff0.cpp
+void mumi_leave_new_marks(void);  // 0x00249358: definition moved into src/anon/unit_00247ff0.cpp
 
 s32 func_002671e8(s32 n);  // 0x002671e8: definition moved into src/anon/unit_00265580.cpp
 

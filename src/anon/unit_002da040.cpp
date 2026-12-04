@@ -1509,7 +1509,7 @@ void func_002dbad8(Obj2dbad8* p) {
 // 002dbb88 (was src/anon/batch_w257.cpp)
 namespace n002dbb88 {
 extern u8* D_00361f60 asm("D_00361f60");
-void func_00198690(u8*) asm("func_00198690");
+void YS__STDOBJ___OVR_post_exec(u8*) asm("YS__STDOBJ___OVR_post_exec");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void func_0016b070(u8*, f32*) asm("func_0016b070");
 void func_0016ace0(u8*, f32*) asm("func_0016ace0");
@@ -1520,7 +1520,7 @@ union UF { f32 f; s32 i; u8 c; };
 /*TARGET 002dbb88*/
 void func_002dbb88(u8* a0) asm("func_002dbb88");
 void func_002dbb88(u8* a0) {
-    func_00198690(a0);
+    YS__STDOBJ___OVR_post_exec(a0);
     if (func_001c0cd8(a0)) {
         f32 z = 0.0f;
         f32 v[4];
@@ -2828,13 +2828,13 @@ void func_002dd448(u8* p, s32 mul, s32 idx)
 
 // 002dd4a8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002dd4a8 {
-void func_001d9050(u32, u32, f32) asm("_Z13func_001d9050jjf");
+void YS__MISSION__AddComboCounter(u32, u32, f32) asm("_Z28YS__MISSION__AddComboCounterjjf");
 /*TARGET 002dd4a8*/
 void Ti__MGJump__add_combo_count(u32 a0, u32 a1) asm("_Z27Ti__MGJump__add_combo_countjj");
 void Ti__MGJump__add_combo_count(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s1 = a1;
-    func_001d9050(s1, 0, 0.0f);
+    YS__MISSION__AddComboCounter(s1, 0, 0.0f);
 
     u32 t6 = 0x8000;
     s0 = s0 + t6;

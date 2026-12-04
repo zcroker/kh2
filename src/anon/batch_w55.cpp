@@ -104,12 +104,12 @@ void func_002bc798(void);
 void func_002ba610(void);  // zero_global_byte_1e3
 extern u32 D_0035037c;
 u8* func_0016e920(u32);
-void func_001a78c0(u8*, u32, s32, f32, f32, f32, f32);
+void YS__BG__RandomPosAir(u8*, u32, s32, f32, f32, f32, f32);
 void func_001a7888(u8*, u32, s32, f32, f32, f32, f32);
 extern DeadRingW55 D_01c6cb00;
 void func_001dc978(void*, f32);
 void YS__PRIZEEFFECT__get(u32, u32, s32);
-void func_001a52a8(u32, u32, u32);
+void YS__PRIZE__get_common(u32, u32, u32);
 s32 func_001d22a8(u32);
 void func_001ac970(u8*, s32, s32, u32, s32, s32, s32, s32);
 extern u8 D_00350af0[];
@@ -118,15 +118,15 @@ void func_001b2488(u8*);
 void func_00105110(void*);
 extern u32 D_01d49320;
 void func_001bbe18(u32);
-void func_001d5518(u8*, u8*, s32);
+void YS__MISSION_CAMERA__start(u8*, u8*, s32);
 void YS__MISSION__PostEnd(void);
 s32 func_001bb7f8(void);
 void func_001bc0d0(u8*);
 void func_001bbc30(void);
-u8* func_001a80c8(u32);  // table24_find_by_id
+u8* YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 extern EntW55 D_0036dcf8[];
 void* func_001050d8(u32);
-void func_001bf270(void*, u8*, u32, u32, f32);
+void YS__PRIZEBOX__PRIZEBOX(void*, u8*, u32, u32, f32);
 s32 func_001bc010(void);
 u32 func_0017df58(s32);
 s32 YS__OBJ__is_exist(u32);
@@ -137,17 +137,17 @@ void* func_001d3498(void*, void*);
 extern u32 D_01d9eaa0;
 void Tz__MenuBase__SaveMode(void);  // copy_globals_3words
 s32 func_00287db0(void);
-void func_0024ec50(void);
+void Tz__TTMY__CtrlMenu(void);
 extern u8* D_0035ee04;
 extern void* D_0035ee08;
 extern void* D_0035ee10;
 void func_0024eb50(void);
 void func_0024f2d0(void);
 void func_001039f8(void);
-u32 func_00259460(u32, u8);
+u32 Tz__CmComm__GetItemIcon(u32, u8);
 void func_002595b8(u32, u32, u8);
 s32 func_00287bc0(void);
-s32 func_00253578(void);  // get_global_36ee90
+s32 Tz__CampMenu__GetWorldMapType(void);  // get_global_36ee90
 s32 func_002637e8(s32);
 bool func_002577b0(void);
 bool func_0027b528(void);
@@ -247,7 +247,7 @@ s32 func_001967f0(u32 a, u32 b, s32 c);  // 0x001967f0: definition moved into sr
 
 void func_00196d78(u8* p);  // 0x00196d78: definition moved into src/anon/unit_00195d00.cpp
 
-u8* func_0019b0e8(u8* a, u32 b, u32 c, f32 f, f32 g);  // 0x0019b0e8: definition moved into src/anon/unit_00199688.cpp
+u8* YS__UNIT_GROUP__RandomPos(u8* a, u32 b, u32 c, f32 f, f32 g);  // 0x0019b0e8: definition moved into src/anon/unit_00199688.cpp
 
 }
 
@@ -274,22 +274,22 @@ extern "C" {
 
 void* YS__PRIZEBOX__Appear(u32 a, u32 b);  // 0x001bf620: definition moved into src/anon/unit_001bc568.cpp
 
-s32 func_001c9ab8(void);  // 0x001c9ab8: definition moved into src/yasui/libys/sacrifice.cpp
+s32 YS__SACRIFICE__CanSummon(void);  // 0x001c9ab8: definition moved into src/yasui/libys/sacrifice.cpp
 
-void func_001d2690(RingW55* r, u32 b, f32 f);  // 0x001d2690: definition moved into src/anon/unit_001d14e0.cpp
+void YS__INTERVAL_INFO__push(RingW55* r, u32 b, f32 f);  // 0x001d2690: definition moved into src/anon/unit_001d14e0.cpp
 
 // 001d34d0: moved to src/anon/unit_001d30b0.cpp
 
-void func_001e9078(u8* a, u8* b, u8* c);  // 0x001e9078: definition moved into src/anon/unit_001e8ac8.cpp
+void pppDrawHookDraw(u8* a, u8* b, u8* c);  // 0x001e9078: definition moved into src/anon/unit_001e8ac8.cpp
 
 // Sum of two VU0 randoms, or twice one.
 f32 func_001eeb90(u8 a);  // 0x001eeb90: definition moved into src/anon/unit_001ec098.cpp
 
-s32 func_0024ebc0(void);  // 0x0024ebc0: definition moved into src/anon/unit_0024e7e8.cpp
+s32 Tz__TTMY__Control(void);  // 0x0024ebc0: definition moved into src/anon/unit_0024e7e8.cpp
 
 void func_00259570(u32 a, u32 b, u8 c, u8 d);  // 0x00259570: definition moved into src/anon/unit_002588e8.cpp
 
-s32 func_0025d620(s32 a);  // 0x0025d620: definition moved into src/anon/unit_002588e8.cpp
+s32 Tz__CmSave__SelCheck(s32 a);  // 0x0025d620: definition moved into src/anon/unit_002588e8.cpp
 
 s32 Tz__CmItem__SelCheck(s32 a);  // 0x002638e0: definition moved into src/anon/unit_002632d0.cpp
 

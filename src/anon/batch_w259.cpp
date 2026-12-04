@@ -38,7 +38,7 @@ extern u8 D_00351ec0[];
 void func_00177dc8(u8*, u32, s32, u32, u32);
 void YS__PLAYER___OVR_add_hp(u8*, u32, s32, s32);
 void func_001a1a50(Sub1cf*, s32);
-void func_001d2648(u8*, s32, f32);  // clear_fields_0_4_32
+void YS__INTERVAL_INFO__start(u8*, s32, f32);  // clear_fields_0_4_32
 void func_001c8d80(u8*, s32);
 s32 func_002a0360(void);
 s32 Tz__JmQuest__isEnable(s32);
@@ -52,7 +52,7 @@ void func_001cfbd8(u8* p, u32 a1, u32 a2, u32 a3);  // 0x001cfbd8: definition mo
 extern E259 D_00372ed8[];
 extern void* D_0035f64c;
 extern u32 D_0035f664;
-s32 func_00253578(void);  // get_global_36ee90
+s32 Tz__CampMenu__GetWorldMapType(void);  // get_global_36ee90
 void Tz__Select__SetItem(void*, s32, s32, s32, u32, u32, E259*, void*);
 void Tz__Select__SetExOffset(void*, s32, s32, s32);
 u32 func_002891b8(void*, s32);

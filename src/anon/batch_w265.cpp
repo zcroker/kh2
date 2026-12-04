@@ -13,12 +13,12 @@ struct P265 { u8 pad[16]; u8* tbl; u8* recs; u8 pad2[24]; O265* objs; s32 cnt; s
 void YI__IMAGE_CACHE__Clear(void);  // clear_64_entries_24
 void func_00236830(s32);
 void YI__SEQUENCE__Draw(O265*);
-void func_002367a0(void);
+void YI__IMAGE__ResetGS(void);
 void YI__LAYOUT__Draw(P265* p);  // 0x0023cc18: definition moved into src/anon/unit_0023c968.cpp
 extern char D_0036cbc0[];
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 s32 YS__OBJ__is_exist(u8*);
-s32 func_001b0498(u8*);  // obj_check_ready_flags
+s32 YS__LOOKAT__is_exec(u8*);  // obj_check_ready_flags
 void func_001b0700(u8*, f32);
 void func_0018c438(u8*);
 s32 func_001883d8(u8*, const char*);

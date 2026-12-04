@@ -47,16 +47,16 @@ void func_001c8d80(void*, s32);
 void func_001c8d98(void*, s32);
 u8* TASK_MANAGER__create_thread(u32, s32, s32, void*, s32);
 void func_001c98f0(f32);
-void func_001d9820(u8);
+void YS__BATTLE_REPORT__IncrementSummonCount(u8);
 void func_0014c9d8(s32);
 void func_0014c9f0(s32);
 void func_001bbe38(s32);
 void func_001bbe78(s32);
 void func_0016c5b8(s32, u32);
 void func_0016c640(s32);
-s32 func_00242dc8(u32);
+s32 Tz__Config__GetSummonEffect(u32);
 u8* func_001d6d88(void);
-void func_001d6e08(u8*);
+void YS__SUMMON_TABLE__read(u8*);
 void func_001d4078(u16);
 u8* func_001050d8(s32);
 u32 func_0016e920(u32);
@@ -67,12 +67,12 @@ void func_00102448(u32, s32);
 void YS__SACRIFICE__WaitStable(u32);
 void func_001c9b90(void);
 u32 func_0016a070(u8*);
-void func_00198630(void*);
+void YS__STDOBJ___OVR_voice(void*);
 u32 func_001a36e0(s32);
 s32 func_001a3570(u32);
 u64 __udivdi3(u64, u64);
 void func_00102670(u32, u8*);
-u8* func_001d6d58(u8);
+u8* YS__SUMMON_TABLE__Get(u8);
 u8* func_001d14a0(void);
 s32 YS__CACHE_BUFF__IsFlushing(void);
 void func_00170320(s32);
@@ -93,13 +93,13 @@ void func_0016ace0(u8*, Vq*);
 
 extern "C" {
 void YS__SUMMON__SUMMON(u8* o, u32 model, void* pos, f32 ang);
-s32 func_001c8788(u32 id, u8* o);
-void func_001c8710(void);
-void func_001c8750(void);
+s32 YS__SUMMON__IsPlayEvent(u32 id, u8* o);
+void YS__SUMMON__Start(void);
+void YS__SUMMON__StartThreadFinalizer(void);
 s8 func_001c8c38(void);
 void func_001c83f8(u32 th);
 void func_001c86e8(void);
-void func_001c89a8(u32 t);
+void YS__SUMMON__EndThread(u32 t);
 void func_001c8a70(void);
 }
 u32 SUMMON_GetMode(void) asm("_ZN2YS6SUMMON7GetModeEv");
@@ -186,7 +186,7 @@ void func_001c81d0(SumObj* p)
     func_00105110(p);
 }
 
-u32 func_001c8290(u8* a0, s32 a1)
+u32 YS__BTLOBJ__VTABLE_SUMMON__add_hp(u8* a0, s32 a1)
 {
     if (a1 < 0) {
         f32 f1 = (f32)a1;
@@ -217,17 +217,17 @@ void func_001c8300(u8* o, s32 id)
     D_00351e08 = t;
     *(u8**)(t + 48) = (u8*)func_001c86e8;
     func_001c98f0(15.0f);
-    func_001c8710();
-    func_001d9820(v);
+    YS__SUMMON__Start();
+    YS__BATTLE_REPORT__IncrementSummonCount(v);
 }
 
 // 0x1c83f8: summon appear thread.
 void func_001c83f8(u32 th)
 {
     u8 id = D_0032bb30[13605];
-    u8* e = func_001d6d58(id);
+    u8* e = YS__SUMMON_TABLE__Get(id);
     u8* pl = func_001d14a0();
-    s32 first = func_001c8788(id, pl);
+    s32 first = YS__SUMMON__IsPlayEvent(id, pl);
     f32 t;
     if (first) t = *(f32*)(D_00352130 + 132);
     else t = *(f32*)(D_00352130 + 136);
@@ -276,11 +276,11 @@ void func_001c83f8(u32 th)
 // 0x1c86e8: end hook of the appear thread.
 void func_001c86e8(void)
 {
-    func_001c8750();
+    YS__SUMMON__StartThreadFinalizer();
     D_00351e08 = 0;
 }
 
-void func_001c8710(void)
+void YS__SUMMON__Start(void)
 {
     func_001c8d80(&D_00351ec0, 3);
     func_0014c9d8(16);
@@ -288,7 +288,7 @@ void func_001c8710(void)
     func_0016c5b8(2, 0xfff7ffdc);
 }
 
-void func_001c8750(void)
+void YS__SUMMON__StartThreadFinalizer(void)
 {
     func_001c8d98(&D_00351ec0, 3);
     func_0014c9f0(16);
@@ -296,11 +296,11 @@ void func_001c8750(void)
     func_0016c640(2);
 }
 
-s32 func_001c8788(u32 id, u8* o)
+s32 YS__SUMMON__IsPlayEvent(u32 id, u8* o)
 {
     if (*(u32*)(o + 2064)) return 0;
     s32 r = 0;
-    switch (func_00242dc8(id)) {
+    switch (Tz__Config__GetSummonEffect(id)) {
     case 1: r = 1; break;
     case 2: r = (D_01d49970[id >> 5] & (1 << (id & 31))) == 0; break;
     }
@@ -314,7 +314,7 @@ void SUMMON_Read(bool lock)
 {
     u8* s = func_001d6d88();
     if (s != 0) {
-        func_001d6e08(s);
+        YS__SUMMON_TABLE__read(s);
         func_001d4078(*(u16*)(s + 12));
         if (lock) func_001c8d80(&D_00351eb8, 0);
     }
@@ -341,7 +341,7 @@ void ctarget_001c8948(u32, u32, u32, u32)
     if (SUMMON_GetMode()) {
         D_01d49968 = 3;
         D_0032bb30[13605] = 0;
-        u8* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)func_001c89a8, 8192);
+        u8* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)YS__SUMMON__EndThread, 8192);
         *(void**)(t + 48) = (void*)func_001c8a70;
     }
 }
@@ -349,7 +349,7 @@ void ctarget_001c8948(u32, u32, u32, u32)
 extern "C" {
 
 // 0x1c89a8: summon leave thread.
-void func_001c89a8(u32 t)
+void YS__SUMMON__EndThread(u32 t)
 {
     if (YS__OBJ__is_exist(D_01d49960[0])) {
         s32 i;
@@ -369,7 +369,7 @@ void func_001c8a70(void)
     func_001c8d98(&D_00351eb8, 0);
 }
 
-void func_001c8a90(void)
+void YS__SUMMON__Init(void)
 {
     D_01d49960[0] = 0;
     D_01d49960[1] = 0;
@@ -408,7 +408,7 @@ u32 SUMMON_GetCurrent(void)
     return 0;
 }
 
-extern "C" void func_001c8b30(void* bd) { func_00198630(bd); }
+extern "C" void func_001c8b30(void* bd) { YS__STDOBJ___OVR_voice(bd); }
 
 namespace YS {
 
@@ -465,7 +465,7 @@ void func_001c8cf8(u32 v)
     D_0032bb30[13607] = v;
 }
 
-void func_001c8d08(void)
+void YS__SUMMON__Stop(void)
 {
     u8* t = D_00351e08;
     if (t) func_00102670(D_00351214, t);

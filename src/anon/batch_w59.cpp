@@ -91,7 +91,7 @@ void func_00157160(u8* p);
 void func_00143060(void);
 void func_001538d8(u8);
 void func_0015c4a0(u32);
-void func_001de3d8(void*, u32);
+void ryj__PAX__kill_group(void*, u32);
 extern u64 D_0034c710;
 extern u8 D_0034c70c;
 extern u8 D_0034c6f0[];
@@ -140,9 +140,9 @@ Vec4c YS__TARGET__get_pos(u32 a);  // 0x00190388: definition moved into src/anon
 
 // --- 001b55e8
 u32 YS__OBJENTRY__GetCacheBuffStatus(u32, u32);
-u32 func_001d1ca8(u8*);
+u32 YS__MISSION_COUNT__is_open(u8*);
 u32 YS__MISSION_GAUGE__is_open(u8*);
-u32 func_001c9df8(void);
+u32 YS__SACRIFICE__IsExec(void);
 u32 YS__LIMIT__can_end(u8* p);  // 0x001b55e8: definition moved into src/anon/unit_001b2780.cpp
 
 // --- 001b9ee8
@@ -151,7 +151,7 @@ static inline u8* Next1b9(u8* o) {
     if (!o) return D_01d48da0;
     return *(u8**)(o + 2228);
 }
-void func_001b9ee8(s32 lim);  // 0x001b9ee8: definition moved into src/anon/unit_001b9880.cpp
+void YS__OBJ__Hide(s32 lim);  // 0x001b9ee8: definition moved into src/anon/unit_001b9880.cpp
 
 // --- 001bdcd0
 u32 func_001819c0(u32);
@@ -165,7 +165,7 @@ void YS__MOTION__start_2(u8*, u32, f32, f32);
 void func_0017f5e0(u8*, u32, u32, f32, f32);
 void YS__STDOBJ__start_camera(u8*, void*, u8*);
 extern u8 D_0036e368[];
-void func_001cffe0(u8* p);  // 0x001cffe0: definition moved into src/anon/unit_001cf0b0.cpp
+void YS__OBJ__VTABLE_MICKEY__initialize(u8* p);  // 0x001cffe0: definition moved into src/anon/unit_001cf0b0.cpp
 
 // --- 001d5068
 // bsearch the 2-byte-entry table for key, then use the entry's id.
@@ -182,7 +182,7 @@ void func_001d5068(u32 key);  // 0x001d5068: definition moved into src/anon/unit
 struct Ent1d6 { u8 d[64]; };
 struct Tbl1d6 { u8 hdr[8]; Ent1d6 e[1]; };
 extern Tbl1d6* D_01d5ba98;
-u16* func_001d6cc8(u16*);
+u16* YS__SUMMON_TABLE__Each(u16*);
 s32 func_001d6d00(u32 id);  // 0x001d6d00: definition moved into src/anon/unit_001d68e0.cpp
 
 // --- 001d8ad8
@@ -202,7 +202,7 @@ void func_001e0de8(Vec4* p);  // 0x001e0de8: definition moved into src/anon/unit
 
 // --- 001ea458
 extern u8* D_01d9e6e0;
-u8* func_001e7a98(u8*, u8*);
+u8* pppCreatePObject(u8*, u8*);
 void func_001ea458(u32 a, u8* b, u16 c);  // 0x001ea458: definition moved into src/anon/unit_001e8ac8.cpp
 
 // --- 0022b898
@@ -214,7 +214,7 @@ u32 func_001050c8(void);
 void func_00236a58(u8*, u32, u32);
 void func_0023c100(u8*, u32, u8*, u32);
 extern u8* D_0035e2e8;
-void func_0022b898(void);  // 0022b898: moved to src/sasa/musical_2d.cpp (linked unit)
+void sa__MUSICAL_2D__init(void);  // 0022b898: moved to src/sasa/musical_2d.cpp (linked unit)
 
 // --- 00263960
 // Store the parameters, then allocate and construct the 460-byte object.
@@ -225,7 +225,7 @@ extern u8* D_00347f80;
 extern u8 D_00347e60[];
 extern u8 D_0035f360[];
 extern u32* volatile D_0035f0dc;
-void func_00263bb0(u32, u32);
+void Tz__CMenuHelp__SetLaySeqNum(u32, u32);
 void func_00239700(u32*);
 void Tz__CMenuHelp__Init(u32 a, u32 b, u32 c, u32 d, u32 e);  // 0x00263960: definition moved into src/anon/unit_002632d0.cpp
 

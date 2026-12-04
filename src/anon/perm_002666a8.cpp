@@ -61,6 +61,6 @@ s32 func_00267248(void);
 u32 func_00257070(s32);
 s32 func_002671e8(s32);
 void func_00263a58(u16, s32);
-void func_002666a8(void);  // 0x002666a8: definition moved into src/anon/unit_00265580.cpp
+void Tz__CmStat__UpdateHelpMess(void);  // 0x002666a8: definition moved into src/anon/unit_00265580.cpp
 
 }

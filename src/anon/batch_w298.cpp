@@ -37,10 +37,10 @@ void func_00170888(void*);
 void YS__SACRIFICE__WaitStable(void*);
 s32 YS__FRIEND__AppearNearPlayer(s32, QV298*, f32, f32, f32);
 void func_001617d8(void);
-void func_001ad990(u8*, f32, f32, f32);
+void YS__FADE__start(u8*, f32, f32, f32);
 s32 YS__OBJ__is_valid(u8*);  // list_contains_ptr
 void func_00102448(void*, s32);
-s32 func_001b5cf8(O5cf8* o, void* a1);  // 0x001b5cf8: definition moved into src/anon/unit_001b2780.cpp
+s32 YS__CHANGEIN__exec(O5cf8* o, void* a1);  // 0x001b5cf8: definition moved into src/anon/unit_001b2780.cpp
 
 s32 func_0018ca48(u8);
 QV298* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt

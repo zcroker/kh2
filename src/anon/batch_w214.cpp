@@ -2,7 +2,7 @@
 extern "C" {
 
 // VU0 macro sequence (hand-written original): length of the vector at +0x20 scaled by a global factor.
-void func_0019fb70(u32 a0, u8* a1);  // 0x0019fb70: definition moved into src/anon/unit_0019fb70.cpp
+void YS__ACTION_BLOW__start(u32 a0, u8* a1);  // 0x0019fb70: definition moved into src/anon/unit_0019fb70.cpp
 
 extern f32 func_001065a8();
 struct W214O { u8 pad[24]; f32 f; };

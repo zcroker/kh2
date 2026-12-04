@@ -55,7 +55,7 @@ namespace n00208828 {
 struct EmH { f32 v[4]; u8* parts; u8* p20; u8* p24; s32 count; };
 struct CtxG { u8 pad0[12]; s32* off; };
 extern u8* D_01d9e6e4 asm("D_01d9e6e4");
-u8* func_001e7698(u8*, s32) asm("func_001e7698");
+u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void wtarget_002fde18(u8*, s32, s32) asm("_Z16wtarget_002fde18jjjj");
 void sceVu0Normalize(EmH*, EmH*) asm("sceVu0Normalize");
 s32 func_00207308(EmH*, u8*) asm("func_00207308");
@@ -66,14 +66,14 @@ void func_00208828(u8* base, u8* d, CtxG* c) {
     u8* w = base + c->off[1] + 160;
     if (e->parts == 0) {
         e->count = *(u16*)(d + 28);
-        if ((e->parts = func_001e7698(D_01d9e6e4, e->count * 176)) != 0)
+        if ((e->parts = pppAlloc(D_01d9e6e4, e->count * 176)) != 0)
             wtarget_002fde18(e->parts, 0, e->count * 176);
         if (d[262]) {
-            if ((e->p20 = func_001e7698(D_01d9e6e4, e->count << 6)) != 0)
+            if ((e->p20 = pppAlloc(D_01d9e6e4, e->count << 6)) != 0)
                 wtarget_002fde18(e->p20, 0, e->count << 6);
         }
         if (d[257]) {
-            if ((e->p24 = func_001e7698(D_01d9e6e4, e->count << 5)) != 0)
+            if ((e->p24 = pppAlloc(D_01d9e6e4, e->count << 5)) != 0)
                 wtarget_002fde18(e->p24, 0, e->count << 5);
         }
         e->v[0] = *(f32*)(d + 208);

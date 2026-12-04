@@ -15,17 +15,17 @@ void func_0014d358(void*, s32, void (*)(void), s32);
 void YS__CACHE_BUFF__thread(void);
 void dk__ObjCamera__destroy(void*);
 void YS__UNIT__SetPlayer(s32);  // store_global_35ed04
-void func_001d69d0(void*);
+void YS__INDICATION__end(void*);
 s32 YS__MOTION__id_to_num(void*, s32);
 s32 YS__MOTION__start_id(void*, s32);
 s32 func_00180408(void*, s32);
 void* YS__SAVERAM_BATTLE__get_partram(void*, void*);
 void func_00188948(void*, void*, void*);
 void YS__LOCKON__release(void*);
-void* func_001d5af8(void*, void*, void*);
+void* YS__SCORE__update(void*, void*, void*);
 void* func_00102c18(s32, s32, void (*)(void));
-void func_001b4340(void);
-void func_001b43e0(void);
+void YS__LIMIT__ExecTask(void);
+void YS__LIMIT__Finalizer(void);
 void func_0016cfa0(void*, s32, void*, void*, void*);
 s32 func_001bb4a0(void);
 void func_001c6fa8(void*, void*, void*, void*, void*);
@@ -33,14 +33,14 @@ void func_001a4e30(void*);
 void func_001d2710(void*);
 void sceGsSyncPath(s32, s32);
 u8 sceDmaSend(void*, void*);
-void func_00228918(void*);
+void sa__MUSICAL_GAUGE4__update(void*);
 void sceGsExecLoadImage(void*, void*);
 void func_0023c300(void*);
 u8* func_001058e8(void);
 void func_002fde18(void*, s32, s32);
-void func_00242880(void);
+void Tz__Config__Init(void);
 void func_0023d410(void);
-void func_00257000(void);
+void Tz__CmTop__ResetCurPos(void);
 void func_002878c8(void*);
 u8 func_0023f848(void*);
 void func_0028b8a0(void*);
@@ -156,7 +156,7 @@ void INDICATION_disable(u8* p);  // 0x001d07e0: definition moved into src/anon/u
 void u_call4_001d2210(u32 a0, u32, u32, u32);  // 0x001d2210: definition moved into src/anon/unit_001d14e0.cpp
 
 // Increments the counter, saturating at 999.
-void func_001d97c8(void);  // 0x001d97c8: definition moved into src/anon/unit_001d7458.cpp
+void YS__BATTLE_REPORT__IncrementFriendRecov(void);  // 0x001d97c8: definition moved into src/anon/unit_001d7458.cpp
 
 void func_001ddc08(void);  // 0x001ddc08: definition moved into src/anon/unit_001dd920.cpp
 
@@ -166,11 +166,11 @@ void func_002289c0(void** p);  // 002289c0: moved to src/anon/unit_00228618.cpp 
 
 void func_002368b0(u8* p);  // 0x002368b0: definition moved into src/anon/unit_00236180.cpp
 
-void func_00237458(u8* p, u32 i, s32 j, s32 v);  // 0x00237458: definition moved into src/anon/unit_00237068.cpp
+void YI__SPRITE__SetGroupX(u8* p, u32 i, s32 j, s32 v);  // 0x00237458: definition moved into src/anon/unit_00237068.cpp
 
 void func_0023c0c0(u8* p);  // 0x0023c0c0: definition moved into src/anon/unit_0023bc58.cpp
 
-void func_0023d3d0(void);  // 0x0023d3d0: definition moved into src/anon/unit_0023d260.cpp
+void Tz__MenuCommon__NewGame(void);  // 0x0023d3d0: definition moved into src/anon/unit_0023d260.cpp
 
 void func_00242368(void* a);  // 00242368: moved to src/tozawa/crc.cpp (linked unit)
 

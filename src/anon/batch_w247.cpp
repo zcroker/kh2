@@ -4,7 +4,7 @@ extern "C" {
 
 union PtrF247 { u8* p; f32 f; };
 extern PtrF247 D_01d9e6e8;
-void func_001e8fe0(u8*, u8*);
+void pppGetRotMatrixXYZ(u8*, u8*);
 void func_0021ec80(u8*, u8*);
 void func_0021ebe8(u8*, u8*);
 void func_0021ed18(u8*, u8*);
@@ -19,12 +19,12 @@ static inline void ScaleRow247(u8* row, f32 k)
         "sqc2 $vf10, 0(%0)"
         : : "r"(row), "r"(k) : "memory");
 }
-void func_001ea970(u8* base, u32 unused, u8* desc);  // 0x001ea970: definition moved into src/anon/unit_001e8ac8.cpp
-void func_001eac28(u8* base, u32 unused, u8* desc);  // 0x001eac28: definition moved into src/anon/unit_001e8ac8.cpp
-void func_001efe48(u8* base, u32 unused, u8* desc);  // 0x001efe48: definition moved into src/anon/unit_001ef780.cpp
-void func_001f0f90(u8* base, u32 unused, u8* desc);  // 0x001f0f90: definition moved into src/anon/unit_001f0cd8.cpp
-void func_001f1078(u8* base, u32 unused, u8* desc);  // 0x001f1078: definition moved into src/anon/unit_001f0cd8.cpp
-void func_001f1160(u8* base, u32 unused, u8* desc);  // 0x001f1160: definition moved into src/anon/unit_001f0cd8.cpp
+void pppMatrixXYZ(u8* base, u32 unused, u8* desc);  // 0x001ea970: definition moved into src/anon/unit_001e8ac8.cpp
+void pppMatrixYXZ(u8* base, u32 unused, u8* desc);  // 0x001eac28: definition moved into src/anon/unit_001e8ac8.cpp
+void pppMatrixLoop(u8* base, u32 unused, u8* desc);  // 0x001efe48: definition moved into src/anon/unit_001ef780.cpp
+void pppMatrixLoopYZX(u8* base, u32 unused, u8* desc);  // 0x001f0f90: definition moved into src/anon/unit_001f0cd8.cpp
+void pppMatrixLoopZXY(u8* base, u32 unused, u8* desc);  // 0x001f1078: definition moved into src/anon/unit_001f0cd8.cpp
+void pppMatrixLoopZYX(u8* base, u32 unused, u8* desc);  // 0x001f1160: definition moved into src/anon/unit_001f0cd8.cpp
 
 extern u8 D_0035eae8;
 struct Sub6_247 { u32 a, b, c, d, e, f; };
@@ -36,7 +36,7 @@ struct Obj237 {
     u32 g[14];
 };
 // Constructor: vtable, clear every field and seven flag bits.
-void func_00237068(Obj237* o);  // 0x00237068: definition moved into src/anon/unit_00237068.cpp
+void YI__SPRITE__Init(Obj237* o);  // 0x00237068: definition moved into src/anon/unit_00237068.cpp
 
 u32 func_002bc988(void*) asm("_Z13func_002bc988Pv");
 s32 func_002bc9d8(u8*, u32);

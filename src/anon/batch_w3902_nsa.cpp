@@ -15,6 +15,6 @@ u16* func_001a8110(u16*);
 // Sorts the object's (x, y) id pairs by the order in which the ids appear in
 // the func_001a8110 list. Reusing v for the func_00257070 result gives v the
 // v0 preference; the explicit goto reproduces the original's jump threading.
-void func_0026b5a0(s32 arg);  // 0x0026b5a0: definition moved into src/anon/unit_0026a900.cpp
+void Tz__CmEquip__SortItem(s32 arg);  // 0x0026b5a0: definition moved into src/anon/unit_0026a900.cpp
 
 }

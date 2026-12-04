@@ -10,7 +10,7 @@ u32* func_00177860(W231Q*);
 s32 YS__OBJ__is_exist(W231Q*);
 u32 func_00154b40(u32, u32);
 
-void func_0019cb48(W231S* s);  // 0x0019cb48: definition moved into src/anon/unit_0019ba60.cpp
+void YS__LOCKON__libra(W231S* s);  // 0x0019cb48: definition moved into src/anon/unit_0019ba60.cpp
 
 s64 __udivdi3(s64, s64);
 extern u32 D_003638d0;

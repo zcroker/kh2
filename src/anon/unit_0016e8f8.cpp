@@ -240,20 +240,20 @@ void func_001aea00(void*, W1634CharaData*, void*, f32) asm("func_001aea00");
 void func_001b1d60(void*, W1634CharaData*, void*, f32) asm("func_001b1d60");
 void YS__SAVEPOINT__SAVEPOINT(void*, W1634CharaData*, void*, f32) asm("YS__SAVEPOINT__SAVEPOINT");
 void YS__BTLNPC__BTLNPC(void*, W1634CharaData*, void*, f32) asm("YS__BTLNPC__BTLNPC");
-void func_001a8618(void*, W1634CharaData*, void*, f32) asm("func_001a8618");
+void YS__TREASURE_BOX__TREASURE_BOX(void*, W1634CharaData*, void*, f32) asm("YS__TREASURE_BOX__TREASURE_BOX");
 void func_001aeb40(void*, W1634CharaData*, void*, f32) asm("func_001aeb40");
 void func_001b20a0(void*, W1634CharaData*, void*, f32) asm("func_001b20a0");
 void YS__FIELDOBJ__FIELDOBJ(void*, W1634CharaData*, void*, f32) asm("YS__FIELDOBJ__FIELDOBJ");
 void func_0018aba0(void*, W1634CharaData*, s32, void*, f32) asm("func_0018aba0");
 void* Ti__MGObj__create(W1634CharaData*, void*, f32) asm("Ti__MGObj__create");
 void* worldmap__Obj__appear(W1634CharaData*, void*, f32) asm("worldmap__Obj__appear");
-void func_001bf270(void*, W1634CharaData*, void*, s32, f32) asm("func_001bf270");
+void YS__PRIZEBOX__PRIZEBOX(void*, W1634CharaData*, void*, s32, f32) asm("YS__PRIZEBOX__PRIZEBOX");
 void YS__SUMMON__SUMMON(void*, W1634CharaData*, void*, f32) asm("YS__SUMMON__SUMMON");
 void func_001c2338(void*, W1634CharaData*, void*, f32) asm("func_001c2338");
 void func_001c4120(void*, W1634CharaData*, void*, f32) asm("func_001c4120");
 void* YS__MASSOBJ__Create(W1634CharaData*, void*, f32) asm("YS__MASSOBJ__Create");
 void func_001c2ce8(void*, W1634CharaData*, void*, f32) asm("func_001c2ce8");
-void func_001d9ef0(void*, W1634CharaData*, void*, f32) asm("func_001d9ef0");
+void YS__JIGSAWPIECE__JIGSAWPIECE(void*, W1634CharaData*, void*, f32) asm("YS__JIGSAWPIECE__JIGSAWPIECE");
 typedef void (*W1634Ctor)(void*, W1634CharaData*, void*, f32);
 template <W1634Ctor F, u32 SZ>
 static inline void* W1634New(W1634CharaData* cd, void* pos, f32 rot) {
@@ -276,7 +276,7 @@ static inline __attribute__((always_inline)) void* W1634Create(W1634CharaData* c
     case 9:
         return (void*)W1634New<YS__BTLNPC__BTLNPC, 0xaf0>(cd, pos, rot);
     case 10:
-        return (void*)W1634New<func_001a8618, 0xa00>(cd, pos, rot);
+        return (void*)W1634New<YS__TREASURE_BOX__TREASURE_BOX, 0xa00>(cd, pos, rot);
     case 12:
         return (void*)W1634New<func_001aeb40, 0xb00>(cd, pos, rot);
     case 13:
@@ -290,7 +290,7 @@ static inline __attribute__((always_inline)) void* W1634Create(W1634CharaData* c
     case 17:
         return (void*)worldmap__Obj__appear(cd, pos, rot);
     case 18:
-        { void* p = W1634_AREA_Alloc(0x9f0); func_001bf270(p, cd, pos, 0, 1.0f); return p; }
+        { void* p = W1634_AREA_Alloc(0x9f0); YS__PRIZEBOX__PRIZEBOX(p, cd, pos, 0, 1.0f); return p; }
     case 19:
         return (void*)W1634New<YS__SUMMON__SUMMON, 0xd00>(cd, pos, rot);
     case 20:
@@ -302,7 +302,7 @@ static inline __attribute__((always_inline)) void* W1634Create(W1634CharaData* c
     case 23:
         return (void*)W1634New<func_001c2ce8, 0xaf0>(cd, pos, rot);
     case 24:
-        return (void*)W1634New<func_001d9ef0, 0xa00>(cd, pos, rot);
+        return (void*)W1634New<YS__JIGSAWPIECE__JIGSAWPIECE, 0xa00>(cd, pos, rot);
     case 14:                                                                                     
         return (void*)W1634New<YS__FIELDOBJ__FIELDOBJ, 0xaf0>(cd, pos, rot);
     }

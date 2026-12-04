@@ -25,22 +25,22 @@ struct H16 { u8 pad0[6]; s16 count; u8 pad8[8]; E24 e[1]; };
 struct Sub8 { s16 a; u16 b; u32 off; };
 struct Out14 { u16 v[5]; s16 z; u8 fl; u8 en; };
 H16* func_00263ea8(void) asm("func_00263ea8");
-void func_00263eb8(H16*) asm("func_00263eb8");
+void Tz__IShopInfo__ChkData(H16*) asm("Tz__IShopInfo__ChkData");
 u32 func_001a6d08(s32) asm("func_001a6d08");
-void func_001a6c90(s32) asm("func_001a6c90");
-void func_002641c8(Out14*, u8*, u32, u32) asm("func_002641c8");
+void YS__MENUFLAG__Set(s32) asm("YS__MENUFLAG__Set");
+void Tz__IShopInfo__AddItemData(Out14*, u8*, u32, u32) asm("Tz__IShopInfo__AddItemData");
 void func_002640a8(s32 a0, u16 a1, Out14* a2) asm("func_002640a8");
 /*TARGET 00263ee0*/
 void Tz__IShopInfo__GetShopTbl(s32 a0, Out14* o) asm("Tz__IShopInfo__GetShopTbl");
 void Tz__IShopInfo__GetShopTbl(s32 a0, Out14* o) {
     s32 i;
     H16* h = func_00263ea8();
-    func_00263eb8(h);
+    Tz__IShopInfo__ChkData(h);
     E24* e = h->e;
     for (i = 0; i < h->count; i++, e++) {
         if (e->id == a0) {
             Sub8* s = (Sub8*)((u8*)h + e->off);
-            if (!func_001a6d08(e->k)) func_001a6c90(e->k);
+            if (!func_001a6d08(e->k)) YS__MENUFLAG__Set(e->k);
             o->v[0] = e->v[0];
             o->v[1] = e->v[1];
             o->v[2] = e->v[2];
@@ -56,7 +56,7 @@ void Tz__IShopInfo__GetShopTbl(s32 a0, Out14* o) {
             s32 j;
             for (j = 0; j < e->n; j++, s++) {
                 bool neg = s->a < 0;
-                if (neg || func_001a6d08(s->a)) func_002641c8(o, (u8*)h + s->off, s->b, 31);
+                if (neg || func_001a6d08(s->a)) Tz__IShopInfo__AddItemData(o, (u8*)h + s->off, s->b, 31);
             }
             break;
         }

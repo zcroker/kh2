@@ -214,20 +214,20 @@ struct DA { u8 pad[0x10]; E24* e; u8 p1[4]; G8* g; };
 struct DB { u8 pad[0x90]; s32 base; };
 extern DA* D_01d9e6e4 asm("D_01d9e6e4");
 extern DB* D_01d9e6e8 asm("D_01d9e6e8");
-s32 func_00222568() asm("func_00222568");
+s32 KeVu0RndI() asm("KeVu0RndI");
 typedef void (*CB)(s32, s32, s32);
 /*TARGET 0021ee48*/
-void func_0021ee48(s32 a0, s32 a1, CB cb, u16* pidx, s16 gi, u8 rnd, u8 cnt) asm("func_0021ee48");
-void func_0021ee48(s32 a0, s32 a1, CB cb, u16* pidx, s16 gi, u8 rnd, u8 cnt) {
+void KeBornRnd2(s32 a0, s32 a1, CB cb, u16* pidx, s16 gi, u8 rnd, u8 cnt) asm("KeBornRnd2");
+void KeBornRnd2(s32 a0, s32 a1, CB cb, u16* pidx, s16 gi, u8 rnd, u8 cnt) {
     G8* g = &D_01d9e6e4->g[gi];
     s32 base = D_01d9e6e8->base;
     s32 i;
     if (base == 0) base = D_01d9e6e4->e[g->a].base;
-    if (rnd) i = func_00222568() % g->n;
+    if (rnd) i = KeVu0RndI() % g->n;
     else i = *pidx;
     while (cnt != 0) {
         cb(a0, a1, base + g->list[i++] * 6);
-        if (rnd) i = func_00222568() % g->n;
+        if (rnd) i = KeVu0RndI() % g->n;
         else if (i >= g->n) i = 0;
         cnt--;
     }
@@ -337,8 +337,8 @@ void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]) asm("sceVu0MulMatrix");
 f32 func_002229a0(f32*) asm("func_002229a0");
 f32 func_002229d8(f32*) asm("func_002229d8");
 /*TARGET 0021f0d8*/
-void func_0021f0d8(ArgF0d8* a) asm("func_0021f0d8");
-void func_0021f0d8(ArgF0d8* a)
+void KeLnsLp_Update(ArgF0d8* a) asm("KeLnsLp_Update");
+void KeLnsLp_Update(ArgF0d8* a)
 {
     f32 m[4][4];
     f32 l[4][4];
@@ -462,8 +462,8 @@ namespace n0021f5d8 {
 void sceVu0UnitMatrix(void*) asm("sceVu0UnitMatrix");
 extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 /*TARGET 0021f5d8*/
-void func_0021f5d8(u8* p) asm("func_0021f5d8");
-void func_0021f5d8(u8* p) {
+void KeLnsLp_Init(u8* p) asm("KeLnsLp_Init");
+void KeLnsLp_Init(u8* p) {
     D_01d9e6e0[168] = 2;
     sceVu0UnitMatrix(p + 64);  // vu_store_w_splat
     *(f32*)(p + 172) = 1.0f;
@@ -487,10 +487,10 @@ extern u8 D_01d9e360 asm("D_01d9e360");
 extern M21f620 D_01d9e840 asm("D_01d9e840");
 /*TARGET 0021f620*/
 /* Draw a strip of sprites along a line: per entry, step the position, fade the alpha
-   and scale the sprite matrix, then submit it (sibling of func_0021fa28). */
+   and scale the sprite matrix, then submit it (sibling of KeLnsArnd_Draw). */
 void func_0021f620(A21f620* a, s32 id) asm("func_0021f620");
 /* Draw a strip of sprites along a line: per entry, step the position, fade the alpha
-   and scale the sprite matrix, then submit it (sibling of func_0021fa28). */
+   and scale the sprite matrix, then submit it (sibling of KeLnsArnd_Draw). */
 void func_0021f620(A21f620* a, s32 id) {
     M21f620 m;
     M21f620 w;
@@ -588,11 +588,11 @@ void func_0021f908(U6_OscSet* s, u32 a, u32 seed) {
 
 // 0021fa10 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0021fa10 {
-void func_0021fa10(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0021fa10jjjjjjjj");
+void KeLnsClm_Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13KeLnsClm_Initjjjjjjjj");
 extern u8 D_01d9e360 asm("D_01d9e360");
 /*TARGET 0021fa10*/
-void func_0021fa10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0021fa10jjjjjjjj");
-void func_0021fa10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void KeLnsClm_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13KeLnsClm_Initjjjjjjjj");
+void KeLnsClm_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_01d9e360;
     *(u32*)((u32)r4 + (s32)(4)) = 0u;
@@ -617,8 +617,8 @@ void func_0021f060(W1652S21fa28*) asm("func_0021f060");
 extern u8 D_01d9e360 asm("D_01d9e360");
 extern W1652M21fa28 D_01d9e840 asm("D_01d9e840");
 /*TARGET 0021fa28*/
-void func_0021fa28(W1652A21fa28* a, s32 id) asm("func_0021fa28");
-void func_0021fa28(W1652A21fa28* a, s32 id) {
+void KeLnsArnd_Draw(W1652A21fa28* a, s32 id) asm("KeLnsArnd_Draw");
+void KeLnsArnd_Draw(W1652A21fa28* a, s32 id) {
     W1652M21fa28 m;
     W1652S21fa28 st;
     W1652H21fa28* h;
@@ -658,11 +658,11 @@ void func_0021fa28(W1652A21fa28* a, s32 id) {
 
 // 0021fbc0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0021fbc0 {
-void func_0021fbc0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0021fbc0jjjjjjjj");
+void KeLnsArnd_Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z14KeLnsArnd_Initjjjjjjjj");
 extern u8 D_01d9e360 asm("D_01d9e360");
 /*TARGET 0021fbc0*/
-void func_0021fbc0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0021fbc0jjjjjjjj");
-void func_0021fbc0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void KeLnsArnd_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z14KeLnsArnd_Initjjjjjjjj");
+void KeLnsArnd_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_01d9e360;
     *(u32*)((u32)r4 + (s32)(4)) = 0u;
@@ -713,9 +713,9 @@ void func_0021efc0(DrawReq*) asm("func_0021efc0");
 void func_0021f060(DrawReq*) asm("func_0021f060");
 /*TARGET 0021fbd8*/
 // Builds a billboard matrix from the model rows (scaled by size/length) and queues the draw request.
-void func_0021fbd8(DrawArg* a, u32 id) asm("func_0021fbd8");
+void KeLnsCrn_Draw(DrawArg* a, u32 id) asm("KeLnsCrn_Draw");
 // Builds a billboard matrix from the model rows (scaled by size/length) and queues the draw request.
-void func_0021fbd8(DrawArg* a, u32 id) {
+void KeLnsCrn_Draw(DrawArg* a, u32 id) {
     M4r m;
     DrawReq req;
     DrawSrc* src = a->src;
@@ -761,8 +761,8 @@ void func_0021fbd8(DrawArg* a, u32 id) {
 namespace n0021fe08 {
 u32 func_0021efa8(u32, u32, u32, u32) asm("_Z13func_0021efa8jjjj");
 /*TARGET 0021fe08*/
-u32 func_0021fe08(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0021fe08jjjj");
-u32 func_0021fe08(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 KeLnsCrn_SetShp(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15KeLnsCrn_SetShpjjjj");
+u32 KeLnsCrn_SetShp(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)(a0) + 4u) = (u32)(a1);
     return func_0021efa8(((u32)(a0) + 8u), a1, a2, a3);
 }
@@ -770,11 +770,11 @@ u32 func_0021fe08(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0021fe28 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0021fe28 {
-void func_0021fe28(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0021fe28jjjjjjjj");
+void KeLnsCrn_Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13KeLnsCrn_Initjjjjjjjj");
 extern u8 D_01d9e360 asm("D_01d9e360");
 /*TARGET 0021fe28*/
-void func_0021fe28(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0021fe28jjjjjjjj");
-void func_0021fe28(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void KeLnsCrn_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13KeLnsCrn_Initjjjjjjjj");
+void KeLnsCrn_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_01d9e360;
     *(u32*)((u32)r4 + (s32)(4)) = 0u;
@@ -823,8 +823,8 @@ void sceVu0MulMatrix(M4r*, void*, M4r*) asm("sceVu0MulMatrix");
 void func_0021efc0(DrawReq*) asm("func_0021efc0");
 void func_0021f060(DrawReq*) asm("func_0021f060");
 /*TARGET 0021fe40*/
-void func_0021fe40(DrawArg* a, u32 id) asm("func_0021fe40");
-void func_0021fe40(DrawArg* a, u32 id) {
+void KeLnsFls_Draw(DrawArg* a, u32 id) asm("KeLnsFls_Draw");
+void KeLnsFls_Draw(DrawArg* a, u32 id) {
     M4r m;
     DrawReq req;
     DrawSrc* src = a->src;
@@ -874,11 +874,11 @@ void func_0021fe40(DrawArg* a, u32 id) {
 
 // 00220070 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00220070 {
-void func_00220070(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00220070jjjjjjjj");
+void KeLnsFls_Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13KeLnsFls_Initjjjjjjjj");
 extern u8 D_01d9e360 asm("D_01d9e360");
 /*TARGET 00220070*/
-void func_00220070(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00220070jjjjjjjj");
-void func_00220070(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void KeLnsFls_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13KeLnsFls_Initjjjjjjjj");
+void KeLnsFls_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_01d9e360;
     *(u32*)((u32)r4 + (s32)(4)) = 0u;

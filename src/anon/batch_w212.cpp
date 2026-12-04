@@ -20,7 +20,7 @@ extern u32 D_00362c18;
 
 void func_0018f0b0(s32 a, s32 b);  // 0x0018f0b0: definition moved into src/anon/unit_0018d050.cpp
 
-void func_001bff88();  // 0x001bff88: definition moved into src/anon/unit_001bff88.cpp
+void YS__ATTACK_CHECK__Init();  // 0x001bff88: definition moved into src/anon/unit_001bff88.cpp
 
 u32 func_00244938(u32 x);  // 0x00244938: definition moved into src/anon/unit_00242478.cpp
 

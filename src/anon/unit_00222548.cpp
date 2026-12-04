@@ -26,11 +26,11 @@ namespace n00222568 {
 // 0x001702e0: definition moved into src/anon/unit_0016e8f8.cpp
 
 // VU0 random number in [0,1) scaled to 0..32767
-s32 func_00222568(void) asm("func_00222568");
+s32 KeVu0RndI(void) asm("KeVu0RndI");
 // 0x001702e0: definition moved into src/anon/unit_0016e8f8.cpp
 
 // VU0 random number in [0,1) scaled to 0..32767
-s32 func_00222568(void) {  // vu_const_5f_d
+s32 KeVu0RndI(void) {  // vu_const_5f_d
     f32 r;
     asm volatile("addi $8, $0, -1\n\tqmtc2 $8, $vf2\n\tvrxor R, $vf2x\n\tvitof0.x $vf2, $vf2\n\tvrnext.x $vf1, R\n\tvadd.x $vf1, $vf1, $vf2\n\tqmfc2 %0, $vf1" : "=r"(r) : : "$8");
     return (s32)(r * 32768.0f);
@@ -42,8 +42,8 @@ namespace n002225a8 {
 struct Ray_002225a8 { f32 ox, oy, oz, pad0; f32 dx, dy, dz, pad1; f32 r; f32 t; };
 f32 func_00222978(f32) asm("func_00222978");
 /*TARGET 002225a8*/
-s32 func_002225a8(Ray_002225a8* s) asm("func_002225a8");
-s32 func_002225a8(Ray_002225a8* s) {
+s32 KeVu0ItrsBallLine(Ray_002225a8* s) asm("KeVu0ItrsBallLine");
+s32 KeVu0ItrsBallLine(Ray_002225a8* s) {
     s32 ret = 0;
     f32 a = s->dx * s->dx + s->dy * s->dy + s->dz * s->dz;
     f32 b = s->dx * s->ox + s->dy * s->oy + s->dz * s->oz;
@@ -91,9 +91,9 @@ void func_002226a0(f32* d, f32* s) {
 namespace n002226b8 {
 /*TARGET 002226b8*/
 // VU0 macro: d.xyz = s.xyz.
-void func_002226b8(void* d, void* s) asm("func_002226b8");
+void KeVu0CopyVecXYZ(void* d, void* s) asm("KeVu0CopyVecXYZ");
 // VU0 macro: d.xyz = s.xyz.
-void func_002226b8(void* d, void* s) {  // vec3_copy
+void KeVu0CopyVecXYZ(void* d, void* s) {  // vec3_copy
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvmove.xyz $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder"
                  : : "r"(d), "r"(s) : "memory");
 }
@@ -131,9 +131,9 @@ void func_00222710(void* dst, void* a, void* b) {
 namespace n00222730 {
 /*TARGET 00222730*/
 // d.xyz = a.xyz - b.xyz (VU0 macro mode).
-void func_00222730(void* d, void* a, void* b) asm("func_00222730");
+void KeVu0SubVecXYZ(void* d, void* a, void* b) asm("KeVu0SubVecXYZ");
 // d.xyz = a.xyz - b.xyz (VU0 macro mode).
-void func_00222730(void* d, void* a, void* b) {
+void KeVu0SubVecXYZ(void* d, void* a, void* b) {
     asm volatile(".set noreorder\n\t"
                  "lqc2 $vf1, 0(%1)\n\t"
                  "lqc2 $vf2, 0(%2)\n\t"

@@ -56,12 +56,12 @@ extern u8* D_01d9e6e0;
 extern u8 D_01d9e360[];
 u8 func_001edb18(s32, f32);  // fix8_mul_e
 u16 func_001ee070(s32, f32);  // fix16_mul_e
-void func_001edb48(u8* a0, W283_Arg8* a1, u8* a2);  // 0x001edb48: definition moved into src/anon/unit_001ec098.cpp
-void func_001ee0a0(u8* a0, W283_Arg16* a1, u8* a2);  // 0x001ee0a0: definition moved into src/anon/unit_001ec098.cpp
+void pppRandCV(u8* a0, W283_Arg8* a1, u8* a2);  // 0x001edb48: definition moved into src/anon/unit_001ec098.cpp
+void pppRandHCV(u8* a0, W283_Arg16* a1, u8* a2);  // 0x001ee0a0: definition moved into src/anon/unit_001ec098.cpp
 
 extern f32 D_00349e14;
 void func_0023c598(void*) asm("_Z13func_0023c598Pv");
-void func_0023acd8(void*);
+void YI__SEQUENCE__Control(void*);
 s32 W283_GetPlayMode(void*) asm("_ZN2YI8SEQUENCE11GetPlayModeEv");
 void YI__LAYOUT__Control(W283_WT* p, u32, u32, u32) asm("_Z19YI__LAYOUT__Controljjjj");
 void YI__LAYOUT__Control(W283_WT* p, u32, u32, u32);  // 0x0023ca80: definition moved into src/anon/unit_0023c968.cpp
@@ -75,14 +75,14 @@ extern char* D_0035ec08;
 extern char D_003716e0[];
 extern char D_003716e8[];
 s32 strcmp(const char*, const char*);  // strcmp
-void func_00240118(char*, s32, s32);
+void Tz__MCard__GetFname(char*, s32, s32);
 s32 W283_GetFileTableMax(s32, s32) asm("_ZN2YI5MCARD15GetFileTableMaxEii");
-s32 func_00241a88(u8 a);  // 0x00241a88: definition moved into src/anon/unit_0023f5b8.cpp
+s32 Tz__MCard__CheckSystem(u8 a);  // 0x00241a88: definition moved into src/anon/unit_0023f5b8.cpp
 
 extern void* D_00361f60;
 W283_JCfg* W283_MGJump_config(void*) asm("_ZN2Ti6MGJump6configEv");
 W283_JTbl* func_002dd650(void*);
-W283_JObj* func_001cbeb8(W283_V4*, u32);
+W283_JObj* YS__PRIZE_PO__AppearForPO08(W283_V4*, u32);
 void Ti__MGJumpGimObj__appear_prize(void* self, W283_V4* pos);  // 0x002de500: definition moved into src/anon/unit_002de3c8.cpp
 
 void func_00190128(W283_Tgt*);

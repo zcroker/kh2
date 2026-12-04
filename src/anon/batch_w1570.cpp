@@ -22,5 +22,5 @@ f32 func_001ed130(f32, f32);
 extern s32 D_01d9ea9c;
 extern u8* D_01d9e6e0;
 extern f32 D_01d9e360[];
-void func_001ed140(u8* p, A1ed140* __restrict a, B1ed140* b);  // 0x001ed140: definition moved into src/anon/unit_001ec098.cpp
+void pppRandFV(u8* p, A1ed140* __restrict a, B1ed140* b);  // 0x001ed140: definition moved into src/anon/unit_001ec098.cpp
 }

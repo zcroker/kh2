@@ -6,9 +6,9 @@ struct R6148 { u8 pad[4]; s32 f4; };
 extern "C" {
 extern St6148* D_01d9e6e0;
 extern u8* D_01d9e6e8;
-R6148* func_001e7a98(St6148*, u8*);
+R6148* pppCreatePObject(St6148*, u8*);
 void sceVu0ApplyMatrix(void*, void*, void*);
-void func_002226b8(void*, void*);
+void KeVu0CopyVecXYZ(void*, void*);
 void sceVu0SubVector(void*, void*, void*);
 void sceVu0Normalize(void*, void*);
 void sceVu0ScaleVector(void*, void*, f32);

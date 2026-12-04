@@ -41,24 +41,24 @@ void* YS__OBJ__Each(void*) asm("_Z13YS__OBJ__Eachjjjj");
 void* obj_get_serial(void*) asm("_ZN2YS3OBJ10get_serialEv");
 void YS__OBJ__is_exist(void*) asm("_Z17YS__OBJ__is_existjjjj");
 void party_use_mp(void*) asm("_ZN2YS5PARTY6use_mpEv");
-void* func_001cd7a8(void*);
+void* YS__PRIORITYTARGET__set(void*);
 void target_set_obj(void*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 void cache_free(void*) asm("_ZN2YS10CACHE_BUFF4FreeEPv");
 void func_00192028(s32);
 void func_00198dc0(void*);
-void func_0019aec0(void*, u8);
+void YS__UNIT_GROUP__check_levelup(void*, u8);
 s32 YS__PLAYER__is_changing(void*);
 void* sheet_ctor(void*) asm("_ZN2YS5SHEETC1Ev");
-void* func_001db5a8(void*);
-void func_001a0ee0(void*, void*);
+void* YS__ENEMYPARAM__Get(void*);
+void YS__SHEET__set(void*, void*);
 void func_00239700(void*);
-void* func_001ab810(void);  // get_global_1c7cec0
+void* YS__FONT__GetSequence(void);  // get_global_1c7cec0
 void* font_get_image(void) asm("_ZN2YS4FONT8GetImageEv");
 void YI__SEQUENCE__Init(void*, void*, void*);
 s32 obj_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
 void* friend_get(s32) asm("_ZN2YS6FRIEND3GetEi");
 s32 obj_is_leave(void*) asm("_ZN2YS3OBJ8is_leaveEv");
-s32 func_001ca448(void*);  // type_is_16_44_161
+s32 YS__ACTION_LIGHTCYCLE__IsRun(void*);  // type_is_16_44_161
 s32 mission_is_exec(void) asm("_ZN2YS7MISSION6IsExecEv");
 s32 mission_get_count(s32) asm("_ZN2YS7MISSION8GetCountEi");
 void func_00177dc8(void*, void*, s32, void*, void*);
@@ -69,7 +69,7 @@ u8* minigame_get_score(s32) asm("_ZN2YS8MINIGAME8GetScoreEi");
 s32 jiminy_is_full_open(void) asm("_ZN2Tz6Jiminy10isFullOpenEv");
 s32 select_get_current(void*) asm("_ZN2Tz6Select10GetCurrentEv");
 s32 menuflag_check(s32) asm("_ZN2YS8MENUFLAG5CheckEi");
-void func_001a6c90(s32);  // set_bit_in_array_b
+void YS__MENUFLAG__Set(s32);  // set_bit_in_array_b
 bool u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 bool select_is_created(...) asm("_ZN2Tz6Select9isCreatedEz");
 s32 seq_get_loop_mode(void*, s32) asm("_ZN2YI8SEQUENCE11GetLoopModeEi");
@@ -161,9 +161,9 @@ void YS__TARGET__SetBeforePlayer(void* t, u8* o);  // 0x00190a28: definition mov
 
 // 00198b88: moved to src/anon/unit_00198b88.cpp
 
-void func_0019ae60(u8* p);  // 0x0019ae60: definition moved into src/anon/unit_00199688.cpp
+void YS__UNIT_GROUP__levelup(u8* p);  // 0x0019ae60: definition moved into src/anon/unit_00199688.cpp
 
-s32 func_0019bf00(u8* o);  // 0x0019bf00: definition moved into src/anon/unit_0019ba60.cpp
+s32 YS__OBJ__is_battle_mode(u8* o);  // 0x0019bf00: definition moved into src/anon/unit_0019ba60.cpp
 
 void* func_001a1018(void* a);  // 0x001a1018: definition moved into src/anon/unit_0019fb70.cpp
 
@@ -172,16 +172,16 @@ void* func_001a1018(void* a);  // 0x001a1018: definition moved into src/anon/uni
 // 001bbb50: moved to src/yasui/libys/mission.cpp
 
 // 001c0ce8: moved to src/anon/unit_001c0638.cpp
-s32 func_001c0ce8(u8* o);
+s32 YS__OBJ__attach_parent_is_player(u8* o);
 
 // Returns 1 if either friend has left.
-s32 func_001c9df8(void);  // 0x001c9df8: definition moved into src/yasui/libys/sacrifice.cpp
+s32 YS__SACRIFICE__IsExec(void);  // 0x001c9df8: definition moved into src/yasui/libys/sacrifice.cpp
 
 s32 func_001cf560(u8* o);  // 0x001cf560: definition moved into src/anon/unit_001cf0b0.cpp
 
 s32 func_001cf998(void);  // 0x001cf998: definition moved into src/anon/unit_001cf0b0.cpp
 
-void func_001d1540(u8* o, void* a, void* b, void* c);  // 0x001d1540: definition moved into src/anon/unit_001d14e0.cpp
+void YS__LMPLAYER__LMPLAYER(u8* o, void* a, void* b, void* c);  // 0x001d1540: definition moved into src/anon/unit_001d14e0.cpp
 
 u8* func_001d7ec8(s32 i);  // 0x001d7ec8: definition moved into src/anon/unit_001d7458.cpp
 
@@ -189,9 +189,9 @@ struct DEnt { u8 pad[64]; void* val; u8* info; u8 pad2[24]; DEnt* next; };
 struct DList { u8 pad[12]; DEnt* head; };
 
 // Returns the value of the entry (optionally of a type) following `prev`.
-void* func_001de4b0(DList* l, s32 type, void* prev);  // 0x001de4b0: definition moved into src/anon/unit_001ddcf0.cpp
+void* ryj__PAX__each_group(DList* l, s32 type, void* prev);  // 0x001de4b0: definition moved into src/anon/unit_001ddcf0.cpp
 
-u8 func_002007e0(u8* p, u8* q);  // 0x002007e0: definition moved into src/anon/unit_00200578.cpp
+u8 pppRyjDrawMatrixWorldNoRotCon(u8* p, u8* q);  // 0x002007e0: definition moved into src/anon/unit_00200578.cpp
 
 void func_002349e8(void);  // 0x002349e8: definition moved into src/anon/unit_002335e8.cpp
 

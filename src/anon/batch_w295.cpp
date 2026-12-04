@@ -8,7 +8,7 @@ extern s32 D_0035de20;
 s32 sa__EVENT__checkStart(s32);
 void ut_1c0d38(u32, u32, s32, s32) asm("_Z15YS__OBJ__attachjjjj");
 struct S { u8 pad[4]; s16 h4; u8 p6[2]; s16 h8; s16 h10; s16 h12; s16 h14; s16 h16; };
-void func_0022f018(S* s);  // 0x0022f018: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__set_attach_seq(S* s);  // 0x0022f018: definition moved into src/anon/unit_0022d358.cpp
 typedef void (*VF5)(void*);
 struct O408a { VF5* vt; u8 pad[404]; };
 struct O436a { VF5* vt; u8 pad[432]; };

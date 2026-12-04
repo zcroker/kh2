@@ -42,7 +42,7 @@ void func_002b01d8(void) asm("func_002b01d8");
 s32 func_00289310_f748(void* s) asm("func_00289310");
 s32 func_00276398(void) asm("func_00276398");
 // state_is_150
-void func_00275b60(void) asm("func_00275b60");
+void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32 a) asm("func_00287c90");
 void func_002b3b78_x5147(void) asm("func_002b3b78");
 s32 func_00287df0_f748(s32 a, s32 b, s32 c, void (*d)(void), s32 e) asm("func_00287df0");
@@ -95,7 +95,7 @@ void Tz__JmPuzzle__CtrlSel(void) {
     if (cur != -1 || func_00289310_f748(D_0035f200)) {
         if (!func_00276398()) {  // state_is_150
             Tz__Jiminy__SetParentSeqNum(0, 2);
-            func_00275b60();
+            Tz__Jiminy__SetLoopMainFrame();
         }
     }
     if (st == 0 && func_00276398()) func_00287c90(1);  // state_is_150
@@ -238,7 +238,7 @@ void func_00287cc0(s32) asm("func_00287cc0");
 extern s32 D_0035f200 asm("D_0035f200");
 // 0x002acc98: definition moved into src/anon/unit_002a99c8.cpp
 s32 func_00242848(s32) asm("func_00242848");
-s32 func_00275b60() asm("func_00275b60");
+s32 Tz__Jiminy__SetLoopMainFrame() asm("Tz__Jiminy__SetLoopMainFrame");
 s32 Tz__Jiminy__SetParentSeqNum(s32, s32) asm("Tz__Jiminy__SetParentSeqNum");
 s32 func_00276358() asm("func_00276358");
 s32 func_00276368() asm("func_00276368");
@@ -312,7 +312,7 @@ void func_002afe18(void) {
     func_002b24c8();
     if (f && !func_00276398()) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
-        func_00275b60();
+        Tz__Jiminy__SetLoopMainFrame();
     }
     if (st == 0 && func_00276398()) func_00287c90(1);
     if (!func_002b2d48()) f = 0;

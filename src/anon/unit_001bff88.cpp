@@ -22,8 +22,8 @@ extern u32 D_01d49328[8] asm("D_01d49328");
 extern u32 D_01d49348 asm("D_01d49348");
 extern u32 D_01d4934c asm("D_01d4934c");
 extern W212P D_01d49350 asm("D_01d49350");
-void func_001bff88() asm("func_001bff88");
-void func_001bff88() {
+void YS__ATTACK_CHECK__Init() asm("YS__ATTACK_CHECK__Init");
+void YS__ATTACK_CHECK__Init() {
     for (s32 i = 7; i >= 0; i--) D_01d49328[7 - i] = 0;
     D_01d4934c = 256;
     D_01d49348 = 0;
@@ -35,8 +35,8 @@ void func_001bff88() {
 namespace n001bffd8 {
 extern u32 D_01d49328[] asm("D_01d49328");
 extern s32 D_01d49348 asm("D_01d49348");
-u32 func_001bffd8(void) asm("func_001bffd8");
-u32 func_001bffd8(void) {
+u32 YS__ATTACK_CHECK__NewAttackId(void) asm("YS__ATTACK_CHECK__NewAttackId");
+u32 YS__ATTACK_CHECK__NewAttackId(void) {
     for (s32 i = 0; i < 256; i++) {
         s32 c = (D_01d49348 + 1) % 255;
         D_01d49348 = c;
@@ -55,8 +55,8 @@ u32 func_001bffd8(void) {
 // ---- 001c0058 from src/anon/tiny_auto80_solver.cpp
 namespace n001c0058 {
 extern u8 D_01d49328 asm("D_01d49328");
-void func_001c0058(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001c0058jjjjjjjj");
-void func_001c0058(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void YS__ATTACK_CHECK__FreeAttackId(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z30YS__ATTACK_CHECK__FreeAttackIdjjjjjjjj");
+void YS__ATTACK_CHECK__FreeAttackId(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = a0 >> 5;
     u32 base = (u32)&D_01d49328;
     idx <<= 2;
@@ -131,8 +131,8 @@ struct PoolI {
 } __attribute__((aligned(16)));
 struct L_001c0150 { u8* head; u8* tail; };
 extern L_001c0150 D_01d49350 asm("D_01d49350");
-void func_001c0150(u8* p, u32 a1) asm("func_001c0150");
-void func_001c0150(u8* p, u32 a1) {
+void YS__ATTACK_CHECK__ATTACK_CHECK(u8* p, u32 a1) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
+void YS__ATTACK_CHECK__ATTACK_CHECK(u8* p, u32 a1) {
     *(u32*)p = a1;
     for (s32 i = 0; i < 8; i++) ((u32*)(p + 4))[i] = 0;
     *(u32*)(p + 36) = 0;
@@ -187,8 +187,8 @@ u32 func_001c0248(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001c0268 from src/anon/batch_w8.cpp
 namespace n001c0268 {
-u32 func_001c0268(u32* bits, u8* o) asm("func_001c0268");
-u32 func_001c0268(u32* bits, u8* o) {
+u32 YS__ATTACK_CHECK__is_strike(u32* bits, u8* o) asm("YS__ATTACK_CHECK__is_strike");
+u32 YS__ATTACK_CHECK__is_strike(u32* bits, u8* o) {
     u32 b = *(u32*)(o + 28);
     bits += b >> 5;
     return (bits[1] & (1 << (b & 31))) == 0;
@@ -198,8 +198,8 @@ u32 func_001c0268(u32* bits, u8* o) {
 // ---- 001c0298 from src/anon/batch_w56.cpp
 namespace n001c0298 {
 inline bool is_kind_5_or_6(u8 v) { return (u8)(v - 5) < 2; }
-s32 func_001c0298(u8* a, u8* b) asm("func_001c0298");
-s32 func_001c0298(u8* a, u8* b)
+s32 YS__ATTACK_CHECK__is_hit(u8* a, u8* b) asm("YS__ATTACK_CHECK__is_hit");
+s32 YS__ATTACK_CHECK__is_hit(u8* a, u8* b)
 {
     if (is_kind_5_or_6(*(*(u8**)(b + 40) + 4))) return 1;
     u32 k = *(u32*)(b + 28);
@@ -214,16 +214,16 @@ s32 func_001c0298(u8* a, u8* b)
 
 // ---- 001c0320 from src/anon/batch_w84.cpp
 namespace n001c0320 {
-u8 func_001c0298(u8*, u8*, u8*) asm("func_001c0298");
-u8* func_0019fee8(u32, u32) asm("func_0019fee8");
-void func_001c0410(u8*, u8*, u8*) asm("func_001c0410");
+u8 YS__ATTACK_CHECK__is_hit(u8*, u8*, u8*) asm("YS__ATTACK_CHECK__is_hit");
+u8* YS__ATTACKPARAM__get_combo_param(u32, u32) asm("YS__ATTACKPARAM__get_combo_param");
+void YS__ATTACK_CHECK__hit_interval_attack(u8*, u8*, u8*) asm("YS__ATTACK_CHECK__hit_interval_attack");
 static inline void SetBit(u32* bits, u32 k) {
     u32* w = bits + (k >> 5);
     *w |= 1 << (k & 31);
 }
 u8* YS__ATTACK_CHECK__hit(u8* a, u8* b, u8* out) asm("YS__ATTACK_CHECK__hit");
 u8* YS__ATTACK_CHECK__hit(u8* a, u8* b, u8* out) {
-    u8 r = func_001c0298(a, b, out);
+    u8 r = YS__ATTACK_CHECK__is_hit(a, b, out);
     *out = r;
     if (r) {
         if (*(u32*)(b + 32) != *(u32*)(a + 36)) {
@@ -234,8 +234,8 @@ u8* YS__ATTACK_CHECK__hit(u8* a, u8* b, u8* out) {
         }
         if (*(u8**)a && (*(u32*)(*(u8**)a + 1416) & 4)) *(f32*)(a + 44) = 30.0f;
     }
-    u8* v = func_0019fee8(*(u32*)(b + 40), *(u32*)(a + 40));
-    if (*(u16*)(v + 38)) func_001c0410(a, b, v);
+    u8* v = YS__ATTACKPARAM__get_combo_param(*(u32*)(b + 40), *(u32*)(a + 40));
+    if (*(u16*)(v + 38)) YS__ATTACK_CHECK__hit_interval_attack(a, b, v);
     SetBit((u32*)(a + 4), *(u32*)(b + 28));
     return v;
 }
@@ -247,8 +247,8 @@ struct w1736_S1 { u8 pad[0x1c]; s32 x1c; };
 struct w1736_S2 { u8 pad[0x26]; union { u16 h26; u8 b; }; };
 struct w1736_E { s32 x30; f32 f34; };
 struct w1736_S0 { u8 pad[0x30]; w1736_E e[4]; };
-void func_001c0410(w1736_S0* a, w1736_S1* b, w1736_S2* c) asm("func_001c0410");
-void func_001c0410(w1736_S0* a, w1736_S1* b, w1736_S2* c) {
+void YS__ATTACK_CHECK__hit_interval_attack(w1736_S0* a, w1736_S1* b, w1736_S2* c) asm("YS__ATTACK_CHECK__hit_interval_attack");
+void YS__ATTACK_CHECK__hit_interval_attack(w1736_S0* a, w1736_S1* b, w1736_S2* c) {
     for (s32 i = 0; i < 4; i++) {
         if (a->e[i].x30 == 0) {
             a->e[i].x30 = b->x1c;
@@ -261,8 +261,8 @@ void func_001c0410(w1736_S0* a, w1736_S1* b, w1736_S2* c) {
 
 // ---- 001c0458 from src/anon/batch_w22.cpp
 namespace n001c0458 {
-void func_001c0458(u8* bits, u8* o) asm("func_001c0458");
-void func_001c0458(u8* bits, u8* o) {
+void YS__ATTACK_CHECK__unhit(u8* bits, u8* o) asm("YS__ATTACK_CHECK__unhit");
+void YS__ATTACK_CHECK__unhit(u8* bits, u8* o) {
     u32 i = *(u32*)(o + 28);
     u32* w = (u32*)(bits + 4);
     w += i >> 5;
@@ -277,8 +277,8 @@ struct U3_TmrSet { u32 f0; u32 bits[10]; f32 f44; U3_Tmr tm[4]; };
 extern union { f32 f; u32 u; } U3_D_00349e10_u asm("D_00349e10");
 extern f32 D_00349e10 asm("D_00349e10");
 s32 YS__BTLOBJ__is_damage_motion(u32) asm("YS__BTLOBJ__is_damage_motion");
-void func_001c0490(U3_TmrSet* s) asm("func_001c0490");
-void func_001c0490(U3_TmrSet* s) {
+void YS__ATTACK_CHECK__exec(U3_TmrSet* s) asm("YS__ATTACK_CHECK__exec");
+void YS__ATTACK_CHECK__exec(U3_TmrSet* s) {
     s32 i;
     if (s->f44 > 0.0f) {
         if (!s->f0 || !YS__BTLOBJ__is_damage_motion(s->f0)) s->f44 -= D_00349e10;
@@ -302,11 +302,11 @@ void func_001c0490(U3_TmrSet* s) {
 namespace n001c0560 {
 struct N80 { u8 _0[80]; N80* next; };
 extern N80* D_01d49350 asm("D_01d49350");
-void func_001c0490(N80*) asm("func_001c0490");
-void func_001c0560(void) asm("func_001c0560");
-void func_001c0560(void) {
+void YS__ATTACK_CHECK__exec(N80*) asm("YS__ATTACK_CHECK__exec");
+void YS__ATTACK_CHECK__Exec(void) asm("YS__ATTACK_CHECK__Exec");
+void YS__ATTACK_CHECK__Exec(void) {
     N80* n = 0;
-    while ((n = !n ? *(N80* volatile*)&D_01d49350 : n->next) != 0) func_001c0490(n);
+    while ((n = !n ? *(N80* volatile*)&D_01d49350 : n->next) != 0) YS__ATTACK_CHECK__exec(n);
 }
 }  // namespace n001c0560
 

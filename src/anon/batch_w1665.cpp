@@ -4,7 +4,7 @@ extern u32 D_0032ba80;
 extern u32 D_0035eeb0;
 void func_001e0fe0(void);  // 0x001e0fe0: definition moved into src/anon/unit_001e0cb8.cpp
 void func_001e1068(void);  // 0x001e1068: definition moved into src/anon/unit_001e0cb8.cpp
-u32 func_001e6cd0(u32 a);  // 0x001e6cd0: definition moved into src/anon/unit_001e0cb8.cpp
+u32 pppPartMngGetPos(u32 a);  // 0x001e6cd0: definition moved into src/anon/unit_001e0cb8.cpp
 void wt_2cebc0(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002cebc0jjjj");
 // 002cebc0: moved to src/taito/minigame_base.cpp (linked unit)
 void wt_2dcea8(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002dcea8jjjj");
@@ -22,5 +22,5 @@ u32 _Unwind_GetTextRelBase(u8* p);  // 0x00317138: definition moved into src/lib
 // 00104200: moved to src/common/gumibattle.cpp
 u8* func_001127a0(u8* p);  // 0x001127a0: definition moved into src/anon/unit_001117d8.cpp
 u8* func_0018c240(u8* p);  // 0x0018c240: definition moved into src/yasui/libys/npc.cpp
-void func_00253568(u32 a);  // 0x00253568: definition moved into src/anon/unit_002530c8.cpp
+void Tz__CampMenu__SetWorldMapType(u32 a);  // 0x00253568: definition moved into src/anon/unit_002530c8.cpp
 }

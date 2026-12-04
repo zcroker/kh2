@@ -47,9 +47,9 @@ void YS__NPC___OVR_initialize(W22P* p);  // 0x0018ad18: definition moved into sr
 
 void func_002373a8(W22Obj*);
 void func_00237680(W22Obj*, s32);
-void func_00237740(W22Obj*, f32, f32, f32);
-void func_00237a68(W22Obj*, f32, f32, f32);
-void func_00237ad8(W22Obj*, s32);
+void YI__SPRITE__SetRotate(W22Obj*, f32, f32, f32);
+void YI__SPRITE__SetScale(W22Obj*, f32, f32, f32);
+void YI__SPRITE__SetDrawZ(W22Obj*, s32);
 
 s32 func_00237280(W22Obj* o, W22Hdr* h, s32 a);  // 0x00237280: definition moved into src/anon/unit_00237068.cpp
 

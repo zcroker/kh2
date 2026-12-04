@@ -4,7 +4,7 @@ struct O171 { char p[0x7f8]; u32 fl; char q[0x30]; };
 struct A171 { O171* o; f32 f; };
 
 extern "C" {
-void func_001ad990(void* a, f32 b, f32 c, f32 d) asm("_Z13func_001ad990jfff");
+void YS__FADE__start(void* a, f32 b, f32 c, f32 d) asm("_Z15YS__FADE__startjfff");
 u32 func_002bc608(u32);
 void func_002b6f28(u32, u32, u32);
 void func_002eb9d8(u32, u32, u32, f32);

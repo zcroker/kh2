@@ -19,7 +19,7 @@ u32 func_001b7e68(...) asm("func_001b7e68");
 void func_001b8010(u32, u32, u32, u32, u32) asm("func_001b8010");
 void func_001b80d8(u32) asm("func_001b80d8");
 void func_001b7f30(u32) asm("func_001b7f30");
-void func_00237ad8(u32, u32) asm("func_00237ad8");
+void YI__SPRITE__SetDrawZ(u32, u32) asm("YI__SPRITE__SetDrawZ");
 void dk__Sprite__draw(u32) asm("dk__Sprite__draw");
 
 void func_00158088() asm("func_00158088");
@@ -44,7 +44,7 @@ void dk__GAUGE_ONE__draw(u32 a0) {
         u32 m = 0xfffffffd;
         u32 x = *(u32*)(p + 16);
         *(u32*)(p + 16) = x & m;
-        func_00237ad8(p, *(u32*)(s0 + 408));
+        YI__SPRITE__SetDrawZ(p, *(u32*)(s0 + 408));
     }
     return dk__Sprite__draw(s0);
 }

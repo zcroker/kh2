@@ -31,7 +31,7 @@ struct Box3w258 { f32 mn[3]; f32 mx[3]; };
 extern "C" {
 extern u8* D_0035f20c;
 void u_call4_00139d78(u8*) asm("_Z16u_call4_00139d78jjjj");
-s32 func_00259510(s32);
+s32 Tz__CmComm__GetPadIcon(s32);
 u8* u_tail4_00192048(s32) asm("_Z16u_tail4_00192048jjjj");
 void CmComm_FontIcon(s32, char*, bool) asm("_ZN2Tz6CmComm8FontIconEiPcb");
 s32 CmComm_GetIconMsgSize(void) asm("_ZN2Tz6CmComm14GetIconMsgSizeEv");

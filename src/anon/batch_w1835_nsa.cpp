@@ -16,7 +16,7 @@ extern W1835Slot D_01dad9c0[32];
 s32 sa__EVENT__checkStart(s16);
 s32 sa__EVENT__isJumpMode(s16);
 W1835VObj* func_001050d8(s32);
-void func_001ac8b0(W1835VObj*, s16);
+void YS__WINDOW_CREDIT__WINDOW_CREDIT(W1835VObj*, s16);
 void func_001ac7c8(W1835VObj*, W1835VObj*);
 
 /* lq/sq 128-bit copy: no C equivalent with this register. */
@@ -34,6 +34,6 @@ static inline f32 W1835RandF(f32 r) { return W1835Rnd() * r; }
 
 // 001a7a48: moved to src/yasui/libys/bg.cpp
 
-void func_0022d880(W1835Req* a);  // 0x0022d880: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__set_bin_seq_mes(W1835Req* a);  // 0x0022d880: definition moved into src/anon/unit_0022d358.cpp
 
 }

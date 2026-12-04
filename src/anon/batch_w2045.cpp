@@ -6,13 +6,13 @@ s32 func_001818e8();
 u8* YS__COMMAND_ELEM__Get(u16);
 void func_001bc720(void*);
 void func_001bc730(u8*, s32);
-void func_001bcc28(u8*);
+void YS__COMMAND_MENU__exec_shortcut(u8*);
 s32 YS__COMMAND_MENU__check_close(u8*);
 void func_001bce00(u8*);
 s32 func_001bcf18(void*);
 s32 YS__COMMAND_MENU__is_shortcut_menu(void*);
-void func_001bd5b0(void*, s32, s32);
-void func_001bd618(void*, s32);
+void YS__PLAYER_COMMAND__open(void*, s32, s32);
+void YS__PLAYER_COMMAND__close(void*, s32);
 void YS__PLAYER_COMMAND__decide(void*);
 void func_002ba2e8(s32, s32);
 }
@@ -51,17 +51,17 @@ s32 func_001dc790(W2045_Obj*);
 s32 func_001dc9d0(W2045_Obj*);
 s32 func_001dc9e0(W2045_Obj*);
 void func_001dca70(W2045_Obj*);
-void func_001dcae0(W2045_Obj*);
-s32 func_001dcc60(W2045_Obj*);
+void ryj__EFFECT__fade(W2045_Obj*);
+s32 ryj__EFFECT__is_draw(W2045_Obj*);
 s32 func_001dccc8(W2045_Obj*, u8);
 void func_001e2c70(s32, s32);
-void func_001e3330(s32);
+void pppSetUp(s32);
 void func_001e6250(void);
-s32 func_001e6280(s32, s32);
+s32 pppPartCalc(s32, s32);
 void func_001e65c8(void);
 void pppDeleteMng(s32);
-void func_001e6ed8(W2045_M44*, s32, W2045_V4*, W2045_V4*);
-void func_001e7008(f32);
+void pppSetPartMatrix(W2045_M44*, s32, W2045_V4*, W2045_V4*);
+void pppSetFrameTime(f32);
 extern f32 D_00349e10;
 extern W2045_Obj* D_00352ae0;
 extern u8 D_00352b00[];
@@ -88,10 +88,10 @@ static inline f32 w2045_norm(W2045_V4b* v) {
 extern "C" {
 
 // ---- 0x1bc9e8 ----
-s32 func_001bc9e8(u8* p);  // 0x001bc9e8: definition moved into src/anon/unit_001bc568.cpp
+s32 YS__COMMAND_MENU__exec(u8* p);  // 0x001bc9e8: definition moved into src/anon/unit_001bc568.cpp
 
 // ---- 0x1dd320 (VU0 matrix multiply asm) ----
-void func_001dd320(s32 a0, W2045_Arg1* a1, u8 a2);  // 0x001dd320: definition moved into src/anon/unit_001dd2b8.cpp
+void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2);  // 0x001dd320: definition moved into src/anon/unit_001dd2b8.cpp
 
 // ---- 0x2d62d0 (VU0 normalize asm, lq/sq copy) ----
 void Ti__Path__search_near_point_from_pre_point_nocycle(W2045_Self* self);  // 0x002d62d0: definition moved into src/anon/unit_002d62d0.cpp

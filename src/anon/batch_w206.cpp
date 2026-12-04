@@ -20,6 +20,6 @@ M1702e0* ctarget_001702e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16ctarget_00170
 M1702e0* ctarget_001702e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001702e0: definition moved into src/anon/unit_0016e8f8.cpp
 
 // VU0 random number in [0,1) scaled to 0..32767
-s32 func_00222568(void);  // 0x00222568: definition moved into src/anon/unit_00222548.cpp
+s32 KeVu0RndI(void);  // 0x00222568: definition moved into src/anon/unit_00222548.cpp
 
 }

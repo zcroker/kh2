@@ -16,15 +16,15 @@ s32 func_002570a0(s32) asm("func_002570a0");
 void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
 s32 func_001058e8(void) asm("func_001058e8");
 u8* YS__SAVERAM_BATTLE__get_formram(s32, s32) asm("YS__SAVERAM_BATTLE__get_formram");
-u8* func_001a80c8(u16) asm("func_001a80c8");
+u8* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 extern s32 D_0035f01c asm("D_0035f01c");
 typedef struct Ent { u16 id; s8 on; s8 slot; s8 col; s8 x11; s8 x12; s8 kind; } Ent;
 typedef struct Tbl { s16 mask; u8 pad[5]; s8 n; u8 pad2[4]; Ent e[1]; } Tbl;
 extern Tbl* D_0035f230 asm("D_0035f230");
 typedef struct Rows { u8 pad[0x5F0]; u16 r[1][48]; } Rows;
 /*TARGET 002793b0*/
-void func_002793b0(void) asm("func_002793b0");
-void func_002793b0(void) {
+void Tz__CmAbility__GetFormAbilityInfo(void) asm("Tz__CmAbility__GetFormAbilityInfo");
+void Tz__CmAbility__GetFormAbilityInfo(void) {
     u8* base = func_002859a0();
     s32 h;
     if (func_00287bc0() == 15) h = func_0028b040(D_0035f01c);
@@ -53,7 +53,7 @@ void func_002793b0(void) {
             D_0035f230->e[c].id = ((u16*)(p + 8))[i] & 0x7FFF;
             D_0035f230->e[c].on = ((u16*)(p + 8))[i] >> 15;
             D_0035f230->e[c].slot = i;
-            switch (func_001a80c8(D_0035f230->e[c].id)[6]) {
+            switch (YS__ITEM_TABLE__Get(D_0035f230->e[c].id)[6]) {
             case 0: D_0035f230->e[c].col = 2; break;
             case 1: case 2: D_0035f230->e[c].col = 0; break;
             case 3: D_0035f230->e[c].col = 1; break;
@@ -87,7 +87,7 @@ s32 func_0028b040(s32) asm("func_0028b040");
 s32 func_002570a0(s32) asm("func_002570a0");
 void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
 Obj* func_00281180(s32, s32) asm("func_00281180");
-s32 func_001a80c8(s32) asm("func_001a80c8");
+s32 YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 Item* YS__ITEM_TABLE__get_param(s32) asm("YS__ITEM_TABLE__get_param");
 s32 func_00281388(s32) asm("func_00281388");
 s32 func_002814b0(s32) asm("func_002814b0");
@@ -103,8 +103,8 @@ static inline void addEnt(s32 n, s32 id) {
     D_0035f230.p->ent[n].f = -1;
 }
 /*TARGET 00279620*/
-void func_00279620(void) asm("func_00279620");
-void func_00279620(void) {
+void Tz__CmAbility__GetWeaponAbilityInfo(void) asm("Tz__CmAbility__GetWeaponAbilityInfo");
+void Tz__CmAbility__GetWeaponAbilityInfo(void) {
     s32 kind;
     s32 idx;
     s32 h;
@@ -114,10 +114,10 @@ void func_00279620(void) {
     func_0027aed8(h, &kind, &idx);
     Obj* o = func_00281180(D_0035f010, kind ? 0 : idx);
     s32 n = D_0035f230.p->count;
-    s32 it = func_001a80c8(o->sub->id);
+    s32 it = YS__ITEM_TABLE__Get(o->sub->id);
     if (YS__ITEM_TABLE__get_param(it)->next) {
         it = YS__ITEM_TABLE__get_param(it)->next;
-        func_001a80c8(it);
+        YS__ITEM_TABLE__Get(it);
         addEnt(n, it);
         n++;
     }
@@ -132,10 +132,10 @@ void func_00279620(void) {
             c++;
         }
         if (func_00281388(sel)) {
-            it = func_001a80c8(func_002814b0(sel));
+            it = YS__ITEM_TABLE__Get(func_002814b0(sel));
             if (YS__ITEM_TABLE__get_param(it)->next) {
                 it = YS__ITEM_TABLE__get_param(it)->next;
-                func_001a80c8(it);
+                YS__ITEM_TABLE__Get(it);
                 addEnt(n, it);
                 n++;
             }
@@ -155,7 +155,7 @@ s32 func_0028b040(s32) asm("func_0028b040");
 s32 func_002570a0(s32) asm("func_002570a0");
 void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
 u8* func_00281180(s32, s32) asm("func_00281180");
-u8* func_001a80c8(u16) asm("func_001a80c8");
+u8* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 s32 func_001145b0(u16) asm("func_001145b0");
 /*TARGET 00279860*/
 void Tz__CmAbility__GetFriendAbilityAI(void) asm("Tz__CmAbility__GetFriendAbilityAI");
@@ -179,7 +179,7 @@ void Tz__CmAbility__GetFriendAbilityAI(void) {
     if (k != 0) {
         s32 base = *(s32*)(func_00281180(D_0035f010, k) + 0x244);
         for (i = 0; i < (s8)D_0035f230[7]; i++) {
-            if (func_001a80c8(*(u16*)(D_0035f230 + i * 8 + 0xc))[6] == 2) {
+            if (YS__ITEM_TABLE__Get(*(u16*)(D_0035f230 + i * 8 + 0xc))[6] == 2) {
                 v = func_001145b0(*(u16*)(D_0035f230 + i * 8 + 0xc));
                 D_0035f230[i * 8 + 0x12] = *(u8*)(v + base + 0xf5);
             }
@@ -196,8 +196,8 @@ struct W1589S { u8 pad[4]; u16 h4; u8 pad6; s8 n; u8 p8[4]; W1589En e[1]; };
 union W1589G { W1589S* p; void* v; u16 h; s8 c; };
 extern W1589G D_0035f230 asm("D_0035f230");
 /*TARGET 002799b0*/
-void func_002799b0(void) asm("func_002799b0");
-void func_002799b0(void)
+void Tz__CmAbility__CalcEquipAp(void) asm("Tz__CmAbility__CalcEquipAp");
+void Tz__CmAbility__CalcEquipAp(void)
 {
     s32 i;
     D_0035f230.p->h4 = 0;
@@ -345,14 +345,14 @@ void Tz__CmAbility__CreateTopList(void)
 // 00279ec8 (was src/anon/asm_00279ec8.s, whole asm until 2026-11-19)
 namespace n00279ec8 {
 u8* func_00257770(void) asm("func_00257770");
-void func_00279040(void) asm("func_00279040");
+void Tz__CmAbility__GetAbilityInfo(void) asm("Tz__CmAbility__GetAbilityInfo");
 void func_001398d0(s32) asm("func_001398d0");
 void func_00139858(s32) asm("func_00139858");
 void func_00138c10(s32, s32) asm("func_00138c10");
 s32 func_00259618(u16, s32, s32) asm("func_00259618");
 s32 func_002595b8(s32, s32, s32) asm("func_002595b8");
 s32 func_00257140(s32) asm("func_00257140");
-u8* func_00273180(s32, s32) asm("func_00273180");
+u8* Tz__CmCustom__GetFriendInfo(s32, s32) asm("Tz__CmCustom__GetFriendInfo");
 struct Ent { u16 id; s8 on; u8 p0; s8 col; u8 p1; s8 kind; u8 p2; };
 struct Tbl { u8 pad[7]; s8 n; u8 pad2[4]; Ent e[1]; };
 extern Tbl* D_0035f230 asm("D_0035f230");
@@ -360,14 +360,14 @@ extern s32 D_0035ef6c asm("D_0035ef6c");
 extern s16 D_00373e10[] asm("D_00373e10");
 
 static inline s32 colOf(s32 c) { return D_00373e10[c]; }
-static inline u8 k4(s32 k) { return func_00273180(4, k)[4]; }
+static inline u8 k4(s32 k) { return Tz__CmCustom__GetFriendInfo(4, k)[4]; }
 /*TARGET 00279ec8*/
-void func_00279ec8(void) asm("func_00279ec8");
-void func_00279ec8(void) {
+void Tz__CmAbility__UpdateTopList(void) asm("Tz__CmAbility__UpdateTopList");
+void Tz__CmAbility__UpdateTopList(void) {
     s32 o;
     s32 r = 0;
     u8* b = func_00257770();
-    func_00279040();
+    Tz__CmAbility__GetAbilityInfo();
     if (D_0035f230->n == 0) func_001398d0(100);
     else func_00139858(100);
     for (s32 j = 0; j < 20; j++) {

@@ -113,9 +113,9 @@ u32 func_001ab800(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001ab810 (from src/anon/tiny.cpp)
 namespace n001ab810 {
-u32 func_001ab810(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001ab810");
+u32 YS__FONT__GetSequence(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__FONT__GetSequence");
 extern u8 D_01c6cec0 asm("D_01c6cec0");
-u32 func_001ab810(u32 a0, u32 a1, u32 a2, u32 a3) {                       
+u32 YS__FONT__GetSequence(u32 a0, u32 a1, u32 a2, u32 a3) {                       
     (void)a0;
     (void)a1;
     (void)a2;
@@ -126,8 +126,8 @@ u32 func_001ab810(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001ab820 (from src/anon/auto80_199_queue.cpp)
 namespace n001ab820 {
-u32 func_001ab820(u32 a0) asm("func_001ab820");
-u32 func_001ab820(u32 a0) {
+u32 YS__FONT__get_space_width(u32 a0) asm("YS__FONT__get_space_width");
+u32 YS__FONT__get_space_width(u32 a0) {
     s32 v0 = func_00105c30();
     if ((v0 == 1) || (v0 == 8)) {
         s32 t = (s32)(((u32)*(u8*)(a0 + 0x10)) << 1);

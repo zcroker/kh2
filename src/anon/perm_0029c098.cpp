@@ -50,7 +50,7 @@ void func_0029e298(s32);
 void func_0029de18(void);
 s32 func_00289310(void *);
 s32 func_00276398(void);
-void func_00275b60(void);
+void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
 s32 func_00287df0(s32, s32, s32, void (*)(void), s32);
 s32 func_00242848(s32);

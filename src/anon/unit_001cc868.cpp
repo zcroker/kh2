@@ -23,13 +23,13 @@ static inline void vscale(W63Vec* d, const W63Vec* a, f32 s) {
 }
 struct W63Body { W63Vec pos; u8 pad[32]; W63Vec vel; };
 extern "C" {
-s32 func_001cc888(W63Body* b);
+s32 YS__PRIZE_CA__PhaseReturn(W63Body* b);
 s32 func_001cc868(W63Body* b) {
-    s32 (*move)(W63Body*) = func_001cc888;
+    s32 (*move)(W63Body*) = YS__PRIZE_CA__PhaseReturn;
     return move(b);
 }
 // Moves pos a fifth of the way towards vel, with gravity on y; returns pos.y < 0.
-s32 func_001cc888(W63Body* b) {
+s32 YS__PRIZE_CA__PhaseReturn(W63Body* b) {
     W63Vec d;
     W63Vec t;
     vsub(&t, &b->vel, &b->pos);
@@ -47,7 +47,7 @@ extern u8* D_00352050;
 struct V920 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void YS__OBJ__get_target_pos(V920*, u8*) asm("YS__OBJ__get_target_pos");
 u8* func_001cc128(u8*, V920*) asm("_ZN2YS5PRIZE6appearEPKNS_11PRIZEEFFECT5PARAMERKN2kn7FVectorE");
-void func_001ccac0(u8*, u32);
+void YS__PRIZEEFFECT__vacuum_ca(u8*, u32);
 
 // Scatter up to n of the object's prizes towards `to`; 1 when it ran out.
 u32 c_001cc920(u8* to, u8* from, s32 n) asm("_Z20YS__PRIZE_CA__Vacuumjjjj");
@@ -64,7 +64,7 @@ u32 c_001cc920(u8* to, u8* from, s32 n) {
             if (obj == 0) {
                 return 1;
             }
-            func_001ccac0(obj, (u32)to);
+            YS__PRIZEEFFECT__vacuum_ca(obj, (u32)to);
             i = i + 1;
             *(u32*)(from + 2760) = *(u32*)(from + 2760) - 1;
             if (!(i < n)) {
@@ -86,7 +86,7 @@ struct Vc {
 extern "C" {
 u8* YS__OBJ__get_pos(u8*);
 u8* func_001c16f0(u8*, u8*);
-void func_001cc9c8(u8* o, f32 r) {
+void YS__PRIZE_CA__VacuumRange(u8* o, f32 r) {
     Vc pos(*(Vc*)YS__OBJ__get_pos(o));  // obj_get_attach_or_alt
     u8* e = 0;
     while ((e = func_001c16f0(*(u8**)(D_00352050 + 2548), e)) != 0) {
@@ -96,7 +96,7 @@ void func_001cc9c8(u8* o, f32 r) {
         asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&d), "r"(e), "r"(&pos) : "memory");
         d.y = 0.0f;
         asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tvsqrt Q, $vf1x\n\tvwaitq\n\tcfc2 $8, $vi22\n\tmtc1 $8, %0" : "=f"(len) : "r"(&d) : "$8");
-        if (len < r) func_001ccac0(e, (u32)o);
+        if (len < r) YS__PRIZEEFFECT__vacuum_ca(e, (u32)o);
     }
 }
 }
@@ -145,12 +145,12 @@ static inline VH Lerp(const VH& a, const VH& b, f32 t) {
 struct ObjH { VH pos; u8 pad[32]; VH vel; u8 pad2[8]; u8* owner; };
 extern "C" {
 VH func_0016bda8h(u8*) asm("YS__OBJ__get_target_pos");
-s32 func_001ccc38(ObjH* a0);
+s32 YS__PRIZEEFFECT__phase_ca_vacuum(ObjH* a0);
 s32 func_001ccaa0(ObjH* a0) {
-    s32 (*move)(ObjH*) = func_001ccc38;
+    s32 (*move)(ObjH*) = YS__PRIZEEFFECT__phase_ca_vacuum;
     return move(a0);
 }
-void func_001ccac0(u8* a0, u32 a1) {
+void YS__PRIZEEFFECT__vacuum_ca(u8* a0, u32 a1) {
     *(u32*)(a0 + 16) = (u32)func_001ccaa0;
     *(u32*)(a0 + 72) = a1;
     V4* v = (V4*)(a0 + 48);
@@ -159,7 +159,7 @@ void func_001ccac0(u8* a0, u32 a1) {
     f32 z = rng(20.0f, -10.0f);
     v->x = x; v->y = y; v->z = z; v->w = 0;
 }
-s32 func_001ccc38(ObjH* a0) {
+s32 YS__PRIZEEFFECT__phase_ca_vacuum(ObjH* a0) {
     VH d = func_0016bda8h(a0->owner) - a0->pos;
     f32 len = d.Normalize();
     d *= 20.0f;
@@ -190,7 +190,7 @@ void func_001c6ee8(u8*);
 void* func_001c16f0v(void*, void*) asm("func_001c16f0");
 void* func_00186078v(void*) asm("YS__BTLOBJ__Each");
 // Drains two iterators.
-void func_001ccda0(u8* p) {
+void YS__OBJ__VTABLE_PRIZE_CA__exec(u8* p) {
     func_001c6ee8(p);
     for (void* v = 0; (v = func_001c16f0v(*(void**)(p + 0x9f4), v)) != 0;) ;
     for (void* w = 0; (w = func_00186078v(w)) != 0;) ;
@@ -201,7 +201,7 @@ void func_001ccdf0(void) {}
 // ---- the second effect set (vtable D_003520d0, instance D_003520c0)
 extern u8 D_003520d0;
 extern void* D_003520c0;
-u32 func_001a4db0(u32, u32, u32, u32);
+u32 YS__PRIZE__PRIZE(u32, u32, u32, u32);
 u32 func_001a4e30(...);
 void func_001a4e30v(void*) asm("func_001a4e30");
 void func_00105110(void*);
@@ -211,7 +211,7 @@ u32 func_001ccdf8(u32 a0, u32 a1, u32 a2, u32 a3) {
     r6 = (u32)((s32)0u + (256));
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
-    r2 = func_001a4db0(r4, r5, r6, r7);
+    r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&D_003520d0;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     *(u32*)&D_003520c0 = r16;
@@ -223,7 +223,7 @@ u32 func_001cce38(u32 a0, u32 a1, u32 a2, u32 a3) {
     r6 = (u32)((s32)0u + (256));
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
-    r2 = func_001a4db0(r4, r5, r6, r7);
+    r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&D_003520d0;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     *(u32*)&D_003520c0 = r16;

@@ -42,7 +42,7 @@ void func_00102448(u32, s32) asm("_ZN2Tz9TaskYieldEz");
 void func_001ad0f8(void *, s32, s32);
 void func_001ad330(void *, s32);
 void sa__EVENT__waitMessageOn(void);
-void func_00225a20(void);
+void sa__EVENT__waitMessageOff(void);
 s32 sa__EVENT__isJumpMode(s32);
 s32 sa__EVENT__checkStart(s32);
 inline static bool W1688_busy(void **o)

@@ -12,7 +12,7 @@ extern u8 D_00361898;
 struct W230Z { char p[0x4c]; f32 f; };
 extern W230Z* D_00352130;
 void func_002be6f0(void);
-void func_001c8e90(void);
+void YS__DARKNESS__Init(void);
 void* func_002c6218(void);
 void func_002c6190(void*);
 void* func_001050d8(int);

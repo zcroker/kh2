@@ -41,7 +41,7 @@ union UUd098 { f32* p; s16 h; u32 u; u8 c; };
 struct P22d098 { u8 pad[4]; s16 h4; s16 h6; u8 x8[4]; u8 x12[4]; };
 extern "C" {
 extern S3188 D_0032e020;
-R3188* func_001a80c8(void*, s32);  // table24_find_by_id
+R3188* YS__ITEM_TABLE__Get(void*, s32);  // table24_find_by_id
 s32 YS__ITEM__WhereGet(void*, s32, s32);
 void YS__ITEM__GetBackyard(void*, s32);
 void* YS__SAVERAM_BATTLE__get_partram(void*, s32);
@@ -52,8 +52,8 @@ void func_001a39c8(void*);
 extern f32 D_00349e10;
 VH YS__OBJ__get_target_pos(u8*);
 // 001ccc38: moved to src/anon/unit_001cc868.cpp
-void func_0022d000(u32);
-void func_0022d068(u32*);
+void sa__EVENT__blackFogTask(u32);
+void sa__EVENT__blackFogTaskFinalizer(u32*);
 s32 sa__EVENT__checkStart(s32);
 s32 sa__EVENT__getEventPriority(void);  // limit_15000_or_25000
 s32 sa__EVENT__isJumpMode(s32);  // flag_query_by_index

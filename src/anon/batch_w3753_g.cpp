@@ -15,5 +15,5 @@ void func_0023e9b0(VO*, s32, u32);
 void func_0023e690(VO*, s32, s32, s32);
 extern Hd* D_0035ed38;
 
-void func_00245968(void);  // 0x00245968: definition moved into src/anon/unit_00242478.cpp
+void Tz__HECO__CreateObj(void);  // 0x00245968: definition moved into src/anon/unit_00242478.cpp
 }

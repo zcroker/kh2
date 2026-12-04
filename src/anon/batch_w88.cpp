@@ -118,7 +118,7 @@ u32 func_001708f8(u32, s32);
 u32 func_002ca3d0(u8*, u32);
 void Tz__Layout__create(u8*, u32, u32, u32, u32, u32);
 void Tz__Layout__SetImageCache(u8*);
-void func_0023f0c8(u8*, u32);
+void Tz__Layout__setNextNum(u8*, u32);
 void func_002ca828(u8*);
 void func_001391c8(u8*, u32, u32);
 void func_0031c9f8(u8*);
@@ -191,22 +191,22 @@ void YS__SHEET__add_drive_time(u8* p, f32 d);  // 0x001a1b68: definition moved i
 
 struct E1bcc28 { u16 pad; u16 id; u8 pad2[2]; u8 kind; u8 pad3[5]; };
 struct T1bcc28 { u32 pad; u32 owner; s32 n; E1bcc28 e[8]; s32 sel; };
-void func_001bcc28(T1bcc28* p);  // 0x001bcc28: definition moved into src/anon/unit_001bc568.cpp
+void YS__COMMAND_MENU__exec_shortcut(T1bcc28* p);  // 0x001bcc28: definition moved into src/anon/unit_001bc568.cpp
 
 union U1c1a30 { f32 f; u8* p; u8 b; };
 // 001c1a30: moved to src/anon/unit_001c0638.cpp
-void func_001c1a30(u8* p, U1c1a30** out);
+void YS__MASSEFFECT__make_reference(u8* p, U1c1a30** out);
 
 void YS__NMPLAYER__set_lamp(u8* p, s32 mode);  // 0x001cf9e0: definition moved into src/anon/unit_001cf0b0.cpp
 
 typedef void (*VF233490)(u8*, V4*, u32);
-void func_00233490(u8* p);  // 0x00233490: definition moved into src/anon/unit_00232f08.cpp
+void sa__EVENT__set_seq_mob(u8* p);  // 0x00233490: definition moved into src/anon/unit_00232f08.cpp
 
 void func_00237988(u8* p, f32 z);  // 0x00237988: definition moved into src/anon/unit_00237068.cpp
 
 s32 func_002408d0(u32 mode);  // 0x002408d0: definition moved into src/anon/unit_0023f5b8.cpp
 
-void func_00240a70(u8* p);  // 0x00240a70: definition moved into src/anon/unit_0023f5b8.cpp
+void Tz__MCard__CopySaveRam2DataBuff(u8* p);  // 0x00240a70: definition moved into src/anon/unit_0023f5b8.cpp
 
 #define SETANIM(o, id) if (func_00139d78(o)) { if (func_0023f0c0(o) != (id)) func_0023f070(o, id, -1); }
 void Tz__TTPT__LoopAll(void);  // 0x0024d4a0: definition moved into src/anon/unit_0024cda8.cpp

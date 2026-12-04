@@ -73,7 +73,7 @@ extern "C" {
 void func_002713a0(s32, s8**, s32*);
 s16 Tz__CmCustom__Command2Item(u16);
 s32 func_001a36f8(s32);
-W1712Rec* func_001a80c8(s32);
+W1712Rec* YS__ITEM_TABLE__Get(s32);
 s32 func_001145b0(s16, s32);
 u8* W1712_getSaveRam(void) asm("_Z10getSaveRamv");
 void W1712_memset(void*, s32, u32) asm("_Z16wtarget_002fde18jjjj");

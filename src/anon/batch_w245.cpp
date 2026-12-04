@@ -12,7 +12,7 @@ static inline void ScaleRow(void* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
 }
 extern "C" {
-void func_00201898(u8* o, u32 a1, u8* x);  // 0x00201898: definition moved into src/anon/unit_00200578.cpp
+void pppRyjMatrixNoRot(u8* o, u32 a1, u8* x);  // 0x00201898: definition moved into src/anon/unit_00200578.cpp
 }
 }
 

@@ -170,11 +170,11 @@ void YS__MISSION_TABLE__Init(void);  // 0x001d53e8: definition moved into src/an
 struct Item1d59b0 { u8 d[60]; };
 struct Tbl1d59b0 { u32 f0; s32 count; Item1d59b0 items[1]; };
 extern Tbl1d59b0* D_01d5ba6c;
-void func_001d5960(void*);
+void YS__LINK_FLAG__exec(void*);
 void YS__LINK_FLAG__Check(void);  // 0x001d59b0: definition moved into src/anon/unit_001d4f40.cpp
 
 s32 func_001db200(void*, s32);
-s32 func_001db250(void*);
+s32 YS__ZONE__is_jump(void*);
 s32 func_001db198(void* p, s32 n);  // 0x001db198: definition moved into src/anon/unit_001d9d00.cpp
 
 void func_001e1728(void*);
@@ -253,10 +253,10 @@ void func_0031cf18(u8* p);  // 0x0031cf18: definition moved into src/anon/unit_0
 struct Out1fbb20 { u8 pad[32]; f32 f32_; u32 f36; f32 f40; u16 f44; };
 struct In1fbb20 { u32 id; u8 pad[8]; f32 f12; u16 f16 : 16; u16 f18 : 16; };
 void func_001facf8(u8*, In1fbb20*, u8*);
-void func_001fbb20(u8* p, In1fbb20* q, u8* r);  // 0x001fbb20: definition moved into src/anon/unit_001fb350.cpp
+void pppKeLnsFlsT(u8* p, In1fbb20* q, u8* r);  // 0x001fbb20: definition moved into src/anon/unit_001fb350.cpp
 
-void* func_001d9e30(void*);  // record_range_check_or_first
-s32 func_001d9d48(void*);
+void* YS__JIGSAW__Each(void*);  // record_range_check_or_first
+s32 YS__JIGSAW__is_get(void*);
 s32 func_00276c18(void);
 s32 Tz__JmPuzzle__isEnable(void);  // 0x002b3ae8: definition moved into src/anon/unit_002b3ac8.cpp
 

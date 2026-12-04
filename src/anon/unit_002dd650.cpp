@@ -169,7 +169,7 @@ void func_002dd968(u32 a0) {
     u32 scratch[8];
     func_00190128(scratch);
     func_00190878(scratch, a0, 0);
-    func_001bd3e0(*(u32*)(a0 + 0xb44), 1, 565, scratch, 1, 100);
+    YS__PLAYER_COMMAND__override(*(u32*)(a0 + 0xb44), 1, 565, scratch, 1, 100);
 }
 }  // namespace n002dd968
 

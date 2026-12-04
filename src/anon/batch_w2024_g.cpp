@@ -21,11 +21,11 @@ void func_001c98f0(f32);
 void YS__MICKEY__ReadRequest(void);
 void func_001af8d8(W2024d_St*);
 void func_00170888(s32);
-s32 func_001c9df8(void);
+s32 YS__SACRIFICE__IsExec(void);
 s32 func_001c10f8(s32);
-void func_00253410(s32, void*);
+void Tz__CampMenu__StartSelector(s32, void*);
 void func_001af778(W2024d_St*);
 void dk__BGM__Continue(void);
-void func_001d00a8(void);
-s32 func_001af420(W2024d_St* self);  // 0x001af420: definition moved into src/anon/unit_001ada38.cpp
+void YS__MICKEY__Start(void);
+s32 YS__GAMEOVER__exec(W2024d_St* self);  // 0x001af420: definition moved into src/anon/unit_001ada38.cpp
 }

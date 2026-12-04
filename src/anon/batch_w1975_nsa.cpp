@@ -1,7 +1,7 @@
 #include "../common/types.h"
 // VU0 vector/matrix helpers (inline asm: the original uses the VU0 macro library).
 // Built with -fno-strict-aliasing (_nsa): func_0017d348 needs the combined temp slots and
-// func_001bd6a8 needs the u32-store/u64-load reload.
+// YS__PLAYER_COMMAND__exec needs the u32-store/u64-load reload.
 #define W1975_QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 #define W1975_QCOPY4(d, s) asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\tsq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)" : : "r"(d), "r"(s) : "$8", "$9", "$10", "$11", "memory")
 struct W1975V {
@@ -49,7 +49,7 @@ void W1975_rotateY(W1975M*, f32) asm("_ZN2kn7FMatrix7rotateYEf");
 void W1975_rotateZ(W1975M*, f32) asm("_ZN2kn7FMatrix7rotateZEf");
 f32 W1975_FixRadian(f32) asm("_ZN2YS4MATH9FixRadianEf");
 
-// func_001bd6a8 types
+// YS__PLAYER_COMMAND__exec types
 struct W1975Slot {
     u8 b0, b1; u16 id; u8 b4; u8 type; u16 pad6; s32 arg;
     bool small() { return type < 4; }
@@ -83,7 +83,7 @@ typedef s32 (*W1975AFn)(W1975Ai*);
 // func_001e1160 types
 struct W1975Obj { u8 pad[36]; s32 f24; s32 f28; };
 
-// func_0022eb80 types
+// sa__EVENT__set_lookat_seq types
 struct W1975Ev { s16 h0; s16 h2; s16 h4; s16 h6; s32 f8; s32 f12; s16 h16; s16 h18; };
 struct W1975Work { u8 pad[8]; u8* p8; };
 f32 W1975_Ev_get_float(void*) asm("_ZN2sa5EVENT9get_floatEPv");
@@ -101,9 +101,9 @@ f32 YS__MATH__VectorAngle(const W1975V*, const W1975V*);
 W1975M func_0017d1d8(const W1975V&, f32);
 void YS__COMMAND__clear(u8*);
 void YS__RECOM__exec(u8*);
-void func_001bdd50(W1975Self*);
+void YS__PLAYER_COMMAND__check_alpha(W1975Self*);
 void func_001bd3a0(W1975Self*);
-s32 func_001bd918(W1975Self*, s32, s32);
+s32 YS__PLAYER_COMMAND__decide_command(W1975Self*, s32, s32);
 void func_0013c720(void);
 W1975V* func_001e0ce8(W1975Obj*);
 void func_001e0d68(W1975Obj*, W1975V*);
@@ -111,13 +111,13 @@ s32 sa__EVENT__checkStart(s32);
 void YS__OBJ__is_valid(u8*);
 void func_002fd188(void (*)(void));
 void func_0022f8e8(void);
-void func_001b0858(u8*, f32, W1975V*, s32);
+void YS__LOOKAT__start_dir(u8*, f32, W1975V*, s32);
 
 static inline f32 W1975_clampf(f32 v, f32 lo, f32 hi) { if (hi < v) v = hi; else if (v < lo) v = lo; return v; }
 
 // 0017d348: moved to src/anon/unit_0017c400.cpp
 
-void func_001bd6a8(W1975Self* self);  // 0x001bd6a8: definition moved into src/anon/unit_001bc568.cpp
+void YS__PLAYER_COMMAND__exec(W1975Self* self);  // 0x001bd6a8: definition moved into src/anon/unit_001bc568.cpp
 
 static inline f32 W1975_frand() {
     D_003638d0 = D_003638d0 * 0x10dcd;
@@ -128,5 +128,5 @@ static inline f32 W1975_frange(f32 lo, f32 hi) { return lo + W1975_frand() * (hi
 void func_001e1160(W1975Obj* self);  // 0x001e1160: definition moved into src/anon/unit_001e0cb8.cpp
 
 // D_01dadb00 is a function-local static (guard D_01dadaf0, empty atexit dtor func_0022f8e8).
-void func_0022eb80(W1975Ev* self);  // 0x0022eb80: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__set_lookat_seq(W1975Ev* self);  // 0x0022eb80: definition moved into src/anon/unit_0022d358.cpp
 }

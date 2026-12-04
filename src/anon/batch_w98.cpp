@@ -42,9 +42,9 @@ static inline void mulmat174(M174* d, const void* a, const void* b) {
 void func_00174e38(PU174* pv);  // 0x00174e38: definition moved into src/anon/unit_00171e58.cpp
 struct Tmp178 { u8 pad[112]; };
 u8* func_00176fb0(u8*, s32);
-s32 func_001a0920(u8*, u8*);
+s32 YS__PARTYATTACK__is_active(u8*, u8*);
 void YS__CHOOSE_ATTACK__CHOOSE_ATTACK(Tmp178*, u8*, u32);
-u8* func_001cde58(Tmp178*);
+u8* YS__CHOOSE_ATTACK__get_attack(Tmp178*);
 void YS__PARTY__partyattack(u8*, u8*, u32);
 void YS__MOTION__start_2(u8*, u16, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
@@ -68,7 +68,7 @@ void YS__PARTY__set_weapon(u8*, u8*, s32);
 struct Ent180 { u8 pad[6]; u16 id; u8 pad2[10]; s16 val; };
 struct Slot180 { u8 pad[32]; };
 struct Obj180 { u8 pad[8]; u8* body; u8 pad2[248]; u32 active : 1; };
-s32 func_0019bad8(u8*);
+s32 YS__OBJ__is_hit_bg(u8*);
 Ent180* func_0016bba8(u8*, s32, Ent180*);
 void kn__IKAdjust__set(Slot180*, u32, u16, s32, s32, f32);
 void kn__IKAdjust__terminate(Slot180*);
@@ -95,7 +95,7 @@ static inline u32 ActFlags18d(u8* a) {
 s32 func_0018cae0(u8*);
 
 u8* YS__DAMAGE__Alloc(u8*, u8*, u8*);
-void func_00198580(u8*, s32);  // check_div1000_500
+void YS__STDOBJ__call_se(u8*, s32);  // check_div1000_500
 s32 func_001de2e0(u32*, u64);
 void YS__BTLOBJ__bind_hitmark(u8*, u32*, s32);
 
@@ -107,24 +107,24 @@ u32 YS__MESSAGE__get_short(u8*, s32);  // read_u16_be
 u8* YS__MESSAGE__each(u8*);  // skip_control_codes
 
 // Walks the node list, forwarding type-5 nodes to the listener; stops at type 0 or 16.
-void func_001aa558(u8* o);  // 0x001aa558: definition moved into src/anon/unit_001a9130.cpp
+void YS__MESSAGEDRAW__check_open_window(u8* o);  // 0x001aa558: definition moved into src/anon/unit_001a9130.cpp
 
 s32 func_001b5858(u8*);
 s32 func_001b5cb8(u8*);
 u8* YS__OBJ__Each(u8*);
 void YS__VM__dtor(u8*);
 void func_0016c7d8(u8*);
-void func_001de450(u8*);
+void ryj__PAX__kill_all(u8*);
 void func_001c9770(void);
 void func_001c9b90(void);
 void func_001d1c70(u8*);
 void YS__MISSION_GAUGE__destroy(u8*);
-void func_001b57f8(u8*);
+void YS__LIMIT__reset_special_command(u8*);
 void func_001b5588(u32);
 extern u32 D_01d48cb0;
 
 // Shutdown: releases owned resources and hands off to the next stage.
-void func_001b5460(u8* o);  // 0x001b5460: definition moved into src/anon/unit_001b2780.cpp
+void YS__LIMIT__destroy(u8* o);  // 0x001b5460: definition moved into src/anon/unit_001b2780.cpp
 
 void sceGsSyncPath(s32, s32);
 extern u32 D_01d9e6b4;
@@ -147,7 +147,7 @@ struct E1d4 { u8 kind; u8 pad[39]; u16 id; u8 pad2[22]; };
 struct T1d4 { u32 f0; s32 n; E1d4 e[1]; };
 extern T1d4* D_01d5ba28;
 extern u32 D_00352738[4];
-void func_001d3c18(E1d4*);
+void YS__LIMIT_TABLE__SummonRead(E1d4*);
 
 // Activates the first table entry matching the id (id 609 activates the four preset ids).
 void func_001d4078(u32 id);  // 0x001d4078: definition moved into src/anon/unit_001d3c08.cpp
@@ -156,16 +156,16 @@ struct Ent1d4 { u8 pad[2]; u16 id; u8 cnt; u8 kind; u8 pad2[6]; };
 struct List1d4 { u8 pad[8]; s32 n; Ent1d4 e[1]; };
 void func_001bc778(void*);
 void YS__COMMAND_MENU__add(void*, u16, s32, s32);
-s32 func_001d4420(void);
+s32 YS__LIMIT_TABLE__CanExec(void);
 s32 func_001b58a8(void);
 s32 func_001d3f80(E1d4*);
 s32 func_001d4808(E1d4*);  // is_halfword42_zero
-s32 func_001d3c78(E1d4*);
-s32 func_001d3e40(E1d4*);
+s32 YS__LIMIT_TABLE__is_enable(E1d4*);
+s32 YS__LIMIT_TABLE__can_exec(E1d4*);
 
-void wtarget_001d42d0(List1d4*, u32, u32, u32) asm("_Z16wtarget_001d42d0jjjj");
+void YS__LIMIT_TABLE__MakeMenu(List1d4*, u32, u32, u32) asm("_Z25YS__LIMIT_TABLE__MakeMenujjjj");
 // Adds one list entry per active table group (first entry of each kind), marking non-special ones kind 5.
-void wtarget_001d42d0(List1d4* L, u32, u32, u32);  // 0x001d42d0: definition moved into src/anon/unit_001d3c08.cpp
+void YS__LIMIT_TABLE__MakeMenu(List1d4* L, u32, u32, u32);  // 0x001d42d0: definition moved into src/anon/unit_001d3c08.cpp
 
 struct M200 { f32 m[4][4]; } __attribute__((aligned(16)));
 struct Cam200 { u8 pad[16]; M200 mat; };
@@ -173,7 +173,7 @@ union CamP200 { Cam200* p; f32 f; u32 u; };
 extern CamP200 D_01d9e6e8;
 extern u8 D_00354bd0[];
 extern f32 D_00354bc0[4];
-void func_001e8fe0(void*, void*);
+void pppGetRotMatrixXYZ(void*, void*);
 void sceVu0InversMatrix(M200*, M200*);  // convert_vectors_to_scalar
 void sceVu0MulMatrix(void*, void*, void*);
 static inline void ScaleRow(f32* row, u32 k) {
@@ -181,7 +181,7 @@ static inline void ScaleRow(f32* row, u32 k) {
 }
 
 // Builds the camera matrix from rotation/translation/scale channels.
-void func_00200c50(u8* base, u8*, u8* c);  // 0x00200c50: definition moved into src/anon/unit_00200578.cpp
+void pppRyjMatrixWorldXYZ(u8* base, u8*, u8* c);  // 0x00200c50: definition moved into src/anon/unit_00200578.cpp
 
 void sa__MUSICAL_SCORE_BASE__create(u8*, s32);  // to_1391c8_arg11
 u32 func_0022b9e0(void);
@@ -189,7 +189,7 @@ u32 func_0022b720(void);
 void dk__Sprite__create(u8*, s32, u32, u32, s32, s32);
 void func_001396b0(u8*);
 void func_0031a260(u8*, s32);
-u32 func_00224910(void);  // get_global_36dac4
+u32 sa__MUSICAL__getScore(void);  // get_global_36dac4
 
 static inline void Settle228(u8* m) {
     func_001396b0(m);
@@ -201,7 +201,7 @@ static inline void Settle228(u8* m) {
 }
 
 // Init: sets up the two model slots, links the second to the first and settles them.
-void func_00228ab0(u8* o);  // 00228ab0: moved to src/anon/unit_00228618.cpp (linked unit)
+void sa__MUSICAL_GAUGE3__create(u8* o);  // 00228ab0: moved to src/anon/unit_00228618.cpp (linked unit)
 
 struct O208 { u8 pad[16]; u8* items; u8* b; u8* c; s32 n; u16 f32; };
 struct A208 { u8 pad[30]; u16 max; u16 delay; };
@@ -245,7 +245,7 @@ void func_00275c78(void);
 static inline bool Busy274(u8* m) { return *(u32*)(m + 400) || *(u32*)(m + 396); }
 
 // Per-frame update of the menu subsystems.
-void func_002748a0(void);  // 0x002748a0: definition moved into src/anon/unit_002748a0.cpp
+void Tz__Jiminy__FadeOutAll(void);  // 0x002748a0: definition moved into src/anon/unit_002748a0.cpp
 
 extern u32 D_0035f3d4;
 extern u32 D_0035ef68;
@@ -259,7 +259,7 @@ void func_0028d8c0(u8*, u32, u32, u32, u32, s32, s32, s32);
 void func_0028dcc0(u8*, u32);
 
 // Shows or hides the help window for an entry.
-void func_002633a8(u32 id, u8 show);  // 0x002633a8: definition moved into src/anon/unit_002632d0.cpp
+void Tz__CmItem__UpdateTopSelActive(u32 id, u8 show);  // 0x002633a8: definition moved into src/anon/unit_002632d0.cpp
 
 struct E248 { u8 pad[8]; u8 name[8]; s8 on; u8 pad2; u16 id; u8 pad3[16]; };
 extern E248 D_00371e00[];
@@ -281,7 +281,7 @@ void Tz__MUMI__SetupSel(void);  // 0x002485c8: definition moved into src/anon/un
 
 extern u32* D_0035f2e4;
 u32* func_002859a0(void);
-u8* func_001a80c8(s32);  // table24_find_by_id
+u8* YS__ITEM_TABLE__Get(s32);  // table24_find_by_id
 s32 func_00285d18(u8);
 static inline u32 Bit285(u32* a, s32 i) { return a[(u32)i >> 5] & (1 << (i & 31)); }
 // True when the id (or, for id < 0, every enabled id that qualifies) is also set in the obtained mask.

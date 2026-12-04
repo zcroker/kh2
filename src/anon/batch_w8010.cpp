@@ -5,11 +5,11 @@ struct Wk { s32 a; s32 b; u8 c; u8 pad[3]; s32 d; s32 e; s32 f; u8 pad2[8]; char
 Wk* func_00227a28();
 char* func_0022f4f0(s32);
 char* func_002ff2e8(char*, const char*);
-char* func_002330c8(char*, char*);
+char* sa__EVENT__getMotionFileName(char*, char*);
 s32 readBuffAlloc_w8010(char*, Wk*, s32) asm("_ZN2sa5EVENT13readBuffAllocEPcPNS_7READ_WKENS_11EVENT_ALLOC10ALLOC_TYPEE");
 void func_002330b0();
 void YS__FILE__ReadBarBack(char*, s32, void (*)(), Wk*);
-void func_002331a0(char* name, s32 type, s32 id, s32 d, s32 flag);  // 0x002331a0: definition moved into src/anon/unit_00232f08.cpp
+void sa__EVENT__motion_read_set(char* name, s32 type, s32 id, s32 d, s32 flag);  // 0x002331a0: definition moved into src/anon/unit_00232f08.cpp
 
 // ---- 00246328
 extern s32 D_0035ed20; extern s32 D_0035ed24; extern s32 D_0035ed28; extern s32 D_0035ed2c;
@@ -25,9 +25,9 @@ void func_0028aa40(s32);
 s32 func_00139d78(s32);
 s32 func_002891e8(s32);
 s16* func_002468a0(s32);
-void func_00247bb0(void);
+void heco_leave_new_marks(void);
 void func_00246708(void);
-void func_00246490(s32, s32, s32);
+void Tz__HECO__DrawSelector(s32, s32, s32);
 struct NoTail246328 { ~NoTail246328() {} };
 void Tz__HECO__Draw(void);  // 0x00246328: definition moved into src/anon/unit_00242478.cpp
 
@@ -64,7 +64,7 @@ s32 func_00192048(u16);
 s32 func_0028b040(s32);
 u32 func_002670a0(s32);
 void func_00266df8(u32);
-void func_00265c78(void);
+void Tz__CmStat__UpdateTopListNum(void);
 extern s32 D_0035ef6c;
 extern s32 D_0035f01c;
 extern u8* D_0035f0e4;
@@ -73,5 +73,5 @@ extern Row D_00373530[2];
 extern Row D_003735a8[2];
 extern Row D_00373620[2];
 
-void func_002657a8(void);  // 0x002657a8: definition moved into src/anon/unit_00265580.cpp
+void Tz__CmStat__UpdateTopList(void);  // 0x002657a8: definition moved into src/anon/unit_00265580.cpp
 }

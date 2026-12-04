@@ -60,8 +60,8 @@ f32 W1578_ObjCamera_getObjBackDirection(u32) asm("_ZN2dk9ObjCamera19getObjBackDi
 void YS__SUMMON__SUMMON(f32, u8*, void*, s32);
 void W1578_YS_ACT_push(u8*, char*) asm("_ZN2YS3ACT4pushEPc");
 void dk__BGM__Continue(void);
-void func_001c2ba8(void);
-void func_001c0560(void);
+void YS__HITMARK__Exec(void);
+void YS__ATTACK_CHECK__Exec(void);
 void YS__ATTACK_OBJ__Exec(void);
 void YS__ATTACK_WORK_MANAGER__check(W1578Cont*);
 void func_00161228(void);

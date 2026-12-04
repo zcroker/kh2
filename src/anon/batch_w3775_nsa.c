@@ -12,10 +12,10 @@ typedef struct Obj Obj; struct Obj {
 };
 extern Obj* D_01d9e6e0;
 extern s32 D_01d9e6e4;
-Ent* func_001e7698(s32, s32);
+Ent* pppAlloc(s32, s32);
 void func_001e7810(Obj*);
 
-void func_001e8048(Obj* o, s32* d, s32 go);  // 0x001e8048: definition moved into src/anon/unit_001e0cb8.cpp
+void pppStartPart(Obj* o, s32* d, s32 go);  // 0x001e8048: definition moved into src/anon/unit_001e0cb8.cpp
 
 
 

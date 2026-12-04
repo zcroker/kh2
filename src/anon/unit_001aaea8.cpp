@@ -70,8 +70,8 @@ static inline void ad1aafe8(Pkt1aafe8* p, u64 reg, u64 data)
 extern s32 D_00350a30 asm("D_00350a30");
 s32 func_001aaf98(Tex1aafe8*, s32, s32, s32, s32) asm("func_001aaf98");
 u64 func_001aaea8(Tex1aafe8*, s32) asm("func_001aaea8");
-s32 func_001aafe8(Tex1aafe8* t, Pkt1aafe8* p, s32 x, s32 y, u32 color, s32 code, f32 scale, f32 aspect) asm("func_001aafe8");
-s32 func_001aafe8(Tex1aafe8* t, Pkt1aafe8* p, s32 x, s32 y, u32 color, s32 code, f32 scale, f32 aspect)
+s32 YS__FONT__make_packet_italic(Tex1aafe8* t, Pkt1aafe8* p, s32 x, s32 y, u32 color, s32 code, f32 scale, f32 aspect) asm("YS__FONT__make_packet_italic");
+s32 YS__FONT__make_packet_italic(Tex1aafe8* t, Pkt1aafe8* p, s32 x, s32 y, u32 color, s32 code, f32 scale, f32 aspect)
 {
     y += D_00350a30;
     s32 w = (s32)(t->cw * 16 * scale * aspect);

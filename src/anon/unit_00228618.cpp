@@ -50,16 +50,16 @@ extern "C" {
 void func_0031a838(void*);
 void func_00239700(void*);
 void* func_00224930(void);
-void func_002294c8(void*, s32, void*, void*);
+void sa__MUSICAL_SCORE__create(void*, s32, void*, void*);
 void sa__MUSICAL_SCORE_BASE__create(void*, s32);
 s32 func_0022b9e0(void);
 s32 func_0022b720(void);
 void dk__Sprite__create(void*, s32, s32, s32, s32, s32);
 void func_001396b0(void*);
 void func_0031a260(void*, s32);
-s32 func_00224910(void);
+s32 sa__MUSICAL__getScore(void);
 void YI__SEQUENCE__SetScaleX(void* p, f32 v);
-void func_00224920(s32);
+void sa__MUSICAL__setScore(s32);
 QV func_0013f6e8(QV, QV, QV, f32, f32, f32, f32);
 void func_00138c68(void*, s32, s32);
 void func_00138c10(void*, s32);
@@ -98,13 +98,13 @@ void func_00228618(void) {
     *(s32*)(o + 12) = 0;
     *(void**)o = D_0035e190;
     elems(o + 24);
-    func_002294c8(o, 6, func_00224930(), D_0035dfb0);
+    sa__MUSICAL_SCORE__create(o, 6, func_00224930(), D_0035dfb0);
     o = alloc(2900);
     *(void**)o = D_00347f98;
     func_0031a838(o + 12);
     *(void**)o = D_0035e190;
     elems(o + 24);
-    func_002294c8(o, 6, D_0035e01c, D_0035dfe8);
+    sa__MUSICAL_SCORE__create(o, 6, D_0035e01c, D_0035dfe8);
 }
 
 static inline void Upd_w(W_w* w) {
@@ -145,8 +145,8 @@ static inline f32 w1781_clamp(f32 x, f32 lo, f32 hi) {
     return r;
 }
 
-void func_00228918(u8* self) {
-    f32 v = (f32)func_00224910() / 10000.0f;
+void sa__MUSICAL_GAUGE4__update(u8* self) {
+    f32 v = (f32)sa__MUSICAL__getScore() / 10000.0f;
     v = w1781_clamp(v, 0.0f, 1.0f);
     v = 1.0f - v;
     v = w1781_clamp(v, 0.0f, 1.0f);
@@ -155,10 +155,10 @@ void func_00228918(u8* self) {
 
 void func_002289c0(void** p) {
     (*(void (**)(void*))(*(u8**)p + 28))(p);
-    func_00228918((u8*)p);
+    sa__MUSICAL_GAUGE4__update((u8*)p);
 }
 
-void func_002289f0(void) {
+void sa__MUSICAL_GAUGE4__init(void) {
     W78Alloc* a = *(W78Alloc**)(D_00347f80 + 20);
     u8* v = a->vt[0](a, 1248, 0);
     *(u32*)(v + 12) = 0;
@@ -184,7 +184,7 @@ static inline void Settle228(u8* m) {
     }
 }
 
-void func_00228ab0(u8* o) {
+void sa__MUSICAL_GAUGE3__create(u8* o) {
     u8* m1 = o + 432;
     u8* m2 = o + 24;
     sa__MUSICAL_SCORE_BASE__create(o, 2800);
@@ -198,7 +198,7 @@ void func_00228ab0(u8* o) {
     *(u32*)(m2 + 396) = 0;
     Settle228(m2);
     *(f32*)(o + 1248) = *(f32*)(o + 1252) = 0.0f;
-    *(u32*)(o + 1256) = func_00224910();
+    *(u32*)(o + 1256) = sa__MUSICAL__getScore();
 }
 
 static inline __attribute__((always_inline)) void c8bd8_setflag(C8BD8Sel* s, void* f) {
@@ -211,10 +211,10 @@ static inline __attribute__((always_inline)) void c8bd8_setflag(C8BD8Sel* s, voi
     }
 }
 
-void func_00228bd8(C8BD8O* o) {
-    s32 v = ((s32 (*)(C8BD8O*))func_00224910)(o);
+void sa__MUSICAL_GAUGE3__calcCursorPos(C8BD8O* o) {
+    s32 v = ((s32 (*)(C8BD8O*))sa__MUSICAL__getScore)(o);
     s32 c = v < -10000 ? -10000 : (v > 10000 ? 10000 : v);
-    func_00224920(c);
+    sa__MUSICAL__setScore(c);
     v = v / 100;
     v = v < -100 ? -100 : (v > 100 ? 100 : v);
     QV a, b, d;
@@ -253,7 +253,7 @@ void func_00228bd8(C8BD8O* o) {
 
 void sa__MUSICAL_GAUGE3__update(void** o) {
     ((void (*)(void**))(*(void***)o)[7])(o);
-    func_00228bd8((C8BD8O*)o);
+    sa__MUSICAL_GAUGE3__calcCursorPos((C8BD8O*)o);
 }
 
 static inline u8* alloc_obj(s32 size) {
@@ -275,5 +275,5 @@ void sa__MUSICAL_GAUGE3__init(void) {
         func_00239700(e + 24);
         e += 408;
     }
-    func_00228ab0(v);
+    sa__MUSICAL_GAUGE3__create(v);
 }

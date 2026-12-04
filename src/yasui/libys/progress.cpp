@@ -98,18 +98,18 @@ void func_001966b0(u32) asm("func_001966b0");
 void func_00196710(u32) asm("func_00196710");
 void func_001a9140(s32, u32) asm("func_001a9140");
 void func_001814b8(u32) asm("func_001814b8");
-void func_001a6c90(u32) asm("func_001a6c90");
+void YS__MENUFLAG__Set(u32) asm("YS__MENUFLAG__Set");
 u8* func_001b6d70(s32) asm("func_001b6d70");
 void YS__PROGRESS__CheckPooh(s32) asm("YS__PROGRESS__CheckPooh");
 void YS__PROGRESS__CheckLM(void) asm("YS__PROGRESS__CheckLM");
 void func_001817f0(s32) asm("func_001817f0");
 void func_00181778(void) asm("func_00181778");
 void YS__LINK_FLAG__Check(void) asm("YS__LINK_FLAG__Check");
-void func_001d5218(s32) asm("func_001d5218");
+void YS__CA_SHIP__ProgressCallback(s32) asm("YS__CA_SHIP__ProgressCallback");
 void YS__WORLDFLAG__ProgressCallback(s32) asm("YS__WORLDFLAG__ProgressCallback");
 void func_001c0ba0(s32) asm("func_001c0ba0");
 void func_0019ef30(void) asm("func_0019ef30");
-void func_00196540(s32) asm("func_00196540");
+void YS__WORLDPOINT__ProgressCallback(s32) asm("YS__WORLDPOINT__ProgressCallback");
 // Sets progress flag `flag` (world = flag >> 10) and runs the flag's script.
 void W3721_SetFlag(s32 flag) {
     s32 world = flag >> 10;
@@ -146,7 +146,7 @@ void W3721_SetFlag(s32 flag) {
             for (i = 0; i < c->n; i++) func_001814b8(a[i]);
             break;
         case 8:
-            for (i = 0; i < c->n; i++) func_001a6c90(a[i]);
+            for (i = 0; i < c->n; i++) YS__MENUFLAG__Set(a[i]);
             break;
         case 9:
             for (i = 0; i < c->n; i++) W3721_MenuFlagReset(a[i]);
@@ -169,12 +169,12 @@ void W3721_SetFlag(s32 flag) {
     func_001817f0(flag);
     func_00181778();
     YS__LINK_FLAG__Check();
-    func_001d5218(flag);
+    YS__CA_SHIP__ProgressCallback(flag);
     YS__WORLDFLAG__ProgressCallback(flag);
     func_001c0ba0(flag);
     W3721_ColosseumCheck();
     if (flag == 0x8d0) func_0019ef30();
-    func_00196540(flag);
+    YS__WORLDPOINT__ProgressCallback(flag);
 }
 }  // namespace g1
 

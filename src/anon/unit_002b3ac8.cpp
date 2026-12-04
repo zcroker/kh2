@@ -28,17 +28,17 @@ u32 JmPuzzle_CalcMaxPiece(s32 a0) {
 
 // 002b3ae8 (was src/anon/batch_w38.cpp)
 namespace n002b3ae8 {
-void* func_001d9e30(void*) asm("func_001d9e30");
+void* YS__JIGSAW__Each(void*) asm("YS__JIGSAW__Each");
 // record_range_check_or_first
-s32 func_001d9d48(void*) asm("func_001d9d48");
+s32 YS__JIGSAW__is_get(void*) asm("YS__JIGSAW__is_get");
 s32 func_00276c18(void) asm("func_00276c18");
 /*TARGET 002b3ae8*/
 s32 Tz__JmPuzzle__isEnable(void) asm("Tz__JmPuzzle__isEnable");
 s32 Tz__JmPuzzle__isEnable(void) {
     void* p = 0;
     s32 found = 0;
-    while ((p = func_001d9e30(p)) != 0) {  // record_range_check_or_first
-        if (func_001d9d48(p)) {
+    while ((p = YS__JIGSAW__Each(p)) != 0) {  // record_range_check_or_first
+        if (YS__JIGSAW__is_get(p)) {
             found = 1;
             break;
         }
@@ -402,7 +402,7 @@ void func_0014a4b0(void) asm("func_0014a4b0");
 s32 func_00103570(void) asm("func_00103570");
 void func_0023fd40(s32) asm("func_0023fd40");
 void func_00240b90(s32) asm("func_00240b90");
-void func_00233ce0(void) asm("func_00233ce0");
+void YI__MCARD__Init(void) asm("YI__MCARD__Init");
 void func_00287b18(s32, s32) asm("func_00287b18");
 void func_0028d068(s32, s32) asm("func_0028d068");
 void* func_00288be8(u32) asm("func_00288be8");
@@ -454,7 +454,7 @@ void Tz__CmSLBase__Init(void)
     func_0014a4b0();
     func_0023fd40(func_00103570());
     func_00240b90(0);
-    func_00233ce0();
+    YI__MCARD__Init();
     func_00287b18(25, 3);
     D_0035f664 = 0;
     D_0035f654 = 0;
@@ -535,9 +535,9 @@ void DeleteArr2b4(void* p) asm("_ZdaPv");
 void func_0028fdd0(void* p) asm("func_0028fdd0");
 void func_00290300(void* p) asm("func_00290300");
 void func_0028ba80(void* p) asm("func_0028ba80");
-void func_00258ce8(s32 a) asm("func_00258ce8");
+void Tz__CmComm__InitConfirmMess(s32 a) asm("Tz__CmComm__InitConfirmMess");
 void Tz__SelHist__Exit(void) asm("Tz__SelHist__Exit");
-void func_002639f8(void) asm("func_002639f8");
+void Tz__CMenuHelp__Exit(void) asm("Tz__CMenuHelp__Exit");
 void func_0023fdc0(void) asm("func_0023fdc0");
 void func_00233e58(void) asm("func_00233e58");
 void dk__SoftReset__enable(void) asm("dk__SoftReset__enable");
@@ -629,9 +629,9 @@ void ttarget_2b47a0(void) {
         DeleteArr2b4(D_0035f6c8);
         D_0035f6c8 = 0;
     }
-    func_00258ce8(0);
+    Tz__CmComm__InitConfirmMess(0);
     Tz__SelHist__Exit();
-    func_002639f8();
+    Tz__CMenuHelp__Exit();
     func_0023fdc0();
     func_00233e58();
     dk__SoftReset__enable();
@@ -1046,9 +1046,9 @@ void func_002b57e0(void) asm("func_002b57e0");
 O2b5* Tz__MenuItem__start(s32, s32, s32, s32, s32, s32) asm("Tz__MenuItem__start");
 void func_0028dcc0(void*, void*) asm("func_0028dcc0");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
-s32 func_0023d2e0(s32*) asm("func_0023d2e0");
+s32 Tz__MenuCommon__GetLastAccessSlot(s32*) asm("Tz__MenuCommon__GetLastAccessSlot");
 s32 func_00240ba0(void) asm("func_00240ba0");
-void func_0023d300(s32*) asm("func_0023d300");
+void Tz__MenuCommon__GetLastAccessData(s32*) asm("Tz__MenuCommon__GetLastAccessData");
 s32 func_002418b8(void) asm("func_002418b8");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void Tz__CmSLBase__UpdateListMess(s32) asm("Tz__CmSLBase__UpdateListMess");
@@ -1089,7 +1089,7 @@ void func_002b5188(s32 arg0, s32 arg1) {
     }
     D_0035f3d4 = saved;
     Tz__Select__SetSelectMax(D_0035f64c, 99);
-    if (func_0023d2e0(&a) && a == func_00240ba0()) func_0023d300(&b);
+    if (Tz__MenuCommon__GetLastAccessSlot(&a) && a == func_00240ba0()) Tz__MenuCommon__GetLastAccessData(&b);
     else b = func_002418b8();
     Tz__Select__SetCurrent(D_0035f64c, b, 1, 0, 2);
     Tz__CmSLBase__UpdateListMess(arg1);

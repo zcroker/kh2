@@ -31,7 +31,7 @@ Res* bar_find_nth(s32, s32, s32);
 void func_0016cbc8(s32, s32, void*, s32);
 s32 func_0016d080(s32, s32);
 s32 func_001708f8(s32, s32);
-void func_001b4c48(Obj*, void*, void*);
+void YS__LIMIT__set_image(Obj*, void*, void*);
 void YS__LIMIT__set_special_command(Obj*, s32);
 void func_001d1698(void*, s32, s32, s32);
 void func_001d16e8(void*, s32, s32);
@@ -40,7 +40,7 @@ void func_001d1d00(void*);
 void YS__MISSION_GAUGE__set(void*, f32);
 void func_001d20a8(void*);
 void func_001d2248(void*, s32);
-s32 func_001d3f98(Ent*);
+s32 YS__LIMIT_TABLE__get_filename(Ent*);
 s32 func_001d4550(Ent*);
 void ryj__PAX__init(void*, s32);
 

@@ -34,7 +34,7 @@ s32 func_00192b30(s32) asm("_ZNK2YS7MESSAGE8get_sizeEv");
 void func_00192c90(s32, s32) asm("_ZNK2YS7MESSAGE3dupEPc");
 s32 Tz__CmAbility__Cur2AbiltyType(void);
 s32 func_0027c3b8(s32) asm("_ZN2Tz9CmAbility10GetItemTblEi");
-u8 *func_00273180(s32, s32);
+u8 *Tz__CmCustom__GetFriendInfo(s32, s32);
 void func_002595e8(s32, s32) asm("_ZN2Tz6CmComm11CopyMessageEPcPKN2YS7MESSAGEE");
 extern s32 D_0035f01c;
 extern s32 D_00373e04[2];
@@ -57,6 +57,6 @@ struct Tbl
   Ent e[1];
 };
 extern Tbl *D_0035f230;
-void func_0027b6b8(void);  // 0x0027b6b8: definition moved into src/anon/unit_0027a6d8.cpp
+void Tz__CmAbility__UpdateHelpMess(void);  // 0x0027b6b8: definition moved into src/anon/unit_0027a6d8.cpp
 
 }

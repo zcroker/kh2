@@ -659,13 +659,13 @@ extern u8 D_0035f3a8 asm("D_0035f3a8");
 u32 func_0023f948(void*, u32) asm("func_0023f948");
 u32 func_0023f908(void*, u32) asm("func_0023f908");
 void Tz__Layout__create(u32, u32, u32, u32, u32, u32) asm("Tz__Layout__create");
-void func_0023f0c8(u32, u32) asm("func_0023f0c8");
+void Tz__Layout__setNextNum(u32, u32) asm("Tz__Layout__setNextNum");
 void Tz__MenuUtil__CreateLay(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 x, u32 y, u32 z) asm("Tz__MenuUtil__CreateLay");
 void Tz__MenuUtil__CreateLay(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 x, u32 y, u32 z) {
     if (!x) x = func_0023f948(&D_0035f3a8, a2);
     if (!y) y = func_0023f908(&D_0035f3a8, a3);
     Tz__Layout__create(a0, a1, x, y, t0, z);
-    func_0023f0c8(a0, t1);
+    Tz__Layout__setNextNum(a0, t1);
 }
 }  // namespace n0028d7f0
 
@@ -1598,7 +1598,7 @@ void func_00139570(Obj*) asm("func_00139570");
 void YI__SEQUENCE__SetScaleX(f32, Ent*) asm("YI__SEQUENCE__SetScaleX");
 void func_00239f78(f32, Ent*) asm("func_00239f78");
 void func_00239eb8(f32, Ent*) asm("func_00239eb8");
-void func_0023acd8(Ent*) asm("func_0023acd8");
+void YI__SEQUENCE__Control(Ent*) asm("YI__SEQUENCE__Control");
 s32 func_00239d30(Ent*, s32) asm("func_00239d30");
 s32 func_00239d10e(Ent*) asm("func_00239d10");
 void func_0028e438(Obj*, s32, s32, s32) asm("func_0028e438");
@@ -1620,12 +1620,12 @@ void func_0028ebf8(Obj* o)
         { Ent* e = &o->ents[i]; YI__SEQUENCE__SetScaleX(e->f170, e); }
         { Ent* e = &o->ents[i]; func_00239f78(e->f174, e); }
         { Ent* e = &o->ents[i]; func_00239eb8(e->f164 * o->f2c, e); }
-        func_0023acd8(&o->ents[i]);
+        YI__SEQUENCE__Control(&o->ents[i]);
         if (o->ents[i].f160) o->ents[i].f160 = 0;
         if (!(u8)func_00239d30(&o->ents[i], o->ents[i].f114) && !func_00239d10e(&o->ents[i])) {
             if (o->ents[i].f15c != -1) {
                 func_0028e438(o, i, o->ents[i].f15c, -1);
-                func_0023acd8(&o->ents[i]);
+                YI__SEQUENCE__Control(&o->ents[i]);
                 o->ents[i].f160 = 1;
             } else {
                 if (o->flags & 0x80) func_00139570(o);

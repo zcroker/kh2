@@ -61,7 +61,7 @@ extern u32 D_01c5f480[4];
 void trap_obj_get_dir(u32** p);  // 0x00171518: definition moved into src/anon/unit_00170f58.cpp
 
 void YS__OBJ__set_wish_dir(void*, void*);  // obj_set_float1644_from_pair
-void func_00198690(void*);
+void YS__STDOBJ___OVR_post_exec(void*);
 // 00175b68: moved to src/yasui/libys/party.cpp
 
 s32 func_00195530(void*);
@@ -86,12 +86,12 @@ void func_002c0688(u32, void*);
 void func_0015a638(void*, void*);
 void func_0019d438(u8* p);  // 0x0019d438: definition moved into src/anon/unit_0019ba60.cpp
 
-u8* func_001a80c8(void);  // table24_find_by_id
+u8* YS__ITEM_TABLE__Get(void);  // table24_find_by_id
 s32 func_001a67b0(u32);
 // 001a3820: moved to src/anon/unit_001a2a50.cpp
 
 void func_00239700(void*);
-u32 func_001ab810(void);  // get_global_1c7cec0
+u32 YS__FONT__GetSequence(void);  // get_global_1c7cec0
 u32 func_001ab800(void);
 void YI__SEQUENCE__Init(void*, u32, u32);
 // 001ac208: moved to src/anon/unit_001abb28.cpp
@@ -100,7 +100,7 @@ s32 func_001bb4a0(void);
 u8* func_001bbcb0(void);
 // 001bc130: moved to src/yasui/libys/mission.cpp
 
-void func_001dca30(u32, u32, u32);  // obj_set48_52_flag40000
+void ryj__EFFECT__set_reference_pos(u32, u32, u32);  // obj_set48_52_flag40000
 // 001c16a0: moved to src/anon/unit_001c0638.cpp
 void func_001c16a0(u32* p, u32 x);
 
@@ -117,7 +117,7 @@ void func_00105110(void*);
 extern u8* D_01d5ba20;
 // 001d3b68: moved to src/anon/unit_001d35e0.cpp
 
-s32 func_001d3f38(u8* p);  // 0x001d3f38: definition moved into src/anon/unit_001d3c08.cpp
+s32 YS__LIMIT_TABLE__is_change_idle(u8* p);  // 0x001d3f38: definition moved into src/anon/unit_001d3c08.cpp
 
 void func_00106420(void*);
 
@@ -125,7 +125,7 @@ void func_00106420(void*);
 void sceVu0CopyVector(void*, void*);  // memcpy16
 extern u32 D_00354bc0;
 extern u32 D_00354be0;
-void func_00209e80(u8* a, u8* b);  // 0x00209e80: definition moved into src/anon/unit_00209d68.cpp
+void pppRyjDrawMatrixWorldDttFrCon(u8* a, u8* b);  // 0x00209e80: definition moved into src/anon/unit_00209d68.cpp
 
 extern u8 D_0035daec;
 extern u8 D_0035daed;
@@ -168,7 +168,7 @@ extern u32 D_00361a50;
 extern u8* D_0034e948;
 void func_001c11a8(u32);
 void func_00197780(void);
-void func_00197cc0(void);
+void YS__EVENT__LayerOn(void);
 void func_00139858(u32);
 void func_002bfaf0(void);  // 0x002bfaf0: definition moved into src/anon/unit_002bebd0.cpp
 

@@ -199,24 +199,24 @@ namespace n00207050 {
 // 0x001dffd8: definition moved into src/anon/unit_001deb58.cpp
 
 extern u32 D_01d9e6e4 asm("D_01d9e6e4");
-void func_001e7798(u32, u32) asm("func_001e7798");
+void pppFree(u32, u32) asm("pppFree");
 /*TARGET 00207050*/
 // Releases the three handles at +12/+16/+20 of the sub-block.
 void pppRyjMegaPlaceDes(u8* p, u8* d) asm("pppRyjMegaPlaceDes");
 // Releases the three handles at +12/+16/+20 of the sub-block.
 void pppRyjMegaPlaceDes(u8* p, u8* d) {
     u32* s = (u32*)(p + **(s32**)(d + 12) + 160);
-    if (s[3]) { func_001e7798(D_01d9e6e4, s[3]); s[3] = 0; }
-    if (s[4]) { func_001e7798(D_01d9e6e4, s[4]); s[4] = 0; }
-    if (s[5]) { func_001e7798(D_01d9e6e4, s[5]); s[5] = 0; }
+    if (s[3]) { pppFree(D_01d9e6e4, s[3]); s[3] = 0; }
+    if (s[4]) { pppFree(D_01d9e6e4, s[4]); s[4] = 0; }
+    if (s[5]) { pppFree(D_01d9e6e4, s[5]); s[5] = 0; }
 }
 }  // namespace n00207050
 
 // 002070d0 (was src/anon/auto80_199_queue.cpp)
 namespace n002070d0 {
 /*TARGET 002070d0*/
-void func_002070d0(u32 a0, u32 a1, u32 a2) asm("_Z13func_002070d0jjj");
-void func_002070d0(u32 a0, u32 a1, u32 a2) {
+void pppRyjMegaPlaceShape(u32 a0, u32 a1, u32 a2) asm("_Z20pppRyjMegaPlaceShapejjj");
+void pppRyjMegaPlaceShape(u32 a0, u32 a1, u32 a2) {
     u32 t5 = a0;
     u32 t6 = *(u32*)(a2 + 12);
     u32 t7 = *(u32*)(t6 + 4);
@@ -250,8 +250,8 @@ void func_00207128(u8* base, u8* c) {
 // 00207150 (was src/anon/auto80_199_queue.cpp)
 namespace n00207150 {
 /*TARGET 00207150*/
-void func_00207150(u32 a0, u32 a1, u32 a2) asm("_Z13func_00207150jjj");
-void func_00207150(u32 a0, u32 a1, u32 a2) {
+void pppRyjMegaPlaceModel(u32 a0, u32 a1, u32 a2) asm("_Z20pppRyjMegaPlaceModeljjj");
+void pppRyjMegaPlaceModel(u32 a0, u32 a1, u32 a2) {
     u32 t5 = a0;
     u32 t6 = *(u32*)(a2 + 12);
     u32 t7 = *(u32*)(t6 + 4);

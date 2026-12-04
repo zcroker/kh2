@@ -13,7 +13,7 @@ extern f32 D_00349e14;
 W1985Obj* func_00167bf0(s32);
 
 // Steps a two-track key animation and writes the interpolated values to bytes 0x44/0x45.
-void func_0023cfb8(void);  // 0x0023cfb8: definition moved into src/anon/unit_0023c968.cpp
+void YI__VIBRATION__Management(void);  // 0x0023cfb8: definition moved into src/anon/unit_0023c968.cpp
 
 struct W1985Mtx {
     f32 m[4][4];
@@ -98,7 +98,7 @@ W1985Vec* func_002d1f30(W1985Mgr*);
 f32 func_001cbf50(f32);
 f32 cosf(f32);
 f32 sinf(f32);
-s32 func_001cbab0(W1985Self*);
+s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(W1985Self*);
 W1985Pl* func_002d1260(void);
 void func_001ca910(W1985Self*);
 bool func_001ca9c0(W1985Self*);

@@ -21,8 +21,8 @@ struct Obj148 { u8 pad[287]; u8 slot; };
 // Put o into the first free slot at or after its preferred index; bump the owner's count.
 void func_00148a68(s32* owner, Obj148* o);  // 0x00148a68: definition moved into src/anon/unit_00147140.cpp
 
-u8 func_00242d58(void);
-u32 func_00242ce8(void);
+u8 Tz__Config__isCameraVRev(void);
+u32 Tz__Config__isCameraHRev(void);
 extern u64 D_0034a970[];
 // 001584a0, 001584f8: moved to src/harata/libdk/cameraconfig.cpp
 
@@ -50,7 +50,7 @@ void func_00181178(void*);
 struct Sub1a2 { u8 pad[10]; u8 v; };
 struct Obj1a2 { u8 pad[394]; u16 a; u8 pad2[6]; u16 b; u8 pad3[580 - 404]; Sub1a2* s; };
 // Add n to two counters, and to a sub-value capped at 100.
-void func_001a25c8(Obj1a2* o, s32 n);  // 0x001a25c8: definition moved into src/anon/unit_0019fb70.cpp
+void YS__SHEET__add_wisdom(Obj1a2* o, s32 n);  // 0x001a25c8: definition moved into src/anon/unit_0019fb70.cpp
 
 struct Ent1a8 { u16 id; u16 pad; u8 type; u8 pad2[7]; };
 struct Tbl1a8 { u16 pad; u16 count; Ent1a8 e[1]; };
@@ -70,17 +70,17 @@ void func_001adbc0(void);  // 0x001adbc0: definition moved into src/anon/unit_00
 
 extern void* D_00350dec;
 void* func_001708f8(void*, s32);
-void* func_001af7c0(void*, void*);
+void* YS__GAMEOVER__get_motion(void*, void*);
 struct Obj1af { u8 pad[4]; void* a; u8 pad2[40]; void* b; void* c; };
 void func_001af778(Obj1af* o);  // 0x001af778: definition moved into src/anon/unit_001ada38.cpp
 
 struct Obj1b4 { u8 pad[64]; u32 flags; };
 extern Obj1b4* D_01d48cb0;
-void func_001b5460(Obj1b4*);
+void YS__LIMIT__destroy(Obj1b4*);
 void func_001b4f40(Obj1b4*);
 void func_00105110(void*);
 // Destroy and free the singleton at D_01d48cb0.
-void func_001b43e0(void);  // 0x001b43e0: definition moved into src/anon/unit_001b2780.cpp
+void YS__LIMIT__Finalizer(void);  // 0x001b43e0: definition moved into src/anon/unit_001b2780.cpp
 void u_call0_001b5400(void) asm("_Z16u_call0_001b5400v");
 void u_call0_001b5400(void);  // 0x001b5400: definition moved into src/anon/unit_001b2780.cpp
 
@@ -114,7 +114,7 @@ s32 func_00241670(void* a);  // 0x00241670: definition moved into src/anon/unit_
 
 struct Bits242 { u32 pad; u32 lo : 6; u32 off : 1; };
 void* func_001058e8(void);
-void func_00242ca0(u8 on);  // 0x00242ca0: definition moved into src/anon/unit_00242478.cpp
+void Tz__Config__SetCommandKH2(u8 on);  // 0x00242ca0: definition moved into src/anon/unit_00242478.cpp
 
 struct Pad267 { u8 pad[28]; u16 mask; };
 extern Pad267* D_0035f0e4;
@@ -146,7 +146,7 @@ void func_002de698(u8* p);  // 0x002de698: definition moved into src/anon/unit_0
 
 struct Own2e8 { u8 pad[4]; void* h; };
 struct Obj2e8 { Own2e8* o; void* v; f32 a; f32 b; };
-void func_001b2210(void*, void*, f32, f32);
+void YS__OBJ__prepare_hop(void*, void*, f32, f32);
 void func_0016bd60(void*, s32);
 void Ts__trap_obj_hop_direct(Obj2e8* o);  // 0x002e8390: definition moved into src/anon/unit_002e7b10.cpp
 

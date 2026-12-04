@@ -48,7 +48,7 @@ u32 sa__MUSICAL_2D__read() {
     return func_0023fa70(D_0035e2e8, func_0022b7f0(), -200);
 }
 
-void func_0022b898(void) {
+void sa__MUSICAL_2D__init(void) {
     func_0023fa90(D_0035e2e8, func_0022b7f0());
     u32 a = func_0023f908(D_0035e2e8, 0);
     u32 b = func_0023f948(D_0035e2e8, 0);

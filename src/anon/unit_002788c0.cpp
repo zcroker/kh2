@@ -30,7 +30,7 @@ s32 func_00236ca8(s32, s32) asm("func_00236ca8");
 s32 func_002570f0(void) asm("func_002570f0");
 void func_0028bae0(s32, s32, s32, s32, s32, s32, s32, u8*, s32) asm("func_0028bae0");
 void Tz__CmAbility__SetIndiAbilityDefaultPos(void) asm("Tz__CmAbility__SetIndiAbilityDefaultPos");
-void func_0027aaa0(void) asm("func_0027aaa0");
+void Tz__CmAbility__UpdateIndiAbilityList(void) asm("Tz__CmAbility__UpdateIndiAbilityList");
 s32 func_00283ab8(s32) asm("func_00283ab8");
 s32 func_0028af88(s32) asm("func_0028af88");
 void func_0028af18(s32, s32) asm("func_0028af18");
@@ -54,8 +54,8 @@ extern u8* D_0035f230 asm("D_0035f230");
 // sprite per list entry (cnt is 4 or 2), then the window.
 // The three tables at 0x373e30-0x373e58 are const (.rodata): a read of a const object cannot conflict
 // with the 9th-argument store `sw zero,0(sp)`, so the scheduler is free to issue that store first.
-void func_002788c0(void) asm("func_002788c0");
-void func_002788c0(void) {
+void Tz__CmAbility__SetupAbility(void) asm("Tz__CmAbility__SetupAbility");
+void Tz__CmAbility__SetupAbility(void) {
     u8* m;
     s32 i, j;
     s32 a, b, x, y;
@@ -121,7 +121,7 @@ done:
     s32 t = func_002570f0();
     func_0028bae0(D_0035f04c, id, lay, img, t, cnt, cnt, m, 0);
     Tz__CmAbility__SetIndiAbilityDefaultPos();
-    func_0027aaa0();
+    Tz__CmAbility__UpdateIndiAbilityList();
     if (func_00283ab8(2)) {
         func_0028af18(D_0035f01c, func_0028af88(D_0035f01c) | 0x400);
         Tz__CmTop__CreatePadHelp(0xcbdd, -1, -1);

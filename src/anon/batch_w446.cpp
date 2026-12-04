@@ -3,12 +3,12 @@ extern "C" {
 extern s32 D_0035f024;
 s32 func_00289380(s32);
 s32 func_00287cd0(void);
-void func_0026c470(void);
+void Tz__CmParty__Ctrl(void);
 s32 func_0026d180(void);
 void func_00287c30(void);
 void func_0026c048(void);
 void func_0028af18(s32, s32);
-s32 func_00257610(s32);
+s32 Tz__CmTop__isLoopWarningWin(s32);
 void func_00287c90(s32);
 s32 func_00289310(s32);
 s32 func_00287df0(s32, s32, s32, s32, s32);

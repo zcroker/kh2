@@ -42,7 +42,7 @@ void func_001e0998(void*);
 void dk__Clock__newGame(void);
 void func_00105860(void*, s32);
 void YS__VMCOMMON__NewGame(void);
-void func_0023d3d0(void);
+void Tz__MenuCommon__NewGame(void);
 
 struct Q { u32 w[4]; u8 b; };
 // 00105748: moved to src/common/saveram.cpp
@@ -69,7 +69,7 @@ struct V140 {
     }
 } __attribute__((aligned(16)));
 struct In140 { u64 f0; u64 f8; u8 pad[20]; f32 f36; u32 pad2; f32 f44; };
-s32 func_0019c498(u32);
+s32 YS__OBJ__can_subjective(u32);
 s32 func_0019c4d0(u32);
 void dk__ObjCamera__cancelSubjective(f32);
 f32 func_0013fd10(u8*);
@@ -172,10 +172,10 @@ static inline void mulmat159(M159* d, const void* a, const void* b) {
 extern "C" {
 struct E187 { u32 f0; u32 f4; u32 f8; };
 s32 YS__FRIEND__stun_recov(u8*, s32);
-s32 func_001a1910(E187*, s32, s32);  // entry12_add_clamped
+s32 YS__SHEET___add_hp(E187*, s32, s32);  // entry12_add_clamped
 void dk__GAUGE__cure(u8*);
-void func_0019d3f8(u8*, s32, s32);
-void func_0019d3b8(u8*, s32, s32);
+void YS__LOCKON__Cure(u8*, s32, s32);
+void YS__LOCKON__Damage(u8*, s32, s32);
 void func_00187818(u8*);
 
 // 00187520: moved to src/anon/unit_00185d10.cpp
@@ -198,11 +198,11 @@ struct P196 {
     u32 f0; void* f4; u32 f8; u8 pad[48]; H196* f60; u8 pad2[4]; u32 f68; u8 pad3[8]; u8 f80[76]; u32 f156; u32 f160;
 };
 struct G196 { u32 f0; u32 f4; };
-void func_00226ac0(void*, u8*, u32, u32, void (*)(void), u32, u32);
+void sa__EVENT__event_run(void*, u8*, u32, u32, void (*)(void), u32, u32);
 void func_00197d40(void);
-void func_00196e00(P196*);
+void YS__EVENT__dtor(P196*);
 void func_00105110(P196*);
-void func_001c1130(s32);  // copy_record_block_to_table
+void YS__SELECTOR__SetPauseMode(s32);  // copy_record_block_to_table
 void func_0014c9d8(s32);
 void func_00197760(void);
 void func_00197c90(void);
@@ -231,9 +231,9 @@ struct S1a9 {
 };
 extern "C" {
 extern f32 D_00349e10;
-void func_001aa7f0(T1a9*, u32);
+void YS__MESSAGEDRAW__ENV__ENV(T1a9*, u32);
 void func_001a9a28(u32, u8*, s32*, s32*);
-u32 func_001aa6f0(S1a9*, u32);
+u32 YS__MESSAGEDRAW__AlignDrawPos(S1a9*, u32);
 u32 YS__MESSAGE__get_line_length(u8*);
 void func_001aa850(T1a9*, u32);
 u8* YS__MESSAGEDRAW__draw_line(S1a9*, T1a9*, u8*);
@@ -262,7 +262,7 @@ u32 func_001ae7d0(S1ae* s, u8* buf, u32 size);  // 0x001ae7d0: definition moved 
 // ---- 1b5b20 ----
 extern "C" {
 struct C1b5 { u8 pad[384]; s32 f384; u8 pad2[48]; f32 f436; };
-void* func_001d3fe0(u16);
+void* YS__LIMIT_TABLE__Get(u16);
 s32 func_001b58a8(void);
 s32 func_001c8db8(void*, s32);
 s32 func_001d3f80(void*);
@@ -308,7 +308,7 @@ void func_001ceb40(S1ce*, s32);
 s32 YS__BTLOBJ__is_damage_motion(u8*);
 void YS__LIGHTCYCLE__check_turn(S1ce*, u8*, u32);
 extern u8* D_0034e948;
-void wt_001ce930(S1ce*) asm("_Z16wtarget_001ce930jjjj");
+void wt_001ce930(S1ce*) asm("_Z20YS__LIGHTCYCLE__execjjjj");
 
 void wt_001ce930(S1ce* s);  // 0x001ce930: definition moved into src/anon/unit_001ce6e8.cpp
 }
@@ -327,7 +327,7 @@ struct G1cf { u8 pad[15792]; u16 c0; u16 c1; };
 void func_00177dc8(u8*, u32, s32, u32, u32);
 void YS__PLAYER___OVR_add_hp(u8*, u32, s32, s32);
 void func_001a1a50(C1cf*, s32);
-void func_001d2648(u8*, u32, f32);  // clear_fields_0_4_32
+void YS__INTERVAL_INFO__start(u8*, u32, f32);  // clear_fields_0_4_32
 void func_001c8d80(void*, s32);
 extern u8 D_00352360;
 #ifndef BIG1CD_DECL
@@ -347,11 +347,11 @@ struct B1d1 { u32 w[8]; };
 s32 YS__PLAYER__is_changing(u8*);
 s32 func_001a2478(u32);  // count_div4_compare
 u32* func_00177860(u8*);
-T1d1* func_001a80c8(u16);  // table24_find_by_id
+T1d1* YS__ITEM_TABLE__Get(u16);  // table24_find_by_id
 void* YS__COMMAND_ELEM__Get(u16);
 s32 YS__COMMAND_SLOT__GetStatus(void*, u8*, s32);
 void func_00190128(B1d1*);
-void func_001bd3e0(u32, s32, u16, B1d1*, s32, s32);
+void YS__PLAYER_COMMAND__override(u32, s32, u16, B1d1*, s32, s32);
 extern u16 D_0036e390[];
 
 s32 func_001d1070(u8* self);  // 0x001d1070: definition moved into src/anon/unit_001d0cb8.cpp
@@ -379,7 +379,7 @@ V1df* func_001dc670(u32);
 extern s32 D_00352b50;
 
 // sets the model tint from the light colour, optionally as greyscale
-void func_001dfca8(u8* self, u8 grey);  // 0x001dfca8: definition moved into src/anon/unit_001deb58.cpp
+void ryj__PAX__MANAGER__set_obj_color(u8* self, u8 grey);  // 0x001dfca8: definition moved into src/anon/unit_001deb58.cpp
 }
 
 // ---- 225788 ----
@@ -387,13 +387,13 @@ extern "C" {
 union K225 { s32 i; s16 h; };
 struct R225 { K225 kind; u32 pad[4]; u32 f20; u32 pad2[6]; char name[16]; };
 struct S225 { u32 f0; u16 f4; s16 h6; };
-void func_00225550(S225*);
+void sa__EVENT__initBgmMemory(S225*);
 void func_00136cc8(void*, s16);
 R225* func_00227a28(void);
 u32 func_002bd260(s16);
 u32 func_002bd2f0(u32, u32*);
 char* func_002ff2e8(char*, u32);
-void func_002256c8(R225*, u32);
+void sa__EVENT__read_bgm_data(R225*, u32);
 void YS__FILE__ReadBack(u32, u32, void (*)(void), R225*);
 void func_00226030(void);
 s32 func_001688b8(void);
@@ -401,7 +401,7 @@ void func_00102448(void*, s32);
 
 static inline void setup225(R225* r, u32 o) {
     func_002ff2e8(r->name, o);
-    func_002256c8(r, o);
+    sa__EVENT__read_bgm_data(r, o);
     YS__FILE__ReadBack(o, r->f20, func_00226030, r);
 }
 
@@ -420,17 +420,17 @@ s32 sa__EVENT__checkStart(u16);
 void YS__OBJ__is_valid(void*);  // list_contains_ptr
 f32 func_00227c78(u8*);
 void func_0016adc8(void*, V22f);
-void func_0022f6b8(void*, V22f*);
+void sa__EVENT__set_rot(void*, V22f*);
 extern E22f* D_0035dcfc;
 
-void func_0022f7c0(u8* s);  // 0x0022f7c0: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__set_bin_seq_posi(u8* s);  // 0x0022f7c0: definition moved into src/anon/unit_0022d358.cpp
 }
 
 // ---- 231390 ----
 extern "C" {
 f32 func_00230f10(u8*, s32, s32, f32);
 
-void func_00231390(f32* out, u8* c, f32 t);  // 0x00231390: definition moved into src/anon/unit_002302c0.cpp
+void sa__EVENT__calcValue_objDefault(f32* out, u8* c, f32 t);  // 0x00231390: definition moved into src/anon/unit_002302c0.cpp
 }
 
 // ---- 2529a8 ----
@@ -444,7 +444,7 @@ extern s16 D_0035eea0;
 extern u16* D_0035ee90[];
 extern s16 D_003726a8[];
 
-void func_002529a8(void);  // 0x002529a8: definition moved into src/anon/unit_00250fb8.cpp
+void Tz__ALCA__SetLayList(void);  // 0x002529a8: definition moved into src/anon/unit_00250fb8.cpp
 }
 
 // ---- 262af8 ----
@@ -462,7 +462,7 @@ void func_00281cf0(u16);
 s32 func_002570a0(s32);
 extern u32 D_0035f01c;
 
-void func_00262af8(void);  // 0x00262af8: definition moved into src/anon/unit_0025f6b8.cpp
+void Tz__CmItem__UpdateHelpMess(void);  // 0x00262af8: definition moved into src/anon/unit_0025f6b8.cpp
 }
 
 // ---- 268c68 ----
@@ -480,7 +480,7 @@ extern u32 D_0035f0ec;
 extern u32 D_0035f01c;
 extern u32 D_0035f04c;
 
-void func_00268c68(void);  // 0x00268c68: definition moved into src/anon/unit_00268b30.cpp
+void Tz__CmEquip__SetEquipDefaultPos(void);  // 0x00268c68: definition moved into src/anon/unit_00268b30.cpp
 }
 
 // ---- 275b60 ----
@@ -502,15 +502,15 @@ static inline void reset275(s32 i, s32 id) {
 }
 
 // puts the four menu cursors back on their idle animations
-void func_00275b60(void);  // 0x00275b60: definition moved into src/anon/unit_002748a0.cpp
+void Tz__Jiminy__SetLoopMainFrame(void);  // 0x00275b60: definition moved into src/anon/unit_002748a0.cpp
 }
 
 // ---- 27c5a0 ----
 extern "C" {
 u32 func_00257770(void);
 void func_0028f4d8(s32, s32, s32);
-void func_0027c9a8(void);
-void func_0027ccf8(void);
+void Tz__CmConfig__GetConfig(void);
+void Tz__CmConfig__CreateList(void);
 s32 func_00257070(s32);
 s32 func_00257088(s32);
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32);
@@ -526,7 +526,7 @@ void func_0028bae0(u32, u32, u32, u32, u32, s32, s32, u32, s32);
 void func_0028af28(u32, s32);
 u32 func_0028b040(u32);
 void func_0027d810(u32);
-void func_0027d008(void);
+void Tz__CmConfig__UpdateList(void);
 void func_00287cc0(s32);
 extern u32 D_0035f01c;
 extern u32 D_0035f03c;
@@ -547,7 +547,7 @@ s32 func_00103398(s16);
 s32 func_001033b0(s16);
 void func_00242fa0(void);
 VT288* func_00243150(s32);
-void func_002530c8(void);  // set_state_30012
+void Tz__CampMenu__InitPriority(void);  // set_state_30012
 VT288* func_00253330(s32);
 void func_00103ea0(void (*)(void));  // set_hook_ptr
 void func_00288638(void);

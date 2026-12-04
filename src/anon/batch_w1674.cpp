@@ -30,7 +30,7 @@ extern "C" {
 extern void* D_0034e948;
 QV186* YS__OBJ__get_pos(void*);
 s32 func_001d7b90(void*);
-void func_001cf0d8(Obj186*, Msg186*);
+void YS__TRPLAYER__ExecDamageReaction(Obj186*, Msg186*);
 u32 func_0018ca48(u8);
 s32 func_001c0cd8(Obj186*);
 void func_001c0e60(Obj186*);

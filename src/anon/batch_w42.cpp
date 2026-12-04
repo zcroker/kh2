@@ -109,21 +109,21 @@ struct E344 { u8 pad[328]; s32 x; s32 y; u8 pad2[8]; };
 
 // 001be940
 s32 YS__OBJ__can_control(u32);  // vtable_call_slot64_flags
-void func_001d6da8(void*);
+void YS__SUMMON_TABLE__MakeList(void*);
 void YS__COMMAND_MENU__make(void*, void*);
 void func_001be940(u8* p);  // 0x001be940: definition moved into src/anon/unit_001bc568.cpp
 
 // 001c35a0: for each of 5 groups, record the highest level whose flag is set
 extern u8 D_0036dde8[5][5];
-void func_001c35a0(u32* bits);  // 0x001c35a0: definition moved into src/anon/unit_001c2b58.cpp
+void YS__ABILITY__set_level(u32* bits);  // 0x001c35a0: definition moved into src/anon/unit_001c2b58.cpp
 
 // 001dca70
-void func_001e7070(u32, u32);
-void func_001e7088(u32, u32);
+void pppSetReferencePos(u32, u32);
+void pppSetReferenceMatrix(u32, u32);
 void func_001dca70(u8* p);  // 0x001dca70: definition moved into src/anon/unit_001dbfd8.cpp
 
 // 001dcb98: set an effect's colour from 8-bit RGBA (128 = 1.0)
-void func_001dcb98(void* fx, u8* rgba);  // 0x001dcb98: definition moved into src/anon/unit_001dbfd8.cpp
+void ryj__EFFECT__set_color(void* fx, u8* rgba);  // 0x001dcb98: definition moved into src/anon/unit_001dbfd8.cpp
 
 // 001dee10: release the attached object
 struct NoTail { ~NoTail() {} };
@@ -158,7 +158,7 @@ u32 func_00242418(u8* p, s32 n);  // 00242418: moved to src/tozawa/crc.cpp (link
 
 // 00247bb0: update the four active entries
 extern u8* D_0035ed34;
-void func_00247bb0(void);  // 0x00247bb0: definition moved into src/anon/unit_00242478.cpp
+void heco_leave_new_marks(void);  // 0x00247bb0: definition moved into src/anon/unit_00242478.cpp
 
 // 00263cc0
 extern u8* D_0035f0dc;

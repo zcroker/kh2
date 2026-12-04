@@ -77,7 +77,7 @@ W1618V* YS__OBJ__get_pos(W1618Obj*);
 W1618V YS__OBJ__get_dir(W1618Obj*);
 s32 func_00143470(W1618V*, W1618Box*, W1618V*, W1618V*, W1618V*, W1618V*, u8*);
 f32 W1618_get_step_height(W1618Obj*) asm("_ZN2YS3OBJ15get_step_heightEv");
-bool func_0019bfd0(W1618Obj*, const W1618V&);
+bool YS__OBJ__check_hang(W1618Obj*, const W1618V&);
 void W1618_set_dir(W1618Obj*, const W1618V&) asm("_ZN2YS3OBJ7set_dirERKN2kn7FVectorE");
 void W1618_set_pos(W1618Obj*, const W1618V&) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void W1618_change_action(W1618Obj*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");

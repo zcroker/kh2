@@ -41,7 +41,7 @@ s32 func_00281140(u32, s32) asm("func_00281140");
 s32 func_00281180(u32, s32) asm("func_00281180");
 s32 func_00281100(u32) asm("func_00281100");
 s32 func_0023aa98(u8*) asm("func_0023aa98");
-s32 func_00277708(s32) asm("func_00277708");
+s32 Tz__CmAbility__SetupFormSelector(s32) asm("Tz__CmAbility__SetupFormSelector");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 s32 func_00257070(s32) asm("func_00257070");
 s32 func_002892f8(u32) asm("func_002892f8");
@@ -59,9 +59,9 @@ void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 s32 func_0023aa18(u8*) asm("func_0023aa18");
 s32 func_0023aa38(u8*) asm("func_0023aa38");
 void Tz__CmAbility__CreateTopList(void) asm("Tz__CmAbility__CreateTopList");
-void func_00279ec8(void) asm("func_00279ec8");
+void Tz__CmAbility__UpdateTopList(void) asm("Tz__CmAbility__UpdateTopList");
 s32 func_0028af88(u32) asm("func_0028af88");
-s32 func_00258068(s32) asm("func_00258068");
+s32 Tz__CmTop__isEnableSelector(s32) asm("Tz__CmTop__isEnableSelector");
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
 void func_0028af18(u32, s32) asm("func_0028af18");
 void func_00287cc0(s32) asm("func_00287cc0");
@@ -97,7 +97,7 @@ void Tz__CmAbility__SetupTop(s32 arg)
     *(s32*)(p + 0x198) = func_00281140(D_0035f010, 0);
     func_001395f8(p);
     s32 x = func_0023aa98(p + 0x18);
-    s32 m = func_00277708(1);
+    s32 m = Tz__CmAbility__SetupFormSelector(1);
     s32 n = m + 1;
     w = func_0023aa98(func_002891b8(D_0035f01c, m) + 0x18);
     { s32 q = w * m; m = q; }
@@ -159,9 +159,9 @@ void Tz__CmAbility__SetupTop(s32 arg)
         } while (i < cnt);
     }
     Tz__CmAbility__CreateTopList();
-    func_00279ec8();
+    Tz__CmAbility__UpdateTopList();
     s32 fl = func_0028af88(D_0035f01c);
-    if (func_00258068(0)) {
+    if (Tz__CmTop__isEnableSelector(0)) {
         fl |= 0x100;
         Tz__CmTop__CreatePadHelp(0xb373, -1, -1);
     }

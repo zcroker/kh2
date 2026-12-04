@@ -12,9 +12,9 @@ void* D_00350790 = 0;
 namespace n001a4db0 {
 u32 func_001c6e58(u32, u32, u32, u32) asm("func_001c6e58");
 extern u8 D_003507a0 asm("D_003507a0");
-u32 func_001a4db0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a4db0");
+u32 YS__PRIZE__PRIZE(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE__PRIZE");
 extern u32 D_00350790 asm("D_00350790");
-u32 func_001a4db0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE__PRIZE(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14, r15, r16;
     r16 = r4;
     u32 (*fp_call4_001c6e58)(u32, u32, u32, u32) = func_001c6e58;
@@ -50,7 +50,7 @@ u32 func_001a4df0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001a4e30 (from anon/batch_w57.cpp)
 namespace n001a4e30 {
-void func_001d5718(void*) asm("func_001d5718");
+void YS__SINGLETON_SE__dtor(void*) asm("YS__SINGLETON_SE__dtor");
 void func_0031e7f8(void*) asm("func_0031e7f8");
 void func_0016a358(void*) asm("_Z16u_call4_0016a358jjjj");
 extern u8 D_003507a0 asm("D_003507a0");
@@ -59,7 +59,7 @@ extern union DU { void* p; u8 c; } D_00350790 asm("D_00350790");
 void func_00105110(void*) asm("_ZN4AREA4FreeEPv");
 struct Base4 { void* vt; ~Base4() { func_0016a358(this); } };
 struct M2492 { u8 d[32]; ~M2492() { func_0031e7f8(this); } };
-struct E12 { u8 d[12]; ~E12() { func_001d5718(this); } };
+struct E12 { u8 d[12]; ~E12() { YS__SINGLETON_SE__dtor(this); } };
 struct C4 : Base4 {
     u8 p[2492 - 4]; M2492 m; E12 arr[2];
     ~C4() {
@@ -109,8 +109,8 @@ static inline f32 vlen_w96(const Vq_w96& a) {
 }
 u8* func_00177860(void) asm("_ZN2YS5PARTY11get_abilityEv");
 f32 fabsf(f32) asm("fabsf");
-s32 func_001a4ff8(u8* o, Vq_w96* p, f32 r, f32 h) asm("func_001a4ff8");
-s32 func_001a4ff8(u8* o, Vq_w96* p, f32 r, f32 h) {
+s32 YS__PRIZE__CanGet(u8* o, Vq_w96* p, f32 r, f32 h) asm("YS__PRIZE__CanGet");
+s32 YS__PRIZE__CanGet(u8* o, Vq_w96* p, f32 r, f32 h) {
     Vq_w96 d;
     if (*(u32*)(o + 2040) & 4) return 0;
     if (*(u32*)(*(u8**)(o + 12) + 8) & 0x40000) return 1;
@@ -185,8 +185,8 @@ void YS__PLAYER__add_drive(void*, f32) asm("YS__PLAYER__add_drive");
 void func_001d6110(u8, void*) asm("_ZN2YS10FORM_LEVEL11CheckMasterEiPNS_6PLAYERE");
 void dk__INFORMATION__openGetMunny(u8) asm("dk__INFORMATION__openGetMunny");
 void func_00242500(u8) asm("_ZN2Tz5Munny3AddEj");
-void func_001a52a8(void* a0, void** o, u8* c) asm("func_001a52a8");
-void func_001a52a8(void* a0, void** o, u8* c) {
+void YS__PRIZE__get_common(void* a0, void** o, u8* c) asm("YS__PRIZE__get_common");
+void YS__PRIZE__get_common(void* a0, void** o, u8* c) {
     struct E1a5* e = &D_0036d578[c[20]];
     if (e->f > 0.0f) YS__PARTY__prize_recov(o, e->f);
     if (e->b4) (*(VF4*)((u8*)*o + 120))(o, e->b4, 0, 0);
@@ -206,22 +206,22 @@ void func_001a52a8(void* a0, void** o, u8* c) {
 namespace n001a5380 {
 extern void (*D_0032ba34)(void);
 void YS__PRIZEEFFECT__get(void*, void*, s32) asm("YS__PRIZEEFFECT__get");
-void func_001a52a8(void*, void*, void*) asm("func_001a52a8");
+void YS__PRIZE__get_common(void*, void*, void*) asm("YS__PRIZE__get_common");
 void func_001a5380(void* a0, void* a1, void* a2) asm("func_001a5380");
 void func_001a5380(void* a0, void* a1, void* a2) {
     YS__PRIZEEFFECT__get(a2, a1, 0);
-    func_001a52a8(a0, a1, a2);
+    YS__PRIZE__get_common(a0, a1, a2);
 }
 }  // namespace n001a5380
 
 // 001a53d0 (from anon/batch_w55.cpp)
 namespace n001a53d0 {
 void YS__PRIZEEFFECT__get(u32, u32, s32) asm("YS__PRIZEEFFECT__get");
-void func_001a52a8(u32, u32, u32) asm("func_001a52a8");
-void func_001a53d0(u32 a, u32 b, u32 c) asm("func_001a53d0");
-void func_001a53d0(u32 a, u32 b, u32 c) {
+void YS__PRIZE__get_common(u32, u32, u32) asm("YS__PRIZE__get_common");
+void YS__PRIZE__AladdinDrain(u32 a, u32 b, u32 c) asm("YS__PRIZE__AladdinDrain");
+void YS__PRIZE__AladdinDrain(u32 a, u32 b, u32 c) {
     YS__PRIZEEFFECT__get(c, b, 1);
-    func_001a52a8(a, b, c);
+    YS__PRIZE__get_common(a, b, c);
 }
 }  // namespace n001a53d0
 
@@ -259,7 +259,7 @@ s32 YS__OBJ__is_exist(W1687Party*) asm("_Z17YS__OBJ__is_existjjjj");
 W1687PrizeTable* prizetable_Get(s32) asm("_ZN2YS10PRIZETABLE3GetEi");
 s32 status_GetPrizeRatio(W1687PrizeTable*, s32, f32) asm("_ZN2YS6STATUS13GetPrizeRatioEv");
 f32 func_00191b70(void) asm("_ZNK2YS10PRIZETABLE7get_numEif");
-s32 func_001d0820(void) asm("func_001d0820");
+s32 YS__MICKEY__IsExist(void) asm("YS__MICKEY__IsExist");
 s32 func_001a5af0(s32) asm("func_001a5af0");
 void func_001a5880(u32, s32, s32) asm("func_001a5880");
 void YS__PRIZEBOX__Appear(u32, u32) asm("YS__PRIZEBOX__Appear");
@@ -305,7 +305,7 @@ void YS__PRIZE__Appear(u32 obj, s32 id)
     W1687NoTail nt;
     W1687PrizeTable* t;
     f32 k = func_00191b70();
-    s32 flag = func_001d0820();
+    s32 flag = YS__MICKEY__IsExist();
     if (D_00350790) {
         t = prizetable_Get(id);
         if (!(D_0034f240 & 0x200) || flag) {
@@ -349,7 +349,7 @@ void func_001a5880(u32 a, s32 k, s32 n) {
 
 // 001a58f8 (from anon/tiny_auto80_queue.cpp)
 namespace n001a58f8 {
-extern u32 func_001c1708(...) asm("func_001c1708");
+extern u32 YS__MASSEFFECT__MANAGER__clear(...) asm("YS__MASSEFFECT__MANAGER__clear");
 extern u32 YS__PRIZE_MU__ClearAll(...) asm("YS__PRIZE_MU__ClearAll");
 u32 YS__PRIZE__ClearAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__PRIZE__ClearAll");
 extern u32 D_00350790 asm("D_00350790");
@@ -358,7 +358,7 @@ u32 YS__PRIZE__ClearAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, 
     r15 = D_00350790;
     if (r15 != 0u) {
         r4 = ((u32*)(u32)r15)[637];
-        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_001c1708)(r4, r5, r6, r7, r8, r9, r10, r11);
+        r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__MASSEFFECT__MANAGER__clear)(r4, r5, r6, r7, r8, r9, r10, r11);
     }
     return ((u32(*)())YS__PRIZE_MU__ClearAll)();
 }
@@ -393,9 +393,9 @@ extern u32 D_0034e948 asm("D_0034e948");
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 u32 YS__PRIZEEFFECT__can_get(...) asm("YS__PRIZEEFFECT__can_get");
 u32 YS__PRIZEEFFECT__get(...) asm("YS__PRIZEEFFECT__get");
-void func_001d8d08(u32 a0, f32 a1) asm("func_001d8d08");
-void func_001a5990(u32 a0, u32 a1, f32 a2) asm("func_001a5990");
-void func_001a5990(u32 a0, u32 a1, f32 a2) {
+void YS__MISSION__AddGauge(u32 a0, f32 a1) asm("YS__MISSION__AddGauge");
+void YS__PRIZE__CheckGetGauge(u32 a0, u32 a1, f32 a2) asm("YS__PRIZE__CheckGetGauge");
+void YS__PRIZE__CheckGetGauge(u32 a0, u32 a1, f32 a2) {
     u32 s0 = D_0034e948;
     if (YS__OBJ__is_exist(s0) == 0) {
         return;
@@ -407,7 +407,7 @@ void func_001a5990(u32 a0, u32 a1, f32 a2) {
         return;
     }
     YS__PRIZEEFFECT__get(a0, s0, 0);
-    func_001d8d08(a1, a2);
+    YS__MISSION__AddGauge(a1, a2);
 }
 }  // namespace n001a5990
 
@@ -416,7 +416,7 @@ namespace n001a5a48 {
 void ctarget0_001a5a48(void) asm("_Z17ctarget0_001a5a48v");
 struct Ent { u8 pad[40]; u32 on : 1; };
 Ent* func_001c16f0(void*, Ent*) asm("_ZN2YS10MASSEFFECT7MANAGER4eachEPS0_");
-void func_001a53d0(void*, u32, Ent*) asm("func_001a53d0");
+void YS__PRIZE__AladdinDrain(void*, u32, Ent*) asm("YS__PRIZE__AladdinDrain");
 extern u8* D_00350790 asm("D_00350790");
 extern u32 D_0034e948 asm("D_0034e948");
 void ctarget0_001a5a48(void) asm("_Z17ctarget0_001a5a48v");
@@ -427,7 +427,7 @@ void ctarget0_001a5a48(void) {
         p = q;
         if (!q->on) continue;
         u32 k = D_0034e948;
-        func_001a53d0(D_00350790, k, q);
+        YS__PRIZE__AladdinDrain(D_00350790, k, q);
     }
 }
 }  // namespace n001a5a48

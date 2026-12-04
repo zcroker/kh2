@@ -85,7 +85,7 @@ extern f32* D_00352130 asm("D_00352130");
 s32 W1652_IsAttach(W1652Obj*) asm("_ZN2YS3OBJ9is_attachEv");
 W1652Vec YS__OBJ__calc_motion_movement(W1652Obj*) asm("YS__OBJ__calc_motion_movement");
 W1652Vec YS__BTLOBJ__exec_hitback(W1652Obj*) asm("YS__BTLOBJ__exec_hitback");
-s32 func_0019bad8(W1652Obj*) asm("func_0019bad8");
+s32 YS__OBJ__is_hit_bg(W1652Obj*) asm("YS__OBJ__is_hit_bg");
 s32 func_0019c090(W1652Obj*) asm("func_0019c090");
 W1652Vec YS__OBJ__get_belt_conveyor_movement(W1652Obj*) asm("YS__OBJ__get_belt_conveyor_movement");
 W1652Vec func_001d3ac0(W1652Obj*) asm("func_001d3ac0");
@@ -114,7 +114,7 @@ void YS__OBJ__move(W1652Obj* self)
         acc += YS__OBJ__calc_motion_movement(self);
         if (self->flags588 & 2) acc += YS__BTLOBJ__exec_hitback(self);
         acc += self->v880 * (self->v880.w * D_00349e10);
-        if (func_0019bad8(self) && self->b654) {
+        if (YS__OBJ__is_hit_bg(self) && self->b654) {
             if (W1652_CanPush(self)) acc += YS__OBJ__get_belt_conveyor_movement(self);
         }
         acc += self->push;
@@ -324,7 +324,7 @@ u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 s32 func_0019bb18(u8*) asm("func_0019bb18");  // obj_is_blocked
 s32 dk__Aabbox__intersectInBox(u8*, u8*) asm("dk__Aabbox__intersectInBox");
 s32 func_002cf1f8(u8*, u8*) asm("func_002cf1f8");
-void func_001b7a18(u32, u32, u32) asm("func_001b7a18");
+void YS__OBJCLSN__check(u32, u32, u32) asm("YS__OBJCLSN__check");
 
 void func_00183848(u8* a, u32 b) {
     u8* o = 0;
@@ -337,7 +337,7 @@ void func_00183848(u8* a, u32 b) {
             if (!dk__Aabbox__intersectInBox(a + 1856, o + 1856)) continue;
         }
         if (!func_002cf1f8(a, o)) continue;
-        func_001b7a18(*(u32*)(a + 2088), *(u32*)(o + 2088), b);
+        YS__OBJCLSN__check(*(u32*)(a + 2088), *(u32*)(o + 2088), b);
     }
 }
 }  // namespace o5
@@ -456,7 +456,7 @@ s32 func_0019bb18(W1675Obj*) asm("func_0019bb18");
 void func_00183848(W1675Obj*, const W1675Vec&) asm("func_00183848");
 s32 func_002cebb0(void) asm("func_002cebb0");
 void func_002cf170(W1675Obj*, const W1675Vec&, const W1675Vec&) asm("func_002cf170");
-s32 func_0019bad8(W1675Obj*) asm("func_0019bad8");
+s32 YS__OBJ__is_hit_bg(W1675Obj*) asm("YS__OBJ__is_hit_bg");
 void W1675_PrepareBg(W1675Obj*) asm("_ZN2YS3OBJ20prepare_bg_collisionEv");
 s32 W1675_IsAttach(W1675Obj*) asm("_ZN2YS3OBJ9is_attachEv");
 s32 func_0019c090(W1675Obj*) asm("func_0019c090");
@@ -465,13 +465,13 @@ s32 func_0019c0f8(W1675Obj*) asm("func_0019c0f8");
 void func_00184308(W1675Obj*) asm("func_00184308");
 void dk__Octree__getOnPolygonInfo(W1675Vec*, W1675Ground*) asm("dk__Octree__getOnPolygonInfo");
 void dk__Octree__getOnPolygonInfo_2(W1675Vec*, W1675Ground*) asm("dk__Octree__getOnPolygonInfo_2");
-void func_001b3388(s32*, s32) asm("func_001b3388");
+void YS__OBJOCC__RIDE__check(s32*, s32) asm("YS__OBJOCC__RIDE__check");
 void func_001841f0(W1675Obj*) asm("func_001841f0");
 W1675Vec YS__OBJ__calc_land_movement(W1675Obj*, const W1675Vec&) asm("YS__OBJ__calc_land_movement");
 W1675Collider* func_001cecc8(void) asm("func_001cecc8");
 W1675Vec YS__OBJ__get_dir(W1675Obj*) asm("YS__OBJ__get_dir");
 f32 fabsf(f32) asm("fabsf");
-s32 func_0019c170(W1675Obj*) asm("func_0019c170");
+s32 YS__OBJ__is_straddle(W1675Obj*) asm("YS__OBJ__is_straddle");
 s32 YS__OBJ__is_fall(W1675Obj*, const W1675Vec&) asm("YS__OBJ__is_fall");
 static inline __attribute__((always_inline)) void W1675_CopyTag(W1675Tag* d, W1675Tag* s) { __builtin_memcpy(d, s, 4); }
 static inline bool W1675_CtlBusy(W1675Obj* self) { return (self->ctl->flags & 2) || (self->flags160 & 0x40); }
@@ -488,7 +488,7 @@ void YS__OBJ__move_at_bg(W1675Obj* self, W1675Vec acc, W1675Vec a, W1675Vec b)
     f32 len;
     if (func_0019bb18(self)) func_00183848(self, a);
     if (func_002cebb0()) func_002cf170(self, acc, a);
-    if (func_0019bad8(self)) {
+    if (YS__OBJ__is_hit_bg(self)) {
         W1675_PrepareBg(self);
         if (W1675_Blocked(self)) {
             self->target = acc + a + b;
@@ -506,7 +506,7 @@ void YS__OBJ__move_at_bg(W1675Obj* self, W1675Vec acc, W1675Vec a, W1675Vec b)
                     }
                 }
                 self->target = mv;
-            } else if (func_0019c170(self)) {
+            } else if (YS__OBJ__is_straddle(self)) {
                 d = mv;
                 len = d.normalize();
                 d *= len + self->f5b0 * D_0034ed08;
@@ -540,7 +540,7 @@ void YS__OBJ__move_at_bg(W1675Obj* self, W1675Vec acc, W1675Vec a, W1675Vec b)
         dk__Octree__getOnPolygonInfo(&self->prevPos, &self->ground);
         self->x810 = 0;
         self->ground.u40 = self->hi604;
-        if (!W1675_Blocked(self) && self->x608) func_001b3388(&self->x810, self->x608);
+        if (!W1675_Blocked(self) && self->x608) YS__OBJOCC__RIDE__check(&self->x810, self->x608);
     } else {
         self->pos = self->pos + acc + a + b;
         self->pos.w = 1.0f;
@@ -959,14 +959,14 @@ typedef void (*VF)(void*);
 struct Bits3 { u64 lo:3; u64 kind:4; u64 mid:26; u64 dirty:1; };
 struct Ent3 { u8 pad[1528]; f32 val; u32 pad2; union { u64 raw; Bits3 b; } u; };
 void* YS__OBJ__get_pos(Ent3*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
-s32 func_001a7610(void*, f32*, s32, f32, f32) asm("func_001a7610");
+s32 YS__BG__GetGroundPos(void*, f32*, s32, f32, f32) asm("YS__BG__GetGroundPos");
 static inline bool clean3(Ent3* e) { return !e->u.b.dirty; }
 
 f32 f_001849d8(Ent3* e) asm("_Z26YS__OBJ__get_shadow_heightj");
 f32 f_001849d8(Ent3* e) {
     if (!clean3(e)) {
         f32 out[4];
-        if (func_001a7610(YS__OBJ__get_pos(e), out, (s32)(e->u.raw >> 3) & 0xf, 100000.0f, 200.0f)) {
+        if (YS__BG__GetGroundPos(YS__OBJ__get_pos(e), out, (s32)(e->u.raw >> 3) & 0xf, 100000.0f, 200.0f)) {
             e->val = out[1];
             e->u.b.dirty = 0;
         } else {
@@ -1290,7 +1290,7 @@ struct U24_W80Eff { u8 pad[64]; U24_W80Vec pos; u8 pad2[100 - 80]; U24_W80Param 
 struct U24_W80Own { u8 pad[2548]; u8* heap; };
 void func_002cb708(void*) asm("func_002cb708");
 void func_00105110(void*) asm("func_00105110");
-void* func_0019b328(void*, u32) asm("func_0019b328");
+void* YS__UNIT_GROUP__get_path(void*, u32) asm("YS__UNIT_GROUP__get_path");
 void* YS__UNIT__GetPath(u32) asm("YS__UNIT__GetPath");
 HasF4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 void* func_002cd018(U1_Eff*, void*, HasF4*, f32) asm("func_002cd018");
@@ -1310,7 +1310,7 @@ s32 YS__OBJ__set_path(U1_Eff* o, u32 id, void* t) {
         o->eff = 0;
     }
     s = 0;
-    if (t) s = func_0019b328(t, id);
+    if (t) s = YS__UNIT_GROUP__get_path(t, id);
     if (!s && (o->f1416 & 0x80)) s = YS__UNIT__GetPath(id);
     if (!s) return 0;
     o->eff = func_002cd018(o, s, YS__OBJ__get_pos(o), 8.0f);
@@ -1322,7 +1322,7 @@ s32 YS__OBJ__set_path(U1_Eff* o, u32 id, void* t) {
 namespace o24 {
 void func_002cb708(u8*) asm("func_002cb708");
 void func_00105110(u8*) asm("func_00105110");
-u8* func_0019b380(u8*, u32) asm("func_0019b380");
+u8* YS__UNIT_GROUP__get_path_by_id(u8*, u32) asm("YS__UNIT_GROUP__get_path_by_id");
 u8* YS__UNIT__GetPathByID(u32) asm("YS__UNIT__GetPathByID");
 u32 YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 u8* func_002cd018(u8*, u8*, u32, f32) asm("func_002cd018");
@@ -1336,7 +1336,7 @@ u32 YS__OBJ__set_path_by_id(u8* p, u32 a1, u32, u32) {
         *(u8**)(p + 1288) = 0;
     }
     u8* t;
-    if (*(u8**)(p + 2072)) t = func_0019b380(*(u8**)(p + 2072), a1); else t = 0;
+    if (*(u8**)(p + 2072)) t = YS__UNIT_GROUP__get_path_by_id(*(u8**)(p + 2072), a1); else t = 0;
     if (!t && (*(u32*)(p + 1416) & 0x80)) t = YS__UNIT__GetPathByID(a1);
     if (t) {
         *(u8**)(p + 1288) = func_002cd018(p, t, YS__OBJ__get_pos(p), 8.0f);
@@ -1376,9 +1376,9 @@ struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 void func_00134508(s32, s32) asm("_Z13func_00134508ii");
 void u_call0_0018d790(void) asm("_Z16u_call0_0018d790v");
-void wtarget_00198690(u32, u32, u32, u32) asm("_Z16wtarget_00198690jjjj");
-u32 func_001b84b8(u32, u32, u32, u32) asm("_Z13func_001b84b8jjjj");
-void wtarget_001e7230(u32, u32, u32, u32) asm("_Z16wtarget_001e7230jjjj");
+void YS__STDOBJ___OVR_post_exec(u32, u32, u32, u32) asm("_Z26YS__STDOBJ___OVR_post_execjjjj");
+u32 YS__LIBRETTO__exec(u32, u32, u32, u32) asm("_Z18YS__LIBRETTO__execjjjj");
+void pppMemClear(u32, u32, u32, u32) asm("_Z11pppMemClearjjjj");
 void wtarget_0028d068(u32, u32, u32, u32) asm("_Z16wtarget_0028d068jjjj");
 Vec4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 extern u8 D_00347c88[] asm("D_00347c88");
@@ -1522,13 +1522,13 @@ void func_00185278(u32 a0, u32 a1) {
 // 001852b8 (src/anon/batch_w43.cpp)
 namespace o30 {
 u32 YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
-s32 func_001a7610(u32, void*, s32, f32, f32) asm("func_001a7610");
+s32 YS__BG__GetGroundPos(u32, void*, s32, f32, f32) asm("YS__BG__GetGroundPos");
 void func_0016ace0(void*, void*) asm("func_0016ace0");
 
 void YS__OBJ__set_ground_pos(u8* p) {
     u8 buf[16];
     u32 v = YS__OBJ__get_pos(p);  // obj_get_attach_or_alt
-    if (func_001a7610(v, buf, (((s32)(*(s64*)(p + 1536) << 29 >> 32)) & 0xf) | 0x10000, 100000.0f, 200.0f))
+    if (YS__BG__GetGroundPos(v, buf, (((s32)(*(s64*)(p + 1536) << 29 >> 32)) & 0xf) | 0x10000, 100000.0f, 200.0f))
         func_0016ace0(p, buf);
 }
 }  // namespace o30

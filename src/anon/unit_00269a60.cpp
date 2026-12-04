@@ -35,7 +35,7 @@ u8* func_00281f30(u32) asm("func_00281f30");
 u8* func_00281f20(u32) asm("func_00281f20");
 s32 func_0028afa8(u32) asm("func_0028afa8");
 s32 func_00192048(s32) asm("func_00192048");
-s32 func_00257158(u16, u8, s32) asm("func_00257158");
+s32 Tz__CmTop__GetItemFontColor(u16, u8, s32) asm("Tz__CmTop__GetItemFontColor");
 static inline s16& A38(s32 k) { return D_00373738[k]; }
 /*TARGET 00269658*/
 void Tz__CmEquip__UpdateTopList(void) asm("Tz__CmEquip__UpdateTopList");
@@ -115,7 +115,7 @@ void Tz__CmEquip__UpdateTopList(void)
             func_00138c10(func_002891b8(D_0035f01c, slot), a);
             i = func_00257140(0);
             if (cat == 4) {
-                i = func_00257140(func_00257158(*(u16*)&w44[b * 6], w44[b * 6 + 2], w44[b * 6 + 3] != 0));
+                i = func_00257140(Tz__CmTop__GetItemFontColor(*(u16*)&w44[b * 6], w44[b * 6 + 2], w44[b * 6 + 3] != 0));
             }
             u8* o = base + slot * 436 + 24304;
             slot++;
@@ -154,8 +154,8 @@ extern s32 D_0035f018 asm("D_0035f018");
 extern s32 D_0035f01c asm("D_0035f01c");
 extern s32 D_0035f0ec asm("D_0035f0ec");
 /*TARGET 00269a60*/
-void func_00269a60(void) asm("func_00269a60");
-void func_00269a60(void)
+void Tz__CmEquip__UpdateHelpMess(void) asm("Tz__CmEquip__UpdateHelpMess");
+void Tz__CmEquip__UpdateHelpMess(void)
 {
     s32 none = 0;
     u8* buf = func_00257770();
@@ -351,7 +351,7 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 extern u32 D_0035f0ec asm("D_0035f0ec");
 u32 func_00257130(void) asm("func_00257130");
 u8* func_00281f20(u32) asm("func_00281f20");
-u8* func_001a80c8(u32) asm("func_001a80c8");
+u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 s32 func_00281f18(u32) asm("func_00281f18");
 /*TARGET 0026a178*/
@@ -372,7 +372,7 @@ u8* Tz__CmEquip__GetItemTbl(s32 idx, s32 mode)
     }
     if (ok) {
         u16 id = *(u16*)(tbl + idx * 6);
-        if (id) return func_001a80c8(id);  // table24_find_by_id
+        if (id) return YS__ITEM_TABLE__Get(id);  // table24_find_by_id
     }
     return 0;
 }
@@ -385,14 +385,14 @@ namespace n0026a238 {
 void func_00281b30(u32) asm("func_00281b30");
 s32 func_00289358(u32) asm("func_00289358");
 void Tz__CmEquip__UpdateTopList(void) asm("Tz__CmEquip__UpdateTopList");
-void func_0026a5a0(void) asm("func_0026a5a0");
+void Tz__CmEquip__UpdateEquipList(void) asm("Tz__CmEquip__UpdateEquipList");
 void func_0026a900(void) asm("func_0026a900");
-void func_00269a60(void) asm("func_00269a60");
+void Tz__CmEquip__UpdateHelpMess(void) asm("Tz__CmEquip__UpdateHelpMess");
 u32 func_0028b040(u32) asm("func_0028b040");
 s32 func_00269508(u32) asm("func_00269508");
 u32 func_0028af88(u32) asm("func_0028af88");
 s32 func_00283ab8(s32) asm("func_00283ab8");
-s32 func_00258068(s32) asm("func_00258068");
+s32 Tz__CmTop__isEnableSelector(s32) asm("Tz__CmTop__isEnableSelector");
 // get_global_bit
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
 void func_0028af18(u32, u32) asm("func_0028af18");
@@ -405,13 +405,13 @@ void Tz__CmEquip__DrawUpdate(u32 p, s32 k)
         if (k == 2) {
             Tz__CmEquip__UpdateTopList();
         } else if ((u32)(k - 5) < 5) {
-            func_0026a5a0();
+            Tz__CmEquip__UpdateEquipList();
             func_0026a900();
         }
     } else if ((u32)(k - 5) < 5) {
         func_0026a900();
     }
-    func_00269a60();
+    Tz__CmEquip__UpdateHelpMess();
     if (k != 2) return;
     s32 st = func_00269508(func_0028b040(p));
     u32 f = func_0028af88(p);
@@ -424,7 +424,7 @@ void Tz__CmEquip__DrawUpdate(u32 p, s32 k)
     } else {
         f &= ~0x400;
     }
-    if (func_00258068(1)) Tz__CmTop__CreatePadHelp(0xb619, 0xb61a, snd);  // get_global_bit
+    if (Tz__CmTop__isEnableSelector(1)) Tz__CmTop__CreatePadHelp(0xb619, 0xb61a, snd);  // get_global_bit
     else if (snd >= 0) Tz__CmTop__CreatePadHelp(snd, -1, -1);
     func_0028af18(p, f);
 }
@@ -539,13 +539,13 @@ s32 func_00281f30(s32) asm("func_00281f30");
 s32 func_00282d58(s32) asm("func_00282d58");
 u16* Tz__CmEquip__GetItemTbl(s32, s32) asm("Tz__CmEquip__GetItemTbl");
 R1* YS__ITEM_TABLE__get_param(u16*) asm("YS__ITEM_TABLE__get_param");
-R2* func_001a80c8(u16) asm("func_001a80c8");
+R2* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 s32 func_00285d58(u16) asm("func_00285d58");
 s32 func_00285e30(u16) asm("func_00285e30");
-void func_0026a5a0(void) asm("func_0026a5a0");
+void Tz__CmEquip__UpdateEquipList(void) asm("Tz__CmEquip__UpdateEquipList");
 static inline s32& Lst() { return D_0035f01c; }
 static inline s32& Mnu() { return D_0035f0ec; }
-void func_0026a5a0(void) {
+void Tz__CmEquip__UpdateEquipList(void) {
     s32 adj;
     s32 st;
     s32 i;
@@ -615,7 +615,7 @@ void func_0026a5a0(void) {
         if ((st == 5 || st == 6)) {
             u16 x = YS__ITEM_TABLE__get_param(Tz__CmEquip__GetItemTbl(j, -1))->h2;
             if (x) {
-                s = func_001a80c8(x)->h8;
+                s = YS__ITEM_TABLE__Get(x)->h8;
                 E1* e = &b->a[k];
                 func_00138c10(e, h);
                 e->f408 = func_00192048(s);

@@ -11,5 +11,5 @@ extern u8* D_01d9e6e8;
 extern s32 D_01d9eaa4;
 extern "C" s32 func_0021d048(u8*, Prm*, s32);
 extern "C" {
-void func_001fe798(u8* base, Arg1* a, Arg2* b);  // 0x001fe798: definition moved into src/anon/unit_001fe158.cpp
+void pppDrawShapeXDraw(u8* base, Arg1* a, Arg2* b);  // 0x001fe798: definition moved into src/anon/unit_001fe158.cpp
 }

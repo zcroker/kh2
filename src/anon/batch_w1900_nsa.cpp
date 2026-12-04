@@ -38,7 +38,7 @@ s32 func_0028b040(u32);
 s32 func_002570a0(s32);
 H818* func_00281180(u32, s32);
 s32 func_001145b0(s32);
-void func_0026b5a0(s32);
+void Tz__CmEquip__SortItem(s32);
 void func_00270c70(s32);
 void func_002713c8(void);
 void func_00273a28(void);
@@ -46,5 +46,5 @@ extern u32 D_0035f01c;
 extern u32 D_0035f010;
 extern T818* D_0035f12c;
 static inline s32 tf(s32 x) { return x != 0; }
-void func_00273818(void);  // 0x00273818: definition moved into src/anon/unit_00271e08.cpp
+void Tz__CmCustom__ChangeAutoReplenishment(void);  // 0x00273818: definition moved into src/anon/unit_00271e08.cpp
 }

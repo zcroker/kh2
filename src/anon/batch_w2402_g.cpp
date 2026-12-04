@@ -6,12 +6,12 @@ extern s32 D_0035f670;
 void func_001039f8(void);
 s32 func_00139d78(s32);
 s32 func_00233e60(void);
-void func_00233e70(s32);
+void YI__MCARD__Sync(s32);
 s32 func_0023f0c0(s32);
-void Tz__CmSave__CtrlTop(void); void Tz__CmSave__CtrlSlot(void); void func_0025a468(void); void func_0025a660(void);
-void func_0025aa10(void); void Tz__CmSave__CtrlSlotCheck(void); void func_0025af70(void); void func_0025b050(void);
-void func_0025b218(void); void func_0025b5e0(void); void Tz__CmSave__CtrlList(void); void func_0025bbe0(void);
-void func_0025bd98(void); void func_0025c3c0(void); void Tz__CmSave__CtrlWMapConfirm(void); void func_0025ccf0(void);
+void Tz__CmSave__CtrlTop(void); void Tz__CmSave__CtrlSlot(void); void func_0025a468(void); void Tz__CmSave__CtrlErrorConfirm(void);
+void Tz__CmSave__CtrlYesNo(void); void Tz__CmSave__CtrlSlotCheck(void); void func_0025af70(void); void Tz__CmSave__CtrlCheckSys(void);
+void Tz__CmSave__CtrlLoadList(void); void Tz__CmSave__CtrlChkFreeSize(void); void Tz__CmSave__CtrlList(void); void Tz__CmSave__CtrlChkDataSize(void);
+void Tz__CmSave__CtrlDataSave(void); void Tz__CmSave__CtrlSysSave(void); void Tz__CmSave__CtrlWMapConfirm(void); void func_0025ccf0(void);
 void func_0025cd78(void); void func_0025d4e8(void);
 u32 func_00287bc0(void);
 void Tz__MenuBase__SaveMode(void);
@@ -22,5 +22,5 @@ s32 func_00290580(s32);
 s32 func_002b55e0(void);
 void func_002b5af0(void);
 void func_002b6418(void);
-s32 func_00259c60(void);  // 0x00259c60: definition moved into src/anon/unit_002588e8.cpp
+s32 Tz__CmSave__Control(void);  // 0x00259c60: definition moved into src/anon/unit_002588e8.cpp
 }

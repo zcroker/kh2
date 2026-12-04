@@ -63,7 +63,7 @@ void dk__GAUGE_ENEMY__damage(u8* p, s32 n);
 void func_001866f0(void*, s32, f32);
 void func_001866a0(void*, s32, f32);
 s32 func_0019c090(void*);  // obj_is_enabled
-void func_001a2a18(void*);
+void YS__ACTION_FLYBLOW__Break(void*);
 void func_00186548(void*, s32, f32);
 static inline bool flags_2_and_40(u32 fl) {
     bool b = false;
@@ -82,7 +82,7 @@ char* YS__MESSAGE__each(char*);  // skip_control_codes
 
 // ---- 0x196540: id -> message ----
 void func_001963c8(s32);
-void func_00196540(s32 id);  // 0x00196540: definition moved into src/anon/unit_00195d00.cpp
+void YS__WORLDPOINT__ProgressCallback(s32 id);  // 0x00196540: definition moved into src/anon/unit_00195d00.cpp
 
 // ---- 0x1b90f0 ----
 s32 func_0016a080(void*);
@@ -92,7 +92,7 @@ s32 YS__COMMAND_ELEM__can_use(u8* o, u8* p);  // 0x001b90f0: definition moved in
 s32 func_001bcf18(void*);
 s32 YS__COMMAND_MENU__is_shortcut_menu(void*);  // state_in_set_5_10_13to18
 void func_001bc720(void*);
-void func_001bd618(void*, s32);
+void YS__PLAYER_COMMAND__close(void*, s32);
 void func_002ba2e8(s32, s32);
 struct S2240 { u8 pad[2240]; void** sp; };
 static inline bool entry_busy(void* e) {
@@ -111,9 +111,9 @@ void YS__ACTION_LKDASH__start(void* unused, u8* p);  // 0x001c91c8: definition m
 // ---- 0x222080: allocates a node and links it at the head of a list ----
 u8* func_00221f98(u8*);
 struct Key { void* p; u8 b; };
-void func_00221e28(Key*);
-void func_002226b8(void*, s32);  // vec3_copy
-void func_00222080(u8* list, u8* a1, s32 a2, s32 a3);  // 0x00222080: definition moved into src/anon/unit_00221e28.cpp
+void KeThBP_Init(Key*);
+void KeVu0CopyVecXYZ(void*, s32);  // vec3_copy
+void KeThCp_AddBp(u8* list, u8* a1, s32 a2, s32 a3);  // 0x00222080: definition moved into src/anon/unit_00221e28.cpp
 
 // ---- 0x2378c8: rotation matrix rows from Euler angles at +112 ----
 f32 sinf(f32);
@@ -124,7 +124,7 @@ void func_002378c8(f32* p, f32 z);  // 0x002378c8: definition moved into src/ano
 void kn__Projection__set(void*, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void kn__Projection__setFOV(void*, s32, f32);
 void kn__Projection__calcMatrix(void*);
-void func_0023dd28(u8* p, s32 i, s32 x, s32 y);  // 0x0023dd28: definition moved into src/anon/unit_0023d260.cpp
+void Tz__MenuObj__SetProjectionPos(u8* p, s32 i, s32 x, s32 y);  // 0x0023dd28: definition moved into src/anon/unit_0023d260.cpp
 
 // ---- 0x240360 ----
 extern void* D_0035ec88;
@@ -133,8 +133,8 @@ extern char* D_0035ebf8;
 extern char* D_0035ebfc;
 extern char* D_0035ec00;
 void func_002ff2e8(void*, const char*);
-s32 func_00240108(void);  // get_global_36eb68
-void func_00240118(void*, s32, s32);
+s32 Tz__MCard__GetSystemMode(void);  // get_global_36eb68
+void Tz__MCard__GetFname(void*, s32, s32);
 void Tz__MCard__MakeFname(s32 k);  // 0x00240360: definition moved into src/anon/unit_0023f5b8.cpp
 
 // ---- 0x247c20 ----
@@ -146,8 +146,8 @@ s32 func_002891e8(void*);
 s32 func_002469a0(s32);
 s32 func_00139d78(void*);
 s32 func_00246840(void);
-void func_00243230(s32, s32);
-void func_00247c20(void);  // 0x00247c20: definition moved into src/anon/unit_00242478.cpp
+void Tz__SubMenu__SetNew(s32, s32);
+void heco_mark_current_seen(void);  // 0x00247c20: definition moved into src/anon/unit_00242478.cpp
 
 // ---- 0x24bbb0 ----
 extern void* D_0035edb0;
@@ -172,7 +172,7 @@ u8* Tz__MenuItem__start(s32, s32, s32, s32, s32, s32);
 s32 func_0024efc0(s32);  // to_28dbf8_entry6
 void func_001396b0(void*);
 void func_0031ac78(void*, s32);
-void func_0024e9c0(void);  // 0x0024e9c0: definition moved into src/anon/unit_0024e7e8.cpp
+void Tz__TTMY__SetupCMark(void);  // 0x0024e9c0: definition moved into src/anon/unit_0024e7e8.cpp
 
 // ---- 0x2816f0: reset state and release three owned objects ----
 typedef void (*VFn)(void*);
@@ -278,9 +278,9 @@ void func_002ca0a8(void);
 void dk__WM_GLANDING__select(u8* p);  // 0x2ca4c0: moved to src/anon/unit_002ca0e0.cpp
 
 // ---- 0x1c3060: re-registers flagged ids (high bit set) from two slot tables ----
-void* func_001a80c8(u16);  // table24_find_by_id
+void* YS__ITEM_TABLE__Get(u16);  // table24_find_by_id
 void YS__ABILITY__set_item(void*, u16);
-void func_001c35a0(void*);
+void YS__ABILITY__set_level(void*);
 struct O40 { u8 pad[580]; u8* a; u16* b; };
 static inline __attribute__((always_inline)) void slots_a(u8* p, u8* a, u16* b) {
     if (a) {
@@ -288,7 +288,7 @@ static inline __attribute__((always_inline)) void slots_a(u8* p, u8* a, u16* b) 
         s32 i;
         for (i = 0, e = (u16*)(a + 80); i < 80; i++, e++) {
             if (((u32)e[2] & 0xffff) >> 15) {
-                u8* r = (u8*)func_001a80c8(e[2] & 0x7fff);  // table24_find_by_id
+                u8* r = (u8*)YS__ITEM_TABLE__Get(e[2] & 0x7fff);  // table24_find_by_id
                 if (!r[6] || !b) YS__ABILITY__set_item(p, e[2] & 0x7fff);
             }
         }

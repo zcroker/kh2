@@ -21,5 +21,5 @@ void sa__MUSICAL_COMBO__printTask(Task_f*);
 
 // Spawns a task for a grid cell: picks the task kind from p->type, then fills its data block
 // with cell offsets (centre, up, left/right neighbours) relative to p->f4.
-void func_00224fa0(Arg_f* p);  // 0x00224fa0: definition moved into src/anon/unit_00224780.cpp
+void sa__EVENT__set_bin_musical_target(Arg_f* p);  // 0x00224fa0: definition moved into src/anon/unit_00224780.cpp
 }

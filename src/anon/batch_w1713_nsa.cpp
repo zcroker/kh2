@@ -69,20 +69,20 @@ void func_00257708(s32);
 s32 func_002570f0(void);
 void func_0028bae0(s32, s32, s32, s32, s32, s32, s32, W1713Menu*, s32);
 void Tz__Select__SetSelectMax(s32, s32);
-void func_0027c2f8(void);
+void Tz__CmAbility__AdjustInitCurPos(void);
 void Tz__Select__SetPageMode(s32, s32);
 void func_0028b248(s32, s32);
 void func_00257050(s32, s32, s32);
 s32 func_0028af88(s32);
-s32 func_00258068(s32);
+s32 Tz__CmTop__isEnableSelector(s32);
 s32 func_0028b040(s32);
 void func_0028af18(s32, s32);
 void func_0028af28(s32, s32);
 s32 func_00283ab8(s32);
 void Tz__CmTop__CreatePadHelp(s32, s32, s32);
-void func_0027b0f8(void);
+void Tz__CmAbility__CreateGauge(void);
 void Tz__CmAbility__UpdateNew(void);
-void func_0027a208(void);
+void Tz__CmAbility__UpdateSelList(void);
 void func_00287cc0(s32);
 
 /* The original passes the colour before the shared screen globals. */

@@ -83,7 +83,7 @@ extern E16 D_0034d800[];
 // 00168808: moved to src/yasui/libys/file.cpp
 
 u8* func_00176fb0(u8*, u32);
-s32 func_001a0920(u8*, u8*);
+s32 YS__PARTYATTACK__is_active(u8*, u8*);
 s32 YS__OBJ__can_control(u8*);  // vtable_call_slot64_flags
 void YS__PARTY__partyattack(u8*, u8*, u32);
 // 001790c0: moved to src/yasui/libys/player.cpp
@@ -94,7 +94,7 @@ u8* YS__OBJ__Each(u8*);
 // 0017e280: moved to src/yasui/libys/friend.cpp
 
 u32 func_0016a070(void*);
-void func_001d6088(u32, u8*);
+void YS__FORM_LEVEL__CheckWisdomAndFinal(u32, u8*);
 void YS__SAVERAM_BATTLE__inc_kill_count(void*, u32);
 void YS__ENEMYBASE___OVR__dead(void*);
 extern u8* D_01c608b8;
@@ -127,8 +127,8 @@ extern u32 D_01d4934c;
 extern u32 D_01d49348;
 extern u32 D_01d49350[2];
 
-void func_0019fbe0(Vq*);
-s32 func_001b2d10(void*, Vq*);
+void YS__ACTION_BLOW__calc_movement(Vq*);
+s32 YS__ACTION_CARPETJUMP__CheckLand(void*, Vq*);
 
 void func_001c8d98(void*, u32);
 void func_001c9b90(void);
@@ -154,9 +154,9 @@ u32* func_001ba158(void);
 void func_001963c8(u32);
 struct Pair { s32 id; u32 val; };
 extern Pair D_0036e548[4];
-void func_001d5218(s32 id);  // 0x001d5218: definition moved into src/anon/unit_001d4f40.cpp
+void YS__CA_SHIP__ProgressCallback(s32 id);  // 0x001d5218: definition moved into src/anon/unit_001d4f40.cpp
 
-s32 func_001d6ec8(void);
+s32 YS__SUMMON_LEVEL__GetMax(void);
 s32 func_001d5b78(u32, u32);
 
 struct Node { void* vt; u32 f4, f8, f12, f16, f20, f24, f28; f32 f32_; u32 f36; Node* next; };
@@ -165,21 +165,21 @@ extern NList D_00352ae0;
 extern s32 D_00352ae8;
 extern u8 D_00352b48[];
 
-s32 func_001dc018(u32, u32, void*, void*);
+s32 ryj__EFFECT_DATA__no_search(u32, u32, void*, void*);
 s32 func_001dc4e8(u8* p, u32 a, u32 b, u32 c);  // 0x001dc4e8: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001e1500(void*);
+void ryj__LASER__move(void*);
 s32 ryj__LASER__check_obj_hit(void*, u32);
 u32 func_0017df58(u32);
 extern u32 D_0034e948;
 extern f32 D_00349e10;
-void func_001e15a8(u8* p);  // 0x001e15a8: definition moved into src/anon/unit_001e0cb8.cpp
+void ryj__LASER__exec(u8* p);  // 0x001e15a8: definition moved into src/anon/unit_001e0cb8.cpp
 
 void func_0021f620(void*, u32);
 extern u8 D_01d9e8c0[];
 struct A1fb { u8* p; u32 v; void* fn; f32 b; f32 a; u8* q; };
 
-void func_001e7798(u32, u32);
+void pppFree(u32, u32);
 extern u32 D_01d9e6e4;
 void pppRyjMegaBirthDes(u8* a0, u8* a1);  // 0x00205718: definition moved into src/anon/unit_002056b8.cpp
 

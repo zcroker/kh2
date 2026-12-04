@@ -27,7 +27,7 @@ static inline __attribute__((always_inline)) s32 check_001a0920(A2_w2440* a, B_w
     return 1;
 }
 
-s32 func_001a0920(A2_w2440* a, B_w2440* b);  // 0x001a0920: definition moved into src/anon/unit_0019fb70.cpp
+s32 YS__PARTYATTACK__is_active(A2_w2440* a, B_w2440* b);  // 0x001a0920: definition moved into src/anon/unit_0019fb70.cpp
 
 /* 001c5060 */
 struct W3_w2440 { u32 a; u32 b; f32 c; };

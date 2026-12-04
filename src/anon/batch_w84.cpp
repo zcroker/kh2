@@ -35,7 +35,7 @@ static inline f32 VLength(const Vq& v) {
 
 extern "C" {
 void* func_001050d8(u32);
-void* func_001daef8(void*, void*);
+void* YS__ZONE__ZONE(void*, void*);
 extern void* D_00352a08[];
 extern void* D_003529f0[];
 extern void* D_003529d8[];
@@ -46,7 +46,7 @@ struct W84Ev {
     void** vt;
     u8 pad[108];
     static void* operator new(unsigned int n) { return func_001050d8(n); }
-    W84Ev(u16* p) { func_001daef8(this, p); }
+    W84Ev(u16* p) { YS__ZONE__ZONE(this, p); }
 };
 struct W84Ev0 : W84Ev { W84Ev0(u16* p) : W84Ev(p) { vt = D_00352a08; } };
 struct W84Ev1 : W84Ev { W84Ev1(u16* p) : W84Ev(p) { vt = D_003529f0; } };
@@ -79,8 +79,8 @@ void func_00117d18(u8* p);  // 0x00117d18: definition moved into src/anon/unit_0
 extern s32 D_0034a7d8[];
 extern s32 D_0034a7e8[];
 u32 func_0013d7e0(void*);
-s32 func_00236490(u32);
-s32 func_002364f8(u32);
+s32 YI__IMAGE__GetTexSize(u32);
+s32 YI__IMAGE__GetClutSize(u32);
 // 00154100: moved to src/anon/unit_00153ea0.cpp
 void func_00154100(u8* p, s32* a, s32* b);
 
@@ -107,7 +107,7 @@ extern u8 D_0034c70c;
 extern u8 D_0034c6f0[];
 void func_00143228(void);
 void func_00160de0(s32);
-void* func_001de4b0(void*, s32, void*);
+void* ryj__PAX__each_group(void*, s32, void*);
 s32 func_001dc9e0(void*);
 void func_001dcc30(void*);
 // 0015f618: moved to src/harata/libdk/map_effect.cpp
@@ -115,7 +115,7 @@ void func_001dcc30(void*);
 s32 func_001c0cd8(void*);
 void func_001c0e60(void*);
 void func_00177498(void*);
-void func_001a1840(void*);
+void YS__SHEET__save(void*);
 void YS__BTLOBJ___OVR_leave_req(void*);
 // 00175928: moved to src/yasui/libys/party.cpp
 
@@ -168,7 +168,7 @@ u8* YS__OBJ__Each(u8*);
 s32 func_0019bb18(u8*);  // obj_is_blocked
 s32 dk__Aabbox__intersectInBox(u8*, u8*);
 s32 func_002cf1f8(u8*, u8*);
-void func_001b7a18(u32, u32, u32);
+void YS__OBJCLSN__check(u32, u32, u32);
 // 00183848: moved to src/anon/unit_00183088.cpp
 
 void func_001980d0(void*);
@@ -176,9 +176,9 @@ void func_0018c420(void*);
 extern void* D_0034ee90[];
 void func_0018aba0(u8* p);  // 0x0018aba0: definition moved into src/yasui/libys/npc.cpp
 
-u8 func_001c0298(u8*, u8*, u8*);  // state_check5or6
-u8* func_0019fee8(u32, u32);
-void func_001c0410(u8*, u8*, u8*);
+u8 YS__ATTACK_CHECK__is_hit(u8*, u8*, u8*);  // state_check5or6
+u8* YS__ATTACKPARAM__get_combo_param(u32, u32);
+void YS__ATTACK_CHECK__hit_interval_attack(u8*, u8*, u8*);
 static inline void SetBit(u32* bits, u32 k) {
     u32* w = bits + (k >> 5);
     *w |= 1 << (k & 31);
@@ -200,7 +200,7 @@ struct V3 { f32 x, y, z; };
 extern V3 D_00354bd0;
 extern V3 D_00354bc0;
 void func_0021ebe8(void*, s32*);
-void func_00201438(u8* a, u8* c);  // 0x00201438: definition moved into src/anon/unit_00200578.cpp
+void pppRyjMatrixWorldZXYCon(u8* a, u8* c);  // 0x00201438: definition moved into src/anon/unit_00200578.cpp
 
 extern u8* D_01d9e6e8;
 extern u8 D_01d9e730[];
@@ -301,9 +301,9 @@ void func_001ac5b8(void*);
 void func_0031fc78(u8* p);  // 0x0031fc78: definition moved into src/anon/unit_0031f2f8.cpp
 
 // Adds each id from the list that is not present yet and passes the mask.
-u16 func_002642a8(u16);
+u16 Tz__IShopInfo__GetItemStat(u16);
 struct Lst { u8 _0[10]; u16 cnt; u8 _12[4]; u16 ids[1]; };
-void func_002641c8(Lst* p, u16* list, s32 n, u16 mask);  // 0x002641c8: definition moved into src/anon/unit_002640a8.cpp
+void Tz__IShopInfo__AddItemData(Lst* p, u16* list, s32 n, u16 mask);  // 0x002641c8: definition moved into src/anon/unit_002640a8.cpp
 
 struct E12 { u32 a; s8 k; u8 pad[7]; };
 u8* func_00294000(s32);
@@ -324,7 +324,7 @@ void func_00292998(void);  // 00292998: moved to src/anon/unit_00292998.cpp
 
 s32 YS__OBJ__is_exist(u32);
 extern s32 D_0032dfc8;
-s32 func_001a2108(u8* a, s32 v, u8* b);  // 0x001a2108: definition moved into src/anon/unit_0019fb70.cpp
+s32 YS__SHEET__adjust_game_level(u8* a, s32 v, u8* b);  // 0x001a2108: definition moved into src/anon/unit_0019fb70.cpp
 
 // Tracks a position: keeps the previous one and flags a jump longer than twice the limit.
 struct Trk { u32 _0; u32 flags; u8 _8[216]; Vq cur; Vq prev; };
@@ -374,13 +374,13 @@ static inline void DegToRad(u8* p, f32* v) {
     v[2] = -(v[2] * 0.0174532924f);
     func_0016b070(p, v);
 }
-void func_0022f6b8(u8* p, f32* v);  // 0x0022f6b8: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__set_rot(u8* p, f32* v);  // 0x0022f6b8: definition moved into src/anon/unit_0022d358.cpp
 
 typedef unsigned int u128 __attribute__((mode(TI)));
 union PQ { u8* p; u128 q; };
 extern PQ D_01d9e6e8u asm("D_01d9e6e8");
 extern u8 D_01d9e940[];
-void func_00200a78(u8* a, u32, u8* c);  // 0x00200a78: definition moved into src/anon/unit_00200578.cpp
+void pppRyjDrawDrawMatrixWorldWood(u8* a, u32, u8* c);  // 0x00200a78: definition moved into src/anon/unit_00200578.cpp
 
 // Linear interpolation over a table of 96-byte keys (40 steps).
 struct K96 { f32 x; u8 _4[16]; f32 v; u8 _24[72]; };

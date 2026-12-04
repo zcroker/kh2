@@ -14,8 +14,8 @@ struct E3440 { u8 b0; u8 b1; };
 struct H3440 { u8 pad[8]; s32 n; };
 u8* func_002a9d68(void);
 H3440* func_00294000(s32);
-E3440* func_001d9e30(E3440*);
-s32 func_001d9d48(E3440*);
+E3440* YS__JIGSAW__Each(E3440*);
+s32 YS__JIGSAW__is_get(E3440*);
 s32 func_002b3ac8(s32);
 u32 func_001064a8(s32);
 

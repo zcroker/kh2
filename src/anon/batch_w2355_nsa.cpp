@@ -19,11 +19,11 @@ struct Mgr1c4520 {
     Mgr1c4520(void* a) { func_001c4498(this, a); }
 };
 extern "C" {
-Mgr1c4520* func_001dba18(void*);
-void func_001a7610(Pos1c4520*, Pos1c4520*, s32, f32, f32);
-Obj1c4520* func_001db888(void*, s32, void*);
+Mgr1c4520* YS__CROWDOBJ__Search(void*);
+void YS__BG__GetGroundPos(Pos1c4520*, Pos1c4520*, s32, f32, f32);
+Obj1c4520* YS__SIZEBLOCK__alloc(void*, s32, void*);
 void func_001dbc58(Obj1c4520*, Mgr1c4520*, Pos1c4520*, Pos1c4520*);
-void func_001c4e30(void);
+void YS__CROWD_M_EX660__ActionIdle(void);
 
 // Game LCG (seed *= 69069); float in [0, max).
 static inline f32 frand_1c4520(f32 max) {
@@ -41,5 +41,5 @@ static inline s32 irand_1c4520(s32 n) {
     return ((u64)D_003638d0 * n) >> 32;
 }
 
-Mgr1c4520* func_001c4520(void* parent, Pos1c4520* centre);  // 0x001c4520: definition moved into src/anon/unit_001c4120.cpp
+Mgr1c4520* YS__CROWD_M_EX660__Create(void* parent, Pos1c4520* centre);  // 0x001c4520: definition moved into src/anon/unit_001c4120.cpp
 }

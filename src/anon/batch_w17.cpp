@@ -77,7 +77,7 @@ void YS__ACT__callback(void*, u32, void*, u32);
 void YS__ACT__damage(u8* p, u32 a);
 
 extern void* D_0035037c;
-void func_00196e00(void*);
+void YS__EVENT__dtor(void*);
 // YS::EVENT::Exit: tear down the current event object, if any.
 u8 opDelete_u8(void*) asm("func_00105110");
 u8 EventExit(void) asm("_ZN2YS5EVENT4ExitEv");
@@ -93,7 +93,7 @@ extern u8 D_01c6ced0;
 void func_0031fe00(void*, void*);
 // 001ac660: moved to src/anon/unit_001abb28.cpp
 
-void func_001b7958(s32* p, void* v);  // 0x001b7958: definition moved into src/anon/unit_001b6a50.cpp
+void YS__OBJCLSN__make_space(s32* p, void* v);  // 0x001b7958: definition moved into src/anon/unit_001b6a50.cpp
 
 void YS__MISSION__PostEnd(s32);
 void func_001bb468(void);
@@ -126,7 +126,7 @@ extern u8 D_01d9e6b0;
 void func_001e65d0(void);
 void func_001e6630(void);
 void func_0021c9b0(void);
-void func_001e6648(void);  // 0x001e6648: definition moved into src/anon/unit_001e0cb8.cpp
+void pppInitDraw(void);  // 0x001e6648: definition moved into src/anon/unit_001e0cb8.cpp
 
 extern u32 D_0035dae4;
 void func_00225fa0(u32, u32);
@@ -134,7 +134,7 @@ void func_00227930(void*);
 void func_00225690(u8* p);  // 0x00225690: definition moved into src/anon/unit_00224780.cpp
 
 // Store the vector (x, y, z, 0) into slot p[2916 + i] of the 320-byte table at p + 1664.
-void func_0023e918(u8* p, s32 i, f32 x, f32 y, f32 z);  // 0x0023e918: definition moved into src/anon/unit_0023e5d0.cpp
+void Tz__MenuObj__SetScale(u8* p, s32 i, f32 x, f32 y, f32 z);  // 0x0023e918: definition moved into src/anon/unit_0023e5d0.cpp
 
 void func_0023f628(u8* p, u32 a);  // 0x0023f628: definition moved into src/anon/unit_0023f5b8.cpp
 

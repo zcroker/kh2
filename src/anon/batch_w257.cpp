@@ -33,7 +33,7 @@ s32 func_00139d78(u8*);
 void func_002b1660(void);
 void func_002b2220(void);  // 0x002b2220: definition moved into src/anon/unit_002b1db8.cpp
 extern u8* D_00361f60;
-void func_00198690(u8*);
+void YS__STDOBJ___OVR_post_exec(u8*);
 s32 func_001c0cd8(u8*);
 void func_0016b070(u8*, f32*);
 void func_0016ace0(u8*, f32*);
@@ -72,5 +72,5 @@ s32 YS__OBJ__is_exist(u8*);
 s32 YS__FRIEND__can_sacrifice_leave(u8*);
 f32 func_002f8b30(f32, f32);
 #define MAX257(a, b) ((a) > (b) ? (a) : (b))
-void func_001aefa0(u8* a0);  // 0x001aefa0: definition moved into src/anon/unit_001ada38.cpp
+void YS__GAMEOVER__check_mickey(u8* a0);  // 0x001aefa0: definition moved into src/anon/unit_001ada38.cpp
 }

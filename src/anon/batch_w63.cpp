@@ -10,7 +10,7 @@ void func_00149db8(void);
 void TASK_MANAGER__killTasks(u32, s32, s32);
 void func_00169350(void);
 void func_00149ec0(void*);
-void func_001de910(void);
+void ryj__PAX__Ensure(void);
 void dk__Monochrome__exit(void*);
 void func_00181ba0(void);
 void func_001053c0(void);
@@ -20,7 +20,7 @@ void func_00108398(void*);  // clear_quads_set_flags
 void dk__INFO_BASE__update(void*);
 s32 func_00139538(void*);
 void func_00138c40(void*, s32, u32);
-void func_0023acd8(void*);
+void YI__SEQUENCE__Control(void*);
 void* func_0023ee30(u32);
 void func_0031a838(void*);
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*);  // obj_ctor_36eac8
@@ -35,7 +35,7 @@ void YS__OBJ__add_rot(u32, f32);
 void YS__PARTY___OVR_post_exec(u32);
 void func_0016d110(void);
 u32 YS__VM__exec(u32, s32);
-u8* func_00198bd0(u32, s32);
+u8* YS__SIGNAL_HOOK__Search(u32, s32);
 void YS__SIGNAL_HOOK__exec(u8*);
 void func_002ba2e8(s32, s32);
 void func_001ac728(u32);
@@ -44,7 +44,7 @@ void YS__OBJ__DetachAll(void);
 void func_001b5400(void);
 void TASK_MANAGER__destroy(u32);
 void func_0013b320(void*);
-s32 func_001d3c78(void*);
+s32 YS__LIMIT_TABLE__is_enable(void*);
 void func_002fde18(void*, s32, s32);
 s32 func_00105c30(void);
 s32 func_00242e48(void);
@@ -74,7 +74,7 @@ void func_002bc608(s32);
 void func_002bbf98(void);
 void func_002be148(void*);
 void func_00170950(u32);
-void func_001b86e0(u32);  // alloc_from_pool_magic_c
+void YS__LIBRETTO__Free(u32);  // alloc_from_pool_magic_c
 void func_00170320(s32);
 void func_0017f540(void*, s32, f32, f32);
 u32 func_002d1260(void);
@@ -162,7 +162,7 @@ TGT* tgt_dup(TGT* self);  // 0x001907e0: definition moved into src/anon/unit_001
 
 struct P8 { u32 a; u32 b; };
 extern P8 D_00350338[8];
-void func_00196888(void);  // 0x00196888: definition moved into src/anon/unit_00195d00.cpp
+void YS__UNITSCRIPT__ExecTask(void);  // 0x00196888: definition moved into src/anon/unit_00195d00.cpp
 
 struct S36 { u32 w[9]; };
 // 00199098: moved to src/anon/unit_00198e40.cpp
@@ -176,23 +176,23 @@ static inline u8* b9next(u8* n) {
     if (!n) return D_01d48da0;
     return *(u8**)(n + 2228);
 }
-void func_001b92f8(void);  // 0x001b92f8: definition moved into src/anon/unit_001b87a0.cpp
+void YS__OBJ__ExecAllTaskFinalizer(void);  // 0x001b92f8: definition moved into src/anon/unit_001b87a0.cpp
 
-void func_001bdc88(u8* p);  // 0x001bdc88: definition moved into src/anon/unit_001bc568.cpp
+void YS__PLAYER_COMMAND__hide(u8* p);  // 0x001bdc88: definition moved into src/anon/unit_001bc568.cpp
 
 struct T64 { u32 f0; s32 count; u8 e[1][64]; };
 extern T64* D_01d5ba28;
 // Finds the first valid 64-byte entry whose id matches.
-u8* func_001d3fe0(u32 id);  // 0x001d3fe0: definition moved into src/anon/unit_001d3c08.cpp
+u8* YS__LIMIT_TABLE__Get(u32 id);  // 0x001d3fe0: definition moved into src/anon/unit_001d3c08.cpp
 
-void func_001d7f80(u8* p);  // 0x001d7f80: definition moved into src/anon/unit_001d7458.cpp
+void YS__MISSION__activate_2d(u8* p);  // 0x001d7f80: definition moved into src/anon/unit_001d7458.cpp
 
 void func_001e6b00(u8* p);  // 0x001e6b00: definition moved into src/anon/unit_001e0cb8.cpp
 
 u32 func_00232348(void);  // 0x00232348: definition moved into src/anon/unit_00231500.cpp
 
 struct F184 { u32 b0 : 1; u32 b1 : 1; u32 rest : 30; };
-void func_00239e60(u8* p, f32 x, f32 y, f32 z);  // 0x00239e60: definition moved into src/anon/unit_00239988.cpp
+void YI__SEQUENCE__SetScale(u8* p, f32 x, f32 y, f32 z);  // 0x00239e60: definition moved into src/anon/unit_00239988.cpp
 
 s32 func_00252710(void);  // 0x00252710: definition moved into src/anon/unit_00250fb8.cpp
 

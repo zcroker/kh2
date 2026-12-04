@@ -31,7 +31,7 @@ void Tz__JmQuest__Setup();
 void func_00296b08();
 s32 func_00289310(s32);
 s32 func_00276398();
-void func_00275b60();
+void Tz__Jiminy__SetLoopMainFrame();
 void func_00287c90(s32);
 s32 func_00287df0(s32, s32, s32, void*, s32);
 s32 func_00242848(s32);

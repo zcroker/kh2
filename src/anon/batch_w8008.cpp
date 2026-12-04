@@ -27,10 +27,10 @@ s32 YS__TARGET__Replace(W8008Obj*, W8008Obj*);
 void YS__MOTION__capture(void*, W8008Obj*, s32, f32);
 void YS__RECOV__Exec(s32);
 
-s32 func_001af7c0(W8008Arg* a, u32 id);  // 0x001af7c0: definition moved into src/anon/unit_001ada38.cpp
+s32 YS__GAMEOVER__get_motion(W8008Arg* a, u32 id);  // 0x001af7c0: definition moved into src/anon/unit_001ada38.cpp
 
 void w8008_recov_holylight(W8008Obj* m) asm("_ZN2YS6MICKEY15recov_holylightEv");
 void w8008_recov_holylight(W8008Obj* m);  // 0x001d0228: definition moved into src/anon/unit_001cf0b0.cpp
 
-s32 func_001d02c8(W8008Obj* self);  // 0x001d02c8: definition moved into src/anon/unit_001cf0b0.cpp
+s32 YS__MICKEY__recov_elixir(W8008Obj* self);  // 0x001d02c8: definition moved into src/anon/unit_001cf0b0.cpp
 }

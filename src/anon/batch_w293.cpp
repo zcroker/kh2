@@ -6,7 +6,7 @@ extern "C" {
 extern u8 D_00363860[];
 void func_002edf28(u8*);  // obj_ctor_3637e0
 void YS__OBJDATA__clear(u8*);  // obj_init_24bytes
-void func_001a92d8(u8*, u32, s32);
+void YS__OBJDATA__set(u8*, u32, s32);
 void kn__Projection__Projection(u8*);  // noop_ret
 void func_00108698(u8*);
 void func_002eeee8(u8*, u8*);
@@ -35,12 +35,12 @@ namespace n00188c30 {
 extern "C" {
 void YS__PARTRAM__PARTRAM(void*);
 void func_00189170(void*);
-void func_001a8bb8(void*);  // obj_set_header_bytes
-void func_001d9768(void*);
+void YS__MEMBER__MEMBER(void*);  // obj_set_header_bytes
+void YS__BATTLE_REPORT__BATTLE_REPORT(void*);
 }
 struct A276 { u8 d[276]; A276() { YS__PARTRAM__PARTRAM(this); } };
 struct A56 { u8 d[56]; A56() { func_00189170(this); } };
-struct A4 { u8 d[4]; A4() { func_001a8bb8(this); } };
+struct A4 { u8 d[4]; A4() { YS__MEMBER__MEMBER(this); } };
 struct Z4 { u32 v; Z4() { v = 0; } };
 struct Z8 { u8 a; u32 b; Z8() { a = 0; b = 0; } };
 struct E { Z8 e[64]; u32 x[4]; E() __attribute__((always_inline)); };

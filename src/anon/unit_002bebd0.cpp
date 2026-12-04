@@ -496,13 +496,13 @@ void func_002bf468(Obj_2bf468* p, s32* key) {
 
 // ---- 002bf538 gap
 namespace n002bf538 {
-void func_0019f490(u8*, s32) asm("func_0019f490");
+void YS__COLLISION_FLAG__enable(u8*, s32) asm("YS__COLLISION_FLAG__enable");
 void func_0016a9a0(u8*) asm("func_0016a9a0");
 typedef void (*Msg2bf538)(u8*, s32, s32, u8*, s32);
 void func_002bf538(u8* p) asm("func_002bf538");
 void func_002bf538(u8* p) {
     if (!(p[2788] < 2) && (p[2791] & 2)) {
-        func_0019f490(p + 1140, 1);
+        YS__COLLISION_FLAG__enable(p + 1140, 1);
         (*(Msg2bf538*)(*(u8**)p + 80))(p, 258, 1, p, 0);
     }
     func_0016a9a0(p);
@@ -687,7 +687,7 @@ void worldmap__Event__Event(void* arg)
 namespace n002bfa40 {
 extern u8* D_0034e948 asm("D_0034e948");
 extern void* D_00361a50 asm("D_00361a50");
-void func_001c1130(s32) asm("func_001c1130");
+void YS__SELECTOR__SetPauseMode(s32) asm("YS__SELECTOR__SetPauseMode");
 void func_00197760(void) asm("func_00197760");
 void func_00197c90(void) asm("func_00197c90");
 void func_001398d0(s32) asm("func_001398d0");
@@ -697,7 +697,7 @@ void func_002bfa40(void** p, void* a, void* b)
     p[0] = a;
     p[1] = b;
     D_00361a50 = p;
-    func_001c1130(12);
+    YS__SELECTOR__SetPauseMode(12);
     *(u32*)(*(u8**)(D_0034e948 + 2880) + 44) |= 1;
     func_00197760();
     func_00197c90();
@@ -709,7 +709,7 @@ void func_002bfa40(void** p, void* a, void* b)
 namespace n002bfa98 {
 extern s32 D_00361a50 asm("D_00361a50");
 extern u8* D_0034e948 asm("D_0034e948");
-void func_001c1130(s32) asm("func_001c1130");
+void YS__SELECTOR__SetPauseMode(s32) asm("YS__SELECTOR__SetPauseMode");
 void func_00197760(void) asm("func_00197760");
 void func_00197c90(void) asm("func_00197c90");
 void func_001398d0(s32) asm("func_001398d0");
@@ -717,7 +717,7 @@ void func_002bfa98(s32* a0, s32 a1, s32 a2) asm("func_002bfa98");
 void func_002bfa98(s32* a0, s32 a1, s32 a2) {
     a0[0] = a1; a0[1] = a2;
     D_00361a50 = (s32)a0;
-    func_001c1130(12);
+    YS__SELECTOR__SetPauseMode(12);
     *(u32*)(*(u8**)(D_0034e948 + 0xb40) + 0x2c) |= 1;
     func_00197760();
     func_00197c90();
@@ -731,7 +731,7 @@ extern u32 D_00361a50 asm("D_00361a50");
 extern u8* D_0034e948 asm("D_0034e948");
 void func_001c11a8(u32) asm("func_001c11a8");
 void func_00197780(void) asm("func_00197780");
-void func_00197cc0(void) asm("func_00197cc0");
+void YS__EVENT__LayerOn(void) asm("YS__EVENT__LayerOn");
 void func_00139858(u32) asm("func_00139858");
 void func_002bfaf0(void) asm("func_002bfaf0");
 void func_002bfaf0(void) {
@@ -740,7 +740,7 @@ void func_002bfaf0(void) {
     u8* t = *(u8**)(D_0034e948 + 2880);
     *(u32*)(t + 44) &= ~1;
     func_00197780();
-    func_00197cc0();
+    YS__EVENT__LayerOn();
     func_00139858(201);
 }
 }  // namespace n002bfaf0
@@ -749,7 +749,7 @@ void func_002bfaf0(void) {
 namespace n002bfb40 {
 void func_001c11a8(u32) asm("func_001c11a8");
 void func_00197780(void) asm("func_00197780");
-void func_00197cc0(void) asm("func_00197cc0");
+void YS__EVENT__LayerOn(void) asm("YS__EVENT__LayerOn");
 void func_00139858(u32) asm("func_00139858");
 extern u32 D_00361a50 asm("D_00361a50");
 extern u8* D_0034e948 asm("D_0034e948");
@@ -760,7 +760,7 @@ void func_002bfb40(void) {
     u8* q = *(u8**)(D_0034e948 + 0xb40);
     *(u32*)(q + 0x2c) &= ~1;
     func_00197780();
-    func_00197cc0();
+    YS__EVENT__LayerOn();
     func_00139858(201);
 }
 }  // namespace n002bfb40
@@ -791,10 +791,10 @@ struct Ent81 { u8 pad[8]; u32 k; };
 void worldmap__Event__execLibretto(Obj81*, u32) asm("worldmap__Event__execLibretto");
 u32 func_002c6218(void) asm("func_002c6218");
 void func_002c6280(u32, s32) asm("func_002c6280");
-s32 func_001b8d60(u8*) asm("func_001b8d60");
+s32 YS__WORLDFLAG__GetUpdateFlag(u8*) asm("YS__WORLDFLAG__GetUpdateFlag");
 void func_00102448(u32, s32) asm("func_00102448");
-Ent81* func_001b8800_101452(u8) asm("func_001b8800");
-void func_001b8988(Ent81*, s32) asm("func_001b8988");
+Ent81* func_001b8800_101452(u8) asm("YS__WORLDFLAG__Get");
+void YS__WORLDFLAG__exec(Ent81*, s32) asm("YS__WORLDFLAG__exec");
 void qsort(void*, s32, s32, void*) asm("qsort");
 s32 func_002bfcf8(const void*, const void*) asm("func_002bfcf8");
 void worldmap__Event__exec(Obj81* o) asm("worldmap__Event__exec");
@@ -805,12 +805,12 @@ void worldmap__Event__exec(Obj81* o)
     } else {
         u8 ids[256];
         u32 seen[256];
-        s32 n = func_001b8d60(ids);
+        s32 n = YS__WORLDFLAG__GetUpdateFlag(ids);
         if (!n) return;
         func_00102448(o->p0, 0);
         s32 i;
         s32 cnt = 0;
-        for (i = 0; i < n; i++) func_001b8988(func_001b8800_101452(ids[i]), 1);
+        for (i = 0; i < n; i++) YS__WORLDFLAG__exec(func_001b8800_101452(ids[i]), 1);
         qsort(ids, n, 1, (void*)func_002bfcf8);
         for (s32 j = 0; j < n; j++) {
             Ent81* e = func_001b8800_101452(ids[j]);
@@ -831,11 +831,11 @@ void worldmap__Event__exec(Obj81* o)
 
 // ---- 002bfcf8 gap
 namespace n002bfcf8 {
-u8* func_001b8800(u8) asm("func_001b8800");
+u8* YS__WORLDFLAG__Get(u8) asm("YS__WORLDFLAG__Get");
 s32 func_002bfcf8(u8* a, u8* b) asm("func_002bfcf8");
 s32 func_002bfcf8(u8* a, u8* b) {
-    u8* x = func_001b8800(*a);
-    u8* y = func_001b8800(*b);
+    u8* x = YS__WORLDFLAG__Get(*a);
+    u8* y = YS__WORLDFLAG__Get(*b);
     return x[2] - y[2];
 }
 }  // namespace n002bfcf8

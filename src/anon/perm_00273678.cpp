@@ -24,7 +24,7 @@ extern s32 D_0035f01c;
 extern s32 D_0035f014;
 s32 func_0028b040(s32) asm("_ZN2Tz8JmReport7GetDataEj");
 u8 *func_00281f20(s32) asm("_ZN2Tz8ItemInfo7GetInfoEv");
-s16 func_001a3820(u16);
+s16 YS__ITEM__GetCommand(u16);
 s32 func_002570a0(s32) asm("_ZN2Tz5CmTop12GetSelectPosEi");
 u8 *func_001058e8(void) asm("_Z10getSaveRamv");
 typedef struct S6
@@ -38,6 +38,6 @@ typedef struct Q
   u8 pad[8];
   s16 a[8];
 } Q;
-void func_00273678(void);  // 0x00273678: definition moved into src/anon/unit_00271e08.cpp
+void Tz__CmCustom__ChangeCustomInfo(void);  // 0x00273678: definition moved into src/anon/unit_00271e08.cpp
 
 }

@@ -212,8 +212,8 @@ void operator delete(void*) asm("func_001e0158");
 void func_001e01b8(void*) asm("func_001e01b8");
 struct W41Own { u8 pad[0x58]; W41Outer* obj; u32 flags; };
 /*TARGET 001ded98*/
-void func_001ded98(W41Own* p) asm("func_001ded98");
-void func_001ded98(W41Own* p) {
+void ryj__PAX__MANAGER__dtor_delete(W41Own* p) asm("ryj__PAX__MANAGER__dtor_delete");
+void ryj__PAX__MANAGER__dtor_delete(W41Own* p) {
     NoTail nt;
     if (p->flags & 4) {
         delete p->obj;
@@ -487,9 +487,9 @@ f32 func_0017ce10(f32) asm("func_0017ce10");
 W1df2c0Vec* func_001dc620(void*) asm("func_001dc620");
 /*TARGET 001df2c0*/
 // View-relative transform: inverse camera view times local transform; writes position, normalised rotation axes and scale slots.
-void func_001df2c0(O1df2c0* oo) asm("func_001df2c0");
+void ryj__PAX__MANAGER__bind_camera(O1df2c0* oo) asm("ryj__PAX__MANAGER__bind_camera");
 // View-relative transform: inverse camera view times local transform; writes position, normalised rotation axes and scale slots.
-void func_001df2c0(O1df2c0* oo)
+void ryj__PAX__MANAGER__bind_camera(O1df2c0* oo)
 {
     register O1df2c0* o asm("$18") = oo; // pin: keeps o in s2 (global-alloc priority otherwise swaps it with mp)
     Src1df2c0* s = o->src;
@@ -727,24 +727,24 @@ struct O1dfa38 {
     Src1dfa38* src;
     union { u32 flags; struct { u32 local : 1; u32 rest : 31; } fb; };
 };
-void func_001df2c0(O1dfa38*) asm("func_001df2c0");
+void ryj__PAX__MANAGER__bind_camera(O1dfa38*) asm("ryj__PAX__MANAGER__bind_camera");
 void ryj__PAX__MANAGER__get_obj_data(O1dfa38*) asm("ryj__PAX__MANAGER__get_obj_data");
 void ryj__PAX__MANAGER__bind(O1dfa38*) asm("ryj__PAX__MANAGER__bind");
 s32 func_001dc9f0(H1dfa38*) asm("func_001dc9f0");
-void func_001dfca8(O1dfa38*, s32) asm("func_001dfca8");
-void func_001dfe88(O1dfa38*, s32) asm("func_001dfe88");
-void func_001dfdb8(O1dfa38*) asm("func_001dfdb8");
+void ryj__PAX__MANAGER__set_obj_color(O1dfa38*, s32) asm("ryj__PAX__MANAGER__set_obj_color");
+void ryj__PAX__MANAGER__set_bg_color(O1dfa38*, s32) asm("ryj__PAX__MANAGER__set_bg_color");
+void ryj__PAX__MANAGER__set_obj_fade(O1dfa38*) asm("ryj__PAX__MANAGER__set_obj_fade");
 void func_001e00b0(O1dfa38*) asm("func_001e00b0");
 void* f1dfa38_pos(H1dfa38*) asm("func_001dc5f8");
 s32 f1dfa38_effect(s32, void*) asm("func_002bc188");
-s32 func_001dffd8(O1dfa38*) asm("func_001dffd8");
+s32 ryj__PAX__MANAGER__bind_effect_off(O1dfa38*) asm("ryj__PAX__MANAGER__bind_effect_off");
 void ryj__PAX__MANAGER__system_delete(O1dfa38*) asm("ryj__PAX__MANAGER__system_delete");
 /*TARGET 001dfa38*/
-void func_001dfa38(O1dfa38* o) asm("func_001dfa38");
-void func_001dfa38(O1dfa38* o)
+void ryj__PAX__MANAGER__exec(O1dfa38* o) asm("ryj__PAX__MANAGER__exec");
+void ryj__PAX__MANAGER__exec(O1dfa38* o)
 {
     if (o->flags & 2) {
-        func_001df2c0(o);
+        ryj__PAX__MANAGER__bind_camera(o);
     } else if (o->fb.local) {
         if (!(o->flags & 0x10)) {
             if (o->time <= 0.0f) {
@@ -757,20 +757,20 @@ void func_001dfa38(O1dfa38* o)
         }
     }
     if (o->def->flags & 8) {
-        if (o->fb.local) func_001dfca8(o, 0);
-        else func_001dfe88(o, 0);
+        if (o->fb.local) ryj__PAX__MANAGER__set_obj_color(o, 0);
+        else ryj__PAX__MANAGER__set_bg_color(o, 0);
     } else if (o->def->flags & 0x10) {
-        if (o->fb.local) func_001dfca8(o, 1);
-        else func_001dfe88(o, 1);
+        if (o->fb.local) ryj__PAX__MANAGER__set_obj_color(o, 1);
+        else ryj__PAX__MANAGER__set_bg_color(o, 1);
     }
-    if ((o->def->flags & 0x800) && o->fb.local) func_001dfdb8(o);
+    if ((o->def->flags & 0x800) && o->fb.local) ryj__PAX__MANAGER__set_obj_fade(o);
     func_001e00b0(o);
     if (!(o->flags & 0x40) && o->delay <= o->time && o->def->effect > 0) {
         o->effect = f1dfa38_effect(o->def->effect, f1dfa38_pos(o->h));
         o->flags |= 0x40;
     }
     if (o->f72 && !(o->flags & 8)) {
-        if (((o->flags & 0x10) && (o->def->flags & 0x200)) || (u8)((o->h->bits >> 25) & 1) || ((o->def->flags & 0x400) && func_001dffd8(o))) ryj__PAX__MANAGER__system_delete(o);
+        if (((o->flags & 0x10) && (o->def->flags & 0x200)) || (u8)((o->h->bits >> 25) & 1) || ((o->def->flags & 0x400) && ryj__PAX__MANAGER__bind_effect_off(o))) ryj__PAX__MANAGER__system_delete(o);
     }
     o->time += D_00349e10;
 }
@@ -785,9 +785,9 @@ V1df* func_001dc670(u32) asm("func_001dc670");
 extern s32 D_00352b50 asm("D_00352b50");
 /*TARGET 001dfca8*/
 // sets the model tint from the light colour, optionally as greyscale
-void func_001dfca8(u8* self, u8 grey) asm("func_001dfca8");
+void ryj__PAX__MANAGER__set_obj_color(u8* self, u8 grey) asm("ryj__PAX__MANAGER__set_obj_color");
 // sets the model tint from the light colour, optionally as greyscale
-void func_001dfca8(u8* self, u8 grey) {
+void ryj__PAX__MANAGER__set_obj_color(u8* self, u8 grey) {
     f32 g = 1.0f;
     f32 r = g;
     f32 b = g;
@@ -822,9 +822,9 @@ s32 func_0019c5d0(Part_1dfdb8*) asm("func_0019c5d0");
 Rec_1dfdb8* func_001dc670(s32) asm("func_001dc670");
 /*TARGET 001dfdb8*/
 // Store a factor (1, or the left/right part's value when mode 1 is on and the part is usable) into the record.
-void func_001dfdb8(Obj_1dfdb8* o) asm("func_001dfdb8");
+void ryj__PAX__MANAGER__set_obj_fade(Obj_1dfdb8* o) asm("ryj__PAX__MANAGER__set_obj_fade");
 // Store a factor (1, or the left/right part's value when mode 1 is on and the part is usable) into the record.
-void func_001dfdb8(Obj_1dfdb8* o) {
+void ryj__PAX__MANAGER__set_obj_fade(Obj_1dfdb8* o) {
     f32 f = 1.0f;
     if (D_00352b50 == 1) {
         Part_1dfdb8* p = o->p;
@@ -853,9 +853,9 @@ f32* func_001dc670(s32) asm("func_001dc670");
 void dk__Octree__getColorInfo(u8*, QVfe88*) asm("dk__Octree__getColorInfo");
 /*TARGET 001dfe88*/
 // Set an object's colour from a lookup (optionally converted to grey).
-void func_001dfe88(u8* o, u8 flag) asm("func_001dfe88");
+void ryj__PAX__MANAGER__set_bg_color(u8* o, u8 flag) asm("ryj__PAX__MANAGER__set_bg_color");
 // Set an object's colour from a lookup (optionally converted to grey).
-void func_001dfe88(u8* o, u8 flag) {
+void ryj__PAX__MANAGER__set_bg_color(u8* o, u8 flag) {
     QVfe88 v;
     v = *func_001dc5f8(*(s32*)(o + 0x40));
     v.y += 100000.0f;
@@ -888,8 +888,8 @@ namespace n001dffd8 {
 extern s32 D_00352b50 asm("D_00352b50");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 /*TARGET 001dffd8*/
-s32 func_001dffd8(u8* p) asm("func_001dffd8");
-s32 func_001dffd8(u8* p) {
+s32 ryj__PAX__MANAGER__bind_effect_off(u8* p) asm("ryj__PAX__MANAGER__bind_effect_off");
+s32 ryj__PAX__MANAGER__bind_effect_off(u8* p) {
     if (D_00352b50 != 1) return 0;
     s32 r = 0;
     if (!YS__OBJ__is_exist(*(u8**)(p + 72)) || (*(u32*)(*(u8**)(p + 72) + 352) & 0x20000000) ||
@@ -907,8 +907,8 @@ void func_002bc358(s32, s32) asm("func_002bc358");
 void func_001dee10(u8*) asm("func_001dee10");
 void func_001de978(u8*) asm("func_001de978");
 /*TARGET 001e0058*/
-void func_001e0058(u8* p) asm("func_001e0058");
-void func_001e0058(u8* p) {
+void ryj__PAX__watch(u8* p) asm("ryj__PAX__watch");
+void ryj__PAX__watch(u8* p) {
     s32 h = *(s32*)(p + 84);
     if (h >= 0) func_002bc358(h, 120);
     if (p) {
@@ -924,7 +924,7 @@ s32 func_001dc790(u32) asm("func_001dc790");
 u32 func_001dc5f8(u32) asm("func_001dc5f8");
 void func_002bc398(u32, u32) asm("func_002bc398");
 void func_002bc3f0(u32) asm("func_002bc3f0");
-s32 func_001dcc60(u8* p) asm("func_001dcc60");
+s32 ryj__EFFECT__is_draw(u8* p) asm("ryj__EFFECT__is_draw");
 /*TARGET 001e00b0*/
 // 0x001dcc60: definition moved into src/anon/unit_001dbfd8.cpp
 
@@ -933,7 +933,7 @@ void func_001e00b0(u8* p) asm("func_001e00b0");
 
 void func_001e00b0(u8* p) {
     if (*(s32*)(p + 84) < 0) return;
-    if (!func_001dc790(*(u32*)(p + 64)) && func_001dcc60(*(u8**)(p + 64))) {
+    if (!func_001dc790(*(u32*)(p + 64)) && ryj__EFFECT__is_draw(*(u8**)(p + 64))) {
         func_002bc398(*(u32*)(p + 84), func_001dc5f8(*(u32*)(p + 64)));
         return;
     }
@@ -1024,8 +1024,8 @@ extern N1e0* D_01d9e348 asm("D_01d9e348");
 void func_001e01e8(N1e0*, u32, u32) asm("func_001e01e8");
 static inline N1e0* Next1e0(N1e0* n) { if (!n) return D_01d9e348; return n->next; }
 /*TARGET 001e0230*/
-void func_001e0230(u32 a, u32 b) asm("func_001e0230");
-void func_001e0230(u32 a, u32 b) {
+void ryj__PAX__Rebind(u32 a, u32 b) asm("ryj__PAX__Rebind");
+void ryj__PAX__Rebind(u32 a, u32 b) {
     N1e0* n = 0;
     while ((n = Next1e0(n))) func_001e01e8(n, a, b);
 }

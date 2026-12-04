@@ -58,7 +58,7 @@ struct CtxG { u8 pad0[12]; s32* off; };
 extern u8* D_01d9e6e4 asm("D_01d9e6e4");
 extern VG D_01d9e7f0 asm("D_01d9e7f0");
 extern VG D_00354bc0 asm("D_00354bc0");
-u8* func_001e7698(u8*, s32) asm("func_001e7698");
+u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void wtarget_002fde18(u8*, s32, s32) asm("_Z16wtarget_002fde18jjjj");
 void sceVu0SubVector(VG*, VG*, VG*) asm("sceVu0SubVector");
 s32 func_0020a060(EmG*, u8*) asm("_Z13func_0020b4b8PhS_");
@@ -70,10 +70,10 @@ void func_0020c6c0(u8* base, u8* d, CtxG* c) {
     EmG* e = (EmG*)(b + 160);
     if (*(u8**)(b + 160) == 0) {
         e->count = *(u16*)(d + 10);
-        if ((*(u8**)(b + 160) = func_001e7698(D_01d9e6e4, e->count * 160)) != 0)
+        if ((*(u8**)(b + 160) = pppAlloc(D_01d9e6e4, e->count * 160)) != 0)
             wtarget_002fde18(*(u8**)(b + 160), 0, e->count * 160);
         if (d[242]) {
-            if ((e->work = func_001e7698(D_01d9e6e4, e->count << 5)) != 0)
+            if ((e->work = pppAlloc(D_01d9e6e4, e->count << 5)) != 0)
                 wtarget_002fde18(e->work, 0, e->count << 5);
         }
     }
@@ -368,8 +368,8 @@ void func_0020cda8(u8* base, u8* c) {
 // 0020cdf0 (was src/anon/auto80_199_queue.cpp)
 namespace n0020cdf0 {
 /*TARGET 0020cdf0*/
-void func_0020cdf0(u32 a0, u32 a1) asm("_Z13func_0020cdf0jj");
-void func_0020cdf0(u32 a0, u32 a1) {
+void pppRyjMegaBirthModelFilterDes(u32 a0, u32 a1) asm("_Z29pppRyjMegaBirthModelFilterDesjj");
+void pppRyjMegaBirthModelFilterDes(u32 a0, u32 a1) {
     u32 t7 = *(u32*)(a1 + 12);
     u32 t6 = *(u32*)(t7 + 8);
     u32 s0 = a0 + t6;
@@ -377,13 +377,13 @@ void func_0020cdf0(u32 a0, u32 a1) {
 
     u32 p0 = *(u32*)(s0 + 160);
     if (p0 != 0) {
-        func_001e7798(*(u32*)((u32)&D_01da0000 - 6428u), p0);
+        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p0);
         *(u32*)(s0 + 160) = 0;
     }
 
     u32 p1 = *(u32*)(s1 + 4);
     if (p1 != 0) {
-        func_001e7798(*(u32*)((u32)&D_01da0000 - 6428u), p1);
+        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p1);
         *(u32*)(s1 + 4) = 0;
     }
 }
@@ -395,8 +395,8 @@ extern u8  D_00350000 asm("D_00350000");
 // vec3_length
 extern "C" void func_002236d0(...) asm("func_002236d0");
 /*TARGET 0020ce60*/
-void func_0020ce60(u32 a0, u8* a1) asm("_Z13func_0020ce60jPh");
-void func_0020ce60(u32 a0, u8* a1) {
+void pppRyjDrawMegaBirthUserCtrl(u32 a0, u8* a1) asm("_Z27pppRyjDrawMegaBirthUserCtrljPh");
+void pppRyjDrawMegaBirthUserCtrl(u32 a0, u8* a1) {
     (void)a0;
     if (*(s32*)((u8*)&D_00350000 + 18048u) != 0) {
         u8* t5 = a1;
@@ -420,8 +420,8 @@ void func_0020ceb0(void) {
 // 0020ced0 (was src/anon/auto80_199_queue.cpp)
 namespace n0020ced0 {
 /*TARGET 0020ced0*/
-void func_0020ced0(u32 a0, u32 a1) asm("_Z13func_0020ced0jj");
-void func_0020ced0(u32 a0, u32 a1) {
+void pppRyjDrawMegaBirthUserCtrl2(u32 a0, u32 a1) asm("_Z28pppRyjDrawMegaBirthUserCtrl2jj");
+void pppRyjDrawMegaBirthUserCtrl2(u32 a0, u32 a1) {
     (void)a0;
     u32 s0 = a1;
     if (*(s32*)(D_00350000 + 18056) != 0) {
@@ -456,10 +456,10 @@ extern s32 D_0035468c asm("D_0035468c");
 /*TARGET 0020cf60*/
 // 0x001e01e8: definition moved into src/anon/unit_001deb58.cpp
 
-void func_0020cf60(u32 a, u8* e) asm("func_0020cf60");
+void pppRyjDrawMegaBirthUserCtrl3(u32 a, u8* e) asm("pppRyjDrawMegaBirthUserCtrl3");
 // 0x001e01e8: definition moved into src/anon/unit_001deb58.cpp
 
-void func_0020cf60(u32 a, u8* e) {
+void pppRyjDrawMegaBirthUserCtrl3(u32 a, u8* e) {
     if (D_00354688 && D_0035468c > 0)
         func_00223e98(*(u32*)(e + 4), e + 8, e[28], e[29], *(f32*)(e + 12), *(f32*)(e + 16), *(u32*)(e + 20));
 }

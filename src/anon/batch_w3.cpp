@@ -4,7 +4,7 @@ namespace YS {
 void trap_prize_appear_tr(BD_VALUE* bd);
 void trap_attack_set_hitmark_pos(BD_VALUE* bd);
 }  // namespace YS
-void wtarget_001efd38(u32, u32, u32, u32);
+void pppSclMoveLoopCon(u32, u32, u32, u32);
 namespace Tz {
 class CmEquip {
 public:
@@ -82,11 +82,11 @@ struct S182 {
 
 u8 func_0019c898(u32);
 u32 func_0016a070();
-u32 func_0019c8a8();  // 0x0019c8a8: definition moved into src/anon/unit_0019ba60.cpp
+u32 YS__OBJ__is_kinoko();  // 0x0019c8a8: definition moved into src/anon/unit_0019ba60.cpp
 
-void func_001a8bb8(u8* p);  // 0x001a8bb8: definition moved into src/anon/unit_001a8618.cpp
+void YS__MEMBER__MEMBER(u8* p);  // 0x001a8bb8: definition moved into src/anon/unit_001a8618.cpp
 
-u32 func_001a8f10();  // arg_map_0_1_2
+u32 YS__MEMBER__PartToMemberPart();  // arg_map_0_1_2
 void func_001a8b38(u32);
 void func_001a90f0();  // 0x001a90f0: definition moved into src/anon/unit_001a8618.cpp
 
@@ -95,7 +95,7 @@ extern u32 D_00350cd0;
 extern u32 D_00350ccc;
 void func_001aeae0();  // 0x001aeae0: definition moved into src/anon/unit_001ada38.cpp
 
-s32 func_001a35f8(u16, u8);
+s32 YS__ITEM__GetNum(u16, u8);
 u32 func_001d4528(u8* p);  // 0x001d4528: definition moved into src/anon/unit_001d3c08.cpp
 
 // Append 4 (unaligned) bytes to a write cursor.
@@ -108,8 +108,8 @@ struct Writer {
 };
 void func_001da3d8(Writer* w, Bytes4* src);  // 0x001da3d8: definition moved into src/anon/unit_001d9d00.cpp
 
-void func_0021fe28(u32);
-void func_001fba88(u32 base, const u32* info);  // 0x001fba88: definition moved into src/anon/unit_001fb350.cpp
+void KeLnsCrn_Init(u32);
+void pppKeLnsCrnTCon(u32 base, const u32* info);  // 0x001fba88: definition moved into src/anon/unit_001fb350.cpp
 
 // dst.xy = a.xy + b.xy (VU0).
 void func_00222710(void* dst, void* a, void* b);  // 0x00222710: definition moved into src/anon/unit_00222548.cpp
@@ -123,7 +123,7 @@ void func_00224950(u32 a);  // 0x00224950: definition moved into src/anon/unit_0
 
 // Writes the current id (0 when unset, -1) and returns whether it was set.
 extern s32 D_0035eb4c;
-s32 func_0023d300(s32* out);  // 0x0023d300: definition moved into src/anon/unit_0023d260.cpp
+s32 Tz__MenuCommon__GetLastAccessData(s32* out);  // 0x0023d300: definition moved into src/anon/unit_0023d260.cpp
 
 u32 func_00257770();
 void func_0028da70(u32, u32);
@@ -196,7 +196,7 @@ void trap_attack_set_hitmark_pos(BD_VALUE* bd);  // 0x0018fc20: definition moved
 struct Vec3 {
     f32 x, y, z;
 };
-void wtarget_001efd38(u32 a0, u32 a1, u32, u32);  // 0x001efd38: definition moved into src/anon/unit_001ef780.cpp
+void pppSclMoveLoopCon(u32 a0, u32 a1, u32, u32);  // 0x001efd38: definition moved into src/anon/unit_001ef780.cpp
 
 extern "C" void func_00267620();
 extern u32 D_0035f0ec;

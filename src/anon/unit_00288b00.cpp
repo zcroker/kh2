@@ -1675,14 +1675,14 @@ void func_0028b830(u8* p) {
 
 // 0028b870 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0028b870 {
-u32 func_0023f8a8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0023f8a8jjjjjjjj");
+u32 Tz__LayFile__Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z17Tz__LayFile__Initjjjjjjjj");
 u32 func_0028b870(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0028b870jjjjjjjj");
 /*TARGET 0028b870*/
 u32 func_0028b870(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0028b870jjjjjjjj");
 u32 func_0028b870(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
     r16 = r4;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0023f8a8)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Tz__LayFile__Init)(r4, r5, r6, r7, r8, r9, r10, r11);
     *(u32*)((u32)r16 + (s32)(28)) = 0u;
     *(u32*)((u32)r16 + (s32)(32)) = 0u;
     return r2;

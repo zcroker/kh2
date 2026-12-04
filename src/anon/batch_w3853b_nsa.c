@@ -192,7 +192,7 @@ typedef struct { u8 pad0[12]; s32* off; } Ctx;
 extern s32 D_01d9ea9c;
 extern Dbg* D_01d9e6e0;
 extern Res* D_01d9e6e4;
-void* func_001e7698(Res*, s32);
+void* pppAlloc(Res*, s32);
 void func_002233f0(char*, char*, s32);
 s32 func_00202428(u8* base, u8* e, Ctx* c)
 {
@@ -208,7 +208,7 @@ s32 func_00202428(u8* base, u8* e, Ctx* c)
         st->cnt = e[14];
         if (st->cnt < 4) st->cnt = 4;
         else if (st->cnt >= 32) st->cnt = 32;
-        st->key = func_001e7698(D_01d9e6e4, st->cnt * 32);
+        st->key = pppAlloc(D_01d9e6e4, st->cnt * 32);
         if (st->key == 0) func_002233f0("NULL != pVal->pvecSmp", "ryjProg/pppRyjDrawShipoly.c", 548);
         for (i = 0; i < st->cnt; i++) func_00201bb0(e, st->key[i], &st->key[i][1]);
     }

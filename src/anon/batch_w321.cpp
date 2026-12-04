@@ -26,14 +26,14 @@ extern G8* D_01d9e6e8;
 extern V16 D_01d9e6f0;
 void sceVu0ApplyMatrix(V16*, V16*, V16*);
 void sceVu0CopyVector(V16*, V16*);  // memcpy16
-void func_002226b8(V16*, V16*);  // vec3_copy
+void KeVu0CopyVecXYZ(V16*, V16*);  // vec3_copy
 
-void func_001f85b8(A0* a, A1* b, A2* c);  // 0x001f85b8: definition moved into src/anon/unit_001f7b40.cpp
+void pppKeShpTail(A0* a, A1* b, A2* c);  // 0x001f85b8: definition moved into src/anon/unit_001f7b40.cpp
 
-void func_001f8dd0(A0* a, A1* b, A2* c);  // 0x001f8dd0: definition moved into src/anon/unit_001f8dd0.cpp
+void pppKeShpTail2(A0* a, A1* b, A2* c);  // 0x001f8dd0: definition moved into src/anon/unit_001f8dd0.cpp
 
 
-void func_001ff110(A0* a, A1* b, A2* c);  // 0x001ff110: definition moved into src/anon/unit_001ff110.cpp
+void pppKeShpTail2X(A0* a, A1* b, A2* c);  // 0x001ff110: definition moved into src/anon/unit_001ff110.cpp
 
 
 }

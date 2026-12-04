@@ -11,7 +11,7 @@ extern Pair1a5f50 D_01c6cb20;
 Task1a5f50* t1a5f50_CreateTask(s32, s32, void (*)(TASK*)) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 void t1a5f50_Finalizer(TASK*) asm("_ZN2YS5MAGIC9FinalizerEP4TASK");
 void func_001a5db8(TASK*);
-Data1a5f50* func_001a6658(s32);
+Data1a5f50* YS__MAGIC__GetTable(s32);
 s32 t1a5f50_Alloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 Res1a5f50* bar_find_nth(s32, s32, s32);
 void t1a5f50_001dddd0(void*, s32) asm("_Z14ryj__PAX__initjjjj");

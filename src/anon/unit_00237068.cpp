@@ -27,9 +27,9 @@ struct Obj237 {
 };
 /*TARGET 00237068*/
 // Constructor: vtable, clear every field and seven flag bits.
-void func_00237068(Obj237* o) asm("func_00237068");
+void YI__SPRITE__Init(Obj237* o) asm("YI__SPRITE__Init");
 // Constructor: vtable, clear every field and seven flag bits.
-void func_00237068(Obj237* o)
+void YI__SPRITE__Init(Obj237* o)
 {
     o->s.a = 0;
     o->vt = (u32)&D_0035eae8;
@@ -130,9 +130,9 @@ struct W22Obj {
 
 void func_002373a8(W22Obj*) asm("func_002373a8");
 void func_00237680(W22Obj*, s32) asm("func_00237680");
-void func_00237740(W22Obj*, f32, f32, f32) asm("func_00237740");
-void func_00237a68(W22Obj*, f32, f32, f32) asm("func_00237a68");
-void func_00237ad8(W22Obj*, s32) asm("func_00237ad8");
+void YI__SPRITE__SetRotate(W22Obj*, f32, f32, f32) asm("YI__SPRITE__SetRotate");
+void YI__SPRITE__SetScale(W22Obj*, f32, f32, f32) asm("YI__SPRITE__SetScale");
+void YI__SPRITE__SetDrawZ(W22Obj*, s32) asm("YI__SPRITE__SetDrawZ");
 /*TARGET 00237280*/
 s32 func_00237280(W22Obj* o, W22Hdr* h, s32 a) asm("func_00237280");
 s32 func_00237280(W22Obj* o, W22Hdr* h, s32 a)
@@ -154,14 +154,14 @@ s32 func_00237280(W22Obj* o, W22Hdr* h, s32 a)
     o->f18 = 0;
     func_002373a8(o);
     func_00237680(o, 0);
-    func_00237740(o, 0.0f, 0.0f, 0.0f);
-    func_00237a68(o, one, one, one);
+    YI__SPRITE__SetRotate(o, 0.0f, 0.0f, 0.0f);
+    YI__SPRITE__SetScale(o, one, one, one);
     o->f8c = 0;
     o->f90 = 0;
     o->f88 = 0x80808080;
     o->f94 = 0;
     o->f98 = 0;
-    func_00237ad8(o, 0);
+    YI__SPRITE__SetDrawZ(o, 0);
     return 1;
 }
 }  // namespace n00237280
@@ -225,8 +225,8 @@ s32 func_00237428(T237* t, s32 i, s32 j) {
 // 00237458 (was src/anon/batch_w14.cpp)
 namespace n00237458 {
 /*TARGET 00237458*/
-void func_00237458(u8* p, u32 i, s32 j, s32 v) asm("func_00237458");
-void func_00237458(u8* p, u32 i, s32 j, s32 v) {  // entry20_accumulate
+void YI__SPRITE__SetGroupX(u8* p, u32 i, s32 j, s32 v) asm("YI__SPRITE__SetGroupX");
+void YI__SPRITE__SetGroupX(u8* p, u32 i, s32 j, s32 v) {  // entry20_accumulate
     u8* t = *(u8**)(p + 12);
     s32* e = (s32*)(*(u8**)(p + 8) + (*(u16*)(i * 4 + (u32)t) + j) * 20);
     e[2] = v + e[2] - e[0];
@@ -251,8 +251,8 @@ namespace n002374c8 {
 struct Ent20 { u32 _0; u32 b; u32 _8; u32 c; u32 _10; };
 struct Tbl { u32 _0; u32 _4; Ent20* ents; u32* idx; };
 /*TARGET 002374c8*/
-void func_002374c8(Tbl* t, int i, int j, u32 v) asm("func_002374c8");
-void func_002374c8(Tbl* t, int i, int j, u32 v) {  // entry20_accumulate_b
+void YI__SPRITE__SetGroupY(Tbl* t, int i, int j, u32 v) asm("YI__SPRITE__SetGroupY");
+void YI__SPRITE__SetGroupY(Tbl* t, int i, int j, u32 v) {  // entry20_accumulate_b
     Ent20* e = &t->ents[*(u16*)&t->idx[i] + j];
     e->c = v + e->c - e->b;
     e->b = v;
@@ -267,8 +267,8 @@ namespace n00237508 {
 struct E237 { s32 a, b, c, d, e; };
 struct T237 { u32 pad[2]; E237* ent; u16* idx; };
 /*TARGET 00237508*/
-s32 func_00237508(T237* t, s32 i, s32 j) asm("func_00237508");
-s32 func_00237508(T237* t, s32 i, s32 j) {  // entry20_field8_minus0
+s32 YI__SPRITE__GetGroupW(T237* t, s32 i, s32 j) asm("YI__SPRITE__GetGroupW");
+s32 YI__SPRITE__GetGroupW(T237* t, s32 i, s32 j) {  // entry20_field8_minus0
     E237* e = &t->ent[t->idx[i * 2] + j];
     return e->c - e->a;
 }
@@ -282,8 +282,8 @@ struct E20 { s32 a; s32 pad; s32 c; u8 pad2[8]; };
 struct I4 { u16 idx; u16 pad; };
 struct T237 { u32 pad[2]; E20* e; I4* ix; };
 /*TARGET 00237540*/
-void func_00237540(T237* t, s32 i, s32 off, s32 add) asm("func_00237540");
-void func_00237540(T237* t, s32 i, s32 off, s32 add) {
+void YI__SPRITE__SetGroupW(T237* t, s32 i, s32 off, s32 add) asm("YI__SPRITE__SetGroupW");
+void YI__SPRITE__SetGroupW(T237* t, s32 i, s32 off, s32 add) {
     E20* e = &t->e[t->ix[i].idx + off];
     e->c = e->a + add;
 }
@@ -296,8 +296,8 @@ namespace n00237578 {
 struct E237 { u32 a; s32 lo; u32 b; s32 hi; u32 c; };
 struct P237 { u32 pad[2]; E237* e; u16* idx; };
 /*TARGET 00237578*/
-s32 func_00237578(P237* p, s32 i, s32 j) asm("func_00237578");
-s32 func_00237578(P237* p, s32 i, s32 j) {  // entry20_field12_minus4
+s32 YI__SPRITE__GetGroupH(P237* p, s32 i, s32 j) asm("YI__SPRITE__GetGroupH");
+s32 YI__SPRITE__GetGroupH(P237* p, s32 i, s32 j) {  // entry20_field12_minus4
     E237* e = &p->e[p->idx[i * 2] + j];
     return e->hi - e->lo;
 }
@@ -308,10 +308,10 @@ namespace n002375b0 {
 /*TARGET 002375b0*/
 // 0x00232110: definition moved into src/anon/unit_00231500.cpp
 
-void func_002375b0(u8* o, s32 i, s32 j, s32 d) asm("func_002375b0");
+void YI__SPRITE__SetGroupH(u8* o, s32 i, s32 j, s32 d) asm("YI__SPRITE__SetGroupH");
 // 0x00232110: definition moved into src/anon/unit_00231500.cpp
 
-void func_002375b0(u8* o, s32 i, s32 j, s32 d) {
+void YI__SPRITE__SetGroupH(u8* o, s32 i, s32 j, s32 d) {
     u8* e = *(u8**)(o + 8) + (*(u16*)(*(u8**)(o + 12) + i * 4) + j) * 20;
     *(s32*)(e + 12) = *(s32*)(e + 4) + d;
 }
@@ -346,8 +346,8 @@ struct IdxEnt {
     u16 pad;
 };
 /*TARGET 00237640*/
-void func_00237640(u8* p, s32 i, s32 j, s32 dx, s32 dy) asm("func_00237640");
-void func_00237640(u8* p, s32 i, s32 j, s32 dx, s32 dy) {
+void YI__SPRITE__SetGroupWH(u8* p, s32 i, s32 j, s32 dx, s32 dy) asm("YI__SPRITE__SetGroupWH");
+void YI__SPRITE__SetGroupWH(u8* p, s32 i, s32 j, s32 dx, s32 dy) {
     Ent20* e = *(Ent20**)(p + 8) + ((*(IdxEnt**)(p + 12))[i].base + j);
     e->ox = e->x + dx;
     e->oy = e->y + dy;
@@ -413,9 +413,9 @@ f32 cosf(f32) asm("cosf");
 struct Rot237 { u8 p0[28]; f32 m28, m32, m36, m40; u8 p44[68]; f32 x, y, z; };
 /*TARGET 00237740*/
 // sets euler angles and rebuilds the matrix rows that depend on them
-void func_00237740(Rot237* r, f32 x, f32 y, f32 z) asm("func_00237740");
+void YI__SPRITE__SetRotate(Rot237* r, f32 x, f32 y, f32 z) asm("YI__SPRITE__SetRotate");
 // sets euler angles and rebuilds the matrix rows that depend on them
-void func_00237740(Rot237* r, f32 x, f32 y, f32 z) {
+void YI__SPRITE__SetRotate(Rot237* r, f32 x, f32 y, f32 z) {
     f32 sx, cx, sy, cy, sz, cz, sxsy;
     r->y = y;
     r->z = z;
@@ -528,8 +528,8 @@ void func_00237a48(u8* p, f32* x, f32* y, f32* z) {
 // 00237a68 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00237a68 {
 /*TARGET 00237a68*/
-void func_00237a68(u8* a0, f32 a1, f32 a2, f32 a3) asm("_Z13func_00237a68Phfff");
-void func_00237a68(u8* a0, f32 a1, f32 a2, f32 a3) {  // set_float124_128
+void YI__SPRITE__SetScale(u8* a0, f32 a1, f32 a2, f32 a3) asm("_Z20YI__SPRITE__SetScalePhfff");
+void YI__SPRITE__SetScale(u8* a0, f32 a1, f32 a2, f32 a3) {  // set_float124_128
     f32 f0 = a1 * a2;
     *(f32*)(a0 + 124) = a1;
     *(f32*)(a0 + 128) = a2;
@@ -565,10 +565,10 @@ namespace n00237ad8 {
 /*TARGET 00237ad8*/
 // 0x002347e8: definition moved into src/anon/unit_002335e8.cpp
 
-void func_00237ad8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00237ad8jjjj");
+void YI__SPRITE__SetDrawZ(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YI__SPRITE__SetDrawZjjjj");
 // 0x002347e8: definition moved into src/anon/unit_002335e8.cpp
 
-void func_00237ad8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YI__SPRITE__SetDrawZ(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)a0 + (156)) = (u32)a1;
 }
 }  // namespace n00237ad8
@@ -590,8 +590,8 @@ struct Fade237ae8 {
 extern f32 D_00349e14 asm("D_00349e14");
 f32 sinf(f32 x) asm("sinf");
 /*TARGET 00237ae8*/
-void func_00237ae8(Fade237ae8* p) asm("func_00237ae8");
-void func_00237ae8(Fade237ae8* p)
+void YI__SPRITE__Control(Fade237ae8* p) asm("YI__SPRITE__Control");
+void YI__SPRITE__Control(Fade237ae8* p)
 {
     f32 dt = D_00349e14 * p->speed;
     p->time += dt;

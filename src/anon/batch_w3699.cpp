@@ -26,5 +26,5 @@ s32 func_00281100(void*);
 Obj2* func_00281180(void*, s32);
 s32 func_00181500(s32);
 
-s32 func_00257e00(void);  // 0x00257e00: definition moved into src/anon/unit_00254020.cpp
+s32 Tz__CmTop__GetEnbableSelector(void);  // 0x00257e00: definition moved into src/anon/unit_00254020.cpp
 }

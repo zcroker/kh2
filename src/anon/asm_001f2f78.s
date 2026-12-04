@@ -832,7 +832,7 @@ func_001f2f78:
 	lw	$4,%lo(D_01d9e6e4)($15)
 	sll	$5,$5,0x5
 .L001f3ba0:
-	jal	func_001e7698
+	jal	pppAlloc
 	nop
 	sw	$2,8($16)
 	li	$15,1

@@ -52,11 +52,11 @@ struct W1645Ctx {
 };
 
 extern "C" {
-void func_0019f490(void*, u16);
+void YS__COLLISION_FLAG__enable(void*, u16);
 void func_0019f4b8(void*, u16);
 void func_0019f610(void*, u16, u16);
 void W1645_Ctarget(void*, u32, u32) asm("_Z16ctarget_0019f670jjjj");
-void func_00198ae0(W1645Obj*, u16, u16, u16);
+void YS__STDOBJ__motion_attack_on(W1645Obj*, u16, u16, u16);
 void YS__ANMATR__ReactionCommand(W1645Obj*, u16, u16);
 s32 YS__BTLOBJ__turn_to_target_range(W1645Obj*, f32);
 s32 YS__BTLOBJ__turn_to_lockon_range(W1645Obj*, f32);

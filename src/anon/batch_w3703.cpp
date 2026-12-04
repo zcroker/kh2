@@ -2,7 +2,7 @@
 extern "C" {
 struct T4 { u8 b[4]; };
 extern T4* D_01c6cc0c;
-void func_001a8bb8(T4*);
+void YS__MEMBER__MEMBER(T4*);
 s32 func_001a8bf8(T4*, s32);
 void func_001a8c60(T4*, s32, s32);
 s32 func_001a8cd0(T4*, s32);

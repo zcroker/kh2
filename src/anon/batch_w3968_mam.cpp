@@ -37,7 +37,7 @@ s32 func_002887c8(void);
 void func_00288750(void (*)(void));
 s32 func_0024dfe0(void);
 Ent36* func_0024e058(void);
-void func_0024df90(void);
+void ttpt_pop_cursor_pos(void);
 s16* func_0024e008(s32);
 s32 func_0024e080(void);
 void func_0024e158(void);

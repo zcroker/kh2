@@ -8,17 +8,17 @@ u32 YS__OBJ__collect_collisions18(u32, u32);
 void func_00185278(u32, f32, u32);
 u32 YS__OBJ__SearchByPart(u32);
 u32 func_001d14a0(void);
-void func_001b6bd8(u32, u32);
-u8* func_0019b260(void*, s32);
+void YS__CHANGEFORM__Capture(u32, u32);
+u8* YS__UNIT_GROUP__Search(void*, s32);
 u32 func_001d96c0(u32, u32);
 void YS__SHEET__add_mp(void*, u32, u32);
 void func_001d48b0(void*);
 void func_001bd668(void*);
 void func_001bd2d0(void*);
-void func_001bd5b0(void*, u32, u32);
+void YS__PLAYER_COMMAND__open(void*, u32, u32);
 void YS__PARTY___OVR_voice(void*);
 void func_001dc9e0(void*);
-void func_001e6ce8(u32);
+void pppPartMngGetAng(u32);
 void func_001e72a8(void*);
 void sa__MUSICAL_INPUT__updateGauge(void*);
 void dk__Sprite3D__update(void*);
@@ -101,7 +101,7 @@ void func_001a1db8(Obj1a1db8* p);  // 0x001a1db8: definition moved into src/anon
 
 // 001b1fc8: moved to src/anon/unit_001b1d20.cpp
 
-u16 func_001b5af0(void);  // 0x001b5af0: definition moved into src/anon/unit_001b2780.cpp
+u16 YS__LIMIT__GetExecCommand(void);  // 0x001b5af0: definition moved into src/anon/unit_001b2780.cpp
 
 // 001bbb28: moved to src/yasui/libys/mission.cpp
 
@@ -112,7 +112,7 @@ void YS__FIELD_COMMAND__initialize(u8* p);  // 0x001bdf38: definition moved into
 // 001c0a80: moved to src/anon/unit_001c0638.cpp
 void func_001c0a80(u8* p);
 
-void func_001d14b8(u8* p);  // 0x001d14b8: definition moved into src/anon/unit_001d12e8.cpp
+void YS__STDOBJ__VTABLE_SORA__voice(u8* p);  // 0x001d14b8: definition moved into src/anon/unit_001d12e8.cpp
 
 void func_001dc4b8(u32 a);  // 0x001dc4b8: definition moved into src/anon/unit_001dbfd8.cpp
 
@@ -128,9 +128,9 @@ void sa__MUSICAL_INPUT__update(void* p);  // 0022acd0: moved to src/sasa/musical
 
 void func_00234670(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0);  // 0x00234670: definition moved into src/anon/unit_002335e8.cpp
 
-u8* func_0023e788(u8* d, u8* p, s32 i);  // 0x0023e788: definition moved into src/anon/unit_0023e5d0.cpp
+u8* Tz__MenuObj__GetRot(u8* d, u8* p, s32 i);  // 0x0023e788: definition moved into src/anon/unit_0023e5d0.cpp
 
-u32 func_00241770(s32 i);  // 0x00241770: definition moved into src/anon/unit_0023f5b8.cpp
+u32 Tz__MCard__isFileUse(s32 i);  // 0x00241770: definition moved into src/anon/unit_0023f5b8.cpp
 
 void func_0025a1d0(void);  // 0x0025a1d0: definition moved into src/anon/unit_002588e8.cpp
 

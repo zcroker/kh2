@@ -155,7 +155,7 @@ namespace n0015aba8 {
 void dk__Sprite__create(u8*, u32, u32, s32, u32, u32) asm("dk__Sprite__create");
 extern u8 D_0032bae0 asm("D_0032bae0");
 void YI__IMAGE__Init(u8*) asm("YI__IMAGE__Init");
-void func_002367c8(u8*) asm("func_002367c8");
+void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 s32 func_00105c30(void) asm("func_00105c30");
 s32 func_00241ed8(u8) asm("func_00241ed8");
 void dk__Sprite__create(u8*, u32, u32, s32, u32, u32) asm("dk__Sprite__create");
@@ -165,7 +165,7 @@ void func_0015aba8(u8* o, u32 a1, u32 a2) {
     s32 skip = 0;
     s32 x = 0;
     YI__IMAGE__Init(s);
-    func_002367c8(s);  // obj_dispatch_bitfield64
+    YI__IMAGE__InitLoadImage(s);  // obj_dispatch_bitfield64
     if (func_00105c30() == 1 || func_00105c30() == 8) skip = 1;
     if (!(u8)skip) x = func_00241ed8(D_0032bae0) != 0;
     dk__Sprite__create(o, 20000, a2, (s32)s, x, 0);

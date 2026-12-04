@@ -92,7 +92,7 @@ s32 func_002a4990(s32);
 s32 func_002a4ad8(s32);
 s32 func_002a4430(void);
 s32 func_002a43f0(void);
-W270It* func_001a80c8(u32);  // table24_find_by_id
+W270It* YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 void Tz__MenuUtil__MakeQuestionStr(u32, u8*, s32);
 void* W270_tail4(u32) asm("_Z16u_tail4_00192048jjjj");
 void W270_dup(void*, u8*) asm("_ZNK2YS7MESSAGE3dupEPc");

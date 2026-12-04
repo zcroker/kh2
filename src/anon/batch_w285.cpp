@@ -29,7 +29,7 @@ void func_001256c0(f32 (*d)[4], f32 (*a)[4], f32 (*b)[4], f32 t);  // 0x001256c0
 
 void YS__TARGET__make_collision(void*, Loc285*);
 Vq285* YS__OBJ__get_pos(s32);  // obj_get_attach_or_alt
-void func_001a7610(Vq285*, Vq285*, s32, f32, f32);
+void YS__BG__GetGroundPos(Vq285*, Vq285*, s32, f32, f32);
 void func_0016bd60(s32, s32);
 void worldmap__Warp__start(Obj285* o, s32 id, void* p);  // 0x2c6eb8: moved to src/anon/unit_002c6eb8.cpp
 

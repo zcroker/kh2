@@ -11,7 +11,7 @@ struct LNode_w1671 { u8 pad[0x7c]; LNode_w1671* next; };
 struct LList_w1671 { LNode_w1671* head; LNode_w1671* tail; };
 void func_0031fdb0(LList_w1671* l, LNode_w1671* after, LNode_w1671* n);  // 0x0031fdb0: definition moved into src/anon/unit_0031f2f8.cpp
 
-void func_001fa610(u8* a0, u8* a1, u8* a2);  // 0x001fa610: definition moved into src/anon/unit_001fa1b8.cpp
+void pppKeLnsLp(u8* a0, u8* a1, u8* a2);  // 0x001fa610: definition moved into src/anon/unit_001fa1b8.cpp
 
 struct RE_w1671 { s32 type; s32 id; s32 a; s32 b; s32 c; s32 pad[3]; };
 extern s32 D_0035e360;
@@ -30,13 +30,13 @@ void func_00226f20(s32 a0);  // 0x00226f20: definition moved into src/anon/unit_
 
 extern s32 D_00361a50;
 extern u8* D_0034e948;
-void func_001c1130(s32);
+void YS__SELECTOR__SetPauseMode(s32);
 void func_00197760(void);
 void func_00197c90(void);
 void func_001398d0(s32);
 void func_002bfa98(s32* a0, s32 a1, s32 a2);  // 0x002bfa98: definition moved into src/anon/unit_002bebd0.cpp
 
-void func_001e1500(void*);
+void ryj__LASER__move(void*);
 extern f32 D_00349e10;
 void func_001e1638(u8* a0);  // 0x001e1638: definition moved into src/anon/unit_001e0cb8.cpp
 

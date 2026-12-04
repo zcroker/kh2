@@ -60,7 +60,7 @@ s32 Tz__JmNewInfo__isPuzzlePieceNew(s32);
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32);
 u8 Tz__JmNewInfo__isAnyNew(void);  // 0x002acc98: definition moved into src/anon/unit_002a99c8.cpp
 s32 func_00242848(s32);
-s32 func_00275b60();
+s32 Tz__Jiminy__SetLoopMainFrame();
 s32 Tz__Jiminy__SetParentSeqNum(s32, s32);
 s32 func_00276358();
 s32 func_00276368();

@@ -9,6 +9,6 @@ extern "C" {
 // dz f2, y f3) reproduce the original local-alloc numbering, and an empty asm ties the y store after
 // the w store (no code emitted).
 // 001c28f8: moved to src/anon/unit_001c0638.cpp
-s32 func_001c28f8(G* g, V4* o, u8 jit);
+s32 YS__MASSOBJ__APPEAR_ITER__exec(G* g, V4* o, u8 jit);
 
 }

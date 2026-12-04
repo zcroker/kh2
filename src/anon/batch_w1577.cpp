@@ -14,7 +14,7 @@ void func_00287da0(void);
 s32 func_0028b040(s32);
 void func_0027fd38(void);
 bool func_00242a00(void);
-void func_00242a28(u8);
+void Tz__Config__SetVibration(u8);
 void func_0027f9b0(void);
 void func_00287bd0(s32, s32);
 

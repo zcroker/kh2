@@ -42,5 +42,5 @@ void func_0028d068(s32, s32);
 u8* func_00103eb0(void);
 void TASK_MANAGER__create_thread(u32, s32, s32, u32*, s32);
 
-void func_0024c950(void);  // 0x0024c950: definition moved into src/anon/unit_0024ba58.cpp
+void Tz__TTPT__Init(void);  // 0x0024c950: definition moved into src/anon/unit_0024ba58.cpp
 }

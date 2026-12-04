@@ -80,7 +80,7 @@ void func_001384a0(s32);
 void func_002bc798(void);
 void func_002ba610(void);  // zero_global_byte_1e3
 extern u32 D_0035037c;
-void func_00196e00(O196* a);  // 0x00196e00: definition moved into src/anon/unit_00195d00.cpp
+void YS__EVENT__dtor(O196* a);  // 0x00196e00: definition moved into src/anon/unit_00195d00.cpp
 
 // 0019ecb0: start the blur effect
 void dk__Blur__setBlurType(s32);
@@ -88,7 +88,7 @@ void func_0014a768(u8);
 void func_0014a788(u16, u16);
 void dk__Blur__setBlurRot(f32, u32);
 void func_0014a7f8(s32);
-void func_001ad990(u8*, f32, f32, f32);
+void YS__FADE__start(u8*, f32, f32, f32);
 struct BlurState { u32 started : 1; u32 rest : 31; void* on; u8 b8; u8 p9[3]; u16 x; u16 p0e; u16 y; u16 p12; f32 f20; u32 i24; u8 tail[4]; };
 void blur_start(BlurState* self, f32 t) asm("_ZN2YS4BLUR5startEf");
 void blur_start(BlurState* self, f32 t);  // 0x0019ecb0: definition moved into src/anon/unit_0019ea10.cpp
@@ -96,7 +96,7 @@ void blur_start(BlurState* self, f32 t);  // 0x0019ecb0: definition moved into s
 // 001a60c8
 struct S1a6 { u8 pad[40]; u32 v; };
 extern S1a6 D_00350800[];
-u32 func_001a6658(s32);
+u32 YS__MAGIC__GetTable(s32);
 void YS__FIELD_COMMAND__InitShortcut(void);
 // 001a60c8: moved to src/yasui/libys/magic.cpp
 
@@ -134,7 +134,7 @@ void func_001bce00(u8* p);  // 0x001bce00: definition moved into src/anon/unit_0
 
 // 001c0298
 inline bool is_kind_5_or_6(u8 v) { return (u8)(v - 5) < 2; }
-s32 func_001c0298(u8* a, u8* b);  // 0x001c0298: definition moved into src/anon/unit_001bff88.cpp
+s32 YS__ATTACK_CHECK__is_hit(u8* a, u8* b);  // 0x001c0298: definition moved into src/anon/unit_001bff88.cpp
 
 // 001d5198
 struct T1d5 { u8 key; u8 val; u16 arg; };
@@ -146,7 +146,7 @@ void YS__CA_SHIP__ArriveArea(u8* p);  // 0x001d5198: definition moved into src/a
 // 001d77a0
 s32 func_001a6d08(s32);
 u8* YS__SAVERAM_BATTLE__get_formram(void*, s32);
-void func_001a6c90(s32);  // set_bit_in_array_b
+void YS__MENUFLAG__Set(s32);  // set_bit_in_array_b
 extern u8 D_0032e020[];
 void u_call0_001d77a0(void) asm("_Z16u_call0_001d77a0v");
 void u_call0_001d77a0(void);  // 0x001d77a0: definition moved into src/anon/unit_001d7458.cpp
@@ -173,7 +173,7 @@ s32 func_00203ae8(u8* a, u8* b);  // 0x00203ae8: definition moved into src/anon/
 extern s32 D_0035db10;
 extern u8 D_0035de27;
 void func_00226d88(void);
-void func_00232988(void);
+void sa__EVENT__audio_free(void);
 void func_002bc518(void);
 s32 func_00228378(void);
 void func_0023d230(s32);
@@ -188,7 +188,7 @@ Fn253* func_00253330(s32);
 extern s32 D_0035eeb4;
 extern s32 D_0035f3d4;
 extern s16 D_01dae6a8[];
-void func_00258dc8(void);
+void Tz__CmComm__ResetMunnyAndTime(void);
 void func_0028ca78(void);
 void Tz__MenuBase__Exit(void);
 void func_0028d068(s32, s32);

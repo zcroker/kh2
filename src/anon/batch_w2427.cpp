@@ -23,5 +23,5 @@ extern s32 D_0035f018;
 extern s32 D_0035f01c;
 extern s32 D_0035f0ec;
 
-void func_00269a60(void);  // 0x00269a60: definition moved into src/anon/unit_00269a60.cpp
+void Tz__CmEquip__UpdateHelpMess(void);  // 0x00269a60: definition moved into src/anon/unit_00269a60.cpp
 }

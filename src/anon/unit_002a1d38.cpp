@@ -583,7 +583,7 @@ union TblPtr { EntTbl* p; u32 w; u16 h; u8 b; };
 extern TblPtr D_0035f5e4 asm("D_0035f5e4");
 u32 func_00276c18(void) asm("func_00276c18");
 void func_002fde18(void*, s32, s32) asm("func_002fde18");
-ItemRec* func_001a82b0(ItemRec*) asm("func_001a82b0");
+ItemRec* YS__TREASURE__TABLE__Each(ItemRec*) asm("YS__TREASURE__TABLE__Each");
 s32 func_00181500(u16) asm("func_00181500");
 s32 func_002a4390(ItemRec*) asm("func_002a4390");
 u8 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
@@ -601,7 +601,7 @@ void func_002a2a80(void) {
     u32 all = func_00276c18();
     func_002fde18(D_0035f5e4.p, 0, 4316);
     for (;;) {
-        it = func_001a82b0(it);
+        it = YS__TREASURE__TABLE__Each(it);
         if (!it) break;
         if (it->f4 == 0 && it->f8 != 0 && it->f8 != 2048) {
             if (func_00181500(it->f8) || all) {
@@ -644,8 +644,8 @@ union TblPtr { EntTbl* p; u32 w; u16 h; u8 b; };
 extern TblPtr D_0035f5e4 asm("D_0035f5e4");
 u32 func_00276c18(void) asm("func_00276c18");
 void func_002fde18(void*, s32, s32) asm("func_002fde18");
-ItemRec* func_001a82b0(ItemRec*) asm("func_001a82b0");
-ItemDef* func_001a80c8(u16) asm("func_001a80c8");
+ItemRec* YS__TREASURE__TABLE__Each(ItemRec*) asm("YS__TREASURE__TABLE__Each");
+ItemDef* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 s32 func_002a43b0(ItemRec*) asm("func_002a43b0");
 u8 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
@@ -664,9 +664,9 @@ void func_002a2c40(void) {
     u32 all = func_00276c18();
     func_002fde18(D_0035f5e4.p, 0, 4316);
     for (;;) {
-        it = func_001a82b0(it);
+        it = YS__TREASURE__TABLE__Each(it);
         if (!it) break;
-        if (func_001a80c8(it->id)->type == 22) {  // table24_find_by_id
+        if (YS__ITEM_TABLE__Get(it->id)->type == 22) {  // table24_find_by_id
             s32 r = func_002a43b0(it);
             if (r || all) {
                 u8 v = Tz__Jiminy__AreaWorld2JmWorld(it->f5);
@@ -710,7 +710,7 @@ union TU { Tbl* p; s16 h; u8 c; };
 extern TU D_0035f5e4 asm("D_0035f5e4");
 s32 func_00276c18(void) asm("func_00276c18");
 void func_002fde18(void*, s32, s32) asm("func_002fde18");
-Ent* func_001d9e30(Ent*) asm("func_001d9e30");
+Ent* YS__JIGSAW__Each(Ent*) asm("YS__JIGSAW__Each");
 s32 func_001d9d88(Ent*) asm("func_001d9d88");
 s32 func_002a43d0(Ent*) asm("func_002a43d0");
 u8 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
@@ -728,7 +728,7 @@ void func_002a2de8(void) {
     cnt = 0;
     cnt2 = 0;
 top:
-    e = func_001d9e30(e);
+    e = YS__JIGSAW__Each(e);
     if (!e) goto out;
     if (func_001d9d88(e) || flag) {
         if (!D_0035f5e4.p->bits[e->a].Test(e->b)) {

@@ -81,7 +81,7 @@ extern u8 D_0034af40[];
 s32 func_00239d30(void*, u32);
 s32 func_00239d10(void*);
 u8* func_0014aba8(void);
-void func_0023acd8(void*);
+void YI__SEQUENCE__Control(void*);
 void YI__SEQUENCE__Draw(void*);
 // 0015d5d0: moved to src/anon/unit_0015d440.cpp
 
@@ -104,7 +104,7 @@ struct BonusMask { u8 pad[46]; u8 b0 : 1, b1 : 1, b2 : 1; };
 static inline bool Mask0(BonusMask* q) { return q->b0; }
 static inline bool Mask1(BonusMask* q) { return q->b1; }
 static inline bool Mask2(BonusMask* q) { return q->b2; }
-s32 func_001a2340(u32 unused, s32 dmg, BonusSrc* p, BonusMask* q);  // 0x001a2340: definition moved into src/anon/unit_0019fb70.cpp
+s32 YS__SHEET__adjust_combo_damage(u32 unused, s32 dmg, BonusSrc* p, BonusMask* q);  // 0x001a2340: definition moved into src/anon/unit_0019fb70.cpp
 
 // 001b6b10
 s32 YS__OBJ__is_exist(void*);
@@ -114,13 +114,13 @@ void func_0016bd60(void*, s32);
 void YS__SACRIFICE__StartForm(s32);
 extern u8 D_0032f054;
 extern u8 D_0032bb30[];
-void func_001b6b10(u8* self, s32 id);  // 0x001b6b10: definition moved into src/anon/unit_001b6a50.cpp
+void YS__CHANGEFORM__Start(u8* self, s32 id);  // 0x001b6b10: definition moved into src/anon/unit_001b6a50.cpp
 
 // 001bdd50: nudge a scale value by 1/8, clamped to [0.5, 1].
 void YS__OBJ__get_target_pos(void*, void*);
 void YS__MATH__GetScreenPos(void*, void*);
 void func_0013b2b8(f32);
-void func_001bdd50(u8* self);  // 0x001bdd50: definition moved into src/anon/unit_001bc568.cpp
+void YS__PLAYER_COMMAND__check_alpha(u8* self);  // 0x001bdd50: definition moved into src/anon/unit_001bc568.cpp
 
 // 001c3ba8
 f32 func_00184a90(void*);
@@ -149,14 +149,14 @@ void func_001a5420(void*, const void*, u32);
 void func_001ca758(u32 a0, u8* cnt);  // 0x001ca758: definition moved into src/anon/unit_001ca638.cpp
 
 // 001d3e40
-u32 func_001d3f98(void*);
+u32 YS__LIMIT_TABLE__get_filename(void*);
 s32 func_00170978(u32);
 s32 func_001a9758(u32, s32);
 u32 func_0017df58(s32);
 s32 YS__FRIEND__can_sacrifice_leave(u32);
 u8* YS__PARTY__GetByPart(u8);
 s32 func_0017e310(void*);
-s32 func_001d3e40(u8* self);  // 0x001d3e40: definition moved into src/anon/unit_001d3c08.cpp
+s32 YS__LIMIT_TABLE__can_exec(u8* self);  // 0x001d3e40: definition moved into src/anon/unit_001d3c08.cpp
 
 // 001d5f30: add points and level up while the next threshold is reached.
 s32 YS__MISSION__IsNoExp(void*);
@@ -164,9 +164,9 @@ struct Level { u32 a; s32 v; };
 extern u8 D_0032e020[];
 Level* YS__SAVERAM_BATTLE__get_formram(void*, u32);
 Level* func_001d5c10(u32, Level*);
-void func_001d5d80(void*, u32);
+void YS__FORM_LEVEL__LevelUp(void*, u32);
 void YS__LEVELUP__ShowEffectDrive(void*);
-void func_001d5f30(u8* self, s32 add);  // 0x001d5f30: definition moved into src/anon/unit_001d4f40.cpp
+void YS__FORM_LEVEL__AddExp(u8* self, s32 add);  // 0x001d5f30: definition moved into src/anon/unit_001d4f40.cpp
 
 // 001e2130
 void ryj__LASER__attack(void*);
@@ -177,7 +177,7 @@ extern u8* D_01d9e6e0;
 void sceVu0CopyVector(void*, void*);  // memcpy16
 void func_001fb508(void*, s32, s32);
 extern u8 D_00354be0[];
-void func_001fb5b8(u8* base, u8* c, u8* a2);  // 0x001fb5b8: definition moved into src/anon/unit_001fb350.cpp
+void pppKeLnsArndTDraw(u8* base, u8* c, u8* a2);  // 0x001fb5b8: definition moved into src/anon/unit_001fb350.cpp
 
 // 00248900
 s32 func_00287bc0(void);
@@ -186,14 +186,14 @@ s32 func_00287db0(void);
 s32 func_0028acc8(void*);
 s32 func_00139d78(void*);
 void func_001039f8(void);
-void func_00248b38(void);
-void func_002489d8(void);
+void mumi_ctrl_sel(void);
+void Tz__MUMI__CtrlTop(void);
 extern void* D_0035ed4c;
 extern void* D_0035ed50;
 extern void* D_0035ed54;
 extern void* D_0035ed58;
 extern void* D_0035ed5c;
-s32 func_00248900(void);  // 0x00248900: definition moved into src/anon/unit_00247ff0.cpp
+s32 Tz__MUMI__Control(void);  // 0x00248900: definition moved into src/anon/unit_00247ff0.cpp
 
 // 00256f18
 extern void* D_0035f01c;
@@ -212,7 +212,7 @@ void Tz__MenuUtil__CreateLay(void*, s32, s32, s32, s32, s32, s32, s32, s32);
 void Tz__Layout__SetImageCache(void*);
 void Tz__SelHist__Init(s32, s32, void*, void*, void*);
 void Tz__CMenuHelp__Init(s32, s32, void*, void*, void*);  // store_globals_and_init
-void func_0023d2e0(u32*);  // store_global_test_result
+void Tz__MenuCommon__GetLastAccessSlot(u32*);  // store_global_test_result
 void func_00240b90(u32);
 void func_00287bd0(s32, s32);
 void func_00287cc0(s32);

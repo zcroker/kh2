@@ -27,18 +27,18 @@ namespace n0023bc58 {
 struct W1703Frame { u16 sprite; u16 pad2; u8 pad4[12]; s32 w; s32 h; u8 pad18[12]; };
 struct W1703Sprite { u32 pad0; void* parts; u8 pad8[0x88]; };
 struct W1703Layout { u8 pad0[0xb0]; W1703Sprite* sprites; W1703Frame* frames; u8 padb8[0x5c]; s32 cur; };
-s32 func_00237508(void*, void*, s32) asm("func_00237508");
-s32 func_00237578(void*, void*, s32) asm("func_00237578");
-void func_00237458(void*, void*, s32, s32) asm("func_00237458");
-void func_002374c8(void*, void*, s32, s32) asm("func_002374c8");
-void func_00237540(void*, void*, s32, s32) asm("func_00237540");
-void func_002375b0(void*, void*, s32, s32) asm("func_002375b0");
-void func_00237640(void*, void*, s32, s32, s32) asm("func_00237640");
+s32 YI__SPRITE__GetGroupW(void*, void*, s32) asm("YI__SPRITE__GetGroupW");
+s32 YI__SPRITE__GetGroupH(void*, void*, s32) asm("YI__SPRITE__GetGroupH");
+void YI__SPRITE__SetGroupX(void*, void*, s32, s32) asm("YI__SPRITE__SetGroupX");
+void YI__SPRITE__SetGroupY(void*, void*, s32, s32) asm("YI__SPRITE__SetGroupY");
+void YI__SPRITE__SetGroupW(void*, void*, s32, s32) asm("YI__SPRITE__SetGroupW");
+void YI__SPRITE__SetGroupH(void*, void*, s32, s32) asm("YI__SPRITE__SetGroupH");
+void YI__SPRITE__SetGroupWH(void*, void*, s32, s32, s32) asm("YI__SPRITE__SetGroupWH");
 /*TARGET 0023bc58*/
 // parts: 0..8 = TL, T, TR, L, C, R, BL, B, BR
-void func_0023bc58(W1703Layout* l, s32 w, s32 h) asm("func_0023bc58");
+void YI__WIN_SEQ__SetSize(W1703Layout* l, s32 w, s32 h) asm("YI__WIN_SEQ__SetSize");
 // parts: 0..8 = TL, T, TR, L, C, R, BL, B, BR
-void func_0023bc58(W1703Layout* l, s32 w, s32 h) {
+void YI__WIN_SEQ__SetSize(W1703Layout* l, s32 w, s32 h) {
     s32 w0, h0, h1, h2, w3, w6;
     W1703Frame* f = &l->frames[l->cur];
     h = (h + f->h) & ~1;
@@ -46,39 +46,39 @@ void func_0023bc58(W1703Layout* l, s32 w, s32 h) {
     s32 hw = w >> 1; s32 hh = h >> 1;
     W1703Sprite* sp = &l->sprites[f->sprite];
     void* o = sp->parts;
-    w0 = func_00237508(l, o, 0);
-    h0 = func_00237578(l, o, 0);
-    h1 = func_00237578(l, o, 1);
-    h2 = func_00237578(l, o, 2);
-    w3 = func_00237508(l, o, 3);
-    w6 = func_00237508(l, o, 6);
+    w0 = YI__SPRITE__GetGroupW(l, o, 0);
+    h0 = YI__SPRITE__GetGroupH(l, o, 0);
+    h1 = YI__SPRITE__GetGroupH(l, o, 1);
+    h2 = YI__SPRITE__GetGroupH(l, o, 2);
+    w3 = YI__SPRITE__GetGroupW(l, o, 3);
+    w6 = YI__SPRITE__GetGroupW(l, o, 6);
     s32 y = -h / 2;
     s32 x = -w / 2;
     s32 y0 = y - h0; s32 x6 = x - w6; s32 x0 = x - w0; s32 y1 = y - h1; s32 y2 = y - h2;
-    func_00237458(l, o, 0, x0);
-    func_002374c8(l, o, 0, y0);
-    func_00237458(l, o, 1, x);
-    func_002374c8(l, o, 1, y1);
+    YI__SPRITE__SetGroupX(l, o, 0, x0);
+    YI__SPRITE__SetGroupY(l, o, 0, y0);
+    YI__SPRITE__SetGroupX(l, o, 1, x);
+    YI__SPRITE__SetGroupY(l, o, 1, y1);
     s32 x3 = x - w3;
-    func_00237540(l, o, 1, w);
-    func_00237458(l, o, 2, hw);
-    func_002374c8(l, o, 2, y2);
-    func_00237458(l, o, 3, x3);
-    func_002374c8(l, o, 3, y);
-    func_002375b0(l, o, 3, h);
-    func_00237458(l, o, 4, x);
-    func_002374c8(l, o, 4, y);
-    func_00237640(l, o, 4, w, h);
-    func_00237458(l, o, 5, hw);
-    func_002374c8(l, o, 5, y);
-    func_002375b0(l, o, 5, h);
-    func_00237458(l, o, 6, x6);
-    func_002374c8(l, o, 6, hh);
-    func_00237458(l, o, 7, x);
-    func_002374c8(l, o, 7, hh);
-    func_00237540(l, o, 7, w);
-    func_00237458(l, o, 8, hw);
-    func_002374c8(l, o, 8, hh);
+    YI__SPRITE__SetGroupW(l, o, 1, w);
+    YI__SPRITE__SetGroupX(l, o, 2, hw);
+    YI__SPRITE__SetGroupY(l, o, 2, y2);
+    YI__SPRITE__SetGroupX(l, o, 3, x3);
+    YI__SPRITE__SetGroupY(l, o, 3, y);
+    YI__SPRITE__SetGroupH(l, o, 3, h);
+    YI__SPRITE__SetGroupX(l, o, 4, x);
+    YI__SPRITE__SetGroupY(l, o, 4, y);
+    YI__SPRITE__SetGroupWH(l, o, 4, w, h);
+    YI__SPRITE__SetGroupX(l, o, 5, hw);
+    YI__SPRITE__SetGroupY(l, o, 5, y);
+    YI__SPRITE__SetGroupH(l, o, 5, h);
+    YI__SPRITE__SetGroupX(l, o, 6, x6);
+    YI__SPRITE__SetGroupY(l, o, 6, hh);
+    YI__SPRITE__SetGroupX(l, o, 7, x);
+    YI__SPRITE__SetGroupY(l, o, 7, hh);
+    YI__SPRITE__SetGroupW(l, o, 7, w);
+    YI__SPRITE__SetGroupX(l, o, 8, hw);
+    YI__SPRITE__SetGroupY(l, o, 8, hh);
 }
 }  // namespace n0023bc58
 
@@ -201,7 +201,7 @@ struct MB1987 {
 };
 void f23c598_1987(MB1987*) asm("_Z13func_0023c598Pv");
 void setoff1987(MB1987*, s32, s32) asm("_ZN2YI6LAYOUT9SetOffsetEii");
-void func_0023c6f8(MB1987*, s32) asm("func_0023c6f8");
+void YI__LAYOUT__SetNumber(MB1987*, s32) asm("YI__LAYOUT__SetNumber");
 s32 v1(MB1987* self, u8* res, s32 img, u32 heap) asm("_ZN2Tz9MenuBasic9SetMesResEz");
 /*TARGET 0023c100*/
 s32 v1(MB1987* self, u8* res, s32 img, u32 heap) asm("_ZN2Tz9MenuBasic9SetMesResEz");
@@ -243,7 +243,7 @@ s32 v1(MB1987* self, u8* res, s32 img, u32 heap)
     self->f48 = 1.0f;
     f23c598_1987(self);
     setoff1987(self, 0, 0);
-    func_0023c6f8(self, 0);
+    YI__LAYOUT__SetNumber(self, 0);
     return 1;
 }
 }  // namespace n0023c100
@@ -358,10 +358,10 @@ u32 func_00236cc0(u32, u32, u32, u32) asm("_Z13func_00236cc0jjjj");
 /*TARGET 0023c4d8*/
 // 0x002346a0: definition moved into src/anon/unit_002335e8.cpp
 
-u32 func_0023c4d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023c4d8jjjj");
+u32 YI__LAYOUT__GetImageUnit(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24YI__LAYOUT__GetImageUnitjjjj");
 // 0x002346a0: definition moved into src/anon/unit_002335e8.cpp
 
-u32 func_0023c4d8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YI__LAYOUT__GetImageUnit(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00236cc0(((u32)(*(u32*)((u32)(a0) + 40u))), a1, a2, a3);
 }
 }  // namespace n0023c4d8
@@ -411,7 +411,7 @@ struct Grp { u16 first; u16 n; u8 p4[16]; };
 struct Ent { s32 f0; s32 idx; s32 arg; s32 add; u8 p16[8]; };
 struct Item { u8 p0[344]; };
 struct Obj { u8 p0[16]; Ent* ents; Grp* grps; u8 p24[20]; Item* items; };
-s32 func_00239b50(Item*, s32) asm("func_00239b50");
+s32 YI__SEQUENCE__GetAllFrame(Item*, s32) asm("YI__SEQUENCE__GetAllFrame");
 /*TARGET 0023c5f0*/
 // find_entry_in_group
 s32 YI__LAYOUT__GetAllFrame(Obj* o, s32 g) asm("YI__LAYOUT__GetAllFrame");
@@ -422,7 +422,7 @@ s32 YI__LAYOUT__GetAllFrame(Obj* o, s32 g)
     Ent* e = &o->ents[gp->first];
     s32 best = 0;
     for (s32 i = 0; i < gp->n; i++, e++) {
-        s32 v = func_00239b50(&o->items[e->idx], e->arg) + e->add;
+        s32 v = YI__SEQUENCE__GetAllFrame(&o->items[e->idx], e->arg) + e->add;
         if (best < v) best = v;
     }
     return best;
@@ -447,12 +447,12 @@ f32 func_0023c6b8(u32 a0) {
 namespace n0023c6f8 {
 // 0x00234720: definition moved into src/anon/unit_002335e8.cpp
 
-void func_0023c728(u32*) asm("func_0023c728");
+void YI__LAYOUT__ChangeNumber(u32*) asm("YI__LAYOUT__ChangeNumber");
 void func_0023c598(u32*) asm("func_0023c598");
 /*TARGET 0023c6f8*/
-void func_0023c6f8(u32* p) asm("func_0023c6f8");
-void func_0023c6f8(u32* p) {
-    func_0023c728(p);
+void YI__LAYOUT__SetNumber(u32* p) asm("YI__LAYOUT__SetNumber");
+void YI__LAYOUT__SetNumber(u32* p) {
+    YI__LAYOUT__ChangeNumber(p);
     p[14] = 1;
     func_0023c598(p);
 }
@@ -483,8 +483,8 @@ s32 func_0023c5a0(Obj*, s32) asm("func_0023c5a0");
 void YI__SEQUENCE__Init(Item*, u8*, u8*) asm("YI__SEQUENCE__Init");
 u8 YI__LAYOUT__GetLoopMode(Obj*) asm("YI__LAYOUT__GetLoopMode");
 /*TARGET 0023c728*/
-void func_0023c728(Obj* o, s32 idx) asm("func_0023c728");
-void func_0023c728(Obj* o, s32 idx) {
+void YI__LAYOUT__ChangeNumber(Obj* o, s32 idx) asm("YI__LAYOUT__ChangeNumber");
+void YI__LAYOUT__ChangeNumber(Obj* o, s32 idx) {
     o->f76 = idx;
     Ent* e = &o->f20[idx];
     o->f52 = e->f2;

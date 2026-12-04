@@ -23,11 +23,11 @@ extern u8 D_01d9e8c0[];
 extern u8 D_01d9e900[];
 extern u8 D_01d9e940[];
 
-void func_001e3330(void);  // 0x001e3330: definition moved into src/anon/unit_001e0cb8.cpp
+void pppSetUp(void);  // 0x001e3330: definition moved into src/anon/unit_001e0cb8.cpp
 
-u8* func_001e7a98(W1836Ebc*, u8*);
+u8* pppCreatePObject(W1836Ebc*, u8*);
 extern s32 D_01d9ea9c;
 extern W1836Ebc* D_01d9e6e0;
 
-void func_001ebcf0(u8* a0, W1836EbArg1* a1, W1836EbArg2* a2);  // 0x001ebcf0: definition moved into src/anon/unit_001e8ac8.cpp
+void pppPointAp(u8* a0, W1836EbArg1* a1, W1836EbArg2* a2);  // 0x001ebcf0: definition moved into src/anon/unit_001e8ac8.cpp
 }

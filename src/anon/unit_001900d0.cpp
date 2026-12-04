@@ -25,7 +25,7 @@ struct W1752Tbl { u8 pad[0xa00]; s32 arr[128]; };
 extern W1752Tbl D_01c60d50 asm("D_01c60d50");
 extern s32 D_01c61950 asm("D_01c61950");
 extern u8 D_01c60d10[] asm("D_01c60d10");
-void w1752_wt_001cd660(void*) asm("_Z16wtarget_001cd660jjjj");
+void w1752_wt_001cd660(void*) asm("_Z25YS__PRIORITYTARGET__clearjjjj");
 void YS__TARGET__Init(void) asm("YS__TARGET__Init");
 void YS__TARGET__Init(void) {
     s32 i;
@@ -489,14 +489,14 @@ void wtarget_00190920(u8* self, u32 kind, u8* obj, u32 a3) {
 
 // ---- 00190a28 from src/anon/batch_w26.cpp
 namespace n00190a28 {
-void* func_001cd7a8(void*) asm("func_001cd7a8");
+void* YS__PRIORITYTARGET__set(void*) asm("YS__PRIORITYTARGET__set");
 void target_set_obj(void*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 extern u8 D_01c60d10[] asm("D_01c60d10");
 extern void* D_0034e948 asm("D_0034e948");
 void YS__TARGET__SetBeforePlayer(void* t, u8* o) asm("YS__TARGET__SetBeforePlayer");
 void YS__TARGET__SetBeforePlayer(void* t, u8* o) {
     void* v = 0;
-    if (!(*(u32*)(o + 264) & 0x800)) v = func_001cd7a8(D_01c60d10);
+    if (!(*(u32*)(o + 264) & 0x800)) v = YS__PRIORITYTARGET__set(D_01c60d10);
     if (!v) v = D_0034e948;
     target_set_obj(t, v, 0);
 }
@@ -507,7 +507,7 @@ namespace n00190a80 {
 struct W1786Tg;
 struct W1786Ob2 { u8 pad[0x7f8]; u32 f7f8; };
 struct W1786Ob { u8 pad[0x108]; u32 f108; u8 pad2[0xaec - 0x10c]; W1786Ob2* faec; };
-W1786Ob2* func_001cd7a8(void*) asm("func_001cd7a8");
+W1786Ob2* YS__PRIORITYTARGET__set(void*) asm("YS__PRIORITYTARGET__set");
 s32 func_0016a090(W1786Ob*) asm("func_0016a090");
 s32 W1786_ctarget(W1786Ob2*) asm("_Z17YS__OBJ__is_existjjjj");
 void W1786_set_obj(W1786Tg*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
@@ -519,7 +519,7 @@ void func_00190a80(W1786Tg* t, W1786Ob* o) {
     u32 fl = o->f108;
     u32 m2 = fl & 0x800;
     u32 m1 = fl & 0x1000;
-    if (!m2 && !m1) r = func_001cd7a8(&D_01c60d10);
+    if (!m2 && !m1) r = YS__PRIORITYTARGET__set(&D_01c60d10);
     if (!r) {
         if (func_0016a090(o) != 1 && o->faec && W1786_ctarget(o->faec) && !(o->faec->f7f8 & 4))
             r = o->faec;
@@ -721,7 +721,7 @@ W1655Elem* W1655_each_collision(W1655Obj*, s32, W1655Elem*) asm("_ZN2YS3OBJ14eac
 void W1655_set_obj(W1655Tgt*, W1655Obj*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 f32 fabsf(f32) asm("fabsf");
 s32 YS__OBJ__can_lockon(W1655Obj*) asm("YS__OBJ__can_lockon");
-s32 func_0019bb58(W1655Obj*) asm("func_0019bb58");
+s32 YS__OBJ__is_hit_attack(W1655Obj*) asm("YS__OBJ__is_hit_attack");
 void YS__COLLISION__set(W1655Hit*, W1655Obj*, W1655Elem*) asm("YS__COLLISION__set");
 W1655QW* YS__OBJ__get_pos(W1655Obj*) asm("YS__OBJ__get_pos");
 W1655QW YS__OBJ__get_dir(W1655Obj*) asm("YS__OBJ__get_dir");
@@ -741,7 +741,7 @@ void YS__TARGET__search_auto_lockon(W1655Tgt* t, W1655Obj* self, f32 limit) {
     W1655Obj* o = 0;
     while ((o = W1655_ctarget(o)) != 0) {
         if (!YS__OBJ__can_lockon(o)) continue;
-        if (!func_0019bb58(o)) continue;
+        if (!YS__OBJ__is_hit_attack(o)) continue;
         f32 zero = 0.0f;
         f32 one = 1.0f;
         f32 half = 0.5f;
@@ -800,7 +800,7 @@ struct Out38 { u8* e; u32 id; };
 void func_00190128__68827(void) asm("func_00190128");
 u8* YS__ENEMY__Each(u8*) asm("YS__ENEMY__Each");
 s32 YS__OBJ__can_lockon(u8*) asm("YS__OBJ__can_lockon");
-s32 func_0019bb58(u8*) asm("func_0019bb58");
+s32 YS__OBJ__is_hit_attack(u8*) asm("YS__OBJ__is_hit_attack");
 Node38* func_0016bba8__68827(u8*, s32, Node38*) asm("func_0016bba8");
 void func_0018a818__68827(Hit38*, u8*, Node38*) asm("YS__COLLISION__set");
 V38* func_0016c028__68827(u32) asm("YS__OBJ__get_pos");
@@ -815,7 +815,7 @@ void YS__TARGET__search_btlnpc(Out38* out, u32 cam, f32 range)
     u8* e = 0;
     while ((e = YS__ENEMY__Each(e))) {
         if (!YS__OBJ__can_lockon(e)) continue;
-        if (!func_0019bb58(e)) continue;
+        if (!YS__OBJ__is_hit_attack(e)) continue;
         Node38* n = 0;
         while ((n = func_0016bba8__68827(e, 3, n))) {
             if (n->fl & 1) continue;
@@ -845,11 +845,11 @@ void func_00191398(u32 a, u32 b) { YS__PRIORITYTARGET__search(&D_01c60d10, b, a)
 
 // ---- 001913b8 from src/anon/tiny_wrappers_more80_reloc.cpp
 namespace n001913b8 {
-u32 func_001cd660(u32, u32, u32, u32) asm("_Z13func_001cd660jjjj");
+u32 YS__PRIORITYTARGET__clear(u32, u32, u32, u32) asm("_Z25YS__PRIORITYTARGET__clearjjjj");
 extern u8 D_01c60d10 asm("D_01c60d10");
 u32 func_001913b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001913b8jjjj");
 u32 func_001913b8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001cd660((u32)&D_01c60d10, a1, a2, a3);
+    return YS__PRIORITYTARGET__clear((u32)&D_01c60d10, a1, a2, a3);
 }
 }  // namespace n001913b8
 

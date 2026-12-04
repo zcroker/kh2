@@ -83,8 +83,8 @@ void Ts__FLARE__set_pos(W1980Obj80*, const W1980V80&);
 extern W1980ColList80 D_01e2bfb0;
 // 002e93b0: moved to src/sugi/flare.cpp
 
-s32 func_001a0920(W1980Ent81*, void*);
-s32 func_001a0800(W1980Ent81*, void*, W1980Tgt81*, f32, f32, f32);
+s32 YS__PARTYATTACK__is_active(W1980Ent81*, void*);
+s32 YS__PARTYATTACK__is_in(W1980Ent81*, void*, W1980Tgt81*, f32, f32, f32);
 // 001cdbc8: moved to src/anon/unit_001cd660.cpp
-void func_001cdbc8(W1980Self81* self, W1980Tgt81* t, s32 kind);
+void YS__CHOOSE_ATTACK__check_collision(W1980Self81* self, W1980Tgt81* t, s32 kind);
 }

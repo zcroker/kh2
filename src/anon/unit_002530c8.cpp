@@ -23,8 +23,8 @@ namespace n002530c8 {
 extern u32 D_0035f3d4 asm("D_0035f3d4");
 u32 func_0028d068(u32, u32, u32, u32) asm("_Z13func_0028d068jjjj");
 /*TARGET 002530c8*/
-u32 func_002530c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002530c8jjjj");
-u32 func_002530c8(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_state_30012
+u32 Tz__CampMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26Tz__CampMenu__InitPriorityjjjj");
+u32 Tz__CampMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_state_30012
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r14 = (u32)((s32)0u + (30012));
     D_0035f3d4 = r14;
@@ -44,7 +44,7 @@ Fn253* func_00253330(s32) asm("func_00253330");
 extern s32 D_0035eeb4 asm("D_0035eeb4");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s16 D_01dae6a8[] asm("D_01dae6a8");
-void func_00258dc8(void) asm("func_00258dc8");
+void Tz__CmComm__ResetMunnyAndTime(void) asm("Tz__CmComm__ResetMunnyAndTime");
 void func_0028ca78(void) asm("func_0028ca78");
 void Tz__MenuBase__Exit(void) asm("Tz__MenuBase__Exit");
 void func_0028d068(s32, s32) asm("func_0028d068");
@@ -56,7 +56,7 @@ void Tz__CampMenu__Exit(s32 a)
 {
     func_00253330(a)->fn();
     D_0035eeb4 = -1;
-    func_00258dc8();
+    Tz__CmComm__ResetMunnyAndTime();
     func_0028ca78();
     Tz__MenuBase__Exit();
     D_0035f3d4 = D_01dae6a8[0];
@@ -179,8 +179,8 @@ void Tz__MenuSound__SetPause(void*) asm("Tz__MenuSound__SetPause");
 void Tz__CampMenu__Start(s32, s32) asm("Tz__CampMenu__Start");
 static inline u8 isOff253410(Obj253410* o) { return !o->active; }
 /*TARGET 00253410*/
-void func_00253410(Obj253410* o, s32 a1) asm("func_00253410");
-void func_00253410(Obj253410* o, s32 a1) {
+void Tz__CampMenu__StartSelector(Obj253410* o, s32 a1) asm("Tz__CampMenu__StartSelector");
+void Tz__CampMenu__StartSelector(Obj253410* o, s32 a1) {
     if (!isOff253410(o)) *(u32*)(func_0014aba8() + 252) = 0;
     func_00258b00(o, a1);
     Tz__MenuSound__SetPause(func_002535d0(8));
@@ -226,8 +226,8 @@ s32 func_00103b38(void) asm("func_00103b38");
 void Tz__CampMenu__Start(s32, s32) asm("Tz__CampMenu__Start");
 void func_0027dc08(void) asm("func_0027dc08");
 /*TARGET 002534e0*/
-void func_002534e0(void) asm("func_002534e0");
-void func_002534e0(void) {
+void Tz__CampMenu__StartHelpGra(void) asm("Tz__CampMenu__StartHelpGra");
+void Tz__CampMenu__StartHelpGra(void) {
     s32 s;
     func_0027dc08();
     s = func_00103550();
@@ -258,9 +258,9 @@ namespace n00253568 {
 extern u32 D_0035eeb0 asm("D_0035eeb0");
 /*TARGET 00253568*/
 // 0x0018c240: definition moved into src/yasui/libys/npc.cpp
-void func_00253568(u32 a) asm("func_00253568");
+void Tz__CampMenu__SetWorldMapType(u32 a) asm("Tz__CampMenu__SetWorldMapType");
 // 0x0018c240: definition moved into src/yasui/libys/npc.cpp
-void func_00253568(u32 a) { D_0035eeb0 = a; }
+void Tz__CampMenu__SetWorldMapType(u32 a) { D_0035eeb0 = a; }
 }  // namespace n00253568
 
 // 00253578 (was src/anon/tiny.cpp)
@@ -269,10 +269,10 @@ extern u32 D_0035eeb0 asm("D_0035eeb0");
 /*TARGET 00253578*/
 // 0x002431c0: definition moved into src/anon/unit_00242478.cpp
 
-u32 func_00253578(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00253578jjjj");
+u32 Tz__CampMenu__GetWorldMapType(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29Tz__CampMenu__GetWorldMapTypejjjj");
 // 0x002431c0: definition moved into src/anon/unit_00242478.cpp
 
-u32 func_00253578(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36ee90
+u32 Tz__CampMenu__GetWorldMapType(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36ee90
     (void)a0;
     (void)a1;
     (void)a2;
@@ -347,9 +347,9 @@ s32 func_00253948(s32) asm("func_00253948");
 s32 func_001688b8(void) asm("func_001688b8");
 /*TARGET 00253638*/
 // Loads up to two entries (handles from D_0035eec0) into the D_01dae6c0 buffer and records them.
-void func_00253638(void) asm("func_00253638");
+void Tz__CMData__Init(void) asm("Tz__CMData__Init");
 // Loads up to two entries (handles from D_0035eec0) into the D_01dae6c0 buffer and records them.
-void func_00253638(void) {
+void Tz__CMData__Init(void) {
     char buf[128];
     s32 total = 0;
     func_002fde18(D_0035eee0, 0, 0x70);
@@ -435,8 +435,8 @@ void func_002537e0(u32 a0) {
 // 00253818 (was src/anon/auto80_199_queue.cpp)
 namespace n00253818 {
 /*TARGET 00253818*/
-void func_00253818(s32 a0) asm("_Z13func_00253818i");
-void func_00253818(s32 a0) {  // entry16_find_free
+void Tz__CMData__FreeDataIdx(s32 a0) asm("_Z23Tz__CMData__FreeDataIdxi");
+void Tz__CMData__FreeDataIdx(s32 a0) {  // entry16_find_free
     s32 s0 = 1;
     u8* t7 = &D_0035eee0;
     Entry00253818* s1 = (Entry00253818*)(t7 + 16);
@@ -546,8 +546,8 @@ s32 func_00253948(s32 x) {
 // 00253978 (was src/anon/auto80_199_queue.cpp)
 namespace n00253978 {
 /*TARGET 00253978*/
-void func_00253978(u32 a0, u32 a1, Entry00253978* a2) asm("_Z13func_00253978jjP13Entry00253978");
-void func_00253978(u32 a0, u32 a1, Entry00253978* a2) {
+void Tz__CMData__ReadCallback(u32 a0, u32 a1, Entry00253978* a2) asm("_Z24Tz__CMData__ReadCallbackjjP13Entry00253978");
+void Tz__CMData__ReadCallback(u32 a0, u32 a1, Entry00253978* a2) {
     (void)a0;
 
     if (a2 != 0) {
@@ -566,10 +566,10 @@ void func_00253978(u32 a0, u32 a1, Entry00253978* a2) {
 
 // 002539d0 (was src/anon/tiny.cpp)
 namespace n002539d0 {
-void func_00253978(void*) asm("_Z13func_00253978Pv");
+void Tz__CMData__ReadCallback(void*) asm("_Z24Tz__CMData__ReadCallbackPv");
 /*TARGET 002539d0*/
 void func_002539d0(BD_VALUE* bd) asm("_Z13func_002539d0P8BD_VALUE");
-void func_002539d0(BD_VALUE* bd) { func_00253978(bd); }
+void func_002539d0(BD_VALUE* bd) { Tz__CMData__ReadCallback(bd); }
 }  // namespace n002539d0
 
 // 002539e8 (was src/anon/batch_w3769.cpp)
@@ -582,7 +582,7 @@ extern s32 D_0035ef54 asm("D_0035ef54");
 u8* func_00253b30(u8*, u32) asm("func_00253b30");
 void func_002ff2e8(u8*, u32) asm("func_002ff2e8");
 s32 func_00253b00() asm("func_00253b00");
-void func_00253978(void*) asm("func_00253978");
+void Tz__CMData__ReadCallback(void*) asm("Tz__CMData__ReadCallback");
 void func_002539d0(void*) asm("func_002539d0");
 void YS__FILE__ReadBarBack(u8*, s32, void (*)(void*), Slot*) asm("YS__FILE__ReadBarBack");
 void YS__FILE__ReadBack(u8*, s32, void (*)(void*), Slot*) asm("YS__FILE__ReadBack");
@@ -608,7 +608,7 @@ s32 Tz__CMData__BackRead(s32 idx, u32 key0)
     s->d = func_00253b00();
     s->c = 0;
     if (idx != 6) {
-        YS__FILE__ReadBarBack((u8*)key, s->d, func_00253978, s);
+        YS__FILE__ReadBarBack((u8*)key, s->d, Tz__CMData__ReadCallback, s);
     } else {
         Slot* q = &D_0035eee0[6]; YS__FILE__ReadBack((u8*)key, q->d, func_002539d0, q);
     }

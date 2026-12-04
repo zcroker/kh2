@@ -8,9 +8,9 @@ extern "C" {
 void kn__modelShift(u8*);
 void func_00131f48(u8*);
 void func_0013a8b8(u8*);
-void func_001dc140(u8*);
+void ryj__EFFECT_DATA__Shift(u8*);
 void func_00127dc8(u8*);
-void func_001de770(u8*);
+void ryj__PAX__Shift(u8*);
 void func_002bc708(u8*);
 
 // The second argument is the entry's old pointer; the code never reads it but passes it on.

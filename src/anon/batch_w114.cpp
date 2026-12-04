@@ -47,14 +47,14 @@ extern "C" {
 extern f32 D_00349e14;
 void func_001396b0(u8*);
 void func_0031a260(u8*, s32);
-s32 func_001b1fc8(s32);
-u32 func_001b1ff0(s32);
+s32 YS__ITEMPIC__CanGetImageData(s32);
+u32 YS__ITEMPIC__GetImageData(s32);
 u32 func_001b1e70(void);
 void dk__SpriteImage__create(u8*, s32, u32, s32);
 void dk__Sprite__create(u8*, s32, u32, u8*, s32, s32);
-void func_00236410(u8*, s32);  // obj_set4_then_call
-void func_00236428(u8*, s32);  // obj_set32_then_call
-void func_002367c8(u8*);  // obj_dispatch_bitfield64
+void YI__IMAGE__SetTexBP(u8*, s32);  // obj_set4_then_call
+void YI__IMAGE__SetClutBP(u8*, s32);  // obj_set32_then_call
+void YI__IMAGE__InitLoadImage(u8*);  // obj_dispatch_bitfield64
 void func_00139598(u8*);
 void func_001395a8(u8*);
 void dk__Sprite__update(u8*);
@@ -92,9 +92,9 @@ void func_00139510(u8*);
 static inline void vstop(u8* o) { (*(VFn10*)((*(u8**)o) + 20))(o); }
 // Stops every active effect/model of the four panel groups.
 extern "C" {
-void func_0027e770(void);
+void Tz__SimpleStat__Leave(void);
 }
-void func_0027e770(void);  // 0x0027e770: definition moved into src/anon/unit_0027e6e0.cpp
+void Tz__SimpleStat__Leave(void);  // 0x0027e770: definition moved into src/anon/unit_0027e6e0.cpp
 
 // ---- 0023d820
 struct SubT { u8 pad[12]; u32 items[16]; };
@@ -115,14 +115,14 @@ void func_001dc920(u32);
 void ryj__PAX__ensure(u32*);
 void func_001a9350(u8*);
 void func_00106420(u8*);
-void func_0023e738(Mgr11*, s32, s32, s32);  // store_2halfwords_2928
-void func_001dda78(s32);
+void Tz__MenuObj__SetAdjustPos(Mgr11*, s32, s32, s32);  // store_2halfwords_2928
+void ryj__EFFECT__DestroyTask(s32);
 }
 // Releases every active slot (handles, items, owned object) and resets the slot order.
 extern "C" {
-void func_0023d820(Mgr11* p);
+void Tz__MenuObj__DestroyObj(Mgr11* p);
 }
-void func_0023d820(Mgr11* p);  // 0x0023d820: definition moved into src/anon/unit_0023d260.cpp
+void Tz__MenuObj__DestroyObj(Mgr11* p);  // 0x0023d820: definition moved into src/anon/unit_0023d260.cpp
 
 // ---- 00298c60
 struct List12 { s32 count; s16 items[1]; };

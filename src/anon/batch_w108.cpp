@@ -62,7 +62,7 @@ void func_002890e0(void*, s32, s32, s32, s32);
 void func_00289038(void*, s32, s32, s32, s32, s32, s32);
 Ent24a* func_0024b1a0(s32);
 void func_0023f070(u32, s32, s32);
-void func_0024b0e8(void);
+void trte_mark_current_seen(void);
 s32 func_0028d008(void*);
 s32 func_002891d0(void*);
 void Tz__MenuCursor__SetParent(void*, s32);  // record408_set_and_refresh
@@ -72,7 +72,7 @@ s32 func_001a6d08(s32);
 void func_00139858(s32);
 void func_001398d0(s32);
 
-void func_0024a948(void* obj, s32 quiet, void* target);  // 0x0024a948: definition moved into src/anon/unit_00249ef0.cpp
+void Tz__TRTE__DrawSelector(void* obj, s32 quiet, void* target);  // 0x0024a948: definition moved into src/anon/unit_00249ef0.cpp
 }
 
 extern "C" {
@@ -232,8 +232,8 @@ void Tz__LayMsg__create(u8*, s32, u8*, void*, void*, s32, s32, s32);
 void func_0023f6c0(u8*, s32);
 void func_00252180(void);
 s32 func_00252428(void);
-void func_00252320(void);
-void func_00252208(void);
+void Tz__CANA__CreateMapBlackPerl(void);
+void Tz__CANA__CreateNewMark(void);
 s32 func_00252148(s32);
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32);
 s32 func_00252110(s32);
@@ -252,9 +252,9 @@ extern u8 D_00351eb8;
 void func_001ddd10(u8*);
 void func_001d1fa8(u8*);  // obj_ctor_3525c8
 void func_00320400(u8*);
-void func_001d1678(u8*, s32);  // obj_init_28bytes
+void YS__MISSION2D__init(u8*, s32);  // obj_init_28bytes
 s32 func_001b5cb8(u8*);
-s32 func_001d3f38(u32);  // type_is_282_344_484
+s32 YS__LIMIT_TABLE__is_change_idle(u32);  // type_is_282_344_484
 void func_0016bd60(u8*, s32);
 u8* func_0017e668(u32);
 void func_001b4d70(u8*, f32);

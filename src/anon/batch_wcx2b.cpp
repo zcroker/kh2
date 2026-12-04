@@ -24,5 +24,5 @@ extern char D_00371f30[];
 extern char D_00371ee8[][36];
 extern s16 D_00371e78[];
 
-void func_0024a4d0(void);  // 0x0024a4d0: definition moved into src/anon/unit_00249ef0.cpp
+void trte_ctrl_sel(void);  // 0x0024a4d0: definition moved into src/anon/unit_00249ef0.cpp
 }

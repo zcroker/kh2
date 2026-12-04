@@ -29,7 +29,7 @@ void func_00169398(void*, u32, void*, s32, s32, f32);
 void func_0016bd60(void*, s32);
 static inline f32 rf() { D_003638d0 = D_003638d0 * 0x10dcd; return (f32)D_003638d0 * 2.3283064e-10f; }
 static inline f32 rnd2(f32 lo, f32 w) { return lo + rf() * w; }
-void func_001bf270(u8* a0, u32* a1, s32 a2, u32 a3, f32 f);  // 0x001bf270: definition moved into src/anon/unit_001bc568.cpp
+void YS__PRIZEBOX__PRIZEBOX(u8* a0, u32* a1, s32 a2, u32 a3, f32 f);  // 0x001bf270: definition moved into src/anon/unit_001bc568.cpp
 
 extern u32 D_0034b250;
 extern u32 D_00348698;

@@ -43,7 +43,7 @@ u8* bar_find_nth(u32, u32, s32);  // entry_array_find_nth
 extern u32 D_00350de8;
 extern u32 D_01c94040[];
 void func_001b08e8(u8*, u32);
-void func_001ad990(u8*, f32, f32, f32);
+void YS__FADE__start(u8*, f32, f32, f32);
 void* TASK_MANAGER__create_thread(u32, u32, u32, void*, u32);
 Tk* func_00102818_t(u32, u32, u32, void*, u32) asm("TASK_MANAGER__create_thread");
 extern s32 D_00350f1c;
@@ -56,7 +56,7 @@ s32 func_001c8ab0(void);
 extern u32 D_01d49968;
 extern u8 D_0032f055;
 extern u32 D_00351214;
-void func_001c89a8(void);
+void YS__SUMMON__EndThread(void);
 void func_001c8a70(void);
 void func_001c1748(u8*, u32, void*, void*);  // obj_init_from_src
 void func_001dbd38(void);
@@ -65,13 +65,13 @@ extern LList2 D_01d9e348;
 u8* func_00102788(u32, u32, u32, void*);
 void func_001de690(void);
 void func_001de6d0(void);
-void func_001de710(void);
+void ryj__PAX__WatchTaskFinalizer(void);
 void sceVu0UnitMatrix(f32*);  // vu_store_w_splat
 void sceVu0MulMatrix(u8*, f32*, u8*);
 extern u8* D_01d9e6e0;
 extern u8* D_01d9e6e8;
 f32 func_00207260(void);
-u32 func_001de4b0(u32, u32, u32);
+u32 ryj__PAX__each_group(u32, u32, u32);
 extern u32 D_0035de84;
 extern u32 D_0035de88;
 void YS__OBJ__is_valid(u8*);  // list_contains_ptr
@@ -134,12 +134,12 @@ void func_00171fa8(u32* a0);  // 0x00171fa8: definition moved into src/anon/unit
 
 // 0017edf0: moved to src/yasui/libys/motion.cpp
 
-void func_0019aa00(BF* a0, u8* a1);  // 0x0019aa00: definition moved into src/anon/unit_00199688.cpp
+void YS__UNIT_GROUP__dead_enemy(BF* a0, u8* a1);  // 0x0019aa00: definition moved into src/anon/unit_00199688.cpp
 
 // add d to the value at +444, clamped to [0, max at +448]; notify when it reaches 0
 void func_001a1d50(u8* a0, f32 d);  // 0x001a1d50: definition moved into src/anon/unit_0019fb70.cpp
 
-void func_001aeb80(void);  // 0x001aeb80: definition moved into src/anon/unit_001ada38.cpp
+void YS__LOCALSET__SysInit(void);  // 0x001aeb80: definition moved into src/anon/unit_001ada38.cpp
 
 // 001b0858: moved to src/yasui/libys/lookat.cpp
 
@@ -160,7 +160,7 @@ void ryj__PAX__init(u32 x0, u32 x1, u32, u32);  // 0x001dddd0: definition moved 
 void func_001de8a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001de8a8: definition moved into src/anon/unit_001ddcf0.cpp
 
 // scale matrix (clamped) applied to the global transform
-void func_001eb228(u32 a0, f32* a1);  // 0x001eb228: definition moved into src/anon/unit_001e8ac8.cpp
+void pppChrXSclXYZMatrix(u32 a0, f32* a1);  // 0x001eb228: definition moved into src/anon/unit_001e8ac8.cpp
 
 // random value in about [-n/2, 3n/2)
 s8 func_002072a8(u8 n);  // 0x002072a8: definition moved into src/anon/unit_00206be8.cpp
@@ -170,12 +170,12 @@ void func_00222790(void* d, const void* a, const void* b);  // 0x00222790: defin
 
 s32 func_0022c758(void);  // 0022c758: moved to src/sasa/event_layout.cpp (linked unit)
 
-void func_0022e6b0(s32 which, u8* a1, f32 f);  // 0x0022e6b0: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__setScale(s32 which, u8* a1, f32 f);  // 0x0022e6b0: definition moved into src/anon/unit_0022d358.cpp
 
 // set bit (a0 * 8 + a1) in a bit array
-void func_00243230(s32 a0, s32 a1);  // 0x00243230: definition moved into src/anon/unit_00242478.cpp
+void Tz__SubMenu__SetNew(s32 a0, s32 a1);  // 0x00243230: definition moved into src/anon/unit_00242478.cpp
 
-void func_0024c828(void);  // 0x0024c828: definition moved into src/anon/unit_0024ba58.cpp
+void hbte_leave_new_marks(void);  // 0x0024c828: definition moved into src/anon/unit_0024ba58.cpp
 
 void func_00275e08(void);  // 0x00275e08: definition moved into src/anon/unit_002748a0.cpp
 

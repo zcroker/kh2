@@ -24,13 +24,13 @@ u64 pad_remap_port(void*);
 
 extern u8 D_01c5f480[];
 void func_001a7888(void*, u32, int, f32, f32);
-void* func_001a78c0(void*, u32, int, f32, f32, f32, f32);
+void* YS__BG__RandomPosAir(void*, u32, int, f32, f32, f32, f32);
 void func_001a7a48(void*, u32, int, f32, f32);
 void func_001a7da8(void*, void*, f32, f32);
 
 void* func_0016a070(void*);
-u32 func_001afee8(void*, int);
-void func_00198630(void*, u32, int);
+u32 YS__VOICE__GetPartyNum(void*, int);
+void YS__STDOBJ___OVR_voice(void*, u32, int);
 void voice_part(void*, int) asm("_ZN2YS5PARTY10voice_partEi");
 
 void func_00179f10(void*);
@@ -44,11 +44,11 @@ extern u8* D_01c6cb90;
 void func_001ad280(void*);
 extern void* D_00350a70[];
 extern u8 D_00350a56;
-void func_001c1130(int);  // copy_record_block_to_table
+void YS__SELECTOR__SetPauseMode(int);  // copy_record_block_to_table
 void func_0014c9d8(int);
 
-int func_001c9ab8(void*);
-int func_001c99b0(int);
+int YS__SACRIFICE__CanSummon(void*);
+int YS__SACRIFICE__GetFormStatus(int);
 
 extern u8* D_01d5baa8;
 void* YS__ENEMY__Each(void*);
@@ -144,27 +144,27 @@ void* func_001a07b0(void* p, u32 a, u32 b);  // 0x001a07b0: definition moved int
 
 int YS__SACRIFICE__GetCommandStatus(u8* p);  // 0x001c9b38: definition moved into src/yasui/libys/sacrifice.cpp
 
-int func_001ca448(u8* p);  // 0x001ca448: definition moved into src/anon/unit_001ca148.cpp
+int YS__ACTION_LIGHTCYCLE__IsRun(u8* p);  // 0x001ca448: definition moved into src/anon/unit_001ca148.cpp
 
 // Next 10-byte entry after e (or the first when e is null); null past the end.
-u8* func_001d9e30(u8* e);  // 0x001d9e30: definition moved into src/anon/unit_001d9d00.cpp
+u8* YS__JIGSAW__Each(u8* e);  // 0x001d9e30: definition moved into src/anon/unit_001d9d00.cpp
 
-void func_001dbb38(void);  // 0x001dbb38: definition moved into src/anon/unit_001d9d00.cpp
+void YS__CROWDOBJ__LeaveSomebody(void);  // 0x001dbb38: definition moved into src/anon/unit_001d9d00.cpp
 
 // Look up key in a 32-byte record table; outputs the record's first two words.
-bool func_001dc018(u8** p, s32 key, u32* a, u32* b);  // 0x001dc018: definition moved into src/anon/unit_001dbfd8.cpp
+bool ryj__EFFECT_DATA__no_search(u8** p, s32 key, u32* a, u32* b);  // 0x001dc018: definition moved into src/anon/unit_001dbfd8.cpp
 
 void func_001e2998(void);  // 0x001e2998: definition moved into src/anon/unit_001e0cb8.cpp
 
 // Print two messages and trap.
 void func_002233f0(u32 a, u32 b, u32 c);  // 0x002233f0: definition moved into src/anon/unit_00222aa8.cpp
 
-char* func_0022c4b8(u32 x);  // 0022c4b8: moved to src/sasa/event_layout.cpp (linked unit)
+char* sa__EVENT__getLayoutFileName(u32 x);  // 0022c4b8: moved to src/sasa/event_layout.cpp (linked unit)
 
 struct KV { s16 k; u16 v; };
 extern KV D_00372be0[];
 // Map key to value through a table terminated by a negative key; -1 if absent.
-int func_002594b8(int k);  // 0x002594b8: definition moved into src/anon/unit_002588e8.cpp
+int Tz__CmComm__GetItemIconMsgId(int k);  // 0x002594b8: definition moved into src/anon/unit_002588e8.cpp
 
 void* memset_(void*, int, u32) asm("func_002fde18");
 void func_00281f90(u8* p);  // 0x00281f90: definition moved into src/anon/unit_00281cf0.cpp

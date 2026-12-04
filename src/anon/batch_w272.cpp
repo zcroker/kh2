@@ -9,7 +9,7 @@ void func_002575a8(void);
 void func_00287c30(void);
 void func_00287cc0(s32);
 s32 func_00289310(s32);
-s32 func_00257610(s32);
+s32 Tz__CmTop__isLoopWarningWin(s32);
 void func_00257670(s32);
 void func_00287c90(s32);
 s32 func_00287df0(s32, s32, s32, s32, s32);

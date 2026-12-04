@@ -49,6 +49,6 @@ V YS__OBJ__get_dir(Self*);
 V YS__MATH__VectorRotY(const V&, f32);
 f32 YS__DAMAGE__get_hitback(Tgt*);
 
-void func_001cf0d8(Self* self, Tgt* t);  // 0x001cf0d8: definition moved into src/anon/unit_001cf0b0.cpp
+void YS__TRPLAYER__ExecDamageReaction(Self* self, Tgt* t);  // 0x001cf0d8: definition moved into src/anon/unit_001cf0b0.cpp
 }
 }

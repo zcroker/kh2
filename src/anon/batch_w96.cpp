@@ -84,7 +84,7 @@ void func_002395b8(u32);
 void func_001abd90(u32);
 void func_001ac028(u32);
 void func_00239700(u32);
-u32 func_001ab810(void);  // get_global_1c7cec0
+u32 YS__FONT__GetSequence(void);  // get_global_1c7cec0
 u32 func_001ab800(void);
 void func_001aa668(u32, u32);
 extern u8 D_00350bb0[];
@@ -209,7 +209,7 @@ void dk__Exp__create(u32 self, u32 a1, u32 a2, u32 a3);  // 0x0015b368: definiti
 // 001a4ff8: moved to src/anon/unit_001a4db0.cpp
 
 // Loads a texture archive by name and uploads its images to VRAM.
-void func_001aabd8(void);  // 0x001aabd8: definition moved into src/anon/unit_001aaa08.cpp
+void YS__FONT__InitTexture(void);  // 0x001aabd8: definition moved into src/anon/unit_001aaa08.cpp
 
 // Constructor: base init, vtables, four child panels, colour from a kind table.
 // 001ac970: moved to src/anon/unit_001abb28.cpp
@@ -218,7 +218,7 @@ void func_001aabd8(void);  // 0x001aabd8: definition moved into src/anon/unit_00
 Ent_w96* func_001c3748(u32 kind, Ent_w96* e);  // 0x001c3748: definition moved into src/anon/unit_001c2b58.cpp
 
 // Quicksort keys (descending) in [lo, hi], permuting the parallel ids array alongside.
-void func_001dd568(u32* ids, FU_w96* keys, s32 lo, s32 hi);  // 0x001dd568: definition moved into src/anon/unit_001dd2b8.cpp
+void ryj__qsort_effect(u32* ids, FU_w96* keys, s32 lo, s32 hi);  // 0x001dd568: definition moved into src/anon/unit_001dd2b8.cpp
 
 // Quicksort keys (descending) in [lo, hi], permuting the parallel ids array alongside.
 

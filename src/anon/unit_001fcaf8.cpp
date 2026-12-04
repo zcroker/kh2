@@ -33,8 +33,8 @@ extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
 void sceVu0MulMatrix(u8*, u8*, u8*) asm("sceVu0MulMatrix");
 void sceVu0CopyMatrix(u8*, u8*) asm("sceVu0CopyMatrix");
 /*TARGET 001fcb18*/
-void func_001fcb18(u8* p, u32, u8* const q) asm("func_001fcb18");
-void func_001fcb18(u8* p, u32, u8* const q) {
+void pppKeDMat(u8* p, u32, u8* const q) asm("pppKeDMat");
+void pppKeDMat(u8* p, u32, u8* const q) {
     u8* s = p + *(u32*)(*(u8**)(q + 12) + 4) + 160;
     sceVu0MulMatrix(D_01d9e6e8 + 80, D_01d9e840, D_01d9e6e8 + 16);
     sceVu0CopyMatrix(s, D_01d9e6e8 + 80);
@@ -54,8 +54,8 @@ void sceVu0ApplyMatrix(u8*, u8*, u8*) asm("sceVu0ApplyMatrix");
 void sceVu0CopyMatrix(u8*, u8*) asm("sceVu0CopyMatrix");
 void sceVu0MulMatrix(u8*, u8*, u8*) asm("sceVu0MulMatrix");
 /*TARGET 001fcb90*/
-void func_001fcb90(u8* a0, u32, u8* a2) asm("func_001fcb90");
-void func_001fcb90(u8* a0, u32, u8* a2)
+void pppKeDMatFr(u8* a0, u32, u8* a2) asm("pppKeDMatFr");
+void pppKeDMatFr(u8* a0, u32, u8* a2)
 {
     u8* p = a0 + *(u32*)(*(u8**)(a2 + 12) + 4) + 160;
     sceVu0ScaleVector(D_01d9e6e8 + 80, D_01d9e6e8 + 16, D_00354be0[0]);  // vec_scale_by_f12

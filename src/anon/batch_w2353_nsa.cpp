@@ -53,7 +53,7 @@ extern f32 D_00351fd8;
 void func_001cb088(void);
 void func_001ca910(CB470*);
 bool func_001ca9c0(CB470*);
-s32 func_001cbab0(CB470*);
+s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(CB470*);
 void* func_002d1260(void);
 QV* func_002d1f30(void*);
 typedef void* (*CB470Fa0)(void*);

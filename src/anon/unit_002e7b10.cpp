@@ -206,7 +206,7 @@ u32 func_002e7cd0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002e7cf0 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n002e7cf0 {
-u32 func_0019bb58(u32, u32, u32, u32) asm("_Z13func_0019bb58jjjj");
+u32 YS__OBJ__is_hit_attack(u32, u32, u32, u32) asm("_Z22YS__OBJ__is_hit_attackjjjj");
 /*TARGET 002e7cf0*/
 u32 func_002e7cf0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e7cf0jjjj");
 u32 func_002e7cf0(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -214,7 +214,7 @@ u32 func_002e7cf0(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r15 = *(u32*)((u32)r4 + (s32)(0));
     r4 = *(u32*)((u32)r15 + (s32)(4));
-    r2 = func_0019bb58(r4, r5, r6, r7);
+    r2 = YS__OBJ__is_hit_attack(r4, r5, r6, r7);
     *(u32*)((u32)r16 + (s32)(0)) = r2;
     return r2;
 }
@@ -670,14 +670,14 @@ namespace n002e8390 {
 
 struct Own2e8 { u8 pad[4]; void* h; };
 struct Obj2e8 { Own2e8* o; void* v; f32 a; f32 b; };
-void func_001b2210(void*, void*, f32, f32) asm("func_001b2210");
+void YS__OBJ__prepare_hop(void*, void*, f32, f32) asm("YS__OBJ__prepare_hop");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
 /*TARGET 002e8390*/
 void Ts__trap_obj_hop_direct(Obj2e8* o) asm("Ts__trap_obj_hop_direct");
 void Ts__trap_obj_hop_direct(Obj2e8* o) {
     u8 tmp[16] __attribute__((aligned(16)));
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(tmp), "r"(o->v) : "$8", "memory");
-    func_001b2210(o->o->h, tmp, o->a, o->b);
+    YS__OBJ__prepare_hop(o->o->h, tmp, o->a, o->b);
     func_0016bd60(o->o->h, 9);
 }
 }  // namespace n002e8390
@@ -1019,9 +1019,9 @@ void func_002e8a28(u32** p) {
 
 // 002e8ab0 (was an unwritten gap)
 namespace g002e8ab0 {
-u32 func_00198580(u32, u32) asm("func_00198580");
+u32 YS__STDOBJ__call_se(u32, u32) asm("YS__STDOBJ__call_se");
 void gap_002e8ab0(u32* v) asm("gap_002e8ab0");
-void gap_002e8ab0(u32* v) { v[0] = func_00198580(*(u32*)(v[0] + 4), v[1]); }
+void gap_002e8ab0(u32* v) { v[0] = YS__STDOBJ__call_se(*(u32*)(v[0] + 4), v[1]); }
 }  // namespace g002e8ab0
 
 // 002e8ae8 (was src/anon/tiny_wrappers_more.cpp)

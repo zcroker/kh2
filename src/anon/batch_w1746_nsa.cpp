@@ -6,7 +6,7 @@ struct W1746Node { u8 pad[28]; W1746Node* next; u32 pad2; u32 flags; u8 pad3[9];
 extern "C" {
 extern u8 D_01d9e8c0[];
 extern W1746Node* D_01e2aa80;
-void func_0021fa28(W1746CallArg*, s32);
+void KeLnsArnd_Draw(W1746CallArg*, s32);
 
 void func_001fb508(u8* o);  // 0x001fb508: definition moved into src/anon/unit_001fb350.cpp
 

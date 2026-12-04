@@ -176,7 +176,7 @@ namespace n0018ae30 {
 void func_0018b110(u8*) asm("func_0018b110");
 void YS__NPC__check_run_action(u8*) asm("YS__NPC__check_run_action");
 s32 YS__STATUS__IsDisableZone() asm("YS__STATUS__IsDisableZone");
-void func_001ad990(u8*, f32, f32, f32) asm("func_001ad990");
+void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 void YS__OBJ___OVR_pre_exec(u8*) asm("YS__OBJ___OVR_pre_exec");
 static inline u8 nz(f32 v) { return v != 0.0f; }
 void func_0018ae30(u8* p) asm("func_0018ae30");
@@ -191,7 +191,7 @@ void func_0018ae30(u8* p) {
             if (++*(s32*)(p + 2828) >= 5) {
                 if (!(*(u32*)(p + 2040) & 0x10)) {
                     f32 c = 10.0f;
-                    func_001ad990(s, 1.0f, 0.0f, c);
+                    YS__FADE__start(s, 1.0f, 0.0f, c);
                 }
                 *(u32*)(p + 2040) |= 0x10;
             }
@@ -205,9 +205,9 @@ void func_0018ae30(u8* p) {
 
 // ---- 0018af98 gap: YS::NPC vtable slot (0x34eea8), forwards to the base (never written before)
 namespace n0018af98 {
-void func_00198690(u8*) asm("func_00198690");
+void YS__STDOBJ___OVR_post_exec(u8*) asm("YS__STDOBJ___OVR_post_exec");
 void func_0018af98(u8* p) asm("func_0018af98");
-void func_0018af98(u8* p) { func_00198690(p); }
+void func_0018af98(u8* p) { YS__STDOBJ___OVR_post_exec(p); }
 }  // namespace n0018af98
 
 // ---- 0018afb0 gap: YS::NPC vtable slot (0x34eebc) (never written before)
@@ -279,17 +279,17 @@ void func_0018b0c8(u32 a0, u32 a1, u32 a2) {
 // ---- 0018b110 from src/anon/batch_w65.cpp
 namespace n0018b110 {
 s32 func_0018b198(void*) asm("func_0018b198");
-void func_001ad9c8(void*) asm("func_001ad9c8");
+void YS__FADE__exec(void*) asm("YS__FADE__exec");
 void func_0016aeb8(void*, f32) asm("func_0016aeb8");
-void func_001b0728(void*, void*, s32, f32) asm("func_001b0728");
+void YS__LOOKAT__start(void*, void*, s32, f32) asm("YS__LOOKAT__start");
 void func_0018b110(u8* p) asm("func_0018b110");
 void func_0018b110(u8* p) {
     if (!func_0018b198(p)) return;
-    func_001ad9c8(p + 2592);                             
+    YS__FADE__exec(p + 2592);                             
     func_0016aeb8(p, *(f32*)(p + 2564) + *(f32*)(p + 2568) * *(f32*)(p + 2592));
     if (func_0018b198(p)) return;
     if (*(u8*)(p + 2560)) {
-        func_001b0728(p + 1184, p + 2576, 0, 20.0f);
+        YS__LOOKAT__start(p + 1184, p + 2576, 0, 20.0f);
         *(u8*)(p + 2560) = 0;
     }
 }
@@ -386,7 +386,7 @@ void YS__NPC__before_talk(u8* p, V4* v, f32 x)
 namespace n0018b338 {
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
-s32 func_001b0498(u8*) asm("func_001b0498");
+s32 YS__LOOKAT__is_exec(u8*) asm("YS__LOOKAT__is_exec");
 void func_001b0700(u8*, f32) asm("func_001b0700");
 void func_0018c438(u8*) asm("func_0018c438");
 s32 func_001883d8(u8*, const char*) asm("func_001883d8");
@@ -402,7 +402,7 @@ void YS__NPC__after_talk(Q265g* p, f32 x) {
     }
     if (!p->b0) {
         q = (u8*)p + 1184;
-        if (func_001b0498(q)) func_001b0700(q, 0.0f);                          
+        if (YS__LOOKAT__is_exec(q)) func_001b0700(q, 0.0f);                          
         *(s32*)((u8*)p + 2720) = 4;
         func_0018c438((u8*)p + 2624);
         p->f2816 = *(f32*)((u8*)p + 2840) + 60.0f;

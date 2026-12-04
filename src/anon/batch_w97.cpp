@@ -152,17 +152,17 @@ void func_00168fd8(u32);
 void func_0016f7b0(void);
 void YS__AREADATA__Init(Area169*);
 void func_00170320(s32);
-void func_001c10c8(void);
+void YS__SELECTOR__AreaInit(void);
 void func_00191758(void);
-void func_001bb270(void);
+void YS__MISSION__Init(void);
 void func_00198b88(void);
 void func_001aebf0(Area169*);
 void func_001947a0(void);
 void YS__AREADATA__InitSet(void*);
 void func_001a89f0(void);
-void func_00196b88(void);
-void func_001a8498(void);
-void func_001c8de0(void);
+void YS__EVENT__Init(void);
+void YS__TREASURE__Init(void);
+void YS__MUTEX__Init(void);
 void YS__RECOV__Exec(u32);
 void func_00169030(u32 a);  // 0x00169030: definition moved into src/anon/unit_00168aa0.cpp
 
@@ -193,7 +193,7 @@ struct Unit19b { u8 pad[72]; u16 f0 : 3; u16 big : 1; u16 rest : 12; bool isBig(
 extern u32 D_0034e948;
 const Vq* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 Unit19b* func_0016e920(u32);
-Vq func_001a78c0(const Vq*, u32, f32, f32, f32, f32);
+Vq YS__BG__RandomPosAir(const Vq*, u32, f32, f32, f32, f32);
 Vq func_001a7888(const Vq*, u32, f32, f32);
 Vq YS__UNIT_GROUP__RandomPosPlayer(u32 u);  // 0x0019afd8: definition moved into src/anon/unit_00199688.cpp
 
@@ -206,7 +206,7 @@ void func_002395b8(u8*);
 void func_001abd90(u8*);
 void func_001ac028(u8*);
 void func_00239700(u8*);
-u32 func_001ab810(void);  // get_global_1c7cec0
+u32 YS__FONT__GetSequence(void);  // get_global_1c7cec0
 u32 func_001ab800(void);
 void YI__SEQUENCE__Init(u8*, u32, u32);
 void func_00239bf8(u8*, u8);
@@ -224,7 +224,7 @@ void func_001bbe18(u32);
 void YS__MISSION__PostEnd(void);
 void func_001bb630(u32, u32);
 u32 func_00198d00(u32, s32);
-void func_001d5518(u32*, u8*, u32);
+void YS__MISSION_CAMERA__start(u32*, u8*, u32);
 void func_001bc0d0(Obj1bb*);
 void YS__MISSION__complete(Obj1bb* o, u32 id, u32 arg, u32) asm("_Z21YS__MISSION__completejjjj");
 // 001bb4f0: moved to src/yasui/libys/mission.cpp
@@ -237,20 +237,20 @@ u32 func_001a8c10(u32, s32);
 u32 func_0017e668(u32);
 s32 YS__OBJ__is_exist(u32);
 void func_00190878(u8*, u32, s32);
-u32 func_001b7800(u32);
+u32 YS__OBJPART__GetChangeinCommand(u32);
 void YS__COMMAND_MENU__add(u8*, u32, u8*, s32);
 s32 YS__FRIEND__can_sacrifice(u32);
-void func_001bee78(u8* p);  // 0x001bee78: definition moved into src/anon/unit_001bc568.cpp
+void YS__FIELD_COMMAND__make_changein(u8* p);  // 0x001bee78: definition moved into src/anon/unit_001bc568.cpp
 
 // ---- 001c99b0
 f32 func_001bbfd0(s32);
 u32 func_0017df58(s32);
 s32 YS__OBJ__is_exist(u32);
 u32 func_0016a070(u32);
-s32 func_001c9958(s32, u32);  // state_pair_check
+s32 YS__SACRIFICE__CheckForm(s32, u32);  // state_pair_check
 s32 YS__FRIEND__can_sacrifice(u32);
 static inline bool tooFar(s32 mode) { return 1.0f < func_001bbfd0(mode); }
-s32 func_001c99b0(s32 mode);  // 0x001c99b0: definition moved into src/yasui/libys/sacrifice.cpp
+s32 YS__SACRIFICE__GetFormStatus(s32 mode);  // 0x001c99b0: definition moved into src/yasui/libys/sacrifice.cpp
 
 // ---- 001d4180
 struct Ent1d4 { u8 id; u8 pad[63]; };
@@ -258,18 +258,18 @@ struct Mgr1d4 { u32 f0; s32 count; Ent1d4 ent[1]; };
 extern Mgr1d4* D_01d5ba28;
 s32 YS__CACHE_BUFF__IsFlushing(void);
 s32 func_001d4808(Ent1d4*);  // is_halfword42_zero
-s32 func_001d3c78(Ent1d4*);
+s32 YS__LIMIT_TABLE__is_enable(Ent1d4*);
 s32 func_001d3de0(Ent1d4*);
 void func_00170320(s32);
-void func_001d3c18(Ent1d4*);
+void YS__LIMIT_TABLE__SummonRead(Ent1d4*);
 void func_00170888(u32);
-void func_001d4180(void);  // 0x001d4180: definition moved into src/anon/unit_001d3c08.cpp
+void YS__LIMIT_TABLE__CheckRead(void);  // 0x001d4180: definition moved into src/anon/unit_001d3c08.cpp
 
 // ---- 00226bd0
 extern u8 D_0035de55;
 extern u8 D_0035de0c;
 void dk__EventCamera__end(u8);
-s32 func_0022d7d8(void);
+s32 sa__EVENT__isWide(void);
 u32 func_0014abb8(void);  // get_data_359840
 u32 func_0014abc8(void);  // get_data_359950
 void func_0014aa80(u32, s32, s32);
@@ -280,10 +280,10 @@ void func_002bbe80(void);
 s32 func_0022bd90(void);
 void SOUND__silentBgSeOff(void);
 void func_00224b08(u32);
-s32 func_0022f5e8(void);
+s32 sa__EVENT__leaveAllObj(void);
 void func_00102448(u32, s32);
-s32 func_001a84f0(void);  // compare_two_globals
-u32 func_001a8510(void);  // mod8_of_difference
+s32 YS__TREASURE__IsInfoEmpty(void);  // compare_two_globals
+u32 YS__TREASURE__GetInfoNum(void);  // mod8_of_difference
 void func_001382b8(u32);
 void func_001978f0(f32);
 void wtarget_00226bd0(u32 a0, u32, u32, u32) asm("_Z16wtarget_00226bd0jjjj");

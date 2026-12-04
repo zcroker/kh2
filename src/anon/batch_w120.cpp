@@ -40,7 +40,7 @@ void func_002925c0(void);
 void func_002995e8(void);
 s32 func_00289310(u32);
 s32 func_00276398(void);  // state_is_150
-void func_00275b60(void);
+void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
 s32 func_00287df0(s32, s32, s32, s32, s32);
 s32 func_00242848(s32);
@@ -65,7 +65,7 @@ extern u32 D_0035f024;
 extern u8 D_0035f0f0;
 s32 func_002938e0(void);
 s32 func_002938f0(void);
-void func_0026c140(void);
+void Tz__CmParty__SetupPartyObj(void);
 s32 func_00287dc0(void);
 s32 Tz__CmParty__isExistList(void);
 s32 func_00139d78(s32);
@@ -74,7 +74,7 @@ void func_0026cc30(void);
 void func_0028b1e8(u32, s32);
 void func_0028f7e8(s32);
 void func_00257708(s32);
-void func_002551b8(void);
+void Tz__CmTop__SetupTop(void);
 void func_0026d828(void);
 s32 func_0026d560(void);
 void func_0026d5c0(void);
@@ -83,12 +83,12 @@ s32 func_0028afa8(u32);
 void func_0026d960(void);
 void func_00287bd0(s32, s32);
 void func_0026c760(void);
-void func_0023d820(s32);
+void Tz__MenuObj__DestroyObj(s32);
 void func_00288e88(u32);
 void Tz__CMenuHelp__FadeOut(void);  // sync_global_index_if_changed
 void func_0026cb90(void);
 
-void func_0026c470(void);  // 0x0026c470: definition moved into src/anon/unit_0026c450.cpp
+void Tz__CmParty__Ctrl(void);  // 0x0026c470: definition moved into src/anon/unit_0026c450.cpp
 
 
 s32 func_002a6718(void);
@@ -125,7 +125,7 @@ void func_0025dba8(void);
 s32 func_002b5490(void);
 void func_002b54f8(void);
 void func_0025f588(void);
-s32 func_00233e70(s32);
+s32 YI__MCARD__Sync(s32);
 s32 func_002348a8(s32, s32);
 void func_00234570(s32, s32);
 void Tz__CmSLBase__SetupWarningWin(s32);
@@ -134,7 +134,7 @@ void func_002b5108(s32, s32);
 void func_0025f610(void);
 void func_002b5558(void);
 void func_00240bc0(s32);
-s32 func_00241770(s32);
+s32 Tz__MCard__isFileUse(s32);
 void func_00241450(s32);
 void func_00287d20(s32);
 

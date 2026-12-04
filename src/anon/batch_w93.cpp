@@ -127,8 +127,8 @@ extern W93UM D_0034f240;
 struct W93Ob;
 struct W93ObVt { u8 pad[40]; void (*kill)(W93Ob*); u8 p2[60 - 44]; s32 (*prio)(W93Ob*); };
 struct W93Ob { W93ObVt* vt; u8 pad[264 - 4]; u32 flags; u8 p2[768 - 268]; u8 f768[2228 - 768]; W93Ob* next; };
-void YS__PRIZE__ClearAll(void); void func_001bf6a8(void); void YS__OBJ__DetachAll(void); void func_001b5400(void);
-void func_001b6038(void); void func_001b6d00(void); void func_001c8d08(void); void func_001a5e38(void);
+void YS__PRIZE__ClearAll(void); void YS__PRIZEBOX__ClearAll(void); void YS__OBJ__DetachAll(void); void func_001b5400(void);
+void YS__CHANGEIN__Stop(void); void YS__CHANGEFORM__End(void); void YS__SUMMON__Stop(void); void func_001a5e38(void);
 void func_001ba740(void); void func_0018d790(void); void func_001d6c58(void);
 extern W93Ob* D_01d48da0;
 extern u8 D_0036dbd8[];
@@ -180,7 +180,7 @@ void func_001d30f8(void*, s32, s32);
 u32 YS__ENEMY__GetLastAttacker(void);
 extern u32 D_00350438;
 // Spawns an effect object from its spec and attaches the kind-specific resource.
-void func_001d5518(W93Spec* s, u32 a, u8 flag);  // 0x001d5518: definition moved into src/anon/unit_001d4f40.cpp
+void YS__MISSION_CAMERA__start(W93Spec* s, u32 a, u8 flag);  // 0x001d5518: definition moved into src/anon/unit_001d4f40.cpp
 
 struct W93Dr;
 struct W93DrVt { void* a; void* b; void (*draw)(W93Dr*); };
@@ -189,14 +189,14 @@ struct W93Sp { u8 pad[4]; s32 type; s32 flags; u8 p2[20 - 12]; W93Dr* dr; u8 p3[
 extern u8 D_00352af0;
 extern u8 D_00352af1;
 extern W93Sp* D_00352ae0;
-void ryj__EFFECT__SortEffect(void); void func_001b81e8(void); void func_001e6688(void);
-s32 func_001dc9d0(W93Sp*); void func_001dc878(W93Sp*); s32 func_001dcc60(W93Sp*);
-void func_001e6648(void); void func_001dca70(W93Sp*); void func_001e3330(u32); s32 pppPartDraw(u32); void pppDeleteMng(u32);  // alloc_336_align_171
+void ryj__EFFECT__SortEffect(void); void func_001b81e8(void); void pppPartDrawReady(void);
+s32 func_001dc9d0(W93Sp*); void func_001dc878(W93Sp*); s32 ryj__EFFECT__is_draw(W93Sp*);
+void pppInitDraw(void); void func_001dca70(W93Sp*); void pppSetUp(u32); s32 pppPartDraw(u32); void pppDeleteMng(u32);  // alloc_336_align_171
 void func_001e6af8(void); void func_001b8218(void);  // zero_global_byte_f
 struct W93NoTail { ~W93NoTail() {} };
 // Draws every visible sprite: direct draws batch together, textured ones flush the batch first.
 // (The empty-destructor local keeps the final call a jal, as in the original.)
-void func_001dd920(void);  // 0x001dd920: definition moved into src/anon/unit_001dd920.cpp
+void ryj__EFFECT__DrawTask(void);  // 0x001dd920: definition moved into src/anon/unit_001dd920.cpp
 
 union W93IF { s32 i; f32 f; };
 // Quicksort (descending by key), permuting the index array alongside the keys.
@@ -210,7 +210,7 @@ void func_002fee78(char*, const char*, ...);
 extern char D_00371658[]; extern char D_00371668[]; extern char D_00371678[]; extern char D_00371680[];
 extern u32 D_0035ec04;
 // Formats the version/build string for the given mode.
-void func_00240118(char* buf, s32 a, s32 mode);  // 0x00240118: definition moved into src/anon/unit_0023f5b8.cpp
+void Tz__MCard__GetFname(char* buf, s32 a, s32 mode);  // 0x00240118: definition moved into src/anon/unit_0023f5b8.cpp
 
 struct W93Mdl { u8 pad[392]; s32 f392; u8 p2[408 - 396]; u32 f408; u8 p3[432 - 412]; s32 f432; };
 struct W93Six { s16 id; s16 pad; s16 val; };
@@ -227,6 +227,6 @@ W93Mdl* Tz__MenuItem__start(s32, s32, s32, u32, u32, u32);
 void func_00138c10(W93Mdl*, s32);
 u32 func_00192048(u32);
 // Switches the displayed model slot and reloads/rebinds the model for it.
-void func_0024f070(s32 idx);  // 0x0024f070: definition moved into src/anon/unit_0024e7e8.cpp
+void Tz__TTMY__CreateHelpWin(s32 idx);  // 0x0024f070: definition moved into src/anon/unit_0024e7e8.cpp
 
 }

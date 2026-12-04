@@ -140,15 +140,15 @@ extern void* D_00350910[];
 // 001a6bc8: moved to src/anon/unit_001a6a10.cpp
 
 struct W41Rect { u32 f0, x, y; u8 pad[0x50]; u32 w, h, mode; };
-void func_001acdc0(W41Rect*, u32, u32, u32, u32, u32);
+void YS__WINDOW_BASE___draw(W41Rect*, u32, u32, u32, u32, u32);
 // 001acf38: moved to src/anon/unit_001abb28.cpp
 
-void func_001bd370(u8*);  // clear_4words_plus2240
+void YS__PLAYER_COMMAND__clear_menu(u8*);  // clear_4words_plus2240
 void func_001bc720(u8*);
 void func_001bd3a0(u8*);
 void func_001bdf68(u8*);
 void YS__FIELD_COMMAND__InitShortcut(void);
-void func_001d6da8(u8*);
+void YS__SUMMON_TABLE__MakeList(u8*);
 void YS__FIELD_COMMAND__init_area(u8* p);  // 0x001bded8: definition moved into src/anon/unit_001bc568.cpp
 
 }
@@ -161,15 +161,15 @@ u8* func_001bbcb0(void);
 void WarningComboCounter(s32 i) asm("_ZN2YS7MISSION19WarningComboCounterEi");
 void WarningComboCounter(s32 i);  // 0x001d9320: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_001dba18(u32, u32, u32);
+u32 YS__CROWDOBJ__Search(u32, u32, u32);
 u32 func_001050d8(u32);
-void func_001db950(u32, u32, u32, u32);
+void YS__CROWDOBJ__CROWDOBJ(u32, u32, u32, u32);
 static inline u32 w41Create(u32 a, u32 b, u32 c) {
     u32 p = func_001050d8(2560);
-    func_001db950(p, a, b, c);
+    YS__CROWDOBJ__CROWDOBJ(p, a, b, c);
     return p;
 }
-u32 func_001db9a8(u32 a, u32 b, u32 c);  // 0x001db9a8: definition moved into src/anon/unit_001d9d00.cpp
+u32 YS__CROWDOBJ__Create(u32 a, u32 b, u32 c);  // 0x001db9a8: definition moved into src/anon/unit_001d9d00.cpp
 
 extern u32 D_0034e948;
 u32 YS__OBJ__is_exist(u32);
@@ -181,7 +181,7 @@ extern f32 D_00349e10;
 
 void func_001e01b8(void*);
 struct W41Own { u8 pad[0x58]; W41Outer* obj; u32 flags; };
-void func_001ded98(W41Own* p);  // 0x001ded98: definition moved into src/anon/unit_001deb58.cpp
+void ryj__PAX__MANAGER__dtor_delete(W41Own* p);  // 0x001ded98: definition moved into src/anon/unit_001deb58.cpp
 
 s32* func_001e3650(u32);  // ptr_add4
 void func_001e3898(u32 a, s32 d);  // 0x001e3898: definition moved into src/anon/unit_001e0cb8.cpp
@@ -210,7 +210,7 @@ void func_00244db8(void);  // 0x00244db8: definition moved into src/anon/unit_00
 
 struct W41KV { s16 key, val; };
 extern W41KV D_00372c30[];
-s32 func_00259510(s32 k);  // 0x00259510: definition moved into src/anon/unit_002588e8.cpp
+s32 Tz__CmComm__GetPadIcon(s32 k);  // 0x00259510: definition moved into src/anon/unit_002588e8.cpp
 
 u32 func_00257770(void);
 s32 func_00287bc0(void);

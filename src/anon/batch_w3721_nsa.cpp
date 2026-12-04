@@ -34,18 +34,18 @@ void func_001966b0(u32);
 void func_00196710(u32);
 void func_001a9140(s32, u32);
 void func_001814b8(u32);
-void func_001a6c90(u32);
+void YS__MENUFLAG__Set(u32);
 u8* func_001b6d70(s32);
 void YS__PROGRESS__CheckPooh(s32);
 void YS__PROGRESS__CheckLM(void);
 void func_001817f0(s32);
 void func_00181778(void);
 void YS__LINK_FLAG__Check(void);
-void func_001d5218(s32);
+void YS__CA_SHIP__ProgressCallback(s32);
 void YS__WORLDFLAG__ProgressCallback(s32);
 void func_001c0ba0(s32);
 void func_0019ef30(void);
-void func_00196540(s32);
+void YS__WORLDPOINT__ProgressCallback(s32);
 // Sets progress flag `flag` (world = flag >> 10) and runs the flag's script.
 // 00181178: moved to src/yasui/libys/progress.cpp
 }

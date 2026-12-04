@@ -77,7 +77,7 @@ s32 func_0023f908(W1722LayFile*, s32);
 s32 func_002c83a8(W1722Menu*, s32);
 void Tz__Layout__create(W1722Lay*, s32, s32, s32, s32, s32);
 void Tz__Layout__SetImageCache(W1722Lay*);
-void func_0023f0c8(W1722Lay*, s32);
+void Tz__Layout__setNextNum(W1722Lay*, s32);
 void func_00139570(W1722Lay*);
 void* func_0023f1b0(W1722Lay*);
 s32 func_0023c4b8(void*, s32);

@@ -137,7 +137,7 @@ u32 func_0016bff0(u8*);
 void func_001956e8(u8*, u32);
 s32 func_0016bf20(u8*);
 void func_0019ab80(u8*);
-void func_0019aa60(u8* o, u8* e);  // 0x0019aa60: definition moved into src/anon/unit_00199688.cpp
+void YS__UNIT_GROUP__leave_enemy(u8* o, u8* e);  // 0x0019aa60: definition moved into src/anon/unit_00199688.cpp
 }
 }
 
@@ -146,7 +146,7 @@ namespace n001ac108 {
 struct W108 { u8 on; u8 b1; u8 mode : 8; };
 extern "C" {
 extern f32 D_00350a58[4];
-void func_0023acd8(u8*);
+void YI__SEQUENCE__Control(u8*);
 void YI__SEQUENCE__Draw(u8*);
 // Positions a child widget relative to (x, y) using the alignment mode.
 // 001ac108: moved to src/anon/unit_001abb28.cpp
@@ -157,7 +157,7 @@ void YI__SEQUENCE__Draw(u8*);
 namespace n001b3e88 {
 extern "C" {
 s32 func_0018ca48(u8);
-void func_00198580(u8*, s32);  // check_div1000_500
+void YS__STDOBJ__call_se(u8*, s32);  // check_div1000_500
 void YS__PIERROT__damage_se(u8* o, u8* e);  // 0x001b3e88: definition moved into src/anon/unit_001b2780.cpp
 }
 }
@@ -187,7 +187,7 @@ void u_call4_001c2eb8(u32 id, u32, u32, u32);  // 0x001c2eb8: definition moved i
 namespace n001d7880 {
 extern "C" {
 s32 func_001a6d08(u32);
-void func_001a6c90(u32);  // set_bit_in_array_b
+void YS__MENUFLAG__Set(u32);  // set_bit_in_array_b
 s32 func_00181500(u16);
 u8* YS__SAVERAM_BATTLE__get_formram(u8*, s32);
 extern u16 D_0036e628[];
@@ -208,8 +208,8 @@ struct E7Obj { E7Def* def; void* cur; u32 f8; u16 refs; };
 struct E7Ctx { void* next; u32 f4; E7Obj* obj; };
 extern "C" {
 extern u32 D_01d9e6e4;
-void func_001e7798(u32, E7Ctx*);
-void func_001e7be0(E7Ctx* c);  // 0x001e7be0: definition moved into src/anon/unit_001e0cb8.cpp
+void pppFree(u32, E7Ctx*);
+void pppAllFreePObject(E7Ctx* c);  // 0x001e7be0: definition moved into src/anon/unit_001e0cb8.cpp
 }
 }
 
@@ -227,9 +227,9 @@ s32 func_0028acc8(void*);
 void func_0028abe0(void*);
 void func_00246f80(void);
 u32 func_00287dc0(void);
-void func_0023d820(u32);
-void func_00247bb0(void);
-void func_00245ce8(void);  // 0x00245ce8: definition moved into src/anon/unit_00242478.cpp
+void Tz__MenuObj__DestroyObj(u32);
+void heco_leave_new_marks(void);
+void Tz__HECO__LeaveAll(void);  // 0x00245ce8: definition moved into src/anon/unit_00242478.cpp
 }
 }
 
@@ -279,7 +279,7 @@ extern u32 D_0035f03c;
 s32 func_00139d78(void*);
 void func_0028d980(u32, u32, u32, u32, u32, s32, s32, u32, u32);
 void func_00139620(u32);
-void func_00257388(u32 a0, s32 a1);  // 0x00257388: definition moved into src/anon/unit_00254020.cpp
+void Tz__CmTop__SetupWarningWin(u32 a0, s32 a1);  // 0x00257388: definition moved into src/anon/unit_00254020.cpp
 }
 }
 
@@ -297,7 +297,7 @@ s32 func_0023aa18(u8*);
 s32 func_0023aa38(u8*);
 u32 func_0023a918(u8*);
 void YS__MESSAGEDRAW__draw(u8*, s32, s32, u32);
-void func_0026a9f8(s32 x, s32 y, u32 a2, u32 a3, u8* o);  // 0x0026a9f8: definition moved into src/anon/unit_0026a900.cpp
+void Tz__CmEquip__DrawStockNum(s32 x, s32 y, u32 a2, u32 a3, u8* o);  // 0x0026a9f8: definition moved into src/anon/unit_0026a900.cpp
 }
 }
 
@@ -311,8 +311,8 @@ s32 func_0027f2b0(void);
 s32 func_00253918(void);
 FnHolder* func_001040f8(void);
 s32 func_00242a00(void);
-void func_0023d1d0(void);  // set_global_word1
-void func_0023d1e0(void);  // zero_global_d
+void YI__VIBRATION__Enable(void);  // set_global_word1
+void YI__VIBRATION__Disable(void);  // zero_global_d
 void func_001039f8(void);
 void func_0027f7f0(void);
 void func_0027f9d8(void);
@@ -462,7 +462,7 @@ namespace n0015aba8 {
 extern "C" {
 extern u8 D_0032bae0;
 void YI__IMAGE__Init(u8*);
-void func_002367c8(u8*);  // obj_dispatch_bitfield64
+void YI__IMAGE__InitLoadImage(u8*);  // obj_dispatch_bitfield64
 s32 func_00105c30(void);
 s32 func_00241ed8(u8);
 void dk__Sprite__create(u8*, u32, u32, s32, u32, u32);
@@ -489,7 +489,7 @@ s32 func_002891e8(u32);
 s32 func_00244ee8(s32);
 s32 func_00139d78(void*);
 void func_00138c10(u8*, s32);
-void func_00243230(s32, s32);
+void Tz__SubMenu__SetNew(s32, s32);
 void Tz__HEFT__UpdateNewMark(void);  // 0x00244e28: definition moved into src/anon/unit_00242478.cpp
 }
 }

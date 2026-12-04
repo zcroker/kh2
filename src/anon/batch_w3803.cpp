@@ -16,10 +16,10 @@ u8* func_00257770(void);
 s32 func_0028b040(s32);
 s32 func_002570a0(s32);
 s32 Tz__CmCustom__CurPos2CustomType(s32);
-Rec272* func_00273180(s32, s32);
+Rec272* Tz__CmCustom__GetFriendInfo(s32, s32);
 u8* func_00273140(s32);
 u8* func_00281f20(s32);
-u8* func_001a80c8(u32);
+u8* YS__ITEM_TABLE__Get(u32);
 u32 func_00192048(s32);
 s32 func_00192c90(u32, u8*);
 void Tz__CMenuHelp__Create_2(u8*, s32);
@@ -59,7 +59,7 @@ void func_002b3050(s32);
 extern "C" {
 // Looks up the message id for the current menu mode and draws that message.
 // Partial inline asm (asm_review.tsv): register pins for id/mode/has/k/t/i/o and one pinned subu.
-void func_00272c90(void);  // 0x00272c90: definition moved into src/anon/unit_00271e08.cpp
+void Tz__CmCustom__UpdateHelpMess(void);  // 0x00272c90: definition moved into src/anon/unit_00271e08.cpp
 
 // Builds a grid of menu entries (rows x cols from the D_00374cd0 layout table) and lays them out.
 void func_002b24c8(void);  // 0x002b24c8: definition moved into src/anon/unit_002b1db8.cpp

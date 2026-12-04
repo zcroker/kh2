@@ -37,5 +37,5 @@ extern "C" {
 void fmatrix_set_identity(QM1881*);
 QM1881* func_0011b720(QM1881*, f32);
 
-void func_001daef8(Obj1881* o, Src1881* s);  // 0x001daef8: definition moved into src/anon/unit_001d9d00.cpp
+void YS__ZONE__ZONE(Obj1881* o, Src1881* s);  // 0x001daef8: definition moved into src/anon/unit_001d9d00.cpp
 }

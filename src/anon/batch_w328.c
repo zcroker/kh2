@@ -1,6 +1,6 @@
 #include "../common/types.h"
 
-void func_001e7798(u32* h, u32 q);  // 0x001e7798: definition moved into src/anon/unit_001e0cb8.cpp
+void pppFree(u32* h, u32 q);  // 0x001e7798: definition moved into src/anon/unit_001e0cb8.cpp
 
 typedef union W { s32 w; u8 c; } W;
 typedef struct E { s32 x, y; W a; W b; } E;

@@ -399,7 +399,7 @@ struct Tgt2d4b40 {
     u8 pad[64];
     Tgt2d4b40(void* obj) { func_00190128(this); o2d4b40_set_obj(this, obj, 0); }
 };
-void func_001bd3e0(s32, s32, s32, Tgt2d4b40*, s32, s32) asm("func_001bd3e0");
+void YS__PLAYER_COMMAND__override(s32, s32, s32, Tgt2d4b40*, s32, s32) asm("YS__PLAYER_COMMAND__override");
 s32 Ti__MGOarashiPlayer__is_combine_ready(O2d4b40*) asm("Ti__MGOarashiPlayer__is_combine_ready");
 void* Ti__MGOarashi__get_attach_ready_tornado(void*, s32) asm("Ti__MGOarashi__get_attach_ready_tornado");
 /*TARGET 002d4b40*/
@@ -425,18 +425,18 @@ void func_002d4b40(O2d4b40* o)
     if (func_002d5588(o)) return;
     if (func_002d56a0(o) && o->h3092 && o2d4b40_is_attach(o->h3092)) {
         Tgt2d4b40 t(o->f3100);
-        func_001bd3e0(o->f2884, 1, 497, &t, 1, 100);
+        YS__PLAYER_COMMAND__override(o->f2884, 1, 497, &t, 1, 100);
         return;
     }
     if (Ti__MGOarashiPlayer__is_combine_ready(o)) {
         Tgt2d4b40 t(o->h3092);
-        func_001bd3e0(o->f2884, 1, 496, &t, 1, 100);
+        YS__PLAYER_COMMAND__override(o->f2884, 1, 496, &t, 1, 100);
         return;
     }
     void* r = Ti__MGOarashi__get_attach_ready_tornado(g, 0);
     if (r) {
         Tgt2d4b40 t(r);
-        func_001bd3e0(o->f2884, 1, 578, &t, 1, 100);
+        YS__PLAYER_COMMAND__override(o->f2884, 1, 578, &t, 1, 100);
         o->f3128 = r;
         o->f3132 = 0;
         return;
@@ -444,7 +444,7 @@ void func_002d4b40(O2d4b40* o)
     r = Ti__MGOarashi__get_attach_ready_tornado(g, 1);
     if (r) {
         Tgt2d4b40 t(r);
-        func_001bd3e0(o->f2884, 1, 579, &t, 1, 100);
+        YS__PLAYER_COMMAND__override(o->f2884, 1, 579, &t, 1, 100);
         o->f3128 = r;
         o->f3132 = 1;
     }

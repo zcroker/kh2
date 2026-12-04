@@ -36,5 +36,5 @@ void dk__GAUGE_PLAYER__createDriveCircle(u8* p, s32 a);
 
 void func_00185118(Obj1792*, QW1792*);
 void dk__Octree__collisionToMap(QW1792*);
-s32 func_0019bfd0(Obj1792* self, QW1792* v);  // 0x0019bfd0: definition moved into src/anon/unit_0019ba60.cpp
+s32 YS__OBJ__check_hang(Obj1792* self, QW1792* v);  // 0x0019bfd0: definition moved into src/anon/unit_0019ba60.cpp
 }

@@ -21,4 +21,4 @@ extern u8 D_01d9eac0[];
 extern u8 D_01d9e9c0[];
 extern u8 D_01d9e980[];
 s32 func_0020f1e0(u32*, Prm*, s32);
-void func_001eb8a8(u8* base, Arg1* a, Arg2* b);  // 0x001eb8a8: definition moved into src/anon/unit_001e8ac8.cpp
+void pppDrawMdlTsDraw(u8* base, Arg1* a, Arg2* b);  // 0x001eb8a8: definition moved into src/anon/unit_001e8ac8.cpp

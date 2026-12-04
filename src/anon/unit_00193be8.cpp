@@ -75,7 +75,7 @@ struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct B32 { f32 a, y, c; u32 d; Vec4 pos; };
 struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
 void YS__COLLISION__set(B32*, u8*, u32) asm("YS__COLLISION__set");
-s32 func_001a7610(Vec4*, VecD*, s32, f32, f32) asm("func_001a7610");
+s32 YS__BG__GetGroundPos(Vec4*, VecD*, s32, f32, f32) asm("YS__BG__GetGroundPos");
 struct VA14;
 void YS__OBJ__make_matrix_sub(u8*, VA14*, void*, u32) asm("YS__OBJ__make_matrix_sub");
 extern u8 D_01c61ae0[] asm("D_01c61ae0");
@@ -100,7 +100,7 @@ void YS__OBJ__make_matrix_lk(u8* p, u32 a1)
     u32* q = (u32*)(p + 1636);
     for (s32 i = 0; i < 2; i++) {
         YS__COLLISION__set(&b, p, *q++);
-        func_001a7610(&b.pos, &out[i], ((s32)(*(s64*)(p + 1536) << 29 >> 32)) & 0xf, 0.0f, b.c);
+        YS__BG__GetGroundPos(&b.pos, &out[i], ((s32)(*(s64*)(p + 1536) << 29 >> 32)) & 0xf, 0.0f, b.c);
     }
     dir = out[0] - out[1];
     asm volatile("lqc2 $vf1, 0(%0)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\t"
@@ -171,14 +171,14 @@ namespace n00194010 {
 u32 func_00194010(u32 a0) asm("_Z13func_00194010j");
 u32 func_00194010(u32 a0) {
     u32 s0 = a0;
-    func_001ad9c8(a0 + 2092);                             
-    func_001ad9c8(s0 + 2240);                             
+    YS__FADE__exec(a0 + 2092);                             
+    YS__FADE__exec(s0 + 2240);                             
     func_001942b8(s0);
-    if (func_001ad9c8(s0 + 2248) != 0) {                             
+    if (YS__FADE__exec(s0 + 2248) != 0) {                             
         YS__OBJ__exec_fade(s0, *(f32*)(s0 + 2248));
     }
-    func_001ad9c8(s0 + 2256);                             
-    return func_001ad9c8(s0 + 2100);                             
+    YS__FADE__exec(s0 + 2256);                             
+    return YS__FADE__exec(s0 + 2100);                             
 }
 }  // namespace n00194010
 
@@ -211,13 +211,13 @@ u32 func_001940a0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001940b8 from src/anon/batch_w21.cpp
 namespace n001940b8 {
-void func_001ad990(u32, f32, f32, f32) asm("_Z13func_001ad990jfff");
+void YS__FADE__start(u32, f32, f32, f32) asm("_Z15YS__FADE__startjfff");
 void YS__OBJ__set_fog(u8* p, u32 a, u32 b, u32 c, f32 x, f32 y) asm("YS__OBJ__set_fog");
 void YS__OBJ__set_fog(u8* p, u32 a, u32 b, u32 c, f32 x, f32 y) {                           
     p[1664] = a;
     p[1665] = b;
     p[1666] = c;
-    func_001ad990((u32)(p + 2240), *(f32*)(p + 2240), x, y);
+    YS__FADE__start((u32)(p + 2240), *(f32*)(p + 2240), x, y);
 }
 }  // namespace n001940b8
 
@@ -281,12 +281,12 @@ void YS__OBJ__set_tex_fade(W2368Obj* o, s32 i, f32 v) {
 
 // ---- 001942b8 from src/anon/batch_w64.cpp
 namespace n001942b8 {
-void func_001dcb98(u32, u8*) asm("func_001dcb98");
+void ryj__EFFECT__set_color(u32, u8*) asm("ryj__EFFECT__set_color");
 void func_001942b8(u8* p) asm("func_001942b8");
 void func_001942b8(u8* p) {
     for (s32 i = 0; i < 16; i++) {
         u32 x = *(u32*)(p + 1976 + i * 4);
-        if (x) func_001dcb98(x, p + 1880);
+        if (x) ryj__EFFECT__set_color(x, p + 1880);
     }
 }
 }  // namespace n001942b8
@@ -352,26 +352,26 @@ void wtarget_00194468(Obj* p, u32, u32, u32) {
 // ---- 001945a0 from src/anon/batch_w1518.cpp
 namespace n001945a0 {
 u8* func_001bfd60(u8*, s32) asm("func_001bfd60");
-void func_001ad990(u8*, f32, f32, f32) asm("func_001ad990");
+void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 struct Col1945 { u8 r, g, b, a; };
 void YS__OBJ__set_parts_color(u8* a, f32 f, s32 b, u32 c) asm("YS__OBJ__set_parts_color");
 void YS__OBJ__set_parts_color(u8* a, f32 f, s32 b, u32 c) {
     u8* r = func_001bfd60(a + 2272, b);
     Col1945* q = (Col1945*)(r + 4);
     q->r = c; q->g = c >> 8; q->b = c >> 16; q->a = c >> 24;
-    func_001ad990(r + 8, 0.0f, 1.0f, f);
+    YS__FADE__start(r + 8, 0.0f, 1.0f, f);
 }
 }  // namespace n001945a0
 
 // ---- 00194610 from src/anon/tiny_auto80_queue.cpp
 namespace n00194610 {
-void func_001ad990(u32, f32, f32, f32) asm("_Z13func_001ad990jfff");
+void YS__FADE__start(u32, f32, f32, f32) asm("_Z15YS__FADE__startjfff");
 u32 func_001bfd60(...) asm("func_001bfd60");
 void func_00194610(u32 a0, f32 a1) asm("_Z13func_00194610jf");
 void func_00194610(u32 a0, f32 a1) {
     f32 f20 = a1;
     u32 v0 = ((u32(*)(u32, f32))func_001bfd60)((u32)((s32)a0 + (2272)), a1);
-    func_001ad990((u32)((s32)v0 + (8)), *(f32*)((u32)v0 + (s32)(8)), 0.0f, f20);
+    YS__FADE__start((u32)((s32)v0 + (8)), *(f32*)((u32)v0 + (s32)(8)), 0.0f, f20);
 }
 }  // namespace n00194610
 

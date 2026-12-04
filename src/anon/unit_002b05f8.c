@@ -24,7 +24,7 @@ void func_002aed60(void);
 void func_002afaf0(void);
 s32 func_00289310(void*);
 s32 func_00276398(void);
-void func_00275b60(void);
+void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
 s32 func_00287df0(s32, s32, s32, void*, s32);
 void func_002b3b78(void);
@@ -73,7 +73,7 @@ void Tz__JmPuzzle__CtrlTutorial(void) {
     if (r != -1 || func_00289310(D_0035f200)) {
         if (!func_00276398()) {
             Tz__Jiminy__SetParentSeqNum(0, 2);
-            func_00275b60();
+            Tz__Jiminy__SetLoopMainFrame();
         }
     }
     if (st == 0 && func_00276398()) func_00287c90(1);

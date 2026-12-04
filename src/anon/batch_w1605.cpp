@@ -6,7 +6,7 @@ void func_002892f8(u32);
 s32 func_00289310(u32);
 s32 func_00287df0(s32, s32, s32, s32, s32);
 void func_00258af0(s32);
-void func_001bbba8(s32);
+void YS__MISSION__Quit(s32);
 void func_00242790(void);
 s32 func_001bba88(void);
 void func_0026e840(void);
@@ -20,7 +20,7 @@ extern u32 D_0035f10c;
 extern s16* D_0035f114;
 extern F11c* D_0035f11c;
 extern s8 D_0035f120;
-void func_0026e638(s32 a0);  // 0x0026e638: definition moved into src/anon/unit_0026c450.cpp
+void Tz__Selector__CtrlSelector(s32 a0);  // 0x0026e638: definition moved into src/anon/unit_0026c450.cpp
 // ---- 0029fee8
 struct List29f {
     s8 count;

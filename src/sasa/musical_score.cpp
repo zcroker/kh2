@@ -18,7 +18,7 @@ void func_0031a838(void*);
 void func_00239700(void*);
 void* func_00224870();
 void* func_00224880();
-s32 func_00224860(void);
+s32 sa__MUSICAL__getSuccessNg(void);
 s32 func_0022b9e0(void);
 s32 func_0022b720(void);
 void dk__Sprite__create(void*, s32, s32, s32, s32, s32);
@@ -51,7 +51,7 @@ struct Nd94 { u8 p0[0x18c]; struct Nd94* parent; s32 x190; u8 p194[4]; };
 struct Desc94 { u8 p0[0x2c]; s32 x2c; };
 struct Ow94 { u8 p0[0x18]; Nd94 root; Nd94 elems[6]; u8 pad[0xb40 - 0x18 - 408*7]; s32 xb40; s32 xb44; s32 xb48; u32 xb4c; };
 
-void func_002294c8(Ow94* o, s32 n, s32 b, Desc94* d);
+void sa__MUSICAL_SCORE__create(Ow94* o, s32 n, s32 b, Desc94* d);
 void sa__MUSICAL_SCORE_BASE__create(void* a0, s32 a1);
 void func_00229830(Ow94* o);
 
@@ -67,19 +67,19 @@ struct Outer0228f18 : B0228f18 { Sub228f18 subs[7]; u8 tail[20];
 
 void func_00228f18() {
     Outer0228f18* a = new Outer0228f18;
-    func_002294c8((Ow94*)a, 3, (s32)func_00224870(), (Desc94*)D_0035e070);
+    sa__MUSICAL_SCORE__create((Ow94*)a, 3, (s32)func_00224870(), (Desc94*)D_0035e070);
     Outer228f18* b = new Outer228f18;
-    func_002294c8((Ow94*)b, 3, (s32)func_00224880(), (Desc94*)D_0035e0a8);
+    sa__MUSICAL_SCORE__create((Ow94*)b, 3, (s32)func_00224880(), (Desc94*)D_0035e0a8);
     Outer228f18* c = new Outer228f18;
-    func_002294c8((Ow94*)c, 3, (s32)D_0035e114, (Desc94*)D_0035e0e0);
+    sa__MUSICAL_SCORE__create((Ow94*)c, 3, (s32)D_0035e114, (Desc94*)D_0035e0e0);
 }
 
 struct S229 { u8 pad[392]; s32 f392; u32 f396; u32 f400; };
 static inline void init229(S229* s, u32 x, u32 y) { dk__Sprite__create((u8*)s, 2800, x, y, 21, 11); s->f396 = 0; s->f392 = 22; }
 
-void func_00229120(u8* p) {
+void sa__MUSICAL_SCORE1__init(u8* p) {
     sa__MUSICAL_SCORE_BASE__create(p, 2800);
-    *(u32*)(p + 2472) = func_00224860();
+    *(u32*)(p + 2472) = sa__MUSICAL__getSuccessNg();
     u32 x = func_0022b9e0();
     u32 y = func_0022b720();
     S229* s = (S229*)(p + 24);
@@ -98,7 +98,7 @@ struct W1572_Mgr { W1572_Vt* vt; u8 pad[428]; W1572_Obj objs[5]; u8 pad3[2472 - 
 
 void sa__MUSICAL_SCORE1__update(W1572_Mgr* m) {
     m->vt->fn(m);
-    s32 v = func_00224860();
+    s32 v = sa__MUSICAL__getSuccessNg();
     if (m->cur != v) {
         s32 a = func_0022b9e0();
         s32 b = func_0022b720();
@@ -143,7 +143,7 @@ void func_00229370() {
         func_00239700(e + 24);
         e += 408;
     } while (--i != -1);
-    func_00229120(o);
+    sa__MUSICAL_SCORE1__init(o);
 }
 
 void sa__MUSICAL_SCORE_BASE__create(void* a0, s32 a1) { dk_Obj2D_create(a0, a1, 11); }
@@ -174,7 +174,7 @@ static inline void setParent_2294c8(Nd94* n, Nd94* p) {
     }
 }
 
-void func_002294c8(Ow94* o, s32 n, s32 b, Desc94* d) {
+void sa__MUSICAL_SCORE__create(Ow94* o, s32 n, s32 b, Desc94* d) {
     s32 i = 0;
     s32 r1 = func_0022b9e0();
     s32 r2 = func_0022b720();

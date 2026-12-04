@@ -94,7 +94,7 @@ void sceVu0CopyMatrix(f32*, f32*);
 void sceVu0ApplyMatrix(f32*, f32*, void*);
 void sceVu0Normalize(f32*, f32*);
 void sceVu0CopyVector(f32*, f32*);
-void func_00222080(E46*, u8*, f32*, f32*);
+void KeThCp_AddBp(E46*, u8*, f32*, f32*);
 void KeThCp_Update(A46*);
 
 static inline f32 fdiv46(f32 a, f32 b)
@@ -103,4 +103,4 @@ static inline f32 fdiv46(f32 a, f32 b)
     asm(".set noreorder\n\tnop\n\tnop\n\tdiv.s %0,%1,%2\n\t.set reorder" : "=f"(r) : "f"(a), "f"(b));
     return r;
 }
-void func_001f46f8(O46* owner, P46* prm, X46* ctx);  // 0x001f46f8: definition moved into src/anon/unit_001f45f8.cpp
+void pppKeTh(O46* owner, P46* prm, X46* ctx);  // 0x001f46f8: definition moved into src/anon/unit_001f45f8.cpp

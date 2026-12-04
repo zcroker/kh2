@@ -93,7 +93,7 @@ void YS__RECOV__Exec(u32);
 void func_001ba138(void);  // to_2fd310_block
 void func_00242908(void);
 void func_00168fa8(void);
-void func_001cd388(void) {
+void YS__CONTINUE__Load(void) {
     D_0032bb30 = D_01d499b0b;
     D_0034f250m = D_01d5a97c;
     D_0034fa78 = D_01d5b1a4;

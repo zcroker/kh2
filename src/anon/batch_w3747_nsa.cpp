@@ -55,7 +55,7 @@ struct Mgr23da00 {
     s32 count;
 };
 void func_0023eac0(Mgr23da00*, s32, s32);
-void func_0023dd28(Mgr23da00*, s32, s32, s32);
+void Tz__MenuObj__SetProjectionPos(Mgr23da00*, s32, s32, s32);
 void func_00107330(void*, f32, f32, f32);
 void func_00107340(void*, f32, f32, f32);
 void func_00107350(void*, f32, f32, f32);
@@ -64,7 +64,7 @@ void kn__Camera__calcViewMatrix(void*);
 s32 func_0013a1d8();
 void* func_001063c0(s32, s32);
 void YS__OBJDATA__clear(void*);
-void func_001a92d8(void*, s32, s32);
+void YS__OBJDATA__set(void*, s32, s32);
 s32 func_00103580();
 Res23da00* func_001a93e8(void*);
 Mot23da00* YS__OBJDATA__get_kna(void*, s32, s32);

@@ -121,7 +121,7 @@ s32 func_001bdb10(void*, s32);
 void func_001bc720(u32);
 
 // 001be410
-void func_001be410(u8* o);  // 0x001be410: definition moved into src/anon/unit_001bc568.cpp
+void YS__FIELD_COMMAND__check_shortcut(u8* o);  // 0x001be410: definition moved into src/anon/unit_001bc568.cpp
 
 s32 func_001818a0(void*);
 s32 func_00177870(void*);
@@ -130,7 +130,7 @@ void YS__COMMAND_MENU__add(void*, s32, s32, s32);
 // 001be540
 void func_001be540(u8* o, void* x);  // 0x001be540: definition moved into src/anon/unit_001bc568.cpp
 
-s32 func_00242dc8(u32);
+s32 Tz__Config__GetSummonEffect(u32);
 extern u32 D_01d49970[];
 
 // 001c8788: test-and-set of a flag bit
@@ -143,7 +143,7 @@ s32 func_0028acc8(void*);
 void func_00288e88(void*);
 
 // 0024ab00
-void func_0024ab00(void);  // 0x0024ab00: definition moved into src/anon/unit_00249ef0.cpp
+void trte_clear_select_items(void);  // 0x0024ab00: definition moved into src/anon/unit_00249ef0.cpp
 
 void* func_00257770(void);
 s32 func_00287bc0(void);
@@ -157,7 +157,7 @@ extern Entry373 D_00373a30[];
 extern u32 D_0035f04c;
 
 // 00272340
-void func_00272340(void);  // 0x00272340: definition moved into src/anon/unit_00271e08.cpp
+void Tz__CmCustom__FadeOutAll(void);  // 0x00272340: definition moved into src/anon/unit_00271e08.cpp
 
 s32 func_00103570(void);
 u8* func_001063c0(s32, s32);

@@ -921,7 +921,7 @@ void func_00290610(u32 self) {
 namespace n00290668 {
 void func_00290740(u8*) asm("func_00290740");
 void YI__IMAGE__Init(u8*, u32) asm("YI__IMAGE__Init");
-void func_002367c8(u8*) asm("func_002367c8");
+void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 void dk__Sprite__create(u8*, u32, u32, u8*, u32, u32) asm("dk__Sprite__create");
 // 001843d8: moved to src/anon/unit_00183088.cpp
 
@@ -930,7 +930,7 @@ void Selector_CreateHelpGra(u8* t, u32 a1, u32 a2, u32 a3) {
     func_00290740(t);
     u8* s0 = t + 416;
     YI__IMAGE__Init(s0, a2);
-    func_002367c8(s0);  // obj_dispatch_bitfield64
+    YI__IMAGE__InitLoadImage(s0);  // obj_dispatch_bitfield64
     dk__Sprite__create(t, *(u32*)(t + 408), a1, s0, a3, 0);
     u32* q = (u32*)(t + 24);
     q[46] |= 8;

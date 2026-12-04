@@ -26,18 +26,18 @@
 namespace n0023d260 {
 // ---------------------------------------------------------------------------
 void func_0023d2b0(void) asm("func_0023d2b0");
-void func_00253638(void) asm("func_00253638");
-void func_00257000(void) asm("func_00257000");
+void Tz__CMData__Init(void) asm("Tz__CMData__Init");
+void Tz__CmTop__ResetCurPos(void) asm("Tz__CmTop__ResetCurPos");
 extern u8 D_00349e20 asm("D_00349e20");
 extern u32 D_00349e1c asm("D_00349e1c");
 extern u8 D_0035eb50 asm("D_0035eb50");
 extern u32 D_0035eb54 asm("D_0035eb54");
 /*TARGET 0023d260*/
-void func_0023d260(void) asm("func_0023d260");
-void func_0023d260(void) {
+void Tz__MenuCommon__BootInit(void) asm("Tz__MenuCommon__BootInit");
+void Tz__MenuCommon__BootInit(void) {
     func_0023d2b0();
-    func_00253638();
-    func_00257000();
+    Tz__CMData__Init();
+    Tz__CmTop__ResetCurPos();
     D_0035eb50 = D_00349e20 == 0;
     D_0035eb54 = D_00349e1c;
 }
@@ -72,11 +72,11 @@ extern s32 D_0035eb48 asm("D_0035eb48");
 // 0x00222978: definition moved into src/anon/unit_00222548.cpp
 
 // Returns 0 (and stores 0) when the value is unset (-1).
-s32 func_0023d2e0(s32* out) asm("func_0023d2e0");
+s32 Tz__MenuCommon__GetLastAccessSlot(s32* out) asm("Tz__MenuCommon__GetLastAccessSlot");
 // 0x00222978: definition moved into src/anon/unit_00222548.cpp
 
 // Returns 0 (and stores 0) when the value is unset (-1).
-s32 func_0023d2e0(s32* out) {  // store_global_test_result
+s32 Tz__MenuCommon__GetLastAccessSlot(s32* out) {  // store_global_test_result
     s32 v = D_0035eb48;
     s32 none = (v == -1);
     *out = none ? 0 : v;
@@ -91,8 +91,8 @@ namespace n0023d300 {
 // Writes the current id (0 when unset, -1) and returns whether it was set.
 extern s32 D_0035eb4c asm("D_0035eb4c");
 /*TARGET 0023d300*/
-s32 func_0023d300(s32* out) asm("func_0023d300");
-s32 func_0023d300(s32* out) {
+s32 Tz__MenuCommon__GetLastAccessData(s32* out) asm("Tz__MenuCommon__GetLastAccessData");
+s32 Tz__MenuCommon__GetLastAccessData(s32* out) {
     bool none = D_0035eb4c == -1;
     s32 v = none ? 0 : D_0035eb4c;
     *out = v;
@@ -111,8 +111,8 @@ extern u8 D_0035eb50 asm("D_0035eb50");
 void func_0014ce20(u32) asm("func_0014ce20");
 void func_0014ce30(u32) asm("func_0014ce30");
 /*TARGET 0023d320*/
-void func_0023d320(void) asm("func_0023d320");
-void func_0023d320(void) {
+void Tz__MenuCommon__SetOneInter(void) asm("Tz__MenuCommon__SetOneInter");
+void Tz__MenuCommon__SetOneInter(void) {
     D_0035eb54 = D_00349e1c;
     D_0035eb50 = D_00349e20 == 0;
     if (D_0035eb50) func_0014ce20(1);
@@ -138,16 +138,16 @@ void func_0023d368() {
 namespace n0023d3d0 {
 u8* func_001058e8(void) asm("func_001058e8");
 void func_002fde18(void*, s32, s32) asm("func_002fde18");
-void func_00242880(void) asm("func_00242880");
+void Tz__Config__Init(void) asm("Tz__Config__Init");
 void func_0023d410(void) asm("func_0023d410");
-void func_00257000(void) asm("func_00257000");
+void Tz__CmTop__ResetCurPos(void) asm("Tz__CmTop__ResetCurPos");
 /*TARGET 0023d3d0*/
-void func_0023d3d0(void) asm("func_0023d3d0");
-void func_0023d3d0(void) {
+void Tz__MenuCommon__NewGame(void) asm("Tz__MenuCommon__NewGame");
+void Tz__MenuCommon__NewGame(void) {
     func_002fde18(func_001058e8() + 16796, 0, 5124);
-    func_00242880();
+    Tz__Config__Init();
     func_0023d410();
-    func_00257000();
+    Tz__CmTop__ResetCurPos();
 }
 }  // namespace n0023d3d0
 
@@ -236,7 +236,7 @@ u32 func_0023d4f8(void* a0, u32 a1) {
 
 // 0023d5b8 (was src/anon/batch_w110.cpp)
 namespace n0023d5b8 {
-void func_0023e738(void*, s32, s32, s32) asm("func_0023e738");
+void Tz__MenuObj__SetAdjustPos(void*, s32, s32, s32) asm("Tz__MenuObj__SetAdjustPos");
 // store_2halfwords_2928
 void func_0014b610(u8*, u64) asm("func_0014b610");
 void func_0014b608(u8*, u64) asm("func_0014b608");
@@ -285,7 +285,7 @@ void Tz__MenuObj__Init(Work* w) {
         w->a[i] = 0;
         w->b[i] = 0;
         w->c[i] = 0;
-        func_0023e738(w, i, 0, 0);  // store_2halfwords_2928
+        Tz__MenuObj__SetAdjustPos(w, i, 0, 0);  // store_2halfwords_2928
     }
     w->f2920 = 0;
     w->flag[0] = 0;
@@ -316,7 +316,7 @@ void Tz__MenuObj__Init(Work* w) {
 
 // 0023d7c8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023d7c8 {
-u32 func_0023d820(...) asm("func_0023d820");
+u32 Tz__MenuObj__DestroyObj(...) asm("Tz__MenuObj__DestroyObj");
 /*TARGET 0023d7c8*/
 void func_0023d7c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023d7c8jjjjjjjj");
 void func_0023d7c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -324,7 +324,7 @@ void func_0023d7c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
     r15 = (u32)(*(u8*)((u32)r4 + (s32)(5344)));
     r16 = r4;
     if (r15 == 0u) {
-        ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0023d820)(r4, r5, r6, r7, r8, r9, r10, r11);
+        ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))Tz__MenuObj__DestroyObj)(r4, r5, r6, r7, r8, r9, r10, r11);
         r15 = (u32)((s32)0u + (1));
         *(u32*)((u32)r16 + (s32)(2924)) = 0u;
         *(u8*)((u32)r16 + (s32)(5344)) = (u8)r15;
@@ -364,13 +364,13 @@ void func_001dc920(u32) asm("func_001dc920");
 void ryj__PAX__ensure(u32*) asm("ryj__PAX__ensure");
 void func_001a9350(u8*) asm("func_001a9350");
 void func_00106420(u8*) asm("func_00106420");
-void func_0023e738(Mgr11*, s32, s32, s32) asm("func_0023e738");
+void Tz__MenuObj__SetAdjustPos(Mgr11*, s32, s32, s32) asm("Tz__MenuObj__SetAdjustPos");
 // store_2halfwords_2928
-void func_001dda78(s32) asm("func_001dda78");
-void func_0023d820(Mgr11* p) asm("func_0023d820");
+void ryj__EFFECT__DestroyTask(s32) asm("ryj__EFFECT__DestroyTask");
+void Tz__MenuObj__DestroyObj(Mgr11* p) asm("Tz__MenuObj__DestroyObj");
 /*TARGET 0023d820*/
-void func_0023d820(Mgr11* p) asm("func_0023d820");
-void func_0023d820(Mgr11* p) {
+void Tz__MenuObj__DestroyObj(Mgr11* p) asm("Tz__MenuObj__DestroyObj");
+void Tz__MenuObj__DestroyObj(Mgr11* p) {
     s32 any, i, k;
     if (p->busy) return;
     if (func_00139d78((u8*)p)) (*(VFn11*)((*(u8**)p) + 20))(p);
@@ -402,11 +402,11 @@ void func_0023d820(Mgr11* p) {
             s->active = 0;
             any = 1;
         }
-        func_0023e738(p, i, 0, 0);  // store_2halfwords_2928
+        Tz__MenuObj__SetAdjustPos(p, i, 0, 0);  // store_2halfwords_2928
     }
     if (any) {
-        func_001dda78(0);
-        func_001dda78(0);
+        ryj__EFFECT__DestroyTask(0);
+        ryj__EFFECT__DestroyTask(0);
     }
     for (i = 0; i < p->count; i++) {
         p->order[i] = i;
@@ -476,7 +476,7 @@ struct Mgr23da00 {
     s32 count;
 };
 void func_0023eac0(Mgr23da00*, s32, s32) asm("func_0023eac0");
-void func_0023dd28(Mgr23da00*, s32, s32, s32) asm("func_0023dd28");
+void Tz__MenuObj__SetProjectionPos(Mgr23da00*, s32, s32, s32) asm("Tz__MenuObj__SetProjectionPos");
 void func_00107330(void*, f32, f32, f32) asm("func_00107330");
 void func_00107340(void*, f32, f32, f32) asm("func_00107340");
 void func_00107350(void*, f32, f32, f32) asm("func_00107350");
@@ -485,7 +485,7 @@ void kn__Camera__calcViewMatrix(void*) asm("kn__Camera__calcViewMatrix");
 s32 func_0013a1d8() asm("func_0013a1d8");
 void* func_001063c0(s32, s32) asm("func_001063c0");
 void YS__OBJDATA__clear(void*) asm("YS__OBJDATA__clear");
-void func_001a92d8(void*, s32, s32) asm("func_001a92d8");
+void YS__OBJDATA__set(void*, s32, s32) asm("YS__OBJDATA__set");
 s32 func_00103580() asm("func_00103580");
 Res23da00* func_001a93e8(void*) asm("func_001a93e8");
 Mot23da00* YS__OBJDATA__get_kna(void*, s32, s32) asm("YS__OBJDATA__get_kna");
@@ -503,7 +503,7 @@ void Tz__MenuObj__CreateObj(Mgr23da00* m, s32 idx, s32 a2, s32 a3, s32 t0, s32 t
     s32 sl = m->slot[idx] * 320; asm("" : "+r"(sl) : "r"(a3));
     Obj23da00* o = (Obj23da00*)((u8*)m + sl + 1632);
     func_0023eac0(m, idx, 16);
-    func_0023dd28(m, idx, t1, t2);
+    Tz__MenuObj__SetProjectionPos(m, idx, t1, t2);
     func_00107330(cam, 0.0f, -50.0f, -800.0f);
     func_00107340(cam, 0.0f, 0.0f, 55.0f);
     func_00107350(cam, 0.0f, -1.0f, 0.0f);
@@ -514,7 +514,7 @@ void Tz__MenuObj__CreateObj(Mgr23da00* m, s32 idx, s32 a2, s32 a3, s32 t0, s32 t
     o->scl = V23da00(1.0f, 1.0f, 1.0f, 1.0f);
     void* p = func_001063c0(24, func_0013a1d8());
     YS__OBJDATA__clear(p);
-    func_001a92d8(p, a2, 0);
+    YS__OBJDATA__set(p, a2, 0);
     o->mdl = p;
     o->a2 = a2;
     o->a3 = a3;
@@ -560,8 +560,8 @@ void kn__Projection__set(void*, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32
 void kn__Projection__setFOV(void*, s32, f32) asm("kn__Projection__setFOV");
 void kn__Projection__calcMatrix(void*) asm("kn__Projection__calcMatrix");
 /*TARGET 0023dd28*/
-void func_0023dd28(u8* p, s32 i, s32 x, s32 y) asm("func_0023dd28");
-void func_0023dd28(u8* p, s32 i, s32 x, s32 y) {
+void Tz__MenuObj__SetProjectionPos(u8* p, s32 i, s32 x, s32 y) asm("Tz__MenuObj__SetProjectionPos");
+void Tz__MenuObj__SetProjectionPos(u8* p, s32 i, s32 x, s32 y) {
     u8* o = p + i * 400 + 32;
     kn__Projection__set(o, 512.0f, 0.7999999523162842f, 0.8666666150093079f, (f32)(x + 2048), (f32)(y + 2048), 1.0f, 16770000.0f, 1.0f, 4000000.0f, 256.0f, 208.0f);
     kn__Projection__setFOV(o, 0, 0.6981316804885864f);
@@ -623,7 +623,7 @@ void func_0011c4e8(f32, s32, W1705Mtx*, W1705Motion*, s32, s32, s32) asm("func_0
 void kn__ModelObj__playAnimation(f32, s32) asm("kn__ModelObj__playAnimation");
 u8 u_call4_00139d78(s32) asm("_Z16u_call4_00139d78jjjj");
 f32 dk__Vsync__getFuncFrameTime(void) asm("dk__Vsync__getFuncFrameTime");
-void func_0023d820(W1705Owner*) asm("func_0023d820");
+void Tz__MenuObj__DestroyObj(W1705Owner*) asm("Tz__MenuObj__DestroyObj");
 f32 func_0023e700(W1705Owner*) asm("func_0023e700");
 /*TARGET 0023de00*/
 void Tz__MenuObj__update(W1705Owner* o) asm("Tz__MenuObj__update");
@@ -634,7 +634,7 @@ void Tz__MenuObj__update(W1705Owner* o)
         W1705Prop* p = &o->props[o->propIdx[i]];
         if ((o->handleA[i] && !u_call4_00139d78(o->handleA[i])) ||
             (o->handleB[i] && !u_call4_00139d78(o->handleB[i]))) {
-            func_0023d820(o);
+            Tz__MenuObj__DestroyObj(o);
             return;
         }
         if (p->active) {

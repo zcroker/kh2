@@ -30,11 +30,11 @@ f32 func_001ee7a0(f32, f32);
 f32 func_001ee988(u8);
 f32 func_001ee980(f32, f32);
 
-void func_001ee670(W1835Obj* self, W1835Src* p, W1835Idx* q);  // 0x001ee670: definition moved into src/anon/unit_001ec098.cpp
+void pppSRandFV(W1835Obj* self, W1835Src* p, W1835Idx* q);  // 0x001ee670: definition moved into src/anon/unit_001ec098.cpp
 
-void func_001ee850(W1835Obj* self, W1835Src* p, W1835Idx* q);  // 0x001ee850: definition moved into src/anon/unit_001ec098.cpp
+void pppSRandUpFV(W1835Obj* self, W1835Src* p, W1835Idx* q);  // 0x001ee850: definition moved into src/anon/unit_001ec098.cpp
 
-void func_001eea30(W1835Obj* self, W1835Src* p, W1835Idx* q);  // 0x001eea30: definition moved into src/anon/unit_001ec098.cpp
+void pppSRandDownFV(W1835Obj* self, W1835Src* p, W1835Idx* q);  // 0x001eea30: definition moved into src/anon/unit_001ec098.cpp
 
 
 void YS__FIELD_COMMAND__make_shortcut(W1835Self* self);  // 0x001bed48: definition moved into src/anon/unit_001bc568.cpp

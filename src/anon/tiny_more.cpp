@@ -50,7 +50,7 @@ extern "C" u32 func_00177860(u32,u32,u32,u32) asm("_ZN2YS5PARTY11get_abilityEv")
 
 // 0017fd20: moved to src/yasui/libys/motion.cpp
 
-u32 func_0019fdb0(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0019fdb0: definition moved into src/anon/unit_0019fb70.cpp
+u32 YS__ACTION_BLOW__GetLandMotion(u32 a0,u32 a1,u32 a2,u32 a3);  // 0x0019fdb0: definition moved into src/anon/unit_0019fb70.cpp
 
 // 001bc0d0: moved to src/yasui/libys/mission.cpp
 

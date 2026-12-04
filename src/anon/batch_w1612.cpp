@@ -131,12 +131,12 @@ s32 func_00257070(s32);
 void func_00257050(s32, s32, s32);
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32);
 u32 func_0028af88(void*);
-s32 func_00258068(s32);
+s32 Tz__CmTop__isEnableSelector(s32);
 void func_0028af18(void*, u32);
 void func_0025f7d8(void);
-void func_00261b30(void);
-void func_00261d48(void);
-void func_00262af8(void);
+void Tz__CmItem__CreateEquipList(void);
+void Tz__CmItem__UpdateEquipList(void);
+void Tz__CmItem__UpdateHelpMess(void);
 void Tz__CmTop__CreatePadHelp(s32, s32, s32);
 void func_00287cc0(s32);
 

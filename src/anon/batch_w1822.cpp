@@ -13,10 +13,10 @@ s32 Summon_GetCurrent() asm("_ZN2YS6SUMMON10GetCurrentEv");
 s32 func_001819c0();
 s32 func_00181a18();
 void func_001be890(W22PC*, W22Menu*);
-void func_001bf010(W22PC*);
+void YS__FIELD_COMMAND__make_genie_form(W22PC*);
 void func_001be540(W22PC*, W22Menu*);
 void YS__COMMAND_MENU__add(W22Menu*, s32, s32, s32);
 
-void func_001be778(W22PC* p);  // 0x001be778: definition moved into src/anon/unit_001bc568.cpp
+void YS__FIELD_COMMAND__make_top_b(W22PC* p);  // 0x001be778: definition moved into src/anon/unit_001bc568.cpp
 
 }

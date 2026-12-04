@@ -47,12 +47,12 @@ s32 YS__SHEET__is_mpdrive(BtlStatus*) asm("YS__SHEET__is_mpdrive");
 s32 func_001a6598(s16) asm("func_001a6598");
 s32 func_001b58a8(void) asm("func_001b58a8");
 s32 YS__LIMIT__GetCommandStatus(BtlObj*, BtlCmd*, s32) asm("YS__LIMIT__GetCommandStatus");
-s32 func_001b8ff8(BtlCmd*, BtlObj*) asm("func_001b8ff8");
+s32 YS__COMMAND_ELEM__is_invalid(BtlCmd*, BtlObj*) asm("YS__COMMAND_ELEM__is_invalid");
 s32 func_001b91d0(BtlCmd*, s32) asm("func_001b91d0");
 s32 func_001bb4a0(void) asm("func_001bb4a0");
 s32 func_001bbec0(void) asm("func_001bbec0");
 s32 func_001bc050(void) asm("func_001bc050");
-s32 func_001bc568(BtlCmd*, BtlObj*) asm("func_001bc568");
+s32 YS__COMMAND_SLOT__CanDrive(BtlCmd*, BtlObj*) asm("YS__COMMAND_SLOT__CanDrive");
 s32 func_001bf140(s32, u8) asm("func_001bf140");
 s32 func_001c8ab0(void) asm("func_001c8ab0");
 s32 func_001c8db8(void*, s32) asm("func_001c8db8");
@@ -93,7 +93,7 @@ s32 YS__COMMAND_SLOT__GetStatus(BtlCmd* cmd, BtlObj* obj) {
     case 0x48:
         r = func_001bc050() ? 5 : 0;
     case 4:
-        if (!func_001bc568(cmd, pl)) r = 5;
+        if (!YS__COMMAND_SLOT__CanDrive(cmd, pl)) r = 5;
         break;
     case 0x67:
     case 0x68:
@@ -121,7 +121,7 @@ s32 YS__COMMAND_SLOT__GetStatus(BtlCmd* cmd, BtlObj* obj) {
         r = YS__LIMIT__GetCommandStatus(pl, cmd, 0);
         break;
     }
-    if (func_001b8ff8(cmd, obj) || (pl != 0 && func_001b91d0(cmd, pl->fb50)) || func_001bf140(pl->fb44, cmd->f2e)) r = 5;
+    if (YS__COMMAND_ELEM__is_invalid(cmd, obj) || (pl != 0 && func_001b91d0(cmd, pl->fb50)) || func_001bf140(pl->fb44, cmd->f2e)) r = 5;
     return r;
 }
 }  // namespace n001bc2a8

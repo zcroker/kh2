@@ -33,7 +33,7 @@ struct Re9 { u32 a; s32 f4; };
 struct Ae9 { u8 p0[0xc]; s32 idx; s32 f10; };
 extern Oe9* D_01d9e6e0;
 extern u8* D_01d9e6e8;
-Re9* func_001e7a98(Oe9*, void*);
+Re9* pppCreatePObject(Oe9*, void*);
 void sceVu0ApplyMatrix(V4e9*, void*, V4e9*);
 void apea(s32 a0, Ae9* a1, s16* a2);  // 0x001e9d48: definition moved into src/anon/unit_001e8ac8.cpp
 
@@ -46,7 +46,7 @@ struct Oeb { u8 p0[0x14]; Eeb* f14; };
 extern Oeb* D_01d9e6e4;
 extern s32 D_01d9eaa4;
 s32 func_0021d048(u8*, Peb*, s32);
-void func_001ebb30(u8* a0, A1eb* a1, A2eb* a2);  // 0x001ebb30: definition moved into src/anon/unit_001e8ac8.cpp
+void pppDrawShapeDraw(u8* a0, A1eb* a1, A2eb* a2);  // 0x001ebb30: definition moved into src/anon/unit_001e8ac8.cpp
 
 struct A23 { u32 p0; s16 s4; u8 p6[4]; u16 u10; };
 struct E23a { A23* a; void* b; s32 c; };

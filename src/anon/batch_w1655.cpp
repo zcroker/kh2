@@ -59,7 +59,7 @@ f32 W1655_FixRadian(f32) asm("_ZN2YS4MATH9FixRadianEf");
 f32 f_atan2f(f32, f32);
 f32 fabsf(f32);  // fabsf
 s32 YS__OBJ__can_lockon(W1655Obj*);
-s32 func_0019bb58(W1655Obj*);
+s32 YS__OBJ__is_hit_attack(W1655Obj*);
 void YS__COLLISION__set(W1655Hit*, W1655Obj*, W1655Elem*);
 W1655QW YS__TARGET__get_pos(W1655Tgt*);
 W1655QW* YS__OBJ__get_pos(W1655Obj*);

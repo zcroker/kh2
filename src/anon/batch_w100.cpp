@@ -102,7 +102,7 @@ void dk__ObjCamera__auto_camera(u8* o, u8* b, f32 k);  // 0x00140210: definition
 namespace w100_a9 {
 extern "C" {
 u32 func_00177860(u8*);
-s32 func_001c3618(u32, s32);
+s32 YS__ABILITY__get_level(u32, s32);
 s32 func_0019c090(u8*);  // obj_is_enabled
 s32 YS__OBJ__can_control(u8*);  // vtable_call_slot64_flags
 void func_0016aef0(u8*, u8*);
@@ -239,7 +239,7 @@ void func_00196e88(Obj14*, s32, s32, f32);
 }
 
 extern "C" {
-void func_00197148(Obj14* o);  // 0x00197148: definition moved into src/anon/unit_00195d00.cpp
+void YS__EVENT__phase_fadeout(Obj14* o);  // 0x00197148: definition moved into src/anon/unit_00195d00.cpp
 }
 
 }
@@ -254,11 +254,11 @@ static inline Sub15* Next15(Obj15* o, Sub15* p) {
 }
 extern "C" {
 extern f32 D_00349e10;
-void func_0019b180(Obj15*, u32);
+void YS__UNIT_GROUP__exec_battle(Obj15*, u32);
 s32 YS__STATUS__IsDisableZone(Obj15*, u32);
 s32 func_0019a1a0(Obj15*, Sub15*);
 
-void func_0019a048(Obj15* o, u32 arg);  // 0x0019a048: definition moved into src/anon/unit_00199688.cpp
+void YS__UNIT_GROUP__exec(Obj15* o, u32 arg);  // 0x0019a048: definition moved into src/anon/unit_00199688.cpp
 }
 
 }
@@ -277,7 +277,7 @@ extern "C" {
 f32 func_0016c4e8(u32);
 
 // Point-in-box test with optional vertical offsets.
-bool func_001a0800(Box16* b, u32 w, f32* d, f32 x, f32 y, f32 z);  // 0x001a0800: definition moved into src/anon/unit_0019fb70.cpp
+bool YS__PARTYATTACK__is_in(Box16* b, u32 w, f32* d, f32 x, f32 y, f32 z);  // 0x001a0800: definition moved into src/anon/unit_0019fb70.cpp
 }
 
 }
@@ -319,7 +319,7 @@ void func_002ba2e8(s32, s32);
 s32 func_001bcf18(Hdr18*);
 s32 YS__COMMAND_MENU__is_shortcut_menu(Hdr18*);  // state_in_set_5_10_13to18
 void func_001bc730(Hdr18*, s32);
-void func_001bd618(Obj18*, s32);
+void YS__PLAYER_COMMAND__close(Obj18*, s32);
 }
 static inline bool Done18(Hdr18* h) {
     bool r = false;
@@ -357,7 +357,7 @@ static inline void ScaleRow(void* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
 }
 extern "C" {
-void func_002010b0(u8* o, u32 a1, u8* x);  // 0x002010b0: definition moved into src/anon/unit_00200578.cpp
+void pppRyjMatrixWorldYXZ(u8* o, u32 a1, u8* x);  // 0x002010b0: definition moved into src/anon/unit_00200578.cpp
 }
 
 }

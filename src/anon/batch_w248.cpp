@@ -25,14 +25,14 @@ static inline f32 W248Clamp(f32 v, f32 lim) {
 struct W248Tbl { u8 pad[18]; u8 n; u8 pad2[33]; u16 a[16]; u16 b[80]; };
 
 extern "C" {
-void func_001eaa58(u8* o, u32 a1, u8* x);  // 0x001eaa58: definition moved into src/anon/unit_001e8ac8.cpp
-void func_001eab40(u8* o, u32 a1, u8* x);  // 0x001eab40: definition moved into src/anon/unit_001e8ac8.cpp
-void func_001f0dc0(u8* o, u32 a1, u8* x);  // 0x001f0dc0: definition moved into src/anon/unit_001f0cd8.cpp
-void func_001f0ea8(u8* o, u32 a1, u8* x);  // 0x001f0ea8: definition moved into src/anon/unit_001f0cd8.cpp
+void pppMatrixXZY(u8* o, u32 a1, u8* x);  // 0x001eaa58: definition moved into src/anon/unit_001e8ac8.cpp
+void pppMatrixYZX(u8* o, u32 a1, u8* x);  // 0x001eab40: definition moved into src/anon/unit_001e8ac8.cpp
+void pppMatrixLoopXZY(u8* o, u32 a1, u8* x);  // 0x001f0dc0: definition moved into src/anon/unit_001f0cd8.cpp
+void pppMatrixLoopYXZ(u8* o, u32 a1, u8* x);  // 0x001f0ea8: definition moved into src/anon/unit_001f0cd8.cpp
 
 extern u8 D_0032e020[];
 W248Tbl* YS__SAVERAM_BATTLE__get_partram(void*);
-u8* func_001a80c8(u32);  // table24_find_by_id
+u8* YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 s32 func_001a3570(u32);
 // 001a35f8: moved to src/anon/unit_001a2a50.cpp
 

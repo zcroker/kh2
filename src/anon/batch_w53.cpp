@@ -90,7 +90,7 @@ void func_0016bd60(u8*, u32);
 void func_0017f540(u8*, u32, f32, f32);
 void YS__ACTION_GLIDEHOVER___control(u8*, u8*);
 void func_001c6320(void);
-void func_00224828(s32);
+void sa__MUSICAL__setSuccess(s32);
 void func_0022afe8(s32);
 s32 func_001319d8(s32, f32);
 s32 func_00105c30(void);
@@ -156,7 +156,7 @@ void YS__SHEET__add_drive(u8* p, s32 d);  // 0x001a1aa0: definition moved into s
 // 001a6850: moved to src/yasui/libys/magic.cpp
 
 // Allocate an id 1..255 from a 256-bit bitmap, round-robin.
-u32 func_001bffd8(void);  // 0x001bffd8: definition moved into src/anon/unit_001bff88.cpp
+u32 YS__ATTACK_CHECK__NewAttackId(void);  // 0x001bffd8: definition moved into src/anon/unit_001bff88.cpp
 
 void YS__ACTION_GLIDEHOVER__control(u8* a, u8* b);  // 0x001c3aa0: definition moved into src/anon/unit_001c2b58.cpp
 

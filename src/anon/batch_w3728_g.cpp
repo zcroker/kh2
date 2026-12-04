@@ -23,5 +23,5 @@ extern u32 D_0035f01c, D_0035f020, D_0035f0e4;
 extern s32 D_0035ef6c;
 extern s32 D_003734f8, D_003734fc;
 
-void func_00266248(void);  // 0x00266248: definition moved into src/anon/unit_00265580.cpp
+void Tz__CmStat__UpdateHelpList(void);  // 0x00266248: definition moved into src/anon/unit_00265580.cpp
 }

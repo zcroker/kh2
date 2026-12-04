@@ -881,7 +881,7 @@ namespace n0029e430 {
 s32 Tz_LoadDataIsFlushing(void) asm("_ZN2Tz18LoadDataIsFlushingEv");
 void* Tz_MenuBase_GetMenuObj(void) asm("_ZN2Tz8MenuBase10GetMenuObjEv");
 u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
-void func_0023d820(void*) asm("func_0023d820");
+void Tz__MenuObj__DestroyObj(void*) asm("Tz__MenuObj__DestroyObj");
 void Tz_JMData_Clear(s32) asm("_ZN2Tz6JMData5ClearEi");
 void Tz_JMData_Destroy(s32) asm("_ZN2Tz6JMData7DestroyEi");
 extern void* D_0035f5bc asm("D_0035f5bc");
@@ -892,8 +892,8 @@ void func_0029e430(void) asm("func_0029e430");
 void func_0029e430(void) {
     Tz_LoadDataIsFlushing();
     void* o = Tz_MenuBase_GetMenuObj();
-    if (u_call4_00139d78(o)) func_0023d820(o);
-    if (u_call4_00139d78(D_0035f5bc)) func_0023d820(D_0035f5bc);
+    if (u_call4_00139d78(o)) Tz__MenuObj__DestroyObj(o);
+    if (u_call4_00139d78(D_0035f5bc)) Tz__MenuObj__DestroyObj(D_0035f5bc);
     D_0035f5b6 = -1;
     if (D_0035f228 == 1) Tz_JMData_Destroy(5103);
     else Tz_JMData_Clear(5103);
@@ -926,9 +926,9 @@ void func_0023d808(W1610Mdl*, s32) asm("func_0023d808");
 s32 func_0029ec98(u16) asm("func_0029ec98");
 void func_0023e858(W1610Mdl*, s32, f32) asm("func_0023e858");
 void func_0023e8d8(W1610Mdl*, s32, f32) asm("func_0023e8d8");
-void func_0023e918(W1610Mdl*, s32, f32, f32, f32) asm("func_0023e918");
+void Tz__MenuObj__SetScale(W1610Mdl*, s32, f32, f32, f32) asm("Tz__MenuObj__SetScale");
 void func_0023e9c8(W1610Mdl*, s32, u8*) asm("func_0023e9c8");
-void func_0023ec38(W1610Mdl*, s32) asm("func_0023ec38");
+void Tz__MenuObj__SetCopyDrawBuff(W1610Mdl*, s32) asm("Tz__MenuObj__SetCopyDrawBuff");
 void Tz__MenuObj__SetHidePart(W1610Mdl*, s32, s32) asm("Tz__MenuObj__SetHidePart");
 s32 func_0029e7b0(u16) asm("func_0029e7b0");
 void func_0023e660(W1610Mdl*, s32, s32) asm("func_0023e660");
@@ -977,9 +977,9 @@ void func_0029e4c8(s32 n) {
     m->vt->set(m, 0, id | 0x30000000, fx->sub, 2, a, b);
     func_0023e858(m, 0, y);
     func_0023e8d8(m, 0, z);
-    func_0023e918(m, 0, s, s, s);
+    Tz__MenuObj__SetScale(m, 0, s, s, s);
     func_0023e9c8(m, 0, base + n * 408 + 17712);
-    func_0023ec38(m, 1);
+    Tz__MenuObj__SetCopyDrawBuff(m, 1);
     W1610Fl fl;
     fl.w = fx->fl;
     s32 v = fl.b.v;
@@ -1018,7 +1018,7 @@ s32 func_0029e7b0(s32 k) {  // short_table_lookup
 namespace n0029e808 {
 s32 func_00276638(s32) asm("func_00276638");
 u8* func_0029da68(s16) asm("func_0029da68");
-void func_0023e788(f32*, u32, s32) asm("func_0023e788");
+void Tz__MenuObj__GetRot(f32*, u32, s32) asm("Tz__MenuObj__GetRot");
 s32 func_0029ec40(u16) asm("func_0029ec40");
 double fptodp(f32) asm("fptodp");
 // float_to_double
@@ -1032,7 +1032,7 @@ void func_0029e808(s32 dir) asm("func_0029e808");
 void func_0029e808(s32 dir) {
     u8* e = func_0029da68(D_0035f5ac[func_00276638(15) + 4]);
     f32 v[4] __attribute__((aligned(16)));
-    func_0023e788(v, D_0035f5bc, 0);
+    Tz__MenuObj__GetRot(v, D_0035f5bc, 0);
     f32 a = v[1];
     if (dir == -12) {
         a += 2.0f;

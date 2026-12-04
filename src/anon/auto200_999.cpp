@@ -10,18 +10,18 @@ u32 YS__UNIT__SetPlayer(...);  // store_global_35ed04
 u32 func_00185ed8(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_001b3b70(u32, u32, u32, u32, u32, u32, u32, u32);
 void func_00192f78(void *);  // obj_init_float_const
-void func_001a9970(void *, u32);
+void YS__MESSAGEDRAW__set_font_size(void *, u32);
 u32 func_001aae68(u32);
 void func_001b0188(u32);
-void func_001b0210(u32, u32, u32, u32);
+void YS__VOICE__request(u32, u32, u32, u32);
 void YS__MISSION__prepare(u32);
 void func_001d79b8(u32);
 void func_00102670(u32, u32);  // to_1025f8
 u32 func_00102788(u32, u32, u32, u32);
 void func_001c0248(u32);
-void func_001c0458(u32, u32);
-void func_001c1708(u32);
-void func_001d5718(u32);  // list_free_nodes
+void YS__ATTACK_CHECK__unhit(u32, u32);
+void YS__MASSEFFECT__MANAGER__clear(u32);
+void YS__SINGLETON_SE__dtor(u32);  // list_free_nodes
 void func_002361a0(...);
 u32 func_00239700(...);
 void func_00239870(u32);
@@ -175,7 +175,7 @@ u32 YS__SAVERAM_BATTLE__get_formram(u32 a0, u32 a1, u32, u32);  // 0x00189200: d
 
 u32 func_001977d8();  // 0x001977d8: definition moved into src/anon/unit_00195d00.cpp
 
-u32 func_00197800();  // 0x00197800: definition moved into src/anon/unit_00195d00.cpp
+u32 YS__EVENT__CanStart();  // 0x00197800: definition moved into src/anon/unit_00195d00.cpp
 
 u32 func_001bf140(u32 a0, u32 a1);  // 0x001bf140: definition moved into src/anon/unit_001bc568.cpp
 
@@ -209,13 +209,13 @@ u32 func_0019f528(u32 a0, u32 a1);  // 0x0019f528: definition moved into src/ano
 
 u32 func_0019f5a8(u32 a0);  // 0x0019f5a8: definition moved into src/anon/unit_0019ee80.cpp
 
-u32 func_0019c498(u32 a0);  // 0x0019c498: definition moved into src/anon/unit_0019ba60.cpp
+u32 YS__OBJ__can_subjective(u32 a0);  // 0x0019c498: definition moved into src/anon/unit_0019ba60.cpp
 
-u32 func_001aa6f0(u32 a0, u32 a1);  // 0x001aa6f0: definition moved into src/anon/unit_001a9130.cpp
+u32 YS__MESSAGEDRAW__AlignDrawPos(u32 a0, u32 a1);  // 0x001aa6f0: definition moved into src/anon/unit_001a9130.cpp
 
 u32 func_002943b0(u32 a0);  // 0x002943b0: definition moved into src/anon/unit_00292e60.cpp
 
-u32 ctarget_0019c440(u32 a0, u32, u32, u32);  // 0x0019c440: definition moved into src/anon/unit_0019ba60.cpp
+u32 YS__OBJ__is_pirate_shade(u32 a0, u32, u32, u32);  // 0x0019c440: definition moved into src/anon/unit_0019ba60.cpp
 
 u32 func_001d7f10(u32 a0);  // 0x001d7f10: definition moved into src/anon/unit_001d7458.cpp
 
@@ -242,7 +242,7 @@ void func_001963c8(u32 a0);  // 0x001963c8: definition moved into src/anon/unit_
 
 // 00198ea8: moved to src/anon/unit_00198e40.cpp
 
-void func_0019f490(u32 a0, u32 a1);  // 0x0019f490: definition moved into src/anon/unit_0019ee80.cpp
+void YS__COLLISION_FLAG__enable(u32 a0, u32 a1);  // 0x0019f490: definition moved into src/anon/unit_0019ee80.cpp
 
 void YS__SHEET__max_drive(u32 a0);  // 0x001a1c70: definition moved into src/anon/unit_0019fb70.cpp
 
@@ -252,13 +252,13 @@ void func_001a1d40(u32 a0, f32 f12);  // 0x001a1d40: definition moved into src/a
 
 // 001a84f0: moved to src/anon/unit_001a82f0.cpp
 
-void func_001a8ff8(u32 a0, u32 a1, u32 a2);  // 0x001a8ff8: definition moved into src/anon/unit_001a8618.cpp
+void YS__MEMBER__swap(u32 a0, u32 a1, u32 a2);  // 0x001a8ff8: definition moved into src/anon/unit_001a8618.cpp
 
-void func_00226f78(u32 a0);  // 0x00226f78: definition moved into src/anon/unit_00224780.cpp
+void sa__EVENT__setJumpMode(u32 a0);  // 0x00226f78: definition moved into src/anon/unit_00224780.cpp
 
-u32 func_00258068(u32 a0);  // 0x00258068: definition moved into src/anon/unit_00254020.cpp
+u32 Tz__CmTop__isEnableSelector(u32 a0);  // 0x00258068: definition moved into src/anon/unit_00254020.cpp
 
-void func_0027dc20(u32 *a0, u32 *a1);  // 0x0027dc20: definition moved into src/anon/unit_0027d2e8.cpp
+void Tz__CmGra__GetData(u32 *a0, u32 *a1);  // 0x0027dc20: definition moved into src/anon/unit_0027d2e8.cpp
 
 void func_00232718();  // 0x00232718: definition moved into src/anon/unit_00231500.cpp
 
@@ -339,13 +339,13 @@ u32 func_001d5668(u32 a0);  // 0x001d5668: definition moved into src/anon/unit_0
 
 void func_001d5698(u32 a0);  // 0x001d5698: definition moved into src/anon/unit_001d4f40.cpp
 
-void func_001b6038();  // 0x001b6038: definition moved into src/anon/unit_001b2780.cpp
+void YS__CHANGEIN__Stop();  // 0x001b6038: definition moved into src/anon/unit_001b2780.cpp
 
-u32 func_001e6d08(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e6d08: definition moved into src/anon/unit_001e0cb8.cpp
+u32 pppPartMngIsWaiting(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e6d08: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_001e7650(u32 a0, u32 a1, u32 a2);  // 0x001e7650: definition moved into src/anon/unit_001e0cb8.cpp
+void pppCreateHeap(u32 a0, u32 a1, u32 a2);  // 0x001e7650: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_00257000();  // 0x00257000: definition moved into src/anon/unit_00254020.cpp
+void Tz__CmTop__ResetCurPos();  // 0x00257000: definition moved into src/anon/unit_00254020.cpp
 
 void func_002bcf58(u32 *a0);  // 0x002bcf58: definition moved into src/anon/unit_002bc978.cpp
 

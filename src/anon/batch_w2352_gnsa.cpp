@@ -44,7 +44,7 @@ V path_pos(void*) asm("_ZN2Ti4Path15get_current_posEv");
 
 extern "C" {
 s32 func_0019d748(u8*);
-void func_0019da20(Buf*, u8*);
+void YS__RECOM__release(Buf*, u8*);
 void YS__RC_SEARCHER__exec(Buf*);
 void YS__RECOM__start(u8*, Slot*);
 void func_0019d720(u8*);

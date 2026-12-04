@@ -13,10 +13,10 @@ struct S1be {
 
 extern "C" {
 void func_001bc730(Sub1be*, u32);
-void func_001bd618(S1be*, u32);
-void func_001bd5b0(S1be*, u32, u32);
-void wtarget_001be4e0(u32, u32, u32, u32) asm("_Z16wtarget_001be4e0jjjj");
+void YS__PLAYER_COMMAND__close(S1be*, u32);
+void YS__PLAYER_COMMAND__open(S1be*, u32, u32);
+void YS__FIELD_COMMAND__set_side(u32, u32, u32, u32) asm("_Z27YS__FIELD_COMMAND__set_sidejjjj");
 
 // Selects entry a1: records the index, sets up sub-entry a1, then refreshes (needs -fno-strict-aliasing).
-void wtarget_001be4e0(u32 a0, u32 a1, u32, u32);  // 0x001be4e0: definition moved into src/anon/unit_001bc568.cpp
+void YS__FIELD_COMMAND__set_side(u32 a0, u32 a1, u32, u32);  // 0x001be4e0: definition moved into src/anon/unit_001bc568.cpp
 }

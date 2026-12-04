@@ -17,11 +17,11 @@ static inline f32 w1821_norm(W1821Vec* v) {
 }
 extern "C" {
 
-void func_001c1130(s32);
+void YS__SELECTOR__SetPauseMode(s32);
 void func_001c11a8(s32);
-s32 func_00224860();
-s32 func_00224910();
-u32 func_002249b8();
+s32 sa__MUSICAL__getSuccessNg();
+s32 sa__MUSICAL__getScore();
+u32 sa__MUSICAL__getStage();
 void func_002249c8();
 void func_002249d8();
 s32 func_002249e8();
@@ -30,7 +30,7 @@ void func_00228518();
 void func_00228590();
 extern s32 D_0035dac8;
 
-void func_002249f8(void);  // 0x002249f8: definition moved into src/anon/unit_00224780.cpp
+void sa__MUSICAL__result(void);  // 0x002249f8: definition moved into src/anon/unit_00224780.cpp
 
 
 W1821Vec YS__ACTION_IDLE__Jump(W1821Obj*, s32*, u8);

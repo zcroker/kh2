@@ -194,7 +194,7 @@ namespace gX {
 u32 YS__OBJ__collect_collisions18(u32, u32) asm("YS__OBJ__collect_collisions18");
 u32 YS__OBJ__SearchByPart(u32) asm("YS__OBJ__SearchByPart");
 u32 func_001d14a0(void) asm("func_001d14a0");
-void func_001b6bd8(u32, u32) asm("func_001b6bd8");
+void YS__CHANGEFORM__Capture(u32, u32) asm("YS__CHANGEFORM__Capture");
 extern u32 D_0034aa90 asm("D_0034aa90");
 extern u32 D_0034aa94 asm("D_0034aa94");
 void bc_make(void) asm("_ZN2dk14BlindCollision4makeEv");
@@ -503,7 +503,7 @@ namespace g54 {
 struct Ent180 { u8 pad[6]; u16 id; u8 pad2[10]; s16 val; };
 struct Slot180 { u8 pad[32]; };
 struct Obj180 { u8 pad[8]; u8* body; u8 pad2[248]; u32 active : 1; };
-s32 func_0019bad8(u8*) asm("func_0019bad8");
+s32 YS__OBJ__is_hit_bg(u8*) asm("YS__OBJ__is_hit_bg");
 Ent180* func_0016bba8(u8*, s32, Ent180*) asm("func_0016bba8");
 void kn__IKAdjust__set(Slot180*, u32, u16, s32, s32, f32) asm("kn__IKAdjust__set");
 void kn__IKAdjust__terminate(Slot180*) asm("kn__IKAdjust__terminate");
@@ -511,7 +511,7 @@ void kn__IKAdjust__terminate(Slot180*) asm("kn__IKAdjust__terminate");
 // Fills buf with one slot per type-10 then type-11 child of the body, then terminates the list.
 void YS__MOTION__make_ik_adjust(Obj180* o, Slot180* buf) {
     if (!o->active || (*(u32*)(o->body + 264) & 0x40000000)
-        || (!func_0019bad8(o->body) && !(*(u32*)(o->body + 1416) & 0x20))) {
+        || (!YS__OBJ__is_hit_bg(o->body) && !(*(u32*)(o->body + 1416) & 0x20))) {
         kn__IKAdjust__terminate(buf);
         return;
     }
@@ -585,7 +585,7 @@ struct VObj1246 { u32 (**vt)(...); };
 typedef u32 (*Fn1246)(VObj1246*, u32, u32, u32, u32, u8, u32);
 void func_002fd188(void (*)(void)) asm("func_002fd188");  // pool_alloc_block
 struct Slot180 { u32 obj; u32 key; };
-u32 func_00198580(u32, u32) asm("func_00198580");  // check_div1000_500
+u32 YS__STDOBJ__call_se(u32, u32) asm("YS__STDOBJ__call_se");  // check_div1000_500
 
 // Ensures `key` has an object in the 8-slot table (filled into the last free slot).
 void func_00180b10(u8* t, u32 key) {
@@ -597,7 +597,7 @@ void func_00180b10(u8* t, u32 key) {
         else if (e[1].key == key) return;
     }
     Slot180* s = (Slot180*)((u8*)(slot * 8) + (u32)t + 256);
-    u32 o = func_00198580(*(u32*)(t + 8), key);  // check_div1000_500
+    u32 o = YS__STDOBJ__call_se(*(u32*)(t + 8), key);  // check_div1000_500
     s[1].obj = o;
     s[1].key = key;
 }

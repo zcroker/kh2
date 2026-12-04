@@ -24,7 +24,7 @@ extern u8 D_00340ed8[];
 void ctarget0_0010a618(void);  // 0010a618: moved to src/anon/unit_00109c30.cpp
 
 extern "C" {
-void func_0023e738(void*, s32, s32, s32);  // store_2halfwords_2928
+void Tz__MenuObj__SetAdjustPos(void*, s32, s32, s32);  // store_2halfwords_2928
 void func_0014b610(u8*, u64);
 void func_0014b608(u8*, u64);
 void func_0014b5e0(u8*, u32);
@@ -113,12 +113,12 @@ union QU { u128 q; f32 f[4]; };
 extern QU D_01d9ea80;
 struct NoTail { ~NoTail() {} };
 void func_001e2bc8(u32, u32, u32, u32);
-void func_001e7650(Obj6*, u32, u32);
+void pppCreateHeap(Obj6*, u32, u32);
 void sceVu0UnitMatrix(void*);  // vu_store_w_splat
 void func_001e2b50(u32, u32);
-void func_001e5fd8(void);
+void ppp_timer0_start(void);
 // Stores the draw parameters into the global state block, then resets and starts the pass.
-void func_001e6d38(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, u32 t3, Arg4 s0, u32 s1, u32 s2, u64 c,
+void pppInitPartRender(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, u32 t3, Arg4 s0, u32 s1, u32 s2, u64 c,
                       u64 d0, u64 d1, u64 d2, u64 d3, u64 d4, u64 d5);  // 0x001e6d38: definition moved into src/anon/unit_001e0cb8.cpp
 }
 struct Bigint { Bigint* next; s32 k, maxwds, sign, wds; u32 x[1]; };
@@ -244,8 +244,8 @@ union TblPtr { EntTbl* p; u32 w; u16 h; u8 b; };
 extern TblPtr D_0035f5e4;
 u32 func_00276c18(void);
 void func_002fde18(void*, s32, s32);
-ItemRec* func_001a82b0(ItemRec*);
-ItemDef* func_001a80c8(u16);  // table24_find_by_id
+ItemRec* YS__TREASURE__TABLE__Each(ItemRec*);
+ItemDef* YS__ITEM_TABLE__Get(u16);  // table24_find_by_id
 s32 func_002a43b0(ItemRec*);
 u8 Tz__Jiminy__AreaWorld2JmWorld(u8);
 void Tz__JmTreasure__SortList(void);
@@ -264,7 +264,7 @@ extern void* D_0035f4f4;
 void* func_001a8bd0(s32);
 void func_00170320(s32);
 s32 func_001a8bf8(void*, s32);  // get_bits5_at
-void func_001a8ff8(void*, s32, s32);  // swap_bytes
+void YS__MEMBER__swap(void*, s32, s32);  // swap_bytes
 s32 func_00253598(void);
 SysA* func_00103eb0(void);
 ReqObj* TASK_MANAGER__create_thread(u32, s32, s32, void*, s32);
@@ -305,7 +305,7 @@ void func_00139620(u8*);
 s32 func_00257140(s32);
 void func_001395f8(u8*);
 // Builds the 20 grid cells (2 columns) of the window and their labels.
-void func_00261b30(void);  // 0x00261b30: definition moved into src/anon/unit_0025f6b8.cpp
+void Tz__CmItem__CreateEquipList(void);  // 0x00261b30: definition moved into src/anon/unit_0025f6b8.cpp
 }
 
 extern "C" {
@@ -322,7 +322,7 @@ void func_00139648(u8*);
 s32 func_0023aa18(u8*);
 s32 func_0023aa38(u8*);
 void func_00138c68(u8*, s32, s32);
-void func_00247c20(void);
+void heco_mark_current_seen(void);
 }
 extern "C" {
 // Re-creates the enabled entry widgets of the list (bit per entry in D_0035ed44).
@@ -368,7 +368,7 @@ void sceVu0MulMatrix(M4r*, void*, M4r*);
 void func_0021efc0(DrawReq*);
 void func_0021f060(DrawReq*);
 // Builds a billboard matrix from the model rows (scaled by size/length) and queues the draw request.
-void func_0021fbd8(DrawArg* a, u32 id);  // 0x0021fbd8: definition moved into src/anon/unit_0021e988.cpp
+void KeLnsCrn_Draw(DrawArg* a, u32 id);  // 0x0021fbd8: definition moved into src/anon/unit_0021e988.cpp
 }
 
 #define QCPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")

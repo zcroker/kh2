@@ -6,27 +6,27 @@
 u64 D_0034a970[4] = { 0x40000, 0x80000, 0x100000, 0x200000 };  // zoom in, zoom out, left, right
 
 extern "C" {
-u8 func_00242d58(void);
-u32 func_00242ce8(void);
+u8 Tz__Config__isCameraVRev(void);
+u32 Tz__Config__isCameraHRev(void);
 u32 isCameraAuto(void) asm("_ZN2Tz6Config12isCameraAutoEv");
 
 s32 func_00158450(u64* p) {
-    s32 i = func_00242d58();
+    s32 i = Tz__Config__isCameraVRev();
     return (*p & D_0034a970[i]) != 0;
 }
 
 s32 func_001584a0(u64* p) {
-    u8 b = func_00242d58();
+    u8 b = Tz__Config__isCameraVRev();
     return (*p & D_0034a970[(u8)(b ^ 1)]) != 0;
 }
 
 s32 func_001584f8(u64* p) {
-    u32 i = func_00242ce8();
+    u32 i = Tz__Config__isCameraHRev();
     return (*p & D_0034a970[i + 2]) != 0;
 }
 
 s32 func_00158548(u64* p) {
-    u8 i = func_00242ce8() ^ 1;
+    u8 i = Tz__Config__isCameraHRev() ^ 1;
     return (*p & D_0034a970[i + 2]) != 0;
 }
 

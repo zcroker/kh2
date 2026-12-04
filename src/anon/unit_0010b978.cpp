@@ -460,7 +460,7 @@ struct Vc {
 // Sets a direction vector from a yaw (degrees, relative to the current one) and resets motion.
 f32 sinf(f32) asm("sinf");
 f32 cosf(f32) asm("cosf");
-void func_001b2210(u8*, Vc, f32, f32) asm("func_001b2210");
+void YS__OBJ__prepare_hop(u8*, Vc, f32, f32) asm("YS__OBJ__prepare_hop");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 /*TARGET 0010c9f8*/
 void func_0010c9f8(u8* p, f32 a, f32 b, f32 c, f32 d, f32 e) asm("func_0010c9f8");
@@ -471,7 +471,7 @@ void func_0010c9f8(u8* p, f32 a, f32 b, f32 c, f32 d, f32 e) {
     v.z = cosf(a);
     v.y = b;
     v.w = c;
-    func_001b2210(p, v, e, d);
+    YS__OBJ__prepare_hop(p, v, e, d);
     YS__MOTION__start_2(p + 320, 3, 0.0f, 0.0f);
     *(s32*)(p + 256) = 4;
     *(s32*)(p + 260) = 5;

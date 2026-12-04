@@ -70,7 +70,7 @@ u8* func_00167f18(u32) asm("func_00167f18");
 u32 func_001c1218(void) asm("func_001c1218");
 s32 func_001688b8(void) asm("func_001688b8");
 void Tz__CampMenu__Start(u32, s32) asm("Tz__CampMenu__Start");
-void func_00253410(u32, u32) asm("func_00253410");
+void Tz__CampMenu__StartSelector(u32, u32) asm("Tz__CampMenu__StartSelector");
 void func_00102448(u32, u32) asm("func_00102448");
 void* func_001050c8(void) asm("func_001050c8");
 typedef void (*VFn)(void*);
@@ -83,7 +83,7 @@ void dk__Pause__pause_thread(u32 a)
             && (*(u64*)(func_00167f18(0) + 8) & 2)) {
             u32 v = func_001c1218();
             if (!v) { if (!func_001688b8()) Tz__CampMenu__Start(0, -1); }
-            else func_00253410(v, 0);
+            else Tz__CampMenu__StartSelector(v, 0);
         }
         func_00102448(a, 0);
         void* o = func_001050c8();
@@ -143,24 +143,24 @@ u32 func_00138620(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00138650 {
 void func_001391c8(u8*, u32, u32) asm("func_001391c8");
 void YI__IMAGE__Init(u8*, u32) asm("YI__IMAGE__Init");
-void func_002367c8(u8*) asm("func_002367c8");
+void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 void dk__SpriteImage__create(u8* p, u32 a, u32 b, u32 c) asm("dk__SpriteImage__create");
 void dk__SpriteImage__create(u8* p, u32 a, u32 b, u32 c) {
     func_001391c8(p, a, c);
     YI__IMAGE__Init(p + 32, b);
-    func_002367c8(p + 32);
+    YI__IMAGE__InitLoadImage(p + 32);
 }
 }  // namespace n00138650
 
 // ---- 00138698 from src/anon/batch_w12.cpp
 namespace n00138698 {
 void YI__IMAGE__Init(void*, void*) asm("YI__IMAGE__Init");
-void func_002367c8(void*) asm("func_002367c8");
+void YI__IMAGE__InitLoadImage(void*) asm("YI__IMAGE__InitLoadImage");
 void SpriteImage_change(void*, void*) asm("_ZN2dk11SpriteImage6changeEPv");
 void SpriteImage_change(void* self, void* data) {
     u8* img = (u8*)self + 32;
     YI__IMAGE__Init(img, data);
-    func_002367c8(img);
+    YI__IMAGE__InitLoadImage(img);
 }
 }  // namespace n00138698
 
@@ -245,7 +245,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-void func_0023acd8(u8* p) asm("func_0023acd8");
+void YI__SEQUENCE__Control(u8* p) asm("YI__SEQUENCE__Control");
 struct VB36 {
     f32 x, y, z, w;
     VB36& operator=(const VB36& s) { if (this != &s) QCOPY(this, &s); return *this; }
@@ -296,14 +296,14 @@ fin:
 update:
     Anm3* a = &p->anm;
     func_00239eb8(a, p->speed);
-    func_0023acd8((u8*)a);
+    YI__SEQUENCE__Control((u8*)a);
     if (p->dirty) p->dirty = 0;
     if ((u8)func_00239d30(a, a->cur)) return;
     if (func_00239d10(a)) return;
     if (p->next != -1) {
         func_00138c10(p, p->next);
         p->next = -1;
-        func_0023acd8((u8*)a);
+        YI__SEQUENCE__Control((u8*)a);
         p->dirty = 1;
         return;
     }

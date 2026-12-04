@@ -16,12 +16,12 @@ s32 func_002469a0(s32);
 Ent246* func_002468a0(s32);
 void func_0023f070(s32, s32, s32);
 void Tz__HECO__UpdateMaker(s32);
-void func_00247c20(void);
+void heco_mark_current_seen(void);
 Msg246* func_00246868(void);
 s32 func_002474e0(s32);
 s32 func_00246840(void);
 void func_002b4388(s32, void*, s32);
 static inline u8 w2406_menuFlag(s32 k) { if (func_00246840()) return D_00371cb0[k]; return D_00371ca8[k]; }
 
-void func_00246490(s32 a, s32 b);  // 0x00246490: definition moved into src/anon/unit_00242478.cpp
+void Tz__HECO__DrawSelector(s32 a, s32 b);  // 0x00246490: definition moved into src/anon/unit_00242478.cpp
 }

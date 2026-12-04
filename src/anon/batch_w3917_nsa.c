@@ -1,4 +1,4 @@
-/* helper w3917 2026-11-10: func_001ebe40 in plain C, built with -fno-strict-aliasing (_nsa). */
+/* helper w3917 2026-11-10: pppPointRAp in plain C, built with -fno-strict-aliasing (_nsa). */
 #include "../common/types.h"
 
 typedef struct { f32 x, y, z; } SpV1ebe40;
@@ -11,7 +11,7 @@ typedef struct { u8 pad0[4]; u8* base; } SpObj1ebe40;
 extern s32 D_01d9ea9c;
 extern Part1ebe40* D_01d9e6e0;
 extern f32 D_00359a20[]; /* sine table, 4096 entries for a 65536 turn */
-SpObj1ebe40* func_001e7a98(Part1ebe40*, u8*);
+SpObj1ebe40* pppCreatePObject(Part1ebe40*, u8*);
 
 #define SIN1ebe40(a) D_00359a20[((u32)(a) >> 4) & 0xfff]
 #define COS1ebe40(a) D_00359a20[((u32)(a) + 16384 >> 4) & 0xfff]
@@ -21,4 +21,4 @@ SpObj1ebe40* func_001e7a98(Part1ebe40*, u8*);
 
 /* Particle emitter step: when the wait counter runs out, spawn one object at a random
    point on a sphere of radius e->rad around pos, moving outwards at e->speed. */
-void func_001ebe40(u8* base, Spawn1ebe40* e, SpCtx1ebe40* c);  // 0x001ebe40: definition moved into src/anon/unit_001e8ac8.cpp
+void pppPointRAp(u8* base, Spawn1ebe40* e, SpCtx1ebe40* c);  // 0x001ebe40: definition moved into src/anon/unit_001e8ac8.cpp

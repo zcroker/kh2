@@ -94,7 +94,7 @@ f32* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 s32 func_00114620(u32) asm("func_00114620");
 u32 func_0016a070(u32) asm("func_0016a070");
-s32 func_001a35f8(s32, u32) asm("func_001a35f8");
+s32 YS__ITEM__GetNum(s32, u32) asm("YS__ITEM__GetNum");
 u8* func_001058e8(void) asm("func_001058e8");
 u8* YS__SAVERAM_BATTLE__get_partram(u8*, u32) asm("YS__SAVERAM_BATTLE__get_partram");
 struct Entry { u16 id : 15; u16 on : 1; };
@@ -448,7 +448,7 @@ struct Vec82 {
     }
 } __attribute__((aligned(16)));
 u32 func_00177860(u8*) asm("func_00177860");
-s32 func_001c3618(u32, s32) asm("func_001c3618");
+s32 YS__ABILITY__get_level(u32, s32) asm("YS__ABILITY__get_level");
 u8* func_001ce300(s32) asm("func_001ce300");  // to_1ce2a0_index_minus1
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 
@@ -456,7 +456,7 @@ void YS__ACTION_JUMP__party_jump(u8* a0, u8* a1)
 {
     Vec82 v;
     u8* r;
-    s32 n = func_001c3618(func_00177860(a1), 2);
+    s32 n = YS__ABILITY__get_level(func_00177860(a1), 2);
     if (n < 5) {
         if (!n) return;
         if (!(*(u32*)(a1 + 268) & 2)) return;

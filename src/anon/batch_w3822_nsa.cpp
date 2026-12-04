@@ -53,7 +53,7 @@ s32 func_0023f908(LayFile2c90c8*, s32);
 s32 func_002c9e90(M2c90c8*, s32);
 void Tz__Layout__create(void*, s32, s32, s32, s32, s32);
 void Tz__Layout__SetImageCache(void*);
-void func_0023f0c8(void*, s32);
+void Tz__Layout__setNextNum(void*, s32);
 void func_00139570(void*);
 u8* func_0023f1b0(void*);
 s32 func_0023c4b8(u8*, s32);

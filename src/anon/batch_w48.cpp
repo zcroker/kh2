@@ -71,8 +71,8 @@ s32 func_0019c090(void*);  // obj_is_enabled
 s32 func_001886d0(u8* o);
 }
 
-f32* func_001ce328(u32);
-u32 func_001ce2d8(u32);
+f32* YS__PREF__Party(u32);
+u32 YS__PREF__Player(u32);
 void u_call4_00195858(u32 a0, u32 a1, u32, u32);  // 0x00195858: definition moved into src/anon/unit_00194790.cpp
 
 extern "C" {
@@ -93,19 +93,19 @@ u8* bar_find_named(void*, s32, s32, s32);  // find_entry16_by_half_word
 void func_0018f028(void*);
 void YS__OBJ_ATTACK__clear(u8* o);  // 0x0019f9a8: definition moved into src/anon/unit_0019ee80.cpp
 
-void func_0023acd8(u8*);
+void YI__SEQUENCE__Control(u8*);
 void YI__SEQUENCE__Draw(u8*);
 // 001ac310: moved to src/anon/unit_001abb28.cpp
 
 s32 func_00181550(s32);
 s32 func_001b8958(s32);
-void func_001b8838(s32);
+void YS__WORLDFLAG__Set(s32);
 extern s16 D_0036dbb0[][2];
-void func_001b8e00(s32 i);  // 0x001b8e00: definition moved into src/anon/unit_001b87a0.cpp
+void YS__WORLDFLAG__ClearGumiStage(s32 i);  // 0x001b8e00: definition moved into src/anon/unit_001b87a0.cpp
 
 void func_002ba2e8(s32, s32);
 struct Obj1bd5b0 { u8 pad[2240]; u8** p; u8 pad2[2536 - 2244]; u8* q; };
-void func_001bd5b0(Obj1bd5b0* o, s32 i, u8 flag);  // 0x001bd5b0: definition moved into src/anon/unit_001bc568.cpp
+void YS__PLAYER_COMMAND__open(Obj1bd5b0* o, s32 i, u8 flag);  // 0x001bd5b0: definition moved into src/anon/unit_001bc568.cpp
 
 struct G32bb30 { u8 pad[13606]; u8 n; u8 pad2[14052 - 13607]; s32 total; u8 pad3[8]; u8 pad4[8]; u16 cur[4]; };
 extern G32bb30 D_0032bb30;
@@ -120,7 +120,7 @@ void func_001be890(void* o, void* b);  // 0x001be890: definition moved into src/
 
 u8* func_001d5b78(s32, s32);
 /* sum of the 'count' fields of the first n-1 entries; the nops are the R5900 short-loop padding */
-s32 func_001d5d20(void);  // 0x001d5d20: definition moved into src/anon/unit_001d4f40.cpp
+s32 YS__FORM_LEVEL__GetSummonExp(void);  // 0x001d5d20: definition moved into src/anon/unit_001d4f40.cpp
 
 extern u8 D_01d9e370[];
 extern u8 D_01d9e6f0[];
@@ -160,7 +160,7 @@ void* func_002535d0(s32);
 void Tz__MenuSound__SetPause(void*);
 void Tz__CampMenu__Start(s32, s32);
 static inline u8 isOff253410(Obj253410* o) { return !o->active; }
-void func_00253410(Obj253410* o, s32 a1);  // 0x00253410: definition moved into src/anon/unit_002530c8.cpp
+void Tz__CampMenu__StartSelector(Obj253410* o, s32 a1);  // 0x00253410: definition moved into src/anon/unit_002530c8.cpp
 
 struct E2538 { s32 a; s32 b; s32 c; u8* d; };
 extern E2538 D_0035eee0[7];

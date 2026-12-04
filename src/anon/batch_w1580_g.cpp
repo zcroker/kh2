@@ -13,12 +13,12 @@ void Tz__CampMenu__Start(s32, s32);
 s32 func_002570a0(s32);
 s32 func_00257130(void);
 s32 func_00257140(s32);
-void func_002571e0(s32);
-void func_00257458(s32, s32);
+void Tz__CmTop__SetupWarningConfirm(s32);
+void Tz__CmTop__SetupWarningWin_2(s32, s32);
 u8* func_00257770(void);
-u16 func_002594b8(u8);
+u16 Tz__CmComm__GetItemIconMsgId(u8);
 u8* Tz__CmItem__isSoraOnly(s32);
-void func_002634d8(s32);
+void Tz__CmItem__GetItemInfo(s32);
 void func_0027dc08(void);
 s32 func_00281198(s32, s32);
 s32 func_00281f18(s32);
@@ -30,8 +30,8 @@ extern u8 D_00372ea0[];
 void func_00234570(s32, s32);
 s32 func_002408d0(s32);
 s32 func_00240ba0(void);
-void func_002417a0(void);
-s32 func_00241a00(void);
+void Tz__MCard__SetSizeFullInfo(void);
+s32 Tz__MCard__isEnableData(void);
 s32 func_00241a48(void);
 s16* func_00241f10(void);
 s32 func_00287bc0(void);
@@ -57,7 +57,7 @@ void func_002519b0(void);
 void func_00251d80(void*, s32, s32);
 s32 func_00251e90(s32);
 void func_00251fe0(void);
-void func_00252020(void);
+void cana_clear_select_items(void);
 s32 func_00252110(s32);
 s32 func_00287c50(void);
 s32 func_00287db0(void);
@@ -98,28 +98,28 @@ s32 func_002938e0(void);
 s32 func_002938f0(void);
 s32 func_00293948(void);
 s32 func_00293b70(void);
-void func_00255900(void); void func_0025fb48(void); void Tz__CmEquip__SetupEquip(void); void func_002691f8(void);
-void Tz__CmEquip__CtrlAbilityWarning(void); void Tz__CmEquip__CtrlEquip(void); void func_00260418(void); void func_00260ce0(void);
-void func_002612c8(void); void Tz__CmItem__CtrlItemUseWarning(void); void Tz__CmItem__CtrlItemDumpConfirm(void); void func_00277938(void);
-void func_00278318(void); void func_00278dd0(void); void func_0026c470(void); void Tz__CmParty__CtrlInfo(void);
+void Tz__CmTop__CtrlTop(void); void Tz__CmItem__CtrlTop(void); void Tz__CmEquip__SetupEquip(void); void func_002691f8(void);
+void Tz__CmEquip__CtrlAbilityWarning(void); void Tz__CmEquip__CtrlEquip(void); void Tz__CmItem__CtrlStock(void); void Tz__CmItem__CtrlItemUse(void);
+void Tz__CmItem__CtrlItemUseParty(void); void Tz__CmItem__CtrlItemUseWarning(void); void Tz__CmItem__CtrlItemDumpConfirm(void); void Tz__CmAbility__CtrlSel(void);
+void Tz__CmAbility__CtrlTop(void); void Tz__CmAbility__CtrlAbility(void); void Tz__CmParty__Ctrl(void); void Tz__CmParty__CtrlInfo(void);
 void Tz__CmParty__Ctrl2ndSel(void); void Tz__CmStat__CtrlTop(void); void Tz__CmStat__CtrlHelp(void); void Tz__CmCustom__CtrlTop(void);
-void func_0026f920(void); void Tz__CmCustom__CtrlAutoConfirm(void); void Tz__CmCustom__CtrlCustom(void); void Tz__CmConfig__Ctrl(void);
+void Tz__CmCustom__CtrlCustomList(void); void Tz__CmCustom__CtrlAutoConfirm(void); void Tz__CmCustom__CtrlCustom(void); void Tz__CmConfig__Ctrl(void);
 void Tz__CmTutorial__Ctrl(void);
 
-void func_002534e0(void);  // 0x002534e0: definition moved into src/anon/unit_002530c8.cpp
+void Tz__CampMenu__StartHelpGra(void);  // 0x002534e0: definition moved into src/anon/unit_002530c8.cpp
 
 void func_002615b0(void);  // 0x002615b0: definition moved into src/anon/unit_0025f6b8.cpp
 
 void func_00261820(void);  // 0x00261820: definition moved into src/anon/unit_0025f6b8.cpp
 
-void func_00261ce8(s32 a);  // 0x00261ce8: definition moved into src/anon/unit_0025f6b8.cpp
+void Tz__CmItem__GetEquipList(s32 a);  // 0x00261ce8: definition moved into src/anon/unit_0025f6b8.cpp
 
 void Tz__CmItem__UpdateStockList(void);  // 0x00261fb8: definition moved into src/anon/unit_0025f6b8.cpp
 
-void func_0025b5e0(void);  // 0x0025b5e0: definition moved into src/anon/unit_002588e8.cpp
+void Tz__CmSave__CtrlChkFreeSize(void);  // 0x0025b5e0: definition moved into src/anon/unit_002588e8.cpp
 
 void Tz__CANA__Draw(void);  // 0x00251a70: definition moved into src/anon/unit_00250fb8.cpp
 
-s32 func_00255588(void);  // 0x00255588: definition moved into src/anon/unit_00254020.cpp
+s32 Tz__CmTop__Control(void);  // 0x00255588: definition moved into src/anon/unit_00254020.cpp
 
 }

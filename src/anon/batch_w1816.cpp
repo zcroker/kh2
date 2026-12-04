@@ -60,7 +60,7 @@ extern W1816Act* D_0034e948;
 s32 YS__OBJ__is_exist(W1816Act*);
 void func_00190128(W1816Buf*);
 void func_00190878(W1816Buf*, W1816Act*, s32);
-s32 func_001bd418(s32, s32, s32, W1816Buf*, s32, s32);
-s32 func_001bd3e0(s32, s32, s32, W1816Buf*, s32, s32);
+s32 YS__PLAYER_COMMAND__force_override(s32, s32, s32, W1816Buf*, s32, s32);
+s32 YS__PLAYER_COMMAND__override(s32, s32, s32, W1816Buf*, s32, s32);
 void YS__ANMATR__ReactionCommand(W1816Act* self, s32 a, s32 b);  // 0x00189e18: definition moved into src/anon/unit_00189d38.cpp
 }

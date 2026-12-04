@@ -127,7 +127,7 @@ struct W283_JObj { u8 pad[64]; f32 f64; u8 pad2[28]; f32 f96, f100, f104; u8 pad
 extern void* D_00361f60 asm("D_00361f60");
 W283_JCfg* W283_MGJump_config(void*) asm("_ZN2Ti6MGJump6configEv");
 W283_JTbl* func_002dd650(void*) asm("func_002dd650");
-W283_JObj* func_001cbeb8(W283_V4*, u32) asm("func_001cbeb8");
+W283_JObj* YS__PRIZE_PO__AppearForPO08(W283_V4*, u32) asm("YS__PRIZE_PO__AppearForPO08");
 /*TARGET 002de500*/
 void Ti__MGJumpGimObj__appear_prize(void* self, W283_V4* pos) asm("Ti__MGJumpGimObj__appear_prize");
 void Ti__MGJumpGimObj__appear_prize(void* self, W283_V4* pos) {
@@ -144,7 +144,7 @@ void Ti__MGJumpGimObj__appear_prize(void* self, W283_V4* pos) {
         u32 kind = ((u8*)t)[4 + j * 2];
         s32 cnt = ((u8*)t)[5 + j * 2];
         for (s32 i = 0; i < cnt; i++) {
-            W283_JObj* o = func_001cbeb8(pos, kind);
+            W283_JObj* o = YS__PRIZE_PO__AppearForPO08(pos, kind);
             if (o == 0) continue;
             f32 a = (f32)i * 6.2831855f / (f32)cnt - 3.1415927f;
             o->pos = *pos;
@@ -371,7 +371,7 @@ namespace n002de8e8 {
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 // 0x002d3f18: definition moved into src/anon/unit_002d2498.cpp
 
-void func_00198690(u8*) asm("func_00198690");
+void YS__STDOBJ___OVR_post_exec(u8*) asm("YS__STDOBJ___OVR_post_exec");
 void func_0016b070(u8*, f32*) asm("func_0016b070");
 void func_0016ace0(u8*, f32*) asm("func_0016ace0");
 /*TARGET 002de8e8*/
@@ -379,7 +379,7 @@ void func_002de8e8(u8* p) asm("func_002de8e8");
 void func_002de8e8(u8* p) {
     f32 a[4];
     f32 b[4];
-    func_00198690(p);
+    YS__STDOBJ___OVR_post_exec(p);
     if (!func_001c0cd8(p)) return;
     a[1] = a[0] = -1.57079625f;
     a[3] = a[2] = 0.0f;
@@ -1426,7 +1426,7 @@ typedef signed int s32;
 typedef float f32;
 extern s32 D_00361f60 asm("D_00361f60");
 extern u8 D_00362c08[] asm("D_00362c08");
-s32 func_001b0320(s32) asm("func_001b0320");
+s32 YS__VOICE__is_play(s32) asm("YS__VOICE__is_play");
 u8 *func_002dc7c8(s32) asm("func_002dc7c8");
 void func_002e7568(f32, void *, s32, void *) asm("func_002e7568");
 typedef struct W
@@ -1448,7 +1448,7 @@ void func_002df6d8(void *a0, W *p)
   new_var2 = D_00362c08;
   if (h)
   {
-    r = func_001b0320(h);
+    r = YS__VOICE__is_play(h);
   }
   if (!((u8) r))
   {
@@ -1569,7 +1569,7 @@ typedef signed int s32;
 typedef float f32;
 extern s32 D_00361f60 asm("D_00361f60");
 extern u8 D_00362c00[] asm("D_00362c00");
-s32 func_001b0320(s32) asm("func_001b0320");
+s32 YS__VOICE__is_play(s32) asm("YS__VOICE__is_play");
 u8 *func_002dc7c8(s32) asm("func_002dc7c8");
 void func_002e7568(f32, void *, s32, void *) asm("func_002e7568");
 typedef struct W
@@ -1594,7 +1594,7 @@ void func_002dfa40(void *a0, W *p)
   new_var = D_00362c00;
   if (h)
   {
-    r = func_001b0320(h);
+    r = YS__VOICE__is_play(h);
   }
   if (!((u8) r))
   {

@@ -48,7 +48,7 @@ extern u8 D_0032bae0;
 s32 YS__PARTY__GetByPart(u8);
 u32 *func_00177860(s32) asm("_ZN2YS5PARTY11get_abilityEv");
 s32 YS__OBJ__is_exist(s32) asm("_Z17YS__OBJ__is_existjjjj");
-V3c *func_001a80c8(u16);
+V3c *YS__ITEM_TABLE__Get(u16);
 s32 func_001c8ab0() asm("_ZN2YS6SUMMON7GetModeEv");
 s32 func_001d3f80(u8 *) asm("_ZN2YS7MISSION12GetLimitCostEi");
 inline static u32 bit3c(u32 *b, u32 n)
@@ -56,6 +56,6 @@ inline static u32 bit3c(u32 *b, u32 n)
   return b[n >> 5] & (1 << (n & 31));
 }
 
-s32 func_001d3c78(u8 *p);  // 0x001d3c78: definition moved into src/anon/unit_001d3c08.cpp
+s32 YS__LIMIT_TABLE__is_enable(u8 *p);  // 0x001d3c78: definition moved into src/anon/unit_001d3c08.cpp
 
 }

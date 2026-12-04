@@ -22,9 +22,9 @@ u8* kn__getCamera(s32);
 f32* func_001dc5f0(Node*);
 Vec* func_001dc5f8(Node*);
 s32 func_001dc9d0(Node*);
-s32 func_001e3590(s32);
-s32 func_001e35f0(s32);
-void func_001dd568(Node**, f32*, s32, s32);
+s32 pppIsDrawFirst(s32);
+s32 pppIsDrawLast(s32);
+void ryj__qsort_effect(Node**, f32*, s32, s32);
 
 static inline Node* nextNode(Node* n) { if (!n) return D_00352ae0.head; return n->next; }
 
@@ -51,9 +51,9 @@ void ryj__EFFECT__SortEffect(void)
             f32* q = func_001dc5f0(n);
             keys[i] = q[1];
         } else if (func_001dc9d0(n)) {
-          if ((v = func_001e3590(n->id)) != 0) {
+          if ((v = pppIsDrawFirst(n->id)) != 0) {
             keys[i] = farZ - (f32)v;
-          } else if ((v = func_001e35f0(n->id)) != 0) {
+          } else if ((v = pppIsDrawLast(n->id)) != 0) {
             keys[i] = (f32)v + 0.0f;
           } else {
             Vec r;
@@ -69,7 +69,7 @@ void ryj__EFFECT__SortEffect(void)
             keys[i] = 0.0f;
         }
     }
-    func_001dd568(nodes, keys, 0, D_00352ae8 - 1);
+    ryj__qsort_effect(nodes, keys, 0, D_00352ae8 - 1);
     D_00352ae0.head = 0;
     D_00352ae0.tail = 0;
     for (i = 0; i < D_00352ae8; i++) {

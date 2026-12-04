@@ -1,4 +1,4 @@
-// func_001c51d8: spawner. Picks 3 distinct slots with the 0x10dcd LCG, then spawns one node per point.
+// YS__CROWD_M_EX760__Create: spawner. Picks 3 distinct slots with the 0x10dcd LCG, then spawns one node per point.
 // Notes: loop 1 uses the global seed directly (the libcall division lets loop.c keep it in a register);
 // the in-loop locals (one, mul, inv, spread, base, e) are what loop.c hoists; lo is set before the
 // unsigned-to-float branch so it stays in the loop.
@@ -44,21 +44,21 @@ extern u8 D_01d497c0[];
 extern u8 D_01d497d0[];
 extern u8 D_01d497e0[];
 void func_001c2858(Iter1c51d8*, V1c51d8*, u8*, s32);
-Grp1c51d8* func_001dba18(void*);
-s32 func_001c28f8(Iter1c51d8*, V1c51d8*, s32);
-void func_001a7610(V1c51d8*, V1c51d8*, s32, f32, f32);
+Grp1c51d8* YS__CROWDOBJ__Search(void*);
+s32 YS__MASSOBJ__APPEAR_ITER__exec(Iter1c51d8*, V1c51d8*, s32);
+void YS__BG__GetGroundPos(V1c51d8*, V1c51d8*, s32, f32, f32);
 f32 func_002f8870(f32);
-Node1c51d8* func_001db888(u8*, s32, void*);
+Node1c51d8* YS__SIZEBLOCK__alloc(u8*, s32, void*);
 void func_001dbc58(Node1c51d8*, u8*, V1c51d8*, u8*);
 void func_001c6310(Node1c51d8*);
-Grp1c51d8* func_001c51d8(void* area, V1c51d8* pos)
+Grp1c51d8* YS__CROWD_M_EX760__Create(void* area, V1c51d8* pos)
 {
     Iter1c51d8 it;
     func_001c2858(&it, pos, D_01d497c0, 30);
     Bits1c51d8 used;
     Bits1c51d8* ub = &used;
     Grp1c51d8* g;
-    g = func_001dba18(area);
+    g = YS__CROWDOBJ__Search(area);
     if (!g) {
         g = new Grp1c51d8(area);
         D_01d498a4 = 0;
@@ -85,8 +85,8 @@ Grp1c51d8* func_001c51d8(void* area, V1c51d8* pos)
     f32 range = 10.0f;
     u8* pool = g->pool;
     V1c51d8 out;
-    for (k = 0; func_001c28f8(&it, &out, 1); k++) {
-        func_001a7610(&out, &out, 4, 1000.0f, 200.0f);
+    for (k = 0; YS__MASSOBJ__APPEAR_ITER__exec(&it, &out, 1); k++) {
+        YS__BG__GetGroundPos(&out, &out, 4, 1000.0f, 200.0f);
         if (func_002f8870(pos->y - out.y) <= range) {
             u8* tbl;
             if (ub->test(k)) {
@@ -105,7 +105,7 @@ Grp1c51d8* func_001c51d8(void* area, V1c51d8* pos)
                 out.y -= 115.2f;
                 tbl = D_01d497d0;
             }
-            Node1c51d8* n = func_001db888(pool + 20, 96, __builtin_return_address(0));
+            Node1c51d8* n = YS__SIZEBLOCK__alloc(pool + 20, 96, __builtin_return_address(0));
             func_001dbc58(n, pool, &out, tbl);
             n->slot = D_00351cc0;
             D_01d498a4++;

@@ -31,12 +31,12 @@ struct NoTail { ~NoTail() {} };
 extern "C" {
 extern u32 D_0034d850[];
 void YS__SHEET__Free(void*);
-void func_001b78b8(void*);  // to_105110
+void YS__OBJCLSN__free(void*);  // to_105110
 void func_002cb708(void*);
 void func_00105110(void*);
 void func_001b3098(void*);
 void func_001a9350(void*);
-void func_001a6d68(void*);
+void YS__SYSRC__dtor(void*);
 void func_00187b90(void*);
 void func_0017eb98(void*);
 void func_001ddd88(void*);
@@ -113,7 +113,7 @@ u8* YS__BTLOBJ__Each(u8*);
 QWord* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 void func_001991a8(s32, u32);
 
-void func_0019b180(u8* p);  // 0x0019b180: definition moved into src/anon/unit_00199688.cpp
+void YS__UNIT_GROUP__exec_battle(u8* p);  // 0x0019b180: definition moved into src/anon/unit_00199688.cpp
 
 u32* func_00177860(void);
 s32 YS__COMMAND_SLOT__GetStatus(void*, void*, s32);
@@ -126,7 +126,7 @@ f32 YS__ACTION_JUMP__calc_movement_y(void*, void*);
 Vec4 kn__MotionPrototype0__calcLimitValue(f32, f32);
 s32 YS__MOTION__is_in_loop(void*);
 
-Vec4 func_001a0a48(void* a, u8* o);  // 0x001a0a48: definition moved into src/anon/unit_0019fb70.cpp
+Vec4 YS__ACTION_DUSKJUMP__calc_movement(void* a, u8* o);  // 0x001a0a48: definition moved into src/anon/unit_0019fb70.cpp
 
 struct Rgba8 { s8 r, g, b, a; };
 extern Rgba8 D_0036da98;
@@ -161,7 +161,7 @@ struct Fl40 { u32 on:1; u32 rest:31; };
 
 struct Trig { f32 x, y, z; u8 pad[8]; u8 cnt; u8 pad2[2]; u8 flag; u8 pad3[68]; s32* ref; };
 void* func_0016e920(s32);
-u8* func_001dba18(void*);
+u8* YS__CROWDOBJ__Search(void*);
 Trig* func_001c16f0(void*, Trig*);
 
 // Bump the counter of every trigger whose XZ position lies inside box.
@@ -187,23 +187,23 @@ static inline Vec4 xform(const void* m, const Vec4& v) {
 struct XBox { u8 pad[16]; f32 m[16]; f32 ex, ey, ez; };
 
 // Is point inside the box's local half-extents after transforming by its matrix?
-bool func_001db298(XBox* p, const Vec4* in);  // 0x001db298: definition moved into src/anon/unit_001d9d00.cpp
+bool YS__ZONE_BOX__is_in(XBox* p, const Vec4* in);  // 0x001db298: definition moved into src/anon/unit_001d9d00.cpp
 
 extern s32 D_01d9eab4;
 extern s32 D_01d9ea9c;
 extern u8* D_01d9e6e0;
 void func_001f5f10();
-s32 func_00222568(void);  // vu_const_5f_d
-void func_0021ee48(void*, void*, void (*)(), void*, s32, u32, u32);
+s32 KeVu0RndI(void);  // vu_const_5f_d
+void KeBornRnd2(void*, void*, void (*)(), void*, s32, u32, u32);
 
-void func_001f6030(u8* p, u8* e, u8* c);  // 0x001f6030: definition moved into src/anon/unit_001f5978.cpp
+void pppKeBornRnd3(u8* p, u8* e, u8* c);  // 0x001f6030: definition moved into src/anon/unit_001f5978.cpp
 
 extern f32 D_00354bd0[3];
 extern f32 D_00354bc0[3];
 void func_0021ebe8(void*, s32*);
 
 // Radians -> 16-bit angle units (32768 per pi).
-void func_00201208(u8* p, u8* c);  // 0x00201208: definition moved into src/anon/unit_00200578.cpp
+void pppRyjMatrixWorldYZXCon(u8* p, u8* c);  // 0x00201208: definition moved into src/anon/unit_00200578.cpp
 
 s32 sa__EVENT__checkStart(s32);
 u8* func_00227d10(s32);
@@ -226,10 +226,10 @@ extern void* D_0035ee38;
 s32 func_00139d78(void*);
 s32 func_0028acc8(void*);
 void func_0028abe0(void*);
-void func_00250928(void);
+void lmmu_leave_new_marks(void);
 void func_0028ce38(void);
 
-void func_0024fe30(void);  // 0x0024fe30: definition moved into src/anon/unit_0024fbd0.cpp
+void lmmu_leave_all(void);  // 0x0024fe30: definition moved into src/anon/unit_0024fbd0.cpp
 
 u8* func_00257770(void);
 extern void* D_0035f01c;
@@ -243,7 +243,7 @@ u8 func_00262e30(void);  // 0x00262e30: definition moved into src/anon/unit_0025
 
 void func_00139510(void*);
 s32 func_0027e920(void);
-void func_0027e770(void);
+void Tz__SimpleStat__Leave(void);
 // Tz CmItem LeaveHelp
 void LeaveHelp(void*) asm("_ZN2Tz6CmItem9LeaveHelpEv");
 void LeaveHelp(void*);  // 0x00262ff8: definition moved into src/anon/unit_0025f6b8.cpp
@@ -305,7 +305,7 @@ void CreateFadeObject(u8*, s32, s32, s32, s32, s32, s32, s32) asm("_ZN2Tz5Pause1
 struct Flags236 { u8 pad[236]; u32 bits[42]; };
 extern Flags236* D_0035f610;
 Flags236* func_002a9d68(void);
-u8* func_001a82b0(u8*);
+u8* YS__TREASURE__TABLE__Each(u8*);
 void* Tz__Jiminy__AreaWorld2JmWorld(u8);
 s32 func_002954e0(void*);
 

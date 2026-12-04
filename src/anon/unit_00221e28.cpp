@@ -35,8 +35,8 @@ typedef struct VifPkt_w2370 {
 typedef struct { u8 d[48]; } VifItem_w2370;
 typedef struct { VifPkt_w2370* pkt; u8 count; } VifOwner_w2370;
 /*TARGET 00221e28*/
-void func_00221e28(VifOwner_w2370* o) asm("func_00221e28");
-void func_00221e28(VifOwner_w2370* o) {
+void KeThBP_Init(VifOwner_w2370* o) asm("KeThBP_Init");
+void KeThBP_Init(VifOwner_w2370* o) {
     VifPkt_w2370* s = o->pkt;
     u32* t;
     s->h3e = 0;
@@ -78,8 +78,8 @@ struct Node_w1796 {
 };
 void func_00220088(Item_w1796*, u16) asm("func_00220088");
 /*TARGET 00221ed0*/
-void func_00221ed0(Node_w1796* n) asm("func_00221ed0");
-void func_00221ed0(Node_w1796* n) {
+void KeThBP_Quit(Node_w1796* n) asm("KeThBP_Quit");
+void KeThBP_Quit(Node_w1796* n) {
     u16 f = n->flags & 0x20;
     Item_w1796* it = n->items;
     s32 i = n->cnt;
@@ -114,8 +114,8 @@ u32 func_00221f98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 00221fb8 (was src/anon/auto80_199_queue.cpp)
 namespace n00221fb8 {
 /*TARGET 00221fb8*/
-void func_00221fb8(u32 a0, u32 a1, u32 a2) asm("_Z13func_00221fb8jjj");
-void func_00221fb8(u32 a0, u32 a1, u32 a2) {
+void KeThResHd_Init(u32 a0, u32 a1, u32 a2) asm("_Z14KeThResHd_Initjjj");
+void KeThResHd_Init(u32 a0, u32 a1, u32 a2) {
     a2 = a2 & 0xff;
     a1 = a1 & 0xff;
 
@@ -160,7 +160,7 @@ void func_00222018(u32 a0, u32 a1) {
         do {
             u32 s0 = s1;
             s1 = *(u32*)(s1 + 0);
-            func_00221ed0(s0);
+            KeThBP_Quit(s0);
             u32 t7 = *(u32*)(s2 + 4);
             *(u32*)(s0 + 0) = t7;
             *(u32*)(s2 + 4) = s0;
@@ -178,20 +178,20 @@ namespace n00222080 {
 // ---- 0x222080: allocates a node and links it at the head of a list ----
 u8* func_00221f98(u8*) asm("func_00221f98");
 struct Key { void* p; u8 b; };
-void func_00221e28(Key*) asm("func_00221e28");
-void func_002226b8(void*, s32) asm("func_002226b8");
+void KeThBP_Init(Key*) asm("KeThBP_Init");
+void KeVu0CopyVecXYZ(void*, s32) asm("KeVu0CopyVecXYZ");
 /*TARGET 00222080*/
 // vec3_copy
-void func_00222080(u8* list, u8* a1, s32 a2, s32 a3) asm("func_00222080");
+void KeThCp_AddBp(u8* list, u8* a1, s32 a2, s32 a3) asm("KeThCp_AddBp");
 // vec3_copy
-void func_00222080(u8* list, u8* a1, s32 a2, s32 a3) {
+void KeThCp_AddBp(u8* list, u8* a1, s32 a2, s32 a3) {
     u8* n = func_00221f98(a1);
     if (!n) return;
     Key k;
     k.p = n;
     k.b = a1[1];
     u32 fl = 256;
-    func_00221e28(&k);
+    KeThBP_Init(&k);
     *(s32*)(n + 92) = 0;
     *(s32*)(n + 48) = 0;
     u8 c = list[4];
@@ -200,8 +200,8 @@ void func_00222080(u8* list, u8* a1, s32 a2, s32 a3) {
     if (c & 8) fl |= 0x400;
     if (c & 0x20) fl |= 0x1000;
     *(u16*)(n + 62) |= fl;
-    func_002226b8(n + 64, a2);  // vec3_copy
-    func_002226b8(n + 96, a3);  // vec3_copy
+    KeVu0CopyVecXYZ(n + 64, a2);  // vec3_copy
+    KeVu0CopyVecXYZ(n + 96, a3);  // vec3_copy
     u8* h = *(u8**)list;
     if (h) *(u8**)(h + 4) = n;
     *(u8**)n = h;
@@ -250,10 +250,10 @@ struct C2221 { H2221* head; u32 a; void* b; N2221* list; u32 c; u32 d; };
 struct W2221 { u8 pad[64]; N2221* node; u32 a; u32 l; void* b; };
 void sceVu0UnitMatrix(W2221*) asm("sceVu0UnitMatrix");
 // vu_store_w_splat
-void func_002226b8(void*, u32) asm("func_002226b8");
+void KeVu0CopyVecXYZ(void*, u32) asm("KeVu0CopyVecXYZ");
 // vec3_copy
 void KeThBP_Update(W2221*) asm("KeThBP_Update");
-void func_00221ed0(N2221*) asm("func_00221ed0");
+void KeThBP_Quit(N2221*) asm("KeThBP_Quit");
 /*TARGET 00222170*/
 void KeThCp_Update(C2221* c) asm("KeThCp_Update");
 void KeThCp_Update(C2221* c)
@@ -272,8 +272,8 @@ void KeThCp_Update(C2221* c)
     N2221* n = h->first;
     while (n) {
         if (n->flags & 0x200) {
-            func_002226b8(n->m[n->sel].a, c->c);  // vec3_copy
-            func_002226b8(n->m[n->sel].a + 32, c->d);  // vec3_copy
+            KeVu0CopyVecXYZ(n->m[n->sel].a, c->c);  // vec3_copy
+            KeVu0CopyVecXYZ(n->m[n->sel].a + 32, c->d);  // vec3_copy
         }
         if (n->flags & 0x100) n->flags = fl | n->flags;
         w.node = n;
@@ -283,7 +283,7 @@ void KeThCp_Update(C2221* c)
             n = n->next;
             if (cur->next) cur->next->prev = cur->prev;
             cur->prev->next = cur->next;
-            func_00221ed0(cur);
+            KeThBP_Quit(cur);
             cur->next = c->list->prev;
             c->list->prev = cur;
         } else {
@@ -337,8 +337,8 @@ void func_002222b8(N2222b8** list, s32 a1, s32 a2, s32 a3, U2222b8* pp, u64 e, u
 // 002223e0 (was src/anon/tiny_auto80.cpp)
 namespace n002223e0 {
 /*TARGET 002223e0*/
-void func_002223e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002223e0jjjj");
-void func_002223e0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void KeThCp_Init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z11KeThCp_Initjjjj");
+void KeThCp_Init(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)a0 = 0;
     *(u8*)(a0 + 4) = 0;
 }

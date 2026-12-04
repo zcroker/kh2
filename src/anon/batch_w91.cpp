@@ -51,7 +51,7 @@ void func_00139510(void*);
 // Sets a direction vector from a yaw (degrees, relative to the current one) and resets motion.
 f32 sinf(f32);
 f32 cosf(f32);
-void func_001b2210(u8*, Vc, f32, f32);
+void YS__OBJ__prepare_hop(u8*, Vc, f32, f32);
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0010c9f8(u8* p, f32 a, f32 b, f32 c, f32 d, f32 e);  // 0x0010c9f8: definition moved into src/anon/unit_0010b978.cpp
 
@@ -111,7 +111,7 @@ void YS__PARTY__reset_combo(u8*);  // set_bytes_2820_2821
 // Replaces the lock-on effect with one for the new target.
 void func_002cb708(u8*);
 void func_00105110(u8*);
-u8* func_0019b380(u8*, u32);
+u8* YS__UNIT_GROUP__get_path_by_id(u8*, u32);
 u8* YS__UNIT__GetPathByID(u32);
 u32 YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 u8* func_002cd018(u8*, u8*, u32, f32);
@@ -121,8 +121,8 @@ u8* func_002cd018(u8*, u8*, u32, f32);
 // Mirrors this object's colour/params into its two linked records.
 union UF91 { f32 f; u32 u; };
 extern u32 D_01c6cabc;
-void wtarget_001a1840(u8* p, u32, u32, u32) asm("_Z16wtarget_001a1840jjjj");
-void wtarget_001a1840(u8* p, u32, u32, u32);  // 0x001a1840: definition moved into src/anon/unit_0019fb70.cpp
+void YS__SHEET__save(u8* p, u32, u32, u32) asm("_Z15YS__SHEET__savejjjj");
+void YS__SHEET__save(u8* p, u32, u32, u32);  // 0x001a1840: definition moved into src/anon/unit_0019fb70.cpp
 
 // --- 001a76c8
 // Tests a vertical segment through the point; on no hit, copies the point out.
@@ -132,31 +132,31 @@ u32 dk__Octree__intersectFootPrint(Seg91*);
 
 // --- 001be060
 struct E1be { s32 type; };
-u32 func_001bc9e8(E1be*);
+u32 YS__COMMAND_MENU__exec(E1be*);
 u32 func_001d48e8(u8*, u32, E1be*);
-void func_001be410(u8*);
+void YS__FIELD_COMMAND__check_shortcut(u8*);
 u32 func_001bdcd0(u8*);
 void func_001be4b0(u8*);
-void func_001bd618(u8*, s32);
-void func_001be060(u8* p);  // 0x001be060: definition moved into src/anon/unit_001bc568.cpp
+void YS__PLAYER_COMMAND__close(u8*, s32);
+void YS__FIELD_COMMAND___exec(u8* p);  // 0x001be060: definition moved into src/anon/unit_001bc568.cpp
 
 // --- 001cc9c8
-// Calls func_001ccac0 for every active entry within `r` (XZ distance) of the object.
+// Calls YS__PRIZEEFFECT__vacuum_ca for every active entry within `r` (XZ distance) of the object.
 u8* func_001c16f0(u8*, u8*);
-void func_001ccac0(u8*, u8*);
+void YS__PRIZEEFFECT__vacuum_ca(u8*, u8*);
 extern u8* D_00352050;
 // 001cc9c8: moved to src/anon/unit_001cc868.cpp
 
 // --- 001d50b8
 struct B36 { u32 w[9]; };
-u32 func_001bbb08(void);
+u32 YS__MISSION__GetCurrentId(void);
 u32* func_001ba158(void);
-void func_00199098(B36*, s32);
-u32 func_001d50b8(u8* p, B36* out);  // 0x001d50b8: definition moved into src/anon/unit_001d4f40.cpp
+void YS__SIGNAL_HOOK__GetJumper(B36*, s32);
+u32 YS__CA_SHIP__IsSkipArea(u8* p, B36* out);  // 0x001d50b8: definition moved into src/anon/unit_001d4f40.cpp
 
 // --- 001d62b0
 // Percentage roll: chance from a level table (or 100), using the game's LCG.
-u32 func_001c99b0(s32);
+u32 YS__SACRIFICE__GetFormStatus(s32);
 struct R8 { u8 a; u8 b; u8 pad[2]; s32 v; };
 R8* func_001d5b78(s32, s32);
 u8* func_00177860(u8*);
@@ -192,7 +192,7 @@ void func_0021ed18(u8*, u8*);
 static inline void vscl91(u8* m, u32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(m), "r"(s) : "memory");
 }
-void func_001ead10(u8* base, u32, u8* a2);  // 0x001ead10: definition moved into src/anon/unit_001e8ac8.cpp
+void pppMatrixZXY(u8* base, u32, u8* a2);  // 0x001ead10: definition moved into src/anon/unit_001e8ac8.cpp
 
 // --- 001f6778
 extern u32 D_01d9eab4;
@@ -201,15 +201,15 @@ extern u8* D_01d9e6e0;
 extern u8 D_001f6648[];
 struct A1f { u8 pad[4]; s16 h; u8 pad2[6]; u8 b12; u8 b13:8; u8 b14; u8 pad3; s32 w16; u32 pad4; s32 w24; };
 struct S1f { u8 pad[2]; u8 cnt:8; };
-void func_0021ee48(u8*, A1f*, u8*, S1f*, s32, u32, u32);
-void func_001f6778(u8* base, A1f* a1, u8* a2);  // 0x001f6778: definition moved into src/anon/unit_001f6298.cpp
+void KeBornRnd2(u8*, A1f*, u8*, S1f*, s32, u32, u32);
+void pppKeBornRnd5(u8* base, A1f* a1, u8* a2);  // 0x001f6778: definition moved into src/anon/unit_001f6298.cpp
 
 // --- 001fb790
 // Sets the RGBA bytes of a node from 0..255 inputs scaled by the global colour.
 extern f32 D_00354be0[];
 void sceVu0CopyVector(u8*, f32*);  // memcpy16
 void func_001fb6c8(u8*, u32, u32);
-void func_001fb790(u8* base, u8* c, u8* a2);  // 0x001fb790: definition moved into src/anon/unit_001fb350.cpp
+void pppKeLnsClmTDraw(u8* base, u8* c, u8* a2);  // 0x001fb790: definition moved into src/anon/unit_001fb350.cpp
 
 // --- 001fcd70
 extern u8 D_01dad890[];
@@ -219,7 +219,7 @@ extern u8 D_01d9e8c0[];
 void sceVu0MulMatrix(u8*, u8*, u8*);
 void sceVu0ScaleVector(u8*, u8*, f32);  // vec_scale_by_f12
 void sceVu0ApplyMatrix(u8*, u8*, u8*);
-void func_001fcd70(void);  // 0x001fcd70: definition moved into src/anon/unit_001fcd70.cpp
+void pppKeDMatPht(void);  // 0x001fcd70: definition moved into src/anon/unit_001fcd70.cpp
 
 // --- 0024a270
 s32 func_00287bc0(void);
@@ -227,14 +227,14 @@ void Tz__MenuBase__SaveMode(void);  // copy_globals_3words
 u32 func_00287db0(void);
 u32 func_0028acc8(u32);
 void func_001039f8(void);
-void func_0024a348(void);
-void func_0024a4d0(void);
+void Tz__TRTE__CtrlTop(void);
+void trte_ctrl_sel(void);
 extern u32 D_0035ed70;
 extern u32 D_0035ed74;
 extern u8* D_0035ed78;
 extern u8* D_0035ed7c;
 extern u8* D_0035ed80;
-u32 func_0024a270(void);  // 0x0024a270: definition moved into src/anon/unit_00249ef0.cpp
+u32 Tz__TRTE__Control(void);  // 0x0024a270: definition moved into src/anon/unit_00249ef0.cpp
 
 // --- 00262588  Tz::CmItem::LeaveStock
 u8* cmtop_list_buffer(void) asm("_ZN2Tz5CmTop13GetListBufferEv");
@@ -260,7 +260,7 @@ void func_0027aed8(u32, s32*, s32*);
 u32 func_00281140(u32, s32);
 u32 func_00192048(u32);
 extern s16* D_0035f230;
-u32 func_0027b5d0(void);  // 0x0027b5d0: definition moved into src/anon/unit_0027a6d8.cpp
+u32 Tz__CmAbility__GetTopSelMessage(void);  // 0x0027b5d0: definition moved into src/anon/unit_0027a6d8.cpp
 
 // --- 00290198
 extern u8* D_00347f80;
@@ -306,13 +306,13 @@ void Tz__JmDiagram__SetCharaName(void);  // 0x002a17e8: definition moved into sr
 // --- 002ab540
 static inline bool tbit91(u32* a, u32 i) { return (a[i >> 5] & (1 << (i & 31))) != 0; }
 extern u8* D_0035f610;
-u8* func_001a82b0(u8*);
+u8* YS__TREASURE__TABLE__Each(u8*);
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8);
 u32 Tz__JmNewInfo__isTreasureNew(s32 who);  // 0x002ab540: definition moved into src/anon/unit_002a99c8.cpp
 
 // --- 002ac800
 u8* func_002a9d68(void);
-u8* func_001d9e30(u8*);  // record_range_check_or_first
+u8* YS__JIGSAW__Each(u8*);  // record_range_check_or_first
 u32 func_002ac800(s32 who);  // 0x002ac800: definition moved into src/anon/unit_002a99c8.cpp
 
 // --- 002ba630

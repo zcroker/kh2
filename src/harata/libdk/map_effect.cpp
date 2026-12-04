@@ -20,9 +20,9 @@ u64 D_0034c710 asm("D_0034c710");  // visible groups, one bit each
 extern "C" {
 void ryj__PAX__start_group(void*, s32, s32, s32, s32, s32);
 void func_0015c4a0(u32);
-void func_001de3d8(void*, u32);
+void ryj__PAX__kill_group(void*, u32);
 void func_0015c450(u32);
-u8* func_001de4b0(void*, s32, u8*);
+u8* ryj__PAX__each_group(void*, s32, u8*);
 s32 func_001dc9e0(u8*) asm("_ZN3ryj6EFFECT9is_activeEv");
 void func_001dc698(u8*, s32);
 void func_001431c0(void);
@@ -49,7 +49,7 @@ void func_0015f298(void)
     func_00161228();
     if (D_0034c70c != 1) return;
     for (s32 i = 0; i < 64; i++) {
-        while ((o = func_001de4b0(&D_0034c6f0, i, o))) {
+        while ((o = ryj__PAX__each_group(&D_0034c6f0, i, o))) {
             if (func_001dc9e0(o)) func_001dc698(o, 0);
         }
     }
@@ -62,7 +62,7 @@ void func_0015f340(void)
     func_00161238();
     if (D_0034c70c != 1) return;
     for (s32 i = 0; i < 64; i++) {
-        while ((o = func_001de4b0(&D_0034c6f0, i, o))) {
+        while ((o = ryj__PAX__each_group(&D_0034c6f0, i, o))) {
             if (func_001dc9e0(o)) func_001dc698(o, 1);
         }
     }
@@ -86,7 +86,7 @@ void func_0015f4a0(void)
         u64 bit = (u64)1 << i;
         if (!(D_0034c710 & bit)) continue;
         func_0015c4a0(i);
-        if (D_0034c70c == 1) func_001de3d8(&D_0034c6f0, i);
+        if (D_0034c70c == 1) ryj__PAX__kill_group(&D_0034c6f0, i);
     }
 }
 
@@ -103,7 +103,7 @@ void func_0015f548(void)
     if (D_0034c70c == 1) {
         s32 j;
         for (j = 0; j < 64; j++) {
-            while ((p = func_001de4b0(&D_0034c6f0, j, p)) != 0) {
+            while ((p = ryj__PAX__each_group(&D_0034c6f0, j, p)) != 0) {
                 if (func_001dc9e0(p)) func_001dcc48(p);
             }
         }
@@ -123,7 +123,7 @@ void dk__Map__noDrawAll(void)
     if (D_0034c70c == 1) {
         s32 j;
         for (j = 0; j < 64; j++) {
-            while ((p = func_001de4b0(&D_0034c6f0, j, p)) != 0) {
+            while ((p = ryj__PAX__each_group(&D_0034c6f0, j, p)) != 0) {
                 if (func_001dc9e0(p)) func_001dcc30(p);
             }
         }

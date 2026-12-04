@@ -7,7 +7,7 @@ void* func_001a8bd0(s32);
 s32 func_001a8bf8(void*, s32);  // get_bits5_at
 u8* func_001a8b28(void);  // get_data_1c7cc10
 u8* YS__FRIEND__AppearNearPlayer(u16, s32, f32, f32, f32);
-void func_001ad990(u8*, f32, f32, f32);
+void YS__FADE__start(u8*, f32, f32, f32);
 
 s32 func_00289380(void*);
 s32 func_00289310(void*);
@@ -53,7 +53,7 @@ u8* kn__getProjection(s32);  // buffer_get_256
 void kn__Projection__setFOV(u8*, u8*, f32);
 
 // Member lookup: find slot of id a0 in party (1..2), spawn its object, start its fade unless flagged.
-u8* func_001c9c78(s32 a0);  // 0x001c9c78: definition moved into src/yasui/libys/sacrifice.cpp
+u8* YS__SACRIFICE__Return(s32 a0);  // 0x001c9c78: definition moved into src/yasui/libys/sacrifice.cpp
 
 // Landing-menu cursor update: switch on select result; confirm copies 10-byte entry then exits.
 void func_002c3c90(u8* a0);  // 0x002c3c90: definition moved into src/anon/unit_002c3c90.cpp

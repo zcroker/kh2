@@ -16,7 +16,7 @@ void func_0014a4b0(void);
 s32 func_00103570(void);
 void func_0023fd40(s32);
 void func_00240b90(s32);
-void func_00233ce0(void);
+void YI__MCARD__Init(void);
 void func_00287b18(s32, s32);
 void func_0028d068(s32, s32);
 void* func_00288be8(u32);

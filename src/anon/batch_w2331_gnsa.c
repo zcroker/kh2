@@ -35,4 +35,4 @@ void func_00222f88(Req1fa2b0*);
 s32 func_002231b8(Req1fa2b0*);
 void func_0020e7a8(u32, u32, s32, s32);
 void func_0020e858(u32, u32, s32, s32);
-void func_001fa2b0(u8* base, Ent1fa2b0* e, Ctx1fa2b0* c);  // 0x001fa2b0: definition moved into src/anon/unit_001fa1b8.cpp
+void pppKeShpDttDraw(u8* base, Ent1fa2b0* e, Ctx1fa2b0* c);  // 0x001fa2b0: definition moved into src/anon/unit_001fa1b8.cpp

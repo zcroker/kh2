@@ -36,15 +36,15 @@ u32 call4_209(u8* a, u32 b, u32 c, u32 d) asm("_Z16u_call4_001a8450jjjj");
 // --- 001db250
 extern u8* D_0034e948;
 extern void func_0017d0e8(void* out, f32 f);
-extern void func_0019c778(void* a, void* b);
-void func_001db250(u8* a);  // 0x001db250: definition moved into src/anon/unit_001d9d00.cpp
+extern void YS__OBJ__is_jump_area(void* a, void* b);
+void YS__ZONE__is_jump(u8* a);  // 0x001db250: definition moved into src/anon/unit_001d9d00.cpp
 
 // --- 002376d8
 void func_002376d8(u8* a, s32 b);  // 0x002376d8: definition moved into src/anon/unit_00237068.cpp
 
 // --- 00242b88
 extern u8* func_001058e8(void);
-void func_00242b88(u8 a);  // 0x00242b88: definition moved into src/anon/unit_00242478.cpp
+void Tz__Config__SetCameraAuto(u8 a);  // 0x00242b88: definition moved into src/anon/unit_00242478.cpp
 
 // --- 00281cf0
 extern void func_00281b30(u32);

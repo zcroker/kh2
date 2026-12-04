@@ -57,8 +57,8 @@ void func_00222aa8(s32 a, s32 b, u8* p, f32 x) asm("func_00222aa8");
 void func_0020e7a8(u8* p, s32 a, s32 b, s32 c) asm("func_0020e7a8");
 void func_00222d40(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, s32 b) asm("func_00222d40");
 /*TARGET 001f7180*/
-void func_001f7180(u8* o, F7Req* r, F7Ctx* c) asm("func_001f7180");
-void func_001f7180(u8* o, F7Req* r, F7Ctx* c)
+void pppKeMdlTfdDraw(u8* o, F7Req* r, F7Ctx* c) asm("pppKeMdlTfdDraw");
+void pppKeMdlTfdDraw(u8* o, F7Req* r, F7Ctx* c)
 {
     F7Mot* m = (F7Mot*)(o + c->idx->f8 + 160);
     if (D_01d9ea9c == 0 && !(D_01d9e6e0->st & 0xff0000ff00ULL)) {
@@ -140,8 +140,8 @@ void func_00222aa8(s32 a, s32 b, u8* p, f32 x) asm("func_00222aa8");
 void func_0020e7a8(u8* p, s32 a, s32 b, s32 c) asm("func_0020e7a8");
 void func_00222d40(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, s32 b) asm("func_00222d40");
 /*TARGET 001f7398*/
-void func_001f7398(u8* o, Req1f7398* r, Ctx1f7398* c) asm("func_001f7398");
-void func_001f7398(u8* o, Req1f7398* r, Ctx1f7398* c)
+void pppKeMdlTfdUvDraw(u8* o, Req1f7398* r, Ctx1f7398* c) asm("pppKeMdlTfdUvDraw");
+void pppKeMdlTfdUvDraw(u8* o, Req1f7398* r, Ctx1f7398* c)
 {
     Mot1f7398* m = (Mot1f7398*)(o + c->idx->f8 + 160);
     if (D_01d9ea9c == 0 && !(D_01d9e6e0_x13984->st & 0xff0000ff00ULL)) {
@@ -214,8 +214,8 @@ void func_00222aa8(s32 a, s32 b, u8* p, f32 x) asm("func_00222aa8");
 void func_0020e7a8(u8* p, s32 a, s32 b, s32 c) asm("func_0020e7a8");
 void func_00222d40(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, s32 b) asm("func_00222d40");
 /*TARGET 001f7660*/
-void func_001f7660(u8* o, F7Req* r, F7Ctx* c) asm("func_001f7660");
-void func_001f7660(u8* o, F7Req* r, F7Ctx* c)
+void pppKeMdlTfd2Draw(u8* o, F7Req* r, F7Ctx* c) asm("pppKeMdlTfd2Draw");
+void pppKeMdlTfd2Draw(u8* o, F7Req* r, F7Ctx* c)
 {
     F7Mot* m = (F7Mot*)(o + c->idx->f8 + 160);
     if (D_01d9ea9c == 0 && !(D_01d9e6e0->st & 0xff0000ff00ULL)) {
@@ -295,8 +295,8 @@ void func_00222aa8(s32 a, s32 b, u8* p, f32 x) asm("func_00222aa8");
 void func_0020e7a8(u8* p, s32 a, s32 b, s32 c) asm("func_0020e7a8");
 void func_00222d40(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, s32 b) asm("func_00222d40");
 /*TARGET 001f7878*/
-void func_001f7878(u8* o, Req1f7878* r, Ctx1f7878* c) asm("func_001f7878");
-void func_001f7878(u8* o, Req1f7878* r, Ctx1f7878* c)
+void pppKeMdlTfdUv2Draw(u8* o, Req1f7878* r, Ctx1f7878* c) asm("pppKeMdlTfdUv2Draw");
+void pppKeMdlTfdUv2Draw(u8* o, Req1f7878* r, Ctx1f7878* c)
 {
     Mot1f7878* m = (Mot1f7878*)(o + c->idx->f8 + 160);
     if (D_01d9ea9c == 0 && !(D_01d9e6e0_x14045->st & 0xff0000ff00ULL)) {

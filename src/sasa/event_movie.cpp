@@ -11,7 +11,7 @@ s32 func_002ef7b8(void);
 s32 func_0014a1f0(void);
 void func_00102448(u32, s32);
 void func_0022d6d8(void);
-void func_001ddb58(void);
+void ryj__EFFECT__StopTask(void);
 void dk__Octree__setSkipAll(void);
 void func_001024a8(u32, s32);
 s32 func_002ef7a0(s32, void*);
@@ -24,7 +24,7 @@ void func_0014aa58(u32, s32, s32);
 void func_0014aa80(u32, s32, s32);
 void func_002ef708(void);
 void dk__LoopDemo__reset(void);
-void func_001ddb68(void);
+void ryj__EFFECT__StartTask(void);
 s32 sa__EVENT__checkStart(s32);
 s32 sa__EVENT__isJumpMode(s32);
 void func_00226ed0(void);
@@ -54,7 +54,7 @@ void func_0022ba08(u32 a0, u32 a1) {
         func_00102448(a1, 0);
     }
     func_0022d6d8();
-    func_001ddb58();
+    ryj__EFFECT__StopTask();
     dk__Octree__setSkipAll();
 }
 
@@ -86,7 +86,7 @@ void func_0022ba88(u32 a0) {
 
 s32 func_0022bb38(void) { return func_002ef7a0(5, 0) == 5; }
 
-void func_0022bb60(void* p) {
+void sa__EVENT__movie_end(void* p) {
     if (p && func_002ef7b8()) {
         func_0014aa58(func_0014abd8(), 0, 0);
         func_002ef7a0(2, p);
@@ -97,7 +97,7 @@ void func_0022bbc8() {
     if (func_002ef7b8() != 0) {
         func_002ef708();
         dk__LoopDemo__reset();
-        func_001ddb68();
+        ryj__EFFECT__StartTask();
     }
 }
 

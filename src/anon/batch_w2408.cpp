@@ -21,7 +21,7 @@ extern u32 D_00373de8;
 extern s32 D_00373df4;
 extern s32 D_00373df8;
 
-void func_0027b248(s32 arg0);  // 0x0027b248: definition moved into src/anon/unit_0027a6d8.cpp
+void Tz__CmAbility__UpdateGauge(s32 arg0);  // 0x0027b248: definition moved into src/anon/unit_0027a6d8.cpp
 
 struct W2408Name { u8 c[16]; };
 struct W2408Rec { u16 h0; u16 h2; };

@@ -101,7 +101,7 @@ void func_0022beb0(u8* self) {
     }
 }
 
-void func_0022c1f8(Obj* self, void* a1, u8* a2);
+void sa__ROUND_NUMBER__create(Obj* self, void* a1, u8* a2);
 
 void sa__EVENT__set_bin_countdown(Arg8* arg) {
     s32 n;
@@ -150,7 +150,7 @@ void sa__EVENT__set_bin_countdown(Arg8* arg) {
             func_00239700(e->m);
             e++;
         }
-        func_0022c1f8((Obj*)q, (void*)D_0035de6c, (u8*)p);
+        sa__ROUND_NUMBER__create((Obj*)q, (void*)D_0035de6c, (u8*)p);
     }
 }
 
@@ -180,7 +180,7 @@ void sa__EVENT__last_countdown(void) {
     func_0022bda0(v, mode, 0);
 }
 
-void func_0022c1f8(Obj* self, void* a1, u8* a2) {
+void sa__ROUND_NUMBER__create(Obj* self, void* a1, u8* a2) {
     s32 buf[3];
     s32 x, y;
     s32 i;

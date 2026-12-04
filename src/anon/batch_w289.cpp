@@ -55,8 +55,8 @@ struct GObj { s32 count; GEnt e[256]; GRow rows[8]; };
 struct GInfo { u16 h0; u8 b2; u8 b3; u16 h4; };
 struct GItem { u32 f0, f4, f8; };
 extern char D_003741e8[];
-GInfo* func_001a80c8(u32);  // table24_find_by_id
-u32 func_001a3820(u32);
+GInfo* YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
+u32 YS__ITEM__GetCommand(u32);
 GItem* YS__COMMAND_ELEM__Get(u32);
 s32 func_001a6598(u32);
 void func_00259570(u32, char*, s32, s32);

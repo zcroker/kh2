@@ -64,7 +64,7 @@ struct Ob {
 };
 extern Cfg* D_00352130 asm("D_00352130");
 s32 func_001c90f0(void) asm("func_001c90f0");
-void func_001c9110(void*, Ob*) asm("func_001c9110");
+void YS__ACTION_LKDASH__check_cancel(void*, Ob*) asm("YS__ACTION_LKDASH__check_cancel");
 void func_0017f540(void*, s32, f32, f32) asm("func_0017f540");
 void func_0017f5e0(void*, s32, s32, f32, f32) asm("func_0017f5e0");
 void func_0016bd60(Ob*, s32) asm("func_0016bd60");
@@ -106,7 +106,7 @@ void YS__ACTION_LKDASH__control(void* x, Ob* o)
             return;
         }
     }
-    func_001c9110(x, o);
+    YS__ACTION_LKDASH__check_cancel(x, o);
 }
 }  // namespace n001c92a0
 

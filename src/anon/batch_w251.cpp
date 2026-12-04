@@ -31,6 +31,6 @@ f32 func_00191c20(void);
 f32 func_00191c40(void);
 f32 YS__TARGET__get_dist(void*, JV*);
 void YS__LOCKON__release(JA*);
-void func_0019cd40(JA* a);  // 0x0019cd40: definition moved into src/anon/unit_0019ba60.cpp
+void YS__LOCKON__check_release(JA* a);  // 0x0019cd40: definition moved into src/anon/unit_0019ba60.cpp
 
 }

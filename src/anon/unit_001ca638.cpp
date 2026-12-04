@@ -6,7 +6,7 @@
 
 // ---- 001ca638 gap: C2 copy of the constructor at 0x1ca678
 namespace n001ca638 {
-u32 func_001a4db0(u32, u32, u32, u32) asm("_Z13func_001a4db0jjjj");
+u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 D_00351f78 asm("D_00351f78");
 u32 func_001ca638(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001ca638");
 extern u32 D_00351f68 asm("D_00351f68");
@@ -15,7 +15,7 @@ u32 func_001ca638(u32 a0, u32 a1, u32 a2, u32 a3) {
     r6 = (u32)((s32)0u + (256));
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
-    r2 = func_001a4db0(r4, r5, r6, r7);
+    r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&D_00351f78;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     D_00351f68 = r16;
@@ -25,7 +25,7 @@ u32 func_001ca638(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001ca678 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n001ca678 {
-u32 func_001a4db0(u32, u32, u32, u32) asm("_Z13func_001a4db0jjjj");
+u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 D_00351f78 asm("D_00351f78");
 u32 func_001ca678(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001ca678jjjj");
 extern u32 D_00351f68 asm("D_00351f68");
@@ -34,7 +34,7 @@ u32 func_001ca678(u32 a0, u32 a1, u32 a2, u32 a3) {
     r6 = (u32)((s32)0u + (256));
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
-    r2 = func_001a4db0(r4, r5, r6, r7);
+    r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&D_00351f78;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     D_00351f68 = r16;

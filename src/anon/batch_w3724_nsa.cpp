@@ -22,8 +22,8 @@ extern s32 D_0035f628;
 extern s32 D_0035f62c;
 Tbl* func_00294000(s32);
 Flags* func_002a9d68(void);
-Ent* func_001d9e30(Ent*);
-s32 func_001d9d48(Ent*);
+Ent* YS__JIGSAW__Each(Ent*);
+s32 YS__JIGSAW__is_get(Ent*);
 s32 func_002b3ac8(s32);
 }
 static inline s32 T1(u8 a, u8 b) { return D_0035f624[a].Test(b); }

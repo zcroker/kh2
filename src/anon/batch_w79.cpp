@@ -105,7 +105,7 @@ s32 YS__MISSION__IsActivate2d(void);
 void func_0015b2d0(void);
 void dk__COMMAND_DRAW__setBGskip(void);
 void func_00192290(u8, s32);
-void func_001ac778(void);
+void YS__WINDOW__Init(void);
 void func_001b8348(void);
 void func_0016c750(u32);
 void YS__TARGET__Init(void);
@@ -113,19 +113,19 @@ void func_001b9230(void);
 void func_0017dec0(void);
 void YS__ENEMY__Init(void);
 void func_001aeae0(void);
-void func_00196a40(void);
+void YS__UNITSCRIPT__Init(void);
 void func_001a0bc0(void);
 void YS__ATTACK__Init(void);
-void func_001a5f50(void);
-void func_00199548(void);
-void func_001a6a10(void);
-void func_001b14d8(void);
+void YS__MAGIC__Init(void);
+void YS__SIGNAL__Init(void);
+void YS__TEAMWORK__Init(void);
+void YS__LIGHT__Init(void);
 void YS__BLUR__Init(void);
 void YS__LIMIT__Init(void);
 void YS__PLAYER__AreaInit(void);
-void func_001c8a90(void);
+void YS__SUMMON__Init(void);
 void func_001d3b60(void);
-void func_001d5a48(void);
+void YS__EVENT_SKIP__ResetSkipFlag(void);
 void func_001a3a88(void);
 void func_001ba718(void);
 void YS__PRIZE__Init(void);
@@ -138,8 +138,8 @@ void func_0018c438(void*);
 s32 func_0019b308(void*);
 void YS__NPC__RTN_ACTION__lot(void*, Q16*, u32, s32, s32, f32, f32);
 extern s32 D_0035037c;
-s32 func_00197028(s32);
-void func_00196e00(void*);
+s32 YS__EVENT__exec(s32);
+void YS__EVENT__dtor(void*);
 void func_00105110(void*);
 extern s32 D_01c61b40;
 s32 func_001991a8(s32, s32);
@@ -207,7 +207,7 @@ extern u8 D_00347f98[];
 extern u8 D_00347e60[];
 void func_0031a838(void*);
 void func_00239700(void*);
-void func_00228ab0(void*);
+void sa__MUSICAL_GAUGE3__create(void*);
 extern u8 D_0035e340[];
 extern u8 D_00347e80[];
 void func_002361a0(void*);
@@ -241,7 +241,7 @@ struct T294* func_00294000(s32);
 s32 func_002941a8(void*);
 s32 func_00276c18(void);
 void* YS__OBJ__search_collision(u32, s32, s32);
-void func_001ad990(void*, f32, f32, f32);
+void YS__FADE__start(void*, f32, f32, f32);
 extern struct KG* D_01d9e6e4;
 union FH { f32 f; s16 h; };
 void sceVu0ApplyMatrix(union FH*, void*, union FH*);
@@ -309,15 +309,15 @@ void func_00169210(void);  // 0x00169210: definition moved into src/anon/unit_00
 
 void YS__NPC__check_in_zone(u8* p);  // 0x0018b7f8: definition moved into src/yasui/libys/npc.cpp
 
-void func_00197a00(void* a);  // 0x00197a00: definition moved into src/anon/unit_00195d00.cpp
+void YS__EVENT__ExecTask(void* a);  // 0x00197a00: definition moved into src/anon/unit_00195d00.cpp
 
 // 001a52a8: moved to src/anon/unit_001a4db0.cpp
 
 void func_001ae4c0(u32 a, u32 b, void* c);  // 0x001ae4c0: definition moved into src/anon/unit_001ada38.cpp
 
-void func_00244b38(void);  // 0x00244b38: definition moved into src/anon/unit_00242478.cpp
+void Tz__HEFT__UpdateScore(void);  // 0x00244b38: definition moved into src/anon/unit_00242478.cpp
 
-void func_0027c2f8(void);  // 0x0027c2f8: definition moved into src/anon/unit_0027a6d8.cpp
+void Tz__CmAbility__AdjustInitCurPos(void);  // 0x0027c2f8: definition moved into src/anon/unit_0027a6d8.cpp
 
 void func_002c5c50(void* a, u32* b);  // 0x002c5c50: definition moved into src/anon/unit_002c53c8.cpp
 
@@ -333,7 +333,7 @@ Q16* YS__ATTACK__get_dir(Q16* out, u8* o, void* a);  // 0x0018d840: definition m
 
 // 0017fe10: moved to src/yasui/libys/motion.cpp
 
-void func_001c2f90(struct S1c2* p, u32 a);  // 0x001c2f90: definition moved into src/anon/unit_001c2b58.cpp
+void YS__ABILITY__init(struct S1c2* p, u32 a);  // 0x001c2f90: definition moved into src/anon/unit_001c2b58.cpp
 
 void sa__MUSICAL_GAUGE3__init(void);  // 00228e58: moved to src/anon/unit_00228618.cpp (linked unit)
 
@@ -354,7 +354,7 @@ s32 func_002952f8(s32 id);  // 0x002952f8: definition moved into src/anon/unit_0
 
 // 001b0798: moved to src/yasui/libys/lookat.cpp
 
-void func_001e9c28(u8* base, u8* a1, u8* a2);  // 0x001e9c28: definition moved into src/anon/unit_001e8ac8.cpp
+void pppVertexAttend(u8* base, u8* a1, u8* a2);  // 0x001e9c28: definition moved into src/anon/unit_001e8ac8.cpp
 
 }
 

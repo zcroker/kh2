@@ -45,20 +45,20 @@ void func_0016c7d8(void*);
 void ryj__PAX__ensure(void*);
 void func_001b1c10(void*, f32);
 void func_0016c640(s32);
-void func_001d4570(void*, void*);
+void YS__LIMIT_TABLE__update_score(void*, void*);
 void func_00170950(void*);
 s32 func_001b5858(void*);
 s32 func_001b5cb8(void*);
 void func_001c8d98(void*, s32);
 void YS__MISSION_GAUGE__destroy(void*);
-void func_001d2048(void*);
+void YS__COMBOCOUNTER__dtor(void*);
 void func_001b0188(void*);
 void func_001ddd88(void*);
 
 void func_001b4f40(u8* p);  // 0x001b4f40: definition moved into src/anon/unit_001b2780.cpp
 s32 YS__OBJ__is_heavy(void*);
 f32 func_0016a0a0(void*);
-void func_001b7958(void*, V7b*);  // add_vec_to_records
+void YS__OBJCLSN__make_space(void*, V7b*);  // add_vec_to_records
 void YS__OBJCLSN__avoid(u8* a, u8* b, V7b* src, V7b* dst);  // 0x001b7b10: definition moved into src/anon/unit_001b6a50.cpp
 s32 func_001bfca0(void*);
 void func_001991a8(s32, s32);
@@ -68,7 +68,7 @@ void func_0016bd60(void*, s32);
 void* func_0016a070(void*);
 void* YS__ITEM__WhereGet(void*, void*, s32);
 void YS__ITEM__Get(void*, void*, s32);
-void func_001bf378(u8* p, u8* t);  // 0x001bf378: definition moved into src/anon/unit_001bc568.cpp
+void YS__PRIZEBOX__get(u8* p, u8* t);  // 0x001bf378: definition moved into src/anon/unit_001bc568.cpp
 extern u8* D_00347f80;
 extern u8 D_0035e190;
 extern u8 D_00347f98;
@@ -79,7 +79,7 @@ extern u8 D_0035dfe8;
 void func_0031a838(void*);
 void func_00239700(void*);
 void* func_00224930(void);
-void func_002294c8(void*, s32, void*, void*);
+void sa__MUSICAL_SCORE__create(void*, s32, void*, void*);
 typedef u8* (*AF)(void*, s32, s32);
 static inline u8* alloc(s32 n) {
     void* a = *(void**)(D_00347f80 + 20);
@@ -102,7 +102,7 @@ void func_00239fd0(void*, f32, f32, f32, f32);
 void func_00239d50(void*, f32);
 void func_00239da0(void*, f32);
 void func_00239df0(void*, f32);
-void func_00239e60(void*, f32, f32, f32);
+void YI__SEQUENCE__SetScale(void*, f32, f32, f32);
 union U9 { u32 u; s32 s; u8 c; };
 #define R(o) (((U9*)(d + (o)))->s)
 #undef W

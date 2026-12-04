@@ -60,7 +60,7 @@ extern u8 D_00347a28[];
 void kn__ModelSKL__ctor(u32* p);  // 0x001206e0: definition moved into src/anon/unit_00120520.cpp
 
 void func_00139510(void*);
-void func_001b2028(u32);
+void YS__ITEMPIC__FreeImageData(u32);
 void func_001991a8(s32, s32);
 void dk__TREASURE_BOX_INFO__destroy(u8* p);  // 0x00137630: definition moved into src/anon/unit_001374c8.cpp
 
@@ -97,14 +97,14 @@ void gs_load_image(u32 a, s16 b, s16 c, s16 d, s16 e, s16 f, s32 i);  // 0x00166
 
 extern u32 D_0034f240;
 void func_00192260(u32, s32);
-void func_001b8318(void);
+void YS__LIBRETTO__Read(void);
 void func_001a3a50(void);
 void func_001a64c0(void);
 void YS__PRIZE__Read(void);
 void YS__PRIZEBOX__Read(void);
 void YS__UNIT__ReadRequest(void);
 void func_001c8838(s32);
-void func_001bae08(void);
+void YS__MISSION__ReadRequest(void);
 void func_00169178(void);  // 0x00169178: definition moved into src/anon/unit_00168aa0.cpp
 
 Vq* func_001dc648(u32);
@@ -115,17 +115,17 @@ void YS__OBJ__prepare_jump(void*, Vq*);
 void YS__MOTION__start_2(void*, u32, f32, f32);
 void YS__method_obj_jump(u32* p);  // 0x00172158: definition moved into src/anon/unit_00171e58.cpp
 
-// First non-zero result of func_0019b380 over the 12-byte table entries.
+// First non-zero result of YS__UNIT_GROUP__get_path_by_id over the 12-byte table entries.
 struct Ent12 { u32 a, b, c; };
 extern s32 D_0034ed00;
 extern Ent12 D_01c60588[];
-u32 func_0019b380(u32, u32);
+u32 YS__UNIT_GROUP__get_path_by_id(u32, u32);
 // 00182e98: moved to src/anon/unit_00182780.cpp
 
 s32 func_0018b198(void*);
-void func_001ad9c8(void*);  // float_accumulate_clamped
+void YS__FADE__exec(void*);  // float_accumulate_clamped
 void func_0016aeb8(void*, f32);
-void func_001b0728(void*, void*, s32, f32);
+void YS__LOOKAT__start(void*, void*, s32, f32);
 void func_0018b110(u8* p);  // 0x0018b110: definition moved into src/yasui/libys/npc.cpp
 
 // Destructor: drop references, unlink, release.
@@ -133,7 +133,7 @@ extern u8 D_0034ef18[];
 extern u8 D_01c60cd8[];
 void func_0031ee68(void*, void*);
 void YS__ATTACK__refresh(void*);
-void func_001c0058(u32);  // clear_bit_in_array
+void YS__ATTACK_CHECK__FreeAttackId(u32);  // clear_bit_in_array
 void func_001c0248(void*);
 void func_0018d590(u32* p);  // 0x0018d590: definition moved into src/anon/unit_0018d050.cpp
 
@@ -162,18 +162,18 @@ void ryj__PAX__init(void*, u32);
 // 001a3a88: moved to src/yasui/libys/effect.cpp
 
 void func_00165768(u32);
-void func_001b3018(u32* p);  // 0x001b3018: definition moved into src/anon/unit_001b2780.cpp
+void YS__OBJOCC__dtor(u32* p);  // 0x001b3018: definition moved into src/anon/unit_001b2780.cpp
 
 extern struct { u8 v; } D_01d48d94;
 extern u8* D_01d48d90;
 void func_001b89d0(void);
 void func_001db610(void*, void (*)(void), s32);
-void func_001b8988(u8* p, u8 v);  // 0x001b8988: definition moved into src/anon/unit_001b87a0.cpp
+void YS__WORLDFLAG__exec(u8* p, u8 v);  // 0x001b8988: definition moved into src/anon/unit_001b87a0.cpp
 
 struct Ent4 { u16 id; u8 b; u8 pad; };
 void func_001bc778(u32);
 u8* YS__COMMAND_MENU__add(u32, u32, u32, s32);
-void func_001bce90(u32 a, Ent4* e, u32 n, u32 c);  // 0x001bce90: definition moved into src/anon/unit_001bc568.cpp
+void YS__COMMAND_MENU__make_by_table(u32 a, Ent4* e, u32 n, u32 c);  // 0x001bce90: definition moved into src/anon/unit_001bc568.cpp
 
 // Find the 16-byte entry whose first byte is `key`.
 extern u8* D_01d49358;
@@ -183,14 +183,14 @@ u8* func_001c0648(u32 key);
 extern u8 D_003525c8[];
 extern u8 D_00352750[];
 void func_00320400(void*);
-void func_001d1678(void*, s32);  // obj_init_28bytes
+void YS__MISSION2D__init(void*, s32);  // obj_init_28bytes
 void func_001d19e8(void*, s32);
 void func_001d16e8(void*, s32, s32);
 void func_001d4d28(u32* p);  // 0x001d4d28: definition moved into src/anon/unit_001d3c08.cpp
 
 extern u8 D_00352878[];
 void func_001b3b70(void*, void*, s32, u32);
-s32 func_0019c8a8(void*);
+s32 YS__OBJ__is_kinoko(void*);
 struct Bits1536 { u32 lo:3; u32 v:4; u32 hi:25; };
 void func_001d7cd0(u8* p, u8* q, u32 c);  // 0x001d7cd0: definition moved into src/anon/unit_001d7458.cpp
 
@@ -208,7 +208,7 @@ void SEQ_GetActiveXY(u8* p, s32* x, s32* y);  // 0x0023a9c0: definition moved in
 
 u32 func_002efa40(u32);
 extern volatile u32 D_0035ecb8;
-s32 func_002421e8(u8* p);  // 0x002421e8: definition moved into src/anon/unit_00241fd0.cpp
+s32 Tz__McSys__isGameClearKH2(u8* p);  // 0x002421e8: definition moved into src/anon/unit_00241fd0.cpp
 
 void func_00258d40(u32, u32);
 void func_00258d58(u32, u32, u32);
@@ -275,8 +275,8 @@ extern char D_0036e998[];
 extern char D_0036e9d0[];
 u32 func_002fdfc8(const char*, ...);  // device_vprintf_va
 u32 func_001e3690(void*);
-void func_001e8048(void*, u32, s32);
-s32 func_001e6c40(u8* p, u32 a, u32 b, u32 c, f32 f);  // 0x001e6c40: definition moved into src/anon/unit_001e0cb8.cpp
+void pppStartPart(void*, u32, s32);
+s32 pppStartPartMng(u8* p, u32 a, u32 b, u32 c, f32 f);  // 0x001e6c40: definition moved into src/anon/unit_001e0cb8.cpp
 
 // Cubic interpolation between key pairs a[i..i+1] / b[i..i+1] at fractional t (VU0).
 extern Vq D_003590d0;

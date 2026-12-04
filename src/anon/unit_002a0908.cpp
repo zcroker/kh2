@@ -180,7 +180,7 @@ s16 func_0023aa18_0cb8(u8* p) asm("func_0023aa18");
 s16 func_0023aa38_0cb8(u8* p) asm("func_0023aa38");
 s32 func_00276398(void) asm("func_00276398");
 // state_is_150
-void func_00275b60(void) asm("func_00275b60");
+void Tz__Jiminy__SetLoopMainFrame(void) asm("Tz__Jiminy__SetLoopMainFrame");
 void func_00287c90(s32 a) asm("func_00287c90");
 s32 func_00139d78_0cb8(u8* p) asm("func_00139d78");
 void func_002a10e0(void) asm("func_002a10e0");
@@ -255,7 +255,7 @@ void func_002a0cb8(void) {
     if (pad->rep & 0x1fc) {
         if (!func_00276398()) {  // state_is_150
             Tz__Jiminy__SetParentSeqNum(0, 2);
-            func_00275b60();
+            Tz__Jiminy__SetLoopMainFrame();
         }
     }
     if (st == 0 && func_00276398()) {  // state_is_150

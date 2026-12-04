@@ -206,11 +206,11 @@ inline void* operator new[](unsigned int, void* p) { return p; }
 inline void* operator new(unsigned int, void* p) { return p; }
 void YS__PARTRAM__PARTRAM(void*) asm("YS__PARTRAM__PARTRAM");
 void func_00189170(void*) asm("func_00189170");
-void func_001a8bb8(void*) asm("func_001a8bb8");
-void func_001d9768(void*) asm("func_001d9768");
+void YS__MEMBER__MEMBER(void*) asm("YS__MEMBER__MEMBER");
+void YS__BATTLE_REPORT__BATTLE_REPORT(void*) asm("YS__BATTLE_REPORT__BATTLE_REPORT");
 struct A276 { u8 d[276]; A276() { YS__PARTRAM__PARTRAM(this); } };
 struct A56 { u8 d[56]; A56() { func_00189170(this); } };
-struct A4 { u8 d[4]; A4() { func_001a8bb8(this); } };
+struct A4 { u8 d[4]; A4() { YS__MEMBER__MEMBER(this); } };
 struct Z4 { u32 v; Z4() { v = 0; } };
 struct Z8 { u8 a; u32 b; Z8() { a = 0; b = 0; } };
 struct E { Z8 e[64]; u32 x[4]; E() __attribute__((always_inline)); };
@@ -234,7 +234,7 @@ void YS__SAVERAM_BATTLE__SAVERAM_BATTLE(u8* p)
     *(u32*)(p + 4692) = 0;
     for (s32 i = 0; i < 10; i++) ((u32*)(p + 6296))[i] = 0;
     new (p + 6340) E;
-    func_001d9768(p + 6878);
+    YS__BATTLE_REPORT__BATTLE_REPORT(p + 6878);
     *(s16*)(p + 6906) = 0;
     for (s32 i = 0; i < 4; i++) ((s16*)(p + 4616))[i] = 0;
 }
@@ -255,9 +255,9 @@ struct Obj18 {
 };
 void YS__PARTRAM__PARTRAM(E18a*) asm("YS__PARTRAM__PARTRAM");
 void func_00189170(E18b*) asm("func_00189170");
-void func_001a8bb8(E18c*) asm("func_001a8bb8");
+void YS__MEMBER__MEMBER(E18c*) asm("YS__MEMBER__MEMBER");
 void func_00319d30(void*) asm("func_00319d30");
-void func_001d9768(void*) asm("func_001d9768");
+void YS__BATTLE_REPORT__BATTLE_REPORT(void*) asm("YS__BATTLE_REPORT__BATTLE_REPORT");
 void func_00188e08(Obj18* o) asm("func_00188e08");
 void func_00188e08(Obj18* o)
 {
@@ -280,7 +280,7 @@ void func_00188e08(Obj18* o)
     {
         E18c* p = o->c;
         s32 n = 18;
-        do { func_001a8bb8(p); p++; } while (--n != -1);
+        do { YS__MEMBER__MEMBER(p); p++; } while (--n != -1);
     }
     s32 i;
     for (i = 0; i < 8; i++) o->w4560[i] = 0;
@@ -296,7 +296,7 @@ void func_00188e08(Obj18* o)
         do { p->on = 0; p->v = 0; p++; } while (--n != -1);
     }
     func_00319d30(d + 64);
-    func_001d9768(o->sub6878);
+    YS__BATTLE_REPORT__BATTLE_REPORT(o->sub6878);
     o->h6906 = 0;
     for (i = 0; i < 4; i++) o->h4616[i] = 0;
 }
@@ -474,7 +474,7 @@ void YS__ANMATR__Reset(u32 a0) {
     u32 s0 = a0;
     func_001805e8(a0);
     u32 t = *(u32*)(s0 + 8);
-    func_0019f480(t + 1140);
+    YS__COLLISION_FLAG__clear(t + 1140);
     t = *(u32*)(s0 + 8);
     RECOM_FLAG_clear_0019f578(t + 948);
     u32 t6 = *(u32*)(s0 + 8);
@@ -545,11 +545,11 @@ struct W1645Ctx {
     u8 pad2c[0xf8 - 0x2c];
     u8 bf8;                 
 };
-void func_0019f490(void*, u16) asm("func_0019f490");
+void YS__COLLISION_FLAG__enable(void*, u16) asm("YS__COLLISION_FLAG__enable");
 void func_0019f4b8(void*, u16) asm("func_0019f4b8");
 void func_0019f610(void*, u16, u16) asm("func_0019f610");
 void W1645_Ctarget(void*, u32, u32) asm("_Z16ctarget_0019f670jjjj");
-void func_00198ae0(W1645Obj*, u16, u16, u16) asm("func_00198ae0");
+void YS__STDOBJ__motion_attack_on(W1645Obj*, u16, u16, u16) asm("YS__STDOBJ__motion_attack_on");
 void YS__ANMATR__ReactionCommand(W1645Obj*, u16, u16) asm("YS__ANMATR__ReactionCommand");
 s32 YS__BTLOBJ__turn_to_target_range(W1645Obj*, f32) asm("YS__BTLOBJ__turn_to_target_range");
 s32 YS__BTLOBJ__turn_to_lockon_range(W1645Obj*, f32) asm("YS__BTLOBJ__turn_to_lockon_range");
@@ -566,12 +566,12 @@ void YS__ANMATR__CheckRangeCallback(W1645Cmd* cmd, W1645Ctx* ctx)
     case 1: ctx->f20 |= 0x8; break;
     case 2: ctx->f20 |= 0x10; break;
     case 3: ctx->f20 |= 0x20; break;
-    case 4: func_0019f490(obj->sub474, cmd->a); break;
+    case 4: YS__COLLISION_FLAG__enable(obj->sub474, cmd->a); break;
     case 5: func_0019f4b8(obj->sub474, cmd->a); break;
     case 6: func_0019f610(obj->sub3b4, cmd->a, cmd->b); break;
     case 7: W1645_Ctarget(obj->sub3b4, cmd->a, cmd->b); break;
     case 9: ctx->f20 |= 0x200; break;
-    case 10: if (W1645_Flag588b0(obj)) func_00198ae0(obj, cmd->a, cmd->b, 0); break;
+    case 10: if (W1645_Flag588b0(obj)) YS__STDOBJ__motion_attack_on(obj, cmd->a, cmd->b, 0); break;
     case 11: ctx->f20 |= 0x400; break;
     case 12: ctx->f20 |= 0x800; break;
     case 13: ctx->f20 |= 0x8000; break;
@@ -614,7 +614,7 @@ void YS__ANMATR__CheckRangeCallback(W1645Cmd* cmd, W1645Ctx* ctx)
     case 30: ctx->f20 |= 0x1000000; break;
     case 31: ctx->f20 |= 0x2000000; break;
     case 32: ctx->f20 |= 0x4000000; break;
-    case 33: if (W1645_Flag588b0(obj)) func_00198ae0(obj, cmd->a, cmd->b, cmd->c); break;
+    case 33: if (W1645_Flag588b0(obj)) YS__STDOBJ__motion_attack_on(obj, cmd->a, cmd->b, cmd->c); break;
     case 34: ctx->f20 |= 0x8000000; break;
     case 35: if (cmd->a == ctx->x14) ctx->f20 |= 0x400; break;
     case 36: if (obj->flags588 & 2) obj->masks.set1(cmd->a); break;
@@ -661,15 +661,15 @@ void func_001b5970(Msg*, s32) asm("func_001b5970");
 void func_00180b10(Ctx*, s32) asm("func_00180b10");
 s32 YS__BTLOBJ__turn_to_target(u8*, f32) asm("YS__BTLOBJ__turn_to_target");
 s32 YS__BTLOBJ__turn_to_lockon(u8*, f32) asm("YS__BTLOBJ__turn_to_lockon");
-void func_001a6440(s32) asm("func_001a6440");
+void YS__MAGIC__shot(s32) asm("YS__MAGIC__shot");
 void YS__OBJ__footprint(u8*, u16) asm("YS__OBJ__footprint");
 void func_00177540(u8*) asm("func_00177540");
-void func_001ad990(u8*, f32, f32, f32) asm("func_001ad990");
+void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 void YS__OBJ__set_parts_color(u8*, s32, u32, f32) asm("YS__OBJ__set_parts_color");
 void func_00194610(u8*, s32, f32) asm("func_00194610");
 void func_00188120(u8*, const char*) asm("func_00188120");
 void func_001775a8(u8*) asm("func_001775a8");
-void func_001b5a60(u16, u16, u8*) asm("func_001b5a60");
+void YS__LIMIT__PlayVoice(u16, u16, u8*) asm("YS__LIMIT__PlayVoice");
 void func_001d5068(u16) asm("func_001d5068");
 void YS__PLAYER__ability_airslide_sub(u8*, u8*) asm("YS__PLAYER__ability_airslide_sub");
 s32 func_0019c090(u8*) asm("func_0019c090");
@@ -746,7 +746,7 @@ void func_00189740(Cmd* cmd, Ctx* ctx)
     case 16: F(obj, 2480) = cmd->a; break;
     case 17:
         if (cmd->argc != 0) { s32 x = ctx->x14; if (x != cmd->a) break; }
-        if (W(obj, 2856)) func_001a6440(W(obj, 2856));
+        if (W(obj, 2856)) YS__MAGIC__shot(W(obj, 2856));
         break;
     case 19: YS__OBJ__footprint(obj, cmd->a); break;
     case 21:
@@ -755,8 +755,8 @@ void func_00189740(Cmd* cmd, Ctx* ctx)
         }
         break;
     case 22: if (W(obj, 1416) & 4) func_00177540(obj); break;
-    case 23: { f32 v = cmd->a; if (!(W(obj, 2040) & 0x10)) func_001ad990(obj + 2092, 1.0f, 0.0f, v); break; }
-    case 24: { f32 v = cmd->a; if (!(W(obj, 2040) & 0x10)) func_001ad990(obj + 2092, 0.0f, 1.0f, v); break; }
+    case 23: { f32 v = cmd->a; if (!(W(obj, 2040) & 0x10)) YS__FADE__start(obj + 2092, 1.0f, 0.0f, v); break; }
+    case 24: { f32 v = cmd->a; if (!(W(obj, 2040) & 0x10)) YS__FADE__start(obj + 2092, 0.0f, 1.0f, v); break; }
     case 25:
         if (Flag1416b0(obj)) {
             void** vt = *(void***)obj;
@@ -767,7 +767,7 @@ void func_00189740(Cmd* cmd, Ctx* ctx)
     case 27: func_00194610(obj, 1 << cmd->a, cmd->b); break;
     case 28: if (W(obj, 1416) & 0x10) { if (Ge(obj)) func_00188120(obj + 768, "revenge"); } break;
     case 29: if (W(obj, 1416) & 4) func_001775a8(obj); break;
-    case 30: { u16 b = 0; if (cmd->argc >= 2) b = cmd->b; func_001b5a60(cmd->a, b, obj); break; }
+    case 30: { u16 b = 0; if (cmd->argc >= 2) b = cmd->b; YS__LIMIT__PlayVoice(cmd->a, b, obj); break; }
     case 31: func_001d5068(cmd->a); break;
     case 34: if (W(*(u8**)(obj + 2884), 8) & 4) YS__PLAYER__ability_airslide_sub(obj, obj + 1360); break;
     case 35: {

@@ -9,7 +9,7 @@ void c_ftGsPrim(void*, u64) asm("_ZN2dk7Ft4Base9setGsPrimEy");
 void c_setWH(void*, u16, u16) asm("_ZN2dk13RectParamBase14setWidthHeightEtt");
 void c_rcGsPrim(void*, u64) asm("_ZN2dk8RectBase9setGsPrimEy");
 void c_rcGsTest(void*, u64) asm("_ZN2dk8RectBase9setGsTestEy");
-void func_0022a0f8(u8* p, s32 a1, s32 a2, s32 a3);  // 0022a0f8: moved to src/sasa/musical_input.cpp (linked unit)
+void sa__CIRCLE_MASK_INPUT__create(u8* p, s32 a1, s32 a2, s32 a3);  // 0022a0f8: moved to src/sasa/musical_input.cpp (linked unit)
 
 
 void YS__TARGET__SetBeforePlayer(void*, void*);

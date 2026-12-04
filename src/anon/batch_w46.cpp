@@ -119,13 +119,13 @@ static inline Node160* Next160(Node160* n) {
 
 // ---- 00172a80
 struct Fl172 { u32 pad; u32 on : 1; };
-void func_0019ae60(u8*);
+void YS__UNIT_GROUP__levelup(u8*);
 void func_0019a1a0(u8*, u32);
 void func_00172a80(u8*** p);  // 0x00172a80: definition moved into src/anon/unit_00171e58.cpp
 
 // ---- 0017a418
 void func_001d6ae0(u32);
-void func_001d6b40(u32);
+void YS__INDICATION__hide(u32);
 // 0017a418: moved to src/yasui/libys/player.cpp
 
 // ---- 0017ce10: wrap an angle into [-pi, pi] (func_002f8b00 = fmodf)
@@ -141,7 +141,7 @@ Vq func_0017fe10(Obj17f*);
 struct E182 { u32 a, b, c; };
 extern s32 D_0034ed00;
 extern E182 D_01c60588[];
-void func_0019a308(u32);
+void YS__UNIT_GROUP__init_minigame(u32);
 // 00182f38: moved to src/anon/unit_00182780.cpp
 
 // ---- 0018a4d8: do two spheres overlap?
@@ -179,7 +179,7 @@ void* func_001050d8(u32);
 
 // ---- 001b27f0
 Vc YS__ACTION_IDLE__Jump(u8*, u32*, u8);
-void func_001b6dd0(u8*, Vc);
+void YS__OBJ__prepare_flyjump(u8*, Vc);
 void YS__MOTION__start_2(u8*, u32, f32, f32);
 void YS__ACTION_CARPET__party_jump(u32, u8* p, u8 f);  // 0x001b27f0: definition moved into src/anon/unit_001b2780.cpp
 
@@ -206,23 +206,23 @@ extern u8 D_01d9e840[];
 extern u8 D_01d9e8c0[];
 void sceVu0MulMatrix(u8*, u8*, u8*);
 void sceVu0CopyMatrix(u8*, u8*);
-void func_001fcb18(u8* p, u32, u8* const q);  // 0x001fcb18: definition moved into src/anon/unit_001fcaf8.cpp
+void pppKeDMat(u8* p, u32, u8* const q);  // 0x001fcb18: definition moved into src/anon/unit_001fcaf8.cpp
 
 // ---- 002256c8
 s32 func_00224e90(u8*, u32);
 u32 func_00227870(u32, u8*, u32);
-u32 func_00225640(u32, u8*, u32);
+u32 sa__EVENT__readBgmBuffAlloc(u32, u8*, u32);
 extern u32 D_0035db18;
-void func_002256c8(u8* p, u32 b);  // 0x002256c8: definition moved into src/anon/unit_00224780.cpp
+void sa__EVENT__read_bgm_data(u8* p, u32 b);  // 0x002256c8: definition moved into src/anon/unit_00224780.cpp
 
 // ---- 0022d1d8
 s32 sa__EVENT__checkStart(s32);
 u32 func_00227ca8(u8*);
 void dk__MapColor__setFog(u32, u32, u32, u32, u32, u32);
-void func_0022d1d8(u8* p);  // 0022d1d8: moved to src/sasa/event_layout.cpp (linked unit)
+void sa__EVENT__set_bin_fog(u8* p);  // 0022d1d8: moved to src/sasa/event_layout.cpp (linked unit)
 
 // ---- 0022e0a8
-u32 func_001de4b0(u8*, u32, u32);
+u32 ryj__PAX__each_group(u8*, u32, u32);
 s32 func_0022e0a8(u8* p);  // 0x0022e0a8: definition moved into src/anon/unit_0022d358.cpp
 
 // ---- 00232498: build "voice/<dir>/event/<name>.vag" in a static buffer
@@ -233,7 +233,7 @@ u32 func_00232348(char*);
 void func_002fee78(char*, char*, u32);
 void func_002feee8(char*, char*);
 void strlen(char*);  // strlen
-char* func_00232498(char* name);  // 0x00232498: definition moved into src/anon/unit_00231500.cpp
+char* sa__EVENT__getAudioFileName(char* name);  // 0x00232498: definition moved into src/anon/unit_00231500.cpp
 
 // ---- 0024eb50
 extern VObj* D_0035ee18[5];

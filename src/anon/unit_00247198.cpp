@@ -297,7 +297,7 @@ void func_00139648(u8*) asm("func_00139648");
 s32 func_0023aa18(u8*) asm("func_0023aa18");
 s32 func_0023aa38(u8*) asm("func_0023aa38");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
-void func_00247c20(void) asm("func_00247c20");
+void heco_mark_current_seen(void) asm("heco_mark_current_seen");
 /*TARGET 00247a20*/
 // Re-creates the enabled entry widgets of the list (bit per entry in D_0035ed44).
 void Tz__HECO__CreateNewMark(void) asm("Tz__HECO__CreateNewMark");
@@ -321,7 +321,7 @@ void Tz__HECO__CreateNewMark(void) {
             func_00138c68(D_0035ed34 + i * 408, x, y);
         }
     }
-    func_00247c20();
+    heco_mark_current_seen();
 }
 }  // namespace n00247a20
 
@@ -333,8 +333,8 @@ u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 // 00247bb0: update the four active entries
 extern u8* D_0035ed34 asm("D_0035ed34");
 /*TARGET 00247bb0*/
-void func_00247bb0(void) asm("func_00247bb0");
-void func_00247bb0(void)
+void heco_leave_new_marks(void) asm("heco_leave_new_marks");
+void heco_leave_new_marks(void)
 {
     for (s32 i = 0; i < 4; i++) {
         if (u_call4_00139d78(D_0035ed34 + i * 408)) {
@@ -358,10 +358,10 @@ s32 func_002891e8(void*) asm("func_002891e8");
 s32 func_002469a0(s32) asm("func_002469a0");
 s32 func_00139d78(void*) asm("func_00139d78");
 s32 func_00246840(void) asm("func_00246840");
-void func_00243230(s32, s32) asm("func_00243230");
+void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
 /*TARGET 00247c20*/
-void func_00247c20(void) asm("func_00247c20");
-void func_00247c20(void) {
+void heco_mark_current_seen(void) asm("heco_mark_current_seen");
+void heco_mark_current_seen(void) {
     s32 a = func_002891e8(D_0035ed20);
     s32 b = func_002469a0(a);
     bool off = !((D_0035ed44 >> b) & 1);
@@ -370,7 +370,7 @@ void func_00247c20(void) {
         E408* e = &D_0035ed34[a];
         if (e->st != 82) func_00138c10(e, 82);
     }
-    func_00243230(4, func_00246840() ? b + 4 : b);
+    Tz__SubMenu__SetNew(4, func_00246840() ? b + 4 : b);
 }
 }  // namespace n00247c20
 
@@ -469,8 +469,8 @@ void func_00288b00(void* w) asm("func_00288b00");
 void func_00288c20(void* w) asm("func_00288c20");
 void func_002b3fb0(void* o) asm("func_002b3fb0");
 /*TARGET 00247e80*/
-void func_00247e80(void) asm("func_00247e80");
-void func_00247e80(void)
+void Tz__MUMI__Exit(void) asm("Tz__MUMI__Exit");
+void Tz__MUMI__Exit(void)
 {
     void* w;
     if ((w = D_0035ed4c_x15274) != 0) { func_00288b00(w); func_00288c20(w); D_0035ed4c_x15274 = 0; }

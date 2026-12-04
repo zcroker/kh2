@@ -24,10 +24,10 @@ void Tz__Jiminy__Setup(void);
 void func_00292870(void);
 void func_00242618(s32, s32);
 void YI__IMAGE_CACHE__Clear(void);  // clear_64_entries_24
-s32 func_00275180(void);
-void func_00275438(void);
+s32 Tz__Jiminy__Control(void);
+void Tz__Jiminy__Draw(void);
 void func_00274e50(void);
-void func_00274b40(s32 a0);  // 0x00274b40: definition moved into src/anon/unit_002748a0.cpp
+void Tz__Jiminy__PauseThread(s32 a0);  // 0x00274b40: definition moved into src/anon/unit_002748a0.cpp
 }
 struct Ent253 { s16 a; s16 id; s32 pad[2]; s32* val; };
 extern "C" {
@@ -55,7 +55,7 @@ void func_0027aed8(s32, s32*, s32*);
 s32 Tz__CmAbility__Cur2AbiltyType(void);  // check_state16_then_loop
 s32 func_0028b040(s32);
 s32 func_0027c3b8(s32);
-E27* func_00273180(s32, s32);  // state_dispatch_2_3
+E27* Tz__CmCustom__GetFriendInfo(s32, s32);  // state_dispatch_2_3
 u8* func_001145b0(u16);
 u8* func_00281180(s32, s32);
 void Tz__CmAbility__SetEquip(s32, s32);
@@ -74,9 +74,9 @@ s32 func_0015cc80(T15*);  // test_float12_zero_and_bits
 void func_0010a8a8(f32, f32);  // store_global_float_pair
 void func_0010a828(f32, f32);
 void func_0010a7d8(u8, u8, u8);  // store_triple_bytes
-void func_001dd1e8(u8, u8);
-void func_001dd1b0(f32, f32);  // to_1e7018
-void func_001dd1c8(u8, u8, u8);  // to_1e7030_masked
+void ryj__EFFECT__SetFogClamp(u8, u8);
+void ryj__EFFECT__SetFogRange(f32, f32);  // to_1e7018
+void ryj__EFFECT__SetFogColor(u8, u8, u8);  // to_1e7030_masked
 void func_0015c6d0(S15* a0);  // 0x0015c6d0: definition moved into src/anon/unit_0015bab8.cpp
 }
 struct V287 {

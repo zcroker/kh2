@@ -7,7 +7,7 @@ extern "C" void func_002430d8(u32);
 extern "C" void func_00102448(u32, u32);
 extern "C" void Tz__HEFT__Setup();
 extern "C" void YI__IMAGE_CACHE__Clear();  // clear_64_entries_24
-extern "C" u32 func_00244068();
+extern "C" u32 Tz__HEFT__Control();
 extern "C" void Tz__HEFT__Draw();
 
 // 0x002436d0: definition moved into src/anon/unit_00242478.cpp

@@ -38,8 +38,8 @@ struct Flags { u8 pad[0x144]; Bits x[10]; Bits y[10]; };
 extern "C" {
 extern Flags* D_0035f610;
 Flags* func_002a9d68(void);
-Ent* func_001d9e30(Ent*);
-s32 func_001d9d48(Ent*);
+Ent* YS__JIGSAW__Each(Ent*);
+s32 YS__JIGSAW__is_get(Ent*);
 s32 func_00181500(u16);
 
 void func_002ac2e8(void);  // 0x002ac2e8: definition moved into src/anon/unit_002a99c8.cpp

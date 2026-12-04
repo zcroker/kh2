@@ -18,14 +18,14 @@ u32 YS__PLAYER___OVR_leave_req(u32, u32, u32, u32);
 extern "C" u32 func_0017fd30(u32, u32, u32, u32) asm("_ZN2YS6MOTION4syncEPS0_");
 u32 YS__OBJ__create_active_path(u32, u32, u32, u32);
 u32 func_001afa50(u32, u32, u32, u32);
-u32 func_001b3cb0(u32, u32, u32, u32);
-u32 func_001be4e0(u32, u32, u32, u32);
+u32 YS__PIERROT__set_attacker(u32, u32, u32, u32);
+u32 YS__FIELD_COMMAND__set_side(u32, u32, u32, u32);
 u32 func_001bf100(u32, u32, u32, u32);
 u32 func_001c8cc0(u32, u32, u32, u32);
-u32 func_001ce930(u32, u32, u32, u32);
+u32 YS__LIGHTCYCLE__exec(u32, u32, u32, u32);
 u32 func_001d5a38(u32, u32, u32, u32);
 u32 func_001d6ab0(u32, u32, u32, u32);
-u32 func_001d6d58(u32, u32, u32, u32);
+u32 YS__SUMMON_TABLE__Get(u32, u32, u32, u32);
 u32 func_001e02f8(u32, u32, u32, u32);
 u32 func_00225298(u32, u32, u32, u32);
 u32 func_00236cc0(u32, u32, u32, u32);
@@ -93,7 +93,7 @@ u32 func_001afa30(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001afa30: definition mo
 
 // 0x1c8cd8: moved to src/yasui/libys/summon.cpp
 
-u32 func_001cec08(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001cec08: definition moved into src/anon/unit_001ce6e8.cpp
+u32 YS__LIGHTCYCLE__Exec(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001cec08: definition moved into src/anon/unit_001ce6e8.cpp
 
 u32 func_001d0ce8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d0ce8: definition moved into src/anon/unit_001d0cb8.cpp
 
@@ -101,7 +101,7 @@ u32 func_001d6d88(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d6d88: definition mo
 
 u32 func_001e0328(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e0328: definition moved into src/anon/unit_001deb58.cpp
 
-u32 func_001eb000(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001eb000: definition moved into src/anon/unit_001e8ac8.cpp
+u32 pppParMatrix(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001eb000: definition moved into src/anon/unit_001e8ac8.cpp
 
 u32 func_00225e28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00225e28: definition moved into src/anon/unit_00224780.cpp
 
@@ -119,7 +119,7 @@ u32 func_002519b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002519b0: definition mo
 
 u32 func_00251fe0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00251fe0: definition moved into src/anon/unit_00250fb8.cpp
 
-u32 func_002530c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002530c8: definition moved into src/anon/unit_002530c8.cpp
+u32 Tz__CampMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002530c8: definition moved into src/anon/unit_002530c8.cpp
 
 u32 func_00280678(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00280678: definition moved into src/anon/unit_0027f2b0.cpp
 

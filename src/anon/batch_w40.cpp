@@ -67,14 +67,14 @@ void YS__SPEC__SPEC(f32* p);  // 0x001957e8: definition moved into src/anon/unit
 
 bool dk__JumpEffect__outIsExist(void);  // get_global_byte_358700
 u8* func_0014aba8(void);
-bool func_00197c28(u8* p);  // 0x00197c28: definition moved into src/anon/unit_00195d00.cpp
+bool YS__EVENT__phase_wait_fade(u8* p);  // 0x00197c28: definition moved into src/anon/unit_00195d00.cpp
 
-void func_00197930(u32, u32, u8*);
-void func_0019f070(u8*, u32);
+void YS__EVENT__Start(u32, u32, u8*);
+void YS__JUMPER__exec(u8*, u32);
 u8 func_0019f060(u8*);
 // 00199030: moved to src/anon/unit_00198e40.cpp
 
-s32 func_001ab820(u32);
+s32 YS__FONT__get_space_width(u32);
 f32 YS__MESSAGE__STYLE__get_h_scale(u32*);  // mul_float4x8
 // Picks a 16-byte table entry by rounding count * ratio.
 u8* func_001aa310(u32 a0, u32* a, u8* tbl);  // 0x001aa310: definition moved into src/anon/unit_001a9130.cpp
@@ -91,11 +91,11 @@ extern u32 D_0034f240;
 void dk__Timer__end(void);
 void func_001d6c58(void);
 void func_001c11a8(u32);
-void func_001c1130(u32);  // copy_record_block_to_table
-void func_001af9f8(void);
+void YS__SELECTOR__SetPauseMode(u32);  // copy_record_block_to_table
+void YS__GAMEOVER__Abort(void);
 // 001bb890: moved to src/yasui/libys/mission.cpp
 
-void func_001d5f30(u8*, u32);
+void YS__FORM_LEVEL__AddExp(u8*, u32);
 void YS__FORM_LEVEL__CheckLimit(u8* p, s32 id);  // 0x001d6148: definition moved into src/anon/unit_001d4f40.cpp
 
 u8* func_001d7980(u32);
@@ -119,7 +119,7 @@ s32 mission_get_count(s32 i);  // 0x001d87b8: definition moved into src/anon/uni
 
 s32 YS__OBJ__is_exist(u32);
 u8* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
-void func_001dbcd0(void);
+void YS__CROWDEFFECT__PreExec(void);
 void func_001c2578(u32);
 extern u32 D_0034e948;
 extern u8 D_00352a60[];
@@ -141,7 +141,7 @@ struct T241 { s8 f0; s8 start; u8 pad[6]; E241 e[99]; };
 extern T241* D_0035ec94;
 static inline bool e241_off(E241* e) { return !(e->f.b & 1); }
 // First entry from start that is enabled and not busy, or -1.
-s32 func_002413f0(void);  // 0x002413f0: definition moved into src/anon/unit_0023f5b8.cpp
+s32 Tz__MCard__GetLoadPos(void);  // 0x002413f0: definition moved into src/anon/unit_0023f5b8.cpp
 
 u32 func_002416d8(u32);
 void func_002346c0(s32, u32, u32, u32, u32);
@@ -152,9 +152,9 @@ void func_002415a0(u32 a, u32 b, u32 c);  // 0x002415a0: definition moved into s
 u8* func_001058e8(void);
 s32 func_00242bd0(void);
 s32 func_00242b58(void);
-void func_00242b88(u32);
+void Tz__Config__SetCameraAuto(u32);
 struct F242 { u32 lo : 5; u32 b5 : 1; u32 rest : 26; };
-void func_00242c00(u8 a);  // 0x00242c00: definition moved into src/anon/unit_00242478.cpp
+void Tz__Config__SetRightStickCamera(u8 a);  // 0x00242c00: definition moved into src/anon/unit_00242478.cpp
 
 u32 func_00257770(void);
 s32 func_00287bc0(void);
@@ -167,7 +167,7 @@ void func_00271e08(void);  // 0x00271e08: definition moved into src/anon/unit_00
 
 u32 func_00257140(u32);
 void func_00138c10(u8*, u32);
-u16* func_00273180(u32, s32);  // state_dispatch_2_3
+u16* Tz__CmCustom__GetFriendInfo(u32, s32);  // state_dispatch_2_3
 u32 func_00192048(u16);
 void func_00272a70(void);  // 0x00272a70: definition moved into src/anon/unit_00271e08.cpp
 
@@ -183,7 +183,7 @@ void func_0028e560(u32, void*, u32, s32);
 void lead_data_leave(u32 a) asm("_ZN2Tz13LeadDataLeaveEj");
 void lead_data_leave(u32 a);  // 0x0028bdb8: definition moved into src/anon/unit_00288b00.cpp
 
-u8* func_001a80c8(u32);  // table24_find_by_id
+u8* YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 extern s8 D_00374488[];
 // Is the item's kind byte in the -1 terminated list?
 s32 func_002914a8(u32 a0, u32 a1);  // 002914a8: moved to src/anon/unit_00290f78.cpp

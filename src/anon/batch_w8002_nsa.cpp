@@ -45,17 +45,17 @@ struct Arg189d38 { s32 x; u16 id; };
 extern u8 D_001cad40;
 extern f32 D_00351fd8;
 extern void* D_00361f60;
-s32 func_001cbab0();
+s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get();
 s32 func_001064a8(s32);
 void** func_002d1260();
 bool func_001ca9c0(Obj1832*);
 void func_001ca910(Obj1832*);
 u8 ys_max_mp_1adb80(void*, bool) asm("_ZN2YS5SHEET6max_mpEb");
-u8 func_001a1910_u8(void*, s32, s32) asm("func_001a1910");
+u8 func_001a1910_u8(void*, s32, s32) asm("YS__SHEET___add_hp");
 void YS__ANMATR__TriggerEffect(Obj189d38* self, Arg189d38* arg);  // 0x00189d38: definition moved into src/anon/unit_00189d38.cpp
 
 
-bool func_001ca9e0(Obj1832* self);  // 0x001ca9e0: definition moved into src/anon/unit_001ca8e0.cpp
+bool YS__PRIZEEFFECT_PO__phase_stop(Obj1832* self);  // 0x001ca9e0: definition moved into src/anon/unit_001ca8e0.cpp
 
 u8 func_001adb80(void* a0, S1adb80* a1);  // 0x001adb80: definition moved into src/anon/unit_001ada38.cpp
 }

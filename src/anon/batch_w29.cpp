@@ -24,7 +24,7 @@ u32* party_get_ability(u32 p) asm("_ZN2YS5PARTY11get_abilityEv");
 u32 trap_obj_add_hp(u32* v) asm("_ZN2YS15trap_obj_add_hpEP8BD_VALUE");
 void wtarget_00146730(u32 a, u32 b) asm("_Z16wtarget_00146730jjjj");
 u32 progress_CheckFlag(s32 f) asm("_ZN2YS8PROGRESS9CheckFlagEi");
-u8* ctarget_00198bd0(s32 a, s32 b) asm("_Z16ctarget_00198bd0jjjj");
+u8* YS__SIGNAL_HOOK__Search(s32 a, s32 b) asm("_Z23YS__SIGNAL_HOOK__Searchjjjj");
 LimitEntry* GetLimitEntry(s32 id) asm("_ZN2Tz6JmInfo13GetLimitEntryEz");
 u32 YS__MISSION__GetComboCounter(s32 i) asm("_Z28YS__MISSION__GetComboCounterjjjj");
 void ctarget_001db8f8(u8* p, u32 a, u32 b, u32 c) asm("_Z16ctarget_001db8f8jjjj");
@@ -46,8 +46,8 @@ void YS__OBJ__get_target_pos(Q16*, u32);
 void dk__GAUGE_DRAW__drawEnd(void*);
 void func_00192f78(void*);  // obj_init_float_const
 void func_001ab750(u32, void*);
-u8 func_001aafe8(u32, u32*, u32, u32, u32, u32, f32, f32);
-void func_001acdc0(void*, u32, u32, u32, u32, u32);
+u8 YS__FONT__make_packet_italic(u32, u32*, u32, u32, u32, u32, f32, f32);
+void YS__WINDOW_BASE___draw(void*, u32, u32, u32, u32, u32);
 void func_001ac310(void*);
 u32 func_001dc9d0(u32);
 void func_001d7cd0(void*);
@@ -141,7 +141,7 @@ void trap_obj_get_target_pos(u32* v);  // 0x00173dc0: definition moved into src/
 
 // 00198bd0: moved to src/anon/unit_00198b88.cpp
 
-void func_001a2710(Flag250* p);  // 0x001a2710: definition moved into src/anon/unit_0019fb70.cpp
+void YS__SHEET__hide(Flag250* p);  // 0x001a2710: definition moved into src/anon/unit_0019fb70.cpp
 
 void func_001aa790(u32* p, u32 a);  // 0x001aa790: definition moved into src/anon/unit_001a9130.cpp
 
@@ -149,7 +149,7 @@ u8 func_001aa8a8(u32* p, u32 a, u32 b, u32 c, u32 d);  // 0x001aa8a8: definition
 
 // 001ad3e0: moved to src/anon/unit_001abb28.cpp
 
-void func_001c2ba8(void);  // 0x001c2ba8: definition moved into src/anon/unit_001c2b58.cpp
+void YS__HITMARK__Exec(void);  // 0x001c2ba8: definition moved into src/anon/unit_001c2b58.cpp
 
 void func_001c2ce8(u8* p);  // 0x001c2ce8: definition moved into src/anon/unit_001c2b58.cpp
 
@@ -162,12 +162,12 @@ void ctarget_001db8f8(u8* p, u32 a, u32 b, u32 c);  // 0x001db8f8: definition mo
 // Replaces value a with b on every list node not flagged 0x200.
 void func_001e01e8(u8* list, u32 a, u32 b);  // 0x001e01e8: definition moved into src/anon/unit_001deb58.cpp
 
-void func_0020cf60(u32 a, u8* e);  // 0x0020cf60: definition moved into src/anon/unit_0020c580.cpp
+void pppRyjDrawMegaBirthUserCtrl3(u32 a, u8* e);  // 0x0020cf60: definition moved into src/anon/unit_0020c580.cpp
 
 u32 sa__MUSICAL_INPUT__GoodPrint(Q16* q);  // 0022aef0: moved to src/sasa/musical_input.cpp (linked unit)
 
 // Any of the 99 32-byte entries has flag 0x10 set.
-u32 func_00241a00(void);  // 0x00241a00: definition moved into src/anon/unit_0023f5b8.cpp
+u32 Tz__MCard__isEnableData(void);  // 0x00241a00: definition moved into src/anon/unit_0023f5b8.cpp
 
 // Rank of bit n among the set bits of D_0035ef70 (-1 if not set).
 s32 func_00257ff8(s32 n);  // 0x00257ff8: definition moved into src/anon/unit_00254020.cpp

@@ -29,8 +29,8 @@ u32 func_001c2b58(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c2b70 {
 extern s32 D_01d49530[8] asm("D_01d49530");
 extern s32 D_01d49550 asm("D_01d49550");
-void func_001c2b70(void) asm("func_001c2b70");
-void func_001c2b70(void) {
+void YS__HITMARK__Init(void) asm("YS__HITMARK__Init");
+void YS__HITMARK__Init(void) {
     s32* p = D_01d49530;
     s32 i = 7;
     do {
@@ -47,8 +47,8 @@ void func_001c2b70(void) {
 namespace n001c2ba8 {
 u32 func_001dc9d0(u32) asm("func_001dc9d0");
 extern u32 D_01d49530[] asm("D_01d49530");
-void func_001c2ba8(void) asm("func_001c2ba8");
-void func_001c2ba8(void) {
+void YS__HITMARK__Exec(void) asm("YS__HITMARK__Exec");
+void YS__HITMARK__Exec(void) {
     u32* p = D_01d49530;
     for (s32 i = 7; i >= 0; i--) {
         if (*p && !func_001dc9d0(*p)) *p = 0;
@@ -210,8 +210,8 @@ struct S1c2 {
     f32 f108, f112;
     u32 f116;
 };
-void func_001c2f90(struct S1c2* p, u32 a) asm("func_001c2f90");
-void func_001c2f90(struct S1c2* p, u32 a) {
+void YS__ABILITY__init(struct S1c2* p, u32 a) asm("YS__ABILITY__init");
+void YS__ABILITY__init(struct S1c2* p, u32 a) {
     s32 i;
     p->f40 = a;
     for (i = 0; i < 8; i++) p->w[i] = 0;
@@ -247,9 +247,9 @@ void func_001c2f90(struct S1c2* p, u32 a) {
 
 // ---- 001c3060 from src/anon/batch_w87.cpp
 namespace n001c3060 {
-void* func_001a80c8(u16) asm("func_001a80c8");
+void* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 void YS__ABILITY__set_item(void*, u16) asm("YS__ABILITY__set_item");
-void func_001c35a0(void*) asm("func_001c35a0");
+void YS__ABILITY__set_level(void*) asm("YS__ABILITY__set_level");
 struct O40 { u8 pad[580]; u8* a; u16* b; };
 static inline __attribute__((always_inline)) void slots_a(u8* p, u8* a, u16* b) {
     if (a) {
@@ -257,7 +257,7 @@ static inline __attribute__((always_inline)) void slots_a(u8* p, u8* a, u16* b) 
         s32 i;
         for (i = 0, e = (u16*)(a + 80); i < 80; i++, e++) {
             if (((u32)e[2] & 0xffff) >> 15) {
-                u8* r = (u8*)func_001a80c8(e[2] & 0x7fff);
+                u8* r = (u8*)YS__ITEM_TABLE__Get(e[2] & 0x7fff);
                 if (!r[6] || !b) YS__ABILITY__set_item(p, e[2] & 0x7fff);
             }
         }
@@ -280,7 +280,7 @@ void YS__ABILITY__check(u8* p) {
     u16* b = o->b;
     slots_a(p, a, b);
     slots_b(p, b);
-    func_001c35a0(p);
+    YS__ABILITY__set_level(p);
 }
 }  // namespace n001c3060
 
@@ -331,7 +331,7 @@ struct Prm1c3 {
 };
 struct Item1c3 { u8 pad[4]; u16 abil; };
 extern Prm1c3* D_00352130_3150 asm("D_00352130");
-Item1c3* func_001a80c8_3150(s32 id) asm("func_001a80c8");
+Item1c3* func_001a80c8_3150(s32 id) asm("YS__ITEM_TABLE__Get");
 void YS__ABILITY__set_item(Stat1c3* s, s32 id) asm("YS__ABILITY__set_item");
 void YS__ABILITY__set_item(Stat1c3* s, s32 id) {
     switch (id) {
@@ -380,8 +380,8 @@ void YS__ABILITY__set_item(Stat1c3* s, s32 id) {
 // ---- 001c35a0 from src/anon/batch_w42.cpp
 namespace n001c35a0 {
 extern u8 D_0036dde8[5][5] asm("D_0036dde8");
-void func_001c35a0(u32* bits) asm("func_001c35a0");
-void func_001c35a0(u32* bits)
+void YS__ABILITY__set_level(u32* bits) asm("YS__ABILITY__set_level");
+void YS__ABILITY__set_level(u32* bits)
 {
     for (s32 i = 0; i < 5; i++) {
         for (s32 j = 4; j >= 0; j--) {
@@ -398,8 +398,8 @@ void func_001c35a0(u32* bits)
 // ---- 001c3618 from src/anon/tiny_auto80_queue.cpp
 namespace n001c3618 {
 u32 YS__STATUS__IsFreeAbility(...) asm("YS__STATUS__IsFreeAbility");
-u32 func_001c3618(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001c3618jjjjjjjj");
-u32 func_001c3618(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YS__ABILITY__get_level(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22YS__ABILITY__get_leveljjjjjjjj");
+u32 YS__ABILITY__get_level(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16, r17;
     r16 = r5;
     r17 = r4;

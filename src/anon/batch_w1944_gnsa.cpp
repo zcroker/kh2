@@ -11,8 +11,8 @@ struct W1944MorphOut { u8 pad0[0x90]; W1944SV* buf; };
 extern "C" {
 extern W1944MorphMgr* D_01d9e6e4;
 extern W1944MorphOut* D_01d9e6e8;
-W1944SV* func_001e7698(W1944MorphMgr*, s32);
-void func_001ea758(u8* base, W1944MorphKeys* k, W1944MorphCtx* c);  // 0x001ea758: definition moved into src/anon/unit_001e8ac8.cpp
+W1944SV* pppAlloc(W1944MorphMgr*, s32);
+void pppDrawVtMime(u8* base, W1944MorphKeys* k, W1944MorphCtx* c);  // 0x001ea758: definition moved into src/anon/unit_001e8ac8.cpp
 }
 
 // 0029de18: the first flag store goes through an int-parameter setter (keeps the two li 1 apart).
@@ -87,5 +87,5 @@ f32 func_001cbf50(f32);
 f32 cosf(f32);
 f32 sinf(f32);
 
-s32 func_001cb720(W1944Fx* o);  // 0x001cb720: definition moved into src/anon/unit_001ca8e0.cpp
+s32 YS__PRIZEEFFECT_PO__phase_get_po08(W1944Fx* o);  // 0x001cb720: definition moved into src/anon/unit_001ca8e0.cpp
 }

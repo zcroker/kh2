@@ -2,7 +2,7 @@
 
 extern "C" {
 u8* func_001bfd60(u8*, s32);
-void func_001ad990(u8*, f32, f32, f32);
+void YS__FADE__start(u8*, f32, f32, f32);
 
 struct Col1945 { u8 r, g, b, a; };
 

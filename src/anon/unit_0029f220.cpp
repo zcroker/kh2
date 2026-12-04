@@ -6,7 +6,7 @@ namespace n0029f220 {
 extern void* D_0035f200 asm("D_0035f200");
 s32 func_00242848(s32) asm("func_00242848");
 void Tz__Jiminy__LoadData(s32) asm("Tz__Jiminy__LoadData");
-void func_00275b60() asm("func_00275b60");
+void Tz__Jiminy__SetLoopMainFrame() asm("Tz__Jiminy__SetLoopMainFrame");
 void Tz__Jiminy__SetParentSeqNum(s32, s32) asm("Tz__Jiminy__SetParentSeqNum");
 s32 func_00276358() asm("func_00276358");
 s32 func_00276368() asm("func_00276368");
@@ -72,7 +72,7 @@ void Tz__JmAnsem__CtrlTop(void) {
     }
     if ((sel != -1 || func_00289310(D_0035f200)) && !func_00276398()) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
-        func_00275b60();
+        Tz__Jiminy__SetLoopMainFrame();
     }
     if (st == 0 && func_00276398()) {
         func_00287c90(1);

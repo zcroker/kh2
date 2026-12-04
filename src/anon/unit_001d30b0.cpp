@@ -96,7 +96,7 @@ void YS__EVENT_CAMERA__make_matrix(O1d3148* o) {
     }
 }
 
-void func_001d32e8(u8* a0, u32 a1, u32 a2) {
+void YS__EVENT_CAMERA__replace(u8* a0, u32 a1, u32 a2) {
     if (*(u32*)(a0 + 4) == a1) *(u32*)(a0 + 4) = a2;
 }
 

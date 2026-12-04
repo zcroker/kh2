@@ -6,9 +6,9 @@ struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" {
 void func_00134508(s32, s32) asm("_Z13func_00134508ii");
 void u_call0_0018d790(void) asm("_Z16u_call0_0018d790v");
-void wtarget_00198690(u32, u32, u32, u32) asm("_Z16wtarget_00198690jjjj");
-u32 func_001b84b8(u32, u32, u32, u32) asm("_Z13func_001b84b8jjjj");
-void wtarget_001e7230(u32, u32, u32, u32) asm("_Z16wtarget_001e7230jjjj");
+void YS__STDOBJ___OVR_post_exec(u32, u32, u32, u32) asm("_Z26YS__STDOBJ___OVR_post_execjjjj");
+u32 YS__LIBRETTO__exec(u32, u32, u32, u32) asm("_Z18YS__LIBRETTO__execjjjj");
+void pppMemClear(u32, u32, u32, u32) asm("_Z11pppMemClearjjjj");
 void wtarget_0028d068(u32, u32, u32, u32) asm("_Z16wtarget_0028d068jjjj");
 
 s32 func_00139d78(void*);
@@ -80,7 +80,7 @@ static inline O18d* Next18d(O18d* n) { if (!n) return D_01c60cd8; return n->next
 void u_call0_0018d790(void);  // 0x0018d790: definition moved into src/anon/unit_0018d050.cpp
 
 void func_00198660(u32);  // to_1b0250_field
-void func_001d5770(u8*, Vec4*);
+void YS__SINGLETON_SE__exec(u8*, Vec4*);
 void func_0016a9b8(u32);
 // 00198690: moved to src/anon/unit_00197fe0.cpp
 
@@ -101,7 +101,7 @@ extern u8 D_00351ec0[];
 s32 YS__CHANGEIN__CanExec(void);  // 0x001b6070: definition moved into src/anon/unit_001b2780.cpp
 
 s32 YS__OBJ__is_heavy(u8*);
-u8* func_001b7998(u8*, u32);
+u8* YS__OBJCLSN__check_collision(u8*, u32);
 void func_0018a7d0(u8*, u32, Vec4*);
 void func_001b7df0(u8* p, u32 b);  // 0x001b7df0: definition moved into src/anon/unit_001b6a50.cpp
 
@@ -117,7 +117,7 @@ struct N1e0 { u8 pad[20]; N1e0* next; };
 extern N1e0* D_01d9e348;
 void func_001e01e8(N1e0*, u32, u32);
 static inline N1e0* Next1e0(N1e0* n) { if (!n) return D_01d9e348; return n->next; }
-void func_001e0230(u32 a, u32 b);  // 0x001e0230: definition moved into src/anon/unit_001deb58.cpp
+void ryj__PAX__Rebind(u32 a, u32 b);  // 0x001e0230: definition moved into src/anon/unit_001deb58.cpp
 
 // Prints three diagnostic lines, then traps.
 extern char D_0036e978[];
@@ -127,16 +127,16 @@ void func_002fdfc8(const char*, ...);  // device_vprintf_va
 void func_001e2ad8(u32 a, u32 b, u32 c, u32 d);  // 0x001e2ad8: definition moved into src/anon/unit_001e0cb8.cpp
 
 // Zero-fill: words then bytes. The nops reproduce the R5900 short-loop padding.
-void wtarget_001e7230(u32 a, u32 b, u32, u32);  // 0x001e7230: definition moved into src/anon/unit_001e0cb8.cpp
+void pppMemClear(u32 a, u32 b, u32, u32);  // 0x001e7230: definition moved into src/anon/unit_001e0cb8.cpp
 
 extern u8 D_0035de26;
 extern u8 D_00232150[];
 void func_00102c18(s32, s32, void*);
 s32 func_002282f0u(u16) asm("sa__EVENT__checkStart");
-void func_002322b8(u8* p);  // 0x002322b8: definition moved into src/anon/unit_00231500.cpp
+void sa__EVENT__set_player_offset_camera(u8* p);  // 0x002322b8: definition moved into src/anon/unit_00231500.cpp
 
 extern u8* D_0035ee48;
-void func_00250928(void);  // 0x00250928: definition moved into src/anon/unit_0024fbd0.cpp
+void lmmu_leave_new_marks(void);  // 0x00250928: definition moved into src/anon/unit_0024fbd0.cpp
 
 s32 func_002538f8(u32);  // entry16_get_flag_bit
 s32 func_00253928(u32);  // entry16_get_bit1

@@ -4,8 +4,8 @@ extern "C" {
 s32 sa__EVENT__checkStart(u16);
 void func_00225530(void);
 s32 func_002ba200(void);
-void func_002259f0(void);
-void func_00225a00(void);  // zero_global_byte_e
+void sa__EVENT__waitSoundOn(void);
+void sa__EVENT__waitSoundOff(void);  // zero_global_byte_e
 void func_00102448(s32, s32);
 void func_002ba220(u8, s32, s32, s32, s32, s32);
 void func_002ba830(u8, s32, s32);
@@ -13,16 +13,16 @@ s32 func_002b7148(s32);
 void func_00136b78(u8, s32);  // entry16_set_field8
 extern s32 D_00370d88[];
 extern s32 D_00370d78[];
-void func_002253a0(u8* p, s32 arg);  // 0x002253a0: definition moved into src/anon/unit_00224780.cpp
+void sa__EVENT__set_bgm_seq(u8* p, s32 arg);  // 0x002253a0: definition moved into src/anon/unit_00224780.cpp
 
 // ---- f3.cpp
-u8* func_001a1658(s32, s32);  // state_dispatch_0_1_14
+u8* YS__SHEET__AllocPart(s32, s32);  // state_dispatch_0_1_14
 void YS__SHEET__Free(u8*);
 bool YS__SHEET__is_mpdrive(u8*);
-bool func_001a2758(u8*);
-bool func_001a2778(u8*);
-bool func_001a2798(u8*);
-bool func_001a27b8(u8*);
+bool YS__SHEET__is_attack_max(u8*);
+bool YS__SHEET__is_wisdom_max(u8*);
+bool YS__SHEET__is_defence_max(u8*);
+bool YS__SHEET__is_ap_max(u8*);
 static inline bool IsFullA(u8* p) { return *(s32*)(p + 0) >= *(s32*)(p + 4); }
 static inline bool HasC(u8* p) { return p[433] < p[434]; }
 static inline bool IsFullB(u8* p) { return !YS__SHEET__is_mpdrive(p) && *(s32*)(p + 384) >= *(s32*)(p + 388); }
@@ -169,7 +169,7 @@ void Tz__Jiminy__SetParentSeqNum(s32, s32);
 void Tz__JmReport__Setup(void);
 s32 func_00289310(s32);
 s32 func_00276398(void);  // state_is_150
-void func_00275b60(void);
+void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
 s32 func_00287df0(s32, s32, s32, s32, s32);
 s32 func_00242848(s32);
@@ -213,12 +213,12 @@ f32* func_001dc5f8(u8*);
 f32* func_001dc648(u8*);
 f32* func_001dc620(u8*);
 u8* func_001de948(s32);
-void func_001dea80(u8*, u8*, D1ddef0*, u8*, f32);
+void ryj__PAX__MANAGER__MANAGER(u8*, u8*, D1ddef0*, u8*, f32);
 void ryj__PAX__MANAGER__get_obj_data(u8*);
 void func_00180df8(u8*, u8*);
 extern s32 D_00352b50;
 // Builds an entry from a descriptor and pushes its node onto the owner list head.
-u8* func_001ddef0(u8* self, D1ddef0* d, s32 a2, s32 a3, s32 a4, u8* w);  // 0x001ddef0: definition moved into src/anon/unit_001ddcf0.cpp
+u8* ryj__PAX__create_user(u8* self, D1ddef0* d, s32 a2, s32 a3, s32 a4, u8* w);  // 0x001ddef0: definition moved into src/anon/unit_001ddcf0.cpp
 
 // ---- f19.cpp
 extern s32 D_0035f01c;
@@ -233,7 +233,7 @@ s32 func_002892f8(s32);
 u8* func_002891b8(s32, s32);
 void func_00138c10(u8*, s32);
 s32 func_00192048(s32);
-void func_00262af8(void);
+void Tz__CmItem__UpdateHelpMess(void);
 s32 func_0028b038(s32);
 void Tz__ItemInfo__MakeMsgTbl(s32, s32, s32);
 u8* func_00281f30(s32);
@@ -242,7 +242,7 @@ E262820* func_00281f20(s32);
 void Tz__ScrollBar__SetPos(s32, s32);
 s32 func_00285d58(u16);
 s32 func_00285e30(u16);
-void func_00262820(void);  // 0x00262820: definition moved into src/anon/unit_0025f6b8.cpp
+void Tz__CmItem__UpdateListMess(void);  // 0x00262820: definition moved into src/anon/unit_0025f6b8.cpp
 
 // ---- f20.cpp
 extern u8* D_0035f60c;

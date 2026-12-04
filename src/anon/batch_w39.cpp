@@ -110,7 +110,7 @@ extern u8 D_00350378;
 extern u8 D_00350379;
 extern u32 D_01c61b40;
 u32 func_00198d20(int);
-void func_00196b88(void);  // 0x00196b88: definition moved into src/anon/unit_00195d00.cpp
+void YS__EVENT__Init(void);  // 0x00196b88: definition moved into src/anon/unit_00195d00.cpp
 
 // --- 00196e98
 int func_00227118(u32);
@@ -132,7 +132,7 @@ void func_00185b00(u8*);
 void func_001aea00(u8* p);  // 0x001aea00: definition moved into src/anon/unit_001ada38.cpp
 
 // --- 001afe70
-u8* func_001aff90(u32, u32, u32);
+u8* YS__VOICE__GetTableNum(u32, u32, u32);
 int func_001affe0(u8*, u32, u32);
 int func_001afe70(u32 a, u32 b, u32 c, u32* out);  // 0x001afe70: definition moved into src/anon/unit_001ada38.cpp
 
@@ -141,7 +141,7 @@ int func_001afe70(u32 a, u32 b, u32 c, u32* out);  // 0x001afe70: definition mov
 extern void* D_003525c8[];
 extern void* D_003525e8[];
 void func_00320400(u8*);
-void func_001d1678(u8*, int);  // obj_init_28bytes
+void YS__MISSION2D__init(u8*, int);  // obj_init_28bytes
 void func_001d19e8(u8*, int);
 void func_001d16e8(u8*, int, int);
 void func_001d1fa8(u8* p);  // 0x001d1fa8: definition moved into src/anon/unit_001d14e0.cpp
@@ -156,7 +156,7 @@ u16 func_001d5ec0(u16* p, int n, int a, int b);  // 0x001d5ec0: definition moved
 // --- 001d6e60
 struct S1d6 { u32 a; u32 n; };
 extern S1d6* D_01d5ba98;
-void func_001d6da8(u16*);
+void YS__SUMMON_TABLE__MakeList(u16*);
 int func_001d6e60(void);  // 0x001d6e60: definition moved into src/anon/unit_001d68e0.cpp
 
 // --- 001db5a8
@@ -164,14 +164,14 @@ struct S1db { u32 a; u32 n; u8 data[1]; };
 extern S1db* D_01d5baac;
 extern char D_00321b28[];
 int func_002fd248(int, void*, u32, int, const char*);
-void func_001db5a8(int id);  // 0x001db5a8: definition moved into src/anon/unit_001d9d00.cpp
+void YS__ENEMYPARAM__Get(int id);  // 0x001db5a8: definition moved into src/anon/unit_001d9d00.cpp
 
 // --- 00200638
 extern u8* D_01d9e6e8;
 extern u8 D_01d9e730[];
 extern u8 D_01d9e8c0[];
 void sceVu0MulMatrix(u8*, u8*, u8*);
-void func_00200638(u8* a, u32 unused, u8* c);  // 0x00200638: definition moved into src/anon/unit_00200578.cpp
+void pppRyjDrawMatrixWorld(u8* a, u32 unused, u8* c);  // 0x00200638: definition moved into src/anon/unit_00200578.cpp
 
 // --- 00222800
 // VU0: d.xy = ftoi4(s.xy), d.zw = ftoi0(s.zw); if s.xy falls outside
@@ -185,7 +185,7 @@ extern char D_003711e8[];
 extern char D_003711f8[];
 void func_002feee8(char*, const char*);
 void strlen(char*);  // strlen
-char* func_0022e188(const char* s);  // 0x0022e188: definition moved into src/anon/unit_0022d358.cpp
+char* sa__EVENT__getPaxFileName(const char* s);  // 0x0022e188: definition moved into src/anon/unit_0022d358.cpp
 
 // --- 00239eb8
 // Sets the scale x and flags whether the scale differs from (1, 1, 1).
@@ -219,12 +219,12 @@ extern u32 D_0035f010;
 extern u32* D_0035f0e4;
 u32 func_002811b0(u32, int);
 u32 func_001a1728(u32, int);
-void func_00267320(void);  // 0x00267320: definition moved into src/anon/unit_00265580.cpp
+void Tz__CmStat__AllocPlayerSheet(void);  // 0x00267320: definition moved into src/anon/unit_00265580.cpp
 
 // --- 00272a00
 u8* func_00257770(void);
 u32 func_00257140(int);
-u16* func_00273180(int, int);  // state_dispatch_2_3
+u16* Tz__CmCustom__GetFriendInfo(int, int);  // state_dispatch_2_3
 u32 func_00192048(u16);
 void func_00272a00(void);  // 0x00272a00: definition moved into src/anon/unit_00271e08.cpp
 

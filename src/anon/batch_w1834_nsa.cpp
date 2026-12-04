@@ -54,7 +54,7 @@ struct W1834Big {
     u8 b24c; u8 pad24d[3];
     s32 f250, f254, f258, f25c, f260, f264;
 };
-void func_001c2f90(W1834Grp*, W1834Big*);
+void YS__ABILITY__init(W1834Grp*, W1834Big*);
 static inline void w1834_h4_init(W1834H4* h) { h->a = 0; h->b = 0; h->c = 0; h->d = 0; }
 static inline void w1834_p2_init(W1834P2* p) { p->n = 99999; p->m = 1; }
 static inline void w1834_grp_init(W1834Grp* g) { s32 k; for (k = 0; k < 8; k++) g->a[k] = 0; }

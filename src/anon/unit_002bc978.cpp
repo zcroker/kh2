@@ -997,7 +997,7 @@ namespace n002bda38 {
 struct VObj2b { void (**vt)(VObj2b*); u8 pad[28]; VObj2b* next; };
 void func_002be148(u8*) asm("func_002be148");
 void func_00170950(u32) asm("func_00170950");
-void func_001b86e0(u32) asm("func_001b86e0");
+void YS__LIBRETTO__Free(u32) asm("YS__LIBRETTO__Free");
 void func_00170320(s32) asm("func_00170320");
 extern u32 D_003617fc asm("D_003617fc");
 extern u8 D_003637e0[] asm("D_003637e0");
@@ -1011,7 +1011,7 @@ void func_002bda38(u8* p) {
         o = n;
     }
     if (*(u32*)(p + 104)) func_00170950(*(u32*)(p + 104));
-    func_001b86e0(*(u32*)(p + 4));
+    YS__LIBRETTO__Free(*(u32*)(p + 4));
     func_00170320(-200);
     D_003617fc = 0;
     *(u32*)(p + 8) = (u32)D_003637e0;
@@ -1023,7 +1023,7 @@ namespace n002bdac8 {
 typedef void (*VFn)(void*);
 void func_002be148(void*) asm("func_002be148");
 void func_00170950(u32) asm("func_00170950");
-void func_001b86e0(u32) asm("func_001b86e0");
+void YS__LIBRETTO__Free(u32) asm("YS__LIBRETTO__Free");
 void func_00170320(s32) asm("func_00170320");
 union U003617fc { u32 v; u8 c; };
 extern U003617fc D_003617fc asm("D_003617fc");
@@ -1038,7 +1038,7 @@ void func_002bdac8(u8* p) {
         o = next;
     }
     if (*(u32*)(p + 104)) func_00170950(*(u32*)(p + 104));
-    func_001b86e0(*(u32*)(p + 4));
+    YS__LIBRETTO__Free(*(u32*)(p + 4));
     func_00170320(-200);
     D_003617fc.v = 0;
     *(void**)(p + 8) = D_003637e0;
@@ -1047,8 +1047,8 @@ void func_002bdac8(u8* p) {
 
 // ---- 002bdb58 from src/anon/tiny.cpp
 namespace n002bdb58 {
-void func_001b84b8(s32) asm("_Z13func_001b84b8i");
+void YS__LIBRETTO__exec(s32) asm("_Z18YS__LIBRETTO__execi");
 void func_002bdb58(BD_VALUE* bd) asm("_Z13func_002bdb58P8BD_VALUE");
-void func_002bdb58(BD_VALUE* bd) { func_001b84b8(bd[1].i); }
+void func_002bdb58(BD_VALUE* bd) { YS__LIBRETTO__exec(bd[1].i); }
 }  // namespace n002bdb58
 

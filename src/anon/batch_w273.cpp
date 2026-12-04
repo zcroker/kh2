@@ -61,7 +61,7 @@ void func_0023e858(Obj273*, s32, f32);
 void func_0023e8b8(Obj273*, s32, f32);
 void func_0023e8d8(Obj273*, s32, f32);
 void func_0023e9c8(Obj273*, s32, s32);
-void func_0026e1e0(void);  // 0x0026e1e0: definition moved into src/anon/unit_0026c450.cpp
+void Tz__Selector__CreateObj(void);  // 0x0026e1e0: definition moved into src/anon/unit_0026c450.cpp
 
 void func_001705a8(void);
 s32 func_00170d38(s32);

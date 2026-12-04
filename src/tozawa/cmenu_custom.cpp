@@ -4,7 +4,7 @@ namespace Tz {
 
 extern u32 D_0035f12c asm("D_0035f12c");
 
-extern "C" u32 func_001a80c8(...);  // table24_find_by_id
+extern "C" u32 YS__ITEM_TABLE__Get(...);  // table24_find_by_id
 
 // 0x00273140: definition moved into src/anon/unit_00271e08.cpp
 

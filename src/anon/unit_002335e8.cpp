@@ -210,7 +210,7 @@ void u_call0_00233c98(void) asm("_Z16u_call0_00233c98v");
 // Clears a 256-entry u64 table; the original has a 3-nop pad in the loop (asm).
 extern u64 D_01dadc00[] asm("D_01dadc00");
 void sceMcInit(void) asm("sceMcInit");
-void func_00233ce0(void) asm("func_00233ce0");
+void YI__MCARD__Init(void) asm("YI__MCARD__Init");
 /*TARGET 00233c98*/
 void u_call0_00233c98(void) asm("_Z16u_call0_00233c98v");
 void u_call0_00233c98(void) {
@@ -225,7 +225,7 @@ void u_call0_00233c98(void) {
 
         p++;
     } while (i > 0);
-    func_00233ce0();
+    YI__MCARD__Init();
 }
 }  // namespace n00233c98
 
@@ -252,8 +252,8 @@ extern s32 D_01dae478 asm("D_01dae478");
 extern s32 D_01dae47c asm("D_01dae47c");
 extern W8022_E480 D_01dae480[2][4] asm("D_01dae480");
 /*TARGET 00233ce0*/
-void func_00233ce0(void) asm("func_00233ce0");
-void func_00233ce0(void) {
+void YI__MCARD__Init(void) asm("YI__MCARD__Init");
+void YI__MCARD__Init(void) {
     s32 i, j;
     for (i = 0; i < 2; i++) {
         D_01dae580[i] = 1;
@@ -323,8 +323,8 @@ extern s32 D_0035e364 asm("D_0035e364");
 extern s32 D_0035e36c asm("D_0035e36c");
 extern s32 D_0035e370 asm("D_0035e370");
 /*TARGET 00233e70*/
-s32 func_00233e70(s32 id) asm("func_00233e70");
-s32 func_00233e70(s32 id) {
+s32 YI__MCARD__Sync(s32 id) asm("YI__MCARD__Sync");
+s32 YI__MCARD__Sync(s32 id) {
     s32 r;
     if (id == 0) goto Z;
     {
@@ -771,10 +771,10 @@ void func_002340f0(u32, u32, u32, u32, u32, u32) asm("func_002340f0");
 /*TARGET 00234590*/
 // 00229d40: moved to src/sasa/musical_combo.cpp (linked unit)
 
-void func_00234590(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0) asm("func_00234590");
+void YI__MCARD__EntryInfoRoot(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0) asm("YI__MCARD__EntryInfoRoot");
 // 00229d40: moved to src/sasa/musical_combo.cpp (linked unit)
 
-void func_00234590(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0) {
+void YI__MCARD__EntryInfoRoot(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0) {
     func_002340f0(a0, 0, a1, a2, a3, t0);
 }
 }  // namespace n00234590
@@ -795,8 +795,8 @@ void func_002345c0(u32 a, u32 b, u32 c, u32 d, u32 e) {
 namespace n002345f0 {
 u32 func_002341e8(u32, u32, u32, u32) asm("_Z13func_002341e8jjjj");
 /*TARGET 002345f0*/
-u32 func_002345f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002345f0jjjj");
-u32 func_002345f0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YI__MCARD__EntryFormat(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YI__MCARD__EntryFormatjjjj");
+u32 YI__MCARD__EntryFormat(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_002341e8(a0, 0x00000000u, a1, a3);
 }
 }  // namespace n002345f0
@@ -812,8 +812,8 @@ u32 func_00234610(u32 a0, u32 a1) { return func_00234240(a0, 0, a1); }
 namespace n00234630 {
 u32 func_00234298(u32, u32, u32, u32) asm("_Z13func_00234298jjjj");
 /*TARGET 00234630*/
-u32 func_00234630(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00234630jjjj");
-u32 func_00234630(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YI__MCARD__EntryChangedir(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25YI__MCARD__EntryChangedirjjjj");
+u32 YI__MCARD__EntryChangedir(u32 a0, u32 a1, u32 a2, u32 a3) {
     return func_00234298(a0, 0x00000000u, a1, a2);
 }
 }  // namespace n00234630
@@ -949,8 +949,8 @@ u32 MCARD::GetResultChangeDir() {
 namespace n002347a8 {
 extern u32 D_01dae450 asm("D_01dae450");
 /*TARGET 002347a8*/
-u32 func_002347a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002347a8jjjj");
-u32 func_002347a8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe468
+u32 YI__MCARD__GetResultMakeDir(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YI__MCARD__GetResultMakeDirjjjj");
+u32 YI__MCARD__GetResultMakeDir(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe468
     (void)a0;
     (void)a1;
     (void)a2;
@@ -963,8 +963,8 @@ u32 func_002347a8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe468
 namespace n002347b8 {
 extern u32 D_01dae454 asm("D_01dae454");
 /*TARGET 002347b8*/
-u32 func_002347b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002347b8jjjj");
-u32 func_002347b8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe454
+u32 YI__MCARD__GetResultMakeFile(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28YI__MCARD__GetResultMakeFilejjjj");
+u32 YI__MCARD__GetResultMakeFile(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe454
     (void)a0;
     (void)a1;
     (void)a2;
@@ -977,8 +977,8 @@ u32 func_002347b8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe454
 namespace n002347c8 {
 extern u32 D_01dae458 asm("D_01dae458");
 /*TARGET 002347c8*/
-u32 func_002347c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002347c8jjjj");
-u32 func_002347c8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe470
+u32 YI__MCARD__GetResultDelete(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26YI__MCARD__GetResultDeletejjjj");
+u32 YI__MCARD__GetResultDelete(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe470
     (void)a0;
     (void)a1;
     (void)a2;
@@ -1005,8 +1005,8 @@ u32 YI__MCARD__GetResultRead(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1d
 namespace n002347e8 {
 extern u32 D_01dae460 asm("D_01dae460");
 /*TARGET 002347e8*/
-u32 func_002347e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002347e8jjjj");
-u32 func_002347e8(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe460
+u32 YI__MCARD__GetResultWrite(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25YI__MCARD__GetResultWritejjjj");
+u32 YI__MCARD__GetResultWrite(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_1dbe460
     (void)a0;
     (void)a1;
     (void)a2;
@@ -1079,8 +1079,8 @@ u32 func_00234868(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n00234888 {
 extern u8 D_01dae480 asm("D_01dae480");
 /*TARGET 00234888*/
-u32 func_00234888(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00234888jjjjjjjj");
-u32 func_00234888(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry32_word
+u32 YI__MCARD__GetFreeCluster(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25YI__MCARD__GetFreeClusterjjjjjjjj");
+u32 YI__MCARD__GetFreeCluster(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry32_word
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r4 = (u32)(r4 << 2);
     r15 = (u32)&D_01dae480;

@@ -58,13 +58,13 @@ void func_00192868(u32, u32, S24);
 struct E56 { u32 a, b; u16* p; u8 pad[44]; };
 extern s32 D_00350440;
 extern E56 D_01c62198[];
-u32 ctarget_0019b260(u32 id, u32, u32, u32) asm("_Z16ctarget_0019b260jjjj");
-u32 ctarget_0019b260(u32 id, u32, u32, u32);  // 0x0019b260: definition moved into src/anon/unit_00199688.cpp
+u32 YS__UNIT_GROUP__Search(u32 id, u32, u32, u32) asm("_Z22YS__UNIT_GROUP__Searchjjjj");
+u32 YS__UNIT_GROUP__Search(u32 id, u32, u32, u32);  // 0x0019b260: definition moved into src/anon/unit_00199688.cpp
 
 // Adds n to a counter capped at 100, and to two halfword totals.
-void func_001a2668(u8* p, s32 n);  // 0x001a2668: definition moved into src/anon/unit_0019fb70.cpp
+void YS__SHEET__add_ap(u8* p, s32 n);  // 0x001a2668: definition moved into src/anon/unit_0019fb70.cpp
 
-s32 func_001a8f10(s32 x);  // 0x001a8f10: definition moved into src/anon/unit_001a8618.cpp
+s32 YS__MEMBER__PartToMemberPart(s32 x);  // 0x001a8f10: definition moved into src/anon/unit_001a8618.cpp
 
 void func_001ac378(void*, u32, u32, u32, u32, u32, u32);
 void func_001aa668(void*, void*);
@@ -80,12 +80,12 @@ void func_001bc730(u8* p, s32 i);  // 0x001bc730: definition moved into src/anon
 
 // Pops the stack pointer at +2240 (clearing the top slot).
 void func_002ba2e8(u32, u32);
-void func_001bd618(u8* p, u8 flag);  // 0x001bd618: definition moved into src/anon/unit_001bc568.cpp
+void YS__PLAYER_COMMAND__close(u8* p, u8 flag);  // 0x001bd618: definition moved into src/anon/unit_001bc568.cpp
 
 void func_00177dc8(void*, u32, u32, u32, u32);
-void func_001d56f0(void*);  // zero_three_words
+void YS__SINGLETON_SE__SINGLETON_SE(void*);  // zero_three_words
 extern u8 D_003521e0[];
-void func_001ced68(u8* p, u32 a1, u32 a2, u32 a3);  // 0x001ced68: definition moved into src/anon/unit_001ce6e8.cpp
+void YS__TRPLAYER__TRPLAYER(u8* p, u32 a1, u32 a2, u32 a3);  // 0x001ced68: definition moved into src/anon/unit_001ce6e8.cpp
 
 void func_001d2110(void*, s32);
 void func_001d2248(void*, s32);
@@ -106,13 +106,13 @@ u8 func_001e7cc0(void*);
 u8 func_001e2c00(void* pMng);  // 0x001e2c00: definition moved into src/anon/unit_001e0cb8.cpp
 
 u8 get_st(void*, void*);
-void func_002092e0(u8* a, u32* b, u8* c);  // 0x002092e0: definition moved into src/anon/unit_002090c0.cpp
+void pppRyjDrawKekoto(u8* a, u32* b, u8* c);  // 0x002092e0: definition moved into src/anon/unit_002090c0.cpp
 
 extern u32 D_0035dae4;
 u32 func_00227818(u32);
 u32 func_00225eb8(u32, u32, u32);
 u32 func_00227858(u32, u32, u32);
-u32 func_00225640(u32 a, u32 b, u32 c);  // 0x00225640: definition moved into src/anon/unit_00224780.cpp
+u32 sa__EVENT__readBgmBuffAlloc(u32 a, u32 b, u32 c);  // 0x00225640: definition moved into src/anon/unit_00224780.cpp
 
 extern char D_01dad938[];
 extern char D_00371138[];
@@ -137,7 +137,7 @@ void func_002409b8(u8* p);  // 0x002409b8: definition moved into src/anon/unit_0
 struct BF242 { u32 lo : 8; u32 f : 1; u32 hi : 23; };
 struct X242 { u32 a; BF242 b; };
 u8* func_001058e8(void);
-void func_00242d80(u8 f);  // 0x00242d80: definition moved into src/anon/unit_00242478.cpp
+void Tz__Config__SetCameraVRev(u8 f);  // 0x00242d80: definition moved into src/anon/unit_00242478.cpp
 
 extern char D_01e2bba0[];
 extern char D_00374fa8[];

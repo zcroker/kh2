@@ -40,11 +40,11 @@ void sa__EVENT__set_bin_seq_mission_effect(W291S22* s);  // 0022c590: moved to s
 extern u8 D_0035f0b0;
 s32 func_00240ba0(); s32 func_00287cd0(); s32 func_002b4ff8(); void func_00287cc0(s32);
 s32 func_00241a48(); void func_00287bd0(s32, s32); s32 func_00287d30();
-s32 func_00240430(); void func_00240118(s32, s32, s32); void func_00241450(s32); void func_00287d20(s32);
-s32 func_00233e70(s32); s32 func_00234798(); s32 func_00234758(); void Tz__MCard__GetDirInfo(s32);
-void func_002b5108(s32, s32); void Tz__CmSLBase__SetupWarningConfirm(s32); s32 func_00241a88(s32); void func_00241a60();
+s32 Tz__MCard__GetFnameBuffer(); void Tz__MCard__GetFname(s32, s32, s32); void func_00241450(s32); void func_00287d20(s32);
+s32 YI__MCARD__Sync(s32); s32 func_00234798(); s32 func_00234758(); void Tz__MCard__GetDirInfo(s32);
+void func_002b5108(s32, s32); void Tz__CmSLBase__SetupWarningConfirm(s32); s32 Tz__MCard__CheckSystem(s32); void Tz__MCard__ResetFindSystem();
 s32 func_00288040(); void func_00288018();  // global_zero_4dwords
-void func_0025b050();  // 0x0025b050: definition moved into src/anon/unit_002588e8.cpp
+void Tz__CmSave__CtrlCheckSys();  // 0x0025b050: definition moved into src/anon/unit_002588e8.cpp
 
 extern W291P28* D_0035f2b4;
 extern W291T28 D_003742c8[];

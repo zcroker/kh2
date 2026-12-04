@@ -20,7 +20,7 @@ s32 func_00239d10(void*);
 u32 func_0014aba8();
 void func_0014aa58(u32, s32, s32);
 void func_0013f020();
-void func_0023acd8(void*);
+void YI__SEQUENCE__Control(void*);
 void YI__SEQUENCE__Draw(void*);
 s32 dk__KeyHoleJumpEffect__jumpEffectOut_task();  // 0x0015d440: definition moved into src/anon/unit_0015d440a.cpp
 
@@ -44,7 +44,7 @@ extern u8 D_00347f98[];
 extern u8 D_0035eb98[];
 extern u32* D_0035eea4;
 extern s16* D_0035ee9c;
-void func_002529a8();
+void Tz__ALCA__SetLayList();
 u32* func_0023ee30(u32);
 void func_0031a838(u32*);
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u32*);  // obj_ctor_36eac8

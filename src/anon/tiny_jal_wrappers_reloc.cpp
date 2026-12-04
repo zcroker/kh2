@@ -10,7 +10,7 @@ u32 func_00185b00(u32, u32, u32, u32);
 u32 YS__SAVERAM_BATTLE__get_partram(u32, u32, u32, u32);
 u32 YS__SAVERAM_BATTLE__get_formram(u32, u32, u32, u32);
 u32 YS__ITEM__MakeMessage(u32, u32, u32, u32);
-u32 func_001a4db0(u32, u32, u32, u32);
+u32 YS__PRIZE__PRIZE(u32, u32, u32, u32);
 u32 func_001ae9a0(u32, u32, u32, u32);
 u32 func_001b1d20(u32, u32, u32, u32);
 u32 func_001baa58(u32, u32, u32, u32);
@@ -120,7 +120,7 @@ u32 func_001ca678(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ca678: definition mo
 
 u32 func_001cbb18(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001cbb18: definition moved into src/anon/unit_001ca8e0.cpp
 
-u32 func_001cbb58(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001cbb58: definition moved into src/anon/unit_001ca8e0.cpp
+u32 YS__PRIZE_PO__PRIZE_PO(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001cbb58: definition moved into src/anon/unit_001ca8e0.cpp
 
 // 001cc048: moved to src/anon/unit_001cc048.cpp
 
@@ -130,7 +130,7 @@ u32 func_001cbb58(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001cbb58: definition mo
 
 u32 func_001d2810(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d2810: definition moved into src/anon/unit_001d2810.cpp
 
-u32 func_001d2850(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d2850: definition moved into src/anon/unit_001d2810.cpp
+u32 YS__PRIZE_HE__PRIZE_HE(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d2850: definition moved into src/anon/unit_001d2810.cpp
 
 // 001d33e0: moved to src/anon/unit_001d30b0.cpp
 

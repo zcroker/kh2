@@ -64,7 +64,7 @@ void func_00181178(u32);
 extern u8 D_0032bb30[];
 // 00181a90: moved to src/yasui/libys/progress.cpp
 
-u32 func_001b58f0(u32, u32, u32, u32);
+u32 YS__LIMIT__start_effect(u32, u32, u32, u32);
 void func_0018fee8(u32* p);  // 0x0018fee8: definition moved into src/anon/unit_0018f140.cpp
 
 struct Pair12 { u32 a; u32 b; u32 c; };
@@ -124,7 +124,7 @@ void func_002346f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);  // 0x002346f0: defi
 
 struct Ent20 { u32 _0; u32 b; u32 _8; u32 c; u32 _10; };
 struct Tbl { u32 _0; u32 _4; Ent20* ents; u32* idx; };
-void func_002374c8(Tbl* t, int i, int j, u32 v);  // 0x002374c8: definition moved into src/anon/unit_00237068.cpp
+void YI__SPRITE__SetGroupY(Tbl* t, int i, int j, u32 v);  // 0x002374c8: definition moved into src/anon/unit_00237068.cpp
 
 extern u32 D_0035eb88;
 extern u32 D_0035eb8c;

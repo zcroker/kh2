@@ -11,6 +11,6 @@ void YS__OBJ__is_valid(Obj*);
 // Fade each live entry's object value from 'from' to 'to' over [start, end).
 // The FULL path is written in both arms so CSE shares one hi(D_0035dcfc) and
 // cross-jumping merges the copies into the original's single out-of-line block.
-void func_0022f3a8(void);  // 0x0022f3a8: definition moved into src/anon/unit_0022d358.cpp
+void sa__EVENT__entry_ctrl(void);  // 0x0022f3a8: definition moved into src/anon/unit_0022d358.cpp
 
 }

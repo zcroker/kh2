@@ -20,7 +20,7 @@ extern Eff1b1560* D_01d44100;
 extern u8 D_00350e8c;
 Fog1b1560* f1b1560_getFogDefault(void) asm("_ZN2dk8MapColor13getFogDefaultEv");
 s32 func_001b1b58(Eff1b1560*);
-void func_001b1ab8(Eff1b1560*);
+void YS__LIGHT__destroy(Eff1b1560*);
 void func_0015efa0(u8, u8, u8);
 void dk__MapColor__setDefaultFog(u8, u8, u8, f32, f32, f32, f32);
 void dk__Map__noDrawAll(void);

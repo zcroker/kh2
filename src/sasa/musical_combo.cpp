@@ -31,7 +31,7 @@ struct W1635Combo {
 extern "C" {
 void* W1635_getImage(void) asm("_ZN2sa14MUSICAL_TARGET8getImageEv");
 void* W1635_getSqd(void) asm("_ZN2sa10MUSICAL_2D6getSqdEv");
-void func_0022a0f8(W1635ComboPart*, s32, s32, s32);
+void sa__CIRCLE_MASK_INPUT__create(W1635ComboPart*, s32, s32, s32);
 void dk__GAUGE_ONE__create(W1635Sel*, s32, void*, void*, s32, s32, s32);
 void dk__Sprite__create(W1635Sel*, s32, void*, void*, s32, s32);
 void W1635_hide(W1635Sel*) asm("_ZN2dk5Obj2D4hideEv");
@@ -59,7 +59,7 @@ void dk__Sprite3D__update(void*);
 void dk_Obj2D_leave(void*) asm("_ZN2dk5Obj2D5leaveEv");
 void dk_Obj2D_show(void*) asm("_ZN2dk5Obj2D4showEv");
 
-void func_002298a8(W1635Combo* c, s32 mode);
+void sa__MUSICAL_COMBO__create(W1635Combo* c, s32 mode);
 
 namespace sa { struct MUSICAL_COMBO { static void* start(int); void showFace(); void hideFace(); }; }
 
@@ -67,11 +67,11 @@ void* sa::MUSICAL_COMBO::start(int mode) {
     u8* h = *(u8**)(*(u8**)(D_00340000 + 32640) + 20);
     u8* o = (**(AllocFn**)h)(h, 2992, 0);
     func_00322418(o);
-    func_002298a8((W1635Combo*)o, mode);
+    sa__MUSICAL_COMBO__create((W1635Combo*)o, mode);
     return o;
 }
 
-void func_002298a8(W1635Combo* c, s32 mode) {
+void sa__MUSICAL_COMBO__create(W1635Combo* c, s32 mode) {
     s32 faceNo = 111;
     s32 ringNo = 96;
     s32 gaugeNo = 137;
@@ -84,10 +84,10 @@ void func_002298a8(W1635Combo* c, s32 mode) {
         gaugeNo = 135;
     }
     W1635ComboPart* p0 = &c->part[0];
-    func_0022a0f8(p0, 2500, 0, 11);
+    sa__CIRCLE_MASK_INPUT__create(p0, 2500, 0, 11);
     W1635ComboPart* p1 = &c->part[1];
     register W1635Sel* ring asm("$16") = &c->ring;
-    func_0022a0f8(p1, 2500, 1, 11);
+    sa__CIRCLE_MASK_INPUT__create(p1, 2500, 1, 11);
     asm("" : "+r"(ring));
     dk__GAUGE_ONE__create(ring, 2500, sqd, img, ringNo, 100, 11);
     W1635Sel* gauge = &c->gauge;
@@ -179,12 +179,12 @@ void sa__MUSICAL_COMBO__createCircle(W2023Self* s, s32 i, u32 z1, u32 z2, f32 x)
     W2023_show(p->obj);
 }
 
-void func_00229d40(u8* a0) {
+void sa__MUSICAL_COMBO__updateGauge(u8* a0) {
     sa__MUSICAL_COMBO__createCircle((W2023Self*)a0, 1, 200, 0, (f32)*(s32*)(a0 + 2972));
 }
 
 void sa__MUSICAL_COMBO__update(void* p) {
-    func_00229d40((u8*)p);
+    sa__MUSICAL_COMBO__updateGauge((u8*)p);
     dk__Sprite3D__update(p);
 }
 

@@ -45,7 +45,7 @@ struct W1695Key { f32 eye[3]; f32 target[3]; f32 roll; f32 fov; };
 s32 func_00162088(void) asm("func_00162088");
 s32 func_00232328(void) asm("func_00232328");
 void sa__EVENT__calcValue_enc(W1695Key* out, void* track, f32 t) asm("sa__EVENT__calcValue_enc");
-void func_00231390(W1695Key* out, void* ctl, f32 t) asm("func_00231390");
+void sa__EVENT__calcValue_objDefault(W1695Key* out, void* ctl, f32 t) asm("sa__EVENT__calcValue_objDefault");
 void func_002314c0(W1695Key* key) asm("func_002314c0");
 void func_0015d2e8(W1695Vec eye, W1695Vec target, f32 roll, f32 fov, s32 one, u8 a, u8 b, u8 c) asm("func_0015d2e8");
 void* W1695_GetPlayer(void) asm("_ZN2YS3OBJ9GetPlayerEv");
@@ -62,7 +62,7 @@ extern u8 D_0035de15 asm("D_0035de15");
 extern W1695Mtx* D_0035de18 asm("D_0035de18");
 extern W1695Camera D_0035db20 asm("D_0035db20");
 extern u8 D_0035de90[8][32] asm("D_0035de90");
-static inline __attribute__((always_inline)) void W1695_Ctl(W1695Key* k, void* c, f32 t) { func_00231390(k, c, t); }
+static inline __attribute__((always_inline)) void W1695_Ctl(W1695Key* k, void* c, f32 t) { sa__EVENT__calcValue_objDefault(k, c, t); }
 /*TARGET 00231500*/
 void sa__EVENT__camera_ctrl(void) asm("sa__EVENT__camera_ctrl");
 void sa__EVENT__camera_ctrl(void) {
@@ -341,8 +341,8 @@ void sa__EVENT__set_bin_seq_objcamera(s16* p) {
 namespace n00232100 {
 extern u32 D_0035de0b asm("D_0035de0b");
 /*TARGET 00232100*/
-void func_00232100(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00232100jjjj");
-void func_00232100(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sa__EVENT__set_bin_seq_start_camera(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35sa__EVENT__set_bin_seq_start_camerajjjj");
+void sa__EVENT__set_bin_seq_start_camera(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -406,8 +406,8 @@ s32 YS__OBJ__is_valid(u8*) asm("YS__OBJ__is_valid");
 void kn__Camera__lookAt_2(void*, V4*, V4*) asm("kn__Camera__lookAt_2");
 void func_001024a8(void*) asm("func_001024a8");
 /*TARGET 00232150*/
-void func_00232150(void* self) asm("func_00232150");
-void func_00232150(void* self) {
+void sa__EVENT__playerOffsetCameraTask(void* self) asm("sa__EVENT__playerOffsetCameraTask");
+void sa__EVENT__playerOffsetCameraTask(void* self) {
     OO* o;
     if (func_002283b0()) o = func_00227cd8(1363);
     else if (func_002283c8()) o = func_00227cd8(1489);
@@ -439,8 +439,8 @@ extern u8 D_00232150[] asm("D_00232150");
 void func_00102c18(s32, s32, void*) asm("func_00102c18");
 s32 func_002282f0u(u16) asm("sa__EVENT__checkStart");
 /*TARGET 002322b8*/
-void func_002322b8(u8* p) asm("func_002322b8");
-void func_002322b8(u8* p) {
+void sa__EVENT__set_player_offset_camera(u8* p) asm("sa__EVENT__set_player_offset_camera");
+void sa__EVENT__set_player_offset_camera(u8* p) {
     if (func_002282f0u(*(u16*)(p + 4))) return;
     if (!*(u16*)(p + 6)) {
         if (D_0035de26) return;
@@ -528,9 +528,9 @@ void func_002feee8(char*, char*) asm("func_002feee8");
 void strlen(char*) asm("strlen");
 /*TARGET 00232498*/
 // strlen
-char* func_00232498(char* name) asm("func_00232498");
+char* sa__EVENT__getAudioFileName(char* name) asm("sa__EVENT__getAudioFileName");
 // strlen
-char* func_00232498(char* name) {
+char* sa__EVENT__getAudioFileName(char* name) {
     D_01dadbb0[0] = 0;
     u32 v = func_00232348(name);
     func_002fee78(D_01dadbb0, D_003712d8, v);
@@ -552,7 +552,7 @@ struct Obj232 {
     char name[16];
 };
 Obj232* func_00227a60(void*, s32) asm("func_00227a60");
-char* func_00232498(void*) asm("func_00232498");
+char* sa__EVENT__getAudioFileName(void*) asm("sa__EVENT__getAudioFileName");
 char* func_002ff2e8(char*, const char*) asm("func_002ff2e8");
 u32 func_00227870(char*, void*, void*) asm("func_00227870");
 void func_00226030(void) asm("func_00226030");
@@ -561,7 +561,7 @@ void YS__FILE__ReadBack(char*, u32, void*, void*) asm("YS__FILE__ReadBack");
 void sa__EVENT__audio_read_set(void* a0, void* a1) asm("sa__EVENT__audio_read_set");
 void sa__EVENT__audio_read_set(void* a0, void* a1) {
     Obj232* s = func_00227a60(a0, 3);
-    func_002ff2e8(s->name, func_00232498(a0));
+    func_002ff2e8(s->name, sa__EVENT__getAudioFileName(a0));
     s->id = func_00227870(s->name, s, a1);
     YS__FILE__ReadBack(s->name, s->id, (void*)func_00226030, s);
 }
@@ -570,7 +570,7 @@ void sa__EVENT__audio_read_set(void* a0, void* a1) {
 // 00232590 (was src/anon/batch_w36.cpp)
 namespace n00232590 {
 s32 func_002283e0(void) asm("func_002283e0");
-u32 func_00227120(void) asm("func_00227120");
+u32 sa__EVENT__getProjectName(void) asm("sa__EVENT__getProjectName");
 // get_data_1dbd8f8
 s32 strncmp(u32, const char*, u32) asm("strncmp");
 extern const char D_003712f0[] asm("D_003712f0");
@@ -584,7 +584,7 @@ void sa__EVENT__set_audio_data(void) asm("sa__EVENT__set_audio_data");
 void sa__EVENT__set_audio_data(void) {
     D_0035e359 = 0;
     if (func_002283e0()) {
-        if (strncmp(func_00227120(), D_003712f0, 12) == 0) D_0035e359 = 1;
+        if (strncmp(sa__EVENT__getProjectName(), D_003712f0, 12) == 0) D_0035e359 = 1;
     }
 }
 }  // namespace n00232590
@@ -729,8 +729,8 @@ s32 sa__EVENT__checkStart(s32) asm("sa__EVENT__checkStart");
 s32 func_002baa20(u32) asm("func_002baa20");
 void func_002b797c(u32, u32, s32) asm("func_002b797c");
 /*TARGET 002328c0*/
-void func_002328c0(U7_SeReq* r) asm("func_002328c0");
-void func_002328c0(U7_SeReq* r) {
+void sa__EVENT__set_bin_voice_all_fadeout(U7_SeReq* r) asm("sa__EVENT__set_bin_voice_all_fadeout");
+void sa__EVENT__set_bin_voice_all_fadeout(U7_SeReq* r) {
     U7_SeTbl* t;
     s32 sh, i;
     U7_SeEnt* e;
@@ -764,8 +764,8 @@ void func_00232718(void) asm("func_00232718");
 // decrement_global_clamped
 void func_002278e0(Obj*) asm("func_002278e0");
 /*TARGET 00232988*/
-void func_00232988(void) asm("func_00232988");
-void func_00232988(void)
+void sa__EVENT__audio_free(void) asm("sa__EVENT__audio_free");
+void sa__EVENT__audio_free(void)
 {
     Tbl* t = D_0035de4c;
     if (!t) return;
@@ -884,8 +884,8 @@ u32 sa__EVENT__checkStart(...) asm("sa__EVENT__checkStart");
 void func_002bbed0(...) asm("func_002bbed0");
 void SOUND__silentBgSeOff(...) asm("SOUND__silentBgSeOff");
 /*TARGET 00232d60*/
-void func_00232d60(u8* a0) asm("_Z13func_00232d60Ph");
-void func_00232d60(u8* a0) {
+void sa__EVENT__set_bin_seq_bgse(u8* a0) asm("_Z27sa__EVENT__set_bin_seq_bgsePh");
+void sa__EVENT__set_bin_seq_bgse(u8* a0) {
     u8* s0 = a0;
     if (sa__EVENT__checkStart((u32)*(s16*)(a0 + 4)) != 0) {
         return;

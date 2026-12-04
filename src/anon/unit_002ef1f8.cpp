@@ -23,9 +23,9 @@ void YI__IMAGE__Init(void*, u32);
 void YI__SEQUENCE__Init(void*, u32, void*);
 void* func_00236ca8(u32, u32);
 u32 func_0023c4b8(void*, u32);
-void func_0023acd8(void*);
+void YI__SEQUENCE__Control(void*);
 s32 func_00239d10(void*);
-void func_002367c8(void*);
+void YI__IMAGE__InitLoadImage(void*);
 void func_00236788(void*);
 void func_00239fd0(void*, f32, f32, f32, f32);
 void YI__SEQUENCE__Draw(void*);
@@ -117,7 +117,7 @@ void func_002ef5c8(SeqPlayer2ef370* s, s32 id);
 
 s32 seq_2ef438(SeqPlayer2ef370* s) {
     if (s->flags & 4) return 0;
-    func_0023acd8(s->seq);
+    YI__SEQUENCE__Control(s->seq);
     if (func_00239d10(s->seq) == 0) {
         ReqQueue2ef370* q = &s->queue;
         if (!q->empty()) {
@@ -133,7 +133,7 @@ s32 seq_2ef438(SeqPlayer2ef370* s) {
 }
 
 void seq_2ef4f8(SeqPlayer2ef370* s, Pos2ef340 pos, Rgba2ef340 c) {
-    func_002367c8(s->cur);
+    YI__IMAGE__InitLoadImage(s->cur);
     func_00236788(s->cur);
     u8* q = s->seq;
     func_00239fd0(q, c.r * 0.0078125f, c.g * 0.0078125f, c.b * 0.0078125f, c.a * 0.0078125f);

@@ -15,7 +15,7 @@ void func_001eff30(PAddArg*, PAddWork*);
 void func_001f02b0(PAddArg*, PAddWork*);
 
 /* 001effa8 */
-void func_001effa8(PObj* obj, PAddArg* arg, PAddDesc* desc);  // 0x001effa8: definition moved into src/anon/unit_001ef780.cpp
+void pppPointLoop(PObj* obj, PAddArg* arg, PAddDesc* desc);  // 0x001effa8: definition moved into src/anon/unit_001ef780.cpp
 
 /* 001f0328: same as 001effa8 with its own init helper */
-void func_001f0328(PObj* obj, PAddArg* arg, PAddDesc* desc);  // 0x001f0328: definition moved into src/anon/unit_001ef780.cpp
+void pppScaleLoop(PObj* obj, PAddArg* arg, PAddDesc* desc);  // 0x001f0328: definition moved into src/anon/unit_001ef780.cpp

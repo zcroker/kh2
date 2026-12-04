@@ -44,29 +44,29 @@ u32 func_00194468(u32, u32, u32, u32);
 extern "C" u32 YS_STDOBJ_show_picture(u32, u32, u32, u32) asm("_ZN2YS6STDOBJ12show_pictureEi");
 u32 func_0019abe8(u32, u32, u32, u32);
 u32 YS__OBJ__is_exist(u32, u32, u32, u32);
-u32 func_0019bb58(u32, u32, u32, u32);
+u32 YS__OBJ__is_hit_attack(u32, u32, u32, u32);
 extern "C" u32 YS_OBJ_is_xyzrot(u32, u32, u32, u32) asm("_ZN2YS3OBJ9is_xyzrotEv");
-u32 func_0019c440(u32, u32, u32, u32);
+u32 YS__OBJ__is_pirate_shade(u32, u32, u32, u32);
 extern "C" u32 YS_OBJ_can_capture_control(u32, u32, u32, u32) asm("_ZN2YS3OBJ19can_capture_controlEv");
 u32 YS__OBJ__is_stop(u32, u32, u32, u32);
 u32 func_0019f670(u32, u32, u32, u32);
 extern "C" u32 YS_OBJ_is_hover(u32, u32, u32, u32) asm("_ZN2YS3OBJ8is_hoverEv");
 u32 func_001a27d8(u32, u32, u32, u32);
 extern "C" u32 YS_EFFECT_GetSystemPax(u32, u32, u32, u32) asm("_ZN2YS6EFFECT12GetSystemPaxEv");
-u32 func_001a6118(u32, u32, u32, u32);
+u32 YS__MAGIC__Start(u32, u32, u32, u32);
 u32 func_001a8b28(u32, u32, u32, u32);  // get_data_1c7cc10
 u32 func_001abe48(u32, u32, u32, u32);
-u32 func_001b1100(u32, u32, u32, u32);
-u32 func_001b1328(u32, u32, u32, u32);
+u32 YS__OBJ__can_look_2(u32, u32, u32, u32);
+u32 YS__OBJ__can_look(u32, u32, u32, u32);
 extern "C" u32 YS_LIGHT_Create(u32, u32, u32, u32) asm("_ZN2YS5LIGHT6CreateEi");
 u32 YS__OBJ__Each(u32, u32, u32, u32);
 u32 func_001bb4a0(u32, u32, u32, u32);
 extern "C" u32 YS_ATTACK_CHECK_NewComboGroup(u32, u32, u32, u32) asm("_ZN2YS12ATTACK_CHECK13NewComboGroupEv");
 extern "C" u32 YS_OBJ_is_attach(u32, u32, u32, u32) asm("_ZN2YS3OBJ9is_attachEv");
-u32 func_001c1df8(u32, u32, u32, u32);
+u32 YS__ACTION_TORNADO__CalcMovement(u32, u32, u32, u32);
 u32 func_001c8948(u32, u32, u32, u32);
 u32 YS__PRIZE_CA__Vacuum(u32, u32, u32, u32);
-u32 func_001d1678(u32, u32, u32, u32);  // obj_init_28bytes
+u32 YS__MISSION2D__init(u32, u32, u32, u32);  // obj_init_28bytes
 u32 func_001d1698(u32, u32, u32, u32);
 u32 func_001d2110(u32, u32, u32, u32);
 extern "C" u32 YS_MISSION_ResetComboCounter(u32, u32, u32, u32) asm("_ZN2YS7MISSION17ResetComboCounterEi");
@@ -173,7 +173,7 @@ u32 func_0018fc80(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0018fc80: definition mo
 
 // 00192c90: moved to src/yasui/libys/message.cpp
 
-u32 func_0019fb48(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0019fb48: definition moved into src/anon/unit_0019ee80.cpp
+u32 YS__OBJ_ATTACK__combo_start(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0019fb48: definition moved into src/anon/unit_0019ee80.cpp
 
 u32 func_001a0558(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a0558: definition moved into src/anon/unit_0019fb70.cpp
 
@@ -189,11 +189,11 @@ u32 func_001d1408(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d1408: definition mo
 
 u32 YS__MISSION_COUNT__set_param(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d1a18: definition moved into src/anon/unit_001d14e0.cpp
 
-u32 func_001d1cd8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d1cd8: definition moved into src/anon/unit_001d14e0.cpp
+u32 YS__MISSION_GAUGE__init(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d1cd8: definition moved into src/anon/unit_001d14e0.cpp
 
 u32 YS__COMBOCOUNTER__reset(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d2180: definition moved into src/anon/unit_001d14e0.cpp
 
-u32 func_001d7c00(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d7c00: definition moved into src/anon/unit_001d7458.cpp
+u32 YS__MISSION_WATCH__set_param(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d7c00: definition moved into src/anon/unit_001d7458.cpp
 
 u32 func_001e51f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e51f0: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -202,14 +202,14 @@ u32 func_00239c38(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00239c38: definition mo
 
 u32 func_0023f108(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f108: definition moved into src/anon/unit_0023e5d0.cpp
 
-u32 func_0023f140(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f140: definition moved into src/anon/unit_0023e5d0.cpp
+u32 Tz__Layout__isChgNext(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f140: definition moved into src/anon/unit_0023e5d0.cpp
 
 
 u32 func_0023f1b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f1b0: definition moved into src/anon/unit_0023e5d0.cpp
 
 u32 func_0023f660(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f660: definition moved into src/anon/unit_0023f5b8.cpp
 
-u32 func_00242478(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242478: definition moved into src/anon/unit_00242478.cpp
+u32 Tz__Munny__Set(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242478: definition moved into src/anon/unit_00242478.cpp
 
 u32 func_00258ac0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00258ac0: definition moved into src/anon/unit_002588e8.cpp
 

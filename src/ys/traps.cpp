@@ -77,10 +77,10 @@ extern "C" void* func_00102c80(void*);
 extern "C" void* func_00102788(void*, s32, s32, const char*);
 extern "C" void* func_001050d8(s32);
 extern "C" void func_001e27c0(void*);
-extern "C" void func_001d97c8(BD_VALUE*);
+extern "C" void YS__BATTLE_REPORT__IncrementFriendRecov(BD_VALUE*);
 extern "C" void func_00170ee8(s32, s32);
 extern "C" void func_0018f0b0(s32, s32);
-extern "C" u32 func_001b5af0(void);
+extern "C" u32 YS__LIMIT__GetExecCommand(void);
 extern "C" void ryj__LAST_XEMNUS_LASER__Start(void*);
 
 extern s32 YS_abs_int(s32) asm("_ZN2YS3absEi");
@@ -109,7 +109,7 @@ extern void YS_ITEM_Reduce(s32, s32) asm("_ZN2YS4ITEM6ReduceEii");
 extern void YS_BTLOBJ_blow(void*) asm("_ZN2YS6BTLOBJ4blowERKN2kn7FVectorE");
 extern "C" void dk__Vsync__setGameSpeed_2(f32);
 extern "C" void func_0019ec88(u32);
-extern "C" u32 func_00198580(u32, u32);  // check_div1000_500
+extern "C" u32 YS__STDOBJ__call_se(u32, u32);  // check_div1000_500
 extern "C" f32 YS__DAMAGE__get_hitback(s32);
 extern "C" void YS__ATTACK__refresh(s32);
 extern "C" u32 func_00153f08(u32, u32, u32, u32);
@@ -125,7 +125,7 @@ extern "C" u32 func_00190878(u32, u32, u32, u32);
 extern "C" void func_00226e60(u32);
 extern "C" u32 func_001a27d8(u32, u32, u32, u32);
 extern "C" u32 func_0023f070(u32, u32, u32, u32);
-extern "C" void func_001b57f8(s32);
+extern "C" void YS__LIMIT__reset_special_command(s32);
 extern "C" s32 func_001d36e8(s32);
 extern void YS_SORA_set_skateboard_mode(void*, s32) asm("_ZN2YS4SORA19set_skateboard_modeEi");
 extern void YS_OCC_disable(void*) asm("_ZN2YS6OBJOCC11disable_allEv");

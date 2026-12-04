@@ -104,7 +104,7 @@ void func_00168958(void*, u32, u32);  // obj_init_name_string
 struct Bits3 { u64 lo:3; u64 kind:4; u64 mid:26; u64 dirty:1; };
 struct Ent3 { u8 pad[1528]; f32 val; u32 pad2; union { u64 raw; Bits3 b; } u; };
 void* YS__OBJ__get_pos(Ent3*);  // obj_get_attach_or_alt
-s32 func_001a7610(void*, f32*, s32, f32, f32);
+s32 YS__BG__GetGroundPos(void*, f32*, s32, f32, f32);
 static inline bool clean3(Ent3* e) { return !e->u.b.dirty; }
 
 // 001849d8: moved to src/anon/unit_00183088.cpp
@@ -161,7 +161,7 @@ extern u32 D_00352134;
 extern u32 D_00352130;
 extern u32 D_01d5b9d0, D_01d5b9d4, D_01d5b9d8, D_01d5b9dc;
 extern char D_0036e2c0[], D_0036e2c8[], D_0036e2d0[], D_0036e2d8[], D_0036e2e0[];
-u32 func_001ce248(u32, const char*);
+u32 YS__PREF__Get(u32, const char*);
 u32 func_001ce2a0(u32, u32, u32);
 
 // 001ce1a0: moved to src/anon/unit_001cd660.cpp
@@ -172,7 +172,7 @@ struct LNode { u32 used; u32 pad[4]; LNode* next; };
 struct LList { LNode* head; LNode* tail; };
 extern LList D_01d9e348;
 s32 func_00321cb0(void*, void*);
-void func_001de450(void*);
+void ryj__PAX__kill_all(void*);
 
 void ryj__PAX__ensure(LNode* n);  // 0x001dde40: definition moved into src/anon/unit_001ddcf0.cpp
 
@@ -203,7 +203,7 @@ s32 func_002892f8(void*);
 s32 func_0028acc8(void*);
 void func_00288e88(void*);
 
-void func_0024c568(void);  // 0x0024c568: definition moved into src/anon/unit_0024ba58.cpp
+void hbte_clear_select_items(void);  // 0x0024c568: definition moved into src/anon/unit_0024ba58.cpp
 
 /* ---- 00272538 ---- */
 struct E13 { s16 a, b, v; };

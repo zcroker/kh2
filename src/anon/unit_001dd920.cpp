@@ -26,20 +26,20 @@ extern u8 D_00352af1 asm("D_00352af1");
 extern W93Sp* D_00352ae0 asm("D_00352ae0");
 void ryj__EFFECT__SortEffect(void) asm("ryj__EFFECT__SortEffect");
 void func_001b81e8(void) asm("func_001b81e8");
-void func_001e6688(void) asm("func_001e6688");
+void pppPartDrawReady(void) asm("pppPartDrawReady");
 s32 func_001dc9d0(W93Sp*) asm("func_001dc9d0");
 void func_001dc878(W93Sp*) asm("func_001dc878");
-s32 func_001dcc60(W93Sp*) asm("func_001dcc60");
-void func_001e6648(void) asm("func_001e6648");
+s32 ryj__EFFECT__is_draw(W93Sp*) asm("ryj__EFFECT__is_draw");
+void pppInitDraw(void) asm("pppInitDraw");
 void func_001dca70(W93Sp*) asm("func_001dca70");
-void func_001e3330(u32) asm("func_001e3330");
+void pppSetUp(u32) asm("pppSetUp");
 s32 pppPartDraw(u32) asm("pppPartDraw");
 void pppDeleteMng(u32) asm("pppDeleteMng");
 void func_001e6af8(void) asm("func_001e6af8");
 void func_001b8218(void) asm("func_001b8218");
 struct W93NoTail { ~W93NoTail() {} };
-void func_001dd920(void) asm("func_001dd920");
-void func_001dd920(void)
+void ryj__EFFECT__DrawTask(void) asm("ryj__EFFECT__DrawTask");
+void ryj__EFFECT__DrawTask(void)
 {
     W93NoTail keep;
     if (D_00352af1) return;
@@ -47,7 +47,7 @@ void func_001dd920(void)
     s32 any = 0;
     ryj__EFFECT__SortEffect();
     func_001b81e8();
-    func_001e6688();
+    pppPartDrawReady();
     W93Sp* next;
     for (W93Sp* o = D_00352ae0; o; o = next) {
         next = o->next;
@@ -59,13 +59,13 @@ void func_001dd920(void)
             func_001dc878(o);
         } else {
             if (!o->tex) continue;
-            if (!func_001dcc60(o)) continue;
+            if (!ryj__EFFECT__is_draw(o)) continue;
             if (any) {
-                func_001e6648();
+                pppInitDraw();
                 any = 0;
             }
             func_001dca70(o);
-            func_001e3330(o->tex);
+            pppSetUp(o->tex);
             if (pppPartDraw(o->tex)) continue;
             pppDeleteMng(o->tex);                        
             o->tex = 0;
@@ -83,8 +83,8 @@ typedef void (*VFn)(u8*);
 extern u8* D_00352ae0 asm("D_00352ae0");
 s32 func_001dc9d0(u8*) asm("func_001dc9d0");
 s32 func_001dc738(u8*) asm("func_001dc738");
-void func_001dda78(void) asm("func_001dda78");
-void func_001dda78(void)
+void ryj__EFFECT__DestroyTask(void) asm("ryj__EFFECT__DestroyTask");
+void ryj__EFFECT__DestroyTask(void)
 {
     u8* n = D_00352ae0;
     if (!n) return;
@@ -108,16 +108,16 @@ void func_001dda78(void)
 
 // ---- 001ddb30 manual (gap: run 0x1dda78 twice)
 namespace n001ddb30 {
-void func_001dda78(u8*) asm("func_001dda78");
+void ryj__EFFECT__DestroyTask(u8*) asm("ryj__EFFECT__DestroyTask");
 void func_001ddb30(u8* o) asm("func_001ddb30");
-void func_001ddb30(u8* o) { func_001dda78(o); func_001dda78(o); }
+void func_001ddb30(u8* o) { ryj__EFFECT__DestroyTask(o); ryj__EFFECT__DestroyTask(o); }
 }  // namespace n001ddb30
 
 // ---- 001ddb58 from src/anon/tiny.cpp
 namespace n001ddb58 {
 extern u32 D_00352af1 asm("D_00352af1");
-void func_001ddb58(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001ddb58jjjj");
-void func_001ddb58(u32 a0, u32 a1, u32 a2, u32 a3) {
+void ryj__EFFECT__StopTask(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21ryj__EFFECT__StopTaskjjjj");
+void ryj__EFFECT__StopTask(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -128,9 +128,9 @@ void func_001ddb58(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001ddb68 from src/anon/tiny.cpp
 namespace n001ddb68 {
-void func_001ddb68(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001ddb68jjjj");
+void ryj__EFFECT__StartTask(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22ryj__EFFECT__StartTaskjjjj");
 extern u8 D_00352af1_g asm("D_00352af1");
-void func_001ddb68(u32 a0, u32 a1, u32 a2, u32 a3) {
+void ryj__EFFECT__StartTask(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_00352af1_g = 0;
 
 }

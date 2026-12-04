@@ -54,13 +54,13 @@ void func_001a2438(u32, u32, u32);
 void YS__FRIEND__exec_stun(void*);
 void func_00175af8(void*);
 s32 YS__ATTACK__set_team(TRAP*, s32);
-void func_001a49a0(u32, u32, u32);
+void YS__ATTACK_MAGIC__set_line(u32, u32, u32);
 void func_00195558(void*);
-u8* func_001a80c8(s32);  // table24_find_by_id
+u8* YS__ITEM_TABLE__Get(s32);  // table24_find_by_id
 void YS__COMMAND_ELEM__Get(u32);
 void ryj__PAX__start(void*, u32, u32, u32, u32, u32);  // scan_list_by_half
-void func_001d2690(void*);
-void func_0021fbc0(u32);
+void YS__INTERVAL_INFO__push(void*);
+void KeLnsArnd_Init(u32);
 u16* Tz__CmItem__isSoraOnly();
 u8 func_001a3888(u16);  // id_in_range_5_7_131
 u8 func_00139d78(u8*);
@@ -105,25 +105,25 @@ void func_00195750(void);  // 0x00195750: definition moved into src/anon/unit_00
 
 void YS__OBJDATA__clear(s32* p);  // 0x001a91f8: definition moved into src/anon/unit_001a9130.cpp
 
-void func_001b58f0(u8* p, u32 a1, u32 a2, u32 a3);  // 0x001b58f0: definition moved into src/anon/unit_001b2780.cpp
+void YS__LIMIT__start_effect(u8* p, u32 a1, u32 a2, u32 a3);  // 0x001b58f0: definition moved into src/anon/unit_001b2780.cpp
 
 // Advance the cursor by n 16-byte entries; returns the old position.
 Vec16* func_001b7ff8(Cursor16* c, s32 n);  // 0x001b7ff8: definition moved into src/anon/unit_001b6a50.cpp
 
-void func_001d1678(s32* p, s32 a1);  // 0x001d1678: definition moved into src/anon/unit_001d14e0.cpp
+void YS__MISSION2D__init(s32* p, s32 a1);  // 0x001d1678: definition moved into src/anon/unit_001d14e0.cpp
 
-void func_001d2648(s32* p);  // 0x001d2648: definition moved into src/anon/unit_001d14e0.cpp
+void YS__INTERVAL_INFO__start(s32* p);  // 0x001d2648: definition moved into src/anon/unit_001d14e0.cpp
 
-void func_001fb698(u32 base, OffsetHolder* h);  // 0x001fb698: definition moved into src/anon/unit_001fb350.cpp
+void pppKeLnsArndTCon(u32 base, OffsetHolder* h);  // 0x001fb698: definition moved into src/anon/unit_001fb350.cpp
 
 // VU0 macro: d.xyz = s.xyz.
-void func_002226b8(void* d, void* s);  // 0x002226b8: definition moved into src/anon/unit_00222548.cpp
+void KeVu0CopyVecXYZ(void* d, void* s);  // 0x002226b8: definition moved into src/anon/unit_00222548.cpp
 
 // VU0 square root.
 f32 func_00222978(f32 x);  // 0x00222978: definition moved into src/anon/unit_00222548.cpp
 
 // Returns 0 (and stores 0) when the value is unset (-1).
-s32 func_0023d2e0(s32* out);  // 0x0023d2e0: definition moved into src/anon/unit_0023d260.cpp
+s32 Tz__MenuCommon__GetLastAccessSlot(s32* out);  // 0x0023d2e0: definition moved into src/anon/unit_0023d260.cpp
 
 void func_00258d58(s32 a, s32 b, s32 c);  // 0x00258d58: definition moved into src/anon/unit_002588e8.cpp
 
@@ -196,4 +196,4 @@ s32 trap_attack_get_type(BD_VALUE* v);  // 0x0018f8a0: definition moved into src
 // 001826e0: moved to src/yasui/libys/areadata.cpp
 
 struct Vec3f { f32 x, y, z; };
-void wtarget_001efb18(u32 a0, u32 a1, u32, u32);  // 0x001efb18: definition moved into src/anon/unit_001ef780.cpp
+void pppMoveLoopCon(u32 a0, u32 a1, u32, u32);  // 0x001efb18: definition moved into src/anon/unit_001ef780.cpp

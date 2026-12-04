@@ -177,7 +177,7 @@ extern "C" {
 void func_00187b90(void*);
 void YS__VM__dtor(void*);
 void func_0016c7d8(void*);
-void func_001de450(void*);
+void ryj__PAX__kill_all(void*);
 void ryj__PAX__ensure(void*);
 void func_0016a2b0(Obj*);  // clear_15_words_at1976
 s32 func_001c0cd8(Obj*);
@@ -220,7 +220,7 @@ struct Def { u8 p0[12]; u16 f12; };
 struct Item { u8 p0[8]; Def* def; u8 p12[40]; u8* f52; };
 extern "C" {
 Hdr* YS__AREADATA__GetUnitData(void*);
-Item* func_00199970(s32);
+Item* YS__UNIT_GROUP__operator_new(s32);
 void func_00199aa0(Item*, void*, u8*);
 void* func_00182780(s32);
 void func_001827e8(void*, void*, Item*, u8);
@@ -300,11 +300,11 @@ void YS__ACTION_HANG__control(Obj* o, Ent* e);  // 0x00195d00: definition moved 
 // ---- 001a2a50 / 001a2d78: apply to one target or to every party slot
 namespace n001a2a50 {
 extern "C" {
-void* func_001a80c8(s32);  // table24_find_by_id
+void* YS__ITEM_TABLE__Get(s32);  // table24_find_by_id
 s32 func_001a3888(s32);  // id_in_range_5_7_131
 void* func_001a8bd0(s32);
 s32 func_001a8c10(void*, s32);
-void func_001a2b50(void*, s32, s32, s32);
+void YS__ITEM__UseSub(void*, s32, s32, s32);
 s32 YS__ITEM__CanUseSub(void*, s32);
 // 001a2a50: moved to src/anon/unit_001a2a50.cpp
 // 001a2d78: moved to src/anon/unit_001a2a50.cpp
@@ -325,11 +325,11 @@ static inline void SubIn(QWord* a, const QWord* b)
 struct Item { u8 p0[16]; u8 key[16]; };
 struct List { s32 n; u8 p4[12]; Item items[1]; };
 extern "C" {
-void* func_001b7998(void*, void*);
+void* YS__OBJCLSN__check_collision(void*, void*);
 void func_0018a7d0(void*, void*, QWord*);
 void YS__OBJCLSN__avoid(void*, List*, QWord*, QWord*);
-void func_001b7958(void*, QWord*);  // add_vec_to_records
-void func_001b7a18(void* o, List* l, QWord* acc);  // 0x001b7a18: definition moved into src/anon/unit_001b6a50.cpp
+void YS__OBJCLSN__make_space(void*, QWord*);  // add_vec_to_records
+void YS__OBJCLSN__check(void* o, List* l, QWord* acc);  // 0x001b7a18: definition moved into src/anon/unit_001b6a50.cpp
 }
 }
 
@@ -384,7 +384,7 @@ extern u8 D_01d9e8c0[];
 void sceVu0ScaleVector(void*, void*, f32);  // vec_scale_by_f12
 void sceVu0MulVector(void*, void*, f32*);
 void sceVu0MulMatrix(void*, void*, void*);
-void func_001eb368(void);  // 0x001eb368: definition moved into src/anon/unit_001e8ac8.cpp
+void pppDrawMatrixNoRot(void);  // 0x001eb368: definition moved into src/anon/unit_001e8ac8.cpp
 }
 }
 
@@ -417,7 +417,7 @@ s32 func_002baa20(s32);
 void func_002baa48(s32);
 void func_00232718(void);  // decrement_global_clamped
 void func_002278e0(Obj*);
-void func_00232988(void);  // 0x00232988: definition moved into src/anon/unit_00231500.cpp
+void sa__EVENT__audio_free(void);  // 0x00232988: definition moved into src/anon/unit_00231500.cpp
 }
 }
 
@@ -430,7 +430,7 @@ extern char D_00371378[];
 extern char D_00371380[];
 char* func_002feee8(char*, const char*);
 void strlen(char*);  // strlen
-char* func_002330c8(const char* path, const char* name);  // 0x002330c8: definition moved into src/anon/unit_00232f08.cpp
+char* sa__EVENT__getMotionFileName(const char* path, const char* name);  // 0x002330c8: definition moved into src/anon/unit_00232f08.cpp
 }
 }
 
@@ -441,7 +441,7 @@ struct Ent { s32 f0; s32 idx; s32 arg; s32 add; u8 p16[8]; };
 struct Item { u8 p0[344]; };
 struct Obj { u8 p0[16]; Ent* ents; Grp* grps; u8 p24[20]; Item* items; };
 extern "C" {
-s32 func_00239b50(Item*, s32);  // find_entry_in_group
+s32 YI__SEQUENCE__GetAllFrame(Item*, s32);  // find_entry_in_group
 s32 YI__LAYOUT__GetAllFrame(Obj* o, s32 g);  // 0x0023c5f0: definition moved into src/anon/unit_0023bc58.cpp
 }
 }
@@ -454,7 +454,7 @@ u32 func_0023f6f8(u8*);
 s32 func_00139d78(u8*);
 u32 func_0023a918(u8*);
 void func_0023e990(Obj*, s32, u32);
-void func_0023e9f0(Obj* o);  // 0x0023e9f0: definition moved into src/anon/unit_0023e5d0.cpp
+void Tz__MenuObj__SyncAlpha(Obj* o);  // 0x0023e9f0: definition moved into src/anon/unit_0023e5d0.cpp
 }
 }
 
@@ -539,7 +539,7 @@ namespace n00285d58 {
 struct Rec { u8 f0, f1, kind; };
 extern "C" {
 extern u32* D_0035f2e4;
-Rec* func_001a80c8(s32);  // table24_find_by_id
+Rec* YS__ITEM_TABLE__Get(s32);  // table24_find_by_id
 s32 func_00285d18(u8);
 s32 func_00285d58(s32 id);  // 0x00285d58: definition moved into src/anon/unit_002853b8.cpp
 }

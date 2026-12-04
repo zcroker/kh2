@@ -159,7 +159,7 @@ struct OBJ {
 };
 V* obj_pos(void*) asm("YS__OBJ__get_pos");
 void coll_update(COLL*) asm("dk__Octree__collisionToMap");
-s32 coll_ray(V*, V*, V*, s32) asm("func_001a7588");
+s32 coll_ray(V*, V*, V*, s32) asm("YS__BG__GetCrossPos");
 u32* oc_attr(u32, u32) asm("_Z19dk__Octree__getAttrjjjj");
 V oc_get_normal(u16, bool) asm("_ZN2dk6Octree9getNormalEtb");
 void* get_player() asm("_ZN2YS3OBJ9GetPlayerEv");

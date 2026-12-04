@@ -38,15 +38,15 @@ u32 func_0014b248(u32, u32, u32, u32);
 u32 func_00170518(u32, u32, u32, u32);
 u32 func_00189028(u32, u32, u32, u32);
 u32 YS__MISSION__complete(u32, u32, u32, u32);
-u32 func_001cd660(u32, u32, u32, u32);
+u32 YS__PRIORITYTARGET__clear(u32, u32, u32, u32);
 u32 func_001ce2a0(u32, u32, u32, u32);
-u32 func_001d68e0(u32, u32, u32, u32);
-u32 func_001d68f8(u32, u32, u32, u32);
+u32 YS__INDICATION__init_field(u32, u32, u32, u32);
+u32 YS__INDICATION__init_area(u32, u32, u32, u32);
 u32 func_001d9688(u32, u32, u32, u32);
 u32 func_001d9a18(u32, u32, u32, u32);
 u32 func_001e0400(u32, u32, u32, u32);
 u32 func_001e0448(u32, u32, u32, u32);
-u32 func_0023f8a8(u32, u32, u32, u32);
+u32 Tz__LayFile__Init(u32, u32, u32, u32);
 u32 func_00290668(u32, u32, u32, u32);
 u32 func_002b89e4(u32, u32, u32, u32);
 u32 func_002bcd60(u32, u32, u32, u32);
@@ -212,13 +212,13 @@ u32 func_001913b8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001913b8: definition mo
 u32 func_001c0248(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c0248: definition moved into src/anon/unit_001bff88.cpp
 
 // 001ce2d8: moved to src/anon/unit_001cd660.cpp
-u32 func_001ce2d8(u32 a0, u32 a1, u32 a2, u32 a3);
+u32 YS__PREF__Player(u32 a0, u32 a1, u32 a2, u32 a3);
 
 // 001ce300: moved to src/anon/unit_001cd660.cpp
 u32 func_001ce300(u32 a0, u32 a1, u32 a2, u32 a3);
 
 // 001ce328: moved to src/anon/unit_001cd660.cpp
-u32 func_001ce328(u32 a0, u32 a1, u32 a2, u32 a3);
+u32 YS__PREF__Party(u32 a0, u32 a1, u32 a2, u32 a3);
 
 // 001ce350: moved to src/anon/unit_001cd660.cpp
 u32 func_001ce350(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -231,16 +231,16 @@ u32 func_001d9ad8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d9ad8: definition mo
 
 // 001e0670: moved to src/anon/unit_001e0398.cpp
 
-u32 func_001eb2a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001eb2a0: definition moved into src/anon/unit_001e8ac8.cpp
+u32 pppDrawMatrix(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001eb2a0: definition moved into src/anon/unit_001e8ac8.cpp
 
-u32 func_001f0400(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001f0400: definition moved into src/anon/unit_001ef780.cpp
+u32 pppDrawMatrixLoop(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001f0400: definition moved into src/anon/unit_001ef780.cpp
 
 u32 func_0023f7e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f7e0: definition moved into src/anon/unit_0023f5b8.cpp
 
 u32 func_0023f800(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f800: definition moved into src/anon/unit_0023f5b8.cpp
 
 
-u32 func_0027db28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0027db28: definition moved into src/anon/unit_0027d2e8.cpp
+u32 Tz__CmGra__Setup(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0027db28: definition moved into src/anon/unit_0027d2e8.cpp
 
 u32 func_00280420(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00280420: definition moved into src/anon/unit_0027f2b0.cpp
 

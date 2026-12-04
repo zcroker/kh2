@@ -15,7 +15,7 @@ void dk__Obj2D__leaveGroup(u32);
 void func_0014b5e8(u32, u32, u64);
 void func_001666d0(void*, u16, u32, u16, u16);
 Q16* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
-u8* func_001ce328(u16);
+u8* YS__PREF__Party(u16);
 u8* func_00170240(const char*, s32);
 void func_00170e58(void);
 void YS__OBJ__get_path_movement(Q16*, u32);
@@ -24,15 +24,15 @@ void func_001758b0(void*);
 void func_00196698(u32);
 s32 YS__WORLDPOINT__AreaToNum(u8, u8);
 void func_001963f8(s32);
-u32 func_0019bad8(void*);
+u32 YS__OBJ__is_hit_bg(void*);
 void func_00190128(void*);
 void func_0019ca20(void*);
 void func_0019ec88(void*);
-void func_0019ed48(void*);
+void YS__BLUR__stop(void*);
 void func_0019ec68(void);
 void func_00102c18(u32, u32, void (*)(void));
 void func_00239700(void*);
-u32 func_001ab810(void);  // get_global_1c7cec0
+u32 YS__FONT__GetSequence(void);  // get_global_1c7cec0
 u32 func_001ab800(void);
 void YI__SEQUENCE__Init(void*, u32, u32);
 void* YS__OBJ__Each(void*);
@@ -51,13 +51,13 @@ void func_002251c8(u32);
 u32 func_001058e8(void);
 void memcpy(u32, u32, u32);
 void func_0028d188(void*);
-u32 func_001a80c8(u32);  // table24_find_by_id
+u32 YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 u8* YS__ITEM_TABLE__get_param(u32);
 u8* func_002a9d68(void);
 void func_00185ed8(void*, u32, u32, u32);
 void func_001c11a8(u32);
 void func_00197780(void);
-void func_00197cc0(void);
+void YS__EVENT__LayerOn(void);
 void func_00139858(u32);
 void func_002e70b0(void*);
 void func_00106420(void*);
@@ -138,7 +138,7 @@ void func_00172890(u8** p);  // 0x00172890: definition moved into src/anon/unit_
 void func_00196710(u32 i);  // 0x00196710: definition moved into src/anon/unit_00195d00.cpp
 
 // Find the entry with the given id (any entry when id < 0) in a variable-size list.
-u8* func_0019b328(u8* p, s32 id);  // 0x0019b328: definition moved into src/anon/unit_00199688.cpp
+u8* YS__UNIT_GROUP__get_path(u8* p, s32 id);  // 0x0019b328: definition moved into src/anon/unit_00199688.cpp
 
 u32 YS__OBJ__can_hitback(u8* p);  // 0x0019c838: definition moved into src/anon/unit_0019ba60.cpp
 
@@ -153,9 +153,9 @@ void YS__OBJ__DetachAll(void);
 
 void func_001c2c98(u8* p);  // 0x001c2c98: definition moved into src/anon/unit_001c2b58.cpp
 
-u8* func_001d3f98(u8* p);  // 0x001d3f98: definition moved into src/anon/unit_001d3c08.cpp
+u8* YS__LIMIT_TABLE__get_filename(u8* p);  // 0x001d3f98: definition moved into src/anon/unit_001d3c08.cpp
 
-void func_001d6e08(u8* p);  // 0x001d6e08: definition moved into src/anon/unit_001d68e0.cpp
+void YS__SUMMON_TABLE__read(u8* p);  // 0x001d6e08: definition moved into src/anon/unit_001d68e0.cpp
 
 struct E64 { u8 pad[0x26c]; u32 on : 1; u32 : 31; };
 static inline bool entry_on(u32 o) { return ((E64*)(func_001bbcb0() + o))->on; }
@@ -167,7 +167,7 @@ void func_001ddd88(void* p);  // 0x001ddd88: definition moved into src/anon/unit
 
 u32 sa__MUSICAL_INPUT__ExcellentPrint(Q16* v);  // 0022ae98: moved to src/sasa/musical_input.cpp (linked unit)
 
-void func_00240b48(u32 a);  // 0x00240b48: definition moved into src/anon/unit_0023f5b8.cpp
+void Tz__MCard__CopyDataBuff2SaveRam(u32 a);  // 0x00240b48: definition moved into src/anon/unit_0023f5b8.cpp
 
 // Index of the n-th set bit (of 8) in the mask, or -1.
 s32 func_00257fa8(s32 n);  // 0x00257fa8: definition moved into src/anon/unit_00254020.cpp

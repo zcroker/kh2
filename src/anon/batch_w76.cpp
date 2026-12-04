@@ -4,7 +4,7 @@ f32* YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 s32 func_00114620(u32);
 u32 func_0016a070(u32);
-s32 func_001a35f8(s32, u32);
+s32 YS__ITEM__GetNum(s32, u32);
 u8* func_001058e8(void);
 u8* YS__SAVERAM_BATTLE__get_partram(u8*, u32);
 struct Entry { u16 id : 15; u16 on : 1; };
@@ -30,7 +30,7 @@ u8* func_00167f18(u32);
 u32 func_001c1218(void);
 s32 func_001688b8(void);
 void Tz__CampMenu__Start(u32, s32);
-void func_00253410(u32, u32);
+void Tz__CampMenu__StartSelector(u32, u32);
 void func_00102448(u32, u32);
 void* func_001050c8(void);
 typedef void (*VFn)(void*);
@@ -174,7 +174,7 @@ static inline ZNode* NextZ(ZList* l, ZNode* n)
 }
 /* project v by m and insert n into list sorted by depth z/w */
 // 001c1938: moved to src/anon/unit_001c0638.cpp
-void func_001c1938(FV* v, ZList* list, ZNode* n, M44* m);
+void YS__MASSEFFECT__link_zsort_list(FV* v, ZList* list, ZNode* n, M44* m);
 
 f32 func_00191b70(void);
 extern u32 D_00351d98;
@@ -192,7 +192,7 @@ s32 func_00181978(void);
 extern u32 D_0034f240;
 void func_001a1c90(u8*, s32, s32);
 s32 func_001d6d88(void);
-u8* func_001c1130(s32);  // copy_record_block_to_table
+u8* YS__SELECTOR__SetPauseMode(s32);  // copy_record_block_to_table
 u32 func_00192048(s32);
 void func_001c11a8(s32);
 void func_001d0878(u8* o, u32 a, s32 kind);  // 0x001d0878: definition moved into src/anon/unit_001cf0b0.cpp
@@ -228,19 +228,19 @@ static inline void ScaleRow(u8* row, f32 k)
         "sqc2 $vf10, 0(%0)"
         : : "r"(row), "r"(k) : "memory");
 }
-void func_001eadf8(u8* base, u32 unused, u8* desc);  // 0x001eadf8: definition moved into src/anon/unit_001e8ac8.cpp
+void pppMatrixZYX(u8* base, u32 unused, u8* desc);  // 0x001eadf8: definition moved into src/anon/unit_001e8ac8.cpp
 
 extern u32 D_01d9ea9c;
 extern u32 D_01d9eab4;
 extern u8* D_01d9e6e0;
 void func_001f69c0(void);
-void func_0021ee48(u8*, u8*, void*, u8*, s16, u8, u8);
-void func_001f6b68(u8* base, u8* in, u8* desc);  // 0x001f6b68: definition moved into src/anon/unit_001f6b68.cpp
+void KeBornRnd2(u8*, u8*, void*, u8*, s16, u8, u8);
+void pppKeBornRnd6(u8* base, u8* in, u8* desc);  // 0x001f6b68: definition moved into src/anon/unit_001f6b68.cpp
 
 extern u8 D_00354be0[];
 void sceVu0CopyVector(u8*, void*);  // memcpy16
 void func_001fb8b8(u8*, s32, s32);
-void func_001fb9a8(u8* base, u8* in, u8* desc);  // 0x001fb9a8: definition moved into src/anon/unit_001fb350.cpp
+void pppKeLnsCrnTDraw(u8* base, u8* in, u8* desc);  // 0x001fb9a8: definition moved into src/anon/unit_001fb350.cpp
 
 void func_00201ca0(u8* p, s32* x, s32* w, s32* y, s32* h);  // 0x00201ca0: definition moved into src/anon/unit_00201bb0.cpp
 s32 func_00287bc0(void);
@@ -249,14 +249,14 @@ s32 func_00287db0(void);
 s32 func_0028acc8(u32);
 s32 func_00139d78(void*);
 void func_001039f8(void);
-void func_0024be68(void);
+void Tz__HBTE__CtrlTop(void);
 void Tz__HBTE__CtrlSel(void);
 extern u32 D_0035eda8;
 extern u32 D_0035edac;
 extern void* D_0035edb0;
 extern void* D_0035edb4;
 extern void* D_0035edb8;
-s32 func_0024bd90(void);  // 0x0024bd90: definition moved into src/anon/unit_0024ba58.cpp
+s32 Tz__HBTE__Control(void);  // 0x0024bd90: definition moved into src/anon/unit_0024ba58.cpp
 union PtrI { u8* p; s32 i; };
 extern PtrI D_0035f20c;
 extern u32 D_0035f14c;
@@ -295,7 +295,7 @@ void Tz__JmTreasure__AdjustCurPos(void);  // 0x002a4b78: definition moved into s
 static inline bool TestBit(u32* bits, u32 i) { return (bits[i >> 5] & (1 << (i & 31))) != 0; }
 extern u8* D_0035f610;
 extern u8* D_0035f620;
-u8* func_001a82b0(u8*);
+u8* YS__TREASURE__TABLE__Each(u8*);
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8);
 bool Tz__JmComplete__isTreasureComp(s32 who);  // 0x002adaf0: definition moved into src/anon/unit_002a99c8.cpp
 void func_002edf28(u8*);  // obj_ctor_3637e0
@@ -336,13 +336,13 @@ s32 YS__PLAYER__is_changing(u8*);
 u32 func_001d1438(s32);
 u32 func_0016a020(u8*);
 static inline bool Is12(u8* p) { return *(s32*)(p + 2896) == 12; }
-void func_001af0c0(u8* o);  // 0x001af0c0: definition moved into src/anon/unit_001ada38.cpp
+void YS__GAMEOVER__setup(u8* o);  // 0x001af0c0: definition moved into src/anon/unit_001ada38.cpp
 extern char D_0036ef58[];
 extern char D_0036efb8[];
 extern char D_0036ef98[];
 extern char D_0036ef88[];
 void func_002fdfc8(const char*, ...);  // device_vprintf_va
-u8* func_001e7a98(u8*, u8*);
+u8* pppCreatePObject(u8*, u8*);
 static inline void AssertFail(const char* expr, const char* file, u32 line)
 {
     func_002fdfc8(D_0036ef58, expr);  // device_vprintf_va
@@ -351,7 +351,7 @@ static inline void AssertFail(const char* expr, const char* file, u32 line)
 }
 void func_001e8ac8(u8* o);  // 0x001e8ac8: definition moved into src/anon/unit_001e8ac8.cpp
 
-u8* func_001a80c8(u16);  // table24_find_by_id
+u8* YS__ITEM_TABLE__Get(u16);  // table24_find_by_id
 bool Tz__JmNewInfo__isNaviNew(s32 who);  // 0x002ab8e8: definition moved into src/anon/unit_002a99c8.cpp
 u8* func_002a9d68(s32);
 bool func_002aaab8(s32 id);  // 0x002aaab8: definition moved into src/anon/unit_002a99c8.cpp

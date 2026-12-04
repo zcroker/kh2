@@ -7,8 +7,8 @@ void YS__PLAYER__exec_reaction_command(A*, S2*);
 void YS__PLAYER__move_stop(A*);
 void YS__PLAYER__savemenu(A*, s32);
 void func_001991a8(u32, s32);
-void func_001a6e88(s32, A*, void*);
-void func_001a70a0(s32, A*, void*);
-void func_001a8778(s32, A*);
+void YS__SYSRC__check(s32, A*, void*);
+void YS__SYSRC__talk(s32, A*, void*);
+void YS__TREASURE_BOX__open(s32, A*);
 // 00178ae8: moved to src/yasui/libys/player.cpp
 }

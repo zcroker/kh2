@@ -49,8 +49,8 @@ void YS__LEVELUP__ShowEffect(s32) asm("YS__LEVELUP__ShowEffect");
 void func_001b7658(void*, s32, s32) asm("func_001b7658");
 struct Sub1c0 { u8 pad[16]; u8 f16; u8 f17; u8 f18; };
 struct Obj1c0 { u8 pad0[4]; s32 f4; u8 pad8[388-8]; s32 f388; u8 pad392[434-392]; u8 f434; u8 pad435[580-435]; Sub1c0* f580; u8 pad584[596-584]; s32 f596; u8 pad600[4]; s32 f604; };
-void func_001c0690(u8* p, Obj1c0* o) asm("func_001c0690");
-void func_001c0690(u8* p, Obj1c0* o) {
+void YS__BONUSLEVEL__up(u8* p, Obj1c0* o) asm("YS__BONUSLEVEL__up");
+void YS__BONUSLEVEL__up(u8* p, Obj1c0* o) {
     u8 buf[80];
     func_001b74b8(buf);
     s32 a = p[2];
@@ -104,8 +104,8 @@ extern BL1c08 D_0032bb30 asm("D_0032bb30");
 extern T1c08* D_01d49358 asm("D_01d49358");
 u8* func_001c0648(u32) asm("func_001c0648");
 s32 func_001c09c0(u32) asm("func_001c09c0");
-u32 func_001a1658(u8, s32) asm("func_001a1658");
-void func_001c0690(u8*, u32) asm("func_001c0690");
+u32 YS__SHEET__AllocPart(u8, s32) asm("YS__SHEET__AllocPart");
+void YS__BONUSLEVEL__up(u8*, u32) asm("YS__BONUSLEVEL__up");
 void YS__SHEET__Free(u32) asm("YS__SHEET__Free");
 void YS__PROGRESS__CheckLM(void) asm("YS__PROGRESS__CheckLM");
 void bonuslevel_up(u32) asm("_ZN2YS10BONUSLEVEL2UpEi");
@@ -119,8 +119,8 @@ void bonuslevel_up(u32 id)
     u32* bits = bl->bits;
     bits[id >> 5] |= 1 << (id & 31);
     while (e < D_01d49358->e + D_01d49358->n * 16 && e[0] == id) {
-        u32 x = func_001a1658(e[1], -1);  // state_dispatch_0_1_14
-        func_001c0690(e, x);
+        u32 x = YS__SHEET__AllocPart(e[1], -1);  // state_dispatch_0_1_14
+        YS__BONUSLEVEL__up(e, x);
         e += 16;
         YS__SHEET__Free(x);
     }
@@ -510,8 +510,8 @@ u32 OBJ::is_attach() {
 // 001c0ce8 (from src/anon/batch_w26.cpp)
 namespace n001c0ce8 {
 s32 obj_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
-s32 func_001c0ce8(u8* o) asm("func_001c0ce8");
-s32 func_001c0ce8(u8* o) {
+s32 YS__OBJ__attach_parent_is_player(u8* o) asm("YS__OBJ__attach_parent_is_player");
+s32 YS__OBJ__attach_parent_is_player(u8* o) {
     s32 r = 0;
     if (obj_is_attach(o)) {
         u32 m = *(u32*)(*(u8**)(o + 1392) + 1416) & 0x80;
@@ -591,7 +591,7 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 QV* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 void func_0016aeb8(u8*, f32) asm("func_0016aeb8");
-s32 func_0019bad8(u8*) asm("func_0019bad8");
+s32 YS__OBJ__is_hit_bg(u8*) asm("YS__OBJ__is_hit_bg");
 void dk__Octree__collisionToMap(QV*, QV*) asm("dk__Octree__collisionToMap");
 void func_0016ace0(u8*, QV*) asm("func_0016ace0");
 void func_0016cc18(s32, s32, s32*, s32, s32) asm("func_0016cc18");
@@ -629,7 +629,7 @@ void YS::OBJ::detach() {
         *(u32*)(o + 0x7f8) &= ~8;
         func_0016aeb8(o, func_002f8ad0(-*(f32*)(o + 0x60), -*(f32*)(o + 0x68)));
     }
-    if (func_0019bad8(o)) {
+    if (YS__OBJ__is_hit_bg(o)) {
         QV* pos = (QV*)(o + 0x70);
         asm volatile("");
         *(QV*)(o + 0x590) = p;
@@ -699,8 +699,8 @@ void func_001c10b8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c10c8 {
 struct E64 { u16 h; u8 pad[62]; };
 extern E64 D_01d49388[6] asm("D_01d49388");
-void func_001c10c8(void) asm("func_001c10c8");
-void func_001c10c8(void) {
+void YS__SELECTOR__AreaInit(void) asm("YS__SELECTOR__AreaInit");
+void YS__SELECTOR__AreaInit(void) {
     s32 i;
     E64* e = D_01d49388;
     for (i = 5; i >= 0; i--) {
@@ -727,8 +727,8 @@ namespace n001c1130 {
 struct Blk64 { u32 w[16]; };
 u8* func_001c10f8(void) asm("func_001c10f8");
 extern Blk64 D_01d49388[] asm("D_01d49388");
-Blk64* func_001c1130(void) asm("func_001c1130");
-Blk64* func_001c1130(void) {  // copy_record_block_to_table
+Blk64* YS__SELECTOR__SetPauseMode(void) asm("YS__SELECTOR__SetPauseMode");
+Blk64* YS__SELECTOR__SetPauseMode(void) {  // copy_record_block_to_table
     u8* p = func_001c10f8();  // request_pool_block64
     D_01d49388[p[36]] = *(Blk64*)p;
     return &D_01d49388[p[36]];
@@ -756,8 +756,8 @@ u32 func_001c11a8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c11e0 {
 struct Slot64 { u16 used; u8 pad[62]; };
 extern Slot64 D_01d49388[] asm("D_01d49388");
-Slot64* func_001c11e0(void) asm("func_001c11e0");
-Slot64* func_001c11e0(void) {
+Slot64* YS__SELECTOR__GetCurrent(void) asm("YS__SELECTOR__GetCurrent");
+Slot64* YS__SELECTOR__GetCurrent(void) {
     s32 i;
     for (i = 5; i > 0; i--)
         if (D_01d49388[i].used) return &D_01d49388[i];
@@ -768,11 +768,11 @@ Slot64* func_001c11e0(void) {
 // 001c1218 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001c1218 {
 u32 YS__STATUS__IsDisableCampMenu(...) asm("YS__STATUS__IsDisableCampMenu");
-u32 func_001c11e0(...) asm("func_001c11e0");
+u32 YS__SELECTOR__GetCurrent(...) asm("YS__SELECTOR__GetCurrent");
 u32 func_001c10f8(...) asm("func_001c10f8");
 u32 func_001c1218() asm("_Z13func_001c1218v");
 u32 func_001c1218() {
-    u32 s0 = func_001c11e0();
+    u32 s0 = YS__SELECTOR__GetCurrent();
     if (s0 == 0) {
         if (YS__STATUS__IsDisableCampMenu() != 0) {
             s0 = func_001c10f8(6);  // request_pool_block64
@@ -844,8 +844,8 @@ void YS__MASSEFFECT__MANAGER__MANAGER(W8021Buf* o, s32 a, s32 mode, s32 b, s32 n
 namespace n001c13a8 {
 void func_00105110(void*) asm("func_00105110");
 void func_001dc920(u32) asm("func_001dc920");
-void func_001db7d0(void*) asm("func_001db7d0");
-struct Member20Dtor { u32* self; ~Member20Dtor() { func_001db7d0(self + 5); } };
+void YS__SIZEBLOCK__dtor(void*) asm("YS__SIZEBLOCK__dtor");
+struct Member20Dtor { u32* self; ~Member20Dtor() { YS__SIZEBLOCK__dtor(self + 5); } };
 void func_001c13a8(u32* p) asm("func_001c13a8");
 void func_001c13a8(u32* p) {
     Member20Dtor g = { p };
@@ -858,12 +858,12 @@ void func_001c13a8(u32* p) {
 namespace n001c13e8 {
 void func_00105110(void*) asm("func_00105110");
 void func_001dc920(u32) asm("func_001dc920");
-u8 func_001db7d0(void*) asm("func_001db7d0");
-u32 func_001c13e8(u32* p) asm("func_001c13e8");
-u32 func_001c13e8(u32* p) {
+u8 YS__SIZEBLOCK__dtor(void*) asm("YS__SIZEBLOCK__dtor");
+u32 YS__MASSEFFECT__MANAGER__dtor(u32* p) asm("YS__MASSEFFECT__MANAGER__dtor");
+u32 YS__MASSEFFECT__MANAGER__dtor(u32* p) {
     func_001dc920(p[0]);
     func_00105110((void*)p[12]);
-    return func_001db7d0(p + 5);
+    return YS__SIZEBLOCK__dtor(p + 5);
 }
 } // n001c13e8
 
@@ -872,12 +872,12 @@ namespace n001c1428 {
 struct W1789Ctx { u32 v; };
 struct W1789Node { u8 pad[0x24]; W1789Node* next; };
 struct W1789List { u8 pad[0xc]; W1789Node* head; u8 pad2[0x30 - 0x10]; W1789Ctx ctx; s32 count; };
-s32 func_001c18d0(W1789Node*) asm("func_001c18d0");
-void func_001c1a30(W1789Node*, W1789Ctx*) asm("func_001c1a30");
+s32 YS__MASSEFFECT__exec(W1789Node*) asm("YS__MASSEFFECT__exec");
+void YS__MASSEFFECT__make_reference(W1789Node*, W1789Ctx*) asm("YS__MASSEFFECT__make_reference");
 void func_001c1890(W1789Node*) asm("func_001c1890");
 void func_001c16a0(W1789List*, s32) asm("func_001c16a0");
-void func_001c1428(W1789List* l) asm("func_001c1428");
-void func_001c1428(W1789List* l) {
+void YS__MASSEFFECT__MANAGER__exec(W1789List* l) asm("YS__MASSEFFECT__MANAGER__exec");
+void YS__MASSEFFECT__MANAGER__exec(W1789List* l) {
     W1789Node* n = l->head;
     W1789Ctx c = l->ctx;
     W1789Node* it = n;
@@ -885,7 +885,7 @@ void func_001c1428(W1789List* l) {
     while (n) {
         W1789Node* next = !it ? l->head : it->next;
         it = next;
-        if (func_001c18d0(n)) { func_001c1a30(n, &c); l->count++; }
+        if (YS__MASSEFFECT__exec(n)) { YS__MASSEFFECT__make_reference(n, &c); l->count++; }
         else if (n) func_001c1890(n);
         n = next;
     }
@@ -913,10 +913,10 @@ u8* func_001050d8(s32) asm("func_001050d8");
 void func_00105110(u8*) asm("func_00105110");
 QM* kn__getProjection(s32) asm("kn__getProjection");
 Cam* kn__getCamera(s32) asm("kn__getCamera");
-s32 func_001c18d0(ONode*) asm("func_001c18d0");
-void func_001c1938(ONode*, LList*, u8*, QM*) asm("func_001c1938");
+s32 YS__MASSEFFECT__exec(ONode*) asm("YS__MASSEFFECT__exec");
+void YS__MASSEFFECT__link_zsort_list(ONode*, LList*, u8*, QM*) asm("YS__MASSEFFECT__link_zsort_list");
 void func_001c1890(ONode*) asm("func_001c1890");
-void func_001c1a30(s32, s32*) asm("func_001c1a30");
+void YS__MASSEFFECT__make_reference(s32, s32*) asm("YS__MASSEFFECT__make_reference");
 void func_001c16a0(Mgr*, s32) asm("func_001c16a0");
 void func_001c14e0(Mgr* g) asm("func_001c14e0");
 void func_001c14e0(Mgr* g) {
@@ -937,8 +937,8 @@ void func_001c14e0(Mgr* g) {
     g->n34 = 0;
     while (p) {
         cur = ONext(g, cur);
-        if (func_001c18d0(p)) {
-            func_001c1938(p, &l, w, pm);
+        if (YS__MASSEFFECT__exec(p)) {
+            YS__MASSEFFECT__link_zsort_list(p, &l, w, pm);
             w += 12;
             g->n34++;
         } else if (p) {
@@ -947,7 +947,7 @@ void func_001c14e0(Mgr* g) {
         p = cur;
     }
     w = 0;
-    while ((w = (u8*)LNext(&l, (LNode*)w)) != 0) func_001c1a30(((LNode*)w)->v, &t);
+    while ((w = (u8*)LNext(&l, (LNode*)w)) != 0) YS__MASSEFFECT__make_reference(((LNode*)w)->v, &t);
     func_001c16a0(g, g->n34);
     func_00105110(buf);
 }
@@ -955,12 +955,12 @@ void func_001c14e0(Mgr* g) {
 
 // 001c16a0 (from src/anon/batch_w27.cpp)
 namespace n001c16a0 {
-void func_001dca30(u32, u32, u32) asm("func_001dca30");
+void ryj__EFFECT__set_reference_pos(u32, u32, u32) asm("ryj__EFFECT__set_reference_pos");
 void func_001c16a0(u32* p, u32 x) asm("func_001c16a0");
 void func_001c16a0(u32* p, u32 x) {
     switch (p[1]) {
-    case 0: func_001dca30(p[0], p[12], x); break;
-    case 1: func_001dca30(p[0], p[12], x); break;
+    case 0: ryj__EFFECT__set_reference_pos(p[0], p[12], x); break;
+    case 1: ryj__EFFECT__set_reference_pos(p[0], p[12], x); break;
     }
 }
 } // n001c16a0
@@ -979,8 +979,8 @@ u32 func_001c16f0(u32* a0, u32* a1) {
 // 001c1708 (from src/anon/batch_w22.cpp)
 namespace n001c1708 {
 void func_001c1890(u8*) asm("func_001c1890");
-void func_001c1708(u8* p) asm("func_001c1708");
-void func_001c1708(u8* p) {
+void YS__MASSEFFECT__MANAGER__clear(u8* p) asm("YS__MASSEFFECT__MANAGER__clear");
+void YS__MASSEFFECT__MANAGER__clear(u8* p) {
     u8* n = *(u8**)(p + 12);
     while (n) {
         u8* nx = *(u8**)(n + 36);
@@ -1044,8 +1044,8 @@ struct LItem { u8 pad[12]; LItem* head; LItem* tail; u8 pad2[8]; LItem* owner; u
 struct LItemList { LItem* head; LItem* tail; };
 struct NoTail { ~NoTail() {} };
 void func_001db8b8(void*, LItem*) asm("func_001db8b8");
-void func_001c1808(LItem* n) asm("func_001c1808");
-void func_001c1808(LItem* n) {
+void YS__MASSEFFECT__dtor(LItem* n) asm("YS__MASSEFFECT__dtor");
+void YS__MASSEFFECT__dtor(LItem* n) {
     NoTail g;
     LItemList* l = (LItemList*)&n->owner->head;
     LItem* prev;
@@ -1077,8 +1077,8 @@ s32 func_001c1890(u8* p) {
 // 001c18d0 (from src/anon/batch_w36.cpp)
 namespace n001c18d0 {
 struct Fn18 { u8 pad[16]; s32 (*f)(Fn18*); u8 pad2[3]; u8 b23; u32 pad3; u32* f28; u8* f32; };
-s32 func_001c18d0(Fn18* p) asm("func_001c18d0");
-s32 func_001c18d0(Fn18* p) {
+s32 YS__MASSEFFECT__exec(Fn18* p) asm("YS__MASSEFFECT__exec");
+s32 YS__MASSEFFECT__exec(Fn18* p) {
     if (!p->f(p)) return 0;
     if (!p->f32) return 1;
     u8 v;
@@ -1128,8 +1128,8 @@ static inline ZNode* NextZ(ZList* l, ZNode* n)
     if (!n) return l->head;
     return n->next;
 }
-void func_001c1938(FV* v, ZList* list, ZNode* n, M44* m) asm("func_001c1938");
-void func_001c1938(FV* v, ZList* list, ZNode* n, M44* m)
+void YS__MASSEFFECT__link_zsort_list(FV* v, ZList* list, ZNode* n, M44* m) asm("YS__MASSEFFECT__link_zsort_list");
+void YS__MASSEFFECT__link_zsort_list(FV* v, ZList* list, ZNode* n, M44* m)
 {
     v->w = 1.0f;
     FV t;
@@ -1165,8 +1165,8 @@ void func_001c1938(FV* v, ZList* list, ZNode* n, M44* m)
 // 001c1a30 (from src/anon/batch_w88.cpp)
 namespace n001c1a30 {
 union U1c1a30 { f32 f; u8* p; u8 b; };
-void func_001c1a30(u8* p, U1c1a30** out) asm("func_001c1a30");
-void func_001c1a30(u8* p, U1c1a30** out) {
+void YS__MASSEFFECT__make_reference(u8* p, U1c1a30** out) asm("YS__MASSEFFECT__make_reference");
+void YS__MASSEFFECT__make_reference(u8* p, U1c1a30** out) {
     *(U1c1a30**)(p + 32) = *out;
     switch (*(s32*)(*(u8**)(p + 28) + 4)) {
     case 0:
@@ -1226,7 +1226,7 @@ struct W1957Obj {
     s32 act;                // 0xab8
 };
 W1957Vec func_0016be98(W1957Obj*) asm("func_0016be98");
-void func_001c1fe0(W1957Obj*) asm("func_001c1fe0");
+void YS__ACTION_TORNADO__SetDir(W1957Obj*) asm("YS__ACTION_TORNADO__SetDir");
 void w1957_change_action(W1957Obj*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 extern s32 D_003638d0 asm("D_003638d0");
 static inline W1957Vec w1957_sub(const W1957Vec& a, const W1957Vec& b) {
@@ -1262,7 +1262,7 @@ void YS__BTLOBJ__tornado(W1957Obj* self, W1957Tgt* tgt, u8 on) {
     self->f2740 = tgt->range->z;
     self->act = act;
     YS__MOTION__start_2((int)self->sub, act, 0.0f, 0.0f);
-    func_001c1fe0(self);
+    YS__ACTION_TORNADO__SetDir(self);
     if (w1957_flag(self)) w1957_change_action(self, 15);
     else w1957_change_action(self, 14);
 }
@@ -1271,7 +1271,7 @@ void YS__BTLOBJ__tornado(W1957Obj* self, W1957Tgt* tgt, u8 on) {
 // 001c1cc8 (gap)
 namespace n001c1cc8 {
 extern u32 D_003638d0 asm("D_003638d0");
-void func_001c1fe0(u8*) asm("func_001c1fe0");
+void YS__ACTION_TORNADO__SetDir(u8*) asm("YS__ACTION_TORNADO__SetDir");
 void func_0017f540(u8*, s32, f32, f32) asm("func_0017f540");
 typedef void (*VF1cc8)(u8*, u8*, f32);
 void func_001c1cc8(u32, u8* p) asm("func_001c1cc8");
@@ -1284,7 +1284,7 @@ void func_001c1cc8(u32, u8* p) {
         func_0017f540(p + 320, 4, 8.0f, 0.0f);
         return;
     }
-    func_001c1fe0(p);
+    YS__ACTION_TORNADO__SetDir(p);
 }
 } // n001c1cc8
 
@@ -1292,7 +1292,7 @@ void func_001c1cc8(u32, u8* p) {
 namespace n001c1d90 {
 void func_0016bd60(u8*, u32) asm("func_0016bd60");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
-void func_001c1fe0(u8*) asm("func_001c1fe0");
+void YS__ACTION_TORNADO__SetDir(u8*) asm("YS__ACTION_TORNADO__SetDir");
 void YS__ACTION_FLYTORNADO__control(u32, u8* p) asm("YS__ACTION_FLYTORNADO__control");
 void YS__ACTION_FLYTORNADO__control(u32, u8* p) {
     if (*(u32*)(p + 2732) == 0) {
@@ -1300,7 +1300,7 @@ void YS__ACTION_FLYTORNADO__control(u32, u8* p) {
         YS__MOTION__start_2(p + 320, 0, 8.0f, 0.0f);
         return;
     }
-    func_001c1fe0(p);
+    YS__ACTION_TORNADO__SetDir(p);
 }
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 } // n001c1d90
@@ -1353,7 +1353,7 @@ static inline void w1972_addto(W1972Vec& a, const W1972Vec& b) {
 }
 W1972Vec func_0016be98(W1972Obj*) asm("func_0016be98");
 W1972Vec YS__MATH__VectorRotY(f32, const W1972Vec&) asm("YS__MATH__VectorRotY");
-W1972Vec w1972_ctarget(W1972Obj* self) asm("_Z16ctarget_001c1df8jjjj");
+W1972Vec w1972_ctarget(W1972Obj* self) asm("_Z32YS__ACTION_TORNADO__CalcMovementjjjj");
 W1972Vec w1972_ctarget(W1972Obj* self) asm("w1972_ctarget");
 W1972Vec w1972_ctarget(W1972Obj* self) {
     W1972Vec d;
@@ -1437,8 +1437,8 @@ struct VObj { void** vt; };
 typedef QWord (*PosFn)(VObj*);
 QWord func_0016be98(u8*) asm("func_0016be98");
 void func_0016aef0(u8*, QWord*) asm("func_0016aef0");
-void func_001c1fe0(u8* p) asm("func_001c1fe0");
-void func_001c1fe0(u8* p)
+void YS__ACTION_TORNADO__SetDir(u8* p) asm("YS__ACTION_TORNADO__SetDir");
+void YS__ACTION_TORNADO__SetDir(u8* p)
 {
     QWord n;
     VObj* o = *(VObj**)(p + 2732);
@@ -1585,12 +1585,12 @@ void YS__MASSOBJ__MASSOBJ(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6)
 // 001c2578 (from src/anon/batch_w10.cpp)
 namespace n001c2578 {
 void func_0016a9a0(void*) asm("func_0016a9a0");
-void func_001c1428(void*) asm("func_001c1428");
+void YS__MASSEFFECT__MANAGER__exec(void*) asm("YS__MASSEFFECT__MANAGER__exec");
 void MASSOBJ_OVR_exec(void*) asm("_ZN2YS7MASSOBJ9_OVR_execEv");
 void MASSOBJ_OVR_exec(void* o) asm("MASSOBJ_OVR_exec");
 void MASSOBJ_OVR_exec(void* o) {
     func_0016a9a0(o);  // to_16a950
-    func_001c1428(*(void**)((u8*)o + 2548));
+    YS__MASSEFFECT__MANAGER__exec(*(void**)((u8*)o + 2548));
 }
 } // n001c2578
 
@@ -1660,7 +1660,7 @@ u32 func_00105110(...) asm("func_00105110");
 u32 func_00105110(...) asm("func_00105110");
 u32 func_00105110(...) asm("func_00105110");
 u32 func_0016b5b8(...) asm("func_0016b5b8");
-u32 func_001c13e8(...) asm("func_001c13e8");
+u32 YS__MASSEFFECT__MANAGER__dtor(...) asm("YS__MASSEFFECT__MANAGER__dtor");
 u32 YS__MASSOBJ___OVR_leave_req(u32 a0) asm("_Z27YS__MASSOBJ___OVR_leave_reqj");
 u32 YS__MASSOBJ___OVR_leave_req(u32 a0) {
     u32 r4 = a0, r2, r16, r17;
@@ -1668,7 +1668,7 @@ u32 YS__MASSOBJ___OVR_leave_req(u32 a0) {
     r16 = *(u32*)((u32)r4 + (s32)(2548));
     r4 = r16;
     if (r16 != 0u) {
-        r2 = ((u32(*)(u32))func_001c13e8)(r4);
+        r2 = ((u32(*)(u32))YS__MASSEFFECT__MANAGER__dtor)(r4);
         r4 = r16;
         r2 = ((u32(*)(u32))func_00105110)(r4);
     }
@@ -1691,33 +1691,33 @@ u32 func_00105110(...) asm("func_00105110");
 // 001c25e8 (from src/anon/batch_wcx2.cpp)
 namespace n001c25e8 {
 void* func_001050d8_x9233(u32) asm("func_001050d8");
-void* func_001c4520(u8*) asm("func_001c4520");
-void* func_001c51d8(u8*) asm("func_001c51d8");
-void* func_001ce488(u8*) asm("func_001ce488");
-void* func_001d6578(u8*) asm("func_001d6578");
+void* YS__CROWD_M_EX660__Create(u8*) asm("YS__CROWD_M_EX660__Create");
+void* YS__CROWD_M_EX760__Create(u8*) asm("YS__CROWD_M_EX760__Create");
+void* YS__CROWD_EVENT__Create(u8*) asm("YS__CROWD_EVENT__Create");
+void* YS__CROWD_N_MU060__Create(u8*) asm("YS__CROWD_N_MU060__Create");
 void func_001c7bc8(void*, u8*) asm("func_001c7bc8");
 void func_001cc048(void*, u8*) asm("func_001cc048");
 void func_001ca678(void*, u8*) asm("func_001ca678");
 void func_001cce38(void*, u8*) asm("func_001cce38");
-void func_001cbb58(void*, u8*) asm("func_001cbb58");
-void func_001d2850(void*, u8*) asm("func_001d2850");
+void YS__PRIZE_PO__PRIZE_PO(void*, u8*) asm("YS__PRIZE_PO__PRIZE_PO");
+void YS__PRIZE_HE__PRIZE_HE(void*, u8*) asm("YS__PRIZE_HE__PRIZE_HE");
 void func_001d7458(void*, u8*) asm("func_001d7458");
 void func_001da1d8(void*, u8*) asm("func_001da1d8");
 void* YS__MASSOBJ__Create(u8* d) asm("YS__MASSOBJ__Create");
 void* YS__MASSOBJ__Create(u8* d) {
 
     switch (d[5]) {
-    case 2: return func_001c4520(d);
-    case 3: return func_001c51d8(d);
+    case 2: return YS__CROWD_M_EX660__Create(d);
+    case 3: return YS__CROWD_M_EX760__Create(d);
     case 4: { void* p = func_001050d8_x9233(2560); func_001c7bc8(p, d); return p; }
     case 6: { void* p = func_001050d8_x9233(2560); func_001cc048(p, d); return p; }
     case 7: { void* p = func_001050d8_x9233(2560); func_001ca678(p, d); return p; }
     case 8: { void* p = func_001050d8_x9233(2560); func_001cce38(p, d); return p; }
-    case 9: { void* p = func_001050d8_x9233(2560); func_001cbb58(p, d); return p; }
-    case 12: { void* p = func_001050d8_x9233(2560); func_001d2850(p, d); return p; }
+    case 9: { void* p = func_001050d8_x9233(2560); YS__PRIZE_PO__PRIZE_PO(p, d); return p; }
+    case 12: { void* p = func_001050d8_x9233(2560); YS__PRIZE_HE__PRIZE_HE(p, d); return p; }
     case 13: { void* p = func_001050d8_x9233(2560); func_001d7458(p, d); return p; }
-    case 10: case 11: case 14: return func_001ce488(d);
-    case 15: return func_001d6578(d);
+    case 10: case 11: case 14: return YS__CROWD_EVENT__Create(d);
+    case 15: return YS__CROWD_N_MU060__Create(d);
     case 16: { void* p = func_001050d8_x9233(2560); func_001da1d8(p, d); return p; }
     }
     return 0;
@@ -1776,8 +1776,8 @@ struct G { f32 x, y, z, pad0; f32 ox, ry, oz, pad1; f32 sx, pad2, sz, pad3; s32 
 struct V4 { f32 x, y, z, w; };
 extern u32 D_003638d0 asm("D_003638d0");
 static inline f32 frand(f32 max) { D_003638d0 = D_003638d0 * 0x10dcd; return (f32)D_003638d0 * 2.3283064e-10f * max; }
-s32 func_001c28f8(G* g, V4* o, u8 jit) asm("func_001c28f8");
-s32 func_001c28f8(G* g, V4* o, u8 jit) {
+s32 YS__MASSOBJ__APPEAR_ITER__exec(G* g, V4* o, u8 jit) asm("YS__MASSOBJ__APPEAR_ITER__exec");
+s32 YS__MASSOBJ__APPEAR_ITER__exec(G* g, V4* o, u8 jit) {
     if (g->iy >= g->ny) return 0;
     f32 half = 0.5f; register f32 fiy asm("$f7") = (f32)g->iy; register f32 sz asm("$f4") = g->sz; f32 oz = g->oz;
     f32 dx = g->sx * (f32)g->ix - g->ox * half; register f32 dz asm("$f2") = sz * fiy - oz * half; register f32 y asm("$f3") = g->y; f32 x=g->x+dx, z=g->z+dz;

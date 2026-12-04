@@ -88,7 +88,7 @@ void YS__MOTION__add_time(void*, f32);
 void YS__MOTION__exec(void*);
 void YS__OBJ__move(void*);
 void kn__ModelObj__playAnimation(u32, f32);
-void func_001b9420(u8* self);  // 0x001b9420: definition moved into src/anon/unit_001b87a0.cpp
+void YS__OBJ__sys_exec(u8* self);  // 0x001b9420: definition moved into src/anon/unit_001b87a0.cpp
 #undef FLD
 
 #define FLD(T, o) (*(T*)((u8*)self + (o)))

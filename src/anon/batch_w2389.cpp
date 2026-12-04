@@ -19,7 +19,7 @@ void func_00138c10(Ent272*, s32);
 void* func_00282d58(s32);
 u8* func_00281f30(s32);
 Item272* func_00281f20(s32);
-s32 func_00257158(s32, s32, s32);
+s32 Tz__CmTop__GetItemFontColor(s32, s32, s32);
 void func_00272758(void);  // 0x00272758: definition moved into src/anon/unit_00271e08.cpp
 }
 

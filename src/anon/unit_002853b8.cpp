@@ -320,7 +320,7 @@ extern union { Save285* p; u32 u; } D_0035f2e4 asm("D_0035f2e4");
 u32* func_002859a0(void) asm("func_002859a0");
 void* func_001a8bd0_59f0(s32 a) asm("func_001a8bd0");
 u32 func_001a8c10(void* p, s32 i) asm("func_001a8c10");
-u8* func_001a1658(u32 m, s32 a) asm("func_001a1658");
+u8* YS__SHEET__AllocPart(u32 m, s32 a) asm("YS__SHEET__AllocPart");
 // state_dispatch_0_1_14
 void YS__SHEET__Free(u8* c) asm("YS__SHEET__Free");
 u32 func_00281420(void) asm("func_00281420");
@@ -355,7 +355,7 @@ void ucall_2859f0(void) {
     for (i = 0; i < 4; i++) {
         u32 m = func_001a8c10(party, i);
         if (!m) continue;
-        u8* c = func_001a1658(m, -1);  // state_dispatch_0_1_14
+        u8* c = YS__SHEET__AllocPart(m, -1);  // state_dispatch_0_1_14
         u16* eq = *(u16**)(c + 580);
         s32 k;
         for (k = 0; k < 2; k++) MarkFresh(have, eq[k]);
@@ -404,7 +404,7 @@ s32 func_00285d18(s32 x) {  // byte_list_contains
 namespace n00285d58 {
 struct Rec { u8 f0, f1, kind; };
 extern u32* D_0035f2e4 asm("D_0035f2e4");
-Rec* func_001a80c8(s32) asm("func_001a80c8");
+Rec* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 s32 func_00285d18(u8) asm("func_00285d18");
 /*TARGET 00285d58*/
@@ -417,7 +417,7 @@ s32 func_00285d58(s32 id)
     } else {
         for (s32 i = 0; i < 640; i++) {
             if (!(D_0035f2e4[(u32)i >> 5] & (1 << (i & 31)))) continue;
-            if (func_00285d18(func_001a80c8(i)->kind)) { r = 1; break; }
+            if (func_00285d18(YS__ITEM_TABLE__Get(i)->kind)) { r = 1; break; }
         }
     }
     return r;
@@ -428,7 +428,7 @@ s32 func_00285d58(s32 id)
 namespace n00285e30 {
 extern u32* D_0035f2e4 asm("D_0035f2e4");
 u32* func_002859a0(void) asm("func_002859a0");
-u8* func_001a80c8(s32) asm("func_001a80c8");
+u8* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 s32 func_00285d18(u8) asm("func_00285d18");
 static inline u32 Bit285(u32* a, s32 i) { return a[(u32)i >> 5] & (1 << (i & 31)); }
@@ -444,7 +444,7 @@ s32 func_00285e30(s32 id) {
     } else {
         for (s32 i = 0; i < 640; i++) {
             if (!Bit285(D_0035f2e4, i)) continue;
-            if (!func_00285d18(func_001a80c8(i)[2])) continue;
+            if (!func_00285d18(YS__ITEM_TABLE__Get(i)[2])) continue;
             ok = Bit285(got, i) != 0;
             if (!ok) break;
         }
@@ -517,7 +517,7 @@ s64 func_00286058(s64 param0, s64 param1, s64 param2, s64 param3) {
 
 // 00286068 (was src/anon/batch_w82.cpp)
 namespace n00286068 {
-u8* func_001a80c8(u32) asm("func_001a80c8");
+u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 extern u32* D_0035f2e4 asm("D_0035f2e4");
 s32 func_00286058(u8) asm("func_00286058");
 static inline s32 Bit0028(s32 i) { return (D_0035f2e4[(u32)i >> 5] & (1 << (i & 31))) != 0; }
@@ -529,11 +529,11 @@ s32 func_00286068(s32 id)
 {
     s32 r = 0;
     if (id >= 0) {
-        if (id != 0 && func_00286058(func_001a80c8(id)[2])) r = Bit0028(id);
+        if (id != 0 && func_00286058(YS__ITEM_TABLE__Get(id)[2])) r = Bit0028(id);
     } else {
         s32 i;
         for (i = 0; i < 640; i++) {
-            if (Bit0028(i) && func_00286058(func_001a80c8(i)[2])) {
+            if (Bit0028(i) && func_00286058(YS__ITEM_TABLE__Get(i)[2])) {
                 r = 1;
                 break;
             }
@@ -547,7 +547,7 @@ s32 func_00286068(s32 id)
 namespace n00286160 {
 extern u32* D_0035f2e4 asm("D_0035f2e4");
 u32* func_002859a0(void) asm("func_002859a0");
-u8* func_001a80c8(s32) asm("func_001a80c8");
+u8* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 s32 func_00286058(u8) asm("func_00286058");
 static inline s32 Check286(u32* got, u32 i)
@@ -568,7 +568,7 @@ s32 func_00286160(s32 id)
     } else {
     for (i = 0; i < 640; i++) {
         if (!(D_0035f2e4[(u32)i >> 5] & (1 << ((u32)i & 31)))) continue;
-        if (!func_00286058(func_001a80c8(i)[2])) continue;
+        if (!func_00286058(YS__ITEM_TABLE__Get(i)[2])) continue;
         r = (got[(u32)i >> 5] & (1 << ((u32)i & 31))) != 0;
         if (!r) break;
     }

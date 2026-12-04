@@ -154,9 +154,9 @@ struct GObj { s32 count; GEnt e[256]; GRow rows[8]; };
 struct GInfo { u16 h0; u8 b2; u8 b3; u16 h4; };
 struct GItem { u32 f0, f4, f8; };
 extern char D_003741e8[] asm("D_003741e8");
-GInfo* func_001a80c8(u32) asm("func_001a80c8");
+GInfo* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
-u32 func_001a3820(u32) asm("func_001a3820");
+u32 YS__ITEM__GetCommand(u32) asm("YS__ITEM__GetCommand");
 GItem* YS__COMMAND_ELEM__Get(u32) asm("YS__COMMAND_ELEM__Get");
 s32 func_001a6598(u32) asm("func_001a6598");
 void func_00259570(u32, char*, s32, s32) asm("func_00259570");
@@ -173,10 +173,10 @@ void func_00282940(GObj* obj, s32 start, s32 n) {
         s32 idx = i + start;
         s32 arg;
         if (idx >= obj->count) return;
-        GInfo* info = func_001a80c8(obj->e[idx].id);  // table24_find_by_id
+        GInfo* info = YS__ITEM_TABLE__Get(obj->e[idx].id);  // table24_find_by_id
         u8 kind = info->b2;
         if (kind == 0 || kind == 18) {
-            GItem* item = YS__COMMAND_ELEM__Get(func_001a3820(info->h0));
+            GItem* item = YS__COMMAND_ELEM__Get(YS__ITEM__GetCommand(info->h0));
             u32 msg = item->f8;
             char* p = obj->rows[i].buf;
             if (info->b2 == 0) arg = obj->e[idx].b3 != 0;

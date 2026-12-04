@@ -175,7 +175,7 @@ void dk__Exp__update(u32 a0) {
     if (n > 0) {
         s0 = a0 + 440;
         do {
-            func_0023acd8(s0);
+            YI__SEQUENCE__Control(s0);
             s1 += 1;
             n = *(s32*)(s2 + 436);
             if ((s32)s1 < n) {

@@ -37,6 +37,6 @@ void func_00139620(u8 *) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void func_00138c68(u8 *, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii");
 s32 func_00192048(s32) asm("_Z16u_tail4_00192048jjjj");
 void func_00262768(void) asm("_ZN2Tz6CmItem11ChgCategoryEi");
-void func_002623c8(void);  // 0x002623c8: definition moved into src/anon/unit_0025f6b8.cpp
+void Tz__CmItem__CreateCategory(void);  // 0x002623c8: definition moved into src/anon/unit_0025f6b8.cpp
 
 }

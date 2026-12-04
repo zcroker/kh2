@@ -26,13 +26,13 @@ s32 func_00281140(s32, s32);
 void func_0028fb68(s32, s32);
 s32 func_00257070(s32);
 void func_00271b58(s32);
-void func_0026f388(void);
+void Tz__CmCustom__SetupCustomList(void);
 void Tz__CmCustom__SetupCustom(void);
 s32 func_00272538(void);
 void Tz__CmCustom__SetLoopList(void);
 void func_0028fa98(s32);
 void func_00256e30(void);
-void func_00272c90(s32);
+void Tz__CmCustom__UpdateHelpMess(s32);
 void func_00287c90(s32);
 s32 func_0028afa8(s32);
 s32 func_00287df0(s32, s32, s32, s32, s32);
@@ -46,7 +46,7 @@ s8 func_00273de0(s32, s32);
 void Tz__CMenuHelp__FadeOut(void);
 void func_00256e80(void);
 void Tz__SelHist__FadeOut(s32);
-void func_00272340(void);
+void Tz__CmCustom__FadeOutAll(void);
 void func_00287c00(s32);
 s32 func_0028b040(s32);
 s32 Tz__CmCustom__CurPos2CustomType(s32);
@@ -54,14 +54,14 @@ s32 func_00287bc0(void);
 void func_00287bd0(s32, s32);
 void func_002831e0(s32, s32);
 void func_002713c8(void);
-void func_002736f8(void);
-void func_00273cb8(s32);
+void Tz__CmCustom__ChageMpDrive(void);
+void Tz__CmCustom__ChageAbility(s32);
 void func_00273c40(s32);
-s32 func_00273b30(void);
+s32 Tz__CmCustom__isTakeOff(void);
 void func_0026ff30(void);
-void func_00273818(void);
+void Tz__CmCustom__ChangeAutoReplenishment(void);
 void func_0028fb28(s32, s32);
 void func_00273e88(void);
 
-void func_0026f920(void);  // 0x0026f920: definition moved into src/anon/unit_0026f0a0.cpp
+void Tz__CmCustom__CtrlCustomList(void);  // 0x0026f920: definition moved into src/anon/unit_0026f0a0.cpp
 }

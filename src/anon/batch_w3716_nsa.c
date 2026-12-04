@@ -26,7 +26,7 @@ void sceVu0UnitMatrix(M1e7da8*);
 void sceVu0RotMatrixX(M1e7da8*, M1e7da8*, f32);
 void sceVu0RotMatrixY(M1e7da8*, M1e7da8*, f32);
 void sceVu0RotMatrixZ(M1e7da8*, M1e7da8*, f32);
-void func_001e8fe0(M1e7da8*, void*);
+void pppGetRotMatrixXYZ(M1e7da8*, void*);
 void sceVu0MulMatrix(M1e7da8*, M1e7da8*, M1e7da8*);
 void func_001e7d20(V1e7da8*, V1e7da8*);
 f32 func_002f8ad0(f32, f32);

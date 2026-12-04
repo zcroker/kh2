@@ -14,7 +14,7 @@ ALLOCATOR* D_0035ecbc;
 u32* D_0035ecc0;
 u32 D_0035ecc4 = 0xffffffff;
 
-void func_002423a0(void);
+void Tz__Crc__MakeTable(void);
 void func_00242408(void);
 
 namespace Tz { struct Crc { static void Init(ALLOCATOR*); }; }
@@ -22,7 +22,7 @@ namespace Tz { struct Crc { static void Init(ALLOCATOR*); }; }
 void Tz::Crc::Init(ALLOCATOR* a) {
     D_0035ecbc = a;
     D_0035ecc0 = func_001063f0(1024, a);
-    func_002423a0();
+    Tz__Crc__MakeTable();
     func_00242408();
 }
 
@@ -46,7 +46,7 @@ void func_00242368(void* p) {
     }
 }
 
-void func_002423a0(void) {
+void Tz__Crc__MakeTable(void) {
     u32 t2 = 0x04C10000u;
     u32 t1 = 0;
     u32 t3 = 0x80000000u;

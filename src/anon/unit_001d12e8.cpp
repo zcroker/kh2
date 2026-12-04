@@ -22,11 +22,11 @@ struct Msg { u16 a; u16 id; s16 arg; };
 s32 YS__PLAYER___OVR_exec_command_player(u8*, Msg*) asm("YS__PLAYER___OVR_exec_command_player");
 u8* YS__ANTI_FORM__CheckForm(u8*, s32) asm("YS__ANTI_FORM__CheckForm");
 u8* func_001b90c8(u8*) asm("func_001b90c8");
-void func_001a1b30(u8*, u8) asm("func_001a1b30");
-void func_001d97f0(u8*) asm("func_001d97f0");
-s32 func_001b6b10(u8*, u8*) asm("func_001b6b10");
+void YS__SHEET__sub_drive_count(u8*, u8) asm("YS__SHEET__sub_drive_count");
+void YS__BATTLE_REPORT__IncrementFormCount(u8*) asm("YS__BATTLE_REPORT__IncrementFormCount");
+s32 YS__CHANGEFORM__Start(u8*, u8*) asm("YS__CHANGEFORM__Start");
 s32 func_001d1380(u8*, Msg*) asm("func_001d1380");
-s32 func_001b4430(u16, u8*) asm("func_001b4430");
+s32 YS__LIMIT__Start(u16, u8*) asm("YS__LIMIT__Start");
 s32 func_001d1408(u8*, Msg*) asm("func_001d1408");
 s32 func_001d12e8(u8*, u32) asm("func_001d12e8");
 s32 func_001d1190(u8* p, Msg* m) asm("func_001d1190");
@@ -34,15 +34,15 @@ s32 func_001d1190(u8* p, Msg* m) {
     s32 r = (s32)m;
     switch (m->id) {
     default: r = YS__PLAYER___OVR_exec_command_player(p, m); break;
-    case 5: r = func_001b6b10(p, 0); *(u32*)(p + 264) |= 0x100; break;
+    case 5: r = YS__CHANGEFORM__Start(p, 0); *(u32*)(p + 264) |= 0x100; break;
     case 4: {
         u8* e = YS__ANTI_FORM__CheckForm(p, m->arg);
-        func_001a1b30(*(u8**)(p + 1164), func_001b90c8(e)[28]);
-        func_001d97f0(e);
-        return func_001b6b10(p, e);
+        YS__SHEET__sub_drive_count(*(u8**)(p + 1164), func_001b90c8(e)[28]);
+        YS__BATTLE_REPORT__IncrementFormCount(e);
+        return YS__CHANGEFORM__Start(p, e);
     }
     case 72: return func_001d1380(p, m);
-    case 81: case 707: return func_001b4430(*(u16*)(*(u8**)(p + 2884) + 6), p);
+    case 81: case 707: return YS__LIMIT__Start(*(u16*)(*(u8**)(p + 2884) + 6), p);
     case 316: return func_001d1408(p, m);
     case 73: return func_001d12e8(p, *(u32*)(*(u8**)(p + 2884) + 12));
     }
@@ -73,13 +73,13 @@ namespace n001d1380 {
 void f17f488_w1672(u8*, int, float, float) asm("_Z19YS__MOTION__start_2iiff");
 u32 GetSystemPax_w1672(void) asm("_ZN2YS6EFFECT12GetSystemPaxEv");
 u32 ryj__PAX__start(u32, u32, u32, u32, u32, u8*) asm("ryj__PAX__start");
-void func_001a1b30(u32, u32) asm("func_001a1b30");
+void YS__SHEET__sub_drive_count(u32, u32) asm("YS__SHEET__sub_drive_count");
 void func_001c8300(u8*, u32) asm("func_001c8300");
 void func_001d1380(u8* p, u8* q) asm("func_001d1380");
 void func_001d1380(u8* p, u8* q) {
     f17f488_w1672(p + 0x140, 0x8a, 8.0f, 0.0f);
     *(u32*)(p + 0xb68) = ryj__PAX__start(GetSystemPax_w1672(), 0x13, 0, 1, 0, p);
-    func_001a1b30(*(u32*)(p + 0x48c), q[0x1c]);
+    YS__SHEET__sub_drive_count(*(u32*)(p + 0x48c), q[0x1c]);
     func_001c8300(p, *(u16*)q);
 }
 }  // namespace n001d1380
@@ -141,8 +141,8 @@ void SORA_set_skateboard_mode(SORALayout* self, s32 v) {
 // ---- 001d14b8 from src/anon/batch_w9.cpp
 namespace n001d14b8 {
 void YS__PARTY___OVR_voice(void*) asm("YS__PARTY___OVR_voice");
-void func_001d14b8(u8* p) asm("func_001d14b8");
-void func_001d14b8(u8* p) {
+void YS__STDOBJ__VTABLE_SORA__voice(u8* p) asm("YS__STDOBJ__VTABLE_SORA__voice");
+void YS__STDOBJ__VTABLE_SORA__voice(u8* p) {
     if (*(s32*)(p + 2896) != 6) YS__PARTY___OVR_voice(p);
 }
 }  // namespace n001d14b8

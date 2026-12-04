@@ -116,7 +116,7 @@ void func_001826c8(f32);       // YS::AREADATA::AddCost
 f32 YS__AREADATA__GetCostRest(void);
 void YS__VM__dtor(void*);
 void func_0016c7d8(void*);
-void func_001de450(ryj::PAX*);
+void ryj__PAX__kill_all(ryj::PAX*);
 void ryj__PAX__ensure(ryj::PAX*);
 void func_00170950(s32);
 void func_00170518(char*, s32, s32);
@@ -129,7 +129,7 @@ u8* YS__COMMAND_ELEM__Get(u32);
 s32 YS__OBJ__is_exist(void*);
 Task1a5f50* t1a5f50_CreateTask(s32, s32, void (*)(TASK*)) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 void func_001a5db8(TASK*);
-W261En* func_001a6658(s32 id);
+W261En* YS__MAGIC__GetTable(s32 id);
 s32 t1a5f50_Alloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 Res1a5f50* bar_find_nth(s32, s32, s32);
 void t1a5f50_001dddd0(void*, s32) asm("_Z14ryj__PAX__initjjjj");
@@ -200,7 +200,7 @@ void MAGIC::ClearAll(void) {
         } while (n);
     }
     for (s32 i = 0; i < 6; i++) {
-        if (*(u32*)D_00350800[i].pax.d) func_001de450(&D_00350800[i].pax);
+        if (*(u32*)D_00350800[i].pax.d) ryj__PAX__kill_all(&D_00350800[i].pax);
     }
 }
 
@@ -231,7 +231,7 @@ void MAGIC::Finalizer(TASK*) {
 
 extern "C" {
 
-void func_001a5f50(void)
+void YS__MAGIC__Init(void)
 {
     t1a5f50_CreateTask(1, 0x5014, func_001a5db8)->fin = YS::MAGIC::Finalizer;
     Pair1a5f50* z = (Pair1a5f50*)&s_list;
@@ -244,7 +244,7 @@ void func_001a5f50(void)
     Ent1a5f50* pr = base;
     Ent1a5f50* pe = base;
     for (s32 i = 0; i < 6; i++) {
-        Data1a5f50* d = (Data1a5f50*)func_001a6658(i);
+        Data1a5f50* d = (Data1a5f50*)YS__MAGIC__GetTable(i);
         if (d) {
             s32 c = t1a5f50_Alloc(d->name, -1);
             pc->cache = c;
@@ -265,16 +265,16 @@ void func_001a5f50(void)
 
 void YS__MAGIC__Reset(void)
 {
-    for (s32 i = 0; i < 6; i++) D_00350800[i].data = (W1626ScriptData*)func_001a6658(i);
+    for (s32 i = 0; i < 6; i++) D_00350800[i].data = (W1626ScriptData*)YS__MAGIC__GetTable(i);
     YS__FIELD_COMMAND__InitShortcut();
 }
 
-MAGIC* func_001a6118(u32 a0, u32 a1, u32 a2, u32 a3) {
+MAGIC* YS__MAGIC__Start(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 vm = func_0016cf00(a0, 0, a1, a2, a3);
     return new MAGIC((void*)vm, 0);
 }
 
-W1626Task* func_001a6178(W1626VObj* obj, s32 id, u8 alt)
+W1626Task* YS__MAGIC__Cast(W1626VObj* obj, s32 id, u8 alt)
 {
     u32 args[4];
     W1626ScriptEntry* e = (W1626ScriptEntry*)D_00350800;
@@ -341,7 +341,7 @@ W1626Task* func_001a6178(W1626VObj* obj, s32 id, u8 alt)
     return t;
 }
 
-void func_001a6440(MAGIC* p) {
+void YS__MAGIC__shot(MAGIC* p) {
     if (*(u32*)((u8*)p->obj + 1416) & 4) func_00177998(p->obj);
     func_0016cbc8(p->vm, 21, 0, 0);
 }
@@ -359,7 +359,7 @@ namespace YS {
 void MAGIC::Read(void) {
     s32 i = 0;
     do {
-        W261En* p = func_001a6658(i);
+        W261En* p = YS__MAGIC__GetTable(i);
         i += 1;
         if (p) func_00170518((char*)p + 4, 0x3f2, 0);
     } while (i < 6);
@@ -393,7 +393,7 @@ void MAGIC::SysInit(void* t) {
 
 extern "C" {
 
-W261En* func_001a6658(s32 id) {
+W261En* YS__MAGIC__GetTable(s32 id) {
     W261En* e = W261Find(id);
     W261En* best = e;
     if (!e) return 0;
@@ -442,7 +442,7 @@ void MAGIC::Delete(MAGIC* n) {
 
 extern "C" {
 
-u32 func_001a6850(void) {
+u32 YS__MAGIC__IsFriendCasting(void) {
     for (MAGIC* n = s_list.head; n; n = n->next) {
         u8* o = (u8*)n->vm;
         if (*(u32*)(o + 28) & 4) continue;

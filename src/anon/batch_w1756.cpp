@@ -1,7 +1,7 @@
 #include "../common/types.h"
 extern "C" {
 
-u32 func_00224c20();
+u32 sa__EVENT__checkMusicalMemory();
 extern u32 D_0035db18;
 void func_00224cf0();  // 0x00224cf0: definition moved into src/anon/unit_00224780.cpp
 
@@ -14,7 +14,7 @@ u32 wtarget_002341e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002341e8: definition
 
 struct E6_w1756 { s16 id; s16 a; s16 b; };
 extern E6_w1756 D_00372b50[];
-s32 func_00259460(s32 id, u8 f);  // 0x00259460: definition moved into src/anon/unit_002588e8.cpp
+s32 Tz__CmComm__GetItemIcon(s32 id, u8 f);  // 0x00259460: definition moved into src/anon/unit_002588e8.cpp
 
 void* YS__OBJ__Each(void*) asm("_Z13YS__OBJ__Eachjjjj");
 void* func_002be908(void* p);  // 0x002be908: definition moved into src/anon/unit_002be020.cpp

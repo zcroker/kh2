@@ -8,8 +8,8 @@ struct E2495 { u8 d[12]; };
 struct H2495 { u16 a; u16 n; E2495 e[1]; };
 extern H2495* D_01c6cb98 asm("D_01c6cb98");
 /*TARGET 001a82b0*/
-E2495* func_001a82b0(E2495* p) asm("func_001a82b0");
-E2495* func_001a82b0(E2495* p) {
+E2495* YS__TREASURE__TABLE__Each(E2495* p) asm("YS__TREASURE__TABLE__Each");
+E2495* YS__TREASURE__TABLE__Each(E2495* p) {
     E2495* q;
     if (!p) { q = D_01c6cb98->e; }
     else { q = p + 1; if (q >= &D_01c6cb98->e[D_01c6cb98->n]) q = 0; }

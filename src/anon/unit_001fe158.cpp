@@ -91,8 +91,8 @@ void func_00222aa8(s32 a, s32 b, u8* p, f32 x) asm("func_00222aa8");
 void func_0020e7a8(u8* p, s32 a, s32 b, s32 c) asm("func_0020e7a8");
 void func_00222d40_x14115(s32 tex, u8* pos, u32 frame, s32 y, s32 z, s32 a, u8* b) asm("func_00222d40");
 /*TARGET 001fe398*/
-void func_001fe398(u8* o, Req1fe398* r, Ctx1fe398* c) asm("func_001fe398");
-void func_001fe398(u8* o, Req1fe398* r, Ctx1fe398* c)
+void pppKeMdlTfdUv3Draw(u8* o, Req1fe398* r, Ctx1fe398* c) asm("pppKeMdlTfdUv3Draw");
+void pppKeMdlTfdUv3Draw(u8* o, Req1fe398* r, Ctx1fe398* c)
 {
     Mot1fe398* m = (Mot1fe398*)(o + c->idx->f8 + 160);
     if (D_01d9ea9c == 0 && !(D_01d9e6e0_x14106->st & 0xff0000ff00ULL)) {
@@ -203,8 +203,8 @@ extern u8* D_01d9e6e8 asm("D_01d9e6e8");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 s32 func_0021d048(u8*, Prm*, s32) asm("func_0021d048");
 /*TARGET 001fe798*/
-void func_001fe798(u8* base, Arg1* a, Arg2* b) asm("func_001fe798");
-void func_001fe798(u8* base, Arg1* a, Arg2* b) {
+void pppDrawShapeXDraw(u8* base, Arg1* a, Arg2* b) asm("pppDrawShapeXDraw");
+void pppDrawShapeXDraw(u8* base, Arg1* a, Arg2* b) {
     s32* offs = b->offs;
     s32 id = a->id;
     Node* n0 = (Node*)(base + offs[0] + 0xa0);

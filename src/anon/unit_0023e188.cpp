@@ -53,18 +53,18 @@ struct Mgr {
     u8 flag[3];
 };
 s32 func_00139d78(s32) asm("func_00139d78");
-void func_0023e9f0(Mgr*) asm("func_0023e9f0");
+void Tz__MenuObj__SyncAlpha(Mgr*) asm("Tz__MenuObj__SyncAlpha");
 void func_00138c50(s32, s32*, s32*) asm("func_00138c50");
 void func_00138cb8(s32, s32*, s32*) asm("func_00138cb8");
 void func_0014c350(u8*) asm("func_0014c350");
 void func_0011cdf0(s32, M*, M*, u8*, s32) asm("func_0011cdf0");
 void func_001de590(u8*) asm("func_001de590");
-void func_001dcb98(s32, u8*) asm("func_001dcb98");
+void ryj__EFFECT__set_color(s32, u8*) asm("ryj__EFFECT__set_color");
 void func_0014b1e0(u8*, s32, s32) asm("func_0014b1e0");
 void func_0014b200(u8*, u32) asm("func_0014b200");
 void func_0014b220(u8*, s32, s32, s32, s32) asm("func_0014b220");
-void func_001dd320(Cam*, Sub*, s32) asm("func_001dd320");
-void func_001dd920(s32) asm("func_001dd920");
+void ryj__EFFECT__Calc(Cam*, Sub*, s32) asm("ryj__EFFECT__Calc");
+void ryj__EFFECT__DrawTask(s32) asm("ryj__EFFECT__DrawTask");
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
 Mot* YS__OBJDATA__get_kna(void*, s32, s32) asm("YS__OBJDATA__get_kna");
 
@@ -84,7 +84,7 @@ inline void Obj::fx()
     if (*(s32*)m192 == 0) return;
     func_001de590(m192);
     for (s32 k = 15; k >= 0; k--) {
-        if (w220[15 - k]) func_001dcb98(w220[15 - k], col);
+        if (w220[15 - k]) ryj__EFFECT__set_color(w220[15 - k], col);
     }
 }
 void func_0023e188(Mgr* m) asm("func_0023e188");
@@ -116,7 +116,7 @@ void func_0023e188(Mgr* m)
             if (!func_00139d78(m->c[i])) m->c[i] = 0;
         }
     }
-    func_0023e9f0(m);
+    Tz__MenuObj__SyncAlpha(m);
     cam = 0;
     for (i = 0; i < m->count; i++) {
         idx = order[i];
@@ -145,7 +145,7 @@ void func_0023e188(Mgr* m)
         }
         u8* e = o->m192;
         if (*(s32*)e) { func_001de590(e);
-            for (s32 k = 0; k < 16; k++) { if (o->w220[k]) func_001dcb98(o->w220[k], o->col); } }
+            for (s32 k = 0; k < 16; k++) { if (o->w220[k]) ryj__EFFECT__set_color(o->w220[k], o->col); } }
         asm("" :: "r"(idx));
         x += m->sx[idx];
         y += m->sy[idx];
@@ -157,8 +157,8 @@ void func_0023e188(Mgr* m)
         }
     }
     if (cam) {
-        func_001dd320(cam, &cam->sub, 0);
-        func_001dd920(0);
+        ryj__EFFECT__Calc(cam, &cam->sub, 0);
+        ryj__EFFECT__DrawTask(0);
     }
     func_0014b1e0(m->gs2, 0, 0);
     if (m->count) YI__IMAGE_CACHE__Clear();

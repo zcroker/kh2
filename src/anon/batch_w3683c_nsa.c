@@ -31,8 +31,8 @@ extern u8 D_01d9e8c0[];
 extern u8 D_00354be0[];
 extern char D_003704d0[], D_003704e8[];
 s32 func_00203ae8(PS*);
-s32* func_001e7698(PD*, u32);
-void func_001e7798(PD*, void*);
+s32* pppAlloc(PD*, u32);
+void pppFree(PD*, void*);
 void func_00205040(s32*, f32*, s32, s32);
 void func_0021cda0(u8);
 PW* func_0021e988(void);
@@ -51,7 +51,7 @@ void func_0020e0a0(void);
 
 /* Built with -fno-strict-aliasing (_nsa file). The unused bp = &base keeps base in its stack home
    (sw a0,0(sp)) and blocks the sibcall at the end. */
-void func_00205178(u8* base, PEnt* ent, PCtx* ctx)
+void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
 {
     PS* s = (PS*)(base + ctx->c->x8 + 160);
     PQ* q = (PQ*)(base + ctx->c->x4 + 160);
@@ -71,14 +71,14 @@ void func_00205178(u8* base, PEnt* ent, PCtx* ctx)
     if (ent->id == 0xffff) return;
     if (!ent->x0f) {
         f32* keys;
-        order = func_001e7698(D_01d9e6e4, s->n << 2);
-        keys = (f32*)func_001e7698(D_01d9e6e4, s->n << 2);
+        order = pppAlloc(D_01d9e6e4, s->n << 2);
+        keys = (f32*)pppAlloc(D_01d9e6e4, s->n << 2);
         for (i = 0; i < s->n; i++) {
             order[i] = i;
             keys[i] = a96[i].key;
         }
         func_00205040(order, keys, 0, s->n - 1);
-        func_001e7798(D_01d9e6e4, keys);
+        pppFree(D_01d9e6e4, keys);
     }
     func_0021cda0(ent->x0c);
     r = func_0021e988();
@@ -163,5 +163,5 @@ void func_00205178(u8* base, PEnt* ent, PCtx* ctx)
     func_0020ebd8(480);
     func_001e7538();
     if (ent->xcd == 1) func_0020e0a0();
-    if (order) func_001e7798(D_01d9e6e4, order);
+    if (order) pppFree(D_01d9e6e4, order);
 }

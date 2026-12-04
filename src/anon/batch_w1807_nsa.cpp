@@ -7,8 +7,8 @@ extern u8* D_01d9e6e8;
 extern u8 D_01d9e840[];
 extern u8 D_01d9e8c0[];
 void sceVu0ApplyMatrix(void*, void*, void*);
-void func_002226b8(u8*, void*);
-void func_0021f0d8(void*);
+void KeVu0CopyVecXYZ(u8*, void*);
+void KeLnsLp_Update(void*);
 struct W1807V4 { f32 x, y, z, w; };
 struct W1807Arg { u8* s; u8* m; void* a; void* b; };
 void pppKeLnsLpDraw(u8* a, u32 a1, u8* c);  // 0x001fa668: definition moved into src/anon/unit_001fa1b8.cpp

@@ -26,7 +26,7 @@ void YS__MESSAGE__STYLE__reset(MsgStyle*);
 f32 YS__MESSAGE__STYLE__get_h_scale(MsgStyle*);           // scale * width
 s32 func_001aae80(MsgFont*, s32);       // glyph width
 s32 func_001aae90(u8);
-s32 func_001ab820(MsgFont*);
+s32 YS__FONT__get_space_width(MsgFont*);
 u32 __fixunssfsi(f32);                 // __fixunssfsi
 
 u8* func_00192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) asm("_Z13func_00192528Pv");

@@ -28,5 +28,5 @@ u16* func_001c0c80(u16);
 u16* func_001c0cc8(void);
 void wtarget_00194468(Obj* p, u32, u32, u32) asm("_Z16wtarget_00194468jjjj");
 void wtarget_00194468(Obj* p, u32, u32, u32);  // 0x00194468: definition moved into src/anon/unit_00193be8.cpp
-void func_001a0ee0(Dst* d, Src* s);  // 0x001a0ee0: definition moved into src/anon/unit_0019fb70.cpp
+void YS__SHEET__set(Dst* d, Src* s);  // 0x001a0ee0: definition moved into src/anon/unit_0019fb70.cpp
 }

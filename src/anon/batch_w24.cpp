@@ -57,8 +57,8 @@ struct FormRam { u8 _0[8]; u16 ab[24]; };
 void formram_set_ability(FormRam*, int) asm("_ZN2YS7FORMRAM11set_abilityEi");
 void formram_set_ability(FormRam* self, int id);  // 0x001891b8: definition moved into src/anon/unit_00188848.cpp
 
-void func_001bff88(void);
-void func_001c2b70(void);
+void YS__ATTACK_CHECK__Init(void);
+void YS__HITMARK__Init(void);
 void func_00102c18(s32, s32, void (*)(void));
 void YS__ATTACK__ExecTask(void);
 extern W2 D_01c60cd8;
@@ -66,12 +66,12 @@ extern u8 D_01c60ce0;
 void YS__ATTACK__Init(void);  // 0x0018d738: definition moved into src/anon/unit_0018d050.cpp
 
 void YS__STATUS__Init(s32, u32, u32, u32) asm("_Z16YS__STATUS__Initjjjj");
-void func_001c1130(s32);  // copy_record_block_to_table
+void YS__SELECTOR__SetPauseMode(s32);  // copy_record_block_to_table
 void func_001c11a8(s32);
 extern s32 D_01c61958;
 // 00191938: moved to src/yasui/libys/status.cpp
 
-s32 func_00197c28(u32*);
+s32 YS__EVENT__phase_wait_fade(u32*);
 void func_00196e88(u32*, s32, s32, f32);
 void func_00197390(u32* p);  // 0x00197390: definition moved into src/anon/unit_00195d00.cpp
 
@@ -83,7 +83,7 @@ s32 YS__PROGRESS__CanRc(u32*);
 s32 func_0019d748(u32* p);  // 0x0019d748: definition moved into src/anon/unit_0019ba60.cpp
 
 void func_00239700(u32*);
-s32 func_001ab810(void);  // get_global_1c7cec0
+s32 YS__FONT__GetSequence(void);  // get_global_1c7cec0
 s32 func_001ab800(void);
 void YI__SEQUENCE__Init(u32*, s32, s32);
 // 001abb28: moved to src/anon/unit_001abb28.cpp
@@ -92,10 +92,10 @@ u8* YS__SAVERAM_BATTLE__get_formram(void*, u32);
 void func_001a1cc0(u32, u32, u8);
 void YS__SHEET__Free(u32);
 extern u8 D_0032e020;
-void func_001b6ab8(u32* p);  // 0x001b6ab8: definition moved into src/anon/unit_001b6a50.cpp
+void YS__CHANGEFORM__dtor(u32* p);  // 0x001b6ab8: definition moved into src/anon/unit_001b6a50.cpp
 
 void u_tail0_001b87b0(void) asm("_Z16u_tail0_001b87b0v");
-void func_001b8838(s32);
+void YS__WORLDFLAG__Set(s32);
 void func_001b8da0(void);
 struct B288 { u32 w[8]; u8 _20[255]; u8 flag; };
 extern B288 D_0032fb68;
@@ -106,8 +106,8 @@ s32 YS__COMMAND_MENU__is_shortcut_menu(s32* p);  // 0x001bcf38: definition moved
 
 struct N80 { u8 _0[80]; N80* next; };
 extern N80* D_01d49350;
-void func_001c0490(N80*);
-void func_001c0560(void);  // 0x001c0560: definition moved into src/anon/unit_001bff88.cpp
+void YS__ATTACK_CHECK__exec(N80*);
+void YS__ATTACK_CHECK__Exec(void);  // 0x001c0560: definition moved into src/anon/unit_001bff88.cpp
 
 void func_001c23a8(u32*, u32, s32, s32, s32, u32, u32);
 extern void* D_00351d38[];
@@ -128,7 +128,7 @@ s32 func_001dccc8(u32* p, u8 flag);  // 0x001dccc8: definition moved into src/an
 s32 func_002f1670(void*);
 void func_001024a8(u32);
 extern u8 D_01dad990;
-void func_0022cf18(u32 a);  // 0022cf18: moved to src/sasa/event_layout.cpp (linked unit)
+void sa__shakeTask(u32 a);  // 0022cf18: moved to src/sasa/event_layout.cpp (linked unit)
 
 struct Bits { u32 b0 : 1; u32 m : 2; u32 rest : 29; };
 struct Blk { u32 _0; Bits f; };
@@ -140,7 +140,7 @@ void func_00287bd0(s32, s32);
 u32* func_00103eb0(void);
 void TASK_MANAGER__create_thread(u32, s32, s32, void (*)(void), s32);
 void func_0026dd40(void);
-void func_0026dcb8(void);  // 0x0026dcb8: definition moved into src/anon/unit_0026c450.cpp
+void Tz__Selector__SelInit(void);  // 0x0026dcb8: definition moved into src/anon/unit_0026c450.cpp
 
 struct Ent8 { u8 _0[2]; s8 flag; u8 _3[2]; s8 lim; u8 _6[2]; };
 struct Hdr8 { s16 _0; s16 a; s16 b; u8 _6[6]; Ent8 e[1]; };

@@ -21,7 +21,7 @@ void func_002995e8();
 void func_00294f00();
 s32 func_00289310(s32);
 s32 func_00276398();
-void func_00275b60();
+void Tz__Jiminy__SetLoopMainFrame();
 void func_00287c90(s32);
 void func_00295508();
 void func_002956a0();

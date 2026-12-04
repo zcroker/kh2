@@ -25,14 +25,14 @@ void* YS__OBJ__search_collision(OBJ*, u32, s32);
 void YS__COLLISION__set(HIT*, OBJ*, void*);
 VEC* func_001dc5f8(u32);
 VEC* YS__OBJ__get_pos(OBJ*);
-u8* func_001a80c8(u32);
+u8* YS__ITEM_TABLE__Get(u32);
 u8* func_00176b20(s32);
 s32 YS__OBJ__is_exist(void*);
 u32 YS__PARTY__GetByPart(u32);
-void func_001d02c8(OBJ*);
+void YS__MICKEY__recov_elixir(OBJ*);
 u8* func_00177860(void*);
 s32 YS__ITEM__Use(u32, u32, s32, s32);
-void func_001d97c8(void);
+void YS__BATTLE_REPORT__IncrementFriendRecov(void);
 s32 func_00176e78(OBJ*, u32, u32);
 void* func_001050d8(u32);
 void func_00105110(void*);
@@ -81,7 +81,7 @@ s32 ITEM_EFFECT::exec(void) {
     if (30.0f <= t) use();
     time -= D_00349e10;
     if (time <= 0.0f) {
-        u8* d = func_001a80c8(id);
+        u8* d = YS__ITEM_TABLE__Get(id);
         if (target) {
             hit(*(u16*)(d + 6), target);
         } else {
@@ -105,11 +105,11 @@ void ITEM_EFFECT::hit(u32 item, u32 tgt) {
 
 void ITEM_EFFECT::end(void) {
     if (!id) return;
-    if (kind == 4) { func_001d02c8(obj); id = 0; return; }
+    if (kind == 4) { YS__MICKEY__recov_elixir(obj); id = 0; return; }
     s32 pri = 100;
     void* o = (void*)YS__PARTY__GetByPart(kind);
     if (YS__OBJ__is_exist(o)) pri = *(u16*)(func_00177860(o) + 80) + 100;
-    if (YS__ITEM__Use(id, target, kind, pri) && kind == 1) func_001d97c8();
+    if (YS__ITEM__Use(id, target, kind, pri) && kind == 1) YS__BATTLE_REPORT__IncrementFriendRecov();
     id = 0;
 }
 

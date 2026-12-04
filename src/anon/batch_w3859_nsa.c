@@ -32,7 +32,7 @@ void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 f32 func_002229a0(f32*);
 f32 func_002229d8(f32*);
 
-void func_0021f0d8(ArgF0d8* a);  // 0x0021f0d8: definition moved into src/anon/unit_0021e988.cpp
+void KeLnsLp_Update(ArgF0d8* a);  // 0x0021f0d8: definition moved into src/anon/unit_0021e988.cpp
 
 
 

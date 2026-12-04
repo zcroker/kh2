@@ -87,7 +87,7 @@ extern f32* D_00352130;
 s32 W1652_IsAttach(W1652Obj*) asm("_ZN2YS3OBJ9is_attachEv");
 W1652Vec YS__OBJ__calc_motion_movement(W1652Obj*);
 W1652Vec YS__BTLOBJ__exec_hitback(W1652Obj*);
-s32 func_0019bad8(W1652Obj*);
+s32 YS__OBJ__is_hit_bg(W1652Obj*);
 s32 func_0019c090(W1652Obj*);
 W1652Vec YS__OBJ__get_belt_conveyor_movement(W1652Obj*);
 W1652Vec func_001d3ac0(W1652Obj*);

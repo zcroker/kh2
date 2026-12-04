@@ -40,8 +40,8 @@ extern u64 D_00352c18 asm("D_00352c18");
 void sceVu0ScaleVector(V1f7b40*, V1f7b40*, f32) asm("sceVu0ScaleVector");
 void func_001f7e90(Req1f7b40*) asm("func_001f7e90");
 /*TARGET 001f7b40*/
-void func_001f7b40(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c) asm("func_001f7b40");
-void func_001f7b40(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c)
+void pppKeMdlDttDraw(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c) asm("pppKeMdlDttDraw");
+void pppKeMdlDttDraw(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c)
 {
   f32 *pos = (f32 *) ((base + c->off[0]) + 160);
   f32 *p2 = (f32 *) ((base + c->off[2]) + 160);
@@ -559,14 +559,14 @@ extern V16 D_01d9e6f0 asm("D_01d9e6f0");
 void sceVu0ApplyMatrix(V16*, V16*, V16*) asm("sceVu0ApplyMatrix");
 void sceVu0CopyVector(V16*, V16*) asm("sceVu0CopyVector");
 // memcpy16
-void func_002226b8(V16*, V16*) asm("func_002226b8");
+void KeVu0CopyVecXYZ(V16*, V16*) asm("KeVu0CopyVecXYZ");
 /*TARGET 001f85b8*/
 // vec3_copy
 
-void func_001f85b8(A0* a, A1* b, A2* c) asm("func_001f85b8");
+void pppKeShpTail(A0* a, A1* b, A2* c) asm("pppKeShpTail");
 // vec3_copy
 
-void func_001f85b8(A0* a, A1* b, A2* c)
+void pppKeShpTail(A0* a, A1* b, A2* c)
 {
     V16 tmp;
     E2* e;
@@ -587,7 +587,7 @@ void func_001f85b8(A0* a, A1* b, A2* c)
         sceVu0ApplyMatrix(&e->arr[e->cur], &D_01d9e6f0, &D_01d9e6e8->f64);
         e->arr[e->cur].w = 1.0f;
     } else {
-        func_002226b8(&e->arr[e->cur], &D_01d9e6e8->f64);  // vec3_copy
+        KeVu0CopyVecXYZ(&e->arr[e->cur], &D_01d9e6e8->f64);  // vec3_copy
     }
     {
         T1* t = *(T1**)((u8*)D_01d9e6e4->f20 + (b->f4 << 3));

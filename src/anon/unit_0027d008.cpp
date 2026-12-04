@@ -25,9 +25,9 @@ void func_00138c68(void*, s32, s32);
 void* func_0027d488(s32, s32);
 void* func_002891b8(s32, s32);
 void func_0028dcc0(void*, void*);
-void func_0027d5d8(void);
+void Tz__CmConfig__UpdateActive(void);
 static inline s16 getN(s32 r) { return D_00373f10[r].n; }
-void func_0027d008(void) {
+void Tz__CmConfig__UpdateList(void) {
     s32 j, k;
     W1610Bs* b;
     const W1610Pr* pr;
@@ -72,6 +72,6 @@ void func_0027d008(void) {
         void* t = func_0027d488(j, idx);
         func_0028dcc0(func_002891b8(D_0035f01c, j), t);
     }
-    func_0027d5d8();
+    Tz__CmConfig__UpdateActive();
 }
 }

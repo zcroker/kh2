@@ -495,7 +495,7 @@ u32 func_001708f8(u32, s32) asm("func_001708f8");
 u32 func_002ca3d0(u8*, u32) asm("func_002ca3d0");
 void Tz__Layout__create(u8*, u32, u32, u32, u32, u32) asm("Tz__Layout__create");
 void Tz__Layout__SetImageCache(u8*) asm("Tz__Layout__SetImageCache");
-void func_0023f0c8(u8*, u32) asm("func_0023f0c8");
+void Tz__Layout__setNextNum(u8*, u32) asm("Tz__Layout__setNextNum");
 void func_002ca828(u8*) asm("func_002ca828");
 void func_001391c8(u8*, u32, u32) asm("func_001391c8");
 struct T2caa50 { u8 d[32]; };
@@ -518,7 +518,7 @@ void dk__WM_GLANDING__create(u8* p, u32 a, u32 b) {
     u32 y = func_0023f908(&t, 0);
     Tz__Layout__create(p + 28, 30001, x, y, func_002ca3d0(p, 0), 0);
     Tz__Layout__SetImageCache(p + 28);
-    func_0023f0c8(p + 28, func_002ca3d0(p, 2));
+    Tz__Layout__setNextNum(p + 28, func_002ca3d0(p, 2));
     func_002ca828(p);
     func_001391c8(p, 30002, 0);
     func_0023f848(&t);

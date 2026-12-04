@@ -201,11 +201,11 @@ struct Mgr1c4520 {
     static void* operator new(unsigned int n) { return area_alloc_1c4520(n); }
     Mgr1c4520(void* a) { func_001c4498(this, a); }
 };
-Mgr1c4520* func_001dba18(void*) asm("func_001dba18");
-void func_001a7610(Pos1c4520*, Pos1c4520*, s32, f32, f32) asm("func_001a7610");
-Obj1c4520* func_001db888(void*, s32, void*) asm("func_001db888");
+Mgr1c4520* YS__CROWDOBJ__Search(void*) asm("YS__CROWDOBJ__Search");
+void YS__BG__GetGroundPos(Pos1c4520*, Pos1c4520*, s32, f32, f32) asm("YS__BG__GetGroundPos");
+Obj1c4520* YS__SIZEBLOCK__alloc(void*, s32, void*) asm("YS__SIZEBLOCK__alloc");
 void func_001dbc58(Obj1c4520*, Mgr1c4520*, Pos1c4520*, Pos1c4520*) asm("func_001dbc58");
-void func_001c4e30(void) asm("func_001c4e30");
+void YS__CROWD_M_EX660__ActionIdle(void) asm("YS__CROWD_M_EX660__ActionIdle");
 static inline f32 frand_1c4520(f32 max) {
     D_003638d0 = D_003638d0 * 0x10dcd;
     return (f32)D_003638d0 * 2.3283064e-10f * max;
@@ -218,11 +218,11 @@ static inline s32 irand_1c4520(s32 n) {
     D_003638d0 = D_003638d0 * 0x10dcd;
     return ((u64)D_003638d0 * n) >> 32;
 }
-Mgr1c4520* func_001c4520(void* parent, Pos1c4520* centre) asm("func_001c4520");
-Mgr1c4520* func_001c4520(void* parent, Pos1c4520* centre)
+Mgr1c4520* YS__CROWD_M_EX660__Create(void* parent, Pos1c4520* centre) asm("YS__CROWD_M_EX660__Create");
+Mgr1c4520* YS__CROWD_M_EX660__Create(void* parent, Pos1c4520* centre)
 {
     s32 i;
-    Mgr1c4520* mgr = func_001dba18(parent);
+    Mgr1c4520* mgr = YS__CROWDOBJ__Search(parent);
     if (mgr == 0) {
         mgr = new Mgr1c4520(parent);
         D_00351604 = 30;
@@ -236,13 +236,13 @@ Mgr1c4520* func_001c4520(void* parent, Pos1c4520* centre)
             f32 z0 = j * 142.8571319580078f - 500.0f;
             Pos1c4520 p(centre->x + (x0 + frand_1c4520(142.8571319580078f)), centre->y,
                         centre->z + (z0 + frand_1c4520(142.8571319580078f)));
-            func_001a7610(&p, &p, 4, 1000.0f, 200.0f);
+            YS__BG__GetGroundPos(&p, &p, 4, 1000.0f, 200.0f);
             f32 h = frange_1c4520(300.0f, 400.0f);
             p.w = 1.0f;
             p.y -= h + 64.0f;
-            Obj1c4520* o = func_001db888((u8*)owner + 20, 96, __builtin_return_address(0));
+            Obj1c4520* o = YS__SIZEBLOCK__alloc((u8*)owner + 20, 96, __builtin_return_address(0));
             func_001dbc58(o, owner, &p, &D_01d49580);
-            o->update = (void*)func_001c4e30;
+            o->update = (void*)YS__CROWD_M_EX660__ActionIdle;
             o->height = (s32)h;
             o->variant = irand_1c4520(8);
             D_00351604++;
@@ -267,7 +267,7 @@ void func_001c48a8(void* p) {
 }  // namespace n001c48a8
 
 // ---- 001c4918: ambient wave update and random ground-effect spawn (was whole asm in batch_w3883.s)
-// Notes: frange(lo, hi) is the same inline as in 0x1c4520; func_001a7610 takes two floats (the v.w zero stays in $f13
+// Notes: frange(lo, hi) is the same inline as in 0x1c4520; YS__BG__GetGroundPos takes two floats (the v.w zero stays in $f13
 // as its 5th argument). The height step is an if/else on func_001c4170() with the same statement in both arms:
 // cross-jumping merges the arms and removes the branch (leaving the unused call), but in cse the join is a new
 // block, so func_0016f000's 0.0f is a fresh constant.
@@ -338,8 +338,8 @@ void YS__CROWDOBJ___OVR_exec(void*) asm("YS__CROWDOBJ___OVR_exec");
 s32 func_00197920(void) asm("func_00197920");
 s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 s32 func_0016c6e8(s32) asm("func_0016c6e8");
-s32 func_001a7610(FVec*, FVec*, s32, f32, f32) asm("func_001a7610");
-s32 func_001a7588(FVec*, FVec*, FVec*, s32) asm("func_001a7588");
+s32 YS__BG__GetGroundPos(FVec*, FVec*, s32, f32, f32) asm("YS__BG__GetGroundPos");
+s32 YS__BG__GetCrossPos(FVec*, FVec*, FVec*, s32) asm("YS__BG__GetCrossPos");
 void* func_0016f000(s32, FVec*, f32) asm("func_0016f000");
 void func_0016c018(void*, s32, s32) asm("func_0016c018");
 
@@ -365,10 +365,10 @@ void YS__CROWD_M_EX660___OVR_exec(void* obj) {
             m = D_01d49610;
             m.invOrtho();
             FVec at = m * v + D_00352a60;
-            if (func_001a7610(&at, &v, 2, 2000.0f, 0.0f)) {
+            if (YS__BG__GetGroundPos(&at, &v, 2, 2000.0f, 0.0f)) {
                 base = D_00352a60;
                 base.y -= 100.0f;
-                if (func_001a7588(&base, &v, &hit, 2) < 0) {
+                if (YS__BG__GetCrossPos(&base, &v, &hit, 2) < 0) {
                     if (func_001c4170() < 50) v.y += -1000.0f;
                     else v.y += -1000.0f;
                     void* o = func_0016f000(1368, &v, 0.0f);

@@ -3,7 +3,7 @@ typedef u8* (*AllocFn)(...);
 struct Alloc { AllocFn* vt; };
 extern "C" {
 void func_002427c0(void);
-void func_00253818(s32);
+void Tz__CMData__FreeDataIdx(s32);
 void Tz__CmComm__DataLoad(s32);
 void func_00287b18(s32, s32);
 void func_00242618(s32, s32);

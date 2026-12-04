@@ -175,7 +175,7 @@ struct B3 { f32 v[8]; };
 #define F3(o, off, T) (*(T*)((u8*)(o) + (off)))
 extern u8* D_0034e948 asm("D_0034e948");
 s32 func_002eb068(u8*) asm("func_002eb068");
-void* func_0019b260(s32) asm("func_0019b260");
+void* YS__UNIT_GROUP__Search(s32) asm("YS__UNIT_GROUP__Search");
 s32 YS__OBJ__set_path(u8*, s32, void*) asm("YS__OBJ__set_path");
 V3* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void func_002cbec0(void*, V3*) asm("func_002cbec0");
@@ -184,7 +184,7 @@ V3 func_002eaf48(u8*, s32) asm("func_002eaf48");
 s32 func_002eaf40(u8*) asm("func_002eaf40");
 void func_00190128(B3*) asm("func_00190128");
 void func_00190878(B3*, s32, s32) asm("func_00190878");
-s32 func_001bd3e0(s32, s32, s32, B3*, s32, s32) asm("func_001bd3e0");
+s32 YS__PLAYER_COMMAND__override(s32, s32, s32, B3*, s32, s32) asm("YS__PLAYER_COMMAND__override");
 double fptodp(f32) asm("fptodp") __attribute__((const));
 s32 dpcmp(double, double) asm("dpcmp") __attribute__((const));
 static inline __attribute__((always_inline)) void vsub(const V3* a, const V3* b, V3* d) {
@@ -205,7 +205,7 @@ V3* func_002eaf48r(V3*, u8*, s32) asm("func_002eaf48");
 extern "C" void func_002eb1e8(u8* self) {
 
     if (func_002eb068(self)) return;
-    void* t = func_0019b260(F3(self, 0xb4c, s32));
+    void* t = YS__UNIT_GROUP__Search(F3(self, 0xb4c, s32));
     if (!t) return;
     if (!YS__OBJ__set_path(self, -1, t)) return;
     register void* m asm("$17") = F3(self, 0x508, void*);
@@ -231,7 +231,7 @@ extern "C" void func_002eb1e8(u8* self) {
     void* tc = &b;
     func_00190128((B3*)tc);
     func_00190878((B3*)tc, e, 0);
-    func_001bd3e0(o, 1, 523, (B3*)tc, 1, 100);
+    YS__PLAYER_COMMAND__override(o, 1, 523, (B3*)tc, 1, 100);
     register int ph asm("$21"); asm volatile("" : "=r"(ph));
     }
 }

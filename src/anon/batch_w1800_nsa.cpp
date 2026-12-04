@@ -11,10 +11,10 @@ extern "C" {
 extern B1a0Mgr* D_00361f60;
 extern f32 D_00349e10;
 f32* func_002d1f30(B1a0Mgr*);
-s32 func_001cbab0(B1a0Obj*);
+s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(B1a0Obj*);
 void func_001ca910(B1a0Obj*);
 bool func_001ca9c0(B1a0Obj*);
-void func_001cb180(void);
+void YS__PRIZEEFFECT_PO__PhaseGetPO06Fall(void);
 static inline __attribute__((always_inline)) void vadd(f32* d, f32* s) {
     asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(s) : "memory");
 }

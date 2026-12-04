@@ -23,7 +23,7 @@ void wtarget294_00239bf8(void*, s32) asm("_Z16wtarget_00239bf8jjjj");
 s32 func_0023c5a0(Obj*, s32);
 void YI__SEQUENCE__Init(Item*, u8*, u8*);
 u8 YI__LAYOUT__GetLoopMode(Obj*);
-void func_0023c728(Obj* o, s32 idx);  // 0x0023c728: definition moved into src/anon/unit_0023bc58.cpp
+void YI__LAYOUT__ChangeNumber(Obj* o, s32 idx);  // 0x0023c728: definition moved into src/anon/unit_0023bc58.cpp
 }
 }
 

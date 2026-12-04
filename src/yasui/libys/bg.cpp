@@ -109,10 +109,10 @@ u32 func_00146730(Ob64*, u8*);
 f32 func_0017ce10(f32);
 f32 sinf(f32);
 f32 cosf(f32);
-s32 func_001a7610_v(const V7b&, V7b*, s32, f32, f32) asm("func_001a7610");
+s32 func_001a7610_v(const V7b&, V7b*, s32, f32, f32) asm("YS__BG__GetGroundPos");
 s32 func_001a75d8_o(O7b*, V7b*, s32) asm("func_001a75d8");
 s32 func_001a75d8_s(S1a7da8*, V1a7da8*, s32) asm("func_001a75d8");
-V7b func_001a7b78(O7b* o);
+V7b YS__BG__RANDOM_POS__search(O7b* o);
 V1a7da8 func_001a7da8(S1a7da8* s, f32 lo, f32 hi);
 }
 
@@ -162,7 +162,7 @@ s32 D_003509a0;
 
 extern "C" {
 
-u32 func_001a7588(void* p, u32 a1, Q16* out) {
+u32 YS__BG__GetCrossPos(void* p, u32 a1, Q16* out) {
     u32 tmp[8] __attribute__((aligned(16)));
     if (YS__BGHIT__check_line(tmp, p, a1)) {
         if (out != (Q16*)tmp) { QCOPY(out, tmp); }
@@ -176,7 +176,7 @@ u32 func_001a75d8(void* p, u32 a1, u32 a2) {
     return (r ^ 1u) & 0xFFu;
 }
 
-s32 func_001a7610(unsigned int a0, unsigned int a1, unsigned int a2, float f, float g) {
+s32 YS__BG__GetGroundPos(unsigned int a0, unsigned int a1, unsigned int a2, float f, float g) {
     W1788V4 p, q;
     W1788Hit h2;
     W1788Hit out;
@@ -192,7 +192,7 @@ s32 func_001a7610(unsigned int a0, unsigned int a1, unsigned int a2, float f, fl
     return 0;
 }
 
-u32 func_001a76c8(Vk* a, Vk* out) {
+u32 YS__BG__GetFootPrintPos(Vk* a, Vk* out) {
     Vk v0, v1;
     Seg91 s;
     v0 = *a;
@@ -219,10 +219,10 @@ u32 YS__BG__IsCulling(u8* a) {
 
 V7b func_001a7888(W1835Vec* v, f32 lo, f32 hi, s32 n) {
     SEARCH s(v, lo, hi, n);
-    return func_001a7b78((O7b*)&s);
+    return YS__BG__RANDOM_POS__search((O7b*)&s);
 }
 
-V1a7da8 func_001a78c0(W1835Vec* v, f32 lo, f32 hi, s32 n, f32 z, f32 w) {
+V1a7da8 YS__BG__RandomPosAir(W1835Vec* v, f32 lo, f32 hi, s32 n, f32 z, f32 w) {
     SEARCH s(v, lo, hi, n);
     return func_001a7da8((S1a7da8*)&s, z, w);
 }
@@ -242,7 +242,7 @@ SEARCH::SEARCH(W1835Vec* v, f32 lo_, f32 hi, s32 n_) {
 
 extern "C" {
 
-V7b func_001a7b78(O7b* o) {
+V7b YS__BG__RANDOM_POS__search(O7b* o) {
     V7b ret;
     while (o->f14 >= o->f10) {
         f32 a;

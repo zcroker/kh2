@@ -11,7 +11,7 @@ void _ZN2YS3OBJ6detachEv(u8*) asm("_ZN2YS3OBJ6detachEv");
 void YS__MOTION__unsync(u8*, u8*) asm("YS__MOTION__unsync");
 void YS__OBJ___OVR_leave(u8*) asm("YS__OBJ___OVR_leave");
 void YS__MOTION__free_mset(u8*) asm("YS__MOTION__free_mset");
-void func_001984b8(u8*) asm("func_001984b8");
+void YS__STDOBJ___OVR__destroy(u8*) asm("YS__STDOBJ___OVR__destroy");
 u32 motion_is_no_motion(u8*) asm("_ZN2YS6MOTION12is_no_motionEv");
 void YS__OBJ__set_fog(u8*, s32, s32, s32, f32, f32) asm("YS__OBJ__set_fog");
 void YS__PARTY__show_hilt(u8*) asm("YS__PARTY__show_hilt");
@@ -36,7 +36,7 @@ void func_001855e0(u8* o) {
 void func_00185658(u8* o) asm("func_00185658");
 void func_00185658(u8* o) {
     YS__MOTION__free_mset(o + 320);
-    func_001984b8(o);
+    YS__STDOBJ___OVR__destroy(o);
 }
 
 void func_00185688(u8* o) asm("func_00185688");
@@ -100,11 +100,11 @@ void YS__WEAPON_ENTRY__SysInit(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00185890 (src/anon/batch_w58.cpp)
 namespace r2 {
 extern u32* D_01c60888 asm("D_01c60888");
-u8* func_001a80c8(u32) asm("func_001a80c8");  // table24_find_by_id
+u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");  // table24_find_by_id
 
 u32 func_00185890(s32 a, u32 b) {
     if (a == 0 || b == 0 || D_01c60888[a] == 0) return 0;
-    u8* v = func_001a80c8(b);  // table24_find_by_id
+    u8* v = YS__ITEM_TABLE__Get(b);  // table24_find_by_id
     u32* t = D_01c60888;
     u32* q = &t[t[a]];
     return q[*(u16*)(v + 4)];
@@ -378,11 +378,11 @@ void YS__ENEMY___OVR_pre_exec(u8* p)
 // 00185cb8 (never written before; OBJ vtable entry)
 namespace r_cb8 {
 void YS__FORM_LEVEL__CheckBrave(u8*, u8*) asm("YS__FORM_LEVEL__CheckBrave");
-void func_001b3d00(u8*, u8*) asm("func_001b3d00");
+void YS__PIERROT___OVR_exec_damage(u8*, u8*) asm("YS__PIERROT___OVR_exec_damage");
 void func_00185cb8(u8* o, u8* b) asm("func_00185cb8");
 void func_00185cb8(u8* o, u8* b) {
     *(f32*)(o + 2800) += (f32)*(u8*)(*(u8**)(b + 32) + 42);
     YS__FORM_LEVEL__CheckBrave(o, b);
-    func_001b3d00(o, b);
+    YS__PIERROT___OVR_exec_damage(o, b);
 }
 }  // namespace r_cb8

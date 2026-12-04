@@ -132,7 +132,7 @@ extern u8 D_01d9eac0[];
 extern FMTX206 D_01d9e730;
 extern FMTX206 D_01d9e8c0;
 extern FMTX206 D_01d9ea00;
-void func_001e8fe0(f32 (*m)[4], f32* rot);
+void pppGetRotMatrixXYZ(f32 (*m)[4], f32* rot);
 void sceVu0MulMatrix(f32 (*out)[4], f32 (*a)[4], f32 (*b)[4]); // sceVu0MulMatrix
 void sceVu0CopyVector(f32* out, f32* in);                  // sceVu0CopyVector
 u8* func_0020f1e0(Model206* m, DrawParam206* p, s32 x);

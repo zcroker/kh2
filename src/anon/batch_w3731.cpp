@@ -32,7 +32,7 @@ void func_002a0908(s32);
 void func_0029a368(void);
 s32 func_00289310(s32);
 s32 func_00276398(void);
-void func_00275b60(void);
+void Tz__Jiminy__SetLoopMainFrame(void);
 void func_00287c90(s32);
 void Tz__JmCollection__SelCheck(void);
 s32 func_00287df0(s32, s32, s32, void (*)(void), s32);

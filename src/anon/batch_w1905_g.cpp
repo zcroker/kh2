@@ -40,5 +40,5 @@ u32 func_00287bc0(void);
 extern u32 D_0035f210;
 extern u32 D_0035f140;
 extern u8 D_0035f222;
-s32 func_00275180(void);  // 0x00275180: definition moved into src/anon/unit_002748a0.cpp
+s32 Tz__Jiminy__Control(void);  // 0x00275180: definition moved into src/anon/unit_002748a0.cpp
 }

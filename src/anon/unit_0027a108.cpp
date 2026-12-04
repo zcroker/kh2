@@ -93,7 +93,7 @@ void func_00288fd8(void*, s32, s32, s32) asm("func_00288fd8");
 s32 func_0027bf20(s32) asm("func_0027bf20");
 s32 func_00259618(u16, u8*, s32) asm("func_00259618");
 s32 YS__MESSAGE__Sprintf(u8*, void*, s32) asm("YS__MESSAGE__Sprintf");
-u8* func_00273180(s32, s32) asm("func_00273180");
+u8* Tz__CmCustom__GetFriendInfo(s32, s32) asm("Tz__CmCustom__GetFriendInfo");
 s32 func_002595b8(s32, u8*, s32) asm("func_002595b8");
 s32 Tz__CmNewFlg__isAbilityNewMember(s32, s32) asm("Tz__CmNewFlg__isAbilityNewMember");
 s32 Tz__CmNewFlg__isAbilityHistMember(s32, s32) asm("Tz__CmNewFlg__isAbilityHistMember");
@@ -111,8 +111,8 @@ extern u8 D_00373de0[] asm("D_00373de0");
 extern s32 D_00373dfc asm("D_00373dfc");
 extern s32 D_00373e00 asm("D_00373e00");
 /*TARGET 0027a208*/
-void func_0027a208(void) asm("func_0027a208");
-void func_0027a208(void) {
+void Tz__CmAbility__UpdateSelList(void) asm("Tz__CmAbility__UpdateSelList");
+void Tz__CmAbility__UpdateSelList(void) {
     s32 flag;
     s32 id;
     u8* base;
@@ -181,7 +181,7 @@ void func_0027a208(void) {
             }
         }
         if (D_0035f230->e[k + 1].b2 >= 0) {
-            v = func_00273180(4, D_0035f230->e[k + 1].b2)[4];
+            v = Tz__CmCustom__GetFriendInfo(4, D_0035f230->e[k + 1].b2)[4];
             func_002595b8(v, base + i * 4 + 0xb110, 1);
         }
         if (D_0035f230->e[k + 1].b3 != 0xff) {

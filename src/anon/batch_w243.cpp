@@ -11,9 +11,9 @@ s32 Tz__JmComplete__isAlbumComp(s32 a);  // 0x002ad4a8: definition moved into sr
 struct w243_T { u8 pad[4]; u8 kind; };
 struct w243_B { u8 pad[0x3b0]; u32 idx; };
 struct w243_A { u8 pad[0xc]; w243_B* c; w243_B* d; u8 pad2[0x14]; w243_T* t; u8 pad3; u8 m; };
-s32 func_001af9e8(w243_A*, w243_B*);
-s32 func_001c0268(void*, w243_A*);
-s32 func_0019bb58(w243_B*);
+s32 YS__GAMEOVER__IsExec(w243_A*, w243_B*);
+s32 YS__ATTACK_CHECK__is_strike(void*, w243_A*);
+s32 YS__OBJ__is_hit_attack(w243_B*);
 s32 YS__OBJ__is_exist(w243_B*);
 s32 YS__OBJ__is_stop(w243_B*);
 static inline bool w243_kind(w243_A* a) { return (u8)(a->t->kind - 5) < 2; }

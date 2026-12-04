@@ -10,7 +10,7 @@ void func_002fde18(void*, s32, s32);
 u8* func_00273140(s32);
 void Tz__CmCustom__MakeItemMess(s32, u8*, s32, s32, s32);
 void func_00271828(s32, u8*);
-u8* func_00273180(s32, s32);
+u8* Tz__CmCustom__GetFriendInfo(s32, s32);
 void func_002595b8(s32, u8*, s32);
 extern u32 D_0035f01c;
 extern u8* D_0035f12c;
