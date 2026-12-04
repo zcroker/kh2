@@ -13,6 +13,7 @@
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
+#include "unit_00237068_structs.hpp"
 
 // 00237068 (was src/anon/batch_w247.cpp)
 namespace n00237068 {
@@ -81,7 +82,7 @@ void func_00237238(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    *(u32*)((u32)a0 + (0)) = (u32)&D_0035eae8;
+    ((YiSprite*)a0)->vt = (u32)&D_0035eae8;
 }
 }  // namespace n00237238
 
@@ -90,7 +91,7 @@ namespace n00237248 {
 extern u32 D_0035eae8 asm("D_0035eae8");
 void func_00237248(u32 a0) asm("func_00237248");
 void func_00237248(u32 a0) {
-    *(u32*)((u32)a0 + (0)) = (u32)&D_0035eae8;
+    ((YiSprite*)a0)->vt = (u32)&D_0035eae8;
 }
 }  // namespace n00237248
 
@@ -103,7 +104,7 @@ u32 YI__SPRITE__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 u32 YI__SPRITE__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_0035eae8;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((YiSprite*)r4)->vt = r15;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n00237258
@@ -168,8 +169,8 @@ s32 func_00237280(W22Obj* o, W22Hdr* h, s32 a)
 
 // 00237398 (was gap)
 namespace n00237398 {
-u32 func_00237398(u8* p) asm("func_00237398");
-u32 func_00237398(u8* p) { return *(u32*)(p + 80) < 2; }
+u32 func_00237398(YiSprite* p) asm("func_00237398");
+u32 func_00237398(YiSprite* p) { return (u32)p->fade_state < 2; }
 }  // namespace n00237398
 
 // 002373a8 (was src/anon/tiny.cpp)
@@ -184,35 +185,35 @@ void func_002373a8(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    *(u32*)((u32)a0 + (80)) = 0;
+    ((YiSprite*)a0)->fade_state = 0;
 }
 }  // namespace n002373a8
 
 // 002373b0 (was gap)
 namespace n002373b0 {
-u32 func_002373b0(u8* p) asm("func_002373b0");
-u32 func_002373b0(u8* p) { return (u32)(*(s32*)(p + 80) - 2) < 2; }
-void func_002373c0(u8* p, s32 a, s32 b) asm("func_002373c0");
-void func_002373c0(u8* p, s32 a, s32 b) {
-    *(s32*)(p + 80) = 2;
-    *(s32*)(p + 96) = a;
-    *(s32*)(p + 100) = b;
+u32 func_002373b0(YiSprite* p) asm("func_002373b0");
+u32 func_002373b0(YiSprite* p) { return (u32)(p->fade_state - 2) < 2; }
+void func_002373c0(YiSprite* p, s32 a, s32 b) asm("func_002373c0");
+void func_002373c0(YiSprite* p, s32 a, s32 b) {
+    p->fade_state = 2;
+    p->fade_dur_init = a;
+    p->fade_wait_init = b;
 }
-u32 func_002373d8(u8* p) asm("func_002373d8");
-u32 func_002373d8(u8* p) { return (u32)(*(s32*)(p + 80) - 4) < 2; }
-void func_002373e8(u8* p, s32 a, s32 b) asm("func_002373e8");
-void func_002373e8(u8* p, s32 a, s32 b) {
-    *(s32*)(p + 80) = 4;
-    *(s32*)(p + 96) = a;
-    *(s32*)(p + 100) = b;
+u32 func_002373d8(YiSprite* p) asm("func_002373d8");
+u32 func_002373d8(YiSprite* p) { return (u32)(p->fade_state - 4) < 2; }
+void func_002373e8(YiSprite* p, s32 a, s32 b) asm("func_002373e8");
+void func_002373e8(YiSprite* p, s32 a, s32 b) {
+    p->fade_state = 4;
+    p->fade_dur_init = a;
+    p->fade_wait_init = b;
 }
-u32 func_00237400(u8* p) asm("func_00237400");
-u32 func_00237400(u8* p) { return (u32)(*(s32*)(p + 80) - 6) < 2; }
-void func_00237410(u8* p, s32 a, s32 b) asm("func_00237410");
-void func_00237410(u8* p, s32 a, s32 b) {
-    *(s32*)(p + 80) = 6;
-    *(s32*)(p + 96) = a;
-    *(s32*)(p + 100) = b;
+u32 func_00237400(YiSprite* p) asm("func_00237400");
+u32 func_00237400(YiSprite* p) { return (u32)(p->fade_state - 6) < 2; }
+void func_00237410(YiSprite* p, s32 a, s32 b) asm("func_00237410");
+void func_00237410(YiSprite* p, s32 a, s32 b) {
+    p->fade_state = 6;
+    p->fade_dur_init = a;
+    p->fade_wait_init = b;
 }
 struct E237 { s32 a, b, c, d, e; };
 struct T237 { u32 pad[2]; E237* ent; u16* idx; };
@@ -225,12 +226,11 @@ s32 func_00237428(T237* t, s32 i, s32 j) {
 // 00237458 (was src/anon/batch_w14.cpp)
 namespace n00237458 {
 /*TARGET 00237458*/
-void YI__SPRITE__SetGroupX(u8* p, u32 i, s32 j, s32 v) asm("YI__SPRITE__SetGroupX");
-void YI__SPRITE__SetGroupX(u8* p, u32 i, s32 j, s32 v) {  // entry20_accumulate
-    u8* t = *(u8**)(p + 12);
-    s32* e = (s32*)(*(u8**)(p + 8) + (*(u16*)(i * 4 + (u32)t) + j) * 20);
-    e[2] = v + e[2] - e[0];
-    e[0] = v;
+void YI__SPRITE__SetGroupX(YiSprite* p, u32 i, s32 j, s32 v) asm("YI__SPRITE__SetGroupX");
+void YI__SPRITE__SetGroupX(YiSprite* p, u32 i, s32 j, s32 v) {  // entry20_accumulate
+    YiSprGroupEnt* e = &p->ents[p->groups[i].base + j];
+    e->x2 = v + e->x2 - e->x;
+    e->x = v;
 }
 }  // namespace n00237458
 
@@ -308,12 +308,12 @@ namespace n002375b0 {
 /*TARGET 002375b0*/
 // 0x00232110: definition moved into src/anon/unit_00231500.cpp
 
-void YI__SPRITE__SetGroupH(u8* o, s32 i, s32 j, s32 d) asm("YI__SPRITE__SetGroupH");
+void YI__SPRITE__SetGroupH(YiSprite* o, s32 i, s32 j, s32 d) asm("YI__SPRITE__SetGroupH");
 // 0x00232110: definition moved into src/anon/unit_00231500.cpp
 
-void YI__SPRITE__SetGroupH(u8* o, s32 i, s32 j, s32 d) {
-    u8* e = *(u8**)(o + 8) + (*(u16*)(*(u8**)(o + 12) + i * 4) + j) * 20;
-    *(s32*)(e + 12) = *(s32*)(e + 4) + d;
+void YI__SPRITE__SetGroupH(YiSprite* o, s32 i, s32 j, s32 d) {
+    YiSprGroupEnt* e = &o->ents[o->groups[i].base + j];
+    e->y2 = e->y + d;
 }
 }  // namespace n002375b0
 
@@ -346,11 +346,11 @@ struct IdxEnt {
     u16 pad;
 };
 /*TARGET 00237640*/
-void YI__SPRITE__SetGroupWH(u8* p, s32 i, s32 j, s32 dx, s32 dy) asm("YI__SPRITE__SetGroupWH");
-void YI__SPRITE__SetGroupWH(u8* p, s32 i, s32 j, s32 dx, s32 dy) {
-    Ent20* e = *(Ent20**)(p + 8) + ((*(IdxEnt**)(p + 12))[i].base + j);
-    e->ox = e->x + dx;
-    e->oy = e->y + dy;
+void YI__SPRITE__SetGroupWH(YiSprite* p, s32 i, s32 j, s32 dx, s32 dy) asm("YI__SPRITE__SetGroupWH");
+void YI__SPRITE__SetGroupWH(YiSprite* p, s32 i, s32 j, s32 dx, s32 dy) {
+    YiSprGroupEnt* e = &p->ents[p->groups[i].base + j];
+    e->x2 = e->x + dx;
+    e->y2 = e->y + dy;
 }
 }  // namespace n00237640
 
@@ -382,25 +382,25 @@ namespace n002376d8 {
 union E209 { struct { u16 a, b; } s; u32 u; u8 c; };
 /*TARGET 002376d8*/
 // --- 002376d8
-void func_002376d8(u8* a, s32 b) asm("func_002376d8");
+void func_002376d8(YiSprite* a, s32 b) asm("func_002376d8");
 // --- 002376d8
-void func_002376d8(u8* a, s32 b) {
-    if (b < *(s32*)(a + 0x3c)) {
-        E209* t = *(E209**)(a + 12) + b;
-        *(s32*)(a + 0x68) = b;
-        *(u32*)(a + 0x14) = *(u32*)(a + 8) + t->s.a * 20;
-        *(u32*)(a + 0x18) = t->s.b;
+void func_002376d8(YiSprite* a, s32 b) {
+    if (b < a->group_count) {
+        YiSprGroupIdx* t = &a->groups[b];
+        a->cur_group = b;
+        a->cur_ents = &a->ents[t->base];
+        a->cur_count = t->count;
     }
 }
 }  // namespace n002376d8
 
 // 00237720 (was gap)
 namespace n00237720 {
-void func_00237720(u8* p, f32* x, f32* y, f32* z) asm("func_00237720");
-void func_00237720(u8* p, f32* x, f32* y, f32* z) {
-    *x = *(f32*)(p + 112);
-    *y = *(f32*)(p + 116);
-    *z = *(f32*)(p + 120);
+void func_00237720(YiSprite* p, f32* x, f32* y, f32* z) asm("func_00237720");
+void func_00237720(YiSprite* p, f32* x, f32* y, f32* z) {
+    *x = p->rot_x;
+    *y = p->rot_y;
+    *z = p->rot_z;
 }
 }  // namespace n00237720
 
@@ -496,67 +496,67 @@ f32 cosf(f32) asm("cosf");
 /*TARGET 00237988*/
 // 0x00233490: definition moved into src/anon/unit_00232f08.cpp
 
-void func_00237988(u8* p, f32 z) asm("func_00237988");
+void func_00237988(YiSprite* p, f32 z) asm("func_00237988");
 // 0x00233490: definition moved into src/anon/unit_00232f08.cpp
 
-void func_00237988(u8* p, f32 z) {
-    *(f32*)(p + 120) = z;
-    f32 a = sinf(*(f32*)(p + 112));
-    f32 b = cosf(*(f32*)(p + 112));
-    f32 c = sinf(*(f32*)(p + 116));
-    f32 d = cosf(*(f32*)(p + 116));
-    f32 e = sinf(*(f32*)(p + 120));
-    f32 f = cosf(*(f32*)(p + 120));
+void func_00237988(YiSprite* p, f32 z) {
+    p->rot_z = z;
+    f32 a = sinf(p->rot_x);
+    f32 b = cosf(p->rot_x);
+    f32 c = sinf(p->rot_y);
+    f32 d = cosf(p->rot_y);
+    f32 e = sinf(p->rot_z);
+    f32 f = cosf(p->rot_z);
     f32 ac = a * c;
-    *(f32*)(p + 28) = d * f;
-    *(f32*)(p + 32) = d * -e;
-    *(f32*)(p + 36) = ac * f + b * e;
-    *(f32*)(p + 40) = ac * -e + b * f;
+    p->rot_m00 = d * f;
+    p->rot_m01 = d * -e;
+    p->rot_m10 = ac * f + b * e;
+    p->rot_m11 = ac * -e + b * f;
 }
 }  // namespace n00237988
 
 // 00237a48 (was gap)
 namespace n00237a48 {
-void func_00237a48(u8* p, f32* x, f32* y, f32* z) asm("func_00237a48");
-void func_00237a48(u8* p, f32* x, f32* y, f32* z) {
-    *x = *(f32*)(p + 124);
-    *y = *(f32*)(p + 128);
-    *z = *(f32*)(p + 132);
+void func_00237a48(YiSprite* p, f32* x, f32* y, f32* z) asm("func_00237a48");
+void func_00237a48(YiSprite* p, f32* x, f32* y, f32* z) {
+    *x = p->scale_x;
+    *y = p->scale_y;
+    *z = p->scale_z;
 }
 }  // namespace n00237a48
 
 // 00237a68 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00237a68 {
 /*TARGET 00237a68*/
-void YI__SPRITE__SetScale(u8* a0, f32 a1, f32 a2, f32 a3) asm("_Z20YI__SPRITE__SetScalePhfff");
-void YI__SPRITE__SetScale(u8* a0, f32 a1, f32 a2, f32 a3) {  // set_float124_128
+void YI__SPRITE__SetScale(YiSprite* a0, f32 a1, f32 a2, f32 a3) asm("_Z20YI__SPRITE__SetScalePhfff");
+void YI__SPRITE__SetScale(YiSprite* a0, f32 a1, f32 a2, f32 a3) {  // set_float124_128
     f32 f0 = a1 * a2;
-    *(f32*)(a0 + 124) = a1;
-    *(f32*)(a0 + 128) = a2;
-    *(f32*)(a0 + 132) = a3;
+    a0->scale_x = a1;
+    a0->scale_y = a2;
+    a0->scale_z = a3;
     a1 = a1 * a3;
-    *(f32*)(a0 + 44) = f0;
-    *(f32*)(a0 + 48) = a1;
+    a0->scale_xy = f0;
+    a0->scale_xz = a1;
 }
 }  // namespace n00237a68
 
 // 00237a88 (was gap)
 namespace n00237a88 {
-void func_00237a88(u8* p, f32 x) asm("func_00237a88");
-void func_00237a88(u8* p, f32 x) {
-    *(f32*)(p + 124) = x;
-    *(f32*)(p + 44) = x * *(f32*)(p + 128);
-    *(f32*)(p + 48) = x * *(f32*)(p + 132);
+void func_00237a88(YiSprite* p, f32 x) asm("func_00237a88");
+void func_00237a88(YiSprite* p, f32 x) {
+    p->scale_x = x;
+    p->scale_xy = x * p->scale_y;
+    p->scale_xz = x * p->scale_z;
 }
-void func_00237aa8(u8* p, f32 y) asm("func_00237aa8");
-void func_00237aa8(u8* p, f32 y) {
-    *(f32*)(p + 128) = y;
-    *(f32*)(p + 44) = *(f32*)(p + 124) * y;
+void func_00237aa8(YiSprite* p, f32 y) asm("func_00237aa8");
+void func_00237aa8(YiSprite* p, f32 y) {
+    p->scale_y = y;
+    p->scale_xy = p->scale_x * y;
 }
-void func_00237ac0(u8* p, f32 z) asm("func_00237ac0");
-void func_00237ac0(u8* p, f32 z) {
-    *(f32*)(p + 132) = z;
-    *(f32*)(p + 48) = *(f32*)(p + 124) * z;
+void func_00237ac0(YiSprite* p, f32 z) asm("func_00237ac0");
+void func_00237ac0(YiSprite* p, f32 z) {
+    p->scale_z = z;
+    p->scale_xz = p->scale_x * z;
 }
 }  // namespace n00237a88
 
@@ -569,7 +569,7 @@ void YI__SPRITE__SetDrawZ(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YI__SPRITE__S
 // 0x002347e8: definition moved into src/anon/unit_002335e8.cpp
 
 void YI__SPRITE__SetDrawZ(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)a0 + (156)) = (u32)a1;
+    ((YiSprite*)a0)->draw_z = (u32)a1;
 }
 }  // namespace n00237ad8
 
