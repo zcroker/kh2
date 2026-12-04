@@ -1,5 +1,6 @@
 // Linked unit 0x002ecd98-0x002ee588 (0x2ecd98 is a gap action method before 0x2ecdb0) (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "./unit_002ecdb0_structs.hpp"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
@@ -19,7 +20,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 // 002ecd98 (gap): action method, clears the velocity and copies the base height
 extern "C" void func_002ecd98(u32, u8* o) {
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(o + 32) : "memory");
-    *(f32*)(o + 240) = *(f32*)(o + 296);
+    ((ActObj2ecdb0*)o)->field_f0 = ((ActObj2ecdb0*)o)->field_128;
 }
 
 // 002ecdb0 (was src/anon/batch_w3.cpp)
@@ -105,7 +106,7 @@ void Ts__ACTION_LIMIT_PETERPAN__start(u32, u8* o) asm("Ts__ACTION_LIMIT_PETERPAN
 void Ts__ACTION_LIMIT_PETERPAN__start(u32, u8* o) {
     func_00195858(o + 272, 62);
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(o + 32) : "memory");
-    *(f32*)(o + 240) = *(f32*)(o + 296);
+    ((ActObj2ecdb0*)o)->field_f0 = ((ActObj2ecdb0*)o)->field_128;
 }
 }  // namespace n002ece98
 
@@ -181,9 +182,9 @@ struct GP20 { f32 f0, f4, f8; };
 extern GP20 D_00363630 asm("D_00363630");
 void gap_002ed020(void* self, u8* o) asm("gap_002ed020");
 void gap_002ed020(void* self, u8* o) {
-    *(f32*)(o + 272) = D_00363630.f0;
-    *(f32*)(o + 276) = D_00363630.f4;
-    *(f32*)(o + 284) = D_00363630.f8;
+    ((ActObj2ecdb0*)o)->field_110 = D_00363630.f0;
+    ((ActObj2ecdb0*)o)->field_114 = D_00363630.f4;
+    ((ActObj2ecdb0*)o)->field_11c = D_00363630.f8;
 }
 }  // namespace n002ed020
 
@@ -191,10 +192,10 @@ void gap_002ed020(void* self, u8* o) {
 namespace n002ed048 {
 void gap_002ed048(void* self, u8* o) asm("gap_002ed048");
 void gap_002ed048(void* self, u8* o) {
-    f32* v = *(f32**)(o + 300);
-    *(f32*)(o + 272) = v[0];
-    *(f32*)(o + 276) = v[1];
-    *(f32*)(o + 284) = v[3];
+    f32* v = ((ActObj2ecdb0*)o)->field_12c;
+    ((ActObj2ecdb0*)o)->field_110 = v[0];
+    ((ActObj2ecdb0*)o)->field_114 = v[1];
+    ((ActObj2ecdb0*)o)->field_11c = v[3];
 }
 }  // namespace n002ed048
 
@@ -462,10 +463,10 @@ void func_002ed508(u8* p, u8* q, u32 c, u32 d, u32 e) asm("func_002ed508");
 // 002eb9d8: moved to src/anon/unit_002eaf38.cpp
 
 void func_002ed508(u8* p, u8* q, u32 c, u32 d, u32 e) {
-    func_001c1748(p, *(u32*)(q + 2548), d, e);  // obj_init_from_src
-    *(u32*)(p + 80) = c;
+    func_001c1748(p, ((EffectSrc2ed508*)q)->field_9f4, d, e);  // obj_init_from_src
+    ((Effect2ed508*)p)->field_50 = c;
     func_00190128(p + 100);
-    *(u32*)(p + 120) = 0;
+    ((Effect2ed508*)p)->field_78 = 0;
 }
 }  // namespace n002ed508
 
@@ -477,10 +478,10 @@ void func_00190128(void*) asm("func_00190128");
 /*TARGET 002ed558*/
 void func_002ed558(u8* p, u8* q, u32 a2, u32 a3, u32 a4) asm("func_002ed558");
 void func_002ed558(u8* p, u8* q, u32 a2, u32 a3, u32 a4) {
-    func_001c1748(p, *(u32*)(q + 2548), a3, a4);  // obj_init_from_src
-    *(u32*)(p + 80) = a2;
+    func_001c1748(p, ((EffectSrc2ed508*)q)->field_9f4, a3, a4);  // obj_init_from_src
+    ((Effect2ed508*)p)->field_50 = a2;
     func_00190128(p + 100);
-    *(u32*)(p + 120) = 0;
+    ((Effect2ed508*)p)->field_78 = 0;
 }
 }  // namespace n002ed558
 
@@ -493,13 +494,13 @@ void Ts__TRINITY_SHOT_EFFECT__init(u8* p) asm("Ts__TRINITY_SHOT_EFFECT__init");
 // 002e2e50: moved to src/anon/unit_002e2d18.cpp
 
 void Ts__TRINITY_SHOT_EFFECT__init(u8* p) {
-    *(u32*)(p + 96) = 0;
-    *(u32*)(p + 120) = 1;
-    p[20] = 8;
-    p[22] = 0xff;
-    *(f32*)(p + 88) = 60.0f;
-    *(f32*)(p + 92) = 20.0f;
-    p[84] = 7;
+    ((Effect2ed508*)p)->field_60 = 0;
+    ((Effect2ed508*)p)->field_78 = 1;
+    ((Effect2ed508*)p)->field_14 = 8;
+    ((Effect2ed508*)p)->field_16 = 0xff;
+    ((Effect2ed508*)p)->field_58 = 60.0f;
+    ((Effect2ed508*)p)->field_5c = 20.0f;
+    ((Effect2ed508*)p)->field_54 = 7;
     // normalize the vector at +64 (VU0)
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%0)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\t"
                  "vsqrt Q, $vf2x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tvaddq.x $vf2, $vf0, Q\n\tmtc1 $8, $f0\n\tvnop\n\t"
@@ -565,10 +566,10 @@ extern f32 D_00349e10 asm("D_00349e10");
 void func_002ed720(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     f32 f0 = 0.0f, f1 = 0.0f;
-    f0 = *(f32*)((u32)r4 + (s32)(88));
+    f0 = ((Effect2ed508*)r4)->field_58;
     f1 = D_00349e10;
     f0 = f0 - f1;
-    *(f32*)((u32)r4 + (s32)(88)) = f0;
+    ((Effect2ed508*)r4)->field_58 = f0;
 }
 }  // namespace n002ed720
 
@@ -633,9 +634,9 @@ u32 u_call4_002ed830(u32 a, u32, u32, u32) {
     u8* o = (u8*)a;
     Ts__TRINITY_SHOT_EFFECT__exec_move(o);
     func_002ed720(o);
-    f32 f = *(f32*)(o + 88);
+    f32 f = ((Effect2ed508*)o)->field_58;
     if (f < 0.0f) return 0;
-    *(u8*)(o + 21) = (s32)(f * 0.125f * 128.0f);
+    ((Effect2ed508*)o)->field_15 = (s32)(f * 0.125f * 128.0f);
     return 1;
 }
 }  // namespace n002ed830
@@ -738,7 +739,7 @@ void func_002eda10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002eda10jjjj");
 extern u32 D_003637d0_a asm("D_003637d0");
 void func_002eda10(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    *(u32*)((u32)r4 + (s32)(0)) = 0u;
+    ((Obj2eda10*)r4)->field_0 = 0u;
     D_003637d0_a = r4;
 }
 }  // namespace n002eda10
@@ -837,7 +838,7 @@ void Ts__SKATEBOARDSCORE__Start(void) {
     u32 p = func_001050d8(4);
     func_002eda10(p);
     u32 q = func_00102c18(1, 20500, (u32)&D_002edb90);
-    *(u32*)(q + 48) = (u32)&D_002edbb0;
+    ((Task2edb38*)q)->field_30 = (u32)&D_002edbb0;
 }
 }  // namespace n002edb38
 
@@ -903,7 +904,7 @@ void func_002edca0(u32 key, u32 arg) asm("func_002edca0");
 void func_002edca0(u32 key, u32 arg) {
     u32 o = 0;
     while ((o = YS__OBJ__Each(o))) {
-        if (func_001c0cd8(o) && *(u32*)(o + 1392) == key) func_001c1020(o, arg);
+        if (func_001c0cd8(o) && ((Obj2edca0*)o)->field_570 == key) func_001c1020(o, arg);
     }
 }
 }  // namespace n002edca0
@@ -1062,19 +1063,19 @@ namespace n002edfa8 {
 /*TARGET 002edfa8*/
 void func_002edfa8(u32* a0, u32 a1) asm("_Z13func_002edfa8Pjj");
 void func_002edfa8(u32* a0, u32 a1) {
-    u32* t7 = (u32*)((u8*)a0 + 8);
-    u32 t6 = t7[1];
+    MenuWidgetList* t7 = &((MenuWidget*)a0)->children;
+    u32 t6 = (u32)t7->tail;
     if (t6 == 0) {
-        t7[1] = a1;
-        a0[2] = a1;
-        *(u32*)(a1 + 32) = 0;
+        t7->tail = (MenuWidget*)a1;
+        t7->head = (MenuWidget*)a1;
+        ((MenuWidget*)a1)->next = 0;
         goto L_c4;
     }
-    *(u32*)(t6 + 32) = a1;
-    *(u32*)(a1 + 32) = 0;
-    t7[1] = a1;
+    ((MenuWidget*)t6)->next = (MenuWidget*)a1;
+    ((MenuWidget*)a1)->next = 0;
+    t7->tail = (MenuWidget*)a1;
 L_c4:
-    *(u32*)(a1 + 28) = (u32)a0;
+    ((MenuWidget*)a1)->parent = (MenuWidget*)a0;
 }
 }  // namespace n002edfa8
 
@@ -1083,32 +1084,32 @@ namespace n002edfd8 {
 /*TARGET 002edfd8*/
 void menu__Widget__unlink(u32 a0, u32 a1) asm("_Z20menu__Widget__unlinkjj");
 void menu__Widget__unlink(u32 a0, u32 a1) {  // list_unlink_and_clear
-    u32 t7 = *(u32*)(a0 + 8);
+    u32 t7 = (u32)((MenuWidget*)a0)->children.head;
     u32 t5;
-    u32 t4 = a0 + 8;
+    MenuWidgetList* t4 = &((MenuWidget*)a0)->children;
 
     if (a1 == t7) {
-        t7 = *(u32*)(a1 + 32);
+        t7 = (u32)((MenuWidget*)a1)->next;
         t5 = 0;
-        *(u32*)(a0 + 8) = t7;
+        ((MenuWidget*)a0)->children.head = (MenuWidget*)t7;
     } else {
-        u32 t6 = *(u32*)(t7 + 32);
+        u32 t6 = (u32)((MenuWidget*)t7)->next;
         t5 = t7;
         while (t6 != a1) {
-            t7 = *(u32*)(t6 + 32);
+            t7 = (u32)((MenuWidget*)t6)->next;
             t5 = t6;
             t6 = t7;
         }
-        t7 = *(u32*)(a1 + 32);
-        *(u32*)(t5 + 32) = t7;
+        t7 = (u32)((MenuWidget*)a1)->next;
+        ((MenuWidget*)t5)->next = (MenuWidget*)t7;
     }
 
-    t7 = *(u32*)(t4 + 4);
+    t7 = (u32)t4->tail;
     if (a1 == t7) {
-        *(u32*)(t4 + 4) = t5;
+        t4->tail = (MenuWidget*)t5;
     }
-    *(u32*)(a1 + 32) = 0;
-    *(u32*)(a1 + 28) = 0;
+    ((MenuWidget*)a1)->next = 0;
+    ((MenuWidget*)a1)->parent = 0;
 }
 }  // namespace n002edfd8
 
@@ -1121,10 +1122,10 @@ typedef s32 (*VFnB)(void*);
 s32 menu__Widget__updateAll(u8* p) asm("menu__Widget__updateAll");
 s32 menu__Widget__updateAll(u8* p) {
     if (!(*(VFnB*)(*(u8**)p + 8))(p)) return 0;
-    u8* c = *(u8**)(p + 8);
+    u8* c = (u8*)((MenuWidget*)p)->children.head;
     s32 r = 1;
     while (c) {
-        u8* next = *(u8**)(c + 32);
+        u8* next = (u8*)((MenuWidget*)c)->next;
         s32 t = menu__Widget__updateAll(c) != 0;
         if (!r) t = 0;
         r = t;
@@ -1197,14 +1198,14 @@ void menu__Window__Window(u8* p)
     if (!D_003637f8) {
         u8* o = menu__Mode__get();  // get_data_1e2c088
         (**(VFn**)o)(o);
-        D_003637f8 = func_00102788(*(u32*)(o + 4), 0, 2000, func_002ee498);
+        D_003637f8 = func_00102788(((MenuMode*)o)->field_4, 0, 2000, func_002ee498);
     }
     if (!D_01e2c080.head) {
         D_01e2c080.tail = p;
         D_01e2c080.head = p;
-        *(u8**)(p + 32) = 0;
+        ((MenuWidget*)p)->next = 0;
     } else {
-        *(u8**)(p + 32) = D_01e2c080.head;
+        ((MenuWidget*)p)->next = (MenuWidget*)D_01e2c080.head;
         D_01e2c080.head = p;
     }
 }
@@ -1233,14 +1234,14 @@ void gap_002ee2d0(u8* p)
     if (!D_003637f8) {
         u8* o = menu__Mode__get();  // get_data_1e2c088
         (**(VFn**)o)(o);
-        D_003637f8 = func_00102788(*(u32*)(o + 4), 0, 2000, func_002ee498);
+        D_003637f8 = func_00102788(((MenuMode*)o)->field_4, 0, 2000, func_002ee498);
     }
     if (!D_01e2c080.head) {
         D_01e2c080.tail = p;
         D_01e2c080.head = p;
-        *(u8**)(p + 32) = 0;
+        ((MenuWidget*)p)->next = 0;
     } else {
-        *(u8**)(p + 32) = D_01e2c080.head;
+        ((MenuWidget*)p)->next = (MenuWidget*)D_01e2c080.head;
         D_01e2c080.head = p;
     }
 }
@@ -1326,7 +1327,7 @@ void gap_002ee498(void* task) {
     Node2ee0* h = D_01e2c080_498.head;
     if (!h) {
         func_001024a8_498(task);
-        *(u32*)(func_002ee840_498() + 28) = 3;
+        ((MenuMode*)func_002ee840_498())->field_1c = 3;
         D_003637f8_498 = 0;
         return;
     }

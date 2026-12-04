@@ -21,6 +21,7 @@
 #include "tiny_auto80_solver_structs.hpp"
 #include "../tozawa/menu_sound.hpp"
 #include "../tozawa/chg_member.hpp"
+#include "unit_0027f2b0_structs.hpp"
 
 // 0027ee48 (was gap, written for the unit): init of the gumi pause menu (menu table entry 0x33000b; exit is 0x27f110)
 namespace n0027ee48 {
@@ -60,25 +61,25 @@ Mm* getMenuMode(void) asm("func_00103eb0");
 void TASK_MANAGER__create_thread(u32, s32, s32, void (*)(void), s32) asm("TASK_MANAGER__create_thread");
 void func_0027f2f8(void) asm("_ZN2Tz9GumiPause11PauseThreadEP4TASK");
 static inline void CtorC2(u8* q) {
-    *(u32*)q = (u32)D_00347f98;
+    ((GpBase*)q)->vt = (u32)D_00347f98;
     func_0031a838(q + 12);
-    *(u32*)q = (u32)D_00347e60;
+    ((GpBase*)q)->vt = (u32)D_00347e60;
     func_00239700(q + 24);
-    *(u32*)q = (u32)D_00347e40;
-    *(u32*)(q + 408) = 0;
+    ((GpBase*)q)->vt = (u32)D_00347e40;
+    ((GpTextSprite*)q)->text = 0;
 }
 static inline void CtorC(u8* q) {
-    *(u32*)q = (u32)D_00347f98;
+    ((GpBase*)q)->vt = (u32)D_00347f98;
     func_0031a838(q + 12);
-    *(u32*)q = (u32)D_00347e60;
+    ((GpBase*)q)->vt = (u32)D_00347e60;
     func_00239700(q + 24);
-    *(u32*)(q + 408) = 0;
-    *(u32*)q = (u32)D_00347e40;
+    ((GpTextSprite*)q)->text = 0;
+    ((GpBase*)q)->vt = (u32)D_00347e40;
 }
 static inline void CtorB1(u8* q) {
-    *(u32*)q = (u32)D_00347f98;
+    ((GpBase*)q)->vt = (u32)D_00347f98;
     func_0031a838(q + 12);
-    *(u32*)q = (u32)D_00347e60;
+    ((GpBase*)q)->vt = (u32)D_00347e60;
     func_00239700(q + 24);
 }
 void func_0027ee48(void) asm("func_0027ee48");
@@ -93,14 +94,14 @@ void func_0027ee48(void) {
     func_002889f0(s, 9, 0);
     D_0035f254 = s;
     u8* o = func_0023ee30(160);
-    *(u32*)(o + 12) = 0;
+    ((GpBase*)o)->field_c = 0;
     *(u32*)o = (u32)D_0035eb98;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(o + 24);
     YI__LAYOUT__LAYOUT(o + 48);
     u8* vt = D_00347e60;
     D_0035f250 = o;
     u8* q = (u8*)D_00347f80->heap->vt->alloc(D_00347f80->heap, 408, 0);
-    *(u32*)(q + 12) = 0;
+    ((GpBase*)q)->field_c = 0;
     *(u32*)q = (u32)vt;
     func_00239700(q + 24);
     D_0035f258 = q;
@@ -744,15 +745,15 @@ void Tz__GumiPause__CreateAdvice(void)
     func_0028d980(p, 30045, 0, 0, D_0035f250, 7, 8, -1, 0);
     func_00139620(p);
     func_001395f8(p);
-    *(u32*)(p + 432) = 2;
-    *(u32*)(p + 408) = func_00192048(18691);
+    ((GpTextSprite*)p)->field_1b0 = 2;
+    ((GpTextSprite*)p)->text = func_00192048(18691);
     p = (u8*)D_0035f264 + 460;
     func_0028d980(p, 30046, 0, 0, D_0035f250, 10, 11, -1, 0);
     wt82((u8*)D_0035f264 + 1304, 0, 8);
     func_00139620(p);
     func_001395f8(p);
-    *(u32*)(p + 432) = 2;
-    *(u32*)(p + 408) = D_0035f264 + 1304;
+    ((GpTextSprite*)p)->field_1b0 = 2;
+    ((GpTextSprite*)p)->text = D_0035f264 + 1304;
 }
 }  // namespace n00280148
 
@@ -811,12 +812,12 @@ u32 func_00280368(void) asm("_Z13func_00280368v");
 u32 func_00280368(void) {
     u32 ok = 0;
     if (func_00139d78(D_0035f264 + 24) != 0) {
-        ok = (*(u32*)(D_0035f264 + 412) == 8);
+        ok = (((GpAdvice*)D_0035f264)->text[0].spr.field_184 == 8);
     }
 
     if (ok == 0) {
         if (func_00139d78(D_0035f264 + 460) != 0) {
-            ok = (*(u32*)(D_0035f264 + 848) == 11);
+            ok = (((GpAdvice*)D_0035f264)->text[1].spr.field_184 == 11);
         }
     }
     return ok;
@@ -960,9 +961,9 @@ void Tz__GumiPause__CreateAdviceGra(void)
     u32 x = func_0023c4b8(func_0023f1b0(D_0035f250), 0);
     u32 y = func_00236ca8(D_0035f264, 0);
     dk__Sprite__create(s1, 30047, x, y, 1, 0);
-    *(s32*)(s1 + 392) = 2;
-    s1[405] = 1;
-    *(u32*)(s0 + 184) |= 8;
+    ((GpSprite*)s1)->field_188 = 2;
+    ((GpSprite*)s1)->field_195 = 1;
+    ((SeqObj*)s0)->flags.w |= 8;
 }
 }  // namespace n002805d0
 
@@ -1062,16 +1063,16 @@ void Tz__GumiGameOver__Init(void) {
     func_002889f0(p0, 3, 0);
     D_0035f254 = p0;
     u8* p1 = func_0023ee30(160);
-    *(u32*)p1 = (u32)D_00347f98;
+    ((GpBase*)p1)->vt = (u32)D_00347f98;
     func_0031a838(p1 + 12);
-    *(u32*)p1 = (u32)D_0035eb98;
+    ((GpBase*)p1)->vt = (u32)D_0035eb98;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(p1 + 24);
     YI__LAYOUT__LAYOUT(p1 + 48);
     inst = p1;
     Alloc* al = *(Alloc**)(D_00347f80 + 20);
     u8* p2 = al->vt[0](al, 408, 0);
-    *(u32*)(p2 + 12) = 0;
-    *(u32*)p2 = (u32)D_00347e60;
+    ((GpBase*)p2)->field_c = 0;
+    ((GpBase*)p2)->vt = (u32)D_00347e60;
     func_00239700(p2 + 24);
     D_0035f258 = p2;
     Alloc* al2 = *(Alloc**)(D_00347f80 + 20);
@@ -1080,12 +1081,12 @@ void Tz__GumiGameOver__Init(void) {
     u8* a = p3 + 4;
     u8* q = a;
     for (s32 i = 2; i != -1; i--, q += 436) {
-        *(u32*)q = (u32)D_00347f98;
+        ((GpBase*)q)->vt = (u32)D_00347f98;
         func_0031a838(q + 12);
-        *(u32*)q = (u32)D_00347e60;
+        ((GpBase*)q)->vt = (u32)D_00347e60;
         func_00239700(q + 24);
-        *(u32*)q = (u32)D_00347e40;
-        *(u32*)(q + 408) = 0;
+        ((GpBase*)q)->vt = (u32)D_00347e40;
+        ((GpTextSprite*)q)->text = 0;
     }
     D_0035f25c = a;
     TASK_MANAGER__create_thread(*(u32*)(func_00103eb0() + 4), 0, 2000, func_002809d8, 4096);
@@ -1167,8 +1168,8 @@ u8* func_002891b8(s32, s32) asm("func_002891b8");
 void func_00139620(u8*) asm("func_00139620");
 void func_0028af28(s32, s32) asm("func_0028af28");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
-static inline void setf8(u8* p) { *(u32*)(p + 184) |= 8; }
-static inline void set432(u8* p, s32 v) { *(s32*)(p + 432) = v; }
+static inline void setf8(u8* p) { ((SeqObj*)p)->flags.w |= 8; }
+static inline void set432(u8* p, s32 v) { ((GpTextSprite*)p)->field_1b0 = v; }
 /*TARGET 00280a50*/
 void Tz__GumiGameOver__Setup(void) asm("Tz__GumiGameOver__Setup");
 void Tz__GumiGameOver__Setup(void) {
@@ -1388,8 +1389,8 @@ void Tz__PartyInfo__Reload(u32 a0, s32 a1) {
     s32 i = 0;
     do {
         if ((a1 < 0) || (i == a1)) {
-            if (*(u32*)(a0 + 16) != 0) {
-                func_001a1460(*(u32*)(a0 + 20));
+            if (((PartyInfoData*)a0)->e[0].obj != 0) {
+                func_001a1460(((PartyInfoData*)a0)->e[0].sheet);
             }
         }
         i += 1;
@@ -1439,7 +1440,7 @@ u32 func_00281128(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00281128jjjj");
 u32 func_00281128(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_entry20_field16
     (void)a2;
     (void)a3;
-    return *(u32*)((u32)a0 + ((u32)a1 * (20)) + (16));
+    return ((PartyInfoData*)a0)->e[a1].obj;
 }
 }  // namespace n00281128
 
@@ -1447,7 +1448,7 @@ u32 func_00281128(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_entry20_field16
 namespace Tz { // method 00281140
 /*TARGET 00281140*/
 u32 PartyInfo::GetName(s32 index) {
-    return *(u32*)((char*)this + ((u32)index * 20) + 12);
+    return ((PartyInfoData*)this)->e[index].name;
 }
 }  // Tz
 
@@ -1459,7 +1460,7 @@ u32 Tz__PartyInfo__GetNameId(u32 a0, u32 a1) asm("_Z24Tz__PartyInfo__GetNameIdjj
 u32 Tz__PartyInfo__GetNameId(u32 a0, u32 a1) {  // entry_short_at
     a1 *= 20;
     a1 += a0;
-    return ((u32(*)(s32))YS__OBJPART__GetMessageId)(*(s16*)(a1 + 6));
+    return ((u32(*)(s32))YS__OBJPART__GetMessageId)(((PartyInfoData*)a1)->e[0].obj_entry);
 }
 }  // namespace n00281158
 
@@ -1467,7 +1468,7 @@ u32 Tz__PartyInfo__GetNameId(u32 a0, u32 a1) {  // entry_short_at
 namespace Tz { // method 00281180
 /*TARGET 00281180*/
 u32 PartyInfo::GetSheet(s32 index) {
-    return *(u32*)((char*)this + ((u32)index * 20) + 20);
+    return ((PartyInfoData*)this)->e[index].sheet;
 }
 }  // Tz
 
@@ -1475,7 +1476,7 @@ u32 PartyInfo::GetSheet(s32 index) {
 namespace Tz { // method 00281198
 /*TARGET 00281198*/
 s32 PartyInfo::GetParty(s32 index) {
-    return (s32)(*(s16*)((char*)this + ((u32)index * 20) + 4));
+    return (s32)(((PartyInfoData*)this)->e[index].party);
 }
 }  // Tz
 
@@ -1490,7 +1491,7 @@ u32 func_002811b0(u32 a0, s32 a1) {
     if (!(a1 < (s32)(*(u32*)a0))) {
         goto fail;
     }
-    return (u32)(s32)(*(s16*)(a0 + (u32)(a1 * 20) + 6u));
+    return (u32)(s32)(((PartyInfoData*)a0)->e[a1].obj_entry);
 fail:
     return 0u;
 }
@@ -1500,7 +1501,7 @@ fail:
 namespace n002811e0 {
 /*TARGET 002811e0*/
 u32 func_002811e0(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_002811e0jjjj");
-u32 func_002811e0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; return (u32)(s32)(*(s16*)((u32)a0 + ((u32)a1 * (20)) + (8))); }
+u32 func_002811e0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; return (u32)(s32)(((PartyInfoData*)a0)->e[a1].field_4); }
 }  // namespace n002811e0
 
 // 002811f8 (was src/anon/batch_w22.cpp)
@@ -1533,7 +1534,7 @@ u32 PartyInfo::GetEntryId(s32 index) {
     while (true) {
         u32 t = func_001a8bd0(-1);
         u32 l = func_001a8bf8(t, i);  // get_bits5_at
-        u32 r = func_001a8bf8(*(u32*)((u32)this + 84), (u32)index);  // get_bits5_at
+        u32 r = func_001a8bf8(((PartyInfoData*)this)->key, (u32)index);  // get_bits5_at
         if (l == r) {
             break;
         }
@@ -1652,7 +1653,7 @@ u32 PartyInfo::GetAllDoubleWeaponForm() {
 namespace Tz { // method 00281480
 /*TARGET 00281480*/
 u32 PartyInfo::isSora(s32 index) {
-    u32 t6 = *(u32*)((char*)this + ((u32)index * 20) + 16);
+    u32 t6 = ((PartyInfoData*)this)->e[index].obj;
     u32 v0 = 0u;
     if (t6 != 0u) {
         v0 = (u32)(*(u16*)(t6 + 76u) == 1u);
@@ -1760,8 +1761,8 @@ void func_002361a0(u8*) asm("func_002361a0");
 void func_002817b8() asm("func_002817b8");
 static inline __attribute__((always_inline)) u8* w1825_mk() {
     u8* a = SYS->heap->vt->alloc(SYS->heap, 408, 0);
-    *(u8**)a = D_00347e60;
-    *(u32*)(a + 12) = 0;
+    *(u8**)&((GpBase*)a)->vt = D_00347e60;
+    ((GpBase*)a)->field_c = 0;
     func_00239700(a + 24);
     return a;
 }
@@ -1918,31 +1919,31 @@ void Tz__ItemPicDraw__Create(s32 arg0) {
     if (D_0035f274 == 0) {
         n = func_0023aa98(D_0035f28c + 0x18);
         u8* p = D_0035f290;
-        *(s32*)(p + 0x18c) = D_0035f28c;
+        ((GpSprite*)p)->parent = D_0035f28c;
         func_001396b0(p);
-        if (*(s32*)(p + 0x18c) != 0) {
-            *(s32*)(p + 0x190) = 0;
+        if (((GpSprite*)p)->parent != 0) {
+            ((GpSprite*)p)->field_190 = 0;
             func_001396b0(p);
-            if (*(s32*)(p + 0x190) != 0) func_0031a260(p, 0);
+            if (((GpSprite*)p)->field_190 != 0) func_0031a260(p, 0);
         }
     } else {
         n = func_0023aa98(YI__LAYOUT__SearchSequence(func_0023f1b0(D_0035f284), D_0035f2a0[2], 0));
         o = D_0035f290;
-        *(s32*)(o + 0x190) = YI__LAYOUT__SearchSequence(func_0023f1b0(D_0035f284), D_0035f2a0[2], 0);
+        ((GpSprite*)o)->field_190 = YI__LAYOUT__SearchSequence(func_0023f1b0(D_0035f284), D_0035f2a0[2], 0);
         func_001396b0(o);
-        if (*(s32*)(o + 0x190) != 0) {
-            *(s32*)(o + 0x18c) = 0;
+        if (((GpSprite*)o)->field_190 != 0) {
+            ((GpSprite*)o)->parent = 0;
             func_001396b0(o);
-            if (*(s32*)(o + 0x18c) != 0) func_0031ac78(o, 0);
+            if (((GpSprite*)o)->parent != 0) func_0031ac78(o, 0);
         }
     }
     if (n <= 0) n = 100;
     u8* s = D_0035f290 + 0x18;
-    *(u32*)(s + 0xb8) |= 8;
+    ((SeqObj*)s)->flags.w |= 8;
     u64 d = fptodp((f32)n);
     u8* q = D_0035f290;
-    *(f32*)(q + 0x180) = __truncdfsf2(dpdiv(d, 0x4059000000000000ULL));
-    D_0035f290[0x195] = 1;
+    ((GpSprite*)q)->field_180 = __truncdfsf2(dpdiv(d, 0x4059000000000000ULL));
+    ((GpSprite*)D_0035f290)->field_195 = 1;
     func_001396b0(D_0035f290);
 }
 }  // namespace n002818b8
@@ -1965,11 +1966,11 @@ void CmItem_FadeOutHelp(void) asm("_ZN2Tz6CmItem11FadeOutHelpEv");
 void CmItem_FadeOutHelp(void) asm("_ZN2Tz6CmItem11FadeOutHelpEv");
 void CmItem_FadeOutHelp(void)
 {
-    if (D_0035f299 && !D_0035f274 && u_call4_00139d78(D_0035f28c) && *(s32*)(D_0035f28c + 388) != D_0035f2a2) {
+    if (D_0035f299 && !D_0035f274 && u_call4_00139d78(D_0035f28c) && ((GpSprite*)D_0035f28c)->field_184 != D_0035f2a2) {
         func_0028dac8(D_0035f28c, D_0035f2a2);
         D_0035f280 = -1;
     }
-    if (func_00281c30() && *(s32*)(D_0035f290 + 388) != D_0035f2aa) {
+    if (func_00281c30() && ((GpSprite*)D_0035f290)->field_184 != D_0035f2aa) {
         func_0028dac8(D_0035f290, D_0035f2aa);
         D_0035f280 = -1;
     }
