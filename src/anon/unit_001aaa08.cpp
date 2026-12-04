@@ -74,7 +74,7 @@ void YS__FONT__Init(void)
 // 001aabd8 (from src/anon/batch_w96.cpp)
 namespace n001aabd8 {
 void func_002fee78(char*, const char*, ...) asm("func_002fee78");
-u32 func_00170b30(u32) asm("func_00170b30");
+u32 YS__CACHE_BUFF__FixAlloc(u32) asm("YS__CACHE_BUFF__FixAlloc");
 void func_00168328(char*, u32) asm("func_00168328");
 u8* bar_find_nth(u32, u32, u32) asm("bar_find_nth");
 void func_001aad28(u32, u32, u32, u32, u32, u32) asm("func_001aad28");
@@ -87,7 +87,7 @@ void YS__FONT__InitTexture(void) {
     u32 h;
     u32 p;
     func_002fee78(path, D_00350a2c, D_0033caf4);
-    h = func_00170b30(0x80000);                   
+    h = YS__CACHE_BUFF__FixAlloc(0x80000);                   
     func_00168328(path, h);
     p = *(u32*)(bar_find_nth(h, 36, 0) + 8);                         
     func_001aad28(0, 8, 36, 512, 256, p);

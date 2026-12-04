@@ -17,7 +17,7 @@ extern "C" void dk_Aabbox_set_vectors(void*) asm("_ZN2dk6Aabbox3setERKN2kn7FVect
 void func_00144860(void*);
 void func_00146ab0(void*);
 void func_001491d8(void*);
-void func_0015b100(void*);
+void dk__BILLBOARD__exit(void*);
 void func_0014f300(void*);
 void dk__INFORMATION__exit(void*);
 void dk__INFORMATION__on(void*);
@@ -72,7 +72,7 @@ void ssl_all_voice_stop(void*);
 void func_002b99c8(void*);
 void func_002b82f8(void*);
 void func_002b83b4(void*);
-void func_0016a9a0(void*);  // to_16a950
+void YS__OBJ___OVR_exec(void*);  // to_16a950
 void Ti__IntervalVoice__stop(void*);
 void func_002e7688(void*);
 void func_002e76c8(void*);
@@ -85,7 +85,7 @@ void dk__Obj2D__DestroyLoop(s32);
 void func_001398d0(s32);
 void kn__VU1Draw__kick(s32);
 void func_001069f8(s32);
-void func_00161f48(s32);
+void dk__Camera__crossFadeStart(s32);
 void func_00306698(s32);
 void sceGsSyncV(s32);
 void dk__Obj2D__leaveGroup(s32);
@@ -213,7 +213,7 @@ void dk__Obj2D__DestroyTask(BD_VALUE* bd);  // 0x001394c0: definition moved into
 void func_00139de8(BD_VALUE* bd);  // 0x00139de8: definition moved into src/anon/unit_001393c8.cpp
 void dk__LockOn__hide(BD_VALUE* bd);  // 0x0013e8a8: definition moved into src/anon/unit_0013dfb8.cpp
 void dk__LEVELUP_INFO__on(BD_VALUE* bd);  // 0x00153140: definition moved into src/anon/unit_0014ecb8.cpp
-void func_00161868(BD_VALUE* bd);  // 0x00161868: definition moved into src/anon/unit_001614e8.cpp
+void dk__Camera__packet_kick(BD_VALUE* bd);  // 0x00161868: definition moved into src/anon/unit_001614e8.cpp
 namespace kn { void setCameraNumber(s32); }
 void func_00161a10(BD_VALUE* bd);  // 0x00161a10: definition moved into src/anon/unit_001614e8.cpp
 void func_00161a28(BD_VALUE* bd);  // 0x00161a28: definition moved into src/anon/unit_001614e8.cpp
@@ -380,13 +380,13 @@ void func_0015b770(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0015b770: definition m
 
 // 00161228: moved to src/anon/unit_001611a8.cpp
 
-void func_00161530(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00161530: definition moved into src/anon/unit_001614e8.cpp
+void dk__Motion__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00161530: definition moved into src/anon/unit_001614e8.cpp
 
-u32 func_00162088(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00162088: definition moved into src/anon/unit_001614e8.cpp
+u32 dk__Camera__isMultiCrossFade(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00162088: definition moved into src/anon/unit_001614e8.cpp
 
 u32 func_00162098(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00162098: definition moved into src/anon/unit_001614e8.cpp
 
-void func_00165870(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00165870: definition moved into src/anon/unit_001656b8.cpp
+void dk__ObjOcc__disableWall(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00165870: definition moved into src/anon/unit_001656b8.cpp
 
 void func_00167218(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00167218: definition moved into src/anon/unit_001664c0.cpp
 

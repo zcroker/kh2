@@ -106,7 +106,7 @@ void func_0014aa80(u32, s32, s32);
 void ryj__PAX__Init(void*, u32, u32);
 void ryj__SHAKE__Init(void);
 void func_00149c40(u64);
-void func_00169210(void);
+void YS__AreaStart(void);
 void func_00108068(void);
 void func_00149cb8(void);
 void func_00226a78(void);
@@ -117,7 +117,7 @@ void func_0019ef70(Jumper*);
 void YS__JUMPER__exec(Jumper*, s32);
 void dk__Vsync__initGameSpeed(void);
 void func_00109140(void);
-void func_00169030(TASK*);
+void YS__AreaInit(TASK*);
 void func_0016fa98(s32, u32);
 s32 YS__TREASURE__IsInfoEmpty(void);
 s32 YS__TREASURE__GetInfoNum(Jumper*);
@@ -136,7 +136,7 @@ void dk__Monochrome__init(void);
 void func_00149c08(void);
 s32 func_0013a9f8(void);
 void ryj__PAX__ReadRequest(s32);
-void func_00169178(void);
+void YS__AreaReadRequest(void);
 void func_00170888(TASK*);
 void dk__BGSE__playBackGroundSe(void);
 void dk__BGM__areaRead(TASK*);
@@ -165,7 +165,7 @@ s32 strlen(const char*);
 s32 YS__CA_SHIP__IsSkipArea(AREA*, Jumper*);
 s32 YS__EVENT_SKIP__IsSkip(AREA*, Jumper*);
 void* func_00106178(void*, u32);
-u8* func_00170b30(u32);
+u8* YS__CACHE_BUFF__FixAlloc(u32);
 void draw_buffers_alloc(void*, s32, u32);
 void draw_buffers_free(void*);
 void func_00170c00(void*);
@@ -194,7 +194,7 @@ void AREA::start() {
     ryj__PAX__Init(GetAllocator(), D_0034ecec, D_0034ecf0);
     ryj__SHAKE__Init();
     func_00149c40(D_0034ecc0);
-    func_00169210();
+    YS__AreaStart();
     func_00108068();
     func_00149cb8();
     func_00226a78();
@@ -214,7 +214,7 @@ void AREA__mainThread(TASK* task) {
     dk__Vsync__initGameSpeed();
     func_00109140();
     for (;;) {
-        func_00169030(task);
+        YS__AreaInit(task);
         if (!func_00105310(&D_0032bae0, &j)) break;
         func_0016fa98(6, 0x8c0000);
         AREA__CreateAllocator(0x380000, 0x100000);
@@ -246,7 +246,7 @@ void AREA__mainThread(TASK* task) {
     dk__Monochrome__init();
     func_00149c08();
     ryj__PAX__ReadRequest(func_0013a9f8());
-    func_00169178();
+    YS__AreaReadRequest();
     func_00170888(task);
     dk__BGSE__playBackGroundSe();
     dk__BGM__areaRead(task);
@@ -433,7 +433,7 @@ s32 func_00105310(AREA* a, Jumper* j) {
 }
 
 void AREA__CreateAllocator(u32 size, u32 a1) {
-    void* h = func_00106178(func_00170b30(size), size);
+    void* h = func_00106178(YS__CACHE_BUFF__FixAlloc(size), size);
     D_0032bb1c = (Allocator*)h;
     draw_buffers_alloc(h, 256, a1);
 }

@@ -44,11 +44,11 @@ void YS__MATH__VectorRotX(Q16*, u32, float);
 
 s32 YS__CACHE_BUFF__IsFlushing(void);
 void func_00102448(void*, u32);
-void func_00170dd0(void* a);  // 0x00170dd0: definition moved into src/anon/unit_0016e8f8.cpp
+void YS__CACHE_BUFF__WaitFlush(void* a);  // 0x00170dd0: definition moved into src/anon/unit_0016e8f8.cpp
 
 extern u8 D_01c5f480;
 void YS__OBJ__get_move_to_space_pos(u32, void*, s32, float);
-void func_00171640(u32* p);  // 0x00171640: definition moved into src/anon/unit_00170f58.cpp
+void YS__trap_obj_get_move_to_space_pos(u32* p);  // 0x00171640: definition moved into src/anon/unit_00170f58.cpp
 
 // bsearch over 8-byte entries; returns p + entry offset.
 extern u8 D_0031eec8;

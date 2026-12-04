@@ -102,7 +102,7 @@ void YS__WEAPON__force_destroy(W1986Ob*);
 void* func_001d1438(s32);
 W1986Ch* func_0016e920(void*);
 void func_001703a8(s32);
-s32 func_00185890(u32, u32);
+s32 YS__WEAPON_ENTRY__Get(u32, u32);
 void func_0016ef58(u32, u32, s32, s32, s32);
 void func_00170888(u32);
 void YS__PARTY__set_weapon(W1986Tg*, s32, u32);

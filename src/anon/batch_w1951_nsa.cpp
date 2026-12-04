@@ -22,7 +22,7 @@ static inline __attribute__((always_inline)) void SubL(const QW1d2& a, const QW1
 extern "C" {
 Res1d2 YS__ACTION_LM_DOLPHIN__GetNearVector(void*, Obj1d2*);
 f32 func_001d3000(void*, f32);
-void func_00183768(Obj1d2*, Res1d2*, f32);
+void YS__OBJ__set_movement(Obj1d2*, Res1d2*, f32);
 void YS__OBJ__set_wish_dir(Obj1d2*, QW1d2*);
 s32 Tgt1d2_is_exist(void*) asm("_ZNK2YS6TARGET8is_existEv");
 QW1d2 YS__TARGET__get_pos(void*);

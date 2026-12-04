@@ -56,7 +56,7 @@ u32 func_002ba358(void) asm("func_002ba358");
 void sound_se_alert_play_on(void) asm("sound_se_alert_play_on");
 void func_002ba390(void) asm("func_002ba390");
 u32 func_00166cc8(u32) asm("func_00166cc8");
-u32 func_00166cf0(u32) asm("func_00166cf0");
+u32 dk__GAUGE_STATUS__isDead(u32) asm("dk__GAUGE_STATUS__isDead");
 u32 func_001396c0(u32) asm("func_001396c0");
 void dk__GAUGE_PLAYER__setFace(u32) asm("dk__GAUGE_PLAYER__setFace");
 
@@ -93,7 +93,7 @@ void func_001577c8(u32 a0) {
     if (p == 0) {
         return;
     }
-    if (func_00166cf0(p) == 0) {
+    if (dk__GAUGE_STATUS__isDead(p) == 0) {
         goto L_828;
     }
 

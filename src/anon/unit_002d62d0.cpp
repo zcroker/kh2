@@ -281,7 +281,7 @@ u32 func_002d69c8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002d6a00 {
 struct V4_w8024 { f32 x, y, z, w; V4_w8024(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {} };
 void func_0016ace0(s32, V4_w8024*) asm("func_0016ace0");
-void func_0016b070(s32, V4_w8024*) asm("func_0016b070");
+void YS__OBJ__set_xyzrot(s32, V4_w8024*) asm("YS__OBJ__set_xyzrot");
 void func_0016bd60(s32, s32) asm("func_0016bd60");
 s32 YS__OBJ__attach(s32, s32, s32, s32) asm("YS__OBJ__attach");
 void func_002d00a0(s32) asm("func_002d00a0");
@@ -298,7 +298,7 @@ void func_002d6a00(s32 a0)
     func_0016bd60(a0, 3);
     YS__OBJ__attach(a0, func_002d1260(), 0x55, 0);
     V4_w8024 r(-1.57079625f, -1.57079625f, 0.0f, 0.0f);
-    func_0016b070(a0, &r);
+    YS__OBJ__set_xyzrot(a0, &r);
     V4_w8024 t(0.0f, 0.0f, 0.0f, 0.0f);
     func_0016ace0(a0, &t);
 }

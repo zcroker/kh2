@@ -14,7 +14,7 @@ s32 YS__EVENT__CanStart(void);
 void YS__EVENT__StartMainEvent(f32);
 void dk__Obj2D__leaveGroup(s32);
 s32 func_00228378(void);
-void func_0015f278(void);
+void dk__Map__changeColorDisable(void);
 void* func_0014ac08(void);
 void* func_0014abd8(void);
 void func_0014aa80(void*, s32, s32);

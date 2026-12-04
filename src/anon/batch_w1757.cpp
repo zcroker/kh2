@@ -34,5 +34,5 @@ void W1757_set_pos(W1757Obj* self, const W1757Vec& v) asm("_ZN2YS3OBJ7set_posERK
 void W1757_set_pos(W1757Obj* self, const W1757Vec& v);  // 0x0016ace0: definition moved into src/anon/unit_00169f98.cpp
 
 // Counts down; when the count runs out, publishes the position (w = 0).
-void func_001733f8(W1757Timer* o);  // 0x001733f8: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_bg_set_belt_conveyor_task(W1757Timer* o);  // 0x001733f8: definition moved into src/anon/unit_00171e58.cpp
 }

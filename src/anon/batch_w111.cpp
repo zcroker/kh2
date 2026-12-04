@@ -173,7 +173,7 @@ extern "C" {
 void* kn__getCamera(s32);  // buffer_get_by_index
 void kn__Camera__getPosition(void*, Vq14*);  // vec_copy_at80_if_diff
 Vq14* dk__Octree__getPlane(u16);
-Pts14* func_00143ea8(u16);
+Pts14* dk__Octree__getPolygon(u16);
 s32 func_00162b68(Sph14*, Vq14*, f32*);
 s32 func_00162bb0(Sph14*, Pts14*, Vq14*, f32*, Vq14*);
 s32 func_00162c28(Sph14*, Pts14*, Vq14*);

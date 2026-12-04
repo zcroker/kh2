@@ -38,7 +38,7 @@ extern s8 D_01c5f490 asm("D_01c5f490");
 extern V4 D_01c5f4a0 asm("D_01c5f4a0");
 void func_00175528(void) asm("func_00175528");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
-u32 func_0016f000(u32, V4*, f32) asm("func_0016f000");
+u32 YS__OBJENTRY__Appear(u32, V4*, f32) asm("YS__OBJENTRY__Appear");
 void func_00170f98(u32* p) asm("func_00170f98");
 void func_00170f98(u32* p) {
     if (D_01c5f490 == 0) {
@@ -50,7 +50,7 @@ void func_00170f98(u32* p) {
         D_01c5f490 = 1;
         func_002fd188(func_00175528);                     
     }
-    *p = func_0016f000(*p, &D_01c5f4a0, 3.14159274f);
+    *p = YS__OBJENTRY__Appear(*p, &D_01c5f4a0, 3.14159274f);
 }
 }  // namespace n00170f98
 
@@ -175,8 +175,8 @@ namespace n00171268 {
 struct O171 { char p[0x7f8]; u32 fl; char q[0x30]; };
 struct A171 { O171* o; f32 f; };
 void YS__FADE__start(void* a, f32 b, f32 c, f32 d) asm("_Z15YS__FADE__startjfff");
-void func_00171268(A171* a) asm("func_00171268");
-void func_00171268(A171* a) {
+void YS__trap_sysobj_fadeout(A171* a) asm("YS__trap_sysobj_fadeout");
+void YS__trap_sysobj_fadeout(A171* a) {
     O171* o = a->o;
     f32 f = a->f;
     if (!(o->fl & 0x10)) YS__FADE__start((char*)o + 2092, 1.0f, 0.0f, f);
@@ -188,8 +188,8 @@ namespace n001712b0 {
 struct O171 { char p[0x7f8]; u32 fl; char q[0x30]; };
 struct A171 { O171* o; f32 f; };
 void YS__FADE__start(void* a, f32 b, f32 c, f32 d) asm("_Z15YS__FADE__startjfff");
-void func_001712b0(A171* a) asm("func_001712b0");
-void func_001712b0(A171* a) {
+void YS__trap_sysobj_fadein(A171* a) asm("YS__trap_sysobj_fadein");
+void YS__trap_sysobj_fadein(A171* a) {
     O171* o = a->o;
     f32 f = a->f;
     if (!(o->fl & 0x10)) YS__FADE__start((char*)o + 2092, 0.0f, 1.0f, f);
@@ -297,8 +297,8 @@ void trap_obj_set_pos(BD_VALUE* bd) {
 // ---- 00171480 from src/anon/batch_w10.cpp
 namespace n00171480 {
 void func_0016adc8(void*, void*) asm("func_0016adc8");
-void func_00171480(u8* p) asm("func_00171480");
-void func_00171480(u8* p) {
+void YS__trap_obj_reset_pos(u8* p) asm("YS__trap_obj_reset_pos");
+void YS__trap_obj_reset_pos(u8* p) {
     u32 tmp[4] __attribute__((aligned(16)));
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(tmp), "r"(*(void**)(p + 4)) : "$8", "memory");
     func_0016adc8(*(void**)(*(u8**)p + 4), tmp);
@@ -395,8 +395,8 @@ u32 func_00171610(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00171640 {
 extern u8 D_01c5f480 asm("D_01c5f480");
 void YS__OBJ__get_move_to_space_pos(u32, void*, s32, float) asm("YS__OBJ__get_move_to_space_pos");
-void func_00171640(u32* p) asm("func_00171640");
-void func_00171640(u32* p) {
+void YS__trap_obj_get_move_to_space_pos(u32* p) asm("YS__trap_obj_get_move_to_space_pos");
+void YS__trap_obj_get_move_to_space_pos(u32* p) {
     YS__OBJ__get_move_to_space_pos(*(u32*)(p[0] + 4), &D_01c5f480, p[2] != 0, *(float*)&p[1]);
     p[0] = (u32)&D_01c5f480;
 }
@@ -406,8 +406,8 @@ void func_00171640(u32* p) {
 namespace n00171690 {
 void func_00185278(u32, f32, u32) asm("func_00185278");
 struct Args171690 { u32* obj; f32 f; u32 flag; };
-void func_00171690(Args171690* p) asm("func_00171690");
-void func_00171690(Args171690* p) {
+void YS__trap_obj_move_to_space(Args171690* p) asm("YS__trap_obj_move_to_space");
+void YS__trap_obj_move_to_space(Args171690* p) {
     u32 x = p->obj[1];
     func_00185278(x, p->f, p->flag != 0);
 }
@@ -502,8 +502,8 @@ namespace n00171848 {
 inline void* operator new(unsigned int, void* p) { return p; }
 void YS__OBJ__is_exist(void*) asm("_Z17YS__OBJ__is_existjjjj");
 void party_use_mp(void*) asm("_ZN2YS5PARTY6use_mpEv");
-void func_00171848(void** p) asm("func_00171848");
-void func_00171848(void** p) {
+void YS__trap_obj_use_mp(void** p) asm("YS__trap_obj_use_mp");
+void YS__trap_obj_use_mp(void** p) {
     if (*p) YS__OBJ__is_exist(((void**)*p)[1]);
     u8* o = (u8*)((void**)*p)[1];
     if (*(u32*)(o + 1416) & 4) party_use_mp(o);
@@ -621,8 +621,8 @@ void func_00171a00(BD_VALUE* bd) {
 namespace n00171a40 {
 void YS__NMPLAYER__set_param(u32, f32, f32, f32, f32) asm("YS__NMPLAYER__set_param");
 struct S1a40 { u32* obj; f32 a, b, c, d; };
-void func_00171a40(S1a40* p) asm("func_00171a40");
-void func_00171a40(S1a40* p) {
+void YS__trap_obj_set_cannon_param(S1a40* p) asm("YS__trap_obj_set_cannon_param");
+void YS__trap_obj_set_cannon_param(S1a40* p) {
     YS__NMPLAYER__set_param(p->obj[1], p->a, p->b, p->c, p->d);
 }
 }  // namespace n00171a40
@@ -736,8 +736,8 @@ struct R171 { u32 x0, x4, x8, xc, x10, x14; };
 struct A171 { In171* p0; In171* p4; u32 p8; u32 pc; u32 p10; u32 p14; };
 extern u32 D_0034d8a0 asm("D_0034d8a0");
 R171* u_tail4(u32, u32, u32, u32) asm("_Z15YS__OBJ__attachjjjj");
-void func_00171c60(A171* a) asm("func_00171c60");
-void func_00171c60(A171* a) {
+void YS__trap_obj_attach(A171* a) asm("YS__trap_obj_attach");
+void YS__trap_obj_attach(A171* a) {
     u32 y = a->p4->x4;
     u32 x = a->p0->x4;
     R171* r = u_tail4(x, y, a->p8, a->pc);

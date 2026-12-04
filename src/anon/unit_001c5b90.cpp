@@ -6,13 +6,13 @@
 
 // ---- 001c5b90 gap (vtable 0x351cd8 slot 14): read the two unit args
 namespace n001c5b90 {
-void func_0016bf38(u8*) asm("func_0016bf38");
+void YS__OBJ___OVR_set_unit_data(u8*) asm("YS__OBJ___OVR_set_unit_data");
 s32 get_unit_arg(u8*, s32) asm("_ZN2YS3OBJ12get_unit_argEi");
 extern s32 D_00351670 asm("D_00351670");
 extern s32 D_00351674 asm("D_00351674");
 void func_001c5b90(u8* o) asm("func_001c5b90");
 void func_001c5b90(u8* o) {
-    func_0016bf38(o);
+    YS__OBJ___OVR_set_unit_data(o);
     if (get_unit_arg(o, 1)) D_00351670 = get_unit_arg(o, 1);
     if (get_unit_arg(o, 2)) D_00351674 = get_unit_arg(o, 1);
 }

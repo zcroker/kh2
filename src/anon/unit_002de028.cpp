@@ -134,7 +134,7 @@ s32 lflag_check(u8 *, u32) asm("_ZN2Ti5LFlag5checkEj");
 void lflag_set(u8 *, s32, s32) asm("_Z14Ti__LFlag__setjjjj");
 f32 sinf(f32) asm("sinf");
 Cfg *config(void *) asm("_ZN2Ti6MGJump6configEv");
-void func_0016a9a0(P *) asm("func_0016a9a0");
+void YS__OBJ___OVR_exec(P *) asm("YS__OBJ___OVR_exec");
 void YS__OBJ__start_pax(P *, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 f32 func_002de968(f32) asm("func_002de968");
 void func_002de028(P *o) asm("func_002de028");
@@ -143,7 +143,7 @@ void func_002de028(P *o)
   void *g;
   V *pos;
   f32 lim, len, t, t1, f, x;
-  func_0016a9a0(o);
+  YS__OBJ___OVR_exec(o);
   g = D_00361f60;
   if (g == 0) return;
   pos = &o->pos;

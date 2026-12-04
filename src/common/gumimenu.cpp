@@ -65,11 +65,11 @@ void pad_set_button_map(s32);
 void func_00168548(const char*, s32, s32);
 void func_00170888(TASK*);
 void func_003058a0(s32);  // FlushCache
-void func_001688a0(void);
-u8* func_00170b30(u32);   // alloc_align128
+void YS__FILE__LoadGumiIndex(void);
+u8* YS__CACHE_BUFF__FixAlloc(u32);   // alloc_align128
 void* func_00106178(void*, u32);
 void func_01f18014(s32, void*);
-void func_00170dd0(void);
+void YS__CACHE_BUFF__WaitFlush(void);
 void func_00170c00(void*);
 void func_00170320(s32);
 u32 func_00102788(u32, u32, u32, u32);
@@ -106,10 +106,10 @@ void D_001043e8(TASK* task) {
     func_00168548("ovl_gumimenu.x", 0, 0);
     func_00170888(task);
     func_003058a0(2);
-    func_001688a0();
+    YS__FILE__LoadGumiIndex();
     func_00170888(task);
-    D_0032babc = func_00106178(func_00170b30(0xb00000), 0xb00000);
-    u8* p = func_00170b30(0x1e0000);
+    D_0032babc = func_00106178(YS__CACHE_BUFF__FixAlloc(0xb00000), 0xb00000);
+    u8* p = YS__CACHE_BUFF__FixAlloc(0x1e0000);
     D_0032bac0 = func_00106178(p, 0x40000);
     p += 0x40000;
     D_0032bac4 = func_00106178(p, 0x180000);
@@ -120,7 +120,7 @@ void D_001043e8(TASK* task) {
 }
 
 void D_001044f0(void) {
-    func_00170dd0();
+    YS__CACHE_BUFF__WaitFlush();
     func_003058a0(2);
     func_01f18014(1, &D_0032ba90);
     func_00170c00(D_0032bac0);

@@ -292,7 +292,7 @@ extern "C" {
 void YS__MOTION__start_2(void*, s32, f32, f32);
 void func_0017f5e0(void*, s32, f32, f32, void (*)(void));
 void func_00195c80(void);
-s32 func_00143448(u16);
+s32 dk__Octree__isExistPolygon(u16);
 void YS__ACTION_HANG__control(Obj* o, Ent* e);  // 0x00195d00: definition moved into src/anon/unit_00195d00.cpp
 }
 }

@@ -113,10 +113,10 @@ Vq81* func_00140df0(void);
 // --- 00165a10: any eligible entity in range? (stores the offset to it)
 struct Ent165 { u32 id; u32 obj; u32 flags; };
 struct Me165 { Vn81 pos; Vn81 dir; u8 pad[16]; Vn81 tgt; u8 pad2[60]; u32 id; };
-Ent165* func_00165ef0(Ent165*);
+Ent165* dk__ObjOcc__each(Ent165*);
 s32 dk__OctCollFile__isSmallMatrix(u32);  // len_sq_compare_at80
 s32 dk__OctCollFile__collisionSphere_2(u32, Me165*);
-s32 func_00165a10(Me165* m);  // 0x00165a10: definition moved into src/anon/unit_001656b8.cpp
+s32 dk__ObjOcc__collisionSphere(Me165* m);  // 0x00165a10: definition moved into src/anon/unit_001656b8.cpp
 
 // --- 0016a4e8: deleting destructor
 extern u8 D_0034d850[];

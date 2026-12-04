@@ -17,7 +17,7 @@ void YS__OBJ__set_fog(u8*, s32, s32, s32, f32, f32) asm("YS__OBJ__set_fog");
 void YS__PARTY__show_hilt(u8*) asm("YS__PARTY__show_hilt");
 s32 _ZN2YS3OBJ7is_hideEv(u8*) asm("_ZN2YS3OBJ7is_hideEv");
 void YS__WEAPON__appear(u8*) asm("YS__WEAPON__appear");
-void func_0016a9a0(u8*) asm("func_0016a9a0");
+void YS__OBJ___OVR_exec(u8*) asm("YS__OBJ___OVR_exec");
 void YS__WEAPON__locus(u8*) asm("YS__WEAPON__locus");
 struct Flags72 { u16 lo : 7; u16 b7 : 1; u16 hi : 8; };
 static inline u8 B7(u8* p) { return ((Flags72*)p)->b7; }
@@ -51,7 +51,7 @@ void func_00185688(u8* o) {
             if (_ZN2YS3OBJ7is_hideEv(o)) YS__WEAPON__appear(o);
         }
     } else {
-        func_0016a9a0(o);
+        YS__OBJ___OVR_exec(o);
     }
     YS__WEAPON__locus(o);
 }
@@ -102,7 +102,7 @@ namespace r2 {
 extern u32* D_01c60888 asm("D_01c60888");
 u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");  // table24_find_by_id
 
-u32 func_00185890(s32 a, u32 b) {
+u32 YS__WEAPON_ENTRY__Get(s32 a, u32 b) {
     if (a == 0 || b == 0 || D_01c60888[a] == 0) return 0;
     u8* v = YS__ITEM_TABLE__Get(b);  // table24_find_by_id
     u32* t = D_01c60888;

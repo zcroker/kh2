@@ -21,6 +21,6 @@ extern "C" {
 extern W1746ElemArray* D_0034c7a0;
 void LoadDataFree(...) asm("_ZN2Tz12LoadDataFreeEz");
 
-void func_00165968(void);  // 0x00165968: definition moved into src/anon/unit_001656b8.cpp
+void dk__ObjOcc__exit(void);  // 0x00165968: definition moved into src/anon/unit_001656b8.cpp
 
 }

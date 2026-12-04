@@ -55,7 +55,7 @@ static inline void BoxVecSet1337(BoxVec1337* v, f32 x, f32 y, f32 z, f32 w) { v-
 typedef void (*GetBoundsFn1337)(Model1337*, BoxVec1337*, BoxVec1337*);
 
 s32 JmInfo_GetCharaData(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
-s32 func_0016f6f8(s32);
+s32 YS__OBJENTRY__IsActor(s32);
 void YS__OBJDATA__clear(ObjData1337*);
 void YS__OBJDATA__set(ObjData1337*, s32, s32);
 Model1337* ObjData_get_knm(ObjData1337*) asm("_ZN2YS7OBJDATA7get_knmEv");

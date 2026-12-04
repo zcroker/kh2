@@ -497,7 +497,7 @@ void func_002bf468(Obj_2bf468* p, s32* key) {
 // ---- 002bf538 gap
 namespace n002bf538 {
 void YS__COLLISION_FLAG__enable(u8*, s32) asm("YS__COLLISION_FLAG__enable");
-void func_0016a9a0(u8*) asm("func_0016a9a0");
+void YS__OBJ___OVR_exec(u8*) asm("YS__OBJ___OVR_exec");
 typedef void (*Msg2bf538)(u8*, s32, s32, u8*, s32);
 void func_002bf538(u8* p) asm("func_002bf538");
 void func_002bf538(u8* p) {
@@ -505,7 +505,7 @@ void func_002bf538(u8* p) {
         YS__COLLISION_FLAG__enable(p + 1140, 1);
         (*(Msg2bf538*)(*(u8**)p + 80))(p, 258, 1, p, 0);
     }
-    func_0016a9a0(p);
+    YS__OBJ___OVR_exec(p);
 }
 }  // namespace n002bf538
 

@@ -6,12 +6,12 @@ struct W2383CacheEnt { u8 b0; u8 b1; u8 pad[0x26]; s32 f28; s32 f2c; s32 f30; s3
 
 extern "C" {
 extern u8 D_0034dca0[];
-W2383CacheEnt* w2383_find(u32, u32) asm("_Z16ctarget_00170240jjjj");
+W2383CacheEnt* w2383_find(u32, u32) asm("_Z28YS__CACHE_BUFF__SearchByNamejjjj");
 s32 w2383_file_size(u32) asm("_ZN2YS4FILE7GetSizeEPKc");
 void w2383_header_ctor(W2383CacheEnt*, u32, u32, u32) asm("_ZN2YS10CACHE_BUFF6HEADERC1EPKcij");
 void func_0031e328(void*, W2383CacheEnt*);
 W2383CacheEnt* YS__CACHE_BUFF__heap_alloc(u32);
-void func_00170188(W2383CacheEnt*);
+void YS__CACHE_BUFF__Link(W2383CacheEnt*);
 
 // Finds the cache entry for (name, id); otherwise reuses a free entry (id >= 10000) or
 // allocates a new header whose size is the file size rounded up to 2048, then 128 bytes.

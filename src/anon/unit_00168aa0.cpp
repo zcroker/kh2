@@ -35,9 +35,9 @@ struct E168 { u16 id; u16 pad; s32 val; u32 x, y; };
 struct T168 { u32 f0; s32 count; u32 f8, fc; E168 e[1]; };
 /*TARGET 00168ad8*/
 // Counts entries matching (id, val); id -1 matches any id.
-void func_00168ad8(T168* t, s32* out, s32 id, s32 v) asm("func_00168ad8");
+void YS__BINARC__get_file_num(T168* t, s32* out, s32 id, s32 v) asm("YS__BINARC__get_file_num");
 // Counts entries matching (id, val); id -1 matches any id.
-void func_00168ad8(T168* t, s32* out, s32 id, s32 v) {  // scan_entries_to_out
+void YS__BINARC__get_file_num(T168* t, s32* out, s32 id, s32 v) {  // scan_entries_to_out
     *out = 0;
     for (s32 i = 0; i < t->count; i++) {
         if ((id == -1 || t->e[i].id == id) && t->e[i].val == v) (*out)++;
@@ -251,14 +251,14 @@ namespace n00168f18 {
 /*TARGET 00168f18*/
 u32 func_00168f18() asm("_Z13func_00168f18v");
 u32 func_00168f18() {
-    func_00168808(0xFFFFFFFFu);
+    YS__FILE__Init(0xFFFFFFFFu);
     pad_system_init();
     func_001b13d8();
-    func_0016e8f8();
+    YS__OBJENTRY__Load();
     YS__PROGRESS__Read();
     YS__BATTLE__SysInit();
-    func_00196170();
-    func_00196300();
+    YS__VMCOMMON__Init();
+    YS__WORLDPOINT__SysInit();
     YS__SOUNDINFO__Init();
     YS__LOCALSET__SysInit();
     YS__MISSION_TABLE__Init();
@@ -278,11 +278,11 @@ u32 YS__EVENT_SKIP__FieldInit() asm("_Z25YS__EVENT_SKIP__FieldInitv");
 /*TARGET 00168fa8*/
 // 0x0014f2d8: definition moved into src/anon/unit_0014ecb8.cpp
 
-u32 func_00168fa8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00168fa8jjjj");
+u32 YS__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13YS__FieldInitjjjj");
 // 0x0014f2d8: definition moved into src/anon/unit_0014ecb8.cpp
 
 extern u32 D_004f6280 asm("D_004f6280");
-u32 func_00168fa8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14;
     r14 = (u32)((s32)0u + (-1));
     D_004f6280 = r14;
@@ -322,7 +322,7 @@ namespace n00169030 {
 struct Area169 { u8 id; u8 pad[3]; u8 f4[1]; };
 extern Area169 D_0032bae0 asm("D_0032bae0");
 extern u32 D_004f6280 asm("D_004f6280");
-void func_00168808(u32) asm("func_00168808");
+void YS__FILE__Init(u32) asm("YS__FILE__Init");
 s32 func_001688b8(void) asm("func_001688b8");
 void func_00102448(u32, s32) asm("func_00102448");
 void func_00168fd8(u32) asm("func_00168fd8");
@@ -342,11 +342,11 @@ void YS__TREASURE__Init(void) asm("YS__TREASURE__Init");
 void YS__MUTEX__Init(void) asm("YS__MUTEX__Init");
 void YS__RECOV__Exec(u32) asm("YS__RECOV__Exec");
 /*TARGET 00169030*/
-void func_00169030(u32 a) asm("func_00169030");
-void func_00169030(u32 a) {
+void YS__AreaInit(u32 a) asm("YS__AreaInit");
+void YS__AreaInit(u32 a) {
     Area169* ar = &D_0032bae0;
     if (ar->id != D_004f6280) {
-        func_00168808(ar->id);
+        YS__FILE__Init(ar->id);
         while (func_001688b8()) func_00102448(a, 0);
         func_00168fd8(ar->id);
         D_004f6280 = ar->id;
@@ -406,8 +406,8 @@ void YS__UNIT__ReadRequest(void) asm("YS__UNIT__ReadRequest");
 void func_001c8838(s32) asm("func_001c8838");
 void YS__MISSION__ReadRequest(void) asm("YS__MISSION__ReadRequest");
 /*TARGET 00169178*/
-void func_00169178(void) asm("func_00169178");
-void func_00169178(void) {
+void YS__AreaReadRequest(void) asm("YS__AreaReadRequest");
+void YS__AreaReadRequest(void) {
     func_00192260(D_0032bae0, 1040);
     YS__LIBRETTO__Read();
     func_001a3a50();
@@ -432,7 +432,7 @@ extern char D_0032bae0[] asm("D_0032bae0");
 void func_00192290(u8, s32) asm("func_00192290");
 void YS__WINDOW__Init(void) asm("YS__WINDOW__Init");
 void func_001b8348(void) asm("func_001b8348");
-void func_0016c750(u32) asm("func_0016c750");
+void YS__VM__Init(u32) asm("YS__VM__Init");
 void YS__TARGET__Init(void) asm("YS__TARGET__Init");
 void func_001b9230(void) asm("func_001b9230");
 void func_0017dec0(void) asm("func_0017dec0");
@@ -461,16 +461,16 @@ void YS__UNIT__ActivateAll(void) asm("YS__UNIT__ActivateAll");
 
 // 00149cb8: moved to src/harata/libdk/area.cpp
 
-void func_00169210(void) asm("func_00169210");
+void YS__AreaStart(void) asm("YS__AreaStart");
 // 00105b58: moved to src/common/region.cpp
 
 // 00149cb8: moved to src/harata/libdk/area.cpp
 
-void func_00169210(void) {
+void YS__AreaStart(void) {
     func_00192290(D_0032bae0[0], 2);
     YS__WINDOW__Init();
     func_001b8348();
-    func_0016c750(func_001050c8());
+    YS__VM__Init(func_001050c8());
     YS__TARGET__Init();
     func_001b9230();
     func_0017dec0();

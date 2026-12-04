@@ -113,7 +113,7 @@ static inline bool in_1_6(s32 a) { return a != 0 && a < 7; }
 
 extern "C" {
 
-void func_00143348(u8* p);  // 0x00143348: definition moved into src/anon/unit_00142c90.cpp
+void dk__Octree__findDrawObject(u8* p);  // 0x00143348: definition moved into src/anon/unit_00142c90.cpp
 
 // GS SCISSOR register value from x/y/w/h.
 void func_0014b950(u8* p, s16 x, s16 y, u16 w, u16 h);  // 0x0014b950: definition moved into src/anon/unit_0014b838.cpp

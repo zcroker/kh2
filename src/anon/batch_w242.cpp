@@ -13,7 +13,7 @@ void func_00199938(char*, char*) asm("_ZNK2YS13UNIT_DATA_OBJ6appearEPNS_10UNIT_G
 
 void func_0014a9a0(char* p, u32 n);  // 0x0014a9a0: definition moved into src/harata/libdk/fade.cpp
 
-void func_0016bf38(char* a, u32 a1, char* c);  // 0x0016bf38: definition moved into src/anon/unit_00169f98.cpp
+void YS__OBJ___OVR_set_unit_data(char* a, u32 a1, char* c);  // 0x0016bf38: definition moved into src/anon/unit_00169f98.cpp
 
 void func_00199f90(char* t, char* s);  // 0x00199f90: definition moved into src/anon/unit_00199688.cpp
 

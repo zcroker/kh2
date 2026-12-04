@@ -37,7 +37,7 @@ void func_001c0e60(Obj186*);
 f32 YS__DAMAGE__get_hitback(Msg186*);
 void func_00186378(Obj186*, Msg186*, f32);
 void YS__BTLOBJ__exec_damage_small_spot(Obj186*, Msg186*);
-void func_001863a8(Obj186*, Msg186*, f32);
+void YS__BTLOBJ__exec_damage_small(Obj186*, Msg186*, f32);
 void YS__DAMAGE__get_blow(Msg186*, f32*, f32*);
 void YS__BTLOBJ__exec_damage_blow(Obj186*, Msg186*, s32, s32, f32, f32);
 void func_00186948(Obj186*, Msg186*);

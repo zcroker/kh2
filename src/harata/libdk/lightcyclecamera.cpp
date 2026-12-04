@@ -21,7 +21,7 @@ void func_0015a158(u32, O159070*);
 void func_0015a528(O159070*);
 void dk__ObjCamera__cancelSubjective(f32);
 
-void func_00159070(O159070* o) {
+void dk__ReactionCamera__update(O159070* o) {
     if (YS__OBJ__can_control(o->c) || !D_0034a9f0.is_exist()) {
         dk::LightCycleCamera::create();
     } else {

@@ -9,5 +9,5 @@ extern "C" {
 R171* u_tail4(u32, u32, u32, u32) asm("_Z15YS__OBJ__attachjjjj");
 
 // Creates an entry via u_tail4 and, when a->p10 is set, fills its fields 0xc/0x10/0x14.
-void func_00171c60(A171* a);  // 0x00171c60: definition moved into src/anon/unit_00170f58.cpp
+void YS__trap_obj_attach(A171* a);  // 0x00171c60: definition moved into src/anon/unit_00170f58.cpp
 }

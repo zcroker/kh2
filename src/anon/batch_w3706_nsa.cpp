@@ -64,7 +64,7 @@ struct O2d31b0 {
 };
 extern void* D_00361f60;
 extern f32 D_00349e10;
-void func_0016a9a0(O2d31b0*);
+void YS__OBJ___OVR_exec(O2d31b0*);
 void o2d31b0_set(void*, u32, s32) asm("_Z14Ti__LFlag__setjjjj");
 s32 o2d31b0_is_attach(O2d31b0*) asm("_ZN2YS3OBJ9is_attachEv");
 V2d31b0* Ti__MGOarashi__get_camera_movement(void*);

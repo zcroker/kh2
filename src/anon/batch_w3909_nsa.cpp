@@ -16,7 +16,7 @@ struct W3909Node { u8 pad[0x30]; W3909V v; u8 pad2[0x30]; u64 lo:34; u64 f:1; u6
     u32 getF() { return f; }
 };
 void func_00144490(W3909Box*, f32, f32, f32, f32, f32, f32);
-s32 func_00163898(void*, u16, W3909V*, W3909Box*, W3909V*, W3909Node*);
+s32 dk__OctCollFile__collideWithWorld(void*, u16, W3909V*, W3909Box*, W3909V*, W3909Node*);
 void func_00164578(void* ctx, W3909Node* n, W3909V* v, u16 k, s32* cnt, W3909V t, f32 r);  // 0x00164578: definition moved into src/anon/unit_00164578.cpp
 
 }

@@ -71,7 +71,7 @@ u32 dk__BGSE__getBackGroundSeBank(void);
 u32 SOUND__createPolygonSe(u32, u32, u32);
 extern s32 D_0034a400;
 extern u32 D_0034a408[];
-void func_0014ed28(u32 a, u32 b);  // 0x0014ed28: definition moved into src/anon/unit_0014ecb8.cpp
+void dk__POLYGONSE__createSe(u32 a, u32 b);  // 0x0014ed28: definition moved into src/anon/unit_0014ecb8.cpp
 
 // --- 00152508
 u32 func_0013d7e0(void);
@@ -81,7 +81,7 @@ void func_00152508(u8* p, u32 a, u32 b, u32 c, u32 d);  // 0x00152508: definitio
 
 // --- 00157160
 u8* func_0017df58(u32);
-void func_001574a0(u32);
+void dk__GAUGE_PLAYER__checkSummonFaceTask(u32);
 void func_001024a8(u8*);
 // 00157160: moved to src/anon/unit_00153ea0.cpp
 void func_00157160(u8* p);
@@ -90,7 +90,7 @@ void func_00157160(u8* p);
 // Clear the group's bit in the hidden-group mask and refresh.
 void func_00143060(void);
 void func_001538d8(u8);
-void func_0015c4a0(u32);
+void dk__ObjEntry__hide(u32);
 void ryj__PAX__kill_group(void*, u32);
 extern u64 D_0034c710;
 extern u8 D_0034c70c;

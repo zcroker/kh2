@@ -231,7 +231,7 @@ extern f32 D_00349e10 asm("D_00349e10");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 void fmatrix_set_identity(QMat*) asm("fmatrix_set_identity");
 QMat* func_0011b720(QMat*, f32) asm("func_0011b720");
-QWord func_0016be98(u32) asm("func_0016be98");
+QWord YS__OBJ__get_center_pos(u32) asm("YS__OBJ__get_center_pos");
 s32 YS__PRIZEEFFECT__phase_get(u8* o) asm("YS__PRIZEEFFECT__phase_get");
 s32 YS__PRIZEEFFECT__phase_get(u8* o) {
     f32 t = *(f32*)(o + 64) - D_00349e10;
@@ -245,7 +245,7 @@ s32 YS__PRIZEEFFECT__phase_get(u8* o) {
     m = *func_0011b720(&m, s < D_01d498c4 ? s : D_01d498c4);
     *(QWord*)(o + 48) = MulV(m, *(QWord*)(o + 48));
     *(f32*)(o + 60) = w;
-    *(QWord*)o = Add(Scale(*(QWord*)(o + 48), w * r), func_0016be98(*(u32*)(o + 72)));
+    *(QWord*)o = Add(Scale(*(QWord*)(o + 48), w * r), YS__OBJ__get_center_pos(*(u32*)(o + 72)));
     *(u8*)(o + 22) = (s32)(r * 255.0f);
     return 1;
 }
@@ -311,7 +311,7 @@ extern f32 D_00349e10 asm("D_00349e10");
 extern f32 D_01d498c0 asm("D_01d498c0");
 void fmatrix_set_identity(QM1577*) asm("fmatrix_set_identity");
 QM1577* func_0011b720(QM1577*, f32) asm("func_0011b720");
-QV1577 func_0016be98(u32) asm("func_0016be98");
+QV1577 YS__OBJ__get_center_pos(u32) asm("YS__OBJ__get_center_pos");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 s32 YS__PRIZEEFFECT__phase_al_get(Obj1c7720* p) asm("YS__PRIZEEFFECT__phase_al_get");
 s32 YS__PRIZEEFFECT__phase_al_get(Obj1c7720* p) {
@@ -326,7 +326,7 @@ s32 YS__PRIZEEFFECT__phase_al_get(Obj1c7720* p) {
     *pm = *func_0011b720(&m, a);
     p->v30 = m * p->v30;
     p->v30.w = w;
-    p->pos = p->v30 * (w * t) + func_0016be98(p->p48);
+    p->pos = p->v30 * (w * t) + YS__OBJ__get_center_pos(p->p48);
     p->b16 = (s32)(t * 255.0f);
     return 1;
 }
@@ -417,7 +417,7 @@ static inline f32 Normalize(Vq& d) {
     return len;
 }
 struct Homing { Vq pos; void (*step)(void); u8 pad20[28]; Vq dir; f32 speed; u32 pad68; u32 target; u32* owner; };
-Vq func_0016be98(u32) asm("func_0016be98");
+Vq YS__OBJ__get_center_pos(u32) asm("YS__OBJ__get_center_pos");
 void sound_create_se_at_pos(u32, Vq*) asm("sound_create_se_at_pos");
 void func_001c7700(void) asm("func_001c7700");
 void func_001c78e0(void) asm("func_001c78e0");
@@ -425,7 +425,7 @@ void YS__PRIZEEFFECT__get(Homing* h, u32 target, s32 mode) asm("YS__PRIZEEFFECT_
 void YS__PRIZEEFFECT__get(Homing* h, u32 target, s32 mode) {
     h->target = target;
     Vq v;
-    v = func_0016be98(target);
+    v = YS__OBJ__get_center_pos(target);
     h->dir = h->pos - v;
     h->dir.w = Normalize(h->dir);
     switch (mode) {

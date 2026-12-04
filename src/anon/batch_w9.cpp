@@ -84,7 +84,7 @@ void bc_make(void);  // 0x0015a8a0: definition moved into src/anon/unit_0015a810
 void YS__CACHE_BUFF__heap_free(u32 a);  // 0x0016fb00: definition moved into src/anon/unit_0016e8f8.cpp
 
 struct Args171690 { u32* obj; f32 f; u32 flag; };
-void func_00171690(Args171690* p);  // 0x00171690: definition moved into src/anon/unit_00170f58.cpp
+void YS__trap_obj_move_to_space(Args171690* p);  // 0x00171690: definition moved into src/anon/unit_00170f58.cpp
 
 void trap_obj_search_by_part(u32* v);  // 0x00172c08: definition moved into src/anon/unit_00171e58.cpp
 
@@ -164,6 +164,6 @@ void func_003197f8(u8* p);  // 0x003197f8: definition moved into src/anon/unit_0
 void func_0031e068(u8* p);  // 0x0031e068: definition moved into src/anon/unit_0031b9e0.cpp
 }
 
-void wtarget_0016b070(u32 a0, u32 a1, u32, u32);  // 0x0016b070: definition moved into src/anon/unit_00169f98.cpp
+void YS__OBJ__set_xyzrot(u32 a0, u32 a1, u32, u32);  // 0x0016b070: definition moved into src/anon/unit_00169f98.cpp
 
 // 001d3350: moved to src/anon/unit_001d30b0.cpp

@@ -72,13 +72,13 @@ void func_00234570(s32, s32);
 void Tz__CmSave__CtrlChkDataSize(void);  // 0x0025bbe0: definition moved into src/anon/unit_002588e8.cpp
 
 extern u8* D_00361f60;
-void func_0016a9a0(void);
+void YS__OBJ___OVR_exec(void);
 QM* Ti__MGHachimitsu__get_current_center_matrix(u8*);
 void Ti__MGObj__set_matrix_2(u8*, QM*);
 void fmatrix_set_identity(QM*);
 void func_0011b7b0(QM*, u8*);
 void func_0016ace0(u8*, QV*);
-void func_0016b070(u8*, u8*);
+void YS__OBJ__set_xyzrot(u8*, u8*);
 void Ti__MGHachimitsu__calc_player_matrix(f32, QM*, u8*, u8*);
 void Ti__MGObj__set_matrix(u8*, QM*);
 

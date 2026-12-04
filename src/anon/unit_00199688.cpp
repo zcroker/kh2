@@ -95,7 +95,7 @@ s32 YS__UNIT_GROUP__init_appear_sub(W1767D* p) {
 // 00199890 (from src/anon/batch_wcx.cpp)
 namespace n00199890 {
 f32 func_0017ce10(f32) asm("func_0017ce10");
-u8* func_0016f000(u32, u32, f32) asm("func_0016f000");
+u8* YS__OBJENTRY__Appear(u32, u32, f32) asm("YS__OBJENTRY__Appear");
 s32 YS__UNIT_GROUP__get_level_cost(u8*) asm("YS__UNIT_GROUP__get_level_cost");
 void YS__HISTORY__set(u8*, u16) asm("YS__HISTORY__set");
 extern u8 D_0034f250[] asm("D_0034f250");
@@ -104,7 +104,7 @@ u8* YS__UNIT_DATA_OBJ__appear(u8* p, u32 a, u32 b) asm("YS__UNIT_DATA_OBJ__appea
 u8* YS__UNIT_DATA_OBJ__appear(u8* p, u32 a, u32 b)
 {
     f32 r = func_0017ce10(3.14159274f - *(f32*)(p + 20));
-    u8* o = func_0016f000(*(u32*)p, b, r);
+    u8* o = YS__OBJENTRY__Appear(*(u32*)p, b, r);
     if (o) {
         (*(Fn56*)(*(u8**)o + 56))(o, a, p);
         if (YS__UNIT_GROUP__get_level_cost(p)) YS__HISTORY__set(D_0034f250, *(u16*)(p + 30));
@@ -619,7 +619,7 @@ struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c, f32 d) { x = a; y = 
 extern void* D_0034e948 asm("D_0034e948");
 V4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void YS__OBJ__get_dir(V4*, void*) asm("YS__OBJ__get_dir");
-void func_0015b1b0(u8, u8, u8) asm("func_0015b1b0");
+void dk__BILLBOARD__DrawGuide(u8, u8, u8) asm("dk__BILLBOARD__DrawGuide");
 void func_0015b268(f32, s32) asm("func_0015b268");
 s32 func_001967f0(u8, u8, s32) asm("func_001967f0");
 static inline f32 vnorm(V4* v) {
@@ -642,7 +642,7 @@ s32 YS__UNIT_GROUP__jump_area(void* self, u8* ids, f32* pos, u8 flag, u8 arg) {
     f32 dot;
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvmul.xyz $vf1, $vf1, $vf2\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tqmfc2 $8, $vf1\n\tmtc1 $8, %0" : "=f"(dot) : "r"(&v), "r"(&w) : "$8", "memory");
     if (dot >= z) {
-        if (flag) func_0015b1b0(ids[1], ids[0], arg);
+        if (flag) dk__BILLBOARD__DrawGuide(ids[1], ids[0], arg);
         else func_0015b268(6.0f, func_001967f0(ids[0], ids[1], 0));
         return 1;
     }
@@ -1209,7 +1209,7 @@ void YS__UNIT_GROUP__activate(u32 a0, u32 a1) {
     u32 t6 = *(u32*)(a1 + 0x6c);
     u32 t7 = *(u8*)(t6 + 0x2e);
     if (t7 != 0) {
-        if (func_0015f718(t7 - 1) == 0) {
+        if (dk__Map__isOnGroup(t7 - 1) == 0) {
             u32 t7b = *(u32*)(s0 + 0x6c);
             func_0015ee90(*(u8*)(t7b + 0x2e) - 1);
         }
@@ -1218,7 +1218,7 @@ void YS__UNIT_GROUP__activate(u32 a0, u32 a1) {
 
     t7 = *(u8*)(t6 + 0x2f);
     if (t7 != 0) {
-        if (func_0015f718(t7 - 1) != 0) {
+        if (dk__Map__isOnGroup(t7 - 1) != 0) {
             u32 t7b = *(u32*)(s0 + 0x6c);
             func_0015ee10(*(u8*)(t7b + 0x2f) - 1);
             return;

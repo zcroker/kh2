@@ -15,7 +15,7 @@ u32 func_00148a08(u32, u32, u32, u32);
 u32 dk__INFO_BASE__update(u32, u32, u32, u32);
 extern "C" u32 YS_OBJ_get_entry_id(u32, u32, u32, u32) asm("_ZN2YS3OBJ12get_entry_idEv");
 extern "C" u32 YS_OBJ_get_part_num(u32, u32, u32, u32) asm("_ZN2YS3OBJ12get_part_numEv");
-u32 func_0016a950(u32, u32, u32, u32);
+u32 YS__OBJ__exec_vm(u32, u32, u32, u32);
 extern "C" u32 YS_OBJ_set_pos(u32, u32, u32, u32) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 extern "C" u32 YS_OBJ_change_action(u32, u32, u32, u32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 u32 YS__OBJ__get_target_pos(u32, u32, u32, u32);
@@ -108,7 +108,7 @@ u32 func_0016b0a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016b0a0: definition mo
 
 u32 YS__OBJ___OVR_check_leave(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016b638: definition moved into src/anon/unit_00169f98.cpp
 
-u32 func_00170570(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00170570: definition moved into src/anon/unit_0016e8f8.cpp
+u32 YS__CACHE_BUFF__ReadRequestPack(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00170570: definition moved into src/anon/unit_0016e8f8.cpp
 
 u32 func_00171090(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00171090: definition moved into src/anon/unit_00170f58.cpp
 

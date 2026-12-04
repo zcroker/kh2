@@ -313,7 +313,7 @@ void YS__NPC__set_option_flag(void*, s32);
 void YS__NPC__set_time_param(void*, s32);
 s32 func_0018b1b8(void*);
 void YS__NPC__end_rtn_action(void*);
-V3_2e3* func_0018c240(void*);
+V3_2e3* YS__NPC__get_rtn_action(void*);
 FV2e3 YS__NPC__get_rtn_action_dir(void*);
 void* YS__UNIT_GROUP__Search(s32);
 void func_002cb7a0(void*, s32, FV2e3*);
@@ -398,7 +398,7 @@ static void trap_2e3750(BD_VALUE* bd) {
 }
 
 static void trap_2e3770(BD_VALUE* bd) {
-    V3_2e3* r = func_0018c240(TOBJ(bd));
+    V3_2e3* r = YS__NPC__get_rtn_action(TOBJ(bd));
     s_v3 = *r;
     bd[0].p = &s_v3;
 }

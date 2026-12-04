@@ -15,7 +15,7 @@ static inline Node* nextOf(Node* p) { return p ? p->next : D_01c6ced0.head; }
 extern void* D_0034e948;
 V4* YS__OBJ__get_pos(void*);
 void YS__OBJ__get_dir(V4*, void*);
-void func_0015b1b0(u8, u8, u8);
+void dk__BILLBOARD__DrawGuide(u8, u8, u8);
 void func_0015b268(f32, s32);
 s32 func_001967f0(u8, u8, s32);
 static inline f32 vnorm(V4* v) {

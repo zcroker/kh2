@@ -203,7 +203,7 @@ void func_00178220(void) {
 namespace q7 {
 void func_001781e8(void*) asm("func_001781e8");
 void func_001dc920(void*) asm("func_001dc920");
-void func_00175928(void*) asm("func_00175928");
+void YS__PARTY___OVR_leave_req(void*) asm("YS__PARTY___OVR_leave_req");
 extern void* D_0034e948 asm("D_0034e948");
 
 void YS__PLAYER___OVR_leave_req(void*, u32, u32, u32) asm("_Z26YS__PLAYER___OVR_leave_reqjjjj");
@@ -216,7 +216,7 @@ void YS__PLAYER___OVR_leave_req(void* a0, u32, u32, u32) {
         func_001dc920(e);
         *(void**)(p + 0xb60) = 0;
     }
-    func_00175928(p);
+    YS__PARTY___OVR_leave_req(p);
 }
 }  // namespace q7
 
@@ -799,7 +799,7 @@ s32 YS__PARTY__reset_combo(u8*) asm("YS__PARTY__reset_combo");
 s32 YS__PLAYER__ability_lkdash(u8*) asm("YS__PLAYER__ability_lkdash");
 s32 YS__PLAYER__ability_glide(u8*) asm("YS__PLAYER__ability_glide");
 s32 YS__PLAYER__ability_attack(u8*, s32) asm("YS__PLAYER__ability_attack");
-s32 func_001790c0(u8*) asm("func_001790c0");
+s32 YS__PLAYER___OVR_ability_2(u8*) asm("YS__PLAYER___OVR_ability_2");
 s32 YS__PLAYER__ability_dodgeroll(u8*) asm("YS__PLAYER__ability_dodgeroll");
 s32 YS__PLAYER__ability_airslide(u8*) asm("YS__PLAYER__ability_airslide");
 
@@ -819,8 +819,8 @@ s32 func_00178eb0(u8* o) {
     if (Moving(o)) YS__PARTY__reset_combo(o);
     s32 r = 0;
     if (YS__PLAYER__ability_lkdash(o) || YS__PLAYER__ability_glide(o) || YS__PLAYER__ability_attack(o, 37) || YS__PLAYER__ability_attack(o, 12) ||
-        YS__PLAYER__ability_attack(o, 38) || (*(f32*)(o + 28) == 0.0f && func_001790c0(o)) || YS__PLAYER__ability_dodgeroll(o) ||
-        YS__PLAYER__ability_airslide(o) || func_001790c0(o))
+        YS__PLAYER__ability_attack(o, 38) || (*(f32*)(o + 28) == 0.0f && YS__PLAYER___OVR_ability_2(o)) || YS__PLAYER__ability_dodgeroll(o) ||
+        YS__PLAYER__ability_airslide(o) || YS__PLAYER___OVR_ability_2(o))
         r = 1;
     return r;
 }
@@ -877,7 +877,7 @@ s32 YS__PARTYATTACK__is_active(u8*, u8*) asm("YS__PARTYATTACK__is_active");
 s32 YS__OBJ__can_control(u8*) asm("YS__OBJ__can_control");  // vtable_call_slot64_flags
 void YS__PARTY__partyattack(u8*, u8*, u32) asm("YS__PARTY__partyattack");
 
-s32 func_001790c0(u8* a0) {
+s32 YS__PLAYER___OVR_ability_2(u8* a0) {
     u8* v = func_00176fb0(a0, 11);
     if (v && YS__PARTYATTACK__is_active(v, a0) && YS__OBJ__can_control(a0)) {
         YS__PARTY__partyattack(a0, v, *(u32*)(a0 + 2880) + 4);
@@ -1818,11 +1818,11 @@ typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 func_00140dc0(...) asm("func_00140dc0");
 extern "C" u32 func_001410b8(...) asm("func_001410b8");
 u32 func_00141080(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00141080");
-extern "C" u32 func_00175bb8(...) asm("func_00175bb8");
+extern "C" u32 YS__PARTY___OVR_is_wish_dir(...) asm("YS__PARTY___OVR_is_wish_dir");
 
 u32 YS__PLAYER___OVR_is_wish_dir(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r2 = ((u32(*)())func_00175bb8)();
+    r2 = ((u32(*)())YS__PARTY___OVR_is_wish_dir)();
     r15 = 0u;
     if (r2 != 0u) {
         r2 = ((u32(*)())func_00141080)();

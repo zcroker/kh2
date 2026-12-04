@@ -16,11 +16,11 @@ s32 D_0034ec60 = -1;
 // 0017eb68 (src/anon/batch_w7.cpp)
 namespace g1 {
 void func_00180ce0(u32) asm("func_00180ce0");
-u8 func_0017ee68(u32) asm("func_0017ee68");
+u8 YS__MOTION__dtor(u32) asm("YS__MOTION__dtor");
 
 u32 func_0017eb68(u32 a0) {
     func_00180ce0(a0);
-    return func_0017ee68(a0);
+    return YS__MOTION__dtor(a0);
 }
 }  // namespace g1
 
@@ -30,11 +30,11 @@ typedef void (*VFn)(void*);
 typedef void (*VF3)(void*, u32, u32);
 typedef u32 (*VR3)(void*, u32, u32);
 void func_00180ce0(void*) asm("func_00180ce0");
-u8 func_0017ee68(void*) asm("func_0017ee68");
+u8 YS__MOTION__dtor(void*) asm("YS__MOTION__dtor");
 
 u32 func_0017eb98(void* p) {
     func_00180ce0(p);
-    return func_0017ee68(p);
+    return YS__MOTION__dtor(p);
 }
 }  // namespace g2
 
@@ -243,7 +243,7 @@ extern void (**D_0032b914)();
 void* func_001050c8(void) asm("func_001050c8");
 void kn__Motion__destroyMotionContext(u32, void*, u32) asm("kn__Motion__destroyMotionContext");
 
-void func_0017ee68(u8* t) {
+void YS__MOTION__dtor(u8* t) {
     u32 s = *(u32*)(*(u8**)(t + 8) + 1648);
     if (*(u32*)(t + 208)) {
         kn__Motion__destroyMotionContext(s, func_001050c8(), *(u32*)(t + 208));
@@ -608,7 +608,7 @@ typedef void (*VCall4)(Obj*, u32);
 u32 YS__MOTION__start_2(...) asm("YS__MOTION__start_2");
 void YS__MOTION__clear_queue(u32) asm("YS__MOTION__clear_queue");
 u32 YS__MOTION__is_change(u32, u32) asm("YS__MOTION__is_change");
-f32 func_00180448(u32, u32, f32, f32) asm("func_00180448");
+f32 YS__MOTION__walk_to_run(u32, u32, f32, f32) asm("YS__MOTION__walk_to_run");
 typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
@@ -668,7 +668,7 @@ void func_0017f540(u32 a0, u32 a1, f32 a2, f32 a3) {
     u32 v0 = YS__MOTION__is_change(s0, s1);
 
     if (v0 != 0) {
-        f32 f0 = func_00180448(s0, s1, f21, f20);
+        f32 f0 = YS__MOTION__walk_to_run(s0, s1, f21, f20);
         ((u32(*)(u32, u32, f32, f32))YS__MOTION__start_2)(s0, s1, f21, f0);
     }
 }
@@ -959,7 +959,7 @@ W1638Mtx& W1638_rotateY(W1638Mtx*, f32) asm("_ZN2kn7FMatrix7rotateYEf");
 u32 W1638_get_allocator(void) asm("_ZN4AREA12GetAllocatorEv");
 u32 W1638_copy_pose(u32, u32) asm("_Z13func_00127a88Pv");
 void W1638_matrix_swap(u32) asm("_ZN2kn8ModelObj10matrixSwapEv");
-void func_0017ee68(W1638Motion*) asm("func_0017ee68");
+void YS__MOTION__dtor(W1638Motion*) asm("YS__MOTION__dtor");
 void func_0017fff8(W1638Motion*) asm("func_0017fff8");
 void func_0017fdf8(W1638Motion*) asm("func_0017fdf8");
 void YS__MOTION__make_ik_adjust(W1638Motion*, W1638Node*) asm("YS__MOTION__make_ik_adjust");
@@ -972,7 +972,7 @@ void func_00180e28(W1638Motion*) asm("func_00180e28");
 void YS__MOTION__exec(W1638Motion* m) {
     u32 model = *(u32*)(m->obj + 0x670);
     if (m->fstop) {
-        func_0017ee68(m);
+        YS__MOTION__dtor(m);
         if (m->has_hold()) {
             W1638Mtx mtx;
             W1638Node nodes[16];
@@ -1264,7 +1264,7 @@ static inline void vaddto46(Vq& a, const Vq& b) {
 }
 void operator delete[](void*) asm("func_00106450");
 void kn__ModelObj__setStealth(u8* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__setStealthjjjj");
-void wtarget_00160de0(u32 id, u32, u32, u32) asm("_Z16wtarget_00160de0jjjj");
+void dk__BgObj__hideGroup(u32 id, u32, u32, u32) asm("_Z20dk__BgObj__hideGroupjjjj");
 u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) asm("_Z17YS__AREAINFO__Getjjjj");
 void wtarget_001e0750(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001e0750jjjj");
 void Tz__MultiSeq__dtor(u8* p, u32, u32, u32) asm("_Z18Tz__MultiSeq__dtorjjjj");

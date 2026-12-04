@@ -78,7 +78,7 @@ extern u8 D_0032bae2;
 void YS__UNIT__Entry(s32, s32);
 u64 __udivdi3(u64, u64);
 u8* bar_find_nth(s32, s32, s32);
-void func_00182a78(s32);
+void YS__UNIT__EntryScript(s32);
 void YS__AREADATA__SETINDEX__signal_hook(void);
 s32 func_001a8bd0(s32);
 void func_001a8d40(s32, s32);

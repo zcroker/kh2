@@ -305,7 +305,7 @@ u32 func_00152100(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00152100: definition mo
 u32 func_001524e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001524e8: definition moved into src/anon/unit_0014ecb8.cpp
 
 
-u32 func_00166cf0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00166cf0: definition moved into src/anon/unit_001664c0.cpp
+u32 dk__GAUGE_STATUS__isDead(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00166cf0: definition moved into src/anon/unit_001664c0.cpp
 
 // 0016cbc8: moved to src/anon/unit_0016c770.cpp
 

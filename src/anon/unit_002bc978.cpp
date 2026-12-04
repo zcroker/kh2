@@ -921,7 +921,7 @@ s32 func_002b8ac0(u8*) asm("func_002b8ac0");
 extern u8* D_003617ec asm("D_003617ec");
 extern u8* D_003617f0 asm("D_003617f0");
 extern u8 D_003617f8 asm("D_003617f8");
-void func_00168410(u8*, u8*, u32, s32, void*, s32) asm("func_00168410");
+void YS__FILE__ReadBack_2(u8*, u8*, u32, s32, void*, s32) asm("YS__FILE__ReadBack_2");
 void func_002bd838(void) asm("func_002bd838");
 void func_002bd870(void) asm("func_002bd870");
 void func_002bd870(void) {
@@ -929,7 +929,7 @@ void func_002bd870(void) {
     if (D_003617f8) return;
     u8* p = D_003617f0;
     if (!p) return;
-    func_00168410(p, D_003617ec, *(u32*)(D_003617ec + 0x4802c), 16, (void*)func_002bd838, 0);
+    YS__FILE__ReadBack_2(p, D_003617ec, *(u32*)(D_003617ec + 0x4802c), 16, (void*)func_002bd838, 0);
     D_003617f8 = 1;
 }
 }  // namespace n002bd870

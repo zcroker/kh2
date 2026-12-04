@@ -58,7 +58,7 @@ void func_00170c00(void*) asm("func_00170c00");
 s32 func_00105140(const char*, s32) asm("func_00105140");
 void func_002fee78(char*, const char*, ...) asm("func_002fee78");
 s32 func_001688c8(const char*) asm("func_001688c8");
-void* func_00170b30(s32) asm("func_00170b30");  // alloc_align128
+void* YS__CACHE_BUFF__FixAlloc(s32) asm("YS__CACHE_BUFF__FixAlloc");  // alloc_align128
 void YS__FILE__ReadBarBack(const char*, void*, s32, s32) asm("YS__FILE__ReadBarBack");
 
 // Load a named file into a 2 KB-aligned buffer unless it is already loaded.
@@ -68,7 +68,7 @@ void YS__AREADATA__Init(const char* name) {
     if (func_001051a0(&D_01c60530, name)) return;
     if (D_0034ecf4) func_00170c00(D_0034ecf4);
     func_002fee78(buf, D_0036c7b8, func_00105140(name, 0));
-    D_0034ecf4 = func_00170b30((func_001688c8(buf) + 2047) & ~2047);  // alloc_align128
+    D_0034ecf4 = YS__CACHE_BUFF__FixAlloc((func_001688c8(buf) + 2047) & ~2047);  // alloc_align128
     YS__FILE__ReadBarBack(buf, D_0034ecf4, 0, 0);
     D_01c60530 = *(const Name10*)name;
 }
@@ -240,7 +240,7 @@ extern u8 D_0032bae2 asm("D_0032bae2");
 void YS__UNIT__Entry(s32, s32) asm("YS__UNIT__Entry");
 u64 __udivdi3(u64, u64) asm("__udivdi3");
 u8* bar_find_nth(s32, s32, s32) asm("bar_find_nth");
-void func_00182a78(s32) asm("func_00182a78");
+void YS__UNIT__EntryScript(s32) asm("YS__UNIT__EntryScript");
 void YS__AREADATA__SETINDEX__signal_hook(void) asm("YS__AREADATA__SETINDEX__signal_hook");
 s32 func_001a8bd0(s32) asm("func_001a8bd0");
 void func_001a8d40(s32, s32) asm("func_001a8d40");
@@ -298,7 +298,7 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
         break;
     case 10: {
         u8* p = bar_find_nth(D_0034ecf4, -1, code->arg[0]);
-        if (p && *(s32*)(p + 8)) func_00182a78(*(s32*)(p + 8));
+        if (p && *(s32*)(p + 8)) YS__UNIT__EntryScript(*(s32*)(p + 8));
         break;
     }
     case 11:

@@ -78,11 +78,11 @@ u32 YS__OBJENTRY__make_mdlx_path(u32, u32);
 u32 YS__OBJENTRY__make_apdx_path(u32, u32);
 u32 YS__OBJENTRY__make_mset_path(u32, u32, u32);
 s32 func_00170978(u32);
-s32 func_0016f6f8(u32);  // check_flag_4000_type
-s32 func_0016f770(u32);  // in_id_special_range
-s32 func_0016f460(u32);
+s32 YS__OBJENTRY__IsActor(u32);  // check_flag_4000_type
+s32 YS__OBJENTRY__AllocFriendPriority(u32);  // in_id_special_range
+s32 YS__OBJENTRY__is_exist_mset(u32);
 void func_0031e328(void*, Node0017*);
-void func_00170188(Node0017*);
+void YS__CACHE_BUFF__Link(Node0017*);
 
 // 0013a368: moved to src/harata/libdk/field2dd.cpp
 
@@ -98,12 +98,12 @@ static inline bool Expired0017(Node0017* p) { return !(p->val < 10000); }
 static inline Node0017* Step0017(Node0017* c)
 {
     Node0017* n = c->next;
-    func_00170188(c);
+    YS__CACHE_BUFF__Link(c);
     return n;
 }
 
 // Moves nodes whose value reached 10000 to the pending queue, then processes them.
-void func_001705a8(void);  // 0x001705a8: definition moved into src/anon/unit_0016e8f8.cpp
+void YS__CACHE_BUFF__clearLink(void);  // 0x001705a8: definition moved into src/anon/unit_0016e8f8.cpp
 
 static inline bool Reacts0017(u8* a1) { return (*(u32*)(*(u8**)(a1 + 12) + 8) & 2) || (*(u32*)(a1 + 352) & 0x40); }
 

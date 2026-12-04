@@ -38,7 +38,7 @@ void func_00166968(u8* p, u8 b, u16 c, u32 d, u16 e, u16 g, s16 h, s16 i);  // 0
 struct E168 { u16 id; u16 pad; s32 val; u32 x, y; };
 struct T168 { u32 f0; s32 count; u32 f8, fc; E168 e[1]; };
 // Counts entries matching (id, val); id -1 matches any id.
-void func_00168ad8(T168* t, s32* out, s32 id, s32 v);  // 0x00168ad8: definition moved into src/anon/unit_00168aa0.cpp
+void YS__BINARC__get_file_num(T168* t, s32* out, s32 id, s32 v);  // 0x00168ad8: definition moved into src/anon/unit_00168aa0.cpp
 
 u8* YS__OBJ__Each(u8*);
 u32 func_0016a020(u8*);

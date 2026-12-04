@@ -207,7 +207,7 @@ bool IsFMSecretMovie(void) asm("_ZN2YS13BATTLE_REPORT15IsFMSecretMovieEv");
 // 0x001d98a0 IsFMSecretMovie: definition moved into src/anon/unit_001d7458.cpp
 
 f32 func_002f8ad0(f32, f32);
-u8* func_0016f000(u32, FV*, f32);
+u8* YS__OBJENTRY__Appear(u32, FV*, f32);
 void func_0016c018(u8*, s32, u32);
 extern u32 D_003638d0;
 extern f32 D_00352ad0;

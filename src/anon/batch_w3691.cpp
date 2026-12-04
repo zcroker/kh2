@@ -37,7 +37,7 @@ static inline void Area_init(Area* a, u32 v)
 void YS__JUMPER__exec(Jumper*, s32);
 void dk__Vsync__initGameSpeed(void);
 void func_00109140(void);
-void func_00169030(void*);
+void YS__AreaInit(void*);
 s32 func_00105310(Area*, Jumper*);
 void func_0016fa98(s32, u32);
 void AREA__CreateAllocator(s32, s32);
@@ -61,7 +61,7 @@ void dk__Monochrome__init(void);
 void func_00149c08(void);
 s32 func_0013a9f8(void);
 void ryj__PAX__ReadRequest(s32);
-void func_00169178(void);
+void YS__AreaReadRequest(void);
 void func_00170888(void*);
 void dk__BGSE__playBackGroundSe(void);
 void dk__BGM__areaRead(void*);

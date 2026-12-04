@@ -69,16 +69,16 @@ void func_001610c0(void) {
 
 namespace w64 {
 extern u8* D_004f3b38 asm("D_004f3b38");
-void func_00160488(u8*, u8, u8, u8) asm("func_00160488");
+void dk__BgObj__setColor(u8*, u8, u8, u8) asm("dk__BgObj__setColor");
 static inline u8* next_611a8(u8* n) {
     if (!n) return D_004f3b38;
     return *(u8**)(n + 128);
 }
-// Applies func_00160488 to every node of the list.
-void func_001611a8(u8 a, u8 b, u8 c) asm("func_001611a8");
-void func_001611a8(u8 a, u8 b, u8 c) {
+// Applies dk__BgObj__setColor to every node of the list.
+void dk__BgObj__setColorAll(u8 a, u8 b, u8 c) asm("dk__BgObj__setColorAll");
+void dk__BgObj__setColorAll(u8 a, u8 b, u8 c) {
     u8* n = 0;
-    while ((n = next_611a8(n))) func_00160488(n, a, b, c);
+    while ((n = next_611a8(n))) dk__BgObj__setColor(n, a, b, c);
 }
 }
 
@@ -97,8 +97,8 @@ static inline Node161248* next161248(Node161248* n) {
     if (!n) return D_004f3b38;
     return n->next;
 }
-void func_00161248(f32 x, u32 a) asm("func_00161248");
-void func_00161248(f32 x, u32 a) {
+void dk__BgObj__setAnimationSpeedRatioAll(f32 x, u32 a) asm("dk__BgObj__setAnimationSpeedRatioAll");
+void dk__BgObj__setAnimationSpeedRatioAll(f32 x, u32 a) {
     Node161248* n = 0;
     while ((n = next161248(n)) != 0) func_00160940(n, a, x);
 }

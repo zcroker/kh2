@@ -112,7 +112,7 @@ extern "C" {
 // 00183768: moved to src/anon/unit_00183088.cpp
 
 u32 YS__ENEMY__Each(u32);
-void func_0016c568(u32, u32, f32);
+void YS__OBJ__stop(u32, u32, f32);
 
 // 00185e20: moved to src/anon/unit_00185d10.cpp
 void YS__ENEMY__StopStartAll(u32 a0);
@@ -206,7 +206,7 @@ void sa__EVENT__effect_read_set(u32 a0, u32 a1);  // 0x0022e1f8: definition move
 
 u32 sa__EVENT__checkStart(u16);
 u32* func_00227d10(s16);
-u32 func_0016f000(u32, void*, f32);
+u32 YS__OBJENTRY__Appear(u32, void*, f32);
 void func_00233280(u32);
 
 void sa__EVENT__set_seq_save_point(u8* p);  // 0x00233410: definition moved into src/anon/unit_00232f08.cpp
@@ -265,7 +265,7 @@ u32 se3d_node_is_playing(u8* p);  // 0x002bb510: definition moved into src/anon/
 
 void func_002edfd8(void*, void*);  // list_unlink_and_clear
 s32 func_002be5b8(void*);
-void func_0015f548(void);
+void dk__Map__drawAll(void);
 void YS__DARKNESS__Init(void);
 void func_002be9b0(void);
 

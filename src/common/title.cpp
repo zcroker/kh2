@@ -51,7 +51,7 @@ extern "C" {
 void func_0014df98(void);
 void func_0014e140(s32, s32, s32);
 void pad_lock_all(void);
-u32 func_00170b30(u32);
+u32 YS__CACHE_BUFF__FixAlloc(u32);
 Allocator* func_00106178(u32, u32);
 void func_00168548(const char*, s32, s32);
 s32 func_001688b8(void);
@@ -71,7 +71,7 @@ void Setup(TASK* t) {
     func_0014df98();
     func_0014e140(0, 0, 0);
     pad_lock_all();
-    D_0032b9cc = func_00106178(func_00170b30(0x400000), 0x400000);
+    D_0032b9cc = func_00106178(YS__CACHE_BUFF__FixAlloc(0x400000), 0x400000);
     func_00168548("ovl_title.x", 0, 0);
     while (func_001688b8()) func_00102448(t, 0);
     func_003058a0(2);

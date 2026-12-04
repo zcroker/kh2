@@ -16,7 +16,7 @@ void func_0014b5e8(u32, u32, u64);
 void func_001666d0(void*, u16, u32, u16, u16);
 Q16* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 u8* YS__PREF__Party(u16);
-u8* func_00170240(const char*, s32);
+u8* YS__CACHE_BUFF__SearchByName(const char*, s32);
 void func_00170e58(void);
 void YS__OBJ__get_path_movement(Q16*, u32);
 void dk__GAUGE__create(s32, void*);
@@ -124,14 +124,14 @@ u32 func_0014f068(f32* p);  // 0x0014f068: definition moved into src/anon/unit_0
 
 // 00167658: moved to src/anon/unit_00167358.cpp
 
-Q16* func_0016c508(Q16* out, u8* o);  // 0x0016c508: definition moved into src/anon/unit_00169f98.cpp
+Q16* YS__OBJ__get_subjective_camera_pos(Q16* out, u8* o);  // 0x0016c508: definition moved into src/anon/unit_00169f98.cpp
 
 static inline bool cache_header_full(u8* h) { return *(s32*)(h + 0x28) >= 10000; }
 u32 cache_buff_alloc(const char* name, s32 n);  // 0x001708f8: definition moved into src/anon/unit_0016e8f8.cpp
 
 void trap_obj_get_pos(u8** p);  // 0x00171418: definition moved into src/anon/unit_00170f58.cpp
 
-void func_00172890(u8** p);  // 0x00172890: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_get_path_movement(u8** p);  // 0x00172890: definition moved into src/anon/unit_00171e58.cpp
 
 // 0017dbb8: moved to src/yasui/libys/friend.cpp
 

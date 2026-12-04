@@ -9,7 +9,7 @@ void* createMemoryAllocator(void*, u32) asm("_ZN2kn15MemoryAllocator21createMemo
 void CACHE_BUFF_FixFree(void*) asm("_ZN2YS10CACHE_BUFF7FixFreeEPv");
 void ovl_functionCall(s32, void*) asm("_Z16wtarget_01f18014jjjj");
 extern "C" {
-void* func_00170b30(u32);
+void* YS__CACHE_BUFF__FixAlloc(u32);
 void MENU__CreateAllocator(s32, void*);
 void func_00168548(const char*, void (*)(void), s32);
 s32 FlushCache(s32);
@@ -31,7 +31,7 @@ Movie3638d0 D_003638d0;
 
 extern "C" void func_002ef6b0(void) {
     MENU_SetGameMode(5);
-    void* h = createMemoryAllocator(func_00170b30(0xa0000), 0xa0000);
+    void* h = createMemoryAllocator(YS__CACHE_BUFF__FixAlloc(0xa0000), 0xa0000);
     D_003638c4 = h;
     MENU__CreateAllocator(1, h);
     D_003638c0 = 0;

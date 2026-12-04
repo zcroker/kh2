@@ -29,7 +29,7 @@ s32 pax_search_id(void*, u64) asm("_ZN3ryj3PAX9search_idEy");
 W1623Vec* effect_pos(void*) asm("_ZN3ryj6EFFECT3posEv");
 W1623Vec* effect_angle(void*) asm("_ZN3ryj6EFFECT5angleEv");
 void* ryj__PAX__start(void*, s32, s32, s32, s32, s32);
-W1623Vec func_0016b478(f32, W1623Obj*, u32);
+W1623Vec YS__OBJ__get_bone_pos(f32, W1623Obj*, u32);
 W1623Vec* YS__OBJ__get_pos(W1623Obj*);
 s32 YS__BG__GetFootPrintPos(W1623Vec*, W1623Vec*, s32);
 W1623Vec YS__MATH__VectorToAngle(const W1623Vec&);

@@ -145,8 +145,8 @@ namespace n002b9c80 {
 typedef unsigned char u8;
 typedef signed int s32;
 s32 func_001688c8(void *) asm("func_001688c8");
-s32 func_00170b30(s32) asm("func_00170b30");
-void func_001682b8(void *, s32) asm("func_001682b8");
+s32 YS__CACHE_BUFF__FixAlloc(s32) asm("YS__CACHE_BUFF__FixAlloc");
+void YS__FILE__Read(void *, s32) asm("YS__FILE__Read");
 void SOUND__sebTransfer(s32, s32, s32) asm("SOUND__sebTransfer");
 void sound_wave_transfer(s32, s32, s32) asm("sound_wave_transfer");
 s32 ssl_transfer_pending_count(void) asm("ssl_transfer_pending_count");
@@ -165,9 +165,9 @@ void SOUND__initCommonSe(void)
   s32 buf;
   s32 p;
   size = func_001688c8(D_00374f30);
-  buf = func_00170b30((size + 0x83f) & (~0x7ff));
+  buf = YS__CACHE_BUFF__FixAlloc((size + 0x83f) & (~0x7ff));
   p = (buf + 0x3f) & (~0x3f);
-  func_001682b8(D_00374f30, p);
+  YS__FILE__Read(D_00374f30, p);
   SOUND__sebTransfer(2, p, size);
   while (ssl_transfer_pending_count())
   {
@@ -176,9 +176,9 @@ void SOUND__initCommonSe(void)
 
   func_00170c00(buf);
   size = func_001688c8(D_00374f40);
-  buf = func_00170b30((size + 0x83f) & (~0x7ff));
+  buf = YS__CACHE_BUFF__FixAlloc((size + 0x83f) & (~0x7ff));
   p = (buf + 0x3f) & (~0x3f);
-  func_001682b8(D_00374f40, p);
+  YS__FILE__Read(D_00374f40, p);
   SOUND__sebTransfer(3, p, size);
   while (ssl_transfer_pending_count())
   {
@@ -187,9 +187,9 @@ void SOUND__initCommonSe(void)
 
   func_00170c00(buf);
   size = func_001688c8(D_00374f50);
-  buf = func_00170b30((size + 0x83f) & (~0x7ff));
+  buf = YS__CACHE_BUFF__FixAlloc((size + 0x83f) & (~0x7ff));
   p = (buf + 0x3f) & (~0x3f);
-  func_001682b8(D_00374f50, p);
+  YS__FILE__Read(D_00374f50, p);
   sound_wave_transfer(2, p, size);
   while (ssl_transfer_pending_count())
   {
@@ -198,9 +198,9 @@ void SOUND__initCommonSe(void)
 
   func_00170c00(buf);
   size = (new_var = func_001688c8(D_00374f60));
-  buf = func_00170b30((size + 0x83f) & (~0x7ff));
+  buf = YS__CACHE_BUFF__FixAlloc((size + 0x83f) & (~0x7ff));
   p = (buf + 0x3f) & (~0x3f);
-  func_001682b8(D_00374f60, p);
+  YS__FILE__Read(D_00374f60, p);
   sound_wave_transfer(3, p, new_var);
   while (ssl_transfer_pending_count())
   {

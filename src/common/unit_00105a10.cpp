@@ -18,7 +18,7 @@ void func_002f8aa0(f32);
 void cosf_v(f32) asm("cosf");
 void func_0016f448(u32);
 void func_002fd3d0(u32, u32);
-u32 func_00170b30(u32);
+u32 YS__CACHE_BUFF__FixAlloc(u32);
 void func_00170c00(u32);
 void func_00170320(u32);
 void func_00102f70(void);
@@ -59,7 +59,7 @@ void func_00105a20(void) {
     func_0016f448(0);
     func_002fd3d0(0, 0);
 
-    func_00170b30(0);  // alloc_align128
+    YS__CACHE_BUFF__FixAlloc(0);  // alloc_align128
     func_00170c00(0);
     func_00170320(0);
 

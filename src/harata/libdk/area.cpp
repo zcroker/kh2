@@ -10,7 +10,7 @@ extern u8 D_0032bb10;     // the previous area
 extern u32 D_0034b278;
 void dk__Field2DD__read(void);
 void dk__Field2DD__readCommand(void);
-void func_0015c228(u32);
+void dk__ObjEntry__setup(u32);
 u32 func_001050c8(void);
 void dk__Map__create(dk::MapFile*, u32, u32, u32);
 void func_0013dd28(void);
@@ -22,10 +22,10 @@ void dk__Pause__init(void);
 void kn__VU1Draw__close(void);
 void func_0015df68(void);
 void func_00140ce8(void);
-void func_00161ee8(void);
-void func_001618f0(void);
+void dk__Camera__crossFadeInit(void);
+void dk__Camera__createSingleCameraTask(void);
 void dk__Camera__createEffectDestroyTask(void);
-void func_0015a810(void);
+void dk__BlindCollision__init(void);
 void func_0014f268(dk::MapFile*);
 void dk__LAYER_MAP__init(dk::MapFile*);
 void func_0014f208(void);
@@ -35,19 +35,19 @@ s32 func_001051a0(void*, void*);
 s32 YS__MISSION__IsActivate2d(void);
 void func_0015b2d0(void);
 void dk__COMMAND_DRAW__setBGskip(void);
-u32 func_0015dfd8(void);
+u32 dk__Glow__destroy(void);
 s32 func_00242ea8(void);
 void func_001703a8(s32);
 void worldmap__Manager__readPackEnable(void);
 void func_002bea10(void);
-void func_0015a850(void);
+void dk__BlindCollision__exit(void);
 void dk__Layout__exit(void);
 void dk__LAYER_ETC__finalizer(void);
 void dk__LAYER_MISSION__finalizer(void);
 void dk__LAYER_MAP__finalizer(void);
 void dk__LAYER_COMMON__finalizer(void);
 void dk__Map__destroy(void);
-void func_00165968(void);
+void dk__ObjOcc__exit(void);
 }
 
 dk::MapFile D_00348d68;
@@ -68,7 +68,7 @@ void Area::readData(void) {
 
 void Area::initMap(u32 a) {
     s_mapFile.init();
-    func_0015c228(s_mapFile.getPlxAddress());
+    dk__ObjEntry__setup(s_mapFile.getPlxAddress());
     dk__Map__create(&s_mapFile, func_001050c8(), 1, a);
 }
 
@@ -86,10 +86,10 @@ void Area::start(void) {
     kn__VU1Draw__close();
     func_0015df68();
     func_00140ce8();
-    func_00161ee8();
-    func_001618f0();
+    dk__Camera__crossFadeInit();
+    dk__Camera__createSingleCameraTask();
     dk__Camera__createEffectDestroyTask();
-    func_0015a810();
+    dk__BlindCollision__init();
     func_0014f268(&s_mapFile);
     dk__LAYER_MAP__init(&s_mapFile);
     func_0014f208();
@@ -102,7 +102,7 @@ void Area::start(void) {
 }
 
 void Area::exit(void) {
-    func_0015dfd8();
+    dk__Glow__destroy();
     D_0034b278 = 0;
 }
 
@@ -128,14 +128,14 @@ void Area::cacheBuffDestroy(AREA* a) {
 }
 
 void Area::finalizer(AREA* a) {
-    func_0015a850();
+    dk__BlindCollision__exit();
     dk__Layout__exit();
     dk__LAYER_ETC__finalizer();
     dk__LAYER_MISSION__finalizer();
     dk__LAYER_MAP__finalizer();
     dk__LAYER_COMMON__finalizer();
     dk__Map__destroy();
-    func_00165968();
+    dk__ObjOcc__exit();
     s_mapFile.exit();
     cacheBuffDestroy(a);
 }

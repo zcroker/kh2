@@ -15,7 +15,7 @@ struct Map149448 {
 s32 m149448_Alloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 void func_001491d8(Map149448*);
 s32 bar_count_type(s32, s32);
-void func_00168ad8(s32, s32*, s32, u32);
+void YS__BINARC__get_file_num(s32, s32*, s32, u32);
 Ent149448* bar_find_nth(s32, s32, s32);
 Ent149448* bar_find_named(s32, s32, u32, s32);
 }

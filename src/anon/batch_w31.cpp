@@ -123,9 +123,9 @@ void dk__GAUGE_FRIEND__cure(u8* p);
 
 // 00167e28: moved to src/anon/unit_00167358.cpp
 
-void func_00173558(u8* p);  // 0x00173558: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_bg_get_random_pos(u8* p);  // 0x00173558: definition moved into src/anon/unit_00171e58.cpp
 
-void func_001735b0(u8* p);  // 0x001735b0: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_bg_get_random_pos_air(u8* p);  // 0x001735b0: definition moved into src/anon/unit_00171e58.cpp
 
 // 00176d68: moved to src/yasui/libys/party.cpp
 

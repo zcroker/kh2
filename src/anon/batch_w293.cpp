@@ -117,7 +117,7 @@ s32 YS__OBJ__is_exist(u32);
 f32 sinf(f32);
 void YS__OBJ__get_dir(QWord*, u8*);
 void func_0016aeb8(u8*, f32);
-void func_0016be98(QWord*, u32);
+void YS__OBJ__get_center_pos(QWord*, u32);
 void func_0016ace0(u8*, QWord*);
 u32 func_001a37e8(u32, s32);
 void dk__TREASURE_INFO__openPrizeInfo(u32);

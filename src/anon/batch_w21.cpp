@@ -110,7 +110,7 @@ s32 func_00154288(u32, s32 a);
 typedef void (*JumpFn)(void*, void*, s32);
 void YS_trap_obj_jump_direct(BD_VALUE* bd);  // 0x001721d8: definition moved into src/anon/unit_00171e58.cpp
 
-void func_00172a10(u32* p);  // 0x00172a10: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_set_unit_arg(u32* p);  // 0x00172a10: definition moved into src/anon/unit_00171e58.cpp
 
 // 00177a78: moved to src/yasui/libys/party.cpp
 

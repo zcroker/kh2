@@ -19,7 +19,7 @@ void dk__Field__init(void);
 void gb__PLAYER_CAMERA__exec(void);
 extern u8 D_0032b998_b asm("D_0032b998");
 void func_00170a50(void);
-void func_00168fa8(void);
+void YS__FieldInit(void);
 extern u32 D_0032b994_w asm("D_0032b994");
 void func_00104da0(u32);
 void func_00104de0(u8, u8, u8);
@@ -38,7 +38,7 @@ void func_00102a70(TASK* t) {
     dk__Field__init();
     gb__PLAYER_CAMERA__exec();
     if (D_0032b998_b) func_00170a50();
-    func_00168fa8();
+    YS__FieldInit();
     if (D_0032b994_w) {
         func_00104da0(D_0032b994_w);
         D_0032b994_w = 0;

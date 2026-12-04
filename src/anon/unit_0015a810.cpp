@@ -17,8 +17,8 @@
 namespace n0015a810 {
 void* func_001050c8(void) asm("func_001050c8");
 extern s32 D_0034aa90 asm("D_0034aa90");
-void func_0015a810(void) asm("func_0015a810");
-void func_0015a810(void) {
+void dk__BlindCollision__init(void) asm("dk__BlindCollision__init");
+void dk__BlindCollision__init(void) {
     void* a = func_001050c8();
     D_0034aa90 = (*(s32 (**)(void*, s32, s32))*(void**)a)(a, 0x800, 0);
 }
@@ -29,8 +29,8 @@ namespace n0015a850 {
 ObjCommon_001050c8* func_001050c8(void) asm("func_001050c8");
 ObjCommon_001050c8* func_001050c8(void) asm("func_001050c8");
 extern u32 D_0034aa90 asm("D_0034aa90");
-void func_0015a850() asm("func_0015a850");
-void func_0015a850() {
+void dk__BlindCollision__exit() asm("dk__BlindCollision__exit");
+void dk__BlindCollision__exit() {
     u32 v = D_0034aa90;
     if (v != 0) {
         Obj0015a850* o = func_001050c8();
@@ -159,8 +159,8 @@ void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 s32 func_00105c30(void) asm("func_00105c30");
 s32 func_00241ed8(u8) asm("func_00241ed8");
 void dk__Sprite__create(u8*, u32, u32, s32, u32, u32) asm("dk__Sprite__create");
-void func_0015aba8(u8* o, u32 a1, u32 a2) asm("func_0015aba8");
-void func_0015aba8(u8* o, u32 a1, u32 a2) {
+void dk__BILLBOARD__DrawPlace(u8* o, u32 a1, u32 a2) asm("dk__BILLBOARD__DrawPlace");
+void dk__BILLBOARD__DrawPlace(u8* o, u32 a1, u32 a2) {
     u8* s = o + 416;
     s32 skip = 0;
     s32 x = 0;

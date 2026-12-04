@@ -16,7 +16,7 @@ public:
 }  // namespace YS
 
 extern "C" {
-u32 func_001682b8(const char* name, void* buf);  // YS::FILE::Read
+u32 YS__FILE__Read(const char* name, void* buf);  // YS::FILE::Read
 
 void func_001b13d8(void) { D_00350e88 = s_buff; }
 
@@ -43,7 +43,7 @@ extern "C" {
 
 u8* YS__DATABUFF__Read(const char* name, int x) {
     u8* p = YS::DATABUFF::Alloc(name, x);
-    if (p) func_001682b8(name, p);
+    if (p) YS__FILE__Read(name, p);
     return p;
 }
 

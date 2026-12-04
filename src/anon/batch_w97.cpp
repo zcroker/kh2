@@ -84,8 +84,8 @@ extern char D_00369e30[];
 void func_00168548(char*, s32, s32);
 void func_00170888(u32);
 void func_003058a0(s32);
-void func_001688a0(void);
-u8* func_00170b30(u32);  // alloc_align128
+void YS__FILE__LoadGumiIndex(void);
+u8* YS__CACHE_BUFF__FixAlloc(u32);  // alloc_align128
 void* func_00106178(void*, u32);
 extern void* D_0032babc;
 extern void* D_0032bac0;
@@ -145,7 +145,7 @@ void func_0013dd78(u32, s32);
 struct Area169 { u8 id; u8 pad[3]; u8 f4[1]; };
 extern Area169 D_0032bae0;
 extern u32 D_004f6280;
-void func_00168808(u32);
+void YS__FILE__Init(u32);
 s32 func_001688b8(void);
 void func_00102448(u32, s32);
 void func_00168fd8(u32);
@@ -164,7 +164,7 @@ void YS__EVENT__Init(void);
 void YS__TREASURE__Init(void);
 void YS__MUTEX__Init(void);
 void YS__RECOV__Exec(u32);
-void func_00169030(u32 a);  // 0x00169030: definition moved into src/anon/unit_00168aa0.cpp
+void YS__AreaInit(u32 a);  // 0x00169030: definition moved into src/anon/unit_00168aa0.cpp
 
 // 001840c0: moved to src/anon/unit_00183088.cpp
 
@@ -274,7 +274,7 @@ u32 func_0014abb8(void);  // get_data_359840
 u32 func_0014abc8(void);  // get_data_359950
 void func_0014aa80(u32, s32, s32);
 s32 kn__getCameraMulti(void);
-void func_001618f0(void);
+void dk__Camera__createSingleCameraTask(void);
 void func_001623b0(void);
 void SOUND__muteBgSeOff(void);
 s32 func_0022bd90(void);

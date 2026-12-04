@@ -47,7 +47,7 @@ void func_001da2b8(u32 a, s32 n);  // 0x001da2b8: definition moved into src/anon
 
 struct V4w1672 { f32 v[4]; } __attribute__((aligned(16)));
 void func_00162a20(V4w1672*);
-void func_00144908(u32, u8*);
+void dk__Aabbox__getCenter(u32, u8*);
 void func_00162a88(u8* p, u32 b);  // 0x00162a88: definition moved into src/anon/unit_001614e8.cpp
 
 extern u32 D_00363544;

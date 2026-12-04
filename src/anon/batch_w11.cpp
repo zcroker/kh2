@@ -48,7 +48,7 @@ struct P15a { u8 pad[80]; f32 v; };
 
 struct RadarS { u8 pad[2928]; void* data; s32 n; };
 void func_0015b7f8(void*);
-void func_0015bab8(void*);
+void dk__RadarRect__updateRect(void*);
 void Radar_create(RadarS*, void*) asm("_ZN2dk5Radar6createEPv");
 void Radar_create(RadarS* self, void* data);  // 0x0015b7c0: definition moved into src/anon/unit_0015b100.cpp
 
@@ -61,7 +61,7 @@ void trap_saveram_set_form_ability(u32*) asm("_ZN2YS29trap_saveram_set_form_abil
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 struct P173 { u8** a; Q16* q; f32 f; };
 void func_0019fdc0(u8*, Q16*, f32);
-void func_00173808(P173* p);  // 0x00173808: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_fly(P173* p);  // 0x00173808: definition moved into src/anon/unit_00171e58.cpp
 
 void YS__OBJ__prepare_jump(void*, Q16*);
 void func_0016bd60(void*, s32);

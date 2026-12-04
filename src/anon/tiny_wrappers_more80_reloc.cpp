@@ -177,11 +177,11 @@ u32 func_001433c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001433c0: definition mo
 
 u32 func_001434d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001434d0: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_00143ea8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143ea8: definition moved into src/anon/unit_00142c90.cpp
+u32 dk__Octree__getPolygon(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143ea8: definition moved into src/anon/unit_00142c90.cpp
 
 u32 dk__Octree__getPlane(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143ec8: definition moved into src/anon/unit_00142c90.cpp
 
-u32 func_00143f50(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143f50: definition moved into src/anon/unit_00142c90.cpp
+u32 dk__Octree__getVertex(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143f50: definition moved into src/anon/unit_00142c90.cpp
 
 // 00149350: moved to src/harata/libdk/mapfile.cpp
 

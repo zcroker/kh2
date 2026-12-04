@@ -88,10 +88,10 @@ void dk__Pause__init(void);
 void kn__VU1Draw__close(void);
 void func_0015df68(void);
 void func_00140ce8(void);
-void func_00161ee8(void);
-void func_001618f0(void);
+void dk__Camera__crossFadeInit(void);
+void dk__Camera__createSingleCameraTask(void);
 void dk__Camera__createEffectDestroyTask(void);
-void func_0015a810(void);
+void dk__BlindCollision__init(void);
 extern u8 D_00348d68[];
 void func_0014f268(void*);
 void dk__LAYER_MAP__init(void*);
@@ -107,7 +107,7 @@ void dk__COMMAND_DRAW__setBGskip(void);
 void func_00192290(u8, s32);
 void YS__WINDOW__Init(void);
 void func_001b8348(void);
-void func_0016c750(u32);
+void YS__VM__Init(u32);
 void YS__TARGET__Init(void);
 void func_001b9230(void);
 void func_0017dec0(void);
@@ -303,7 +303,7 @@ static inline void sub_clamp(u8* e, s32 d) {
 
 // 00149cb8: moved to src/harata/libdk/area.cpp
 
-void func_00169210(void);  // 0x00169210: definition moved into src/anon/unit_00168aa0.cpp
+void YS__AreaStart(void);  // 0x00169210: definition moved into src/anon/unit_00168aa0.cpp
 
 // 00159240: moved to src/anon/unit_00159240.cpp
 
@@ -346,7 +346,7 @@ void func_00322608(u8* p);  // 0x00322608: definition moved into src/anon/unit_0
 
 void func_002bbbc8(struct S2bb* p);  // 0x002bbbc8: definition moved into src/anon/unit_002bb8b0.cpp
 
-void func_00170018(u8* p);  // 0x00170018: definition moved into src/anon/unit_0016e8f8.cpp
+void YS__CACHE_BUFF__HEADER__clear(u8* p);  // 0x00170018: definition moved into src/anon/unit_0016e8f8.cpp
 
 s32 YS__ANTI_FORM__CheckForm(void* a, s32 b);  // 0x001d61b8: definition moved into src/anon/unit_001d4f40.cpp
 

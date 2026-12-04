@@ -123,12 +123,12 @@ void dk__TargetCamera__getTargetPos(void*, Q16*);
 void func_0015b7c0(void*, s32);
 void func_0015c068(void*, s32);
 void func_001664c0(u32);
-void func_0015bbc8(u8* p, s32 a1);  // 0x0015bbc8: definition moved into src/anon/unit_0015bab8.cpp
+void dk__Radar__init(u8* p, s32 a1);  // 0x0015bbc8: definition moved into src/anon/unit_0015bab8.cpp
 
 s32 func_00177860(void);
 s32 YS__ABILITY__get_level(s32, s32);
 f32* func_001ce300(s32);  // to_1ce2a0_index_minus1
-f32 func_0016c460(u8* p, S32c* out);  // 0x0016c460: definition moved into src/anon/unit_00169f98.cpp
+f32 YS__OBJ__get_jump_height_2(u8* p, S32c* out);  // 0x0016c460: definition moved into src/anon/unit_00169f98.cpp
 
 void* func_0014aba8(void);
 void func_0014aa58(void*, s32, s32);
@@ -271,7 +271,7 @@ struct Vec4f {
 void func_002d00a0(void*);
 s32 func_00181500(s32);
 void func_0016bd60(void*, s32);
-void func_0016b070(void*, void*);
+void YS__OBJ__set_xyzrot(void*, void*);
 void Ti__Afp__calc_local_matrix(void*, s32);
 extern u8 D_003628f0[];
 void Ti__MGHachimitsuPo___OVR_initialize(u8* p);  // 0x002dba40: definition moved into src/anon/unit_002da040.cpp

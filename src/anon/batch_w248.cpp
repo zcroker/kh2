@@ -38,6 +38,6 @@ s32 func_001a3570(u32);
 
 extern f32 D_00349e10;
 W248V4* func_0016b0a0(W248Mv*);
-void func_0016b070(W248Mv*, W248V4*);
+void YS__OBJ__set_xyzrot(W248Mv*, W248V4*);
 void YS__ACTION_NMGUN__control(void* self, W248Mv* m);  // 0x001cfaf0: definition moved into src/anon/unit_001cf0b0.cpp
 }

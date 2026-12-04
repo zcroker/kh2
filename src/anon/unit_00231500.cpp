@@ -42,7 +42,7 @@ struct W1695Camera {
 struct W1695Track { s32 id; s16 start; s16 end; };
 // One camera key: eye xyz, target xyz, roll, fov.
 struct W1695Key { f32 eye[3]; f32 target[3]; f32 roll; f32 fov; };
-s32 func_00162088(void) asm("func_00162088");
+s32 dk__Camera__isMultiCrossFade(void) asm("dk__Camera__isMultiCrossFade");
 s32 func_00232328(void) asm("func_00232328");
 void sa__EVENT__calcValue_enc(W1695Key* out, void* track, f32 t) asm("sa__EVENT__calcValue_enc");
 void sa__EVENT__calcValue_objDefault(W1695Key* out, void* ctl, f32 t) asm("sa__EVENT__calcValue_objDefault");
@@ -76,7 +76,7 @@ void sa__EVENT__camera_ctrl(void) {
     key.target[0] = 0.0f; key.target[1] = 0.0f; key.target[2] = 0.0f;
     key.roll = 0.0f;
     key.fov = 1.0f;
-    if (func_00162088() == 1) {
+    if (dk__Camera__isMultiCrossFade() == 1) {
         s32 j;
         for (j = 0; j < 128; j++) {
             W1695Track* tr = &D_0035dce4[j];
@@ -103,7 +103,7 @@ void sa__EVENT__camera_ctrl(void) {
             if (len < t) t = len;
         }
         sa__EVENT__calcValue_enc(&key, D_0035dce0[id], t);
-        if (func_00162088() == 1 && n == count - 1) W1695_setCameraNumber(1);
+        if (dk__Camera__isMultiCrossFade() == 1 && n == count - 1) W1695_setCameraNumber(1);
         else W1695_setCameraNumber(0);
         if (D_0035de0a == 1 && D_0035de10 == 1) {
             W1695_Ctl(&key, D_0035de90, t);
@@ -176,7 +176,7 @@ void sa__EVENT__set_bin_seq_crossfade(u32 a0) {
         t14 = 1;
     }
     f12 = (f32)a4;
-    func_00161f48(t14, f12);
+    dk__Camera__crossFadeStart(t14, f12);
 }
 }  // namespace n00231948
 

@@ -29,7 +29,7 @@ extern W1790Sram* D_0035f610;
 
 s32 YS__OBJ__SearchByEntry(s32);
 void YS__OBJ__attach(u32, u32, u32, u32) asm("_Z15YS__OBJ__attachjjjj");
-void wtarget_0016b070(u32, W1790V4*) asm("_Z16wtarget_0016b070jjjj");
+void YS__OBJ__set_xyzrot(u32, W1790V4*) asm("_Z19YS__OBJ__set_xyzrotjjjj");
 void func_002fd188(void (*)());
 void D_002be6e8();
 extern s8 D_01e2bc20;

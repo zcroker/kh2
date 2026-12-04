@@ -36,5 +36,5 @@ extern Pair_165898 D_004f41c0;
 extern s32 D_0034c7a4;
 extern Pool_165898* D_0034c7a0;
 
-void func_00165898(u32 arg);  // 0x00165898: definition moved into src/anon/unit_001656b8.cpp
+void dk__ObjOcc__init(u32 arg);  // 0x00165898: definition moved into src/anon/unit_001656b8.cpp
 }

@@ -624,7 +624,7 @@ void func_001dc700(void*, s32) asm("func_001dc700");
 void func_001dcc30(void*) asm("func_001dcc30");
 void func_001dcc48(void*) asm("func_001dcc48");
 void YS__OBJ__get_bone_matrix(Model1df670*, u16, W1df670Mtx*) asm("YS__OBJ__get_bone_matrix");
-W1df670Vec func_0016b478(Model1df670*, u16, f32) asm("func_0016b478");
+W1df670Vec YS__OBJ__get_bone_pos(Model1df670*, u16, f32) asm("YS__OBJ__get_bone_pos");
 W1df670Mtx func_0023ec48(Model1df670*, u16) asm("func_0023ec48");
 void kn__ModelObj__getPartMatrix(void*, u16, W1df670Mtx*) asm("kn__ModelObj__getPartMatrix");
 /*TARGET 001df670*/
@@ -643,8 +643,8 @@ void ryj__PAX__MANAGER__get_obj_data(O1df670* o)
         else func_001dcc48(o->h);
         YS__OBJ__get_bone_matrix(o->model, o->def->node, &o->mtx);
         if (!(o->flags & 4)) return;
-        o->pair->a = func_0016b478(o->model, o->def->nodeA, o->def->lenA);
-        o->pair->b = func_0016b478(o->model, o->def->nodeB, o->def->lenB);
+        o->pair->a = YS__OBJ__get_bone_pos(o->model, o->def->nodeA, o->def->lenA);
+        o->pair->b = YS__OBJ__get_bone_pos(o->model, o->def->nodeB, o->def->lenB);
         if (!o->def->on) return;
         {
             W1df670Vec t;

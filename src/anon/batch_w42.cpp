@@ -70,14 +70,14 @@ struct Node170 { u8 pad[40]; s32 type; s32 size; s32 addr; u8 pad2[8]; Node170* 
 extern s32 D_0034dc9c;
 extern Node170* D_0034dca0;
 extern u8 D_004fa440[];
-s32 func_00170e80(void);  // 0x00170e80: definition moved into src/anon/unit_0016e8f8.cpp
+s32 YS__CACHE_BUFF__GetFreeSize(void);  // 0x00170e80: definition moved into src/anon/unit_0016e8f8.cpp
 
 // 001739b8: static 16-byte value, copied from the object's data
 extern s8 D_01c5f510;
 extern u128 D_01c5f520;
 extern u8 D_00175548[];
 void func_002fd188(void*);  // pool_alloc_block
-void func_001739b8(u128** out);  // 0x001739b8: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_get_wish_movement(u128** out);  // 0x001739b8: definition moved into src/anon/unit_00171e58.cpp
 
 // 0017d160: moved to src/anon/unit_0017c400.cpp
 

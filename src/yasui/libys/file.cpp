@@ -94,7 +94,7 @@ REQ* func_00168218(void) {
     return best;
 }
 
-u32 func_001682b8(const char* name, void* buf) {
+u32 YS__FILE__Read(const char* name, void* buf) {
     u32 r = func_001adf00(name, buf);
     func_003058a0(0);
     return r;
@@ -111,7 +111,7 @@ u32 func_001682f0(const char* name, void* buf, u32 ofs, u16 n) {
 namespace YS {
 
 u32 FILE::ReadBar(const char* name, void* buf) {
-    u32 r = func_001682b8(name, buf);
+    u32 r = YS__FILE__Read(name, buf);
     if (r) bar_relocate(buf);
     return r;
 }
@@ -131,7 +131,7 @@ void YS__FILE__ReadBack(const char* name, void* buf, REQ_CB cb, u32 arg) {
     r->arg = arg;
 }
 
-void func_00168410(const char* name, void* buf, u32 ofs, u16 n, REQ_CB cb, u32 arg) {
+void YS__FILE__ReadBack_2(const char* name, void* buf, u32 ofs, u16 n, REQ_CB cb, u32 arg) {
     REQ* r = new (__builtin_return_address(0)) REQ(0, name);
     r->buf = buf;
     r->cb = cb;
@@ -156,14 +156,14 @@ void func_00168548(const char* name, REQ_CB cb, u32 arg) {
 }
 
 // The reader thread.
-void func_001685f0(void) {
+void YS__FILE__ReadThread(void) {
     for (;;) {
         func_003058a0(0);
         REQ* j;
         while ((j = func_00168218()) != 0) {
             j->state = 1;
             if (j->n) j->size = func_001682f0(j->name, j->buf, j->ofs, j->n);
-            else j->size = func_001682b8(j->name, j->buf);
+            else j->size = YS__FILE__Read(j->name, j->buf);
             j->state = 2;
         }
         func_0014d430();
@@ -209,16 +209,16 @@ void func_00168678(TASK*) {
     }
 }
 
-void func_00168808(s32 a) {
+void YS__FILE__Init(s32 a) {
     if (a == -1) {
-        func_0014d358(s_stack, 4096, func_001685f0, 0);
+        func_0014d358(s_stack, 4096, YS__FILE__ReadThread, 0);
         func_00102788(D_0032b91c, 0, 0x61a80, func_00168678);
         for (s32 i = 0; i < 4; i++) D_0034d800[i].c = 0;
     }
     func_001adcf8(a);
 }
 
-void func_001688a0(void* bd) {
+void YS__FILE__LoadGumiIndex(void* bd) {
     func_001adea8(bd);
 }
 

@@ -76,7 +76,7 @@ u32 YS__PREF__Player(u32);
 void u_call4_00195858(u32 a0, u32 a1, u32, u32);  // 0x00195858: definition moved into src/anon/unit_00194790.cpp
 
 extern "C" {
-void func_0016c750(u32);
+void YS__VM__Init(u32);
 void* func_0016d080(u32, s32);
 void func_0016cbc8(void*, s32, s32, s32);
 void YS__VM__exec(void*, s32);

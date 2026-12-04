@@ -63,10 +63,10 @@ void func_0023e8d8(Obj273*, s32, f32);
 void func_0023e9c8(Obj273*, s32, s32);
 void Tz__Selector__CreateObj(void);  // 0x0026e1e0: definition moved into src/anon/unit_0026c450.cpp
 
-void func_001705a8(void);
+void YS__CACHE_BUFF__clearLink(void);
 s32 func_00170d38(s32);
 void YS__CACHE_BUFF__remove_header(N273*, s32);
-void func_00170670(void);  // 0x00170670: definition moved into src/anon/unit_0016e8f8.cpp
+void YS__CACHE_BUFF__FlushCompaction(void);  // 0x00170670: definition moved into src/anon/unit_0016e8f8.cpp
 
 u64_273 __udivdi3(u64_273, u64_273);
 s32 func_001b0148(void*, s32, s32, s32);

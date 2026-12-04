@@ -48,7 +48,7 @@ void dk__ObjCamera__collision_2(u8*, u8*, u8*, u8, s32);
 void kn__Camera__lookAtRoll(void*, u8*, u8*, f32);  // copy_blocks_and_store_float
 void kn__Projection__setFOV(void*, u8*, f32);
 
-void func_0015ce90(void);
+void dk__EventCamera__resetEventInterpolation(void);
 void func_0015cef0(void);
 }
 
@@ -58,7 +58,7 @@ struct EventCamera {
 };
 
 void EventCamera::start() {
-    func_0015ce90();
+    dk__EventCamera__resetEventInterpolation();
     dk__ObjCamera__cancelSubjective(0.0f);
     kn__pushCameraNumber(1);
     func_0015cef0();
@@ -83,7 +83,7 @@ void dk__EventCamera__end(u8 a) {
 }
 
 u8 func_0015ce80(void) { return D_0034af38; }
-void func_0015ce90(void) { D_0034af38 = 0; }
+void dk__EventCamera__resetEventInterpolation(void) { D_0034af38 = 0; }
 FVec func_0015cea0(void) { return D_004f3800; }
 FVec func_0015ceb8(void) { return D_004f37f0; }
 f32 func_0015ced0(void) { return D_004f3810; }

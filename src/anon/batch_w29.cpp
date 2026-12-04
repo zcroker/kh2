@@ -33,7 +33,7 @@ s32 SelCheck(s32 i) asm("_ZN2Tz10JmWorldSel8SelCheckEi");
 void Ti__MGObj__release_work(void) asm("_Z23Ti__MGObj__release_workjjjj");
 void wtarget_002eb460(u8* o, Q16* q) asm("_Z16wtarget_002eb460jjjj");
 
-void func_0015ce90(void);  // zero_global_byte_g
+void dk__EventCamera__resetEventInterpolation(void);  // zero_global_byte_g
 void kn__pushCameraNumber(u32);  // swap_global_word
 void func_0013f558(void*);
 u8* func_00102c80(void);

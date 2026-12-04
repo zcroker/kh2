@@ -94,7 +94,7 @@ void* YS__ENEMY__GetLastAttacker(u32, u32, u32, u32) {
 // ==== from src/anon/batch_w51.cpp
 namespace src4 {
 u32 YS__ENEMY__Each(u32) asm("YS__ENEMY__Each");
-void func_0016c568(u32, u32, f32) asm("func_0016c568");
+void YS__OBJ__stop(u32, u32, f32) asm("YS__OBJ__stop");
 
 }
 
@@ -103,7 +103,7 @@ namespace src4 {
 void YS__ENEMY__StopStartAll(u32 a0) asm("YS__ENEMY__StopStartAll");
 void YS__ENEMY__StopStartAll(u32 a0) {
     u32 o = 0;
-    while ((o = YS__ENEMY__Each(o)) != 0) func_0016c568(o, a0, 0.0f);
+    while ((o = YS__ENEMY__Each(o)) != 0) YS__OBJ__stop(o, a0, 0.0f);
 }
 }
 
@@ -196,7 +196,7 @@ u32 func_00180ce0(...) asm("func_00180ce0");
 void _ZN2YS8AREADATA7AddCostEf(f32) asm("_ZN2YS8AREADATA7AddCostEf");
 u32 YS__OBJ_ATTACK__clear(...) asm("YS__OBJ_ATTACK__clear");
 void _ZN3ryj6EFFECT4killEv(u32 a0) asm("_ZN3ryj6EFFECT4killEv");
-void func_0016b5b8(u32 a0) asm("func_0016b5b8");
+void YS__OBJ___OVR_leave_req(u32 a0) asm("YS__OBJ___OVR_leave_req");
 void YS__UNIT_GROUP__dead_enemy(u32 a0, u32 a1) asm("YS__UNIT_GROUP__dead_enemy");
 void func_00187868(u32 a0) asm("func_00187868");
 u32 _Z16ctarget_00187ab8jjjj(u32 a0, u32 a1) asm("_Z16ctarget_00187ab8jjjj");
@@ -204,7 +204,7 @@ void func_00187ef0(u32 a0, u32 a1) asm("func_00187ef0");
 void _ZN2YS3ACT5clearEv(u32 a0) asm("_ZN2YS3ACT5clearEv");
 void YS__ACT__start(u32 a0, u32 a1) asm("YS__ACT__start");
 void func_001881f8(u32 a0, u32 a1) asm("func_001881f8");
-void func_0016b5b8(u8* a0) asm("func_0016b5b8");
+void YS__OBJ___OVR_leave_req(u8* a0) asm("YS__OBJ___OVR_leave_req");
 void YS__BTLOBJ___OVR_leave_req(u32 a0) asm("YS__BTLOBJ___OVR_leave_req");
 void _ZN2YS6BTLOBJ8sys_deadEv(u32 a0) asm("_ZN2YS6BTLOBJ8sys_deadEv");
 void func_001881f8(u32 a0, u32 a1) asm("func_001881f8");
@@ -225,7 +225,7 @@ void YS__BTLOBJ___OVR_leave_req(u32 a0) {
             *(u32*)(s0 + 2784) = 0;
         }
     }
-    func_0016b5b8(s0);
+    YS__OBJ___OVR_leave_req(s0);
 }
 }
 
@@ -335,7 +335,7 @@ void _ZN2YS3OBJ6detachEv(Obj186*) asm("_ZN2YS3OBJ6detachEv");
 f32 YS__DAMAGE__get_hitback(Msg186*) asm("YS__DAMAGE__get_hitback");
 void func_00186378(Obj186*, Msg186*, f32) asm("func_00186378");
 void YS__BTLOBJ__exec_damage_small_spot(Obj186*, Msg186*) asm("YS__BTLOBJ__exec_damage_small_spot");
-void func_001863a8(Obj186*, Msg186*, f32) asm("func_001863a8");
+void YS__BTLOBJ__exec_damage_small(Obj186*, Msg186*, f32) asm("YS__BTLOBJ__exec_damage_small");
 void YS__DAMAGE__get_blow(Msg186*, f32*, f32*) asm("YS__DAMAGE__get_blow");
 void YS__BTLOBJ__exec_damage_blow(Obj186*, Msg186*, s32, s32, f32, f32) asm("YS__BTLOBJ__exec_damage_blow");
 void func_00186948(Obj186*, Msg186*) asm("func_00186948");
@@ -372,7 +372,7 @@ void func_00186160(Obj186* obj, Msg186* msg) {
         YS__BTLOBJ__exec_damage_small_spot(obj, msg);
         break;
     case 3:
-        func_001863a8(obj, msg, YS__DAMAGE__get_hitback(msg));
+        YS__BTLOBJ__exec_damage_small(obj, msg, YS__DAMAGE__get_hitback(msg));
         break;
     case 4: {
         f32 a, b;
@@ -418,7 +418,7 @@ u32 func_00186378(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ==== from src/anon/batch_w87.cpp
 namespace src13 {
 void func_001866f0(void*, s32, f32) asm("func_001866f0");
-void func_001866a0(void*, s32, f32) asm("func_001866a0");
+void YS__BTLOBJ__exec_damage_small_tornado(void*, s32, f32) asm("YS__BTLOBJ__exec_damage_small_tornado");
 s32 func_0019c090(void*) asm("func_0019c090");
 void YS__ACTION_FLYBLOW__Break(void*) asm("YS__ACTION_FLYBLOW__Break");
 void func_00186548(void*, s32, f32) asm("func_00186548");
@@ -432,15 +432,15 @@ static inline bool flags_2_and_40(u32 fl) {
 
 // 1863a8
 namespace src13 {
-void func_001863a8(u8* p, s32 a, f32 x) asm("func_001863a8");
-void func_001863a8(u8* p, s32 a, f32 x) {
+void YS__BTLOBJ__exec_damage_small(u8* p, s32 a, f32 x) asm("YS__BTLOBJ__exec_damage_small");
+void YS__BTLOBJ__exec_damage_small(u8* p, s32 a, f32 x) {
     if (*(u32*)(*(u8**)(p + 12) + 8) & 0x10) {
         func_001866f0(p, a, x);
         return;
     }
     s32 r = func_0019c090(p);  // obj_is_enabled
     if (r) {
-        func_001866a0(p, a, x);
+        YS__BTLOBJ__exec_damage_small_tornado(p, a, x);
         return;
     }
     u32 fl = *(u32*)(*(u8**)(p + 12) + 8);
@@ -492,8 +492,8 @@ namespace src15 {
  u32 YS__BTLOBJ__set_hitback(...) asm("YS__BTLOBJ__set_hitback");
 void func_00186548(u32 a0, u32 a1, f32 f12) asm("func_00186548");
  u32 YS__BTLOBJ___exec_damage_small_air(...) asm("YS__BTLOBJ___exec_damage_small_air");
- u32 func_00186c58(...) asm("func_00186c58");
-void func_001866a0(u32 a0, u32 a1, f32 f12) asm("func_001866a0");
+ u32 YS__BTLOBJ__exec_damage_hitback(...) asm("YS__BTLOBJ__exec_damage_hitback");
+void YS__BTLOBJ__exec_damage_small_tornado(u32 a0, u32 a1, f32 f12) asm("YS__BTLOBJ__exec_damage_small_tornado");
  u32 YS__BTLOBJ___exec_damage_small_air(...) asm("YS__BTLOBJ___exec_damage_small_air");
  u32 YS__BTLOBJ__set_hitback(...) asm("YS__BTLOBJ__set_hitback");
 void func_001866f0(u32 a0, u32 a1, f32 f12) asm("func_001866f0");
@@ -619,14 +619,14 @@ void YS__BTLOBJ___exec_damage_small_air(u8* a0, Vec* a1, u32 a2) {
 
 // 1866a0
 namespace src15 {
-void func_001866a0(u32 a0, u32 a1, f32 f12) asm("func_001866a0");
-void func_001866a0(u32 a0, u32 a1, f32 f12) {
+void YS__BTLOBJ__exec_damage_small_tornado(u32 a0, u32 a1, f32 f12) asm("YS__BTLOBJ__exec_damage_small_tornado");
+void YS__BTLOBJ__exec_damage_small_tornado(u32 a0, u32 a1, f32 f12) {
     f32 f20 = f12;
     u32 s0 = a0;
     u32 s1 = a1;
     YS__BTLOBJ___exec_damage_small_air(a0, a1, (u32)4);
     f12 = f20;
-    ((void(*)(u32, u32, f32))func_00186c58)(s0, s1, f12);
+    ((void(*)(u32, u32, f32))YS__BTLOBJ__exec_damage_hitback)(s0, s1, f12);
 }
 }
 
@@ -1007,8 +1007,8 @@ extern u8* D_00352130 asm("D_00352130");
 
 // 186c58
 namespace src23 {
-void func_00186c58(u8* o, Q16* v, f32 s) asm("func_00186c58");
-void func_00186c58(u8* o, Q16* v, f32 s) {
+void YS__BTLOBJ__exec_damage_hitback(u8* o, Q16* v, f32 s) asm("YS__BTLOBJ__exec_damage_hitback");
+void YS__BTLOBJ__exec_damage_hitback(u8* o, Q16* v, f32 s) {
     if (!YS__OBJ__can_hitback(o)) return;
     Q16 t;
     QCOPY(&t, v);
@@ -1308,7 +1308,7 @@ s32 func_0019c090(Obj187*) asm("func_0019c090");
 
 void f17f488_187(void*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void push_187(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");void YS__OBJ__get_dir(QW187*, Obj187*) asm("YS__OBJ__get_dir");
-void func_00186c58(Obj187*, QW187*, f32) asm("func_00186c58");
+void YS__BTLOBJ__exec_damage_hitback(Obj187*, QW187*, f32) asm("YS__BTLOBJ__exec_damage_hitback");
 
 void ctarget_00186a90_187(Obj187*, QW187*, f32) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");
 static inline void Back187(QW187* t, Obj187* self) { QW187 v; YS__OBJ__get_dir(&v, self); Scale187(t, &v, -1.0f); }
@@ -1327,7 +1327,7 @@ void YS__BTLOBJ__exec_reflect_default(Obj187* self, Ev187* ev, s32 a2, s32 mot, 
         push_187(self->mot, 4, 0.0f, 0.0f, 0);
         if (spd > 0.0f) {
             Back187(&t, self);
-            func_00186c58(self, &t, spd);
+            YS__BTLOBJ__exec_damage_hitback(self, &t, spd);
         }
     } else {
         f17f488_187(self->mot, mot < 0 ? 41 : mot, 0.0f, 0.0f);

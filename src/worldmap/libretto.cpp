@@ -1,6 +1,6 @@
 #include "libretto.hpp"
 
-extern "C" void func_00170dd0(...);
+extern "C" void YS__CACHE_BUFF__WaitFlush(...);
 extern "C" void worldmap__Libretto__leaveObj(...);  // quad_entry_process
 extern void* YS_CACHE_BUFF_Alloc(char const*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 

@@ -54,8 +54,8 @@ struct W1637BInfo { u8 p0[0xc]; s32 f0c; W1637BVec pos; W1637BInfo() : f0c(0) {}
 
 extern "C" {
 W1637BVec* YS__OBJ__get_pos(W1637BObj3*);
-W1637BVec func_0016be98(W1637BObj3*);
-f32 func_0016b518(W1637BObj3*, s32);
+W1637BVec YS__OBJ__get_center_pos(W1637BObj3*);
+f32 YS__OBJ__get_bone_matrix_weapon(W1637BObj3*, s32);
 void* YS__OBJ__search_collision(W1637BObj3*, s32, s32);
 void YS__COLLISION__set(W1637BInfo*, W1637BObj3*, void*);
 f32 kn__ModelObj__getPartMatrix(W1637BModel*, u32, W1637BMtx*);

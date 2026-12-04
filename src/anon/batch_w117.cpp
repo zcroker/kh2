@@ -11,7 +11,7 @@ s32 dk__Obj2D__checkDoubleCreate(u8*);
 void dk__Sprite__create(u8*, s32, u32, u32, u32, u32);
 void dk__FACE__createSummon(u8*, s32, s32, s32, s32, u32);
 u32 func_0017df58(s32);
-s32 func_0016c060(u32, s32*, s32*);
+s32 YS__OBJ__get_face(u32, s32*, s32*);
 }
 static inline void settle(u8* m) {
     func_001396b0(m);

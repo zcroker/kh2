@@ -344,7 +344,7 @@ fpn91* _fpdiv_parts(fpn91* a, fpn91* b);  // 0x003141e8: definition moved into s
 
 // --- 001422a0
 // Fetches a vertex position (w = 1), transforms it by the object's matrix and normalizes it.
-Vq* func_001422a0(Vq* out, u8* obj, u16 idx);  // 0x001422a0: definition moved into src/anon/unit_00141458.cpp
+Vq* dk__OctCollFile__getNormal(Vq* out, u8* obj, u16 idx);  // 0x001422a0: definition moved into src/anon/unit_00141458.cpp
 
 // --- 001a7790
 struct Ob64 { u8 b[64]; } __attribute__((aligned(16)));

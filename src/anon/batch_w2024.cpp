@@ -33,7 +33,7 @@ s32 W2024b_mg_be_ready(void*) asm("_ZN2Ti8MiniGame8be_readyEv");
 s32 W2024b_cam_matrix(W2024b_Cam*) asm("_ZN2Ti11MG_ALEscape13camera_matrixEv");
 void W2024b_obj_set_pos(W2024b_Obj*, const W2024b_Vec*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void W2024b_obj_set_pos_trans(W2024b_Obj*, const W2024b_Vec*) asm("_ZN2YS3OBJ13set_pos_transERKN2kn7FVectorE");
-void W2024b_obj_set_rot(W2024b_Obj*, const W2024b_Vec*) asm("_Z16wtarget_0016b070jjjj");
+void W2024b_obj_set_rot(W2024b_Obj*, const W2024b_Vec*) asm("_Z19YS__OBJ__set_xyzrotjjjj");
 extern W2024b_Cam* D_00361f60;
 extern void* D_0034e948;
 extern "C" {

@@ -74,7 +74,7 @@ void func_00172368(u32** p);  // 0x00172368: definition moved into src/anon/unit
 void func_001734b0(void);
 u8* func_00102c18(u32, u32, void (*)(void));
 struct T173 { u32 pad; f32 a; f32 b; };
-void func_00173518(f32* p);  // 0x00173518: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_bg_set_uvscroll_speed(f32* p);  // 0x00173518: definition moved into src/anon/unit_00171e58.cpp
 
 // --- 0017a1c8
 void YS__PARTY___OVR_exec_damage(void*);

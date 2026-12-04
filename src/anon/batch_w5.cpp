@@ -29,7 +29,7 @@ void func_0014acf8(void);  // 0x0014acf8: definition moved into src/harata/libdk
 
 void func_001398d0(u32);
 void dk__Obj2D__setPauseGroup(u32);
-void func_0015b7a0(void);  // 0x0015b7a0: definition moved into src/anon/unit_0015b100.cpp
+void dk__Exp__off(void);  // 0x0015b7a0: definition moved into src/anon/unit_0015b100.cpp
 
 // Copy the constant quadword D_004f37f0 to dst; returns dst.
 extern Q16 D_004f37f0;
@@ -42,7 +42,7 @@ void func_001619e8(void);  // 0x001619e8: definition moved into src/anon/unit_00
 u32 YS__DATABUFF__Read(u32);
 void func_001d3390(u32);
 extern u32 D_0034dc28;
-void func_0016e8f8(void);  // 0x0016e8f8: definition moved into src/anon/unit_0016e8f8.cpp
+void YS__OBJENTRY__Load(void);  // 0x0016e8f8: definition moved into src/anon/unit_0016e8f8.cpp
 
 extern u32 D_004f63a8[2];
 extern u32 D_004f63a0;
@@ -50,17 +50,17 @@ void func_0016f7b0(void);  // 0x0016f7b0: definition moved into src/anon/unit_00
 
 // Pass a stack copy of the quadword *pp to func_00158920.
 void func_00158920(Q16*);
-void func_00174e10(Q16** pp);  // 0x00174e10: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_camera_set_scope_target_pos(Q16** pp);  // 0x00174e10: definition moved into src/anon/unit_00171e58.cpp
 
 // 00177a38: moved to src/yasui/libys/party.cpp
 
 struct Obj18f { u32 pad; s32 id; };
-void func_001863a8(s32, s32, f32);
+void YS__BTLOBJ__exec_damage_small(s32, s32, f32);
 void YS__trap_enemy_exec_damage_small(BD_VALUE* bd);  // 0x0018f2a8: definition moved into src/anon/unit_0018f140.cpp
 
 extern u32 D_00350334;
 extern u32 D_01c61b04;
-void func_00196300(void);  // 0x00196300: definition moved into src/anon/unit_00195d00.cpp
+void YS__WORLDPOINT__SysInit(void);  // 0x00196300: definition moved into src/anon/unit_00195d00.cpp
 
 void YS__MISSION__WarningGauge(u32, u32);
 void YS__trap_mission_warning_gauge(BD_VALUE* bd);  // 0x001a04f8: definition moved into src/anon/unit_0019fb70.cpp

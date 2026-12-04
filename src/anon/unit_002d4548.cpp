@@ -1405,9 +1405,9 @@ struct V {
     }
 } __attribute__((aligned(16)));
 extern f32 D_00349e10 asm("D_00349e10");
-void func_0016a9a0(u8*) asm("func_0016a9a0");
+void YS__OBJ___OVR_exec(u8*) asm("YS__OBJ___OVR_exec");
 u32 func_001c0cd8(u8*) asm("func_001c0cd8");
-void func_0016b070(u8*, V*) asm("func_0016b070");
+void YS__OBJ__set_xyzrot(u8*, V*) asm("YS__OBJ__set_xyzrot");
 void func_0016ace0(u8*, V*) asm("func_0016ace0");
 void Ti__Path__search_near_point_from_pre_point_nocycle(u8*) asm("Ti__Path__search_near_point_from_pre_point_nocycle");
 f32 Ti__MGOarashiPo__get_separate_speed(u8*) asm("Ti__MGOarashiPo__get_separate_speed");
@@ -1415,11 +1415,11 @@ void func_002d61c0(u8* o) asm("func_002d61c0");
 void func_002d61c0(u8* o)
 {
     V* d = (V*)(o + 16);
-    func_0016a9a0(o);
+    YS__OBJ___OVR_exec(o);
     d->Zero();
     if (func_001c0cd8(o)) {
         V a(-1.5707963f, -1.5707963f, 0.0f, 0.0f);
-        func_0016b070(o, &a);
+        YS__OBJ__set_xyzrot(o, &a);
         V b(0.0f, 0.0f, 0.0f, 0.0f);
         func_0016ace0(o, &b);
     } else {

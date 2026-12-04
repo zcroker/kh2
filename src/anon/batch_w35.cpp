@@ -3,7 +3,7 @@
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 
 extern "C" {
-void* func_00170b30(u32);  // alloc_align128
+void* YS__CACHE_BUFF__FixAlloc(u32);  // alloc_align128
 void* func_00106178(void*, u32);
 void draw_buffers_alloc(void*, u32, u32);
 extern void* D_0032bb1c;
@@ -15,7 +15,7 @@ f32 kn__FriendPersonality__getMoveRangeLow(u8* p, s32 i, u8 a, u8 b);  // 0x0011
 
 extern u32 D_00348804;
 u8 dk__OctCollFile__getDanglePoint(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_00143470(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);  // 0x00143470: definition moved into src/anon/unit_00142c90.cpp
+u32 dk__Octree__getDanglePoint(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);  // 0x00143470: definition moved into src/anon/unit_00142c90.cpp
 
 extern u8 D_00349f00[];
 void* func_0014e648(void*);  // ptr_add752

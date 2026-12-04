@@ -7,7 +7,7 @@ extern "C" {
 u32 func_00190128(...);              // YS::TARGET::TARGET
 u32 func_00190878(...);              // YS::TARGET::set_obj
 void YS__TARGET__make_collision(u32 a0, u32 a1);
-void wtarget_0016b070(void*, s32) asm("_Z16wtarget_0016b070jjjj");
+void YS__OBJ__set_xyzrot(void*, s32) asm("_Z19YS__OBJ__set_xyzrotjjjj");
 void ryj__LAST_XEMNUS_LASER__Start(void*);
 void ryj__LAST_XEMNUS_LASER__Optimize(BD_VALUE*);
 void func_001e2a78(BD_VALUE*);
@@ -107,7 +107,7 @@ void trap_obj_target_radius(BD_VALUE* bd) {
 }
 
 void trap_obj_set_xyzrot(BD_VALUE* bd) {
-    wtarget_0016b070(*(void**)((char*)bd[0].p + 4), bd[1].i);
+    YS__OBJ__set_xyzrot(*(void**)((char*)bd[0].p + 4), bd[1].i);
 }
 
 static void trap_1e0b40(BD_VALUE* bd) {

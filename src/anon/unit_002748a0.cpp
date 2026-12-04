@@ -347,7 +347,7 @@ void func_00274db8(void) asm("func_00274db8");
 void Tz__JmSynthe__ReadMixData(void) asm("Tz__JmSynthe__ReadMixData");
 void func_002925c0(void) asm("func_002925c0");
 void func_00102448(s32, s32) asm("func_00102448");
-void func_00170dd0(s32) asm("func_00170dd0");
+void YS__CACHE_BUFF__WaitFlush(s32) asm("YS__CACHE_BUFF__WaitFlush");
 void func_00274e08(void) asm("func_00274e08");
 void Tz__JmInfo__SetLeadData(void) asm("Tz__JmInfo__SetLeadData");
 void func_00294020(s32) asm("func_00294020");
@@ -377,7 +377,7 @@ void Tz__Jiminy__PauseThread(s32 a0) {
     Tz__JmSynthe__ReadMixData();
     func_002925c0();
     func_00102448(a0, 1);
-    func_00170dd0(a0);
+    YS__CACHE_BUFF__WaitFlush(a0);
     func_00274e08();
     if (!(D_0035f140 & 4)) {
         Tz__JmInfo__SetLeadData();
@@ -388,7 +388,7 @@ void Tz__Jiminy__PauseThread(s32 a0) {
     Tz__Jiminy__LoadData(func_00287bc0());  // state_dispatch_0_1_2
     func_002925c0();
     func_00102448(a0, 0);
-    func_00170dd0(a0);
+    YS__CACHE_BUFF__WaitFlush(a0);
     for (;;) { if (!D_0035f222) break; func_00102448(a0, 0); }
     Tz__JmPuzzle__SetPiece();
     func_002a9d88();

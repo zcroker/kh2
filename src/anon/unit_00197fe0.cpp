@@ -39,7 +39,7 @@ void sound_create_se_at_pos(s32, void*);
 void YS__VOICE__request(u32, u32, u32, u8*);
 void YS__VOICE__exec(u32, u32, u32, u32);
 void YS__SINGLETON_SE__exec(u8*, Vec4*);
-void func_0016a9b8(u8*);
+void YS__OBJ___OVR_post_exec(u8*);
 u8* func_001050d8(s32);
 void YS__EVENT__EVENT(u8*, s32, s32);
 void YS__EVENT__set_camera_target(u8*, u32);
@@ -217,7 +217,7 @@ void YS__STDOBJ___OVR_post_exec(u8* a, u32, u32, u32) {
     QCOPY(&v, YS__OBJ__get_pos(a));
     u8* p = a + 2524;
     for (s32 i = 0; i < 2; i++, p += 12) YS__SINGLETON_SE__exec(p, &v);
-    func_0016a9b8(a);
+    YS__OBJ___OVR_post_exec(a);
 }
 
 extern "C" {

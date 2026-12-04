@@ -233,7 +233,7 @@ extern s32 D_0036c5cc[] asm("D_0036c5cc");
 u32 wtarget_00180828(u32 a0, u32, u32, u32) asm("func_00180828");
 
 // Store v at p+16 normalized (VU0), set p+28 = x; returns the original length.
-f32 func_00183768(u8* p, u128* v, f32 x) {  // copy_quad_at16_and_len
+f32 YS__OBJ__set_movement(u8* p, u128* v, f32 x) {  // copy_quad_at16_and_len
     u128* d = (u128*)(p + 16);
     f32 len;
     if (d != v) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(v) : "$8", "memory");
@@ -846,7 +846,7 @@ struct Vec4 {
     "vmaddw.xyzw $vf5, $vf4, $vf5w\n\tsqc2 $vf5, 0(%2)" : : "r"(m), "r"(v), "r"(out) : "memory")
 
 // Sets and normalizes the direction at +2176 (VU0), stores f at +2188.
-void func_001846a0(u8* p, Vec4* v, f32 f) {
+void YS__OBJ__move_request(u8* p, Vec4* v, f32 f) {
     Vec4* d = (Vec4*)(p + 2176);
     if (d != v) QCOPY(d, v);
     asm volatile("lqc2 $vf1, 0(%0)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\t"
@@ -1198,7 +1198,7 @@ struct W1676Obj {
 } __attribute__((aligned(16)));
 extern f32 D_00349e10 asm("D_00349e10");
 extern W1676Vec D_00350990 asm("D_00350990");
-void func_00143f50(u16, W1676Pt*) asm("func_00143f50");
+void dk__Octree__getVertex(u16, W1676Pt*) asm("dk__Octree__getVertex");
 W1676Vec W1676_GetNormal(u16, bool) asm("_ZN2dk6Octree9getNormalEtb");
 void W1676_MtxUnit(W1676Mtx*) asm("_Z20fmatrix_set_identityPv");
 
@@ -1208,7 +1208,7 @@ W1676Vec YS__OBJ__get_belt_conveyor_movement(W1676Obj* self)
     W1676Vec v;
     W1676Vec up;
     W1676Mtx m;
-    func_00143f50(self->ground.poly, pts);
+    dk__Octree__getVertex(self->ground.poly, pts);
     s32 n = 3;
     do {
         s32 last = -1;
@@ -1624,9 +1624,9 @@ void YS__WEAPON__WEAPON(u8* p, u32 a1, u8* owner, u32 a3, u32 t0, u32 t1) {
 namespace o33 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 func_001dc920(...) asm("func_001dc920");
-extern "C" u32 func_0016b5b8(...) asm("func_0016b5b8");
+extern "C" u32 YS__OBJ___OVR_leave_req(...) asm("YS__OBJ___OVR_leave_req");
 
-u32 func_001855a0(u32 a0) {
+u32 YS__OBJ__VTABLE_WEAPON__leave_req(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
     r16 = r4;
     r15 = *(u32*)((u32)r4 + (s32)(2552));
@@ -1636,6 +1636,6 @@ u32 func_001855a0(u32 a0) {
         *(u32*)((u32)r16 + (s32)(2552)) = 0u;
     }
     r4 = r16;
-    return ((u32(*)(u32))func_0016b5b8)(r4);
+    return ((u32(*)(u32))YS__OBJ___OVR_leave_req)(r4);
 }
 }  // namespace o33

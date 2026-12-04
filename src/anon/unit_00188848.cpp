@@ -553,7 +553,7 @@ void YS__STDOBJ__motion_attack_on(W1645Obj*, u16, u16, u16) asm("YS__STDOBJ__mot
 void YS__ANMATR__ReactionCommand(W1645Obj*, u16, u16) asm("YS__ANMATR__ReactionCommand");
 s32 YS__BTLOBJ__turn_to_target_range(W1645Obj*, f32) asm("YS__BTLOBJ__turn_to_target_range");
 s32 YS__BTLOBJ__turn_to_lockon_range(W1645Obj*, f32) asm("YS__BTLOBJ__turn_to_lockon_range");
-void func_001940a0(W1645Obj*, u16) asm("func_001940a0");
+void YS__OBJ__texanm_set(W1645Obj*, u16) asm("YS__OBJ__texanm_set");
 void func_00198aa8(W1645Obj*, u16, u16, u16) asm("func_00198aa8");
 static inline u32 W1645_F588(W1645Obj* o) { return o->flags588 & 1; }
 static inline bool W1645_Flag588b0(W1645Obj* o) { return (u8)W1645_F588(o); }
@@ -591,7 +591,7 @@ void YS__ANMATR__CheckRangeCallback(W1645Cmd* cmd, W1645Ctx* ctx)
             if (YS__BTLOBJ__turn_to_target_range(obj, cmd->a * 0.017453292f)) ctx->f28 |= 0x8;
         }
         break;
-    case 23: func_001940a0(obj, cmd->a); break;
+    case 23: YS__OBJ__texanm_set(obj, cmd->a); break;
     case 24:
         ctx->f20 |= 0x40;
         obj->ff0 = cmd->a * 0.01f;
@@ -658,7 +658,7 @@ void func_00194088(u8*, u16) asm("func_00194088");
 void func_001ba650(u8*) asm("func_001ba650");
 void func_0016cce8(s32, s32, Msg*, s32, s32) asm("func_0016cce8");
 void func_001b5970(Msg*, s32) asm("func_001b5970");
-void func_00180b10(Ctx*, s32) asm("func_00180b10");
+void YS__MOTION__play_se(Ctx*, s32) asm("YS__MOTION__play_se");
 s32 YS__BTLOBJ__turn_to_target(u8*, f32) asm("YS__BTLOBJ__turn_to_target");
 s32 YS__BTLOBJ__turn_to_lockon(u8*, f32) asm("YS__BTLOBJ__turn_to_lockon");
 void YS__MAGIC__shot(s32) asm("YS__MAGIC__shot");
@@ -723,7 +723,7 @@ void func_00189740(Cmd* cmd, Ctx* ctx)
     case 8:
         if (Flag1416b0(obj)) {
             if (cmd->argc < 4 || cmd->d == 0 || cmd->a == Id(*(u8**)(obj + 2484)))
-                func_00180b10(ctx, cmd->a * 1000 + cmd->b);
+                YS__MOTION__play_se(ctx, cmd->a * 1000 + cmd->b);
         }
         break;
     case 9: ctx->bf9 |= 1; break;

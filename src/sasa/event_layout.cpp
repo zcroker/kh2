@@ -71,7 +71,7 @@ void dk__Blur__setBlurType(s32);
 void func_0014a7f8(s32);
 void YS__STATUS__StopStart(void);
 void func_00191a38(void);
-void func_0015e018(void);
+void dk__Glow__on(void);
 void func_0015e038(void);
 void func_001671e8(s32, s32);
 void func_00167218(void);
@@ -307,7 +307,7 @@ void sa__EVENT__set_bin_seq_glow(u8* a0) {
         return;
     }
     if (c->field_6 == 0) {
-        func_0015e018();
+        dk__Glow__on();
     } else {
         func_0015e038();
     }
@@ -345,8 +345,8 @@ void dk__MapColor__setFogFar(f32);
 void func_00106420(void*);
 void func_0014f030(f32*, f32, f32, f32);
 void dk__MapColor__setFog(u32, u8, u8, u8, u8, u8);
-void func_0015f700(void);
-void func_0015f6e8(void);
+void dk__Map__hideSky(void);
+void dk__Map__showSky(void);
 void YS__OBJ__Hide(s32);
 void YS__OBJ__Show(s32);
 }
@@ -418,9 +418,9 @@ void func_0022d238(u8* a0) {
         return;
     }
     if (c->field_6 == 0) {
-        func_0015f700();
+        dk__Map__hideSky();
     } else {
-        func_0015f6e8();
+        dk__Map__showSky();
     }
 }
 

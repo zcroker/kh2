@@ -667,8 +667,8 @@ struct Mc {
     Mc() {}
     Mc(const Mc& o) { asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\tsq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)" : : "r"(this), "r"(&o) : "$8", "$9", "$10", "$11", "memory"); }
 } __attribute__((aligned(16)));
-Vq* func_001422a0(Vq* out, u8* obj, u16 idx) asm("func_001422a0");
-Vq* func_001422a0(Vq* out, u8* obj, u16 idx) {
+Vq* dk__OctCollFile__getNormal(Vq* out, u8* obj, u16 idx) asm("dk__OctCollFile__getNormal");
+Vq* dk__OctCollFile__getNormal(Vq* out, u8* obj, u16 idx) {
     u8* e = *(u8**)(obj + 12) + idx * 16;
     *out = *(Vq*)(*(u8**)(obj + 24) + *(u16*)(e + 10) * 16);
     out->w = 1.0f;
@@ -978,7 +978,7 @@ struct PoolI {
     PoolI() { func_00134668(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
-void func_0014ed28(u32, s32) asm("func_0014ed28");
+void dk__POLYGONSE__createSe(u32, s32) asm("dk__POLYGONSE__createSe");
 void dk__OctCollFile__createPolygonSe(u8* p) asm("dk__OctCollFile__createPolygonSe");
 void dk__OctCollFile__createPolygonSe(u8* p) {
     for (s32 i = 0; i < *(s32*)(p + 40); i++) {
@@ -987,7 +987,7 @@ void dk__OctCollFile__createPolygonSe(u8* p) {
         u32* t = *(u32**)(p + 20);
         t += *(u16*)(e + 14);
         u32 w = *t;
-        if (w & 0x60000) func_0014ed28((w >> 17) & 3, i);
+        if (w & 0x60000) dk__POLYGONSE__createSe((w >> 17) & 3, i);
     }
 }
 }  // namespace n00142bf8

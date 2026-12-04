@@ -20,7 +20,7 @@ void dk__OctCollFile__createPolygon(u8*, u32, u8*);  // collect_entry_ptrs_by_ha
 extern u8 D_00348d68[];
 void func_00149448(u8*);
 u32 func_001492c8(u8*);
-void func_0015c228(u32);
+void dk__ObjEntry__setup(u32);
 u32 func_001050c8(void);
 void dk__Map__create(u8*, u32, u32, u32);
 extern f32 D_0034a780;

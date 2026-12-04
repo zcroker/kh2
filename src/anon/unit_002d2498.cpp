@@ -480,7 +480,7 @@ extern void* D_00361f60 asm("D_00361f60");
 void o2d2b50_init(O2d2b50*) asm("_ZN2Ti5MGObj15_OVR_initializeEv");
 void o2d2b50_change_action(O2d2b50*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 s32 YS__OBJ__start_pax(O2d2b50*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
-void o2d2b50_0016b070(O2d2b50*, V2d2b50*) asm("_Z16wtarget_0016b070jjjj");
+void o2d2b50_0016b070(O2d2b50*, V2d2b50*) asm("_Z19YS__OBJ__set_xyzrotjjjj");
 void o2d2b50_set(void*, u32, s32) asm("_Z14Ti__LFlag__setjjjj");
 Cfg2d2b50* o2d2b50_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 f32 cosf(f32) asm("cosf");
@@ -683,7 +683,7 @@ struct O2d31b0 {
 };
 extern void* D_00361f60 asm("D_00361f60");
 extern f32 D_00349e10 asm("D_00349e10");
-void func_0016a9a0(O2d31b0*) asm("func_0016a9a0");
+void YS__OBJ___OVR_exec(O2d31b0*) asm("YS__OBJ___OVR_exec");
 void o2d31b0_set(void*, u32, s32) asm("_Z14Ti__LFlag__setjjjj");
 s32 o2d31b0_is_attach(O2d31b0*) asm("_ZN2YS3OBJ9is_attachEv");
 V2d31b0* Ti__MGOarashi__get_camera_movement(void*) asm("Ti__MGOarashi__get_camera_movement");
@@ -698,7 +698,7 @@ void Ti__MGOarashiGimObj___OVR_exec(O2d31b0* o) asm("Ti__MGOarashiGimObj___OVR_e
 // Moves the object: attach check, circular path around "to", pending timers, bobbing.
 void Ti__MGOarashiGimObj___OVR_exec(O2d31b0* o)
 {
-    func_0016a9a0(o);
+    YS__OBJ___OVR_exec(o);
     void* g = D_00361f60;
     // One scratch word for the flag update, the f2944 test and the rec check (a global pseudo,
     // which gets t7 like the original). The for/break loop keeps the f264 load after g.
@@ -1317,7 +1317,7 @@ struct V {
 extern u8* D_00361f60 asm("D_00361f60");
 extern f32 D_00349e10 asm("D_00349e10");
 extern u8 D_00362188[] asm("D_00362188");
-void func_0016a9a0(u8*) asm("func_0016a9a0");
+void YS__OBJ___OVR_exec(u8*) asm("YS__OBJ___OVR_exec");
 V* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 V Ti__MGOarashi__to_screen_ratio_pos(u8*, const V&) asm("Ti__MGOarashi__to_screen_ratio_pos");
 void Ti__play_voice_rand(u8*, s32, u8*) asm("Ti__play_voice_rand");
@@ -1331,7 +1331,7 @@ f32 sin_(f32) asm("sinf");
 void func_002d42d0(u8* o) asm("func_002d42d0");
 void func_002d42d0(u8* o)
 {
-    func_0016a9a0(o);
+    YS__OBJ___OVR_exec(o);
     u8* g = D_00361f60;
     if (!*(u32*)(o + 2808)) return;
     V pos = *YS__OBJ__get_pos(o);

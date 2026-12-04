@@ -42,7 +42,7 @@ extern "C" void func_0016c018(u32, u32, u32, u32) asm("_ZN2YS3OBJ12set_unit_argE
 
 // 0016d1d8: moved to src/anon/unit_0016c770.cpp
 
-u32 func_0016f460(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016f460: definition moved into src/anon/unit_0016e8f8.cpp
+u32 YS__OBJENTRY__is_exist_mset(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016f460: definition moved into src/anon/unit_0016e8f8.cpp
 
 u32 func_0016f7a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016f7a0: definition moved into src/anon/unit_0016e8f8.cpp
 

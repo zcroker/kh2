@@ -6,7 +6,7 @@ void func_0016bd60(void*, s32);
 void kn__FriendPersonality__dtor_base(void*);
 void func_00105110(void*);
 u32 func_001688c8(char*);
-void* func_00170b30(u32);  // alloc_align128
+void* YS__CACHE_BUFF__FixAlloc(u32);  // alloc_align128
 void func_0013f030(void);
 void func_0013f048(void);
 void* func_0014aba8(void);
@@ -16,7 +16,7 @@ u8 func_00139d78(void*);
 void dk__MISSION_GAUGE__forceLeave(void*);
 u8 pad_update_logical(void*);
 void* func_0016f610(const void*, s32);
-void* func_00185890(u32, void*);
+void* YS__WEAPON_ENTRY__Get(u32, void*);
 u32 YS__TREASURE__TABLE__GetEvent(u32);
 u32 func_001a8418(u32);
 u32 YS__TREASURE__GetInfoNum(void);  // mod8_of_difference

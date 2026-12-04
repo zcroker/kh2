@@ -519,7 +519,7 @@ void func_0010eed8(Fr*, s32, s32) asm("func_0010eed8");
 s32 YS__PARTY__exec_hook(Fr*) asm("YS__PARTY__exec_hook");
 s32 func_001917c0(void) asm("func_001917c0");
 void func_0010eee8(Fr*) asm("func_0010eee8");
-void func_0016a950(Fr*) asm("func_0016a950");
+void YS__OBJ__exec_vm(Fr*) asm("YS__OBJ__exec_vm");
 void YS__PARTY__exec_command(Fr*, u8*) asm("YS__PARTY__exec_command");
 void kn__Friend__jump(Fr*, f32, u32) asm("kn__Friend__jump");
 void func_001110e8(Fr*) asm("func_001110e8");
@@ -549,7 +549,7 @@ void func_00111520(Fr* o) {
         if (0.0f < o->tmr0) o->tmr0 -= dt;
         if (!func_001917c0() && D_00341700) func_0010eee8(o);
         if (o->pmf) (o->*(o->pmf))();
-        func_0016a950(o);
+        YS__OBJ__exec_vm(o);
         u32 f = o->f160;
         u8 b = AnyMoveFlag(f);
         if (b || (f & 0x40000000)) {

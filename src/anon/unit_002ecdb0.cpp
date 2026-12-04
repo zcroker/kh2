@@ -225,7 +225,7 @@ u64 fptodp(f32) asm("fptodp");
 // float_to_double
 s32 dpcmp(u64, u64) asm("dpcmp");
 // double_compare
-void func_00183768(O*, QV*, f32) asm("func_00183768");
+void YS__OBJ__set_movement(O*, QV*, f32) asm("YS__OBJ__set_movement");
 // copy_quad_at16_and_len
 QV kn__MotionPrototype0__calcLimitValue(O*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 void YS__OBJ__turn_to_dir(O*, QV*) asm("YS__OBJ__turn_to_dir");
@@ -238,7 +238,7 @@ QV func_002ed068(void* unused, O* o) {
     f32 len = normalize(&r);
     r.w = len;
     if (dpcmp(0, fptodp(o->v16.w)) < 0 && o->v16.w <= len) {  // double_compare
-        func_00183768(o, &o->v16, len);  // copy_quad_at16_and_len
+        YS__OBJ__set_movement(o, &o->v16, len);  // copy_quad_at16_and_len
     }
     f32 t = (D_00363630.f24 < o->v16.w) ? D_00363630.f16 : D_00363630.f20;
     r = kn__MotionPrototype0__calcLimitValue(o, D_00363630.f12, 1.0f - t);

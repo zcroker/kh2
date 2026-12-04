@@ -21,6 +21,6 @@ u32 _Unwind_GetDataRelBase(u8* p);  // 0x00317130: definition moved into src/lib
 u32 _Unwind_GetTextRelBase(u8* p);  // 0x00317138: definition moved into src/libgcc/unwind-dw2.c
 // 00104200: moved to src/common/gumibattle.cpp
 u8* func_001127a0(u8* p);  // 0x001127a0: definition moved into src/anon/unit_001117d8.cpp
-u8* func_0018c240(u8* p);  // 0x0018c240: definition moved into src/yasui/libys/npc.cpp
+u8* YS__NPC__get_rtn_action(u8* p);  // 0x0018c240: definition moved into src/yasui/libys/npc.cpp
 void Tz__CampMenu__SetWorldMapType(u32 a);  // 0x00253568: definition moved into src/anon/unit_002530c8.cpp
 }

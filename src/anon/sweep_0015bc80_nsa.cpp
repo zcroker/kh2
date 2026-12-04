@@ -48,7 +48,7 @@ void func_0014b220(W1646Spr*, u8, u8, u8, u8);
 void func_0014b628(W1646Spr*, u64);
 void dk__Rect__drawPacket(W1646Spr*);
 void func_0014bb30(W1646Spr*);
-void func_0015bab8(W1646Map*);
+void dk__RadarRect__updateRect(W1646Map*);
 u64 func_00166148(void*, s32, s32);
 W1646Vec YS__OBJ__get_dir(void*);
 void* func_0016b0d0(void);

@@ -15,8 +15,8 @@ void* W1634_AREA_Alloc(u32) asm("_ZN4AREA5AllocEj");
 W1634CharaData* W1634_GetCharaData(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 u32 W1634_SORA_GetEntryId(s32) asm("_ZN2YS4SORA10GetEntryIdEi");
 s32 W1634_AREADATA_CanAddCost(f32) asm("_ZN2YS8AREADATA10CanAddCostEf");
-s32 func_0016f6f8(u32);
-s32 func_0016f770(u32);
+s32 YS__OBJENTRY__IsActor(u32);
+s32 YS__OBJENTRY__AllocFriendPriority(u32);
 s32 func_0016f7a0(u32);
 void func_00197fe0(void*, W1634CharaData*, s32, void*, f32);
 void* YS__PLAYER__Appear(W1634CharaData*, s32, void*, f32);
@@ -29,7 +29,7 @@ void YS__TREASURE_BOX__TREASURE_BOX(void*, W1634CharaData*, void*, f32);
 void func_001aeb40(void*, W1634CharaData*, void*, f32);
 void func_001b20a0(void*, W1634CharaData*, void*, f32);
 void YS__FIELDOBJ__FIELDOBJ(void*, W1634CharaData*, void*, f32);
-void func_0018aba0(void*, W1634CharaData*, s32, void*, f32);
+void YS__NPC__NPC(void*, W1634CharaData*, s32, void*, f32);
 void* Ti__MGObj__create(W1634CharaData*, void*, f32);
 void* worldmap__Obj__appear(W1634CharaData*, void*, f32);
 void YS__PRIZEBOX__PRIZEBOX(void*, W1634CharaData*, void*, s32, f32);
@@ -75,7 +75,7 @@ static inline __attribute__((always_inline)) void* W1634Create(W1634CharaData* c
     default:
         return (void*)W1634New<YS__FIELDOBJ__FIELDOBJ, 0xaf0>(cd, pos, rot);
     case 15:
-        { void* p = W1634_AREA_Alloc(0xb40); func_0018aba0(p, cd, 5, pos, rot); return p; }
+        { void* p = W1634_AREA_Alloc(0xb40); YS__NPC__NPC(p, cd, 5, pos, rot); return p; }
     case 16:
         return (void*)Ti__MGObj__create(cd, pos, rot);
     case 17:
@@ -103,5 +103,5 @@ static inline __attribute__((always_inline)) void* W1634Create(W1634CharaData* c
 extern "C" {
 // Creates the object for chara id at pos with rotation rot (class picked by the chara data type).
 // The original keeps the result in the id register, so id doubles as the result variable here.
-void* func_0016f000(u32 id, void* pos, f32 rot);  // 0x0016f000: definition moved into src/anon/unit_0016e8f8.cpp
+void* YS__OBJENTRY__Appear(u32 id, void* pos, f32 rot);  // 0x0016f000: definition moved into src/anon/unit_0016e8f8.cpp
 }

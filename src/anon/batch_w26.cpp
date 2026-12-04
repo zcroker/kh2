@@ -153,7 +153,7 @@ void* YS__OBJ__SearchBySerial(void* serial);  // 0x0016b7a0: definition moved in
 
 void func_00170ee8(s32 a, s32 b);  // 0x00170ee8: definition moved into src/anon/unit_0016e8f8.cpp
 
-void func_00171848(void** p);  // 0x00171848: definition moved into src/anon/unit_00170f58.cpp
+void YS__trap_obj_use_mp(void** p);  // 0x00171848: definition moved into src/anon/unit_00170f58.cpp
 
 void YS__TARGET__SetBeforePlayer(void* t, u8* o);  // 0x00190a28: definition moved into src/anon/unit_001900d0.cpp
 

@@ -442,7 +442,7 @@ f32 func_0013fd10(u8*) asm("func_0013fd10");
 void func_0013f828(u8*) asm("func_0013f828");
 void dk__ObjCamera__calcEyeTarget(u8*, u8*, s32) asm("dk__ObjCamera__calcEyeTarget");
 void func_0013fd88(u8*) asm("func_0013fd88");
-V140 func_0016c508(u32) asm("func_0016c508");
+V140 YS__OBJ__get_subjective_camera_pos(u32) asm("YS__OBJ__get_subjective_camera_pos");
 void dk__ObjCamera__calcSubjective(u8*) asm("dk__ObjCamera__calcSubjective");
 extern f32 D_004573ec asm("D_004573ec");
 extern f32 D_00349e10 asm("D_00349e10");
@@ -457,7 +457,7 @@ void dk__ObjCamera__subjective_control(u8* p, In140* in) {
     }
     if (in->f8 & 0x20000) func_0013fd88(p);
     f32 k = D_00349e10;
-    *(V140*)(p + 96) = func_0016c508(*(u32*)(p + 68));
+    *(V140*)(p + 96) = YS__OBJ__get_subjective_camera_pos(*(u32*)(p + 68));
     f32 x = func_0013fd10(p);
     *(f32*)(p + 80) = x;
     *(f32*)(p + 76) = x;
@@ -496,7 +496,7 @@ void func_0015ceb8(Q16*) asm("func_0015ceb8");
 void func_0015cea0(Q16*) asm("func_0015cea0");
 f32 func_0015ced0(void) asm("func_0015ced0");
 f32 func_0015cee0(void) asm("func_0015cee0");
-void func_0015ce90(void) asm("func_0015ce90");
+void dk__EventCamera__resetEventInterpolation(void) asm("dk__EventCamera__resetEventInterpolation");
 void func_001407d0(u8* p) asm("func_001407d0");
 void func_001407d0(u8* p) {
     if (!func_0015ce80()) return;
@@ -508,7 +508,7 @@ void func_001407d0(u8* p) {
     if ((Q16*)q != &t) copyQ(q, &t);
     *(f32*)(p + 32) = func_0015ced0();
     *(f32*)(p + 36) = func_0015cee0();
-    func_0015ce90();                       
+    dk__EventCamera__resetEventInterpolation();                       
 }
 }  // namespace n001407d0
 
@@ -629,11 +629,11 @@ void func_001407d0(u8*) asm("func_001407d0");
 void dk__ObjCamera__setCamera(u8*, u8) asm("dk__ObjCamera__setCamera");
 void func_00140760(u8*) asm("func_00140760");
 void func_0015a5a8(u8*) asm("func_0015a5a8");
-void func_00159070_x8002(u8*) asm("func_00159070");
+void func_00159070_x8002(u8*) asm("dk__ReactionCamera__update");
 void func_00159b00(u8*) asm("func_00159b00");
 void func_00159368(u8*) asm("func_00159368");
 void dk__DangleCamera__update(u8*) asm("dk__DangleCamera__update");
-void func_00158708(u8*) asm("func_00158708");
+void dk__ScopeCamera__update(u8*) asm("dk__ScopeCamera__update");
 void func_00158658(u8*) asm("func_00158658");
 void dk__FPSCamera__update(u8*) asm("dk__FPSCamera__update");
 void func_001589d0(u8*) asm("func_001589d0");
@@ -650,7 +650,7 @@ void dk__ObjCamera__update(u8* p, u8 flag) {
     case 4: func_00159b00(p); break;
     case 5: func_00159368(p); break;
     case 6: dk__DangleCamera__update(p); break;
-    case 7: func_00158708(p); break;
+    case 7: dk__ScopeCamera__update(p); break;
     case 8: func_00158658(p); break;
     case 9: dk__FPSCamera__update(p); break;
     case 10: func_001589d0(p); break;
@@ -677,14 +677,14 @@ u32 func_00140cc8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00140ce8 {
 void createTask(void) asm("_ZN2dk9ObjCamera10createTaskEv");
 void camera_task(void) asm("_ZN2dk11camera_taskEP4TASK");
-void func_0015ce90(void) asm("func_0015ce90");
+void dk__EventCamera__resetEventInterpolation(void) asm("dk__EventCamera__resetEventInterpolation");
 void kn__pushCameraNumber(u32) asm("kn__pushCameraNumber");
 void func_0013f558(void*) asm("func_0013f558");
 u8* func_00102c80(void) asm("func_00102c80");
 void func_00102788(u32, u32, u32, void*) asm("func_00102788");
 extern u8 D_00348710[] asm("D_00348710");
 void createTask(void) {
-    func_0015ce90();                       
+    dk__EventCamera__resetEventInterpolation();                       
     kn__pushCameraNumber(0);                     
     func_0013f558(D_00348710);
     func_00102788(*(u32*)(func_00102c80() + 4), 1, 26000, (void*)camera_task);

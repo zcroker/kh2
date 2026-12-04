@@ -13,7 +13,7 @@ void func_002fee78(char*, const char*, ...);  // sprintf
 u32 func_002ff3fc(const char*);              // strlen
 void func_002ff2e8(char*, const char*);      // strcpy
 s32 bar_count_type(u32, s32);
-void func_00168ad8(u32, s32*, s32, u32);
+void YS__BINARC__get_file_num(u32, s32*, s32, u32);
 BAR_ENT* bar_find_nth(u32, s32, s32);
 BAR_ENT* bar_find_named(u32, s32, u32, s32);
 }
@@ -119,9 +119,9 @@ void MapFile::init(void) {
     occ = bar_find_nth(model, 5, 0)->data;
     if (bar_find_nth(model, 6, 0)) och = bar_find_nth(model, 6, 0)->data;
     if (bar_find_nth(model, 11, 0)) ocl = bar_find_nth(model, 11, 0)->data;
-    func_00168ad8(model, &nBob, 4, Tag(bob));
-    func_00168ad8(model, &nSk0, 4, Tag(sk0));
-    func_00168ad8(model, &nSk1, 4, Tag(sk1));
+    YS__BINARC__get_file_num(model, &nBob, 4, Tag(bob));
+    YS__BINARC__get_file_num(model, &nSk0, 4, Tag(sk0));
+    YS__BINARC__get_file_num(model, &nSk1, 4, Tag(sk1));
     s32 n = 0;
     s32 i;
     s32 j;

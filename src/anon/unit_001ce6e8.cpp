@@ -40,7 +40,7 @@ u32 func_001ce718(u32 a, u8* o) {
 namespace g001ce740 {
 struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory"); return *this; } } __attribute__((aligned(16)));
 void YS__ACTION_JUMP__control(u32, u8*) asm("YS__ACTION_JUMP__control");
-Vq func_0016b040() asm("func_0016b040");
+Vq YS__OBJ__get_wish_dir() asm("YS__OBJ__get_wish_dir");
 void func_001ce740(u32 a, u8* o) asm("func_001ce740");
 void func_001ce740(u32 a, u8* o) {
     u32 f = *(u32*)(o + 268);
@@ -48,7 +48,7 @@ void func_001ce740(u32 a, u8* o) {
         *(f32*)(o + 28) = 0.0f;
     } else {
         if (f & 0x40000) *(u32*)(o + 268) = f | 0x80000;
-        if (*(f32*)(o + 28) == 0.0f) *(Vq*)(o + 16) = func_0016b040();
+        if (*(f32*)(o + 28) == 0.0f) *(Vq*)(o + 16) = YS__OBJ__get_wish_dir();
         *(f32*)(o + 28) = *(f32*)(*(u8**)(o + 300) + 36);
     }
     YS__ACTION_JUMP__control(a, o);

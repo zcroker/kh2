@@ -82,7 +82,7 @@ void kn__VU1Draw__setFogColor(u8 r, u8 g, u8 b);  // 0010a7d8: moved to src/anon
 
 // 00134dd0: moved to src/anon/unit_00134668.cpp
 
-u8 func_00143448(u16 id);  // 0x00143448: definition moved into src/anon/unit_00142c90.cpp
+u8 dk__Octree__isExistPolygon(u16 id);  // 0x00143448: definition moved into src/anon/unit_00142c90.cpp
 
 u32 dk__Timer__end(void);  // 0x0014ca20: definition moved into src/anon/unit_0014c7f0.cpp
 
@@ -91,11 +91,11 @@ u32 func_00152598(u32 a0, s32 i, s32 second, Pair32* tbl);  // 0x00152598: defin
 // Clamp to 0..128 and store.
 void func_00161a80(s32 v);  // 0x00161a80: definition moved into src/anon/unit_001614e8.cpp
 
-void func_00161ee8(void);  // 0x00161ee8: definition moved into src/anon/unit_001614e8.cpp
+void dk__Camera__crossFadeInit(void);  // 0x00161ee8: definition moved into src/anon/unit_001614e8.cpp
 
 void trap_obj_set_rot(BdObjFloat* a);  // 0x00171910: definition moved into src/anon/unit_00170f58.cpp
 
-void func_00174d18(BdObjFloat* a);  // 0x00174d18: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_camera_begin_scope(BdObjFloat* a);  // 0x00174d18: definition moved into src/anon/unit_00171e58.cpp
 
 void func_00175108(u32* v);  // 0x00175108: definition moved into src/anon/unit_00171e58.cpp
 

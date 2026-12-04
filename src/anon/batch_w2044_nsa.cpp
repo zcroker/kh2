@@ -57,7 +57,7 @@ static inline bool isB(W2044Obj* o) { return isC(o) || t352c(o); }
 static inline bool qbit(W2044Obj* o) { return o->q->bit; }
 static inline bool notB(W2044Obj* o) { return !isB(o); }
 
-void func_0016a9b8(W2044Obj* o);  // 0x0016a9b8: definition moved into src/anon/unit_00169f98.cpp
+void YS__OBJ___OVR_post_exec(W2044Obj* o);  // 0x0016a9b8: definition moved into src/anon/unit_00169f98.cpp
 }
 
 // 002e4af8: lq/sq copy, VU0 vector subtract and length as inline asm.

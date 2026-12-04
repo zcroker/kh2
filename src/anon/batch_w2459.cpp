@@ -28,7 +28,7 @@ struct W1695Track { s32 id; s16 start; s16 end; };
 struct W1695Key { f32 eye[3]; f32 target[3]; f32 roll; f32 fov; };
 
 extern "C" {
-s32 func_00162088(void);
+s32 dk__Camera__isMultiCrossFade(void);
 s32 func_00232328(void);
 void sa__EVENT__calcValue_enc(W1695Key* out, void* track, f32 t);
 void sa__EVENT__calcValue_objDefault(W1695Key* out, void* ctl, f32 t);

@@ -46,7 +46,7 @@ extern "C" {
 void func_0015d828(u8* p);
 void func_0015d8b0(u8* p);
 void func_0015de98(void);
-void func_0015e018(void);
+void dk__Glow__on(void);
 void func_0015e038(void);
 }
 
@@ -176,7 +176,7 @@ void func_0015def8(void) {
 void func_0015df68(void) {
     func_0015de98();
     if (func_00194908_d() != 0) {
-        func_0015e018();
+        dk__Glow__on();
         return;
     }
     func_0015e038();
@@ -189,13 +189,13 @@ void func_0015df98(void) {
     D_0034b244 = 0;
 }
 
-void func_0015dfd8(void) {
+void dk__Glow__destroy(void) {
     Panel* o = (Panel*)D_0034b240;
     if (o) o->vt->d0(o);
     D_0034b240 = 0;
 }
 
-void func_0015e018(void) {
+void dk__Glow__on(void) {
     Panel* o = (Panel*)D_0034b240;
     if (o) o->active = 1;
 }

@@ -1,7 +1,7 @@
 # Whole-function assembly (last step of the README match ladder, w3959 2026-11-11).
 # Transcribed from the retail disassembly; calls with a func_ symbol are referenced through it.
 # Replace with C/C++ after 100%.
-#   func_00163898: sphere-vs-collision-face sweep (sibling of 00162c28/001632c0/00164718): loop 1 over the
+#   dk__OctCollFile__collideWithWorld: sphere-vs-collision-face sweep (sibling of 00162c28/001632c0/00164718): loop 1 over the
 #     face list (func_00162b18 plane test, dk__OctCollFile__createPolygon poly, dk__Aabbox__Aabbox_4/dk__Aabbox__intersectInBox box test,
 #     func_00162bb0 hit, func_0031e208 report, VU0 m80/m144 transforms when b209 is clear), deferring
 #     missed faces to a u16[1024] stack list; loop 2 retries them with func_00162c28 edge/vertex hits.
@@ -15,10 +15,10 @@
 	.set nomacro
 	.section .text.func_00163898,"ax",@progbits
 	.align 2
-	.globl func_00163898
-	.type func_00163898, @function
-	.ent func_00163898
-func_00163898:
+	.globl dk__OctCollFile__collideWithWorld
+	.type dk__OctCollFile__collideWithWorld, @function
+	.ent dk__OctCollFile__collideWithWorld
+dk__OctCollFile__collideWithWorld:
 	addiu	$29,$29,-2432
 	sd	$17,2344($29)
 	sd	$19,2360($29)
@@ -894,6 +894,6 @@ func_00163898:
 	sqc2	$vf5,0($16)
 	b	.L00163c3c
 	nop
-	.end func_00163898
-	.size func_00163898, 3296
+	.end dk__OctCollFile__collideWithWorld
+	.size dk__OctCollFile__collideWithWorld, 3296
 

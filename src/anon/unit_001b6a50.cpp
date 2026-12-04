@@ -944,7 +944,7 @@ static inline V7e operator-(const V7e& a, const V7e& b) {
     return r;
 }
 s32 YS__OBJ__is_heavy(void*) asm("YS__OBJ__is_heavy");
-f32 func_0016a0a0(void*) asm("func_0016a0a0");
+f32 YS__OBJ__get_weight(void*) asm("YS__OBJ__get_weight");
 void YS__OBJCLSN__make_space(void*, V7b*) asm("YS__OBJCLSN__make_space");
 /*TARGET 001b7b10*/
 // add_vec_to_records
@@ -963,8 +963,8 @@ void YS__OBJCLSN__avoid(u8* a, u8* b, V7b* src, V7b* dst) {
         dst->zero();
         return;
     }
-    f32 ma = func_0016a0a0(*(void**)(a + 4));
-    f32 mb = func_0016a0a0(*(void**)(b + 4));
+    f32 ma = YS__OBJ__get_weight(*(void**)(a + 4));
+    f32 mb = YS__OBJ__get_weight(*(void**)(b + 4));
     V7b v;
     v = scl(*dst, ma, ma + mb);
     *dst = scl(v, mb, ma);
@@ -1036,7 +1036,7 @@ void func_001b7df0(u8* p, u32 b) {
 
 // 001b7e68 (was src/anon/batch_w8031_nsa.c)
 namespace n001b7e68 {
-s32 func_00170b30(s32) asm("func_00170b30");
+s32 YS__CACHE_BUFF__FixAlloc(s32) asm("YS__CACHE_BUFF__FixAlloc");
 void func_001b7f30(void) asm("func_001b7f30");
 void func_001b7f88(s32) asm("func_001b7f88");
 extern u32 D_003511bc asm("D_003511bc");
@@ -1055,7 +1055,7 @@ void func_001b7e68(Buf* b, s32 n) {
             b->start = D_01d48cb8;
             D_01d48cb8 += n * 16;
         } else {
-            b->start = func_00170b30(n * 16);
+            b->start = YS__CACHE_BUFF__FixAlloc(n * 16);
             D_003511c3 = 1;
         }
         b->end = b->start + n * 16;

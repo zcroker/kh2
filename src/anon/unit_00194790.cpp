@@ -702,7 +702,7 @@ void W1618Box_init(W1618Box*) asm("_ZN2dk6Aabbox4initEv");
 void W1618Box_set(W1618Box*, f32, f32, f32, f32, f32, f32) asm("_ZN2dk6Aabbox3setEffffff");
 W1618V* YS__OBJ__get_pos(W1618Obj*) asm("YS__OBJ__get_pos");
 W1618V YS__OBJ__get_dir(W1618Obj*) asm("YS__OBJ__get_dir");
-s32 func_00143470(W1618V*, W1618Box*, W1618V*, W1618V*, W1618V*, W1618V*, u8*) asm("func_00143470");
+s32 dk__Octree__getDanglePoint(W1618V*, W1618Box*, W1618V*, W1618V*, W1618V*, W1618V*, u8*) asm("dk__Octree__getDanglePoint");
 f32 W1618_get_step_height(W1618Obj*) asm("_ZN2YS3OBJ15get_step_heightEv");
 bool YS__OBJ__check_hang(W1618Obj*, const W1618V&) asm("YS__OBJ__check_hang");
 void W1618_set_dir(W1618Obj*, const W1618V&) asm("_ZN2YS3OBJ7set_dirERKN2kn7FVectorE");
@@ -728,7 +728,7 @@ bool YS__ACTION_HANG__Check(W1618Obj* o) {
     W1618Box_set(&box, pos.x - r, pos.y - D_00352130->below, pos.z - r,
                  pos.x + r, pos.y + D_00352130->above, pos.z + r);
     dir = YS__OBJ__get_dir(o);
-    if (!func_00143470(&pos, &box, &hit, &ea, &eb, &dir, o->colB34)) return 0;
+    if (!dk__Octree__getDanglePoint(&pos, &box, &hit, &ea, &eb, &dir, o->colB34)) return 0;
     if (hit.y < box.mn[1] || box.mx[1] < hit.y) return 0;
     if (o->canStep()) {
         if (W1618_get_step_height(o) - hit.y < l->minHeight) return 0;

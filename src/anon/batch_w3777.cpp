@@ -42,7 +42,7 @@ extern f32 D_00349e10;
 extern f32 D_01d498c0;
 void fmatrix_set_identity(QM1577*);
 QM1577* func_0011b720(QM1577*, f32);
-QV1577 func_0016be98(u32);
+QV1577 YS__OBJ__get_center_pos(u32);
 s32 YS__OBJ__is_exist(u32);
 
 }

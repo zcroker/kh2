@@ -119,7 +119,7 @@ void func_002dd790(u8* p) {
 namespace n002dd7d0 {
 typedef struct V4 { f32 x, y, z, w; } V4;
 void YS__PLAYER___OVR_exec(void*) asm("YS__PLAYER___OVR_exec");
-void func_00183768(f32, void*, void*) asm("func_00183768");
+void YS__OBJ__set_movement(f32, void*, void*) asm("YS__OBJ__set_movement");
 u8* func_002dc7c8(s32) asm("func_002dc7c8");
 f32 func_002dc808(s32) asm("func_002dc808");
 f32 fabsf(f32) asm("fabsf");
@@ -136,7 +136,7 @@ void Ti__MGJumpPlayer___OVR_exec(u8* p) {
     V4* dir = (V4*)(*(u8**)(p + 0xb44) + 0xa30);
     v.w = v.z = v.y = 0.0f;
     v.x = dir->x;
-    func_00183768(s, p, &v);
+    YS__OBJ__set_movement(s, p, &v);
     if (*(u32*)(*(u8**)(p + 0xb44) + 8) & 2) {
         *(u32*)(p + 0x108) |= 0x10000;
     }

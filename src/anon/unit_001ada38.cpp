@@ -1498,7 +1498,7 @@ void func_001afaf0(u32 a0) {
         p = (u32*)((u8*)p + 12);
     } while ((s32)(u32)p < (s32)(u32)end);
 
-    u32 s0 = func_00170b30(0x00080000);
+    u32 s0 = YS__CACHE_BUFF__FixAlloc(0x00080000);
     YS__VOICE__ReadEntryId(566, s0);
     YS__VOICE__ReadEntryId(567, s0);
     YS__VOICE__ReadEntryId(568, s0);

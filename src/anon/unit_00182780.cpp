@@ -120,7 +120,7 @@ void YS__UNIT__Entry(void* o, u8 f) {
     }
 }
 
-void func_00182a78(u32 v) {
+void YS__UNIT__EntryScript(u32 v) {
     new YS::UNIT(0, v, 0);
 }
 

@@ -106,7 +106,7 @@ extern u64 D_0034c710;
 extern u8 D_0034c70c;
 extern u8 D_0034c6f0[];
 void func_00143228(void);
-void func_00160de0(s32);
+void dk__BgObj__hideGroup(s32);
 void* ryj__PAX__each_group(void*, s32, void*);
 s32 func_001dc9e0(void*);
 void func_001dcc30(void*);
@@ -174,7 +174,7 @@ void YS__OBJCLSN__check(u32, u32, u32);
 void func_001980d0(void*);
 void func_0018c420(void*);
 extern void* D_0034ee90[];
-void func_0018aba0(u8* p);  // 0x0018aba0: definition moved into src/yasui/libys/npc.cpp
+void YS__NPC__NPC(u8* p);  // 0x0018aba0: definition moved into src/yasui/libys/npc.cpp
 
 u8 YS__ATTACK_CHECK__is_hit(u8*, u8*, u8*);  // state_check5or6
 u8* YS__ATTACKPARAM__get_combo_param(u32, u32);
@@ -365,14 +365,14 @@ void func_00224cf0(u32);
 void func_00227130(u8* p);  // 0x00227130: definition moved into src/anon/unit_00224780.cpp
 
 // Converts a degree rotation (y offset by 180) to radians and applies it.
-void func_0016b070(void*, f32*);
+void YS__OBJ__set_xyzrot(void*, f32*);
 void func_0016aeb8(void*, f32);
 s32 func_002283b0(void*, f32*);
 static inline void DegToRad(u8* p, f32* v) {
     v[0] = v[0] * 0.0174532924f;
     v[1] = (v[1] + 180.0f) * 0.0174532924f;
     v[2] = -(v[2] * 0.0174532924f);
-    func_0016b070(p, v);
+    YS__OBJ__set_xyzrot(p, v);
 }
 void sa__EVENT__set_rot(u8* p, f32* v);  // 0x0022f6b8: definition moved into src/anon/unit_0022d358.cpp
 

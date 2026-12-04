@@ -30,11 +30,11 @@ void func_001c6ea0(void* o, u32 a, u32 b, u32 c) {
 
 // 001c6ee8 (from src/anon/batch_w13.cpp)
 namespace n001c6ee8 {
-void func_0016a9a0(void*) asm("func_0016a9a0");  // to_16a950
+void YS__OBJ___OVR_exec(void*) asm("YS__OBJ___OVR_exec");  // to_16a950
 void func_001c14e0(void*) asm("func_001c14e0");
 void MANAGER_exec_zsort(u8*) asm("_ZN2YS10MASSEFFECT7MANAGER10exec_zsortEv");
 void MANAGER_exec_zsort(u8* self) {
-    func_0016a9a0(self);  // to_16a950
+    YS__OBJ___OVR_exec(self);  // to_16a950
     func_001c14e0(*(void**)(self + 2548));
 }
 } // n001c6ee8

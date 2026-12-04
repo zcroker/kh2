@@ -44,7 +44,7 @@ u32 func_001342a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001342a8: definition mo
 
 u32 func_0014f268(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f268: definition moved into src/anon/unit_0014ecb8.cpp
 
-u32 func_00161880(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00161880: definition moved into src/anon/unit_001614e8.cpp
+u32 dk__Camera__draw_queue_flush(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00161880: definition moved into src/anon/unit_001614e8.cpp
 
 // 00167618: moved to src/anon/unit_00167358.cpp
 

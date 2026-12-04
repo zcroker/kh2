@@ -14,7 +14,7 @@ void Tz__MenuCursor__SetPri(u32, u32, u32, u32) asm("_Z22Tz__MenuCursor__SetPrij
 s32 func_00139d78(void*);
 Vec4* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
 
-void func_00170dd0(void);
+void YS__CACHE_BUFF__WaitFlush(void);
 void func_003058a0(s32);
 void func_01f18014(s32, void*);
 void func_00170c00(u32);
@@ -81,7 +81,7 @@ void u_call0_0018d790(void);  // 0x0018d790: definition moved into src/anon/unit
 
 void func_00198660(u32);  // to_1b0250_field
 void YS__SINGLETON_SE__exec(u8*, Vec4*);
-void func_0016a9b8(u32);
+void YS__OBJ___OVR_post_exec(u32);
 // 00198690: moved to src/anon/unit_00197fe0.cpp
 
 // Calls func_0015ee10 for every bit set in the 64-bit mask.

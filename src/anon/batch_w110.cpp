@@ -196,8 +196,8 @@ extern u32 D_004f63a8;
 extern u32 D_004f63ac;
 extern u8 D_0032f054;
 u32 func_001d1438(u32);
-s32 func_0016f6f8(u32);  // check_flag_4000_type
-s32 func_0016f770(u32);  // in_id_special_range
+s32 YS__OBJENTRY__IsActor(u32);  // check_flag_4000_type
+s32 YS__OBJENTRY__AllocFriendPriority(u32);  // in_id_special_range
 u32 YS__OBJENTRY__ReadRequestSub(u32, u32, u32, s32);
 u32 func_0016ef28(u8);
 }

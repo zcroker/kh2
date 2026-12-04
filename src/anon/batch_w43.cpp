@@ -148,11 +148,11 @@ void kn__MotionPrototype0__ctor(P3* p);  // 0x00127f40: definition moved into sr
 
 u32 YS__OBJ__SearchByEntry(u32 id);  // 0x0016b740: definition moved into src/anon/unit_00169f98.cpp
 
-s32 func_0016f6f8(u32 id);  // 0x0016f6f8: definition moved into src/anon/unit_0016e8f8.cpp
+s32 YS__OBJENTRY__IsActor(u32 id);  // 0x0016f6f8: definition moved into src/anon/unit_0016e8f8.cpp
 
 void trap_obj_search_by_unit_arg(u8* p);  // 0x00172c38: definition moved into src/anon/unit_00171e58.cpp
 
-void func_00174290(u8* p);  // 0x00174290: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_player_lockon(u8* p);  // 0x00174290: definition moved into src/anon/unit_00171e58.cpp
 
 // 001852b8: moved to src/anon/unit_00183088.cpp
 

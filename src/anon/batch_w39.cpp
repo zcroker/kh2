@@ -94,7 +94,7 @@ extern Vec4 D_01c5f4e0;
 void func_00175538(void);
 void func_002fd188(void (*)(void));  // pool_alloc_block
 Vec4 func_00143e50(u16, int);
-void func_00173348(void* p);  // 0x00173348: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_bg_get_normal(void* p);  // 0x00173348: definition moved into src/anon/unit_00171e58.cpp
 
 // --- 00188670
 struct S188 { u32 a; u32 b; u32 c; };

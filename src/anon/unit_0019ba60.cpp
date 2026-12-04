@@ -122,13 +122,13 @@ u32 YS__OBJ__is_hit_attack(u32 a0) {
 
 // ---- 0019bb98 from src/anon/batch_w68.cpp
 namespace n0019bb98 {
-f32 func_0016a0a0(void*) asm("func_0016a0a0");
+f32 YS__OBJ__get_weight(void*) asm("YS__OBJ__get_weight");
 s32 func_001c0cd8(void*) asm("func_001c0cd8");
 s32 YS__OBJ__is_stop(void*) asm("YS__OBJ__is_stop");
 s32 YS__OBJ__is_heavy(u8* p) asm("YS__OBJ__is_heavy");
 s32 YS__OBJ__is_heavy(u8* p) {
     s32 r = 0;
-    if (func_0016a0a0(p) == 0.0f || (*(u32*)(p + 264) & 4) || (*(u32*)(p + 352) & 0x2000000)
+    if (YS__OBJ__get_weight(p) == 0.0f || (*(u32*)(p + 264) & 4) || (*(u32*)(p + 352) & 0x2000000)
         || func_001c0cd8(p) || (*(u32*)(*(u8**)(p + 12) + 8) & 4) || YS__OBJ__is_stop(p))
         r = 1;
     return r;

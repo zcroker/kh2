@@ -49,7 +49,7 @@ s32 func_0016ffc8(u8* p);  // 0x0016ffc8: definition moved into src/anon/unit_00
 
 u8 func_001688b8(void);
 u8 func_002ba200(void);
-u8 func_00170c50(void);
+u8 YS__CACHE_BUFF__IsFlushingList(void);
 u8 YS__CACHE_BUFF__IsFlushing(void);  // 0x00170cd0: definition moved into src/anon/unit_0016e8f8.cpp
 
 // YS::FORMRAM::set_ability: store an ability id into the first free slot (bit 15 = equipped).

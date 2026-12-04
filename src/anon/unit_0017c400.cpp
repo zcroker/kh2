@@ -481,7 +481,7 @@ void YS__ACTION_JUMP__party_jump(u8* a0, u8* a1)
 namespace x20 {
 void operator delete[](void*) asm("func_00106450");
 void kn__ModelObj__setStealth(u8* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__setStealthjjjj");
-void wtarget_00160de0(u32 id, u32, u32, u32) asm("_Z16wtarget_00160de0jjjj");
+void dk__BgObj__hideGroup(u32 id, u32, u32, u32) asm("_Z20dk__BgObj__hideGroupjjjj");
 u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) asm("_Z17YS__AREAINFO__Getjjjj");
 void wtarget_001e0750(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001e0750jjjj");
 void Tz__MultiSeq__dtor(u8* p, u32, u32, u32) asm("_Z18Tz__MultiSeq__dtorjjjj");

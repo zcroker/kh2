@@ -23,7 +23,7 @@ void dk__Vsync__vsync_task(void);
 void func_00102788(u32, u32, u32, void*);
 u8 Tz__Config__isCameraHRev(void*);
 void dk__BgObj__showGroup(u32);
-void func_0015c2a0(u32, u64);
+void dk__ObjEntry__create(u32, u64);
 void func_0011c4e8(u32, void*, u32, u32, u32, u32, f32);
 void func_0011c4b0(u32, void*);
 f32 YS__MATH__VectorAngle(Vec4*, Vec4*);  // vec3_dot_clamped
@@ -52,9 +52,9 @@ s32 func_0010f600(u8* p);  // 0x0010f600: definition moved into src/anon/unit_00
 
 // 00158548: moved to src/harata/libdk/cameraconfig.cpp
 
-void func_0015c450(u32 n);  // 0x0015c450: definition moved into src/anon/unit_0015bab8.cpp
+void dk__ObjEntry__show(u32 n);  // 0x0015c450: definition moved into src/anon/unit_0015bab8.cpp
 
-void func_00161598(u8* p);  // 0x00161598: definition moved into src/anon/unit_001614e8.cpp
+void dk__Motion__calc(u8* p);  // 0x00161598: definition moved into src/anon/unit_001614e8.cpp
 
 // 0016d920: moved to src/anon/unit_0016d2e0.cpp
 
@@ -83,7 +83,7 @@ s32 YS__SACRIFICE__IsSacrifice(u32);
 void func_001ac378(void*, u32, u32, u32, u32, u32, u32);
 void func_001aa668(void*, void*);
 u32 func_001b1400(u32);
-void func_001682b8(u32, u32);
+void YS__FILE__Read(u32, u32);
 s32 func_001b5cb8(u8*);
 void func_001b8450(void*, u32, u32);
 s32 func_001bb4a0(void);

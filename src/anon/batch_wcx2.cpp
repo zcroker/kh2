@@ -542,7 +542,7 @@ extern u8* D_00348800;
 void dk__POLYGONSE__destroy(void);
 void func_001537f8(void);
 void func_00106420(void*);
-void func_00145ab8(u8*);
+void dk__OctDrawFile__dtor(u8*);
 void dk__Octree__destroy(void);  // 0x00142f50: definition moved into src/anon/unit_00142c90.cpp
 
 struct Node6 { u8 pad[236]; Node6* sib; Node6* child; u8 pad2[4]; u32 flags; u8 pad3[28]; s16 h280; s16 h282; };
@@ -701,7 +701,7 @@ void YS__VM__dtor(u8*);
 void func_0016c7d8(u8*);
 void ryj__PAX__ensure(u8*);
 void func_001b1c10(u32, f32);
-void func_0016c640(s32);
+void YS__OBJ__StopEndAll(s32);
 void YS__LIMIT_TABLE__update_score(u32, u32);
 void func_00170950(u32);
 s32 func_001b5858(u8*);
@@ -718,7 +718,7 @@ struct Ev18 { u32 res; u8 pad[4]; u8* obj; };
 struct Sn18 { u8 pad[4]; u16 id; u8 pad2[2]; u16 sy; u8 pad3[4]; s16 kind; s16 sx; u8 arg[2]; };
 s32 sa__EVENT__checkStart(u16);
 Ev18* func_00227d10(s16);
-u8* func_0016f000(u32, Vec4*, f32);
+u8* YS__OBJENTRY__Appear(u32, Vec4*, f32);
 void YS__OBJ__is_valid(u8*);  // list_contains_ptr
 void func_00233280(u8*);
 u32 func_00232e60(void);
@@ -1554,7 +1554,7 @@ HeapE* GetAllocatorE(void) asm("_ZN4AREA12GetAllocatorEv");
 void* AllocE(u32 n) asm("_ZN4AREA5AllocEj");
 void PaxCtorE(void* p) asm("_ZN3ryj3PAXC1Ev");
 void EvAllocInitE(void* self, void* buf, s32 n) asm("_ZN2sa11EVENT_ALLOC4initEPvi");
-void* func_00170b30(s32 n);  // alloc_align128
+void* YS__CACHE_BUFF__FixAlloc(s32 n);  // alloc_align128
 void func_00134668(void* p);
 struct PoolA { u32 v; PoolA() { v = 0; } };
 struct PoolB { s32 id; u32 v; PoolB() { id = -1; } };
@@ -2611,8 +2611,8 @@ void func_001433e8(void);
 void func_00144250(void);
 void func_0014df48(void);
 void func_0015de18(void);
-void func_00161868(void);
-void func_00161880(void);
+void dk__Camera__packet_kick(void);
+void dk__Camera__draw_queue_flush(void);
 void func_001618a0(void);
 void func_00161a10(void);
 void func_00161a28(void);
@@ -2972,7 +2972,7 @@ extern u8 D_003479a8[];
 void kn__ModelBG__ctor(u8* p);  // 0x0011f4b8: definition moved into src/anon/unit_0011c128.cpp
 
 // ---- 00142bf8
-void func_0014ed28(u32, s32);
+void dk__POLYGONSE__createSe(u32, s32);
 void dk__OctCollFile__createPolygonSe(u8* p);  // 0x00142bf8: definition moved into src/anon/unit_00141458.cpp
 
 // ---- 00180378
@@ -3004,7 +3004,7 @@ void func_00265b88();  // 0x00265b88: definition moved into src/anon/unit_002655
 s32 func_00224e90();
 u32 func_001050c8();
 u32* func_001063c0_5550(u32, u32) asm("func_001063c0");
-u32 func_00170b30_5550(u32) asm("func_00170b30");
+u32 func_00170b30_5550(u32) asm("YS__CACHE_BUFF__FixAlloc");
 void func_00225e70(u32*, u32, u32);
 union UP_00225550 { u32* p; u32 i; };
 extern u32 D_0035db18_5550 asm("D_0035db18"); extern UP_00225550 D_0035dae4; extern u32 D_0035dae8;
@@ -3212,11 +3212,11 @@ void func_001407d0(u8*);
 void dk__ObjCamera__setCamera(u8*, u8);
 void func_00140760(u8*);
 void func_0015a5a8(u8*);
-void func_00159070_x8002(u8*) asm("func_00159070");
+void func_00159070_x8002(u8*) asm("dk__ReactionCamera__update");
 void func_00159b00(u8*);
 void func_00159368(u8*);
 void dk__DangleCamera__update(u8*);
-void func_00158708(u8*);
+void dk__ScopeCamera__update(u8*);
 void func_00158658(u8*);
 void dk__FPSCamera__update(u8*);
 void func_001589d0(u8*);
@@ -3366,7 +3366,7 @@ extern s32 D_003520c0;
 s32 func_0018ca48_x8557(s32) asm("func_0018ca48");
 s32 func_001d87b8(s32);
 void func_001d86a0_x8559(s32, s32) asm("func_001d86a0");
-void func_0016be98(V1cd078*, u8*);
+void YS__OBJ__get_center_pos(V1cd078*, u8*);
 void func_001ccf18(V1cd078*, s32, s32);
 // 001cd078: moved to src/anon/unit_001cd078.cpp
 
@@ -5851,7 +5851,7 @@ void dk__ModelSprite__ModelSprite(u8* p);
 void func_0031a830(u32* p);
 void func_001447c0_x14971(u8* p, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) asm("func_001447c0");
 void func_00145b90(Obj145830* o, s32 a);
-void func_00146d28(Obj145830* o);
+void dk__OctDrawFile__clearNodeObjDrawList(Obj145830* o);
 void dk__OctDrawFile__OctDrawFile(Obj145830* o, Hdr145830* h, u8 flag, s32 a);  // 0x00145830: definition moved into src/anon/unit_00145600.cpp
 
 // --------------------
@@ -6090,7 +6090,7 @@ void func_0015f288();
 void dk__BgObj__init(u8*, u8*);
 void dk__Octree__create(u8*, u8*, u8, u64);
 void func_0015f8d8(void*, s32, V15eba8*, V15eba8*, V15eba8*, s32, s32);
-void func_0015c2a0(s32, u64);
+void dk__ObjEntry__create(s32, u64);
 u32 func_001492e0(u8*);
 void ryj__PAX__init(u8*, u32);
 void ryj__PAX__start_group(u8*, s32, s32, s32, s32, s32);
@@ -6135,7 +6135,7 @@ struct F1d38a0 { V1d38a0 pos; u32 mask; f32 f14, f18, f1c, f20, f24, f28, f2c; }
 s32 YS__OBJ__is_heavy(u8*);
 s32 func_0016a040(u8*);
 V1d38a0* func_0016c028_1d38a0(u8*) asm("YS__OBJ__get_pos");
-f32 func_0016a0a0(u8*);
+f32 YS__OBJ__get_weight(u8*);
 void YS__MATH__VectorRotY(f32, V1d38a0*, V1d38a0*);
 // 001d38a0: moved to src/anon/unit_001d35e0.cpp
 

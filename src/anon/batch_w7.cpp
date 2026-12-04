@@ -16,7 +16,7 @@ void func_00188470(u32, u32, f32);
 void func_001d6a80(u32);
 void YS__PARTY___OVR__dead(u32);
 void func_00180ce0(u32);
-u8 func_0017ee68(u32);
+u8 YS__MOTION__dtor(u32);
 void YS__LIMIT__camera_start(u32, u32, f32, u32);
 void func_00191c30(f32);
 u8 YS__JUMPER__get_jump_area(u32, u32);

@@ -153,8 +153,8 @@ namespace n0014bb00 {
 
 // set the rectangle at +320 (x, y, w, h)
 struct Rect0014bb00 { u8 pad[320]; s16 x, y; u16 w, h; };
-void func_0014bb00(Rect0014bb00* r, s16 x, s16 y, u16 w, u16 h) asm("_Z13func_0014bb00jjjjj");
-void func_0014bb00(Rect0014bb00* r, s16 x, s16 y, u16 w, u16 h) {
+void dk__RectScis__setScis(Rect0014bb00* r, s16 x, s16 y, u16 w, u16 h) asm("_Z21dk__RectScis__setScisjjjjj");
+void dk__RectScis__setScis(Rect0014bb00* r, s16 x, s16 y, u16 w, u16 h) {
     r->x = x;
     r->y = y;
     r->w = w;

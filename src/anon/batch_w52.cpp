@@ -76,7 +76,7 @@ struct Job168 {
 Job168* func_00168218(void);
 void func_0014d430(void);
 u32 func_001682f0(void*, u32, u32, u32);
-u32 func_001682b8(void*, u32);
+u32 YS__FILE__Read(void*, u32);
 
 // Worker loop: runs queued jobs forever.
 // 001685f0: moved to src/yasui/libys/file.cpp
@@ -91,7 +91,7 @@ f32 YS__OBJ__get_bone_matrix(u32, u32, f32*);
     "vmulax.xyzw ACC, $vf1, $vf5x\n\tvmadday.xyzw ACC, $vf2, $vf5y\n\tvmaddaz.xyzw ACC, $vf3, $vf5z\n\t" \
     "vmaddw.xyzw $vf5, $vf4, $vf5w\n\tsqc2 $vf5, 0(%2)" : : "r"(m), "r"(v), "r"(out) : "memory")
 
-Vec4* func_0016b478(Vec4* out, f32 s, u32 a, u32 b);  // 0x0016b478: definition moved into src/anon/unit_00169f98.cpp
+Vec4* YS__OBJ__get_bone_pos(Vec4* out, f32 s, u32 a, u32 b);  // 0x0016b478: definition moved into src/anon/unit_00169f98.cpp
 
 extern Vec4 D_01c5f480;
 struct Ref173 {

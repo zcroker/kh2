@@ -512,13 +512,13 @@ extern u32 D_00348818;
 
 extern f32 D_00349e10;
 
-u32 func_00146d68(u32);
+u32 dk__OctDrawFile__clearObjDrawList(u32);
 
 u32 func_0011c4b0(u32);
 
 u32 kn__ModelObj__playAnimation(u32, f32);
 
-u32 func_001422a0(u32, u32, u32);
+u32 dk__OctCollFile__getNormal(u32, u32, u32);
 
 u32 func_001471d8(u32, u32);
 
@@ -576,7 +576,7 @@ u32 func_001708f8(...);
 
 void func_00153cc8(u32, u32, u32, u32, u32);
 
-u32 func_0016c060(...);
+u32 YS__OBJ__get_face(...);
 
 void func_00154100(u32, u32, u32);
 
@@ -646,7 +646,7 @@ void dk__GAUGE_PLAYER__setFace(u32);
 
 u32 func_001396c0(u32);
 
-u32 func_00166cf0(u32);
+u32 dk__GAUGE_STATUS__isDead(u32);
 
 void func_002ba390();
 
@@ -712,7 +712,7 @@ extern void func_00143110(u32);
 
 extern void func_00153948(u32);
 
-extern void func_0015c450(u32);
+extern void dk__ObjEntry__show(u32);
 
 extern void ryj__PAX__start_group(void*, u32, u32, u32, u32, u32);
 
@@ -736,21 +736,21 @@ extern void func_00143328(void*);
 
 extern void func_001616f0(u32, f32);
 
-u32 func_00168808(u32);
+u32 YS__FILE__Init(u32);
 
 u32 pad_system_init();
 
 u32 func_001b13d8();
 
-u32 func_0016e8f8();
+u32 YS__OBJENTRY__Load();
 
 u32 YS__PROGRESS__Read();
 
 u32 YS__BATTLE__SysInit();
 
-u32 func_00196170();
+u32 YS__VMCOMMON__Init();
 
-u32 func_00196300();
+u32 YS__WORLDPOINT__SysInit();
 
 u32 YS__SOUNDINFO__Init();
 
@@ -802,7 +802,7 @@ u32 func_0019c400(...);
 
 void func_0017d0e8(void*, f32);
 
-u32 func_0016b070(u32, u32);
+u32 YS__OBJ__set_xyzrot(u32, u32);
 
 f32 func_002f8ad0(f32, f32);
 
@@ -856,7 +856,7 @@ extern u32 D_0034d8a0;
 
 void YS__OBJENTRY__ReadRequestSub(u32, u32, u32, u32);
 
-u32 func_0016f6f8(...);
+u32 YS__OBJENTRY__IsActor(...);
 
 u32 YS__WEAPON_MSET__GetFilename(u32, u32, u32);
 
@@ -866,17 +866,17 @@ u32 strlen(...);
 
 u32 func_002ff2e8(...);
 
-void func_00170dd0(u32);
+void YS__CACHE_BUFF__WaitFlush(u32);
 
-void func_00170c50();
+void YS__CACHE_BUFF__IsFlushingList();
 
 u32 func_00170e18();
 
-void func_00170670();
+void YS__CACHE_BUFF__FlushCompaction();
 
 extern u8 D_0034dcac;
 
-u32 func_00170240(...);
+u32 YS__CACHE_BUFF__SearchByName(...);
 
 void func_00170e58();
 
@@ -898,7 +898,7 @@ void func_001ac7c8(u32, u32);
 
 u32 func_00102c18(...);
 
-void func_001733f8();
+void YS__trap_bg_set_belt_conveyor_task();
 
 u32 func_0015ef38();
 
@@ -1028,7 +1028,7 @@ void func_0017f268(u32, u32, f32, f32);
 
 u32 YS__MOTION__is_change(u32, u32);
 
-f32 func_00180448(u32, u32, f32, f32);
+f32 YS__MOTION__walk_to_run(u32, u32, f32, f32);
 
 u32 func_00180cd0(u32);
 
@@ -1102,7 +1102,7 @@ u32 YS__OBJ_ATTACK__clear(...);
 
 void func_001dc920(u32 a0);
 
-void func_0016b5b8(u32 a0);
+void YS__OBJ___OVR_leave_req(u32 a0);
 
 void YS__UNIT_GROUP__dead_enemy(u32 a0, u32 a1);
 
@@ -1218,7 +1218,7 @@ u32 func_001991a8(...);
 
 u32 func_0019abe8();
 
-u32 func_0015f718(...);
+u32 dk__Map__isOnGroup(...);
 
 u32 func_0015ee90(...);
 
@@ -1377,7 +1377,7 @@ void func_001980d0(u32 a0, u32 a1, u32 a2, u32 a3);
 
 u32 YS__OBJENTRY__make_mdlx_path(...);
 
-s32 func_0016f770(u32 a0);
+s32 YS__OBJENTRY__AllocFriendPriority(u32 a0);
 
 u32 YS__OBJENTRY__make_apdx_path(u32 a0, u32 a1);
 
@@ -1441,7 +1441,7 @@ extern u8 D_01c90000[];
 
 void func_001afa88(u32 a0);
 
-u32 func_00170b30(...);
+u32 YS__CACHE_BUFF__FixAlloc(...);
 
 void YS__VOICE__ReadEntryId(u32 a0, u32 a1);
 
@@ -1796,7 +1796,7 @@ u32 func_0014fa48(u32, u32, u32, u32, u32, f32);
 
 u32 YS__LIMIT_TABLE__get_filename(u32 a0);
 
-void func_00170530(u32 a0, u32 a1, u32 a2, u32 a3);
+void YS__CACHE_BUFF__ReadRequestApdx(u32 a0, u32 a1, u32 a2, u32 a3);
 
 u32 func_00170978(u32 a0);
 
@@ -2275,7 +2275,7 @@ extern u8 D_0035de26;
 
 void SOUND__muteBgSeOn(u32);
 
-void func_00161ee8();
+void dk__Camera__crossFadeInit();
 
 void func_00226ee8(u32);
 
@@ -2503,7 +2503,7 @@ void func_00194070(u32, u32);
 
 void func_00194088(u32, u32);
 
-void func_00161f48(u32, f32);
+void dk__Camera__crossFadeStart(u32, f32);
 
 struct DivEntry {
     s32 key;
@@ -4358,7 +4358,7 @@ u32 func_002edfa8(u32 a0, u32 a1);
 
 void func_002edfd8(u32 a0, u32 a1);
 
-void func_0015f548();
+void dk__Map__drawAll();
 
 void YS__DARKNESS__Init();
 
@@ -4546,7 +4546,7 @@ u32 func_002cea28(...);
 
 extern u8 D_003625a8;
 
-void func_00160f10(u32 a0);
+void dk__BgObj__initMotionTimeGroup(u32 a0);
 
 void dk__MapColor__setDefaultFog(u32 a0, u32 a1, u32 a2, f32 a3, f32 a4, f32 a5, f32 a6);
 

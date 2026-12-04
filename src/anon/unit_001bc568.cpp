@@ -1972,7 +1972,7 @@ static inline V7e operator-(const V7e& a, const V7e& b) {
 s32 func_001bfca0(void*) asm("func_001bfca0");
 void func_001991a8(s32, s32) asm("func_001991a8");
 V7e* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-V7e func_0016be98(void*) asm("func_0016be98");
+V7e YS__OBJ__get_center_pos(void*) asm("YS__OBJ__get_center_pos");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
 void* func_0016a070(void*) asm("func_0016a070");
 void* YS__ITEM__WhereGet(void*, void*, s32) asm("YS__ITEM__WhereGet");
@@ -1989,7 +1989,7 @@ void YS__PRIZEBOX__get(u8* p, u8* t) {
     }
     *(u32*)(p + 2528) |= 4;
     V7e* d = (V7e*)(p + 2512);
-    *d = *YS__OBJ__get_pos(p) - func_0016be98(*(void**)(p + 2536));
+    *d = *YS__OBJ__get_pos(p) - YS__OBJ__get_center_pos(*(void**)(p + 2536));
     f32 l = d->len() * 0.05f;
     l = l < 30.0f ? 30.0f : (l > 60.0f ? 60.0f : l);
     *(f32*)(p + 2496) = l;
@@ -2173,7 +2173,7 @@ s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 f32 sinf(f32) asm("sinf");
 void YS__OBJ__get_dir(QWord*, u8*) asm("YS__OBJ__get_dir");
 void func_0016aeb8(u8*, f32) asm("func_0016aeb8");
-void func_0016be98(QWord*, u32) asm("func_0016be98");
+void YS__OBJ__get_center_pos(QWord*, u32) asm("YS__OBJ__get_center_pos");
 void func_0016ace0(u8*, QWord*) asm("func_0016ace0");
 u32 func_001a37e8(u32, s32) asm("func_001a37e8");
 void dk__TREASURE_INFO__openPrizeInfo(u32) asm("dk__TREASURE_INFO__openPrizeInfo");
@@ -2194,7 +2194,7 @@ void YS__ACTION_PRIZEBOX_GET__control(u8* a0, u8* p)
         v.v[1] -= sinf(t * pi) * 50.0f;
         YS__OBJ__get_dir(&s, p);
         func_0016aeb8(p, s.v[3] + (one - t) * 0.52359873f);
-        func_0016be98(&w, *(u32*)(p + 2536));
+        YS__OBJ__get_center_pos(&w, *(u32*)(p + 2536));
         AddTo(&s, w, v);
         func_0016ace0(p, &s);
         if (t < 0.1f) {
@@ -2260,7 +2260,7 @@ u32 func_001bfca0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001bfcc8 from src/anon/batch_w60.cpp
 namespace n001bfcc8 {
 void YS__OBJ__get_target_pos(void*, void*) asm("YS__OBJ__get_target_pos");
-void func_0016f000(s32, void*, f32) asm("func_0016f000");
+void YS__OBJENTRY__Appear(s32, void*, f32) asm("YS__OBJENTRY__Appear");
 void func_001991a8(s32, s32) asm("func_001991a8");
 void YS__PRIZEBOX__DropNmPresent(u8* p, s32 n) asm("YS__PRIZEBOX__DropNmPresent");
 void YS__PRIZEBOX__DropNmPresent(u8* p, s32 n) {
@@ -2269,7 +2269,7 @@ void YS__PRIZEBOX__DropNmPresent(u8* p, s32 n) {
     if (!n) return;
     YS__OBJ__get_target_pos(buf, p);
     if (*(s32*)(p + 2764) < n) n = *(s32*)(p + 2764);
-    for (i = 0; i < n; i++) func_0016f000(2179, buf, 0.0f);
+    for (i = 0; i < n; i++) YS__OBJENTRY__Appear(2179, buf, 0.0f);
     *(s32*)(p + 2764) -= n;
     if (*(u32*)(p + 1416) & 0x80) func_001991a8(80, n);
 }

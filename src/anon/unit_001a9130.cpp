@@ -106,8 +106,8 @@ void YS__OBJDATA___set(u32* a0) {
     u32 v0 = YS__OBJENTRY__make_mdlx_path(a0[2], 0);
     a0[3] = func_001708f8(v0, a0[0]);
 
-    if (func_0016f6f8(a0[1]) == 0) {
-        if (func_0016f770(a0[1]) == 0) {
+    if (YS__OBJENTRY__IsActor(a0[1]) == 0) {
+        if (YS__OBJENTRY__AllocFriendPriority(a0[1]) == 0) {
             u32 t7 = ((u8*)(a0[2]))[0x48];
             t7 = t7 ^ 1;
             t7 = t7 & 1;
@@ -118,7 +118,7 @@ void YS__OBJDATA___set(u32* a0) {
         }
     }
 
-    if (func_0016f6f8(a0[1]) == 0) {
+    if (YS__OBJENTRY__IsActor(a0[1]) == 0) {
         v0 = YS__OBJENTRY__make_mset_path(a0[2], a0[1], 0);
         if (v0 != 0) {
             a0[5] = func_001708f8(v0, 0xffffffffU);

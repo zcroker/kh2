@@ -19,7 +19,7 @@ void SOUND__bgSeClear(void);
 u32 SOUND__createBgLoopSe(u32, u32);
 void YS__FILE__ReadBack(u32, u32, u32, u32);
 s32 YS__CACHE_BUFF__IsFlushing(void);
-void* func_00170b30(u32);
+void* YS__CACHE_BUFF__FixAlloc(u32);
 }
 void SOUND_setReverb(s32) asm("_ZN5SOUND9setReverbEi");
 void TaskYield(u32, u32) asm("func_00102448");
@@ -128,7 +128,7 @@ u32 se_make_id(s32 a, s32 b) { return a * 1000 + b; }
 u32 dk::BGSE::alloc(char* name, u32& size) {
     u32 n = YS_FILE_GetSize(name);
     size = n;
-    return (u32)func_00170b30((n + 2047) & ~2047);
+    return (u32)YS__CACHE_BUFF__FixAlloc((n + 2047) & ~2047);
 }
 
 void dk::BGSE::free(void* p) { YS_CACHE_BUFF_FixFree(p); }

@@ -116,7 +116,7 @@ extern f32 D_00349e10;
 s32 YS__OBJ__is_exist(u32);
 void fmatrix_set_identity(QMat*);
 QMat* func_0011b720(QMat*, f32);
-QWord func_0016be98(u32);
+QWord YS__OBJ__get_center_pos(u32);
 // 001c7540: moved to src/anon/unit_001c7148.cpp (linked unit)
 }
 }

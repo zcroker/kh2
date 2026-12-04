@@ -53,8 +53,8 @@ namespace n0018aba0 {
 void func_001980d0(void*) asm("func_001980d0");
 void func_0018c420(void*) asm("func_0018c420");
 extern void* D_0034ee90[] asm("D_0034ee90");
-void func_0018aba0(u8* p) asm("func_0018aba0");
-void func_0018aba0(u8* p) {
+void YS__NPC__NPC(u8* p) asm("YS__NPC__NPC");
+void YS__NPC__NPC(u8* p) {
     func_001980d0(p);
     *(void**)p = D_0034ee90;
     *(f32*)(p + 2596) = *(f32*)(p + 2592) = 0.0f;
@@ -896,8 +896,8 @@ void YS__NPC__end_rtn_action(u8* p) {
 
 // ---- 0018c240 from src/anon/batch_w1665.cpp
 namespace n0018c240 {
-u8* func_0018c240(u8* p) asm("func_0018c240");
-u8* func_0018c240(u8* p) { return p + 2624; }
+u8* YS__NPC__get_rtn_action(u8* p) asm("YS__NPC__get_rtn_action");
+u8* YS__NPC__get_rtn_action(u8* p) { return p + 2624; }
 }  // namespace n0018c240
 
 // ---- 0018c250 from src/yasui/libys/npc.cpp

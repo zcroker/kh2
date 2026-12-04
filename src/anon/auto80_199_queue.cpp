@@ -324,7 +324,7 @@ void func_0015b5d8(u32 a0);  // 0x0015b5d8: definition moved into src/anon/unit_
 
 // 00160960: moved to src/harata/libdk/bgobj.cpp
 
-void func_00161668(u8* a0, f32 a1);  // 0x00161668: definition moved into src/anon/unit_001614e8.cpp
+void dk__Motion__addTime(u8* a0, f32 a1);  // 0x00161668: definition moved into src/anon/unit_001614e8.cpp
 
 u32 func_00168f18();  // 0x00168f18: definition moved into src/anon/unit_00168aa0.cpp
 
@@ -340,7 +340,7 @@ u32 func_0016aef0(u32 a0, u32 a1);  // 0x0016aef0: definition moved into src/ano
 
 f32 func_0016b558(u32 a0, u32 a1);  // 0x0016b558: definition moved into src/anon/unit_00169f98.cpp
 
-void func_0016b5b8(u8* a0);  // 0x0016b5b8: definition moved into src/anon/unit_00169f98.cpp
+void YS__OBJ___OVR_leave_req(u8* a0);  // 0x0016b5b8: definition moved into src/anon/unit_00169f98.cpp
 
 u32 func_0016bba8(u8* a0, u32 a1, u32 a2);  // 0x0016bba8: definition moved into src/anon/unit_00169f98.cpp
 
@@ -370,7 +370,7 @@ void func_00170888(u32 a0);  // 0x00170888: definition moved into src/anon/unit_
 
 u32 func_00170978(u32 a0);  // 0x00170978: definition moved into src/anon/unit_0016e8f8.cpp
 
-void func_001709d0(s32 a0);  // 0x001709d0: definition moved into src/anon/unit_0016e8f8.cpp
+void YS__CACHE_BUFF__Destroy(s32 a0);  // 0x001709d0: definition moved into src/anon/unit_0016e8f8.cpp
 
 void func_00171740(u32* a0);  // 0x00171740: definition moved into src/anon/unit_00170f58.cpp
 

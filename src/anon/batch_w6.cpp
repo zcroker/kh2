@@ -36,10 +36,10 @@ void YS__trap_sysobj_motion_start(u32* p);  // 0x00171150: definition moved into
 
 void YS__NMPLAYER__set_param(u32, f32, f32, f32, f32);
 struct S1a40 { u32* obj; f32 a, b, c, d; };
-void func_00171a40(S1a40* p);  // 0x00171a40: definition moved into src/anon/unit_00170f58.cpp
+void YS__trap_obj_set_cannon_param(S1a40* p);  // 0x00171a40: definition moved into src/anon/unit_00170f58.cpp
 
 void YS__ACT__TABLE__add(u32, u32, u32, u32, void*);
-void func_00172f00(u32* p);  // 0x00172f00: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_act_table_add(u32* p);  // 0x00172f00: definition moved into src/anon/unit_00171e58.cpp
 
 // 00178cf8: moved to src/yasui/libys/player.cpp
 
@@ -154,7 +154,7 @@ void func_002e76b0(u8*);
 void func_002e77a8(u8*);
 // 002e7768: moved to src/anon/unit_002e7658.cpp
 
-void func_0016c568(u32, u32, f32);
+void YS__OBJ__stop(u32, u32, f32);
 void Ts__trap_obj_stop(u32* p);  // 0x002e7c78: definition moved into src/anon/unit_002e7b10.cpp
 // 002f0948: moved to src/naka/libkn/trapfunctions.cpp
 

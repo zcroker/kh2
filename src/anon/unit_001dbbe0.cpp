@@ -39,7 +39,7 @@ u32 YS__OBJ__is_exist(u32);
 kn::FVector* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 void YS__BG__IsCulling(dk::Aabbox*);
 f32 func_002f8ad0(f32, f32);
-u8* func_0016f000(u32, kn::FVector*, f32);
+u8* YS__OBJENTRY__Appear(u32, kn::FVector*, f32);
 void func_0016c018(u8*, s32, u32);
 }
 extern u32 D_0034e948;
@@ -112,7 +112,7 @@ u8* YS__CROWDEFFECT__appear_obj(Obj1dbc58* o, kn::FVector* dir) {
     t = *(kn::FVector*)o;
     t.y += *(f32*)(o->f92 + 8);
     f32 h = func_002f8ad0(dir->x, dir->z);
-    u8* r = func_0016f000(*(u32*)(o->f92 + 4), &t, h);
+    u8* r = YS__OBJENTRY__Appear(*(u32*)(o->f92 + 4), &t, h);
     if (r) {
         func_0016c018(r, 1, o->f88);
         D_00352ad0 = RandR(8.0f, 22.0f);

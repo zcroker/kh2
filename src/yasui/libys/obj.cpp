@@ -10,7 +10,7 @@ namespace YS {
 
 // 0x0016b0d0: definition moved into src/anon/unit_00169f98.cpp
 
-extern "C" void func_0016c460(u32, u32);
+extern "C" void YS__OBJ__get_jump_height_2(u32, u32);
 
 // 0x0016c4e8: definition moved into src/anon/unit_00169f98.cpp
 

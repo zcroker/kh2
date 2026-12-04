@@ -583,7 +583,7 @@ W1962QVb oc_get_normal(u16, bool) asm("_ZN2dk6Octree9getNormalEtb");
 s32 oc_get_attr_kind(u16, bool) asm("_ZN2dk6Octree11getAttrKindEtb");
 u32* ocf_get_attr(W1962OcF*, u16) asm("_ZN2dk11OctCollFile7getAttrEt");
 W1962QVb* w1962_effect_angle(void*) asm("_ZN3ryj6EFFECT5angleEv");
-W1962QVb func_001422a0(W1962OcF*, u16) asm("func_001422a0");
+W1962QVb dk__OctCollFile__getNormal(W1962OcF*, u16) asm("dk__OctCollFile__getNormal");
 void* YS__EFFECT__CategoryStart(W1962Cnt*, u64, W1962QVb*, s32, s32, s32) asm("YS__EFFECT__CategoryStart");
 W1962QVb YS__MATH__VectorToAngle(const W1962QVb&) asm("YS__MATH__VectorToAngle");
 void YS__HITMARK__Add(void*) asm("YS__HITMARK__Add");
@@ -596,7 +596,7 @@ void YS__ATTACK__hit_bg(W1962Ob* o, u16 id, W1962QVb* pos, W1962Hit* h) {
         n = oc_get_normal(id, 0);
         kind = oc_get_attr_kind(id, 0);
     } else {
-        n = func_001422a0(h->t->f, id);
+        n = dk__OctCollFile__getNormal(h->t->f, id);
         kind = *ocf_get_attr(h->t->f, id) & 0xf;
     }
     u64 t;

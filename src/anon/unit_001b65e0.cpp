@@ -39,7 +39,7 @@ void YS__LIGHT__set_color(W1624Eff*, s32, s32, s32, s32, f32);
 void func_00102470(void*, f32);
 void func_0019ec88(W1624Fade*);
 void func_0019ecb0(W1624Fade*, f32);
-void func_00170dd0(void*);
+void YS__CACHE_BUFF__WaitFlush(void*);
 void func_00170320(s32);
 void func_0016ef28(s32);
 void func_00170888(void*);
@@ -96,7 +96,7 @@ void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y)
         D_00350448.f0c = two;
         D_00350448.f10 = two;
         func_0019ecb0(&D_00350448, zero);
-        func_00170dd0(task);
+        YS__CACHE_BUFF__WaitFlush(task);
         func_00170320(5000);
         func_0016ef28(c->form);
         func_00170888(task);

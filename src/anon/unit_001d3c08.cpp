@@ -29,7 +29,7 @@ void YS__LIMIT_TABLE__SummonRead(u32 a0) asm("YS__LIMIT_TABLE__SummonRead");
 void YS__LIMIT_TABLE__SummonRead(u32 a0) {
     u32 s0 = a0;
     u32 v0 = YS__LIMIT_TABLE__get_filename(s0);
-    func_00170530(v0, 5000, 7, 0);
+    YS__CACHE_BUFF__ReadRequestApdx(v0, 5000, 7, 0);
 
     u32 p = *(u32*)(s0 + 36);
     if (p != 0) {

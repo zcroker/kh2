@@ -101,7 +101,7 @@ struct Hit165ad8 {
     f32 f128;
 };
 void func_0031b9e0(Hit165ad8*);
-Ent165ad8* func_00165ef0(Ent165ad8*);
+Ent165ad8* dk__ObjOcc__each(Ent165ad8*);
 s32 dk__OctCollFile__isSmallMatrix(void*);
 s32 func_001424c0(void*, Hit165ad8*);
 s32 dk__ObjOcc__collisionDown(Hit165ad8* h, f32* minDist);  // 0x00165ad8: definition moved into src/anon/unit_001656b8.cpp

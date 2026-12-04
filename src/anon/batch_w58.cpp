@@ -77,7 +77,7 @@ extern union { u32 v; u8 c; } D_0034c7a4;
 void func_001656c0(Nd12*);
 void* func_001063c0(u32, u32);
 void func_001415e8(void*, u32, s32);
-void func_001656d0(Nd12* n, u32 a1, u32 a2);  // 0x001656d0: definition moved into src/anon/unit_001656b8.cpp
+void dk__ObjOcc__setup(Nd12* n, u32 a1, u32 a2);  // 0x001656d0: definition moved into src/anon/unit_001656b8.cpp
 
 // p[0] = p[0] + p[1] (vector), returned through a function-local static.
 extern s8 D_004f62b0;

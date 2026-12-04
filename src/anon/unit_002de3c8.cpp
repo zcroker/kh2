@@ -372,7 +372,7 @@ s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 // 0x002d3f18: definition moved into src/anon/unit_002d2498.cpp
 
 void YS__STDOBJ___OVR_post_exec(u8*) asm("YS__STDOBJ___OVR_post_exec");
-void func_0016b070(u8*, f32*) asm("func_0016b070");
+void YS__OBJ__set_xyzrot(u8*, f32*) asm("YS__OBJ__set_xyzrot");
 void func_0016ace0(u8*, f32*) asm("func_0016ace0");
 /*TARGET 002de8e8*/
 void func_002de8e8(u8* p) asm("func_002de8e8");
@@ -383,7 +383,7 @@ void func_002de8e8(u8* p) {
     if (!func_001c0cd8(p)) return;
     a[1] = a[0] = -1.57079625f;
     a[3] = a[2] = 0.0f;
-    func_0016b070(p, a);
+    YS__OBJ__set_xyzrot(p, a);
     b[3] = b[2] = b[1] = b[0] = 0.0f;
     func_0016ace0(p, b);
 }

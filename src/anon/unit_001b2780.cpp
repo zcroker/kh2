@@ -437,7 +437,7 @@ void YS__ACTION_CARPETOBJ__control(u32 self, Obj_w271* o) {
 // 001b2f10 (was src/anon/batch_w12.cpp)
 namespace n001b2f10 {
 void* func_001050c8(void) asm("func_001050c8");
-void func_00165898(void*) asm("func_00165898");
+void dk__ObjOcc__init(void*) asm("dk__ObjOcc__init");
 extern s32 D_01d48c90 asm("D_01d48c90");
 /*TARGET 001b2f10*/
 // 0x001b0148: definition moved into src/anon/unit_001ada38.cpp
@@ -451,7 +451,7 @@ void YS__OBJOCC__Init(void) asm("YS__OBJOCC__Init");
 
 void YS__OBJOCC__Init(void) {
     D_01d48c90 = 1;
-    func_00165898(func_001050c8());
+    dk__ObjOcc__init(func_001050c8());
 }
 }  // namespace n001b2f10
 
@@ -462,8 +462,8 @@ struct W1806Hdr { s32 x; s32 n; W1806Ent e[1]; };
 struct W1806Item { u8 pad[128]; s32 h; u8 pad2[12]; };
 struct W1806Set { W1806Hdr* h; W1806Item* e; s32 p8; s32 id; };
 void* func_001050d8(s32) asm("func_001050d8");
-void func_00165870(s32) asm("func_00165870");
-s32 func_001659b8(void*, s32) asm("func_001659b8");
+void dk__ObjOcc__disableWall(s32) asm("dk__ObjOcc__disableWall");
+s32 dk__ObjOcc__create(void*, s32) asm("dk__ObjOcc__create");
 extern s32 D_01d48c90 asm("D_01d48c90");
 /*TARGET 001b2f38*/
 void YS__OBJOCC__init(W1806Set* o, W1806Hdr* h, u8 flag) asm("YS__OBJOCC__init");
@@ -472,8 +472,8 @@ void YS__OBJOCC__init(W1806Set* o, W1806Hdr* h, u8 flag) {
     o->h = h;
     o->e = (W1806Item*)func_001050d8(h->n * 144);
     for (i = 0; i < o->h->n; i++) {
-        o->e[i].h = func_001659b8((u8*)o->h + o->h->e[i].off, D_01d48c90);
-        if (!flag) func_00165870(o->e[i].h);
+        o->e[i].h = dk__ObjOcc__create((u8*)o->h + o->h->e[i].off, D_01d48c90);
+        if (!flag) dk__ObjOcc__disableWall(o->e[i].h);
     }
     o->id = D_01d48c90++;
 }
@@ -484,13 +484,13 @@ namespace n001b3018 {
 void func_00105110(void*) asm("func_00105110");
 // 001a3a88: moved to src/yasui/libys/effect.cpp
 
-void func_00165768(u32) asm("func_00165768");
+void dk__ObjOcc__destroy(u32) asm("dk__ObjOcc__destroy");
 /*TARGET 001b3018*/
 void YS__OBJOCC__dtor(u32* p) asm("YS__OBJOCC__dtor");
 void YS__OBJOCC__dtor(u32* p) {
     if (p[0]) {
         s32 i;
-        for (i = 0; i < *(s32*)(p[0] + 4); i++) func_00165768(*(u32*)(p[1] + i * 144 + 128));
+        for (i = 0; i < *(s32*)(p[0] + 4); i++) dk__ObjOcc__destroy(*(u32*)(p[1] + i * 144 + 128));
         func_00105110((void*)p[1]);
         p[0] = 0;
     }
@@ -500,13 +500,13 @@ void YS__OBJOCC__dtor(u32* p) {
 // 001b3098 (was src/anon/batch_w50.cpp)
 namespace n001b3098 {
 struct Arr144 { u8* hdr; u8* arr; };
-void func_00165768(u32) asm("func_00165768");
+void dk__ObjOcc__destroy(u32) asm("dk__ObjOcc__destroy");
 void func_00105110(void*) asm("func_00105110");
 /*TARGET 001b3098*/
 void func_001b3098(Arr144* s) asm("func_001b3098");
 void func_001b3098(Arr144* s) {
     if (!s->hdr) return;
-    for (s32 i = 0; i < *(s32*)(s->hdr + 4); i++) func_00165768(*(u32*)(s->arr + i * 144 + 128));
+    for (s32 i = 0; i < *(s32*)(s->hdr + 4); i++) dk__ObjOcc__destroy(*(u32*)(s->arr + i * 144 + 128));
     func_00105110(s->arr);
     s->hdr = 0;
 }
@@ -778,7 +778,7 @@ s32 pax_search_id(void*, u64) asm("_ZN3ryj3PAX9search_idEy");
 W1623Vec* effect_pos(void*) asm("_ZN3ryj6EFFECT3posEv");
 W1623Vec* effect_angle(void*) asm("_ZN3ryj6EFFECT5angleEv");
 void* ryj__PAX__start(void*, s32, s32, s32, s32, s32) asm("ryj__PAX__start");
-W1623Vec func_0016b478(f32, W1623Obj*, u32) asm("func_0016b478");
+W1623Vec YS__OBJ__get_bone_pos(f32, W1623Obj*, u32) asm("YS__OBJ__get_bone_pos");
 W1623Vec* YS__OBJ__get_pos(W1623Obj*) asm("YS__OBJ__get_pos");
 s32 YS__BG__GetFootPrintPos(W1623Vec*, W1623Vec*, s32) asm("YS__BG__GetFootPrintPos");
 W1623Vec YS__MATH__VectorToAngle(const W1623Vec&) asm("YS__MATH__VectorToAngle");
@@ -805,18 +805,18 @@ void YS__OBJ__footprint(W1623Obj* obj, u32 type)
     if (k < 0) return;
     switch (type) {
     case 0: case 2: case 4: case 6: case 8: case 10: case 12: case 14: case 16: case 18:
-        pos = func_0016b478(1.0f, obj, 0x8028);
+        pos = YS__OBJ__get_bone_pos(1.0f, obj, 0x8028);
         pos.y = YS__OBJ__get_pos(obj)->y;
-        tgt = func_0016b478(1.0f, obj, 0x802c);
+        tgt = YS__OBJ__get_bone_pos(1.0f, obj, 0x802c);
         *pdir = tgt - pos;
         dir.y = 0.0f;
         pdir->normalize();
         ok = YS__BG__GetFootPrintPos(&pos, phit, 0);
         break;
     case 1: case 3: case 5: case 7: case 9: case 11: case 13: case 15: case 17: case 19:
-        pos = func_0016b478(1.0f, obj, 0x8029);
+        pos = YS__OBJ__get_bone_pos(1.0f, obj, 0x8029);
         pos.y = YS__OBJ__get_pos(obj)->y;
-        tgt = func_0016b478(1.0f, obj, 0x802d);
+        tgt = YS__OBJ__get_bone_pos(1.0f, obj, 0x802d);
         *pdir = tgt - pos;
         dir.y = 0.0f;
         pdir->normalize();
@@ -1770,7 +1770,7 @@ void YS__VM__dtor(u8*) asm("YS__VM__dtor");
 void func_0016c7d8(u8*) asm("func_0016c7d8");
 void ryj__PAX__ensure(u8*) asm("ryj__PAX__ensure");
 void func_001b1c10(u32, f32) asm("func_001b1c10");
-void func_0016c640(s32) asm("func_0016c640");
+void YS__OBJ__StopEndAll(s32) asm("YS__OBJ__StopEndAll");
 void YS__LIMIT_TABLE__update_score(u32, u32) asm("YS__LIMIT_TABLE__update_score");
 void func_00170950(u32) asm("func_00170950");
 s32 func_001b5858(u8*) asm("func_001b5858");
@@ -1803,7 +1803,7 @@ void YS__LIMIT__dtor(u8* p)
     if (*(u32*)(p + 24)) ryj__PAX__ensure(a);
     u8* w = p + 104;
     func_001b1c10(*(u32*)(p + 56), 30.0f);
-    func_0016c640(1);
+    YS__OBJ__StopEndAll(1);
     YS__LIMIT_TABLE__update_score(*(u32*)p, *(u32*)(w + 56));
     if (*(u32*)(p + 4)) func_00170950(*(u32*)(p + 4));
     D_01d48cb0 = 0;
@@ -1831,7 +1831,7 @@ void YS__VM__dtor(void*) asm("YS__VM__dtor");
 void func_0016c7d8(void*) asm("func_0016c7d8");
 void ryj__PAX__ensure(void*) asm("ryj__PAX__ensure");
 void func_001b1c10(void*, f32) asm("func_001b1c10");
-void func_0016c640(s32) asm("func_0016c640");
+void YS__OBJ__StopEndAll(s32) asm("YS__OBJ__StopEndAll");
 void YS__LIMIT_TABLE__update_score(void*, void*) asm("YS__LIMIT_TABLE__update_score");
 void func_00170950(void*) asm("func_00170950");
 s32 func_001b5858(void*) asm("func_001b5858");
@@ -1860,7 +1860,7 @@ void func_001b4f40(u8* p) {
     if (*(void**)(p + 24)) ryj__PAX__ensure(m24);
     u8* m = p + 104;
     func_001b1c10(*(void**)(p + 56), 30.0f);
-    func_0016c640(1);
+    YS__OBJ__StopEndAll(1);
     YS__LIMIT_TABLE__update_score(*(void**)p, *(void**)(m + 56));
     void* o4 = *(void**)(p + 4); if (o4) func_00170950(o4);
     D_01D48CB0 = 0;
@@ -1978,7 +1978,7 @@ s32 YS__LIMIT__can_end(W1886Obj*) asm("YS__LIMIT__can_end");
 void YS__LIMIT__destroy(W1886Obj*) asm("YS__LIMIT__destroy");
 void YS__ENEMY__StopStartAll(s32) asm("YS__ENEMY__StopStartAll");
 s32 func_00197920(void) asm("func_00197920");
-void func_0016c640(s32) asm("func_0016c640");
+void YS__OBJ__StopEndAll(s32) asm("YS__OBJ__StopEndAll");
 void YS__VOICE__exec(s32) asm("YS__VOICE__exec");
 s32 YS__VM__exec(s32, s32) asm("YS__VM__exec");
 void func_001b5588(W1886Obj*) asm("func_001b5588");
@@ -1999,7 +1999,7 @@ void YS__LIMIT__exec(W1886Obj* t, u8 flag)
             YS__ENEMY__StopStartAll(1);
             t->flags = (t->flags & ~1) | 2;
         } else if ((t->flags & 2) && !func_00197920()) {
-            func_0016c640(1);
+            YS__OBJ__StopEndAll(1);
             t->flags &= ~2;
         }
     }

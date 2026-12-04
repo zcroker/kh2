@@ -28,7 +28,7 @@ union U15c { u64 v; f32 f; };
 extern U15c D_0034af30;
 extern Alloc15c* D_0034c738;
 void dk__BgObj__ctor_b(void*, E15c*, s32, V4w1574, V4w1574, V4w1574, s32, s32, s32, s32, s32);
-void func_0015c2a0(s32 base, u64 mask);  // 0x0015c2a0: definition moved into src/anon/unit_0015bab8.cpp
+void dk__ObjEntry__create(s32 base, u64 mask);  // 0x0015c2a0: definition moved into src/anon/unit_0015bab8.cpp
 f32 kn__FriendPersonality__getSearchEnemyRange(s32);
 void func_00190128(Tgt10d*);
 QW10d* YS__OBJ__get_pos(Act10d*);
@@ -45,7 +45,7 @@ s32 func_0019c090(Obj187*);
 void f17f488_187(void*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void push_187(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 void YS__OBJ__get_dir(QW187*, Obj187*);
-void func_00186c58(Obj187*, QW187*, f32);
+void YS__BTLOBJ__exec_damage_hitback(Obj187*, QW187*, f32);
 void ctarget_00186a90_187(Obj187*, QW187*, f32) asm("_Z23YS__BTLOBJ__set_hitbackjjjj");
 static inline void Back187(QW187* t, Obj187* self) { QW187 v; YS__OBJ__get_dir(&v, self); Scale187(t, &v, -1.0f); }
 // 00187018: moved to src/anon/unit_00185d10.cpp

@@ -54,7 +54,7 @@ namespace n002be0b0 {
 typedef void (*VFn)(void*);
 void func_002edfd8(void*, void*) asm("func_002edfd8");
 s32 func_002be5b8(void*) asm("func_002be5b8");
-void func_0015f548(void) asm("func_0015f548");
+void dk__Map__drawAll(void) asm("dk__Map__drawAll");
 void YS__DARKNESS__Init(void) asm("YS__DARKNESS__Init");
 void func_002be9b0(void) asm("func_002be9b0");
 void worldmap__Libretto__leaveObj(u8* p, s32 i) asm("worldmap__Libretto__leaveObj");
@@ -66,7 +66,7 @@ void worldmap__Libretto__leaveObj(u8* p, s32 i) {
         *slot = 0;
     }
     if (!func_002be5b8(p)) {
-        func_0015f548();
+        dk__Map__drawAll();
         YS__DARKNESS__Init();
         func_002be9b0();
     }
@@ -274,13 +274,13 @@ void worldmap__Libretto__flush(u32* p) {
 }  // namespace n002be4b0
 
 // ---- 002be520 from src/worldmap/libretto.cpp
-void func_00170dd0(...) asm("func_00170dd0");
+void YS__CACHE_BUFF__WaitFlush(...) asm("YS__CACHE_BUFF__WaitFlush");
 extern void* YS_CACHE_BUFF_Alloc(char const*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 namespace worldmap {
 void Libretto::waitFlush() {
     u8* s0 = (u8*)this;
     u32 t7 = *(u32*)(s0 + 4);
-    func_00170dd0(*(u32*)(t7 + 16));
+    YS__CACHE_BUFF__WaitFlush(*(u32*)(t7 + 16));
     s8 t = *(s8*)(s0 + 64);
     if (t != 0) {
         u32 v = (u32)YS_CACHE_BUFF_Alloc((char const*)(s0 + 64), -1);
@@ -343,7 +343,7 @@ struct W1790V4 { f32 x, y, z, w; };
 void YS__MOTION__start_2(int, int, float, float) asm("_Z19YS__MOTION__start_2iiff");
 s32 YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void YS__OBJ__attach(u32, u32, u32, u32) asm("_Z15YS__OBJ__attachjjjj");
-void wtarget_0016b070(u32, W1790V4*) asm("_Z16wtarget_0016b070jjjj");
+void YS__OBJ__set_xyzrot(u32, W1790V4*) asm("_Z19YS__OBJ__set_xyzrotjjjj");
 void func_002fd188(void (*)()) asm("func_002fd188");
 void D_002be6e8() asm("D_002be6e8");
 extern s8 D_01e2bc20 asm("D_01e2bc20");
@@ -361,7 +361,7 @@ void func_002be630(void) {
         D_01e2bc30.y = 3.14159274f;
         func_002fd188(D_002be6e8);
     }
-    wtarget_0016b070(o, &D_01e2bc30);
+    YS__OBJ__set_xyzrot(o, &D_01e2bc30);
     YS__MOTION__start_2(o + 320, 156, 0.0f, 0.0f);
 }
 }  // namespace n002be630
@@ -595,11 +595,11 @@ namespace n002bea20 {
 extern u8  func_003618a0 asm("func_003618a0");
 extern u8  func_003753e0 asm("func_003753e0");
 extern u8  D_00361899 asm("D_00361899");
-void func_00170570(...) asm("func_00170570");
+void YS__CACHE_BUFF__ReadRequestPack(...) asm("YS__CACHE_BUFF__ReadRequestPack");
 void func_002bea20() asm("_Z13func_002bea20v");
 void func_002bea20() {
     if (D_00361899 != 1) {
-        func_00170570((u32)&func_003753e0, (u32)&func_003618a0, 0);
+        YS__CACHE_BUFF__ReadRequestPack((u32)&func_003753e0, (u32)&func_003618a0, 0);
     }
 }
 }  // namespace n002bea20

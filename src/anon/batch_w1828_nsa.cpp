@@ -48,7 +48,7 @@ extern s32 D_00352ae8;
 void pppInitPartRender(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, u32 t3, u32 s0, u32 s1, u32 s2, u64 c,
                    u64 d0, u64 d1, u64 d2, u64 d3, u64 d4, u64 d5);
 extern s32 D_00348804;
-s32 func_00165a10();
+s32 dk__ObjOcc__collisionSphere();
 s32 dk__OctCollFile__collisionSphere_2(s32, O143*);
 s32 dk__ObjOcc__collisionDown(O143*, f32*);
 s32 func_001424c0(s32, O143*);

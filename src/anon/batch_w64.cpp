@@ -95,13 +95,13 @@ extern f32 D_0034a9e4;
 
 // ---------------------------------------------------------------------------
 extern u8* D_004f3b38;
-void func_00160488(u8*, u8, u8, u8);  // mix_color_channels
+void dk__BgObj__setColor(u8*, u8, u8, u8);  // mix_color_channels
 static inline u8* next_611a8(u8* n) {
     if (!n) return D_004f3b38;
     return *(u8**)(n + 128);
 }
 
-// Applies func_00160488 to every node of the list.
+// Applies dk__BgObj__setColor to every node of the list.
 // 001611a8: moved to src/anon/unit_001611a8.cpp
 
 // ---------------------------------------------------------------------------
@@ -122,7 +122,7 @@ static inline u8* next_70c50(u8* n) {
     return *(u8**)(n + 60);
 }
 
-s32 func_00170c50(void);  // 0x00170c50: definition moved into src/anon/unit_0016e8f8.cpp
+s32 YS__CACHE_BUFF__IsFlushingList(void);  // 0x00170c50: definition moved into src/anon/unit_0016e8f8.cpp
 
 // ---------------------------------------------------------------------------
 s32 func_00190140(u8*);

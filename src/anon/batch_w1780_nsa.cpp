@@ -22,7 +22,7 @@ extern u8 D_0034c750[];
 struct Mgr;
 struct MgrVt { void* s[10]; void (*rel)(Mgr*, Alloc*, u32); };
 struct Mgr { MgrVt* vt; };
-void func_00161530(void*);
+void dk__Motion__dtor(void*);
 struct __attribute__((aligned(16))) V16 { u32 x[4]; ~V16() {} };
 struct Obj {
     u32 vt; Mgr* mgr; u8 pad[0x88]; V16 arr[8]; u8 m110[0xb0]; u32 h1c0;

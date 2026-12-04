@@ -81,7 +81,7 @@ void func_00170c00(void*);
 s32 func_00105140(const char*, s32);
 void func_002fee78(char*, const char*, ...);
 s32 func_001688c8(const char*);
-void* func_00170b30(s32);  // alloc_align128
+void* YS__CACHE_BUFF__FixAlloc(s32);  // alloc_align128
 void YS__FILE__ReadBarBack(const char*, void*, s32, s32);
 
 // Load a named file into a 2 KB-aligned buffer unless it is already loaded.

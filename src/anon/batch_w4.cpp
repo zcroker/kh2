@@ -15,7 +15,7 @@ void func_00139858(s32);
 void dk__Obj2D__resetPauseGroup(s32);
 void* func_00102c80(void);
 void TASK_MANAGER__killTasks(u32, u32, u32);
-void func_00183768(u32, u32, f32);  // copy_quad_at16_and_len
+void YS__OBJ__set_movement(u32, u32, f32);  // copy_quad_at16_and_len
 void func_001b1be0(u32, f32);
 void YS__PRIZE_CA__VacuumRange(u32, f32);
 void func_00153e28(u32, f32, f32);
@@ -75,7 +75,7 @@ void dk__Exp__on(void);  // 0x0015b780: definition moved into src/anon/unit_0015
 
 void func_001623b0(void);  // 0x001623b0: definition moved into src/anon/unit_001614e8.cpp
 
-void func_0016c750(u32 a);  // 0x0016c750: definition moved into src/anon/unit_00169f98.cpp
+void YS__VM__Init(u32 a);  // 0x0016c750: definition moved into src/anon/unit_00169f98.cpp
 
 struct Obj00174168 {
     u32 x;
@@ -86,23 +86,23 @@ struct Args00174168 {
     u32 a;
     f32 f;
 };
-void func_00174168(Args00174168* p);  // 0x00174168: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_set_movement(Args00174168* p);  // 0x00174168: definition moved into src/anon/unit_00171e58.cpp
 
 struct ArgsUF {
     u32 a;
     f32 f;
 };
-void func_00174b88(ArgsUF* p);  // 0x00174b88: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_light_fadein(ArgsUF* p);  // 0x00174b88: definition moved into src/anon/unit_00171e58.cpp
 
-void func_001752e0(u32* p);  // 0x001752e0: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_prize_vacuum_range_ca(u32* p);  // 0x001752e0: definition moved into src/anon/unit_00171e58.cpp
 
-void func_00175480(u32* p);  // 0x00175480: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_picture_set_pos(u32* p);  // 0x00175480: definition moved into src/anon/unit_00171e58.cpp
 
 // 00185a98: moved to src/anon/unit_001855e0.cpp
 
 void YS__trap_magic_set_cost(ArgsUF* p);  // 0x0018fcc0: definition moved into src/anon/unit_0018f140.cpp
 
-void func_00196170(void);  // 0x00196170: definition moved into src/anon/unit_00195d00.cpp
+void YS__VMCOMMON__Init(void);  // 0x00196170: definition moved into src/anon/unit_00195d00.cpp
 
 // Virtual call: o->vfunc[9](a, 0).
 void func_0019fd88(void** o, u32 a);  // 0x0019fd88: definition moved into src/anon/unit_0019fb70.cpp

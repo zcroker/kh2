@@ -36,7 +36,7 @@ s32 g2cfb30_is_ghost(Obj2cfb30*) asm("_ZN2YS3OBJ8is_ghostEv");
 s32 g2cfb30_check(void*, u32) asm("_ZN2Ti5LFlag5checkEj");
 void g2cfb30_set(void*, u32, s32) asm("_Z14Ti__LFlag__setjjjj");
 Obj2cfb30* Ti__MGObj__appear(Ent2cfb30*);
-Obj2cfb30* func_0016f000(s32, V2cfb30*, f32);
+Obj2cfb30* YS__OBJENTRY__Appear(s32, V2cfb30*, f32);
 void g2cfb30_set_balloon(Obj2cfb30*, Obj2cfb30*) asm("_ZN2Ti18MGHachimitsuGopher11set_balloonEPNS_5MGObjE");
 void YS__PRIZE_PO__Appear(V2cfb30*, V2cfb30*, s32);
 s32 g2cfb30_type(void) asm("_ZN2Ti8MiniGame4typeEv");

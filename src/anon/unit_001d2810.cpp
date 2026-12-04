@@ -277,7 +277,7 @@ struct Obj1d2 { u8 p0[32]; QW1d2 v32; u8 p1[320 - 48]; u8 mot[2548 - 320]; u8 tg
 static inline __attribute__((always_inline)) void SubL(const QW1d2& a, const QW1d2& b, QW1d2* r) {asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(r), "r"(&a), "r"(&b) : "memory");}
 Res1d2 YS__ACTION_LM_DOLPHIN__GetNearVector(void*, Obj1d2*) asm("YS__ACTION_LM_DOLPHIN__GetNearVector");
 f32 func_001d3000(void*, f32) asm("func_001d3000");
-void func_00183768(Obj1d2*, Res1d2*, f32) asm("func_00183768");
+void YS__OBJ__set_movement(Obj1d2*, Res1d2*, f32) asm("YS__OBJ__set_movement");
 void YS__OBJ__set_wish_dir(Obj1d2*, QW1d2*) asm("YS__OBJ__set_wish_dir");
 s32 Tgt1d2_is_exist(void*) asm("_ZNK2YS6TARGET8is_existEv");
 QW1d2 YS__TARGET__get_pos(void*) asm("YS__TARGET__get_pos");
@@ -291,7 +291,7 @@ void YS__ACTION_LM_DOLPHIN__control(void* a0, Obj1d2* o) asm("YS__ACTION_LM_DOLP
 void YS__ACTION_LM_DOLPHIN__control(void* a0, Obj1d2* o) {
     Cfg1d2* cfg = D_00352130;
     Res1d2 r = YS__ACTION_LM_DOLPHIN__GetNearVector(a0, o);
-    func_00183768(o, &r, func_001d3000(a0, r.f));
+    YS__OBJ__set_movement(o, &r, func_001d3000(a0, r.f));
     QW1d2 v(o->v32);
     YS__OBJ__set_wish_dir(o, &v);
     o->timer -= D_00349e10;

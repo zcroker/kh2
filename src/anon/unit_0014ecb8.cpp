@@ -70,8 +70,8 @@ u32 SOUND__createPolygonSe(u32, u32, u32) asm("SOUND__createPolygonSe");
 extern s32 D_0034a400 asm("D_0034a400");
 extern u32 D_0034a408[] asm("D_0034a408");
 /*TARGET 0014ed28*/
-void func_0014ed28(u32 a, u32 b) asm("func_0014ed28");
-void func_0014ed28(u32 a, u32 b) {
+void dk__POLYGONSE__createSe(u32 a, u32 b) asm("dk__POLYGONSE__createSe");
+void dk__POLYGONSE__createSe(u32 a, u32 b) {
     u32 r = func_0014ecf8(a);
     if (r) {
         u32 x = dk__BGSE__getBackGroundSeBank();
@@ -124,7 +124,7 @@ void* kn__getCamera(s32) asm("kn__getCamera");
 void kn__Camera__getPosition(void*, Vq14*) asm("kn__Camera__getPosition");
 // vec_copy_at80_if_diff
 Vq14* dk__Octree__getPlane(u16) asm("dk__Octree__getPlane");
-Pts14* func_00143ea8(u16) asm("func_00143ea8");
+Pts14* dk__Octree__getPolygon(u16) asm("dk__Octree__getPolygon");
 s32 func_00162b68(Sph14*, Vq14*, f32*) asm("func_00162b68");
 s32 func_00162bb0(Sph14*, Pts14*, Vq14*, f32*, Vq14*) asm("func_00162bb0");
 s32 func_00162c28(Sph14*, Pts14*, Vq14*) asm("func_00162c28");
@@ -146,7 +146,7 @@ s32 dk__POLYGONSE__calc(s32 id, Vq14* out, u8* direct)
     s.c = cam;
     s.r = 5000.0f;
     dir = *dk__Octree__getPlane(id);
-    pts = *func_00143ea8(id);
+    pts = *dk__Octree__getPolygon(id);
     if (func_00162b68(&s, &dir, &t)) {
         if (func_00162bb0(&s, &pts, &dir, &t, &hit)) {
             *direct = 1;
@@ -303,14 +303,14 @@ u32 dk__LAYER_ETC__on(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0014f1a0 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n0014f1a0 {
 u32 dk__LEVELUP_INFO__off() asm("_Z21dk__LEVELUP_INFO__offv");
-u32 func_0015b7a0() asm("_Z13func_0015b7a0v");
+u32 dk__Exp__off() asm("_Z12dk__Exp__offv");
 u32 dk__TREASURE_INFO__off() asm("_Z22dk__TREASURE_INFO__offv");
 u32 dk__LAYER_ETC__off() asm("_Z18dk__LAYER_ETC__offjjjj");
 /*TARGET 0014f1a0*/
 u32 dk__LAYER_ETC__off(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18dk__LAYER_ETC__offjjjj");
 u32 dk__LAYER_ETC__off(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call0_0015b7a0)() = func_0015b7a0;
+    u32 (*fp_call0_0015b7a0)() = dk__Exp__off;
     r2 = fp_call0_0015b7a0();
     u32 (*fp_call0_00153158)() = dk__LEVELUP_INFO__off;
     r2 = fp_call0_00153158();
@@ -320,7 +320,7 @@ u32 dk__LAYER_ETC__off(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0014f1c8 (was src/anon/tiny_wrappers_more.cpp)
 namespace n0014f1c8 {
-u32 func_0015af48(u32, u32, u32, u32) asm("_Z13func_0015af48jjjj");
+u32 dk__BILLBOARD__init(u32, u32, u32, u32) asm("_Z19dk__BILLBOARD__initjjjj");
 /*TARGET 0014f1c8*/
 // 0014d640: _GLOBAL__I_ stub, now made by gcc in src/anon/unit_0014d298.cpp
 
@@ -336,18 +336,18 @@ u32 dk__LAYER_MAP__init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__LAYER_MAP__
 // 0014ec98: _GLOBAL__I_ stub, now made by gcc in src/harata/libdk/fpscamera.cpp
 
 u32 dk__LAYER_MAP__init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0015af48(a0, a1, a2, a3);
+    return dk__BILLBOARD__init(a0, a1, a2, a3);
 }
 }  // namespace n0014f1c8
 
 // 0014f1e0 (was src/anon/tiny.cpp)
 namespace n0014f1e0 {
-void func_0015b100(void*) asm("_Z13func_0015b100Pv");
+void dk__BILLBOARD__exit(void*) asm("_Z19dk__BILLBOARD__exitPv");
 /*TARGET 0014f1e0*/
 // 001491c0: moved to src/harata/libdk/mapfile.cpp
 void dk__LAYER_MAP__finalizer(BD_VALUE* bd) asm("_Z24dk__LAYER_MAP__finalizerP8BD_VALUE");
 // 001491c0: moved to src/harata/libdk/mapfile.cpp
-void dk__LAYER_MAP__finalizer(BD_VALUE* bd) { func_0015b100(bd); }
+void dk__LAYER_MAP__finalizer(BD_VALUE* bd) { dk__BILLBOARD__exit(bd); }
 }  // namespace n0014f1e0
 
 // 0014f1f8 (was src/anon/misc_1.cpp)
@@ -2350,7 +2350,7 @@ void dk__MISSION_GAUGE__forceLeave(Own* p)
 namespace n00151d48 {
 // 0x00140150: definition moved into src/anon/unit_0013fca8.cpp
 
-s32 func_0015b4f8(void*, u32, s32*) asm("func_0015b4f8");
+s32 dk__Exp__getSeqNumber(void*, u32, s32*) asm("dk__Exp__getSeqNumber");
 void func_00239c38(void*, s32) asm("func_00239c38");
 s32 func_0023aa98(void*) asm("func_0023aa98");
 extern u8 D_0034a5e8[] asm("D_0034a5e8");
@@ -2364,7 +2364,7 @@ void dk__GET_MUNNY__initNumber(S151* p)
 {
     s32 buf[8];
     s32 sum = 0;
-    p->n = func_0015b4f8(D_0034a5e8, p->key, buf);
+    p->n = dk__Exp__getSeqNumber(D_0034a5e8, p->key, buf);
     for (s32 i = 0; i < p->n; i++) {
         func_00239c38(&p->e[i], buf[i]);
         sum += func_0023aa98(&p->e[i]);
@@ -2509,7 +2509,7 @@ u32 func_00152100(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00152120 (was src/anon/batch_wcx.cpp)
 namespace n00152120 {
-s32 func_0015b4f8(void*, u32, s32*) asm("func_0015b4f8");
+s32 dk__Exp__getSeqNumber(void*, u32, s32*) asm("dk__Exp__getSeqNumber");
 void func_00239c38(void*, s32) asm("func_00239c38");
 s32 func_0023aa98(void*) asm("func_0023aa98");
 extern u8 D_0034a630[] asm("D_0034a630");
@@ -2521,7 +2521,7 @@ void dk__NEXT_EXP__initNumber(S151* p)
 {
     s32 buf[8];
     s32 sum = 0;
-    p->n = func_0015b4f8(D_0034a630, p->key, buf);
+    p->n = dk__Exp__getSeqNumber(D_0034a630, p->key, buf);
     for (s32 i = 0; i < p->n; i++) {
         func_00239c38(&p->e[i], buf[i]);
         sum += func_0023aa98(&p->e[i]);

@@ -61,7 +61,7 @@ void dk__GAUGE_ENEMY__damage(u8* p, s32 n);
 
 // ---- 0x1863a8 ----
 void func_001866f0(void*, s32, f32);
-void func_001866a0(void*, s32, f32);
+void YS__BTLOBJ__exec_damage_small_tornado(void*, s32, f32);
 s32 func_0019c090(void*);  // obj_is_enabled
 void YS__ACTION_FLYBLOW__Break(void*);
 void func_00186548(void*, s32, f32);
@@ -71,7 +71,7 @@ static inline bool flags_2_and_40(u32 fl) {
     return b;
 }
 // 001863a8: moved to src/anon/unit_00185d10.cpp
-void func_001863a8(u8* p, s32 a, f32 x);
+void YS__BTLOBJ__exec_damage_small(u8* p, s32 a, f32 x);
 
 // ---- 0x192e50: expands '\r' markers in a string with formatted varargs ----
 s32 YS__MESSAGE__is_control_code(char*, s32);  // is_byte_lt25

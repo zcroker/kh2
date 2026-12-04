@@ -166,7 +166,7 @@ extern "C" {
 void YS__OBJ__link(W1637Obj*);
 void func_0016bd10(W1637Obj*, s32);
 void func_00194468(W1637Obj*);
-void func_0016a1b8(W1637Obj*, s32);
+void YS__OBJ__set_clsn(W1637Obj*, s32);
 void YS__LOOKAT__set_bone(void*, W1637Obj*);
 void func_0016aeb8(W1637Obj*, f32);
 void func_0016adc8(W1637Obj*, W1637V);
@@ -218,7 +218,7 @@ W1637Obj::W1637Obj(u32 id, W1637Param* prm, s32 a3, const W1637V& pos, f32 rot)
     f664 = 0;
     {
         W1637Res* r = bar_find_nth(s7a0.GetFc(), 23, 0);
-        if (r && r->f8) func_0016a1b8(this, r->f8);
+        if (r && r->f8) YS__OBJ__set_clsn(this, r->f8);
     }
     s620.b.Set(0.0f, 1.0f, 0.0f, 1.0f);
     func_001826c8((f32)prm->b54);

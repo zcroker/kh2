@@ -52,11 +52,11 @@ struct T168 { u32 pad; s32 n; u32 pad2[2]; E16 e[1]; };
 s32 bar_count_type(T168* t, u32 id);  // 0x00168aa0: definition moved into src/anon/unit_00168aa0.cpp
 
 void YS__LOOKAT__start_2(void*, void*, s32, f32);
-void func_001727c8(u8** p);  // 0x001727c8: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_look_start_pos(u8** p);  // 0x001727c8: definition moved into src/anon/unit_00171e58.cpp
 
 s32 YS__OBJ__check_step(void*, void*, f32, f32, f32);
 struct P174 { s32 r; u8* b; f32 x, y; };
-void func_00174518(P174* p);  // 0x00174518: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_check_step(P174* p);  // 0x00174518: definition moved into src/anon/unit_00171e58.cpp
 
 struct Flags3 { u8 a[3]; u8 pad; u16 h[3]; };
 extern Flags3 D_01c60530;

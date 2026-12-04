@@ -64,7 +64,7 @@ struct W1957Obj {
     s32 act;                // 0xab8
 };
 
-W1957Vec func_0016be98(W1957Obj*);
+W1957Vec YS__OBJ__get_center_pos(W1957Obj*);
 void YS__ACTION_TORNADO__SetDir(W1957Obj*);
 void w1957_change_action(W1957Obj*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 extern s32 D_003638d0;

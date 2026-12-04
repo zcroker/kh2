@@ -56,7 +56,7 @@ u32 func_001c0cd8(void*);
 u8* YS__OBJ__get_pos(u8* p);  // 0x0016c028: definition moved into src/anon/unit_00169f98.cpp
 
 u8* YS__CACHE_BUFF__ReadRequestSub(u32, u32, u32);
-u8* func_00170530(u32 a, u32 b, s32 c, u32 d);  // 0x00170530: definition moved into src/anon/unit_0016e8f8.cpp
+u8* YS__CACHE_BUFF__ReadRequestApdx(u32 a, u32 b, s32 c, u32 d);  // 0x00170530: definition moved into src/anon/unit_0016e8f8.cpp
 
 typedef void (*VFn4)(void*, u32, u32, void*);
 // 00185a68: moved to src/anon/unit_001855e0.cpp

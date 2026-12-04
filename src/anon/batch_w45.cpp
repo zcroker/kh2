@@ -31,7 +31,7 @@ void func_00177460(u32, u32);
 extern u32 D_0034d8a0;
 void func_001dc840(u32);
 extern f32 D_00349e10;
-f32 func_0016c460(u8*, void*);
+f32 YS__OBJ__get_jump_height_2(u8*, void*);
 void YS__OBJ__prepare_jump(u8*, void*);
 void YS__MOTION__start_2(u8*, u32, f32, f32);
 u32 func_001a97b8(u32, s32);
@@ -124,7 +124,7 @@ void dk__Sprite__create(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1);  // 0x0
 // true if any of the a0+624 entries (stride 80) accepts a1
 s32 dk__OctDrawFile__occlusionCulling(u8* a0, u32 a1);  // 0x00146088: definition moved into src/anon/unit_00145600.cpp
 
-void func_00171fa8(u32* a0);  // 0x00171fa8: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_hook(u32* a0);  // 0x00171fa8: definition moved into src/anon/unit_00171e58.cpp
 
 // 00176c68: moved to src/yasui/libys/party.cpp
 

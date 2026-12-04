@@ -55,7 +55,7 @@ s32 YS__LIMIT__can_end(W1886Obj*);
 void YS__LIMIT__destroy(W1886Obj*);
 void YS__ENEMY__StopStartAll(s32);
 s32 func_00197920(void);
-void func_0016c640(s32);
+void YS__OBJ__StopEndAll(s32);
 void YS__VOICE__exec(s32);
 s32 YS__VM__exec(s32, s32);
 void func_001b5588(W1886Obj*);

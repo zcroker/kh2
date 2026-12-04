@@ -218,8 +218,8 @@ namespace n0016d640 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 extern Q16 D_004f62a0 asm("D_004f62a0");
 void YS__MATH__VectorRotX(Q16*, u32, float) asm("YS__MATH__VectorRotX");
-void func_0016d640(u32* p) asm("func_0016d640");
-void func_0016d640(u32* p) {
+void YS__trap_vector_rotx(u32* p) asm("YS__trap_vector_rotx");
+void YS__trap_vector_rotx(u32* p) {
     Q16 tmp;
     YS__MATH__VectorRotX(&tmp, p[0], *(float*)&p[1]);
     if (&tmp != &D_004f62a0)
@@ -384,8 +384,8 @@ static inline void vcopy(void* d, void* s) {
 }
 void YS__MATH__VectorRot(V16*, u32, u32, f32) asm("YS__MATH__VectorRot");
 extern V16 D_004f62a0 asm("D_004f62a0");
-void func_0016d8d0(u32* p) asm("func_0016d8d0");
-void func_0016d8d0(u32* p) {
+void YS__trap_vector_rot(u32* p) asm("YS__trap_vector_rot");
+void YS__trap_vector_rot(u32* p) {
     V16 tmp;
     YS__MATH__VectorRot(&tmp, p[0], p[1], *(f32*)(p + 2));
     vcopy(&D_004f62a0, &tmp);
@@ -653,8 +653,8 @@ void func_0016df10(BD_VALUE* bd) { YS__BLUR__stop(bd->i); }
 namespace n0016df28 {
 void* func_0014aba8(void) asm("_ZN2dk10getAllFadeEv");
 void func_0014aa58(void*, s32, s32) asm("_ZN2dk4Fade7fadeOutEjb");
-void func_0016df28(f32* p) asm("func_0016df28");
-void func_0016df28(f32* p) {
+void YS__func_screen_whiteout(f32* p) asm("YS__func_screen_whiteout");
+void YS__func_screen_whiteout(f32* p) {
     s32 v = (s32)(*p * 0.5f);
     func_0014aa58(func_0014aba8(), v, 1);
 }
@@ -664,8 +664,8 @@ void func_0016df28(f32* p) {
 namespace n0016df70 {
 u32 func_0014aba8(void) asm("_ZN2dk10getAllFadeEv");
 void func_0014aa80(u32, s32, s32) asm("func_0014aa80");
-void func_0016df70(f32* p) asm("func_0016df70");
-void func_0016df70(f32* p) {
+void YS__func_screen_whitein(f32* p) asm("YS__func_screen_whitein");
+void YS__func_screen_whitein(f32* p) {
     s32 n = (s32)(*p * 0.5f);
     func_0014aa80(func_0014aba8(), n, 1);
 }
@@ -691,8 +691,8 @@ void func_0016dfd8(f32* p) { func_00162058(*p * 0.5f); }
 namespace n0016e000 {
 void* func_0014aba8(void) asm("_ZN2dk10getAllFadeEv");
 void func_0014aa58(void*, s32, s32) asm("_ZN2dk4Fade7fadeOutEjb");
-void func_0016e000(f32* a) asm("func_0016e000");
-void func_0016e000(f32* a)
+void YS__trap_screen_fadeout(f32* a) asm("YS__trap_screen_fadeout");
+void YS__trap_screen_fadeout(f32* a)
 {
     s32 v = (s32)(*a * 0.5f);
     func_0014aa58(func_0014aba8(), v, 0);
@@ -703,8 +703,8 @@ void func_0016e000(f32* a)
 namespace n0016e048 {
 s32 func_0014aba8(void) asm("_ZN2dk10getAllFadeEv");
 void func_0014aa80(u32, u32, u32) asm("func_0014aa80");
-void func_0016e048(f32* p) asm("func_0016e048");
-void func_0016e048(f32* p) {
+void YS__trap_screen_fadein(f32* p) asm("YS__trap_screen_fadein");
+void YS__trap_screen_fadein(f32* p) {
     s32 n = (s32)(p[0] * 0.5f);
     u32 v = func_0014aba8();
     func_0014aa80(v, n, 0);
@@ -958,8 +958,8 @@ void func_0016e4e0(BD_VALUE* bd) { func_001dc698(bd[0].i, bd[1].i != 0); }
 // 0016e500 (from anon/batch_w15.cpp)
 namespace n0016e500 {
 void* func_001dc670(u32) asm("_ZN3ryj6EFFECT5colorEv");
-void func_0016e500(u32* p) asm("func_0016e500");
-void func_0016e500(u32* p) {
+void YS__trap_effect_set_color(u32* p) asm("YS__trap_effect_set_color");
+void YS__trap_effect_set_color(u32* p) {
     void* d = func_001dc670(p[0]);
     void* s = (void*)p[1];
     if (d != s) {

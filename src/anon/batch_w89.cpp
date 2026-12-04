@@ -403,7 +403,7 @@ void func_0031baa8(u8*);  // set_vtbl_3486a8_b
 void func_001070e8(u8*);
 void func_00106ac8(u8*);
 // Destructor body: member arrays destroyed back to front, then members and bases.
-void func_00145ab8(u8* o);  // 0x00145ab8: definition moved into src/anon/unit_00145600.cpp
+void dk__OctDrawFile__dtor(u8* o);  // 0x00145ab8: definition moved into src/anon/unit_00145600.cpp
 }
 }
 
@@ -466,7 +466,7 @@ void YI__IMAGE__InitLoadImage(u8*);  // obj_dispatch_bitfield64
 s32 func_00105c30(void);
 s32 func_00241ed8(u8);
 void dk__Sprite__create(u8*, u32, u32, s32, u32, u32);
-void func_0015aba8(u8* o, u32 a1, u32 a2);  // 0x0015aba8: definition moved into src/anon/unit_0015a810.cpp
+void dk__BILLBOARD__DrawPlace(u8* o, u32 a1, u32 a2);  // 0x0015aba8: definition moved into src/anon/unit_0015a810.cpp
 }
 }
 

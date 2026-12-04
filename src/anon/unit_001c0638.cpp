@@ -1225,7 +1225,7 @@ struct W1957Obj {
     f32 f2740;              // 0xab4
     s32 act;                // 0xab8
 };
-W1957Vec func_0016be98(W1957Obj*) asm("func_0016be98");
+W1957Vec YS__OBJ__get_center_pos(W1957Obj*) asm("YS__OBJ__get_center_pos");
 void YS__ACTION_TORNADO__SetDir(W1957Obj*) asm("YS__ACTION_TORNADO__SetDir");
 void w1957_change_action(W1957Obj*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 extern s32 D_003638d0 asm("D_003638d0");
@@ -1252,7 +1252,7 @@ void YS__BTLOBJ__tornado(W1957Obj* self, W1957Tgt* tgt, u8 on) asm("YS__BTLOBJ__
 void YS__BTLOBJ__tornado(W1957Obj* self, W1957Tgt* tgt, u8 on) {
     self->tgt = tgt;
     W1957Vec d;
-    d = w1957_sub(tgt->pos(), func_0016be98(self));
+    d = w1957_sub(tgt->pos(), YS__OBJ__get_center_pos(self));
     f32 len = w1957_len(d);
     W1957Range* r = tgt->range;
     f32 lo = r->lo;
@@ -1351,14 +1351,14 @@ static inline void w1972_addto(W1972Vec& a, const W1972Vec& b) {
     asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"
         : : "r"(&a), "r"(&b) : "memory");
 }
-W1972Vec func_0016be98(W1972Obj*) asm("func_0016be98");
+W1972Vec YS__OBJ__get_center_pos(W1972Obj*) asm("YS__OBJ__get_center_pos");
 W1972Vec YS__MATH__VectorRotY(f32, const W1972Vec&) asm("YS__MATH__VectorRotY");
 W1972Vec w1972_ctarget(W1972Obj* self) asm("_Z32YS__ACTION_TORNADO__CalcMovementjjjj");
 W1972Vec w1972_ctarget(W1972Obj* self) asm("w1972_ctarget");
 W1972Vec w1972_ctarget(W1972Obj* self) {
     W1972Vec d;
     W1972Vec u;
-    d = w1972_sub(self->tgt->pos(), func_0016be98(self));
+    d = w1972_sub(self->tgt->pos(), YS__OBJ__get_center_pos(self));
     f32 len = w1972_norm(&d);
     f32 t = (len - self->dist) * 0.1f;
     f32 c;
@@ -1435,14 +1435,14 @@ static inline f32 Normalize(QWord* v)
 }
 struct VObj { void** vt; };
 typedef QWord (*PosFn)(VObj*);
-QWord func_0016be98(u8*) asm("func_0016be98");
+QWord YS__OBJ__get_center_pos(u8*) asm("YS__OBJ__get_center_pos");
 void func_0016aef0(u8*, QWord*) asm("func_0016aef0");
 void YS__ACTION_TORNADO__SetDir(u8* p) asm("YS__ACTION_TORNADO__SetDir");
 void YS__ACTION_TORNADO__SetDir(u8* p)
 {
     QWord n;
     VObj* o = *(VObj**)(p + 2732);
-    n = Sub(((PosFn)o->vt[2])(o), func_0016be98(p));
+    n = Sub(((PosFn)o->vt[2])(o), YS__OBJ__get_center_pos(p));
     Normalize(&n);
     f32 k = -1.0f;
     if (*(s32*)(p + 2744) == 21) ScaleIn(&n, k);
@@ -1584,12 +1584,12 @@ void YS__MASSOBJ__MASSOBJ(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6)
 
 // 001c2578 (from src/anon/batch_w10.cpp)
 namespace n001c2578 {
-void func_0016a9a0(void*) asm("func_0016a9a0");
+void YS__OBJ___OVR_exec(void*) asm("YS__OBJ___OVR_exec");
 void YS__MASSEFFECT__MANAGER__exec(void*) asm("YS__MASSEFFECT__MANAGER__exec");
 void MASSOBJ_OVR_exec(void*) asm("_ZN2YS7MASSOBJ9_OVR_execEv");
 void MASSOBJ_OVR_exec(void* o) asm("MASSOBJ_OVR_exec");
 void MASSOBJ_OVR_exec(void* o) {
-    func_0016a9a0(o);  // to_16a950
+    YS__OBJ___OVR_exec(o);  // to_16a950
     YS__MASSEFFECT__MANAGER__exec(*(void**)((u8*)o + 2548));
 }
 } // n001c2578
@@ -1655,11 +1655,11 @@ u32 func_00105110(...) asm("func_00105110");
 u32 func_00105110(...) asm("func_00105110");
 u32 func_00105110(...) asm("func_00105110");
 u32 func_00105110(...) asm("func_00105110");
-u32 func_0016b5b8(...) asm("func_0016b5b8");
+u32 YS__OBJ___OVR_leave_req(...) asm("YS__OBJ___OVR_leave_req");
 u32 func_00105110(...) asm("func_00105110");
 u32 func_00105110(...) asm("func_00105110");
 u32 func_00105110(...) asm("func_00105110");
-u32 func_0016b5b8(...) asm("func_0016b5b8");
+u32 YS__OBJ___OVR_leave_req(...) asm("YS__OBJ___OVR_leave_req");
 u32 YS__MASSEFFECT__MANAGER__dtor(...) asm("YS__MASSEFFECT__MANAGER__dtor");
 u32 YS__MASSOBJ___OVR_leave_req(u32 a0) asm("_Z27YS__MASSOBJ___OVR_leave_reqj");
 u32 YS__MASSOBJ___OVR_leave_req(u32 a0) {
@@ -1673,17 +1673,17 @@ u32 YS__MASSOBJ___OVR_leave_req(u32 a0) {
         r2 = ((u32(*)(u32))func_00105110)(r4);
     }
     r4 = r17;
-    return ((u32(*)(u32))func_0016b5b8)(r4);
+    return ((u32(*)(u32))YS__OBJ___OVR_leave_req)(r4);
 }
 u32 func_00105110(...) asm("func_00105110");
 u32 func_00105110(...) asm("func_00105110");
 u32 func_00105110(...) asm("func_00105110");
 u32 func_00105110(...) asm("func_00105110");
 u32 func_00105110(...) asm("func_00105110");
-u32 func_0016b5b8(...) asm("func_0016b5b8");
+u32 YS__OBJ___OVR_leave_req(...) asm("YS__OBJ___OVR_leave_req");
 u32 func_00105110(...) asm("func_00105110");
 u32 func_00105110(...) asm("func_00105110");
-u32 func_0016b5b8(...) asm("func_0016b5b8");
+u32 YS__OBJ___OVR_leave_req(...) asm("YS__OBJ___OVR_leave_req");
 u32 func_00105110(...) asm("func_00105110");
 u32 func_00105110(...) asm("func_00105110");
 } // n001c25a0

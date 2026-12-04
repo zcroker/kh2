@@ -62,7 +62,7 @@ void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, void*, u32, s32);
 void YS__MESSAGEDRAW__draw(void*, void*, void*, void*);
 s32 func_00162098(void);
 void func_00162058(f32);  // to_161f48_arg1
-void func_00144908(void*, void*);
+void dk__Aabbox__getCenter(void*, void*);
 void* func_0016b0d0(void);
 f32* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
 void func_00167658(void*, s32);
@@ -83,7 +83,7 @@ u8* YS__ATTACK__force_strike(void*, void*, void*, void*);
 void YS__TARGET__make_camera_collision(void*, void*);
 void YS__OBJENTRY__ReadRequest(s32, s32, s32);
 void YS__OBJ__get_target_pos(void*, void*);
-void func_0016f000(s32, void*, f32);
+void YS__OBJENTRY__Appear(s32, void*, f32);
 void func_001991a8(s32, s32);
 void func_001dc978(void*, f32);
 void* func_0017df58(s32);

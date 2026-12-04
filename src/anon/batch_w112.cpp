@@ -323,7 +323,7 @@ s32 func_002f5e78(s32, u8*);
 s32 func_00105c30(void);
 s32 func_00242bd0(void);
 s32 func_00242a00(void);
-u64 func_00167778(Pad*, u8*);
+u64 YS__HARDPAD__get_stick_value(Pad*, u8*);
 void func_00167ad0(Pad*, u32);
 void pad_update_button_state(Pad*, u64);
 void func_00167658(Pad*, u32);

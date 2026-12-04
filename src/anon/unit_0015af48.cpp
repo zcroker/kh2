@@ -1,4 +1,4 @@
-// func_0015af48: allocates the target-system objects through the heap allocator (a 0x24 list, a 0x1b8 object,
+// dk__BILLBOARD__init: allocates the target-system objects through the heap allocator (a 0x24 list, a 0x1b8 object,
 // then a 0x340 or 0x24 object depending on func_001492f8 / func_00149300).
 typedef unsigned char u8; typedef unsigned int u32; typedef int s32; typedef short s16; typedef float f32;
 namespace n0015af48 {
@@ -34,8 +34,8 @@ extern List* D_0034aaa0 asm("D_0034aaa0");
 extern Target* D_0034aa9c asm("D_0034aa9c");
 extern TargetB* D_0034aaa4 asm("D_0034aaa4");
 extern TargetS* D_0034aaa8 asm("D_0034aaa8");
-void wtarget_0015af48(u32 a0, u32, u32, u32) asm("func_0015af48");
-void wtarget_0015af48(u32 a0, u32, u32, u32) {
+void dk__BILLBOARD__init(u32 a0, u32, u32, u32) asm("dk__BILLBOARD__init");
+void dk__BILLBOARD__init(u32 a0, u32, u32, u32) {
     D_0034aaac = a0;
     D_0034aa98 = 0;
     D_0034aaa0 = new List;

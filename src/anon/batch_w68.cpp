@@ -76,7 +76,7 @@ extern void* D_0034ae80;
 extern s32 D_0034ece0;
 void func_0031daf0(void*);
 void* func_001492e8(void*, s32);
-void func_0015bbc8(void*, void*);
+void dk__Radar__init(void*, void*);
 
 void ctarget0_0015c0f8(void* p) asm("_Z17ctarget0_0015c0f8v");
 void ctarget0_0015c0f8(void* p);  // 0x0015c0f8: definition moved into src/anon/unit_0015bab8.cpp
@@ -137,7 +137,7 @@ union Obj5b { struct { u32 f0, f4; u16* info; } s; s16 h[6]; };
 void func_0019a610(Obj5b* o, Rec5* src);  // 0x0019a610: definition moved into src/anon/unit_00199688.cpp
 
 /* ---- 0019bb98 ---- */
-f32 func_0016a0a0(void*);
+f32 YS__OBJ__get_weight(void*);
 s32 func_001c0cd8(void*);
 s32 YS__OBJ__is_stop(void*);
 

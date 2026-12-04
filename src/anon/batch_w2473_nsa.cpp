@@ -67,7 +67,7 @@ extern void* D_00361f60;
 void o2d2b50_init(O2d2b50*) asm("_ZN2Ti5MGObj15_OVR_initializeEv");
 void o2d2b50_change_action(O2d2b50*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 s32 YS__OBJ__start_pax(O2d2b50*, s32, s32, s32, s32);
-void o2d2b50_0016b070(O2d2b50*, V2d2b50*) asm("_Z16wtarget_0016b070jjjj");
+void o2d2b50_0016b070(O2d2b50*, V2d2b50*) asm("_Z19YS__OBJ__set_xyzrotjjjj");
 void o2d2b50_set(void*, u32, s32) asm("_Z14Ti__LFlag__setjjjj");
 Cfg2d2b50* o2d2b50_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 f32 cosf(f32);

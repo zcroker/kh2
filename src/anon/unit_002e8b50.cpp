@@ -55,7 +55,7 @@ s32 func_002ed4b8(void*, s32, VEC, VEC);
 double func_002f8a88(double);  // sqrt
 }
 void* EachCollision(void*, s32, void*) asm("_ZN2YS3OBJ14each_collisionEiPKNS_14COLLISION_ELEME");
-void wtarget_0016c640(void*) asm("_Z16wtarget_0016c640jjjj");
+void YS__OBJ__StopEndAll(void*) asm("_Z19YS__OBJ__StopEndAlljjjj");
 void wtarget_002ed268(void*) asm("_Z16wtarget_002ed268jjjj");
 void wtarget_002ed478(void) asm("_Z16wtarget_002ed478jjjj");
 s32 kn__Friend__updateTarget(void*, s32) asm("_Z24kn__Friend__updateTargetjjjj");
@@ -83,7 +83,7 @@ extern "C" void func_002e8b50(BD_VALUE* bd) {
 namespace Ts {
 
 void trap_attack_hit_mark_pos(BD_VALUE* bd) {
-    wtarget_0016c640(bd[0].p);
+    YS__OBJ__StopEndAll(bd[0].p);
 }
 
 }  // namespace Ts

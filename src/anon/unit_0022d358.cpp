@@ -178,7 +178,7 @@ void sa__EVENT__set_bin_bg_grupe(u32 a0) {
         return;
     }
     a4 = *(s8*)(s16v + 6);
-    if (func_0015f718(a4) != 0) {  // test_bit_global64
+    if (dk__Map__isOnGroup(a4) != 0) {  // test_bit_global64
         return;
     }
     func_0015ee90(*(s8*)(s16v + 6));
@@ -1595,14 +1595,14 @@ s32 sa__EVENT__leaveAllObj(void) {
 // 0022f6b8 (was src/anon/batch_w84.cpp)
 namespace n0022f6b8 {
 // Converts a degree rotation (y offset by 180) to radians and applies it.
-void func_0016b070(void*, f32*) asm("func_0016b070");
+void YS__OBJ__set_xyzrot(void*, f32*) asm("YS__OBJ__set_xyzrot");
 void func_0016aeb8(void*, f32) asm("func_0016aeb8");
 s32 func_002283b0(void*, f32*) asm("func_002283b0");
 static inline void DegToRad(u8* p, f32* v) {
     v[0] = v[0] * 0.0174532924f;
     v[1] = (v[1] + 180.0f) * 0.0174532924f;
     v[2] = -(v[2] * 0.0174532924f);
-    func_0016b070(p, v);
+    YS__OBJ__set_xyzrot(p, v);
 }
 /*TARGET 0022f6b8*/
 void sa__EVENT__set_rot(u8* p, f32* v) asm("sa__EVENT__set_rot");

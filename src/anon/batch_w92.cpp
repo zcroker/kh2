@@ -76,7 +76,7 @@ f32 func_0013fd10(u8*);
 void func_0013f828(u8*);
 void dk__ObjCamera__calcEyeTarget(u8*, u8*, s32);
 void func_0013fd88(u8*);
-V140 func_0016c508(u32);
+V140 YS__OBJ__get_subjective_camera_pos(u32);
 void dk__ObjCamera__calcSubjective(u8*);
 extern f32 D_004573ec;
 extern f32 D_00349e10;

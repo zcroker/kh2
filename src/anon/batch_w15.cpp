@@ -46,7 +46,7 @@ void dk__Sprite__create(u8*, u32, u32, u32, u32, u32);
 
 void func_00144450(void*);
 void func_001616d8(void*);
-void func_001614e8(u8* p, u32 v);  // 0x001614e8: definition moved into src/anon/unit_001614e8.cpp
+void dk__Motion__Motion(u8* p, u32 v);  // 0x001614e8: definition moved into src/anon/unit_001614e8.cpp
 
 void func_001666a0(void*);  // zero_fields_0_4_6_8
 void func_00166930(u8* p);  // 0x00166930: definition moved into src/anon/unit_001664c0.cpp
@@ -65,7 +65,7 @@ extern u8 D_0032bb30[];
 // 00181a90: moved to src/yasui/libys/progress.cpp
 
 u32 YS__LIMIT__start_effect(u32, u32, u32, u32);
-void func_0018fee8(u32* p);  // 0x0018fee8: definition moved into src/anon/unit_0018f140.cpp
+void YS__trap_limit_effect_start_bind(u32* p);  // 0x0018fee8: definition moved into src/anon/unit_0018f140.cpp
 
 struct Pair12 { u32 a; u32 b; u32 c; };
 Pair12* func_0019f5d8(Pair12* e, u32 a, u32 b);  // 0x0019f5d8: definition moved into src/anon/unit_0019ee80.cpp
@@ -166,7 +166,7 @@ void func_002e7328(void*);  // to_2e7458
 u8 func_002d2a08(void*);
 u8 func_002d47a8(void** self);  // 0x002d47a8: definition moved into src/anon/unit_002d4548.cpp
 
-void func_0016a9a0(void*);  // to_16a950
+void YS__OBJ___OVR_exec(void*);  // to_16a950
 void Ti__MGHachimitsuPod__set_run_effect(void*, s32);
 void func_002db7d0(u8* p);  // 0x002db7d0: definition moved into src/anon/unit_002da040.cpp
 

@@ -306,7 +306,7 @@ static inline f32 Normalize(QWord* v)
 struct VObj { void** vt; };
 typedef QWord (*PosFn)(VObj*);
 extern "C" {
-QWord func_0016be98(u8*);
+QWord YS__OBJ__get_center_pos(u8*);
 void func_0016aef0(u8*, QWord*);
 // 001c1fe0: moved to src/anon/unit_001c0638.cpp
 void YS__ACTION_TORNADO__SetDir(u8* p);

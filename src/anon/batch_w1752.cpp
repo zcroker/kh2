@@ -1,8 +1,8 @@
 #include "../common/types.h"
 
 extern "C" {
-void func_00161598(void*);
-void func_00161668(void*, f32);
+void dk__Motion__calc(void*);
+void dk__Motion__addTime(void*, f32);
 void kn__ModelObj__playAnimation(f32, u32);
 extern f32 D_00349e10;
 

@@ -324,7 +324,7 @@ extern "C" {
 void func_001036d0__b9(void*, u32) asm("MENU__CreateAllocator_2");
 void* func_00106178__b9(void*, u32) asm("func_00106178");
 void* func_00104288__b9(void) asm("func_00104288");
-u8* func_00170b30__b9(u32) asm("func_00170b30");
+u8* YS__CACHE_BUFF__FixAlloc__b9(u32) asm("YS__CACHE_BUFF__FixAlloc");
 extern void* D_0032ba14__b9 asm("D_0032ba14");
 extern void* D_0032ba18__b9 asm("D_0032ba18");
 extern s32 D_0032ba24__b9 asm("D_0032ba24");
@@ -335,7 +335,7 @@ extern u8 D_01f4a014__b9[] asm("D_01f4a014");
 #define MENU__CreateAllocator_2 func_001036d0__b9
 #define func_00106178 func_00106178__b9
 #define func_00104288 func_00104288__b9
-#define func_00170b30 func_00170b30__b9
+#define YS__CACHE_BUFF__FixAlloc YS__CACHE_BUFF__FixAlloc__b9
 #define D_0032ba14 D_0032ba14__b9
 #define D_0032ba18 D_0032ba18__b9
 #define D_0032ba24 D_0032ba24__b9
@@ -363,7 +363,7 @@ void MENU__CreateAllocator(s32 lock, void* buf) {
         D_0032ba14 = func_00104288();
         D_0032ba18 = 0;
     } else {
-        p = func_00170b30(0xa0000);  // alloc_align128
+        p = YS__CACHE_BUFF__FixAlloc(0xa0000);  // alloc_align128
         D_0032ba14 = func_00106178(p, 0x38000);
         D_0032ba18 = func_00106178(p + 0x38000, 0x68000);
     }
@@ -373,7 +373,7 @@ void MENU__CreateAllocator(s32 lock, void* buf) {
 #undef MENU__CreateAllocator_2
 #undef func_00106178
 #undef func_00104288
-#undef func_00170b30
+#undef YS__CACHE_BUFF__FixAlloc
 #undef D_0032ba14
 #undef D_0032ba18
 #undef D_0032ba24

@@ -19,8 +19,8 @@ union BD_VALUE
   u32 u;
 };
 s32 func_001688c8(void *);
-s32 func_00170b30(s32);
-void func_001682b8(void *, s32);
+s32 YS__CACHE_BUFF__FixAlloc(s32);
+void YS__FILE__Read(void *, s32);
 void SOUND__sebTransfer(s32, s32, s32);
 void sound_wave_transfer(s32, s32, s32);
 s32 ssl_transfer_pending_count(void);

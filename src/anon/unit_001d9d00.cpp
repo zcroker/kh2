@@ -253,7 +253,7 @@ s32 func_001da070(void* o)
 
 // 001da158 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001da158 {
-u32 func_0016b5b8(...) asm("func_0016b5b8");
+u32 YS__OBJ___OVR_leave_req(...) asm("YS__OBJ___OVR_leave_req");
 u32 func_001dc920(...) asm("func_001dc920");
 /*TARGET 001da158*/
 u32 YS__OBJ__VTABLE_JIGSAWPIECE__leave_req(u32 a0) asm("_Z38YS__OBJ__VTABLE_JIGSAWPIECE__leave_reqj");
@@ -267,7 +267,7 @@ u32 YS__OBJ__VTABLE_JIGSAWPIECE__leave_req(u32 a0) {
         *(u32*)((u32)r16 + (s32)(2548)) = 0u;
     }
     r4 = r16;
-    return ((u32(*)(u32))func_0016b5b8)(r4);
+    return ((u32(*)(u32))YS__OBJ___OVR_leave_req)(r4);
 }
 }  // namespace n001da158
 

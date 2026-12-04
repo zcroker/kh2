@@ -155,7 +155,7 @@ void dk_RectParamBase_setColor(u32, u32, u32, u32,
                                u32) asm("_ZN2dk13RectParamBase8setColorEhhhh");
 // 0014b220: moved to src/anon/unit_0014b150.cpp
 
-void func_0014bb00(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0);  // 0x0014bb00: definition moved into src/anon/unit_0014b838.cpp
+void dk__RectScis__setScis(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0);  // 0x0014bb00: definition moved into src/anon/unit_0014b838.cpp
 
 // 0014dd60: moved to src/anon/unit_0014d680.cpp
 
@@ -179,11 +179,11 @@ u32 YS__EVENT__CanStart();  // 0x00197800: definition moved into src/anon/unit_0
 
 u32 func_001bf140(u32 a0, u32 a1);  // 0x001bf140: definition moved into src/anon/unit_001bc568.cpp
 
-f32 func_0016a0a0(u32 a0);  // 0x0016a0a0: definition moved into src/anon/unit_00169f98.cpp
+f32 YS__OBJ__get_weight(u32 a0);  // 0x0016a0a0: definition moved into src/anon/unit_00169f98.cpp
 
 // 0016ced0: moved to src/anon/unit_0016c770.cpp
 
-void func_0016c568(u32 a0);  // 0x0016c568: definition moved into src/anon/unit_00169f98.cpp
+void YS__OBJ__stop(u32 a0);  // 0x0016c568: definition moved into src/anon/unit_00169f98.cpp
 
 // 0017c400: moved to src/anon/unit_0017c400.cpp
 

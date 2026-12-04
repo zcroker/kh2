@@ -263,7 +263,7 @@ static inline f32 Normalize(QWord* v)
     return r;
 }
 extern f32 D_004f5268 asm("D_004f5268");
-u32 func_00167778(u8* self, u8* in) {
+u32 YS__HARDPAD__get_stick_value(u8* self, u8* in) {
     QWord* out = (QWord*)(self + 0x20);
     u32 mask = 0;
     for (s32 i = 0; i < 2; i++) {
@@ -486,7 +486,7 @@ s32 func_002f5e78(s32, u8*) asm("func_002f5e78");
 s32 func_00105c30(void) asm("func_00105c30");
 s32 func_00242bd0(void) asm("func_00242bd0");
 s32 func_00242a00(void) asm("func_00242a00");
-u64 func_00167778(Pad*, u8*) asm("func_00167778");
+u64 YS__HARDPAD__get_stick_value(Pad*, u8*) asm("YS__HARDPAD__get_stick_value");
 void func_00167ad0(Pad*, u32) asm("func_00167ad0");
 void pad_update_button_state(Pad*, u64) asm("pad_update_button_state");
 void func_00167658(Pad*, u32) asm("func_00167658");
@@ -513,7 +513,7 @@ void pad_read_port(Pad* p) {
             st = func_00242bd0();
             if (btn & 0x100) { if ((st ^ 1) != 0) btn |= 0x4000000; else btn |= 0x8000000; }
             else { if (st != 0) btn |= 0x4000000; else btn |= 0x8000000; }
-            if ((p->mode & 0xf) == 15 && p->connected == 1) btn |= func_00167778(p, buf);
+            if ((p->mode & 0xf) == 15 && p->connected == 1) btn |= YS__HARDPAD__get_stick_value(p, buf);
             a = 0;
             if (func_00242a00()) { /* 2-bit field straddling bytes 68/69 */ u32 hi = p->u.c.b69; u32 lo = (u32)(s32)(s8)p->u.c.b68 >> 31; a = lo | (hi << 1); }
             func_00167ad0(p, a);

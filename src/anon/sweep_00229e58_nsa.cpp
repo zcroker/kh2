@@ -41,7 +41,7 @@ extern f32 D_00349e10;
 s32 func_00225e48(void);
 W1636Ent* func_00227d10(s32);
 s32 YS__OBJ__is_valid(u32);  // list_contains_ptr
-W1636Vec func_0016b478(f32, u32, u32);
+W1636Vec YS__OBJ__get_bone_pos(f32, u32, u32);
 void* sa__MUSICAL_INPUT__BadPrint(W1636Vec*);
 void sa__MUSICAL_INPUT__BadScore(s32);
 void func_00105110(void*);

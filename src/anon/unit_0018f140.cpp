@@ -99,13 +99,13 @@ void func_0018f280(BD_VALUE* bd) {
 // ---- 0018f2a8 from src/anon/batch_w5.cpp
 namespace n0018f2a8 {
 struct Obj18f { u32 pad; s32 id; };
-void func_001863a8(s32, s32, f32) asm("func_001863a8");
+void YS__BTLOBJ__exec_damage_small(s32, s32, f32) asm("YS__BTLOBJ__exec_damage_small");
 void YS__trap_enemy_exec_damage_small(BD_VALUE* bd) asm("YS__trap_enemy_exec_damage_small");
 void YS__trap_enemy_exec_damage_small(BD_VALUE* bd) {
     Obj18f* o = (Obj18f*)bd[0].p;
     s32 i = bd[1].i;
     s32 id = o->id;
-    func_001863a8(id, i, bd[2].f);
+    YS__BTLOBJ__exec_damage_small(id, i, bd[2].f);
 }
 }  // namespace n0018f2a8
 
@@ -880,8 +880,8 @@ void YS__trap_limit_effect_start_pos(u32* p) {
 // ---- 0018fee8 from src/anon/batch_w15.cpp
 namespace n0018fee8 {
 u32 YS__LIMIT__start_effect(u32, u32, u32, u32) asm("YS__LIMIT__start_effect");
-void func_0018fee8(u32* p) asm("func_0018fee8");
-void func_0018fee8(u32* p) {
+void YS__trap_limit_effect_start_bind(u32* p) asm("YS__trap_limit_effect_start_bind");
+void YS__trap_limit_effect_start_bind(u32* p) {
     p[0] = YS__LIMIT__start_effect(p[0], p[1], p[3], ((u32*)p[2])[1]);
 }
 }  // namespace n0018fee8
@@ -1094,7 +1094,7 @@ void t_0018fe38(BD_VALUE*) asm("func_0018fe38");
 void t_0018f200(BD_VALUE*) asm("func_0018f200");
 void t_0018fe48(BD_VALUE*) asm("YS__trap_limit_effect_start");
 void t_0018fe80(BD_VALUE*) asm("YS__trap_limit_effect_start_pos");
-void t_0018fee8(BD_VALUE*) asm("func_0018fee8");
+void t_0018fee8(BD_VALUE*) asm("YS__trap_limit_effect_start_bind");
 void t_0018ff28(BD_VALUE*) asm("func_0018ff28");
 void t_0018f9f8(BD_VALUE*) asm("_Z13func_0018f9f8j");
 void t_0018fa50(BD_VALUE*) asm("_Z13func_0018fa50j");

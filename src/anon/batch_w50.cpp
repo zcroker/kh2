@@ -123,7 +123,7 @@ Ent* func_001c16f0(void*, Ent*);
 void YS__PRIZE__AladdinDrain(void*, u32, Ent*);
 extern u8* D_00350790;
 extern u32 D_0034e948;
-void func_00165768(u32);
+void dk__ObjOcc__destroy(u32);
 void func_00105110(void*);
 s32 func_001bb4a0(void);
 s32 func_00198d00(s32, s32);
@@ -160,7 +160,7 @@ s32 func_002b8ac0(u8*);
 extern u8* D_003617ec;
 extern u8* D_003617f0;
 extern u8 D_003617f8;
-void func_00168410(u8*, u8*, u32, s32, void*, s32);
+void YS__FILE__ReadBack_2(u8*, u8*, u32, s32, void*, s32);
 void func_002bd838(void);
 void func_002c6280(u8*, s32, u32);
 void func_002ef8d0(u8*, u32);
@@ -212,7 +212,7 @@ void YS__trap_obj_flyjump(S172* s);  // 0x001722e8: definition moved into src/an
 // 001835a0: moved to src/anon/unit_00183088.cpp
 
 // 00186c58: moved to src/anon/unit_00185d10.cpp
-void func_00186c58(u8* o, Q16* v, f32 s);
+void YS__BTLOBJ__exec_damage_hitback(u8* o, Q16* v, f32 s);
 
 void YS__AREAINFO__SetBgm(void);  // 0x00194930: definition moved into src/anon/unit_00194790.cpp
 }

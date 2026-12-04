@@ -1,7 +1,7 @@
 #include "../common/types.h"
 
 u32 func_001058e8();
-u32 func_0015f700();
+u32 dk__Map__hideSky();
 u32 func_00274db8();
 u32 func_002baa60();
 u32 func_002bbde0();
@@ -266,11 +266,11 @@ u32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u32, u32, u32, u32);
 u32 func_00156408(u32, u32, u32, u32);
 u32 func_001581f8(u32, u32, u32, u32);
 u32 func_0015b7f8(u32, u32, u32, u32);
-u32 func_0015bab8(u32, u32, u32, u32);
-u32 func_0015ce90(u32, u32, u32, u32);  // zero_global_byte_g
+u32 dk__RadarRect__updateRect(u32, u32, u32, u32);
+u32 dk__EventCamera__resetEventInterpolation(u32, u32, u32, u32);  // zero_global_byte_g
 u32 func_00160268(u32, u32, u32, u32);
 u32 func_001616d8(u32, u32, u32, u32);
-u32 func_00165898(u32, u32, u32, u32);
+u32 dk__ObjOcc__init(u32, u32, u32, u32);
 void func_001666a0(u32, u32, u32, u32);  // zero_fields_0_4_6_8
 u32 func_001669e0(u32, u32, u32, u32);
 u32 func_00167658(u32, u32, u32, u32);
@@ -289,10 +289,10 @@ u32 func_0016a070(u32, u32, u32, u32);
 u32 func_0016a080(u32, u32, u32, u32);
 u32 func_0016a2e0(u32, u32, u32, u32);
 u32 func_0016a358(u32, u32, u32, u32);
-u32 func_0016a9a0(u32, u32, u32, u32);  // to_16a950
+u32 YS__OBJ___OVR_exec(u32, u32, u32, u32);  // to_16a950
 u32 YS__OBJ__start_pax(u32, u32, u32, u32);
 u32 YS__OBJ__start_effect_at(u32, u32, u32, u32);
-u32 func_0016b5b8(u32, u32, u32, u32);
+u32 YS__OBJ___OVR_leave_req(u32, u32, u32, u32);
 u32 YS__OBJ___OVR_leave(u32, u32, u32, u32);
 u32 YS__OBJ__SearchByEntry(u32, u32, u32, u32);
 u32 YS__OBJ__SearchBySerial(u32, u32, u32, u32);
@@ -303,7 +303,7 @@ extern "C" u32 func_0016bff0(u32, u32, u32, u32) asm("_ZN2YS3OBJ10get_serialEv")
 u32 func_0016c358(u32, u32, u32, u32);
 u32 YS__OBJ__collect_collisions18(u32, u32, u32, u32);
 u32 func_0016c5b8(u32, u32, u32, u32);
-u32 func_0016c640(u32, u32, u32, u32);
+u32 YS__OBJ__StopEndAll(u32, u32, u32, u32);
 u32 func_0016cc18(u32, u32, u32, u32);
 u32 func_0016cfa0(u32, u32, u32, u32);
 u32 func_0016e920(u32, u32, u32, u32);
@@ -316,7 +316,7 @@ u32 func_00170518(u32, u32, u32, u32);
 u32 func_00170888(u32, u32, u32, u32);
 u32 func_001708f8(u32, u32, u32, u32);
 u32 func_00170950(u32, u32, u32, u32);
-u32 func_00170b30(u32, u32, u32, u32);  // alloc_align128
+u32 YS__CACHE_BUFF__FixAlloc(u32, u32, u32, u32);  // alloc_align128
 void func_00170c00(u32, u32, u32, u32);
 u32 func_001758b0(u32, u32, u32, u32);
 u32 func_00175af8(u32, u32, u32, u32);
@@ -338,7 +338,7 @@ u32 YS__FRIEND__exec_stun(u32, u32, u32, u32);
 u32 func_0017e668(u32, u32, u32, u32);
 u32 YS__MOTION__id_to_num(u32, u32, u32, u32);
 u32 YS__MOTION__start_id(u32, u32, u32, u32);
-u32 func_0017ee68(u32, u32, u32, u32);
+u32 YS__MOTION__dtor(u32, u32, u32, u32);
 u32 func_001802d8(u32, u32, u32, u32);
 u32 func_00180408(u32, u32, u32, u32);
 u32 YS__MOTION__get_motion(u32, u32, u32, u32);

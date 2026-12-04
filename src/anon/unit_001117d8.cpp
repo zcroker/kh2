@@ -20,12 +20,12 @@ extern "C" float fabsf(float);
 
 // 001117d8 (was gap, never written)
 namespace n001117d8 {
-s32 func_00175bb8(u8*) asm("func_00175bb8");
+s32 YS__PARTY___OVR_is_wish_dir(u8*) asm("YS__PARTY___OVR_is_wish_dir");
 s32 func_001117d8(u8* p) asm("func_001117d8");
 s32 func_001117d8(u8* p) {
     struct NoTail { ~NoTail() {} } nt;
     if (*(u32*)(p + 2940) & 0x400) return 0;
-    return func_00175bb8(p);
+    return YS__PARTY___OVR_is_wish_dir(p);
 }
 }
 

@@ -4,7 +4,7 @@ extern "C" {
 void MENU__CreateAllocator_2(void*, u32);
 void* func_00106178(void*, u32);
 void* func_00104288(void);
-u8* func_00170b30(u32);  // alloc_align128
+u8* YS__CACHE_BUFF__FixAlloc(u32);  // alloc_align128
 extern void* D_0032ba14;
 extern void* D_0032ba18;
 extern s32 D_0032ba24;
@@ -113,9 +113,9 @@ void dk__GAUGE_PLAYER__returnNormal(u8* p);
 // ---- 0015bab8
 extern "C" {
 void func_0014b1e0(u8*, s32, s16);
-void func_0014bb00(u8*, s32, s16, s32, s32);
+void dk__RectScis__setScis(u8*, s32, s16, s32, s32);
 
-void func_0015bab8(u8* p);  // 0x0015bab8: definition moved into src/anon/unit_0015bab8.cpp
+void dk__RadarRect__updateRect(u8* p);  // 0x0015bab8: definition moved into src/anon/unit_0015bab8.cpp
 }
 // ---- 00179308
 extern "C" {

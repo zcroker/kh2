@@ -28,7 +28,7 @@ void func_0015f288();
 void dk__BgObj__init(u8*, u8*);
 void dk__Octree__create(u8*, u8*, u8, u64);
 void func_0015f8d8(void*, s32, V15eba8*, V15eba8*, V15eba8*, s32, s32);
-void func_0015c2a0(s32, u64);
+void dk__ObjEntry__create(s32, u64);
 u32 func_001492e0(u8*) asm("_Z13func_001492e0Pv");
 void ryj__PAX__init(void*, u32) asm("_Z14ryj__PAX__initjjjj");
 void ryj__PAX__start_group(void*, s32, s32, s32, s32, s32);
@@ -37,14 +37,14 @@ void ryj__PAX__ensure(void*);
 void dk__Octree__destroy(void);
 void func_00143060(void);
 void func_001538d8(u8);
-void func_0015c4a0(u32);
+void dk__ObjEntry__hide(u32);
 void ryj__PAX__kill_group(void*, u32);
 void func_00143110(u32);
 void func_00153948(u8);
-void func_0015c450(u32);
+void dk__ObjEntry__show(u32);
 u32 func_00143318(u32);
 void kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32, f32) asm("_Z36kn__ModelObj__setAnimationSpeedRatiojjjj");
-void func_00161248(u32, f32);
+void dk__BgObj__setAnimationSpeedRatioAll(u32, f32);
 
 void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
 {
@@ -71,7 +71,7 @@ void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
         ta.Set15eba8(a); tb.Set15eba8(b); tc.Set15eba8(c);
         func_0015f8d8(p, made, &ta, &tb, &tc, made, 1);
     }
-    func_0015c2a0(n0 + n1, mask);
+    dk__ObjEntry__create(n0 + n1, mask);
     D_0034c70c = 0;
     if (func_001492e0(o)) {
         ryj__PAX__init(&D_0034c6f0, func_001492e0(o));
@@ -101,7 +101,7 @@ void Map::setHideGroup(u32 g)
     D_0034c710 = ~(1ULL << g) & D_0034c710;
     func_00143060();
     func_001538d8(g);
-    func_0015c4a0(g);
+    dk__ObjEntry__hide(g);
     if (D_0034c70c == 1) ryj__PAX__kill_group(&D_0034c6f0, g);
 }
 
@@ -110,7 +110,7 @@ void Map::setVisibleGroup(u32 g)
     D_0034c710 = (1ULL << g) | D_0034c710;
     func_00143110(g);
     func_00153948(g);
-    func_0015c450(g);
+    dk__ObjEntry__show(g);
     if (D_0034c70c == 1) ryj__PAX__start_group(&D_0034c6f0, g, 1, 2, 0, 0);
 }
 
@@ -128,7 +128,7 @@ namespace dk {
 void Map::setAnimationSpeedRatio(kn::AnimationWork::TYPE type, f32 r)
 {
     kn__ModelObj__setAnimationSpeedRatio(func_00143318(type), type, 0, 0, r);
-    func_00161248(type, r);
+    dk__BgObj__setAnimationSpeedRatioAll(type, r);
 }
 }  // namespace dk
 
@@ -156,8 +156,8 @@ void kn__VU1Draw__setFogColor(u8, u8, u8) asm("kn__VU1Draw__setFogColor");
 void ryj__EFFECT__SetFogClamp(u8, u8) asm("ryj__EFFECT__SetFogClamp");
 void ryj__EFFECT__SetFogRange(f32, f32) asm("ryj__EFFECT__SetFogRange");
 void ryj__EFFECT__SetFogColor(u8, u8, u8) asm("ryj__EFFECT__SetFogColor");
-void func_001432f0(u8, u8, u8) asm("func_001432f0");
-void func_001611a8(u8, u8, u8) asm("func_001611a8");
+void dk__Octree__setColor(u8, u8, u8) asm("dk__Octree__setColor");
+void dk__BgObj__setColorAll(u8, u8, u8) asm("dk__BgObj__setColorAll");
 u8* ryj__PAX__each_group(void*, s32, u8*) asm("ryj__PAX__each_group");
 s32 func_001dc9e0(u8*) asm("func_001dc9e0");
 f32* func_001dc670(u8*) asm("func_001dc670");
@@ -177,8 +177,8 @@ inline void Fog::update() {
     ryj__EFFECT__SetFogRange(near, far);
     ryj__EFFECT__SetFogColor(r, g, b);
 }
-void func_0015efa0(u8 r, u8 g, u8 b) asm("func_0015efa0");
-void func_0015efa0(u8 r, u8 g, u8 b)
+void dk__Map__setColor(u8 r, u8 g, u8 b) asm("dk__Map__setColor");
+void dk__Map__setColor(u8 r, u8 g, u8 b)
 {
     Rgba c;
     Rgba m;
@@ -211,8 +211,8 @@ void func_0015efa0(u8 r, u8 g, u8 b)
     SetRgba(t, c.r, c.g, c.b, alpha);
     t->update();
     u8* o = 0;
-    func_001432f0(r, g, b);
-    func_001611a8(r, g, b);
+    dk__Octree__setColor(r, g, b);
+    dk__BgObj__setColorAll(r, g, b);
     if (D_0034c70c != 1) return;
     for (s32 i = 0; i < 64; i++) {
         while ((o = ryj__PAX__each_group(&D_0034c6f0, i, o))) {

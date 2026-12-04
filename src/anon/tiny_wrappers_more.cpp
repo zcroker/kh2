@@ -75,13 +75,13 @@ u32 func_00158000(u32, u32, u32, u32);
 u32 func_00158988(u32, u32, u32, u32);
 u32 func_00158fd8(u32, u32, u32, u32);
 u32 func_00159728(u32, u32, u32, u32);
-u32 func_0015af48(u32, u32, u32, u32);
+u32 dk__BILLBOARD__init(u32, u32, u32, u32);
 u32 func_0015ccf0(u32, u32, u32, u32);
 u32 func_0015d3f8(u32, u32, u32, u32);
 u32 func_0015d730(u32, u32, u32, u32);
 u32 func_0015eaf8(u32, u32, u32, u32);
 u32 func_0015f738(u32, u32, u32, u32);
-u32 func_00160de0(u32, u32, u32, u32);
+u32 dk__BgObj__hideGroup(u32, u32, u32, u32);
 u32 func_00161410(u32, u32, u32, u32);
 u32 func_00161538(u32, u32, u32, u32);
 u32 func_00161aa8(u32, u32, u32, u32);
@@ -91,13 +91,13 @@ u32 func_00167358(u32, u32, u32, u32);
 u32 func_00167658(u32, u32, u32, u32);
 u32 func_00168068(u32, u32, u32, u32);
 u32 func_00168a58(u32, u32, u32, u32);
-u32 func_0016a950(u32, u32, u32, u32);
-u32 func_0016b070(u32, u32, u32, u32);
+u32 YS__OBJ__exec_vm(u32, u32, u32, u32);
+u32 YS__OBJ__set_xyzrot(u32, u32, u32, u32);
 extern "C" u32 YS_OBJ_change_action(u32, u32, u32, u32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 extern "C" u32 YS_OBJ_get_unit_arg(u32, u32, u32, u32) asm("_ZN2YS3OBJ12get_unit_argEi");
-u32 func_0016c5a0(u32, u32, u32, u32);
+u32 YS__OBJ__stop_end(u32, u32, u32, u32);
 u32 func_0016c5b8(u32, u32, u32, u32);
-u32 func_0016c640(u32, u32, u32, u32);
+u32 YS__OBJ__StopEndAll(u32, u32, u32, u32);
 u32 func_0016d0d8(u32, u32, u32, u32);
 u32 YS__VM__static_init(u32, u32, u32, u32);
 u32 func_0016e858(u32, u32, u32, u32);
@@ -492,7 +492,7 @@ u32 func_001574d8(u32 a0, u32 a1, u32 a2, u32 a3);
 
 // 00159770: _GLOBAL__I_ stub, now made by gcc in src/anon/unit_00159240.cpp
 
-u32 func_0015c4a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0015c4a0: definition moved into src/anon/unit_0015bab8.cpp
+u32 dk__ObjEntry__hide(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0015c4a0: definition moved into src/anon/unit_0015bab8.cpp
 
 u32 func_0015cd90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0015cd90: definition moved into src/anon/unit_0015cb18.cpp
 
@@ -522,9 +522,9 @@ u32 func_00167288(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00167288: definition mo
 
 u32 func_0016a140(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016a140: definition moved into src/anon/unit_00169f98.cpp
 
-u32 func_0016a9a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016a9a0: definition moved into src/anon/unit_00169f98.cpp
+u32 YS__OBJ___OVR_exec(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016a9a0: definition moved into src/anon/unit_00169f98.cpp
 
-u32 func_0016c5a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016c5a0: definition moved into src/anon/unit_00169f98.cpp
+u32 YS__OBJ__stop_end(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0016c5a0: definition moved into src/anon/unit_00169f98.cpp
 
 // 0016cb88: moved to src/anon/unit_0016c770.cpp
 
@@ -583,7 +583,7 @@ u32 func_00194070(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194070: definition mo
 
 u32 func_00194088(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194088: definition moved into src/anon/unit_00193be8.cpp
 
-u32 func_001940a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001940a0: definition moved into src/anon/unit_00193be8.cpp
+u32 YS__OBJ__texanm_set(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001940a0: definition moved into src/anon/unit_00193be8.cpp
 
 u32 func_001940f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001940f0: definition moved into src/anon/unit_00193be8.cpp
 

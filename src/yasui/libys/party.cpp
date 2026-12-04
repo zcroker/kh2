@@ -210,7 +210,7 @@ void func_00177498(void*) asm("func_00177498");
 void YS__SHEET__save(void*) asm("YS__SHEET__save");
 void YS__BTLOBJ___OVR_leave_req(void*) asm("YS__BTLOBJ___OVR_leave_req");
 
-void func_00175928(u8* p) {
+void YS__PARTY___OVR_leave_req(u8* p) {
     if (*(u32*)(p + 264) & 0x10000000) return;
     if (func_001c0cd8(p)) func_001c0e60(p);
     func_00177498(p);
@@ -233,7 +233,7 @@ struct Obj {
 };
 u32 YS__STDOBJ___OVR_check_leave(u8*) asm("YS__STDOBJ___OVR_check_leave");
 
-u32 func_001759f0(u8* p) {
+u32 YS__PARTY___OVR_check_leave(u8* p) {
     if (!YS__STDOBJ___OVR_check_leave(p)) return 0;
     u32** a = (u32**)(p + 2808);
     s32 i;
@@ -252,7 +252,7 @@ typedef void (*VFn)(void*);
 void func_002fd188(void (*)(void)) asm("func_002fd188");  // pool_alloc_block
 void YS__OBJ___OVR_leave(u8*) asm("YS__OBJ___OVR_leave");
 
-void func_00175a70(u8* p) {
+void YS__PARTY___OVR_leave(u8* p) {
     if (!(*(u32*)(p + 264) & 0x10000000)) ((VFn)(*(VObj*)p).vt[8])(p);
     VObj** a = (VObj**)(p + 2808);
     for (s32 i = 1; i >= 0; i--) {
@@ -401,7 +401,7 @@ u32 func_00175af8(u32 a0) {
 // 00175b68 (src/anon/batch_w27.cpp)
 namespace p7 {
 void field_static_init_destruct(u32, u32, u32, u32) asm("_Z26field_static_init_destructjjjj");
-void wtarget_0016c640(u32, u32, u32, u32) asm("_Z16wtarget_0016c640jjjj");
+void YS__OBJ__StopEndAll(u32, u32, u32, u32) asm("_Z19YS__OBJ__StopEndAlljjjj");
 void wtarget_001954a0(u32, u32, u32, u32) asm("_Z16wtarget_001954a0jjjj");
 void u_call0_001d3b68(void) asm("_Z16u_call0_001d3b68v");
 void u_call4_002908f0(u32, u32, u32, u32) asm("_Z16u_call4_002908f0jjjj");
@@ -420,7 +420,7 @@ struct S102c90 {
 extern S102c90 D_0032b968 asm("D_0032b968");
 extern u32 D_0032b930 asm("D_0032b930");
 void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
-void func_0016c5a0(void*, u32) asm("func_0016c5a0");
+void YS__OBJ__stop_end(void*, u32) asm("YS__OBJ__stop_end");
 void YS__OBJ__set_wish_dir(void*, void*) asm("YS__OBJ__set_wish_dir");  // obj_set_float1644_from_pair
 void YS__STDOBJ___OVR_post_exec(void*) asm("YS__STDOBJ___OVR_post_exec");
 
@@ -457,7 +457,7 @@ static inline bool Flag(Obj* o)
 double fptodp(f32) asm("fptodp");  // float_to_double
 s32 dpcmp(double, double) asm("dpcmp");  // double_compare
 
-s32 func_00175bb8(Obj* o)
+s32 YS__PARTY___OVR_is_wish_dir(Obj* o)
 {
     QWord v = o->pos;
     bool ok = false;
@@ -575,7 +575,7 @@ void YS__WEAPON__force_destroy(W1986Ob*) asm("YS__WEAPON__force_destroy");
 void* func_001d1438(s32) asm("func_001d1438");
 W1986Ch* func_0016e920(void*) asm("func_0016e920");
 void func_001703a8(s32) asm("func_001703a8");
-s32 func_00185890(u32, u32) asm("func_00185890");
+s32 YS__WEAPON_ENTRY__Get(u32, u32) asm("YS__WEAPON_ENTRY__Get");
 void func_0016ef58(u32, u32, s32, s32, s32) asm("func_0016ef58");
 void func_00170888(u32) asm("func_00170888");
 void YS__PARTY__set_weapon(W1986Tg*, s32, u32) asm("YS__PARTY__set_weapon");
@@ -622,7 +622,7 @@ void YS__PARTY__ChangeWeapon(u32 a, u32 b, u32 c, u32 d)
         id = func_0016e920((void*)q)->id;
     }
     func_001703a8(r);
-    q = func_00185890(id, d);
+    q = YS__WEAPON_ENTRY__Get(id, d);
     func_0016ef58(id, c, q, r, h);
     func_00170888(a);
     if (t == 0) return;

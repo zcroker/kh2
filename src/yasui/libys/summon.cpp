@@ -53,7 +53,7 @@ void func_0014c9f0(s32);
 void func_001bbe38(s32);
 void func_001bbe78(s32);
 void func_0016c5b8(s32, u32);
-void func_0016c640(s32);
+void YS__OBJ__StopEndAll(s32);
 s32 Tz__Config__GetSummonEffect(u32);
 u8* func_001d6d88(void);
 void YS__SUMMON_TABLE__read(u8*);
@@ -293,7 +293,7 @@ void YS__SUMMON__StartThreadFinalizer(void)
     func_001c8d98(&D_00351ec0, 3);
     func_0014c9f0(16);
     func_001bbe78(1);
-    func_0016c640(2);
+    YS__OBJ__StopEndAll(2);
 }
 
 s32 YS__SUMMON__IsPlayEvent(u32 id, u8* o)

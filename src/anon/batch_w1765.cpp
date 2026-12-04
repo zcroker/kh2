@@ -24,5 +24,5 @@ void func_001c4200(void*, s32);
 
 void func_001c4188(void* p, f32 x);  // 0x001c4188: definition moved into src/anon/unit_001c4120.cpp
 
-void func_00146d68(W1765Mg* m);  // 0x00146d68: definition moved into src/anon/unit_00145600.cpp
+void dk__OctDrawFile__clearObjDrawList(W1765Mg* m);  // 0x00146d68: definition moved into src/anon/unit_00145600.cpp
 }

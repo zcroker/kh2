@@ -28,12 +28,12 @@ u8* YS__PLACE__GetElem(void);
 void YS__LINK_FLAG__Check(void);
 void func_003201e8(void*, void*);
 s32 func_001bb4a0(void);
-void func_0016a9a0(void*);  // to_16a950
+void YS__OBJ___OVR_exec(void*);  // to_16a950
 void func_001c14e0(void*);
 void func_001c8d98(void*, s32);
 void func_0014c9f0(s32);
 void func_001bbe78(s32);
-void func_0016c640(s32);
+void YS__OBJ__StopEndAll(s32);
 void YS__OBJ__prepare_jump(void*, void*);
 void func_0016bd60(void*, s32);
 void func_001a4e30(void*);
@@ -120,9 +120,9 @@ void dk__TIMER__alert(u8* p);  // 0x001514b0: definition moved into src/anon/uni
 
 void Camera_onceCover(void* task);  // 0x001617e8: definition moved into src/anon/unit_001614e8.cpp
 
-u8* func_00165ef0(u8* p);  // 0x00165ef0: definition moved into src/anon/unit_00165db8.cpp
+u8* dk__ObjOcc__each(u8* p);  // 0x00165ef0: definition moved into src/anon/unit_00165db8.cpp
 
-u8 func_0016b518(u8* p, u32 a1, u32 a2);  // 0x0016b518: definition moved into src/anon/unit_00169f98.cpp
+u8 YS__OBJ__get_bone_matrix_weapon(u8* p, u32 a1, u32 a2);  // 0x0016b518: definition moved into src/anon/unit_00169f98.cpp
 
 void trap_bg_cross_pos(u32* v);  // 0x001732c8: definition moved into src/anon/unit_00171e58.cpp
 

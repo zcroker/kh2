@@ -60,11 +60,11 @@ extern f32 D_004f526c;
 extern f32 D_004f5270;
 // 00167638: moved to src/anon/unit_00167358.cpp
 
-void func_001846a0(u32, s32, f32);
-void func_00173e10(BD_VALUE* bd);  // 0x00173e10: definition moved into src/anon/unit_00171e58.cpp
+void YS__OBJ__move_request(u32, s32, f32);
+void YS__trap_obj_move_request(BD_VALUE* bd);  // 0x00173e10: definition moved into src/anon/unit_00171e58.cpp
 
 void func_001b1c10(s32, f32);
-void func_00174b28(BD_VALUE* bd);  // 0x00174b28: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_light_fadeout(BD_VALUE* bd);  // 0x00174b28: definition moved into src/anon/unit_00171e58.cpp
 
 void func_001d2930(s32, s32);
 void YS__ATTACK__SetHitmarkPos(s32, s32);

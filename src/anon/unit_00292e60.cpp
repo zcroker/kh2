@@ -118,7 +118,7 @@ extern G292p D_0035f4c8 asm("D_0035f4c8");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
 void strlen(void*) asm("strlen");
 // strlen
-void func_00168410(void*, s32, s32, u16, void*, void*) asm("func_00168410");
+void YS__FILE__ReadBack_2(void*, s32, s32, u16, void*, void*) asm("YS__FILE__ReadBack_2");
 void func_00292e60(void) asm("func_00292e60");
 /*TARGET 00292fe8*/
 s32 Tz__UnitLoad__BackReadFace(void) asm("Tz__UnitLoad__BackReadFace");
@@ -131,7 +131,7 @@ s32 Tz__UnitLoad__BackReadFace(void) {
     D_0035f4d4.p[hi].b = 2;
     D_0035f4d4.p[hi].d = D_0035f4c8.i + hi * D_0035f4c0.i;
     D_0035f4d4.p[hi].c = 0;
-    func_00168410(D_0035f4e4.v, D_0035f4d4.p[hi].d, lo * D_0035f4c0.i / 2048, D_0035f4c0.i / 2048, (void*)func_00292e60, &D_0035f4d4.p[hi]);
+    YS__FILE__ReadBack_2(D_0035f4e4.v, D_0035f4d4.p[hi].d, lo * D_0035f4c0.i / 2048, D_0035f4c0.i / 2048, (void*)func_00292e60, &D_0035f4d4.p[hi]);
     D_0035f4e2 = 1;
     return 0;
 }

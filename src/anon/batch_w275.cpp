@@ -44,7 +44,7 @@ void YS__VM__dtor(void*);
 void func_0016c7d8(void*);
 void ryj__PAX__ensure(void*);
 void func_001b1c10(void*, f32);
-void func_0016c640(s32);
+void YS__OBJ__StopEndAll(s32);
 void YS__LIMIT_TABLE__update_score(void*, void*);
 void func_00170950(void*);
 s32 func_001b5858(void*);
@@ -57,13 +57,13 @@ void func_001ddd88(void*);
 
 void func_001b4f40(u8* p);  // 0x001b4f40: definition moved into src/anon/unit_001b2780.cpp
 s32 YS__OBJ__is_heavy(void*);
-f32 func_0016a0a0(void*);
+f32 YS__OBJ__get_weight(void*);
 void YS__OBJCLSN__make_space(void*, V7b*);  // add_vec_to_records
 void YS__OBJCLSN__avoid(u8* a, u8* b, V7b* src, V7b* dst);  // 0x001b7b10: definition moved into src/anon/unit_001b6a50.cpp
 s32 func_001bfca0(void*);
 void func_001991a8(s32, s32);
 V7e* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
-V7e func_0016be98(void*);
+V7e YS__OBJ__get_center_pos(void*);
 void func_0016bd60(void*, s32);
 void* func_0016a070(void*);
 void* YS__ITEM__WhereGet(void*, void*, s32);

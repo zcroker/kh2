@@ -7,12 +7,12 @@ u32 dk__COMMAND_DRAW__off(u32, u32, u32, u32);
 u32 func_0013cb08(u32, u32, u32, u32);
 u32 dk__GAUGE_DRAW__off(u32, u32, u32, u32);
 u32 dk__Octree__getAttr(u32, u32, u32, u32);
-u32 func_0015dfd8(u32, u32, u32, u32);
+u32 dk__Glow__destroy(u32, u32, u32, u32);
 u32 func_0016a020(u32, u32, u32, u32);
 u32 func_0016a070(u32, u32, u32, u32);
 u32 func_0016d110(u32, u32, u32, u32);
 u32 YS__OBJENTRY__GetCacheBuffStatus(u32, u32, u32, u32);
-u32 func_00170240(u32, u32, u32, u32);
+u32 YS__CACHE_BUFF__SearchByName(u32, u32, u32, u32);
 u32 func_001702e0(u32, u32, u32, u32);
 u32 YS__MOTION__push_queue(u32, u32, u32, u32);
 u32 func_00181500(u32, u32, u32, u32);
@@ -76,7 +76,7 @@ u32 func_00170950(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00170950: definition mo
 
 u32 func_00170d18(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00170d18: definition moved into src/anon/unit_0016e8f8.cpp
 
-u32 func_00170db0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00170db0: definition moved into src/anon/unit_0016e8f8.cpp
+u32 YS__CACHE_BUFF__GetPriority(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00170db0: definition moved into src/anon/unit_0016e8f8.cpp
 
 // 0017f5f8: moved to src/yasui/libys/motion.cpp
 

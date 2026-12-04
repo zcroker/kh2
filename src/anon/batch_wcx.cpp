@@ -36,7 +36,7 @@ void func_0013fdc8(u8*);
 // 00140150: step the value at +72 towards the target at +200
 void func_00140150(u8* p, f32 x);  // 0x00140150: definition moved into src/anon/unit_0013fca8.cpp
 
-s32 func_0015b4f8(void*, u32, s32*);
+s32 dk__Exp__getSeqNumber(void*, u32, s32*);
 void func_00239c38(void*, s32);
 s32 func_0023aa98(void*);
 extern u8 D_0034a5e8[];
@@ -52,9 +52,9 @@ extern void* D_0034aa9c;
 extern void* D_0034aaa0;
 typedef void (*VFn)(void*);
 #define VDEL(o) if (o) { (*(VFn*)(*(u8**)o + 16))(o); o = 0; }
-void func_0015b100(void*) asm("_Z13func_0015b100Pv");
+void dk__BILLBOARD__exit(void*) asm("_Z19dk__BILLBOARD__exitPv");
 // 0015b100: destroy the four global singletons
-void func_0015b100(void*);  // 0x0015b100: definition moved into src/anon/unit_0015b100.cpp
+void dk__BILLBOARD__exit(void*);  // 0x0015b100: definition moved into src/anon/unit_0015b100.cpp
 
 extern u8 D_0034af40[];
 extern u8 D_0034b0e0[];
@@ -273,7 +273,7 @@ void func_00144860(f32* d, f32* a, f32* b) asm("_Z13func_00144860Pv");
 
 void func_0014d8d0(u8*);
 
-s32 func_0015b4f8(void*, u32, s32*);
+s32 dk__Exp__getSeqNumber(void*, u32, s32*);
 void func_00239c38(void*, s32);
 s32 func_0023aa98(void*);
 extern u8 D_0034a630[];
@@ -317,8 +317,8 @@ void YS__PRIZE_CA__InitAppear(u8*, u8);
 extern u8* D_0034dca0;
 s32 strcmp(u8*, u32);  // strcmp
 static inline u8* NextA(u8* n) { if (!n) return D_0034dca0; return *(u8**)(n + 60); }
-u8* ctarget_00170240(u32, u32, u32, u32) asm("_Z16ctarget_00170240jjjj");
-u8* ctarget_00170240(u32 name, u32 id, u32, u32);  // 0x00170240: definition moved into src/anon/unit_0016e8f8.cpp
+u8* YS__CACHE_BUFF__SearchByName(u32, u32, u32, u32) asm("_Z28YS__CACHE_BUFF__SearchByNamejjjj");
+u8* YS__CACHE_BUFF__SearchByName(u32 name, u32 id, u32, u32);  // 0x00170240: definition moved into src/anon/unit_0016e8f8.cpp
 
 struct E12 { u32 a; u32 flags; u32 c; };
 extern E12 D_01c60588[];
@@ -340,7 +340,7 @@ void func_001963c8(s32);
 void YS__SAVEPOINT__SAVEPOINT(u8* p, u32 a, u32 b);  // 0x00195ed8: definition moved into src/anon/unit_00195d00.cpp
 
 f32 func_0017ce10(f32);
-u8* func_0016f000(u32, u32, f32);
+u8* YS__OBJENTRY__Appear(u32, u32, f32);
 s32 YS__UNIT_GROUP__get_level_cost(u8*);
 void YS__HISTORY__set(u8*, u16);
 extern u8 D_0034f250[];
@@ -545,7 +545,7 @@ void Ti__MG_EHSidecar__exec(u32, u32, u32, u32) asm("_Z22Ti__MG_EHSidecar__execj
 
 u8* YS__OBJ__Each(u8*);
 s32 YS__OBJ__is_stop(u32);
-void func_0016c568(u8*, u32, f32);
+void YS__OBJ__stop(u8*, u32, f32);
 void Ts__trap_obj_rc_stop_all(u8* p);  // 0x002e8400: definition moved into src/anon/unit_002e7b10.cpp
 
 s32* __gthread_get_ee_key_use(void);  // get_data_369928
@@ -828,7 +828,7 @@ u8* kn__ModelMulti__getModel(u8*, s32);  // list_nth_node_rel
 void kn__ModelMulti__hidePart(u8* p, s32 base, u32 c);  // 0x00124338: definition moved into src/anon/unit_00123990.cpp
 u32 __fixunssfsi(f32);
 u32 func_001333f8(u8* p, u32 a, u32 b);  // 0x001333f8: definition moved into src/anon/unit_00131418.cpp
-void func_00144908(f32* b, V4* out);  // 0x00144908: definition moved into src/anon/unit_00144450.cpp
+void dk__Aabbox__getCenter(f32* b, V4* out);  // 0x00144908: definition moved into src/anon/unit_00144450.cpp
 void func_00148a68(u32, u8*);
 void dk__OctDrawFile__drawModelBase(u32, u8*);
 static inline u8* NextK(u8* n, u8* c) { if (!c) return *(u8**)(n + 240); return *(u8**)(c + 236); }
@@ -960,7 +960,7 @@ extern u8 D_00362698[];
 void YS__OBJ__attach(u8*, u8*, s32, s32);
 void func_002cf2b0(u8*, s32);
 void func_0016ace0(u8*, V4*);
-void func_0016b070(u8*, V4*);
+void YS__OBJ__set_xyzrot(u8*, V4*);
 s32 Ti__play_voice_rand(u8*, s32, u8*, f32);
 void Ti__MGHachimitsuGopher__combine(u8* p);  // 0x002dae38: definition moved into src/anon/unit_002da040.cpp
 extern V4 D_01e2be20;
@@ -1467,7 +1467,7 @@ u32 YS__OBJ__SearchByEntry(s32);
 void YS__OBJ__attach(u8*, u32, s32, s32);
 void func_002fd188(void (*)(void));  // pool_alloc_block
 void func_002be6e8(void);
-void func_0016b070(u8*, V4*);
+void YS__OBJ__set_xyzrot(u8*, V4*);
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 extern f32 D_00349e18;
 extern f32 D_00349e10;
@@ -1598,7 +1598,7 @@ extern u64 D_0034c710;
 extern u8 D_0034c70c;
 extern u8 D_0034c6f0[];
 void func_00143228(void);
-void func_0015c4a0(s32);
+void dk__ObjEntry__hide(s32);
 void ryj__PAX__kill_group(u8*, s32);
 // 0015f4a0: moved to src/harata/libdk/map_effect.cpp
 }
@@ -1775,7 +1775,7 @@ void func_002d00a0(u8*);
 void func_0016bd60(u8*, s32);
 u32 func_002d1260(void);
 void YS__OBJ__attach(u8*, u32, s32, s32);
-void func_0016b070(u8*, V4*);
+void YS__OBJ__set_xyzrot(u8*, V4*);
 void func_0016ace0(u8*, V4*);
 s32 func_001c0cd8(u8*);
 void YS__MOTION__start_2(u8*, s32, f32, f32);

@@ -291,10 +291,10 @@ void func_0013fdc8(U0_Body*);
 void func_00106420(void*);
 U0_Info* YS__COLLISION_DATA__select(u32, u32, U0_Info*);  // find_byte1_entry
 u32 func_001b7850(U0_Chr*, u32, u32);
-s32 func_0016f460(void);
+s32 YS__OBJENTRY__is_exist_mset(void);
 void func_002fee78(char*, const char*, ...);
 s32 func_0016f7a0(u32);  // get_bit28
-s32 func_0016f770(u32);  // in_id_special_range
+s32 YS__OBJENTRY__AllocFriendPriority(u32);  // in_id_special_range
 s32 func_00170978(char*);
 char* func_002ff8b0(char*, s32);
 void func_002ff2e8(char*, const char*);
@@ -411,11 +411,11 @@ void func_00131da8(U0_Node* n);  // 0x00131da8: definition moved into src/anon/u
 void dk__COMMAND_DRAW__setSpecialCommandImage(u32 a, u32 b);  // 0x0013d550: definition moved into src/anon/unit_0013a8b8.cpp
 // 00159fd0: moved to src/harata/libdk/targetcamera.cpp
 // unlink n from the active list and return it to the pool
-void func_00165768(U0_Link* n);  // 0x00165768: definition moved into src/anon/unit_001656b8.cpp
-void func_0016a1b8(U0_Chr* c, u32 id);  // 0x0016a1b8: definition moved into src/anon/unit_00169f98.cpp
+void dk__ObjOcc__destroy(U0_Link* n);  // 0x00165768: definition moved into src/anon/unit_001656b8.cpp
+void YS__OBJ__set_clsn(U0_Chr* c, u32 id);  // 0x0016a1b8: definition moved into src/anon/unit_00169f98.cpp
 // build a resource path into buf
 char* YS__OBJENTRY__make_mset_path(U0_Res* r, u32 key, char* buf);  // 0x0016f520: definition moved into src/anon/unit_0016e8f8.cpp
-u32 func_00170b30(u32 size);  // 0x00170b30: definition moved into src/anon/unit_0016e8f8.cpp
+u32 YS__CACHE_BUFF__FixAlloc(u32 size);  // 0x00170b30: definition moved into src/anon/unit_0016e8f8.cpp
 // 00179450: moved to src/yasui/libys/player.cpp
 
 

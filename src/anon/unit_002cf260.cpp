@@ -129,13 +129,13 @@ void Ti__MGObj__release_work(void) {
 // 002cf438 (gap function, never written before)
 namespace n002cf438 {
 struct V4g { f32 x, y, z, w; V4g(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
-u8* func_0016f000(u32, V4g*, f32) asm("func_0016f000");
+u8* YS__OBJENTRY__Appear(u32, V4g*, f32) asm("YS__OBJENTRY__Appear");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 u8* func_002cf438(u32 id) asm("func_002cf438");
 u8* func_002cf438(u32 id)
 {
     V4g v(0.0f, 0.0f, 0.0f, 0.0f);
-    u8* o = func_0016f000(id, &v, 0.0f);
+    u8* o = YS__OBJENTRY__Appear(id, &v, 0.0f);
     if (*(u32*)(o + 1416) & 0x8000000) func_002cf270(o + 2800, 0x1000);
     *(u32*)(o + 264) |= 0x400;
     return o;
@@ -448,7 +448,7 @@ s32 g2cfb30_is_ghost(Obj2cfb30*) asm("_ZN2YS3OBJ8is_ghostEv");
 s32 g2cfb30_check(void*, u32) asm("_ZN2Ti5LFlag5checkEj");
 void g2cfb30_set(void*, u32, s32) asm("_Z14Ti__LFlag__setjjjj");
 Obj2cfb30* Ti__MGObj__appear(Ent2cfb30*) asm("Ti__MGObj__appear");
-Obj2cfb30* func_0016f000(s32, V2cfb30*, f32) asm("func_0016f000");
+Obj2cfb30* YS__OBJENTRY__Appear(s32, V2cfb30*, f32) asm("YS__OBJENTRY__Appear");
 void g2cfb30_set_balloon(Obj2cfb30*, Obj2cfb30*) asm("_ZN2Ti18MGHachimitsuGopher11set_balloonEPNS_5MGObjE");
 void YS__PRIZE_PO__Appear(V2cfb30*, V2cfb30*, s32) asm("YS__PRIZE_PO__Appear");
 s32 g2cfb30_type(void) asm("_ZN2Ti8MiniGame4typeEv");
@@ -497,7 +497,7 @@ void Ti__MGObj__exec_appear(void)
             Obj2cfb30* owner = Ti__MGObj__appear(e);
             if (e->item->kind == 1631) {
                 V2cfb30 z(0.0f, 0.0f, 0.0f, 0.0f);
-                Obj2cfb30* b = func_0016f000(1634, &z, 0.0f);
+                Obj2cfb30* b = YS__OBJENTRY__Appear(1634, &z, 0.0f);
                 g2cfb30_001c0d38s(b, owner, 0x4000, 0);
                 g2cfb30_set_balloon(owner, b);
                 D_00361fa8++;
@@ -901,7 +901,7 @@ struct Model1337 { void** vtbl; };
 static inline void BoxVecSet1337(BoxVec1337* v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 typedef void (*GetBoundsFn1337)(Model1337*, BoxVec1337*, BoxVec1337*);
 s32 JmInfo_GetCharaData(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
-s32 func_0016f6f8(s32) asm("func_0016f6f8");
+s32 YS__OBJENTRY__IsActor(s32) asm("YS__OBJENTRY__IsActor");
 void YS__OBJDATA__clear(ObjData1337*) asm("YS__OBJDATA__clear");
 void YS__OBJDATA__set(ObjData1337*, s32, s32) asm("YS__OBJDATA__set");
 Model1337* ObjData_get_knm(ObjData1337*) asm("_ZN2YS7OBJDATA7get_knmEv");
@@ -915,7 +915,7 @@ Box1337* Ti__MGObj__get_bbox_for_appear_check(Box1337* out, s32* chara) {
         struct { BoxVec1337 mn; BoxVec1337 mx; Box1337 box; } d;
     } u;
     s32 data = JmInfo_GetCharaData(*chara);
-    if (func_0016f6f8(*chara) != 0) {
+    if (YS__OBJENTRY__IsActor(*chara) != 0) {
         s32 id = *chara;
         Model1337* m;
         YS__OBJDATA__clear(&u.m.obj);
@@ -1018,7 +1018,7 @@ void Ti__MGObj__leave_gimobj_all(void) {
 
 // 002d0b88 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002d0b88 {
-void func_0016b070(...) asm("func_0016b070");
+void YS__OBJ__set_xyzrot(...) asm("YS__OBJ__set_xyzrot");
 void func_002d08b8(...) asm("func_002d08b8");
 u32 func_0016ace0(...) asm("func_0016ace0");
 /*TARGET 002d0b88*/
@@ -1030,13 +1030,13 @@ void Ti__MGObj__set_matrix(u32 a0, u32 a1) {
 
     func_0016ace0(s1, s0 + 48);
     func_002d08b8((u32)tmp, s0);
-    func_0016b070(s1, (u32)tmp);
+    YS__OBJ__set_xyzrot(s1, (u32)tmp);
 }
 }  // namespace n002d0b88
 
 // 002d0bd8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002d0bd8 {
-void func_0016b070(...) asm("func_0016b070");
+void YS__OBJ__set_xyzrot(...) asm("YS__OBJ__set_xyzrot");
 void func_002d08b8(...) asm("func_002d08b8");
 u32 func_0016ace0(...) asm("func_0016ace0");
 /*TARGET 002d0bd8*/
@@ -1048,7 +1048,7 @@ void Ti__MGObj__set_matrix_2(u32 a0, u32 a1) {
 
     func_0016ace0(s1, s0 + 48);
     func_002d08b8((u32)tmp, s0);
-    func_0016b070(s1, (u32)tmp);
+    YS__OBJ__set_xyzrot(s1, (u32)tmp);
 }
 }  // namespace n002d0bd8
 

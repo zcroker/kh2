@@ -55,7 +55,7 @@ namespace h1 {
 u32 func_001391c8(...) asm("func_001391c8");
 u32 func_00158290(u32) asm("_ZN2dk11GAUGE_PARTY8getGroupEv");
 u32 func_00166cc8(u32) asm("func_00166cc8");
-u32 func_00166cf0(u32) asm("func_00166cf0");
+u32 dk__GAUGE_STATUS__isDead(u32) asm("dk__GAUGE_STATUS__isDead");
 s32 YS__SHEET__is_mpdrive(u32) asm("_Z21YS__SHEET__is_mpdrivejjjj");
 void func_001399c0(u32) asm("func_001399c0");
 void func_00139948(u32) asm("func_00139948");
@@ -117,7 +117,7 @@ void func_001581f8(u32 a0) {
     u32 s0 = a0;
     u32 p = *(u32*)(a0 + 52);
     *(u32*)(s0 + 28) = *(u32*)(s0 + 24);
-    if (func_00166cf0(p) != 0) {
+    if (dk__GAUGE_STATUS__isDead(p) != 0) {
         *(u32*)(s0 + 24) = 2;
         return;
     }

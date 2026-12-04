@@ -9,9 +9,9 @@
 // ---- 0x0015bab8 (src/anon/batch_w94.cpp)
 namespace n0015bab8 {
 void func_0014b1e0(u8*, s32, s16) asm("func_0014b1e0");
-void func_0014bb00(u8*, s32, s16, s32, s32) asm("func_0014bb00");
-void func_0015bab8(u8* p) asm("func_0015bab8");
-void func_0015bab8(u8* p) {
+void dk__RectScis__setScis(u8*, s32, s16, s32, s32) asm("dk__RectScis__setScis");
+void dk__RadarRect__updateRect(u8* p) asm("dk__RadarRect__updateRect");
+void dk__RadarRect__updateRect(u8* p) {
     func_0014b1e0(p + 624, 408, *(s16*)(p + 2932) + 8);
     func_0014b1e0(p + 880, 408, *(s16*)(p + 2932));
     func_0014b1e0(p + 1136, 408, *(s16*)(p + 2932) + 88);
@@ -21,7 +21,7 @@ void func_0015bab8(u8* p) {
     func_0014b1e0(p + 2160, 488, *(s16*)(p + 2932));
     func_0014b1e0(p + 2416, 400, *(s16*)(p + 2932) + 88);
     func_0014b1e0(p + 2672, 488, *(s16*)(p + 2932) + 88);
-    func_0014bb00(p, 400, *(s16*)(p + 2932), 96, 96);
+    dk__RectScis__setScis(p, 400, *(s16*)(p + 2932), 96, 96);
 }
 }  // namespace n0015bab8
 
@@ -31,8 +31,8 @@ void dk__INFO_BASE__create(u8* p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) asm("d
 void func_0015b7c0(void*, s32) asm("func_0015b7c0");
 void func_0015c068(void*, s32) asm("func_0015c068");
 void func_001664c0(u32) asm("func_001664c0");
-void func_0015bbc8(u8* p, s32 a1) asm("func_0015bbc8");
-void func_0015bbc8(u8* p, s32 a1) {
+void dk__Radar__init(u8* p, s32 a1) asm("dk__Radar__init");
+void dk__Radar__init(u8* p, s32 a1) {
     dk__INFO_BASE__create(p, 18, 0, 5000, 0, 1);
     func_0015b7c0(p + 48, a1);
     func_0015c068(p, a1);
@@ -108,7 +108,7 @@ void func_0014b220(W1646Spr*, u8, u8, u8, u8) asm("func_0014b220");
 void func_0014b628(W1646Spr*, u64) asm("func_0014b628");
 void dk__Rect__drawPacket(W1646Spr*) asm("dk__Rect__drawPacket");
 void func_0014bb30(W1646Spr*) asm("func_0014bb30");
-void func_0015bab8(W1646Map*) asm("func_0015bab8");
+void dk__RadarRect__updateRect(W1646Map*) asm("dk__RadarRect__updateRect");
 u64 func_00166148(void*, s32, s32) asm("func_00166148");
 W1646Vec YS__OBJ__get_dir(void*) asm("YS__OBJ__get_dir");
 void* func_0016b0d0(void) asm("func_0016b0d0");
@@ -126,7 +126,7 @@ void dk__Radar__draw(W1646Hud* o) {
     if (!func_00242ae8()) return;
     if (!YS__AREAINFO__IsShowNavimap()) return;
     W1646Map* m = &o->map;
-    func_0015bab8(m);
+    dk__RadarRect__updateRect(m);
     func_0014b220(&o->map.frame, 0x80, 0x80, 0x80, o->alpha);
     u64 tex = func_00166148(&D_0034ac00, 0x3500, 0x3520);
     dk__Rect__drawPacket(&o->map.frame);
@@ -216,7 +216,7 @@ extern void* D_0034ae80 asm("D_0034ae80");
 extern s32 D_0034ece0 asm("D_0034ece0");
 void func_0031daf0(void*) asm("func_0031daf0");
 void* func_001492e8(void*, s32) asm("func_001492e8");
-void func_0015bbc8(void*, void*) asm("func_0015bbc8");
+void dk__Radar__init(void*, void*) asm("dk__Radar__init");
 void ctarget0_0015c0f8(void* p) asm("_Z17ctarget0_0015c0f8v");
 void ctarget0_0015c0f8(void* p) asm("_Z17ctarget0_0015c0f8v");
 void ctarget0_0015c0f8(void* p) {
@@ -229,7 +229,7 @@ void ctarget0_0015c0f8(void* p) {
     s32 id = D_0034ece0;
     if (id == 99) return;
     void* r = func_001492e8(p, id);
-    if (r) func_0015bbc8(D_0034ae80, r);
+    if (r) dk__Radar__init(D_0034ae80, r);
 }
 }  // namespace n0015c0f8
 
@@ -281,8 +281,8 @@ namespace n0015c228 {
 extern s32 D_0034af20 asm("D_0034af20");
 extern u32 D_0034af24 asm("D_0034af24");
 extern u64 D_0034af30 asm("D_0034af30");
-void func_0015c228(s32* p) asm("func_0015c228");
-void func_0015c228(s32* p)
+void dk__ObjEntry__setup(s32* p) asm("dk__ObjEntry__setup");
+void dk__ObjEntry__setup(s32* p)
 {
     if (p == 0) {
         D_0034af24 = 0;
@@ -323,8 +323,8 @@ union U15c { u64 v; f32 f; };
 extern U15c D_0034af30 asm("D_0034af30");
 extern Alloc15c* D_0034c738 asm("D_0034c738");
 void dk__BgObj__ctor_b(void*, E15c*, s32, V4w1574, V4w1574, V4w1574, s32, s32, s32, s32, s32) asm("dk__BgObj__ctor_b");
-void func_0015c2a0(s32 base, u64 mask) asm("func_0015c2a0");
-void func_0015c2a0(s32 base, u64 mask) {
+void dk__ObjEntry__create(s32 base, u64 mask) asm("dk__ObjEntry__create");
+void dk__ObjEntry__create(s32 base, u64 mask) {
     V4w1574 a, b, c;
     D_0034af28 = base;
     E15c* e = D_0034af20;
@@ -349,22 +349,22 @@ void func_0015c2a0(s32 base, u64 mask) {
 // ---- 0x0015c450 (src/anon/batch_w34.cpp)
 namespace n0015c450 {
 void dk__BgObj__showGroup(u32) asm("dk__BgObj__showGroup");
-void func_0015c2a0(u32, u64) asm("func_0015c2a0");
+void dk__ObjEntry__create(u32, u64) asm("dk__ObjEntry__create");
 extern u64 D_0034af30 asm("D_0034af30");
 extern u32 D_0034af28 asm("D_0034af28");
-void func_0015c450(u32 n) asm("func_0015c450");
-void func_0015c450(u32 n) {  // flag_test_global
+void dk__ObjEntry__show(u32 n) asm("dk__ObjEntry__show");
+void dk__ObjEntry__show(u32 n) {  // flag_test_global
     if ((u8)((D_0034af30 >> n) & 1)) dk__BgObj__showGroup(n);
-    else func_0015c2a0(D_0034af28, 1ull << n);
+    else dk__ObjEntry__create(D_0034af28, 1ull << n);
 }
 }  // namespace n0015c450
 
 // ---- 0x0015c4a0 (src/anon/tiny_wrappers_more.cpp)
 namespace n0015c4a0 {
-u32 func_00160de0(u32, u32, u32, u32) asm("func_00160de0");
-u32 func_0015c4a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0015c4a0");
-u32 func_0015c4a0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00160de0(a0, a1, a2, a3);
+u32 dk__BgObj__hideGroup(u32, u32, u32, u32) asm("dk__BgObj__hideGroup");
+u32 dk__ObjEntry__hide(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__ObjEntry__hide");
+u32 dk__ObjEntry__hide(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return dk__BgObj__hideGroup(a0, a1, a2, a3);
 }
 }  // namespace n0015c4a0
 

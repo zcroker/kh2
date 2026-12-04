@@ -41,8 +41,8 @@ void pad_set_button_map(s32);
 void func_00168548(const char*, s32, s32);
 void func_00170888(TASK*);
 void func_003058a0(u32);  // FlushCache
-void func_001688a0(void);
-u32 func_00170b30(u32);
+void YS__FILE__LoadGumiIndex(void);
+u32 YS__CACHE_BUFF__FixAlloc(u32);
 u32 func_00106178(u32, u32);
 PauseParam* func_001063c0(u32, u32);
 void func_00106420(void*);
@@ -65,9 +65,9 @@ void Setup(TASK* t) {
     func_00168548("ovl_gumibattle.x", 0, 0);
     func_00170888(t);
     func_003058a0(2);
-    func_001688a0();
+    YS__FILE__LoadGumiIndex();
     func_00170888(t);
-    D_0032ba74 = func_00106178(func_00170b30(0xce0000), 0xce0000);
+    D_0032ba74 = func_00106178(YS__CACHE_BUFF__FixAlloc(0xce0000), 0xce0000);
     PauseParam* p = func_001063c0(8, D_0032ba74);
     p->a = 0;
     p->d = -1;

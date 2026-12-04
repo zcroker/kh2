@@ -82,14 +82,14 @@ static inline Node1399c0* nextNode(Node1399c0* o) {
 }
 void func_001399c0(void* owner);  // 0x001399c0: definition moved into src/anon/unit_001393c8.cpp
 
-void func_0015a850(void);
+void dk__BlindCollision__exit(void);
 void dk__Layout__exit(void);
 void dk__LAYER_ETC__finalizer(void);
 void dk__LAYER_MISSION__finalizer(void);
 void dk__LAYER_MAP__finalizer(void);
 void dk__LAYER_COMMON__finalizer(void);
 void dk__Map__destroy(void);
-void func_00165968(void);
+void dk__ObjOcc__exit(void);
 void func_00149bd0(void*);
 void func_00149de0(void*);
 extern u8 D_00348d68[];

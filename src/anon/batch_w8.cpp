@@ -21,9 +21,9 @@ void kn__ModelMulti__getDistanceFromSkeleton(void* p);  // 0x00123d10: definitio
 void func_00146680(u8* dst, u8* src);  // 0x00146680: definition moved into src/anon/unit_00145600.cpp
 
 void func_0017d0e8(f32);
-void* func_0016b040(void* r, u8* p);  // 0x0016b040: definition moved into src/anon/unit_00169f98.cpp
+void* YS__OBJ__get_wish_dir(void* r, u8* p);  // 0x0016b040: definition moved into src/anon/unit_00169f98.cpp
 
-u32 func_0016f770(s32 x);  // 0x0016f770: definition moved into src/anon/unit_0016e8f8.cpp
+u32 YS__OBJENTRY__AllocFriendPriority(s32 x);  // 0x0016f770: definition moved into src/anon/unit_0016e8f8.cpp
 
 void trap_obj_show(void** p) asm("_ZN2YS13trap_obj_showEP8BD_VALUE");
 void trap_obj_show(void** p);  // 0x00171378: definition moved into src/anon/unit_00170f58.cpp
@@ -34,14 +34,14 @@ void trap_obj_search_by_serial(u32* p);  // 0x00172bd8: definition moved into sr
 
 void func_00199468(u32, u32, f32, u32);
 struct S174060 { u32* obj; f32 f; u32 a; u32 b; };
-void func_00174060(S174060* p);  // 0x00174060: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_signal_reserve_hp(S174060* p);  // 0x00174060: definition moved into src/anon/unit_00171e58.cpp
 
 void YS__OBJ__prepare_jump_height(void*);
 void func_0016bd60(void*, u32);
 // 0017a938: moved to src/anon/unit_0017a8f8.cpp
 
 void func_00180ce0(void*);
-u8 func_0017ee68(void*);
+u8 YS__MOTION__dtor(void*);
 // 0017eb98: moved to src/yasui/libys/motion.cpp
 
 // Increment a 16-bit counter (table at +0x1458), saturating at 999.

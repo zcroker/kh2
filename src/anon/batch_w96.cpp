@@ -25,7 +25,7 @@ void func_0014b1e0(u32, s16, s16);
 void func_0014b208(u32, u32, u32);
 void func_001395a8(u32);
 void func_00138d30(u32, f32);
-s32 func_0015b4f8(void*, u32, s32*);
+s32 dk__Exp__getSeqNumber(void*, u32, s32*);
 s32 func_0023aa98(u32);
 extern u8 D_0034ab50[];
 void func_0014b7f0(u32);
@@ -72,7 +72,7 @@ static inline f32 vlen_w96(const Vq_w96& a) {
 u8* func_00177860(void);
 f32 fabsf(f32);  // fabsf
 void func_002fee78(char*, const char*, ...);
-u32 func_00170b30(u32);  // alloc_align128
+u32 YS__CACHE_BUFF__FixAlloc(u32);  // alloc_align128
 void func_00168328(char*, u32);
 u8* bar_find_nth(u32, u32, u32);  // entry_array_find_nth
 void func_001aad28(u32, u32, u32, u32, u32, u32);

@@ -25,7 +25,7 @@ void func_0016cc18(void*, void*, void*, void*, s32);
 s32 YS__VOICE__GetPartyNum(s32, s32);
 void func_0016c2b0(void*);
 void YS__OBJ__can_look_2(u32, void*);
-void func_00165898(void*);
+void dk__ObjOcc__init(void*);
 void func_001a4e30(void*);
 void func_001c8d80(void*, s32);
 void func_0014c9d8(s32);
@@ -109,7 +109,7 @@ void COUNTER_alertLoop(u8* self);  // 0x00150610: definition moved into src/anon
 
 // 00159be0: moved to src/harata/libdk/talkcamera.cpp
 
-void func_0015a810(void);  // 0x0015a810: definition moved into src/anon/unit_0015a810.cpp
+void dk__BlindCollision__init(void);  // 0x0015a810: definition moved into src/anon/unit_0015a810.cpp
 
 // Sets RGBA colour slot i.
 void func_0015cc18(s32 i, u8 r, u8 g, u8 b, u8 a);  // 0x0015cc18: definition moved into src/anon/unit_0015cb18.cpp

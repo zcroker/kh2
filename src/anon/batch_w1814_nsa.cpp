@@ -17,6 +17,6 @@ void func_00161c88(void);
 void func_00161d48(void);
 void func_00161de0(void);
 
-void func_00161df0(W1814Arg* a);  // 0x00161df0: definition moved into src/anon/unit_001614e8.cpp
+void dk__Camera__crossFadeStartTask(W1814Arg* a);  // 0x00161df0: definition moved into src/anon/unit_001614e8.cpp
 
 }

@@ -48,7 +48,7 @@ void func_0015c068(u8* p, void* a);  // 0x0015c068: definition moved into src/an
 struct L16be98 { u32 a, b, c, d; u128 v; };
 void* YS__OBJ__search_collision(u8*, s32, s32);
 void YS__COLLISION__set(void*, u8*, void*);
-u128* func_0016be98(u128* out, u8* a);  // 0x0016be98: definition moved into src/anon/unit_00169f98.cpp
+u128* YS__OBJ__get_center_pos(u128* out, u8* a);  // 0x0016be98: definition moved into src/anon/unit_00169f98.cpp
 
 // 0016e000
 void* func_0014aba8(void);

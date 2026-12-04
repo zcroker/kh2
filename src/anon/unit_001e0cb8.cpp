@@ -1424,7 +1424,7 @@ void ryj__LAST_XEMNUS_LASER__Start(int a) {
 
 // 001e2a50 (was src/anon/tiny_auto80.cpp)
 namespace n001e2a50 {
-u32 func_0015f700() asm("_Z13func_0015f700v");
+u32 dk__Map__hideSky() asm("_Z16dk__Map__hideSkyv");
 u32 func_0015ee10(u32, u32, u32, u32) asm("_Z13func_0015ee10jjjj");
 u32 func_0015e038() asm("_Z13func_0015e038v");
 /*TARGET 001e2a50*/
@@ -1441,7 +1441,7 @@ u32 ryj__LAST_XEMNUS_LASER__Optimize(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = 0u;
     r2 = func_0015ee10(r4, r5, r6, r7);
-    r2 = func_0015f700();
+    r2 = dk__Map__hideSky();
     return func_0015e038();
 }
 }  // namespace n001e2a50
@@ -1449,11 +1449,11 @@ u32 ryj__LAST_XEMNUS_LASER__Optimize(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001e2a78 (was src/anon/batch_w1668.cpp)
 namespace n001e2a78 {
 void dkMap_setVisibleGroup(u32) asm("_ZN2dk3Map15setVisibleGroupEj");
-void func_0015f6e8(void) asm("func_0015f6e8");
-void func_0015e018(void) asm("func_0015e018");
+void dk__Map__showSky(void) asm("dk__Map__showSky");
+void dk__Glow__on(void) asm("dk__Glow__on");
 /*TARGET 001e2a78*/
 void func_001e2a78(void) asm("func_001e2a78");
-void func_001e2a78(void) { dkMap_setVisibleGroup(0); func_0015f6e8(); func_0015e018(); }
+void func_001e2a78(void) { dkMap_setVisibleGroup(0); dk__Map__showSky(); dk__Glow__on(); }
 }  // namespace n001e2a78
 
 // 001e2aa0 (was src/anon/batch_w1667.cpp)

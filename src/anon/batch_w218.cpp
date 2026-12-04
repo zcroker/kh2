@@ -13,7 +13,7 @@ extern u8 D_00350ce0[];
 
 u32 kn__Friend__is_active_enemy_target(u32* p);  // 0x00112d90: definition moved into src/anon/unit_001117d8.cpp
 
-void func_00172928(T218* t);  // 0x00172928: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_set_random_pos(T218* t);  // 0x00172928: definition moved into src/anon/unit_00171e58.cpp
 
 void ctarget_001ae9a0(u8* p) asm("_Z16ctarget_001ae9a0jjjj");
 void ctarget_001ae9a0(u8* p);  // 0x001ae9a0: definition moved into src/anon/unit_001ada38.cpp

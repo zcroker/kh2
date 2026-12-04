@@ -143,12 +143,12 @@ void Ts__trap_target_seracher_search(u32* o) {
 namespace n002e7c78 {
 // 002e7768: moved to src/anon/unit_002e7658.cpp
 
-void func_0016c568(u32, u32, f32) asm("func_0016c568");
+void YS__OBJ__stop(u32, u32, f32) asm("YS__OBJ__stop");
 /*TARGET 002e7c78*/
 void Ts__trap_obj_stop(u32* p) asm("Ts__trap_obj_stop");
 void Ts__trap_obj_stop(u32* p) {
     u32 o = ((u32*)p[0])[1];
-    func_0016c568(o, p[1], *(f32*)&p[2]);
+    YS__OBJ__stop(o, p[1], *(f32*)&p[2]);
 }
 }  // namespace n002e7c78
 
@@ -196,11 +196,11 @@ u32 func_002e7ca0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002e7cd0 {
 // 0x0016a9a0: definition moved into src/anon/unit_00169f98.cpp
 
-u32 func_0016c5a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0016c5a0jjjj");
+u32 YS__OBJ__stop_end(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17YS__OBJ__stop_endjjjj");
 /*TARGET 002e7cd0*/
 u32 func_002e7cd0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e7cd0jjjj");
 u32 func_002e7cd0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0016c5a0(((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 0u)))) + 4u))), ((u32)(*(u32*)((u32)(a0) + 4u))), a2, a3);
+    return YS__OBJ__stop_end(((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 0u)))) + 4u))), ((u32)(*(u32*)((u32)(a0) + 4u))), a2, a3);
 }
 }  // namespace n002e7cd0
 
@@ -698,7 +698,7 @@ namespace n002e8400 {
 
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 s32 YS__OBJ__is_stop(u32) asm("YS__OBJ__is_stop");
-void func_0016c568(u8*, u32, f32) asm("func_0016c568");
+void YS__OBJ__stop(u8*, u32, f32) asm("YS__OBJ__stop");
 /*TARGET 002e8400*/
 void Ts__trap_obj_rc_stop_all(u8* p) asm("Ts__trap_obj_rc_stop_all");
 void Ts__trap_obj_rc_stop_all(u8* p)
@@ -709,16 +709,16 @@ void Ts__trap_obj_rc_stop_all(u8* p)
     while ((n = YS__OBJ__Each(n))) {
         if (n == a || n == b) continue;
         if ((*(u32*)(n + 1416) & 0x40) && !YS__OBJ__is_stop(*(u32*)(n + 2548))) continue;
-        func_0016c568(n, *(u32*)(p + 4), *(f32*)(p + 8));
+        YS__OBJ__stop(n, *(u32*)(p + 4), *(f32*)(p + 8));
     }
 }
 }  // namespace n002e8400
 
 // 002e84a8 (was an unwritten gap)
 namespace g002e84a8 {
-void func_0016c640(u32) asm("func_0016c640");
+void YS__OBJ__StopEndAll(u32) asm("YS__OBJ__StopEndAll");
 void gap_002e84a8(u32* v) asm("gap_002e84a8");
-void gap_002e84a8(u32* v) { func_0016c640(v[0]); }
+void gap_002e84a8(u32* v) { YS__OBJ__StopEndAll(v[0]); }
 }  // namespace g002e84a8
 
 // 002e84c0 (was src/anon/tiny_wrappers_more.cpp)

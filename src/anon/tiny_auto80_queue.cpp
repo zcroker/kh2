@@ -308,7 +308,7 @@ extern "C" void dk__TREASURE_INFO__openBoxInfo(...);
 extern "C" void dk__Obj2D__update(...);
 extern "C" void func_001396b0(...);
 extern "C" void func_0013b8e8(...);
-extern "C" void func_001422a0(...);  // find_record16_and_copy
+extern "C" void dk__OctCollFile__getNormal(...);  // find_record16_and_copy
 u32* func_00142398(u32, u32);
 extern "C" void func_00143298(...);
 extern "C" void dk__Octree__wallClipOff(...);
@@ -327,20 +327,20 @@ extern "C" void dk__NEXT_EXP__initNumber(...);
 extern "C" u32 dk__LEVELUP_INFO__openSummon(...);
 extern "C" void func_0015ee10(...);
 extern "C" void func_0015ee90(...);
-extern "C" void func_0015f6e8(...);
-extern "C" void func_0015f700(...);
+extern "C" void dk__Map__showSky(...);
+extern "C" void dk__Map__hideSky(...);
 extern "C" void func_00161aa8(...);
 extern "C" void func_00165f70(...);
 extern "C" void pad_push_button_map(...);
 extern "C" void pad_pop_button_map(...);
-extern "C" void func_0016b070(...);
+extern "C" void YS__OBJ__set_xyzrot(...);
 extern "C" u32 YS__OBJ__search_collision(...);
-extern "C" void func_0016be98(...);
+extern "C" void YS__OBJ__get_center_pos(...);
 extern "C" void func_0016c5b8(...);
-extern "C" void func_0016c640(...);
+extern "C" void YS__OBJ__StopEndAll(...);
 extern "C" void YS__OBJENTRY__ReadRequest(...);
-extern "C" void func_00170570(...);
-extern "C" void func_00170dd0(...);
+extern "C" void YS__CACHE_BUFF__ReadRequestPack(...);
+extern "C" void YS__CACHE_BUFF__WaitFlush(...);
 extern "C" void func_00177dc8(...);
 extern "C" void YS__ACTION_JUMP__start(...);
 extern "C" void YS__MOTION__start_2(...);
@@ -1187,7 +1187,7 @@ extern "C" u32 YS__INDICATION__init_area(...);
 extern u8 D_01c5f530;
 
 
-extern "C" u32 func_00175bb8(...);
+extern "C" u32 YS__PARTY___OVR_is_wish_dir(...);
 
 // 0017a298: moved to src/yasui/libys/player.cpp
 
@@ -1558,7 +1558,7 @@ extern "C" u32 func_00242ea8(...);
 
 
 extern "C" u32 func_001688b8(...);
-extern "C" u32 func_00170c50(...);
+extern "C" u32 YS__CACHE_BUFF__IsFlushingList(...);
 
 u32 func_00225a30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00225a30: definition moved into src/anon/unit_00224780.cpp
 
@@ -3036,13 +3036,13 @@ u32 duplicate_unplaced_002db730(u32 a0) {
     return ((u32(*)(u32))func_00105110)(r4);
 }
 
-extern "C" u32 func_0016a9a0(...);  // to_16a950
+extern "C" u32 YS__OBJ___OVR_exec(...);  // to_16a950
 extern "C" u32 Ti__MGHachimitsuPod__set_run_effect(...);
 
 u32 duplicate_unplaced_002db7d0(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r15, r16;
     r16 = r4;
-    r2 = ((u32(*)(u32,u32))func_0016a9a0)(r4, r5);
+    r2 = ((u32(*)(u32,u32))YS__OBJ___OVR_exec)(r4, r5);
     r15 = (u32)(*(u8*)((u32)r16 + (s32)(568)));
     r4 = r16;
     r5 = (u32)((s32)0u + (-1));
@@ -3294,7 +3294,7 @@ extern "C" u32 func_0016bd60(...);
 extern "C" u32 Ts__TARGET_SEARCHER__reset(...);
 
 
-extern "C" u32 func_0016c5a0(...);
+extern "C" u32 YS__OBJ__stop_end(...);
 
 
 extern "C" u32 func_00190878(...);
@@ -5348,7 +5348,7 @@ void duplicate_unplaced_00135e10(u32 a0) {
 
 
 extern "C" u32 func_001688c8(...);
-extern "C" u32 func_00170b30(...);  // alloc_align128
+extern "C" u32 YS__CACHE_BUFF__FixAlloc(...);  // alloc_align128
 
 void duplicate_unplaced_00136790(u32 a0, u32 a1) {
     u32 s0 = a1;
@@ -5357,7 +5357,7 @@ void duplicate_unplaced_00136790(u32 a0, u32 a1) {
     a0 = (u32)((s32)v0 + (2047));
     u32 t7 = (u32)-2048;
     a0 = (u32)(a0 & t7);
-    func_00170b30(a0);  // alloc_align128
+    YS__CACHE_BUFF__FixAlloc(a0);  // alloc_align128
 }
 
 extern "C" u32 func_002bc358(...);
@@ -6252,7 +6252,7 @@ u32 duplicate_unplaced_0017dc98(u32 a0) {
     return ((u32(*)(u32))func_00175af8)(r4);
 }
 
-extern "C" u32 func_0017ee68(...);
+extern "C" u32 YS__MOTION__dtor(...);
 extern "C" u32 func_00180ce0(...);
 
 u32 duplicate_unplaced_0017eb68(u32 a0) {
@@ -6261,12 +6261,12 @@ u32 duplicate_unplaced_0017eb68(u32 a0) {
     u32 (*fp_call4_00180ce0)(u32) = (u32(*)(u32))func_00180ce0;
     r2 = fp_call4_00180ce0(r4);
     r4 = r16;
-    u32 (*fp_call4_0017ee68)(u32) = (u32(*)(u32))func_0017ee68;
+    u32 (*fp_call4_0017ee68)(u32) = (u32(*)(u32))YS__MOTION__dtor;
     r2 = fp_call4_0017ee68(r4);
     return r2;
 }
 
-extern "C" u32 func_0017ee68(...);
+extern "C" u32 YS__MOTION__dtor(...);
 extern "C" u32 func_00180ce0(...);
 
 u32 duplicate_unplaced_0017eb98(u32 a0) {
@@ -6275,7 +6275,7 @@ u32 duplicate_unplaced_0017eb98(u32 a0) {
     u32 (*fp_call4_00180ce0)(u32) = (u32(*)(u32))func_00180ce0;
     r2 = fp_call4_00180ce0(r4);
     r4 = r16;
-    u32 (*fp_call4_0017ee68)(u32) = (u32(*)(u32))func_0017ee68;
+    u32 (*fp_call4_0017ee68)(u32) = (u32(*)(u32))YS__MOTION__dtor;
     r2 = fp_call4_0017ee68(r4);
     return r2;
 }
@@ -6298,7 +6298,7 @@ u32 duplicate_unplaced_001805a8(u32 a0, u32 a1) {
     return r2;
 }
 
-extern "C" u32 func_0016b5b8(...);
+extern "C" u32 YS__OBJ___OVR_leave_req(...);
 extern "C" u32 func_001dc920(...);
 
 // 001855a0: moved to src/anon/unit_00183088.cpp
@@ -6674,7 +6674,7 @@ u32 duplicate_unplaced_001b2c18(u32 a0, u32 a1) {
 }
 
 ObjCommon_001050c8* func_001050c8(void);
-extern "C" u32 func_00165898(...);
+extern "C" u32 dk__ObjOcc__init(...);
 
 u32 duplicate_unplaced_001b2f10(u32 a0) {
     u32 r4 = a0, r2, r14, r15;
@@ -6683,7 +6683,7 @@ u32 duplicate_unplaced_001b2f10(u32 a0) {
     *(volatile u32*)((u32)r14 + (s32)(-29552)) = r15;
     r2 = ((u32(*)())func_001050c8)();
     r4 = r2;
-    return ((u32(*)(u32))func_00165898)(r4);
+    return ((u32(*)(u32))dk__ObjOcc__init)(r4);
 }
 
 extern "C" u32 func_001d20a8(...);
@@ -6842,19 +6842,19 @@ u32 duplicate_unplaced_001c1890(u32 a0, u32 a1) {
     return r2;
 }
 
-extern "C" u32 func_0016a9a0(...);  // to_16a950
+extern "C" u32 YS__OBJ___OVR_exec(...);  // to_16a950
 extern "C" u32 YS__MASSEFFECT__MANAGER__exec(...);
 
 u32 duplicate_unplaced_001c2578(u32 a0) {
     u32 r4 = a0, r2, r16;
     r16 = r4;
-    r2 = ((u32(*)(u32))func_0016a9a0)(r4);
+    r2 = ((u32(*)(u32))YS__OBJ___OVR_exec)(r4);
     r4 = *(volatile u32*)((u32)r16 + (s32)(2548));
     return ((u32(*)(u32))YS__MASSEFFECT__MANAGER__exec)(r4);
 }
 
 extern "C" u32 func_00105110(...);
-extern "C" u32 func_0016b5b8(...);
+extern "C" u32 YS__OBJ___OVR_leave_req(...);
 extern "C" u32 YS__MASSEFFECT__MANAGER__dtor(...);
 
 // 001c25a0: moved to src/anon/unit_001c0638.cpp
@@ -6864,13 +6864,13 @@ extern "C" u32 YS__STATUS__IsFreeAbility(...);
 
 u32 YS__ABILITY__get_level(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001c3618: definition moved into src/anon/unit_001c2b58.cpp
 
-extern "C" u32 func_0016a9a0(...);  // to_16a950
+extern "C" u32 YS__OBJ___OVR_exec(...);  // to_16a950
 extern "C" u32 func_001c14e0(...);
 
 u32 duplicate_unplaced_001c6ee8(u32 a0) {
     u32 r4 = a0, r2, r16;
     r16 = r4;
-    r2 = ((u32(*)(u32))func_0016a9a0)(r4);
+    r2 = ((u32(*)(u32))YS__OBJ___OVR_exec)(r4);
     r4 = *(volatile u32*)((u32)r16 + (s32)(2548));
     return ((u32(*)(u32))func_001c14e0)(r4);
 }
@@ -6979,7 +6979,7 @@ u32 duplicate_unplaced_001cced8(u32 a0) {
     return ((u32(*)(u32))func_00105110)(r4);
 }
 
-extern "C" u32 func_0016b5b8(...);
+extern "C" u32 YS__OBJ___OVR_leave_req(...);
 extern "C" u32 YS__CROWDOBJ__dec_child(...);
 
 u32 duplicate_unplaced_001ce458(u32 a0) {
@@ -6988,7 +6988,7 @@ u32 duplicate_unplaced_001ce458(u32 a0) {
     r4 = *(volatile u32*)((u32)r4 + (s32)(2548));
     r2 = ((u32(*)(u32))YS__CROWDOBJ__dec_child)(r4);
     r4 = r16;
-    return ((u32(*)(u32))func_0016b5b8)(r4);
+    return ((u32(*)(u32))YS__OBJ___OVR_leave_req)(r4);
 }
 
 extern "C" u32 func_001a8b28(...);  // get_data_1c7cc10
@@ -7099,7 +7099,7 @@ extern "C" u32 YS__MISSION__init_mission2d(...);
 extern "C" u32 YS__MISSION__init_mission2d(...);
 
 
-extern "C" u32 func_0016b5b8(...);
+extern "C" u32 YS__OBJ___OVR_leave_req(...);
 extern "C" u32 func_001dc920(...);
 
 u32 YS__OBJ__VTABLE_JIGSAWPIECE__leave_req(u32 a0);  // 0x001da158: definition moved into src/anon/unit_001d9d00.cpp
@@ -8021,11 +8021,11 @@ extern "C" u32 func_00102c80(...);
 extern "C" u32 kn__pushCameraNumber(...);  // swap_global_word
 extern "C" u32 func_0013f558(...);
 extern "C" u32 func_00140cc8(...);
-extern "C" u32 func_0015ce90(...);  // zero_global_byte_g
+extern "C" u32 dk__EventCamera__resetEventInterpolation(...);  // zero_global_byte_g
 extern u8 D_00348710;
 
 void duplicate_unplaced_00140ce8(void) {
-    func_0015ce90();  // zero_global_byte_g
+    dk__EventCamera__resetEventInterpolation();  // zero_global_byte_g
     kn__pushCameraNumber(0u);  // swap_global_word
     func_0013f558((u32)&D_00348710);
     u32 r2 = func_00102c80();
@@ -8083,7 +8083,7 @@ void func_001447c0(u32 a0, u32 a1, u32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a
     *(volatile f32*)((u32)a0 + (s32)(20)) = a8;
 }
 
-void func_00146d28(u32 a0);  // 0x00146d28: definition moved into src/anon/unit_00145600.cpp
+void dk__OctDrawFile__clearNodeObjDrawList(u32 a0);  // 0x00146d28: definition moved into src/anon/unit_00145600.cpp
 
 void func_00146de0(u32 a0);  // 0x00146de0: definition moved into src/anon/unit_00145600.cpp
 
@@ -8437,7 +8437,7 @@ u32 duplicate_unplaced_00157068(u32 a0) {
 extern "C" u32 dk__GAUGE_PLAYER__setSummonFace(...);
 
 // 001574a0: moved to src/anon/unit_00153ea0.cpp
-void func_001574a0(u32 a0);
+void dk__GAUGE_PLAYER__checkSummonFaceTask(u32 a0);
 
 extern "C" u32 func_00242b58(...) asm("_ZN2Tz6Config12isCameraAutoEv");
 
@@ -8524,14 +8524,14 @@ extern "C" u32 func_00139538(...);
 void func_0015aef0(u32 a0);  // 0x0015aef0: definition moved into src/anon/unit_0015a810.cpp
 
 extern "C" u32 func_0015b7f8(...);
-extern "C" u32 func_0015bab8(...);
+extern "C" u32 dk__RadarRect__updateRect(...);
 
 void duplicate_unplaced_0015b7c0(u32 a0, u32 a1) {
     *(volatile u32*)((u32)a0 + (s32)(2928)) = a1;
     *(volatile u32*)((u32)a0 + (s32)(2932)) = 16u;
     u32 s0 = a0;
     func_0015b7f8(a0);
-    func_0015bab8(s0);
+    dk__RadarRect__updateRect(s0);
 }
 
 extern u8 D_0034ae80;
@@ -8571,13 +8571,13 @@ void duplicate_unplaced_0015cb78(u32 a0, u32 a1) {
 
 extern "C" u32 kn__pushCameraNumber(...);  // swap_global_word
 u32 dk__ObjCamera__cancelSubjective(f32);
-extern "C" u32 func_0015ce90(...);  // zero_global_byte_g
+extern "C" u32 dk__EventCamera__resetEventInterpolation(...);  // zero_global_byte_g
 extern "C" u32 func_0015cef0(...);
 
 // 0015cdb0 dk::EventCamera::start: moved to src/anon/unit_0015cdb0.cpp
 
 extern "C" u32 func_0015de98(...);
-extern "C" u32 func_0015e018(...);
+extern "C" u32 dk__Glow__on(...);
 extern "C" u32 func_0015e038(...);
 extern "C" u32 YS__AREAINFO__IsGlow(...);
 
@@ -8593,7 +8593,7 @@ extern u8 D_0034b240;
 
 extern "C" u32 kn__ModelObj__setAnimationSpeedRatio(...);
 extern "C" u32 func_00143318(...);
-extern "C" u32 func_00161248(...);
+extern "C" u32 dk__BgObj__setAnimationSpeedRatioAll(...);
 
 // 0015ef50: moved to src/harata/libdk/map.cpp
 
@@ -8727,7 +8727,7 @@ extern "C" u32 func_001ae0a0(...);
 extern "C" u32 func_003058a0(...);
 
 
-extern "C" u32 func_001682b8(...);
+extern "C" u32 YS__FILE__Read(...);
 extern "C" u32 bar_relocate(...);
 
 extern "C" u32 func_001ae4b8(...);
@@ -8745,7 +8745,7 @@ void func_0016a2e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 extern "C" u32 YS__VM__exec(...);
 extern "C" u32 YS__ACT__exec(...);
 
-void func_0016a950(u32 a0);  // 0x0016a950: definition moved into src/anon/unit_00169f98.cpp
+void YS__OBJ__exec_vm(u32 a0);  // 0x0016a950: definition moved into src/anon/unit_00169f98.cpp
 
 extern "C" u32 ryj__PAX__start(...);  // scan_list_by_half
 
@@ -8776,7 +8776,7 @@ void duplicate_unplaced_0016bd10(u32 a0, u32 a1) {
     *(u32*)((u32)s1 + (s32)(12)) = s0;
 }
 
-extern "C" u32 func_0016c460(...);
+extern "C" u32 YS__OBJ__get_jump_height_2(...);
 
 
 extern "C" u32 func_0016cce8(...);
@@ -9268,10 +9268,10 @@ extern "C" u32 YS__BTLOBJ__set_hitback(...);
 void func_00186548(u32 a0, u32 a1, f32 f12);
 
 extern "C" u32 YS__BTLOBJ___exec_damage_small_air(...);
-extern "C" u32 func_00186c58(...);
+extern "C" u32 YS__BTLOBJ__exec_damage_hitback(...);
 
 // 001866a0: moved to src/anon/unit_00185d10.cpp
-void func_001866a0(u32 a0, u32 a1, f32 f12);
+void YS__BTLOBJ__exec_damage_small_tornado(u32 a0, u32 a1, f32 f12);
 
 extern "C" u32 YS__BTLOBJ___exec_damage_small_air(...);
 extern "C" u32 YS__BTLOBJ__set_hitback(...);
@@ -11897,7 +11897,7 @@ void duplicate_unplaced_0015a810() {
     D_0034aa90 = o->vtbl->fn0(o, 2048, 0);
 }
 
-void func_0015a850();  // 0x0015a850: definition moved into src/anon/unit_0015a810.cpp
+void dk__BlindCollision__exit();  // 0x0015a850: definition moved into src/anon/unit_0015a810.cpp
 
 void duplicate_unplaced_0015b4c0(u32 a0) {
     Obj0015b4c0* o = func_001050c8();
@@ -11911,7 +11911,7 @@ void duplicate_unplaced_001618b8() {
     *(u32*)(p + 48) = (u32)&D_001ddb30;
 }
 
-void func_00161c20(u32 a0);  // 0x00161c20: definition moved into src/anon/unit_001614e8.cpp
+void dk__Camera__singleAfter2CameraTask(u32 a0);  // 0x00161c20: definition moved into src/anon/unit_001614e8.cpp
 
 void duplicate_unplaced_00161ee8() {
     D_0034c770 = 0;
@@ -12365,7 +12365,7 @@ void duplicate_unplaced_001c8750() {
     func_001c8d98((u8*)&D_00350000 + 7872u, 3);
     func_0014c9f0(16);
     func_001bbe78(1);
-    func_0016c640(2);
+    YS__OBJ__StopEndAll(2);
 }
 
 // 0x1c8d08: moved to src/yasui/libys/summon.cpp

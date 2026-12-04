@@ -1897,7 +1897,7 @@ u8 Tz__JmNewInfo__isAnyNew(void) {
 
 // 002acda8 (was src/anon/batch_w96.cpp)
 namespace n002acda8 {
-u32 func_00170b30(u32) asm("func_00170b30");
+u32 YS__CACHE_BUFF__FixAlloc(u32) asm("YS__CACHE_BUFF__FixAlloc");
 s32 func_00103b38(void) asm("func_00103b38");
 u32 func_00103570(void) asm("func_00103570");
 u32 func_00106178(u32, u32) asm("func_00106178");
@@ -1927,7 +1927,7 @@ void Tz__JmComplete__Init(void) {
     if (func_00103b38()) {
         D_0035f618 = func_00103570();
     } else {
-        u32 v = func_00170b30(0x10000);  // alloc_align128
+        u32 v = YS__CACHE_BUFF__FixAlloc(0x10000);  // alloc_align128
         D_0035f61c = v;
         D_0035f618 = func_00106178(v, 0x10000);
         if (!func_00293fb0()) {

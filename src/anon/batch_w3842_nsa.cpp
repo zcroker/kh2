@@ -86,7 +86,7 @@ extern u8 D_0034c750[];
 extern void* D_0034c73c;
 extern void* D_0034c738;
 extern ObjList D_004f3b38;
-void func_001614e8(void*, Obj*);
+void dk__Motion__Motion(void*, Obj*);
 void func_0031e158(void*);
 Model* func_00149308(void*, u32);
 u32 func_00149320(void*, u32);
@@ -95,15 +95,15 @@ void func_0011e260(void*, u32);
 void func_001604f8(Obj*);
 void func_001444c8(Box*, QWord*, QWord*);
 void dk__Aabbox__generateDrawVertex8(Box*, void*);
-void func_001605a0(Obj*, Mtx);
-void func_00143348(void*);
+void dk__BgObj__setBoundingBox(Obj*, Mtx);
+void dk__Octree__findDrawObject(void*);
 void kn__ModelObj__setDefaultTexanm(void*, s32);
 void func_0011e880(void*, s32, s32, s32);
 void dk__BgObj__draw(Obj*);
 void dk__Octree__getOnPolygonInfo_2(QWord*, Light*);
-void func_00160488(Obj*, s32, s32, s32);
+void dk__BgObj__setColor(Obj*, s32, s32, s32);
 void func_00161540(void*, void*);
-void func_001615e8(void*, s32, f32);
+void dk__Motion__start(void*, s32, f32);
 void dk__BgObj__startTask(Obj*, u32);
 
 static inline void SetColor(Obj::Col& c, u32 r, u32 g, u32 b, u32 a) { c.r = r; c.g = g; c.b = b; c.a = a; }

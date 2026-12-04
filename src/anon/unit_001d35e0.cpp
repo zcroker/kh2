@@ -13,13 +13,13 @@ extern "C" {
 s32 dk__Octree__intersectLine(LINE*, BGHIT*, u16*, s32*, u32);
 s32 dk__Octree__intersectLineMap_2(LINE*, BGHIT*, u16*);
 void func_00143e50(void*, u32, u32);
-void func_001422a0(void*, u32, u32);
+void dk__OctCollFile__getNormal(void*, u32, u32);
 u32* func_00142398(u32, u32);
 u32 func_00143f28(u32, u32);
 s32 YS__OBJ__is_heavy(u8*);
 s32 func_0016a040(u8*);
 VEC* YS__OBJ__get_pos(u8*);
-f32 func_0016a0a0(u8*);
+f32 YS__OBJ__get_weight(u8*);
 void YS__MATH__VectorRotY(f32, VEC*, VEC*);
 void* func_001050d8(u32);
 void func_00105110(void*);
@@ -63,7 +63,7 @@ void* BGHIT_get_normal(void* a0, u8* a1) {
     }
     u32 a6 = *(u16*)(a1 + 20);
     u32 a5 = *(u32*)(t7 + 4);
-    func_001422a0(s0, a5, a6);
+    dk__OctCollFile__getNormal(s0, a5, a6);
     return s0;
 }
 
@@ -124,7 +124,7 @@ void YS__VACUUM__add_movement(ATTRACT* f, VEC* vel, u8* t) {
     d.y = 0.0f;
     d.w = VNormalize(&d);
     if (f->range != 0.0f && f->range <= d.w) return;
-    f32 s = f->power * (func_0016a0a0(t) / 100.0f);
+    f32 s = f->power * (YS__OBJ__get_weight(t) / 100.0f);
     s = s < f->min ? f->min : (f->max < s ? f->max : s);
     f32 k = (d.w - f->center) * f->falloff;
     if (k < -1.0f) k = -1.0f;

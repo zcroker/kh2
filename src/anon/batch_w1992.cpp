@@ -21,15 +21,15 @@ void kn__MotionPrototype0__getTimeIndex(Obj128b38*, s32*, s32*);
 f32 kn__MotionPrototype0__calcFcurveValue(Obj128b38*, Key128b38*, s32, s32, f32);
 
 P16eb48* func_0016e920(u32);
-s32 func_0016f6f8(u32);
-s32 func_0016f770(u32);
+s32 YS__OBJENTRY__IsActor(u32);
+s32 YS__OBJENTRY__AllocFriendPriority(u32);
 s32 func_0016f8d0(u32);
 u32 YS__OBJENTRY__make_mdlx_path(P16eb48*, s32);
 u32 YS__OBJENTRY__make_apdx_path(P16eb48*, s32);
 u32 YS__OBJENTRY__make_mset_path(P16eb48*, u32, s32);
 u32 func_0016f6a0(P16eb48*, s32);
 void func_00170518(u32, s32, s32);
-void func_00170530(u32, s32, s32, s32);
+void YS__CACHE_BUFF__ReadRequestApdx(u32, s32, s32, s32);
 void func_0016ef58(u16, s32, u32, s32, s32);
 extern s32 D_0036c278[];
 

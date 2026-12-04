@@ -190,7 +190,7 @@ struct Ev18 { u32 res; u8 pad[4]; u8* obj; };
 struct Sn18 { u8 pad[4]; u16 id; u8 pad2[2]; u16 sy; u8 pad3[4]; s16 kind; s16 sx; u8 arg[2]; };
 s32 sa__EVENT__checkStart(u16) asm("sa__EVENT__checkStart");
 Ev18* func_00227d10(s16) asm("func_00227d10");
-u8* func_0016f000(u32, Vec4*, f32) asm("func_0016f000");
+u8* YS__OBJENTRY__Appear(u32, Vec4*, f32) asm("YS__OBJENTRY__Appear");
 void YS__OBJ__is_valid(u8*) asm("YS__OBJ__is_valid");
 // list_contains_ptr
 void func_00233280(u8*) asm("func_00233280");
@@ -213,7 +213,7 @@ void sa__EVENT__set_seq_blend_motion(Sn18* p)
     if (!e->obj) {
         Vec4 v;
         asm volatile("sqc2 $vf0, 0(%0)" : : "r"(&v) : "memory");
-        e->obj = func_0016f000(e->res | 0x40000000, &v, 3.1415925f);
+        e->obj = YS__OBJENTRY__Appear(e->res | 0x40000000, &v, 3.1415925f);
         YS__OBJ__is_valid(e->obj);  // list_contains_ptr
         func_00233280(e->obj);
         h = func_00232e60();
@@ -235,7 +235,7 @@ namespace n00233410 {
 void YS__OBJ__is_valid(u32) asm("YS__OBJ__is_valid");
 u32 sa__EVENT__checkStart(u16) asm("sa__EVENT__checkStart");
 u32* func_00227d10(s16) asm("func_00227d10");
-u32 func_0016f000(u32, void*, f32) asm("func_0016f000");
+u32 YS__OBJENTRY__Appear(u32, void*, f32) asm("YS__OBJENTRY__Appear");
 void func_00233280(u32) asm("func_00233280");
 typedef unsigned int u128 __attribute__((mode(TI)));
 /*TARGET 00233410*/
@@ -246,7 +246,7 @@ void sa__EVENT__set_seq_save_point(u8* p) {
     if (e[2]) return;
     u128 v;
     asm volatile("sqc2 $vf0, 0(%0)" : : "r"(&v) : "memory");
-    e[2] = func_0016f000(e[0] | 0x40000000, &v, 3.1415925f);
+    e[2] = YS__OBJENTRY__Appear(e[0] | 0x40000000, &v, 3.1415925f);
     YS__OBJ__is_valid(e[2]);  // list_contains_ptr
     func_00233280(e[2]);
 }
@@ -260,7 +260,7 @@ s32 sa__EVENT__checkStart(u16) asm("sa__EVENT__checkStart");
 u8* func_00227d10(s16) asm("func_00227d10");
 f32 func_00227c78(u8*) asm("func_00227c78");
 u32 func_00227ca8(u8*) asm("func_00227ca8");
-u32 func_0016f000(u32, V4*, f32) asm("func_0016f000");
+u32 YS__OBJENTRY__Appear(u32, V4*, f32) asm("YS__OBJENTRY__Appear");
 // 0x001cf9e0: definition moved into src/anon/unit_001cf0b0.cpp
 
 typedef void (*VF233490)(u8*, V4*, u32);
@@ -274,7 +274,7 @@ void sa__EVENT__set_seq_mob(u8* p) {
     a.x = func_00227c78(p + 8);
     a.y = func_00227c78(p + 12);
     a.z = func_00227c78(p + 16);
-    *(u32*)(o + 8) = func_0016f000(*(u32*)o | 0x40000000, &a, func_00227c78(p + 36) * 0.017453292f);
+    *(u32*)(o + 8) = YS__OBJENTRY__Appear(*(u32*)o | 0x40000000, &a, func_00227c78(p + 36) * 0.017453292f);
     b.x = func_00227c78(p + 24);
     b.y = func_00227c78(p + 28);
     b.z = func_00227c78(p + 32);

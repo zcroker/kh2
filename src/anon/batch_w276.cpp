@@ -45,7 +45,7 @@ extern GP D_00363630;
 extern "C" {
 u64 fptodp(f32);  // float_to_double
 s32 dpcmp(u64, u64);  // double_compare
-void func_00183768(O*, QV*, f32);  // copy_quad_at16_and_len
+void YS__OBJ__set_movement(O*, QV*, f32);  // copy_quad_at16_and_len
 QV kn__MotionPrototype0__calcLimitValue(O*, f32, f32);
 void YS__OBJ__turn_to_dir(O*, QV*);
 QV func_002ede48(O*, QV*, f32, f32);

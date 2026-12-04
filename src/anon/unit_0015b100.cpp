@@ -16,9 +16,9 @@ extern void* D_0034aa9c asm("D_0034aa9c");
 extern void* D_0034aaa0 asm("D_0034aaa0");
 typedef void (*VFn)(void*);
 #define VDEL(o) if (o) { (*(VFn*)(*(u8**)o + 16))(o); o = 0; }
-void func_0015b100(void*) asm("_Z13func_0015b100Pv");
-void func_0015b100(void*) asm("func_0015b100");
-void func_0015b100(void*)
+void dk__BILLBOARD__exit(void*) asm("_Z19dk__BILLBOARD__exitPv");
+void dk__BILLBOARD__exit(void*) asm("dk__BILLBOARD__exit");
+void dk__BILLBOARD__exit(void*)
 {
     VDEL(D_0034aaa8);
     VDEL(D_0034aaa4);
@@ -36,8 +36,8 @@ char* func_0019f880(void*, void*) asm("func_0019f880");
 char* func_00192048(s32) asm("func_00192048");
 s32 func_00192c40(char*, char*) asm("func_00192c40");
 void func_0015aa98(void*, char*, s32, f32) asm("func_0015aa98");
-void func_0015b1b0(void* a, void* b, u8 c) asm("func_0015b1b0");
-void func_0015b1b0(void* a, void* b, u8 c) {
+void dk__BILLBOARD__DrawGuide(void* a, void* b, u8 c) asm("dk__BILLBOARD__DrawGuide");
+void dk__BILLBOARD__DrawGuide(void* a, void* b, u8 c) {
     s32 n;
     if (func_0019eeb8(b, a)) {
         n = func_00192c40(func_0019f880(a, b), D_004f3608);
@@ -81,7 +81,7 @@ u32 func_001492f8(u32) asm("func_001492f8");
 u32 func_00149300(u32) asm("func_00149300");
 u32 func_0019f880(s32, s32) asm("func_0019f880");
 void func_0015aa98(u32, u32, u32, f32) asm("func_0015aa98");
-void func_0015aba8(u32, u32, u32) asm("func_0015aba8");
+void dk__BILLBOARD__DrawPlace(u32, u32, u32) asm("dk__BILLBOARD__DrawPlace");
 void func_0015b2d0(void) asm("func_0015b2d0");
 void func_0015b2d0(void) {
     u32 a = func_001492f8(D_0034aaac);
@@ -89,7 +89,7 @@ void func_0015b2d0(void) {
     if (!a || !b) {
         func_0015aa98(D_0034aaa8, func_0019f880(-1, -1), 20, 120.0f);
     } else {
-        func_0015aba8(D_0034aaa4, a, b);
+        dk__BILLBOARD__DrawPlace(D_0034aaa4, a, b);
     }
 }
 }  // namespace n0015b2d0
@@ -100,7 +100,7 @@ u32 func_0013a7e8(u32) asm("func_0013a7e8");
 void dk__Sprite__create(u32, u32, u32, u32, u32, u32) asm("dk__Sprite__create");
 void YI__SEQUENCE__Init(u32, u32, u32) asm("YI__SEQUENCE__Init");
 void func_00239bf8(u32, u32) asm("func_00239bf8");
-s32 func_0015b4f8(void*, u32, s32*) asm("func_0015b4f8");
+s32 dk__Exp__getSeqNumber(void*, u32, s32*) asm("dk__Exp__getSeqNumber");
 s32 func_0023aa98(u32) asm("func_0023aa98");
 extern u8 D_0034ab50[] asm("D_0034ab50");
 void dk__Exp__create(u32 self, u32 a1, u32 a2, u32 a3) asm("dk__Exp__create");
@@ -111,7 +111,7 @@ void dk__Exp__create(u32 self, u32 a1, u32 a2, u32 a3) {
     s32 half, v;
     u32 s5 = func_0013a7e8(0);
     dk__Sprite__create(self, 3800, s5, a2, a1, 15);
-    *(s32*)(self + 436) = func_0015b4f8(D_0034ab50, a3, ids);
+    *(s32*)(self + 436) = dk__Exp__getSeqNumber(D_0034ab50, a3, ids);
     for (; i < *(s32*)(self + 436); i++) {
         u32 p = self + 440 + i * 344;
         YI__SEQUENCE__Init(p, s5, a2);
@@ -146,8 +146,8 @@ void func_0015b4c0(void* p) {
 namespace n0015b4f8 {
 void func_002fee78(char*, const char*, ...) asm("func_002fee78");
 extern char D_0036b3c0[] asm("D_0036b3c0");
-s32 func_0015b4f8(s32* tbl, s32 v, s32* out) asm("func_0015b4f8");
-s32 func_0015b4f8(s32* tbl, s32 v, s32* out) {
+s32 dk__Exp__getSeqNumber(s32* tbl, s32 v, s32* out) asm("dk__Exp__getSeqNumber");
+s32 dk__Exp__getSeqNumber(s32* tbl, s32 v, s32* out) {
     char buf[16];
     func_002fee78(buf, D_0036b3c0, v);
     s32 n = 0;
@@ -300,8 +300,8 @@ void dk__Exp__on(void) {
 namespace n0015b7a0 {
 void func_001398d0(u32) asm("func_001398d0");
 void dk__Obj2D__setPauseGroup(u32) asm("dk__Obj2D__setPauseGroup");
-void func_0015b7a0(void) asm("func_0015b7a0");
-void func_0015b7a0(void) {
+void dk__Exp__off(void) asm("dk__Exp__off");
+void dk__Exp__off(void) {
     func_001398d0(15);
     dk__Obj2D__setPauseGroup(15);
 }
@@ -311,13 +311,13 @@ void func_0015b7a0(void) {
 namespace n0015b7c0 {
 struct RadarS { u8 pad[2928]; void* data; s32 n; };
 void func_0015b7f8(void*) asm("func_0015b7f8");
-void func_0015bab8(void*) asm("func_0015bab8");
+void dk__RadarRect__updateRect(void*) asm("dk__RadarRect__updateRect");
 void Radar_create(RadarS*, void*) asm("_ZN2dk5Radar6createEPv");
 void Radar_create(RadarS* self, void* data) asm("_ZN2dk5Radar6createEPv");
 void Radar_create(RadarS* self, void* data) {
     self->data = data;
     self->n = 16;
     func_0015b7f8(self);
-    func_0015bab8(self);
+    dk__RadarRect__updateRect(self);
 }
 }  // namespace n0015b7c0

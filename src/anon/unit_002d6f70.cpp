@@ -246,7 +246,7 @@ void Ti__MGHachimitsu__show_course_bg_group(u32 a0) {
         u32 t6 = t7[9];
         if (s0 == t6) {
             func_0015ee90(s0);
-            func_00160f10(s0);
+            dk__BgObj__initMotionTimeGroup(s0);
         } else {
             func_0015ee10(s0);
         }
@@ -1332,11 +1332,11 @@ struct Obj2d9220 { u8 pad[320]; u8 motion[16]; };
 struct O2d9220 { u8 pad[172]; s32 f172; u8 pad2[200 - 176]; u8 attached; u8 started; };
 extern void* g2d9220_player asm("D_0034e948");
 Obj2d9220* o2d9220_0016b740(s32) asm("YS__OBJ__SearchByEntry");
-Obj2d9220* func_0016f000(s32, const V2d9220&, f32) asm("func_0016f000");
+Obj2d9220* YS__OBJENTRY__Appear(s32, const V2d9220&, f32) asm("YS__OBJENTRY__Appear");
 s32 o2d9220_is_attach(Obj2d9220*) asm("_ZN2YS3OBJ9is_attachEv");
 void o2d9220_stop_voice(Obj2d9220*) asm("_ZN2Ti14MGHachimitsuPo19stop_interval_voiceEv");
 void o2d9220_detach(Obj2d9220*) asm("_ZN2YS3OBJ6detachEv");
-void o2d9220_0016b070(Obj2d9220*, const V2d9220&) asm("_Z16wtarget_0016b070jjjj");
+void o2d9220_0016b070(Obj2d9220*, const V2d9220&) asm("_Z19YS__OBJ__set_xyzrotjjjj");
 void o2d9220_set_pos(Obj2d9220*, const V2d9220&) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void o2d9220_001987a8(Obj2d9220*, const char*, s32) asm("_Z24YS__STDOBJ__start_camerajjjj");
 void YS__MOTION__capture(void*, void*, s32, f32) asm("YS__MOTION__capture");
@@ -1352,7 +1352,7 @@ void Ti__MGHachimitsu__play_demo(O2d9220* o, s32 mode)
     void* pl = g2d9220_player;
     Obj2d9220* a = o2d9220_0016b740(1630);
     Obj2d9220* b = o2d9220_0016b740(1633);
-    Obj2d9220* c = func_0016f000(mode ? 2035 : 2034, V2d9220(0.0f, 0.0f, 0.0f, 0.0f), 0.0f);
+    Obj2d9220* c = YS__OBJENTRY__Appear(mode ? 2035 : 2034, V2d9220(0.0f, 0.0f, 0.0f, 0.0f), 0.0f);
     o->attached = o2d9220_is_attach(a);
     o2d9220_stop_voice(a);
     if (o2d9220_is_attach(a)) o2d9220_detach(a);

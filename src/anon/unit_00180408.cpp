@@ -56,7 +56,7 @@ s32 YS__MOTION__start_id(struct Obj180*, s32) asm("YS__MOTION__start_id");
 struct VObj* func_00180408(struct Obj180*, s32) asm("func_00180408");
 f32 func_002f8b00(f32, f32) asm("func_002f8b00");
 
-f32 func_00180448(struct Obj180* o, s32 n, f32 x, f32 y) {
+f32 YS__MOTION__walk_to_run(struct Obj180* o, s32 n, f32 x, f32 y) {
     s32 ok = (u32)(n - 1) < 2;
     if ((u32)(o->mode - 1) < 2 && ok) {
         f32 t = (o->base + D_00349e10 + x) / o->div;
@@ -228,7 +228,7 @@ typedef void (*CbW55)(u8*, u32);
 void func_0016bd60(u32, s32) asm("func_0016bd60");
 u32 YS__OBJ__Each(u32) asm("YS__OBJ__Each");
 s32 func_0016a040(u32) asm("func_0016a040");
-void func_0016c568(u32, u32, f32) asm("func_0016c568");
+void YS__OBJ__stop(u32, u32, f32) asm("YS__OBJ__stop");
 extern s8 D_01c60500 asm("D_01c60500");
 extern V4 D_01c60510 asm("D_01c60510");
 void func_0017bef8(void) asm("func_0017bef8");
@@ -588,7 +588,7 @@ struct Slot180 { u32 obj; u32 key; };
 u32 YS__STDOBJ__call_se(u32, u32) asm("YS__STDOBJ__call_se");  // check_div1000_500
 
 // Ensures `key` has an object in the 8-slot table (filled into the last free slot).
-void func_00180b10(u8* t, u32 key) {
+void YS__MOTION__play_se(u8* t, u32 key) {
     s32 slot = -1;
     s32 i = 0;
     Slot180* e = (Slot180*)(t + 256);

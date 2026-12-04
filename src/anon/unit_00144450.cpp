@@ -201,8 +201,8 @@ void func_00144860(Box144860* __restrict o, Box144860* a, Box144860* b) {
 namespace n00144908 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 /*TARGET 00144908*/
-void func_00144908(f32* b, V4* out) asm("func_00144908");
-void func_00144908(f32* b, V4* out)
+void dk__Aabbox__getCenter(f32* b, V4* out) asm("dk__Aabbox__getCenter");
+void dk__Aabbox__getCenter(f32* b, V4* out)
 {
     V4 d;
     d.w = 1.0f;

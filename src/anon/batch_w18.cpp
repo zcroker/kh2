@@ -56,7 +56,7 @@ void YS__OBJ__set_wish_dir(void*, Vec4*);  // obj_set_float1644_from_pair
 void trap_obj_set_wish_dir(u8** p);  // 0x00171930: definition moved into src/anon/unit_00170f58.cpp
 
 void YS__OBJ__is_exist(void*);
-void func_00172e48(u8** p);  // 0x00172e48: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_get_medal(u8** p);  // 0x00172e48: definition moved into src/anon/unit_00171e58.cpp
 
 Vec4* YS__OBJ__get_pos(void*);  // obj_get_attach_or_alt
 Vec4 YS__ATTACK__get_pos(u8* b);  // 0x0018d808: definition moved into src/anon/unit_0018d050.cpp

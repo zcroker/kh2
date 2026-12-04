@@ -24,7 +24,7 @@ u32 dk__LEVELUP_INFO__on();
 u32 dk__LEVELUP_INFO__off();
 u32 func_0015b770();
 u32 dk__Exp__on();
-u32 func_0015b7a0();
+u32 dk__Exp__off();
 u32 func_0016c770();
 u32 YS__PLAYER__FieldInit();
 u32 func_00182d80();
@@ -96,7 +96,7 @@ u32 func_0014f2b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f2b0: definition mo
 
 u32 func_0014f2d8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014f2d8: definition moved into src/anon/unit_0014ecb8.cpp
 
-u32 func_00168fa8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00168fa8: definition moved into src/anon/unit_00168aa0.cpp
+u32 YS__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00168fa8: definition moved into src/anon/unit_00168aa0.cpp
 
 u32 func_00169350(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00169350: definition moved into src/anon/unit_00168aa0.cpp
 

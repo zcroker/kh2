@@ -3,12 +3,12 @@
 extern "C" {
 extern u8 D_0034c750[];
 extern s32 D_0034c738;
-void func_00161530(void*);
+void dk__Motion__dtor(void*);
 }
 
 struct I1602 { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9(); virtual void fa(s32, s32); };
 struct E1602 { u8 pad[16]; ~E1602() {} } __attribute__((aligned(16)));
-struct M1602 { u8 pad[16]; ~M1602() { func_00161530(this); } };
+struct M1602 { u8 pad[16]; ~M1602() { dk__Motion__dtor(this); } };
 struct O1602 {
     u32 vt; I1602* x; u8 pad[0x88]; E1602 arr[8]; M1602 m; u8 pad2[0xa0]; s32 v;
     ~O1602() { vt = (u32)D_0034c750; x->fa(D_0034c738, v); }

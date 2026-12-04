@@ -15,7 +15,7 @@ void w8007_wtarget_001703a8(u32 id);  // 0x001703a8: definition moved into src/a
 void YS__OBJ__set_parts_color(u8*, s32, u32, f32);
 struct W8007O72 { u8 pad[4]; u8* p; };
 struct W8007S72 { W8007O72* o; s32 a; u32 b; f32 f; };
-void func_00172078(W8007S72* s);  // 0x00172078: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_set_parts_color(W8007S72* s);  // 0x00172078: definition moved into src/anon/unit_00171e58.cpp
 
 /* 0017d8c0: 16-byte copy through lq/sq (asm, no C equivalent). */
 struct W8007V4 {

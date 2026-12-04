@@ -149,7 +149,7 @@ extern "C" void func_00274ee8(u32) asm("_ZN2Tz6Jiminy6WMInitEP9ALLOCATOR");
 void func_00288b18(u32 a0) asm("_Z13func_00288b18j");
 void func_002c23f0() asm("_Z13func_002c23f0v");
 void func_002c23f0() {
-    u32 v0 = func_00170b30(0x00100000u);
+    u32 v0 = YS__CACHE_BUFF__FixAlloc(0x00100000u);
     D_00361c08 = v0;
     MENU__CreateAllocator_2(v0, 0x00100000u);
     u32 s0 = func_00103570();

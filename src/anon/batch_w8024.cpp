@@ -25,7 +25,7 @@ extern ElemQ_w8024* D_00361fa4;
 extern s32 D_00361fa8;
 
 void func_0016ace0(s32, V4_w8024*);
-void func_0016b070(s32, V4_w8024*);
+void YS__OBJ__set_xyzrot(s32, V4_w8024*);
 void func_0016bd60(s32, s32);
 s32 YS__OBJ__attach(s32, s32, s32, s32);
 void func_002d00a0(s32);

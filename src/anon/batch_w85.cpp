@@ -31,13 +31,13 @@ void func_001433e8(void);
 void kn__camera_task(void);
 void ryj__EFFECT__CalcTask(void);
 void func_00144250(void);
-void func_00161880(void);
+void dk__Camera__draw_queue_flush(void);
 void func_001618a0(void);
 void ryj__EFFECT__DrawTask(void);
 void func_00167228(void);
 void func_0015de18(void);
 // registers this module's handlers
-void func_001618f0(void);  // 0x001618f0: definition moved into src/anon/unit_001614e8.cpp
+void dk__Camera__createSingleCameraTask(void);  // 0x001618f0: definition moved into src/anon/unit_001614e8.cpp
 
 void func_00102788(u32, s32, s32, void (*)(void));
 u8* func_00102c80(void);

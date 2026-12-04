@@ -9,7 +9,7 @@ void func_00274db8(void);
 void Tz__JmSynthe__ReadMixData(void);
 void func_002925c0(void);
 void func_00102448(s32, s32);
-void func_00170dd0(s32);
+void YS__CACHE_BUFF__WaitFlush(s32);
 void func_00274e08(void);
 void Tz__JmInfo__SetLeadData(void);
 void func_00294020(s32);

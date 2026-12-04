@@ -39,7 +39,7 @@ static inline void mulmat174(M174* d, const void* a, const void* b) {
         : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 // Projects *pv to screen space and replaces it with a pointer to the static result vector.
-void func_00174e38(PU174* pv);  // 0x00174e38: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_camera_get_projection_pos(PU174* pv);  // 0x00174e38: definition moved into src/anon/unit_00171e58.cpp
 struct Tmp178 { u8 pad[112]; };
 u8* func_00176fb0(u8*, s32);
 s32 YS__PARTYATTACK__is_active(u8*, u8*);

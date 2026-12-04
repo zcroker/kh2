@@ -254,13 +254,13 @@ Mgr1c4520* YS__CROWD_M_EX660__Create(void* parent, Pos1c4520* centre)
 
 // ---- 001c48a8 gap: script hook, reads params 1 and 2
 namespace n001c48a8 {
-void func_0016bf38(void*) asm("func_0016bf38");
+void YS__OBJ___OVR_set_unit_data(void*) asm("YS__OBJ___OVR_set_unit_data");
 s32 func_0016c008(void*, s32) asm("func_0016c008");
 extern s32 D_01d49650 asm("D_01d49650");
 extern u8 D_0035160c asm("D_0035160c");
 void func_001c48a8(void* p) asm("func_001c48a8");
 void func_001c48a8(void* p) {
-    func_0016bf38(p);
+    YS__OBJ___OVR_set_unit_data(p);
     if (func_0016c008(p, 1)) D_01d49650 = func_0016c008(p, 1);
     if (func_0016c008(p, 2) == 100) D_0035160c = 1;
 }
@@ -270,7 +270,7 @@ void func_001c48a8(void* p) {
 // Notes: frange(lo, hi) is the same inline as in 0x1c4520; YS__BG__GetGroundPos takes two floats (the v.w zero stays in $f13
 // as its 5th argument). The height step is an if/else on func_001c4170() with the same statement in both arms:
 // cross-jumping merges the arms and removes the branch (leaving the unused call), but in cse the join is a new
-// block, so func_0016f000's 0.0f is a fresh constant.
+// block, so YS__OBJENTRY__Appear's 0.0f is a fresh constant.
 namespace n001c4918 {
 struct FVec {
     f32 x, y, z, w;
@@ -340,7 +340,7 @@ s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 s32 func_0016c6e8(s32) asm("func_0016c6e8");
 s32 YS__BG__GetGroundPos(FVec*, FVec*, s32, f32, f32) asm("YS__BG__GetGroundPos");
 s32 YS__BG__GetCrossPos(FVec*, FVec*, FVec*, s32) asm("YS__BG__GetCrossPos");
-void* func_0016f000(s32, FVec*, f32) asm("func_0016f000");
+void* YS__OBJENTRY__Appear(s32, FVec*, f32) asm("YS__OBJENTRY__Appear");
 void func_0016c018(void*, s32, s32) asm("func_0016c018");
 
 static inline f32 sgnsq2(f32 x) { f32 r; if (0.0f < x) r = x * x; else r = -(x * x); return r; }
@@ -371,7 +371,7 @@ void YS__CROWD_M_EX660___OVR_exec(void* obj) {
                 if (YS__BG__GetCrossPos(&base, &v, &hit, 2) < 0) {
                     if (func_001c4170() < 50) v.y += -1000.0f;
                     else v.y += -1000.0f;
-                    void* o = func_0016f000(1368, &v, 0.0f);
+                    void* o = YS__OBJENTRY__Appear(1368, &v, 0.0f);
                     if (o) {
                         func_0016c018(o, 1, D_01d49650);
                         if (func_001c4170() < 50) func_0016c018(o, 2, 500);

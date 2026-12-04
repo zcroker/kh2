@@ -52,7 +52,7 @@ u32 func_001492f8(u32);
 u32 func_00149300(u32);
 u32 func_0019f880(s32, s32);
 void func_0015aa98(u32, u32, u32, f32);
-void func_0015aba8(u32, u32, u32);
+void dk__BILLBOARD__DrawPlace(u32, u32, u32);
 void func_0015b2d0(void);  // 0x0015b2d0: definition moved into src/anon/unit_0015b100.cpp
 
 s32 func_0014aba8(void);
@@ -60,7 +60,7 @@ void func_0014aa80(u32, u32, u32);
 // 0016e048: moved to src/anon/unit_0016d2e0.cpp
 
 // CACHE_BUFF::Clear(int): walk the list and release the entries selected by the sign of n.
-void func_00170018(void*);
+void YS__CACHE_BUFF__HEADER__clear(void*);
 struct CacheNode { u8 p[40]; s32 v; u8 q[16]; CacheNode* next; };
 extern CacheNode* D_0034dca0;
 static inline CacheNode* CacheNext(CacheNode* n) { if (!n) return D_0034dca0; return n->next; }
@@ -101,10 +101,10 @@ void func_001b7f30(u32* t);  // 0x001b7f30: definition moved into src/anon/unit_
 
 
 // Destructor: release the array member and trailing sub-object.
-void func_00161530(void*);  // noop_ret_b
+void dk__Motion__dtor(void*);  // noop_ret_b
 extern u8 D_0034c750, D_0034c738;
 struct E16 { u8 d[16]; ~E16() {} };
-struct M272 { u8 d[8]; ~M272() { func_00161530(this); } };
+struct M272 { u8 d[8]; ~M272() { dk__Motion__dtor(this); } };
 typedef void (*VF160)(void*, void*, u32);
 struct C160 {
     void* vt; void** owner; u8 p[0x88]; E16 arr[8]; M272 m;

@@ -31,8 +31,8 @@ struct W1806Set { W1806Hdr* h; W1806Item* e; s32 p8; s32 id; };
 
 extern "C" {
 void* func_001050d8(s32);
-void func_00165870(s32);
-s32 func_001659b8(void*, s32);
+void dk__ObjOcc__disableWall(s32);
+s32 dk__ObjOcc__create(void*, s32);
 extern s32 D_01d48c90;
 
 void func_0011d5e0(W1806Obj* o, s32 i, W1806Vec* out, f32 s);  // 0x0011d5e0: definition moved into src/anon/unit_0011c128.cpp

@@ -106,7 +106,7 @@ extern s8 D_01c5f490;
 extern V4 D_01c5f4a0;
 void func_00175528(void);
 void func_002fd188(void (*)(void));  // pool_alloc_block
-u32 func_0016f000(u32, V4*, f32);
+u32 YS__OBJENTRY__Appear(u32, V4*, f32);
 // Function-local static vector (0,0,0,1) with its guard and atexit registration.
 void func_00170f98(u32* p);  // 0x00170f98: definition moved into src/anon/unit_00170f58.cpp
 
@@ -256,7 +256,7 @@ void Ti__LFlag__set(u8*, u32, u32);
 void Ti__MGOarashiGimObj__force_destroy(u8* p);  // 0x002d3f18: definition moved into src/anon/unit_002d2498.cpp
 
 void YS__STDOBJ___OVR_post_exec(u8*);
-void func_0016b070(u8*, f32*);
+void YS__OBJ__set_xyzrot(u8*, f32*);
 void func_0016ace0(u8*, f32*);
 void func_002de8e8(u8* p);  // 0x002de8e8: definition moved into src/anon/unit_002de3c8.cpp
 

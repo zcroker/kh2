@@ -130,7 +130,7 @@ void ryj__SHAKE__Init(void);
 
 void func_00149c40(u64);
 
-void func_00169210(void);
+void YS__AreaStart(void);
 
 void func_00108068(void);
 
@@ -178,7 +178,7 @@ void func_0016f448(u32);
 
 void func_002fd3d0(u32, u32);
 
-u32 func_00170b30(u32);
+u32 YS__CACHE_BUFF__FixAlloc(u32);
 
 void func_00170c00(u32);
 

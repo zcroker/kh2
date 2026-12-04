@@ -30,7 +30,7 @@ u32 Tz__Layout__create(u32, u32, u32, u32, u32, u32) asm("Tz__Layout__create");
 u32 func_0023f848(...) asm("func_0023f848");
 u32 func_001708f8(...) asm("func_001708f8");
 void func_00153cc8(u32, u32, u32, u32, u32) asm("func_00153cc8");
-u32 func_0016c060(...) asm("func_0016c060");
+u32 YS__OBJ__get_face(...) asm("YS__OBJ__get_face");
 void func_00154100(u32, u32, u32) asm("func_00154100");
 u32 YI__IMAGE__Init(...) asm("YI__IMAGE__Init");
 void YI__IMAGE__SetTexBP(u32, u32) asm("YI__IMAGE__SetTexBP");
@@ -237,7 +237,7 @@ u32 func_001541d8(u32 a0, u32 a1, u32 a2) {
     u32 tmp2;
 
     if (kind != 0) {
-        u32 s2 = func_0016c060(kind, (u32)&tmp0, p);
+        u32 s2 = YS__OBJ__get_face(kind, (u32)&tmp0, p);
         u32 p1 = (u32)&tmp1;
         u32 p2 = (u32)&tmp2;
         if (s2 == 1) {
@@ -315,7 +315,7 @@ u32 func_00154910(u32 a0) asm("func_00154910");
 u32 func_00154930(u32 a0) asm("func_00154930");
 u32 func_00156010(u32 a0) asm("func_00156010");
  u32 dk__GAUGE_PLAYER__setSummonFace(...) asm("dk__GAUGE_PLAYER__setSummonFace");
-void func_001574a0(u32 a0) asm("func_001574a0");
+void dk__GAUGE_PLAYER__checkSummonFaceTask(u32 a0) asm("dk__GAUGE_PLAYER__checkSummonFaceTask");
 u32 func_001570d0(u8* a0) asm("func_001570d0");
 u32 func_00157100(u8* a0) asm("func_00157100");
 
@@ -2391,7 +2391,7 @@ u32 func_00157130(u8* a0) {
 // ==== from src/anon/batch_w59.cpp
 namespace src39 {
 u8* func_0017df58(u32) asm("func_0017df58");
-void func_001574a0(u32) asm("func_001574a0");
+void dk__GAUGE_PLAYER__checkSummonFaceTask(u32) asm("dk__GAUGE_PLAYER__checkSummonFaceTask");
 void func_001024a8(u8*) asm("func_001024a8");
 
 }
@@ -2402,7 +2402,7 @@ void func_00157160(u8* p) asm("func_00157160");
 void func_00157160(u8* p) {
     u8* o = func_0017df58(0);
     if (o && (*(u32*)(o + 1416) & 0x400000)) {
-        func_001574a0(*(u32*)(p + 4));
+        dk__GAUGE_PLAYER__checkSummonFaceTask(*(u32*)(p + 4));
         func_001024a8(p);
     }
 }
@@ -2467,7 +2467,7 @@ s32 dk__Obj2D__checkDoubleCreate(u8*) asm("dk__Obj2D__checkDoubleCreate");
 void dk__Sprite__create(u8*, s32, u32, u32, u32, u32) asm("dk__Sprite__create");
 void dk__FACE__createSummon(u8*, s32, s32, s32, s32, u32) asm("dk__FACE__createSummon");
 u32 func_0017df58(s32) asm("func_0017df58");
-s32 func_0016c060(u32, s32*, s32*) asm("func_0016c060");
+s32 YS__OBJ__get_face(u32, s32*, s32*) asm("YS__OBJ__get_face");
 
 static inline void settle(u8* m) {
     func_001396b0(m);
@@ -2496,7 +2496,7 @@ void wt_001572e8(u8* p, u32 a, u32 b, u32) {
     s32 s0, s4;
     s4 = 0;
     s0 = 0;
-    if (func_0016c060(func_0017df58(0), &s0, &s4)) {
+    if (YS__OBJ__get_face(func_0017df58(0), &s0, &s4)) {
         s32 j = dk__Obj2D__checkDoubleCreate(p + 5008);
         u8* n = p + j * 848 + 5008;
         dk__FACE__createSummon(n, 13000, s4, s0, 3, h);
@@ -2511,8 +2511,8 @@ void wt_001572e8(u8* p, u32 a, u32 b, u32) {
 
 // 1574a0
 namespace src6 {
-void func_001574a0(u32 a0) asm("func_001574a0");
-void func_001574a0(u32 a0) {
+void dk__GAUGE_PLAYER__checkSummonFaceTask(u32 a0) asm("dk__GAUGE_PLAYER__checkSummonFaceTask");
+void dk__GAUGE_PLAYER__checkSummonFaceTask(u32 a0) {
     if (*(u8*)((u32)a0 + (s32)(15610)) != 1u) {
         *(u8*)((u32)a0 + (s32)(15610)) = (u8)1u;
         dk__GAUGE_PLAYER__setSummonFace(a0, 154u, 155u);

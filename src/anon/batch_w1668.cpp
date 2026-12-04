@@ -36,8 +36,8 @@ extern f32 D_00349e14;
 void func_00239230(u8* p);  // 0x00239230: definition moved into src/anon/unit_002384f8.cpp
 
 void dkMap_setVisibleGroup(u32) asm("_ZN2dk3Map15setVisibleGroupEj");
-void func_0015f6e8(void);
-void func_0015e018(void);
+void dk__Map__showSky(void);
+void dk__Glow__on(void);
 void func_001e2a78(void);  // 0x001e2a78: definition moved into src/anon/unit_001e0cb8.cpp
 
 extern u32 D_00363540;

@@ -277,7 +277,7 @@ void func_001780d8(u8*) asm("func_001780d8");
 void func_00198860(u8*, s32) asm("func_00198860");
 void func_0017a7d8(u8*) asm("func_0017a7d8");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
-void func_0016b070(u8*, Vq*) asm("func_0016b070");
+void YS__OBJ__set_xyzrot(u8*, Vq*) asm("YS__OBJ__set_xyzrot");
 void func_001cf780(u8* p) asm("func_001cf780");
 void func_001cf780(u8* p) {
     func_001780d8(p);
@@ -286,7 +286,7 @@ void func_001cf780(u8* p) {
     func_0016bd60(p, 28);
     Vq z;
     VZero(&z);
-    func_0016b070(p, &z);
+    YS__OBJ__set_xyzrot(p, &z);
 }
 }  // namespace g001cf780
 
@@ -464,7 +464,7 @@ static inline f32 W248Clamp(f32 v, f32 lim) {
 }
 extern f32 D_00349e10 asm("D_00349e10");
 W248V4* func_0016b0a0(W248Mv*) asm("func_0016b0a0");
-void func_0016b070(W248Mv*, W248V4*) asm("func_0016b070");
+void YS__OBJ__set_xyzrot(W248Mv*, W248V4*) asm("YS__OBJ__set_xyzrot");
 void YS__ACTION_NMGUN__control(void* self, W248Mv* m) asm("YS__ACTION_NMGUN__control");
 void YS__ACTION_NMGUN__control(void* self, W248Mv* m) {
     W248V4 v = *func_0016b0a0(m);
@@ -473,7 +473,7 @@ void YS__ACTION_NMGUN__control(void* self, W248Mv* m) {
         v.y = W248Clamp(v.y, m->limx);
         v.x += m->f14 * m->ky * D_00349e10;
         v.x = W248Clamp(v.x, m->limy);
-        func_0016b070(m, &v);
+        YS__OBJ__set_xyzrot(m, &v);
     }
 }
 }  // namespace n001cfaf0

@@ -22,10 +22,10 @@ void YS__HISTORY__set(void*, void*);
 void func_001b7f88(void);
 void func_001bdc18(void*);
 void YS__PLAYER_COMMAND__open(void*, u32, s32);
-void func_0016a9a0(void*);  // to_16a950
+void YS__OBJ___OVR_exec(void*);  // to_16a950
 void YS__MASSEFFECT__MANAGER__exec(void*);
 void YS__CROWDOBJ__dec_child(void*);
-void func_0016b5b8(void*);
+void YS__OBJ___OVR_leave_req(void*);
 u8* func_001ba158(void);
 void YS__RECOV__Exec(s32);
 void func_001dc9e0(void*);
@@ -107,13 +107,13 @@ void func_0015cbb8(u8 a, u8 b, u8 c, u8 d);  // 0x0015cbb8: definition moved int
 
 void func_0016eb18(void* a, void* b);  // 0x0016eb18: definition moved into src/anon/unit_0016e8f8.cpp
 
-void func_00171480(u8* p);  // 0x00171480: definition moved into src/anon/unit_00170f58.cpp
+void YS__trap_obj_reset_pos(u8* p);  // 0x00171480: definition moved into src/anon/unit_00170f58.cpp
 
 void trap_obj_leave_force(void* v);  // 0x00171e58: definition moved into src/anon/unit_00171e58.cpp
 
-void func_00174728(u8* p);  // 0x00174728: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_tex_fade_start(u8* p);  // 0x00174728: definition moved into src/anon/unit_00171e58.cpp
 
-void func_00174af8(u8* p);  // 0x00174af8: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_light_set_color(u8* p);  // 0x00174af8: definition moved into src/anon/unit_00171e58.cpp
 
 // 00180770: moved to src/anon/unit_00180408.cpp
 

@@ -23,7 +23,7 @@ struct Info2c { s8 pad[0x2c]; s8 limit; };
 Info2c* func_00177860(void*);
 void func_001781e8(void*);
 void func_001dc920(void*);
-void func_00175928(void*);
+void YS__PARTY___OVR_leave_req(void*);
 extern void* D_0034e948;
 s32 YS__OBJ__is_exist(void*);
 void* YS__ATTACK__Each(void*);

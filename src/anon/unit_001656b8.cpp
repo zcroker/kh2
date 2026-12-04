@@ -124,8 +124,8 @@ extern union { u32 v; u8 c; } D_0034c7a4 asm("D_0034c7a4");
 void func_001656c0(Nd12*) asm("func_001656c0");
 void* func_001063c0(u32, u32) asm("func_001063c0");
 void func_001415e8(void*, u32, s32) asm("func_001415e8");
-void func_001656d0(Nd12* n, u32 a1, u32 a2) asm("func_001656d0");
-void func_001656d0(Nd12* n, u32 a1, u32 a2) {
+void dk__ObjOcc__setup(Nd12* n, u32 a1, u32 a2) asm("dk__ObjOcc__setup");
+void dk__ObjOcc__setup(Nd12* n, u32 a1, u32 a2) {
     func_001656c0(n);
     n->f0 = a2;
     void* o = func_001063c0(224, D_0034c7a4.v);
@@ -145,8 +145,8 @@ struct U0_LinkPool { U0_Link e[64]; s32 freeIdx[64]; s32 nfree; };
 extern U0_LinkList D_004f41c0 asm("D_004f41c0");
 extern U0_LinkPool* D_0034c7a0 asm("D_0034c7a0");
 void func_00106420(void*) asm("func_00106420");
-void func_00165768(U0_Link* n) asm("func_00165768");
-void func_00165768(U0_Link* n) {
+void dk__ObjOcc__destroy(U0_Link* n) asm("dk__ObjOcc__destroy");
+void dk__ObjOcc__destroy(U0_Link* n) {
     U0_Link* prev;
     U0_LinkPool* pool;
     s32 k;
@@ -182,8 +182,8 @@ void func_00165830(u8* p, void* m) {
 
 // 00165870 (from src/anon/tiny.cpp)
 namespace n00165870 {
-void func_00165870(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00165870");
-void func_00165870(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__ObjOcc__disableWall(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__ObjOcc__disableWall");
+void dk__ObjOcc__disableWall(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t = *(u32*)((u32)a0 + (8));
     t |= 0x0001u;
     *(u32*)((u32)a0 + (8)) = t;
@@ -210,8 +210,8 @@ void lst_165898(void*) asm("_Z13func_0031a830Pv");
 extern Pair_165898 D_004f41c0 asm("D_004f41c0");
 extern s32 D_0034c7a4 asm("D_0034c7a4");
 extern Pool_165898* D_0034c7a0 asm("D_0034c7a0");
-void func_00165898(u32 arg) asm("func_00165898");
-void func_00165898(u32 arg) {
+void dk__ObjOcc__init(u32 arg) asm("dk__ObjOcc__init");
+void dk__ObjOcc__init(u32 arg) {
     D_004f41c0.b = 0;
     D_0034c7a4 = arg;
     D_004f41c0.a = 0;
@@ -235,8 +235,8 @@ struct W1746Elem { u32 w[4]; ~W1746Elem() {} } __attribute__((aligned(16)));
 struct W1746ElemArray { W1746Elem e[64]; };
 extern W1746ElemArray* D_0034c7a0 asm("D_0034c7a0");
 void LoadDataFree(...) asm("_ZN2Tz12LoadDataFreeEz");
-void func_00165968(void) asm("func_00165968");
-void func_00165968(void) {
+void dk__ObjOcc__exit(void) asm("dk__ObjOcc__exit");
+void dk__ObjOcc__exit(void) {
     W1746ElemArray* p = D_0034c7a0;
     if (p) {
         p->~W1746ElemArray();
@@ -250,12 +250,12 @@ void func_00165968(void) {
 namespace n001659b8 {
 struct Pool16 { u8 e[64][16]; s32 idx[64]; s32 n; };
 extern u8* D_0034c7a0 asm("D_0034c7a0");
-void func_001656d0(void*, u32, u32) asm("func_001656d0");
-void* func_001659b8(u32 a, u32 b) asm("func_001659b8");
-void* func_001659b8(u32 a, u32 b) {
+void dk__ObjOcc__setup(void*, u32, u32) asm("dk__ObjOcc__setup");
+void* dk__ObjOcc__create(u32 a, u32 b) asm("dk__ObjOcc__create");
+void* dk__ObjOcc__create(u32 a, u32 b) {
     Pool16* s = (Pool16*)D_0034c7a0;
     void* r = s->e[s->idx[--s->n]];
-    func_001656d0(r, a, b);
+    dk__ObjOcc__setup(r, a, b);
     return r;
 }
 } // n001659b8
@@ -277,14 +277,14 @@ static inline Vn81 vsub81n(const Vn81& a, const Vn81& b) {
 }
 struct Ent165 { u32 id; u32 obj; u32 flags; };
 struct Me165 { Vn81 pos; Vn81 dir; u8 pad[16]; Vn81 tgt; u8 pad2[60]; u32 id; };
-Ent165* func_00165ef0(Ent165*) asm("func_00165ef0");
+Ent165* dk__ObjOcc__each(Ent165*) asm("dk__ObjOcc__each");
 s32 dk__OctCollFile__isSmallMatrix(u32) asm("dk__OctCollFile__isSmallMatrix");
 s32 dk__OctCollFile__collisionSphere_2(u32, Me165*) asm("dk__OctCollFile__collisionSphere_2");
-s32 func_00165a10(Me165* m) asm("func_00165a10");
-s32 func_00165a10(Me165* m) {
+s32 dk__ObjOcc__collisionSphere(Me165* m) asm("dk__ObjOcc__collisionSphere");
+s32 dk__ObjOcc__collisionSphere(Me165* m) {
     Ent165* e = 0;
     s32 found = 0;
-    while ((e = func_00165ef0(e)) != 0) {
+    while ((e = dk__ObjOcc__each(e)) != 0) {
         if (e->id == m->id) continue;
         u32 f = e->flags & 1;
         if (f) continue;
@@ -319,7 +319,7 @@ struct Hit165ad8 {
     f32 f128;
 };
 void func_0031b9e0(Hit165ad8*) asm("func_0031b9e0");
-Ent165ad8* func_00165ef0(Ent165ad8*) asm("func_00165ef0");
+Ent165ad8* dk__ObjOcc__each(Ent165ad8*) asm("dk__ObjOcc__each");
 s32 dk__OctCollFile__isSmallMatrix(void*) asm("dk__OctCollFile__isSmallMatrix");
 s32 func_001424c0(void*, Hit165ad8*) asm("func_001424c0");
 s32 dk__ObjOcc__collisionDown(Hit165ad8* h, f32* minDist) asm("dk__ObjOcc__collisionDown");
@@ -333,7 +333,7 @@ s32 dk__ObjOcc__collisionDown(Hit165ad8* h, f32* minDist)
     func_0031b9e0(&best);
     f32 saved = h->v3.y;
     u64 mask = (u64)1 << 32;
-    while ((e = func_00165ef0(e)) != 0) {
+    while ((e = dk__ObjOcc__each(e)) != 0) {
         if (e->id == h->owner) continue;
         if (dk__OctCollFile__isSmallMatrix(e->body)) continue;
         if (!func_001424c0(e->body, h)) continue;

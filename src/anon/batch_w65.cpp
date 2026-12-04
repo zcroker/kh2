@@ -86,8 +86,8 @@ extern Vq D_0034a9d0;
 // Pop a free 16-byte slot from the pool and initialise it.
 struct Pool16 { u8 e[64][16]; s32 idx[64]; s32 n; };
 extern u8* D_0034c7a0;
-void func_001656d0(void*, u32, u32);
-void* func_001659b8(u32 a, u32 b);  // 0x001659b8: definition moved into src/anon/unit_001656b8.cpp
+void dk__ObjOcc__setup(void*, u32, u32);
+void* dk__ObjOcc__create(u32 a, u32 b);  // 0x001659b8: definition moved into src/anon/unit_001656b8.cpp
 
 extern u8 D_0034c7b0[];
 void sceGsSetDefLoadImage(void*, s32, s32, s32, s32, s32, s32, s32);
@@ -105,7 +105,7 @@ void YS__PRIZEBOX__Read(void);
 void YS__UNIT__ReadRequest(void);
 void func_001c8838(s32);
 void YS__MISSION__ReadRequest(void);
-void func_00169178(void);  // 0x00169178: definition moved into src/anon/unit_00168aa0.cpp
+void YS__AreaReadRequest(void);  // 0x00169178: definition moved into src/anon/unit_00168aa0.cpp
 
 Vq* func_001dc648(u32);
 Vq YS__MATH__VectorToAngle(u32);
@@ -161,7 +161,7 @@ u8* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void ryj__PAX__init(void*, u32);
 // 001a3a88: moved to src/yasui/libys/effect.cpp
 
-void func_00165768(u32);
+void dk__ObjOcc__destroy(u32);
 void YS__OBJOCC__dtor(u32* p);  // 0x001b3018: definition moved into src/anon/unit_001b2780.cpp
 
 extern struct { u8 v; } D_01d48d94;

@@ -68,7 +68,7 @@ s32 sa__EVENT__checkStart(u16);
 u8* func_00227d10(s16);
 f32 func_00227c78(u8*);
 u32 func_00227ca8(u8*);
-u32 func_0016f000(u32, V4*, f32);
+u32 YS__OBJENTRY__Appear(u32, V4*, f32);
 f32 sinf(f32);
 f32 cosf(f32);
 s32 func_00240440(u32);  // round_up_1024

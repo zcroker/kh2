@@ -1,5 +1,5 @@
 #include "../common/types.h"
-s32 func_00170b30(s32);
+s32 YS__CACHE_BUFF__FixAlloc(s32);
 void func_001b7f30(void);
 void func_001b7f88(s32);
 extern u32 D_003511bc;

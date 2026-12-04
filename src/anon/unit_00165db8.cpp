@@ -16,7 +16,7 @@ struct QWord {
 } __attribute__((aligned(16)));
 struct Ctx { u16 id; };
 union PU { s32* p; u16 h; };
-s32* func_00165ef0(s32*) asm("func_00165ef0");
+s32* dk__ObjOcc__each(s32*) asm("dk__ObjOcc__each");
 s32 dk__OctCollFile__isSmallMatrix(s32) asm("dk__OctCollFile__isSmallMatrix");
 void func_00141c18(s32, s32, s32, u32, s32) asm("func_00141c18");
 s32 dk__OctCollFile__intersectLine(s32, QWord*, QWord*, Ctx*, s32) asm("dk__OctCollFile__intersectLine");
@@ -33,7 +33,7 @@ s32 dk__ObjOcc__intersectLine(QWord* a0, QWord* out, u16* outId, s32 a3, s32 t0,
     ((PU*)outId)->h = 0xffff;
     c.id = 0xffff;
     found = 0;
-    while ((p = func_00165ef0(p)) != 0) {
+    while ((p = dk__ObjOcc__each(p)) != 0) {
         if (p[0] == skip) continue;
         if (dk__OctCollFile__isSmallMatrix(p[1])) continue;
         func_00141c18(p[1], a3, t0, t1, 0);
@@ -52,8 +52,8 @@ s32 dk__ObjOcc__intersectLine(QWord* a0, QWord* out, u16* outId, s32 a3, s32 t0,
 // 00165ef0 (from src/anon/batch_w13.cpp)
 namespace n00165ef0 {
 extern u8* D_004f41c0 asm("D_004f41c0");
-u8* func_00165ef0(u8* p) asm("func_00165ef0");
-u8* func_00165ef0(u8* p) {
+u8* dk__ObjOcc__each(u8* p) asm("dk__ObjOcc__each");
+u8* dk__ObjOcc__each(u8* p) {
     do {
         p = p ? *(u8**)(p + 12) : D_004f41c0;
     } while (p && (*(u32*)(p + 8) & 2));

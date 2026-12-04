@@ -338,8 +338,8 @@ u32 func_00166cc8(u32 a0) {
 
 // ---- 00166cf0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00166cf0 {
-u32 func_00166cf0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00166cf0jjjj");
-u32 func_00166cf0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__GAUGE_STATUS__isDead(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24dk__GAUGE_STATUS__isDeadjjjj");
+u32 dk__GAUGE_STATUS__isDead(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r2 = 0u;
     if (r4 != 0u) {

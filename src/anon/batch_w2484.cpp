@@ -5,7 +5,7 @@ extern "C" {
 typedef struct V4 { f32 x, y, z, w; } V4;
 
 void YS__PLAYER___OVR_exec(void*);
-void func_00183768(f32, void*, void*);
+void YS__OBJ__set_movement(f32, void*, void*);
 u8* func_002dc7c8(s32);
 f32 func_002dc808(s32);
 f32 fabsf(f32);

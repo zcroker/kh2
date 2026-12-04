@@ -70,7 +70,7 @@ void func_00161a58(s32 v);  // 0x00161a58: definition moved into src/anon/unit_0
 
 void trap_obj_set_hitback(BD_VALUE* bd);  // 0x001713f0: definition moved into src/anon/unit_00170f58.cpp
 
-void func_00172830(BD_VALUE* bd);  // 0x00172830: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_look_end(BD_VALUE* bd);  // 0x00172830: definition moved into src/anon/unit_00171e58.cpp
 
 // 00177a58: moved to src/yasui/libys/party.cpp
 

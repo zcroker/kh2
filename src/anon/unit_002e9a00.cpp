@@ -383,7 +383,7 @@ extern u8* D_0034e948 asm("D_0034e948");
 extern "C" f32 sinf(f32);
 V YS__OBJ__get_dir(O*) asm("YS__OBJ__get_dir");
 void set_rot(O*, f32) asm("_ZN2YS3OBJ7set_rotEf");
-V func_0016be98(u8*) asm("func_0016be98");
+V YS__OBJ__get_center_pos(u8*) asm("YS__OBJ__get_center_pos");
 void set_pos(O*, const V&) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 u32 func_001a37e8(u32, s32) asm("func_001a37e8");
 void dk__TREASURE_INFO__openPrizeInfo(u32) asm("dk__TREASURE_INFO__openPrizeInfo");
@@ -402,7 +402,7 @@ void func_002ea0f0(void*, O* o)
         t = k * 3.1415927f;
         v.y -= sinf(t) * 50.0f;
         set_rot(o, YS__OBJ__get_dir(o).w + (1.0f - k) * 0.523598731f);
-        set_pos(o, func_0016be98(tgt) + v);
+        set_pos(o, YS__OBJ__get_center_pos(tgt) + v);
         if (k < 0.1f) { k *= 9.999999f; o->f3c = o->f9b8 * k; }
     } else {
         dk__TREASURE_INFO__openPrizeInfo(func_001a37e8(o->f9b4, -1));

@@ -64,7 +64,7 @@ static inline __attribute__((always_inline)) void W1788_link(W1788Node* n, W1788
     }
 }
 
-void func_00170188(W1788Node* n);  // 0x00170188: definition moved into src/anon/unit_0016e8f8.cpp
+void YS__CACHE_BUFF__Link(W1788Node* n);  // 0x00170188: definition moved into src/anon/unit_0016e8f8.cpp
 
 // 00187be8: moved to src/anon/unit_00185d10.cpp
 s32 YS__ACT__check_start(W1788Q* q);

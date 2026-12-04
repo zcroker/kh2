@@ -57,7 +57,7 @@ struct Heap { HeapVt* vt; };
 
 void dk__GET_MUNNY__create(u32, u32, u32, u32) asm("_Z21dk__GET_MUNNY__createjjjj");
 struct TaskB { u8 pad0[4]; f32 t; u8 pad8[8]; u32 mode; u8 pad20[28]; void* fn; };
-void func_00161f48_impl(u8 mode, f32 t) asm("_Z13func_00161f48i");
+void func_00161f48_impl(u8 mode, f32 t) asm("_Z26dk__Camera__crossFadeStarti");
 struct EvInfo { u8 pad[4]; u8 kind; };
 struct HitEv { u8 pad0[32]; EvInfo* info; u8 pad36[2]; u8 type; u8 pad39; s32 power; };
 struct ActObj;
@@ -212,9 +212,9 @@ TaskB* func_00102c18(s32, s32, void (*)(void));
 struct TaskMgr { u32 pad; void* q; };
 TaskMgr* func_00102c80(void);
 void func_00102670(void*, TaskB*);  // to_1025f8
-void func_00161df0(void);
+void dk__Camera__crossFadeStartTask(void);
 void dk__Camera__storeImageTask(void);
-void func_00161c20(void);
+void dk__Camera__singleAfter2CameraTask(void);
 void func_00161f38(void);
 struct U8Flag { u8 v; };
 extern U8Flag D_0034c770;
@@ -233,7 +233,7 @@ void func_0013dea8(ActObj*);
 void func_00186148(ActObj*, HitEv*);
 // 001762f8: moved to src/yasui/libys/party.cpp
 
-Vq func_0016be98(u32);
+Vq YS__OBJ__get_center_pos(u32);
 void sound_create_se_at_pos(u32, Vq*);
 void func_001c7700(void);
 void func_001c78e0(void);
@@ -248,7 +248,7 @@ extern SaveMid D_0034fa78;
 void YS__RECOV__Exec(u32);
 void func_001ba138(void);  // to_2fd310_block
 void func_00242908(void);
-void func_00168fa8(void);
+void YS__FieldInit(void);
 // Restore the saved copies of the game-state blocks.
 // 001cd388: moved to src/anon/unit_001cd078.cpp
 

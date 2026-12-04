@@ -51,7 +51,7 @@ void func_00113450(void*, s32, s32);
 s32 kn__FriendPersonality__getActionParam(void*, s32);
 void kn__EffectObserver__addEntry(void*, s32);
 s32 kn__EffectObserver__getIndex(void*, s32);
-void func_0016c568(void*, s32, f32);
+void YS__OBJ__stop(void*, s32, f32);
 void YS__MOTION__cont_push(void*, s32, s32, f32, f32);
 s32 func_0017fdc0(void*, void*);
 s32 YS__BTLOBJ__is_reflect_motion(void*);
@@ -142,7 +142,7 @@ static void trap_2f0910(BD_VALUE* bd) {
 
 extern "C" void func_002f0948(BD_VALUE* bd) {
     u8* o = OBJ(bd);
-    func_0016c568(o, bd[1].i, bd[2].f);
+    YS__OBJ__stop(o, bd[1].i, bd[2].f);
 }
 
 namespace kn {

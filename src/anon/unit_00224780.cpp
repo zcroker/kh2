@@ -963,7 +963,7 @@ namespace n00225550 {
 s32 func_00224e90() asm("func_00224e90");
 u32 func_001050c8() asm("func_001050c8");
 u32* func_001063c0_5550(u32, u32) asm("func_001063c0");
-u32 func_00170b30_5550(u32) asm("func_00170b30");
+u32 func_00170b30_5550(u32) asm("YS__CACHE_BUFF__FixAlloc");
 void func_00225e70(u32*, u32, u32) asm("func_00225e70");
 union UP_00225550 { u32* p; u32 i; };
 extern u32 D_0035db18_5550 asm("D_0035db18");
@@ -1190,7 +1190,7 @@ void sa__EVENT__waitMessageOff(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00225a30 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00225a30 {
 u32 func_001688b8(...) asm("func_001688b8");
-u32 func_00170c50(...) asm("func_00170c50");
+u32 YS__CACHE_BUFF__IsFlushingList(...) asm("YS__CACHE_BUFF__IsFlushingList");
 /*TARGET 00225a30*/
 u32 func_00225a30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00225a30jjjjjjjj");
 u32 func_00225a30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1198,7 +1198,7 @@ u32 func_00225a30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     r2 = ((u32(*)())func_001688b8)();
     r15 = (u32)((s32)0u + (1));
     if (r2 == 0u) {
-        r2 = ((u32(*)())func_00170c50)();
+        r2 = ((u32(*)())YS__CACHE_BUFF__IsFlushingList)();
         r15 = r2;
     }
     r2 = r15;
@@ -1645,8 +1645,8 @@ u32 func_00228378(void) asm("func_00228378");
 s32 func_002ef7b8(void) asm("func_002ef7b8");
 s32 YS__EVENT__GetJumpArea(Area *) asm("YS__EVENT__GetJumpArea");
 s32 func_001051a0(Area *, Area *) asm("func_001051a0");
-void func_00168808(u32) asm("func_00168808");
-s32 func_00170e80(void) asm("func_00170e80");
+void YS__FILE__Init(u32) asm("YS__FILE__Init");
+s32 YS__CACHE_BUFF__GetFreeSize(void) asm("YS__CACHE_BUFF__GetFreeSize");
 void func_00149370(Area *, char *) asm("func_00149370");
 s32 func_001688c8(const char *) asm("func_001688c8");
 void func_00170518(const char *, s32, u32) asm("func_00170518");
@@ -1706,13 +1706,13 @@ void sa__EVENT__readNextMapFile(void)
   {
     if (new_var = D_0032bae0.world != area.world)
     {
-      func_00168808(area.world);
+      YS__FILE__Init(area.world);
       D_0035de58 = 1;
       return;
     }
   }
   D_0035de58 = 2;
-  avail = func_00170e80();
+  avail = YS__CACHE_BUFF__GetFreeSize();
   func_00149370(&area, name);
   need = (func_001688c8(name) + 0x7ff) & (~0x7ff);
   if (avail < need)
@@ -1804,7 +1804,7 @@ HeapE* GetAllocatorE(void) asm("_ZN4AREA12GetAllocatorEv");
 void* AllocE(u32 n) asm("_ZN4AREA5AllocEj");
 void PaxCtorE(void* p) asm("_ZN3ryj3PAXC1Ev");
 void EvAllocInitE(void* self, void* buf, s32 n) asm("_ZN2sa11EVENT_ALLOC4initEPvi");
-void* func_00170b30(s32 n) asm("func_00170b30");
+void* YS__CACHE_BUFF__FixAlloc(s32 n) asm("YS__CACHE_BUFF__FixAlloc");
 // alloc_align128
 void func_00134668(void* p) asm("func_00134668");
 struct PoolA { u32 v; PoolA() { v = 0; } };
@@ -1869,7 +1869,7 @@ void sa__EVENT__fixAlloc(void) {
         D_0035dd00 = 0;
         return;
     }
-    void* buf = func_00170b30(D_0035db18);  // alloc_align128
+    void* buf = YS__CACHE_BUFF__FixAlloc(D_0035db18);  // alloc_align128
     EvAllocInitE(D_0035db00, buf, D_0035db18);
     D_0035db14 = buf;
     D_0035dcf4 = new PoolE[96];
@@ -2101,7 +2101,7 @@ u32 func_0014abc8(void) asm("func_0014abc8");
 // get_data_359950
 void func_0014aa80(u32, s32, s32) asm("func_0014aa80");
 s32 kn__getCameraMulti(void) asm("kn__getCameraMulti");
-void func_001618f0(void) asm("func_001618f0");
+void dk__Camera__createSingleCameraTask(void) asm("dk__Camera__createSingleCameraTask");
 void func_001623b0(void) asm("func_001623b0");
 void SOUND__muteBgSeOff(void) asm("SOUND__muteBgSeOff");
 s32 func_0022bd90(void) asm("func_0022bd90");
@@ -2125,7 +2125,7 @@ void wtarget_00226bd0(u32 a0, u32, u32, u32) {
         func_0014aa80(func_0014abc8(), 15, 0);
     }
     if (kn__getCameraMulti() == 1) {
-        func_001618f0();
+        dk__Camera__createSingleCameraTask();
         func_001623b0();
     }
     SOUND__muteBgSeOff();
@@ -2500,7 +2500,7 @@ namespace n00227200 {
 void sa__EVENT__event_init(u32 a0) asm("_Z21sa__EVENT__event_initj");
 void sa__EVENT__event_init(u32 a0) {
     SOUND__muteBgSeOn(a0);
-    func_00161ee8();
+    dk__Camera__crossFadeInit();
     D_0035db10 = 1;
     func_00226ee8(a0);
     func_00226f90();
@@ -2548,7 +2548,7 @@ s32 YS__EVENT__CanStart(void) asm("YS__EVENT__CanStart");
 void YS__EVENT__StartMainEvent(f32) asm("YS__EVENT__StartMainEvent");
 void dk__Obj2D__leaveGroup(s32) asm("dk__Obj2D__leaveGroup");
 s32 func_00228378(void) asm("func_00228378");
-void func_0015f278(void) asm("func_0015f278");
+void dk__Map__changeColorDisable(void) asm("dk__Map__changeColorDisable");
 void* func_0014ac08(void) asm("func_0014ac08");
 void* func_0014abd8(void) asm("func_0014abd8");
 void func_0014aa80(void*, s32, s32) asm("func_0014aa80");
@@ -2623,7 +2623,7 @@ void sa__EVENT__event_ctrl(void* th) {
         YS__EVENT__StartMainEvent((f32)(D_0035de40 * 2));
         dk__Obj2D__leaveGroup(16);
         if (func_00228378()) {
-            func_0015f278();
+            dk__Map__changeColorDisable();
             func_0014aa80(func_0014ac08(), 0, 0);
             func_0014aa80(func_0014abd8(), 0, 0);
         }

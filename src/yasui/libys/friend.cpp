@@ -130,7 +130,7 @@ namespace f_dc38 {
 void func_0013dde8(s32) asm("func_0013dde8");
 void func_0017de70(u8*) asm("func_0017de70");
 void func_001dc818(void*) asm("func_001dc818");
-void func_00175928(u8*) asm("func_00175928");
+void YS__PARTY___OVR_leave_req(u8*) asm("YS__PARTY___OVR_leave_req");
 
 void func_0017dc38(u8* o) asm("func_0017dc38");
 void func_0017dc38(u8* o) {
@@ -141,7 +141,7 @@ void func_0017dc38(u8* o) {
         func_001dc818(p);
         *(void**)(o + 2884) = 0;
     }
-    func_00175928(o);
+    YS__PARTY___OVR_leave_req(o);
 }
 }  // namespace f_dc38
 

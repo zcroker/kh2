@@ -51,7 +51,7 @@ void dk__ModelSprite__ModelSprite(void*) asm("dk__ModelSprite__ModelSprite");
 void func_0031a830(void*) asm("func_0031a830");
 void func_001447c0(u8*, f32, f32, f32, f32, f32, f32) asm("func_001447c0");
 void func_00145b90(Ob_5680*, s32) asm("func_00145b90");
-void func_00146d28(Ob_5680*) asm("func_00146d28");
+void dk__OctDrawFile__clearNodeObjDrawList(Ob_5680*) asm("dk__OctDrawFile__clearNodeObjDrawList");
 /*TARGET 00145680*/
 void func_00145680(Ob_5680* o, Hd_5680* h, u8 flag, s32 a3) asm("func_00145680");
 void func_00145680(Ob_5680* o, Hd_5680* h, u8 flag, s32 a3) {
@@ -81,7 +81,7 @@ void func_00145680(Ob_5680* o, Hd_5680* h, u8 flag, s32 a3) {
   o->x778 = flag;
   func_001447c0((u8*)o->x4 + 16, -100000000.0f, -100000000.0f, -100000000.0f, 100000000.0f, 100000000.0f, 100000000.0f);
   func_00145b90(o, a3);
-  func_00146d28(o);
+  dk__OctDrawFile__clearNodeObjDrawList(o);
 }
 }  // namespace n00145680
 
@@ -119,7 +119,7 @@ void dk__ModelSprite__ModelSprite(u8* p) asm("dk__ModelSprite__ModelSprite");
 void func_0031a830(u32* p) asm("func_0031a830");
 void func_001447c0_x14971(u8* p, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) asm("func_001447c0");
 void func_00145b90(Obj145830* o, s32 a) asm("func_00145b90");
-void func_00146d28(Obj145830* o) asm("func_00146d28");
+void dk__OctDrawFile__clearNodeObjDrawList(Obj145830* o) asm("dk__OctDrawFile__clearNodeObjDrawList");
 /*TARGET 00145830*/
 void dk__OctDrawFile__OctDrawFile(Obj145830* o, Hdr145830* h, u8 flag, s32 a) asm("dk__OctDrawFile__OctDrawFile");
 void dk__OctDrawFile__OctDrawFile(Obj145830* o, Hdr145830* h, u8 flag, s32 a)
@@ -170,7 +170,7 @@ void dk__OctDrawFile__OctDrawFile(Obj145830* o, Hdr145830* h, u8 flag, s32 a)
     o->f1912 = flag;
     func_001447c0_x14971(o->t4.p + 16, -100000000.0f, -100000000.0f, -100000000.0f, 100000000.0f, 100000000.0f, 100000000.0f);
     func_00145b90(o, a);
-    func_00146d28(o);
+    dk__OctDrawFile__clearNodeObjDrawList(o);
 }
 }  // namespace n00145830
 
@@ -244,9 +244,9 @@ void func_001070e8(u8*) asm("func_001070e8");
 void func_00106ac8(u8*) asm("func_00106ac8");
 /*TARGET 00145ab8*/
 // Destructor body: member arrays destroyed back to front, then members and bases.
-void func_00145ab8(u8* o) asm("func_00145ab8");
+void dk__OctDrawFile__dtor(u8* o) asm("dk__OctDrawFile__dtor");
 // Destructor body: member arrays destroyed back to front, then members and bases.
-void func_00145ab8(u8* o) {
+void dk__OctDrawFile__dtor(u8* o) {
     NoTail nt;
     if (o + 3168 != 0) {
         E880* p = (E880*)(o + 3168) + 16;
@@ -907,8 +907,8 @@ s32 func_00146cb0(const V4* pl, const V4* p) {
 // 00146d28 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00146d28 {
 /*TARGET 00146d28*/
-void func_00146d28(u32 a0) asm("_Z13func_00146d28j");
-void func_00146d28(u32 a0) {
+void dk__OctDrawFile__clearNodeObjDrawList(u32 a0) asm("_Z37dk__OctDrawFile__clearNodeObjDrawListj");
+void dk__OctDrawFile__clearNodeObjDrawList(u32 a0) {
     *(u32*)((u32)a0 + (s32)(21344)) = 0u;
     s32 n = *(s32*)((u32)a0 + (s32)(16));
     if (n <= 0) return;
@@ -945,10 +945,10 @@ struct W1765Mg { u8 p0[4]; W1765Slot* ents; u8 p8[8]; s32 n; u8 pad[0x5360 - 0x1
 /*TARGET 00146d68*/
 // 0x001c4188: definition moved into src/anon/unit_001c4120.cpp
 
-void func_00146d68(W1765Mg* m) asm("func_00146d68");
+void dk__OctDrawFile__clearObjDrawList(W1765Mg* m) asm("dk__OctDrawFile__clearObjDrawList");
 // 0x001c4188: definition moved into src/anon/unit_001c4120.cpp
 
-void func_00146d68(W1765Mg* m) {
+void dk__OctDrawFile__clearObjDrawList(W1765Mg* m) {
     m->f5360 = 0;
     W1765Slot* e = m->ents;
     s32 n = m->n;

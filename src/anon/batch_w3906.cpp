@@ -45,7 +45,7 @@ s32 func_0015a8d0(W3906Seg*, W3906Q*);
 s32 dk__Octree__intersectLineCamera(W3906Seg*, W3906Q*, W3906HitInfo*, W3906HitObj*);
 void func_00143e50(W3906Q*, u16, s32);
 s32 func_00143f28(u16, s32);
-void func_001422a0(W3906Q*, u8*, u16);
+void dk__OctCollFile__getNormal(W3906Q*, u8*, u16);
 s32 dk__ObjCamera__collision_2(W3906Q* pos, W3906Q* from, W3906Q* to, u8 mode, u8 flag)
 {
     W3906HitInfo info;
@@ -84,7 +84,7 @@ s32 dk__ObjCamera__collision_2(W3906Q* pos, W3906Q* from, W3906Q* to, u8 mode, u
             *pn = work;
             kind = func_00143f28(info.id, 1);
         } else {
-            func_001422a0(&work, *(u8**)(res.obj + 4), info.id);
+            dk__OctCollFile__getNormal(&work, *(u8**)(res.obj + 4), info.id);
             *pn = work;
         }
         if (kind == 5) {

@@ -62,7 +62,7 @@ void func_0015ceb8(Q16*);
 void func_0015cea0(Q16*);
 f32 func_0015ced0(void);
 f32 func_0015cee0(void);
-void func_0015ce90(void);  // zero_global_byte_g
+void dk__EventCamera__resetEventInterpolation(void);  // zero_global_byte_g
 void dk__INFO_BASE__update(u8*);
 s32 func_00139d78(void*);
 void dk__MISSION_GAUGE__forceLeave(u8*);
@@ -78,7 +78,7 @@ void func_0014c738(u8*);
 void func_0014c350(u8*);
 u32 YS__OBJ__Each(u32);
 s32 func_0016a040(u32);
-void func_0016c568(u32, u32, f32);
+void YS__OBJ__stop(u32, u32, f32);
 u32 func_0014aba8(void);
 void func_0014aa80(u32, s32, s32);
 void YS__RECOV__Exec(s32);

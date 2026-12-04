@@ -75,7 +75,7 @@ void W1618Box_init(W1618Box*) asm("_ZN2dk6Aabbox4initEv");
 void W1618Box_set(W1618Box*, f32, f32, f32, f32, f32, f32) asm("_ZN2dk6Aabbox3setEffffff");
 W1618V* YS__OBJ__get_pos(W1618Obj*);
 W1618V YS__OBJ__get_dir(W1618Obj*);
-s32 func_00143470(W1618V*, W1618Box*, W1618V*, W1618V*, W1618V*, W1618V*, u8*);
+s32 dk__Octree__getDanglePoint(W1618V*, W1618Box*, W1618V*, W1618V*, W1618V*, W1618V*, u8*);
 f32 W1618_get_step_height(W1618Obj*) asm("_ZN2YS3OBJ15get_step_heightEv");
 bool YS__OBJ__check_hang(W1618Obj*, const W1618V&);
 void W1618_set_dir(W1618Obj*, const W1618V&) asm("_ZN2YS3OBJ7set_dirERKN2kn7FVectorE");

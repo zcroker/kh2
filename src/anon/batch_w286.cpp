@@ -109,7 +109,7 @@ void dk__ModelSprite__ModelSprite(void*);
 void func_0031a830(void*);
 void func_001447c0(u8*, f32, f32, f32, f32, f32, f32);
 void func_00145b90(Ob_5680*, s32);
-void func_00146d28(Ob_5680*);
+void dk__OctDrawFile__clearNodeObjDrawList(Ob_5680*);
 void func_00145680(Ob_5680* o, Hd_5680* h, u8 flag, s32 a3);  // 0x00145680: definition moved into src/anon/unit_00145600.cpp
 
 struct Nd94 { u8 p0[0x18c]; struct Nd94* parent; s32 x190; u8 p194[4]; };

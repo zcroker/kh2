@@ -12,7 +12,7 @@ extern s32 D_003520c0;
 s32 func_0018ca48_x8557(s32) asm("func_0018ca48");
 s32 func_001d87b8(s32);
 void func_001d86a0_x8559(s32, s32) asm("func_001d86a0");
-void func_0016be98(V1cd078*, u8*);
+void YS__OBJ__get_center_pos(V1cd078*, u8*);
 void func_001ccf18(V1cd078*, s32, s32);
 void YS__PRIZE_TT__ExecDamage(u8* p) {
     V1cd078 v;
@@ -37,7 +37,7 @@ void YS__PRIZE_TT__ExecDamage(u8* p) {
     if (func_001d87b8(a) < n) n = func_001d87b8(a);
     if (n <= 0) return;
     func_001d86a0_x8559(-n, a);
-    func_0016be98(&v, *(u8**)(p + 20));
+    YS__OBJ__get_center_pos(&v, *(u8**)(p + 20));
     func_001ccf18(&v, b, n);
 }
 
@@ -92,7 +92,7 @@ extern SaveMid D_0034fa78;
 void YS__RECOV__Exec(u32);
 void func_001ba138(void);  // to_2fd310_block
 void func_00242908(void);
-void func_00168fa8(void);
+void YS__FieldInit(void);
 void YS__CONTINUE__Load(void) {
     D_0032bb30 = D_01d499b0b;
     D_0034f250m = D_01d5a97c;
@@ -100,7 +100,7 @@ void YS__CONTINUE__Load(void) {
     YS__RECOV__Exec(8);
     func_001ba138();  // to_2fd310_block
     func_00242908();
-    func_00168fa8();
+    YS__FieldInit();
 }
 
 // ---- 0x1cd4c0

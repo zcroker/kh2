@@ -196,14 +196,14 @@ namespace x2 {
 struct Tk { u32 f0; s32 id; };
 typedef void (*VFn)(u8*);
 typedef void (*VFn3)(u8*, u32, u32);
-f32 func_0016c460(u8*, void*) asm("func_0016c460");
+f32 YS__OBJ__get_jump_height_2(u8*, void*) asm("YS__OBJ__get_jump_height_2");
 void* TASK_MANAGER__create_thread(u32, u32, u32, void*, u32) asm("TASK_MANAGER__create_thread");
 Tk* func_00102818_t(u32, u32, u32, void*, u32) asm("TASK_MANAGER__create_thread");
 
 u8* YS__ACTION_IDLE__Jump(u8* out, u8* obj, void* a2, u8 flag) {
     u8* src = obj + 16;
     if (out != src) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(out), "r"(src) : "$8", "memory");
-    *(f32*)(out + 4) = func_0016c460(obj, a2);
+    *(f32*)(out + 4) = YS__OBJ__get_jump_height_2(obj, a2);
     if (flag) *(u32*)(obj + 264) |= 0x10000;
     return out;
 }
@@ -214,7 +214,7 @@ namespace x3 {
 struct Tk { u32 f0; s32 id; };
 typedef void (*VFn)(u8*);
 typedef void (*VFn3)(u8*, u32, u32);
-f32 func_0016c460(u8*, void*) asm("func_0016c460");
+f32 YS__OBJ__get_jump_height_2(u8*, void*) asm("YS__OBJ__get_jump_height_2");
 void YS__OBJ__prepare_jump(u8*, void*) asm("YS__OBJ__prepare_jump");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void* TASK_MANAGER__create_thread(u32, u32, u32, void*, u32) asm("TASK_MANAGER__create_thread");

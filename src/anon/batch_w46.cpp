@@ -52,7 +52,7 @@ void operator delete[](void*) asm("func_00106450");
 extern "C" {
 
 void kn__ModelObj__setStealth(u8* o, u32 a1, u32, u32) asm("_Z24kn__ModelObj__setStealthjjjj");
-void wtarget_00160de0(u32 id, u32, u32, u32) asm("_Z16wtarget_00160de0jjjj");
+void dk__BgObj__hideGroup(u32 id, u32, u32, u32) asm("_Z20dk__BgObj__hideGroupjjjj");
 u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) asm("_Z17YS__AREAINFO__Getjjjj");
 void wtarget_001e0750(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001e0750jjjj");
 void Tz__MultiSeq__dtor(u8* p, u32, u32, u32) asm("_Z18Tz__MultiSeq__dtorjjjj");
@@ -121,7 +121,7 @@ static inline Node160* Next160(Node160* n) {
 struct Fl172 { u32 pad; u32 on : 1; };
 void YS__UNIT_GROUP__levelup(u8*);
 void func_0019a1a0(u8*, u32);
-void func_00172a80(u8*** p);  // 0x00172a80: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_levelup_unit(u8*** p);  // 0x00172a80: definition moved into src/anon/unit_00171e58.cpp
 
 // ---- 0017a418
 void func_001d6ae0(u32);

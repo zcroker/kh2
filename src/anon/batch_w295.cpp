@@ -91,7 +91,7 @@ extern "C" {
 void bx_init(Box*) asm("_ZN2dk6Aabbox4initEv");
 void bx_set(Box*, f32, f32, f32, f32, f32, f32) asm("_ZN2dk6Aabbox3setEffffff");
 void dk__Aabbox__generateVertex8(Box*, QMat*);
-void func_001605a0(Ob*, QMat);
+void dk__BgObj__setBoundingBox(Ob*, QMat);
 // 001606e0: moved to src/harata/libdk/bgobj.cpp
 }
 }

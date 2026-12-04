@@ -35,7 +35,7 @@ void func_002b2220(void);  // 0x002b2220: definition moved into src/anon/unit_00
 extern u8* D_00361f60;
 void YS__STDOBJ___OVR_post_exec(u8*);
 s32 func_001c0cd8(u8*);
-void func_0016b070(u8*, f32*);
+void YS__OBJ__set_xyzrot(u8*, f32*);
 void func_0016ace0(u8*, f32*);
 s32 Ti__MGHachimitsu__check_collision(u8*, u8*, u8*, u8*);
 u8* func_002d73f0(u8*);

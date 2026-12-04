@@ -7,7 +7,7 @@ extern "C" {
 struct NoTail { ~NoTail() {} };
 
 void field_static_init_destruct(u32, u32, u32, u32) asm("_Z26field_static_init_destructjjjj");
-void wtarget_0016c640(u32, u32, u32, u32) asm("_Z16wtarget_0016c640jjjj");
+void YS__OBJ__StopEndAll(u32, u32, u32, u32) asm("_Z19YS__OBJ__StopEndAlljjjj");
 void wtarget_001954a0(u32, u32, u32, u32) asm("_Z16wtarget_001954a0jjjj");
 void u_call0_001d3b68(void) asm("_Z16u_call0_001d3b68v");
 void u_call4_002908f0(u32, u32, u32, u32) asm("_Z16u_call4_002908f0jjjj");
@@ -53,8 +53,8 @@ void* YS__OBJ__Each(void*);
 s32 func_0016a070(void*);
 void* YS__OBJ__SearchByPart(s32 id);  // 0x0016b800: definition moved into src/anon/unit_00169f98.cpp
 
-void func_0016c5a0(void*, u32);
-void wtarget_0016c640(u32 a, u32, u32, u32);  // 0x0016c640: definition moved into src/anon/unit_00169f98.cpp
+void YS__OBJ__stop_end(void*, u32);
+void YS__OBJ__StopEndAll(u32 a, u32, u32, u32);  // 0x0016c640: definition moved into src/anon/unit_00169f98.cpp
 
 void YS__OBJ__get_dir(void*, u32);
 extern u32 D_01c5f480[4];

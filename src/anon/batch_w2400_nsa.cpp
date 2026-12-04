@@ -24,7 +24,7 @@ u16 dk__OctCollFile__getOnPolygon(MgrQ*, u32*, s32, ObjQ*);
 void func_001539c0(u8*, V4q*);
 u32 dk__Octree__getSkeltonType(ObjQ*);
 V4q func_00143e50(u16, s32);
-V4q func_001422a0(MgrQ*, u16);
+V4q dk__OctCollFile__getNormal(MgrQ*, u16);
 InfQ* func_00142398(MgrQ*, u16);
 InfQ* dk__Octree__getAttr(u16, s32);
 void dk__OctCollFile__createPolygon(MgrQ*, EntQ*, V4q*);

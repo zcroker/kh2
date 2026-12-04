@@ -30,7 +30,7 @@ struct Obj { OFn* vt; };
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, f32, f32, void (*)(void)) asm("func_0017f5e0");
 void func_00195c80(void) asm("func_00195c80");
-s32 func_00143448(u16) asm("func_00143448");
+s32 dk__Octree__isExistPolygon(u16) asm("dk__Octree__isExistPolygon");
 void YS__ACTION_HANG__control(Obj* o, Ent* e) asm("YS__ACTION_HANG__control");
 void YS__ACTION_HANG__control(Obj* o, Ent* e)
 {
@@ -39,7 +39,7 @@ void YS__ACTION_HANG__control(Obj* o, Ent* e)
         func_0017f5e0(e->sub320, 4, 0.0f, 0.0f, func_00195c80);
         ((void (*)(Obj*, Ent*))o->vt[1])(o, e);
     } else {
-        if (func_00143448(e->f2868)) return;
+        if (dk__Octree__isExistPolygon(e->f2868)) return;
         o->vt[8](o, e, 0);
     }
 }
@@ -196,15 +196,15 @@ namespace n00196170 {
 u32 YS__DATABUFF__Read(u32) asm("YS__DATABUFF__Read");
 extern u32 D_00350330 asm("D_00350330");
 extern u32 D_01c61b00 asm("D_01c61b00");
-void func_00196170(void) asm("func_00196170");
-void func_00196170(void) {
+void YS__VMCOMMON__Init(void) asm("YS__VMCOMMON__Init");
+void YS__VMCOMMON__Init(void) {
     D_01c61b00 = YS__DATABUFF__Read(D_00350330);
 }
 }  // namespace n00196170
 
 // ---- 00196198 from src/anon/batch_w48.cpp
 namespace n00196198 {
-void func_0016c750(u32) asm("func_0016c750");
+void YS__VM__Init(u32) asm("YS__VM__Init");
 void* func_0016d080(u32, s32) asm("func_0016d080");
 void func_0016cbc8(void*, s32, s32, s32) asm("func_0016cbc8");
 void YS__VM__exec(void*, s32) asm("YS__VM__exec");
@@ -215,7 +215,7 @@ extern u32 D_0032b91c asm("D_0032b91c");
 extern u32 D_01c61b00 asm("D_01c61b00");
 void YS__VMCOMMON__NewGame(void) asm("YS__VMCOMMON__NewGame");
 void YS__VMCOMMON__NewGame(void) {
-    func_0016c750(D_0032b91c);
+    YS__VM__Init(D_0032b91c);
     void* h = func_0016d080(D_01c61b00, 0);
     func_0016cbc8(h, 7, 0, 0);
     YS__VM__exec(h, 0);
@@ -275,8 +275,8 @@ namespace n00196300 {
 u32 YS__DATABUFF__Read(u32) asm("YS__DATABUFF__Read");
 extern u32 D_00350334 asm("D_00350334");
 extern u32 D_01c61b04 asm("D_01c61b04");
-void func_00196300(void) asm("func_00196300");
-void func_00196300(void) {
+void YS__WORLDPOINT__SysInit(void) asm("YS__WORLDPOINT__SysInit");
+void YS__WORLDPOINT__SysInit(void) {
     D_01c61b04 = YS__DATABUFF__Read(D_00350334);
 }
 }  // namespace n00196300

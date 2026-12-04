@@ -575,11 +575,11 @@ void YS__CROWD_EVENT__CROWD_EVENT(u8* p, void* a, u32 b) {
 // ---- 0x1ce458
 namespace n001ce458 {
 void YS__CROWDOBJ__dec_child(void*) asm("YS__CROWDOBJ__dec_child");
-void func_0016b5b8(void*) asm("func_0016b5b8");
+void YS__OBJ___OVR_leave_req(void*) asm("YS__OBJ___OVR_leave_req");
 void YS__CROWD_EVENT___OVR_leave_req(u8* p) asm("YS__CROWD_EVENT___OVR_leave_req");
 void YS__CROWD_EVENT___OVR_leave_req(u8* p) {
     YS__CROWDOBJ__dec_child(*(void**)(p + 2548));
-    func_0016b5b8(p);
+    YS__OBJ___OVR_leave_req(p);
 }
 }  // namespace n001ce458
 

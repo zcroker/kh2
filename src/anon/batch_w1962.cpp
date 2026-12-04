@@ -43,7 +43,7 @@ W1962QVb oc_get_normal(u16, bool) asm("_ZN2dk6Octree9getNormalEtb");
 s32 oc_get_attr_kind(u16, bool) asm("_ZN2dk6Octree11getAttrKindEtb");
 u32* ocf_get_attr(W1962OcF*, u16) asm("_ZN2dk11OctCollFile7getAttrEt");
 W1962QVb* w1962_effect_angle(void*) asm("_ZN3ryj6EFFECT5angleEv");
-W1962QVb func_001422a0(W1962OcF*, u16);
+W1962QVb dk__OctCollFile__getNormal(W1962OcF*, u16);
 void* YS__EFFECT__CategoryStart(W1962Cnt*, u64, W1962QVb*, s32, s32, s32);
 W1962QVb YS__MATH__VectorToAngle(const W1962QVb&);
 void YS__HITMARK__Add(void*);

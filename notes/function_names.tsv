@@ -5221,3 +5221,190 @@ addr	name	source	confidence	reason
 00136b78	bgm_slot_set_volume	opus-helper	sure	stores vol field of BGM slot i, bgm.cpp
 00136b90	bgm_slot_get_volume	opus-helper	sure	returns vol field of BGM slot i, bgm.cpp
 0011eea8	slist_remove_node	opus-helper	sure	removes node x from a singly linked list (head update or unlink after predecessor)
+001422a0	dk__OctCollFile__getNormal	opus-helper	likely	E3 symbol dk::OctCollFile::getNormal(unsigned short) (tier sim-low); class/body checked against neighbours
+001432f0	dk__Octree__setColor	opus-helper	likely	E3 symbol dk::Octree::setColor(unsigned char, unsigned char, unsigned char) (tier sim-low); class/body checked against neighbours
+00143348	dk__Octree__findDrawObject	opus-helper	likely	E3 symbol dk::Octree::findDrawObject(dk::ObjDrawList*) (tier sim-low); class/body checked against neighbours
+00143448	dk__Octree__isExistPolygon	opus-helper	likely	E3 symbol dk::Octree::isExistPolygon(unsigned short) (tier sim-low); class/body checked against neighbours
+00143470	dk__Octree__getDanglePoint	opus-helper	likely	E3 symbol dk::Octree::getDanglePoint(kn::FVector&, dk::Aabbox&, kn::FVector&, kn::FVector&, kn::FVector&, kn::FVector&, unsigned short*) (tier sim-low); class/body checked against neighbours
+00143ea8	dk__Octree__getPolygon	opus-helper	likely	E3 symbol dk::Octree::getPolygon(unsigned short) (tier sim-low); class/body checked against neighbours
+00143f50	dk__Octree__getVertex	opus-helper	likely	E3 symbol dk::Octree::getVertex(unsigned short, kn::FVector*) (tier sim-low); class/body checked against neighbours
+00144908	dk__Aabbox__getCenter	opus-helper	likely	E3 symbol dk::Aabbox::getCenter(kn::FVector&) (tier sim-low); class/body checked against neighbours
+00145ab8	dk__OctDrawFile__dtor	opus-helper	likely	E3 symbol dk::OctDrawFile::~OctDrawFile() (tier sim-low); class/body checked against neighbours
+00146d28	dk__OctDrawFile__clearNodeObjDrawList	opus-helper	likely	E3 symbol dk::OctDrawFile::clearNodeObjDrawList() (tier sim-low); class/body checked against neighbours
+00146d68	dk__OctDrawFile__clearObjDrawList	opus-helper	likely	E3 symbol dk::OctDrawFile::clearObjDrawList() (tier sim-low); class/body checked against neighbours
+0014bb00	dk__RectScis__setScis	opus-helper	likely	E3 symbol dk::RectScis::setScis(short, short, unsigned short, unsigned short) (tier sim-low); class/body checked against neighbours
+0014ed28	dk__POLYGONSE__createSe	opus-helper	likely	E3 symbol dk::POLYGONSE::createSe(int, int) (tier sim-low); class/body checked against neighbours
+001574a0	dk__GAUGE_PLAYER__checkSummonFaceTask	opus-helper	likely	E3 symbol dk::GAUGE_PLAYER::checkSummonFaceTask(TASK*) (tier sim-low); class/body checked against neighbours
+00158708	dk__ScopeCamera__update	opus-helper	likely	E3 symbol dk::ScopeCamera::update(dk::ObjCamera*) (tier med); class/body checked against neighbours
+00159070	dk__ReactionCamera__update	opus-helper	likely	E3 symbol dk::ReactionCamera::update(dk::ObjCamera*) (tier med); class/body checked against neighbours
+0015a810	dk__BlindCollision__init	opus-helper	likely	E3 symbol dk::BlindCollision::init() (tier med); class/body checked against neighbours
+0015a850	dk__BlindCollision__exit	opus-helper	likely	E3 symbol dk::BlindCollision::exit() (tier med); class/body checked against neighbours
+0015aba8	dk__BILLBOARD__DrawPlace	opus-helper	likely	E3 symbol dk::BILLBOARD::DrawPlace() (tier med); class/body checked against neighbours
+0015af48	dk__BILLBOARD__init	opus-helper	sure	E3 symbol dk::BILLBOARD::init(dk::MapFile*) (tier high); class/body checked against neighbours
+0015b100	dk__BILLBOARD__exit	opus-helper	likely	E3 symbol dk::BILLBOARD::exit() (tier med); class/body checked against neighbours
+0015b1b0	dk__BILLBOARD__DrawGuide	opus-helper	likely	E3 symbol dk::BILLBOARD::DrawGuide(int, int, bool) (tier med); class/body checked against neighbours
+0015b4f8	dk__Exp__getSeqNumber	opus-helper	likely	E3 symbol dk::Exp::getSeqNumber(int*, int, int*) (tier sim-med); class/body checked against neighbours
+0015b7a0	dk__Exp__off	opus-helper	likely	E3 symbol dk::Exp::off() (tier med); class/body checked against neighbours
+0015bab8	dk__RadarRect__updateRect	opus-helper	likely	E3 symbol dk::RadarRect::updateRect() (tier med); class/body checked against neighbours
+0015bbc8	dk__Radar__init	opus-helper	likely	E3 symbol dk::Radar::init(dk::MapFile*) (tier med); class/body checked against neighbours
+0015c228	dk__ObjEntry__setup	opus-helper	likely	E3 symbol dk::ObjEntry::setup(void*) (tier sim-sib-med); class/body checked against neighbours
+0015c2a0	dk__ObjEntry__create	opus-helper	likely	E3 symbol dk::ObjEntry::create(int, unsigned long long) (tier sim-med); class/body checked against neighbours
+0015c450	dk__ObjEntry__show	opus-helper	likely	E3 symbol dk::ObjEntry::show(unsigned int) (tier sim-med); class/body checked against neighbours
+0015c4a0	dk__ObjEntry__hide	opus-helper	likely	E3 symbol dk::ObjEntry::hide(unsigned int) (tier sim-rerun-med); class/body checked against neighbours
+0015ce90	dk__EventCamera__resetEventInterpolation	opus-helper	likely	E3 symbol dk::EventCamera::resetEventInterpolation() (tier med); class/body checked against neighbours
+0015dfd8	dk__Glow__destroy	opus-helper	likely	E3 symbol dk::Glow::destroy() (tier sim-rerun-med); class/body checked against neighbours
+0015e018	dk__Glow__on	opus-helper	likely	E3 symbol dk::Glow::on() (tier med); class/body checked against neighbours
+0015efa0	dk__Map__setColor	opus-helper	likely	E3 symbol dk::Map::setColor(unsigned char, unsigned char, unsigned char) (tier med); class/body checked against neighbours
+0015f278	dk__Map__changeColorDisable	opus-helper	likely	E3 symbol dk::Map::changeColorDisable() (tier med); class/body checked against neighbours
+0015f4a0	dk__Map__hideAll	opus-helper	likely	E3 symbol dk::Map::hideAll() (tier med); class/body checked against neighbours
+0015f548	dk__Map__drawAll	opus-helper	likely	E3 symbol dk::Map::drawAll() (tier med); class/body checked against neighbours
+0015f6e8	dk__Map__showSky	opus-helper	likely	E3 symbol dk::Map::showSky() (tier sim-sandwich); class/body checked against neighbours
+0015f700	dk__Map__hideSky	opus-helper	likely	E3 symbol dk::Map::hideSky() (tier sim-sandwich); class/body checked against neighbours
+0015f718	dk__Map__isOnGroup	opus-helper	likely	E3 symbol dk::Map::isOnGroup(int) (tier med); class/body checked against neighbours
+00160488	dk__BgObj__setColor	opus-helper	likely	E3 symbol dk::BgObj::setColor(unsigned char, unsigned char, unsigned char) (tier sim-low); class/body checked against neighbours
+001604f0	dk__BgObj__move	opus-helper	likely	E3 symbol dk::BgObj::move() (tier sim-vt-med); class/body checked against neighbours
+001605a0	dk__BgObj__setBoundingBox	opus-helper	likely	E3 symbol dk::BgObj::setBoundingBox(kn::FMatrix const&) (tier sim-med); class/body checked against neighbours
+00160de0	dk__BgObj__hideGroup	opus-helper	likely	E3 symbol dk::BgObj::hideGroup(unsigned int) (tier sim-rerun-med); class/body checked against neighbours
+00160f10	dk__BgObj__initMotionTimeGroup	opus-helper	likely	E3 symbol dk::BgObj::initMotionTimeGroup(unsigned int) (tier sim-low); class/body checked against neighbours
+001611a8	dk__BgObj__setColorAll	opus-helper	likely	E3 symbol dk::BgObj::setColorAll(unsigned char, unsigned char, unsigned char) (tier sim-med); class/body checked against neighbours
+00161248	dk__BgObj__setAnimationSpeedRatioAll	opus-helper	likely	E3 symbol dk::BgObj::setAnimationSpeedRatioAll(kn::AnimationWork::TYPE, float) (tier sim-rerun-med); class/body checked against neighbours
+001614e8	dk__Motion__Motion	opus-helper	likely	E3 symbol dk::Motion::Motion(dk::BgObj*) (tier sim-med); class/body checked against neighbours
+00161530	dk__Motion__dtor	opus-helper	likely	E3 symbol dk::Motion::~Motion() (tier sim-sib-med); empty body between Motion ctor and initMotionTime
+00161598	dk__Motion__calc	opus-helper	likely	E3 symbol dk::Motion::calc() (tier sim-med); class/body checked against neighbours
+001615e8	dk__Motion__start	opus-helper	likely	E3 symbol dk::Motion::start(int, float) (tier sim-med); class/body checked against neighbours
+00161668	dk__Motion__addTime	opus-helper	likely	E3 symbol dk::Motion::addTime(float) (tier sim-sib-med); class/body checked against neighbours
+00161868	dk__Camera__packet_kick	opus-helper	sure	E3 symbol dk::Camera::packet_kick(TASK*) (tier sim-rerun-high); class/body checked against neighbours
+00161880	dk__Camera__draw_queue_flush	opus-helper	sure	E3 symbol dk::Camera::draw_queue_flush(TASK*) (tier sim-rerun-high); class/body checked against neighbours
+001618f0	dk__Camera__createSingleCameraTask	opus-helper	likely	E3 symbol dk::Camera::createSingleCameraTask() (tier med); class/body checked against neighbours
+00161c20	dk__Camera__singleAfter2CameraTask	opus-helper	likely	E3 symbol dk::Camera::singleAfter2CameraTask(TASK*) (tier med); class/body checked against neighbours
+00161df0	dk__Camera__crossFadeStartTask	opus-helper	likely	E3 symbol dk::Camera::crossFadeStartTask(TASK*) (tier med); class/body checked against neighbours
+00161ee8	dk__Camera__crossFadeInit	opus-helper	sure	E3 symbol dk::Camera::crossFadeInit() (tier sim-rerun-high); class/body checked against neighbours
+00161f48	dk__Camera__crossFadeStart	opus-helper	likely	E3 symbol dk::Camera::crossFadeStart(float, bool) (tier med); class/body checked against neighbours
+00162088	dk__Camera__isMultiCrossFade	opus-helper	likely	E3 symbol dk::Camera::isMultiCrossFade() (tier med); class/body checked against neighbours
+00163898	dk__OctCollFile__collideWithWorld	opus-helper	likely	E3 symbol dk::OctCollFile::collideWithWorld(int, dk::Sphere&, dk::Aabbox&, kn::FVector&, dk::CollisionParam*) (tier sim-med); class/body checked against neighbours
+001656d0	dk__ObjOcc__setup	opus-helper	likely	E3 symbol dk::ObjOcc::setup(void*, int) (tier sim-med); class/body checked against neighbours
+00165768	dk__ObjOcc__destroy	opus-helper	likely	E3 symbol dk::ObjOcc::destroy() (tier sim-med); class/body checked against neighbours
+00165870	dk__ObjOcc__disableWall	opus-helper	likely	E3 symbol dk::ObjOcc::disableWall() (tier med); class/body checked against neighbours
+00165898	dk__ObjOcc__init	opus-helper	likely	E3 symbol dk::ObjOcc::init(ALLOCATOR*) (tier med); class/body checked against neighbours
+00165968	dk__ObjOcc__exit	opus-helper	likely	E3 symbol dk::ObjOcc::exit() (tier med); class/body checked against neighbours
+001659b8	dk__ObjOcc__create	opus-helper	likely	E3 symbol dk::ObjOcc::create(void*, int) (tier sim-low); class/body checked against neighbours
+00165a10	dk__ObjOcc__collisionSphere	opus-helper	likely	E3 symbol dk::ObjOcc::collisionSphere(dk::CollisionParam*) (tier sim-sandwich); class/body checked against neighbours
+00165ef0	dk__ObjOcc__each	opus-helper	likely	E3 symbol dk::ObjOcc::each(dk::ObjOcc*) (tier med); class/body checked against neighbours
+00166cf0	dk__GAUGE_STATUS__isDead	opus-helper	likely	E3 symbol dk::GAUGE_STATUS::isDead(YS::OBJ*) (tier sim-sib-med); class/body checked against neighbours
+00167778	YS__HARDPAD__get_stick_value	opus-helper	likely	E3 symbol YS::HARDPAD::get_stick_value(unsigned char const*) (tier sim-rerun-med); class/body checked against neighbours
+001682b8	YS__FILE__Read	opus-helper	likely	E3 symbol YS::FILE::Read(char const*, void*) (tier med); class/body checked against neighbours
+00168410	YS__FILE__ReadBack_2	opus-helper	likely	E3 symbol YS::FILE::ReadBack(char const*, void*, unsigned int, unsigned short, void (*)(void*, unsigned int, void*), void*) (tier sim-med); class/body checked against neighbours
+001685f0	YS__FILE__ReadThread	opus-helper	likely	E3 symbol YS::FILE::ReadThread(void*) (tier med); class/body checked against neighbours
+00168808	YS__FILE__Init	opus-helper	likely	E3 symbol YS::FILE::Init(int) (tier med); class/body checked against neighbours
+001688a0	YS__FILE__LoadGumiIndex	opus-helper	likely	E3 symbol YS::FILE::LoadGumiIndex() (tier med); class/body checked against neighbours
+00168ad8	YS__BINARC__get_file_num	opus-helper	sure	E3 symbol YS::BINARC::get_file_num(unsigned int&, unsigned int, unsigned int) (tier sim-sib-high); class/body checked against neighbours
+00168fa8	YS__FieldInit	opus-helper	likely	E3 symbol YS::FieldInit() (tier sim-low); class/body checked against neighbours
+00169030	YS__AreaInit	opus-helper	likely	E3 symbol YS::AreaInit(TASK*) (tier med); class/body checked against neighbours
+00169178	YS__AreaReadRequest	opus-helper	likely	E3 symbol YS::AreaReadRequest() (tier med); class/body checked against neighbours
+00169210	YS__AreaStart	opus-helper	likely	E3 symbol YS::AreaStart() (tier med); class/body checked against neighbours
+0016a0a0	YS__OBJ__get_weight	opus-helper	likely	E3 symbol YS::OBJ::get_weight() (tier sim-low); class/body checked against neighbours
+0016a1b8	YS__OBJ__set_clsn	opus-helper	likely	E3 symbol YS::OBJ::set_clsn(void*) (tier med); class/body checked against neighbours
+0016a950	YS__OBJ__exec_vm	opus-helper	likely	E3 symbol YS::OBJ::exec_vm() (tier med); class/body checked against neighbours
+0016a9a0	YS__OBJ___OVR_exec	opus-helper	likely	E3 symbol YS::OBJ::_OVR_exec() (tier sim-med); class/body checked against neighbours
+0016a9b8	YS__OBJ___OVR_post_exec	opus-helper	likely	E3 symbol YS::OBJ::_OVR_post_exec() (tier med); class/body checked against neighbours
+0016b040	YS__OBJ__get_wish_dir	opus-helper	likely	E3 symbol YS::OBJ::get_wish_dir() (tier sim-med); class/body checked against neighbours
+0016b070	YS__OBJ__set_xyzrot	opus-helper	likely	E3 symbol YS::OBJ::set_xyzrot(kn::FVector const&) (tier med); class/body checked against neighbours
+0016b478	YS__OBJ__get_bone_pos	opus-helper	sure	E3 symbol YS::OBJ::get_bone_pos(int, float) (tier sim-rerun-high); class/body checked against neighbours
+0016b518	YS__OBJ__get_bone_matrix_weapon	opus-helper	likely	E3 symbol YS::OBJ::get_bone_matrix_weapon(int, kn::FMatrix&) (tier sim-low); class/body checked against neighbours
+0016b5b8	YS__OBJ___OVR_leave_req	opus-helper	likely	E3 symbol YS::OBJ::_OVR_leave_req() (tier med); class/body checked against neighbours
+0016be98	YS__OBJ__get_center_pos	opus-helper	sure	E3 symbol YS::OBJ::get_center_pos() (tier sim-rerun-high); class/body checked against neighbours
+0016bf38	YS__OBJ___OVR_set_unit_data	opus-helper	likely	E3 symbol YS::OBJ::_OVR_set_unit_data(YS::UNIT_GROUP*, YS::UNIT_DATA_OBJ const*) (tier sim-med); class/body checked against neighbours
+0016c060	YS__OBJ__get_face	opus-helper	likely	E3 symbol YS::OBJ::get_face(void**, void**) (tier med); class/body checked against neighbours
+0016c460	YS__OBJ__get_jump_height_2	opus-helper	likely	E3 symbol YS::OBJ::get_jump_height(int&) (tier med); class/body checked against neighbours
+0016c508	YS__OBJ__get_subjective_camera_pos	opus-helper	likely	E3 symbol YS::OBJ::get_subjective_camera_pos() (tier sim-low); class/body checked against neighbours
+0016c568	YS__OBJ__stop	opus-helper	likely	E3 symbol YS::OBJ::stop(int, float) (tier med); class/body checked against neighbours
+0016c5a0	YS__OBJ__stop_end	opus-helper	likely	E3 symbol YS::OBJ::stop_end(int) (tier med); class/body checked against neighbours
+0016c640	YS__OBJ__StopEndAll	opus-helper	likely	E3 symbol YS::OBJ::StopEndAll(int) (tier med); class/body checked against neighbours
+0016c750	YS__VM__Init	opus-helper	likely	E3 symbol YS::VM::Init(ALLOCATOR*) (tier med); class/body checked against neighbours
+0016d640	YS__trap_vector_rotx	opus-helper	likely	E3 symbol YS::trap_vector_rotx(BD_VALUE*) (tier sim-sib-med); class/body checked against neighbours
+0016d8d0	YS__trap_vector_rot	opus-helper	likely	E3 symbol YS::trap_vector_rot(BD_VALUE*) (tier sim-sib-med); class/body checked against neighbours
+0016df28	YS__func_screen_whiteout	opus-helper	sure	E3 symbol YS::func_screen_whiteout(BD_VALUE*) (tier sim-sib-high); class/body checked against neighbours
+0016df70	YS__func_screen_whitein	opus-helper	sure	E3 symbol YS::func_screen_whitein(BD_VALUE*) (tier sim-sib-high); class/body checked against neighbours
+0016e000	YS__trap_screen_fadeout	opus-helper	sure	E3 symbol YS::trap_screen_fadeout(BD_VALUE*) (tier sim-sib-high); class/body checked against neighbours
+0016e048	YS__trap_screen_fadein	opus-helper	sure	E3 symbol YS::trap_screen_fadein(BD_VALUE*) (tier sim-sib-high); class/body checked against neighbours
+0016e500	YS__trap_effect_set_color	opus-helper	likely	E3 symbol YS::trap_effect_set_color(BD_VALUE*) (tier med); class/body checked against neighbours
+0016e8f8	YS__OBJENTRY__Load	opus-helper	likely	E3 symbol YS::OBJENTRY::Load() (tier med); class/body checked against neighbours
+0016f000	YS__OBJENTRY__Appear	opus-helper	likely	E3 symbol YS::OBJENTRY::Appear(unsigned int, kn::FVector const&, float) (tier med); class/body checked against neighbours
+0016f460	YS__OBJENTRY__is_exist_mset	opus-helper	likely	E3 symbol YS::OBJENTRY::is_exist_mset() const (tier sim-low); class/body checked against neighbours
+0016f6f8	YS__OBJENTRY__IsActor	opus-helper	likely	E3 symbol YS::OBJENTRY::IsActor(unsigned int) (tier med); class/body checked against neighbours
+0016f770	YS__OBJENTRY__AllocFriendPriority	opus-helper	likely	E3 symbol YS::OBJENTRY::AllocFriendPriority(unsigned int) (tier sim-rerun2-med); class/body checked against neighbours
+0016fda8	YS__CACHE_BUFF__HEADER__transfer	opus-helper	likely	E3 symbol YS::CACHE_BUFF::HEADER::transfer() (tier med); class/body checked against neighbours
+00170018	YS__CACHE_BUFF__HEADER__clear	opus-helper	likely	E3 symbol YS::CACHE_BUFF::HEADER::clear() (tier med); class/body checked against neighbours
+00170188	YS__CACHE_BUFF__Link	opus-helper	likely	E3 symbol YS::CACHE_BUFF::Link(YS::CACHE_BUFF::HEADER*) (tier med); class/body checked against neighbours
+00170240	YS__CACHE_BUFF__SearchByName	opus-helper	sure	E3 symbol YS::CACHE_BUFF::SearchByName(char const*, int) (tier sim-sib-high); class/body checked against neighbours
+00170530	YS__CACHE_BUFF__ReadRequestApdx	opus-helper	likely	E3 symbol YS::CACHE_BUFF::ReadRequestApdx(char const*, int, int, unsigned int) (tier sim-med); class/body checked against neighbours
+00170570	YS__CACHE_BUFF__ReadRequestPack	opus-helper	likely	E3 symbol YS::CACHE_BUFF::ReadRequestPack(char const*, char**, unsigned int) (tier sim-rerun-med); class/body checked against neighbours
+001705a8	YS__CACHE_BUFF__clearLink	opus-helper	likely	E3 symbol YS::CACHE_BUFF::clearLink() (tier med); class/body checked against neighbours
+00170670	YS__CACHE_BUFF__FlushCompaction	opus-helper	likely	E3 symbol YS::CACHE_BUFF::FlushCompaction() (tier sim-med); class/body checked against neighbours
+001709d0	YS__CACHE_BUFF__Destroy	opus-helper	likely	E3 symbol YS::CACHE_BUFF::Destroy(int) (tier sim-sib-med); class/body checked against neighbours
+00170b30	YS__CACHE_BUFF__FixAlloc	opus-helper	likely	E3 symbol YS::CACHE_BUFF::FixAlloc(unsigned int) (tier sim-low); class/body checked against neighbours
+00170c50	YS__CACHE_BUFF__IsFlushingList	opus-helper	likely	E3 symbol YS::CACHE_BUFF::IsFlushingList() (tier med); class/body checked against neighbours
+00170db0	YS__CACHE_BUFF__GetPriority	opus-helper	sure	E3 symbol YS::CACHE_BUFF::GetPriority(char const*) (tier sim-sib-high); class/body checked against neighbours
+00170dd0	YS__CACHE_BUFF__WaitFlush	opus-helper	likely	E3 symbol YS::CACHE_BUFF::WaitFlush(TASK*) (tier med); class/body checked against neighbours
+00170e80	YS__CACHE_BUFF__GetFreeSize	opus-helper	likely	E3 symbol YS::CACHE_BUFF::GetFreeSize() (tier med); class/body checked against neighbours
+00171268	YS__trap_sysobj_fadeout	opus-helper	likely	E3 symbol YS::trap_sysobj_fadeout(BD_VALUE*) (tier sim-sandwich); class/body checked against neighbours
+001712b0	YS__trap_sysobj_fadein	opus-helper	likely	E3 symbol YS::trap_sysobj_fadein(BD_VALUE*) (tier sim-sandwich); class/body checked against neighbours
+00171480	YS__trap_obj_reset_pos	opus-helper	sure	E3 symbol YS::trap_obj_reset_pos(BD_VALUE*) (tier sim-sib-high); class/body checked against neighbours
+00171640	YS__trap_obj_get_move_to_space_pos	opus-helper	likely	E3 symbol YS::trap_obj_get_move_to_space_pos(BD_VALUE*) (tier med); class/body checked against neighbours
+00171690	YS__trap_obj_move_to_space	opus-helper	likely	E3 symbol YS::trap_obj_move_to_space(BD_VALUE*) (tier med); class/body checked against neighbours
+00171848	YS__trap_obj_use_mp	opus-helper	likely	E3 symbol YS::trap_obj_use_mp(BD_VALUE*) (tier med); class/body checked against neighbours
+00171a40	YS__trap_obj_set_cannon_param	opus-helper	likely	E3 symbol YS::trap_obj_set_cannon_param(BD_VALUE*) (tier sim-sandwich); class/body checked against neighbours
+00171c60	YS__trap_obj_attach	opus-helper	likely	E3 symbol YS::trap_obj_attach(BD_VALUE*) (tier sim-med); class/body checked against neighbours
+00171fa8	YS__trap_obj_hook	opus-helper	likely	E3 symbol YS::trap_obj_hook(BD_VALUE*) (tier med); class/body checked against neighbours
+00172078	YS__trap_obj_set_parts_color	opus-helper	likely	E3 symbol YS::trap_obj_set_parts_color(BD_VALUE*) (tier sim-med); class/body checked against neighbours
+001727c8	YS__trap_obj_look_start_pos	opus-helper	likely	E3 symbol YS::trap_obj_look_start_pos(BD_VALUE*) (tier sim-med); class/body checked against neighbours
+00172830	YS__trap_obj_look_end	opus-helper	likely	E3 symbol YS::trap_obj_look_end(BD_VALUE*) (tier med); class/body checked against neighbours
+00172890	YS__trap_obj_get_path_movement	opus-helper	likely	E3 symbol YS::trap_obj_get_path_movement(BD_VALUE*) (tier sim-sandwich); class/body checked against neighbours
+00172928	YS__trap_obj_set_random_pos	opus-helper	likely	E3 symbol YS::trap_obj_set_random_pos(BD_VALUE*) (tier med); class/body checked against neighbours
+00172a10	YS__trap_obj_set_unit_arg	opus-helper	likely	E3 symbol YS::trap_obj_set_unit_arg(BD_VALUE*) (tier med); class/body checked against neighbours
+00172a80	YS__trap_obj_levelup_unit	opus-helper	likely	E3 symbol YS::trap_obj_levelup_unit(BD_VALUE*) (tier sim-med); class/body checked against neighbours
+00172e48	YS__trap_obj_get_medal	opus-helper	likely	E3 symbol YS::trap_obj_get_medal(BD_VALUE*) (tier sim-med); class/body checked against neighbours
+00172f00	YS__trap_act_table_add	opus-helper	likely	E3 symbol YS::trap_act_table_add(BD_VALUE*) (tier sim-med); class/body checked against neighbours
+00173348	YS__trap_bg_get_normal	opus-helper	likely	E3 symbol YS::trap_bg_get_normal(BD_VALUE*) (tier med); class/body checked against neighbours
+001733f8	YS__trap_bg_set_belt_conveyor_task	opus-helper	likely	E3 symbol YS::trap_bg_set_belt_conveyor_task(TASK*) (tier med); class/body checked against neighbours
+00173518	YS__trap_bg_set_uvscroll_speed	opus-helper	likely	E3 symbol YS::trap_bg_set_uvscroll_speed(BD_VALUE*) (tier sim-med); class/body checked against neighbours
+00173558	YS__trap_bg_get_random_pos	opus-helper	likely	E3 symbol YS::trap_bg_get_random_pos(BD_VALUE*) (tier med); class/body checked against neighbours
+001735b0	YS__trap_bg_get_random_pos_air	opus-helper	likely	E3 symbol YS::trap_bg_get_random_pos_air(BD_VALUE*) (tier med); class/body checked against neighbours
+00173808	YS__trap_obj_fly	opus-helper	likely	E3 symbol YS::trap_obj_fly(BD_VALUE*) (tier sim-med); class/body checked against neighbours
+001739b8	YS__trap_obj_get_wish_movement	opus-helper	likely	E3 symbol YS::trap_obj_get_wish_movement(BD_VALUE*) (tier sim-sib-med); class/body checked against neighbours
+00173e10	YS__trap_obj_move_request	opus-helper	likely	E3 symbol YS::trap_obj_move_request(BD_VALUE*) (tier sim-sandwich); class/body checked against neighbours
+00174060	YS__trap_signal_reserve_hp	opus-helper	likely	E3 symbol YS::trap_signal_reserve_hp(BD_VALUE*) (tier sim-sib-med); class/body checked against neighbours
+00174168	YS__trap_obj_set_movement	opus-helper	likely	E3 symbol YS::trap_obj_set_movement(BD_VALUE*) (tier sim-sandwich); class/body checked against neighbours
+00174290	YS__trap_player_lockon	opus-helper	likely	E3 symbol YS::trap_player_lockon(BD_VALUE*) (tier med); class/body checked against neighbours
+00174518	YS__trap_obj_check_step	opus-helper	likely	E3 symbol YS::trap_obj_check_step(BD_VALUE*) (tier med); class/body checked against neighbours
+00174728	YS__trap_obj_tex_fade_start	opus-helper	likely	E3 symbol YS::trap_obj_tex_fade_start(BD_VALUE*) (tier sim-sandwich); class/body checked against neighbours
+00174af8	YS__trap_light_set_color	opus-helper	likely	E3 symbol YS::trap_light_set_color(BD_VALUE*) (tier sim-med); class/body checked against neighbours
+00174b28	YS__trap_light_fadeout	opus-helper	likely	E3 symbol YS::trap_light_fadeout(BD_VALUE*) (tier sim-sib-med); class/body checked against neighbours
+00174b88	YS__trap_light_fadein	opus-helper	likely	E3 symbol YS::trap_light_fadein(BD_VALUE*) (tier sim-sib-med); class/body checked against neighbours
+00174d18	YS__trap_camera_begin_scope	opus-helper	likely	E3 symbol YS::trap_camera_begin_scope(BD_VALUE*) (tier sim-med); class/body checked against neighbours
+00174e10	YS__trap_camera_set_scope_target_pos	opus-helper	likely	E3 symbol YS::trap_camera_set_scope_target_pos(BD_VALUE*) (tier sim-sandwich); class/body checked against neighbours
+00174e38	YS__trap_camera_get_projection_pos	opus-helper	likely	E3 symbol YS::trap_camera_get_projection_pos(BD_VALUE*) (tier sim-med); class/body checked against neighbours
+001752e0	YS__trap_prize_vacuum_range_ca	opus-helper	likely	E3 symbol YS::trap_prize_vacuum_range_ca(BD_VALUE*) (tier med); class/body checked against neighbours
+00175480	YS__trap_picture_set_pos	opus-helper	likely	E3 symbol YS::trap_picture_set_pos(BD_VALUE*) (tier med); class/body checked against neighbours
+00175928	YS__PARTY___OVR_leave_req	opus-helper	likely	E3 symbol YS::PARTY::_OVR_leave_req() (tier med); class/body checked against neighbours
+001759f0	YS__PARTY___OVR_check_leave	opus-helper	likely	E3 symbol YS::PARTY::_OVR_check_leave() (tier sim-med); class/body checked against neighbours
+00175a70	YS__PARTY___OVR_leave	opus-helper	likely	E3 symbol YS::PARTY::_OVR_leave() (tier sim-med); class/body checked against neighbours
+00175bb8	YS__PARTY___OVR_is_wish_dir	opus-helper	likely	E3 symbol YS::PARTY::_OVR_is_wish_dir() (tier sim-low); class/body checked against neighbours
+001790c0	YS__PLAYER___OVR_ability_2	opus-helper	likely	E3 symbol YS::PLAYER::_OVR_ability() (tier sim-rerun-med); class/body checked against neighbours
+0017ee68	YS__MOTION__dtor	opus-helper	sure	E3 symbol YS::MOTION::~MOTION() (tier sim-high); between MOTION::start_id and start_blend
+00180448	YS__MOTION__walk_to_run	opus-helper	likely	E3 symbol YS::MOTION::walk_to_run(int, float, float) (tier sim-low); class/body checked against neighbours
+00180b10	YS__MOTION__play_se	opus-helper	likely	E3 symbol YS::MOTION::play_se(int) (tier sim-low); class/body checked against neighbours
+00182a78	YS__UNIT__EntryScript	opus-helper	likely	E3 symbol YS::UNIT::EntryScript(void*) (tier sim-sandwich); class/body checked against neighbours
+00183768	YS__OBJ__set_movement	opus-helper	likely	E3 symbol YS::OBJ::set_movement(kn::FVector const&, float) (tier sim-low); class/body checked against neighbours
+001846a0	YS__OBJ__move_request	opus-helper	likely	E3 symbol YS::OBJ::move_request(kn::FVector const&, float) (tier sim-low); class/body checked against neighbours
+001855a0	YS__OBJ__VTABLE_WEAPON__leave_req	opus-helper	sure	E3 symbol YS::OBJ::VTABLE<YS::WEAPON>::leave_req(YS::OBJ*) (tier sim-high); after WEAPON ctor
+00185890	YS__WEAPON_ENTRY__Get	opus-helper	likely	E3 symbol YS::WEAPON_ENTRY::Get(int, int) (tier sim-low); class/body checked against neighbours
+001863a8	YS__BTLOBJ__exec_damage_small	opus-helper	likely	E3 symbol YS::BTLOBJ::exec_damage_small(YS::DAMAGE*, float) (tier sim-low); class/body checked against neighbours
+001866a0	YS__BTLOBJ__exec_damage_small_tornado	opus-helper	likely	E3 symbol YS::BTLOBJ::exec_damage_small_tornado(YS::DAMAGE*, float) (tier sim-low); class/body checked against neighbours
+00186c58	YS__BTLOBJ__exec_damage_hitback	opus-helper	likely	E3 symbol YS::BTLOBJ::exec_damage_hitback(YS::DAMAGE*, float) (tier sim-low); class/body checked against neighbours
+0018aba0	YS__NPC__NPC	opus-helper	likely	E3 symbol YS::NPC::NPC(YS::OBJENTRY const*, int, kn::FVector const&, float) (tier sim-low); class/body checked against neighbours
+0018c240	YS__NPC__get_rtn_action	opus-helper	likely	E3 symbol YS::NPC::get_rtn_action() (tier sim-low); class/body checked against neighbours
+0018fee8	YS__trap_limit_effect_start_bind	opus-helper	likely	E3 symbol YS::trap_limit_effect_start_bind(BD_VALUE*) (tier sim-sandwich); class/body checked against neighbours
+001940a0	YS__OBJ__texanm_set	opus-helper	likely	E3 symbol YS::OBJ::texanm_set(int) (tier sim-sandwich); class/body checked against neighbours
+00196170	YS__VMCOMMON__Init	opus-helper	likely	E3 symbol YS::VMCOMMON::Init() (tier sim-low); class/body checked against neighbours
+00196300	YS__WORLDPOINT__SysInit	opus-helper	likely	E3 symbol YS::WORLDPOINT::SysInit() (tier sim-low); class/body checked against neighbours

@@ -14,7 +14,7 @@ struct Ctx { u16 id; QWord* obj; s32 found; };
 union PU { s32* p; u16 h; };
 union HU { u16 h; s32* p; };
 extern "C" {
-s32* func_00165ef0(s32*);
+s32* dk__ObjOcc__each(s32*);
 s32 dk__OctCollFile__isSmallMatrix(s32);
 void func_00141c18(s32, s32, s32, u32, s32);
 s32 dk__OctCollFile__intersectLine(s32, QWord*, QWord*, Ctx*, s32);
