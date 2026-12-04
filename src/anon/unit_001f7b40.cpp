@@ -38,7 +38,7 @@ extern f32 D_00354be0[] asm("D_00354be0");
 extern "C" s32 D_00352be4, D_00352be8, D_00352bec, D_00352bf0, D_00352bf8, D_00352bfc;
 extern u64 D_00352c18 asm("D_00352c18");
 void sceVu0ScaleVector(V1f7b40*, V1f7b40*, f32) asm("sceVu0ScaleVector");
-void func_001f7e90(Req1f7b40*) asm("func_001f7e90");
+void op_shape_draw(Req1f7b40*) asm("op_shape_draw");
 /*TARGET 001f7b40*/
 void pppKeMdlDttDraw(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c) asm("pppKeMdlDttDraw");
 void pppKeMdlDttDraw(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c)
@@ -109,7 +109,7 @@ void pppKeMdlDttDraw(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c)
     r.q0 = ((2048 - (D_00352be4 / 2)) << 4) | (((u64) (2048 - (D_00352be8 / 2))) << 36);
   }
   r.q40 = D_00352c18;
-  func_001f7e90(&r);
+  op_shape_draw(&r);
   D_01d9eaa8 += r.w24 - D_01d9eaa4;
   D_01d9eaa4 = r.w24;
   if ((e->b20 >= 4) && ((*((s32 **) (pos + 2))) != 0))
@@ -193,7 +193,7 @@ extern const u32 R_00370220[4] asm("D_00370220") __attribute__((aligned(4))) = {
  * Partial asm: the two VU0 blocks are hand-written in the original (setup: matrix/scale loads;
  * per triangle: transform, perspective divide, clip test, packet stores, optional vertex cache),
  * written here as asm volatile with C operands (no register pins). */
-void func_001f7e90(Req7e90* r) asm("func_001f7e90");
+void op_shape_draw(Req7e90* r) asm("op_shape_draw");
 /* 001f7e90 (partMng): draws a model's triangle lists as GS packets. Sets up TEX0/ALPHA/CLAMP
  * registers and the VU0 camera/matrix state, then for each triangle copies its 3 vertices and
  * colours to a scratch buffer and runs the VU0 projection/clip block; visible triangles are
@@ -201,7 +201,7 @@ void func_001f7e90(Req7e90* r) asm("func_001f7e90");
  * Partial asm: the two VU0 blocks are hand-written in the original (setup: matrix/scale loads;
  * per triangle: transform, perspective divide, clip test, packet stores, optional vertex cache),
  * written here as asm volatile with C operands (no register pins). */
-void func_001f7e90(Req7e90* r)
+void op_shape_draw(Req7e90* r)
 {
     Hdr7e90* h;
     Buf7e90* b;

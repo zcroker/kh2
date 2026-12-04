@@ -943,7 +943,7 @@ struct W93Act { W93Hdr* h; u8 pad[16]; f32 f20; u8 p2[8]; W93Vec pos; };
 void* ryj__PAX__start(u32, u32, s32, s32, s32, s32) asm("ryj__PAX__start");
 W93Vec* func_001dc5f8(void*) asm("func_001dc5f8");
 void YS__HITMARK__Add(void*) asm("YS__HITMARK__Add");
-void func_0018efe8(W93Hdr*) asm("func_0018efe8");
+void set_flag_80_when_ne2(W93Hdr*) asm("set_flag_80_when_ne2");
 void YS__ATTACK_WORK__draw_refmark(W93Act* a, u32 x, u32 y, W93Act* b) asm("YS__ATTACK_WORK__draw_refmark");
 void YS__ATTACK_WORK__draw_refmark(W93Act* a, u32 x, u32 y, W93Act* b)
 {
@@ -957,8 +957,8 @@ void YS__ATTACK_WORK__draw_refmark(W93Act* a, u32 x, u32 y, W93Act* b)
         *func_001dc5f8(r) = a->pos + d * a->f20;
         YS__HITMARK__Add(r);
     }
-    func_0018efe8(a->h);
-    func_0018efe8(b->h);
+    set_flag_80_when_ne2(a->h);
+    set_flag_80_when_ne2(b->h);
 }
 } // n0018e8f0
 
@@ -1171,10 +1171,10 @@ s32 YS__ATTACK__Strike(s32 a, s32 b, Tgt* t, QWord* v, u8 flag)
 
 // 0018ef68 (from src/anon/batch_w10.cpp)
 namespace n0018ef68 {
-void func_0016cc18(void*, void*, void*, void*, s32) asm("func_0016cc18");
+void YS__VM__syscallback(void*, void*, void*, void*, s32) asm("YS__VM__syscallback");
 void func_0018ef68(u8* p, void* a, void* b) asm("func_0018ef68");
 void func_0018ef68(u8* p, void* a, void* b) {
-    func_0016cc18(*(void**)p, *(void**)(p + 4), a, b, 0);
+    YS__VM__syscallback(*(void**)p, *(void**)(p + 4), a, b, 0);
 }
 } // n0018ef68
 
@@ -1192,8 +1192,8 @@ void YS__ATTACK__Replace(s32 key, s32 val) {
 
 // 0018efe8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0018efe8 {
-void func_0018efe8(u32 a0) asm("func_0018efe8");
-void func_0018efe8(u32 a0) {
+void set_flag_80_when_ne2(u32 a0) asm("set_flag_80_when_ne2");
+void set_flag_80_when_ne2(u32 a0) {
     if (((YsAttack*)a0)->info->field_13 == (u8)2u) return;
     u32 t7 = ((YsAttack*)a0)->flags;
     t7 = (u32)(t7 | 0x80u);

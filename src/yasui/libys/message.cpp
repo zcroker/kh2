@@ -65,7 +65,7 @@ u32 func_001708f8(char*, s32);
 void func_00170950(void*);
 void* YS__DATABUFF__ReadBar(const char*);
 s32 YS__FONT__get_width(MsgFont*, s32);       // glyph width
-s32 func_001aae90(u8);
+s32 get_byte_from_global(u8);
 s32 YS__FONT__get_space_width(MsgFont*);
 u32 __fixunssfsi(f32);
 void* memcpy(void*, const void*, u32);
@@ -264,7 +264,7 @@ u8* func_00192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
                 YS__MESSAGE__STYLE__reset(st);
                 break;
             case 9: {
-                out->w += func_001aae90(p[1]);
+                out->w += get_byte_from_global(p[1]);
                 u32 h = __fixunssfsi((f32)font->height * st->scale);
                 out->h = h < out->h ? out->h : h;
                 break;
@@ -313,7 +313,7 @@ u8* to_192528(u8* p, MsgFont* font, MsgStyle* st, MsgSize* out) {
     return func_00192528(p, font, st, out);
 }
 
-void func_00192818(u8* p, MsgFont* font, MsgStyle st, MsgSize* out) {
+void YS__MESSAGE___get_page_size(u8* p, MsgFont* font, MsgStyle st, MsgSize* out) {
     to_192528(p, font, &st, out);
 }
 

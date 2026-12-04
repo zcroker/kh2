@@ -9,7 +9,7 @@ struct RyjLaserSlot {
     u8 pad_0x0[0x20];
     u8 field_20[0x10];     // 0x20 address returned by entry64_by_field32_b
     u8 field_30[0xc];      // 0x30 address returned by entry64_by_field32
-    u32 field_3c;          // 0x3c cleared by func_001e0dc8; byte 0 read by func_001e0fe8
+    u32 field_3c;          // 0x3c cleared by clear_entry_field60; byte 0 read by func_001e0fe8
 };
 
 // ryj::LASER (48 bytes, RyjXLaserMng::lasers[nlasers]).

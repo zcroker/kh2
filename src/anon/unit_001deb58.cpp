@@ -67,7 +67,7 @@ struct O1deb58
   NU1deb58 n;
   u32 f92;
 };
-N1deb58 *func_001e0188(s32) asm("func_001e0188");
+N1deb58 *pax_heap_alloc_3(s32) asm("pax_heap_alloc_3");
 /*TARGET 001deb58*/
 void func_001deb58(O1deb58 *o, u32 a, u32 b, f32 f, D1deb58 *d) asm("func_001deb58");
 void func_001deb58(O1deb58 *o, u32 a, u32 b, f32 f, D1deb58 *d)
@@ -80,7 +80,7 @@ void func_001deb58(O1deb58 *o, u32 a, u32 b, f32 f, D1deb58 *d)
   o->f76 = 0;
   (&o->n)->u = 0;
   o->f72 = d->f48;
-  n = func_001e0188(40);
+  n = pax_heap_alloc_3(40);
   n->h2 = 0;
   o->n.p = n;
   n->h0 = d->h52;
@@ -157,7 +157,7 @@ struct O1dec78
   NU1dec78 n;
   u32 f92;
 };
-N1dec78 *func_001e0188(s32) asm("func_001e0188");
+N1dec78 *pax_heap_alloc_3(s32) asm("pax_heap_alloc_3");
 /*TARGET 001dec78*/
 void ryj__PAX__MANAGER__MANAGER_2(O1dec78 *o, u32 a, u32 b, f32 f, D1dec78 *d) asm("ryj__PAX__MANAGER__MANAGER_2");
 void ryj__PAX__MANAGER__MANAGER_2(O1dec78 *o, u32 a, u32 b, f32 f, D1dec78 *d)
@@ -172,7 +172,7 @@ void ryj__PAX__MANAGER__MANAGER_2(O1dec78 *o, u32 a, u32 b, f32 f, D1dec78 *d)
   o->f76 = 0;
   (&o->n)->u = 0;
   o->f72 = d->f48;
-  n = func_001e0188(40);
+  n = pax_heap_alloc_3(40);
   new_var = d->c;
   n->h2 = 0;
   o->n.p = n;
@@ -206,10 +206,10 @@ struct NoTail { ~NoTail() {} };
 // delete[]-free object with a 2-element 16-byte-aligned member array (empty dtors)
 struct W41Inner { u32 w[4]; ~W41Inner() {} } __attribute__((aligned(16)));
 struct W41Outer { u8 pad[32]; W41Inner arr[2]; ~W41Outer() {} };
-void operator delete(void*) asm("func_001e0158");
+void operator delete(void*) asm("pax_heap_free_1");
 // 001dbcd0: moved to src/anon/unit_001dbbe0.cpp
 
-void func_001e01b8(void*) asm("func_001e01b8");
+void pax_heap_free_2(void*) asm("pax_heap_free_2");
 struct W41Own { u8 pad[0x58]; W41Outer* obj; u32 flags; };
 /*TARGET 001ded98*/
 void ryj__PAX__MANAGER__dtor_delete(W41Own* p) asm("ryj__PAX__MANAGER__dtor_delete");
@@ -218,7 +218,7 @@ void ryj__PAX__MANAGER__dtor_delete(W41Own* p) {
     if (p->flags & 4) {
         delete p->obj;
     } else if (p->flags & 8) {
-        func_001e01b8(p->obj);
+        pax_heap_free_2(p->obj);
     }
 }
 }  // namespace n001ded98
@@ -230,8 +230,8 @@ namespace n001dee10 {
 // 001dee10: release the attached object
 struct NoTail { ~NoTail() {} };
 struct E16 { u8 d[16]; ~E16() {} } __attribute__((aligned(16)));
-struct Odee { u8 pad[32]; E16 e[2]; static void operator delete(void* p) asm("func_001e0158"); };
-void func_001e01b8(void*) asm("func_001e01b8");
+struct Odee { u8 pad[32]; E16 e[2]; static void operator delete(void* p) asm("pax_heap_free_1"); };
+void pax_heap_free_2(void*) asm("pax_heap_free_2");
 /*TARGET 001dee10*/
 void func_001dee10(u8* p) asm("func_001dee10");
 void func_001dee10(u8* p)
@@ -239,7 +239,7 @@ void func_001dee10(u8* p)
     NoTail keep_frame; // forces jal instead of a sibling call
     u32 fl = *(u32*)(p + 92);
     if (fl & 4) delete *(Odee**)(p + 88);
-    else if (fl & 8) func_001e01b8(*(void**)(p + 88));
+    else if (fl & 8) pax_heap_free_2(*(void**)(p + 88));
 }
 }  // namespace n001dee10
 
@@ -620,12 +620,12 @@ struct O1df670 {
 extern s32 D_00352b50 asm("D_00352b50");
 s32 YS__OBJ__is_exist(Model1df670*) asm("YS__OBJ__is_exist");
 s32 YS__OBJ__is_stop(Model1df670*) asm("YS__OBJ__is_stop");
-void func_001dc700(void*, s32) asm("func_001dc700");
+void set_flag_bit22(void*, s32) asm("set_flag_bit22");
 void func_001dcc30(void*) asm("func_001dcc30");
 void func_001dcc48(void*) asm("func_001dcc48");
 void YS__OBJ__get_bone_matrix(Model1df670*, u16, W1df670Mtx*) asm("YS__OBJ__get_bone_matrix");
 W1df670Vec YS__OBJ__get_bone_pos(Model1df670*, u16, f32) asm("YS__OBJ__get_bone_pos");
-W1df670Mtx func_0023ec48(Model1df670*, u16) asm("func_0023ec48");
+W1df670Mtx Tz__DrawObj__GetBoneMatrix(Model1df670*, u16) asm("Tz__DrawObj__GetBoneMatrix");
 void kn__ModelObj__getPartMatrix(void*, u16, W1df670Mtx*) asm("kn__ModelObj__getPartMatrix");
 /*TARGET 001df670*/
 void ryj__PAX__MANAGER__get_obj_data(O1df670* o) asm("ryj__PAX__MANAGER__get_obj_data");
@@ -635,10 +635,10 @@ void ryj__PAX__MANAGER__get_obj_data(O1df670* o)
     case 1:
         if (!YS__OBJ__is_exist(o->model)) {
             o->flags |= 0x10;
-            func_001dc700(o->h, 0);
+            set_flag_bit22(o->h, 0);
             return;
         }
-        func_001dc700(o->h, YS__OBJ__is_stop(o->model));
+        set_flag_bit22(o->h, YS__OBJ__is_stop(o->model));
         if (o->model->f268 & 0x80) func_001dcc30(o->h);
         else func_001dcc48(o->h);
         YS__OBJ__get_bone_matrix(o->model, o->def->node, &o->mtx);
@@ -679,7 +679,7 @@ void ryj__PAX__MANAGER__get_obj_data(O1df670* o)
         break;
     }
     case 3:
-        o->mtx = func_0023ec48(o->model, o->def->node);
+        o->mtx = Tz__DrawObj__GetBoneMatrix(o->model, o->def->node);
         break;
     }
 }
@@ -947,10 +947,10 @@ extern void** D_01d9e340 asm("D_01d9e340");
 /*TARGET 001e0128*/
 // 0x001dc7e8: definition moved into src/anon/unit_001dbfd8.cpp
 
-void* func_001e0128(void* a) asm("func_001e0128");
+void* pax_heap_alloc_2(void* a) asm("pax_heap_alloc_2");
 // 0x001dc7e8: definition moved into src/anon/unit_001dbfd8.cpp
 
-void* func_001e0128(void* a) {
+void* pax_heap_alloc_2(void* a) {
     void** o = D_01d9e340;
     return (*(void* (**)(void*, void*, s32))*o)(o, a, 0);
 }
@@ -964,8 +964,8 @@ extern void (*D_0035e380[])(void) asm("D_0035e380");
 
 typedef void (*VFnP)(void*, void*);
 /*TARGET 001e0158*/
-void func_001e0158(void* a) asm("func_001e0158");
-void func_001e0158(void* a) {
+void pax_heap_free_1(void* a) asm("pax_heap_free_1");
+void pax_heap_free_1(void* a) {
     u8* o = D_01d9e340;
     (*(VFnP*)(*(u8**)o + 4))(o, a);
 }
@@ -979,8 +979,8 @@ namespace n001e0188 {
 struct VObj { void** vt; };
 extern VObj* D_01d9e340 asm("D_01d9e340");
 /*TARGET 001e0188*/
-u32 func_001e0188(u32 a) asm("func_001e0188");
-u32 func_001e0188(u32 a) {
+u32 pax_heap_alloc_3(u32 a) asm("pax_heap_alloc_3");
+u32 pax_heap_alloc_3(u32 a) {
     VObj* o = D_01d9e340;
     return ((u32 (*)(VObj*, u32, u32))o->vt[0])(o, a, 0);
 }
@@ -991,8 +991,8 @@ namespace n001e01b8 {
 extern u32 D_01d9e340 asm("D_01d9e340");
 struct VObj { void** vtbl; };
 /*TARGET 001e01b8*/
-void func_001e01b8(u32 a0) asm("func_001e01b8");
-void func_001e01b8(u32 a0) {
+void pax_heap_free_2(u32 a0) asm("pax_heap_free_2");
+void pax_heap_free_2(u32 a0) {
     VObj* o = (VObj*)D_01d9e340;
     ((void (*)(VObj*, u32))o->vtbl[1])(o, a0);
 }
@@ -1070,10 +1070,10 @@ extern u32 D_00352b54 asm("D_00352b54");
 /*TARGET 001e02f8*/
 // 0x001dc9e0: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001e02f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e02f8jjjj");
+void store_global_object(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19store_global_objectjjjj");
 // 0x001dc9e0: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001e02f8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void store_global_object(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -1100,7 +1100,7 @@ void func_001e0310(u32 a) {
 
 // 001e0328 (was src/anon/tiny_wrappers_imp.cpp)
 namespace n001e0328 {
-u32 func_001e02f8(u32, u32, u32, u32) asm("_Z13func_001e02f8jjjj");
+u32 store_global_object(u32, u32, u32, u32) asm("_Z19store_global_objectjjjj");
 /*TARGET 001e0328*/
 // 0x001d6d88: definition moved into src/anon/unit_001d68e0.cpp
 
@@ -1110,7 +1110,7 @@ u32 func_001e0328(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e0328jjjj");
 u32 func_001e0328(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r4 = SR_00352b54;
-    return func_001e02f8(r4, r5, r6, r7);
+    return store_global_object(r4, r5, r6, r7);
 }
 }  // namespace n001e0328
 

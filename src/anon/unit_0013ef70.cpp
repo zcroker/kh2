@@ -131,7 +131,7 @@ L1:
 
 // ---- 0013f0d0 from src/anon/batch_w50.cpp
 namespace n0013f0d0 {
-s32 func_001991a8(s32, s32) asm("func_001991a8");
+s32 YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void func_0013f030(void) asm("func_0013f030");
 void func_0013f048(void) asm("func_0013f048");
 extern u32 D_00348704 asm("D_00348704");
@@ -141,7 +141,7 @@ void func_0013f3d0(void) asm("func_0013f3d0");
 void func_0013f4d8(void) asm("func_0013f4d8");
 void func_0013f0d0(void) asm("func_0013f0d0");
 void func_0013f0d0(void) {
-    if (func_001991a8(0, 0)) {
+    if (YS__SIGNAL__Call(0, 0)) {
         func_0013f030();
         func_0013f048();
         return;
@@ -160,12 +160,12 @@ namespace n0013f160 {
 void func_0013f030(void) asm("func_0013f030");
 void func_0013f048(void) asm("func_0013f048");
 void* func_0014aba8(void) asm("func_0014aba8");
-void func_0014aa80(void*, s32, s32) asm("func_0014aa80");
+void dk__Fade__fadeIn(void*, s32, s32) asm("dk__Fade__fadeIn");
 void jumpeffect_outclear(void) asm("_ZN2dk10JumpEffect8outClearEv");
 void jumpeffect_outclear(void) {
     func_0013f030();
     func_0013f048();
-    func_0014aa80(func_0014aba8(), 1, 0);
+    dk__Fade__fadeIn(func_0014aba8(), 1, 0);
 }
 }  // namespace n0013f160
 
@@ -174,8 +174,8 @@ namespace n0013f198 {
 u32 TASK__kill(...) asm("TASK__kill");
 u32 func_0013f020(...) asm("func_0013f020");
 u32 func_0014aba8(...) asm("func_0014aba8");
-void func_0013f198(u32 a0) asm("_Z13func_0013f198j");
-void func_0013f198(u32 a0) {
+void dk__FadeBlackJumpEffect__jumpEffectOut_task(u32 a0) asm("_Z43dk__FadeBlackJumpEffect__jumpEffectOut_taskj");
+void dk__FadeBlackJumpEffect__jumpEffectOut_task(u32 a0) {
     u32 s0 = a0;
     u32 r2 = func_0014aba8();
     u32 t7 = *(u32*)((u32)r2 + (s32)(252));
@@ -214,7 +214,7 @@ u32 dk__JumpEffect__out(void) {
     u32 v0 = func_00102c80();
     u32 a0 = *(u32*)(v0 + 4);
     u32 a2 = 0x00040000;
-    u32 a3 = (u32)&func_0013f198;
+    u32 a3 = (u32)&dk__FadeBlackJumpEffect__jumpEffectOut_task;
     func_00102788(a0, 0, a2 | 0x93E0, a3);
     v0 = func_0014aba8();
     return func_0014aa58(v0, 15, 0);
@@ -232,7 +232,7 @@ u32 dk__JumpEffect__in(void) {
     u32 a3 = (u32)&func_0013f1e8;
     func_00102788(a0, 1, a2 | 0x93E0, a3);
     v0 = func_0014aba8();
-    return func_0014aa80(v0, 15, 0);
+    return dk__Fade__fadeIn(v0, 15, 0);
 }
 }  // namespace n0013f288
 
@@ -295,7 +295,7 @@ u32 func_0013f3d0(void) {
     u32 a3 = (u32)&func_0013f330;
     func_00102788(a0, 1, a2 | 0x93E0, a3);
     v0 = func_0014aba8();
-    return func_0014aa80(v0, 15, 1);
+    return dk__Fade__fadeIn(v0, 15, 1);
 }
 }  // namespace n0013f3d0
 

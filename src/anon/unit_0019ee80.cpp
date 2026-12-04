@@ -26,8 +26,8 @@
 // ---- 0019ee80 from src/anon/tiny_auto80_solver.cpp (rewritten without volatile: under -g gcc fills the delay slot itself)
 namespace n0019ee80 {
 extern u8 D_0032de28[] asm("D_0032de28");
-void func_0019ee80(s32 a, u32 b) asm("_Z13func_0019ee80jjjjjjjj");
-void func_0019ee80(s32 a, u32 b) {
+void set_bit_in_table(s32 a, u32 b) asm("_Z16set_bit_in_tablejjjjjjjj");
+void set_bit_in_table(s32 a, u32 b) {
     u8* p = D_0032de28 + a * 8;
     p += (b >> 5) * 4;
     *(u32*)p |= 1 << (b & 31);
@@ -372,8 +372,8 @@ void RECOM_FLAG::clear() {
 
 // ---- 0019f5a8 from src/anon/auto200_999.cpp
 namespace n0019f5a8 {
-u32 func_0019f5a8(u32 a0) asm("_Z13func_0019f5a8j");
-u32 func_0019f5a8(u32 a0) {
+u32 find_empty_entry12(u32 a0) asm("_Z18find_empty_entry12j");
+u32 find_empty_entry12(u32 a0) {
     u32 end = a0 + 96;
     u32 ret = a0;
     do {
@@ -412,7 +412,7 @@ void func_0019f610(u32 a0, u32 a1, u32 a2) {
 
     v0 = find_entry12_pair(s0);
     if (v0 == 0) {
-        v0 = func_0019f5a8(s0);
+        v0 = find_empty_entry12(s0);
     }
     *(u32 *)(v0 + 0) = s1;
     *(u32 *)(v0 + 4) = s2;
@@ -431,7 +431,7 @@ void func_0019f670(u32 a0, u32 a1, u32 a2) {
 
     v0 = find_entry12_pair(s0);
     if (v0 == 0) {
-        v0 = func_0019f5a8(s0);
+        v0 = find_empty_entry12(s0);
     }
     *(u32 *)(v0 + 0) = s1;
     *(u32 *)(v0 + 4) = s2;
@@ -453,8 +453,8 @@ void func_0019f6c8(void) {
 
 // ---- 0019f6f0 from src/anon/tiny_auto80_queue.cpp
 namespace n0019f6f0 {
-u32 func_0019f6f0(u32 a0, u32 a1, u32 a2) asm("_Z13func_0019f6f0jjj");
-u32 func_0019f6f0(u32 a0, u32 a1, u32 a2) {
+u32 has_entry12_flag_set(u32 a0, u32 a1, u32 a2) asm("_Z20has_entry12_flag_setjjj");
+u32 has_entry12_flag_set(u32 a0, u32 a1, u32 a2) {
     u32 t5 = 0xffffffffu;
     u32 t6 = (u32)((s32)a0 + (96));
     do {
@@ -481,8 +481,8 @@ struct E19f740 {
     s32 b;
     u8 c;
 };
-s32 func_0019f740(E19f740* e, u32 a, s32 b) asm("func_0019f740");
-s32 func_0019f740(E19f740* e, u32 a, s32 b) {
+s32 has_entry12_flag_clear(E19f740* e, u32 a, s32 b) asm("has_entry12_flag_clear");
+s32 has_entry12_flag_clear(E19f740* e, u32 a, s32 b) {
     s32 m = -1;
     E19f740* end = e + 8;
     for (; (s32)e < (s32)end; e++) {

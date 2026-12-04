@@ -345,7 +345,7 @@ extern u8* D_0035f634__83558 asm("D_0035f634");
 Pad53* func_00167f18(s32) asm("func_00167f18");
 s32 func_00287cd0(void) asm("func_00287cd0");
 void Tz__ItemPicDraw__ChkLoadEntry(void) asm("Tz__ItemPicDraw__ChkLoadEntry");
-s32 func_002b1660(void) asm("func_002b1660");
+s32 check_global_blocks(void) asm("check_global_blocks");
 u16* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 // list_entry_by_index_checked
 void YS__ITEM__Get(u16, s32, s32) asm("YS__ITEM__Get");
@@ -372,7 +372,7 @@ void Tz__JmPuzzle__CtrlItemGet(void)
     s32 st = func_00287cd0();
     Tz__ItemPicDraw__ChkLoadEntry();
     if (st == 2) {
-        if (func_002b1660()) return;
+        if (check_global_blocks()) return;
         YS__ITEM__Get(*Tz__JmPuzzle__GetImageInfo(-1), 100, 0);
         u8* o = D_0035f634__83558 + 22468;
         *(u32*)(o + 408) = func_00192048__83558(func_002b1aa0());
@@ -408,8 +408,8 @@ u8 func_00281be0(void) asm("func_00281be0");
 // The empty-destructor local keeps the final call from becoming a tail call.
 struct NoTail { ~NoTail() {} };
 /*TARGET 002b1660*/
-void func_002b1660(void) asm("func_002b1660");
-void func_002b1660(void) {
+void check_global_blocks(void) asm("check_global_blocks");
+void check_global_blocks(void) {
     NoTail g;
     if (func_00139d78((u32)(D_0035f634 + 21624))) return;
     if (func_00139d78((u32)(D_0035f634 + 22904))) return;

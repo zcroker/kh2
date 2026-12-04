@@ -18,8 +18,8 @@ struct Vq {
 struct M1c7148 { Vq a, b; };
 extern M1c7148 D_01d498d0 asm("D_01d498d0");
 void dk__Octree__collisionToMap(M1c7148*) asm("dk__Octree__collisionToMap");
-void func_001c7148(u8* p) asm("func_001c7148");
-void func_001c7148(u8* p) {
+void collision_to_map_from_obj(u8* p) asm("collision_to_map_from_obj");
+void collision_to_map_from_obj(u8* p) {
     M1c7148* m = &D_01d498d0;
     m->a = *(Vq*)p;
     m->a.y += *(f32*)(*(u8**)(p + 76) + 4);
@@ -87,13 +87,13 @@ static inline void w1972_vzero(W1972Vq* v) {
     asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(v) : "memory");
 }
 
-void func_001c7148(W1972Ent*) asm("func_001c7148");
+void collision_to_map_from_obj(W1972Ent*) asm("collision_to_map_from_obj");
 void sound_create_se_at_pos(s32, W1972Ent*) asm("sound_create_se_at_pos");
 f32 fabsf(f32) asm("fabsf");
 
 void func_001c71f8(W1972Ent* o, f32 k) asm("func_001c71f8");
 void func_001c71f8(W1972Ent* o, f32 k) {
-    func_001c7148(o);
+    collision_to_map_from_obj(o);
     f32 vy = o->vel.y;
     if (0.0f <= vy && !(D_01d498d0.flags & (1ULL << 32))) {
         if (5.0f < vy) {
@@ -145,7 +145,7 @@ u32 func_001c7420(u32 a0, u32 a1, u32 a2, u32 a3) {
 // Fade-in alpha while timer < 12, otherwise tick a countdown and call a hook.
 namespace n001c7440 {
 struct VObj { void** vt; };
-void func_001c7148(void*) asm("func_001c7148");
+void collision_to_map_from_obj(void*) asm("collision_to_map_from_obj");
 void func_001c71b8(void*) asm("func_001c71b8");
 void func_001c7420(void) asm("func_001c7420");
 extern u64 D_01d49940 asm("D_01d49940");
@@ -160,7 +160,7 @@ void func_001c7440(u8* self, u8 flag)
     } else {
         if (flag) {
             if (--self[69] == 0) {
-                func_001c7148(self);
+                collision_to_map_from_obj(self);
                 if (D_01d49940 & (1ULL << 32)) *(u32*)(self + 16) = (u32)func_001c7420;
                 self[69] = 30;
             }

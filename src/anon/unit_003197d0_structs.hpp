@@ -134,7 +134,7 @@ U3197D0_CHECK(DkWidget4f0, a9c0, 2496);
 
 #endif
 
-// Object cleared by func_00319930 (word arrays cleared in loops, then two words).
+// Object cleared by clear_20words_blocks (word arrays cleared in loops, then two words).
 struct Clear319930 {
     u32 a0[20];
     u32 a50[3];
@@ -145,7 +145,7 @@ struct Clear319930 {
 };
 U3197D0_CHECK(Clear319930, field_c8, 0xc8);
 
-// Object cleared by func_003199d0.
+// Object cleared by clear_fields_and_blocks.
 struct Clear3199d0 {
     u32 field_0;
     u32 field_4;

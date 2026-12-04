@@ -102,7 +102,7 @@ struct Task2edb38 {
 };
 U2ECDB0_CHECK(Task2edb38, field_30, 0x30);
 
-// object walked by func_002edca0 (YS__OBJ__Each)
+// object walked by Ts__OBJATTACH__Replace (YS__OBJ__Each)
 struct Obj2edca0 {
     u8 pad_0x0[0x570];
     u32 field_570;            // 0x570 (compared with the key)

@@ -98,7 +98,7 @@ struct U1d4f40Status {
 };
 U1D4F40_CHECK(U1d4f40Status, flags_14, 0x14);
 
-// Record read by func_001d5460: byte at 0x8 compared with 0x1e.
+// Record read by is_byte8_eq30: byte at 0x8 compared with 0x1e.
 struct U1d4f40Kind {
     u8 pad_0x0[0x8];
     u8 kind;                  // 0x8

@@ -56,7 +56,7 @@ void Tz__JmCollection__Exit(void) asm("Tz__JmCollection__Exit");
 void Tz__JmDic__Exit(void) asm("Tz__JmDic__Exit");
 void Tz__JmAnsem__Exit(void) asm("Tz__JmAnsem__Exit");
 void Tz__JmDiagram__Exit(void) asm("Tz__JmDiagram__Exit");
-void func_002a4d48(void) asm("func_002a4d48");
+void Tz__JmBattle__Exit(void) asm("Tz__JmBattle__Exit");
 void func_002a6970(void) asm("func_002a6970");
 void func_002a76d8(void) asm("func_002a76d8");
 void Tz__JmQuest__Exit(void) asm("Tz__JmQuest__Exit");
@@ -88,7 +88,7 @@ void func_00274460(void) {
     Tz__JmDic__Exit();
     Tz__JmAnsem__Exit();
     Tz__JmDiagram__Exit();
-    func_002a4d48();
+    Tz__JmBattle__Exit();
     func_002a6970();
     func_002a76d8();
     Tz__JmQuest__Exit();
@@ -205,7 +205,7 @@ void Tz__JmReport__FadeOutAll(void) asm("Tz__JmReport__FadeOutAll");
 void Tz__JmStory__FadeOutAll(void) asm("Tz__JmStory__FadeOutAll");
 void Tz__JmAlbum__FadeOutAll(void) asm("Tz__JmAlbum__FadeOutAll");
 void Tz__JmCollection__FadeOutAll(void) asm("Tz__JmCollection__FadeOutAll");
-void func_0029aa30(void) asm("func_0029aa30");
+void Tz__JmDic__FadeOutAll(void) asm("Tz__JmDic__FadeOutAll");
 void Tz__JmAnsem__FadeOutAll(void) asm("Tz__JmAnsem__FadeOutAll");
 void func_002a0780(void) asm("func_002a0780");
 void Tz__JmTreasure__FadeOutAll(void) asm("Tz__JmTreasure__FadeOutAll");
@@ -234,7 +234,7 @@ void Tz__Jiminy__FadeOutAll(void) {
     Tz__JmStory__FadeOutAll();
     Tz__JmAlbum__FadeOutAll();
     Tz__JmCollection__FadeOutAll();
-    func_0029aa30();
+    Tz__JmDic__FadeOutAll();
     Tz__JmAnsem__FadeOutAll();
     func_002a0780();
     Tz__JmTreasure__FadeOutAll();
@@ -1133,8 +1133,8 @@ s32 func_00139d78(void*) asm("func_00139d78");
 extern u8* D_0035f20c asm("D_0035f20c");
 u32 func_00192048(s32) asm("func_00192048");
 /*TARGET 00275e68*/
-void func_00275e68(s32 a) asm("func_00275e68");
-void func_00275e68(s32 a) {
+void jm_set_part_message(s32 a) asm("jm_set_part_message");
+void jm_set_part_message(s32 a) {
     func_00139d78(D_0035f20c + 872);
     if (a < 0) *(u32*)(D_0035f20c + 1280) = 0;
     else { u8* o = D_0035f20c + 872; *(u32*)(o + 408) = func_00192048(a); }
@@ -1699,10 +1699,10 @@ extern u8* D_0035f21c asm("D_0035f21c");
 s32 func_00139d78(u8*) asm("func_00139d78");
 s32 func_00276a90(void) asm("func_00276a90");
 s32 func_00276b90(void) asm("func_00276b90");
-s32 func_00276888(void) asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 /*TARGET 00276888*/
-s32 func_00276888(void) asm("func_00276888");
-s32 func_00276888(void) {
+s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
+s32 Tz__Jiminy__isExistSeqTbl(void) {
     s32 r = 0, i;
     if (func_00139d78(D_0035f21c)) r = 1;
     if (r) return r;

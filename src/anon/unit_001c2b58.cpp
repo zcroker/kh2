@@ -531,8 +531,8 @@ u32 func_001c3850(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001c3888 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001c3888 {
 extern u8 D_0032fcb8 asm("D_0032fcb8");
-u32 func_001c3888(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c3888jjjj");
-u32 func_001c3888(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 test_bit_by_halfword(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20test_bit_by_halfwordjjjj");
+u32 test_bit_by_halfword(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r12, r13, r14, r15;
     r14 = (u32)(*(u16*)((u32)r4 + (s32)(0)));
     r15 = (u32)&D_0032fcb8;

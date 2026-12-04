@@ -41,12 +41,12 @@ u32 func_0017eb98(void* p) {
 
 // 0017ebc8 (src/anon/tiny_auto80_fptr4.cpp)
 namespace g3 {
-u32 func_001a9780(u32, u32, u32, u32) asm("func_001a9780");
+u32 get_flag_bit0(u32, u32, u32, u32) asm("get_flag_bit0");
 
 u32 YS__MOTIONSET__is_raw(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = *(u32*)((u32)r4 + (s32)(0));
-    u32 (*fp_call4_001a9780)(u32, u32, u32, u32) = func_001a9780;
+    u32 (*fp_call4_001a9780)(u32, u32, u32, u32) = get_flag_bit0;
     r2 = fp_call4_001a9780(r4, r5, r6, r7);
     return r2;
 }
@@ -110,7 +110,7 @@ extern "C" u32 YS__MOTION__id_to_num(...) asm("YS__MOTION__id_to_num");
 extern "C" u32 func_0017ec28(...) asm("func_0017ec28");
 extern "C" u32 func_001a97b8(...) asm("func_001a97b8");
 
-void func_0017ec30(u32 a0) {
+void YS__MOTION__hook(u32 a0) {
     u32 s0 = a0;
     u32 v0 = YS__MOTION__id_to_num(a0);
     v0 = func_001a97b8((u32)YS_MOTION(s0)->mset, v0);
@@ -796,7 +796,7 @@ void func_0017f268(W1638Motion*, s32, f32, f32) asm("func_0017f268");
 void W1638_identity(W1638Mtx*) asm("_Z20fmatrix_set_identityPv");
 W1638Mtx& W1638_rotateY(W1638Mtx*, f32) asm("_ZN2kn7FMatrix7rotateYEf");
 u32 W1638_get_allocator(void) asm("_ZN4AREA12GetAllocatorEv");
-u32 W1638_copy_pose(u32, u32) asm("_Z13func_00127a88Pv");
+u32 W1638_copy_pose(u32, u32) asm("_Z34kn__Motion__duplicateMotionContextPv");
 void W1638_matrix_swap(u32) asm("_ZN2kn8ModelObj10matrixSwapEv");
 
 // ---- 0017f620: advance the motion by dt: hold/loop handling, end of clip, next queued request, triggers.
@@ -959,7 +959,7 @@ void func_0017fef0(W1638Motion*, f32) asm("func_0017fef0");
 void W1638_identity(W1638Mtx*) asm("_Z20fmatrix_set_identityPv");
 W1638Mtx& W1638_rotateY(W1638Mtx*, f32) asm("_ZN2kn7FMatrix7rotateYEf");
 u32 W1638_get_allocator(void) asm("_ZN4AREA12GetAllocatorEv");
-u32 W1638_copy_pose(u32, u32) asm("_Z13func_00127a88Pv");
+u32 W1638_copy_pose(u32, u32) asm("_Z34kn__Motion__duplicateMotionContextPv");
 void W1638_matrix_swap(u32) asm("_ZN2kn8ModelObj10matrixSwapEv");
 void YS__MOTION__dtor(W1638Motion*) asm("YS__MOTION__dtor");
 void func_0017fff8(W1638Motion*) asm("func_0017fff8");
@@ -969,7 +969,7 @@ void func_00124b10(u32, W1638Mtx*) asm("func_00124b10");
 u32 YS__LOOKAT__make_to_face(u8*) asm("YS__LOOKAT__make_to_face");
 void func_0011c4e8(u32, u8*, W1638Anim*, u32, W1638Node*, u32, f32) asm("func_0011c4e8");
 void func_00180b98(W1638Motion*) asm("func_00180b98");
-void func_00180e28(W1638Motion*) asm("func_00180e28");
+void YS__MOTION__exec_effect(W1638Motion*) asm("YS__MOTION__exec_effect");
 
 void YS__MOTION__exec(W1638Motion* m) {
     u32 model = YS_PARTY(m->obj)->field_670;
@@ -1002,7 +1002,7 @@ void YS__MOTION__exec(W1638Motion* m) {
     m->prev = m->pos;
     m->fb7 = 1;
     func_00180b98(m);
-    func_00180e28(m);
+    YS__MOTION__exec_effect(m);
     if (m->fb13) {
         m->fb13 = 0;
         m->fb12 = 1;
@@ -1059,7 +1059,7 @@ void YS__MOTION__calc(Obj1941* self, s32 a) {
 // 0017fd20 (src/anon/tiny_more.cpp)
 namespace g28 {
 
-u32 func_0017fd20(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = (u32)(YS_MOTION(a0)->cur + (-56)); return (v < (u32)18); }
+u32 YS__MOTION__is_magic_exec(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = (u32)(YS_MOTION(a0)->cur + (-56)); return (v < (u32)18); }
 }  // namespace g28
 
 // 0017fd30 YS::MOTION::sync (src/yasui/libys/motion.cpp)

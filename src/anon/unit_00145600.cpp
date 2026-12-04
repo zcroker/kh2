@@ -623,8 +623,8 @@ s32 dk__OctDrawFile__occlusionCulling(Tree146*, Vq81*) asm("dk__OctDrawFile__occ
 void array_push_short(Tree146*, u32, s16) asm("array_push_short");
 void func_001461f0(Tree146*, Node146*) asm("func_001461f0");
 /*TARGET 00146390*/
-void func_00146390(Tree146* t, s32 idx, u32 arg) asm("func_00146390");
-void func_00146390(Tree146* t, s32 idx, u32 arg) {
+void dk__OctDrawFile__collectVisibleNodes(Tree146* t, s32 idx, u32 arg) asm("dk__OctDrawFile__collectVisibleNodes");
+void dk__OctDrawFile__collectVisibleNodes(Tree146* t, s32 idx, u32 arg) {
     Node146* n = &t->nodes[idx];
     if (dk__OctDrawFile__occlusionCulling(t, &n->v) == 1) return;
     s32 j;
@@ -636,7 +636,7 @@ void func_00146390(Tree146* t, s32 idx, u32 arg) {
     func_001461f0(t, n);
     for (j = 0; j < 8; j++) {
         if (n->child[j] == -1) break;
-        func_00146390(t, n->child[j], arg);
+        dk__OctDrawFile__collectVisibleNodes(t, n->child[j], arg);
     }
 }
 }  // namespace n00146390
@@ -647,7 +647,7 @@ struct Node14 { s16 child[8]; u8 box[24]; s16 first; s16 end; u8 pad[4]; };
 struct Item14 { u8 on; u8 pad[3]; u8 box[24]; };
 struct Tree14 { u8 pad[4]; Node14* nodes; Item14* items; u8 pad2[484]; u8 view[1]; };
 s32 func_00146730(void*, void*) asm("func_00146730");
-void func_00146390(Tree14*, s32, void*) asm("func_00146390");
+void dk__OctDrawFile__collectVisibleNodes(Tree14*, s32, void*) asm("dk__OctDrawFile__collectVisibleNodes");
 s32 dk__OctDrawFile__occlusionCulling(Tree14*, void*) asm("dk__OctDrawFile__occlusionCulling");
 void array_push_short(Tree14*, void*, s16) asm("array_push_short");
 void func_00146128(Tree14*, void*, s16) asm("func_00146128");
@@ -661,7 +661,7 @@ void dk__OctDrawFile__drawTree(Tree14* t, s32 idx, void* arg)
     Node14* n = &t->nodes[idx];
     switch (func_00146730(t->view, n->box)) {
     case 1:
-        func_00146390(t, idx, arg);
+        dk__OctDrawFile__collectVisibleNodes(t, idx, arg);
         return;
     case 0:
         return;

@@ -16,7 +16,7 @@ struct MenuObjSlot {
     u32 field_74;        // 0x074 object with vtable (slot 7 returns f32)
     u32 field_78;        // 0x078 kna from SetAction (first action)
     u32 field_7c;        // 0x07c kna from SetAction (second action)
-    f32 mtx[16];         // 0x080 matrix multiplied in func_0023ec48
+    f32 mtx[16];         // 0x080 matrix multiplied in Tz__DrawObj__GetBoneMatrix
     u8 pad_0xc0[0x64];
     u32 field_124;       // 0x124 third arg of YS::OBJDATA::get_kna
     u32 field_128;       // 0x128

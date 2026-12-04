@@ -157,7 +157,7 @@ namespace n00168d08 {
 struct W1831Ent { u8 hdr[16]; u16 type; u16 flags; u32 pad; u8* ptr; u32 size; };
 struct W1831Blk { u32 f0; s32 count; W1831Blk* base; u32 fc; };
 void kn__modelShift(u8*) asm("kn__modelShift");
-void func_00131f48(u8*) asm("func_00131f48");
+void chunk_tree_rebase(u8*) asm("chunk_tree_rebase");
 void func_0013a8b8(u8*) asm("func_0013a8b8");
 void ryj__EFFECT_DATA__Shift(u8*) asm("ryj__EFFECT_DATA__Shift");
 void func_00127dc8(u8*) asm("func_00127dc8");
@@ -187,7 +187,7 @@ void bar_rebase(W1831Blk* b, u8* x) {
             kn__modelShift(p);
             break;
         case 7:
-            func_00131f48(p);
+            chunk_tree_rebase(p);
             func_0013a8b8(p);
             break;
         case 8:
@@ -336,7 +336,7 @@ void func_00198b88(void) asm("func_00198b88");
 void func_001aebf0(Area169*) asm("func_001aebf0");
 void func_001947a0(void) asm("func_001947a0");
 void YS__AREADATA__InitSet(void*) asm("YS__AREADATA__InitSet");
-void func_001a89f0(void) asm("func_001a89f0");
+void YS__MEMBER__TABLE__InitArea_2(void) asm("YS__MEMBER__TABLE__InitArea_2");
 void YS__EVENT__Init(void) asm("YS__EVENT__Init");
 void YS__TREASURE__Init(void) asm("YS__TREASURE__Init");
 void YS__MUTEX__Init(void) asm("YS__MUTEX__Init");
@@ -362,7 +362,7 @@ void YS__AreaInit(u32 a) {
     func_001aebf0(ar);
     func_001947a0();
     YS__AREADATA__InitSet(ar->f4);
-    func_001a89f0();
+    YS__MEMBER__TABLE__InitArea_2();
     YS__EVENT__Init();
     YS__TREASURE__Init();
     YS__MUTEX__Init();

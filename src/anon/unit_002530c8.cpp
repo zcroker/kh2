@@ -76,7 +76,7 @@ Ent253* func_00253330(u32) asm("func_00253330");
 s32 func_00103550(void) asm("func_00103550");
 s32 func_00103b38(void) asm("func_00103b38");
 u8 MENU__isPauseMenu(s32) asm("MENU__isPauseMenu");
-s32 func_00103560(void) asm("func_00103560");
+s32 MENU__getReserveType(void) asm("MENU__getReserveType");
 void func_00103500(s32) asm("func_00103500");
 s32 func_00253380(u32) asm("func_00253380");
 void func_00253538(s32) asm("func_00253538");
@@ -95,7 +95,7 @@ void Tz__CampMenu__Start(u32 a0, u32 a1, u32 a2, u32 a3) {
         if (MENU__isPauseMenu(cur) && !MENU__isPauseMenu(e->id)) {
             func_00103500(e->id);
         } else if (!MENU__isPauseMenu(e->id)) {
-            if (func_00103560() == -1) func_00103500(e->id);
+            if (MENU__getReserveType() == -1) func_00103500(e->id);
         } else if (MENU__isPauseMenu(cur)) {
             u32 v = MENU__isPauseMenu(e->id);
             if (e->id == 50 && (u8)(v & 1)) func_00103500(e->id);

@@ -104,7 +104,7 @@ f32 kn__Friend__getFRand(void) asm("kn__Friend__getFRand");
 f32 kn__FriendPersonality__getHopRatio(Who10ff08*) asm("kn__FriendPersonality__getHopRatio");
 s32 kn__FriendPersonality__getHopParamNum(Who10ff08*) asm("kn__FriendPersonality__getHopParamNum");
 Pt10ff08* kn__FriendPersonality__getHopParam(Who10ff08*, s32) asm("kn__FriendPersonality__getHopParam");
-void func_0010c9f8(Cam10ff08*, f32, f32, f32, f32, f32) asm("func_0010c9f8");
+void kn__Friend__startHop(Cam10ff08*, f32, f32, f32, f32, f32) asm("kn__Friend__startHop");
 void func_0010ef28(Cam10ff08*, Ent10ff08*) asm("func_0010ef28");
 void func_0010eed8(Cam10ff08*, Ent10ff08*, s32) asm("func_0010eed8");
 void func_00110630(Cam10ff08*) asm("func_00110630");
@@ -150,7 +150,7 @@ void kn__Friend__battleAction(Cam10ff08* c)
         cnt = kn__FriendPersonality__getHopParamNum(c->who);
         if (cnt > 0) {
             Pt10ff08* v = kn__FriendPersonality__getHopParam(c->who, func_0010f648(cnt));
-            func_0010c9f8(c, v->x, v->y, v->z, v->w, v->r);
+            kn__Friend__startHop(c, v->x, v->y, v->z, v->w, v->r);
             c->count = 0;
             func_0010eed8(c, 0, 0);
             return;

@@ -639,7 +639,7 @@ KeThBP_Update:
 	and	$15,$16,$14
 	bnez	$15,.L00221b9c
 	lw	$15,224($29)
-	jal	func_00221f98
+	jal	pop_free_node
 	lw	$4,72($15)
 	beqz	$2,.L00221d68
 	move	$16,$2

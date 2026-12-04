@@ -170,12 +170,12 @@ void YS__WEAPON__locus(u8* p)
 namespace r6 {
 typedef void (*VFn)(void*);
 typedef void (*VFn1)(void*, void*);
-void func_0016a2e0(void*) asm("func_0016a2e0");
+void YS__OBJ__destroy(void*) asm("YS__OBJ__destroy");
 
 void YS__WEAPON__force_destroy(void* p) {
     (*(VFn*)(*(u8**)p + 68))(p);
     (*(VFn*)(*(u8**)p + 40))(p);
-    func_0016a2e0(p);
+    YS__OBJ__destroy(p);
 }
 }  // namespace r6
 

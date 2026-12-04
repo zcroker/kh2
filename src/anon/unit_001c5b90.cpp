@@ -195,8 +195,8 @@ s32 func_001c5f38(u8* p) {
 
 // ---- 001c5f78 from src/anon/tiny_more.cpp
 namespace n001c5f78 {
-u32 func_001c5f78(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_001c5f78jjjj");
-u32 func_001c5f78(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 p = *(u32*)((u32)a0 + (92)); u32 v = *(u32*)((u32)p + (4)); v ^= 0x5bdu; return (v < 1u); }
+u32 is_field92_kind_5bd(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z19is_field92_kind_5bdjjjj");
+u32 is_field92_kind_5bd(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 p = *(u32*)((u32)a0 + (92)); u32 v = *(u32*)((u32)p + (4)); v ^= 0x5bdu; return (v < 1u); }
 }  // namespace n001c5f78
 
 // ---- 001c5f90 from src/anon/batch_w277.cpp
@@ -235,7 +235,7 @@ extern QWord D_00352a60 asm("D_00352a60");
 extern QWord D_01d49870 asm("D_01d49870");
 void YS__CROWDOBJ__LeaveSomebody(void) asm("YS__CROWDOBJ__LeaveSomebody");
 s32 func_00197920(void) asm("func_00197920");
-s32 func_001c5f78(void) asm("func_001c5f78");
+s32 is_field92_kind_5bd(void) asm("is_field92_kind_5bd");
 void* YS__OBJ__Each(void*) asm("YS__OBJ__Each");
 s32 func_0016a020(void*) asm("func_0016a020");
 s32 YS__CROWDEFFECT__appear_obj(void*, QWord*) asm("YS__CROWDEFFECT__appear_obj");
@@ -247,7 +247,7 @@ s32 YS__CROWD_M_EX760__AppearObj(Ob* o) {
     if (1000 - D_01d498b0 < 300) {
         o->x58 = 1000;
         YS__CROWDOBJ__LeaveSomebody();
-    } else if (func_001c5f78()) {
+    } else if (is_field92_kind_5bd()) {
         s32 cnt = 0;
         while ((ret = YS__OBJ__Each(ret)) != 0) {
             if (func_0016a020(ret) == 1469) {
@@ -315,7 +315,7 @@ s32 func_001c5f38(N*) asm("func_001c5f38");
 s32 YS__CROWD_M_EX760__CheckAttack(N*) asm("YS__CROWD_M_EX760__CheckAttack");
 s32 func_001c5c08(N*) asm("_Z13func_001c5c08Pv");
 s32 YS__CROWD_M_EX760__AppearObj(N*) asm("YS__CROWD_M_EX760__AppearObj");
-void func_001c6748(N*) asm("func_001c6748");
+void crowd_set_action_appear(N*) asm("crowd_set_action_appear");
 void func_001c6400(N*, const V*) asm("func_001c6400");
 void YS__CROWDOBJ__LeaveSomebody(void) asm("YS__CROWDOBJ__LeaveSomebody");
 extern u32 D_0035169c[] asm("D_0035169c");
@@ -336,10 +336,10 @@ void func_001c6108(N* o) {
         v.y = 0.0f;
         f32 dist = v.normalize();
         if (dist < 700.0f) {
-            if (YS__CROWD_M_EX760__AppearObj(o)) { func_001c6748(o); return; }
+            if (YS__CROWD_M_EX760__AppearObj(o)) { crowd_set_action_appear(o); return; }
             if (dist < 400.0f) {
                 YS__CROWDOBJ__LeaveSomebody();
-                if (YS__CROWD_M_EX760__AppearObj(o)) { func_001c6748(o); return; }
+                if (YS__CROWD_M_EX760__AppearObj(o)) { crowd_set_action_appear(o); return; }
                 {
                     V t = v * -1.0f;
                     func_001c6400(o, &t);
@@ -376,7 +376,7 @@ struct P { QW pos; u8 pad[0x40-16]; QW vel; };
 union FU { f32 f; u8 c; };
 extern FU D_00349e10 asm("D_00349e10");
 s32 func_001c5f38(P*) asm("func_001c5f38");
-void func_001c6748(P*) asm("func_001c6748");
+void crowd_set_action_appear(P*) asm("crowd_set_action_appear");
 static inline void Scale(QW* d, QW* a, f32 s) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
                  : : "r"(d), "r"(a), "f"(s) : "$8", "memory");
@@ -396,7 +396,7 @@ void func_001c6320(P* s) {
         s->pos.f[3] = 1.0f;
         if (s->vel.f[3] < 4.0f) ((u8*)s)[21] = (s32)(s->vel.f[3] * 0.25f * 128.0f);
     } else {
-        func_001c6748(s);
+        crowd_set_action_appear(s);
     }
 }
 }  // namespace n001c6320
@@ -548,8 +548,8 @@ void YS__CROWD_M_EX760__ActionAppear(N1c6460* n)
 // ---- 001c6748 from src/anon/batch_w5.cpp
 namespace n001c6748 {
 void YS__CROWD_M_EX760__ActionAppear(void) asm("YS__CROWD_M_EX760__ActionAppear");
-void func_001c6748(u8* p) asm("func_001c6748");
-void func_001c6748(u8* p) {
+void crowd_set_action_appear(u8* p) asm("crowd_set_action_appear");
+void crowd_set_action_appear(u8* p) {
     p[0x50] = 2;
     *(void (**)(void))(p + 0x54) = YS__CROWD_M_EX760__ActionAppear;
 }
@@ -599,7 +599,7 @@ namespace n001c6850 {
 u32 func_001c5f38(void*) asm("func_001c5f38");
 void func_001c6760(void*) asm("func_001c6760");
 u32 YS__CROWDEFFECT__is_culling(void*) asm("YS__CROWDEFFECT__is_culling");
-void func_001c6748(void*) asm("func_001c6748");
+void crowd_set_action_appear(void*) asm("crowd_set_action_appear");
 struct T1c6 { u8 p[4]; f32 f4; u8 p2[13]; u8 b21; u8 p3[30]; f32 f52; u8 p4[20]; f32 f76; u8 b80; };
 void func_001c6850(T1c6* t) asm("func_001c6850");
 void func_001c6850(T1c6* t) {
@@ -614,7 +614,7 @@ void func_001c6850(T1c6* t) {
         t->b80--;
         return;
     }
-    if (YS__CROWDEFFECT__is_culling(t)) func_001c6748(t);
+    if (YS__CROWDEFFECT__is_culling(t)) crowd_set_action_appear(t);
 }
 }  // namespace n001c6850
 
@@ -644,7 +644,7 @@ static inline QW vscale(const QW& a, f32 k) {
     return r;
 }
 struct Act { u8 p0[0x40]; QW vel; u8 p50; u8 p51[3]; void (*fn)(Act*); };
-s32 func_001c5f78(Act*, QW*) asm("func_001c5f78");
+s32 is_field92_kind_5bd(Act*, QW*) asm("is_field92_kind_5bd");
 s32 YS__ENEMYPARAM__Get(s32) asm("YS__ENEMYPARAM__Get");
 void YS__PIERROT__AddExp(s32, s32, Act*) asm("YS__PIERROT__AddExp");
 void YS__SAVERAM_BATTLE__inc_kill_count(void*, s32) asm("YS__SAVERAM_BATTLE__inc_kill_count");
@@ -660,7 +660,7 @@ void YS__CROWD_M_EX760___Blow(Act* a, QW* v) asm("YS__CROWD_M_EX760___Blow");
 void YS__CROWD_M_EX760___Blow(Act* a, QW* v) {
     s32 id;
     s32 r = 0;
-    if (func_001c5f78(a, v) != 0) {
+    if (is_field92_kind_5bd(a, v) != 0) {
         id = 0x405;
         if (D_00351674 > 0) r = YS__ENEMYPARAM__Get(D_0036df78[D_00351674 - 1]);
     } else {

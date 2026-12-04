@@ -51,12 +51,12 @@ extern "C" {
 
 void sys_table_set_evtp(u8* d) { D_01d5ba0c = d; }
 
-u8 func_001d30c0(u32 a) {
+u8 event_table_bsearch(u32 a) {
     u8* d = D_01d5ba0c;
     return func_002fd248_u8(a, d + 8, *(u32*)(d + 4), 8, &D_003216a8);
 }
 
-void func_001d30f8(u32* p, u32 a, u32 b) {
+void store_pair(u32* p, u32 a, u32 b) {
     p[0] = a;
     p[1] = b;
 }

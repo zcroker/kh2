@@ -16,7 +16,7 @@ extern u8 D_003503e0[];
 extern u8 D_00350e48[];
 extern u8 D_0032f054;
 extern StdGlobal34e948* D_0034e948;
-void func_00169398(void*, u32, u32*, s32, s32);
+void YS__OBJ__OBJ(void*, u32, u32*, s32, s32);
 void* bar_find_nth(s32, s32, s32);
 u8* bar_find_named(void*, s32, s32, s32);  // find_entry16_by_half_word
 s32 obj_get_payload(s32);
@@ -28,7 +28,7 @@ void ryj__PAX__init(void*, s32);
 s32 func_00180cd0(u8*);
 s32 func_001805a8(u8*, u32);
 void YS__MOTION__start_2(u8*, u32, f32, f32);
-void func_00169f98(u8*);
+void YS__OBJ___OVR_initialize(u8*);
 void func_00180ce0(u8*);
 void ryj__PAX__kill_all(u8*);
 void ryj__PAX__ensure(u8*);
@@ -55,7 +55,7 @@ s32 bitset_test_after_count(u8*, u32);  // test_bit_addressable
 void YS__COLLISION_FLAG__enable(u8*, u32);
 
 void func_00197fe0(u8* o, u32* a, u32 b, u32 c) {
-    func_00169398(o, *a | 0x40000000, a, b, c);
+    YS__OBJ__OBJ(o, *a | 0x40000000, a, b, c);
     *(void**)o = &D_00350388;
     ((StdObj*)o)->flags_588 |= 0x20;
 }
@@ -90,7 +90,7 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
     u8* p = (u8*)this;
     u8* s0 = p + 0x9BC;
     StdObjRes* s2 = &((StdObj*)p)->res;
-    func_00169398(p, *a1, a1, a2, a3);
+    YS__OBJ__OBJ(p, *a1, a1, a2, a3);
     *(s32*)&((StdObj*)p)->se_bank = 0;
     ((StdObj*)p)->voice = 0;
     ((StdObj*)p)->vt = (u32)D_003503e0;
@@ -146,7 +146,7 @@ void YS__STDOBJ___OVR_initialize(u8* p) {
     u8* q = ((StdObj*)p)->motion;
     if (func_00180cd0(q) && func_001805a8(q, 0))
         YS__MOTION__start_2(q, 0, 0.0f, 0.0f);
-    func_00169f98(p);
+    YS__OBJ___OVR_initialize(p);
 }
 
 s32 YS__STDOBJ___OVR__destroy(u8* s0) {

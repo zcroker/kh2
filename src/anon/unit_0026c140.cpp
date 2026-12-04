@@ -44,7 +44,7 @@ void func_0023e9c8(O26c*, s32, void*) asm("func_0023e9c8");
 s32 func_0026d8c0(s32) asm("func_0026d8c0");
 s32 func_00281538(s32, s32) asm("func_00281538");
 s32 Tz__MenuObj__isActive(O26c*, s32) asm("Tz__MenuObj__isActive");
-s32 func_002811e0(s32, s32) asm("func_002811e0");
+s32 party_info_entry_field4(s32, s32) asm("party_info_entry_field4");
 s32 func_00281238(s32, s32) asm("func_00281238");
 void func_0023e858(f32, O26c*, s32) asm("func_0023e858");
 void func_0023e8b8(f32, O26c*, s32) asm("func_0023e8b8");
@@ -86,7 +86,7 @@ void Tz__CmParty__SetupPartyObj(void) {
             if (!func_00281538(D_0035f010, id)) flag = 1;
             continue;
         }
-        if (i != 0 && func_002811e0(D_0035f010, id) == 3) c = 15;
+        if (i != 0 && party_info_entry_field4(D_0035f010, id) == 3) c = 15;
         o->vt->draw(o, id, func_00281238(D_0035f010, id) | 0x20000000, 0x8b, 2, 0, 0x8a);
         func_0023e858(-100.0f, o, id);
         func_0023e8b8(0.0f, o, id);

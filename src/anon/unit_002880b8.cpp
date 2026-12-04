@@ -181,7 +181,7 @@ u32 func_00288400(u32 a0) {
     }
 
     if (func_00287db0() != 0) {
-        func_00287ad0();
+        reset_globals_chain();
     }
 
     D_0035f328 = 1;
@@ -447,7 +447,7 @@ s32 MenuBasic::GetMenuId() {
 
 // 002888f8 (was src/anon/batch_w83.cpp)
 namespace n002888f8 {
-void func_00288c58(void*, s16) asm("func_00288c58");
+void select_alloc_tables(void*, s16) asm("select_alloc_tables");
 void func_00288f48(void*, s32, s32, s32, s32) asm("func_00288f48");
 void func_0028af18(void*, s32) asm("func_0028af18");
 void func_0028b1b0(void*, s32) asm("func_0028b1b0");
@@ -470,7 +470,7 @@ void func_002888f8(Grid* g, s32 n, u8 kind) {
     g->b37 = 0;
     g->b38 = 0;
     g->b39 = 0;
-    func_00288c58(g, n);
+    select_alloc_tables(g, n);
     func_00288f48(g, 16, 32, 0, 0);
     for (s32 i = 0; i < g->h16; i++) {
         for (s32 j = 0; j < 4; j++) {
@@ -486,7 +486,7 @@ void func_002888f8(Grid* g, s32 n, u8 kind) {
 
 // 002889f0 (was src/anon/batch_w84.cpp)
 namespace n002889f0 {
-void func_00288c58(void*, s16) asm("func_00288c58");
+void select_alloc_tables(void*, s16) asm("select_alloc_tables");
 void func_00288f48(void*, s32, s32, s32, s32) asm("func_00288f48");
 void func_0028af18(void*, s32) asm("func_0028af18");
 void func_0028b1b0(void*, s32) asm("func_0028b1b0");
@@ -517,7 +517,7 @@ void func_002889f0(Tbl* p, s32 n, u8 c) {
     p->c37 = 0;
     p->c38 = 0;
     p->c39 = 0;
-    func_00288c58(p, n);
+    select_alloc_tables(p, n);
     func_00288f48(p, 16, 32, 0, 0);
     for (s32 i = 0; i < p->n; i++) {
         for (s32 j = 0; j < 4; j++) {

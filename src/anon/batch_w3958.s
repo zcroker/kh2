@@ -1,7 +1,7 @@
 # Whole-function assembly (last step of the README match ladder, w3958 2026-11-11).
 # Transcribed from the retail disassembly; calls and globals with a func_/D_ symbol are referenced
 # through it. Replace with C/C++ after 100%.
-#   func_001f1978: partMng trail/ribbon strip draw (GS packet setup on scratchpad 0x70000000/0x70002000,
+#   drawShipoly: partMng trail/ribbon strip draw (GS packet setup on scratchpad 0x70000000/0x70002000,
 #     blend jump table, per-segment VU0 lerp of vertex pairs, func_001f4640 projection, z fade, u/v scroll).
 #     Closest C: ~/re/kh2/tmp.w3958/best_001f1978.c (= best/001f1978_w3851_nsa.c, _nsa, ~235 lines off):
 #     step/ucur/fade values kept in stack slots via mfc1/sw (ours keeps them in FPRs), 2.0f hoisted, scheduling.
@@ -13,10 +13,10 @@
 	.set nomacro
 	.section .text.func_001f1978,"ax",@progbits
 	.align 2
-	.globl func_001f1978
-	.type func_001f1978, @function
-	.ent func_001f1978
-func_001f1978:
+	.globl drawShipoly
+	.type drawShipoly, @function
+	.ent drawShipoly
+drawShipoly:
 	addiu	$29,$29,-304
 	lui	$13,0x3f80
 	sd	$16,176($29)
@@ -71,7 +71,7 @@ func_001f1978:
 	addiu	$5,$29,96
 	addiu	$6,$29,100
 	addiu	$7,$29,104
-	jal	func_001f1870
+	jal	get_st_2
 	addiu	$8,$29,108
 	lbu	$15,161($22)
 	bnez	$15,.L001f24e4
@@ -865,5 +865,5 @@ func_001f1978:
 .L001f25c4:
 	b	.L001f1a38
 	move	$17,$0
-	.end func_001f1978
-	.size func_001f1978, 3156
+	.end drawShipoly
+	.size drawShipoly, 3156

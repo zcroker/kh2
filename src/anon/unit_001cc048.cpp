@@ -41,7 +41,7 @@ s32 c1cc220_00186ce8(O1cc220*) asm("_Z28YS__BTLOBJ__is_damage_motionjjjj");
 s32 YS__BTLOBJ__is_reflect_motion(O1cc220*);
 s32 YS__PRIZEEFFECT__can_get(void*, O1cc220*, f32, f32);
 void YS__PRIZEEFFECT__get(void*, O1cc220*, s32);
-s32 func_001991a8(s32, s32);
+s32 YS__SIGNAL__Call(s32, s32);
 void func_001c71f8(u8*, f32);
 s32 func_001cc358(void);
 
@@ -147,7 +147,7 @@ s32 func_001cc310(O1cc220* o, void* b)
 {
     YS__PRIZEEFFECT__get(b, o, 0);
     (*(s32*)((u8*)o + 0xac8))++;
-    return func_001991a8(0x11, 0);
+    return YS__SIGNAL__Call(0x11, 0);
 }
 
 // The prize's per-frame callback (set by PRIZE_CA::Appear).

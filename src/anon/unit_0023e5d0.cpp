@@ -417,8 +417,8 @@ void Tz__MenuObj__SetSyncPos(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0023ebe0 (was src/anon/tiny_leaf.cpp)
 namespace n0023ebe0 {
 /*TARGET 0023ebe0*/
-void func_0023ebe0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023ebe0jjjj");
-void func_0023ebe0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void Tz__MenuObj__SwapObj(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20Tz__MenuObj__SwapObjjjjj");
+void Tz__MenuObj__SwapObj(u32 a0, u32 a1, u32 a2, u32 a3) {
     Tz::MenuObjLayout* o = (Tz::MenuObjLayout*)a0;
     u8 r12 = o->field_b60[a2];
     u8 r11 = o->slot_idx[a1];
@@ -460,8 +460,8 @@ namespace n0023ec48 {
 /* ---- 0023ec48: out = obj->mtx(+128) * m (VU0) ---- */
 void kn__ModelObj__getPartMatrix(u32, u32, f32*) asm("kn__ModelObj__getPartMatrix");
 /*TARGET 0023ec48*/
-f32* func_0023ec48(f32* out, u8* obj, u32 a2) asm("func_0023ec48");
-f32* func_0023ec48(f32* out, u8* obj, u32 a2) {
+f32* Tz__DrawObj__GetBoneMatrix(f32* out, u8* obj, u32 a2) asm("Tz__DrawObj__GetBoneMatrix");
+f32* Tz__DrawObj__GetBoneMatrix(f32* out, u8* obj, u32 a2) {
     f32 m[16] __attribute__((aligned(16)));
     u8* w = (u8*)((Tz::MenuObjSlot*)obj)->mtx;
     kn__ModelObj__getPartMatrix(((Tz::MenuObjSlot*)obj)->model, a2, m);
@@ -484,8 +484,8 @@ extern u8  D_0035eb80 asm("D_0035eb80");
 extern u8  D_0035eb81 asm("D_0035eb81");
 void pad_push_button_map(...) asm("pad_push_button_map");
 /*TARGET 0023ed00*/
-void func_0023ed00() asm("_Z13func_0023ed00v");
-void func_0023ed00() {
+void Tz__MenuPad__Push() asm("_Z17Tz__MenuPad__Pushv");
+void Tz__MenuPad__Push() {
     if (D_0035eb81 != 0) {
         pad_push_button_map();
         D_0035eb80 = 1;
@@ -826,11 +826,11 @@ void Tz__LayMsg__SetSeqNum(Snd23*, u32) asm("Tz__LayMsg__SetSeqNum");
 // copy_3halfwords_50
 u8* func_0023f1b0(u32) asm("func_0023f1b0");
 u32 YI__LAYOUT__SearchSequence(u8*, s16, s32) asm("YI__LAYOUT__SearchSequence");
-void func_0023f5b8(Snd23*, u32, u32) asm("func_0023f5b8");
+void Tz__LayMsg__setMsg_2(Snd23*, u32, u32) asm("Tz__LayMsg__setMsg_2");
 s32 func_0023aa58(u32) asm("func_0023aa58");
 void func_0023f6c0(Snd23*, s32) asm("func_0023f6c0");
 void func_0023f688(Snd23*, s32) asm("func_0023f688");
-void func_0023f740(Snd23*, u32) asm("func_0023f740");
+void entry_set_field68(Snd23*, u32) asm("entry_set_field68");
 void func_001395e8(Snd23*) asm("func_001395e8");
 void func_00139610(Snd23*) asm("func_00139610");
 void func_00139638(Snd23*) asm("func_00139638");
@@ -850,14 +850,14 @@ void Tz__LayMsg__create(Snd23* p, u32 a1, u32 bank, u32 a3, u32 t0, u32 t1, u32 
     p->cur = id;
     p->f36 = -1;
     p->f32_ = 0;
-    func_0023f5b8(p, t1, t2);
+    Tz__LayMsg__setMsg_2(p, t1, t2);
     p->color = 0x80e5e5e5;
     s32 n = func_0023aa58(p->voice);
     p->len = n > 0 ? n : 15;
     func_0023f6c0(p, 0);
     func_0023f688(p, 1);
     p->f68 = 0;
-    func_0023f740(p, func_0023aa78((u8*)p->voice));
+    entry_set_field68(p, func_0023aa78((u8*)p->voice));
     func_001395e8(p);
     func_00139610(p);
     func_00139638(p);
@@ -889,7 +889,7 @@ s32 func_00139d78(u32) asm("func_00139d78");
 u8* func_0023f1b0(u32) asm("func_0023f1b0");
 u32 YI__LAYOUT__SearchSequence(u8*, s16, s32) asm("YI__LAYOUT__SearchSequence");
 u32 func_0023aa78(u32) asm("func_0023aa78");
-void func_0023f740(LM*, u32) asm("func_0023f740");
+void entry_set_field68(LM*, u32) asm("entry_set_field68");
 void func_0023f340(LM* p) asm("func_0023f340");
 void func_0023f340(LM* p) {
     if (p->f36 < 0 && p->f32_ == 0) return;
@@ -904,7 +904,7 @@ void func_0023f340(LM* p) {
         if (id == p->ids[i]) {
             u32 m = YI__LAYOUT__SearchSequence(func_0023f1b0(p->bank), p->sel[i], 0);
             p->voice = m;
-            func_0023f740(p, func_0023aa78(m));
+            entry_set_field68(p, func_0023aa78(m));
             return;
         }
     }
@@ -931,7 +931,7 @@ void func_0023f418(LM* p) {
     }
     if (p->voice != m) {
         p->voice = m;
-        func_0023f740(p, func_0023aa78(m));
+        entry_set_field68(p, func_0023aa78(m));
     }
     s32 x, y;
     func_0023a9c0(p->voice, &x, &y);

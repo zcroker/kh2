@@ -43,8 +43,8 @@ void MANAGER_exec_zsort(u8* self) {
 namespace n001c6f10 {
 u32 YS__SIZEBLOCK__alloc(void*, u32, u32) asm("YS__SIZEBLOCK__alloc");
 u32 YS__PRIZEEFFECT__phase_land(u32, u32, u32, u32, u32) asm("YS__PRIZEEFFECT__phase_land");
-u32 func_001c6f10(u8* a0, void* a1, void* a2, void* a3) asm("func_001c6f10");
-u32 func_001c6f10(u8* a0, void* a1, void* a2, void* a3) {
+u32 YS__PRIZEOBJ__appear(u8* a0, void* a1, void* a2, void* a3) asm("YS__PRIZEOBJ__appear");
+u32 YS__PRIZEOBJ__appear(u8* a0, void* a1, void* a2, void* a3) {
     u32 out = 0;
     u8* p = *(u8**)(a0 + 2548) + 20;
     if (*(u32*)(p + 8) != 0) {

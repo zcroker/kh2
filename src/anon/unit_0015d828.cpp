@@ -45,7 +45,7 @@ u32 func_00194908_d(void) asm("YS__AREAINFO__IsGlow");
 extern "C" {
 void func_0015d828(u8* p);
 void func_0015d8b0(u8* p);
-void func_0015de98(void);
+void dk__Glow__create(void);
 void dk__Glow__on(void);
 void func_0015e038(void);
 }
@@ -149,7 +149,7 @@ void func_0015de58(void) {
 }
 
 // 0x15de98 / 0x15def8: create a panel.
-void func_0015de98(void) {
+void dk__Glow__create(void) {
     void** heap = D_0034b278;
     void** new_var3;
     void** o = (void**)((void* (*)(void*, u32, void*))(*((void***)D_0034b278))[0])(heap, 4928, __builtin_return_address(0));
@@ -173,8 +173,8 @@ void func_0015def8(void) {
     ((u8*)D_0034b244)[4] = 1;
 }
 
-void func_0015df68(void) {
-    func_0015de98();
+void dk__Glow__createArea(void) {
+    dk__Glow__create();
     if (func_00194908_d() != 0) {
         dk__Glow__on();
         return;

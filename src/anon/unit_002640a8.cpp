@@ -278,7 +278,7 @@ s32 func_002864f8(s32) asm("func_002864f8");
 s32 func_00192048(s32) asm("func_00192048");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 s32 func_00257070(s32) asm("func_00257070");
-s32 func_002670f8(s32) asm("func_002670f8");
+s32 mask_bit_rank(s32) asm("mask_bit_rank");
 void Tz__Select__SetCurrent(u32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void Tz__CmStat__CreateTopList(void) asm("Tz__CmStat__CreateTopList");
 void Tz__CmStat__UpdateTopList(void) asm("Tz__CmStat__UpdateTopList");
@@ -375,7 +375,7 @@ void Tz__CmStat__SetupTop(u8 flag)
         *(s32*)(o + 408) = func_00192048(id);
         if (r >= 0) func_00138c10(base + i * 408 + 0x87d0, r);
     }
-    s32 v = func_002670f8(func_00257070(23));
+    s32 v = mask_bit_rank(func_00257070(23));
     if (v < 0) v = 0;
     Tz__Select__SetCurrent(D_0035f01c, v, 1, 0, 2);
     Tz__CmStat__CreateTopList();

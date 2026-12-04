@@ -102,8 +102,8 @@ u32 func_002a43f0(...) asm("func_002a43f0");
 u32 func_00276c50(...) asm("func_00276c50");
 u32 func_002a4430() asm("func_002a4430");
 /*TARGET 002a3910*/
-u32 func_002a3910() asm("_Z13func_002a3910v");
-u32 func_002a3910() {
+u32 select_id_by_check() asm("_Z18select_id_by_checkv");
+u32 select_id_by_check() {
     u32 a0;
     u32 v0;
 

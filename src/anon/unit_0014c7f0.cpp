@@ -23,7 +23,7 @@ extern s32 D_00349df8 asm("D_00349df8");
 extern u32 D_00349dfc asm("D_00349dfc");
 extern u8 D_00349e00 asm("D_00349e00");
 u32 func_0014ca10_7f0() asm("_Z17get_global_359e0cjjjj");
-void func_001991a8_7f0(s32, s32) asm("func_001991a8");
+void func_001991a8_7f0(s32, s32) asm("YS__SIGNAL__Call");
 void gap_0014c7f0() asm("gap_0014c7f0");
 void gap_0014c7f0() {
     if (func_0014ca10_7f0()) return;

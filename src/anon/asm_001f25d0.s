@@ -1,7 +1,7 @@
 # Whole-function assembly (last step of the README match ladder, w3954 2026-11-10).
 # Transcribed from the retail disassembly; calls and globals with a func_/D_ symbol are referenced
 # through it. Replace with C/C++ after 100%.
-#   func_001f25d0: scratchpad GS packet builder with float lerp (VU0) and perspective projection
+#   drawDistShipoly: scratchpad GS packet builder with float lerp (VU0) and perspective projection
 #     per strip vertex, div.s hazard nops, double-buffered DMA packets.
 #     Closest C: ~/re/kh2/tmp.w3954/best_001f25d0.c (= best/001f25d0_w3830_nsa.c, 216 of 617 lines off
 #     under _nsa): global allocation (pkt caller-saved in t2 with sq/lq around calls, i*4 in s8).
@@ -13,10 +13,10 @@
 	.set nomacro
 
 	.section .text.func_001f25d0,"ax",@progbits
-	.globl func_001f25d0
-	.type func_001f25d0, @function
-	.ent func_001f25d0
-func_001f25d0:
+	.globl drawDistShipoly
+	.type drawDistShipoly, @function
+	.ent drawDistShipoly
+drawDistShipoly:
 	addiu	$29,$29,-432
 	lui	$12,%hi(D_00370178)
 	swc1	$f24,416($29)
@@ -668,5 +668,5 @@ func_001f25d0:
 	lw	$14,%lo(D_00352be4)($15)
 	b	.L001f2678
 	lw	$15,%lo(D_00352be8)($13)
-	.end func_001f25d0
-	.size func_001f25d0, 2468
+	.end drawDistShipoly
+	.size drawDistShipoly, 2468

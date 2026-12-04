@@ -151,7 +151,7 @@ void obj_init_large(void*) asm("obj_init_large");
 Model* entry_get_78(void*, u32) asm("entry_get_78");
 u32 get_entry12_field124(void*, u32) asm("get_entry12_field124");
 void* entry_get_80(void*, u32) asm("entry_get_80");
-void func_0011e260(void*, u32) asm("func_0011e260");
+void kn__ModelObj__setChunkList(void*, u32) asm("kn__ModelObj__setChunkList");
 void func_001604f8(Obj*) asm("func_001604f8");
 void func_001444c8(Box*, QWord*, QWord*) asm("func_001444c8");
 void dk__Aabbox__generateDrawVertex8(Box*, void*) asm("dk__Aabbox__generateDrawVertex8");
@@ -193,7 +193,7 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     obj_init_large(&o->gfx);
     o->model = entry_get_78(D_0034c73c, kind);
     o->gfx = ((void* (*)(Model*, void*))o->model->vt->f[9])(o->model, D_0034c738);
-    func_0011e260(o->gfx, get_entry12_field124(D_0034c73c, kind));
+    kn__ModelObj__setChunkList(o->gfx, get_entry12_field124(D_0034c73c, kind));
     o->field_1ec = get_entry12_field124(D_0034c73c, kind);
     func_001604f8(o);
     o->mtx2 = o->mtx;
@@ -281,7 +281,7 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     obj_init_large(&o->gfx);
     o->model = entry_get_78(D_0034c73c, kind);
     o->gfx = ((void* (*)(Model*, void*))o->model->vt->f[9])(o->model, D_0034c738);
-    func_0011e260(o->gfx, get_entry12_field124(D_0034c73c, kind));
+    kn__ModelObj__setChunkList(o->gfx, get_entry12_field124(D_0034c73c, kind));
     o->field_1ec = get_entry12_field124(D_0034c73c, kind);
     func_001604f8(o);
     o->mtx2 = o->mtx;
@@ -444,11 +444,11 @@ void dk__BgObj__setColor(BgObjData* p, u8 r, u8 g, u8 b) {
 }
 
 namespace tw {
-u32 func_00161538(u32, u32, u32, u32) asm("func_00161538");
+u32 dk__Motion__initMotionTime(u32, u32, u32, u32) asm("dk__Motion__initMotionTime");
 u32 kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32) asm("kn__ModelObj__setAnimationSpeedRatio");
 u32 func_001604d8(BgObjData* a0, u32 a1, u32 a2, u32 a3) asm("func_001604d8");
 u32 func_001604d8(BgObjData* a0, u32 a1, u32 a2, u32 a3) {
-    return func_00161538((u32)a0->motion, a1, a2, a3);
+    return dk__Motion__initMotionTime((u32)a0->motion, a1, a2, a3);
 }
 void dk__BgObj__move(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__BgObj__move");
 void dk__BgObj__move(u32 a0, u32 a1, u32 a2, u32 a3) {}

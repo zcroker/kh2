@@ -719,7 +719,7 @@ u32 func_00293bc0() asm("func_00293bc0");
 void YS__MEMBER__swap(u32, s32, s32) asm("YS__MEMBER__swap");
 void func_002810c8(u32, u32) asm("func_002810c8");
 u32 func_00287dc0() asm("func_00287dc0");
-void func_0023ebe0(u32, s32, s32) asm("func_0023ebe0");
+void Tz__MenuObj__SwapObj(u32, s32, s32) asm("Tz__MenuObj__SwapObj");
 /*TARGET 0026d748*/
 void func_0026d748(void) asm("func_0026d748");
 void func_0026d748(void) {
@@ -735,7 +735,7 @@ void func_0026d748(void) {
     pa->x = pb0->x;
     E436* pb = &D_0035f0f4.p->e[b];
     pb->x = t;
-    func_0023ebe0(func_00287dc0(), a, b);
+    Tz__MenuObj__SwapObj(func_00287dc0(), a, b);
 }
 }  // namespace n0026d748
 

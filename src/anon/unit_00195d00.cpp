@@ -436,8 +436,8 @@ namespace n00196618 {
 struct Pair196618 { u8 a, b; };
 struct Tbl196618 { u16 count; Pair196618 e[1]; };
 extern Tbl196618* D_01c61b08 asm("D_01c61b08");
-s32 func_00196618(s32 a, s32 b) asm("func_00196618");
-s32 func_00196618(s32 a, s32 b) {
+s32 find_record_by_pair(s32 a, s32 b) asm("find_record_by_pair");
+s32 find_record_by_pair(s32 a, s32 b) {
     for (s32 i = 0; i < D_01c61b08->count; i++) {
         if (D_01c61b08->e[i].a == a && D_01c61b08->e[i].b == b) return i;
     }
@@ -463,8 +463,8 @@ void func_00196670(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 // ---- 00196698 from src/anon/tiny_auto80_solver.cpp
 namespace n00196698 {
 extern u8 D_0032bb30 asm("D_0032bb30");
-void func_00196698(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00196698jjjjjjjj");
-void func_00196698(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void clear_table_entry_u16(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21clear_table_entry_u16jjjjjjjj");
+void clear_table_entry_u16(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_0032bb30;
     r4 = (u32)(r4 << 2);    r4 = (u32)(r4 + r15);
@@ -491,13 +491,13 @@ void func_001966b0(s32 i) {
 
 // ---- 00196710 from src/anon/batch_w28.cpp
 namespace n00196710 {
-void func_00196698(u32) asm("func_00196698");
+void clear_table_entry_u16(u32) asm("clear_table_entry_u16");
 s32 YS__WORLDPOINT__AreaToNum(u8, u8) asm("YS__WORLDPOINT__AreaToNum");
 void func_001963f8(s32) asm("func_001963f8");
 extern u8* D_01c61b08 asm("D_01c61b08");
 void func_00196710(u32 i) asm("func_00196710");
 void func_00196710(u32 i) {
-    func_00196698(i);
+    clear_table_entry_u16(i);
     u8* e = (u8*)(i * 2) + (u32)D_01c61b08;
     s32 r = YS__WORLDPOINT__AreaToNum(e[2], e[3]);
     if (r >= 0) func_001963f8(r);
@@ -508,12 +508,12 @@ void func_00196710(u32 i) {
 namespace n00196768 {
 struct W1545T32 { u16 a; u16 b; };
 struct W1545S32 { u8 pad[0x1ef8]; W1545T32 arr[1]; };
-s32 func_00196618() asm("func_00196618");
+s32 find_record_by_pair() asm("find_record_by_pair");
 s32 func_001d52a0(s32, s32) asm("func_001d52a0");
 extern W1545S32 D_0032bb30 asm("D_0032bb30");
 s32 func_00196768(s32 a, s32 b) asm("func_00196768");
 s32 func_00196768(s32 a, s32 b) {
-    s32 idx = func_00196618();
+    s32 idx = find_record_by_pair();
     s32 r = 0;
     if (idx >= 0) {
         s32 t = D_0032bb30.arr[idx].a;
@@ -529,12 +529,12 @@ s32 func_00196768(s32 a, s32 b) {
 namespace n001967f0 {
 struct S1967 { u8 pad[7928]; u16 t[1]; };
 extern u8 D_0032bb30[] asm("D_0032bb30");
-s32 func_00196618(u32, u32, s32) asm("func_00196618");
+s32 find_record_by_pair(u32, u32, s32) asm("find_record_by_pair");
 u32 func_001d52c0(u32, u32) asm("func_001d52c0");
 s32 func_00192048(u32) asm("func_00192048");
 s32 func_001967f0(u32 a, u32 b, s32 c) asm("func_001967f0");
 s32 func_001967f0(u32 a, u32 b, s32 c) {
-    s32 i = func_00196618(a, b, c);
+    s32 i = find_record_by_pair(a, b, c);
     if (i < 0) return 0;
     u32 v = ((S1967*)D_0032bb30)->t[i * 2 + c];
     if (!v) v = func_001d52c0(a, b);

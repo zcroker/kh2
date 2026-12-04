@@ -292,7 +292,7 @@ u32 getType() {
 }
 }  // namespace MENU
 
-u32 func_00103560(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 MENU__getReserveType(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
     (void)a2;
@@ -819,7 +819,7 @@ void dk__Field__WorldMapStart__b20(s32, u32) asm("dk__Field__WorldMapStart");
 s32 func_0014aba8__b20(void) asm("func_0014aba8");
 void func_0014aa58__b20(s32, s32, s32) asm("func_0014aa58");
 void func_0014a138__b20(s32) asm("func_0014a138");
-Loc103ca0 func_001cd520__b20(void) asm("func_001cd520");
+Loc103ca0 copy_map_jump_info__b20(void) asm("copy_map_jump_info");
 Loc103ca0 func_00199718__b20(u8, s32) asm("func_00199718");
 void func_00104f58__b20(Loc103ca0*, s32, s32, s32, s32) asm("AREA__MapJump");
 #define D_0032ba2c D_0032ba2c__b20
@@ -831,7 +831,7 @@ void func_00104f58__b20(Loc103ca0*, s32, s32, s32, s32) asm("AREA__MapJump");
 #define func_0014aba8 func_0014aba8__b20
 #define func_0014aa58 func_0014aa58__b20
 #define func_0014a138 func_0014a138__b20
-#define func_001cd520 func_001cd520__b20
+#define copy_map_jump_info copy_map_jump_info__b20
 #define func_00199718 func_00199718__b20
 #define AREA__MapJump func_00104f58__b20
 // 0x103ca0: the menu hook step: per-mode handling, then the warp to the pending location.
@@ -851,7 +851,7 @@ void MENU__ExecMapJump(void)
     case 2:
         if (D_0032ba24 == 1) {
             if (D_0032ba38.type == 0) {
-                l = func_001cd520();
+                l = copy_map_jump_info();
                 AREA__MapJump(&l, 1, 0, 1, 0);
             } else {
                 if (D_0032ba38.type == D_0032ba24) {
@@ -898,7 +898,7 @@ void func_00103e58(s32 f10, s32 c) {
 #undef func_0014aba8
 #undef func_0014aa58
 #undef func_0014a138
-#undef func_001cd520
+#undef copy_map_jump_info
 #undef func_00199718
 #undef AREA__MapJump
 

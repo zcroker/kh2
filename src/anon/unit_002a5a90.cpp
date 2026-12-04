@@ -428,8 +428,8 @@ namespace n002a65a0 {
 u32 func_00287bc0(void) asm("func_00287bc0");
 void func_00276c50(u32, u32) asm("func_00276c50");
 /*TARGET 002a65a0*/
-void func_002a65a0(void) asm("func_002a65a0");
-void func_002a65a0(void) {
+void select_id_by_state(void) asm("select_id_by_state");
+void select_id_by_state(void) {
     func_00276c50(func_00287bc0() == 0x25 ? 18680 : 19200, 0);
 }
 }  // namespace n002a65a0
@@ -486,7 +486,7 @@ namespace n002a6718 {
 // --- 002a6718
 u32 func_00276368(void) asm("func_00276368");
 u32 func_0028acc8(u32) asm("func_0028acc8");
-u32 func_00276888(void) asm("func_00276888");
+u32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 u32 func_00139d78(u8*) asm("func_00139d78");
 extern u32 D_0035f200 asm("D_0035f200");
 extern u8* D_0035f5f0 asm("D_0035f5f0");
@@ -495,7 +495,7 @@ void func_002a6718(void) asm("func_002a6718");
 void func_002a6718(void) {
     if (func_00276368()) return;
     if (func_0028acc8(D_0035f200)) return;
-    if (func_00276888()) return;
+    if (Tz__Jiminy__isExistSeqTbl()) return;
     s32 i;
     for (i = 0; i < 10; i++) {
         if (func_00139d78(D_0035f5f0 + i * 436)) return;
@@ -707,7 +707,7 @@ s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_00276368(void) asm("func_00276368");
 s32 func_0028acc8(u32) asm("func_0028acc8");
-s32 func_00276888(void) asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32) asm("func_00287f90");
 void Tz__JmSynthe__LeaveAll(void) asm("Tz__JmSynthe__LeaveAll");
 s32 func_00292630(void) asm("func_00292630");
@@ -750,7 +750,7 @@ void Tz__JmSynthe__Control(void)
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || func_0028acc8(D_0035f200) || func_00276888()) {
+        if (func_00276368() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (sel != -1) {
                 func_00287f90(0);
                 Tz__JmSynthe__LeaveAll();

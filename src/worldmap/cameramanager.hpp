@@ -13,7 +13,7 @@ struct ManagedCamera {
 };
 
 // One static instance (0x1e2bda0). The first four words are the task parameters that
-// func_002ef8d0 reads (flag, priority, task function, task handle).
+// SINGLETON_TASK__start reads (flag, priority, task function, task handle).
 class CameraManager {
 public:
     CameraManager();

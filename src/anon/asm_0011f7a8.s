@@ -293,16 +293,16 @@ kn__ModelBG__drawCommon:
 	jal	_Z16entry144_sub_ptrjjjjjjjj
 	addu	$16,$15,$16
 	move	$18,$2
-	jal	_Z13func_00132cd0jjjjjjjj
+	jal	_Z20kn__TEXAnmWork__getXjjjjjjjj
 	move	$4,$22
 	move	$17,$2
-	jal	_Z13func_00132d00jjjjjjjj
+	jal	_Z20kn__TEXAnmWork__getYjjjjjjjj
 	move	$4,$22
 	move	$21,$2
-	jal	_Z13func_00132d30jjjjjjjj
+	jal	_Z20kn__TEXAnmWork__getWjjjjjjjj
 	move	$4,$22
 	move	$20,$2
-	jal	_Z13func_00132d60jjjjjjjj
+	jal	_Z20kn__TEXAnmWork__getHjjjjjjjj
 	move	$4,$22
 	move	$19,$2
 	move	$4,$22

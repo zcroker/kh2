@@ -114,7 +114,7 @@ void YS__EVENT__Init(void);  // 0x00196b88: definition moved into src/anon/unit_
 
 // --- 00196e98
 int func_00227118(u32);
-void func_001d30f8(u8*, int, int);
+void store_pair(u8*, int, int);
 void YS__EVENT__set_camera_target(u8* p, int x);  // 0x00196e98: definition moved into src/anon/unit_00195d00.cpp
 
 // --- 001a67e0
@@ -210,9 +210,9 @@ void func_0023fcd0(u32 x);  // 0x0023fcd0: definition moved into src/anon/unit_0
 // --- 00240a08
 struct S240 { u32 a; u32 b; u32 c; };
 extern S240* D_0035ec90;
-u32 func_002409b8(S240*);
+u32 savedata_calc_crc(S240*);
 u32 func_00105870(void);
-int func_00240a08(S240* p);  // 0x00240a08: definition moved into src/anon/unit_0023f5b8.cpp
+int savedata_is_valid(S240* p);  // 0x00240a08: definition moved into src/anon/unit_0023f5b8.cpp
 
 // --- 00267320
 extern u32 D_0035f010;
@@ -251,7 +251,7 @@ int IsSeqDone_impl(S28a* p, int i);  // 0x0028ae28: definition moved into src/an
 struct I28e { u8 pad[368]; Word x, y; u8 pad2[4]; };
 struct S28e { u8 pad[56]; I28e* items; };
 void func_00139d78_28e(S28e*, int) asm("func_00139d78");
-void func_0028eb88(S28e* p, int i, f32 a, f32 b);  // 0028eb88: moved to src/anon/unit_0028c878.cpp
+void obj_set_floats_pair(S28e* p, int i, f32 a, f32 b);  // 0028eb88: moved to src/anon/unit_0028c878.cpp
 
 // --- 002b5768
 struct VObj { void** vt; u8 pad[432]; VObj* f436; };
@@ -277,7 +277,7 @@ extern u32 D_003617f4;
 extern u8 D_003617f8;
 void func_002b8a70(u32);
 void to_1025f8(u32, u32);  // to_1025f8
-void func_002bd7d8(void);  // 0x002bd7d8: definition moved into src/anon/unit_002bc978.cpp
+void global_cleanup(void);  // 0x002bd7d8: definition moved into src/anon/unit_002bc978.cpp
 
 // --- 002cf8c0
 union U2cf { u32 w; u16 h[2]; };

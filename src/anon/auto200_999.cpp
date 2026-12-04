@@ -126,7 +126,7 @@ void dk_MapColor_getOnColorTable(u32 a0, u32 a1);  // 0x0015cb78: definition mov
 // 001570a0: moved to src/anon/unit_00153ea0.cpp
 u32 func_001570a0(u8 *a0);
 
-u32 func_001665d8(u32 a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 *a5,
+u32 dk__Tim2__getWidthHeight(u32 a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 *a5,
                   u32 *a6);  // 0x001665d8: definition moved into src/anon/unit_001664c0.cpp
 
 u32 func_00170e18();  // 0x00170e18: definition moved into src/anon/unit_0016e8f8.cpp
@@ -207,7 +207,7 @@ namespace Tz {
 
 u32 bitset_test(u32 a0, u32 a1);  // 0x0019f528: definition moved into src/anon/unit_0019ee80.cpp
 
-u32 func_0019f5a8(u32 a0);  // 0x0019f5a8: definition moved into src/anon/unit_0019ee80.cpp
+u32 find_empty_entry12(u32 a0);  // 0x0019f5a8: definition moved into src/anon/unit_0019ee80.cpp
 
 u32 YS__OBJ__can_subjective(u32 a0);  // 0x0019c498: definition moved into src/anon/unit_0019ba60.cpp
 
@@ -268,7 +268,7 @@ void func_002f5c48(u32, ...);  // 0x002f5c48: definition moved into src/sdk/libd
 
 u32 bit_test_idx(u32 a0, u32 a1, u32 a2);  // 0x00282228: definition moved into src/anon/unit_00281cf0.cpp
 
-void func_00287d08();  // 0x00287d08: definition moved into src/anon/unit_00286d28.cpp
+void reset_global_pair_0_m1();  // 0x00287d08: definition moved into src/anon/unit_00286d28.cpp
 
 void dk__WM_OBJ__show_obj(u32 a0);  // 0x002c5628: definition moved into src/anon/unit_002c53c8.cpp
 
@@ -276,7 +276,7 @@ void _Unwind_SetGR(u32 a0, u32 a1, u64 a2);  // 0x003191d0: definition moved int
 
 void func_001c6c60(u32 a0);  // 0x001c6c60: definition moved into src/anon/unit_001c6c60.cpp
 
-void func_001e0dc8(u32 a0);  // 0x001e0dc8: definition moved into src/anon/unit_001e0cb8.cpp
+void clear_entry_field60(u32 a0);  // 0x001e0dc8: definition moved into src/anon/unit_001e0cb8.cpp
 
 void func_002e9a00(u32 a0, u32 a1);  // 002e9a00: moved to src/anon/unit_002e9a00.cpp
 
@@ -351,7 +351,7 @@ void SE_BANK__objectClear(u32 *a0);  // 0x002bcf58: definition moved into src/an
 
 void func_0031e2c8(u32 a0, u32 a1);  // 0x0031e2c8: definition moved into src/anon/unit_0031e268.cpp
 
-void func_0031e328(u32 a0, u32 a1);  // 0x0031e328: definition moved into src/anon/unit_0031e268.cpp
+void list_unlink_off60(u32 a0, u32 a1);  // 0x0031e328: definition moved into src/anon/unit_0031e268.cpp
 
 #define UNLINK_BODY(link_offset)                                               \
     u32 t7 = *(u32 *)a0;                                                       \
@@ -392,7 +392,7 @@ void func_00320468(u32 a0, u32 a1);  // 0x00320468: definition moved into src/an
 void wtarget_00320828(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00320828: definition moved into src/anon/unit_00320528.cpp
 void func_003208a8(u32 a0, u32 a1);  // 0x003208a8: definition moved into src/anon/unit_00320528.cpp
 // 003216c8: LIST<ATTRACT>::Remove, now made by gcc in src/anon/attractlist.cpp
-void func_00321c50(u32 a0, u32 a1);  // 0x00321c50: definition moved into src/anon/unit_00321728.cpp
+void list_unlink_off40(u32 a0, u32 a1);  // 0x00321c50: definition moved into src/anon/unit_00321728.cpp
 void list_unlink_node(u32 a0, u32 a1);  // 0x00321ce8: definition moved into src/anon/unit_00321728.cpp
 
 #undef UNLINK_BODY

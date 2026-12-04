@@ -159,7 +159,7 @@ u8* func_001dcff0(u8*, u16, f32) asm("func_001dcff0");
 f32* func_001dc5f8(u8*) asm("func_001dc5f8");
 f32* func_001dc648(u8*) asm("func_001dc648");
 f32* func_001dc620(u8*) asm("func_001dc620");
-u8* func_001de948(s32) asm("func_001de948");
+u8* pax_heap_alloc_1(s32) asm("pax_heap_alloc_1");
 void ryj__PAX__MANAGER__MANAGER(u8*, u8*, D1ddef0*, u8*, f32) asm("ryj__PAX__MANAGER__MANAGER");
 void ryj__PAX__MANAGER__get_obj_data(u8*) asm("ryj__PAX__MANAGER__get_obj_data");
 void func_00180df8(u8*, u8*) asm("func_00180df8");
@@ -182,7 +182,7 @@ u8* ryj__PAX__create_user(u8* self, D1ddef0* d, s32 a2, s32 a3, s32 a4, u8* w) {
     func_001dc620(o)[0] = d->v[6];
     func_001dc620(o)[1] = d->v[7];
     func_001dc620(o)[2] = d->v[8];
-    u8* n = func_001de948(112);
+    u8* n = pax_heap_alloc_1(112);
     ryj__PAX__MANAGER__MANAGER(n, o, d, w, r);
     u8** list = (u8**)(self + 12);
     if (list[0] == 0) {
@@ -209,7 +209,7 @@ struct Obj_de0a0 { u8 pad[8]; u8 sub[4]; List_de0a0 list; };
 struct Res_de0a0 { u8 pad[0xc]; Obj_de0a0* owner; };
 struct P_de0a0 { u8 pad[0x38]; f32 f; };
 Res_de0a0* eff_create_001dcff0(f32, void*, u16) asm("_ZN3ryj6EFFECT6CreateERNS_11EFFECT_DATAEjjjif");
-Node_de0a0* func_001de948(s32) asm("func_001de948");
+Node_de0a0* pax_heap_alloc_1(s32) asm("pax_heap_alloc_1");
 void ryj__PAX__MANAGER__MANAGER_2(f32, Node_de0a0*, Res_de0a0*, u16*, P_de0a0*) asm("ryj__PAX__MANAGER__MANAGER_2");
 /*TARGET 001de0a0*/
 Res_de0a0* ryj__PAX__create_bind(Obj_de0a0* a0, u16* a1, s32 a2, s32 a3, s32 t0, P_de0a0* p) asm("ryj__PAX__create_bind");
@@ -217,7 +217,7 @@ Res_de0a0* ryj__PAX__create_bind(Obj_de0a0* a0, u16* a1, s32 a2, s32 a3, s32 t0,
     f32 f = p->f + 0.1f;
     Res_de0a0* r = eff_create_001dcff0(f, a0->sub, *a1);
     r->owner = a0;
-    Node_de0a0* n = func_001de948(0x70);
+    Node_de0a0* n = pax_heap_alloc_1(0x70);
     ryj__PAX__MANAGER__MANAGER_2(f, n, r, a1, p);
     List_de0a0* l = &a0->list;
     if (a0->list.head == 0) {
@@ -460,7 +460,7 @@ void* ryj__PAX__each_group(DList* l, s32 type, void* prev) {
 // 001de508 (was src/anon/batch_w32.cpp)
 namespace n001de508 {
 // alloc_336_align_171
-void func_001dc700(void*, s32) asm("func_001dc700");
+void set_flag_bit22(void*, s32) asm("set_flag_bit22");
 // 0x001dc878: definition moved into src/anon/unit_001dbfd8.cpp
 
 struct Binding { u8 pad[0x40]; void* eff; u32 pad44; u32 w48; u8 pad2[0x10]; u32 f5c; Binding* next; };
@@ -474,7 +474,7 @@ void PAX_unbind(u8* pax, void* e) {
         if (b->eff == e) {
             b->w48 = 0;
             b->f5c &= ~1;
-            func_001dc700(e, 0);
+            set_flag_bit22(e, 0);
             return;
         }
         b = nx;
@@ -681,7 +681,7 @@ struct W1578Mode { s32 pad; s32 id; };
 W1578Mode* W1578_getFieldMode(void) asm("_Z12getFieldModev");
 W1578Mode* W1578_getGumiBattleMode(void) asm("_Z17getGumiBattleModev");
 void GAME_MODE__getExecMode(W1578Mode**) asm("GAME_MODE__getExecMode");
-void func_001e02f8(s32) asm("func_001e02f8");
+void store_global_object(s32) asm("store_global_object");
 void ryj__PAX__create_tasks(s32, s32, s32, s32) asm("ryj__PAX__create_tasks");
 /*TARGET 001de808*/
 // 0x001d0068: definition moved into src/anon/unit_001cf0b0.cpp
@@ -696,10 +696,10 @@ void ryj__PAX__TaskStart(void) {
     GAME_MODE__getExecMode(&cur);
     W1578Mode* c = cur;
     if (c == f) {
-        func_001e02f8(1);
+        store_global_object(1);
         ryj__PAX__create_tasks(c->id, 9, 20300, 0x16760);
     } else if (c == g) {
-        func_001e02f8(2);
+        store_global_object(2);
         ryj__PAX__create_tasks(g->id, 1, 31000, 0x11940);
     }
 }
@@ -751,8 +751,8 @@ typedef u32 (*VR3)(void*, u32, u32);
 
 extern void** D_01d9e340 asm("D_01d9e340");
 /*TARGET 001de948*/
-u32 func_001de948(u32 x) asm("func_001de948");
-u32 func_001de948(u32 x) {
+u32 pax_heap_alloc_1(u32 x) asm("pax_heap_alloc_1");
+u32 pax_heap_alloc_1(u32 x) {
     void** o = D_01d9e340;
     return ((VR3)(*(void***)o)[0])(o, x, 0);
 }

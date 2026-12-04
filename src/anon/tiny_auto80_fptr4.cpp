@@ -24,7 +24,7 @@ u32 func_001a3168(u32, u32, u32, u32);
 u32 func_001a3570(u32, u32, u32, u32);
 u32 func_001a4e30(u32, u32, u32, u32);
 u32 func_001a8450(u32, u32, u32, u32);
-u32 func_001a9780(u32, u32, u32, u32);
+u32 get_flag_bit0(u32, u32, u32, u32);
 u32 YS__VOICE__dtor_base(u32, u32, u32, u32);
 u32 func_001b0330(u32, u32, u32, u32);
 u32 YS__COMMAND_ELEM__Get(u32, u32, u32, u32);
@@ -90,10 +90,10 @@ u32 func_0014a7f8(u32, u32, u32, u32);
 u32 func_0016b558(u32, u32, u32, u32);
 u32 YS__VM__call_pc(u32, u32, u32, u32);
 u32 YS__OBJENTRY__ReadRequestSub(u32, u32, u32, u32);
-u32 func_00182838(u32, u32, u32, u32);
+u32 YS__UNIT__UNIT(u32, u32, u32, u32);
 u32 YS__BTLOBJ___OVR__destroy(u32, u32, u32, u32);
 u32 func_00192048(u32, u32, u32, u32);
-u32 func_00194468(u32, u32, u32, u32);
+u32 YS__OBJ__show_shadow(u32, u32, u32, u32);
 u32 func_001b6298(u32, u32, u32, u32);
 u32 YS__OBJ__attach(u32, u32, u32, u32);
 u32 YS__MISSION__init_mission2d(u32, u32, u32, u32);
@@ -221,7 +221,7 @@ u32 kn__Sparrow__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00115040: defi
 
 u32 kn__Sparrow__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00115068: definition moved into src/anon/unit_00114a90.cpp
 
-u32 func_00115240(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00115240: definition moved into src/anon/unit_00114a90.cpp
+u32 kn__Beast__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00115240: definition moved into src/anon/unit_00114a90.cpp
 
 u32 func_00115268(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00115268: definition moved into src/anon/unit_00114a90.cpp
 
@@ -353,7 +353,7 @@ u32 YS__AREAINFO__IsKnown(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194878: defin
 
 u32 YS__AREAINFO__IsIndoor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00194898: definition moved into src/anon/unit_00194790.cpp
 
-u32 func_001948c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001948c0: definition moved into src/anon/unit_00194790.cpp
+u32 YS__AREAINFO__IsMonochrome(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001948c0: definition moved into src/anon/unit_00194790.cpp
 
 u32 func_001948e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001948e0: definition moved into src/anon/unit_00194790.cpp
 
@@ -373,7 +373,7 @@ u32 YS__BLUR__stop(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0019ed48: definition m
 
 void masked_byte_store(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a8c60: definition moved into src/anon/unit_001a8618.cpp
 
-u32 func_001a9780(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a9780: definition moved into src/anon/unit_001a9130.cpp
+u32 get_flag_bit0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a9780: definition moved into src/anon/unit_001a9130.cpp
 
 u32 func_001a9798(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a9798: definition moved into src/anon/unit_001a9130.cpp
 
@@ -402,7 +402,7 @@ u32 func_001c2b58(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c2b58: definition mo
 
 u32 func_001c3850(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c3850: definition moved into src/anon/unit_001c2b58.cpp
 
-u32 func_001c3888(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c3888: definition moved into src/anon/unit_001c2b58.cpp
+u32 test_bit_by_halfword(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c3888: definition moved into src/anon/unit_001c2b58.cpp
 
 // 001c7420: moved to src/anon/unit_001c7148.cpp (linked unit)
 

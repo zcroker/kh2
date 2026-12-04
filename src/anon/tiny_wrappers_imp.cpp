@@ -4,10 +4,10 @@ u32 kn__ModelObj__setStealth(u32, u32, u32, u32);
 u32 dk__Obj2D__DestroyLoop(u32, u32, u32, u32);
 u32 dk__COMMAND_DRAW__on(u32, u32, u32, u32);
 u32 dk__GAUGE_DRAW__on(u32, u32, u32, u32);
-u32 func_001431e8(u32, u32, u32, u32);
+u32 dk__Octree__showSky(u32, u32, u32, u32);
 u32 func_00143208(u32, u32, u32, u32);
 u32 func_00146e88(u32, u32, u32, u32);
-u32 func_00148528(u32, u32, u32, u32);
+u32 dk__OctDrawFile__showSky(u32, u32, u32, u32);
 u32 func_00148560(u32, u32, u32, u32);
 u32 func_0014ce88(u32, u32, u32, u32);
 u32 dk__GET_MUNNY__create(u32, u32, u32, u32);
@@ -26,7 +26,7 @@ u32 YS__LIGHTCYCLE__exec(u32, u32, u32, u32);
 u32 func_001d5a38(u32, u32, u32, u32);
 u32 func_001d6ab0(u32, u32, u32, u32);
 u32 YS__SUMMON_TABLE__Get(u32, u32, u32, u32);
-u32 func_001e02f8(u32, u32, u32, u32);
+u32 store_global_object(u32, u32, u32, u32);
 u32 func_00225298(u32, u32, u32, u32);
 u32 func_00236cc0(u32, u32, u32, u32);
 u32 func_0023c4b8(u32, u32, u32, u32);
@@ -59,7 +59,7 @@ u32 func_0013b2f8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013b2f8: definition mo
 
 u32 func_0013dab0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013dab0: definition moved into src/anon/unit_0013a8b8.cpp
 
-u32 func_001431e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001431e8: definition moved into src/anon/unit_00142c90.cpp
+u32 dk__Octree__showSky(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001431e8: definition moved into src/anon/unit_00142c90.cpp
 
 u32 func_00143208(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143208: definition moved into src/anon/unit_00142c90.cpp
 
@@ -105,7 +105,7 @@ u32 pppParMatrix(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001eb000: definition mov
 
 u32 func_00225e28(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00225e28: definition moved into src/anon/unit_00224780.cpp
 
-u32 func_00226fa8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00226fa8: definition moved into src/anon/unit_00224780.cpp
+u32 clear_and_call(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00226fa8: definition moved into src/anon/unit_00224780.cpp
 
 // 0022b948: moved to src/sasa/musical_2d.cpp (linked unit)
 

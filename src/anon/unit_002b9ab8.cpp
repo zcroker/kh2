@@ -19,9 +19,9 @@ namespace n002b9ab8 {
 void func_002b6b84(void*) asm("_Z13func_002b6b84Pv");
 /*TARGET 002b9ab8*/
 // 00290708: moved to src/anon/unit_0028f1e0.cpp
-void func_002b9ab8(BD_VALUE* bd) asm("_Z13func_002b9ab8P8BD_VALUE");
+void SslSetReverbDepth(BD_VALUE* bd) asm("_Z17SslSetReverbDepthP8BD_VALUE");
 // 00290708: moved to src/anon/unit_0028f1e0.cpp
-void func_002b9ab8(BD_VALUE* bd) { func_002b6b84(bd); }
+void SslSetReverbDepth(BD_VALUE* bd) { func_002b6b84(bd); }
 }  // namespace n002b9ab8
 
 // 002b9ad0 (was src/anon/batch_wcx.cpp)
@@ -32,7 +32,7 @@ extern u32 D_003616e0 asm("D_003616e0");
 extern u32 D_01e2a400[3] asm("D_01e2a400");
 void func_002b7fbc(s32) asm("func_002b7fbc");
 void func_002b6bc4(s32) asm("func_002b6bc4");
-void func_002b9ab8(s32) asm("func_002b9ab8");
+void SslSetReverbDepth(s32) asm("SslSetReverbDepth");
 void SOUND__bgmStop(s32) asm("SOUND__bgmStop");
 void func_002ba390(void) asm("func_002ba390");
 void SE_BANK__setFieldMode(u8*) asm("SE_BANK__setFieldMode");
@@ -46,7 +46,7 @@ void u_tail0_002b9ad0(void)
 {
     func_002b7fbc(0);
     func_002b6bc4(1);
-    func_002b9ab8(20);
+    SslSetReverbDepth(20);
     SOUND__bgmStop(0);
     SOUND__bgmStop(1);
     func_002ba390();

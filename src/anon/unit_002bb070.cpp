@@ -261,13 +261,13 @@ s32 se3d_node_stop(CT* self, u32 a1, u32 a2, u32 a3) {
 // 002bb510 (from src/anon/batch_w51.cpp)
 namespace n002bb510 {
 extern u8 D_01e2aa80[] asm("D_01e2aa80");
-void func_00324718(void*, void*) asm("func_00324718");
+void list_contains_node(void*, void*) asm("list_contains_node");
 u32 ssl_voice_pending_count(u32, u32, u32) asm("ssl_voice_pending_count");
 u32 func_002b986c(u32, u32) asm("func_002b986c");
 u32 func_002b7440(u32, u32, u32) asm("func_002b7440");
 u32 se3d_node_is_playing(u8* p) asm("se3d_node_is_playing");
 u32 se3d_node_is_playing(u8* p) {
-    func_00324718(D_01e2aa80, p);
+    list_contains_node(D_01e2aa80, p);
     if (p[48] == 1) return 1;
     switch (p[49]) {
     case 5:
@@ -283,13 +283,13 @@ u32 se3d_node_is_playing(u8* p) {
 // 002bb5a8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n002bb5a8 {
 extern u8  D_01e2aa80 asm("D_01e2aa80");
-void func_00324718(...) asm("func_00324718");
+void list_contains_node(...) asm("list_contains_node");
 void se3d_node_set_pos(void* a0, void* a1) asm("se3d_node_set_pos");
 void se3d_node_set_pos(void* a0, void* a1) {
     u32 s0 = (u32)a0;
     u32 s1 = (u32)a1;
 
-    func_00324718((u32)&D_01e2aa80, s0);
+    list_contains_node((u32)&D_01e2aa80, s0);
 
     if (s0 != s1) {
         *(kn::FVector*)s0 = *(kn::FVector*)s1;

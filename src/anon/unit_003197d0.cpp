@@ -81,7 +81,7 @@ u32 func_00319848(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00319870 (was src/anon/batch_w80.cpp)
 namespace n00319870 {
-void func_00319d30(u8*) asm("func_00319d30");
+void zero_4_words(u8*) asm("zero_4_words");
 /*TARGET 00319870*/
 // 0x002ed350: definition moved into src/anon/unit_002ecdb0.cpp
 
@@ -110,7 +110,7 @@ void init_18x4_entries(u8* p) {  // init_18x4_entries
     p += 396;
     w = (u32*)p;
     for (i = 0; i < 4; i++) w[i] = 0;
-    func_00319d30(p + 16);
+    zero_4_words(p + 16);
 }
 }  // namespace n00319870
 
@@ -119,10 +119,10 @@ namespace n00319930 {
 /*TARGET 00319930*/
 // 0x003166f0: definition moved into src/libsupc++/eh_catch.cpp
 
-void func_00319930(u32 a0) asm("_Z13func_00319930j");
+void clear_20words_blocks(u32 a0) asm("_Z20clear_20words_blocksj");
 // 0x003166f0: definition moved into src/libsupc++/eh_catch.cpp
 
-void func_00319930(u32 a0) {
+void clear_20words_blocks(u32 a0) {
     s32 t14 = 19;
     u32 t15 = a0;
     do {
@@ -163,8 +163,8 @@ void func_00319930(u32 a0) {
 // 003199d0 (was src/anon/auto80_199_queue.cpp)
 namespace n003199d0 {
 /*TARGET 003199d0*/
-void func_003199d0(u32 a0) asm("_Z13func_003199d0j");
-void func_003199d0(u32 a0) {
+void clear_fields_and_blocks(u32 a0) asm("_Z23clear_fields_and_blocksj");
+void clear_fields_and_blocks(u32 a0) {
     ((Clear3199d0*)a0)->field_0 = 0u;
     s32 t14 = 2;
     ((Clear3199d0*)a0)->field_4 = 0u;
@@ -337,8 +337,8 @@ void zero_two_words(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_two_words
 // 00319d30 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00319d30 {
 /*TARGET 00319d30*/
-void func_00319d30(u32* a0) asm("_Z13func_00319d30Pj");
-void func_00319d30(u32* a0) {
+void zero_4_words(u32* a0) asm("_Z12zero_4_wordsPj");
+void zero_4_words(u32* a0) {
     s32 t7 = 3;
     do {
         *a0 = 0;
@@ -504,7 +504,7 @@ void func_00319f50(u8* p) { ((Flags10c*)p)->flags_10c |= 0x300; }
 
 // 00319f60 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00319f60 {
-u32 func_00194468(u32, u32, u32, u32) asm("_Z13func_00194468jjjj");
+u32 YS__OBJ__show_shadow(u32, u32, u32, u32) asm("_Z20YS__OBJ__show_shadowjjjj");
 /*TARGET 00319f60*/
 u32 func_00319f60(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00319f60jjjj");
 u32 func_00319f60(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -513,7 +513,7 @@ u32 func_00319f60(u32 a0, u32 a1, u32 a2, u32 a3) {
     r14 = ((Flags10c*)r4)->flags_10c;
     r14 = (u32)(r14 & r13);
     ((Flags10c*)r4)->flags_10c = r14;
-    return func_00194468(r4, r5, r6, r7);
+    return YS__OBJ__show_shadow(r4, r5, r6, r7);
 }
 }  // namespace n00319f60
 

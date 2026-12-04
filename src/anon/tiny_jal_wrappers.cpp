@@ -19,7 +19,7 @@ u32 func_00181500(u32, u32, u32, u32);
 extern "C" u32 func_001849b8(u32, u32, u32, u32) asm("_ZN2YS3OBJ10get_groundEv");
 u32 YS__BTLOBJ___OVR__destroy(u32, u32, u32, u32);
 u32 func_00187ab8(u32, u32, u32, u32);
-u32 func_00189068(u32, u32, u32, u32);
+u32 YS__SAVERAM_BATTLE__get_kill_count_pt(u32, u32, u32, u32);
 u32 YS__AREAINFO__Get(u32, u32, u32, u32);
 u32 func_00195468(u32, u32, u32, u32);
 u32 YS__SIGNAL_HOOK__Search(u32, u32, u32, u32);
@@ -30,7 +30,7 @@ u32 get_data_1c7cc10(u32, u32, u32, u32);  // get_data_1c7cc10
 u32 func_001a9018(u32, u32, u32, u32);
 u32 YS__LIBRETTO__init(u32, u32, u32, u32);  // to_2fd248_block8
 u32 func_001bd570(u32, u32, u32, u32);
-u32 func_001c0c80(u32, u32, u32, u32);
+u32 entry12_by_index(u32, u32, u32, u32);
 u32 func_001d52c0(u32, u32, u32, u32);
 u32 func_001d7730(u32, u32, u32, u32);
 u32 func_002431c0(u32, u32, u32, u32);
@@ -101,7 +101,7 @@ u32 func_001a9758(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001a9758: definition mo
 
 // 001b8420: moved to src/anon/unit_001b82d8.cpp
 
-u32 func_001bfca0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001bfca0: definition moved into src/anon/unit_001bc568.cpp
+u32 is_result_0x883(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001bfca0: definition moved into src/anon/unit_001bc568.cpp
 
 // 001c0ca0: moved to src/anon/unit_001c0638.cpp
 u32 func_001c0ca0(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -122,9 +122,9 @@ u32 Tz__Config__isCameraVRev(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242d58: de
 
 u32 Tz__Config__GetSummonEffect(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242dc8: definition moved into src/anon/unit_00242478.cpp
 
-u32 func_00263160(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00263160: definition moved into src/anon/unit_0025f6b8.cpp
+u32 is_field796_eq300(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00263160: definition moved into src/anon/unit_0025f6b8.cpp
 
-u32 func_00263660(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00263660: definition moved into src/anon/unit_002632d0.cpp
+u32 is_halfword14_set(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00263660: definition moved into src/anon/unit_002632d0.cpp
 
 u32 func_0026ed20(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0026ed20: definition moved into src/anon/unit_0026c450.cpp
 

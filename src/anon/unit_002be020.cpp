@@ -39,7 +39,7 @@ u32 func_002be020(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     }
 
     u32 s16 = func_001050d8(560);
-    func_002c1f08(s16, s18 | 0x40000000);
+    worldmap__ObjWidget__ObjWidget(s16, s18 | 0x40000000);
 
     u32 off = s19 << 2;
     off = off + s17;
@@ -514,13 +514,13 @@ void func_002be960(void) {
 // ---- 002be9b0 from src/anon/batch_w34.cpp
 namespace n002be9b0 {
 void* func_002be908(void*) asm("func_002be908");
-void func_002c1dc0(void) asm("func_002c1dc0");
+void worldmap__Course__applyStateAll(void) asm("worldmap__Course__applyStateAll");
 typedef void (*VFn)(void*);
 void worldmap__Obj__applyStateAll(void) asm("worldmap__Obj__applyStateAll");
 void worldmap__Obj__applyStateAll(void) {
     void* o = 0;
     while ((o = func_002be908(o)) != 0) (*(VFn*)(*(u8**)o + 124))(o);
-    func_002c1dc0();
+    worldmap__Course__applyStateAll();
 }
 }  // namespace n002be9b0
 
@@ -633,7 +633,7 @@ void* func_001050d8(int) asm("func_001050d8");
 void worldmap__RootWindow__RootWindow(void*) asm("worldmap__RootWindow__RootWindow");
 void func_00191bf0(f32) asm("func_00191bf0");
 void func_00191c30(f32) asm("func_00191c30");
-void func_002c1dc0(void) asm("func_002c1dc0");
+void worldmap__Course__applyStateAll(void) asm("worldmap__Course__applyStateAll");
 void dk__WM_TOTAL_INFO__start(void) asm("dk__WM_TOTAL_INFO__start");
 void worldmap__Event__Event(int) asm("worldmap__Event__Event");
 void worldmap__Manager__initialize(void) asm("worldmap__Manager__initialize");
@@ -646,7 +646,7 @@ void worldmap__Manager__initialize(void) {
   worldmap__RootWindow__RootWindow(func_001050d8(160));
   func_00191bf0(k);
   func_00191c30(D_00352130->f * k + 500.0f);
-  func_002c1dc0();
+  worldmap__Course__applyStateAll();
   dk__WM_TOTAL_INFO__start();
   worldmap__Event__Event(0);
 }

@@ -11,7 +11,7 @@ u32 func_00133720(u32, u32, u32, u32);
 u32 func_00133938(u32, u32, u32, u32);
 u32 func_00139d78(u32, u32, u32, u32);
 extern "C" u32 dk_ObjCamera_getInstance(u32, u32, u32, u32) asm("_ZN2dk9ObjCamera11getInstanceEv");
-u32 func_00148a08(u32, u32, u32, u32);
+u32 dk__OctDrawFile__drawRequestOneObject(u32, u32, u32, u32);
 u32 dk__INFO_BASE__update(u32, u32, u32, u32);
 extern "C" u32 YS_OBJ_get_entry_id(u32, u32, u32, u32) asm("_ZN2YS3OBJ12get_entry_idEv");
 extern "C" u32 YS_OBJ_get_part_num(u32, u32, u32, u32) asm("_ZN2YS3OBJ12get_part_numEv");
@@ -40,7 +40,7 @@ extern "C" u32 YS_NPC_is_rtn_change_dir(u32, u32, u32, u32) asm("_ZN2YS3NPC17is_
 u32 YS__ATTACK__is_strike(u32, u32, u32, u32);
 extern "C" u32 YS_MESSAGE_copy(u32, u32, u32, u32) asm("_ZNK2YS7MESSAGE4copyEPc");
 u32 func_00192c90(u32, u32, u32, u32);
-u32 func_00194468(u32, u32, u32, u32);
+u32 YS__OBJ__show_shadow(u32, u32, u32, u32);
 extern "C" u32 YS_STDOBJ_show_picture(u32, u32, u32, u32) asm("_ZN2YS6STDOBJ12show_pictureEi");
 u32 func_0019abe8(u32, u32, u32, u32);
 u32 YS__OBJ__is_exist(u32, u32, u32, u32);

@@ -455,7 +455,7 @@ typedef s32 (*Fn5)(void*, void*, u32, void*, u32, u32, u8, u32);
 struct Obj5 { void** vt; };
 s32 kn__AnimationWork__getType(u8*) asm("kn__AnimationWork__getType");
 // get_field8
-void func_00132cb8(u8*) asm("func_00132cb8");
+void kn__TEXAnmWork__swap(u8*) asm("kn__TEXAnmWork__swap");
 u8* func_00132350(u8*) asm("func_00132350");
 /*TARGET 0011c8f8*/
 s32 kn__ModelObj__draw_(KnModelObj* p, u8* a1, u8 flag, Obj5* o, u32 a4, u32 a5) asm("kn__ModelObj__draw_");
@@ -466,7 +466,7 @@ s32 kn__ModelObj__draw_(KnModelObj* p, u8* a1, u8 flag, Obj5* o, u32 a4, u32 a5)
         ((Fn5)o->vt[21])(o, p->field_40, a4, a1, a5, p->anim_list, 0, *(u32*)(a1 + 52));
     if (r || flag) {
         for (u8* q = (u8*)p->anim_list; q; q = func_00132350(q)) {
-            if (kn__AnimationWork__getType(q) == 1) func_00132cb8(q);  // get_field8
+            if (kn__AnimationWork__getType(q) == 1) kn__TEXAnmWork__swap(q);  // get_field8
         }
     }
     return r;
@@ -724,14 +724,14 @@ s32 func_00109f58(s32, s32, u8) asm("func_00109f58");
 s32 func_00109ea8(s32, s32, u8) asm("func_00109ea8");
 void kn__VU1DrawContext__setPacket(void*, s32, u64, u64, s32, s32, u64, u64) asm("kn__VU1DrawContext__setPacket");
 void kn__VU1DrawContext__setSystemDefaultEnv(void*) asm("kn__VU1DrawContext__setSystemDefaultEnv");
-void func_001342a8() asm("func_001342a8");
+void kn__Vif1__closeImmediatePacket() asm("kn__Vif1__closeImmediatePacket");
 s32 func_00133d38() asm("func_00133d38");
 void sceDmaSend(s32, s32) asm("sceDmaSend");
 /*TARGET 0011cdf0*/
 // two-pass model draw (sibling of 0011ca20)
-void func_0011cdf0(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0* desc, u32 idx) asm("func_0011cdf0");
+void kn__ModelObj__drawImmediate(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0* desc, u32 idx) asm("kn__ModelObj__drawImmediate");
 // two-pass model draw (sibling of 0011ca20)
-void func_0011cdf0(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0* desc, u32 idx)
+void kn__ModelObj__drawImmediate(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0* desc, u32 idx)
 {
     s->local = *l;
     s->local.r[1] *= -1.0f;
@@ -794,7 +794,7 @@ void func_0011cdf0(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0
         m->draw(&s->world, tbl, &d, s->base, s->p56, 1, xf);
     }
     kn__VU1DrawContext__setSystemDefaultEnv(pk);
-    func_001342a8();
+    kn__Vif1__closeImmediatePacket();
     get_and_set_global_34ed4(old);
     sceDmaSend(func_00133d38(), saved);
     sceGsSyncPath(0, 0);
@@ -804,11 +804,11 @@ void func_0011cdf0(Self11cdf0* s, const M11cdf0* w, const M11cdf0* l, Desc11cdf0
 // 0011d3d0 (gap function, not written before)
 namespace g0011d3d0 {
 void kn__ModelObj__setDisplayFlag(u8* p, u32 a) asm("kn__ModelObj__setDisplayFlag");
-u32 func_0011cdf0(u8*, u32, u32, u32, u32) asm("func_0011cdf0");
+u32 kn__ModelObj__drawImmediate(u8*, u32, u32, u32, u32) asm("kn__ModelObj__drawImmediate");
 u32 func_0011d3d0(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e) asm("func_0011d3d0");
 u32 func_0011d3d0(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e) {
     kn__ModelObj__setDisplayFlag(p, d);
-    return func_0011cdf0(p, a, b, c, e);
+    return kn__ModelObj__drawImmediate(p, a, b, c, e);
 }
 }  // namespace g0011d3d0
 
@@ -936,12 +936,12 @@ f32 kn__ModelObj__getPartMatrix(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 // 0011d710 (was src/anon/tiny.cpp)
 namespace n0011d710 {
 // int_to_float_scaled
-void func_00127a88(void*) asm("_Z13func_00127a88Pv");
+void kn__Motion__duplicateMotionContext(void*) asm("_Z34kn__Motion__duplicateMotionContextPv");
 /*TARGET 0011d710*/
 // 0x0010f648: definition moved into src/anon/unit_0010f338.cpp
 void func_0011d710(BD_VALUE* bd) asm("_Z13func_0011d710P8BD_VALUE");
 // 0x0010f648: definition moved into src/anon/unit_0010f338.cpp
-void func_0011d710(BD_VALUE* bd) { func_00127a88(bd); }
+void func_0011d710(BD_VALUE* bd) { kn__Motion__duplicateMotionContext(bd); }
 }  // namespace n0011d710
 
 // 0011d728 (gap function, not written before)
@@ -1316,8 +1316,8 @@ struct ChunkList { s16 tag; s16 pad; u32 n; };
 struct ChunkUser { u8 pad[52]; ChunkList* list; };
 static inline void* ChunkAt(ChunkList* c, s32 i) { return entry_ptr_from_header(kn__getTextureData(c, i)); }
 /*TARGET 0011e260*/
-void func_0011e260(ChunkUser* self, ChunkList* c) asm("func_0011e260");
-void func_0011e260(ChunkUser* self, ChunkList* c)
+void kn__ModelObj__setChunkList(ChunkUser* self, ChunkList* c) asm("kn__ModelObj__setChunkList");
+void kn__ModelObj__setChunkList(ChunkUser* self, ChunkList* c)
 {
     self->list = c;
     func_0011e410(self, ChunkAt(self->list, 0));
@@ -1440,8 +1440,8 @@ struct W1967Anim;
 struct W1967AnimVt { u8 pad[0x20]; s32 (*canLink)(W1967Anim*, W1967Anim*); };
 struct W1967Anim { W1967AnimVt* vt; };
 struct W1967Owner { u8 pad[0x38]; W1967Anim* head; };
-s32 w1967_getType(void*) asm("_Z13func_00132330Pv");
-W1967Anim* w1967_getSub(void*) asm("_Z13func_00132360Pv");
+s32 w1967_getType(void*) asm("_Z27kn__AnimationWork__getOuterPv");
+W1967Anim* w1967_getSub(void*) asm("_Z26kn__AnimationWork__getSyncPv");
 void w1967_link(void*, s32) asm("_Z13func_00132368Pvi");
 W1967Anim* w1967_getNext(void*) asm("_ZNK2kn13AnimationWork7getNextEv");
 /*TARGET 0011e600*/

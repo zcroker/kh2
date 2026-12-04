@@ -21,8 +21,8 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 // 00169f98 (was src/anon/auto80_199_queue.cpp)
 namespace n00169f98 {
 /*TARGET 00169f98*/
-void func_00169f98(u8* a0) asm("_Z13func_00169f98Ph");
-void func_00169f98(u8* a0) {
+void YS__OBJ___OVR_initialize(u8* a0) asm("_Z24YS__OBJ___OVR_initializePh");
+void YS__OBJ___OVR_initialize(u8* a0) {
     if ((((U169Obj*)a0)->flags_588 & 0x20u) == 0) {
         u32 t2 = bar_find_nth(((U169Obj*)a0)->field_7ac, 3, 0);  // entry_array_find_nth
         D_004f6284 = t2;
@@ -302,8 +302,8 @@ void clear_15_words_at1976(u32 a0) {  // clear_15_words_at1976
 // 0016a2e0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0016a2e0 {
 /*TARGET 0016a2e0*/
-void func_0016a2e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0016a2e0jjjjjjjj");
-void func_0016a2e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void YS__OBJ__destroy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16YS__OBJ__destroyjjjjjjjj");
+void YS__OBJ__destroy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 t7 = ((U169Obj*)a0)->flags_7f8;
     t7 = (u32)(t7 & 0x0040u);
     u32 s0 = a0;
@@ -1863,8 +1863,8 @@ s32 func_0016a070_x8187(u8*) asm("func_0016a070");
 void* func_0016c028_x8188(u8*) asm("YS__OBJ__get_pos");
 void sound_create_se_at_pos(s32, void*) asm("sound_create_se_at_pos");
 /*TARGET 0016c168*/
-void func_0016c168(u8* obj, s32 n) asm("func_0016c168");
-void func_0016c168(u8* obj, s32 n) {
+void YS__OBJ__footstep(u8* obj, s32 n) asm("YS__OBJ__footstep");
+void YS__OBJ__footstep(u8* obj, s32 n) {
     s32 id = func_001849b8(obj);
     if (id == 0) return;
     T16c168* t = get_global_1c9408c();

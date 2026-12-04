@@ -31,7 +31,7 @@ s32 func_002570f0(void) asm("func_002570f0");
 void Tz__ScrollBar__Create(s32, s32, s32, s32, s32, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void Tz__CmAbility__SetIndiAbilityDefaultPos(void) asm("Tz__CmAbility__SetIndiAbilityDefaultPos");
 void Tz__CmAbility__UpdateIndiAbilityList(void) asm("Tz__CmAbility__UpdateIndiAbilityList");
-s32 func_00283ab8(s32) asm("func_00283ab8");
+s32 Tz__CmTutorial__isDrawType(s32) asm("Tz__CmTutorial__isDrawType");
 s32 func_0028af88(s32) asm("func_0028af88");
 void func_0028af18(s32, s32) asm("func_0028af18");
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
@@ -122,7 +122,7 @@ done:
     Tz__ScrollBar__Create(D_0035f04c, id, lay, img, t, cnt, cnt, m, 0);
     Tz__CmAbility__SetIndiAbilityDefaultPos();
     Tz__CmAbility__UpdateIndiAbilityList();
-    if (func_00283ab8(2)) {
+    if (Tz__CmTutorial__isDrawType(2)) {
         func_0028af18(D_0035f01c, func_0028af88(D_0035f01c) | 0x400);
         Tz__CmTop__CreatePadHelp(0xcbdd, -1, -1);
     }

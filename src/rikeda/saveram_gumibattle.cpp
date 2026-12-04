@@ -30,7 +30,7 @@ SAVERAM_GUMIBATTLE::SAVERAM_GUMIBATTLE() {
     *(u32*)((u32)this + 3796) = 0;
     *(u32*)((u32)this + 3800) = 0;
     *(u32*)((u32)this + 3804) = 0;
-    func_001e08c8((u8*)this);
+    saveram_gumibattle_add_initial((u8*)this);
     func_001e0958((GB_REC*)this);
 }
 
@@ -39,7 +39,7 @@ SAVERAM_GUMIBATTLE::SAVERAM_GUMIBATTLE() {
 extern "C" {
 
 struct Adj1e0 { s32 off; s32 add; };
-void func_001e08c8(u8* p) {
+void saveram_gumibattle_add_initial(u8* p) {
     Adj1e0 t[10] = {
         { 3, 10 }, { 11, 1 }, { 20, 4 }, { 30, 4 }, { 35, 2 },
         { 50, 2 }, { 53, 2 }, { 59, 3 }, { 210, 1 }, { 0, 0 },

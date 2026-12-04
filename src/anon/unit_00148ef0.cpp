@@ -157,10 +157,10 @@ void func_00144860(W1654Box*, W1654Box*, W1654Box*);
 s32 func_00146730(void*, W1654Box*);
 s32 dk__OctDrawFile__occlusionCulling(W1654Mgr*, W1654Box*);
 void dk__OctDrawFile__sethitTableAddress(W1654Mgr*, s16*);
-void func_00148c50(W1654Mgr*, s32, W1654Box*, s32*, u8, W1654Ob**);
+void dk__OctDrawFile__selectShadowGroup(W1654Mgr*, s32, W1654Box*, s32*, u8, W1654Ob**);
 void kn__ModelObj__drawShadow(s32, W1654Gs*, s16*, W1654Ob**, s32);
 
-void func_00148ef0(W1654Mgr* m, W1654Ob** list, s32 n)
+void dk__OctDrawFile__drawShadowModel(W1654Mgr* m, W1654Ob** list, s32 n)
 {
     W1654Gs g;
     W1654Box box;
@@ -198,7 +198,7 @@ void func_00148ef0(W1654Mgr* m, W1654Ob** list, s32 n)
     cnt = 0;
     dk__OctDrawFile__sethitTableAddress(m, idx);
     idx[0] = -1;
-    func_00148c50(m, 0, &box, &cnt, b, list);
+    dk__OctDrawFile__selectShadowGroup(m, 0, &box, &cnt, b, list);
     idx[cnt] = -1;
     g.c[0] = g.c[1] = g.c[2] = -128;
     g.c[3] = -1;

@@ -412,7 +412,7 @@ void YS__PLAYER_COMMAND__clear_override(void*) asm("YS__PLAYER_COMMAND__clear_ov
 void zero_halfword(void*) asm("zero_halfword");
 void YS__RECOM__init(void*) asm("YS__RECOM__init");
 void YS__PLAYER_COMMAND__clear_menu(void*) asm("YS__PLAYER_COMMAND__clear_menu");
-void func_001bd3a0(void*) asm("func_001bd3a0");
+void player_command_clear_overrides(void*) asm("player_command_clear_overrides");
 void slot_clear(void*) asm("_ZN2YS12COMMAND_SLOT5clearEv");
 void menu_clear(void*) asm("_ZN2YS12COMMAND_MENU5clearEv");
 void menu_reset(void*) asm("_ZN2YS12COMMAND_MENU12reset_cursorEv");
@@ -479,7 +479,7 @@ void YS__PLAYER_COMMAND__PLAYER_COMMAND(u8* p) {
         m += 116;
     }
     YS__PLAYER_COMMAND__clear_menu(p);
-    func_001bd3a0(p);
+    player_command_clear_overrides(p);
 }
 }  // namespace n001bcf80
 
@@ -493,7 +493,7 @@ void YS__PLAYER_COMMAND__clear_override(void*) asm("YS__PLAYER_COMMAND__clear_ov
 void zero_halfword(void*) asm("zero_halfword");
 void YS__RECOM__init(void*) asm("YS__RECOM__init");
 void YS__PLAYER_COMMAND__clear_menu(void*) asm("YS__PLAYER_COMMAND__clear_menu");
-void func_001bd3a0(void*) asm("func_001bd3a0");
+void player_command_clear_overrides(void*) asm("player_command_clear_overrides");
 void slot_clear(void*) asm("_ZN2YS12COMMAND_SLOT5clearEv");
 void menu_clear(void*) asm("_ZN2YS12COMMAND_MENU5clearEv");
 void menu_reset(void*) asm("_ZN2YS12COMMAND_MENU12reset_cursorEv");
@@ -560,7 +560,7 @@ void func_001bd128(u8* p) {
         m += 116;
     }
     YS__PLAYER_COMMAND__clear_menu(p);
-    func_001bd3a0(p);
+    player_command_clear_overrides(p);
 }
 }  // namespace n001bd128
 
@@ -609,8 +609,8 @@ void YS__PLAYER_COMMAND__clear_menu(u8* a0) {
 // ---- 001bd3a0 from src/anon/tiny_auto80_queue.cpp
 namespace n001bd3a0 {
 u32 YS__PLAYER_COMMAND__clear_override(...) asm("YS__PLAYER_COMMAND__clear_override");
-void func_001bd3a0(u8* a0) asm("_Z13func_001bd3a0Ph");
-void func_001bd3a0(u8* a0) {
+void player_command_clear_overrides(u8* a0) asm("_Z30player_command_clear_overridesPh");
+void player_command_clear_overrides(u8* a0) {
     YsCmdOverride* s0 = YS_CMDPLAYER(a0)->over;
     s32 s1 = 6;
     do {
@@ -808,7 +808,7 @@ extern u8 D_00351ec8 asm("D_00351ec8");
 void YS__COMMAND__clear(u8*) asm("YS__COMMAND__clear");
 void YS__RECOM__exec(u8*) asm("YS__RECOM__exec");
 void YS__PLAYER_COMMAND__check_alpha(W1975Self*) asm("YS__PLAYER_COMMAND__check_alpha");
-void func_001bd3a0(W1975Self*) asm("func_001bd3a0");
+void player_command_clear_overrides(W1975Self*) asm("player_command_clear_overrides");
 s32 YS__PLAYER_COMMAND__decide_command(W1975Self*, s32, s32) asm("YS__PLAYER_COMMAND__decide_command");
 void func_0013c720(void) asm("func_0013c720");
 void YS__PLAYER_COMMAND__exec(W1975Self* self) asm("YS__PLAYER_COMMAND__exec");
@@ -820,7 +820,7 @@ void YS__PLAYER_COMMAND__exec(W1975Self* self) {
     YS__RECOM__exec(self->sub2552);
     YS__PLAYER_COMMAND__check_alpha(self);
     if (((W1975AFn)self->ai->vt[16])(self->ai) == 0 || self->isB0() || W1975_ctarget_001c8db8(&D_00351ec8, 0) != 0) {
-        func_001bd3a0(self);
+        player_command_clear_overrides(self);
         self->v.zero();
         return;
     }
@@ -841,7 +841,7 @@ void YS__PLAYER_COMMAND__exec(W1975Self* self) {
     }
     if (self->wk->d0 & 0x100) self->f8 |= 1;
     if (self->wk->d0 & 0x200) self->f8 |= 4;
-    func_001bd3a0(self);
+    player_command_clear_overrides(self);
 }
 }  // namespace n001bd6a8
 
@@ -1106,7 +1106,7 @@ void YS__FIELD_COMMAND__init_field(u8* a0) {
 namespace n001bded8 {
 void YS__PLAYER_COMMAND__clear_menu(u8*) asm("YS__PLAYER_COMMAND__clear_menu");
 void func_001bc720(u8*) asm("func_001bc720");
-void func_001bd3a0(u8*) asm("func_001bd3a0");
+void player_command_clear_overrides(u8*) asm("player_command_clear_overrides");
 void func_001bdf68(u8*) asm("func_001bdf68");
 void YS__FIELD_COMMAND__InitShortcut(void) asm("YS__FIELD_COMMAND__InitShortcut");
 void YS__SUMMON_TABLE__MakeList(u8*) asm("YS__SUMMON_TABLE__MakeList");
@@ -1116,7 +1116,7 @@ void YS__FIELD_COMMAND__init_area(u8* p) {
     func_001bc720((u8*)&YS_CMDPLAYER(p)->menu[0]);
     func_001bc720((u8*)&YS_CMDPLAYER(p)->menu[6]);
     YS_CMDPLAYER(p)->obj = 0;
-    func_001bd3a0(p);
+    player_command_clear_overrides(p);
     func_001bdf68(p);
     YS__FIELD_COMMAND__InitShortcut();
     YS__SUMMON_TABLE__MakeList(YS_CMDPLAYER(p)->field_a52);
@@ -1896,7 +1896,7 @@ u32 func_001bf140(u32 a0, u32 a1) {
 
 // ---- 001bf168 from src/anon/batch_w94.cpp
 namespace n001bf168 {
-void func_00169398(u8*, u32, u32*, s32, u32, f32) asm("func_00169398");
+void YS__OBJ__OBJ(u8*, u32, u32*, s32, u32, f32) asm("YS__OBJ__OBJ");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 extern u32 D_003638d0 asm("D_003638d0");
 extern u32 D_003512e8[] asm("D_003512e8");
@@ -1910,7 +1910,7 @@ static inline f32 rrange(f32 lo, f32 hi) {
 }
 void func_001bf168(u8* p, u32* src, u32 arg, u32 owner, f32 f) asm("func_001bf168");
 void func_001bf168(u8* p, u32* src, u32 arg, u32 owner, f32 f) {
-    func_00169398(p, *src, src, 4, arg, rrange(-3.1415927f, 3.1415927f));
+    YS__OBJ__OBJ(p, *src, src, 4, arg, rrange(-3.1415927f, 3.1415927f));
     YS_PRIZE(p)->flags_588 |= 0x40000;
     YS_PRIZE(p)->item = owner;
     YS_PRIZE(p)->scale_base = f;
@@ -1928,13 +1928,13 @@ void func_001bf168(u8* p, u32* src, u32 arg, u32 owner, f32 f) {
 namespace n001bf270 {
 extern u32 D_003638d0 asm("D_003638d0");
 extern u32 D_003512e8 asm("D_003512e8");
-void func_00169398(void*, u32, void*, s32, s32, f32) asm("func_00169398");
+void YS__OBJ__OBJ(void*, u32, void*, s32, s32, f32) asm("YS__OBJ__OBJ");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
 static inline f32 rf() { D_003638d0 = D_003638d0 * 0x10dcd; return (f32)D_003638d0 * 2.3283064e-10f; }
 static inline f32 rnd2(f32 lo, f32 w) { return lo + rf() * w; }
 void YS__PRIZEBOX__PRIZEBOX(u8* a0, u32* a1, s32 a2, u32 a3, f32 f) asm("YS__PRIZEBOX__PRIZEBOX");
 void YS__PRIZEBOX__PRIZEBOX(u8* a0, u32* a1, s32 a2, u32 a3, f32 f) {
-    func_00169398(a0, *a1, a1, 4, a2, rnd2(-3.1415927f, 6.2831855f));
+    YS__OBJ__OBJ(a0, *a1, a1, 4, a2, rnd2(-3.1415927f, 6.2831855f));
     YS_PRIZE(a0)->flags_588 |= 0x40000;
     YS_PRIZE(a0)->item = a3;
     YS_PRIZE(a0)->scale_base = f;
@@ -1962,8 +1962,8 @@ static inline V7e operator-(const V7e& a, const V7e& b) {
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(&r), "r"(&a), "r"(&b) : "memory");
     return r;
 }
-s32 func_001bfca0(void*) asm("func_001bfca0");
-void func_001991a8(s32, s32) asm("func_001991a8");
+s32 is_result_0x883(void*) asm("is_result_0x883");
+void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 V7e* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 V7e YS__OBJ__get_center_pos(void*) asm("YS__OBJ__get_center_pos");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
@@ -1973,8 +1973,8 @@ void YS__ITEM__Get(void*, void*, s32) asm("YS__ITEM__Get");
 void YS__PRIZEBOX__get(u8* p, u8* t) asm("YS__PRIZEBOX__get");
 void YS__PRIZEBOX__get(u8* p, u8* t) {
     YS_PRIZE(p)->getter = (YsCmdObj*)t;
-    if (func_001bfca0(p)) {
-        if (YS_PRIZE(p)->getter->flags_588 & 0x80) func_001991a8(81, 1);
+    if (is_result_0x883(p)) {
+        if (YS_PRIZE(p)->getter->flags_588 & 0x80) YS__SIGNAL__Call(81, 1);
         YS_PRIZE(p)->getter->field_acc++;
     } else {
         void* r = YS__ITEM__WhereGet((void*)YS_PRIZE(p)->item, func_0016a070(YS_PRIZE(p)->getter), 1);
@@ -1998,7 +1998,7 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 obj_is_blocked(u8*) asm("obj_is_blocked");
 u32 YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 s32 YS__PRIZE__CanGet(u8*, u32, f32, f32) asm("YS__PRIZE__CanGet");
-s32 func_001bfca0(u8*) asm("func_001bfca0");
+s32 is_result_0x883(u8*) asm("is_result_0x883");
 u8* YS__ENEMY__Each(u8*) asm("YS__ENEMY__Each");
 s32 YS__STATUS__IsPrizeDrain(void) asm("YS__STATUS__IsPrizeDrain");
 s32 YS__STATUS__IsPeterpanPrizeDrain(void) asm("YS__STATUS__IsPeterpanPrizeDrain");
@@ -2012,7 +2012,7 @@ void func_001bf4e8(u8* p) {
     if (YS_PRIZE(p)->state & 4) return;
     if (!obj_is_blocked(p)) return;
     if (!hit(o, p)) {
-        if (func_001bfca0(p)) {
+        if (is_result_0x883(p)) {
             for (o = 0; (o = YS__ENEMY__Each(o)) != 0;) {
                 if (hit(o, p)) { YS__PRIZEBOX__get(p, o); return; }
             }
@@ -2240,8 +2240,8 @@ void ttarget0_001bfc28(void) {
 // ---- 001bfca0 from src/anon/tiny_jal_wrappers.cpp
 namespace n001bfca0 {
 u32 func_0016a020(u32, u32, u32, u32) asm("_Z13func_0016a020jjjj");
-u32 func_001bfca0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001bfca0jjjj");
-u32 func_001bfca0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 is_result_0x883(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15is_result_0x883jjjj");
+u32 is_result_0x883(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = func_0016a020(r4, r5, r6, r7);
     r2 = (u32)(r2 ^ 0x0883u);
@@ -2254,7 +2254,7 @@ u32 func_001bfca0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001bfcc8 {
 void YS__OBJ__get_target_pos(void*, void*) asm("YS__OBJ__get_target_pos");
 void YS__OBJENTRY__Appear(s32, void*, f32) asm("YS__OBJENTRY__Appear");
-void func_001991a8(s32, s32) asm("func_001991a8");
+void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void YS__PRIZEBOX__DropNmPresent(u8* p, s32 n) asm("YS__PRIZEBOX__DropNmPresent");
 void YS__PRIZEBOX__DropNmPresent(u8* p, s32 n) {
     u8 buf[16];
@@ -2264,7 +2264,7 @@ void YS__PRIZEBOX__DropNmPresent(u8* p, s32 n) {
     if (YS_CMDOBJ(p)->field_acc < n) n = YS_CMDOBJ(p)->field_acc;
     for (i = 0; i < n; i++) YS__OBJENTRY__Appear(2179, buf, 0.0f);
     YS_CMDOBJ(p)->field_acc -= n;
-    if (YS_CMDOBJ(p)->flags_588 & 0x80) func_001991a8(80, n);
+    if (YS_CMDOBJ(p)->flags_588 & 0x80) YS__SIGNAL__Call(80, n);
 }
 }  // namespace n001bfcc8
 
@@ -2307,8 +2307,8 @@ static inline Col scale(Ent* p) {
           (s32)((f32)(p->c.b - 0x80) * k) + 0x80, (s32)((f32)(p->c.a - 0x80) * k) + 0x80);
     return c;
 }
-Out* func_001bfda0(Blk* blk, Col* src) asm("func_001bfda0");
-Out* func_001bfda0(Blk* blk, Col* src) {
+Out* YS__PARTS_COLOR__make_draw_color(Blk* blk, Col* src) asm("YS__PARTS_COLOR__make_draw_color");
+Out* YS__PARTS_COLOR__make_draw_color(Blk* blk, Col* src) {
     s32 n = 0;
     for (s32 i = 0; i < 8; i++) {
         Ent* p = &blk->e[i];

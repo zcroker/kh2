@@ -42,7 +42,7 @@ void dk__OctDrawFile__cacheFindDrawObject(struct H147* h, struct O147* o) {
 
 // 001471d8 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n001471d8 {
-u32 func_00148a08(u32, u32, u32, u32) asm("_Z13func_00148a08jjjj");
+u32 dk__OctDrawFile__drawRequestOneObject(u32, u32, u32, u32) asm("_Z37dk__OctDrawFile__drawRequestOneObjectjjjj");
 /*TARGET 001471d8*/
 // 0x00138c10: definition moved into src/anon/unit_00138480.cpp
 
@@ -52,7 +52,7 @@ u32 func_001471d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001471d8jjjj");
 u32 func_001471d8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r5;
-    r2 = func_00148a08(r4, r5, r6, r7);
+    r2 = dk__OctDrawFile__drawRequestOneObject(r4, r5, r6, r7);
     r15 = ((OctDrawObj*)r16)->field_8;
     r14 = (u32)((s32)0u + (-5));
     r15 = (u32)(r15 & r14);
@@ -63,13 +63,13 @@ u32 func_001471d8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00147210 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00147210 {
-u32 func_00148a08(u32, u32, u32, u32) asm("_Z13func_00148a08jjjj");
+u32 dk__OctDrawFile__drawRequestOneObject(u32, u32, u32, u32) asm("_Z37dk__OctDrawFile__drawRequestOneObjectjjjj");
 /*TARGET 00147210*/
 u32 func_00147210(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00147210jjjj");
 u32 func_00147210(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r5;
-    r2 = func_00148a08(r4, r5, r6, r7);
+    r2 = dk__OctDrawFile__drawRequestOneObject(r4, r5, r6, r7);
     r15 = ((OctDrawObj*)r16)->field_8;
     r15 = (u32)(r15 | 0x0004u);
     ((OctDrawObj*)r16)->field_8 = r15;
@@ -163,8 +163,8 @@ void func_00148ac0(W1649Mgr*) asm("func_00148ac0");
 void dk__OctDrawFile__calcCameraRelative(W1649Mgr*, W1649Ob*) asm("dk__OctDrawFile__calcCameraRelative");
 f32 dk__OctDrawFile__calcObjZ(W1649Mgr*, W1649Ob*, W1649Pos*) asm("dk__OctDrawFile__calcObjZ");
 void dk__OctDrawFile__quickSort(void*, void*, s32, s32) asm("dk__OctDrawFile__quickSort");
-void func_00148e40(W1649Mgr*, W1649Ob*, W1649Ob** out, s32* n) asm("func_00148e40");
-void func_00148ef0(W1649Mgr*, W1649Ob**, s32) asm("func_00148ef0");
+void dk__OctDrawFile__drawShadowObject(W1649Mgr*, W1649Ob*, W1649Ob** out, s32* n) asm("dk__OctDrawFile__drawShadowObject");
+void dk__OctDrawFile__drawShadowModel(W1649Mgr*, W1649Ob**, s32) asm("dk__OctDrawFile__drawShadowModel");
 s32 func_00147a68(W1649Mgr*, s32*, s32*) asm("func_00147a68");
 void func_00147aa8(W1649Mgr*, W1649Ob*, f32) asm("func_00147aa8");
 void W1649_effCreate(void*) asm("_ZN3ryj6EFFECT6CreateEPN2dk10UserEffectE");
@@ -239,10 +239,10 @@ void dk__OctDrawFile__drawObjectAll(W1649Mgr* m)
             }
         }
         nb = 0;
-        func_00148e40(m, e->obj, buf, &nb);
+        dk__OctDrawFile__drawShadowObject(m, e->obj, buf, &nb);
         if (nb) {
             buf[nb] = 0;
-            func_00148ef0(m, buf, nb);
+            dk__OctDrawFile__drawShadowModel(m, buf, nb);
         }
     }
     if (!m->grouped) {
@@ -841,8 +841,8 @@ void dk__OctDrawFile__drawModel(W1790Mgr* g, W1790Node* n) {
 // 00148528 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00148528 {
 /*TARGET 00148528*/
-void func_00148528(u32 a0) asm("_Z13func_00148528j");
-void func_00148528(u32 a0) {
+void dk__OctDrawFile__showSky(u32 a0) asm("_Z24dk__OctDrawFile__showSkyj");
+void dk__OctDrawFile__showSky(u32 a0) {
     u32 t6 = (u32)((OctDrawFile*)a0)->field_5370;
     if (t6 != 0u) {
         u32 t7 = ((OctDrawObj*)t6)->flags;
@@ -1050,10 +1050,10 @@ f32 dk__OctDrawFile__calcObjZ(u8* o, Ent34* e, const V34* q)
 
 // 00148a08 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00148a08 {
-void func_00148a08(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00148a08");
+void dk__OctDrawFile__drawRequestOneObject(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__OctDrawFile__drawRequestOneObject");
 /*TARGET 00148a08*/
-void func_00148a08(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00148a08");
-void func_00148a08(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void dk__OctDrawFile__drawRequestOneObject(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__OctDrawFile__drawRequestOneObject");
+void dk__OctDrawFile__drawRequestOneObject(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = ((OctDrawObj*)a1)->group;
     idx <<= 3;
     a0 += idx;  // a0 now points idx groups further: groups[0] below is groups[group] (groups[idx] does not match)

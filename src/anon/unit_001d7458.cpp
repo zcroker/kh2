@@ -114,7 +114,7 @@ u32* func_001ba158(void) asm("func_001ba158");
 extern u32 D_003527e4 asm("D_003527e4");
 f32 func_00191b70(void) asm("func_00191b70");
 s32 func_001a5bd0(u8*, s32, f32) asm("func_001a5bd0");
-void func_001d7638(u8*, s32) asm("func_001d7638");
+void colosseum_prize_appear(u8*, s32) asm("colosseum_prize_appear");
 s32 YS__MISSION__GetComboCounter(s32) asm("YS__MISSION__GetComboCounter");
 void YS__PRIZE_COLOSSEUM__AppearTable(u8* p, u8* q) asm("YS__PRIZE_COLOSSEUM__AppearTable");
 void YS__PRIZE_COLOSSEUM__AppearTable(u8* p, u8* q) {
@@ -122,10 +122,10 @@ void YS__PRIZE_COLOSSEUM__AppearTable(u8* p, u8* q) {
     f32 x = func_00191b70();
     if ((s32)func_001ba158()[5] > 0) x += x;
     for (s32 k = 0; k < 9; k++)
-        for (s32 j = 0; j < func_001a5bd0(q, k, x); j++) func_001d7638(p, 1);
+        for (s32 j = 0; j < func_001a5bd0(q, k, x); j++) colosseum_prize_appear(p, 1);
     s32 n = YS__MISSION__GetComboCounter(0) / 2;
     if (n >= 7) n = 6;
-    for (s32 i = 0; i < n; i++) func_001d7638(p, 0);
+    for (s32 i = 0; i < n; i++) colosseum_prize_appear(p, 0);
 }
 } // n001d7538
 
@@ -140,8 +140,8 @@ u8* func_001a5420(u32, void*, u32) asm("func_001a5420");
 void func_001d76c8(void) asm("func_001d76c8");
 void YS__MISSION__AddCountForce(u32, s32) asm("YS__MISSION__AddCountForce");
 u8* func_001ba158(void) asm("func_001ba158");
-void func_001d7638(u32 a0, s32 i) asm("func_001d7638");
-void func_001d7638(u32 a0, s32 i) {
+void colosseum_prize_appear(u32 a0, s32 i) asm("colosseum_prize_appear");
+void colosseum_prize_appear(u32 a0, s32 i) {
     u8* r = func_001a5420(D_003527e4, &D_0036e600[i], a0);
     if (!r) return;
     u32 v = D_0036e620[i];
@@ -542,8 +542,8 @@ void YS__ENEMYBASE__ENEMYBASE(u8* o, u8* a, u32 b) {
 namespace n001d7e00 {
 void func_00190920(void*, s32, void*) asm("func_00190920");
 void YS__STDOBJ___OVR_initialize(void*) asm("YS__STDOBJ___OVR_initialize");
-void func_001d7e00(u8* p) asm("func_001d7e00");
-void func_001d7e00(u8* p) {
+void YS__ENEMYBASE___OVR_initialize(u8* p) asm("YS__ENEMYBASE___OVR_initialize");
+void YS__ENEMYBASE___OVR_initialize(u8* p) {
     func_00190920(((YsU1bObj*)p)->field_9f4, 2, p);
     YS__STDOBJ___OVR_initialize(p);
 }

@@ -54,7 +54,7 @@ typedef char check_odo_120[(offsetof(OctDrawObj, field_120) == 0x120) ? 1 : -1];
 typedef char check_odo_size[(sizeof(OctDrawObj) == 0x128) ? 1 : -1];
 
 struct OctDrawGroup {
-    u32 flags;              // bit0 set by func_00148a08
+    u32 flags;              // bit0 set by dk__OctDrawFile__drawRequestOneObject
     u32 field_4;
 };
 

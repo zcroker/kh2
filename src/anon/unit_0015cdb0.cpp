@@ -122,7 +122,7 @@ void func_0015d208(f32* a, f32* b) {
 }
 
 // Camera mode 1 update: fix the radian, smooth if asked, then apply to the camera.
-void func_0015d2e8(u8* a0, u8* a1, u8* a2, u8 a3, u8 a4, u8 a5, f32 f0, f32 f1) {
+void dk__EventCamera__lookAt(u8* a0, u8* a1, u8* a2, u8 a3, u8 a4, u8 a5, f32 f0, f32 f1) {
     s32 m = func_001069e8();
     void* c;
     if (m != 1) return;

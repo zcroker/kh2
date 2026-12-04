@@ -69,8 +69,8 @@ s32 m2c3638_isCursorMove(s32) asm("_ZN2Tz6Select12isCursorMoveEv");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32);
 s32 func_0028b040(s32);
 void Tz__ScrollBar__SetPos(void*, s32);
-u32 func_002c2598(u32, s32);
-u8 func_002c2688(u32, s32);
+u32 landing_nth_entry_name(u32, s32);
+u8 landing_nth_entry_flag(u32, s32);
 s32 m2c3638_00192048(s32) asm("_Z16u_tail4_00192048jjjj");
 void m2c3638_msgCreate(void*, s32, s32, s32, s32, s32, s32) asm("_ZN2dk13SpriteMessage6createEiPvPN2YI5IMAGEEiPKN2YS7MESSAGEEii");
 void m2c3638_getSeqColorOn(void*) asm("_ZN2dk5Obj2D13getSeqColorOnEv");
@@ -216,8 +216,8 @@ void dk__WM_LANDING__selectList(M2c3638* m)
         s32 idx = top + i;
         if (idx < 0) return;
         if (idx >= m->nList2) return;
-        m->rowPtr[i]->f408 = func_002c2598(m->course, idx);
-        m2c3638_sprSetNum(&m->rows[i], func_002c2688(m->course, idx) ? D_0037558c : D_00375590);
+        m->rowPtr[i]->f408 = landing_nth_entry_name(m->course, idx);
+        m2c3638_sprSetNum(&m->rows[i], landing_nth_entry_flag(m->course, idx) ? D_0037558c : D_00375590);
     }
     return;
 }

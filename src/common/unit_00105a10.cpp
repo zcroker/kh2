@@ -13,7 +13,7 @@ void WORLDMAP__gumiToWorldMap(void);
 void func_002bd788(u32);
 void func_002bd730(u32, u32, u32, u32);
 void func_002bd760(u32);
-void func_002bd7d8(void);
+void global_cleanup(void);
 void func_002f8aa0(f32);
 void cosf_v(f32) asm("cosf");
 void func_0016f448(u32);
@@ -51,7 +51,7 @@ void func_00105a20(void) {
     func_002bd788(0);
     func_002bd730(0, 0, 0, 0);
     func_002bd760(720);
-    func_002bd7d8();
+    global_cleanup();
 
     func_002f8aa0(f20);
     cosf_v(f20);

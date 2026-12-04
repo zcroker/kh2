@@ -776,25 +776,25 @@ void wtarget_002eda40(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002eda40jjjj"
 // --- 002eda40
 // Count the timer down by one; fire event 151 when it runs out.
 extern f32 D_00349e10 asm("D_00349e10");
-void func_001991a8(u32, u32) asm("func_001991a8");
+void YS__SIGNAL__Call(u32, u32) asm("YS__SIGNAL__Call");
 /*TARGET 002eda40*/
 void wtarget_002eda40(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002eda40jjjj");
 void wtarget_002eda40(u32 a, u32 b, u32 c, u32 d) {
     f32* p = (f32*)a;
     if (0.0f < *p) {
         *p = *p - D_00349e10;
-        if (*p <= 0.0f) func_001991a8(151, 0);
+        if (*p <= 0.0f) YS__SIGNAL__Call(151, 0);
     }
 }
 }  // namespace n002eda40
 
 // 002eda90 (was src/anon/batch_w44.cpp)
 namespace n002eda90 {
-void func_001991a8(s32) asm("func_001991a8");
+void YS__SIGNAL__Call(s32) asm("YS__SIGNAL__Call");
 /*TARGET 002eda90*/
 void Ts__SKATEBOARDSCORE__add_count(f32* p, f32 f) asm("Ts__SKATEBOARDSCORE__add_count");
 void Ts__SKATEBOARDSCORE__add_count(f32* p, f32 f) {
-    func_001991a8(140);
+    YS__SIGNAL__Call(140);
     f32 v = *p;
     if (v < f) *p = v = f;
     *p = (1.0f < v) ? v : 1.0f;
@@ -805,7 +805,7 @@ void Ts__SKATEBOARDSCORE__add_count(f32* p, f32 f) {
 namespace n002edaf8 {
 // 0x0019ac30: definition moved into src/anon/unit_00199688.cpp
 
-extern "C" u32 func_001991a8(...) asm("func_001991a8");
+extern "C" u32 YS__SIGNAL__Call(...) asm("YS__SIGNAL__Call");
 /*TARGET 002edaf8*/
 void func_002edaf8(f32* a0) asm("_Z13func_002edaf8Pf");
 void func_002edaf8(f32* a0) {
@@ -813,7 +813,7 @@ void func_002edaf8(f32* a0) {
     f32 f0 = a0[0];
     if (f1 < f0) {
         a0[0] = f1;
-        func_001991a8(151, 0);
+        YS__SIGNAL__Call(151, 0);
     }
 }
 }  // namespace n002edaf8
@@ -900,8 +900,8 @@ u32 YS__OBJ__Each(u32) asm("YS__OBJ__Each");
 u32 func_001c0cd8(u32) asm("func_001c0cd8");
 void func_001c1020(u32, u32) asm("func_001c1020");
 /*TARGET 002edca0*/
-void func_002edca0(u32 key, u32 arg) asm("func_002edca0");
-void func_002edca0(u32 key, u32 arg) {
+void Ts__OBJATTACH__Replace(u32 key, u32 arg) asm("Ts__OBJATTACH__Replace");
+void Ts__OBJATTACH__Replace(u32 key, u32 arg) {
     u32 o = 0;
     while ((o = YS__OBJ__Each(o))) {
         if (func_001c0cd8(o) && ((Obj2edca0*)o)->field_570 == key) func_001c1020(o, arg);
@@ -1285,11 +1285,11 @@ namespace n002ee400 {
 extern u8 D_01e2c080[] asm("D_01e2c080");
 extern u8 D_00363808[] asm("D_00363808");
 extern u8 D_003637e0[] asm("D_003637e0");
-void func_00325840(void*, void*) asm("func_00325840");
+void list_unlink_off32(void*, void*) asm("list_unlink_off32");
 void gap_002ee400(void** p) asm("gap_002ee400");
 void gap_002ee400(void** p) {
     *(u32*)p = (u32)D_00363808;
-    func_00325840(D_01e2c080, p);
+    list_unlink_off32(D_01e2c080, p);
     *p = D_003637e0;
 }
 }  // namespace n002ee400
@@ -1299,7 +1299,7 @@ namespace n002ee448 {
 extern u8 D_01e2c080[] asm("D_01e2c080");
 extern u8 D_00363808[] asm("D_00363808");
 extern u8 D_003637e0[] asm("D_003637e0");
-void func_00325840(void*, void*) asm("func_00325840");
+void list_unlink_off32(void*, void*) asm("list_unlink_off32");
 void func_00106420(void*) asm("func_00106420");
 /*TARGET 002ee448*/
 // destructor: unregister from the list at D_01e2c080, then the base destructor
@@ -1307,7 +1307,7 @@ void menu__Window__dtor_delete(void** p) asm("menu__Window__dtor_delete");
 // destructor: unregister from the list at D_01e2c080, then the base destructor
 void menu__Window__dtor_delete(void** p) {
     *(u32*)p = (u32)D_00363808;
-    func_00325840(D_01e2c080, p);
+    list_unlink_off32(D_01e2c080, p);
     *p = D_003637e0;
     func_00106420(p);
 }

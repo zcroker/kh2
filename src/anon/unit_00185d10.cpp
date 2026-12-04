@@ -204,11 +204,11 @@ u32 _Z16ctarget_00187ab8jjjj(u32 a0, u32 a1) asm("_Z16ctarget_00187ab8jjjj");
 void func_00187ef0(u32 a0, u32 a1) asm("func_00187ef0");
 void _ZN2YS3ACT5clearEv(u32 a0) asm("_ZN2YS3ACT5clearEv");
 void YS__ACT__start(u32 a0, u32 a1) asm("YS__ACT__start");
-void func_001881f8(u32 a0, u32 a1) asm("func_001881f8");
+void YS__ACT__push(u32 a0, u32 a1) asm("YS__ACT__push");
 void YS__OBJ___OVR_leave_req(u8* a0) asm("YS__OBJ___OVR_leave_req");
 void YS__BTLOBJ___OVR_leave_req(u32 a0) asm("YS__BTLOBJ___OVR_leave_req");
 void _ZN2YS6BTLOBJ8sys_deadEv(u32 a0) asm("_ZN2YS6BTLOBJ8sys_deadEv");
-void func_001881f8(u32 a0, u32 a1) asm("func_001881f8");
+void YS__ACT__push(u32 a0, u32 a1) asm("YS__ACT__push");
 void _ZN2YS3ACT4pushEPc(u32 a0, u32 a1) asm("_ZN2YS3ACT4pushEPc");
 
 }
@@ -2173,8 +2173,8 @@ void act_pri_start(Act* a) {
 
 // 1881f8
 namespace src7 {
-void func_001881f8(u32 a0, u32 a1) asm("func_001881f8");
-void func_001881f8(u32 a0, u32 a1) {
+void YS__ACT__push(u32 a0, u32 a1) asm("YS__ACT__push");
+void YS__ACT__push(u32 a0, u32 a1) {
     u32 s0 = a0;
     if ((YS_ACT(a0)->flags_9c & 1) != 0) return;
     u32 v0 = _Z16ctarget_00187ab8jjjj(YS_ACT(a0)->table, a1);
@@ -2188,7 +2188,7 @@ namespace src7 {
 void YS__ACT__child_push(u32 a0, u32 a1) asm("YS__ACT__child_push");
 void YS__ACT__child_push(u32 a0, u32 a1) {
     u32 s0 = a0;
-    func_001881f8(s0, a1);
+    YS__ACT__push(s0, a1);
 
     s32 t15 = YS_ACT(s0)->rd;
     s32 t14 = t15 + 15;
@@ -2258,7 +2258,7 @@ u32 YS__ACT__callback(u8* p, s32 i, u32* a2, u32 a3) {
 
 // ==== from src/anon/batch_w12.cpp
 namespace src50 {
-void func_0016cc18(void*, void*, void*, void*, s32) asm("func_0016cc18");
+void YS__VM__syscallback(void*, void*, void*, void*, s32) asm("YS__VM__syscallback");
 
 }
 
@@ -2270,7 +2270,7 @@ s32 func_00188398(u8* o, void* a, void* b, void* c) {
     u8* x = YS_ACT(o)->owner;
     w = (void*)YS_BTL(*(u8**)(x + 4))->field_484;
     if (w) {
-        if (a) { func_0016cc18(w, a, b, c, 0); return 1; }
+        if (a) { YS__VM__syscallback(w, a, b, c, 0); return 1; }
     }
     return 0;
 }

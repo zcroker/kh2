@@ -423,7 +423,7 @@ func_00268460:
 	li	$15,9
 	bne	$14,$15,.L00268a9c
 	lw	$15,48($29)
-	jal	func_00283ab8
+	jal	Tz__CmTutorial__isDrawType
 	move	$4,$0
 	bnezl	$2,.L00268ab4
 	lui	$16,0x36
@@ -431,7 +431,7 @@ func_00268460:
 .L00268a9c:
 	bne	$15,$21,.L00268ad8
 	nop
-	jal	func_00283ab8
+	jal	Tz__CmTutorial__isDrawType
 	li	$4,3
 	beqz	$2,.L00268ad8
 	lui	$16,%hi(D_0035f01c)

@@ -11,7 +11,7 @@ extern "C" s32 strlen(const char*);
 extern "C" s32 toupper(s32 c);
 
 // ---- globals (.data 0x34d3c0) ----
-void PadClear_g(void*, u64) asm("_Z16wtarget_00167658jjjj");
+void PadClear_g(void*, u64) asm("_Z14YS__PAD__clearjjjj");
 void PadList_g(void*) asm("_Z13func_0031a830Pv");
 inline void* operator new(unsigned int, void* p) { return p; }
 struct PadQ { u8 b[16]; ~PadQ() {} } __attribute__((aligned(16)));
@@ -188,8 +188,8 @@ void pad_set_repeat_timing(f32 x, f32 y, f32 z) {
 
 // 00167658 (src/anon/batch_w28.cpp)
 namespace p7 {
-void wtarget_00167658(u32, u64, u32, u32) asm("_Z16wtarget_00167658jjjj");
-void wtarget_00167658(u32 a, u64 m, u32, u32) {
+void YS__PAD__clear(u32, u64, u32, u32) asm("_Z14YS__PAD__clearjjjj");
+void YS__PAD__clear(u32 a, u64 m, u32, u32) {
     u64* p = (u64*)a;
     p[0] &= m;
     p[1] &= m;
@@ -489,7 +489,7 @@ s32 func_00242a00(void) asm("func_00242a00");
 u64 YS__HARDPAD__get_stick_value(Pad*, u8*) asm("YS__HARDPAD__get_stick_value");
 void sif_send_tag(Pad*, u32) asm("sif_send_tag");
 void pad_update_button_state(Pad*, u64) asm("pad_update_button_state");
-void func_00167658(Pad*, u32) asm("func_00167658");
+void YS__PAD__clear(Pad*, u32) asm("YS__PAD__clear");
 static inline bool IsJp(s32 st) { return func_00105c30() == st || func_00105c30() == 8; }
 // Pad read: maps raw buttons (with region-dependent swaps) into the 64-bit button word.
 void pad_read_port(Pad* p) {
@@ -524,7 +524,7 @@ done:
     if (ok == 1) {
         if (p->connected != 1) p->btn = btn;
         pad_update_button_state(p, btn);
-    } else func_00167658(p, 0);
+    } else YS__PAD__clear(p, 0);
     p->connected = ok;
     p->u.c.b69 = 0;
     p->u.c.b68 = 0;
@@ -670,14 +670,14 @@ u32 pad_remap_port(u8* p) {
 
 // 00167d68 (src/anon/batch_w60.cpp)
 namespace p21 {
-void func_00167658(void*, s32) asm("func_00167658");
+void YS__PAD__clear(void*, s32) asm("YS__PAD__clear");
 u64 pad_remap_port(void*) asm("pad_remap_port");
 void pad_update_button_state(void*, u64) asm("pad_update_button_state");
 struct Flags167 { u32 a : 1; u32 b : 1; };
 static inline bool flagA167(u8* p) { return ((Flags167*)(p + 72))->a; }
 void pad_update_logical(u8* p) {
     if (flagA167(p)) {
-        func_00167658(p, 0);
+        YS__PAD__clear(p, 0);
     } else {
         u64 v = pad_remap_port(p);
         if (*(u32*)(p + 72) & 2) *(u64*)p = v;
@@ -693,20 +693,20 @@ void pad_update_logical(u8* p) {
 
 // 00167e00 (src/anon/tiny_wrappers_more.cpp)
 namespace p22 {
-u32 func_00167658(u32, u32, u32, u32) asm("func_00167658");
+u32 YS__PAD__clear(u32, u32, u32, u32) asm("YS__PAD__clear");
 u32 pad_lock(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)(a0) + 72u) = (u32)(((u32)(((u32)(*(u32*)((u32)(a0) + 72u)))) | 0x1u));
-    return func_00167658(a0, 0x00000000u, a2, a3);
+    return YS__PAD__clear(a0, 0x00000000u, a2, a3);
 }
 }  // namespace p22
 
 // 00167e28 (src/anon/batch_w31.cpp)
 namespace p23 {
-void func_00167658(void*, int) asm("func_00167658");
+void YS__PAD__clear(void*, int) asm("YS__PAD__clear");
 u64 pad_remap_port(void*) asm("pad_remap_port");
 void pad_unlock(u8* p) {
     *(u32*)(p + 72) &= ~1;
-    func_00167658(p, 0);
+    YS__PAD__clear(p, 0);
     *(u64*)p = pad_remap_port(p);
 }
 }  // namespace p23
@@ -761,7 +761,7 @@ u32 func_00167f18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 00167f38 (src/anon/batch_w63.cpp)
 namespace p28 {
-void func_00167658(void*, s32) asm("func_00167658");
+void YS__PAD__clear(void*, s32) asm("YS__PAD__clear");
 extern u32 D_0034d788[] asm("D_0034d788");
 extern u32 D_0034d7ac asm("D_0034d7ac");
 extern u8 D_0034d6c0[] asm("D_0034d6c0");
@@ -771,7 +771,7 @@ void pad_set_button_map(s32 idx) {
     u8* p = D_0034d6c0;
     u8* end = p + 192;
     do {
-        func_00167658(p, 255);
+        YS__PAD__clear(p, 255);
         p += 96;
     } while ((s32)p < (s32)end);
     D_004f5250 = idx;

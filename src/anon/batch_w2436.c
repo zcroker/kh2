@@ -41,4 +41,4 @@ static inline struct N19b3d0* Next19b3d0(struct O19b3d0* o, struct N19b3d0* p) {
     return !p ? o->first : p->next;
 }
 
-struct N19b3d0* func_0019b3d0(struct O19b3d0* o, void* arg);  /* 0x0019b3d0: definition moved into src/anon/unit_00199688.cpp */
+struct N19b3d0* YS__UNIT_GROUP__get_in_rtn_appeal_zone(struct O19b3d0* o, void* arg);  /* 0x0019b3d0: definition moved into src/anon/unit_00199688.cpp */

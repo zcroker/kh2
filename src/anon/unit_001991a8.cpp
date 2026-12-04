@@ -67,7 +67,7 @@ void func_00102c18(s32, s32, void*);
 void func_001993a0(s32 event);
 void func_00199280(void);
 
-s32 func_001991a8(s32 n, s32 a) {
+s32 YS__SIGNAL__Call(s32 n, s32 a) {
     s32 r = 1;
     func_001993a0(n);
     switch (n) {
@@ -114,7 +114,7 @@ void func_00199280(void) {
         default:
             continue;
         }
-        func_001991a8(e->event, e->arg);
+        YS__SIGNAL__Call(e->event, e->arg);
         return;
     }
 }

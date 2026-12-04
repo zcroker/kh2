@@ -641,8 +641,8 @@ extern void* D_0035f5ec asm("D_0035f5ec");
 extern El* D_0035f5f0 asm("D_0035f5f0");
 void func_00106420(void*) asm("func_00106420");
 /*TARGET 002a4d48*/
-void func_002a4d48(void) asm("func_002a4d48");
-void func_002a4d48(void) {
+void Tz__JmBattle__Exit(void) asm("Tz__JmBattle__Exit");
+void Tz__JmBattle__Exit(void) {
     if (D_0035f5ec) { func_00106420(D_0035f5ec); D_0035f5ec = 0; }
     if (D_0035f5f0) { delete[] D_0035f5f0; D_0035f5f0 = 0; }
 }

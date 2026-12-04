@@ -247,8 +247,8 @@ struct E230878 { u8* a; u8* b; };
 union U230878 { E230878* p; s32 i; };
 extern U230878 D_0035dce8_878 asm("D_0035dce8");
 /*TARGET 00230878*/
-void func_00230878(u8* q) asm("func_00230878");
-void func_00230878(u8* q) {
+void sa__EVENT__set_spline_point_data_set(u8* q) asm("sa__EVENT__set_spline_point_data_set");
+void sa__EVENT__set_spline_point_data_set(u8* q) {
     s32 i;
     s16 id = *(s16*)(q + 4);
     for (i = 0; i < 64; i++) {
@@ -275,8 +275,8 @@ extern E23a* D_0035dcec asm("D_0035dcec");
 extern E23b* D_0035dcfc asm("D_0035dcfc");
 extern E23c* D_0035dce8 asm("D_0035dce8");
 /*TARGET 002308c8*/
-void func_002308c8(A23* a) asm("func_002308c8");
-void func_002308c8(A23* a) {
+void sa__EVENT__set_bin_spline_seq(A23* a) asm("sa__EVENT__set_bin_spline_seq");
+void sa__EVENT__set_bin_spline_seq(A23* a) {
     for (s32 i = 0; i < 64; i++) {
         if (D_0035dcec[i].a == 0) {
             D_0035dcec[i].c = 0;
@@ -447,8 +447,8 @@ struct S230 { u8 pad[4]; SH230 id; SH230 a; SH230 b; };
 struct E230 { s32 id; u16 a; u16 b; };
 extern GU230 D_0035dce4 asm("D_0035dce4");
 /*TARGET 00230d78*/
-void func_00230d78(S230* s) asm("func_00230d78");
-void func_00230d78(S230* s) {
+void sa__EVENT__set_camera_seq(S230* s) asm("sa__EVENT__set_camera_seq");
+void sa__EVENT__set_camera_seq(S230* s) {
     for (s32 i = 0; i < 128; i++) {
         E230* e = (E230*)(i * 8 + D_0035dce4.v);
         if (e->id == -1) {
@@ -622,8 +622,8 @@ namespace n002314c0 {
 struct V2 { f32 a[4]; f32 b[4]; };
 extern V2 D_0035db20 asm("D_0035db20");
 /*TARGET 002314c0*/
-void func_002314c0(f32* s) asm("func_002314c0");
-void func_002314c0(f32* s) {
+void copy_floats_to_global(f32* s) asm("copy_floats_to_global");
+void copy_floats_to_global(f32* s) {
     D_0035db20.a[0] = s[0];
     D_0035db20.a[1] = s[1];
     D_0035db20.a[2] = s[2];

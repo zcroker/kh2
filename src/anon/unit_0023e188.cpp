@@ -57,7 +57,7 @@ void Tz__MenuObj__SyncAlpha(Mgr*) asm("Tz__MenuObj__SyncAlpha");
 void func_00138c50(s32, s32*, s32*) asm("func_00138c50");
 void func_00138cb8(s32, s32*, s32*) asm("func_00138cb8");
 void func_0014c350(u8*) asm("func_0014c350");
-void func_0011cdf0(s32, M*, M*, u8*, s32) asm("func_0011cdf0");
+void kn__ModelObj__drawImmediate(s32, M*, M*, u8*, s32) asm("kn__ModelObj__drawImmediate");
 void func_001de590(u8*) asm("func_001de590");
 void ryj__EFFECT__set_color(s32, u8*) asm("ryj__EFFECT__set_color");
 void func_0014b1e0(u8*, s32, s32) asm("func_0014b1e0");
@@ -140,7 +140,7 @@ void func_0023e188(Mgr* m)
                     Sub* sb = &cam->sub;
                     mulmat(&mtx, &cam->m, sb ? &sb->m : 0);
                 }
-                func_0011cdf0(o->w48, &mtx, &o->mtx, o->f56, 0);
+                kn__ModelObj__drawImmediate(o->w48, &mtx, &o->mtx, o->f56, 0);
             }
         }
         u8* e = o->m192;

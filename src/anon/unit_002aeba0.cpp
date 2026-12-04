@@ -229,7 +229,7 @@ s32 func_00276368(void) asm("func_00276368");
 s32 state_is_150(void) asm("state_is_150");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
 void func_002766b0(s32) asm("func_002766b0");
-s32 func_00276888(void) asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void Tz__Jiminy__FadeOutHelp(void) asm("Tz__Jiminy__FadeOutHelp");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void func_00287c00(s32) asm("func_00287c00");
@@ -268,7 +268,7 @@ void Tz__JmPuzzle__CtrlTop(void)
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || func_0028acc8(D_0035f200) || func_00276888()) {
+        if (func_00276368() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (sel != -1) {
                 func_00287f90(0);
                 func_002aecf0(1);

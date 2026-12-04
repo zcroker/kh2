@@ -444,9 +444,9 @@ namespace n00321c50 {
     *(u32 *)(a1 + (link_offset)) = 0;
 /*TARGET 00321c50*/
 // 003216c8: LIST<ATTRACT>::Remove, now made by gcc in src/anon/attractlist.cpp
-void func_00321c50(u32 a0, u32 a1) asm("_Z13func_00321c50jj");
+void list_unlink_off40(u32 a0, u32 a1) asm("_Z17list_unlink_off40jj");
 // 003216c8: LIST<ATTRACT>::Remove, now made by gcc in src/anon/attractlist.cpp
-void func_00321c50(u32 a0, u32 a1) { UNLINK_BODY(40) }
+void list_unlink_off40(u32 a0, u32 a1) { UNLINK_BODY(40) }
 }  // namespace n00321c50
 
 // 00321cb0 (was src/anon/batch_w18.cpp)
@@ -1345,8 +1345,8 @@ namespace n00322ba8 {
 u8 kn__DrawParam__DrawParam(void*) asm("kn__DrawParam__DrawParam");
 u8 func_001ddd10(void*) asm("func_001ddd10");
 /*TARGET 00322ba8*/
-u32 func_00322ba8(u8* p) asm("func_00322ba8");
-u32 func_00322ba8(u8* p) {
+u32 obj_ctor_parts(u8* p) asm("obj_ctor_parts");
+u32 obj_ctor_parts(u8* p) {
     kn__DrawParam__DrawParam(p + 56);
     return func_001ddd10(p + 192);
 }
@@ -1354,7 +1354,7 @@ u32 func_00322ba8(u8* p) {
 
 // 00322be0 (was src/anon/batch_w66.cpp)
 namespace n00322be0 {
-void func_0023d7c8(void*) asm("func_0023d7c8");
+void menu_obj_destroy_once(void*) asm("menu_obj_destroy_once");
 void func_001ddd88(void*) asm("func_001ddd88");
 void func_001070e8(void*) asm("func_001070e8");
 void func_00106ac8(void*) asm("func_00106ac8");
@@ -1373,7 +1373,7 @@ struct Obj322 : Base31 {
     M784 m0;
     M784 m1;
     M784 m2;
-    ~Obj322() { *(void**)this = D_0035eb60; func_0023d7c8(this); }
+    ~Obj322() { *(void**)this = D_0035eb60; menu_obj_destroy_once(this); }
 };
 /*TARGET 00322be0*/
 void Tz__MenuObj__dtor(Obj322* p) asm("Tz__MenuObj__dtor");
@@ -1405,7 +1405,7 @@ extern HU322c98 D_00347f80_322c98 asm("D_00347f80");
 extern u8 D_0035eb60_322c98[] asm("D_0035eb60");
 extern u8 D_00348698_322c98[] asm("D_00348698");
 extern u8 D_00347f98_322c98[] asm("D_00347f98");
-void func_0023d7c8(void*) asm("func_0023d7c8");
+void menu_obj_destroy_once(void*) asm("menu_obj_destroy_once");
 void func_001070e8(u8*) asm("func_001070e8");
 void func_00106ac8(void*) asm("func_00106ac8");
 struct EA322c98 { u8 pad[256]; u8 m[144]; };
@@ -1441,7 +1441,7 @@ void Tz__MenuObj__dtor_delete(O322c98* o) asm("Tz__MenuObj__dtor_delete");
 void Tz__MenuObj__dtor_delete(O322c98* o)
 {
     o->vt = (u32)D_0035eb60_322c98;
-    func_0023d7c8(o);
+    menu_obj_destroy_once(o);
     o->v3 = (u32)D_00348698_322c98;
     o->v2 = (u32)D_00348698_322c98;
     o->v1 = (u32)D_00348698_322c98;

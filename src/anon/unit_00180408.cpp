@@ -842,7 +842,7 @@ static inline __attribute__((always_inline)) LNode* LNext(LOwner* o, LNode* n) {
 }
 s32 func_001dc9d0(void*) asm("func_001dc9d0");
 
-void func_00180e28(LOwner* p) {
+void YS__MOTION__exec_effect(LOwner* p) {
     LNode* n = p->list.head;
     LNode* it = n;
     while (n) {

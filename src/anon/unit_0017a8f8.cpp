@@ -17,7 +17,7 @@ void dk__Vsync__gameSpeedTask(void) asm("dk__Vsync__gameSpeedTask");
 void Vsync_setGameSpeed(f32, f32, f32) asm("_ZN2dk5Vsync12setGameSpeedEfff");
 void GAUGE_FRIEND_reload(u8*) asm("_ZN2dk12GAUGE_FRIEND6reloadEv");
 struct RadarS { u8 pad[2928]; void* data; s32 n; };
-void func_0015b7f8(void*) asm("func_0015b7f8");
+void dk__RadarRect__createRect(void*) asm("dk__RadarRect__createRect");
 void dk__RadarRect__updateRect(void*) asm("dk__RadarRect__updateRect");
 void Radar_create(RadarS*, void*) asm("_ZN2dk5Radar6createEPv");
 extern u32 D_0032e020 asm("D_0032e020");
@@ -281,7 +281,7 @@ static inline void cmd_set(Cmd* o, void** vt, u32 id, u32 fl) { *(u32*)&o->vt = 
 static inline void cmd_set_t(Cmd* o, void** vt, u32 id, u32 fl) { *(u32*)&o->vt = (u32)vt; o->f.v = fl; o->id = id; asm("" : : "r"(fl)); }
 static inline void cmd_base(Cmd* o, u32 id) { o->vt = D_0034eb00; o->id = id; store_zero_u32(&o->f); }
 
-void wt17aad0(u32 init, u32 prio, u32, u32) asm("_Z16wtarget_0017aad0jjjj");
+void wt17aad0(u32 init, u32 prio, u32, u32) asm("_Z32YS__ACTION__static_init_destructjjjj");
 void wt17aad0(u32 init, u32 prio, u32, u32)
 {
     NoTail keep;
@@ -561,7 +561,7 @@ namespace b6 {
 void tcf0(void) asm("func_0017bef8");
 void tcf0(void) {}
 
-u32 wt17aad0(u32, u32, u32, u32) asm("_Z16wtarget_0017aad0jjjj");
+u32 wt17aad0(u32, u32, u32, u32) asm("_Z32YS__ACTION__static_init_destructjjjj");
 
 // 0017bf00: _GLOBAL__I_ stub.
 u32 gi(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ACTION__static_init");

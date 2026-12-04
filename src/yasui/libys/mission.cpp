@@ -18,10 +18,10 @@ extern YsMission D_01d48de8;    // the mission object
 extern YsPartyObj* D_0034e948;
 extern u32 D_0034f240;
 extern u8 D_00351ec8;
-u32 func_001baa58(YsMission*, s32, const char*);
+u32 YS__MISSION__MISSION(YsMission*, s32, const char*);
 void YS__MISSION__activate(YsMission*);
 void func_001bb020(YsMission*);
-void func_001d5470_x8493(YsMissionSub*, s32, C1bb2c8*) asm("func_001d5470");
+void func_001d5470_x8493(YsMissionSub*, s32, C1bb2c8*) asm("YS__MISSION_CAMERA__set");
 void func_001d8248(YsMission*, C1bb2c8*);
 void func_001d8550(YsMission*, C1bb2c8*);
 void func_001d8b68(YsMission*, C1bb2c8*);
@@ -39,14 +39,14 @@ void func_001bbe18(void*);
 void YS__MISSION__PostEnd(void);
 u32 func_00198d00(s32, s32);
 void YS__MISSION_CAMERA__start(void*, void*, u32);
-void func_001bc0d0(YsMission*);
+void mission_set_state_4(YsMission*);
 void func_001bb630(u32, u32);
 u8 func_001bba30_u8(YsMission*) asm("YS__MISSION__ShowHelp");
 void YS__MISSION__complete(YsMission*, u32, u32);
 s32 type_is_2_or_25(void);
 u32 request_pool_block64(s32);
 void Tz__CampMenu__StartSelector(u32, s32);
-s32 func_001991a8(u32, u32);
+s32 YS__SIGNAL__Call(u32, u32);
 void func_001bbc30(void);
 u32 func_001bc090(u32);
 u32 YS__SIGNAL_HOOK__Search(s32, u32);
@@ -67,7 +67,7 @@ u32 w1758_tail4_192048(s32) asm("_Z16u_tail4_00192048jjjj");
 void dk__INFORMATION__openInformationWindow(u32);
 void YS__IMAGE_DATA__set_by_bar(u32*, u32, s32);
 void Tz__CampMenu__StartHelpGra(u32, u32);
-s32 func_001d5460(u32);
+s32 is_byte8_eq30(u32);
 void YS__HE_COLOSSEUM__Start(void);
 void YS__RECOV__Exec(s32);
 void YS__SIGNAL_HOOK__GetJumper(u8*, s32);
@@ -92,7 +92,7 @@ void YS__MISSION__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
 }
 
 u32 func_001bb288(s32 id, const char* name) {
-    u32 r = func_001baa58(&D_01d48de8, id, name);
+    u32 r = YS__MISSION__MISSION(&D_01d48de8, id, name);
     D_01d49320 = &D_01d48de8;
     return r;
 }
@@ -189,7 +189,7 @@ void YS__MISSION__complete(YsMission* o, u32 id, u32 arg) {
             o->state = 2;
         } else {
             YS__MISSION_CAMERA__start(m, o->field_c, v);
-            func_001bc0d0(o);
+            mission_set_state_4(o);
         }
         o->complete_id = id;
         o->complete_arg = arg;
@@ -213,7 +213,7 @@ L001bb660:
     }
 
 L001bb684:
-    if (func_001991a8(s0, s1) != 0) {
+    if (YS__SIGNAL__Call(s0, s1) != 0) {
         return func_001bb468();
     }
     if (s0 == 8) {
@@ -253,7 +253,7 @@ void func_001bb768(void) {
     if (func_001bb7f8()) {
         *(u32*)&MISSION_W->complete_id = 8;
         *(u32*)&MISSION_W->complete_arg = -1;
-        func_001bc0d0(MISSION_W);
+        mission_set_state_4(MISSION_W);
         return;
     }
     func_001bbc30();
@@ -268,7 +268,7 @@ s32 func_001bb7f8(void) {
 void func_001bb858(s32 a) {
     YS__MISSION__PostEnd();
     func_001bb468();
-    func_001991a8(15, a);
+    YS__SIGNAL__Call(15, a);
 }
 
 void YS__MISSION__PostEnd(void) {
@@ -311,7 +311,7 @@ s32 func_001bb9b0(void) {
     return r;
 }
 
-u8 func_001bb9f0(void) {
+u8 mission_info_flag_bit9(void) {
     u8 r = 0;
     if (func_001bb4a0()) r = ((Flags16*)&D_01d49320->info->flags)->bit9;
     return r;
@@ -371,7 +371,7 @@ void YS__MISSION__Quit(s32 m) {
     u8 buf[48];
     switch (m) {
     case 3:
-        if (func_001d5460(D_01d49324)) YS__HE_COLOSSEUM__Start();
+        if (is_byte8_eq30(D_01d49324)) YS__HE_COLOSSEUM__Start();
         id = 139;
         break;
     case 4:
@@ -529,11 +529,11 @@ bool func_001bc050(void) {
 
 u32 func_001bc090(u32) {
     u32 r = 0;
-    if (func_001bb4a0()) r = 0 < (u32)func_001d5460((u32)func_001bbcb0()->info);
+    if (func_001bb4a0()) r = 0 < (u32)is_byte8_eq30((u32)func_001bbcb0()->info);
     return r;
 }
 
-void func_001bc0d0(YsMission* m) { m->state = 4; }
+void mission_set_state_4(YsMission* m) { m->state = 4; }
 
 s32 func_001bc0e0(void) {
     s32 r = 0;

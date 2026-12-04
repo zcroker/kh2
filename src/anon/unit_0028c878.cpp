@@ -346,8 +346,8 @@ void func_00239700(void*) asm("func_00239700");
 void func_0028d188(void*) asm("func_0028d188");
 extern u8 D_00347e60[] asm("D_00347e60");
 extern u8 D_0035f420[] asm("D_0035f420");
-void func_0028d0f8(u8* p) asm("func_0028d0f8");
-void func_0028d0f8(u8* p) {
+void Tz__LightCur__LightCur(u8* p) asm("Tz__LightCur__LightCur");
+void Tz__LightCur__LightCur(u8* p) {
     ((Spr878*)p)->flags = 0;
     *(void**)p = D_00347e60;
     func_00239700(((Spr878*)p)->seq);
@@ -1184,8 +1184,8 @@ void Tz__MultiSeq__setNum(u8* p, s32 i, u32 v, u32 w) {
 // 0028e4c8 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e4c8 {
 u32 func_00139d78(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00139d78");
-u32 func_0028e4c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0028e4c8");
-u32 func_0028e4c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 entry380_by_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("entry380_by_index");
+u32 entry380_by_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16, r17;
     r16 = r5;
     r17 = r4;
@@ -1389,8 +1389,8 @@ struct Obj_0028e8b8 {
 u32 field56;
 
 };
-void func_0028e8b8(Obj_0028e8b8* self, u32 idx, u32 v2, u32 v3) asm("func_0028e8b8");
-void func_0028e8b8(Obj_0028e8b8* self, u32 idx, u32 v2, u32 v3) {
+void multiseq_set_item_pair(Obj_0028e8b8* self, u32 idx, u32 v2, u32 v3) asm("multiseq_set_item_pair");
+void multiseq_set_item_pair(Obj_0028e8b8* self, u32 idx, u32 v2, u32 v3) {
     func_00139d78((u32)self);
     u32 stride = 380;
     u32 off = idx * stride;
@@ -1578,8 +1578,8 @@ union Word { f32 f; u32 u; };
 struct I28e { u8 pad[368]; Word x, y; u8 pad2[4]; };
 struct S28e { u8 pad[56]; I28e* items; };
 void func_00139d78_28e(S28e*, int) asm("func_00139d78");
-void func_0028eb88(S28e* p, int i, f32 a, f32 b) asm("func_0028eb88");
-void func_0028eb88(S28e* p, int i, f32 a, f32 b) {
+void obj_set_floats_pair(S28e* p, int i, f32 a, f32 b) asm("obj_set_floats_pair");
+void obj_set_floats_pair(S28e* p, int i, f32 a, f32 b) {
     func_00139d78_28e(p, i);
     p->items[i].x.f = a;
     p->items[i].y.f = b;

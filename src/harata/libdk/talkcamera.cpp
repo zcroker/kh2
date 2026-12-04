@@ -96,7 +96,7 @@ public:
 
 void FIELD_CreateTask(int, int, void (*)(TASK*)) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 
-extern "C" void func_00159790(C159790* c)
+extern "C" void dk__TalkCamera__calcCamera(C159790* c)
 {
     S159790 s;
     s.flag = 0;
@@ -143,7 +143,7 @@ namespace dk {
 void TalkCamera::update(ObjCamera* cam) {
     if (D_0034aa10 == 1) {
         D_0034aa10 = 0;
-        func_00159790((C159790*)cam);
+        dk__TalkCamera__calcCamera((C159790*)cam);
     }
     cam->collision();
 }

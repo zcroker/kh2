@@ -29,7 +29,7 @@ YS_CHECK_OFFSET(YsMissionInfo, field_e, 0xe);
 YS_CHECK_OFFSET(YsMissionInfo, field_14, 0x14);
 YS_CHECK_OFFSET(YsMissionInfo, field_18, 0x18);
 
-// 28-byte block at 0x4c, 0x68, 0x84 and 0xa0, filled by func_001d5470 from mission code.
+// 28-byte block at 0x4c, 0x68, 0x84 and 0xa0, filled by YS__MISSION_CAMERA__set from mission code.
 struct YsMissionSub {
     u32 field_0;
     u32 field_4;

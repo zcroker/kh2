@@ -24,7 +24,7 @@ void ryj__PAX__kill_group(void*, u32);
 void dk__ObjEntry__show(u32);
 u8* ryj__PAX__each_group(void*, s32, u8*);
 s32 func_001dc9e0(u8*) asm("_ZN3ryj6EFFECT9is_activeEv");
-void func_001dc698(u8*, s32);
+void set_flag_bit21(u8*, s32);
 void func_001431c0(void);
 void func_001431d0(void);
 void func_00161228(void);
@@ -35,7 +35,7 @@ void dk__BgObj__showGroup(s32);
 void dk__BgObj__hideGroup(s32) asm("_Z20dk__BgObj__hideGroupjjjj");
 void func_001dcc48(u8*) asm("_ZN3ryj6EFFECT13reset_no_drawEv");
 void func_001dcc30(u8*) asm("_ZN3ryj6EFFECT11set_no_drawEv");
-u32 func_001431e8(u32);
+u32 dk__Octree__showSky(u32);
 u32 func_00143208(u32);
 
 u8 func_0015f268(void) { return D_0034c70d; }
@@ -50,7 +50,7 @@ void func_0015f298(void)
     if (D_0034c70c != 1) return;
     for (s32 i = 0; i < 64; i++) {
         while ((o = ryj__PAX__each_group(&D_0034c6f0, i, o))) {
-            if (func_001dc9e0(o)) func_001dc698(o, 0);
+            if (func_001dc9e0(o)) set_flag_bit21(o, 0);
         }
     }
 }
@@ -63,7 +63,7 @@ void func_0015f340(void)
     if (D_0034c70c != 1) return;
     for (s32 i = 0; i < 64; i++) {
         while ((o = ryj__PAX__each_group(&D_0034c6f0, i, o))) {
-            if (func_001dc9e0(o)) func_001dc698(o, 1);
+            if (func_001dc9e0(o)) set_flag_bit21(o, 1);
         }
     }
 }
@@ -130,7 +130,7 @@ void dk__Map__noDrawAll(void)
     }
 }
 
-u32 dk__Map__showSky(u32 a) { return func_001431e8(a); }
+u32 dk__Map__showSky(u32 a) { return dk__Octree__showSky(a); }
 u32 dk__Map__hideSky(u32 a) { return func_00143208(a); }
 
 u8 dk__Map__isOnGroup(u32 g) { return (D_0034c710 >> g) & 1; }

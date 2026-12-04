@@ -11,7 +11,7 @@
 // One 16-byte emitter entry of PppMng8ac8::emit (passed to pppCreatePObject).
 struct PppEmit8ac8 {
     u32 field_0;           // 0x00
-    u8* obj;               // 0x04 object made by pppCreatePObject (func_001e8ac8)
+    u8* obj;               // 0x04 object made by pppCreatePObject (pppRunPartExec)
     s32 start;             // 0x08 time at which the object is made; 0x7fffffff once made
     u32 field_c;           // 0x0c
 };
@@ -60,7 +60,7 @@ struct PppPObj8ac8 {
     s32 field_90;          // 0x90
     s32 field_94;          // 0x94
     u8 pad_0x98[4];
-    u8 field_9c;           // 0x9c cleared after creation (func_001e8ac8)
+    u8 field_9c;           // 0x9c cleared after creation (pppRunPartExec)
     u8 pad_0x9d[3];
     u8 work[1];            // 0xa0 start of the work areas
 };

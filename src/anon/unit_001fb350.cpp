@@ -589,7 +589,7 @@ void sceVu0Normalize(void*, void*) asm("sceVu0Normalize");
 // vec4_normalize
 void sceVu0ScaleVector(void*, void*, f32) asm("sceVu0ScaleVector");
 // vec_scale_by_f12
-void func_00222750(void*, void*, void*) asm("func_00222750");
+void vec3_dst_add(void*, void*, void*) asm("vec3_dst_add");
 /*TARGET 001fbfd8*/
 void pppKeGrvEff(u8* a, K* k, X* x) asm("pppKeGrvEff");
 void pppKeGrvEff(u8* a, K* k, X* x) {
@@ -614,7 +614,7 @@ void pppKeGrvEff(u8* a, K* k, X* x) {
     sceVu0Normalize(buf, buf);  // vec4_normalize
     if (len < s->f0) {
         sceVu0ScaleVector(buf, buf, (1.0f - len / s->f0) * s->f4);  // vec_scale_by_f12
-        func_00222750(d, d, buf);
+        vec3_dst_add(d, d, buf);
     }
 }
 }  // namespace n001fbfd8

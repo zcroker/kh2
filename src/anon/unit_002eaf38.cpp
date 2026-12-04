@@ -40,7 +40,7 @@ void h_002eb778(void*, s32, s32, f32) asm("Ts__skateboard_motion_change");
 void h_002eb778_3(void*, s32, s32) asm("Ts__skateboard_motion_change");
 void h_002eb7f0(void*, s32, f32) asm("Ts__ACTION_SKATEBOARD__TrickMotionPush");
 void h_002eb9d8(void*, void*, s32, f32) asm("Ts__ACTION_SKATEBOARD__change_motion");
-void h_002eba78(void*, void*) asm("func_002eba78");
+void h_002eba78(void*, void*) asm("obj_set_floats_272_276_b");
 void h_002ebac0(void*, void*) asm("func_002ebac0");
 extern s32 D_00363540 asm("D_00363540");
 extern u32 D_00363560 asm("D_00363560");
@@ -474,7 +474,7 @@ extern "C" void func_002eba30(void* c, u8* o) {
 }
 
 // ---- 2eba78
-extern "C" void func_002eba78(void* a, u8* b) {
+extern "C" void obj_set_floats_272_276_b(void* a, u8* b) {
     ((TsSkateObj*)b)->field_114 = ((TsSkateObj*)b)->field_110 = 16.0f;
     ((TsSkateObj*)b)->field_11c = s_turn_small;
     h_002eb9d8(a, b, 253, 8.0f);
@@ -577,7 +577,7 @@ extern f32 D_01e2c044 asm("D_01e2c044");
 void Ts__CheckEdge(O2ebc80*) asm("Ts__CheckEdge");
 s32 Ts__CheckCancel(O2ebc80*) asm("Ts__CheckCancel");
 void func_002eba30(void*, O2ebc80*) asm("func_002eba30");
-void func_002eba78(void*, O2ebc80*) asm("func_002eba78");
+void obj_set_floats_272_276_b(void*, O2ebc80*) asm("obj_set_floats_272_276_b");
 void func_002ebac0(void*, O2ebc80*) asm("func_002ebac0");
 void Ts__skateboard_motion_change(O2ebc80*, s32, s32, f32) asm("Ts__skateboard_motion_change");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
@@ -607,7 +607,7 @@ extern "C" void Ts__ACTION_SKATEBOARD__control(void* c, O2ebc80* o)
     }
     typeof(o->mot)* mo = &o->mot;
     if (mo->id == 252) {
-        func_002eba78(c, o);
+        obj_set_floats_272_276_b(c, o);
         return;
     }
     if (mo->id == 253) {
@@ -624,7 +624,7 @@ extern "C" void Ts__ACTION_SKATEBOARD__control(void* c, O2ebc80* o)
         if (__builtin_expect(mo->id == 253, 1)) Ts__skateboard_motion_change(o, next, 0, 4.0f);
         else Ts__skateboard_motion_change(o, next, 0, 16.0f);
     } else {
-        func_002eba78(c, o);
+        obj_set_floats_272_276_b(c, o);
     }
 }
 }

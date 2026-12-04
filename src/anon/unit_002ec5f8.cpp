@@ -39,7 +39,7 @@ void h_002eb778(void*, s32, s32, f32) asm("Ts__skateboard_motion_change");
 void h_002eb778_3(void*, s32, s32) asm("Ts__skateboard_motion_change");
 void h_002eb7f0(void*, s32, f32) asm("Ts__ACTION_SKATEBOARD__TrickMotionPush");
 void h_002eb9d8(void*, void*, s32, f32) asm("Ts__ACTION_SKATEBOARD__change_motion");
-void h_002eba78(void*, void*) asm("func_002eba78");
+void h_002eba78(void*, void*) asm("obj_set_floats_272_276_b");
 void h_002ebac0(void*, void*) asm("func_002ebac0");
 extern s32 D_00363540 asm("D_00363540");
 extern u32 D_00363560 asm("D_00363560");

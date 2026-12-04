@@ -179,11 +179,11 @@ namespace n002d48b8 {
 // 002cedd0: moved to src/taito/minigame_base.cpp (linked unit)
 
 // Wrap an angle into [-pi, pi].
-f32 func_002d48b8(f32 x) asm("func_002d48b8");
+f32 angle_wrap_pi_b(f32 x) asm("angle_wrap_pi_b");
 // 002cedd0: moved to src/taito/minigame_base.cpp (linked unit)
 
 // Wrap an angle into [-pi, pi].
-f32 func_002d48b8(f32 x) {
+f32 angle_wrap_pi_b(f32 x) {
     if (0.0f < x) {
         while (3.1415927f < x) x -= 6.2831855f;
     } else {
@@ -906,7 +906,7 @@ V5748 getpos5748(void*) asm("_Z23YS__OBJ__get_target_posjjjj");
 void tornado5748(Act5748*) asm("_ZN2Ti15MGOarashiPlayer20start_tornado_attackEv");
 extern Mg5748* D_00361f60 asm("D_00361f60");
 void Ti__MGOarashiPo__combine(void*) asm("Ti__MGOarashiPo__combine");
-void func_001991a8(s32, s32) asm("func_001991a8");
+void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void Ti__MGOarashiPiglet__game_end(s32) asm("Ti__MGOarashiPiglet__game_end");
 /*TARGET 002d5748*/
 void Ti__MGOarashiPlayer___OVR_exec_command_player(Act5748* self, u16* msg) asm("Ti__MGOarashiPlayer___OVR_exec_command_player");
@@ -927,7 +927,7 @@ void Ti__MGOarashiPlayer___OVR_exec_command_player(Act5748* self, u16* msg)
         self->c30 = e;
         if (e) *epos5748(e) = getpos5748(self);
     } else if ((u16)c == 0x1f1) {
-        func_001991a8(21, 0);
+        YS__SIGNAL__Call(21, 0);
         Ti__MGOarashiPiglet__game_end(self->c1c);
     } else if ((u32)((c - 0x242) & 0xffff) < 2) {
         tornado5748(self);

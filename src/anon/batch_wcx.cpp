@@ -347,7 +347,7 @@ extern u8 D_0034f250[];
 typedef void (*Fn56)(u8*, u32, u8*);
 u8* YS__UNIT_DATA_OBJ__appear(u8* p, u32 a, u32 b);  // 0x00199890: definition moved into src/anon/unit_00199688.cpp
 
-void func_0019cbe8(u8*);
+void lockon_release_libra(u8*);
 u32* func_00177860(u8*);
 s32 YS__OBJ__is_exist(u8*);
 u32 func_00154b40(u32, u32);
@@ -376,7 +376,7 @@ void func_00102c18(s32, s32, void (*)(void));
 void func_00182940(E12*);
 // 00182b18: moved to src/anon/unit_00182780.cpp
 struct B32 { f32 a, y, c; u32 d; V4 pos; };
-void func_0019cbe8(u8*);
+void lockon_release_libra(u8*);
 u32* func_00177860(u8*);
 s32 YS__OBJ__is_exist(u8*);
 u32 func_00154b40(u32, u32);
@@ -450,7 +450,7 @@ E84* sa__EVENT__get_read_wk_by_name(u32 name, s32 id);  // 0x00227a60: definitio
 }
 namespace w70_x {
 extern "C" {
-void func_001991a8(s32, s32);
+void YS__SIGNAL__Call(s32, s32);
 void sa__MUSICAL__result(s32);
 u32 sa__EVENT__getEventPriority(void);  // limit_15000_or_25000
 void sa__mu060Task(void);
@@ -594,7 +594,7 @@ f32* func_001333c8(u8*);
 f32 fabsf(f32);  // fabsf
 void obj_clamp_min(u8*);
 void obj_clamp_max(u8*);
-void func_001400b0(u8* p, f32 x);  // 0x001400b0: definition moved into src/anon/unit_0013fca8.cpp
+void dk__ObjCamera__stepRadiusToDefault(u8* p, f32 x);  // 0x001400b0: definition moved into src/anon/unit_0013fca8.cpp
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Seg { V4 a, b; };
 void func_00144490(Seg*, f32, f32, f32, f32, f32, f32);
@@ -605,7 +605,7 @@ void func_00141c18(u8*, s32, s32, s32, s32);
 void dk__OctCollFile__selectPolygon(u8*, s32, Seg*, u16*, s32);
 static inline u8* NextK(u8* n, u8* c) { if (!c) return *(u8**)(n + 240); return *(u8**)(c + 236); }
 struct S10 { u8 a, b, c; u16 d, e, f; };
-void func_001991a8(s32, s32);
+void YS__SIGNAL__Call(s32, s32);
 u8* func_001058e8(void);
 u8 func_00149fa8(s32);
 void AREA__MapJump(S10*, u32, s32, s32, s32);
@@ -632,9 +632,9 @@ void dk__OctCollFile__selectPolygon(u8*, s32, V4*, u16*, s32);
 u16 dk__OctCollFile__selectDownAllPolygon(u8* o, u8* p);  // 0x00142848: definition moved into src/anon/unit_00141458.cpp
 void dk__Aabbox__generateVertex8(f32* b, f32* v);  // 0x00144b38: definition moved into src/anon/unit_00144450.cpp
 static inline u8* NextK(u8* n, u8* c) { if (!c) return *(u8**)(n + 240); return *(u8**)(c + 236); }
-void func_00148e40(u32 ctx, u8* n, u8** out, s32* cnt);  // 0x00148e40: definition moved into src/anon/unit_00148c50.cpp
+void dk__OctDrawFile__drawShadowObject(u32 ctx, u8* n, u8** out, s32* cnt);  // 0x00148e40: definition moved into src/anon/unit_00148c50.cpp
 struct S10 { u8 a, b, c; u16 d, e, f; };
-void func_001991a8(s32, s32);
+void YS__SIGNAL__Call(s32, s32);
 u8* func_001058e8(void);
 u8 func_00149fa8(s32);
 void AREA__MapJump(S10*, u32, s32, s32, s32);
@@ -784,7 +784,7 @@ s32 func_002b97d8(u32, u32, s32, u32);
 u8 func_002b73ac(u32, u32, u32, s32, u32);
 extern u8* D_01e2aa80;
 s32 se3d_node_stop(u32, u32, u32, u32) asm("_Z14se3d_node_stopjjjj");
-void func_002b740c(u32, u32, u32, s32);
+void return_zero_4args(u32, u32, u32, s32);
 void Ti__MapPathOpt__get_course_count(u8*);  // obj_get_field8_by_vtable
 s32* Ti__MapPathOpt__get_course_info(u8*, s32);  // list_walk_stride12
 void func_001d14b0(u8*, s32);
@@ -946,7 +946,7 @@ void func_00239870(u8*);
 void YI__SEQUENCE__dtor_base(u8*);  // set_vtbl_36eb28_then_call
 void YS__WINDOW__dtor_base(u8*);
 struct NoTail { ~NoTail() {} };
-void func_0031e590(u8* p);  // 0x0031e590: definition moved into src/anon/unit_0031e268.cpp
+void big_obj_dtor_b(u8* p);  // 0x0031e590: definition moved into src/anon/unit_0031e268.cpp
 s32 bar_count_type(u32, s32);
 u8* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void func_0031ae58(u32* p, u32 a);  // 0x0031ae58: definition moved into src/anon/unit_003197d0.cpp
@@ -1207,7 +1207,7 @@ extern u32 D_003616e0;
 extern u32 D_01e2a400[3];
 void func_002b7fbc(s32);
 void func_002b6bc4(s32);
-void func_002b9ab8(s32);
+void SslSetReverbDepth(s32);
 void SOUND__bgmStop(s32);
 void func_002ba390(void);
 void SE_BANK__setFieldMode(u8*);
@@ -1250,7 +1250,7 @@ extern u8 D_003497e0[];
 extern u8 D_003498f0[];
 void func_0014b1e0(u8*, s32, s32);
 void func_0014b208(u8*, s32, s32);
-void func_0014ad58(void);  // 0x0014ad58: definition moved into src/harata/libdk/fade.cpp
+void dk__initWide(void);  // 0x0014ad58: definition moved into src/harata/libdk/fade.cpp
 extern u8 D_0034a6b8[];
 u32 pair_get(u8*, u32, u32, u8*);
 void func_00152508(u8*, u32, u32, u32, u32);
@@ -1316,7 +1316,7 @@ void func_001431c0(void);
 void func_00161228(void);
 u8* ryj__PAX__each_group(u8*, s32, u8*);
 s32 func_001dc9e0(u8*);
-void func_001dc698(u8*, s32);
+void set_flag_bit21(u8*, s32);
 // 0015f298: moved to src/harata/libdk/map_effect.cpp
 struct E12 { u32 a; u32 flags; u32 c; };
 extern E12 D_01c60588[];
@@ -1367,7 +1367,7 @@ void ryj__EFFECT__fade(u8* p);  // 0x001dcae0: definition moved into src/anon/un
 u8* func_00102c80(void);
 u8* func_00104190(void);
 void GAME_MODE__getExecMode(u8**);
-void func_001e02f8(s32);
+void store_global_object(s32);
 void ryj__PAX__create_tasks(u32, s32, s32, s32);
 extern f32 D_00354be0[3];
 extern u8* D_01d9e6e8;
@@ -1401,7 +1401,7 @@ void func_0024f1a0(void);  // 0x0024f1a0: definition moved into src/anon/unit_00
 extern u8* D_0035f02c;
 extern u8 D_0035f056;
 void func_0028dac8(u8*, s32);
-s32 func_00256b80(s32);
+s32 cmtop_part_exists(s32);
 u8* func_00256b68(s32);
 u32 func_00287dc0(void);
 void Tz__MenuObj__DestroyObj(u32);

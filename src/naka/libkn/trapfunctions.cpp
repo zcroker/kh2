@@ -41,7 +41,7 @@ void kn__Friend__addWarpPoint(void*);
 void kn__Friend__setTarget(void*, s32, s32);
 kn::FVector* func_001127a0(void*);
 void* friend_obj_list_get(s32);
-void func_00112c58(void*);
+void kn__Friend__startLeave(void*);
 s32 func_00112c70(void*);
 void kn__Friend__disableFollowEnemy(void*);
 void kn__Friend__enableFollowEnemy(void*);
@@ -303,7 +303,7 @@ static void trap_2f0f58(BD_VALUE* bd) {
 }
 
 void trap_friend_is_start_leave(BD_VALUE* bd) {
-    func_00112c58(OBJ(bd));
+    kn__Friend__startLeave(OBJ(bd));
 }
 
 static void trap_2f0fb8(BD_VALUE* bd) {

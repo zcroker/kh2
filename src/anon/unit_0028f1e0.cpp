@@ -562,8 +562,8 @@ u8 pad4[4];
 s16 arr[6];
 
 };
-void func_0028ffe8(Obj_0028ffe8* self, u32 idx) asm("func_0028ffe8");
-void func_0028ffe8(Obj_0028ffe8* self, u32 idx) {
+void obj_process_field0(Obj_0028ffe8* self, u32 idx) asm("obj_process_field0");
+void obj_process_field0(Obj_0028ffe8* self, u32 idx) {
     if (func_00290060((u32)self) == 0) {
         return;
     }
@@ -705,8 +705,8 @@ struct Obj_00290300 {
 u32 p1;
 
 };
-void func_00290300(Obj_00290300* self) asm("func_00290300");
-void func_00290300(Obj_00290300* self) {
+void obj_release_via_vtable(Obj_00290300* self) asm("obj_release_via_vtable");
+void obj_release_via_vtable(Obj_00290300* self) {
     func_00290488((u32)self);
     if (self->p0 != 0) {
         u32 p = self->p0;
@@ -828,8 +828,8 @@ u8 pad4[4];
 s16 arr[8];
 
 };
-void func_00290508(Obj_00290508* self, u32 idx) asm("func_00290508");
-void func_00290508(Obj_00290508* self, u32 idx) {
+void obj_process_arg(Obj_00290508* self, u32 idx) asm("obj_process_arg");
+void obj_process_arg(Obj_00290508* self, u32 idx) {
     if (func_00290580((u32)self) == 0) {
         return;
     }

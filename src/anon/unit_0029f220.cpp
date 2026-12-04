@@ -13,7 +13,7 @@ s32 func_00276368() asm("func_00276368");
 s32 state_is_150() asm("state_is_150");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
 void func_002766b0(s32) asm("func_002766b0");
-s32 func_00276888() asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl() asm("Tz__Jiminy__isExistSeqTbl");
 void Tz__Jiminy__FadeOutHelp() asm("Tz__Jiminy__FadeOutHelp");
 s32 func_00287bc0() asm("func_00287bc0");
 void func_00287c00(s32) asm("func_00287c00");
@@ -47,7 +47,7 @@ void Tz__JmAnsem__CtrlTop(void) {
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || func_0028acc8(D_0035f200) || func_00276888()) {
+        if (func_00276368() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (sel != -1) {
                 func_00287f90(0);
                 Tz__JmAnsem__LeaveAll();
@@ -166,7 +166,7 @@ s32 Tz__JmAnsem__GetEnableCnt(void) asm("Tz__JmAnsem__GetEnableCnt");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
 void set_field28_half(s32, s32) asm("set_field28_half");
 void sel_loop(s32, s32) asm("func_0028b1e8");
-void func_002a03a0(void) asm("func_002a03a0");
+void select_id_by_state_b(void) asm("select_id_by_state_b");
 extern s32 D_0035f200 asm("D_0035f200");
 void Tz__JmAnsem__SetupInfo(void) asm("Tz__JmAnsem__SetupInfo");
 void Tz__JmAnsem__SetupInfo(void) {
@@ -231,7 +231,7 @@ void Tz__JmAnsem__SetupInfo(void) {
         set_field28_half(D_0035f200, 9);
     }
     sel_loop(D_0035f200, 0);
-    func_002a03a0();
+    select_id_by_state_b();
     sel_set(0);
 }
 }  // namespace n0029f520

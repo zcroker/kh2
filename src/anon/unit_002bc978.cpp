@@ -601,8 +601,8 @@ void func_002bd218(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002bd230 {
 extern s32 D_003617d8 asm("D_003617d8");
 extern s32 D_003617dc asm("D_003617dc");
-u32 func_002bd230(s32 a, s32 b) asm("func_002bd230");
-u32 func_002bd230(s32 a, s32 b) {
+u32 store_global_pair_bool(s32 a, s32 b) asm("store_global_pair_bool");
+u32 store_global_pair_bool(s32 a, s32 b) {
     u32 same = D_003617d8 == a;
     D_003617d8 = a;
     D_003617dc = b;
@@ -683,7 +683,7 @@ void func_00102448(Ctx2bd310*, s32) asm("func_00102448");
 void transfer_request(void*, s32, void*, s32, s32, s32) asm("transfer_request");
 s32 func_002ba200(void) asm("func_002ba200");
 void* sound_get_bgm_wave_filename_from_header(void*, s32*) asm("sound_get_bgm_wave_filename_from_header");
-s32 func_002bd230(s32, u32) asm("func_002bd230");
+s32 store_global_pair_bool(s32, u32) asm("store_global_pair_bool");
 void SOUND__readBgmThread(Ctx2bd310* c) asm("SOUND__readBgmThread");
 void SOUND__readBgmThread(Ctx2bd310* c)
 {
@@ -702,7 +702,7 @@ void SOUND__readBgmThread(Ctx2bd310* c)
     s32 out = 0;
     void* r = sound_get_bgm_wave_filename_from_header(buf, &out);
     h->vt->free(h, raw);
-    if (func_002bd230(out, y)) return;
+    if (store_global_pair_bool(out, y)) return;
     s32 sz2 = func_001688c8(r);
     void* raw2 = h->vt->alloc(h, (sz2 + 2111) & ~2047, 0);
     void* buf2 = (void*)(((u32)raw2 + 63) & ~63);
@@ -889,8 +889,8 @@ extern u32 D_003617f4 asm("D_003617f4");
 extern u8 D_003617f8 asm("D_003617f8");
 void func_002b8a70(u32) asm("func_002b8a70");
 void to_1025f8(u32, u32) asm("to_1025f8");
-void func_002bd7d8(void) asm("func_002bd7d8");
-void func_002bd7d8(void) {
+void global_cleanup(void) asm("global_cleanup");
+void global_cleanup(void) {
     func_002b8a70(D_003617ec);
     D_003617ec = 0;
     D_003617f0 = 0;

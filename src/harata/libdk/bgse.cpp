@@ -13,7 +13,7 @@ void sound_set_se_impl(u32, u32, u32, u32, u32, s32*, u32, u32);
 void SOUND__setSe(u32, u32, u32, u32, u32, u32, u32);
 void func_002ba5d0(u32, u32);
 void sound_wait_transfer(u32);
-void func_002b9ab8(s32);
+void SslSetReverbDepth(s32);
 void SOUND__worldInit(void);
 void SOUND__bgSeClear(void);
 u32 SOUND__createBgLoopSe(u32, u32);
@@ -50,12 +50,12 @@ void dk__BGSE__readFileThread(u32 p, u32 a, u32 b);
 void func_00136840(void);
 u32 se_make_id(s32 a, s32 b);
 void func_001369d0(void);
-void func_001369f0(void);
+void dk__BGSE__fieldInit(void);
 void func_00136a40(void);
 void func_00136a60(void);
 
 // Loads the two banks of the record (f6, f4) unless they are the current ones.
-void func_001363a0(u32 p) {
+void dk__BGSE__loadAreaSe(u32 p) {
     u32 sz[2];
     SeInfo* v = get_global_1c9408c(p);
     if (v->f6 == D_003b8b20.f6 && v->f4 == D_003b8b20.f4) return;
@@ -108,17 +108,17 @@ void func_00136560(u32 self) {
 void dk__BGSE__areaRead(u32 a) {
     SeInfo* r = get_global_1c9408c(a);
     if (!r) return;
-    if (r->f0 == -1) func_002b9ab8(20);
-    else func_002b9ab8(r->f0);
+    if (r->f0 == -1) SslSetReverbDepth(20);
+    else SslSetReverbDepth(r->f0);
     SOUND_setReverb(r->f2);
     if (D_0032bae0 != D_00347d20) {
         func_001369d0();
-        func_001369f0();
+        dk__BGSE__fieldInit();
         D_00347d20 = D_0032bae0;
         SOUND__worldInit();
     }
     func_00136a60();
-    func_001363a0(a);
+    dk__BGSE__loadAreaSe(a);
     func_00136560(a);
 }
 
@@ -161,7 +161,7 @@ s32 dk__BGSE__getBackGroundSeBank(void) { return D_003b8b38; }
 
 void func_00136968(void) {
     func_001369d0();
-    func_001369f0();
+    dk__BGSE__fieldInit();
     D_003b8b38 = -1;
     D_003b8b20.f2 = -1;
     D_003b8b20.f0 = -1;
@@ -179,7 +179,7 @@ void func_001369d0(void) {
     D_003b8b20.f4 = -1;
 }
 
-void func_001369f0(void) {
+void dk__BGSE__fieldInit(void) {
     D_003b8b20.r[5] = -1;
     D_003b8b20.r[4] = -1;
     D_003b8b20.r[3] = -1;

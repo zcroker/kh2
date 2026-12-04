@@ -350,12 +350,12 @@ void Tz__SmHelpMsg__Create(W2418O2b4* o, s32 a1, s32 a2, s32 a3, void* e0, void*
 
 // 002b4370 (was src/anon/tiny.cpp)
 namespace n002b4370 {
-void func_0023f5b8(s32) asm("_Z13func_0023f5b8i");
+void Tz__LayMsg__setMsg_2(s32) asm("_Z20Tz__LayMsg__setMsg_2i");
 /*TARGET 002b4370*/
 // 00290420: moved to src/anon/unit_0028f1e0.cpp
 void func_002b4370(BD_VALUE* bd) asm("_Z13func_002b4370P8BD_VALUE");
 // 00290420: moved to src/anon/unit_0028f1e0.cpp
-void func_002b4370(BD_VALUE* bd) { func_0023f5b8(bd->i); }
+void func_002b4370(BD_VALUE* bd) { Tz__LayMsg__setMsg_2(bd->i); }
 }  // namespace n002b4370
 
 // 002b4388 (was src/anon/auto80_199_queue.cpp)
@@ -375,7 +375,7 @@ void func_002b4388(Obj4388* a0, u8* a1, u32 a2) {
         u32 t7 = *(u16*)(s0 + 0);
         s0 += 2;
         if (t7 != 0) {
-            func_0023f5b8((void*)(a0->p4 + s2), t7, a2);
+            Tz__LayMsg__setMsg_2((void*)(a0->p4 + s2), t7, a2);
         }
         s1 -= 1;
         s2 += 76;
@@ -383,7 +383,7 @@ void func_002b4388(Obj4388* a0, u8* a1, u32 a2) {
 
     u32 v = *(u16*)(a1 + 26);
     if (v != 0) {
-        func_0023f5b8((void*)a0->p8, v, a2);
+        Tz__LayMsg__setMsg_2((void*)a0->p8, v, a2);
     }
 }
 }  // namespace n002b4388
@@ -533,7 +533,7 @@ void SelectDtor2b4(void* p) asm("_ZN2Tz6SelectD1Ev");
 void Tz__Select__Free(void* p) asm("Tz__Select__Free");
 void DeleteArr2b4(void* p) asm("_ZdaPv");
 void Tz__MunnyDraw__dtor(void* p) asm("Tz__MunnyDraw__dtor");
-void func_00290300(void* p) asm("func_00290300");
+void obj_release_via_vtable(void* p) asm("obj_release_via_vtable");
 void Tz__ScrollBar__dtor(void* p) asm("Tz__ScrollBar__dtor");
 void Tz__CmComm__InitConfirmMess(s32 a) asm("Tz__CmComm__InitConfirmMess");
 void Tz__SelHist__Exit(void) asm("Tz__SelHist__Exit");
@@ -599,7 +599,7 @@ void ttarget_2b47a0(void) {
     }
     if (D_0035f670) {
         void* p = D_0035f670;
-        func_00290300(p);
+        obj_release_via_vtable(p);
         D_0032ba14_47a0->vt[1](D_0032ba14_47a0, p);
         D_0035f670 = 0;
     }
@@ -1239,10 +1239,10 @@ void func_002b5af0(void) asm("func_002b5af0");
 /*TARGET 002b5658*/
 // 0x002937c0: definition moved into src/anon/unit_00292e60.cpp
 
-void func_002b5658(void) asm("func_002b5658");
+void global_obj_teardown(void) asm("global_obj_teardown");
 // 0x002937c0: definition moved into src/anon/unit_00292e60.cpp
 
-void func_002b5658(void) {
+void global_obj_teardown(void) {
     if (D_0035f658 && func_00139d78(D_0035f658)) {
         u8* o = D_0035f658;
         (*(void (**)(void*))(*(u8**)o + 20))(o);

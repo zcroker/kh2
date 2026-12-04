@@ -36,7 +36,7 @@ s32 func_001050c8(void) asm("func_001050c8");
 u8* func_001063c0(u32, s32) asm("func_001063c0");
 void Ti__Afp__Afp(u8*, s32) asm("Ti__Afp__Afp");
 void func_00102c80(void) asm("func_00102c80");
-void func_002d7630(G*) asm("func_002d7630");
+void clear_obj_fields(G*) asm("clear_obj_fields");
 void Ti__MiniGame__create_task(s32, u8*) asm("Ti__MiniGame__create_task");
 void func_002d6f70(G* g, s32 id, s32 arg, s32 a3) asm("func_002d6f70");
 void func_002d6f70(G* g, s32 id, s32 arg, s32 a3)
@@ -72,7 +72,7 @@ void func_002d6f70(G* g, s32 id, s32 arg, s32 a3)
     Ti__Afp__Afp(o, g->f156);
     g->f160 = o;
     func_00102c80();
-    func_002d7630(g);
+    clear_obj_fields(g);
     g->f466 = 0;
     Ti__MiniGame__create_task(3, D_00362570);
 }
@@ -97,7 +97,7 @@ void* area_get_allocator(void) asm("_ZN4AREA12GetAllocatorEv");
 void* tz_load_data_alloc(u32, void*) asm("_ZN2Tz13LoadDataAllocEjj");
 void Ti__Afp__Afp(void*, u32) asm("Ti__Afp__Afp");
 char* getFieldMode_(void) asm("_Z12getFieldModev");
-void func_002d7630(void*) asm("func_002d7630");
+void clear_obj_fields(void*) asm("clear_obj_fields");
 void Ti__MiniGame__create_task(s32, void*) asm("Ti__MiniGame__create_task");
 struct MG_d7128 {
     u32 vt; u8 p0[88]; u32 f5c; void* f60; f32 f64; u32 f68; u8 p1[40]; void* f94; u32 f98; u32 f9c; void* fa0;
@@ -132,7 +132,7 @@ void Ti__MGHachimitsu__MGHachimitsu(u32 a0, u32 a1, u32 a2, u32 a3) {
     Ti__Afp__Afp(d, p->f9c);
     p->fa0 = d;
     getFieldMode_();
-    func_002d7630(p);
+    clear_obj_fields(p);
     p->f1d2 = 0;
     Ti__MiniGame__create_task(3, D_00362570);
 }
@@ -333,8 +333,8 @@ void Ti__MGHachimitsu__reset_course(O2d_w8024* o, s32 a1, u8 a2)
 // 002d7630 (was src/anon/auto80_199_queue.cpp)
 namespace n002d7630 {
 /*TARGET 002d7630*/
-void func_002d7630(u32 a0) asm("_Z13func_002d7630j");
-void func_002d7630(u32 a0) {
+void clear_obj_fields(u32 a0) asm("_Z16clear_obj_fieldsj");
+void clear_obj_fields(u32 a0) {
     *(u32*)(a0 + 468) = 0;
     *(u32*)(a0 + 472) = 0;
     *(u8*)(a0 + 144) = 0;
@@ -366,10 +366,10 @@ struct ObjI { u8 pad[144]; u8 b90; u8 pad1[23]; s32 i168; f32 cur; f32 prev; u8 
 HdrI* Ti__MapPathOpt__get_course_info(void*, s32) asm("Ti__MapPathOpt__get_course_info");
 void* func_0014abd8(void) asm("func_0014abd8");
 void func_0014aa58(void*, s32, s32) asm("func_0014aa58");
-void func_0014aa80(void*, s32, s32) asm("func_0014aa80");
+void dk__Fade__fadeIn(void*, s32, s32) asm("dk__Fade__fadeIn");
 void* func_002d1260(void) asm("func_002d1260");
 void Ti__MGHachimitsuPlayer__player_pod_se(void*, u8) asm("Ti__MGHachimitsuPlayer__player_pod_se");
-void func_001991a8(s32, s32) asm("func_001991a8");
+void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 /*TARGET 002d7698*/
 void Ti__MGHachimitsu__run_command(ObjI* self) asm("Ti__MGHachimitsu__run_command");
 void Ti__MGHachimitsu__run_command(ObjI* self) {
@@ -403,13 +403,13 @@ void Ti__MGHachimitsu__run_command(ObjI* self) {
         if (in2) {
             switch (e->type) {
             case 2: func_0014aa58(func_0014abd8(), len, 0); break;
-            case 3: func_0014aa80(func_0014abd8(), len, 0); break;
+            case 3: dk__Fade__fadeIn(func_0014abd8(), len, 0); break;
             case 4: func_0014aa58(func_0014abd8(), len, 1); break;
-            case 5: func_0014aa80(func_0014abd8(), len, 1); break;
+            case 5: dk__Fade__fadeIn(func_0014abd8(), len, 1); break;
             case 11: Ti__MGHachimitsuPlayer__player_pod_se(func_002d1260(), e->arg); break;
             case 12:
                 if (!self->b90) {
-                    func_001991a8(21, 0);
+                    YS__SIGNAL__Call(21, 0);
                     self->b90 = 1;
                 }
                 break;
@@ -836,7 +836,7 @@ extern f32 D_00349e10 asm("D_00349e10");
 f32* func_002d73f0(P2d86*) asm("func_002d73f0");
 s32 Ti__MGHachimitsu__demo_is_end(P2d86*) asm("Ti__MGHachimitsu__demo_is_end");
 void Ti__MGHachimitsu__reset_course(P2d86*, s32, s32) asm("Ti__MGHachimitsu__reset_course");
-void func_001991a8_2d8670(s32, s32) asm("func_001991a8");
+void func_001991a8_2d8670(s32, s32) asm("YS__SIGNAL__Call");
 void func_002d8670_(s32) asm("_Z27Ti__MGHachimitsu__post_execi");
 /*TARGET 002d8670*/
 void func_002d8670_(s32 a) asm("_Z27Ti__MGHachimitsu__post_execi");

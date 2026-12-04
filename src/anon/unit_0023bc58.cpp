@@ -180,10 +180,10 @@ namespace n0023c0f8 {
 /*TARGET 0023c0f8*/
 // 0x00237278: definition moved into src/anon/unit_00237068.cpp
 
-void func_0023c0f8(void* self) asm("_Z13func_0023c0f8Pv");
+void YI__LAYOUT__Reset(void* self) asm("_Z17YI__LAYOUT__ResetPv");
 // 0x00237278: definition moved into src/anon/unit_00237068.cpp
 
-void func_0023c0f8(void* self) {}
+void YI__LAYOUT__Reset(void* self) {}
 }  // namespace n0023c0f8
 
 // 0023c100 (was src/anon/batch_w1987_nsa.cpp)

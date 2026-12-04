@@ -40,8 +40,8 @@ extern V4 D_01c5f4a0 asm("D_01c5f4a0");
 void func_00175528(void) asm("func_00175528");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 u32 YS__OBJENTRY__Appear(u32, V4*, f32) asm("YS__OBJENTRY__Appear");
-void func_00170f98(u32* p) asm("func_00170f98");
-void func_00170f98(u32* p) {
+void YS__trap_sysobj_appear(u32* p) asm("YS__trap_sysobj_appear");
+void YS__trap_sysobj_appear(u32* p) {
     if (D_01c5f490 == 0) {
         f32 z = 0.0f;
         D_01c5f4a0.x = z;
@@ -794,9 +794,9 @@ u32 trap_obj_act_push(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00171d50 gap
 namespace g00171d50 {
-void func_001881f8(u8*, s32) asm("func_001881f8");
+void YS__ACT__push(u8*, s32) asm("YS__ACT__push");
 void func_00171d50(BD_VALUE* bd) asm("func_00171d50");
-void func_00171d50(BD_VALUE* bd) { func_001881f8((u8*)&U170(bd[0].p)->field_4->act, bd[1].i); }
+void func_00171d50(BD_VALUE* bd) { YS__ACT__push((u8*)&U170(bd[0].p)->field_4->act, bd[1].i); }
 void func_001882a8(u8*, s32) asm("func_001882a8");
 void func_00171d78(BD_VALUE* bd) asm("func_00171d78");
 void func_00171d78(BD_VALUE* bd) { func_001882a8((u8*)&U170(bd[0].p)->field_4->act, bd[1].i); }

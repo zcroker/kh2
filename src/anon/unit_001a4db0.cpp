@@ -228,14 +228,14 @@ void YS__PRIZE__AladdinDrain(u32 a, u32 b, u32 c) {
 // 001a5420 (from anon/batch_w3678.cpp)
 namespace n001a5420 {
 extern u32 D_003638d0 asm("D_003638d0");
-u8* func_001c6f10(u32, u32, u32, void*) asm("func_001c6f10");
+u8* YS__PRIZEOBJ__appear(u32, u32, u32, void*) asm("YS__PRIZEOBJ__appear");
 void func_001c7420(void) asm("func_001c7420");
 struct V4 { f32 x, y, z, w; };
 static inline f32 frnd() { D_003638d0 = D_003638d0 * 0x10dcd; return (f32)D_003638d0 * 2.3283064e-10f; }
 static inline f32 add8(f32 lo, f32 r) { return lo + r; }
 u8* func_001a5420(u32 a, u32 b, u32 c) asm("func_001a5420");
 u8* func_001a5420(u32 a, u32 b, u32 c) {
-    u8* v = func_001c6f10(a, b, c, (void*)func_001c7420);
+    u8* v = YS__PRIZEOBJ__appear(a, b, c, (void*)func_001c7420);
     if (v != 0) {
         V4* p = (V4*)(v + 0x30);
         f32 x = add8(-20.0f, frnd() * 40.0f);
@@ -260,7 +260,7 @@ W1687PrizeTable* prizetable_Get(s32) asm("_ZN2YS10PRIZETABLE3GetEi");
 s32 status_GetPrizeRatio(W1687PrizeTable*, s32, f32) asm("_ZN2YS6STATUS13GetPrizeRatioEv");
 f32 func_00191b70(void) asm("_ZNK2YS10PRIZETABLE7get_numEif");
 s32 YS__MICKEY__IsExist(void) asm("YS__MICKEY__IsExist");
-s32 func_001a5af0(s32) asm("func_001a5af0");
+s32 get_byte_global_table(s32) asm("get_byte_global_table");
 void func_001a5880(u32, s32, s32) asm("func_001a5880");
 void YS__PRIZEBOX__Appear(u32, u32) asm("YS__PRIZEBOX__Appear");
 void YS__PRIZE_MU__AppearTable(u32, W1687PrizeTable*) asm("YS__PRIZE_MU__AppearTable");
@@ -312,12 +312,12 @@ void YS__PRIZE__Appear(u32 obj, s32 id)
             f32 r = party_prize_rate();
             for (s32 i = 0; i < 9; i++) {
                 s32 kind = i;
-                if (flag) kind = func_001a5af0(i);
+                if (flag) kind = get_byte_global_table(i);
                 s32 n = status_GetPrizeRatio(t, i, k);
                 if ((u32)(kind - 2) < 3) {
                     s32 m = n - (s32)(n * r);
                     n -= m;
-                    func_001a5880(obj, func_001a5af0(kind), m);
+                    func_001a5880(obj, get_byte_global_table(kind), m);
                 }
                 func_001a5880(obj, kind, n);
             }
@@ -451,8 +451,8 @@ extern const u8 D_0036d4d8_tbl[9] asm("D_0036d4d8") = { 7, 8, 8, 8, 7, 7, 8, 7, 
 // 001a5af0 (from anon/tiny_more2.cpp)
 namespace n001a5af0 {
 extern u32 D_0036d4d8 asm("D_0036d4d8");
-u32 func_001a5af0(u32 a0,u32 a1,u32 a2,u32 a3) asm("func_001a5af0");
-u32 func_001a5af0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u8*)((u32)&D_0036d4d8 + (u32)a0 + (0)); }
+u32 get_byte_global_table(u32 a0,u32 a1,u32 a2,u32 a3) asm("get_byte_global_table");
+u32 get_byte_global_table(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u8*)((u32)&D_0036d4d8 + (u32)a0 + (0)); }
 }  // namespace n001a5af0
 
 // 001a5b08 (from anon/batch_wlit.cpp)

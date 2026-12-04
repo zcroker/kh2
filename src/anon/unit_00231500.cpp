@@ -46,8 +46,8 @@ s32 dk__Camera__isMultiCrossFade(void) asm("dk__Camera__isMultiCrossFade");
 s32 func_00232328(void) asm("func_00232328");
 void sa__EVENT__calcValue_enc(W1695Key* out, void* track, f32 t) asm("sa__EVENT__calcValue_enc");
 void sa__EVENT__calcValue_objDefault(W1695Key* out, void* ctl, f32 t) asm("sa__EVENT__calcValue_objDefault");
-void func_002314c0(W1695Key* key) asm("func_002314c0");
-void func_0015d2e8(W1695Vec eye, W1695Vec target, f32 roll, f32 fov, s32 one, u8 a, u8 b, u8 c) asm("func_0015d2e8");
+void copy_floats_to_global(W1695Key* key) asm("copy_floats_to_global");
+void dk__EventCamera__lookAt(W1695Vec eye, W1695Vec target, f32 roll, f32 fov, s32 one, u8 a, u8 b, u8 c) asm("dk__EventCamera__lookAt");
 void* W1695_GetPlayer(void) asm("_ZN2YS3OBJ9GetPlayerEv");
 void W1695_setCameraNumber(s32) asm("_ZN2kn15setCameraNumberEi");
 extern void** D_0035dce0 asm("D_0035dce0");
@@ -107,7 +107,7 @@ void sa__EVENT__camera_ctrl(void) {
         else W1695_setCameraNumber(0);
         if (D_0035de0a == 1 && D_0035de10 == 1) {
             W1695_Ctl(&key, D_0035de90, t);
-            func_002314c0(&key);
+            copy_floats_to_global(&key);
             D_0035db20.fov = key.fov;
             D_0035db20.roll = -key.roll;
             W1695Mtx* m = (W1695Mtx*)((u8*)W1695_GetPlayer() + 0x40);
@@ -116,7 +116,7 @@ void sa__EVENT__camera_ctrl(void) {
             D_0035db20.target.w = 1.0f;
             D_0035db20.target = *m * D_0035db20.target;
         } else {
-            func_002314c0(&key);
+            copy_floats_to_global(&key);
             D_0035db20.roll = key.roll;
             D_0035db20.fov = key.fov;
             D_0035db20.eye.w = 1.0f;
@@ -125,7 +125,7 @@ void sa__EVENT__camera_ctrl(void) {
             D_0035db20.target = *D_0035de18 * D_0035db20.target;
         }
         f32 fov = cam->fov * 0.0174532924f;
-        func_0015d2e8(cam->eye, cam->target, cam->roll, fov, 1, D_0035de14, D_0035de15, D_0035de0b);
+        dk__EventCamera__lookAt(cam->eye, cam->target, cam->roll, fov, 1, D_0035de14, D_0035de15, D_0035de0b);
         n++;
         W1695_setCameraNumber(0);
     }
@@ -356,8 +356,8 @@ namespace n00232110 {
 extern s16 D_0035de14 asm("D_0035de14");
 extern u8 D_0035de15 asm("D_0035de15");
 /*TARGET 00232110*/
-void func_00232110(s16* p) asm("func_00232110");
-void func_00232110(s16* p) {
+void sa__EVENT__set_bin_seq_cameraCollision(s16* p) asm("sa__EVENT__set_bin_seq_cameraCollision");
+void sa__EVENT__set_bin_seq_cameraCollision(s16* p) {
     *(u8*)&D_0035de14 = 1;
     switch (p[3]) {
     case 0: D_0035de15 = 0; break;
@@ -473,10 +473,10 @@ extern u8 D_003712d0 asm("D_003712d0");
 /*TARGET 00232348*/
 // 0x001e6b00: definition moved into src/anon/unit_001e0cb8.cpp
 
-u32 func_00232348(void) asm("func_00232348");
+u32 sa__EVENT__getVoiceLanguage(void) asm("sa__EVENT__getVoiceLanguage");
 // 0x001e6b00: definition moved into src/anon/unit_001e0cb8.cpp
 
-u32 func_00232348(void) {
+u32 sa__EVENT__getVoiceLanguage(void) {
     u32 r;
     if (func_00105c30() == 8) {
         if (func_00242e48()) r = (u32)&D_003712d0;
@@ -522,7 +522,7 @@ namespace n00232498 {
 extern char D_01dadbb0[] asm("D_01dadbb0");
 extern char D_003712d8[] asm("D_003712d8");
 extern char D_003712e8[] asm("D_003712e8");
-u32 func_00232348(char*) asm("func_00232348");
+u32 sa__EVENT__getVoiceLanguage(char*) asm("sa__EVENT__getVoiceLanguage");
 void sprintf(char*, char*, u32) asm("sprintf");
 void strcat(char*, char*) asm("strcat");
 void strlen(char*) asm("strlen");
@@ -532,7 +532,7 @@ char* sa__EVENT__getAudioFileName(char* name) asm("sa__EVENT__getAudioFileName")
 // strlen
 char* sa__EVENT__getAudioFileName(char* name) {
     D_01dadbb0[0] = 0;
-    u32 v = func_00232348(name);
+    u32 v = sa__EVENT__getVoiceLanguage(name);
     sprintf(D_01dadbb0, D_003712d8, v);
     strcat(D_01dadbb0, name);
     strcat(D_01dadbb0, D_003712e8);
@@ -594,24 +594,24 @@ namespace n002325f0 {
 extern u8 D_0035e359 asm("D_0035e359");
 extern char D_00371300[] asm("D_00371300");
 extern char D_00371320[] asm("D_00371320");
-u32 func_00232348(void) asm("func_00232348");
+u32 sa__EVENT__getVoiceLanguage(void) asm("sa__EVENT__getVoiceLanguage");
 void sprintf(char*, const char*, ...) asm("sprintf");
 s32 strncmp(const char*, const char*, s32) asm("strncmp");
 void SOUND__voicePlay(u32, u32, s32, s32) asm("SOUND__voicePlay");
 /*TARGET 002325f0*/
 // Plays the title voice lines when the event name matches.
-s32 func_002325f0(u8* o) asm("func_002325f0");
+s32 sa__EVENT__isTTPacheVoicePlay(u8* o) asm("sa__EVENT__isTTPacheVoicePlay");
 // Plays the title voice lines when the event name matches.
-s32 func_002325f0(u8* o) {
+s32 sa__EVENT__isTTPacheVoicePlay(u8* o) {
     char buf[64];
     s32 r = 0;
     if (D_0035e359 == 1) {
-    sprintf(buf, D_00371300, func_00232348());
+    sprintf(buf, D_00371300, sa__EVENT__getVoiceLanguage());
     if (!strncmp((char*)(o + 48), buf, 24)) {
         r = 1;
         SOUND__voicePlay(*(u32*)(o + 20), *(u32*)(o + 28), 16383, 0);
     }
-    sprintf(buf, D_00371320, func_00232348());
+    sprintf(buf, D_00371320, sa__EVENT__getVoiceLanguage());
     if (!strncmp((char*)(o + 48), buf, 24)) {
         r = 1;
         SOUND__voicePlay(*(u32*)(o + 20), *(u32*)(o + 28), 16383, 127);
@@ -623,13 +623,13 @@ s32 func_002325f0(u8* o) {
 
 // 002326d0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002326d0 {
-u32 func_002325f0(...) asm("func_002325f0");
+u32 sa__EVENT__isTTPacheVoicePlay(...) asm("sa__EVENT__isTTPacheVoicePlay");
 void SOUND__voicePlay(...) asm("SOUND__voicePlay");
 /*TARGET 002326d0*/
 void func_002326d0(u32* a0) asm("_Z13func_002326d0Pj");
 void func_002326d0(u32* a0) {
     u32 s0 = (u32)a0;
-    if (func_002325f0((u32)a0) != 0) {
+    if (sa__EVENT__isTTPacheVoicePlay((u32)a0) != 0) {
         return;
     }
     SOUND__voicePlay(*(u32*)(s0 + 20), *(u32*)(s0 + 28), 16383, 64);

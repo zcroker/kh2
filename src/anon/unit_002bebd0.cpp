@@ -537,8 +537,8 @@ void worldmap__Symbol___OVR_checkState(u8* p) {
 namespace n002bf618 {
 s32 table_entry_ptr_b(u8) asm("table_entry_ptr_b");
 void worldmap__Symbol__setState(void*, s32) asm("worldmap__Symbol__setState");
-void func_002bf618(u8* p) asm("func_002bf618");
-void func_002bf618(u8* p) {
+void worldmap__Symbol___OVR_applyState(u8* p) asm("worldmap__Symbol___OVR_applyState");
+void worldmap__Symbol___OVR_applyState(u8* p) {
     worldmap__Symbol__setState(p, table_entry_ptr_b(((WmSymbol*)p)->field_af8[4]));
 }
 }  // namespace n002bf618
@@ -640,7 +640,7 @@ typedef struct O2
   u8 w[4];
 } O2;
 void *func_001c3748(u8, void *) asm("func_001c3748");
-s32 func_001c3888(void *) asm("func_001c3888");
+s32 test_bit_by_halfword(void *) asm("test_bit_by_halfword");
 void YS__SINGLETON_EFFECT__start_bind(void *, s32, void *) asm("YS__SINGLETON_EFFECT__start_bind");
 void worldmap__Symbol__appearEpisode(O2 *p) asm("worldmap__Symbol__appearEpisode");
 void worldmap__Symbol__appearEpisode(O2 *p)
@@ -654,7 +654,7 @@ void worldmap__Symbol__appearEpisode(O2 *p)
   e = 0;
   while ((e = func_001c3748(p->q->b4, e)) != 0)
   {
-    if (func_001c3888(e))
+    if (test_bit_by_halfword(e))
     {
       new_var = p;
       YS__SINGLETON_EFFECT__start_bind(p->w, 4, new_var);

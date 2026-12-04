@@ -29,7 +29,7 @@ namespace n002e3f58 {
 // 001bbfd0: moved to src/yasui/libys/mission.cpp
 
 // Vector (0, 0, 0, 1).
-void func_002e3f58(u32* p) asm("func_002e3f58");
+void obj_init_floats_b(u32* p) asm("obj_init_floats_b");
 // 0x00132270: definition moved into src/anon/unit_00131418.cpp
 
 // 00134d10: moved to src/anon/unit_00134668.cpp
@@ -37,14 +37,14 @@ void func_002e3f58(u32* p) asm("func_002e3f58");
 // 001bbfd0: moved to src/yasui/libys/mission.cpp
 
 // Vector (0, 0, 0, 1).
-void func_002e3f58(u32* p) { p[0] = 0; p[1] = 0; p[2] = 0; ((f32*)p)[3] = 1.0f; }
+void obj_init_floats_b(u32* p) { p[0] = 0; p[1] = 0; p[2] = 0; ((f32*)p)[3] = 1.0f; }
 }  // namespace n002e3f58
 
 // 002e3f78 (was src/anon/batch_wlit.cpp)
 namespace n002e3f78 {
 /*TARGET 002e3f78*/
-void func_002e3f78(f32* v) asm("func_002e3f78");
-void func_002e3f78(f32* v) { v[0] = v[1] = v[2] = 0.0f; v[3] = 1.0f; }
+void obj_init_floats_a(f32* v) asm("obj_init_floats_a");
+void obj_init_floats_a(f32* v) { v[0] = v[1] = v[2] = 0.0f; v[3] = 1.0f; }
 }  // namespace n002e3f78
 
 // 002e3fa0 (was src/anon/auto80_199_queue.cpp)
@@ -175,7 +175,7 @@ void gap_002e40e8(f32* p, f32 x, f32 y, f32 z, f32 w) { p[0] = x; p[1] = y; p[2]
 namespace n002e4100 {
 typedef signed int s32;
 typedef float f32;
-void func_002e3f78(f32 *q) asm("func_002e3f78");
+void obj_init_floats_a(f32 *q) asm("obj_init_floats_a");
 /*TARGET 002e4100*/
 void func_002e4100(f32 *q, f32 (*m)[4]) asm("func_002e4100");
 void func_002e4100(f32 *q, f32 (*m)[4])
@@ -203,7 +203,7 @@ void func_002e4100(f32 *q, f32 (*m)[4])
   t[i] = s;
   if (s <= 0.001f)
   {
-    func_002e3f78(q);
+    obj_init_floats_a(q);
     return;
   }
   d = s * ((long) 4.0f);
@@ -221,7 +221,7 @@ void func_002e4100(f32 *q, f32 (*m)[4])
 namespace n002e42d8 {
 typedef signed int s32;
 typedef float f32;
-void func_002e3f78(f32 *q) asm("func_002e3f78");
+void obj_init_floats_a(f32 *q) asm("obj_init_floats_a");
 /*TARGET 002e42d8*/
 void func_002e42d8(f32 *q, f32 (*m)[4]) asm("func_002e42d8");
 void func_002e42d8(f32 *q, f32 (*m)[4])
@@ -249,7 +249,7 @@ void func_002e42d8(f32 *q, f32 (*m)[4])
   t[i] = s;
   if (s <= 0.001f)
   {
-    func_002e3f78(q);
+    obj_init_floats_a(q);
     return;
   }
   d = s * 4.0f;
@@ -362,11 +362,11 @@ namespace n002e46d0 {
 
 // Quaternion product o = a * b.
 struct Qt { f32 x, y, z, w; };
-void func_002e3f58(Qt*, Qt*, Qt*) asm("func_002e3f58");
+void obj_init_floats_b(Qt*, Qt*, Qt*) asm("obj_init_floats_b");
 /*TARGET 002e46d0*/
 Qt* func_002e46d0(Qt* o, Qt* a, Qt* b) asm("func_002e46d0");
 Qt* func_002e46d0(Qt* o, Qt* a, Qt* b) {
-    func_002e3f58(o, a, b);
+    obj_init_floats_b(o, a, b);
     o->w = a->w * b->w - (a->x * b->x + a->y * b->y + a->z * b->z);
     o->x = (a->w * b->x + b->w * a->x) + (a->y * b->z - a->z * b->y);
     o->y = (a->w * b->y + b->w * a->y) + (a->z * b->x - a->x * b->z);
@@ -381,7 +381,7 @@ struct Q1987 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void func_002e40a8(Q1987*, Q1987*) asm("func_002e40a8");
 f32 vec4_dot_2(Q1987*, Q1987*) asm("vec4_dot_2");
 void vec4_scale(Q1987*, f32) asm("vec4_scale");
-void func_002e3f58(Q1987*) asm("func_002e3f58");
+void obj_init_floats_b(Q1987*) asm("obj_init_floats_b");
 void f2e44b8_1987(Q1987*) asm("_Z13func_002e44b8Pv");
 f32 acos1987(f32) asm("_ZN3Axa15InnerProductXYZERKNS_8FVECTOR4ES2_");
 f32 sinf(f32) asm("sinf");
@@ -399,7 +399,7 @@ Q1987* func_002e47a8(Q1987* out, Q1987* a, Q1987* b, f32 tp)
         // identical arms on t (here and in the else below): merged after reload, they only add uses of t
         if (t == 0.0f) vec4_scale(&q, -1.0f); else vec4_scale(&q, -1.0f);
     }
-    func_002e3f58(out);
+    obj_init_floats_b(out);
     c = a->x * q.x + a->y * q.y + a->z * q.z + a->w * q.w;
     if (1.0f < c) c = 1.0f;
     om = acos1987(c);

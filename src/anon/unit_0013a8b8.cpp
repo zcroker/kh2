@@ -37,7 +37,7 @@ void dk__Monochrome__init(void) asm("dk__Monochrome__init");
 void dk__Monochrome__init(void) {
     u32 a0;
     u8* p = &D_0032bae0;
-    if (func_001948c0((u32)p[1], (u32)p[0]) != 0) {
+    if (YS__AREAINFO__IsMonochrome((u32)p[1], (u32)p[0]) != 0) {
         D_00347ff8 = 1;
         a0 = 1;
     } else {
@@ -52,7 +52,7 @@ void dk__Monochrome__init(void) {
 
 // 0013a958 (from src/anon/batch_w1520.cpp)
 namespace n0013a958 {
-s32 func_001948c0(s32, s32) asm("func_001948c0");
+s32 YS__AREAINFO__IsMonochrome(s32, s32) asm("YS__AREAINFO__IsMonochrome");
 void func_0013a690_x(void) asm("_ZN2dk8Field2DD16ensureMonochromeEv");
 void dk__Monochrome__setEffectCommonRead(s32) asm("dk__Monochrome__setEffectCommonRead");
 void destroyAll(void) asm("_ZN2YS10CACHE_BUFF10DestroyAllEv");
@@ -61,7 +61,7 @@ extern u8 D_00347ffc asm("D_00347ffc");
 static inline s32 conv2(s32 v) { if (v == 0xffff) v = -1; return v; }
 void dk__Monochrome__exit(u8* p) asm("dk__Monochrome__exit");
 void dk__Monochrome__exit(u8* p) {
-    bool ok = func_001948c0(conv2(p[1]), conv2(p[0]));
+    bool ok = YS__AREAINFO__IsMonochrome(conv2(p[1]), conv2(p[0]));
     if (D_00347ff8 == 1 && !ok) { func_0013a690_x(); dk__Monochrome__setEffectCommonRead(1); destroyAll(); }
     D_00347ffc = 0;
 }
@@ -300,8 +300,8 @@ extern void* D_00348050 asm("D_00348050");
 extern u8* D_00348058 asm("D_00348058");
 extern u8* D_00348054 asm("D_00348054");
 void func_00106420(void*) asm("func_00106420");
-void func_0013aed8(void) asm("func_0013aed8");
-void func_0013aed8(void)
+void dk__COMMAND_ONE__exit(void) asm("dk__COMMAND_ONE__exit");
+void dk__COMMAND_ONE__exit(void)
 {
     if (D_00348050) {
         (*(VFn*)(*(u8**)D_00348050 + 16))(D_00348050);
@@ -624,7 +624,7 @@ void func_0013b458(void) asm("func_0013b458");
 void func_0013b458(void) {
     dk__COMMAND_DRAW__leaveAll();
     func_0013b570();
-    func_0013aed8();
+    dk__COMMAND_ONE__exit();
 
     u32 p = D_003484a0;
     if (p != 0) {

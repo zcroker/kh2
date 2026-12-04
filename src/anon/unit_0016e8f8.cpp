@@ -640,8 +640,8 @@ void set_table_word(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0016fab0 (from src/anon/tiny_auto80.cpp)
 namespace n0016fab0 {
 extern u32 D_01c5f460[] asm("D_01c5f460");
-void func_0016fab0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0016fab0");
-void func_0016fab0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YS__CACHE_BUFF__SetPlayerBlockSize(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__CACHE_BUFF__SetPlayerBlockSize");
+void YS__CACHE_BUFF__SetPlayerBlockSize(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     volatile u32* vb = D_01c5f460;
     vb[3] = r5;
@@ -1029,7 +1029,7 @@ extern u8 D_0034dca0[] asm("D_0034dca0");
 YsCacheHeader* w2383_find(u32, u32) asm("_Z28YS__CACHE_BUFF__SearchByNamejjjj");
 s32 w2383_file_size(u32) asm("_ZN2YS4FILE7GetSizeEPKc");
 void w2383_header_ctor(YsCacheHeader*, u32, u32, u32) asm("_ZN2YS10CACHE_BUFF6HEADERC1EPKcij");
-void func_0031e328(void*, YsCacheHeader*) asm("func_0031e328");
+void list_unlink_off60(void*, YsCacheHeader*) asm("list_unlink_off60");
 YsCacheHeader* YS__CACHE_BUFF__heap_alloc(u32) asm("YS__CACHE_BUFF__heap_alloc");
 void YS__CACHE_BUFF__Link(YsCacheHeader*) asm("YS__CACHE_BUFF__Link");
 YsCacheHeader* YS__CACHE_BUFF__ReadRequestSub(u32 name, u32 id, u32 size, u32 d) asm("_Z30YS__CACHE_BUFF__ReadRequestSubjjjj");
@@ -1044,7 +1044,7 @@ YsCacheHeader* YS__CACHE_BUFF__ReadRequestSub(u32 name, u32 id, u32 size, u32 d)
             if (id == 2301 || id == 5002) p = 0;
             else { p->state = 0; return p; }
         } else {
-            func_0031e328(D_0034dca0, p);
+            list_unlink_off60(D_0034dca0, p);
             p->state = 0;
             p->u38.field_38 = p->priority;
             p->priority = id;
@@ -1106,7 +1106,7 @@ namespace n001705a8 {
 struct Q0017 { YsCacheHeader* head; YsCacheHeader* tail; };
 extern Q0017 D_0034dcb8 asm("D_0034dcb8");
 extern struct { YsCacheHeader* first; } D_0034dca0 asm("D_0034dca0");
-void func_0031e328(void*, YsCacheHeader*) asm("func_0031e328");
+void list_unlink_off60(void*, YsCacheHeader*) asm("list_unlink_off60");
 void YS__CACHE_BUFF__Link(YsCacheHeader*) asm("YS__CACHE_BUFF__Link");
 static inline bool Expired0017(YsCacheHeader* p) { return !(p->priority < 10000); }
 static inline YsCacheHeader* Step0017(YsCacheHeader* c)
@@ -1127,7 +1127,7 @@ void YS__CACHE_BUFF__clearLink(void)
         do {
             n = p->next;
             if (Expired0017(p)) {
-                func_0031e328(&D_0034dca0, p);
+                list_unlink_off60(&D_0034dca0, p);
                 if (!D_0034dcb8.tail) {
                     D_0034dcb8.tail = p;
                     D_0034dcb8.head = p;

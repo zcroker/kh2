@@ -108,8 +108,8 @@ void YS__PARTRAM__set_item_max(O9* o, s32 n) {
 // ---- 00188a28 from src/anon/batch_w58.cpp
 namespace n00188a28 {
 struct S188 { u8 pad[18]; u8 n; u8 pad2[33]; u16 a[8]; u16 b[8]; };
-void func_00188a28(S188* p, u32 v) asm("func_00188a28");
-void func_00188a28(S188* p, u32 v) {
+void YS__PARTRAM__add_item(S188* p, u32 v) asm("YS__PARTRAM__add_item");
+void YS__PARTRAM__add_item(S188* p, u32 v) {
     s32 i, j;
     for (i = 0; i < p->n; i++) {
         if (p->a[i] == 0) {
@@ -129,7 +129,7 @@ void func_00188a28(S188* p, u32 v) {
 // ---- 00188ac8 from src/anon/batch_w59.cpp
 namespace n00188ac8 {
 s32 func_001a3570(u16) asm("func_001a3570");
-void func_001a34e0(u16, u32) asm("func_001a34e0");
+void YS__ITEM__ReduceBackyard(u16, u32) asm("YS__ITEM__ReduceBackyard");
 struct S188 { u8 pad[18]; bool n; };
 void YS__PARTRAM__recharge(S188* p) asm("YS__PARTRAM__recharge");
 void YS__PARTRAM__recharge(S188* p) {
@@ -138,7 +138,7 @@ void YS__PARTRAM__recharge(S188* p) {
         u16* e = (u16*)((u8*)p + i * 2);
         if (e[34] && !e[26]) {
             if (func_001a3570(e[34]) <= 0) continue;
-            func_001a34e0(e[34], 1);
+            YS__ITEM__ReduceBackyard(e[34], 1);
             e[26] = e[34];
         }
     }
@@ -256,7 +256,7 @@ struct Obj18 {
 void YS__PARTRAM__PARTRAM(E18a*) asm("YS__PARTRAM__PARTRAM");
 void func_00189170(E18b*) asm("func_00189170");
 void YS__MEMBER__MEMBER(E18c*) asm("YS__MEMBER__MEMBER");
-void func_00319d30(void*) asm("func_00319d30");
+void zero_4_words(void*) asm("zero_4_words");
 void YS__BATTLE_REPORT__BATTLE_REPORT(void*) asm("YS__BATTLE_REPORT__BATTLE_REPORT");
 void func_00188e08(Obj18* o) asm("func_00188e08");
 void func_00188e08(Obj18* o)
@@ -295,7 +295,7 @@ void func_00188e08(Obj18* o)
         s32 n = 63;
         do { p->on = 0; p->v = 0; p++; } while (--n != -1);
     }
-    func_00319d30(d + 64);
+    zero_4_words(d + 64);
     YS__BATTLE_REPORT__BATTLE_REPORT(o->sub6878);
     o->h6906 = 0;
     for (i = 0; i < 4; i++) o->h4616[i] = 0;
@@ -338,8 +338,8 @@ void func_00189028(void* a, void* b, void* c, void* d) {
 
 // ---- 00189068 from src/anon/tiny_auto80_queue.cpp
 namespace n00189068 {
-u32 func_00189068(u32 a0, u32 a1) asm("_Z13func_00189068jj");
-u32 func_00189068(u32 a0, u32 a1) {
+u32 YS__SAVERAM_BATTLE__get_kill_count_pt(u32 a0, u32 a1) asm("_Z37YS__SAVERAM_BATTLE__get_kill_count_ptjj");
+u32 YS__SAVERAM_BATTLE__get_kill_count_pt(u32 a0, u32 a1) {
     u32 t5 = (u32)((s32)a1 + (-3000));
     a1 = (u32)((s32)a1 + (-1000));
     register u32 t6 asm("$14") = (u32)((u32)t5 < 12u);
@@ -361,11 +361,11 @@ Lret1:
 // ---- 001890a8 from src/anon/batch_w40.cpp
 namespace n001890a8 {
 s32 func_00181a70(u32, u32) asm("func_00181a70");
-u32* func_00189068(u32, u32) asm("func_00189068");
+u32* YS__SAVERAM_BATTLE__get_kill_count_pt(u32, u32) asm("YS__SAVERAM_BATTLE__get_kill_count_pt");
 void YS__SAVERAM_BATTLE__inc_kill_count(u32 a, u32 b) asm("YS__SAVERAM_BATTLE__inc_kill_count");
 void YS__SAVERAM_BATTLE__inc_kill_count(u32 a, u32 b) {
     if (func_00181a70(a, b)) {
-        u32* c = func_00189068(a, b);
+        u32* c = YS__SAVERAM_BATTLE__get_kill_count_pt(a, b);
         if (c && *c < 9999) (*c)++;
     }
 }
@@ -373,11 +373,11 @@ void YS__SAVERAM_BATTLE__inc_kill_count(u32 a, u32 b) {
 
 // ---- 00189108 from src/anon/tiny_jal_wrappers.cpp
 namespace n00189108 {
-u32 func_00189068(u32, u32, u32, u32) asm("_Z13func_00189068jjjj");
+u32 YS__SAVERAM_BATTLE__get_kill_count_pt(u32, u32, u32, u32) asm("_Z37YS__SAVERAM_BATTLE__get_kill_count_ptjjjj");
 u32 func_00189108(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00189108jjjj");
 u32 func_00189108(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = func_00189068(r4, r5, r6, r7);
+    r2 = YS__SAVERAM_BATTLE__get_kill_count_pt(r4, r5, r6, r7);
     r2 = *(u32*)((u32)r2 + (s32)(0));
     return r2;
 }
@@ -651,7 +651,7 @@ struct VT { void* f[19]; void (*f19)(VO*); void* g; void (*f21)(VO*, u16, u16); 
 struct VO { VT* vt; };
 struct Msg { u8* o; s32 a; s32 b; };
 void YS__ANMATR__TriggerEffect(Ctx*, Cmd*) asm("YS__ANMATR__TriggerEffect");
-void func_0016c168(u8*, u16) asm("func_0016c168");
+void YS__OBJ__footstep(u8*, u16) asm("YS__OBJ__footstep");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void func_00194070(u8*, u16) asm("func_00194070");
 void func_00194088(u8*, u16) asm("func_00194088");
@@ -706,7 +706,7 @@ void func_00189740(Cmd* cmd, Ctx* ctx)
         obj[1300] = 0;
         break;
     case 1: YS__ANMATR__TriggerEffect(ctx, cmd); break;
-    case 2: func_0016c168(obj, cmd->a); break;
+    case 2: YS__OBJ__footstep(obj, cmd->a); break;
     case 3: func_0016bd60(obj, 7); break;
     case 4: func_00194070(obj, cmd->a); break;
     case 5: func_00194088(obj, cmd->a); break;

@@ -511,8 +511,8 @@ extern u8  D_00371ee8 asm("D_00371ee8");
 extern u8  D_00371f30 asm("D_00371f30");
 u32 Tz__TRTE__GetSeqInfo(...) asm("Tz__TRTE__GetSeqInfo");
 /*TARGET 0024ac38*/
-u32 func_0024ac38(u32 a0) asm("_Z13func_0024ac38j");
-u32 func_0024ac38(u32 a0) {
+u32 entry36_by_index(u32 a0) asm("_Z16entry36_by_indexj");
+u32 entry36_by_index(u32 a0) {
     u32 t6 = a0 * 36;
     u32 s0 = (u32)&D_00371ee8 + t6;
     if (a0 == 1) {

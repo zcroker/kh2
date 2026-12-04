@@ -199,7 +199,7 @@ inline void EFFLIST::Remove(EFF* p) {
 }
 void func_001e2c00(void*) asm("func_001e2c00");
 void pppDeleteMng(void*) asm("pppDeleteMng");
-void func_00321c50(void*, void*) asm("func_00321c50");
+void list_unlink_off40(void*, void*) asm("list_unlink_off40");
 extern EFFLIST D_00352ae0 asm("D_00352ae0");
 extern s32 D_00352ae8 asm("D_00352ae8");
 extern u8 D_00352b48[] asm("D_00352b48");
@@ -220,7 +220,7 @@ void func_001dc3b0(RyjEffectObj* o) {
         func_001e2c00((void*)o->mng);
         pppDeleteMng((void*)o->mng);
     }
-    func_00321c50(&D_00352ae0, o);
+    list_unlink_off40(&D_00352ae0, o);
     D_00352ae8--;
 }
 }  // namespace n001dc2f8
@@ -229,7 +229,7 @@ void func_001dc3b0(RyjEffectObj* o) {
 namespace n001dc418 {
 void func_001e2c00(void*) asm("func_001e2c00");
 void pppDeleteMng(void*) asm("pppDeleteMng");
-void func_00321c50(void*, void*) asm("func_00321c50");
+void list_unlink_off40(void*, void*) asm("list_unlink_off40");
 void func_001dc4b8(void*) asm("func_001dc4b8");
 extern u8 D_00352ae0[] asm("D_00352ae0");
 extern s32 D_00352ae8 asm("D_00352ae8");
@@ -241,7 +241,7 @@ void func_001dc418(RyjEffectObj* o) {
         func_001e2c00((void*)o->mng);
         pppDeleteMng((void*)o->mng);
     }
-    func_00321c50(D_00352ae0, o);
+    list_unlink_off40(D_00352ae0, o);
     D_00352ae8--;
     func_001dc4b8(o);
 }
@@ -368,8 +368,8 @@ void EFFECT_color(void* e) {
 
 // ---- 001dc698 from src/anon/tiny_auto80_queue.cpp
 namespace n001dc698 {
-void func_001dc698(u8* a0, u32 a1) asm("_Z13func_001dc698Phj");
-void func_001dc698(u8* a0, u32 a1) {
+void set_flag_bit21(u8* a0, u32 a1) asm("_Z14set_flag_bit21Phj");
+void set_flag_bit21(u8* a0, u32 a1) {
     a1 &= 0xFF;
     if (a1 != 0) {
         u32 t15 = ((RyjEffectObj*)a0)->flags;
@@ -395,8 +395,8 @@ void func_001dc6d0(RyjEffectObj* o) {
 
 // ---- 001dc700 from src/anon/tiny_auto80_queue.cpp
 namespace n001dc700 {
-void func_001dc700(u8* a0, u32 a1) asm("_Z13func_001dc700Phj");
-void func_001dc700(u8* a0, u32 a1) {
+void set_flag_bit22(u8* a0, u32 a1) asm("_Z14set_flag_bit22Phj");
+void set_flag_bit22(u8* a0, u32 a1) {
     a1 &= 0xFF;
     if (a1 != 0) {
         u32 t15 = ((RyjEffectObj*)a0)->flags;

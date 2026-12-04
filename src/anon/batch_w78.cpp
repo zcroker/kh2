@@ -88,7 +88,7 @@ u8* func_00102c80(void);
 void to_1025f8(u32, void*);  // to_1025f8
 void func_001623b0(void);
 void func_001619e8(void);
-void func_001620a8(void);
+void dk__Camera__createMultiCameraTask(void);
 u8* func_00102c18(s32, u32, void*);
 void TASK__kill(void*);
 void func_00161d48(void);
@@ -172,7 +172,7 @@ void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_001a8678(u8*);
 void YS__TREASURE_BOX___OVR_initialize(u8* o);  // 0x001a86b8: definition moved into src/anon/unit_001a8618.cpp
 
-s32 func_001a9780(u32);
+s32 get_flag_bit0(u32);
 u8* func_001a97b8(u32, s32);
 u8* bar_find_nth(u8*, s32, s32);  // entry_array_find_nth
 u32 YS__OBJDATA__get_kna(u8* o, s32 a, s32 b);  // 0x001a9458: definition moved into src/anon/unit_001a9130.cpp
@@ -310,12 +310,12 @@ extern "C" {
 extern u8 D_0035e359;
 extern char D_00371300[];
 extern char D_00371320[];
-u32 func_00232348(void);
+u32 sa__EVENT__getVoiceLanguage(void);
 void sprintf(char*, const char*, ...);
 s32 strncmp(const char*, const char*, s32);
 void SOUND__voicePlay(u32, u32, s32, s32);
 // Plays the title voice lines when the event name matches.
-s32 func_002325f0(u8* o);  // 0x002325f0: definition moved into src/anon/unit_00231500.cpp
+s32 sa__EVENT__isTTPacheVoicePlay(u8* o);  // 0x002325f0: definition moved into src/anon/unit_00231500.cpp
 
 s32 sa__EVENT__checkStart(s16);
 s32 func_00227ca8(void*);

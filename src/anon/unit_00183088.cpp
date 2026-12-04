@@ -837,7 +837,7 @@ u32 kn__MotionPrototype0__calcLimitValue(u32 out, u32 a1, f32 t, f32 s)
 // 001846a0 (src/anon/batch_w52.cpp)
 namespace o15 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
-u32 wtarget_00109450(s32, s32, u32, u32) asm("_Z16wtarget_00109450jjjj");
+u32 vram_block_table_fill(s32, s32, u32, u32) asm("_Z21vram_block_table_filljjjj");
 void wtarget_002e2e50(u32, u32, u32, u32) asm("_Z16wtarget_002e2e50jjjj");
 struct Obj;
 typedef void (*ObjFn)(Obj*, ...);

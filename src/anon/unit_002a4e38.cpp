@@ -45,7 +45,7 @@ void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
 void set_field28_half(s32, s32) asm("set_field28_half");
 void Tz__JmBattle__UpdateTopList(void) asm("Tz__JmBattle__UpdateTopList");
 void Tz__JmBattle__UpdateNewMark(void) asm("Tz__JmBattle__UpdateNewMark");
-void func_002a65a0(void) asm("func_002a65a0");
+void select_id_by_state(void) asm("select_id_by_state");
 extern u8* D_0035f5ec asm("D_0035f5ec");
 extern Obj* D_0035f5f0 asm("D_0035f5f0");
 /*TARGET 002a4e38*/
@@ -120,7 +120,7 @@ void Tz__JmBattle__SetupTop(void) {
     Tz__ScrollBar__Create(D_0035f214, n, u, im, jm_scrbar(), cnt, 10, seq2, 0);
     Tz__JmBattle__UpdateTopList();
     Tz__JmBattle__UpdateNewMark();
-    func_002a65a0();
+    select_id_by_state();
     jm_hidel(1);
     sel_set(0);
 }

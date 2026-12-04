@@ -339,8 +339,8 @@ static inline void setSub(Obj* p, s32 s) {
     case 2: p->f768 &= ~0x200; p->f768 |= 0x400; break;
     }
 }
-void wtarget_00194468(Obj* p, u32, u32, u32) asm("_Z16wtarget_00194468jjjj");
-void wtarget_00194468(Obj* p, u32, u32, u32) {
+void YS__OBJ__show_shadow(Obj* p, u32, u32, u32) asm("_Z20YS__OBJ__show_shadowjjjj");
+void YS__OBJ__show_shadow(Obj* p, u32, u32, u32) {
     switch (p->mode) {
     case 0: p->f10c |= 0x200; break;
     case 1: case 2: case 3: setSub(p, p->mode - 1); p->f10c &= ~0x200; break;

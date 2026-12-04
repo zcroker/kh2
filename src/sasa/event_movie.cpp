@@ -21,7 +21,7 @@ s32 func_00225e48(void);
 void func_00225e28(void);
 u32 func_0014abd8(void);
 void func_0014aa58(u32, s32, s32);
-void func_0014aa80(u32, s32, s32);
+void dk__Fade__fadeIn(u32, s32, s32);
 void MOVIE__ensure(void);
 void dk__LoopDemo__reset(void);
 void ryj__EFFECT__StartTask(void);
@@ -101,7 +101,7 @@ void func_0022bbc8() {
     }
 }
 
-void func_0022bd80(void);
+void sa__EVENT__initSecretMovie(void);
 
 void sa__EVENT__set_bin_seq_movie(Obj48* o, u32 w) {
     if (sa__EVENT__checkStart(o->id)) return;
@@ -111,7 +111,7 @@ void sa__EVENT__set_bin_seq_movie(Obj48* o, u32 w) {
     func_00226ed0();
     char buf[48];
     sprintf(buf, "zmovie/%s/%s.pss", D_0033caf0, name);
-    func_0022bd80();
+    sa__EVENT__initSecretMovie();
     if (!func_002ff538(name, "sec", 3) || !func_002ff538(name, "sec2", 4)) D_0035e2ec = 1;
     func_002ff3fc(buf);
     func_002ef7a0(0, buf);
@@ -123,10 +123,10 @@ void sa__EVENT__set_bin_seq_movie(Obj48* o, u32 w) {
         func_0014a1f0();
         func_00102448(w, 0);
     }
-    func_0014aa80(func_0014abd8(), 0, 0);
+    dk__Fade__fadeIn(func_0014abd8(), 0, 0);
     func_00102c18(1, 0x16f30, (void*)func_0022ba88);
 }
 
-void func_0022bd80(void) { D_0035e2ec = 0; }
+void sa__EVENT__initSecretMovie(void) { D_0035e2ec = 0; }
 
-u32 func_0022bd90(void) { return D_0035e2ec; }
+u32 sa__EVENT__isSecretMovie(void) { return D_0035e2ec; }

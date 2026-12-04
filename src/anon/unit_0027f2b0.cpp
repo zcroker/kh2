@@ -149,7 +149,7 @@ extern Ob* D_0035f250 asm("D_0035f250");
 extern s8 D_0035f268 asm("D_0035f268");
 extern Sys* D_00347f80 asm("D_00347f80");
 extern u8 D_00347e60[] asm("D_00347e60");
-void func_002804f0(void) asm("func_002804f0");
+void clear_global_call6(void) asm("clear_global_call6");
 void dk__Sprite__dtor(u8*) asm("dk__Sprite__dtor");
 void func_0031acc0(u8*) asm("func_0031acc0");
 void func_00239870(u8*) asm("func_00239870");
@@ -161,7 +161,7 @@ void Tz__Select__Free(void*) asm("Tz__Select__Free");
 void func_002427c0(void) asm("func_002427c0");
 void func_0027f110(void) asm("func_0027f110");
 void func_0027f110(void) {
-    func_002804f0();
+    clear_global_call6();
     u8* p = D_0035f264;
     if (p) {
         u8* b = p + 24;
@@ -223,7 +223,7 @@ void func_002806c8() asm("func_002806c8");
 void YI__IMAGE_CACHE__Clear() asm("YI__IMAGE_CACHE__Clear");
 // clear_64_entries_24
 extern "C" u32 Tz__GumiPause__Control() asm("Tz__GumiPause__Control");
-void func_0027fba0() asm("func_0027fba0");
+void Tz__GumiPause__Draw() asm("Tz__GumiPause__Draw");
 /*TARGET 0027f2f8*/
 void GumiPause::PauseThread(TASK* a0) {
     u32 s0 = (u32)a0;
@@ -236,7 +236,7 @@ void GumiPause::PauseThread(TASK* a0) {
         if (Tz__GumiPause__Control() != 0) {
             break;
         }
-        func_0027fba0();
+        Tz__GumiPause__Draw();
         func_00102448(s0, 0);
     }
 }
@@ -537,8 +537,8 @@ extern VObj* D_0035f250 asm("D_0035f250");
 extern VObj* D_0035f258 asm("D_0035f258");
 extern u32 D_0035f254 asm("D_0035f254");
 /*TARGET 0027fba0*/
-void func_0027fba0(void) asm("func_0027fba0");
-void func_0027fba0(void) {
+void Tz__GumiPause__Draw(void) asm("Tz__GumiPause__Draw");
+void Tz__GumiPause__Draw(void) {
     if (func_00287db0()) {
         /* empty barrier: keeps reorg from filling the beqz slot from the if body (orig: beqzl stealing lui s1) */
         asm volatile("");
@@ -858,7 +858,7 @@ namespace Tz { // method 00280458
 extern u32 D_0035f260 asm("D_0035f260");
 u32 func_00253918() asm("func_00253918");
 u32 func_002806a0() asm("func_002806a0");
-void func_002804f0() asm("func_002804f0");
+void clear_global_call6() asm("clear_global_call6");
 void func_00280420(void*, s32) asm("func_00280420");
 void Tz__CMData__BackRead(u32, void*) asm("Tz__CMData__BackRead");
 /*TARGET 00280458*/
@@ -880,7 +880,7 @@ void GumiPause::ChkLoadRequest() {
         return;
     }
 
-    func_002804f0();
+    clear_global_call6();
     u8* p1 = (u8*)D_0035f260;
     func_00280420(buf, (s32)(s8)p1[6]);
     Tz__CMData__BackRead(6, buf);
@@ -898,8 +898,8 @@ namespace n002804f0 {
 extern u32 D_0035f260 asm("D_0035f260");
 void func_002537e0(u32 a0) asm("_Z13func_002537e0j");
 /*TARGET 002804f0*/
-void func_002804f0() asm("_Z13func_002804f0v");
-void func_002804f0() {
+void clear_global_call6() asm("_Z18clear_global_call6v");
+void clear_global_call6() {
     u32 p = *(u32*)(u32)&D_0035f260;
     if (*(u32*)p == 0u) {
         return;
@@ -1500,8 +1500,8 @@ fail:
 // 002811e0 (was src/anon/tiny_more2.cpp)
 namespace n002811e0 {
 /*TARGET 002811e0*/
-u32 func_002811e0(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_002811e0jjjj");
-u32 func_002811e0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; return (u32)(s32)(((PartyInfoData*)a0)->e[a1].field_4); }
+u32 party_info_entry_field4(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z23party_info_entry_field4jjjj");
+u32 party_info_entry_field4(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; return (u32)(s32)(((PartyInfoData*)a0)->e[a1].field_4); }
 }  // namespace n002811e0
 
 // 002811f8 (was src/anon/batch_w22.cpp)

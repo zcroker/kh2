@@ -73,7 +73,7 @@ s32 func_001bb7f8(void) asm("func_001bb7f8");
 void YS__PLAYER___OVR__dead(W93Pl*) asm("YS__PLAYER___OVR__dead");
 s32 YS__PLAYER__is_changing(W93Pl*) asm("YS__PLAYER__is_changing");
 void func_001d0eb8(W93Pl*) asm("func_001d0eb8");
-void func_001991a8(s32, s32) asm("func_001991a8");
+void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void YS__CHANGEFORM__Dead(W93Pl*) asm("YS__CHANGEFORM__Dead");
 s32 func_001c8b48(void) asm("func_001c8b48");
 s32 type_is_2_or_25(void) asm("type_is_2_or_25");
@@ -88,7 +88,7 @@ void func_001d0d60(W93Pl* p)
 {
     if (D_0034f240.u & 0x20000) {
         if (func_001bb7f8()) {
-            func_001991a8(90, 0);
+            YS__SIGNAL__Call(90, 0);
             return;
         }
         YS__PLAYER___OVR__dead(p);
@@ -97,7 +97,7 @@ void func_001d0d60(W93Pl* p)
             return;
         }
         func_001d0eb8(p);
-        func_001991a8(90, 0);
+        YS__SIGNAL__Call(90, 0);
         return;
     }
     YS__PLAYER___OVR__dead(p);

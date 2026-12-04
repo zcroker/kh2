@@ -32,7 +32,7 @@ u32 func_00142900(u32, u32, u32, u32);
 u32 func_00146e70(u32, u32, u32, u32);
 u32 dk__OctDrawFile__insertDrawObject(u32, u32, u32, u32);
 u32 func_00149370(u32, u32, u32, u32);
-u32 func_001493e8(u32, u32, u32, u32);
+u32 dk__MapFile__setMapFile(u32, u32, u32, u32);
 u32 func_0014aaa8(u32, u32, u32, u32);
 u32 func_0014b248(u32, u32, u32, u32);
 u32 func_00170518(u32, u32, u32, u32);
@@ -127,7 +127,7 @@ extern u8 D_01e2a410;
 
 u32 register_static_buffer(u32 a0, u32 a1, u32 a2, u32 a3);  // 0010a5f0: moved to src/anon/unit_00109c30.cpp
 
-u32 func_0010ab80(u32 a0, u32 a1, u32 a2, u32 a3);  // 0010ab80: moved to src/anon/unit_0010a918.cpp
+u32 kn__VU1Draw__frameBuffer2Texture(u32 a0, u32 a1, u32 a2, u32 a3);  // 0010ab80: moved to src/anon/unit_0010a918.cpp
 
 u32 kn__Friend__invalidateWarpPoint(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00111000: definition moved into src/anon/unit_00110b00.cpp
 

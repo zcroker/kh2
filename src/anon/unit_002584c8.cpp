@@ -37,7 +37,7 @@ extern u32 D_0035f084 asm("D_0035f084");
 extern VO* D_0035f088 asm("D_0035f088");
 extern u32 D_0035f08c asm("D_0035f08c");
 Ent* func_00253330(s32) asm("func_00253330");
-s32 func_00103560(void) asm("func_00103560");
+s32 MENU__getReserveType(void) asm("MENU__getReserveType");
 void Tz__Selector__SetSelectorData(s32, s32, s32) asm("Tz__Selector__SetSelectorData");
 void func_0025f578(void) asm("func_0025f578");
 void func_00242790(void) asm("func_00242790");
@@ -54,7 +54,7 @@ void func_002582f8(void) {
     if (D_0035f078) { D_0035f078->vt[4](D_0035f078); D_0035f078 = 0; }
     if (D_0035f07c) { D_0035f07c->vt[4](D_0035f07c); D_0035f07c = 0; }
     D_0035f08c = 0;
-    if (func_00103560() != 50) {
+    if (MENU__getReserveType() != 50) {
         D_0035f080 = 0;
         D_0035f084 = 0;
     }
@@ -185,7 +185,7 @@ void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32) asm("TASK_MANAGER__cre
 void MENU__pauseExit() asm("MENU__pauseExit");
 void Tz__CampMenu__InitPriority() asm("Tz__CampMenu__InitPriority");
 void func_00258a30() asm("func_00258a30");
-void func_00287ad0() asm("func_00287ad0");
+void reset_globals_chain() asm("reset_globals_chain");
 s32 func_00287db0() asm("func_00287db0");
 extern u8 D_002586e0[] asm("D_002586e0");
 extern s16 D_0035f06c asm("D_0035f06c");
@@ -200,7 +200,7 @@ s32 func_00258630(void) {
         MENU__pauseExit();
         return 1;
     }
-    if (func_00287db0()) func_00287ad0();
+    if (func_00287db0()) reset_globals_chain();
     Tz__CampMenu__InitPriority();
     TASK_MANAGER__create_thread(getMenuMode1593()->list, 0, 1999, key, 0x1000);
     return 0;

@@ -96,7 +96,7 @@ extern u8 D_0034b280[] asm("D_0034b280");
 Proj15e608* b15e_00106a18(s32) asm("kn__getProjection");
 Cam15e608* b15e_00106a60(s32) asm("kn__getCamera");
 void m15e608_swap(u32) asm("_ZN2kn8ModelObj10matrixSwapEv");
-void b15e_0011cdf0(u32, M15e608*, void*, void*, u8) asm("func_0011cdf0");
+void b15e_0011cdf0(u32, M15e608*, void*, void*, u8) asm("kn__ModelObj__drawImmediate");
 void r15e608_setXY(Rect15e608*, s16, s16) asm("_ZN2dk13RectParamBase5setXYEss");
 void r15e608_setZ(Rect15e608*, u32) asm("_ZN2dk13RectParamBase4setZEj");
 void r15e608_setWH(Rect15e608*, u16, u16) asm("_ZN2dk13RectParamBase14setWidthHeightEtt");

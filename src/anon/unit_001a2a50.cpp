@@ -224,7 +224,7 @@ struct R3188 { u8 b0, b1, b2, b3; u8 pad[14]; u16 id; };
 struct Bits3188 { u32 w[1]; void set(u32 i) { w[i >> 5] |= 1 << (i & 31); } };
 struct S3188 { u8 pad[0x1898]; Bits3188 bits; };
 extern S3188 D_0032e020 asm("D_0032e020");
-void func_00188a28(void*, void*) asm("func_00188a28");
+void YS__PARTRAM__add_item(void*, void*) asm("YS__PARTRAM__add_item");
 void func_00188b68(void*, void*, u8) asm("func_00188b68");
 void* YS__SAVERAM_BATTLE__get_partram(void*, s32) asm("YS__SAVERAM_BATTLE__get_partram");
 s32 YS__ITEM__WhereGet(void*, s32, s32) asm("_Z18YS__ITEM__WhereGetjjjj");
@@ -246,7 +246,7 @@ A:
         void* v = YS__SAVERAM_BATTLE__get_partram(g, n);
         switch (r->b2) {
         case 0:
-            func_00188a28(v, a0);
+            YS__PARTRAM__add_item(v, a0);
             if (n == 1 || n == 14) func_001a39c8(a0);
             break;
         case 19:
@@ -310,12 +310,12 @@ void YS__ITEM__GetBackyard(s32 id, s32 n)
 
 // 001a3458: YS::ITEM::Reduce
 namespace i8 {
-void func_001a34e0(s32, s32) asm("func_001a34e0");
+void YS__ITEM__ReduceBackyard(s32, s32) asm("YS__ITEM__ReduceBackyard");
 u8* YS__SAVERAM_BATTLE__get_partram(void*) asm("YS__SAVERAM_BATTLE__get_partram");
 extern u8 D_0032e020[] asm("D_0032e020");
 s32 YS_ITEM_Reduce(s32 a, s32 b) asm("_ZN2YS4ITEM6ReduceEii");
 s32 YS_ITEM_Reduce(s32 a, s32 b) {
-    if (b == 100) { func_001a34e0(a, 1); return 1; }
+    if (b == 100) { YS__ITEM__ReduceBackyard(a, 1); return 1; }
     u8* t = YS__SAVERAM_BATTLE__get_partram(D_0032e020);
     s32 i;
     for (i = t[18] - 1; i >= 0; i--) {
@@ -331,8 +331,8 @@ struct C34e0 { u8 v:8; };
 typedef struct E34e0 { u8 b0, b1, b2, b3; u8 pad[0xe]; u16 h12; } E34e0;
 extern u8 D_0032e020[] asm("D_0032e020");
 E34e0* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
-void func_001a34e0(s32 a0, s32 a1) asm("func_001a34e0");
-void func_001a34e0(s32 a0, s32 a1) {
+void YS__ITEM__ReduceBackyard(s32 a0, s32 a1) asm("YS__ITEM__ReduceBackyard");
+void YS__ITEM__ReduceBackyard(s32 a0, s32 a1) {
     E34e0* e = YS__ITEM_TABLE__Get(a0);
     u8* base = D_0032e020;
     u32* bits = (u32*)(base + 0x11d0);
@@ -558,14 +558,14 @@ void YS__ITEM__GetForm(W2368Arg* a) {
 namespace i21 {
 s32 has_ansem_entry(u32) asm("_ZN2Tz6JmInfo13HasAnsemEntryEj");
 u8* item_each(void*) asm("_ZN2YS10ITEM_TABLE4EachEPKS0_");
-void func_001a34e0(u32, s32) asm("func_001a34e0");
+void YS__ITEM__ReduceBackyard(u32, s32) asm("YS__ITEM__ReduceBackyard");
 u32 func_001a3958(u32 kind) asm("func_001a3958");
 u32 func_001a3958(u32 kind)
 {
     u8* it = 0;
     while ((it = item_each(it)) != 0) {
         if (it[2] == kind && has_ansem_entry(*(u16*)it) > 0) {
-            func_001a34e0(*(u16*)it, 1);
+            YS__ITEM__ReduceBackyard(*(u16*)it, 1);
             return *(u16*)it;
         }
     }

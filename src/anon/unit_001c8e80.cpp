@@ -132,8 +132,8 @@ u32 id_in_201_204(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u
 
 // ---- 001c9100 from src/anon/tiny.cpp
 namespace n001c9100 {
-u32 func_001c9100(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c9100jjjj");
-u32 func_001c9100(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 is_field340_eq195(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17is_field340_eq195jjjj");
+u32 is_field340_eq195(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a2;
     (void)a3;
@@ -148,11 +148,11 @@ u32 YS__ACTION_LKDASH__check_cancel(u32 a0, u32 a1) {
     u32 s16 = a1;
     u32 s17 = a0;
 
-    if (id_in_201_204(s17, s16) == 0 && func_001c9100(s17, s16) == 0 && func_0017fd20(s16 + 320) == 0) {                  
+    if (id_in_201_204(s17, s16) == 0 && is_field340_eq195(s17, s16) == 0 && YS__MOTION__is_magic_exec(s16 + 320) == 0) {                  
         return func_0016bd60(s16, 0);
     }
 
-    if (func_001c9100(s17, s16) != 0) {
+    if (is_field340_eq195(s17, s16) != 0) {
         u32 t = *(u32*)(s16 + 2884);
         if ((*(u32*)(t + 8) & 4) == 0) {
             return func_0016bd60(s16, 0);

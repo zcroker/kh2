@@ -815,7 +815,7 @@ void Tz__CmCustom__UpdateHelpMess(s32) asm("Tz__CmCustom__UpdateHelpMess");
 s32 func_0028b040(s32) asm("func_0028b040");
 s32 Tz__CmCustom__CurPos2CustomType(s32) asm("Tz__CmCustom__CurPos2CustomType");
 u32 func_0028af88(s32) asm("func_0028af88");
-s32 func_00283ab8(s32) asm("func_00283ab8");
+s32 Tz__CmTutorial__isDrawType(s32) asm("Tz__CmTutorial__isDrawType");
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
 void func_0028af18(s32, u32) asm("func_0028af18");
 /*TARGET 00273228*/
@@ -845,7 +845,7 @@ void Tz__CmCustom__DrawUpdate(s32 a0, s32 a1)
         fl = func_0028af88(a0);
         if (s1) fl |= 0x200; else fl &= ~0x200;
         snd = -1;
-        if ((s1 == 2 && func_00283ab8(0)) || (s1 == 1 && func_00283ab8(1))) {
+        if ((s1 == 2 && Tz__CmTutorial__isDrawType(0)) || (s1 == 1 && Tz__CmTutorial__isDrawType(1))) {
             fl |= 0x400;
             snd = 0xcbdd;
         } else {

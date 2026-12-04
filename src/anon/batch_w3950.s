@@ -321,7 +321,7 @@ Tz__JmBattle__SetupInfo:
 	move	$5,$0	# 2a5a40
 	jal	func_0028b1e8	# 2a5a44
 	lw	$4, %lo(D_0035f200)($14)	# 2a5a48
-	jal	func_002a65a0	# 2a5a4c
+	jal	select_id_by_state	# 2a5a4c
 	nop	# 2a5a50
 	jal	func_00287cc0	# 2a5a54
 	move	$4,$0	# 2a5a58

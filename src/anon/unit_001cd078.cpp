@@ -120,7 +120,7 @@ s32 func_001cd4c0(void) {
 // ---- 0x1cd520
 struct Blob10 { u16 h[5]; };
 extern Blob10 D_01d5a970b asm("D_01d5a970");
-Blob10* func_001cd520(Blob10* p) {
+Blob10* copy_map_jump_info(Blob10* p) {
     *p = D_01d5a970b;
     return p;
 }

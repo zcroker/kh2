@@ -6,7 +6,7 @@
 #include "../common/types.h"
 
 namespace n0015b7f8 {
-void func_001665d8(u32 id, u32 *w, u32 *h, u32 *a, u32 *b, u32 *c, u32 *d) asm("func_001665d8");
+void dk__Tim2__getWidthHeight(u32 id, u32 *w, u32 *h, u32 *a, u32 *b, u32 *c, u32 *d) asm("dk__Tim2__getWidthHeight");
 struct Spr {
     u8 b[256];
     void setTex(s32 tex) asm("func_0014b5e0");
@@ -31,7 +31,7 @@ struct RadarWin {
     Spr edge[4];
     Spr corner[4];
     u32 id;
-    void init() asm("func_0015b7f8");
+    void init() asm("dk__RadarRect__createRect");
 };
 void RadarWin::init() {
     u32 w, h, a, b, c, d;
@@ -59,7 +59,7 @@ void RadarWin::init() {
     corner[0].setFlip(3);
     corner[1].setFlip(2);
     corner[2].setFlip(1);
-    func_001665d8(id, &w, &h, &a, &b, &c, &d);
+    dk__Tim2__getWidthHeight(id, &w, &h, &a, &b, &c, &d);
     body.setSize(w, h);
     body.setTex(342);
     body.set630(0);

@@ -54,7 +54,7 @@ struct MsgWidget {
     void** vt;
 };
 void func_00102448(u32, s32) asm("func_00102448");
-void func_00102470(f32, u32) asm("func_00102470");
+void TASK__sleep_2(f32, u32) asm("TASK__sleep_2");
 MsgWidget* func_001050d8(s32) asm("func_001050d8");
 void worldmap__MessageWidget__MessageWidget(MsgWidget*, s32, u32) asm("worldmap__MessageWidget__MessageWidget");
 void func_002edfa8(void*, MsgWidget*) asm("func_002edfa8");
@@ -161,15 +161,15 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
         Vec4_set(&u.v[0], l0, l1, l2, l9);
         Vec4_set(&u.v[1], l3, l4, l5, l9);
         func_002c0130(t, &u.v[0], &u.v[1]);
-        func_00102470(t, task);
+        TASK__sleep_2(t, task);
         break;
     }
     case 0x105:
         func_002be960(self);
-        func_00102470(240.0f, task);
+        TASK__sleep_2(240.0f, task);
         worldmap__Obj__applyStateAll();
         SOUND__createSe(16008);
-        func_00102470(90.0f, task);
+        TASK__sleep_2(90.0f, task);
         break;
     case 0x106:
         func_002be520(self);

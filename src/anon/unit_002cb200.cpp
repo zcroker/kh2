@@ -26,8 +26,8 @@ W1938Info func_00196328(u8) asm("func_00196328");
 s32 func_0019f880(u8, s32) asm("func_0019f880");
 s32 func_002f18c8(W1938Entry*) asm("func_002f18c8");
 s32 func_001964d8(u8) asm("func_001964d8");
-s32 func_002cb200(W1938Mgr* m, s32 type, s32* out) asm("func_002cb200");
-s32 func_002cb200(W1938Mgr* m, s32 type, s32* out) {
+s32 dk__WM_LANDING_LIST__createLandingList(W1938Mgr* m, s32 type, s32* out) asm("dk__WM_LANDING_LIST__createLandingList");
+s32 dk__WM_LANDING_LIST__createLandingList(W1938Mgr* m, s32 type, s32* out) {
     s32 n;
     s32 i;
     W1938List* l = YS__LANDING__GetList();
@@ -99,18 +99,18 @@ void func_002cb3f8(u8* p, u32 a1, u32 a2) {
 // ---- 002cb478 gap: base call, then the 0x2cb4a0 update
 namespace n002cb478 {
 void dk__WM_OBJ___OVR_pre_exec(u8*) asm("dk__WM_OBJ___OVR_pre_exec");
-void func_002cb4a0(u8*) asm("_Z13func_002cb4a0j");
+void dk__WM_GUMI__showCheck(u8*) asm("_Z22dk__WM_GUMI__showCheckj");
 void func_002cb478(u8* p) asm("func_002cb478");
 void func_002cb478(u8* p) {
     dk__WM_OBJ___OVR_pre_exec(p);
-    func_002cb4a0(p);
+    dk__WM_GUMI__showCheck(p);
 }
 }  // namespace n002cb478
 
 // ---- 002cb4a0 from src/anon/auto80_199_queue.cpp
 namespace n002cb4a0 {
-void func_002cb4a0(u32 a0) asm("_Z13func_002cb4a0j");
-void func_002cb4a0(u32 a0) {
+void dk__WM_GUMI__showCheck(u32 a0) asm("_Z22dk__WM_GUMI__showCheckj");
+void dk__WM_GUMI__showCheck(u32 a0) {
     u32 s0 = a0;
     u32 v0 = func_0016a070(a0);
 

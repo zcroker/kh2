@@ -158,8 +158,8 @@ void Tz__Ending__CreateWin(void* p, u8 flag) {
 // 002856c8 (was src/anon/auto80_199_queue.cpp)
 namespace n002856c8 {
 /*TARGET 002856c8*/
-void func_002856c8(void) asm("_Z13func_002856c8v");
-void func_002856c8(void) {
+void Tz__Ending__FadeOutWin(void) asm("_Z22Tz__Ending__FadeOutWinv");
+void Tz__Ending__FadeOutWin(void) {
     func_0028dac8(D_0035f2d8, 6);
 
     if (func_0028acc8(D_0035f2dc) == 0) {

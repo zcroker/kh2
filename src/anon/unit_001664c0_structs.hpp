@@ -26,7 +26,7 @@ U1664C0_CHECK(GsRect166, x, 0xa);
 U1664C0_CHECK(GsRect166, y, 0xc);
 U1664C0_CHECK(GsRect166, direct, 0xe);
 
-// Image header at image+0x10 (func_001664c0, func_001665d8).
+// Image header at image+0x10 (func_001664c0, dk__Tim2__getWidthHeight).
 struct ImgHdr166 {
     u32 field_0;     // +0x00
     u32 field_4;     // +0x04

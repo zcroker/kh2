@@ -113,8 +113,8 @@ void func_001adbc0(void) {
 
 // ---- 001adc08 from src/anon/tiny_auto80_queue.cpp
 namespace n001adc08 {
-void func_001adc08(u32* a0, u32* a1, u32* a2) asm("_Z13func_001adc08PjS_S_");
-void func_001adc08(u32* a0, u32* a1, u32* a2) {
+void add_offset_to_entries(u32* a0, u32* a1, u32* a2) asm("_Z21add_offset_to_entriesPjS_S_");
+void add_offset_to_entries(u32* a0, u32* a1, u32* a2) {
     (void)a1;
     s32 i = 0;
     if ((s32)a0[0] <= 0) {
@@ -170,7 +170,7 @@ namespace n001adcf8 {
 struct Info1ad { s32 a; s32 size; };
 struct Ent1ad { s32 v; u8 pad[40]; };
 void func_001adc48() asm("func_001adc48");
-void func_001adc08(void*, s32, void*) asm("func_001adc08");
+void add_offset_to_entries(void*, s32, void*) asm("add_offset_to_entries");
 s32 func_00105ee8(s32) asm("func_00105ee8");
 void YS__FILE__ReadBack(void*, u32, void (*)(void*, s32, void*), void*) asm("YS__FILE__ReadBack");
 void func_001ae4c0(s32, u32, void*) asm("func_001ae4c0");
@@ -201,20 +201,20 @@ void func_001adcf8(s32 arg0) {
         func_001ae4c0(u.info.a, n, D_01c6cfb0);
         sz = u.info.size;
         func_001ae590(&u.info, D_00350c98);
-        func_001adc08(D_01c6cfb0, sz, &u.info);
+        add_offset_to_entries(D_01c6cfb0, sz, &u.info);
         D_01c6cfb4 = (s32*)(((u32)D_01c6cfb0 + *D_01c6cfb0 * 16 + 0x43) & ~0x3f);
         func_001ae590(&u.info, D_00350c8c);
         n = (u32)(u.info.size + 0x7ff) >> 11;
         func_001ae4c0(u.info.a, n, D_01c6cfb4);
         sz = u.info.size;
         func_001ae590((Info1ad*)D_01c94000, D_00350c90);
-        func_001adc08(D_01c6cfb4, sz, D_01c94000);
+        add_offset_to_entries(D_01c6cfb4, sz, D_01c94000);
         for (s32 i = 0; i < 4; i++) D_01c6cf00[i].v = 0;
         D_01c6cfb8 = 0;
     } else {
         sprintf(u.buf, D_0036d820, func_00105ee8(arg0));
         D_01c6cfb8 = ((u32)D_01c6cfb4 + *D_01c6cfb4 * 16 + 0x43) & ~0x3f;
-        YS__FILE__ReadBack(u.buf, D_01c6cfb8, func_001adc08, D_01c94000);
+        YS__FILE__ReadBack(u.buf, D_01c6cfb8, add_offset_to_entries, D_01c94000);
     }
 }
 }  // namespace n001adcf8
@@ -741,7 +741,7 @@ u32 func_001aea60(u32 a0) {
     }
 
     v0 = func_0016a020(s0);
-    return func_001991a8(4, v0);
+    return YS__SIGNAL__Call(4, v0);
 }
 }  // namespace n001aea60
 
@@ -846,7 +846,7 @@ typedef YsGameOver Mgr;
 extern Mgr* D_00350df0 asm("D_00350df0");
 extern u32 D_0034f240 asm("D_0034f240");
 extern u8 D_00351ec8[] asm("D_00351ec8");
-s32 func_001bb9f0(void) asm("func_001bb9f0");
+s32 mission_info_flag_bit9(void) asm("mission_info_flag_bit9");
 void YS__GAMEOVER__check_mickey(Mgr*) asm("YS__GAMEOVER__check_mickey");
 void func_001c8d80(void*, s32) asm("func_001c8d80");
 void YS__GAMEOVER__setup(Mgr*) asm("YS__GAMEOVER__setup");
@@ -882,7 +882,7 @@ void func_001aec50(Mgr* m, s32 arg1, s32 mode) {
     }
     D_00350df0 = m;
     if (m->mode == 0) {
-        if (func_001bb9f0()) YS__GAMEOVER__check_mickey(m);
+        if (mission_info_flag_bit9()) YS__GAMEOVER__check_mickey(m);
     }
     D_0034f240 |= 2;
     if (m->mode != 2) {
@@ -930,7 +930,7 @@ void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) {
     }
     D_00350df0 = m;
     if (m->mode == 0) {
-        if (func_001bb9f0()) YS__GAMEOVER__check_mickey(m);
+        if (mission_info_flag_bit9()) YS__GAMEOVER__check_mickey(m);
     }
     D_0034f240 |= 2;
     if (m->mode != 2) {
@@ -1302,7 +1302,7 @@ struct Loc1af6f0 {
     void Fill(s32 v) { a = v; b = v; c = v; ids.x = v; ids.y = v; ids.z = v; }
 };
 void func_00136a98(void) asm("func_00136a98");
-Loc1af6f0 func_001cd520(void) asm("func_001cd520");
+Loc1af6f0 copy_map_jump_info(void) asm("copy_map_jump_info");
 void AREA__MapJump(Loc1af6f0*, s32, s32, s32, s32) asm("AREA__MapJump");
 void func_001af6f0(s32 ev) asm("func_001af6f0");
 void func_001af6f0(s32 ev) {
@@ -1312,7 +1312,7 @@ void func_001af6f0(s32 ev) {
         break;
     case 2:
         func_00136a98();
-        l = func_001cd520();
+        l = copy_map_jump_info();
         AREA__MapJump(&l, 0x80000001, 1, 1, 0);
         break;
     }

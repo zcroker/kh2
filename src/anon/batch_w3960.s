@@ -263,16 +263,16 @@ kn__ModelSKL__drawNormal:
 	jal	entry144_sub_ptr
 	addu	$16,$14,$16
 	move	$18,$2
-	jal	func_00132cd0
+	jal	kn__TEXAnmWork__getX
 	move	$4,$22
 	move	$17,$2
-	jal	func_00132d00
+	jal	kn__TEXAnmWork__getY
 	move	$4,$22
 	sw	$2,244($29)
-	jal	func_00132d30
+	jal	kn__TEXAnmWork__getW
 	move	$4,$22
 	sw	$2,248($29)
-	jal	func_00132d60
+	jal	kn__TEXAnmWork__getH
 	move	$4,$22
 	move	$19,$2
 	move	$4,$22

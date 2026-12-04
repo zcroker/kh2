@@ -42,7 +42,7 @@ extern u8* D_00352130;
 extern s32 D_003638d8[3][6];   // motion id tables: idle, idle2, stop, turn right, turn left
 s32 func_0016a070(W1634MotObj*);   // YS::OBJ::get_part_num
 f32 fabsf(f32);
-s32 func_002eff58(W1634MotObj*);
+s32 check_halfwindow(W1634MotObj*);
 void YS__OBJ__get_dir(W1634Vec*, W1634MotObj*);
 f32 func_002f8aa0(f32);
 f32 kn__calc_motion_start_offset(O2efe18*, s32, f32);
@@ -150,11 +150,11 @@ f32 kn__calc_motion_start_offset(O2efe18* o, s32 id, f32 dt) {
     return to_2f9a38(s1 * r, s1);
 }
 
-s32 func_002eff58(W1634MotObj* o) {
+s32 check_halfwindow(W1634MotObj* o) {
     f32 t = (o->f272 + o->f276) * 0.5f;
     return t <= o->vel.w;
 }
-void func_002eff90(void* self, W1634MotObj* obj) {
+void kn__ACTION_FRIEND_FLY__control(void* self, W1634MotObj* obj) {
     const s32* tbl;
     W1634Motion* mot;
     s32 cur;
@@ -173,7 +173,7 @@ void func_002eff90(void* self, W1634MotObj* obj) {
     if (cur != 0 && !W1634InTable(cur, tbl)) return;
     if (1.0f < obj->vel.w && fabsf(obj->vel.y) < 0.8f) {
         if (cur == 0) {
-            if (func_002eff58(obj)) {
+            if (check_halfwindow(obj)) {
                 next = tbl[1];
                 if (next < 0) next = tbl[0];
             } else {
@@ -200,7 +200,7 @@ void func_002eff90(void* self, W1634MotObj* obj) {
                 if (c.y < 0.0f && tbl[4] >= 0) next = tbl[4];
             }
             if (next != tbl[3] && next != tbl[4]) {
-                if (func_002eff58(obj)) {
+                if (check_halfwindow(obj)) {
                     if (tbl[1] >= 0) {
                         next = tbl[1];
                         blend = kn__calc_motion_start_offset((O2efe18*)obj, next, 16.0f);
@@ -299,7 +299,7 @@ void ctl_2f0628(void* self, void* o) {
     func_002f05d8(o);
 }
 
-extern "C" void func_002f0640(void* self, u8* obj, u8 flag) {
+extern "C" void kn__ACTION_CHICKENLITTLE_FPS__party_jump(void* self, u8* obj, u8 flag) {
     W1634Vec tmp;
     W1634Vec v;
     s32 w;

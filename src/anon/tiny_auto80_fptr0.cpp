@@ -10,7 +10,7 @@ u32 dk__GAUGE_DRAW__on();
 u32 dk__GAUGE_DRAW__off();
 u32 dk__LockOn__init();
 u32 func_0014a4f0();
-u32 func_0014ad20();
+u32 dk__createFadeTask();
 u32 func_0014d680();
 u32 func_0014d8a8();
 u32 func_0014dfa8();
@@ -41,19 +41,19 @@ u32 func_0020df70();
 u32 func_0020e960();
 u32 func_00233c98();
 u32 func_00236200();
-u32 func_00236a50();
-u32 func_00236d10();
+u32 YI__IMAGE_FREEZE__Reset();
+u32 YI__IMAGE_CACHE__Reset();
 u32 func_00237278();
 u32 func_002398d0();
-u32 func_0023c0f8();
+u32 YI__LAYOUT__Reset();
 u32 Tz__MCard__End();
 u32 func_002422f0();
 u32 func_002859f0();
 u32 func_00285fa0();
 u32 func_00286298();
-u32 func_00287b30();
+u32 menubase_reset_mode_state();
 u32 clear_global_flag_return_m1();  // clear_global_flag_return_m1
-u32 func_00287d08();
+u32 reset_global_pair_0_m1();
 u32 SOUND__fieldInit();
 u32 func_002ba390();
 u32 func_002c2458();
@@ -120,7 +120,7 @@ u32 func_0023fdc0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023fdc0: definition mo
 
 u32 Tz__CmNewFlg__Init(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002859c0: definition moved into src/anon/unit_002853b8.cpp
 
-u32 func_00287ad0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00287ad0: definition moved into src/anon/unit_00286d28.cpp
+u32 reset_globals_chain(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00287ad0: definition moved into src/anon/unit_00286d28.cpp
 
 u32 func_002be6f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002be6f0: definition moved into src/anon/unit_002be020.cpp
 

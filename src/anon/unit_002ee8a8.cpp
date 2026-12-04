@@ -26,7 +26,7 @@ void kn__Projection__Projection(u8*);
 void kn__DrawParam__DrawParam(u8*);
 void** func_001a93e8(u8*);
 u32 func_001a9420(u8*);
-void func_0011e260(u32, u32);
+void kn__ModelObj__setChunkList(u32, u32);
 void kn__Projection__set(u8*, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void kn__Projection__calcMatrix(u8*);
 void fmatrix_set_identity(u8*);
@@ -35,7 +35,7 @@ void func_001a9350(u8*);
 void func_00106420(u8*);
 void kn__ModelObj__playAnimation(s32, f32);
 void func_0011c4e8(s32, void*, s32, s32, s32, s32, f32);
-void func_0011cdf0(s32, void*, void*, void*, s32);
+void kn__ModelObj__drawImmediate(s32, void*, void*, void*, s32);
 void sceGsSyncPath(s32, s32);
 void kn__ModelObj__setTexanm(s32, s32);
 Ent2eef08* bar_find_nth(u32, s32, s32);
@@ -80,7 +80,7 @@ static inline void ViewInit(u8* p, u32 a, u32 b) {
     void** v = func_001a93e8(p + 44);
     *(u32*)(p + 68) = ((u32 (*)(void*, u32))(*(void***)v)[9])(v, *(u32*)(p + 40));
     u32 s = func_001a9420(p + 44);
-    func_0011e260(*(u32*)(p + 68), s);
+    kn__ModelObj__setChunkList(*(u32*)(p + 68), s);
     *(u32*)(p + 436) = s;
     *(u8*)(p + 408) = 0x80;
     *(u8*)(p + 409) = 0x80;
@@ -147,7 +147,7 @@ s32 menu__ObjWidget__update(u8* p) {
 }
 
 void menu__ObjWidget__draw(u8* p, DrawArgX x, DrawArgY y) {
-    func_0011cdf0(*(s32*)(p + 0x44), p + 0x50, p + 0x150, p + 0x190, 0);
+    kn__ModelObj__drawImmediate(*(s32*)(p + 0x44), p + 0x50, p + 0x150, p + 0x190, 0);
     sceGsSyncPath(0, 0);
 }
 

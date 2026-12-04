@@ -64,9 +64,9 @@ s32 KeVu0ItrsBallLine(Ray_002225a8* s) {
 namespace n00222678 {
 /*TARGET 00222678*/
 // VU0: return max(x, y).
-f32 func_00222678(f32 x, f32 y) asm("func_00222678");
+f32 vec2_max_element(f32 x, f32 y) asm("vec2_max_element");
 // VU0: return max(x, y).
-f32 func_00222678(f32 x, f32 y) {
+f32 vec2_max_element(f32 x, f32 y) {
     f32 v[4] __attribute__((aligned(16)));
     v[0] = x;
     v[1] = y;
@@ -118,9 +118,9 @@ void func_002226f0(f32* d, void* s, f32 k) {
 namespace n00222710 {
 /*TARGET 00222710*/
 // dst.xy = a.xy + b.xy (VU0).
-void func_00222710(void* dst, void* a, void* b) asm("func_00222710");
+void vec2_dst_add(void* dst, void* a, void* b) asm("vec2_dst_add");
 // dst.xy = a.xy + b.xy (VU0).
-void func_00222710(void* dst, void* a, void* b) {
+void vec2_dst_add(void* dst, void* a, void* b) {
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tlqc2 $vf3, 0(%0)\n\t"
                  "vadd.xy $vf3, $vf1, $vf2\n\tsqc2 $vf3, 0(%0)\n\t.set reorder"
                  : : "r"(dst), "r"(a), "r"(b) : "memory");
@@ -151,9 +151,9 @@ void KeVu0SubVecXYZ(void* d, void* a, void* b) {
 namespace n00222750 {
 /*TARGET 00222750*/
 // VU0 macro code: dst.xyz = a.xyz + b.xyz (dst.w kept).
-void func_00222750(void* dst, void* a, void* b) asm("func_00222750");
+void vec3_dst_add(void* dst, void* a, void* b) asm("vec3_dst_add");
 // VU0 macro code: dst.xyz = a.xyz + b.xyz (dst.w kept).
-void func_00222750(void* dst, void* a, void* b) {
+void vec3_dst_add(void* dst, void* a, void* b) {
     asm volatile(
         ".set noreorder\n\t"
         "lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tlqc2 $vf3, 0(%0)\n\t"
@@ -166,9 +166,9 @@ void func_00222750(void* dst, void* a, void* b) {
 namespace n00222770 {
 /*TARGET 00222770*/
 // VU0: d.xy = a.xy - b.xy (zw kept).
-void func_00222770(f32* d, f32* a, f32* b) asm("func_00222770");
+void vec2_dst_sub(f32* d, f32* a, f32* b) asm("vec2_dst_sub");
 // VU0: d.xy = a.xy - b.xy (zw kept).
-void func_00222770(f32* d, f32* a, f32* b) {
+void vec2_dst_sub(f32* d, f32* a, f32* b) {
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tlqc2 $vf3, 0(%0)\n\tvsub.xy $vf3, $vf1, $vf2\n\tsqc2 $vf3, 0(%0)\n\t.set reorder"
                  : : "r"(d), "r"(a), "r"(b) : "memory");
 }

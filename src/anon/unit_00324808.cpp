@@ -1280,8 +1280,8 @@ int func_00325838(int fd) { return 1; }
 // 00325840 (was src/anon/auto80_199_queue.cpp)
 namespace n00325840 {
 /*TARGET 00325840*/
-void func_00325840(u32 a0, u32 a1) asm("_Z13func_00325840jj");
-void func_00325840(u32 a0, u32 a1) {
+void list_unlink_off32(u32 a0, u32 a1) asm("_Z17list_unlink_off32jj");
+void list_unlink_off32(u32 a0, u32 a1) {
     u32 t7 = *(u32*)a0;
     u32 t5;
 

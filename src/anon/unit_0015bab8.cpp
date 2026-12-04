@@ -192,11 +192,11 @@ void dk__Radar__draw(W1646Hud* o) {
 
 // ---- 0x0015c068 (src/anon/batch_w56.cpp)
 namespace n0015c068 {
-s32 func_001665d8(void*, f32*, f32*, f32*, f32*, f32*, f32*) asm("func_001665d8");
+s32 dk__Tim2__getWidthHeight(void*, f32*, f32*, f32*, f32*, f32*, f32*) asm("dk__Tim2__getWidthHeight");
 void func_0015c068(u8* p, void* a) asm("func_0015c068");
 void func_0015c068(u8* p, void* a)
 {
-    u32 n = func_001665d8(a, (f32*)(p + 3000), (f32*)(p + 3004), (f32*)(p + 3016), (f32*)(p + 3020), (f32*)(p + 3008), (f32*)(p + 3012));
+    u32 n = dk__Tim2__getWidthHeight(a, (f32*)(p + 3000), (f32*)(p + 3004), (f32*)(p + 3016), (f32*)(p + 3020), (f32*)(p + 3008), (f32*)(p + 3012));
     *(f32*)(p + 2996) = (f32)n * 100.0f * 0.001953125f;
 }
 }  // namespace n0015c068
@@ -463,8 +463,8 @@ void func_0015c500(void) {
 namespace n0015c6d0 {
 using namespace nfog;
 void func_0015c4b8(void) asm("func_0015c4b8");
-void func_0015c6d0(MapColor* src) asm("func_0015c6d0");
-void func_0015c6d0(MapColor* src) {
+void dk__MapColor__setup(MapColor* src) asm("dk__MapColor__setup");
+void dk__MapColor__setup(MapColor* src) {
     D_004f36a8 = *src;
     D_004f3650 = D_004f36a8;
     D_004f3700 = *src;

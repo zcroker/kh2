@@ -240,12 +240,12 @@ struct Cfg { u8 p[228]; f32 f228; f32 f232; u8 q[268 - 236]; f32 lo268, hi272, l
 struct Obj1d2 { u8 p0[12]; u8* f12; u8 pp[12]; f32 f28; QW1d2 v32; u8 p1[340 - 48]; s32 f340; u8 rest[2920 - 344]; f32 timer; };
 extern Cfg* D_00352130 asm("D_00352130");
 QW1d2 v2e68(void*, Obj1d2*) asm("YS__ACTION_LM_DOLPHIN__GetNearVector");
-f32 func_001d3000(void*, f32) asm("func_001d3000");
+f32 lerp_param_clamped(void*, f32) asm("lerp_param_clamped");
 void func_001d2bb0(void* a0, Obj1d2* o) asm("func_001d2bb0");
 void func_001d2bb0(void* a0, Obj1d2* o) {
     Cfg* c = D_00352130;
     QW1d2 r = v2e68(a0, o);
-    o->v32 = r * func_001d3000(a0, r.w);
+    o->v32 = r * lerp_param_clamped(a0, r.w);
     f32 t = r.w * c->lo268;
     f32 x;
     if (t < c->lo276) x = c->lo276; else if (c->hi272 < t) x = c->hi272; else x = t;
@@ -276,7 +276,7 @@ struct Cfg1d2 { u8 p[280]; f32 k; };
 struct Obj1d2 { u8 p0[32]; QW1d2 v32; u8 p1[320 - 48]; u8 mot[2548 - 320]; u8 tgt[2920 - 2548]; f32 timer; };
 static inline __attribute__((always_inline)) void SubL(const QW1d2& a, const QW1d2& b, QW1d2* r) {asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(r), "r"(&a), "r"(&b) : "memory");}
 Res1d2 YS__ACTION_LM_DOLPHIN__GetNearVector(void*, Obj1d2*) asm("YS__ACTION_LM_DOLPHIN__GetNearVector");
-f32 func_001d3000(void*, f32) asm("func_001d3000");
+f32 lerp_param_clamped(void*, f32) asm("lerp_param_clamped");
 void YS__OBJ__set_movement(Obj1d2*, Res1d2*, f32) asm("YS__OBJ__set_movement");
 void YS__OBJ__set_wish_dir(Obj1d2*, QW1d2*) asm("YS__OBJ__set_wish_dir");
 s32 Tgt1d2_is_exist(void*) asm("_ZNK2YS6TARGET8is_existEv");
@@ -291,7 +291,7 @@ void YS__ACTION_LM_DOLPHIN__control(void* a0, Obj1d2* o) asm("YS__ACTION_LM_DOLP
 void YS__ACTION_LM_DOLPHIN__control(void* a0, Obj1d2* o) {
     Cfg1d2* cfg = D_00352130;
     Res1d2 r = YS__ACTION_LM_DOLPHIN__GetNearVector(a0, o);
-    YS__OBJ__set_movement(o, &r, func_001d3000(a0, r.f));
+    YS__OBJ__set_movement(o, &r, lerp_param_clamped(a0, r.f));
     QW1d2 v(o->v32);
     YS__OBJ__set_wish_dir(o, &v);
     o->timer -= D_00349e10;
@@ -385,8 +385,8 @@ V1d2e68 YS__ACTION_LM_DOLPHIN__GetNearVector(void* self, O1d2e68* o) {
 namespace n001d3000 {
 struct Lerp1d3000 { u8 pad[240]; f32 hiVal; f32 loVal; f32 hi; f32 lo; };
 extern Lerp1d3000* D_00352130 asm("D_00352130");
-f32 func_001d3000(f32 x) asm("func_001d3000");
-f32 func_001d3000(f32 x) {
+f32 lerp_param_clamped(f32 x) asm("lerp_param_clamped");
+f32 lerp_param_clamped(f32 x) {
     Lerp1d3000* t = D_00352130;
     if (x >= t->hi) return t->hiVal;
     if (x <= t->lo) return t->loVal;

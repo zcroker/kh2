@@ -291,7 +291,7 @@ s32 Tz__CmTop__isEnableSelector(s32) asm("Tz__CmTop__isEnableSelector");
 s32 func_0028b040(s32) asm("func_0028b040");
 void func_0028af18(s32, s32) asm("func_0028af18");
 void func_0028af28(s32, s32) asm("func_0028af28");
-s32 func_00283ab8(s32) asm("func_00283ab8");
+s32 Tz__CmTutorial__isDrawType(s32) asm("Tz__CmTutorial__isDrawType");
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
 void Tz__CmAbility__CreateGauge(void) asm("Tz__CmAbility__CreateGauge");
 void Tz__CmAbility__UpdateNew(void) asm("Tz__CmAbility__UpdateNew");
@@ -408,7 +408,7 @@ void Tz__CmAbility__SetupSel(void) {
         func_0028af28(D_0035f01c, 16);
     }
     val = -1;
-    if (func_00283ab8(2) != 0) {
+    if (Tz__CmTutorial__isDrawType(2) != 0) {
         val = 0xcbdd;
         cur = func_0028af88(D_0035f01c) | 0x400;
         func_0028af18(D_0035f01c, cur);

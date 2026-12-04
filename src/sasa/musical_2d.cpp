@@ -33,7 +33,7 @@ static char D_01dad938[40] asm("D_01dad938");
 extern u32 D_0033caf4;
 u8* D_0035e2e8;
 
-char* func_0022b7f0(void) {
+char* musical_2d_file_name(void) {
     sprintf(D_01dad938, "file/%s/mg_lm_mu.2ld", D_0033caf4);
     func_002ff3fc(D_01dad938);
     return D_01dad938;
@@ -45,11 +45,11 @@ u32 sa__MUSICAL_2D__read() {
     YI__LAYOUT__LAYOUT(p + 28);
     YI__IMAGE_FREEZE__IMAGE_FREEZE(p + 120);
     D_0035e2e8 = p;
-    return func_0023fa70(D_0035e2e8, func_0022b7f0(), -200);
+    return func_0023fa70(D_0035e2e8, musical_2d_file_name(), -200);
 }
 
 void sa__MUSICAL_2D__init(void) {
-    func_0023fa90(D_0035e2e8, func_0022b7f0());
+    func_0023fa90(D_0035e2e8, musical_2d_file_name());
     u32 a = func_0023f908(D_0035e2e8, 0);
     u32 b = func_0023f948(D_0035e2e8, 0);
     u32 c = func_001050c8();

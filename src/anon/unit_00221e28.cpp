@@ -97,8 +97,8 @@ void KeThBP_Quit(Node_w1796* n) {
 // 00221f98 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00221f98 {
 /*TARGET 00221f98*/
-u32 func_00221f98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00221f98jjjjjjjj");
-u32 func_00221f98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 pop_free_node(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13pop_free_nodejjjjjjjj");
+u32 pop_free_node(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r14 = *(u32*)((u32)r4 + (s32)(4));
     r2 = 0u;
@@ -176,7 +176,7 @@ namespace n00222080 {
 // 0x001c91c8: definition moved into src/anon/unit_001c91c8.cpp
 
 // ---- 0x222080: allocates a node and links it at the head of a list ----
-u8* func_00221f98(u8*) asm("func_00221f98");
+u8* pop_free_node(u8*) asm("pop_free_node");
 struct Key { void* p; u8 b; };
 void KeThBP_Init(Key*) asm("KeThBP_Init");
 void KeVu0CopyVecXYZ(void*, s32) asm("KeVu0CopyVecXYZ");
@@ -185,7 +185,7 @@ void KeVu0CopyVecXYZ(void*, s32) asm("KeVu0CopyVecXYZ");
 void KeThCp_AddBp(u8* list, u8* a1, s32 a2, s32 a3) asm("KeThCp_AddBp");
 // vec3_copy
 void KeThCp_AddBp(u8* list, u8* a1, s32 a2, s32 a3) {
-    u8* n = func_00221f98(a1);
+    u8* n = pop_free_node(a1);
     if (!n) return;
     Key k;
     k.p = n;

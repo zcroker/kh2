@@ -528,10 +528,10 @@ void func_00293848() asm("func_00293848");
 /*TARGET 002937c0*/
 // 0x00287430: definition moved into src/anon/unit_00286d28.cpp
 
-void func_002937c0(void) asm("func_002937c0");
+void chgmember_start_load_thread(void) asm("chgmember_start_load_thread");
 // 0x00287430: definition moved into src/anon/unit_00286d28.cpp
 
-void func_002937c0(void) {
+void chgmember_start_load_thread(void) {
     if (func_002938f0()) {
         D_0035f4f9 = 0;
 
@@ -1449,7 +1449,7 @@ extern u8 D_00295710[] asm("D_00295710");
 s32 func_00289380(s32) asm("func_00289380");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00276368() asm("func_00276368");
-s32 func_00276888() asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl() asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32) asm("func_00287f90");
 void func_002945a8() asm("func_002945a8");
 s32 func_00292630() asm("func_00292630");
@@ -1489,7 +1489,7 @@ void Tz__JmWorldSel__Control(void) {
     s32 st = func_00287cd0();
     s32 m = func_00287bc0();
     if (st == 2) {
-        if (func_00276368() != 0 || func_00276888() != 0) {
+        if (func_00276368() != 0 || Tz__Jiminy__isExistSeqTbl() != 0) {
             if (r != -1) {
                 func_00287f90(0);
                 func_002945a8();
@@ -1858,7 +1858,7 @@ u32 JmWorldSel::isWorldOpen(s32 world) {
 // 00295508 (was src/anon/batch_w8018_g.c)
 namespace n00295508 {
 extern s32 D_0035f200 asm("D_0035f200");
-s32 func_00275e68(s32, s32, s32) asm("func_00275e68");
+s32 jm_set_part_message(s32, s32, s32) asm("jm_set_part_message");
 s32 func_00275ec8(s32) asm("func_00275ec8");
 s32 func_002766d0() asm("func_002766d0");
 s32 func_0028b040(s32) asm("func_0028b040");
@@ -1873,7 +1873,7 @@ void func_00295508(void) {
     s32 s2 = Tz__JmWorldSel__UpdateWorldName(v, 0);
     s32 p;
     if (func_002956c0(v) != 0) {
-        func_00275e68(s2, base + 0x110A0, 0x40);
+        jm_set_part_message(s2, base + 0x110A0, 0x40);
         return;
     }
     p = base + 0x110A0;
@@ -2058,7 +2058,7 @@ void Tz__JmReport__FileAlloc(void) asm("Tz__JmReport__FileAlloc");
 void Tz__Jiminy__GetMainFrameLRMess(s32, s32*, s32*) asm("Tz__Jiminy__GetMainFrameLRMess");
 void Tz__Jiminy__SetMainFrameLRMess(s32, s32) asm("Tz__Jiminy__SetMainFrameLRMess");
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
-void func_00275e68(s32) asm("func_00275e68");
+void jm_set_part_message(s32) asm("jm_set_part_message");
 void pz_cfo(void*, s32, s32, s32, s32, s32, s32, s32) asm("_ZN2Tz5Pause16CreateFadeObjectEz");
 void obj_xyoff(void*) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void mc_as(void*, void*) asm("_ZN2Tz10MenuCursor12AttachSpriteEz");
@@ -2104,7 +2104,7 @@ void Tz__JmReport__Setup(void) {
     jm_mainframe();
     Tz__Jiminy__GetMainFrameLRMess(mb_mode(), &a, &b);
     Tz__Jiminy__SetMainFrameLRMess(a, b);
-    func_00275e68(Tz__JmWorldSel__GetId2WorldName(*jm_info(), 0));
+    jm_set_part_message(Tz__JmWorldSel__GetId2WorldName(*jm_info(), 0));
     for (i = 0; i < 2; i++)
         for (s32 j = 0; j < 4; j++) h[i][j] = 3;
     s32 n = D_0035f3d4 - 1;

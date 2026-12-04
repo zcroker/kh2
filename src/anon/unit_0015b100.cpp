@@ -310,14 +310,14 @@ void dk__Exp__off(void) {
 // ---- 0x0015b7c0 (src/anon/batch_w11.cpp)
 namespace n0015b7c0 {
 struct RadarS { u8 pad[2928]; void* data; s32 n; };
-void func_0015b7f8(void*) asm("func_0015b7f8");
+void dk__RadarRect__createRect(void*) asm("dk__RadarRect__createRect");
 void dk__RadarRect__updateRect(void*) asm("dk__RadarRect__updateRect");
 void Radar_create(RadarS*, void*) asm("_ZN2dk5Radar6createEPv");
 void Radar_create(RadarS* self, void* data) asm("_ZN2dk5Radar6createEPv");
 void Radar_create(RadarS* self, void* data) {
     self->data = data;
     self->n = 16;
-    func_0015b7f8(self);
+    dk__RadarRect__createRect(self);
     dk__RadarRect__updateRect(self);
 }
 }  // namespace n0015b7c0

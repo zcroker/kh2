@@ -173,7 +173,7 @@ s32 func_0019f060(u8*);
 void YS__JUMPER__exec(u8*, u32);
 u32 get_data_3595a0(void);  // get_data_3595a0
 u32 get_data_3596b0(void);  // get_data_3596b0
-void func_0014aa80(u32, u32, u32);
+void dk__Fade__fadeIn(u32, u32, u32);
 void func_00170320(s32);
 void func_00197780(void);
 void YS__EVENT__LayerOn(void);
@@ -326,7 +326,7 @@ s32 func_00242a00(void);
 u64 YS__HARDPAD__get_stick_value(Pad*, u8*);
 void sif_send_tag(Pad*, u32);
 void pad_update_button_state(Pad*, u64);
-void func_00167658(Pad*, u32);
+void YS__PAD__clear(Pad*, u32);
 }
 static inline bool IsJp(s32 st) { return func_00105c30() == st || func_00105c30() == 8; }
 extern "C" {

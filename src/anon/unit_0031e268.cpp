@@ -24,10 +24,10 @@ struct W211H { u8 c0, c1, c2, c3; f32 f; u32 z; u32 nx; };
 /*TARGET 0031e268*/
 // 0x0028b160: definition moved into src/anon/unit_00288b00.cpp
 
-void func_0031e268(W211H* h) asm("func_0031e268");
+void obj_init_float_bytes(W211H* h) asm("obj_init_float_bytes");
 // 0x0028b160: definition moved into src/anon/unit_00288b00.cpp
 
-void func_0031e268(W211H* h) {
+void obj_init_float_bytes(W211H* h) {
     h = (W211H*)((u8*)h + 4);
     s32 i = 7;
     do {
@@ -97,8 +97,8 @@ void func_0031e2c8(u32 a0, u32 a1) {
 // 0031e328 (was src/anon/auto200_999.cpp)
 namespace n0031e328 {
 /*TARGET 0031e328*/
-void func_0031e328(u32 a0, u32 a1) asm("_Z13func_0031e328jj");
-void func_0031e328(u32 a0, u32 a1) {
+void list_unlink_off60(u32 a0, u32 a1) asm("_Z17list_unlink_off60jj");
+void list_unlink_off60(u32 a0, u32 a1) {
     u32 t7 = ((ListHead*)a0)->first;
     u32 t5;
 
@@ -153,7 +153,7 @@ void func_00239870(void*) asm("func_00239870");
 extern u8 D_0034e888[] asm("D_0034e888");
 extern u8 D_00363828[] asm("D_00363828");
 extern u8 D_003637e0[] asm("D_003637e0");
-void func_0031e590(void*) asm("func_0031e590");
+void big_obj_dtor_b(void*) asm("big_obj_dtor_b");
 void func_002ee380(void*) asm("func_002ee380");
 /*TARGET 0031e398*/
 void func_0031e398(u8* p) asm("func_0031e398");
@@ -173,7 +173,7 @@ void func_0031e398(u8* p) {
         }
     }
     func_00239870(o + offsetof(Win398Inner, mb78));
-    func_0031e590(o);
+    big_obj_dtor_b(o);
     *q36 = D_003637e0;
     func_002ee380(p);
     func_00105110(p);
@@ -188,7 +188,7 @@ void func_00239870(void*) asm("func_00239870");
 extern u8 D_0034e888[] asm("D_0034e888");
 extern u8 D_00363828[] asm("D_00363828");
 extern u8 D_003637e0[] asm("D_003637e0");
-void func_0031e590(void*) asm("func_0031e590");
+void big_obj_dtor_b(void*) asm("big_obj_dtor_b");
 void func_002ee380(void*) asm("func_002ee380");
 /*TARGET 0031e460*/
 // Destructor (0x31e398 is the deleting one).
@@ -209,7 +209,7 @@ void func_0031e460(u8* p) {
         }
     }
     func_00239870(o + offsetof(Win398Inner, mb78));
-    func_0031e590(o);
+    big_obj_dtor_b(o);
     *q36 = D_003637e0;
     func_002ee380(p);
     u32 t = (u32)p;
@@ -227,9 +227,9 @@ s32 menu__TutorialWidget__isClose(u8*) asm("menu__TutorialWidget__isClose");
 void menu__Widget__unlink(VObj*, u8*) asm("menu__Widget__unlink");
 /*TARGET 0031e520*/
 // list_unlink_and_clear
-s32 func_0031e520(VObj* p) asm("func_0031e520");
+s32 YS__TUTORIAL_PAUSE__update(VObj* p) asm("YS__TUTORIAL_PAUSE__update");
 // list_unlink_and_clear
-s32 func_0031e520(VObj* p) {
+s32 YS__TUTORIAL_PAUSE__update(VObj* p) {
     if (menu__TutorialWidget__isClose((u8*)p + offsetof(TutorialWidgetObj, m24))) {
         menu__Widget__unlink(p, (u8*)p + offsetof(TutorialWidgetObj, m24));  // list_unlink_and_clear
         if (p) p->vt[1](p);
@@ -250,8 +250,8 @@ void YI__SEQUENCE__dtor_base(u8*) asm("YI__SEQUENCE__dtor_base");
 void YS__WINDOW__dtor_base(u8*) asm("YS__WINDOW__dtor_base");
 struct NoTail { ~NoTail() {} };
 /*TARGET 0031e590*/
-void func_0031e590(u8* p) asm("func_0031e590");
-void func_0031e590(u8* p)
+void big_obj_dtor_b(u8* p) asm("big_obj_dtor_b");
+void big_obj_dtor_b(u8* p)
 {
     NoTail g;
     *(void**)&((Win590*)p)->vt = D_00350bb0;
@@ -712,7 +712,7 @@ void func_0031eb08(u8* p) { ((Flags10cObj*)p)->flags |= 0x700; }
 
 // 0031eb18 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0031eb18 {
-u32 func_00194468(u32, u32, u32, u32) asm("_Z13func_00194468jjjj");
+u32 YS__OBJ__show_shadow(u32, u32, u32, u32) asm("_Z20YS__OBJ__show_shadowjjjj");
 /*TARGET 0031eb18*/
 u32 func_0031eb18(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031eb18jjjj");
 u32 func_0031eb18(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -722,7 +722,7 @@ u32 func_0031eb18(u32 a0, u32 a1, u32 a2, u32 a3) {
     r15 = ((Flags10cObj*)r4)->flags;
     r15 = (u32)(r15 & r14);
     ((Flags10cObj*)r4)->flags = r15;
-    r2 = func_00194468(r4, r5, r6, r7);
+    r2 = YS__OBJ__show_shadow(r4, r5, r6, r7);
     r15 = ((Flags10cObj*)r16)->flags;
     r14 = (u32)((s32)0u + (-1025));
     r15 = (u32)(r15 & r14);

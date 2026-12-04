@@ -13,7 +13,7 @@ u32 YS__ITEM__MakeMessage(u32, u32, u32, u32);
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32);
 u32 func_001ae9a0(u32, u32, u32, u32);
 u32 YS__ZAKO__ZAKO_base(u32, u32, u32, u32);
-u32 func_001baa58(u32, u32, u32, u32);
+u32 YS__MISSION__MISSION(u32, u32, u32, u32);
 u32 request_pool_block64(u32, u32, u32, u32);  // request_pool_block64
 u32 YS__MUTEX__is_lock(u32, u32, u32, u32);
 u32 func_001d3350(u32, u32, u32, u32);

@@ -2,7 +2,7 @@
 #include "cameramanager.hpp"
 
 extern u32 D_0032b96c asm("D_0032b96c");
-void func_002ef8d0(void*, u32) asm("func_002ef8d0");
+void SINGLETON_TASK__start(void*, u32) asm("SINGLETON_TASK__start");
 void func_002c65f8(worldmap::ManagedCamera*) asm("func_002c65f8");
 void TASK__kill(TASK*) asm("TASK__kill");
 
@@ -48,7 +48,7 @@ void CameraManager::set(s32 i, ManagedCamera* cam) {
     u8* o = (u8*)this;
     remove(i);
     ((u32*)(o + 16))[i] = (u32)cam;
-    func_002ef8d0(o, D_0032b96c);
+    SINGLETON_TASK__start(o, D_0032b96c);
 }
 
 void CameraManager::remove(s32 i) {

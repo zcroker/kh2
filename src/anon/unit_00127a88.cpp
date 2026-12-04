@@ -39,12 +39,12 @@ struct Dst12 { V12* pos; union { M12* mtx; f32 fx; }; u8 pad[4]; union { s32 f12
 void func_00124828(Dst12*) asm("func_00124828");
 void* func_00124c48(Src12Sub*, s32) asm("func_00124c48");
 void memcpy(void*, void*, s32) asm("memcpy");
-Dst12* func_00127a88(Src12* o, Heap12* heap) asm("_Z13func_00127a88Pv");
+Dst12* kn__Motion__duplicateMotionContext(Src12* o, Heap12* heap) asm("_Z34kn__Motion__duplicateMotionContextPv");
 typedef s32 (*CountFn12)(Src12Sub*);
 typedef s32 (*SubFn12)(Src12Sub*, Src12*, Heap12*);
 /*TARGET 00127a88*/
-Dst12* func_00127a88(Src12* o, Heap12* heap) asm("_Z13func_00127a88Pv");
-Dst12* func_00127a88(Src12* o, Heap12* heap)
+Dst12* kn__Motion__duplicateMotionContext(Src12* o, Heap12* heap) asm("_Z34kn__Motion__duplicateMotionContextPv");
+Dst12* kn__Motion__duplicateMotionContext(Src12* o, Heap12* heap)
 {
     s32 n = ((CountFn12)o->shape->vt[7])(o->shape);
     Dst12* r = (Dst12*)((AllocFn12)heap->vt[0])(heap, n * 80 + 32, __builtin_return_address(0));

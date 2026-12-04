@@ -191,10 +191,10 @@ extern u32 D_00352bd0 asm("D_00352bd0");
 /*TARGET 001e0dc8*/
 // 0x001c6c60: definition moved into src/anon/unit_001c6c60.cpp
 
-void func_001e0dc8(u32 a0) asm("_Z13func_001e0dc8j");
+void clear_entry_field60(u32 a0) asm("_Z19clear_entry_field60j");
 // 0x001c6c60: definition moved into src/anon/unit_001c6c60.cpp
 
-void func_001e0dc8(u32 a0) {
+void clear_entry_field60(u32 a0) {
     u32 idx = ((RyjLaser*)a0)->slot;
     u32 base = D_00352bd0;
     idx <<= 6;
@@ -620,10 +620,10 @@ void func_001e1638(u8* a0) {
 namespace n001e1698 {
 // 0x001bf118: definition moved into src/anon/unit_001bc568.cpp
 
-void func_001e0dc8(void*) asm("func_001e0dc8");
+void clear_entry_field60(void*) asm("clear_entry_field60");
 /*TARGET 001e1698*/
 void func_001e1698(u8* p) asm("func_001e1698");
-void func_001e1698(u8* p) { func_001e0dc8(p); ((RyjLaser*)p)->state = 0; }
+void func_001e1698(u8* p) { clear_entry_field60(p); ((RyjLaser*)p)->state = 0; }
 }  // namespace n001e1698
 
 // 001e16c0 (was src/anon/auto80_199_queue.cpp)
@@ -642,7 +642,7 @@ void func_001e16c0(u32 a0) {
     u32 s0 = a0;
     func_001e0d08(a0, a0);
     func_001e0d68(s0, s0 + 16);
-    func_001e0dc8(s0);
+    clear_entry_field60(s0);
     if (func_001e2778(SR_00352bd0)) {
         func_001e0e40(s0);
         return;
@@ -960,8 +960,8 @@ static inline s32 W333Rand(u32 m) {
     return (u64)D_003638d0[0] / ((0x100000000ull + (m - 1)) / m);
 }
 /*TARGET 001e1e40*/
-void func_001e1e40(W333O* o) asm("func_001e1e40");
-void func_001e1e40(W333O* o) {
+void ryj__LAST_XEMNUS_LASER__exec_attack(W333O* o) asm("ryj__LAST_XEMNUS_LASER__exec_attack");
+void ryj__LAST_XEMNUS_LASER__exec_attack(W333O* o) {
     if (o->e00 < 0) o->e00 = SOUND__createSe(0x5b518);
     while (o->df4 <= o->de4) {
         for (s32 i = 0; i < o->n; i++) {
@@ -1067,7 +1067,7 @@ void func_001e1ce0(u8*) asm("func_001e1ce0");
 void func_001e1d20(u8*) asm("func_001e1d20");
 void func_001e1df0(u8*) asm("func_001e1df0");
 void func_001e1df8(u8*) asm("func_001e1df8");
-void func_001e1e40(u8*) asm("func_001e1e40");
+void ryj__LAST_XEMNUS_LASER__exec_attack(u8*) asm("ryj__LAST_XEMNUS_LASER__exec_attack");
 void func_001e2130(u8*) asm("func_001e2130");
 void func_001e21f0(u8*) asm("func_001e21f0");
 void func_001e21f8(u8*) asm("func_001e21f8");
@@ -1084,7 +1084,7 @@ void func_001e2298(u8* p) {
     case 1: func_001e1d20(p); break;
     case 2: func_001e1df0(p); break;
     case 3: func_001e1df8(p); break;
-    case 4: func_001e1e40(p); break;
+    case 4: ryj__LAST_XEMNUS_LASER__exec_attack(p); break;
     case 5: func_001e2130(p); break;
     case 6: func_001e21f0(p); break;
     case 7: func_001e21f8(p); break;
@@ -1142,10 +1142,10 @@ static inline __attribute__((always_inline)) void apply(E2* d, const M2* m, cons
     asm volatile(".set noreorder\n\tlqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\tvmulax.xyz ACC, $vf1, $vf5x\n\tvmadday.xyz ACC, $vf2, $vf5y\n\tvmaddaz.xyz ACC, $vf3, $vf5z\n\tvmaddw.xyz $vf5, $vf4, $vf0w\n\tvmove.w $vf5, $vf0\n\tsqc2 $vf5, 0(%0)\n\t.set reorder"
         : : "r"(d), "r"(m), "r"(s) : "memory");
 }
-void wtarget_001e2450(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_001e2450jjjj");
+void ryj__LAST_XEMNUS_LASER__sort_pos_list(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z37ryj__LAST_XEMNUS_LASER__sort_pos_listjjjj");
 /*TARGET 001e2450*/
-void wtarget_001e2450(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16wtarget_001e2450jjjj");
-void wtarget_001e2450(u32 a0, u32 a1, u32 a2, u32 a3) {
+void ryj__LAST_XEMNUS_LASER__sort_pos_list(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z37ryj__LAST_XEMNUS_LASER__sort_pos_listjjjj");
+void ryj__LAST_XEMNUS_LASER__sort_pos_list(u32 a0, u32 a1, u32 a2, u32 a3) {
     E2* e = (E2*)a1;
     s32 n = a2;
     f32 d[n];
@@ -1183,7 +1183,7 @@ void wtarget_001e2450(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001e2620 (was src/anon/tiny_wrappers_more.cpp)
 namespace n001e2620 {
-u32 func_001e2450(u32, u32, u32, u32) asm("_Z13func_001e2450jjjj");
+u32 ryj__LAST_XEMNUS_LASER__sort_pos_list(u32, u32, u32, u32) asm("_Z37ryj__LAST_XEMNUS_LASER__sort_pos_listjjjj");
 /*TARGET 001e2620*/
 // 001e07c8: _GLOBAL__I_ stub, now made by gcc in src/anon/unit_001e0398.cpp
 
@@ -1199,17 +1199,17 @@ u32 func_001e2620(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e2620jjjj");
 // 001e0c58: _GLOBAL__I_ stub, now made by gcc in src/rikeda/saveram_gumibattle.cpp
 
 u32 func_001e2620(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001e2450(a0, a0, 0x0000000au, a3);
+    return ryj__LAST_XEMNUS_LASER__sort_pos_list(a0, a0, 0x0000000au, a3);
 }
 }  // namespace n001e2620
 
 // 001e2640 (was src/anon/tiny_wrappers_more.cpp)
 namespace n001e2640 {
-u32 func_001e2450(u32, u32, u32, u32) asm("_Z13func_001e2450jjjj");
+u32 ryj__LAST_XEMNUS_LASER__sort_pos_list(u32, u32, u32, u32) asm("_Z37ryj__LAST_XEMNUS_LASER__sort_pos_listjjjj");
 /*TARGET 001e2640*/
 u32 func_001e2640(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e2640jjjj");
 u32 func_001e2640(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001e2450(a0, ((u32)(a0) + 320u), 0x000000c8u, a3);
+    return ryj__LAST_XEMNUS_LASER__sort_pos_list(a0, ((u32)(a0) + 320u), 0x000000c8u, a3);
 }
 }  // namespace n001e2640
 
@@ -2063,8 +2063,8 @@ static inline void assert_fail_1e3690(const char* e, const char* f, s32 l) {
     asm volatile("break");
 }
 /*TARGET 001e3690*/
-s32 func_001e3690(u8* o) asm("func_001e3690");
-s32 func_001e3690(u8* o) {
+s32 pppGetPdata(u8* o) asm("pppGetPdata");
+s32 pppGetPdata(u8* o) {
   s32 r = 0;
   s32* p;
   u8 idx;
@@ -2504,8 +2504,8 @@ typedef struct Sub { s16 x0; s16 n; s32 off; } Sub;
 typedef struct Ent { s16 off; s16 x2; s32 x4; } Ent;
 typedef struct Hd { s16 x0, x2; s32 x4:16; s32 n:16; u32 x8, xc; Ent e[1]; } Hd;
 /*TARGET 001e4e18*/
-s32* func_001e4e18(s32* p) asm("func_001e4e18");
-s32* func_001e4e18(s32* p) {
+s32* dpd_set_monochrome_rsd_data(s32* p) asm("dpd_set_monochrome_rsd_data");
+s32* dpd_set_monochrome_rsd_data(s32* p) {
     s32 n = *p++;
     s32 i, j, k;
     for (i = 0; i < n; i++) {
@@ -2526,7 +2526,7 @@ void* ppp_counted_list_items(void) asm("ppp_counted_list_items");
 // ptr_add4
 void* ppp_counted_list_skip(void*, u32) asm("ppp_counted_list_skip");
 void* func_001e4248(void*) asm("func_001e4248");
-void* func_001e4e18(void*) asm("func_001e4e18");
+void* dpd_set_monochrome_rsd_data(void*) asm("dpd_set_monochrome_rsd_data");
 void func_001e4320(void*) asm("func_001e4320");
 /*TARGET 001e4f00*/
 // 0x001d23e0: definition moved into src/anon/unit_001d14e0.cpp
@@ -2535,7 +2535,7 @@ void func_001e4f00(void) asm("func_001e4f00");
 // 0x001d23e0: definition moved into src/anon/unit_001d14e0.cpp
 
 void func_001e4f00(void) {
-    func_001e4320(func_001e4e18(func_001e4248(ppp_counted_list_skip(ppp_counted_list_items(), 1))));
+    func_001e4320(dpd_set_monochrome_rsd_data(func_001e4248(ppp_counted_list_skip(ppp_counted_list_items(), 1))));
 }
 }  // namespace n001e4f00
 
@@ -3696,7 +3696,7 @@ extern char D_0036e998[] asm("D_0036e998");
 extern char D_0036e9d0[] asm("D_0036e9d0");
 u32 printf(const char*, ...) asm("printf");
 // device_vprintf_va
-u32 func_001e3690(void*) asm("func_001e3690");
+u32 pppGetPdata(void*) asm("pppGetPdata");
 void pppStartPart(void*, u32, s32) asm("pppStartPart");
 /*TARGET 001e6c40*/
 s32 pppStartPartMng(u8* p, u32 a, u32 b, u32 c, f32 f) asm("pppStartPartMng");
@@ -3707,7 +3707,7 @@ s32 pppStartPartMng(u8* p, u32 a, u32 b, u32 c, f32 f) {
     m->field_94 = c;
     m->field_a4 = f;
     m->field_a0 = 0;
-    u32 r = func_001e3690(p);
+    u32 r = pppGetPdata(p);
     if (!r) {
         printf(D_0036e978, D_0036ef28);  // device_vprintf_va
         printf(D_0036e998, D_0036e9d0, 2563);  // device_vprintf_va
@@ -4762,8 +4762,8 @@ extern Node_e* D_01d9e6e8 asm("D_01d9e6e8");
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
 void func_001e7948(Node_e*) asm("func_001e7948");
 /*TARGET 001e8330*/
-void func_001e8330(Self_e* self) asm("func_001e8330");
-void func_001e8330(Self_e* self)
+void pppRunPartDraw(Self_e* self) asm("pppRunPartDraw");
+void pppRunPartDraw(Self_e* self)
 {
     s32 i;
     for (i = 0; i < self->count; i++) {

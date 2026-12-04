@@ -74,7 +74,7 @@ struct Word_a00Obj {
 };
 U31E268_CHECK(Word_a00Obj, field_a00, 0xa00);
 
-// Object torn down by func_0031e590: vtable at 0, sub-objects at 0x1e4/0x350/0x4b0 (func_00239870),
+// Object torn down by big_obj_dtor_b: vtable at 0, sub-objects at 0x1e4/0x350/0x4b0 (func_00239870),
 // a YI::SEQUENCE member at 0x84 and an array of 344-byte objects with vtables from 0x608 to 0xb68.
 struct Win590 {
     u32 vt;

@@ -147,8 +147,8 @@ s32 func_002b73ac(u32 a, u32 b, u32 c, u32 d, u32 e) {
 // 002b740c (was src/anon/batch_w203_O0.cpp)
 namespace n002b740c {
 /*TARGET 002b740c*/
-u32 func_002b740c(u32 a, u32 b, u32 c, u32 d) asm("func_002b740c");
-u32 func_002b740c(u32 a, u32 b, u32 c, u32 d) { return 0; }
+u32 return_zero_4args(u32 a, u32 b, u32 c, u32 d) asm("return_zero_4args");
+u32 return_zero_4args(u32 a, u32 b, u32 c, u32 d) { return 0; }
 }  // namespace n002b740c
 
 // 002b7440 (was src/anon/batch_wcx2_O0.cpp)

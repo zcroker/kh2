@@ -35,8 +35,8 @@ void func_002e9a00(T* p, u32 a1) {
 
 // 002e9a38 (from src/anon/tiny_auto80_queue.cpp)
 namespace n002e9a38 {
-u32 func_002e9a38(u32* a0, u32 a1, u32 a2) asm("func_002e9a38");
-u32 func_002e9a38(u32* a0, u32 a1, u32 a2) {
+u32 scan_records_by_pair(u32* a0, u32 a1, u32 a2) asm("scan_records_by_pair");
+u32 scan_records_by_pair(u32* a0, u32 a1, u32 a2) {
     s32 t5 = (s32)a0[2];
     s32 t6 = 0;
     if (t5 <= 0) {
@@ -107,7 +107,7 @@ void Ts__TARGET_SEARCHER__ctor(WrapCtr* s) {
 // 002e9b58 (from src/anon/batch_w84.cpp)
 namespace n002e9b58 {
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
-s32 func_002e9a38(u8*, u32, s32) asm("func_002e9a38");
+s32 scan_records_by_pair(u8*, u32, s32) asm("scan_records_by_pair");
 u8* func_0016bba8(u32, s32, u8*) asm("func_0016bba8");
 void Ts__TARGET_SEARCHER__ctor(u8*) asm("Ts__TARGET_SEARCHER__ctor");
 void wt3_2e9b58(u32, u32, u32) asm("_Z24Ts__TARGET_SEARCHER__addjjjj");
@@ -122,7 +122,7 @@ void Ts__TARGET_SEARCHER__add(u32 a0, u32 o, u32 k, u32) {
         while ((r = func_0016bba8(o, 3, r)) != 0) wt3_2e9b58(a0, o, *r);
         return;
     }
-    if (func_002e9a38(p, o, k)) return;
+    if (scan_records_by_pair(p, o, k)) return;
     *(u32*)(p + p[4] * 8 + 28) = o;
     *(u32*)(p + p[4] * 8 + 32) = k;
     if (*(s32*)(p + 8) < *(s32*)p) *(s32*)(p + 8) += 1;
@@ -228,7 +228,7 @@ void func_0018a818_2e9d08(B2e9d08*, u8*, u8*) asm("YS__COLLISION__set");
 void func_00190128_2e9d08(u32*) asm("func_00190128");
 void func_00190878_2e9d08(u32*, u8*, u8) asm("func_00190878");
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
-s32 func_002e9a38(S2e9d08*, u8*, u8) asm("func_002e9a38");
+s32 scan_records_by_pair(S2e9d08*, u8*, u8) asm("scan_records_by_pair");
 s32 func_002e9c58(S2e9d08*, u8*) asm("func_002e9c58");
 void Ts__TARGET_SEARCHER__add_2(S2e9d08*, u32*) asm("Ts__TARGET_SEARCHER__add_2");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
@@ -251,7 +251,7 @@ void Ts__TARGET_SEARCHER__operator_call(S2e9d08* s, u32* res, V2e9d08* origin, V
         f32 k = 3.1415925f;
         while ((e = func_0016bba8(o, 3, e)) != 0) {
             ((u8*)s)[5]++;
-            if (check && func_002e9a38(s, o, *e)) continue;
+            if (check && scan_records_by_pair(s, o, *e)) continue;
             func_0018a818_2e9d08(&b, o, e);
             d = Sub2e9d08(b.pos, *origin);
             if (flat) d.y = 0.0f;

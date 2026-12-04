@@ -10,7 +10,7 @@ double __subdf3(double, double) __attribute__((const)); /* __subdf3 */
 f32 __truncdfsf2(double) __attribute__((const));            /* __truncdfsf2 */
 typedef struct { f32 x, y; } V2_002223f0;
 /* atan2 of (y, x) written into *out; returns 0 for (0, 0). */
-s32 func_002223f0(V2_002223f0* p, f32* out) {
+s32 vec2_atan2(V2_002223f0* p, f32* out) {
     f32 y = p->y; f32 x = p->x;
     f32 m = x * y;
     f32 r;

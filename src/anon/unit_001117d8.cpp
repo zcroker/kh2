@@ -891,8 +891,8 @@ u32 func_00112c48(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00112c58 (was src/anon/tiny_more.cpp)
 namespace n00112c58 {
 /*TARGET 00112c58*/
-void func_00112c58(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_00112c58jjjj");
-void func_00112c58(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = ((FdObj*)a0)->flags; v |= (u32)0x40000000u; ((FdObj*)a0)->flags = v; }
+void kn__Friend__startLeave(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z22kn__Friend__startLeavejjjj");
+void kn__Friend__startLeave(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = ((FdObj*)a0)->flags; v |= (u32)0x40000000u; ((FdObj*)a0)->flags = v; }
 }  // namespace n00112c58
 
 // 00112c70 (was src/anon/batch_w1666.cpp)

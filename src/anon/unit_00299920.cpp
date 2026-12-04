@@ -230,7 +230,7 @@ s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_00276368(void) asm("func_00276368");
 s32 func_0028acc8(s32) asm("func_0028acc8");
-s32 func_00276888(void) asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32) asm("func_00287f90");
 void Tz__JmCollection__LeaveAll(void) asm("Tz__JmCollection__LeaveAll");
 s32 func_00292630(void) asm("func_00292630");
@@ -278,7 +278,7 @@ void Tz__JmCollection__Control(void)
     s32 mode = func_00287cd0();
     s32 m = func_00287bc0();
     if (mode == 2) {
-        if (func_00276368() || func_0028acc8(D_0035f200) || func_00276888()) {
+        if (func_00276368() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (r != -1) {
                 func_00287f90(0);
                 Tz__JmCollection__LeaveAll();
@@ -710,8 +710,8 @@ void func_0029df98(void) asm("func_0029df98");
 void func_0029e050(void) asm("func_0029e050");
 void func_0029e258(s32) asm("func_0029e258");
 /*TARGET 0029aa30*/
-void func_0029aa30(void) asm("func_0029aa30");
-void func_0029aa30(void) {
+void Tz__JmDic__FadeOutAll(void) asm("Tz__JmDic__FadeOutAll");
+void Tz__JmDic__FadeOutAll(void) {
     NoTail keep_frame; // forces jal instead of a sibling call
     s32 m = func_00287bc0();
     if ((u32)(m - 14) < 2 || m == 18 || m == 21 || m == 16 || m == 19 || m == 22 || m == 17 || m == 20 || m == 23) {

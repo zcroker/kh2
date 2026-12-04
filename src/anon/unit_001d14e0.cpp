@@ -165,7 +165,7 @@ void func_001d1708(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001d1720 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1720 {
-u32 func_001991a8(...) asm("func_001991a8");
+u32 YS__SIGNAL__Call(...) asm("YS__SIGNAL__Call");
 void func_001d1720(u8* a0, u32 a1) asm("_Z13func_001d1720Phj");
 void func_001d1720(u8* a0, u32 a1) {
     Mission2D* m = (Mission2D*)a0;
@@ -181,7 +181,7 @@ void func_001d1720(u8* a0, u32 a1) {
         return;
     }
 
-    func_001991a8(t6, a5);
+    YS__SIGNAL__Call(t6, a5);
 }
 }  // namespace n001d1720
 

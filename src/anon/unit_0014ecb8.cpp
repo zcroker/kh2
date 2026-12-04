@@ -693,7 +693,7 @@ void dk__INFORMATION__alertTimer() {
 // 0014f748 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014f748 {
 u32 func_00139d78(...) asm("func_00139d78");
-u32 func_001515b0(...) asm("func_001515b0");
+u32 dk__TIMER__forceLeave(...) asm("dk__TIMER__forceLeave");
 extern u8 D_0034a428 asm("D_0034a428");
 /*TARGET 0014f748*/
 void func_0014f748() asm("_Z13func_0014f748v");
@@ -701,7 +701,7 @@ void func_0014f748() {
     if (func_00139d78(*(u32*)&D_0034a428) == 0u) {
         return;
     }
-    func_001515b0(*(u32*)&D_0034a428);
+    dk__TIMER__forceLeave(*(u32*)&D_0034a428);
 }
 }  // namespace n0014f748
 
@@ -768,14 +768,14 @@ u32 func_0014f870(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0014f890 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014f890 {
 u32 func_00139d78(...) asm("func_00139d78");
-u32 func_001515b0(...) asm("func_001515b0");
+u32 dk__TIMER__forceLeave(...) asm("dk__TIMER__forceLeave");
 /*TARGET 0014f890*/
 void func_0014f890(u32 a0) asm("_Z13func_0014f890j");
 void func_0014f890(u32 a0) {
     if (func_00139d78(a0) == 0u) {
         return;
     }
-    func_001515b0(a0);
+    dk__TIMER__forceLeave(a0);
 }
 }  // namespace n0014f890
 
@@ -1875,7 +1875,7 @@ struct W1898Menu2 {
 };
 void dk__INFO_BASE__update(W1898Menu2*) asm("dk__INFO_BASE__update");
 u32 func_00139d78(void*) asm("func_00139d78");
-void func_001515b0(W1898Menu2*) asm("func_001515b0");
+void dk__TIMER__forceLeave(W1898Menu2*) asm("dk__TIMER__forceLeave");
 void func_00138c40(W1898Sprite*, s32, s32) asm("func_00138c40");
 s32 func_0014ca38(void) asm("func_0014ca38");
 void dk__Clock__vCountToHMSMS(s32, s32*, s32*, s32*, s32*) asm("dk__Clock__vCountToHMSMS");
@@ -1897,7 +1897,7 @@ void dk__TIMER__update(W1898Menu2* self) {
     dk__INFO_BASE__update(self);
     if (self->f6568 == 1) {
         if (!func_00139d78(&self->title)) {
-            func_001515b0(self);
+            dk__TIMER__forceLeave(self);
         }
         return;
     }
@@ -2041,9 +2041,9 @@ u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 void func_00139510(void*) asm("func_00139510");
 /*TARGET 001515b0*/
 // --- 001515b0
-void func_001515b0(u8* p) asm("func_001515b0");
+void dk__TIMER__forceLeave(u8* p) asm("dk__TIMER__forceLeave");
 // --- 001515b0
-void func_001515b0(u8* p) {
+void dk__TIMER__forceLeave(u8* p) {
     s32 i;
     if (u_call4_00139d78(p)) (*(void (**)(u8*))(*(u8**)p + 20))(p);
     if (u_call4_00139d78(p + 48)) func_00139510(p + 48);

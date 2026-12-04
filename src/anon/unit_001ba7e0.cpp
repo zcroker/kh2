@@ -159,8 +159,8 @@ extern "C" u32 func_001ba7e0(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a
 }
 
 // 0x1baa58: C1 copy.
-extern "C" u32 ctarget_001baa58(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a3) asm("_Z16ctarget_001baa58jjjj");
-extern "C" u32 ctarget_001baa58(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a3)
+extern "C" u32 YS__MISSION__MISSION(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a3) asm("_Z20YS__MISSION__MISSIONjjjj");
+extern "C" u32 YS__MISSION__MISSION(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a3)
 {
     using namespace u1baa58_ctor;
     s32 i;
@@ -383,7 +383,7 @@ s32 func_00197920(void);
 f32 func_00197b98(void);
 s32 YS__OBJ__is_exist(u1baa58_exit::VObj_w1568*);
 void func_001bb630(s32, s32);
-void func_001bc0d0(u1baa58_exit::O_w1568_bb*);
+void mission_set_state_4(u1baa58_exit::O_w1568_bb*);
 void func_001d21c0(void*);
 void func_001d5518_x(u1baa58_exit::Q_w1568*, void*, s32) asm("YS__MISSION_CAMERA__start");
 void YS__MISSION__activate_2d(u1baa58_exit::O_w1568_bb*);
@@ -421,7 +421,7 @@ s32 YS__MISSION__exec(u1baa58_exit::O_w1568_bb* o)
             if (q->id == 0) { q->id = r; q->kind = 566; }
             func_001d5518_x(q, o->x0c, 0);
             D_0034f240 |= 8;
-            func_001bc0d0(o);
+            mission_set_state_4(o);
         }
         break;
     case 4:

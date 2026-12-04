@@ -90,7 +90,7 @@ void Tz__ScrollBar__SetPos(void*, s32) asm("Tz__ScrollBar__SetPos");
 s32 func_002570a0(s32) asm("func_002570a0");
 void func_0027aed8(s32, s32*, s32*) asm("func_0027aed8");
 void anim_store4(void*, s32, s32, s32) asm("anim_store4");
-s32 func_0027bf20(s32) asm("func_0027bf20");
+s32 ability_entry_selectable(s32) asm("ability_entry_selectable");
 s32 func_00259618(u16, u8*, s32) asm("func_00259618");
 s32 YS__MESSAGE__Sprintf(u8*, void*, s32) asm("YS__MESSAGE__Sprintf");
 u8* Tz__CmCustom__GetFriendInfo(s32, s32) asm("Tz__CmCustom__GetFriendInfo");
@@ -170,7 +170,7 @@ void Tz__CmAbility__UpdateSelList(void) {
         anim_store4(D_0035f01c, i, v, v);
         o2 = base + i * 436;
         h = D_0035f230->e[k].h;
-        func_00138c10(p = o2 + 24304, func_00257140(func_0027bf20(k) == 0));
+        func_00138c10(p = o2 + 24304, func_00257140(ability_entry_selectable(k) == 0));
         *(s32*)(p + 408) = func_00259618(h, base + i * 32 + 0xae10, D_0035f230->e[k].f != 0);
         if (!flag) {
             p = o2 + 13840;

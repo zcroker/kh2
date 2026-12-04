@@ -10,8 +10,8 @@ void bzero(void*, u32) asm("bzero");
 void clear_18x64_entries(void*) asm("clear_18x64_entries");  // clear_18x64_entries
 void func_00188e08(void*) asm("func_00188e08");
 void init_18x4_entries(void*) asm("init_18x4_entries");  // init_18x4_entries
-void func_00319930(void*) asm("func_00319930");
-void func_003199d0(void*) asm("func_003199d0");
+void clear_20words_blocks(void*) asm("clear_20words_blocks");
+void clear_fields_and_blocks(void*) asm("clear_fields_and_blocks");
 void clear_fixed_blocks(void*) asm("clear_fixed_blocks");  // clear_fixed_blocks
 void func_002e7768(void*) asm("func_002e7768");
 void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*) asm("ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE");
@@ -33,14 +33,14 @@ void SAVERAM__Init(u8* p) {
     clear_18x64_entries(p + 12);
     func_00188e08(a);
     init_18x4_entries(b);
-    func_00319930(p + 16808);
+    clear_20words_blocks(p + 16808);
     *(u32*)(p + 18904) = 0;
     *(u32*)(p + 18908) = 0;
     Q* q = (Q*)(p + 18912);
     u32* w = q->w;
     for (s32 i = 3; i >= 0; i--) *w++ = 0;
     q->b = 0;
-    func_003199d0(d + 2136);
+    clear_fields_and_blocks(d + 2136);
     clear_fixed_blocks(d + 2716);
     func_002e7768(p + 21920);
     u8* c = p + 0x100e0;
@@ -115,11 +115,11 @@ namespace n001058f8 {
 void clear_18x64_entries(void*) asm("clear_18x64_entries");
 void func_00188e08(void*) asm("func_00188e08");
 void init_18x4_entries(void*) asm("init_18x4_entries");
-void func_00319930(void*) asm("func_00319930");
+void clear_20words_blocks(void*) asm("clear_20words_blocks");
 void zero_two_words(void*) asm("zero_two_words");  // zero_two_words
-void func_00319d30(void*) asm("func_00319d30");
+void zero_4_words(void*) asm("zero_4_words");
 void store_zero_byte(void*) asm("store_zero_byte");  // store_zero_byte
-void func_003199d0(void*) asm("func_003199d0");
+void clear_fields_and_blocks(void*) asm("clear_fields_and_blocks");
 void clear_fixed_blocks(void*) asm("clear_fixed_blocks");
 void func_002e7768(void*) asm("func_002e7768");
 void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*) asm("ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE");
@@ -131,11 +131,11 @@ struct SaveBlock {
         clear_18x64_entries(b + 12);
         func_00188e08(b + 9456);
         init_18x4_entries(b + 16364);
-        func_00319930(b + 16808);
+        clear_20words_blocks(b + 16808);
         zero_two_words(b + 18904);
-        func_00319d30(b + 18912);
+        zero_4_words(b + 18912);
         store_zero_byte(b + 18928);
-        func_003199d0(b + 18932);
+        clear_fields_and_blocks(b + 18932);
         clear_fixed_blocks(b + 19512);
         func_002e7768(b + 21920);
         ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(b + 0x100e0);

@@ -684,8 +684,8 @@ void trap_001a0668(BD_VALUE* bd) { bd->i = ((s32*)bd->p)[1]; }
 // ---- 001a0678 from src/anon/batch_w14.cpp
 namespace n001a0678 {
 void* YS__SCORE__update(void*, void*, void*) asm("YS__SCORE__update");
-void func_001a0678(void** p) asm("func_001a0678");
-void func_001a0678(void** p) {
+void YS__trap_score_update(void** p) asm("YS__trap_score_update");
+void YS__trap_score_update(void** p) {
     p[0] = YS__SCORE__update(p[0], p[1], p[2]);
 }
 }  // namespace n001a0678
@@ -1006,13 +1006,13 @@ struct Dst {
 struct Src { u16 h0; u16 id; u16 v[32]; u16 m44; u16 m46; u16 k[7]; };
 struct G { u8 pad[300]; f32 f; };
 extern G* D_00352130 asm("D_00352130");
-u16* func_001c0c80(u16) asm("func_001c0c80");
+u16* entry12_by_index(u16) asm("entry12_by_index");
 u16* get_global_35c63c(void) asm("get_global_35c63c");
 void YS__SHEET__set(Dst* d, Src* s) asm("YS__SHEET__set");
 void YS__SHEET__set(Dst* d, Src* s) {
     u16* t;
     s32 i;
-    if (s->id) t = func_001c0c80(s->id);
+    if (s->id) t = entry12_by_index(s->id);
     else t = get_global_35c63c();
     for (i = 0; i < 32; i++) {
         d->e[i].b = d->e[i].a = (t[0] * s->v[i] + 99) / 100;
@@ -1531,7 +1531,7 @@ void YS__SHEET__sub_drive_count(S1a1b30* s, s32 n) {
 // ---- 001a1b68 from src/anon/batch_w88.cpp
 namespace n001a1b68 {
 void YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
-s32 func_001a1c30(u8*) asm("func_001a1c30");
+s32 sheet_drive_gauge_level(u8*) asm("sheet_drive_gauge_level");
 void func_001d6f28(s32) asm("func_001d6f28");
 void YS__SHEET__add_drive_time(u8* p, f32 d) asm("YS__SHEET__add_drive_time");
 void YS__SHEET__add_drive_time(u8* p, f32 d) {
@@ -1541,22 +1541,22 @@ void YS__SHEET__add_drive_time(u8* p, f32 d) {
     if (neg) {
         if (0.0f < d) d = -d;
     }
-    s32 a = func_001a1c30(p);
+    s32 a = sheet_drive_gauge_level(p);
     f32 v = ((YsSheet*)p)->drive_time + d;
     f32 r;
     if (v < 0.0f) r = 0.0f;
     else if (((YsSheet*)p)->drive_time_max < v) r = ((YsSheet*)p)->drive_time_max;
     else r = v;
     ((YsSheet*)p)->drive_time = r;
-    if (((YsSheet*)p)->drive_form == 3) func_001d6f28(a - func_001a1c30(p));
+    if (((YsSheet*)p)->drive_form == 3) func_001d6f28(a - sheet_drive_gauge_level(p));
 }
 }  // namespace n001a1b68
 
 // ---- 001a1c30 from src/anon/tiny_auto80_queue.cpp
 namespace n001a1c30 {
 extern u32 D_00352130 asm("D_00352130");
-s32 func_001a1c30(u32 a0) asm("_Z13func_001a1c30j");
-s32 func_001a1c30(u32 a0) {
+s32 sheet_drive_gauge_level(u32 a0) asm("_Z23sheet_drive_gauge_levelj");
+s32 sheet_drive_gauge_level(u32 a0) {
     f32 cur = ((YsSheet*)a0)->drive_time;
     s32 out = (s32)(cur / ((YsParam*)D_00352130)->field_68);
     if (cur == ((YsSheet*)a0)->drive_time_max) {
@@ -1912,8 +1912,8 @@ s32 YS__SHEET__adjust_combo_damage(u32 unused, s32 dmg, BonusSrc* p, BonusMask* 
 
 // ---- 001a2438 from src/anon/tiny_auto80_queue.cpp
 namespace n001a2438 {
-void func_001a2438(u32 a0, u32 a1, s32 a2) asm("_Z13func_001a2438jji");
-void func_001a2438(u32 a0, u32 a1, s32 a2) {
+void YS__SHEET__set_element_rate(u32 a0, u32 a1, s32 a2) asm("_Z27YS__SHEET__set_element_ratejji");
+void YS__SHEET__set_element_rate(u32 a0, u32 a1, s32 a2) {
     u32 t = (u32)((YsSheet*)a0)->field_264;
     u32 i = a1 << 1;
     s32 d = 100;

@@ -29,8 +29,8 @@ static inline void AssertFail(const char* expr, const char* file, u32 line)
     asm volatile("break");
 }
 /*TARGET 001e8ac8*/
-void func_001e8ac8(PppMng8ac8* o) asm("func_001e8ac8");
-void func_001e8ac8(PppMng8ac8* o)
+void pppRunPartExec(PppMng8ac8* o) asm("pppRunPartExec");
+void pppRunPartExec(PppMng8ac8* o)
 {
     for (s32 i = 0; i < o->n_emit; i++) {
         PppEmit8ac8* e = &o->emit[i];
@@ -55,8 +55,8 @@ void printf(const char*, ...) asm("printf");
 /*AMBIG-MULTI*/ // device_vprintf_va
 extern "C" char D_0036ef58[], D_0036efc8[], D_0036ef88[], D_0036ef98[];
 void func_001e7878(u8*) asm("func_001e7878");
-void func_001e8ac8(u8*) asm("func_001e8ac8");
-void func_001e8330(u8*) asm("func_001e8330");
+void pppRunPartExec(u8*) asm("pppRunPartExec");
+void pppRunPartDraw(u8*) asm("pppRunPartDraw");
 static inline void assert1e8bb8(const char* e, const char* f, s32 l) {
     printf(D_0036ef58, e);  // device_vprintf_va
     printf(D_0036ef98, f, l);  // device_vprintf_va
@@ -68,8 +68,8 @@ void func_001e8bb8(u8* p) {
     NoTail g;
     if (!p) assert1e8bb8(D_0036efc8, D_0036ef88, 982);
     func_001e7878(p);
-    func_001e8ac8(p);
-    func_001e8330(p);
+    pppRunPartExec(p);
+    pppRunPartDraw(p);
 }
 }  // namespace n001e8bb8
 

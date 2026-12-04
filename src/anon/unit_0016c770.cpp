@@ -248,7 +248,7 @@ void stream_init_fields(S64*, s32, s32, s32) asm("stream_init_fields");
 void YS__VM__exec(S64*, u32*) asm("YS__VM__exec");
 void YS__VM__dtor(S64*) asm("YS__VM__dtor");
 
-void func_0016cc18(u32* p, s32 n, s32 b, s32 c, u32* q) {
+void YS__VM__syscallback(u32* p, s32 n, s32 b, s32 c, u32* q) {
     S64 s;
     YS__VM__ctor(&s, p[0], p[13], p[14]);
     s32 s0 = D_0034d8a4;
@@ -282,7 +282,7 @@ struct Obj {
 };
 u32 func_0016cce8(...) asm("func_0016cce8");
 u32 func_0016cb88(...) asm("func_0016cb88");
-u32 func_0016cc18(u32, u32, u32, u32, u32) asm("func_0016cc18");
+u32 YS__VM__syscallback(u32, u32, u32, u32, u32) asm("YS__VM__syscallback");
 typedef u32 (*Fn001c9110)(u32);
 struct Arg {
     u8 pad[40];
@@ -301,7 +301,7 @@ u32 func_0016cce8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 s3 = a4;
 
     u32 v0 = func_0016cb88(s0);
-    return func_0016cc18(s0, v0, s1, s2, s3);
+    return YS__VM__syscallback(s0, v0, s1, s2, s3);
 }
 }  // namespace v11
 

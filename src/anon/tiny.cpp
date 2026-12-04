@@ -10,13 +10,13 @@ void func_001340e8(void*);
 void func_0010b550(void*);
 void kn__Friend__searchEnemy_free(void*);
 void kn__vrand(void*);  // int_to_float_scaled
-void func_00127a88(void*);
+void kn__Motion__duplicateMotionContext(void*);
 void func_00136840(void*);
 void dk__Sprite__update(void*);
 extern "C" void dk_Aabbox_set_vectors(void*) asm("_ZN2dk6Aabbox3setERKN2kn7FVectorES4_");
 void func_00144860(void*);
 void func_00146ab0(void*);
-void func_001491d8(void*);
+void dk__MapFile__clear(void*);
 void dk__BILLBOARD__exit(void*);
 void func_0014f300(void*);
 void dk__INFORMATION__exit(void*);
@@ -27,7 +27,7 @@ void Tz__Layout__End(void*);
 void func_00154b18(void*);
 void dk__GAUGE_FRIEND__cure(void*);
 void func_00143318(void*);
-void func_001431e8(void*);
+void dk__Octree__showSky(void*);
 void func_00143208(void*);
 void fmatrix_set_identity(void*);
 void func_001adea8(void*);
@@ -43,7 +43,7 @@ void func_00105110(void*);
 void YS__STDOBJ___OVR_voice(void*);
 void YS__ACTION__jump(void*);
 void func_0014ca38(void*);
-void func_001d5730(void*);
+void YS__SINGLETON_SE__stop(void*);
 void YS__FIELD_COMMAND__init_field(void*);
 void func_001e4f40(void*);
 void pppSetFogParam(void*);
@@ -54,7 +54,7 @@ void func_001fab48(void*);
 void func_001facf8(void*);
 void func_00226030(void*);
 void func_00236830(void*);
-void func_00236d10(void*);
+void YI__IMAGE_CACHE__Reset(void*);
 void Tz__CMData__ReadCallback(void*);
 void Tz__SelHist__LeaveAll(void*);
 void Tz__CmTop__LeaveListSubWin(void*);
@@ -94,7 +94,7 @@ namespace Tz {}
 void func_00257530(s32);
 void Tz__CmComm__SetDrawMunnies(s32);
 void Tz__CmComm__SetDrawTime(s32);
-void func_0023f5b8(s32);
+void Tz__LayMsg__setMsg_2(s32);
 void func_002b8274(s32);
 void YS__LIBRETTO__exec(s32);
 void func_002d18e8(s32);
@@ -190,7 +190,7 @@ void func_00280ee0(BD_VALUE* bd);  // 0x00280ee0: definition moved into src/anon
 void Tz__CmNewFlg__SetMagicFlg(BD_VALUE* bd);  // 0x00286280: definition moved into src/anon/unit_002853b8.cpp
 void func_0028dac8(BD_VALUE* bd);  // 0028dac8: moved to src/anon/unit_0028c878.cpp
 void Tz__HelpGra__update(BD_VALUE* bd);  // 00290708: moved to src/anon/unit_0028f1e0.cpp
-void func_002b9ab8(BD_VALUE* bd);  // 0x002b9ab8: definition moved into src/anon/unit_002b9ab8.cpp
+void SslSetReverbDepth(BD_VALUE* bd);  // 0x002b9ab8: definition moved into src/anon/unit_002b9ab8.cpp
 void sound_bgm_transfer(BD_VALUE* bd);  // 0x002ba1a0: definition moved into src/anon/unit_002b9ab8.cpp
 void func_002ba2d0(BD_VALUE* bd);  // 0x002ba2d0: definition moved into src/anon/unit_002b9ab8.cpp
 void SOUND__voicePlay(BD_VALUE* bd);  // 0x002baa08: definition moved into src/anon/unit_002b9ab8.cpp
@@ -356,7 +356,7 @@ void dk__SoftReset__enable(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a4c0: moved 
 
 void func_0014a4f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a4f0: moved to src/anon/unit_00149fa8.cpp
 
-void func_0014ace8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014ace8: definition moved into src/harata/libdk/fade.cpp
+void dk__allFadeEnable(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014ace8: definition moved into src/harata/libdk/fade.cpp
 
 u32 func_0014ca38(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014ca38: definition moved into src/anon/unit_0014c7f0.cpp
 
@@ -548,9 +548,9 @@ void func_00226968(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00226968: definition m
 
 void func_00227108(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00227108: definition moved into src/anon/unit_00224780.cpp
 
-void func_0022bd80(u32 a0, u32 a1, u32 a2, u32 a3);  // 0022bd80: moved to src/sasa/event_movie.cpp (linked unit)
+void sa__EVENT__initSecretMovie(u32 a0, u32 a1, u32 a2, u32 a3);  // 0022bd80: moved to src/sasa/event_movie.cpp (linked unit)
 
-u32 func_0022bd90(u32 a0, u32 a1, u32 a2, u32 a3);  // 0022bd90: moved to src/sasa/event_movie.cpp (linked unit)
+u32 sa__EVENT__isSecretMovie(u32 a0, u32 a1, u32 a2, u32 a3);  // 0022bd90: moved to src/sasa/event_movie.cpp (linked unit)
 
 void func_0022c9f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0022c9f0: moved to src/sasa/event_layout.cpp (linked unit)
 
@@ -855,7 +855,7 @@ u32 func_001b58a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001b58a8: definition mo
 
 void func_001c6310(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c6310: definition moved into src/anon/unit_001c5b90.cpp
 
-u32 func_001c9100(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c9100: definition moved into src/anon/unit_001c8e80.cpp
+u32 is_field340_eq195(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c9100: definition moved into src/anon/unit_001c8e80.cpp
 
 void func_001d16e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d16e8: definition moved into src/anon/unit_001d14e0.cpp
 
@@ -863,7 +863,7 @@ void func_001d16e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d16e8: definition m
 
 u32 func_001dc9e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dc9e0: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001e02f8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e02f8: definition moved into src/anon/unit_001deb58.cpp
+void store_global_object(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e02f8: definition moved into src/anon/unit_001deb58.cpp
 
 u32 ppp_counted_list_items(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e3650: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -1140,7 +1140,7 @@ void func_00143298(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00143298: definition m
 
 void func_0014a238(u32 a0, u32 a1, u32 a2, u32 a3);  // 0014a238: moved to src/anon/unit_00149fa8.cpp
 
-void func_0014acd8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014acd8: definition moved into src/harata/libdk/fade.cpp
+void dk__allFadeDisable(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0014acd8: definition moved into src/harata/libdk/fade.cpp
 
 // 0014b248: moved to src/anon/unit_0014b150.cpp
 
@@ -1208,7 +1208,7 @@ void musical_result_flag_set(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002249c8: de
 
 void func_00225280(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00225280: definition moved into src/anon/unit_00224780.cpp
 
-void func_00225530(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00225530: definition moved into src/anon/unit_00224780.cpp
+void set_global_byte1_D(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00225530: definition moved into src/anon/unit_00224780.cpp
 
 void sa__EVENT__waitSoundOn(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002259f0: definition moved into src/anon/unit_00224780.cpp
 
@@ -1218,7 +1218,7 @@ void func_002272a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002272a8: definition m
 
 void sa__EVENT__set_bin_seq_start_camera(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00232100: definition moved into src/anon/unit_00231500.cpp
 
-void func_002373a8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002373a8: definition moved into src/anon/unit_00237068.cpp
+void YI__SPRITE__SetNormalMode(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002373a8: definition moved into src/anon/unit_00237068.cpp
 
 void YI__VIBRATION__Enable(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023d1d0: definition moved into src/anon/unit_0023c968.cpp
 

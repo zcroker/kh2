@@ -611,8 +611,8 @@ void worldmap__BG__hideObj(u32) asm("worldmap__BG__hideObj");
 void worldmap__BG__hideGroup(u32) asm("worldmap__BG__hideGroup");
 void worldmap__BG__showObj(u32) asm("worldmap__BG__showObj");
 void worldmap__BG__showGroup(u32) asm("worldmap__BG__showGroup");
-void func_002c1dc0() asm("_Z13func_002c1dc0v");
-void func_002c1dc0() {
+void worldmap__Course__applyStateAll() asm("_Z31worldmap__Course__applyStateAllv");
+void worldmap__Course__applyStateAll() {
     u8* s0 = &D_00361ba8;
     u32 s1 = 1;
     while ((s32)s1 < 22) {

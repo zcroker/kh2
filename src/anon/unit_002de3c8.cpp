@@ -1823,7 +1823,7 @@ void Ti__ACTION_PO_JUMP_PLAYER__exec_land_balloon(u8*, u8*) asm("Ti__ACTION_PO_J
 void Ti__ACTION_PO_JUMP_PLAYER__check_collision(u8*, u8*) asm("Ti__ACTION_PO_JUMP_PLAYER__check_collision");
 void func_002deda8(u8*, u8*) asm("func_002deda8");
 f32 Ti__MGJumpGimObj__get_top_pos(u32) asm("Ti__MGJumpGimObj__get_top_pos");
-f32 func_002dc248(u8*) asm("func_002dc248");
+f32 const_minus_field112(u8*) asm("const_minus_field112");
 /*TARGET 002dfcb0*/
 void Ti__ACTION_PO_JUMP_PLAYER__control(u8* a, u8* b) asm("Ti__ACTION_PO_JUMP_PLAYER__control");
 void Ti__ACTION_PO_JUMP_PLAYER__control(u8* a, u8* b)
@@ -1848,11 +1848,11 @@ void Ti__ACTION_PO_JUMP_PLAYER__control(u8* a, u8* b)
         func_002deda8(a, b);
     }
     if (((ActPoJump*)a)->field_28 <= 0.0f) {
-        if (func_002dc248(g) <= p.f[1]) ((ActPoJump*)a)->field_54 = 0;
+        if (const_minus_field112(g) <= p.f[1]) ((ActPoJump*)a)->field_54 = 0;
     }
     u8 r = 0;
     if (((ActPoJump*)a)->field_54) {
-        if (p.f[1] < func_002dc248(g)) r = 1;
+        if (p.f[1] < const_minus_field112(g)) r = 1;
     }
     ((MgJumpObj*)g)->field_806c = r;
     ((HmObj*)b)->flags &= 0xfffeffff;
@@ -1929,8 +1929,8 @@ s32 p2dff60_reset_stage(void*) asm("_ZN2Ti12MGJumpGimObj18get_reset_stage_idEv")
 void Ti__MGJump__start_special_mode(G2dff60*, s32) asm("Ti__MGJump__start_special_mode");
 f32 Ti__MGJumpGimObj__get_top_pos(void*) asm("Ti__MGJumpGimObj__get_top_pos");
 f32 func_002dd250(G2dff60*, s32) asm("func_002dd250");
-f32 func_002dd280(G2dff60*, s32) asm("func_002dd280");
-void func_002e0870(P2dff60*, f32*, f32*, f32*) asm("func_002e0870");
+f32 get_float_indexed(G2dff60*, s32) asm("get_float_indexed");
+void scale_float_sq(P2dff60*, f32*, f32*, f32*) asm("scale_float_sq");
 void Ti__MGJumpGimObj__burst(void*) asm("Ti__MGJumpGimObj__burst");
 void Ti__MGJump__add_combo_count(G2dff60*, s32) asm("Ti__MGJump__add_combo_count");
 void p2dff60_AddCount(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
@@ -1964,11 +1964,11 @@ void Ti__ACTION_PO_JUMP_PLAYER__exec_land_balloon(P2dff60* p, H2dff60* h)
             d[0] = a;
             p->vx = -(t + D_00375d40) * 0.01f + a;
         }
-        f32 z = func_002dd280(g, lane);
+        f32 z = get_float_indexed(g, lane);
         f32 y = -(t + D_00375d40) * 0.01f;
         p->vz = z;
         p->vy = y;
-        func_002e0870(p, &p->f88, &p->vz, d);
+        scale_float_sq(p, &p->f88, &p->vz, d);
         p->f36 = p->vy;
         p->f40 = 0;
         p->f44 = 0.0f;
@@ -2284,10 +2284,10 @@ namespace n002e0870 {
 /*TARGET 002e0870*/
 // 0x0013f5f0: definition moved into src/anon/unit_0013ef70.cpp
 
-void func_002e0870(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e0870jjjj");
+void scale_float_sq(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14scale_float_sqjjjj");
 // 0x0013f5f0: definition moved into src/anon/unit_0013ef70.cpp
 
-void func_002e0870(u32 a0, u32 a1, u32 a2, u32 a3) {
+void scale_float_sq(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     f32 f0 = 0.0f, f1 = 0.0f;
     f1 = *(f32*)((u32)r4 + (s32)(32));
@@ -2340,8 +2340,8 @@ f32 Ti__Cord__get_vertical_pos(void*, f32) asm("Ti__Cord__get_vertical_pos");
 void func_002e5010(void*, f32, f32) asm("func_002e5010");
 f32 fabsf(f32) asm("fabsf");
 f32 func_002dd250(void*, s32) asm("func_002dd250");
-f32 func_002dd280(void*, s32) asm("func_002dd280");
-void func_002e0870(O2e0898*, f32*, f32*, f32*) asm("func_002e0870");
+f32 get_float_indexed(void*, s32) asm("get_float_indexed");
+void scale_float_sq(O2e0898*, f32*, f32*, f32*) asm("scale_float_sq");
 /*TARGET 002e0898*/
 void func_002e0898(O2e0898* o, P2e0898* p, f32 x) asm("func_002e0898");
 void func_002e0898(O2e0898* o, P2e0898* p, f32 x)
@@ -2363,8 +2363,8 @@ void func_002e0898(O2e0898* o, P2e0898* p, f32 x)
             o->onGround = 0;
             o->top = func_002dd250(g, big) * 0.01f;
             f32 dist = o->top - o->base;
-            o->v0 = func_002dd280(g, big);
-            func_002e0870(o, &o->grav, &o->v0, &dist);
+            o->v0 = get_float_indexed(g, big);
+            scale_float_sq(o, &o->grav, &o->v0, &dist);
             o->vel = 0.0f;
             o->y = o->base;
             o->time = 0.0f;
@@ -2915,7 +2915,7 @@ struct NO269 {
 extern f32 D_00349e10 asm("D_00349e10");
 s32 Ti__MapPathOpt__get_course_count(u8*) asm("Ti__MapPathOpt__get_course_count");
 // obj_get_field8_by_vtable
-void func_001991a8(s32, s32) asm("func_001991a8");
+void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void Ti__MG_ALEscape__player_control_ok(NO269*, s32) asm("Ti__MG_ALEscape__player_control_ok");
 NM269 func_002e71a0(s32, u8, s32) asm("func_002e71a0");
 void wt269(NO269* a0, u32, u32, u32) asm("_Z26Ti__MG_ALEscape__post_execjjjj");
@@ -2929,7 +2929,7 @@ void wt269(NO269* a0, u32, u32, u32) {
     if ((f32)a0->info->frames + 1.0f <= a0->time) {
         a0->idx++;
         if (a0->idx >= Ti__MapPathOpt__get_course_count(a0->sub)) {  // obj_get_field8_by_vtable
-            func_001991a8(21, 0);
+            YS__SIGNAL__Call(21, 0);
             a0->idx = Ti__MapPathOpt__get_course_count(a0->sub) - 1;
             a0->time = (f32)a0->info->frames;
         } else {

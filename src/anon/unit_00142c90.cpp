@@ -43,7 +43,7 @@ extern u8 D_0034881d asm("D_0034881d");
 void* func_001063c0(s32 size, s32 heap) asm("func_001063c0");
 void kn__DrawParam__DrawParam(void*) asm("kn__DrawParam__DrawParam");
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
-void func_0011e260(s32, void*) asm("func_0011e260");
+void kn__ModelObj__setChunkList(s32, void*) asm("kn__ModelObj__setChunkList");
 void func_0011e880(s32, s32, s32, s32) asm("func_0011e880");
 void kn__ModelObj__setDefaultTexanm(s32, s32) asm("kn__ModelObj__setDefaultTexanm");
 void func_001415e8(void*, s32, u64) asm("func_001415e8");
@@ -64,7 +64,7 @@ s32 func_001492d8(void*) asm("func_001492d8");
 void dk__POLYGONSE__init(void) asm("dk__POLYGONSE__init");
 void func_00153678(s32, u64, s32) asm("func_00153678");
 void func_0015c500(void) asm("func_0015c500");
-void func_0015c6d0(s32) asm("func_0015c6d0");
+void dk__MapColor__setup(s32) asm("dk__MapColor__setup");
 void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) asm("dk__Octree__create");
 void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) {
     D_0034881c = flag;
@@ -86,7 +86,7 @@ void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) {
     m->handle = ((s32 (*)(W1677Res*, s32))m->res->vt->fn[9])(m->res, heap);
     if (tex) {
         m->tex = tex;
-        func_0011e260(m->handle, tex);
+        kn__ModelObj__setChunkList(m->handle, tex);
     }
     fmatrix_set_identity(work);
     kn__ModelObj__setDefaultTexanm(m->handle, 0);
@@ -123,7 +123,7 @@ void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) {
         D_00348814 = q;
     }
     func_0015c500();
-    if (func_001492d8(setup)) func_0015c6d0(func_001492d8(setup));
+    if (func_001492d8(setup)) dk__MapColor__setup(func_001492d8(setup));
     func_00153678(func_001492d0(setup), mask, heap);
 }
 }  // namespace n00142c90
@@ -268,13 +268,13 @@ void func_001431d0(void) { D_00348818[140] = 1; }
 // ---- 001431e8 from src/anon/tiny_wrappers_imp.cpp
 namespace n001431e8 {
 extern u32 D_00348800 asm("D_00348800");
-u32 func_001431e8(u32, u32, u32, u32) asm("_Z13func_001431e8jjjj");
-u32 func_00148528(u32, u32, u32, u32) asm("_Z13func_00148528jjjj");
-u32 func_001431e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001431e8jjjj");
-u32 func_001431e8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dk__Octree__showSky(u32, u32, u32, u32) asm("_Z19dk__Octree__showSkyjjjj");
+u32 dk__OctDrawFile__showSky(u32, u32, u32, u32) asm("_Z24dk__OctDrawFile__showSkyjjjj");
+u32 dk__Octree__showSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__Octree__showSkyjjjj");
+u32 dk__Octree__showSky(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r4 = D_00348800;
-    return func_00148528(r4, r5, r6, r7);
+    return dk__OctDrawFile__showSky(r4, r5, r6, r7);
 }
 }  // namespace n001431e8
 
@@ -307,12 +307,12 @@ u32 func_00143228(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00143248 from src/anon/tiny_wrappers_imp.cpp
 namespace n00143248 {
 extern u8 D_0034881d[] asm("D_0034881d");
-u32 func_001431e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001431e8jjjj");
+u32 dk__Octree__showSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__Octree__showSkyjjjj");
 u32 func_00143248(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00143248jjjj");
 u32 func_00143248(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     D_0034881d[0] = (u8)0u;
-    return func_001431e8(r4, r5, r6, r7);
+    return dk__Octree__showSky(r4, r5, r6, r7);
 }
 }  // namespace n00143248
 
@@ -972,7 +972,7 @@ extern u32 D_00348810 asm("D_00348810");
 extern u8  D_0034881f asm("D_0034881f");
 extern u32 D_00348820 asm("D_00348820");
 extern u32 D_00348830 asm("D_00348830");
-void func_00165f70(...) asm("func_00165f70");
+void dk__OctCollFile__selectOcclusionFrustum(...) asm("dk__OctCollFile__selectOcclusionFrustum");
 void func_00143f78(u32 a0, u32 a1) asm("_Z13func_00143f78jj");
 void func_00143f78(u32 a0, u32 a1) {
     D_00348820 = 0;
@@ -983,7 +983,7 @@ void func_00143f78(u32 a0, u32 a1) {
     if (D_0034881f == 0) {
         return;
     }
-    func_00165f70(p, a1, (u32)&D_00348830, (u32)&D_00348820, a0);
+    dk__OctCollFile__selectOcclusionFrustum(p, a1, (u32)&D_00348830, (u32)&D_00348820, a0);
 }
 }  // namespace n00143f78
 
@@ -1008,7 +1008,7 @@ s32 func_00143fc8(void* a, void* b) {
 namespace n00144060 {
 u8* kn__getCamera(s32) asm("kn__getCamera");
 void kn__Camera__getPosition(void*, void*) asm("kn__Camera__getPosition");
-void func_00165f70(void*, void*, void*, void*, void*) asm("func_00165f70");
+void dk__OctCollFile__selectOcclusionFrustum(void*, void*, void*, void*, void*) asm("dk__OctCollFile__selectOcclusionFrustum");
 extern u8* D_00348800 asm("D_00348800");
 extern u32 D_00348810 asm("D_00348810");
 extern u8 D_0034881f asm("D_0034881f");
@@ -1019,7 +1019,7 @@ void dk__Octree__buildOcclusionFrustum(void) {
     if (D_00348810 != 0 && D_0034881f != 0) {
         kn__Camera__getPosition(kn__getCamera(1), buf);                          
         u8* q = D_00348800;
-        func_00165f70((void*)D_00348810, buf, q + 624, q + 1904, q + 496);
+        dk__OctCollFile__selectOcclusionFrustum((void*)D_00348810, buf, q + 624, q + 1904, q + 496);
     }
 }
 }  // namespace n00144060

@@ -459,7 +459,7 @@ u32 func_00190908(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00190920 from src/anon/batch_w1817.cpp
 namespace n00190920 {
 void YS__TARGET__SetBeforePlayer(void*, void*) asm("YS__TARGET__SetBeforePlayer");
-void func_00190a80(void*, void*) asm("func_00190a80");
+void YS__TARGET__search_revenge(void*, void*) asm("YS__TARGET__search_revenge");
 void YS__TARGET__search_lockon(void*, void*) asm("YS__TARGET__search_lockon");
 void YS__TARGET__search_btlnpc(void*, void*, f32) asm("YS__TARGET__search_btlnpc");
 void YS__TARGET__search_auto_lockon(void*, void*, f32) asm("YS__TARGET__search_auto_lockon");
@@ -470,7 +470,7 @@ void wtarget_00190920(u8* self, u32 kind, u8* obj, u32 a3) asm("_Z16wtarget_0019
 void wtarget_00190920(u8* self, u32 kind, u8* obj, u32 a3) {
     switch (kind) {
     case 0: YS__TARGET__SetBeforePlayer(self, obj); break;
-    case 1: func_00190a80(self, obj); break;
+    case 1: YS__TARGET__search_revenge(self, obj); break;
     case 2: w920_set_obj(self, D_0034e948, 0); break;
     case 3: YS__TARGET__search_btlnpc(self, obj, 0.0f); break;
     case 4: YS__TARGET__search_lockon(self, obj); break;
@@ -513,8 +513,8 @@ s32 W1786_ctarget(W1786Ob2*) asm("_Z17YS__OBJ__is_existjjjj");
 void W1786_set_obj(W1786Tg*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 extern u8 D_01c60d10 asm("D_01c60d10");
 extern W1786Ob2* D_0034e948 asm("D_0034e948");
-void func_00190a80(W1786Tg* t, W1786Ob* o) asm("func_00190a80");
-void func_00190a80(W1786Tg* t, W1786Ob* o) {
+void YS__TARGET__search_revenge(W1786Tg* t, W1786Ob* o) asm("YS__TARGET__search_revenge");
+void YS__TARGET__search_revenge(W1786Tg* t, W1786Ob* o) {
     W1786Ob2* r = 0;
     u32 fl = o->f108;
     u32 m2 = fl & 0x800;

@@ -20,15 +20,15 @@ struct W3909Node { u8 pad[0x30]; W3909V v; u8 pad2[0x30]; u64 lo:34; u64 f:1; u6
 };
 void func_00144490(W3909Box*, f32, f32, f32, f32, f32, f32) asm("func_00144490");
 s32 dk__OctCollFile__collideWithWorld(void*, u16, W3909V*, W3909Box*, W3909V*, W3909Node*) asm("dk__OctCollFile__collideWithWorld");
-void func_00164578(void* ctx, W3909Node* n, W3909V* v, u16 k, s32* cnt, W3909V t, f32 r) asm("func_00164578");
-void func_00164578(void* ctx, W3909Node* n, W3909V* v, u16 k, s32* cnt, W3909V t, f32 r) {
+void dk__OctCollFile__collisionSphere(void* ctx, W3909Node* n, W3909V* v, u16 k, s32* cnt, W3909V t, f32 r) asm("dk__OctCollFile__collisionSphere");
+void dk__OctCollFile__collisionSphere(void* ctx, W3909Node* n, W3909V* v, u16 k, s32* cnt, W3909V t, f32 r) {
     W3909Box b;
     (*cnt)++;
     func_00144490(&b, v->x - r, v->y - r, v->z - r, v->x + r, v->y + r, v->z + r);
     s32 res = dk__OctCollFile__collideWithWorld(ctx, k, v, &b, &n->v, n);
     if (res != -1) {
         if (res == 0) { n->v = *v; bool x = n->f; n->setF(x); }
-        else { if (*cnt >= 6) return; *v = n->v; func_00164578(ctx, n, v, k, cnt, t, r); n->setF(1); }
+        else { if (*cnt >= 6) return; *v = n->v; dk__OctCollFile__collisionSphere(ctx, n, v, k, cnt, t, r); n->setF(1); }
     } else { n->v = t; n->setF(1); }
 }
 } // n00164578
@@ -105,7 +105,7 @@ void func_00141980(Obj*, u8*) asm("func_00141980");
 void func_00141c18(Obj*, s32, s32, s32, s32) asm("func_00141c18");
 void dk__OctCollFile__selectPolygon(Obj*, s32, V*, u16*, s32) asm("dk__OctCollFile__selectPolygon");
 s32 dk__OctCollFile__intersectLine(Obj*, Seg*, V*, u16*, s32) asm("dk__OctCollFile__intersectLine");
-void func_00164578(Obj*, Ent*, Sphere*, u16, s32*, V, f32) asm("func_00164578");
+void dk__OctCollFile__collisionSphere(Obj*, Ent*, Sphere*, u16, s32*, V, f32) asm("dk__OctCollFile__collisionSphere");
 s32 dk__OctCollFile__collisionSphere_2(Obj* o, Ent* e) asm("dk__OctCollFile__collisionSphere_2");
 s32 dk__OctCollFile__collisionSphere_2(Obj* o, Ent* e) {
     if (e->kind == 6) e->mode = 2;
@@ -152,7 +152,7 @@ s32 dk__OctCollFile__collisionSphere_2(Obj* o, Ent* e) {
         V prev(s.c);
         s.c += step;
         s32 c = 0;
-        func_00164578(o, e, &s, hit, &c, prev, rk);
+        dk__OctCollFile__collisionSphere(o, e, &s, hit, &c, prev, rk);
         s.c = e->v48;
     }
     if (!o->b209) e->v48 = o->m80 * e->v48;

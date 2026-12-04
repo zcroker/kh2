@@ -23,7 +23,7 @@
 namespace n001cefb0 {
 struct Msg1cefb0 { u16 f0; u16 id; };
 struct Obj1cefb0 { u8 pad[320]; u8 motion[16]; };
-u32 func_001cf0b0(Obj1cefb0*) asm("_Z13func_001cf0b0Ph");
+u32 float2608_negative(Obj1cefb0*) asm("_Z18float2608_negativePh");
 s32 YS__PLAYER__exec_reaction_command(Obj1cefb0*, Msg1cefb0*) asm("YS__PLAYER__exec_reaction_command");
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 s32 func_0017f5e0(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
@@ -33,9 +33,9 @@ s32 func_001cefb0(Obj1cefb0* o, Msg1cefb0* m)
 {
     s32 r = (s32)m;
     switch (m->id) {
-    case 401: if (func_001cf0b0(o)) { YS__MOTION__start_2(o->motion, 181, 0.0f, 0.0f); } else { YS__MOTION__start_2(o->motion, 184, 0.0f, 0.0f); } return func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0);
+    case 401: if (float2608_negative(o)) { YS__MOTION__start_2(o->motion, 181, 0.0f, 0.0f); } else { YS__MOTION__start_2(o->motion, 184, 0.0f, 0.0f); } return func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0);
     default: r = YS__PLAYER__exec_reaction_command(o, m); break;
-    case 402: if (func_001cf0b0(o)) { YS__MOTION__start_2(o->motion, 187, 0.0f, 0.0f); } else { YS__MOTION__start_2(o->motion, 188, 0.0f, 0.0f); } return func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0);
+    case 402: if (float2608_negative(o)) { YS__MOTION__start_2(o->motion, 187, 0.0f, 0.0f); } else { YS__MOTION__start_2(o->motion, 188, 0.0f, 0.0f); } return func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0);
     case 403: { f32 f = 0.0f; YS__MOTION__start_2(o->motion, 189, f, 0.0f); return func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0); }
     case 410: { f32 f = 0.0f; YS__MOTION__start_2(o->motion, 190, f, 0.0f); return func_0017f5e0(o->motion, 0, 0.0f, 0.0f, 0); }
     }
@@ -45,8 +45,8 @@ s32 func_001cefb0(Obj1cefb0* o, Msg1cefb0* m)
 
 // ---- 001cf0b0 from src/anon/tiny_auto80_queue.cpp
 namespace n001cf0b0 {
-u32 func_001cf0b0(u8* a0) asm("_Z13func_001cf0b0Ph");
-u32 func_001cf0b0(u8* a0) {
+u32 float2608_negative(u8* a0) asm("_Z18float2608_negativePh");
+u32 float2608_negative(u8* a0) {
     Ys1cfCommand* t7 = U1CF_PL(a0)->command;
     f32 f0 = 0.0f;
     f32 f1 = t7->field_a30[0];
@@ -209,14 +209,14 @@ namespace g001cf4f8 {
 void YS__PLAYER___OVR__dead(u8*) asm("YS__PLAYER___OVR__dead");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 extern u32 D_0034f240 asm("D_0034f240");
-void func_001991a8(s32, s32) asm("func_001991a8");
+void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void func_001af290(u8*, s32) asm("func_001af290");
 void func_001cf4f8(u8* p) asm("func_001cf4f8");
 void func_001cf4f8(u8* p) {
     YS__PLAYER___OVR__dead(p);
     YS__MOTION__start_2((u8*)&U1CF_PL(p)->motion, 30, 0.0f, 0.0f);
     if (!(D_0034f240 & 0x20000)) func_001af290(p, 0);
-    else func_001991a8(90, 0);
+    else YS__SIGNAL__Call(90, 0);
 }
 }  // namespace g001cf4f8
 

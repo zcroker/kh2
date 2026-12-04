@@ -95,7 +95,7 @@ struct Y_w1970 { u8 p[0xc]; Cf_w1970* c; };
 struct Sl_w1970 { void* p; u8 q[4]; f32 f; };
 Obj_w1970* pppCreatePObject(Mgr_w1970*, El_w1970*) asm("pppCreatePObject");
 void KeVu0CopyVecXYZ(void*, void*) asm("KeVu0CopyVecXYZ");
-void func_00222750(void*, V4_w1970*, V4_w1970*) asm("func_00222750");
+void vec3_dst_add(void*, V4_w1970*, V4_w1970*) asm("vec3_dst_add");
 void sceVu0SubVector(V4_w1970*, void*, V4_w1970*) asm("sceVu0SubVector");
 void sceVu0ScaleVector(f32, V4_w1970*, V4_w1970*) asm("sceVu0ScaleVector");
 void sceVu0CopyVector(V4_w1970*, void*) asm("sceVu0CopyVector");
@@ -123,7 +123,7 @@ void KeBornPtCmlp(s32 a, X_w1970* x, Y_w1970* y) {
             u8* p = getp_w1970(D_01d9e6e0_b, a, x);
             sceVu0ScaleVector(f * t, &c, &b);
             t -= 1.0f;
-            func_00222750(p, &m, &c);
+            vec3_dst_add(p, &m, &c);
         }
     }
     s->p = s3;

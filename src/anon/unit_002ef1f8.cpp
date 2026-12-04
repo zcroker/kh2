@@ -60,11 +60,11 @@ void menu__LayoutWidget__update(u8* p, void* a) {
     YI__LAYOUT__Control(p + 64, a);
 }
 
-void func_002ef618(void);
+void menu__ImageWidget__clearCache(void);
 
 void menu__LayoutWidget__draw(u8* t, Pos2ef340 a, Rgba2ef340 b) {
     YI__LAYOUT__Draw(t + 64);
-    func_002ef618();
+    menu__ImageWidget__clearCache();
 }
 
 struct ReqQueue2ef370 {
@@ -154,7 +154,7 @@ void seq_2ef5e0(SeqPlayer2ef370* s, s32 id) {
     s->queue.push(id);
 }
 
-void func_002ef618(void) {
+void menu__ImageWidget__clearCache(void) {
     D_00363898 = 0;
 }
 

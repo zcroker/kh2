@@ -17,7 +17,7 @@
 
 // 00148c50 (was src/anon/batch_w3872.cpp)
 namespace n00148c50 {
-// func_00148c50: recursive tree query. Collects the triangles of a node whose group is k, k+1 or k-1
+// dk__OctDrawFile__selectShadowGroup: recursive tree query. Collects the triangles of a node whose group is k, k+1 or k-1
 // and that pass both box tests into list[], then recurses into children that pass the box test.
 //
 // Partial inline asm (w3872, logged in asm_review.tsv). Strict-aliasing sched2 analysis: the original
@@ -37,8 +37,8 @@ struct Tree83 {
 s32 dk__Aabbox__intersectInBox(Box83*, void*) asm("dk__Aabbox__intersectInBox");
 s32 func_00146730(Sys83*, Box83*) asm("func_00146730");
 /*TARGET 00148c50*/
-void func_00148c50(Tree83* t, s32 node, void* q, s32* cnt, s32 k, void* x) asm("func_00148c50");
-void func_00148c50(Tree83* t, s32 node, void* q, s32* cnt, s32 k, void* x) {
+void dk__OctDrawFile__selectShadowGroup(Tree83* t, s32 node, void* q, s32* cnt, s32 k, void* x) asm("dk__OctDrawFile__selectShadowGroup");
+void dk__OctDrawFile__selectShadowGroup(Tree83* t, s32 node, void* q, s32* cnt, s32 k, void* x) {
     void* xin;
     void* xx;
     s32 kp = k + 1;
@@ -72,7 +72,7 @@ void func_00148c50(Tree83* t, s32 node, void* q, s32* cnt, s32 k, void* x) {
     for (j = 0; j < 8; j++) {
         s32 c = n->child[j];
         if (c == -1) break;
-        if (dk__Aabbox__intersectInBox(&t->nodes[c].box, q) == 1) func_00148c50(t, c, q, cnt, k, xx);
+        if (dk__Aabbox__intersectInBox(&t->nodes[c].box, q) == 1) dk__OctDrawFile__selectShadowGroup(t, c, q, cnt, k, xx);
     }
 }
 }  // namespace n00148c50
@@ -81,14 +81,14 @@ void func_00148c50(Tree83* t, s32 node, void* q, s32* cnt, s32 k, void* x) {
 namespace n00148e40 {
 static inline u8* NextK(u8* n, u8* c) { if (!c) return *(u8**)(n + 240); return *(u8**)(c + 236); }
 /*TARGET 00148e40*/
-void func_00148e40(u32 ctx, u8* n, u8** out, s32* cnt) asm("func_00148e40");
-void func_00148e40(u32 ctx, u8* n, u8** out, s32* cnt)
+void dk__OctDrawFile__drawShadowObject(u32 ctx, u8* n, u8** out, s32* cnt) asm("dk__OctDrawFile__drawShadowObject");
+void dk__OctDrawFile__drawShadowObject(u32 ctx, u8* n, u8** out, s32* cnt)
 {
     u32 f = *(u32*)(n + 248);
     u32 a = f & 8;
     if (a || (f & 0x40)) out[(*cnt)++] = n;
     u8* c = 0;
-    while ((c = NextK(n, c))) func_00148e40(ctx, c, out, cnt);
+    while ((c = NextK(n, c))) dk__OctDrawFile__drawShadowObject(ctx, c, out, cnt);
 }
 }  // namespace n00148e40
 

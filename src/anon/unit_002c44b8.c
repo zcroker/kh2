@@ -19,7 +19,7 @@ extern u8 D_003755f0[];
 extern u8 D_00375598[];
 extern s32 D_0037558c;
 extern s32 D_00375590;
-void func_002c4390(void);
+void dk__mitem_draw(void);
 void* Tz__Select__Alloc(s32);
 void func_002889f0(void*, s32, s32);
 s32 YS__LANDING__GetSqd(void);
@@ -58,8 +58,8 @@ void func_001395f8(u8*);
 void func_00139620(u8*);
 void Tz__ScrollBar__Create(u8*, s32, s32, s32, u8*, s32, s32, u8*, s32);
 void func_00138c10(u8*, s32);
-s32 func_002c2598(s32, s32);
-u8 func_002c2688(s32, s32);
+s32 landing_nth_entry_name(s32, s32);
+u8 landing_nth_entry_flag(s32, s32);
 void dk__Sprite__create(u8*, s32, s32, s32, s32, s32);
 
 
@@ -256,10 +256,10 @@ done:
         func_001395f8(v);
         func_00139620(v);
         func_00138c68(v, 0, i * func_0023aa98(v + 24));
-        *(s32*)(v + 408) = func_002c2598(p->f8236, i);
-        *(void (**)(void))(v + 436) = func_002c4390;
+        *(s32*)(v + 408) = landing_nth_entry_name(p->f8236, i);
+        *(void (**)(void))(v + 436) = dk__mitem_draw;
         Tz__Select__Set(lst, v, i, D_003755e0, D_003755e8);
-        s32 tex = func_002c2688(p->f8236, i) ? D_0037558c : D_00375590;
+        s32 tex = landing_nth_entry_flag(p->f8236, i) ? D_0037558c : D_00375590;
         u8* b = p->btns[i].pad;
         dk__Sprite__create(b, 30038, res, p->f13644, tex, 0);
         *(u8**)(b + 396) = v;

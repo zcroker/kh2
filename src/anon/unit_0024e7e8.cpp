@@ -199,7 +199,7 @@ extern u8* D_0035ee04 asm("D_0035ee04");
 extern void* D_0035ee08 asm("D_0035ee08");
 extern void* D_0035ee10 asm("D_0035ee10");
 void func_0024eb50(void) asm("func_0024eb50");
-void func_0024f2d0(void) asm("func_0024f2d0");
+void refresh_global_record(void) asm("refresh_global_record");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
 s32 Select_isCreated(u8*) asm("_ZN2Tz6Select9isCreatedEz");
 /*TARGET 0024ebc0*/
@@ -213,7 +213,7 @@ s32 Tz__TTMY__Control(void) {
     if (func_00287db0()) {
         if (!Select_isCreated(D_0035ee04) && !func_00139d78(D_0035ee08) && !func_00139d78(D_0035ee10)) {
             func_0024eb50();
-            func_0024f2d0();
+            refresh_global_record();
             MENU__pauseExit();
             return 1;
         }
@@ -318,7 +318,7 @@ void Tz__TTMY__CloseHelpWin(void) asm("Tz__TTMY__CloseHelpWin");
 void func_0024f1a0(void) asm("func_0024f1a0");
 void record408_alloc_init(s32) asm("record408_alloc_init");
 // record408_alloc_init
-void func_0024f2d0(void) asm("func_0024f2d0");
+void refresh_global_record(void) asm("refresh_global_record");
 s32 func_002891e8(u8*) asm("func_002891e8");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 Tz__MenuCursor__isExist(s32) asm("Tz__MenuCursor__isExist");
@@ -350,7 +350,7 @@ void Tz__TTMY__Draw(void) {
         record408_alloc_init(0);  // record408_alloc_init
     } else {
         s32 r;
-        func_0024f2d0();
+        refresh_global_record();
         r = func_002891e8(D_0035ee04);
         if (func_00139d78(D_0035ee08) && func_00287cd0() == 1 && Tz__MenuCursor__isExist(0) == 0) {
             Tz__MenuCursor__Create(0, 2, 2, D_0035ee08, 4, 4);
@@ -393,14 +393,14 @@ s32 func_00139d78(void*) asm("func_00139d78");
 
 extern void* D_0035ee0c asm("D_0035ee0c");
 extern u32 D_003723a0[] asm("D_003723a0");
-void func_0023f5b8(void*, u32, s32) asm("func_0023f5b8");
+void Tz__LayMsg__setMsg_2(void*, u32, s32) asm("Tz__LayMsg__setMsg_2");
 /*TARGET 0024eff8*/
 void func_0024eff8(s32 i) asm("func_0024eff8");
 void func_0024eff8(s32 i) {
     if (!D_0035ee0c) return;
     if (!func_00139d78(D_0035ee0c)) return;
     u32 v = D_003723a0[i];
-    func_0023f5b8(D_0035ee0c, v, 0);
+    Tz__LayMsg__setMsg_2(D_0035ee0c, v, 0);
 }
 }  // namespace n0024eff8
 
@@ -505,8 +505,8 @@ extern u32 D_0035ee10 asm("D_0035ee10");
 
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
 /*TARGET 0024f2d0*/
-void func_0024f2d0() asm("_Z13func_0024f2d0v");
-void func_0024f2d0() {
+void refresh_global_record() asm("_Z21refresh_global_recordv");
+void refresh_global_record() {
     u32 s0 = D_0035ee10;
     if (s0 != 0) {
         u32 v0 = func_00139d78(s0);

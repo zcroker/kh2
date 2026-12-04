@@ -569,12 +569,12 @@ namespace n00284ea8 {
 struct VObj { void (**vt)(...); };
 typedef void (*VFn)(void*, void*);
 extern u32 D_0035f2c0 asm("D_0035f2c0");
-void func_002bd7d8(void) asm("func_002bd7d8");
+void global_cleanup(void) asm("global_cleanup");
 VObj* func_00103580(void) asm("func_00103580");
 /*TARGET 00284ea8*/
 void Tz__Ending__SoundBufferFree(void) asm("Tz__Ending__SoundBufferFree");
 void Tz__Ending__SoundBufferFree(void) {
-    func_002bd7d8();
+    global_cleanup();
     VObj* o = func_00103580();
     ((VFn)o->vt[1])(o, (void*)D_0035f2c0);
     D_0035f2c0 = 0;

@@ -254,13 +254,13 @@ static inline void vsub(W78Vec* d, const W78Vec* a, const W78Vec* b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 static inline W78Vec operator-(const W78Vec& a, const W78Vec& b) { W78Vec r; vsub(&r, &a, &b); return r; }
-s32 func_001a9780(u32) asm("func_001a9780");
+s32 get_flag_bit0(u32) asm("get_flag_bit0");
 u8* func_001a97b8(u32, s32) asm("func_001a97b8");
 u8* bar_find_nth(u8*, s32, s32) asm("bar_find_nth");
 u32 YS__OBJDATA__get_kna(u8* o, s32 a, s32 b) asm("YS__OBJDATA__get_kna");
 u32 YS__OBJDATA__get_kna(u8* o, s32 a, s32 b) {
     u8* r = 0;
-    if (func_001a9780(*(u32*)(o + 20))) {
+    if (get_flag_bit0(*(u32*)(o + 20))) {
         a *= 4;
         if (b >= 0) r = func_001a97b8(*(u32*)(o + 20), a + b);
         if (!r) {
@@ -353,9 +353,9 @@ u32 func_001a9758(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001a9780 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001a9780 {
-u32 func_001a9780(u32, u32, u32, u32) asm("func_001a9780");
-u32 func_001a9780(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a9780");
-u32 func_001a9780(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 get_flag_bit0(u32, u32, u32, u32) asm("get_flag_bit0");
+u32 get_flag_bit0(u32 a0, u32 a1, u32 a2, u32 a3) asm("get_flag_bit0");
+u32 get_flag_bit0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r2 = 0u;
     if (r4 != 0u) {
@@ -615,7 +615,7 @@ struct Win1a9c20 {
     u8 pad3[16];
     f32 charW;
 };
-void func_00192818(u8*, s32, Style1a9c20*, Out1a9c20*) asm("func_00192818");
+void YS__MESSAGE___get_page_size(u8*, s32, Style1a9c20*, Out1a9c20*) asm("YS__MESSAGE___get_page_size");
 s32 YS__MESSAGE__is_control_code(u8*, s32) asm("YS__MESSAGE__is_control_code");
 u8* YS__MESSAGE__each(u8*) asm("YS__MESSAGE__each");
 s32 func_001aa310(Win1a9c20*, Ctx1a9c20*, s32) asm("func_001aa310");
@@ -623,7 +623,7 @@ void YS__MESSAGE__STYLE__reset(Style1a9c20*) asm("YS__MESSAGE__STYLE__reset");
 s32* w1a9c20_FontStyleGet(s32, s32) asm("_ZN2YS9FONTSTYLE3GetEii");
 s32 YS__MESSAGEDRAW__AlignDrawPos(Win1a9c20*, s32) asm("YS__MESSAGEDRAW__AlignDrawPos");
 s32 YS__MESSAGE__get_max_size(Ctx1a9c20*, s32, u32, s32, s32) asm("YS__MESSAGE__get_max_size");
-s32 func_001aae90(s32) asm("func_001aae90");
+s32 get_byte_from_global(s32) asm("get_byte_from_global");
 s32 YS__MESSAGE__get_short(u8*, s32) asm("YS__MESSAGE__get_short");
 s32 func_00192450(u8*, s32) asm("func_00192450");
 f32 YS__MESSAGE__STYLE__get_h_scale(Style1a9c20*) asm("YS__MESSAGE__STYLE__get_h_scale");
@@ -636,7 +636,7 @@ u8* YS__MESSAGEDRAW__draw_line(Win1a9c20* w, Ctx1a9c20* c, u8* p)
     Style1a9c20 st = c->style;
     out.a = 0;
     out.lines = 0;
-    func_00192818(p, w->msg, &st, &out);
+    YS__MESSAGE___get_page_size(p, w->msg, &st, &out);
     s32 x = c->x;
     u32 y = c->y += out.lines * 16;
     while (p) {
@@ -666,7 +666,7 @@ u8* YS__MESSAGEDRAW__draw_line(Win1a9c20* w, Ctx1a9c20* c, u8* p)
             case 9: {
                 s32 ch = p[1];
                 if (!c->font->IsRuby() && YS__MESSAGE__get_max_size(c, x, y, c->color, ch)) c->lines++;
-                x += func_001aae90(ch) * 16;
+                x += get_byte_from_global(ch) * 16;
                 c->width -= w->charW;
                 break;
             }
@@ -844,7 +844,7 @@ void func_00192940(W1962Cmd*, u32, W1962S24, W1962S8*) asm("func_00192940");
 s32 YS__MESSAGE__is_control_code(W1962Cmd*, s32) asm("YS__MESSAGE__is_control_code");
 W1962Cmd* YS__MESSAGE__each(W1962Cmd*) asm("YS__MESSAGE__each");
 s32 YS__MESSAGE__get_short(W1962Cmd*, s32) asm("YS__MESSAGE__get_short");
-void func_001991a8(s32, s32) asm("func_001991a8");
+void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void wt_001aa388(W1962Ob2* o, W1962Cmd* c, u32, u32) asm("_Z25YS__MESSAGEDRAW__set_pagejjjj");
 void wt_001aa388(W1962Ob2* o, W1962Cmd* c, u32, u32) {
     W1962Cmd* p = c;
@@ -865,7 +865,7 @@ void wt_001aa388(W1962Ob2* o, W1962Cmd* c, u32, u32) {
                 if (o->tg) ((W1962TF3)o->tg->vt[10])(o->tg, p->a, p->b, p->c);
                 break;
             case 18:
-                func_001991a8(YS__MESSAGE__get_short(p, 1), 0);
+                YS__SIGNAL__Call(YS__MESSAGE__get_short(p, 1), 0);
                 break;
             case 19: {
                 W1962Tgt* t = o->tg;

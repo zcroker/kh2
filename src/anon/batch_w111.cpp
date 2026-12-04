@@ -100,10 +100,10 @@ extern "C" {
 void func_00124828(Dst12*);
 void* func_00124c48(Src12Sub*, s32);
 void memcpy(void*, void*, s32);
-Dst12* func_00127a88(Src12* o, Heap12* heap) asm("_Z13func_00127a88Pv");
+Dst12* kn__Motion__duplicateMotionContext(Src12* o, Heap12* heap) asm("_Z34kn__Motion__duplicateMotionContextPv");
 typedef s32 (*CountFn12)(Src12Sub*);
 typedef s32 (*SubFn12)(Src12Sub*, Src12*, Heap12*);
-Dst12* func_00127a88(Src12* o, Heap12* heap);  // 0x00127a88: definition moved into src/anon/unit_00127a88.cpp
+Dst12* kn__Motion__duplicateMotionContext(Src12* o, Heap12* heap);  // 0x00127a88: definition moved into src/anon/unit_00127a88.cpp
 }
 
 struct Node14 { s16 child[8]; u8 box[24]; s16 first; s16 end; u8 pad[4]; };
@@ -111,7 +111,7 @@ struct Item14 { u8 on; u8 pad[3]; u8 box[24]; };
 struct Tree14 { u8 pad[4]; Node14* nodes; Item14* items; u8 pad2[484]; u8 view[1]; };
 extern "C" {
 s32 func_00146730(void*, void*);
-void func_00146390(Tree14*, s32, void*);
+void dk__OctDrawFile__collectVisibleNodes(Tree14*, s32, void*);
 s32 dk__OctDrawFile__occlusionCulling(Tree14*, void*);
 void array_push_short(Tree14*, void*, s16);
 void func_00146128(Tree14*, void*, s16);
@@ -213,7 +213,7 @@ extern "C" {
 void YS__PARTRAM__PARTRAM(E18a*);
 void func_00189170(E18b*);
 void YS__MEMBER__MEMBER(E18c*);  // obj_set_header_bytes
-void func_00319d30(void*);
+void zero_4_words(void*);
 void YS__BATTLE_REPORT__BATTLE_REPORT(void*);
 // Initialises the owner object: constructs its element arrays and clears the tables.
 void func_00188e08(Obj18* o);  // 0x00188e08: definition moved into src/anon/unit_00188848.cpp

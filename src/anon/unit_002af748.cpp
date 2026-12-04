@@ -29,7 +29,7 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_00287c10(void) asm("func_00287c10");
 s32 func_00276368(void) asm("func_00276368");
 s32 func_0028acc8_f748(void* s) asm("func_0028acc8");
-s32 func_00276888(void) asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32 a) asm("func_00287f90");
 void func_002aecf0(s32 a) asm("func_002aecf0");
 void func_00287c30(void) asm("func_00287c30");
@@ -74,7 +74,7 @@ void Tz__JmPuzzle__CtrlSel(void) {
     func_00287bc0();
     if (st == 2) {
         s32 next = func_00287c10();
-        if (func_00276368() || func_0028acc8_f748(D_0035f200) || func_00276888()) {
+        if (func_00276368() || func_0028acc8_f748(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (cur == -1) return;
             func_00287f90(0);
             func_002aecf0(next != 29);
@@ -245,7 +245,7 @@ s32 func_00276368() asm("func_00276368");
 s32 state_is_150() asm("state_is_150");
 s32 func_002765e8(s32, s32, s32) asm("func_002765e8");
 s32 func_00276608(s32) asm("func_00276608");
-s32 func_00276888() asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl() asm("Tz__Jiminy__isExistSeqTbl");
 s32 Tz__Jiminy__FadeOutHelp() asm("Tz__Jiminy__FadeOutHelp");
 s32 func_00287bc0() asm("func_00287bc0");
 s32 func_00287bd0(s32, s32) asm("func_00287bd0");
@@ -287,7 +287,7 @@ void Tz__JmPuzzle__CtrlGame(void) {
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || func_002b2220() || func_00276888()) {
+        if (func_00276368() || func_002b2220() || Tz__Jiminy__isExistSeqTbl()) {
             if (f) {
                 func_00287f90(0);
                 func_002aecf0(1);

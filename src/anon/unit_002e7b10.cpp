@@ -868,11 +868,11 @@ u32 func_002e86c0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002e86f0 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002e86f0 {
-u32 func_00194468(u32, u32, u32, u32) asm("_Z13func_00194468jjjj");
+u32 YS__OBJ__show_shadow(u32, u32, u32, u32) asm("_Z20YS__OBJ__show_shadowjjjj");
 /*TARGET 002e86f0*/
 u32 func_002e86f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e86f0jjjj");
 u32 func_002e86f0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00194468(((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 0u)))) + 4u))), a1, a2, a3);
+    return YS__OBJ__show_shadow(((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 0u)))) + 4u))), a1, a2, a3);
 }
 }  // namespace n002e86f0
 

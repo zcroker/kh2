@@ -12,7 +12,7 @@ struct YsObj;
 // Object at YsObj.info (0x008).
 struct YsObjInfo {
     u8 pad_0x0[0x48];
-    u16 flags_48;          // 0x48 bit 3 tested by func_0019c158
+    u16 flags_48;          // 0x48 bit 3 tested by YS__OBJ__is_entry_fly
 };
 YS_OBJ_CHECK(YsObjInfo, flags_48, 0x48);
 
@@ -95,7 +95,7 @@ struct YsLockon {
     u32 target[5];         // 0x04 YS::TARGET record (target[0] is the object)
     u32 mark;              // 0x18 dk::LockOn handle
     u32 field_1c;          // 0x1c (LOCKONLayout.lock_value)
-    u32 libra;             // 0x20 handle freed by func_0019cbe8
+    u32 libra;             // 0x20 handle freed by lockon_release_libra
     u32 field_24;          // 0x24
     YsObj* player;         // 0x28
     u32 field_2c;          // 0x2c

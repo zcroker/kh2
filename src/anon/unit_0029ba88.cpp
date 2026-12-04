@@ -39,7 +39,7 @@ s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_00276368(void) asm("func_00276368");
 s32 func_0028acc8_ba88(void* s) asm("func_0028acc8");
-s32 func_00276888(void) asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32 a) asm("func_00287f90");
 s32 func_00287c10(void) asm("func_00287c10");
 void Tz__JmDic__LeaveAll(s32 m) asm("Tz__JmDic__LeaveAll");
@@ -67,7 +67,7 @@ s32 func_00287df0_ba88(s32 a, s32 b, s32 c, void (*d)(void), s32 e) asm("Tz__Men
 s32 func_00242848(s32 a) asm("func_00242848");
 void Tz__SelHist__FadeOut(s32 a) asm("Tz__SelHist__FadeOut");
 // record884_refresh_by_index
-void func_0029aa30(void) asm("func_0029aa30");
+void Tz__JmDic__FadeOutAll(void) asm("Tz__JmDic__FadeOutAll");
 void Tz__Jiminy__FadeOutHelp(void) asm("Tz__Jiminy__FadeOutHelp");
 s32 func_002891e8_ba88(void* s) asm("func_002891e8");
 s32 func_0028b038(void* s) asm("func_0028b038");
@@ -88,7 +88,7 @@ void Tz__JmDic__CtrlCharaSel(void) {
     s32 st = func_00287cd0();
     s32 mode = func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || func_0028acc8_ba88(D_0035f200) || func_00276888()) {
+        if (func_00276368() || func_0028acc8_ba88(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (cur == -1) return;
             func_00287f90(0);
             Tz__JmDic__LeaveAll(func_00287c10());
@@ -134,7 +134,7 @@ void Tz__JmDic__CtrlCharaSel(void) {
                 Tz__SelHist__FadeOut(0);  // record884_refresh_by_index
                 next = 13;
             }
-            func_0029aa30();
+            Tz__JmDic__FadeOutAll();
             Tz__Jiminy__FadeOutHelp();
             Tz__Jiminy__SetParentSeqNum(1, 1);
             func_00287c00(next);
@@ -148,7 +148,7 @@ void Tz__JmDic__CtrlCharaSel(void) {
         default: {
             if (mode == 15) next = 16;
             else next = mode == 18 ? 19 : 22;
-            func_0029aa30();
+            Tz__JmDic__FadeOutAll();
             Tz__Jiminy__FadeOutHelp();
             s32 a = func_002891e8_ba88(D_0035f200);
             func_002765e8(15, a, func_0028b038(D_0035f200));
@@ -299,7 +299,7 @@ void Tz__JmDic__CreateCharaObj(s32) asm("Tz__JmDic__CreateCharaObj");
 s32 func_00287c10(void) asm("func_00287c10");
 s32 func_00276368(void) asm("func_00276368");
 s32 func_0028acc8(void *) asm("func_0028acc8");
-s32 func_00276888(void) asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 s32 func_0029ad40(void) asm("func_0029ad40");
 s32 func_00292630(void) asm("func_00292630");
 void Tz__JmDic__CrearCharaObj(void) asm("Tz__JmDic__CrearCharaObj");
@@ -330,7 +330,7 @@ s32 func_00242848(s32) asm("func_00242848");
 void Tz__JmDic__SelCheck(void) asm("Tz__JmDic__SelCheck");
 void func_00287da0(void) asm("func_00287da0");
 void Tz__JmDic__MovePage(s32) asm("Tz__JmDic__MovePage");
-void func_0029aa30(void) asm("func_0029aa30");
+void Tz__JmDic__FadeOutAll(void) asm("Tz__JmDic__FadeOutAll");
 void func_00287c00(s32) asm("func_00287c00");
 void func_00287cc0(s32) asm("func_00287cc0");
 void func_0029e258(s32) asm("func_0029e258");
@@ -373,7 +373,7 @@ void Tz__JmDic__CtrlCharaInfo(void)
     else
     {
       busy = 0;
-      if (((func_00276368() || func_0028acc8(D_0035f200)) || func_00276888()) || func_0029ad40())
+      if (((func_00276368() || func_0028acc8(D_0035f200)) || Tz__Jiminy__isExistSeqTbl()) || func_0029ad40())
       {
         busy = 1;
       }
@@ -476,7 +476,7 @@ void Tz__JmDic__CtrlCharaInfo(void)
 
       case -10:
         Tz__JmDic__MovePage(r);
-        func_0029aa30();
+        Tz__JmDic__FadeOutAll();
         Tz__Jiminy__SetParentSeqNum(r != (-10), 1);
         func_00287c00(func_00287bc0());
         func_00287cc0(2);
@@ -500,7 +500,7 @@ void Tz__JmDic__CtrlCharaInfo(void)
       {
         k = (st == 19) ? (18) : (21);
       }
-        func_0029aa30();
+        Tz__JmDic__FadeOutAll();
         Tz__Jiminy__FadeOutHelp();
         Tz__Jiminy__SetParentSeqNum(1, 1);
         func_00287c00(k);

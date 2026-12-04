@@ -183,7 +183,7 @@ void func_0028af18(void*, u32) asm("func_0028af18");
 void func_002713c8(void) asm("func_002713c8");
 void func_00272ae0(void) asm("func_00272ae0");
 void Tz__CmCustom__UpdateCustomList(void) asm("Tz__CmCustom__UpdateCustomList");
-s32 func_00283ab8(s32) asm("func_00283ab8");
+s32 Tz__CmTutorial__isDrawType(s32) asm("Tz__CmTutorial__isDrawType");
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
 void func_00287cc0(s32) asm("func_00287cc0");
 /*TARGET 0026f388*/
@@ -286,7 +286,7 @@ u8* ra0; asm volatile("move %0,%1" : "=r"(ra0) : "r"(box));
     func_002713c8();
     func_00272ae0();
     Tz__CmCustom__UpdateCustomList();
-    if ((k == 2 && func_00283ab8(0)) || (k == 1 && func_00283ab8(1))) {
+    if ((k == 2 && Tz__CmTutorial__isDrawType(0)) || (k == 1 && Tz__CmTutorial__isDrawType(1))) {
         h = 0xcbdd;
         { register u32 f asm("$2") = func_0028af88(D_0035f01c) | 0x400; asm("" : "+r"(f)); func_0028af18(D_0035f01c, f); }
     }
@@ -619,7 +619,7 @@ void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
 void set_field28_half(s32, s32) asm("set_field28_half");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 void Tz__CmCustom__SetIndiCustomDefaultPos(void) asm("Tz__CmCustom__SetIndiCustomDefaultPos");
-s32 func_00283ab8(s32) asm("func_00283ab8");
+s32 Tz__CmTutorial__isDrawType(s32) asm("Tz__CmTutorial__isDrawType");
 s32 func_0028af88(s32) asm("func_0028af88");
 void func_0028af18(s32, s32) asm("func_0028af18");
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
@@ -721,7 +721,7 @@ void Tz__CmCustom__SetupCustom(void) {
     set_field28_half(D_0035f01c, n);
     if (!big) Tz__Select__SetSelectMax(D_0035f01c, cnt);
     Tz__CmCustom__SetIndiCustomDefaultPos();
-    if ((t == 2 && func_00283ab8(0)) || (t == 1 && func_00283ab8(1))) {
+    if ((t == 2 && Tz__CmTutorial__isDrawType(0)) || (t == 1 && Tz__CmTutorial__isDrawType(1))) {
         func_0028af18(D_0035f01c, func_0028af88(D_0035f01c) | 0x400);
         Tz__CmTop__CreatePadHelp(0xcbdd, -1, -1);
     }

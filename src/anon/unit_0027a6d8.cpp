@@ -928,7 +928,7 @@ void Tz__CmAbility__UpdateGauge(s32) asm("Tz__CmAbility__UpdateGauge");
 u32 func_0028af88(s32) asm("func_0028af88");
 s32 func_0028b040(s32) asm("func_0028b040");
 extern E27bb* D_0035f230 asm("D_0035f230");
-s32 func_00283ab8(s32) asm("func_00283ab8");
+s32 Tz__CmTutorial__isDrawType(s32) asm("Tz__CmTutorial__isDrawType");
 s32 Tz__CmTop__isEnableSelector(s32) asm("Tz__CmTop__isEnableSelector");
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
 void func_0028af18(s32, u32) asm("func_0028af18");
@@ -955,7 +955,7 @@ void Tz__CmAbility__DrawUpdate(s32 a0, s32 a1) {
             else f |= 0x200;
         }
         id = -1;
-        if (func_00283ab8(2)) {
+        if (Tz__CmTutorial__isDrawType(2)) {
             f |= 0x400;
             id = 0xcbdd;
         } else {
@@ -1040,8 +1040,8 @@ struct Ent8 { u8 _0[2]; s8 flag; u8 _3[2]; s8 lim; u8 _6[2]; };
 struct Hdr8 { s16 _0; s16 a; s16 b; u8 _6[6]; Ent8 e[1]; };
 extern Hdr8* D_0035f230 asm("D_0035f230");
 /*TARGET 0027bf20*/
-s32 func_0027bf20(s32 i) asm("func_0027bf20");
-s32 func_0027bf20(s32 i) {
+s32 ability_entry_selectable(s32 i) asm("ability_entry_selectable");
+s32 ability_entry_selectable(s32 i) {
     Hdr8* h = D_0035f230;
     s32 d = h->a - h->b;
     if (d < 0) d = 0;
@@ -1228,7 +1228,7 @@ extern u8* D_0035f230 asm("D_0035f230");
 u32 func_0028b040(u32) asm("func_0028b040");
 u32 func_002570a0(u32) asm("func_002570a0");
 void func_0027aed8(u32, s32*, s32*) asm("func_0027aed8");
-s32 func_0027bf20(u32) asm("func_0027bf20");
+s32 ability_entry_selectable(u32) asm("ability_entry_selectable");
 /*TARGET 0027c3e0*/
 s32 Tz__CmAbility__SelCheck(s32 id) asm("Tz__CmAbility__SelCheck");
 s32 Tz__CmAbility__SelCheck(s32 id) {
@@ -1240,14 +1240,14 @@ s32 Tz__CmAbility__SelCheck(s32 id) {
     s32 a;
     func_0027aed8(func_002570a0(15), &a, &b);
     if (id == -7) return 1;
-    if (id == -6) return func_0027bf20(h);
+    if (id == -6) return ability_entry_selectable(h);
     if ((u32)(id + 11) < 2) {
         s32 r = 0;
         if (*(s8*)(D_0035f230 + 6) >= 2) r = 1;
         return r;
     }
     if (id == -5) return 1;
-    if (*(s8*)(D_0035f230 + id * 8 + 17) != 0 && a == 0) return func_0027bf20(h);
+    if (*(s8*)(D_0035f230 + id * 8 + 17) != 0 && a == 0) return ability_entry_selectable(h);
     return 0;
 }
 }  // namespace n0027c3e0

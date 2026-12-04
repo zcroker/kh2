@@ -28,7 +28,7 @@ void sa__MUSICAL_CLEAR__destroy(u8* p) {
     }
 }
 
-void func_00228518(void) {
+void sa__MUSICAL_CLEAR__startClear(void) {
     u8* h = *(u8**)(*(u8**)(D_00340000 + 32640) + 20);
     u8* o = (**(AllocFn**)h)(h, 408, 0);
     *(u32*)(o + 12) = 0;
@@ -39,7 +39,7 @@ void func_00228518(void) {
     func_002251c8(12020);
 }
 
-void func_00228590(void) {
+void sa__MUSICAL_CLEAR__startFailed(void) {
     u8* h = *(u8**)(*(u8**)(D_00340000 + 32640) + 20);
     u8* o = (**(AllocFn**)h)(h, 408, 0);
     *(u8**)o = D_00347f98;

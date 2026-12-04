@@ -31,11 +31,11 @@ u8* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void func_00170950(u32);
 u8* bsearch(u32, u8*, u32, u32, void (*)(void));  // bsearch
 u32 func_001db610(u32, s32 (*)(void*, LibrettoSlot*), LibrettoSlot*);
-void func_00102470(f32, s32);
-s32 func_001991a8(s32, s32);
+void TASK__sleep_2(f32, s32);
+s32 YS__SIGNAL__Call(s32, s32);
 s32 func_0014aba8(void);
 void func_0014aa58(s32, s32, s32);
-void func_0014aa80(s32, s32, s32);
+void dk__Fade__fadeIn(s32, s32, s32);
 }
 extern u8 D_0032bae0;           // language
 extern const char* D_003511c4;  // libretto file name format
@@ -114,10 +114,10 @@ s32 YS__LIBRETTO__CodeParser(LibrettoCmd* c, LibrettoSlot* x) {
     s32 t;
     switch (c->type) {
     case 2:
-        func_00102470(c->v.f, x->id);
+        TASK__sleep_2(c->v.f, x->id);
         return 1;
     case 3:
-        func_001991a8(c->v.i, 0);
+        YS__SIGNAL__Call(c->v.i, 0);
         return 1;
     case 4:
         return 0;
@@ -127,7 +127,7 @@ s32 YS__LIBRETTO__CodeParser(LibrettoCmd* c, LibrettoSlot* x) {
         return 1;
     case 6:
         t = (s32)(c->v.f * 0.5f);
-        func_0014aa80(func_0014aba8(), t, 0);
+        dk__Fade__fadeIn(func_0014aba8(), t, 0);
         return 1;
     case 7:
         t = (s32)(c->v.f * 0.5f);
@@ -135,7 +135,7 @@ s32 YS__LIBRETTO__CodeParser(LibrettoCmd* c, LibrettoSlot* x) {
         return 1;
     case 8:
         t = (s32)(c->v.f * 0.5f);
-        func_0014aa80(func_0014aba8(), t, 1);
+        dk__Fade__fadeIn(func_0014aba8(), t, 1);
         return 1;
     default:
         return x->fn(c, x);

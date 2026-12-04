@@ -24,7 +24,7 @@ s32 func_00139d78(void*);
 Vq YS__OBJ__get_dir(u32);
 void func_0013fcd8(void*, Vq);
 void kn__Camera__getPosition(void*, void*);  // vec_copy_at80_if_diff
-void func_00165f70(void*, void*, void*, void*, void*);
+void dk__OctCollFile__selectOcclusionFrustum(void*, void*, void*, void*, void*);
 extern u8* D_00348800;
 extern u32 D_00348810;
 extern u8 D_0034881f;
@@ -57,7 +57,7 @@ static inline u8* next160(u8* p) {
 struct S10 { u8 a; u8 b; s16 c[4]; };
 extern S10 D_0032bae0;
 extern S10 D_0032bb10;
-void func_0019ee80(s32, s32);
+void set_bit_in_table(s32, s32);
 void YS__CA_SHIP__ArriveArea(S10*);
 // 00178220: moved to src/yasui/libys/player.cpp
 
@@ -150,7 +150,7 @@ void sa__EVENT__clearMotionCtrlWk(s32 id);  // 0x00232db0: definition moved into
 
 extern void* D_0035ee0c;
 extern u32 D_003723a0[];
-void func_0023f5b8(void*, u32, s32);
+void Tz__LayMsg__setMsg_2(void*, u32, s32);
 void func_0024eff8(s32 i);  // 0x0024eff8: definition moved into src/anon/unit_0024e7e8.cpp
 
 struct Obj253410 { u8 pad[37]; u8 active : 1; };

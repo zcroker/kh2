@@ -60,7 +60,7 @@ void spr_num(Fade*, s32) asm("_ZN2dk6Sprite6setNumEi");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void func_002982f0(void) asm("func_002982f0");
-void func_00299260(void) asm("func_00299260");
+void select_id_by_state_c(void) asm("select_id_by_state_c");
 void Tz__JmAlbum__UpdateNewMark(void) asm("Tz__JmAlbum__UpdateNewMark");
 void memset(void*, s32, s32) asm("memset");
 void* func_00192048(s32) asm("func_00192048");
@@ -141,7 +141,7 @@ void Tz__JmAlbum__Setup(void) {
     Tz__Select__SetCurrent(D_0035f200, jm_curpos(mb_mode()), 0, -1, -1);
     jm_savecur(mb_mode(), 0, 0);
     if (D_0035f598->count == 0) sel_dis(D_0035f200, 16);
-    func_00299260();
+    select_id_by_state_c();
     Tz__JmAlbum__UpdateNewMark();
     jm_hidel(1);
     sel_set(0);
@@ -203,7 +203,7 @@ s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_00276368(void) asm("func_00276368");
 s32 func_0028acc8(s32) asm("func_0028acc8");
-s32 func_00276888(void) asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32) asm("func_00287f90");
 s32 func_00287c10(void) asm("func_00287c10");
 void Tz__JmAlbum__LeaveAll(s32) asm("Tz__JmAlbum__LeaveAll");
@@ -242,7 +242,7 @@ void Tz__JmAlbum__Control(void)
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || func_0028acc8(D_0035f200) || func_00276888()) {
+        if (func_00276368() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (r != -1) {
                 func_00287f90(0);
                 Tz__JmAlbum__LeaveAll(func_00287c10());
@@ -322,7 +322,7 @@ s32 func_0028af88(s32) asm("func_0028af88");
 void func_0028af18(s32, s32) asm("func_0028af18");
 void func_0028af28(s32, s32) asm("func_0028af28");
 void Tz__JmAlbum__UpdateMess(void) asm("Tz__JmAlbum__UpdateMess");
-void func_00299260(void) asm("func_00299260");
+void select_id_by_state_c(void) asm("select_id_by_state_c");
 void func_00287cc0(s32) asm("func_00287cc0");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
@@ -369,7 +369,7 @@ void Tz__JmAlbum__PhotoSetup(void) {
     func_0028af18(D_0035f200, func_0028af88(D_0035f200) | 0xc000);
     func_0028af28(D_0035f200, 16);
     Tz__JmAlbum__UpdateMess();
-    func_00299260();
+    select_id_by_state_c();
     func_00287cc0(0);
 }
 }  // namespace n002986e0
@@ -396,7 +396,7 @@ s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00287bc0() asm("func_00287bc0");
 s32 func_00276368() asm("func_00276368");
 s32 func_0028acc8_x10688(s32) asm("func_0028acc8");
-s32 func_00276888() asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl() asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32) asm("func_00287f90");
 s32 func_00287c10() asm("func_00287c10");
 void Tz__JmAlbum__LeaveAll(s32) asm("Tz__JmAlbum__LeaveAll");
@@ -433,7 +433,7 @@ void Tz__JmAlbum__PhotoControl() {
     s32 a = func_00287cd0();
     func_00287bc0();
     if (a == 2) {
-        if (func_00276368() || func_0028acc8_x10688(D_0035f200_298) || func_00276888()) {
+        if (func_00276368() || func_0028acc8_x10688(D_0035f200_298) || Tz__Jiminy__isExistSeqTbl()) {
             if (r != -1) {
                 func_00287f90(0);
                 Tz__JmAlbum__LeaveAll(func_00287c10());
@@ -779,10 +779,10 @@ void func_00276c50(s32, s32) asm("func_00276c50");
 /*TARGET 00299260*/
 // 0x0028b218: definition moved into src/anon/unit_00288b00.cpp
 
-void func_00299260(void) asm("func_00299260");
+void select_id_by_state_c(void) asm("select_id_by_state_c");
 // 0x0028b218: definition moved into src/anon/unit_00288b00.cpp
 
-void func_00299260(void) {
+void select_id_by_state_c(void) {
     func_00276c50(func_00287bc0() == 4 ? 18648 : 18649, 0);
 }
 }  // namespace n00299260
@@ -972,7 +972,7 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 void Tz__Jiminy__GetMainFrameLRMess(s32, s32*, s32*) asm("Tz__Jiminy__GetMainFrameLRMess");
 void Tz__Jiminy__SetMainFrameLRMess(s32, s32) asm("Tz__Jiminy__SetMainFrameLRMess");
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
-void func_00275e68(s32) asm("func_00275e68");
+void jm_set_part_message(s32) asm("jm_set_part_message");
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 void func_00139620(void*) asm("func_00139620");
 void func_0028dcc0(void*, void*) asm("func_0028dcc0");
@@ -1007,7 +1007,7 @@ void Tz__JmCollection__Setup(void) {
     func_00275a80();
     Tz__Jiminy__GetMainFrameLRMess(func_00287bc0(), &x, &y);
     Tz__Jiminy__SetMainFrameLRMess(x, y);
-    func_00275e68(Tz__JmWorldSel__GetId2WorldName(15, 0));
+    jm_set_part_message(Tz__JmWorldSel__GetId2WorldName(15, 0));
     for (; i < 2; i++) {
         for (j = 0; j < 4; j++) a[i][j] = 3;
     }

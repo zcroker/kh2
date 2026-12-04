@@ -256,7 +256,7 @@ struct W1834Obj {
     u8 p4[0x588 - 0x168]; u32 flags;
 };
 s32 func_0016a070(W1834Obj*) asm("func_0016a070");
-void func_0016c168(W1834Obj*, s32) asm("func_0016c168");
+void YS__OBJ__footstep(W1834Obj*, s32) asm("YS__OBJ__footstep");
 void YS__ACTION_IDLE__change_motion(void*, W1834Obj*, s32) asm("YS__ACTION_IDLE__change_motion");
 void YS__OBJ__footprint(W1834Obj*, s32) asm("YS__OBJ__footprint");
 
@@ -276,7 +276,7 @@ void YS__ACTION_IDLE__control(void* self, W1834Obj* o) {
         W1834Sub* s = &o->sub;
         if (!(u8)o->bits.b0) {
             if ((u32)(s->st - 1) < 2) {
-                func_0016c168(o, 8);
+                YS__OBJ__footstep(o, 8);
                 if (func_0016a070(o) != 14) {
                     YS__OBJ__footprint(o, 8);
                     YS__OBJ__footprint(o, 9);

@@ -153,9 +153,9 @@ void func_00324710(void* self) { *(s32*)((char*)self + 0) = 0; }
 namespace n00324718 {
 /*TARGET 00324718*/
 // 1 if v is in the list headed at *p (next at +0x1c).
-u32 func_00324718(u8** p, u8* v) asm("func_00324718");
+u32 list_contains_node(u8** p, u8* v) asm("list_contains_node");
 // 1 if v is in the list headed at *p (next at +0x1c).
-u32 func_00324718(u8** p, u8* v) {
+u32 list_contains_node(u8** p, u8* v) {
     u8* n = 0;
     while ((n = !n ? *p : *(u8**)(n + 0x1c)) != 0) {
         if (n == v) return 1;

@@ -364,7 +364,7 @@ s32 func_00289380(void *s) asm("func_00289380");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_00276368(void) asm("func_00276368");
-s32 func_00276888(void) asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32 a) asm("func_00287f90");
 s32 func_00292630(void) asm("func_00292630");
 void func_00276690(s32 a) asm("func_00276690");
@@ -405,7 +405,7 @@ void Tz__JmMiniGame__Control(void)
   s32 mode = func_00287bc0();
   if (st == 2)
   {
-    if ((func_00276368() || func_0028acc8(D_0035f200)) || func_00276888())
+    if ((func_00276368() || func_0028acc8(D_0035f200)) || Tz__Jiminy__isExistSeqTbl())
     {
       if (cur == (-1))
       {

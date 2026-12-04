@@ -93,7 +93,7 @@ void W3721_MenuFlagReset(s32) asm("_ZN2YS8MENUFLAG5ResetEi");
 void W3721_ColosseumCheck(void) asm("_ZN2YS12HE_COLOSSEUM5CheckEv");
 void area_ids_merge(W3721WorldEnt*, u16*) asm("area_ids_merge");
 void func_00196670(u32, u32, u32) asm("func_00196670");
-void func_00196698(u32) asm("func_00196698");
+void clear_table_entry_u16(u32) asm("clear_table_entry_u16");
 void func_001966b0(u32) asm("func_001966b0");
 void func_00196710(u32) asm("func_00196710");
 void func_001a9140(s32, u32) asm("func_001a9140");
@@ -131,7 +131,7 @@ void W3721_SetFlag(s32 flag) {
             func_00196670(a[0], a[1], a[2]);
             break;
         case 3:
-            func_00196698(a[0]);
+            clear_table_entry_u16(a[0]);
             break;
         case 4:
             func_001966b0(a[0]);
@@ -323,7 +323,7 @@ void func_00181778(void) {
 }
 }  // namespace g8
 
-// flag -> (a, b) handed to func_0019ee80 by 0x1817f0 (0x36c710)
+// flag -> (a, b) handed to set_bit_in_table by 0x1817f0 (0x36c710)
 struct E1817 { s32 id; s32 a; s32 b; };
 extern "C" const E1817 D_0036c710[14] = {
     { 0x1409, 5, 7 }, { 0x1425, 5, 6 }, { 0x2827, 10, 13 }, { 0x899, 2, 3 }, { 0x899, 2, 4 },
@@ -335,12 +335,12 @@ extern "C" const E1817 D_0036c710[14] = {
 namespace g9 {
 struct E1817 { s32 id; s32 a; s32 b; };
 extern E1817 D_0036c710[14] asm("D_0036c710");
-void func_0019ee80(s32, s32) asm("func_0019ee80");
+void set_bit_in_table(s32, s32) asm("set_bit_in_table");
 
 void func_001817f0(s32 id) asm("func_001817f0");
 void func_001817f0(s32 id) {
     for (E1817* e = D_0036c710; (s32)e < (s32)(D_0036c710 + 14); e++) {
-        if (e->id == id) func_0019ee80(e->a, e->b);
+        if (e->id == id) set_bit_in_table(e->a, e->b);
     }
 }
 }  // namespace g9

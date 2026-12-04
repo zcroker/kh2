@@ -626,8 +626,8 @@ void func_001b7538(u32 a0, u32 a1) {
 // 001b75b0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001b75b0 {
 /*TARGET 001b75b0*/
-u32 func_001b75b0(u32 a0, s32 a1) asm("_Z13func_001b75b0ji");
-u32 func_001b75b0(u32 a0, s32 a1) {
+u32 arg123_to_index(u32 a0, s32 a1) asm("_Z15arg123_to_indexji");
+u32 arg123_to_index(u32 a0, s32 a1) {
     (void)a0;
     switch (a1) {
     case 1:
@@ -651,7 +651,7 @@ u32 func_001b75e8(u32 a0, u32 a1, u32 a2) {
     u32 s1 = a1;
     u32 s3 = a2;
     u32 s2 = func_001b77a8(s1);
-    u32 t0 = func_001b75b0(s0, s1);
+    u32 t0 = arg123_to_index(s0, s1);
     return dk__LEVELUP_INFO__openChara(s2, *(u32*)(s0 + 0), *(u32*)(s0 + 4), s3, t0);
 }
 }  // namespace n001b75e8
@@ -665,7 +665,7 @@ u32 func_001b7658(u32 a0, u32 a1, u32 a2) {
     u32 s1 = a1;
     u32 s3 = a2;
     u32 s2 = func_001b77a8(s1);
-    u32 t0 = func_001b75b0(s0, s1);
+    u32 t0 = arg123_to_index(s0, s1);
     return func_00153310(s2, *(u32*)(s0 + 0), *(u32*)(s0 + 4), s3, t0);
 }
 }  // namespace n001b7658
@@ -1111,8 +1111,8 @@ namespace n001b7fd0 {
 extern u8 D_003511c3 asm("D_003511c3");
 extern u8 D_003511c2 asm("D_003511c2");
 /*TARGET 001b7fd0*/
-u32 func_001b7fd0(void) asm("func_001b7fd0");
-u32 func_001b7fd0(void) {
+u32 check_two_globals(void) asm("check_two_globals");
+u32 check_two_globals(void) {
     if (D_003511c3 != 0) return 0;
     return D_003511c2 == 1;
 }
@@ -1166,7 +1166,7 @@ namespace n001b80d8 {
 extern u8 D_003511c2 asm("D_003511c2");
 extern u8 D_003511c0 asm("D_003511c0");
 struct Pkt15 { u64* start; u32 pad; u8* cur; };
-s32 func_001b7fd0(Pkt15*) asm("func_001b7fd0");
+s32 check_two_globals(Pkt15*) asm("check_two_globals");
 u32 sceDmaGetChan(s32) asm("sceDmaGetChan");
 void sceDmaSend(u32, u64*) asm("sceDmaSend");
 void func_003058a0(s32) asm("func_003058a0");
@@ -1184,11 +1184,11 @@ void func_001b80d8(Pkt15* p)
     u8* e = p->cur;
     if (!((u8*)s + 16 < e)) return;
     if (D_003511c2 == 1) {
-        *s = Tag15(((e - (u8*)s) >> 4) - 1, func_001b7fd0(p) != 0);
+        *s = Tag15(((e - (u8*)s) >> 4) - 1, check_two_globals(p) != 0);
     } else {
         *s = Tag15(((e - (u8*)s) >> 4) - 1, 0);
     }
-    if (func_001b7fd0(p)) {
+    if (check_two_globals(p)) {
         sceDmaSend(sceDmaGetChan(2), p->start);
         D_003511c0 = 1;
     } else {

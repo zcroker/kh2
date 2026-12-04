@@ -19,16 +19,16 @@ struct SaveHeader2ef938 {
 
 extern "C" {
 
-u16 func_002ef988(void);
+u16 get_region_code(void);
 
 void SysDataKH2__Init(SaveHeader2ef938* h) {
     h->magic = 0x5332484b;
-    h->region = func_002ef988();
+    h->region = get_region_code();
     h->version = 1;
     memset_w((u8*)h + 16, 0, 612);
 }
 
-u16 func_002ef988(void) {
+u16 get_region_code(void) {
     u16 r = 0x5355;
     switch (REGION_Get()) {
     case 2: break;
@@ -40,7 +40,7 @@ u16 func_002ef988(void) {
 
 s32 func_002ef9e0(SaveHeader2ef938* h) {
     s32 r = 0;
-    if (h->magic == 0x5332484b && h->region == func_002ef988())
+    if (h->magic == 0x5332484b && h->region == get_region_code())
         r = h->version == 1;
     return r;
 }

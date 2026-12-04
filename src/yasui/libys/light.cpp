@@ -26,7 +26,7 @@ void LIGHT::fadein(f32 value) { D_0034a99c = value; }
 
 }  // namespace YS
 
-extern "C" void func_00158920(const LightColor* c) {
+extern "C" void dk__ScopeCamera__setTargetPos(const LightColor* c) {
     D_0034a9a0 = *c;
 }
 

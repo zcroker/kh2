@@ -19,7 +19,7 @@ struct Tbl { s32 count; Ent4 e[1]; };
 u8* func_002a9d68(void) asm("func_002a9d68");
 void func_00287bc0(void) asm("func_00287bc0");
 s32 func_0028b038(u32) asm("func_0028b038");
-u32 func_002a92a0(s32) asm("func_002a92a0");
+u32 obj_type8_entry(s32) asm("obj_type8_entry");
 s32 Tz__JmQuest__GetQuestStat(u32) asm("Tz__JmQuest__GetQuestStat");
 void Tz__JmNewInfo__SetQuestFlg(s32) asm("Tz__JmNewInfo__SetQuestFlg");
 extern u32 D_0035f200 asm("D_0035f200");
@@ -37,7 +37,7 @@ void Tz__JmQuest__UpdateNewMark(void) {
         i++;
         s32 c = D_0035f608->e[k].b;
         if (c < 0) continue;
-        if (Tz__JmQuest__GetQuestStat(func_002a92a0(c)) == 3) continue;
+        if (Tz__JmQuest__GetQuestStat(obj_type8_entry(c)) == 3) continue;
         s32 d = D_0035f608->e[k].b;
         u32* bits = (u32*)(p + 148);
         if (bits[(u32)d >> 5] & (1 << (d & 31))) continue;

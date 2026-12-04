@@ -103,7 +103,7 @@ struct McBlk84 { u32 w[21]; };
 // Save data buffer (0x10fc0 bytes, copied from func_001058e8()).
 struct McSaveBuf {
     u8 pad_00[8];
-    u32 field_08;           // 0x0008: func_002409b8(buffer)
+    u32 field_08;           // 0x0008: savedata_calc_crc(buffer)
     u8 field_0c;            // 0x000c: passed to func_00241ed8
     u8 pad_0d[0x2444 - 0xd];
     McBlk84 field_2444;     // 0x2444

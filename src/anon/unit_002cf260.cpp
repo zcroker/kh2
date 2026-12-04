@@ -175,7 +175,7 @@ s32 func_0019c768(u8*) asm("func_0019c768");
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 u8* func_00199938(Info2cf*, s32) asm("func_00199938");
 void func_002cff50(u8*) asm("func_002cff50");
-u32 func_002e3260(u32, s32, u16) asm("func_002e3260");
+u32 lookup_entry_by_half(u32, s32, u16) asm("lookup_entry_by_half");
 void func_0016ace0(u8*, f32*) asm("func_0016ace0");
 void Ti__MGObj__awake_from_hibernation(u8*) asm("Ti__MGObj__awake_from_hibernation");
 static inline void SetPos2cf(f32* v, f32 x, f32 y, f32 z)
@@ -211,7 +211,7 @@ u8* Ti__MGObj__appear(Params2cf* p)
         func_002cff50(obj);
     }
     if (p->ref0) {
-        ((MGObjFields*)obj)->field_af8 = func_002e3260(D_00361f60->f92, p->f0, *p->ref0->data);
+        ((MGObjFields*)obj)->field_af8 = lookup_entry_by_half(D_00361f60->f92, p->f0, *p->ref0->data);
         ((MGObjFields*)obj)->ref0_data = (u32)p->ref0->data;
         ((MGObjFields*)obj)->ref1_data = p->ref1 ? (u32)p->ref1->data : 0;
     }
@@ -453,7 +453,7 @@ Obj2cfb30* YS__OBJENTRY__Appear(s32, V2cfb30*, f32) asm("YS__OBJENTRY__Appear");
 void g2cfb30_set_balloon(Obj2cfb30*, Obj2cfb30*) asm("_ZN2Ti18MGHachimitsuGopher11set_balloonEPNS_5MGObjE");
 void YS__PRIZE_PO__Appear(V2cfb30*, V2cfb30*, s32) asm("YS__PRIZE_PO__Appear");
 s32 g2cfb30_type(void) asm("_ZN2Ti8MiniGame4typeEv");
-Rec2cfb30* func_002e3260(s32, s32, u16) asm("func_002e3260");
+Rec2cfb30* lookup_entry_by_half(s32, s32, u16) asm("lookup_entry_by_half");
 s32 g2cfb30_001c0d38s(Obj2cfb30*, Obj2cfb30*, s32, s32) asm("_Z15YS__OBJ__attachjjjj");
 /*TARGET 002cfb30*/
 void Ti__MGObj__exec_appear(void) asm("Ti__MGObj__exec_appear");
@@ -480,7 +480,7 @@ void Ti__MGObj__exec_appear(void)
             if (g2cfb30_type() == 0 || g2cfb30_type() == 2) {
                 Ref2cfb30* r = e->ref0;
                 if (r) {
-                    Rec2cfb30* rec = func_002e3260(D_00361f60->table, e->id, *r->id);
+                    Rec2cfb30* rec = lookup_entry_by_half(D_00361f60->table, e->id, *r->id);
                     if (rec && rec->time > 0) {
                         fire = 0;
                         g2cfb30_set(e->lflag, 64, 0);

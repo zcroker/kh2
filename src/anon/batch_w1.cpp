@@ -87,13 +87,13 @@ void func_0018f2d0(BD_VALUE* bd);  // 0x0018f2d0: definition moved into src/anon
 void pppKeLnsFlsCon(u8* p, u8* q);  // 0x001fae80: definition moved into src/anon/unit_001fa1b8.cpp
 
 // VU0: return max(x, y).
-f32 func_00222678(f32 x, f32 y);  // 0x00222678: definition moved into src/anon/unit_00222548.cpp
+f32 vec2_max_element(f32 x, f32 y);  // 0x00222678: definition moved into src/anon/unit_00222548.cpp
 
 // VU0: meant to copy xy of s into d, but stores vf31 (bug in the original).
 void func_002226a0(f32* d, f32* s);  // 0x002226a0: definition moved into src/anon/unit_00222548.cpp
 
 // VU0: d.xy = a.xy - b.xy (zw kept).
-void func_00222770(f32* d, f32* a, f32* b);  // 0x00222770: definition moved into src/anon/unit_00222548.cpp
+void vec2_dst_sub(f32* d, f32* a, f32* b);  // 0x00222770: definition moved into src/anon/unit_00222548.cpp
 
 s32 sa__EVENT__getEventPriority(void);  // 0x002282d8: definition moved into src/anon/unit_00224780.cpp
 

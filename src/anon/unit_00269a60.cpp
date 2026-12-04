@@ -391,7 +391,7 @@ void Tz__CmEquip__UpdateHelpMess(void) asm("Tz__CmEquip__UpdateHelpMess");
 u32 func_0028b040(u32) asm("func_0028b040");
 s32 func_00269508(u32) asm("func_00269508");
 u32 func_0028af88(u32) asm("func_0028af88");
-s32 func_00283ab8(s32) asm("func_00283ab8");
+s32 Tz__CmTutorial__isDrawType(s32) asm("Tz__CmTutorial__isDrawType");
 s32 Tz__CmTop__isEnableSelector(s32) asm("Tz__CmTop__isEnableSelector");
 // get_global_bit
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
@@ -418,7 +418,7 @@ void Tz__CmEquip__DrawUpdate(u32 p, s32 k)
     if (st == 4) f |= 0x200;
     else f &= ~0x200;
     s32 snd = -1;
-    if ((st == 4 && func_00283ab8(0)) || (st == 1 && func_00283ab8(3))) {
+    if ((st == 4 && Tz__CmTutorial__isDrawType(0)) || (st == 1 && Tz__CmTutorial__isDrawType(3))) {
         f |= 0x400;
         snd = 0xcbdd;
     } else {

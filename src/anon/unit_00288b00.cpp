@@ -104,8 +104,8 @@ void Tz__Select__Free(void* a) {
 namespace n00288c58 {
 u32 Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
 /*TARGET 00288c58*/
-void func_00288c58(u8* o, s32 n) asm("func_00288c58");
-void func_00288c58(u8* o, s32 n) {
+void select_alloc_tables(u8* o, s32 n) asm("select_alloc_tables");
+void select_alloc_tables(u8* o, s32 n) {
     ((SelectData*)o)->items = (u8**)Tz__Select__Alloc(n * 4);
     ((SelectData*)o)->seqTableOther = Tz__Select__Alloc(n * 8);
     ((SelectData*)o)->seqTableSelf = Tz__Select__Alloc(n * 8);
@@ -632,7 +632,7 @@ struct W1718Pad {
     u64 rep;        // 0x18
 };
 s32 obj_test_flag_mask(W1718Select*, s32) asm("obj_test_flag_mask");
-void func_0028b120(W1718Select*, s32*, s32*, s32) asm("func_0028b120");
+void select_index_to_col_row(W1718Select*, s32*, s32*, s32) asm("select_index_to_col_row");
 u8 W1718_IsCenter(void*) asm("_Z13func_0028b210Pv");
 s32 func_0028a5a8(W1718Select*, W1718Pad*) asm("func_0028a5a8");
 /*TARGET 00289ef8*/
@@ -650,8 +650,8 @@ s32 func_00289ef8(W1718Select* sel, W1718Pad* pad)
     s32 ret;
     u64 rep;
 
-    func_0028b120(sel, &col, &row, -1);
-    func_0028b120(sel, &w, &prow, sel->cur);
+    select_index_to_col_row(sel, &col, &row, -1);
+    select_index_to_col_row(sel, &w, &prow, sel->cur);
     rep = pad->rep;
     if ((sel->keyLeft | sel->keyRight) & rep) {
         w = sel->count / sel->cols * sel->cols;
@@ -1241,8 +1241,8 @@ namespace n0028b120 {
 union W207U { s32 i; u8 c; };
 struct W207P { s16 a; char pad[16]; s16 b; char pad2[4]; s16 c; };
 /*TARGET 0028b120*/
-void func_0028b120(W207P* p, W207U* r, W207U* q, s32 x) asm("func_0028b120");
-void func_0028b120(W207P* p, W207U* r, W207U* q, s32 x) {
+void select_index_to_col_row(W207P* p, W207U* r, W207U* q, s32 x) asm("select_index_to_col_row");
+void select_index_to_col_row(W207P* p, W207U* r, W207U* q, s32 x) {
     if (x < 0) x = p->a + p->b;
     r->i = x % p->c;
     q->i = x / p->c;
@@ -1856,8 +1856,8 @@ void Tz__MultiSeq__setParent(u8*, u8*) asm("Tz__MultiSeq__setParent");
 void Tz__MultiSeq__setOffsetPos(u8*, s32, s32) asm("Tz__MultiSeq__setOffsetPos");
 void func_00139660(u8*) asm("func_00139660");
 void func_00139688(u8*) asm("func_00139688");
-void func_0028eb88(u8*, s32, f32, f32) asm("func_0028eb88");
-void func_0028e8b8(u8*, s32, s32, s32) asm("func_0028e8b8");
+void obj_set_floats_pair(u8*, s32, f32, f32) asm("obj_set_floats_pair");
+void multiseq_set_item_pair(u8*, s32, s32, s32) asm("multiseq_set_item_pair");
 /*TARGET 0028bae0*/
 // Gauge layout setup: copies the frame table, links the bar and scales it by cur/total (clamped to 1).
 void Tz__ScrollBar__Create(Gauge* g, s32 a, s32 b, s32 c, u16 (*src)[4], s32 total, s32 cur, u8* link) asm("Tz__ScrollBar__Create");
@@ -1897,8 +1897,8 @@ void Tz__ScrollBar__Create(Gauge* g, s32 a, s32 b, s32 c, u16 (*src)[4], s32 tot
         func_00139660(g->lay);
         func_00139688(g->lay);
     }
-    func_0028eb88(g->lay, 2, 1.0f, sc);
-    func_0028e8b8(g->lay, 3, 0, (s32)((f32)g->w1 * sc));
+    obj_set_floats_pair(g->lay, 2, 1.0f, sc);
+    multiseq_set_item_pair(g->lay, 3, 0, (s32)((f32)g->w1 * sc));
 }
 }  // namespace n0028bae0
 
@@ -1908,7 +1908,7 @@ namespace n0028bd60 {
 void func_0028bd60(Obj_0028bd60* self) asm("_Z13func_0028bd60P12Obj_0028bd60");
 void func_0028bd60(Obj_0028bd60* self) {
     func_0028be58((u32)self);
-    u32 v = func_0028e4c8(self->field0, 1);
+    u32 v = entry380_by_index(self->field0, 1);
 
     if ((s32)v != (s32)self->field26) {
         Tz__MultiSeq__setMultiNum(self->field0, (u32)&self->field24, 4, -1);
@@ -1919,7 +1919,7 @@ void func_0028bd60(Obj_0028bd60* self) {
 // 0028bdb8 (was src/anon/batch_w40.cpp)
 namespace n0028bdb8 {
 s32 func_0028be58(u32) asm("func_0028be58");
-s16 func_0028e4c8(u32, u32) asm("func_0028e4c8");
+s16 entry380_by_index(u32, u32) asm("entry380_by_index");
 void Tz__MultiSeq__setMultiNum(u32, void*, u32, s32) asm("Tz__MultiSeq__setMultiNum");
 void lead_data_leave(u32 a) asm("_ZN2Tz13LeadDataLeaveEj");
 /*TARGET 0028bdb8*/
@@ -1927,7 +1927,7 @@ void lead_data_leave(u32 a) asm("_ZN2Tz13LeadDataLeaveEj");
 void lead_data_leave(u32 a) {
     u32* s = (u32*)a;
     if (func_0028be58(a)) {
-        if (func_0028e4c8(s[0], 0) != *(s16*)(s + 4)) Tz__MultiSeq__setMultiNum(s[0], s + 4, 4, -1);
+        if (entry380_by_index(s[0], 0) != *(s16*)(s + 4)) Tz__MultiSeq__setMultiNum(s[0], s + 4, 4, -1);
     }
 }
 }  // namespace n0028bdb8

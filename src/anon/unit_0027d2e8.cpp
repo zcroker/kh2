@@ -324,7 +324,7 @@ void func_0027d9f0(void) {
     D_0035f238 = s0;
     v = func_00103eb0();
     TASK_MANAGER__create_thread(*(u32*)(v + 4), 0, 2000, (u32)Tz__CmGra__PauseThread, 4096);
-    func_0014acd8();
+    dk__allFadeDisable();
 }
 }  // namespace n0027d9f0
 
@@ -333,7 +333,7 @@ namespace n0027da60 {
 /*TARGET 0027da60*/
 void Tz__CmGra__Exit(void) asm("_Z15Tz__CmGra__Exitv");
 void Tz__CmGra__Exit(void) {
-    func_0014ace8();
+    dk__allFadeEnable();
 
     u32 p = D_0035f238;
     if (p != 0) {

@@ -171,7 +171,7 @@ Ent253* func_00253330(u32) asm("func_00253330");
 s32 func_00103550(void) asm("func_00103550");
 s32 func_00103b38(void) asm("func_00103b38");
 u8 MENU__isPauseMenu(s32) asm("MENU__isPauseMenu");
-s32 func_00103560(void) asm("func_00103560");
+s32 MENU__getReserveType(void) asm("MENU__getReserveType");
 void func_00103500(s32) asm("func_00103500");
 s32 func_00253380(u32) asm("func_00253380");
 void func_00253538(s32) asm("func_00253538");
@@ -599,7 +599,7 @@ struct Obj {
 };
 typedef void (*VCall4)(Obj*, u32);
 void YS__WEAPON__force_destroy(u32) asm("YS__WEAPON__force_destroy");
-void func_0016a2e0(u32) asm("func_0016a2e0");
+void YS__OBJ__destroy(u32) asm("YS__OBJ__destroy");
 typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
@@ -670,7 +670,7 @@ void YS__FRIEND___OVR_force_destroy(u32 a0) {
     u32 fn = *(u32*)(t6 + 40);
     ((void(*)(u32))fn)(s2);
 
-    func_0016a2e0(s2);
+    YS__OBJ__destroy(s2);
 }
 }  // namespace f15
 

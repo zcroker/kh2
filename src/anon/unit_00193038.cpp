@@ -56,7 +56,7 @@ f32 func_00194690(O193038*) asm("func_00194690");
 void func_0016a070(O193038*) asm("func_0016a070");
 s32 YS__OBJ__is_hit_bg(O193038*) asm("YS__OBJ__is_hit_bg");
 f32 func_00184a90(O193038*) asm("func_00184a90");
-s32 func_001bfda0(void*, Rgba193038*) asm("func_001bfda0");
+s32 YS__PARTS_COLOR__make_draw_color(void*, Rgba193038*) asm("YS__PARTS_COLOR__make_draw_color");
 s32 YS__OBJ__is_mirror(O193038*) asm("YS__OBJ__is_mirror");
 s32 func_0019c5d0(O193038*) asm("func_0019c5d0");
 s32 func_0019c650(O193038*) asm("func_0019c650");
@@ -95,7 +95,7 @@ void YS__OBJ__draw(O193038* o)
     } else {
         o->f1656 &= ~2;
     }
-    o->f1700 = func_001bfda0((u8*)o + 2272, (Rgba193038*)o->outColor);
+    o->f1700 = YS__PARTS_COLOR__make_draw_color((u8*)o + 2272, (Rgba193038*)o->outColor);
     if (YS__OBJ__is_mirror(o)) o->f1656 |= 8;
     else o->f1656 &= ~8;
     if (func_0019c5d0(o)) o->f1896 &= ~4;

@@ -500,8 +500,8 @@ struct V11bfa0 {
 } __attribute__((aligned(16)));
 struct M11bfa0 { V11bfa0 r[4]; };
 extern M11bfa0 D_003478f0 asm("D_003478f0");
-void wtarget_0011bfa0(s32 init, s32 prio, u32, u32) asm("_Z16wtarget_0011bfa0jjjj");
-void wtarget_0011bfa0(s32 init, s32 prio, u32, u32)
+void fmatrix_static_init_destruct(s32 init, s32 prio, u32, u32) asm("_Z28fmatrix_static_init_destructjjjj");
+void fmatrix_static_init_destruct(s32 init, s32 prio, u32, u32)
 {
     if (prio == 0xffff && init == 1) {
         M11bfa0 m;
@@ -530,19 +530,19 @@ float angle_wrap_pi(float x) {
 
 // ---- 0011c0e8 gap: _GLOBAL__I_ stub
 namespace n0011c0e8 {
-u32 wtarget_0011bfa0(u32, u32, u32, u32) asm("_Z16wtarget_0011bfa0jjjj");
+u32 fmatrix_static_init_destruct(u32, u32, u32, u32) asm("_Z28fmatrix_static_init_destructjjjj");
 u32 func_0011c0e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0011c0e8");
 u32 func_0011c0e8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return wtarget_0011bfa0(1, 0x0000ffffu, a2, a3);
+    return fmatrix_static_init_destruct(1, 0x0000ffffu, a2, a3);
 }
 }  // namespace n0011c0e8
 
 // ---- 0011c108 gap: _GLOBAL__D_ stub
 namespace n0011c108 {
-u32 wtarget_0011bfa0(u32, u32, u32, u32) asm("_Z16wtarget_0011bfa0jjjj");
+u32 fmatrix_static_init_destruct(u32, u32, u32, u32) asm("_Z28fmatrix_static_init_destructjjjj");
 u32 func_0011c108(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0011c108");
 u32 func_0011c108(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return wtarget_0011bfa0(0, 0x0000ffffu, a2, a3);
+    return fmatrix_static_init_destruct(0, 0x0000ffffu, a2, a3);
 }
 }  // namespace n0011c108
 

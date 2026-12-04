@@ -959,9 +959,9 @@ struct Pad267 { u8 pad[28]; u16 mask; };
 extern Pad267* D_0035f0e4 asm("D_0035f0e4");
 /*TARGET 002670f8*/
 // Index among the set bits of a 10-bit mask: how many set bits precede bit n (-1 if none).
-s32 func_002670f8(s32 n) asm("func_002670f8");
+s32 mask_bit_rank(s32 n) asm("mask_bit_rank");
 // Index among the set bits of a 10-bit mask: how many set bits precede bit n (-1 if none).
-s32 func_002670f8(s32 n) {
+s32 mask_bit_rank(s32 n) {
     s32 r = -1;
     s32 m = D_0035f0e4->mask;
     s32 c = 0;
@@ -1183,7 +1183,7 @@ u32 func_002674b8() {
 namespace Tz { // method 002674f8
 u32 func_00257070(...) asm("func_00257070");
 void func_00257050(...) asm("func_00257050");
-u32 func_002670f8(...) asm("func_002670f8");
+u32 mask_bit_rank(...) asm("mask_bit_rank");
 u32 func_002674b8(...) asm("func_002674b8");
 u32 func_002670a0(...) asm("func_002670a0");
 u32 Tz__CmStat__GetSelMsg(...) asm("Tz__CmStat__GetSelMsg");
@@ -1194,7 +1194,7 @@ u32 CmStat_ChgSelChara(bool a0) asm("_ZN2Tz6CmStat11ChgSelCharaEb");
 u32 CmStat_ChgSelChara(bool a0) {
     u32 s0 = (u32)a0 & 0xFF;
     u32 t = func_00257070(23);
-    t = func_002670f8(t);
+    t = mask_bit_rank(t);
     u32 v0 = func_002674b8();
     u32 s1 = t;
     s32 t6 = (s32)v0 - 1;
@@ -1403,7 +1403,7 @@ void func_0028af18(s32, s32) asm("func_0028af18");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
 void set_field28_half(s32, s32) asm("set_field28_half");
 void Tz__CmEquip__UpdateTopList(void) asm("Tz__CmEquip__UpdateTopList");
-s32 func_00283ab8(s32) asm("func_00283ab8");
+s32 Tz__CmTutorial__isDrawType(s32) asm("Tz__CmTutorial__isDrawType");
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
 void func_00287cc0(s32) asm("func_00287cc0");
 extern s32 D_0035ef6c asm("D_0035ef6c");
@@ -1492,7 +1492,7 @@ void Tz__CmEquip__SetupTop(void) {
     Tz__Select__SetPageMode(D_0035f01c, 1);
     set_field28_half(D_0035f01c, 9);
     Tz__CmEquip__UpdateTopList();
-    if ((t == 4 && func_00283ab8(0)) || (t == 1 && func_00283ab8(3))) {
+    if ((t == 4 && Tz__CmTutorial__isDrawType(0)) || (t == 1 && Tz__CmTutorial__isDrawType(3))) {
         v = 0xcbdd;
         fl = func_0028af88(D_0035f01c) | 0x400;
         func_0028af18(D_0035f01c, fl);

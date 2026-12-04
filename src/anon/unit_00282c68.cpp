@@ -307,7 +307,7 @@ void func_00287cc0(s32) asm("func_00287cc0");
 void func_00257708(s32) asm("func_00257708");
 void Tz__CmTutorial__UpdateSram() asm("Tz__CmTutorial__UpdateSram");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
-void func_002937c0(s32) asm("func_002937c0");
+void chgmember_start_load_thread(s32) asm("chgmember_start_load_thread");
 s32 YS__CACHE_BUFF__IsFlushing() asm("YS__CACHE_BUFF__IsFlushing");
 void func_00283fb0() asm("func_00283fb0");
 void Tz__CmTutorial__CreateGra() asm("Tz__CmTutorial__CreateGra");
@@ -336,7 +336,7 @@ void Tz__CmTutorial__Ctrl()
             Tz__CmTutorial__UpdateSram();
             func_00287bd0(D_0035f2b4->x0, 0);
             if (D_0035f2b4->x0 == 0) {
-                func_002937c0(1);
+                chgmember_start_load_thread(1);
                 return;
             }
             func_00287cc0(1);
@@ -625,8 +625,8 @@ struct U16_ShopEnt { u8 pad[4]; u16 id; u8 type; u8 pad2; };
 extern U16_ShopEnt D_003742c8[] asm("D_003742c8");
 s32 func_00181500(u32) asm("func_00181500");
 /*TARGET 00283ab8*/
-s32 func_00283ab8(s32 type) asm("func_00283ab8");
-s32 func_00283ab8(s32 type) {
+s32 Tz__CmTutorial__isDrawType(s32 type) asm("Tz__CmTutorial__isDrawType");
+s32 Tz__CmTutorial__isDrawType(s32 type) {
     s32 i;
     s32 found = 0;
     for (i = 0; D_003742c8[i].id != 0; i++) {
@@ -642,7 +642,7 @@ s32 func_00283ab8(s32 type) {
 namespace n00283b78 {
 static inline bool w1595_TestBit(u32* b, u32 i) { return (b[i >> 5] & (1 << (i & 31))) != 0; }
 s32 func_00258048() asm("func_00258048");
-s32 func_00283ab8(s32) asm("func_00283ab8");
+s32 Tz__CmTutorial__isDrawType(s32) asm("Tz__CmTutorial__isDrawType");
 s32 func_00181500(u16) asm("func_00181500");
 struct W1595Rec { s32 a; u16 id; u16 b; };
 extern W1595Rec D_003742c8[] asm("D_003742c8");
@@ -651,7 +651,7 @@ s32 Tz__CmTutorial__isNewGet(void) asm("Tz__CmTutorial__isNewGet");
 s32 Tz__CmTutorial__isNewGet(void) {
     s32 r = 0;
     u8* st = (u8*)func_00258048();
-    if (!func_00283ab8(-1)) return 0;
+    if (!Tz__CmTutorial__isDrawType(-1)) return 0;
     for (u32 i = 0; D_003742c8[i].id != 0; i++) {
         if (func_00181500(D_003742c8[i].id) && !w1595_TestBit((u32*)(st + 200), i)) { r = 1; break; }
     }

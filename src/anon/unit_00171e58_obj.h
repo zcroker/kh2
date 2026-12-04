@@ -156,7 +156,7 @@ YS_TRAP_CHECK(YsTrapUnk175130, field_24c, 0x24c);
 // Task made by func_00173450 (func_00102c18 with YS__trap_bg_set_belt_conveyor_task).
 struct YsTrapBeltTask {
     u32 field_0;           // 0x00
-    s32 count;             // 0x04 counted down by func_001734b0
+    s32 count;             // 0x04 counted down by YS__trap_bg_set_uvscroll_speed_task
     f32 field_8;           // 0x08
     f32 field_c;           // 0x0c
     f32 field_10;          // 0x10

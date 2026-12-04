@@ -1813,8 +1813,8 @@ namespace n002dc248 {
 struct W203Fl { u8 pad[0x70]; float f; };
 W203Fl* w203_config(void) asm("_ZN2Ti6MGJump6configEv");
 /*TARGET 002dc248*/
-float func_002dc248(void) asm("func_002dc248");
-float func_002dc248(void) { return -300.0f - w203_config()->f; }
+float const_minus_field112(void) asm("const_minus_field112");
+float const_minus_field112(void) { return -300.0f - w203_config()->f; }
 }  // namespace n002dc248
 
 // 002dc278 (was src/anon/batch_w34.cpp)
@@ -2688,8 +2688,8 @@ f32 func_002dd250(u32 a0, u32 a1) {
 namespace n002dd280 {
 u32 func_002dc7c8(...) asm("func_002dc7c8");
 /*TARGET 002dd280*/
-f32 func_002dd280(u32 a0, u32 a1) asm("_Z13func_002dd280jj");
-f32 func_002dd280(u32 a0, u32 a1) {
+f32 get_float_indexed(u32 a0, u32 a1) asm("_Z17get_float_indexedjj");
+f32 get_float_indexed(u32 a0, u32 a1) {
     (void)a0;
     u32 s0 = a1;
     u32 p = func_002dc7c8();

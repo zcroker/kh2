@@ -132,7 +132,7 @@ void YS__OBJ__exec_fade(u8* o, f32 v);  // 0x00194120: definition moved into src
 namespace n0019aa60 {
 extern "C" {
 extern u8 D_0034f250;
-s32 func_0019a9e0(u8*, u8*);
+s32 byte48_ge100(u8*, u8*);
 u32 func_0016bff0(u8*);
 void func_001956e8(u8*, u32);
 s32 func_0016bf20(u8*);

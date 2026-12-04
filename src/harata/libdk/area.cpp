@@ -20,7 +20,7 @@ void dk__Obj2D__init(u32);
 void func_00153c60(void);
 void dk__Pause__init(void);
 void kn__VU1Draw__close(void);
-void func_0015df68(void);
+void dk__Glow__createArea(void);
 void func_00140ce8(void);
 void dk__Camera__crossFadeInit(void);
 void dk__Camera__createSingleCameraTask(void);
@@ -84,7 +84,7 @@ void Area::start(void) {
     func_00153c60();
     dk__Pause__init();
     kn__VU1Draw__close();
-    func_0015df68();
+    dk__Glow__createArea();
     func_00140ce8();
     dk__Camera__crossFadeInit();
     dk__Camera__createSingleCameraTask();

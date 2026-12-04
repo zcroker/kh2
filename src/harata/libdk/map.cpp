@@ -29,7 +29,7 @@ void dk__BgObj__init(u8*, u8*);
 void dk__Octree__create(u8*, u8*, u8, u64);
 void func_0015f8d8(void*, s32, V15eba8*, V15eba8*, V15eba8*, s32, s32);
 void dk__ObjEntry__create(s32, u64);
-u32 func_001492e0(u8*) asm("_Z13func_001492e0Pv");
+u32 dk__MapFile__getPaxAddress(u8*) asm("_ZN2dk7MapFile13getPaxAddressEv");
 void ryj__PAX__init(void*, u32) asm("_Z14ryj__PAX__initjjjj");
 void ryj__PAX__start_group(void*, s32, s32, s32, s32, s32);
 s32 func_001de568(void*) asm("_ZN3ryj3PAX11ThisIsValidEPS0_");
@@ -73,8 +73,8 @@ void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
     }
     dk__ObjEntry__create(n0 + n1, mask);
     D_0034c70c = 0;
-    if (func_001492e0(o)) {
-        ryj__PAX__init(&D_0034c6f0, func_001492e0(o));
+    if (dk__MapFile__getPaxAddress(o)) {
+        ryj__PAX__init(&D_0034c6f0, dk__MapFile__getPaxAddress(o));
         D_0034c70c = 1;
         u64 one = 1;
         for (s32 i = 0; i < 64; i++) {
@@ -121,7 +121,7 @@ void* Map::getPax() { return &D_0034c6f0; }
 }  // namespace dk
 
 extern "C" {
-u32 func_0015ef38(u32 type) { return func_00143318(type); }
+u32 dk__Map__getModelObj(u32 type) { return func_00143318(type); }
 }
 
 namespace dk {

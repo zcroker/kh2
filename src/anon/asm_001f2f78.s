@@ -266,7 +266,7 @@ func_001f2f78:
 	lw	$7,232($29)
 	move	$5,$30
 	move	$6,$19
-	jal	func_001f1978
+	jal	drawShipoly
 	addiu	$8,$8,%lo(D_01da0000+0x6ad0)
 	ld	$16,256($29)
 .L001f3344:
@@ -323,7 +323,7 @@ func_001f2f78:
 .L001f3404:
 	move	$4,$30
 	move	$5,$19
-	jal	func_001f25d0
+	jal	drawDistShipoly
 	addiu	$7,$7,%lo(D_01da0000+0x6ad0)
 	b	.L001f3344
 	ld	$16,256($29)

@@ -247,8 +247,8 @@ u32 func_002c2550(u32 a0) {
 namespace n002c2598 {
 u32 func_00192048(u32) asm("func_00192048");
 u8* func_001c3748(u32, u8*) asm("func_001c3748");
-u32 func_002c2598(u32 a, s32 n) asm("func_002c2598");
-u32 func_002c2598(u32 a, s32 n) {
+u32 landing_nth_entry_name(u32 a, s32 n) asm("landing_nth_entry_name");
+u32 landing_nth_entry_name(u32 a, s32 n) {
     s32 i = 0;
     u8* v = 0;
     while ((v = func_001c3748(a, v)) != 0) {
@@ -278,13 +278,13 @@ s32 func_002c2610(s32 a0, s32 n) {
 // ---- 002c2688 from src/anon/batch_w45.cpp
 namespace n002c2688 {
 u32 func_001c3748(u32, u32) asm("func_001c3748");
-u8 func_001c3888(u32) asm("func_001c3888");
-u8 func_002c2688(u32 a0, s32 a1) asm("func_002c2688");
-u8 func_002c2688(u32 a0, s32 a1) {
+u8 test_bit_by_halfword(u32) asm("test_bit_by_halfword");
+u8 landing_nth_entry_flag(u32 a0, s32 a1) asm("landing_nth_entry_flag");
+u8 landing_nth_entry_flag(u32 a0, s32 a1) {
     u32 v = 0;
     s32 i = 0;
     while ((v = func_001c3748(a0, v)) != 0) {
-        if (i == a1) return func_001c3888(v);
+        if (i == a1) return test_bit_by_halfword(v);
         i++;
     }
     return 0;

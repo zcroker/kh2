@@ -30,8 +30,8 @@ static inline __attribute__((always_inline)) f32 dot(const P5* a, const P5* b) {
         : "=f"(r) : "r"(a), "r"(b) : "$8", "memory");
     return r;
 }
-void func_00165f70(O5* o, P5* p, u8* out, s32* cnt, void* a4) asm("func_00165f70");
-void func_00165f70(O5* o, P5* p, u8* out, s32* cnt, void* a4) {
+void dk__OctCollFile__selectOcclusionFrustum(O5* o, P5* p, u8* out, s32* cnt, void* a4) asm("dk__OctCollFile__selectOcclusionFrustum");
+void dk__OctCollFile__selectOcclusionFrustum(O5* o, P5* p, u8* out, s32* cnt, void* a4) {
     V5 poly[8];
     X5 x;
     s32 n = o->n;

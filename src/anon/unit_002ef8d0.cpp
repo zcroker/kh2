@@ -21,7 +21,7 @@ struct TASK {
 
 static void on_task_end(TASK* t);
 
-extern "C" void func_002ef8d0(TaskOwner2ef8d0* o, void* mgr) {
+extern "C" void SINGLETON_TASK__start(TaskOwner2ef8d0* o, void* mgr) {
     if (!o->task) {
         o->task = TASK_MANAGER_create_task(mgr, o->a, o->b, o->fn);
         o->task->owner = o;

@@ -734,13 +734,13 @@ struct O1b9880 { void** vt; u8 pad[0x104]; u32 flags; u8 pad2[0x8b4-0x10c]; O1b9
 struct L1b9880 { O1b9880* head; O1b9880* tail; };
 extern L1b9880 D_01d48da0 asm("D_01d48da0");
 extern L1b9880 D_01d48da8 asm("D_01d48da8");
-void func_0016a2e0(O1b9880*) asm("func_0016a2e0");
+void YS__OBJ__destroy(O1b9880*) asm("YS__OBJ__destroy");
 void YS__OBJ__DestroyTask() asm("YS__OBJ__DestroyTask");
 void YS__OBJ__DestroyTask() {
     O1b9880* p = D_01d48da8.head;
     while (p) {
         O1b9880* n = p->next;
-        func_0016a2e0(p);
+        YS__OBJ__destroy(p);
         if (p) ((void (*)(O1b9880*))p->vt[1])(p);
         p = n;
     }

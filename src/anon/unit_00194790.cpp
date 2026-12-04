@@ -106,8 +106,8 @@ u32 YS__AREAINFO__IsIndoor(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001948c0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001948c0 {
 u32 _Z16u_call4_00194830jjjj(u32, u32, u32, u32) asm("_Z13func_00194830jjjj");
-u32 func_001948c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001948c0jjjj");
-u32 func_001948c0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__AREAINFO__IsMonochrome(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26YS__AREAINFO__IsMonochromejjjj");
+u32 YS__AREAINFO__IsMonochrome(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r6 = (u32)((s32)0u + (2));
     u32 (*fp_call4_00194830)(u32, u32, u32, u32) = _Z16u_call4_00194830jjjj;

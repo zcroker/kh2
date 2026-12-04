@@ -191,11 +191,11 @@ namespace q6 {
 struct S10 { u8 a; u8 b; s16 c[4]; };
 extern S10 D_0032bae0 asm("D_0032bae0");
 extern S10 D_0032bb10 asm("D_0032bb10");
-void func_0019ee80(s32, s32) asm("func_0019ee80");
+void set_bit_in_table(s32, s32) asm("set_bit_in_table");
 void YS__CA_SHIP__ArriveArea(S10*) asm("YS__CA_SHIP__ArriveArea");
 
 void func_00178220(void) {
-    func_0019ee80(D_0032bae0.a, D_0032bae0.b);
+    set_bit_in_table(D_0032bae0.a, D_0032bae0.b);
     D_0032bb10 = D_0032bae0;
     YS__CA_SHIP__ArriveArea(&D_0032bae0);
 }
@@ -472,7 +472,7 @@ void YS__PLAYER__make_movement_carpet(O178* o) {
 namespace q13 {
 typedef unsigned int u128  asm("u128")__attribute__((mode(TI)));
 struct Vec16 { f32 x, y, z, w; } __attribute__((aligned(16)));
-void operator delete(void*) asm("func_001e0158");
+void operator delete(void*) asm("pax_heap_free_1");
 void func_002fd188(void (*)(void)) asm("func_002fd188");  // pool_alloc_block
 struct W41VObj2 { void** vt; };
 extern W41VObj2* D_00361f60_obj asm("D_00361f60");
@@ -570,7 +570,7 @@ struct O178 {
     u8 p164[0x7f8 - 0x164]; u32 f7f8; u8 p7fc[0xb44 - 0x7fc]; D178* b44; u32 b48;
 };
 void func_00179dd0(O178*, u16) asm("func_00179dd0");
-void func_001991a8(s32, u16) asm("func_001991a8");
+void YS__SIGNAL__Call(s32, u16) asm("YS__SIGNAL__Call");
 void* YS__PARTY__exec_command(O178*, B178*) asm("YS__PARTY__exec_command");
 void func_001bbcf8(void*) asm("func_001bbcf8");
 void YS__PLAYER__check_message_wall(O178*) asm("YS__PLAYER__check_message_wall");
@@ -588,7 +588,7 @@ void YS__PLAYER___OVR_exec(O178* o) {
         if (p->b.id) {
             o->b48 = 0;
             if (p->b.flags & 0x10) func_00179dd0(o, p->b.id);
-            func_001991a8(31, o->b44->b.id);
+            YS__SIGNAL__Call(31, o->b44->b.id);
         }
         void* r = YS__PARTY__exec_command(o, o->b44 ? &o->b44->b : 0);
         if (r) {
@@ -656,7 +656,7 @@ struct A { u8 pad[0xb44]; B* b; };
 void YS__PLAYER__exec_reaction_command(A*, S2*) asm("YS__PLAYER__exec_reaction_command");
 void YS__PLAYER__move_stop(A*) asm("YS__PLAYER__move_stop");
 void YS__PLAYER__savemenu(A*, s32) asm("YS__PLAYER__savemenu");
-void func_001991a8(u32, s32) asm("func_001991a8");
+void YS__SIGNAL__Call(u32, s32) asm("YS__SIGNAL__Call");
 void YS__SYSRC__check(s32, A*, void*) asm("YS__SYSRC__check");
 void YS__SYSRC__talk(s32, A*, void*) asm("YS__SYSRC__talk");
 void YS__TREASURE_BOX__open(s32, A*) asm("YS__TREASURE_BOX__open");
@@ -672,7 +672,7 @@ void YS__PLAYER___OVR_exec_command_player(A* a, S2* m) {
         YS__SYSRC__check(a->b->v + 0x500, a, &a->b->v);
         return;
     case 0x7f:
-        func_001991a8(a->b->h, 0);
+        YS__SIGNAL__Call(a->b->h, 0);
         return;
     case 0x37:
         YS__PLAYER__savemenu(a, a->b->v);

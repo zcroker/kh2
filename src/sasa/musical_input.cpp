@@ -516,7 +516,7 @@ static inline void call20(u8* a0) {
     (*(void (**)(u8*))(*(u8**)a0 + 20))(a0);
 }
 
-void func_0022acf8(u8* a0) {
+void sa__MUSICAL_INPUT__close(u8* a0) {
     // One pointer walks both arrays, as in the original loop shape.
     u8* s = a0;
     s32 i = 2;

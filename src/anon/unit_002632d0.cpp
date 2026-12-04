@@ -188,8 +188,8 @@ s32 func_002635d8(void) {
 namespace n00263660 {
 u32 Tz__CmItem__isSoraOnly(u32, u32, u32, u32) asm("_Z22Tz__CmItem__isSoraOnlyjjjj");
 /*TARGET 00263660*/
-u32 func_00263660(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00263660jjjj");
-u32 func_00263660(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 is_halfword14_set(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17is_halfword14_setjjjj");
+u32 is_halfword14_set(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = Tz__CmItem__isSoraOnly(r4, r5, r6, r7);
     r2 = (u32)(*(u16*)((u32)r2 + (s32)(14)));
@@ -219,8 +219,8 @@ namespace n002636b0 {
 u16* Tz__CmItem__isSoraOnly(void) asm("Tz__CmItem__isSoraOnly");
 extern s16 D_00373270[] asm("D_00373270");
 /*TARGET 002636b0*/
-s32 func_002636b0(void) asm("func_002636b0");
-s32 func_002636b0(void) {
+s32 cmitem_id_in_list(void) asm("cmitem_id_in_list");
+s32 cmitem_id_in_list(void) {
     u16 k = *Tz__CmItem__isSoraOnly();
     s32 r = 0;
     for (s32 i = 0; D_00373270[i] >= 0; i++)
@@ -274,7 +274,7 @@ void Tz__CmItem__UseItem(s32 a0)
 namespace n002637e8 {
 u32 func_002570a0(u32) asm("func_002570a0");
 s32 func_002635d8(u32) asm("func_002635d8");
-s32 func_00263660(u32) asm("func_00263660");
+s32 is_halfword14_set(u32) asm("is_halfword14_set");
 /*TARGET 002637e8*/
 s32 func_002637e8(s32 a) asm("func_002637e8");
 s32 func_002637e8(s32 a) {
@@ -282,7 +282,7 @@ s32 func_002637e8(s32 a) {
     if (!a) a = func_002635d8(h) == 0;
     else a = 1;
     if (a == 1) {
-        if (!func_00263660(h)) a = -1;
+        if (!is_halfword14_set(h)) a = -1;
     }
     return a;
 }

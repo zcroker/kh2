@@ -15,8 +15,8 @@
 // 002a92a0 (was src/anon/batch_w21.cpp)
 namespace n002a92a0 {
 u8* func_00294000(s32) asm("func_00294000");
-u8* func_002a92a0(s32 i) asm("func_002a92a0");
-u8* func_002a92a0(s32 i) {
+u8* obj_type8_entry(s32 i) asm("obj_type8_entry");
+u8* obj_type8_entry(s32 i) {
     u8* b = func_00294000(8) + 16;
     return b + i * 16;
 }
@@ -175,7 +175,7 @@ s32 func_002954e0(s32) asm("_ZN2Tz10JmWorldSel11isWorldOpenEi");
 s32 func_00192048(s32) asm("_Z16u_tail4_00192048jjjj");
 s32 Tz__MenuUtil__MakeQuestionStr(s32, void *, s32) asm("Tz__MenuUtil__MakeQuestionStr");
 s32 Tz__JmNewInfo__CheckQuest(s32) asm("Tz__JmNewInfo__CheckQuest");
-W1610Rec *func_002a92a0(s32) asm("func_002a92a0");
+W1610Rec *obj_type8_entry(s32) asm("obj_type8_entry");
 s32 Tz__JmQuest__GetQuestStat(W1610Rec *) asm("Tz__JmQuest__GetQuestStat");
 s32 Tz__JmNewInfo__isQuestNew(s32) asm("Tz__JmNewInfo__isQuestNew");
 s32 Tz__JmNewInfo__isQuestHist(s32) asm("Tz__JmNewInfo__isQuestHist");
@@ -238,7 +238,7 @@ void Tz__JmQuest__UpdateList(void)
     else
     {
       h = 106;
-      W1610Rec *r = func_002a92a0(D_0035f608->e[idx + i].b);
+      W1610Rec *r = obj_type8_entry(D_0035f608->e[idx + i].b);
       new_var2 = 107;
       s32 v = Tz__JmQuest__GetQuestStat(r);
       if (v == 2)

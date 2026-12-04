@@ -184,7 +184,7 @@ ZV2e3250 act_2e3250(void* self) {
 // ---- 2e3260 (src/anon/batch_w43.cpp)
 namespace n2e3260 {
 struct Ent32 { u32 key; u16 id; u8 pad[26]; };
-extern "C" Ent32* func_002e3260(u8* p, u32 key, u32 id) {
+extern "C" Ent32* lookup_entry_by_half(u8* p, u32 key, u32 id) {
     s32 n = *(s32*)(p + 8);
     Ent32* e = (Ent32*)(p + 16);
     for (s32 i = 0; i < n; i++, e++) {

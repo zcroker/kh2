@@ -45,7 +45,7 @@ s32 c8006_getAllFade(void) asm("_ZN2dk10getAllFadeEv");
 s32 c8006_getImd(int) asm("_ZN2dk8Field2DD6getImdEi");
 s32 c8006_getSqd(int) asm("_ZN2dk8Field2DD6getSqdEi");
 void c8006_239bf8(void*, u32) asm("_Z23YI__SEQUENCE__SetNumberjjjj");
-void func_0014aa80(s32, s32, s32);
+void dk__Fade__fadeIn(s32, s32, s32);
 void YI__IMAGE__Init(void*, s32);
 /* Declared as returning s32: this gives the original a2, a0, a1 argument move order. */
 s32 YI__SEQUENCE__Init(void*, s32, void*);
@@ -80,7 +80,7 @@ void dk__KeyHoleJumpEffect__jumpEffectIn_task(u32 a0) {
 void dk__KeyHoleJumpEffect__in(void) {
     c8006_clear();
     c8006_create_task(*(void**)((u8*)c8006_getFieldMode() + 4), 1, 0x1D4C0, (void*)dk__KeyHoleJumpEffect__jumpEffectIn_task);
-    func_0014aa80(c8006_getAllFade(), 1, 0);
+    dk__Fade__fadeIn(c8006_getAllFade(), 1, 0);
     YI__IMAGE__Init(&D_0034af40, c8006_getImd(2));
     YI__SEQUENCE__Init(&D_0034b0e0, c8006_getSqd(2), &D_0034af40);
     c8006_239bf8(&D_0034b0e0, 0);

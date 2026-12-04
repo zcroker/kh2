@@ -21,7 +21,7 @@ u32 func_00149fa8(u32 key) {
 }
 
 struct S10 { u8 a, b, c; u16 d, e, f; };
-void func_001991a8(s32, s32) asm("func_001991a8");
+void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 u8* func_001058e8(void) asm("func_001058e8");
 u8 func_00149fa8_b(s32) asm("func_00149fa8");
 void AREA__MapJump(S10*, u32, s32, s32, s32) asm("AREA__MapJump");
@@ -29,7 +29,7 @@ void AREA__MapJump(S10*, u32, s32, s32, s32) asm("AREA__MapJump");
 // 00149fe0: dk::Field::WorldMapStart
 void dk__Field__WorldMapStart(s32 a, u32 b) asm("dk__Field__WorldMapStart");
 void dk__Field__WorldMapStart(s32 a, u32 b) {
-    func_001991a8(33, 0);
+    YS__SIGNAL__Call(33, 0);
     S10 s;
     u16 m = 0xffff;
     s.a = m;
@@ -82,7 +82,7 @@ void TitleStart(bool flag) {
 void dk__Field2DD__initField(void) asm("dk__Field2DD__initField");
 u8* func_00102c18(u32, u32, void*) asm("func_00102c18");
 void func_0014a830(u8* p) asm("_ZN2dk4Blur9blur_taskEP4TASK");
-void func_0014ae10(void) asm("func_0014ae10");
+void dk__createFieldFadeTask(void) asm("dk__createFieldFadeTask");
 void dk__Monochrome__setEffectCommonRead(u32) asm("dk__Monochrome__setEffectCommonRead");
 void worldmap__Manager__readPackEnable(void) asm("worldmap__Manager__readPackEnable");
 
@@ -92,7 +92,7 @@ void dk__Field__init(void) {
     dk__Field2DD__initField();
     u8* r = func_00102c18(0, 0x124f8, (void*)func_0014a830);
     r[4] = 0;
-    func_0014ae10();
+    dk__createFieldFadeTask();
     dk__Monochrome__setEffectCommonRead(1);
     worldmap__Manager__readPackEnable();
 }

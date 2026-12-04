@@ -151,7 +151,7 @@ u32 YS__STATUS__IsPeterpanPrizeDrain(void) {
 }
 
 void YS__STATUS__StopStart(void) { D_0034f240.bits |= 0x20; }
-void func_00191a38(void) { D_0034f240.bits &= ~0x20; }
+void YS__STATUS__StopEnd(void) { D_0034f240.bits &= ~0x20; }
 
 s32 YS__STATUS__IsDisableZone(void) {
     u32 f = D_0034f240.bits;

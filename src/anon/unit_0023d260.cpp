@@ -61,8 +61,8 @@ namespace n0023d2c8 {
 extern u32 D_0035eb48 asm("D_0035eb48");
 extern u32 D_0035eb4c asm("D_0035eb4c");
 /*TARGET 0023d2c8*/
-void func_0023d2c8(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_0023d2c8jjjj");
-void func_0023d2c8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; D_0035eb48 = a0; D_0035eb4c = a1; }
+void store_globals_two_c(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z19store_globals_two_cjjjj");
+void store_globals_two_c(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; D_0035eb48 = a0; D_0035eb4c = a1; }
 }  // namespace n0023d2c8
 
 // 0023d2e0 (was src/anon/batch_w2.cpp)
@@ -167,8 +167,8 @@ u32 func_0023d410(void) {
 // 0023d438 (was src/anon/auto80_199_queue.cpp)
 namespace n0023d438 {
 /*TARGET 0023d438*/
-u32 func_0023d438(void* a0, u32 a1) asm("_Z13func_0023d438Pvj");
-u32 func_0023d438(void* a0, u32 a1) {
+u32 Tz__MenuObj__MenuObj(void* a0, u32 a1) asm("_Z20Tz__MenuObj__MenuObjPvj");
+u32 Tz__MenuObj__MenuObj(void* a0, u32 a1) {
     u8* s2;
     u8* s0;
     s32 i;
@@ -186,7 +186,7 @@ u32 func_0023d438(void* a0, u32 a1) {
 
     s0 = s2 + 0x660;
     for (i = 3; i != -1; --i) {
-        func_00322ba8(s0);
+        obj_ctor_parts(s0);
         s0 += 0x140;
     }
 
@@ -221,7 +221,7 @@ u32 func_0023d4f8(void* a0, u32 a1) {
 
     s0 = s2 + 0x660;
     for (i = 3; i != -1; --i) {
-        func_00322ba8(s0);
+        obj_ctor_parts(s0);
         s0 += 0x140;
     }
 
@@ -318,8 +318,8 @@ void Tz__MenuObj__Init(Work* w) {
 namespace n0023d7c8 {
 u32 Tz__MenuObj__DestroyObj(...) asm("Tz__MenuObj__DestroyObj");
 /*TARGET 0023d7c8*/
-void func_0023d7c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023d7c8jjjjjjjj");
-void func_0023d7c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void menu_obj_destroy_once(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21menu_obj_destroy_oncejjjjjjjj");
+void menu_obj_destroy_once(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
     r15 = (u32)(*(u8*)((u32)r4 + (s32)(5344)));
     r16 = r4;
@@ -490,7 +490,7 @@ s32 func_00103580() asm("func_00103580");
 Res23da00* func_001a93e8(void*) asm("func_001a93e8");
 Mot23da00* YS__OBJDATA__get_kna(void*, s32, s32) asm("YS__OBJDATA__get_kna");
 void* func_001a9420(void*) asm("func_001a9420");
-void func_0011e260(s32, void*) asm("func_0011e260");
+void kn__ModelObj__setChunkList(s32, void*) asm("kn__ModelObj__setChunkList");
 f32 func_0023e700(Mgr23da00*) asm("func_0023e700");
 void* func_001a9528(void*) asm("func_001a9528");
 void ryj__PAX__init(void*, void*) asm("ryj__PAX__init");
@@ -532,7 +532,7 @@ void Tz__MenuObj__CreateObj(Mgr23da00* m, s32 idx, s32 a2, s32 a3, s32 t0, s32 t
     o->rgba[1] = -128;
     o->rgba[0] = -128;
     o->p92 = func_001a9420(o->mdl);
-    if (o->p92) func_0011e260(o->w48, o->p92);
+    if (o->p92) kn__ModelObj__setChunkList(o->w48, o->p92);
     o->col.set(128, 128, 128, 128);
     if (o->mot) {
         o->f300 = o->mot->len();

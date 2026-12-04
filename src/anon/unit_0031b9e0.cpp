@@ -1001,10 +1001,10 @@ extern u8 D_00347e60 asm("D_00347e60");
 /*TARGET 0031c8e8*/
 // 0x00304db0: definition moved into src/newlib/libc/s_isnan.c
 
-u8 func_0031c8e8(void** p) asm("func_0031c8e8");
+u8 obj_dtor_parts_b(void** p) asm("obj_dtor_parts_b");
 // 0x00304db0: definition moved into src/newlib/libc/s_isnan.c
 
-u8 func_0031c8e8(void** p) {
+u8 obj_dtor_parts_b(void** p) {
     *p = &D_00347e60;
     func_00239870((u8*)p + 24);
     return dk__Obj2D__dtor_base(p);
@@ -1116,7 +1116,7 @@ extern u8 D_00347f98_31ca70[] asm("D_00347f98");
 struct E31ca70 { u8 d[600]; };
 void func_0031c9f8(E31ca70*) asm("func_0031c9f8");
 void func_0031c980(E31ca70*) asm("func_0031c980");
-void func_0031c8e8(E31ca70*) asm("func_0031c8e8");
+void obj_dtor_parts_b(E31ca70*) asm("obj_dtor_parts_b");
 struct MA31ca70 { u8 hdr[8]; E31ca70 e[16]; };
 struct MB31ca70 { u8 hdr[8]; E31ca70 e[4]; };
 struct O31ca70 { u32 vt; u8 pad[32]; MA31ca70 a; u8 p2[12]; MB31ca70 b; u8 p3[12]; MB31ca70 c; };
@@ -1127,7 +1127,7 @@ static inline __attribute__((always_inline)) void name(M* m) \
 }
 DEL31ca70(DelC31ca70, MB31ca70, 4, func_0031c9f8)
 DEL31ca70(DelB31ca70, MB31ca70, 4, func_0031c980)
-DEL31ca70(DelA31ca70, MA31ca70, 16, func_0031c8e8)
+DEL31ca70(DelA31ca70, MA31ca70, 16, obj_dtor_parts_b)
 #undef DEL31ca70
 /*TARGET 0031ca70*/
 void func_0031ca70(O31ca70* o) asm("func_0031ca70");
@@ -1147,7 +1147,7 @@ void func_0031ca70(O31ca70* o)
 namespace n0031cb58 {
 void func_0031c9f8(u8*) asm("func_0031c9f8");
 void func_0031c980(u8*) asm("func_0031c980");
-void func_0031c8e8(u8*) asm("func_0031c8e8");
+void obj_dtor_parts_b(u8*) asm("obj_dtor_parts_b");
 extern u8 D_0034a700[] asm("D_0034a700");
 extern u8 D_00347f98[] asm("D_00347f98");
 // 002ef258: moved to src/anon/unit_002ef1f8.cpp
@@ -1170,7 +1170,7 @@ static inline void Dtor1cb58c(u8* self) {
     if (self + 8 != 0) {
         u8* e = self + 9608;
     l:
-        if (self + 8 != e) { e -= 600; func_0031c8e8(e); goto l; }
+        if (self + 8 != e) { e -= 600; obj_dtor_parts_b(e); goto l; }
     }
 }
 /*TARGET 0031cb58*/

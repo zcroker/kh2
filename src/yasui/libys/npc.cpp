@@ -534,7 +534,7 @@ struct Q16 {
     }
 };
 Q16* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-s32 func_0019b3d0(void*, Q16*) asm("func_0019b3d0");
+s32 YS__UNIT_GROUP__get_in_rtn_appeal_zone(void*, Q16*) asm("YS__UNIT_GROUP__get_in_rtn_appeal_zone");
 void func_0018c438(void*) asm("func_0018c438");
 s32 func_0019b308(void*) asm("func_0019b308");
 void YS__NPC__RTN_ACTION__lot(void*, Q16*, u32, s32, s32, f32, f32) asm("YS__NPC__RTN_ACTION__lot");
@@ -546,7 +546,7 @@ void YS__NPC__check_in_zone(YsNpc* p) {
     ((f32*)&pos)[1] -= 10.0f;
     t = p->field_818;
     if (t == 0) return;
-    id = func_0019b3d0(t, &pos);
+    id = YS__UNIT_GROUP__get_in_rtn_appeal_zone(t, &pos);
     if (id == p->field_a30) return;
     {
         YsNpcRtnAction* q = &p->rtn_action;

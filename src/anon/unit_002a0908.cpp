@@ -159,7 +159,7 @@ void func_002a1cd8(void) asm("func_002a1cd8");
 void func_002a1bf8(void) asm("func_002a1bf8");
 void Tz__JmDiagram__UpdateGra(void) asm("Tz__JmDiagram__UpdateGra");
 s32 func_00276368(void) asm("func_00276368");
-s32 func_00276888(void) asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32 a) asm("func_00287f90");
 s32 func_00287c10(void) asm("func_00287c10");
 void Tz__JmDiagram__LeaveAll(s32 m) asm("Tz__JmDiagram__LeaveAll");
@@ -216,7 +216,7 @@ void Tz__JmDiagram__CtrlSel(void) {
         if (D_0035f5e0) Tz__JmDiagram__UpdateGra();
     }
     if (st == 2) {
-        if (func_00276368() || func_00276888()) {
+        if (func_00276368() || Tz__Jiminy__isExistSeqTbl()) {
             if (pad->rep & 0x1fc) {
                 func_00287f90(0);
                 Tz__JmDiagram__LeaveAll(func_00287c10());

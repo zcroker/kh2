@@ -19,8 +19,8 @@ void func_002368b0(Obj236*) asm("func_002368b0");
 // dead `p = 0` after the loop. cse2 picks the register that is mentioned last in the insn chain as the copy
 // source for the other three slot pointers in the loop preheader, and that has to be the test pointer, while
 // its increment has to come before the others in the latch (experiments log F66_00236d98).
-void func_00236d98(Obj236* obj) asm("func_00236d98");
-void func_00236d98(Obj236* obj) {
+void YI__IMAGE_CACHE__Load(Obj236* obj) asm("YI__IMAGE_CACHE__Load");
+void YI__IMAGE_CACHE__Load(Obj236* obj) {
     s32 d, e, g, i, j, k2, k1;
     s32 n;
     s32 last;

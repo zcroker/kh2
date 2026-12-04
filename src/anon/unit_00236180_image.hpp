@@ -30,7 +30,7 @@ struct YiImageRaw {
     u8 tex_xfer[0x60]; // 0x40 sceGsLoadImage for the texture
     u8 clut_xfer[0x60];// 0xa0 sceGsLoadImage for the CLUT
     u8 pad_100[0x90];  // 0x100 GIF packet
-    u8 field_190;      // 0x190 nonzero: upload through func_00236d98
+    u8 field_190;      // 0x190 nonzero: upload through YI__IMAGE_CACHE__Load
     u8 pad_191[3];
     u32 field_194;     // 0x194
     s8* gray_done;     // 0x198 set to 1 by ClutGray

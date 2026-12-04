@@ -85,7 +85,7 @@ struct Pad1abb { u64 d0; u64 trig; };
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 void YI__SEQUENCE__SetNumber(u8*, s32) asm("YI__SEQUENCE__SetNumber");
 s32 func_00239d10(u8*) asm("func_00239d10");
-void func_001991a8(u32, s32) asm("func_001991a8");
+void YS__SIGNAL__Call(u32, s32) asm("YS__SIGNAL__Call");
 void func_001ac728(u8*) asm("func_001ac728");
 void YS__CURSOR__exec(YsCursor* s, u8* q, Pad1abb* pad) asm("YS__CURSOR__exec");
 void YS__CURSOR__exec(YsCursor* s, u8* q, Pad1abb* pad)
@@ -108,7 +108,7 @@ void YS__CURSOR__exec(YsCursor* s, u8* q, Pad1abb* pad)
     }
     case 2:
         if (!func_00239d10((u8*)&s->seq)) {
-            func_001991a8(s->field_8, 0);
+            YS__SIGNAL__Call(s->field_8, 0);
             func_001ac728(q);
             s->state = 0;
         }
@@ -516,11 +516,11 @@ u32 YS__WINDOW__draw(u32 a0, u32 a1, u32 a2, u32 a3) {
 }
 
 namespace w11 {
-void func_001991a8(s32, u32) asm("func_001991a8");
+void YS__SIGNAL__Call(s32, u32) asm("YS__SIGNAL__Call");
 void YS__WINDOW__close(YsWindow* p) asm("YS__WINDOW__close");
 void YS__WINDOW__close(YsWindow* p) {
     p->state = 4;
-    func_001991a8(34, p->id);
+    YS__SIGNAL__Call(34, p->id);
 }
 }
 

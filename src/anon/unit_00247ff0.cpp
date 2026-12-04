@@ -1012,7 +1012,7 @@ void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_00287cc0(s32) asm("func_00287cc0");
 s32 func_002887c8(void) asm("func_002887c8");
 void func_00288750(void (*)(void)) asm("func_00288750");
-Ent36* func_0024ac38(s32) asm("func_0024ac38");
+Ent36* entry36_by_index(s32) asm("entry36_by_index");
 void trte_pop_cursor_pos(void) asm("trte_pop_cursor_pos");
 s16* func_0024b1a0(s32) asm("func_0024b1a0");
 s32 func_0024ad50(void) asm("func_0024ad50");
@@ -1049,7 +1049,7 @@ static inline u8* NewLayout(void) {
     YI__LAYOUT__LAYOUT(o + 48);
     return o;
 }
-static inline Ent36* GetEnt(s32 i) { return D_0035eda0 = func_0024ac38(i); }
+static inline Ent36* GetEnt(s32 i) { return D_0035eda0 = entry36_by_index(i); }
 /*TARGET 002499b8*/
 void Tz__TRTE__Setup(void) asm("Tz__TRTE__Setup");
 void Tz__TRTE__Setup(void) {

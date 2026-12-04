@@ -117,7 +117,7 @@ void dk__Motion__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {  // noop_ret_b
 
 // 00161538 (was gap)
 namespace g00161538 {
-void f(u8* p) asm("func_00161538");
+void f(u8* p) asm("dk__Motion__initMotionTime");
 void f(u8* p) { *(u32*)&((DkMotion1614*)p)->time = 0; }
 }  // namespace g00161538
 
@@ -188,7 +188,7 @@ struct VObj { s32 (**vt)(...); };
 // 0x0015aa98: definition moved into src/anon/unit_0015a810.cpp
 
 void* func_00161548(void*) asm("func_00161548");
-void func_00161770(void*) asm("func_00161770");
+void dk__Motion__setBoundingBox(void*) asm("dk__Motion__setBoundingBox");
 void func_001616d8(void*) asm("func_001616d8");
 /*TARGET 001615e8*/
 void dk__Motion__start(u8* p, f32 f) asm("dk__Motion__start");
@@ -199,7 +199,7 @@ void dk__Motion__start(u8* p, f32 f) {
     if (v) {
         ((FU*)&m->time)->f = f;
         m->length = (f32)((s32 (*)(VObj*))v->vt[2])(v);
-        func_00161770(p);
+        dk__Motion__setBoundingBox(p);
         func_001616d8(p);
     }
 }
@@ -295,8 +295,8 @@ void func_001447e0(void*, void*, void*) asm("func_001447e0");
 
 typedef void (*VFn3)(void*, void*, void*);
 /*TARGET 00161770*/
-void func_00161770(u8* p) asm("func_00161770");
-void func_00161770(u8* p) {
+void dk__Motion__setBoundingBox(u8* p) asm("dk__Motion__setBoundingBox");
+void dk__Motion__setBoundingBox(u8* p) {
     u8 a[16];
     u8 b[16];
     DkMotion1614* m = (DkMotion1614*)p;
@@ -730,7 +730,7 @@ void to_1025f8(s32, W1814Obj*) asm("to_1025f8");
 W1814Obj* func_00102c18(s32, s32, void*) asm("func_00102c18");
 W1814Cur* func_00102c80(void) asm("func_00102c80");
 void func_001619e8(void) asm("func_001619e8");
-void func_001620a8(void) asm("func_001620a8");
+void dk__Camera__createMultiCameraTask(void) asm("dk__Camera__createMultiCameraTask");
 void func_001623b0(void) asm("func_001623b0");
 void func_00161c88(void) asm("func_00161c88");
 void func_00161d48(void) asm("func_00161d48");
@@ -744,7 +744,7 @@ void dk__Camera__crossFadeStartTask(W1814Arg* a) {
     }
     if (a->m10 == 0) {
         func_001619e8();
-        func_001620a8();
+        dk__Camera__createMultiCameraTask();
     }
     W1814Obj* o;
     if (a->m10 == 1) D_0034c774 = o = func_00102c18(1, 0x16007, (void*)func_00161d48);
@@ -902,8 +902,8 @@ void ryj__EFFECT__DrawTask(void) asm("ryj__EFFECT__DrawTask");
 void func_00106998(s32) asm("func_00106998");
 u8* func_00102c18(s32, s32, void (*)(void)) asm("func_00102c18");
 /*TARGET 001620a8*/
-void func_001620a8(void) asm("func_001620a8");
-void func_001620a8(void)
+void dk__Camera__createMultiCameraTask(void) asm("dk__Camera__createMultiCameraTask");
+void dk__Camera__createMultiCameraTask(void)
 {
     func_00106998(1);
     func_00102c18(5, 6000, dk__Camera__packet_kick);

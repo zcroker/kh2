@@ -229,8 +229,8 @@ void func_001d5458(void* self) {}
 
 // 001d5460 (from src/anon/tiny_leaf.cpp)
 namespace n001d5460 {
-u32 func_001d5460(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d5460");
-u32 func_001d5460(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 is_byte8_eq30(u32 a0, u32 a1, u32 a2, u32 a3) asm("is_byte8_eq30");
+u32 is_byte8_eq30(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
     r2 = (u32)((U1d4f40Kind*)r4)->kind;
     r2 = (u32)(r2 ^ 0x001eu);
@@ -244,8 +244,8 @@ namespace n001d5470 {
 u8* func_00168b38_5470(u32, s32, u32) asm("bar_find_nth");
 void YS__IMAGE_DATA__set_by_bar(u32*, u32, s32) asm("YS__IMAGE_DATA__set_by_bar");
 union UA_001d5470 { u32 i; u16 h; u8 b; };
-void func_001d5470(u32* s, u32 a1, u8* a2) asm("func_001d5470");
-void func_001d5470(u32* s, u32 a1, u8* a2) {
+void YS__MISSION_CAMERA__set(u32* s, u32 a1, u8* a2) asm("YS__MISSION_CAMERA__set");
+void YS__MISSION_CAMERA__set(u32* s, u32 a1, u8* a2) {
     s[1] = ((BarEntry*)func_00168b38_5470(a1, -1, ((UA_001d5470*)(a2 + 4))->b))->data;
     s[2] = ((UA_001d5470*)(a2 + 6))->h;
     if (!((UA_001d5470*)(a2 + 5))->b) return;
@@ -263,7 +263,7 @@ void YS__EVENT__EVENT(W93Ef*, u32, u32) asm("YS__EVENT__EVENT");
 u32 YS__OBJ__SearchByEntry(u32) asm("YS__OBJ__SearchByEntry");
 void YS__EVENT__set_camera_target(W93Ef*, u32) asm("YS__EVENT__set_camera_target");
 void YS__EVENT__start(W93Ef*) asm("YS__EVENT__start");
-void func_001d30f8(void*, s32, s32) asm("func_001d30f8");
+void store_pair(void*, s32, s32) asm("store_pair");
 u32 YS__ENEMY__GetLastAttacker(void) asm("YS__ENEMY__GetLastAttacker");
 extern u32 D_00350438 asm("D_00350438");
 void YS__MISSION_CAMERA__start(W93Spec* s, u32 a, u8 flag) asm("YS__MISSION_CAMERA__start");
@@ -285,7 +285,7 @@ void YS__MISSION_CAMERA__start(W93Spec* s, u32 a, u8 flag)
     switch (s->kind) {
     case 0: break;
     case 902: YS__EVENT__set_camera_target(o, YS__ENEMY__GetLastAttacker()); break;
-    case 1679: func_001d30f8(o->f64, 4, 0); break;
+    case 1679: store_pair(o->f64, 4, 0); break;
     case 1726: YS__EVENT__set_camera_target(o, D_00350438); break;
     default: YS__EVENT__set_camera_target(o, YS__OBJ__SearchByEntry(s->kind)); break;
     }
@@ -352,23 +352,23 @@ void YS__SINGLETON_SE__SINGLETON_SE(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (vo
 
 // 001d5700 (from src/anon/tiny.cpp)
 namespace n001d5700 {
-void func_001d5730(void*) asm("func_001d5730");
+void YS__SINGLETON_SE__stop(void*) asm("YS__SINGLETON_SE__stop");
 void func_001d5700(BD_VALUE* bd) asm("func_001d5700");
-void func_001d5700(BD_VALUE* bd) { func_001d5730(bd); }
+void func_001d5700(BD_VALUE* bd) { YS__SINGLETON_SE__stop(bd); }
 } // n001d5700
 
 // 001d5718 (from src/anon/tiny.cpp)
 namespace n001d5718 {
-void func_001d5730(void*) asm("func_001d5730");
+void YS__SINGLETON_SE__stop(void*) asm("YS__SINGLETON_SE__stop");
 void YS__SINGLETON_SE__dtor(BD_VALUE* bd) asm("YS__SINGLETON_SE__dtor");
-void YS__SINGLETON_SE__dtor(BD_VALUE* bd) { func_001d5730(bd); }
+void YS__SINGLETON_SE__dtor(BD_VALUE* bd) { YS__SINGLETON_SE__stop(bd); }
 } // n001d5718
 
 // 001d5730 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d5730 {
 u32 SOUND__destroySe(...) asm("SOUND__destroySe");
-void func_001d5730(u32* bd) asm("func_001d5730");
-void func_001d5730(u32* bd) {
+void YS__SINGLETON_SE__stop(u32* bd) asm("YS__SINGLETON_SE__stop");
+void YS__SINGLETON_SE__stop(u32* bd) {
     if (bd[0] != 0u) {
         SOUND__destroySe(bd[0], 10);
         bd[0] = 0u;
@@ -388,7 +388,7 @@ void YS__SINGLETON_SE__exec(u32* a0, u32 a1) {
 
     if (t6 != 0) {
         if (s16->cur_se != t6) {
-            func_001d5730();
+            YS__SINGLETON_SE__stop();
             u32 v0 = sound_create_se_at_pos(s16->req_se, s17);
             s16->handle = v0;
             s16->cur_se = s16->req_se;
@@ -401,7 +401,7 @@ void YS__SINGLETON_SE__exec(u32* a0, u32 a1) {
         return;
     }
 
-    func_001d5730();
+    YS__SINGLETON_SE__stop();
 }
 } // n001d5770
 

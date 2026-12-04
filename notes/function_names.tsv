@@ -6228,3 +6228,315 @@ addr	name	source	confidence	reason
 002e8b10	Ts__static_init	opus-helper	sure	listed in .ctors (ctors_dtors.ld) for src/anon/unit_002e7b10.cpp, so it is the unit static constructor function (role sure; name part from most named functions in the unit (44 of 44) are Ts::*)
 002ead78	Ts__ACTION_DICE__static_init	opus-helper	sure	listed in .ctors (ctors_dtors.ld) for src/anon/unit_002eaa68.cpp, so it is the unit static constructor function (role sure; name part from most named functions in the unit (4 of 6) are Ts::ACTION_DICE::*)
 002ee568	unit_002ecdb0__static_init	opus-helper	sure	listed in .ctors (ctors_dtors.ld) for src/anon/unit_002ecdb0.cpp, so it is the unit static constructor function (role sure; name part from unit file src/anon/unit_002ecdb0.cpp)
+# addr	name	opus-review	likely	evidence (review of the 374 'likely' rows of notes/naming_worklist.md, 2026-12-05; 'accepted' = proposed name kept, 'changed' = better name). Apply with: tools/rename_fn.py --allow-unsourced (31 rows sit in linked C++ units the build maps by unit, not by function)
+00102470	TASK__sleep_2	opus-review	likely	accepted: stores (x - const) into the task coroutine's timer and switches back to the manager's jmpbuf: a timed sleep/yield; callers are script interpreters (LIBRETTO CodeParser, worldmap Libretto parse)
+00103560	MENU__getReserveType	opus-review	likely	accepted: one-line getter of a MENU global right after MENU::getType (0x103550), which reads a sibling global
+00109450	vram_block_table_fill	opus-review	likely	changed: body fills entries [start,start+count) of a 512-entry word table D_003a84d0 with val (val 0 clears all) and returns 1 when nothing changed; no ModelObj argument, so not VU1Draw::unlinkModel; called by kn__VU1Draw__checkVRAM
+0010ab80	kn__VU1Draw__frameBuffer2Texture	opus-review	likely	accepted: sends a fixed 0x17-qword GS direct packet (D_003a8ed0) via kn::Vif1::addGsDirectPacket; sits between VU1Draw::shadowTextureSoft and other VU1Draw code
+0010c9f8	kn__Friend__startHop	opus-review	likely	changed: in the kn::Friend unit, only caller kn::Friend::battleAction; turns angle (deg->rad) plus the friend's facing into a direction, calls YS::OBJ::prepare_hop and starts motion 3; E3 class YS::TEST_ACTION does not fit (0 of 2 neighbours)
+00112c58	kn__Friend__startLeave	opus-review	likely	changed: returns nothing and only sets bit 0x40000000 in word +0xB7C of the friend; a setter, so the E3 "isStartLeave" (a query) is wrong; called by trap_friend_is_start_leave
+00114c30	kn__Pin__Pin_2	opus-review	likely	changed: second of the two constructors that install vtable D_003467b8 (FriendPersonality base ctor, then vtable); class order Auron, Pin, Mulan, Aladdin, Sparrow matches the named ctors around it; _2 like kn__Auron__Auron_2 (first ctor 00114be8 still unnamed)
+001151f8	kn__Beast__Beast_2	opus-review	likely	changed: second constructor installing vtable D_00346e80 (first is 001151b0); same pattern as kn__Aladdin__Aladdin_2
+00115240	kn__Beast__dtor_base	opus-review	likely	changed: not a constructor: resets vtable D_00346e80 (Beast's, set by 001151f8) and calls kn::FriendPersonality dtor_base, same as kn__Mulan__dtor_base; "Tron" is wrong
+00115350	kn__Jack__Jack_2	opus-review	likely	changed: second constructor installing vtable D_00347050 (first is 00115308); same pattern as kn__Sparrow__Sparrow_2
+00115738	kn__Riku__Riku	opus-review	likely	accepted: only constructor installing vtable D_00347550, last friend personality in the unit; E3 sim-med
+0011bfa0	fmatrix_static_init_destruct	opus-review	likely	changed: listed via its .ctors/.dtors wrappers func_0011c0e8/func_0011c108; body is gcc's static init (init==1 && prio==0xffff) that stores an identity matrix into D_003478f0; not kn::RotTransPers
+0011cdf0	kn__ModelObj__drawImmediate	opus-review	likely	accepted: builds local/world matrices from the passed matrices and draws with a copy of the draw descriptor; calls kn::Vif1 immediate path (001342a8 closeImmediatePacket); callers include menu::ObjWidget::draw
+0011e260	kn__ModelObj__setChunkList	opus-review	likely	changed: stores a chunk list, binds chunk 0 via func_0011e410, then for chunks 1..n calls kn::ModelObj::addAnimation and synchronizeAnimation; it binds animations, not a texture
+00127a88	kn__Motion__duplicateMotionContext	opus-review	likely	accepted: allocates n*80+32 from the given allocator and copies the source context's position/scale/matrix arrays; next function is kn__Motion__destroyMotionContext
+00131f48	chunk_tree_rebase	opus-review	likely	changed: recursive relocation: for list chunks (type -1) recurses into children, for type 0 rewrites the +116 pointer of each 144-byte entry by (p - base); only caller bar_rebase; no texture setup
+00132330	kn__AnimationWork__getOuter	opus-review	likely	accepted: returns the owner field of AnimationWork; neighbours are AnimationWork methods
+00132348	kn__AnimationWork__setData	opus-review	likely	accepted: stores the chunk pointer field; neighbours getType/getNext are AnimationWork
+00132360	kn__AnimationWork__getSync	opus-review	likely	accepted: one-field getter of AnimationWork right after setNext; E3 sim-low but class and shape agree
+00132cb8	kn__TEXAnmWork__swap	opus-review	likely	accepted: toggles member_index between 0 and 2 (double buffer swap); TEXAnmWork neighbours
+00132cd0	kn__TEXAnmWork__getX	opus-review	likely	accepted: returns field +0x10 of the current TexAnm data or -1; first of four consecutive getters (+10,+12,+14,+16) = X,Y,W,H
+00132d00	kn__TEXAnmWork__getY	opus-review	likely	accepted: returns +0x12 of current TexAnm data or -1 (see getX)
+00132d30	kn__TEXAnmWork__getW	opus-review	likely	accepted: returns +0x14 of current TexAnm data or -1 (see getX)
+00132d60	kn__TEXAnmWork__getH	opus-review	likely	accepted: returns +0x16 of current TexAnm data or -1 (see getX); next is getPixelData
+001342a8	kn__Vif1__closeImmediatePacket	opus-review	likely	accepted: calls 00133e50 then 00133f40; only caller is drawImmediate (0011cdf0); next is kn__Vif1__addGsDirectPacket
+001363a0	dk__BGSE__loadAreaSe	opus-review	likely	changed: in bgse.cpp, only caller dk::BGSE::areaRead; loads the area's SE bank (sound_get_seb_filename) and wave file through dk::BGSE alloc/readFileThread and sound_set_se_impl; class gb::SE (0 of 2 neighbours) is wrong
+001369f0	dk__BGSE__fieldInit	opus-review	likely	accepted: sets the six cached bank ids of D_003b8b20 to -1; neighbours dk::BGSE fieldExit/terminate; called by areaRead
+00137890	dk__TREASURE_EVENT_INFO__init	opus-review	likely	changed: sets up a treasure object (func_00138d60 with resource 11100) and stores item id and message id; called once by dk::TREASURE_INFO::createEventInfo and sits just before dk__TREASURE_EVENT_INFO__destroy; it is a setup, not a per-frame update
+0013aed8	dk__COMMAND_ONE__exit	opus-review	likely	accepted: releases the COMMAND_ONE globals (virtual delete of D_00348050, destructs a 36x784-byte array and frees it, then D_00348054) and zeroes them; follows dk__COMMAND_ONE__init
+0013f198	dk__FadeBlackJumpEffect__jumpEffectOut_task	opus-review	likely	accepted: task callback: when bit 2 of the fade state is clear it kills its own task and calls the out-finish routine; installed by dk::JumpEffect::out
+001400b0	dk__ObjCamera__stepRadiusToDefault	opus-review	likely	changed: moves ObjCamera radius toward defaultLockRadius by x (with min/max clamps) when they differ by >= 1; takes one float, not the vectors/floats of E3 springDamp
+001431e8	dk__Octree__showSky	opus-review	likely	accepted: forwards the global octree draw file D_00348800 to 00148528, which sets flag 4 (the "draw this object" bit tested in the draw sort) on the two sky objects
+00146390	dk__OctDrawFile__collectVisibleNodes	opus-review	likely	changed: recursive octree walk: skips nodes failing dk::OctDrawFile::occlusionCulling, pushes visible item indices with array_push_short, recurses into up to 8 children; called by drawTree; nothing about scissor groups
+00148528	dk__OctDrawFile__showSky	opus-review	likely	accepted: sets flag 4 (draw bit) on the two sky objects at +0x5370/+0x5374; its pair 00148560 clears the same bit
+00148a08	dk__OctDrawFile__drawRequestOneObject	opus-review	likely	accepted: marks the object's group (flag 1) and the object (flag 2) as requested for drawing; signature (ObjDrawList*) fits
+00148c50	dk__OctDrawFile__selectShadowGroup	opus-review	likely	accepted: recursive node walk testing triangles with dk::Aabbox::intersectInBox and collecting group ids with a counter; argument list matches (int node, Aabbox&, int&, int, ObjDrawList**)
+00148e40	dk__OctDrawFile__drawShadowObject	opus-review	likely	accepted: recursively collects objects with flag 8 or 0x40 into an output list with a count; matches (ObjDrawList*, ObjDrawList**, int&); called by drawObjectAll
+00148ef0	dk__OctDrawFile__drawShadowModel	opus-review	likely	accepted: takes (list, n), builds a DrawParam and a box union over the listed objects and draws; called by drawObjectAll after drawShadowObject
+001491d8	dk__MapFile__clear	opus-review	likely	changed: the object file puts dk::MapFile::clear() at this offset (0x30 into mapfile.o); the constructors are 001491a8/001491c0 and just call clear(); body zeroes all MapFile fields
+001492e0	dk__MapFile__getPaxAddress	opus-review	likely	accepted: object symbol dk::MapFile::getPaxAddress() at this offset agrees with E3
+001493e8	dk__MapFile__setMapFile	opus-review	likely	accepted: object symbol dk::MapFile::setMapFile(char const*) at this offset agrees with E3
+00149428	dk__MapFile__readRequest	opus-review	likely	accepted: object symbol dk::MapFile::readRequest() agrees with E3; calls the cache-buffer read request with the map name
+00149448	dk__MapFile__init	opus-review	likely	accepted: object symbol dk::MapFile::init() agrees with E3; allocates the map cache buffer and loads every map section
+00149bd0	dk__MapFile__exit	opus-review	likely	accepted: object symbol dk::MapFile::exit() agrees with E3; frees the map cache buffer
+00149be8	dk__Area__setMapFile	opus-review	likely	accepted: object symbol dk::Area::setMapFile(char*) agrees with E3; forwards to the static MapFile
+00149cb8	dk__Area__start	opus-review	likely	accepted: object symbol dk::Area::start() agrees with E3 med tier
+00149db8	dk__Area__exit	opus-review	likely	accepted: object symbol dk::Area::exit() at this offset; destroys Glow and clears the area heap pointer; called by AREA::Exit
+00149de0	dk__Area__cacheBuffDestroy	opus-review	likely	accepted: object symbol dk::Area::cacheBuffDestroy(AREA*) agrees with E3 med; frees cache buffers 1070/900/950/...
+00149ec0	dk__Area__finalizer	opus-review	likely	accepted: object symbol dk::Area::finalizer(AREA*) agrees with E3 high; tears down all area layers and calls cacheBuffDestroy
+0014a9a0	dk__Fade__fadeSetup	opus-review	likely	accepted: fade.cpp; sets fade length/step (128/(2n)) and black or white colour with GS alpha; called by fadeIn; E3 high
+0014aa80	dk__Fade__fadeIn	opus-review	likely	accepted: sets state 1, colour flag and calls fadeSetup; sits next to dk__Fade__fadeOut; callers are the fade-in traps/events; E3 high
+0014acd8	dk__allFadeDisable	opus-review	likely	accepted: sets the global fade-disable flag D_00349b10 = 1; pairs with 0014ace8 (sets 0)
+0014ace8	dk__allFadeEnable	opus-review	likely	accepted: sets D_00349b10 = 0, the pair of allFadeDisable; called by Tz::CmGra::Exit
+0014ad20	dk__createFadeTask	opus-review	likely	accepted: resets fades then creates a task running func_0014ac18 at priority 0x50910
+0014ad58	dk__initWide	opus-review	likely	accepted: positions four 512x35 rects at y=0 and y=381: the widescreen letterbox bars
+0014ae10	dk__createFieldFadeTask	opus-review	likely	accepted: clears all fade objects, calls initWide, registers four field tasks; called by dk::Field::init
+001515b0	dk__TIMER__forceLeave	opus-review	likely	accepted: calls the virtual at +20 on every active TIMER part (main, 10 digits, 4 extras); called by TIMER::update and the timer close paths; same class as neighbour TIMER::close
+00158920	dk__ScopeCamera__setTargetPos	opus-review	likely	accepted: stores one 16-byte vector into D_0034a9a0; its only caller is YS::trap_camera_set_scope_target_pos, and the next function is dk::ScopeCamera::destroy
+00159790	dk__TalkCamera__calcCamera	opus-review	likely	accepted: talkcamera.cpp; computes the talk camera from YS::TARGET::make_talk_camera_collision and the target position; called by TalkCamera::update; E3 high
+00159c20	dk__TalkCamera__create	opus-review	likely	changed: it creates the talk camera task (FIELD_CreateTask with dk::TalkCamera::ensureTask) and sets a blend time; it creates, so E3 "destroy" is wrong
+0015a708	dk__TargetCamera__destroy	opus-review	likely	accepted: object symbol dk::TargetCamera::destroy() at this offset agrees with E3
+0015b7f8	dk__RadarRect__createRect	opus-review	likely	accepted: defined as the init() method of the radar rect struct; only caller dk::Radar::create; next is dk__RadarRect__updateRect; E3 med
+0015c6d0	dk__MapColor__setup	opus-review	likely	changed: copies a MapColor into the three map-colour globals, recomputes, and defaults fog max to 255; next is dk__MapColor__setFogFar; called by dk::Octree::create; not a ray/polygon test
+0015d2e8	dk__EventCamera__lookAt	opus-review	likely	accepted: takes eye, target, projection mode, three flags and two floats, then kn::Camera::lookAtRoll and kn::Projection::setFOV; matches the E3 signature; called by sa::EVENT::camera_ctrl
+0015de98	dk__Glow__create	opus-review	likely	accepted: allocates a 4928-byte panel from the area heap, constructs it into D_0034b240 and runs its first virtual; called by 0015df68
+0015df68	dk__Glow__createArea	opus-review	likely	accepted: calls Glow create then turns glow on or runs the off path; called by dk::Area::start
+0015ef38	dk__Map__getModelObj	opus-review	likely	accepted: map.cpp; returns the first word of the map model object D_00348818 via func_00143318; used by Map::setVisibleGroup and setAnimationSpeedRatio
+00161538	dk__Motion__initMotionTime	opus-review	likely	accepted: zeroes the Motion time field (+76); next to dk::Motion methods; called when a motion starts
+00161770	dk__Motion__setBoundingBox	opus-review	likely	accepted: gets the model's bounding box through its virtual +20 and stores it at +84; called by dk::Motion::start
+001620a8	dk__Camera__createMultiCameraTask	opus-review	likely	accepted: registers the full set of per-camera draw/calc tasks; called by dk::Camera::crossFadeStartTask; next to isMultiCrossFade
+00164578	dk__OctCollFile__collisionSphere	opus-review	likely	accepted: recursive sphere test against the world with dk::OctCollFile::collideWithWorld (max 6 retries); only caller is dk__OctCollFile__collisionSphere_2
+00165f70	dk__OctCollFile__selectOcclusionFrustum	opus-review	likely	accepted: walks groups/items/triangles building occluder polygons into an output list with a count; called by dk::Octree::buildOcclusionFrustum; argument shape matches the E3 signature
+001665d8	dk__Tim2__getWidthHeight	opus-review	likely	accepted: reads width/height (u16), two GS register words, and more from a TIM2 header into six out-parameters; same arity as the E3 signature
+00167658	YS__PAD__clear	opus-review	likely	accepted: ANDs four 64-bit button words with the given u64 mask and zeroes the analog/state fields; called by every pad_* lock/map/read routine; matches YS::PAD::clear(unsigned long long)
+00169398	YS__OBJ__OBJ	opus-review	likely	accepted: constructor: installs the OBJ vtable, initialises the 0x9b0-byte object and calls YS::OBJ::link; parameters (id, entry, int, pos, rot) match YS::OBJ::OBJ(unsigned, OBJENTRY const*, unsigned, FVector const&, float); callers include STDOBJ and PRIZEBOX ctors
+00169f98	YS__OBJ___OVR_initialize	opus-review	likely	accepted: vtable slot 2 of the YS::OBJ table; starts the object's VM script from its bar (type 3) unless flag 0x20 and copies the start position; called as the base by YS::STDOBJ::_OVR_initialize
+0016a2e0	YS__OBJ__destroy	opus-review	likely	accepted: if destroyed-bit 0x40 is clear, calls the object's virtual +28 and sets the bit; callers are DestroyTask and the force_destroy overrides; next is YS__OBJ___OVR__destroy
+0016c168	YS__OBJ__footstep	opus-review	likely	accepted: looks up the object's ground material and picks a footstep sound id from a per-material table; called by YS::ACTION_IDLE::control
+0016cc18	YS__VM__syscallback	opus-review	likely	accepted: builds a temporary YS::VM, runs YS::VM::exec on the given or own object, restores the VM globals; sits between YS::VM::call and YS::VM::callback
+0016e3e0	YS__trap_effect_dir	opus-review	likely	accepted: trap: rotates (0,0,1) by the rotation in its argument and returns the direction vector in the same slot; between trap_effect_fadeout and trap_effect_set_color
+0016fab0	YS__CACHE_BUFF__SetPlayerBlockSize	opus-review	likely	accepted: writes two sizes into the CACHE_BUFF state D_01c5f460 (+8, +12, +16); next to CACHE_BUFF heap_alloc; two int args like the E3 signature
+00170f98	YS__trap_sysobj_appear	opus-review	likely	accepted: trap: calls YS::OBJENTRY::Appear for the given entry at the origin facing pi; between trap_sysobj_is_exist and trap_sysobj_moveto
+00172368	YS__trap_obj_hover	opus-review	likely	accepted: trap: calls YS::OBJ::hover with the object, a vector and a float; next is trap_obj_is_hover
+001734b0	YS__trap_bg_set_uvscroll_speed_task	opus-review	likely	accepted: task: counts down, then sets the map model animation speed ratio (type 2) and kills itself; created by YS::trap_bg_set_uvscroll_speed
+00173918	YS__trap_obj_get_moved	opus-review	likely	accepted: trap: returns a copy of the object's movement vector (+0x860) through a static; between trap_obj_is_air and trap_obj_is_motion_in_loop
+00173e38	YS__trap_obj_act_shout	opus-review	likely	accepted: trap: passes the object's ACT (+0x300), an int and a float to a YS::ACT routine (func_00188470, next to YS::ACT::reflect)
+00175108	YS__trap_sheet_set_element_rate	opus-review	likely	accepted: trap: calls func_001a2438, a YS::SHEET routine that writes an element-indexed rate (default 100); between trap_sheet_add_munny and trap_sheet_attack_level
+00175328	YS__trap_prize_appear_num	opus-review	likely	accepted: trap: calls func_001a5880, the YS::PRIZE routine (next to PRIZE::Appear) that spawns n prizes of a kind at a place; between trap_prize_num_ca and trap_tutorial_pause
+0017aad0	YS__ACTION__static_init_destruct	opus-review	likely	changed: gcc static init/destruct body (tests init==1 && prio==0xffff, builds the battle command objects); its .ctors wrapper is 0017bf00 (YS__ACTION__static_init in the sure list); named like field_static_init_destruct instead of reusing the E3 __sti__ name of the wrapper
+0017ec30	YS__MOTION__hook	opus-review	likely	accepted: converts a motion id with YS::MOTION::id_to_num, looks it up in the motion set and stores it in the MOTION hook field (+4) via 0017ec28; motion.cpp, between MOTION free_mset and id_to_num
+0017fd20	YS__MOTION__is_magic_exec	opus-review	likely	accepted: returns whether the current motion id is in 56..73; used by YS::ACTION_LKDASH::check_cancel and MOTION::calc
+00180e28	YS__MOTION__exec_effect	opus-review	likely	accepted: walks the motion's linked effect list and removes effects that ended (func_001dc9d0); called by YS::MOTION::exec; follows MOTION::link_effect
+00182838	YS__UNIT__UNIT	opus-review	likely	accepted: object symbol YS::UNIT::UNIT(unsigned, unsigned, unsigned char) at this offset agrees with E3
+001881f8	YS__ACT__push	opus-review	likely	accepted: looks up the named act in the ACT table and pushes it (func_00187ef0) unless flag 1 is set; called by YS::ACT::child_push and trap_obj_act_push
+00188a28	YS__PARTRAM__add_item	opus-review	likely	accepted: puts item v into the first free slot of the party item list (reusing its old slot if present); called by YS::ITEM::Get; between PARTRAM set_item_max and recharge
+00189068	YS__SAVERAM_BATTLE__get_kill_count_pt	opus-review	likely	accepted: returns a pointer to the kill counter for ids 1000..1071 (+4696) or 3000..3011 (+5080), else 0; called by YS::SAVERAM_BATTLE::inc_kill_count
+0018efe8	set_flag_80_when_ne2	opus-review	likely	accepted: sets bit 0x80 of the word at +4 unless the byte at (+40)->+19 is 2; called by YS::ATTACK_WORK::draw_refmark
+00190a80	YS__TARGET__search_revenge	opus-review	likely	accepted: picks the priority target, else the object's last attacker (+0xaec) if valid, else the player, and sets it as the target; next is TARGET::search_lockon
+00191a38	YS__STATUS__StopEnd	opus-review	likely	accepted: clears status bit 0x20 that StopStart (previous function) sets
+00192818	YS__MESSAGE___get_page_size	opus-review	likely	accepted: forwards (font, style, out size) to the size routine to_192528; called by YS::MESSAGEDRAW::draw_line; argument list matches the E3 signature
+00194468	YS__OBJ__show_shadow	opus-review	likely	accepted: sets the shadow sub-mode from the object's shadow mode and toggles flag 0x200; callers include sa::EVENT::set_kage_seq (kage = shadow) and kn::Stitch::end_limit
+001948c0	YS__AREAINFO__IsMonochrome	opus-review	likely	accepted: tests area-info flag 2 through u_call4_00194830 (same helper as IsIndoor); callers dk::Monochrome::init/exit
+00196618	find_record_by_pair	opus-review	likely	changed: returns the index of the first record in D_01c61b08 whose two keys equal (a, b), else -1; "scan_global_records" did not say what it finds
+00196698	clear_table_entry_u16	opus-review	likely	changed: clears one u16 at D_0032bb30 + 7928 + 4*i (one entry, not a table); used by PROGRESS SetFlag script op 3
+00197ea8	YS__EVENT__static_init_destruct	opus-review	likely	changed: gcc static init body (init==1 && prio==0xffff sets up the event task slots with ExecTask, ExecCameraTask, ...); its .ctors wrapper 00197f60 is YS__EVENT__static_init in the sure list; named like field_static_init_destruct
+001991a8	YS__SIGNAL__Call	opus-review	likely	accepted: signal dispatcher: by signal id starts shop menus, other menus or object/event handlers; called from many game modes and by UNIT_GROUP with signal ids; next to SIGNAL::Init
+0019a9e0	byte48_ge100	opus-review	likely	accepted: returns 1 when the object's +0x81c pointer is set and its byte +48 is >= 100; called by YS::UNIT_GROUP::dead_enemy/leave_enemy
+0019b3d0	YS__UNIT_GROUP__get_in_rtn_appeal_zone	opus-review	likely	accepted: for type-6 groups returns the first zone whose virtual test accepts the given position; called by YS::NPC::check_in_zone
+0019c158	YS__OBJ__is_entry_fly	opus-review	likely	accepted: returns bit 3 of the object entry flags; called by YS::OBJ::can_land
+0019ca28	lockon_set_target	opus-review	likely	changed: copies a 5-word target into the YS::LOCKON target and fills field +24 from YS::TARGET::make_collision; sits between LOCKON::reset_player and LOCKON::start
+0019cbe8	lockon_release_libra	opus-review	likely	changed: if the LOCKON libra window (+libra) exists, closes it (func_00154b80) and clears it; called by YS::LOCKON::libra and release
+0019d228	lockon_release_mark	opus-review	likely	changed: if the LOCKON mark exists, ends it with dk::LockOn::end and clears it; called by YS::LOCKON::release and update_mark
+0019d380	match_global_entry	opus-review	likely	accepted: returns the value of the global entry D_00350444 when it is set and its two keys equal (a, b), else 0; called by YS::LOCKON::Cure and Damage
+0019ee80	set_bit_in_table	opus-review	likely	accepted: sets bit b in row a of the 8-byte-per-row bit table D_0032de28
+0019f5a8	find_empty_entry12	opus-review	likely	accepted: returns the first of 8 12-byte entries whose first word is 0, else 0
+0019f6f0	has_entry12_flag_set	opus-review	likely	changed: returns 1 if one of 8 12-byte entries matches key a1 and (b == -1 or b == a2) and has its flag byte set; "find_entry12_flag_b" hid the set/clear difference with 0019f740
+0019f740	has_entry12_flag_clear	opus-review	likely	changed: same match as 0019f6f0 but returns 1 when the flag byte is clear
+001a0678	YS__trap_score_update	opus-review	likely	accepted: trap: stores YS::SCORE::update(arg0, arg1, arg2) into the result; next is trap_score_get
+001a1c30	sheet_drive_gauge_level	opus-review	likely	changed: returns drive_time / per-gauge unit, minus 1 when drive_time equals drive_time_max (whole drive gauges); called by YS::SHEET::add_drive_time; it compares two floats only for the max case
+001a2438	YS__SHEET__set_element_rate	opus-review	likely	accepted: writes ceil(base[element] * rate / 100) into the SHEET's per-element byte; YS::SHEET unit; called by the trap_sheet_set_element_rate trap
+001a34e0	YS__ITEM__ReduceBackyard	opus-review	likely	accepted: reduces an item's stock count (or clears its key-item bit) in the stock area of the save data; follows YS::ITEM::Reduce and is called by it and by PARTRAM::recharge
+001a5af0	get_byte_global_table	opus-review	likely	accepted: returns byte a0 of the table D_0036d4d8; called by YS::PRIZE::Appear
+001a89f0	YS__MEMBER__TABLE__InitArea_2	opus-review	likely	accepted: the no-argument InitArea: called by YS::AreaInit, runs the per-entry YS::MEMBER::TABLE::InitArea (previous function) over all entries and merges the matching member ids
+001a9780	get_flag_bit0	opus-review	likely	accepted: returns bit 0 of word +12 of p, or 0 for null; called by YS::MOTIONSET::is_raw and YS::OBJDATA::get_kna
+001aae90	get_byte_from_global	opus-review	likely	accepted: returns byte a0 of the table pointed to by D_01c6cec4; sits after YS::FONT::get_width; used by message drawing
+001adc08	add_offset_to_entries	opus-review	likely	changed: adds *a2 to word +12 of each of the a0[0] 16-byte entries; it adds, it does not sum, so "sum_offsets" misleads
+001b75b0	arg123_to_index	opus-review	likely	changed: switch mapping 1->0, 2->1, 3->2, anything else->3; there is no table, so "index_by_arg_table" misleads; sits among YS::LEVELUP::INFO methods
+001b7fd0	check_two_globals	opus-review	likely	accepted: returns D_003511c2 == 1 && D_003511c3 == 0
+001baa58	YS__MISSION__MISSION	opus-review	likely	accepted: constructor: fills a large mission object (slots, work, sub-objects) from its argument; sits before YS__MISSION__prepare
+001bb9f0	mission_info_flag_bit9	opus-review	likely	changed: mission.cpp; returns bit 9 of the current mission's info flags when a mission is active (func_001bb4a0), else 0; called by YS::GAMEOVER::GAMEOVER
+001bc0d0	mission_set_state_4	opus-review	likely	changed: mission.cpp; sets YsMission.state = 4; called by YS::MISSION::complete and exec; "store_field728" only gave an offset
+001bd3a0	player_command_clear_overrides	opus-review	likely	changed: calls YS::PLAYER_COMMAND::clear_override on all 7 override slots (loop 6..0); "init_6_entries" had the wrong count; between PLAYER_COMMAND::clear_menu and override
+001bfca0	is_result_0x883	opus-review	likely	accepted: returns func_0016a020(obj) == 0x883; called by YS::PRIZEBOX::get
+001bfda0	YS__PARTS_COLOR__make_draw_color	opus-review	likely	accepted: runs each active colour fader and writes colour * src into the draw list; called by YS::OBJ::draw; follows PARTS_COLOR::get_work
+001c0c80	entry12_by_index	opus-review	likely	accepted: returns the 1-based entry i of the 12-byte table at D_01d4937c+4; called by YS::SHEET::set
+001c16a0	masseffect_set_reference_pos	opus-review	likely	changed: for mass-effect kinds 0 and 1 calls ryj::EFFECT::set_reference_pos with the effect and position; called by YS::MASSEFFECT::MANAGER::exec
+001c3888	test_bit_by_halfword	opus-review	likely	accepted: tests bit (*p) of the bit table D_0032fcb8; called by worldmap::Symbol::appearEpisode
+001c5f78	is_field92_kind_5bd	opus-review	likely	changed: returns whether word +4 of the object's +92 pointer equals 0x5bd; that pointer is a data record, not a vtable, so "is_vtable_field_eq_5bd" misleads
+001c6748	crowd_set_action_appear	opus-review	likely	changed: sets the crowd object's state byte (+0x50) to 2 and its handler (+0x54) to YS::CROWD_M_EX760::ActionAppear
+001c6f10	YS__PRIZEOBJ__appear	opus-review	likely	accepted: allocates a 96-byte prize object from the SIZEBLOCK and constructs it from (param, pos, callback); called by the prize spawner func_001a5420
+001c7148	collision_to_map_from_obj	opus-review	likely	changed: builds a segment from the object's position (raised by its height) and a second point and calls dk::Octree::collisionToMap; "copy_quad_or_read" did not describe it
+001c9100	is_field340_eq195	opus-review	likely	accepted: returns whether word +340 of the second argument equals 0xc3; called by YS::ACTION_LKDASH::check_cancel
+001cd520	copy_map_jump_info	opus-review	likely	changed: copies the 10-byte global record D_01d5a970 (five u16) into *p; used by MENU::ExecMapJump and MENU::IsMapJump; the old name said 9 bytes
+001cf0b0	float2608_negative	opus-review	likely	accepted: returns 1 when float +0xa30 (2608) of the player command is negative
+001d3000	lerp_param_clamped	opus-review	likely	changed: clamped linear interpolation of x between the lo/hi values of the parameter table D_00352130; "pick_float_by_range" hid that it interpolates
+001d30c0	event_table_bsearch	opus-review	likely	changed: calls bsearch(key, table+8, count, 8, compare) on the event table D_01d5ba0c; nothing is allocated, so "request_pool_block8" is wrong
+001d30f8	store_pair	opus-review	likely	accepted: stores two words into p[0], p[1]
+001d5460	is_byte8_eq30	opus-review	likely	accepted: returns whether byte +8 equals 30
+001d5470	YS__MISSION_CAMERA__set	opus-review	likely	accepted: fills the object from a BINARC entry and a CODE record (image set by bar); next is YS__MISSION_CAMERA__start; matches set(BINARC const*, CODE const*)
+001d5730	YS__SINGLETON_SE__stop	opus-review	likely	changed: destroys the playing sound (SOUND::destroySe) and clears the three fields; between YS::SINGLETON_SE dtor and exec and called by SINGLETON_SE::exec; the E3 class YS::MOTION (0 of 2) is wrong
+001d7638	colosseum_prize_appear	opus-review	likely	changed: spawns a colosseum prize (func_001a5420), sets its callback and adds its value to the mission count and the colosseum record; it is not a lookup
+001d7e00	YS__ENEMYBASE___OVR_initialize	opus-review	likely	accepted: registers the enemy with its target list and then calls YS::STDOBJ::_OVR_initialize (the base override); follows the ENEMYBASE constructor
+001dc698	set_flag_bit21	opus-review	likely	accepted: sets or clears effect flag 0x200000 from a bool
+001dc700	set_flag_bit22	opus-review	likely	accepted: sets or clears effect flag 0x400000 from a bool
+001de948	pax_heap_alloc_1	opus-review	likely	changed: calls virtual 0 (alloc(size, 0)) of the allocator D_01d9e340; called by ryj::PAX::create_bind/create_user
+001e0128	pax_heap_alloc_2	opus-review	likely	changed: same allocator alloc wrapper on D_01d9e340 (virtual 0 with size, 0); called by ryj::PAX::MANAGER::MANAGER
+001e0158	pax_heap_free_1	opus-review	likely	changed: calls virtual 1 (free) of the allocator D_01d9e340; called by the PAX::MANAGER destructor
+001e0188	pax_heap_alloc_3	opus-review	likely	changed: third copy of the alloc wrapper on D_01d9e340
+001e01b8	pax_heap_free_2	opus-review	likely	changed: second copy of the free wrapper (virtual 1) on D_01d9e340; called by ryj::PAX::MANAGER::dtor_delete
+001e02f8	store_global_object	opus-review	likely	accepted: stores a0 into D_00352b50 and clears D_00352b54; called by ryj::PAX::TaskStart
+001e08c8	saveram_gumibattle_add_initial	opus-review	likely	changed: adds fixed amounts to nine bytes of the save area (+3456) from a small table; called by the SAVERAM_GUMIBATTLE constructor; it copies nothing
+001e0dc8	clear_entry_field60	opus-review	likely	accepted: clears word +0x3c (60) of the laser's slot in the laser manager D_00352bd0
+001e1e40	ryj__LAST_XEMNUS_LASER__exec_attack	opus-review	likely	accepted: starts the laser SE, then on a timer picks a random ready laser and calls ryj::LASER::attack; next to LAST_XEMNUS_LASER::setup
+001e2450	ryj__LAST_XEMNUS_LASER__sort_pos_list	opus-review	likely	accepted: computes the camera-space depth of n position entries and sorts them; matches sort_pos_list(FVector*, int)
+001e3690	pppGetPdata	opus-review	likely	accepted: reads the part manager's data table, selects the current entry and returns its data pointer (+272); called by pppStartPartMng; neighbour pppMoveDpd
+001e4e18	dpd_set_monochrome_rsd_data	opus-review	likely	changed: takes and returns an int* model list and replaces every vertex colour with grey (0.3 r + 0.59 g + 0.11 b): this is the monochrome step; E3 pppInitDpd(char*) does not fit (it is one step of the chain func_001e4f00 runs)
+001e8330	pppRunPartDraw	opus-review	likely	accepted: for each part entry runs every slot's handler over the entry's nodes; called with pppRunPartExec by the part manager loop func_001e8bb8
+001e8ac8	pppRunPartExec	opus-review	likely	accepted: creates a ppp object (pppCreatePObject) for each emitter whose start time has been reached; called by func_001e8bb8
+001f1870	get_st_2	opus-review	likely	accepted: returns four texture coordinates (s/t ranges) from three mode fields through four float out-params, as in E3 get_st(PEiDrawShipoly*, float*, float*, float*, float*); called by drawShipoly
+001f1978	drawShipoly	opus-review	likely	accepted: draw routine that calls get_st (001f1870); sits before drawDistShipoly and pppEiDrawShipolyDes; both called by func_001f2f78
+001f25d0	drawDistShipoly	opus-review	likely	accepted: second shipoly draw routine next to drawShipoly, called by the same func_001f2f78; next is pppEiDrawShipolyDes
+001f5f10	pppKeBornRnd3_Born	opus-review	likely	accepted: creates one ppp object and sets its position from the matrix; called only by pppKeBornRnd3
+001f7e90	op_shape_draw	opus-review	likely	accepted: builds VU1 packets for a shape's triangles; called by pppKeMdlDttDraw; next is pppKeShpTail
+00221f98	pop_free_node	opus-review	likely	accepted: pops the head of the free list at +4 and returns it (0 when empty); used by KeThBP_Update and KeThCp_AddBp
+002223f0	vec2_atan2	opus-review	likely	changed: computes atan2 of a 2D vector (atan(y/x) with quadrant fixes, pi/2 cases) into *out and returns 0 for the zero vector; file is atan2_002223f0_nosched.c; nothing ties it to the E3 calc() of a particle filter
+00222678	vec2_max_element	opus-review	likely	accepted: returns max(x, y) with VU0 vmaxy
+00222710	vec2_dst_add	opus-review	likely	accepted: dst.xy = a.xy + b.xy with VU0
+00222750	vec3_dst_add	opus-review	likely	accepted: dst.xyz = a.xyz + b.xyz with VU0; used by KeBornPtCmlp and pppKeGrvEff
+00222770	vec2_dst_sub	opus-review	likely	accepted: dst.xy = a.xy - b.xy with VU0
+00225328	sa__EVENT__set_bgm_volume_continue	opus-review	likely	accepted: event command: sets a BGM channel volume (12288, 6144 or a table value) via func_00225280; called by sa::EVENT::event_file; next is sa__EVENT__set_bgm_seq
+00225530	set_global_byte1_D	opus-review	likely	accepted: sets byte D_0035de09 to 1 (cleared again by 00226fa8); called by sa::EVENT::set_bgm_seq
+00225eb8	sa__EVENT_ALLOC__alloc	opus-review	likely	changed: allocates a 64-byte-aligned block (first fit, or best fit for mode 1) from the event heap and splits the free block; follows sa::EVENT_ALLOC::init; called by readBgmBuffAlloc
+00226f90	zero_global_block	opus-review	likely	accepted: zeroes the three words of D_0035db50; called by sa::EVENT::event_init
+00226fa8	clear_and_call	opus-review	likely	accepted: clears byte D_0035de09 and tail-calls func_00225298; called by sa::EVENT::event_init
+00227bd8	find_loaded_read_wk	opus-review	likely	changed: returns the event read work with kind a1, state 3 (loaded) and owner a0; follows sa::EVENT::get_read_wk_by_name_sub; called by set_effect_seq
+00228518	sa__MUSICAL_CLEAR__startClear	opus-review	likely	accepted: allocates and builds a 408-byte MUSICAL_CLEAR layout with layout id 143 and plays sound 12020; its twin 00228590 uses 144/12021; both called by sa::MUSICAL::result
+00228590	sa__MUSICAL_CLEAR__startFailed	opus-review	likely	accepted: twin of startClear with layout 144 and sound 12021; called by sa::MUSICAL::result
+0022acf8	sa__MUSICAL_INPUT__close	opus-review	likely	accepted: musical_input.cpp; calls the close virtual (+20) on the input object, its 3 score bars and 4 groups; next to MUSICAL_INPUT::update
+0022b7f0	musical_2d_file_name	opus-review	likely	changed: builds "file/<voice language>/mg_lm_mu.2ld" in a static buffer and returns it; used by sa::MUSICAL_2D::init and read
+0022bd80	sa__EVENT__initSecretMovie	opus-review	likely	accepted: clears the secret-movie flag D_0035e2ec; called by event_init; 0022bd90 returns the same flag
+0022bd90	sa__EVENT__isSecretMovie	opus-review	likely	accepted: returns the flag D_0035e2ec that initSecretMovie clears; E3 med tier
+0022e160	sa__EVENT__effectCallback	opus-review	likely	accepted: three-argument callback: runs func_00226030 then ryj::PAX::Setup on the loaded data; installed by sa::EVENT::effect_read_set
+0022e368	sa__EVENT__set_effect_wk	opus-review	likely	accepted: stores an effect sequence record into the first free of 96 effect work slots; called by sa::EVENT::set_effect_seq
+0022f4f0	sa__EVENT__getSkeltonName	opus-review	likely	accepted: returns the name string (+23) of the event entry with the given id; used by motion_read_set and set_seq_blend_motion
+00230878	sa__EVENT__set_spline_point_data_set	opus-review	likely	accepted: attaches a spline point record to the spline slot with the same id
+002308c8	sa__EVENT__set_bin_spline_seq	opus-review	likely	accepted: registers a spline sequence in a free slot, linking it to its object and spline data; called by sa::EVENT::event_ctrl
+00230d78	sa__EVENT__set_camera_seq	opus-review	likely	accepted: stores a camera sequence record (id, two halves) into the first free of 128 slots; called by sa::EVENT::event_ctrl
+002314c0	copy_floats_to_global	opus-review	likely	accepted: copies six floats into the camera globals D_0035db20; called by sa::EVENT::camera_ctrl
+00232110	sa__EVENT__set_bin_seq_cameraCollision	opus-review	likely	accepted: event command: enables camera collision and sets its mode from the record; called by sa::EVENT::event_file; next to set_bin_seq_start_camera
+00232348	sa__EVENT__getVoiceLanguage	opus-review	likely	changed: returns a voice-language string pointer (D_0033caf4, the voice language "jp"/"us" per mapfile.cpp, or an alternative); not a bool, so E3 Tz::Config::isVoiceJP is wrong; used by sa::EVENT::getAudioFileName and the voice check
+002325f0	sa__EVENT__isTTPacheVoicePlay	opus-review	likely	accepted: builds two file names with the voice language, compares them with the read work's name and plays the voice when they match; returns whether it played
+00236a50	YI__IMAGE_FREEZE__Reset	opus-review	likely	accepted: empty virtual right after YI::IMAGE_FREEZE::dtor_delete; called by the YI reset pass func_00233580 with the other Reset slots
+00236d10	YI__IMAGE_CACHE__Reset	opus-review	likely	accepted: resets the 64 image cache slots D_0035e440 (VRAM x/y, used=0); the same table YI::IMAGE_CACHE::Load (00236d98) fills; next is IMAGE_CACHE::Clear
+00236d98	YI__IMAGE_CACHE__Load	opus-review	likely	accepted: finds or allocates cache slots for an image from its texture size (YI::IMAGE::GetTexSize) in D_0035e440; follows IMAGE_CACHE::Clear
+002373a8	YI__SPRITE__SetNormalMode	opus-review	likely	accepted: sets the sprite mode field to 0; called by YI::SEQUENCE::Init; YI::SPRITE neighbours
+002376d8	YI__SPRITE__SetGroup	opus-review	likely	changed: selects sprite group b (if in range): stores the index and the group's entry pointer and count; next to YI::SPRITE::SetRotate and SetGroupX; called by YI::SEQUENCE::Draw
+0023c0f8	YI__LAYOUT__Reset	opus-review	likely	accepted: empty virtual right after YI::LAYOUT::dtor_delete; called by the same YI reset pass func_00233580
+0023d2c8	store_globals_two_c	opus-review	likely	accepted: stores a0 and a1 into D_0035eb48/D_0035eb4c
+0023d438	Tz__MenuObj__MenuObj	opus-review	likely	accepted: constructor: installs vtable D_0035eb60 and constructs 4 kn::Projection/kn::Camera pairs and other members; MenuObj unit next to Tz::MenuObj::Init
+0023d7c8	menu_obj_destroy_once	opus-review	likely	changed: if the destroyed flag (+5344) is clear, calls Tz::MenuObj::DestroyObj and sets the flag; called by the MenuObj destructor; it does not initialise anything
+0023ebe0	Tz__MenuObj__SwapObj	opus-review	likely	accepted: swaps two entries of the slot index and slot data arrays; between MenuObj::SetSyncPos and isActive
+0023ec48	Tz__DrawObj__GetBoneMatrix	opus-review	likely	accepted: returns (slot world matrix x kn::ModelObj::getPartMatrix(model, bone)) into out; called by ryj::PAX::MANAGER::get_obj_data
+0023ed00	Tz__MenuPad__Push	opus-review	likely	accepted: if enabled, saves the pad button map (pad_push_button_map) and sets the pushed flag; called by Tz::MenuBase::Init
+0023f5b8	Tz__LayMsg__setMsg_2	opus-review	likely	accepted: resets the layout message object and sets message id; follows LayMsg::create and precedes the setMsg(YS::MESSAGE const*) overload
+0023f740	entry_set_field68	opus-review	likely	accepted: calls func_00139d78 on p and stores a at +0x44 (68); used by Tz::LayMsg::create
+0023fb58	global_heap_alloc_caller	opus-review	likely	changed: allocates through virtual 0 of the heap D_0035ebe0 passing the caller's return address; there are no flags, so "vtable_call_slot0_flags" misleads
+0023fb90	global_heap_free_if_set	opus-review	likely	changed: frees a non-null pointer through virtual 1 of the heap D_0035ebe0
+002409b8	savedata_calc_crc	opus-review	likely	changed: computes the CRC of a save buffer (first 8 bytes, then 0x10fb4 bytes from +12), default buffer D_0035ec90; used by Tz::MCard::CopySaveRam2DataBuff
+00240a08	savedata_is_valid	opus-review	likely	changed: returns 1 when the save buffer's stored CRC matches savedata_calc_crc, its id matches and its version byte is 0x3a; used by the load/save list controllers; it updates nothing
+00241160	Tz__MCard__ChkLocalInfo	opus-review	likely	accepted: compares the memory-card entry list with the current save name and marks mismatching entries (flag 0x10); between MCard::UpdateLocalInfo and ClrLocalInfo; called by the save controllers
+00241358	Tz__MCard__GetErrorFname	opus-review	likely	accepted: finds the first entry marked 0x10 (by ChkLocalInfo), copies its file name and returns its index or -1; between MCard::ClrLocalInfo and GetLoadPos
+00241670	savedata_crc_equal	opus-review	likely	changed: computes the CRC of 0x8a58 bytes of a buffer and of D_0035ec90 and returns whether they are equal; used by Tz::CmSave controllers
+00241850	Tz__MCard__SetSaveTime	opus-review	likely	accepted: copies the 8-byte save time into slot i, or fills it with 0xff when clearing; follows MCard::SetSizeFullInfo; called by the load/save list controllers
+0024ac38	entry36_by_index	opus-review	likely	accepted: returns entry i of the 36-byte table D_00371ee8 (entry 1 swapped for D_00371f30 when Tz::TRTE::GetSeqInfo is set)
+0024f2d0	refresh_global_record	opus-review	likely	accepted: clears D_0035ee10 when that object no longer exists; called by Tz::TTMY::Control/Draw
+00250fb8	Tz__CANA__isExistAll	opus-review	likely	accepted: returns early as soon as any CANA part still exists (func_00139d78 checks on every part, then created checks); called by Tz::CANA::Control
+00256b80	cmtop_part_exists	opus-review	likely	changed: returns func_00139d78 (exists check) of the i-th 408-byte part D_0035f028; it does not return the record
+0025f588	Tz__CmLoad__UpdateHelpMess	opus-review	likely	changed: updates the help message line for the current menu mode (Tz::CMenuHelp::Create); called only by Tz::CmLoad::CtrlList, CtrlSlot and DrawSelector; E3 method name fits, the class OvlShop::CmSynthe does not
+00262f18	is_state_0x129_or_0x132	opus-review	likely	changed: returns whether the menu state word is 0x129 or the second one is 0x132; the old name read as decimal 129
+00263160	is_field796_eq300	opus-review	likely	accepted: returns whether word +796 of the menu work equals 300 (0x12c); used by Tz::CmItem::CtrlItemUseParty
+00263660	is_halfword14_set	opus-review	likely	accepted: returns whether the u16 at +14 of Tz::CmItem::isSoraOnly(...) is non-zero
+002636b0	cmitem_id_in_list	opus-review	likely	changed: returns 1 if the item id from Tz::CmItem::isSoraOnly is in the -1-terminated list D_00373270; it compares no count
+002670f8	mask_bit_rank	opus-review	likely	changed: returns how many set bits of the 10-bit member mask come before bit n (n's position among set bits), or -1 if bit n is clear; not the first set bit
+00275e68	jm_set_part_message	opus-review	likely	changed: sets the message of the journal part at +872: 0 for a negative id, else func_00192048(id); used by JmCollection/JmReport Setup
+00276888	Tz__Jiminy__isExistSeqTbl	opus-review	likely	accepted: returns 1 if any of the Jiminy journal sequence parts still exists (func_00139d78 checks); called by every Jm* controller; next to Jiminy::LeaveSeqTbl
+0027bf20	ability_entry_selectable	opus-review	likely	changed: returns 1 if ability entry i is already flagged or its cost fits the remaining points (a - b); used by Tz::CmAbility::SelCheck/UpdateSelList
+0027fba0	Tz__GumiPause__Draw	opus-review	likely	accepted: calls the draw virtual on the pause parts and runs the selection window; called by GumiPause::PauseThread; next to GumiPause::CtrlAdvice
+002804f0	clear_global_call6	opus-review	likely	accepted: if the word at *D_0035f260 is set, clears it and calls func_002537e0(6)
+002811e0	party_info_entry_field4	opus-review	likely	changed: returns field +4 of party info entry a1; the old name "half8" named the wrong field
+00283ab8	Tz__CmTutorial__isDrawType	opus-review	likely	accepted: returns 1 if any tutorial of the given type (or any, for -1) has its progress flag set; used by many menus to decide whether to show the tutorial entry
+002856c8	Tz__Ending__FadeOutWin	opus-review	likely	changed: fades out and closes the Ending window D_0035f2dc; only caller Tz::Ending::CtrlInfo, neighbours Tz::Ending::CreateWin/SelCtrl; E3 method name fits, class Title::NewGame does not
+00287ad0	reset_globals_chain	opus-review	likely	accepted: runs the three menu mode reset helpers and clears D_0035f314; called by the pause control
+00287b30	menubase_reset_mode_state	opus-review	likely	changed: clears three MenuBase mode globals, sets the fourth to -1 and calls 00287c78(0); called by Tz::MenuBase::Init; four values, not a pair
+00287c78	store_global_m1_pair	opus-review	likely	accepted: stores a0 into D_0035f304 and -1 into D_0035f308
+00287d08	reset_global_pair_0_m1	opus-review	likely	changed: sets D_0035f30c = 0 and D_0035f310 = -1; "zero_globals_pair" was wrong for the second
+00288c58	select_alloc_tables	opus-review	likely	changed: allocates the three Tz::Select tables (items n*4, two sequence tables n*8) with Tz::Select::Alloc; there are three, not two
+0028b120	select_index_to_col_row	opus-review	likely	changed: splits index x (or a+b when negative) into column x % c and row x / c; follows Tz::Select::Reset2DMode
+0028d0f8	Tz__LightCur__LightCur	opus-review	likely	accepted: constructor: sprite base vtable, sequence init, then vtable D_0035f420 and init; sits in the menu cursor unit
+0028e4c8	entry380_by_index	opus-review	likely	accepted: returns field +344 of the i-th 380-byte entry of the multi-sequence object
+0028e8b8	multiseq_set_item_pair	opus-review	likely	changed: stores v2 and v3 into item idx of the 380-byte item array; nothing is allocated; follows Tz::MultiSeq::setOffsetPos
+0028eb88	obj_set_floats_pair	opus-review	likely	accepted: stores two floats into item i
+0028ffe8	obj_process_field0	opus-review	likely	accepted: updates the sprite frame of field0 from arr[idx] when it changed; used by Tz::CmSave::Draw and CmTop::Draw
+00290300	obj_release_via_vtable	opus-review	likely	accepted: runs func_00290488 then deletes the two sub-objects through their virtual +16 and clears them
+00290508	obj_process_arg	opus-review	likely	accepted: same frame update as 0028ffe8 with its own enable check
+002914a8	item_kind_in_list	opus-review	likely	changed: returns 1 if the kind of item a1 (YS::ITEM_TABLE::Get) is in the list D_00374488; used by Tz::ItemStat::CheckParam
+002922e0	Tz__ItemStat__CalcElem	opus-review	likely	accepted: computes an element resistance from the equipped items and the SHEET into *out; argument list (out, id, alt, k, sheet) matches the E3 signature; called by ItemStat::UpdateNextStat
+002937c0	chgmember_start_load_thread	opus-review	likely	changed: once (or after func_002938f0 resets it) clears state, requests load 5100 and creates the member-change load thread; between Tz::ChgMember::Exit and isLoadExec
+00299260	select_id_by_state_c	opus-review	likely	accepted: sets message 18648 or 18649 depending on whether the menu mode is 4
+0029aa30	Tz__JmDic__FadeOutAll	opus-review	likely	accepted: in dictionary menu modes closes the JmDic windows and lists; called by Tz::Jiminy::FadeOutAll and the JmDic controllers; between JmDic::Exit and LeaveAll
+0029ec40	find_halfword_in_table	opus-review	likely	accepted: returns 1 if id is in the zero-terminated u16 table D_00374aa0
+002a03a0	select_id_by_state_b	opus-review	likely	accepted: sets message 18668 or 18669 depending on whether the menu mode is 24
+002a3910	select_id_by_check	opus-review	likely	accepted: sets message 20346, 18676 or 18677 depending on two checks
+002a4d48	Tz__JmBattle__Exit	opus-review	likely	accepted: frees the two JmBattle globals (heap free and delete[]); next is Tz::JmBattle::FadeOutAll
+002a65a0	select_id_by_state	opus-review	likely	accepted: sets message 18680 or 19200 depending on whether the menu mode is 0x25
+002a92a0	obj_type8_entry	opus-review	likely	accepted: returns entry i (16 bytes) of journal table 8
+002b1660	check_global_blocks	opus-review	likely	accepted: calls func_00281be0 only when none of four puzzle parts exists
+002b5658	global_obj_teardown	opus-review	likely	accepted: closes the CmSLBase list objects and windows
+002b740c	return_zero_4args	opus-review	likely	changed: ignores its four arguments and returns 0; it stores nothing
+002b9ab8	SslSetReverbDepth	opus-review	likely	accepted: forwards its value to func_002b6b84, which sends SSL command 8 (ssl_send_command(2, 8, v)); called by dk::BGSE::areaRead when an area starts
+002bd230	store_global_pair_bool	opus-review	likely	accepted: stores (a, b) into D_003617d8/dc and returns whether a equalled the old value; used by SOUND::readBgmThread
+002bd7d8	global_cleanup	opus-review	likely	accepted: frees the sound buffer and task created by 002bd788 and clears their globals; called by Tz::Ending::SoundBufferFree
+002bf618	worldmap__Symbol___OVR_applyState	opus-review	likely	accepted: calls worldmap::Symbol::setState with the symbol's state table entry; between Symbol::_OVR_checkState and Symbol::setState
+002c1dc0	worldmap__Course__applyStateAll	opus-review	likely	accepted: for courses 1..21 shows or hides world map BG objects and groups from each course's state; called by worldmap::Manager::initialize and Obj::applyStateAll
+002c1f08	worldmap__ObjWidget__ObjWidget	opus-review	likely	accepted: constructor: base widget init, vtable D_00361bf0, two vectors set; next is worldmap__ObjWidget__draw
+002c2598	landing_nth_entry_name	opus-review	likely	changed: returns the message (func_00192048) of the n-th entry of a landing list; it is not a "first" search; used by dk::WM_LANDING::createSelect/selectList
+002c2688	landing_nth_entry_flag	opus-review	likely	changed: returns the episode bit test (func_001c3888) of the n-th entry of a landing list; no key is searched
+002c4390	dk__mitem_draw	opus-review	likely	accepted: draws one landing menu item text at the item position (five arguments like the E3 signature); called by dk::WM_LANDING::createSelect
+002cb200	dk__WM_LANDING_LIST__createLandingList	opus-review	likely	accepted: fills the landing list slots with the landing points of a type and returns the count, using YS::LANDING::GetList; called by dk::WM_LANDING::create
+002cb4a0	dk__WM_GUMI__showCheck	opus-review	likely	accepted: looks up the object's id in a table and calls dk::WM_OBJ::show_obj or hide_obj from the linked state
+002cd3e0	ti_path_add_obj_pos	opus-review	likely	changed: passes the object's position (YS::OBJ::get_pos) to the path point update 002cd428; taito/path.cpp
+002cd428	ti_path_add_point	opus-review	likely	changed: adds a point to the Ti::Path (recomputing curve speed) when it is at least 100 units from the last one; nothing shows a ring buffer
+002cd878	ti_path_curve_lerp	opus-review	likely	changed: interpolates between curve positions s and s+1 (wrapping) of a Ti::Path at parameter t into out
+002d48b8	angle_wrap_pi_b	opus-review	likely	changed: wraps an angle into [-pi, pi] by adding/subtracting 2 pi; nothing about buckets or indexes (angle_wrap_pi already names the same idea)
+002d7630	clear_obj_fields	opus-review	likely	accepted: clears the MGHachimitsu course/state fields; called by its constructor
+002dc248	const_minus_field112	opus-review	likely	accepted: returns -300 - config float
+002dd280	get_float_indexed	opus-review	likely	accepted: returns float field_40[i] of the jump minigame config
+002e0870	scale_float_sq	opus-review	likely	accepted: stores v*v / (2*a) (v = float +32, a = *a3) into *a1
+002e3260	lookup_entry_by_half	opus-review	likely	accepted: returns the first entry matching the key's high half and the id (or any entry for key 0)
+002e3f58	obj_init_floats_b	opus-review	likely	accepted: sets a vector to (0, 0, 0, 1)
+002e3f78	obj_init_floats_a	opus-review	likely	accepted: sets a float vector to (0, 0, 0, 1)
+002e9a38	scan_records_by_pair	opus-review	likely	accepted: returns 1 if any record has fields +28/+32 equal to (a1, a2); used by Ts::TARGET_SEARCHER::add
+002eba78	obj_set_floats_272_276_b	opus-review	likely	accepted: sets floats +0x110/+0x114 (272/276) to 16.0, the turn value, and calls the skateboard helper with 253
+002edca0	Ts__OBJATTACH__Replace	opus-review	likely	accepted: for every object with the given attach key (+0x570) calls func_001c1020(obj, arg); called by YS::CHANGEFORM::exec (replacing attachments on form change); E3 med
+002ef618	menu__ImageWidget__clearCache	opus-review	likely	accepted: clears the image widget cache pointer D_00363898; called by menu::LayoutWidget::draw
+002ef8d0	SINGLETON_TASK__start	opus-review	likely	accepted: creates the owner's task with the given task manager if it has none and sets the owner/end callback; callers are event start/fade code
+002ef988	get_region_code	opus-review	likely	changed: returns a 2-character region code from REGION_Get: "US" (0x5355), "JP" (0x504a) or "EU" (0x5545); used by SysDataKH2::Init
+002eff58	check_halfwindow	opus-review	likely	accepted: returns (f272 + f276) / 2 <= vel.w
+002eff90	kn__ACTION_FRIEND_FLY__control	opus-review	likely	accepted: flying friend motion control by object type (200-202) and motion tables; next is kn__ACTION_FRIEND_FLY_BLOW__control; E3 med
+002f0640	kn__ACTION_CHICKENLITTLE_FPS__party_jump	opus-review	likely	accepted: computes a jump with YS::ACTION_IDLE::Jump, YS::OBJ::prepare_jump, starts the jump motion; matches party_jump(YS::OBJ*, bool)
+00319930	clear_20words_blocks	opus-review	likely	accepted: zeroes 20 words and the following word blocks of a SAVERAM section; called by SAVERAM::Init
+003199d0	clear_fields_and_blocks	opus-review	likely	accepted: zeroes four fields and the following 3-word blocks; called by SAVERAM::Init
+00319d30	zero_4_words	opus-review	likely	accepted: zeroes four consecutive words
+0031c8e8	obj_dtor_parts_b	opus-review	likely	accepted: destructor: base sprite vtable, destroys the sequence at +24, then dk::Obj2D::dtor_base
+0031e268	obj_init_float_bytes	opus-review	likely	accepted: initialises 8 entries: word 0, four colour bytes 128, float 1.0, zero
+0031e328	list_unlink_off60	opus-review	likely	accepted: unlinks a node from a singly linked list using the next field at +60; used by YS::CACHE_BUFF
+0031e520	YS__TUTORIAL_PAUSE__update	opus-review	likely	accepted: returns 0 after unlinking and deleting itself once its menu::TutorialWidget is closed, else 1
+0031e590	big_obj_dtor_b	opus-review	likely	accepted: window destructor: vtable D_00350bb0, destroys the item array and sequences
+00321c50	list_unlink_off40	opus-review	likely	accepted: unlinks a node from a singly linked list using the next field at +40
+00322ba8	obj_ctor_parts	opus-review	likely	changed: constructs two members (kn::DrawParam::DrawParam at +56 and func_001ddd10 at +192); called by the Tz::MenuObj constructor; it constructs, so "obj_dtor_parts" is wrong
+00324718	list_contains_node	opus-review	likely	changed: returns 1 if node v is in the list (next at +0x1c); it compares node pointers, not an id
+00325840	list_unlink_off32	opus-review	likely	accepted: unlinks a node from a singly linked list using the next field at +32; used by menu::Window::dtor_delete

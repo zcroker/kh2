@@ -30,10 +30,10 @@ u32 func_00192048(s32) asm("func_00192048");
 struct O24 { u8 pad[0x20]; u32 v; s32 id;
   void set(s32 n) { if (n >= 0 && n != id) { u32 r = func_00192048(n); id = n; v = r; } }
 };
-void func_0023f5b8(O24* o, s32 id) asm("_Z13func_0023f5b8i");
+void Tz__LayMsg__setMsg_2(O24* o, s32 id) asm("_Z20Tz__LayMsg__setMsg_2i");
 /*TARGET 0023f5b8*/
-void func_0023f5b8(O24* o, s32 id) asm("_Z13func_0023f5b8i");
-void func_0023f5b8(O24* o, s32 id) {
+void Tz__LayMsg__setMsg_2(O24* o, s32 id) asm("_Z20Tz__LayMsg__setMsg_2i");
+void Tz__LayMsg__setMsg_2(O24* o, s32 id) {
     // the original saves s2 without using it (an eliminated pseudo); an s2 pin reproduces the save
     register s32 k asm("$18");
     asm volatile("" : "=r"(k));
@@ -137,10 +137,10 @@ void func_00139d78(void*) asm("func_00139d78");
 /*TARGET 0023f740*/
 // 0x00236a18: definition moved into src/anon/unit_00236180.cpp
 
-void func_0023f740(LayBaseObj* p, u32 a) asm("func_0023f740");
+void entry_set_field68(LayBaseObj* p, u32 a) asm("entry_set_field68");
 // 0x00236a18: definition moved into src/anon/unit_00236180.cpp
 
-void func_0023f740(LayBaseObj* p, u32 a) {
+void entry_set_field68(LayBaseObj* p, u32 a) {
     func_00139d78(p);
     p->field_44 = a;
 }
@@ -509,8 +509,8 @@ void func_0023fb28(void) {
 namespace n0023fb58 {
 extern u32 D_0035ebe0 asm("D_0035ebe0");
 /*TARGET 0023fb58*/
-u32 func_0023fb58(u32 a0) asm("_Z13func_0023fb58j");
-u32 func_0023fb58(u32 a0) {
+u32 global_heap_alloc_caller(u32 a0) asm("_Z24global_heap_alloc_callerj");
+u32 global_heap_alloc_caller(u32 a0) {
     u32 a1 = a0;
     u32 a2 = (u32)__builtin_return_address(0);
     a0 = D_0035ebe0;
@@ -526,8 +526,8 @@ namespace n0023fb90 {
 
 extern void* D_0035ebe0 asm("D_0035ebe0");
 /*TARGET 0023fb90*/
-void func_0023fb90(void* a) asm("func_0023fb90");
-void func_0023fb90(void* a) {
+void global_heap_free_if_set(void* a) asm("global_heap_free_if_set");
+void global_heap_free_if_set(void* a) {
     if (a) {
         void* o = D_0035ebe0;
         (*(void (**)(void*, void*))((*(u8**)o) + 4))(o, a);
@@ -537,15 +537,15 @@ void func_0023fb90(void* a) {
 
 // 0023fbc8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023fbc8 {
-u32 func_0023fb58(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0023fb58jjjjjjjj");
+u32 global_heap_alloc_caller(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z24global_heap_alloc_callerjjjjjjjj");
 u32 func_0023fbc8(void) asm("_Z13func_0023fbc8v");
 extern u8 D_00360000 asm("D_00360000");
 /*TARGET 0023fbc8*/
 u32 func_0023fbc8(void) asm("_Z13func_0023fbc8v");
 u32 func_0023fbc8(void) {
-    u32 v0 = ((u32(*)(u32))func_0023fb58)(128);
+    u32 v0 = ((u32(*)(u32))global_heap_alloc_caller)(128);
     *(u32*)((u8*)&D_00360000 - 5136) = v0;
-    v0 = ((u32(*)(u32))func_0023fb58)(256);
+    v0 = ((u32(*)(u32))global_heap_alloc_caller)(256);
     *(u32*)((u8*)&D_00360000 - 5144) = v0;
     *(u32*)((u8*)&D_00360000 - 5148) = v0;
     return v0;
@@ -554,14 +554,14 @@ u32 func_0023fbc8(void) {
 
 // 0023fc08 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023fc08 {
-void func_0023fb90(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0023fb90jjjjjjjj");
+void global_heap_free_if_set(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23global_heap_free_if_setjjjjjjjj");
 u32 func_0023fc08(void) asm("_Z13func_0023fc08v");
 extern u8 D_00360000 asm("D_00360000");
 /*TARGET 0023fc08*/
 u32 func_0023fc08(void) asm("_Z13func_0023fc08v");
 u32 func_0023fc08(void) {
-    ((u32(*)(u32))func_0023fb90)(*(u32*)((u8*)&D_00360000 - 5136));
-    u32 v0 = ((u32(*)(u32))func_0023fb90)(*(u32*)((u8*)&D_00360000 - 5148));
+    ((u32(*)(u32))global_heap_free_if_set)(*(u32*)((u8*)&D_00360000 - 5136));
+    u32 v0 = ((u32(*)(u32))global_heap_free_if_set)(*(u32*)((u8*)&D_00360000 - 5148));
     *(u32*)((u8*)&D_00360000 - 5144) = 0;
     return v0;
 }
@@ -1125,9 +1125,9 @@ void set_global_crc_m1(void) asm("set_global_crc_m1");
 void crc_byte_update(void*, u32) asm("crc_byte_update");
 /*TARGET 002409b8*/
 // crc_byte_update
-void func_002409b8(u8* p) asm("func_002409b8");
+void savedata_calc_crc(u8* p) asm("savedata_calc_crc");
 // crc_byte_update
-void func_002409b8(u8* p) {
+void savedata_calc_crc(u8* p) {
     if (!p) p = D_0035ec90;
     set_global_crc_m1();  // set_global_crc_m1
     crc_byte_update(p, 8);  // crc_byte_update
@@ -1140,13 +1140,13 @@ namespace n00240a08 {
 // --- 00240a08
 struct S240 { u32 a; u32 b; u32 c; };
 extern S240* D_0035ec90 asm("D_0035ec90");
-u32 func_002409b8(S240*) asm("func_002409b8");
+u32 savedata_calc_crc(S240*) asm("savedata_calc_crc");
 u32 func_00105870(void) asm("func_00105870");
 /*TARGET 00240a08*/
-int func_00240a08(S240* p) asm("func_00240a08");
-int func_00240a08(S240* p) {
+int savedata_is_valid(S240* p) asm("savedata_is_valid");
+int savedata_is_valid(S240* p) {
     if (!p) p = D_0035ec90;
-    if (func_002409b8(p) != p->c) return 0;
+    if (savedata_calc_crc(p) != p->c) return 0;
     if (p->a != func_00105870()) return 0;
     return p->b == 0x3a;
 }
@@ -1159,7 +1159,7 @@ u32 func_001058e8(void) asm("func_001058e8");
 void memcpy(void*, u32, u32) asm("memcpy");
 u8 func_00241e18(void) asm("func_00241e18");
 u32 func_00241ed8(u8) asm("func_00241ed8");
-u32 func_002409b8(u8*) asm("func_002409b8");
+u32 savedata_calc_crc(u8*) asm("savedata_calc_crc");
 struct B240 { u64 lo : 32; u64 b : 8; u64 f : 1; u64 rest : 23; };
 extern u8* D_0035ec90 asm("D_0035ec90");
 extern McBlk84 D_0035ec30 asm("D_0035ec30");
@@ -1171,7 +1171,7 @@ void Tz__MCard__CopySaveRam2DataBuff(McSaveBuf* p) {
     p->field_419c.b = func_00241e18();
     ((B240*)&p->field_4198)->f = func_00241ed8(p->field_0c) != 0;
     p->field_2444 = D_0035ec30;
-    p->field_08 = func_002409b8((u8*)p);
+    p->field_08 = savedata_calc_crc((u8*)p);
 }
 }  // namespace n00240a70
 
@@ -1468,8 +1468,8 @@ extern char* D_0035ec00 asm("D_0035ec00");
 extern char* D_0035ec88 asm("D_0035ec88");
 extern Tbl* D_0035ec98 asm("D_0035ec98");
 /*TARGET 00241160*/
-s32 func_00241160(void) asm("func_00241160");
-s32 func_00241160(void) {
+s32 Tz__MCard__ChkLocalInfo(void) asm("Tz__MCard__ChkLocalInfo");
+s32 Tz__MCard__ChkLocalInfo(void) {
     s32 i;
     s32 r = 0;
     s32 n = D_0035ec98->count;
@@ -1535,8 +1535,8 @@ extern union { Tbl40* p; s32 i; } D_0035ec98 asm("D_0035ec98");
 extern union { u32 v; u8 c; } D_0035ec88 asm("D_0035ec88");
 void strcpy(u32, void*) asm("strcpy");
 /*TARGET 00241358*/
-s32 func_00241358(void) asm("func_00241358");
-s32 func_00241358(void) {
+s32 Tz__MCard__GetErrorFname(void) asm("Tz__MCard__GetErrorFname");
+s32 Tz__MCard__GetErrorFname(void) {
     s32 n = D_0035ec98.p->n;
     s32 i;
     for (i = 0; i < n; i++) {
@@ -1702,8 +1702,8 @@ u32 crc_byte_update(void*, u32) asm("crc_byte_update");
 // crc_byte_update
 extern void* D_0035ec90 asm("D_0035ec90");
 /*TARGET 00241670*/
-s32 func_00241670(void* a) asm("func_00241670");
-s32 func_00241670(void* a) {
+s32 savedata_crc_equal(void* a) asm("savedata_crc_equal");
+s32 savedata_crc_equal(void* a) {
     set_global_crc_m1();  // set_global_crc_m1
     u32 x = crc_byte_update(a, 0x8a58);  // crc_byte_update
     set_global_crc_m1();  // set_global_crc_m1
@@ -1805,8 +1805,8 @@ struct B8 { u8 b[8]; };
 extern u8* D_0035ec9c asm("D_0035ec9c");
 extern McWork* D_0035ec94 asm("D_0035ec94");
 /*TARGET 00241850*/
-void func_00241850(s32 i, s32 clear) asm("func_00241850");
-void func_00241850(s32 i, s32 clear) {
+void Tz__MCard__SetSaveTime(s32 i, s32 clear) asm("Tz__MCard__SetSaveTime");
+void Tz__MCard__SetSaveTime(s32 i, s32 clear) {
     u8* s = D_0035ec9c;
     if (clear) memset(D_0035ec94->file[i].name, 255, 8);
     else *(B8*)D_0035ec94->file[i].name = *(B8*)(s + 8);

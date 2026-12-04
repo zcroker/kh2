@@ -1019,7 +1019,7 @@ namespace n0029e808 {
 s32 func_00276638(s32) asm("func_00276638");
 u8* func_0029da68(s16) asm("func_0029da68");
 void Tz__MenuObj__GetRot(f32*, u32, s32) asm("Tz__MenuObj__GetRot");
-s32 func_0029ec40(u16) asm("func_0029ec40");
+s32 find_halfword_in_table(u16) asm("find_halfword_in_table");
 double fptodp(f32) asm("fptodp");
 // float_to_double
 s32 dpcmp(double, double) asm("dpcmp");
@@ -1036,10 +1036,10 @@ void Tz__JmDic__ZoomYrot(s32 dir) {
     f32 a = v[1];
     if (dir == -12) {
         a += 2.0f;
-        if (func_0029ec40(*(u16*)(e + 12)) && 16.0f < a) a = 16.0f;
+        if (find_halfword_in_table(*(u16*)(e + 12)) && 16.0f < a) a = 16.0f;
     } else {
         a -= 2.0f;
-        if (func_0029ec40(*(u16*)(e + 12)) && a < -16.0f) a = -16.0f;
+        if (find_halfword_in_table(*(u16*)(e + 12)) && a < -16.0f) a = -16.0f;
     }
     double d = fptodp(a);  // float_to_double
     if (dpcmp(360.0, d) <= 0) a -= 360.0f;
@@ -1190,9 +1190,9 @@ namespace n0029ec40 {
 extern u16 D_00374aa0[] asm("D_00374aa0");
 /*TARGET 0029ec40*/
 // Is id in the zero-terminated u16 list?
-s32 func_0029ec40(u32 id) asm("func_0029ec40");
+s32 find_halfword_in_table(u32 id) asm("find_halfword_in_table");
 // Is id in the zero-terminated u16 list?
-s32 func_0029ec40(u32 id) {
+s32 find_halfword_in_table(u32 id) {
     s32 r = 0;
     for (s32 i = 0; D_00374aa0[i]; i++) {
         if (D_00374aa0[i] == id) { r = 1; break; }
@@ -1363,7 +1363,7 @@ s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
 void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 void Tz__JmAnsem__GetHaveReport() asm("Tz__JmAnsem__GetHaveReport");
 void Tz__JmAnsem__UpdateTopList() asm("Tz__JmAnsem__UpdateTopList");
-void func_002a03a0() asm("func_002a03a0");
+void select_id_by_state_b() asm("select_id_by_state_b");
 void Tz__JmAnsem__UpdateNewMark() asm("Tz__JmAnsem__UpdateNewMark");
 /*TARGET 0029ee68*/
 void Tz__JmAnsem__SetupTop(void) asm("Tz__JmAnsem__SetupTop");
@@ -1430,7 +1430,7 @@ void Tz__JmAnsem__SetupTop(void) {
     Tz__ScrollBar__Create(D_0035f214, id, a, b, jm_scrbar(), n, 10, w2, 0);
     Tz__JmAnsem__UpdateTopList();
     Tz__JmAnsem__UpdateNewMark();
-    func_002a03a0();
+    select_id_by_state_b();
     jm_hide(1);
     sel_set(0);
 }

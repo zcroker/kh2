@@ -20,12 +20,12 @@ void func_0031b9e0(void*);
 void obj_init_large(void*);
 void YS__OBJDATA__clear(void*);
 void YS__OBJDATA__set(void*, u32, W1637Param*);
-void func_0031e268(void*);
+void obj_init_float_bytes(void*);
 s32 func_001948e0(void);
 W1637Mdl* func_001a93e8(void*);
 s32 func_001050c8(void);
 s32 func_001a9420(void*);
-void func_0011e260(s32, s32);
+void kn__ModelObj__setChunkList(s32, s32);
 void func_0011c4b0(s32);
 W1637Res* bar_find_nth(s32, s32, s32);
 void func_001826c8(f32);
@@ -93,7 +93,7 @@ struct W1637S7a0 {
 };
 struct W1637I4 { s32 a, b, c, d; W1637_AI inline W1637I4() : a(0), b(0), c(0), d(0) {} };
 union W1637U { s32 i; f32 f; W1637_AI inline W1637U(s32 v) : i(v) {} };
-struct W1637X8e0 { u8 d[0xc8]; W1637_AI inline void Init() { func_0031e268(this); } };
+struct W1637X8e0 { u8 d[0xc8]; W1637_AI inline void Init() { obj_init_float_bytes(this); } };
 
 struct W1637T { W1637V v860, v870, v880, v890, v8a0; W1637Mdl* mdl; u8 p8b4[8]; };
 union W1637UF { s32 i; f32 f; };
@@ -165,7 +165,7 @@ struct W1637Obj {
 extern "C" {
 void YS__OBJ__link(W1637Obj*);
 void func_0016bd10(W1637Obj*, s32);
-void func_00194468(W1637Obj*);
+void YS__OBJ__show_shadow(W1637Obj*);
 void YS__OBJ__set_clsn(W1637Obj*, s32);
 void YS__LOOKAT__set_bone(void*, W1637Obj*);
 void func_0016aeb8(W1637Obj*, f32);
@@ -200,13 +200,13 @@ W1637Obj::W1637Obj(u32 id, W1637Param* prm, s32 a3, const W1637V& pos, f32 rot)
         s670.h = t860.mdl->vt[9](t860.mdl, func_001050c8());
         r = func_001a9420(&s7a0);
         if (r) {
-            func_0011e260(s670.h, r);
+            kn__ModelObj__setChunkList(s670.h, r);
             s670.f2c = r;
             f7f8 |= 2;
         }
         func_0011c4b0(s670.h);
         s670.SetRange(300.0f, 2000.0f);
-        func_00194468(this);
+        YS__OBJ__show_shadow(this);
         if (prm->h48 & 0x10) s670.ff8 |= 0x20;
         s670.SetB(param->b6);
     } else {

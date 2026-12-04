@@ -91,8 +91,8 @@ void kn__VU1Draw__shadowTextureSoft(int n) {
 namespace n0010ab80 {
 u32 kn__Vif1__addGsDirectPacket(u32, u32, u32, u32) asm("kn__Vif1__addGsDirectPacket");
 extern u8 D_003a8ed0 asm("D_003a8ed0");
-u32 func_0010ab80(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0010ab80");
-u32 func_0010ab80(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 kn__VU1Draw__frameBuffer2Texture(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__VU1Draw__frameBuffer2Texture");
+u32 kn__VU1Draw__frameBuffer2Texture(u32 a0, u32 a1, u32 a2, u32 a3) {
     return kn__Vif1__addGsDirectPacket((u32)&D_003a8ed0, 0x00000017u, 0x13000000u, a3);
 }
 }  // namespace n0010ab80

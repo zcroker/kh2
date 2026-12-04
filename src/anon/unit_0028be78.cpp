@@ -2,7 +2,7 @@
 #include "../common/types.h"
 
 namespace n0028be78 {
-void func_0028e8b8(s32, s32, s32, s32) asm("func_0028e8b8");
+void multiseq_set_item_pair(s32, s32, s32, s32) asm("multiseq_set_item_pair");
 struct Bar28b { s32 h; u8 p4[28]; s32 total; s32 disp; s32 pos; s32 size; s32 view; };
 /*TARGET 0028be78*/
 // Stores the new position, then places the bar: length = size / view * (disp / total) clamped to 1,
@@ -22,11 +22,11 @@ void Tz__ScrollBar__SetPos(Bar28b* p, s32 pos) {
     f32 q = sz / (f32)p->view * r;
     r = sz / (f32)total * (f32)n;
     s32 v = (s32)r;
-    func_0028e8b8(p->h, 1, 0, v);
-    func_0028e8b8(p->h, 2, 0, v);
+    multiseq_set_item_pair(p->h, 1, 0, v);
+    multiseq_set_item_pair(p->h, 2, 0, v);
     f32 w = (f32)p->view * q;
     n = v + (s32)w;
     if (flag) { if (w - (f32)n == 0.0f) n--; }
-    func_0028e8b8(p->h, 3, 0, n);
+    multiseq_set_item_pair(p->h, 3, 0, n);
 }
 }  // namespace n0028be78

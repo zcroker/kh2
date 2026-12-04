@@ -229,10 +229,10 @@ void sceVu0Normalize(f32*, f32*) asm("sceVu0Normalize");
 /*TARGET 001f5f10*/
 // 0x001bc568: definition moved into src/anon/unit_001bc568.cpp
 
-void func_001f5f10(s32 id, A1f5* a, S1f5* s) asm("func_001f5f10");
+void pppKeBornRnd3_Born(s32 id, A1f5* a, S1f5* s) asm("pppKeBornRnd3_Born");
 // 0x001bc568: definition moved into src/anon/unit_001bc568.cpp
 
-void func_001f5f10(s32 id, A1f5* a, S1f5* s) {
+void pppKeBornRnd3_Born(s32 id, A1f5* a, S1f5* s) {
     f32 v[4] __attribute__((aligned(16)));
     R1f5* r = 0;
     u8* p = D_01d9e6e0->tbl + a->idx * 16;
@@ -259,7 +259,7 @@ namespace n001f6030 {
 extern s32 D_01d9eab4 asm("D_01d9eab4");
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
 extern u8* D_01d9e6e0 asm("D_01d9e6e0");
-void func_001f5f10() asm("func_001f5f10");
+void pppKeBornRnd3_Born() asm("pppKeBornRnd3_Born");
 s32 KeVu0RndI(void) asm("KeVu0RndI");
 // vu_const_5f_d
 void KeBornRnd2(void*, void*, void (*)(), void*, s32, u32, u32) asm("KeBornRnd2");
@@ -273,7 +273,7 @@ void pppKeBornRnd3(u8* p, u8* e, u8* c) {
     if ((KeVu0RndI() >> 8) & e[7]) return;
     if (*(s32*)(e + 12) == -1) return;
     if (*(s32*)(e + 20) == -1) return;
-    KeBornRnd2(p, e, func_001f5f10, p + **(s32**)(c + 12) + 160, *(s16*)(e + 4), e[8], e[6]);
+    KeBornRnd2(p, e, pppKeBornRnd3_Born, p + **(s32**)(c + 12) + 160, *(s16*)(e + 4), e[8], e[6]);
 }
 }  // namespace n001f6030
 

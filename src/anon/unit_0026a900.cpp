@@ -918,7 +918,7 @@ extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s32 D_0037382c asm("D_0037382c");
 extern s32 D_00373830 asm("D_00373830");
 B4* func_00293bc0(void) asm("func_00293bc0");
-void func_002937c0(void) asm("func_002937c0");
+void chgmember_start_load_thread(void) asm("chgmember_start_load_thread");
 void func_00288f48(u32, s32, s32, s32, s32) asm("func_00288f48");
 void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
 s32 func_00256b68(s32) asm("func_00256b68");
@@ -957,7 +957,7 @@ void Tz__CmParty__Setup(void)
     s32 sel;
     B4* st = func_00293bc0();
     *D_0035f0fc = *st;
-    func_002937c0();
+    chgmember_start_load_thread();
     func_00288f48(D_0035f01c, 64, 128, 0, 0);
     func_00288f48(D_0035f024, 64, 128, 0, 0);
     Tz__SelHist__Create(0, -1, 0);

@@ -27,7 +27,7 @@
 namespace n00239988 {
 // 00228618: moved to src/anon/unit_00228618.cpp (linked unit)
 void func_00237280(void*, void*) asm("func_00237280");
-void func_002373a8(void*) asm("func_002373a8");
+void YI__SPRITE__SetNormalMode(void*) asm("YI__SPRITE__SetNormalMode");
 void func_00239fd0(void*, f32, f32, f32, f32) asm("func_00239fd0");
 void YI__SEQUENCE__SetXRotate(void*, f32) asm("YI__SEQUENCE__SetXRotate");
 void YI__SEQUENCE__SetYRotate(void*, f32) asm("YI__SEQUENCE__SetYRotate");
@@ -72,7 +72,7 @@ s32 YI__SEQUENCE__Init(u8* p, u8* d) {
     *(u32*)&s->frame = 0;
     s->end_cb = 0;
     s->field_f0 = 0;
-    func_002373a8(p);
+    YI__SPRITE__SetNormalMode(p);
     s->speed = 1.0f;
     s->time = 0.0f;
     func_00239fd0(p, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -950,7 +950,7 @@ struct SprAnim {
 void YI_IMAGE_LoadImage(void*) asm("_ZN2YI5IMAGE9LoadImageEv");
 u32 sceDmaGetChan(s32) asm("sceDmaGetChan");
 void sceDmaSend(u32, void*) asm("sceDmaSend");
-void func_002376d8(SprAnim*, s32) asm("func_002376d8");
+void YI__SPRITE__SetGroup(SprAnim*, s32) asm("YI__SPRITE__SetGroup");
 void YI__SPRITE__SetRotate(SprAnim*, f32, f32, f32) asm("YI__SPRITE__SetRotate");
 void YI__SPRITE__SetScale(SprAnim*, f32, f32, f32) asm("YI__SPRITE__SetScale");
 void YI__SPRITE___Draw(SprAnim*, s32, s32, s32, s32) asm("YI__SPRITE___Draw");
@@ -992,7 +992,7 @@ void YI__SEQUENCE__Draw(SprAnim* o)
         if (fr[1] < o->time) continue;
         if (o->time == fr[1] && (k->flags & 0x8000)) continue;
 
-        if (o->imageNo != k->image) func_002376d8(o, k->image);
+        if (o->imageNo != k->image) YI__SPRITE__SetGroup(o, k->image);
 
         if (!(o->mode & 0x10)) {
             sceDmaSend(sceDmaGetChan(2), D_01dae590[(k->flags >> 2) & 1]);
@@ -1197,7 +1197,7 @@ using n0023ade0::SprAnim;
 using n0023ade0::YI_IMAGE_LoadImage;
 using n0023ade0::sceDmaGetChan;
 using n0023ade0::sceDmaSend;
-using n0023ade0::func_002376d8;
+using n0023ade0::YI__SPRITE__SetGroup;
 using n0023ade0::YI__SPRITE__SetScale;
 using n0023ade0::D_0035e3c0;
 void func_00239250(SprAnim*, s32, s32, s32, s32) asm("func_00239250");
@@ -1224,7 +1224,7 @@ void func_0023b8a8(SprAnim* o)
         if (fr[1] < o->time) continue;
         if (o->time == fr[1] && (k->flags & 0x8000)) continue;
 
-        if (o->imageNo != k->image) func_002376d8(o, k->image);
+        if (o->imageNo != k->image) YI__SPRITE__SetGroup(o, k->image);
 
         f32 d = fr[1] - fr[0];
         f32 t;

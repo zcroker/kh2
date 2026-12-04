@@ -882,7 +882,7 @@ void func_002ccf98(u32 a0) {
     u32 t7 = ((Ti::Path*)a0)->target;
     if (t7 != 0) {
         if (YS__OBJ__is_exist(t7) != 0) {
-            func_002cd3e0(s0, ((Ti::Path*)s0)->target);
+            ti_path_add_obj_pos(s0, ((Ti::Path*)s0)->target);
             return;
         }
     }
@@ -1061,8 +1061,8 @@ static inline void VAdd2cd(QW2cd* d, const QW2cd* a, const QW2cd* b) {
 }
 struct O2cd { u8 pad[4]; u32 f4; u32 f8; u8 pad2[12]; u32 f24; f32 f28; u8 pad3[4]; f32 range; u8 pad4[95]; u8 on; u8* target; };
 QW2cd* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
-void func_002cd3e0(O2cd*, u8*) asm("func_002cd3e0");
-void func_002cd428(O2cd*, QW2cd*) asm("func_002cd428");
+void ti_path_add_obj_pos(O2cd*, u8*) asm("ti_path_add_obj_pos");
+void ti_path_add_point(O2cd*, QW2cd*) asm("ti_path_add_point");
 void Ti__Path__reset_active_path(O2cd* o, u8* from, u8* to) asm("Ti__Path__reset_active_path");
 void Ti__Path__reset_active_path(O2cd* o, u8* from, u8* to) {
     if (!o->on) return;
@@ -1084,9 +1084,9 @@ void Ti__Path__reset_active_path(O2cd* o, u8* from, u8* to) {
     if (o->range + o->range < len) {
         VScale2cd(&e, &d, (len - 110.0f) / len);
         VAdd2cd(&p, &e, a);
-        func_002cd3e0(o, from);
-        func_002cd428(o, &p);
-        func_002cd3e0(o, to);
+        ti_path_add_obj_pos(o, from);
+        ti_path_add_point(o, &p);
+        ti_path_add_obj_pos(o, to);
     }
 }
 }  // namespace n002cd290
@@ -1104,11 +1104,11 @@ struct V209 {
     }
 } __attribute__((aligned(16)));
 V209* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
-void func_002cd428(u32, V209*) asm("func_002cd428");
-void func_002cd3e0(u32 a, u32 b) asm("func_002cd3e0");
-void func_002cd3e0(u32 a, u32 b) {
+void ti_path_add_point(u32, V209*) asm("ti_path_add_point");
+void ti_path_add_obj_pos(u32 a, u32 b) asm("ti_path_add_obj_pos");
+void ti_path_add_obj_pos(u32 a, u32 b) {
     V209 t(*YS__OBJ__get_pos(b));                          
-    func_002cd428(a, &t);
+    ti_path_add_point(a, &t);
 }
 }  // namespace n002cd3e0
 
@@ -1145,8 +1145,8 @@ struct Obj { u8 p0[8]; s32 f8; };
 QWord* Ti__Path__calc_curve_speed(Obj*, QWord*) asm("Ti__Path__calc_curve_speed");
 Pt* func_002cb8e0(Obj*) asm("func_002cb8e0");
 s32 get_sum_fields_minus1(Obj*) asm("get_sum_fields_minus1");
-void func_002cd428(Obj* o, QWord* p) asm("func_002cd428");
-void func_002cd428(Obj* o, QWord* p)
+void ti_path_add_point(Obj* o, QWord* p) asm("ti_path_add_point");
+void ti_path_add_point(Obj* o, QWord* p)
 {
     if (!o->f8) {
         Ti__Path__calc_curve_speed(o, p);                       
@@ -1368,8 +1368,8 @@ Vec2cd func_002cd770(void*, Vec2cd* p, Vec2cd* q, f32 t)
 
 // ---- 002cd878 from src/anon/auto80_199_queue.cpp
 namespace n002cd878 {
-u32 func_002cd878(u32 a0, u32 a1, s32 a2, f32 a3) asm("func_002cd878");
-u32 func_002cd878(u32 a0, u32 a1, s32 a2, f32 a3) {
+u32 ti_path_curve_lerp(u32 a0, u32 a1, s32 a2, f32 a3) asm("ti_path_curve_lerp");
+u32 ti_path_curve_lerp(u32 a0, u32 a1, s32 a2, f32 a3) {
     u32 s3 = a0;
     u32 s1 = a1;
     s32 s0 = a2;
@@ -1389,11 +1389,11 @@ u32 func_002cd878(u32 a0, u32 a1, s32 a2, f32 a3) {
 
 // ---- 002cd910 from src/anon/batch_w13.cpp
 namespace n002cd910 {
-void func_002cd878(void*, u32, s32, f32) asm("func_002cd878");
+void ti_path_curve_lerp(void*, u32, s32, f32) asm("ti_path_curve_lerp");
 void* func_002cd910_f(void*, u32, f32) asm("_Z16split_float_callf");
 void* func_002cd910_f(void* r, u32 a1, f32 f) {
     s32 i = (s32)f;
-    func_002cd878(r, a1, i, f - (f32)i);
+    ti_path_curve_lerp(r, a1, i, f - (f32)i);
     return r;
 }
 }  // namespace n002cd910
@@ -1814,7 +1814,7 @@ f32 Ti__Path__reset_current(W1952Path* p, W1952Vec* out, f32 lim) {
 
 // ---- 002ce870 from src/anon/auto80_199_queue.cpp
 namespace n002ce870 {
-void func_002cd878(void*, u32, s32, f32) asm("_Z13func_002cd878Pvjif");
+void ti_path_curve_lerp(void*, u32, s32, f32) asm("_Z18ti_path_curve_lerpPvjif");
 void func_002ce870(Ti::Path* a0, u32 a1) asm("_Z13func_002ce870Phj");
 void func_002ce870(Ti::Path* a0, u32 a1) {
     Ti::Path* s0 = a0;
@@ -1839,7 +1839,7 @@ void func_002ce870(Ti::Path* a0, u32 a1) {
     f32 frac = f20 - ftmp;
 
     u8 tmp[16];
-    func_002cd878(tmp, (u32)s0, t6, frac);
+    ti_path_curve_lerp(tmp, (u32)s0, t6, frac);
     func_0016ace0(s1, tmp);
 
     s0->field_18 = f20;

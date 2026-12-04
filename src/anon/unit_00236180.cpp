@@ -404,7 +404,7 @@ void func_00236830(void* a0) {
     s32 t7;
 
     if (((YiImageRaw*)a0)->field_190 != 0) {
-        func_00236d98(a0);
+        YI__IMAGE_CACHE__Load(a0);
         return;
     }
 
@@ -548,10 +548,10 @@ namespace n00236a50 {
 /*TARGET 00236a50*/
 // 0x00233e58: definition moved into src/anon/unit_002335e8.cpp
 
-void func_00236a50(void* self) asm("_Z13func_00236a50Pv");
+void YI__IMAGE_FREEZE__Reset(void* self) asm("_Z23YI__IMAGE_FREEZE__ResetPv");
 // 0x00233e58: definition moved into src/anon/unit_002335e8.cpp
 
-void func_00236a50(void* self) {}
+void YI__IMAGE_FREEZE__Reset(void* self) {}
 }  // namespace n00236a50
 
 // 00236a58 (was src/anon/batch_w1886_nsa.cpp)
@@ -683,15 +683,15 @@ u32 func_00236cc0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00236ce0 (was src/anon/tiny.cpp)
 namespace n00236ce0 {
-void func_00236d10(void*) asm("_Z13func_00236d10Pv");
+void YI__IMAGE_CACHE__Reset(void*) asm("_Z22YI__IMAGE_CACHE__ResetPv");
 /*TARGET 00236ce0*/
 void func_00236ce0(BD_VALUE* bd) asm("_Z13func_00236ce0P8BD_VALUE");
-void func_00236ce0(BD_VALUE* bd) { func_00236d10(bd); }
+void func_00236ce0(BD_VALUE* bd) { YI__IMAGE_CACHE__Reset(bd); }
 }  // namespace n00236ce0
 
 // 00236cf8 (was gap)
 namespace n00236cf8 {
-void init_00236d10(void*) asm("_Z13func_00236d10Pv");
+void init_00236d10(void*) asm("_Z22YI__IMAGE_CACHE__ResetPv");
 void func_00236cf8(void* p) asm("func_00236cf8");
 void func_00236cf8(void* p) {
     init_00236d10(p);
@@ -705,9 +705,9 @@ namespace n00236d10 {
 struct Slot236 { u8 used; u8 pad[3]; s32 a; s32 b; s32 pad2; s32 x; s32 y; };
 extern Slot236 D_0035e440[] asm("D_0035e440");
 extern s32 D_0035ea40 asm("D_0035ea40");
-void init_00236d10(void*) asm("_Z13func_00236d10Pv");
+void init_00236d10(void*) asm("_Z22YI__IMAGE_CACHE__ResetPv");
 /*TARGET 00236d10*/
-void init_00236d10(void*) asm("_Z13func_00236d10Pv");
+void init_00236d10(void*) asm("_Z22YI__IMAGE_CACHE__ResetPv");
 void init_00236d10(void*) {
     Slot236* s = D_0035e440;
     s32 y = 0x3500, x = 0x3600;

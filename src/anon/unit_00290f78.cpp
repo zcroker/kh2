@@ -200,7 +200,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 u8 *find_or_default_offset() asm("find_or_default_offset");
 u8 *YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
-s32 func_002914a8(u32, u32) asm("func_002914a8");
+s32 item_kind_in_list(u32, u32) asm("item_kind_in_list");
 inline int inline_fn(u8 *arg0, int arg1)
 {
   return arg0[2] == arg1;
@@ -218,7 +218,7 @@ u32 Tz__ItemStat__CheckParam(u32 a, u32 id)
   r = 6;
   p = find_or_default_offset();
   q = YS__ITEM_TABLE__Get(id);
-  if (!func_002914a8(a, id))
+  if (!item_kind_in_list(a, id))
   {
     r = 248;
     if (q[2] != 14)
@@ -262,7 +262,7 @@ u32 Tz__ItemStat__CheckParam(u32 a, u32 id)
   {
     r |= 128;
   }
-  if (func_002914a8(a, id) && (*((u16 *) (p + 2))))
+  if (item_kind_in_list(a, id) && (*((u16 *) (p + 2))))
   {
     r |= 256;
   }
@@ -275,8 +275,8 @@ namespace n002914a8 {
 u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 extern s8 D_00374488[] asm("D_00374488");
 // Is the item's kind byte in the -1 terminated list?
-s32 func_002914a8(u32 a0, u32 a1) asm("func_002914a8");
-s32 func_002914a8(u32 a0, u32 a1) {
+s32 item_kind_in_list(u32 a0, u32 a1) asm("item_kind_in_list");
+s32 item_kind_in_list(u32 a0, u32 a1) {
     s32 r = 0;
     u8* v = YS__ITEM_TABLE__Get(a1);  // table24_find_by_id
     for (s32 i = 0; D_00374488[i] >= 0; i++) {
@@ -538,7 +538,7 @@ s32 func_002920c0(u8*, s32*, s32, s32, s32) asm("func_002920c0");
 s32 func_00292148(u8*, s32*, s32, s32, s32) asm("func_00292148");
 s32 func_002921d0(u8*, s32*, s32, s32, s32) asm("func_002921d0");
 s32 func_00292258(u8*, s32*, s32, s32, s32) asm("func_00292258");
-s32 func_002922e0(u8*, s32*, s32, s32, s32, s32) asm("func_002922e0");
+s32 Tz__ItemStat__CalcElem(u8*, s32*, s32, s32, s32, s32) asm("Tz__ItemStat__CalcElem");
 void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p5, s32 mask) asm("Tz__ItemStat__UpdateNextStat");
 void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p5, s32 mask) {
     s32 h = func_001a1728(p4, p5);
@@ -563,10 +563,10 @@ void Tz__ItemStat__UpdateNextStat(u8* w, s32 mode, s32 p2, s32 p3, s32 p4, s32 p
         case 1: res = func_00292148(w, &sel, p2, p3, h); d->on = 1; break;
         case 2: res = func_002921d0(w, &sel, p2, p3, h); d->on = 1; break;
         case 3: res = func_00292258(w, &sel, p2, p3, h); d->on = 1; break;
-        case 4: res = func_002922e0(w, &sel, p2, p3, 1, h); d->on = 1; break;
-        case 5: res = func_002922e0(w, &sel, p2, p3, 2, h); d->on = 1; break;
-        case 6: res = func_002922e0(w, &sel, p2, p3, 3, h); d->on = 1; break;
-        case 7: res = func_002922e0(w, &sel, p2, p3, 4, h); d->on = 1; break;
+        case 4: res = Tz__ItemStat__CalcElem(w, &sel, p2, p3, 1, h); d->on = 1; break;
+        case 5: res = Tz__ItemStat__CalcElem(w, &sel, p2, p3, 2, h); d->on = 1; break;
+        case 6: res = Tz__ItemStat__CalcElem(w, &sel, p2, p3, 3, h); d->on = 1; break;
+        case 7: res = Tz__ItemStat__CalcElem(w, &sel, p2, p3, 4, h); d->on = 1; break;
         case 8: default: { s32 one = 1; d->on = one; } break;
         }
         s32 a = 6;
@@ -646,8 +646,8 @@ struct Rec { u8 p0[2]; u8 kind; };
 u8* find_or_default_offset(u8*, u32) asm("find_or_default_offset");
 Rec* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 void func_00292520(u8*, s32, s32) asm("func_00292520");
-void func_002922e0(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o) asm("func_002922e0");
-void func_002922e0(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o)
+void Tz__ItemStat__CalcElem(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o) asm("Tz__ItemStat__CalcElem");
+void Tz__ItemStat__CalcElem(u8* p, s32* out, u32 id, u32 alt, u32 k, Obj* o)
 {
     s32 found = 0;
     find_or_default_offset(p, id);

@@ -71,7 +71,7 @@ namespace n00137630 {
 s32 func_00139d78(void*) asm("func_00139d78");
 void func_00139510(void*) asm("func_00139510");
 void YS__ITEMPIC__FreeImageData(u32) asm("YS__ITEMPIC__FreeImageData");
-void func_001991a8(s32, s32) asm("func_001991a8");
+void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void dk__TREASURE_BOX_INFO__destroy(u8* p) asm("dk__TREASURE_BOX_INFO__destroy");
 void dk__TREASURE_BOX_INFO__destroy(u8* p) {
     if (((TreasureObj*)p)->image_data) {
@@ -79,7 +79,7 @@ void dk__TREASURE_BOX_INFO__destroy(u8* p) {
         if (func_00139d78(p + 896)) func_00139510(p + 896);
         YS__ITEMPIC__FreeImageData(((TreasureObj*)p)->image_data);
     }
-    func_001991a8(36, 0);
+    YS__SIGNAL__Call(36, 0);
 }
 }  // namespace n00137630
 
@@ -186,8 +186,8 @@ namespace n00137890 {
 extern u8* D_00347d5c asm("D_00347d5c");
 u32 func_0013a7e8(u32) asm("func_0013a7e8");
 void func_00138d60(void*, u32, u32, void*, u32, u32, u32) asm("func_00138d60");
-void func_00137890(u8* p, u32 a1, u32 a2, u32 a3) asm("func_00137890");
-void func_00137890(u8* p, u32 a1, u32 a2, u32 a3) {
+void dk__TREASURE_EVENT_INFO__init(u8* p, u32 a1, u32 a2, u32 a3) asm("dk__TREASURE_EVENT_INFO__init");
+void dk__TREASURE_EVENT_INFO__init(u8* p, u32 a1, u32 a2, u32 a3) {
     u8* base = D_00347d5c + 32;
     u32 r = func_0013a7e8(1);
     func_00138d60(p, 11100, r, base, 77, a1, 0);
@@ -613,7 +613,7 @@ u32 func_0013a7d0(s32) asm("func_0013a7d0");
 void dk__SpriteImage__create(u8*, s32, u32, s32) asm("dk__SpriteImage__create");
 void func_0031a838(u8*) asm("func_0031a838");
 void func_00239700(u8*) asm("func_00239700");
-void func_00137890(u8*, u8*, u8*, u8*) asm("func_00137890");
+void dk__TREASURE_EVENT_INFO__init(u8*, u8*, u8*, u8*) asm("dk__TREASURE_EVENT_INFO__init");
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 
 static inline u8* Alloc1382n(u32 n) { Alloc1382* h = D_00347f80->heap; return h->vt->alloc(h, n, 0); }
@@ -646,7 +646,7 @@ void dk__TREASURE_INFO__createEventInfo(void)
     ((TreasureObj*)b)->sprite2.vtable = D_00347e60;
     func_00239700(b + 920);
     D_00347d60 = b;
-    func_00137890(b, cfg[0], cfg[2], cfg[1]);
+    dk__TREASURE_EVENT_INFO__init(b, cfg[0], cfg[2], cfg[1]);
     func_002ba2e8(10, 0);
 }
 }  // namespace n001382e0

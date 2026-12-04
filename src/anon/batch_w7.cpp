@@ -94,7 +94,7 @@ void trap_obj_hide_impl(u32* bd);  // 0x00171348: definition moved into src/anon
 void trap_obj_search_by_entry_impl(u32* bd) asm("_ZN2gm24trap_obj_search_by_entryEP8BD_VALUE");
 void trap_obj_search_by_entry_impl(u32* bd);  // 0x00172ba8: definition moved into src/anon/unit_00171e58.cpp
 
-void func_00173e38(u32* a0);  // 0x00173e38: definition moved into src/anon/unit_00171e58.cpp
+void YS__trap_obj_act_shout(u32* a0);  // 0x00173e38: definition moved into src/anon/unit_00171e58.cpp
 
 // 00179e18: moved to src/yasui/libys/player.cpp
 
@@ -138,7 +138,7 @@ u32 effect_pos(u32 self);  // 0x001dc5f8: definition moved into src/anon/unit_00
 
 void ryj__PAX__Init(u32 a0);  // 0x001de7d8: definition moved into src/anon/unit_001ddcf0.cpp
 
-void func_001e01b8(u32 a0);  // 0x001e01b8: definition moved into src/anon/unit_001deb58.cpp
+void pax_heap_free_2(u32 a0);  // 0x001e01b8: definition moved into src/anon/unit_001deb58.cpp
 
 void sa__MUSICAL_COMBO__updateGauge(u8* a0);  // 00229d40: moved to src/sasa/musical_combo.cpp (linked unit)
 

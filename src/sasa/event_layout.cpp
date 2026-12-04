@@ -45,7 +45,7 @@ s32 func_00227ca8(void*);
 void func_00144490(Seg*, f32, f32, f32, f32, f32, f32);
 void YS__CROWD_N_MU060__MakeBow(Seg*);
 void TASK__kill(void*);
-void func_001991a8(s32, s32);
+void YS__SIGNAL__Call(s32, s32);
 void sa__MUSICAL__result(s32);
 u32 sa__EVENT__getEventPriority(void);
 u8* func_00102c18(s32, u32, void*);
@@ -62,7 +62,7 @@ s32 func_0014ac08(void);
 s32 func_0014abd8(void);
 s32 func_0014aba8(void);
 void func_0014aa58(s32, s32, s32);
-void func_0014aa80(s32, s32, s32);
+void dk__Fade__fadeIn(s32, s32, s32);
 void func_0014a768(u8);
 void func_0014a788(u16, u16);
 f32 func_00227c78(u8*);
@@ -70,7 +70,7 @@ void dk__Blur__setBlurRot(s16, f32);
 void dk__Blur__setBlurType(s32);
 void func_0014a7f8(s32);
 void YS__STATUS__StopStart(void);
-void func_00191a38(void);
+void YS__STATUS__StopEnd(void);
 void dk__Glow__on(void);
 void func_0015e038(void);
 void func_001671e8(s32, s32);
@@ -179,7 +179,7 @@ void sa__mu060Task(u8* p) {
 
 void sa__EVENT__callTag(s32 a) {
     switch (a) {
-    case 101: func_001991a8(135, 0); break;
+    case 101: YS__SIGNAL__Call(135, 0); break;
     case 100: sa__MUSICAL__result(135); break;
     case 200: {
         EvTask* o = (EvTask*)func_00102c18(1, sa__EVENT__getEventPriority(), (void*)sa__mu060Task);
@@ -264,14 +264,14 @@ void sa__EVENT__vibTaskFinalizer(u8* a0) {
 void sa__EVENT__set_bin_seq_fade(C22cc38* c) {
     if (sa__EVENT__checkStart(c->id)) return;
     switch (c->type) {
-    case 0: func_0014aa80(func_0014ac08(), c->v, 0); break;
+    case 0: dk__Fade__fadeIn(func_0014ac08(), c->v, 0); break;
     case 1: func_0014aa58(func_0014ac08(), c->v, 0); break;
     case 2: func_0014aa58(func_0014ac08(), c->v, 1); break;
-    case 3: func_0014aa80(func_0014abd8(), c->v, 0); break;
+    case 3: dk__Fade__fadeIn(func_0014abd8(), c->v, 0); break;
     case 4: func_0014aa58(func_0014abd8(), c->v, 0); break;
-    case 5: func_0014aa80(func_0014ac08(), c->v, 1); break;
+    case 5: dk__Fade__fadeIn(func_0014ac08(), c->v, 1); break;
     case 6: func_0014aa58(func_0014aba8(), c->v, 1); break;
-    case 7: func_0014aa80(func_0014aba8(), c->v, 1); break;
+    case 7: dk__Fade__fadeIn(func_0014aba8(), c->v, 1); break;
     }
 }
 
@@ -297,7 +297,7 @@ void sa__EVENT__set_bin_seq_obj_pause(u8* a0) {
     if (c->field_6 == 0) {
         YS__STATUS__StopStart();
     } else {
-        func_00191a38();
+        YS__STATUS__StopEnd();
     }
 }
 

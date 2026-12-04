@@ -21,8 +21,8 @@ namespace n0028bfc0 {
 double fptodp(f32) asm("fptodp");
 // float_to_double
 s32 dpcmp(double, double) asm("dpcmp");
-void func_0028eb88(u32, s32, f32, f32) asm("func_0028eb88");
-void func_0028e8b8(u32, s32, s32, s32) asm("func_0028e8b8");
+void obj_set_floats_pair(u32, s32, f32, f32) asm("obj_set_floats_pair");
+void multiseq_set_item_pair(u32, s32, s32, s32) asm("multiseq_set_item_pair");
 struct Bar28b { u32 h; u8 p4[28]; s32 cur; s32 max; u8 p40[4]; s32 a; s32 b; };
 /*TARGET 0028bfc0*/
 void Tz__ScrollBar__SetMax(Bar28b* o, s32 v) asm("Tz__ScrollBar__SetMax");
@@ -32,8 +32,8 @@ void Tz__ScrollBar__SetMax(Bar28b* o, s32 v) {  // int_to_float_clamp
     r = (f32)o->max / (f32)v;
     if (dpcmp(1.0, fptodp(r)) <= 0) r = 1.0f;
     s = (f32)o->a / (f32)o->b * r;
-    func_0028eb88(o->h, 2, 1.0f, s);
-    func_0028e8b8(o->h, 3, 0, (s32)((f32)o->b * s));
+    obj_set_floats_pair(o->h, 2, 1.0f, s);
+    multiseq_set_item_pair(o->h, 3, 0, (s32)((f32)o->b * s));
 
 }
 }  // namespace n0028bfc0

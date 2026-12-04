@@ -177,7 +177,7 @@ s32 kn__VU1Draw__getContext(void) asm("kn__VU1Draw__getContext");
 Tex* kn__DrawParam__getPartsColor(Desc*, s32) asm("kn__DrawParam__getPartsColor");
 u64 kn__VU1DrawContext__getZbuf(s32) asm("kn__VU1DrawContext__getZbuf");
 u64 kn__VU1DrawContext__getRgbaq(s32) asm("kn__VU1DrawContext__getRgbaq");
-void func_0010ab80(void) asm("func_0010ab80");
+void kn__VU1Draw__frameBuffer2Texture(void) asm("kn__VU1Draw__frameBuffer2Texture");
 void kn__VU1DrawContext__setZbuf(s32, u64) asm("kn__VU1DrawContext__setZbuf");
 void kn__VU1DrawContext__flush(s32) asm("kn__VU1DrawContext__flush");
 s32 kn__Vif1__getPacketBuffer(void) asm("kn__Vif1__getPacketBuffer");
@@ -209,7 +209,7 @@ s32 func_00123650(Obj* o, Mtx* mtx, s32* ids, Desc* d, u8* mask)
         s32 pk = kn__VU1Draw__getContext();
         u32 a = kn__VU1DrawContext__getZbuf(pk);
         u32 b = kn__VU1DrawContext__getRgbaq(pk);
-        func_0010ab80();
+        kn__VU1Draw__frameBuffer2Texture();
         kn__VU1DrawContext__setZbuf(pk, d->flags & ~(1ULL << 32));
         kn__VU1DrawContext__flush(pk);
         s32 g = kn__Vif1__getPacketBuffer();

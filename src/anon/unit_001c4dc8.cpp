@@ -7,14 +7,14 @@ namespace n001c4dc8 {
 u32 get_global_byte_35d60c(void) asm("_Z22get_global_byte_35d60cjjjj");
 void func_001c42c0(void) asm("func_001c42c0");
 s32 global_pair_diff(void) asm("global_pair_diff");
-void func_001991a8(s32, s32) asm("func_001991a8");
+void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 extern s32 D_00351608 asm("D_00351608");
 void func_001c4dc8(void* o, s32 msg) asm("func_001c4dc8");
 void func_001c4dc8(void* o, s32 msg) {
     if (msg == 75 && get_global_byte_35d60c()) {
         func_001c42c0();
         D_00351608++;
-        if (global_pair_diff() == 0) func_001991a8(157, 0);
+        if (global_pair_diff() == 0) YS__SIGNAL__Call(157, 0);
     }
 }
 }  // namespace n001c4dc8

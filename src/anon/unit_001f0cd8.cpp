@@ -558,8 +558,8 @@ void func_001f1728(struct A1f1728* a, struct B1f1728* b, u128_1f1728* out) {
 namespace n001f1870 {
 struct S1f1870 { u8 pad[0x9c]; u8 a; u8 b; u8 c; };
 /*TARGET 001f1870*/
-void func_001f1870(S1f1870* o, f32* pa, f32* pb, f32* pc, f32* pd) asm("func_001f1870");
-void func_001f1870(S1f1870* o, f32* pa, f32* pb, f32* pc, f32* pd) {
+void get_st_2(S1f1870* o, f32* pa, f32* pb, f32* pc, f32* pd) asm("get_st_2");
+void get_st_2(S1f1870* o, f32* pa, f32* pb, f32* pc, f32* pd) {
     f32 x = 0.0f;
     f32 z = 1.0f;
     f32 y = z;

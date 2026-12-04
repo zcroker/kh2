@@ -191,9 +191,9 @@ extern T1a8* D_01c6cc08 asm("D_01c6cc08");
 extern G1a8 D_01c6cc10 asm("D_01c6cc10");
 extern u8 D_0032bae0[] asm("D_0032bae0");
 s32 YS__MEMBER__TABLE__InitArea(E1a8*, u8, u8) asm("YS__MEMBER__TABLE__InitArea");
-void func_0016fab0(s32, s32) asm("func_0016fab0");
-void func_001a89f0(void) asm("func_001a89f0");
-void func_001a89f0(void) {
+void YS__CACHE_BUFF__SetPlayerBlockSize(s32, s32) asm("YS__CACHE_BUFF__SetPlayerBlockSize");
+void YS__MEMBER__TABLE__InitArea_2(void) asm("YS__MEMBER__TABLE__InitArea_2");
+void YS__MEMBER__TABLE__InitArea_2(void) {
     u8* p = D_0032bae0;
     s32 a = 0, b = 0;
     u8 k0 = p[0];
@@ -211,7 +211,7 @@ void func_001a89f0(void) {
             }
         }
     }
-    func_0016fab0(a, b);
+    YS__CACHE_BUFF__SetPlayerBlockSize(a, b);
 }
 } // n001a89f0
 

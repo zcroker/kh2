@@ -52,7 +52,7 @@ extern "C" void clear_fields_244_260(void* v) {
 }
 
 // 0x14a9a0: dk::Fade::fadeSetup
-extern "C" void func_0014a9a0(char* p, u32 n) {
+extern "C" void dk__Fade__fadeSetup(char* p, u32 n) {
     if (!n) n = 1;
     float f = (float)(n << 1);
     *(float*)(p + 256) = f;
@@ -75,7 +75,7 @@ public:
     u8 pad2[7];
     s32 f_fc;
 };
-extern "C" void func_0014a9a0_f(Fade*, u32) asm("func_0014a9a0");
+extern "C" void func_0014a9a0_f(Fade*, u32) asm("dk__Fade__fadeSetup");
 
 // 0x14aa58: dk::Fade::fadeOut
 void Fade::fadeOut(u32 a0, bool a1) {
@@ -86,11 +86,11 @@ void Fade::fadeOut(u32 a0, bool a1) {
 }  // namespace n0014aa58
 
 // 0x14aa80: dk::Fade::fadeIn
-extern "C" void func_0014aa80(char* p, u32 n, u8 c) {
+extern "C" void dk__Fade__fadeIn(char* p, u32 n, u8 c) {
     *(u32*)(p + 252) = 1;
     *(u8*)(p + 244) = c;
     *(u32*)(p + 248) = 1;
-    func_0014a9a0(p, n);
+    dk__Fade__fadeSetup(p, n);
 }
 
 namespace n0014aaa8 {
@@ -176,23 +176,23 @@ extern "C" void func_0014acb0(void) {
 }
 
 // 0x14acd8 / 0x14ace8: pause / resume the all-screen fade
-extern "C" void func_0014acd8(void) { D_00349b10 = 1; }
-extern "C" void func_0014ace8(void) { D_00349b10 = 0; }
+extern "C" void dk__allFadeDisable(void) { D_00349b10 = 1; }
+extern "C" void dk__allFadeEnable(void) { D_00349b10 = 0; }
 
 // 0x14acf8
 extern "C" void func_0014acf8(void) {
-    func_0014ace8();
+    dk__allFadeEnable();
     clear_fields_244_260(D_003493a0);
 }
 
 // 0x14ad20: reset and start the all-screen fade task
-extern "C" void func_0014ad20(void) {
+extern "C" void dk__createFadeTask(void) {
     func_0014acf8();
     func_00102788(D_0032b91c, 0, 0x50910, func_0014ac18);
 }
 
 // 0x14ad58: place the four letterbox bars
-extern "C" void func_0014ad58(void) {
+extern "C" void dk__initWide(void) {
     func_0014b1e0(D_003495c0, 0, 0);
     func_0014b208(D_003495c0, 512, 35);
     func_0014b1e0(D_003496d0, 0, 381);
@@ -204,14 +204,14 @@ extern "C" void func_0014ad58(void) {
 }
 
 // 0x14ae10: reset the fades and start their tasks
-extern "C" void func_0014ae10(void) {
+extern "C" void dk__createFieldFadeTask(void) {
     clear_fields_244_260(D_003495c0);
     clear_fields_244_260(D_003496d0);
     clear_fields_244_260(D_003497e0);
     clear_fields_244_260(D_003498f0);
     clear_fields_244_260(D_00349a00);
     clear_fields_244_260(D_003494b0);
-    func_0014ad58();
+    dk__initWide();
     func_00102c18(0, 80000, func_0014ac48);
     func_00102c18(0, 80000, func_0014ac68);
     func_00102c18(0, 0x19640, func_0014ac90);

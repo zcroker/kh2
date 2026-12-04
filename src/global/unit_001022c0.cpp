@@ -110,7 +110,7 @@ u32 func_00102448(u32 a0, u32 a1, u32 a2, u32 a3) {
 void func_00105620(u8*, u8*);
 // The u8*/f32 union pun (kept from the matched form) makes gcc reload t->co after the store.
 union U102470 { u8* p; f32 f; };
-void func_00102470(TASK* t, f32 x) {
+void TASK__sleep_2(TASK* t, f32 x) {
     ((U102470*)&((TASK_CO*)((U102470*)&t->co)->p)->timer)->f = x - D_00349e10;
     func_00105620(((U102470*)&t->co)->p, ((TASK_MANAGER*)((U102470*)&t->manager)->p)->jmpbuf);
 }

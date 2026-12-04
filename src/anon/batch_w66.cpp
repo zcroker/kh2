@@ -313,7 +313,7 @@ extern u8 D_00347cc0[];
 struct V4 { f32 x, y, z, w; };
 extern V4 D_00347ce0;
 void ryj__LAST_XEMNUS_LASER__ExecTaskFinalizer(void*);
-void func_0023d7c8(void*);
+void menu_obj_destroy_once(void*);
 void func_001ddd88(void*);
 void func_001070e8(void*);
 void func_00106ac8(void*);
@@ -353,7 +353,7 @@ struct Obj322 : Base31 {
     M784 m0;
     M784 m1;
     M784 m2;
-    ~Obj322() { *(void**)this = D_0035eb60; func_0023d7c8(this); }
+    ~Obj322() { *(void**)this = D_0035eb60; menu_obj_destroy_once(this); }
 };
 
 extern "C" {

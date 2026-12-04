@@ -663,11 +663,11 @@ void YS__func_screen_whiteout(f32* p) {
 // 0016df70 (from anon/batch_w55.cpp)
 namespace n0016df70 {
 u32 func_0014aba8(void) asm("_ZN2dk10getAllFadeEv");
-void func_0014aa80(u32, s32, s32) asm("func_0014aa80");
+void dk__Fade__fadeIn(u32, s32, s32) asm("dk__Fade__fadeIn");
 void YS__func_screen_whitein(f32* p) asm("YS__func_screen_whitein");
 void YS__func_screen_whitein(f32* p) {
     s32 n = (s32)(*p * 0.5f);
-    func_0014aa80(func_0014aba8(), n, 1);
+    dk__Fade__fadeIn(func_0014aba8(), n, 1);
 }
 }  // namespace n0016df70
 
@@ -702,12 +702,12 @@ void YS__trap_screen_fadeout(f32* a)
 // 0016e048 (from anon/batch_w57.cpp)
 namespace n0016e048 {
 s32 func_0014aba8(void) asm("_ZN2dk10getAllFadeEv");
-void func_0014aa80(u32, u32, u32) asm("func_0014aa80");
+void dk__Fade__fadeIn(u32, u32, u32) asm("dk__Fade__fadeIn");
 void YS__trap_screen_fadein(f32* p) asm("YS__trap_screen_fadein");
 void YS__trap_screen_fadein(f32* p) {
     s32 n = (s32)(p[0] * 0.5f);
     u32 v = func_0014aba8();
-    func_0014aa80(v, n, 0);
+    dk__Fade__fadeIn(v, n, 0);
 }
 }  // namespace n0016e048
 
@@ -929,8 +929,8 @@ void func_002fd188(void (*)(void)) asm("atexit");
 void fmatrix_set_identity(W1816Mx*) asm("fmatrix_set_identity");
 void* func_001dc648(W1816Vs*) asm("_ZN3ryj6EFFECT5angleEv");
 void func_0011b7b0(W1816Mx*, void*) asm("_ZN2kn7FMatrix9rotateXYZERKNS_7FVectorE");
-void func_0016e3e0(W1816Hd* o) asm("func_0016e3e0");
-void func_0016e3e0(W1816Hd* o) {
+void YS__trap_effect_dir(W1816Hd* o) asm("YS__trap_effect_dir");
+void YS__trap_effect_dir(W1816Hd* o) {
     if (!D_004f6370) {
         new (&D_004f6380) W1816Vs(0.0f, 0.0f, 1.0f, 0.0f);
         D_004f6370 = 1;
@@ -950,9 +950,9 @@ void func_0016e3e0(W1816Hd* o) {
 
 // 0016e4e0 (never written before)
 namespace g0016e4e0 {
-void func_001dc698(s32, s32) asm("func_001dc698");
+void set_flag_bit21(s32, s32) asm("set_flag_bit21");
 void func_0016e4e0(BD_VALUE* bd) asm("func_0016e4e0");
-void func_0016e4e0(BD_VALUE* bd) { func_001dc698(bd[0].i, bd[1].i != 0); }
+void func_0016e4e0(BD_VALUE* bd) { set_flag_bit21(bd[0].i, bd[1].i != 0); }
 }  // namespace g0016e4e0
 
 // 0016e500 (from anon/batch_w15.cpp)

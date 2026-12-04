@@ -271,7 +271,7 @@ s32 yi_img(void*, s32) asm("_ZN2YI12IMAGE_FREEZE8GetImageEi");
 void Tz__ScrollBar__Create(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void Tz__JmTreasure__AdjustCurPos(void) asm("Tz__JmTreasure__AdjustCurPos");
 void Tz__JmTreasure__UpdateNewMark(void) asm("Tz__JmTreasure__UpdateNewMark");
-void func_002a3910(void) asm("func_002a3910");
+void select_id_by_check(void) asm("select_id_by_check");
 void sel_set(s32) asm("_ZN2Tz8Selector8SetStateEi");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s32 D_0035f14c asm("D_0035f14c");
@@ -306,7 +306,7 @@ void Tz__JmTreasure__Setup(void) {
     Tz__ScrollBar__Create(D_0035f214, n, u, im, jm_scrbar(), ((BigV*)D_0035f5e4)->v, 9, seq2, 0);
     Tz__JmTreasure__AdjustCurPos();
     Tz__JmTreasure__UpdateNewMark();
-    func_002a3910();
+    select_id_by_check();
     sel_set(0);
 }
 }  // namespace n002a21b0
@@ -321,7 +321,7 @@ void Tz__Jiminy__SetParentSeqNum(s32, s32) asm("Tz__Jiminy__SetParentSeqNum");
 s32 func_00276358(void) asm("func_00276358");
 s32 func_00276368(void) asm("func_00276368");
 s32 state_is_150(void) asm("state_is_150");
-s32 func_00276888(void) asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void Tz__Jiminy__FadeOutHelp(void) asm("Tz__Jiminy__FadeOutHelp");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void func_00287c00(s32) asm("func_00287c00");
@@ -350,7 +350,7 @@ void Tz__JmTreasure__Control(void) {
     s32 st = func_00287cd0();
     s32 sub = func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || func_00276888() || Tz__JmTreasure__isExistList()) {
+        if (func_00276368() || Tz__Jiminy__isExistSeqTbl() || Tz__JmTreasure__isExistList()) {
             if (pad->b & 0xc1fc) {
                 func_00287f90(0);
                 func_002a2150();
@@ -429,7 +429,7 @@ s32 yi_img(void*, s32) asm("_ZN2YI12IMAGE_FREEZE8GetImageEi");
 void Tz__ScrollBar__Create(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void Tz__JmTreasure__AdjustCurPos(void) asm("Tz__JmTreasure__AdjustCurPos");
 void Tz__JmTreasure__UpdateNewMark(void) asm("Tz__JmTreasure__UpdateNewMark");
-void func_002a3910(void) asm("func_002a3910");
+void select_id_by_check(void) asm("select_id_by_check");
 void sel_set(s32) asm("_ZN2Tz8Selector8SetStateEi");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s32 D_0035f14c asm("D_0035f14c");
@@ -469,7 +469,7 @@ void Tz__JmTreasure__SetupPieceInfo(void) {
     Tz__ScrollBar__Create(D_0035f214, n, u, im, jm_scrbar(), ((BigV*)D_0035f5e4)->v, 9, seq2, 0);
     Tz__JmTreasure__AdjustCurPos();
     Tz__JmTreasure__UpdateNewMark();
-    func_002a3910();
+    select_id_by_check();
     sel_set(0);
 }
 }  // namespace n002a2600
@@ -484,7 +484,7 @@ void Tz__Jiminy__SetParentSeqNum(s32, s32) asm("Tz__Jiminy__SetParentSeqNum");
 s32 func_00276358(void) asm("func_00276358");
 s32 func_00276368(void) asm("func_00276368");
 s32 state_is_150(void) asm("state_is_150");
-s32 func_00276888(void) asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void Tz__Jiminy__FadeOutHelp(void) asm("Tz__Jiminy__FadeOutHelp");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void func_00287c00(s32) asm("func_00287c00");
@@ -513,7 +513,7 @@ void Tz__JmTreasure__CtrlPieceInfo(void) {
     s32 st = func_00287cd0();
     s32 sub = func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || func_00276888() || Tz__JmTreasure__isExistList()) {
+        if (func_00276368() || Tz__Jiminy__isExistSeqTbl() || Tz__JmTreasure__isExistList()) {
             if (pad->b & 0xc1fc) {
                 func_00287f90(0);
                 func_002a2150();

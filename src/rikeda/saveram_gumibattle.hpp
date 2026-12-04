@@ -13,7 +13,7 @@ struct GB_REC {
 };
 
 extern "C" {
-void func_001e08c8(u8* p);
+void saveram_gumibattle_add_initial(u8* p);
 void func_001e0958(GB_REC* p);
 }
 

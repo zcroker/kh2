@@ -123,7 +123,7 @@ void Tz__JmPuzzle__LeaveSeqTbl(void)
 namespace n002b2220 {
 extern u8* D_0035f634 asm("D_0035f634");
 s32 func_00139d78(u8*) asm("func_00139d78");
-void func_002b1660(void) asm("func_002b1660");
+void check_global_blocks(void) asm("check_global_blocks");
 /*TARGET 002b2220*/
 void func_002b2220(void) asm("func_002b2220");
 void func_002b2220(void) {
@@ -141,7 +141,7 @@ void func_002b2220(void) {
     if (func_00139d78(D_0035f634 + 22032)) return;
     if (func_00139d78(D_0035f634 + 22468)) return;
     if (func_00139d78(D_0035f634 + 24212)) return;
-    func_002b1660();
+    check_global_blocks();
 }
 }  // namespace n002b2220
 

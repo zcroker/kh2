@@ -15,17 +15,17 @@
 
 // 002bb8b0 (from src/anon/batch_w228.cpp)
 namespace n002bb8b0 {
-void func_002b740c(u32, u32, u32, u32) asm("func_002b740c");
+void return_zero_4args(u32, u32, u32, u32) asm("return_zero_4args");
 s32 SE3D__checkVolume(u8* p) asm("SE3D__checkVolume");
 s32 SE3D__checkVolume(u8* p) {
     if (p[49] == 3) return *(s16*)(p + 40);
-    func_002b740c(*(u32*)(p + 24), *(u32*)(p + 16), *(u32*)(p + 20), 0);
+    return_zero_4args(*(u32*)(p + 24), *(u32*)(p + 16), *(u32*)(p + 20), 0);
     u32 fl = *(u32*)(p + 36);
     s32 v;
     if (fl & 4) v = (s32)((f32)*(s16*)(p + 40) * 0.8f);
     else v = *(s16*)(p + 40);
     if (fl & 8) {
-        func_002b740c(*(u32*)(p + 24), *(u32*)(p + 16), *(u32*)(p + 20), 1);
+        return_zero_4args(*(u32*)(p + 24), *(u32*)(p + 16), *(u32*)(p + 20), 1);
         return 0;
     }
     return v;

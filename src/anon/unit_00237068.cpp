@@ -129,7 +129,7 @@ struct W22Obj {
 };
 // 0x0018ad18: definition moved into src/yasui/libys/npc.cpp
 
-void func_002373a8(W22Obj*) asm("func_002373a8");
+void YI__SPRITE__SetNormalMode(W22Obj*) asm("YI__SPRITE__SetNormalMode");
 void func_00237680(W22Obj*, s32) asm("func_00237680");
 void YI__SPRITE__SetRotate(W22Obj*, f32, f32, f32) asm("YI__SPRITE__SetRotate");
 void YI__SPRITE__SetScale(W22Obj*, f32, f32, f32) asm("YI__SPRITE__SetScale");
@@ -153,7 +153,7 @@ s32 func_00237280(W22Obj* o, W22Hdr* h, s32 a)
     o->f48 = 0;
     o->f14 = 0;
     o->f18 = 0;
-    func_002373a8(o);
+    YI__SPRITE__SetNormalMode(o);
     func_00237680(o, 0);
     YI__SPRITE__SetRotate(o, 0.0f, 0.0f, 0.0f);
     YI__SPRITE__SetScale(o, one, one, one);
@@ -178,10 +178,10 @@ namespace n002373a8 {
 /*TARGET 002373a8*/
 // 0x00232100: definition moved into src/anon/unit_00231500.cpp
 
-void func_002373a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002373a8jjjj");
+void YI__SPRITE__SetNormalMode(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25YI__SPRITE__SetNormalModejjjj");
 // 0x00232100: definition moved into src/anon/unit_00231500.cpp
 
-void func_002373a8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YI__SPRITE__SetNormalMode(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -382,9 +382,9 @@ namespace n002376d8 {
 union E209 { struct { u16 a, b; } s; u32 u; u8 c; };
 /*TARGET 002376d8*/
 // --- 002376d8
-void func_002376d8(YiSprite* a, s32 b) asm("func_002376d8");
+void YI__SPRITE__SetGroup(YiSprite* a, s32 b) asm("YI__SPRITE__SetGroup");
 // --- 002376d8
-void func_002376d8(YiSprite* a, s32 b) {
+void YI__SPRITE__SetGroup(YiSprite* a, s32 b) {
     if (b < a->group_count) {
         YiSprGroupIdx* t = &a->groups[b];
         a->cur_group = b;

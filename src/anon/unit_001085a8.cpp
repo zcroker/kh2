@@ -738,10 +738,10 @@ void draw_reset_bound_texture(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_global_3
 
 // 00109340 (from src/anon/tiny_wrappers_more.cpp)
 namespace n00109340 {
-u32 func_00109450(u32, u32, u32, u32) asm("func_00109450");
+u32 vram_block_table_fill(u32, u32, u32, u32) asm("vram_block_table_fill");
 u32 to_109450_zero(u32 a0, u32 a1, u32 a2, u32 a3) asm("to_109450_zero");
 u32 to_109450_zero(u32 a0, u32 a1, u32 a2, u32 a3) {  // to_109450_zero
-    return func_00109450(0x00000000u, 0x00000200u, 0x00000000u, a3);
+    return vram_block_table_fill(0x00000000u, 0x00000200u, 0x00000000u, a3);
 }
 }  // namespace n00109340
 
@@ -789,11 +789,11 @@ u32 kn__VU1Draw__setModePacket(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
 
 // 00109450 (from src/anon/batch_w52.cpp)
 namespace n00109450 {
-u32 wtarget_00109450(s32, s32, u32, u32) asm("_Z16wtarget_00109450jjjj");
+u32 vram_block_table_fill(s32, s32, u32, u32) asm("_Z21vram_block_table_filljjjj");
 extern u32 D_003a84d0[512] asm("D_003a84d0");
 // Fills a run of the 512-entry table with val (val 0 clears it all); 1 if nothing changed.
-u32 wtarget_00109450(s32 start, s32 count, u32 val, u32) asm("_Z16wtarget_00109450jjjj");
-u32 wtarget_00109450(s32 start, s32 count, u32 val, u32) {
+u32 vram_block_table_fill(s32 start, s32 count, u32 val, u32) asm("_Z21vram_block_table_filljjjj");
+u32 vram_block_table_fill(s32 start, s32 count, u32 val, u32) {
     u32 r = 1;
     if (val == 0) {
         for (start = 0; start < 512; start++) D_003a84d0[start] = 0;
@@ -820,7 +820,7 @@ struct TReg_w { u64 RRW:12, :20, RRH:12, :20; };
 struct DTag_w { u16 qwc; u8 mark; u8 id; u32 addr; u32 pad[2]; };
 struct Pkt_w { u8 pad[0x20]; BBuf_w bb; u64 p1; u8 pad2[0x10]; TReg_w tr; u64 p2; u8 pad3[0x30]; DTag_w tag; };
 struct NoTail_w { ~NoTail_w() {} };
-void func_00109450(s32, s32, s32) asm("func_00109450");
+void vram_block_table_fill(s32, s32, s32) asm("vram_block_table_fill");
 void kn__VU1Draw__checkVRAM(Pkt_w* p, s32 arg) asm("kn__VU1Draw__checkVRAM");
 void kn__VU1Draw__checkVRAM(Pkt_w* p, s32 arg)
 {
@@ -862,16 +862,16 @@ void kn__VU1Draw__checkVRAM(Pkt_w* p, s32 arg)
     }
     NoTail_w nt;
     s32 start = lo / 32;
-    func_00109450(start, (hi - start * 32 + 31) / 32, arg);
+    vram_block_table_fill(start, (hi - start * 32 + 31) / 32, arg);
 }
 }  // namespace n001094e0
 
 // 00109670 (from src/anon/tiny_wrappers_more.cpp)
 namespace n00109670 {
-u32 func_00109450(u32, u32, u32, u32) asm("func_00109450");
+u32 vram_block_table_fill(u32, u32, u32, u32) asm("vram_block_table_fill");
 u32 func_00109670(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00109670");
 u32 func_00109670(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00109450(0x00000140u, 0x000000c0u, 0x00000001u, a3);
+    return vram_block_table_fill(0x00000140u, 0x000000c0u, 0x00000001u, a3);
 }
 }  // namespace n00109670
 

@@ -106,7 +106,7 @@ struct Ent98 { u8 pad[24]; u32 a; u32 b; };
 extern u8 D_01e2bd30[] asm("D_01e2bd30");
 extern u8 D_01e2bd20[] asm("D_01e2bd20");
 extern Ent98 D_00375630[] asm("D_00375630");
-s32 func_002cb200(u8*, u8, u8*) asm("func_002cb200");
+s32 dk__WM_LANDING_LIST__createLandingList(u8*, u8, u8*) asm("dk__WM_LANDING_LIST__createLandingList");
 void func_0023f800(La98*) asm("func_0023f800");
 u32 func_001708f8_4e98(u32, s32) asm("func_001708f8");
 void func_0023fa08(La98*, u32) asm("func_0023fa08");
@@ -142,7 +142,7 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
     *(Init5_98*)(p + 13620) = *arg;
     u8 kind = (*(u8**)(arg->obj + 2808))[4];
     *(u32*)(p + 8236) = kind;
-    if (func_002cb200(p + 8272, kind, p + 8248)) *(s32*)(p + 8244) = 1;
+    if (dk__WM_LANDING_LIST__createLandingList(p + 8272, kind, p + 8248)) *(s32*)(p + 8244) = 1;
     else *(s32*)(p + 8244) = 0;
     func_0023f800(&la);
     u8* lay = p + 28;

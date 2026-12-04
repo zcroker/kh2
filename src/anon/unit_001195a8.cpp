@@ -13,7 +13,7 @@ void* func_0010c778(u32) asm("func_0010c778");
 void func_00135aa0(void*) asm("func_00135aa0");
 u8* func_00111e38(u32) asm("func_00111e38");
 void YS__OBJ__detach_camera(u8*) asm("YS__OBJ__detach_camera");
-void func_00194468(u8*) asm("func_00194468");
+void YS__OBJ__show_shadow(u8*) asm("YS__OBJ__show_shadow");
 void func_001c0e60(u8*) asm("func_001c0e60");
 u32 func_001762c0(u8*, s32) asm("func_001762c0");
 void YS__OBJ__attach(u8*, u8*, u32, u32) asm("YS__OBJ__attach");
@@ -30,7 +30,7 @@ void kn__Stitch__end_limit(u8* w) {
     *(u32*)(pl + 1688) = 0;
     *(f32*)(pl + 60) = 1.0f;
     YS__OBJ__detach_camera(pl);
-    if (w[1920]) func_00194468(pl);
+    if (w[1920]) YS__OBJ__show_shadow(pl);
     for (i = 0; i < 2; i++) {
         u8* m = ((u8**)(pl + 2808))[i];
         if (!m) continue;
@@ -38,7 +38,7 @@ void kn__Stitch__end_limit(u8* w) {
         func_001c0e60(m);
         YS__OBJ__attach(m, pl, func_001762c0(pl, i), 0);
         *(u32*)(m + 1688) = 0;
-        if (*(u8*)(i + (u32)w + 1921)) func_00194468(m);
+        if (*(u8*)(i + (u32)w + 1921)) YS__OBJ__show_shadow(m);
     }
     func_0016bd60(pl, 0);
     YS__STDOBJ__reset_special_command(*(u32*)(w + 4));

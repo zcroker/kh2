@@ -51,9 +51,9 @@ void func_001664c0(u8* p) {
 
 // ---- 001665d8 from src/anon/auto200_999.cpp
 namespace n001665d8 {
-u32 func_001665d8(u32 a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 *a5,
-                  u32 *a6) asm("_Z13func_001665d8jPjS_S_S_S_S_");
-u32 func_001665d8(u32 a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 *a5,
+u32 dk__Tim2__getWidthHeight(u32 a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 *a5,
+                  u32 *a6) asm("_Z24dk__Tim2__getWidthHeightjPjS_S_S_S_S_");
+u32 dk__Tim2__getWidthHeight(u32 a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 *a5,
                   u32 *a6) {
     ImgHdr166* p = &((ImgFile166*)a0)->hdr;
     *a1 = p->w;

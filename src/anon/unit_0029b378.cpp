@@ -149,7 +149,7 @@ s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_00276368(void) asm("func_00276368");
 s32 func_0028acc8(u32) asm("func_0028acc8");
-s32 func_00276888(void) asm("func_00276888");
+s32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 void func_00287f90(s32) asm("func_00287f90");
 s32 func_00292630(void) asm("func_00292630");
 void func_00287c30(void) asm("func_00287c30");
@@ -185,7 +185,7 @@ s32 func_00287c10(void) asm("func_00287c10");
 void Tz__JmDic__LeaveAll(s32) asm("Tz__JmDic__LeaveAll");
 void Tz__JmDic__SetupCharaSel(void) asm("Tz__JmDic__SetupCharaSel");
 void Tz__JmDic__SelCheck(void) asm("Tz__JmDic__SelCheck");
-void func_0029aa30(void) asm("func_0029aa30");
+void Tz__JmDic__FadeOutAll(void) asm("Tz__JmDic__FadeOutAll");
 s8 Tz__JmDic__GetCur2World(s32) asm("Tz__JmDic__GetCur2World");
 s32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldName");
 void func_0028fb28(s32, s32) asm("func_0028fb28");
@@ -197,7 +197,7 @@ void Tz__JmDic__CtrlWorldSel(void)
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (func_00276368() || func_0028acc8(D_0035f200) || func_00276888()) {
+        if (func_00276368() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
             if (sel != -1) {
                 func_00287f90(0);
                 Tz__JmDic__LeaveAll(func_00287c10());
@@ -233,7 +233,7 @@ void Tz__JmDic__CtrlWorldSel(void)
             break;
         case -2:
             Tz__SelHist__FadeOut(0);  // record884_refresh_by_index
-            func_0029aa30();
+            Tz__JmDic__FadeOutAll();
             Tz__Jiminy__FadeOutHelp();
             Tz__Jiminy__SetParentSeqNum(1, 1);
             func_00287c00(13);
@@ -242,7 +242,7 @@ void Tz__JmDic__CtrlWorldSel(void)
         default: {
             D_0035f5ac->cur = Tz__JmDic__GetCur2World(-1);
             func_0028fb28(1, Tz__JmWorldSel__GetId2WorldName(D_0035f5ac->cur, 0));
-            func_0029aa30();
+            Tz__JmDic__FadeOutAll();
             Tz__Jiminy__FadeOutHelp();
             s32 a = func_00287bc0();
             s32 b = func_002891e8(D_0035f200);

@@ -39,7 +39,7 @@ void func_00287cc0(s32) asm("func_00287cc0");
 s32 Tz__Ending__SelCtrl(void) asm("Tz__Ending__SelCtrl");
 s32 func_0028ae28(s32, s32) asm("func_0028ae28");
 void func_00287c00(s32) asm("func_00287c00");
-void func_002856c8(void) asm("func_002856c8");
+void Tz__Ending__FadeOutWin(void) asm("Tz__Ending__FadeOutWin");
 extern s32 D_0035f2d4 asm("D_0035f2d4");
 extern s32 D_0035f2dc asm("D_0035f2dc");
 /*TARGET 00285070*/
@@ -71,7 +71,7 @@ void Tz__Ending__CtrlInfo(void) {
         if (s1 == 1) func_00287c00(3);
         else if (s2 == 1) func_00287c00(3);
         else func_00287c00(0);
-        func_002856c8();
+        Tz__Ending__FadeOutWin();
         func_00287cc0(2);
     }
 }

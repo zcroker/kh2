@@ -50,7 +50,7 @@ u32 YS__ZAKO__ZAKO(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001b1da0 (from src/anon/auto80_199_queue.cpp)
 namespace n001b1da0 {
 u32 func_0016bff0(...) asm("_ZN2YS3OBJ10get_serialEv");
-u32 func_001991a8(...) asm("func_001991a8");
+u32 YS__SIGNAL__Call(...) asm("YS__SIGNAL__Call");
 u32 YS__MOTION__start_2(...) asm("YS__MOTION__start_2");
 void YS__ENEMY___OVR__dead(u32 a0) asm("YS__ENEMY___OVR__dead");
 void YS__ZAKO___OVR__dead(u32 a0) asm("YS__ZAKO___OVR__dead");
@@ -58,7 +58,7 @@ void YS__ZAKO___OVR__dead(u32 a0) {
     u32 s0 = a0;
 
     u32 v0 = func_0016bff0(a0);
-    func_001991a8(75, v0);
+    YS__SIGNAL__Call(75, v0);
 
     f32 f12 = 0.0f;
     u32 t6 = *(u32*)(s0 + 12);

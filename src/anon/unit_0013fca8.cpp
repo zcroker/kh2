@@ -242,8 +242,8 @@ namespace n001400b0 {
 f32 fabsf(f32) asm("fabsf");
 void obj_clamp_min(ObjCamData*) asm("obj_clamp_min");
 void obj_clamp_max(ObjCamData*) asm("obj_clamp_max");
-void func_001400b0(ObjCamData* p, f32 x) asm("func_001400b0");
-void func_001400b0(ObjCamData* p, f32 x)
+void dk__ObjCamera__stepRadiusToDefault(ObjCamData* p, f32 x) asm("dk__ObjCamera__stepRadiusToDefault");
+void dk__ObjCamera__stepRadiusToDefault(ObjCamData* p, f32 x)
 {
     if (fabsf(p->radius - p->defaultLockRadius) >= 1.0f) {
         if (p->defaultLockRadius < p->radius) {

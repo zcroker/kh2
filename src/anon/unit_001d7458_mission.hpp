@@ -181,7 +181,7 @@ YS_CHECK_OFFSET(YsStopKindTable, entries, 0x8);
 // Record returned by func_001ba158 (cleared by YS::HE_COLOSSEUM::Start).
 struct YsColosseumRecord {
     u32 field_0;               // 0x00
-    u32 field_4;               // 0x04 sum of the counts added by func_001d7638
+    u32 field_4;               // 0x04 sum of the counts added by colosseum_prize_appear
     s32 field_8;               // 0x08
     u32 field_c;               // 0x0c
     u32 field_10;              // 0x10

@@ -689,7 +689,7 @@ s32 o2d31b0_is_attach(O2d31b0*) asm("_ZN2YS3OBJ9is_attachEv");
 V2d31b0* Ti__MGOarashi__get_camera_movement(void*) asm("Ti__MGOarashi__get_camera_movement");
 V2d31b0 Ti__MGOarashi__get_vacuum_movement(void*, O2d31b0*) asm("Ti__MGOarashi__get_vacuum_movement");
 void Ti__MGOarashiGimObj__appear_fall_prize(O2d31b0*) asm("Ti__MGOarashiGimObj__appear_fall_prize");
-f32 func_002d48b8(f32) asm("func_002d48b8");
+f32 angle_wrap_pi_b(f32) asm("angle_wrap_pi_b");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
 /*TARGET 002d31b0*/
@@ -723,7 +723,7 @@ void Ti__MGOarashiGimObj___OVR_exec(O2d31b0* o)
         v.y = zero;
         w.x += v.x;
         c += w;
-        o->ang = func_002d48b8(o->ang + o->angVel * D_00349e10);
+        o->ang = angle_wrap_pi_b(o->ang + o->angVel * D_00349e10);
         f32 cs = cosf(o->ang);
         V2d31b0 r(cs, sinf(o->ang), 0.0f, 0.0f);
         r *= o->radius;
@@ -1325,7 +1325,7 @@ u8* config(u8*) asm("_ZN2Ti9MGOarashi6configEv");
 void Ti__IntervalVoice__start(u8*, u8*, s32, u8*, f32, f32) asm("Ti__IntervalVoice__start");
 V* Ti__MGOarashi__get_camera_movement(u8*) asm("Ti__MGOarashi__get_camera_movement");
 void func_002d4548(u8*) asm("func_002d4548");
-f32 func_002d48b8(f32) asm("func_002d48b8");
+f32 angle_wrap_pi_b(f32) asm("angle_wrap_pi_b");
 f32 cos_(f32) asm("cosf");
 f32 sin_(f32) asm("sinf");
 void func_002d42d0(u8* o) asm("func_002d42d0");
@@ -1360,7 +1360,7 @@ void func_002d42d0(u8* o)
     d += v;
     t = *(f32*)(o + 2896);
     t += *(f32*)(o + 2904) * D_00349e10;
-    *(f32*)(o + 2896) = func_002d48b8(t);
+    *(f32*)(o + 2896) = angle_wrap_pi_b(t);
     f32 c = cos_(*(f32*)(o + 2896));
     V u(c, sin_(*(f32*)(o + 2896)), 0.0f, 0.0f);
     u *= *(f32*)(o + 2900);

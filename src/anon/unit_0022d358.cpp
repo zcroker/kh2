@@ -192,14 +192,14 @@ extern u8  D_00360000 asm("D_00360000");
 u32 get_data_359840(...) asm("get_data_359840");
 // get_data_359840
 extern "C" u32 get_data_359950(...) asm("get_data_359950");
-u32 func_0014aa80(...) asm("func_0014aa80");
+u32 dk__Fade__fadeIn(...) asm("dk__Fade__fadeIn");
 /*TARGET 0022d688*/
 void sa__EVENT__set_bin_wide_mask() asm("_Z28sa__EVENT__set_bin_wide_maskv");
 void sa__EVENT__set_bin_wide_mask() {
     u32 v0 = get_data_359840();  // get_data_359840
-    func_0014aa80(v0, 1, 0);
+    dk__Fade__fadeIn(v0, 1, 0);
     v0 = get_data_359950();  // get_data_359950
-    func_0014aa80(v0, 1, 0);
+    dk__Fade__fadeIn(v0, 1, 0);
     *(u8*)((u8*)&D_00360000 - 7336u) = 0;
 }
 }  // namespace n0022d688
@@ -579,10 +579,10 @@ s32 sa__EVENT__checkStart(s32) asm("sa__EVENT__checkStart");
 s32 sa__EVENT__isJumpMode(s32) asm("sa__EVENT__isJumpMode");
 Ent* func_0022e330(s32) asm("func_0022e330");
 s32 func_0022e0a8(Ent*) asm("func_0022e0a8");
-Res* func_00227bd8(s32, s32) asm("func_00227bd8");
+Res* find_loaded_read_wk(s32, s32) asm("find_loaded_read_wk");
 void YS__OBJ__is_valid(EffObj*) asm("YS__OBJ__is_valid");
 void* ryj__PAX__start(void*, s32, s32, s32, s32, EffObj*) asm("ryj__PAX__start");
-void func_0022e368(Cmd*) asm("func_0022e368");
+void sa__EVENT__set_effect_wk(Cmd*) asm("sa__EVENT__set_effect_wk");
 void eff_setup_1dddd0(void*, s32) asm("_Z14ryj__PAX__initjjjj");
 s32 eff_is_loop(void*) asm("_ZN3ryj6EFFECT7is_loopEv");
 void eff_loop_end_kill(void*) asm("_ZN3ryj6EFFECT13loop_end_killEv");
@@ -597,7 +597,7 @@ void sa__EVENT__set_effect_seq(Cmd* c) {
     switch (c->type) {
     case 0: {
         Ent* e = func_0022e330(c->h8);
-        Res* r = func_00227bd8(e->w0, 2);
+        Res* r = find_loaded_read_wk(e->w0, 2);
         if (e->slot == -1) {
             eff_setup_1dddd0(e->sub, r->w14);
             e->eff = ryj__PAX__start(e->sub, e->h8, 1, 3, 0, 0);
@@ -613,7 +613,7 @@ void sa__EVENT__set_effect_seq(Cmd* c) {
     }
     case 5: {
         Ent* e = func_0022e330(c->h8);
-        eff_setup_1dddd0(e->sub, func_00227bd8(e->w0, 2)->w14);
+        eff_setup_1dddd0(e->sub, find_loaded_read_wk(e->w0, 2)->w14);
         EffSlot* s = &D_0035dcfc[e->slot];
         EffObj* obj = s->obj;
         YS__OBJ__is_valid(obj);
@@ -621,7 +621,7 @@ void sa__EVENT__set_effect_seq(Cmd* c) {
         break;
     }
     case 4:
-        func_0022e368(c);
+        sa__EVENT__set_effect_wk(c);
         break;
     default: {
         Ent* e = func_0022e330(c->h8);
@@ -705,8 +705,8 @@ namespace n0022e160 {
 void func_00226030(u32, u32, u8*) asm("func_00226030");
 void ryj__PAX__Setup(u32) asm("ryj__PAX__Setup");
 /*TARGET 0022e160*/
-void func_0022e160(u32 a, u32 b, u8* c) asm("func_0022e160");
-void func_0022e160(u32 a, u32 b, u8* c) {
+void sa__EVENT__effectCallback(u32 a, u32 b, u8* c) asm("sa__EVENT__effectCallback");
+void sa__EVENT__effectCallback(u32 a, u32 b, u8* c) {
     func_00226030(a, b, c);
     ryj__PAX__Setup(*(u32*)(c + 20));
 }
@@ -742,7 +742,7 @@ void strcpy(void*, u32) asm("strcpy");
 u32 sa__EVENT__getPaxFileName(u32) asm("sa__EVENT__getPaxFileName");
 u32 func_00227870(u32, void*, u32) asm("func_00227870");
 void YS__FILE__ReadBack(u32, u32, void*, void*) asm("YS__FILE__ReadBack");
-void func_0022e160(void) asm("func_0022e160");
+void sa__EVENT__effectCallback(void) asm("sa__EVENT__effectCallback");
 /*TARGET 0022e1f8*/
 void sa__EVENT__effect_read_set(u32 a0, u32 a1) asm("sa__EVENT__effect_read_set");
 void sa__EVENT__effect_read_set(u32 a0, u32 a1) {
@@ -754,7 +754,7 @@ void sa__EVENT__effect_read_set(u32 a0, u32 a1) {
     u32 s = sa__EVENT__getPaxFileName(a0);
     u32 r = func_00227870(s, o, 0);
     o[5] = r;
-    YS__FILE__ReadBack(s, r, (void*)func_0022e160, o);
+    YS__FILE__ReadBack(s, r, (void*)sa__EVENT__effectCallback, o);
 }
 }  // namespace n0022e1f8
 
@@ -819,8 +819,8 @@ struct E_0022e368 { UA_0022e368 a; UA_0022e368 b; UA_0022e368 c; UA_0022e368 d; 
 union UG_0022e368 { E_0022e368* p; s32 i; u16 h; };
 extern UG_0022e368 D_0035dcf4_e368 asm("D_0035dcf4");
 /*TARGET 0022e368*/
-void func_0022e368(UA_0022e368* a0) asm("func_0022e368");
-void func_0022e368(UA_0022e368* a0) {
+void sa__EVENT__set_effect_wk(UA_0022e368* a0) asm("sa__EVENT__set_effect_wk");
+void sa__EVENT__set_effect_wk(UA_0022e368* a0) {
     for (s32 i = 0; i < 96; i++) {
         if (D_0035dcf4_e368.p[i].b.i == -1) {
             D_0035dcf4_e368.p[i].b.i = ((UA_0022e368*)((u8*)a0 + 8))->s;
@@ -851,7 +851,7 @@ void sa__EVENT__set_kage_seq(u32 a0) {
     s17 = func_00227d10(((EvCmd*)s16v)->arg_8);
     YS__OBJ__is_valid(((EvEntryWork*)s17)->obj);  // list_contains_ptr
     if (((EvCmd*)s16v)->arg_a != 0) {
-        func_00194468(((EvEntryWork*)s17)->obj);
+        YS__OBJ__show_shadow(((EvEntryWork*)s17)->obj);
         return;
     }
     p = ((EvEntryWork*)s17)->obj;
@@ -1519,8 +1519,8 @@ void sa__EVENT__entry_ctrl(void)
 namespace n0022f4f0 {
 extern u8* D_0035dcfc asm("D_0035dcfc");
 /*TARGET 0022f4f0*/
-u8* func_0022f4f0(s32 id) asm("func_0022f4f0");
-u8* func_0022f4f0(s32 id) {
+u8* sa__EVENT__getSkeltonName(s32 id) asm("sa__EVENT__getSkeltonName");
+u8* sa__EVENT__getSkeltonName(s32 id) {
     u8* p = D_0035dcfc;
     s32 i;
     for (i = 0; i < 96; i++, p += 40)
