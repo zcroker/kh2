@@ -14,14 +14,15 @@
 #include "../harata/libdk/ft4.hpp"
 #include "../tozawa/help_gra.hpp"
 #include "../harata/libdk/obj2d.hpp"
+#include "unit_001391c8_structs.hpp"
 
 // ---- 001391c8 from src/harata/libdk/obj2d.cpp
 namespace n001391c8 {
 }  // namespace n001391c8
 namespace dk {
 void Obj2D::create(s32 link_value, s32 state_value) { using namespace ::n001391c8;
-    *reinterpret_cast<s32*>(reinterpret_cast<char*>(this) + 0x10) = state_value;
-    *reinterpret_cast<s32*>(reinterpret_cast<char*>(this) + 0x0c) = 0;
+    reinterpret_cast<Obj2DData*>(this)->group = state_value;
+    reinterpret_cast<Obj2DData*>(this)->flags = 0;
     link(link_value);
 }
 }  // namespace dk
@@ -53,28 +54,28 @@ void dk__Obj2D__draw(void) {}
 namespace n00139200 {
 void func_00139200(u32 a0) asm("_Z13func_00139200j");
 void func_00139200(u32 a0) {
-    u32 s0 = *(u32*)(a0 + 8);
-    u32 s1 = *(u32*)(a0 + 4);
+    u32 s0 = ((Obj2DTask*)a0)->obj;
+    Obj2DManager* s1 = (Obj2DManager*)((Obj2DTask*)a0)->manager;
 
-    *(u32*)(s1 + 96) = s0;
-    if ((*(u32*)(s0 + 12) & 0x20) == 0) {
+    s1->cur = s0;
+    if ((((Obj2DData*)s0)->flags & 0x20) == 0) {
         ((void (*)(u32))(*(u32*)(*(u32*)s0 + 4)))(s0);
     }
 
-    *(u32*)(s1 + 96) = 0;
-    u32 p = s1 + 12;
-    u32 n = *(u32*)(p + 4);
+    s1->cur = 0;
+    Obj2DList* p = &s1->queue;
+    u32 n = p->tail;
 
     if (n == 0) {
-        *(u32*)(p + 4) = s0;
-        *(u32*)(s1 + 12) = s0;
-        *(u32*)(s0 + 8) = 0;
+        p->tail = s0;
+        s1->queue.head = s0;
+        ((Obj2DData*)s0)->next_queue = 0;
         return;
     }
 
-    *(u32*)(n + 8) = s0;
-    *(u32*)(s0 + 8) = 0;
-    *(u32*)(p + 4) = s0;
+    ((Obj2DData*)n)->next_queue = s0;
+    ((Obj2DData*)s0)->next_queue = 0;
+    p->tail = s0;
 }
 }  // namespace n00139200
 
@@ -87,28 +88,28 @@ extern u8 dk_Obj2D_ExecTask asm("_ZN2dk5Obj2D8ExecTaskEP4TASK");
 }  // namespace n00139280
 namespace dk {
 void Obj2D::link(s32 v) { using namespace ::n00139280; using ::n00139280::D_00347f80; using ::n00139280::dk_Obj2D_ExecTask;
-    u32 s1 = reinterpret_cast<u32>(this);
-    u32 v0 = TASK_MANAGER_create_task_raw(*(u32*)D_00347f80, 0, (u32)v, (u32)&dk_Obj2D_ExecTask);
+    Obj2DData* s1 = reinterpret_cast<Obj2DData*>(this);
+    u32 v0 = TASK_MANAGER_create_task_raw(((Obj2DManager*)D_00347f80)->task_manager, 0, (u32)v, (u32)&dk_Obj2D_ExecTask);
     u32 t = D_00347f80;
 
-    *(u32*)(v0 + 8) = s1;
-    *(u32*)(v0 + 4) = t;
-    *(u32*)(s1 + 20) = v0;
+    ((Obj2DTask*)v0)->obj = (u32)s1;
+    ((Obj2DTask*)v0)->manager = t;
+    *(u32*)&s1->task = v0;
 
-    u32 head = D_00347f80;
-    u32 p = head + 4;
-    u32 n = *(u32*)(p + 4);
+    Obj2DManager* head = (Obj2DManager*)D_00347f80;
+    Obj2DList* p = &head->list;
+    u32 n = p->tail;
 
     if (n == 0) {
-        *(u32*)(p + 4) = s1;
-        *(u32*)(head + 4) = s1;
-        *(u32*)(s1 + 4) = 0;
+        p->tail = (u32)s1;
+        head->list.head = (u32)s1;
+        s1->next = 0;
         return;
     }
 
-    *(u32*)(n + 4) = s1;
-    *(u32*)(s1 + 4) = 0;
-    *(u32*)(p + 4) = s1;
+    ((Obj2DData*)n)->next = (u32)s1;
+    s1->next = 0;
+    p->tail = (u32)s1;
 }
 }  // namespace dk
 
@@ -119,7 +120,7 @@ struct M139 { u32 p0, p4, p8; N139* first; N139* last; u8 pad[76]; u32 cur; };
 static inline N139* Next139(M139* m, N139* n) { return !n ? m->first : n->next; }
 void func_00139308(u8* t) asm("func_00139308");
 void func_00139308(u8* t) {
-    M139* m = *(M139**)(t + 4);
+    M139* m = (M139*)((Obj2DTask*)t)->manager;
     N139* n = 0;
     m->cur = 0;
     while ((n = Next139(m, n))) {
@@ -237,8 +238,8 @@ namespace n00139510 {
 }  // namespace n00139510
 namespace dk {
 void Obj2D::leave() { using namespace ::n00139510;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v | 0x0001u;
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v | 0x0001u;
 }
 }  // namespace dk
 
@@ -247,8 +248,8 @@ namespace n00139520 {
 }  // namespace n00139520
 namespace dk {
 void Obj2D::resetLeave() { using namespace ::n00139520;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v & static_cast<u32>(-2);
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v & static_cast<u32>(-2);
 }
 }  // namespace dk
 
@@ -257,7 +258,7 @@ namespace n00139538 {
 }  // namespace n00139538
 namespace dk {
 u32 Obj2D::isLeave() { using namespace ::n00139538;
-    u32 v = *(u32*)((u32)this + 12);
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
     return v & 0x1u;
 }
 }  // namespace dk
@@ -267,15 +268,15 @@ namespace n00139548 {
 }  // namespace n00139548
 namespace dk {
 void Obj2D::setNoKick() { using namespace ::n00139548;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v | 0x1000u;
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v | 0x1000u;
 }
 }  // namespace dk
 
 // ---- 00139558 gap: Obj2D flag helper
 namespace n00139558 {
 void func_00139558(u8*) asm("func_00139558");
-void func_00139558(u8* p) { *(u32*)(p + 12) &= ~0x1000; }
+void func_00139558(u8* p) { ((Obj2DData*)p)->flags &= ~0x1000; }
 }  // namespace n00139558
 
 // ---- 00139570 from src/harata/libdk/obj2d.cpp
@@ -283,8 +284,8 @@ namespace n00139570 {
 }  // namespace n00139570
 namespace dk {
 void Obj2D::hide() { using namespace ::n00139570;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v | 0x0002u;
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v | 0x0002u;
 }
 }  // namespace dk
 
@@ -293,8 +294,8 @@ namespace n00139580 {
 }  // namespace n00139580
 namespace dk {
 void Obj2D::show() { using namespace ::n00139580;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v & static_cast<u32>(-3);
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v & static_cast<u32>(-3);
 }
 }  // namespace dk
 
@@ -303,8 +304,8 @@ namespace n00139598 {
 }  // namespace n00139598
 namespace dk {
 void Obj2D::localHide() { using namespace ::n00139598;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v | 0x0040u;
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v | 0x0040u;
 }
 }  // namespace dk
 
@@ -313,15 +314,15 @@ namespace n001395a8 {
 }  // namespace n001395a8
 namespace dk {
 void Obj2D::localShow() { using namespace ::n001395a8;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v & static_cast<u32>(-65);
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v & static_cast<u32>(-65);
 }
 }  // namespace dk
 
 // ---- 001395c0 gap: Obj2D flag test
 namespace n001395c0 {
 u32 func_001395c0(u8*) asm("func_001395c0");
-u32 func_001395c0(u8* p) { u32 m = *(u32*)(p + 12) & 0x40; return m != 0; }
+u32 func_001395c0(u8* p) { u32 m = ((Obj2DData*)p)->flags & 0x40; return m != 0; }
 }  // namespace n001395c0
 
 // ---- 001395d0 from src/harata/libdk/obj2d.cpp
@@ -329,8 +330,8 @@ namespace n001395d0 {
 }  // namespace n001395d0
 namespace dk {
 void Obj2D::getSeqColorOff() { using namespace ::n001395d0;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v & static_cast<u32>(-5);
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v & static_cast<u32>(-5);
 }
 }  // namespace dk
 
@@ -339,8 +340,8 @@ namespace n001395e8 {
 }  // namespace n001395e8
 namespace dk {
 void Obj2D::getSeqColorOn() { using namespace ::n001395e8;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v | 0x0004u;
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v | 0x0004u;
 }
 }  // namespace dk
 
@@ -349,8 +350,8 @@ namespace n001395f8 {
 }  // namespace n001395f8
 namespace dk {
 void Obj2D::resetSeqAlphaOnly() { using namespace ::n001395f8;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v & static_cast<u32>(-9);
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v & static_cast<u32>(-9);
 }
 }  // namespace dk
 
@@ -359,8 +360,8 @@ namespace n00139610 {
 }  // namespace n00139610
 namespace dk {
 void Obj2D::getSeqAlphaOnly() { using namespace ::n00139610;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v | 0x0008u;
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v | 0x0008u;
 }
 }  // namespace dk
 
@@ -369,8 +370,8 @@ namespace n00139620 {
 }  // namespace n00139620
 namespace dk {
 void Obj2D::getSeqPraramXYOff() { using namespace ::n00139620;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v & static_cast<u32>(-17);
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v & static_cast<u32>(-17);
 }
 }  // namespace dk
 
@@ -379,8 +380,8 @@ namespace n00139638 {
 }  // namespace n00139638
 namespace dk {
 void Obj2D::getSeqPraramXYOn() { using namespace ::n00139638;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v | 0x0010u;
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v | 0x0010u;
 }
 }  // namespace dk
 
@@ -389,8 +390,8 @@ namespace n00139648 {
 }  // namespace n00139648
 namespace dk {
 void Obj2D::getParentSeqColorOff() { using namespace ::n00139648;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v & static_cast<u32>(-513);
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v & static_cast<u32>(-513);
 }
 }  // namespace dk
 
@@ -399,15 +400,15 @@ namespace n00139660 {
 }  // namespace n00139660
 namespace dk {
 void Obj2D::getParentSeqColorOn() { using namespace ::n00139660;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v | 0x0200u;
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v | 0x0200u;
 }
 }  // namespace dk
 
 // ---- 00139670 gap: Obj2D flag helper
 namespace n00139670 {
 void func_00139670(u8*) asm("func_00139670");
-void func_00139670(u8* p) { *(u32*)(p + 12) &= ~0x400; }
+void func_00139670(u8* p) { ((Obj2DData*)p)->flags &= ~0x400; }
 }  // namespace n00139670
 
 // ---- 00139688 from src/harata/libdk/obj2d.cpp
@@ -415,24 +416,24 @@ namespace n00139688 {
 }  // namespace n00139688
 namespace dk {
 void Obj2D::getParentSeqAlphaOnly() { using namespace ::n00139688;
-    u32 v = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c);
-    *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x0c) = v | 0x0400u;
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
+    reinterpret_cast<Obj2DData*>(this)->flags = v | 0x0400u;
 }
 }  // namespace dk
 
 // ---- 00139698 gap: Obj2D flag helper
 namespace n00139698 {
 void func_00139698(u8*) asm("func_00139698");
-void func_00139698(u8* p) { *(u32*)(p + 12) &= ~0x800; }
+void func_00139698(u8* p) { ((Obj2DData*)p)->flags &= ~0x800; }
 }  // namespace n00139698
 
 // ---- 001396b0 from src/anon/tiny.cpp
 namespace n001396b0 {
 void func_001396b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001396b0jjjj");
 void func_001396b0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 t = *(u32*)((u32)a0 + (12));
+    u32 t = ((Obj2DData*)a0)->flags;
     t |= 0x0800u;
-    *(u32*)((u32)a0 + (12)) = t;
+    ((Obj2DData*)a0)->flags = t;
 }
 }  // namespace n001396b0
 
@@ -441,7 +442,7 @@ namespace n001396c0 {
 }  // namespace n001396c0
 namespace dk {
 u32 Obj2D::isHide() { using namespace ::n001396c0;
-    u32 v = *(u32*)((u32)this + 12);
+    u32 v = reinterpret_cast<Obj2DData*>(this)->flags;
     v &= 0x0002u;
     return (v != 0);
 }
@@ -451,9 +452,9 @@ u32 Obj2D::isHide() { using namespace ::n001396c0;
 namespace n001396d0 {
 void dk__Obj2D__setPause(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__Obj2D__setPausejjjj");
 void dk__Obj2D__setPause(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 t = *(u32*)((u32)a0 + (12));
+    u32 t = ((Obj2DData*)a0)->flags;
     t |= 0x0020u;
-    *(u32*)((u32)a0 + (12)) = t;
+    ((Obj2DData*)a0)->flags = t;
 }
 }  // namespace n001396d0
 
@@ -464,25 +465,25 @@ void dk__Obj2D__resetPause(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 v = *(u32*)((u32)a0 + (12));
+    u32 v = ((Obj2DData*)a0)->flags;
     v &= (u32)((s32)-33);
-    *(u32*)((u32)a0 + (12)) = v;
+    ((Obj2DData*)a0)->flags = v;
 }
 }  // namespace n001396e0
 
 // ---- 001396f8 gap: Obj2D flag test
 namespace n001396f8 {
 u32 func_001396f8(u8*) asm("func_001396f8");
-u32 func_001396f8(u8* p) { u32 m = *(u32*)(p + 12) & 0x20; return m != 0; }
+u32 func_001396f8(u8* p) { u32 m = ((Obj2DData*)p)->flags & 0x20; return m != 0; }
 }  // namespace n001396f8
 
 // ---- 00139708 from src/anon/tiny.cpp
 namespace n00139708 {
 void dk__Obj2D__setLocalPause(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24dk__Obj2D__setLocalPausejjjj");
 void dk__Obj2D__setLocalPause(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 t = *(u32*)((u32)a0 + (12));
+    u32 t = ((Obj2DData*)a0)->flags;
     t |= 0x0100u;
-    *(u32*)((u32)a0 + (12)) = t;
+    ((Obj2DData*)a0)->flags = t;
 }
 }  // namespace n00139708
 
@@ -493,32 +494,32 @@ void dk__Obj2D__resetLocalPause(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 v = *(u32*)((u32)a0 + (12));
+    u32 v = ((Obj2DData*)a0)->flags;
     v &= (u32)((s32)-257);
-    *(u32*)((u32)a0 + (12)) = v;
+    ((Obj2DData*)a0)->flags = v;
 }
 }  // namespace n00139718
 
 // ---- 00139730 gap: Obj2D flag test
 namespace n00139730 {
 u32 func_00139730(u8*) asm("func_00139730");
-u32 func_00139730(u8* p) { u32 m = *(u32*)(p + 12) & 0x100; return m != 0; }
+u32 func_00139730(u8* p) { u32 m = ((Obj2DData*)p)->flags & 0x100; return m != 0; }
 }  // namespace n00139730
 
 // ---- 00139740 from src/anon/tiny.cpp
 namespace n00139740 {
 void dk__Obj2D__setLeaveHide(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23dk__Obj2D__setLeaveHidejjjj");
 void dk__Obj2D__setLeaveHide(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 t = *(u32*)((u32)a0 + (12));
+    u32 t = ((Obj2DData*)a0)->flags;
     t |= 0x0080u;
-    *(u32*)((u32)a0 + (12)) = t;
+    ((Obj2DData*)a0)->flags = t;
 }
 }  // namespace n00139740
 
 // ---- 00139750 gap: Obj2D flag helper
 namespace n00139750 {
 void func_00139750(u8*) asm("func_00139750");
-void func_00139750(u8* p) { *(u32*)(p + 12) &= ~0x80; }
+void func_00139750(u8* p) { ((Obj2DData*)p)->flags &= ~0x80; }
 }  // namespace n00139750
 
 // ---- 00139768 (was whole-asm src/anon/obj2d_isExist.s): call slot 5 of every listed node without flag bit 0
@@ -796,7 +797,7 @@ static inline s32 list_has(LNode** hp, u32 a) {
 }
 u8 u_call4_00139d78(u32, u32, u32, u32) asm("_Z16u_call4_00139d78jjjj");
 u8 u_call4_00139d78(u32 a, u32, u32, u32) {
-    *(u32*)(D_00347f80 + 100) = a;  // u32 global (decls header); a field store would not reload it
+    *(u32*)&((Obj2DManager*)D_00347f80)->field_64 = a;
     return list_has(&((LMgr*)D_00347f80)->head, a);
 }
 }  // namespace n00139d78
@@ -812,8 +813,8 @@ void dk__Obj2D__selectManager(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
     a0 *= stride;
     a0 += base;
     D_00347f80_139dc0 = a0;
-    *(u32*)(a0 + 96) = 0;
-    *(u32*)(a0 + 100) = 0;
+    ((Obj2DManager*)a0)->cur = 0;
+    ((Obj2DManager*)a0)->field_64 = 0;
 }
 }  // namespace n00139dc0
 
@@ -856,7 +857,7 @@ void dk__Obj2D__menuInit(u32 a, u8 flag)
 {
     W93Task* t;
     dk__Obj2D__selectManager(1);
-    *(W93G**)((u8*)D_00347f80 + 20) = (W93G*)a;
+    *(W93G**)&((Obj2DManager*)D_00347f80)->allocator = (W93G*)a;
     D_00347f80->f8 = 0;
     D_00347f80->f4 = 0;
     if (flag) t = SHOP__CreateTask(0, 0x186a0, (void*)func_00139390);
@@ -865,9 +866,9 @@ void dk__Obj2D__menuInit(u32 a, u8 flag)
     t->owner = D_00347f80;
     if (flag) t = SHOP__CreateTask(0, 0x1944c, (void*)dk__Obj2D__DestroyTask);
     else t = MENU__CreateTask(0, 0x1944c, (void*)dk__Obj2D__DestroyTask);
-    *(W93G**)((u8*)t + 4) = D_00347f80;
-    *(W93G**)((u8*)t + 48) = (W93G*)func_001394d8;
-    *(W93G**)D_00347f80 = (W93G*)TASK_MANAGER__allocTask(a);
+    *(W93G**)&((Obj2DTask*)t)->manager = D_00347f80;
+    *(W93G**)&((Obj2DTask*)t)->finalizer = (W93G*)func_001394d8;
+    *(W93G**)&((Obj2DManager*)D_00347f80)->task_manager = (W93G*)TASK_MANAGER__allocTask(a);
     t = func_00102788(D_00347f80->f0, 0, 0x19258, (void*)func_00139308);
     t->owner = D_00347f80;
 }
@@ -964,7 +965,7 @@ extern u32 D_00347f80 asm("D_00347f80");
 namespace dk {
 u32 Obj2D::GetAllocator() { using namespace ::n0013a1d8; using ::n0013a1d8::D_00347f80;
     u32 p = D_00347f80;
-    return *(u32*)((u32)p + 20);
+    return ((Obj2DManager*)p)->allocator;
 }
 }  // namespace dk
 

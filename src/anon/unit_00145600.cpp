@@ -1,5 +1,6 @@
 // Linked unit 0x00145600-0x00147140 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "./unit_00145600_obj.hpp"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
@@ -207,11 +208,11 @@ void func_001459e0(u8* t) {
         goto top;
     done:;
     }
-    *(u8**)(t + 1936) = D_0034c6e0;
+    ((OctDrawFile*)t)->vtbl_790 = D_0034c6e0;
     func_0031bab8(t + 2352);
-    *(u8**)(t + 2080) = D_00349dc0;
+    ((OctDrawFile*)t)->vtbl_820 = D_00349dc0;
     func_0031baa8(t + 2080);
-    *(u8**)(t + 1936) = D_00348d58;
+    ((OctDrawFile*)t)->vtbl_790 = D_00348d58;
     if (t + 624 != 0) {
         u8* p = t + 1904;
         u8* b = t + 624;
@@ -254,11 +255,11 @@ void dk__OctDrawFile__dtor(u8* o) {
     top1:
         if (b != p) { p--; p->vt[0](p); goto top1; }
     }
-    *(u32*)(o + 1936) = (u32)D_0034c6e0;
+    ((OctDrawFile*)o)->vtbl_790 = D_0034c6e0;
     func_0031bab8(o + 2352);
-    *(u32*)(o + 2080) = (u32)D_00349dc0;
+    ((OctDrawFile*)o)->vtbl_820 = D_00349dc0;
     func_0031baa8(o + 2080);  // set_vtbl_3486a8_b
-    *(u32*)(o + 1936) = (u32)D_00348d58;
+    ((OctDrawFile*)o)->vtbl_790 = D_00348d58;
     if (o + 624 != 0) {
         E80* p = (E80*)(o + 624) + 16;
         E80* b = (E80*)(o + 624);
@@ -309,9 +310,9 @@ struct Ent28 {
 /*TARGET 00145c28*/
 void func_00145c28(u8* p, u8 id) asm("func_00145c28");
 void func_00145c28(u8* p, u8 id) {
-    s32 n = *(s32*)(p + 20);
+    s32 n = ((OctDrawFile*)p)->n_ents28;
     for (s32 i = 0; i < n; i++) {
-        Ent28* e = (Ent28*)(i * 28 + *(u32*)(p + 8));
+        Ent28* e = (Ent28*)(i * 28 + (u32)((OctDrawFile*)p)->ents28);
         if (e->id == id) e->active = 0;
     }
 }
@@ -450,21 +451,21 @@ namespace n00146070 {
 void func_00146070(void* self, s32 v) asm("_Z13func_00146070Pvi");
 // 0x0013fd88: definition moved into src/anon/unit_0013fca8.cpp
 
-void func_00146070(void* self, s32 v) { *(s32*)((char*)self + 28) = v; }
+void func_00146070(void* self, s32 v) { ((OctDrawFile*)self)->idx_list = (u16*)v; }
 }  // namespace n00146070
 
 // 00146078 (was src/anon/misc_1.cpp)
 namespace n00146078 {
 /*TARGET 00146078*/
 void dk__OctDrawFile__setDrawMapModel(void* self, s32 v) asm("_Z32dk__OctDrawFile__setDrawMapModelPvi");
-void dk__OctDrawFile__setDrawMapModel(void* self, s32 v) { *(s32*)((char*)self + 21352) = v; }
+void dk__OctDrawFile__setDrawMapModel(void* self, s32 v) { ((OctDrawFile*)self)->draw_map_model = v; }
 }  // namespace n00146078
 
 // 00146080 (was src/anon/misc_1.cpp)
 namespace n00146080 {
 /*TARGET 00146080*/
 void dk__OctDrawFile__sethitTableAddress(void* self, s32 v) asm("_Z35dk__OctDrawFile__sethitTableAddressPvi");
-void dk__OctDrawFile__sethitTableAddress(void* self, s32 v) { *(s32*)((char*)self + 21348) = v; }
+void dk__OctDrawFile__sethitTableAddress(void* self, s32 v) { ((OctDrawFile*)self)->hit_table_address = v; }
 }  // namespace n00146080
 
 // 00146088 (was src/anon/batch_w45.cpp)
@@ -479,7 +480,7 @@ s32 dk__OctDrawFile__occlusionCulling(u8* a0, u32 a1) asm("dk__OctDrawFile__occl
 
 // true if any of the a0+624 entries (stride 80) accepts a1
 s32 dk__OctDrawFile__occlusionCulling(u8* a0, u32 a1) {
-    s32 n = *(s32*)(a0 + 1904);
+    s32 n = ((OctDrawFile*)a0)->n_occl;
     for (s32 i = 0; i < n; i++) {
         if (dk__OcclusionFrustum__culling(a0 + 624 + i * 80, a1)) return 1;
     }
@@ -499,7 +500,7 @@ void func_00146100(u32 a0, u32 a1, u32 a2, u32 a3) {  // array_push_short
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13 = 0u, r14 = 0u, r15 = 0u;
     r14 = *(u32*)((u32)r5 + (s32)(0));
     r6 = (u32)(r6 << 16);
-    r13 = *(u32*)((u32)r4 + (s32)(28));
+    r13 = (u32)((OctDrawFile*)r4)->idx_list;
     r6 = (u32)((s32)r6 >> 16);
     r15 = (u32)(r14 << 1);
     r15 = (u32)(r15 + r13);
@@ -520,10 +521,10 @@ void func_00146100(void*, s32*, s16) asm("func_00146100");
 void func_00146128(u8* self, s32* cnt, s16 idx) asm("func_00146128");
 void func_00146128(u8* self, s32* cnt, s16 idx)
 {
-    switch (func_00146730(self + 560, *(u8**)(self + 8) + idx * 28 + 4)) {
+    switch (func_00146730(self + 560, ((OctDrawFile*)self)->ents28 + idx * 28 + 4)) {
     case 0: break;
     case 1: func_00146100(self, cnt, idx); break;
-    case 2: (*(u16**)(self + 28))[*cnt] = idx | 0x8000; (*cnt)++; break;
+    case 2: ((OctDrawFile*)self)->idx_list[*cnt] = idx | 0x8000; (*cnt)++; break;
     }
 }
 }  // namespace n00146128
@@ -533,20 +534,20 @@ namespace n001461f0 {
 /*TARGET 001461f0*/
 void func_001461f0(u32 a0, u8* a1) asm("_Z13func_001461f0jPh");
 void func_001461f0(u32 a0, u8* a1) {
-    u32 s0 = *(u32*)(a1 + 44);
+    u32 s0 = (u32)((OdfSlot*)a1)->head;
     u32 s1 = a0;
     if (s0 == 0) {
         return;
     }
 
     do {
-        u32 t7 = *(u32*)(s0 + 248);
+        u32 t7 = ((OdfNode*)s0)->flags;
         if ((t7 & 0x800) == 0) {
             func_001471d8(s1, s0);
         } else {
             func_001471d8(s1, s0);
         }
-        s0 = *(u32*)(s0 + 272);
+        s0 = (u32)((OdfNode*)s0)->next;
     } while (s0 != 0);
 }
 }  // namespace n001461f0
@@ -908,17 +909,19 @@ s32 func_00146cb0(const V4* pl, const V4* p) {
 namespace n00146d28 {
 /*TARGET 00146d28*/
 void dk__OctDrawFile__clearNodeObjDrawList(u32 a0) asm("_Z37dk__OctDrawFile__clearNodeObjDrawListj");
+// Pointer fields are read/written as u32 here: the original accesses were all u32, and typed
+// pointer accesses change alias analysis (load hoisting/reordering).
 void dk__OctDrawFile__clearNodeObjDrawList(u32 a0) {
-    *(u32*)((u32)a0 + (s32)(21344)) = 0u;
-    s32 n = *(s32*)((u32)a0 + (s32)(16));
+    ((OctDrawFile*)a0)->n_draw = 0;
+    s32 n = ((OctDrawFile*)a0)->n_slots;
     if (n <= 0) return;
     s32 cnt = n;
     u32 idx = 0u;
 L:
-    u32 base = *(u32*)((u32)a0 + (s32)(4));
+    u32 base = *(u32*)&((OctDrawFile*)a0)->slots;
     cnt = (s32)(cnt - 1);
     u32 s = (u32)(idx + base); base = s;
-    *(u32*)((u32)base + (s32)(44)) = 0u;
+    *(u32*)&((OdfSlot*)base)->head = 0u;
     if (cnt != 0) {
         idx = (u32)(idx + (48));
         goto L;
@@ -964,20 +967,20 @@ namespace n00146de0 {
 /*TARGET 00146de0*/
 void func_00146de0(u32 a0) asm("_Z13func_00146de0j");
 void func_00146de0(u32 a0) {
-    s32 t7 = *(s32*)((u32)a0 + (s32)(21344));
+    s32 t7 = ((OctDrawFile*)a0)->n_draw;
     if (t7 <= 0) return;
     s32 t4 = t7;
     u32 t2 = (u32)-3;
     u32 t3 = (u32)-2;
 L:
-    u32 t7p = *(u32*)((u32)a0 + (s32)(17248));
+    u32 t7p = (u32)((OctDrawFile*)a0)->draw_list[0].node;
     t4 = (s32)(t4 - 1);
-    u32 t6 = *(u32*)((u32)t7p + (s32)(248));
+    u32 t6 = ((OdfNode*)t7p)->flags;
     t6 = (u32)(t6 & t2);
-    *(u32*)((u32)t7p + (s32)(248)) = t6;
-    u32 t5 = *(u32*)((u32)a0 + (s32)(17252));
+    ((OdfNode*)t7p)->flags = t6;
+    u32 t5 = ((OctDrawFile*)a0)->draw_list[0].flags;
     t5 = (u32)(t5 & t3);
-    *(u32*)((u32)a0 + (s32)(17252)) = t5;
+    ((OctDrawFile*)a0)->draw_list[0].flags = t5;
     if (t4 != 0) {
         a0 = (u32)((s32)a0 + (8));
         goto L;
@@ -993,30 +996,32 @@ namespace n00146e28 {
 void func_00146e28(u32 a0, u32 a1) asm("_Z13func_00146e28jj");
 // 0x00143f78: definition moved into src/anon/unit_00142c90.cpp
 
+// Pointer fields are read/written as u32 here: the original accesses were all u32, and typed
+// pointer accesses change alias analysis (load hoisting/reordering).
 void func_00146e28(u32 a0, u32 a1) {
     union Cnt {
         u32 w;
         u16 h;
     };
-    Cnt* c = (Cnt*)(a0 + 21344);
+    Cnt* c = (Cnt*)&((OctDrawFile*)a0)->n_draw;
 
     u16 t7 = c->h;
-    *(u16*)(a1 + 284) = t7;
+    ((OdfNode*)a1)->draw_index = t7;
 
     u32 t6 = c->w;
     u32 t7w = t6 << 3;
     t7w += a0;
     u32 t6n = t6 + 1;
-    *(u32*)(t7w + 17248) = a1;
+    *(u32*)&((OctDrawFile*)t7w)->draw_list[0].node = a1;
     c->w = t6n;
 
-    u32 t5 = *(u32*)(a0 + 4);
-    u32 t7i = *(u16*)(a1 + 280);
+    u32 t5 = *(u32*)&((OctDrawFile*)a0)->slots;
+    u32 t7i = ((OdfNode*)a1)->slot;
     t7i *= 48;
     t5 += t7i;
-    u32 t6v = *(u32*)(t5 + 44);
-    *(u32*)(a1 + 272) = t6v;
-    *(u32*)(t5 + 44) = a1;
+    u32 t6v = (u32)((OdfSlot*)t5)->head;
+    ((OdfNode*)a1)->next = (OdfNode*)t6v;
+    ((OdfSlot*)t5)->head = (OdfNode*)a1;
 }
 }  // namespace n00146e28
 
@@ -1026,10 +1031,10 @@ namespace n00146e70 {
 void func_00146e70(u32 a0, u32 a1, u32 a2) asm("_Z13func_00146e70jjj");
 void func_00146e70(u32 a0, u32 a1, u32 a2) {
     if (a2 == 0u) {
-        *(u32*)((u32)a0 + (s32)(21360)) = a1;
+        ((OctDrawFile*)a0)->field_5370 = a1;
         return;
     }
-    *(u32*)((u32)a0 + (s32)(21364)) = a1;
+    ((OctDrawFile*)a0)->field_5374 = a1;
 }
 }  // namespace n00146e70
 
@@ -1042,7 +1047,7 @@ void func_00146e28(u32 a0, u32 a1) asm("_Z13func_00146e28jj");
 /*TARGET 00146e88*/
 void func_00146e88(u32 a0, u32 a1) asm("_Z13func_00146e88jj");
 void func_00146e88(u32 a0, u32 a1) {
-    u32 t7 = *(u32*)(a1 + 248);
+    u32 t7 = ((OdfNode*)a1)->flags;
     u32 t6 = t7 & 8;
     t7 &= 4;
     if (t7 == 0) {
@@ -1050,12 +1055,12 @@ void func_00146e88(u32 a0, u32 a1) {
             return;
         }
     }
-    u32 t6w = *(u32*)(a0 + 21344);
+    u32 t6w = ((OctDrawFile*)a0)->n_draw;
     t6w <<= 3;
     t6w = add_lhs(a0, t6w);
-    u32 t7w = *(u32*)(t6w + 17252);
+    u32 t7w = ((OctDrawFile*)t6w)->draw_list[0].flags;
     t7w |= 2;
-    *(u32*)(t6w + 17252) = t7w;
+    ((OctDrawFile*)t6w)->draw_list[0].flags = t7w;
     func_00146e28(a0, a1);
 }
 }  // namespace n00146e88
