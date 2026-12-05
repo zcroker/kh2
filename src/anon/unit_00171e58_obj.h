@@ -35,13 +35,6 @@ struct YsTrapCommand {
     u16 field_a1e;         // 0xa1e
 };
 
-// Motion sub-object embedded at 0x140 (YS__MOTION__start_2 / capture).
-struct YsTrapMotion {
-    u32 field_0;           // 0x00
-    u32 field_4;           // 0x04
-    u8 pad_0x8[0x18 - 0x8];
-};
-
 struct YsTrapObj : YsObj {
     u8 pad_0x9b4[0x114];
     s32 field_ac8;         // 0xac8
@@ -62,7 +55,6 @@ YS_TRAP_CHECK(YsTrapObj, field_ac8, 0xac8);
 YS_TRAP_CHECK(YsTrapObj, field_af8, 0xaf8);
 YS_TRAP_CHECK(YsTrapObj, field_b3c, 0xb3c);
 YS_TRAP_CHECK(YsTrapObj, command, 0xb44);
-YS_TRAP_CHECK(YsTrapMotion, field_4, 0x4);
 YS_TRAP_CHECK(YsTrapCommand, flags_20, 0x20);
 YS_TRAP_CHECK(YsTrapCommand, field_a1e, 0xa1e);
 YS_TRAP_CHECK(YsTrapSub818, field_8, 0x8);

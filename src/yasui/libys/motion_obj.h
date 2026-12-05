@@ -1,11 +1,14 @@
 #pragma once
 
 #include "../../common/types.h"
-#include "party_obj.h"
 
-// Memory layout of a YS::MOTION object (motion playback of an object; it sits at +0x140 of the
-// owning object, see YsPartyObj::motion_140), as seen from motion.cpp.
-// Only the fields motion.cpp touches through raw offsets are named; the rest is padding.
+#define YS_MOTION_OFFSETOF(T, f) ((u32)&((T*)0)->f)
+#define YS_MOTION_CHECK(T, f, off) typedef char check_##T##_##f[(YS_MOTION_OFFSETOF(T, f) == (off)) ? 1 : -1]
+
+// YS::MOTION (motion playback of an object, 0x198 bytes): the one shared layout. It sits at +0x140
+// of every YS::OBJ (YsObj::motion_obj in obj_obj.h; the flat motion_* / flags_160 fields there are
+// the same bytes). Fields named from motion.cpp and unit_00180408.cpp (second part of motion.cpp);
+// the rest is padding. Included by obj_obj.h, so it must not include any YS::OBJ header.
 
 // One entry of the motion request queue (YS::MOTION::push_queue returns a pointer to one).
 struct YsMotionReq {
@@ -15,7 +18,7 @@ struct YsMotionReq {
     void* fn;        // 0x0c
     u32 flags;       // 0x10 bit 0 set by cont_push
 };
-YS_CHECK_OFFSET(YsMotionReq, flags, 0x10);
+YS_MOTION_CHECK(YsMotionReq, flags, 0x10);
 
 // Entry of a BAR archive (returned by bar_find_nth / bar_find_named).
 struct YsBarEntry {
@@ -24,9 +27,15 @@ struct YsBarEntry {
     u32 data;        // 0x08 entry data
     u32 field_c;     // 0x0c
 };
-YS_CHECK_OFFSET(YsBarEntry, data, 0x8);
+YS_MOTION_CHECK(YsBarEntry, data, 0x8);
 
 struct YsMotion;
+
+// One entry of the sound table filled by YS::MOTION::play_se.
+struct YsMotionSe {
+    u32 obj;                    // 0x0 handle from YS__STDOBJ__call_se, 0 = free
+    u32 key;                    // 0x4
+};
 
 // List of synced motions (YS::MOTION::sync / unsync), linked through YsMotion::sync_next.
 struct YsMotionList {
@@ -38,12 +47,14 @@ struct YsMotion {
     u8* mset;                   // 0x000 YS::MOTIONSET (free_mset, is_raw)
     u8* field_4;                // 0x004 set from func_001a97b8(mset, id_to_num())
     u8* obj;                    // 0x008 owning object
-    u8* anim;                   // 0x00c animation object with a vtable
+    u8* anim;                   // 0x00c animation object with a vtable, 0 = no motion
     u32 anmatr;                 // 0x010
     s32 cur;                    // 0x014 current motion number
-    u8 pad_0x18[0xc];
-    u32 flags_24;               // 0x024
-    u8 pad_0x28[8];
+    u8 pad_0x18[8];
+    u32 anmatr_20;              // 0x020 masked by reset_anmatr_flag
+    u32 flags_24;               // 0x024 bits 0/1 cleared by reset_anmatr_flag
+    u32 anmatr_28;              // 0x028 cleared by reset_anmatr_flag
+    f32 length;                 // 0x02c returned by get_length for the current motion
     f32 time;                   // 0x030
     f32 hold;                   // 0x034
     u8 pad_0x38[4];
@@ -59,21 +70,35 @@ struct YsMotion {
     u8 pad_0xf4[8];
     u32 field_fc;               // 0x0fc
     u32 field_100;              // 0x100
-    u8 pad_0x104[0x44];
-    s32* ref;                   // 0x148 counter incremented by _capture
+    u8 pad_0x104[4];
+    YsMotionSe se[8];           // 0x108 play_se table
+    s32* ref;                   // 0x148 counter incremented by _capture, dropped by motion_release
+    s32 disable_effect[16];     // 0x14c effect ids, -1 = free
+    u8* effect_head;            // 0x18c list of linked effects (next at +0x2c)
+    u8* effect_tail;            // 0x190
+    void (*on_end)(void*);      // 0x194 called with obj by motion_release, then cleared
 };
-YS_CHECK_OFFSET(YsMotion, field_4, 0x4);
-YS_CHECK_OFFSET(YsMotion, cur, 0x14);
-YS_CHECK_OFFSET(YsMotion, flags_24, 0x24);
-YS_CHECK_OFFSET(YsMotion, time, 0x30);
-YS_CHECK_OFFSET(YsMotion, queue_3c, 0x3c);
-YS_CHECK_OFFSET(YsMotion, sync, 0x94);
-YS_CHECK_OFFSET(YsMotion, sync_next, 0x9c);
-YS_CHECK_OFFSET(YsMotion, field_a0, 0xa0);
-YS_CHECK_OFFSET(YsMotion, context_d0, 0xd0);
-YS_CHECK_OFFSET(YsMotion, field_d8, 0xd8);
-YS_CHECK_OFFSET(YsMotion, field_f0, 0xf0);
-YS_CHECK_OFFSET(YsMotion, field_fc, 0xfc);
-YS_CHECK_OFFSET(YsMotion, ref, 0x148);
+YS_MOTION_CHECK(YsMotion, field_4, 0x4);
+YS_MOTION_CHECK(YsMotion, obj, 0x8);
+YS_MOTION_CHECK(YsMotion, cur, 0x14);
+YS_MOTION_CHECK(YsMotion, anmatr_20, 0x20);
+YS_MOTION_CHECK(YsMotion, flags_24, 0x24);
+YS_MOTION_CHECK(YsMotion, length, 0x2c);
+YS_MOTION_CHECK(YsMotion, time, 0x30);
+YS_MOTION_CHECK(YsMotion, queue_3c, 0x3c);
+YS_MOTION_CHECK(YsMotion, sync, 0x94);
+YS_MOTION_CHECK(YsMotion, sync_next, 0x9c);
+YS_MOTION_CHECK(YsMotion, field_a0, 0xa0);
+YS_MOTION_CHECK(YsMotion, context_d0, 0xd0);
+YS_MOTION_CHECK(YsMotion, field_d8, 0xd8);
+YS_MOTION_CHECK(YsMotion, field_f0, 0xf0);
+YS_MOTION_CHECK(YsMotion, field_fc, 0xfc);
+YS_MOTION_CHECK(YsMotion, field_100, 0x100);
+YS_MOTION_CHECK(YsMotion, se, 0x108);
+YS_MOTION_CHECK(YsMotion, ref, 0x148);
+YS_MOTION_CHECK(YsMotion, disable_effect, 0x14c);
+YS_MOTION_CHECK(YsMotion, effect_head, 0x18c);
+YS_MOTION_CHECK(YsMotion, on_end, 0x194);
+typedef char check_YsMotion_size[(sizeof(YsMotion) == 0x198) ? 1 : -1];
 
 #define YS_MOTION(p) ((YsMotion*)(p))

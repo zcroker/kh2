@@ -1,5 +1,6 @@
 #include "../../common/types.h"
 #include "motion_obj.h"
+#include "party_obj.h"
 #include "player_obj.h"
 
 // YS::PLAYER (0x177dc8-0x17a8f8): Sora as a party object: construction (C2/C1), control, commands,

@@ -14,13 +14,6 @@ struct TsSkateAction {
     s32 id;                    // 0x04 action id (compared with the ids passed to change_action)
 };
 
-// YS::MOTION embedded at TsSkateObj.motion (0x140); passed to the YS__MOTION__* calls.
-struct TsSkateMotion {
-    u8 pad_0x0[0x14];
-    s32 id;                    // 0x14 current motion id
-    u8 pad_0x18[0x20 - 0x18];
-    u32 flags;                 // 0x20
-};
 
 struct TsSkateObj : YsObj {
     u8 pad_0x9b4[0x190];
@@ -30,8 +23,6 @@ struct TsSkateObj : YsObj {
 };
 
 U2EAF38_CHECK(TsSkateAction, id, 0x4);
-U2EAF38_CHECK(TsSkateMotion, id, 0x14);
-U2EAF38_CHECK(TsSkateMotion, flags, 0x20);
 U2EAF38_CHECK(TsSkateObj, field_b44, 0xb44);
 U2EAF38_CHECK(TsSkateObj, field_b4c, 0xb4c);
 

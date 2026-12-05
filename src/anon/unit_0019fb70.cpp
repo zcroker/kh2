@@ -815,7 +815,7 @@ void func_001a09f0(void* self, u8* o) {
     struct NoTail { ~NoTail() {} } nt;
     if (((YsObj19fb70*)o)->field_d4 <= ((YsObj19fb70*)o)->field_d0 + 5.0f) {
         u8* s = (u8*)&((YsObj19fb70*)o)->motion;
-        if (((YsMotion*)s)->motion_id == 155) YS__MOTION__start_2(s, 156, 0.0f, 0.0f);
+        if (((YsMotion*)s)->cur == 155) YS__MOTION__start_2(s, 156, 0.0f, 0.0f);
     }
 }
 }  // namespace n001a09f0
@@ -849,7 +849,7 @@ Vec4 YS__ACTION_DUSKJUMP__calc_movement(void* a, u8* o) {
     }
     r = kn__MotionPrototype0__calcLimitValue(0.95f, 0.9f);
     u8* s = (u8*)&((YsObj19fb70*)o)->motion;
-    if (((YsMotion*)s)->motion_id == 156 && !YS__MOTION__is_in_loop(s)) {
+    if (((YsMotion*)s)->cur == 156 && !YS__MOTION__is_in_loop(s)) {
         r.y = 0;
         return r;
     }

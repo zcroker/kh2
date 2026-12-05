@@ -17,6 +17,7 @@
 #include "../yasui/libys/levelup.hpp"
 #include "unit_001b2780_obj.h"
 #include "../yasui/libys/motion_obj.h"
+#include "../yasui/libys/party_obj.h"
 
 // 001b2728, 001b2770: never-written trap pair (hide the party leader and its two members; empty hook).
 namespace n001b2728 {

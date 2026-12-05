@@ -1,5 +1,5 @@
 #include "../common/types.h"
-#include "unit_00180408_structs.hpp"
+#include "../yasui/libys/motion_obj.h"
 #include "../yasui/libys/obj_obj.h"
 #include "../yasui/libys/areadata.h"
 
@@ -24,14 +24,14 @@ u32 YS__MOTION__start_id(u8*, u32) asm("YS__MOTION__start_id");
 void YS__MOTION___Capture(u32, u32, u32, u8*, u32, f32) asm("YS__MOTION___Capture");
 void YS__MOTION__capture(u8* p, u8* a1, u32 a2, f32 x) asm("_Z19YS__MOTION__capturePhPhjf");
 void YS__MOTION__capture(u8* p, u8* a1, u32 a2, f32 x) {
-    YS__MOTION__clear_queue((u8*)&((YsMotionOwner180*)a1)->motion);  // obj_walk_children
+    YS__MOTION__clear_queue((u8*)&((YsObj*)a1)->motion_obj);  // obj_walk_children
     u32 r = YS__MOTION__start_id(p, YS__MOTION__id_to_num(p, a2));
-    YsMotion180* m = (YsMotion180*)p;
-    YsMotionOwner180* w = (YsMotionOwner180*)a1;
+    YsMotion* m = (YsMotion*)p;
+    YsObj* w = (YsObj*)a1;
     u32 o = (u32)m->obj;
     YS__MOTION___Capture(o, r, m->field_f0, a1, o + 1160, x);
-    w->motion.cur = a2;
-    w->motion.field_100 = (u32)m->mset;
+    w->motion_obj.cur = a2;
+    w->motion_obj.field_100 = (u32)m->mset;
 }
 }  // namespace g40
 
@@ -212,7 +212,7 @@ void effect_angle(u8* e) asm("_ZN3ryj6EFFECT5angleEv");
 void jm_unload(u8* j) asm("_ZN2Tz6JmInfo6UnloadEz");
 
 void reset_anmatr_flag(u8* m) {
-    YsMotion180* t = (YsMotion180*)m;
+    YsMotion* t = (YsMotion*)m;
     t->anmatr_28 = 0;
     t->anmatr_20 &= 0x7183;
     t->flags_24 &= ~1;
@@ -254,9 +254,9 @@ const char* _setlocale_r(u32, u32, u32, u32) asm("_Z12_setlocale_rjjjj");
 u32 YS__MOTION__is_in_loop(u8* p) {
     u32 r = 0;
     if (!func_00180cd0(p)) {
-        if (!isPos(((YsMotion180*)p)->hold)) {
-            u8* o = ((YsMotion180*)p)->anim;
-            if ((*(f32 (**)(void*))(*(u8**)o + 28))(o) <= ((YsMotion180*)p)->time) r = 1;
+        if (!isPos(((YsMotion*)p)->hold)) {
+            u8* o = ((YsMotion*)p)->anim;
+            if ((*(f32 (**)(void*))(*(u8**)o + 28))(o) <= ((YsMotion*)p)->time) r = 1;
         }
     }
     return r;
@@ -294,13 +294,13 @@ typedef u32 (*Method1)(u32);
 
 u32 YS__MOTION__get_motion(u32 a0, s32 a1) {
     if (a1 >= 0) {
-        if ((u32)a1 != (u32)((YsMotion180*)a0)->cur) {
+        if ((u32)a1 != (u32)((YsMotion*)a0)->cur) {
             u32 v0 = YS__MOTION__id_to_num(a0, (u32)a1);
             v0 = YS__MOTION__start_id(a0, v0);
             return ys_motion_get_motion_data(a0, v0);
         }
     }
-    return (u32)((YsMotion180*)a0)->anim;
+    return (u32)((YsMotion*)a0)->anim;
 }
 }  // namespace g47
 
@@ -385,8 +385,8 @@ typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
 float YS__MOTION__get_length(u32 a0, s32 a1) {
-    if (a1 < 0 || (u32)a1 == (u32)((YsMotion180*)a0)->cur) {
-        return ((YsMotion180*)a0)->length;
+    if (a1 < 0 || (u32)a1 == (u32)((YsMotion*)a0)->cur) {
+        return ((YsMotion*)a0)->length;
     }
 
     YS__MOTION__get_motion(a0, (u32)a1);
@@ -603,7 +603,7 @@ void YS__MOTION__play_se(u8* t, u32 key) {
         else if (e[1].key == key) return;
     }
     Slot180* s = (Slot180*)((u8*)(slot * 8) + (u32)t + 256);
-    u32 o = YS__STDOBJ__call_se((u32)((YsMotion180*)t)->obj, key);  // check_div1000_500
+    u32 o = YS__STDOBJ__call_se((u32)((YsMotion*)t)->obj, key);  // check_div1000_500
     s[1].obj = o;
     s[1].key = key;
 }
@@ -698,7 +698,7 @@ void Ti__MG_EHSidecar__PlayPath(u32, u32, u32, u32) asm("_Z26Ti__MG_EHSidecar__P
 void func_001802d8(u32, u32, u32, u32, u32, u32) asm("func_001802d8");
 
 void motion_start_or_capture(u8* p, u32 a, f32 x) {
-    YsMotion180* m = (YsMotion180*)p;
+    YsMotion* m = (YsMotion*)p;
     u32 t = m->field_100;
     if (!t) f17f488((s32)p, a, x, 0.0f);
     else func_001802d8(m->field_fc, t, m->field_f0, (u32)m->obj, a, 0);
@@ -708,7 +708,7 @@ void motion_start_or_capture(u8* p, u32 a, f32 x) {
 // 00180cd0 YS::MOTION::is_no_motion (src/yasui/libys/motion.cpp)
 namespace YS {
 u32 MOTION::is_no_motion() {
-    u32 v = (u32)((YsMotion180*)this)->anim;
+    u32 v = (u32)((YsMotion*)this)->anim;
     return (v < 1u);
 }
 }  // namespace YS
@@ -720,7 +720,7 @@ void motion_unlink_effects(void*) asm("motion_unlink_effects");
 typedef void (*Fn1)(void*);
 
 void motion_release(u8* p) {
-    YsMotion180* m = (YsMotion180*)p;
+    YsMotion* m = (YsMotion*)p;
     s32* r = m->ref;
     if (r) {
         (*r)--;
@@ -748,7 +748,7 @@ void TASK_MANAGER__insertTask(void*, void*) asm("TASK_MANAGER__insertTask");
 void* func_001b9bc8p(void*) asm("YS__OBJ__Each");
 void func_002fd188(void (*)(void)) asm("func_002fd188");  // pool_alloc_block
 void YS__MOTION__disable_effect_add(u32 a, u32 b, u32 c, u32 d) {
-    YsMotion180* o = (YsMotion180*)a;
+    YsMotion* o = (YsMotion*)a;
     s32 idx = -1;
     s32 i;
     for (i = 0; i < 16; i++) {
@@ -780,7 +780,7 @@ void func_00180d88(T180* o, s32 b) {
 namespace g63 {
 
 int YS__MOTION__is_disable_effect(u8* p, u32 v) {
-    u32* a = (u32*)((YsMotion180*)p)->disable_effect;
+    u32* a = (u32*)((YsMotion*)p)->disable_effect;
     for (int i = 0; i < 16; i++) {
         if (a[i] == v) return 1;
     }
@@ -861,7 +861,7 @@ struct Node2c { u32 _0; u32 _4; u32 flags; u8 _c[32]; Node2c* next; };
 
 void motion_unlink_effects(u8* p) {
     Node2c* n = 0;
-    YsMotion180* m = (YsMotion180*)p;
+    YsMotion* m = (YsMotion*)p;
     while ((n = !n ? (Node2c*)m->effect_head : n->next) != 0) {
         n->flags |= 0x2000000;
     }

@@ -1049,11 +1049,11 @@ struct VObj { s32 (**vt)(VObj*); };
 /*TARGET 002df0d8*/
 s32 func_002df0d8(VObj* o, u8* b) asm("func_002df0d8");
 s32 func_002df0d8(VObj* o, u8* b) {
-    MgYsMotion* s = (MgYsMotion*)((MgYsObj*)b)->motion;
-    s32 x = s->field_14;
+    YsMotion* s = (YsMotion*)((MgYsObj*)b)->motion;
+    s32 x = s->cur;
     s32 r = 0;
     if (x != ((s32 (*)(VObj*))(((void**)o->vt)[12]))(o)) {
-        if (s->field_30 >= 8.0f) r = 1;
+        if (s->time >= 8.0f) r = 1;
     }
     return r;
 }

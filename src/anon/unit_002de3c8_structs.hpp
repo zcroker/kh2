@@ -5,6 +5,7 @@
 // MgJumpCfg/MgJump in unit_002da040_structs.hpp are partial views of the same objects.
 #include "../common/types.h"
 #include "unit_002da040_structs.hpp"
+#include "../yasui/libys/motion_obj.h"
 
 #define MJ_CHECK(T, f, off) typedef char check_##T##_##f[((unsigned)&((T*)0)->f == (off)) ? 1 : -1]
 
@@ -168,15 +169,6 @@ MJ_CHECK(MgYsObj, clsn, 0x510);
 MJ_CHECK(MgYsObj, flags_588, 0x588);
 MJ_CHECK(MgYsObj, flags_abc, 0xabc);
 
-// Part of YS::MOTION read by func_002df0d8 (partial view).
-struct MgYsMotion {
-    u8 pad_0x0[0x14];
-    s32 field_14;           // 0x14 compared with the action's vtable slot 12 result
-    u8 pad_0x18[0x18];
-    f32 field_30;           // 0x30
-};
-MJ_CHECK(MgYsMotion, field_14, 0x14);
-MJ_CHECK(MgYsMotion, field_30, 0x30);
 
 // Entry returned by bar_find_nth.
 struct MgBarEnt {

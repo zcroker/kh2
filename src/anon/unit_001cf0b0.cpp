@@ -965,7 +965,7 @@ void YS__MICKEY___OVR_exec_command_player(u8* p, u8* msg) {
     case 455: {
         u8* m = (u8*)&U1CF_PL(p)->motion;
         YS__MOTION__start_2(m, 193, 8.0f, 0.0f);
-        ((Ys1cfMotion*)m)->callback_194 = (void*)func_001d0870;
+        ((YsMotion*)m)->on_end = (void (*)(void*))func_001d0870;
         U1CF_MK(p)->timer.f = 120.0f;
         U1CF_MK(p)->field_b6c.f = 0.0f;
         break;

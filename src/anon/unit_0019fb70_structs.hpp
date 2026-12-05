@@ -33,11 +33,6 @@ struct YsObjAction {
     u32 kind;               // 0x4
 };
 
-// Motion object embedded in YS::OBJ at 0x140.
-struct YsMotion {
-    u8 pad_0x0[0x14];
-    s32 motion_id;          // 0x14 (YS__MOTION__start_2 arg)
-};
 
 // YS::OBJ (fields seen in this unit).
 struct YsObj19fb70 {
@@ -53,7 +48,7 @@ struct YsObj19fb70 {
     u8 pad_0xf4[0x108 - 0xf4];
     u32 flags;              // 0x108
     u8 pad_0x10c[0x140 - 0x10c];
-    YsMotion motion;        // 0x140
+    u8 motion[0x18];        // 0x140 start of YS::MOTION (YsMotion, motion_obj.h)
 };
 typedef char check_YsObj_action[(offsetof(YsObj19fb70, action) == 0xc) ? 1 : -1];
 typedef char check_YsObj_velocity[(offsetof(YsObj19fb70, velocity) == 0x20) ? 1 : -1];

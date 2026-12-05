@@ -17,16 +17,6 @@ struct Ys1cfCommand {
 U1CF_CHECK(Ys1cfCommand, menu_67c, 0x67c);
 U1CF_CHECK(Ys1cfCommand, field_a30, 0xa30);
 
-// YS::MOTION sub-object at player +0x140.
-struct Ys1cfMotion {
-    u8 pad_0x0[0x14];
-    s32 field_14;            // 0x014 (44 checked in lightcycle_player_is_running)
-    u8 pad_0x18[0x194 - 0x18];
-    void* callback_194;      // 0x194 called when the motion ends
-};
-U1CF_CHECK(Ys1cfMotion, field_14, 0x14);
-U1CF_CHECK(Ys1cfMotion, callback_194, 0x194);
-
 // Player object base (YS::PLAYER), 0xb68 bytes.
 struct Ys1cfPlayer : YsObj {
     u8 pad_0x9b4[0x54];

@@ -399,12 +399,12 @@ u32 func_001724f8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00172528 gap
 namespace g00172528 {
 static inline bool test(u32 v, u32 m) { return (v & m) != 0; }
-void YS__MOTION__unsync(YsTrapMotion*, YsTrapMotion*) asm("YS__MOTION__unsync");
+void YS__MOTION__unsync(YsMotion*, YsMotion*) asm("YS__MOTION__unsync");
 void func_00172528(BD_VALUE* bd) asm("func_00172528");
 void func_00172528(BD_VALUE* bd) {
     YsTrapObj* b = ((YsTrapRef*)bd[1].p)->obj;
     YsTrapObj* a = ((YsTrapRef*)bd[0].p)->obj;
-    YS__MOTION__unsync((YsTrapMotion*)&a->motion, (YsTrapMotion*)&b->motion);
+    YS__MOTION__unsync(&a->motion_obj, &b->motion_obj);
 }
 u32 YS__OBJ__is_exist(YsTrapObj*) asm("YS__OBJ__is_exist");
 void func_00172558(BD_VALUE* bd) asm("func_00172558");

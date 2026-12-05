@@ -1,5 +1,6 @@
 #include "../../common/types.h"
 #include "motion_obj.h"
+#include "party_obj.h"
 
 // YS::MOTION, first part (0x17eb68-0x180378): motion playback of an object (the motion set, the
 // request queue, anmatr triggers). The file begins with the MOTION constructor pair at 0x17e858 (C2,

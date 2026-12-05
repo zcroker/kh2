@@ -11,6 +11,7 @@
 // views read directly; a byte array member names the start of a sub-object whose size is not proven.
 #include "../../common/types.h"
 #include "objentry_obj.h"
+#include "motion_obj.h"
 #include <stddef.h>
 
 #define YS_OBJ_CHECK(T, f, off) typedef char check_##T##_##f[(((u32)&((T*)0)->f) == (off)) ? 1 : -1]
@@ -203,6 +204,7 @@ struct YsObj {
     union {                         // 0x140 YS::MOTION (0x198 bytes; full layout: YsMotion in motion_obj.h)
         u8 motion[0x198];
         u32 motion_w[0x66];
+        YsMotion motion_obj;        // 0x140 the same bytes as a typed YS::MOTION
         struct {
             u32 motion_mset;        // 0x140 (YsMotion.mset)
             u32 motion_4;           // 0x144 (YsMotion.field_4)
@@ -445,6 +447,7 @@ YS_OBJ_CHECK(YsObj, move_speed_1, 0x110);
 YS_OBJ_CHECK(YsObj, field_120, 0x120);
 YS_OBJ_CHECK(YsObj, param, 0x12c);
 YS_OBJ_CHECK(YsObj, motion, 0x140);
+YS_OBJ_CHECK(YsObj, motion_obj, 0x140);
 YS_OBJ_CHECK(YsObj, motion_id, 0x154);
 YS_OBJ_CHECK(YsObj, flags_160, 0x160);
 YS_OBJ_CHECK(YsObj, field_180, 0x180);

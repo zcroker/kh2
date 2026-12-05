@@ -58,12 +58,6 @@ struct YsFriendEntry {
 };
 YS_FRIEND_CHECK(YsFriendEntry, field_4c, 0x4c);
 
-// The motion sub-object embedded at YsFriendObj.motion (0x140).
-struct YsFriendMotion {
-    u8 pad_0x0[0x14];
-    s32 field_14;  // 0x14 motion number (54/55 = stun motions)
-};
-YS_FRIEND_CHECK(YsFriendMotion, field_14, 0x14);
 
 struct YsFriendObj : YsObj {
     u8 pad_0x9b4[0x130];

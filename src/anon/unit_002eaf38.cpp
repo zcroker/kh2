@@ -456,12 +456,12 @@ void ACTION_SKATEBOARD::Trick(YS::OBJ* o, s32 n, f32 f) {
 // ---- 2eb9d8
 extern "C" void Ts__ACTION_SKATEBOARD__change_motion(void* c, u8* o, s32 k, f32 f) {
     u32 fl = ((TsSkateObj*)o)->flags_160;
-    TsSkateMotion* m = (TsSkateMotion*)&((TsSkateObj*)o)->motion;
+    YsMotion* m = &((TsSkateObj*)o)->motion_obj;
     if (!(fl & 4)) {
         if (!(fl & 0x10)) return;
         if (k == 252) return;
     }
-    if (m->id == k) return;
+    if (m->cur == k) return;
     h_002eb6f8(o, k, f);
 }
 

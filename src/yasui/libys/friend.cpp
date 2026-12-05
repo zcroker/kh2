@@ -580,8 +580,8 @@ extern YsFriendCfg* ys_pref_player asm("ys_pref_player");
 s32 YS__FRIEND__stun_recov(u8* self, s32 n)
 {
     YS_FRIEND(self)->flags_7f8 &= ~4;
-    YsFriendMotion* m = (YsFriendMotion*)&YS_FRIEND(self)->motion;
-    if (m->field_14 == 54) {
+    YsMotion* m = &YS_FRIEND(self)->motion_obj;
+    if (m->cur == 54) {
         YS__MOTION__start_2(m, 55, 8.0f, 0.0f);
         func_0017f5e0(m, 0, 0, 0.0f, 0.0f);
     }
