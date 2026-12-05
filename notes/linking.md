@@ -21,6 +21,11 @@ The list of units is `linked_units.tsv` at the repo root. The first unit is
 - Sony code built with ee-gcc 2.96 uses `cc=ee-gcc2.96`. Example: the SIF RPC client
   (`src/sdk/sifrpc_002f1b48.c`, `sifrpc_002f1da0.c`). Signs of 2.96: branch-likely, and a `while (i--);`
   delay loop unrolled by 4.
+- Sony code with `nop; nop` before every `div.s` and 2.9-style frames (16-byte register save slots) uses
+  `cc=ee-gcc2.9-991111-01`: the later 2.9 release, the same code as 2.9-991111 plus the EE div pipeline fix.
+  Examples: libvu0 `sceVu0ViewScreenMatrix` (`src/sdk/libvu0_002f44e8.c`), 0x2f45f0, and the libkernl
+  timer unit `src/sdk/libkernl_00310048.c` (0x310900). On the other libvu0/libkernl units it gives the same code
+  as 2.9-991111. ee-gcc 2.96 also adds the nops, but it uses 8-byte save slots and schedules differently.
 - The `as=ee-as` token (same column, `src/sdk/*.c` rows): the compiler only writes assembly (`-S`) and the
   main toolchain's assembler (`/opt/ps2/gcc/bin/ee-as`) builds the object. `objects.mk` then gets `UNIT_AS`.
   Why: ee-gcc 2.9 never puts a volatile load or store into a delay slot, and its own assembler never moves

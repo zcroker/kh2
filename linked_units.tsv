@@ -133,7 +133,7 @@ src/sdk/sifrpc_002f1d30.c	002f1d30	002f1da0	-	cc=ee-gcc2.96 -G8
 src/sdk/sifrpc_002f1da0.c	002f1da0	002f1e18	-	cc=ee-gcc2.96 -G8
 src/libkernl/asm_002f20c0.s	002f20c0	002f20d0	-	-
 src/anon/batch_w3932.s	002f20d0	002f2448	-	-
-src/sdk/sdk_asm_002f44e8.s	002f44e8	002f45ec	-	-
+src/sdk/libvu0_002f44e8.c	002f44e8	002f45ec	-	-G0 cc=ee-gcc2.9-991111-01
 src/sdk/libdbc.c	002f4a20	002f5c70	.rodata@00376840	-G0
 src/anon/newlib_memcpy.s	002fdd68	002fde18	-	-
 src/anon/newlib_memset.s	002fde18	002fded8	-	-
@@ -787,8 +787,8 @@ src/sdk/libkernl_0030f290.c	0030f290	0030f4dc	.rodata@00378410	-G0
 src/sdk/libkernl_0030f548.c	0030f548	0030f61c	-	-G0
 src/sdk/libkernl_0030f688.c	0030f688	0030fc60	-	-G0
 src/sdk/libkernl_0030ff58.c	0030ff58	0030ffd4	-	-G0
-src/sdk/libkernl_00310048.c	00310048	00310954	-	-G0
-src/sdk/libkernl_00310958.c	00310958	0031098c	-	-G0 -fno-optimize-sibling-calls cc=ee-gcc2.96
+src/sdk/libkernl_00310048.c	00310048	00310954	-	-G0 cc=ee-gcc2.9-991111-01
+src/sdk/libkernl_00310958.c	00310958	0031098c	-	-G0 cc=ee-gcc2.9-991111-01
 src/sdk/libkernl_00310990.c	00310990	00310f34	-	-G0
 src/sdk/libkernl_00310fe0.c	00310fe0	003112fc	-	-G0
 src/sdk/libkernl_00311368.c	00311368	0031142c	-	-G0
@@ -890,7 +890,8 @@ src/sdk/libvu0_002f3cd8.s	002f3cd8	002f4298	-	-
 src/sdk/libvu0_002f4298.c	002f4298	002f42e8	-	-G0
 src/sdk/libvu0_002f42e8.s	002f42e8	002f4310	-	-
 src/sdk/libvu0_002f4310.c	002f4310	002f44e8	-	-G0
-src/sdk/libvu0_002f45f0.s	002f45f0	002f4820	-	-
+src/sdk/libvu0_002f45f0.c	002f45f0	002f4780	-	-G0 cc=ee-gcc2.9-991111-01
+src/sdk/libvu0_002f4780.s	002f4780	002f4820	-	-
 src/sdk/libvu0_002f4820.c	002f4820	002f483c	-	-G0
 src/sdk/libvu0_002f4840.s	002f4840	002f49c0	-	-
 src/sdk/libvu0_002f49c0.c	002f49c0	002f4a1c	-	-G0

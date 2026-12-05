@@ -16,9 +16,10 @@ if [[ ! -f "${SCRIPT_DIR}/ee-gcc3.2-040921-full.tar.gz" ]]; then
 fi
 
 # Sony PS2 SDK libraries (Runtime Library 3.0.0) were built with ee-gcc 2.9-991111; some Sony code
-# (cc=ee-gcc2.96 rows of linked_units.tsv) with ee-gcc 2.96.
+# (cc=ee-gcc2.96 rows of linked_units.tsv) with ee-gcc 2.96, and some (cc=ee-gcc2.9-991111-01 rows)
+# with the later 2.9 release that puts nop;nop before div.s.
 # Fetch them from decomp.me's compiler releases into tools/compilers/ (not committed).
-for CC_NAME in ee-gcc2.9-991111 ee-gcc2.96; do
+for CC_NAME in ee-gcc2.9-991111 ee-gcc2.9-991111-01 ee-gcc2.96; do
   CC_DIR="${SCRIPT_DIR}/../../tools/compilers/${CC_NAME}"
   if [[ ! -x "${CC_DIR}/bin/ee-gcc" ]]; then
     echo "fetching ${CC_NAME} from decompme/compilers releases" >&2

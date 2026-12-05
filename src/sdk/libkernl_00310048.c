@@ -1,5 +1,5 @@
 /* libkernl_00310048.c: Sony PS2 Runtime Library 3.0.0 libkernl: timer API, 0x310048-0x310958.
- * ee-gcc 2.9-991111 -O2 -G0, linked unit (part of an original object: the syscall stubs and hand-written
+ * ee-gcc 2.9-991111-01 -O2 -G0 (the 2.9 release that puts nop;nop before div.s), linked unit (part of an original object: the syscall stubs and hand-written
  * functions around it stay outside). Third-party code notice: this is a routine from Sony Computer
  * Entertainment's PlayStation 2 Runtime Library that the game links, rebuilt to match. It is not covered by
  * this project's MIT License. */
@@ -268,18 +268,7 @@ unsigned long TimerUSec2BusClock(unsigned int s, unsigned int u)
 }
 
 /* ---- 0x310900 */
-extern float __floatdisf(long);
 float TimerBusClock2Freq(unsigned long x)
 {
-    float d;
-    float n = 147456000.0f;
-    float r;
-    if ((long)x >= 0)
-        d = __floatdisf(x);
-    else {
-        d = __floatdisf((x & 1) | (x >> 1));
-        d = d + d;
-    }
-    __asm__(".set noreorder\n\tnop\n\tnop\n\tdiv.s %0,%1,%2\n\t.set reorder" : "=f"(r) : "f"(n), "f"(d));
-    return r;
+    return 147456000.0f / (float)x;
 }
