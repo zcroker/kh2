@@ -417,7 +417,7 @@ Rule for every step: `make` still prints `MATCHED!` and `cmp kh2.elf SLPM_666.75
 | 8 | **Done 2026-12-04** (see "Step 8"). Alignment: record the real alignment of every section. VU/DMA data and `lq` targets need 16. Make the ordered script honour it. Test shifts of 4, 8, 16 and 64 bytes at several places. Also fix the 70 data words that point to data. | 1-2 days | partly (checking ranges) |
 | 9 | **Done 2026-12-04** except one function (see "Step 9" below). ELF packer: write `kh2.elf` from the link output alone (headers, `main`, `.reginfo`, overlay section, DVP sections with a rebuilt ovlytab). No SLPM bytes. Compare with `cmp`. | 1-2 days | no |
 | 10 | **Done 2026-12-05** (see "Steps 10 and 11"). Switch tools to names: `normalize` becomes "pack the link output", `fast-link` and objdiff use symbols from the link, `layout.tsv` becomes a report. Keep a "compare with retail" check that only reads SLPM. | 1-2 days | partly |
-| 11 | **Automated half done 2026-12-05** (`make shift-proof`, see "Steps 10 and 11"). Proof: grow a function in a real C file, rebuild, `refcheck` shows 0 broken references, and the game boots in an emulator. **Emulator test 2026-12-05: boots further after the kernel-patch fix, then the disc overlays (absolute calls into the main ELF) crash; see "Emulator test" below.** | 0.5 day + human test | no |
+| 11 | **Automated half done 2026-12-05** (`make shift-proof`, see "Steps 10 and 11"). Proof: grow a function in a real C file, rebuild, `refcheck` shows 0 broken references, and the game boots in an emulator. **Emulator test 2026-12-05: the grown ELF reaches the title screen and the load menu with the overlays rebuilt against it (notes/overlays.md); see "Emulator test" below.** | 0.5 day + human test | no |
 
 Rough total: about 2 weeks of single-agent work plus 3-5 helper-days of parallel work
 (steps 3-split, 5 and 6). Steps 1-2 are cheap and already proven by the experiment, so do them first.
@@ -578,6 +578,27 @@ Other numbers found while checking (not boot problems, still wrong after a shift
 write them as numbers because they point into the middle of an object): `D_0032b914` = 0x37a6ec
 (`.dtors` + 4, the crtstuff dtor cursor, used at exit), `D_0035ed18`/`D_0035ed1c` = 0x371a30/0x371a40
 (the strings "he_co.2ld"/"he_co2.2ld" in `unit_00242478` .rodata). Unclear: `D_0036e640` = 0x32faf4.
+
+**Emulator test, 2026-12-05, second run: the grown ELF reaches the title screen and the load menu.**
+Three more fixes were needed:
+1. The overlays. `tools/ovl.py` rebuilds the five disc overlays as source linked against the main ELF
+   (notes/overlays.md). Against the normal link they are the retail bytes. Against the grown link,
+   `verify` finds 0 problems. The test uses a locally patched copy of the disc.
+2. The pad buffer alignment. With the overlays fixed, the grown ELF showed "no analog controller"
+   instead of the title screen. `pad_ports` (0x34d3c0) holds the libpad2 socket buffers, and
+   `scePad2CreateSocket` refuses a buffer that is not 64-byte aligned. The grown link moved it by 16.
+   `section_align.py` now records a new kind, `cache=64`: a data object of 64 bytes or more at a
+   64-aligned address keeps its 64-byte phase. Six sections got align 64 in section_align.tsv.
+3. A wrong symbol in the source. `unit_00142c90.cpp` read `dk_octree_draw_file` and
+   `dk_octree_coll_file` as `D_00350000 - 0x7800` and `- 0x77fc`. That worked only while both
+   symbols moved by the same amount. After the alignment change they did not, and refcheck reported
+   6 broken relocations. The source now uses the two real names.
+
+The three data words from the first run are relocations now (`tools/gen_data.py`: a 4-aligned place
+inside a linked unit's .rodata or inside .ctors/.dtors becomes `symbol+offset`). `D_0032b914` is
+`__DTOR_LIST__+0x4` (`__CTOR_LIST__` and `__DTOR_LIST__` are new symbols in src/data/ctors_dtors.ld).
+`D_0035ed18` and `D_0035ed1c` are `D_003719e8+0x48` and `+0x58`. `D_0036e640` (0x32faf4, inside
+`save_data`) stays a number: it is not clear that it is an address.
 
 At the end run `make local-data-clean` (the local data files must never be committed).
 

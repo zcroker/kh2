@@ -22,6 +22,7 @@
 
   . = __kh2_ordered_end;
   .ctors : {
+    __CTOR_LIST__ = .;  /* crtstuff's name for the table start (data words point here) */
     LONG(0xFFFFFFFF)  /* list head (crtbegin; no unit) */
     KEEP(out/build/src/global/unit_00101d50.o(.ctors))  /* _GLOBAL__I_D_0032b91c */
     LONG(ABSOLUTE(FIELD__static_init))  /* src/common/unit_00102a70.cpp */
@@ -168,6 +169,7 @@
 
   /* .dtors follows .ctors directly (retail 0x37a6e8). */
   .dtors : {
+    __DTOR_LIST__ = .;  /* D_0032b914, the exit-time destructor cursor, starts at __DTOR_LIST__ + 4 */
     LONG(0xFFFFFFFF)  /* list head (crtbegin; no unit) */
     KEEP(out/build/src/common/gumimenu.o(.dtors))  /* _GLOBAL__D_D_0032ba90 */
     KEEP(out/build/src/common/saveram.o(.dtors))  /* _GLOBAL__D_func_00105748 */

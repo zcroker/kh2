@@ -986,7 +986,7 @@ section	addr	align	retail	evidence
 .kh2data_00347ff8	00347ff8	16	8	obj=4 lq=16(2:348710) agg=8(31:348000) phase=8
 .kh2unit_00149be8_data	00348d68	8	8	obj=8
 .kh2data_00349268	00349268	8	8	obj=4 agg=8(1:349270)
-.kh2unit_0014a918_data	003493a0	8	32	obj=8
+.kh2unit_0014a918_data	003493a0	64	32	obj=8 cache=64(2:3495c0) phase=32
 .kh2data_00349b18	00349b18	8	8	obj=4 agg=8(26:349b18)
 .kh2unit_0014d298_data	00349e28	8	8	obj=8
 .kh2data_00349ef8	00349ef8	8	8	obj=4 agg=8(2:349ef8)
@@ -1004,7 +1004,7 @@ section	addr	align	retail	evidence
 .kh2data_0034aa90	0034aa90	8	16	obj=4 ld=8(1:34af30) agg=8(11:34aab8)
 .kh2unit_0015cdb0_data	0034af38	1	8	obj=1
 .kh2data_0034af39	0034af39	1	1	obj=1
-.kh2unit_0015d540_data	0034af40	8	64	obj=8
+.kh2unit_0015d540_data	0034af40	64	64	obj=8 cache=64(1:34af40)
 .kh2data_0034b230	0034b230	8	16	obj=4 agg=8(1:34b230)
 .kh2unit_0015d828_data	0034b240	4	64	obj=4
 .kh2data_0034b248	0034b248	8	8	obj=4 agg=8(6:34b248)
@@ -1012,8 +1012,8 @@ section	addr	align	retail	evidence
 .kh2data_0034c718	0034c718	8	8	obj=4 agg=8(2:34c718)
 .kh2unit_0015f7f0_data	0034c738	4	8	obj=4
 .kh2data_0034c744	0034c744	8	4	obj=4 ld=8(29:34c9b0) agg=8(18:34c750) phase=4
-.kh2unit_001672c8_data	0034d3c0	16	64	obj=16
-.kh2unit_00168218_data	0034d800	8	128	obj=8
+.kh2unit_001672c8_data	0034d3c0	64	64	obj=16 cache=64(2:34d3c0)
+.kh2unit_00168218_data	0034d800	64	128	obj=8 cache=64(1:34d800)
 .kh2data_0034d848	0034d848	8	8	obj=4 agg=8(23:34d848)
 .kh2unit_0017eb68_data	0034ec60	4	32	obj=4
 .kh2data_0034ec64	0034ec64	4	4	obj=4
@@ -1028,7 +1028,7 @@ section	addr	align	retail	evidence
 .kh2data_0035074c	0035074c	8	4	obj=4 agg=8(2:350758) phase=4
 .kh2unit_001a4db0_data	00350790	4	16	obj=4
 .kh2data_00350794	00350794	8	4	obj=4 agg=8(1:3507a0) phase=4
-.kh2unit_001a5c08_data	00350800	8	128	obj=8
+.kh2unit_001a5c08_data	00350800	64	128	obj=8 cache=64(1:350800)
 .kh2data_00350908	00350908	8	8	obj=4 agg=8(2:350908)
 .kh2unit_001a7588_data	00350990	16	16	obj=16 lq=16(1:350990)
 .kh2data_003509b0	003509b0	8	16	obj=4 agg=8(28:3509b0)
@@ -1069,7 +1069,7 @@ section	addr	align	retail	evidence
 .kh2data_00363508	00363508	16	8	obj=4 lq=16(1:363550) agg=8(24:363508) phase=8
 .kh2unit_002ef6b0_data	003638c0	8	64	obj=8
 .kh2data_003638d8	003638d8	8	8	obj=4 agg=8(9:3638d8)
-.kh2unit_002f0700_data	00363a40	8	64	obj=8
+.kh2unit_002f0700_data	00363a40	64	64	obj=8 cache=64(1:363a40)
 .kh2unit_002f17e0_data	00363c20	4	32	obj=4
 .kh2unit_002f1a68_data	00363c28	4	8	obj=4
 .kh2data_00363c30	00363c30	16	16	obj=4 lq=16(6:363c50) agg=8(6:363c30)

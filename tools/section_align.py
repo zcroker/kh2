@@ -16,6 +16,11 @@ section_align.tsv: one row per placed output section (.kh2unit_*, .kh2unit_*_<se
   vu=16      a VU microcode program (an LMA in src/elf/elf_sections.s .DVP.ovlytab), sent by DMA
   agg=8      a data object of 8 bytes or more at an 8-aligned address: ee-gcc 3.2 aligns every
              array/struct of 8 bytes or more to 8, so the original data objects were placed so
+  cache=64   a data object of 64 bytes or more at a 64-aligned address: the EE cache line. Buffers
+             handed to the IOP or to DMA must be cache-line aligned (libpad2's scePad2CreateSocket
+             refuses a buffer that is not 64-aligned: pad_ports, 2026-12-05 emulator test), and
+             ee-gcc never aligns to 64 by itself, so such an object was most likely aligned on purpose
+             (if not, keeping it costs at most 60 bytes of padding in a grown build)
   bss=128    .bss starts on a 128-byte boundary in the retail ELF (crt0 clears it by qwords)
 
 Only targets that are aligned at their retail address count (the scan does not follow branches, so a
@@ -210,6 +215,8 @@ def scan(elf_path: Path, out: Path) -> int:
             s = owner(a)
             if s is not None and s[2].startswith(".kh2data_"):
                 add(a, 8, "agg", f"{a:x}")
+        if size >= 64 and a % 64 == 0 and not BSS_START <= a < BSS_END:
+            add(a, 64, "cache", f"{a:x}")
     for s in secs:
         if s[2] == ".kh2bss":
             ev[s[2]]["bss"].append(f"{s[0]:x}")
@@ -223,7 +230,7 @@ def scan(elf_path: Path, out: Path) -> int:
         "# dividing the address, max 128), evidence: kind=align and how many hits (first target address).\n",
         "section\taddr\talign\tretail\tevidence\n",
     ]
-    kinds = {"lq": 16, "dma": 16, "vu": 16, "ld": 8, "agg": 8, "bss": BSS_ALIGN}
+    kinds = {"cache": 64, "lq": 16, "dma": 16, "vu": 16, "ld": 8, "agg": 8, "bss": BSS_ALIGN}
     counts = collections.Counter()
     for a, _e, name, obj in secs:
         parts = [f"obj={obj}"]

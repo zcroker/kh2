@@ -15,7 +15,8 @@ What goes into a file (bytes from SLPM_666.75):
   (gp = 0x37a800) in the layout.tsv functions, and aligned words in the data that point into the data.
   Names: the names in out/generated/symbols.ld at that address, else D_<addr>. Labels are global.
 - `.word <symbol>` (a relocation) for an aligned word whose value is a function start, a place inside
-  a function (`func+0x10`, jump tables) or a label; `.word 0x...` for other words;
+  a function (`func+0x10`, jump tables), a label, or a 4-aligned place inside a linked unit's .rodata
+  or the .ctors/.dtors tables (`D_003719e8+0x48`, `__DTOR_LIST__+0x4`); `.word 0x...` for other words;
 - `.asciz`/`.ascii` for clear ASCII / Shift-JIS strings (non-ASCII bytes as octal escapes);
 - `.space N` for zero runs, `.byte` for the rest.
 
@@ -83,6 +84,20 @@ def elf_symbols(path: Path):
                 continue
             sec = "ABS" if st_shndx == 0xFFF1 else "UND" if st_shndx == 0 else names[st_shndx] if st_shndx < shnum else "?"
             out.append((cstr(strtab + st_name), st_value, sec))
+    return out
+
+
+def elf_sections(path: Path):
+    """(name, address, size) of the allocated sections of an ELF."""
+    d = path.read_bytes()
+    shoff, = struct.unpack_from("<I", d, 0x20)
+    shentsize, shnum, shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    shs = [struct.unpack_from("<10I", d, shoff + i * shentsize) for i in range(shnum)]
+    shstr = shs[shstrndx][4]
+    out = []
+    for sh in shs:
+        if sh[2] & 2:  # SHF_ALLOC
+            out.append((d[shstr + sh[0]:d.index(b"\0", shstr + sh[0])].decode("latin-1"), sh[3], sh[5]))
     return out
 
 
@@ -233,6 +248,31 @@ class Names:
                 if sec.startswith((".kh2unit_", ".kh2cxx_")):
                     self.obj_at.setdefault(val, name)
         self.funcs = sorted((b.addr, b.end) for b in load_boundaries())
+        # Sections whose inside may be pointed at (inside(): symbol + offset): linked-unit .rodata and
+        # the .ctors/.dtors tables.
+        self.in_secs: list[tuple[int, int, str]] = []
+        self.in_syms: dict[str, list[tuple[int, str]]] = {}
+        if LINKED_ELF.exists():
+            for name, start, size in elf_sections(LINKED_ELF):
+                if re.fullmatch(r"\.kh2unit_[0-9a-f]{8}_rodata|\.ctors|\.dtors", name) and size:
+                    self.in_secs.append((start, start + size, name))
+            self.in_secs.sort()
+            for name, val, sec in elf_symbols(LINKED_ELF):
+                self.in_syms.setdefault(sec, []).append((val, name))
+            for v in self.in_syms.values():
+                v.sort()
+
+    def inside(self, addr: int) -> str | None:
+        import bisect
+        i = bisect.bisect_right(self.in_secs, (addr, 0xFFFFFFFF, "")) - 1
+        if i < 0 or not self.in_secs[i][0] <= addr < self.in_secs[i][1]:
+            return None
+        syms = self.in_syms.get(self.in_secs[i][2], [])
+        j = bisect.bisect_right(syms, (addr, "\xff")) - 1
+        if j < 0:
+            return None
+        val, name = syms[j]
+        return name if val == addr else f"{name}+0x{addr - val:x}"
 
     def label_names(self, addr: int) -> list[str]:
         names = [n for n in self.provide.get(addr, []) if n not in self.obj_defined]
@@ -318,7 +358,14 @@ def main() -> int:
         if v >= IMAGE_END and v & 3:
             return None
         p = [x for x in names.provide.get(v, []) if x not in names.obj_defined]
-        return p[0] if p else None
+        if p:
+            return p[0]
+        # A 4-aligned place inside the .rodata of a linked unit (a string) or inside the constructor
+        # tables: the symbol before it in the same section, plus the offset. Not for a word whose bytes
+        # read as text (a piece of a string that only looks like an address).
+        if v & 3 or all(b == 0 or 0x20 <= b < 0x7F for b in v.to_bytes(4, "little")):
+            return None
+        return names.inside(v)
 
     # Pointer words (a relocation each) must stay whole words. A label at an unaligned address inside
     # one comes from a number that only looks like an address (a string, a lui pair that builds an
