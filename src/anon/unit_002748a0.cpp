@@ -1,6 +1,7 @@
 // Linked unit 0x00274460-0x002772c8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "unit_002748a0_structs.hpp"
+#include "tiny_auto80_queue_objs.hpp"
 #include "../tozawa/jiminy.hpp"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
@@ -325,7 +326,7 @@ void Tz_Jiminy_JmCommonLeave() {
     if (func_00139d78(jiminy_parent) != 0) {
         u32 obj = jiminy_parent;
         u32 vtbl = *(u32*)obj;
-        u32 fn = *(u32*)(vtbl + 20);
+        u32 fn = ((Ta80Vtbl*)vtbl)->slot_14;
         ((void (*)(u32))fn)(obj);
     }
 
@@ -1542,7 +1543,7 @@ extern u32 jiminy_cur_pos asm("jiminy_cur_pos");
 void Tz_Jiminy_SaveCurPos(s32 index, s32 pos, s32 topPos) asm("_ZN2Tz6Jiminy10SaveCurPosEiii");
 void Tz_Jiminy_SaveCurPos(s32 index, s32 pos, s32 topPos) {
     u32 p = (u32)&jiminy_cur_pos + ((u32)index << 1);
-    *(u16*)(p + 0) = (u16)pos;
+    ((TzJmCurPos*)p)->cur[0] = (u16)pos;
     *(u16*)(p + offsetof(TzJmCurPos, top)) = (u16)topPos;
 }
 }  // Tz
@@ -1608,20 +1609,20 @@ void Tz_Jiminy_SetHideCursor(bool value) {
 
 // 002766b0 (was src/tozawa/cmenu_jiminy.cpp)
 namespace Tz { // method 002766b0
-extern u32 jiminy_menu_info asm("jiminy_menu_info");
+extern u8 D_0035f221 asm("D_0035f221");  // jiminy_menu_info + 37 (hide-light-cursor flag)
 /*TARGET 002766b0*/
 void Tz_Jiminy_SetHideLightCursor(bool value) asm("_ZN2Tz6Jiminy18SetHideLightCursorEb");
 void Tz_Jiminy_SetHideLightCursor(bool value) {
     u32 v = (u32)value & 0xffu;
-    *(u8*)((u32)&jiminy_menu_info + 37) = (u8)v;
+    D_0035f221 = (u8)v;
 }
 }  // Tz
 
 // 002766c0 (gap, written for the unit)
 namespace n002766c0 {
-extern u32 jiminy_menu_info asm("jiminy_menu_info");
+extern u8 D_0035f222 asm("D_0035f222");  // jiminy_menu_info + 38
 void func_002766c0(void) asm("func_002766c0");
-void func_002766c0(void) { *(u8*)((u32)&jiminy_menu_info + 38) = 0; }
+void func_002766c0(void) { D_0035f222 = 0; }
 }  // namespace n002766c0
 
 // 002766d0 (was src/tozawa/cmenu_jiminy.cpp)
@@ -1744,7 +1745,7 @@ void jiminy_leave_list_rows() {
         if (func_00139d78(jiminy_seq_tbl + s0 + offsetof(TzJmMenu, rows)) != 0) {
             u32 p = s0 + jiminy_seq_tbl;
             u32 vt = *(u32*)(p + offsetof(TzJmMenu, rows));
-            u32 fn = *(u32*)(vt + 20);
+            u32 fn = ((Ta80Vtbl*)vt)->slot_14;
             ((void (*)(u32))fn)(p + offsetof(TzJmMenu, rows));
         }
         s1 -= 1;
@@ -2160,7 +2161,7 @@ void Tz__CmAbility__SetupSel(void) asm("Tz__CmAbility__SetupSel");
 /*TARGET 00277178*/
 void Tz__CmAbility__SetupFromEquip(s32 a0, s32 a1) asm("Tz__CmAbility__SetupFromEquip");
 void Tz__CmAbility__SetupFromEquip(s32 a0, s32 a1) {
-    func_0028fb28(0, *(u16*)(func_002570e0() + 54));
+    func_0028fb28(0, ((u16*)func_002570e0())[27]);
     func_00257050(0, 1, 0);
     if (a0 == 15) {
         Tz__CmAbility__SetupTop(a1);

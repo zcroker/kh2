@@ -1,6 +1,14 @@
 // Linked unit 0x001f7b40-0x001f87f0 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
 #include <stdarg.h>
+#include "unit_001e8ac8_ppp.h"  // PppPObj8ac8 (work areas at +0xa0)
+
+// Work area of the shape programs func_001f7e60 / func_001f7e78 (cleared on init).
+struct PppShapeWork {
+    u64 field_0;          // 0x0
+    u32 field_8;          // 0x8
+};
+typedef char check_PppShapeWork_field_8[(offsetof(PppShapeWork, field_8) == 8) ? 1 : -1];
 
 // 001f7b40 (was src/anon/batch_w3740_nsa.c)
 namespace n001f7b40 {
@@ -126,8 +134,8 @@ namespace n001f7e60 {
 void func_001f7e60(u8* self, u8* t) asm("func_001f7e60");
 void func_001f7e60(u8* self, u8* t) {
     u8* b = self + **(s32**)(t + 12);
-    *(u64*)(b + 160) = 0;
-    *(u32*)(b + 168) = 0;
+    ((PppShapeWork*)((PppPObj8ac8*)b)->work)->field_0 = 0;
+    ((PppShapeWork*)((PppPObj8ac8*)b)->work)->field_8 = 0;
 }
 }  // namespace n001f7e60
 
@@ -136,8 +144,8 @@ namespace n001f7e78 {
 void func_001f7e78(u8* self, u8* t) asm("func_001f7e78");
 void func_001f7e78(u8* self, u8* t) {
     u8* b = self + **(s32**)(t + 12);
-    *(u64*)(b + 160) = 0;
-    *(u32*)(b + 168) = 0;
+    ((PppShapeWork*)((PppPObj8ac8*)b)->work)->field_0 = 0;
+    ((PppShapeWork*)((PppPObj8ac8*)b)->work)->field_8 = 0;
 }
 }  // namespace n001f7e78
 
@@ -175,6 +183,9 @@ typedef struct {
     u8* cache;       /* 0xd0 */
 } Buf7e90;
 typedef struct { u8 b0; u8 kind; s16 n; u8 pad[12]; } Hdr7e90;
+/* Shape model head (Req7e90::mdl): byte offsets of the triangle list and of the points */
+typedef struct { u32 field_0; s32 tri_ofs; s32 pts_ofs; } Mdl7e90;
+typedef char check_Mdl7e90_pts_ofs[(offsetof(Mdl7e90, pts_ofs) == 8) ? 1 : -1];
 typedef struct { u8 c[12]; u16 idx[3]; u16 pad; } Tri7e90;
 typedef struct { s16 x, y, z; } Pt7e90;
 extern u64 D_00370220 asm("D_00370220");
@@ -211,13 +222,13 @@ void op_shape_draw(Req7e90* r)
     Tri7e90* t;
     s16 n;
     Pt7e90* p;
-    h = (Hdr7e90*)(r->mdl + *(s32*)(r->mdl + 4));
+    h = (Hdr7e90*)(r->mdl + ((Mdl7e90*)r->mdl)->tri_ofs);
     f64 = r->f64;
     f60 = r->f60;
     pts = r->pts;
     pkt = r->pkt;
     b = spr_alloc(224);
-    if (pts == 0) pts = r->mdl + *(s32*)(r->mdl + 8);
+    if (pts == 0) pts = r->mdl + ((Mdl7e90*)r->mdl)->pts_ofs;
     b->tag[0] = D_00370220;
     b->tag[1] = D_00370228;
     b->tex0 = r->tex0;

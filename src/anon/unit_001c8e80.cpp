@@ -3,6 +3,9 @@
 
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"
+#include <stddef.h>
+#include "../yasui/libys/player_obj.h"  // YsObj, YsPlayerObj, YsPlayerCommand
+#include "unit_001b6a50_structs.hpp"    // YsPos4
 
 // ---- 001c8e80 from src/anon/tiny.cpp
 namespace n001c8e80 {
@@ -30,6 +33,9 @@ void YS__DARKNESS__Init() {
 // ---- 001c8ec0 from src/anon/batch_wcx.cpp
 namespace n001c8ec0 {
 struct Bits { u32 a, b; u64 on; u64 off; };
+// Darkness table (D_01d49978): 24-byte Bits entries follow at +8.
+struct BitsTbl { u32 field_0; u32 count; };
+typedef char check_BitsTbl_count[(offsetof(BitsTbl, count) == 4) ? 1 : -1];
 extern u8* D_01d49978 asm("D_01d49978");
 extern u8 D_00321058[] asm("D_00321058");
 Bits* bsearch(u32, u8*, u32, s32, u8*) asm("bsearch");
@@ -38,7 +44,7 @@ void func_0015ee10(s32) asm("func_0015ee10");
 void YS__DARKNESS__Set(u32 a0) asm("YS__DARKNESS__Set");
 void YS__DARKNESS__Set(u32 a0)
 {
-    Bits* b = bsearch(a0, D_01d49978 + 8, *(u32*)(D_01d49978 + 4), 24, D_00321058);
+    Bits* b = bsearch(a0, D_01d49978 + 8, ((BitsTbl*)D_01d49978)->count, 24, D_00321058);
     for (s32 i = 0; i < 64; i++) {
         if ((u8)((b->on >> i) & 1)) func_0015ee90(i);
         else if ((u8)((b->off >> i) & 1)) func_0015ee10(i);
@@ -54,7 +60,7 @@ void YS__ACTION_BLOW__start(void*, u8*) asm("YS__ACTION_BLOW__start");
 void func_001c8f68(void* self, u8* o) asm("func_001c8f68");
 void func_001c8f68(void* self, u8* o) {
     if (YS__OBJ__is_jump(o) == 0) {
-        *(f32*)(o + 224) = *(f32*)(YS__OBJ__get_pos(o) + 4);
+        ((YsObj*)o)->field_e0 = ((YsPos4*)YS__OBJ__get_pos(o))->y;
     }
     YS__ACTION_BLOW__start(self, o);
 }
@@ -143,6 +149,9 @@ u32 is_field340_eq195(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001c9110 from src/anon/auto80_199_queue.cpp
 namespace n001c9110 {
+// Player vtable view: only slot 0x40 (called by LKDASH::check_cancel) is used.
+struct Vt1c9110 { u32 slot[16]; u32 slot_40; };
+typedef char check_Vt1c9110_slot_40[(offsetof(Vt1c9110, slot_40) == 0x40) ? 1 : -1];
 u32 YS__ACTION_LKDASH__check_cancel(u32 a0, u32 a1) asm("_Z31YS__ACTION_LKDASH__check_canceljj");
 u32 YS__ACTION_LKDASH__check_cancel(u32 a0, u32 a1) {
     u32 s16 = a1;
@@ -153,14 +162,14 @@ u32 YS__ACTION_LKDASH__check_cancel(u32 a0, u32 a1) {
     }
 
     if (is_field340_eq195(s17, s16) != 0) {
-        u32 t = *(u32*)(s16 + 2884);
-        if ((*(u32*)(t + 8) & 4) == 0) {
+        u32 t = (u32)((YsPlayerObj*)s16)->command;
+        if ((((YsPlayerCommand*)t)->flags_8 & 4) == 0) {
             return func_0016bd60(s16, 0);
         }
     }
 
     u32 vt = *(u32*)s16;
-    u32 fn_addr = *(u32*)(vt + 64);
+    u32 fn_addr = ((Vt1c9110*)vt)->slot_40;
     Fn001c9110 fn = (Fn001c9110)fn_addr;
     u32 r = fn(s16);
     if (r != 0) {

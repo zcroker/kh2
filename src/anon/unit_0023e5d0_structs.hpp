@@ -29,7 +29,10 @@ struct MenuObjSlot {
 };
 
 struct MenuObjLayout {
-    u8 pad_0x0[0x660];
+    u32 vtbl;                  // 0x000 tz_menu_obj_vtable (set by the MenuObj constructors)
+    u8 pad_0x4[8];
+    u32 field_c;               // 0x00c cleared by the constructors
+    u8 pad_0x10[0x660 - 0x10];
     MenuObjSlot slots[4];      // 0x660
     u8 field_b60[4];           // 0xb60
     u8 slot_idx[4];            // 0xb64 slot used by entry i
@@ -53,6 +56,7 @@ typedef char check_MenuObjSlot_mtx[(offsetof(MenuObjSlot, mtx) == 0x80) ? 1 : -1
 typedef char check_MenuObjSlot_field_124[(offsetof(MenuObjSlot, field_124) == 0x124) ? 1 : -1];
 typedef char check_MenuObjSlot_color[(offsetof(MenuObjSlot, color) == 0x138) ? 1 : -1];
 typedef char check_MenuObjSlot_active[(offsetof(MenuObjSlot, active) == 0x13c) ? 1 : -1];
+typedef char check_MenuObjLayout_field_c[(offsetof(MenuObjLayout, field_c) == 0xc) ? 1 : -1];
 typedef char check_MenuObjLayout_slots[(offsetof(MenuObjLayout, slots) == 0x660) ? 1 : -1];
 typedef char check_MenuObjLayout_slot_idx[(offsetof(MenuObjLayout, slot_idx) == 0xb64) ? 1 : -1];
 typedef char check_MenuObjLayout_count[(offsetof(MenuObjLayout, count) == 0xb6c) ? 1 : -1];

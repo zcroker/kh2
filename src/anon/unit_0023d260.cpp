@@ -7,6 +7,7 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_0023e5d0_structs.hpp"  // Tz::MenuObjLayout
 #include <stdarg.h>
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
@@ -174,8 +175,8 @@ u32 Tz__MenuObj__MenuObj(void* a0, u32 a1) {
     s32 i;
 
     s2 = (u8*)a0;
-    *(u32*)(s2 + 0x0c) = 0;
-    *(u32*)(s2 + 0x00) = (u32)&tz_menu_obj_vtable;
+    ((Tz::MenuObjLayout*)s2)->field_c = 0;
+    ((Tz::MenuObjLayout*)s2)->vtbl = (u32)&tz_menu_obj_vtable;
 
     s0 = s2 + 0x20;
     for (i = 3; i != -1; --i) {
@@ -194,7 +195,7 @@ u32 Tz__MenuObj__MenuObj(void* a0, u32 a1) {
     rect_sprite_create_packet_2(s2 + 0xe90);
     rect_sprite_create_packet_2(s2 + 0x11a0);
 
-    *(u32*)(s2 + 0xb6c) = a1;
+    ((Tz::MenuObjLayout*)s2)->count = a1;
     return Tz__MenuObj__Init(s2);
 }
 }  // namespace n0023d438
@@ -209,8 +210,8 @@ u32 menubase_construct_work(void* a0, u32 a1) {
     s32 i;
 
     s2 = (u8*)a0;
-    *(u32*)(s2 + 0x0c) = 0;
-    *(u32*)(s2 + 0x00) = (u32)&tz_menu_obj_vtable;
+    ((Tz::MenuObjLayout*)s2)->field_c = 0;
+    ((Tz::MenuObjLayout*)s2)->vtbl = (u32)&tz_menu_obj_vtable;
 
     s0 = s2 + 0x20;
     for (i = 3; i != -1; --i) {
@@ -229,7 +230,7 @@ u32 menubase_construct_work(void* a0, u32 a1) {
     rect_sprite_create_packet_2(s2 + 0xe90);
     rect_sprite_create_packet_2(s2 + 0x11a0);
 
-    *(u32*)(s2 + 0xb6c) = a1;
+    ((Tz::MenuObjLayout*)s2)->count = a1;
     return Tz__MenuObj__Init(s2);
 }
 }  // namespace n0023d4f8

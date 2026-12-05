@@ -12,18 +12,19 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_001fb350_obj.h"  // PppCmd
+#include "unit_002039c0_structs.hpp"
 
 // 002039c0 (was gap, written for the unit)
 namespace n002039c0 {
-struct StG { s32 w0; u8 b4; u8 b5; u8 pad6[2]; s32 w8; };
 extern u8* ppp_part_mng asm("ppp_part_mng");
 void func_002039c0(u8* base, u8* c) asm("func_002039c0");
 void func_002039c0(u8* base, u8* c) {
-    StG* s = (StG*)(base + (*(s32**)(c + 12))[1] + 160);
-    s->w0 = 0;
-    s->b4 = 0;
-    s->b5 = 1;
-    s->w8 = 0;
+    PppShipolyWork* s = (PppShipolyWork*)(base + (*(s32**)(c + 12))[1] + 160);
+    s->field_0 = 0;
+    s->field_4 = 0;
+    s->field_5 = 1;
+    s->buf = 0;
     ppp_part_mng[171] = 1;
 }
 }  // namespace n002039c0
@@ -36,11 +37,11 @@ extern "C" void pppFree(...) asm("pppFree");
 /*TARGET 002039f8*/
 void pppRyjDrawShipolyBoneDes(u32 a0, u8* a1) asm("_Z24pppRyjDrawShipolyBoneDesjPh");
 void pppRyjDrawShipolyBoneDes(u32 a0, u8* a1) {
-    u8* s0 = (u8*)(a0 + *(u32*)(*(u32*)(a1 + 12) + 4) + 160);
-    u32 v = *(u32*)(s0 + 8);
+    u8* s0 = (u8*)(a0 + (u32)((PppCmd*)a1)->offs[1] + 160);
+    u32 v = ((PppShipolyWork*)s0)->buf;
     if (v != 0) {
         pppFree(*(u32*)((u32)&D_01da0000 - 6428u), v);
-        *(u32*)(s0 + 8) = 0;
+        ((PppShipolyWork*)s0)->buf = 0;
     }
 }
 }  // namespace n002039f8
@@ -108,10 +109,10 @@ s32 megabirth_can_emit(u8* a, u8* b) asm("megabirth_can_emit");
 // 00203ae8
 s32 megabirth_can_emit(u8* a, u8* b)
 {
-    if (!*(u32*)(a + 80)) return 0;
+    if (!((PppMbEmitMtx*)a)->parts) return 0;
     u8 t = b[204];
-    if (t == 1 || t == 3 || t == 2) { if (!*(u32*)(a + 84)) return 0; }
-    if (b[201] && !*(u32*)(a + 88)) return 0;
+    if (t == 1 || t == 3 || t == 2) { if (!((PppMbEmitMtx*)a)->p84) return 0; }
+    if (b[201] && !((PppMbEmitMtx*)a)->p88) return 0;
     return 1;
 }
 }  // namespace n00203ae8

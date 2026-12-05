@@ -60,11 +60,11 @@ void Tz__JmPuzzle__CreateCursor(void) {
             s32 r = func_0023c4b8(func_0023f1b0(jiminy_layout), 6);
             w = D_00374cc8[st->bit];
             dk__Sprite__create(p, id, r, g + 0xdca0, w, 0);
-            *(u32*)(b + 184) |= 8;
+            ((YiSequence*)b)->flags.w |= 8;
             func_00139620(p);
             p[405] = 1;
             func_0028dcc0(p, base);
-            *(u32*)(b + 184) = (*(u32*)(b + 184) & ~0x2000) | 0x2000;
+            ((YiSequence*)b)->flags.w = (((YiSequence*)b)->flags.w & ~0x2000) | 0x2000;
             func_00139570(p);
         }
         b = jm_puzzle_cursor;
@@ -76,7 +76,7 @@ void Tz__JmPuzzle__CreateCursor(void) {
         i++;
         off += 408;
         func_00139620(p);
-        *(u32*)(b + 184) |= 8;
+        ((YiSequence*)b)->flags.w |= 8;
         p[405] = one;
         func_0028dcc0(p, base);
         func_00139570(p);
@@ -86,7 +86,7 @@ void Tz__JmPuzzle__CreateCursor(void) {
     func_0028d8c0(p, 30058, D_0035f14c, D_0035f148, jiminy_layout, 115, -1, 0);
     q = b + 19608;
     func_00139620(p);
-    *(u32*)(q + 184) |= 8;
+    ((YiSequence*)q)->flags.w |= 8;
     p[405] = 1;
     func_0028dcc0(p, jm_puzzle_cursor + 19992);
     func_00139570(p);
@@ -291,6 +291,9 @@ void scis_set_rect(u8 *, s16, s16, u16, u16) asm("scis_set_rect");
 void gif_send_2qw(u8 *) asm("gif_send_2qw");
 s32 func_0023aa58(u8 *) asm("func_0023aa58");
 s32 func_0023aa78(u8 *) asm("func_0023aa78");
+// Record returned by func_001aae68 (also Rc2a63a0 / Rc29dba0 in other Jiminy pages).
+struct JmMsgRect { u8 pad_0x0[0x14]; s32 field_14; };
+typedef char check_JmMsgRect_14[(offsetof(JmMsgRect, field_14) == 0x14) ? 1 : -1];
 u8 *func_001aae68(s32) asm("func_001aae68");
 s32 func_00192048(s32) asm("func_00192048");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void *, s32, s32, s32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
@@ -323,7 +326,7 @@ void Tz__JmPuzzle__DrawMess(s32 a0, s32 a1, s32 a2)
   a1 -= w;
   q = func_001aae68(3);
   /* $14 (t6) pin: the original loads q+20 into t6 */
-  { register s32 t asm("$14") = *(s32*)(q + 20); y = (y - h) - t; }
+  { register s32 t asm("$14") = ((JmMsgRect*)q)->field_14; y = (y - h) - t; }
   y = (y < 0) ? 0 : y;
   YS__MESSAGEDRAW__MESSAGEDRAW(buf, 3, func_00192048(20298), h, 0);
   new_var = &a1;

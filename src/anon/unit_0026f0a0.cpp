@@ -14,6 +14,9 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "cm_custom_work.hpp"
+#include "unit_002588e8_structs.hpp"  // YiLayout259
+#include "unit_00295d28_structs.hpp"  // JmLayoutHead
 
 // 0026f0a0 (was src/anon/batch_w1610.cpp)
 namespace n0026f0a0 {
@@ -246,14 +249,14 @@ u8* ra0; asm volatile("move %0,%1" : "=r"(ra0) : "r"(box));
         func_00138c10(e, D_0035ef6c);
         func_001395f8(e);
         func_0028dcc0(e, w);
-        *(s32*)(p + 3808) = 2;
+        ((DkSpriteMessage*)(p + 3376))->align_type = 2;
         i++;
         p += 436;
     }
     s32 cnt = cm_custom_work->count;
     if (func_00257070(25)) cnt++;
     s32 a = func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68);
-    s32 b = func_00236ca8(*(u32*)((u8*)func_0023f1b0(camp_menu_lay) + 40), D_0035ef64);
+    s32 b = func_00236ca8(((YiLayout259*)func_0023f1b0(camp_menu_lay))->field_28, D_0035ef64);
     s32 vis = cnt < 10 ? cnt : 9;
     Tz__ScrollBar__Create(camp_menu_scroll_bar, id, a, b, func_002570f0(), cnt, vis, w, 0);
     Tz__Select__SetSelectMax(camp_menu_list_sel, cnt);
@@ -690,7 +693,7 @@ void Tz__CmCustom__SetupCustom(void) {
     func_00139620(a);
     func_0028dcc0(a, m);
     if (big) n = cnt;
-    r = func_00257140(Tz__CmTop__GetItemFontColor(*(s16*)(cm_custom_work + k * 8 + 8), 1, t == 1));
+    r = func_00257140(Tz__CmTop__GetItemFontColor(((CmCustomWork*)cm_custom_work)->e[k].id, 1, t == 1));
     func_0028d980(b, id1, D_0035ef68, D_0035ef64, camp_menu_lay, r, -1, -1, 0);
     *(u8**)(b + 408) = m + k * 32 + 0xae10;
     func_0028dcc0(b, a);
@@ -715,7 +718,7 @@ void Tz__CmCustom__SetupCustom(void) {
     big = cnt < 9;
     n = 8; if (big) n = cnt;
     Tz__ScrollBar__Create(camp_menu_scroll_bar, id, func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68),
-                  func_00236ca8(*(s32*)(func_0023f1b0(camp_menu_lay) + 40), D_0035ef64),
+                  func_00236ca8(((JmLayoutHead*)func_0023f1b0(camp_menu_lay))->field_28, D_0035ef64),
                   func_002570f0(), cnt, n, m, 0);
     Tz__Select__SetPageMode(camp_menu_list_sel, 1);
     set_field28_half(camp_menu_list_sel, n);
@@ -926,9 +929,9 @@ void Tz__CmCustom__CtrlCustom(void)
                 if (Tz__CmCustom__CurPos2CustomType(n) == 2) {
                     if (func_002570a0(25)) n--;
                     off = n * 8;
-                    n = *(s8*)(off + (s32)cm_custom_work + 10) != 0;
+                    n = ((CmCustomWork*)(off + (s32)cm_custom_work))->e[0].a != 0;
                     if (func_002570a0(25)) {
-                        if (*(s8*)(off + (s32)cm_custom_work + 11) == 2) n += 2;
+                        if (((CmCustomWork*)(off + (s32)cm_custom_work))->e[0].b == 2) n += 2;
                     }
                     if (n == sel) goto B;
                     if (Tz__CmCustom__isTakeOff()) {

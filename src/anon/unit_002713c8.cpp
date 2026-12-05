@@ -14,6 +14,7 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "cm_custom_work.hpp"
 
 // .rodata 0x37396c-0x37399c: tables that old code reads as extern D_
 extern const u32 R_0037396c[1] asm("D_0037396c") __attribute__((aligned(4))) = { 0x0 };
@@ -85,20 +86,20 @@ void ttarget0_002713c8() {
         done:
             if (D_01e21ed0[i] != 3) {
                 s32 a3;
-                if (*(s16*)(cm_custom_work + j * 8 + 8) != 0 && func_00273140(j)[2] == 18) {
-                    a3 = *(s8*)(cm_custom_work + j * 8 + 10) == 0;
+                if (((CmCustomWork*)cm_custom_work)->e[j].id != 0 && func_00273140(j)[2] == 18) {
+                    a3 = ((CmCustomWork*)cm_custom_work)->e[j].a == 0;
                 } else {
-                    a3 = *(s8*)(cm_custom_work + j * 8 + 10) == 1;
+                    a3 = ((CmCustomWork*)cm_custom_work)->e[j].a == 1;
                 }
-                Tz__CmCustom__MakeItemMess(*(s16*)(cm_custom_work + j * 8 + 8), base + k * 32 + 0xae10, on, a3, sel);
+                Tz__CmCustom__MakeItemMess(((CmCustomWork*)cm_custom_work)->e[j].id, base + k * 32 + 0xae10, on, a3, sel);
                 j++;
             } else {
-                cmcustom_copy_table_message(*(s8*)(cm_custom_work + 3), base + k * 32 + 0xae10);
+                cmcustom_copy_table_message(((CmCustomWork*)cm_custom_work)->field_3, base + k * 32 + 0xae10);
             }
             if (flag) {
                 s32 a0 = D_01e21ed0[i];
                 if (a0 == 2 || a0 == 4) {
-                    func_002595b8(Tz__CmCustom__GetFriendInfo(a0, *(s8*)(cm_custom_work + j * 8 + 3))[4], base + k * 4 + 0xb110, 1);
+                    func_002595b8(Tz__CmCustom__GetFriendInfo(a0, ((CmCustomEnt*)cm_custom_work)[j].b)[4], base + k * 4 + 0xb110, 1);
                 }
             }
         }

@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include <stddef.h>
 
 // 0x1d30b0-0x1d35e0: a registry of up to three 96-byte-entry tables (searched by key), plus a
 // camera-matrix follower and its command setter.
@@ -25,6 +26,10 @@ struct M1d3148 {
     }
 };
 struct O1d3148 { s32 state; u8* obj; u8 pad[8]; M1d3148 m; };
+
+// Head of an event table / 96-byte-entry table: the entries follow at +8.
+struct Tbl1d30b0 { u32 field_0; s32 count; };
+typedef char check_Tbl1d30b0_count[(offsetof(Tbl1d30b0, count) == 4) ? 1 : -1];
 
 struct Registry {
     u8* slot[3];
@@ -53,7 +58,7 @@ void sys_table_set_evtp(u8* d) { sys_evtp = d; }
 
 u8 event_table_bsearch(u32 a) {
     u8* d = sys_evtp;
-    return func_002fd248_u8(a, d + 8, *(u32*)(d + 4), 8, &D_003216a8);
+    return func_002fd248_u8(a, d + 8, (u32)((Tbl1d30b0*)d)->count, 8, &D_003216a8);
 }
 
 void store_pair(u32* p, u32 a, u32 b) {
@@ -97,7 +102,7 @@ void YS__EVENT_CAMERA__make_matrix(O1d3148* o) {
 }
 
 void YS__EVENT_CAMERA__replace(u8* a0, u32 a1, u32 a2) {
-    if (*(u32*)(a0 + 4) == a1) *(u32*)(a0 + 4) = a2;
+    if ((u32)((O1d3148*)a0)->obj == a1) ((O1d3148*)a0)->obj = (u8*)a2;
 }
 
 }
@@ -142,7 +147,7 @@ u32 registry96_bsearch(u32 key) {
     for (s32 i = 0; i < 3; i++) {
         u8* e = *pp++;
         if (e) {
-            u32 v = bsearch(key, e + 8, *(u32*)(e + 4), 96, D_003216b8);
+            u32 v = bsearch(key, e + 8, (u32)((Tbl1d30b0*)e)->count, 96, D_003216b8);
             if (v) return v;
         }
     }
@@ -151,7 +156,7 @@ u32 registry96_bsearch(u32 key) {
 
 u8* table96_next(u8* p, u8* cur) {
     if (!cur) return p + 8;
-    if (cur == p + 8 + (*(s32*)(p + 4) - 1) * 96) return 0;
+    if (cur == p + 8 + (((Tbl1d30b0*)p)->count - 1) * 96) return 0;
     return cur + 96;
 }
 
@@ -171,7 +176,7 @@ u8* registry96_next_entry(u8* p) {
 
 s32 table96_contains_ptr(u8* t, u8* p) {
     if (p < t + 8) return 0;
-    return p < t + *(s32*)(t + 4) * 96 + 8;
+    return p < t + ((Tbl1d30b0*)t)->count * 96 + 8;
 }
 
 }

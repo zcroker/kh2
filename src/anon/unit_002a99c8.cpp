@@ -12,6 +12,7 @@
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
 #include "unit_002a99c8_structs.hpp"
+#include "jm_puzzle_work.hpp"
 
 // 002a99c8 (was src/anon/batch_w112.cpp)
 namespace n002a99c8 {
@@ -304,7 +305,7 @@ s32 Tz__JmNewInfo__isWorldCharaNew(s32 id)
         u8* e = t + 16;
         for (s32 i = 0; i < n; i++, e += 36) {
             if (*(s8*)e == id) {
-                u32 k = *(u16*)(e + 4);
+                u32 k = ((JmInfoEnt*)e)->flag;
                 if (jm_new_info_flags[k >> 5] & (1 << (k & 31))) { r = 1; break; }
             }
         }
@@ -333,7 +334,7 @@ s32 Tz__JmNewInfo__isWorldCharaHist(s32 id)
         u8* e = tbl + 16;
         for (s32 i = 0; i < n; i++, e += 36) {
             if ((s8)e[0] == id) {
-                u16 b = *(u16*)(e + 4);
+                u16 b = ((JmInfoEnt*)e)->flag;
                 u32 m = 1 << (b & 31);
                 if (jm_new_info_flags->bits_0[b >> 5] & m) {
                     r = (bits->bits_0[b >> 5] & m) != 0;
@@ -2090,7 +2091,7 @@ s32 Tz__JmComplete__isCharaComp(s32 id) {
     u8* e = t + 16;
     for (i = 0; i < n; i++, e += 36) {
         if (id < 0 || *(s8*)e == id) {
-            u16 f = *(u16*)(e + 4);
+            u16 f = ((JmInfoEnt*)e)->flag;
             if (!(jm_complete_flags[f >> 5] & (1 << (f & 31)))) { ok = 0; break; }
         }
     }
@@ -2811,7 +2812,7 @@ L_loop:
         }
         s0 = v0;
 
-        v0 = (u32)Tz__Jiminy__AreaWorld2JmWorld(*(u8*)(s0 + 4));
+        v0 = (u32)Tz__Jiminy__AreaWorld2JmWorld(((JigsawEnt*)s0)->area_world);
         if (s1 >= 0) {
             if ((u32)s1 != v0) {
                 goto L_loop;
@@ -2900,8 +2901,8 @@ void Tz__JmPuzzle__Init(void) {
     jm_puzzle_cursor = v;
     s32 w = func_001063c0(0x98, func_00103570());
     func_0023f800(w);
-    *(s32*)(w + 0x2c) = 0;
-    *(s32*)(w + 0x30) = 0;
+    ((JmPuzzleWork*)w)->field_2c = 0;
+    ((JmPuzzleWork*)w)->field_30 = 0;
     jm_puzzle_work = w;
     Tz__ItemPicDraw__Init();
     func_002aeb28();

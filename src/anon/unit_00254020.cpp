@@ -19,6 +19,9 @@
 #include "../yasui/libys/progress.hpp"
 #include "unit_00265580_structs.hpp"  // DkSpriteMessage, DkSprite, TzLayoutHead
 #include "../ishi/sequence_obj.h"      // YiSequence (YI::SEQUENCE)
+#include "unit_00254020_structs.hpp"
+#include "unit_002588e8_structs.hpp"   // TzObj2DHead
+#include "tiny_auto80_queue_objs.hpp"  // Ta80Vtbl, Ta80Sys
 
 // Warning-window position pairs D_00372a00 / D_00372a08 (also viewed as Pt8 / P257 below).
 struct CmWarnPos { s16 field_0; s16 field_2; s16 field_4; s16 field_6; };
@@ -681,7 +684,7 @@ void Tz__CmTop__Setup(void) {
     g_menuObj254 = o;
     AllocObj254* al = dk_obj2d_heap->al;
     u8* m = (u8*)al->vt->alloc(al, 76, 0);
-    *(u32*)(m + 12) = 0;
+    ((TzObj2DHead*)m)->field_c = 0;
     *(u8**)m = D_0035ebb8;
     D_0035f040 = m;
     Tz__MenuUtil__CreateLay(g_menuObj254, 30002, 0, 0, 0, 1, 0, 0, 0);
@@ -1983,7 +1986,7 @@ extern u32 cm_top_cur_pos asm("cm_top_cur_pos");
 s32 CmTop_GetCurTopPos(s32 index) asm("_ZN2Tz5CmTop12GetCurTopPosEi");
 s32 CmTop_GetCurTopPos(s32 index) {
     u32 p = (u32)&cm_top_cur_pos + ((u32)index << 1);
-    return (s32)(*(s16*)(p + 76));
+    return (s32)(((CmTopCurPos*)p)->top[0]);
 }
 } }  // Tz
 
@@ -2034,11 +2037,11 @@ void* CmTop_GetTopPlate2SeqTbl(s32 index) {
 
 // 00257130 (was src/tozawa/cmenu_top.cpp)
 namespace Tz { namespace n00257130 { // method (was CmTop::GetItemInfo)
-extern u32 cm_top_party_info asm("cm_top_party_info");
+extern u32 D_0035f014 asm("D_0035f014");  // cm_top_party_info + 4
 /*TARGET 00257130*/
 void* CmTop_GetItemInfo() asm("_ZN2Tz5CmTop11GetItemInfoEv");
 void* CmTop_GetItemInfo() {
-    return reinterpret_cast<void*>(*(u32*)((u32)&cm_top_party_info + 4));
+    return reinterpret_cast<void*>(D_0035f014);
 }
 } }  // Tz
 
@@ -2071,7 +2074,7 @@ s32 Tz__CmTop__GetItemFontColor(u32 id, s32 a, u8 b) {
         }
         return 0;
     }
-    if (t == 18) return func_001a6598(*(u16*)(e + 4)) == 2 ? b != 0 : 0;
+    if (t == 18) return func_001a6598(((CmItemEnt*)e)->field_4) == 2 ? b != 0 : 0;
     return 0;
 }
 }  // namespace n00257158
@@ -2366,7 +2369,7 @@ void CmTop_DelCursor() {
     if (MenuCursor::isAlive(cm_top_light_cur) != 0) {
         u32 t7 = cm_top_light_cur;
         u32 t6 = *(u32*)t7;
-        u32 t5 = *(u32*)(t6 + 20);
+        u32 t5 = ((Ta80Vtbl*)t6)->slot_14;
         ((void(*)(u32))t5)(t7);
     }
 }
@@ -2872,6 +2875,6 @@ void func_002581b0(void) {
     D_0035f069 = 0;
     D_0035f06a = 0;
     D_0035f06b = 0;
-    TASK_MANAGER__create_thread(*(u32*)(func_00103eb0() + 4), 0, 1998, func_00258468, 4096);
+    TASK_MANAGER__create_thread(((Ta80Sys*)func_00103eb0())->task_mgr, 0, 1998, func_00258468, 4096);
 }
 }

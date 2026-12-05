@@ -12,6 +12,8 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
+#include "unit_001fb350_obj.h"     // PppCmd
+#include "unit_0020ad28_structs.hpp"  // PppMbBirthDef, PppMbEmit
 
 // 00209d68 (was gap, written for the unit)
 namespace n00209d68 {
@@ -63,7 +65,7 @@ void sceVu0CopyMatrix(void*, void*) asm("sceVu0CopyMatrix");
 void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, u8* r) asm("pppRyjDrawDrawMatrixWorldDtt");
 void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, u8* r) {
     NoTail nt;
-    u8* b = p + *(s32*)(*(u8**)(r + 12) + 4);
+    u8* b = p + ((PppCmd*)r)->offs[1];
     sceVu0MulMatrix(ppp_cur_pobj + 80, b + 224, ppp_cur_pobj + 16);
     sceVu0MulMatrix(ppp_cur_pobj + 80, D_01d9e730, ppp_cur_pobj + 80);
     sceVu0CopyMatrix(b + 160, ppp_cur_pobj + 80);
@@ -84,7 +86,7 @@ extern u32 D_00354be0 asm("D_00354be0");
 void pppRyjDrawMatrixWorldDttFrCon(u8* a, u8* b) asm("pppRyjDrawMatrixWorldDttFrCon");
 void pppRyjDrawMatrixWorldDttFrCon(u8* a, u8* b) {
     NoTail g;
-    u8* s = a + *(s32*)(*(u8**)(b + 12) + 4);
+    u8* s = a + ((PppCmd*)b)->offs[1];
     sceVu0CopyVector(s + 224, &D_00354bc0);  // memcpy16
     sceVu0CopyVector(s + 240, &D_00354be0);  // memcpy16
 }
@@ -106,7 +108,7 @@ void sceVu0CopyMatrix(void*, void*) asm("sceVu0CopyMatrix");
 void pppRyjDrawDrawMatrixWorldDttFr(u8* a, u32, u8* c) asm("pppRyjDrawDrawMatrixWorldDttFr");
 void pppRyjDrawDrawMatrixWorldDttFr(u8* a, u32, u8* c) {
     f32 m[16] __attribute__((aligned(16)));
-    u8* s = a + *(u32*)(*(u8**)(c + 12) + 4);
+    u8* s = a + (u32)((PppCmd*)c)->offs[1];
     sceVu0UnitMatrix(m);  // vu_store_w_splat
     f32* v = (f32*)(s + 160);
     m[12] = v[16];
@@ -163,10 +165,10 @@ namespace n0020a060 {
 /*TARGET 0020a060*/
 s32 megabirth_filter_can_emit(u8* a0, u8* a1) asm("_Z25megabirth_filter_can_emitPhS_");
 s32 megabirth_filter_can_emit(u8* a0, u8* a1) {
-    if (*(u32*)(a0 + 0) == 0) {
+    if (((PppMbEmit*)a0)->parts == 0) {
         return 0;
     }
-    if (*(u8*)(a1 + 182) == 0 || *(u32*)(a0 + 4) != 0) {
+    if (((PppMbBirthDef*)a1)->use_work == 0 || ((PppMbEmit*)a0)->work != 0) {
         return 1;
     }
     return 0;

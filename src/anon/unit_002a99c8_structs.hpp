@@ -44,6 +44,28 @@ struct JmDataHdr {
 typedef char check_JmDataHdr_count[(offsetof(JmDataHdr, count) == 8) ? 1 : -1];
 typedef char check_JmDataHdr_size[(sizeof(JmDataHdr) == 0x10) ? 1 : -1];
 
+// 36-byte entry of the Tz::JmInfo::GetData(3) table (after JmDataHdr).
+struct JmInfoEnt {
+    s8 id;                // 0x00 compared with the page id
+    u8 pad_1[3];
+    u16 flag;             // 0x04 bit index into jm_new_info_flags / jm_complete_flags
+    u8 pad_6[0x24 - 6];
+};
+typedef char check_JmInfoEnt_flag[(offsetof(JmInfoEnt, flag) == 4) ? 1 : -1];
+typedef char check_JmInfoEnt_size[(sizeof(JmInfoEnt) == 0x24) ? 1 : -1];
+
+// Entry walked by YS::JIGSAW::Each.
+struct JigsawEnt {
+    u8 field_0;
+    u8 field_1;
+    u8 pad_2[2];
+    u8 area_world;        // 0x04 passed to Tz::Jiminy::AreaWorld2JmWorld
+    u8 pad_5[3];
+    u16 id;               // 0x08
+};
+typedef char check_JigsawEnt_area_world[(offsetof(JigsawEnt, area_world) == 4) ? 1 : -1];
+typedef char check_JigsawEnt_id[(offsetof(JigsawEnt, id) == 8) ? 1 : -1];
+
 // Entry walked by YS::TREASURE::TABLE::Each.
 struct TreasureEnt {
     u8 field_0;
