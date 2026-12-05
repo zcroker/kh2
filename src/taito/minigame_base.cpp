@@ -1,6 +1,8 @@
 // Ti::MiniGame: the minigame base (current game in 0x361f60, vtable 0x361f70). Linked unit
 // 0x2cea28-0x2cf268; the constructor pair in front (0x2ce958) is in minigame_ctor.cpp (other flags).
 #include "../common/types.h"
+#include <stddef.h>
+#include "../naka/libkn/camera.hpp"
 
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 #define QCOPYN(d, s) asm volatile(".set noreorder\n\tlq $8, 0(%1)\n\tsq $8, 0(%0)\n\t.set reorder" : : "r"(d), "r"(s) : "$8", "memory")
@@ -74,8 +76,51 @@ struct T2cf { u16 f0; u16 kind; f32 x, y, z; };
 struct Box2cf { u8 d[32]; } __attribute__((aligned(16)));
 
 struct MG;
-struct MGVt { void* f0; void (*dtor)(MG*); };
-struct MG { MGVt* vt; u8 drawn; u8 pad5[83]; u8 active; u8 pad89[7]; u32 f60; };
+struct MGVt {
+    void* f0;
+    void (*dtor)(MG*);
+    void* f8;
+    void (*slot_0c)(MG*, u32);
+    u32 (*is_enable_unit)(MG*, u32);
+    void (*slot_14)(MG*, u32, u32, u32);
+    void* f18;
+    void* f1c;
+    u32 (*slot_20)(MG*, u32);
+};
+struct MG { MGVt* vt; u8 drawn; u8 pad5[75]; s32 type; u8 pad54[4]; u8 active; u8 pad89[7]; u32 f60; };
+#define MG_CHECK(T, f, o) typedef char check_##T##_##f[(offsetof(T, f) == (o)) ? 1 : -1]
+MG_CHECK(MG, drawn, 0x4);
+MG_CHECK(MG, type, 0x50);
+MG_CHECK(MG, active, 0x58);
+MG_CHECK(MG, f60, 0x60);
+MG_CHECK(MGVt, slot_20, 0x20);
+// Task made by Ti__MiniGame__create_task (func_00102788).
+struct MGTask { u32 f0; MG* game; E16* entry; u8 padc[0x24]; u32 field_30; };
+MG_CHECK(MGTask, entry, 0x8);
+MG_CHECK(MGTask, field_30, 0x30);
+// Minigame object as seen by the visibility / collision helpers.
+struct MGObj {
+    u32 f0;
+    f32 x, y, z;      // 0x04
+    u32 f10;
+    f32 field_14;     // 0x14 (angle passed to func_0011b720)
+    u8 pad18[0x50];
+    u32 flags_68;     // 0x68 (bit 0: inside the view zone)
+    T2cf* zone;       // 0x6c
+    u8 pad70[0x518];
+    u32 flags_588;    // 0x588
+    u8 pad58c[0x1b4];
+    W41S24 bbox;      // 0x740
+    u8 pad758[0x39c];
+    u32 field_af4;    // 0xaf4
+};
+MG_CHECK(MGObj, field_14, 0x14);
+MG_CHECK(MGObj, flags_68, 0x68);
+MG_CHECK(MGObj, zone, 0x6c);
+MG_CHECK(MGObj, flags_588, 0x588);
+MG_CHECK(MGObj, bbox, 0x740);
+MG_CHECK(MGObj, field_af4, 0xaf4);
+struct TaskRoot { u32 f0; u32 field_4; };
 
 extern "C" {
 void sprintf(char*, const char*, ...);
@@ -85,11 +130,11 @@ void func_00170950(u32);
 u32 aabbox_transform_vertices(void*, void*);
 u32 kn__getProjection(u32);
 M4* func_00106ad0(u32);
-u8* kn__getCamera(u32);
+kn::CameraLayout* kn__getCamera(u32);
 void copy_quad4_if_diff(u8*, M4*);
 u32 Ti__MGObj__check_all_leave(void*);
-u8* func_00102c80(void);
-u8* func_00102788(u32, u32, u32, u32);
+TaskRoot* func_00102c80(void);
+MGTask* func_00102788(u32, u32, u32, u32);
 void Ti__MGObj__get_bbox_for_appear_check(void*);
 void fmatrix_set_identity(void*);
 void func_0011b720(void*, f32);
@@ -144,7 +189,7 @@ void Ti::MiniGame::make_data_path(char* out, char* name) {
 s32 Ti::MiniGame::type() {
     MG* g = ti_mini_game_current;
     s32 r = 6;
-    if (g != 0) r = ((s32*)g)[20];
+    if (g != 0) r = g->type;
     return r;
 }
 
@@ -171,8 +216,8 @@ void wt_2cebc0(u32 a, u32 b, u32 c, u32 d) asm("_Z18Ti__MiniGame__stopjjjj");
 void wt_2cebc0(u32 a, u32 b, u32 c, u32 d) {}
 
 u32 Ti__MiniGame__is_enable_unit(u32 a) {
-    u8* o = (u8*)ti_mini_game_current;
-    if (o) return (*(u32 (**)(void*, u32))(*(u8**)o + 16))(o, a);
+    MG* o = ti_mini_game_current;
+    if (o) return o->vt->is_enable_unit(o, a);
     return 0;
 }
 
@@ -180,16 +225,16 @@ u32 vf_culling(void* f, void* box) { return aabbox_transform_vertices((u8*)f + 1
 
 u32 Ti::MiniGame::is_visible(const void* box) {
     u32 r = 0;
-    if (((u8*)this)[4] != 0) {
+    if (((MG*)this)->drawn != 0) {
         r = vf_culling(this, (void*)box) != 0;
     }
     return r;
 }
 
 void minigame_current_call_slot12(u32 a0) {
-    u8* o = (u8*)ti_mini_game_current;
+    MG* o = ti_mini_game_current;
     if (o != 0) {
-        (*(void (**)(void*, u32))(*(u8**)o + 12))(o, a0);
+        o->vt->slot_0c(o, a0);
     }
 }
 
@@ -197,7 +242,7 @@ void Ti__MiniGame__task_proc_view_info(MdlRef* r) {
     u8* mdl = r->mdl + 16;
     M4 m;
     MCOPY(&m, func_00106ad0(kn__getProjection(1)));
-    MMulTo(&m, &m, (M4*)(kn__getCamera(1) + 16));
+    MMulTo(&m, &m, (M4*)kn__getCamera(1)->viewMatrix);
     copy_quad4_if_diff(mdl, &m);
     if (ti_mini_game_current && ti_mini_game_current->active) ti_mini_game_current->drawn = 1;
 }
@@ -206,25 +251,26 @@ u32 Ti::MiniGame::task_last(void* t) { return Ti__MGObj__check_all_leave(t); }
 
 void Ti__MiniGame__create_task(s32 n, E16* e) {
     for (s32 i = 0; i < n; i++, e++) {
-        u8* o = func_00102788(*(u32*)(func_00102c80() + 4), 1, e->a, e->b);
-        *(E16**)(o + 8) = e;
-        *(MG**)(o + 4) = ti_mini_game_current;
-        e->obj = o;
-        if (e->c) *(u32*)(o + 48) = e->c;
+        MGTask* o = func_00102788(func_00102c80()->field_4, 1, e->a, e->b);
+        o->entry = e;
+        o->game = ti_mini_game_current;
+        e->obj = (u8*)o;
+        if (e->c) o->field_30 = e->c;
     }
 }
 
-s32 Ti__MiniGame__obj_is_visible(void* a, u8* o)
+s32 Ti__MiniGame__obj_is_visible(void* a, u8* p)
 {
+    MGObj* o = (MGObj*)p;
     u8 buf[32] __attribute__((aligned(16)));
     Ti__MGObj__get_bbox_for_appear_check(buf);
     Mtx m;
     fmatrix_set_identity(&m);
-    func_0011b720(&m, *(f32*)(o + 20));
+    func_0011b720(&m, o->field_14);
     Vec4 t;
-    t.x = *(f32*)(o + 4);
-    t.y = *(f32*)(o + 8);
-    t.z = *(f32*)(o + 12);
+    t.x = o->x;
+    t.y = o->y;
+    t.z = o->z;
     t.w = 0.0f;
     asm volatile("lqc2 $vf1, 48(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 48(%0)" : : "r"(&m), "r"(&t) : "memory");
     dk__Aabbox__mulMatrix(buf, &m);
@@ -233,7 +279,7 @@ s32 Ti__MiniGame__obj_is_visible(void* a, u8* o)
 
 bool Ti__MiniGame__obj_is_visible_2(u32, u8* p) {
     MG* d = ti_mini_game_current;
-    W41S24* s = (W41S24*)(p + 1856);
+    W41S24* s = &((MGObj*)p)->bbox;
     W41S24 t = *s;
     return vf_culling(d, &t) != 0;
 }
@@ -260,9 +306,9 @@ static inline void trans2cf(M2cf* m, V2cf* v) {
     asm volatile("lqc2 $vf1,48(%0)\n\tlqc2 $vf2,0(%1)\n\tvadd.xyz $vf1,$vf1,$vf2\n\tsqc2 $vf1,48(%0)" : : "r"(m), "r"(v) : "memory");
 }
 
-void wt_002cf058(u8* self, u8* obj) asm("_Z27Ti__MiniGame___prepare_zonejjjj");
-void wt_002cf058(u8* self, u8* obj) {
-    T2cf* t = *(T2cf**)(obj + 108);
+void wt_002cf058(u8* self, MGObj* obj) asm("_Z27Ti__MiniGame___prepare_zonejjjj");
+void wt_002cf058(u8* self, MGObj* obj) {
+    T2cf* t = obj->zone;
     if (t->kind != 3) return;
     f32 zero = 0.0f;
     V2cf v(t->x, t->y, t->z, zero);
@@ -281,29 +327,31 @@ void wt_002cf058(u8* self, u8* obj) {
     hi.w = zero;
     func_001444c8(&box, &hi, &lo);
     dk__Aabbox__mulMatrix(&box, &m);
-    if (vf_culling(self, &box)) *(u32*)(obj + 104) |= 1;
-    else *(u32*)(obj + 104) &= ~1;
+    if (vf_culling(self, &box)) obj->flags_68 |= 1;
+    else obj->flags_68 &= ~1;
 }
 
 void minigame_current_call_slot20(u32 a0, u32 a1, u32 a2) {
-    u8* o = (u8*)ti_mini_game_current;
+    MG* o = ti_mini_game_current;
     if (o != 0) {
-        (*(void (**)(void*, u32, u32, u32))(*(u8**)o + 20))(o, a0, a1, a2);
+        o->vt->slot_14(o, a0, a1, a2);
     }
 }
 
 u32 func_002cf1b8(u32 a0) asm("_Z16u_call4_002cf1b8jjjj");
 u32 func_002cf1b8(u32 a0) {
-    u8* o = (u8*)ti_mini_game_current;
+    MG* o = ti_mini_game_current;
     if (o != 0) {
-        return (*(u32 (**)(void*, u32))(*(u8**)o + 32))(o, a0);
+        return o->vt->slot_20(o, a0);
     }
     return 1;
 }
 
-s32 Ti__MiniGame__check_obj_collision_ok(u8* a, u8* b) {
-    if (ti_mini_game_current && (*(u32*)(a + 1416) & 0x8000000) && (*(u32*)(b + 1416) & 0x8000000))
-        return *(u32*)(a + 2804) == *(u32*)(b + 2804);
+s32 Ti__MiniGame__check_obj_collision_ok(u8* pa, u8* pb) {
+    MGObj* a = (MGObj*)pa;
+    MGObj* b = (MGObj*)pb;
+    if (ti_mini_game_current && (a->flags_588 & 0x8000000) && (b->flags_588 & 0x8000000))
+        return a->field_af4 == b->field_af4;
     return 1;
 }
 

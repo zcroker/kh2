@@ -61,11 +61,16 @@ struct YsPartySheet {
     s32 field_0;                // 0x000
     s32 field_4;                // 0x004 divisor in add_hp
     s32 field_8;                // 0x008
-    u8 pad_0xc[0x1cc - 0xc];
+    u8 pad_0xc[0x180 - 0xc];
+    s32 mp;                     // 0x180
+    s32 max_mp;                 // 0x184
+    u8 pad_0x188[0x1cc - 0x188];
     YsPartyAbility ability;     // 0x1cc
     u8 pad_0x1e4[0x244 - 0x1e4];
     YsPartyParam* partram;      // 0x244
 };
+YS_CHECK_OFFSET(YsPartySheet, mp, 0x180);
+YS_CHECK_OFFSET(YsPartySheet, max_mp, 0x184);
 YS_CHECK_OFFSET(YsPartySheet, ability, 0x1cc);
 YS_CHECK_OFFSET(YsPartySheet, partram, 0x244);
 
@@ -115,7 +120,8 @@ struct YsPartyObj {
     u8 field_4a0[0x78];         // 0x4a0 passed to YS__LOOKAT__make_to_face
     u8 field_518[0x70];         // 0x518 passed to YS__STOP__end_all
     u32 flags_588;              // 0x588
-    u8 pad_0x58c[0x74];
+    u8 pad_0x58c[4];
+    u8 field_590[0x70];         // 0x590 passed to func_00319e90 (size unknown)
     u32 flags_600;              // 0x600
     u8 pad_0x604[0x60];
     u32 field_664[2];           // 0x664 two collision words (YS__COLLISION__set)
@@ -202,6 +208,7 @@ YS_CHECK_OFFSET(YsPartyObj, field_23c, 0x23c);
 YS_CHECK_OFFSET(YsPartyObj, field_3b0, 0x3b0);
 YS_CHECK_OFFSET(YsPartyObj, field_484, 0x484);
 YS_CHECK_OFFSET(YsPartyObj, sheet, 0x48c);
+YS_CHECK_OFFSET(YsPartyObj, field_590, 0x590);
 YS_CHECK_OFFSET(YsPartyObj, flags_588, 0x588);
 YS_CHECK_OFFSET(YsPartyObj, flags_600, 0x600);
 YS_CHECK_OFFSET(YsPartyObj, flags_7f8, 0x7f8);

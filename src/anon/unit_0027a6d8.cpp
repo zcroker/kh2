@@ -19,6 +19,7 @@
 #include "../harata/libdk/obj2d.hpp"
 #include "../tozawa/cmenu_config.hpp"
 #include "../tozawa/menu_sound.hpp"
+#include "./unit_0027a6d8_structs.hpp"
 #include "../tozawa/simple_stat.hpp"
 
 // Globals reached by address (symbols for the shiftable build).
@@ -229,7 +230,7 @@ void Tz__CmAbility__UpdateIndiAbilityList(void) {
     Tz__ScrollBar__SetPos(camp_menu_scroll_bar, func_0028b038(camp_menu_list_sel));
     s32 k = func_002570a0(16);
     func_00138c10(o, func_00257140(0));
-    ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(*(u16*)(cmability_get_item_entry(k) + 8));
+    ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(((CmItemEntry27*)cmability_get_item_entry(k))->field_8);
     o = w + 2068;
     ((dk::SpriteMessageLayout*)o)->field_198 = YS__MESSAGE__Sprintf(w + 0xb170, &D_00373de0, ((Tz::CmAbilityData*)cm_ability_work)->entry[k].field_5);
     cmability_split_type_index(func_002570a0(15), &a, &b);
@@ -248,8 +249,8 @@ two:
     n = 2;
 go:
     for (k = 0; k < n; k++) {
-        func_00138c10(&((S436*)(w + 24740))[k], func_00257140(0));
-        ((S436*)(w + 24740))[k].v = func_00192048(D_00373e60[k != 0]);
+        func_00138c10(&(((TzCmStatMenu*)w)->list_b + 1)[k], func_00257140(0));
+        (((TzCmStatMenu*)w)->list_b + 1)[k].field_198 = func_00192048(D_00373e60[k != 0]);
     }
 }
 }  // namespace n0027aaa0
@@ -752,7 +753,7 @@ void Tz__CmAbility__UpdateHelpMess(void)
       return;
     }
     s2 = func_0028b040(camp_menu_list_sel);
-    s0 = *((u16 *) (cmability_get_item_entry(s2) + 0xA));
+    s0 = ((CmItemEntry27*)cmability_get_item_entry(s2))->field_a;
     s5 = func_00192b30(func_00192048(s0));
     s32 h = func_00192048(s0);
     func_00192c90(h, buf);
@@ -1015,11 +1016,11 @@ void Tz__CmAbility__UpdateTopSelActive(void* p, u8 flag) {
     if (m != 16) c = D_00373e50.t[Tz__CmAbility__Cur2AbiltyType()];
     pz_cfo(o, s, D_0035ef68, D_0035ef64, camp_menu_lay, c, -1, 0);
     mc_as(o, w);
-    sp_gop(*(u32*)(mc_gs(p) + 396), &v[2], &v[3]);
+    sp_gop(((dk::SpriteLayout*)mc_gs(p))->parent, &v[2], &v[3]);
     sp_sop(o, v[2], v[3]);
   }
   if (flag) {
-    sp_gop(*(u32*)(mc_gs(p) + 396), &v[2], &v[3]);
+    sp_gop(((dk::SpriteLayout*)mc_gs(p))->parent, &v[2], &v[3]);
     sp_sop(o, v[2], v[3]);
   }
   if (chk_139d78(w + 2504) && !flag) return;
@@ -1067,7 +1068,7 @@ E27* Tz__CmCustom__GetFriendInfo(s32, s32) asm("Tz__CmCustom__GetFriendInfo");
 u8* kn__FriendSaveRam__item2index(u16) asm("kn__FriendSaveRam__item2index");
 u8* func_00281180(s32, s32) asm("func_00281180");
 void Tz__CmAbility__SetEquip(s32, s32) asm("Tz__CmAbility__SetEquip");
-#define REC(i) (cm_ability_work + (i) * 8)
+#define CM_ENT(i) (((Tz::CmAbilityData*)cm_ability_work)->entry[i])
 /*TARGET 0027bf68*/
 void Tz__CmAbility__ChgEquip(void) asm("Tz__CmAbility__ChgEquip");
 void Tz__CmAbility__ChgEquip(void) {
@@ -1075,7 +1076,7 @@ void Tz__CmAbility__ChgEquip(void) {
     cmability_split_type_index(func_002570a0(15), &a, &b);
     s32 busy = Tz__CmAbility__Cur2AbiltyType();  // check_state16_then_loop
     s32 idx = func_0028b040(camp_menu_list_sel);
-    s8 f16 = *(s8*)(REC(idx) + 16);
+    s8 f16 = CM_ENT(idx).field_4;
     s32 ok;
     E27* v;
     s32 i;
@@ -1083,27 +1084,27 @@ void Tz__CmAbility__ChgEquip(void) {
     u8* w;
     if (a != 0 || b == 0 || busy != 0 || f16 != 0 || func_0027c3b8(idx)) goto early;
     v = Tz__CmCustom__GetFriendInfo(4, -1);  // state_dispatch_2_3
-    if (*(s8*)(REC(idx) + 14) != 0) {
+    if (CM_ENT(idx).field_2 != 0) {
         for (i = 0; i < 3; i++) {
-            if (v[i].key == *(s8*)(REC(idx) + 18)) break;
+            if (v[i].key == CM_ENT(idx).field_6) break;
         }
     } else {
         i = -1;
     }
     if (i + 1 < 3) {
-        REC(idx)[18] = v[i + 1].key;
-        sp_ = kn__FriendSaveRam__item2index(*(u16*)(REC(idx) + 12));
+        CM_ENT(idx).field_6 = v[i + 1].key;
+        sp_ = kn__FriendSaveRam__item2index(CM_ENT(idx).id);
         w = func_00281180(cm_top_party_info, b);
-        (sp_ + *(s32*)(w + 580))[245] = REC(idx)[18];
+        (sp_ + ((CmPartyInfo27*)w)->field_244)[245] = CM_ENT(idx).field_6;
         ok = 1;
     } else {
-        REC(idx)[18] = -1;
+        CM_ENT(idx).field_6 = -1;
         ok = 0;
     }
     Tz__CmAbility__SetEquip(idx, ok);
     return;
 early:
-    ok = *(s8*)(REC(idx) + 14) == 0;
+    ok = CM_ENT(idx).field_2 == 0;
     Tz__CmAbility__SetEquip(idx, ok);
 }
 }  // namespace n0027bf68
@@ -1125,7 +1126,7 @@ void Tz__CmAbility__SetEquip(s32 i, u8 f) {
     s32 a, b;
     cmability_split_type_index(func_002570a0(15), &a, &b);
     u8* v = func_00281180(cm_top_party_info, a ? 0 : b);
-    u8* t = *(u8**)(v + 580);
+    u8* t = (u8*)((CmPartyInfo27*)v)->field_244;
     ((E27d*)((u8*)cm_ability_work + i * 8))->b14 = f;
     ((W27c*)(t + ((E27d*)((u8*)cm_ability_work + i * 8))->b15 * 2 + 80))->h.flag = f != 0;
 }
@@ -1170,7 +1171,7 @@ void Tz__CmAbility__ChgEquipAbility(void) {
     y = (u32)kn__FriendSaveRam__item2index(cm_ability_work->s[x].id);
     x = func_0028b040(camp_menu_list_sel);
     if (!x) return;
-    u32 off = *(u32*)(func_00281180(cm_top_party_info, o1) + 580);
+    u32 off = ((CmPartyInfo27*)func_00281180(cm_top_party_info, o1))->field_244;
     ((u8*)y)[off + 245] = ((ColEnt*)z)[x - 1].col;
     func_002570a0(16);
 }
@@ -1357,7 +1358,7 @@ void Tz__CmConfig__Setup(void) {
     Tz__Select__SetPageMode(camp_menu_list_sel, 1);  // obj_set_flag39_bits3000
     set_field28_half(camp_menu_list_sel, 9);  // set_field28_half
     u32 b = func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68);
-    u32 c = func_00236ca8(*(u32*)(func_0023f1b0(camp_menu_lay) + 40), D_0035ef64);
+    u32 c = func_00236ca8(((YiLayout259*)func_0023f1b0(camp_menu_lay))->field_28, D_0035ef64);
     u32 d = D_0035f3d4;
     Tz__ScrollBar__Create(camp_menu_scroll_bar, d, b, c, func_002570f0(), 10, 9, a, 0);
     func_0028af28(camp_menu_list_sel, 16);

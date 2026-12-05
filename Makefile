@@ -86,6 +86,8 @@ ps2-docker:
 ifneq ($(filter clean distclean ps2-docker toolchain-check,$(MAKECMDGOALS)),)
 else
 -include $(GEN)/objects.mk
+# Header dependencies written by the compiler (-MMD -MP): a changed header rebuilds every object that includes it.
+-include $(shell find out/build -name '*.d' 2>/dev/null)
 endif
 
 $(BOUNDARIES):
@@ -199,7 +201,7 @@ out/build/%_O0.o: CFLAGS := $(subst -O2,-O0,$(CFLAGS))
 
 out/build/%.o: %.cpp
 	@mkdir -p $(dir $@)
-	@/opt/ps2/gcc/bin/ee-g++ $(CXXFLAGS) $(UNIT_FLAGS) -c -o $@ $<
+	@/opt/ps2/gcc/bin/ee-g++ $(CXXFLAGS) $(UNIT_FLAGS) -MMD -MP -c -o $@ $<
 
 out/build/src/sdk/%.o: src/sdk/%.c
 	@mkdir -p $(dir $@)
@@ -209,7 +211,7 @@ out/build/src/sdk/%.o: src/sdk/%.c
 
 out/build/%.o: %.c
 	@mkdir -p $(dir $@)
-	@/opt/ps2/gcc/bin/ee-gcc $(CFLAGS) $(UNIT_FLAGS) -c -o $@ $<
+	@/opt/ps2/gcc/bin/ee-gcc $(CFLAGS) $(UNIT_FLAGS) -MMD -MP -c -o $@ $<
 
 out/build/%.o: %.s
 	@mkdir -p $(dir $@)

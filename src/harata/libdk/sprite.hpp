@@ -12,7 +12,8 @@ struct SpriteLayout {
     u32* vt;            // 0x000 vtable
     char _pad4[8];
     u32 flags;          // 0x00c bit 0x100 skips Sprite3D::update
-    char _pad10[0x160];
+    char _pad10[8];
+    u8 seq[0x158];      // 0x018 YI::SEQUENCE (size unknown)
     s32 posX;           // 0x170
     s32 posY;           // 0x174
     s32 offsetX;        // 0x178
@@ -27,6 +28,7 @@ struct SpriteLayout {
     u8 _pad196[2];
 };
 DK_SPRITE_CHECK(SpriteLayout, flags, 0xc);
+DK_SPRITE_CHECK(SpriteLayout, seq, 0x18);
 DK_SPRITE_CHECK(SpriteLayout, posX, 0x170);
 DK_SPRITE_CHECK(SpriteLayout, field_180, 0x180);
 DK_SPRITE_CHECK(SpriteLayout, parent, 0x18c);

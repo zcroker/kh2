@@ -3,6 +3,7 @@
 #include "../tozawa/cmenu_top.hpp"
 #include <stdarg.h>
 #include "../naka/libkn/friend.hpp"
+#include "../yasui/libys/party_obj.h"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
 #include "../harata/libdk/ft4.hpp"
@@ -91,19 +92,19 @@ s32 kn__Friend__canWarp(u8* o, Vec4* pos, u32 a2) {
     f32 k;
     if (r == 1) return 0;
     if (r != 0) return 0;
-    if (*(u32*)(kn_friend_party_chara + 352) & 0x4000) return 0;
+    if (((YsPartyObj*)kn_friend_party_chara)->flags_160 & 0x4000) return 0;
     vsub(&d, pos, YS__OBJ__get_pos(kn_friend_party_chara));  // obj_get_attach_or_alt
-    k = *(f32*)(o + 2944);
+    k = ((kn::FriendLayout*)o)->field_b80;
     if (0.0f < d.y * k) return 0;
     d.y = 0.0f;
     if (fabsf(k) < 1000.0f) {  // fabsf
-        if (0.0f < vdot((Vec4*)(o + 2976), &d)) return 0;
+        if (0.0f < vdot((Vec4*)((kn::FriendLayout*)o)->field_ba0, &d)) return 0;
     } else {
-        if (-0.5f < vdot((Vec4*)(o + 2976), &d)) return 0;
+        if (-0.5f < vdot((Vec4*)((kn::FriendLayout*)o)->field_ba0, &d)) return 0;
     }
     {
         RayQ ray;
-        func_00319e90(&ray, o + 1424);
+        func_00319e90(&ray, ((YsPartyObj*)o)->field_590);
         QvCopy(&ray.a, pos);
         asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(&ray.b) : "memory");
         ray.on = 0;
@@ -268,12 +269,12 @@ namespace n00111040 {
 void kn__Friend__forceWarp(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21kn__Friend__forceWarpjjjj");
 void kn__Friend__forceWarp(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
-    r14 = *(u32*)((u32)r4 + (s32)(2940));
+    r14 = ((kn::FriendLayout*)r4)->flags_b7c;
     r15 = (u32)((s32)0u + (1000));
-    *(u32*)((u32)r4 + (s32)(3288)) = r15;
+    ((kn::FriendLayout*)r4)->field_cd8 = r15;
     r14 = (u32)(r14 | 0x8000u);
-    *(u32*)((u32)r4 + (s32)(3292)) = 0u;
-    *(u32*)((u32)r4 + (s32)(2940)) = r14;
+    ((kn::FriendLayout*)r4)->field_cdc = 0.0f;
+    ((kn::FriendLayout*)r4)->flags_b7c = r14;
 }
 }  // namespace n00111040
 
@@ -298,13 +299,13 @@ void kn__Friend__warpCntrl(u8* p, void* v) {
     u32 tmp[4] __attribute__((aligned(16)));
     QCOPY(tmp, v);
     func_0016adc8(p, tmp);
-    *(u32*)(p + 2940) |= 1;
-    u8* o = *(u8**)(p + 2912);
+    ((kn::FriendLayout*)p)->flags_b7c |= 1;
+    u8* o = (u8*)((kn::FriendLayout*)p)->personality;
     (*(void (**)(void*))(*(u32*)o + 48))(o);
     func_00176a60(p, 30.0f);
-    *(u32*)(p + 3296) += 1;
-    *(f32*)(p + 3292) = 480.0f;
-    *(u32*)(p + 3288) = 0;
+    ((kn::FriendLayout*)p)->field_ce0 += 1;
+    ((kn::FriendLayout*)p)->field_cdc = 480.0f;
+    ((kn::FriendLayout*)p)->field_cd8 = 0;
 }
 }  // namespace n00111060
 
@@ -354,12 +355,12 @@ void kn_friend_roll_magic_flag(u8* p) asm("kn_friend_roll_magic_flag");
 // cvt_20001_scaled
 void kn_friend_roll_magic_flag(u8* p)
 {
-    *(u32*)(p + 2940) &= ~0x20;
-    if (*(u8**)(p + 1164)) {
-        f32 a = kn__FriendPersonality__getMagicRatio(*(u32*)(p + 2912));
-        u8* q = *(u8**)(p + 1164);
-        a *= (f32)*(s32*)(q + 384) / (f32)*(s32*)(q + 388) * 0.75f + 0.25f;
-        if (kn__Friend__getFRand() <= a) *(u32*)(p + 2940) |= 0x20;
+    ((kn::FriendLayout*)p)->flags_b7c &= ~0x20;
+    if (((YsPartyObj*)p)->sheet) {
+        f32 a = kn__FriendPersonality__getMagicRatio(((kn::FriendLayout*)p)->personality);
+        YsPartySheet* q = (YsPartySheet*)((YsPartyObj*)p)->sheet;
+        a *= (f32)q->mp / (f32)q->max_mp * 0.75f + 0.25f;
+        if (kn__Friend__getFRand() <= a) ((kn::FriendLayout*)p)->flags_b7c |= 0x20;
     }
 }
 }  // namespace n001111c8
@@ -375,7 +376,7 @@ u32 func_00111278(u8* p) asm("func_00111278");
 
 // True when the state at +0xb6c is 16, 12 or 15.
 u32 func_00111278(u8* p) {
-    s32 v = *(s32*)(p + 0xb6c);
+    s32 v = ((kn::FriendLayout*)p)->state;
     if (v == 16 || v == 12 || v == 15) return 1;
     return 0;
 }
@@ -504,8 +505,10 @@ struct Fr {
     QW pos;             // 0xc00
     QW oldPos;          // 0xc10
     QW oldVel;          // 0xc20
-    u8 cmd[0x20];       // 0xc30
-    u8 padc50[0xcd4 - 0xc50];
+    u8 cmd[0x1c];       // 0xc30 command record (u64 flag word at +0)
+    f32 cmd_1c;         // 0xc4c jump argument
+    u32 cmd_20;         // 0xc50 jump argument
+    u8 padc54[0xcd4 - 0xc54];
     f32 tmr0;           // 0xcd4
     u8 padcd8[0xcdc - 0xcd8];
     f32 tmr1;           // 0xcdc
@@ -559,7 +562,7 @@ void func_00111520(Fr* o) {
                 if (m == 2) *(u16*)o->cmd = 0;
                 YS__PARTY__exec_command(o, o->cmd);
             } else {
-                if (*(u64*)o->cmd & (1ULL << 33)) kn__Friend__jump(o, *(f32*)(o->cmd + 0x1c), *(u32*)(o->cmd + 0x20));
+                if (*(u64*)o->cmd & (1ULL << 33)) kn__Friend__jump(o, o->cmd_1c, o->cmd_20);
                 else kn__Friend__warpCntrl_2(o);
             }
         }

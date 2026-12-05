@@ -9,6 +9,9 @@
 #include "../tozawa/smenu_ttmy.hpp"
 #include "tiny_auto80_solver_structs.hpp"
 #include "../tozawa/smenu_lm.hpp"
+#include "../harata/libdk/sprite.hpp"
+#include "./unit_00250fb8_structs.hpp"
+#include "./unit_0024cda8_structs.hpp"
 
 // 0024cda8 (was src/tozawa/smenu_ttpt.cpp)
 namespace Tz { // method 0024cda8
@@ -137,8 +140,8 @@ void Tz__TTPT__Setup(void) {
             Tz__Select__SetItem(ttpt_top_sel, i, 0, 0, D_0035edd4, e->f12, e, e->name);
             o = func_002891b8(ttpt_top_sel, i);
             p = func_0023aa98(o + 24);
-            *(s32*)(o + 432) = Tz__MenuUtil__GetAlignType(p);
-            *(s32*)(o + 428) = func_0028ddd8(p);
+            ((dk::SpriteMessageLayout*)o)->field_1b0 = Tz__MenuUtil__GetAlignType(p);
+            ((dk::SpriteMessageLayout*)o)->field_1ac = func_0028ddd8(p);
             func_001395f8(o);
         }
         if (!(*(u8*)&e->on & 1)) func_00139570(o);
@@ -169,8 +172,8 @@ void Tz__TTPT__Setup(void) {
         func_0028d980(D_0035ede0, 30011, 0, 0, D_0035edd4, 31, 33, 2887, 0);
         func_00139620(D_0035ede0);
         func_001395f8(D_0035ede0);
-        *(u8*)(D_0035ede0 + 405) = 1;
-        { u8* a = D_0035ede0 + 24; *(u32*)(a + 184) |= 8; }
+        *(u8*)&((dk::SpriteLayout*)D_0035ede0)->field_195 = 1;
+        { u8* a = ((dk::SpriteLayout*)D_0035ede0)->seq; *(u32*)&((U250Seq*)a)->flags |= 8; }
     }
     ttpt_create_score_cursor();
     func_00287bd0(0, 0);
@@ -214,8 +217,8 @@ void Tz__TTPT__SetupSel(void)
         u8* o = func_002891b8(ttpt_sel, i);
         Tz__Select__SetExOffset(ttpt_sel, i, func_0023aa78(o + 24), 0);
         u32 x = func_0023aa98(o + 24);
-        *(u32*)(o + 432) = Tz__MenuUtil__GetAlignType(x);
-        *(u32*)(o + 428) = func_0028ddd8(x);
+        ((dk::SpriteMessageLayout*)o)->field_1b0 = Tz__MenuUtil__GetAlignType(x);
+        ((dk::SpriteMessageLayout*)o)->field_1ac = func_0028ddd8(x);
         func_001395f8(o);
     }
     Tz__Select__SetCurrent(ttpt_sel, sel, 1, 0, 2);
@@ -247,7 +250,7 @@ void Tz__TTPT__LoopAll(void) {
     if (func_0028acc8(ttpt_top_sel)) {
         func_0028ab20(ttpt_top_sel);
         u8* s = ttpt_get_item_info(func_002891e8(ttpt_top_sel));
-        SETANIM(D_0035eddc, *(s16*)(s + 4));
+        SETANIM(D_0035eddc, ((TtptItemInfo*)s)->anim);
     }
     SETANIM(D_0035edd8, 35);
     func_0028da70(D_0035ede0, 33);
@@ -767,7 +770,7 @@ void Tz__TTPT__UpdateScore(void) asm("Tz__TTPT__UpdateScore");
 extern u32 D_0035edd4 asm("D_0035edd4");
 extern u32 D_0035ede4 asm("D_0035ede4");
 extern u32 D_0035edf8 asm("D_0035edf8");
-static inline void Or8(u8* o) { *(u32*)(o + 184) |= 8; }
+static inline void Or8(u8* o) { *(u32*)&((U250Seq*)o)->flags |= 8; }
 /*TARGET 0024e158*/
 void ttpt_create_score_cursor(void) asm("ttpt_create_score_cursor");
 void ttpt_create_score_cursor(void) {
@@ -775,11 +778,11 @@ void ttpt_create_score_cursor(void) {
     func_0028d980(D_0035ede4, 30011, 0, 0, D_0035edd4, 39, 41, -1, 0);
     func_00139620(D_0035ede4);
     func_001395f8(D_0035ede4);
-    *(u32*)(D_0035ede4 + 432) = 2;
-    *(u8*)(D_0035ede4 + 405) = 1;
-    Or8((u8*)(D_0035ede4 + 24));
+    *(u32*)&((dk::SpriteMessageLayout*)D_0035ede4)->field_1b0 = 2;
+    *(u8*)&((dk::SpriteLayout*)D_0035ede4)->field_195 = 1;
+    Or8(((dk::SpriteLayout*)D_0035ede4)->seq);
     memset(D_0035edf8, 0, 32);
-    *(u32*)(D_0035ede4 + 408) = D_0035edf8;
+    *(u32*)&((dk::SpriteMessageLayout*)D_0035ede4)->field_198 = D_0035edf8;
     Tz__TTPT__UpdateScore();
 }
 }  // namespace n0024e158
@@ -961,7 +964,7 @@ void ttpt_mark_current_seen() {
     if (!((D_0035edfc >> i) & 1)) return;
     if (func_00139d78_e5b0(D_0035ede8 + i * 408)) {
         u8* a = D_0035ede8 + i * 408;
-        if (*(s32*)(a + 388) != 37) func_00138c10_e5b0(a, 37);
+        if (((dk::SpriteLayout*)a)->field_184 != 37) func_00138c10_e5b0(a, 37);
     }
     Tz__SubMenu__SetNew(0, D_0035edf4 ? i + 3 : i);
 }

@@ -320,21 +320,20 @@ void kn__Projection__setScreenZ(P106d40*, f32) asm("kn__Projection__setScreenZ")
 void kn__Projection__calcMatrix(P106d40*) asm("kn__Projection__calcMatrix");
 void kn__Projection__set(P106d40* o, f32 p0, f32 p1, f32 p2, f32 p3, f32 p4, f32 a, f32 b, f32 c, f32 p8, f32 p9, f32 p10) asm("kn__Projection__set");
 void kn__Projection__set(P106d40* o, f32 p0, f32 p1, f32 p2, f32 p3, f32 p4, f32 a, f32 b, f32 c, f32 p8, f32 p9, f32 p10) {
-    // Stores through byte offsets: with the struct fields gcc schedules the stack argument
-    // loads differently under strict aliasing (the old copy was an _nsa file).
-    u8* q = (u8*)o;
-    *(f32*)(q + 0x54) = c * 4000000.0f * (b - a) / (4000000.0f - c);
-    *(f32*)(q + 0x60) = (-b * c + a * 4000000.0f) / (4000000.0f - c);
-    *(f32*)(q + 0x4c) = p1;
-    *(f32*)(q + 0x50) = p2;
-    *(f32*)(q + 0x58) = p3;
-    *(f32*)(q + 0x5c) = p4;
-    *(f32*)(q + 0x64) = a;
-    *(f32*)(q + 0x68) = b;
-    *(f32*)(q + 0x6c) = c;
-    *(f32*)(q + 0x70) = p8;
-    *(f32*)(q + 0x74) = p9;
-    *(f32*)(q + 0x78) = p10;
+    // Stores as `*(f32*)&o->field`: plain `o->field` stores get a struct alias set and gcc
+    // schedules the stack argument loads differently (the old copy was an _nsa file).
+    *(f32*)&o->f54 = c * 4000000.0f * (b - a) / (4000000.0f - c);
+    *(f32*)&o->f60 = (-b * c + a * 4000000.0f) / (4000000.0f - c);
+    *(f32*)&o->f4c = p1;
+    *(f32*)&o->f50 = p2;
+    *(f32*)&o->f58 = p3;
+    *(f32*)&o->f5c = p4;
+    *(f32*)&o->f64 = a;
+    *(f32*)&o->f68 = b;
+    *(f32*)&o->f6c = c;
+    *(f32*)&o->f70 = p8;
+    *(f32*)&o->f74 = p9;
+    *(f32*)&o->f78 = p10;
     kn__Projection__setScreenZ(o, p0);
     kn__Projection__calcMatrix(o);
 }
@@ -977,7 +976,7 @@ void camera_static_init_destruct(int init, int prio) {
     if (prio == 0xffff && init == 0) {
         u32 t = (u32)w1633_003a83b0;
         if (t != 0) {
-            W1633Virt* p = (W1633Virt*)(t + 288);
+            W1633Virt* p = (W1633Virt*)t + 2;
             W1633Virt* base = (W1633Virt*)t;
         loop_D_003a83b0:
             if (p == base) goto done_D_003a83b0;
@@ -990,7 +989,7 @@ void camera_static_init_destruct(int init, int prio) {
     if (prio == 0xffff && init == 0) {
         u32 t = (u32)w1633_003a81b0;
         if (t != 0) {
-            W1633Big* p = (W1633Big*)(t + 512);
+            W1633Big* p = (W1633Big*)t + 2;
             W1633Big* base = (W1633Big*)t;
         loop_D_003a81b0:
             if (p == base) goto done_D_003a81b0;
@@ -1003,7 +1002,7 @@ void camera_static_init_destruct(int init, int prio) {
     if (prio == 0xffff && init == 0) {
         u32 t = (u32)w1633_003a8090;
         if (t != 0) {
-            W1633Virt* p = (W1633Virt*)(t + 288);
+            W1633Virt* p = (W1633Virt*)t + 2;
             W1633Virt* base = (W1633Virt*)t;
         loop_D_003a8090:
             if (p == base) goto done_D_003a8090;
@@ -1016,7 +1015,7 @@ void camera_static_init_destruct(int init, int prio) {
     if (prio == 0xffff && init == 0) {
         u32 t = (u32)w1633_003a7f70;
         if (t != 0) {
-            W1633Virt* p = (W1633Virt*)(t + 288);
+            W1633Virt* p = (W1633Virt*)t + 2;
             W1633Virt* base = (W1633Virt*)t;
         loop_D_003a7f70:
             if (p == base) goto done_D_003a7f70;
@@ -1029,7 +1028,7 @@ void camera_static_init_destruct(int init, int prio) {
     if (prio == 0xffff && init == 0) {
         u32 t = (u32)w1633_003a7d70;
         if (t != 0) {
-            W1633Big* p = (W1633Big*)(t + 512);
+            W1633Big* p = (W1633Big*)t + 2;
             W1633Big* base = (W1633Big*)t;
         loop_D_003a7d70:
             if (p == base) goto done_D_003a7d70;
@@ -1042,7 +1041,7 @@ void camera_static_init_destruct(int init, int prio) {
     if (prio == 0xffff && init == 0) {
         u32 t = (u32)w1633_003a7b70;
         if (t != 0) {
-            W1633Big* p = (W1633Big*)(t + 512);
+            W1633Big* p = (W1633Big*)t + 2;
             W1633Big* base = (W1633Big*)t;
         loop_D_003a7b70:
             if (p == base) goto done_D_003a7b70;

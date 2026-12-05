@@ -42,26 +42,50 @@ struct BcPad { u64 p0; u64 flags; u8 pad[44 - 16]; f32 speed; };
 struct BcTarget;
 struct BcTargetVt { void* f[16]; s32 (*IsValid)(BcTarget*); };
 struct BcTarget { BcTargetVt* vt; };
+// The dk::ObjCamera object (dk::ObjCamera::getInstance) as this file sees it.
 struct BcCam {
-    u8 pad0[16];
-    V4 cur;          // 16
-    u8 pad20[36];
-    BcTarget* target;  // 68
-    f32 f72;         // 72
-    f32 val;         // 76
-    f32 out;         // 80
+    V4 v0;           // 0x00
+    V4 cur;          // 0x10
+    u8 pad20[32];
+    s32 mode;        // 0x40 camera mode (10 book, 6 dangle)
+    BcTarget* target;  // 0x44
+    f32 radius;      // 0x48
+    f32 val;         // 0x4c
+    f32 out;         // 0x50
     u8 pad54[12];
-    V4 v96;          // 96
-    V4 v112;         // 112
-    V4 v128;         // 128
-    V4 v144;         // 144
+    V4 v96;          // 0x60
+    V4 v112;         // 0x70
+    V4 v128;         // 0x80
+    V4 v144;         // 0x90
+    u8 padA0[0x30];
+    f32 field_d0;    // 0xd0
+    u8 padD4[4];
+    f32 field_d8;    // 0xd8
 };
+#define BC_OFF(T, f) ((u32)&((T*)0)->f)
+typedef char check_BcCam_mode[(BC_OFF(BcCam, mode) == 0x40) ? 1 : -1];
+typedef char check_BcCam_radius[(BC_OFF(BcCam, radius) == 0x48) ? 1 : -1];
+typedef char check_BcCam_v96[(BC_OFF(BcCam, v96) == 0x60) ? 1 : -1];
+typedef char check_BcCam_v144[(BC_OFF(BcCam, v144) == 0x90) ? 1 : -1];
+typedef char check_BcCam_field_d8[(BC_OFF(BcCam, field_d8) == 0xd8) ? 1 : -1];
+
+// The book object passed to dk::BookCamera::create.
+struct BcBook {
+    u8 pad0[0x40];
+    M4 m;            // 0x40 matrix applied to the two points below
+    u8 pad80[0xb70 - 0x80];
+    V4 field_b70;    // 0xb70
+    V4 field_b80;    // 0xb80
+};
+typedef char check_BcBook_m[(BC_OFF(BcBook, m) == 0x40) ? 1 : -1];
+typedef char check_BcBook_field_b70[(BC_OFF(BcBook, field_b70) == 0xb70) ? 1 : -1];
+typedef char check_BcBook_field_b80[(BC_OFF(BcBook, field_b80) == 0xb80) ? 1 : -1];
 struct BcSeg { BcVec a, b; };
 
 BcVec D_0034a9b0;          // orbit centre
 BcVec D_0034a9c0;          // saved v144
 BcVec D_0034a9d0;          // saved v112
-f32 D_0034a9e0 = 0.0f;     // saved f72
+f32 D_0034a9e0 = 0.0f;     // saved radius
 f32 D_0034a9e4 = 0.0f;     // saved out
 u8 D_0034a9e8 = 0;         // first update pending
 
@@ -94,11 +118,11 @@ BcVec* YS__OBJ__get_pos(BcTarget*);
 s32 dk__Octree__intersectLineCamera(BcSeg*, BcVec*, f32*, s32*);
 
 void dk__BookCamera__update(u8* p) {
-    M4* m = (M4*)(D_004f35a0 + 64);
-    ApplyTo((V4*)(p + 96), m, (V4*)(D_004f35a0 + 2928));
-    ApplyTo((V4*)(p + 128), m, (V4*)(D_004f35a0 + 2944));
-    VAssign((V4*)(p + 16), (V4*)(p + 96));
-    VAssign((V4*)p, (V4*)(p + 128));
+    M4* m = &((BcBook*)D_004f35a0)->m;
+    ApplyTo(&((BcCam*)p)->v96, m, &((BcBook*)D_004f35a0)->field_b70);
+    ApplyTo(&((BcCam*)p)->v128, m, &((BcBook*)D_004f35a0)->field_b80);
+    VAssign(&((BcCam*)p)->cur, &((BcCam*)p)->v96);
+    VAssign(&((BcCam*)p)->v0, &((BcCam*)p)->v128);
 }
 
 }
@@ -111,7 +135,7 @@ public:
 
 u8* BookCamera::create(u8* book) {
     u8* cam = func_00140df0();
-    *(u32*)(cam + 64) = 10;
+    ((BcCam*)cam)->mode = 10;
     D_004f35a0 = book;
     return cam;
 }
@@ -122,12 +146,12 @@ extern "C" {
 void dk__BookCamera__saveState(BcCam* c) {
     VAssign((V4*)&D_0034a9c0, &c->v144);
     VAssign((V4*)&D_0034a9d0, &c->v112);
-    D_0034a9e0 = c->f72;
+    D_0034a9e0 = c->radius;
     D_0034a9e4 = c->out;
 }
 
 void dk__BookCamera__restoreState(BcCam* c) {
-    c->f72 = D_0034a9e0;
+    c->radius = D_0034a9e0;
     c->out = D_0034a9e4;
     *(BcVec*)&c->v144 = D_0034a9c0;
     *(BcVec*)&c->v112 = D_0034a9d0;
@@ -154,21 +178,20 @@ void dk__DangleCamera__control(BcPad* a, BcCam* b) {
 }
 
 void dk__DangleCamera__calcEyeTarget(BcCam* c) {
-    u8* p = (u8*)c;
-    VAssign((V4*)(p + 0x80), (V4*)&D_0034a9b0);
-    f32 d = *(f32*)(p + 0x48) - *(f32*)(p + 0xd0);
+    VAssign(&c->v128, (V4*)&D_0034a9b0);
+    f32 d = c->radius - c->field_d0;
     f32 dt = dk_vsync_func_frame_time;
-    f32 h = *(f32*)(p + 0xd8) * (d * d);
-    *(f32*)(p + 0x4c) = YS__MATH__TurnRadian(*(f32*)(p + 0x4c), *(f32*)(p + 0x50), D_004f35a8 * dt);
+    f32 h = c->field_d8 * (d * d);
+    c->val = YS__MATH__TurnRadian(c->val, c->out, D_004f35a8 * dt);
     V4 v;
     v.w = v.y = v.x = 0.0f;
-    v.z = *(f32*)(p + 0x48);
+    v.z = c->radius;
     M4 m;
     fmatrix_set_identity(&m);
-    func_0011b720(&m, *(f32*)(p + 0x4c));
+    func_0011b720(&m, c->val);
     ApplyTo(&v, &m, &v);
-    VAddTo((V4*)(p + 0x60), (V4*)(p + 0x80), &v);
-    *(f32*)(p + 0x64) = *(f32*)(p + 0x84) - -220.0f - h;
+    VAddTo(&c->v96, &c->v128, &v);
+    c->v96.y = c->v128.y - -220.0f - h;
 }
 
 void dk__DangleCamera__update(BcCam* c) {
@@ -189,7 +212,7 @@ void dk__DangleCamera__update(BcCam* c) {
         f32* pt = &t;
         if (dk__Octree__intersectLineCamera(&seg, &hit, pt, &n)) D_0034a9b0 = hit;
         else D_0034a9b0 = pos;
-        *(f32*)((u8*)c + 80) = dk__ObjCamera__getTargetYaw(c);
+        c->out = dk__ObjCamera__getTargetYaw(c);
         D_0034a9e8 = 0;
     } else {
         dk__DangleCamera__control((BcPad*)mode, c);
@@ -205,7 +228,7 @@ void dk__DangleCamera__create(void) {
     dk__ObjCamera__cancelSubjective(30.0f);
     u8* p = func_00140df0();
     func_00140dc0();
-    *(s32*)(p + 0x40) = 6;
+    ((BcCam*)p)->mode = 6;
     D_0034a9e8 = 1;
 }
 

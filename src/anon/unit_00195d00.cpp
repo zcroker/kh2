@@ -12,6 +12,7 @@
 #include "../yasui/libys/progress.hpp"
 #include "tiny_auto80_solver_structs.hpp"
 #include "auto80_199_queue_decls.hpp"
+#include "./unit_00195d00_structs.hpp"
 #include "auto80_199_queue_structs.hpp"
 #include "../harata/libdk/ft4.hpp"
 #include "../harata/libdk/sprite.hpp"
@@ -54,9 +55,9 @@ void func_00195dc8(u8*, u8* o) asm("func_00195dc8");
 void func_00195dc8(u8*, u8* o) {
     V4 v;
     asm("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(&v) : "memory");
-    VObj* m = *(VObj**)(o + 12);
+    VObj* m = (VObj*)((YsSavePoint*)o)->ctl;
     m->vt[2](m, o, &v);
-    YS__MOTION__start_2(o + 320, 4, 16.0f, 0.0f);
+    YS__MOTION__start_2(((YsSavePoint*)o)->motion, 4, 16.0f, 0.0f);
 }
 }  // namespace n00195dc8
 
@@ -80,12 +81,12 @@ void YS__SAVEPOINT__ctor_base(u8* p, u32 a, u32 b) asm("YS__SAVEPOINT__ctor_base
 void YS__SAVEPOINT__ctor_base(u8* p, u32 a, u32 b)
 {
     YS__STDOBJ__STDOBJ_base(p, a, 7, b);
-    *(u32*)(p + 2552) = 0;
-    *(void**)p = D_003502d8;
-    p[2557] = 1;
-    *(u32*)(p + 1416) |= 0x1000;
-    p[2556] = 0;
-    *(u32*)(p + 2548) = YS__OBJ__start_pax(p, 1, 1, 0, 0);
+    ((YsSavePoint*)p)->pax_9f8 = 0;
+    ((YsSavePoint*)p)->vtbl = D_003502d8;
+    ((YsSavePoint*)p)->field_9fd = 1;
+    ((YsSavePoint*)p)->flags_588 |= 0x1000;
+    ((YsSavePoint*)p)->field_9fc = 0;
+    ((YsSavePoint*)p)->pax_9f4 = YS__OBJ__start_pax(p, 1, 1, 0, 0);
     if (func_0016a020(p) == 569) {
         s32 r = YS__WORLDPOINT__AreaToNum(area_current[0], area_current[1]);
         if (r >= 0) worldpoint_set_flag(r);
@@ -106,12 +107,12 @@ void YS__SAVEPOINT__SAVEPOINT(u8* p, u32 a, u32 b) asm("YS__SAVEPOINT__SAVEPOINT
 void YS__SAVEPOINT__SAVEPOINT(u8* p, u32 a, u32 b)
 {
     YS__STDOBJ__STDOBJ_base(p, a, 7, b);
-    *(u32*)(p + 2552) = 0;
-    *(void**)p = D_003502d8;
-    p[2557] = 1;
-    *(u32*)(p + 1416) |= 0x1000;
-    p[2556] = 0;
-    *(u32*)(p + 2548) = YS__OBJ__start_pax(p, 1, 1, 0, 0);
+    ((YsSavePoint*)p)->pax_9f8 = 0;
+    ((YsSavePoint*)p)->vtbl = D_003502d8;
+    ((YsSavePoint*)p)->field_9fd = 1;
+    ((YsSavePoint*)p)->flags_588 |= 0x1000;
+    ((YsSavePoint*)p)->field_9fc = 0;
+    ((YsSavePoint*)p)->pax_9f4 = YS__OBJ__start_pax(p, 1, 1, 0, 0);
     if (func_0016a020(p) == 569) {
         s32 r = YS__WORLDPOINT__AreaToNum(D_0032bae0a[0], D_0032bae0a[1]);
         if (r >= 0) worldpoint_set_flag(r);
@@ -125,7 +126,7 @@ void func_001dc878(u32) asm("func_001dc878");
 void YS__OBJ___OVR_leave(void*) asm("YS__OBJ___OVR_leave");
 void savepoint_leave(u8* o) asm("_ZN2YS3OBJ6VTABLEINS_9SAVEPOINTEE5leaveEPS0_");
 void savepoint_leave(u8* o) {
-    func_001dc878(*(u32*)(o + 2548));
+    func_001dc878(((YsSavePoint*)o)->pax_9f4);
     YS__OBJ___OVR_leave(o);
 }
 }  // namespace n00195f88
@@ -136,16 +137,17 @@ u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void func_001dc818(u32) asm("func_001dc818");
 void func_00195fb8(u8* o) asm("func_00195fb8");
 void func_00195fb8(u8* o) {
-    if (o[2556]) {
-        if (*(u32*)(o + 2552) == 0) *(u32*)(o + 2552) = YS__OBJ__start_pax(o, 2, 1, 0, 0);
+    YsSavePoint* sp = (YsSavePoint*)o;
+    if (sp->field_9fc) {
+        if (sp->pax_9f8 == 0) sp->pax_9f8 = YS__OBJ__start_pax(o, 2, 1, 0, 0);
     } else {
-        u32 h = *(u32*)(o + 2552);
+        u32 h = sp->pax_9f8;
         if (h) {
             func_001dc818(h);
-            *(u32*)(o + 2552) = 0;
+            sp->pax_9f8 = 0;
         }
     }
-    o[2556] = 0;
+    sp->field_9fc = 0;
 }
 }  // namespace n00195fb8
 
@@ -577,7 +579,7 @@ s32 YS__UNITSCRIPT__Start(u32 a) {
     e->f4 = v;
     func_0016cce8(v, 2, 0, 0, 0);
     func_0016cbc8(v, 3, 0, 0);
-    *(u32*)(v + 36) = func_0016cb88(v, 4);
+    ((YsVm*)v)->field_24 = func_0016cb88(v, 4);
     e->f0 = 0;
     return i;
 }
@@ -631,7 +633,7 @@ void YS__UNITSCRIPT__Init(void) asm("YS__UNITSCRIPT__Init");
 void YS__UNITSCRIPT__Init(void) {
     for (s32 i = 0; i < 8; i++) D_00350338[i].b = 0;
     u8* t = (u8*)func_00102c18(1, 14002, (void*)YS__UNITSCRIPT__ExecTask);
-    *(void**)(t + 48) = (void*)YS__UNITSCRIPT__Finalizer;
+    ((EvTask*)t)->finalizer = (void*)YS__UNITSCRIPT__Finalizer;
 }
 }  // namespace n00196a40
 

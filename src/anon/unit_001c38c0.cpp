@@ -11,6 +11,7 @@
 #include "../harata/libdk/sprite.hpp"
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "./unit_001c38c0_structs.hpp"
 
 // ---- 001c38c0 from src/anon/batch_w66.cpp
 namespace n001c38c0 {
@@ -19,11 +20,11 @@ void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
 void YS__ACTION_AIRSLIDE__control(u32, u8* p) asm("YS__ACTION_AIRSLIDE__control");
 void YS__ACTION_AIRSLIDE__control(u32, u8* p) {
-    if (0.0f < *(f32*)(p + 244)) {
-        if (*(u32*)(p + 268) & 4) *(f32*)(p + 244) -= dk_vsync_func_frame_time;
-        else *(f32*)(p + 244) = 0.0f;
-        if (*(f32*)(p + 244) <= 0.0f) {
-            *(f32*)(p + 240) = *(f32*)(p + 248);
+    if (0.0f < YS_PLAYER(p)->field_f4) {
+        if (YS_PLAYER(p)->flags_10c & 4) YS_PLAYER(p)->field_f4 -= dk_vsync_func_frame_time;
+        else YS_PLAYER(p)->field_f4 = 0.0f;
+        if (YS_PLAYER(p)->field_f4 <= 0.0f) {
+            YS_PLAYER(p)->field_f0 = YS_PLAYER(p)->field_f8;
             YS__MOTION__start_2(p + 320, 204, 0.0f, 0.0f);
             func_0017f5e0(p + 320, 4, 0, 8.0f, 0.0f);
         }
@@ -84,7 +85,7 @@ void func_0017f540(u8*, u32, f32, f32) asm("func_0017f540");
 void YS__ACTION_GLIDEHOVER___control(u8*, u8*) asm("YS__ACTION_GLIDEHOVER___control");
 void YS__ACTION_GLIDEHOVER__control(u8* a, u8* b) asm("YS__ACTION_GLIDEHOVER__control");
 void YS__ACTION_GLIDEHOVER__control(u8* a, u8* b) {
-    if (0.0f < *(f32*)(b + 28)) {
+    if (0.0f < YS_PLAYER(b)->field_10[3]) {
         func_0016bd60(b, 18);
         return;
     }
@@ -149,8 +150,8 @@ void YS__ACTION_GLIDE__start(void* a0, u8* a1) asm("_Z23YS__ACTION_GLIDE__startP
 void YS__ACTION_GLIDE__start(void* a0, u8* a1) {
     u8* s0 = a1;
     YS__ACTION_JUMP__start(a0);
-    u8* t7 = *(u8**)(s0 + 240);
-    *(f32*)(s0 + 284) = *(f32*)(t7 + 60);
+    u8* t7 = YS_PLAYER(s0)->field_f0_ptr;
+    YS_PLAYER(s0)->field_11c = ((YsGlideEntry*)t7)->field_3c;
 }
 }  // namespace n001c3ca8
 
@@ -159,7 +160,7 @@ namespace n001c3cd8 {
 void YS__ACTION_JUMP__end(u8*, u8*) asm("YS__ACTION_JUMP__end");
 void YS__ACTION_GLIDE__end(u8* a, u8* b) asm("YS__ACTION_GLIDE__end");
 void YS__ACTION_GLIDE__end(u8* a, u8* b) {
-    *(f32*)(b + 0x11c) = *(f32*)(*(u8**)(b + 0x12c) + 12);
+    YS_PLAYER(b)->field_11c = ((YsPlayerParamRec*)YS_PLAYER(b)->field_12c)->field_c;
     YS__ACTION_JUMP__end(a, b);
 }
 }  // namespace n001c3cd8

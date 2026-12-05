@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_00250fb8_structs.hpp"
 
 // Game file 0x2f12b0-0x2f17e0: a timed turn of an object towards an angle, a random effect
 // position around the camera, a fade progress helper and the task that watches a pad flag.
@@ -71,16 +72,6 @@ s32 dk__Turn__exec(void* ov) {
     return 1;
 }
 
-void func_002f1460(u32* a0, u32 a1, f32 f12, f32 f13, f32 f14, f32 f15) {
-    a0[3] = a1;
-    a0[5] = 0;
-    *(f32*)((u8*)a0 + 0) = f12;
-    *(f32*)((u8*)a0 + 4) = f13;
-    *(f32*)((u8*)a0 + 8) = f14;
-    *(f32*)((u8*)a0 + 16) = f15;
-}
-
-// --- 002f1480: put the effect at a random offset (scaled box) around the camera
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct QV {
     f32 x, y, z, w;
@@ -101,7 +92,29 @@ struct QM {
         return o;
     }
 } __attribute__((aligned(16)));
-struct Obj { f32 sx, sy, sz, pad; f32 f10, f14, p18, p1c; QV pos; };
+// dk::Shake: random camera shake inside a box (sx, sy, sz) for `duration` seconds.
+struct Obj {
+    f32 sx, sy, sz;     // 0x00 box size
+    s32 mode;           // 0x0c fade mode (dk__Shake__exec)
+    f32 duration;       // 0x10
+    f32 elapsed;        // 0x14
+    f32 p18, p1c;
+    QV pos;             // 0x20 last camera position
+};
+typedef char check_Obj_mode[((u32)&((Obj*)0)->mode == 0xc) ? 1 : -1];
+typedef char check_Obj_elapsed[((u32)&((Obj*)0)->elapsed == 0x14) ? 1 : -1];
+typedef char check_Obj_pos[((u32)&((Obj*)0)->pos == 0x20) ? 1 : -1];
+
+void func_002f1460(u32* a0, u32 a1, f32 f12, f32 f13, f32 f14, f32 f15) {
+    ((Obj*)a0)->mode = a1;
+    *(u32*)&((Obj*)a0)->elapsed = 0;
+    ((Obj*)a0)->sx = f12;
+    ((Obj*)a0)->sy = f13;
+    ((Obj*)a0)->sz = f14;
+    ((Obj*)a0)->duration = f15;
+}
+
+// --- 002f1480: put the effect at a random offset (scaled box) around the camera
 s32 dk__Shake__calc(void* ov, f32 s)
 {
     Obj* o = (Obj*)ov;
@@ -128,8 +141,8 @@ s32 dk__Shake__calc(void* ov, f32 s)
     v = m * v;
     o->pos = c + v;
     func_00107330(cam, o->pos.x, o->pos.y, o->pos.z);
-    o->f14 += dk_vsync_func_frame_time;
-    if (o->f10 <= o->f14) return 0;
+    o->elapsed += dk_vsync_func_frame_time;
+    if (o->duration <= o->elapsed) return 0;
     return 1;
 }
 
@@ -139,20 +152,20 @@ struct NoTail81 { ~NoTail81() {} };
 void dk__Shake__exec(u8* o) {
     NoTail81 nt;
     f32 r = 0.0f;
-    switch (*(s32*)(o + 12)) {
+    switch (((Obj*)o)->mode) {
     case 0:
         r = 1.0f;
         break;
     case 1:
-        r = *(f32*)(o + 20) / *(f32*)(o + 16);
+        r = ((Obj*)o)->elapsed / ((Obj*)o)->duration;
         if (0.5f < r) r = (1.0f - r) + (1.0f - r);
         else r = r + r;
         break;
     case 2:
-        r = *(f32*)(o + 20) / *(f32*)(o + 16);
+        r = ((Obj*)o)->elapsed / ((Obj*)o)->duration;
         break;
     case 3:
-        r = 1.0f - *(f32*)(o + 20) / *(f32*)(o + 16);
+        r = 1.0f - ((Obj*)o)->elapsed / ((Obj*)o)->duration;
         break;
     }
     dk__Shake__calc(o, r);
@@ -162,12 +175,12 @@ void dk__Shake__exec(u8* o) {
 void func_002f1758(void* t) {
     func_00102448(t, 1);
     for (;;) {
-        if (*(u64*)(func_00167f18(0) + 8) & 2) MENU__pauseExit();
+        if (((U250Pad*)func_00167f18(0))->trig & 2) MENU__pauseExit();
         func_00102448(t, 0);
     }
 }
 
 // --- 002f17a8: start that task (2000, 4 KB stack).
 void func_002f17a8(void) {
-    TASK_MANAGER__create_thread(*(u32*)(func_00103eb0() + 4), 0, 2000, func_002f1758, 0x1000);
+    TASK_MANAGER__create_thread(((U250TaskInfo*)func_00103eb0())->field_4, 0, 2000, func_002f1758, 0x1000);
 }

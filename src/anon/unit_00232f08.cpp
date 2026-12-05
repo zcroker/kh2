@@ -14,6 +14,7 @@
 #include "../tozawa/help_gra.hpp"
 #include "../sasa/event.hpp"
 #include "../tozawa/menu_sound.hpp"
+#include "./unit_00232f08_structs.hpp"
 
 // 00232f08 (was src/anon/match_00232f08_mam.cpp)
 namespace n00232f08 {
@@ -221,11 +222,11 @@ void sa__EVENT__set_seq_blend_motion(Sn18* p)
         h = event_motion_wk_find(p->kind);
     }
     u8* s = sa__EVENT__get_read_wk_by_name_sub(sa__EVENT__getSkeltonName(e->res), 1, p->arg);
-    *(s32*)(func_00102c18(1, 0xa7ee, event_free_read_wk_task) + 4) = p->kind;
-    if (!s[8]) *(u8**)(func_00102c18(1, 0xa7f3, sa__EVENT__setDeleteMarkTask) + 4) = s;
+    *(s32*)&((EvTask*)func_00102c18(1, 0xa7ee, event_free_read_wk_task))->field_4 = p->kind;
+    if (!((EvReadWk*)s)->field_8) *(u8**)&((EvTask*)func_00102c18(1, 0xa7f3, sa__EVENT__setDeleteMarkTask))->field_4 = s;
     u8* o = e->obj;
     YS__OBJ__is_valid(o);  // list_contains_ptr
-    func_0017f430(o + 320, *(u32*)(s + 20), (f32)p->sx * 2.0f, (f32)p->sy * 2.0f);
+    func_0017f430(o + 320, ((EvReadWk*)s)->field_14, (f32)p->sx * 2.0f, (f32)p->sy * 2.0f);
     event_motion_wk_setup(h, p, e, s);
 }
 }  // namespace n002332a8
@@ -241,8 +242,8 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 /*TARGET 00233410*/
 void sa__EVENT__set_seq_save_point(u8* p) asm("sa__EVENT__set_seq_save_point");
 void sa__EVENT__set_seq_save_point(u8* p) {
-    if (sa__EVENT__checkStart(*(u16*)(p + 4))) return;
-    u32* e = func_00227d10(*(s16*)(p + 6));
+    if (sa__EVENT__checkStart(((EvCmdH*)p)->start)) return;
+    u32* e = func_00227d10(((EvCmdH*)p)->field_6);
     if (e[2]) return;
     u128 v;
     asm volatile("sqc2 $vf0, 0(%0)" : : "r"(&v) : "memory");
@@ -267,20 +268,20 @@ typedef void (*VF233490)(u8*, V4*, u32);
 /*TARGET 00233490*/
 void sa__EVENT__set_seq_mob(u8* p) asm("sa__EVENT__set_seq_mob");
 void sa__EVENT__set_seq_mob(u8* p) {
-    if (sa__EVENT__checkStart(*(u16*)(p + 4))) return;
-    u8* o = func_00227d10(*(s16*)(p + 6));
-    if (*(u32*)(o + 8)) return;
+    if (sa__EVENT__checkStart(((EvCmdH*)p)->start)) return;
+    u8* o = func_00227d10(((EvCmdH*)p)->field_6);
+    if (((EvObjEnt*)o)->obj) return;
     V4 a, b;
     a.x = func_00227c78(p + 8);
     a.y = func_00227c78(p + 12);
     a.z = func_00227c78(p + 16);
-    *(u32*)(o + 8) = YS__OBJENTRY__Appear(*(u32*)o | 0x40000000, &a, func_00227c78(p + 36) * 0.017453292f);
+    ((EvObjEnt*)o)->obj = (u8*)YS__OBJENTRY__Appear(((EvObjEnt*)o)->res | 0x40000000, &a, func_00227c78(p + 36) * 0.017453292f);
     b.x = func_00227c78(p + 24);
     b.y = func_00227c78(p + 28);
     b.z = func_00227c78(p + 32);
     u32 r = func_00227ca8(p + 20);
-    u8* q = *(u8**)(o + 8);
-    (*(VF233490*)(*(u8**)q + 88))(q, &b, r);
+    u8* q = ((EvObjEnt*)o)->obj;
+    ((VF233490*)((EvVObj*)q)->vtbl)[22](q, &b, r);
 }
 }  // namespace n00233490
 

@@ -17,6 +17,7 @@
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
 #include "../yasui/libys/npc.hpp"
+#include "unit_00188848_structs.hpp"
 
 // Globals reached by address (symbols for the shiftable build).
 extern u16 SR_0032fb1a asm("D_0032fb1a");
@@ -26,23 +27,24 @@ namespace n00188848 {
 void kn__FriendSaveRam__FriendSaveRam(u8*) asm("kn__FriendSaveRam__FriendSaveRam");
 void func_00188848(u8* p) asm("func_00188848");
 void func_00188848(u8* p) {
-    p[4] = 100;
-    p[5] = 100;
-    p[6] = 100;
-    p[7] = 100;
-    p[9] = 0;
-    p[10] = 0;
-    p[11] = 0;
-    p[12] = 0;
-    p[13] = 0;
-    p[14] = 0;
-    p[15] = 1;
-    p[16] = 1;
-    p[17] = 1;
-    p[18] = 0;
-    u16* h = (u16*)(p + 84);
+    YsPartRam* r = (YsPartRam*)p;
+    r->field_4[0] = 100;
+    r->field_4[1] = 100;
+    r->field_4[2] = 100;
+    r->field_4[3] = 100;
+    r->field_9[0] = 0;
+    r->field_9[1] = 0;
+    r->field_9[2] = 0;
+    r->field_9[3] = 0;
+    r->field_9[4] = 0;
+    r->field_9[5] = 0;
+    r->level = 1;
+    r->field_10 = 1;
+    r->field_11 = 1;
+    r->count_12 = 0;
+    u16* h = r->ability;
     for (s32 i = 79; i != -1; i--) *h++ = 0;
-    kn__FriendSaveRam__FriendSaveRam(p + 244);
+    kn__FriendSaveRam__FriendSaveRam(r->friend_saveram);
 }
 }  // namespace n00188848
 
@@ -51,23 +53,24 @@ namespace n001888c8 {
 void kn__FriendSaveRam__FriendSaveRam(u8*) asm("kn__FriendSaveRam__FriendSaveRam");
 void YS__PARTRAM__PARTRAM(u8* p) asm("YS__PARTRAM__PARTRAM");
 void YS__PARTRAM__PARTRAM(u8* p) {
-    p[4] = 100;
-    p[5] = 100;
-    p[6] = 100;
-    p[7] = 100;
-    p[9] = 0;
-    p[10] = 0;
-    p[11] = 0;
-    p[12] = 0;
-    p[13] = 0;
-    p[14] = 0;
-    p[15] = 1;
-    p[16] = 1;
-    p[17] = 1;
-    p[18] = 0;
-    u16* h = (u16*)(p + 84);
+    YsPartRam* r = (YsPartRam*)p;
+    r->field_4[0] = 100;
+    r->field_4[1] = 100;
+    r->field_4[2] = 100;
+    r->field_4[3] = 100;
+    r->field_9[0] = 0;
+    r->field_9[1] = 0;
+    r->field_9[2] = 0;
+    r->field_9[3] = 0;
+    r->field_9[4] = 0;
+    r->field_9[5] = 0;
+    r->level = 1;
+    r->field_10 = 1;
+    r->field_11 = 1;
+    r->count_12 = 0;
+    u16* h = r->ability;
     for (s32 i = 79; i != -1; i--) *h++ = 0;
-    kn__FriendSaveRam__FriendSaveRam(p + 244);
+    kn__FriendSaveRam__FriendSaveRam(r->friend_saveram);
 }
 }  // namespace n001888c8
 
@@ -135,11 +138,11 @@ void YS__PARTRAM__recharge(S188* p) asm("YS__PARTRAM__recharge");
 void YS__PARTRAM__recharge(S188* p) {
     s32 i;
     for (i = 0; i < p->n; i++) {
-        u16* e = (u16*)((u8*)p + i * 2);
-        if (e[34] && !e[26]) {
-            if (func_001a3570(e[34]) <= 0) continue;
-            YS__ITEM__ReduceBackyard(e[34], 1);
-            e[26] = e[34];
+        YsPartRam* r = (YsPartRam*)p;
+        if (r->item_44[i] && !r->item_34[i]) {
+            if (func_001a3570(r->item_44[i]) <= 0) continue;
+            YS__ITEM__ReduceBackyard(r->item_44[i], 1);
+            r->item_34[i] = r->item_44[i];
         }
     }
 }
@@ -150,7 +153,7 @@ namespace n00188b68 {
 struct AbilitySlot { u16 id : 15; u16 on : 1; };
 void partram_add_ability(u8* self, s32 id, u8 on) asm("_ZN2YS7PARTRAM11add_abilityEib");
 void partram_add_ability(u8* self, s32 id, u8 on) {
-    AbilitySlot* a = (AbilitySlot*)(self + 80);
+    AbilitySlot* a = (AbilitySlot*)((YsPartRam*)self)->field_50;
     for (s32 i = 0; i < 80; i++) {
         if (a[i + 2].id == 0) {
             AbilitySlot x;
@@ -169,7 +172,7 @@ u32* YS__LEVELUP__Get(u32, u32) asm("YS__LEVELUP__Get");
 extern u32 D_0032f210 asm("D_0032f210");
 s32 YS__PARTRAM__get_next_exp(u8* p, u32 a) asm("YS__PARTRAM__get_next_exp");
 s32 YS__PARTRAM__get_next_exp(u8* p, u32 a) {
-    u8 n = p[15];
+    u8 n = ((YsPartRam*)p)->level;
     if (n >= 99) return 0;
     return *YS__LEVELUP__Get(a, n) - D_0032f210;
 }
@@ -218,41 +221,31 @@ inline E::E() { for (s32 i = 0; i < 4; i++) x[i] = 0; }
 void YS__SAVERAM_BATTLE__SAVERAM_BATTLE(u8* p) asm("YS__SAVERAM_BATTLE__SAVERAM_BATTLE");
 void YS__SAVERAM_BATTLE__SAVERAM_BATTLE(u8* p)
 {
-    new (p) A276[13];
-    new (p + 3588) A56[10];
-    p[4148] = 0;
-    p[4149] = 0;
-    p[4150] = 1;
-    p[4152] = 100;
-    p[4153] = 3;
-    p[4154] = 3;
-    new (p + 4164) A4[19];
-    for (s32 i = 0; i < 8; i++) ((u32*)(p + 4560))[i] = 0;
-    *(u32*)(p + 4592) = 0;
-    for (s32 i = 0; i < 8; i++) ((u32*)(p + 4628))[i] = 0;
-    for (s32 i = 0; i < 8; i++) ((u32*)(p + 4660))[i] = 0;
-    *(u32*)(p + 4692) = 0;
-    for (s32 i = 0; i < 10; i++) ((u32*)(p + 6296))[i] = 0;
-    new (p + 6340) E;
-    YS__BATTLE_REPORT__BATTLE_REPORT(p + 6878);
-    *(s16*)(p + 6906) = 0;
-    for (s32 i = 0; i < 4; i++) ((s16*)(p + 4616))[i] = 0;
+    Obj18* o = (Obj18*)p;
+    new (o->a) A276[13];
+    new (o->b) A56[10];
+    o->c4148 = 0;
+    o->c4149 = 0;
+    o->c4150 = 1;
+    o->c4152 = 100;
+    o->c4153 = 3;
+    o->c4154 = 3;
+    new (o->c) A4[19];
+    for (s32 i = 0; i < 8; i++) o->w4560[i] = 0;
+    o->w4592 = 0;
+    for (s32 i = 0; i < 8; i++) o->w4628[i] = 0;
+    for (s32 i = 0; i < 8; i++) o->w4660[i] = 0;
+    o->w4692 = 0;
+    for (s32 i = 0; i < 10; i++) o->w6296[i] = 0;
+    new (o->d) E;
+    YS__BATTLE_REPORT__BATTLE_REPORT(o->sub6878);
+    o->h6906 = 0;
+    for (s32 i = 0; i < 4; i++) o->h4616[i] = 0;
 }
 }  // namespace n00188c30
 
 // ---- 00188e08 from src/anon/batch_w111.cpp
 namespace n00188e08 {
-struct E18a { u8 b[276]; };
-struct E18b { u8 b[56]; };
-struct E18c { u8 b[4]; };
-struct E18d { u8 on; u8 pad[3]; s32 v; };
-struct Obj18 {
-    E18a a[13]; u8 pad0[0]; E18b b[10]; u8 pad1[0];
-    u8 c4148, c4149, c4150, c4151, c4152, c4153, c4154; u8 pad2[9];
-    E18c c[19]; u8 pad3[320]; s32 w4560[8]; s32 w4592; u8 pad4[20]; s16 h4616[4]; u8 pad5[4];
-    s32 w4628[8]; s32 w4660[8]; s32 w4692; u8 pad6[1600]; s32 w6296[10]; u8 pad7[4];
-    E18d d[64]; u8 sub6852[26]; u8 sub6878[28]; s16 h6906;
-};
 void YS__PARTRAM__PARTRAM(E18a*) asm("YS__PARTRAM__PARTRAM");
 void YS__FORMRAM__FORMRAM(E18b*) asm("YS__FORMRAM__FORMRAM");
 void YS__MEMBER__MEMBER(E18c*) asm("YS__MEMBER__MEMBER");
@@ -460,6 +453,7 @@ u32 YS__SAVERAM_BATTLE__get_formram(u32 a0, u32 a1, u32, u32) {
 namespace n00189228 {
 void YS__SAVERAM_BATTLE__inc_rccount(u8* p, u32 i) asm("YS__SAVERAM_BATTLE__inc_rccount");
 void YS__SAVERAM_BATTLE__inc_rccount(u8* p, u32 i) {
+    // Obj18::rccount[i] (0x1458); a field access folds the two adds and no longer matches.
     u8* q = (u8*)(i * 2) + (u32)p;
     q += 0x1450;
     if (*(u16*)(q + 8) < 999) *(u16*)(q + 8) += 1;
@@ -473,17 +467,16 @@ void YS__ANMATR__Reset(u32 a0) asm("_Z17YS__ANMATR__Resetj");
 void YS__ANMATR__Reset(u32 a0) {
     u32 s0 = a0;
     func_001805e8(a0);
-    u32 t = *(u32*)(s0 + 8);
-    YS__COLLISION_FLAG__clear(t + 1140);
-    t = *(u32*)(s0 + 8);
-    RECOM_FLAG_clear_0019f578(t + 948);
-    u32 t6 = *(u32*)(s0 + 8);
-    *(u8*)(s0 + 248) = 0;
-    u32 t7 = *(u32*)(t6 + 1416);
+    YsAnmatr* m = (YsAnmatr*)s0;
+    YS__COLLISION_FLAG__clear((u32)m->obj->collision_flag_474);
+    RECOM_FLAG_clear_0019f578((u32)m->obj->recom_flag_3b4);
+    YsAnmObj* t6 = m->obj;
+    m->field_f8 = 0;
+    u32 t7 = t6->flags_588;
     if ((t7 & 2) != 0) {
-        u32 t5 = t6 + 2748;
-        *(u32*)(t5 + 4) = 0;
-        *(u32*)(t5 + 8) = 0;
+        u32* t5 = t6->field_abc;
+        t5[1] = 0;
+        t5[2] = 0;
     }
 }
 }  // namespace n00189258
@@ -674,25 +667,25 @@ void vibration_create_by_key(u16) asm("vibration_create_by_key");
 void YS__PLAYER__ability_airslide_sub(u8*, u8*) asm("YS__PLAYER__ability_airslide_sub");
 s32 YS__OBJ__is_jump(u8*) asm("YS__OBJ__is_jump");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
-#define W(o, n) (*(u32*)((o) + (n)))
-#define F(o, n) (*(f32*)((o) + (n)))
-static inline u32 F1416(u8* o) { return W(o, 1416) & 1; }
+#define ANM(o) ((YsAnmObj*)(o))
+static inline u32 F1416(u8* o) { return ANM(o)->flags_588 & 1; }
 static inline bool Flag1416b0(u8* o) { return (u8)F1416(o); }
-static inline s32 Id(u8* p) { return p ? *(s16*)(p + 2) : -1; }
+struct AnmIdRec { u16 pad0; s16 id; };  // record at YsAnmObj::field_9b4
+static inline s32 Id(u8* p) { return p ? ((AnmIdRec*)p)->id : -1; }
 static inline bool Busy2(u8* o) {
     bool r = 0;
-    if ((W(*(u8**)(o + 12), 8) & 2) || (W(o, 352) & 0x40)) r = 1;
+    if ((ANM(o)->field_c->flags_8 & 2) || (ANM(o)->flags_160 & 0x40)) r = 1;
     return r;
 }
 static inline bool ShouldTurn(u8* o) { bool r = 0; if (YS__OBJ__is_jump(o) || Busy2(o)) r = 1; return r; }
-static inline bool Ge(u8* o) { return F(o, 2800) >= F(o, 2804); }
+static inline bool Ge(u8* o) { return ANM(o)->field_af0 >= ANM(o)->field_af4; }
 void func_00189740(Cmd* cmd, Ctx* ctx) asm("func_00189740");
 void func_00189740(Cmd* cmd, Ctx* ctx)
 {
     u8* obj = ctx->obj;
     switch (cmd->op) {
     case 0:
-        switch (obj[1300]) {
+        switch (ANM(obj)->field_514) {
         case 1: func_0016bd60(obj, 1); break;
         case 2: func_0016bd60(obj, 9); break;
         case 3: func_0016bd60(obj, 11); break;
@@ -703,7 +696,7 @@ void func_00189740(Cmd* cmd, Ctx* ctx)
         case 8: func_0016bd60(obj, 49); break;
         case 9: func_0016bd60(obj, 63); break;
         }
-        obj[1300] = 0;
+        ANM(obj)->field_514 = 0;
         break;
     case 1: YS__ANMATR__TriggerEffect(ctx, cmd); break;
     case 2: YS__OBJ__footstep(obj, cmd->a); break;
@@ -716,13 +709,13 @@ void func_00189740(Cmd* cmd, Ctx* ctx)
         m.o = obj;
         m.a = cmd->a;
         m.b = cmd->b;
-        if (W(obj, 1156)) func_0016cce8(W(obj, 1156), 17, &m, 3, 0);
+        if (ANM(obj)->field_484) func_0016cce8(ANM(obj)->field_484, 17, &m, 3, 0);
         func_001b5970(&m, 3);
         break;
     }
     case 8:
         if (Flag1416b0(obj)) {
-            if (cmd->argc < 4 || cmd->d == 0 || cmd->a == Id(*(u8**)(obj + 2484)))
+            if (cmd->argc < 4 || cmd->d == 0 || cmd->a == Id(ANM(obj)->field_9b4))
                 YS__MOTION__play_se(ctx, cmd->a * 1000 + cmd->b);
         }
         break;
@@ -739,24 +732,24 @@ void func_00189740(Cmd* cmd, Ctx* ctx)
         }
         break;
     case 15:
-        if (W(obj, 1416) & 2) {
+        if (ANM(obj)->flags_588 & 2) {
             if (YS__BTLOBJ__turn_to_target(obj, cmd->a * 0.017453292f)) ctx->f28 |= 8;
         }
         break;
-    case 16: F(obj, 2480) = cmd->a; break;
+    case 16: ANM(obj)->field_9b0 = cmd->a; break;
     case 17:
         if (cmd->argc != 0) { s32 x = ctx->x14; if (x != cmd->a) break; }
-        if (W(obj, 2856)) YS__MAGIC__shot(W(obj, 2856));
+        if (ANM(obj)->field_b28) YS__MAGIC__shot(ANM(obj)->field_b28);
         break;
     case 19: YS__OBJ__footprint(obj, cmd->a); break;
     case 21:
-        if (W(obj, 1416) & 2) {
+        if (ANM(obj)->flags_588 & 2) {
             if (YS__BTLOBJ__turn_to_lockon(obj, cmd->a * 0.017453292f)) ctx->f28 |= 8;
         }
         break;
-    case 22: if (W(obj, 1416) & 4) YS__PARTY__leave_weapon(obj); break;
-    case 23: { f32 v = cmd->a; if (!(W(obj, 2040) & 0x10)) YS__FADE__start(obj + 2092, 1.0f, 0.0f, v); break; }
-    case 24: { f32 v = cmd->a; if (!(W(obj, 2040) & 0x10)) YS__FADE__start(obj + 2092, 0.0f, 1.0f, v); break; }
+    case 22: if (ANM(obj)->flags_588 & 4) YS__PARTY__leave_weapon(obj); break;
+    case 23: { f32 v = cmd->a; if (!(ANM(obj)->flags_7f8 & 0x10)) YS__FADE__start(ANM(obj)->fade_82c, 1.0f, 0.0f, v); break; }
+    case 24: { f32 v = cmd->a; if (!(ANM(obj)->flags_7f8 & 0x10)) YS__FADE__start(ANM(obj)->fade_82c, 0.0f, 1.0f, v); break; }
     case 25:
         if (Flag1416b0(obj)) {
             void** vt = *(void***)obj;
@@ -765,19 +758,18 @@ void func_00189740(Cmd* cmd, Ctx* ctx)
         break;
     case 26: YS__OBJ__set_parts_color(obj, 1 << cmd->a, 0x808080, cmd->b); break;
     case 27: func_00194610(obj, 1 << cmd->a, cmd->b); break;
-    case 28: if (W(obj, 1416) & 0x10) { if (Ge(obj)) func_00188120(obj + 768, "revenge"); } break;
-    case 29: if (W(obj, 1416) & 4) func_001775a8(obj); break;
+    case 28: if (ANM(obj)->flags_588 & 0x10) { if (Ge(obj)) func_00188120(ANM(obj)->field_300, "revenge"); } break;
+    case 29: if (ANM(obj)->flags_588 & 4) func_001775a8(obj); break;
     case 30: { u16 b = 0; if (cmd->argc >= 2) b = cmd->b; YS__LIMIT__PlayVoice(cmd->a, b, obj); break; }
     case 31: vibration_create_by_key(cmd->a); break;
-    case 34: if (W(*(u8**)(obj + 2884), 8) & 4) YS__PLAYER__ability_airslide_sub(obj, obj + 1360); break;
+    case 34: if (ANM(obj)->command->flags_8 & 4) YS__PLAYER__ability_airslide_sub(obj, ANM(obj)->field_550); break;
     case 35: {
-        if (ShouldTurn(obj)) YS__MOTION__start_2(obj + 320, 4, 16.0f, 0.0f);
+        if (ShouldTurn(obj)) YS__MOTION__start_2(ANM(obj)->motion_140, 4, 16.0f, 0.0f);
         break;
     }
     }
 }
-#undef W
-#undef F
+#undef ANM
 }  // namespace n00189740
 
 // ---- 00189d18 from src/anon/tiny_auto80_solver.cpp

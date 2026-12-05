@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_002c44b8.h"
 // Linked unit 0x2c44b8-0x2c4ca8: dk::WM_LANDING list page builder (C, -fno-strict-aliasing).
 // Moved here as is from src/anon/batch_w3796b_nsa.c.
 // C, not C++ (C++ adds an extra andi 0xff on the flags & 1 test), built with
@@ -93,7 +94,7 @@ struct P44b8 {
     u8 pad11860[12];
     u8 pg[24];
     u8 pgb[412];
-    u8 pad12308[52];
+    u8 scroll[52];     // 12308 Tz::ScrollBar
     void* lst;
     s32 pages;
     s32 shown;
@@ -183,15 +184,15 @@ void dk__WM_LANDING__createSelect(P44b8* p)
                 u8* o = e2->obj;
                 YI__IMAGE__Init(o, p->ents[sel].has);
                 YI__IMAGE__InitLoadImage(o);
-                o[400] = 1;
+                ((YiImage44b8*)o)->field_190 = 1;
                 u8* v = menuitem_alloc_from_pool(h, (s32)o, 11, -1, 0);
-                *(u8**)(v + 400) = box;
-                *(s32*)(v + 392) = 11;
+                ((DkSprite44b8*)v)->field_190 = box;
+                ((DkSprite44b8*)v)->field_188 = 11;
                 dk__Obj2D__DoubleSuicideOn(v);
-                if (*(s32*)(v + 400)) {
-                    *(s32*)(v + 396) = 0;
+                if (((DkSprite44b8*)v)->field_190) {
+                    ((DkSprite44b8*)v)->parent = 0;
                     dk__Obj2D__DoubleSuicideOn(v);
-                    if (*(s32*)(v + 396)) func_0031ac78(v, 0);
+                    if (((DkSprite44b8*)v)->parent) func_0031ac78(v, 0);
                 }
                 func_00139660(v);
                 func_00139688(v);
@@ -226,10 +227,10 @@ done:
     func_00138d60(pg, 30032, res, p->f13644, 94, func_00192048(19478), 0);
     func_001395e8(pg);
     func_001395f8(pg);
-    *(s32*)(pg + 432) = 2;
+    ((DkSpriteMsg44b8*)pg)->field_1b0 = 2;
     func_00139620(pg);
-    *(s32*)(pg + 424) = func_0023aa98(pgb) ? func_0023aa98(pgb) : 15;
-    Tz__ScrollBar__Create((u8*)p + 12308, 30034, res, p->f13644, D_003755f0, p->pages, p->shown, pg, 0);
+    ((DkSpriteMsg44b8*)pg)->field_1a8 = func_0023aa98(pgb) ? func_0023aa98(pgb) : 15;
+    Tz__ScrollBar__Create(p->scroll, 30034, res, p->f13644, D_003755f0, p->pages, p->shown, pg, 0);
     func_00138c10(pg, 1);
     D_0035f3d4 = 30036;
     if (p->shown == 0) return;
@@ -244,30 +245,30 @@ done:
         s32 kind = 52;
         u8* v = menuitem_alloc_from_pool(res, p->f13644, kind, -1, 0);
         p->slots[i] = v;
-        *(s32*)(v + 392) = kind;
-        *(u8**)(v + 396) = pg;
+        ((DkSprite44b8*)v)->field_188 = kind;
+        ((DkSprite44b8*)v)->parent = pg;
         dk__Obj2D__DoubleSuicideOn(v);
-        if (*(s32*)(v + 396)) {
-            *(s32*)(v + 400) = 0;
+        if (((DkSprite44b8*)v)->parent) {
+            ((DkSprite44b8*)v)->field_190 = 0;
             dk__Obj2D__DoubleSuicideOn(v);
-            if (*(s32*)(v + 400)) dk_sprite_set_parent(v, 0);
+            if (((DkSprite44b8*)v)->field_190) dk_sprite_set_parent(v, 0);
         }
         func_00139660(v);
         func_001395f8(v);
         func_00139620(v);
-        func_00138c68(v, 0, i * func_0023aa98(v + 24));
-        *(s32*)(v + 408) = landing_nth_entry_name(p->f8236, i);
-        *(void (**)(void))(v + 436) = dk__mitem_draw;
+        func_00138c68(v, 0, i * func_0023aa98(((DkSprite44b8*)v)->seq));
+        ((DkSpriteMsg44b8*)v)->text = landing_nth_entry_name(p->f8236, i);
+        ((DkMenuItem44b8*)v)->draw = dk__mitem_draw;
         Tz__Select__Set(lst, v, i, D_003755e0, D_003755e8);
         s32 tex = landing_nth_entry_flag(p->f8236, i) ? D_0037558c : D_00375590;
         u8* b = p->btns[i].pad;
         dk__Sprite__create(b, 30038, res, p->f13644, tex, 0);
-        *(u8**)(b + 396) = v;
+        ((DkSprite44b8*)b)->parent = v;
         dk__Obj2D__DoubleSuicideOn(b);
-        if (*(s32*)(b + 396)) {
-            *(s32*)(b + 400) = 0;
+        if (((DkSprite44b8*)b)->parent) {
+            ((DkSprite44b8*)b)->field_190 = 0;
             dk__Obj2D__DoubleSuicideOn(b);
-            if (*(s32*)(b + 400)) dk_sprite_set_parent(b, 0);
+            if (((DkSprite44b8*)b)->field_190) dk_sprite_set_parent(b, 0);
         }
         dk__Obj2D__DoubleSuicideOn(p->btns[i].pad);
     }

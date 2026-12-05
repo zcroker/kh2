@@ -150,4 +150,40 @@ MJ_CHECK(MgJumpGimObj, field_b14, 0xb14);
 MJ_CHECK(MgJumpGimObj, field_b18, 0xb18);
 MJ_CHECK(MgJumpGimObj, freeze_time, 0xbf4);
 
+// YS::OBJ prefix as reached through plain object pointers in unit_002de3c8.cpp (partial view).
+struct MgYsObj {
+    void** vtbl;            // 0x000
+    u8 pad_0x4[0xc];
+    f32 field_10[4];        // 0x010 vector; [3] is its length (speed)
+    u8 pad_0x20[0x120];
+    u8 motion[0x3d0];       // 0x140 YS::MOTION (size unknown)
+    void* clsn;             // 0x510 YS::OBJCLSN (calc_bounding_box)
+    u8 pad_0x514[0x74];
+    u32 flags_588;          // 0x588
+    u8 pad_0x58c[0x530];
+    u32 flags_abc;          // 0xabc
+};
+MJ_CHECK(MgYsObj, field_10, 0x10);
+MJ_CHECK(MgYsObj, motion, 0x140);
+MJ_CHECK(MgYsObj, clsn, 0x510);
+MJ_CHECK(MgYsObj, flags_588, 0x588);
+MJ_CHECK(MgYsObj, flags_abc, 0xabc);
+
+// Part of YS::MOTION read by func_002df0d8 (partial view).
+struct MgYsMotion {
+    u8 pad_0x0[0x14];
+    s32 field_14;           // 0x14 compared with the action's vtable slot 12 result
+    u8 pad_0x18[0x18];
+    f32 field_30;           // 0x30
+};
+MJ_CHECK(MgYsMotion, field_14, 0x14);
+MJ_CHECK(MgYsMotion, field_30, 0x30);
+
+// Entry returned by bar_find_nth.
+struct MgBarEnt {
+    u8 pad_0x0[8];
+    u32 field_8;            // 0x08
+};
+MJ_CHECK(MgBarEnt, field_8, 0x8);
+
 #endif

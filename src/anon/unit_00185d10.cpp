@@ -1,5 +1,6 @@
 #include "../common/types.h"
 #include "unit_00185d10_obj.h"
+#include "../harata/libdk/sprite.hpp"
 
 // yasui/libys battle objects (0x185d10-0x188550): assembled from the matched per-function
 // sources. Each source's declarations stay in their own namespace (srcN) and every external
@@ -471,7 +472,7 @@ void YS__BTLOBJ__exec_damage_small_spot(u8* a, u8* b) {
     if (!YS__MOTION__is_change(a + 320, D_0034edf8[i])) i ^= 1;
     YS__MOTION__start_2(a + 320, D_0034edf8[i], 0.0f, 0.0f);
     _ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE(a + 320, 0, 0, 0.0f, 0.0f);
-    *(u32*)(b + 24) |= 1;
+    ((YsDamageMsg*)b)->flags |= 1;
 }
 }
 
@@ -614,7 +615,7 @@ void YS__BTLOBJ___exec_damage_small_air(u8* a0, Vec* a1, u32 a2) {
     if (!YS__MOTION__is_change(a0, D_0036c970[i])) i ^= 1;
     YS__MOTION__start_2(a0, D_0036c970[i], 0.0f, 0.0f);
     _ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE(a0, a2, 0, 0.0f, 0.0f);
-    *(u32*)((u8*)a1 + 24) |= 1;
+    ((YsDamageMsg*)a1)->flags |= 1;
 }
 }
 
@@ -780,7 +781,7 @@ namespace src19 {
 void btlobj_exec_damage_tornado(void* a, u8* b) asm("btlobj_exec_damage_tornado");
 void btlobj_exec_damage_tornado(void* a, u8* b) {
     s32 v = btlobj_dir_opposes(a);
-    YS__BTLOBJ__tornado(a, *(u32*)(b + 28), v);
+    YS__BTLOBJ__tornado(a, ((YsDamageMsg*)b)->field_1c, v);
 }
 }
 
@@ -926,7 +927,7 @@ void YS__BTLOBJ__set_hitback(Ent* p, QWord* v, f32 k)
     }
     if (p->tgt) k += *(f32*)(p->tgt + 456);
     Normalize(&p->dir);
-    *(f32*)((u8*)p + 2780) = k * 0.1f;
+    YS_BTL(p)->hitback[3] = k * 0.1f;
 }
 }
 
@@ -1014,7 +1015,7 @@ void YS__BTLOBJ__exec_damage_hitback(u8* o, Q16* v, f32 s) {
     Q16 t;
     QCOPY(&t, v);
     VP* h = (VP*)YS_BTL(o)->ctl;
-    t.w = s * *(f32*)(ys_pref_player + 56);
+    t.w = s * ((YsPrefPlayer*)ys_pref_player)->field_38;
     t.y = 50.0f;
     (*(VFn3*)(h->vt + 8))(h, o, &t);
 }
@@ -1175,8 +1176,8 @@ void _ZN2YI8SEQUENCEC1Ev(u8*) asm("_ZN2YI8SEQUENCEC1Ev");
 
 static inline __attribute__((always_inline)) u8* w1825_mk() {
     u8* a = SYS->heap->vt->alloc(SYS->heap, 408, 0);
-    *(u8**)a = dk_sprite_vtable;
-    *(u32*)(a + 12) = 0;
+    ((dk::SpriteLayout*)a)->vt = (u32*)dk_sprite_vtable;
+    ((dk::SpriteLayout*)a)->flags = 0;
     _ZN2YI8SEQUENCEC1Ev(a + 24);
     return a;
 }
@@ -1531,7 +1532,7 @@ s32 YS__BTLOBJ___OVR_add_hp(u8* self, s32 n, s32 idx, u8 flag) {
             if (YS_BTL(self)->flags_7f8 & 4) {
                 n = YS__FRIEND__stun_recov(self, n);
             } else if (flag) {
-                (*(void (**)(u8*, s32, s32))(*(u8**)self + 84))(self, 20, 0);
+                ((void (**)(u8*, s32, s32))YS_BTL(self)->vt)[21](self, 20, 0);
             }
         }
     }
@@ -1572,7 +1573,7 @@ s32 YS__BTLOBJ__add_mp(u8* o, s32 n, u32 flag, u32) {
         ((VObjV81*)o)->vt[21](o, 20, 0);
         t = YS_BTL(o)->sheet;
     }
-    if (*(s32*)(t + 384) + n < 0) {
+    if (YS_SHEET(t)->field_180 + n < 0) {
         _ZN2YS5SHEET7mpdriveEf(o, 1.0f);
     } else {
         r = _ZN2YS5SHEET7_add_mpEi(t, n);
@@ -1816,7 +1817,7 @@ void w1752_ct0_00187b90(W1752C0* c) {
     if (c->p94) {
         u8* p = c->p90;
         u32 t = c->v88;
-        act_owner_vm_syscallback(c, *(u16*)(p + 10), &t, 1);
+        act_owner_vm_syscallback(c, ((YsActDesc*)p)->field_a, &t, 1);
         YS__VM__list_append(c->p94);
         c->p94 = 0;
         c->p90 = 0;
@@ -1990,7 +1991,7 @@ u32 func_00187e20(u32 a0) {
     u32 ret = 0;
     if (v == 0) {
         register u32 p asm("$14") = (u32)YS_ACT(a0)->owner;
-        u32 q = *(u32 *)(p + 4);
+        u32 q = (u32)((YsActOwner*)p)->obj;
         v = YS_BTL(q)->flags_160;
         u32 mask = 0x40000;
         v &= mask;
@@ -2268,7 +2269,7 @@ s32 act_owner_vm_syscallback(u8* o, void* a, void* b, void* c) asm("act_owner_vm
 s32 act_owner_vm_syscallback(u8* o, void* a, void* b, void* c) {
     void* w;
     u8* x = YS_ACT(o)->owner;
-    w = (void*)YS_BTL(*(u8**)(x + 4))->field_484;
+    w = (void*)YS_BTL(((YsActOwner*)x)->obj)->field_484;
     if (w) {
         if (a) { YS__VM__syscallback(w, a, b, c, 0); return 1; }
     }
@@ -2332,7 +2333,7 @@ void act_shout_list_add(void*, void*) asm("act_shout_list_add");
 // 188470
 namespace src53 {
 void ys_act_add_shout(void* a, void* b) asm("ys_act_add_shout");
-void ys_act_add_shout(void* a, void* b) { act_shout_list_add(b, *(void**)((u8*)a + 0x88)); }
+void ys_act_add_shout(void* a, void* b) { act_shout_list_add(b, (void*)YS_ACT(a)->owner); }
 }
 
 // ==== from src/anon/batch_w1670.cpp
@@ -2379,7 +2380,7 @@ void YS__ACT__listen(u8* a, u32* b)
     if (!r) return;
     D_01c60be0[0] = (u32)YS_ACT(a)->owner;
     D_01c60be0[1] = b[1];
-    act_owner_vm_syscallback(a, ((U188*)(r + 20))->h, D_01c60be0, 2);
+    act_owner_vm_syscallback(a, ((YsActTableEnt*)r)->field_14.h, D_01c60be0, 2);
 }
 }
 

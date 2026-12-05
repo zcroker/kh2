@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_002e9a00_structs.hpp"
 
 // Ts target searcher (0x2e99c8-0x2ea0f0, the gap fn 0x2e99c8 is the C2 twin of the init 0x2e9a00, plus the gap fn 0x2ea0f0 at the end): init, the "already locked" ring of recent targets, the
 // target filters, the nearest/farthest search and the nearest-hit-sphere search. Each function keeps
@@ -37,22 +38,22 @@ void Ts__TARGET_SEARCHER__init(T* p, u32 a1) {
 namespace n002e9a38 {
 u32 scan_records_by_pair(u32* a0, u32 a1, u32 a2) asm("scan_records_by_pair");
 u32 scan_records_by_pair(u32* a0, u32 a1, u32 a2) {
-    s32 t5 = (s32)a0[2];
+    s32 t5 = (s32)((TsTargetSearcher*)a0)->count;
     s32 t6 = 0;
     if (t5 <= 0) {
         goto L_fail;
     }
 L_loop:
-    if (a0[7] != a1) {
+    if (((TsTargetSearcher*)a0)->recs[0].obj != a1) {
         goto L_miss;
     }
-    if (a0[8] == a2) {
+    if (((TsTargetSearcher*)a0)->recs[0].key == a2) {
         return 1;
     }
 L_miss:
     t6 = t6 + 1;
     if (t6 < t5) {
-        a0 = (u32*)((u8*)a0 + 8);
+        a0 = (u32*)((u8*)a0 + sizeof(TsTargetRec));  // next ring entry
         goto L_loop;
     }
 L_fail:
@@ -83,9 +84,9 @@ s32 Ts__TARGET_SEARCHER__is_type(void* self, u8* o, s32 k) asm("Ts__TARGET_SEARC
 s32 Ts__TARGET_SEARCHER__is_type(void* self, u8* o, s32 k) {
     if (func_001c0cd8(o) && YS__OBJ__attach_parent_is_player(o)) return 0;
     switch (k) {
-    case 0: { u32 m = *(u32*)(o + 0x588) & 0x10; return m != 0; }
-    case 1: { u32 m = *(u32*)(o + 0x588) & 4; return m != 0; }
-    case 2: { u32 m = *(u32*)(o + 0x588) & 4; return m != 0; }
+    case 0: { u32 m = ((TsObj*)o)->flags_588 & 0x10; return m != 0; }
+    case 1: { u32 m = ((TsObj*)o)->flags_588 & 4; return m != 0; }
+    case 2: { u32 m = ((TsObj*)o)->flags_588 & 4; return m != 0; }
     }
     return 1;
 }
@@ -123,9 +124,9 @@ void Ts__TARGET_SEARCHER__add(u32 a0, u32 o, u32 k, u32) {
         return;
     }
     if (scan_records_by_pair(p, o, k)) return;
-    *(u32*)(p + p[4] * 8 + 28) = o;
-    *(u32*)(p + p[4] * 8 + 32) = k;
-    if (*(s32*)(p + 8) < *(s32*)p) *(s32*)(p + 8) += 1;
+    ((TsTargetSearcher*)p)->recs[((TsTargetSearcher*)p)->cur].obj = o;
+    ((TsTargetSearcher*)p)->recs[((TsTargetSearcher*)p)->cur].key = k;
+    if (((TsTargetSearcher*)p)->count < ((TsTargetSearcher*)p)->max) ((TsTargetSearcher*)p)->count += 1;
     Ts__TARGET_SEARCHER__ctor(p);
 }
 }  // namespace n002e9b58
@@ -135,7 +136,7 @@ namespace n002e9c58 {
 u8 YS__OBJ__can_lockon(void*) asm("YS__OBJ__can_lockon");
 u8 Ts__TARGET_SEARCHER__check_target(u8* a, u8* b) asm("Ts__TARGET_SEARCHER__check_target");
 u8 Ts__TARGET_SEARCHER__check_target(u8* a, u8* b) {
-    if (*(u32*)(a + 12) != 2 && !(*(u32*)(b + 1416) & 4)) return YS__OBJ__can_lockon(b);
+    if (((TsTargetSearcher*)a)->type != 2 && !(((TsObj*)b)->flags_588 & 4)) return YS__OBJ__can_lockon(b);
     return 1;
 }
 }  // namespace n002e9c58
@@ -161,14 +162,14 @@ extern "C" u32 func_00190878(...) asm("func_00190878");
 void func_002e9cb8(u8* a0, u32 a1, u32 a2) asm("_ZN2Ts15TARGET_SEARCHER7get_oldEPN2YS6TARGETEi");
 void func_002e9cb8(u8* a0, u32 a1, u32 a2) {
     u8* t4 = a0;
-    s32 t6 = (s32)(u32)a0[4];
-    s32 t5 = *(s32*)(a0 + 0);
+    s32 t6 = (s32)(u32)((TsTargetSearcher*)a0)->cur;
+    s32 t5 = ((TsTargetSearcher*)a0)->max;
     t6 = t6 - (s32)a2;
     t6 = t6 + t5;
     t6 = t6 - 1;
     s32 t7 = t6 % t5;
     t4 = t4 + ((u32)t7 << 3);
-    func_00190878(a1, *(u32*)(t4 + 28), *(u32*)(t4 + 32));
+    func_00190878(a1, ((TsTargetSearcher*)t4)->recs[0].obj, ((TsTargetSearcher*)t4)->recs[0].key);
 }
 }  // namespace n002e9cb8
 
@@ -242,15 +243,15 @@ void Ts__TARGET_SEARCHER__operator_call(S2e9d08* s, u32* res, V2e9d08* origin, V
     u8* o = 0;
     b.d = 0;
     func_00190128_2e9d08(res);
-    ((u8*)s)[5] = 0;
+    ((TsTargetSearcher*)s)->seen = 0;
     while ((o = YS__OBJ__Each(o)) != 0) {
         if (!Ts__TARGET_SEARCHER__is_type(s, o, s->fc)) continue;
-        if ((s->flags & 0x10000) && (*(u32*)(o + 0x108) & 0x8000)) continue;
+        if ((s->flags & 0x10000) && (((TsObj*)o)->flags_108 & 0x8000)) continue;
         if (!Ts__TARGET_SEARCHER__check_target(s, o)) continue;
         u8* e = 0;
         f32 k = 3.1415925f;
         while ((e = func_0016bba8(o, 3, e)) != 0) {
-            ((u8*)s)[5]++;
+            ((TsTargetSearcher*)s)->seen++;
             if (check && scan_records_by_pair(s, o, *e)) continue;
             func_0018a818_2e9d08(&b, o, e);
             d = Sub2e9d08(b.pos, *origin);
@@ -281,8 +282,8 @@ namespace n002e9fa8 {
 void Ts__TARGET_SEARCHER__reset(u32 a0, u32 a1, u32 a2, u32 a3) asm("Ts__TARGET_SEARCHER__reset");
 void Ts__TARGET_SEARCHER__reset(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
-    *(u32*)((u32)r4 + (s32)(8)) = 0u;
-    *(u8*)((u32)r4 + (s32)(4)) = (u8)0u;
+    ((TsTargetSearcher*)r4)->count = 0u;
+    ((TsTargetSearcher*)r4)->cur = (u8)0u;
 }
 }  // namespace n002e9fa8
 

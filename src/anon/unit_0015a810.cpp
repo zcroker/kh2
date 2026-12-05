@@ -11,6 +11,7 @@
 #include "./tiny_auto80_queue_structs.hpp"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
+#include "unit_0015a810_structs.hpp"
 #include <stdarg.h>
 
 // ---- 0x0015a810 (src/anon/batch_w12.cpp)
@@ -122,9 +123,9 @@ void func_001391c8(void*, u32, u32) asm("func_001391c8");
 void dk__BILLBOARD_BASE__create(u8* p, u32 a, u32 b, f32 f) asm("dk__BILLBOARD_BASE__create");
 void dk__BILLBOARD_BASE__create(u8* p, u32 a, u32 b, f32 f) {
     func_001391c8(p, 11000, 0);
-    *(u32*)(p + 24) = a;
-    *(f32*)(p + 28) = f;
-    *(u32*)(p + 32) = b;
+    ((DkBillboardBase*)p)->msg = a;
+    ((DkBillboardBase*)p)->timer = f;
+    ((DkBillboardBase*)p)->field_20 = b;
 }
 }  // namespace n0015aa98
 
@@ -139,15 +140,15 @@ void dk__BILLBOARD_BASE__update(u8* p) {
         ((VFn)(*(void***)p)[5])(p);
         return;
     }
-    if (*(f32*)(p + 28) <= 0.0f) ((VFn)(*(void***)p)[5])(p);
-    *(f32*)(p + 28) = *(f32*)(p + 28) - dk_vsync_frame_time;
+    if (((DkBillboardBase*)p)->timer <= 0.0f) ((VFn)(*(void***)p)[5])(p);
+    ((DkBillboardBase*)p)->timer = ((DkBillboardBase*)p)->timer - dk_vsync_frame_time;
 }
 }  // namespace n0015aaf8
 
 // ---- 0x0015ab70 (gap, written here)
 namespace n0015ab70 {
 void YS__MESSAGEDRAW__Draw(s32, u32, s32, s32, u32, s32, s32) asm("YS__MESSAGEDRAW__Draw");
-extern "C" void func_0015ab70(u8* o) { YS__MESSAGEDRAW__Draw(2, *(u32*)(o + 24), 256, 384, 0x80ffffff, 0, 4); }
+extern "C" void func_0015ab70(u8* o) { YS__MESSAGEDRAW__Draw(2, ((DkBillboardBase*)o)->msg, 256, 384, 0x80ffffff, 0, 4); }
 }
 
 // ---- 0x0015aba8 (src/anon/batch_w89.cpp)
@@ -161,7 +162,7 @@ s32 func_00241ed8(u8) asm("func_00241ed8");
 void dk__Sprite__create(u8*, u32, u32, s32, u32, u32) asm("dk__Sprite__create");
 void dk__BILLBOARD__DrawPlace(u8* o, u32 a1, u32 a2) asm("dk__BILLBOARD__DrawPlace");
 void dk__BILLBOARD__DrawPlace(u8* o, u32 a1, u32 a2) {
-    u8* s = o + 416;
+    u8* s = ((DkBillboardPlace*)o)->image;
     s32 skip = 0;
     s32 x = 0;
     YI__IMAGE__Init(s);
@@ -197,7 +198,7 @@ void to_236830(u8*) asm("to_236830");
 void dk__Sprite__draw(u8*) asm("dk__Sprite__draw");
 extern "C" void func_0015ace0(u8* o) {
     if (func_00139538(o)) return;
-    to_236830(o + 416);
+    to_236830(((DkBillboardPlace*)o)->image);
     dk__Sprite__draw(o);
 }
 }
@@ -210,7 +211,7 @@ void func_0015ad28(u32 a0) {
     if (func_00139538(s0) != 0) {
         return;
     }
-    YS__MESSAGEDRAW__Draw(2, *(u32*)(s0 + 24), 256, 192, 0x80ffffff, 0, 4);
+    YS__MESSAGEDRAW__Draw(2, ((DkBillboardBase*)s0)->msg, 256, 192, 0x80ffffff, 0, 4);
 }
 }  // namespace n0015ad28
 
@@ -227,9 +228,9 @@ void dk__BILLBOARD__DrawDisableReason(u32 a0, u32 a1, f32 a2) {
 
     s0 = func_0013a7e8(1);
     v0 = func_0013d7e0();
-    *(f32*)(s1 + 436) = f20;
+    ((DkBillboardDisableReason*)s1)->timer = f20;
     func_00138d60(s1, 10000, s0, v0, 47, s2, 0);
-    *(u32*)(s1 + 428) = 1;
+    ((DkBillboardDisableReason*)s1)->msg.field_1ac = 1;
 }
 }  // namespace n0015ad80
 
@@ -246,13 +247,13 @@ void dk__BILLBOARD_DISABLE_REASON__update(u8* a) {
         (*(V15ae**)a)->f5(a);
         return;
     }
-    f32 f = *(f32*)(a + 436);
+    f32 f = ((DkBillboardDisableReason*)a)->timer;
     if (f <= 0.0f) {
         func_00138c10(a, 0x30);
-        *(f32*)(a + 436) = 20000.0f;
-        f = *(f32*)(a + 436);
+        ((DkBillboardDisableReason*)a)->timer = 20000.0f;
+        f = ((DkBillboardDisableReason*)a)->timer;
     }
-    if (f != 20000.0f) *(f32*)(a + 436) = f - dk_vsync_frame_time;
+    if (f != 20000.0f) ((DkBillboardDisableReason*)a)->timer = f - dk_vsync_frame_time;
     dk__SpriteMessage__update(a);
 }
 }  // namespace n0015ae00
@@ -266,12 +267,12 @@ void dk_billboard_disable_reason_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32
     r15 = (u32)((s32)0u + (48));
     r16 = r4;
     r17 = r5;
-    r14 = *(u32*)((u32)r4 + (s32)(388));
+    r14 = ((dk::SpriteLayout*)r4)->field_184;
     r5 = (u32)((s32)0u + (47));
     if (r14 == r15) {
         ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00138c10)(r4, r5, r6, r7, r8, r9, r10, r11);
     }
-    *(u32*)((u32)r16 + (s32)(408)) = r17;
+    ((DkBillboardDisableReason*)r16)->msg.field_198 = r17;
 }
 }  // namespace n0015aea8
 

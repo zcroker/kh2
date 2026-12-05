@@ -2,6 +2,7 @@
 // into obj->out, optional fade, then the alpha/colour/vertex records. i is reused as the count passed to
 // ryj_shipoly_spline_solve (gives i its s1 priority). One empty asm reader left (partial asm): it keeps the "step = c" register copy.
 #include "../common/types.h"
+#include "batch_w3853b_nsa.h"
 typedef struct { f32 x, y, z, w; } Vq __attribute__((aligned(16)));
 typedef struct { u32 cur; u8 cnt; u8 on; u8 pad[2]; Vq (*key)[2]; } TrSt;
 typedef struct { u8 pad[8]; s32 n; u8 pad2[8]; s16 (*out)[2][3]; u8 pad3[4]; s32* poly; } TrObj;
@@ -39,7 +40,7 @@ void ryj_shipoly_build(TrObj* obj, u8* prm, TrSt* st)
             s32 idx = cur - i;
             if (idx < 0) idx += cnt;
             sceVu0CopyVector(&tmp[i], &(*key)[idx * 2 + k]);
-            if (prm[21]) sceVu0SubVector(&tmp[i], &tmp[i], &D_00354bc0);
+            if (((ShipolyPrm*)prm)->relative) sceVu0SubVector(&tmp[i], &tmp[i], &D_00354bc0);
         }
         i = cnt;
         ryj_shipoly_spline_solve(tmp, i, coef);
@@ -61,7 +62,7 @@ void ryj_shipoly_build(TrObj* obj, u8* prm, TrSt* st)
             dup++;
         }
     }
-    if (prm[20]) {
+    if (((ShipolyPrm*)prm)->fade) {
         f32 a = 1.0f;
         f32 da = a;
         s16 (*o)[2][3] = obj->out;
@@ -84,7 +85,7 @@ void ryj_shipoly_build(TrObj* obj, u8* prm, TrSt* st)
         f32 a = 128.0f;
         f32 da = 0.0f;
         s32* hd = obj->poly;
-        PolyHdr* rec = (PolyHdr*)((u8*)hd + hd[1]);
+        PolyHdr* rec = (PolyHdr*)((u8*)hd + ((ShipolyDataHdr*)hd)->rec_off);
         s32 m, pos, step, sz, c;
         ryj_shipoly_uv_rect(prm, &x, &w, &y, &h);
         m = n - dup;
@@ -106,15 +107,15 @@ void ryj_shipoly_build(TrObj* obj, u8* prm, TrSt* st)
                 puts(D_003702e0);
                 return;
             case 4: {
-                u8* e = (u8*)(rec + 1);
-                for (i = 0; i < rec->count; i++, e += 24, c++) {
+                ShipolyRec4* e = (ShipolyRec4*)(rec + 1);
+                for (i = 0; i < rec->count; i++, e++, c++) {
                     if (c >= m) {
-                        e[3] = e[7] = e[11] = e[15] = 0;
+                        e->rgba[0][3] = e->rgba[1][3] = e->rgba[2][3] = e->rgba[3][3] = 0;
                     } else {
                         s32 ai = (s32)a;
-                        e[7] = ai;
-                        e[3] = ai;
-                        e[11] = e[15] = (f32)(u8)ai - da;
+                        e->rgba[1][3] = ai;
+                        e->rgba[0][3] = ai;
+                        e->rgba[2][3] = e->rgba[3][3] = (f32)(u8)ai - da;
                     }
                     a -= da;
                     pos += step;
@@ -125,29 +126,29 @@ void ryj_shipoly_build(TrObj* obj, u8* prm, TrSt* st)
                 break;
             }
             case 6: {
-                u8* e = (u8*)(rec + 1);
-                for (i = 0; i < rec->count; i++, e += 40, c++) {
+                ShipolyRec6* e = (ShipolyRec6*)(rec + 1);
+                for (i = 0; i < rec->count; i++, e++, c++) {
                     s32 np;
                     if (c >= m) {
-                        e[3] = e[7] = e[11] = e[15] = 0;
+                        e->rgba[0][3] = e->rgba[1][3] = e->rgba[2][3] = e->rgba[3][3] = 0;
                     } else {
                         s32 ai = (s32)a;
-                        e[7] = ai;
-                        e[3] = ai;
-                        e[11] = e[15] = (f32)(u8)ai - da;
+                        e->rgba[1][3] = ai;
+                        e->rgba[0][3] = ai;
+                        e->rgba[2][3] = e->rgba[3][3] = (f32)(u8)ai - da;
                     }
                     np = pos + step;
-                    *(s16*)(e + 24) = pos;
-                    *(s16*)(e + 28) = pos;
+                    e->uv[0][0] = pos;
+                    e->uv[1][0] = pos;
                     a -= da;
-                    e[2] = e[6] = e[10] = e[14] = 0xff;
-                    e[1] = e[5] = e[9] = e[13] = 0xff;
-                    e[0] = e[4] = e[8] = e[12] = 0xff;
-                    *(s16*)(e + 36) = np - 1;
-                    *(s16*)(e + 32) = np - 1;
+                    e->rgba[0][2] = e->rgba[1][2] = e->rgba[2][2] = e->rgba[3][2] = 0xff;
+                    e->rgba[0][1] = e->rgba[1][1] = e->rgba[2][1] = e->rgba[3][1] = 0xff;
+                    e->rgba[0][0] = e->rgba[1][0] = e->rgba[2][0] = e->rgba[3][0] = 0xff;
+                    e->uv[3][0] = np - 1;
+                    e->uv[2][0] = np - 1;
                     pos = np;
-                    *(s16*)(e + 26) = *(s16*)(e + 34) = h;
-                    *(s16*)(e + 30) = *(s16*)(e + 38) = y;
+                    e->uv[0][1] = e->uv[2][1] = h;
+                    e->uv[1][1] = e->uv[3][1] = y;
                     if (w < pos) pos = w;
                     if (a < 0.0f) a = 0.0f;
                 }
@@ -159,7 +160,7 @@ void ryj_shipoly_build(TrObj* obj, u8* prm, TrSt* st)
             rec++;
         }
     }
-    if (prm[13] == 0) {
+    if (((ShipolyPrm*)prm)->hold == 0) {
         if (++st->cur >= st->cnt) {
             st->on = 0;
             st->cur = 0;
@@ -187,7 +188,6 @@ typedef struct { u64 b0 : 8; u64 b1 : 8; u64 b2 : 16; u64 b4 : 8; u64 b5 : 24; }
 typedef struct { u8 pad0[168]; DbgF f; } Dbg;
 typedef struct { u8 pad0[16]; u8* sets; } Res;
 typedef struct { s32 w0; u8 pad4[4]; s32 w8; u8 pad12[16]; u8* data; } Set;
-typedef struct { s16 idx[4]; } RIdx;
 typedef struct { u8 pad0[12]; s32* off; } Ctx;
 extern s32 ppp_stop;
 extern Dbg* ppp_part_mng;
@@ -196,23 +196,23 @@ void* pppAlloc(Res*, s32);
 void ppp_assert_fail(char*, char*, s32);
 s32 func_00202428(u8* base, u8* e, Ctx* c)
 {
-    TrSt* st = (TrSt*)(base + c->off[2] + 160);
+    TrSt* st = (TrSt*)(((PppPObjC*)base)->work + c->off[2]);
     Set* set;
     PolyHdr* h;
     s32 i, j, k, size;
     u8* r;
     if (ppp_stop != 0 || ppp_part_mng->f.b1 || ppp_part_mng->f.b4) return;
-    if (*(s32*)(e + 4) == 0xffff) return;
-    set = (Set*)(ppp_data_header->sets + *(s32*)(e + 4) * 36);
+    if (((ShipolyPrm*)e)->set_id == 0xffff) return;
+    set = (Set*)(ppp_data_header->sets + ((ShipolyPrm*)e)->set_id * 36);
     if (st->key == 0) {
-        st->cnt = e[14];
+        st->cnt = ((ShipolyPrm*)e)->samples;
         if (st->cnt < 4) st->cnt = 4;
         else if (st->cnt >= 32) st->cnt = 32;
         st->key = pppAlloc(ppp_data_header, st->cnt * 32);
         if (st->key == 0) ppp_assert_fail("NULL != pVal->pvecSmp", "ryjProg/pppRyjDrawShipoly.c", 548);
         for (i = 0; i < st->cnt; i++) ryj_shipoly_line_ends(e, st->key[i], &st->key[i][1]);
     }
-    h = (PolyHdr*)(set->data + *(s32*)(set->data + 4));
+    h = (PolyHdr*)(set->data + ((ShipolyDataHdr*)set->data)->rec_off);
     k = 0;
     while (h->type != -1) {
         size = 0;
@@ -222,10 +222,10 @@ s32 func_00202428(u8* base, u8* e, Ctx* c)
         case 4:
             r = (u8*)(h + 1);
             for (j = 0; j < h->count; j++, k++) {
-                ((RIdx*)(r + 16))->idx[0] = k * 2;
-                ((RIdx*)(r + 16))->idx[1] = k * 2 + 1;
-                ((RIdx*)(r + 16))->idx[2] = k * 2 + 2;
-                ((RIdx*)(r + 16))->idx[3] = k * 2 + 3;
+                ((ShipolyRec4*)r)->idx[0] = k * 2;
+                ((ShipolyRec4*)r)->idx[1] = k * 2 + 1;
+                ((ShipolyRec4*)r)->idx[2] = k * 2 + 2;
+                ((ShipolyRec4*)r)->idx[3] = k * 2 + 3;
                 r += 24;
             }
             size = 24;
@@ -233,10 +233,10 @@ s32 func_00202428(u8* base, u8* e, Ctx* c)
         case 6:
             r = (u8*)(h + 1);
             for (j = 0; j < h->count; j++, k++) {
-                ((RIdx*)(r + 16))->idx[0] = k * 2;
-                ((RIdx*)(r + 16))->idx[1] = k * 2 + 1;
-                ((RIdx*)(r + 16))->idx[2] = k * 2 + 2;
-                ((RIdx*)(r + 16))->idx[3] = k * 2 + 3;
+                ((ShipolyRec6*)r)->idx[0] = k * 2;
+                ((ShipolyRec6*)r)->idx[1] = k * 2 + 1;
+                ((ShipolyRec6*)r)->idx[2] = k * 2 + 2;
+                ((ShipolyRec6*)r)->idx[3] = k * 2 + 3;
                 r += 40;
             }
             size = 40;
@@ -283,8 +283,8 @@ void func_00202708(u8* base, Par* d, Ctx* c)
     Ent* ent;
     Model* md;
     if (d->id == 0xffff) return;
-    col = base + c->off[1] + 160;
-    if ((p.c[3] = col[11]) == 0) return;
+    col = ((PppPObjC*)base)->work + c->off[1];
+    if ((p.c[3] = ((ShipolyColWork*)col)->rgba[3]) == 0) return;
     ent = &((Bank*)ppp_data_header)->ents[d->id];
     md = ent->model;
     p.flags = 0;
@@ -301,27 +301,27 @@ void func_00202708(u8* base, Par* d, Ctx* c)
     if (d->b10) {
         p.flags |= 0x2000;
         p.p30 = m;
-        sceVu0MulMatrix(m, ppp_view_matrix, (f32 (*)[4])(ppp_cur_pobj + 16));
+        sceVu0MulMatrix(m, ppp_view_matrix, ((PppPObjC*)ppp_cur_pobj)->mtx_10);
     }
     ini(&p, md);
-    p.f38 = *(s32*)(ppp_cur_pobj + 144);
-    p.f3c = *(s32*)(ppp_cur_pobj + 148);
+    p.f38 = ((PppPObjC*)ppp_cur_pobj)->field_90;
+    p.f3c = ((PppPObjC*)ppp_cur_pobj)->field_94;
     p.tex = D_01d9eac0;
     if (d->b21) {
-        sceVu0UnitMatrix((f32 (*)[4])(ppp_cur_pobj + 80));
-        vec3_copy((f32*)(ppp_cur_pobj + 128), &D_00354bc0.x);
-        sceVu0MulMatrix((f32 (*)[4])(ppp_cur_pobj + 80), D_01d9ea00, (f32 (*)[4])(ppp_cur_pobj + 80));
-        p.mtx = ppp_cur_pobj + 80;
+        sceVu0UnitMatrix(((PppPObjC*)ppp_cur_pobj)->mtx_50);
+        vec3_copy(((PppPObjC*)ppp_cur_pobj)->mtx_50[3], &D_00354bc0.x);
+        sceVu0MulMatrix(((PppPObjC*)ppp_cur_pobj)->mtx_50, D_01d9ea00, ((PppPObjC*)ppp_cur_pobj)->mtx_50);
+        p.mtx = ((PppPObjC*)ppp_cur_pobj)->mtx_50;
     } else {
         p.mtx = D_01d9e900;
     }
     clr(&p);
-    p.c[0] = col[8];
-    p.c[1] = col[9];
-    p.c[2] = col[10];
+    p.c[0] = ((ShipolyColWork*)col)->rgba[0];
+    p.c[1] = ((ShipolyColWork*)col)->rgba[1];
+    p.c[2] = ((ShipolyColWork*)col)->rgba[2];
     p.p24 = D_01d9e9c0;
     p.p28 = D_01d9e980;
-    p.p2c = ppp_cur_pobj + 16;
+    p.p2c = ((PppPObjC*)ppp_cur_pobj)->mtx_10;
     p.prev = D_01d9eaa4;
     p.b4c = d->b12;
     p.b4d = d->b25;

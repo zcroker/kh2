@@ -14,6 +14,44 @@ struct WmLandingLyt { u8 b[76]; };
 struct WmLandingEnt { u8 b[432]; };
 // Member with three words cleared, a YI::IMAGE at +16 and colour triples at +436/+440, 448 bytes.
 struct WmLandingImg { u8 b[448]; };
+// Field views of WmLandingLyt and WmLandingImg (the members themselves stay byte arrays).
+struct WmLandingLytView {
+    u32 vt;             // 0x00
+    u32 pad4[2];
+    u32 field_c;        // 0x0c
+    u8 pad10[76 - 0x10];
+};
+typedef char check_WmLandingLytView_size[(sizeof(WmLandingLytView) == 76) ? 1 : -1];
+struct WmLandingImgView {
+    u32 field_0;        // 0x000
+    u32 field_4;        // 0x004
+    u32 field_8;        // 0x008
+    u32 pad_c;
+    u8 image[416];      // 0x010 YI::IMAGE
+    u32 field_1b0;      // 0x1b0
+    u8 rgb_1b4[4];      // 0x1b4 colour triple
+    u16 rgb16_1b8[4];   // 0x1b8 colour triple (u16)
+};
+U2C2228_CHECK(WmLandingImgView, image, 0x10);
+U2C2228_CHECK(WmLandingImgView, field_1b0, 0x1b0);
+U2C2228_CHECK(WmLandingImgView, rgb_1b4, 0x1b4);
+U2C2228_CHECK(WmLandingImgView, rgb16_1b8, 0x1b8);
+typedef char check_WmLandingImgView_size[(sizeof(WmLandingImgView) == 448) ? 1 : -1];
+// Landing entry record returned by landing_find_entry_by_kind.
+struct WmLandingEntryRec {
+    u8 pad0[4];
+    u16 field_4;        // 0x4 message id (func_00192048)
+    u16 field_6;        // 0x6 episode content id
+};
+U2C2228_CHECK(WmLandingEntryRec, field_4, 0x4);
+U2C2228_CHECK(WmLandingEntryRec, field_6, 0x6);
+// Key table at D_01e2bd00: a header and 16-byte entries searched with bsearch.
+struct WmKeyTable {
+    u32 field_0;        // 0x0
+    u32 count;          // 0x4
+    u32 entries[4];     // 0x8 first 16-byte entry
+};
+U2C2228_CHECK(WmKeyTable, entries, 0x8);
 // Member with vtable at +0 and a YI::SEQUENCE-like object at +24, 408 bytes.
 struct WmLandingSeq { u8 b[408]; };
 

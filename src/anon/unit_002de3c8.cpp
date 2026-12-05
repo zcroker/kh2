@@ -12,6 +12,7 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "./unit_002de3c8_structs.hpp"
+#include "../naka/libkn/camera.hpp"
 #include <stdarg.h>
 
 // 002de3c8 (was never written: gap function)
@@ -97,10 +98,10 @@ void Ti__MGJumpGimObj__burst(u8* p) asm("Ti__MGJumpGimObj__burst");
 void Ti__MGJumpGimObj__burst(u8* p) {
     V4w258 t;
     YS__OBJ__start_pax(p, 0, 1, 0, 0);
-    if (*(void**)(p + 1296) != 0) {
+    if (((MgYsObj*)p)->clsn != 0) {
         Box3w258 b;
         Aabbox_init(&b);
-        YS__OBJCLSN__calc_bounding_box(*(void**)(p + 1296), &b);
+        YS__OBJCLSN__calc_bounding_box(((MgYsObj*)p)->clsn, &b);
         V4w258 c(b.mn[0] + b.mx[0], b.mn[1] + b.mx[1], b.mn[2] + b.mx[2], 0.0f);
         t = c * 0.5f;
     } else {
@@ -831,7 +832,7 @@ void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 
 V func_002ded78(u8* self, u8* x) asm("func_002ded78");
 V func_002ded78(u8* self, u8* x) {
-    V r = *(V*)(x + 16);
+    V r = *(V*)((MgYsObj*)x)->field_10;
     r *= r.w;
     r.z = 0.0f;
     return r;
@@ -992,7 +993,7 @@ void Ti__ACTION_PO_JUMP__control(u8* a0, u8* a1) {
     V4_df040 v(0.0f, 0.0f, -1.0f, 0.0f);
     func_0016aef0(a1, &v);
     v = *YS__OBJ__get_pos(a1);
-    v.z = *(f32*)(a0 + 0x14);
+    v.z = ((ActPoJump*)a0)->field_14;
     func_0016ace0(a1, &v);
     func_002deda8(a0, a1);
 }
@@ -1048,11 +1049,11 @@ struct VObj { s32 (**vt)(VObj*); };
 /*TARGET 002df0d8*/
 s32 func_002df0d8(VObj* o, u8* b) asm("func_002df0d8");
 s32 func_002df0d8(VObj* o, u8* b) {
-    u8* s = b + 320;
-    s32 x = *(s32*)(s + 20);
+    MgYsMotion* s = (MgYsMotion*)((MgYsObj*)b)->motion;
+    s32 x = s->field_14;
     s32 r = 0;
     if (x != ((s32 (*)(VObj*))(((void**)o->vt)[12]))(o)) {
-        if (*(f32*)(s + 48) >= 8.0f) r = 1;
+        if (s->field_30 >= 8.0f) r = 1;
     }
     return r;
 }
@@ -1542,7 +1543,7 @@ void Ti__ACTION_PO_JUMP_ROO__control(u8* s, u8* o)
     Ti__ACTION_PO_JUMP__control(s, o);
     u8* m = ti_mini_game_current;
     QWord t = *YS__OBJ__get_pos(o);  // obj_get_attach_or_alt
-    QWord* d = (QWord*)(o + 16);
+    QWord* d = (QWord*)((MgYsObj*)o)->field_10;
     t.v[0] = t.v[0] + ((MgJumpConfig*)func_002dc7c8(m))->roo_step * (f32)((ActPoJump*)s)->dir;
     f32 lo, hi;
     Ti__MGJump__get_move_range(m, &lo, &hi);
@@ -1550,11 +1551,11 @@ void Ti__ACTION_PO_JUMP_ROO__control(u8* s, u8* o)
     lo *= 0.95f;
     if (hi < t.v[0]) t.v[0] = hi;
     if (t.v[0] < lo) t.v[0] = lo;
-    ScaleIn(d, *(f32*)(o + 28));
-    *(f32*)(o + 16) = t.v[0] - YS__OBJ__get_pos(o)->v[0];
+    ScaleIn(d, ((MgYsObj*)o)->field_10[3]);
+    ((MgYsObj*)o)->field_10[0] = t.v[0] - YS__OBJ__get_pos(o)->v[0];
     f32 len = Length(d);
     Normalize(d);
-    *(f32*)(o + 28) = len;
+    ((MgYsObj*)o)->field_10[3] = len;
     if (((ActPoJump*)s)->field_38 == 0) {
         QWord e = Sub(*YS__OBJ__get_pos(ys_player), t);  // obj_get_attach_or_alt
         f32 dist = Length(&e);
@@ -1840,7 +1841,7 @@ void Ti__ACTION_PO_JUMP_PLAYER__control(u8* a, u8* b)
     if (((ActPoJump*)a)->gim_obj) Ti__ACTION_PO_JUMP_PLAYER__exec_land_balloon(a, b);
     else Ti__ACTION_PO_JUMP_PLAYER__check_collision(a, b);
     if (((ActPoJump*)a)->gim_obj) {
-        QZero((QWord*)(b + 16));
+        QZero((QWord*)((MgYsObj*)b)->field_10);
         QWord w = *YS__OBJ__get_pos(b);  // obj_get_attach_or_alt
         w.f[1] = Ti__MGJumpGimObj__get_top_pos(((ActPoJump*)a)->gim_obj);
         func_0016ace0(b, &w);
@@ -2459,8 +2460,8 @@ void Ti__MG_ALEscape__MG_ALEscape_2(S2e0* p, u32 a1) {
   func_002ceae8(p, buf, "al_14");
   v = func_001708f8(buf, -1);
   p->f96 = v;
-  Ti__MapPathOpt__set(p->f104, *(u32*)(bar_find_nth(v, 42, 0) + 8));
-  p->f108 = *(u32*)(bar_find_nth(v, 42, 1) + 8);  // entry_array_find_nth
+  Ti__MapPathOpt__set(p->f104, ((MgBarEnt*)bar_find_nth(v, 42, 0))->field_8);
+  p->f108 = ((MgBarEnt*)bar_find_nth(v, 42, 1))->field_8;  // entry_array_find_nth
   n = func_001063c0(12, func_001050c8());
   Ti__Afp__Afp(n, p->f108);
   p->f112 = n;
@@ -2520,8 +2521,8 @@ void Ti__MG_ALEscape__MG_ALEscape(u8* p, u32 a)
     func_002ceae8(p, &s, (u8*)"al_14");
     u8* r = func_001708f8(&s, -1);
     ((MgALEscape*)p)->field_60 = r;
-    Ti__MapPathOpt__set(((MgALEscape*)p)->path, *(u32*)(bar_find_nth(r, 42, 0) + 8));
-    ((MgALEscape*)p)->field_6c = *(u32*)(bar_find_nth(r, 42, 1) + 8);
+    Ti__MapPathOpt__set(((MgALEscape*)p)->path, ((MgBarEnt*)bar_find_nth(r, 42, 0))->field_8);
+    ((MgALEscape*)p)->field_6c = ((MgBarEnt*)bar_find_nth(r, 42, 1))->field_8;
     u8* x = func_001063c0(12, func_001050c8());
     Ti__Afp__Afp(x, ((MgALEscape*)p)->field_6c);
     ((MgALEscape*)p)->afp = x;
@@ -2875,7 +2876,7 @@ void Ti__MG_ALEscape__task_update_camera(u8* a0, u32, u32, u32) {
     kn__Projection__calcMatrix(v);
     u8* c = kn__getCamera(1);  // buffer_get_by_index
     Ti__Afp__calc_node_world_matrix(&tmp, (u32)((MgALEscape*)a0)->afp, ((MgALEscape*)a0)->course_info[8], 1);
-    d = (Mtx*)(c + 16);
+    d = (Mtx*)((kn::CameraLayout*)c)->viewMatrix;
     MtxCopy(d, &tmp);
     MtxInverseOrtho(d);
 }
@@ -3123,7 +3124,7 @@ void Ti__MG_ALEscape___check_collision(U23_W80Obj* o, void* p, const U23_W80Vec*
 void Ti__MG_ALEscape___check_collision(U23_W80Obj* o, void* p, const U23_W80Vec* ofs, U23_W80Vec* acc) {
     if (func_00197920(o)) return;
     if (!o->active) return;
-    if (!(*(u32*)((u8*)p + 1416) & 0x80)) return;
+    if (!(((MgYsObj*)p)->flags_588 & 0x80)) return;
     {
         U23_W80Vec u, t;
         U23_w80_vadd(&t, w80_pos_vec(p), ofs);
@@ -3285,5 +3286,5 @@ u32 func_002e18d8(u32 a0, u32 a1, u32 a2, u32 a3) { return init(0, 0xffff, a2, a
 // ---- 2e18f8 (gap, was src/anon/asm_002e18f8.s): sets bit 0x40 in the flag word at +0xabc of the second argument.
 namespace n002e18f8 {
 void func_002e18f8(void*, u8* p) asm("func_002e18f8");
-void func_002e18f8(void*, u8* p) { *(u32*)(p + 0xabc) |= 0x40; }
+void func_002e18f8(void*, u8* p) { ((MgYsObj*)p)->flags_abc |= 0x40; }
 }  // namespace n002e18f8

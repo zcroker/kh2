@@ -60,7 +60,11 @@ struct YsPlayerObj {
     u8 pad_0xfc[0xc];
     u32 flags_108;              // 0x108
     u32 flags_10c;              // 0x10c
-    u8 pad_0x110[0x30];
+    u8 pad_0x110[0xc];
+    f32 field_11c;              // 0x11c (glide start/end set it from a table entry or param record)
+    u8 pad_0x120[0xc];
+    u8* field_12c;              // 0x12c parameter record
+    u8 pad_0x130[0x10];
     u8 motion_140[0x14];        // 0x140 start of the motion sub-object (YsMotion)
     s32 field_154;              // 0x154 current motion number (motion_140 + 0x14)
     u8 pad_0x158[8];
@@ -106,6 +110,8 @@ YS_CHECK_OFFSET(YsPlayerObj, field_20, 0x20);
 YS_CHECK_OFFSET(YsPlayerObj, field_f0, 0xf0);
 YS_CHECK_OFFSET(YsPlayerObj, field_f8, 0xf8);
 YS_CHECK_OFFSET(YsPlayerObj, flags_108, 0x108);
+YS_CHECK_OFFSET(YsPlayerObj, field_11c, 0x11c);
+YS_CHECK_OFFSET(YsPlayerObj, field_12c, 0x12c);
 YS_CHECK_OFFSET(YsPlayerObj, flags_10c, 0x10c);
 YS_CHECK_OFFSET(YsPlayerObj, field_540, 0x540);
 YS_CHECK_OFFSET(YsPlayerObj, motion_140, 0x140);
