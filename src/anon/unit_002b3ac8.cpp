@@ -13,6 +13,7 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "unit_002b3ac8_structs.hpp"
+#include "unit_001391c8_structs.hpp"   // Obj2DManager (dk_obj2d_heap)
 
 // 002b3ac8 (was src/tozawa/jm_puzzle.cpp)
 namespace n002b3ac8 {
@@ -143,11 +144,11 @@ s32 Tz__JmPuzzle__GameSelCheck(u32 mask) {
     u8* a = Tz__JmPuzzle__GetImageInfo(-1);  // list_entry_by_index_checked
     u8* b = w78_9d68();
     u8* t = jm_puzzle_work;
-    s32 k = (*(u32*)(t + 52) >> 10) & 2;
+    s32 k = (((JmPuzzleWork*)t)->flags >> 10) & 2;  // sel * 2
     u8* tk = (u8*)k + (u32)t;
-    s32 v = jmpuzzle_grid_index(*(s16*)(tk + 28), *(s16*)(tk + 32));
+    s32 v = jmpuzzle_grid_index(((JmPuzzleWork*)tk)->y[0], ((JmPuzzleWork*)tk)->x[0]);  // y[sel], x[sel]
     s8 x = *(s8*)(b + (a[2] * 48 + v) * 4 + 488);
-    if ((mask & 0xc0004) && !(*(u32*)(jm_puzzle_work + 52) & 0x800)) r = x >= 0;
+    if ((mask & 0xc0004) && !(((JmPuzzleWork*)jm_puzzle_work)->flags & 0x800)) r = x >= 0;
     return r;
 }
 }  // namespace n002b3c38
@@ -199,7 +200,7 @@ extern GA dk_obj2d_heap asm("dk_obj2d_heap");
 extern u8 D_0035ebb8[] asm("D_0035ebb8");
 struct T76 { void* vt; u32 f4, f8, f12; u8 pad[60]; };
 static inline void* alloc76(s32 n) {
-    void* a = *(void**)(dk_obj2d_heap.p + 20);
+    void* a = (void*)((Obj2DManager*)dk_obj2d_heap.p)->allocator;
     return (*(AllocFn*)(*(u8**)a))(a, n, 0);
 }
 /*TARGET 002b3df8*/
@@ -274,7 +275,7 @@ public:
     virtual void f2();
     virtual ~W90Part();
     u8 body[72];
-    static void operator delete[](void* p) { VObj* al = *(VObj**)(dk_obj2d_heap.p + 20); ((FreeFn)al->vt[1])(al, p); }
+    static void operator delete[](void* p) { VObj* al = (VObj*)((Obj2DManager*)dk_obj2d_heap.p)->allocator; ((FreeFn)al->vt[1])(al, p); }
 };
 class W90Res {
 public:
@@ -418,7 +419,7 @@ void* memset(void*, s32, s32) asm("memset");
 struct List { u8 pad[56];
     List(s32 a, s32 b) { select_init_with_tables(this, a, b); }
     static void* operator new(unsigned int n) { return Tz__Select__Alloc(n); } };
-struct HeapObj { static void* operator new(unsigned int n) { u32 h = *(u32*)(dk_obj2d_heap + 20); return (*(AllocFn*)*(u32*)h)(h, n, 0); } };
+struct HeapObj { static void* operator new(unsigned int n) { u32 h = ((Obj2DManager*)dk_obj2d_heap)->allocator; return (*(AllocFn*)*(u32*)h)(h, n, 0); } };
 struct Work : HeapObj { u32 vt; u8 p4[8]; s32 f0c; u8 p10[8]; u8 m18[384];
     Work() { *(u32*)this = (u32)dk_sprite_vtable; f0c = 0; func_00239700(m18); } };
 struct WorkEx : Work { s32 f198; u8 pad[24]; WorkEx() { f198 = 0; *(u32*)this = (u32)dk_sprite_message_vtable; } };

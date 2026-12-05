@@ -59,7 +59,9 @@ struct YsMission {
     u8 field_190[0x9c];      // 0x190 three 52-byte objects with a vtable
     u8 pad_0x22c[0x34];
     u8 field_260[0x40];      // 0x260 one 64-byte object with a vtable
-    u8 pad_0x2a0[0x38];
+    u8 pad_0x2a0[0x2c];
+    s32 script;              // 0x2cc unit script id (< 0: none), stopped by end
+    u8 pad_0x2d0[8];
     u32 state;               // 0x2d8 (2, 4)
     u32 complete_id;         // 0x2dc id passed to complete
     u32 complete_arg;        // 0x2e0 arg passed to complete
@@ -73,6 +75,8 @@ struct YsMission {
 };
 YS_CHECK_OFFSET(YsMission, info, 0x8);
 YS_CHECK_OFFSET(YsMission, bar, 0x48);
+YS_CHECK_OFFSET(YsMission, script, 0x2cc);
+YS_CHECK_OFFSET(YsMission, state, 0x2d8);
 YS_CHECK_OFFSET(YsMission, field_4c, 0x4c);
 YS_CHECK_OFFSET(YsMission, field_68, 0x68);
 YS_CHECK_OFFSET(YsMission, field_84, 0x84);

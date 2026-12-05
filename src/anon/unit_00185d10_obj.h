@@ -139,15 +139,21 @@ struct YsSheetSub12c {
 
 // YS::SHEET (only what SHEET::mpdrive reads).
 struct YsSheet {
-    u8 pad_0x0[0x12c];
+    s32 field_0;           // 0x0 compared with field_4 (YS::SHEET full checks)
+    s32 field_4;           // 0x4
+    u8 pad_0x8[0x124];
     YsSheetSub12c* field_12c; // 0x12c
     u8 pad_0x130[0x50];
     s32 field_180;         // 0x180 (BTLOBJ::add_mp checks field_180 + n < 0)
-    u8 pad_0x184[0x308];
+    s32 field_184;         // 0x184 compared with field_180
+    u8 pad_0x188[0x304];
     u32 field_48c;         // 0x48c passed to func_001a1d40
 };
 YS_BTL_CHECK(YsSheetSub12c, field_1c, 0x1c);
+YS_BTL_CHECK(YsSheet, field_4, 0x4);
 YS_BTL_CHECK(YsSheet, field_12c, 0x12c);
+YS_BTL_CHECK(YsSheet, field_184, 0x184);
+typedef char check_YsSheet_size[(sizeof(YsSheet) == 0x490) ? 1 : -1];
 YS_BTL_CHECK(YsSheet, field_180, 0x180);
 YS_BTL_CHECK(YsSheet, field_48c, 0x48c);
 

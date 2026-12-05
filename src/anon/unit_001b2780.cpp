@@ -1074,7 +1074,7 @@ void YS__PIERROT__damage_se(u8* o, u8* e) {
         s32 k = -1;
         bool isK = ((YsU1bObjData*)U1B_OBJ(o)->field_c)->kind == 0x17;
         if (isK) {
-            switch ((*(u8**)(e + 32))[43]) {
+            switch (((u8*)((n001b3d00::Hit11*)e)->def)[43]) {
             case 0: k = 0; break;
             case 1: k = 2; break;
             }
@@ -2777,7 +2777,7 @@ void YS__CHANGEFORM__CHANGEFORM(W8021T* t, W8021Owner* o, s32 id, s32 x) {
     t->owner = o;
     t->id = id;
     t->x = x;
-    *(u32*)((u8*)t + 12) = 0;
+    *(u32*)((u8*)t + 12) = 0;  /* t->flags: the field form makes gcc reorder the stores */
     t->f10 = 0;
     t->f14 = 0;
     t->f1c = 0;
@@ -2849,7 +2849,7 @@ void u_tail4_001b6298(W8021T* t, W8021Owner* o, s32 id, s32 x) {
     t->owner = o;
     t->id = id;
     t->x = x;
-    *(u32*)((u8*)t + 12) = 0;
+    *(u32*)((u8*)t + 12) = 0;  /* t->flags: the field form makes gcc reorder the stores */
     t->f10 = 0;
     t->f14 = 0;
     t->f1c = 0;

@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_001a2a50_structs.hpp"
 
 // YS::ITEM (0x1a2a50-0x1a3a50): item use, counts and the item command list. Each function keeps
 // the declarations of the source it was matched in (namespace iN); every external symbol is bound
@@ -126,9 +127,9 @@ s32 YS__ITEM__CanUse(s32 id, s32 a)
 // 001a2e50
 namespace i3 {
 bool YS__SHEET__is_mpdrive(u8*) asm("_Z21YS__SHEET__is_mpdrivejjjj");
-static inline bool IsFullA(u8* p) { return *(s32*)(p + 0) >= *(s32*)(p + 4); }
+static inline bool IsFullA(u8* p) { return YS_SHEET(p)->field_0 >= YS_SHEET(p)->field_4; }
 static inline bool HasC(u8* p) { return p[433] < p[434]; }
-static inline bool IsFullB(u8* p) { return !YS__SHEET__is_mpdrive(p) && *(s32*)(p + 384) >= *(s32*)(p + 388); }
+static inline bool IsFullB(u8* p) { return !YS__SHEET__is_mpdrive(p) && YS_SHEET(p)->field_180 >= YS_SHEET(p)->field_184; }
 u8* YS__SHEET__AllocPart(s32, s32) asm("YS__SHEET__AllocPart");
 void YS__SHEET__Free(u8*) asm("YS__SHEET__Free");
 bool YS__SHEET__is_attack_max(u8*) asm("YS__SHEET__is_attack_max");
@@ -359,7 +360,7 @@ u32 func_001a3570(u32 a0) {
     u32 f = p[3];
     f = f & 1;
     if (f != 0) {
-        u32 idx = *(u16*)(p + 18);
+        u32 idx = ((YsItemEntry24*)p)->field_12;
         u32 bit = 1u << (idx & 31);
         u32 w = idx >> 5;
         u32 v = *(u32*)((&D_0032f1f0) + (w << 2));
@@ -371,7 +372,7 @@ u32 func_001a3570(u32 a0) {
     if (t == 19) {
         return out;
     }
-    u32 idx = *(u16*)(p + 18);
+    u32 idx = ((YsItemEntry24*)p)->field_12;
     u8* b = (&save_data) + idx;
     out = b[13696];
     return out;
@@ -464,7 +465,7 @@ u32 YS__ITEM__MakeMessage(u8* a0, u32 a1, s32 a2) {
     }
     s1[1] = (u8)s0;
     s1[0] = 9;
-    u32 r = func_00192048(*(u16*)(p + 8));
+    u32 r = func_00192048(((YsItemEntry24*)p)->message_id);
     u32 r2 = func_00192c90(r, (u32)(s1 + 2));
     return r2 + 2;
 }
@@ -494,8 +495,8 @@ s32 YS__ITEM__GetCommand(void) asm("YS__ITEM__GetCommand");
 s32 YS__ITEM__GetCommand(void) {
     u8* r = YS__ITEM_TABLE__Get();  // table24_find_by_id
     switch (r[2]) {
-    case 0: return *(u16*)(r + 16);
-    case 18: return func_001a67b0(*(u16*)(r + 4));
+    case 0: return ((YsItemEntry24*)r)->command_id;
+    case 18: return func_001a67b0(((YsItemEntry24*)r)->field_4);
     }
     return 0;
 }
@@ -507,7 +508,7 @@ u8* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");  // table24_find_by_id
 void YS__COMMAND_ELEM__Get(u32) asm("YS__COMMAND_ELEM__Get");
 void GetCommandElem(s32 id) asm("_ZN2YS4ITEM14GetCommandElemEi");
 void GetCommandElem(s32 id) {
-    YS__COMMAND_ELEM__Get(*(u16*)(YS__ITEM_TABLE__Get(id) + 16));
+    YS__COMMAND_ELEM__Get(((YsItemEntry24*)YS__ITEM_TABLE__Get(id))->command_id);
 }
 }  // namespace i18
 

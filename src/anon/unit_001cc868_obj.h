@@ -40,12 +40,14 @@ struct YsPrizeEffect {
     u32 flags;              // 0x28: bit 0 = can be picked up, bit 2 set by Scatter
     u8 pad_2c[0x30 - 0x2c];
     f32 vel[4];             // 0x30
-    u8 pad_40[0x48 - 0x40];
+    f32 timer;              // 0x40: set to 120.0f by YS::PRIZE_KIND16::Appear
+    u8 pad_44[0x48 - 0x44];
     u32 owner;              // 0x48: object the prize flies to (0 = free)
 };
 typedef char check_YsPrizeEffect_phase[(offsetof(YsPrizeEffect, phase) == 0x10) ? 1 : -1];
 typedef char check_YsPrizeEffect_flags[(offsetof(YsPrizeEffect, flags) == 0x28) ? 1 : -1];
 typedef char check_YsPrizeEffect_vel[(offsetof(YsPrizeEffect, vel) == 0x30) ? 1 : -1];
+typedef char check_YsPrizeEffect_timer[(offsetof(YsPrizeEffect, timer) == 0x40) ? 1 : -1];
 typedef char check_YsPrizeEffect_owner[(offsetof(YsPrizeEffect, owner) == 0x48) ? 1 : -1];
 
 #endif

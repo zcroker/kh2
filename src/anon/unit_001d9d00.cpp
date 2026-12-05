@@ -1,6 +1,7 @@
 // Linked unit 0x001d9d00-0x001dbbe0.
 #include "../common/types.h"
 #include "unit_001d9d00_structs.hpp"
+#include "unit_001cc868_obj.h"   // YsPrizeEffect
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
@@ -118,7 +119,7 @@ u8* YS__JIGSAW__Each(u8* e) {  // record_range_check_or_first
     if (e == 0) return D_01d5baa8 + 8;
     e += 10;
     u8* t = D_01d5baa8;
-    return e < t + *(s32*)(t + 4) * 10 + 8 ? e : 0;
+    return e < t + ((YsJigsawTable1d9*)t)->count * 10 + 8 ? e : 0;
 }
 }  // namespace n001d9e30
 
@@ -209,7 +210,7 @@ void gap_001d9fd8(u8* p) {
     u32 t = o->jigsaw_entry;
     if (t) {
         func_001d9d28_fd8(t);
-        dk__TREASURE_INFO__openPrizeInfo(u_tail4_00192048(*(u16*)(o->jigsaw_entry + 2)));
+        dk__TREASURE_INFO__openPrizeInfo(u_tail4_00192048(((YsJigsawEntry1d9*)o->jigsaw_entry)->message_id));
     }
     fadeout_kill_9fd8(o->effect, 8.0f);
     o->effect = 0;
@@ -383,7 +384,7 @@ void YS__PRIZE_KIND16__Appear(u32 a, s32 n) asm("YS__PRIZE_KIND16__Appear");
 void YS__PRIZE_KIND16__Appear(u32 a, s32 n) {
     if (D_00352960 != 0) {
         for (s32 i = 0; i < n; i++) {
-            *(f32*)(prize_appear_scattered(D_00352960, &D_0036e680, a) + 0x40) = 120.0f;
+            ((YsPrizeEffect*)prize_appear_scattered(D_00352960, &D_0036e680, a))->timer = 120.0f;
         }
     }
 }
@@ -407,7 +408,7 @@ void prize_try_collect_b(u32 a0, u32 a1) {
     u32 s16 = ys_player;
 
     if (YS__OBJ__is_exist(s16) != 0) {
-        u32 t7 = *(u32*)(s17 + 40);
+        u32 t7 = ((YsPrizeEffect*)s17)->flags;
         t7 = t7 & 1u;
         if (t7 != 0) {
             if (((u32(*)(u32, u32, f32, f32))YS__PRIZEEFFECT__can_get)(s17, s16, 0.0f, 0.0f) != 0) {
@@ -894,7 +895,7 @@ extern void YS__OBJ__is_jump_area(void* a, void* b) asm("YS__OBJ__is_jump_area")
 void YS__ZONE__is_jump(u8* a) asm("YS__ZONE__is_jump");
 void YS__ZONE__is_jump(u8* a) {
     u8 tmp[16] __attribute__((aligned(16)));
-    f32 f = *(f32*)(*(u8**)(a + 0x6c) + 0x20);
+    f32 f = ((YsZone1d9*)a)->field_6c->field_20;
     func_0017d0e8(tmp, -1.5707964f - f);
     YS__OBJ__is_jump_area(ys_player, tmp);
 }

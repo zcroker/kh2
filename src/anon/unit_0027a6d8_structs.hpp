@@ -18,7 +18,10 @@ U27A6D8_CHECK(CmItemEntry27, field_a, 0xa);
 
 // Party member info returned by func_00281180(cm_top_party_info, i).
 struct CmPartyInfo27 {
-    u8 pad_0x0[0x244];
+    u8 pad_0x0[0x18e];
+    u16 field_18e;          // 0x18e capacity read by Tz::CmEquip::isApFull
+    u8 pad_0x190[0x244 - 0x190];
     s32 field_244;          // 0x244 friend data (read as a pointer and as a byte offset)
 };
+U27A6D8_CHECK(CmPartyInfo27, field_18e, 0x18e);
 U27A6D8_CHECK(CmPartyInfo27, field_244, 0x244);

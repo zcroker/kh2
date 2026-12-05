@@ -6,6 +6,8 @@
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
+#include "../harata/libdk/sprite.hpp"
+#include "unit_0027a6d8_structs.hpp"   // CmPartyInfo27 (func_00281180)
 
 // 002793b0 (was src/anon/batch_w3780_gnsamam.c)
 namespace n002793b0 {
@@ -168,7 +170,7 @@ void Tz__CmAbility__GetFriendAbilityAI(void) {
     s32 k;
     s32 r;
     for (i = 0; i < (s8)cm_ability_work[7]; i++) {
-        cm_ability_work[i * 8 + 0x12] = 0xff;
+        ((n002793b0::Tbl*)cm_ability_work)->e[i].x12 = 0xff;
     }
     if (func_00287bc0() == 15) {
         v = func_0028b040(camp_menu_list_sel);
@@ -179,11 +181,11 @@ void Tz__CmAbility__GetFriendAbilityAI(void) {
     k = 0;
     if (a == 0) k = b;
     if (k != 0) {
-        s32 base = *(s32*)(func_00281180(cm_top_party_info, k) + 0x244);
+        s32 base = ((CmPartyInfo27*)func_00281180(cm_top_party_info, k))->field_244;
         for (i = 0; i < (s8)cm_ability_work[7]; i++) {
-            if (YS__ITEM_TABLE__Get(*(u16*)(cm_ability_work + i * 8 + 0xc))[6] == 2) {
-                v = kn__FriendSaveRam__item2index(*(u16*)(cm_ability_work + i * 8 + 0xc));
-                cm_ability_work[i * 8 + 0x12] = *(u8*)(v + base + 0xf5);
+            if (YS__ITEM_TABLE__Get(((n002793b0::Tbl*)cm_ability_work)->e[i].id)[6] == 2) {
+                v = kn__FriendSaveRam__item2index(((n002793b0::Tbl*)cm_ability_work)->e[i].id);
+                ((n002793b0::Tbl*)cm_ability_work)->e[i].x12 = *(u8*)(v + base + 0xf5);
             }
         }
     }
@@ -375,10 +377,10 @@ void Tz__CmAbility__UpdateTopList(void) {
     for (s32 j = 0; j < 20; j++) {
         o = (s32)(b + j * 0x1B4 + 0x3610);
         func_00138c10(o, D_0035ef6c);
-        *(s32*)(o + 0x198) = 0;
+        ((dk::SpriteMessageLayout*)o)->field_198 = 0;
         o = (s32)(b + j * 0x1B4 + 0xD30);
         func_00138c10(o, D_0035ef6c);
-        *(s32*)(o + 0x198) = 0;
+        ((dk::SpriteMessageLayout*)o)->field_198 = 0;
     }
     s32 n = cm_ability_work->n;
     s32 i = 20;
@@ -392,13 +394,13 @@ void Tz__CmAbility__UpdateTopList(void) {
             r = colOf(cm_ability_work->e[i].col);
             func_00138c10(o, r);
             r = func_00259618(cm_ability_work->e[i].id, (s32)(b + 0xAE10 + cnt * 32), 1);
-            *(s32*)(o + 0x198) = r;
+            ((dk::SpriteMessageLayout*)o)->field_198 = r;
             if (cm_ability_work->e[i].kind >= 0 && cm_ability_work->e[i].on) {
                 o = (s32)(b + cnt * 0x1B4 + 0xD30);
                 func_00138c10(o, func_00257140(0));
                 r = k4(cm_ability_work->e[i].kind);
                 r = func_002595b8(r, (s32)(b + 0xB110 + cnt * 4), 1);
-                *(s32*)(o + 0x198) = r;
+                ((dk::SpriteMessageLayout*)o)->field_198 = r;
             }
             cnt++;
         }

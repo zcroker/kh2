@@ -461,9 +461,9 @@ u8* func_00132350(u8*) asm("func_00132350");
 s32 kn__ModelObj__draw_(KnModelObj* p, u8* a1, u8 flag, Obj5* o, u32 a4, u32 a5) asm("kn__ModelObj__draw_");
 s32 kn__ModelObj__draw_(KnModelObj* p, u8* a1, u8 flag, Obj5* o, u32 a4, u32 a5)
 {
-    s32 r = ((Fn5)o->vt[19])(o, p->field_40, a4, a1, a5, p->anim_list, flag, *(u32*)(a1 + 52));
+    s32 r = ((Fn5)o->vt[19])(o, p->field_40, a4, a1, a5, p->anim_list, flag, ((KnDrawArg*)a1)->field_34);
     if (!flag && (p->flags & 2))
-        ((Fn5)o->vt[21])(o, p->field_40, a4, a1, a5, p->anim_list, 0, *(u32*)(a1 + 52));
+        ((Fn5)o->vt[21])(o, p->field_40, a4, a1, a5, p->anim_list, 0, ((KnDrawArg*)a1)->field_34);
     if (r || flag) {
         for (u8* q = (u8*)p->anim_list; q; q = func_00132350(q)) {
             if (kn__AnimationWork__getType(q) == 1) kn__TEXAnmWork__swap(q);  // get_field8
@@ -2088,7 +2088,7 @@ typedef u8* (*GetFn)(void*);
 s16 kn__Model__getHrcParent(void* o, s32 i) asm("kn__Model__getHrcParent");
 s16 kn__Model__getHrcParent(void* o, s32 i) {
     u8* b = (*(GetFn*)((*(u8**)o) + 32))(o);
-    return *(s16*)(b + i * 64 + 4);
+    return ((KnHrcBone*)b)[i].parent;
 }
 }  // namespace n0011f238
 
@@ -2200,9 +2200,9 @@ void kn__ModelBG__ctor(KnModel* p) {
     u8* t = p->header;
     p->vt = (u32)kn_model_bg_vtable;
     for (s32 i = 0; i < ((UC_0011f4b8*)(t + 16))->h; i++) {
-        u8* e = t + i * 16;
-        if (*(u32*)(e + 40) > 0xffff) p->flags |= 1;
-        u16 f = *(u16*)(e + 38) & 1;
+        KnModelHeader* e = (KnModelHeader*)(t + i * 16);  // e->parts[0] is part i
+        if (e->parts[0].field_8 > 0xffff) p->flags |= 1;
+        u16 f = e->parts[0].flags_6 & 1;
         if (f) p->flags |= 2;
     }
 }
@@ -2326,7 +2326,7 @@ u32 kn__ModelBG__destroyModelObj(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0011f6d8 (gap function, not written before)
 namespace g0011f6d8 {
 u32 func_0011f6d8(KnModel* p) asm("func_0011f6d8");
-u32 func_0011f6d8(KnModel* p) { return *(u16*)(p->header + 16); }
+u32 func_0011f6d8(KnModel* p) { return ((KnModelHeader*)p->header)->part_count; }
 }  // namespace g0011f6d8
 
 // 0011f6e8 (was src/anon/batch_w1792.cpp)

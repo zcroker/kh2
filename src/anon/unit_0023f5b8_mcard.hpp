@@ -125,12 +125,15 @@ struct McSaveBuf {
     McConfig config;        // 0x41a0: Tz::Config
     u8 pad_41a8[0x49d8 - 0x41a8];
     u32 submenu_new[1];     // 0x49d8: Tz::SubMenu "new" bit array, bit (menu * 8 + item); length not known
-    u8 pad_49dc[0x10fc0 - 0x49dc];
+    u8 pad_49dc[0x4a28 - 0x49dc];
+    u32 field_4a28;         // 0x4a28: bit 0 read by Tz::JmSynthe::isEnableRecipe
+    u8 pad_4a2c[0x10fc0 - 0x4a2c];
 };
 typedef char check_McSaveBuf_munny[(offsetof(McSaveBuf, munny) == 0x2440) ? 1 : -1];
 typedef char check_McSaveBuf_config[(offsetof(McSaveBuf, config) == 0x41a0) ? 1 : -1];
 typedef char check_McSaveBuf_submenu_new[(offsetof(McSaveBuf, submenu_new) == 0x49d8) ? 1 : -1];
 typedef char check_McSaveBuf_field_2444[(offsetof(McSaveBuf, field_2444) == 0x2444) ? 1 : -1];
+typedef char check_McSaveBuf_field_4a28[(offsetof(McSaveBuf, field_4a28) == 0x4a28) ? 1 : -1];
 typedef char check_McSaveBuf_field_4198[(offsetof(McSaveBuf, field_4198) == 0x4198) ? 1 : -1];
 typedef char check_McSaveBuf_field_419c[(offsetof(McSaveBuf, field_419c) == 0x419c) ? 1 : -1];
 typedef char check_McSaveBuf_size[(sizeof(McSaveBuf) == 0x10fc0) ? 1 : -1];

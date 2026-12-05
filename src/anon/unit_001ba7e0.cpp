@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_001d7458_mission.hpp"   // YsMission, YsMissionCount, YsMissionGauge
 
 // YS::MISSION, first part (0x1ba7e0-0x1bb270): the mission object's constructor (C2 and C1 copies),
 // map preparation, start/end of a mission and the per-frame task that waits for the mission's exit.
@@ -128,7 +129,7 @@ extern "C" u32 func_001ba7e0(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a
     for (i = 2, p = self->objB[0]; i != -1; i--, p += 56) {
         ObjBase_ctor((ObjBase*)p);
         *(u32*)p = (u32)D_00352588;
-        *(u32*)(p + 48) = 0;
+        ((YsMissionCount*)p)->field_30 = 0;
     }
     {
         s32 j;
@@ -136,7 +137,7 @@ extern "C" u32 func_001ba7e0(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a
         for (q = self->objC[0], j = 2; j != -1; j--, q += 52) {
             ObjBase_ctor((ObjBase*)q);
             *(u32*)q = (u32)ys_mission_gauge_vtable;
-            *(u32*)(q + 48) = 0;
+            ((YsMissionGauge*)q)->field_30 = 0;
         }
     }
     p = self->objD;
@@ -187,7 +188,7 @@ extern "C" u32 YS__MISSION__MISSION(u1baa58_ctor::CTarget* self, u32 arg, u32 a2
     for (i = 2, p = self->objB[0]; i != -1; i--, p += 56) {
         ObjBase_ctor((ObjBase*)p);
         *(u32*)p = (u32)D_00352588;
-        *(u32*)(p + 48) = 0;
+        ((YsMissionCount*)p)->field_30 = 0;
     }
     {
         s32 j;
@@ -195,7 +196,7 @@ extern "C" u32 YS__MISSION__MISSION(u1baa58_ctor::CTarget* self, u32 arg, u32 a2
         for (q = self->objC[0], j = 2; j != -1; j--, q += 52) {
             ObjBase_ctor((ObjBase*)q);
             *(u32*)q = (u32)ys_mission_gauge_vtable;
-            *(u32*)(q + 48) = 0;
+            ((YsMissionGauge*)q)->field_30 = 0;
         }
     }
     p = self->objD;
@@ -349,17 +350,17 @@ void YS_MISSION_end(u32 a0) {
     YS__MISSION__OptionEnd(*(u32*)a0);
     dk__Timer__end();
 
-    s32 t7 = *(s32*)(s0 + 716);
+    s32 t7 = ((YsMission*)s0)->script;
     if (t7 >= 0) {
         YS__UNITSCRIPT__Stop((u32)t7);
     }
 
-    if (*(u32*)(s0 + 72) != 0) {
+    if (((YsMission*)s0)->bar != 0) {
         u32 p = s0 + 12;
         if (*(u32*)(s0 + 12) != 0) {
             ryj__PAX__ensure(p);
         }
-        func_00170950(*(u32*)(s0 + 72));
+        func_00170950(((YsMission*)s0)->bar);
     }
 
     return ((void(*)())func_001bbb50_v)();

@@ -73,4 +73,40 @@ typedef char check_KnModel_flags[(offsetof(KnModel, flags) == 0xc) ? 1 : -1];
 typedef char check_KnIKAdjust_flags[(offsetof(KnIKAdjust, flags) == 0x10) ? 1 : -1];
 typedef char check_KnIKAdjust_bone[(offsetof(KnIKAdjust, bone) == 0x1e) ? 1 : -1];
 
+// One 64-byte hierarchy entry returned by the model's vtable slot 8 (getHrcParent).
+struct KnHrcBone {
+    u32 field_0;   // 0x0
+    s16 parent;    // 0x4 parent index (< 0: none)
+    s16 field_6;   // 0x6
+    u64 flags;     // 0x8
+    u8 pad_10[0x30];
+};
+
+// One 16-byte part record of the model data (starts at KnModelHeader+0x20).
+struct KnModelPart {
+    u8 pad_0[6];
+    u16 flags_6;   // 0x6 bit 0 sets KnModel::flags bit 1
+    u32 field_8;   // 0x8 > 0xffff sets KnModel::flags bit 0
+    u8 pad_c[4];
+};
+
+// Model data at KnModel::header.
+struct KnModelHeader {
+    u8 pad_0[0x10];
+    u16 part_count;  // 0x10
+    u8 pad_12[0xe];
+    KnModelPart parts[1];  // 0x20
+};
+
+// Second argument of kn::ModelObj::draw_ (only the field passed on to the draw virtuals).
+struct KnDrawArg {
+    u8 pad_0[0x34];
+    u32 field_34;  // 0x34
+};
+
+typedef char check_KnHrcBone_size[(sizeof(KnHrcBone) == 64) ? 1 : -1];
+typedef char check_KnModelPart_size[(sizeof(KnModelPart) == 16) ? 1 : -1];
+typedef char check_KnModelHeader_parts[(offsetof(KnModelHeader, parts) == 0x20) ? 1 : -1];
+typedef char check_KnDrawArg_field_34[(offsetof(KnDrawArg, field_34) == 0x34) ? 1 : -1];
+
 #endif

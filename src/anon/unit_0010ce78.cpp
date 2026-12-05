@@ -55,10 +55,10 @@ f32 kn__FriendPersonality__getAwayDistance(u32) asm("kn__FriendPersonality__getA
 s32 func_0010cdd8(u8* o) asm("func_0010cdd8");
 s32 func_0010cdd8(u8* o)
 {
-    u32 t = *(u32*)(o + 3308);
-    if (t && *(u32*)(o + 2548) != t) return 1;
+    u32 t = ((kn::FriendLayout*)o)->field_cec;
+    if (t && ((kn::FriendLayout*)o)->field_9f4 != t) return 1;
     V10ce d = YS__TARGET__get_pos(o + 2548) - *YS__OBJ__get_pos(o);
-    f32 r = kn__FriendPersonality__getLostTargetDistance(*(u32*)(o + 2912));
+    f32 r = kn__FriendPersonality__getLostTargetDistance(((kn::FriendLayout*)o)->personality);
     r = r * r;
     if (r < Dot10ce(d, d)) return 1;
     return 0;
@@ -124,11 +124,11 @@ s32 kn__Friend__checkLostTarget_near(u8* o) asm("kn__Friend__checkLostTarget_nea
 s32 kn__Friend__checkLostTarget_near(u8* o)
 {
     V10ce d = YS__TARGET__get_pos(o + 2548) - *YS__OBJ__get_pos(o);  // vec4_from_arg
-    f32 r = kn__FriendPersonality__getLostTargetDistance(*(u32*)(o + 2912));  // get_float_at_ptr108
+    f32 r = kn__FriendPersonality__getLostTargetDistance(((kn::FriendLayout*)o)->personality);  // get_float_at_ptr108
     r = r * r;
     if (r < Dot10ce(d, d)) return 1;
-    r = kn__FriendPersonality__getStayDistance(*(u32*)(o + 2912));
-    r += kn__FriendPersonality__getAwayDistance(*(u32*)(o + 2912));
+    r = kn__FriendPersonality__getStayDistance(((kn::FriendLayout*)o)->personality);
+    r += kn__FriendPersonality__getAwayDistance(((kn::FriendLayout*)o)->personality);
     r *= 0.5f;
     r = r * r;
     d = YS__TARGET__get_pos(o + 2548) - *YS__OBJ__get_pos(kn_friend_party_chara);  // vec4_from_arg
@@ -174,13 +174,13 @@ extern u32 kn_friend_party_chara asm("kn_friend_party_chara");
 s32 kn__Friend__checkLostTarget_far(u8* o) asm("kn__Friend__checkLostTarget_far");
 s32 kn__Friend__checkLostTarget_far(u8* o) {
     struct Lk { u32 on : 1; u32 rest : 31; };
-    Lk* lock = *(Lk**)(o + 3168);
+    Lk* lock = (Lk*)((kn::FriendLayout*)o)->field_c60;
     if (lock && !lock->on) return 1;
     Vq d = vsubn(YS__TARGET__get_pos(o + 2548), *YS__OBJ__get_pos((u32)o));  // vec4_from_arg
-    f32 r = kn__FriendPersonality__getLostTargetDistance(*(u32*)(o + 2912));  // get_float_at_ptr108
+    f32 r = kn__FriendPersonality__getLostTargetDistance(((kn::FriendLayout*)o)->personality);  // get_float_at_ptr108
     r = r * r;
     if (r < vdot(d, d)) return 1;
-    r = kn__FriendPersonality__getAwayDistance(*(u32*)(o + 2912));
+    r = kn__FriendPersonality__getAwayDistance(((kn::FriendLayout*)o)->personality);
     r = r * r;
     d = vsubn(YS__TARGET__get_pos(o + 2548), *YS__OBJ__get_pos(kn_friend_party_chara));  // vec4_from_arg
     if (vdot(d, d) < r) return 1;
@@ -218,7 +218,7 @@ int kn_friend_check_lost_target(W261A* p) {
     if (!kn_friend_can_attack_target(p)) return 1;
     if (func_001b58a8()) return 1;
     if (check_2924_lt14(p)) {  // check_2924_lt14
-        return (p->*D_00345ad0[*(int*)((char*)p + 0xb6c) - 8].f)();
+        return (p->*D_00345ad0[((kn::FriendLayout*)p)->state - 8].f)();
     }
     int i = (*(int (**)(void*))(*(u32*)p + 152))(p);
     W261E ee = D_00345ad0[i];

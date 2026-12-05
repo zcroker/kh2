@@ -12,6 +12,8 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_0023f5b8_mcard.hpp"   // McSaveBuf (func_001058e8)
+#include "unit_002a7308_structs.hpp"
 
 // 002a7308 (gap function, never written before)
 namespace n002a7308 {
@@ -87,7 +89,7 @@ u32 func_001058e8(...) asm("func_001058e8");
 /*TARGET 002a7490*/
 u32 Tz__JmSynthe__isEnableRecipe() asm("_Z28Tz__JmSynthe__isEnableRecipev");
 u32 Tz__JmSynthe__isEnableRecipe() {
-    u32 t7 = *(u32*)(func_001058e8() + 18984);
+    u32 t7 = ((McSaveBuf*)func_001058e8())->field_4a28;
     u32 v0 = t7 & 1;
     if (v0 == 0) {
         u32 t6 = t7 & 0x400;
@@ -178,11 +180,11 @@ void Tz__JmSynthe__GetMixData(void)
     func_002b64d8(D_0035f5f8);
     u8* t = func_00290948(D_0035f5f8, 0);
     s32 c = 0;
-    u8* e = t + 16;
-    s32 n = *(s32*)(t + 8);
-    for (s32 i = 0; i < n; i++, e += 32) {
+    JmMixEntry* e = ((JmMixTable*)t)->entries;
+    s32 n = ((JmMixTable*)t)->count;
+    for (s32 i = 0; i < n; i++, e++) {
         c++;
-        if (*(s16*)(e + 6)) c++;
+        if (e->field_6) c++;
     }
     D_0035f5fd = c;
     D_0035f5fc = func_00290948(D_0035f5f8, 1)[8];
@@ -673,9 +675,9 @@ void Tz__JmMiniGame__CreateList(void) {
         func_00139620(a);
         func_00138c68(a, 0, x * i);
         func_0028dcc0(a, w);
-        *(s32*)(a + 428) = 3;
+        ((dk::SpriteMessageLayout*)a)->field_1ac = 3;
         u32 f = flags | 8; /* loop-invariant: hoisted after base+1/base+2 like the original */
-        *(u32*)(a + 420) = f;
+        ((dk::SpriteMessageLayout*)a)->color = f;
         func_00138c10(a, 2);
         a = D_0035f604 + off + 436;
         func_0028d980(a, base + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, -1, 0);
@@ -683,10 +685,10 @@ void Tz__JmMiniGame__CreateList(void) {
         func_00138c68(a, y, z);
         func_0028dcc0(a, D_0035f604 + off);
         off += 872;
-        *(s32*)(a + 428) = 3;
-        *(u32*)(a + 420) = f;
-        *(s32*)(a + 432) = 1;
-        *(u8**)(a + 408) = D_0035f604 + i * 32 + 8720;
+        ((dk::SpriteMessageLayout*)a)->field_1ac = 3;
+        ((dk::SpriteMessageLayout*)a)->color = f;
+        ((dk::SpriteMessageLayout*)a)->field_1b0 = 1;
+        ((dk::SpriteMessageLayout*)a)->field_198 = (u32)(D_0035f604 + i * 32 + 8720);
         func_0028d8c0(q, base + 2, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
         func_0028dcc0(q, a);
         q += 408;

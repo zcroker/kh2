@@ -293,10 +293,11 @@ namespace n002e44c0 {
 /*TARGET 002e44c0*/
 u32 vec4_scale(u32 a0, f32 a1) asm("_Z10vec4_scalejf");
 u32 vec4_scale(u32 a0, f32 a1) {  // vec4_scale
-    *(f32*)(a0 + 0) *= a1;
-    *(f32*)(a0 + 4) *= a1;
-    *(f32*)(a0 + 8) *= a1;
-    *(f32*)(a0 + 12) *= a1;
+    f32* v = (f32*)a0;  // x, y, z, w
+    v[0] *= a1;
+    v[1] *= a1;
+    v[2] *= a1;
+    v[3] *= a1;
     return a0;
 }
 }  // namespace n002e44c0

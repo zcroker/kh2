@@ -62,4 +62,32 @@ U1D9D00_CHECK(YsZoneCylinder1d9, ex, 0x50);
 U1D9D00_CHECK(YsZoneCylinder1d9, ey, 0x54);
 U1D9D00_CHECK(YsZoneCylinder1d9, ez, 0x58);
 
+// YS::JIGSAW table (D_01d5baa8): a count followed by 10-byte entries.
+struct YsJigsawEntry1d9 {
+    u16 field_0;                 // 0x0
+    u16 message_id;              // 0x2 passed to u_tail4_00192048 (prize info text)
+    u8 field_4[6];               // 0x4
+};
+struct YsJigsawTable1d9 {
+    u32 field_0;                 // 0x0
+    s32 count;                   // 0x4
+    YsJigsawEntry1d9 entries[1]; // 0x8
+};
+U1D9D00_CHECK(YsJigsawEntry1d9, message_id, 0x2);
+U1D9D00_CHECK(YsJigsawTable1d9, count, 0x4);
+U1D9D00_CHECK(YsJigsawTable1d9, entries, 0x8);
+typedef char check_YsJigsawEntry1d9_size[(sizeof(YsJigsawEntry1d9) == 10) ? 1 : -1];
+
+// Object behind YS::ZONE::is_jump's argument (only the pointer it follows).
+struct YsZoneRot1d9 {
+    u8 pad_0x0[0x20];
+    f32 field_20;                // 0x20 angle, subtracted from -pi/2
+};
+struct YsZone1d9 {
+    u8 pad_0x0[0x6c];
+    YsZoneRot1d9* field_6c;      // 0x6c
+};
+U1D9D00_CHECK(YsZoneRot1d9, field_20, 0x20);
+U1D9D00_CHECK(YsZone1d9, field_6c, 0x6c);
+
 #endif

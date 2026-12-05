@@ -12,6 +12,7 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
+#include "unit_001d12e8_structs.hpp"
 
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 
@@ -34,17 +35,17 @@ s32 func_001d1190(u8* p, Msg* m) {
     s32 r = (s32)m;
     switch (m->id) {
     default: r = YS__PLAYER___OVR_exec_command_player(p, m); break;
-    case 5: r = YS__CHANGEFORM__Start(p, 0); *(u32*)(p + 264) |= 0x100; break;
+    case 5: r = YS__CHANGEFORM__Start(p, 0); ((YsPlayerObj*)p)->flags_108 |= 0x100; break;
     case 4: {
         u8* e = YS__ANTI_FORM__CheckForm(p, m->arg);
-        YS__SHEET__sub_drive_count(*(u8**)(p + 1164), func_001b90c8(e)[28]);
+        YS__SHEET__sub_drive_count((u8*)((YsPlayerObj*)p)->sheet, func_001b90c8(e)[28]);
         YS__BATTLE_REPORT__IncrementFormCount(e);
         return YS__CHANGEFORM__Start(p, e);
     }
     case 72: return summon_invoke(p, m);
-    case 81: case 707: return YS__LIMIT__Start(*(u16*)(*(u8**)(p + 2884) + 6), p);
+    case 81: case 707: return YS__LIMIT__Start(((YsPlayerObj*)p)->command->field_6, p);
     case 316: return func_001d1408(p, m);
-    case 73: return changein_begin(p, *(u32*)(*(u8**)(p + 2884) + 12));
+    case 73: return changein_begin(p, ((YsPlayerObj*)p)->command->field_c);
     }
     return r;
 }
@@ -78,8 +79,8 @@ void summon_begin(u8*, u32) asm("summon_begin");
 void summon_invoke(u8* p, u8* q) asm("summon_invoke");
 void summon_invoke(u8* p, u8* q) {
     f17f488_w1672(p + 0x140, 0x8a, 8.0f, 0.0f);
-    *(u32*)(p + 0xb68) = ryj__PAX__start(GetSystemPax_w1672(), 0x13, 0, 1, 0, p);
-    YS__SHEET__sub_drive_count(*(u32*)(p + 0x48c), q[0x1c]);
+    ((YsSoraObj1d1*)p)->field_b68 = ryj__PAX__start(GetSystemPax_w1672(), 0x13, 0, 1, 0, p);
+    YS__SHEET__sub_drive_count((u32)((YsPlayerObj*)p)->sheet, q[0x1c]);
     summon_begin(p, *(u16*)q);
 }
 }  // namespace n001d1380
@@ -143,7 +144,7 @@ namespace n001d14b8 {
 void YS__PARTY___OVR_voice(void*) asm("YS__PARTY___OVR_voice");
 void YS__STDOBJ__VTABLE_SORA__voice(u8* p) asm("YS__STDOBJ__VTABLE_SORA__voice");
 void YS__STDOBJ__VTABLE_SORA__voice(u8* p) {
-    if (*(s32*)(p + 2896) != 6) YS__PARTY___OVR_voice(p);
+    if (((YsPlayerObj*)p)->kind != 6) YS__PARTY___OVR_voice(p);
 }
 }  // namespace n001d14b8
 

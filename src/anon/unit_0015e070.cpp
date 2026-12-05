@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_0015e070_structs.hpp"
 
 // 0x15e070-0x15eba8: two overlay classes that draw the queued 3D models with a copy of the current
 // kn::Projection and kn::Camera, then their rects. Class A (vtable 0x34c6e0: D1/D0 0x31e048/0x31e068, draw
@@ -172,12 +173,12 @@ void rectbase_set_uv_point(u8*, u64, u64) asm("rectbase_set_uv_point");
 void func_0014b628(u8*, u64) asm("func_0014b628");
 void dk__SpotBlend__SpotBlend(u8* p) asm("dk__SpotBlend__SpotBlend");
 void dk__SpotBlend__SpotBlend(u8* p) {
-    *(u32*)(p + 4) = 0;
+    ((DkSpotBlend*)p)->field_4 = 0;
     *(u32*)p = (u32)dk_spot_blend_vtable;
     u8* a = p + 144;
     rect_sprite_ctor_base(a);
     rect_sprite_create_packet_2(p + 416);
-    *(u32*)(p + 1200) = 0;
+    ((DkSpotBlend*)p)->field_4b0 = 0;
     func_0014b610(a, 0x131000070ULL);
     func_0014b608(a, 0x00ffffff00080140ULL);
     func_0014b5e0(a, 278);
@@ -213,13 +214,13 @@ extern u8 D_004f3820[] asm("D_004f3820");
 void gm__SPRITEFROM3D__draw_common(u32 p) asm("gm__SPRITEFROM3D__draw_common");
 void gm__SPRITEFROM3D__draw_common(u32 p) {
     u32 s1, s2;
-    *(u32*)(p + 4) = 0;
+    ((DkSpotBlend*)p)->field_4 = 0;
     *(u32*)p = (u32)dk_spot_blend_vtable;
     s1 = p + 144;
     rect_sprite_ctor_base(s1);
     s2 = p + 416;
     rect_sprite_create_packet_2(s2);
-    *(u32*)(p + 1200) = 0;
+    ((DkSpotBlend*)p)->field_4b0 = 0;
     func_0014b610(s1, 0x131000070ULL);
     func_0014b608(s1, 0x00ffffff00080140ULL);
     func_0014b5e0(s1, 278);
@@ -270,10 +271,10 @@ extern u8 D_004f3820[] asm("D_004f3820");
 void func_0014b220(u8*, u64, u64, u64, u64) asm("func_0014b220");
 void gm__FRAMEBUFFER__Init(u8* p) asm("gm__FRAMEBUFFER__Init");
 void gm__FRAMEBUFFER__Init(u8* p) {
-    *(u32*)(p + 4) = 0;
+    ((DkModelSprite*)p)->field_4 = 0;
     *(u32*)p = (u32)dk_model_sprite_vtable;
     rect_sprite_create_packet_2(p + 80);
-    *(u32*)(p + 864) = 0;
+    ((DkModelSprite*)p)->field_360 = 0;
     func_0014b610(D_004f3820, 0x131000070ULL);
     func_0014b608(D_004f3820, 0x80140);
     func_0014b5e0(D_004f3820, 6);
@@ -294,11 +295,11 @@ void dk__ModelSprite__ModelSprite(u32 p) asm("dk__ModelSprite__ModelSprite");
 void dk__ModelSprite__ModelSprite(u32 p) {
     u32 s2;
     u32 g;
-    *(u32*)(p + 4) = 0;
+    ((DkModelSprite*)p)->field_4 = 0;
     *(u32*)p = (u32)dk_model_sprite_vtable;
     s2 = p + 80;
     rect_sprite_create_packet_2(s2);
-    *(u32*)(p + 864) = 0;
+    ((DkModelSprite*)p)->field_360 = 0;
     g = (u32)D_004f3820;
     func_0014b610(g, 0x131000070ULL);
     func_0014b608(g, 0x80140);

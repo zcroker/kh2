@@ -35,4 +35,11 @@ U31F2F8_CHECK(WinBaseMembers, select, 0x33c);
 U31F2F8_CHECK(WinBaseMembers, tail, 0x4ac);
 U31F2F8_CHECK(WinBaseMembers, field_b6c, 0xb6c);
 
+// LIST<T> head used by the UNLINK_BODY list removers (the link word sits at a per-type offset in T).
+struct YsList2 {
+    u32 head;   // 0x0 first element
+    u32 tail;   // 0x4 last element
+};
+typedef char check_YsList2_tail[(offsetof(YsList2, tail) == 4) ? 1 : -1];
+
 #endif

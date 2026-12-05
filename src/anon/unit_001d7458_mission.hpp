@@ -39,12 +39,14 @@ struct YsMissionCount {
     u8 pad_0x18[0x10];
     u32 field_28;              // 0x28
     s32 count;                 // 0x2c current count (GetCount)
-    u8 pad_0x30[8];
+    u32 field_30;              // 0x30 cleared by the YS::MISSION constructor
+    u8 pad_0x34[4];
 };
 YS_CHECK_OFFSET(YsMissionCount, flags, 0xc);
 YS_CHECK_OFFSET(YsMissionCount, field_14, 0x14);
 YS_CHECK_OFFSET(YsMissionCount, field_28, 0x28);
 YS_CHECK_OFFSET(YsMissionCount, count, 0x2c);
+YS_CHECK_OFFSET(YsMissionCount, field_30, 0x30);
 typedef char check_YsMissionCount_size[(sizeof(YsMissionCount) == 0x38) ? 1 : -1];
 
 // YS::MISSION_GAUGE (52 bytes, three at 0x190).
@@ -57,12 +59,13 @@ struct YsMissionGauge {
     s32 field_1c;              // 0x1c
     u8 pad_0x20[0xc];
     f32 value;                 // 0x2c current value (SetGauge adds to it)
-    u8 pad_0x30[4];
+    u32 field_30;              // 0x30 cleared by the YS::MISSION constructor
 };
 YS_CHECK_OFFSET(YsMissionGauge, flags, 0xc);
 YS_CHECK_OFFSET(YsMissionGauge, max, 0x18);
 YS_CHECK_OFFSET(YsMissionGauge, field_1c, 0x1c);
 YS_CHECK_OFFSET(YsMissionGauge, value, 0x2c);
+YS_CHECK_OFFSET(YsMissionGauge, field_30, 0x30);
 typedef char check_YsMissionGauge_size[(sizeof(YsMissionGauge) == 0x34) ? 1 : -1];
 
 // YS::MISSION_WATCH (52 bytes, one at 0x22c): a MISSION2D plus a hi-timer handle and a param.

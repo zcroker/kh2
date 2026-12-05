@@ -1,0 +1,28 @@
+// Struct views used by src/anon/unit_00282c68.cpp (Tz::ItemInfo, Tz::CmTutorial).
+#pragma once
+#include "../common/types.h"
+#include <stddef.h>
+#include "../harata/libdk/sprite.hpp"
+
+// Tz::ItemInfo work (first argument of Tz::ItemInfo::MakeEmptyMsg).
+struct TzItemInfo283 {
+    u8 pad_0x0[0x1004];
+    u32 field_1004;             // 0x1004 passed to func_002811b0
+    u8 pad_0x1008[4];
+    u32 field_100c;             // 0x100c passed to func_002811b0
+};
+typedef char check_TzItemInfo283_field_1004[(offsetof(TzItemInfo283, field_1004) == 0x1004) ? 1 : -1];
+typedef char check_TzItemInfo283_field_100c[(offsetof(TzItemInfo283, field_100c) == 0x100c) ? 1 : -1];
+
+// Tz::CmTutorial work block (pointer at D_0035f2b8): four dk sprites after a 0x1a0 head.
+struct CmTutorialWork {
+    u8 pad_0x0[0x1a0];
+    dk::SpriteMessageLayout page;   // 0x1a0 page text (layout 15/16)
+    dk::SpriteMessageLayout list;   // 0x354 list (layout 18/19)
+    dk::SpriteLayout spr_508;       // 0x508
+    dk::SpriteLayout spr_6a0;       // 0x6a0
+};
+typedef char check_CmTutorialWork_page[(offsetof(CmTutorialWork, page) == 416) ? 1 : -1];
+typedef char check_CmTutorialWork_list[(offsetof(CmTutorialWork, list) == 852) ? 1 : -1];
+typedef char check_CmTutorialWork_spr_508[(offsetof(CmTutorialWork, spr_508) == 1288) ? 1 : -1];
+typedef char check_CmTutorialWork_spr_6a0[(offsetof(CmTutorialWork, spr_6a0) == 1696) ? 1 : -1];

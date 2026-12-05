@@ -6,6 +6,9 @@ typedef struct { f32 x, y, z, w; } Vq __attribute__((aligned(16)));
 typedef struct { u32 cur; u8 cnt; u8 on; u8 pad[2]; Vq (*key)[2]; } TrSt;
 typedef struct { u8 pad[8]; s32 n; u8 pad2[8]; s16 (*out)[2][3]; u8 pad3[4]; s32* poly; } TrObj;
 typedef struct { u8 pad0; s8 type; s16 count; u8 pad[12]; } PolyHdr;
+/* 40-byte record of a type 6 polygon: four colours, then four (x, y) points at 0x18. */
+typedef struct { u8 rgba[16]; u8 pad[8]; s16 pt[4][2]; } Prim40;
+typedef char check_Prim40_pt[(sizeof(Prim40) == 40) ? 1 : -1];
 void sceVu0CopyVector(Vq* d, Vq* s);
 void sceVu0SubVector(Vq* d, Vq* a, Vq* b);
 void ryj_shipoly_bone_spline_solve(Vq* in, s32 n, Vq* out);
@@ -143,17 +146,17 @@ void ryj_shipoly_bone_build(TrObj* obj, u8* prm, TrSt* st)
                         e[11] = e[15] = (f32)(u8)ai - da;
                     }
                     np = pos + step;
-                    *(s16*)(e + 24) = pos;
-                    *(s16*)(e + 28) = pos;
+                    ((Prim40*)e)->pt[0][0] = pos;
+                    ((Prim40*)e)->pt[1][0] = pos;
                     a -= da;
                     e[2] = e[6] = e[10] = e[14] = 0xff;
                     e[1] = e[5] = e[9] = e[13] = 0xff;
                     e[0] = e[4] = e[8] = e[12] = 0xff;
-                    *(s16*)(e + 36) = np - 1;
-                    *(s16*)(e + 32) = np - 1;
+                    ((Prim40*)e)->pt[3][0] = np - 1;
+                    ((Prim40*)e)->pt[2][0] = np - 1;
                     pos = np;
-                    *(s16*)(e + 26) = *(s16*)(e + 34) = h;
-                    *(s16*)(e + 30) = *(s16*)(e + 38) = y;
+                    ((Prim40*)e)->pt[0][1] = ((Prim40*)e)->pt[2][1] = h;
+                    ((Prim40*)e)->pt[1][1] = ((Prim40*)e)->pt[3][1] = y;
                     if (w < pos) pos = w;
                     if (a < 0.0f) a = 0.0f;
                 }

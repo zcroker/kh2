@@ -71,7 +71,7 @@ namespace n0018f218 {
 void func_0018f218(u8* p) asm("func_0018f218");
 void func_0018f218(u8* p) {
     void* o = (*(YsTrapRef**)p)->obj;
-    (*(void (**)(void*, void*))(*(u8**)o + 104))(o, *(void**)(p + 4));
+    (*(void (**)(void*, void*))(*(u8**)o + 104))(o, ((BD_VALUE*)p)[1].p);
 }
 }  // namespace n0018f218
 
@@ -381,9 +381,9 @@ void func_0018f6c0(u32 a0) {
     u32 s1 = func_001050d8(320);
 
     u32 t = *(u32*)s0;
-    u32 a2 = *(u32*)(s0 + 4);
-    u32 a3 = *(u32*)(s0 + 8);
-    u32 t0 = *(u32*)(s0 + 12);
+    u32 a2 = ((BD_VALUE*)s0)[1].u;
+    u32 a3 = ((BD_VALUE*)s0)[2].u;
+    u32 t0 = ((BD_VALUE*)s0)[3].u;
     YS__ATTACK_MAGIC__ATTACK_MAGIC(s1, (u32)((YsTrapRef*)t)->obj, a2, a3, t0, 0xffffffffu);
     *(u32*)s0 = s1;
 }
@@ -396,7 +396,7 @@ void func_0018f718(u32 a0) {
     u32 s1 = a0;
     u32 s0 = *(u32*)a0;
     if (YS__ATTACK__is_exist(s0) != 0) {
-        YS__ATTACK_MAGIC__set_size(s0, *(f32*)(s1 + 4), *(f32*)(s1 + 8));
+        YS__ATTACK_MAGIC__set_size(s0, ((BD_VALUE*)s1)[1].f, ((BD_VALUE*)s1)[2].f);
     }
 }
 }  // namespace n0018f718
@@ -595,7 +595,7 @@ void func_0018f9f8(u32 a0) {
     u32 s1 = a0;
     u32 s0 = *(u32*)a0;
     if (YS__ATTACK__is_exist(s0) != 0) {
-        func_001a4d70(s0, *(u32*)(s1 + 4));
+        func_001a4d70(s0, ((BD_VALUE*)s1)[1].u);
     }
 }
 }  // namespace n0018f9f8
@@ -607,7 +607,7 @@ void func_0018fa50(u32 a0) {
     u32 s1 = a0;
     u32 s0 = *(u32*)a0;
     if (YS__ATTACK__is_exist(s0) != 0) {
-        YS__ATTACK_MAGIC__set_time(s0, *(f32*)(s1 + 4), *(f32*)(s1 + 8), *(f32*)(s1 + 12));
+        YS__ATTACK_MAGIC__set_time(s0, ((BD_VALUE*)s1)[1].f, ((BD_VALUE*)s1)[2].f, ((BD_VALUE*)s1)[3].f);
     }
 }
 }  // namespace n0018fa50

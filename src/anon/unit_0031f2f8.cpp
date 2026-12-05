@@ -752,12 +752,12 @@ void slist_insert_after(LList_w1671* l, LNode_w1671* after, LNode_w1671* n) {
 // 0031fe00 (was src/anon/auto200_999.cpp)
 namespace n0031fe00 {
 #define UNLINK_BODY(link_offset)                                               \
-    u32 t7 = *(u32 *)a0;                                                       \
+    u32 t7 = ((YsList2 *)a0)->head;                                            \
     u32 t5;                                                                    \
     if (a1 == t7) {                                                            \
         u32 t7n = *(u32 *)(a1 + (link_offset));                                \
         t5 = 0;                                                                \
-        *(u32 *)a0 = t7n;                                                      \
+        ((YsList2 *)a0)->head = t7n;                                           \
     } else {                                                                   \
         u32 t6 = *(u32 *)(t7 + (link_offset));                                 \
         if (t6 != a1) {                                                        \
@@ -775,9 +775,9 @@ namespace n0031fe00 {
         u32 t7n = *(u32 *)(a1 + (link_offset));                                \
         *(u32 *)(t5 + (link_offset)) = t7n;                                    \
     }                                                                          \
-    u32 t7c = *(u32 *)(a0 + 4);                                                \
+    u32 t7c = ((YsList2 *)a0)->tail;                                           \
     if (a1 == t7c) {                                                           \
-        *(u32 *)(a0 + 4) = t5;                                                 \
+        ((YsList2 *)a0)->tail = t5;                                            \
     }                                                                          \
     *(u32 *)(a1 + (link_offset)) = 0;
 /*TARGET 0031fe00*/
@@ -1051,12 +1051,12 @@ void func_003201e0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 003201e8 (was src/anon/auto200_999.cpp)
 namespace n003201e8 {
 #define UNLINK_BODY(link_offset)                                               \
-    u32 t7 = *(u32 *)a0;                                                       \
+    u32 t7 = ((YsList2 *)a0)->head;                                            \
     u32 t5;                                                                    \
     if (a1 == t7) {                                                            \
         u32 t7n = *(u32 *)(a1 + (link_offset));                                \
         t5 = 0;                                                                \
-        *(u32 *)a0 = t7n;                                                      \
+        ((YsList2 *)a0)->head = t7n;                                           \
     } else {                                                                   \
         u32 t6 = *(u32 *)(t7 + (link_offset));                                 \
         if (t6 != a1) {                                                        \
@@ -1074,9 +1074,9 @@ namespace n003201e8 {
         u32 t7n = *(u32 *)(a1 + (link_offset));                                \
         *(u32 *)(t5 + (link_offset)) = t7n;                                    \
     }                                                                          \
-    u32 t7c = *(u32 *)(a0 + 4);                                                \
+    u32 t7c = ((YsList2 *)a0)->tail;                                           \
     if (a1 == t7c) {                                                           \
-        *(u32 *)(a0 + 4) = t5;                                                 \
+        ((YsList2 *)a0)->tail = t5;                                            \
     }                                                                          \
     *(u32 *)(a1 + (link_offset)) = 0;
 /*TARGET 003201e8*/
@@ -1249,12 +1249,12 @@ u32 func_00320458(u32 a, u16* b) { a -= *b; return a; }
 // 00320468 (was src/anon/auto200_999.cpp)
 namespace n00320468 {
 #define UNLINK_BODY(link_offset)                                               \
-    u32 t7 = *(u32 *)a0;                                                       \
+    u32 t7 = ((YsList2 *)a0)->head;                                            \
     u32 t5;                                                                    \
     if (a1 == t7) {                                                            \
         u32 t7n = *(u32 *)(a1 + (link_offset));                                \
         t5 = 0;                                                                \
-        *(u32 *)a0 = t7n;                                                      \
+        ((YsList2 *)a0)->head = t7n;                                           \
     } else {                                                                   \
         u32 t6 = *(u32 *)(t7 + (link_offset));                                 \
         if (t6 != a1) {                                                        \
@@ -1272,9 +1272,9 @@ namespace n00320468 {
         u32 t7n = *(u32 *)(a1 + (link_offset));                                \
         *(u32 *)(t5 + (link_offset)) = t7n;                                    \
     }                                                                          \
-    u32 t7c = *(u32 *)(a0 + 4);                                                \
+    u32 t7c = ((YsList2 *)a0)->tail;                                           \
     if (a1 == t7c) {                                                           \
-        *(u32 *)(a0 + 4) = t5;                                                 \
+        ((YsList2 *)a0)->tail = t5;                                            \
     }                                                                          \
     *(u32 *)(a1 + (link_offset)) = 0;
 /*TARGET 00320468*/

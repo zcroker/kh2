@@ -9,7 +9,9 @@ class VecSet;
 typedef int (*FriendCallback)(Friend*, int);
 
 struct FriendLayout {
-    char _pad0[2912];
+    char _pad0[0x9f4];
+    u32 field_9f4;      // 0x9f4 YS::TARGET (its first word is compared with field_cec)
+    char _pad9f8[0xb60 - 0x9f8];
     s32 personality;    // 0xb60 kn::FriendPersonality object (passed as a u32 handle)
     char _padb64[8];
     s32 state;          // 0xb6c
@@ -18,15 +20,23 @@ struct FriendLayout {
     f32 field_b80;      // 0xb80
     char _padb84[28];
     f32 field_ba0[4];   // 0xba0 direction tested with vdot in canWarp
-    char _padbb0[0x128];
+    char _padbb0[0xc60 - 0xbb0];
+    u32 field_c60;      // 0xc60 lock record (bit 0 tested by checkLostTarget_far)
+    char _padc64[0xcd8 - 0xc64];
     u32 field_cd8;      // 0xcd8 cleared by warpCntrl
     f32 field_cdc;      // 0xcdc set to 480.0f by warpCntrl
     u32 field_ce0;      // 0xce0 counted up by warpCntrl
-    char _padce4[20];
+    char _padce4[8];
+    u32 field_cec;      // 0xcec compared with field_9f4 (func_0010cdd8)
+    char _padcf0[8];
     s32 toScript;       // 0xcf8
     FriendCallback callFromScript;
 };
 #define KN_FRIEND_OFF(f) ((u32)&((FriendLayout*)0)->f)
+typedef char check_FriendLayout_field_9f4[(KN_FRIEND_OFF(field_9f4) == 0x9f4) ? 1 : -1];
+typedef char check_FriendLayout_field_c60[(KN_FRIEND_OFF(field_c60) == 0xc60) ? 1 : -1];
+typedef char check_FriendLayout_field_cec[(KN_FRIEND_OFF(field_cec) == 0xcec) ? 1 : -1];
+typedef char check_FriendLayout_toScript[(KN_FRIEND_OFF(toScript) == 0xcf8) ? 1 : -1];
 typedef char check_FriendLayout_personality[(KN_FRIEND_OFF(personality) == 0xb60) ? 1 : -1];
 typedef char check_FriendLayout_state[(KN_FRIEND_OFF(state) == 0xb6c) ? 1 : -1];
 typedef char check_FriendLayout_flags_b7c[(KN_FRIEND_OFF(flags_b7c) == 0xb7c) ? 1 : -1];

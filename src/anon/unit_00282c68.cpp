@@ -15,6 +15,7 @@
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
 #include "../tz/ui_accessors.hpp"
+#include "unit_00282c68_structs.hpp"
 #include "../tozawa/item_info.hpp"
 #include "../tozawa/multi_seq.hpp"
 #include "../tozawa/party_info.hpp"
@@ -60,7 +61,7 @@ void Tz__ItemInfo__MakeEmptyMsg(u8* p, s32 n) {
         return;
     }
     s32 idx;
-    if (n == 0) idx = item_info_lookup_msg(func_002811b0(*(u32*)(p + 4100), *(u32*)(p + 4108)));
+    if (n == 0) idx = item_info_lookup_msg(func_002811b0(((TzItemInfo283*)p)->field_1004, ((TzItemInfo283*)p)->field_100c));
     else idx = D_00374240[n];
     cmcomm_item_font_icon(idx, p + 4132, 0, 1);
     func_002595e8(p + func_002595e0() + 4132, func_00192048(0x8448));
@@ -387,10 +388,10 @@ void Tz__CmTutorial__CreateList(void) asm("Tz__CmTutorial__CreateList");
 void Tz__CmTutorial__CreateList(void) {
     if (!u_call4_00139d78_283(D_0035f2b8 + 852)) {
         func_0028d980(D_0035f2b8 + 852, 30022, D_0035ef68, D_0035ef64, camp_menu_lay, 18, 19, -1, 0);
-        *(s8**)(D_0035f2b8 + 1260) = D_0035f2b4 + 15;
+        ((CmTutorialWork*)D_0035f2b8)->list.field_198 = (u32)(D_0035f2b4 + 15);
         getXY_283(D_0035f2b8 + 852);
         resetA_283(D_0035f2b8 + 852);
-        *(s32*)(D_0035f2b8 + 1284) = 2;
+        ((CmTutorialWork*)D_0035f2b8)->list.field_1b0 = 2;
     }
     s8* s = D_0035f2b4 + 15;
     s += msgcopy_283(u_tail4_00192048_283(0xcbd8), s);
@@ -399,10 +400,10 @@ void Tz__CmTutorial__CreateList(void) {
         func_0028d980(D_0035f2b8 + 416, 30022, D_0035ef68, D_0035ef64, camp_menu_lay, 15, 16, -1, 0);
         getXY_283(D_0035f2b8 + 416);
         resetA_283(D_0035f2b8 + 416);
-        *(s32*)(D_0035f2b8 + 848) = 2;
+        ((CmTutorialWork*)D_0035f2b8)->page.field_1b0 = 2;
     }
     u8* o = D_0035f2b8 + 416;
-    *(u32*)(o + 408) = u_tail4_00192048_283(D_00374318[D_003742c8[D_0035f2b4[D_0035f2b4[14] + 4]].idx]);
+    ((dk::SpriteMessageLayout*)o)->field_198 = u_tail4_00192048_283(D_00374318[D_003742c8[D_0035f2b4[D_0035f2b4[14] + 4]].idx]);
 }
 }  // namespace n002833f8
 
@@ -465,13 +466,13 @@ s32 cmtutorial_is_loop(void) asm("cmtutorial_is_loop");
 // True when every active sub-object is in its expected state.
 s32 cmtutorial_is_loop(void) {
     s32 ok = 1;
-    if (func_00139d78(D_0035f2b8 + 852) && *(s32*)(D_0035f2b8 + 1240) != 0x13) ok = 0;
+    if (func_00139d78(D_0035f2b8 + 852) && ((CmTutorialWork*)D_0035f2b8)->list.sprite.field_184 != 0x13) ok = 0;
     if (ok) {
-        if (func_00139d78(D_0035f2b8 + 416) && *(s32*)(D_0035f2b8 + 804) != 0x10) ok = 0;
+        if (func_00139d78(D_0035f2b8 + 416) && ((CmTutorialWork*)D_0035f2b8)->page.sprite.field_184 != 0x10) ok = 0;
         if (ok) {
-            if (func_00139d78(D_0035f2b8 + 1288) && *(s32*)(D_0035f2b8 + 1676) != 2) ok = 0;
+            if (func_00139d78(D_0035f2b8 + 1288) && ((CmTutorialWork*)D_0035f2b8)->spr_508.field_184 != 2) ok = 0;
             if (ok) {
-                if (func_00139d78(D_0035f2b8 + 1696) && *(s32*)(D_0035f2b8 + 2084) != 5) ok = 0;
+                if (func_00139d78(D_0035f2b8 + 1696) && ((CmTutorialWork*)D_0035f2b8)->spr_6a0.field_184 != 5) ok = 0;
             }
         }
     }

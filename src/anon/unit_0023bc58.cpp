@@ -21,6 +21,7 @@
 #include "../tozawa/layfile.hpp"
 #include "../tozawa/file_address_layout.hpp"
 #include "../tozawa/mcard.hpp"
+#include "unit_0023c968_structs.hpp"
 
 // 0023bc58 (was src/anon/batch_w1703_nsa.cpp)
 namespace n0023bc58 {
@@ -93,7 +94,7 @@ void func_0023bfa0(u32* p) {
     p[2] = 0; p[3] = 0; p[4] = 0; p[5] = 0; p[6] = 0; p[7] = 0; p[8] = 0; p[9] = 0;
     p[10] = 0; p[11] = 0; p[12] = 0; p[13] = 0; p[14] = 0; p[15] = 0; p[16] = 0;
     p[17] = 0; p[18] = 0; p[19] = 0;
-    *(u8*)(p + 20) = 0;
+    ((U23C968_Layout*)p)->field_50 = 0;
     p[21] = 0;
     p[22] = 0;
 }
@@ -114,7 +115,7 @@ void YI__LAYOUT__LAYOUT(u32* p) {  // obj_ctor_36eae8
     p[2] = 0; p[3] = 0; p[4] = 0; p[5] = 0; p[6] = 0; p[7] = 0; p[8] = 0; p[9] = 0;
     p[10] = 0; p[11] = 0; p[12] = 0; p[13] = 0; p[14] = 0; p[15] = 0; p[16] = 0;
     p[17] = 0; p[18] = 0; p[19] = 0;
-    *(u8*)(p + 20) = 0;
+    ((U23C968_Layout*)p)->field_50 = 0;
     p[21] = 0;
     p[22] = 0;
 }
@@ -259,7 +260,7 @@ void func_0023c300(void* a0) {
 
     s1 = (u8*)a0;
 
-    a = (u8*)*(u32*)(s1 + 0x2c);
+    a = (u8*)((U23C968_Layout*)s1)->field_2c;
     if (a != 0) {
         s0 = a + (*(s32*)(a - 4) * 344);
         for (;;) {
@@ -268,13 +269,13 @@ void func_0023c300(void* a0) {
             }
             s0 -= 344;
             ((void(**)(void*))(*(u32*)s0))[0]((void*)s0);
-            a = (u8*)*(u32*)(s1 + 0x2c);
+            a = (u8*)((U23C968_Layout*)s1)->field_2c;
         }
         func_00106450((void*)(a - 4));
-        *(u32*)(s1 + 0x2c) = 0;
+        ((U23C968_Layout*)s1)->field_2c = 0;
     }
 
-    a = (u8*)*(u32*)(s1 + 0x30);
+    a = (u8*)((U23C968_Layout*)s1)->field_30;
     if (a != 0) {
         s0 = a + (*(s32*)(a - 4) * 344);
         for (;;) {
@@ -283,10 +284,10 @@ void func_0023c300(void* a0) {
             }
             s0 -= 344;
             ((void(**)(void*))(*(u32*)s0))[0]((void*)s0);
-            a = (u8*)*(u32*)(s1 + 0x30);
+            a = (u8*)((U23C968_Layout*)s1)->field_30;
         }
         func_00106450((void*)(a - 4));
-        *(u32*)(s1 + 0x30) = 0;
+        ((U23C968_Layout*)s1)->field_30 = 0;
     }
 }
 }  // namespace n0023c300
@@ -294,9 +295,9 @@ void func_0023c300(void* a0) {
 // 0023c3b0 (was gap)
 namespace n0023c3b0 {
 u8* func_0023c3b0(u8* p, s32 i) asm("func_0023c3b0");
-u8* func_0023c3b0(u8* p, s32 i) { return *(u8**)(p + 44) + i * 344; }
+u8* func_0023c3b0(u8* p, s32 i) { return (u8*)((U23C968_Layout*)p)->field_2c + i * 344; }
 u8* func_0023c3c8(u8* p, s32 i) asm("func_0023c3c8");
-u8* func_0023c3c8(u8* p, s32 i) { return *(u8**)(p + 48) + i * 344; }
+u8* func_0023c3c8(u8* p, s32 i) { return (u8*)((U23C968_Layout*)p)->field_30 + i * 344; }
 }  // namespace n0023c3b0
 
 // 0023c3e0 (was src/anon/batch_w243.cpp)
@@ -383,7 +384,7 @@ s32 func_0023c560(L23c* l, s32 i) { u32 c = l->cur * 20; u8* e = (u8*)l->ent; I2
 namespace n0023c598 {
 /*TARGET 0023c598*/
 void func_0023c598(void* self) asm("_Z13func_0023c598Pv");
-void func_0023c598(void* self) { *(s32*)((char*)self + 64) = 0; }
+void func_0023c598(void* self) { ((U23C968_Layout*)self)->field_40 = 0; }
 }  // namespace n0023c598
 
 // 0023c5a0 (was src/anon/tiny_auto80_queue.cpp)
@@ -439,7 +440,7 @@ f32 layout_get_all_frame_scaled(u32 a0) asm("_Z27layout_get_all_frame_scaledj");
 f32 layout_get_all_frame_scaled(u32 a0) {
     u32 s0 = a0;
     s32 v0 = (s32)YI__LAYOUT__GetAllFrame(s0);
-    return (f32)v0 * dk_vsync_frame_time * *(f32*)(s0 + 72);
+    return (f32)v0 * dk_vsync_frame_time * ((U23C968_Layout*)s0)->field_48;
 }
 }  // namespace n0023c6b8
 

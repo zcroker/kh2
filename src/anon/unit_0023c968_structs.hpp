@@ -38,18 +38,27 @@ struct U23C968_Layout {
     u32 anim_tab;           // 0x14 U23C968_AnimRec[]
     u8 pad_18[0x2c - 0x18];
     u32 field_2c;           // 0x2c base of 344-byte sequences (GetLoopMode)
-    u8 pad_30[0x38 - 0x30];
+    u32 field_30;           // 0x30 second 344-byte sequence array
+    u8 pad_34[0x38 - 0x34];
     s32 state;              // 0x38 2 and 3 = playing
-    u8 pad_3c[0x4c - 0x3c];
+    u8 pad_3c[0x40 - 0x3c];
+    s32 field_40;           // 0x40
+    u8 pad_44[0x48 - 0x44];
+    f32 field_48;           // 0x48 frame scale (layout_get_all_frame_scaled)
     u32 anim_index;         // 0x4c selects anim_tab[]
-    u8 pad_50[0x54 - 0x50];
+    u8 field_50;            // 0x50
+    u8 pad_51[0x54 - 0x51];
     s32 x;                  // 0x54
     s32 y;                  // 0x58
 };
 U23C968_CHECK(U23C968_Layout, seq_tab, 0x10);
 U23C968_CHECK(U23C968_Layout, anim_tab, 0x14);
 U23C968_CHECK(U23C968_Layout, field_2c, 0x2c);
+U23C968_CHECK(U23C968_Layout, field_30, 0x30);
 U23C968_CHECK(U23C968_Layout, state, 0x38);
+U23C968_CHECK(U23C968_Layout, field_40, 0x40);
+U23C968_CHECK(U23C968_Layout, field_48, 0x48);
+U23C968_CHECK(U23C968_Layout, field_50, 0x50);
 U23C968_CHECK(U23C968_Layout, anim_index, 0x4c);
 U23C968_CHECK(U23C968_Layout, x, 0x54);
 U23C968_CHECK(U23C968_Layout, y, 0x58);
