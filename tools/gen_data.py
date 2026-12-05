@@ -5,9 +5,10 @@
 
 RANGE is START-END in hex (END exclusive), for example 325bcc-366390. The tool:
 - leaves out every piece that something else already owns: layout.tsv functions, linked unit text
-  ranges, the data sections of linked units (the `sections` column of linked_units.tsv) and the rows of data_units.tsv;
+  ranges, the data sections of linked units (the `sections` column of linked_units.tsv) and the rows of data_units.tsv and data_units.local.tsv;
 - cuts what is left into files of about --split bytes (between half and twice that), at labels;
-- writes src/data/data_<start>.s per file and, with --add, adds the rows to data_units.tsv.
+- writes src/data/data_<start>.s per file and, with --add, adds the rows to data_units.local.tsv.
+  Both are git-ignored: they hold game data from your own copy and must never be committed.
 
 What goes into a file (bytes from SLPM_666.75):
 - a label at every address that something references: lui+addiu/lw pairs and $gp-relative accesses
@@ -41,7 +42,7 @@ BSS_HI = 0x2000000
 LINKED_ELF = ROOT / "out" / "linked.tmp.elf"
 SYMBOLS_LD = ROOT / "out" / "generated" / "symbols.ld"
 DATA_DIR = ROOT / "src" / "data"
-DATA_UNITS_TSV = ROOT / "data_units.tsv"
+DATA_UNITS_LOCAL_TSV = ROOT / "data_units.local.tsv"   # git-ignored list of the local data files
 
 
 # ---------------------------------------------------------------- inputs
@@ -260,7 +261,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("ranges", nargs="+", help="START-END in hex")
     ap.add_argument("--split", type=lambda t: int(t, 0), default=8192, help="target file size (bytes)")
-    ap.add_argument("--add", action="store_true", help="add the rows to data_units.tsv")
+    ap.add_argument("--add", action="store_true", help="add the rows to data_units.local.tsv (git-ignored)")
     ap.add_argument("--dry-run", action="store_true", help="only print the pieces")
     args = ap.parse_args()
 
@@ -380,11 +381,14 @@ def main() -> int:
         rows.append(f"{path.relative_to(ROOT).as_posix()}\t{a:08x}\t{b:08x}\n")
         print(f"wrote {path.relative_to(ROOT)} 0x{a:08x}-0x{b:08x} ({sum(y - x for x, y in f)} bytes, {len(f)} chunk(s))")
     if args.add:
-        old = DATA_UNITS_TSV.read_text()
+        old = DATA_UNITS_LOCAL_TSV.read_text() if DATA_UNITS_LOCAL_TSV.exists() else (
+            "# Local data units made from your own SLPM_666.75 by tools/gen_data.py (make local-data).\n"
+            "# Git-ignored: never commit it. Same columns as data_units.tsv; the build reads both.\n"
+            "source\tstart\tend\n")
         head = [l for l in old.splitlines(keepends=True) if l.startswith("#") or l.startswith("source\t")]
         body = [l for l in old.splitlines(keepends=True) if l not in head and l.strip()]
         body = sorted(set(body + rows), key=lambda l: int(l.split("\t")[1], 16))
-        DATA_UNITS_TSV.write_text("".join(head + body))
+        DATA_UNITS_LOCAL_TSV.write_text("".join(head + body))
     return 0
 
 

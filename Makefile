@@ -10,6 +10,8 @@ BUILD_INPUTS_STAMP := $(GEN)/build_inputs.stamp
 
 TARGET := $(ROOT)/kh2.elf
 TMP_LINK_ELF := $(OUT)/linked.tmp.elf
+# Git-ignored list of data files made from your own SLPM_666.75 (make local-data); empty if none.
+DATA_UNITS_LOCAL := $(wildcard $(ROOT)/data_units.local.tsv)
 FAST_LINK_ELF := $(OUT)/linked.fast.tmp.elf
 TMP_LD := $(GEN)/kh2.temp.ld
 CTORS_LD := $(ROOT)/src/data/ctors_dtors.ld
@@ -53,7 +55,7 @@ define require_slpm
 endef
 
 .PHONY: all build verify clean distclean preflight ps2-docker toolchain-check \
-        regen-layout progress inner-all shift-test inner-shift-test section-align pack-check inner-pack objdiff-config objdiff-report FORCE
+        regen-layout progress inner-all local-data local-data-clean shift-test inner-shift-test section-align pack-check inner-pack objdiff-config objdiff-report FORCE
 
 all: build
 
@@ -80,7 +82,7 @@ $(BOUNDARIES):
 	@echo "error: missing $(BOUNDARIES)" >&2
 	@exit 1
 
-$(GEN)/objects.mk $(GEN)/layout_status.tsv $(GEN)/symbols.ld: $(BOUNDARIES) $(ROOT)/functions.tsv $(wildcard $(ROOT)/data_names.tsv) $(ROOT)/linked_units.tsv $(ROOT)/data_units.tsv $(TOOLS)/build_elf.py $(TOOLS)/common.py
+$(GEN)/objects.mk $(GEN)/layout_status.tsv $(GEN)/symbols.ld: $(BOUNDARIES) $(ROOT)/functions.tsv $(wildcard $(ROOT)/data_names.tsv) $(ROOT)/linked_units.tsv $(ROOT)/data_units.tsv $(DATA_UNITS_LOCAL) $(TOOLS)/build_elf.py $(TOOLS)/common.py
 	@mkdir -p $(GEN)
 	@python3 $(TOOLS)/build_elf.py objects
 
@@ -99,7 +101,7 @@ $(TMP_LD): $(ROOT)/kh2.ld $(CTORS_LD) $(GEN)/cxx_sections.ld $(GEN)/bss_section.
 	     -e '/\/\* @BSS_SECTION@/r $(GEN)/bss_section.ld' \
 	     -e '/\/\* @BSS_SECTION@/d' $(ROOT)/kh2.ld > $@
 
-$(TARGET): $(SLPM) $(BOUNDARIES) $(ROOT)/linked_units.tsv $(ROOT)/data_units.tsv $(GEN)/objects.mk $(GEN)/layout_status.tsv $(GEN)/symbols.ld $(ROOT)/functions.tsv $(ROOT)/kh2.ld $(CTORS_LD) \
+$(TARGET): $(SLPM) $(BOUNDARIES) $(ROOT)/linked_units.tsv $(ROOT)/data_units.tsv $(DATA_UNITS_LOCAL) $(GEN)/objects.mk $(GEN)/layout_status.tsv $(GEN)/symbols.ld $(ROOT)/functions.tsv $(ROOT)/kh2.ld $(CTORS_LD) \
            $(TOOLS)/build_elf.py $(TOOLS)/common.py $(BUILD_INPUTS_STAMP)
 	@$(PS2_PREP)
 	@$(DOCKER_RUN_PS2) bash -lc '/usr/bin/make -j"$(MAKE_JOBS)" inner-all'
@@ -291,6 +293,22 @@ inner-pack: $(ELF_SECTIONS_OBJ) $(TMP_LD)
 	@mkdir -p $(PACK_DIR)
 	@/opt/ps2/gcc/bin/ee-ld --no-check-sections -T $(TMP_LD) -T $(LINK_RSP) -o $(PACK_LINKED_ELF) -L/opt/ps2/gcc/lib/gcc-lib/ee/3.2-ee-040921 -lgcc
 	@python3 $(TOOLS)/pack_elf.py pack --linked-elf $(PACK_LINKED_ELF) --sections-obj $(ELF_SECTIONS_OBJ) --out $(PACK_ELF)
+
+# Game data as local data units (notes/data.md): writes src/data/data_*.s and data_units.local.tsv
+# from your own SLPM_666.75 with tools/gen_data.py, then builds with them. Both are git-ignored and
+# must never be committed. Then `make pack-check` builds kh2.elf from the link alone.
+# gen_data.py needs a built tree (out/linked.tmp.elf and out/generated/symbols.ld from a full link).
+LOCAL_DATA_RANGES := 325bd0-366390 367418-37a4b4
+
+local-data: $(SLPM)
+	@rm -f $(ROOT)/data_units.local.tsv $(ROOT)/src/data/data_* $(GEN)/objects.mk
+	@test -f $(TMP_LINK_ELF) -a -f $(GEN)/symbols.ld || $(MAKE) --no-print-directory $(TARGET)
+	@python3 $(TOOLS)/gen_data.py $(LOCAL_DATA_RANGES) --add | tail -1
+	@$(MAKE) --no-print-directory build
+
+local-data-clean:
+	@rm -f $(ROOT)/data_units.local.tsv $(ROOT)/src/data/data_* $(GEN)/objects.mk
+	@$(MAKE) --no-print-directory build
 
 clean:
 	rm -rf $(OUT)/build

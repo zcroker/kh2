@@ -345,6 +345,7 @@ def compute_incremental_state(
         "registry": _path_stamp(REGISTRY_TSV),
         "units": _path_stamp(ROOT / "linked_units.tsv"),
         "data_units": _path_stamp(ROOT / "data_units.tsv"),
+        "data_units_local": _path_stamp(ROOT / "data_units.local.tsv"),
         # A changed linker script (or the .ctors/.dtors table) needs the full normalize.
         "kh2_ld": _path_stamp(ROOT / "kh2.ld"),
         "ctors_dtors": _path_stamp(CTORS_DTORS_LD),
@@ -1244,126 +1245,6 @@ def try_fast_link(linked_elf: Path, out_elf: Path, full_linked_elf: Path = FULL_
     return normalize_final_elf(linked_elf, out_elf)
 
 
-LOCAL_DATA_PREFIXES = (".sdata", ".rodata", ".lit4", ".lit8")
-ORIG_GP = 0x0037A800  # the game's gp (main sets it); target of R_MIPS_GPREL16 immediates
-_LO16_ACCESS_SIZE = {0x20: 1, 0x24: 1, 0x28: 1, 0x21: 2, 0x25: 2, 0x29: 2,
-                     0x37: 8, 0x3F: 8, 0x1E: 16, 0x1F: 16}  # lb/lbu/sb, lh/lhu/sh, ld/sd, lq/sq; else 4
-
-
-def retarget_local_data_refs(obj: Path, sym_name: str, code: bytes, orig_code: bytes, orig_image,
-                             func_addr: int | None = None) -> bytes:
-    """Compiler-generated anonymous data (float literal pools, string literals) is linked far from
-    its original address, so its %hi/%lo pairs never match. For each HI16/LO16 pair in this function
-    that targets a section symbol of .sdata/.rodata*/.lit*, take the original's immediates when the
-    original instructions are otherwise identical AND the original address holds the same bytes.
-    Switch jump tables are words with R_MIPS_32 relocations against this function's own text
-    section: they count as the same bytes when every entry, relocated to the function's original
-    address (func_addr), equals the original table."""
-    data = obj.read_bytes()
-    u32 = lambda o: int.from_bytes(data[o : o + 4], "little")
-    shoff, shnum, shstrndx = u32(0x20), int.from_bytes(data[0x30:0x32], "little"), int.from_bytes(data[0x32:0x34], "little")
-    secs = [tuple(u32(shoff + i * 40 + k * 4) for k in range(10)) for i in range(shnum)]
-    shstr = secs[shstrndx][4]
-    sname = lambda s: data[shstr + s[0] : data.index(b"\0", shstr + s[0])].decode()
-    symtab = next(s for s in secs if s[1] == 2)
-    strtab = secs[symtab[6]][4]
-    syms = []
-    for o in range(symtab[4], symtab[4] + symtab[5], 16):
-        name = data[strtab + u32(o) : data.index(b"\0", strtab + u32(o))].decode()
-        syms.append((name, u32(o + 4), data[o + 12], int.from_bytes(data[o + 14 : o + 16], "little")))
-    func = next((s for s in syms if s[0] == sym_name and (s[2] & 0xF) == 2), None)
-    if func is None:
-        return code
-    text_off, base, n = secs[func[3]][4], func[1], min(len(code), len(orig_code))
-    w = lambda buf, x: int.from_bytes(buf[x : x + 4], "little")
-    ow = lambda x: u32(text_off + base + x)
-    sext = lambda v: v - 0x10000 if v & 0x8000 else v
-    out = bytearray(code)
-
-    def jump_table_matches(shndx: int, src: int, dst: int) -> bool:
-        # R_MIPS_32 relocs in this data section, keyed by offset -> symbol index.
-        if func_addr is None:
-            return False
-        words = {}
-        for drel in (s for s in secs if s[1] == 9 and s[7] == shndx):
-            for o in range(drel[4], drel[4] + drel[5], 8):
-                if u32(o + 4) & 0xFF == 2:  # R_MIPS_32
-                    words[u32(o)] = u32(o + 4) >> 8
-        sec_off = secs[shndx][4]
-        count = 0
-        while (src + 4 * count) in words:
-            sym = syms[words[src + 4 * count]]
-            if (sym[2] & 0xF) != 3 or sym[3] != func[3]:  # next function's table starts here
-                break
-            label = u32(sec_off + src + 4 * count) - base + func_addr
-            if read_elf_vaddr(orig_image, dst + 4 * count, 4) != label.to_bytes(4, "little"):
-                return False
-            count += 1
-        return count > 0
-
-    reginfo = next((sec for sec in secs if sname(sec) == ".reginfo"), None)
-    gp0 = u32(reginfo[4] + 20) if reginfo and reginfo[5] >= 24 else 0
-    patched_hi: dict = {}  # (r_sym, compiled lui word) -> original lui word, for retargeted pairs
-    all_hi: list = []      # every HI16 against local data: (offset, r_sym)
-    for rel in (s for s in secs if s[1] == 9 and s[7] == func[3]):  # SHT_REL for this text section
-        hi = None
-        pend: list = []  # HI16s since the last LO16 (gcc may duplicate a lui into a delay slot)
-        for o in range(rel[4], rel[4] + rel[5], 8):
-            r_off, r_type, r_sym = u32(o) - base, u32(o + 4) & 0xFF, u32(o + 4) >> 8
-            if not 0 <= r_off <= n - 4:
-                continue
-            _name, _val, info, shndx = syms[r_sym]
-            if (info & 0xF) != 3 or not sname(secs[shndx]).startswith(LOCAL_DATA_PREFIXES):
-                continue
-            if r_type == 7:  # R_MIPS_GPREL16: short literal in .sdata, addressed from gp
-                # The link uses its own _gp; take the original immediate when the original
-                # instruction is otherwise identical and gp + its offset holds the same string.
-                x = r_off
-                if not (w(orig_code, x) ^ ow(x)) & 0xFFFF0000:
-                    sec = secs[shndx]
-                    # gas stores the offset minus the object's gp0 (.reginfo ri_gp_value).
-                    src = sext(ow(x) & 0xFFFF) + gp0
-                    dst = ORIG_GP + sext(w(orig_code, x) & 0xFFFF)
-                    end = data.find(b"\0", sec[4] + src)
-                    want = data[sec[4] + src : end + 1] if 0 <= src and end >= 0 else b""
-                    if want and read_elf_vaddr(orig_image, dst, len(want)) == want:
-                        out[x : x + 4] = orig_code[x : x + 4]
-                continue
-            if r_type == 5:  # R_MIPS_HI16
-                all_hi.append((r_off, r_sym))
-                hi = (r_off, r_sym)
-                pend.append(hi)
-                continue
-            extra, pend = [x for x, xs in pend[:-1] if xs == r_sym], []
-            if r_type != 6 or hi is None or hi[1] != r_sym:  # R_MIPS_LO16 paired with the last HI16
-                continue
-            h, l = hi[0], r_off
-            if any((w(orig_code, x) ^ ow(x)) & 0xFFFF0000 for x in (h, l)):
-                continue
-            src = ((ow(h) & 0xFFFF) << 16) + sext(ow(l) & 0xFFFF)
-            dst = ((w(orig_code, h) & 0xFFFF) << 16) + sext(w(orig_code, l) & 0xFFFF)
-            size = _LO16_ACCESS_SIZE.get(ow(l) >> 26, 4)
-            sec = secs[shndx]
-            want = data[sec[4] + src : sec[4] + src + size]
-            if (len(want) != size or read_elf_vaddr(orig_image, dst, size) != want) \
-                    and not jump_table_matches(shndx, src, dst):
-                continue
-            for x in (h, l):
-                out[x : x + 4] = orig_code[x : x + 4]
-            patched_hi[(r_sym, ow(h))] = w(orig_code, h)
-            # Duplicates of this same lui (identical compiled and original instruction words
-            # apart from the immediate, and the same immediates as the paired one) get it too.
-            for x in extra:
-                if (ow(x) == ow(h)) and ((w(orig_code, x) ^ w(orig_code, h)) & 0xFFFF0000) == 0 \
-                        and (w(orig_code, x) & 0xFFFF) == (w(orig_code, h) & 0xFFFF):
-                    out[x : x + 4] = orig_code[x : x + 4]
-    # A lui that gcc duplicated into a delay slot can be attached by gas to an earlier %lo of the same
-    # literal that belongs to a different lui (other register), so the pairing above misses it.
-    # Give it the original immediate when an identical lui of the same literal was retargeted to it.
-    for x, xs in all_hi:
-        if out[x : x + 4] != orig_code[x : x + 4] and patched_hi.get((xs, ow(x))) == w(orig_code, x):
-            out[x : x + 4] = orig_code[x : x + 4]
-    return bytes(out)
 
 
 def image_file_offset(image, addr: int, size: int) -> int | None:
@@ -1553,12 +1434,18 @@ def normalize_final_elf(linked_elf: Path, out_elf: Path) -> int:
                 pad = b.size - obj_sym.size
                 norm = compiled + (b"\x00" * pad)
             elif obj_sym.size > b.size:
-                norm = compiled[: b.size]
+                msg = (
+                    f"normalize-cxx-layout: ERROR {source} 0x{addr:08x}: "
+                    f"{obj_sym.name} is 0x{obj_sym.size:x} bytes, its slot only 0x{b.size:x}"
+                )
+                print(msg)
+                errors.append(msg)
+                continue
             else:
                 norm = compiled
 
+            # No immediate patching: the function's data references are relocations from the link.
             foff = addr_to_file_offset(addr)
-            norm = retarget_local_data_refs(obj, obj_sym.name, norm, orig_data[foff : foff + b.size], orig_image, addr)
             out_data[foff : foff + b.size] = norm
 
     if errors:

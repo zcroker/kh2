@@ -21,3 +21,4 @@ core
 
 # Game data generated locally from your own SLPM_666.75 (tools/gen_data.py); never commit it.
 src/data/data_*
+/data_units.local.tsv

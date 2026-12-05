@@ -5,8 +5,29 @@ The build copies those bytes from your own `SLPM_666.75`, and it still checks th
 result matches. Data labels named by address (`D_xxxxxxxx`) get their addresses from the build
 (`write_symbols_ld` in `tools/build_elf.py`).
 
-`tools/gen_data.py` can write data files (`src/data/data_<addr>.s`) from your own copy, for local
-study or local experiments such as `make pack-check`. These files are git-ignored. Never commit them.
+## Local data: `make local-data`
+
+`make local-data` makes the data files from your own `SLPM_666.75`:
+
+1. It deletes the old local files (`src/data/data_*`, `data_units.local.tsv`).
+2. If there is no built tree yet, it runs a normal build first (`tools/gen_data.py` needs
+   `out/linked.tmp.elf` and `out/generated/symbols.ld`).
+3. It runs `python3 tools/gen_data.py 325bd0-366390 367418-37a4b4 --add`. This writes 20
+   `src/data/data_<addr>.s` files and lists them in `data_units.local.tsv`.
+4. It builds again. Now the data comes from these files (the build still checks every byte).
+
+The build reads `data_units.tsv` (tracked, only the two `text_pad` files) and also
+`data_units.local.tsv` if it exists. Both the data files and `data_units.local.tsv` are git-ignored.
+Never commit them, and never copy anything from them into a tracked file.
+
+After `make local-data`, `make pack-check` prints `PACK MATCHED!`: the whole `kh2.elf` is built from
+the link alone. Without local data the normal `make` still works (the data bytes come from your
+`SLPM_666.75`), but `make pack-check` does not match.
+
+`make local-data-clean` deletes the local files and builds again without them.
+
+`tools/gen_data.py ... --add` always writes its rows to `data_units.local.tsv`, never to
+`data_units.tsv`.
 
 The rest of this file describes how data units work when you generate them locally.
 
@@ -34,7 +55,7 @@ same as in the retail game.
      not listed, it lands in `.cxx_data`/`.cxx_rodata` and the vtables that point at it differ.
 
 2. **Data units.** A file that holds only data for one fixed address range (no functions). The list
-   is `data_units.tsv` at the repo root:
+   is `data_units.tsv` at the repo root (plus the git-ignored `data_units.local.tsv` for files made from your own copy):
 
    ```
    source                    start     end
@@ -46,9 +67,9 @@ same as in the retail game.
    relocations (`.word func_00113a40`, `.word D_00330000`), so the linker fills them in. That is what
    will later let us move code and data.
 
-Today `src/data/` has 20 C files that cover every data byte of 0x325bd0-0x366390 and
-0x367418-0x37a4b4 that no linked unit owns. They were first written as `.s` by `tools/gen_data.py`.
-Two `.s` files (`text_pad_00100000.s`, `text_pad_00366acc.s`) hold the zero bytes between code
+After `make local-data`, `src/data/` has `.s` files that cover every data byte of 0x325bd0-0x366390
+and 0x367418-0x37a4b4 that no linked unit owns (before the data was removed from the repository,
+these were 20 hand-made C files). Two tracked `.s` files (`text_pad_00100000.s`, `text_pad_00366acc.s`) hold the zero bytes between code
 sections (alignment padding before units, and the 28 bytes before `_start`).
 
 ## .ctors and .dtors: src/data/ctors_dtors.ld
@@ -96,7 +117,7 @@ make
 
 What it does:
 - Leaves out what others own: functions in `layout.tsv`, the text ranges and data sections of linked
-  units, and the rows already in `data_units.tsv`.
+  units, and the rows already in `data_units.tsv` and `data_units.local.tsv`.
 - Cuts the rest into files of about 8 KB (`--split`), at labels.
 - Puts a label at every address that something points at: `lui`+`addiu`/`lw`/`sw`... pairs and
   `$gp`-relative accesses (gp = 0x37a800) in the code, and words in the data. Labels are global and use
@@ -117,10 +138,10 @@ Running it twice over the same range gives the same file.
 If a new row of `linked_units.tsv` lists a data section that a `src/data` file still holds, the build
 stops with an "overlaps" error. Then remake that data file:
 
-1. Delete its row from `data_units.tsv` and delete the file.
-2. Run `python3 tools/gen_data.py <start>-<end> --add` with the old row's range. It leaves out the new
-   unit's sections by itself.
-3. `make`. It must print `MATCHED!`.
+1. Run `make local-data` again. It makes all the files new and leaves out the new unit's sections
+   by itself.
+2. Or by hand: delete the file's row from `data_units.local.tsv` and the file, then run
+   `python3 tools/gen_data.py <start>-<end> --add` with the old row's range, then `make`.
 
 The same steps work after you rename things: `tools/rename_fn.py` already renames names inside
 `src/**/*.s`, so data files follow function renames.
@@ -150,7 +171,7 @@ The bytes and the relocations must stay the same. Rules:
   - Split the chunk at the right place.
   - Keep the odd bytes before the first aligned address in the `.s` file.
   - Use byte arrays.
-- The file goes in `data_units.tsv` like the `.s` (same `start`/`end`), with the `.c`/`.cpp` name.
+- The file goes in `data_units.local.tsv` like the `.s` (same `start`/`end`), with the `.c`/`.cpp` name.
   It is built with the normal `CFLAGS`/`CXXFLAGS` of the Makefile. Delete the `.s`.
 - A plain-range C file (no section attributes) also works: its `.data`, `.rodata`, `.sdata`... are
   placed at `start` in file order. Then the `-G` size, `.bss` for zero values and the order of the

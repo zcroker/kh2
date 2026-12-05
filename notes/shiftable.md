@@ -408,7 +408,7 @@ Rule for every step: `make` still prints `MATCHED!` and `cmp kh2.elf SLPM_666.75
 | 3 | **Done 2026-12-04** (one block; the split is open). `.bss` as one moving block: one NOLOAD output section of retail size after the data, names as `ADDR + offset`. Later split it into per-unit `.bss`. | 0.5 day, later split 3+ days | the split: yes, by address range |
 | 4 | **Done 2026-12-04** (`unit_002b6678.cpp` on 2026-12-05). crt0 and `$gp`: `_gp`, `_fbss`, `_end`, stack and heap as linker symbols in `sdk_asm_0010001c.s`. Fix the 14 `$28` reads and 8 C pins. | 0.5-1 day | no |
 | 5 | Remove hardcoded addresses: 423 hardcoded references in 137 objects (2026-12-04, by relocations). `out/shift/refcheck.tsv` gives the exact list per object. One object per job, it must still match. | 3-5 helper-days | yes, very well suited |
-| 6 | Take the last bytes off SLPM: write the 4 gap functions as asm units, move the 15 function-path functions into units (end `retarget_local_data_refs`), fix the typeinfo `:nocopy` sections. | 1-2 days | yes, small jobs |
+| 6 | **Mostly done 2026-12-05** (see "Step 6"). Take the last bytes off SLPM: write the 4 gap functions as asm units, move the 15 function-path functions into units (end `retarget_local_data_refs`), fix the typeinfo `:nocopy` sections. | 1-2 days | yes, small jobs |
 | 7 | **Done 2026-12-05** (see "Step 7"). `.ctors`/`.dtors`: add the 111 missing entries and keep retail order (list the objects in order in `kh2.ld`). | 1 day | no |
 | 8 | **Done 2026-12-04** (see "Step 8"). Alignment: record the real alignment of every section. VU/DMA data and `lq` targets need 16. Make the ordered script honour it. Test shifts of 4, 8, 16 and 64 bytes at several places. Also fix the 70 data words that point to data. | 1-2 days | partly (checking ranges) |
 | 9 | **Done 2026-12-04** except one function (see "Step 9" below). ELF packer: write `kh2.elf` from the link output alone (headers, `main`, `.reginfo`, overlay section, DVP sections with a rebuilt ovlytab). No SLPM bytes. Compare with `cmp`. | 1-2 days | no |
@@ -447,3 +447,36 @@ Rough total: about 2 weeks of single-agent work plus 3-5 helper-days of parallel
   `D_00378ad8`, the `.rodata` targets of many units) stay numbers, and `make shift-test` reports about
   2,029 `reloc-broken` `lui` pairs whose target did not move (base = grown target). That comes from the
   missing data, not from the code. With the local data they become `ADDR + offset` names.
+
+## Step 6 (mostly done 2026-12-05)
+
+- The 4 gap functions were already linked units (`src/sdk/libkernl_00366450.c`, `libkernl_00366824.s`,
+  `libkernl_00366dd0.c`, `libkernl_00366fd8.s`, see notes/data.md).
+- No section has the `:nocopy` mark any more (the typeinfo sections were fixed in the data commit).
+- 7 of the last 10 function-path functions are now linked units (rows in `linked_units.tsv`, flags
+  `-G0`, no data sections): `sdk_w2374.c` (0x366390), `sdk_w2377.c` (0x366570), `sdk_w2396.c`
+  (0x366640), `sdk_w1330.c` (0x3669c8), `batch_w1.cpp` (0x366db0), `sdk_w2395.c` (0x366df8),
+  `sdk_w2385.c` (0x3672e8). Each file held only that one function, so no source change was needed.
+- `retarget_local_data_refs` is gone from `tools/build_elf.py`: no function needed it any more. A
+  function-path function that links longer than its slot is now a build error (it used to be cut short).
+- Left: 3 functions on the function path (`.kh2cxx_<addr>`). They are explicit template
+  instantiations, so gcc puts them in `.gnu.linkonce.t.<name>` and not in `.text`, and other objects
+  that come earlier in the link (for example `magic.cpp`, whose destructor calls it) have the same
+  linkonce copy, which the linker keeps instead:
+  `src/yasui/libys/magiclist.cpp` (0x31f298, `LIST<YS::MAGIC>::Remove`),
+  `src/yasui/libys/itemeffectlist.cpp` (0x3204c8), `src/anon/attractlist.cpp` (0x3216c8).
+  They link as they are (no patching). To make them units, `link-sections` would need to place
+  `KEEP(*(.gnu.linkonce.t.<name>))` in the unit's section; that is the same thing the function path
+  does today, so it was not done.
+- Local data: `make local-data` (notes/data.md) makes the data files from your own copy, so
+  `make pack-check` matches again on a fresh clone.
+- `make shift-test` needs the local data too. Without it the data names are fixed addresses
+  (`PROVIDE` in `symbols.ld`), so a grow shows about 2,000 `reloc-broken`. With local data (2026-12-05,
+  default grow 0x100228:16): 1738 of 1744 sections moved, 0 reloc-broken, alignment 0, 14 hardcoded in
+  9 objects, none in the 7 new units. The 14: `lui` pairs in `unit_00128480.cpp` (0x200000),
+  `unit_002793b0.cpp` +0x18c (0x35f230, a real data address written as a number in the C code) and
+  `unit_002b2a18.cpp` +0x64 (0x374cd8); data words that look like addresses in `unit_001a2a50.cpp` and
+  `unit_00242478.cpp` (.rodata), and 6 words in the generated data files (0x114428, 0x16d700,
+  0x1f5100, 0x1f5400, 0x1e9c00, 0x3256c0). Most look like numbers; the `lui` ones are step 5 work.
+- Once, ee-ld crashed (segfault) inside `make shift-test` with 8 builds running on the machine; the
+  same link run again by hand and a second `make shift-test` worked. If it happens, run it again.

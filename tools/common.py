@@ -20,6 +20,8 @@ BOUNDARIES_TSV = ROOT / "layout.tsv"
 REGISTRY_TSV = ROOT / "functions.tsv"
 UNITS_TSV = ROOT / "linked_units.tsv"
 DATA_UNITS_TSV = ROOT / "data_units.tsv"
+# Rows for data files made locally from your own SLPM_666.75 (`make local-data`); git-ignored.
+DATA_UNITS_LOCAL_TSV = ROOT / "data_units.local.tsv"
 TARGET_PATH = ROOT / "kh2.elf"
 PS2_DOCKER_PREPARE = ROOT / "docker" / "ps2" / "prepare.sh"
 PS2_DOCKER_IMAGE = os.environ.get(
@@ -699,11 +701,20 @@ class DataUnit:
         return self.start <= addr < self.end
 
 
-def load_data_units(path: Path = DATA_UNITS_TSV) -> List[DataUnit]:
-    """Rows of data_units.tsv (source, start, end): data-only files linked at their original address."""
+def load_data_units(path: Optional[Path] = None) -> List[DataUnit]:
+    """Rows of data_units.tsv (source, start, end): data-only files linked at their original address.
+
+    Without a path: data_units.tsv plus the git-ignored data_units.local.tsv (if it exists)."""
     units: List[DataUnit] = []
+    paths = [path] if path is not None else [DATA_UNITS_TSV, DATA_UNITS_LOCAL_TSV]
+    for p in paths:
+        _load_data_units_file(p, units)
+    return units
+
+
+def _load_data_units_file(path: Path, units: List[DataUnit]) -> None:
     if not path.exists():
-        return units
+        return
     for lineno, parts in _iter_registry_parts(path):
         if parts[0] == "source":
             continue
@@ -717,7 +728,6 @@ def load_data_units(path: Path = DATA_UNITS_TSV) -> List[DataUnit]:
             if unit.start < other.end and other.start < unit.end:
                 raise ValueError(f"{path}:{lineno}: overlaps {other.source}")
         units.append(unit)
-    return units
 
 
 def src_to_obj(source: str) -> str:
