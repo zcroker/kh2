@@ -139,7 +139,6 @@ struct Vec82 {
     }
 } __attribute__((aligned(16)));
 struct V82z { f32 v[4]; } __attribute__((aligned(16)));
-extern const f32 D_0036cd18 asm("D_0036cd18") = 1.0f;
 void func_0018a958(u8*, u32, f32, f32) asm("func_0018a958");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 u32 func_00190208(u8*, u32) asm("func_00190208");
@@ -160,13 +159,7 @@ void YS__TARGET__make_collision(u8* a0, u8* a1)
 
         asm volatile("sqc2 $vf0, 0(%0)" : : "r"(a1 + 16) : "memory");
     }
-    {
-
-
-        const f32* k;
-        asm("" : "=r"(k) : "0"(&D_0036cd18));
-        ((YsCollisionPos*)a1)->pos[3] = *k;
-    }
+    ((YsCollisionPos*)a1)->pos[3] = 1.0f;
 }
 }  // namespace n001902a8
 

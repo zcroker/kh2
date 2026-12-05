@@ -1678,12 +1678,9 @@ void YS__BTLOBJ__reset_tornado(u32 a0, u32, u32, u32);
 namespace src36 {
 void YS__BTLOBJ__reset_tornado(u32 a0, u32, u32, u32) asm("_Z25YS__BTLOBJ__reset_tornadojjjj");
 void YS__BTLOBJ__reset_tornado(u32 a0, u32, u32, u32) {
-    register u32 p asm("$14") = a0 + 2640;
-    asm volatile("" : "+r"(p));
     u32 v = (u32)YS_BTL(a0)->field_aac;
-    if (v != 0) {
-        YS__ATTACK_CHECK__unhit(p, v);
-    }
+    if (v == 0) return;
+    YS__ATTACK_CHECK__unhit(a0 + 2640, v);
 }
 }
 

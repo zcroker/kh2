@@ -399,13 +399,14 @@ void unit_group_appear_obj(char* t, char* s) {
     if (!fl) {
         char* r = func_0016e920(((UgDefEntry*)s)->obj);
         if (YS__UNIT_GROUP__init_appear_sub(s)) {
-            u32 v = ((YsObjEntry*)r)->type;
-            if (v == 4 || v == 21) {
+            switch (((YsObjEntry*)r)->type) {
+            case 4: case 21:
                 if (func_0019ab30(t, ((UgDefEntry*)s)->id))
                     func_00199938(s, t);
-            } else {
+                break;
+            default:
                 func_00199938(s, t);
-                asm volatile("" ::: "memory");
+                break;
             }
         }
     }
