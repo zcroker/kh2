@@ -39,6 +39,20 @@ YS_CHECK_OFFSET(YsPartyParam, field_58, 0x58);
 
 YS_CHECK_OFFSET(YsPartyAbility, flags_14, 0x14);
 
+// Record at party+0x130 (check_blow_recov compares field_f8 with its float at 0x58).
+struct YsPartyRec130 {
+    u8 pad_0x0[0x58];
+    f32 field_58;               // 0x58
+};
+YS_CHECK_OFFSET(YsPartyRec130, field_58, 0x58);
+
+// Parameter block behind ys_pref_player (fields party.cpp reads).
+struct YsPartyPref {
+    u8 pad_0x0[0xa8];
+    f32 field_a8;               // 0xa8 scales the distance in the move-to-target step
+};
+YS_CHECK_OFFSET(YsPartyPref, field_a8, 0xa8);
+
 struct YsPartyObj : YsObj {
     u8 pad_0x9b4[0x4];
     u8* voice;                  // 0x9b8 points at voice_b08 or another voice handle

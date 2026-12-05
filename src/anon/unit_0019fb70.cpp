@@ -198,9 +198,9 @@ u32 func_0019fe48(u32 a0, u32, u32 a2) {
 // ---- 0019fe80 from src/anon/tiny.cpp
 namespace n0019fe80 {
 void sys_table_set_atkp(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_atkpjjjj");
-extern u8 D_01c62fb0 asm("D_01c62fb0");
+extern YsSysTables D_01c62fb0 asm("D_01c62fb0");
 void sys_table_set_atkp(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)(((u32)&D_01c62fb0 + 4)) = (u32)a0;
+    D_01c62fb0.atkp = (YsAttackTable*)a0;
 }
 }  // namespace n0019fe80
 
@@ -632,10 +632,10 @@ u32 func_001a0588(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001a05b8 from src/anon/tiny_auto80_queue.cpp
 namespace n001a05b8 {
 void YS__MISSION__AddComboCounter(u32, u32, f32) asm("_Z28YS__MISSION__AddComboCounterjjf");
-void func_001a05b8(u32* param_1) asm("_Z13func_001a05b8Pj");
-void func_001a05b8(u32* param_1) {
-    f32 v = *(f32*)((u8*)param_1 + 4);
-    YS__MISSION__AddComboCounter(param_1[0], 0u, v);
+void func_001a05b8(YsComboArg* param_1) asm("_Z13func_001a05b8Pj");
+void func_001a05b8(YsComboArg* param_1) {
+    f32 v = param_1->field_4;
+    YS__MISSION__AddComboCounter(param_1->field_0, 0u, v);
 }
 }  // namespace n001a05b8
 
@@ -1848,14 +1848,14 @@ s32 YS__SHEET__adjust_game_level(u8* a, s32 v, u8* b) {
 // ---- 001a2200 from src/anon/batch_wcx.cpp
 namespace n001a2200 {
 extern u32 ys_status_flags asm("ys_status_flags");
-u8* func_001ba158(void) asm("func_001ba158");
+YsWorldWork* func_001ba158(void) asm("func_001ba158");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 YS__SHEET__adjust_lose_count(u8* p, s32 n) asm("YS__SHEET__adjust_lose_count");
 s32 YS__SHEET__adjust_lose_count(u8* p, s32 n)
 {
     if (n <= 0) return n;
     if (!(ys_status_flags & 0x20000)) return n;
-    s32 c = *(s32*)(func_001ba158() + 8) + 1;
+    s32 c = func_001ba158()->field_8 + 1;
     if (c < 2) return n;
     if (YS__OBJ__is_exist((u8*)((YsSheet*)p)->owner) && (((YsSheet*)p)->owner_obj->flags_588 & 0x80)) {
         n /= c;
@@ -1914,15 +1914,10 @@ s32 YS__SHEET__adjust_combo_damage(u32 unused, s32 dmg, BonusSrc* p, BonusMask* 
 namespace n001a2438 {
 void YS__SHEET__set_element_rate(u32 a0, u32 a1, s32 a2) asm("_Z27YS__SHEET__set_element_ratejji");
 void YS__SHEET__set_element_rate(u32 a0, u32 a1, s32 a2) {
-    u32 t = (u32)((YsSheet*)a0)->field_264;
-    u32 i = a1 << 1;
-    s32 d = 100;
-    a1 = a1 + a0;
-    i = i + t;
-    a1 = a1 + 0x1A0;
-    u16 v = *(u16*)(i + 0x48);
+    YsSheet* s = (YsSheet*)a0;
+    u16 v = ((YsSheetRec264*)s->field_264)->element_rate[a1];
     s32 n = (s32)((u32)v * (u32)a2 + 99u);
-    *(u8*)(a1 + 8) = (u8)(n / d);
+    s->element_rate[a1] = (u8)(n / 100);
 }
 }  // namespace n001a2438
 
@@ -1931,8 +1926,8 @@ namespace n001a2478 {
 u32 count_div4_compare(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18count_div4_comparejjjjjjjj");
 u32 count_div4_compare(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18count_div4_comparejjjjjjjj");
 u32 count_div4_compare(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {                       
-    s32 value = *(s32*)(a0 + 4);
-    s32 limit = *(s32*)a0;
+    s32 value = ((YsCountLimit*)a0)->value;
+    s32 limit = ((YsCountLimit*)a0)->limit;
     s32 adjusted = value + 3;
     if (value < 0) {
         value = adjusted;
@@ -1945,22 +1940,22 @@ u32 count_div4_compare(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 // ---- 001a24a0 from src/anon/batch_w85.cpp
 namespace n001a24a0 {
 u32 YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
-u8* YS__ITEM_TABLE__get_param(u32) asm("YS__ITEM_TABLE__get_param");
+YsItemParam* YS__ITEM_TABLE__get_param(u32) asm("YS__ITEM_TABLE__get_param");
 void YS__ABILITY__set_item(void*, u16) asm("YS__ABILITY__set_item");
 struct St1a2 { u8 pad[392]; u16 s[4]; u8 p400[24]; u8 r[8]; u8 p432[28]; u8 f460[4]; };
 void YS__SHEET__apply_item(St1a2* o, u32 id) asm("YS__SHEET__apply_item");
 void YS__SHEET__apply_item(St1a2* o, u32 id) {
-    u8* v;
+    YsItemParam* v;
     s32 i;
     if (!id) return;
     v = YS__ITEM_TABLE__get_param(YS__ITEM_TABLE__Get(id));
     if (!v) return;
-    o->s[0] += v[4];
-    o->s[1] += v[5];
-    o->s[2] += v[6];
-    o->s[3] += v[7];
-    for (i = 0; i < 7; i++) o->r[i] = (o->r[i] * v[8 + i] + 99) / 100;
-    YS__ABILITY__set_item(o->f460, *(u16*)(v + 2));
+    o->s[0] += v->stat[0];
+    o->s[1] += v->stat[1];
+    o->s[2] += v->stat[2];
+    o->s[3] += v->stat[3];
+    for (i = 0; i < 7; i++) o->r[i] = (o->r[i] * v->rate[i] + 99) / 100;
+    YS__ABILITY__set_item(o->f460, v->ability);
 }
 }  // namespace n001a24a0
 

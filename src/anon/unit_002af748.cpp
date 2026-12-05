@@ -1,6 +1,8 @@
 // Linked unit (see linked_units.tsv).
 #include "../common/types.h"
 #include <stdarg.h>
+#include "../harata/libdk/sprite_obj.h"
+#include "jm_puzzle_work.hpp"
 
 // 002af748 (was src/anon/batch_wcx2.cpp)
 namespace n002af748 {
@@ -211,19 +213,19 @@ void Tz__JmPuzzle__SetupGame(void) {
     func_0028d980(r, n1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, -1, 0);
     func_00139620(r);
     func_0028dcc0(r, b);
-    *(s32*)(r + 0x1ac) = 3;
-    *(s32*)(r + 0x1a4) = attr;
+    ((DkSpriteMessage*)r)->field_1ac = 3;
+    ((DkSpriteMessage*)r)->color = attr;
     func_001395f8(r);
-    *(s32*)(r + 0x198) = (s32)o->sub;
+    ((DkSpriteMessage*)r)->text = (s32)o->sub;
     r = jm_puzzle_cursor + 22468;
     func_0028d980(r, n1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, -1, 0);
     func_00139620(r);
     func_0028dcc0(r, b);
     func_00138c68(r, 0, func_0023aa98(b + 24));
-    *(s32*)(r + 0x1ac) = 3;
-    *(s32*)(r + 0x1a4) = attr;
+    ((DkSpriteMessage*)r)->field_1ac = 3;
+    ((DkSpriteMessage*)r)->color = attr;
     func_001395f8(r);
-    *(s32*)(r + 0x198) = func_00192048(jmpuzzle_get_image_help_msg());
+    ((DkSpriteMessage*)r)->text = func_00192048(jmpuzzle_get_image_help_msg());
     if (o->w & 0x4000000) func_002b1af0();
     Tz__JmPuzzle__UpdateGra();
     Tz__JmPuzzle__UpdateHelpMess();
@@ -279,7 +281,7 @@ s32 func_002b2c80() asm("func_002b2c80");
 s32 jmpuzzle_any_obj_exists() asm("jmpuzzle_any_obj_exists");
 s32 Tz__JmPuzzle__UpdateCursor(s32) asm("Tz__JmPuzzle__UpdateCursor");
 s32 Tz__JmPuzzle__CheckComplete() asm("Tz__JmPuzzle__CheckComplete");
-extern u8* jm_puzzle_work asm("jm_puzzle_work");
+extern JmPuzzleWork* jm_puzzle_work asm("jm_puzzle_work");
 /*TARGET 002afe18*/
 void Tz__JmPuzzle__CtrlGame(void) asm("Tz__JmPuzzle__CtrlGame");
 void Tz__JmPuzzle__CtrlGame(void) {
@@ -330,7 +332,7 @@ void Tz__JmPuzzle__CtrlGame(void) {
         } else {
             s32 e = f & 8;
             if (f & 0x30008) {
-                if (e && (*(u32*)(jm_puzzle_work + 0x34) & 0x800)) goto l48;
+                if (e && (jm_puzzle_work->flags & 0x800)) goto l48;
                 Tz__JmPuzzle__FadeOutAll();
                 func_002b2c80();
                 if (e) {

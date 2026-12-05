@@ -19,6 +19,7 @@
 #include "../tozawa/menu_sound.hpp"
 #include "../tz/ui_accessors.hpp"
 #include "../tozawa/cmenu_item.hpp"
+#include "unit_001391c8_structs.hpp"
 
 // 00286d28 (was src/anon/batch_w1949_nsa.c)
 namespace n00286d28 {
@@ -132,7 +133,7 @@ s32 Tz__CmNewFlg__isAbilityHistMember(s32 mode, s32 id)
             u32 m = 1 << (id & 31);
             u32 k = ((u32)id >> 5) * 4;
             s32 t = 0;
-            if (*(u32*)((u8*)cm_new_flg_bits + k + 80) & m) t = (*(u32*)((u8*)s + k + 80) & m) != 0;
+            if (*(u32*)((u8*)cm_new_flg_bits->a + k) & m) t = (*(u32*)((u8*)s->a + k) & m) != 0;
             r = t;
         }
         if (mode == 0) return r;
@@ -278,14 +279,14 @@ void func_002874b0(u8* self) {
     u8* o;
     s32 i;
     o = heap_alloc_w96(448);
-    *(u32*)(o + 12) = 0;
+    ((Obj2DData*)o)->flags = 0;
     *(u32*)o = (u32)dk_sprite_image_vtable;
     func_002361a0(o + 32);
     *(u8**)self = o;
     func_0023f800((u32)self + 12);
     for (i = 0; i < 2; i++) {
         o = heap_alloc_w96(408);
-        *(u32*)(o + 12) = 0;
+        ((Obj2DData*)o)->flags = 0;
         *(u32*)o = (u32)dk_sprite_vtable;
         func_00239700((u32)o + 24);
         ((u8**)(self + 4))[i] = o;
@@ -320,7 +321,7 @@ void Tz__Mg2DTron__Mg2DTron(u8** o) asm("Tz__Mg2DTron__Mg2DTron");
 void Tz__Mg2DTron__Mg2DTron(u8** o) {
     Alloc287* a = dk_obj2d_heap->alloc;
     u8* v = a->vt[0](a, 448, 0);
-    *(u32*)(v + 12) = 0;
+    ((Obj2DData*)v)->flags = 0;
     *(u32*)v = (u32)dk_sprite_image_vtable;
     func_002361a0(v + 32);
     o[0] = v;
@@ -329,7 +330,7 @@ void Tz__Mg2DTron__Mg2DTron(u8** o) {
     for (s32 k = 1; k >= 0; k--) {
         a = dk_obj2d_heap->alloc;
         v = a->vt[0](a, 408, 0);
-        *(u32*)(v + 12) = 0;
+        ((Obj2DData*)v)->flags = 0;
         *(u32*)v = (u32)dk_sprite_vtable;
         func_00239700(v + 24);
         *slot++ = v;
@@ -1040,11 +1041,14 @@ end:
 
 // 00288088 (was src/anon/batch_w9.cpp)
 namespace n00288088 {
-u8* func_00167f18(u32) asm("func_00167f18");
+// Pad state returned by func_00167f18 (Pad in unit_0027f2b0.cpp).
+struct Pad288 { u8 pad_0x0[8]; u64 trig; };
+typedef char check_Pad288_trig[(offsetof(Pad288, trig) == 0x8) ? 1 : -1];
+Pad288* func_00167f18(u32) asm("func_00167f18");
 /*TARGET 00288088*/
 s32 Tz__MenuBase__isPressAnyKey(void) asm("Tz__MenuBase__isPressAnyKey");
 s32 Tz__MenuBase__isPressAnyKey(void) {
-    return *(u64*)(func_00167f18(0) + 8) != 0;
+    return func_00167f18(0)->trig != 0;
 }
 }  // namespace n00288088
 

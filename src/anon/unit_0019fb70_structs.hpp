@@ -84,3 +84,53 @@ struct YsSheetPool {
 };
 typedef char check_YsSheetPool_free_list[(offsetof(YsSheetPool, free_list) == 0x9a00) ? 1 : -1];
 typedef char check_YsSheetPool_nfree[(offsetof(YsSheetPool, nfree) == 0x9b00) ? 1 : -1];
+
+// System tables at D_01c62fb0: the bar read by func_0019f790, then the attack table pointer
+// (sys_table_set_atkp sets it; the YS__SHEET__ attack helpers read it as D_01c60000 + 0x2fb4).
+struct YsSysTables {
+    u32 bar;                // 0x0
+    YsAttackTable* atkp;    // 0x4
+};
+typedef char check_YsSysTables_atkp[(offsetof(YsSysTables, atkp) == 0x4) ? 1 : -1];
+
+// Record returned by YS::WORLDWORK::Get (word 0 is the current world id, see unit_001d4f40.cpp).
+struct YsWorldWork {
+    u32 world;              // 0x0
+    u32 field_4;            // 0x4
+    s32 field_8;            // 0x8 adjust_lose_count uses field_8 + 1
+};
+typedef char check_YsWorldWork_field_8[(offsetof(YsWorldWork, field_8) == 0x8) ? 1 : -1];
+
+// Item parameter record from YS__ITEM_TABLE__get_param (read by YS__SHEET__apply_item).
+struct YsItemParam {
+    u16 field_0;            // 0x0
+    u16 ability;            // 0x2 passed to YS__ABILITY__set_item
+    u8 stat[4];             // 0x4 added to the sheet's s[0..3]
+    u8 rate[7];             // 0x8 percent scales of the sheet's r[0..6]
+};
+typedef char check_YsItemParam_stat[(offsetof(YsItemParam, stat) == 0x4) ? 1 : -1];
+typedef char check_YsItemParam_rate[(offsetof(YsItemParam, rate) == 0x8) ? 1 : -1];
+
+// Counter pair read by count_div4_compare.
+struct YsCountLimit {
+    s32 limit;              // 0x0
+    s32 value;              // 0x4 compared as value / 4 >= limit
+};
+typedef char check_YsCountLimit_value[(offsetof(YsCountLimit, value) == 0x4) ? 1 : -1];
+
+// Argument record of func_001a05b8 (YS__MISSION__AddComboCounter wrapper).
+struct YsComboArg {
+    u32 field_0;            // 0x0 first argument of YS__MISSION__AddComboCounter
+    f32 field_4;            // 0x4 its float argument
+};
+typedef char check_YsComboArg_field_4[(offsetof(YsComboArg, field_4) == 0x4) ? 1 : -1];
+
+// Record at YsSheet::field_264 (YS__SHEET__set_element_rate reads its u16 table at 0x48).
+struct YsSheetRec264 {
+    u8 pad_0x0[0x48];
+    u16 element_rate[7];    // 0x48
+    u8 pad_0x56[2];
+    u16 field_58;           // 0x58 checked after AddExp
+};
+typedef char check_YsSheetRec264_element_rate[(offsetof(YsSheetRec264, element_rate) == 0x48) ? 1 : -1];
+typedef char check_YsSheetRec264_field_58[(offsetof(YsSheetRec264, field_58) == 0x58) ? 1 : -1];

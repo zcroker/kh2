@@ -6,6 +6,7 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "../tozawa/smenu_hb.hpp"
+#include "../harata/libdk/sprite_obj.h"
 
 // 00249ef0 (was src/anon/batch_w99.cpp)
 namespace n00249ef0 {
@@ -37,8 +38,8 @@ void Tz__TRTE__SetupSel(void)
         u8* o = func_002891b8(trte_sel, i);
         Tz__Select__SetExOffset(trte_sel, i, func_0023aa78(o + 24), 0);
         u32 x = func_0023aa98(o + 24);
-        *(u32*)(o + 432) = Tz__MenuUtil__GetAlignType(x);
-        *(u32*)(o + 428) = func_0028ddd8(x);
+        ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType(x);
+        ((DkSpriteMessage*)o)->field_1ac = func_0028ddd8(x);
         func_001395f8(o);
     }
     Tz__Select__SetCurrent(trte_sel, sel, 1, 0, 2);
@@ -585,7 +586,9 @@ void func_0028d980(Win24a*, s32, s32, s32, u32, s32, s32, s32, s32) asm("func_00
 void func_00139620(Win24a*) asm("func_00139620");
 void func_001395f8(u8*) asm("func_001395f8");
 void memset(u8*, s32, s32) asm("memset");
-u8* func_001d56c8(s32) asm("func_001d56c8");
+// Score record returned by YS::MINIGAME::GetScore (It70 in unit_0024cda8.cpp).
+struct MgScore249 { u8 type; u8 pad_0x1[3]; u32 value; };
+MgScore249* func_001d56c8(s32) asm("func_001d56c8");
 u32 YS__MESSAGE__Sprintf(u8*, char*, u32) asm("YS__MESSAGE__Sprintf");
 s32 func_00192b30(u32) asm("func_00192b30");
 u32 func_00192048(u32) asm("func_00192048");
@@ -606,11 +609,11 @@ void Tz__TRTE__CreateScore(void) {
     memset(D_0035ed98.p, 0, 32);
     D_0035ed88.p->f408 = D_0035ed98.p;
     u8* buf = D_0035ed98.p;
-    u8* v = func_001d56c8(10);
-    if (v[0] != 3) {
+    MgScore249* v = func_001d56c8(10);
+    if (v->type != 3) {
         func_00192c90(func_00192048(0xcb9b), buf);
     } else {
-        s32 n = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00371e98, *(u32*)(v + 4)));
+        s32 n = func_00192b30(YS__MESSAGE__Sprintf(buf, D_00371e98, v->value));
         func_00192c90(func_00192048(0xcb98), buf + n);
     }
     if (func_002891e8(trte_top_sel)) return;
@@ -709,7 +712,7 @@ void trte_mark_current_seen(void)
     if (!((D_0035ed9c >> i) & 1)) return;
     if (u_call4_00139d78(D_0035ed8c + i * 408)) {
         u8* o = D_0035ed8c + i * 408;
-        if (*(s32*)(o + 388) != 37) func_00138c10(o, 37);
+        if (((DkSprite*)o)->anim != 37) func_00138c10(o, 37);
     }
     Tz__SubMenu__SetNew(2, i);
 }
@@ -762,7 +765,9 @@ void select_init_with_tables(void*, s32, s32) asm("select_init_with_tables");
 void func_00288f48(void*, s32, s32, s32, s32) asm("func_00288f48");
 void Tz__SmHelpMsg__SmHelpMsg(void*) asm("Tz__SmHelpMsg__SmHelpMsg");
 void Tz__MenuCursor__SetPri(s32, s32) asm("Tz__MenuCursor__SetPri");
-u8* func_00103eb0(void) asm("func_00103eb0");
+// Menu mode record returned by func_00103eb0 (Mm in unit_0027f2b0.cpp).
+struct MenuMode249 { u32 field_0; u32 task_manager; };  // 0x4: passed to TASK_MANAGER__create_thread
+MenuMode249* func_00103eb0(void) asm("func_00103eb0");
 void TASK_MANAGER__create_thread(u32, s32, s32, void*, s32) asm("TASK_MANAGER__create_thread");
 void func_0024b510(void) asm("func_0024b510");
 typedef void* (*AllocFn)(void*, u32, void*);
@@ -799,7 +804,7 @@ void Tz__HBTE__Init(void) {
     D_0035edbc = new (*(W1925_Al**)(dk_obj2d_heap + 20)) W1925_T[3];
     D_0035edc5 = 0;
     Tz__MenuCursor__SetPri(30026, -1);
-    TASK_MANAGER__create_thread(*(u32*)(func_00103eb0() + 4), 0, 2000, (void*)func_0024b510, 4096);
+    TASK_MANAGER__create_thread(func_00103eb0()->task_manager, 0, 2000, (void*)func_0024b510, 4096);
 }
 }  // namespace n0024b210
 
@@ -979,8 +984,8 @@ void Tz__HBTE__Setup(void) {
             Tz__Select__SetItem(hbte_top_sel, i, 0, 0, D_0035edb0, D_00372030[i].f12, (u8*)&D_00372030[i], D_00372030[i].name);
             o = func_002891b8(hbte_top_sel, i);
             s32 p = func_0023aa98(o + 24);
-            *(s32*)(o + 432) = Tz__MenuUtil__GetAlignType(p);
-            *(s32*)(o + 428) = func_0028ddd8(p);
+            ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType(p);
+            ((DkSpriteMessage*)o)->field_1ac = func_0028ddd8(p);
             func_001395f8(o);
         }
         if (!(D_00372030[i].flag&1)) func_00139570(o);

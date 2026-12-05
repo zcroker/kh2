@@ -63,7 +63,8 @@ struct YsSheet {
     u16 wisdom2;                // 0x192
     u16 defence2;               // 0x194
     u16 ap2;                    // 0x196
-    u8 pad_0x198[0x1af - 0x198];
+    u8 pad_0x198[0x1a8 - 0x198];
+    u8 element_rate[7];         // 0x1a8 YS__SHEET__set_element_rate (percent, scaled by the 0x264 record)
     u8 drive_form;              // 0x1af start_drive arg 1; state code switched on (0..4)
     u8 drive_gauge;             // 0x1b0 add_drive, 0..100 (passed to dk__GAUGE_PLAYER__createDriveCircle)
     u8 drive_count;             // 0x1b1
@@ -103,5 +104,6 @@ typedef char check_YsSheet_ability[(offsetof(YsSheet, ability) == 0x1cc) ? 1 : -
 typedef char check_YsSheet_partram[(offsetof(YsSheet, partram) == 0x244) ? 1 : -1];
 typedef char check_YsSheet_flags[(offsetof(YsSheet, flags) == 0x250) ? 1 : -1];
 typedef char check_YsSheet_owner[(offsetof(YsSheet, owner) == 0x25c) ? 1 : -1];
+typedef char check_YsSheet_element_rate[(offsetof(YsSheet, element_rate) == 0x1a8) ? 1 : -1];
 typedef char check_YsSheet_field_264[(offsetof(YsSheet, field_264) == 0x264) ? 1 : -1];
 typedef char check_YsSheet_size[(sizeof(YsSheet) == 0x268) ? 1 : -1];

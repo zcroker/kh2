@@ -1655,15 +1655,15 @@ void YS__LIMIT__setup(Obj* self, f32 f)
     if (valid(r)) {
         s32 v = r->v;
         Sub* s = &self->sub;
-        /* The original addresses these words without the field types: as plain
-           field stores gcc reorders them (it can tell the fields apart). */
-        *(s32*)((u8*)s + 8) = -1;
-        *(s32*)((u8*)s + 20) = 0x1800;
-        *(s32*)((u8*)s + 12) = 0;
-        *(s32*)((u8*)s + 16) = 0;
+        /* Cast stores (*(s32*)&s->f): as plain field stores gcc reorders them
+           (it can tell the fields apart). */
+        *(s32*)&s->f8 = -1;
+        *(s32*)&s->f14 = 0x1800;
+        *(s32*)&s->fc = 0;
+        *(s32*)&s->f10 = 0;
         s->f1c = v;
         s->vt = (u32)ys_voice_ee_vtable;
-        *(s32*)((u8*)s + 4) = 2;
+        *(s32*)&s->f4 = 2;
         self->psub = s;
     }
     YS__LIMIT__set_image(self, self->s6c, D_0036da78);
@@ -2212,7 +2212,7 @@ void YS__LIMIT__reset_special_command(u32 a0) {
     if ((U1B_LIMIT(a0)->flags_40 & 8) != 0) {
         u32 s0 = a0;
         u32 obj = (u32)U1B_OBJ(U1B_LIMIT(a0)->owner)->field_b44;
-        FnA0 fn = (FnA0)(*(u32*)(*(u32*)obj + 0x18));
+        FnA0 fn = (*(FnA0**)obj)[6];
         fn(obj);
         U1B_LIMIT(s0)->field_3c = U1B_LIMIT(s0)->field_3c - 1;
         U1B_LIMIT(s0)->flags_40 = U1B_LIMIT(s0)->flags_40 & (u32)-9;
@@ -2675,7 +2675,7 @@ void YS__CHANGEIN__Thread(u32 a0) {
     ((YsU1bTask*)s0)->field_8 = func_0016a070(s1);
 
     u32 v0 = YS__CHANGEIN__exec(stack_buf, s0);
-    VirtCall fn = (VirtCall)(*(u32*)(*(u32*)v0 + 0x54));
+    VirtCall fn = (*(VirtCall**)v0)[21];
     fn(v0, 17, 0);
 }
 }  // namespace n001b5f68
@@ -2777,7 +2777,7 @@ void YS__CHANGEFORM__CHANGEFORM(W8021T* t, W8021Owner* o, s32 id, s32 x) {
     t->owner = o;
     t->id = id;
     t->x = x;
-    *(u32*)((u8*)t + 12) = 0;  /* t->flags: the field form makes gcc reorder the stores */
+    *(u32*)&t->flags = 0;  /* cast store: the plain field form makes gcc reorder the stores */
     t->f10 = 0;
     t->f14 = 0;
     t->f1c = 0;
@@ -2849,7 +2849,7 @@ void u_tail4_001b6298(W8021T* t, W8021Owner* o, s32 id, s32 x) {
     t->owner = o;
     t->id = id;
     t->x = x;
-    *(u32*)((u8*)t + 12) = 0;  /* t->flags: the field form makes gcc reorder the stores */
+    *(u32*)&t->flags = 0;  /* cast store: the plain field form makes gcc reorder the stores */
     t->f10 = 0;
     t->f14 = 0;
     t->f1c = 0;

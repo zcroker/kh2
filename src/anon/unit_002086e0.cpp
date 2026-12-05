@@ -8,6 +8,7 @@
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
 #include <stdarg.h>
+#include "unit_001e8ac8_ppp.h"
 typedef f32 FMTX65b[4][4] __attribute__((aligned(16)));
 typedef f32 FMTX206[4][4] __attribute__((aligned(16)));
 typedef f32 FMTX208[4][4] __attribute__((aligned(16)));
@@ -18,25 +19,29 @@ namespace n002086e0 {
 
 struct O208 { u8 pad[16]; u8* items; u8* b; u8* c; s32 n; u16 f32; };
 struct A208 { u8 pad[30]; u16 max; u16 delay; };
+// One 176-byte particle slot of O208::items.
+struct MbPart { u8 pad_0x0[0x40]; u16 alive; u8 pad_0x42[0xb0 - 0x42]; };
+typedef char check_MbPart_alive[(offsetof(MbPart, alive) == 0x40) ? 1 : -1];
+typedef char check_MbPart_size[(sizeof(MbPart) == 0xb0) ? 1 : -1];
 extern u32 ppp_stop asm("ppp_stop");
-extern u8* ppp_part_mng asm("ppp_part_mng");
-void megabirth_model_calc(O208*, A208*, u8*, u32, u8*) asm("megabirth_model_calc");
-void megabirth_model_birth(O208*, A208*, u32, u8*, u8*, u8*) asm("megabirth_model_birth");
+extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+void megabirth_model_calc(O208*, A208*, MbPart*, u32, u8*) asm("megabirth_model_calc");
+void megabirth_model_birth(O208*, A208*, u32, MbPart*, u8*, u8*) asm("megabirth_model_birth");
 /*TARGET 002086e0*/
 // Updates spawn slots: live ones tick, free ones spawn after the delay (up to max per call).
 void megabirth_model_update(O208* o, A208* a, u32 arg) asm("megabirth_model_update");
 // Updates spawn slots: live ones tick, free ones spawn after the delay (up to max per call).
 void megabirth_model_update(O208* o, A208* a, u32 arg) {
     s32 cnt = 0;
-    u8* it = o->items;
+    MbPart* it = (MbPart*)o->items;
     u8* b = o->b;
     u8* c = o->c;
     s32 n = o->n;
     if (ppp_stop) return;
-    if (*(u64*)(ppp_part_mng + 168) & 0xff0000ff00ULL) return;
+    if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
     o->f32++;
     for (s32 i = 0; i < n; i++) {
-        if (*(u16*)(it + 64)) {
+        if (it->alive) {
             megabirth_model_calc(o, a, it, arg, c);
         } else if (a->delay <= o->f32 && cnt < a->max) {
             megabirth_model_birth(o, a, arg, it, b, c);
@@ -44,7 +49,7 @@ void megabirth_model_update(O208* o, A208* a, u32 arg) {
         }
         if (b) b += 64;
         if (c) c += 32;
-        it += 176;
+        it++;
     }
     if (cnt > 0) o->f32 = 0;
 }
@@ -54,35 +59,50 @@ void megabirth_model_update(O208* o, A208* a, u32 arg) {
 namespace n00208828 {
 struct EmH { f32 v[4]; u8* parts; u8* p20; u8* p24; s32 count; };
 struct CtxG { u8 pad0[12]; s32* off; };
+// MegaBirth model program input record (A208 in n002086e0 is the same record).
+struct MbDef {
+    u8 pad_0x0[0x1c];
+    u16 count;                 // 0x1c number of particle slots to allocate
+    u8 pad_0x1e[0xd0 - 0x1e];
+    f32 dir[3];                // 0xd0 normalised into EmH::v
+    u8 pad_0xdc[0x101 - 0xdc];
+    u8 use_p24;                // 0x101 non-zero: allocate EmH::p24 (32 bytes per slot)
+    u8 pad_0x102[4];
+    u8 use_p20;                // 0x106 non-zero: allocate EmH::p20 (64 bytes per slot)
+};
+typedef char check_MbDef_count[(offsetof(MbDef, count) == 0x1c) ? 1 : -1];
+typedef char check_MbDef_dir[(offsetof(MbDef, dir) == 0xd0) ? 1 : -1];
+typedef char check_MbDef_use_p24[(offsetof(MbDef, use_p24) == 0x101) ? 1 : -1];
+typedef char check_MbDef_use_p20[(offsetof(MbDef, use_p20) == 0x106) ? 1 : -1];
 extern u8* ppp_data_header asm("ppp_data_header");
 u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void memset(u8*, s32, s32) asm("_Z6memsetjjjj");
 void sceVu0Normalize(EmH*, EmH*) asm("sceVu0Normalize");
-s32 megabirth_model_can_update(EmH*, u8*) asm("megabirth_model_can_update");
-void megabirth_model_update(EmH*, u8*, u8*) asm("megabirth_model_update");
-void func_00208828(u8* base, u8* d, CtxG* c) asm("func_00208828");
-void func_00208828(u8* base, u8* d, CtxG* c) {
+s32 megabirth_model_can_update(EmH*, MbDef*) asm("megabirth_model_can_update");
+void megabirth_model_update(EmH*, MbDef*, u8*) asm("megabirth_model_update");
+void func_00208828(u8* base, MbDef* d, CtxG* c) asm("func_00208828");
+void func_00208828(u8* base, MbDef* d, CtxG* c) {
     EmH* e = (EmH*)(base + c->off[2] + 160);
     u8* w = base + c->off[1] + 160;
     if (e->parts == 0) {
-        e->count = *(u16*)(d + 28);
+        e->count = d->count;
         if ((e->parts = pppAlloc(ppp_data_header, e->count * 176)) != 0)
             memset(e->parts, 0, e->count * 176);
-        if (d[262]) {
+        if (d->use_p20) {
             if ((e->p20 = pppAlloc(ppp_data_header, e->count << 6)) != 0)
                 memset(e->p20, 0, e->count << 6);
         }
-        if (d[257]) {
+        if (d->use_p24) {
             if ((e->p24 = pppAlloc(ppp_data_header, e->count << 5)) != 0)
                 memset(e->p24, 0, e->count << 5);
         }
-        e->v[0] = *(f32*)(d + 208);
-        e->v[1] = *(f32*)(d + 212);
-        e->v[2] = *(f32*)(d + 216);
+        e->v[0] = d->dir[0];
+        e->v[1] = d->dir[1];
+        e->v[2] = d->dir[2];
         *(s32*)&e->v[3] = 0;
         sceVu0Normalize(e, e);
     }
-    if (megabirth_model_can_update(e, d)) { void (*f)(EmH*, u8*, u8*) = megabirth_model_update; f(e, d, w); }
+    if (megabirth_model_can_update(e, d)) { void (*f)(EmH*, MbDef*, u8*) = megabirth_model_update; f(e, d, w); }
 }
 }  // namespace n00208828
 
@@ -104,14 +124,17 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 // 0x001e2298: definition moved into src/anon/unit_001e0cb8.cpp
 
 // --------------------
+// Emitter state (EmH in n00208828); only the word at 0x14 is read here.
+struct EmR { f32 v[4]; u8* parts; s32 p20; };
+typedef char check_EmR_p20[(offsetof(EmR, p20) == 0x14) ? 1 : -1];
 extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
-void func_002f4000_x8625(void*, u8*, u8*) asm("sceVu0UnitMatrix");
+void func_002f4000_x8625(void*, u8*, EmR*) asm("sceVu0UnitMatrix");
 void func_002f3d08_x8626(void*, u8*, u8*) asm("sceVu0MulMatrix");
 /*TARGET 00208978*/
-void megabirth_model_reset_matrix(void* a, u8* b, u8* c) asm("megabirth_model_reset_matrix");
-void megabirth_model_reset_matrix(void* a, u8* b, u8* c) {
-    s32 n = *(s32*)(c + 20);
+void megabirth_model_reset_matrix(void* a, u8* b, EmR* c) asm("megabirth_model_reset_matrix");
+void megabirth_model_reset_matrix(void* a, u8* b, EmR* c) {
+    s32 n = c->p20;
     func_002f4000_x8625(a, b, c);
     switch (b[38]) {
     case 0: case 2: case 4: case 6: case 8:

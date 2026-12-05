@@ -11,10 +11,11 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "jm_puzzle_work.hpp"
 
 // 002aeb28 (was src/tozawa/jm_puzzle.cpp)
 namespace Tz { // method 002aeb28
-extern u8* jm_puzzle_work asm("jm_puzzle_work");
+extern JmPuzzleWork* jm_puzzle_work asm("jm_puzzle_work");
 void memset(void*, u32, u32) asm("memset");
 void JmPuzzle::InitInfo() {
     u32 s0 = 0x00360000;
@@ -22,33 +23,33 @@ void JmPuzzle::InitInfo() {
     memset((void*)jm_puzzle_work, 0, 152);
 
     {
-        u8* p = jm_puzzle_work;
+        JmPuzzleWork* p = jm_puzzle_work;
         s32 m = -1;
-        *(s8*)(p + 52) = (s8)m;
+        p->flags_b = (s8)m;
     }
 
     {
         s32 m = -257;
-        u8* p = jm_puzzle_work;
-        u32 w = *(u32*)(p + 52);
+        JmPuzzleWork* p = jm_puzzle_work;
+        u32 w = p->flags;
         w = w & (u32)m;
-        *(u32*)(p + 52) = w;
+        p->flags = w;
     }
 
     {
         s32 m = -513;
-        u8* p = jm_puzzle_work;
-        u32 w = *(u32*)(p + 52);
+        JmPuzzleWork* p = jm_puzzle_work;
+        u32 w = p->flags;
         w = w & (u32)m;
-        *(u32*)(p + 52) = w;
+        p->flags = w;
     }
 
     {
         s32 m = -2049;
-        u8* p = jm_puzzle_work;
-        u32 w = *(u32*)(p + 52);
+        JmPuzzleWork* p = jm_puzzle_work;
+        u32 w = p->flags;
         w = w & (u32)m;
-        *(u32*)(p + 52) = w;
+        p->flags = w;
     }
 }
 }  // Tz

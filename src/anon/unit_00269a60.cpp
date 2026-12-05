@@ -1,6 +1,7 @@
 // Linked unit 0x00269658-0x0026a900 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>
+#include "../harata/libdk/sprite_obj.h"
 
 // 00269658 (was whole asm src/anon/asm_00269658.s)
 // Fills the 9 list rows of a menu page, then walks 5 categories (counts from get_indexed_word, ability mask from
@@ -64,9 +65,9 @@ void Tz__CmEquip__UpdateTopList(void)
     for (; cat < 9; cat++) {
         func_00138c10(func_002891b8(camp_menu_list_sel, cat), D_0035ef6c);
         func_00138c10(base + cat * 436 + 24304, v);
-        *(s32*)(base + cat * 436 + 24712) = 0;
+        ((DkSpriteMessage*)(base + cat * 436 + 24304))->text = 0;
         func_00138c10(base + cat * 436 + 3376, D_0035ef6c);
-        *(s32*)(base + cat * 436 + 3784) = 0;
+        ((DkSpriteMessage*)(base + cat * 436 + 3376))->text = 0;
     }
     for (cat = 0; cat < 5; cat++) n[cat] = get_indexed_word(func_00257130(), cat);
 
@@ -108,7 +109,7 @@ void Tz__CmEquip__UpdateTopList(void)
                 }
                 u8* o = base + slot * 436 + 3376;
                 func_00138c10(o, a);
-                *(s32*)(o + 408) = func_00192048(b);
+                ((DkSpriteMessage*)o)->text = func_00192048(b);
             }
             if (cat != 1) a = A38(cat); else a = D_00373748[i];
             b = (top + slot) % nwrap;
@@ -302,7 +303,7 @@ s32 Tz__CmEquip__isBaseLoop(void)
     if (o && u_call4_00139d78(o)) {
         s32 v = 228;
         if (k != 2) v = D_00373798[func_00269508(func_002570a0(2))].c;
-        r = *(s32*)(o + 388) == v;
+        r = ((DkSprite*)o)->anim == v;
     }
     return r;
 }
@@ -323,7 +324,7 @@ extern E6 D_00373798[] asm("D_00373798");
 extern E6 D_003737c8[] asm("D_003737c8");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 static inline void set_0026a060(u8* q, s32 v) {
-    if (func_00139d78(q) && *(s32*)(q + 0x184) != v) func_00138c10(q, v);
+    if (func_00139d78(q) && ((DkSprite*)q)->anim != v) func_00138c10(q, v);
 }
 /*TARGET 0026a060*/
 void Tz__CmEquip__SetLoopList(void) asm("Tz__CmEquip__SetLoopList");
@@ -475,11 +476,11 @@ void Tz__CmEquip__UpdateTopSelActive(void* target, u8 follow)
             }
             func_0028d8c0(obj, n, D_0035ef68, D_0035ef64, camp_menu_lay, id, -1, 0);
             func_0028dcc0(obj, work);
-            func_00138c78(*(u32*)(func_0028d0e0(target) + 396), &x, &y);
+            func_00138c78(((DkSprite*)func_0028d0e0(target))->parent, &x, &y);
             func_00138c68(obj, x, y);
         }
         if (follow) {
-            func_00138c78(*(u32*)(func_0028d0e0(target) + 396), &x, &y);
+            func_00138c78(((DkSprite*)func_0028d0e0(target))->parent, &x, &y);
             func_00138c68(obj, x, y);
         }
         if (func_00139d78(work + 2504) && !follow) return;

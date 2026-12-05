@@ -23,7 +23,7 @@ s32 YS__PARTY__ctor_b(u8* p, u32 a1, u32 a2, u32 a3) {
     YS_PARTY(p)->field_ae4 = 0;
     YS_PARTY(p)->field_aec = 0;
     *(u32*)p = (u32)&D_0034e8b8;
-    s32 v = offset_table_get_entry(*(u16*)(YS_PARTY(p)->entry_bytes + 78));
+    s32 v = offset_table_get_entry(YS_PARTY(p)->entry->field_4e);
     YS_PARTY(p)->field_af0 = v;
     YS_PARTY(p)->field_af4 = 0;
     YS_PARTY(p)->field_b00 = 0;
@@ -73,7 +73,7 @@ s32 YS__PARTY__PARTY(u8* p, u32 a1, u32 a2, u32 a3) {
     YS_PARTY(p)->field_ae4 = 0;
     YS_PARTY(p)->field_aec = 0;
     *(u32*)p = (u32)&D_0034e8b8;
-    s32 v = offset_table_get_entry(*(u16*)(YS_PARTY(p)->entry_bytes + 78));
+    s32 v = offset_table_get_entry(YS_PARTY(p)->entry->field_4e);
     YS_PARTY(p)->field_af0 = v;
     YS_PARTY(p)->field_af4 = 0;
     YS_PARTY(p)->field_b00 = 0;
@@ -691,12 +691,12 @@ u32 func_0016a080(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_0016a080");
 u32 func_001762c0(u32, u32) asm("func_001762c0");
 u32 sklt_find(u32, u32, u32, u32, u32, u32, u32, u32) asm("sklt_find");
 
+struct YsSklt176 { u32 field_0; s16 field_4[1]; };  // skeleton record from sklt_find: s16 table at 0x4
 u32 func_001762c0(u32 a0, u32 a1) {
     u32 s0 = a1;
     u32 v0 = ((u32(*)(u32))func_0016a080)(a0);
-    s0 <<= 1;
     v0 = ((u32(*)(u32))sklt_find)(v0);
-    return (u32)(s32)*(s16*)(s0 + v0 + 4);
+    return (u32)(s32)((YsSklt176*)v0)->field_4[s0];
 }
 }  // namespace p13
 
@@ -894,21 +894,21 @@ u8* func_00176fb0(u8*, s32) asm("func_00176fb0");
 s32 YS__PARTYATTACK__is_active(u8*, u8*) asm("YS__PARTYATTACK__is_active");
 void YS__PARTY__partyattack(u8*, u8*, u32) asm("YS__PARTY__partyattack");
 
-s32 YS__PARTY__check_blow_recov(u8* p, u8* a1)
+s32 YS__PARTY__check_blow_recov(u8* p, p9::W1621Msg* a1)
 {
     u32 f = ((YsPlayerC*)YS_PARTY(p)->ctl)->flags_8;
-    u8* t = YS_PARTY(p)->field_130;
+    YsPartyRec130* t = (YsPartyRec130*)YS_PARTY(p)->field_130;
     if (f & 0x40) {
         if (f & 0x800) return 0;
-        if (YS_PARTY(p)->field_f8 < *(f32*)(t + 88)) return 0;
+        if (YS_PARTY(p)->field_f8 < t->field_58) return 0;
         if (YS_PARTY(p)->flags_7f8 & 4) return 0;
-        if (*(u32*)(a1 + 4) & 2) {
+        if (a1->flags & 2) {
             if (((YsPartyParam*)func_00177860(p))->flags_0 & 0x100000) {
                 YS__PARTY__blow_recov(p);
                 return 1;
             }
         }
-        if (!(*(u32*)(a1 + 4) & 8)) return 0;
+        if (!(a1->flags & 8)) return 0;
         YS__PARTY__reset_combo(p);  // set_bytes_2820_2821
         u8* q = func_00176fb0(p, 40);
         if (q) {
@@ -1306,7 +1306,7 @@ struct W1621Ctl;
 struct W1621CtlVt { void* f0; void* f4; void (*set)(W1621Ctl*, u8*, W1621V4*); };
 struct W1621Ctl { W1621CtlVt* vt; };
 struct W1621Pl { u8 pad0[0xc]; W1621Ctl* ctl; u8 pad10[0x9f4 - 0x10]; W1621Rec20 rec; };
-extern u8* ys_pref_player asm("ys_pref_player");
+extern YsPartyPref* ys_pref_player asm("ys_pref_player");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
 u32 func_00112ab8(s32, W1621Rec20*) asm("func_00112ab8");
@@ -1359,7 +1359,7 @@ void YS__PARTY__partyattack(u8* p, W1621Act* e, W1621Rec20* r)
     } else if (W1621Any2(p)) {
         if (W1621Valid(r)) {
             f32 base = YS__PARTY__collision_offset_to_target(p, r, &v);
-            f32 d = (W1621Norm(&v) - base + e->f3c) * *(f32*)(ys_pref_player + 0xa8);
+            f32 d = (W1621Norm(&v) - base + e->f3c) * ys_pref_player->field_a8;
             *(W1621V4*)YS_PARTY(p)->vel = v * W1621CLAMP(d, e->lo, e->hi);
         }
     }
