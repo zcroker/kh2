@@ -109,7 +109,11 @@ struct PppSet8ac8 {
     s16 field_0;           // 0x00
     u8 pad_0x2[0x12];
     void* pts;             // 0x14 vertex data (s16 x/y/z triples)
-    u8 pad_0x18[0xc];
+    u8 pad_0x18[4];
+    void* mdl;             // 0x1c model (ppp_model_make_packet, unit_001ef780)
+    s32 field_20;          // 0x20 third argument of ppp_model_make_packet
 };
+PPP8AC8_CHECK(PppSet8ac8, mdl, 0x1c);
+PPP8AC8_CHECK(PppSet8ac8, field_20, 0x20);
 PPP8AC8_CHECK(PppSet8ac8, pts, 0x14);
 typedef char check8ac8_PppSet8ac8_size[(sizeof(PppSet8ac8) == 36) ? 1 : -1];

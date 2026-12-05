@@ -13,6 +13,7 @@
 #include <stdarg.h>
 #include "tiny_auto80_solver_structs.hpp"
 #include "../tozawa/menu_sound.hpp"
+#include "unit_001d3c08_structs.hpp"
 
 // 001d3c08 (from src/anon/tiny.cpp)
 namespace n001d3c08 {
@@ -31,7 +32,7 @@ void YS__LIMIT_TABLE__SummonRead(u32 a0) {
     u32 v0 = YS__LIMIT_TABLE__get_filename(s0);
     YS__CACHE_BUFF__ReadRequestApdx(v0, 5000, 7, 0);
 
-    u32 p = *(u32*)(s0 + 36);
+    u32 p = ((YsLimitData*)s0)->field_24;
     if (p != 0) {
         YS__OBJENTRY__ReadRequest(p, 5000, 7);
     }
@@ -170,7 +171,7 @@ u32 func_001d3de0(u32 a0) {
         goto end;
     }
 
-    t15 = *(u32*)(s0 + 36);
+    t15 = ((YsLimitData*)s0)->field_24;
     if (t15 == 0) {
         goto set1;
     }
@@ -205,7 +206,7 @@ s32 YS__LIMIT_TABLE__can_exec(u8* self) asm("YS__LIMIT_TABLE__can_exec");
 s32 YS__LIMIT_TABLE__can_exec(u8* self)
 {
     if (func_00170978(YS__LIMIT_TABLE__get_filename(self)) != 2) return 0;
-    if (*(u32*)(self + 36) && !func_001a9758(*(u32*)(self + 36), 0)) return 0;
+    if (((YsLimitData*)self)->field_24 && !func_001a9758(((YsLimitData*)self)->field_24, 0)) return 0;
     for (s32 i = 0; i < 2; i++) {
         u32 o = func_0017df58(i);
         if (YS__OBJ__is_exist((void*)o) && !YS__FRIEND__can_sacrifice_leave(o)) return 0;
@@ -214,7 +215,7 @@ s32 YS__LIMIT_TABLE__can_exec(u8* self)
         u8 c = self[1 + i];
         if (c) {
             u8* p = YS__PARTY__GetByPart(c);
-            if ((*(u32*)(p + 1416) & 0x4000) && !func_0017e310(p)) return 0;
+            if ((((YsPartyObj*)p)->flags_588 & 0x4000) && !func_0017e310(p)) return 0;
         }
     }
     return 1;
@@ -225,7 +226,7 @@ s32 YS__LIMIT_TABLE__can_exec(u8* self)
 namespace n001d3f38 {
 s32 YS__LIMIT_TABLE__is_change_idle(u8* p) asm("YS__LIMIT_TABLE__is_change_idle");
 s32 YS__LIMIT_TABLE__is_change_idle(u8* p) {
-    switch (*(u16*)(p + 40)) {
+    switch (((YsLimitData*)p)->field_28) {
     case 282:
     case 344:
     case 484:
@@ -240,7 +241,7 @@ namespace n001d3f80 {
 u32 func_001d3f80(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d3f80");
 u32 func_001d3f80(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = (u32)(*(u8*)((u32)r4 + (s32)(2)));
+    r2 = (u32)(((YsLimitData*)r4)->party[1]);
     r2 = (u32)((s32)r2 + (56));
     r2 = (u32)(r2 & 0x00ffu);
     r2 = ((u32)r2 < 0x00000005u);
@@ -270,7 +271,7 @@ u8* YS__LIMIT_TABLE__Get(u32 id) asm("YS__LIMIT_TABLE__Get");
 u8* YS__LIMIT_TABLE__Get(u32 id) {
     for (s32 i = 0; i < sys_limt->count; i++) {
         u8* e = sys_limt->e[i];
-        if (YS__LIMIT_TABLE__is_enable(e) && *(u16*)(e + 40) == id) return e;
+        if (YS__LIMIT_TABLE__is_enable(e) && ((YsLimitData*)e)->field_28 == id) return e;
     }
     return 0;
 }
@@ -429,7 +430,7 @@ LimitEntry* GetLimitEntry(s32 id) {
 namespace n001d4528 {
 s32 YS__ITEM__GetNum(u16, u8) asm("YS__ITEM__GetNum");
 u32 item_entry_is_owned(u8* p) asm("item_entry_is_owned");
-u32 item_entry_is_owned(u8* p) { return YS__ITEM__GetNum(*(u16*)(p + 42), p[1]) > 0; }
+u32 item_entry_is_owned(u8* p) { return YS__ITEM__GetNum(((YsLimitData*)p)->field_2a, p[1]) > 0; }
 } // n001d4528
 
 // 001d4550 (from src/anon/tiny_auto80_fptr4.cpp)
@@ -438,7 +439,7 @@ extern u8 save_data asm("save_data");
 u32 func_001d4550(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d4550");
 u32 func_001d4550(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
-    r14 = (u32)(*(u8*)((u32)r4 + (s32)(0)));
+    r14 = (u32)(((YsLimitData*)r4)->field_0);
     r15 = (u32)&save_data;
     r14 = (u32)(r14 << 1);
     r14 = (u32)(r14 + r15);
@@ -520,7 +521,7 @@ namespace n001d4808 {
 u32 is_halfword42_zero(u32 a0, u32 a1, u32 a2, u32 a3) asm("is_halfword42_zero");
 u32 is_halfword42_zero(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = (u32)(*(u16*)((u32)r4 + (s32)(42)));
+    r2 = (u32)(((YsLimitData*)r4)->field_2a);
     r2 = ((u32)r2 < 0x00000001u);
     return r2;
 }
@@ -633,9 +634,10 @@ void YS__COMMAND_MENU__make_by_table(u32, const char*, s32, u8*) asm("YS__COMMAN
 s32 YS__SPECIAL_COMMAND__make_skateboard_menu(u8* a, u8* b, u32 c) asm("YS__SPECIAL_COMMAND__make_skateboard_menu");
 s32 YS__SPECIAL_COMMAND__make_skateboard_menu(u8* a, u8* b, u32 c)
 {
-    if (!(*(u32*)(b + 352) & 0x4000) || !*(s32*)(b + 2928)) return 0;
-    func_00190878(a + 12, *(u32*)(a + 4), 0);
-    switch (*(s32*)(b + 2928)) {
+    U1d3c08SkateUser* u = (U1d3c08SkateUser*)b;
+    if (!(u->party.flags_160 & 0x4000) || !u->field_b70) return 0;
+    func_00190878(a + 12, ((U1d3c08CmdMenu*)a)->field_4, 0);
+    switch (u->field_b70) {
     case 1: YS__COMMAND_MENU__make_by_table(c, D_0036e4a0, 3, a + 12); break;
     case 2: YS__COMMAND_MENU__make_by_table(c, D_0036e4b0, 3, a + 12); break;
     case 3: YS__COMMAND_MENU__make_by_table(c, D_0036e4c0, 3, a + 12); break;
@@ -654,7 +656,7 @@ void YS__SPECIAL_COMMAND__set_entry_488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, 
     r15 = (u32)&D_01d5ba58;
     r4 = (u32)(r4 << 2);    r14 = (u32)((s32)0u + (488));
     r4 = (u32)(r4 + r15);
-    *(u16*)((u32)r4 + (s32)(0)) = (u16)r14;
+    ((U1d3c08SpecialEntry*)r4)->field_0 = (u16)r14;
 }
 } // n001d4bb8
 
@@ -696,12 +698,13 @@ extern u8 ys_mission2d_vtable[] asm("ys_mission2d_vtable");
 extern u8 D_00352750[] asm("D_00352750");
 void YS__MISSION_SCORE__MISSION_SCORE(u8* p) asm("YS__MISSION_SCORE__MISSION_SCORE");
 void YS__MISSION_SCORE__MISSION_SCORE(u8* p) {
-    *(u32*)(p + 4) = 0;
+    Mission2D* m = (Mission2D*)p;
+    m->field_4 = 0;
     *(u32*)p = (u32)ys_mission2d_vtable;
-    *(u32*)(p + 8) = 0;
-    *(u32*)(p + 12) = 0;
+    m->field_8 = 0;
+    m->flags = 0;
     YS__MISSION2D__init(p, -1);
-    *(u32*)(p + 48) = 0;
+    m->field_30 = 0;
     *(u32*)p = (u32)D_00352750;
     u8* e = p + 57;
     for (s32 i = 127; i >= 0; i--) {
@@ -759,16 +762,16 @@ u32 func_001d4e00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 u32 func_001d4e00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 s0 = a0;
     ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_001d16f8)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 r4 = *(u32*)(s0 + 4);
+    u32 r4 = ((Mission2D*)s0)->field_4;
     u32 r9 = s0 + 44;
-    u32 r5 = *(u32*)(s0 + 8);
+    u32 r5 = ((Mission2D*)s0)->field_8;
     u32 r10 = s0 + 24;
-    u32 r6 = *(u32*)(s0 + 32);
+    u32 r6 = ((Mission2D*)s0)->field_20;
     u32 r7 = 0;
-    u32 r11 = *(u32*)(s0 + 36);
+    u32 r11 = ((Mission2D*)s0)->field_24;
     u32 r8 = 4;
     u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__INFORMATION__openCounter)(r4, r5, r6, r7, r8, r9, r10, r11);
-    *(u32*)(s0 + 48) = ret;
+    ((Mission2D*)s0)->field_30 = ret;
     return ret;
 }
 } // n001d4e00
@@ -850,7 +853,7 @@ void YS__MISSION_SCORE__on_attack(u8* p, u8* a) {
     u8* v = table_find_or_add(p + 56, 1, a[0]);
     u32 c = v[1];
     v[1] = c + 1;
-    YS__MISSION_COUNT__add_decayed(p, *(u16*)(a + 0x42), c);
+    YS__MISSION_COUNT__add_decayed(p, ((U1d3c08Attack*)a)->field_42, c);
 }
 } // n001d4ef0
 

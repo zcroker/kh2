@@ -110,10 +110,15 @@ U1B_CHECK(YsU1bTask, finalizer, 0x30);
 
 // YS::LIMIT data entry (first word of YS::LIMIT).
 struct YsLimitData {
-    u8 pad_0x0[0x24];
+    u8 field_0;              // 0x00 index of the limit's best score (save_data + 0x3d48)
+    u8 party[3];             // 0x01 party parts that take part (YS__PARTY__GetByPart)
+    u8 pad_0x4[0x20];
     u32 field_24;            // 0x24 object entry checked with GetCacheBuffStatus
     u16 field_28;            // 0x28 exec command
+    u16 field_2a;            // 0x2a item (YS__ITEM__GetNum), 0 = none
 };
+U1B_CHECK(YsLimitData, party, 0x1);
+U1B_CHECK(YsLimitData, field_2a, 0x2a);
 U1B_CHECK(YsLimitData, field_24, 0x24);
 U1B_CHECK(YsLimitData, field_28, 0x28);
 

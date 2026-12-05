@@ -26,7 +26,7 @@ namespace n002bc978 {
 u32 se_bank_data_slot_count(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23se_bank_data_slot_countjjjj");
 u32 se_bank_data_slot_count(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
-    r15 = *(u32*)((u32)r4 + (s32)(16));
+    r15 = ((SeBankData*)r4)->slot_count;
     r2 = (u32)((s32)0u + (1));
     if (r15 != 0u) r2 = r15;
     return r2;
@@ -36,7 +36,7 @@ u32 se_bank_data_slot_count(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 002bc988 from src/anon/misc_2.cpp
 namespace n002bc988 {
 s16 se_bank_data_get_id(void* self) asm("_Z19se_bank_data_get_idPv");
-s16 se_bank_data_get_id(void* self) { return (s16)(*(s16*)((char*)self + 8)); }
+s16 se_bank_data_get_id(void* self) { return (s16)(((SeBankData*)self)->id); }
 }  // namespace n002bc988
 
 // ---- 002bc990 from src/anon/tiny_wrappers_more.cpp
@@ -54,8 +54,8 @@ void find_entry12_set_field(s32 a0, u32 a1, u32 a2) asm("_Z22find_entry12_set_fi
 void find_entry12_set_field(s32 a0, u32 a1, u32 a2) {
     s32 end = a0 + 324;
     while (1) {
-        if (*(u32*)(a0 + 0) == a1) {
-            *(u32*)(a0 + 4) = a2;
+        if ((u32)((SeBankEntry*)a0)->slot == a1) {
+            ((SeBankEntry*)a0)->data_id = a2;
             return;
         }
         a0 += 12;
@@ -102,8 +102,8 @@ s32 table_find_word(s32 a0, u32 a1) {
     s32 end = a0 + 324;
 
     while (1) {
-        if (*(u32*)(a0 + 4) == a1) {
-            return *(s32*)(a0 + 0);
+        if ((u32)((SeBankEntry*)a0)->data_id == a1) {
+            return ((SeBankEntry*)a0)->slot;
         }
         a0 += 12;
         if (a0 < end) {
@@ -129,16 +129,16 @@ s32 se_bank_alloc_slots(u8* o, void* a, void* b, s32* out, u32* out2)
     s32 r = se_bank_find_slot(o, *out2);
     *out = r;
     if (r == -1) {
-        s32 v = *(s32*)(o + 328);
+        s32 v = ((SE_BANK*)o)->next_slot;
         *out = v;
         find_entry12_set_field(o, v, *out2);
         s32 n = se_bank_data_slot_count(b);
         for (s32 i = 0; i < n - 1; i++) {
-            s32 x = *(s32*)(o + 328) + i + 1;
+            s32 x = ((SE_BANK*)o)->next_slot + i + 1;
             se_bank_reset_entry(o, x);
             se_bank_clear_slot(o, x);
         }
-        *(s32*)(o + 328) += n;
+        ((SE_BANK*)o)->next_slot += n;
         return 1;
     }
     return 0;
@@ -182,10 +182,10 @@ void find_entry12_set_field(void*, s32, s32) asm("find_entry12_set_field");
 void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0) asm("SE_BANK__getBackGroundBank");
 void SE_BANK__getBackGroundBank(u8* o, s32 a1, s32 a2, s32* a3, s32* t0) {
     *t0 = se_bank_data_get_id(a1);
-    s32 m = *(s32*)(o + 332);
+    s32 m = ((SE_BANK*)o)->bg_slot;
     *a3 = m;
     find_entry12_set_field(o, m, *t0);
-    *(s32*)(o + 332) = *(s32*)(o + 332) == 20 ? 21 : 20;
+    ((SE_BANK*)o)->bg_slot = ((SE_BANK*)o)->bg_slot == 20 ? 21 : 20;
 }
 }  // namespace n002bcbf0
 
@@ -253,12 +253,12 @@ s32 se_bank_lookup_loaded(s32 a0, u32 a1) {
     s32 end = a0 + 324;
 
     while (1) {
-        if (*(u32*)(a0 + 4) == a1) {
-            u32 t = (*(u32*)(a0 + 8)) ^ 1u;
+        if ((u32)((SeBankEntry*)a0)->data_id == a1) {
+            u32 t = (((SeBankEntry*)a0)->loaded) ^ 1u;
             if (t != 0) {
                 return -1;
             }
-            return *(s32*)(a0 + 0);
+            return ((SeBankEntry*)a0)->slot;
         }
 
         a0 += 12;
@@ -277,10 +277,10 @@ void se_bank_reset_entry(s32 a0, u32 a1) {
     s32 i = 0;
 
     while (1) {
-        if (*(u32*)(a0 + 0) == a1) {
-            *(s32*)(a0 + 0) = i;
-            *(s32*)(a0 + 4) = -1;
-            *(u32*)(a0 + 8) = 0;
+        if ((u32)((SeBankEntry*)a0)->slot == a1) {
+            ((SeBankEntry*)a0)->slot = i;
+            ((SeBankEntry*)a0)->data_id = -1;
+            ((SeBankEntry*)a0)->loaded = 0;
             return;
         }
 
@@ -347,9 +347,9 @@ void SOUND__destroySeBank(u32) asm("SOUND__destroySeBank");
 struct Ent12b { u32 a; s32 b; u32 c; };
 void SE_BANK__clearField(u8* p) asm("SE_BANK__clearField");
 void SE_BANK__clearField(u8* p) {
-    p[336] = 0;
-    *(s32*)(p + 328) = 30;
-    *(s32*)(p + 332) = 20;
+    ((SE_BANK*)p)->field_150 = 0;
+    ((SE_BANK*)p)->next_slot = 30;
+    ((SE_BANK*)p)->bg_slot = 20;
     Ent12b* e = (Ent12b*)p;
     u32* s = D_003616f8;
     s32 i;
@@ -366,8 +366,8 @@ void SE_BANK__clearField(u8* p) {
 
 // ---- 002bced8 from src/ohori/sebank.cpp
 void SE_BANK::setGumiMode() {
-    *(u32*)((u32)this + (s32)(324)) = 1u;
-    *(u8*)((u32)this + (s32)(336)) = (u8)0u;
+    gumi_mode = 1u;
+    field_150 = (u8)0u;
 }
 
 // ---- 002bcee8 from src/anon/batch_w49.cpp
@@ -663,9 +663,10 @@ extern "C" const s32 D_00374fd0 = 0x8000;
 namespace n002bd2f0 {
 u32 sound_get_bgm_wave_filename(u32, u32, u32, u32) asm("_Z27sound_get_bgm_wave_filenamejjjj");
 u32 sound_get_bgm_wave_filename_from_header(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z39sound_get_bgm_wave_filename_from_headerjjjj");
+struct BgmHeader { u8 pad_0[6]; u16 wave_id; };  // wave_id at 0x6
 u32 sound_get_bgm_wave_filename_from_header(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)(a1) + 0u) = (u32)(((u32)(*(u16*)((u32)(a0) + 6u))));
-    return sound_get_bgm_wave_filename(((u32)(*(u16*)((u32)(a0) + 6u))), a1, a2, a3);
+    *(u32*)a1 = (u32)((BgmHeader*)a0)->wave_id;
+    return sound_get_bgm_wave_filename((u32)((BgmHeader*)a0)->wave_id, a1, a2, a3);
 }
 }  // namespace n002bd2f0
 
@@ -1004,17 +1005,17 @@ extern u8 D_003637e0[] asm("D_003637e0");
 void worldmap__Libretto__dtor_2(u8* p) asm("worldmap__Libretto__dtor_2");
 void worldmap__Libretto__dtor_2(u8* p) {
     func_002be148(p);
-    VObj2b* o = *(VObj2b**)(p + 16);
+    VObj2b* o = (VObj2b*)((worldmap::Libretto*)p)->children;
     while (o) {
         VObj2b* n = o->next;
         if (o) o->vt[1](o);
         o = n;
     }
-    if (*(u32*)(p + 104)) func_00170950(*(u32*)(p + 104));
-    YS__LIBRETTO__Free(*(u32*)(p + 4));
+    if (((worldmap::Libretto*)p)->field_68) func_00170950(((worldmap::Libretto*)p)->field_68);
+    YS__LIBRETTO__Free(((worldmap::Libretto*)p)->slot);
     func_00170320(-200);
     worldmap_libretto_current = 0;
-    *(u32*)(p + 8) = (u32)D_003637e0;
+    *(u32*)&((worldmap::Libretto*)p)->widget_vtbl = (u32)D_003637e0;
 }
 }  // namespace n002bda38
 
@@ -1031,17 +1032,17 @@ extern u8 D_003637e0[] asm("D_003637e0");
 void worldmap__Libretto__dtor(u8* p) asm("worldmap__Libretto__dtor");
 void worldmap__Libretto__dtor(u8* p) {
     func_002be148(p);
-    u8* o = *(u8**)(p + 16);
+    u8* o = (u8*)((worldmap::Libretto*)p)->children;
     while (o) {
-        u8* next = *(u8**)(o + 32);
-        if (o) (*(VFn*)(*(u8**)o + 4))(o);
+        u8* next = (u8*)((worldmap::LibrettoChild*)o)->next;
+        if (o) ((worldmap::LibrettoChild*)o)->vt[1](o);
         o = next;
     }
-    if (*(u32*)(p + 104)) func_00170950(*(u32*)(p + 104));
-    YS__LIBRETTO__Free(*(u32*)(p + 4));
+    if (((worldmap::Libretto*)p)->field_68) func_00170950(((worldmap::Libretto*)p)->field_68);
+    YS__LIBRETTO__Free(((worldmap::Libretto*)p)->slot);
     func_00170320(-200);
     worldmap_libretto_current.v = 0;
-    *(void**)(p + 8) = D_003637e0;
+    ((worldmap::Libretto*)p)->widget_vtbl = D_003637e0;
 }
 }  // namespace n002bdac8
 

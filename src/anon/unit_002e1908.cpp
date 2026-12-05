@@ -1,4 +1,6 @@
 #include "../common/types.h"
+#include "unit_002e1908_structs.hpp"  // TiEHSidecar, TiCourseInfo
+#include "../yasui/libys/party_obj.h"  // YsPartyObj (flags_108, flags_588 of YS::OBJ)
 
 // Ti::MG_EHSidecar (the side-car shooting minigame: path, camera task, target list), 0x2e1908-0x2e2d18.
 // Linked unit (the rest is unit_002e2d18.cpp). The vtables and task tables (0x362e80-0x362f48) stay retail data.
@@ -308,10 +310,10 @@ extern "C" void Ti__MG_EHSidecar__MG_EHSidecar_2(Obj57* o, u32 a)
     Ti__MiniGame__create_task(3, D_00362e80);
     u8* p = ys_player;
     func_0016bd60(p, 53);
-    *(u32*)(p + 264) |= 1;
+    YS_PARTY(p)->flags_108 |= 1;
     p = YS__OBJ__SearchByEntry(2113);
     func_0016bd60(p, 54);
-    *(u32*)(p + 264) |= 1;
+    YS_PARTY(p)->flags_108 |= 1;
     Ti__MG_EHSidecar__start_path(o);
     o->b88 = 1;
 }
@@ -398,10 +400,10 @@ extern "C" void Ti__MG_EHSidecar__MG_EHSidecar(Obj83* o, u32 a)
     Ti__MiniGame__create_task(3, D_00362e80);
     u8* p = ys_player;
     func_0016bd60(p, 53);
-    *(u32*)(p + 264) |= 1;
+    YS_PARTY(p)->flags_108 |= 1;
     p = YS__OBJ__SearchByEntry(2113);
     func_0016bd60(p, 54);
-    *(u32*)(p + 264) |= 1;
+    YS_PARTY(p)->flags_108 |= 1;
     func_002e2350_102666(o);
     o->b88 = 1;
 }
@@ -415,7 +417,7 @@ void func_00106420(void*) asm("func_00106420");
 u8 Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
 extern "C" s32 Ti__MG_EHSidecar__dtor(u8* p) {
     *(void**)p = ti_mg_eh_sidecar_vtable;
-    void* o = *(void**)(p + 0x6c);
+    void* o = ((TiEHSidecar*)p)->afp;
     if (o) {
         Ti__Afp__dtor(o);
         func_00106420(o);
@@ -446,7 +448,7 @@ extern "C" void Ti__MG_EHSidecar__dtor_2(void** p) {
 // ---- 2e22f0
 extern "C" void Ti__MG_EHSidecar__dtor_delete(u8* p) {
     *(u8**)p = ti_mg_eh_sidecar_vtable;
-    void* t = *(void**)(p + 108);
+    void* t = ((TiEHSidecar*)p)->afp;
     if (t) {
         Ti__Afp__dtor(t);
         func_00106420(t);
@@ -507,10 +509,10 @@ void Ti__MG_EHSidecar__exec(u32 a, u32, u32, u32)
 {
     u8* p = (u8*)a;
     if (func_00197920(p)) return;
-    s32 k = *(s32*)(p + 276);
+    s32 k = ((TiEHSidecar*)p)->next_path;
     if (k >= 0) {
         Ti__MG_EHSidecar__play_path(p, k, p[280]);
-        *(s32*)(p + 276) = -1;
+        ((TiEHSidecar*)p)->next_path = -1;
     }
     asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(p + 240) : "memory");
     Ti__MG_EHSidecar__update_path_matrix(p);
@@ -545,9 +547,9 @@ extern struct { u8 v; } D_01d48d94;
 void Ti__Afp__calc_all_matrix(u32, f32) asm("Ti__Afp__calc_all_matrix");
 Mq Ti__Afp__calc_node_world_matrix(u32, u32, s32) asm("Ti__Afp__calc_node_world_matrix");
 extern "C" void Ti__MG_EHSidecar__update_path_matrix(u8* p) {
-    Mq* d = (Mq*)(p + 176);
-    Ti__Afp__calc_all_matrix(*(u32*)(p + 108), *(f32*)(p + 260));
-    *d = Ti__Afp__calc_node_world_matrix(*(u32*)(p + 108), *(u8*)(*(u32*)(p + 100) + 8), 1);
+    Mq* d = (Mq*)((TiEHSidecar*)p)->camera_matrix;
+    Ti__Afp__calc_all_matrix((u32)((TiEHSidecar*)p)->afp, ((TiEHSidecar*)p)->path_pos);
+    *d = Ti__Afp__calc_node_world_matrix((u32)((TiEHSidecar*)p)->afp, ((TiEHSidecar*)p)->course->node, 1);
     asm volatile("lqc2 $vf1, 48(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 48(%0)" : : "r"(d), "r"(p + 240) : "memory");
 }
 }
@@ -573,31 +575,31 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 func_00197920(u8*) asm("func_00197920");
 void Ti__MG_EHSidecar__post_exec(u8* o, u32, u32, u32) {
     if (func_00197920(o)) return;
-    *(M81*)(o + 112) = *(M81*)(o + 176);
-    s32 st = *(s32*)(o + 272);
+    *(M81*)((TiEHSidecar*)o)->pre_camera_matrix = *(M81*)((TiEHSidecar*)o)->camera_matrix;
+    s32 st = ((TiEHSidecar*)o)->move_state;
     if (st == 1) {
-        *(f32*)(o + 260) = *(f32*)(o + 260) + dk_vsync_func_frame_time * 0.5f;
-        f32 lim = (f32)((IF81*)*(u8**)(o + 100))[1].i;
-        if (lim <= *(f32*)(o + 260)) { *(f32*)(o + 260) = lim; *(s32*)(o + 272) = 0; }
+        ((TiEHSidecar*)o)->path_pos = ((TiEHSidecar*)o)->path_pos + dk_vsync_func_frame_time * 0.5f;
+        f32 lim = (f32)((TiEHSidecar*)o)->course->end;
+        if (lim <= ((TiEHSidecar*)o)->path_pos) { ((TiEHSidecar*)o)->path_pos = lim; ((TiEHSidecar*)o)->move_state = 0; }
     } else if (st == 2) {
-        *(f32*)(o + 260) = *(f32*)(o + 260) - dk_vsync_func_frame_time * 0.5f;
-        f32 lim = (f32)((IF81*)*(u8**)(o + 100))[0].i;
-        if (*(f32*)(o + 260) <= lim) { *(f32*)(o + 260) = lim; *(s32*)(o + 272) = 0; }
+        ((TiEHSidecar*)o)->path_pos = ((TiEHSidecar*)o)->path_pos - dk_vsync_func_frame_time * 0.5f;
+        f32 lim = (f32)((TiEHSidecar*)o)->course->start;
+        if (((TiEHSidecar*)o)->path_pos <= lim) { ((TiEHSidecar*)o)->path_pos = lim; ((TiEHSidecar*)o)->move_state = 0; }
     }
 }
 }
 
 // ---- 2e2660
 extern "C" void Ti__MG_EHSidecar__move_to_prev_point(u8* p) {
-    if (*(s32*)(p + 272)) return;
-    s32 n = *(s32*)(p + 264) - 1;
+    if (((TiEHSidecar*)p)->move_state) return;
+    s32 n = ((TiEHSidecar*)p)->point - 1;
     if (n < 0) n = Ti__MapPathOpt__get_course_count(p + 104) - 1;
     Ti__MG_EHSidecar__play_path(p, n, 0);
 }
 
 extern "C" void Ti__MG_EHSidecar__MoveToNextPoint(u8* p) {
-    if (*(s32*)(p + 272)) return;
-    s32 n = *(s32*)(p + 264);
+    if (((TiEHSidecar*)p)->move_state) return;
+    s32 n = ((TiEHSidecar*)p)->point;
     if (Ti__MapPathOpt__get_course_count(p + 104) < n) n = 0;
     Ti__MG_EHSidecar__play_path(p, n, 1);
 }
@@ -676,7 +678,7 @@ void wt1567(u8* a0, u32, u32, u32) {
         kn__Projection__setFOV(D_00362e60 * 0.017453292f, b, 1);
         kn__Projection__calcMatrix(b);
         u8* cam = kn__getCamera(1);
-        NM1567 m = Ti__Afp__calc_node_world_matrix(*(s32*)(a0 + 0x6c), (*(u8**)(a0 + 0x64))[8], 1);
+        NM1567 m = Ti__Afp__calc_node_world_matrix((s32)((TiEHSidecar*)a0)->afp, ((TiEHSidecar*)a0)->course->node, 1);
         asm volatile("lqc2 $vf1, 48(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 48(%0)" : : "r"(&m), "r"(a0 + 0xf0) : "memory");
         NM1567* d = (NM1567*)(cam + 0x10);
         *d = m;
@@ -718,7 +720,7 @@ extern "C" void Ti__MG_EHSidecar___check_collision(u8* a0, u8* a1, Vec82* a2, Ve
     Vec82 b, a, e, d;
     if (func_00197920((S001d*)a0)) return;
     if (!a0[88]) return;
-    if (!(*(u32*)(a1 + 1416) & 0x80)) return;
+    if (!(YS_PARTY(a1)->flags_588 & 0x80)) return;
     VAdd82(&a, YS__OBJ__get_pos((u32)a1), a2);  // obj_get_attach_or_alt
     VAdd82(&b, &a, a3);
     QCopy82(&a, &b);

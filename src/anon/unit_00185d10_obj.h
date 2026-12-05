@@ -21,15 +21,24 @@ struct YsBtlObj {
     YsBtlCtl* ctl;         // 0x00c controller
     u8 pad_0x10[0x10];
     f32 dir[4];            // 0x020 vector (blow direction)
-    u8 pad_0x30[0xd8];
+    u8 pad_0x30[0xc0 - 0x30];
+    f32 field_c0[4];       // 0x0c0 vector (set by YS__OBJ__prepare_hop; [1] and [3] written apart)
+    u8 pad_0xd0[0xf0 - 0xd0];
+    f32 field_f0;          // 0x0f0 (calcLimitValue argument in YS::ACTION_HOP)
+    f32 field_f4;          // 0x0f4 (scaled and added to dir[1] in YS::ACTION_HOP)
+    u8 pad_0xf8[0x108 - 0xf8];
     u32 flags_108;         // 0x108
     u32 flags_10c;         // 0x10c
-    u8 pad_0x110[0x1c];
+    u8 pad_0x110[0x120 - 0x110];
+    f32 field_120;         // 0x120 upper limit of dir[1] in YS::ACTION_HOP
+    u8 pad_0x124[0x12c - 0x124];
     u8* field_12c;         // 0x12c
     u8 pad_0x130[0x10];
     u32 motion[8];         // 0x140 motion sub-object (is_damage_motion)
     u32 flags_160;         // 0x160
-    u8 pad_0x164[0x320];
+    u8 pad_0x164[0x3b0 - 0x164];
+    s32 field_3b0;         // 0x3b0 (set to 3 by the 0x350f28 class constructor)
+    u8 pad_0x3b4[0x484 - 0x3b4];
     u8* field_484;         // 0x484
     u8 pad_0x488[4];
     u8* sheet;             // 0x48c YS::SHEET (add_hp / add_mp)
@@ -61,7 +70,11 @@ struct YsBtlObj {
 };
 YS_BTL_CHECK(YsBtlObj, ctl, 0xc);
 YS_BTL_CHECK(YsBtlObj, dir, 0x20);
+YS_BTL_CHECK(YsBtlObj, field_c0, 0xc0);
+YS_BTL_CHECK(YsBtlObj, field_f0, 0xf0);
 YS_BTL_CHECK(YsBtlObj, flags_108, 0x108);
+YS_BTL_CHECK(YsBtlObj, field_120, 0x120);
+YS_BTL_CHECK(YsBtlObj, field_3b0, 0x3b0);
 YS_BTL_CHECK(YsBtlObj, field_12c, 0x12c);
 YS_BTL_CHECK(YsBtlObj, motion, 0x140);
 YS_BTL_CHECK(YsBtlObj, flags_160, 0x160);

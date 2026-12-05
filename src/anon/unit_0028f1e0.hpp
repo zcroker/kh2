@@ -16,8 +16,12 @@ struct Obj2DData {
     u8 seq[0x184 - 0x18]; // 0x018 (YI::SEQUENCE)
     s32 field_184;        // 0x184 (compared with sequence ids, set by func_00138c10)
     s32 field_188;        // 0x188
-    u8 pad_0x18c[0x198 - 0x18c];
+    u32 field_18c;        // 0x18c (passed to func_00138c78 by Tz::CmCustom)
+    u32 field_190;        // 0x190
+    u8 pad_0x194[0x198 - 0x194];
 };
+typedef char check_Obj2DData_190[(offsetof(Obj2DData, field_190) == 0x190) ? 1 : -1];
+typedef char check_Obj2DData_18c[(offsetof(Obj2DData, field_18c) == 0x18c) ? 1 : -1];
 typedef char check_Obj2DData_184[(offsetof(Obj2DData, field_184) == 0x184) ? 1 : -1];
 typedef char check_Obj2DData_188[(offsetof(Obj2DData, field_188) == 0x188) ? 1 : -1];
 typedef char check_Obj2DData_size[(sizeof(Obj2DData) == 408) ? 1 : -1];
@@ -25,12 +29,14 @@ typedef char check_Obj2DData_size[(sizeof(Obj2DData) == 408) ? 1 : -1];
 // dk::SpriteMessage data: 436 bytes (Obj2D data + sprite fields).
 struct SpriteMsgData {
     Obj2DData obj;        // 0x000
-    u32 field_198;        // 0x198
-    u8 pad_0x19c[0x1ac - 0x19c];
+    u32 field_198;        // 0x198 (message set by Tz::CmCustom)
+    u8 pad_0x19c[0x1a8 - 0x19c];
+    u32 field_1a8;        // 0x1a8 (passed to YS::MESSAGEDRAW by Tz::CmCustom)
     s32 field_1ac;        // 0x1ac
     s32 field_1b0;        // 0x1b0
 };
 typedef char check_SpriteMsgData_198[(offsetof(SpriteMsgData, field_198) == 0x198) ? 1 : -1];
+typedef char check_SpriteMsgData_1a8[(offsetof(SpriteMsgData, field_1a8) == 0x1a8) ? 1 : -1];
 typedef char check_SpriteMsgData_1ac[(offsetof(SpriteMsgData, field_1ac) == 0x1ac) ? 1 : -1];
 typedef char check_SpriteMsgData_size[(sizeof(SpriteMsgData) == 436) ? 1 : -1];
 

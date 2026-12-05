@@ -1,6 +1,7 @@
 // Linked unit 0x00324808: linkonce (template) copies of game code that the linker gathered after the
 // toolchain libraries. One namespace per old matched source.
 #include "../common/types.h"
+#include "unit_00324808_structs.hpp"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
 #include "../harata/libdk/ft4.hpp"
@@ -226,7 +227,7 @@ u32 func_00324b50(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00324b50jjjj");
 u32 func_00324b50(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&worldmap_obj_widget_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((U324808VtObj*)r4)->vtbl = r15;
     u32 (*fp_call4_002eec58)(u32, u32, u32, u32) = func_002eec58;
     r2 = fp_call4_002eec58(r4, r5, r6, r7);
     return r2;
@@ -478,7 +479,7 @@ void dk__WM_EXIT__dtor(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s2 + 2492) = addr_D_00350e48();
+    ((StdObj*)s2)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s2 + 2492);
     func_0016a358(s2);
     u32 t = s2;
@@ -506,7 +507,7 @@ u32 dk__WM_EXIT__dtor_delete(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s2 + 2492) = addr_D_00350e48();
+    ((StdObj*)s2)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s2 + 2492);
     func_0016a358(s2);
     return func_00105110(s2);
@@ -540,7 +541,7 @@ void func_00324fc0(u32 self) {  // big_obj_dtor
         } while (1);
     }
 
-    *(u32 *)(s18 + 2492) = addr_D_00350e48();
+    ((StdObj*)s18)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s18 + 2492);
     func_0016a358(s18);
     u32 t = s18;
@@ -568,7 +569,7 @@ u32 dk__WM_OBJ__dtor_delete(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s2 + 2492) = addr_D_00350e48();
+    ((StdObj*)s2)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s2 + 2492);
     func_0016a358(s2);
     return func_00105110(s2);
@@ -646,7 +647,7 @@ void func_003251e8(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    *(u32*)((u32)a0 + (0)) = (u32)&worldmap_camera_vtable;
+    ((U324808VtObj*)a0)->vtbl = (u32)&worldmap_camera_vtable;
 }
 }  // namespace n003251e8
 
@@ -657,7 +658,7 @@ extern u8 worldmap_camera_vtable asm("worldmap_camera_vtable");
 /*TARGET 003251f8*/
 u32 worldmap__Camera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29worldmap__Camera__dtor_deletejjjj");
 u32 worldmap__Camera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)(a0) + 0u) = (u32)((u32)&worldmap_camera_vtable);
+    ((U324808VtObj*)a0)->vtbl = (u32)((u32)&worldmap_camera_vtable);
     return func_00105110(a0, a1, a2, a3);
 }
 }  // namespace n003251f8
@@ -682,7 +683,7 @@ void dk__WM_GUMI__dtor(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s2 + 2492) = addr_D_00350e48();
+    ((StdObj*)s2)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s2 + 2492);
     func_0016a358(s2);
     u32 t = s2;
@@ -710,7 +711,7 @@ u32 dk__WM_GUMI__dtor_delete(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s2 + 2492) = addr_D_00350e48();
+    ((StdObj*)s2)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s2 + 2492);
     func_0016a358(s2);
     return func_00105110(s2);
@@ -722,18 +723,18 @@ namespace n00325320 {
 /*TARGET 00325320*/
 void list_remove_by_ptr(u32 a0, u32 a1) asm("_Z18list_remove_by_ptrjj");
 void list_remove_by_ptr(u32 a0, u32 a1) {  // list_remove_by_ptr
-    u32 t7 = *(u32*)a0;
+    u32 t7 = ((U324808List*)a0)->head;
     u32 t5;
 
     if (a1 == t7) {
-        u32 t7n = *(u32*)(a1 + 148);
+        u32 t7n = ((U324808Node94*)a1)->next;
         t5 = 0;
-        *(u32*)a0 = t7n;
+        ((U324808List*)a0)->head = t7n;
     } else {
-        u32 t6 = *(u32*)(t7 + 148);
+        u32 t6 = ((U324808Node94*)t7)->next;
         if (t6 != a1) {
             do {
-                u32 t7x = *(u32*)(t6 + 148);
+                u32 t7x = ((U324808Node94*)t6)->next;
                 t5 = t6;
                 if (t7x == a1) {
                     break;
@@ -743,15 +744,15 @@ void list_remove_by_ptr(u32 a0, u32 a1) {  // list_remove_by_ptr
         } else {
             t5 = t7;
         }
-        u32 t7n = *(u32*)(a1 + 148);
-        *(u32*)(t5 + 148) = t7n;
+        u32 t7n = ((U324808Node94*)a1)->next;
+        ((U324808Node94*)t5)->next = t7n;
     }
 
-    u32 t7c = *(u32*)(a0 + 4);
+    u32 t7c = ((U324808List*)a0)->tail;
     if (a1 == t7c) {
-        *(u32*)(a0 + 4) = t5;
+        ((U324808List*)a0)->tail = t5;
     }
-    *(u32*)(a1 + 148) = 0;
+    ((U324808Node94*)a1)->next = 0;
 }
 }  // namespace n00325320
 
@@ -871,7 +872,7 @@ u32 Ti__MGOarashiPlayer__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Ti__MGOar
 u32 Ti__MGOarashiPlayer__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&ti_mg_oarashi_player_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((U324808VtObj*)r4)->vtbl = r15;
     u32 (*fp_call4_002d0f38)(u32, u32, u32, u32) = func_002d0f38;
     r2 = fp_call4_002d0f38(r4, r5, r6, r7);
     return r2;
@@ -948,7 +949,7 @@ u32 u_call4_00325500(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00325500");
 /*TARGET 00325500*/
 u32 u_call4_00325500(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00325500");
 u32 u_call4_00325500(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return (*(f32*)(a0 + 3072u) > 0.0f) ? 1u : 0u;
+    return (((U324808Obj325500*)a0)->field_c00 > 0.0f) ? 1u : 0u;
 }
 }  // namespace n00325500
 
@@ -973,7 +974,7 @@ u32 Ti__MGJumpPlayer__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Ti__MGJumpPl
 u32 Ti__MGJumpPlayer__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&ti_mg_jump_player_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((U324808VtObj*)r4)->vtbl = r15;
     u32 (*fp_call4_002d0f38)(u32, u32, u32, u32) = func_002d0f38;
     r2 = fp_call4_002d0f38(r4, r5, r6, r7);
     return r2;
@@ -1015,7 +1016,7 @@ u32 Ti__ACTION_PO_JUMP_TIGGER__dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 
 u32 Ti__ACTION_PO_JUMP_TIGGER__dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&ti_action_po_jump_tigger_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((U324808VtObj*)r4)->vtbl = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))set_vtbl_362d20)(r4, r5, r6, r7, r8, r9, r10, r11);
     if (r2) return r2;
     return r2;
@@ -1047,7 +1048,7 @@ u32 func_003255f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 u32 func_003255f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&ti_action_po_jump_roo_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((U324808VtObj*)r4)->vtbl = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))set_vtbl_362d20)(r4, r5, r6, r7, r8, r9, r10, r11);
     if (r2) return r2;
     return r2;
@@ -1080,7 +1081,7 @@ u32 func_00325650(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 u32 func_00325650(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = (u32)&ti_action_po_jump_player_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((U324808VtObj*)r4)->vtbl = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))set_vtbl_362d20)(r4, r5, r6, r7, r8, r9, r10, r11);
     if (r2) return r2;
     return r2;
@@ -1117,7 +1118,7 @@ void func_003256b0(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    *(u32*)((u32)a0 + (0)) = (u32)&D_00363410;
+    ((U324808VtObj*)a0)->vtbl = (u32)&D_00363410;
 }
 }  // namespace n003256b0
 
@@ -1130,7 +1131,7 @@ u32 Ts__ACTION_TT_BALL_BLOW__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4,
 u32 Ts__ACTION_TT_BALL_BLOW__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_00363410;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((U324808VtObj*)r4)->vtbl = r15;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n003256c0
@@ -1203,7 +1204,7 @@ void Ts__TRINITY_SHOT_OBJ__dtor(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s2 + 2492) = addr_D_00350e48();
+    ((StdObj*)s2)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s2 + 2492);
     func_0016a358(s2);
     u32 t = s2;
@@ -1231,7 +1232,7 @@ u32 Ts__TRINITY_SHOT_OBJ__dtor_delete(u32 self) {
         } while (1);
     }
 
-    *(u32*)(s2 + 2492) = addr_D_00350e48();
+    ((StdObj*)s2)->voice_obj.vt = addr_D_00350e48();
     YS__VOICE__dtor_base(s2 + 2492);
     func_0016a358(s2);
     return func_00105110(s2);
@@ -1252,7 +1253,7 @@ void func_00325808(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    *(u32*)((u32)a0 + (0)) = (u32)&D_003637e0;
+    ((U324808VtObj*)a0)->vtbl = (u32)&D_003637e0;
 }
 }  // namespace n00325808
 
@@ -1265,7 +1266,7 @@ u32 menu__Widget__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 u32 menu__Widget__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_003637e0;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((U324808VtObj*)r4)->vtbl = r15;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n00325818
@@ -1282,18 +1283,18 @@ namespace n00325840 {
 /*TARGET 00325840*/
 void list_unlink_off32(u32 a0, u32 a1) asm("_Z17list_unlink_off32jj");
 void list_unlink_off32(u32 a0, u32 a1) {
-    u32 t7 = *(u32*)a0;
+    u32 t7 = ((U324808List*)a0)->head;
     u32 t5;
 
     if (a1 == t7) {
-        u32 t7n = *(u32*)(a1 + 32);
+        u32 t7n = ((U324808Node20*)a1)->next;
         t5 = 0;
-        *(u32*)a0 = t7n;
+        ((U324808List*)a0)->head = t7n;
     } else {
-        u32 t6 = *(u32*)(t7 + 32);
+        u32 t6 = ((U324808Node20*)t7)->next;
         if (t6 != a1) {
             do {
-                u32 t7x = *(u32*)(t6 + 32);
+                u32 t7x = ((U324808Node20*)t6)->next;
                 t5 = t6;
                 if (t7x == a1) {
                     break;
@@ -1303,15 +1304,15 @@ void list_unlink_off32(u32 a0, u32 a1) {
         } else {
             t5 = t7;
         }
-        u32 t7n = *(u32*)(a1 + 32);
-        *(u32*)(t5 + 32) = t7n;
+        u32 t7n = ((U324808Node20*)a1)->next;
+        ((U324808Node20*)t5)->next = t7n;
     }
 
-    u32 t7c = *(u32*)(a0 + 4);
+    u32 t7c = ((U324808List*)a0)->tail;
     if (a1 == t7c) {
-        *(u32*)(a0 + 4) = t5;
+        ((U324808List*)a0)->tail = t5;
     }
-    *(u32*)(a1 + 32) = 0;
+    ((U324808Node20*)a1)->next = 0;
 }
 }  // namespace n00325840
 

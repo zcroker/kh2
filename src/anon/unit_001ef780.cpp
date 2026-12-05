@@ -1,5 +1,24 @@
 // Linked unit 0x001ef780-0x001f0868 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
+#include "unit_001e8ac8_ppp.h"  // PppObj, PppCmd (offs[]), PppIn, PppPObj8ac8, PppMng8ac8
+
+// Work area of the point/angle/scale loop programs: a vector and the parameter record.
+struct PppLoopWork {
+    f32 v[3];   // 0x0
+    u32 prm;    // 0xc parameter record (cleared by the ...LoopCon programs)
+};
+typedef char check_PppLoopWork_prm[(offsetof(PppLoopWork, prm) == 0xc) ? 1 : -1];
+// Parameter record of pppDrawMdlLoop.
+struct PppMdlLoopPrm {
+    s32 id;            // 0x00 matched against PppObj::id
+    u8 pad_0x4[8];
+    f32 field_c;       // 0x0c
+    f32 field_10;      // 0x10
+    u8 pad_0x14[4];
+    f32 field_18;      // 0x18
+    f32 field_1c;      // 0x1c
+};
+typedef char check_PppMdlLoopPrm_1c[(offsetof(PppMdlLoopPrm, field_1c) == 0x1c) ? 1 : -1];
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
@@ -18,7 +37,7 @@ namespace n001ef780 {
 struct S { u8 pad[12]; union { s32 i; f32 f; } a; s32 b; u8 p2[4]; f32 c; f32 e; f32 d; };
 void func_001ef780(u8* o, u8* t) asm("func_001ef780");
 void func_001ef780(u8* o, u8* t) {
-    S* s = (S*)(o + **(s32**)(t + 12) + 160);
+    S* s = (S*)(((PppObj*)o)->work + ((PppCmd*)t)->offs[0]);
     s->a.i = 0;
     s->b = 0;
     s->c = s->e = s->d = s->a.f;
@@ -154,7 +173,7 @@ struct Vec3f { f32 x, y, z; };
 /*TARGET 001efb18*/
 void pppMoveLoopCon(u32 a0, u32 a1, u32, u32) asm("_Z14pppMoveLoopConjjjj");
 void pppMoveLoopCon(u32 a0, u32 a1, u32, u32) {
-    Vec3f* v = (Vec3f*)(a0 + *(u32*)(*(u32*)(a1 + 12) + 4) + 160);
+    Vec3f* v = (Vec3f*)(a0 + (u32)((PppCmd*)a1)->offs[1] + 160);
     f32 z = 0.0f;
     v->x = z;
     v->z = z;
@@ -216,7 +235,7 @@ void pppAngMoveLoopCon(u8* p, u8* q) asm("pppAngMoveLoopCon");
 // 0x001d71f0: definition moved into src/anon/unit_001d68e0.cpp
 
 void pppAngMoveLoopCon(u8* p, u8* q) {
-    Vec3u* r = (Vec3u*)(p + ((s32*)*(u32*)(q + 12))[1] + 160);
+    Vec3u* r = (Vec3u*)(((PppObj*)p)->work + ((PppCmd*)q)->offs[1]);
     r->x = 0;
     r->z = 0;
     r->y = 0;
@@ -273,7 +292,7 @@ struct Vec3 {
 /*TARGET 001efd38*/
 void pppSclMoveLoopCon(u32 a0, u32 a1, u32, u32) asm("_Z17pppSclMoveLoopConjjjj");
 void pppSclMoveLoopCon(u32 a0, u32 a1, u32, u32) {
-    a0 += (*(u32**)(a1 + 12))[1];
+    a0 += (u32)((PppCmd*)a1)->offs[1];
     Vec3* v = (Vec3*)(a0 + 160);
     v->x = v->y = v->z = 0.0f;
 }
@@ -338,7 +357,7 @@ void pppMatrixLoop(u8* base, u32 unused, u8* desc) asm("pppMatrixLoop");
 // 0x001eac28: definition moved into src/anon/unit_001e8ac8.cpp
 void pppMatrixLoop(u8* base, u32 unused, u8* desc)
 {
-    u32* d = *(u32**)(desc + 12);
+    u32* d = (u32*)((PppCmd*)desc)->offs;
     u8* p0 = base + d[0];
     u8* p1 = base + d[1];
     u8* p2 = base + d[2];
@@ -348,9 +367,9 @@ void pppMatrixLoop(u8* base, u32 unused, u8* desc)
     ScaleRow247(ppp_cur_pobj.p + 16, s[0]);
     ScaleRow247(ppp_cur_pobj.p + 32, s[1]);
     ScaleRow247(ppp_cur_pobj.p + 48, s[2]);
-    *(f32*)(ppp_cur_pobj.p + 64) = t[0];
-    *(f32*)(ppp_cur_pobj.p + 68) = t[1];
-    *(f32*)(ppp_cur_pobj.p + 72) = t[2];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][0] = t[0];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][1] = t[1];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][2] = t[2];
 }
 }  // namespace n001efe48
 
@@ -364,17 +383,17 @@ void ppp_point_loop_init(u32 a0, u8* a1) asm("_Z19ppp_point_loop_initjPh");
 
 void ppp_point_loop_init(u32 a0, u8* a1) {
     f32 z = 0.0f;
-    *(u32*)(a1 + 12) = a0;
-    *(f32*)(a1 + 8) = z;
-    *(f32*)(a1 + 4) = z;
-    *(f32*)(a1 + 0) = z;
+    ((PppLoopWork*)a1)->prm = a0;
+    ((PppLoopWork*)a1)->v[2] = z;
+    ((PppLoopWork*)a1)->v[1] = z;
+    ((PppLoopWork*)a1)->v[0] = z;
 }
 }  // namespace n001eff30
 
 // 001eff48 (gap, written for the unit)
 namespace n001eff48 {
 void func_001eff48(u8* o, u8* t) asm("func_001eff48");
-void func_001eff48(u8* o, u8* t) { *(s32*)(o + **(s32**)(t + 12) + 172) = 0; }
+void func_001eff48(u8* o, u8* t) { ((PppLoopWork*)(((PppObj*)o)->work + ((PppCmd*)t)->offs[0]))->prm = 0; }
 }
 
 // 001eff60 (gap, written for the unit)
@@ -384,7 +403,7 @@ struct T { s32 id; V v; };
 struct S { V v; T* t; };
 void func_001eff60(u8* o, u8* t) asm("func_001eff60");
 void func_001eff60(u8* o, u8* t) {
-    S* s = (S*)(o + **(s32**)(t + 12) + 160);
+    S* s = (S*)(((PppObj*)o)->work + ((PppCmd*)t)->offs[0]);
     f32 x = s->v.x - s->t->v.x; f32 y = s->v.y - s->t->v.y; f32 z = s->v.z - s->t->v.z;
     s->v.x = x; s->v.y = y; s->v.z = z;
 }
@@ -441,7 +460,7 @@ void ppp_angle_loop_init(u32 a0, Quad* q) {
 // 001f0098 (gap, written for the unit)
 namespace n001f0098 {
 void func_001f0098(u8* o, u8* t) asm("func_001f0098");
-void func_001f0098(u8* o, u8* t) { *(s32*)(o + **(s32**)(t + 12) + 172) = 0; }
+void func_001f0098(u8* o, u8* t) { ((PppLoopWork*)(((PppObj*)o)->work + ((PppCmd*)t)->offs[0]))->prm = 0; }
 }
 
 // 001f00b0 (gap, written for the unit)
@@ -451,7 +470,7 @@ struct T { s32 id; V v; };
 struct S { V v; T* t; };
 void func_001f00b0(u8* o, u8* t) asm("func_001f00b0");
 void func_001f00b0(u8* o, u8* t) {
-    S* s = (S*)(o + **(s32**)(t + 12) + 160);
+    S* s = (S*)(((PppObj*)o)->work + ((PppCmd*)t)->offs[0]);
     s32 x = s->v.x - s->t->v.x; s32 y = s->v.y - s->t->v.y; s32 z = s->v.z - s->t->v.z;
     s->v.x = x; s->v.y = y; s->v.z = z;
 }
@@ -550,17 +569,17 @@ namespace n001f02b0 {
 void ppp_scale_loop_init(u32 a0, u8* a1) asm("_Z19ppp_scale_loop_initjPh");
 void ppp_scale_loop_init(u32 a0, u8* a1) {
     f32 z = 0.0f;
-    *(u32*)(a1 + 12) = a0;
-    *(f32*)(a1 + 8) = z;
-    *(f32*)(a1 + 4) = z;
-    *(f32*)(a1 + 0) = z;
+    ((PppLoopWork*)a1)->prm = a0;
+    ((PppLoopWork*)a1)->v[2] = z;
+    ((PppLoopWork*)a1)->v[1] = z;
+    ((PppLoopWork*)a1)->v[0] = z;
 }
 }  // namespace n001f02b0
 
 // 001f02c8 (gap, written for the unit)
 namespace n001f02c8 {
 void func_001f02c8(u8* o, u8* t) asm("func_001f02c8");
-void func_001f02c8(u8* o, u8* t) { *(s32*)(o + **(s32**)(t + 12) + 172) = 0; }
+void func_001f02c8(u8* o, u8* t) { ((PppLoopWork*)(((PppObj*)o)->work + ((PppCmd*)t)->offs[0]))->prm = 0; }
 }
 
 // 001f02e0 (gap, written for the unit)
@@ -570,7 +589,7 @@ struct T { s32 id; V v; };
 struct S { V v; T* t; };
 void func_001f02e0(u8* o, u8* t) asm("func_001f02e0");
 void func_001f02e0(u8* o, u8* t) {
-    S* s = (S*)(o + **(s32**)(t + 12) + 160);
+    S* s = (S*)(((PppObj*)o)->work + ((PppCmd*)t)->offs[0]);
     f32 x = s->v.x - s->t->v.x; f32 y = s->v.y - s->t->v.y; f32 z = s->v.z - s->t->v.z;
     s->v.x = x; s->v.y = y; s->v.z = z;
 }
@@ -644,7 +663,7 @@ void ppp_draw_mdl_loop_init(V30* v, R30* r) {
 // 001f0460 (gap, written for the unit)
 namespace n001f0460 {
 void func_001f0460(u8* o, u8* t) asm("func_001f0460");
-void func_001f0460(u8* o, u8* t) { *(s32*)(o + (*(s32**)(t + 12))[2] + 160) = 0; }
+void func_001f0460(u8* o, u8* t) { *(s32*)(((PppObj*)o)->work + ((PppCmd*)t)->offs[2]) = 0; }
 }
 
 // 001f0478 (gap, written for the unit)
@@ -652,7 +671,7 @@ namespace n001f0478 {
 struct S { u8 pad[8]; f32 a; f32 d; u8 p2[4]; f32 c; f32 b; };
 void func_001f0478(u8* o, u8* t) asm("func_001f0478");
 void func_001f0478(u8* o, u8* t) {
-    S* s = (S*)(o + (*(s32**)(t + 12))[2] + 160);
+    S* s = (S*)(((PppObj*)o)->work + ((PppCmd*)t)->offs[2]);
     s->a = s->d = s->c = s->b = 0.0f;
 }
 }
@@ -674,15 +693,15 @@ extern s32 D_01d9eab4 asm("D_01d9eab4");
 /*TARGET 001f04a8*/
 void pppDrawMdlLoop(u8* self, u8* ent, u8* desc) asm("pppDrawMdlLoop");
 void pppDrawMdlLoop(u8* self, u8* ent, u8* desc) {
-    f32* s = (f32*)(self + *(u32*)(*(u8**)(desc + 12) + 8) + 160);
+    f32* s = (f32*)(self + (u32)((PppCmd*)desc)->offs[2] + 160);
     if (*(u32*)s == 0) ppp_draw_mdl_loop_init(ent, s);
     if (ppp_stop) return;
-    if (*(u64*)(ppp_part_mng + 168) & 0xff0000ff00ULL) return;
-    if (*(u32*)ent == *(u32*)(self + 12)) {
-        s[2] += *(f32*)(ent + 12);
-        s[3] += *(f32*)(ent + 16);
-        s[5] += *(f32*)(ent + 24);
-        s[6] += *(f32*)(ent + 28);
+    if (((PppMng8ac8*)ppp_part_mng)->flags & 0xff0000ff00ULL) return;
+    if (*(u32*)ent == (u32)((PppObj*)self)->id) {
+        s[2] += ((PppMdlLoopPrm*)ent)->field_c;
+        s[3] += ((PppMdlLoopPrm*)ent)->field_10;
+        s[5] += ((PppMdlLoopPrm*)ent)->field_18;
+        s[6] += ((PppMdlLoopPrm*)ent)->field_1c;
     }
     if (D_01d9eab4) return;
     s[2] += s[3];
@@ -748,7 +767,7 @@ void pppDrawMdlLoopDraw(u8* base, Ent1f0600* e, Ctx1f0600* c)
     M1f0600 tmp;
     Ovr1f0600* g;
     if (e->set == 0xffff) return;
-    m = *(Mdl1f0600**)(ppp_data_header->sets + e->set * 36 + 28);
+    m = (Mdl1f0600*)((PppSet8ac8*)ppp_data_header->sets)[e->set].mdl;
     col = base + c->off[0] + 160;
     r.rgba[0] = col[8];
     r.rgba[1] = col[9];
@@ -789,6 +808,6 @@ void pppDrawMdlLoopDraw(u8* base, Ent1f0600* e, Ctx1f0600* c)
     r.w64 = 0;
     r.b76 = 0;
     r.b77 = 0;
-    D_01d9eaa4 = ppp_model_make_packet(m, &r, *(s32*)(ppp_data_header->sets + e->set * 36 + 32));
+    D_01d9eaa4 = ppp_model_make_packet(m, &r, ((PppSet8ac8*)ppp_data_header->sets)[e->set].field_20);
 }
 }  // namespace n001f0600

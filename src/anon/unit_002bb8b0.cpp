@@ -1,5 +1,6 @@
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
+#include "unit_002bb8b0_structs.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
@@ -18,14 +19,15 @@ namespace n002bb8b0 {
 void return_zero_4args(u32, u32, u32, u32) asm("return_zero_4args");
 s32 SE3D__checkVolume(u8* p) asm("SE3D__checkVolume");
 s32 SE3D__checkVolume(u8* p) {
-    if (p[49] == 3) return *(s16*)(p + 40);
-    return_zero_4args(*(u32*)(p + 24), *(u32*)(p + 16), *(u32*)(p + 20), 0);
-    u32 fl = *(u32*)(p + 36);
+    Se3dNode* n = (Se3dNode*)p;
+    if (n->type == 3) return n->volume;
+    return_zero_4args(n->bank, n->field_10, n->handle, 0);
+    u32 fl = n->flags;
     s32 v;
-    if (fl & 4) v = (s32)((f32)*(s16*)(p + 40) * 0.8f);
-    else v = *(s16*)(p + 40);
+    if (fl & 4) v = (s32)((f32)n->volume * 0.8f);
+    else v = n->volume;
     if (fl & 8) {
-        return_zero_4args(*(u32*)(p + 24), *(u32*)(p + 16), *(u32*)(p + 20), 1);
+        return_zero_4args(n->bank, n->field_10, n->handle, 1);
         return 0;
     }
     return v;
@@ -47,17 +49,17 @@ void se3d_polygon_se_calc(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
     u32 s16 = a0;
     u8 tmp;
 
-    u32 ok = dk__POLYGONSE__calc(*(u16*)(s16 + 46), s16, (u32)&tmp);
+    u32 ok = dk__POLYGONSE__calc(((Se3dNode*)s16)->polygon, s16, (u32)&tmp);
     if (ok != 0) {
         se3d_calc_distance_volume(s16);
         if (tmp == 1) {
-            *(u16*)(s16 + 44) = 64;
+            ((Se3dNode*)s16)->field_2c = 64;
         }
         return;
     }
 
-    *(u16*)(s16 + 40) = 0;
-    *(u16*)(s16 + 44) = 64;
+    ((Se3dNode*)s16)->volume = 0;
+    ((Se3dNode*)s16)->field_2c = 64;
 }
 } // n002bb950
 
@@ -270,13 +272,13 @@ namespace n002bbe80 {
 extern u32 sound_node_list asm("sound_node_list");
 static inline u8* nextNode(u8* n) {
     if (!n) return (u8*)sound_node_list;
-    return *(u8**)(n + 28);
+    return (u8*)((Se3dNode*)n)->next;
 }
 void SOUND__muteBgSeOff(void) asm("SOUND__muteBgSeOff");
 void SOUND__muteBgSeOff(void) {
     u8* n = 0;
     while ((n = nextNode(n)) != 0) {
-        if (n[49] == 2) *(u32*)(n + 36) &= ~4;
+        if (((Se3dNode*)n)->type == 2) *(u32*)&((Se3dNode*)n)->flags &= ~4;  // u32 cast keeps the list head reloaded
     }
 }
 } // n002bbe80
@@ -324,7 +326,7 @@ u32 se3d_node_destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = se3d_node_stop(r4, r5, r6, r7);
     r15 = (u32)((s32)0u + (4));
-    *(u8*)((u32)r16 + (s32)(48)) = (u8)r15;
+    ((Se3dNode*)r16)->state = (u8)r15;
     return r2;
 }
 } // n002bbf68
@@ -420,7 +422,7 @@ u32 sound_create_se_at_pos(u32 a, u32 b) {
     u8* v = func_002bc158_0();
     if (!v) return 0;
     se3d_node_init_pos_se(v, a, b);
-    return *(u32*)(v + 20);
+    return ((Se3dNode*)v)->handle;
 }
 } // n002bc188
 
@@ -439,7 +441,7 @@ u32 SOUND__createSe(u32 a0, u32 a1) {
     r2 = 0u;
     if (r17 != 0u) {
         r2 = ((u32(*)(u32,u32))se3d_node_init_se)(r4, r5);
-        r2 = *(u32*)((u32)r17 + (s32)(20));
+        r2 = ((Se3dNode*)r17)->handle;
     }
     return r2;
 }
@@ -460,7 +462,7 @@ u32 func_002bc238(u32 a0, u32 a1) {
     r2 = 0u;
     if (r17 != 0u) {
         r2 = ((u32(*)(u32,u32))se3d_node_init_event_se)(r4, r5);
-        r2 = *(u32*)((u32)r17 + (s32)(20));
+        r2 = ((Se3dNode*)r17)->handle;
     }
     return r2;
 }
@@ -486,7 +488,7 @@ u32 SOUND__createBgLoopSe(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
     }
 
     se3d_node_init_bg_loop_se(s18, s16, s17, 0);
-    return *(u32*)(s18 + 20);
+    return ((Se3dNode*)s18)->handle;
 }
 } // n002bc288
 
@@ -499,7 +501,7 @@ u32 SOUND__createPolygonSe(u32 a, u32 b, u32 c) {
     u8* v = func_002bc158_1(a);
     if (!v) return 0;
     SE3D__playPolygonSe(v, a, b, c);
-    return *(u32*)(v + 20);
+    return ((Se3dNode*)v)->handle;
 }
 } // n002bc2e8
 
@@ -522,7 +524,7 @@ void SOUND__setPosSe(void* a, void* b) {
     u8* n = (u8*)se3d_find_node(a);
     if (n) {
         se3d_node_set_pos(n, b);
-        *(u32*)(n + 36) &= ~8;
+        ((Se3dNode*)n)->flags &= ~8;
     }
 }
 } // n002bc398
@@ -575,14 +577,14 @@ u32 func_002bc458(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002bc470 {
 extern u8* sound_node_list asm("sound_node_list");
 void se3d_node_destroy(u8*, s32) asm("se3d_node_destroy");
-static inline u8* NextZ(u8* n) { if (!n) return sound_node_list; return *(u8**)(n + 28); }
+static inline u8* NextZ(u8* n) { if (!n) return sound_node_list; return (u8*)((Se3dNode*)n)->next; }
 void SOUND__destroySeBank(u32 id) asm("SOUND__destroySeBank");
 void SOUND__destroySeBank(u32 id)
 {
     u8* n = 0;
     while ((n = NextZ(n))) {
-        if (*(u32*)(n + 24) != id) continue;
-        u8 s = n[49];
+        if (((Se3dNode*)n)->bank != id) continue;
+        u8 s = ((Se3dNode*)n)->type;
         if (s < 3 || s == 4 || s == 3) se3d_node_destroy(n, 1);
     }
 }
@@ -625,7 +627,7 @@ u32 SOUND__createIopVoice(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
     }
 
     se3d_node_init_iop_voice(s20, s16, s17, s18, s19);
-    return *(u32*)(s20 + 20);
+    return ((Se3dNode*)s20)->handle;
 }
 } // n002bc588
 
@@ -635,14 +637,14 @@ extern u8* sound_node_list asm("sound_node_list");
 void se3d_node_destroy(u8*, u32) asm("se3d_node_destroy");
 static inline u8* Next2bc(u8* o) {
     if (!o) return sound_node_list;
-    return *(u8**)(o + 28);
+    return (u8*)((Se3dNode*)o)->next;
 }
 void SOUND__destroyIopVoiceBank(u32 key) asm("SOUND__destroyIopVoiceBank");
 void SOUND__destroyIopVoiceBank(u32 key) {
     u8* o = 0;
     while ((o = Next2bc(o))) {
-        if (*(u32*)(o + 24) != key) continue;
-        if (o[49] != 5) continue;
+        if (((Se3dNode*)o)->bank != key) continue;
+        if (((Se3dNode*)o)->type != 5) continue;
         se3d_node_destroy(o, 1);
     }
 }
@@ -659,7 +661,7 @@ u32 func_002bc688(u32 a0, u32 a1, u32 a2, u32 a3) {
         return 0;
     }
     se3d_node_init_vsb_voice(s20, a0, a1, a2, a3);
-    return *(u32*)(s20 + 20);
+    return ((Se3dNode*)s20)->handle;
 }
 } // n002bc688
 
@@ -669,13 +671,13 @@ extern u8* sound_node_list asm("sound_node_list");
 void se3d_node_destroy(void*, s32) asm("se3d_node_destroy");
 static inline u8* nextNode2bc(u8* n) {
     if (!n) return sound_node_list;
-    return *(u8**)(n + 28);
+    return (u8*)((Se3dNode*)n)->next;
 }
 void SOUND__destroyVsbVoiceBank(s32 id) asm("SOUND__destroyVsbVoiceBank");
 void SOUND__destroyVsbVoiceBank(s32 id) {
     u8* n = 0;
     while ((n = nextNode2bc(n))) {
-        if (*(s32*)(n + 24) == id && n[49] == 6) se3d_node_destroy(n, 1);
+        if ((s32)((Se3dNode*)n)->bank == id && ((Se3dNode*)n)->type == 6) se3d_node_destroy(n, 1);
     }
 }
 } // n002bc708
@@ -697,7 +699,7 @@ namespace n002bc7a8 {
 extern u8* sound_node_list asm("sound_node_list");
 static inline u8* nextNode(u8* p) {
     if (p == 0) return sound_node_list;
-    return *(u8**)(p + 28);
+    return (u8*)((Se3dNode*)p)->next;
 }
 s32 SOUND__getLinkNum(u32 k) asm("SOUND__getLinkNum");
 s32 SOUND__getLinkNum(u32 k) {

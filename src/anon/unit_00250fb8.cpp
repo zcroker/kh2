@@ -17,6 +17,7 @@
 #include "../tozawa/cmenu_data.hpp"
 #include "../tozawa/menu_sound.hpp"
 #include "tiny_auto80_solver_structs.hpp"
+#include "unit_00250fb8_structs.hpp"
 
 // 00250fb8 (was src/anon/batch_w256.cpp)
 extern u32 D_0035ee80_g asm("D_0035ee80");
@@ -158,7 +159,7 @@ void Tz__CANA__Setup(void)
         }
     }
     p = dk_obj2d_heap->heap->vt->alloc(dk_obj2d_heap->heap, 76, 0);
-    *(u32*)(p + 12) = 0;
+    ((dk::SpriteLayout*)p)->flags = 0;
     *(u8**)p = D_0035ebb8;
     D_0035ee64 = p;
     Tz__LayMsg__create(p, 30003, D_0035ee60, &D_00372608, &D_00372630, -1, 0, 0);
@@ -337,7 +338,7 @@ void Tz__CANA__SetupSel(void) {
         u8* o = func_002891b8(cana_sel, i);
         Tz__Select__SetExOffset(cana_sel, i, 0, func_0023aa78(o + 24));
         func_00139620(o);
-        *(s32*)(o + 432) = 2;
+        ((dk::SpriteMessageLayout*)o)->field_1b0 = 2;
         func_0028dcc0(o, D_0035ee80);
     }
     D_0035f3d4.v = save;
@@ -654,14 +655,15 @@ void cana_create_msg_cursor(void) {
         func_0028d980(D_0035ee68, 30022, 2, 2, D_0035ee60, 20, 21, -1, 0);
 
         u32 s0 = D_0035ee68;
-        *(u32*)(s0 + 408) = func_00192048(18405);
+        // Stores through u32 casts: the plain field form lets gcc keep D_0035ee68 in a register.
+        *(u32*)&((dk::SpriteMessageLayout*)s0)->field_198 = func_00192048(18405);
 
-        *(u32*)(D_0035ee68 + 432) = 2;
+        *(u32*)&((dk::SpriteMessageLayout*)D_0035ee68)->field_1b0 = 2;
 
         u32 a = D_0035ee68 + 24;
-        *(u32*)(a + 184) = *(u32*)(a + 184) | 8;
+        *(u32*)&((U250Seq*)a)->flags = *(u32*)&((U250Seq*)a)->flags | 8;
 
-        *(u8*)(D_0035ee68 + 405) = 1;
+        *(u8*)&((dk::SpriteLayout*)D_0035ee68)->field_195 = 1;
     }
 }
 }  // namespace n00251f40
@@ -793,9 +795,9 @@ void func_00252180(void) {
     func_00139d78(D_0035ee6c);
     if (func_00252098(1) != 0) {
         Tz__LaySeq__create(D_0035ee6c, 30003, 1, 1, D_0035ee60, (u32)&D_00372608, (u32)&D_00372618, 26, 0);
-        *(u8*)(D_0035ee6c + 405) = 1;
+        ((dk::SpriteLayout*)D_0035ee6c)->field_195 = 1;
         u32 a = D_0035ee6c + 24;
-        *(u32*)(a + 184) = *(u32*)(a + 184) | 8;
+        ((U250Seq*)a)->flags = ((U250Seq*)a)->flags | 8;
     }
 }
 }  // namespace n00252180
@@ -960,7 +962,7 @@ void Tz__CANA__SetNewFlag(s32 i)
     if (!(w & m)) bits[k >> 5] = w | m;
     if (u_call4_00139d78(D_0035ee70 + i * 432)) {
         u8* o = D_0035ee70 + i * 432;
-        if (*(s32*)(o + 388) != 24) func_00138c10(o, 24);
+        if (((dk::SpriteLayout*)o)->field_184 != 24) func_00138c10(o, 24);
     }
 }
 }  // namespace n00252660
@@ -1006,15 +1008,15 @@ void Tz__ALCA__Init() {
     D_0035ee9c_2760.i = 0;
     D_0035eea0_2760.h = 0;
     D_0035eea4_2760.i = 0;
-    VT_00252760** al = *(VT_00252760***)(D_00347f80_2760 + 20);
+    VT_00252760** al = (VT_00252760**)((U250Root*)D_00347f80_2760)->alloc;
     u8* o = (u8*)(*al)->f(al, 436, 0);
-    *(u32*)(o + 12) = 0;
+    ((dk::SpriteLayout*)o)->flags = 0;
     *(u32*)o = (u32)dk_sprite_vtable;
     func_00239700(o + 24);
-    *(u32*)(o + 408) = 0;
+    ((dk::SpriteMessageLayout*)o)->field_198 = 0;
     *(u32*)o = (u32)dk_sprite_message_vtable;
     D_0035eea8_2760.p = o;
-    func_00102818_2760(*(u32*)(func_00103eb0() + 4), 0, 2000, func_00252890, 4096);
+    func_00102818_2760(((U250TaskInfo*)func_00103eb0())->field_4, 0, 2000, func_00252890, 4096);
 }
 }  // namespace n00252760
 
@@ -1218,14 +1220,14 @@ void func_0023f108(u32) asm("func_0023f108");
 void Tz__ALCA__Control(void) asm("Tz__ALCA__Control");
 void Tz__ALCA__Control(void) {
     s32 n = func_00287bc0();
-    s16 id = *(s16*)(D_0035ee90[n - 1] + 4);
+    s16 id = ((U250AlcaEntry*)D_0035ee90[n - 1])->field_4;
     if (func_0023f100(D_0035eea4) == -1) {
         Tz__ALCA__SetNextLay();
         Tz__ALCA__ChgMode();
         Tz__ALCA__SetMess();
     }
     if (func_0023f0c0(D_0035eea4) != id) return;
-    if (!(*(u64*)(func_00167f18(0) + 8) & 4)) return;
+    if (!(((U250Pad*)func_00167f18(0))->trig & 4)) return;
     func_00242618(2, 1);
     func_0023f108(D_0035eea4);
 }
@@ -1316,7 +1318,7 @@ void Tz__ALCA__SetMess(void)
     if (idx == D_0035eea0 - 2) {
         func_00139d78(D_0035eea8);
         func_00138c10((Obj3*)D_0035eea8, 15);
-        *(s32*)(D_0035eea8 + 392) = -1;
+        ((dk::SpriteLayout*)D_0035eea8)->field_188 = -1;
         return;
     }
     s32 code = idx >= D_0035eea0 - 4 ? 4101 : 4100;
@@ -1324,10 +1326,10 @@ void Tz__ALCA__SetMess(void)
         func_0028d980(D_0035eea8, 30012, 0, 0, D_0035eea4, 13, 14, code, 0);
         u32 x = func_0023aa98(D_0035eea8 + 24);
         u8* o = D_0035eea8;
-        *(u32*)(o + 432) = Tz__MenuUtil__GetAlignType(x);
+        ((dk::SpriteMessageLayout*)o)->field_1b0 = Tz__MenuUtil__GetAlignType(x);
     } else if (func_00139d78(D_0035eea8)) {
         s32 r = func_00192048(code);
-        if (*(s32*)(D_0035eea8 + 408) != r) *(s32*)(D_0035eea8 + 408) = r;
+        if ((s32)((dk::SpriteMessageLayout*)D_0035eea8)->field_198 != r) ((dk::SpriteMessageLayout*)D_0035eea8)->field_198 = r;
     }
 }
 }  // namespace n00252e50

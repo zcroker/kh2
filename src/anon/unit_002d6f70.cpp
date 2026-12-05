@@ -15,6 +15,7 @@
 #include "../tozawa/help_gra.hpp"
 #include "../taito/mg_hachimitsu.hpp"
 #include "../taito/debug.hpp"
+#include "../taito/mg_hachimitsu_obj.h"
 
 // 002d6f70 (was never written: gap function)
 namespace n002d6f70 {
@@ -153,7 +154,7 @@ u8 Ti__MGHachimitsu__dtor_2(u8* o) asm("Ti__MGHachimitsu__dtor_2");
 
 u8 Ti__MGHachimitsu__dtor_2(u8* o) {
     *(u8**)o = ti_mg_hachimitsu_vtable;
-    void* p = *(void**)(o + 160);
+    void* p = ((TiMgHachimitsu*)o)->afp;
     if (p) {
         Ti__Afp__dtor(p);
         LoadDataFree(p);
@@ -180,7 +181,7 @@ void Ti__MGHachimitsu__dtor(u8* p) asm("Ti__MGHachimitsu__dtor");
 void Ti__MGHachimitsu__dtor(u8* p) {
     NoTail g;
     *(void**)p = &ti_mg_hachimitsu_vtable;
-    void* c = *(void**)(p + 160);
+    void* c = ((TiMgHachimitsu*)p)->afp;
     if (c) {
         Ti__Afp__dtor(c);
         func_00106420(c);
@@ -195,7 +196,7 @@ namespace n002d7390 {
 void Ti__MGHachimitsu__dtor_delete(u32 a0) asm("_Z29Ti__MGHachimitsu__dtor_deletej");
 void Ti__MGHachimitsu__dtor_delete(u32 a0) {
     *(u32*)a0 = (u32)&ti_mg_hachimitsu_vtable;
-    u32 s0 = *(u32*)(a0 + 160);
+    u32 s0 = (u32)((TiMgHachimitsu*)a0)->afp;
     if (s0 != 0) {
         Ti__Afp__dtor(s0);
         func_00106420(s0);
@@ -211,8 +212,8 @@ namespace n002d73f0 {
 u32 func_002d73f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d73f0jjjj");
 u32 func_002d73f0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = *(u32*)((u32)r4 + (s32)(164));
-    r2 = *(u32*)((u32)r4 + (s32)(204));
+    r15 = ((TiMgHachimitsu*)r4)->course_kind;
+    r2 = ((TiMgHachimitsu*)r4)->config_table;
     r15 = (u32)(r15 << 7);
     r2 = (u32)(r2 + r15);
     r2 = (u32)((s32)r2 + (-128));
@@ -242,8 +243,8 @@ void Ti__MGHachimitsu__show_course_bg_group(u32 a0) {
     u8* s1 = (u8*)a0;
     u32 s0 = 0;
     while (1) {
-        u8* t7 = *(u8**)(s1 + 184);
-        u32 t6 = t7[9];
+        TiMgHachimitsuCourseInfo* t7 = ((TiMgHachimitsu*)s1)->course_info;
+        u32 t6 = t7->bg_group;
         if (s0 == t6) {
             func_0015ee90(s0);
             dk__BgObj__initMotionTimeGroup(s0);
@@ -252,18 +253,18 @@ void Ti__MGHachimitsu__show_course_bg_group(u32 a0) {
         }
         s0 += 1;
         if (!(s0 < 16)) {
-            u8* t7f = *(u8**)(s1 + 184);
-            u8* t6p = t7f + 12;
-            u8 t5 = t6p[4];
-            u8 t7v = t6p[5];
-            f32 f12 = (f32)*(s32*)(t6p + 8);
-            f32 f13 = (f32)*(s32*)(t6p + 12);
+            TiMgHachimitsuCourseInfo* t7f = ((TiMgHachimitsu*)s1)->course_info;
+            TiMgHachimitsuFog* t6p = &t7f->fog;
+            u8 t5 = t6p->field_4;
+            u8 t7v = t6p->field_5;
+            f32 f12 = (f32)t6p->field_8;
+            f32 f13 = (f32)t6p->field_c;
             f32 f14 = (f32)t5;
             f32 f15 = (f32)t7v;
             dk__MapColor__setDefaultFog(
-                t6p[0],
-                t6p[1],
-                t6p[2],
+                t6p->r,
+                t6p->g,
+                t6p->b,
                 f12,
                 f13,
                 f14,
@@ -335,22 +336,23 @@ namespace n002d7630 {
 /*TARGET 002d7630*/
 void clear_obj_fields(u32 a0) asm("_Z16clear_obj_fieldsj");
 void clear_obj_fields(u32 a0) {
-    *(u32*)(a0 + 468) = 0;
-    *(u32*)(a0 + 472) = 0;
-    *(u8*)(a0 + 144) = 0;
-    u32 t5 = a0;
+    TiMgHachimitsu* o = (TiMgHachimitsu*)a0;
+    o->field_1d4 = 0;
+    o->field_1d8 = 0;
+    o->field_90 = 0;
+    TiMgHachimitsu* t5 = o;
     s32 t4 = 2;
     do {
-        *(u32*)(t5 + 108) = 0;
+        t5->field_6c[0] = 0;
         t4 -= 1;
-        *(u32*)(t5 + 120) = 0;
-        *(u32*)(t5 + 132) = 0;
-        t5 += 4;
+        t5->field_78[0] = 0;
+        t5->field_84[0] = 0;
+        t5 = (TiMgHachimitsu*)((u32)t5 + 4);
     } while (t4 >= 0);
-    u32 a1 = *(u32*)(a0 + 104);
-    *(u8*)(a0 + 192) = 0;
-    *(u8*)(a0 + 193) = 0;
-    *(u8*)(a0 + 201) = 0;
+    u32 a1 = o->field_68;
+    o->player_op_off = 0;
+    o->field_c1 = 0;
+    o->field_c9 = 0;
     Ti__MGHachimitsu__reset_course(a0, a1 & 0xfff, 0);
 }
 }  // namespace n002d7630
@@ -729,7 +731,7 @@ namespace n002d8460 {
 s32 func_002d8460(u8* o) asm("func_002d8460");
 s32 func_002d8460(u8* o)
 {
-    switch (*(u32*)(o + 164)) {
+    switch (((TiMgHachimitsu*)o)->course_kind) {
     case 0: return -1;
     case 1: return 0;
     case 2: return -1;
@@ -877,7 +879,7 @@ u32 func_002d87c0(u8* o, u32 id)
 {
     const char* tbl[9] = { 0, "m_10", "m_20", "m_30", "m_40", "m_50", "m_60", "m_70", "m_80" };
     if (id == Id("m_00")) return 1;
-    return ((Id(tbl[*(*(u8**)(o + 184) + 8)]) ^ id) & 0xffffff) == 0;
+    return ((Id(tbl[((TiMgHachimitsu*)o)->course_info->kind]) ^ id) & 0xffffff) == 0;
 }
 }  // namespace n002d87c0
 
@@ -891,7 +893,7 @@ u32 Ti__MGHachimitsu__is_player_operation(u32 a0, u32 a1, u32 a2, u32 a3) asm("_
 
 u32 Ti__MGHachimitsu__is_player_operation(u32 a0, u32 a1, u32 a2, u32 a3) {  // invert_byte192
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = (u32)(*(u8*)((u32)r4 + (s32)(192)));
+    r2 = (u32)(((TiMgHachimitsu*)r4)->player_op_off);
     r2 = (u32)(r2 ^ 0x0001u);
     return r2;
 }
@@ -925,7 +927,7 @@ u32 Ti__MGHachimitsu__is_reverse_control(u32 a0, u32 a1, u32 a2, u32 a3) {  // o
     (void)a1;
     (void)a2;
     (void)a3;
-    return ((*(u32*)((u32)a0 + (164)) ^ 0x0004u) == 0);
+    return ((((TiMgHachimitsu*)a0)->course_kind ^ 0x0004u) == 0);
 }
 }  // namespace n002d8900
 
@@ -981,7 +983,7 @@ struct Vec4 {
 } __attribute__((aligned(16)));
 // 0x002ab448: definition moved into src/anon/unit_002a99c8.cpp
 
-u8* func_002d73f0(void) asm("func_002d73f0");
+TiMgHachimitsuConfig* func_002d73f0(void) asm("func_002d73f0");
 s32 Ti__MiniGame__obj_is_visible(void*, void*) asm("Ti__MiniGame__obj_is_visible");
 // d = a - b (xyzw) via VU0.
 static inline void vsub(Vec4* d, const void* a, const void* b) {
@@ -1003,13 +1005,13 @@ struct Pt4 {
 /*TARGET 002d89b0*/
 s32 Ti__MGHachimitsu__obj_appear_ok(u8* p, u8* a) asm("Ti__MGHachimitsu__obj_appear_ok");
 s32 Ti__MGHachimitsu__obj_appear_ok(u8* p, u8* a) {
-    s32* t = *(s32**)(a + 12);
+    s32* t = ((TiMgHachimitsuAppearObj*)a)->info;
     if ((u32)(t[0] - 2034) < 2) return 1;
     Pt4 q(((f32*)t)[1], ((f32*)t)[2], ((f32*)t)[3], 0.0f);
     Vec4 d;
-    vsub(&d, p + 448, &q);
+    vsub(&d, ((TiMgHachimitsu*)p)->field_1c0, &q);
     f32 dist = vlen(&d);
-    if (*(f32*)(func_002d73f0() + 20) < dist) return 0;
+    if (func_002d73f0()->appear_range < dist) return 0;
     return Ti__MiniGame__obj_is_visible(p, t);
 }
 }  // namespace n002d89b0
@@ -1090,27 +1092,28 @@ struct V {
         return len;
     }
 } __attribute__((aligned(16)));
-u8* config(u8*) asm("_ZN2kn7FMatrixaSERKS0_");
+TiMgHachimitsuConfig* config(u8*) asm("_ZN2kn7FMatrixaSERKS0_");
 u32 Ti__MiniGame__prize_is_visible(u8*, u8*) asm("Ti__MiniGame__prize_is_visible");
 void wt_002cf058(u8*, u8*) asm("_Z27Ti__MiniGame___prepare_zonejjjj");
 u32 func_002d8b58(u8* o, u8* x) asm("func_002d8b58");
 u32 func_002d8b58(u8* o, u8* x)
 {
-    f32 d = (*(V*)(o + 448) - *(V*)x).length();
-    if (*(f32*)(config(o) + 24) < d) return 1;
-    if (Ti__MiniGame__prize_is_visible(o, x)) *(f32*)(x + 88) = 0.0f;
-    else *(f32*)(x + 88) += 2.0f;
-    return 60.0f < *(f32*)(x + 88);
+    TiMgHachimitsuPrize* px = (TiMgHachimitsuPrize*)x;
+    f32 d = (*(V*)((TiMgHachimitsu*)o)->field_1c0 - *(V*)px->pos).length();
+    if (config(o)->leave_range < d) return 1;
+    if (Ti__MiniGame__prize_is_visible(o, x)) px->hidden_time = 0.0f;
+    else px->hidden_time += 2.0f;
+    return 60.0f < px->hidden_time;
 }
-struct T { u8 pad[4]; f32 x, y, z; };
 void func_002d8c30(u8* o, u8* e) asm("func_002d8c30");
 void func_002d8c30(u8* o, u8* e)
 {
     wt_002cf058(o, e);
-    if (*(u32*)(e + 104) & 4) {
-        T* t = *(T**)(e + 108);
-        f32 d = (*(V*)(o + 448) - V(t->x, t->y, t->z, 0.0f)).length();
-        if (*(f32*)(config(o) + 24) < d) *(u32*)(e + 104) |= 2;
+    TiMgHachimitsuZone* z = (TiMgHachimitsuZone*)e;
+    if (z->flags & 4) {
+        TiMgHachimitsuTarget* t = z->target;
+        f32 d = (*(V*)((TiMgHachimitsu*)o)->field_1c0 - V(t->x, t->y, t->z, 0.0f)).length();
+        if (config(o)->leave_range < d) z->flags |= 2;
     }
 }
 }  // namespace n002d8b58
@@ -1131,7 +1134,7 @@ u32 Ti__MGHachimitsu__update_camera(u32, u32, u32, u32) asm("_Z31Ti__MGHachimits
 /*TARGET 002d8d08*/
 u32 Ti__MGHachimitsu__task_update_camera(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z36Ti__MGHachimitsu__task_update_camerajjjj");
 u32 Ti__MGHachimitsu__task_update_camera(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return Ti__MGHachimitsu__update_camera(((u32)(*(u32*)((u32)(a0) + 4u))), a1, a2, a3);
+    return Ti__MGHachimitsu__update_camera(((u32*)a0)[1] /* task argument 1 */, a1, a2, a3);
 }
 }  // namespace n002d8d08
 
@@ -1153,7 +1156,7 @@ void Ti__MGHachimitsu__task_post_exec(BD_VALUE* bd) { Ti__MGHachimitsu__post_exe
 namespace n002d8d40 {
 /*TARGET 002d8d40*/
 void Ti__MGHachimitsu__get_horizontal_range(u8* a, f32* b, f32* c) asm("Ti__MGHachimitsu__get_horizontal_range");
-void Ti__MGHachimitsu__get_horizontal_range(u8* a, f32* b, f32* c) { *b = *(f32*)(a + 472) + 30.0f; *c = *(f32*)(a + 468) - 30.0f; }
+void Ti__MGHachimitsu__get_horizontal_range(u8* a, f32* b, f32* c) { TiMgHachimitsu* o = (TiMgHachimitsu*)a; *b = *(f32*)&o->field_1d8 + 30.0f; *c = *(f32*)&o->field_1d4 - 30.0f; }
 }  // namespace n002d8d40
 
 // 002d8d68 (was src/anon/batch_w2463_nsa.cpp)
@@ -1303,7 +1306,7 @@ s32 Ti__MGHachimitsu__check_collision(void* self, Obj* obj, Mtx* m2, Mtx* m3)
 namespace n002d9208 {
 /*TARGET 002d9208*/
 void Ti__MGHachimitsuGopher__set_field476(void* self, s32 v) asm("_Z36Ti__MGHachimitsuGopher__set_field476Pvi");
-void Ti__MGHachimitsuGopher__set_field476(void* self, s32 v) { *(s32*)((char*)self + 476) = v; }
+void Ti__MGHachimitsuGopher__set_field476(void* self, s32 v) { ((TiMgHachimitsu*)self)->gopher = v; }
 }  // namespace n002d9208
 
 // 002d9210 (was src/taito/mg_hachimitsu.cpp)

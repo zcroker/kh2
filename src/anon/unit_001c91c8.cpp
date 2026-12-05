@@ -2,6 +2,7 @@
 // 0x1c94c8 and 0x1c9608 written here). .rodata at 0x36e098. YS::SACRIFICE (sacrifice.cpp) follows.
 
 #include "../common/types.h"
+#include "unit_001c91c8_structs.hpp"
 
 // ---- 001c91c8 from src/anon/batch_w87.cpp
 namespace n001c91c8 {
@@ -12,15 +13,16 @@ struct Elem64 { u8 p8[8]; void* h; u8 d[52]; ~Elem64() {} } __attribute__((align
 void YS__ACTION_LKDASH__start(void* unused, u8* p) asm("YS__ACTION_LKDASH__start");
 void YS__ACTION_LKDASH__start(void* unused, u8* p) {
     f32 tmp[4] __attribute__((aligned(16)));
-    f32* dst = (f32*)(p + 32);
-    f32 s = *(f32*)(*(u8**)(p + 300) + 36);
-    asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(tmp), "r"(p + 16), "f"(s) : "$8", "memory");
+    YsPartyObj* po = (YsPartyObj*)p;
+    f32* dst = po->field_20;
+    f32 s = ((U1c91c8Param*)po->field_12c)->field_24;
+    asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(tmp), "r"(po->field_10), "f"(s) : "$8", "memory");
     if (dst != tmp)
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(dst), "r"(tmp) : "$8", "memory");
-    *(u32*)(p + 268) = (*(u32*)(p + 268) | 0x10) & ~0x20;
+    po->flags_10c = (po->flags_10c | 0x10) & ~0x20;
     YS__MOTION__start_2(p + 320, 202, 0.0f, 0.0f);
     func_0017f5e0(p + 320, 201, 0, 0.0f, 0.0f);
-    *(f32*)(p + 240) = *(f32*)(ys_pref_player + 192);
+    po->field_f0 = ((U1c91c8Cfg*)ys_pref_player)->field_c0;
 }
 }  // namespace n001c91c8
 
@@ -28,7 +30,7 @@ void YS__ACTION_LKDASH__start(void* unused, u8* p) {
 namespace n001c9288 {
 void func_001c9288(void* self, u8* o) asm("func_001c9288");
 void func_001c9288(void* self, u8* o) {
-    *(u32*)(o + 268) &= ~0x10;
+    ((YsPartyObj*)o)->flags_10c &= ~0x10;
 }
 }  // namespace n001c9288
 
@@ -123,25 +125,26 @@ V94c8 func_001c94c8(void* self, u8* o) asm("func_001c94c8");
 V94c8 func_001c94c8(void* self, u8* o) {
     V94c8 unused;
     f32 v;
-    u32 fl = *(u32*)(o + 268);
+    YsPartyObj* po = (YsPartyObj*)o;
+    u32 fl = po->flags_10c;
     if (fl & 0x10) {
-        u8* t = *(u8**)(o + 300);
-        *(f32*)(o + 28) = *(f32*)(t + 36);
-        v = *(f32*)(t + 40);
+        U1c91c8Param* t = (U1c91c8Param*)po->field_12c;
+        po->field_10[3] = t->field_24;
+        v = t->field_28;
     } else if (fl & 0x20) {
-        *(f32*)(o + 28) = 0.0f;
-        v = *(f32*)(ys_pref_player + 200);
+        po->field_10[3] = 0.0f;
+        v = ((U1c91c8Cfg*)ys_pref_player)->field_c8;
     } else {
-        if (0.0f < *(f32*)(o + 28)) *(f32*)(o + 28) = *(f32*)(ys_pref_player + 204);
-        f32 t = *(f32*)(o + 240) - dk_vsync_func_frame_time;
-        *(f32*)(o + 240) = t;
+        if (0.0f < po->field_10[3]) po->field_10[3] = ((U1c91c8Cfg*)ys_pref_player)->field_cc;
+        f32 t = po->field_f0 - dk_vsync_func_frame_time;
+        po->field_f0 = t;
         if (t <= 0.0f) {
             if (id_in_201_204(self, o)) func_0017f540(o + 320, 202, 0.0f, 0.0f);
             func_0017f5e0(o + 320, 5, 0, 0.0f, 0.0f);
             func_0017f5e0(o + 320, 0, 0, 0.0f, 0.0f);
-            *(u32*)(o + 268) |= 0x20;
+            po->flags_10c |= 0x20;
         }
-        v = *(f32*)(ys_pref_player + 196);
+        v = ((U1c91c8Cfg*)ys_pref_player)->field_c4;
     }
     return kn__MotionPrototype0__calcLimitValue(o, v, v);
 }
@@ -169,13 +172,13 @@ void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_001c9608(void* self, u8* o) asm("func_001c9608");
 void func_001c9608(void* self, u8* o) {
     V9608 v;
-    v = *(V9608*)(o + 2144);
+    v = *(V9608*)((YsPartyObj*)o)->field_860;
     v.y = 0.0f;
     v.w = v.normalize();
     YS__OBJ__prepare_jump(o, v);
     func_0016bd60(o, 26);
     YS__MOTION__start_2(o + 320, 4, 8.0f, 0.0f);
-    *(u32*)(o + 264) |= 0x4000000;
+    ((YsPartyObj*)o)->flags_108 |= 0x4000000;
 }
 }  // namespace n001c9608
 
@@ -211,16 +214,17 @@ void YS__ACTION_LKDASH__party_jump(void* a, u8* o, u8 f)
 {
     s32 x;
     Vec4 v = YS__ACTION_IDLE__Jump(o, &x, f);
-    if (*(u32*)(o + 268) & 0x10) {
-        v.w = *(f32*)(*(u8**)(o + 300) + 36);
+    YsPartyObj* po = (YsPartyObj*)o;
+    if (po->flags_10c & 0x10) {
+        v.w = ((U1c91c8Param*)po->field_12c)->field_24;
         YS__OBJ__prepare_jump(o, v);
         o[1300] = 5;
     } else {
         YS__OBJ__prepare_jump(o, v);
     }
     YS__MOTION__start_2(o + 320, x, 0.0f, 0.0f);
-    *(s32*)(o + 256) = 4;
-    *(s32*)(o + 260) = 5;
+    po->field_100 = 4;
+    po->field_104 = 5;
 }
 }  // namespace n001c96c8
 

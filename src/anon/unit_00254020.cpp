@@ -17,6 +17,11 @@
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
+#include "unit_00265580_structs.hpp"  // SpriteMsgData, Obj2DData, TzLayoutHead
+#include "unit_00239988_seq.hpp"      // SeqObj (YI::SEQUENCE)
+
+// Warning-window position pairs D_00372a00 / D_00372a08 (also viewed as Pt8 / P257 below).
+struct CmWarnPos { s16 field_0; s16 field_2; s16 field_4; s16 field_6; };
 
 // 00253ba8 (was whole asm, src/anon/batch_w3908.s)
 // Menu system init. Plain C++ once it is written with real classes: virtual Alloc calls, class
@@ -688,7 +693,7 @@ void Tz__CmTop__Setup(void) {
     u32 seq = func_0023c4b8(GetLayout254(g_menuObj254), D_0035ef68);
     u8* lay = GetLayout254(g_menuObj254);
     u32 id = D_0035ef64;
-    u32 img = func_00236ca8(*(u32*)(lay + 40), id);
+    u32 img = func_00236ca8((u32)((TzLayoutHead*)lay)->field_28, id);
     void* p = Alloc254(20);
     Tz__MunnyDraw__MunnyDraw(p, 31, 51, D_00372998);
     g_sel0_254 = p;
@@ -843,7 +848,7 @@ void func_00254e60(void)
     if (u_call4_00139d78(D_0035f02c)) func_0028dac8(D_0035f02c, 48);
     if (!cmtop_part_exists(0)) return;
     u8* o = func_00256b68(0);
-    if (*(s32*)(o + 388) != 117) { func_00138c10(o, 117); *(s32*)(o + 392) = -1; }
+    if (((Obj2DData*)o)->field_184 != 117) { func_00138c10(o, 117); ((Obj2DData*)o)->field_188 = -1; }
     if (D_0035f056) return;
     Tz__MenuObj__DestroyObj(func_00287dc0());
 }
@@ -965,9 +970,9 @@ void func_002550e8(void) {
 
     if (func_00139d78(D_0035f02c) != 0) {
         u32 p = D_0035f02c;
-        if (*(u32*)(p + 388) != 47) {
+        if ((u32)((Obj2DData*)p)->field_184 != 47) {
             func_00138c10(p, 47);
-            *(s32*)(D_0035f02c + 392) = -1;
+            ((Obj2DData*)D_0035f02c)->field_188 = -1;
         }
     }
 }
@@ -1311,7 +1316,7 @@ void Tz__CmTop__CtrlTop(void) {
         switch (r) {
         default:
             k = -1;
-            func_0028fb68(0, *(s32*)(func_002891b8(camp_menu_list_sel, r) + 408));
+            func_0028fb68(0, (s32)((SpriteMsgData*)func_002891b8(camp_menu_list_sel, r))->field_198);
             func_00257050(0, nth_set_bit_index(r), 0);
             switch (nth_set_bit_index(r)) {
             case 0:
@@ -1649,7 +1654,7 @@ void Tz__CmTop__DrawSelector(s32 a0, s32 a1, s32 a2) {
         }
         if (func_0028d6e8(cm_top_light_cur) != 0) {
             void* p;
-            if (a1 == 36) p = *(void**)((u8*)func_002891d0(a0) + 0x18c);
+            if (a1 == 36) p = (void*)((Obj2DData*)func_002891d0(a0))->field_18c;
             else p = func_002891d0(a0);
             Tz__LightCur__setParent(cm_top_light_cur, p);
         }
@@ -1762,7 +1767,7 @@ void CmTop_CreateShortCutInfo(dk::Sprite* sprite) {
     if (func_00139d78(s0) == 0) {
         u32 v0 = MenuCursor::GetPri(0);
         MenuCursor::Create(s0, v0, D_0035ef68, D_0035ef64, camp_menu_lay, 24, -1, 0x8454, 0);
-        *(u32*)(s0 + 432) = 2;
+        ((SpriteMsgData*)s0)->field_1b0 = 2;
     }
     MenuCursor::AttachSprite(s0, s1);
 }
@@ -1779,12 +1784,12 @@ void CmTop_LeaveShortCutInfo() asm("_ZN2Tz5CmTop17LeaveShortCutInfoEv");
 void CmTop_LeaveShortCutInfo() {
     u32 s0 = CmTop::GetTopBase() + 2504;
     if (func_00139d78(s0) != 0) {
-        *(u32*)(s0 + 396) = 0;
+        ((Obj2DData*)s0)->field_18c = 0;
         dk__Obj2D__DoubleSuicideOn(s0);
-        if (*(u32*)(s0 + 396) != 0) {
-            *(u32*)(s0 + 400) = 0;
+        if (((Obj2DData*)s0)->field_18c != 0) {
+            ((Obj2DData*)s0)->field_190 = 0;
             dk__Obj2D__DoubleSuicideOn(s0);
-            if (*(u32*)(s0 + 400) != 0) {
+            if (((Obj2DData*)s0)->field_190 != 0) {
                 dk_sprite_set_parent(s0, 0);
             }
         }
@@ -1841,8 +1846,8 @@ void Tz__CmTop__CreatePadHelp(s32 a, s32 b, s32 c)
     if (!func_00139d78(o)) {
         u32 x = D_0035f3d4;
         func_0028d980(o, x, D_0035ef68, D_0035ef64, camp_menu_lay, 237, 238, -1, 0);
-        *(u8**)(o + 408) = buf;
-        *(s32*)(o + 432) = 1;
+        ((SpriteMsgData*)o)->field_198 = (u32)buf;
+        ((SpriteMsgData*)o)->field_1b0 = 1;
     }
 }
 }  // namespace n00256cc0
@@ -2166,9 +2171,9 @@ void Tz__CmTop__SetupWarningWin(u32 a0, s32 a1) {
     Pt8* t = !a1 ? &D_00372a00 : &D_00372a08;
     func_0028d980(cm_top_seq, 30022, D_0035ef68, D_0035ef64, camp_menu_lay, t->x, t->y, a0, 0);
     func_00139620(cm_top_seq);
-    *(u32*)(cm_top_seq + 432) = 2;
+    ((SpriteMsgData*)cm_top_seq)->field_1b0 = 2;
     u32 s = cm_top_seq + 24;
-    *(u32*)(s + 184) |= 8;
+    ((SeqObj*)s)->flags.w |= 8;
 }
 }  // namespace n00257388
 
@@ -2196,11 +2201,11 @@ void Tz__CmTop__SetupWarningWin_2(u32 a, s32 b) {
     P257* p;
     if (b == 0) p = &D_00372a00; else p = &D_00372a08;
     func_0028d980(cm_top_seq, 30022, D_0035ef68, D_0035ef64, camp_menu_lay, p->x, p->z, -1, 0);
-    *(u32*)(cm_top_seq + 408) = a;
+    ((SpriteMsgData*)cm_top_seq)->field_198 = a;
     func_00139620(cm_top_seq);
-    *(u32*)(cm_top_seq + 432) = 2;
+    ((SpriteMsgData*)cm_top_seq)->field_1b0 = 2;
     u8* q = (u8*)cm_top_seq + 24;
-    *(u32*)(q + 184) |= 8;
+    ((SeqObj*)q)->flags.w |= 8;
 }
 }  // namespace n00257458
 
@@ -2221,7 +2226,7 @@ nonzero:
     p = &D_00372a08;
 
 cont:
-    func_0028dac8(cm_top_seq, *(s16*)(p + 2));
+    func_0028dac8(cm_top_seq, ((CmWarnPos*)p)->field_2);
 
     if (func_0028acc8(camp_menu_confirm_sel) != 0) {
         if (func_0028acb8(camp_menu_confirm_sel) == 0) {
@@ -2274,8 +2279,8 @@ nonzero:
     p = &D_00372a08;
 
 cont:
-    s32 t4 = *(s16*)(p + 4);
-    u32 t5 = *(u32*)(cm_top_seq + 388);
+    s32 t4 = ((CmWarnPos*)p)->field_4;
+    u32 t5 = (u32)((Obj2DData*)cm_top_seq)->field_184;
     u32 t7 = t5 ^ (u32)t4;
     t7 = (t7 < 1) ? 1u : 0u;
     return t7;
@@ -2307,7 +2312,7 @@ nonzero:
     p = &D_00372a08;
 
 cont:
-    func_0028da70(cm_top_seq, *(s16*)(p + 4));
+    func_0028da70(cm_top_seq, ((CmWarnPos*)p)->field_4);
 }
 } }  // Tz
 
@@ -2852,7 +2857,7 @@ void Tz__Selector__SetSelectorData(s32, s32, s32) asm("Tz__Selector__SetSelector
 u8* func_00103eb0(void) asm("func_00103eb0");
 void TASK_MANAGER__create_thread(u32, s32, s32, void (*)(u32), s32) asm("TASK_MANAGER__create_thread");
 void func_00258468(u32) asm("func_00258468");
-static inline u8* mk(void) { AO* a = dk_obj2d_heap->a; u8* p = (u8*)a->vt->alloc(a, 408, 0); *(u8**)p = dk_sprite_vtable; *(u32*)(p + 12) = 0; func_00239700(p + 24); return p; }
+static inline u8* mk(void) { AO* a = dk_obj2d_heap->a; u8* p = (u8*)a->vt->alloc(a, 408, 0); *(u8**)p = dk_sprite_vtable; ((Obj2DData*)p)->field_c = 0; func_00239700(p + 24); return p; }
 void func_002581b0(void) asm("func_002581b0");
 void func_002581b0(void) {
     D_0035f068 = 1;

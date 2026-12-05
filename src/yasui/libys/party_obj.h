@@ -74,17 +74,21 @@ struct YsPartyObj {
     u8 pad_0x4[4];
     u8* field_8;                // 0x008
     u8* field_c;                // 0x00c
-    u8 pad_0x10[0x10];
+    f32 field_10[4];            // 0x010 vector (w: speed, set by YS::ACTION_LKDASH)
     f32 field_20[4];            // 0x020
     u8 pad_0x30[0x10];
     f32 field_40[4];            // 0x040 (passed by address to kn__ModelObj__calcWithMatrix)
-    u8 pad_0x50[0xa8];
+    u8 pad_0x50[0xa0];
+    f32 field_f0;               // 0x0f0 timer (YS::ACTION_LKDASH counts it down)
+    u8 pad_0xf4[4];
     f32 field_f8;               // 0x0f8
-    u8 pad_0xfc[8];
+    u8 pad_0xfc[4];
+    s32 field_100;              // 0x100
     s32 field_104;              // 0x104
     u32 flags_108;              // 0x108
     u32 flags_10c;              // 0x10c
-    u8 pad_0x110[0x20];
+    u8 pad_0x110[0x1c];
+    u8* field_12c;              // 0x12c parameter record (f32 at 0x24 and 0x28)
     u8* field_130;              // 0x130
     u8 pad_0x134[0xc];
     u8 motion_140[0x14];        // 0x140 start of the motion sub-object (YS__MOTION / func_00180800 calls)
@@ -114,7 +118,9 @@ struct YsPartyObj {
     u32 field_670;              // 0x670
     u8 pad_0x674[0x184];
     u32 flags_7f8;              // 0x7f8
-    u8 pad_0x7fc[0x1bc];
+    u8 pad_0x7fc[0x64];
+    f32 field_860[4];           // 0x860 vector (jump direction source in YS::ACTION_LKDASH)
+    u8 pad_0x870[0x148];
     u8* voice;                  // 0x9b8 points at voice_b08 or another voice handle
     u8 pad_0x9bc[0x38];
     u32 field_9f4;              // 0x9f4 first word of a 20-byte record
@@ -145,6 +151,11 @@ YS_CHECK_OFFSET(YsPartyObj, field_154, 0x154);
 YS_CHECK_OFFSET(YsPartyObj, field_158, 0x158);
 YS_CHECK_OFFSET(YsPartyObj, field_240, 0x240);
 YS_CHECK_OFFSET(YsPartyObj, field_4a0, 0x4a0);
+YS_CHECK_OFFSET(YsPartyObj, field_10, 0x10);
+YS_CHECK_OFFSET(YsPartyObj, field_f0, 0xf0);
+YS_CHECK_OFFSET(YsPartyObj, field_100, 0x100);
+YS_CHECK_OFFSET(YsPartyObj, field_12c, 0x12c);
+YS_CHECK_OFFSET(YsPartyObj, field_860, 0x860);
 YS_CHECK_OFFSET(YsPartyObj, field_518, 0x518);
 YS_CHECK_OFFSET(YsPartyObj, field_670, 0x670);
 YS_CHECK_OFFSET(YsPartyObj, field_40, 0x40);

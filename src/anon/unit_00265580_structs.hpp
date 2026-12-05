@@ -27,22 +27,24 @@ U265580_CHECK(TzCmStatWork, page, 0x20);
 U265580_CHECK(TzCmStatWork, text, 0x524);
 U265580_CHECK(TzCmStatWork, buf, 0x7a4);
 
-// Menu object returned by func_00257770 (starts with an Obj2D).
+// Menu object returned by func_00257770 (starts with an Obj2D). Also the list buffer of
+// Tz::CmCustom (unit_00271e08), which uses all 24 rows of each array.
 struct TzCmStatMenu {
     Obj2DData obj;              // 0x0000
     u8 pad_0x198[0xd30 - 0x198];
-    SpriteMsgData icon[9];      // 0x0d30
-    u8 pad_0x1c84[0x3610 - 0x1c84];
-    SpriteMsgData list_a[20];   // 0x3610
-    u8 pad_0x5820[0x5ef0 - 0x5820];
-    SpriteMsgData list_b[20];   // 0x5ef0
-    u8 pad_0x8100[0x87d0 - 0x8100];
-    Obj2DData fade[20];         // 0x87d0
+    SpriteMsgData icon[24];     // 0x0d30
+    SpriteMsgData list_a[24];   // 0x3610
+    SpriteMsgData list_b[24];   // 0x5ef0
+    Obj2DData fade[24];         // 0x87d0
+    u8 text_ae10[24][32];       // 0xae10 (32-byte strings, one per row)
+    u8 text_b110[24][4];        // 0xb110 (4-byte entries, one per row)
 };
 U265580_CHECK(TzCmStatMenu, icon, 0xd30);
 U265580_CHECK(TzCmStatMenu, list_a, 0x3610);
 U265580_CHECK(TzCmStatMenu, list_b, 0x5ef0);
 U265580_CHECK(TzCmStatMenu, fade, 0x87d0);
+U265580_CHECK(TzCmStatMenu, text_ae10, 0xae10);
+U265580_CHECK(TzCmStatMenu, text_b110, 0xb110);
 
 // Save RAM battle block (func_001058e8() + 0x24f0). Only the fields used here.
 struct YsSaveBattle {

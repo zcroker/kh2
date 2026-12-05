@@ -1,4 +1,20 @@
 #include "../common/types.h"
+#include <stddef.h>
+#include "unit_00185d10_obj.h"  // YsBtlObj (YS::BTLOBJ), YsBtlCtl
+
+// YS::ITEMPIC loader task.
+struct ItemPicTask {
+    u32 field_0;
+    u32 item_no;   // 0x4 number printed into "itempic/item-%03d.imd"
+};
+typedef char check_ItemPicTask_item[(offsetof(ItemPicTask, item_no) == 0x4) ? 1 : -1];
+// Path-buffer list node (list D_01d48c80, linked at +0x18; same layout as Lnk below).
+struct PathBufNode {
+    u8 pad_0[0x14];
+    void* buf;     // 0x14 freed with func_00105110
+    u8* next;      // 0x18
+};
+typedef char check_PathBufNode_next[(offsetof(PathBufNode, next) == 0x18) ? 1 : -1];
 
 // 0x1b1d20-0x1b2728: two object classes (ctor pairs storing the vtables 0x350e98 and 0x350f28,
 // with their update hooks), the YS::ITEMPIC loader task ("itempic/item-%03d.imd", .bss buffer
@@ -20,11 +36,11 @@ u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = YS__ENEMY__ENEMY_base(r4, r5, r6, r7);
-    r14 = *(u32*)((u32)r16 + (s32)(1416));
+    r14 = ((YsBtlObj*)r16)->flags_588;
     r15 = (u32)&D_00350e98;
     r14 = (u32)(r14 | 0x0800u);
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
-    *(u32*)((u32)r16 + (s32)(1416)) = r14;
+    ((YsBtlObj*)r16)->vt = r15;
+    ((YsBtlObj*)r16)->flags_588 = r14;
     return r2;
 }
 }  // namespace n001b1d20
@@ -38,11 +54,11 @@ u32 YS__ZAKO__ZAKO(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = YS__ENEMY__ENEMY_base(r4, r5, r6, r7);
-    r14 = *(u32*)((u32)r16 + (s32)(1416));
+    r14 = ((YsBtlObj*)r16)->flags_588;
     r15 = (u32)&D_00350e98;
     r14 = (u32)(r14 | 0x0800u);
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
-    *(u32*)((u32)r16 + (s32)(1416)) = r14;
+    ((YsBtlObj*)r16)->vt = r15;
+    ((YsBtlObj*)r16)->flags_588 = r14;
     return r2;
 }
 }  // namespace n001b1d60
@@ -61,8 +77,8 @@ void YS__ZAKO___OVR__dead(u32 a0) {
     YS__SIGNAL__Call(75, v0);
 
     f32 f12 = 0.0f;
-    u32 t6 = *(u32*)(s0 + 12);
-    u32 t7 = *(u32*)(t6 + 4);
+    u32 t6 = (u32)((YsBtlObj*)s0)->ctl;
+    u32 t7 = ((YsBtlCtl*)t6)->field_4;
     t7 ^= 0x17;
     if (t7 == 0) {
         ((void(*)(u32, u32, f32, f32))YS__MOTION__start_2)(s0 + 320, 16, f12, f12);
@@ -80,9 +96,9 @@ void YS__PRIZEBOX__DropNmPresent(u8*, u32) asm("YS__PRIZEBOX__DropNmPresent");
 void YS__BTLOBJ___OVR_leave_req(u8*) asm("YS__BTLOBJ___OVR_leave_req");
 void func_001b1e00(u8* o) asm("func_001b1e00");
 void func_001b1e00(u8* o) {
-    if (func_0019baa8(o) == 0 && (*(u32*)(o + 2040) & 4)) {
-        func_001cc160(o, *(u32*)(o + 2760));
-        YS__PRIZEBOX__DropNmPresent(o, *(u32*)(o + 2764));
+    if (func_0019baa8(o) == 0 && (((YsBtlObj*)o)->flags_7f8 & 4)) {
+        func_001cc160(o, (u32)((YsBtlObj*)o)->field_ac8);
+        YS__PRIZEBOX__DropNmPresent(o, (u32)((YsBtlObj*)o)->field_acc);
     }
     YS__BTLOBJ___OVR_leave_req(o);
 }
@@ -147,7 +163,7 @@ void YS__ITEMPIC__ReadImageThread(u8* o) {
     u32 v;
     while (D_00350f18) func_00102448(o, 0);
     D_00350f18 = 1;
-    v = *(u32*)(o + 4);
+    v = *(u32*)&((ItemPicTask*)o)->item_no;
     sprintf(buf, D_0036d9a8, v);
     func_001688c8(buf);
     YS__FILE__ReadBack(buf, D_01d44440, 0, 0);
@@ -206,15 +222,15 @@ u32 func_001b2050(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 s0 = a0;
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__ENEMYBASE__ENEMYBASE_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 vtbl = (u32)&D_00350f28;
-    u32 m1 = *(u32*)(s0 + 1416);
-    u32 m2 = *(u32*)(s0 + 2748);
-    *(u32*)s0 = vtbl;
+    u32 m1 = ((YsBtlObj*)s0)->flags_588;
+    u32 m2 = ((YsBtlObj*)s0)->field_abc[0];
+    ((YsBtlObj*)s0)->vt = vtbl;
     m1 |= 0x8000;
     m2 |= 4;
-    *(u32*)(s0 + 1416) = m1;
+    ((YsBtlObj*)s0)->flags_588 = m1;
     u32 three = 3;
-    *(u32*)(s0 + 944) = three;
-    *(u32*)(s0 + 2748) = m2;
+    ((YsBtlObj*)s0)->field_3b0 = three;
+    ((YsBtlObj*)s0)->field_abc[0] = m2;
     return r;
 }
 }  // namespace n001b2050
@@ -228,15 +244,15 @@ u32 func_001b20a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 s0 = a0;
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__ENEMYBASE__ENEMYBASE_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 vtbl = (u32)&D_00350f28;
-    u32 m1 = *(u32*)(s0 + 1416);
-    u32 m2 = *(u32*)(s0 + 2748);
-    *(u32*)s0 = vtbl;
+    u32 m1 = ((YsBtlObj*)s0)->flags_588;
+    u32 m2 = ((YsBtlObj*)s0)->field_abc[0];
+    ((YsBtlObj*)s0)->vt = vtbl;
     m1 |= 0x8000;
     m2 |= 4;
-    *(u32*)(s0 + 1416) = m1;
+    ((YsBtlObj*)s0)->flags_588 = m1;
     u32 three = 3;
-    *(u32*)(s0 + 944) = three;
-    *(u32*)(s0 + 2748) = m2;
+    ((YsBtlObj*)s0)->field_3b0 = three;
+    ((YsBtlObj*)s0)->field_abc[0] = m2;
     return r;
 }
 }  // namespace n001b20a0
@@ -258,7 +274,7 @@ struct NoTail { ~NoTail() {} };
 void func_001b2108(void* s, u8* o) {
     NoTail nt;
     if (YS__ACTION_JUMP__is_change_fall_motion(s, o)) {
-        if (0.0f <= *(f32*)(o + 36) + *(f32*)(o + 244) * 5.0f) YS__ACTION_JUMP__change_fall_motion(s, o);
+        if (0.0f <= ((YsBtlObj*)o)->dir[1] + ((YsBtlObj*)o)->field_f4 * 5.0f) YS__ACTION_JUMP__change_fall_motion(s, o);
     }
 }
 }  // namespace n001b2108
@@ -279,14 +295,14 @@ Vec4 kn__MotionPrototype0__calcLimitValue(u8*, f32, f32) asm("kn__MotionPrototyp
 Vec4 YS__ACTION_HOP__calc_movement(void* self, u8* o) asm("YS__ACTION_HOP__calc_movement");
 Vec4 YS__ACTION_HOP__calc_movement(void* self, u8* o)
 {
-    f32 y0 = *(f32*)(o + 36);
+    f32 y0 = *(f32*)&((YsBtlObj*)o)->dir[1];
     Vec4 r;
-    r = kn__MotionPrototype0__calcLimitValue(o, *(f32*)(o + 240), *(f32*)(o + 240));
-    f32 v = y0 + *(f32*)(o + 244) * dk_vsync_func_frame_time;
-    f32 m = *(f32*)(o + 288);
+    r = kn__MotionPrototype0__calcLimitValue(o, ((YsBtlObj*)o)->field_f0, ((YsBtlObj*)o)->field_f0);
+    f32 v = y0 + ((YsBtlObj*)o)->field_f4 * dk_vsync_func_frame_time;
+    f32 m = ((YsBtlObj*)o)->field_120;
     f32 c;
     if (v < m) c = v; else c = m;
-    *(f32*)(o + 36) = c;
+    *(f32*)&((YsBtlObj*)o)->dir[1] = c;
     r.y = c * dk_vsync_func_frame_time;
     return r;
 }
@@ -324,17 +340,17 @@ void YS__OBJ__prepare_hop(u8* o, Vec4* dir, f32 speed, f32 h) {
     dir->y = 0.0f;
     vu_normalize(dir);
     g = (y + y) / (speed * speed);
-    *(f32*)(o + 240) = h;
-    *(f32*)(o + 244) = g;
+    ((YsBtlObj*)o)->field_f0 = h;
+    ((YsBtlObj*)o)->field_f4 = g;
     YS__OBJ__set_prepare_jump(o, 2);
     {
-        Vec4* dst = (Vec4*)(o + 192);
+        Vec4* dst = (Vec4*)((YsBtlObj*)o)->field_c0;
         Vec4 t;
         vu_scale_to(&t, dir, w);
         *dst = t;
     }
-    *(f32*)(o + 204) = 1.0f;
-    *(f32*)(o + 196) = -g * speed;
+    ((YsBtlObj*)o)->field_c0[3] = 1.0f;
+    ((YsBtlObj*)o)->field_c0[1] = -g * speed;
 }
 }  // namespace n001b2210
 
@@ -415,7 +431,7 @@ void list_unlink_off24(void*, void*) asm("list_unlink_off24");
 extern u8 D_01d48c80 asm("D_01d48c80");
 void path_buffer_free(u8* p) asm("path_buffer_free");
 void path_buffer_free(u8* p) {
-    func_00105110(*(void**)(p + 20));
+    func_00105110(((PathBufNode*)p)->buf);
     list_unlink_off24(&D_01d48c80, p);
 }
 }  // namespace n001b2488
@@ -435,7 +451,7 @@ void path_buffer_free_all(void) asm("path_buffer_free_all");
 void path_buffer_free_all(void) {
     u8* n = D_01d48c80;
     while (n) {
-        u8* next = *(u8**)(n + 24);
+        u8* next = ((PathBufNode*)n)->next;
         if (n) {
             path_buffer_free(n);
             func_00105110(n);
