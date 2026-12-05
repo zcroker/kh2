@@ -1,5 +1,6 @@
 // Linked unit 0x002aeba0-0x002af418 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "../harata/libdk/sprite_obj.h"
 #include <stdarg.h>
 #include "../tozawa/jm_newinfo.hpp"
 #include "../tozawa/jm_complete.hpp"
@@ -57,9 +58,9 @@ void Tz__JmPuzzle__Exit(void)
         out1:;
         }
         u8* e2 = p + 19584;
-        *(u32*)(p + 19584) = (u32)dk_sprite_vtable;
+        ((DkSprite*)e2)->vt = (u32*)dk_sprite_vtable;
         func_00239870(p + 19608);
-        *(u32*)(p + 19584) = (u32)dk_obj2d_vtable;
+        ((DkSprite*)e2)->vt = (u32*)dk_obj2d_vtable;
         if (p) {
             u8* e = e2;
         top2:

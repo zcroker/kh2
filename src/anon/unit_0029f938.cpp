@@ -1,5 +1,6 @@
 // Linked unit 0x0029f938-0x002a0908 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include <stddef.h>
 #include <stdarg.h>
 #include "../tozawa/jm_diagram.hpp"
 #include "auto80_199_queue_decls.hpp"
@@ -19,6 +20,20 @@
 #include "../yasui/libys/progress.hpp"
 
 // 0029f938 (was src/anon/batch_wcx2.cpp)
+// Table returned by func_00294000: header, entries of 8 bytes from 0x10.
+struct JmReportTbl {
+    u8 pad_0x0[8];
+    s32 count;          // 0x08 number of entries
+    u8 pad_0xc[4];
+};
+typedef char check_JmReportTbl_count[(offsetof(JmReportTbl, count) == 0x8) ? 1 : -1];
+// 8-byte entry returned by obj4_entry_by_index.
+struct JmReportEnt {
+    u16 field_0;
+    u16 id;             // 0x02
+    u8 pad_0x4[4];
+};
+typedef char check_JmReportEnt_size[(sizeof(JmReportEnt) == 8) ? 1 : -1];
 namespace n0029f938 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct VecD { f32 x, y, z, w; ~VecD() {} } __attribute__((aligned(16)));
@@ -157,7 +172,7 @@ void Tz__JmAnsem__GetHaveReport() {
     u8* t = func_00294000(4);
     jm_ansem_work[0] = 0;
     u8* base = t + 16;
-    for (; i < *(s32*)(t + 8); i++) {
+    for (; i < ((JmReportTbl*)t)->count; i++) {
         if (func_002943e8(base + i * 8) || func_00276c18()) {
             jm_ansem_work[n + 6] = i;
             n++;
@@ -211,7 +226,7 @@ void Tz__JmAnsem__UpdateTopList(void) {
     i = 0;
     for (; i < cnt && n < 10; i++) {
         if (i < m) continue;
-        u16 id = *(u16*)(obj4_entry_by_index(jm_ansem_work->id[i]) + 2);
+        u16 id = ((JmReportEnt*)obj4_entry_by_index(jm_ansem_work->id[i]))->id;
         s32 f = func_002943e8(obj4_entry_by_index(jm_ansem_work->id[i]));
         if (f) {
             func_00192c90(func_00192048(id), &w->e[n]);

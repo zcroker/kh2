@@ -1,5 +1,6 @@
 // Linked unit 0x002a92a0-0x002a98a8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "../harata/libdk/sprite_obj.h"
 #include <stdarg.h>
 #include "../tozawa/jm_newinfo.hpp"
 #include "../tozawa/jm_complete.hpp"
@@ -55,8 +56,8 @@ void Tz__JmQuest__CreateList(void) {
         func_00139620(p);
         func_00138c68(p, 0, h * i);
         func_0028dcc0(p, g);
-        *(u32*)(p + 420) = 0x60000008;
-        *(s32*)(p + 428) = 3;
+        ((DkSpriteMessage*)p)->color = 0x60000008;
+        ((DkSpriteMessage*)p)->field_1ac = 3;
         func_00138c10(p, 2);
         func_0028d8c0(q, id + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
         func_0028dcc0(q, p);

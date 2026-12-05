@@ -47,3 +47,17 @@ typedef char check_GpAdvice_gra[(offsetof(GpAdvice, gra) == 0x380) ? 1 : -1];
 typedef char check_GpAdvice_buf[(offsetof(GpAdvice, buf) == 0x518) ? 1 : -1];
 typedef char check_PartyEntry_size[(sizeof(PartyEntry) == 20) ? 1 : -1];
 typedef char check_PartyInfoData_key[(offsetof(PartyInfoData, key) == 0x54) ? 1 : -1];
+
+// The gumi pause menu work at gumi_pause_work (88 bytes, LoadDataAlloc(88)).
+struct GpWork {
+    u8 pad_0x0[4];
+    u8 count;               // 0x04 number of entries
+    s8 sel;                 // 0x05 selected entry
+    s8 field_6;             // 0x06
+    s8 field_7;             // 0x07
+    s8 ids[40];             // 0x08
+    s8 keys[40];            // 0x30
+};
+typedef char check_GpWork_sel[(offsetof(GpWork, sel) == 0x5) ? 1 : -1];
+typedef char check_GpWork_keys[(offsetof(GpWork, keys) == 0x30) ? 1 : -1];
+typedef char check_GpWork_size[(sizeof(GpWork) == 88) ? 1 : -1];

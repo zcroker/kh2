@@ -17,6 +17,8 @@
 #include "../tozawa/multi_seq.hpp"
 #include "../tozawa/party_info.hpp"
 #include "unit_0028c878_structs.hpp"
+#include "unit_001391c8_structs.hpp"
+#include "../naka/libkn/memoryallocator.hpp"
 
 // 0028c878 (from src/anon/batch_w1900_nsa.cpp)
 namespace n0028c878 {
@@ -1017,10 +1019,10 @@ void Tz__MultiSeq__dtor_delete(u32 self) {
     *(u32*)self = addr_D_0035f440();
     Tz__MultiSeq__DeleteSeqArray(self);
     *(u32*)self = addr_D_00347f98();
-    u32 t = dk_obj2d_heap;
-    u32 obj = *(u32*)(t + 20);
-    Fn_0028e080 fn = (Fn_0028e080)*(u32*)(*(u32*)obj + 4);
-    fn(obj, self);
+    Obj2DManager* t = (Obj2DManager*)dk_obj2d_heap;
+    kn::MemoryAllocator* obj = (kn::MemoryAllocator*)t->allocator;
+    Fn_0028e080 fn = (Fn_0028e080)obj->vt->free;
+    fn((u32)obj, self);
 }
 }  // namespace n0028e080
 

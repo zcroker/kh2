@@ -1,5 +1,7 @@
 // Linked unit 0x0027e920-0x0027ee48 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "../harata/libdk/sprite_obj.h"
+#include "simple_stat_structs.hpp"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
 #include "../harata/libdk/ft4.hpp"
@@ -63,11 +65,11 @@ namespace n0027ea78 {
 u32 func_0027ea78(void) asm("_Z13func_0027ea78v");
 u32 func_0027ea78(void) {
     func_00139d78(D_0035f244);
-    u32 v = *(u32*)(D_0035f244 + 388);
+    u32 v = ((DkSprite*)D_0035f244)->anim;
     s32 i = (s32)D_0035f24c;
     s32 off = i * 6;
     u32 p = (u32)&D_00374050 + off;
-    s32 y = (s32)*(s16*)(p + 4);
+    s32 y = (s32)((SimpleStatEnt*)p)->field_4;
     return ((v ^ (u32)y) == 0);
 }
 }  // namespace n0027ea78

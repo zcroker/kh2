@@ -1,5 +1,6 @@
 // Linked unit 0x00299920-0x0029af20 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "../harata/libdk/sprite_obj.h"
 #include "tiny_auto80_solver_structs.hpp"
 #include <stdarg.h>
 #include "../tozawa/jm_album.hpp"
@@ -207,7 +208,7 @@ void Tz__JmCollection__SetupSelMess(void) {
         }
         }
         u8* item = func_002891b8(jiminy_list_sel, n);
-        *(s32*)(item + 408) = func_00192048(D_00374910[i]);
+        ((DkSpriteMessage*)item)->text = func_00192048(D_00374910[i]);
         if (show && a) {
             s32 v = b ? D_0037490c : D_00374908;
             func_00138c10(seq + n * 408 + 0xa998, v);

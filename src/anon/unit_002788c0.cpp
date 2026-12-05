@@ -1,5 +1,7 @@
 // Linked unit 0x002788c0-0x00278dd0 (menu sprite setup; was whole asm in src/anon/asm_002788c0.s).
 #include "../common/types.h"
+#include "../tozawa/cmenu_ability.hpp"
+#include "unit_002588e8_structs.hpp"
 
 namespace n002788c0 {
 struct Spr { u8 pad[24]; u8 sub[384]; void* link; u8 pad2[20]; s32 flag; };
@@ -75,7 +77,7 @@ void Tz__CmAbility__SetupAbility(void) {
     id++;
     cmability_split_type_index(func_002570a0(15), &a, &b);
     k = func_002570a0(16);
-    f = *(s8*)(cm_ability_work + k * 8 + 16);
+    f = ((Tz::CmAbilityData*)cm_ability_work)->entry[k].field_4;
     if (a == 0 && b != 0 && v == 0 && f == 0) {
         cnt = 4;
         if (!func_0027c3b8(k)) goto done;
@@ -117,7 +119,7 @@ done:
         func_001395f8(&M->spr[53 + i]);
     }
     lay = func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68);
-    img = func_00236ca8(*(s32*)(func_0023f1b0(camp_menu_lay) + 40), D_0035ef64);
+    img = func_00236ca8(((YiLayout259*)func_0023f1b0(camp_menu_lay))->field_28, D_0035ef64);
     s32 t = func_002570f0();
     Tz__ScrollBar__Create(camp_menu_scroll_bar, id, lay, img, t, cnt, cnt, m, 0);
     Tz__CmAbility__SetIndiAbilityDefaultPos();

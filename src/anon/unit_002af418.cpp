@@ -3,6 +3,7 @@
 // D_0035f3d4 (count - 1, then count), the row base as b + i * 0x198 at the loop top, the attribute
 // word in a local set before the two stores, and the last loop written counting up.
 #include "../common/types.h"
+#include "../harata/libdk/sprite_obj.h"
 extern "C" {
 s32 func_00276348(void);
 s32 func_002766d0(void);
@@ -65,8 +66,8 @@ void Tz__JmPuzzle__SetupSel(void) {
         func_00138c68(r, 0, off);
         off += sz;
         w = 0x60000008;
-        *(s32*)(r + 0x1ac) = 3;
-        *(u32*)(r + 0x1a4) = w;
+        ((DkSpriteMessage*)r)->field_1ac = 3;
+        ((DkSpriteMessage*)r)->color = w;
         func_001395f8(r);
         s32 d = c + 0xa998;
         func_0028d8c0(d, n + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);

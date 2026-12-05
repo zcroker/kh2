@@ -713,9 +713,8 @@ void GumiPause::UpdateAdvice() {
     s0 += func_00192c40(r, s0);
 
     u8* p = (u8*)gumi_pause_work;
-    s8 o = ((s8*)p)[5];
-    u32 q = (u32)(s32)o + (u32)p;
-    s32 val = (s32)*(s8*)(q + 48);
+    s8 o = ((GpWork*)p)->sel;
+    s32 val = (s32)((GpWork*)p)->keys[o];
     YS__MESSAGE__Sprintf(s0, (u32)&D_003740c0, val);
 
     p = (u8*)gumi_pause_work;
@@ -1089,7 +1088,7 @@ void Tz__GumiGameOver__Init(void) {
         ((DkSpriteMessage*)q)->text = 0;
     }
     D_0035f25c = a;
-    TASK_MANAGER__create_thread(*(u32*)(func_00103eb0() + 4), 0, 2000, func_002809d8, 4096);
+    TASK_MANAGER__create_thread(((n0027ee48::Mm*)func_00103eb0())->b, 0, 2000, func_002809d8, 4096);
 }
 }  // namespace n00280720
 

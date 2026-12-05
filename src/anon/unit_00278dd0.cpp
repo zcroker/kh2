@@ -6,6 +6,7 @@
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
+#include "unit_0027a6d8_structs.hpp"
 
 // 00278dd0 (was src/anon/batch_w1607.cpp)
 namespace n00278dd0 {
@@ -144,8 +145,8 @@ void Tz__CmAbility__GetAbilityInfo(void) {
     if (sp0 == 0) who = sp4;
     n = 0;
     i = 0;
-    src = (u16*)(*(u32*)(func_00281180(cm_top_party_info, who) + 580) + 80);
-    cm_ability_work->h2 = *(u16*)(func_00281180(cm_top_party_info, who) + 398);
+    src = (u16*)(((CmPartyInfo27*)func_00281180(cm_top_party_info, who))->field_244 + 80);
+    cm_ability_work->h2 = ((CmPartyInfo27*)func_00281180(cm_top_party_info, who))->field_18e;
     for (i = 0; i < 80; i++, src++) {
         u16 id = src[2] & 0x7fff;
         u8* info;

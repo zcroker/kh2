@@ -1,5 +1,6 @@
 // Linked unit 0x002a3318-0x002a3648 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "../harata/libdk/sprite_obj.h"
 #include <stdarg.h>
 #include "../tozawa/jm_diagram.hpp"
 #include "auto80_199_queue_decls.hpp"
@@ -52,10 +53,10 @@ void Tz__JmTreasure__UpdateList(void) {
     for (i = 0; i < 9; i++) {
         o = jm_treasure_list + i * 0x1b4 + 0x7974;
         func_00138c10(o, 2);
-        *(s32*)(o + 0x198) = 0;
+        ((DkSpriteMessage*)o)->text = 0;
         o = jm_treasure_list + i * 0x1b4 + 0x88c8;
         func_00138c10(o, 2);
-        *(s32*)(o + 0x198) = 0;
+        ((DkSpriteMessage*)o)->text = 0;
         func_00138c10(base + 0xa998 + i * 0x198, 2);
     }
     memset(base + 0x110a0, 0, 640);

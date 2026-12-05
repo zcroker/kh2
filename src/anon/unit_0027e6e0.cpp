@@ -1,5 +1,7 @@
 // Linked unit 0x0027e6e0-0x0027e920 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "../harata/libdk/sprite_obj.h"
+#include "simple_stat_structs.hpp"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
 #include "../harata/libdk/ft4.hpp"
@@ -36,12 +38,12 @@ void SimpleStat_FadeOut() {
     }
     s32 i = (s32)D_0035f24c;
     u32 ptab = (u32)&D_00374050 + i * 6;
-    s16 target = *(s16*)(ptab + 2);
+    s16 target = ((SimpleStatEnt*)ptab)->field_2;
     if (func_00139d78(D_0035f244) == 0) {
         return;
     }
     u32 p = D_0035f244;
-    if (*(u32*)(p + 388) == (u32)(s32)target) {
+    if ((u32)((DkSprite*)p)->anim == (u32)(s32)target) {
         return;
     }
     func_0028dac8(p, (s32)target);

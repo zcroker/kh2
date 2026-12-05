@@ -1,5 +1,6 @@
 // Linked unit 0x002772c8-0x00277708 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "../harata/libdk/sprite_obj.h"
 #include "../tozawa/jiminy.hpp"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
@@ -94,7 +95,7 @@ void Tz__CmAbility__SetupTop(s32 arg)
     register u8* p asm("$18") = t;
     asm("" : "+r"(p));
     func_00139620(t);
-    *(s32*)(p + 0x198) = func_00281140(cm_top_party_info, 0);
+    ((DkSpriteMessage*)p)->text = func_00281140(cm_top_party_info, 0);
     func_001395f8(p);
     s32 x = func_0023aa98(p + 0x18);
     s32 m = Tz__CmAbility__SetupFormSelector(1);
@@ -114,7 +115,7 @@ void Tz__CmAbility__SetupTop(s32 arg)
             func_00138c68(p, 0, x);
             x += w;
             func_00139620(p);
-            *(s32*)(p + 0x198) = func_00281140(cm_top_party_info, i);
+            ((DkSpriteMessage*)p)->text = func_00281140(cm_top_party_info, i);
             func_001395f8(p);
         }
         i++;

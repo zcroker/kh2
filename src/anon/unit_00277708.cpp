@@ -1,5 +1,6 @@
 // Linked unit 0x00277708-0x002788c0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "../harata/libdk/sprite_obj.h"
 #include "../tozawa/jiminy.hpp"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
@@ -55,7 +56,7 @@ s32 Tz__CmAbility__SetupFormSelector(s32 start)
         Tz__Select__SetExOffset(camp_menu_list_sel, j, 0, -1);
         func_00139620(func_002891b8(camp_menu_list_sel, j));
         u8* nd = func_002891b8(camp_menu_list_sel, j);
-        *(s32*)(nd + 408) = func_00192048(*tbl);
+        ((DkSpriteMessage*)nd)->text = func_00192048(*tbl);
         func_001395f8(func_002891b8(camp_menu_list_sel, j++));
     }
     if (!func_0027aa78()) return n;
@@ -66,7 +67,7 @@ s32 Tz__CmAbility__SetupFormSelector(s32 start)
     Tz__Select__SetExOffset(camp_menu_list_sel, j, 0, -1);
     func_00139620(func_002891b8(camp_menu_list_sel, j));
     u8* nd = func_002891b8(camp_menu_list_sel, j);
-    *(s32*)(nd + 408) = func_00192048(0xb2ec);
+    ((DkSpriteMessage*)nd)->text = func_00192048(0xb2ec);
     func_001395f8(func_002891b8(camp_menu_list_sel, j));
     *cm_ability_work |= 0x80;
     return n;

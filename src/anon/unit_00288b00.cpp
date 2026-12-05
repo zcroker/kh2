@@ -1037,7 +1037,7 @@ s32 select_is_all_items_loop(u8* p) {
         if (!o) continue;
         if (func_001396c0(o)) continue;
         u8* q = ((SelectData*)p)->items[i] + 24;
-        if ((u8)func_00239d30i(q, *(u32*)(q + 276))) continue;
+        if ((u8)func_00239d30i(q, ((YiSequence*)q)->number)) continue;
         if (!((DkSprite*)((SelectData*)p)->items[i])->field_194) return 0;
     }
     return 1;
@@ -1921,13 +1921,20 @@ namespace n0028bdb8 {
 s32 func_0028be58(u32) asm("func_0028be58");
 s16 entry380_by_index(u32, u32) asm("entry380_by_index");
 void Tz__MultiSeq__setMultiNum(u32, void*, u32, s32) asm("Tz__MultiSeq__setMultiNum");
+// Object behind Tz::LeadDataLeave (camp_menu_scroll_bar is passed here).
+struct LeadData {
+    u32 seq;            // 0x00 MultiSeq given to entry380_by_index / setMultiNum
+    u8 pad_0x4[0xc];
+    s16 num[4];         // 0x10 the 4 values passed to Tz::MultiSeq::setMultiNum
+};
+typedef char check_LeadData_num[(offsetof(LeadData, num) == 0x10) ? 1 : -1];
 void lead_data_leave(u32 a) asm("_ZN2Tz13LeadDataLeaveEj");
 /*TARGET 0028bdb8*/
 void lead_data_leave(u32 a) asm("_ZN2Tz13LeadDataLeaveEj");
 void lead_data_leave(u32 a) {
-    u32* s = (u32*)a;
+    LeadData* s = (LeadData*)a;
     if (func_0028be58(a)) {
-        if (entry380_by_index(s[0], 0) != *(s16*)(s + 4)) Tz__MultiSeq__setMultiNum(s[0], s + 4, 4, -1);
+        if (entry380_by_index(s->seq, 0) != *s->num) Tz__MultiSeq__setMultiNum(s->seq, s->num, 4, -1);
     }
 }
 }  // namespace n0028bdb8
