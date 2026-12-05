@@ -645,7 +645,7 @@ void dk__Sprite3D__update(u32 a0) {
         return;
     }
 
-    u32 v0 = dk__Obj2D__get2DPos((u32)s->pos3d, D_00347f80 + 32);
+    u32 v0 = dk__Obj2D__get2DPos((u32)s->pos3d, dk_obj2d_heap + 32);
     s->sprite.posX = ((s32*)v0)[0];
     s->sprite.posY = ((s32*)v0)[1];
     s->field_1b0 = ((u32*)v0)[2];

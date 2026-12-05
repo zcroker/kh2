@@ -565,13 +565,13 @@ s32 AbilityInfo::item2index(s32 a0) {
 namespace n00114770 {
 extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00345f10 asm("D_00345f10");
-extern u8 D_003461e8 asm("D_003461e8");
+extern u8 kn_donald_vtable asm("kn_donald_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 /*TARGET 00114770*/
 u32 kn__Donald__Donald_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23kn__Donald__Donald_basejjjjjjjj");
 u32 kn__Donald__Donald_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    ((FpData*)a0)->vtbl = (u32)&D_003461e8;
+    ((FpData*)a0)->vtbl = (u32)&kn_donald_vtable;
     ((FpData*)a0)->action_tbl_size = 20;
     ((FpData*)a0)->action_tbl = (s32)&D_00345f10;
     return r2;
@@ -582,13 +582,13 @@ u32 kn__Donald__Donald_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 namespace n001147b8 {
 extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00345f10 asm("D_00345f10");
-extern u8 D_003461e8 asm("D_003461e8");
+extern u8 kn_donald_vtable asm("kn_donald_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 /*TARGET 001147b8*/
 u32 kn__Donald__Donald(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18kn__Donald__Donaldjjjjjjjj");
 u32 kn__Donald__Donald(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    ((FpData*)a0)->vtbl = (u32)&D_003461e8;
+    ((FpData*)a0)->vtbl = (u32)&kn_donald_vtable;
     ((FpData*)a0)->action_tbl_size = 20;
     ((FpData*)a0)->action_tbl = (s32)&D_00345f10;
     return r2;
@@ -598,7 +598,7 @@ u32 kn__Donald__Donald(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 // 00114800 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00114800 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
-extern u8 D_003461e8 asm("D_003461e8");
+extern u8 kn_donald_vtable asm("kn_donald_vtable");
 /*TARGET 00114800*/
 // 0x00112780: definition moved into src/anon/unit_001117d8.cpp
 
@@ -607,7 +607,7 @@ u32 kn__Donald__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21kn__Donald__d
 
 u32 kn__Donald__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_003461e8;
+    r15 = (u32)&kn_donald_vtable;
     ((FpData*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
@@ -618,12 +618,12 @@ u32 kn__Donald__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00114828 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00114828 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
-extern u8 D_003461e8 asm("D_003461e8");
+extern u8 kn_donald_vtable asm("kn_donald_vtable");
 /*TARGET 00114828*/
 u32 kn__Donald__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16kn__Donald__dtorjjjj");
 u32 kn__Donald__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_003461e8;
+    r15 = (u32)&kn_donald_vtable;
     ((FpData*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
@@ -635,13 +635,13 @@ u32 kn__Donald__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00114850 {
 // 001053c0: moved to src/common/area.cpp
 
-extern u32 D_003461e8 asm("D_003461e8");
+extern u32 kn_donald_vtable asm("kn_donald_vtable");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
 /*TARGET 00114850*/
 void kn__Donald__deletingDtor(void** p) asm("kn__Donald__deletingDtor");
 void kn__Donald__deletingDtor(void** p) {
-    *p = &D_003461e8;
+    *p = &kn_donald_vtable;
     kn__FriendPersonality__dtor_base(p);
     func_00105110(p);
 }
@@ -651,7 +651,7 @@ void kn__Donald__deletingDtor(void** p) {
 namespace g00114888 {
 extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00346220 asm("D_00346220");
-extern u8 D_003464b0 asm("D_003464b0");
+extern u8 kn_goofy_vtable asm("kn_goofy_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 /*TARGET 001148d0*/
 u32 func_00114888(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00114888");
@@ -661,7 +661,7 @@ u32 func_00114888(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r15 = (u32)&D_00346220;
     u32 r14 = (u32)&D_00340000;
     *(volatile s32*)&((FpData*)r16)->action_tbl = r15;
-    r14 = (u32)&D_003464b0;
+    r14 = (u32)&kn_goofy_vtable;
     ((FpData*)r16)->vtbl = r14;
     *(volatile s32*)&((FpData*)r16)->action_tbl_size = 18;
     return r2;
@@ -672,13 +672,13 @@ u32 func_00114888(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n001148d0 {
 extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00346220 asm("D_00346220");
-extern u8 D_003464b0 asm("D_003464b0");
+extern u8 kn_goofy_vtable asm("kn_goofy_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 /*TARGET 001148d0*/
 u32 kn__Goofy__Goofy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16kn__Goofy__Goofyjjjjjjjj");
 u32 kn__Goofy__Goofy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    ((FpData*)a0)->vtbl = (u32)&D_003464b0;
+    ((FpData*)a0)->vtbl = (u32)&kn_goofy_vtable;
     ((FpData*)a0)->action_tbl_size = 18;
     ((FpData*)a0)->action_tbl = (s32)&D_00346220;
     return r2;
@@ -688,12 +688,12 @@ u32 kn__Goofy__Goofy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 // 00114918 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00114918 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
-extern u8 D_003464b0 asm("D_003464b0");
+extern u8 kn_goofy_vtable asm("kn_goofy_vtable");
 /*TARGET 00114918*/
 u32 kn__Goofy__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__Goofy__dtor_basejjjj");
 u32 kn__Goofy__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_003464b0;
+    r15 = (u32)&kn_goofy_vtable;
     ((FpData*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
@@ -704,12 +704,12 @@ u32 kn__Goofy__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00114940 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00114940 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
-extern u8 D_003464b0 asm("D_003464b0");
+extern u8 kn_goofy_vtable asm("kn_goofy_vtable");
 /*TARGET 00114940*/
 u32 kn__Goofy__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15kn__Goofy__dtorjjjj");
 u32 kn__Goofy__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_003464b0;
+    r15 = (u32)&kn_goofy_vtable;
     ((FpData*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
@@ -721,13 +721,13 @@ u32 kn__Goofy__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00114968 {
 // 0x0010f6b8: definition moved into src/anon/unit_0010f338.cpp
 
-extern u32 D_003464b0 asm("D_003464b0");
+extern u32 kn_goofy_vtable asm("kn_goofy_vtable");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
 /*TARGET 00114968*/
 void kn__Goofy__deletingDtor(void** p) asm("kn__Goofy__deletingDtor");
 void kn__Goofy__deletingDtor(void** p) {
-    *p = &D_003464b0;
+    *p = &kn_goofy_vtable;
     kn__FriendPersonality__dtor_base(p);
     func_00105110(p);
 }

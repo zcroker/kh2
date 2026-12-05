@@ -99,19 +99,19 @@ struct W1781VObj {
     virtual void v10();
 };
 struct W1781Ent40 { s32 a; s32 b; W1781VObj* obj; u8 pad[28]; };
-extern W1781Ent40* D_0035dcfc asm("D_0035dcfc");
+extern W1781Ent40* sa_event_entry_pool asm("sa_event_entry_pool");
 void YS__OBJ__is_valid(W1781VObj*) asm("YS__OBJ__is_valid");
 void sa__EVENT__clearMotionCtrlWk(s32) asm("sa__EVENT__clearMotionCtrlWk");
 /*TARGET 0022d440*/
 void sa__EVENT__leaveAllActor(void) asm("sa__EVENT__leaveAllActor");
 void sa__EVENT__leaveAllActor(void) {
-    if (D_0035dcfc != 0) {
+    if (sa_event_entry_pool != 0) {
         for (s32 i = 0; i < 96; i++) {
-            if (D_0035dcfc[i].obj != 0) {
-                YS__OBJ__is_valid(D_0035dcfc[i].obj);
-                D_0035dcfc[i].obj->v10();
-                D_0035dcfc[i].obj = 0;
-                sa__EVENT__clearMotionCtrlWk(D_0035dcfc[i].b);
+            if (sa_event_entry_pool[i].obj != 0) {
+                YS__OBJ__is_valid(sa_event_entry_pool[i].obj);
+                sa_event_entry_pool[i].obj->v10();
+                sa_event_entry_pool[i].obj = 0;
+                sa__EVENT__clearMotionCtrlWk(sa_event_entry_pool[i].b);
             }
         }
     }
@@ -121,14 +121,14 @@ void sa__EVENT__leaveAllActor(void) {
 // 0022d4e8 (was src/anon/batch_w238.cpp)
 namespace n0022d4e8 {
 extern void sa__EVENT__chara_read_set(void*, s32, s32) asm("sa__EVENT__chara_read_set");
-extern char* D_0035dcfc asm("D_0035dcfc");
+extern char* sa_event_entry_pool asm("sa_event_entry_pool");
 struct EE_22d4e8 { s32 a; s32 b; char pad[14]; u8 f; char z[17]; };
 /*TARGET 0022d4e8*/
 void sa__EVENT__reloadActor(char* a) asm("sa__EVENT__reloadActor");
 void sa__EVENT__reloadActor(char* a) {
-    if (D_0035dcfc) {
+    if (sa_event_entry_pool) {
         for (s32 i = 0; i < 96; i++) {
-            EE_22d4e8* e = (EE_22d4e8*)((u32)(i * 40) + (u32)D_0035dcfc);
+            EE_22d4e8* e = (EE_22d4e8*)((u32)(i * 40) + (u32)sa_event_entry_pool);
             s32 x = e->a;
             if (x == -1) continue;
             s32 y = e->b;
@@ -545,7 +545,7 @@ namespace n0022dd40 {
 s32 sa__EVENT__checkStart(s32) asm("sa__EVENT__checkStart");
 void func_00102c18(s32, s32, void*) asm("func_00102c18");
 void func_0022dc30(void) asm("func_0022dc30");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 /*TARGET 0022dd40*/
 // 0x001e27c0: definition moved into src/anon/unit_001e0cb8.cpp
 
@@ -563,7 +563,7 @@ void sa__EVENT__set_bin_effect_delete(u8* p) {
 namespace n0022dd80 {
 struct EffObj { u8 pad[0x230]; void* owner; };
 struct EffSlot { s32 w0; s32 w4; EffObj* obj; u8 pad[28]; };
-extern EffSlot* D_0035dcfc asm("D_0035dcfc");
+extern EffSlot* sa_event_entry_pool asm("sa_event_entry_pool");
 struct Res { u8 pad[0x14]; s32 w14; };
 struct Ent {
     s32 w0;
@@ -602,7 +602,7 @@ void sa__EVENT__set_effect_seq(Cmd* c) {
             eff_setup_1dddd0(e->sub, r->w14);
             e->eff = ryj__PAX__start(e->sub, e->h8, 1, 3, 0, 0);
         } else {
-            EffSlot* s = &D_0035dcfc[e->slot];
+            EffSlot* s = &sa_event_entry_pool[e->slot];
             eff_setup_1dddd0(e->sub, r->w14);
             EffObj* obj = s->obj;
             YS__OBJ__is_valid(obj);
@@ -614,7 +614,7 @@ void sa__EVENT__set_effect_seq(Cmd* c) {
     case 5: {
         Ent* e = event_effect_wk_find(c->h8);
         eff_setup_1dddd0(e->sub, find_loaded_read_wk(e->w0, 2)->w14);
-        EffSlot* s = &D_0035dcfc[e->slot];
+        EffSlot* s = &sa_event_entry_pool[e->slot];
         EffObj* obj = s->obj;
         YS__OBJ__is_valid(obj);
         obj->owner = e->sub;
@@ -1351,7 +1351,7 @@ void sa__EVENT__set_alpha_seq(S22e* p) {
 namespace n0022f018 {
 struct T40 { s32 w0; s32 w4; u32 w8; u8 pad[28]; };
 struct T52 { s32 w0; s32 w4; u8 pad[38]; s16 h46; s16 h48; u8 pad2[2]; };
-extern T40* D_0035dcfc asm("D_0035dcfc");
+extern T40* sa_event_entry_pool asm("sa_event_entry_pool");
 extern T52* D_0035dcf4 asm("D_0035dcf4");
 extern s32 D_0035de20 asm("D_0035de20");
 s32 sa__EVENT__checkStart(s32) asm("sa__EVENT__checkStart");
@@ -1365,13 +1365,13 @@ void sa__EVENT__set_attach_seq(S* s) {
   b = -1; a = -1;
   switch (s->h16) {
   case 1: {
-    T40* e = D_0035dcfc;
+    T40* e = sa_event_entry_pool;
     for (i = 0; i < 96; i++, e++) { if (e->w0 != -1 && e->w4 == s->h10) { a = i; break; } }
-    e = D_0035dcfc;
+    e = sa_event_entry_pool;
     for (i = 0; i < 96; i++, e++) { if (e->w0 != -1 && e->w4 == s->h8) { b = i; break; } }
     break; }
   case 0: {
-    T40* e = D_0035dcfc;
+    T40* e = sa_event_entry_pool;
     for (i = 0; i < 96; i++, e++) { if (e->w0 != -1 && e->w4 == s->h8) { b = i; break; } }
     s32 d = D_0035de20;
     T52* f = D_0035dcf4;
@@ -1384,7 +1384,7 @@ void sa__EVENT__set_attach_seq(S* s) {
   if (a < 0) return;
   switch (s->h16) {
   case 0: D_0035dcf4[a].h48 = b; break;
-  case 1: ut_1c0d38(D_0035dcfc[a].w8, D_0035dcfc[b].w8, s->h12, 0); break;
+  case 1: ut_1c0d38(sa_event_entry_pool[a].w8, sa_event_entry_pool[b].w8, s->h12, 0); break;
   }
 }
 }  // namespace n0022f018
@@ -1476,23 +1476,23 @@ void sa__EVENT__set_bin_seq_mem(HP* hp)
 namespace n0022f3a8 {
 struct Obj { u8 pad[943]; u8 a; };
 struct Ent { s32 id; s32 pad4; Obj* obj; s32 start; s32 end; u8 from; u8 to; u8 pad[18]; };
-extern Ent* D_0035dcfc asm("D_0035dcfc");
+extern Ent* sa_event_entry_pool asm("sa_event_entry_pool");
 extern s32 D_0035de20 asm("D_0035de20");
 void YS__OBJ__is_valid(Obj*) asm("YS__OBJ__is_valid");
 /*TARGET 0022f3a8*/
 // Fade each live entry's object value from 'from' to 'to' over [start, end).
-// The FULL path is written in both arms so CSE shares one hi(D_0035dcfc) and
+// The FULL path is written in both arms so CSE shares one hi(sa_event_entry_pool) and
 // cross-jumping merges the copies into the original's single out-of-line block.
 void sa__EVENT__entry_ctrl(void) asm("sa__EVENT__entry_ctrl");
 // Fade each live entry's object value from 'from' to 'to' over [start, end).
-// The FULL path is written in both arms so CSE shares one hi(D_0035dcfc) and
+// The FULL path is written in both arms so CSE shares one hi(sa_event_entry_pool) and
 // cross-jumping merges the copies into the original's single out-of-line block.
 void sa__EVENT__entry_ctrl(void)
 {
-    if (D_0035dcfc == 0) return;
+    if (sa_event_entry_pool == 0) return;
     s32 now = D_0035de20;
     for (s32 i = 0; i < 96; i++) {
-        Ent* e = (Ent*)(i*40 + (u32)D_0035dcfc);
+        Ent* e = (Ent*)(i*40 + (u32)sa_event_entry_pool);
         if (e->id == -1 || e->obj == 0) continue;
         Obj* o = e->obj;
         s32 st = e->start;
@@ -1502,14 +1502,14 @@ void sa__EVENT__entry_ctrl(void)
             if (st != en) {
                 u8 v = (s32)((f32)(now - st) * (f32)(e->to - e->from) / (f32)(en - st) + (f32)e->from);
                 YS__OBJ__is_valid(o);
-                D_0035dcfc[i].obj->a = v;
+                sa_event_entry_pool[i].obj->a = v;
             } else {
                 YS__OBJ__is_valid(o);
-                D_0035dcfc[i].obj->a = D_0035dcfc[i].to;
+                sa_event_entry_pool[i].obj->a = sa_event_entry_pool[i].to;
             }
         } else {
             YS__OBJ__is_valid(o);
-            D_0035dcfc[i].obj->a = D_0035dcfc[i].to;
+            sa_event_entry_pool[i].obj->a = sa_event_entry_pool[i].to;
         }
     }
 }
@@ -1517,11 +1517,11 @@ void sa__EVENT__entry_ctrl(void)
 
 // 0022f4f0 (was src/anon/batch_w12.cpp)
 namespace n0022f4f0 {
-extern u8* D_0035dcfc asm("D_0035dcfc");
+extern u8* sa_event_entry_pool asm("sa_event_entry_pool");
 /*TARGET 0022f4f0*/
 u8* sa__EVENT__getSkeltonName(s32 id) asm("sa__EVENT__getSkeltonName");
 u8* sa__EVENT__getSkeltonName(s32 id) {
-    u8* p = D_0035dcfc;
+    u8* p = sa_event_entry_pool;
     s32 i;
     for (i = 0; i < 96; i++, p += 40)
         if (*(s32*)p == id) return p + 23;
@@ -1570,7 +1570,7 @@ void YS__OBJ__is_valid(Obj22f*) asm("YS__OBJ__is_valid");
 void sa__EVENT__clearMotionCtrlWk(u32) asm("sa__EVENT__clearMotionCtrlWk");
 struct Ent22f { s32 id; u32 f4; Obj22f* obj; u8 pad[28]; };
 union Tbl22f { Ent22f* p; u8 c; };
-extern Tbl22f D_0035dcfc asm("D_0035dcfc");
+extern Tbl22f sa_event_entry_pool asm("sa_event_entry_pool");
 /*TARGET 0022f5e8*/
 // releases every live entry; returns whether any was released
 s32 sa__EVENT__leaveAllObj(void) asm("sa__EVENT__leaveAllObj");
@@ -1578,14 +1578,14 @@ s32 sa__EVENT__leaveAllObj(void) asm("sa__EVENT__leaveAllObj");
 s32 sa__EVENT__leaveAllObj(void) {
     s32 r = 0;
     s32 i;
-    if (!D_0035dcfc.p) return 0;
+    if (!sa_event_entry_pool.p) return 0;
     for (i = 0; i < 96; i++) {
-        if (D_0035dcfc.p[i].obj) {
-            YS__OBJ__is_valid(D_0035dcfc.p[i].obj);  // list_contains_ptr
-            D_0035dcfc.p[i].obj->vt->f40(D_0035dcfc.p[i].obj);
-            D_0035dcfc.p[i].obj = 0;
-            sa__EVENT__clearMotionCtrlWk(D_0035dcfc.p[i].f4);
-            D_0035dcfc.p[i].id = -1;
+        if (sa_event_entry_pool.p[i].obj) {
+            YS__OBJ__is_valid(sa_event_entry_pool.p[i].obj);  // list_contains_ptr
+            sa_event_entry_pool.p[i].obj->vt->f40(sa_event_entry_pool.p[i].obj);
+            sa_event_entry_pool.p[i].obj = 0;
+            sa__EVENT__clearMotionCtrlWk(sa_event_entry_pool.p[i].f4);
+            sa_event_entry_pool.p[i].id = -1;
             r = 1;
         }
     }
@@ -1635,7 +1635,7 @@ void YS__OBJ__is_valid(void*) asm("YS__OBJ__is_valid");
 f32 func_00227c78(u8*) asm("func_00227c78");
 void func_0016adc8(void*, V22f) asm("func_0016adc8");
 void sa__EVENT__set_rot(void*, V22f*) asm("sa__EVENT__set_rot");
-extern E22f* D_0035dcfc asm("D_0035dcfc");
+extern E22f* sa_event_entry_pool asm("sa_event_entry_pool");
 /*TARGET 0022f7c0*/
 void sa__EVENT__set_bin_seq_posi(u8* s) asm("sa__EVENT__set_bin_seq_posi");
 void sa__EVENT__set_bin_seq_posi(u8* s) {
@@ -1643,7 +1643,7 @@ void sa__EVENT__set_bin_seq_posi(u8* s) {
     if (((EvCmdPosi*)s)->field_4) return;
     f32 one = 1.0f;
     for (s32 i = 0; i < 96; i++) {
-        E22f* e = (E22f*)((u32)(i * 40) + (u32)D_0035dcfc);
+        E22f* e = (E22f*)((u32)(i * 40) + (u32)sa_event_entry_pool);
         if (e->f0 < 0) continue;
         if (((EvCmdPosi*)s)->entry_id != e->id) continue;
         void* o = e->obj;

@@ -327,7 +327,7 @@ u32 dk__ObjCamera__checkHomeRequest(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 
 namespace n001403b0 {
 struct VObj { void** vt; };
 typedef s32 (*VFn)(void*);
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void dk__ObjCamera__setDefaultFovRoll(void*) asm("dk__ObjCamera__setDefaultFovRoll");
 s32 func_00167f18(s32) asm("func_00167f18");
 s32 dk__ObjCamera__objective_control(void*, s32, f32) asm("dk__ObjCamera__objective_control");
@@ -343,7 +343,7 @@ void dk__ObjCamera__updateObjective(u8* self)
     dk__ObjCamera__setDefaultFovRoll(self);                         
     s32 g = func_00167f18(0);
     VObj* o = (VObj*)((ObjCamData*)self)->target;
-    f32 dt = D_00349e10;
+    f32 dt = dk_vsync_func_frame_time;
     if (((VFn)o->vt[16])(o)) r = dk__ObjCamera__objective_control(self, g, dt);
     r = dk__ObjCamera__checkHomeRequest(self, r);
     if (!r && ((ObjCamData*)self)->field_3a == 1) dk__ObjCamera__auto_camera(self, g, dt);
@@ -450,7 +450,7 @@ void dk_objcamera_clear_c4(u8*) asm("dk_objcamera_clear_c4");
 V140 YS__OBJ__get_subjective_camera_pos(u32) asm("YS__OBJ__get_subjective_camera_pos");
 void dk__ObjCamera__calcSubjective(u8*) asm("dk__ObjCamera__calcSubjective");
 extern f32 D_004573ec asm("D_004573ec");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void dk__ObjCamera__subjective_control(ObjCamData* c, In140* in) asm("dk__ObjCamera__subjective_control");
 void dk__ObjCamera__subjective_control(ObjCamData* c, In140* in) {
     u8* p = (u8*)c;
@@ -462,7 +462,7 @@ void dk__ObjCamera__subjective_control(ObjCamData* c, In140* in) {
         return;
     }
     if (in->f8 & 0x20000) dk_objcamera_clear_c4(p);
-    f32 k = D_00349e10;
+    f32 k = dk_vsync_func_frame_time;
     *(V140*)c->field_60 = YS__OBJ__get_subjective_camera_pos(c->target);
     f32 x = dk__ObjCamera__getTargetYaw(p);
     c->field_50 = x;
@@ -672,10 +672,10 @@ void dk__ObjCamera__update(u8* p, u8 flag) {
 // ---- 00140cc8 from src/anon/tiny_wrappers_more80_reloc.cpp
 namespace n00140cc8 {
 u32 dk__ObjCamera__update(u32, u32, u32, u32) asm("_Z21dk__ObjCamera__updatejjjj");
-extern u8 D_00348710 asm("D_00348710");
+extern u8 dk_obj_camera_instance asm("dk_obj_camera_instance");
 u32 func_00140cc8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00140cc8jjjj");
 u32 func_00140cc8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return dk__ObjCamera__update((u32)&D_00348710, 0x00000000u, a2, a3);
+    return dk__ObjCamera__update((u32)&dk_obj_camera_instance, 0x00000000u, a2, a3);
 }
 }  // namespace n00140cc8
 
@@ -688,11 +688,11 @@ void kn__pushCameraNumber(u32) asm("kn__pushCameraNumber");
 void dk__ObjCamera__reset(void*) asm("dk__ObjCamera__reset");
 u8* func_00102c80(void) asm("func_00102c80");
 void func_00102788(u32, u32, u32, void*) asm("func_00102788");
-extern u8 D_00348710[] asm("D_00348710");
+extern u8 dk_obj_camera_instance[] asm("dk_obj_camera_instance");
 void createTask(void) {
     dk__EventCamera__resetEventInterpolation();                       
     kn__pushCameraNumber(0);                     
-    dk__ObjCamera__reset(D_00348710);
+    dk__ObjCamera__reset(dk_obj_camera_instance);
     func_00102788(*(u32*)(func_00102c80() + 4), 1, 26000, (void*)camera_task);
 }
 }  // namespace n00140ce8
@@ -701,7 +701,7 @@ void createTask(void) {
 namespace n00140d38 {
 void func_00140d38(u32 a0, u32 a1) asm("_Z13func_00140d38jj");
 void func_00140d38(u32 a0, u32 a1) {
-    ObjCamData* s0 = (ObjCamData*)D_00348710;
+    ObjCamData* s0 = (ObjCamData*)dk_obj_camera_instance;
     s0->target = a0;
 
     if (func_00140dc0() == 7) {
@@ -730,8 +730,8 @@ void dk__ObjCamera__destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00140dc0 from src/harata/libdk/objcamera.cpp
 namespace dk {
-extern u32 D_00348750 asm("D_00348750");
-s32 ObjCamera::getMode() { return (s32)D_00348750; }
+extern u32 dk_obj_camera_mode asm("dk_obj_camera_mode");
+s32 ObjCamera::getMode() { return (s32)dk_obj_camera_mode; }
 }  // namespace dk
 
 // ---- 00140dd0 from src/anon/auto200_999.cpp
@@ -747,8 +747,8 @@ void ObjCamera::returnMode() {
 
 // ---- 00140df0 from src/harata/libdk/objcamera.cpp
 namespace dk {
-extern ObjCamera D_00348710 asm("D_00348710");
-ObjCamera* ObjCamera::getInstance() { return &D_00348710; }
+extern ObjCamera dk_obj_camera_instance asm("dk_obj_camera_instance");
+ObjCamera* ObjCamera::getInstance() { return &dk_obj_camera_instance; }
 }  // namespace dk
 
 // ---- 00140e00 from src/anon/tiny_wrappers_more.cpp
@@ -849,14 +849,14 @@ void func_00140f30(u32 a0) {
 // ---- 00140f78 from src/anon/batch_w52.cpp
 namespace n00140f78 {
 u32 func_00140dc0(void) asm("func_00140dc0");
-extern u8 D_00348710[] asm("D_00348710");
+extern u8 dk_obj_camera_instance[] asm("dk_obj_camera_instance");
 void func_0013fd78(ObjCamData*) asm("func_0013fd78");
 void dk__ObjCamera__reset(ObjCamData*) asm("dk__ObjCamera__reset");
 void dk__ObjCamera__update(ObjCamData*, u32) asm("dk__ObjCamera__update");
 void dk__ObjCamera__calcDefaultView(u8* a, u8* b) asm("dk__ObjCamera__calcDefaultView");
 void dk__ObjCamera__calcDefaultView(u8* a, u8* b) {
     u32 v = func_00140dc0();
-    ObjCamData* g = (ObjCamData*)D_00348710;
+    ObjCamData* g = (ObjCamData*)dk_obj_camera_instance;
     g->mode = 0;
     func_0013fd78(g);
     dk__ObjCamera__reset(g);
@@ -872,11 +872,11 @@ namespace n00141010 {
 s32 dk__ObjCamera__isSubjective(f32) asm("dk__ObjCamera__isSubjective");
 void YS__FADE__start(u32, f32, f32, f32) asm("YS__FADE__start");
 struct S348710 { u8 pad[64]; u32 f64; u32 f68; };
-extern S348710 D_00348710 asm("D_00348710");
+extern S348710 dk_obj_camera_instance asm("dk_obj_camera_instance");
 void dk__ObjCamera__cancelSubjective(f32 x) asm("dk__ObjCamera__cancelSubjective");
 void dk__ObjCamera__cancelSubjective(f32 x) {
     if (dk__ObjCamera__isSubjective(x)) {
-        S348710* s = &D_00348710;
+        S348710* s = &dk_obj_camera_instance;
         if (s->f68) {
             YS__FADE__start(s->f68 + 2100, 0.0f, 1.0f, x);
             s->f64 = 0;

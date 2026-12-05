@@ -12,10 +12,10 @@
 
 // ---- 002c7e68 (from batch_w289.cpp)
 namespace n002c7e68 {
-extern void* D_00347f98[] asm("D_00347f98");
-extern void* D_00347e60[] asm("D_00347e60");
-extern void* D_00361de8[] asm("D_00361de8");
-extern void* D_0035eb98[] asm("D_0035eb98");
+extern void* dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern void* dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern void* dk_wm_landing_info_vtable[] asm("dk_wm_landing_info_vtable");
+extern void* tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8* D_00361dd8 asm("D_00361dd8");
 void func_00170950(void*) asm("func_00170950");
 void func_00239870(u8*) asm("func_00239870");
@@ -35,12 +35,12 @@ typedef void (*Dtor2c7e68)(u8*);
         } \
     }
 static inline __attribute__((always_inline)) void Seq2c7e68(u8* q) {
-    *(void***)q = D_00347e60;
+    *(void***)q = dk_sprite_vtable;
     func_00239870(q + 24);
-    *(void***)q = D_00347f98;
+    *(void***)q = dk_obj2d_vtable;
 }
 static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
-    *(void***)p = D_00361de8;
+    *(void***)p = dk_wm_landing_info_vtable;
     func_00170950(*(void**)(p + 188));
     D_00361dd8 = (D_00361dd8 == p) ? 0 : D_00361dd8;
     DestroyArr2c7e68(p + 5120, p + 5936, 408);
@@ -51,11 +51,11 @@ static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
     Seq2c7e68(p + 1856);
     DestroyArr2c7e68(p + 632, p + 1856, 408);
     Seq2c7e68(p + 196);
-    *(void***)(p + 28) = D_0035eb98;
+    *(void***)(p + 28) = tz_layout_vtable;
     YI__LAYOUT__dtor(p + 76);  // set_vtbl_36eae8_then_call
     YI__IMAGE_FREEZE__dtor(p + 52);  // set_vtbl_36eac8_then_call
-    *(void***)(p + 28) = D_00347f98;
-    *(void***)p = D_00347f98;
+    *(void***)(p + 28) = dk_obj2d_vtable;
+    *(void***)p = dk_obj2d_vtable;
 }
 
 void dk__WM_LANDING_INFO__dtor_base(u8* p) asm("dk__WM_LANDING_INFO__dtor_base");
@@ -67,10 +67,10 @@ void dk__WM_LANDING_INFO__dtor_base(u8* p) {
 
 // ---- 002c8028 (from batch_w289.cpp)
 namespace n002c8028 {
-extern void* D_00347f98[] asm("D_00347f98");
-extern void* D_00347e60[] asm("D_00347e60");
-extern void* D_00361de8[] asm("D_00361de8");
-extern void* D_0035eb98[] asm("D_0035eb98");
+extern void* dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern void* dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern void* dk_wm_landing_info_vtable[] asm("dk_wm_landing_info_vtable");
+extern void* tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8* D_00361dd8 asm("D_00361dd8");
 void func_00170950(void*) asm("func_00170950");
 void func_00239870(u8*) asm("func_00239870");
@@ -90,12 +90,12 @@ typedef void (*Dtor2c7e68)(u8*);
         } \
     }
 static inline __attribute__((always_inline)) void Seq2c7e68(u8* q) {
-    *(void***)q = D_00347e60;
+    *(void***)q = dk_sprite_vtable;
     func_00239870(q + 24);
-    *(void***)q = D_00347f98;
+    *(void***)q = dk_obj2d_vtable;
 }
 static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
-    *(void***)p = D_00361de8;
+    *(void***)p = dk_wm_landing_info_vtable;
     func_00170950(*(void**)(p + 188));
     D_00361dd8 = (D_00361dd8 == p) ? 0 : D_00361dd8;
     DestroyArr2c7e68(p + 5120, p + 5936, 408);
@@ -106,11 +106,11 @@ static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
     Seq2c7e68(p + 1856);
     DestroyArr2c7e68(p + 632, p + 1856, 408);
     Seq2c7e68(p + 196);
-    *(void***)(p + 28) = D_0035eb98;
+    *(void***)(p + 28) = tz_layout_vtable;
     YI__LAYOUT__dtor(p + 76);  // set_vtbl_36eae8_then_call
     YI__IMAGE_FREEZE__dtor(p + 52);  // set_vtbl_36eac8_then_call
-    *(void***)(p + 28) = D_00347f98;
-    *(void***)p = D_00347f98;
+    *(void***)(p + 28) = dk_obj2d_vtable;
+    *(void***)p = dk_obj2d_vtable;
 }
 
 void dk__WM_LANDING_INFO__dtor(u8* p) asm("dk__WM_LANDING_INFO__dtor");
@@ -122,10 +122,10 @@ void dk__WM_LANDING_INFO__dtor(u8* p) {
 
 // ---- 002c81e8 (from batch_w290.cpp)
 namespace n002c81e8 {
-extern void* D_00361de8[] asm("D_00361de8");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
+extern void* dk_wm_landing_info_vtable[] asm("dk_wm_landing_info_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u32 D_00361dd8 asm("D_00361dd8");
 void func_00170950(u32) asm("func_00170950");
 void func_00239870(void*) asm("func_00239870");
@@ -135,12 +135,12 @@ void YI__IMAGE_FREEZE__dtor(void*) asm("YI__IMAGE_FREEZE__dtor");
 // set_vtbl_36eac8_then_call
 void func_00105110(void*) asm("func_00105110");
 struct W290VE { virtual void f0(); virtual void f1(); virtual void f2(); virtual ~W290VE(); u8 pad[404]; };
-struct W290B0 { u32 vt; ~W290B0() { vt = (u32)D_00347f98; } };
+struct W290B0 { u32 vt; ~W290B0() { vt = (u32)dk_obj2d_vtable; } };
 struct W290S24 { u8 d[384]; ~W290S24() { func_00239870(this); } };
-struct W290E1 : W290B0 { u8 p[20]; W290S24 s; ~W290E1() { vt = (u32)D_00347e60; } };
+struct W290E1 : W290B0 { u8 p[20]; W290S24 s; ~W290E1() { vt = (u32)dk_sprite_vtable; } };
 struct W290S52 { u8 d[24]; ~W290S52() { YI__IMAGE_FREEZE__dtor(this); } };
 struct W290S76 { u8 d[120]; ~W290S76() { YI__LAYOUT__dtor(this); } };
-struct W290M28 : W290B0 { u8 p[20]; W290S52 a; W290S76 b; ~W290M28() { vt = (u32)D_0035eb98; } };
+struct W290M28 : W290B0 { u8 p[20]; W290S52 a; W290S76 b; ~W290M28() { vt = (u32)tz_layout_vtable; } };
 struct W290Big : W290B0 {
     u8 p4[24];
     W290M28 m28;
@@ -156,7 +156,7 @@ struct W290Big : W290B0 {
     ~W290Big() __attribute__((always_inline));
 };
 inline W290Big::~W290Big() {
-        *(void***)this = D_00361de8;
+        *(void***)this = dk_wm_landing_info_vtable;
         func_00170950(*(u32*)((u8*)this + 188));
         u32 t = D_00361dd8;
         if (t == (u32)this) t = 0;

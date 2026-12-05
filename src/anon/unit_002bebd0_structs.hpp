@@ -80,7 +80,7 @@ U2BEBD0_CHECK(WmSymbol, field_ae4, 0xae4);
 U2BEBD0_CHECK(WmSymbol, field_ae7, 0xae7);
 U2BEBD0_CHECK(WmSymbol, field_af8, 0xaf8);
 
-// Object behind D_0034e948 + 0xb40.
+// Object behind ys_player + 0xb40.
 struct WmLayerObj {
     u8 pad_0x0[0x2c];
     u32 flags;              // 0x2c

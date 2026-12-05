@@ -14,7 +14,7 @@ s32 offset_table_get_entry(u32) asm("offset_table_get_entry");
 void* func_0016a070(u8*) asm("func_0016a070");
 s32 YS__VOICE__GetBank(void*) asm("YS__VOICE__GetBank");
 extern u8 D_0034e8b8 asm("D_0034e8b8");
-extern u8 D_00350e60 asm("D_00350e60");
+extern u8 ys_voice_iop_vtable asm("ys_voice_iop_vtable");
 
 // The s32 return keeps v live past its store to 2852, so sched1 keeps the
 // original store order (v0 already holds v on every path).
@@ -35,7 +35,7 @@ s32 YS__PARTY__ctor_b(u8* p, u32 a1, u32 a2, u32 a3) {
     s->field_c = 0;
     s->field_10 = 0;
     s->field_14 = 6144;
-    *(u32*)&YS_PARTY(p)->voice_b08.vt = (u32)&D_00350e60;
+    *(u32*)&YS_PARTY(p)->voice_b08.vt = (u32)&ys_voice_iop_vtable;
     YS_PARTY(p)->flags_588 |= 4;
     YS_PARTY(p)->flags_600 &= ~0x78;
     YS_PARTY(p)->field_b28 = 0;
@@ -50,7 +50,7 @@ s32 YS__PARTY__ctor_b(u8* p, u32 a1, u32 a2, u32 a3) {
             s->field_c = 0;
             s->field_10 = 0;
             s->bank = v;
-            *(u32*)&YS_PARTY(p)->voice_b08.vt = (u32)&D_00350e60;
+            *(u32*)&YS_PARTY(p)->voice_b08.vt = (u32)&ys_voice_iop_vtable;
             s->active = 1;
             YS_PARTY(p)->voice = (u8*)s;
         }
@@ -66,7 +66,7 @@ s32 offset_table_get_entry(u32) asm("offset_table_get_entry");
 void* func_0016a070(u8*) asm("func_0016a070");
 s32 YS__VOICE__GetBank(void*) asm("YS__VOICE__GetBank");
 extern u8 D_0034e8b8 asm("D_0034e8b8");
-extern u8 D_00350e60 asm("D_00350e60");
+extern u8 ys_voice_iop_vtable asm("ys_voice_iop_vtable");
 
 s32 YS__PARTY__PARTY(u8* p, u32 a1, u32 a2, u32 a3) {
     YS__BTLOBJ__ctor_base(p, a1, a2, a3);
@@ -85,7 +85,7 @@ s32 YS__PARTY__PARTY(u8* p, u32 a1, u32 a2, u32 a3) {
     s->field_c = 0;
     s->field_10 = 0;
     s->field_14 = 6144;
-    *(u32*)&YS_PARTY(p)->voice_b08.vt = (u32)&D_00350e60;
+    *(u32*)&YS_PARTY(p)->voice_b08.vt = (u32)&ys_voice_iop_vtable;
     YS_PARTY(p)->flags_588 |= 4;
     YS_PARTY(p)->flags_600 &= ~0x78;
     YS_PARTY(p)->field_b28 = 0;
@@ -100,7 +100,7 @@ s32 YS__PARTY__PARTY(u8* p, u32 a1, u32 a2, u32 a3) {
             s->field_c = 0;
             s->field_10 = 0;
             s->bank = v;
-            *(u32*)&YS_PARTY(p)->voice_b08.vt = (u32)&D_00350e60;
+            *(u32*)&YS_PARTY(p)->voice_b08.vt = (u32)&ys_voice_iop_vtable;
             s->active = 1;
             YS_PARTY(p)->voice = (u8*)s;
         }
@@ -993,12 +993,12 @@ typedef void (*Fn_002ece48)(u32, u32);
 typedef void (*Fn_002ed478)(u32);
 typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 
 void YS__PARTY__update_star(u32 a0) {
     f32 f1 = *(f32*)((u32)a0 + (s32)(2816));
     if (0.0f < f1) {
-        f32 f0 = *(f32*)((u32)&D_00349e10 + (s32)(0));
+        f32 f0 = *(f32*)((u32)&dk_vsync_func_frame_time + (s32)(0));
         f0 = (f32)(f1 - f0);
         *(f32*)((u32)a0 + (s32)(2816)) = f0;
     }
@@ -1007,7 +1007,7 @@ void YS__PARTY__update_star(u32 a0) {
 
 // 00176a90 (src/anon/batch_w60.cpp)
 namespace p24 {
-extern u32 D_0034f240 asm("D_0034f240");
+extern u32 ys_status_flags asm("ys_status_flags");
 s32 YS__BTLOBJ___OVR_is_star(void*) asm("YS__BTLOBJ___OVR_is_star");
 s32 YS__EVENT__IsScene(void) asm("YS__EVENT__IsScene");
 void TASK_MANAGER__create_thread(u32, s32, u32, void (*)(), s32) asm("TASK_MANAGER__create_thread");
@@ -1015,7 +1015,7 @@ u8* func_00102788(u32, s32, u32, void (*)()) asm("func_00102788");
 
 s32 YS__PARTY___OVR_is_star(u8* p) {
     s32 r = 0;
-    if (YS__BTLOBJ___OVR_is_star(p) || (YS_PARTY(p)->flags_10c & 0x10000) || 0.0f < YS_PARTY(p)->field_b00 || (D_0034f240 & 2) || YS__EVENT__IsScene()) r = 1;
+    if (YS__BTLOBJ___OVR_is_star(p) || (YS_PARTY(p)->flags_10c & 0x10000) || 0.0f < YS_PARTY(p)->field_b00 || (ys_status_flags & 2) || YS__EVENT__IsScene()) r = 1;
     return r;
 }
 }  // namespace p24
@@ -1023,14 +1023,14 @@ s32 YS__PARTY___OVR_is_star(u8* p) {
 // 00176b20 (src/anon/tiny_auto80_queue.cpp)
 namespace p25 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
-extern u8 D_0034e948 asm("D_0034e948");
+extern u8 ys_player asm("ys_player");
 extern "C" u32 func_0017df58(...) asm("func_0017df58");
 
 u32 func_00176b20(u32 a0) {
     if (a0 != 0u) {
         return func_0017df58((u32)((s32)a0 + (-1)));
     }
-    return *(u32*)&D_0034e948;
+    return *(u32*)&ys_player;
 }
 }  // namespace p25
 
@@ -1076,13 +1076,13 @@ namespace p28 {
 typedef void (*VFn)(u8*);
 typedef void (*VFn3)(u8*, u32, u32);
 void func_001dc840(u32) asm("func_001dc840");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 
 // count down a timer; release the handle when it expires (or when forced by flag 0x4000)
 void YS__PARTY__tick_handle_timer(u8* a0) {
     u32 h = (u32)YS_PARTY(a0)->field_ae4;
     if (h) {
-        f32 t = YS_PARTY(a0)->field_ae8 - D_00349e10;
+        f32 t = YS_PARTY(a0)->field_ae8 - dk_vsync_func_frame_time;
         YS_PARTY(a0)->field_ae8 = t;
         if ((YS_PARTY(a0)->flags_160 & 0x4000) || t <= 0.0f) {
             func_001dc840(h);
@@ -1202,14 +1202,14 @@ s32 YS__SHEET__is_mpdrive(u32) asm("YS__SHEET__is_mpdrive");
 s32 func_001b58a8() asm("func_001b58a8");
 u8* func_00177860(u8*) asm("_ZN2YS5PARTY11get_abilityEv");
 void sheet_add_mpdrive_time(u32, f32) asm("sheet_add_mpdrive_time");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__PARTY__exec_mpdrive(u8* p) asm("YS__PARTY__exec_mpdrive");
 void YS__PARTY__exec_mpdrive(u8* p) {
     if (!YS_PARTY(p)->sheet) return;
     if (!YS__SHEET__is_mpdrive((u32)YS_PARTY(p)->sheet)) return;
     if (YS_PARTY(p)->flags_7f8 & 4) return;
     if ((YS_PARTY(p)->flags_588 & 0x80) && func_001b58a8()) return;
-    f32 k = -D_00349e10;
+    f32 k = -dk_vsync_func_frame_time;
     u8* r = func_00177860(p);
     sheet_add_mpdrive_time((u32)YS_PARTY(p)->sheet, k * *(f32*)(r + 56));
 }
@@ -1308,7 +1308,7 @@ struct W1621Ctl;
 struct W1621CtlVt { void* f0; void* f4; void (*set)(W1621Ctl*, u8*, W1621V4*); };
 struct W1621Ctl { W1621CtlVt* vt; };
 struct W1621Pl { u8 pad0[0xc]; W1621Ctl* ctl; u8 pad10[0x9f4 - 0x10]; W1621Rec20 rec; };
-extern u8* D_00352130 asm("D_00352130");
+extern u8* ys_pref_player asm("ys_pref_player");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
 u32 func_00112ab8(s32, W1621Rec20*) asm("func_00112ab8");
@@ -1361,7 +1361,7 @@ void YS__PARTY__partyattack(u8* p, W1621Act* e, W1621Rec20* r)
     } else if (W1621Any2(p)) {
         if (W1621Valid(r)) {
             f32 base = YS__PARTY__collision_offset_to_target(p, r, &v);
-            f32 d = (W1621Norm(&v) - base + e->f3c) * *(f32*)(D_00352130 + 0xa8);
+            f32 d = (W1621Norm(&v) - base + e->f3c) * *(f32*)(ys_pref_player + 0xa8);
             *(W1621V4*)YS_PARTY(p)->field_20 = v * W1621CLAMP(d, e->lo, e->hi);
         }
     }
@@ -1646,7 +1646,7 @@ typedef void (*Fn_002ece48)(u32, u32);
 typedef void (*Fn_002ed478)(u32);
 typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
-extern u8 D_0034e948 asm("D_0034e948");
+extern u8 ys_player asm("ys_player");
 extern "C" u32 func_0017df58(...) asm("func_0017df58");
 extern "C" u32 func_00176b20(...) asm("func_00176b20");
 
@@ -1686,7 +1686,7 @@ typedef void (*Fn_002ece48)(u32, u32);
 typedef void (*Fn_002ed478)(u32);
 typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
-extern u8 D_0034e948 asm("D_0034e948");
+extern u8 ys_player asm("ys_player");
 extern "C" u32 func_0017df58(...) asm("func_0017df58");
 extern "C" u32 func_00176b20(...) asm("func_00176b20");
 
@@ -1872,7 +1872,7 @@ struct Obj {
 };
 u32 YS__OBJ___OVR_is_control() asm("YS__OBJ___OVR_is_control");
 u32 func_001ad938() asm("func_001ad938");
-extern u32 D_0034f240 asm("D_0034f240");
+extern u32 ys_status_flags asm("ys_status_flags");
 typedef u32 (*Fn001c9110)(u32);
 struct Arg {
     u8 pad[40];
@@ -1889,7 +1889,7 @@ u32 YS__PARTY___OVR_is_control() {
 
     if (YS__OBJ___OVR_is_control() != 0) {
         if (func_001ad938() == 0) {
-            u32 t13 = D_0034f240;
+            u32 t13 = ys_status_flags;
             t13 &= 0x00100000;
             s0 = (u32)(t13 < 1);
         }

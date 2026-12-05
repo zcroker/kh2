@@ -451,9 +451,9 @@ u8 YS__LINK_FLAG__is_ok(u16* p) {
 // 001d58e0 (from src/anon/tiny.cpp)
 namespace n001d58e0 {
 void progress_table_set_link(u32 a0, u32 a1, u32 a2, u32 a3) asm("progress_table_set_link");
-extern u32 D_01d5ba6c asm("D_01d5ba6c");
+extern u32 progress_link asm("progress_link");
 void progress_table_set_link(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d5ba6c = a0;
+    progress_link = a0;
 }
 } // n001d58e0
 
@@ -498,11 +498,11 @@ void YS__LINK_FLAG__exec(void* p) {
 namespace n001d59b0 {
 struct Item1d59b0 { u8 d[60]; };
 struct Tbl1d59b0 { u32 f0; s32 count; Item1d59b0 items[1]; };
-extern Tbl1d59b0* D_01d5ba6c asm("D_01d5ba6c");
+extern Tbl1d59b0* progress_link asm("progress_link");
 void YS__LINK_FLAG__exec(void*) asm("YS__LINK_FLAG__exec");
 void YS__LINK_FLAG__Check(void) asm("YS__LINK_FLAG__Check");
 void YS__LINK_FLAG__Check(void) {
-    for (s32 i = 0; i < D_01d5ba6c->count; i++) YS__LINK_FLAG__exec(&D_01d5ba6c->items[i]);
+    for (s32 i = 0; i < progress_link->count; i++) YS__LINK_FLAG__exec(&progress_link->items[i]);
 }
 } // n001d59b0
 
@@ -517,36 +517,36 @@ u32 YS__EVENT_SKIP__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d5a38 (from src/anon/tiny.cpp)
 namespace n001d5a38 {
-extern u32 D_00352770 asm("D_00352770");
+extern u32 ys_event_skip_skip_flag asm("ys_event_skip_skip_flag");
 void YS__EVENT_SKIP__SetSkipFlag(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__EVENT_SKIP__SetSkipFlag");
 void YS__EVENT_SKIP__SetSkipFlag(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)&D_00352770 = (u8)v;
+    *(u8*)&ys_event_skip_skip_flag = (u8)v;
 }
 } // n001d5a38
 
 // 001d5a48 (from src/anon/tiny.cpp)
 namespace n001d5a48 {
 void YS__EVENT_SKIP__ResetSkipFlag(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__EVENT_SKIP__ResetSkipFlag");
-extern u8 D_00352770 asm("D_00352770");
+extern u8 ys_event_skip_skip_flag asm("ys_event_skip_skip_flag");
 void YS__EVENT_SKIP__ResetSkipFlag(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_00352770 = (u8)0;
+    ys_event_skip_skip_flag = (u8)0;
 }
 } // n001d5a48
 
 // 001d5a58 (from src/anon/batch_w2369.cpp)
 namespace n001d5a58 {
 struct Blk36 { u32 w[9]; };
-extern u8 D_00352770 asm("D_00352770");
+extern u8 ys_event_skip_skip_flag asm("ys_event_skip_skip_flag");
 extern u8 D_00350379 asm("D_00350379");
 s32 func_001bb4a0(void) asm("func_001bb4a0");
 void YS__SIGNAL_HOOK__GetJumper(Blk36*, s32) asm("YS__SIGNAL_HOOK__GetJumper");
 s32 YS__EVENT_SKIP__IsSkip(void* self, Blk36* out) asm("YS__EVENT_SKIP__IsSkip");
 s32 YS__EVENT_SKIP__IsSkip(void* self, Blk36* out) {
-    if (D_00352770 == 0 || D_00350379 == 0 || func_001bb4a0() != 0) return 0;
+    if (ys_event_skip_skip_flag == 0 || D_00350379 == 0 || func_001bb4a0() != 0) return 0;
     Blk36 t;
     YS__SIGNAL_HOOK__GetJumper(&t, 0);
     *out = t;
@@ -603,20 +603,20 @@ L_set:
 // 001d5b68 (from src/anon/tiny.cpp)
 namespace n001d5b68 {
 void sys_table_set_fmlv(u32 a0, u32 a1, u32 a2, u32 a3) asm("sys_table_set_fmlv");
-extern u32 D_01d5ba70 asm("D_01d5ba70");
+extern u32 sys_fmlv asm("sys_fmlv");
 void sys_table_set_fmlv(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d5ba70 = a0;
+    sys_fmlv = a0;
 }
 } // n001d5b68
 
 // 001d5b78 (from src/anon/batch_w15.cpp)
 namespace n001d5b78 {
 u8 bsearch(u32, void*, u32, u32, void*) asm("bsearch");
-extern u8* D_01d5ba70 asm("D_01d5ba70");
+extern u8* sys_fmlv asm("sys_fmlv");
 extern u8 D_003217a0 asm("D_003217a0");
 u8 YS__FORM_LEVEL__find_entry(u32 a, u32 b) asm("YS__FORM_LEVEL__find_entry");
 u8 YS__FORM_LEVEL__find_entry(u32 a, u32 b) {
-    U1d4f40Table* t = (U1d4f40Table*)D_01d5ba70;
+    U1d4f40Table* t = (U1d4f40Table*)sys_fmlv;
     return bsearch((a << 4) | b, t->entries, t->count, 8, &D_003217a0);
 }
 } // n001d5b78
@@ -685,10 +685,10 @@ namespace n001d5cd0 {
 s32 YS__SUMMON_LEVEL__GetMax() asm("YS__SUMMON_LEVEL__GetMax");
 s32 YS__FORM_LEVEL__find_entry(u32, u32) asm("YS__FORM_LEVEL__find_entry");
 struct G_001d5cd0 { u8 pad[4150]; u8 c; };
-extern G_001d5cd0 D_0032e020 asm("D_0032e020");
+extern G_001d5cd0 saveram_battle asm("saveram_battle");
 s32 YS__FORM_LEVEL__GetSummonTable() asm("YS__FORM_LEVEL__GetSummonTable");
 s32 YS__FORM_LEVEL__GetSummonTable() {
-    G_001d5cd0* g = &D_0032e020;
+    G_001d5cd0* g = &saveram_battle;
     s32 n = YS__SUMMON_LEVEL__GetMax();
     if (g->c < n) return YS__FORM_LEVEL__find_entry(0, g->c);
     return 0;
@@ -698,13 +698,13 @@ s32 YS__FORM_LEVEL__GetSummonTable() {
 // 001d5d20 (from src/anon/batch_w48.cpp)
 namespace n001d5d20 {
 struct G32bb30 { u8 pad[13606]; u8 n; u8 pad2[14052 - 13607]; s32 total; u8 pad3[8]; u8 pad4[8]; u16 cur[4]; };
-extern G32bb30 D_0032bb30 asm("D_0032bb30");
+extern G32bb30 save_data asm("save_data");
 u8* YS__FORM_LEVEL__find_entry(s32, s32) asm("YS__FORM_LEVEL__find_entry");
 s32 YS__FORM_LEVEL__GetSummonExp(void) asm("YS__FORM_LEVEL__GetSummonExp");
 s32 YS__FORM_LEVEL__GetSummonExp(void) {
     u8* e = YS__FORM_LEVEL__find_entry(0, 1);
-    s32 v = D_0032bb30.total;
-    s32 n = D_0032bb30.n;
+    s32 v = save_data.total;
+    s32 n = save_data.n;
     s32 i = 1;
     if (i < n) {
         i = n - 1;
@@ -786,7 +786,7 @@ u16 halfword_table_lookup(u16* p, int n, int a, int b) {
 namespace n001d5f30 {
 s32 YS__MISSION__IsNoExp(void*) asm("YS__MISSION__IsNoExp");
 struct Level { u32 a; s32 v; };
-extern u8 D_0032e020[] asm("D_0032e020");
+extern u8 saveram_battle[] asm("saveram_battle");
 Level* YS__SAVERAM_BATTLE__get_formram(void*, u32) asm("YS__SAVERAM_BATTLE__get_formram");
 Level* form_level_get_entry(u32, Level*) asm("form_level_get_entry");
 void YS__FORM_LEVEL__LevelUp(void*, u32) asm("YS__FORM_LEVEL__LevelUp");
@@ -797,7 +797,7 @@ void YS__FORM_LEVEL__AddExp(u8* self, s32 add)
     if (YS__MISSION__IsNoExp(self)) return;
     u32 k = ((U1b87a0Obj*)self)->field_b50;
     s32 up = 0;
-    Level* e = YS__SAVERAM_BATTLE__get_formram(D_0032e020, k);
+    Level* e = YS__SAVERAM_BATTLE__get_formram(saveram_battle, k);
     e->v += add;
     for (;;) {
         Level* nx = form_level_get_entry(k, e);
@@ -888,8 +888,8 @@ s32 YS__ANTI_FORM__IsAnti(void*, void*) asm("YS__ANTI_FORM__IsAnti");
 s32 func_001917c0(void) asm("func_001917c0");
 s32 YS__ANTI_FORM__IsFinal(void*) asm("YS__ANTI_FORM__IsFinal");
 void YS__ITEM__GetBackyard(s32, s32) asm("YS__ITEM__GetBackyard");
-extern u8* D_00352130 asm("D_00352130");
-extern u8 D_0032e020[] asm("D_0032e020");
+extern u8* ys_pref_player asm("ys_pref_player");
+extern u8 saveram_battle[] asm("saveram_battle");
 static inline void sub_clamp(u8* e, s32 d) {
     s32 x = ((U1d4f40FormEntry*)e)->exp - d;
     if (x < 0) x = 0;
@@ -897,19 +897,19 @@ static inline void sub_clamp(u8* e, s32 d) {
 }
 s32 YS__ANTI_FORM__CheckForm(void* a, s32 b) asm("YS__ANTI_FORM__CheckForm");
 s32 YS__ANTI_FORM__CheckForm(void* a, s32 b) {
-    u8* e = YS__SAVERAM_BATTLE__get_formram(D_0032e020, 6);
+    u8* e = YS__SAVERAM_BATTLE__get_formram(saveram_battle, 6);
     if (b == 5) {
-        sub_clamp(e, ((U1d4f40Params*)D_00352130)->field_a4);
+        sub_clamp(e, ((U1d4f40Params*)ys_pref_player)->field_a4);
         return 5;
     }
     if (!YS__ANTI_FORM__IsAnti(a, e)) return b;
     if (!func_001917c0()) return b;
     if (YS__ANTI_FORM__IsFinal(a)) {
         YS__ITEM__GetBackyard(29, 1);
-        sub_clamp(e, ((U1d4f40Params*)D_00352130)->field_a4);
+        sub_clamp(e, ((U1d4f40Params*)ys_pref_player)->field_a4);
         return 5;
     }
-    sub_clamp(e, ((U1d4f40Params*)D_00352130)->field_90);
+    sub_clamp(e, ((U1d4f40Params*)ys_pref_player)->field_90);
     return 6;
 }
 } // n001d61b8
@@ -922,7 +922,7 @@ R8* YS__FORM_LEVEL__find_entry(s32, s32) asm("YS__FORM_LEVEL__find_entry");
 u8* func_00177860(u8*) asm("func_00177860");
 s32 mission_get_info_field_e(void) asm("mission_get_info_field_e");
 u64 __udivdi3(u64, u64) asm("__udivdi3");
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 rand_state asm("rand_state");
 u32 YS__ANTI_FORM__IsAnti(u8* who, u8* st) asm("YS__ANTI_FORM__IsAnti");
 u32 YS__ANTI_FORM__IsAnti(u8* who, u8* st) {
     s32 r = 0;
@@ -932,8 +932,8 @@ u32 YS__ANTI_FORM__IsAnti(u8* who, u8* st) {
     while (lv < e->v) e++;
     s32 chance = 100;
     if (!(((U1d4f40Status*)func_00177860(who))->flags_14 & 0x8000)) chance = e->b * mission_get_info_field_e();
-    D_003638d0 = D_003638d0 * 0x10dcd;
-    s32 v = __udivdi3(D_003638d0, 42949673);
+    rand_state = rand_state * 0x10dcd;
+    s32 v = __udivdi3(rand_state, 42949673);
     ((U1d4f40FormEntry*)st)->exp += 1;
     r = v < chance;
     return r;

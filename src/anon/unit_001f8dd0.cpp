@@ -14,10 +14,10 @@ struct G0 { u8 p[168]; u64 f168; };
 struct G8 { u8 p[64]; V16 f64; };
 union U4 { T1* t; u8 c; };
 struct G4b { u8 p[20]; U4* f20; };
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern G0* D_01d9e6e0 asm("D_01d9e6e0");
-extern G4b* D_01d9e6e4 asm("D_01d9e6e4");
-extern G8* D_01d9e6e8 asm("D_01d9e6e8");
+extern s32 ppp_stop asm("ppp_stop");
+extern G0* ppp_part_mng asm("ppp_part_mng");
+extern G4b* ppp_data_header asm("ppp_data_header");
+extern G8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern V16 D_01d9e6f0 asm("D_01d9e6f0");
 void sceVu0ApplyMatrix(V16*, V16*, V16*) asm("sceVu0ApplyMatrix");
 void sceVu0CopyVector(V16*, V16*) asm("sceVu0CopyVector");
@@ -36,24 +36,24 @@ void pppKeShpTail2(A0* a, A1* b, A2* c)
     s32 i;
     V16* p;
     u8 cur;
-    if (D_01d9ea9c != 0) return;
-    if (D_01d9e6e0->f168 & 0xff0000ff00LL) return;
+    if (ppp_stop != 0) return;
+    if (ppp_part_mng->f168 & 0xff0000ff00LL) return;
     e = (E2*)((u8*)a + *c->fc + 160);
     if (a->fc == 0 && a->f157 == 0) {
-        if (b->f35 != 0) { sceVu0ApplyMatrix(&tmp, &D_01d9e6f0, &D_01d9e6e8->f64); tmp.w = 1.0f; }
-        else { sceVu0CopyVector(&tmp, &D_01d9e6e8->f64); tmp.w = 1.0f; }
+        if (b->f35 != 0) { sceVu0ApplyMatrix(&tmp, &D_01d9e6f0, &ppp_cur_pobj->f64); tmp.w = 1.0f; }
+        else { sceVu0CopyVector(&tmp, &ppp_cur_pobj->f64); tmp.w = 1.0f; }
         for (i = e->n, p = e->arr; i > 0; i--, p++) sceVu0CopyVector(p, &tmp);  // memcpy16
     }
     if (e->cur == 0) e->cur = e->n;
     e->cur--;
     if (b->f35 != 0) {
-        sceVu0ApplyMatrix(&e->arr[e->cur], &D_01d9e6f0, &D_01d9e6e8->f64);
+        sceVu0ApplyMatrix(&e->arr[e->cur], &D_01d9e6f0, &ppp_cur_pobj->f64);
         e->arr[e->cur].w = 1.0f;
     } else {
-        KeVu0CopyVecXYZ(&e->arr[e->cur], &D_01d9e6e8->f64);  // vec3_copy
+        KeVu0CopyVecXYZ(&e->arr[e->cur], &ppp_cur_pobj->f64);  // vec3_copy
     }
     {
-        T1* t = ((U4*)((u8*)D_01d9e6e4->f20 + (b->f4 << 3)))->t;
+        T1* t = ((U4*)((u8*)ppp_data_header->f20 + (b->f4 << 3)))->t;
         K8* k = &t->k[e->f6 = e->f4];
         e->f2 += b->f8;
         if (e->f2 < (s16)k->f2) return;

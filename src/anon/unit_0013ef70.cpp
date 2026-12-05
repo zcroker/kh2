@@ -599,7 +599,7 @@ static inline Vq operator*(const Vq& a, f32 s) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(&a), "f"(s) : "$8", "memory");
     return r;
 }
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern f32 D_004573dc asm("D_004573dc");
 void fmatrix_set_identity(M4*) asm("fmatrix_set_identity");
 void func_0011b720(M4*, f32) asm("func_0011b720");
@@ -611,7 +611,7 @@ void dk__ObjCamera__calcEyeTarget(u8* p, V4* pos, u8 mode) {
     f32 h = *(f32*)(p + 0xd8) * (d * d);
     if (mode == 1) *(f32*)(p + 0x4c) = *(f32*)(p + 0x50);
     else {
-        f32 dt = D_00349e10;
+        f32 dt = dk_vsync_func_frame_time;
         *(f32*)(p + 0x4c) = YS__MATH__TurnRadian(*(f32*)(p + 0x4c), *(f32*)(p + 0x50), D_004573dc * dt);
     }
     V4 v;

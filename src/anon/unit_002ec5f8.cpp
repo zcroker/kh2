@@ -116,7 +116,7 @@ s32 dpcmp(u64, u64) asm("dpcmp") __attribute__((const));
 extern u8 D_01e2c064 asm("D_01e2c064");
 extern f32 D_0036354c asm("D_0036354c");
 extern s32 D_003637d0 asm("D_003637d0");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern EV D_01e2c050 asm("D_01e2c050");
 extern "C" void Ts__ACTION_SKATEBOARDEDGE__control(EObj* self, EActor* a) {
     EV t;
@@ -133,7 +133,7 @@ extern "C" void Ts__ACTION_SKATEBOARDEDGE__control(EObj* self, EActor* a) {
             Ts__SKATEBOARDSCORE__add_count(60.0f, D_003637d0, 1);
             D_0036354c = 12.0f;
         } else {
-            D_0036354c -= D_00349e10;
+            D_0036354c -= dk_vsync_func_frame_time;
         }
     }
     EV d = D_01e2c050 - *YS__OBJ__get_pos(a);
@@ -259,10 +259,10 @@ s32 Ts__CheckCancel(u32) asm("Ts__CheckCancel");
 s32 Ts__ACTION_SKATEBOARDRIDEEDGE__calc_movement(u32) asm("Ts__ACTION_SKATEBOARDRIDEEDGE__calc_movement");
 void Ts__ACTION_SKATEBOARDRIDEEDGE__control(u32) asm("Ts__ACTION_SKATEBOARDRIDEEDGE__control");
 extern f32 D_01e2c060 asm("D_01e2c060");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern "C" void Ts__ACTION_SKATEBOARDRIDEEDGE__update(u32 a0, u32 a1) {
     if (Ts__CheckCancel(a1)) return;
-    D_01e2c060 += D_00349e10;
+    D_01e2c060 += dk_vsync_func_frame_time;
     if (10.0f < D_01e2c060 || Ts__ACTION_SKATEBOARDRIDEEDGE__calc_movement(a1)) Ts__ACTION_SKATEBOARDRIDEEDGE__control(a1);
 }
 }

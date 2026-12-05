@@ -23,7 +23,7 @@ struct W93Dr { W93DrVt* vt; };
 struct W93Sp { u8 pad[4]; s32 type; s32 flags; u8 p2[20 - 12]; W93Dr* dr; u8 p3[28 - 24]; u32 tex; u8 p4[40 - 32]; W93Sp* next; };
 extern u8 D_00352af0 asm("D_00352af0");
 extern u8 D_00352af1 asm("D_00352af1");
-extern W93Sp* D_00352ae0 asm("D_00352ae0");
+extern W93Sp* ryj_effect_list asm("ryj_effect_list");
 void ryj__EFFECT__SortEffect(void) asm("ryj__EFFECT__SortEffect");
 void func_001b81e8(void) asm("func_001b81e8");
 void pppPartDrawReady(void) asm("pppPartDrawReady");
@@ -49,7 +49,7 @@ void ryj__EFFECT__DrawTask(void)
     func_001b81e8();
     pppPartDrawReady();
     W93Sp* next;
-    for (W93Sp* o = D_00352ae0; o; o = next) {
+    for (W93Sp* o = ryj_effect_list; o; o = next) {
         next = o->next;
         if (!func_001dc9d0(o)) continue;
         if ((u8)((o->flags >> 26) & 1)) continue;
@@ -80,13 +80,13 @@ void ryj__EFFECT__DrawTask(void)
 // ---- 001dda78 from src/anon/batch_wcx.cpp
 namespace n001dda78 {
 typedef void (*VFn)(u8*);
-extern u8* D_00352ae0 asm("D_00352ae0");
+extern u8* ryj_effect_list asm("ryj_effect_list");
 s32 func_001dc9d0(u8*) asm("func_001dc9d0");
 s32 state_gate_flags(u8*) asm("state_gate_flags");
 void ryj__EFFECT__DestroyTask(void) asm("ryj__EFFECT__DestroyTask");
 void ryj__EFFECT__DestroyTask(void)
 {
-    u8* n = D_00352ae0;
+    u8* n = ryj_effect_list;
     if (!n) return;
     do {
         u8* nx = *(u8**)(n + 40);
@@ -155,11 +155,11 @@ u8* ryj__EFFECT__create_tasks(void* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
 
 // ---- 001ddc08 from src/anon/batch_w14.cpp
 namespace n001ddc08 {
-extern u8* D_00352ae0 asm("D_00352ae0");
+extern u8* ryj_effect_list asm("ryj_effect_list");
 void ryj__EFFECT__set_all_flag_4000000(void) asm("ryj__EFFECT__set_all_flag_4000000");
 void ryj__EFFECT__set_all_flag_4000000(void) {
     u8* p;
-    for (p = D_00352ae0; p; p = *(u8**)(p + 40)) {
+    for (p = ryj_effect_list; p; p = *(u8**)(p + 40)) {
         *(u32*)(p + 8) |= 0x4000000;
     }
 }
@@ -167,10 +167,10 @@ void ryj__EFFECT__set_all_flag_4000000(void) {
 
 // ---- 001ddc48 from src/anon/batch_w20.cpp
 namespace n001ddc48 {
-extern u8* D_00352ae0 asm("D_00352ae0");
+extern u8* ryj_effect_list asm("ryj_effect_list");
 void ryj__EFFECT__clear_all_flag_4000000(void) asm("ryj__EFFECT__clear_all_flag_4000000");
 void ryj__EFFECT__clear_all_flag_4000000(void) {
-    for (u8* n = D_00352ae0; n; n = *(u8**)(n + 40))
+    for (u8* n = ryj_effect_list; n; n = *(u8**)(n + 40))
         *(u32*)(n + 8) &= ~0x4000000;
 }
 }  // namespace n001ddc48
@@ -183,7 +183,7 @@ struct EFFLIST {
     EFFLIST() { tail = 0; head = 0; }
     ~EFFLIST() {}
 };
-EFFLIST D_00352ae0 asm("D_00352ae0");
+EFFLIST ryj_effect_list asm("ryj_effect_list");
 }  // namespace n001ddc88
 
 // ---- 001ddcb0 dropped: gcc makes the _GLOBAL__I_ stub

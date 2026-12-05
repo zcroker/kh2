@@ -32,19 +32,19 @@ void func_0028dcc0(void*, void*) asm("func_0028dcc0");
 s8* jmdiagram_info3_entry(u16) asm("jmdiagram_info3_entry");
 struct S2a1d38 { s16 a, b, c; };
 struct T2a1d38 { s8 n; s8 p1; s8 kind; u8 pad[0x4d]; struct { u16 id; u8 p[6]; } e[1]; };
-extern s32 D_0035f210 asm("D_0035f210");
+extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
-extern T2a1d38* D_0035f5d4 asm("D_0035f5d4");
+extern T2a1d38* jm_diagram_work asm("jm_diagram_work");
 struct G1 { s32 dc; u8 e0; };
 extern G1 D_0035f5dc asm("D_0035f5dc");
 extern u8 D_0035f5e0 asm("D_0035f5e0");
 extern S2a1d38 D_00374b60[] asm("D_00374b60");
 /*TARGET 002a1d38*/
-// Per-entry setup loop. Partial asm (step 4): the in-loop lui of D_0035f5d4 is hand-written (pinned to t7,
+// Per-entry setup loop. Partial asm (step 4): the in-loop lui of jm_diagram_work is hand-written (pinned to t7,
 // ordered after p) so loop/cse2 do not hoist it and give it a register; the empty asm around the pre-loop
 // load keeps t6 busy so its high half lands in t7. No code is emitted by the empty asm statements.
 void Tz__JmDiagram__UpdateGra(void) asm("Tz__JmDiagram__UpdateGra");
-// Per-entry setup loop. Partial asm (step 4): the in-loop lui of D_0035f5d4 is hand-written (pinned to t7,
+// Per-entry setup loop. Partial asm (step 4): the in-loop lui of jm_diagram_work is hand-written (pinned to t7,
 // ordered after p) so loop/cse2 do not hoist it and give it a register; the empty asm around the pre-loop
 // load keeps t6 busy so its high half lands in t7. No code is emitted by the empty asm statements.
 void Tz__JmDiagram__UpdateGra(void) {
@@ -53,9 +53,9 @@ void Tz__JmDiagram__UpdateGra(void) {
     if (func_00139d78(w + 0x4398)) return;
     s32 i = 0;
     s32 k = D_0035f3d4 + 3;
-    s32 m = func_0023c4b8(func_0023f1b0(D_0035f210), 0);
+    s32 m = func_0023c4b8(func_0023f1b0(jiminy_layout), 0);
     s32 ph; asm("" : "=r"(ph));
-    T2a1d38* t = D_0035f5d4;
+    T2a1d38* t = jm_diagram_work;
     asm("" : : "r"(ph), "r"(t));
     s32 idx = t->kind == 0x10;
     if (t->n > 0) {
@@ -72,7 +72,7 @@ void Tz__JmDiagram__UpdateGra(void) {
             *(s8*)(p + 0x452d) = 1;
             *(s32*)(p + 0x4468) |= 8;
             func_0028dcc0(o, p + 0x1098);
-            u32 hi; asm("lui %0,%%hi(D_0035f5d4)" : "=r"(hi) : "r"(p)); t = *(T2a1d38**)(hi - 2604); p += 0x198;
+            u32 hi; asm("lui %0,%%hi(jm_diagram_work)" : "=r"(hi) : "r"(p)); t = *(T2a1d38**)(hi - 2604); p += 0x198;
         } while (i < t->n);
     }
 }
@@ -83,13 +83,13 @@ namespace n002a1ec8 {
 void func_0028dac8(void*, s32) asm("func_0028dac8");
 struct T2a1 { s16 a; s16 b; s16 c; };
 extern T2a1 D_00374b60[2] asm("D_00374b60");
-extern s8* D_0035f5d4 asm("D_0035f5d4");
+extern s8* jm_diagram_work asm("jm_diagram_work");
 void* func_002766d0(void) asm("func_002766d0");
 /*TARGET 002a1ec8*/
 void jmdiagram_fade_out_list(void) asm("jmdiagram_fade_out_list");
 void jmdiagram_fade_out_list(void) {
     u8* p = (u8*)func_002766d0() + 17304;
-    s32 idx = D_0035f5d4[2] == 16;
+    s32 idx = jm_diagram_work[2] == 16;
     T2a1* t = &D_00374b60[idx];
     for (s32 i = 31; i >= 0; i--) {
         func_0028dac8(p, t->b);
@@ -132,8 +132,8 @@ void func_003241a0(void*) asm("func_003241a0");
 /* 002a1f88 */
 struct E8 { u32 a, b; };
 struct Big { u8 pad[0x108c]; E8 e[10]; };
-extern Big* D_0035f5e4 asm("D_0035f5e4");
-extern void* D_0035f5e8 asm("D_0035f5e8");
+extern Big* jm_treasure_work asm("jm_treasure_work");
+extern void* jm_treasure_list asm("jm_treasure_list");
 /*TARGET 002a1f88*/
 void Tz__JmTreasure__Init(void) asm("Tz__JmTreasure__Init");
 void Tz__JmTreasure__Init(void) {
@@ -141,10 +141,10 @@ void Tz__JmTreasure__Init(void) {
     E8* e = p->e;
     s32 n = 9;
     do { e->a = 0; e->b = 0; n--; e++; } while (n != -1);
-    D_0035f5e4 = p;
+    jm_treasure_work = p;
     void* q = tz_alloc(0x984c, menu_alloc());
     func_003241a0(q);
-    D_0035f5e8 = q;
+    jm_treasure_list = q;
 }
 }  // namespace n002a1f88
 
@@ -164,18 +164,18 @@ struct Ab {
     virtual ~Ab();
     u8 pad[0x194];
 };
-extern void* D_0035f5e4 asm("D_0035f5e4");
-extern u8* D_0035f5e8 asm("D_0035f5e8");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347f98[] asm("D_00347f98");
+extern void* jm_treasure_work asm("jm_treasure_work");
+extern u8* jm_treasure_list asm("jm_treasure_list");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 void func_00106420(void*) asm("func_00106420");
 void dk__Sprite__dtor_2(void*) asm("dk__Sprite__dtor_2");
 void func_00239870(void*) asm("func_00239870");
 /*TARGET 002a2010*/
 void Tz__JmTreasure__Exit(void) asm("Tz__JmTreasure__Exit");
 void Tz__JmTreasure__Exit(void) {
-    if (D_0035f5e4) { func_00106420(D_0035f5e4); D_0035f5e4 = 0; }
-    u8* q = D_0035f5e8;
+    if (jm_treasure_work) { func_00106420(jm_treasure_work); jm_treasure_work = 0; }
+    u8* q = jm_treasure_list;
     if (q) {
         if (q + 0x88c8) {
             El* e = (El*)(q + 0x981c);
@@ -201,9 +201,9 @@ void Tz__JmTreasure__Exit(void) {
         dk__Sprite__dtor_2(q + 0x77c0);
         dk__Sprite__dtor_2(q + 0x760c);
         dk__Sprite__dtor_2(q + 0x7458);
-        *(u8**)(q + 0x72c0) = D_00347e60;
+        *(u8**)(q + 0x72c0) = dk_sprite_vtable;
         func_00239870(q + 0x72d8);
-        *(u8**)(q + 0x72c0) = D_00347f98;
+        *(u8**)(q + 0x72c0) = dk_obj2d_vtable;
         if (q) {
         t3:
             if ((Ab*)q == a) goto o3;
@@ -213,7 +213,7 @@ void Tz__JmTreasure__Exit(void) {
         o3:;
         }
         func_00106420(q);
-        D_0035f5e8 = 0;
+        jm_treasure_list = 0;
     }
 }
 }  // namespace n002a2010
@@ -250,7 +250,7 @@ namespace n002a21b0 {
 /* 002a1f88 */
 struct E8 { u32 a, b; };
 struct Big { u8 pad[0x108c]; E8 e[10]; };
-extern Big* D_0035f5e4 asm("D_0035f5e4");
+extern Big* jm_treasure_work asm("jm_treasure_work");
 /* 002a21b0 */
 u8* jm_parent(void) asm("_ZN2Tz6Jiminy9GetParentEv");
 u8* jm_seqtbl(void) asm("_ZN2Tz6Jiminy9GetSeqTblEv");
@@ -276,8 +276,8 @@ void sel_set(s32) asm("_ZN2Tz8Selector8SetStateEi");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
-extern s32 D_0035f210 asm("D_0035f210");
-extern s32 D_0035f214 asm("D_0035f214");
+extern s32 jiminy_layout asm("jiminy_layout");
+extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 struct Lay { u8 pad[40]; void* img; };
 struct BigV { u8 pad[0x1080]; s32 v; };
 /*TARGET 002a21b0*/
@@ -294,16 +294,16 @@ void Tz__JmTreasure__Setup(void) {
     u8* seq2 = seq + 1224;
     Tz__Jiminy__CreateCover();
     n--;
-    pz_cfo(seq, n, D_0035f14c, D_0035f148, D_0035f210, 59, -1, 0);
+    pz_cfo(seq, n, D_0035f14c, D_0035f148, jiminy_layout, 59, -1, 0);
     obj_xyoff(seq);
     mc_as(seq, par);
-    pz_cfo(seq2, n, D_0035f14c, D_0035f148, D_0035f210, 69, -1, 0);
+    pz_cfo(seq2, n, D_0035f14c, D_0035f148, jiminy_layout, 69, -1, 0);
     obj_xyoff(seq2);
     mc_as(seq2, par);
     Tz__JmTreasure__CreateList();
-    s32 u = yi_unit(lay_get(D_0035f210), D_0035f14c);
-    s32 im = yi_img(((Lay*)lay_get(D_0035f210))->img, D_0035f148);
-    Tz__ScrollBar__Create(D_0035f214, n, u, im, jm_scrbar(), ((BigV*)D_0035f5e4)->v, 9, seq2, 0);
+    s32 u = yi_unit(lay_get(jiminy_layout), D_0035f14c);
+    s32 im = yi_img(((Lay*)lay_get(jiminy_layout))->img, D_0035f148);
+    Tz__ScrollBar__Create(jiminy_scroll_bar, n, u, im, jm_scrbar(), ((BigV*)jm_treasure_work)->v, 9, seq2, 0);
     Tz__JmTreasure__AdjustCurPos();
     Tz__JmTreasure__UpdateNewMark();
     select_id_by_check();
@@ -411,7 +411,7 @@ namespace n002a2600 {
 /* 002a1f88 */
 struct E8 { u32 a, b; };
 struct Big { u8 pad[0x108c]; E8 e[10]; };
-extern Big* D_0035f5e4 asm("D_0035f5e4");
+extern Big* jm_treasure_work asm("jm_treasure_work");
 /* 002a21b0 */
 u8* jm_parent(void) asm("_ZN2Tz6Jiminy9GetParentEv");
 u8* jm_seqtbl(void) asm("_ZN2Tz6Jiminy9GetSeqTblEv");
@@ -434,8 +434,8 @@ void sel_set(s32) asm("_ZN2Tz8Selector8SetStateEi");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
-extern s32 D_0035f210 asm("D_0035f210");
-extern s32 D_0035f214 asm("D_0035f214");
+extern s32 jiminy_layout asm("jiminy_layout");
+extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 struct Lay { u8 pad[40]; void* img; };
 struct BigV { u8 pad[0x1080]; s32 v; };
 /* 002a2600 */
@@ -457,16 +457,16 @@ void Tz__JmTreasure__SetupPieceInfo(void) {
     u8* seq2 = seq + 1224;
     Tz__Jiminy__CreateCover();
     n--;
-    pz_cfo(seq, n, D_0035f14c, D_0035f148, D_0035f210, 59, -1, 0);
+    pz_cfo(seq, n, D_0035f14c, D_0035f148, jiminy_layout, 59, -1, 0);
     obj_xyoff(seq);
     mc_as(seq, par);
-    pz_cfo(seq2, n, D_0035f14c, D_0035f148, D_0035f210, 69, -1, 0);
+    pz_cfo(seq2, n, D_0035f14c, D_0035f148, jiminy_layout, 69, -1, 0);
     obj_xyoff(seq2);
     mc_as(seq2, par);
     Tz__JmTreasure__CreateList();
-    s32 u = yi_unit(lay_get(D_0035f210), D_0035f14c);
-    s32 im = yi_img(((Lay*)lay_get(D_0035f210))->img, D_0035f148);
-    Tz__ScrollBar__Create(D_0035f214, n, u, im, jm_scrbar(), ((BigV*)D_0035f5e4)->v, 9, seq2, 0);
+    s32 u = yi_unit(lay_get(jiminy_layout), D_0035f14c);
+    s32 im = yi_img(((Lay*)lay_get(jiminy_layout))->img, D_0035f148);
+    Tz__ScrollBar__Create(jiminy_scroll_bar, n, u, im, jm_scrbar(), ((BigV*)jm_treasure_work)->v, 9, seq2, 0);
     Tz__JmTreasure__AdjustCurPos();
     Tz__JmTreasure__UpdateNewMark();
     select_id_by_check();
@@ -580,7 +580,7 @@ struct Ent8 { u8 f0, f1, f2, f3; u16 f4, f6; };
 struct EntTbl { Ent8 list[512]; Ent8 sub[15]; s32 count; s32 active; };
 struct ItemRec { u8 f0, f1; u16 id; u8 f4; u8 f5; u16 f6; u16 f8; };
 union TblPtr { EntTbl* p; u32 w; u16 h; u8 b; };
-extern TblPtr D_0035f5e4 asm("D_0035f5e4");
+extern TblPtr jm_treasure_work asm("jm_treasure_work");
 u32 func_00276c18(void) asm("func_00276c18");
 void memset(void*, s32, s32) asm("memset");
 ItemRec* YS__TREASURE__TABLE__Each(ItemRec*) asm("YS__TREASURE__TABLE__Each");
@@ -599,7 +599,7 @@ void Tz__JmTreasure__GetTreasureList(void) {
     s32 cnt = 0;
     s32 r;
     u32 all = func_00276c18();
-    memset(D_0035f5e4.p, 0, 4316);
+    memset(jm_treasure_work.p, 0, 4316);
     for (;;) {
         it = YS__TREASURE__TABLE__Each(it);
         if (!it) break;
@@ -607,28 +607,28 @@ void Tz__JmTreasure__GetTreasureList(void) {
             if (func_00181500(it->f8) || all) {
                 r = func_002a4390(it);
                 u8 v = Tz__Jiminy__AreaWorld2JmWorld(it->f5);
-                D_0035f5e4.p->list[n].f0 = v;
+                jm_treasure_work.p->list[n].f0 = v;
                 if (r) cnt++;
-                D_0035f5e4.p->list[n].f4 = idx;
-                D_0035f5e4.p->list[n].f6 = it->id;
-                D_0035f5e4.p->list[n].f1 = r != 0;
+                jm_treasure_work.p->list[n].f4 = idx;
+                jm_treasure_work.p->list[n].f6 = it->id;
+                jm_treasure_work.p->list[n].f1 = r != 0;
                 n++;
             }
         }
         idx++;
     }
-    D_0035f5e4.p->count = n;
-    D_0035f5e4.p->active = cnt;
+    jm_treasure_work.p->count = n;
+    jm_treasure_work.p->active = cnt;
     Tz__JmTreasure__SortList();
     for (s32 i = 0; i < 15; i++) {
         r = i * 8;
-        Ent8* e = (Ent8*)(r + (u32)D_0035f5e4.p + 4096);
+        Ent8* e = (Ent8*)(r + (u32)jm_treasure_work.p + 4096);
         if (e->f0 == 0) {
             e->f2 = 0;
-            D_0035f5e4.p->sub[i].f3 = 0;
+            jm_treasure_work.p->sub[i].f3 = 0;
         } else {
             e->f2 = Tz__JmNewInfo__isTreasureNew(i) != 0;
-            D_0035f5e4.p->sub[i].f3 = Tz__JmNewInfo__isTreasureHist(i) != 0;
+            jm_treasure_work.p->sub[i].f3 = Tz__JmNewInfo__isTreasureHist(i) != 0;
         }
     }
 }
@@ -641,7 +641,7 @@ struct EntTbl { Ent8 list[512]; Ent8 sub[15]; s32 count; s32 active; };
 struct ItemRec { u8 f0, f1; u16 id; u8 pad4; u8 f5; };
 struct ItemDef { u8 f0, f1, type; };
 union TblPtr { EntTbl* p; u32 w; u16 h; u8 b; };
-extern TblPtr D_0035f5e4 asm("D_0035f5e4");
+extern TblPtr jm_treasure_work asm("jm_treasure_work");
 u32 func_00276c18(void) asm("func_00276c18");
 void memset(void*, s32, s32) asm("memset");
 ItemRec* YS__TREASURE__TABLE__Each(ItemRec*) asm("YS__TREASURE__TABLE__Each");
@@ -662,7 +662,7 @@ void Tz__JmTreasure__GetNaviList(void) {
     s32 n = 0;
     s32 cnt = 0;
     u32 all = func_00276c18();
-    memset(D_0035f5e4.p, 0, 4316);
+    memset(jm_treasure_work.p, 0, 4316);
     for (;;) {
         it = YS__TREASURE__TABLE__Each(it);
         if (!it) break;
@@ -670,27 +670,27 @@ void Tz__JmTreasure__GetNaviList(void) {
             s32 r = func_002a43b0(it);
             if (r || all) {
                 u8 v = Tz__Jiminy__AreaWorld2JmWorld(it->f5);
-                D_0035f5e4.p->list[n].f0 = v;
+                jm_treasure_work.p->list[n].f0 = v;
                 if (r) cnt++;
-                D_0035f5e4.p->list[n].f4 = idx;
-                D_0035f5e4.p->list[n].f6 = it->id;
-                D_0035f5e4.p->list[n].f1 = r != 0;
+                jm_treasure_work.p->list[n].f4 = idx;
+                jm_treasure_work.p->list[n].f6 = it->id;
+                jm_treasure_work.p->list[n].f1 = r != 0;
                 n++;
             }
         }
         idx++;
     }
-    D_0035f5e4.p->count = n;
-    D_0035f5e4.p->active = cnt;
+    jm_treasure_work.p->count = n;
+    jm_treasure_work.p->active = cnt;
     Tz__JmTreasure__SortList();
     for (s32 i = 0; i < 15; i++) {
-        Ent8* e = (Ent8*)(i * 8 + (u32)D_0035f5e4.p + 4096);
+        Ent8* e = (Ent8*)(i * 8 + (u32)jm_treasure_work.p + 4096);
         if (e->f0 == 0) {
             e->f2 = 0;
-            D_0035f5e4.p->sub[i].f3 = 0;
+            jm_treasure_work.p->sub[i].f3 = 0;
         } else {
             e->f2 = Tz__JmNewInfo__isNaviNew(i) != 0;
-            D_0035f5e4.p->sub[i].f3 = Tz__JmNewInfo__isNaviHist(i) != 0;
+            jm_treasure_work.p->sub[i].f3 = Tz__JmNewInfo__isNaviHist(i) != 0;
         }
     }
 }
@@ -707,7 +707,7 @@ struct Bits {
 struct Rec { u8 id; s8 f; u8 c2; u8 c3; s16 n; u16 v; };
 struct Tbl { Rec r[512]; Rec s[15]; s32 count; s32 cnt2; u8 pad[12]; Bits bits[10]; };
 union TU { Tbl* p; s16 h; u8 c; };
-extern TU D_0035f5e4 asm("D_0035f5e4");
+extern TU jm_treasure_work asm("jm_treasure_work");
 s32 func_00276c18(void) asm("func_00276c18");
 void memset(void*, s32, s32) asm("memset");
 Ent* YS__JIGSAW__Each(Ent*) asm("YS__JIGSAW__Each");
@@ -722,7 +722,7 @@ void Tz__JmTreasure__GetPieceList(void) asm("Tz__JmTreasure__GetPieceList");
 void Tz__JmTreasure__GetPieceList(void) {
     Ent* e; s32 n; s32 cnt; s32 cnt2; s32 flag; s32 i;
     flag = func_00276c18();
-    memset(D_0035f5e4.p, 0, 4316);
+    memset(jm_treasure_work.p, 0, 4316);
     e = 0;
     n = 0;
     cnt = 0;
@@ -731,31 +731,31 @@ top:
     e = YS__JIGSAW__Each(e);
     if (!e) goto out;
     if (func_001d9d88(e) || flag) {
-        if (!D_0035f5e4.p->bits[e->a].Test(e->b)) {
+        if (!jm_treasure_work.p->bits[e->a].Test(e->b)) {
             s32 r = jmtreasure_is_jigsaw_get(e);
             u8 id = Tz__Jiminy__AreaWorld2JmWorld(e->c4);
             if (r) cnt2++;
-            D_0035f5e4.p->r[cnt].id = id;
-            D_0035f5e4.p->r[cnt].n = n;
-            D_0035f5e4.p->r[cnt].v = e->v;
-            D_0035f5e4.p->r[cnt].f = r != 0;
+            jm_treasure_work.p->r[cnt].id = id;
+            jm_treasure_work.p->r[cnt].n = n;
+            jm_treasure_work.p->r[cnt].v = e->v;
+            jm_treasure_work.p->r[cnt].f = r != 0;
             cnt++;
-            D_0035f5e4.p->bits[e->a].Set(e->b);
+            jm_treasure_work.p->bits[e->a].Set(e->b);
         }
     }
     n++;
     goto top;
 out:
-    D_0035f5e4.p->count = cnt;
-    D_0035f5e4.p->cnt2 = cnt2;
+    jm_treasure_work.p->count = cnt;
+    jm_treasure_work.p->cnt2 = cnt2;
     Tz__JmTreasure__SortList();
     for (i = 0; i < 15; i++) {
-        if (!D_0035f5e4.p->r[i + 512].id) {
-            D_0035f5e4.p->r[i + 512].c2 = 0;
-            D_0035f5e4.p->r[i + 512].c3 = 0;
+        if (!jm_treasure_work.p->r[i + 512].id) {
+            jm_treasure_work.p->r[i + 512].c2 = 0;
+            jm_treasure_work.p->r[i + 512].c3 = 0;
         } else {
-            D_0035f5e4.p->r[i + 512].c2 = Tz__JmNewInfo__isPuzzleInfoNew(i) != 0;
-            D_0035f5e4.p->r[i + 512].c3 = Tz__JmNewInfo__isPuzzleInfoHist(i) != 0;
+            jm_treasure_work.p->r[i + 512].c2 = Tz__JmNewInfo__isPuzzleInfoNew(i) != 0;
+            jm_treasure_work.p->r[i + 512].c3 = Tz__JmNewInfo__isPuzzleInfoHist(i) != 0;
         }
     }
 }
@@ -770,8 +770,8 @@ struct Item2a2ff8 { u8 kind; u8 b1; u8 b2; u8 b3; u16 id; u16 x6; };
 struct Grp2a2ff8 { u8 count; u8 pages; u16 pad; Item2a2ff8* first; };
 struct Mgr2a2ff8 { Item2a2ff8 items[512]; Grp2a2ff8 grp[15]; s32 num; s32 x4220; s32 total; };
 union MgrP2a2ff8 { Mgr2a2ff8* p; u32 u; u8 c; };
-extern MgrP2a2ff8 D_0035f5e4 asm("D_0035f5e4");
-#define G2a2ff8 D_0035f5e4.p
+extern MgrP2a2ff8 jm_treasure_work asm("jm_treasure_work");
+#define G2a2ff8 jm_treasure_work.p
 s32 menu_mode_is_7_or_26(void) asm("menu_mode_is_7_or_26");
 s32 Tz__JmTreasure__isNoneTreasureWorld(s32 i) asm("Tz__JmTreasure__isNoneTreasureWorld");
 s32 func_002954e0(s32 i) asm("func_002954e0");

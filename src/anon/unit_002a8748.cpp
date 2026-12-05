@@ -28,8 +28,8 @@ namespace n002a8768 {
 struct Ent { s16 a; s16 b; };
 struct Tbl { s32 n; Ent e[1]; };
 struct Item { u8 pad[6]; u16 k; };
-extern Tbl* D_0035f600 asm("D_0035f600");
-extern s32 D_0035f200 asm("D_0035f200");
+extern Tbl* jm_mini_game_work asm("jm_mini_game_work");
+extern s32 jiminy_list_sel asm("jiminy_list_sel");
 u8* func_002a9d68() asm("func_002a9d68");
 s32 func_00287bc0() asm("func_00287bc0");
 s32 func_0028b038(s32) asm("func_0028b038");
@@ -44,12 +44,12 @@ void Tz__JmMiniGame__UpdateNewMark(void) {
     s32 i = 0;
     u8* w = func_002a9d68();
     func_00287bc0();
-    s32 base = func_0028b038(D_0035f200);
-    s32 n = D_0035f600->n;
+    s32 base = func_0028b038(jiminy_list_sel);
+    s32 n = jm_mini_game_work->n;
     if (n > 10) n = 10;
     if (n > 0) {
         do {
-            s32 id = D_0035f600->e[base + i].b;
+            s32 id = jm_mini_game_work->e[base + i].b;
             i++;
             if (id >= 0 && *func_001d56c8(jmminigame_get_entry(id)->k) != 0) {
                 u32* bits = (u32*)(w + 136);
@@ -110,8 +110,8 @@ u8* func_001063c0(s32, s32) asm("func_001063c0");
 void func_00239700(u8*) asm("func_00239700");
 extern u8* D_0035f608 asm("D_0035f608");
 extern u8* D_0035f60c asm("D_0035f60c");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347e40[] asm("D_00347e40");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 /*TARGET 002a8948*/
 // 002a8948: allocate the work buffers (ten 436-byte objects)
 void Tz__JmQuest__Init(void) asm("Tz__JmQuest__Init");
@@ -124,9 +124,9 @@ void Tz__JmQuest__Init(void)
     s32 i = 9;
     do {
         *(u32*)(p + 12) = 0;
-        *(u8**)p = D_00347e60;
+        *(u8**)p = dk_sprite_vtable;
         func_00239700(p + 24);
-        *(u8**)p = D_00347e40;
+        *(u8**)p = dk_sprite_message_vtable;
         *(u32*)(p + 408) = 0;
         p += 436;
     } while (--i != -1);

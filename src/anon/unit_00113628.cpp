@@ -20,12 +20,12 @@
 // 00113628 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00113628 {
 void kn__FriendPersonality__FriendPersonality_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
-extern u8 D_00345cf8 asm("D_00345cf8");
+extern u8 kn_friend_personality_vtable asm("kn_friend_personality_vtable");
 /*TARGET 00113628*/
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r15;
-    r15 = (u32)&D_00345cf8;
+    r15 = (u32)&kn_friend_personality_vtable;
     ((FpData*)r4)->obj = r5;
     ((FpData*)r4)->param = r6;
     ((FpData*)r4)->vtbl = r15;
@@ -36,12 +36,12 @@ void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a
 
 // 00113648 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00113648 {
-extern u8 D_00345cf8 asm("D_00345cf8");
+extern u8 kn_friend_personality_vtable asm("kn_friend_personality_vtable");
 /*TARGET 00113648*/
 void kn__FriendPersonality__FriendPersonality(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z40kn__FriendPersonality__FriendPersonalityjjjjjjjj");
 void kn__FriendPersonality__FriendPersonality(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r15;
-    r15 = (u32)&D_00345cf8;
+    r15 = (u32)&kn_friend_personality_vtable;
     ((FpData*)r4)->obj = r5;
     ((FpData*)r4)->param = r6;
     ((FpData*)r4)->vtbl = r15;
@@ -52,7 +52,7 @@ void kn__FriendPersonality__FriendPersonality(u32 a0, u32 a1, u32 a2, u32 a3, u3
 
 // 00113668 (was src/anon/tiny.cpp)
 namespace n00113668 {
-extern u32 D_00345cf8 asm("D_00345cf8");
+extern u32 kn_friend_personality_vtable asm("kn_friend_personality_vtable");
 /*TARGET 00113668*/
 // 0x0010fa58: definition moved into src/anon/unit_0010f338.cpp
 
@@ -63,13 +63,13 @@ void kn__FriendPersonality__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    ((FpData*)a0)->vtbl = (u32)&D_00345cf8;
+    ((FpData*)a0)->vtbl = (u32)&kn_friend_personality_vtable;
 }
 }  // namespace n00113668
 
 // 00113678 (gap function, not written before)
 namespace g00113678 {
-extern u32 D_00345cf8 asm("D_00345cf8");
+extern u32 kn_friend_personality_vtable asm("kn_friend_personality_vtable");
 /*TARGET 00113668*/
 // 0x0010fa58: definition moved into src/anon/unit_0010f338.cpp
 
@@ -80,14 +80,14 @@ void func_00113678(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    ((FpData*)a0)->vtbl = (u32)&D_00345cf8;
+    ((FpData*)a0)->vtbl = (u32)&kn_friend_personality_vtable;
 }
 }  // namespace g00113678
 
 // 00113688 (was src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n00113688 {
 u32 func_00105110(u32, u32, u32, u32) asm("_Z13func_00105110jjjj");
-extern u8 D_00345cf8 asm("D_00345cf8");
+extern u8 kn_friend_personality_vtable asm("kn_friend_personality_vtable");
 /*TARGET 00113688*/
 // 0x00111020: definition moved into src/anon/unit_00110b00.cpp
 
@@ -95,7 +95,7 @@ u32 kn__FriendPersonality__deletingDtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z3
 // 0x00111020: definition moved into src/anon/unit_00110b00.cpp
 
 u32 kn__FriendPersonality__deletingDtor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    ((FpData*)a0)->vtbl = (u32)&D_00345cf8;
+    ((FpData*)a0)->vtbl = (u32)&kn_friend_personality_vtable;
     return func_00105110(a0, a1, a2, a3);
 }
 }  // namespace n00113688

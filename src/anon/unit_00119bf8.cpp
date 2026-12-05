@@ -18,7 +18,7 @@
 namespace n00119bf8 {
 extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00347728 asm("D_00347728");
-extern u8 D_003477a0 asm("D_003477a0");
+extern u8 kn_genie_vtable asm("kn_genie_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 u32 func_00119bf8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00119bf8");
 u32 func_00119bf8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -27,7 +27,7 @@ u32 func_00119bf8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r15 = (u32)&D_00347728;
     u32 r14 = (u32)&D_00340000;
     *(volatile u32*)(r16 + 16) = r15;
-    r14 = (u32)&D_003477a0;
+    r14 = (u32)&kn_genie_vtable;
     *(u32*)r16 = r14;
     *(volatile u32*)(r16 + 12) = 2;
     return r2;
@@ -38,14 +38,14 @@ u32 func_00119bf8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n00119c40 {
 extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00347728 asm("D_00347728");
-extern u8 D_003477a0 asm("D_003477a0");
+extern u8 kn_genie_vtable asm("kn_genie_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 u32 kn__Genie__Genie(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16kn__Genie__Geniejjjjjjjj");
 struct Obj { void* vt; u32 x4, x8, xc; void* vt2; };
 u32 kn__Genie__Genie(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     Obj* o = (Obj*)a0;
-    o->vt = &D_003477a0;
+    o->vt = &kn_genie_vtable;
     o->xc = 2;
     o->vt2 = &D_00347728;
     return r;
@@ -65,11 +65,11 @@ void kn_genie_change_form_by_summon(u32 a0) {
 // ---- 00119cb8 gap: D2 copy of the dtor after it
 namespace n00119cb8 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
-extern u8 D_003477a0 asm("D_003477a0");
+extern u8 kn_genie_vtable asm("kn_genie_vtable");
 u32 func_00119cb8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00119cb8");
 u32 func_00119cb8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_003477a0;
+    r15 = (u32)&kn_genie_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
@@ -80,11 +80,11 @@ u32 func_00119cb8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00119ce0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00119ce0 {
 u32 kn__FriendPersonality__dtor_base(u32, u32, u32, u32) asm("_Z32kn__FriendPersonality__dtor_basejjjj");
-extern u8 D_003477a0 asm("D_003477a0");
+extern u8 kn_genie_vtable asm("kn_genie_vtable");
 u32 kn__Genie__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15kn__Genie__dtorjjjj");
 u32 kn__Genie__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_003477a0;
+    r15 = (u32)&kn_genie_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
@@ -94,12 +94,12 @@ u32 kn__Genie__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00119d08 from src/anon/batch_w22.cpp
 namespace n00119d08 {
-extern u32 D_003477a0 asm("D_003477a0");
+extern u32 kn_genie_vtable asm("kn_genie_vtable");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
 void kn__Genie__deletingDtor(void** p) asm("kn__Genie__deletingDtor");
 void kn__Genie__deletingDtor(void** p) {
-    *p = &D_003477a0;
+    *p = &kn_genie_vtable;
     kn__FriendPersonality__dtor_base(p);
     func_00105110(p);
 }

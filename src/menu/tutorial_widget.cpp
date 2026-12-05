@@ -2,7 +2,7 @@
 
 // menu::TutorialWidget and menu::Mode (0x2ee588-0x2ee8a8). The vtables are at 0x363820
 // (TutorialWidget) and 0x363840 (Mode); the constructors store vtable + 8.
-extern u8 D_00363828[];
+extern u8 menu_tutorial_widget_vtable[];
 extern u8 D_00363848[];
 
 extern "C" {
@@ -40,7 +40,7 @@ TutorialWidget::TutorialWidget(s32 a) {
     menu__Widget__ctor(this);
     id = a;
     state = 0;
-    *(u32*)this = (u32)D_00363828;
+    *(u32*)this = (u32)menu_tutorial_widget_vtable;
     YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(widget, a);
 }
 

@@ -52,7 +52,7 @@ struct W1648Hit { s32 p0; f32 r; s32 p8; s32 z; W1648QW v; W1648Hit() { z = 0; }
 struct W1648Kind { s32 p0, p4; u32 flags; };
 struct W1648Obj { u8 p0[12]; W1648Kind* kind; u8 p1[268 - 16]; u32 f10c; u8 p2[0xae4 - 0x110]; s32 ae4; };
 struct W1648Act { u8 pad[0xb7c]; u32 b7c; };
-extern s32 D_00341708 asm("D_00341708");
+extern s32 kn_friend_party_chara asm("kn_friend_party_chara");
 s32 W1648_is_exist(W1648Tgt*) asm("_ZNK2YS6TARGET8is_existEv");
 s32 W1648_can_attack(W1648Tgt*) asm("_ZNK2YS6TARGET10can_attackEv");
 s32 YS__TARGET__each(W1648Tgt*, s32) asm("YS__TARGET__each");
@@ -77,7 +77,7 @@ void kn__Friend__searchEnemy_peterpan(W1648Act* self, W1648Tgt* src, W1648Tgt* o
         if (o->kind == 0) continue;
         if (!(o->kind->flags & 0x40)) continue;
         if (!(o->f10c & 0x20000)) continue;
-        if (o->ae4 != D_00341708) continue;
+        if (o->ae4 != kn_friend_party_chara) continue;
         YS__COLLISION__set(&hit, o, k);
         W1648QW* p = YS__OBJ__get_pos(self);
         f32 len;

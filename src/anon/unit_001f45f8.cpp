@@ -22,7 +22,7 @@ struct S {
 };
 struct G { u8 pad[171]; u8 b171; };
 struct W0 { s32 w0; };  // first word of S, stored through its own view (s->w0 changes the schedule)
-extern G* D_01d9e6e0 asm("D_01d9e6e0");
+extern G* ppp_part_mng asm("ppp_part_mng");
 void func_001f4498(u8* self, u8* t) asm("func_001f4498");
 void func_001f4498(u8* self, u8* t) {
  u8* b = self + ((PppCmd*)t)->offs[3];
@@ -31,7 +31,7 @@ void func_001f4498(u8* self, u8* t) {
  s->q112 = 0; s->q128 = 0; s->q144 = 0; s->q160 = 0; s->q176 = 0; s->q192 = 0;
  s->w220 = 0; s->b4 = 0; s->b5 = 1; s->w8 = 0; s->h6 = 0;
  s->f40 = s->f36 = s->f208 = s->f212 = s->f216 = s->f24 = s->f28 = s->f32_ = s->f12 = s->f16 = s->f20 = 0.0f;
- D_01d9e6e0->b171 = 1;
+ ppp_part_mng->b171 = 1;
 }
 }  // namespace n001f4498
 
@@ -219,10 +219,10 @@ typedef struct {
 typedef PppObj O46;
 typedef PppCmd X46;
 typedef struct { E46* e; void* tex; void* c0; u8* data; f32* v80; f32* v64; } A46;
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern M46* D_01d9e6e0 asm("D_01d9e6e0");
-extern K46* D_01d9e6e8 asm("D_01d9e6e8");
-extern u8 D_01d9e360[] asm("D_01d9e360");
+extern s32 ppp_stop asm("ppp_stop");
+extern M46* ppp_part_mng asm("ppp_part_mng");
+extern K46* ppp_cur_pobj asm("ppp_cur_pobj");
+extern u8 ke_lns_default_head[] asm("ke_lns_default_head");
 extern s32 D_00352c38 asm("D_00352c38");
 void sceVu0CopyMatrix(f32*, f32*) asm("sceVu0CopyMatrix");
 void sceVu0ApplyMatrix(f32*, f32*, void*) asm("sceVu0ApplyMatrix");
@@ -253,22 +253,22 @@ void pppKeTh(O46* owner, P46* prm, X46* ctx)
     s = (S46*)(owner->work + ofs[0] + 16);
     {
     void* src = owner->work + ofs[2];
-    if (D_01d9ea9c != 0) return;
-    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
-    sceVu0CopyMatrix(m, D_01d9e6e8->m0);
+    if (ppp_stop != 0) return;
+    if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
+    sceVu0CopyMatrix(m, ppp_cur_pobj->m0);
     *(u128_46*)&m[12] = 0;
     m[15] = 1.0f;
     sceVu0ApplyMatrix(dir, m, src);
     }
     sceVu0Normalize(dir, dir);
-    sceVu0CopyVector(pos, D_01d9e6e8->m1);
+    sceVu0CopyVector(pos, ppp_cur_pobj->m1);
     if (owner->id == prm->id) {
         if (owner->id == 0) {
             u8* d = owner->work + ctx->offs[1];
             void* t;
-            if (prm->tex != -1) t = D_01d9e6e0->tbl[prm->tex].base + prm->texofs + 160;
-            else t = D_01d9e360;
-            if (e->tex == D_01d9e360) return;
+            if (prm->tex != -1) t = ppp_part_mng->tbl[prm->tex].base + prm->texofs + 160;
+            else t = ke_lns_default_head;
+            if (e->tex == ke_lns_default_head) return;
             e->tex = t;
             e->data = d;
             if (prm->fl56 == 0) e->flags |= 8;
@@ -440,10 +440,10 @@ typedef PppObj Obj;
 typedef PppCmd Ctx;
 // 0x001ae6a8: definition moved into src/anon/unit_001ada38.cpp
 
-extern Mgr* D_01d9e6e0 asm("D_01d9e6e0");
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e8 asm("D_01d9e6e8");
-extern Sub D_01d9e360 asm("D_01d9e360");
+extern Mgr* ppp_part_mng asm("ppp_part_mng");
+extern s32 ppp_stop asm("ppp_stop");
+extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
+extern Sub ke_lns_default_head asm("ke_lns_default_head");
 void KeVu0CopyVecXYZ(Sub*, u8*) asm("KeVu0CopyVecXYZ");
 /*TARGET 001f4eb8*/
 void pppKeThTp(Obj* obj, In* in, Ctx* ctx) asm("pppKeThTp");
@@ -454,13 +454,13 @@ void pppKeThTp(Obj* obj, In* in, Ctx* ctx) {
         s->b = in->f4;
         s->c = in->f12;
         Sub* l;
-        if (in->idx != -1) l = (Sub*)(D_01d9e6e0->ents[in->idx].base + in->off + 0xa0);
-        else l = &D_01d9e360;
+        if (in->idx != -1) l = (Sub*)(ppp_part_mng->ents[in->idx].base + in->off + 0xa0);
+        else l = &ke_lns_default_head;
         s->link = l;
-        if (l == &D_01d9e360) s->link = 0;
+        if (l == &ke_lns_default_head) s->link = 0;
     }
-    if (D_01d9ea9c == 0 && !(D_01d9e6e0->flags & 0xff0000ff00ULL))
-        KeVu0CopyVecXYZ(s, D_01d9e6e8 + 0x40);
+    if (ppp_stop == 0 && !(ppp_part_mng->flags & 0xff0000ff00ULL))
+        KeVu0CopyVecXYZ(s, ppp_cur_pobj + 0x40);
 }
 }  // namespace n001f4eb8
 
@@ -725,8 +725,8 @@ struct P { s32 id; s32 idx; s32 off; u8 on; };
 struct ListW { Node* head; };
 typedef PppObj O;
 typedef PppCmd C;
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern Mgr* D_01d9e6e0 asm("D_01d9e6e0");
+extern s32 ppp_stop asm("ppp_stop");
+extern Mgr* ppp_part_mng asm("ppp_part_mng");
 Obj* pppCreatePObject(Mgr*, El*) asm("pppCreatePObject");
 void KeVu0CopyVecXYZ(void*, void*) asm("KeVu0CopyVecXYZ");
 void func_001f5460(O* o, P* p, C* c) asm("func_001f5460");
@@ -737,14 +737,14 @@ void func_001f5460(O* o, P* p, C* c) {
         if (p->on) *fl |= 2;
         else *fl &= ~2;
     }
-    if (D_01d9ea9c != 0) return;
-    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (ppp_stop != 0) return;
+    if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
     if (p->idx == -1) return;
     Node* n = ((ListW*)(o->work + c->offs[0]))->head;
     if (*fl & 2) {
         for (; n; n = n->next) {
             if (n->u.h.h62 & 0x800) {
-                Mgr* m = D_01d9e6e0;
+                Mgr* m = ppp_part_mng;
                 Obj* e = 0;
                 El* el = &m->arr[p->idx];
                 if (el) { e = pppCreatePObject(m, el); e->owner = o; }
@@ -755,7 +755,7 @@ void func_001f5460(O* o, P* p, C* c) {
     } else {
         for (; n; n = n->next) {
             if (n->u.q.b59 && !n->u.q.b54) {
-                Mgr* m = D_01d9e6e0;
+                Mgr* m = ppp_part_mng;
                 Obj* e = 0;
                 El* el = &m->arr[p->idx];
                 if (el) { e = pppCreatePObject(m, el); e->owner = o; }
@@ -785,12 +785,12 @@ struct V { u8 pad[80]; u8 b; u8 p4[27]; f32 r; C4 c0, c1, c2, c3; };
 struct S { u8 pad[12]; f32 x; u8 p1[20]; f32 y; u8 p2[4]; f32 z; };
 typedef PppObj O;
 typedef PppCmd X;
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern M* D_01d9e6e0 asm("D_01d9e6e0");
+extern s32 ppp_stop asm("ppp_stop");
+extern M* ppp_part_mng asm("ppp_part_mng");
 void func_001f5670(O* o, P* p, X* c) asm("func_001f5670");
 void func_001f5670(O* o, P* p, X* c) {
-    if (D_01d9ea9c != 0) return;
-    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (ppp_stop != 0) return;
+    if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
     s32* d = c->offs;
     W* w = (W*)(o->work + d[0]);
     V* v = (V*)(o->work + d[1]);

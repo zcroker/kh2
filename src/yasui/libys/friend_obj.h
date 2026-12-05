@@ -33,7 +33,7 @@ struct YsFriendInfo {
 YS_FRIEND_CHECK(YsFriendInfo, flags_10, 0x10);
 YS_FRIEND_CHECK(YsFriendInfo, field_5c, 0x5c);
 
-// The global table at D_00352130 (fields read by friend.cpp).
+// The global table at ys_pref_player (fields read by friend.cpp).
 struct YsFriendCfg {
     u8 pad_0x0[0x54];
     f32 field_54;   // 0x54

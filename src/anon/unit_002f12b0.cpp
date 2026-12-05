@@ -22,7 +22,7 @@ u8* func_00167f18(u32);
 void MENU__pauseExit(void);
 u8* func_00103eb0(void);
 void* TASK_MANAGER__create_thread(u32, u32, u32, void (*)(void*), u32);
-extern f32 D_00349e10;
+extern f32 dk_vsync_func_frame_time;
 
 void dk__Turn__start(void* s, f32 deg, u32 h, f32 t, s32 flag);
 s32 dk__Turn__exec(void* o);
@@ -55,7 +55,7 @@ void dk__Turn__start(void* sv, f32 deg, u32 h, f32 t, s32 flag) {
 // --- 002f13b0: step the turn; returns 0 when done
 union F25 { f32 f; u8 c; };
 struct O21 { u32 f0; u32 h; f32 time; f32 dflt; f32 speed; f32 val; };
-extern F25 D_00349e10_u asm("D_00349e10");
+extern F25 D_00349e10_u asm("dk_vsync_func_frame_time");
 s32 dk__Turn__exec(void* ov) {
     O21* o = (O21*)ov;
     if (!YS__OBJ__is_valid(o->h)) return 0;
@@ -128,7 +128,7 @@ s32 dk__Shake__calc(void* ov, f32 s)
     v = m * v;
     o->pos = c + v;
     func_00107330(cam, o->pos.x, o->pos.y, o->pos.z);
-    o->f14 += D_00349e10;
+    o->f14 += dk_vsync_func_frame_time;
     if (o->f10 <= o->f14) return 0;
     return 1;
 }

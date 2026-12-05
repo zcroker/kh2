@@ -106,7 +106,7 @@ f32 D_0034aa84 = 0.0f;                  // camera height
 f32 D_0034aa88 = 10000.0f;
 
 extern "C" {
-extern f32 D_00349e10;  // frame time
+extern f32 dk_vsync_func_frame_time;  // frame time
 TcVec* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 u8* kn__getProjection(s32);  // buffer_get_256
 u8* kn__getCamera(s32);  // buffer_get_by_index
@@ -180,7 +180,7 @@ void targetcamera_save_eye_and_target(TcCam* c) {
 extern const f32 D_0036b37c = 2.0f;
 
 u32 targetcamera_adjust_pitch_on_clip(TcCam* c, u32 clip) {
-    f32 k = D_00349e10;
+    f32 k = dk_vsync_func_frame_time;
     if (clip & 1) return 0;
     if (!(clip & 2)) return 0;
     c->f72 = c->f72 - k * D_0036b37c;
@@ -239,7 +239,7 @@ void targetcamera_apply_saved_yaw(TcCam* c) {
 }
 
 void dk::TargetCamera::control(TcPad* p, TcCam* o) {
-    f32 k = D_00349e10;
+    f32 k = dk_vsync_func_frame_time;
     if (cameraconfig_is_yaw_dec(p)) {
         o->f76 += D_004f3604.v * p->speed * k;
         o->f80 = o->f76 = func_0017ce10(o->f76);
@@ -279,7 +279,7 @@ void dk::TargetCamera::updateTargetCamera(TcCam* self, TcVec* target, f32 t) {
     if (e.length() > 300.0f && dir.y > 0.5f) {
         dk__TargetCamera__getTargetPos(self, &cur);
     } else {
-        if (vis0 == 0 && vis1 == 0) dk__ObjCamera__stepRadiusToDefaultLock(D_00349e10, self);
+        if (vis0 == 0 && vis1 == 0) dk__ObjCamera__stepRadiusToDefaultLock(dk_vsync_func_frame_time, self);
         s32 id;
         if (id0 != 0) {
             id = id0;

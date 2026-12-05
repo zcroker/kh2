@@ -10,9 +10,9 @@ typedef struct { s32 id; u8 pad4[28]; Cols95d8 add; u8 world; } Prm95d8;
 typedef struct { u8 pad[12]; s32 id; u8 pad10[141]; u8 hide; } Own95d8;
 /* per-owner trail state (owner + *ofs + 160) */
 typedef struct { Cols95d8 h; Vec95d8 hist[28]; u8 pad[10]; u8 cur; } Trail95d8;
-extern s32 D_01d9ea9c;
-extern Mgr95d8* D_01d9e6e0;
-extern Cam95d8* D_01d9e6e8;
+extern s32 ppp_stop;
+extern Mgr95d8* ppp_part_mng;
+extern Cam95d8* ppp_cur_pobj;
 extern u8 D_01d9e6f0[];
 void sceVu0ApplyMatrix(Vec95d8*, void*, Vec95d8*);
 void sceVu0CopyVector(Vec95d8*, Vec95d8*);
@@ -26,22 +26,22 @@ void pppKeShpTail3(Own95d8* o, Prm95d8* p, Ctx95d8* c)
     Vec95d8 v;
     s32 i;
     Vec95d8* q;
-    if (D_01d9ea9c != 0) return;
-    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (ppp_stop != 0) return;
+    if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
     t = (Trail95d8*)((u8*)o + *c->ofs + 160);
     if (o->id == 0 && o->hide == 0) {
-        if (p->world) { sceVu0ApplyMatrix(&v, D_01d9e6f0, &D_01d9e6e8->pos); v.w = 1.0f; }
-        else { sceVu0CopyVector(&v, &D_01d9e6e8->pos); v.w = 1.0f; }
+        if (p->world) { sceVu0ApplyMatrix(&v, D_01d9e6f0, &ppp_cur_pobj->pos); v.w = 1.0f; }
+        else { sceVu0CopyVector(&v, &ppp_cur_pobj->pos); v.w = 1.0f; }
         q = t->hist;
         for (i = 28; i > 0; i--) { sceVu0CopyVector(q, &v); q++; }
     }
     if (t->cur == 0) t->cur = 28;
     t->cur--;
     if (p->world) {
-        sceVu0ApplyMatrix(&t->hist[t->cur], D_01d9e6f0, &D_01d9e6e8->pos);
+        sceVu0ApplyMatrix(&t->hist[t->cur], D_01d9e6f0, &ppp_cur_pobj->pos);
         ((f32*)&t->hist[t->cur])[3] = 1.0f;
     } else {
-        sceVu0CopyVector(&t->hist[t->cur], &D_01d9e6e8->pos);
+        sceVu0CopyVector(&t->hist[t->cur], &ppp_cur_pobj->pos);
     }
     t->h.c[2].r += t->h.c[3].r;
     t->h.c[0].r += t->h.c[2].r;

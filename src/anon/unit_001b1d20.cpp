@@ -274,7 +274,7 @@ struct Vec4 {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 Vec4 kn__MotionPrototype0__calcLimitValue(u8*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 Vec4 YS__ACTION_HOP__calc_movement(void* self, u8* o) asm("YS__ACTION_HOP__calc_movement");
 Vec4 YS__ACTION_HOP__calc_movement(void* self, u8* o)
@@ -282,12 +282,12 @@ Vec4 YS__ACTION_HOP__calc_movement(void* self, u8* o)
     f32 y0 = *(f32*)(o + 36);
     Vec4 r;
     r = kn__MotionPrototype0__calcLimitValue(o, *(f32*)(o + 240), *(f32*)(o + 240));
-    f32 v = y0 + *(f32*)(o + 244) * D_00349e10;
+    f32 v = y0 + *(f32*)(o + 244) * dk_vsync_func_frame_time;
     f32 m = *(f32*)(o + 288);
     f32 c;
     if (v < m) c = v; else c = m;
     *(f32*)(o + 36) = c;
-    r.y = c * D_00349e10;
+    r.y = c * dk_vsync_func_frame_time;
     return r;
 }
 }  // namespace n001b2170

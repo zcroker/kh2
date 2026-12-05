@@ -24,10 +24,10 @@ struct PrizeSet { PrizeSetVt* vt; };
 struct O1cc220 { u8 pad[0x588]; u32 flags; u8 pad2[0x7f8 - 0x58c]; u32 flags2; };
 
 extern "C" {
-extern u8 D_00352060;
+extern u8 ys_prize_ca_vtable;
 extern void* D_00352050;
 extern f32 D_0036e228[];   // prize effect parameters ([1]: height above the ground)
-extern u32 D_003638d0;
+extern u32 rand_state;
 extern f32 D_0036d4a8;
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32);
 u32 func_001a4e30(...);
@@ -52,7 +52,7 @@ u32 func_001cc008(u32 a0, u32 a1, u32 a2, u32 a3) {
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
-    r15 = (u32)&D_00352060;
+    r15 = (u32)&ys_prize_ca_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     SR_00352050 = r16;
     return r2;
@@ -64,7 +64,7 @@ u32 YS__PRIZE_CA__PRIZE_CA(u32 a0, u32 a1, u32 a2, u32 a3) {
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
-    r15 = (u32)&D_00352060;
+    r15 = (u32)&ys_prize_ca_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     SR_00352050 = r16;
     return r2;
@@ -72,7 +72,7 @@ u32 YS__PRIZE_CA__PRIZE_CA(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 u32 YS__PRIZE_CA__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
-    r14 = (u32)&D_00352060;
+    r14 = (u32)&ys_prize_ca_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
     SR_00352050 = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
@@ -82,7 +82,7 @@ u32 YS__PRIZE_CA__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 u32 YS__PRIZE_CA__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
-    r14 = (u32)&D_00352060;
+    r14 = (u32)&ys_prize_ca_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
     SR_00352050 = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = func_001a4e30;
@@ -91,7 +91,7 @@ u32 YS__PRIZE_CA__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 }
 
 void YS__PRIZE_CA__dtor_delete(void** self) {
-    *self = &D_00352060;
+    *self = &ys_prize_ca_vtable;
     D_00352050 = 0;
     func_001a4e30_v(self);
     func_00105110(self);
@@ -165,14 +165,14 @@ f32 func_002f87c0(f32);
 void YS__BG__GetGroundPos(Vn1cc0*, Vn1cc0*, s32, f32, f32);
 void func_001c7520(Prize1cc3b8*);
 
-// The game's random generator (seed at D_003638d0), written with arithmetic helpers: the
+// The game's random generator (seed at rand_state), written with arithmetic helpers: the
 // multiplier and the 1/2^32 scale are helper arguments, which is what decides the loop hoisting.
 static inline u32 Mulu(u32 a, u32 b) { return a * b; }
 static inline f32 Mulf(f32 a, f32 b) { return a * b; }
 static inline f32 Rand(f32 range)
 {
-    D_003638d0 = Mulu(D_003638d0, 0x10dcd);
-    return Mulf((f32)D_003638d0, 2.3283064e-10f) * range;
+    rand_state = Mulu(rand_state, 0x10dcd);
+    return Mulf((f32)rand_state, 2.3283064e-10f) * range;
 }
 
 // Spawn n prizes on a ring around pos: random radius (0..300) and angle, dropped to the ground.
@@ -209,8 +209,8 @@ void func_002fd188(void (*)(void));
 static inline f32 Addf(f32 a, f32 b) { return b + a; }
 static inline f32 RandRange(f32 lo, f32 hi)
 {
-    D_003638d0 = Mulu(D_003638d0, 0x10dcd);
-    return lo + Mulf(Mulf((f32)D_003638d0, 2.3283064e-10f), hi - lo);
+    rand_state = Mulu(rand_state, 0x10dcd);
+    return lo + Mulf(Mulf((f32)rand_state, 2.3283064e-10f), hi - lo);
 }
 // The prize effect set, taken by reference (the loop hoists its address first because of this).
 static inline void*& PrizeSet1cc5c8() { return D_00352050; }

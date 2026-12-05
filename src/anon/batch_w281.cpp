@@ -1,7 +1,7 @@
 #include "../common/types.h"
 
 extern "C" {
-extern u32 D_0034f240;
+extern u32 ys_status_flags;
 void* func_0010c778(void*); void func_00135aa0(void*); u8* func_00111e38(s32);
 void func_001c0e60(void*); void YS__STDOBJ__reset_special_command(void*); void dk__LockOn__end(void*);
 void func_0014ebd8(void); void YS__FADE__start(void*, f32, f32, f32); void func_00190128(void*);
@@ -15,8 +15,8 @@ void* func_0023f1b0(void*); void* YI__LAYOUT__SearchSequence(void*, s32, s32);
 s32 func_00139d78(void*); void func_0028dd28(void*, void*);
 s32 func_002892f8(void*); void* func_002891b8(void*, s32);
 void Tz__Selector__AdjustSeqPos(void); void func_0028af28(void*, s32); void func_00287cc0(s32);
-extern u8* D_0035f100; extern u8* D_0035f104; extern void* D_0035f10c; extern u8* D_0035f118;
-extern u8 D_00347f98[]; extern u8 D_0035eb98[];
+extern u8* D_0035f100; extern u8* D_0035f104; extern void* selector_sel; extern u8* D_0035f118;
+extern u8 dk_obj2d_vtable[]; extern u8 tz_layout_vtable[];
 void PauseTaskBegin_impl(void) asm("_ZN2Tz14PauseTaskBeginEv");
 void PauseTaskBegin_impl(void);  // 0x0026dda0: definition moved into src/anon/unit_0026c450.cpp
 }

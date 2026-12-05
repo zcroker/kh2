@@ -23,10 +23,10 @@ struct Movie3638d0 {
 };
 
 extern "C" {
-u8 D_003638c0;
+u8 menu_sound_pause_active;
 void* D_003638c4;
 s8 D_003638c8;
-Movie3638d0 D_003638d0;
+Movie3638d0 rand_state;
 }
 
 extern "C" void MOVIE__init(void) {
@@ -34,7 +34,7 @@ extern "C" void MOVIE__init(void) {
     void* h = createMemoryAllocator(YS__CACHE_BUFF__FixAlloc(0xa0000), 0xa0000);
     D_003638c4 = h;
     MENU__CreateAllocator(1, h);
-    D_003638c0 = 0;
+    menu_sound_pause_active = 0;
     D_003638c8 = 0;
 }
 
@@ -43,7 +43,7 @@ extern "C" void MOVIE__ensure(void) {
     CACHE_BUFF_FixFree(D_003638c4);
     D_003638c4 = 0;
     MENU_SetGameMode(-1);
-    D_003638c0 = 0;
+    menu_sound_pause_active = 0;
     D_003638c8 = 0;
 }
 
@@ -55,7 +55,7 @@ extern "C" void movie_overlay_load(void) {
 
 extern "C" void movie_overlay_loaded(void) {
     FlushCache(2);
-    D_003638c0 = 1;
+    menu_sound_pause_active = 1;
 }
 
 namespace MOVIE {
@@ -69,7 +69,7 @@ struct MenuSound {
     static u8 isPauseActive();
 };
 u8 MenuSound::isPauseActive() {
-    return D_003638c0;
+    return menu_sound_pause_active;
 }
 }
 

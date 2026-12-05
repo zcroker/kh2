@@ -67,7 +67,7 @@ struct W1781Obj {
     f32 dur;
 };
 void w1781_set_pos(void* obj, const W1781Vec* v) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__MATH__Bezier4(W1781Vec* out, W1781Obj* self, f32 t) asm("YS__MATH__Bezier4");
 
 
@@ -75,7 +75,7 @@ void worldmap__Warp__exec(W1781Obj* self, void* obj) asm("worldmap__Warp__exec")
 void worldmap__Warp__exec(W1781Obj* self, void* obj) {
     W1781Vec v;
     f32 dur;
-    self->time += D_00349e10;
+    self->time += dk_vsync_func_frame_time;
     dur = self->dur;
     if (self->time < dur) {
         YS__MATH__Bezier4(&v, self, self->time / dur);
@@ -135,11 +135,11 @@ struct W1722Menu {
     s32 image;               /* 0x1730 */
     s32 unit;                /* 0x1734 */
 };
-extern u8 D_00361de8[] asm("D_00361de8");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347e40[] asm("D_00347e40");
+extern u8 dk_wm_landing_info_vtable[] asm("dk_wm_landing_info_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 extern W1722Menu* D_00361dd8 asm("D_00361dd8");
 void func_0031a838(void*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
@@ -180,10 +180,10 @@ void clock_get_record_time_hmsms(s32*, s32*, s32*, s32*, s32) asm("clock_get_rec
 void func_001391c8(W1722Menu*, s32, s32) asm("func_001391c8");
 static inline void W1722InitSprite(W1722Sprite* s) {
     s->m0c = 0;
-    s->vptr = D_00347e60;
+    s->vptr = dk_sprite_vtable;
     func_00239700(s->seq);
 }
-#define W1722_INIT(o) ((o).m0c = 0, (o).vptr = D_00347e60, func_00239700((o).seq))
+#define W1722_INIT(o) ((o).m0c = 0, (o).vptr = dk_sprite_vtable, func_00239700((o).seq))
 static inline void W1722InitArray(W1722Sprite* s, s32 n) {
     do {
         W1722InitSprite(s);
@@ -223,22 +223,22 @@ void func_002c7108(W1722Menu* self, s32 kind) {
     W1722Menu* m;
 
     self->m0c = 0;
-    *(u32*)&self->vptr = (u32)D_00361de8;
-    *(u32*)&self->lay.vptr = (u32)D_00347f98;
+    *(u32*)&self->vptr = (u32)dk_wm_landing_info_vtable;
+    *(u32*)&self->lay.vptr = (u32)dk_obj2d_vtable;
     self->m18 = 0;
     title = &self->title;
     func_0031a838(self->lay.m0c);
-    self->lay.vptr = D_0035eb98;
+    self->lay.vptr = tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(self->lay.m18);
     YI__LAYOUT__LAYOUT(self->lay.m30);
     self->cache = func_001708f8(worldmap__Manager__get2ldFile(), -1);
-    title->s.vptr = D_00347f98;
+    title->s.vptr = dk_obj2d_vtable;
     self->kind = kind;
     func_0031a838(&title->s.m0c);
-    title->s.vptr = D_00347e60;
+    title->s.vptr = dk_sprite_vtable;
     func_00239700(title->s.seq);
     title->m198 = 0;
-    title->s.vptr = D_00347e40;
+    title->s.vptr = dk_sprite_message_vtable;
     W1722InitArray(self->icons, 2);
     W1722_INIT(self->frame);
     frame = &self->frame;
@@ -380,11 +380,11 @@ struct W1722Menu {
     s32 image;               /* 0x1730 */
     s32 unit;                /* 0x1734 */
 };
-extern u8 D_00361de8[] asm("D_00361de8");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347e40[] asm("D_00347e40");
+extern u8 dk_wm_landing_info_vtable[] asm("dk_wm_landing_info_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 extern W1722Menu* D_00361dd8 asm("D_00361dd8");
 void func_0031a838(void*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
@@ -425,10 +425,10 @@ void clock_get_record_time_hmsms(s32*, s32*, s32*, s32*, s32) asm("clock_get_rec
 void func_001391c8(W1722Menu*, s32, s32) asm("func_001391c8");
 static inline void W1722InitSprite(W1722Sprite* s) {
     s->m0c = 0;
-    s->vptr = D_00347e60;
+    s->vptr = dk_sprite_vtable;
     func_00239700(s->seq);
 }
-#define W1722_INIT(o) ((o).m0c = 0, (o).vptr = D_00347e60, func_00239700((o).seq))
+#define W1722_INIT(o) ((o).m0c = 0, (o).vptr = dk_sprite_vtable, func_00239700((o).seq))
 static inline void W1722InitArray(W1722Sprite* s, s32 n) {
     do {
         W1722InitSprite(s);
@@ -468,22 +468,22 @@ void dk__WM_LANDING_INFO__WM_LANDING_INFO(W1722Menu* self, s32 kind) {
     W1722Menu* m;
 
     self->m0c = 0;
-    *(u32*)&self->vptr = (u32)D_00361de8;
-    *(u32*)&self->lay.vptr = (u32)D_00347f98;
+    *(u32*)&self->vptr = (u32)dk_wm_landing_info_vtable;
+    *(u32*)&self->lay.vptr = (u32)dk_obj2d_vtable;
     self->m18 = 0;
     title = &self->title;
     func_0031a838(self->lay.m0c);
-    self->lay.vptr = D_0035eb98;
+    self->lay.vptr = tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(self->lay.m18);
     YI__LAYOUT__LAYOUT(self->lay.m30);
     self->cache = func_001708f8(worldmap__Manager__get2ldFile(), -1);
-    title->s.vptr = D_00347f98;
+    title->s.vptr = dk_obj2d_vtable;
     self->kind = kind;
     func_0031a838(&title->s.m0c);
-    title->s.vptr = D_00347e60;
+    title->s.vptr = dk_sprite_vtable;
     func_00239700(title->s.seq);
     title->m198 = 0;
-    title->s.vptr = D_00347e40;
+    title->s.vptr = dk_sprite_message_vtable;
     W1722InitArray(self->icons, 2);
     W1722_INIT(self->frame);
     frame = &self->frame;

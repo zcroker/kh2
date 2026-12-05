@@ -113,7 +113,7 @@ struct Fr1118a8 {
 };
 extern s8 D_003a99a0 asm("D_003a99a0");
 extern V1118a8 D_003a99b0[2] asm("D_003a99b0");
-extern Fr1118a8* D_00341708[3] asm("D_00341708");
+extern Fr1118a8* kn_friend_party_chara[3] asm("kn_friend_party_chara");
 extern V1118a8 D_00341720[3] asm("D_00341720");
 extern V1118a8 D_00341750[3] asm("D_00341750");
 void atexit(void (*)(void)) asm("atexit");
@@ -132,7 +132,7 @@ void kn__Friend__calc_formation(void)
     }
     s32 i;
     for (i = 0; i < 3; i++) D_00341750[i] = D_00341720[i];
-    Fr1118a8* leader = D_00341708[0];
+    Fr1118a8* leader = kn_friend_party_chara[0];
     D_00341720[0] = *f1118a8_attach(leader);
     V1118a8 p, t, d;
     d = D_00341720[0] - D_00341750[0];
@@ -144,7 +144,7 @@ void kn__Friend__calc_formation(void)
     for (s32 k = 0; k < 2; k++) {
         best[k] = -1;
         bestDist[k] = 0.0f;
-        Fr1118a8* f = D_00341708[k + 1];
+        Fr1118a8* f = kn_friend_party_chara[k + 1];
         if (!f) continue;
         for (i = 0; i < 2; i++) {
             t = obj_update_sprite_floats(f) * D_003a99b0[i];
@@ -158,17 +158,17 @@ void kn__Friend__calc_formation(void)
             }
         }
     }
-    if (!D_00341708[1] || !D_00341708[2]) return;
+    if (!kn_friend_party_chara[1] || !kn_friend_party_chara[2]) return;
     if (bestDist[1] < bestDist[0]) {
         if (best[0] != best[1]) return;
         best[0] ^= 1;
-        f32 sc = obj_update_sprite_floats(D_00341708[1]);
+        f32 sc = obj_update_sprite_floats(kn_friend_party_chara[1]);
         t = sc * D_003a99b0[best[0]];
         m.xfpt(&D_00341720[1], t);
     } else {
         if (best[1] != best[0]) return;
         best[1] ^= 1;
-        f32 sc = obj_update_sprite_floats(D_00341708[2]);
+        f32 sc = obj_update_sprite_floats(kn_friend_party_chara[2]);
         t = sc * D_003a99b0[best[1]];
         m.xfpt(&D_00341720[2], t);
     }
@@ -179,7 +179,7 @@ void kn__Friend__calc_formation(void)
 namespace n00111d18 {
 struct Q { u32 v[4]; } __attribute__((aligned(16)));
 extern Q D_00341720[] asm("D_00341720");
-extern u32 D_00341708[] asm("D_00341708");
+extern u32 kn_friend_party_chara[] asm("kn_friend_party_chara");
 void func_0016adc8(u8*, Q*) asm("func_0016adc8");
 void func_00111d18(u8* p) asm("func_00111d18");
 void func_00111d18(u8* p) {
@@ -192,7 +192,7 @@ void func_00111d18(u8* p) {
 s32 func_00111d60() asm("func_00111d60");
 s32 func_00111d60() {
     s32 n = 0;
-    for (s32 i = 0; i < 3; i++) if (i != 0 && D_00341708[i]) n++;
+    for (s32 i = 0; i < 3; i++) if (i != 0 && kn_friend_party_chara[i]) n++;
     return n;
 }
 }
@@ -200,17 +200,17 @@ s32 func_00111d60() {
 // 00111d98 (was src/anon/batch_w8026.c)
 namespace n00111d98 {
 /* 00111d98: look up a non-zero table entry after the matched one. */
-extern void* D_00341708[] asm("D_00341708");
+extern void* kn_friend_party_chara[] asm("kn_friend_party_chara");
 void* kn__Friend__getOtherPartyMember(void* a, u32 b, u32 c, u32 d) asm("_Z31kn__Friend__getOtherPartyMemberjjjj");
 /*TARGET 00111d98*/
 void* kn__Friend__getOtherPartyMember(void* a, u32 b, u32 c, u32 d) asm("_Z31kn__Friend__getOtherPartyMemberjjjj");
 void* kn__Friend__getOtherPartyMember(void* a, u32 b, u32 c, u32 d) {
     s32 i, j;
     for (i = 0; i < 3; i++) {
-        if (i != 0 && D_00341708[i] == a) {
+        if (i != 0 && kn_friend_party_chara[i] == a) {
             for (j = 1; j < 3; j++) {
                 s32 k = (i + j) % 3;
-                if (k != 0 && D_00341708[k] != 0) return D_00341708[k];
+                if (k != 0 && kn_friend_party_chara[k] != 0) return kn_friend_party_chara[k];
             }
         }
     }
@@ -229,17 +229,17 @@ u32 Friend::getPartner() { return Friend_getPartner_raw((u32)this); }
 // 00111e38 (was src/naka/libkn/friend.cpp)
 namespace kn { // method 00111e38
 class Friend;
-extern u32 D_00341708 asm("D_00341708");
+extern u32 kn_friend_party_chara asm("kn_friend_party_chara");
 /*TARGET 00111e38*/
 u32 Friend::getPartyChara(s32 index) {
-    return *(u32*)((u32)&D_00341708 + ((u32)index << 2));
+    return *(u32*)((u32)&kn_friend_party_chara + ((u32)index << 2));
 }
 }  // kn
 
 // 00111e50 (was src/anon/batch_w76.cpp)
 namespace n00111e50 {
-extern u32 D_00341708[3] asm("D_00341708");
-extern u32 D_0034e948 asm("D_0034e948");
+extern u32 kn_friend_party_chara[3] asm("kn_friend_party_chara");
+extern u32 ys_player asm("ys_player");
 u8* func_0017df58(s32) asm("func_0017df58");
 void func_001136b0(u32, u8*) asm("func_001136b0");
 void kn__ObjObserver__Replace(u32, u32) asm("kn__ObjObserver__Replace");
@@ -250,20 +250,20 @@ void kn__Friend__setPartyCharaAddress(void)
 {
     u32 old[3];
     s32 i, k;
-    for (i = 0; i < 3; i++) old[i] = D_00341708[i];
-    D_00341708[2] = 0;
-    D_00341708[0] = D_0034e948;
-    D_00341708[1] = 0;
+    for (i = 0; i < 3; i++) old[i] = kn_friend_party_chara[i];
+    kn_friend_party_chara[2] = 0;
+    kn_friend_party_chara[0] = ys_player;
+    kn_friend_party_chara[1] = 0;
     for (k = 1; k < 3; k++) {
         u8* o = func_0017df58(k - 1);
         if (o) {
-            D_00341708[k] = (u32)o;
+            kn_friend_party_chara[k] = (u32)o;
             func_001136b0((u32)((FdObj*)o)->personality, o);
             ((FdObj*)o)->party_slot = k;
         }
     }
     for (i = 0; i < 3; i++) {
-        if (old[i] != D_00341708[i]) kn__ObjObserver__Replace(old[i], D_00341708[i]);
+        if (old[i] != kn_friend_party_chara[i]) kn__ObjObserver__Replace(old[i], kn_friend_party_chara[i]);
     }
     kn__ObjObserver__Update();
 }
@@ -326,11 +326,11 @@ QWord YS__TARGET__get_pos(Tgt*) asm("YS__TARGET__get_pos");
 s32 YS__OBJ__is_exist(u32) asm("_Z17YS__OBJ__is_existjjjj");
 void friend_obj_list_compact(void) asm("friend_obj_list_compact");
 void kn__Friend__calc_formation(void) asm("kn__Friend__calc_formation");
-extern Chara* D_00341708[3] asm("D_00341708");
+extern Chara* kn_friend_party_chara[3] asm("kn_friend_party_chara");
 extern Tgt D_003417b0 asm("D_003417b0");
 extern u32 D_003417c4 asm("D_003417c4");
 extern u8 D_003a9250[] asm("D_003a9250");
-extern u8 D_003a9040[] asm("D_003a9040");
+extern u8 kn_friend_warp_points[] asm("kn_friend_warp_points");
 /*TARGET 00111f50*/
 void kn__Friend__pre_friend_proc(void) asm("kn__Friend__pre_friend_proc");
 void kn__Friend__pre_friend_proc(void) {
@@ -344,13 +344,13 @@ void kn__Friend__pre_friend_proc(void) {
         copy_quad4_if_diff(D_003a9250, &r);
     }
     s32 s6 = 0;
-    Chara* lead = D_00341708[0];
+    Chara* lead = kn_friend_party_chara[0];
     if (lead) {
         if (TgtValid(&lead->tgt)) {
-            D_003417b0 = D_00341708[0]->tgt;
+            D_003417b0 = kn_friend_party_chara[0]->tgt;
         }
-        if (!(D_00341708[0]->x160 & 0x4000)) {
-            s6 = kn__PositionBuffer__entry(D_003a9040, YS__OBJ__get_pos(D_00341708[0]));
+        if (!(kn_friend_party_chara[0]->x160 & 0x4000)) {
+            s6 = kn__PositionBuffer__entry(kn_friend_warp_points, YS__OBJ__get_pos(kn_friend_party_chara[0]));
         }
     }
     Tgt* t = &D_003417b0;
@@ -359,7 +359,7 @@ void kn__Friend__pre_friend_proc(void) {
     for (i = 1; i < 3; i++) {
         // The slot is tested as an integer handle before it is used as a pointer: the zero test then has
         // no pointer branch prediction, so the block below weighs less and the loop pointer outranks tg.
-        u32 h = (u32)D_00341708[i];
+        u32 h = (u32)kn_friend_party_chara[i];
         if (!h) continue;
         Chara* c = (Chara*)h;
         Tgt* tg = &c->tgt;
@@ -379,9 +379,9 @@ void kn__Friend__pre_friend_proc(void) {
     if (D_003417c4) {
         D_003417c4 = YS__OBJ__is_exist(D_003417c4) ? D_003417c4 : 0;
     }
-    if (D_00341708[0] && (D_00341708[1] || D_00341708[2])) kn__Friend__calc_formation();
+    if (kn_friend_party_chara[0] && (kn_friend_party_chara[1] || kn_friend_party_chara[2])) kn__Friend__calc_formation();
     for (i = 0; i < 2; i++) {
-        Chara* c = D_00341708[i + 1];
+        Chara* c = kn_friend_party_chara[i + 1];
         if (c) c->xb60->v7();
     }
 }
@@ -392,11 +392,11 @@ namespace n001122a0 {
 struct C; struct CVt { void* f[8]; void (*f32)(C*); };
 struct C { CVt* vt; };
 extern u8 D_00341700 asm("D_00341700");
-extern u8* D_00341708[] asm("D_00341708");
+extern u8* kn_friend_party_chara[] asm("kn_friend_party_chara");
 extern s32 D_003417d0 asm("D_003417d0");
 extern s32 D_003417cc asm("D_003417cc");
 extern f32 D_003417c8 asm("D_003417c8");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 u8 func_001917c0() asm("func_001917c0");
 void friend_obj_list_clear() asm("friend_obj_list_clear");
 void func_001122a0() asm("func_001122a0");
@@ -404,15 +404,15 @@ void func_001122a0() {
     u8 v = func_001917c0();
     if (D_00341700 && !v) friend_obj_list_clear();
     D_00341700 = v;
-    u8* q = D_00341708[0];
+    u8* q = kn_friend_party_chara[0];
     if (q == 0 || D_003417d0 != ((FdObj*)q)->field_154) {
         D_003417d0 = -1;
         D_003417cc = 0;
         D_003417c8 = 0;
     }
-    if (0.0f < D_003417c8) D_003417c8 -= D_00349e10;
+    if (0.0f < D_003417c8) D_003417c8 -= dk_vsync_func_frame_time;
     for (s32 i = 1; i < 3; i++) {
-        u8* o = D_00341708[i];
+        u8* o = kn_friend_party_chara[i];
         if (o) { C* c = (C*)((FdObj*)o)->personality; c->vt->f32(c); }
     }
 }
@@ -421,13 +421,13 @@ void func_001122a0() {
 // 00112388 (was src/anon/batch_w43.cpp)
 namespace n00112388 {
 void kn__EffectObserver__Update(void) asm("kn__EffectObserver__Update");
-extern u8* D_00341708[] asm("D_00341708");
+extern u8* kn_friend_party_chara[] asm("kn_friend_party_chara");
 /*TARGET 00112388*/
 void kn__Friend__effect_observer_proc(void) asm("kn__Friend__effect_observer_proc");
 void kn__Friend__effect_observer_proc(void) {
     kn__EffectObserver__Update();
     for (s32 i = 0; i < 2; i++) {
-        u8* e = D_00341708[i + 1];
+        u8* e = kn_friend_party_chara[i + 1];
         if (e) {
             u8* o = ((FdObj*)e)->personality;
             (*(void (**)(void*))(*(u8**)o + 36))(o);
@@ -456,7 +456,7 @@ void func_00190128(void*) asm("func_00190128");
 void kn__ObjObserver__Init(void) asm("kn__ObjObserver__Init");
 void kn__EffectObserver__Init(void) asm("kn__EffectObserver__Init");
 extern u32 D_00351214 asm("D_00351214");
-extern u32 D_00341708[3] asm("D_00341708");
+extern u32 kn_friend_party_chara[3] asm("kn_friend_party_chara");
 extern Vec4 D_00341720[3] asm("D_00341720");
 extern Vec4 D_00341750[3] asm("D_00341750");
 extern u8 D_00341700 asm("D_00341700");
@@ -470,7 +470,7 @@ void kn__Friend__Init(void) {
     func_00102788(D_00351214, 0, 6, func_001122a0);
     func_00102788(*(u32*)(func_00102c80() + 4), 1, 20500, kn__Friend__effect_observer_proc);
     for (i = 0; i < 3; i++) {
-        D_00341708[i] = 0;
+        kn_friend_party_chara[i] = 0;
         asm volatile("sqc2 $vf0, 0(%0)" : : "r"(&D_00341720[i]) : "memory");
         D_00341750[i] = D_00341720[i];
     }
@@ -507,8 +507,8 @@ u32 kn__Friend__setWarpLevel(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; 
 namespace n001124f8 {
 void kn__Friend__resetGlobals(u32, u32, u32, u32) asm("_Z24kn__Friend__resetGlobalsjjjj");
 extern u8 D_00341700 asm("D_00341700");
-extern u8 D_003a9040[] asm("D_003a9040");
-extern u16 D_0032bae0 asm("D_0032bae0");
+extern u8 kn_friend_warp_points[] asm("kn_friend_warp_points");
+extern u16 area_current asm("area_current");
 extern s32 D_00341780 asm("D_00341780");
 extern s32 D_003417d0 asm("D_003417d0");
 extern s32 D_003417c4 asm("D_003417c4");
@@ -519,8 +519,8 @@ void friend_obj_list_clear(void) asm("friend_obj_list_clear");
 void kn__Friend__resetGlobals(u32, u32, u32, u32) asm("_Z24kn__Friend__resetGlobalsjjjj");
 void kn__Friend__resetGlobals(u32, u32, u32, u32) {
     D_00341700 = 0;
-    kn_position_buffer_reset(D_003a9040);
-    if (D_0032bae0 == 2056 || D_0032bae0 == 781) D_00341780 = 1;
+    kn_position_buffer_reset(kn_friend_warp_points);
+    if (area_current == 2056 || area_current == 781) D_00341780 = 1;
     else D_00341780 = 2;
     D_003417d0 = -1;
     D_003417c4 = 0;
@@ -801,7 +801,7 @@ struct W1886G { W1886P0* p0; W1886Pn* p1; W1886Pn* p2; };
 struct W1886Q { u8 pad[4]; u8 kind; };
 struct W1886Arg { s32 v0; u8 pad[0xc]; s32 v10; u8 pad2[0xc]; W1886Q* q; };
 static inline bool w1886_isk(W1886Q* q) { return q->kind == 5 || q->kind == 6; }
-extern W1886G D_00341708 asm("D_00341708");
+extern W1886G kn_friend_party_chara asm("kn_friend_party_chara");
 extern s32 D_003417c4 asm("D_003417c4");
 extern f32 D_003417c8 asm("D_003417c8");
 extern f32 D_003417cc asm("D_003417cc");
@@ -813,7 +813,7 @@ void friend_obj_list_push(s32) asm("friend_obj_list_push");
 void func_00112ab8(s32 mode, W1886Arg* arg) asm("func_00112ab8");
 void func_00112ab8(s32 mode, W1886Arg* arg)
 {
-    W1886G* g = &D_00341708;
+    W1886G* g = &kn_friend_party_chara;
     W1886P0* p = g->p0;
     switch (mode) {
     case 0:
@@ -828,11 +828,11 @@ void func_00112ab8(s32 mode, W1886Arg* arg)
     case 1: {
         D_003417c4 = 0;
         if (arg && kn__Friend__is_active_enemy_target(arg)) D_003417c4 = arg->v0;
-        f32 f = YS__MOTION__get_length(D_00341708.p0->sub, -1);
+        f32 f = YS__MOTION__get_length(kn_friend_party_chara.p0->sub, -1);
         D_003417cc = D_003417c8 = f;
-        D_003417d0 = D_00341708.p0->v154;
-        if (D_00341708.p1) D_00341708.p1->flags &= ~0x200;
-        if (D_00341708.p2) D_00341708.p2->flags &= ~0x200;
+        D_003417d0 = kn_friend_party_chara.p0->v154;
+        if (kn_friend_party_chara.p1) kn_friend_party_chara.p1->flags &= ~0x200;
+        if (kn_friend_party_chara.p2) kn_friend_party_chara.p2->flags &= ~0x200;
         break;
     }
     }
@@ -1256,14 +1256,14 @@ struct W1878E { u8 v[16]; ~W1878E() {} };
 struct W1878H { u8 hdr[16]; W1878E arr[32]; };
 void kn_position_buffer_reset_thunk(void*) asm("kn_position_buffer_reset_thunk");
 void func_00190128(void*) asm("func_00190128");
-extern W1878H D_003a9040 asm("D_003a9040");
+extern W1878H kn_friend_warp_points asm("kn_friend_warp_points");
 extern W1878E D_00341750[3] asm("D_00341750");
 extern W1878E D_00341720[3] asm("D_00341720");
 extern u8 D_003417b0[] asm("D_003417b0");
 /*TARGET 00113470*/
 void kn__Friend__static_init_and_destroy(int a, int b) asm("_Z35kn__Friend__static_init_and_destroyii");
 void kn__Friend__static_init_and_destroy(int a, int b) {
-    if (b == 0xffff && a == 1) kn_position_buffer_reset_thunk(&D_003a9040);
+    if (b == 0xffff && a == 1) kn_position_buffer_reset_thunk(&kn_friend_warp_points);
     if (b == 0xffff && a == 1) func_00190128(D_003417b0);
     if (b == 0xffff && a == 0) {
         if (D_00341750) {
@@ -1278,7 +1278,7 @@ void kn__Friend__static_init_and_destroy(int a, int b) {
         }
     }
     if (b == 0xffff && a == 0) {
-        W1878H* h = &D_003a9040;
+        W1878H* h = &kn_friend_warp_points;
         if (h->arr) {
             W1878E* e = h->arr + 32;
             for (;;) { e->~W1878E(); if (e == h->arr) break; --e; }

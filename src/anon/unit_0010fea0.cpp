@@ -233,7 +233,7 @@ namespace n00110500 {
 void func_0010e810(u8*, u8*) asm("func_0010e810");
 f32 kn__Friend__getMoveSpeed(u8*, s32) asm("kn__Friend__getMoveSpeed");
 // float2_get_by_index
-extern u8* D_00341708 asm("D_00341708");
+extern u8* kn_friend_party_chara asm("kn_friend_party_chara");
 static inline f32 vlen(void* v) {
     f32 r;
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\t"
@@ -250,13 +250,13 @@ void kn__Friend__followPlayer(u8* p) {
     case 15:
     case 16:
         if (kn__Friend__getMoveSpeed(p, 1) < *(f32*)(p + 3084)) {  // float2_get_by_index
-            f32 l = vlen(D_00341708 + 0x860);
+            f32 l = vlen(kn_friend_party_chara + 0x860);
             if (*(f32*)(p + 3084) < l) *(f32*)(p + 3084) = l + 2.0f;
         }
         break;
     case 13:
         if (kn__Friend__getMoveSpeed(p, 1) < *(f32*)(p + 3084)) {  // float2_get_by_index
-            f32 l = vlen(D_00341708 + 0x860);
+            f32 l = vlen(kn_friend_party_chara + 0x860);
             if (*(f32*)(p + 3084) < l) *(f32*)(p + 3084) = l;
         }
         break;

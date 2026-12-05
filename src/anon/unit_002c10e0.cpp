@@ -32,10 +32,10 @@ struct V2e2350 {
 
     V2e2350& operator=(const V2e2350& s) { if (this != &s) QCOPY(this, &s); return *this; }
 } __attribute__((aligned(16)));
-extern u8 D_00361aa0_2c10e0[] asm("D_00361aa0");
-extern u8 D_00347e60_2c10e0[] asm("D_00347e60");
-extern u8 D_00347f98_2c10e0[] asm("D_00347f98");
-extern u8 D_0035eb98_2c10e0[] asm("D_0035eb98");
+extern u8 D_00361aa0_2c10e0[] asm("dk_wm_total_info_vtable");
+extern u8 D_00347e60_2c10e0[] asm("dk_sprite_vtable");
+extern u8 D_00347f98_2c10e0[] asm("dk_obj2d_vtable");
+extern u8 D_0035eb98_2c10e0[] asm("tz_layout_vtable");
 struct E2c10e0;
 struct EVt2c10e0 { void* p[3]; void (*dtor)(E2c10e0*); };
 struct E2c10e0 { EVt2c10e0* vt; u8 pad[404]; };
@@ -79,11 +79,11 @@ void dk__WM_TOTAL_INFO__dtor_2(O2c10e0* o)
 
 // ---- 002c1200 from src/anon/batch_w258.cpp
 namespace n002c1200 {
-extern u8 D_00361aa0[] asm("D_00361aa0");
+extern u8 dk_wm_total_info_vtable[] asm("dk_wm_total_info_vtable");
 extern u8* D_00361a90 asm("D_00361a90");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 void CACHE_BUFF_Free(void*) asm("_ZN2YS10CACHE_BUFF4FreeEPv");
 void SEQUENCE_dtor(u8*) asm("_ZN2YI8SEQUENCED1Ev");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
@@ -92,7 +92,7 @@ typedef void (*VF12)(u8*);
 void dk__WM_TOTAL_INFO__dtor(WmTotalInfo* p) asm("dk__WM_TOTAL_INFO__dtor");
 void dk__WM_TOTAL_INFO__dtor(WmTotalInfo* p) {
     WmTiSeqObj* e;
-    p->vt = D_00361aa0;
+    p->vt = dk_wm_total_info_vtable;
     CACHE_BUFF_Free((void*)p->obj2d.cache_buf);
     D_00361a90 = (D_00361a90 == (u8*)p) ? 0 : D_00361a90;
     if (p->digits2) {
@@ -105,9 +105,9 @@ void dk__WM_TOTAL_INFO__dtor(WmTotalInfo* p) {
         }
     }
     e = &p->seq_720;
-    p->seq_720.vt = D_00347e60;
+    p->seq_720.vt = dk_sprite_vtable;
     SEQUENCE_dtor(p->seq_720.seq);
-    p->seq_720.vt = D_00347f98;
+    p->seq_720.vt = dk_obj2d_vtable;
     if (p->digits) {
     L2:
         if (p->digits != e) {
@@ -116,25 +116,25 @@ void dk__WM_TOTAL_INFO__dtor(WmTotalInfo* p) {
             goto L2;
         }
     }
-    p->seq_c0.vt = D_00347e60;
+    p->seq_c0.vt = dk_sprite_vtable;
     SEQUENCE_dtor(p->seq_c0.seq);
-    p->seq_c0.vt = D_00347f98;
-    p->obj2d.vt = D_0035eb98;
+    p->seq_c0.vt = dk_obj2d_vtable;
+    p->obj2d.vt = tz_layout_vtable;
     YI__LAYOUT__dtor(p->obj2d.layout);
     YI__IMAGE_FREEZE__dtor(p->obj2d.image_freeze);
-    p->obj2d.vt = D_00347f98;
-    p->vt = D_00347f98;
+    p->obj2d.vt = dk_obj2d_vtable;
+    p->vt = dk_obj2d_vtable;
 }
 }  // namespace n002c1200
 
 // ---- 002c1320 from src/anon/batch_w265.cpp
 namespace n002c1320 {
-extern u8 D_00361aa0[] asm("D_00361aa0");
+extern u8 dk_wm_total_info_vtable[] asm("dk_wm_total_info_vtable");
 extern u8* D_00361a90 asm("D_00361a90");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
-extern void* D_00347f80 asm("D_00347f80");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
+extern void* dk_obj2d_heap asm("dk_obj2d_heap");
 void func_00170950(u32) asm("func_00170950");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
@@ -143,7 +143,7 @@ typedef void (*VF265)(u8*);
 typedef void (*VF265b)(u8*, u8*);
 void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) asm("dk__WM_TOTAL_INFO__dtor_delete");
 void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) {
-    p->vt = D_00361aa0;
+    p->vt = dk_wm_total_info_vtable;
     func_00170950(p->obj2d.cache_buf);
     D_00361a90 = (D_00361a90 == (u8*)p) ? 0 : D_00361a90;
     if (p->digits2 != 0) {
@@ -157,9 +157,9 @@ void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) {
     }
     {
         WmTiSeqObj* m = &p->seq_720;
-        m->vt = D_00347e60;
+        m->vt = dk_sprite_vtable;
         func_00239870(p->seq_720.seq);
-        m->vt = D_00347f98;
+        m->vt = dk_obj2d_vtable;
         if (p->digits != 0) {
         top2:
             if (p->digits == m) goto out2;
@@ -169,16 +169,16 @@ void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) {
         out2:;
         }
     }
-    p->seq_c0.vt = D_00347e60;
+    p->seq_c0.vt = dk_sprite_vtable;
     func_00239870(p->seq_c0.seq);
-    p->seq_c0.vt = D_00347f98;
-    p->obj2d.vt = D_0035eb98;
+    p->seq_c0.vt = dk_obj2d_vtable;
+    p->obj2d.vt = tz_layout_vtable;
     YI__LAYOUT__dtor(p->obj2d.layout);
     YI__IMAGE_FREEZE__dtor(p->obj2d.image_freeze);
-    p->obj2d.vt = D_00347f98;
-    *(void**)p = D_00347f98;
+    p->obj2d.vt = dk_obj2d_vtable;
+    *(void**)p = dk_obj2d_vtable;
     {
-        Allocator00347f80* o = ((Sys00347f80*)D_00347f80)->alloc;
+        Allocator00347f80* o = ((Sys00347f80*)dk_obj2d_heap)->alloc;
         o->vt->free(o, p);
     }
 }
@@ -302,14 +302,14 @@ void func_002c16e8(WmTotalInfo* self) {
 // ---- 002c1750 from src/anon/tiny_auto80_queue.cpp
 namespace n002c1750 {
 extern u32 func_00361a90 asm("func_00361a90");
-extern Sys00347f80* D_00347f80 asm("D_00347f80");
+extern Sys00347f80* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(...) asm("dk__WM_TOTAL_INFO__WM_TOTAL_INFO");
 void dk__WM_TOTAL_INFO__start() asm("_Z24dk__WM_TOTAL_INFO__startv");
 void dk__WM_TOTAL_INFO__start() {
     if (func_00361a90 != 0) {
         return;
     }
-    Allocator00347f80* a0 = D_00347f80->alloc;
+    Allocator00347f80* a0 = dk_obj2d_heap->alloc;
     u32 v0 = ((u32(*)(Allocator00347f80*, u32, u32))a0->vt->fn_0)(a0, sizeof(WmTotalInfo), 0);
     dk__WM_TOTAL_INFO__WM_TOTAL_INFO(v0);
 }

@@ -271,12 +271,12 @@ drawShipoly:
 .L001f1d3c:
 	jal	gif_dma_wait
 	nop
-	lui	$15,%hi(D_01d9ea9c)
-	lw	$14,%lo(D_01d9ea9c)($15)
+	lui	$15,%hi(ppp_stop)
+	lw	$14,%lo(ppp_stop)($15)
 	bnez	$14,.L001f1e78
 	ld	$16,176($29)
-	lui	$14,%hi(D_01d9e6e0)
-	lw	$13,%lo(D_01d9e6e0)($14)
+	lui	$14,%hi(ppp_part_mng)
+	lw	$13,%lo(ppp_part_mng)($14)
 	li	$14,255
 	ld	$15,168($13)
 	dsll32	$14,$14,0x0
@@ -531,9 +531,9 @@ drawShipoly:
 	vmaddx.wxyz	$vf9,$vf5,vf8x
 	sqc2	$vf9,0($20)
 	lui	$11,%hi(D_00370158)
-	lui	$15,%hi(D_01d9e8c0)
+	lui	$15,%hi(ppp_proj_matrix)
 	addiu	$11,$11,%lo(D_00370158)
-	addiu	$18,$15,%lo(D_01d9e8c0)
+	addiu	$18,$15,%lo(ppp_proj_matrix)
 	lwc1	$f24,0($11)
 	move	$4,$20
 	addiu	$5,$29,64

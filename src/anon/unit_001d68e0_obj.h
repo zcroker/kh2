@@ -28,7 +28,7 @@ struct YsIndication {
     u8 counter;                // 0xaf8 frames until func_001d6ab0
 };
 
-// YS::SUMMON_TABLE entry (64 bytes) and table (D_01d5ba98).
+// YS::SUMMON_TABLE entry (64 bytes) and table (sys_sumn).
 struct YsSummonEnt {
     u16 id;                    // 0x0 compared with the requested id
     u16 field_2;               // 0x2 passed to func_001a3570
@@ -47,7 +47,7 @@ struct YsSummonLevelEnt {
     s32 exp;                   // 0x4 experience needed for this level
 };
 
-// Save data at D_0032e020 (only the fields used here).
+// Save data at saveram_battle (only the fields used here).
 struct YsSaveData {
     u8 pad_0x0[0x1036];
     u8 summon_level;           // 0x1036 raised on summon level up

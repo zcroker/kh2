@@ -20,12 +20,12 @@ typedef struct { s32 w0; u8 pad4[4]; f32 f8; u8 pad12[4]; s32 r, g, b, a; u8 pad
 typedef struct { u8 pad0[168]; u64 flags; } Cur205d60;
 extern Pt205d60* D_00354680;
 extern s32 D_00354684;
-extern Res205d60* D_01d9e6e4;
-extern Ovr205d60* D_01d9e6e8;
-extern Cur205d60* D_01d9e6e0;
-extern s32 D_01d9ea9c;
+extern Res205d60* ppp_data_header;
+extern Ovr205d60* ppp_cur_pobj;
+extern Cur205d60* ppp_part_mng;
+extern s32 ppp_stop;
 extern M205d60 D_01d9e730;
-extern M205d60 D_01d9e8c0;
+extern M205d60 ppp_proj_matrix;
 void vif1_kick_preset_list(s32);
 Pk205d60* ppp_spr_buffer_a(void);
 Pk205d60* ppp_spr_buffer_b(void);
@@ -82,7 +82,7 @@ void pppRyjMegaBirthPrizeDraw(void* unused, Emit205d60* e)
         if (ents[idx].set == 0xffff) continue;
         en = &ents[idx];
         pk = ppp_spr_buffer_flip();
-        se = (ShapeEnt205d60*)((u8*)D_01d9e6e4->shapes + en->set * 8);
+        se = (ShapeEnt205d60*)((u8*)ppp_data_header->shapes + en->set * 8);
         mm = &m[idx];
         pk->r = en->r;
         pk->g = en->g;
@@ -120,14 +120,14 @@ void pppRyjMegaBirthPrizeDraw(void* unused, Emit205d60* e)
                      "vmulax.wxyz ACC, $vf9, $vf3x\n\tvmadday.wxyz ACC, $vf10, $vf3y\n\tvmaddaz.wxyz ACC, $vf11, $vf3z\n\tvmaddw.wxyz $vf3, $vf12, $vf3w\n\t"
                      "vmulax.wxyz ACC, $vf9, $vf4x\n\tvmadday.wxyz ACC, $vf10, $vf4y\n\tvmaddaz.wxyz ACC, $vf11, $vf4z\n\tvmaddw.wxyz $vf4, $vf12, $vf4w\n\t"
                      "sqc2 $vf1, 0(%5)\n\tsqc2 $vf2, 16(%5)\n\tsqc2 $vf3, 32(%5)\n\tsqc2 $vf4, 48(%5)"
-                     : : "r"(&pos), "r"(mm), "r"(&D_01d9e730), "r"(&D_01d9e8c0), "r"(&sc), "r"(&D_01d9e6e8->m80) : "$1");
-        pk->m[0] = D_01d9e6e8->m80.r[0];
-        pk->m[1] = D_01d9e6e8->m80.r[1];
-        pk->m[2] = D_01d9e6e8->m80.r[2];
-        pk->m[3] = D_01d9e6e8->m80.r[3];
+                     : : "r"(&pos), "r"(mm), "r"(&D_01d9e730), "r"(&ppp_proj_matrix), "r"(&sc), "r"(&ppp_cur_pobj->m80) : "$1");
+        pk->m[0] = ppp_cur_pobj->m80.r[0];
+        pk->m[1] = ppp_cur_pobj->m80.r[1];
+        pk->m[2] = ppp_cur_pobj->m80.r[2];
+        pk->m[3] = ppp_cur_pobj->m80.r[3];
         shape_build_sprite_packet(data, pk);
         pk->w0 = 10;
-        if (D_01d9ea9c == 0 && (D_01d9e6e0->flags & 0xff0000ff00ULL) == 0) {
+        if (ppp_stop == 0 && (ppp_part_mng->flags & 0xff0000ff00ULL) == 0) {
             u8 o = p->frame;
             p->frame = o + 1;
             if (p->frame >= sh->count) {

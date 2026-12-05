@@ -12,7 +12,7 @@ typedef struct { CmdHandler func; void *data; int x8; } SysCmd;
 typedef struct { unsigned int pktbuf; void *cmdbuf; void *iopbuf; SysCmd *sys; int nsys; SysCmd *usr; int nusr; int *sregs; } CmdData;
 typedef struct { unsigned int size; unsigned int dest; int cid; unsigned int opt; int a; int b; } CmdPkt;
 extern CmdData D_01e357d8;
-extern int D_01e35980[];
+extern int sce_sif_sreg[];
 
 /* ---- 0x3081d0 (gap) */
 void func_003081d0(CmdPkt *pkt, CmdData *c)
@@ -29,13 +29,13 @@ void func_003081f0(CmdPkt *pkt, CmdData *c)
 /* ---- 0x308200 */
 int sceSifGetSreg(int i)
 {
-    return D_01e35980[i];
+    return sce_sif_sreg[i];
 }
 
 /* ---- 0x308218 (gap) */
 int func_00308218(int i, int v)
 {
-    return D_01e35980[i] = v;
+    return sce_sif_sreg[i] = v;
 }
 
 /* ---- 0x308238 (gap) */
@@ -128,13 +128,13 @@ void sceSifInitCmd(void)
     D_01e357d8.nsys = 32;
     D_01e357d8.usr = 0;
     D_01e357d8.nusr = 0;
-    D_01e357d8.sregs = D_01e35980;
+    D_01e357d8.sregs = sce_sif_sreg;
     for (i = 0; i < 32; i++) {
         D_01e35800[i].func = 0;
         D_01e35800[i].data = 0;
     }
     for (i = 0; i < 32; i++)
-        D_01e35980[i] = 0;
+        sce_sif_sreg[i] = 0;
     D_01e35800[0].func = (CmdHandler)func_003081f0;
     D_01e35800[0].data = &D_01e357d8;
     D_01e35800[1].func = (CmdHandler)func_003081d0;

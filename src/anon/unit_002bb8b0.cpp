@@ -207,8 +207,8 @@ s32 se3d_node_calc(u8* o) {
 // 002bbda0 (from src/anon/batch_w23.cpp)
 namespace n002bbda0 {
 struct L2b { u8 pad[20]; s32 key; u8 pad2[4]; L2b* next; };
-extern L2b* D_01e2aa80 asm("D_01e2aa80");
-static inline L2b* list2b_next(L2b* n) { if (!n) return D_01e2aa80; return n->next; }
+extern L2b* sound_node_list asm("sound_node_list");
+static inline L2b* list2b_next(L2b* n) { if (!n) return sound_node_list; return n->next; }
 L2b* se3d_find_node(s32 key) asm("se3d_find_node");
 L2b* se3d_find_node(s32 key) {
     L2b* n = 0;
@@ -224,7 +224,7 @@ namespace n002bbde0 {
 struct SeList2363 { s32 head; s32 tail; };
 extern s32 D_003616f4 asm("D_003616f4");
 extern s32 D_003616e8 asm("D_003616e8");
-extern SeList2363 D_01e2aa80 asm("D_01e2aa80");
+extern SeList2363 sound_node_list asm("sound_node_list");
 extern SeList2363 D_01e2aa88 asm("D_01e2aa88");
 void se3d_set_distance_scale(s32) asm("se3d_set_distance_scale");
 void se3d_enable_w2363() asm("_ZN5SOUND10SE3DEnableEv");
@@ -234,7 +234,7 @@ void SE3D__init()
     D_003616f4 = 0;
     D_003616e8 = 1;
     se3d_set_distance_scale(100);
-    SeList2363* a = &D_01e2aa80;
+    SeList2363* a = &sound_node_list;
     SeList2363* b = &D_01e2aa88;
     a->tail = 0;
     b->tail = 0;
@@ -251,9 +251,9 @@ void exit() {}
 // 002bbe38 (from src/anon/batch_w1736_nsa.cpp)
 namespace n002bbe38 {
 struct w1736_Node { u8 p0[0x1c]; w1736_Node* next; u8 p1[4]; u32 flags; u8 p2[9]; u8 type; };
-extern w1736_Node* D_01e2aa80 asm("D_01e2aa80");
+extern w1736_Node* sound_node_list asm("sound_node_list");
 static inline w1736_Node* w1736_next(w1736_Node* p) {
-    if (!p) return D_01e2aa80;
+    if (!p) return sound_node_list;
     return p->next;
 }
 void SOUND__muteBgSeOn(void) asm("SOUND__muteBgSeOn");
@@ -267,9 +267,9 @@ void SOUND__muteBgSeOn(void) {
 
 // 002bbe80 (from src/anon/batch_w31.cpp)
 namespace n002bbe80 {
-extern u32 D_01e2aa80 asm("D_01e2aa80");
+extern u32 sound_node_list asm("sound_node_list");
 static inline u8* nextNode(u8* n) {
-    if (!n) return (u8*)D_01e2aa80;
+    if (!n) return (u8*)sound_node_list;
     return *(u8**)(n + 28);
 }
 void SOUND__muteBgSeOff(void) asm("SOUND__muteBgSeOff");
@@ -284,9 +284,9 @@ void SOUND__muteBgSeOff(void) {
 // 002bbed0 (from src/anon/batch_w1736_nsa.cpp)
 namespace n002bbed0 {
 struct w1736_Node { u8 p0[0x1c]; w1736_Node* next; u8 p1[4]; u32 flags; u8 p2[9]; u8 type; };
-extern w1736_Node* D_01e2aa80 asm("D_01e2aa80");
+extern w1736_Node* sound_node_list asm("sound_node_list");
 static inline w1736_Node* w1736_next(w1736_Node* p) {
-    if (!p) return D_01e2aa80;
+    if (!p) return sound_node_list;
     return p->next;
 }
 void SOUND__silentBgSeOn(void) asm("SOUND__silentBgSeOn");
@@ -301,9 +301,9 @@ void SOUND__silentBgSeOn(void) {
 // 002bbf18 (from src/anon/batch_w1746_nsa.cpp)
 namespace n002bbf18 {
 struct W1746Node { u8 pad[28]; W1746Node* next; u32 pad2; u32 flags; u8 pad3[9]; u8 type; };
-extern W1746Node* D_01e2aa80 asm("D_01e2aa80");
+extern W1746Node* sound_node_list asm("sound_node_list");
 static inline W1746Node* w1746_next(W1746Node* p) {
-    if (!p) return D_01e2aa80;
+    if (!p) return sound_node_list;
     return p->next;
 }
 void SOUND__silentBgSeOff(void) asm("SOUND__silentBgSeOff");
@@ -334,12 +334,12 @@ namespace n002bbf98 {
 struct LNode { u8 pad[0x1c]; LNode* next; LNode* next2; u8 pad24[0xc]; u8 state; u8 pad31[0xf]; };
 struct LList { LNode* head; LNode* tail; };
 struct LPool { LNode nodes[64]; s32 free[64]; s32 count; };
-extern LList D_01e2aa80 asm("D_01e2aa80");
+extern LList sound_node_list asm("sound_node_list");
 extern LList D_01e2aa88 asm("D_01e2aa88");
 extern LPool D_01e2aa90 asm("D_01e2aa90");
 extern s32 D_003616f4 asm("D_003616f4");
 void se3d_node_calc(LNode*) asm("se3d_node_calc");
-static inline LNode* nextA(LNode* n) { return !n ? D_01e2aa80.head : n->next; }
+static inline LNode* nextA(LNode* n) { return !n ? sound_node_list.head : n->next; }
 static inline LNode* nextB(LNode* n) { return !n ? D_01e2aa88.head : n->next2; }
 void SOUND__calcSe3D(void) asm("SOUND__calcSe3D");
 void SOUND__calcSe3D(void) {
@@ -359,11 +359,11 @@ void SOUND__calcSe3D(void) {
         }
     }
     while ((n = nextB(n)) != 0) {
-        LNode* p = D_01e2aa80.head;
+        LNode* p = sound_node_list.head;
         LNode* prev;
         if (n == p) {
             prev = 0;
-            D_01e2aa80.head = n->next;
+            sound_node_list.head = n->next;
         } else {
             prev = p;
             LNode* h = p->next;
@@ -372,7 +372,7 @@ void SOUND__calcSe3D(void) {
             while (p != n) { p = c->next; prev = c; c = p; }
             prev->next = n->next;
         }
-        if (n == D_01e2aa80.tail) D_01e2aa80.tail = prev;
+        if (n == sound_node_list.tail) sound_node_list.tail = prev;
         n->next = 0;
         D_01e2aa90.free[D_01e2aa90.count++] = n - D_01e2aa90.nodes;
     }
@@ -385,7 +385,7 @@ void SOUND__calcSe3D(void) {
 
 // 002bc0f0 (from src/anon/batch_w8004.cpp)
 namespace n002bc0f0 {
-extern u8 D_003616f0 asm("D_003616f0");
+extern u8 se3d_disabled asm("se3d_disabled");
 extern s32 D_003616f4 asm("D_003616f4");
 typedef struct Ent64 { u8 d[64]; } Ent64;
 typedef struct Pool { Ent64 e[64]; s32 idx[64]; s32 n; } Pool;
@@ -393,7 +393,7 @@ extern Pool D_01e2aa90 asm("D_01e2aa90");
 static inline Ent64* pop_w8004(Pool* p) { p->n--; return &p->e[p->idx[p->n]]; }
 Ent64* sound_alloc_se_node(void) asm("sound_alloc_se_node");
 Ent64* sound_alloc_se_node(void) {
-    if (D_003616f0 != 0 || D_01e2aa90.n == 0) return 0;
+    if (se3d_disabled != 0 || D_01e2aa90.n == 0) return 0;
     if (D_003616f4 >= 25) return 0;
     D_003616f4++;
     return pop_w8004(&D_01e2aa90);
@@ -573,9 +573,9 @@ u32 func_002bc458(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002bc470 (from src/anon/batch_wcx.cpp)
 namespace n002bc470 {
-extern u8* D_01e2aa80 asm("D_01e2aa80");
+extern u8* sound_node_list asm("sound_node_list");
 void se3d_node_destroy(u8*, s32) asm("se3d_node_destroy");
-static inline u8* NextZ(u8* n) { if (!n) return D_01e2aa80; return *(u8**)(n + 28); }
+static inline u8* NextZ(u8* n) { if (!n) return sound_node_list; return *(u8**)(n + 28); }
 void SOUND__destroySeBank(u32 id) asm("SOUND__destroySeBank");
 void SOUND__destroySeBank(u32 id)
 {
@@ -591,10 +591,10 @@ void SOUND__destroySeBank(u32 id)
 // 002bc518 (from src/anon/batch_w39.cpp)
 namespace n002bc518 {
 struct Node2bc { u8 pad[28]; Node2bc* next; u8 pad2[17]; u8 kind; };
-extern Node2bc* D_01e2aa80 asm("D_01e2aa80");
+extern Node2bc* sound_node_list asm("sound_node_list");
 void se3d_node_destroy(Node2bc*, int) asm("se3d_node_destroy");
 static inline Node2bc* next2bc(Node2bc* n) {
-    if (!n) return D_01e2aa80;
+    if (!n) return sound_node_list;
     return n->next;
 }
 void SOUND__destroyEventSe(void) asm("SOUND__destroyEventSe");
@@ -631,10 +631,10 @@ u32 SOUND__createIopVoice(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
 
 // 002bc608 (from src/anon/batch_w59.cpp)
 namespace n002bc608 {
-extern u8* D_01e2aa80 asm("D_01e2aa80");
+extern u8* sound_node_list asm("sound_node_list");
 void se3d_node_destroy(u8*, u32) asm("se3d_node_destroy");
 static inline u8* Next2bc(u8* o) {
-    if (!o) return D_01e2aa80;
+    if (!o) return sound_node_list;
     return *(u8**)(o + 28);
 }
 void SOUND__destroyIopVoiceBank(u32 key) asm("SOUND__destroyIopVoiceBank");
@@ -665,10 +665,10 @@ u32 func_002bc688(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002bc708 (from src/anon/batch_w60.cpp)
 namespace n002bc708 {
-extern u8* D_01e2aa80 asm("D_01e2aa80");
+extern u8* sound_node_list asm("sound_node_list");
 void se3d_node_destroy(void*, s32) asm("se3d_node_destroy");
 static inline u8* nextNode2bc(u8* n) {
-    if (!n) return D_01e2aa80;
+    if (!n) return sound_node_list;
     return *(u8**)(n + 28);
 }
 void SOUND__destroyVsbVoiceBank(s32 id) asm("SOUND__destroyVsbVoiceBank");
@@ -680,23 +680,23 @@ void SOUND__destroyVsbVoiceBank(s32 id) {
 }
 } // n002bc708
 
-extern u8 D_003616f0 asm("D_003616f0");
+extern u8 se3d_disabled asm("se3d_disabled");
 namespace SOUND {
 void SE3DDisable() {
-    *(u8*)&D_003616f0 = (u8)1u;
+    *(u8*)&se3d_disabled = (u8)1u;
 }
 
 void SE3DEnable() {
-    *(u8*)&D_003616f0 = (u8)0u;
+    *(u8*)&se3d_disabled = (u8)0u;
 
 }
 }  // namespace SOUND
 
 // 002bc7a8 (from src/anon/batch_w34.cpp)
 namespace n002bc7a8 {
-extern u8* D_01e2aa80 asm("D_01e2aa80");
+extern u8* sound_node_list asm("sound_node_list");
 static inline u8* nextNode(u8* p) {
-    if (p == 0) return D_01e2aa80;
+    if (p == 0) return sound_node_list;
     return *(u8**)(p + 28);
 }
 s32 SOUND__getLinkNum(u32 k) asm("SOUND__getLinkNum");
@@ -715,15 +715,15 @@ namespace n002bc7f0 {
 struct L2bc7f0 { s32 a; s32 b; };
 struct E2bc7f0 { u8 d[0x40]; ~E2bc7f0() {} };
 struct P2bc7f0 { E2bc7f0 e[64]; s32 idx[64]; s32 n; };
-extern L2bc7f0 D_01e2aa80 asm("D_01e2aa80");
+extern L2bc7f0 sound_node_list asm("sound_node_list");
 extern L2bc7f0 D_01e2aa88 asm("D_01e2aa88");
 extern P2bc7f0 D_01e2aa90 asm("D_01e2aa90");
 void zero_one_word_c(void*) asm("zero_one_word_c");
 void se_cpp_static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18se_cpp_static_initjjjj");
 void se_cpp_static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
     if (a1 == 0xffff && a0 == 1) {
-        D_01e2aa80.a = 0;
-        D_01e2aa80.b = 0;
+        sound_node_list.a = 0;
+        sound_node_list.b = 0;
     }
     if (a1 == 0xffff && a0 == 1) {
         D_01e2aa88.a = 0;

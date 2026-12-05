@@ -101,9 +101,9 @@ struct Param {
     s32 f44;        /* 44 */
     u8 pad48[0x18];
 };
-extern Tbl* D_01d9e6e4 asm("D_01d9e6e4");
-extern Ctx* D_01d9e6e8 asm("D_01d9e6e8");
-extern u8 D_01d9e840[] asm("D_01d9e840");
+extern Tbl* ppp_data_header asm("ppp_data_header");
+extern Ctx* ppp_cur_pobj asm("ppp_cur_pobj");
+extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
@@ -121,7 +121,7 @@ void ppp_draw_model_with_flags(s32 idx, u16* col, s32 z, s32 x, s32 y, u8 fl, s3
     u8 buf[0x40];
     Param p;
     if (idx == 0xffff) return;
-    e = &D_01d9e6e4->ents[idx];
+    e = &ppp_data_header->ents[idx];
     d = e->data;
     p.flags = 0;
     if (fl & 2) {
@@ -137,14 +137,14 @@ void ppp_draw_model_with_flags(s32 idx, u16* col, s32 z, s32 x, s32 y, u8 fl, s3
     if (fl & 0x10) {
         p.flags |= 0x2000;
         p.p30 = buf;
-        sceVu0MulMatrix(buf, D_01d9e840, D_01d9e6e8->a);
+        sceVu0MulMatrix(buf, ppp_view_matrix, ppp_cur_pobj->a);
     }
     p.f44 = (fl & 0x20) ? extra : 0;
     /* These two go through casts: as field stores gcc lets the global loads below move above them. */
     *(u16*)((u8*)&p + 8) = ((u16*)d)[0x16 / 2];
     *(s32*)((u8*)&p + 0x1c) = 0;
-    p.f38 = D_01d9e6e8->f90;
-    p.f3c = D_01d9e6e8->f94;
+    p.f38 = ppp_cur_pobj->f90;
+    p.f3c = ppp_cur_pobj->f94;
     p.h0e = z;
     p.p04 = D_01d9eac0;
     p.x = x << 16;
@@ -153,10 +153,10 @@ void ppp_draw_model_with_flags(s32 idx, u16* col, s32 z, s32 x, s32 y, u8 fl, s3
     p.c[1] = col[1] >> 7;
     p.c[2] = col[2] >> 7;
     p.c[3] = col[3] >> 7;
-    p.p20 = D_01d9e6e8->b;
+    p.p20 = ppp_cur_pobj->b;
     p.p24 = D_01d9e9c0;
     p.p28 = D_01d9e980;
-    p.p2c = D_01d9e6e8->a;
+    p.p2c = ppp_cur_pobj->a;
     p.prev = D_01d9eaa4;
     p.h0c = 0;
     p.f40 = 0;
@@ -487,14 +487,14 @@ struct PrtReq { s32 type; s32 w4; f32 f8; s32 w12; s32 rgba[4]; u8 pad32[16]; u1
 // Shadow/marker entry: position; w is either 1.0f or 4 control bytes
 // (alpha, frame, angle, scale).
 struct PrtEnt { f32 pos[3]; f32 w; } __attribute__((aligned(16)));
-extern PrtWork* D_01d9e6e8 asm("D_01d9e6e8");
-extern PrtBank* D_01d9e6e4 asm("D_01d9e6e4");
-extern PrtState* D_01d9e6e0 asm("D_01d9e6e0");
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
+extern PrtWork* ppp_cur_pobj asm("ppp_cur_pobj");
+extern PrtBank* ppp_data_header asm("ppp_data_header");
+extern PrtState* ppp_part_mng asm("ppp_part_mng");
+extern s32 ppp_stop asm("ppp_stop");
 extern FMTX D_01d9e730 asm("D_01d9e730");
-extern FMTX D_01d9e8c0 asm("D_01d9e8c0");
+extern FMTX ppp_proj_matrix asm("ppp_proj_matrix");
 extern PrtMtx D_01d9ea40 asm("D_01d9ea40");
-extern f32 D_00359a20[] asm("D_00359a20");
+extern f32 ppp_sin_table[] asm("ppp_sin_table");
 extern PrtEnt* D_00354680 asm("D_00354680");
 extern s32 D_00354684 asm("D_00354684");
 void vif1_kick_preset_list(s32) asm("vif1_kick_preset_list");
@@ -549,15 +549,15 @@ void megabirth_user_ctrl_draw_shapes(u32 idx, u8* rgba, u8 mode) {
                          "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
                          : : "r"(&m), "r"(&D_01d9ea40) : "$8", "$9", "$10", "$11", "memory");
         } else {
-            f32 s = D_00359a20[ang >> 4];
-            f32 c = D_00359a20[((ang + 0x4000) >> 4) & 0xfff];
+            f32 s = ppp_sin_table[ang >> 4];
+            f32 c = ppp_sin_table[((ang + 0x4000) >> 4) & 0xfff];
             m.m[0][0] = c; m.m[1][0] = -s; m.m[2][0] = 0.0f; m.m[3][0] = 0.0f;
             m.m[0][1] = s; m.m[1][1] = c; m.m[2][1] = 0.0f; m.m[3][1] = 0.0f;
             m.m[0][2] = 0.0f; m.m[1][2] = 0.0f; m.m[2][2] = 1.0f; m.m[3][2] = 0.0f;
             m.m[0][3] = 0.0f; m.m[1][3] = 0.0f; m.m[2][3] = 0.0f; m.m[3][3] = 1.0f;
         }
         u32 ofs = idx * 8;
-        PrtAnim* anim = ((PrtAnimRef*)((u8*)D_01d9e6e4->anims + ofs))->anim;
+        PrtAnim* anim = ((PrtAnimRef*)((u8*)ppp_data_header->anims + ofs))->anim;
         PrtFrame* fr = &anim->frames[frame];
         u8* data = (u8*)anim + fr->dataOfs;
         // VU0: scale the rotation, local = A * pos, view = B * [rot | local]
@@ -573,17 +573,17 @@ void megabirth_user_ctrl_draw_shapes(u32 idx, u8* rgba, u8 mode) {
             "vmulax.wxyz ACC, $vf13, $vf3x\n\tvmadday.wxyz ACC, $vf14, $vf3y\n\tvmaddaz.wxyz ACC, $vf15, $vf3z\n\tvmaddw.wxyz $vf3, $vf16, $vf3w\n\t"
             "vmulax.wxyz ACC, $vf13, $vf4x\n\tvmadday.wxyz ACC, $vf14, $vf4y\n\tvmaddaz.wxyz ACC, $vf15, $vf4z\n\tvmaddw.wxyz $vf4, $vf16, $vf4w\n\t"
             "sqc2 $vf1, 0(%5)\n\tsqc2 $vf2, 16(%5)\n\tsqc2 $vf3, 32(%5)\n\tsqc2 $vf4, 48(%5)"
-            : : "r"(&m), "r"(sc), "r"(&D_00354680[i]), "r"(D_01d9e730), "r"(D_01d9e8c0), "r"(D_01d9e6e8->view) : "memory");
+            : : "r"(&m), "r"(sc), "r"(&D_00354680[i]), "r"(D_01d9e730), "r"(ppp_proj_matrix), "r"(ppp_cur_pobj->view) : "memory");
         // An empty one-trip loop: the original has a basic-block boundary here
         // (the view-pointer lui after the VU0 block is not shared with the copies).
         for (s32 k = 0; k < 1; k++) ;
-        r->mtx[0] = D_01d9e6e8->view[0];
-        r->mtx[1] = D_01d9e6e8->view[1];
-        r->mtx[2] = D_01d9e6e8->view[2];
-        r->mtx[3] = D_01d9e6e8->view[3];
+        r->mtx[0] = ppp_cur_pobj->view[0];
+        r->mtx[1] = ppp_cur_pobj->view[1];
+        r->mtx[2] = ppp_cur_pobj->view[2];
+        r->mtx[3] = ppp_cur_pobj->view[3];
         shape_build_sprite_packet(data, r);
         r->type = 10;
-        if (ctl && D_01d9ea9c == 0 && (D_01d9e6e0->flags & 0xff0000ff00ULL) == 0) {
+        if (ctl && ppp_stop == 0 && (ppp_part_mng->flags & 0xff0000ff00ULL) == 0) {
             if (++ctl[1] >= anim->count) {
                 if (fr->flags & 0x80) {
                     ctl[1] = 0;
@@ -609,12 +609,12 @@ struct PrtAnimRef { PrtAnim* anim; s32 x4; };
 struct PrtBank { u8 pad0[0x14]; PrtAnimRef* anims; };
 // Draw request (scratchpad packet header).
 struct PrtReq { s32 type; s32 w4; f32 f8; s32 w12; s32 rgba[4]; u8 pad32[16]; u128 mtx[4]; };
-extern PrtWork* D_01d9e6e8 asm("D_01d9e6e8");
-extern PrtBank* D_01d9e6e4 asm("D_01d9e6e4");
-extern PrtState* D_01d9e6e0 asm("D_01d9e6e0");
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
+extern PrtWork* ppp_cur_pobj asm("ppp_cur_pobj");
+extern PrtBank* ppp_data_header asm("ppp_data_header");
+extern PrtState* ppp_part_mng asm("ppp_part_mng");
+extern s32 ppp_stop asm("ppp_stop");
 extern FMTX D_01d9e730 asm("D_01d9e730");
-extern FMTX D_01d9e8c0 asm("D_01d9e8c0");
+extern FMTX ppp_proj_matrix asm("ppp_proj_matrix");
 struct PrtEnt64 { u8 pad0[48]; f32 pos[3]; f32 w; } __attribute__((aligned(16)));
 extern PrtEnt64* D_00354688 asm("D_00354688");
 extern s32 D_0035468c asm("D_0035468c");
@@ -658,7 +658,7 @@ void megabirth_user_ctrl2_draw_shapes(u32 idx, u8* rgba, u8 mode) {
         }
         u32 ofs = idx * 8;
         u32 eo = (u32)&D_00354688[i];
-        { register u8* ab asm("$14") = (u8*)D_01d9e6e4->anims + ofs; av = (u32)((PrtAnimRef*)ab)->anim; }
+        { register u8* ab asm("$14") = (u8*)ppp_data_header->anims + ofs; av = (u32)((PrtAnimRef*)ab)->anim; }
 #define anim ((PrtAnim*)av)
         fv = (u32)&anim->frames[fv];
         u8* data = (u8*)anim + ((PrtFrame*)fv)->dataOfs;
@@ -675,16 +675,16 @@ void megabirth_user_ctrl2_draw_shapes(u32 idx, u8* rgba, u8 mode) {
             "vmulax.wxyz ACC, $vf13, $vf3x\n\tvmadday.wxyz ACC, $vf14, $vf3y\n\tvmaddaz.wxyz ACC, $vf15, $vf3z\n\tvmaddw.wxyz $vf3, $vf16, $vf3w\n\t"
             "vmulax.wxyz ACC, $vf13, $vf4x\n\tvmadday.wxyz ACC, $vf14, $vf4y\n\tvmaddaz.wxyz ACC, $vf15, $vf4z\n\tvmaddw.wxyz $vf4, $vf16, $vf4w\n\t"
             "sqc2 $vf1, 0(%4)\n\tsqc2 $vf2, 16(%4)\n\tsqc2 $vf3, 32(%4)\n\tsqc2 $vf4, 48(%4)"
-            : : "r"(D_01d9e730), "r"(sc), "r"(eo), "r"(D_01d9e8c0), "r"(D_01d9e6e8->view) : "memory");
+            : : "r"(D_01d9e730), "r"(sc), "r"(eo), "r"(ppp_proj_matrix), "r"(ppp_cur_pobj->view) : "memory");
         for (s32 k = 0; k < 1; k++) ;
-        r->mtx[0] = D_01d9e6e8->view[0];
-        r->mtx[1] = D_01d9e6e8->view[1];
-        r->mtx[2] = D_01d9e6e8->view[2];
-        r->mtx[3] = D_01d9e6e8->view[3];
+        r->mtx[0] = ppp_cur_pobj->view[0];
+        r->mtx[1] = ppp_cur_pobj->view[1];
+        r->mtx[2] = ppp_cur_pobj->view[2];
+        r->mtx[3] = ppp_cur_pobj->view[3];
         shape_build_sprite_packet(data, r);
         asm("" :: "r"(ctl)); // extra use of ctl: it takes s1 like the original
         r->type = 10;
-        if (ctl && D_01d9ea9c == 0 && (D_01d9e6e0->flags & 0xff0000ff00ULL) == 0) {
+        if (ctl && ppp_stop == 0 && (ppp_part_mng->flags & 0xff0000ff00ULL) == 0) {
             if (++ctl[1] >= anim->count) {
                 if (((PrtFrame*)fv)->flags & 0x80) {
                     ctl[1] = 0;
@@ -713,12 +713,12 @@ struct PrtAnimRef { PrtAnim* anim; s32 x4; };
 struct PrtBank { u8 pad0[0x14]; PrtAnimRef* anims; };
 // Draw request (scratchpad packet header).
 struct PrtReq { s32 type; s32 w4; f32 f8; s32 w12; s32 rgba[4]; u8 pad32[16]; u128 mtx[4]; };
-extern PrtWork* D_01d9e6e8 asm("D_01d9e6e8");
-extern PrtBank* D_01d9e6e4 asm("D_01d9e6e4");
-extern PrtState* D_01d9e6e0 asm("D_01d9e6e0");
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
+extern PrtWork* ppp_cur_pobj asm("ppp_cur_pobj");
+extern PrtBank* ppp_data_header asm("ppp_data_header");
+extern PrtState* ppp_part_mng asm("ppp_part_mng");
+extern s32 ppp_stop asm("ppp_stop");
 extern FMTX D_01d9e730 asm("D_01d9e730");
-extern FMTX D_01d9e8c0 asm("D_01d9e8c0");
+extern FMTX ppp_proj_matrix asm("ppp_proj_matrix");
 extern PrtMtx* D_00354688 asm("D_00354688");
 extern s32 D_0035468c asm("D_0035468c");
 void vif1_kick_preset_list(s32) asm("vif1_kick_preset_list");
@@ -761,7 +761,7 @@ u8* ctl = 0; f32 sc = 1.0f; f32 off = -(n * 0.5f * step); u32 frame = 0;
                 sc *= scale * 0.1f;
             }
             u32 ofs = idx * 8;
-            anim = ((PrtAnimRef*)((u8*)D_01d9e6e4->anims + ofs))->anim;
+            anim = ((PrtAnimRef*)((u8*)ppp_data_header->anims + ofs))->anim;
             fr = &anim->frames[frame];
             u8* data = (u8*)anim + fr->dataOfs;
             asm volatile(
@@ -778,16 +778,16 @@ u8* ctl = 0; f32 sc = 1.0f; f32 off = -(n * 0.5f * step); u32 frame = 0;
             "vmulax.wxyz ACC, $vf13, $vf3x\n\tvmadday.wxyz ACC, $vf14, $vf3y\n\tvmaddaz.wxyz ACC, $vf15, $vf3z\n\tvmaddw.wxyz $vf3, $vf16, $vf3w\n\t"
             "vmulax.wxyz ACC, $vf13, $vf4x\n\tvmadday.wxyz ACC, $vf14, $vf4y\n\tvmaddaz.wxyz ACC, $vf15, $vf4z\n\tvmaddw.wxyz $vf4, $vf16, $vf4w\n\t"
             "sqc2 $vf1, 0(%5)\n\tsqc2 $vf2, 16(%5)\n\tsqc2 $vf3, 32(%5)\n\tsqc2 $vf4, 48(%5)"
-            : : "r"(sc), "r"(&D_00354688[i]), "r"(off), "r"(D_01d9e730), "r"(D_01d9e8c0), "r"(D_01d9e6e8->view) );
-            r->mtx[0] = D_01d9e6e8->view[0];
-            r->mtx[1] = D_01d9e6e8->view[1];
-            r->mtx[2] = D_01d9e6e8->view[2];
-            r->mtx[3] = D_01d9e6e8->view[3];
+            : : "r"(sc), "r"(&D_00354688[i]), "r"(off), "r"(D_01d9e730), "r"(ppp_proj_matrix), "r"(ppp_cur_pobj->view) );
+            r->mtx[0] = ppp_cur_pobj->view[0];
+            r->mtx[1] = ppp_cur_pobj->view[1];
+            r->mtx[2] = ppp_cur_pobj->view[2];
+            r->mtx[3] = ppp_cur_pobj->view[3];
             off += step;
             shape_build_sprite_packet(data, r);
             r->type = 10;
         }
-        if (ctl && D_01d9ea9c == 0 && (D_01d9e6e0->flags & 0xff0000ff00ULL) == 0) {
+        if (ctl && ppp_stop == 0 && (ppp_part_mng->flags & 0xff0000ff00ULL) == 0) {
             if (++ctl[1] >= anim->count) {
                 if (fr->flags & 0x80) {
                     ctl[1] = 0;
@@ -814,8 +814,8 @@ struct Slot224358 { u8 pad[28]; Hdr224358* h; s32 w32; };
 struct Sys224358 { u8 pad[16]; Slot224358* slots; };
 struct Sys2224358 { u8 pad[16]; u8 a16[64]; u8 a80[64]; s32 w144; s32 w148; };
 struct Mtx224358 { f32 m[15]; f32 w; } __attribute__((aligned(16)));
-extern Sys224358* D_01d9e6e4 asm("D_01d9e6e4");
-extern Sys2224358* D_01d9e6e8 asm("D_01d9e6e8");
+extern Sys224358* ppp_data_header asm("ppp_data_header");
+extern Sys2224358* ppp_cur_pobj asm("ppp_cur_pobj");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern Mtx224358 D_01d9ea00 asm("D_01d9ea00");
@@ -827,9 +827,9 @@ void megabirth_user_ctrl2_draw_models(u32 idx, u8* rgba, u8 b2, u8 b3) asm("mega
 void megabirth_user_ctrl2_draw_models(u32 idx, u8* rgba, u8 b2, u8 b3) {
     Prm224358 prm;
     if (idx == 0xffff) return;
-    Sys224358* sys = D_01d9e6e4; Slot224358* s = &sys->slots[idx];
+    Sys224358* sys = ppp_data_header; Slot224358* s = &sys->slots[idx];
     Hdr224358* h = s->h; asm("" : "=r"(h) : "0"(h), "r"(sys));
-    Sys2224358* g = D_01d9e6e8;
+    Sys2224358* g = ppp_cur_pobj;
     prm.w68 = 0;
     prm.p44 = 0;
     prm.p40 = 0;
@@ -873,7 +873,7 @@ void megabirth_user_ctrl2_draw_models(u32 idx, u8* rgba, u8 b2, u8 b3) {
                      "vmulax.wxyz ACC, $vf5, $vf3x\n\tvmadday.wxyz ACC, $vf6, $vf3y\n\tvmaddaz.wxyz ACC, $vf7, $vf3z\n\tvmaddw.wxyz $vf3, $vf8, $vf3w\n\t"
                      "vmulax.wxyz ACC, $vf5, $vf4x\n\tvmadday.wxyz ACC, $vf6, $vf4y\n\tvmaddaz.wxyz ACC, $vf7, $vf4z\n\tvmaddw.wxyz $vf4, $vf8, $vf4w\n\t"
                      "sqc2 $vf1, 0(%2)\n\tsqc2 $vf2, 16(%2)\n\tsqc2 $vf3, 32(%2)\n\tsqc2 $vf4, 48(%2)"
-                     : : "r"(e), "r"(&D_01d9ea00), "r"(D_01d9e6e8->a80), "r"(sc) : "memory");
+                     : : "r"(e), "r"(&D_01d9ea00), "r"(ppp_cur_pobj->a80), "r"(sc) : "memory");
         prm.w52 = D_01d9eaa4;
         D_01d9eaa4 = ppp_model_make_packet(h, &prm, s->w32);
     }

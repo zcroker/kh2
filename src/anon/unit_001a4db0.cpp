@@ -130,14 +130,14 @@ s32 YS__PRIZE__CanGet(u8* o, Vq_w96* p, f32 r, f32 h) {
 
 // 001a5140 (from anon/batch_wcx2.cpp)
 namespace n001a5140 {
-extern u8* D_0034e948 asm("D_0034e948");
+extern u8* ys_player asm("ys_player");
 s32 YS__OBJ__is_exist(u8*) asm("_Z17YS__OBJ__is_existjjjj");
 u8* func_00176b20(s32) asm("_ZN2YS5PARTY3GetEi");
 s32 YS__OBJ__is_exist(u8*) asm("_Z17YS__OBJ__is_existjjjj");
 s32 YS__OBJ__is_exist(u8*) asm("_Z17YS__OBJ__is_existjjjj");
 s32 YS__OBJ__is_exist(u8*) asm("_Z17YS__OBJ__is_existjjjj");
 struct Act40 { u8 pad[20]; u8 kind; u8 pad2[19]; u32 fl; u8 pad3[24]; u8 lv; };
-extern u8* D_0034e948 asm("D_0034e948");
+extern u8* ys_player asm("ys_player");
 s32 YS__STATUS__IsPeterpanPrizeDrain(void) asm("YS__STATUS__IsPeterpanPrizeDrain");
 s32 YS__STATUS__IsPrizeDrain(void) asm("YS__STATUS__IsPrizeDrain");
 void prize_get_with_effect(u8*, u8*, Act40*) asm("prize_get_with_effect");
@@ -153,10 +153,10 @@ void YS__PRIZE___OVR_check_get(u8* o, Act40* a)
     NoTail40 nt;
     if (YS__STATUS__IsPeterpanPrizeDrain()) a->fl |= 8;
     if (YS__STATUS__IsPrizeDrain()) {
-        prize_get_with_effect(o, D_0034e948, a);
+        prize_get_with_effect(o, ys_player, a);
         return;
     }
-    if ((a->fl & 8) && a->lv >= 3) prize_get_with_effect(o, D_0034e948, a);
+    if ((a->fl & 8) && a->lv >= 3) prize_get_with_effect(o, ys_player, a);
     for (s32 i = 0; i < 3; i++) {
         u8* e = func_00176b20(i);
         if (!YS__OBJ__is_exist(e)) continue;
@@ -227,11 +227,11 @@ void YS__PRIZE__AladdinDrain(u32 a, u32 b, u32 c) {
 
 // 001a5420 (from anon/batch_w3678.cpp)
 namespace n001a5420 {
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 rand_state asm("rand_state");
 u8* YS__PRIZEOBJ__appear(u32, u32, u32, void*) asm("YS__PRIZEOBJ__appear");
 void YS__PRIZEEFFECT__PhaseMove_thunk(void) asm("YS__PRIZEEFFECT__PhaseMove_thunk");
 struct V4 { f32 x, y, z, w; };
-static inline f32 frnd() { D_003638d0 = D_003638d0 * 0x10dcd; return (f32)D_003638d0 * 2.3283064e-10f; }
+static inline f32 frnd() { rand_state = rand_state * 0x10dcd; return (f32)rand_state * 2.3283064e-10f; }
 static inline f32 add8(f32 lo, f32 r) { return lo + r; }
 u8* prize_appear_scattered(u32 a, u32 b, u32 c) asm("prize_appear_scattered");
 u8* prize_appear_scattered(u32 a, u32 b, u32 c) {
@@ -267,8 +267,8 @@ void YS__PRIZE_MU__AppearTable(u32, W1687PrizeTable*) asm("YS__PRIZE_MU__AppearT
 void prize_drop_by_counts(u32, W1687PrizeTable*) asm("prize_drop_by_counts");
 void YS__PRIZE_COLOSSEUM__AppearTable(u32, W1687PrizeTable*) asm("YS__PRIZE_COLOSSEUM__AppearTable");
 extern s32 D_00350790 asm("D_00350790");
-extern u32 D_0034f240 asm("D_0034f240");
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 ys_status_flags asm("ys_status_flags");
+extern u32 rand_state asm("rand_state");
 static inline f32 party_prize_rate() {
     f32 r = 1.0f;
     for (s32 i = 0; i < 3; i++) {
@@ -288,8 +288,8 @@ static inline f32 party_luck() {
     return r;
 }
 static inline f32 frand(f32 max) {
-    D_003638d0 = D_003638d0 * 0x10dcd;
-    return (f32)D_003638d0 * 2.3283064e-10f * max;
+    rand_state = rand_state * 0x10dcd;
+    return (f32)rand_state * 2.3283064e-10f * max;
 }
 static inline void drop_items(u32 obj, W1687PrizeTable* t, f32 luck) {
     for (s32 i = 0; i < 3; i++) {
@@ -308,7 +308,7 @@ void YS__PRIZE__Appear(u32 obj, s32 id)
     s32 flag = YS__MICKEY__IsExist();
     if (D_00350790) {
         t = prizetable_Get(id);
-        if (!(D_0034f240 & 0x200) || flag) {
+        if (!(ys_status_flags & 0x200) || flag) {
             f32 r = party_prize_rate();
             for (s32 i = 0; i < 9; i++) {
                 s32 kind = i;
@@ -321,7 +321,7 @@ void YS__PRIZE__Appear(u32 obj, s32 id)
                 }
                 prize_appear_scattered_n(obj, kind, n);
             }
-            if (!(D_0034f240 & 0x400) && !flag) {
+            if (!(ys_status_flags & 0x400) && !flag) {
                 f32 luck = party_luck();
                 drop_items(obj, t, luck);
             }
@@ -389,14 +389,14 @@ u32 YS__PRIZE__Read(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001a5990 (from anon/auto80_199_queue.cpp)
 namespace n001a5990 {
-extern u32 D_0034e948 asm("D_0034e948");
+extern u32 ys_player asm("ys_player");
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 u32 YS__PRIZEEFFECT__can_get(...) asm("YS__PRIZEEFFECT__can_get");
 u32 YS__PRIZEEFFECT__get(...) asm("YS__PRIZEEFFECT__get");
 void YS__MISSION__AddGauge(u32 a0, f32 a1) asm("YS__MISSION__AddGauge");
 void YS__PRIZE__CheckGetGauge(u32 a0, u32 a1, f32 a2) asm("YS__PRIZE__CheckGetGauge");
 void YS__PRIZE__CheckGetGauge(u32 a0, u32 a1, f32 a2) {
-    u32 s0 = D_0034e948;
+    u32 s0 = ys_player;
     if (YS__OBJ__is_exist(s0) == 0) {
         return;
     }
@@ -418,7 +418,7 @@ struct Ent { u8 pad[40]; u32 on : 1; };
 Ent* func_001c16f0(void*, Ent*) asm("_ZN2YS10MASSEFFECT7MANAGER4eachEPS0_");
 void YS__PRIZE__AladdinDrain(void*, u32, Ent*) asm("YS__PRIZE__AladdinDrain");
 extern u8* D_00350790 asm("D_00350790");
-extern u32 D_0034e948 asm("D_0034e948");
+extern u32 ys_player asm("ys_player");
 void ctarget0_001a5a48(void) asm("_Z17ctarget0_001a5a48v");
 void ctarget0_001a5a48(void) {
     Ent* p = 0;
@@ -426,7 +426,7 @@ void ctarget0_001a5a48(void) {
     while ((q = func_001c16f0(*(void**)(D_00350790 + 2548), p)) != 0) {
         p = q;
         if (!q->on) continue;
-        u32 k = D_0034e948;
+        u32 k = ys_player;
         YS__PRIZE__AladdinDrain(D_00350790, k, q);
     }
 }

@@ -189,9 +189,9 @@ typedef struct { u8 pad0[16]; u8* sets; } Res;
 typedef struct { s32 w0; u8 pad4[4]; s32 w8; u8 pad12[16]; u8* data; } Set;
 typedef struct { s16 idx[4]; } RIdx;
 typedef struct { u8 pad0[12]; s32* off; } Ctx;
-extern s32 D_01d9ea9c;
-extern Dbg* D_01d9e6e0;
-extern Res* D_01d9e6e4;
+extern s32 ppp_stop;
+extern Dbg* ppp_part_mng;
+extern Res* ppp_data_header;
 void* pppAlloc(Res*, s32);
 void ppp_assert_fail(char*, char*, s32);
 s32 func_00202428(u8* base, u8* e, Ctx* c)
@@ -201,14 +201,14 @@ s32 func_00202428(u8* base, u8* e, Ctx* c)
     PolyHdr* h;
     s32 i, j, k, size;
     u8* r;
-    if (D_01d9ea9c != 0 || D_01d9e6e0->f.b1 || D_01d9e6e0->f.b4) return;
+    if (ppp_stop != 0 || ppp_part_mng->f.b1 || ppp_part_mng->f.b4) return;
     if (*(s32*)(e + 4) == 0xffff) return;
-    set = (Set*)(D_01d9e6e4->sets + *(s32*)(e + 4) * 36);
+    set = (Set*)(ppp_data_header->sets + *(s32*)(e + 4) * 36);
     if (st->key == 0) {
         st->cnt = e[14];
         if (st->cnt < 4) st->cnt = 4;
         else if (st->cnt >= 32) st->cnt = 32;
-        st->key = pppAlloc(D_01d9e6e4, st->cnt * 32);
+        st->key = pppAlloc(ppp_data_header, st->cnt * 32);
         if (st->key == 0) ppp_assert_fail("NULL != pVal->pvecSmp", "ryjProg/pppRyjDrawShipoly.c", 548);
         for (i = 0; i < st->cnt; i++) ryj_shipoly_line_ends(e, st->key[i], &st->key[i][1]);
     }
@@ -260,14 +260,14 @@ typedef struct { u32 w0; u8 pad4[18]; u16 h22; } Model;
 typedef struct { u8 pad0[28]; Model* model; s32 f32; } Ent;
 typedef struct { u8 pad0[16]; Ent* ents; } Bank;
 typedef struct { u8 pad0[4]; s32 id; u8 b8, b9, b10, b11, b12; u8 pad13[8]; u8 b21; u8 pad22[3]; u8 b25; } Par;
-extern u8* D_01d9e6e8;
+extern u8* ppp_cur_pobj;
 extern s32 D_01d9eaa4;
 extern u8 D_01d9eac0[];
 extern u8 D_01d9e9c0[];
 extern u8 D_01d9e980[];
 extern u8 D_01d9e900[];
 
-extern f32 D_01d9e840[4][4];
+extern f32 ppp_view_matrix[4][4];
 extern f32 D_01d9ea00[4][4];
 void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 void sceVu0UnitMatrix(f32 (*)[4]);
@@ -285,7 +285,7 @@ void func_00202708(u8* base, Par* d, Ctx* c)
     if (d->id == 0xffff) return;
     col = base + c->off[1] + 160;
     if ((p.c[3] = col[11]) == 0) return;
-    ent = &((Bank*)D_01d9e6e4)->ents[d->id];
+    ent = &((Bank*)ppp_data_header)->ents[d->id];
     md = ent->model;
     p.flags = 0;
     if (d->b8 & 2) {
@@ -301,17 +301,17 @@ void func_00202708(u8* base, Par* d, Ctx* c)
     if (d->b10) {
         p.flags |= 0x2000;
         p.p30 = m;
-        sceVu0MulMatrix(m, D_01d9e840, (f32 (*)[4])(D_01d9e6e8 + 16));
+        sceVu0MulMatrix(m, ppp_view_matrix, (f32 (*)[4])(ppp_cur_pobj + 16));
     }
     ini(&p, md);
-    p.f38 = *(s32*)(D_01d9e6e8 + 144);
-    p.f3c = *(s32*)(D_01d9e6e8 + 148);
+    p.f38 = *(s32*)(ppp_cur_pobj + 144);
+    p.f3c = *(s32*)(ppp_cur_pobj + 148);
     p.tex = D_01d9eac0;
     if (d->b21) {
-        sceVu0UnitMatrix((f32 (*)[4])(D_01d9e6e8 + 80));
-        vec3_copy((f32*)(D_01d9e6e8 + 128), &D_00354bc0.x);
-        sceVu0MulMatrix((f32 (*)[4])(D_01d9e6e8 + 80), D_01d9ea00, (f32 (*)[4])(D_01d9e6e8 + 80));
-        p.mtx = D_01d9e6e8 + 80;
+        sceVu0UnitMatrix((f32 (*)[4])(ppp_cur_pobj + 80));
+        vec3_copy((f32*)(ppp_cur_pobj + 128), &D_00354bc0.x);
+        sceVu0MulMatrix((f32 (*)[4])(ppp_cur_pobj + 80), D_01d9ea00, (f32 (*)[4])(ppp_cur_pobj + 80));
+        p.mtx = ppp_cur_pobj + 80;
     } else {
         p.mtx = D_01d9e900;
     }
@@ -321,7 +321,7 @@ void func_00202708(u8* base, Par* d, Ctx* c)
     p.c[2] = col[10];
     p.p24 = D_01d9e9c0;
     p.p28 = D_01d9e980;
-    p.p2c = D_01d9e6e8 + 16;
+    p.p2c = ppp_cur_pobj + 16;
     p.prev = D_01d9eaa4;
     p.b4c = d->b12;
     p.b4d = d->b25;

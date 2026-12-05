@@ -90,7 +90,7 @@ extern "C" {
 u32 D_0034a3f0 = 0;      // the target object
 W290Q* D_0034a3f4 = 0;  // the point to look from
 f32 D_0034a3f8 = 0;      // height offset
-extern f32 D_00349e10;
+extern f32 dk_vsync_func_frame_time;
 }
 static inline f32 Angle(f32 a) { return a; }
 static f32 s_pitchMin = Angle(-0.523598731f);
@@ -236,7 +236,7 @@ void dk__FPSCamera__update(Cam14e8b8* c)
     if (pad->flags & 0x20000) {
         fpscamera_calc_look_angles(c);
     } else {
-        f32 dt = D_00349e10;
+        f32 dt = dk_vsync_func_frame_time;
         if (cameraconfig_is_yaw_dec(pad)) c->yaw = func_0017ce10(c->yaw - dt * 0.05235987901687622f);
         else if (cameraconfig_is_yaw_inc(pad)) c->yaw = func_0017ce10(c->yaw + dt * 0.05235987901687622f);
         c->f76 = c->f80 = func_0017ce10(c->yaw - 3.1415927410125732f);

@@ -25,7 +25,7 @@ extern "C" {
 W1790Sram* jm_GetSram(void) asm("_ZN2Tz9JmNewInfo7GetSramEv");
 s32 Tz__JmSynthe__isEnableRecipe(void);
 s32 Tz__JmSynthe__isEnableMaterial(void);
-extern W1790Sram* D_0035f610;
+extern W1790Sram* jm_new_info_flags;
 
 s32 YS__OBJ__SearchByEntry(s32);
 void YS__OBJ__attach(u32, u32, u32, u32) asm("_Z15YS__OBJ__attachjjjj");
@@ -34,7 +34,7 @@ void func_002fd188(void (*)());
 void D_002be6e8();
 extern s8 D_01e2bc20;
 extern W1790V4 D_01e2bc30;
-extern s32 D_0034e948;
+extern s32 ys_player;
 
 void dk__Sprite__draw(W1790Obj*);
 void dk__SpriteMessage__drawMessage(W1790Obj*);

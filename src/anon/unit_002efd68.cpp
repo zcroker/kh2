@@ -37,8 +37,8 @@ struct M2efe18 { u8 pad0[48]; f32 time; };
 struct O2efe18 { u8 pad0[320]; M2efe18 mot; };
 
 extern "C" {
-extern f32 D_00349e10;
-extern u8* D_00352130;
+extern f32 dk_vsync_func_frame_time;
+extern u8* ys_pref_player;
 extern s32 D_003638d8[3][6];   // motion id tables: idle, idle2, stop, turn right, turn left
 s32 func_0016a070(W1634MotObj*);   // YS::OBJ::get_part_num
 f32 fabsf(f32);
@@ -122,7 +122,7 @@ void ctl_2efd68(void* self, W1634MotObj* obj) {
     W1634Vec b, a;
     W1634Vec* d = &obj->dir;
     W1634Scale(&a, &v, w);
-    W1634Scale(&b, &a, D_00349e10);
+    W1634Scale(&b, &a, dk_vsync_func_frame_time);
     W1634VecAssign(d, &b);
     obj->f240 = 0.85f;
 }
@@ -131,7 +131,7 @@ extern "C" {
 
 f32 kn__calc_motion_start_offset(O2efe18* o, s32 id, f32 dt) {
     M2efe18* m = &o->mot;
-    f32 t = m->time + D_00349e10 + dt;
+    f32 t = m->time + dk_vsync_func_frame_time + dt;
     f32 s0 = YS__MOTION__get_length(m, -1);
     f32 e0 = YS__MOTION__get_loop_top(m, -1);
     f32 s1 = YS__MOTION__get_length(m, id);
@@ -247,7 +247,7 @@ void ctl_2f03b8(void* self, W1634MotObj* obj) {
     W1634Vec b, a;
     W1634Vec* d = &obj->dir;
     W1634Scale(&a, &v, w);
-    W1634Scale(&b, &a, D_00349e10);
+    W1634Scale(&b, &a, dk_vsync_func_frame_time);
     W1634VecAssign(d, &b);
 }
 
@@ -256,7 +256,7 @@ W1634Vec ctl_2f0458(void* self, W1634MotObj* obj) {
     W1634VecAssign(&r, &obj->vel);
     f32 w = obj->vel.w;
     W1634Normalize(&r);
-    W1634Scale(&r, &r, w * D_00349e10);
+    W1634Scale(&r, &r, w * dk_vsync_func_frame_time);
     r.w = 1.0f;
     return r;
 }
@@ -265,7 +265,7 @@ extern "C" {
 
 void kn__ACTION_FRIEND_FLY_BLOW__control(void* self, W1634MotObj* obj) {
     W1634Vec* v = &obj->dir;
-    W1634Scale(v, v, *(f32*)(D_00352130 + 60));
+    W1634Scale(v, v, *(f32*)(ys_pref_player + 60));
     if (W1634Length(v) < obj->stopSpeed) {
         W1634Zero(v);
         YS__MOTION__start_2(&obj->motion, 0, 0.0f, 0.0f);

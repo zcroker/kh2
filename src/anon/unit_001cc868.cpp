@@ -5,8 +5,8 @@
 // HP-orb drop on hit. unit_001cc048.cpp has the start of the file.
 
 extern "C" {
-extern f32 D_00349e10;
-extern u32 D_003638d0;
+extern f32 dk_vsync_func_frame_time;
+extern u32 rand_state;
 }
 
 // ---- 0x1cc868 / 0x1cc888: falling prize
@@ -34,8 +34,8 @@ s32 YS__PRIZE_CA__PhaseReturn(W63Body* b) {
     W63Vec t;
     vsub(&t, &b->vel, &b->pos);
     vscale(&d, &t, 0.2f);
-    d.y = b->vel.y * D_00349e10;
-    b->vel.y += D_00349e10 * 0.4f;
+    d.y = b->vel.y * dk_vsync_func_frame_time;
+    b->vel.y += dk_vsync_func_frame_time * 0.4f;
     vadd(&b->pos, &b->pos, &d);
     return b->pos.y < 0.0f;
 }
@@ -104,7 +104,7 @@ void YS__PRIZE_CA__VacuumRange(u8* o, f32 r) {
 
 // ---- 0x1ccaa0 / 0x1ccac0 / 0x1ccc38: prize flying to its owner
 namespace pac0 {
-static inline u32 rnd(void) { return D_003638d0 *= 0x10dcd; }
+static inline u32 rnd(void) { return rand_state *= 0x10dcd; }
 static inline f32 frnd(void) { return (f32)rnd() * 2.3283064365386963e-10f; }
 static inline f32 rng(f32 a, f32 b) { return b + frnd() * a; }
 struct V4 { f32 x, y, z, w; };
@@ -164,7 +164,7 @@ s32 YS__PRIZEEFFECT__phase_ca_vacuum(ObjH* a0) {
     f32 len = d.Normalize();
     d *= 20.0f;
     a0->vel = Lerp(a0->vel, d, 0.1f);
-    a0->pos += a0->vel * D_00349e10;
+    a0->pos += a0->vel * dk_vsync_func_frame_time;
     if (len < 100.0f) {
         ++*(s32*)(a0->owner + 2760);
         return 0;

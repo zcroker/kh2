@@ -38,14 +38,14 @@ void func_002056b8(u8* base, u8* c) {
 // 00205718 (was src/anon/batch_w61.cpp)
 namespace n00205718 {
 void pppFree(u32, u32) asm("pppFree");
-extern u32 D_01d9e6e4 asm("D_01d9e6e4");
+extern u32 ppp_data_header asm("ppp_data_header");
 /*TARGET 00205718*/
 void pppRyjMegaBirthDes(u8* a0, u8* a1) asm("pppRyjMegaBirthDes");
 void pppRyjMegaBirthDes(u8* a0, u8* a1) {
     u8* s = a0 + *(u32*)(*(u8**)(a1 + 12) + 8) + 160;
-    if (*(u32*)(s + 80)) { pppFree(D_01d9e6e4, *(u32*)(s + 80)); *(u32*)(s + 80) = 0; }
-    if (*(u32*)(s + 84)) { pppFree(D_01d9e6e4, *(u32*)(s + 84)); *(u32*)(s + 84) = 0; }
-    if (*(u32*)(s + 88)) { pppFree(D_01d9e6e4, *(u32*)(s + 88)); *(u32*)(s + 88) = 0; }
+    if (*(u32*)(s + 80)) { pppFree(ppp_data_header, *(u32*)(s + 80)); *(u32*)(s + 80) = 0; }
+    if (*(u32*)(s + 84)) { pppFree(ppp_data_header, *(u32*)(s + 84)); *(u32*)(s + 84) = 0; }
+    if (*(u32*)(s + 88)) { pppFree(ppp_data_header, *(u32*)(s + 88)); *(u32*)(s + 88) = 0; }
 }
 }  // namespace n00205718
 

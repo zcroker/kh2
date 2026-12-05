@@ -130,9 +130,9 @@ void worldmap__Symbol__dtor_delete(u8* p) {
 // 003249c8 (gap)
 namespace n003249c8 {
 extern u8 D_00361a60[] asm("D_00361a60");
-extern u8 D_00361da8[] asm("D_00361da8");
+extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
 struct E324a30 { u8 pad[16]; ~E324a30() {} } __attribute__((aligned(16)));
-struct B324a30 { u32 vt; ~B324a30() { vt = (u32)D_00361da8; } };
+struct B324a30 { u32 vt; ~B324a30() { vt = (u32)worldmap_camera_vtable; } };
 struct O324a30 : B324a30 {
     u8 pad[0x6c];
     E324a30 a[4];
@@ -148,10 +148,10 @@ void func_003249c8(O324a30* p) { p->~O324a30(); }
 // 00324a30 (was src/anon/batch_w1551.cpp)
 namespace n00324a30 {
 extern u8 D_00361a60[] asm("D_00361a60");
-extern u8 D_00361da8[] asm("D_00361da8");
+extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
 void func_00105110(void*) asm("func_00105110");
 struct E324a30 { u8 pad[16]; ~E324a30() {} } __attribute__((aligned(16)));
-struct B324a30 { u32 vt; ~B324a30() { vt = (u32)D_00361da8; } };
+struct B324a30 { u32 vt; ~B324a30() { vt = (u32)worldmap_camera_vtable; } };
 struct O324a30 : B324a30 {
     u8 pad[0x6c];
     E324a30 a[4];
@@ -220,12 +220,12 @@ void worldmap__Gumi__dtor_delete(void** p) {
 // 00324b50 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00324b50 {
 u32 func_002eec58(u32, u32, u32, u32) asm("_Z13func_002eec58jjjj");
-extern u8 D_00361bf0 asm("D_00361bf0");
+extern u8 worldmap_obj_widget_vtable asm("worldmap_obj_widget_vtable");
 /*TARGET 00324b50*/
 u32 func_00324b50(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00324b50jjjj");
 u32 func_00324b50(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00361bf0;
+    r15 = (u32)&worldmap_obj_widget_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_002eec58)(u32, u32, u32, u32) = func_002eec58;
     r2 = fp_call4_002eec58(r4, r5, r6, r7);
@@ -237,12 +237,12 @@ u32 func_00324b50(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00324b78 {
 void func_00105110(void*) asm("func_00105110");
 void func_002eec58(void*) asm("func_002eec58");
-extern u32 D_00361bf0 asm("D_00361bf0");
+extern u32 worldmap_obj_widget_vtable asm("worldmap_obj_widget_vtable");
 void worldmap_ObjWidget_D0(void**) asm("_ZN8worldmap9ObjWidgetD0Ev");
 /*TARGET 00324b78*/
 void worldmap_ObjWidget_D0(void** p) asm("_ZN8worldmap9ObjWidgetD0Ev");
 void worldmap_ObjWidget_D0(void** p) {
-    *p = &D_00361bf0;
+    *p = &worldmap_obj_widget_vtable;
     func_002eec58(p);
     func_00105110(p);
 }
@@ -296,14 +296,14 @@ struct Obj324bc0 {
     s32 f336;
     s32 f340;
 };
-extern u8 D_0035eaf8[] asm("D_0035eaf8");
+extern u8 yi_sequence_vtable[] asm("yi_sequence_vtable");
 void YI__SPRITE__copy_ctor(Obj324bc0* d, Obj324bc0* s) asm("YI__SPRITE__copy_ctor");
 /*TARGET 00324bc0*/
 void obj_ctor_copy(Obj324bc0* d, Obj324bc0* s) asm("obj_ctor_copy");
 void obj_ctor_copy(Obj324bc0* d, Obj324bc0* s)
 {
     YI__SPRITE__copy_ctor(d, s);
-    d->vt = (u32)D_0035eaf8;
+    d->vt = (u32)yi_sequence_vtable;
     d->f176 = s->f176;
     d->f180 = s->f180;
     d->a184[0].v = s->a184[0].v;
@@ -422,12 +422,12 @@ struct Obj
   s32 m136;
   T9 m140;
 };
-extern u8 D_0035eae8 asm("D_0035eae8");
+extern u8 yi_sprite_vtable asm("yi_sprite_vtable");
 /*TARGET 00324d50*/
 void YI__SPRITE__copy_ctor(Obj *d, const Obj *s) asm("YI__SPRITE__copy_ctor");
 void YI__SPRITE__copy_ctor(Obj *d, const Obj *s)
 {
-  d->vptr = &D_0035eae8;
+  d->vptr = &yi_sprite_vtable;
   d->m4.a = s->m4.a;
   d->m4.b = s->m4.b;
   d->m4.c = s->m4.c;
@@ -519,9 +519,9 @@ void YS__VOICE__dtor_base(u32) asm("_Z20YS__VOICE__dtor_basej");
 void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
 void func_0016a358(u32) asm("_Z13func_0016a358j");
 extern u32 D_003503e0 asm("D_003503e0");
-extern u32 D_00350e48 asm("D_00350e48");
+extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 static inline u32 addr_D_003503e0() { return (u32)&D_003503e0; }
-static inline u32 addr_D_00350e48() { return (u32)&D_00350e48; }
+static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
 /*TARGET 00324fc0*/
 void func_00324fc0(u32 self) asm("func_00324fc0");
 void func_00324fc0(u32 self) {  // big_obj_dtor
@@ -634,7 +634,7 @@ void worldmap__Player__dtor_delete(u8* p) {
 
 // 003251e8 (gap; copy of 0x002361d0, was src/anon/unit_00236180.cpp)
 namespace n003251e8 {
-extern u32 D_00361da8 asm("D_00361da8");
+extern u32 worldmap_camera_vtable asm("worldmap_camera_vtable");
 /*TARGET 003251e8*/
 // YI::IMAGE::~IMAGE
 void func_003251e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_003251e8");
@@ -646,18 +646,18 @@ void func_003251e8(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    *(u32*)((u32)a0 + (0)) = (u32)&D_00361da8;
+    *(u32*)((u32)a0 + (0)) = (u32)&worldmap_camera_vtable;
 }
 }  // namespace n003251e8
 
 // 003251f8 (was src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n003251f8 {
 u32 func_00105110(u32, u32, u32, u32) asm("_Z13func_00105110jjjj");
-extern u8 D_00361da8 asm("D_00361da8");
+extern u8 worldmap_camera_vtable asm("worldmap_camera_vtable");
 /*TARGET 003251f8*/
 u32 worldmap__Camera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29worldmap__Camera__dtor_deletejjjj");
 u32 worldmap__Camera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)(a0) + 0u) = (u32)((u32)&D_00361da8);
+    *(u32*)((u32)(a0) + 0u) = (u32)((u32)&worldmap_camera_vtable);
     return func_00105110(a0, a1, a2, a3);
 }
 }  // namespace n003251f8
@@ -865,12 +865,12 @@ s64 func_003253d8(s64 param0, s64 param1, s64 param2, s64 param3) {
 // 003253e0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n003253e0 {
 u32 func_002d0f38(u32, u32, u32, u32) asm("_Z13func_002d0f38jjjj");
-extern u8 D_003622c0 asm("D_003622c0");
+extern u8 ti_mg_oarashi_player_vtable asm("ti_mg_oarashi_player_vtable");
 /*TARGET 003253e0*/
 u32 Ti__MGOarashiPlayer__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Ti__MGOarashiPlayer__dtorjjjj");
 u32 Ti__MGOarashiPlayer__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_003622c0;
+    r15 = (u32)&ti_mg_oarashi_player_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_002d0f38)(u32, u32, u32, u32) = func_002d0f38;
     r2 = fp_call4_002d0f38(r4, r5, r6, r7);
@@ -882,12 +882,12 @@ u32 Ti__MGOarashiPlayer__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00325408 {
 void func_00105110(void*) asm("func_00105110");
 // --- 00325408
-extern u32 D_003622c0 asm("D_003622c0");
+extern u32 ti_mg_oarashi_player_vtable asm("ti_mg_oarashi_player_vtable");
 void func_002d0f38(void*) asm("func_002d0f38");
 /*TARGET 00325408*/
 void Ti__MGOarashiPlayer__dtor_delete(void** p) asm("Ti__MGOarashiPlayer__dtor_delete");
 void Ti__MGOarashiPlayer__dtor_delete(void** p) {
-    *p = &D_003622c0;
+    *p = &ti_mg_oarashi_player_vtable;
     func_002d0f38(p);
     func_00105110(p);
 }
@@ -897,13 +897,13 @@ void Ti__MGOarashiPlayer__dtor_delete(void** p) {
 namespace n00325440 {
 struct E16 { u8 d[16]; ~E16() {} };
 void func_002d0f38(void*) asm("func_002d0f38");
-extern void* D_003625e0[] asm("D_003625e0");
+extern void* ti_mg_hachimitsu_player_vtable[] asm("ti_mg_hachimitsu_player_vtable");
 struct Head2d0f38 { u32 vt; ~Head2d0f38() { func_002d0f38(this); } };
 struct Obj325498 {
     Head2d0f38 head;
     u8 pad4[3228];
     E16 arr[8];
-    ~Obj325498() { *(void**)this = D_003625e0; }
+    ~Obj325498() { *(void**)this = ti_mg_hachimitsu_player_vtable; }
 };
 /*TARGET 00325440*/
 // Destructor (0x325498 is the deleting one).
@@ -917,13 +917,13 @@ namespace n00325498 {
 struct E16 { u8 d[16]; ~E16() {} };
 void func_00105110(void*) asm("func_00105110");
 void func_002d0f38(void*) asm("func_002d0f38");
-extern void* D_003625e0[] asm("D_003625e0");
+extern void* ti_mg_hachimitsu_player_vtable[] asm("ti_mg_hachimitsu_player_vtable");
 struct Head2d0f38 { u32 vt; ~Head2d0f38() { func_002d0f38(this); } };
 struct Obj325498 {
     Head2d0f38 head;
     u8 pad4[3228];
     E16 arr[8];
-    ~Obj325498() { *(void**)this = D_003625e0; }
+    ~Obj325498() { *(void**)this = ti_mg_hachimitsu_player_vtable; }
     static void operator delete(void* p) { func_00105110(p); }
 };
 /*TARGET 00325498*/
@@ -967,12 +967,12 @@ void func_00325520(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00325528 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00325528 {
 u32 func_002d0f38(u32, u32, u32, u32) asm("_Z13func_002d0f38jjjj");
-extern u8 D_00362a20 asm("D_00362a20");
+extern u8 ti_mg_jump_player_vtable asm("ti_mg_jump_player_vtable");
 /*TARGET 00325528*/
 u32 Ti__MGJumpPlayer__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Ti__MGJumpPlayer__dtorjjjj");
 u32 Ti__MGJumpPlayer__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00362a20;
+    r15 = (u32)&ti_mg_jump_player_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_002d0f38)(u32, u32, u32, u32) = func_002d0f38;
     r2 = fp_call4_002d0f38(r4, r5, r6, r7);
@@ -983,12 +983,12 @@ u32 Ti__MGJumpPlayer__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00325550 (was src/anon/batch_w23.cpp)
 namespace n00325550 {
 void func_00105110(void*) asm("func_00105110");
-extern u32 D_00362a20 asm("D_00362a20");
+extern u32 ti_mg_jump_player_vtable asm("ti_mg_jump_player_vtable");
 void func_002d0f38(void*) asm("func_002d0f38");
 /*TARGET 00325550*/
 void Ti__MGJumpPlayer__dtor_delete(void** p) asm("Ti__MGJumpPlayer__dtor_delete");
 void Ti__MGJumpPlayer__dtor_delete(void** p) {
-    *p = &D_00362a20;
+    *p = &ti_mg_jump_player_vtable;
     func_002d0f38(p);
     func_00105110(p);
 }
@@ -1009,12 +1009,12 @@ void func_00325588(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00325590 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00325590 {
 u32 set_vtbl_362d20(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z15set_vtbl_362d20jjjjjjjj");
-extern u8 D_00362cc8 asm("D_00362cc8");
+extern u8 ti_action_po_jump_tigger_vtable asm("ti_action_po_jump_tigger_vtable");
 /*TARGET 00325590*/
 u32 Ti__ACTION_PO_JUMP_TIGGER__dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z31Ti__ACTION_PO_JUMP_TIGGER__dtorjjjjjjjj");
 u32 Ti__ACTION_PO_JUMP_TIGGER__dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00362cc8;
+    r15 = (u32)&ti_action_po_jump_tigger_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))set_vtbl_362d20)(r4, r5, r6, r7, r8, r9, r10, r11);
     if (r2) return r2;
@@ -1025,14 +1025,14 @@ u32 Ti__ACTION_PO_JUMP_TIGGER__dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 
 // 003255b8 (was src/anon/batch_w11.cpp)
 namespace n003255b8 {
 void func_00106420(void*) asm("func_00106420");
-extern u32 D_00362cc8 asm("D_00362cc8");
+extern u32 ti_action_po_jump_tigger_vtable asm("ti_action_po_jump_tigger_vtable");
 void set_vtbl_362d20(void*) asm("set_vtbl_362d20");
 /*TARGET 003255b8*/
 // set_vtbl_362d20
 void Ti__ACTION_PO_JUMP_TIGGER__dtor_delete(void** p) asm("Ti__ACTION_PO_JUMP_TIGGER__dtor_delete");
 // set_vtbl_362d20
 void Ti__ACTION_PO_JUMP_TIGGER__dtor_delete(void** p) {
-    *p = &D_00362cc8;
+    *p = &ti_action_po_jump_tigger_vtable;
     set_vtbl_362d20(p);  // set_vtbl_362d20
     func_00106420(p);
 }
@@ -1041,12 +1041,12 @@ void Ti__ACTION_PO_JUMP_TIGGER__dtor_delete(void** p) {
 // 003255f0 (gap; copy of 0x00325590, was src/anon/tiny_auto80_solver.cpp)
 namespace n003255f0 {
 u32 set_vtbl_362d20(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z15set_vtbl_362d20jjjjjjjj");
-extern u8 D_00362c70 asm("D_00362c70");
+extern u8 ti_action_po_jump_roo_vtable asm("ti_action_po_jump_roo_vtable");
 /*TARGET 003255f0*/
 u32 func_003255f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_003255f0");
 u32 func_003255f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00362c70;
+    r15 = (u32)&ti_action_po_jump_roo_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))set_vtbl_362d20)(r4, r5, r6, r7, r8, r9, r10, r11);
     if (r2) return r2;
@@ -1059,13 +1059,13 @@ namespace n00325618 {
 // set_vtbl_347940
 void func_00106420(void*) asm("func_00106420");
 void set_vtbl_362d20(void*) asm("set_vtbl_362d20");
-extern u8 D_00362c70 asm("D_00362c70");
+extern u8 ti_action_po_jump_roo_vtable asm("ti_action_po_jump_roo_vtable");
 /*TARGET 00325618*/
 // Deleting destructor: reset vtable, run base dtor, free.
 void Ti__ACTION_PO_JUMP_ROO__dtor_delete(void** p) asm("Ti__ACTION_PO_JUMP_ROO__dtor_delete");
 // Deleting destructor: reset vtable, run base dtor, free.
 void Ti__ACTION_PO_JUMP_ROO__dtor_delete(void** p) {
-    *p = &D_00362c70;
+    *p = &ti_action_po_jump_roo_vtable;
     set_vtbl_362d20(p);  // set_vtbl_362d20
     func_00106420(p);
 }
@@ -1074,12 +1074,12 @@ void Ti__ACTION_PO_JUMP_ROO__dtor_delete(void** p) {
 // 00325650 (gap; copy of 0x00325590, was src/anon/tiny_auto80_solver.cpp)
 namespace n00325650 {
 u32 set_vtbl_362d20(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z15set_vtbl_362d20jjjjjjjj");
-extern u8 D_00362c18 asm("D_00362c18");
+extern u8 ti_action_po_jump_player_vtable asm("ti_action_po_jump_player_vtable");
 /*TARGET 00325650*/
 u32 func_00325650(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00325650");
 u32 func_00325650(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00362c18;
+    r15 = (u32)&ti_action_po_jump_player_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))set_vtbl_362d20)(r4, r5, r6, r7, r8, r9, r10, r11);
     if (r2) return r2;
@@ -1092,12 +1092,12 @@ namespace n00325678 {
 // set_vtbl_347940
 void func_00106420(void*) asm("func_00106420");
 void set_vtbl_362d20(void*) asm("set_vtbl_362d20");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
-extern u8 D_00362c18 asm("D_00362c18");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
+extern u8 ti_action_po_jump_player_vtable asm("ti_action_po_jump_player_vtable");
 /*TARGET 00325678*/
 void Ti__ACTION_PO_JUMP_PLAYER__dtor_delete(void** p) asm("Ti__ACTION_PO_JUMP_PLAYER__dtor_delete");
 void Ti__ACTION_PO_JUMP_PLAYER__dtor_delete(void** p) {
-    *p = &D_00362c18;
+    *p = &ti_action_po_jump_player_vtable;
     set_vtbl_362d20(p);  // set_vtbl_362d20
     func_00106420(p);
 }
@@ -1320,10 +1320,10 @@ namespace n003258a0 {
 struct U21_DObj;
 struct U21_DObjVt { void (*dtor)(U21_DObj*); };
 struct U21_DObj { U21_DObjVt* vt; u8 pad[340]; };
-extern u8 D_00363828[] asm("D_00363828");
+extern u8 menu_tutorial_widget_vtable[] asm("menu_tutorial_widget_vtable");
 extern u8 D_003637e0[] asm("D_003637e0");
-extern u8 D_00350ab0[] asm("D_00350ab0");
-extern u8 D_00350bb0[] asm("D_00350bb0");
+extern u8 ys_window_tutorial_vtable[] asm("ys_window_tutorial_vtable");
+extern u8 ys_window_base_vtable[] asm("ys_window_base_vtable");
 #define U21_W80_DTOR_ARR(base, off, n) \
     if ((u32)(base) != (u32)-(off)) { \
         U21_DObj* e_ = (U21_DObj*)((base) + (off)) + (n); \
@@ -1342,11 +1342,11 @@ void YS__WINDOW__dtor_base(u8*) asm("YS__WINDOW__dtor_base");
 void func_003258a0(u8* o) asm("func_003258a0");
 void func_003258a0(u8* o) {
     u8* s = o + 44;
-    *(u8**)o = D_00363828;
-    *(u8**)s = D_00350ab0;
+    *(u8**)o = menu_tutorial_widget_vtable;
+    *(u8**)s = ys_window_tutorial_vtable;
     U21_W80_DTOR_ARR(s, 3280, 4)
     func_00239870(s + 2936);
-    *(u8**)s = D_00350bb0;
+    *(u8**)s = ys_window_base_vtable;
     U21_W80_DTOR_ARR(s, 1544, 4)
     func_00239870(s + 1200);
     func_00239870(s + 848);
@@ -1363,10 +1363,10 @@ namespace n003259a0 {
 struct U21_DObj;
 struct U21_DObjVt { void (*dtor)(U21_DObj*); };
 struct U21_DObj { U21_DObjVt* vt; u8 pad[340]; };
-extern u8 D_00363828[] asm("D_00363828");
+extern u8 menu_tutorial_widget_vtable[] asm("menu_tutorial_widget_vtable");
 extern u8 D_003637e0[] asm("D_003637e0");
-extern u8 D_00350ab0[] asm("D_00350ab0");
-extern u8 D_00350bb0[] asm("D_00350bb0");
+extern u8 ys_window_tutorial_vtable[] asm("ys_window_tutorial_vtable");
+extern u8 ys_window_base_vtable[] asm("ys_window_base_vtable");
 #define U21_W80_DTOR_ARR(base, off, n) \
     if ((u32)(base) != (u32)-(off)) { \
         U21_DObj* e_ = (U21_DObj*)((base) + (off)) + (n); \
@@ -1391,11 +1391,11 @@ void menu__TutorialWidget__dtor_delete(u8* o) asm("menu__TutorialWidget__dtor_de
 
 void menu__TutorialWidget__dtor_delete(u8* o) {
     u8* s = o + 44;
-    *(u8**)o = D_00363828;
-    *(u8**)s = D_00350ab0;
+    *(u8**)o = menu_tutorial_widget_vtable;
+    *(u8**)s = ys_window_tutorial_vtable;
     U21_W80_DTOR_ARR(s, 3280, 4)
     func_00239870(s + 2936);
-    *(u8**)s = D_00350bb0;
+    *(u8**)s = ys_window_base_vtable;
     U21_W80_DTOR_ARR(s, 1544, 4)
     func_00239870(s + 1200);
     func_00239870(s + 848);

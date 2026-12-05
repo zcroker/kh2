@@ -219,9 +219,9 @@ void func_001d6c88(void) {
 // 001d6cb8 (from src/anon/tiny.cpp)
 namespace n001d6cb8 {
 void sys_table_set_sumn(u32 a0, u32 a1, u32 a2, u32 a3) asm("sys_table_set_sumn");
-extern YsSummonTable* D_01d5ba98 asm("D_01d5ba98");
+extern YsSummonTable* sys_sumn asm("sys_sumn");
 void sys_table_set_sumn(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d5ba98 = (YsSummonTable*)a0;
+    sys_sumn = (YsSummonTable*)a0;
 }
 } // n001d6cb8
 
@@ -229,13 +229,13 @@ void sys_table_set_sumn(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d6cc8 {
 struct W2361Ent { u8 d[64]; };
 struct W2361Tab { u32 x; s32 n; W2361Ent e[1]; };
-extern W2361Tab* D_01d5ba98 asm("D_01d5ba98");
+extern W2361Tab* sys_sumn asm("sys_sumn");
 W2361Ent* YS__SUMMON_TABLE__Each(W2361Ent* e) asm("YS__SUMMON_TABLE__Each");
 W2361Ent* YS__SUMMON_TABLE__Each(W2361Ent* e) {
-    if (!e) e = D_01d5ba98->e;
+    if (!e) e = sys_sumn->e;
     else {
         e++;
-        if (!(e < D_01d5ba98->e + D_01d5ba98->n)) e = 0;
+        if (!(e < sys_sumn->e + sys_sumn->n)) e = 0;
     }
     return e;
 }
@@ -243,13 +243,13 @@ W2361Ent* YS__SUMMON_TABLE__Each(W2361Ent* e) {
 
 // 001d6d00 (from src/anon/batch_w59.cpp)
 namespace n001d6d00 {
-extern YsSummonTable* D_01d5ba98 asm("D_01d5ba98");
+extern YsSummonTable* sys_sumn asm("sys_sumn");
 u16* YS__SUMMON_TABLE__Each(u16*) asm("YS__SUMMON_TABLE__Each");
 s32 YS__SUMMON_TABLE__find_index(u32 id) asm("YS__SUMMON_TABLE__find_index");
 s32 YS__SUMMON_TABLE__find_index(u32 id) {
     u16* e = 0;
     while ((e = YS__SUMMON_TABLE__Each(e))) {
-        if (*e == id) return (YsSummonEnt*)e - D_01d5ba98->e + 1;
+        if (*e == id) return (YsSummonEnt*)e - sys_sumn->e + 1;
     }
     return 0;
 }
@@ -257,14 +257,14 @@ s32 YS__SUMMON_TABLE__find_index(u32 id) {
 
 // 001d6d58 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d6d58 {
-extern YsSummonTable* D_01d5ba98 asm("D_01d5ba98");
+extern YsSummonTable* sys_sumn asm("sys_sumn");
 u8* YS__SUMMON_TABLE__Get(s32 a0) asm("YS__SUMMON_TABLE__Get");
 u8* YS__SUMMON_TABLE__Get(s32 a0) {
     YsSummonTable* t6;
     if (a0 <= 0) {
         goto ret0;
     }
-    t6 = D_01d5ba98;
+    t6 = sys_sumn;
     if (t6->count < a0) {
         goto ret0;
     }
@@ -314,11 +314,11 @@ void YS__SUMMON_TABLE__read(u8* p) {
 
 // 001d6e60 (from src/anon/batch_w39.cpp)
 namespace n001d6e60 {
-extern YsSummonTable* D_01d5ba98 asm("D_01d5ba98");
+extern YsSummonTable* sys_sumn asm("sys_sumn");
 void YS__SUMMON_TABLE__MakeList(u16*) asm("YS__SUMMON_TABLE__MakeList");
 int YS__SUMMON_TABLE__has_any(void) asm("YS__SUMMON_TABLE__has_any");
 int YS__SUMMON_TABLE__has_any(void) {
-    u16 buf[(u32)D_01d5ba98->count + 1];
+    u16 buf[(u32)sys_sumn->count + 1];
     YS__SUMMON_TABLE__MakeList(buf);
     return buf[0] != 0;
 }
@@ -344,13 +344,13 @@ s32 YS__MISSION__IsNoExp(void) asm("YS__MISSION__IsNoExp");
 u8* YS__FORM_LEVEL__GetSummonTable(void) asm("YS__FORM_LEVEL__GetSummonTable");
 void func_001d7000(u8, u8*) asm("func_001d7000");
 void YS__LEVELUP__ShowEffectDrive(u32) asm("YS__LEVELUP__ShowEffectDrive");
-extern u8 D_0032e020[] asm("D_0032e020");
-extern u32 D_0034e948 asm("D_0034e948");
+extern u8 saveram_battle[] asm("saveram_battle");
+extern u32 ys_player asm("ys_player");
 void YS__SUMMON_LEVEL__add_exp(s32 n) asm("YS__SUMMON_LEVEL__add_exp");
 void YS__SUMMON_LEVEL__add_exp(s32 n) {
     if (n <= 0) return;
     if (YS__MISSION__IsNoExp()) return;
-    YsSaveData* g = (YsSaveData*)D_0032e020;
+    YsSaveData* g = (YsSaveData*)saveram_battle;
     s32 up = 0;
     g->summon_exp += n;
     while (1) {
@@ -362,7 +362,7 @@ void YS__SUMMON_LEVEL__add_exp(s32 n) {
         g->summon_exp -= ((YsSummonLevelEnt*)e)->exp;
         func_001d7000(lv, e);
     }
-    if (up) YS__LEVELUP__ShowEffectDrive(D_0034e948);
+    if (up) YS__LEVELUP__ShowEffectDrive(ys_player);
 }
 } // n001d6f28
 
@@ -374,7 +374,7 @@ void func_001d7000(u32 a0, u32 a1) {
     u8 buf[80];
     u32 s16 = a1;
     u32 s17 = a0;
-    u32 s18 = D_0034e948;
+    u32 s18 = ys_player;
 
     func_001b74b8((u32)buf);
     func_001b74c8((u32)buf, 0xc5bd);
@@ -399,7 +399,7 @@ void* YS__SAVERAM_BATTLE__get_partram(void*, s32) asm("YS__SAVERAM_BATTLE__get_p
 void func_00188bf8(void*, s32) asm("func_00188bf8");
 void YS__SAVERAM_BATTLE__set_partram(void*, s32, s32, s32) asm("YS__SAVERAM_BATTLE__set_partram");
 extern s32 D_0034ece8 asm("D_0034ece8");
-extern u8 D_0032e020 asm("D_0032e020");
+extern u8 saveram_battle asm("saveram_battle");
 void YS__MISSION__OptionInit(s32 id) asm("YS__MISSION__OptionInit");
 void YS__MISSION__OptionInit(s32 id) {
     switch (id) {
@@ -412,16 +412,16 @@ void YS__MISSION__OptionInit(s32 id) {
         D_0034ece8 = 3;
         break;
     case 176: case 179: case 184:
-        func_00188bf8(YS__SAVERAM_BATTLE__get_partram(&D_0032e020, 1), 41);
+        func_00188bf8(YS__SAVERAM_BATTLE__get_partram(&saveram_battle, 1), 41);
         break;
     case 182: case 183: case 186: case 296: case 297: case 298:
-        func_00188bf8(YS__SAVERAM_BATTLE__get_partram(&D_0032e020, 1), 384);
+        func_00188bf8(YS__SAVERAM_BATTLE__get_partram(&saveram_battle, 1), 384);
         break;
     case 187:
-        YS__SAVERAM_BATTLE__set_partram(&D_0032e020, 1, 41, 0);
+        YS__SAVERAM_BATTLE__set_partram(&saveram_battle, 1, 41, 0);
         break;
     case 189:
-        func_00188bf8(YS__SAVERAM_BATTLE__get_partram(&D_0032e020, 1), 43);
+        func_00188bf8(YS__SAVERAM_BATTLE__get_partram(&saveram_battle, 1), 43);
         break;
     }
 }
@@ -476,7 +476,7 @@ namespace n001d7380 {
 void worldmap__Manager__exit(void) asm("worldmap__Manager__exit");
 void YS__PARTRAM__pop_weapon(u32, u32) asm("YS__PARTRAM__pop_weapon");
 u32 YS__SAVERAM_BATTLE__get_partram(void*, u32) asm("YS__SAVERAM_BATTLE__get_partram");
-extern u8 D_0032e020[] asm("D_0032e020");
+extern u8 saveram_battle[] asm("saveram_battle");
 void YS__MISSION__OptionEnd(s32 a0) asm("YS__MISSION__OptionEnd");
 void YS__MISSION__OptionEnd(s32 a0) {
     switch (a0) {
@@ -493,7 +493,7 @@ void YS__MISSION__OptionEnd(s32 a0) {
     case 296:
     case 297:
     case 298:
-        YS__PARTRAM__pop_weapon(YS__SAVERAM_BATTLE__get_partram(D_0032e020, 1), 2);
+        YS__PARTRAM__pop_weapon(YS__SAVERAM_BATTLE__get_partram(saveram_battle, 1), 2);
         break;
     }
 }

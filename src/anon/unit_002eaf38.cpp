@@ -173,7 +173,7 @@ struct V3 {
     }
 } __attribute__((aligned(16)));
 struct B3 { f32 v[8]; };
-extern u8* D_0034e948 asm("D_0034e948");
+extern u8* ys_player asm("ys_player");
 s32 skateboard_is_action_3d_or_33(u8*) asm("skateboard_is_action_3d_or_33");
 void* YS__UNIT_GROUP__Search(s32) asm("YS__UNIT_GROUP__Search");
 s32 YS__OBJ__set_path(u8*, s32, void*) asm("YS__OBJ__set_path");
@@ -225,7 +225,7 @@ extern "C" void Ts__CheckEdge(u8* self) {
     if (dpcmp(fptodp(len), 300.0) >= 0) return;
     if (!(300.0f < vlen(&d))) return;
     {
-    s32 o = ((TsSkateObj*)D_0034e948)->field_b44;
+    s32 o = ((TsSkateObj*)ys_player)->field_b44;
     s32 e = skateboard_get_field_23c(self);
     B3 b;
     void* tc = &b;
@@ -737,7 +737,7 @@ void ACTION_SKATEBOARDJUMP::land(YS::OBJ* obj) {
 extern "C" void Ts__CheckEdge(u8*);
 extern "C" s32 Ts__CheckCancel(u8*);
 s32 h_0017cb48(void*, void*) asm("YS__ACTION_JUMP__is_change_fall_motion");
-extern f32* D_00352130 asm("D_00352130");
+extern f32* ys_pref_player asm("ys_pref_player");
 
 void rail_2ec248(void** c, u8* o) {
     Ts__CheckEdge(o);
@@ -750,7 +750,7 @@ void rail_2ec248(void** c, u8* o) {
         f &= ~0x20000;
         f &= ~0x40000;
         ((TsSkateObj*)o)->flags_108 = f;
-        if (((TsSkateObj*)o)->flags_588 & 4) ((TsSkateObj*)o)->field_9b0 = D_00352130[1];
+        if (((TsSkateObj*)o)->flags_588 & 4) ((TsSkateObj*)o)->field_9b0 = ys_pref_player[1];
     }
     if ((((TsSkateObj*)o)->flags_108 & 0x40000) && 6.0f < ((TsSkateObj*)o)->field_d0 && ((TsSkateObj*)o)->field_d0 < ((TsSkateObj*)o)->field_d4 - 5.0f) {
         (*(void (**)(void*, void*))(*(u8**)c + 16))(c, o);

@@ -37,7 +37,7 @@ s32 func_0014aba8(void);
 void func_0014aa58(s32, s32, s32);
 void dk__Fade__fadeIn(s32, s32, s32);
 }
-extern u8 D_0032bae0;           // language
+extern u8 area_current;           // language
 extern const char* D_003511c4;  // libretto file name format
 
 static u32 D_01d48cc0 __attribute__((aligned(4)));  // table handle
@@ -45,7 +45,7 @@ static u8* D_01d48cc4 __attribute__((aligned(4)));  // table data
 static LibrettoPool D_01d48cc8;
 
 void YS__LIBRETTO__make_filename(char* buf) {
-    sprintf(buf, D_003511c4, func_00105ee8(D_0032bae0));
+    sprintf(buf, D_003511c4, func_00105ee8(area_current));
 }
 
 void YS__LIBRETTO__Read(void) {

@@ -35,9 +35,9 @@ typedef struct { u8 pad0[4]; s32 set; u8 pad1[24]; u8 mode; u8 b33; u8 b34; u8 b
 typedef struct { u8 pad0[12]; s32* off; } Ctx1fd368;
 typedef struct { u8 pad0[16]; u8* sets; } Res1fd368;
 typedef struct { u8 pad0[16]; M1fd368 m16; u8 m80[64]; s32 p144; s32 p148; } Ovr1fd368;
-extern Res1fd368* D_01d9e6e4 asm("D_01d9e6e4");
-extern Ovr1fd368* D_01d9e6e8 asm("D_01d9e6e8");
-extern M1fd368 D_01d9e840 asm("D_01d9e840");
+extern Res1fd368* ppp_data_header asm("ppp_data_header");
+extern Ovr1fd368* ppp_cur_pobj asm("ppp_cur_pobj");
+extern M1fd368 ppp_view_matrix asm("ppp_view_matrix");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
@@ -55,7 +55,7 @@ void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c)
     if (e->set == 0xffff) return;
     col = base + c->off[0] + 160;
     if ((r.rgba[3] = col[11]) == 0) return;
-    set = D_01d9e6e4->sets + e->set * 36;
+    set = ppp_data_header->sets + e->set * 36;
     m = *(Mdl1fd368**)(set + 28);
     r.flags = 0;
     if (e->mode & 2) {
@@ -69,7 +69,7 @@ void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c)
     }
     if (!(m->flags & 2)) r.flags |= 16;
     *(u16*)((u8*)&r + 8) = m->tex;
-    g = D_01d9e6e8;
+    g = ppp_cur_pobj;
     r.b10 = 0;
     r.w28 = 0;
     r.p56 = g->p144;
@@ -99,13 +99,13 @@ void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c)
 namespace n001fd530 {
 struct In { s32 id; f32 x, y, z; f32 sx, sy, sz; u8 mode; };
 struct M { f32 m[4][4]; } __attribute__((aligned(16)));
-extern u8* D_01d9e6e8 asm("D_01d9e6e8");
+extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern f32 D_00354be0[] asm("D_00354be0");
 extern u8 D_01d9e6f0[] asm("D_01d9e6f0");
 extern u8 D_01d9e730[] asm("D_01d9e730");
-extern u8 D_01d9e840[] asm("D_01d9e840");
+extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 extern u8 D_01d9e880[] asm("D_01d9e880");
-extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
+extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 void sceVu0ScaleVector(void*, void*, f32) asm("sceVu0ScaleVector");
 void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
@@ -114,19 +114,19 @@ void func_001fd530(u8* o, In* in, u8* t)
 {
     M m;
     u8* p = o + (*(s32**)(t + 12))[0] + 160;
-    sceVu0ScaleVector(m.m[0], D_01d9e6e8 + 16, in->sx);
-    sceVu0ScaleVector(m.m[1], D_01d9e6e8 + 32, in->sy);
-    sceVu0ScaleVector(m.m[2], D_01d9e6e8 + 48, in->sz);
-    sceVu0CopyVector(m.m[3], D_01d9e6e8 + 64);
+    sceVu0ScaleVector(m.m[0], ppp_cur_pobj + 16, in->sx);
+    sceVu0ScaleVector(m.m[1], ppp_cur_pobj + 32, in->sy);
+    sceVu0ScaleVector(m.m[2], ppp_cur_pobj + 48, in->sz);
+    sceVu0CopyVector(m.m[3], ppp_cur_pobj + 64);
     switch (in->mode) {
     case 0:
         m.m[3][0] += in->x;
         m.m[3][1] += in->y;
         m.m[3][2] += in->z;
-        sceVu0MulMatrix(&m, D_01d9e840, &m);
+        sceVu0MulMatrix(&m, ppp_view_matrix, &m);
         break;
     case 1:
-        sceVu0MulMatrix(&m, D_01d9e840, &m);
+        sceVu0MulMatrix(&m, ppp_view_matrix, &m);
         m.m[3][0] += in->x;
         m.m[3][1] += in->y;
         m.m[3][2] += in->z;
@@ -145,7 +145,7 @@ void func_001fd530(u8* o, In* in, u8* t)
         m.m[3][2] += in->z;
         break;
     }
-    sceVu0MulMatrix(p, D_01d9e8c0, &m);
+    sceVu0MulMatrix(p, ppp_proj_matrix, &m);
 }
 }  // namespace n001fd530
 
@@ -154,12 +154,12 @@ namespace n001fd728 {
 struct In { s32 id; f32 x, y, z; f32 sx, sy, sz; u8 mode; };
 struct M { f32 m[4][4]; } __attribute__((aligned(16)));
 struct V { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern u8* D_01d9e6e8 asm("D_01d9e6e8");
+extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern f32 D_00354be0[] asm("D_00354be0");
 extern u8 D_01d9e6f0[] asm("D_01d9e6f0");
 extern u8 D_01d9e730[] asm("D_01d9e730");
-extern u8 D_01d9e840[] asm("D_01d9e840");
-extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
+extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
+extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 void sceVu0ScaleVector(void*, void*, f32) asm("sceVu0ScaleVector");
 void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
@@ -170,10 +170,10 @@ void func_001fd728(u8* o, In* in, u8* t)
     M m;
     V v;
     u8* p = o + (*(s32**)(t + 12))[0] + 160;
-    sceVu0ScaleVector(m.m[0], D_01d9e6e8 + 16, D_00354be0[0]);
-    sceVu0ScaleVector(m.m[1], D_01d9e6e8 + 32, D_00354be0[1]);
-    sceVu0ScaleVector(m.m[2], D_01d9e6e8 + 48, D_00354be0[2]);
-    sceVu0CopyVector(&v, D_01d9e6e8 + 64);
+    sceVu0ScaleVector(m.m[0], ppp_cur_pobj + 16, D_00354be0[0]);
+    sceVu0ScaleVector(m.m[1], ppp_cur_pobj + 32, D_00354be0[1]);
+    sceVu0ScaleVector(m.m[2], ppp_cur_pobj + 48, D_00354be0[2]);
+    sceVu0CopyVector(&v, ppp_cur_pobj + 64);
     v.x *= in->sx;
     v.y *= in->sy;
     v.z *= in->sz;
@@ -182,10 +182,10 @@ void func_001fd728(u8* o, In* in, u8* t)
         v.x += in->x;
         v.y += in->y;
         v.z += in->z;
-        sceVu0ApplyMatrix(m.m[3], D_01d9e840, &v);
+        sceVu0ApplyMatrix(m.m[3], ppp_view_matrix, &v);
         break;
     case 1:
-        sceVu0ApplyMatrix(m.m[3], D_01d9e840, &v);
+        sceVu0ApplyMatrix(m.m[3], ppp_view_matrix, &v);
         m.m[3][0] += in->x;
         m.m[3][1] += in->y;
         m.m[3][2] += in->z;
@@ -198,7 +198,7 @@ void func_001fd728(u8* o, In* in, u8* t)
         sceVu0ApplyMatrix(m.m[3], D_01d9e730, m.m[3]);
         break;
     }
-    sceVu0MulMatrix(p, D_01d9e8c0, &m);
+    sceVu0MulMatrix(p, ppp_proj_matrix, &m);
 }
 }  // namespace n001fd728
 
@@ -215,13 +215,13 @@ struct Arg1 { s32 w0; s32 idx; u8 b8, b9, b10, b11, b12, b13, b14; };
 struct Arg2 { u8 pad[12]; s32* off; };
 struct Col { u8 pad[8]; u8 r, g, b, a; };
 struct Mtx { f32 m[4][4]; } __attribute__((aligned(16)));
-extern Sys* D_01d9e6e4 asm("D_01d9e6e4");
-extern Sys2* D_01d9e6e8 asm("D_01d9e6e8");
+extern Sys* ppp_data_header asm("ppp_data_header");
+extern Sys2* ppp_cur_pobj asm("ppp_cur_pobj");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
-extern u8 D_01d9e840[] asm("D_01d9e840");
+extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
 void func_001fd948(u8* base, Arg1* a, Arg2* b) asm("func_001fd948");
@@ -233,7 +233,7 @@ void func_001fd948(u8* base, Arg1* a, Arg2* b) {
     Col* c = (Col*)(base + b->off[0] + 0xa0);
     prm.c27 = c->a;
     if (prm.c27 == 0) return;
-    Slot* s = &D_01d9e6e4->slots[idx];
+    Slot* s = &ppp_data_header->slots[idx];
     u32* h = s->h;
     prm.flags = 0; if (a->b8 & 2) { prm.flags = 4; u32 h1a = *h & 1; if (!h1a) prm.flags |= 8; } else { if ((u8)(a->b8 & 1)) prm.flags = 128; u32 h1 = *h & 1; if (!h1) prm.flags |= 8; }
     if (!(*h & 2)) prm.flags |= 0x10;
@@ -242,12 +242,12 @@ void func_001fd948(u8* base, Arg1* a, Arg2* b) {
     if (a->b10) {
         prm.flags |= 0x2000;
         prm.p48 = &m;
-        sceVu0MulMatrix(&m, D_01d9e840, D_01d9e6e8->a16);
+        sceVu0MulMatrix(&m, ppp_view_matrix, ppp_cur_pobj->a16);
     }
     if (a->b12) prm.w68 = base + b->off[2] + 0xa0; else prm.w68 = 0;
     Sys2* g;
     *(u16*)((u8*)&prm + 8) = ((u16*)h)[0x16 / 2];
-    g = D_01d9e6e8;
+    g = ppp_cur_pobj;
     prm.w28 = 0;
     prm.b10 = 0;
     prm.w56 = g->w144;
@@ -283,13 +283,13 @@ struct Arg1 { s32 w0; s32 idx; u16 h8; u8 b10, b11, b12, b13, b14; };
 struct Arg2 { u8 pad[12]; s32* off; };
 struct Col { u8 pad[8]; u8 r, g, b, a; };
 struct Mtx { f32 m[4][4]; } __attribute__((aligned(16)));
-extern Sys* D_01d9e6e4 asm("D_01d9e6e4");
-extern Sys2* D_01d9e6e8 asm("D_01d9e6e8");
+extern Sys* ppp_data_header asm("ppp_data_header");
+extern Sys2* ppp_cur_pobj asm("ppp_cur_pobj");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
-extern u8 D_01d9e840[] asm("D_01d9e840");
+extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
 void func_001fdb90(u8* base, Arg1* a, Arg2* b) asm("func_001fdb90");
@@ -302,7 +302,7 @@ void func_001fdb90(u8* base, Arg1* a, Arg2* b) {
     Col* c = (Col*)(base + b->off[0] + 0xa0);
     prm.c27 = c->a;
     if (prm.c27 == 0) return;
-    Slot* s = &D_01d9e6e4->slots[idx];
+    Slot* s = &ppp_data_header->slots[idx];
     u32* h = s->h;
     prm.flags = 0; if (a->b10 & 2) { prm.flags = 4; u32 h1a = *h & 1; if (!h1a) prm.flags |= 8; } else { if ((u8)(a->b10 & 1)) prm.flags = 128; u32 h1 = *h & 1; if (!h1) prm.flags |= 8; }
     if (!(*h & 2)) prm.flags |= 0x10;
@@ -311,13 +311,13 @@ void func_001fdb90(u8* base, Arg1* a, Arg2* b) {
     if (a->b12) {
         prm.flags |= 0x2000;
         prm.p48 = &m;
-        sceVu0MulMatrix(&m, D_01d9e840, D_01d9e6e8->a16);
+        sceVu0MulMatrix(&m, ppp_view_matrix, ppp_cur_pobj->a16);
     }
     if (a->b14) prm.w68 = base + b->off[2] + 0xa0; else prm.w68 = 0;
     // w28 through a cast (no field info, like the h8 store) and first: retail stores it before h8.
     *(s32*)((u8*)&prm + 28) = 0;
     *(u16*)((u8*)&prm + 8) = a->h8;
-    g = D_01d9e6e8;
+    g = ppp_cur_pobj;
     prm.b10 = 0;
     prm.w56 = g->w144;
     prm.w60 = g->w148;
@@ -352,13 +352,13 @@ void func_001fddc8(u8* a0, u8* t) {
 namespace n001fddf8 {
 struct V { f32 x, vx, ax, y, vy, ay; };
 struct In { s32 id; s32 pad; f32 x, vx, ax, y, vy, ay; };
-extern u32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern u32 ppp_stop asm("ppp_stop");
+extern u8* ppp_part_mng asm("ppp_part_mng");
 void func_001fddf8(u8* a0, In* in, u8* t) asm("func_001fddf8");
 void func_001fddf8(u8* a0, In* in, u8* t) {
     V* m = (V*)(a0 + (*(s32**)(t + 12))[2] + 160);
-    if (D_01d9ea9c) return;
-    if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
+    if (ppp_stop) return;
+    if (*(u64*)(ppp_part_mng + 168) & 0xff0000ff00ULL) return;
     m->vx += m->ax;
     m->x += m->vx;
     m->vy += m->ay;
@@ -409,9 +409,9 @@ typedef struct { u8 pad0[4]; s32 set; u8 pad1[24]; u8 mode; u8 b33; u8 b34; u8 b
 typedef struct { u8 pad0[12]; s32* off; } Ctx1fded0;
 typedef struct { u8 pad0[16]; u8* sets; } Res1fded0;
 typedef struct { u8 pad0[16]; M1fded0 m16; u8 m80[64]; s32 p144; s32 p148; } Ovr1fded0;
-extern Res1fded0* D_01d9e6e4 asm("D_01d9e6e4");
-extern Ovr1fded0* D_01d9e6e8 asm("D_01d9e6e8");
-extern M1fded0 D_01d9e840 asm("D_01d9e840");
+extern Res1fded0* ppp_data_header asm("ppp_data_header");
+extern Ovr1fded0* ppp_cur_pobj asm("ppp_cur_pobj");
+extern M1fded0 ppp_view_matrix asm("ppp_view_matrix");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
@@ -431,7 +431,7 @@ void pppDrawMdlTs3Draw(u8* base, Ent1fded0* e, Ctx1fded0* c)
     if (e->set == 0xffff) return;
     col = base + c->off[0] + 160;
     if ((r.rgba[3] = col[11]) == 0) return;
-    set = D_01d9e6e4->sets + e->set * 36;
+    set = ppp_data_header->sets + e->set * 36;
     m = *(Mdl1fded0**)(set + 28);
     r.flags = 0;
     if (e->mode & 2) {
@@ -449,12 +449,12 @@ void pppDrawMdlTs3Draw(u8* base, Ent1fded0* e, Ctx1fded0* c)
     if (e->b34) {
         r.flags |= 0x2000;
         r.mtx = &tmp;
-        sceVu0MulMatrix(&tmp, &D_01d9e840, &D_01d9e6e8->m16);
+        sceVu0MulMatrix(&tmp, &ppp_view_matrix, &ppp_cur_pobj->m16);
     }
     if (e->b36) r.p68 = base + c->off[3] + 160;
     else r.p68 = 0;
     *(u16*)((u8*)&r + 8) = m->tex;
-    g = D_01d9e6e8;
+    g = ppp_cur_pobj;
     r.w28 = 0;
     r.b10 = 0;
     r.p56 = g->p144;

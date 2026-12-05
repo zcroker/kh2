@@ -51,11 +51,11 @@ struct ColD { f32 r, g, b, a; u8 pad[16]; };
 struct EmD { f32 v[4]; PartD* parts; u8* p20; ColD* cols; s32 count; };
 struct ParD { u8 pad0[4]; s32 id; u8 b8, b9, b10, b11, b12, b13; u8 pad14[2]; f32 x, y, z; u8 pad28[266 - 28]; u8 b266; };
 struct CtxD { u8 pad0[12]; s32* off; };
-extern BankD* D_01d9e6e4 asm("D_01d9e6e4");
-extern ViewD* D_01d9e6e8 asm("D_01d9e6e8");
+extern BankD* ppp_data_header asm("ppp_data_header");
+extern ViewD* ppp_cur_pobj asm("ppp_cur_pobj");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
-extern f32 D_01d9e8c0[4][4] asm("D_01d9e8c0");
+extern f32 ppp_proj_matrix[4][4] asm("ppp_proj_matrix");
 s32 megabirth_model_can_update(EmD*, ParD*) asm("megabirth_model_can_update");
 void megabirth_model_reset_matrix(ObjD*, ParD*, EmD*) asm("megabirth_model_reset_matrix");
 void megabirth_model_set_matrix(ObjD*, f32 (*)[4], ParD*, PartD*, u8*, f32 (*)[4], u8) asm("megabirth_model_set_matrix");
@@ -63,7 +63,7 @@ void sceVu0AddVector(f32*, f32*, VecD*) asm("sceVu0AddVector");
 void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]) asm("sceVu0MulMatrix");
 s32 ppp_model_make_packet(ModelD*, PkD*, s32) asm("ppp_model_make_packet");
 void func_00208cb0(u8* base, ParD* d, CtxD* c) asm("func_00208cb0");
-static inline void ini(PkD* q, void* m) { q->f1c = 0; q->f38 = D_01d9e6e8->f90; q->f3c = D_01d9e6e8->f94; q->tex = D_01d9eac0; q->f0c = 0; q->flags = 32; q->mtx = m; q->pos = 0; q->f40 = 0; }
+static inline void ini(PkD* q, void* m) { q->f1c = 0; q->f38 = ppp_cur_pobj->f90; q->f3c = ppp_cur_pobj->f94; q->tex = D_01d9eac0; q->f0c = 0; q->flags = 32; q->mtx = m; q->pos = 0; q->f40 = 0; }
 void func_00208cb0(u8* base, ParD* d, CtxD* c)
 {
     EmD* e = (EmD*)(base + c->off[2] + 160);
@@ -83,7 +83,7 @@ void func_00208cb0(u8* base, ParD* d, CtxD* c)
     if (!megabirth_model_can_update(e, d)) return;
     if (d->id == 0xffff) return;
     megabirth_model_reset_matrix(&o, d, e);
-    ent = &D_01d9e6e4->ents[d->id];
+    ent = &ppp_data_header->ents[d->id];
     md = ent->model;
     if (d->b13) {
         p.m2 = m2;
@@ -117,7 +117,7 @@ void func_00208cb0(u8* base, ParD* d, CtxD* c)
             megabirth_model_set_matrix(&o, m, d, pt, w, m2, d->b13);
             if (d->b13) {
                 sceVu0AddVector(m2[3], m2[3], &v);
-                sceVu0MulMatrix(m2, D_01d9e8c0, m2);
+                sceVu0MulMatrix(m2, ppp_proj_matrix, m2);
             }
             a = (s32)((f32)ca + (f32)pt->c[3] - pt->fade);
             r = cr + pt->c[0];

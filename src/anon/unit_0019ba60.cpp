@@ -143,12 +143,12 @@ u32 get_type_19bc38(Obj_19bc38*) asm("_ZN2YS3OBJ8get_typeEv");
 s32 each_coll_19bc38(Obj_19bc38*, s32, void*) asm("_ZN2YS3OBJ14each_collisionEiPKNS_14COLLISION_ELEME");
 s32 battle_19bc38(void) asm("_ZN2YS6STATUS12IsBattleModeEv");
 s32 attach_19bc38(Obj_19bc38*) asm("_ZN2YS3OBJ9is_attachEv");
-extern u32 D_0034f240 asm("D_0034f240");
+extern u32 ys_status_flags asm("ys_status_flags");
 s32 YS__OBJ__can_lockon(Obj_19bc38* p) asm("YS__OBJ__can_lockon");
 s32 YS__OBJ__can_lockon(Obj_19bc38* p) {
     switch (get_type_19bc38(p)) {
     case 8: case 13:
-        if (battle_19bc38() && (D_0034f240 & 0x10000)) return 0;
+        if (battle_19bc38() && (ys_status_flags & 0x10000)) return 0;
     default:
         if (attach_19bc38(p) && (YS_OBJ(p->p570)->flags_588 & 0x80)) return 0;
         if (!(p->f7f8 & 0x400)) return 0;
@@ -604,7 +604,7 @@ LAB_RET:
 // ---- 0019c650 from src/anon/batch_wcx.cpp
 namespace n0019c650 {
 extern u8 D_00350e8c asm("D_00350e8c");
-extern u32 D_0034f240 asm("D_0034f240");
+extern u32 ys_status_flags asm("ys_status_flags");
 s32 func_0019c590(void) asm("func_0019c590");
 s32 func_0019c768(u8*) asm("func_0019c768");
 s32 func_002be5f8(void) asm("func_002be5f8");
@@ -616,7 +616,7 @@ s32 func_0019c650(u8* p)
     u32 b = f & 0x80;
     u32 a = f & 0x200;
     r = 0;
-    if (b || a || D_00350e8c || func_0019c590() || (D_0034f240 & 0x1000) || func_0019c768(p) || func_002be5f8()) r = 1;
+    if (b || a || D_00350e8c || func_0019c590() || (ys_status_flags & 0x1000) || func_0019c768(p) || func_002be5f8()) r = 1;
     return r;
 }
 }  // namespace n0019c650
@@ -1001,7 +1001,7 @@ struct W1720Obj {
     u8 pad20[8];
     W1720Owner* owner;
 };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void func_00190128(W1720Rec*) asm("func_00190128");
 s32 func_00190140(W1720Rec*) asm("func_00190140");
 void YS__TARGET__search_by_kind(W1720Rec*, s32, W1720Owner*) asm("YS__TARGET__search_by_kind");
@@ -1040,7 +1040,7 @@ void YS__LOCKON__check_lockon(W1720Obj* self) {
             rec = self->rec;
             func_0019ca90(self, 2, &rec);
         } else if (self->timer > 0.0f && YS__OBJ__is_hit_attack(self->rec.w[0]) != 0) {
-            self->timer -= D_00349e10;
+            self->timer -= dk_vsync_func_frame_time;
         } else {
             YS__TARGET__search_by_kind(&rec, 6, self->owner);
             if (func_00190140(&rec) != 0) {
@@ -1096,7 +1096,7 @@ void YS__LOCKON__check_lockon(W1720Obj* self) {
 namespace n0019d188 {
 typedef s32 (*IFn)(void*);
 s32 func_001c8ab0(u8*) asm("func_001c8ab0");
-extern u32 D_0034f240 asm("D_0034f240");
+extern u32 ys_status_flags asm("ys_status_flags");
 void YS__LOCKON__release(u8*) asm("YS__LOCKON__release");
 void YS__LOCKON__check_release(u8*) asm("YS__LOCKON__check_release");
 void YS__LOCKON__check_lockon(u8*) asm("YS__LOCKON__check_lockon");
@@ -1104,7 +1104,7 @@ void YS__LOCKON__update_mark(u8*) asm("YS__LOCKON__update_mark");
 void YS__LOCKON__exec(u8* p) asm("YS__LOCKON__exec");
 void YS__LOCKON__exec(u8* p) {
     u8* o;
-    if (func_001c8ab0(p) == 1 || (D_0034f240 & 0x4000) || !(o = (u8*)YS_LOCKON(p)->player) ||
+    if (func_001c8ab0(p) == 1 || (ys_status_flags & 0x4000) || !(o = (u8*)YS_LOCKON(p)->player) ||
         (YS_OBJ(o)->ctl->flags_8 & 0x20000)) {
         YS__LOCKON__release(p);
         return;
@@ -1630,7 +1630,7 @@ body:
 // ---- 0019dd10 from src/anon/batch_w1984_nsa.cpp
 namespace n0019dd10 {
 struct TgtD { u8 pad[32]; };
-extern s32 D_0034f240 asm("D_0034f240");
+extern s32 ys_status_flags asm("ys_status_flags");
 void func_00190128(void*) asm("func_00190128");
 void dd_set_obj(TgtD*, u32, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 s32 YS__OBJ__is_disable_rc(u8*) asm("YS__OBJ__is_disable_rc");
@@ -1654,7 +1654,7 @@ void YS__RC_SEARCHER__exec(u8* self)
     u8* ob = (u8*)YS_RCS(self)->owner->command->owner;
     func_00190128(&tgt);
     if (YS__OBJ__is_disable_rc(ob)) return;
-    if (D_0034f240 & 0x4000) return;
+    if (ys_status_flags & 0x4000) return;
     if (YS_OBJ(ob)->flags_588 & 0x80) {
         s32 a1 = YS_OBJ(ob)->field_b48;
         if (a1 && YS__RC_SEARCHER__check_set(self, a1, ob + 0x9f4, 201, 0)) self[9] = 8;
@@ -2068,7 +2068,7 @@ void func_00190878(Rec*, s32, s32) asm("func_00190878");
 Ent* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 u16* YS__COMMAND_ELEM__Get(u16) asm("YS__COMMAND_ELEM__Get");
 s32 YS__RC_SEARCHER__CheckAutoCommand(s32, Ent*, u16*) asm("YS__RC_SEARCHER__CheckAutoCommand");
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 rand_state asm("rand_state");
 struct Obj {
     Info* in;
     void Set(u16*, Rec*, s32, s32) asm("YS__RC_SEARCHER__set");
@@ -2095,9 +2095,9 @@ s32 Obj::Pick(s32 key, u16* ids, s32 cnt) {
         }
     }
     if (n > 0) {
-        D_003638d0 *= 0x10dcd;
+        rand_state *= 0x10dcd;
         u32 m = n;
-        s32 idx = (u64)D_003638d0 / ((0x100000000ull + (m - 1)) / m);
+        s32 idx = (u64)rand_state / ((0x100000000ull + (m - 1)) / m);
         Set(list[idx], &rec, 0, 0);
         return 1;
     }

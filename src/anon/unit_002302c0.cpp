@@ -272,7 +272,7 @@ struct E23b { s32 f0; s32 f4; s32 f8; u8 pc[28]; };
 struct T23 { u32 p0; s16 s4; };
 struct E23c { T23* p; u32 x; };
 extern E23a* D_0035dcec asm("D_0035dcec");
-extern E23b* D_0035dcfc asm("D_0035dcfc");
+extern E23b* sa_event_entry_pool asm("sa_event_entry_pool");
 extern E23c* D_0035dce8 asm("D_0035dce8");
 /*TARGET 002308c8*/
 void sa__EVENT__set_bin_spline_seq(A23* a) asm("sa__EVENT__set_bin_spline_seq");
@@ -281,7 +281,7 @@ void sa__EVENT__set_bin_spline_seq(A23* a) {
         if (D_0035dcec[i].a == 0) {
             D_0035dcec[i].c = 0;
             for (s32 j = 0; j < 96; j++) {
-                if (D_0035dcfc[j].f0 >= 0 && a->s4 == D_0035dcfc[j].f4) D_0035dcec[i].c = D_0035dcfc[j].f8;
+                if (sa_event_entry_pool[j].f0 >= 0 && a->s4 == sa_event_entry_pool[j].f4) D_0035dcec[i].c = sa_event_entry_pool[j].f8;
             }
             for (s32 k = 0; k < 64; k++) {
                 if (D_0035dce8[k].p && D_0035dce8[k].p->s4 == a->u10) {
@@ -583,20 +583,20 @@ namespace n002311c0 {
 
 struct K231 { u8 b[16]; };
 struct H231 { u8 pad[6]; struct { u16 start, count; } ch[8]; u8 pad2[40 - 38]; K231 keys[1]; };
-extern u8 D_0035de90[8][32] asm("D_0035de90");
+extern u8 sa_event_channels[8][32] asm("sa_event_channels");
 f32 sa__EVENT__calcValue_2(K231*, s32, void*, f32) asm("sa__EVENT__calcValue_2");
 /*TARGET 002311c0*/
 void sa__EVENT__calcValue_enc(f32* out, H231* h, f32 t) asm("sa__EVENT__calcValue_enc");
 void sa__EVENT__calcValue_enc(f32* out, H231* h, f32 t)
 {
-    if (h->ch[0].count) out[0] = sa__EVENT__calcValue_2(&h->keys[h->ch[0].start], h->ch[0].count, D_0035de90[0], t);
-    if (h->ch[1].count) out[1] = -sa__EVENT__calcValue_2(&h->keys[h->ch[1].start], h->ch[1].count, D_0035de90[1], t);
-    if (h->ch[2].count) out[2] = -sa__EVENT__calcValue_2(&h->keys[h->ch[2].start], h->ch[2].count, D_0035de90[2], t);
-    if (h->ch[3].count) out[3] = sa__EVENT__calcValue_2(&h->keys[h->ch[3].start], h->ch[3].count, D_0035de90[3], t);
-    if (h->ch[4].count) out[4] = -sa__EVENT__calcValue_2(&h->keys[h->ch[4].start], h->ch[4].count, D_0035de90[4], t);
-    if (h->ch[5].count) out[5] = -sa__EVENT__calcValue_2(&h->keys[h->ch[5].start], h->ch[5].count, D_0035de90[5], t);
-    if (h->ch[6].count) out[6] = sa__EVENT__calcValue_2(&h->keys[h->ch[6].start], h->ch[6].count, D_0035de90[6], t) * 3.14159274f / 180.0f;
-    if (h->ch[7].count) out[7] = sa__EVENT__calcValue_2(&h->keys[h->ch[7].start], h->ch[7].count, D_0035de90[7], t);
+    if (h->ch[0].count) out[0] = sa__EVENT__calcValue_2(&h->keys[h->ch[0].start], h->ch[0].count, sa_event_channels[0], t);
+    if (h->ch[1].count) out[1] = -sa__EVENT__calcValue_2(&h->keys[h->ch[1].start], h->ch[1].count, sa_event_channels[1], t);
+    if (h->ch[2].count) out[2] = -sa__EVENT__calcValue_2(&h->keys[h->ch[2].start], h->ch[2].count, sa_event_channels[2], t);
+    if (h->ch[3].count) out[3] = sa__EVENT__calcValue_2(&h->keys[h->ch[3].start], h->ch[3].count, sa_event_channels[3], t);
+    if (h->ch[4].count) out[4] = -sa__EVENT__calcValue_2(&h->keys[h->ch[4].start], h->ch[4].count, sa_event_channels[4], t);
+    if (h->ch[5].count) out[5] = -sa__EVENT__calcValue_2(&h->keys[h->ch[5].start], h->ch[5].count, sa_event_channels[5], t);
+    if (h->ch[6].count) out[6] = sa__EVENT__calcValue_2(&h->keys[h->ch[6].start], h->ch[6].count, sa_event_channels[6], t) * 3.14159274f / 180.0f;
+    if (h->ch[7].count) out[7] = sa__EVENT__calcValue_2(&h->keys[h->ch[7].start], h->ch[7].count, sa_event_channels[7], t);
 }
 }  // namespace n002311c0
 

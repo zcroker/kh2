@@ -11,7 +11,7 @@
 
 // Voice handle embedded in the party object at 0xb08 (party.voice points at it once a bank exists).
 struct YsPartyVoice {
-    u32 vt;          // 0x00 (D_00350e60)
+    u32 vt;          // 0x00 (ys_voice_iop_vtable)
     s32 active;      // 0x04 set to 1 when the bank is bound
     s32 field_8;     // 0x08
     s32 field_c;     // 0x0c

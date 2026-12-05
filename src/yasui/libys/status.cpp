@@ -26,24 +26,24 @@ struct StatusFlags {
     StatusFlags() { bits = 0; }
 };
 
-StatusFlags D_0034f240;  // status flags
+StatusFlags ys_status_flags;  // status flags
 
-static u32 D_01c61958 __attribute__((aligned(4)));  // mode (0 field, 1 battle, 2 forced)
+static u32 ys_status_mode __attribute__((aligned(4)));  // mode (0 field, 1 battle, 2 forced)
 static f32 D_01c6195c __attribute__((aligned(4)));  // battle hold time
 static f32 D_01c61960 __attribute__((aligned(4)));  // mode switch delay
-static f32 D_01c61964 __attribute__((aligned(4)));  // prize ratio
-static f32 D_01c61968 __attribute__((aligned(4)));  // lock-on ratio
-static f32 D_01c6196c __attribute__((aligned(4)));  // lock-out range
+static f32 ys_status_prize_ratio __attribute__((aligned(4)));  // prize ratio
+static f32 ys_status_lock_on_ratio __attribute__((aligned(4)));  // lock-on ratio
+static f32 ys_status_lock_out_range __attribute__((aligned(4)));  // lock-out range
 
 struct P191e40 { u8 pad[0x160]; u32 flags; u8 pad2[0xb50 - 0x164]; s32 state; };
 
 extern "C" {
-extern f32 D_00349e10;  // frame time
-extern u8* D_0034e948;  // player
+extern f32 dk_vsync_func_frame_time;  // frame time
+extern u8* ys_player;  // player
 extern u8 D_00351ec0[];
 extern u8 D_00351ec8[];
-extern u8* D_00352130;
-extern u16 D_0032bae0;  // room
+extern u8* ys_pref_player;
+extern u16 area_current;  // room
 s32 YS__OBJ__is_exist(u8*);
 s32 func_001b58a8(void);
 s32 YS__MAGIC__IsFriendCasting(void);
@@ -68,12 +68,12 @@ void YS__STATUS__CheckEnemy(void);
 void u_tail0_001917d0(void) asm("_Z16u_tail0_001917d0v");
 
 void YS__STATUS__Reset(void) {
-    D_0034f240.bits = 0;
+    ys_status_flags.bits = 0;
     YS__STATUS__Init(0);
     f32 a = 1.0f;
     D_01c61960 = 0;
     D_01c6195c = 30.0f;
-    D_01c61964 = a;
+    ys_status_prize_ratio = a;
     YS__STATUS__SetLockOnRatio(a);
 }
 
@@ -81,9 +81,9 @@ void YS__STATUS__Reset(void) {
 
 namespace YS {
 
-u32 STATUS::GetMode() { return D_01c61958; }
+u32 STATUS::GetMode() { return ys_status_mode; }
 
-u32 STATUS::IsBattleMode() { return D_01c61958 != 0; }
+u32 STATUS::IsBattleMode() { return ys_status_mode != 0; }
 
 }  // namespace YS
 
@@ -91,26 +91,26 @@ extern "C" {
 
 void u_tail0_001917d0(void) {
     YS__STATUS__CheckEnemy();
-    if (D_01c61958 == 2) return;
+    if (ys_status_mode == 2) return;
     s32 n = YS__STATUS__CheckBattleMode();
-    if (0.0f < D_01c6195c) D_01c6195c -= D_00349e10;
-    if (D_01c61958 != n) {
-        if (0.0f < D_01c6195c || (D_01c61960 -= D_00349e10) <= 0.0f) YS__STATUS__Init(n);
+    if (0.0f < D_01c6195c) D_01c6195c -= dk_vsync_func_frame_time;
+    if (ys_status_mode != n) {
+        if (0.0f < D_01c6195c || (D_01c61960 -= dk_vsync_func_frame_time) <= 0.0f) YS__STATUS__Init(n);
     }
-    if (D_01c61958 == n) {
+    if (ys_status_mode == n) {
         if (n == 1) D_01c61960 = 120.0f;
         else D_01c61960 = 45.0f;
     }
-    if (D_01c61958 == 0) func_001a3710();
+    if (ys_status_mode == 0) func_001a3710();
 }
 
 s32 YS__STATUS__CheckBattleMode(void) {
-    if (!YS__OBJ__is_exist(D_0034e948)) {
+    if (!YS__OBJ__is_exist(ys_player)) {
         D_01c61960 = 0;
         return 0;
     }
     if (func_001b58a8()) return 1;
-    if (D_0034f240.bits & 0x10000) return 1;
+    if (ys_status_flags.bits & 0x10000) return 1;
     return YS__MAGIC__IsFriendCasting() != 0;
 }
 
@@ -119,7 +119,7 @@ void YS__STATUS__Init(s32 v) {
     case 0: func_001c11a8(6); break;
     case 1: case 2: YS__SELECTOR__SetPauseMode(6); break;
     }
-    D_01c61958 = v;
+    ys_status_mode = v;
 }
 
 }
@@ -140,21 +140,21 @@ void YS__STATUS__ResetMode(void) {
 
 u32 YS__STATUS__IsPrizeDrain(void) {
     u32 v = 0;
-    if (D_0034f240.bits & 0x0008) v = 0 < (u32)D_0034e948;
+    if (ys_status_flags.bits & 0x0008) v = 0 < (u32)ys_player;
     return v;
 }
 
 u32 YS__STATUS__IsPeterpanPrizeDrain(void) {
     u32 v = 0;
-    if (D_0034f240.bits & 0x0800) v = 0 < (u32)D_0034e948;
+    if (ys_status_flags.bits & 0x0800) v = 0 < (u32)ys_player;
     return v;
 }
 
-void YS__STATUS__StopStart(void) { D_0034f240.bits |= 0x20; }
-void YS__STATUS__StopEnd(void) { D_0034f240.bits &= ~0x20; }
+void YS__STATUS__StopStart(void) { ys_status_flags.bits |= 0x20; }
+void YS__STATUS__StopEnd(void) { ys_status_flags.bits &= ~0x20; }
 
 s32 YS__STATUS__IsDisableZone(void) {
-    u32 f = D_0034f240.bits;
+    u32 f = ys_status_flags.bits;
     s32 r = 0;
     if (f & 0x100) goto one;
     if (f & 2) { r = 1; goto out; }
@@ -184,7 +184,7 @@ s32 ys_party_has_unequipped_weapon(void) {
 
 namespace YS {
 
-void STATUS::SetPrizeRatio(f32 value) { D_01c61964 = value; }
+void STATUS::SetPrizeRatio(f32 value) { ys_status_prize_ratio = value; }
 
 }  // namespace YS
 
@@ -192,7 +192,7 @@ extern "C" {
 
 f32 func_00191b70() {
     s32 i = 0;
-    f32 s = D_01c61964;
+    f32 s = ys_status_prize_ratio;
     do {
         u8* o = func_00176b20(i);
         i++;
@@ -202,23 +202,23 @@ f32 func_00191b70() {
 }
 
 void YS__STATUS__SetLockOnRatio(f32 x) {
-    D_01c61968 = x;
-    YS__STATUS__SetLockOutRange(*(f32*)(D_00352130 + 80) * x);
+    ys_status_lock_on_ratio = x;
+    YS__STATUS__SetLockOutRange(*(f32*)(ys_pref_player + 80) * x);
 }
 
 }
 
 namespace YS {
 
-f32 STATUS::GetLockOnRatio() { return D_01c61968; }
+f32 STATUS::GetLockOnRatio() { return ys_status_lock_on_ratio; }
 
 }  // namespace YS
 
-extern "C" void YS__STATUS__SetLockOutRange(f32 a) { D_01c6196c = a; }
+extern "C" void YS__STATUS__SetLockOutRange(f32 a) { ys_status_lock_out_range = a; }
 
 namespace YS {
 
-f32 STATUS::GetLockOutRange() { return D_01c6196c; }
+f32 STATUS::GetLockOutRange() { return ys_status_lock_out_range; }
 
 }  // namespace YS
 
@@ -226,13 +226,13 @@ extern "C" {
 
 u32 YS__STATUS__IsFreeAbility(void) {
     u32 r = 0;
-    if (D_0032bae0 == 5906 || (D_0034f240.bits & 0x2000)) r = 1;
+    if (area_current == 5906 || (ys_status_flags.bits & 0x2000)) r = 1;
     return r;
 }
 
 u32 func_00191c88(void) {
     u32 r = 0;
-    if (!(D_0034f240.bits & 0x8000)) {
+    if (!(ys_status_flags.bits & 0x8000)) {
         u32 m = YS::STATUS::GetMode();
         m ^= 2;
         if (m == 0) r = 1;
@@ -244,24 +244,24 @@ u32 func_00191c88(void) {
 
 // Sets flag 0x10000 when an enemy is close to the player (or forces it).
 void YS__STATUS__CheckEnemy(void) {
-    D_0034f240.bits &= ~0x10000;
-    u8* pl = D_0034e948;
+    ys_status_flags.bits &= ~0x10000;
+    u8* pl = ys_player;
     if (!YS__OBJ__is_exist(pl)) return;
     V4 a = *YS__OBJ__get_pos(pl);
     u8* e = 0;
     while ((e = YS__ENEMY__Each(e)) != 0) {
-        if (*(u32*)(e + 1416) & 0x400) { D_0034f240.bits |= 0x10000; return; }
+        if (*(u32*)(e + 1416) & 0x400) { ys_status_flags.bits |= 0x10000; return; }
         if (!IsMode2(e)) continue;
-        if (YS__OBJ__is_kinoko(e)) { D_0034f240.bits |= 0x10000; return; }
+        if (YS__OBJ__is_kinoko(e)) { ys_status_flags.bits |= 0x10000; return; }
         V4 d = *YS__OBJ__get_pos(e) - a;
         d.y = 0.0f;
-        if (Length(&d) < 1200.0f) { D_0034f240.bits |= 0x10000; return; }
+        if (Length(&d) < 1200.0f) { ys_status_flags.bits |= 0x10000; return; }
     }
 }
 
 s32 YS__STATUS__IsDisableCampMenu() {
     if (ys_party_has_unequipped_weapon() || YS__MUTEX__is_lock(D_00351ec0, 0) || !CanOpenCampMenu_191e40()) return 1;
-    P191e40* p = (P191e40*)D_0034e948;
+    P191e40* p = (P191e40*)ys_player;
     if (!YS__OBJ__is_exist((u8*)p) || p->state == 12 || (p->flags & 0x4000)) return 1;
     return YS__MAGIC__IsFriendCasting() != 0;
 }

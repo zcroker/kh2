@@ -1779,11 +1779,11 @@ void kn__ModelHRC__setHierarchy(Link64* p, s32 n) {
 
 // 0011ee18 (was src/anon/auto200_999.cpp)
 namespace n0011ee18 {
-extern u8 D_00347940 asm("D_00347940");
+extern u8 kn_model_vtable asm("kn_model_vtable");
 /*TARGET 0011ee18*/
 void kn__Model__ctor(u32 a0, u32 a1) asm("_Z15kn__Model__ctorjj");
 void kn__Model__ctor(u32 a0, u32 a1) {  // obj_ctor_347940
-    u32 p = (u32)&D_00347940;
+    u32 p = (u32)&kn_model_vtable;
     ((KnModel*)a0)->header = (u8*)a1;
     p += 0;
     ((KnModel*)a0)->obj_list = 0;
@@ -1794,11 +1794,11 @@ void kn__Model__ctor(u32 a0, u32 a1) {  // obj_ctor_347940
 
 // 0011ee38 (gap function, not written before)
 namespace g0011ee38 {
-extern u8 D_00347940 asm("D_00347940");
+extern u8 kn_model_vtable asm("kn_model_vtable");
 // C1 copy of the ctor at 0x11ee18.
 void func_0011ee38(u32 a0, u32 a1) asm("func_0011ee38");
 void func_0011ee38(u32 a0, u32 a1) {
-    u32 p = (u32)&D_00347940;
+    u32 p = (u32)&kn_model_vtable;
     ((KnModel*)a0)->header = (u8*)a1;
     p += 0;
     ((KnModel*)a0)->obj_list = 0;
@@ -1809,31 +1809,31 @@ void func_0011ee38(u32 a0, u32 a1) {
 
 // 0011ee58 (was src/anon/tiny.cpp)
 namespace n0011ee58 {
-extern u32 D_00347940 asm("D_00347940");
+extern u32 kn_model_vtable asm("kn_model_vtable");
 /*TARGET 0011ee58*/
 void kn__Model__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__Model__dtor_basejjjj");
 void kn__Model__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_347940
     (void)a1;
     (void)a2;
     (void)a3;
-    ((KnModel*)a0)->vt = (u32)&D_00347940;
+    ((KnModel*)a0)->vt = (u32)&kn_model_vtable;
 }
 }  // namespace n0011ee58
 
 // 0011ee68 (gap function, not written before)
 namespace g0011ee68 {
-extern u32 D_00347940 asm("D_00347940");
+extern u32 kn_model_vtable asm("kn_model_vtable");
 // D1 copy of the dtor at 0x11ee58.
 void func_0011ee68(u32 a0) asm("func_0011ee68");
 void func_0011ee68(u32 a0) {
-    ((KnModel*)a0)->vt = (u32)&D_00347940;
+    ((KnModel*)a0)->vt = (u32)&kn_model_vtable;
 }
 }  // namespace g0011ee68
 
 // 0011ee78 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n0011ee78 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
-extern u8 D_00347940 asm("D_00347940");
+extern u8 kn_model_vtable asm("kn_model_vtable");
 /*TARGET 0011ee78*/
 // 001022c0: moved to src/global/unit_001022c0.cpp
 
@@ -1850,7 +1850,7 @@ u32 kn__Model__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 
 u32 kn__Model__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_00347940;
+    r15 = (u32)&kn_model_vtable;
     ((KnModel*)r4)->vt = r15;
     return ((u32(*)())func_00106420)();
 }
@@ -2167,13 +2167,13 @@ struct E { u32 a; u16 b; u16 fl; u32 c; u16 d; u16 e; };
 struct H { u8 pad[16]; u16 cnt; u8 pad2[14]; E e[1]; };
 struct O { void* vt; H* h; u32 f8; u32 flags; };
 struct P { u8 pad[32]; E e; };
-extern u8 D_003479a8 asm("D_003479a8");
+extern u8 kn_model_bg_vtable asm("kn_model_bg_vtable");
 void kn__Model__ctor(O*, H*) asm("kn__Model__ctor");
 // Ctor: base ctor, then flags from the part table (bit 0: big id, bit 1: part flag 1).
 void func_0011f420(O* o, H* h) asm("func_0011f420");
 void func_0011f420(O* o, H* h) {
     kn__Model__ctor(o, h);
-    o->vt = &D_003479a8;
+    o->vt = &kn_model_bg_vtable;
     H* t = o->h;
     for (s32 i = 0; i < t->cnt; i++) {
         P* e = (P*)((u8*)t + i * 16);
@@ -2192,13 +2192,13 @@ namespace n0011f4b8 {
 union UC_0011f4b8 { u16 h; u32 i; };
 void kn__Model__ctor(u8*) asm("kn__Model__ctor");
 // obj_ctor_347940
-extern u8 D_003479a8[] asm("D_003479a8");
+extern u8 kn_model_bg_vtable[] asm("kn_model_bg_vtable");
 /*TARGET 0011f4b8*/
 void kn__ModelBG__ctor(KnModel* p) asm("kn__ModelBG__ctor");
 void kn__ModelBG__ctor(KnModel* p) {
     kn__Model__ctor((u8*)p);  // obj_ctor_347940
     u8* t = p->header;
-    p->vt = (u32)D_003479a8;
+    p->vt = (u32)kn_model_bg_vtable;
     for (s32 i = 0; i < ((UC_0011f4b8*)(t + 16))->h; i++) {
         u8* e = t + i * 16;
         if (*(u32*)(e + 40) > 0xffff) p->flags |= 1;
@@ -2211,12 +2211,12 @@ void kn__ModelBG__ctor(KnModel* p) {
 // 0011f550 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0011f550 {
 u32 kn__Model__dtor_base(u32, u32, u32, u32) asm("_Z20kn__Model__dtor_basejjjj");
-extern u8 D_003479a8 asm("D_003479a8");
+extern u8 kn_model_bg_vtable asm("kn_model_bg_vtable");
 /*TARGET 0011f550*/
 u32 kn__ModelBG__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22kn__ModelBG__dtor_basejjjj");
 u32 kn__ModelBG__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_003479a8;
+    r15 = (u32)&kn_model_bg_vtable;
     ((KnModel*)r4)->vt = r15;
     u32 (*fp_call4_0011ee58)(u32, u32, u32, u32) = kn__Model__dtor_base;
     r2 = fp_call4_0011ee58(r4, r5, r6, r7);
@@ -2227,12 +2227,12 @@ u32 kn__ModelBG__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0011f578 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0011f578 {
 u32 kn__Model__dtor_base(u32, u32, u32, u32) asm("_Z20kn__Model__dtor_basejjjj");
-extern u8 D_003479a8 asm("D_003479a8");
+extern u8 kn_model_bg_vtable asm("kn_model_bg_vtable");
 /*TARGET 0011f578*/
 u32 kn__ModelBG__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17kn__ModelBG__dtorjjjj");
 u32 kn__ModelBG__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_003479a8;
+    r15 = (u32)&kn_model_bg_vtable;
     ((KnModel*)r4)->vt = r15;
     u32 (*fp_call4_0011ee58)(u32, u32, u32, u32) = kn__Model__dtor_base;
     r2 = fp_call4_0011ee58(r4, r5, r6, r7);
@@ -2245,13 +2245,13 @@ namespace n0011f5a0 {
 void kn__Model__dtor_base(void*) asm("kn__Model__dtor_base");
 // set_vtbl_347940
 void func_00106420(void*) asm("func_00106420");
-extern u8 D_003479a8 asm("D_003479a8");
+extern u8 kn_model_bg_vtable asm("kn_model_bg_vtable");
 /*TARGET 0011f5a0*/
 // Deleting destructor: reset vtable, run base dtor, free.
 void kn__ModelBG__dtor_delete(void** p) asm("kn__ModelBG__dtor_delete");
 // Deleting destructor: reset vtable, run base dtor, free.
 void kn__ModelBG__dtor_delete(void** p) {
-    *p = &D_003479a8;
+    *p = &kn_model_bg_vtable;
     kn__Model__dtor_base(p);  // set_vtbl_347940
     func_00106420(p);
 }

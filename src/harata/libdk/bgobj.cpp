@@ -31,14 +31,14 @@ struct QWord {
 
 // ---- derived object ctor (C2 0x15f7f0, C1 0x15f8d8)
 namespace n0015f8d8 {
-extern u8 D_0034c720[] asm("D_0034c720");
+extern u8 dk_sky_vtable[] asm("dk_sky_vtable");
 void dk__BgObj__ctor_a(BgObjData*, u32, u32, QWord, QWord, QWord, u32, s32, u32, u32, u32) asm("dk__BgObj__ctor_a");
 void state_set_slot(void*, u32) asm("state_set_slot");
 void func_0015f7f0(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("func_0015f7f0");
 void dk__Sky__Sky(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) asm("dk__Sky__Sky");
 void func_0015f7f0(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) {
     dk__BgObj__ctor_a(o, 0, a1, a, b, c, t1, -1, 0, 0, 0);
-    o->vt = D_0034c720;
+    o->vt = dk_sky_vtable;
     if (!t2) {
         o->field_1c8 |= 2;
         o->field_1d0[2] = 0x80;
@@ -54,7 +54,7 @@ void func_0015f7f0(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const Q
 }
 void dk__Sky__Sky(BgObjData* o, u32 a1, const QWord& a, const QWord& b, const QWord& c, u32 t1, u32 t2) {
     dk__BgObj__ctor_a(o, 0, a1, a, b, c, t1, -1, 0, 0, 0);
-    o->vt = D_0034c720;
+    o->vt = dk_sky_vtable;
     if (!t2) {
         o->field_1c8 |= 2;
         o->field_1d0[2] = 0x80;
@@ -142,7 +142,7 @@ struct Obj {
     u32 bop;               // 724
 };
 
-extern u8 D_0034c750[] asm("D_0034c750");
+extern u8 dk_bg_obj_vtable[] asm("dk_bg_obj_vtable");
 extern void* D_0034c73c asm("D_0034c73c");
 extern void* D_0034c738 asm("D_0034c738");
 extern ObjList D_004f3b38 asm("D_004f3b38");
@@ -171,11 +171,11 @@ static inline void SetColor(Obj::Col& c, u32 r, u32 g, u32 b, u32 a) { c.r = r; 
 void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10) asm("dk__BgObj__ctor_a");
 void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10) asm("dk__BgObj__ctor_b");
 
-// Model-object constructor (vtable D_0034c750): copies pos/rot/scale, binds the model of `kind`, sets up
+// Model-object constructor (vtable dk_bg_obj_vtable): copies pos/rot/scale, binds the model of `kind`, sets up
 // bounds, colour, optional light and effect, then appends the object to the list at D_004f3b38.
 void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10)
 {
-    *(u32*)o = (u32)D_0034c750;
+    *(u32*)o = (u32)dk_bg_obj_vtable;
     QCOPY(&o->pos, &pos);
     QCOPY(&o->rot, &rot);
     QCOPY(&o->scale, &scale);
@@ -264,7 +264,7 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
 
 void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10)
 {
-    *(u32*)o = (u32)D_0034c750;
+    *(u32*)o = (u32)dk_bg_obj_vtable;
     QCOPY(&o->pos, &pos);
     QCOPY(&o->rot, &rot);
     QCOPY(&o->scale, &scale);
@@ -354,7 +354,7 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
 // ---- dk::BgObj dtor: D2 0x160268, D1 0x1602f8, D0 0x160388
 namespace w57 {
 void dk__Motion__dtor(void*) asm("dk__Motion__dtor");
-extern u8 D_0034c750 asm("D_0034c750");
+extern u8 dk_bg_obj_vtable asm("dk_bg_obj_vtable");
 extern u8 D_0034c738 asm("D_0034c738");
 struct E16 { u8 d[16]; ~E16() {} };
 struct M272 { u8 d[8]; ~M272() { dk__Motion__dtor(this); } };
@@ -362,7 +362,7 @@ typedef void (*VF160)(void*, void*, u32);
 struct C160 {
     void* vt; void** owner; u8 p[0x88]; E16 arr[8]; M272 m;
     ~C160() {
-        vt = &D_0034c750;
+        vt = &dk_bg_obj_vtable;
         ((VF160*)*owner)[10](owner, *(void**)&D_0034c738, ((BgObjData*)this)->gfx);
     }
 };
@@ -371,7 +371,7 @@ void dk__BgObj__dtor_a(C160* t) { t->~C160(); }
 }
 
 namespace w1771 {
-extern u8 D_0034c750[] asm("D_0034c750");
+extern u8 dk_bg_obj_vtable[] asm("dk_bg_obj_vtable");
 extern s32 D_0034c738 asm("D_0034c738");
 void dk__Motion__dtor(void*) asm("dk__Motion__dtor");
 struct I1602 { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9(); virtual void fa(s32, s32); };
@@ -379,7 +379,7 @@ struct E1602 { u8 pad[16]; ~E1602() {} } __attribute__((aligned(16)));
 struct M1602 { u8 pad[16]; ~M1602() { dk__Motion__dtor(this); } };
 struct O1602 {
     u32 vt; I1602* x; u8 pad[0x88]; E1602 arr[8]; M1602 m; u8 pad2[0xa0]; s32 v;
-    ~O1602() { vt = (u32)D_0034c750; x->fa(D_0034c738, v); }
+    ~O1602() { vt = (u32)dk_bg_obj_vtable; x->fa(D_0034c738, v); }
 };
 void dk__BgObj__dtor_b(O1602* o) asm("dk__BgObj__dtor_b");
 void dk__BgObj__dtor_b(O1602* o) { o->~O1602(); }
@@ -390,7 +390,7 @@ struct Alloc;
 struct AllocVt { void* a; void (*free)(Alloc*, void*); };
 struct Alloc { AllocVt* vt; };
 extern Alloc* D_0034c738 asm("D_0034c738");
-extern u8 D_0034c750[] asm("D_0034c750");
+extern u8 dk_bg_obj_vtable[] asm("dk_bg_obj_vtable");
 struct Mgr;
 struct MgrVt { void* s[10]; void (*rel)(Mgr*, Alloc*, u32); };
 struct Mgr { MgrVt* vt; };
@@ -402,7 +402,7 @@ struct Obj {
 
 void dk__BgObj__dtor(Obj* o) asm("dk__BgObj__dtor");
 void dk__BgObj__dtor(Obj* o) {
-    o->vt = (u32)D_0034c750;
+    o->vt = (u32)dk_bg_obj_vtable;
     Mgr* m = o->mgr; m->vt->rel(m, D_0034c738, o->h1c0);
     dk__Motion__dtor(o->m110);
     if (o->arr) {
@@ -418,13 +418,13 @@ namespace w1752 {
 void dk__Motion__calc(void*) asm("dk__Motion__calc");
 void dk__Motion__addTime(void*, f32) asm("dk__Motion__addTime");
 void kn__ModelObj__playAnimation(f32, u32) asm("kn__ModelObj__playAnimation");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 
 void dk__BgObj__updateAnimation(BgObjData* p) asm("dk__BgObj__updateAnimation");
 void dk__BgObj__updateAnimation(BgObjData* p) {
     dk__Motion__calc(p->motion);
-    dk__Motion__addTime(p->motion, D_00349e10);
-    kn__ModelObj__playAnimation(D_00349e10, p->gfx);
+    dk__Motion__addTime(p->motion, dk_vsync_func_frame_time);
+    kn__ModelObj__playAnimation(dk_vsync_func_frame_time, p->gfx);
 }
 }
 
@@ -629,7 +629,7 @@ struct Obj { ObjVt* vt; u8 p4[124]; Obj* next; Obj* dnext; u8 p136[248]; u32 f38
 struct TASK { u8 p0[4]; Obj* obj; };
 struct List { Obj* head; Obj* tail; };
 extern List D_004f3b40 asm("D_004f3b40");
-extern u32 D_0034f240 asm("D_0034f240");
+extern u32 ys_status_flags asm("ys_status_flags");
 extern u8 D_0034c740 asm("D_0034c740");
 void TASK__kill(TASK*) asm("TASK__kill");
 void dk__BgObj__stop(Obj*) asm("dk__BgObj__stop");
@@ -643,7 +643,7 @@ void func_001609e0(TASK* t) {
         TASK__kill(t);
         return;
     }
-    if (!(D_0034f240 & 0x20) && !D_0034c740) {
+    if (!(ys_status_flags & 0x20) && !D_0034c740) {
         o->vt->f0(o);
         o->vt->f1(o);
     }

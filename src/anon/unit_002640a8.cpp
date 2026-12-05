@@ -20,7 +20,7 @@
 
 // Globals reached by address (symbols for the shiftable build).
 extern u32 SR_0035f0e0 asm("D_0035f0e0");
-extern u32 SR_0035f0e4 asm("D_0035f0e4");
+extern u32 SR_0035f0e4 asm("cm_stat_work");
 
 // 002640a8 (was src/anon/batch_w1598.cpp)
 namespace n002640a8 {
@@ -171,13 +171,13 @@ namespace n00264388 {
 void* func_00103570(void) asm("func_00103570");
 void* func_001063c0(u32, void*) asm("func_001063c0");
 void memset(void*, s32, u32) asm("memset");
-extern void* D_0035f0e4 asm("D_0035f0e4");
+extern void* cm_stat_work asm("cm_stat_work");
 extern u8 D_0035f0e8 asm("D_0035f0e8");
 /*TARGET 00264388*/
 void Tz__CmStat__Init(void) asm("Tz__CmStat__Init");
 void Tz__CmStat__Init(void) {  // alloc_global_buffer
     void* p = func_001063c0(2116, func_00103570());
-    D_0035f0e4 = p;
+    cm_stat_work = p;
     memset(p, 0, 2116);
     D_0035f0e8 = 0;
 }
@@ -244,11 +244,11 @@ extern "C" const u32 D_003732e4 = 0;  // .rodata zero word between two jump tabl
 // 002644a0 (cont src/anon/batch_w3753_mam.cpp)
 namespace n002644a0 {
 struct Info28 { u8 pad[28]; u16 mask; };
-extern Info28* D_0035f0e4 asm("D_0035f0e4");
+extern Info28* cm_stat_work asm("cm_stat_work");
 extern u8 D_0035f0e8 asm("D_0035f0e8");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
-extern u32 D_0035f01c asm("D_0035f01c");
-extern u32 D_0035f03c asm("D_0035f03c");
+extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
+extern u32 camp_menu_lay asm("camp_menu_lay");
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern s32 D_0035ef6c asm("D_0035ef6c");
@@ -303,7 +303,7 @@ void Tz__CmStat__SetupTop(u8 flag)
     u8* w = base + 0x87d0;
     D_0035f3d4 = 30015;
     for (i = 0; i < 10; i++) {
-        if (((D_0035f0e4->mask >> i) ^ 1) & 1) continue;
+        if (((cm_stat_work->mask >> i) ^ 1) & 1) continue;
         s32 t, b;
         if (i == 0 || i >= 7) {
             t = func_00257100(0);
@@ -312,24 +312,24 @@ void Tz__CmStat__SetupTop(u8 flag)
             t = func_00257118(0);
             b = func_00257118(1);
         }
-        Tz__Select__SetItem(D_0035f01c, n, D_0035ef68, D_0035ef64, D_0035f03c, -1, t, b);
-        o = func_002891b8(D_0035f01c, n);
+        Tz__Select__SetItem(camp_menu_list_sel, n, D_0035ef68, D_0035ef64, camp_menu_lay, -1, t, b);
+        o = func_002891b8(camp_menu_list_sel, n);
         n++;
         s32 h = func_0023aa98(o + 24);
         func_00138c68(o, 0, y);
         y += h;
         func_00139620(o);
         func_001395f8(o);
-        func_0028d8c0(w, 30017, D_0035ef68, D_0035ef64, D_0035f03c, D_0035ef6c, -1, 0);
+        func_0028d8c0(w, 30017, D_0035ef68, D_0035ef64, camp_menu_lay, D_0035ef6c, -1, 0);
         func_0028dcc0(w, o);
         s32 x = func_0023aa18(o + 24);
         func_00138c68(w, x, func_0023aa38(o + 24));
         w += 408;
     }
     D_0035f3d4 = saved;
-    n = func_0028afa8(D_0035f01c);
+    n = func_0028afa8(camp_menu_list_sel);
     for (i = 0; i < n; i++) {
-        o = func_002891b8(D_0035f01c, i);
+        o = func_002891b8(camp_menu_list_sel, i);
         s32 r = -1;
         s32 id = Tz__CmStat__GetSelMsg(i);
         switch (cmstat_mask_nth_set_bit(i)) {
@@ -377,7 +377,7 @@ void Tz__CmStat__SetupTop(u8 flag)
     }
     s32 v = mask_bit_rank(func_00257070(23));
     if (v < 0) v = 0;
-    Tz__Select__SetCurrent(D_0035f01c, v, 1, 0, 2);
+    Tz__Select__SetCurrent(camp_menu_list_sel, v, 1, 0, 2);
     Tz__CmStat__CreateTopList();
     Tz__CmStat__UpdateTopList();
     Tz__CmStat__UpdateNew();
@@ -405,7 +405,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 // 0x0025b7b8: definition moved into src/anon/unit_002588e8.cpp
 
 // ---- 002648b8
-extern void* D_0035f01c_48b8 asm("D_0035f01c");
+extern void* D_0035f01c_48b8 asm("camp_menu_list_sel");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 select_update_input(void* s) asm("select_update_input");
 s32 func_00289310_48b8(void* s) asm("func_00289310");

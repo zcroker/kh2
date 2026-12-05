@@ -60,7 +60,7 @@ TBOX_FILE* D_01c6cb98 __attribute__((aligned(8)));
 #define s_tbox D_01c6cb98
 
 extern "C" {
-extern void* D_0034e948;
+extern void* ys_player;
 extern u32 D_0032dedc[];
 void sys_table_set_item_stat(void*);
 s32 item_stat_find(u32);

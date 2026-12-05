@@ -1347,7 +1347,7 @@ extern f32 D_0035de1c asm("D_0035de1c");
 extern s32 D_0035de5c asm("D_0035de5c");
 extern u8 D_0035de54 asm("D_0035de54");
 extern char D_0035daf0[] asm("D_0035daf0");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 /*TARGET 00225d30*/
 void event_update_frame(void) asm("event_update_frame");
 void event_update_frame(void) {
@@ -1362,7 +1362,7 @@ void event_update_frame(void) {
                 D_0035de1c = (f32)D_0035de5c * 2.0f;
             }
         } else {
-            D_0035de1c = D_0035de1c + D_00349e10;
+            D_0035de1c = D_0035de1c + dk_vsync_func_frame_time;
         }
     }
     if (func_002ef7b8() != 0) {
@@ -1640,7 +1640,7 @@ typedef struct Area
   u16 event;
   u16 btl;
 } Area;
-extern Area D_0032bae0 asm("D_0032bae0");
+extern Area area_current asm("area_current");
 extern s32 D_0035de58 asm("D_0035de58");
 u32 func_00225a30(void) asm("func_00225a30");
 u32 func_00228378(void) asm("func_00228378");
@@ -1700,13 +1700,13 @@ void sa__EVENT__readNextMapFile(void)
   {
     return;
   }
-  if (func_001051a0(&D_0032bae0, &area))
+  if (func_001051a0(&area_current, &area))
   {
     return;
   }
   if (D_0035de58 != 1)
   {
-    if (new_var = D_0032bae0.world != area.world)
+    if (new_var = area_current.world != area.world)
     {
       YS__FILE__Init(area.world);
       D_0035de58 = 1;
@@ -1722,7 +1722,7 @@ void sa__EVENT__readNextMapFile(void)
     return;
   }
   func_00170518(name, -200, 0);
-  if (D_0032bae0.world != area.world)
+  if (area_current.world != area.world)
   {
     avail -= need;
     if (avail >= ((func_001688c8(YS__MESSAGE__GetFilename(area.world)) + 0x7ff) & (~0x7ff)))
@@ -1850,7 +1850,7 @@ extern s32 D_0035db18 asm("D_0035db18");
 extern PoolF* D_0035dcf0 asm("D_0035dcf0");
 extern PoolE* D_0035dcf4 asm("D_0035dcf4");
 extern PoolG* D_0035dcf8 asm("D_0035dcf8");
-extern PoolH* D_0035dcfc asm("D_0035dcfc");
+extern PoolH* sa_event_entry_pool asm("sa_event_entry_pool");
 extern PoolI* D_0035dd00 asm("D_0035dd00");
 /*TARGET 00226478*/
 // Allocate and construct the event/effect object pools.
@@ -1867,7 +1867,7 @@ void sa__EVENT__fixAlloc(void) {
         D_0035dcf4 = 0;
         D_0035dcf0 = 0;
         D_0035dcf8 = 0;
-        D_0035dcfc = 0;
+        sa_event_entry_pool = 0;
         D_0035dd00 = 0;
         return;
     }
@@ -1877,7 +1877,7 @@ void sa__EVENT__fixAlloc(void) {
     D_0035dcf4 = new PoolE[96];
     D_0035dcf0 = new PoolF[128];
     D_0035dcf8 = new PoolG[64];
-    D_0035dcfc = new PoolH[96];
+    sa_event_entry_pool = new PoolH[96];
     D_0035dd00 = new (heap) PoolI[96];
 }
 }  // namespace n00226478
@@ -1912,7 +1912,7 @@ extern void* D_0035dcec asm("D_0035dcec");
 extern void* D_0035dcf0 asm("D_0035dcf0");
 extern E52* D_0035dcf4 asm("D_0035dcf4");
 extern E64* D_0035dcf8 asm("D_0035dcf8");
-extern void* D_0035dcfc asm("D_0035dcfc");
+extern void* sa_event_entry_pool asm("sa_event_entry_pool");
 extern E112* D_0035dd00 asm("D_0035dd00");
 extern void* D_0035db14 asm("D_0035db14");
 /*TARGET 002267a0*/
@@ -1928,7 +1928,7 @@ void sa__EVENT__fixFree(void) {
     if (D_0035dcf4) { delete[] D_0035dcf4; D_0035dcf4 = 0; }
     if (D_0035dcf0) { func_00105110(D_0035dcf0); D_0035dcf0 = 0; }
     if (D_0035dcf8) { delete[] D_0035dcf8; D_0035dcf8 = 0; }
-    if (D_0035dcfc) { func_00105110(D_0035dcfc); D_0035dcfc = 0; }
+    if (sa_event_entry_pool) { func_00105110(sa_event_entry_pool); sa_event_entry_pool = 0; }
     if (D_0035dd00) { delete[] D_0035dd00; D_0035dd00 = 0; }
     if (D_0035db14) { func_00170c00(D_0035db14); D_0035db14 = 0; }
 }
@@ -2965,11 +2965,11 @@ u32 func_00227ca8(u16* a0) {
 // 00227cd8 (was src/anon/batch_w23.cpp)
 namespace n00227cd8 {
 struct E40 { s32 id; u8 pad[36]; };
-extern E40* D_0035dcfc asm("D_0035dcfc");
+extern E40* sa_event_entry_pool asm("sa_event_entry_pool");
 /*TARGET 00227cd8*/
 E40* event_idx_find_by_id(s32 id) asm("event_idx_find_by_id");
 E40* event_idx_find_by_id(s32 id) {
-    E40* e = D_0035dcfc;
+    E40* e = sa_event_entry_pool;
     s32 i;
     for (i = 0; i < 96; i++, e++) {
         if (e->id == id) return e;
@@ -3027,13 +3027,13 @@ u8* event_idx_find_data(u32 a0) {
 namespace n00227da8 {
 // Store a copy of the 40-byte record in the first free (-1) slot.
 struct Rec40 { s32 id; u8 b[36]; };
-extern Rec40* D_0035dcfc asm("D_0035dcfc");
+extern Rec40* sa_event_entry_pool asm("sa_event_entry_pool");
 /*TARGET 00227da8*/
 void event_idx_add(Rec40* src) asm("event_idx_add");
 void event_idx_add(Rec40* src) {
     s32 i;
     for (i = 0; i < 96; i++) {
-        if (D_0035dcfc[i].id == -1) { D_0035dcfc[i] = *src; return; }
+        if (sa_event_entry_pool[i].id == -1) { sa_event_entry_pool[i] = *src; return; }
     }
 }
 }  // namespace n00227da8
@@ -3293,11 +3293,11 @@ u32 EVENT_isSceneEventExec() {
 
 // 002283b0 (was src/sasa/event.cpp)
 namespace sa { // method 002283b0
-extern u32 D_0032bae0 asm("D_0032bae0");
+extern u32 area_current asm("area_current");
 /*TARGET 002283b0*/
 u32 EVENT_isLM() asm("_ZN2sa5EVENT4isLMEv");
 u32 EVENT_isLM() {
-    u32 v = *(u8*)&D_0032bae0;
+    u32 v = *(u8*)&area_current;
     v ^= 0xbu;
     return (v < 1u);
 }
@@ -3305,11 +3305,11 @@ u32 EVENT_isLM() {
 
 // 002283c8 (was src/sasa/event.cpp)
 namespace sa { // method 002283c8
-extern u32 D_0032bae0 asm("D_0032bae0");
+extern u32 area_current asm("area_current");
 /*TARGET 002283c8*/
 u32 EVENT_isLK() asm("_ZN2sa5EVENT4isLKEv");
 u32 EVENT_isLK() {
-    u32 v = *(u8*)&D_0032bae0;
+    u32 v = *(u8*)&area_current;
     v ^= 0xau;
     return (v < 1u);
 }
@@ -3317,10 +3317,10 @@ u32 EVENT_isLK() {
 
 // 002283e0 (was src/anon/tiny_more.cpp)
 namespace n002283e0 {
-extern u32 D_0032bae0 asm("D_0032bae0");
+extern u32 area_current asm("area_current");
 /*TARGET 002283e0*/
 u32 sa__EVENT__isTT(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z15sa__EVENT__isTTjjjj");
-u32 sa__EVENT__isTT(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; u32 v = *(u8*)&D_0032bae0; v ^= 0x2u; return (v < 1u); }
+u32 sa__EVENT__isTT(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; u32 v = *(u8*)&area_current; v ^= 0x2u; return (v < 1u); }
 }  // namespace n002283e0
 
 // 002283f8 (was src/anon/tiny_auto80_queue.cpp)

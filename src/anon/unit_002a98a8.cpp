@@ -22,13 +22,13 @@ s32 func_0028b038(u32) asm("func_0028b038");
 u32 obj_type8_entry(s32) asm("obj_type8_entry");
 s32 Tz__JmQuest__GetQuestStat(u32) asm("Tz__JmQuest__GetQuestStat");
 void Tz__JmNewInfo__SetQuestFlg(s32) asm("Tz__JmNewInfo__SetQuestFlg");
-extern u32 D_0035f200 asm("D_0035f200");
+extern u32 jiminy_list_sel asm("jiminy_list_sel");
 extern Tbl* D_0035f608 asm("D_0035f608");
 void Tz__JmQuest__UpdateNewMark(void) asm("Tz__JmQuest__UpdateNewMark");
 void Tz__JmQuest__UpdateNewMark(void) {
     u8* p = func_002a9d68();
     func_00287bc0();
-    s32 base = func_0028b038(D_0035f200);
+    s32 base = func_0028b038(jiminy_list_sel);
     s32 n = D_0035f608->count;
     if (n > 10) n = 10;
     s32 i;

@@ -7,7 +7,7 @@ typedef struct Cnt20e { u32 x0; u32 x4; u32 x8; u32 xc; u32 x10; u32 x14; u32 x1
 extern u64 D_00370780;
 extern u128 D_00370790;
 extern u128 D_003707a0;
-extern Cnt20e D_01da8cd0;
+extern Cnt20e ppp_perf_counters;
 void dma_pri_list_add_b(void*, s32, s32, s32);
 
 // Fills a GS packet (tag, two-byte register pair, colour widened from RGBA bytes, two fixed qwords),
@@ -27,7 +27,7 @@ u8* ppp_add_color_rect_packet(Pk20e* p, u32 rgba, u8 a, u8 b)
     { u128* g = &D_00370790; p->v64 = *g; }
     { u128* g = &D_003707a0; p->v80 = *g; }
     dma_pri_list_add_b(p, 6, 0, 0);
-    D_01da8cd0.x8++;
-    D_01da8cd0.x18++;
+    ppp_perf_counters.x8++;
+    ppp_perf_counters.x18++;
     return (u8*)p + 96;
 }

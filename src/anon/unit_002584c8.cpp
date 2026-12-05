@@ -97,8 +97,8 @@ void func_00258468(u32 t) {
 // 002584c8 (was src/anon/batch_w81.cpp)
 namespace n002584c8 {
 // --- 002584c8: create the global object (inlined constructors) and set it up
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8* D_0035f078 asm("D_0035f078");
 extern u32 D_0035f074 asm("D_0035f074");
 extern u32 D_0035f080 asm("D_0035f080");
@@ -121,9 +121,9 @@ void Tz__Pause__PauseThread(void) asm("Tz__Pause__PauseThread");
 // store_session_globals
 void Tz__Pause__PauseThread(void) {
     u8* p = menu_alloc_caller(160);
-    *(u32*)p = (u32)D_00347f98;
+    *(u32*)p = (u32)dk_obj2d_vtable;
     func_0031a838(p + 12);
-    *(u32*)p = (u32)D_0035eb98;
+    *(u32*)p = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(p + 24);  // obj_ctor_36eac8
     YI__LAYOUT__LAYOUT(p + 48);  // obj_ctor_36eae8
     D_0035f078 = p;

@@ -31,7 +31,7 @@ struct W317G { W317B b0; W317B b1; W317B b[4][4]; u8 pad[7848 - 872 - 436 * 16];
 // 0x0013cbb8: definition moved into src/anon/unit_0013a8b8.cpp
 
 s32 func_00139d78(W317Obj*) asm("func_00139d78");
-extern W317G* D_0035ed40 asm("D_0035ed40");
+extern W317G* heco_sel_info asm("heco_sel_info");
 static inline void w317upd(void* p) {
     W317Obj* o = (W317Obj*)p;
     if (func_00139d78(o)) o->vt->f20(o);
@@ -39,20 +39,20 @@ static inline void w317upd(void* p) {
 /*TARGET 00246f80*/
 void func_00246f80(void) asm("func_00246f80");
 void func_00246f80(void) {
-    w317upd(&D_0035ed40->b0);
-    w317upd(&D_0035ed40->b1);
+    w317upd(&heco_sel_info->b0);
+    w317upd(&heco_sel_info->b1);
     s32 k = 0;
     s32 ob = 0;
     s32 oa = 0;
     do {
-        w317upd((u8*)D_0035ed40 + oa + 7848);
-        w317upd((u8*)D_0035ed40 + oa + 9480);
-        w317upd((u8*)D_0035ed40 + oa + 11112);
-        w317upd((u8*)D_0035ed40 + oa + 12744);
-        w317upd((u8*)D_0035ed40 + ob + 872);
-        w317upd((u8*)D_0035ed40 + ob + 2616);
-        w317upd((u8*)D_0035ed40 + ob + 4360);
-        w317upd((u8*)D_0035ed40 + ob + 6104);
+        w317upd((u8*)heco_sel_info + oa + 7848);
+        w317upd((u8*)heco_sel_info + oa + 9480);
+        w317upd((u8*)heco_sel_info + oa + 11112);
+        w317upd((u8*)heco_sel_info + oa + 12744);
+        w317upd((u8*)heco_sel_info + ob + 872);
+        w317upd((u8*)heco_sel_info + ob + 2616);
+        w317upd((u8*)heco_sel_info + ob + 4360);
+        w317upd((u8*)heco_sel_info + ob + 6104);
         k++;
         ob += 436;
         oa += 408;

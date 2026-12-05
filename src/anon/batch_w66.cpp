@@ -123,7 +123,7 @@ struct S18b { u8 pad[12]; u32 f12; u8 pad2[16]; S18b() { f12 = 0; } };
 u32 YS__OBJ__search_collision(u32, u32, s32);
 void YS__COLLISION__set(S18b*, u32, u32);
 s32 state_dispatch_0_1_3(S18b*, S18b*);  // state_dispatch_0_1_3
-extern u32 D_0034e948;
+extern u32 ys_player;
 s32 npc_collides_with_player(u32 a, u32 b);  // 0x0018bd50: definition moved into src/yasui/libys/npc.cpp
 
 // ---- 00192a80
@@ -139,7 +139,7 @@ void func_0016cbc8(u8*, s32, s32, s32);
 u32 func_0016cb88(u8*, s32);
 s32 YS__UNITSCRIPT__Start(u32 a);  // 0x00196908: definition moved into src/anon/unit_00195d00.cpp
 // ---- 00199718
-extern u8 D_0032bae0;
+extern u8 area_current;
 extern u8* D_01c62148[];
 extern u8 D_0031f148[];
 u8* bsearch(u32, u8*, u32, s32, u8*);
@@ -170,7 +170,7 @@ u32 YS__OBJ__get_pos(u8*);  // obj_get_attach_or_alt
 void sound_create_se_at_pos(s32, u32);
 void YS__ACTION_PRIZEBOX__land(u32, u8* p);  // 0x001bf930: definition moved into src/anon/unit_001bc568.cpp
 // ---- 001c38c0
-extern f32 D_00349e10;
+extern f32 dk_vsync_func_frame_time;
 void YS__MOTION__start_2(u8*, s32, f32, f32);
 void func_0017f5e0(u8*, s32, s32, f32, f32);
 void YS__ACTION_AIRSLIDE__control(u32, u8* p);  // 0x001c38c0: definition moved into src/anon/unit_001c2b58.cpp
@@ -230,11 +230,11 @@ void sa__EVENT__set_bin_vib_data(u8* p);  // 0022cae8: moved to src/sasa/event_l
 s32 func_002892f8(u32);
 s32 func_0028acc8(u32);
 void select_clear_items(u32);
-extern u32 D_0035ed4c;
-extern u32 D_0035ed50;
+extern u32 mumi_top_sel;
+extern u32 mumi_sel;
 void mumi_clear_select_items(void);  // 0x00249098: definition moved into src/anon/unit_00247ff0.cpp
-extern u32 D_0035f64c;
-extern u32 D_0035f650;
+extern u32 cm_sl_list_sel;
+extern u32 cm_sl_confirm_sel;
 void Tz__CmSLBase__DeleteSelectorItem(void);  // 0x002b6418: definition moved into src/anon/unit_002b60e8.cpp
 // ---- 0026e140
 extern u8* D_0035f104;
@@ -252,8 +252,8 @@ s32 func_0028be58(u32);
 void func_0028bdb8(u32);
 s32 func_0028acb8(u32);
 void func_0028aa40(u32);
-extern u32 D_0035f04c;
-extern u32 D_0035f01c;
+extern u32 camp_menu_scroll_bar;
+extern u32 camp_menu_list_sel;
 void cmability_fade_out_list(u8 a);  // 0x0027a7e0: definition moved into src/anon/unit_0027a6d8.cpp
 // ---- 0027ad80
 s32 cmtop_any_sub_obj_exists(void);
@@ -262,8 +262,8 @@ s32 Tz__CmAbility__isExistAbilityList(void);  // 0x0027ad80: definition moved in
 u32 func_002570a0(s32);
 void cmability_split_type_index(u32, s32*, s32*);
 u8* func_00281180(u32, s32);
-extern u32 D_0035f010;
-extern u8* D_0035f230;
+extern u32 cm_top_party_info;
+extern u8* cm_ability_work;
 struct H27c { u16 v : 15; u16 flag : 1; };
 struct W27c { u8 pad[4]; H27c h; };
 struct E27d { u8 pad[14]; u8 b14; s8 b15; };
@@ -271,8 +271,8 @@ void Tz__CmAbility__SetEquip(s32 i, u8 f);  // 0x0027c118: definition moved into
 // ---- 002a7d10
 struct E2a7 { s16 a, b; };
 struct T2a7 { s32 n; E2a7 e[1]; };
-extern T2a7* D_0035f600;
-extern u32 D_0035f200;
+extern T2a7* jm_mini_game_work;
+extern u32 jiminy_list_sel;
 s8* func_00276568(void);
 s32 func_0028afa8(u32);
 void Tz__Select__SetSelectTop(u32, s32);  // obj_set_signed18
@@ -317,9 +317,9 @@ void menu_obj_destroy_once(void*);
 void func_001ddd88(void*);
 void func_001070e8(void*);
 void func_00106ac8(void*);
-extern void* D_0034a820[];
-extern void* D_00347f98[];
-extern void* D_0035eb60[];
+extern void* dk_gauge_enemy_vtable[];
+extern void* dk_obj2d_vtable[];
+extern void* tz_menu_obj_vtable[];
 extern void* D_00348698[];
 }
 
@@ -334,12 +334,12 @@ struct Obj1e2 {
 };
 
 struct E408 { void** vt; u8 pad[404]; ~E408() { ((void (*)(E408*))vt[3])(this); } };
-struct Base31 { u32 vt; ~Base31() { *(void**)this = D_00347f98; } };
+struct Base31 { u32 vt; ~Base31() { *(void**)this = dk_obj2d_vtable; } };
 struct Obj31c : Base31 {
     u8 pad[44];
     E408 a[6];
     E408 b[32];
-    ~Obj31c() { *(void**)this = D_0034a820; }
+    ~Obj31c() { *(void**)this = dk_gauge_enemy_vtable; }
 };
 
 struct E320 { u8 pad[192]; u8 m[128]; ~E320() { func_001ddd88(m); } };
@@ -353,7 +353,7 @@ struct Obj322 : Base31 {
     M784 m0;
     M784 m1;
     M784 m2;
-    ~Obj322() { *(void**)this = D_0035eb60; menu_obj_destroy_once(this); }
+    ~Obj322() { *(void**)this = tz_menu_obj_vtable; menu_obj_destroy_once(this); }
 };
 
 extern "C" {

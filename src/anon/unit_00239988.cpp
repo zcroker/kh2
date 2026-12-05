@@ -849,7 +849,7 @@ void YI__SEQUENCE__Calc(u8* p) {
 namespace n0023acd8 {
 // 0x001b8838: definition moved into src/anon/unit_001b87a0.cpp
 
-extern f32 D_00349e14 asm("D_00349e14");
+extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 void YI__SEQUENCE__Calc(u8*) asm("YI__SEQUENCE__Calc");
 void func_00237ae8_x421(u8*) asm("YI__SPRITE__Control");
 /*TARGET 0023acd8*/
@@ -857,7 +857,7 @@ void YI__SEQUENCE__Control(u8* p) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Control(u8* p)
 {
     SeqObj* q = (SeqObj*)p;
-    f32 d = D_00349e14 * q->speed;
+    f32 d = dk_vsync_frame_time * q->speed;
     q->elapsed += d;
     switch (q->play_mode) {
     case 1:
@@ -1148,12 +1148,12 @@ struct Seq {
     s32 loops;        // 0x140
     s32 loopStart;    // 0x144
 };
-extern f32 D_00349e14 asm("D_00349e14");
+extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 void YI__SEQUENCE__Calc(Seq*) asm("YI__SEQUENCE__Calc");
 void yi_sprite_advance_time(Seq*) asm("yi_sprite_advance_time");
 void func_0023b798(Seq* o) asm("func_0023b798");
 void func_0023b798(Seq* o) {
-    f32 dt = D_00349e14 * o->speed;
+    f32 dt = dk_vsync_frame_time * o->speed;
     o->total += dt;
     s32 st = o->state;
     switch (st) {

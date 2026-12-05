@@ -16,7 +16,7 @@ union UD16 { u32 u; f32 f; };
 struct B16 { f32 a, y, c; UD16 d; f32 pos[4]; };
 
 extern "C" {
-extern f32 D_00349e10;
+extern f32 dk_vsync_func_frame_time;
 u32 func_0016a070(OBJ*);
 s32 id_in_range_5_7_131(u32);
 u32 func_001a3a78(void);
@@ -79,7 +79,7 @@ s32 ITEM_EFFECT::exec(void) {
     f32 t = time;
     b.d.u = 0;
     if (30.0f <= t) use();
-    time -= D_00349e10;
+    time -= dk_vsync_func_frame_time;
     if (time <= 0.0f) {
         u8* d = YS__ITEM_TABLE__Get(id);
         if (target) {

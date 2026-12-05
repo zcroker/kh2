@@ -1,0 +1,369 @@
+# Data-label names (tools/rename_data.py). build_elf.py binds each name to its address
+# with PROVIDE(name = addr) in out/generated/symbols.ld.
+name	addr	evidence
+title_mode	0032b9a0	sure: getTitleMode returns &D_0032b9a0; TITLE::CreateTask uses .manager
+title_allocator	0032b9cc	sure: TITLE::GetAllocator returns it; TITLE::Alloc uses it
+menu_task_manager	0032b9ec	likely: MENU::CreateThread passes it to TASK_MANAGER::create_thread
+menu_allocator	0032ba14	sure: MENU::CreateAllocator sets it (func_00106178(p, 0x40000)); Alloc254/Alloc259/new call D_0032ba14->vt->alloc
+gumi_battle_mode	0032ba48	sure: getGumiBattleMode returns &D_0032ba48
+pause_param	0032ba78	sure: GetPauseParam returns it
+gumi_battle_stage_no	0032ba7c	sure: getGumiBattleStageNo / setGumiBattleStageNo
+gumimenu_mode	0032ba90	sure: getGumiMenuMode returns &D_0032ba90; GUMIMENU::CreateTask uses .manager
+area_current	0032bae0	likely: u8 world + u8 area (D_0032bae1) of the current map: compared with 2056/781, passed to YS::AREAINFO::Get, AREA::setCurrent writes it
+area_allocator	0032bb1c	sure: AREA::GetAllocator returns it; AREA::Alloc uses it
+area_map_jump_exec	0032bb20	sure: AREA::IsMapJumpExec returns D_0032bb20 != 0
+save_data	0032bb30	likely: big save block: YS::LEVELUP::AddExp, set_flag_impl, SUMMON::LeaveTink (.field_3527) write into it; halfword table at +0x3948
+menuflag_bits	0032dec0	sure: MENUFLAG_Reset clears bit n of D_0032dec0[n>>5]
+saveflag_bits	0032df30	sure: YS::SAVEFLAG::Set sets bit n of D_0032df30[n>>5]
+jigsaw_bits	0032dfd0	sure: YS::JIGSAW::is_get tests D_0032dfd0[id].w bits
+saveram_battle	0032e020	likely: passed to YS::SAVERAM_BATTLE::inc_kill_count / get_partram / get_formram
+magic_mp_drive_bits	0032f274	sure: MAGIC::MpDriveEnable clears bit a
+kn_friend_party_chara	00341708	sure: void*[6]: Friend::getPartyChara(index) returns D_00341708[index]; kn::Friend::setPartyCharaAddress fills it
+kn_friend_personality_vtable	00345cf8	sure: vtable: deleting dtor kn__FriendPersonality::dtor_delete
+kn_donald_vtable	003461e8	sure: vtable: deleting dtor kn__Donald::dtor_delete
+kn_goofy_vtable	003464b0	sure: vtable: deleting dtor kn__Goofy::dtor_delete
+kn_auron_vtable	00346658	sure: vtable: deleting dtor kn__Auron::dtor_delete
+kn_mulan_vtable	00346960	sure: vtable: deleting dtor kn__Mulan::dtor_delete
+kn_aladdin_vtable	00346b08	sure: vtable: deleting dtor kn__Aladdin::dtor_delete
+kn_sparrow_vtable	00346cd8	sure: vtable: deleting dtor kn__Sparrow::dtor_delete
+kn_stitch_vtable	003476f0	sure: vtable: dtor kn__Stitch::dtor
+kn_genie_vtable	003477a0	sure: vtable: deleting dtor kn__Genie::dtor_delete
+kn_peterpan_vtable	00347808	sure: vtable: deleting dtor kn__Peterpan::dtor_delete
+kn_tink_vtable	00347848	sure: vtable: deleting dtor kn__Tink::dtor_delete
+kn_chicken_little_vtable	003478b0	sure: vtable: dtor kn__ChickenLittle::dtor
+kn_model_vtable	00347940	sure: vtable: deleting dtor kn__Model::dtor_delete
+kn_model_bg_vtable	003479a8	sure: vtable: deleting dtor kn__ModelBG::dtor_delete
+kn_model_skl_vtable	00347a28	sure: vtable: deleting dtor kn__ModelSKL::dtor_delete
+kn_model_multi_vtable	00347a90	sure: vtable: deleting dtor kn__ModelMulti::dtor_delete
+kn_motion_vtable	00347b88	sure: vtable: deleting dtor kn__Motion::dtor_delete
+kn_motion_prototype0_vtable	00347bb0	sure: vtable: deleting dtor kn__MotionPrototype0::dtor_delete
+kn_motion_raw_vtable	00347bd8	sure: vtable: deleting dtor kn__MotionRAW::dtor_delete
+kn_animation_work_vtable	00347c00	sure: vtable: deleting dtor kn__AnimationWork::dtor_delete
+kn_tex_anm_work_vtable	00347c30	sure: vtable: deleting dtor kn__TEXAnmWork::dtor_delete
+kn_uv_scroll_work_vtable	00347c60	sure: vtable: deleting dtor kn__UVScrollWork::dtor_delete
+kn_vif1_packet_buffer	00347c88	sure: kn::Vif1::addGsDirectPacket/closeGsRegisterPacket pass &D_00347c88 to kn::Vif1PacketBuffer
+dk_bgse_bgm_slots	00347d30	sure: bgm_slot_get_volume/set_volume/set_id/set_cur index D_00347d30[i]
+dk_treasure_event_info_vtable	00347d90	sure: vtable: deleting dtor dk__TREASURE_EVENT_INFO::dtor_delete
+dk_treasure_prize_info_vtable	00347db0	sure: vtable: deleting dtor dk__TREASURE_PRIZE_INFO::dtor_delete
+dk_treasure_box_info_vtable	00347dd0	sure: vtable: deleting dtor dk__TREASURE_BOX_INFO::dtor_delete
+dk_sprite3d_vtable	00347e18	sure: vtable: deleting dtor dk__Sprite3D::dtor_delete
+dk_sprite_message_vtable	00347e40	sure: vtable: dk::SpriteMessage::update and dk::SpriteMessage::draw, dk::Obj2D::leave
+dk_sprite_vtable	00347e60	sure: vtable: deleting dtor dk__Sprite::dtor_delete
+dk_sprite_image_vtable	00347e80	sure: vtable: deleting dtor dk__SpriteImage::dtor_delete
+dk_obj2d_heap	00347f80	likely: pointer: dk::Obj2D operator new allocates through D_00347f80->a / ->heap; set in dk::Obj2D::menuInit area
+dk_obj2d_vtable	00347f98	sure: vtable: deleting dtor dk__Obj2D::dtor_delete
+dk_field2dd_files	00347fb0	sure: Field2DD::getImd/getSqd(index) read D_00347fb0.e[index].imd/.sqd
+dk_field2dd_command_files	00347fd8	sure: Field2DD::getSqdCommand reads D_00347fd8.e[0].sqd
+dk_field2dd_read_config_command	00347ff4	sure: dk::Field2DD::isReadConfigCommand returns it
+dk_monochrome_mode	00347ff8	sure: Monochrome::isMonochrome returns D_00347ff8 == 1
+dk_command_draw_instance	003484a0	likely: pointer: dk::COMMAND_DRAW object (->sprite, ->special_image); set from dk::COMMAND_DRAW::create
+dk_command_draw_vtable	00348590	sure: vtable: deleting dtor dk__COMMAND_DRAW::dtor_delete
+dk_command_one_vtable	003485b0	sure: vtable: deleting dtor dk__COMMAND_ONE::dtor_delete
+dk_reaction_decide_sprite_vtable	003485d0	sure: vtable: dtor dk__ReactionDecideSprite::dtor
+dk_gauge_draw_friend1	003485f0	sure: GAUGE_DRAW::getFriend1 returns it
+dk_gauge_party_vtable	00348608	sure: vtable: deleting dtor dk__GAUGE_PARTY::dtor_delete
+dk_gauge_work	00348638	likely: int[8]: &D_00348638 passed to every dk::GAUGE create/init helper
+dk_lock_on_vtable	003486b0	sure: vtable: deleting dtor dk__LockOn::dtor_delete
+dk_ft4_vtable	003486d8	sure: vtable: deleting dtor dk__Ft4::dtor_delete
+dk_obj_camera_instance	00348710	sure: ObjCamera::getInstance returns &D_00348710
+dk_obj_camera_mode	00348750	sure: ObjCamera::getMode returns it (inside the instance at +0x40)
+dk_octree_draw_file	00348800	likely: pointer passed to dk::OctDrawFile::findDrawObject/clearObjDrawList/calcViewFrustumMatrix
+dk_octree_coll_file	00348804	likely: pointer passed as first arg to dk::OctCollFile::getDanglePoint/isExistPolygon/intersectLine from dk::Octree
+dk_loop_demo_flag	00349268	sure: LoopDemo_set sets 1, dk::LoopDemo::reset sets 0
+dk_soft_reset_disabled	0034926b	sure: SoftReset_disable sets 1, dk::SoftReset::enable sets 0
+dk_blur_type	0034939d	sure: dk::Blur::setBlurType stores it
+dk_fade_all	003493a0	sure: getAllFade returns it
+dk_fade_3d	003494b0	sure: get3DFade returns it
+dk_fade_wide_mask_before	00349a00	sure: getWideMaskBeforeFade returns it
+dk_timer_pause_flags	00349dec	sure: Timer_pauseOn / Timer_pauseOff set/clear bits
+dk_vsync_game_speed	00349e0c	sure: float: dk::Vsync::initGameSpeed sets 1.0f; setGameSpeed stores its argument
+dk_vsync_func_frame_time	00349e10	sure: float (709 uses): dk::Vsync::getFuncFrameTime returns it; set to frame time * game speed, capped at 6.0f; timers subtract it each frame
+dk_vsync_frame_time	00349e14	likely: float: frame time before the game-speed multiply (same Vsync code)
+dk_vsync_inv_func_frame_time	00349e18	likely: float: set to 1.0f / D_00349e10
+dk_scis_sprite_message_vtable	0034a440	sure: vtable: deleting dtor dk__ScisSpriteMessage::dtor_delete
+dk_counter_vtable	0034a548	sure: vtable: deleting dtor dk__COUNTER::dtor_delete
+dk_information_window_vtable	0034a568	sure: vtable: deleting dtor dk__INFORMATION_WINDOW::dtor_delete
+dk_timer_vtable	0034a5b0	sure: vtable: deleting dtor dk__TIMER::dtor_delete
+dk_mission_gauge_vtable	0034a5d0	sure: vtable: deleting dtor dk__MISSION_GAUGE::dtor_delete
+dk_get_munny_vtable	0034a618	sure: vtable: deleting dtor dk__GET_MUNNY::dtor_delete
+dk_next_exp_vtable	0034a660	sure: vtable: deleting dtor dk__NEXT_EXP::dtor_delete
+dk_levelup_info_vtable	0034a700	likely: vtable: dk::LEVELUP_INFO::update
+dk_cache_buff_layout_vtable	0034a7a0	sure: vtable: deleting dtor dk__CacheBuffLayout::dtor_delete
+dk_layout_vtable	0034a7c0	sure: vtable: deleting dtor dk__Layout::dtor_delete
+dk_face_vtable	0034a800	sure: vtable: deleting dtor dk__FACE::dtor_delete
+dk_gauge_enemy_vtable	0034a820	likely: vtable: dk::GAUGE_ENEMY::update over dk::INFO_BASE::destroy
+dk_gauge_friend_vtable	0034a848	likely: vtable: dk::GAUGE_FRIEND::update
+dk_gauge_player_vtable	0034a920	likely: vtable: dk::GAUGE_PLAYER::reload/damageMiddle...
+dk_gauge_one_vtable	0034a958	sure: vtable: deleting dtor dk__GAUGE_ONE::dtor_delete
+dk_light_fadeout	0034a998	sure: LIGHT::fadeout stores its value
+dk_light_fadein	0034a99c	sure: LIGHT::fadein stores its value
+dk_billboard_place_vtable	0034aad8	sure: vtable: deleting dtor dk__BILLBOARD_PLACE::dtor_delete
+dk_billboard_disable_reason_vtable	0034aaf8	sure: vtable: deleting dtor dk__BILLBOARD_DISABLE_REASON::dtor_delete
+dk_exp_vtable	0034ab80	sure: vtable: deleting dtor dk__Exp::dtor_delete
+dk_radar_vtable	0034af08	likely: vtable: dk::Radar::update/draw
+dk_model_sprite_vtable	0034c6c8	sure: vtable: deleting dtor dk__ModelSprite::dtor_delete
+dk_spot_blend_vtable	0034c6e0	sure: vtable: deleting dtor dk__SpotBlend::dtor_delete
+dk_map_pax	0034c6f0	sure: Map::getPax returns &D_0034c6f0
+dk_map_pax_exist	0034c70c	sure: Map::isPaxExist returns it
+dk_map_group_mask	0034c710	sure: dk::Map::isOnGroup(g) tests bit g
+dk_sky_vtable	0034c720	sure: vtable: deleting dtor dk__Sky::dtor_delete
+dk_bg_obj_vtable	0034c750	sure: vtable: dtor dk__BgObj::dtor
+pad_ports	0034d3c0	likely: pad_read_all_ports / pad_init_ports loop over it
+pad_ports_logical	0034d6c0	likely: pad_lock_all / pad_update_logical_all loop over it
+bd_trap_table_0	0034d8b0	likely: struct BdMethod[105]; entry 0 of D_0034dbf8
+bd_trap_tables	0034dbf8	likely: void*[12] list of the trap tables above (index = trap table number); passed as &D_0034dbf8 to func_001da558 (BD VM setup)
+ys_cache_buff_list	0034dca0	likely: list header (.first/.last/.head/.tail) walked by YS::CACHE_BUFF::Link/clearLink/SearchByName/remove_header
+bd_trap_table_1	0034dd00	sure: struct BdMethod[369] {func, nargs}: script (BD) trap functions trap_obj_set_rot, trap_obj_set_wish_dir, YS::trap_sysobj_moveto ...; entry 1 of D_0034dbf8
+ys_player	0034e948	sure: player object pointer: getters OBJ_GetPlayer and player return it
+ys_unit_player	0034ed04	sure: YS::UNIT::SetPlayer stores its argument here
+bd_trap_table_2	0034ef30	likely: ntraptable::TRAP[98] (src/anon/unit_0018f140.cpp); entry 2 of D_0034dbf8
+ys_status_flags	0034f240	likely: bit field: YS::STATUS::StopStart sets 0x20; YS::STATUS::CheckEnemy, trap_pax_start test bits
+ys_event_current	0035037c	likely: EVENT_IsExec returns D_0035037c != 0; YS::EVENT::GetJumpArea uses D_0035037c + 12
+bd_trap_table_4	003504e0	sure: struct BdMethod[60]: YS::trap_event_is_exec ... (event traps); entry 4 of D_0034dbf8
+ys_window_tutorial_vtable	00350ab0	likely: vtable: YS::WINDOW_TUTORIAL::draw over YS::WINDOW_BASE methods
+ys_window_check_vtable	00350af0	sure: vtable: deleting dtor YS__WINDOW_CHECK::dtor_delete
+ys_window_talk_vtable	00350b30	sure: vtable: deleting dtor YS__WINDOW_TALK::dtor_delete
+ys_window_balloon_vtable	00350b70	sure: vtable: deleting dtor YS__WINDOW_BALLOON::dtor_delete
+ys_window_base_vtable	00350bb0	likely: vtable: only YS::WINDOW_BASE / YS::WINDOW methods (page_end, draw, update, set_select, close)
+ys_window_credit_vtable	00350bf0	sure: vtable: dtor YS__WINDOW_CREDIT::dtor
+ys_window_obj2d_vtable	00350c30	sure: vtable: deleting dtor YS__WINDOW_OBJ2D::dtor_delete
+ys_window_vtable	00350c50	sure: vtable: dtor YS__WINDOW::dtor
+ys_voice_read_end	00350df8	sure: YS::VOICE::ReadEnd clears it
+ys_voice_ee_vtable	00350e48	sure: vtable: dtor YS__VOICE_EE::dtor
+ys_voice_iop_vtable	00350e60	sure: vtable: deleting dtor YS__VOICE_IOP::dtor_delete
+ys_voice_vtable	00350e78	sure: vtable: deleting dtor YS__VOICE::dtor_delete
+ys_player_command_vtable	00351228	sure: vtable: deleting dtor YS__PLAYER_COMMAND::dtor_delete
+ys_field_command_vtable	00351260	sure: vtable: deleting dtor YS__FIELD_COMMAND::dtor_delete
+ys_prize_ca_vtable	00352060	sure: obj method table: YS::OBJ::VTABLE<PRIZE_CA> methods
+ys_pref_player	00352130	likely: pref record (->range, ->lockRange) read by YS::TARGET::search_lockon; set from YS::PREF::Get(2, ...)
+ys_pref_table	00352134	sure: YS::PREF::Get searches D_00352134 by kind
+ys_trplayer_vtable	003521e0	sure: obj method table: YS::OBJ::VTABLE<TRPLAYER>::initialize, YS::TRPLAYER::_OVR_exec
+ys_mickey_vtable	00352360	sure: obj method table: YS::OBJ::VTABLE<MICKEY>::initialize/_delete, YS::MICKEY::_OVR_pre_exec
+ys_sora	00352400	sure: getter SORA_Get returns it
+ys_sora_vtable	00352410	likely: obj method table: YS::SORA::_OVR_exec over YS::PLAYER methods
+ys_mission_gauge_vtable	00352560	likely: vtable: YS::MISSION_GAUGE::init/deactivate/reset_warning
+ys_mission2d_vtable	003525c8	likely: vtable: YS::MISSION2D::init/set_warning
+ys_combocounter_vtable	003525e8	sure: vtable: deleting dtor YS__COMBOCOUNTER::dtor_delete
+ys_event_skip_skip_flag	00352770	sure: YS::EVENT_SKIP::ResetSkipFlag clears it
+sys_ptya	003528f8	sure: sys_table_set_ptya stores the 03system ptya table pointer
+ys_zone_cylinder_vtable	003529d8	sure: vtable: dtor YS__ZONE_CYLINDER::dtor
+ys_zone_infinity_vtable	003529f0	sure: vtable: dtor YS__ZONE_INFINITY::dtor
+ys_zone_box_vtable	00352a08	sure: vtable: dtor YS__ZONE_BOX::dtor
+ys_sizeblock_vtable	00352a38	sure: vtable: deleting dtor YS__SIZEBLOCK::dtor_delete
+ryj_effect_list	00352ae0	likely: list walked by ryj::EFFECT::SortEffect/DrawTask/CalcTask
+bd_trap_table_8	00352b88	sure: ryj::TRAP[9]: ryj::trap_obj_target_radius, ryj::trap_obj_set_xyzrot (src/rikeda/saveram_gumibattle.cpp); entry 8 of D_0034dbf8
+ppp_program_table	00354bf0	sure: PppProgram[244]: name string + up to 9 handlers per particle program (pppDummyFunc, pppKeThRes, ...). Comment in data_00354bd0.c says so
+ppp_sin_table	00359a20	sure: float table 0.0, 0.00153398 (= sin(2pi/4096)), ...; read as sin [(a>>4)&0xfff] and cos [((a+0x4000)>>4)&0xfff] in ppp_rot_matrix_x/y. 4096 entries; D_0035c288 is a label inside it (entry 2586) and should become ppp_sin_table+0x2868 or be dropped
+sa_event_entry_pool	0035dcfc	likely: new PoolH[96] in sa::EVENT; entry_ctrl, leaveAllActor/Obj
+sa_event_channels	0035de90	likely: [8][32] W1696Chan; sa::EVENT::set_objcamera_event_in
+sa_musical_clear_vtable	0035df98	sure: vtable: dtor sa__MUSICAL_CLEAR::dtor
+sa_musical_score_vtable	0035e190	sure: vtable: sa::MUSICAL_SCORE::destroy/update
+sa_musical_combo_vtable	0035e1b8	sure: vtable: deleting dtor sa__MUSICAL_COMBO::dtor_delete
+sa_musical_target_vtable	0035e2a8	sure: vtable: deleting dtor sa__MUSICAL_TARGET::dtor_delete
+sa_countdown_vtable	0035e340	sure: vtable: deleting dtor sa__COUNTDOWN::dtor_delete
+yi_mcard_queue_head	0035e360	likely: (x + 1) & 63 ring index in YI::MCARD::queue_* functions
+yi_mcard_queue_tail	0035e364	likely: second (t + 1) & 63 ring index next to D_0035e360
+yi_mcard_cmd_step	0035e374	likely: step of the command state machine (comment at 00234f60 "D_0035e374 = step")
+yi_mcard_command_table	0035e380	likely: Fn[16]: memory card command handlers, slot 1 = YI::MCARD::command_get_info
+yi_image_freeze_vtable	0035eac8	sure: vtable: deleting dtor YI__IMAGE_FREEZE::dtor_delete
+yi_image_vtable	0035ead8	sure: vtable: deleting dtor YI__IMAGE::dtor_delete
+yi_sprite_vtable	0035eae8	sure: vtable: deleting dtor YI__SPRITE::dtor_delete
+yi_sequence_vtable	0035eaf8	sure: vtable: holds YI::SEQUENCE deleting dtor (_ZN2YI8SEQUENCED0Ev)
+yi_layout_vtable	0035eb08	sure: vtable: deleting dtor YI__LAYOUT::dtor_delete
+yi_vibration_vtable	0035eb40	sure: vtable: deleting dtor YI__VIBRATION::dtor_delete
+tz_menu_obj_vtable	0035eb60	sure: vtable: deleting dtor Tz__MenuObj::dtor_delete
+tz_layout_vtable	0035eb98	sure: vtable: deleting dtor Tz__Layout::dtor_delete
+tz_lay_file_vtable	0035ebd8	sure: vtable: deleting dtor Tz__LayFile::dtor_delete
+m_card_info	0035ec94	sure: MCard::GetMCInfo returns it; Tz::MCard::SetFreeSize writes +2
+m_card_system_mode	0035eca8	sure: MCard::SetSystemMode stores it
+menu_sound_bg_se	0035ecd4	sure: MenuSound::PlayBgSE stores SOUND::createSe()
+heft_top_sel	0035ece8	likely: Tz::HEFT::Setup/CtrlTop selector
+heft_sel	0035ecec	likely: Tz::HEFT::SetupSel selector
+heco_top_sel	0035ed20	likely: Tz::Select used by Tz::HECO::Setup/CtrlTop (Tz::Select::SetCurrent)
+heco_sel	0035ed24	likely: Tz::Select used by Tz::HECO::SetupSel
+heco_sel_info	0035ed40	likely: Tz::HECO::CleateSelInfo / UpdateScore
+mumi_top_sel	0035ed4c	likely: Tz::MUMI::Setup/CtrlTop selector
+mumi_sel	0035ed50	likely: Tz::MUMI::SetupSel selector
+trte_top_sel	0035ed70	likely: Tz::TRTE::Setup/CtrlTop selector
+trte_sel	0035ed74	likely: Tz::TRTE::SetupSel selector
+hbte_top_sel	0035eda8	likely: Tz::HBTE::Setup/CtrlTop selector
+hbte_sel	0035edac	likely: Tz::HBTE::SetupSel selector
+ttpt_top_sel	0035edcc	likely: Tz::TTPT::Setup/CtrlTop selector
+ttpt_sel	0035edd0	likely: Tz::TTPT::SetupSel selector
+ttmy_sel	0035ee04	likely: Tz::TTMY::CtrlMenu selector
+lmmu_top_sel	0035ee34	likely: Tz::LMMU::Setup/CtrlTop selector
+lmmu_sel	0035ee38	likely: Tz::LMMU::SetupSel selector
+cana_top_sel	0035ee58	likely: Tz::CANA::ControlMenu/Setup selector
+cana_sel	0035ee5c	likely: Tz::CANA::ControlSel/SetupSel selector
+camp_menu_world_map_type	0035eeb0	sure: Tz::CampMenu::SetWorldMapType stores it
+camp_menu_jm_start_menu	0035eebc	sure: CampMenu::SetJmStartMenu stores it
+cm_data_back_read	0035ef58	sure: CMData::isBackRead returns it
+cm_top_cur_pos	0035ef78	sure: CmTop_GetCurPos(index) reads s16 [index]
+cm_top_party_info	0035f010	sure: CmTop_GetPartyInfo returns it; CmTop_GetItemInfo returns word +4
+camp_menu_list_sel	0035f01c	likely: Tz::Select (new Obj56(38,1), Tz::Select::Alloc); the list selector of CmAbility/CmEquip/CmCustom/CmTop (884 uses)
+camp_menu_sub_sel	0035f020	likely: second Tz::Select (new Obj56(38,1)); CmItem::SetupItemUseParty, CmStat::SetupHelp
+camp_menu_confirm_sel	0035f024	likely: Tz::Select (new Obj56(38,0)); CmTop::SetupWarningConfirm, CmParty
+cm_top_seq	0035f034	likely: new Seq436 in Tz::CmTop
+cm_top_list_buffer	0035f038	sure: CmTop_GetListBuffer returns it
+camp_menu_lay	0035f03c	likely: layout object (vt->f10 to delete); used with D_0035ef64/D_0035ef68 by CmTop::Draw, CmAbility, CmEquip
+camp_menu_scroll_bar	0035f04c	likely: Tz::ScrollBar (new Obj52; Tz::ScrollBar::Create/SetPos)
+cm_top_light_cur	0035f050	likely: Tz::LightCur (new Obj444, Tz::LightCur::Create/setParent) in Tz::CmTop
+cm_stat_work	0035f0e4	likely: Tz::CmStat::UpdateTopListNum/GetTopSelector/UpdateHelpMess
+cm_equip_work	0035f0ec	likely: CmEquip_Init sets it; Tz::CmEquip reads it (getter Mnu)
+cm_party_work	0035f0f4	likely: Tz::CmParty::Setup/Exit/isExistList
+selector_sel	0035f10c	likely: selector (new W1934X56(8,0)) in Tz::Selector / PauseTaskBegin
+cm_custom_work	0035f12c	likely: Tz::CmCustom::ChangeAutoReplenishment / SetIndiCustomDefaultPos
+jiminy_world_no	0035f138	sure: Tz_Jiminy_InitWorldNo stores it
+jiminy_parent_anim_mode	0035f144	sure: Tz_Jiminy_GetParentAnimMode returns it
+jiminy_cur_pos	0035f158	sure: Tz_Jiminy_GetCurPos(index) reads s16 [index]
+jiminy_menu_info	0035f1fc	sure: Tz_Jiminy_GetMenuInfo returns it
+jiminy_list_sel	0035f200	likely: Tz::Select (new Cur(18,1)) used by every Tz::Jm* page (JmBattle, JmAnsem, JmStory, JmPuzzle ...)
+jiminy_parent	0035f204	sure: Tz_Jiminy_GetParent returns it
+jiminy_main_frame	0035f20c	likely: Tz::Jiminy::SetupMainFrameLR / SetMainFrameLRMess
+jiminy_layout	0035f210	likely: layout object used with D_0035f14c/D_0035f148 by the Jm* pages
+jiminy_scroll_bar	0035f214	likely: Tz::ScrollBar (Create/SetPos) in Jm* pages
+jiminy_light_cur	0035f218	likely: Tz::LightCur in Tz_Jiminy_CreateLightCursor
+jiminy_seq_tbl	0035f21c	sure: Tz_Jiminy_GetSeqTbl returns it
+cm_ability_work	0035f230	likely: Tz::CmAbility::Init clears it; SortAbilityInfo / GetAbilityInfo / UpdateSelList read it
+cm_config_work	0035f234	sure: Tz::CmConfig::Init allocates it (10 bytes); Tz::Config::SetCamera* read it
+simple_stat_work	0035f248	likely: Tz::SimpleStat::Create/Leave/UpdateNum
+gumi_game_over_layout	0035f250	likely: layout (Tz::MenuUtil::CreateLay) in Tz::GumiGameOver / GumiPause
+gumi_game_over_sel	0035f254	likely: selector in Tz::GumiGameOver::Setup/Control
+gumi_pause_work	0035f260	likely: Tz::GumiPause (LoadDataAlloc(88))
+ending_work	0035f2cc	likely: Tz::Ending (new Lay8360)
+ending_sel	0035f2dc	likely: Tz::Select (new Obj56(2,0)) in Tz::Ending
+cm_new_flg_bits	0035f2e4	likely: bit table for Tz::CmNewFlg::isAbilityNewMember/isItemNew
+menu_base_signal	0035f2e8	sure: MenuBase::SetSignal
+menu_base_mode	0035f2f8	sure: MenuBase::GetMode
+menu_base_next_mode	0035f300	sure: MenuBase::GetNextMode / SetNextMode
+menu_base_s_mode	0035f304	sure: MenuBase::IncSMode, Selector::GetState / SetState
+menu_base_phase	0035f30c	sure: MenuBase::GetPhase / SetPhase
+menu_base_menu_obj	0035f31c	sure: MenuBase::GetMenuObj
+tz_lay_seq_vtable	0035f380	likely: vtable: Tz::LaySeq::update, dk::Sprite::draw
+tz_save_file_vtable	0035f3a0	sure: vtable: deleting dtor Tz__SaveFile::dtor_delete
+menu_cursor_sel	0035f3f8	sure: MenuCursor::isInit returns D_0035f3f8 != 0
+menu_cursor_prio	0035f40c	sure: MenuCursor::GetPri(index) reads word [index]
+tz_light_cur_vtable	0035f420	sure: vtable: Tz::LightCur::update/draw
+tz_multi_seq_vtable	0035f440	sure: vtable: deleting dtor Tz__MultiSeq::dtor_delete
+tz_help_gra_vtable	0035f490	sure: vtable: deleting dtor Tz__HelpGra::dtor_delete
+tz_menu_file_vtable	0035f4b0	sure: vtable: deleting dtor Tz__MenuFile::dtor_delete
+unit_load_cache	0035f4d4	likely: Tz::UnitLoad (alloc D_0035f4bc * 16)
+chg_weapon_pause	0035f4f0	sure: Tz::ChgWeapon::SetPause sets 1
+chg_member_member	0035f4f4	sure: ChgMember::GetMember returns it
+jm_album_image_names	0035f520	sure: JmAlbum::GetImageName(index) returns word [index]
+jm_info_init	0035f570	sure: JmInfo::isInit returns D_0035f570 != 0
+jm_dic_work	0035f5ac	likely: Tz::JmDic::UpdateCharaSel / MovePage (->names, ->ids)
+jm_dic_chara_info	0035f5b0	likely: Tz::JmDic::CreateCharaInfo / ChkScrollMark
+jm_ansem_work	0035f5d0	likely: Tz::JmAnsem::MovePage / GetHaveReport (comment: up to 10 entries)
+jm_diagram_work	0035f5d4	likely: Tz::JmDiagram::MoveCursor / Setup / CalcSelIdx
+jm_diagram_layout	0035f5d8	likely: layout in Tz::JmDiagram
+jm_treasure_work	0035f5e4	likely: Tz::JmTreasure::GetPieceList / GetTreasureList / GetNaviList
+jm_treasure_list	0035f5e8	likely: Tz::JmTreasure::CreateList / LeaveList (9-row list, comment at 002a3ba8)
+jm_battle_work	0035f5ec	likely: Tz::JmBattle::MovePage / SetupInfo / UpdateTopList
+jm_mini_game_work	0035f600	likely: Tz::JmMiniGame / JmSynthe (0x104 bytes)
+jm_new_info_flags	0035f610	likely: JmSram* (0x968 bytes, comment: allocated by Tz::JmNewInfo::Init); is*New bit tests
+jm_complete_flags	0035f620	likely: JmSram* used by Tz::JmComplete::Check*; same layout as D_0035f610 (comment)
+jm_puzzle_cursor	0035f634	likely: Tz::JmPuzzle::ShowCursor / HideCursor / CreateCursor
+jm_puzzle_work	0035f638	likely: Tz::JmPuzzle::CtrlPad / PieceSel / UpdateCursor
+cm_sl_dummy_seq	0035f648	sure: Tz::CmSLBase::InitDummySeq stores its argument
+cm_sl_list_sel	0035f64c	likely: selector (new List(4,1)) for Tz::CmSave/CmLoad list
+cm_sl_confirm_sel	0035f650	likely: selector (new List(2,0)) for Tz::CmSave yes/no and error confirm
+cm_sl_warning_win	0035f654	likely: Tz::CmSLBase warning window object
+cm_sl_layout	0035f664	likely: layout (Tz::MenuUtil::CreateLay) in Tz::CmSave/CmLoad Setup/Draw
+cm_sl_light_cur	0035f67c	likely: Tz::LightCur (new Obj444) in Tz::CmLoad/CmSave
+cm_sl_seq_num_tbl	0035f6cc	sure: Tz::CmSLBase::InitSeqNumTbl stores its argument
+cm_sl_warning_win_wait	0035f6d0	sure: Tz::CmSLBase::ResetWarningWinWait clears it
+synthe_data_mix_data_fname	0035f6d8	sure: SyntheData_GetMixDataFname returns it
+se_alert_play	003616e4	sure: isSeAlertPlay returns it
+se3d_disabled	003616f0	sure: SE3DDisable sets 1, SE3DEnable sets 0
+worldmap_libretto_current	003617fc	sure: Libretto::isExec returns D_003617fc != 0
+dk_wm_common_world_map	00361800	sure: dk::WM_COMMON::isWorldMap returns D_00361800 != 0
+worldmap_root_window_instance	00361998	sure: RootWindow::get returns it
+worldmap_root_window_vtable	003619a8	sure: vtable: dtor worldmap__RootWindow::dtor
+worldmap_lock_on_camera_vtable	00361a80	sure: vtable: deleting dtor worldmap__LockOnCamera::dtor_delete
+dk_wm_total_info_vtable	00361aa0	likely: vtable: dk::WM_TOTAL_INFO::update
+worldmap_obj_widget_vtable	00361bf0	likely: vtable: worldmap::ObjWidget::draw, menu::ObjWidget::update
+dk_wm_landing_vtable	00361c20	likely: vtable: dk::WM_LANDING::destroy/update
+worldmap_camera_vtable	00361da8	likely: vtable: worldmap::Camera::update; used by worldmap::LockOnCamera/ObjCamera/CloseUpCamera ctors
+dk_wm_landing_info_vtable	00361de8	sure: vtable: dtor dk__WM_LANDING_INFO::dtor
+dk_wm_glanding_info_vtable	00361e10	likely: vtable: dk::WM_GLANDING_INFO::update
+dk_wm_glanding_vtable	00361e38	likely: vtable: dk::WM_GLANDING::draw
+worldmap_close_up_camera_vtable	00361e60	sure: vtable: deleting dtor worldmap__CloseUpCamera::dtor_delete
+ti_mini_game_current	00361f60	likely: pointer: current Ti::MiniGame (get_global_361f60 returns != 0; Ti::MiniGame::bbox_is_visible and Ti::MGOarashi camera code read it)
+ti_mini_game_vtable	00361f70	sure: vtable: deleting dtor Ti__MiniGame::dtor_delete
+ti_mg_obj_vtable	00361fc8	sure: vtable: dtor Ti__MGObj::dtor
+ti_mg_player_vtable	00362060	sure: vtable: dtor Ti__MGPlayer::dtor
+ti_mg_oarashi_vtable	00362158	sure: vtable: dtor Ti__MGOarashi::dtor
+ti_mg_oarashi_player_vtable	003622c0	sure: obj method table: Ti::MGOarashiPlayer::_OVR_initialize/_OVR_pre_exec
+ti_mg_oarashi_po_vtable	00362428	sure: obj method table: Ti::MGOarashiPo::_OVR_initialize/_OVR_pre_exec
+ti_mg_hachimitsu_vtable	003625a8	sure: vtable: deleting dtor Ti__MGHachimitsu::dtor_delete
+ti_mg_hachimitsu_player_vtable	003625e0	sure: obj method table: Ti::MGHachimitsuPlayer::_OVR_initialize/_OVR_pre_exec
+ti_mg_hachimitsu_gopher_vtable	003627c8	sure: obj method table: Ti::MGHachimitsuGopher::_OVR_pre_exec/_OVR_exec
+ti_mg_hachimitsu_po_vtable	00362908	sure: obj method table: Ti::MGHachimitsuPo::_OVR_initialize/_OVR_pre_exec/_OVR_post_exec
+ti_mg_jump_vtable	003629e8	sure: vtable: deleting dtor Ti__MGJump::dtor_delete
+ti_mg_jump_player_vtable	00362a20	sure: obj method table: Ti::MGJumpPlayer::_OVR_initialize/_OVR_exec
+ti_mg_jump_pooh_vtable	00362ad8	sure: obj method table: YS::OBJ::VTABLE<MGJumpPooh>::post_exec
+ti_action_po_jump_player_vtable	00362c18	sure: action method table: Ti::ACTION_PO_JUMP_PLAYER::start/control
+ti_action_po_jump_roo_vtable	00362c70	sure: action method table: Ti::ACTION_PO_JUMP_ROO::start
+ti_action_po_jump_tigger_vtable	00362cc8	sure: action method table: Ti::ACTION_PO_JUMP_TIGGER::control
+ti_action_po_jump_vtable	00362d20	sure: action method table: Ti::ACTION_PO_JUMP::start/control
+ti_mg_al_escape_vtable	00362dc8	sure: vtable: deleting dtor Ti__MG_ALEscape::dtor_delete
+ti_mg_eh_sidecar_vtable	00362eb8	sure: vtable: deleting dtor Ti__MG_EHSidecar::dtor_delete
+bd_trap_table_6	00363060	sure: void*[48] {func, nargs} pairs: Ts::trap_prize_appear, Ts::trap_target_searcher_init, Ts::trap_obj_stop; entry 6 of D_0034dbf8
+bd_trap_table_7	003632a0	likely: struct PK: Ts::trap_attack_hit_mark_pos ...; entry 7 of D_0034dbf8
+menu_window_vtable	00363808	sure: vtable: deleting dtor menu__Window::dtor_delete
+menu_tutorial_widget_vtable	00363828	sure: vtable: menu::TutorialWidget::update/draw
+menu_obj_widget_vtable	00363860	sure: vtable: deleting dtor menu__ObjWidget::dtor_delete
+menu_sound_pause_active	003638c0	sure: MenuSound::isPauseActive returns it
+rand_state	003638d0	sure: int: Rand/rnd do seed *= 69069 (0x10dcd) and return it
+ys_landing_list	00363c24	sure: YS::LANDING::GetList returns it
+sce_gs_gparam	00363c40	sure: sceGsGetGParam returns &D_00363c40 (libgraph)
+ys_item_magic_to_item	0036d468	sure: YS::ITEM::MagicToItem returns D_0036d468[a0]
+str_ryj_assertion_failed	0036e978	sure: rodata "RyjAssertion failed: %s\n"; printf'd by ryj_assert_fail_msg, pppLoopEnd
+str_assert_file_line	0036e998	sure: rodata "   File %s, Line %u\n"; printf'd after D_0036e978
+str_part_mng_c	0036e9d0	sure: rodata "partMng.c": file name passed to the ryj assert helper in ppp part code
+kn_friend_warp_points	003a9040	sure: kn::Friend::addWarpPoint / invalidateWarpPoint pass &D_003a9040 to kn::PositionBuffer
+dk_bgse_back_ground_se_bank	003b8b38	sure: dk::BGSE::getBackGroundSeBank returns it
+dk_fog_default	004f3694	sure: getFogDefault returns &D_004f3694
+friend_table	01c60528	sure: FRIEND_Get(index) returns word index of this table
+ys_weapon_entry_table	01c60888	sure: YS::WEAPON_ENTRY::SysInit stores its argument
+ys_weapon_mset_table	01c6088c	sure: YS::WEAPON_MSET::SysInit stores its argument
+ys_status_mode	01c61958	sure: STATUS::GetMode returns it; IsBattleMode = != 0
+ys_status_prize_ratio	01c61964	sure: STATUS::SetPrizeRatio stores it
+ys_status_lock_on_ratio	01c61968	sure: STATUS::GetLockOnRatio returns it
+ys_status_lock_out_range	01c6196c	sure: STATUS::GetLockOutRange returns it
+sys_arif	01c61af0	sure: sys_table_set_arif
+sys_ftst	01c6cc50	sure: sys_table_set_ftst
+sys_lvup	01d48cb4	sure: sys_table_set_lvup
+progress_wldf	01d48d90	sure: progress_table_set_wldf
+sys_cmd	01d48d98	sure: sys_table_set_cmd
+sys_bons	01d49358	sure: sys_table_set_bons
+sys_btlv	01d49360	sure: sys_table_set_btlv
+sys_patn	01d49510	sure: sys_table_set_patn
+sys_sklt	01d49558	sure: sys_table_set_sklt
+sys_plrp	01d4955c	sure: sys_table_set_plrp
+progress_epsd	01d49560	sure: progress_table_set_epsd
+progress_wlds	01d49568	sure: progress_table_set_wlds
+summon_mode	01d49968	sure: SUMMON_GetMode returns it
+sys_rcct	01d5ba04	sure: sys_table_set_rcct
+sys_evtp	01d5ba0c	sure: sys_table_set_evtp
+sys_limt	01d5ba28	sure: sys_table_set_limt; read by YS::LIMIT_TABLE::SummonRead and GetLimitEntry
+progress_link	01d5ba6c	sure: progress_table_set_link
+sys_fmlv	01d5ba70	sure: sys_table_set_fmlv
+sys_sumn	01d5ba98	sure: sys_table_set_sumn
+sys_enmp	01d5baac	sure: sys_table_set_enmp
+ke_lns_default_head	01d9e360	likely: bss: empty/default KeLns drawer head (KeLnsClm/Arnd/Crn/Fls _Init set obj = &D_01d9e360)
+ppp_part_mng	01d9e6e0	likely: bss pointer: current particle part manager (comment "Particle part manager (336 bytes; the current one is D_01d9e6e0)"); getter GDev
+ppp_data_header	01d9e6e4	likely: bss pointer: loaded ppp resource header (sets at +0x10, shapes at +0x14 per comments); set to &D_01d9e6b8
+ppp_cur_pobj	01d9e6e8	likely: bss pointer: current particle object made by pppCreatePObject (comment in source); getter GCur; ->view, ->f64 matrices
+ppp_view_matrix	01d9e840	likely: bss matrix: camera view matrix (comment on 0021f0d8 "D_01d9e840 view"); multiplied with object matrices in pppSetUp
+ppp_proj_matrix	01d9e8c0	likely: bss matrix: projection (comment "D_01d9e8c0 projection"); FMTX
+ppp_stop	01d9ea9c	likely: bss int: getter GStop; ppp handlers return early when non-zero
+ppp_perf_counters	01da8cd0	likely: bss MdlCounters[]: used by pppPartDrawReady, ppp_format_performance, pppPrintPerformance
+mcard_result_info_root	01dae43c	sure: MCARD::GetResultInfoRoot returns it
+mcard_result_change_dir	01dae44c	sure: MCARD::GetResultChangeDir returns it
+mcard_port	01dae478	likely: passed as port to sceMcOpen/GetDir/GetInfo/Format in YI::MCARD commands
+mcard_slot	01dae47c	likely: paired with D_01dae478, set to the slot
+se_bank_table	01e2a410	likely: used by SE_BANK::setFieldMode/clearField/backGroundClear/backGroundDestroy
+sound_node_list	01e2aa80	likely: list head walked by ct_next/nextA (SOUND::calcSe3D, se3d_node_destroy)
+sce_sif_sreg	01e35980	sure: sceSifGetSreg(i) returns D_01e35980[i] (libkernl)

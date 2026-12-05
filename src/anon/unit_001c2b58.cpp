@@ -100,20 +100,20 @@ void YS__OBJTYPE23__ctor(u8* p) {
 // ---- 001c2d38 from src/anon/tiny.cpp
 namespace n001c2d38 {
 void sys_table_set_sklt(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_skltjjjj");
-extern u8 D_01d49558 asm("D_01d49558");
+extern u8 sys_sklt asm("sys_sklt");
 void sys_table_set_sklt(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)&D_01d49558) = (u32)a0;
+    *(u32*)((u32)&sys_sklt) = (u32)a0;
 }
 }  // namespace n001c2d38
 
 // ---- 001c2d48 from src/anon/batch_w6.cpp
 namespace n001c2d48 {
 void bsearch(u32, void*, u32, u32, void*) asm("bsearch");
-extern u32* D_01d49558 asm("D_01d49558");
+extern u32* sys_sklt asm("sys_sklt");
 extern u8 D_00320c08 asm("D_00320c08");
 void sklt_find(u32 a) asm("sklt_find");
 void sklt_find(u32 a) {
-    u32* p = D_01d49558;
+    u32* p = sys_sklt;
     bsearch(a, p + 2, p[1], 8, &D_00320c08);
 }
 }  // namespace n001c2d48
@@ -121,15 +121,15 @@ void sklt_find(u32 a) {
 // ---- 001c2d78 from src/anon/tiny.cpp
 namespace n001c2d78 {
 void sys_table_set_plrp(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_plrpjjjj");
-extern u8 D_01d4955c asm("D_01d4955c");
+extern u8 sys_plrp asm("sys_plrp");
 void sys_table_set_plrp(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)&D_01d4955c) = (u32)a0;
+    *(u32*)((u32)&sys_plrp) = (u32)a0;
 }
 }  // namespace n001c2d78
 
 // ---- 001c2d88 from src/anon/batch_w263.cpp
 namespace n001c2d88 {
-extern u8 D_0032e020[] asm("D_0032e020");
+extern u8 saveram_battle[] asm("saveram_battle");
 void* YS__SAVERAM_BATTLE__get_formram(void*, u8) asm("YS__SAVERAM_BATTLE__get_formram");
 void* YS__SAVERAM_BATTLE__get_partram(void*, u8) asm("YS__SAVERAM_BATTLE__get_partram");
 void YS__PARTRAM__set_item_max(void*, u8) asm("YS__PARTRAM__set_item_max");
@@ -142,9 +142,9 @@ void YS__PLAYERPARAM__apply(u8* p) {
     s1 = 0;
     s2 = 0;
     if (p[2] & 0x80) {
-        s2 = YS__SAVERAM_BATTLE__get_formram(D_0032e020, p[2] % 128);
+        s2 = YS__SAVERAM_BATTLE__get_formram(saveram_battle, p[2] % 128);
     } else {
-        s1 = (u8*)YS__SAVERAM_BATTLE__get_partram(D_0032e020, p[2]);
+        s1 = (u8*)YS__SAVERAM_BATTLE__get_partram(saveram_battle, p[2]);
     }
     if (s1) {
         s1[5] = s1[4] = p[3];
@@ -171,10 +171,10 @@ void YS__PLAYERPARAM__apply(u8* p) {
 namespace n001c2eb8 {
 struct CEnt { u16 id; u8 pad[126]; };
 struct CTbl { u32 f0; s32 count; CEnt e[1]; };
-extern CTbl* D_01d4955c asm("D_01d4955c");
+extern CTbl* sys_plrp asm("sys_plrp");
 void YS__PLAYERPARAM__apply(CEnt*) asm("YS__PLAYERPARAM__apply");
 static inline CEnt* FindC(u32 id) {
-    CTbl* t = D_01d4955c;
+    CTbl* t = sys_plrp;
     s32 n = t->count;
     CEnt* p = t->e;
     for (s32 i = 0; i < n; i++, p++)
@@ -184,7 +184,7 @@ static inline CEnt* FindC(u32 id) {
 void u_call4_001c2eb8(u32, u32, u32, u32) asm("_Z16u_call4_001c2eb8jjjj");
 void u_call4_001c2eb8(u32 id, u32, u32, u32) {
     CEnt* p = FindC(id);
-    while (p < &D_01d4955c->e[D_01d4955c->count] && p->id == id) {
+    while (p < &sys_plrp->e[sys_plrp->count] && p->id == id) {
         YS__PLAYERPARAM__apply(p);
         p++;
     }
@@ -330,7 +330,7 @@ struct Prm1c3 {
     f32 f364, f368, f372;
 };
 struct Item1c3 { u8 pad[4]; u16 abil; };
-extern Prm1c3* D_00352130_3150 asm("D_00352130");
+extern Prm1c3* D_00352130_3150 asm("ys_pref_player");
 Item1c3* func_001a80c8_3150(s32 id) asm("YS__ITEM_TABLE__Get");
 void YS__ABILITY__set_item(Stat1c3* s, s32 id) asm("YS__ABILITY__set_item");
 void YS__ABILITY__set_item(Stat1c3* s, s32 id) {
@@ -417,9 +417,9 @@ u32 YS__ABILITY__get_level(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 // ---- 001c3660 from src/anon/tiny.cpp
 namespace n001c3660 {
 void progress_table_set_epsd(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23progress_table_set_epsdjjjj");
-extern u8 D_01d49560 asm("D_01d49560");
+extern u8 progress_epsd asm("progress_epsd");
 void progress_table_set_epsd(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)&D_01d49560) = (u32)a0;
+    *(u32*)((u32)&progress_epsd) = (u32)a0;
 }
 }  // namespace n001c3660
 
@@ -447,11 +447,11 @@ struct PoolI {
 } __attribute__((aligned(16)));
 struct E_001c3670 { u16 id; u8 pad[6]; };
 struct T_001c3670 { u32 x; s32 n; E_001c3670 e[1]; };
-extern T_001c3670* D_01d49560 asm("D_01d49560");
+extern T_001c3670* progress_epsd asm("progress_epsd");
 extern u32 D_0032fca8[] asm("D_0032fca8");
 void landing_flag_set_both(u32 id) asm("landing_flag_set_both");
 void landing_flag_set_both(u32 id) {
-    T_001c3670* t = D_01d49560;
+    T_001c3670* t = progress_epsd;
     E_001c3670* e = t->e;
     for (s32 i = 0; i < t->n; i++, e++) {
         if (e->id == id) break;
@@ -467,12 +467,12 @@ void landing_flag_set_both(u32 id) {
 // ---- 001c36e8 from src/anon/auto80_199_queue.cpp
 namespace n001c36e8 {
 u32 table_find_short(u32, u32) asm("_Z16table_find_shortjj");
-extern u32 D_01d49560 asm("D_01d49560");
+extern u32 progress_epsd asm("progress_epsd");
 extern u32 D_0032fcb8[] asm("D_0032fcb8");
 void landing_flag_clear_second(u32 a0) asm("_Z25landing_flag_clear_secondj");
 void landing_flag_clear_second(u32 a0) {
     u32 s0 = a0;
-    table_find_short(D_01d49560, s0);
+    table_find_short(progress_epsd, s0);
 
     u32 idx = s0 >> 5;
     u32* bits = &D_0032fcb8[idx];
@@ -485,22 +485,22 @@ void landing_flag_clear_second(u32 a0) {
 namespace n001c3748 {
 struct Ent_w96 { u16 id; u8 kind; u8 pad[5]; };
 struct EntTbl_w96 { u32 hdr; s32 count; Ent_w96 ents[1]; };
-extern EntTbl_w96* D_01d49560 asm("D_01d49560");
+extern EntTbl_w96* progress_epsd asm("progress_epsd");
 s32 landing_entry_flag_test(Ent_w96*) asm("landing_entry_flag_test");
 Ent_w96* landing_find_entry_by_kind(u32 kind, Ent_w96* e) asm("landing_find_entry_by_kind");
 Ent_w96* landing_find_entry_by_kind(u32 kind, Ent_w96* e) {
     if (e == 0) {
         s32 i;
-        for (i = 0; i < D_01d49560->count; i++) {
-            if (D_01d49560->ents[i].kind == kind) {
-                e = &D_01d49560->ents[i];
+        for (i = 0; i < progress_epsd->count; i++) {
+            if (progress_epsd->ents[i].kind == kind) {
+                e = &progress_epsd->ents[i];
                 break;
             }
         }
     } else {
         e++;
     }
-    for (; e != 0 && e < &D_01d49560->ents[D_01d49560->count] && e->kind == kind; e++) {
+    for (; e != 0 && e < &progress_epsd->ents[progress_epsd->count] && e->kind == kind; e++) {
         if (landing_entry_flag_test(e)) return e;
     }
     return 0;

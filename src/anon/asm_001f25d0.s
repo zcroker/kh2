@@ -451,9 +451,9 @@ drawDistShipoly:
 	lui	$13,%hi(D_00370178)
 	sq	$10,304($29)
 	addiu	$13,$13,%lo(D_00370178)
-	lui	$15,%hi(D_01d9e8c0)
+	lui	$15,%hi(ppp_proj_matrix)
 	lwc1	$f20,0($13)
-	addiu	$23,$15,%lo(D_01d9e8c0)
+	addiu	$23,$15,%lo(ppp_proj_matrix)
 	move	$4,$22
 	addiu	$5,$29,224
 	swc1	$f20,220($29)

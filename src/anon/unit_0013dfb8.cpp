@@ -275,8 +275,8 @@ struct Heap;
 struct HeapVT { void* (*alloc)(Heap*, u32, s32); };
 struct Heap { HeapVT* vt; };
 struct Sys { u8 pad[0x14]; Heap* heap; };
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_00347e60[] asm("D_00347e60");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 void func_0031a838(void*) asm("func_0031a838");
 void func_00239700(void*) asm("func_00239700");
 void* func_001050c8(void) asm("func_001050c8");
@@ -285,22 +285,22 @@ void func_002361a0(void*) asm("func_002361a0");
 s32 func_0013a7d0(s32) asm("func_0013a7d0");
 void dk__SpriteImage__create(void*, s32, s32, s32) asm("dk__SpriteImage__create");
 void func_0013e890(void) asm("func_0013e890");
-extern u32 D_00347e18[] asm("D_00347e18");
-extern u32 D_003486b0[] asm("D_003486b0");
-extern u32 D_00347e80[] asm("D_00347e80");
+extern u32 dk_sprite3d_vtable[] asm("dk_sprite3d_vtable");
+extern u32 dk_lock_on_vtable[] asm("dk_lock_on_vtable");
+extern u32 dk_sprite_image_vtable[] asm("dk_sprite_image_vtable");
 extern u8* D_003486a0 asm("D_003486a0");
 extern u8* D_003486a4 asm("D_003486a4");
-extern Sys* D_00347f80 asm("D_00347f80");
+extern Sys* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__LockOn__init(void) asm("_Z16dk__LockOn__initv");
 void dk__LockOn__init(void) {
     u8* p = func_001063c0(8112, func_001050c8());
     u8* q = p;
     u32* r = (u32*)(p + 12);
     for (s32 i = 8; i != -1; i--) {
-        u32 ve60 = (u32)D_00347e60;
-        u32 ve18 = (u32)D_00347e18;
-        u32 vb0 = (u32)D_003486b0;
-        u32 vf98 = (u32)D_00347f98;
+        u32 ve60 = (u32)dk_sprite_vtable;
+        u32 ve18 = (u32)dk_sprite3d_vtable;
+        u32 vb0 = (u32)dk_lock_on_vtable;
+        u32 vf98 = (u32)dk_obj2d_vtable;
         r[0] = 0;
         r[-3] = ve60;
         func_00239700(q + 24);
@@ -315,14 +315,14 @@ void dk__LockOn__init(void) {
         q += 896;
         r += 224;
     }
-    Sys** ap = &D_00347f80;
+    Sys** ap = &dk_obj2d_heap;
     for (s32 j = 0; j < 9; j++) ((s32*)(p + 8064))[j] = j;
     ((LockOnPoolFields*)p)->free_count = 9;
     D_003486a4 = p;
     Heap* hp = (*ap)->heap;
     u8* o = (u8*)hp->vt->alloc(hp, 448, 0);
     ((LockOnImageFields*)o)->field_c = 0;
-    *(u32**)o = D_00347e80;
+    *(u32**)o = dk_sprite_image_vtable;
     func_002361a0(o + 32);
     D_003486a0 = o;
     dk__SpriteImage__create(D_003486a0, 3700, func_0013a7d0(0), 0);
@@ -612,13 +612,13 @@ void Ft4Base::setGsUV(u64 a0, u64 a1, u64 a2, u64 a3) {
 // ---- 0013ee58 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n0013ee58 {
 u32 dk__Ft4Base__Ft4Base(u32, u32, u32, u32) asm("_Z20dk__Ft4Base__Ft4Basejjjj");
-extern u8 D_003486d8 asm("D_003486d8");
+extern u8 dk_ft4_vtable asm("dk_ft4_vtable");
 u32 dk__Ft4__Ft4(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z12dk__Ft4__Ft4jjjj");
 u32 dk__Ft4__Ft4(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = dk__Ft4Base__Ft4Base(r4, r5, r6, r7);
-    r15 = (u32)&D_003486d8;
+    r15 = (u32)&dk_ft4_vtable;
     ((Ft4Fields*)r16)->vtbl = (void*)r15;
     return r2;
 }
@@ -627,13 +627,13 @@ u32 dk__Ft4__Ft4(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 0013ee88 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n0013ee88 {
 u32 dk__Ft4Base__Ft4Base(u32, u32, u32, u32) asm("_Z20dk__Ft4Base__Ft4Basejjjj");
-extern u8 D_003486d8 asm("D_003486d8");
+extern u8 dk_ft4_vtable asm("dk_ft4_vtable");
 u32 dk__Ft4__Ft4_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14dk__Ft4__Ft4_2jjjj");
 u32 dk__Ft4__Ft4_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = dk__Ft4Base__Ft4Base(r4, r5, r6, r7);
-    r15 = (u32)&D_003486d8;
+    r15 = (u32)&dk_ft4_vtable;
     ((Ft4Fields*)r16)->vtbl = (void*)r15;
     return r2;
 }

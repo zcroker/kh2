@@ -44,7 +44,7 @@ U1D4F40_CHECK(U1d4f40FormEntry, field_2, 0x2);
 U1D4F40_CHECK(U1d4f40FormEntry, exp, 0x4);
 typedef char check_U1d4f40FormEntry_size[(sizeof(U1d4f40FormEntry) == 8) ? 1 : -1];
 
-// Table header with an entry count at 0x4 and entries from 0x8 (D_01d5ba68, D_01d5ba70).
+// Table header with an entry count at 0x4 and entries from 0x8 (D_01d5ba68, sys_fmlv).
 struct U1d4f40Table {
     u32 field_0;              // 0x0
     u32 count;                // 0x4 number of entries (bsearch)
@@ -61,7 +61,7 @@ struct U1d4f40SingletonSe {
 };
 U1D4F40_CHECK(U1d4f40SingletonSe, req_se, 0x8);
 
-// Global parameter block at D_00352130 (anti form).
+// Global parameter block at ys_pref_player (anti form).
 struct U1d4f40Params {
     u8 pad_0x0[0x90];
     s32 field_90;             // 0x90 subtracted from the anti form entry (normal form change)

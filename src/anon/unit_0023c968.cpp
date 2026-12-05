@@ -127,7 +127,7 @@ struct W283_WT {
 };
 // 0x001ee0a0: definition moved into src/anon/unit_001ec098.cpp
 
-extern f32 D_00349e14 asm("D_00349e14");
+extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 void func_0023c598(void*) asm("_Z13func_0023c598Pv");
 void YI__SEQUENCE__Control(void*) asm("YI__SEQUENCE__Control");
 s32 W283_GetPlayMode(void*) asm("_ZN2YI8SEQUENCE11GetPlayModeEv");
@@ -135,14 +135,14 @@ void YI__LAYOUT__Control(W283_WT* p, u32, u32, u32) asm("_Z19YI__LAYOUT__Control
 /*TARGET 0023ca80*/
 void YI__LAYOUT__Control(W283_WT* p, u32, u32, u32) asm("_Z19YI__LAYOUT__Controljjjj");
 void YI__LAYOUT__Control(W283_WT* p, u32, u32, u32) {
-    *(f32*)((u8*)p + 60) += D_00349e14 * p->speed;
+    *(f32*)((u8*)p + 60) += dk_vsync_frame_time * p->speed;
     switch (p->state) {
     case 1:
         p->state = 2;
         func_0023c598(p);
         break;
     case 2:
-        p->t1 += D_00349e14 * p->speed;
+        p->t1 += dk_vsync_frame_time * p->speed;
         if (p->max <= p->t1 && p->noLoop == 0) {
             p->state = 3;
             p->t1 = p->max - 1.0f;
@@ -214,48 +214,48 @@ void YI__LAYOUT__Draw(P265* p) {
 
 // 0023cd58 (was gap)
 namespace n0023cd58 {
-extern u32 D_0035eb40 asm("D_0035eb40");
+extern u32 yi_vibration_vtable asm("yi_vibration_vtable");
 void func_0023cd58(u32 a0) asm("func_0023cd58");
 void func_0023cd58(u32 a0) {
-    *(u32*)((u32)a0 + (0)) = (u32)&D_0035eb40;
+    *(u32*)((u32)a0 + (0)) = (u32)&yi_vibration_vtable;
 }
 }  // namespace n0023cd58
 
 // 0023cd68 (was src/anon/tiny.cpp)
 namespace n0023cd68 {
-extern u32 D_0035eb40 asm("D_0035eb40");
+extern u32 yi_vibration_vtable asm("yi_vibration_vtable");
 /*TARGET 0023cd68*/
 void func_0023cd68(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023cd68jjjj");
 void func_0023cd68(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    *(u32*)((u32)a0 + (0)) = (u32)&D_0035eb40;
+    *(u32*)((u32)a0 + (0)) = (u32)&yi_vibration_vtable;
 }
 }  // namespace n0023cd68
 
 // 0023cd78 (was gap)
 namespace n0023cd78 {
-extern u32 D_0035eb40 asm("D_0035eb40");
+extern u32 yi_vibration_vtable asm("yi_vibration_vtable");
 void func_0023cd78(u32 a0) asm("func_0023cd78");
 void func_0023cd78(u32 a0) {
-    *(u32*)((u32)a0 + (0)) = (u32)&D_0035eb40;
+    *(u32*)((u32)a0 + (0)) = (u32)&yi_vibration_vtable;
 }
 }  // namespace n0023cd78
 
 // 0023cd88 (was gap)
 namespace n0023cd88 {
-extern u32 D_0035eb40 asm("D_0035eb40");
+extern u32 yi_vibration_vtable asm("yi_vibration_vtable");
 void func_0023cd88(u32 a0) asm("func_0023cd88");
 void func_0023cd88(u32 a0) {
-    *(u32*)((u32)a0 + (0)) = (u32)&D_0035eb40;
+    *(u32*)((u32)a0 + (0)) = (u32)&yi_vibration_vtable;
 }
 }  // namespace n0023cd88
 
 // 0023cd98 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n0023cd98 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
-extern u8 D_0035eb40 asm("D_0035eb40");
+extern u8 yi_vibration_vtable asm("yi_vibration_vtable");
 /*TARGET 0023cd98*/
 // 0x00237258: definition moved into src/anon/unit_00237068.cpp
 
@@ -264,7 +264,7 @@ u32 YI__VIBRATION__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u
 
 u32 YI__VIBRATION__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_0035eb40;
+    r15 = (u32)&yi_vibration_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     return ((u32(*)())func_00106420)();
 }
@@ -386,7 +386,7 @@ extern s32 D_0035eb28 asm("D_0035eb28");
 extern f32 D_0035eb2c asm("D_0035eb2c");
 extern s32 D_0035eb30 asm("D_0035eb30");
 extern s32 D_0035eb34 asm("D_0035eb34");
-extern f32 D_00349e14 asm("D_00349e14");
+extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 W1985Obj* entry384_get(s32) asm("entry384_get");
 /*TARGET 0023cfb8*/
 // Steps a two-track key animation and writes the interpolated values to bytes 0x44/0x45.
@@ -396,7 +396,7 @@ void YI__VIBRATION__Management(void) {
     s32 i;
     switch (D_0035eb28) {
     case 1: D_0035eb28 = 2; D_0035eb2c = 0.0f; break;
-    case 2: D_0035eb2c += D_00349e14 * 0.5f; break;
+    case 2: D_0035eb2c += dk_vsync_frame_time * 0.5f; break;
     case 0: default: return;
     }
     if ((f32)D_0035eb30 <= D_0035eb2c) { D_0035eb28 = 0; D_0035eb2c = (f32)(D_0035eb30 - 1); }

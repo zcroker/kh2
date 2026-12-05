@@ -255,17 +255,17 @@ void CampMenu_StartBasic(s32) {
 
 // 00253568 (was src/anon/batch_w1665.cpp)
 namespace n00253568 {
-extern u32 D_0035eeb0 asm("D_0035eeb0");
+extern u32 camp_menu_world_map_type asm("camp_menu_world_map_type");
 /*TARGET 00253568*/
 // 0x0018c240: definition moved into src/yasui/libys/npc.cpp
 void Tz__CampMenu__SetWorldMapType(u32 a) asm("Tz__CampMenu__SetWorldMapType");
 // 0x0018c240: definition moved into src/yasui/libys/npc.cpp
-void Tz__CampMenu__SetWorldMapType(u32 a) { D_0035eeb0 = a; }
+void Tz__CampMenu__SetWorldMapType(u32 a) { camp_menu_world_map_type = a; }
 }  // namespace n00253568
 
 // 00253578 (was src/anon/tiny.cpp)
 namespace n00253578 {
-extern u32 D_0035eeb0 asm("D_0035eeb0");
+extern u32 camp_menu_world_map_type asm("camp_menu_world_map_type");
 /*TARGET 00253578*/
 // 0x002431c0: definition moved into src/anon/unit_00242478.cpp
 
@@ -277,7 +277,7 @@ u32 Tz__CampMenu__GetWorldMapType(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_glob
     (void)a1;
     (void)a2;
     (void)a3;
-    return D_0035eeb0;
+    return camp_menu_world_map_type;
 }
 }  // namespace n00253578
 
@@ -298,19 +298,19 @@ u32 func_00253598(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (
 
 // 002535b0 (was src/tozawa/campmenu.cpp)
 namespace Tz { // method 002535b0
-extern u32 D_0035eebc asm("D_0035eebc");
+extern u32 camp_menu_jm_start_menu asm("camp_menu_jm_start_menu");
 /*TARGET 002535b0*/
 void CampMenu::SetJmStartMenu(s32 menu) {
-    D_0035eebc = (u32)menu;
+    camp_menu_jm_start_menu = (u32)menu;
 }
 }  // Tz
 
 // 002535c0 (was src/anon/batch_w1666.cpp)
 namespace n002535c0 {
-extern s32 D_0035eebc asm("D_0035eebc");
+extern s32 camp_menu_jm_start_menu asm("camp_menu_jm_start_menu");
 /*TARGET 002535c0*/
 s32 func_002535c0(void) asm("func_002535c0");
-s32 func_002535c0(void) { return D_0035eebc; }
+s32 func_002535c0(void) { return camp_menu_jm_start_menu; }
 }  // namespace n002535c0
 
 // 002535d0 (was src/anon/batch_w46.cpp)
@@ -336,7 +336,7 @@ struct Ent { s32 idx; s32 one; s32 v; u8* p; };
 extern Ent D_0035eee0[7] asm("D_0035eee0");
 extern s32 D_0035ef50 asm("D_0035ef50");
 extern s32 D_0035ef54 asm("D_0035ef54");
-extern u8 D_0035ef58 asm("D_0035ef58");
+extern u8 cm_data_back_read asm("cm_data_back_read");
 extern u8 D_01dae6c0[] asm("D_01dae6c0");
 extern char* D_0035eec0[] asm("D_0035eec0");
 void memset(void*, s32, s32) asm("memset");
@@ -373,15 +373,15 @@ void Tz__CMData__Init(void) {
     }
     D_0035ef50 = total;
     D_0035ef54 = 2;
-    if (D_0035ef58 != 0 && func_001688b8() == 0) {
-        D_0035ef58 = 0;
+    if (cm_data_back_read != 0 && func_001688b8() == 0) {
+        cm_data_back_read = 0;
     }
 }
 }  // namespace n00253638
 
 // 00253768 (was src/tozawa/cmenu_data.cpp)
 namespace Tz { // method 00253768
-extern u8 D_0035ef58 asm("D_0035ef58");
+extern u8 cm_data_back_read asm("cm_data_back_read");
 extern u8 D_0035eee0 asm("D_0035eee0");
 extern u32 D_0035ef50 asm("D_0035ef50");
 extern u32 D_0035ef54 asm("D_0035ef54");
@@ -392,9 +392,9 @@ void CMData::Exit() {
     memset((void*)&D_0035eee0, 0, 112);
     D_0035ef50 = 0;
     D_0035ef54 = 0;
-    if (D_0035ef58 != 0) {
+    if (cm_data_back_read != 0) {
         if (func_001688b8() == 0) {
-            D_0035ef58 = 0;
+            cm_data_back_read = 0;
         }
     }
 }
@@ -508,10 +508,10 @@ u32 entry16_get_flag_bit(u32 a0) {
 
 // 00253918 (was src/tozawa/cmenu_data.cpp)
 namespace Tz { // method 00253918
-extern u8 D_0035ef58 asm("D_0035ef58");
+extern u8 cm_data_back_read asm("cm_data_back_read");
 /*TARGET 00253918*/
 u32 CMData::isBackRead() {
-    return (u32)D_0035ef58;
+    return (u32)cm_data_back_read;
 }
 }  // Tz
 
@@ -560,7 +560,7 @@ void Tz__CMData__ReadCallback(u32 a0, u32 a1, Entry00253978* a2) {
         }
     }
 
-    D_0035ef58 = 0;
+    cm_data_back_read = 0;
 }
 }  // namespace n00253978
 
@@ -575,7 +575,7 @@ void cmdata_bd_read_callback(BD_VALUE* bd) { Tz__CMData__ReadCallback(bd); }
 // 002539e8 (was src/anon/batch_w3769.cpp)
 namespace n002539e8 {
 struct Slot { s32 id; s32 st; s32 c; s32 d; };
-extern u8 D_0035ef58 asm("D_0035ef58");
+extern u8 cm_data_back_read asm("cm_data_back_read");
 extern u32 D_0035eec0[] asm("D_0035eec0");
 extern Slot D_0035eee0[] asm("D_0035eee0");
 extern s32 D_0035ef54 asm("D_0035ef54");
@@ -593,7 +593,7 @@ s32 Tz__CMData__BackRead(s32 idx0, u32 key0) asm("Tz__CMData__BackRead");
 s32 Tz__CMData__BackRead(s32 idx, u32 key0)
 {
     u8 buf[128];
-    if (D_0035ef58) return -1;
+    if (cm_data_back_read) return -1;
     u32 key;
     if (key0) key = key0; else key = D_0035eec0[idx];
     if (idx != 6) {
@@ -612,7 +612,7 @@ s32 Tz__CMData__BackRead(s32 idx, u32 key0)
     } else {
         Slot* q = &D_0035eee0[6]; YS__FILE__ReadBack((u8*)key, q->d, cmdata_bd_read_callback, q);
     }
-    D_0035ef58 = 1;
+    cm_data_back_read = 1;
     return 0;
 }
 }  // namespace n002539e8

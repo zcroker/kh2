@@ -66,7 +66,7 @@ s32 Tz__JmNewInfo__isSynthesisHist(s32) asm("Tz__JmNewInfo__isSynthesisHist");
 s32 Tz__JmComplete__isSynthesisComp(s32) asm("Tz__JmComplete__isSynthesisComp");
 s32 Tz__JmDiagram__GetNewInfo(s32, s32) asm("Tz__JmDiagram__GetNewInfo");
 s32 Tz__JmComplete__isDiagramComp(s32, s32) asm("Tz__JmComplete__isDiagramComp");
-extern s32 D_0035f200 asm("D_0035f200");
+extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 D_00374908 asm("D_00374908");
 extern s32 D_0037490c asm("D_0037490c");
 extern u16 D_00374910[] asm("D_00374910");
@@ -79,7 +79,7 @@ void Tz__JmCollection__SetupSelMess(void) {
     s32 n = 0;
     s32 j;
     u8* seq = func_002766d0();
-    s32 max = sel_GetSelectMax(D_0035f200);
+    s32 max = sel_GetSelectMax(jiminy_list_sel);
     for (; i < max; i++) {
         s32 show = 1;
         s32 c = 0;
@@ -206,7 +206,7 @@ void Tz__JmCollection__SetupSelMess(void) {
             break;
         }
         }
-        u8* item = func_002891b8(D_0035f200, n);
+        u8* item = func_002891b8(jiminy_list_sel, n);
         *(s32*)(item + 408) = func_00192048(D_00374910[i]);
         if (show && a) {
             s32 v = b ? D_0037490c : D_00374908;
@@ -217,13 +217,13 @@ void Tz__JmCollection__SetupSelMess(void) {
         }
         n++;
     }
-    Tz__Select__SetSelectMax(D_0035f200, n);
+    Tz__Select__SetSelectMax(jiminy_list_sel, n);
 }
 }  // namespace n00299920
 
 // 00299e70 (was src/anon/batch_w3731.cpp)
 namespace n00299e70 {
-extern s32 D_0035f200 asm("D_0035f200");
+extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern u16 D_00374910[] asm("D_00374910");
 s32 select_update_input(s32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
@@ -274,11 +274,11 @@ void global_zero_4dwords(void) asm("global_zero_4dwords");
 void Tz__JmCollection__Control(void) asm("Tz__JmCollection__Control");
 void Tz__JmCollection__Control(void)
 {
-    s32 r = select_update_input(D_0035f200);
+    s32 r = select_update_input(jiminy_list_sel);
     s32 mode = func_00287cd0();
     s32 m = func_00287bc0();
     if (mode == 2) {
-        if (Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
+        if (Tz__Jiminy__isExistParent() || func_0028acc8(jiminy_list_sel) || Tz__Jiminy__isExistSeqTbl()) {
             if (r != -1) {
                 menu_pad_mask_add(0);
                 Tz__JmCollection__LeaveAll();
@@ -289,7 +289,7 @@ void Tz__JmCollection__Control(void)
         Tz__JmCollection__LeaveAll();
         func_00287c30();
         m = func_00287bc0();
-        func_0028af18(D_0035f200, 115);
+        func_0028af18(jiminy_list_sel, 115);
         Tz__Jiminy__LoadData(m);
         func_002925c0();
         Tz__Jiminy__SetParentSeqNum(func_00276358(), 0);
@@ -310,12 +310,12 @@ void Tz__JmCollection__Control(void)
     }
     Tz__JmCollection__UpdateLoad();
     s32 k;  // also holds the func_00289310 test below (the original reuses it; this keeps k out of mode's register)
-    if ((r != -1 || (k = func_00289310(D_0035f200))) && !state_is_150()) {
+    if ((r != -1 || (k = func_00289310(jiminy_list_sel))) && !state_is_150()) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
         Tz__Jiminy__SetLoopMainFrame();
     }
     if (mode == 0 && state_is_150()) func_00287c90(1);
-    if (!func_00242848(Tz__MenuBase__PadSE(r, func_00289310(D_0035f200), 1, Tz__JmCollection__SelCheck, 1))) {
+    if (!func_00242848(Tz__MenuBase__PadSE(r, func_00289310(jiminy_list_sel), 1, Tz__JmCollection__SelCheck, 1))) {
         switch (r) {
         case -4:
             func_00287da0();
@@ -476,7 +476,7 @@ void Tz__JmCollection__CreateGra(u8 flag) {
     s32 y = func_0023aa38((u8*)b + 24); register Spr3e0* s0 asm("$23")=b->spr;
     Obj3e0* o = b->obj;
     for (i = 0; i < 2; i++, o++) {
-        register u32 k1 asm("$15") = D_003748f4; asm volatile(""); u32 k = D_003748f0;  register u32 hi asm("$14"); asm volatile("lui $14,%%hi(D_0035f210)" : "=r"(hi)); if (i == 0) k = k1; asm volatile(""); u32 g = *(u32*)(hi - 3568);
+        register u32 k1 asm("$15") = D_003748f4; asm volatile(""); u32 k = D_003748f0;  register u32 hi asm("$14"); asm volatile("lui $14,%%hi(jiminy_layout)" : "=r"(hi)); if (i == 0) k = k1; asm volatile(""); u32 g = *(u32*)(hi - 3568);
         s32 sh = func_0023c4b8(func_0023f1b0(g), k);
         YI__IMAGE__Init(o, func_0023f988(D_0035f5a4, i));
         {register u8 one asm("$14") = 1; o->b400 = one;}
@@ -599,8 +599,8 @@ s32 func_001063c0(s32, s32) asm("func_001063c0");
 void func_00323fd8(s32) asm("func_00323fd8");
 void menubase_construct_work(s32, u32) asm("menubase_construct_work");
 typedef s32 (*VFn)(u32, s32, s32);
-extern s32 D_0035f5ac asm("D_0035f5ac");
-extern s32 D_0035f5b0 asm("D_0035f5b0");
+extern s32 jm_dic_work asm("jm_dic_work");
+extern s32 jm_dic_chara_info asm("jm_dic_chara_info");
 extern s8 D_0035f5b4 asm("D_0035f5b4");
 extern s16 D_0035f5b6 asm("D_0035f5b6");
 extern s32 D_0035f5b8 asm("D_0035f5b8");
@@ -608,20 +608,20 @@ extern s32 D_0035f5bc asm("D_0035f5bc");
 extern s32 D_0035f5c0 asm("D_0035f5c0");
 extern s8 D_0035f5c4 asm("D_0035f5c4");
 /*TARGET 0029a820*/
-// Allocates two work buffers, then asks the manager object (D_00347f80 + 20) for entry 0x14f0.
+// Allocates two work buffers, then asks the manager object (dk_obj2d_heap + 20) for entry 0x14f0.
 void func_0029a820(void) asm("func_0029a820");
-// Allocates two work buffers, then asks the manager object (D_00347f80 + 20) for entry 0x14f0.
+// Allocates two work buffers, then asks the manager object (dk_obj2d_heap + 20) for entry 0x14f0.
 void func_0029a820(void) {
-    D_0035f5ac = func_001063c0(0x388, func_00103570());
+    jm_dic_work = func_001063c0(0x388, func_00103570());
     s32 p = func_001063c0(0x1b3c, func_00103570());
     func_00323fd8(p);
-    // Partial asm: the original issues the lui of D_00347f80 (in t6) above the store to
-    // D_0035f5b0, sets a2 right after that store and loads D_00347f80 into t5 last.
+    // Partial asm: the original issues the lui of dk_obj2d_heap (in t6) above the store to
+    // jm_dic_chara_info, sets a2 right after that store and loads dk_obj2d_heap into t5 last.
     // gcc rematerialises the lui next to its load, reusing t7, and sinks the a2 move.
-    register u32 h asm("$14"); asm volatile("lui %0,%%hi(D_00347f80)" : "=r"(h));
-    D_0035f5b0 = p;
+    register u32 h asm("$14"); asm volatile("lui %0,%%hi(dk_obj2d_heap)" : "=r"(h));
+    jm_dic_chara_info = p;
     s32 z; asm volatile("move %0,$0" : "=r"(z));
-    register u32 g asm("$13"); asm volatile("lw %0,%%lo(D_00347f80)(%1)" : "=r"(g) : "r"(h));
+    register u32 g asm("$13"); asm volatile("lw %0,%%lo(dk_obj2d_heap)(%1)" : "=r"(g) : "r"(h));
     u32 obj = *(u32*)(g + 20);
     s32 q = ((VFn)**(u32**)obj)(obj, 0x14f0, z);
     menubase_construct_work(q, 1);
@@ -636,14 +636,14 @@ typedef void (*KVF269)(u8*);
 #define KVCALL269(p, off) ((*(KVF269*)(*(u8**)(p) + (off)))(p))
 // 0x002843e8: definition moved into src/anon/unit_00284220.cpp
 
-extern u8* D_0035f5ac asm("D_0035f5ac");
-extern u8* D_0035f5b0 asm("D_0035f5b0");
+extern u8* jm_dic_work asm("jm_dic_work");
+extern u8* jm_dic_chara_info asm("jm_dic_chara_info");
 extern u8 D_0035f5b4 asm("D_0035f5b4");
 extern s16 D_0035f5b6 asm("D_0035f5b6");
 extern u32 D_0035f5b8 asm("D_0035f5b8");
 extern u8* D_0035f5bc asm("D_0035f5bc");
 extern s8 D_0035f5c4 asm("D_0035f5c4");
-extern u8 D_00347e60[] asm("D_00347e60");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 void func_00106420(void*) asm("func_00106420");
 void dk__Sprite__dtor(u8*) asm("dk__Sprite__dtor");
 void dk__Sprite__dtor_2(u8*) asm("dk__Sprite__dtor_2");
@@ -652,11 +652,11 @@ void dk__Obj2D__dtor_base(u8*) asm("dk__Obj2D__dtor_base");
 /*TARGET 0029a8e0*/
 void Tz__JmDic__Exit(void) asm("Tz__JmDic__Exit");
 void Tz__JmDic__Exit(void) {
-    if (D_0035f5ac) {
-        func_00106420(D_0035f5ac);
-        D_0035f5ac = 0;
+    if (jm_dic_work) {
+        func_00106420(jm_dic_work);
+        jm_dic_work = 0;
     }
-    u8* o = D_0035f5b0;
+    u8* o = jm_dic_chara_info;
     if (o) {
         u8* p;
         dk__Sprite__dtor(o + 6512);
@@ -684,11 +684,11 @@ void Tz__JmDic__Exit(void) {
         dk__Sprite__dtor_2(o + 1308);
         dk__Sprite__dtor_2(o + 872);
         dk__Sprite__dtor_2(o + 436);
-        *(u32*)o = (u32)D_00347e60;
+        *(u32*)o = (u32)dk_sprite_vtable;
         func_00239870(o + 24);
         dk__Obj2D__dtor_base(o);
         func_00106420(o);
-        D_0035f5b0 = 0;
+        jm_dic_chara_info = 0;
     }
     if (D_0035f5bc) {
         KVCALL269(D_0035f5bc, 16);
@@ -755,7 +755,7 @@ void Tz__JmDic__LeaveAll(s32 k)
 
 // 0029ac00 (was src/anon/batch_w265.cpp)
 namespace n0029ac00 {
-extern u8* D_0035f5b0 asm("D_0035f5b0");
+extern u8* jm_dic_chara_info asm("jm_dic_chara_info");
 s32 func_00139d78(void*) asm("func_00139d78");
 void func_00139510(void*) asm("func_00139510");
 struct W265Sub { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); u8 pad[432]; };
@@ -765,16 +765,16 @@ void jmdic_destroy_objs(void) asm("jmdic_destroy_objs");
 void jmdic_destroy_objs(void) {
     s32 i;
     s32 off;
-    if (D_0035f5b0 == 0) return;
-    if (func_00139d78(D_0035f5b0)) func_00139510(D_0035f5b0);
-    if (func_00139d78(D_0035f5b0 + 436)) func_00139510(D_0035f5b0 + 436);
-    if (func_00139d78(D_0035f5b0 + 872)) func_00139510(D_0035f5b0 + 872);
-    if (func_00139d78(D_0035f5b0 + 6104)) func_00139510(D_0035f5b0 + 6104);
-    if (func_00139d78(D_0035f5b0 + 6512)) func_00139510(D_0035f5b0 + 6512);
+    if (jm_dic_chara_info == 0) return;
+    if (func_00139d78(jm_dic_chara_info)) func_00139510(jm_dic_chara_info);
+    if (func_00139d78(jm_dic_chara_info + 436)) func_00139510(jm_dic_chara_info + 436);
+    if (func_00139d78(jm_dic_chara_info + 872)) func_00139510(jm_dic_chara_info + 872);
+    if (func_00139d78(jm_dic_chara_info + 6104)) func_00139510(jm_dic_chara_info + 6104);
+    if (func_00139d78(jm_dic_chara_info + 6512)) func_00139510(jm_dic_chara_info + 6512);
     off = 0;
     for (i = 4; i >= 0; i--) {
-        if (func_00139d78(&((W265Big*)D_0035f5b0)->arr[off])) ((W265Big*)D_0035f5b0)->arr[off].v5();
-        if (func_00139d78(&((W265Big*)D_0035f5b0)->arr[off + 5])) ((W265Big*)D_0035f5b0)->arr[off].v5();
+        if (func_00139d78(&((W265Big*)jm_dic_chara_info)->arr[off])) ((W265Big*)jm_dic_chara_info)->arr[off].v5();
+        if (func_00139d78(&((W265Big*)jm_dic_chara_info)->arr[off + 5])) ((W265Big*)jm_dic_chara_info)->arr[off].v5();
         off++;
     }
 }
@@ -787,22 +787,22 @@ u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 
 // --- 0029ad40
 // Returns early as soon as any of the menu's sprites is still alive.
-extern u8* D_0035f5b0 asm("D_0035f5b0");
+extern u8* jm_dic_chara_info asm("jm_dic_chara_info");
 struct NoTail91 { ~NoTail91() {} };
 /*TARGET 0029ad40*/
 void func_0029ad40(void) asm("func_0029ad40");
 void func_0029ad40(void) {
     NoTail91 nt;
-    if (u_call4_00139d78(D_0035f5b0)) return;
-    if (u_call4_00139d78(D_0035f5b0 + 436)) return;
-    if (u_call4_00139d78(D_0035f5b0 + 872)) return;
-    if (u_call4_00139d78(D_0035f5b0 + 1308)) return;
+    if (u_call4_00139d78(jm_dic_chara_info)) return;
+    if (u_call4_00139d78(jm_dic_chara_info + 436)) return;
+    if (u_call4_00139d78(jm_dic_chara_info + 872)) return;
+    if (u_call4_00139d78(jm_dic_chara_info + 1308)) return;
     for (s32 i = 0; i < 5; i++) {
-        if (u_call4_00139d78(D_0035f5b0 + i * 436 + 1744)) return;
-        if (u_call4_00139d78(D_0035f5b0 + i * 436 + 3924)) return;
+        if (u_call4_00139d78(jm_dic_chara_info + i * 436 + 1744)) return;
+        if (u_call4_00139d78(jm_dic_chara_info + i * 436 + 3924)) return;
     }
-    if (u_call4_00139d78(D_0035f5b0 + 6104)) return;
-    u_call4_00139d78(D_0035f5b0 + 6512);
+    if (u_call4_00139d78(jm_dic_chara_info + 6104)) return;
+    u_call4_00139d78(jm_dic_chara_info + 6512);
 }
 }  // namespace n0029ad40
 
@@ -843,7 +843,7 @@ namespace n0029ae40 {
 // 0x002826f8: definition moved into src/anon/unit_00282620.cpp
 
 // --------------------
-extern s32 D_0035f200_x9084 asm("D_0035f200");
+extern s32 D_0035f200_x9084 asm("jiminy_list_sel");
 extern u8 D_00374ad8[] asm("D_00374ad8");
 extern s8 D_0035f5c4 asm("D_0035f5c4");
 void select_clear_items(s32) asm("select_clear_items");

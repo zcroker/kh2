@@ -1,6 +1,6 @@
 #include "../common/types.h"
 extern "C" {
-extern char D_0035eaf8[];
+extern char yi_sequence_vtable[];
 void YI__SPRITE__Init(void*);
 struct S239 {
   void* vt; char pad[172];
@@ -14,12 +14,12 @@ struct S239 {
 };
 void func_00239700(S239* p) asm("_ZN2YI8SEQUENCEC1Ev");  // YI::SEQUENCE::SEQUENCE
 void func_00239700(S239* p);  // 0x00239700: definition moved into src/anon/unit_002384f8.cpp
-extern u32 D_0035f650;
-extern u32 D_0035f654;
+extern u32 cm_sl_confirm_sel;
+extern u32 cm_sl_warning_win;
 extern u32 D_0035f644;
 extern u32 D_0035f640;
-extern u32 D_0035f664;
-extern u32* D_0035f6cc;
+extern u32 cm_sl_layout;
+extern u32* cm_sl_seq_num_tbl;
 void Tz__CmSLBase__DeleteSelectorItem(void*);
 void Tz__CmComm__CreateConfirmSelector(u32, s32, u32, u32, u32, void*, u32);
 void func_00288f48(u32, s32, s32, s32, s32);
@@ -33,10 +33,10 @@ s32 func_0023aa18(u32);
 s32 func_0023aa38(u32);
 void func_00138c68(u32, s32, s32);
 void Tz__CmSLBase__SetupWarningConfirm(void* p);  // 0x002b4c88: definition moved into src/anon/unit_002b3ac8.cpp
-extern char D_00362dc8[];
+extern char ti_mg_al_escape_vtable[];
 extern char D_00375eb8[];
 extern char D_00362d90[];
-extern u8* D_0034e948;
+extern u8* ys_player;
 void Ti__MiniGame__MiniGame(void*, s32, u32, s32);
 void Ti__MapPathOpt__MapPathOpt(void*);
 void func_002ceae8(void*, char*, char*);

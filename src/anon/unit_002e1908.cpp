@@ -12,8 +12,8 @@ struct FV6 {
     ~FV6() {}
 } __attribute__((aligned(16)));
 extern "C" {
-extern u8* D_00361f60 asm("D_00361f60");
-extern u8 D_00362eb8[] asm("D_00362eb8");
+extern u8* ti_mini_game_current asm("ti_mini_game_current");
+extern u8 ti_mg_eh_sidecar_vtable[] asm("ti_mg_eh_sidecar_vtable");
 void Ti__Afp__dtor(void*);
 void func_00106420(void*);
 void Ti__MiniGame__dtor_base(void*);
@@ -35,14 +35,14 @@ struct V16 { u128 q; };
 static inline void vcopy(void* d, void* s) {
     if (d != s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
-extern u32 D_00361f60 asm("D_00361f60");
+extern u32 ti_mini_game_current asm("ti_mini_game_current");
 void kn__MotionPrototype0__calcLimitValue(V16*, u32, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 void Ti__MG_ALEscape__calc_afp_matrix_1(V16*, u32) asm("Ti__MG_ALEscape__calc_afp_matrix_1");
 extern "C" V16* Ti__ACTION_AL_ESCAPE__calc_movement_slot(V16* out, u32 a1, u32 a2) {
     V16 m[4];
     V16 t;
     kn__MotionPrototype0__calcLimitValue(out, a2, 0.800000012f, 0.800000012f);
-    Ti__MG_ALEscape__calc_afp_matrix_1(m, D_00361f60);
+    Ti__MG_ALEscape__calc_afp_matrix_1(m, ti_mini_game_current);
     ((u32*)out)[3] = 0;
     asm volatile("lqc2 $vf5, 0(%1)\n\tlqc2 $vf1, 0(%2)\n\tlqc2 $vf2, 16(%2)\n\tlqc2 $vf3, 32(%2)\n\tlqc2 $vf4, 48(%2)\n\t"
                  "vmulax.xyzw ACC, $vf1, $vf5x\n\tvmadday.xyzw ACC, $vf2, $vf5y\n\tvmaddaz.xyzw ACC, $vf3, $vf5z\n\tvmaddw.xyzw $vf5, $vf4, $vf5w\n\t"
@@ -114,7 +114,7 @@ struct Cam1998Mtx {
 } __attribute__((aligned(16)));
 struct Cam1998Mtx34 { f32 m[12]; };
 struct Cam1998Act { u8 pad0[0x10]; Cam1998Vec vel; };
-extern s32 D_00361f60 asm("D_00361f60");
+extern s32 ti_mini_game_current asm("ti_mini_game_current");
 extern f32 D_00362d88 asm("D_00362d88");
 s32 func_002ceb28(void) asm("func_002ceb28");
 s32 func_002e0fe8(s32) asm("func_002e0fe8");
@@ -129,7 +129,7 @@ void func_0011b720(Cam1998Mtx*, f32) asm("func_0011b720");
 void matrix_to_euler(Cam1998Vec*, const Cam1998Mtx&) asm("matrix_to_euler");
 extern "C" void Ti__ACTION_AL_ESCAPE__control(void*, Cam1998Act* o)
 {
-    s32 cam = D_00361f60;
+    s32 cam = ti_mini_game_current;
     if (func_002ceb28() == 0) return;
     Cam1998Vec pos(0.0f, 0.0f, 0.0f, 1.0f);
     if (func_002e0fe8(cam) != 0) {
@@ -200,22 +200,22 @@ s32 W2024b_cam_matrix(W2024b_Cam*) asm("_ZN2Ti11MG_ALEscape13camera_matrixEv");
 void W2024b_obj_set_pos(W2024b_Obj*, const W2024b_Vec*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void W2024b_obj_set_pos_trans(W2024b_Obj*, const W2024b_Vec*) asm("_ZN2YS3OBJ13set_pos_transERKN2kn7FVectorE");
 void W2024b_obj_set_rot(W2024b_Obj*, const W2024b_Vec*) asm("_Z19YS__OBJ__set_xyzrotjjjj");
-extern W2024b_Cam* D_00361f60 asm("D_00361f60");
-extern void* D_0034e948 asm("D_0034e948");
+extern W2024b_Cam* ti_mini_game_current asm("ti_mini_game_current");
+extern void* ys_player asm("ys_player");
 W2024b_Vec* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void Ti__MG_ALEscape__calc_afp_matrix_1(W2024b_Mtx*, W2024b_Cam*) asm("Ti__MG_ALEscape__calc_afp_matrix_1");
 void Ti__MG_ALEscape__calc_afp_matrix_3(W2024b_Mtx*, W2024b_Cam*) asm("Ti__MG_ALEscape__calc_afp_matrix_3");
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
 void matrix_to_euler(W2024b_Vec*, const W2024b_Mtx*) asm("matrix_to_euler");
 extern "C" void Ti__ACTION_AL_ESCAPE_CARPET__control(void* self, W2024b_Obj* o) {
-    W2024b_Cam* c = D_00361f60;
+    W2024b_Cam* c = ti_mini_game_current;
     W2024b_Mtx a, b, m;
     W2024b_Vec q;
     W2024b_Vec q2;
     W2024b_Mtx b2;
     if (!W2024b_mg_be_ready(self)) return;
     if (W2024b_cam_matrix(c)) {
-        W2024b_obj_set_pos_trans(o, YS__OBJ__get_pos(D_0034e948));
+        W2024b_obj_set_pos_trans(o, YS__OBJ__get_pos(ys_player));
         Ti__MG_ALEscape__calc_afp_matrix_1(&a, c);
         Ti__MG_ALEscape__calc_afp_matrix_3(&b, c);
         fmatrix_set_identity(&m);
@@ -266,14 +266,14 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-extern u8* D_0034e948 asm("D_0034e948");
-extern u8* D_0034e948 asm("D_0034e948");
+extern u8* ys_player asm("ys_player");
+extern u8* ys_player asm("ys_player");
 struct Rec57 { u8 pad[8]; u32 v; };
 struct Obj57 { u32 vt; u8 pad[84]; u8 b88; u8 pad2[7]; u32 h; u32 pad3; u8 sub[4]; void* m; };
-extern u8 D_00362eb8[] asm("D_00362eb8");
+extern u8 ti_mg_eh_sidecar_vtable[] asm("ti_mg_eh_sidecar_vtable");
 extern u8 D_00375f18[] asm("D_00375f18");
 extern u8 D_00362e80[] asm("D_00362e80");
-extern u8* D_0034e948 asm("D_0034e948");
+extern u8* ys_player asm("ys_player");
 void Ti__MiniGame__MiniGame(Obj57*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
 void Ti__MapPathOpt__MapPathOpt(u8*) asm("Ti__MapPathOpt__MapPathOpt");
 void func_002ceae8(Obj57*, char*, u8*) asm("func_002ceae8");
@@ -291,7 +291,7 @@ void Ti__MG_EHSidecar__start_path(Obj57*) asm("Ti__MG_EHSidecar__start_path");
 extern "C" void Ti__MG_EHSidecar__MG_EHSidecar_2(Obj57* o, u32 a)
 {
     Ti__MiniGame__MiniGame(o, 5, a, 0);
-    o->vt = (u32)D_00362eb8;
+    o->vt = (u32)ti_mg_eh_sidecar_vtable;
     Ti__MapPathOpt__MapPathOpt(o->sub);
     char name[64];
     func_002ceae8(o, name, (u8*)"eh_22");
@@ -306,7 +306,7 @@ extern "C" void Ti__MG_EHSidecar__MG_EHSidecar_2(Obj57* o, u32 a)
     Ti__Afp__Afp(m, x);
     o->m = m;
     Ti__MiniGame__create_task(3, D_00362e80);
-    u8* p = D_0034e948;
+    u8* p = ys_player;
     func_0016bd60(p, 53);
     *(u32*)(p + 264) |= 1;
     p = YS__OBJ__SearchByEntry(2113);
@@ -335,14 +335,14 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-extern u8* D_0034e948 asm("D_0034e948");
-extern u8* D_0034e948 asm("D_0034e948");
+extern u8* ys_player asm("ys_player");
+extern u8* ys_player asm("ys_player");
 struct Rec57 { u8 pad[8]; u32 v; };
 struct Obj57 { u32 vt; u8 pad[84]; u8 b88; u8 pad2[7]; u32 h; u32 pad3; u8 sub[4]; void* m; };
-extern u8 D_00362eb8[] asm("D_00362eb8");
+extern u8 ti_mg_eh_sidecar_vtable[] asm("ti_mg_eh_sidecar_vtable");
 extern u8 D_00375f18[] asm("D_00375f18");
 extern u8 D_00362e80[] asm("D_00362e80");
-extern u8* D_0034e948 asm("D_0034e948");
+extern u8* ys_player asm("ys_player");
 void Ti__MiniGame__MiniGame(Obj57*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
 void Ti__MapPathOpt__MapPathOpt(u8*) asm("Ti__MapPathOpt__MapPathOpt");
 void func_002ceae8(Obj57*, char*, u8*) asm("func_002ceae8");
@@ -357,13 +357,13 @@ void Ti__MiniGame__create_task(s32, u8*) asm("Ti__MiniGame__create_task");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 u8* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void Ti__MG_EHSidecar__start_path(Obj57*) asm("Ti__MG_EHSidecar__start_path");
-extern u8* D_0034e948 asm("D_0034e948");
+extern u8* ys_player asm("ys_player");
 struct Rec83 { u8 pad[8]; u32 v; };
 struct Obj83 { u32 vt; u8 pad[84]; u8 b88; u8 pad2[7]; u32 h; u32 pad3; u8 sub[4]; void* m; };
-extern u8 D_00362eb8[] asm("D_00362eb8");
+extern u8 ti_mg_eh_sidecar_vtable[] asm("ti_mg_eh_sidecar_vtable");
 extern u8 D_00375f18[] asm("D_00375f18");
 extern u8 D_00362e80[] asm("D_00362e80");
-extern u8* D_0034e948 asm("D_0034e948");
+extern u8* ys_player asm("ys_player");
 void func_002ce958_102666(Obj83*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
 void Ti__MapPathOpt__MapPathOpt(u8*) asm("Ti__MapPathOpt__MapPathOpt");
 void func_002ceae8_102666(Obj83*, char*, u8*) asm("func_002ceae8");
@@ -381,7 +381,7 @@ void func_002e2350_102666(Obj83*) asm("Ti__MG_EHSidecar__start_path");
 extern "C" void Ti__MG_EHSidecar__MG_EHSidecar(Obj83* o, u32 a)
 {
     func_002ce958_102666(o, 5, a, 0);
-    o->vt = (u32)D_00362eb8;
+    o->vt = (u32)ti_mg_eh_sidecar_vtable;
     Ti__MapPathOpt__MapPathOpt(o->sub);
     char name[64];
     func_002ceae8_102666(o, name, (u8*)"eh_22");
@@ -396,7 +396,7 @@ extern "C" void Ti__MG_EHSidecar__MG_EHSidecar(Obj83* o, u32 a)
     Ti__Afp__Afp(m, x);
     o->m = m;
     Ti__MiniGame__create_task(3, D_00362e80);
-    u8* p = D_0034e948;
+    u8* p = ys_player;
     func_0016bd60(p, 53);
     *(u32*)(p + 264) |= 1;
     p = YS__OBJ__SearchByEntry(2113);
@@ -409,12 +409,12 @@ extern "C" void Ti__MG_EHSidecar__MG_EHSidecar(Obj83* o, u32 a)
 
 // ---- 2e2240 (src/anon/batch_w30.cpp)
 namespace n2e2240 {
-extern u8 D_00362eb8[] asm("D_00362eb8");
+extern u8 ti_mg_eh_sidecar_vtable[] asm("ti_mg_eh_sidecar_vtable");
 void Ti__Afp__dtor(void*) asm("Ti__Afp__dtor");
 void func_00106420(void*) asm("func_00106420");
 u8 Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
 extern "C" s32 Ti__MG_EHSidecar__dtor(u8* p) {
-    *(void**)p = D_00362eb8;
+    *(void**)p = ti_mg_eh_sidecar_vtable;
     void* o = *(void**)(p + 0x6c);
     if (o) {
         Ti__Afp__dtor(o);
@@ -426,14 +426,14 @@ extern "C" s32 Ti__MG_EHSidecar__dtor(u8* p) {
 
 // ---- 2e2298 (src/anon/batch_w31.cpp)
 namespace n2e2298 {
-extern void* D_00362eb8[] asm("D_00362eb8");
+extern void* ti_mg_eh_sidecar_vtable[] asm("ti_mg_eh_sidecar_vtable");
 void Ti__Afp__dtor(void*) asm("Ti__Afp__dtor");
 void func_00106420(void*) asm("func_00106420");
 void Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
 struct NoTail { ~NoTail() {} };
 extern "C" void Ti__MG_EHSidecar__dtor_2(void** p) {
     NoTail g;
-    *p = D_00362eb8;
+    *p = ti_mg_eh_sidecar_vtable;
     void* o = p[27];
     if (o) {
         Ti__Afp__dtor(o);
@@ -445,7 +445,7 @@ extern "C" void Ti__MG_EHSidecar__dtor_2(void** p) {
 
 // ---- 2e22f0
 extern "C" void Ti__MG_EHSidecar__dtor_delete(u8* p) {
-    *(u8**)p = D_00362eb8;
+    *(u8**)p = ti_mg_eh_sidecar_vtable;
     void* t = *(void**)(p + 108);
     if (t) {
         Ti__Afp__dtor(t);
@@ -500,7 +500,7 @@ s32 func_00197920(u8*) asm("func_00197920");
 void Ti__MG_EHSidecar__play_path(u8*, s32, u8) asm("Ti__MG_EHSidecar__play_path");
 void Ti__MG_EHSidecar__update_path_matrix(u8*) asm("Ti__MG_EHSidecar__update_path_matrix");
 extern V4 D_00362e70 asm("D_00362e70");
-extern u8* D_0034e948 asm("D_0034e948");
+extern u8* ys_player asm("ys_player");
 void func_0016ace0(u8*, V4*) asm("func_0016ace0");
 void Ti__MG_EHSidecar__exec(u32, u32, u32, u32) asm("_Z22Ti__MG_EHSidecar__execjjjj");
 void Ti__MG_EHSidecar__exec(u32 a, u32, u32, u32)
@@ -518,7 +518,7 @@ void Ti__MG_EHSidecar__exec(u32 a, u32, u32, u32)
         V4 t;
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&t), "r"(p + 224) : "$8", "memory");
         asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&t), "r"(&t), "r"(&D_00362e70) : "memory");
-        func_0016ace0(D_0034e948, &t);
+        func_0016ace0(ys_player, &t);
         p[268] = 0;
     }
 }
@@ -569,18 +569,18 @@ struct M81 {
     }
 } __attribute__((aligned(16)));
 union IF81 { s32 i; f32 f; };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 func_00197920(u8*) asm("func_00197920");
 void Ti__MG_EHSidecar__post_exec(u8* o, u32, u32, u32) {
     if (func_00197920(o)) return;
     *(M81*)(o + 112) = *(M81*)(o + 176);
     s32 st = *(s32*)(o + 272);
     if (st == 1) {
-        *(f32*)(o + 260) = *(f32*)(o + 260) + D_00349e10 * 0.5f;
+        *(f32*)(o + 260) = *(f32*)(o + 260) + dk_vsync_func_frame_time * 0.5f;
         f32 lim = (f32)((IF81*)*(u8**)(o + 100))[1].i;
         if (lim <= *(f32*)(o + 260)) { *(f32*)(o + 260) = lim; *(s32*)(o + 272) = 0; }
     } else if (st == 2) {
-        *(f32*)(o + 260) = *(f32*)(o + 260) - D_00349e10 * 0.5f;
+        *(f32*)(o + 260) = *(f32*)(o + 260) - dk_vsync_func_frame_time * 0.5f;
         f32 lim = (f32)((IF81*)*(u8**)(o + 100))[0].i;
         if (*(f32*)(o + 260) <= lim) { *(f32*)(o + 260) = lim; *(s32*)(o + 272) = 0; }
     }
@@ -695,7 +695,7 @@ extern "C" u8* Ti__MG_EHSidecar__camera_matrix(u8* p) { return p + 176; }
 // ---- 2e2940 (src/anon/batch_w82.cpp)
 namespace n2e2940 {
 struct Node0017 { u8 pad[40]; s32 val; u8 pad2[16]; Node0017* next; };
-extern struct { Node0017* first; } D_0034dca0;
+extern struct { Node0017* first; } ys_cache_buff_list;
 struct Vec82 {
     f32 x, y, z, w;
     Vec82& operator=(const Vec82& o)

@@ -22,7 +22,7 @@
 static inline bool trap_bit_test(u32 v, u32 m) { return (v & m) != 0; }
 
 // ---- 0018f140 (gap trap, written)
-extern u32 D_0034e948_g asm("D_0034e948");
+extern u32 D_0034e948_g asm("ys_player");
 extern u32 D_0034d8a0_g asm("D_0034d8a0");
 namespace n0018f140 {
 u32 tgt_is_exist(u8*) asm("_ZNK2YS6TARGET8is_existEv");
@@ -1133,7 +1133,7 @@ void t_0018f1e0(BD_VALUE*) asm("_Z13func_0018f1e0jjjj");
 void t_0018fc68(BD_VALUE*) asm("func_0018fc68");
 void t_0018f478(BD_VALUE*) asm("_Z13func_0018f478jjjj");
 }  // namespace ntraptable
-ntraptable::TRAP D_0034ef30[98] asm("D_0034ef30") = {
+ntraptable::TRAP bd_trap_table_2[98] asm("bd_trap_table_2") = {
     { ntraptable::t_0018f218, 0x2 },
     { ntraptable::t_0018f248, 0x6 },
     { ntraptable::t_0018f2a8, 0x3 },

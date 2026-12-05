@@ -1602,14 +1602,14 @@ void Tz__LaySeqMess__SetSeqNum(void* a0, void* a1) {  // anim_copy3
 // 0028b750 (was src/anon/batch_w22.cpp)
 namespace n0028b750 {
 // --- 0028b750
-extern u32 D_0035f3a0 asm("D_0035f3a0");
+extern u32 tz_save_file_vtable asm("tz_save_file_vtable");
 void layfile_construct(void*) asm("layfile_construct");
 void Tz__SaveFile__Init(void*) asm("Tz__SaveFile__Init");
 /*TARGET 0028b750*/
 void Tz__SaveFile__SaveFile(void** p) asm("Tz__SaveFile__SaveFile");
 void Tz__SaveFile__SaveFile(void** p) {
     layfile_construct(p);
-    *p = &D_0035f3a0;
+    *p = &tz_save_file_vtable;
     Tz__SaveFile__Init(p);
 }
 }  // namespace n0028b750
@@ -1617,14 +1617,14 @@ void Tz__SaveFile__SaveFile(void** p) {
 // 0028b788 (was src/anon/batch_w23.cpp)
 namespace n0028b788 {
 void LeadDataInit(void*) asm("_ZN2Tz12LeadDataInitEPv");
-extern u32 D_0035f3a0 asm("D_0035f3a0");
+extern u32 tz_save_file_vtable asm("tz_save_file_vtable");
 void layfile_construct(void*) asm("layfile_construct");
 void Tz__SaveFile__Init(void*) asm("Tz__SaveFile__Init");
 /*TARGET 0028b788*/
 void LeadDataInit(void* p) asm("_ZN2Tz12LeadDataInitEPv");
 void LeadDataInit(void* p) {
     layfile_construct(p);
-    *(void**)p = &D_0035f3a0;
+    *(void**)p = &tz_save_file_vtable;
     Tz__SaveFile__Init(p);
 }
 }  // namespace n0028b788
@@ -1633,10 +1633,10 @@ void LeadDataInit(void* p) {
 namespace n0028b7c0 {
 void Tz__SaveFile__free(void*) asm("Tz__SaveFile__free");
 u8 Tz__LayFile__dtor_base(void*) asm("Tz__LayFile__dtor_base");
-extern u8 D_0035f3a0 asm("D_0035f3a0");
+extern u8 tz_save_file_vtable asm("tz_save_file_vtable");
 u8 func_0028b7c0(void** p) asm("func_0028b7c0");
 u8 func_0028b7c0(void** p) {
-    *p = &D_0035f3a0;
+    *p = &tz_save_file_vtable;
     Tz__SaveFile__free(p);
     return Tz__LayFile__dtor_base(p);
 }
@@ -1646,12 +1646,12 @@ u8 func_0028b7c0(void** p) {
 namespace n0028b7f8 {
 void Tz__SaveFile__free(void*) asm("Tz__SaveFile__free");
 u8 Tz__LayFile__dtor_base(void*) asm("Tz__LayFile__dtor_base");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
-extern u8 D_0035f3a0 asm("D_0035f3a0");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
+extern u8 tz_save_file_vtable asm("tz_save_file_vtable");
 /*TARGET 0028b7f8*/
 u8 Tz__SaveFile__dtor(void** p) asm("Tz__SaveFile__dtor");
 u8 Tz__SaveFile__dtor(void** p) {
-    *p = &D_0035f3a0;
+    *p = &tz_save_file_vtable;
     Tz__SaveFile__free(p);
     return Tz__LayFile__dtor_base(p);
 }
@@ -1663,11 +1663,11 @@ namespace n0028b830 {
 void func_00106420(void*) asm("func_00106420");
 void Tz__SaveFile__free(void*) asm("Tz__SaveFile__free");
 void Tz__LayFile__dtor_base(void*) asm("Tz__LayFile__dtor_base");
-extern u8 D_0035f3a0[] asm("D_0035f3a0");
+extern u8 tz_save_file_vtable[] asm("tz_save_file_vtable");
 /*TARGET 0028b830*/
 void Tz__SaveFile__dtor_delete(u8* p) asm("Tz__SaveFile__dtor_delete");
 void Tz__SaveFile__dtor_delete(u8* p) {
-    *(u8**)p = D_0035f3a0;
+    *(u8**)p = tz_save_file_vtable;
     Tz__SaveFile__free(p);
     Tz__LayFile__dtor_base(p);
     func_00106420(p);
@@ -1740,14 +1740,14 @@ void func_0028b8e0(Obj_0028b8e0* self) {
 namespace n0028b940 {
 struct VObj28 { struct VT { u32 (*f0)(VObj28*, u32, u32); }* vt; };
 struct G28 { u8 pad[20]; VObj28* o; };
-extern G28* D_00347f80 asm("D_00347f80");
+extern G28* dk_obj2d_heap asm("dk_obj2d_heap");
 void Tz__MultiSeq__MultiSeq(u32) asm("Tz__MultiSeq__MultiSeq");
 /*TARGET 0028b940*/
 // obj_ctor_36f440
 void multiseq_holder_init(u32* p) asm("multiseq_holder_init");
 // obj_ctor_36f440
 void multiseq_holder_init(u32* p) {
-    VObj28* o = D_00347f80->o;
+    VObj28* o = dk_obj2d_heap->o;
     u32 v = o->vt->f0(o, 60, 0);
     Tz__MultiSeq__MultiSeq(v);  // obj_ctor_36f440
     p[0] = v;
@@ -1764,7 +1764,7 @@ void multiseq_holder_init(u32* p) {
 namespace n0028b9b0 {
 struct W41VA { u32 (**vt)(W41VA*, u32, u32); };
 struct W41SysA { u8 pad[0x14]; W41VA* alloc; };
-extern W41SysA* D_00347f80_sys asm("D_00347f80");
+extern W41SysA* D_00347f80_sys asm("dk_obj2d_heap");
 void Tz__MultiSeq__MultiSeq(u32) asm("Tz__MultiSeq__MultiSeq");
 /*TARGET 0028b9b0*/
 // obj_ctor_36f440

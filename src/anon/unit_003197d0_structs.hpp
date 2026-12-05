@@ -193,7 +193,7 @@ U3197D0_CHECK(DkTreasureInfo, m1c0, 448);
 U3197D0_CHECK(DkTreasureInfo, vt_380, 896);
 U3197D0_CHECK(DkTreasureInfo, sub_398, 920);
 
-// The object D_00347f80 points at: word 0x14 is the allocator that frees deleted dk objects
+// The object dk_obj2d_heap points at: word 0x14 is the allocator that frees deleted dk objects
 // (its vtable slot +4 is called with the object).
 struct DkAllocHolder {
     u8 pad_0[20];

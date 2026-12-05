@@ -450,14 +450,14 @@ u32 func_00181a70(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 181a90 YS::TEST_PROGRESS::set_flag
 namespace g13 {
 void func_00181178(u32) asm("_ZN2YS8PROGRESS7SetFlagEi");
-extern u8 D_0032bb30[] asm("D_0032bb30");
+extern u8 save_data[] asm("save_data");
 
 void set_flag_impl(void* self, int) asm("_ZN2YS13TEST_PROGRESS8set_flagEi");
 void set_flag_impl(void* self, int) {
     func_00181178(0x4848);
     func_00181178(0x4849);
-    D_0032bb30[12] = 18;
-    D_0032bb30[14] = 99;
-    D_0032bb30[13] = 18;
+    save_data[12] = 18;
+    save_data[14] = 99;
+    save_data[13] = 18;
 }
 }  // namespace g13

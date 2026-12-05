@@ -86,7 +86,7 @@ extern u8 D_00359180[] asm("D_00359180");
 extern u8 D_00359970[] asm("D_00359970");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
 extern u128 D_01da8c40[] asm("D_01da8c40");
-extern A32 D_01da8cd0[] asm("D_01da8cd0");
+extern A32 ppp_perf_counters[] asm("ppp_perf_counters");
 /*TARGET 0021aee8*/
 u32 func_0021aee8(MdlHdr* obj, u128* param) asm("func_0021aee8");
 u32 func_0021aee8(MdlHdr* obj, u128* param)
@@ -377,7 +377,7 @@ next:
                 : "$2", "$3", "$4", "$5", "$6", "memory");
             }
             left = cmd->count;
-            D_01da8cd0[1].s += left;
+            ppp_perf_counters[1].s += left;
             cmd++;
             asm volatile(".set noreorder\n.set noat\n"
                 "sq $16,1008(%[r_t8])\n"
@@ -738,7 +738,7 @@ next:
                 : [r_s3] "r" (tb), [r_t8] "r" (spr)
                 : "$2", "$3", "$4", "$5", "$6", "memory");
             left = cmd->count;
-            D_01da8cd0[1].s += left;
+            ppp_perf_counters[1].s += left;
             cmd++;
             asm volatile(".set noreorder\n.set noat\n"
                 "sq $16,1008(%[r_t8])\n"
@@ -1056,12 +1056,12 @@ next:
                 : "$2", "$3", "$4", "$5", "$6", "memory");
             }
             asm volatile(".set noreorder\n.set noat\n"
-                "lui $9,%%hi(D_01da8cd0)\n"
+                "lui $9,%%hi(ppp_perf_counters)\n"
                 "lh %[r_s3],2(%[r_t9])\n"
-                "lw $15,%%lo(D_01da8cd0)($9)\n"
+                "lw $15,%%lo(ppp_perf_counters)($9)\n"
                 "addiu %[r_t9],%[r_t9],16\n"
                 "addu $15,$15,%[r_s3]\n"
-                "sw $15,%%lo(D_01da8cd0)($9)\n"
+                "sw $15,%%lo(ppp_perf_counters)($9)\n"
                 "sq $16,1008(%[r_t8])\n"
                 "sq $17,992(%[r_t8])\n"
                 "sq $18,976(%[r_t8])\n"
@@ -1452,12 +1452,12 @@ next:
                 : [r_s3] "r" (tb), [r_t8] "r" (spr)
                 : "$2", "$3", "$4", "$5", "$6", "memory");
             asm volatile(".set noreorder\n.set noat\n"
-                "lui $9,%%hi(D_01da8cd0)\n"
+                "lui $9,%%hi(ppp_perf_counters)\n"
                 "lh %[r_s3],2(%[r_t9])\n"
-                "lw $15,%%lo(D_01da8cd0)($9)\n"
+                "lw $15,%%lo(ppp_perf_counters)($9)\n"
                 "addiu %[r_t9],%[r_t9],16\n"
                 "addu $15,$15,%[r_s3]\n"
-                "sw $15,%%lo(D_01da8cd0)($9)\n"
+                "sw $15,%%lo(ppp_perf_counters)($9)\n"
                 "sq $16,1008(%[r_t8])\n"
                 "sq $17,992(%[r_t8])\n"
                 "sq $18,976(%[r_t8])\n"
@@ -1783,8 +1783,8 @@ next:
     }
     }
 done:
-    D_01da8cd0[5].s += spr->cnt.w[0];
-    D_01da8cd0[4].s += spr->cnt.w[1];
+    ppp_perf_counters[5].s += spr->cnt.w[0];
+    ppp_perf_counters[4].s += spr->cnt.w[1];
     while (*(volatile u32*)0x1000a000 & 0x100) ;
     D_00359780.s--;
     return spr->dp.pktEnd.v;
@@ -2030,7 +2030,7 @@ typedef struct {
 } ShpWork21cdd0;
 typedef struct { u8 pad0[8]; s32 sprites; s32 masked; } ShpStat21cdd0;
 extern s32 D_00352c38 asm("D_00352c38");
-extern ShpStat21cdd0 D_01da8cd0 asm("D_01da8cd0");
+extern ShpStat21cdd0 ppp_perf_counters asm("ppp_perf_counters");
 extern char D_00370aa0[] asm("D_00370aa0");
 extern char D_00370ab8[] asm("D_00370ab8");
 extern char D_00370ad8[] asm("D_00370ad8");
@@ -2094,8 +2094,8 @@ void shape_build_sprite_packet(Shape21cdd0* sh, ShpWork21cdd0* w)
     p->vif[0] = 0x13000000;
     p->vif[1] = 0x17000000;
     vif1_dma_kick_chain((u32)t | 0x80000000);
-    if (sh->flags & 8) D_01da8cd0.masked += sh->counter;
-    D_01da8cd0.sprites += sh->counter;
+    if (sh->flags & 8) ppp_perf_counters.masked += sh->counter;
+    ppp_perf_counters.sprites += sh->counter;
 }
 }  // namespace n0021cdd0
 

@@ -81,18 +81,18 @@ void sprite_message_grid_10x2_ctor(u32 self) {
 namespace n00324510 {
 void func_00239700(void*) asm("func_00239700");
 void func_0031a838(void*) asm("func_0031a838");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347e40[] asm("D_00347e40");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 static inline __attribute__((always_inline)) void W1986_ctor408(u8* e)
 {
-    *(u32*)(e + 12) = 0; *(u32*)e = (u32)D_00347e60; func_00239700(e + 24);
+    *(u32*)(e + 12) = 0; *(u32*)e = (u32)dk_sprite_vtable; func_00239700(e + 24);
 }
 static inline __attribute__((always_inline)) void H436(u8* e, u32 a, u32 b)
 {
     *(u32*)e = a; func_0031a838(e + 12);
     *(u32*)e = b; func_00239700(e + 24);
-    *(u32*)(e + 408) = 0; *(volatile u32*)e = (u32)D_00347e40;
+    *(u32*)(e + 408) = 0; *(volatile u32*)e = (u32)dk_sprite_message_vtable;
 }
 static inline __attribute__((always_inline)) void H408(u8* e, u32 b)
 {
@@ -102,7 +102,7 @@ static inline __attribute__((always_inline)) void H436b(u8* e, u32 a, u32 b)
 {
     *(volatile u32*)e = a; func_0031a838(e + 12);
     *(u32*)e = b; func_00239700(e + 24);
-    *(u32*)e = (u32)D_00347e40; *(u32*)(e + 408) = 0;
+    *(u32*)e = (u32)dk_sprite_message_vtable; *(u32*)(e + 408) = 0;
 }
 /*TARGET 00324510*/
 void sa__MUSICAL_SCORE5__init(u8* t) asm("sa__MUSICAL_SCORE5__init");
@@ -112,7 +112,7 @@ void sa__MUSICAL_SCORE5__init(u8* t)
         u8* e = t;
         s32 i = 47;
         for (; i != -1; i--, e += 408) {
-            *(u32*)(e + 12) = 0; *(u32*)e = (u32)D_00347e60; func_00239700(e + 24);
+            *(u32*)(e + 12) = 0; *(u32*)e = (u32)dk_sprite_vtable; func_00239700(e + 24);
         }
     }
     W1986_ctor408(t + 19584);
@@ -120,10 +120,10 @@ void sa__MUSICAL_SCORE5__init(u8* t)
         u8* e = t + 19992;
         s32 i = 1;
         for (; i != -1; i--, e += 408) {
-            *(u32*)(e + 12) = 0; *(u32*)e = (u32)D_00347e60; func_00239700(e + 24);
+            *(u32*)(e + 12) = 0; *(u32*)e = (u32)dk_sprite_vtable; func_00239700(e + 24);
         }
     }
-    u32 va = (u32)D_00347f98; u32 vb = (u32)D_00347e60;
+    u32 va = (u32)dk_obj2d_vtable; u32 vb = (u32)dk_sprite_vtable;
     H408(t + 20808, vb);
     H408(t + 21216, vb);
     H408(t + 21624, vb);

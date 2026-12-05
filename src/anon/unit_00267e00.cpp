@@ -18,7 +18,7 @@
 
 // 00267e00 (was src/anon/batch_w1710.cpp)
 namespace n00267e00 {
-extern u32 D_0035f01c asm("D_0035f01c");
+extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 D_0035f018 asm("D_0035f018");
 extern s16 D_003736c0[6] asm("D_003736c0");
 extern u16 D_00373768[] asm("D_00373768");
@@ -88,7 +88,7 @@ void global_zero_4dwords(void) asm("global_zero_4dwords");
 void Tz__CmEquip__SetupEquip(void) asm("Tz__CmEquip__SetupEquip");
 void Tz__CmEquip__SetupEquip(void)
 {
-    s32 sel = select_update_input(D_0035f01c);
+    s32 sel = select_update_input(camp_menu_list_sel);
     s32 st = func_00287cd0();
     s32 mode;
     if (st == 2) {
@@ -98,7 +98,7 @@ void Tz__CmEquip__SetupEquip(void)
         else if (next == 16) move = Tz__SelHist__isExist(-1);
         if (!(next == 1 || next == 2)) move = move || cmtop_list_obj_exists();
         if (Tz__CmEquip__isExistList() || move || Tz__ItemStat__isExist(D_0035f018)) {
-            if (sel != -1 || func_00289310(D_0035f01c)) {
+            if (sel != -1 || func_00289310(camp_menu_list_sel)) {
                 menu_pad_mask_add(0);
                 if (!(next == 1 || next == 2)) func_00256ea8();
                 Tz__CmEquip__LeaveList();
@@ -139,7 +139,7 @@ void Tz__CmEquip__SetupEquip(void)
         func_00268460();
         return;
     }
-    if ((sel != -1 || func_00289310(D_0035f01c)) && !Tz__CmEquip__isBaseLoop()) {
+    if ((sel != -1 || func_00289310(camp_menu_list_sel)) && !Tz__CmEquip__isBaseLoop()) {
         Tz__CmEquip__SetLoopList();
         func_00256e30();
         func_0028fa98(-1);
@@ -148,8 +148,8 @@ void Tz__CmEquip__SetupEquip(void)
         Tz__CmEquip__UpdateHelpMess();
         func_00287c90(1);
     }
-    s32 n = func_0028afa8(D_0035f01c);
-    if (func_00242848(Tz__MenuBase__PadSE(sel, func_00289310(D_0035f01c), 1, (s32)func_0026b8f0, 1)) == 0) {
+    s32 n = func_0028afa8(camp_menu_list_sel);
+    if (func_00242848(Tz__MenuBase__PadSE(sel, func_00289310(camp_menu_list_sel), 1, (s32)func_0026b8f0, 1)) == 0) {
         switch (sel) {
         case -1:
             break;
@@ -157,8 +157,8 @@ void Tz__CmEquip__SetupEquip(void)
             statwin_stop_all_parts(D_0035f018);
             cmequip_pack_and_sort();
             func_00256c40();
-            s32 cur = func_002891e8(D_0035f01c);
-            func_00257050(2, cur, func_0028b038(D_0035f01c));
+            s32 cur = func_002891e8(camp_menu_list_sel);
+            func_00257050(2, cur, func_0028b038(camp_menu_list_sel));
             func_00287da0();
             break;
         }
@@ -176,7 +176,7 @@ void Tz__CmEquip__SetupEquip(void)
             func_00257050(2, 0, 0);
             break;
         case -7: {
-            s32 k = func_00269508(func_0028b040(D_0035f01c));
+            s32 k = func_00269508(func_0028b040(camp_menu_list_sel));
             mode = func_00287bc0();
             func_00287bd0(37, 0);
             if (k == 4) cmtutorial_start(0, mode);
@@ -203,8 +203,8 @@ void Tz__CmEquip__SetupEquip(void)
             func_00281b30();
             func_00287cc0(2);
             func_00287c00(16);
-            s32 cur = func_002891e8(D_0035f01c);
-            func_00257050(2, cur, func_0028b038(D_0035f01c));
+            s32 cur = func_002891e8(camp_menu_list_sel);
+            func_00257050(2, cur, func_0028b038(camp_menu_list_sel));
             break;
         }
         default:
@@ -217,8 +217,8 @@ void Tz__CmEquip__SetupEquip(void)
                 Tz__CmEquip__FadeOutList();
                 func_00287c90(1);
                 func_00287c00(t);
-                s32 cur = func_002891e8(D_0035f01c);
-                func_00257050(2, cur, func_0028b038(D_0035f01c));
+                s32 cur = func_002891e8(camp_menu_list_sel);
+                func_00257050(2, cur, func_0028b038(camp_menu_list_sel));
             }
             break;
         case -2: {
@@ -229,8 +229,8 @@ void Tz__CmEquip__SetupEquip(void)
             func_00281b30();
             func_00287cc0(2);
             func_00287c00(1);
-            s32 cur = func_002891e8(D_0035f01c);
-            func_00257050(2, cur, func_0028b038(D_0035f01c));
+            s32 cur = func_002891e8(camp_menu_list_sel);
+            func_00257050(2, cur, func_0028b038(camp_menu_list_sel));
             break;
         }
         }

@@ -16,10 +16,10 @@
 
 // 001d3c08 (from src/anon/tiny.cpp)
 namespace n001d3c08 {
-extern u32 D_01d5ba28 asm("D_01d5ba28");
+extern u32 sys_limt asm("sys_limt");
 void sys_table_set_limt(u32 a0, u32 a1, u32 a2, u32 a3) asm("sys_table_set_limt");
 void sys_table_set_limt(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d5ba28 = (u32)a0;
+    sys_limt = (u32)a0;
 }
 } // n001d3c08
 
@@ -66,8 +66,8 @@ struct V3c
   u8 b3;
   u16 h4;
 };
-extern O3c *D_0034e948 asm("D_0034e948");
-extern u8 D_0032bae0 asm("D_0032bae0");
+extern O3c *ys_player asm("ys_player");
+extern u8 area_current asm("area_current");
 s32 YS__PARTY__GetByPart(u8) asm("YS__PARTY__GetByPart");
 u32 *func_00177860(s32) asm("_ZN2YS5PARTY11get_abilityEv");
 s32 YS__OBJ__is_exist(s32) asm("_Z17YS__OBJ__is_existjjjj");
@@ -81,7 +81,7 @@ inline static u32 bit3c(u32 *b, u32 n)
 s32 YS__LIMIT_TABLE__is_enable(u8 *p) asm("YS__LIMIT_TABLE__is_enable");
 s32 YS__LIMIT_TABLE__is_enable(u8 *p)
 {
-  O3c *o = D_0034e948;
+  O3c *o = ys_player;
   s32 i;
   u16 id;
   V3c *v;
@@ -92,7 +92,7 @@ s32 YS__LIMIT_TABLE__is_enable(u8 *p)
   }
   {
     u8 k = p[0x2c];
-    if ((k != 0) && (D_0032bae0 != k))
+    if ((k != 0) && (area_current != k))
     {
       r = 0;
       goto ret0;
@@ -265,11 +265,11 @@ u8* YS__LIMIT_TABLE__get_filename(u8* p) {
 namespace n001d3fe0 {
 s32 YS__LIMIT_TABLE__is_enable(void*) asm("YS__LIMIT_TABLE__is_enable");
 struct T64 { u32 f0; s32 count; u8 e[1][64]; };
-extern T64* D_01d5ba28 asm("D_01d5ba28");
+extern T64* sys_limt asm("sys_limt");
 u8* YS__LIMIT_TABLE__Get(u32 id) asm("YS__LIMIT_TABLE__Get");
 u8* YS__LIMIT_TABLE__Get(u32 id) {
-    for (s32 i = 0; i < D_01d5ba28->count; i++) {
-        u8* e = D_01d5ba28->e[i];
+    for (s32 i = 0; i < sys_limt->count; i++) {
+        u8* e = sys_limt->e[i];
         if (YS__LIMIT_TABLE__is_enable(e) && *(u16*)(e + 40) == id) return e;
     }
     return 0;
@@ -280,7 +280,7 @@ u8* YS__LIMIT_TABLE__Get(u32 id) {
 namespace n001d4078 {
 struct E1d4 { u8 kind; u8 pad[39]; u16 id; u8 pad2[22]; };
 struct T1d4 { u32 f0; s32 n; E1d4 e[1]; };
-extern T1d4* D_01d5ba28 asm("D_01d5ba28");
+extern T1d4* sys_limt asm("sys_limt");
 extern u32 D_00352738[4] asm("D_00352738");
 void YS__LIMIT_TABLE__SummonRead(E1d4*) asm("YS__LIMIT_TABLE__SummonRead");
 void YS__LIMIT_TABLE__ReadById(u32 id) asm("YS__LIMIT_TABLE__ReadById");
@@ -288,8 +288,8 @@ void YS__LIMIT_TABLE__ReadById(u32 id) {
     s32 i, j;
     if (id == 609) {
         for (i = 0; i < 4; i++) {
-            for (j = 0; j < D_01d5ba28->n; j++) {
-                E1d4* e = &D_01d5ba28->e[j];
+            for (j = 0; j < sys_limt->n; j++) {
+                E1d4* e = &sys_limt->e[j];
                 if (e->id == D_00352738[i]) {
                     YS__LIMIT_TABLE__SummonRead(e);
                     break;
@@ -298,8 +298,8 @@ void YS__LIMIT_TABLE__ReadById(u32 id) {
         }
         return;
     }
-    for (i = 0; i < D_01d5ba28->n; i++) {
-        E1d4* e = &D_01d5ba28->e[i];
+    for (i = 0; i < sys_limt->n; i++) {
+        E1d4* e = &sys_limt->e[i];
         if (e->id == id) {
             YS__LIMIT_TABLE__SummonRead(e);
             return;
@@ -312,7 +312,7 @@ void YS__LIMIT_TABLE__ReadById(u32 id) {
 namespace n001d4180 {
 struct Ent1d4 { u8 id; u8 pad[63]; };
 struct Mgr1d4 { u32 f0; s32 count; Ent1d4 ent[1]; };
-extern Mgr1d4* D_01d5ba28 asm("D_01d5ba28");
+extern Mgr1d4* sys_limt asm("sys_limt");
 s32 YS__CACHE_BUFF__IsFlushing(void) asm("YS__CACHE_BUFF__IsFlushing");
 s32 is_halfword42_zero(Ent1d4*) asm("is_halfword42_zero");
 s32 YS__LIMIT_TABLE__is_enable(Ent1d4*) asm("YS__LIMIT_TABLE__is_enable");
@@ -328,8 +328,8 @@ void YS__LIMIT_TABLE__CheckRead(void) {
     u8 idx[16];
     if (YS__CACHE_BUFF__IsFlushing()) return;
     s32 i;
-    for (i = 0; i < D_01d5ba28->count; i++) {
-        Ent1d4* e = &D_01d5ba28->ent[i];
+    for (i = 0; i < sys_limt->count; i++) {
+        Ent1d4* e = &sys_limt->ent[i];
         if (mask & (1 << e->id)) continue;
         if (is_halfword42_zero(e)) continue;
         if (!YS__LIMIT_TABLE__is_enable(e)) continue;
@@ -339,7 +339,7 @@ void YS__LIMIT_TABLE__CheckRead(void) {
     }
     if (!any) return;
     func_00170320(5000);
-    for (i = 0; i < n; i++) YS__LIMIT_TABLE__SummonRead(&D_01d5ba28->ent[idx[i]]);
+    for (i = 0; i < n; i++) YS__LIMIT_TABLE__SummonRead(&sys_limt->ent[idx[i]]);
     func_00170888(0);
 }
 } // n001d4180
@@ -348,7 +348,7 @@ void YS__LIMIT_TABLE__CheckRead(void) {
 namespace n001d42d0 {
 struct E1d4 { u8 kind; u8 pad[39]; u16 id; u8 pad2[22]; };
 struct T1d4 { u32 f0; s32 n; E1d4 e[1]; };
-extern T1d4* D_01d5ba28 asm("D_01d5ba28");
+extern T1d4* sys_limt asm("sys_limt");
 struct Ent1d4 { u8 pad[2]; u16 id; u8 cnt; u8 kind; u8 pad2[6]; };
 struct List1d4 { u8 pad[8]; s32 n; Ent1d4 e[1]; };
 void func_001bc778(void*) asm("func_001bc778");
@@ -365,8 +365,8 @@ void YS__LIMIT_TABLE__MakeMenu(List1d4* L, u32, u32, u32) {
     s32 x = YS__LIMIT_TABLE__CanExec();
     func_001bc778(L);
     if (func_001b58a8()) return;
-    for (s32 i = 0; i < D_01d5ba28->n; i++) {
-        E1d4* e = &D_01d5ba28->e[i];
+    for (s32 i = 0; i < sys_limt->n; i++) {
+        E1d4* e = &sys_limt->e[i];
         if (func_001d3f80(e)) continue;
         if (is_halfword42_zero(e)) continue;
         if (!YS__LIMIT_TABLE__is_enable(e)) continue;
@@ -383,7 +383,7 @@ void YS__LIMIT_TABLE__MakeMenu(List1d4* L, u32, u32, u32) {
 // 001d4420 (from src/anon/batch_w3727.cpp)
 namespace n001d4420 {
 struct O_w3727 { u8 pad[0x48c]; s32 x; };
-extern O_w3727* D_0034e948 asm("D_0034e948");
+extern O_w3727* ys_player asm("ys_player");
 extern u8 D_00351eb8 asm("D_00351eb8");
 bool YS__OBJ__is_exist(O_w3727*) asm("YS__OBJ__is_exist");
 bool func_001b58a8() asm("func_001b58a8");
@@ -394,7 +394,7 @@ bool func_001917c0() asm("func_001917c0");
 s32 YS__SHEET__is_mpdrive(s32) asm("YS__SHEET__is_mpdrive");
 s32 YS__LIMIT_TABLE__CanExec() asm("YS__LIMIT_TABLE__CanExec");
 s32 YS__LIMIT_TABLE__CanExec() {
-    O_w3727* o = D_0034e948;
+    O_w3727* o = ys_player;
     s32 r;
     if (YS__OBJ__is_exist(o) && o->x) goto body;
 fail:
@@ -416,10 +416,10 @@ namespace n001d44d8 {
 struct LimitEntry { u8 pad[40]; u16 id; u8 pad2[22]; };
 struct LimitTbl { u32 f0; s32 count; LimitEntry e[1]; };
 LimitEntry* GetLimitEntry(s32 id) asm("_ZN2Tz6JmInfo13GetLimitEntryEz");
-extern LimitTbl* D_01d5ba28 asm("D_01d5ba28");
+extern LimitTbl* sys_limt asm("sys_limt");
 LimitEntry* GetLimitEntry(s32 id) {
-    for (s32 i = 0; i < D_01d5ba28->count; i++) {
-        if (D_01d5ba28->e[i].id == id) return &D_01d5ba28->e[i];
+    for (s32 i = 0; i < sys_limt->count; i++) {
+        if (sys_limt->e[i].id == id) return &sys_limt->e[i];
     }
     return 0;
 }
@@ -434,12 +434,12 @@ u32 item_entry_is_owned(u8* p) { return YS__ITEM__GetNum(*(u16*)(p + 42), p[1]) 
 
 // 001d4550 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001d4550 {
-extern u8 D_0032bb30 asm("D_0032bb30");
+extern u8 save_data asm("save_data");
 u32 func_001d4550(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d4550");
 u32 func_001d4550(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
     r14 = (u32)(*(u8*)((u32)r4 + (s32)(0)));
-    r15 = (u32)&D_0032bb30;
+    r15 = (u32)&save_data;
     r14 = (u32)(r14 << 1);
     r14 = (u32)(r14 + r15);
     r2 = (u32)(*(u16*)((u32)r14 + (s32)(15688)));
@@ -449,10 +449,10 @@ u32 func_001d4550(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d4570 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d4570 {
-extern u8 D_0032bb30 asm("D_0032bb30");
+extern u8 save_data asm("save_data");
 void YS__LIMIT_TABLE__update_score(u8* a0, u32 a1) asm("YS__LIMIT_TABLE__update_score");
 void YS__LIMIT_TABLE__update_score(u8* a0, u32 a1) {
-    u8* t6 = (u8*)((u32)&D_0032bb30 + (a0[0] << 1));
+    u8* t6 = (u8*)((u32)&save_data + (a0[0] << 1));
     t6 += 15680;
     if ((s32)*(u16*)(t6 + 8) < (s32)a1) {
         *(u16*)(t6 + 8) = (u16)a1;
@@ -467,8 +467,8 @@ struct E { u8 b0; u8 b1; u8 pad[38]; u16 h28; u8 pad2[22]; };
 struct Tbl { u32 a; s32 n; E e[1]; };
 struct X { u8 pad[16]; u32 w10; };
 struct Z { u16 h0; };
-extern u32 D_003638d0 asm("D_003638d0");
-extern Tbl* D_01d5ba28 asm("D_01d5ba28");
+extern u32 rand_state asm("rand_state");
+extern Tbl* sys_limt asm("sys_limt");
 s32 YS__LIMIT_TABLE__CanExec(void) asm("YS__LIMIT_TABLE__CanExec");
 s32 YS__LIMIT_TABLE__is_enable(E*) asm("YS__LIMIT_TABLE__is_enable");
 s32 YS__LIMIT_TABLE__can_exec(E*) asm("YS__LIMIT_TABLE__can_exec");
@@ -482,10 +482,10 @@ Z* YS__LIMIT_TABLE__GetAutoCommand(void* self, u32 id) asm("YS__LIMIT_TABLE__Get
 Z* YS__LIMIT_TABLE__GetAutoCommand(void* self, u32 id) {
     if (!YS__LIMIT_TABLE__CanExec()) return 0;
     s32 cnt = 0;
-    Z* arr[D_01d5ba28->n];
+    Z* arr[sys_limt->n];
 
-    for (s32 i = 0; i < D_01d5ba28->n; i++) {
-        E* e = &D_01d5ba28->e[i];
+    for (s32 i = 0; i < sys_limt->n; i++) {
+        E* e = &sys_limt->e[i];
         if (e->b1 == 1) continue;
         if (!YS__LIMIT_TABLE__is_enable(e)) continue;
         if (!YS__LIMIT_TABLE__can_exec(e)) continue;
@@ -506,9 +506,9 @@ Z* YS__LIMIT_TABLE__GetAutoCommand(void* self, u32 id) {
         cnt++;
     }
     if (cnt > 0) {
-        D_003638d0 *= 0x10dcd;
+        rand_state *= 0x10dcd;
         u32 m = cnt;
-        s32 idx = (u64)D_003638d0 / ((0x100000000ull + (m - 1)) / m);
+        s32 idx = (u64)rand_state / ((0x100000000ull + (m - 1)) / m);
         return arr[idx];
     }
     return 0;
@@ -692,12 +692,12 @@ namespace n001d4c98 {
 void YS__MISSION2D__init(u8*, s32) asm("YS__MISSION2D__init");
 void func_001d19e8(u8*, s32) asm("func_001d19e8");
 void func_001d16e8(u8*, u32, u32) asm("func_001d16e8");
-extern u8 D_003525c8[] asm("D_003525c8");
+extern u8 ys_mission2d_vtable[] asm("ys_mission2d_vtable");
 extern u8 D_00352750[] asm("D_00352750");
 void YS__MISSION_SCORE__MISSION_SCORE(u8* p) asm("YS__MISSION_SCORE__MISSION_SCORE");
 void YS__MISSION_SCORE__MISSION_SCORE(u8* p) {
     *(u32*)(p + 4) = 0;
-    *(u32*)p = (u32)D_003525c8;
+    *(u32*)p = (u32)ys_mission2d_vtable;
     *(u32*)(p + 8) = 0;
     *(u32*)(p + 12) = 0;
     YS__MISSION2D__init(p, -1);
@@ -715,7 +715,7 @@ void YS__MISSION_SCORE__MISSION_SCORE(u8* p) {
 
 // 001d4d28 (from src/anon/batch_w65.cpp)
 namespace n001d4d28 {
-extern u8 D_003525c8[] asm("D_003525c8");
+extern u8 ys_mission2d_vtable[] asm("ys_mission2d_vtable");
 extern u8 D_00352750[] asm("D_00352750");
 void func_00320400(void*) asm("func_00320400");
 void YS__MISSION2D__init(void*, s32) asm("YS__MISSION2D__init");
@@ -724,7 +724,7 @@ void func_001d16e8(void*, s32, s32) asm("func_001d16e8");
 void YS__MISSION_SCORE__MISSION_SCORE_base(u32* p) asm("YS__MISSION_SCORE__MISSION_SCORE_base");
 void YS__MISSION_SCORE__MISSION_SCORE_base(u32* p) {
     p[1] = 0;
-    p[0] = (u32)D_003525c8;
+    p[0] = (u32)ys_mission2d_vtable;
     p[2] = 0;
     func_00320400(p + 3);
     YS__MISSION2D__init(p, -1);

@@ -945,7 +945,7 @@ void menu__Widget__Widget_2(void*) asm("menu__Widget__Widget_2");
 void func_002c20f8(void*) asm("func_002c20f8");
 void func_002c2168(void*) asm("func_002c2168");
 extern char D_002be408[] asm("D_002be408");
-extern u32 D_003617fc asm("D_003617fc");
+extern u32 worldmap_libretto_current asm("worldmap_libretto_current");
 void worldmap__Libretto__ctor_2(u32* p, u32 a1) asm("worldmap__Libretto__ctor_2");
 void worldmap__Libretto__ctor_2(u32* p, u32 a1) {
     p[0] = a1;
@@ -953,7 +953,7 @@ void worldmap__Libretto__ctor_2(u32* p, u32 a1) {
     menu__Widget__Widget_2(p + 2);
     p[15] = 0;
     p[26] = 0;
-    D_003617fc = (u32)p;
+    worldmap_libretto_current = (u32)p;
     u32* q = p + 11;
     int i = 3;
     do { *q = 0; i--; q++; } while (i >= 0);
@@ -971,7 +971,7 @@ void menu__Widget__Widget_2(void*) asm("menu__Widget__Widget_2");
 void func_002c20f8(f32*) asm("func_002c20f8");
 void func_002c2168(f32*) asm("func_002c2168");
 extern const char D_002be408[] asm("D_002be408");
-extern void* D_003617fc asm("D_003617fc");
+extern void* worldmap_libretto_current asm("worldmap_libretto_current");
 struct U_002bd998 { u32 a; void* b; u8 p0[0x34]; u32 c; u8 p1[0x28]; u32 f; };
 void worldmap__Libretto__ctor(U_002bd998* t, u32 a1) asm("worldmap__Libretto__ctor");
 void worldmap__Libretto__ctor(U_002bd998* t, u32 a1) {
@@ -980,7 +980,7 @@ void worldmap__Libretto__ctor(U_002bd998* t, u32 a1) {
     menu__Widget__Widget_2((u8*)t + 8);
     t->c = 0;
     t->f = 0;
-    *(u32*)&D_003617fc = (u32)t;
+    *(u32*)&worldmap_libretto_current = (u32)t;
     u32* p = (u32*)((u8*)t + 44);
     for (int i = 3; i >= 0; i--) { *p = 0; p++; }
     *((u8*)t + 64) = 0;
@@ -999,7 +999,7 @@ void func_002be148(u8*) asm("func_002be148");
 void func_00170950(u32) asm("func_00170950");
 void YS__LIBRETTO__Free(u32) asm("YS__LIBRETTO__Free");
 void func_00170320(s32) asm("func_00170320");
-extern u32 D_003617fc asm("D_003617fc");
+extern u32 worldmap_libretto_current asm("worldmap_libretto_current");
 extern u8 D_003637e0[] asm("D_003637e0");
 void worldmap__Libretto__dtor_2(u8* p) asm("worldmap__Libretto__dtor_2");
 void worldmap__Libretto__dtor_2(u8* p) {
@@ -1013,7 +1013,7 @@ void worldmap__Libretto__dtor_2(u8* p) {
     if (*(u32*)(p + 104)) func_00170950(*(u32*)(p + 104));
     YS__LIBRETTO__Free(*(u32*)(p + 4));
     func_00170320(-200);
-    D_003617fc = 0;
+    worldmap_libretto_current = 0;
     *(u32*)(p + 8) = (u32)D_003637e0;
 }
 }  // namespace n002bda38
@@ -1026,7 +1026,7 @@ void func_00170950(u32) asm("func_00170950");
 void YS__LIBRETTO__Free(u32) asm("YS__LIBRETTO__Free");
 void func_00170320(s32) asm("func_00170320");
 union U003617fc { u32 v; u8 c; };
-extern U003617fc D_003617fc asm("D_003617fc");
+extern U003617fc worldmap_libretto_current asm("worldmap_libretto_current");
 extern u8 D_003637e0[] asm("D_003637e0");
 void worldmap__Libretto__dtor(u8* p) asm("worldmap__Libretto__dtor");
 void worldmap__Libretto__dtor(u8* p) {
@@ -1040,7 +1040,7 @@ void worldmap__Libretto__dtor(u8* p) {
     if (*(u32*)(p + 104)) func_00170950(*(u32*)(p + 104));
     YS__LIBRETTO__Free(*(u32*)(p + 4));
     func_00170320(-200);
-    D_003617fc.v = 0;
+    worldmap_libretto_current.v = 0;
     *(void**)(p + 8) = D_003637e0;
 }
 }  // namespace n002bdac8

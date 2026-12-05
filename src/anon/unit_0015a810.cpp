@@ -132,7 +132,7 @@ void dk__BILLBOARD_BASE__create(u8* p, u32 a, u32 b, f32 f) {
 namespace n0015aaf8 {
 typedef void (*VFn)(void*);
 s32 func_00197920(u8*) asm("func_00197920");
-extern f32 D_00349e14 asm("D_00349e14");
+extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 void dk__BILLBOARD_BASE__update(u8* p) asm("dk__BILLBOARD_BASE__update");
 void dk__BILLBOARD_BASE__update(u8* p) {
     if (func_00197920(p)) {
@@ -140,7 +140,7 @@ void dk__BILLBOARD_BASE__update(u8* p) {
         return;
     }
     if (*(f32*)(p + 28) <= 0.0f) ((VFn)(*(void***)p)[5])(p);
-    *(f32*)(p + 28) = *(f32*)(p + 28) - D_00349e14;
+    *(f32*)(p + 28) = *(f32*)(p + 28) - dk_vsync_frame_time;
 }
 }  // namespace n0015aaf8
 
@@ -153,7 +153,7 @@ extern "C" void func_0015ab70(u8* o) { YS__MESSAGEDRAW__Draw(2, *(u32*)(o + 24),
 // ---- 0x0015aba8 (src/anon/batch_w89.cpp)
 namespace n0015aba8 {
 void dk__Sprite__create(u8*, u32, u32, s32, u32, u32) asm("dk__Sprite__create");
-extern u8 D_0032bae0 asm("D_0032bae0");
+extern u8 area_current asm("area_current");
 void YI__IMAGE__Init(u8*) asm("YI__IMAGE__Init");
 void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 s32 func_00105c30(void) asm("func_00105c30");
@@ -167,7 +167,7 @@ void dk__BILLBOARD__DrawPlace(u8* o, u32 a1, u32 a2) {
     YI__IMAGE__Init(s);
     YI__IMAGE__InitLoadImage(s);  // obj_dispatch_bitfield64
     if (func_00105c30() == 1 || func_00105c30() == 8) skip = 1;
-    if (!(u8)skip) x = func_00241ed8(D_0032bae0) != 0;
+    if (!(u8)skip) x = func_00241ed8(area_current) != 0;
     dk__Sprite__create(o, 20000, a2, (s32)s, x, 0);
 }
 }  // namespace n0015aba8
@@ -178,11 +178,11 @@ typedef void (*VFn)(void*);
 s32 func_00197920(u8*) asm("func_00197920");
 s32 func_001ad938(void) asm("func_001ad938");
 struct Flags34f240 { u32 b0 : 1; };
-extern Flags34f240 D_0034f240 asm("D_0034f240");
+extern Flags34f240 ys_status_flags asm("ys_status_flags");
 void dk__Sprite__update(u8*) asm("dk__Sprite__update");
 void dk__BILLBOARD_PLACE__update(u8* p) asm("dk__BILLBOARD_PLACE__update");
 void dk__BILLBOARD_PLACE__update(u8* p) {
-    if (func_00197920(p) || func_001ad938() || (u8)D_0034f240.b0) {
+    if (func_00197920(p) || func_001ad938() || (u8)ys_status_flags.b0) {
         ((VFn)(*(void***)p)[5])(p);
         return;
     }
@@ -235,7 +235,7 @@ void dk__BILLBOARD__DrawDisableReason(u32 a0, u32 a1, f32 a2) {
 
 // ---- 0x0015ae00 (src/anon/batch_w233.cpp)
 namespace n0015ae00 {
-extern f32 D_00349e14 asm("D_00349e14");
+extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 s32 func_00197920(void*) asm("func_00197920");
 void func_00138c10(void*, s32) asm("func_00138c10");
 void dk__SpriteMessage__update(void*) asm("dk__SpriteMessage__update");
@@ -252,7 +252,7 @@ void dk__BILLBOARD_DISABLE_REASON__update(u8* a) {
         *(f32*)(a + 436) = 20000.0f;
         f = *(f32*)(a + 436);
     }
-    if (f != 20000.0f) *(f32*)(a + 436) = f - D_00349e14;
+    if (f != 20000.0f) *(f32*)(a + 436) = f - dk_vsync_frame_time;
     dk__SpriteMessage__update(a);
 }
 }  // namespace n0015ae00

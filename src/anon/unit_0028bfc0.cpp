@@ -179,7 +179,7 @@ extern void* D_0035f3c4 asm("D_0035f3c4");
 extern void* D_0035f3c8 asm("D_0035f3c8");
 extern s32 D_0035f3cc asm("D_0035f3cc");
 extern s32 D_0035f3d0 asm("D_0035f3d0");
-extern u8 D_00347e60[] asm("D_00347e60");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 D_0035f3e0[] asm("D_0035f3e0");
 void* func_001063c0(u32, s32) asm("func_001063c0");
 void func_00239700(void*) asm("func_00239700");
@@ -200,7 +200,7 @@ struct W252Pool {
     inline W252Pool() __attribute__((always_inline));
     void* operator new(unsigned int sz, s32 h) { return func_001063c0(sz, h); }
 };
-inline W252Base::W252Base() { c = 0; vt = D_00347e60; }
+inline W252Base::W252Base() { c = 0; vt = dk_sprite_vtable; }
 inline W252Item::W252Item() { f = 0; vt = D_0035f3e0; }
 inline W252Pool::W252Pool() { for (s32 i = 0; i < 32; i++) ids[i] = i; count = 32; }
 /*TARGET 0028c3f0*/

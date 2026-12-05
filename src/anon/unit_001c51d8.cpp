@@ -39,7 +39,7 @@ extern s32 D_00351cc0;
 extern s32 D_00351670;
 extern s32 D_00351674;
 extern Slot1c51d8 D_00351680[];
-extern u32 D_003638d0;
+extern u32 rand_state;
 extern u8 D_01d497c0[];
 extern u8 D_01d497d0[];
 extern u8 D_01d497e0[];
@@ -76,8 +76,8 @@ Grp1c51d8* YS__CROWD_M_EX760__Create(void* area, V1c51d8* pos)
     s32 k;
     for (s32 i = 0; i < 3; i++) {
         do {
-            D_003638d0 *= 0x10dcd;
-            u64 s64 = D_003638d0;
+            rand_state *= 0x10dcd;
+            u64 s64 = rand_state;
             k = (s32)(s64 / 0x8888889);
         } while (ub->test(k));
         ub->set(k);
@@ -92,8 +92,8 @@ Grp1c51d8* YS__CROWD_M_EX760__Create(void* area, V1c51d8* pos)
             if (ub->test(k)) {
                 f32 lo = 50.0f;
                 u32 mul = 0x10dcd;
-                D_003638d0 *= mul;
-                f32 r = (f32)D_003638d0;
+                rand_state *= mul;
+                f32 r = (f32)rand_state;
                 f32 inv = 2.3283064e-10f;
                 f32 spread = 150.0f;
                 f32 base = 115.2f;

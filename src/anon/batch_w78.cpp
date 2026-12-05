@@ -56,7 +56,7 @@ void func_002ba390(void);
 extern u8* D_0034880c;
 extern f32 D_004f3588;
 extern u32 D_0032b984;
-extern u8 D_0032bae0[];
+extern u8 area_current[];
 
 // Reads a CIE's augmentation data and returns its FDE pointer encoding.
 s32 get_cie_encoding(u8* cie);  // 0x001009a0: definition moved into src/libgcc/unwind-dw2-fde.c
@@ -163,7 +163,7 @@ u8* func_00199938(W78Ent64*, void*);
 void YS__FADE__start(u8*, f32, f32, f32);
 void YS__UNIT_GROUP__appear_npc(u8* o);  // 0x0019b500: definition moved into src/anon/unit_00199688.cpp
 
-extern u8 D_0032bae0[];
+extern u8 area_current[];
 void YS__STDOBJ___OVR_initialize(u8*);
 u32 func_0016c008(u8*, s32);
 u8* YS__TREASURE__TABLE__Get(u8, u8, u32);
@@ -199,8 +199,8 @@ void YS__SACRIFICE__start_for_friends(f32);
 void YS__SUMMON__Start(void);
 void YS__BATTLE_REPORT__IncrementSummonCount(u8);
 extern u8 D_00351eb8;
-extern u8 D_0032bb30[];
-extern s32 D_01d49968;
+extern u8 save_data[];
+extern s32 summon_mode;
 extern u32 D_00351214;
 extern u8* D_00351e08;
 // 0x1c8300: moved to src/yasui/libys/summon.cpp
@@ -223,23 +223,23 @@ s32 YS__MISSION__IsNoExp(void);
 u8* YS__FORM_LEVEL__GetSummonTable(void);
 void func_001d7000(u8, u8*);
 void YS__LEVELUP__ShowEffectDrive(u32);
-extern u8 D_0032e020[];
-extern u32 D_0034e948;
+extern u8 saveram_battle[];
+extern u32 ys_player;
 void YS__SUMMON_LEVEL__add_exp(s32 n);  // 0x001d6f28: definition moved into src/anon/unit_001d68e0.cpp
 
 void printf(const char*, ...);  // device_vprintf_va
 u8* ppp_counted_list_items(void*);  // ptr_add4
 s32* ppp_counted_list_skip(u8*, s32);
 void ppp_tex_load_image(u32, s32);
-extern char D_0036e978[];
+extern char str_ryj_assertion_failed[];
 extern char D_0036ed60[];
-extern char D_0036e998[];
-extern char D_0036e9d0[];
+extern char str_assert_file_line[];
+extern char str_part_mng_c[];
 extern char D_0036ec40[];
 // "RyjAssertion failed: %s\n" / "   File %s, Line %u\n" (partMng.c), then break.
 static inline void w78_assert(const char* e, const char* f, s32 l) {
-    printf(D_0036e978, e);  // device_vprintf_va
-    printf(D_0036e998, f, l);  // device_vprintf_va
+    printf(str_ryj_assertion_failed, e);  // device_vprintf_va
+    printf(str_assert_file_line, f, l);  // device_vprintf_va
     asm volatile("break");
 }
 }
@@ -257,12 +257,12 @@ struct W78Prm {
     u32 x28;
     u8 pad[16];
 };
-extern u8* D_01d9e6e4;
-extern u8* D_01d9e6e8;
+extern u8* ppp_data_header;
+extern u8* ppp_cur_pobj;
 extern u32 D_01d9eaa4;
 u32 func_0021d048(u8*, W78Prm*, u32);
 
-extern u8* volatile D_01d9e6e8v asm("D_01d9e6e8");
+extern u8* volatile D_01d9e6e8v asm("ppp_cur_pobj");
 void ppp_rot_matrix_xzy(u8*, u8*);
 static inline void w78_scale(u8* v, u32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(v), "r"(s) : "memory");
@@ -273,7 +273,7 @@ void sceVu0MulMatrix(W78Vec*, void*, W78Vec*);
 void sceVu0ScaleVector(u8*, u8*, f32);  // vec_scale_by_f12
 void sceVu0ApplyMatrix(u8*, W78Vec*, u8*);
 extern u8 D_01d9e730[];
-extern u8 D_01d9e8c0[];
+extern u8 ppp_proj_matrix[];
 void pppRyjDrawDrawMatrixWorldFront(u8* o, u32 a1, u8* a2);  // 0x00200700: definition moved into src/anon/unit_00200578.cpp
 
 void event_free_heap_buffers(void);
@@ -295,10 +295,10 @@ struct W78Alloc;
 typedef u8* (*W78AllocFn)(W78Alloc*, s32, s32);
 struct W78Alloc { W78AllocFn* vt; };
 struct W78Item { void* vt; u8 p4[8]; u8 m1[12]; u8 m2[384]; };
-extern u8* D_00347f80;
+extern u8* dk_obj2d_heap;
 extern u8 D_0035e028[];
-extern u8 D_00347f98[];
-extern u8 D_00347e60[];
+extern u8 dk_obj2d_vtable[];
+extern u8 dk_sprite_vtable[];
 void func_0031a838(u8*);
 void func_00239700(u8*);
 void sa__MUSICAL_GAUGE4__create(u8*);
@@ -334,7 +334,7 @@ void Tz__McSys__dtor(void*);
 extern void* D_0035ec88;
 extern void* D_0035ec8c;
 extern void* D_0035ec90;
-extern void* D_0035ec94;
+extern void* m_card_info;
 extern void* D_0035ec98;
 extern u32 D_0035ec9c;
 extern void* D_0035eca0;
@@ -361,8 +361,8 @@ void func_0028bdb8(u32);
 s32 func_0028acc8(u32);
 s32 func_0028acb8(u32);
 void func_0028aa40(u32);
-extern u32 D_0035f04c;
-extern u32 D_0035f01c;
+extern u32 camp_menu_scroll_bar;
+extern u32 camp_menu_list_sel;
 struct W78E6 { s16 a, b, c; };
 extern W78E6 D_00373e30[];
 }
@@ -389,13 +389,13 @@ void Tz__JmNewInfo__SetPuzzleInfoFlg(s32);
 void Tz__JmNewInfo__SetTreasureFlg(s32);
 void Tz__JmNewInfo__SetNaviFlg(s32);
 void Tz__JmTreasure__UpdateList(void);
-extern u8* D_0035f5e4;
+extern u8* jm_treasure_work;
 struct W78Slot8 { u8 a, b, on, done; u8 pad[4]; };
 struct W78Tbl { u8 pad[4096]; W78Slot8 e[1]; };
 void Tz__JmTreasure__UpdateNewMark(void);  // 0x002a3aa8: definition moved into src/anon/unit_002a3648.cpp
 
 u8* func_002a9d68(s32);
-extern u8* D_0035f610;
+extern u8* jm_new_info_flags;
 static inline u32 w78_bit(u32* bits, u32 i) { return bits[i >> 5] & (1 << (i & 31)); }
 
 u8* YS__TREASURE__TABLE__Each(u8*);
@@ -425,12 +425,12 @@ u8* func_00294000(s32);
 s32 func_002943e8(u8*);
 extern s32 D_0035f628;
 extern s32 D_0035f62c;
-extern u8* D_0035f620;
+extern u8* jm_complete_flags;
 
 u8* Tz__JmPuzzle__GetImageInfo(s32);  // list_entry_by_index_checked
 u8* w78_9d68(void) asm("func_002a9d68");
 s32 jmpuzzle_grid_index(s16, s16);
-extern u8* D_0035f638;
+extern u8* jm_puzzle_work;
 s32 Tz__JmPuzzle__GameSelCheck(u32 mask);  // 0x002b3c38: definition moved into src/anon/unit_002b3ac8.cpp
 
 u32 se_bank_data_get_id(u32);
@@ -459,7 +459,7 @@ struct W78VecC2 {
 } __attribute__((aligned(16)));
 W78VecC2* Ti__MGOarashi__to_screen_ratio_pos(W78VecC2* out, u8* cam, W78VecC2* pos);  // 0x002d1d30: definition moved into src/anon/unit_002cf260.cpp
 
-extern u32 D_00361f60;
+extern u32 ti_mini_game_current;
 extern u8 D_00362380;
 extern u8 D_00362388;
 void func_0017f540(u8*, s32, f32, f32);

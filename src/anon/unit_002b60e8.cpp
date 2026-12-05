@@ -166,18 +166,18 @@ s32 func_002892f8(u32) asm("func_002892f8");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 void select_clear_items(u32) asm("select_clear_items");
 // 0x00249098: definition moved into src/anon/unit_00247ff0.cpp
-extern u32 D_0035f64c asm("D_0035f64c");
-extern u32 D_0035f650 asm("D_0035f650");
+extern u32 cm_sl_list_sel asm("cm_sl_list_sel");
+extern u32 cm_sl_confirm_sel asm("cm_sl_confirm_sel");
 /*TARGET 002b6418*/
 void Tz__CmSLBase__DeleteSelectorItem(void) asm("Tz__CmSLBase__DeleteSelectorItem");
 void Tz__CmSLBase__DeleteSelectorItem(void) {
-    if (D_0035f64c) {
-        s32 s = func_002892f8(D_0035f64c);
-        if (!func_0028acc8(D_0035f64c) && s) select_clear_items(D_0035f64c);
+    if (cm_sl_list_sel) {
+        s32 s = func_002892f8(cm_sl_list_sel);
+        if (!func_0028acc8(cm_sl_list_sel) && s) select_clear_items(cm_sl_list_sel);
     }
-    if (D_0035f650) {
-        s32 s = func_002892f8(D_0035f650);
-        if (!func_0028acc8(D_0035f650) && s) select_clear_items(D_0035f650);
+    if (cm_sl_confirm_sel) {
+        s32 s = func_002892f8(cm_sl_confirm_sel);
+        if (!func_0028acc8(cm_sl_confirm_sel) && s) select_clear_items(cm_sl_confirm_sel);
     }
 }
 }  // namespace n002b6418
@@ -186,9 +186,9 @@ void Tz__CmSLBase__DeleteSelectorItem(void) {
 namespace n002b64c8 {
 /*TARGET 002b64c8*/
 u32 SyntheData_GetMixDataFname() asm("_ZN2Tz10SyntheData15GetMixDataFnameEv");
-extern u32 D_0035f6d8 asm("D_0035f6d8");
+extern u32 synthe_data_mix_data_fname asm("synthe_data_mix_data_fname");
 u32 SyntheData_GetMixDataFname() {
-    return D_0035f6d8;
+    return synthe_data_mix_data_fname;
 }
 }  // namespace n002b64c8
 
@@ -198,7 +198,7 @@ void func_00290940(void*) asm("func_00290940");
 void func_00253b30(u32, u32) asm("func_00253b30");
 void Tz__MenuFile__alloc(u32, u32, u32) asm("Tz__MenuFile__alloc");
 extern void* D_0035f6dc asm("D_0035f6dc");
-extern u8* D_0035f6d8 asm("D_0035f6d8");
+extern u8* synthe_data_mix_data_fname asm("synthe_data_mix_data_fname");
 /*TARGET 002b64d8*/
 void SyntheData_LeadData(void* a0) asm("_ZN2Tz10SyntheData8LeadDataEPNS_8MenuFileE");
 void SyntheData_LeadData(void* a0) {
@@ -210,7 +210,7 @@ void SyntheData_LeadData(void* a0) {
     }
 
     func_00290940(s0);
-    func_00253b30((u32)buf, (u32)D_0035f6d8);
+    func_00253b30((u32)buf, (u32)synthe_data_mix_data_fname);
     Tz__MenuFile__alloc((u32)s0, (u32)buf, 45);
 }
 }  // namespace n002b64d8

@@ -15,8 +15,8 @@ extern u32 D_01d49320_w asm("D_01d49320");  // same, as a word
 #define MISSION_W ((YsMission*)D_01d49320_w)  // stores go through (u32*) so the word is reloaded after each
 extern u8* D_01d49324;
 extern YsMission D_01d48de8;    // the mission object
-extern YsPartyObj* D_0034e948;
-extern u32 D_0034f240;
+extern YsPartyObj* ys_player;
+extern u32 ys_status_flags;
 extern u8 D_00351ec8;
 u32 YS__MISSION__MISSION(YsMission*, s32, const char*);
 void YS__MISSION__activate(YsMission*);
@@ -136,7 +136,7 @@ s32 YS__MISSION__CodeParser(C1bb2c8* c, YsMission* x) {
         x->field_530 = c->a.f;
         break;
     case 12: {
-        YsPartyObj* o = D_0034e948;
+        YsPartyObj* o = ys_player;
         func_0019ba60_x8501(o);
         if (o->sheet[431] == 1) YS__SHEET__add_drive(o->sheet, c->a.i);
         break;
@@ -275,7 +275,7 @@ void YS__MISSION__PostEnd(void) {
     *(u32*)&MISSION_W->flags |= 4;
     *(u32*)&MISSION_W->flags |= 0x10;
     dk__Timer__end();
-    D_0034f240 |= 2;
+    ys_status_flags |= 2;
     func_001d6c58();
     func_001c11a8(8);
     YS__SELECTOR__SetPauseMode(5);  // copy_record_block_to_table
@@ -287,7 +287,7 @@ void func_001bb8f0() {
     g->flags &= 0xffffffef;
     YS__STATUS__ResetMode();
 
-    D_0034f240 &= 0xfffffffd;
+    ys_status_flags &= 0xfffffffd;
     func_001d6c88();
     func_001bbac0();
     func_002bc798();

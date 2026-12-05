@@ -154,9 +154,9 @@ void func_00239700(void *) asm("func_00239700");
 void func_002907c0(void *, s32, s32) asm("_ZN2Tz8MenuFileC1EP9ALLOCATORi");
 void memset(void *, s32, s32) asm("_Z6memsetjjjj");
 void func_0031a838(void *) asm("_Z10ErrorRaisePv");
-extern short D_00347e40[] asm("D_00347e40");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern unsigned short D_00347f98[] asm("D_00347f98");
+extern short dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern unsigned short dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 *D_0035f2b0 asm("D_0035f2b0");
 extern u8 *D_0035f2b4 asm("D_0035f2b4");
 extern u8 *D_0035f2b8 asm("D_0035f2b8");
@@ -172,23 +172,23 @@ void Tz__CmTutorial__Init(void)
   u8 *b = func_001063c0(0x20, func_00103570());
   D_0035f2b4 = b;
   memset(b, 0, 0x20);
-  u32 v60 = (u32) D_00347e60;
+  u32 v60 = (u32) dk_sprite_vtable;
   u8 *p = func_001063c0(0x840, func_00103570());
   func_002361a0(p);
-  u32 v98 = (u32) D_00347f98;
+  u32 v98 = (u32) dk_obj2d_vtable;
   u8 *q = p + 0x1a0;
   *((u32 *) (p + 0x1a0)) = v60;
   *((u32 *) (p + 0x1ac)) = 0;
   func_00239700(p + 0x1b8);
   *((u32 *) (q + 0x198)) = 0;
-  *((u32 *) (p + 0x1a0)) = (u32) D_00347e40;
+  *((u32 *) (p + 0x1a0)) = (u32) dk_sprite_message_vtable;
   u8 *r = p + 0x354;
   *((u32 *) (p + 0x354)) = v98;
   func_0031a838(p + 0x360);
   *((u32 *) (p + 0x354)) = v60;
   func_00239700(p + 0x36c);
   *((u32 *) (r + 0x198)) = 0;
-  *((u32 *) (p + 0x354)) = (u32) D_00347e40;
+  *((u32 *) (p + 0x354)) = (u32) dk_sprite_message_vtable;
   *((u32 *) (p + 0x508)) = v98;
   func_0031a838(p + 0x514);
   *((u32 *) (p + 0x508)) = v60;
@@ -209,7 +209,7 @@ void dk__Sprite__dtor(u8*) asm("dk__Sprite__dtor");
 void dk__Sprite__dtor_2(u8*) asm("dk__Sprite__dtor_2");
 void dk__Obj2D__dtor_base(u8*) asm("dk__Obj2D__dtor_base");
 void func_002361d0(u8*) asm("func_002361d0");
-extern u8 D_00347e60[] asm("D_00347e60");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8* D_0035f2b0 asm("D_0035f2b0");
 extern u8* D_0035f2b4 asm("D_0035f2b4");
 extern u8* D_0035f2b8 asm("D_0035f2b8");
@@ -231,7 +231,7 @@ void func_002830b8(void) {
         dk__Sprite__dtor(s + 1696);
         dk__Sprite__dtor(s + 1288);
         dk__Sprite__dtor_2(s + 852);
-        *(u32*)sub = (u32)D_00347e60;
+        *(u32*)sub = (u32)dk_sprite_vtable;
         func_00239870(s + 440);
         dk__Obj2D__dtor_base(sub);
         func_002361d0(s);
@@ -378,7 +378,7 @@ extern u8* D_0035f2b8 asm("D_0035f2b8");
 extern s8* D_0035f2b4 asm("D_0035f2b4");
 extern s32 D_0035ef68 asm("D_0035ef68");
 extern s32 D_0035ef64 asm("D_0035ef64");
-extern s32 D_0035f03c asm("D_0035f03c");
+extern s32 camp_menu_lay asm("camp_menu_lay");
 extern char D_00374250[] asm("D_00374250");
 extern Ent283 D_003742c8[] asm("D_003742c8");
 extern u16 D_00374318[] asm("D_00374318");
@@ -386,7 +386,7 @@ extern u16 D_00374318[] asm("D_00374318");
 void Tz__CmTutorial__CreateList(void) asm("Tz__CmTutorial__CreateList");
 void Tz__CmTutorial__CreateList(void) {
     if (!u_call4_00139d78_283(D_0035f2b8 + 852)) {
-        func_0028d980(D_0035f2b8 + 852, 30022, D_0035ef68, D_0035ef64, D_0035f03c, 18, 19, -1, 0);
+        func_0028d980(D_0035f2b8 + 852, 30022, D_0035ef68, D_0035ef64, camp_menu_lay, 18, 19, -1, 0);
         *(s8**)(D_0035f2b8 + 1260) = D_0035f2b4 + 15;
         getXY_283(D_0035f2b8 + 852);
         resetA_283(D_0035f2b8 + 852);
@@ -396,7 +396,7 @@ void Tz__CmTutorial__CreateList(void) {
     s += msgcopy_283(u_tail4_00192048_283(0xcbd8), s);
     YS__MESSAGE__Sprintf(s, D_00374250, D_0035f2b4[14] + 1, D_0035f2b4[13]);
     if (!u_call4_00139d78_283(D_0035f2b8 + 416)) {
-        func_0028d980(D_0035f2b8 + 416, 30022, D_0035ef68, D_0035ef64, D_0035f03c, 15, 16, -1, 0);
+        func_0028d980(D_0035f2b8 + 416, 30022, D_0035ef68, D_0035ef64, camp_menu_lay, 15, 16, -1, 0);
         getXY_283(D_0035f2b8 + 416);
         resetA_283(D_0035f2b8 + 416);
         *(s32*)(D_0035f2b8 + 848) = 2;
@@ -424,7 +424,7 @@ namespace n002835d8 {
 s32 func_00139d78(void*) asm("func_00139d78");
 void func_00139510(void*) asm("func_00139510");
 void Tz__CmTutorial__LeaveList(s32) asm("Tz__CmTutorial__LeaveList");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 extern u8* D_0035f2b8 asm("D_0035f2b8");
 /*TARGET 002835d8*/
 void cmtutorial_leave_list(void) asm("cmtutorial_leave_list");
@@ -499,7 +499,7 @@ struct Ent283790 { u8 pad[6]; u8 g; u8 pad7; };
 struct St283790 { u8 pad[4]; s8 list[9]; s8 n; s8 cur; };
 extern u8* D_0035f2b8 asm("D_0035f2b8");
 extern St283790* D_0035f2b4 asm("D_0035f2b4");
-extern u32 D_0035f03c asm("D_0035f03c");
+extern u32 camp_menu_lay asm("camp_menu_lay");
 extern Ent283790 D_003742c8[] asm("D_003742c8");
 s32 func_00139d78(void*) asm("func_00139d78");
 static inline void SetFlag283790(u8* p) { ((Sub283790*)p)->flags |= 8; }
@@ -513,7 +513,7 @@ void Tz__CmTutorial__CreateGra(void)
     s32 same = 0;
     u8* b;
     if (!func_00139d78(D_0035f2b8 + 1288)) {
-        u32 v = func_0023c4b8(func_0023f1b0(D_0035f03c), 0);
+        u32 v = func_0023c4b8(func_0023f1b0(camp_menu_lay), 0);
         b = D_0035f2b8;
         Obj283790* o = (Obj283790*)(b + 1288);
         dk__Sprite__create(o, 30022, v, b, 1, 0);
@@ -524,7 +524,7 @@ void Tz__CmTutorial__CreateGra(void)
     St283790* s = D_0035f2b4;
     if (s->cur + 1 < s->n) same = D_003742c8[s->list[s->cur]].g == D_003742c8[s->list[s->cur + 1]].g;
     if (!func_00139d78(D_0035f2b8 + 1696) && same) {
-        u32 v = func_0023c4b8(func_0023f1b0(D_0035f03c), 0);
+        u32 v = func_0023c4b8(func_0023f1b0(camp_menu_lay), 0);
         b = D_0035f2b8;
         Obj283790* o = (Obj283790*)(b + 1696);
         dk__Sprite__create(o, 30022, v, b, 4, 0);

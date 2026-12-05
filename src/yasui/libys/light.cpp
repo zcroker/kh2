@@ -14,15 +14,15 @@ struct LightColor {
     }
 };
 
-f32 D_0034a998 = 0.0f;   // fade-out rate
-f32 D_0034a99c = 0.0f;   // fade-in rate
+f32 dk_light_fadeout = 0.0f;   // fade-out rate
+f32 dk_light_fadein = 0.0f;   // fade-in rate
 LightColor D_0034a9a0;   // light colour
 
 namespace YS {
 
-void LIGHT::fadeout(f32 value) { D_0034a998 = value; }
+void LIGHT::fadeout(f32 value) { dk_light_fadeout = value; }
 
-void LIGHT::fadein(f32 value) { D_0034a99c = value; }
+void LIGHT::fadein(f32 value) { dk_light_fadein = value; }
 
 }  // namespace YS
 

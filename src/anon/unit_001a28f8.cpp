@@ -13,10 +13,10 @@ static inline f32 vu_len(void* v) {
                  : "=f"(r) : "r"(v) : "$8", "memory");
     return r;
 }
-extern u8* D_00352130 asm("D_00352130");
+extern u8* ys_pref_player asm("ys_pref_player");
 void func_001a28b8(u32, u8* o) asm("func_001a28b8");
 void func_001a28b8(u32, u8* o) {
-    *(f32*)(o + 244) = vu_len(o + 32) * *(f32*)(D_00352130 + 64);
+    *(f32*)(o + 244) = vu_len(o + 32) * *(f32*)(ys_pref_player + 64);
     *(f32*)(o + 248) = 0.0f;
 }
 }  // namespace jm1
@@ -42,7 +42,7 @@ static inline f32 vu_len(void* v) {
                  : "=f"(r) : "r"(v) : "$8", "memory");
     return r;
 }
-extern u8* D_00352130 asm("D_00352130");
+extern u8* ys_pref_player asm("ys_pref_player");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
 u32 YS__ACTION_BLOW__GetLandMotion(u8*) asm("YS__ACTION_BLOW__GetLandMotion");
@@ -50,7 +50,7 @@ void YS__ACTION_FLYBLOW__Break(u8*) asm("YS__ACTION_FLYBLOW__Break");
 void YS__ACTION_FLYBLOW__control(u32, u8* o) asm("YS__ACTION_FLYBLOW__control");
 void YS__ACTION_FLYBLOW__control(u32, u8* o) {
     u8* v = o + 32;
-    vu_scale(v, *(f32*)(D_00352130 + 60));
+    vu_scale(v, *(f32*)(ys_pref_player + 60));
     if (vu_len(v) < *(f32*)(o + 244)) {
         f32 z = 0.0f;
         YS__MOTION__start_2(o + 320, YS__ACTION_BLOW__GetLandMotion(o), z, z);
@@ -67,11 +67,11 @@ static inline void vu_scale_to(V4* d, const void* s, f32 k) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
                  : : "r"(d), "r"(s), "f"(k) : "$8", "memory");
 }
-extern f32 D_00349e10 asm("D_00349e10");  // frame time
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");  // frame time
 V4 func_001a29f0(u32, u8* o) asm("func_001a29f0");
 V4 func_001a29f0(u32, u8* o) {
     V4 r;
-    vu_scale_to(&r, o + 32, D_00349e10);
+    vu_scale_to(&r, o + 32, dk_vsync_func_frame_time);
     return r;
 }
 }  // namespace j3

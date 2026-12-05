@@ -16,7 +16,7 @@ typedef struct {
     void (*free)(struct Alloc*, void*);
 } AllocVt;
 typedef struct Alloc { AllocVt* vt; } Alloc;
-extern NodeList D_00352ae0;
+extern NodeList ryj_effect_list;
 extern Alloc* D_01d5bb00;
 u8* kn__getCamera(s32);
 f32* ryj__EFFECT__get_data(Node*);
@@ -26,7 +26,7 @@ s32 pppIsDrawFirst(s32);
 s32 pppIsDrawLast(s32);
 void ryj__qsort_effect(Node**, f32*, s32, s32);
 
-static inline Node* nextNode(Node* n) { if (!n) return D_00352ae0.head; return n->next; }
+static inline Node* nextNode(Node* n) { if (!n) return ryj_effect_list.head; return n->next; }
 
 /* Depth-sort the effect node list: compute a key per node, sort, relink. */
 void ryj__EFFECT__SortEffect(void)
@@ -70,18 +70,18 @@ void ryj__EFFECT__SortEffect(void)
         }
     }
     ryj__qsort_effect(nodes, keys, 0, D_00352ae8 - 1);
-    D_00352ae0.head = 0;
-    D_00352ae0.tail = 0;
+    ryj_effect_list.head = 0;
+    ryj_effect_list.tail = 0;
     for (i = 0; i < D_00352ae8; i++) {
         Node* p = nodes[i];
-        if (D_00352ae0.tail == 0) {
-            D_00352ae0.tail = p;
-            D_00352ae0.head = p;
+        if (ryj_effect_list.tail == 0) {
+            ryj_effect_list.tail = p;
+            ryj_effect_list.head = p;
             p->next = 0;
         } else {
-            D_00352ae0.tail->next = p;
+            ryj_effect_list.tail->next = p;
             p->next = 0;
-            D_00352ae0.tail = p;
+            ryj_effect_list.tail = p;
         }
     }
     D_01d5bb00->vt->free(D_01d5bb00, nodes);

@@ -7,7 +7,7 @@ namespace g00103100 {
 extern "C" {
 extern s32 D_003a6a50 asm("D_003a6a50");
 extern u8 D_0032ba30 asm("D_0032ba30");
-extern void* D_0032ba14 asm("D_0032ba14");
+extern void* menu_allocator asm("menu_allocator");
 struct MODE { u32 f0; u32 task; };
 extern MODE D_0032b9e8 asm("D_0032b9e8");
 void pad_unlock_all(void) asm("pad_unlock_all");
@@ -29,7 +29,7 @@ void func_00103100(void)
     if (D_0032ba30 == 0) {
         func_00103748();
     }
-    if (D_0032ba14 == 0) {
+    if (menu_allocator == 0) {
         MENU__CreateAllocator(0, 0);
     }
     D_0032b9e8.task = func_001031b0();

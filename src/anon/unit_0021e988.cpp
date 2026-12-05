@@ -62,14 +62,14 @@ u32 ppp_spr_buffer_flip(u32 a0, u32 a1, u32 a2, u32 a3) {  // select_vif_regs
 // 0021e9d0 (was src/anon/batch_w64.cpp)
 namespace n0021e9d0 {
 // ---------------------------------------------------------------------------
-extern f32 D_00359a20[] asm("D_00359a20");
+extern f32 ppp_sin_table[] asm("ppp_sin_table");
 /*TARGET 0021e9d0*/
 // Rotation matrix about X from a 16-bit angle (sine table lookup).
 void ppp_rot_matrix_x(f32* m, u32 a) asm("ppp_rot_matrix_x");
 // Rotation matrix about X from a 16-bit angle (sine table lookup).
 void ppp_rot_matrix_x(f32* m, u32 a) {  // table_float_pair_lookup_c
-    f32 s = D_00359a20[(a >> 4) & 0xfff];
-    f32 c = D_00359a20[((a + 0x4000) >> 4) & 0xfff];
+    f32 s = ppp_sin_table[(a >> 4) & 0xfff];
+    f32 c = ppp_sin_table[((a + 0x4000) >> 4) & 0xfff];
     m[0] = 1.0f; m[4] = 0; m[8] = 0; m[12] = 0;
     m[1] = 0; m[5] = c; m[9] = -s; m[13] = 0;
     m[2] = 0; m[6] = s; m[10] = c; m[14] = 0;
@@ -82,12 +82,12 @@ namespace n0021ea50 {
 // 0x001d7cd0: definition moved into src/anon/unit_001d7458.cpp
 
 // Y-axis rotation matrix from the sine table (angle in 1/65536 turns).
-extern f32 D_00359a20[] asm("D_00359a20");
+extern f32 ppp_sin_table[] asm("ppp_sin_table");
 /*TARGET 0021ea50*/
 void ppp_rot_matrix_y(f32* m, u32 a) asm("ppp_rot_matrix_y");
 void ppp_rot_matrix_y(f32* m, u32 a) {  // table_float_pair_lookup_b
-    f32 s = D_00359a20[(a >> 4) & 0xfff];
-    f32 c = D_00359a20[((a + 0x4000) >> 4) & 0xfff];
+    f32 s = ppp_sin_table[(a >> 4) & 0xfff];
+    f32 c = ppp_sin_table[((a + 0x4000) >> 4) & 0xfff];
     m[0] = c; m[4] = 0; m[8] = s; m[12] = 0;
     m[1] = 0; m[5] = 1.0f; m[9] = 0; m[13] = 0;
     m[2] = -s; m[6] = 0; m[10] = c; m[14] = 0;
@@ -97,14 +97,14 @@ void ppp_rot_matrix_y(f32* m, u32 a) {  // table_float_pair_lookup_b
 
 // 0021ead0 (was src/anon/batch_w50.cpp)
 namespace n0021ead0 {
-extern f32 D_00359a20[] asm("D_00359a20");
+extern f32 ppp_sin_table[] asm("ppp_sin_table");
 /*TARGET 0021ead0*/
 // Rotation about Z from a 16-bit angle (4096-entry sine table).
 void ppp_rot_matrix_z(f32* m, u32 ang) asm("ppp_rot_matrix_z");
 // Rotation about Z from a 16-bit angle (4096-entry sine table).
 void ppp_rot_matrix_z(f32* m, u32 ang) {  // table_float_pair_lookup
-    f32 s = D_00359a20[(ang >> 4) & 0xfff];
-    f32 c = D_00359a20[((ang + 0x4000) >> 4) & 0xfff];
+    f32 s = ppp_sin_table[(ang >> 4) & 0xfff];
+    f32 c = ppp_sin_table[((ang + 0x4000) >> 4) & 0xfff];
     m[0] = c; m[4] = -s; m[8] = 0; m[12] = 0;
     m[1] = s; m[5] = c; m[9] = 0; m[13] = 0;
     m[2] = 0; m[6] = 0; m[10] = 1.0f; m[14] = 0;
@@ -213,17 +213,17 @@ struct E24 { u8 pad[0x14]; s32 base; u8 p2[0x24-0x18]; };
 struct G8 { s16 a; s16 n; u16* list; };
 struct DA { u8 pad[0x10]; E24* e; u8 p1[4]; G8* g; };
 struct DB { u8 pad[0x90]; s32 base; };
-extern DA* D_01d9e6e4 asm("D_01d9e6e4");
-extern DB* D_01d9e6e8 asm("D_01d9e6e8");
+extern DA* ppp_data_header asm("ppp_data_header");
+extern DB* ppp_cur_pobj asm("ppp_cur_pobj");
 s32 KeVu0RndI() asm("KeVu0RndI");
 typedef void (*CB)(s32, s32, s32);
 /*TARGET 0021ee48*/
 void KeBornRnd2(s32 a0, s32 a1, CB cb, u16* pidx, s16 gi, u8 rnd, u8 cnt) asm("KeBornRnd2");
 void KeBornRnd2(s32 a0, s32 a1, CB cb, u16* pidx, s16 gi, u8 rnd, u8 cnt) {
-    G8* g = &D_01d9e6e4->g[gi];
-    s32 base = D_01d9e6e8->base;
+    G8* g = &ppp_data_header->g[gi];
+    s32 base = ppp_cur_pobj->base;
     s32 i;
-    if (base == 0) base = D_01d9e6e4->e[g->a].base;
+    if (base == 0) base = ppp_data_header->e[g->a].base;
     if (rnd) i = KeVu0RndI() % g->n;
     else i = *pidx;
     while (cnt != 0) {
@@ -312,8 +312,8 @@ namespace n0021f0d8 {
 typedef unsigned int u128 __attribute__((mode(TI)));
 typedef KeLnsObj ObjF0d8;
 typedef struct { ObjF0d8* obj; f32* pos; f32 (*mat)[4]; } ArgF0d8;
-extern f32 D_01d9e840[4][4] asm("D_01d9e840");
-extern f32 D_01d9e8c0[4][4] asm("D_01d9e8c0");
+extern f32 ppp_view_matrix[4][4] asm("ppp_view_matrix");
+extern f32 ppp_proj_matrix[4][4] asm("ppp_proj_matrix");
 void sceVu0CopyMatrix(f32 (*)[4], f32 (*)[4]) asm("sceVu0CopyMatrix");
 void sceVu0ApplyMatrix(f32*, f32 (*)[4], f32*) asm("sceVu0ApplyMatrix");
 void sceVu0ScaleVector(f32*, f32*, f32) asm("sceVu0ScaleVector");
@@ -353,15 +353,15 @@ void KeLnsLp_Update(ArgF0d8* a)
         va[3] = k;
         vb[3] = k;
         sceVu0UnitMatrix(m);
-        m[3][0] = D_01d9e840[3][0] + o->ofs[0];
-        m[3][1] = D_01d9e840[3][1] + o->ofs[1];
-        m[3][2] = D_01d9e840[3][2] + o->ofs[2];
-        sceVu0MulMatrix(m, D_01d9e8c0, m);
+        m[3][0] = ppp_view_matrix[3][0] + o->ofs[0];
+        m[3][1] = ppp_view_matrix[3][1] + o->ofs[1];
+        m[3][2] = ppp_view_matrix[3][2] + o->ofs[2];
+        sceVu0MulMatrix(m, ppp_proj_matrix, m);
         sceVu0ApplyMatrix(va, m, va);
         sceVu0ScaleVector(va, va, k / va[3]);
         sceVu0UnitMatrix(m);
-        sceVu0CopyVector(m[3], D_01d9e840[3]);
-        sceVu0MulMatrix(m, D_01d9e8c0, m);
+        sceVu0CopyVector(m[3], ppp_view_matrix[3]);
+        sceVu0MulMatrix(m, ppp_proj_matrix, m);
         sceVu0ApplyMatrix(vb, m, vb);
         k = k / vb[3];
         sceVu0ScaleVector(vb, vb, k);
@@ -399,7 +399,7 @@ void KeLnsLp_Update(ArgF0d8* a)
     if (o->mode) {
         o->v[2] = o->m[3][2] * 0.001953125f;
     } else {
-        o->v[2] = (D_01d9e840[3][2] + o->ofs[2]) * 0.001953125f;
+        o->v[2] = (ppp_view_matrix[3][2] + o->ofs[2]) * 0.001953125f;
     }
     sceVu0Normalize(vc, vc);
     o->v[0] = vc[0] * o->v[2];
@@ -449,11 +449,11 @@ namespace n0021f5d8 {
 // 0x001e60b0: definition moved into src/anon/unit_001e0cb8.cpp
 
 void sceVu0UnitMatrix(void*) asm("sceVu0UnitMatrix");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern u8* ppp_part_mng asm("ppp_part_mng");
 /*TARGET 0021f5d8*/
 void KeLnsLp_Init(KeLnsObj* p) asm("KeLnsLp_Init");
 void KeLnsLp_Init(KeLnsObj* p) {
-    D_01d9e6e0[168] = 2;
+    ppp_part_mng[168] = 2;
     sceVu0UnitMatrix(p->r);  // vu_store_w_splat
     p->field_ac = 1.0f;
 }
@@ -472,8 +472,8 @@ void sceVu0UnitMatrix(M21f620*) asm("sceVu0UnitMatrix");
 void U21f620_wtarget(M21f620*, s32, M21f620*) asm("_Z15sceVu0MulMatrixjjjj");
 void ke_shp_anim_step(S21f620*) asm("ke_shp_anim_step");
 void func_0021f060(S21f620*) asm("func_0021f060");
-extern u8 D_01d9e360 asm("D_01d9e360");
-extern M21f620 D_01d9e840 asm("D_01d9e840");
+extern u8 ke_lns_default_head asm("ke_lns_default_head");
+extern M21f620 ppp_view_matrix asm("ppp_view_matrix");
 /*TARGET 0021f620*/
 /* Draw a strip of sprites along a line: per entry, step the position, fade the alpha
    and scale the sprite matrix, then submit it (sibling of KeLnsArnd_Draw). */
@@ -488,14 +488,14 @@ void KeLnsClm_Draw(A21f620* a, s32 id) {
     KeLnsObj* o;
     h = a->h;
     o = h->obj;
-    if ((u8*)o == &D_01d9e360) return;
+    if ((u8*)o == &ke_lns_default_head) return;
     if (h->n == 0) return;
     if (o->v[3] == 0.0f) return;
     if (o->mode) {
         U21f620_ucall4(&m, o);
     } else {
         sceVu0UnitMatrix(&m);
-        m.m[3][2] = D_01d9e840.m[3][2] + o->ofs[2];
+        m.m[3][2] = ppp_view_matrix.m[3][2] + o->ofs[2];
     }
     *(s32*)&st.col = a->col;
     st.n = h->n;
@@ -509,8 +509,8 @@ void KeLnsClm_Draw(A21f620* a, s32 id) {
     if (o->mode) {
         bx = by = 0.0f;
     } else {
-        bx = D_01d9e840.m[3][0];
-        by = D_01d9e840.m[3][1];
+        bx = ppp_view_matrix.m[3][0];
+        by = ppp_view_matrix.m[3][1];
     }
     f32 sy = h->sy;
     f32 sx = h->sx;
@@ -578,12 +578,12 @@ void ke_osc_set_init(U6_OscSet* s, u32 a, u32 seed) {
 // 0021fa10 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0021fa10 {
 void KeLnsClm_Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13KeLnsClm_Initjjjjjjjj");
-extern u8 D_01d9e360 asm("D_01d9e360");
+extern u8 ke_lns_default_head asm("ke_lns_default_head");
 /*TARGET 0021fa10*/
 void KeLnsClm_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13KeLnsClm_Initjjjjjjjj");
 void KeLnsClm_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_01d9e360;
+    r15 = (u32)&ke_lns_default_head;
     ((KeLnsHead*)r4)->field_4 = 0u;
     ((KeLnsHead*)r4)->field_9 = (u8)0u;
     ((KeLnsHead*)r4)->obj = (KeLnsObj*)r15;
@@ -603,8 +603,8 @@ void sceVu0ScaleVector(f32, f32*, f32*) asm("sceVu0ScaleVector");
 void W1652_wtarget(W1652M21fa28*, s32, W1652M21fa28*) asm("_Z15sceVu0MulMatrixjjjj");
 void ke_shp_anim_step(W1652S21fa28*) asm("ke_shp_anim_step");
 void func_0021f060(W1652S21fa28*) asm("func_0021f060");
-extern u8 D_01d9e360 asm("D_01d9e360");
-extern W1652M21fa28 D_01d9e840 asm("D_01d9e840");
+extern u8 ke_lns_default_head asm("ke_lns_default_head");
+extern W1652M21fa28 ppp_view_matrix asm("ppp_view_matrix");
 /*TARGET 0021fa28*/
 void KeLnsArnd_Draw(W1652A21fa28* a, s32 id) asm("KeLnsArnd_Draw");
 void KeLnsArnd_Draw(W1652A21fa28* a, s32 id) {
@@ -614,16 +614,16 @@ void KeLnsArnd_Draw(W1652A21fa28* a, s32 id) {
     KeLnsObj* o;
     h = a->h;
     o = h->obj;
-    if ((u8*)o == &D_01d9e360) return;
+    if ((u8*)o == &ke_lns_default_head) return;
     if (h->n == 0) return;
     if (o->v[3] == 0.0f) return;
     if (o->mode) {
         W1652_ucall4(&m, o);
     } else {
         sceVu0UnitMatrix(&m);
-        m.m[3][0] = D_01d9e840.m[3][0] + o->ofs[0];
-        m.m[3][1] = D_01d9e840.m[3][1] + o->ofs[1];
-        m.m[3][2] = D_01d9e840.m[3][2] + o->ofs[2];
+        m.m[3][0] = ppp_view_matrix.m[3][0] + o->ofs[0];
+        m.m[3][1] = ppp_view_matrix.m[3][1] + o->ofs[1];
+        m.m[3][2] = ppp_view_matrix.m[3][2] + o->ofs[2];
     }
     m.m[0][0] *= a->scale;
     m.m[1][1] *= a->scale;
@@ -648,12 +648,12 @@ void KeLnsArnd_Draw(W1652A21fa28* a, s32 id) {
 // 0021fbc0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0021fbc0 {
 void KeLnsArnd_Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z14KeLnsArnd_Initjjjjjjjj");
-extern u8 D_01d9e360 asm("D_01d9e360");
+extern u8 ke_lns_default_head asm("ke_lns_default_head");
 /*TARGET 0021fbc0*/
 void KeLnsArnd_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z14KeLnsArnd_Initjjjjjjjj");
 void KeLnsArnd_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_01d9e360;
+    r15 = (u32)&ke_lns_default_head;
     ((KeLnsHead*)r4)->field_4 = 0u;
     ((KeLnsHead*)r4)->obj = (KeLnsObj*)r15;
 }
@@ -690,9 +690,9 @@ struct DrawReq {
     u32 f44;
     u8 pad48[16];
 };
-extern Model D_01d9e360 asm("D_01d9e360");
+extern Model ke_lns_default_head asm("ke_lns_default_head");
 struct CamBlk { u8 pad[48]; f32 pos[3]; };
-extern CamBlk D_01d9e840 asm("D_01d9e840");
+extern CamBlk ppp_view_matrix asm("ppp_view_matrix");
 void sceVu0CopyVector(V4r*, V4r*) asm("sceVu0CopyVector");
 // memcpy16
 void sceVu0ScaleVector(V4r*, V4r*, f32) asm("sceVu0ScaleVector");
@@ -709,7 +709,7 @@ void KeLnsCrn_Draw(DrawArg* a, u32 id) {
     DrawReq req;
     DrawSrc* src = a->src;
     Model* md = src->model;
-    if (md == &D_01d9e360) return;
+    if (md == &ke_lns_default_head) return;
     if (!src->tex) return;
     if (md->scale == 0.0f) return;
     sceVu0CopyVector(&m.r[0], &md->rows[1]);  // memcpy16
@@ -720,9 +720,9 @@ void KeLnsCrn_Draw(DrawArg* a, u32 id) {
     sceVu0ScaleVector(&m.r[0], &m.r[0], -k);  // vec_scale_by_f12
     sceVu0ScaleVector(&m.r[1], &m.r[1], k);  // vec_scale_by_f12
     if (!md->noOffset) {
-        m.r[3].x = D_01d9e840.pos[0] + md->off[0];
-        m.r[3].y = D_01d9e840.pos[1] + md->off[1];
-        m.r[3].z = D_01d9e840.pos[2] + md->off[2];
+        m.r[3].x = ppp_view_matrix.pos[0] + md->off[0];
+        m.r[3].y = ppp_view_matrix.pos[1] + md->off[1];
+        m.r[3].z = ppp_view_matrix.pos[2] + md->off[2];
     }
     sceVu0ScaleVector(&m.r[0], &m.r[0], a->scl[0]);  // vec_scale_by_f12
     sceVu0ScaleVector(&m.r[1], &m.r[1], a->scl[1]);  // vec_scale_by_f12
@@ -760,12 +760,12 @@ u32 KeLnsCrn_SetShp(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0021fe28 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0021fe28 {
 void KeLnsCrn_Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13KeLnsCrn_Initjjjjjjjj");
-extern u8 D_01d9e360 asm("D_01d9e360");
+extern u8 ke_lns_default_head asm("ke_lns_default_head");
 /*TARGET 0021fe28*/
 void KeLnsCrn_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13KeLnsCrn_Initjjjjjjjj");
 void KeLnsCrn_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_01d9e360;
+    r15 = (u32)&ke_lns_default_head;
     ((KeLnsHead*)r4)->field_4 = 0u;
     ((KeLnsHead*)r4)->obj = (KeLnsObj*)r15;
 }
@@ -801,8 +801,8 @@ struct DrawReq {
     u8 pad48[16];
 };
 struct CamBlk { u8 pad[48]; f32 pos[3]; };
-extern Model D_01d9e360 asm("D_01d9e360");
-extern CamBlk D_01d9e840 asm("D_01d9e840");
+extern Model ke_lns_default_head asm("ke_lns_default_head");
+extern CamBlk ppp_view_matrix asm("ppp_view_matrix");
 void sceVu0CopyMatrix(M4r*, Model*) asm("sceVu0CopyMatrix");
 void sceVu0UnitMatrix(M4r*) asm("sceVu0UnitMatrix");
 // vu_store_w_splat
@@ -818,7 +818,7 @@ void KeLnsFls_Draw(DrawArg* a, u32 id) {
     DrawReq req;
     DrawSrc* src = a->src;
     Model* md = src->model;
-    if (md == &D_01d9e360) return;
+    if (md == &ke_lns_default_head) return;
     if (!src->tex) return;
     if (md->scale == 0.0f) return;
     f32 lim = 0.0f;
@@ -828,9 +828,9 @@ void KeLnsFls_Draw(DrawArg* a, u32 id) {
         sceVu0CopyMatrix(&m, md);
     } else {
         sceVu0UnitMatrix(&m);  // vu_store_w_splat
-        m.r[3].x = D_01d9e840.pos[0] + md->off[0];
-        m.r[3].y = D_01d9e840.pos[1] + md->off[1];
-        m.r[3].z = D_01d9e840.pos[2] + md->off[2];
+        m.r[3].x = ppp_view_matrix.pos[0] + md->off[0];
+        m.r[3].y = ppp_view_matrix.pos[1] + md->off[1];
+        m.r[3].z = ppp_view_matrix.pos[2] + md->off[2];
     }
     f32 s = a->len;
     m.r[0].x = s;
@@ -864,12 +864,12 @@ void KeLnsFls_Draw(DrawArg* a, u32 id) {
 // 00220070 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00220070 {
 void KeLnsFls_Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13KeLnsFls_Initjjjjjjjj");
-extern u8 D_01d9e360 asm("D_01d9e360");
+extern u8 ke_lns_default_head asm("ke_lns_default_head");
 /*TARGET 00220070*/
 void KeLnsFls_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13KeLnsFls_Initjjjjjjjj");
 void KeLnsFls_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_01d9e360;
+    r15 = (u32)&ke_lns_default_head;
     ((KeLnsHead*)r4)->field_4 = 0u;
     ((KeLnsHead*)r4)->obj = (KeLnsObj*)r15;
 }

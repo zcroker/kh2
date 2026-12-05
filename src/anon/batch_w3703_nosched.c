@@ -7,7 +7,7 @@ typedef struct Cnt20e { u32 x0; u32 x4; u32 x8; u32 xc; u32 x10; u32 x14; u32 x1
 extern u64 D_00370780;
 extern u128 D_00370790;
 extern u128 D_003707a0;
-extern Cnt20e D_01da8cd0;
+extern Cnt20e ppp_perf_counters;
 void dma_pri_list_add_b(void*, s32, s32, s32);
 
 // 0x0020e8b0: definition moved into src/anon/unit_0020e8b0.c
@@ -17,10 +17,10 @@ typedef f32 FMTX208[4][4] __attribute__((aligned(16)));
 typedef struct Obj208 { u8 pad0[0x26]; u8 mode; u8 pad27[0xde]; u8 useMatrix; } Obj208;
 typedef struct Xform208 { FMTX208 m; u8 pad40[8]; s32 rot[3]; u8 pad54[0x18]; f32 scale[3]; } Xform208;
 extern FMTX208 D_01d9e730;
-extern FMTX208 D_01d9e840;
+extern FMTX208 ppp_view_matrix;
 extern FMTX208 D_01d9e880;
-extern FMTX208 D_01d9e8c0;
-extern u8* D_01d9e6e8;
+extern FMTX208 ppp_proj_matrix;
+extern u8* ppp_cur_pobj;
 void sceVu0ApplyMatrix(f32* out, f32 (*m)[4], f32* in);       // sceVu0ApplyMatrix
 void sceVu0MulMatrix(f32 (*out)[4], f32 (*a)[4], f32 (*b)[4]); // sceVu0MulMatrix
 void sceVu0ScaleVector(f32* out, f32* in, f32 s);           // sceVu0ScaleVector
@@ -62,14 +62,14 @@ void megabirth_model_set_matrix(f32 (*view)[4], f32 (*m)[4], Obj208* o, Xform208
     default:
         if (parent == 0) {
             sceVu0CopyVector(v, m[3]);
-            sceVu0MulMatrix(m, D_01d9e840, m);
+            sceVu0MulMatrix(m, ppp_view_matrix, m);
             sceVu0ApplyMatrix(m[3], vw.p, v);
         } else {
-            { register f32 (*w5)[4] asm("$5") = parent; register f32 (*w4)[4] asm("$4") = tmp; register f32 (*w6)[4] asm("$6") = (f32 (*)[4])(D_01d9e6e8 + 16);
+            { register f32 (*w5)[4] asm("$5") = parent; register f32 (*w4)[4] asm("$4") = tmp; register f32 (*w6)[4] asm("$6") = (f32 (*)[4])(ppp_cur_pobj + 16);
             sceVu0MulMatrix(w4, w5, w6); }
             sceVu0MulMatrix(tmp, D_01d9e730, tmp);
             sceVu0CopyVector(v, m[3]);
-            sceVu0MulMatrix(m, D_01d9e840, m);
+            sceVu0MulMatrix(m, ppp_view_matrix, m);
             sceVu0ApplyMatrix(m[3], tmp, v);
         }
         break;
@@ -80,5 +80,5 @@ void megabirth_model_set_matrix(f32 (*view)[4], f32 (*m)[4], Obj208* o, Xform208
         break;
     }
     if (doSave) sceVu0CopyMatrix(save, m);
-    sceVu0MulMatrix(m, D_01d9e8c0, m);
+    sceVu0MulMatrix(m, ppp_proj_matrix, m);
 }

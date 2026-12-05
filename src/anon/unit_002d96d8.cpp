@@ -21,7 +21,7 @@
 // 002d96d8 (was src/anon/batch_w26.cpp)
 namespace n002d96d8 {
 void Ti__MGPlayer__MGPlayer_2(void*) asm("Ti__MGPlayer__MGPlayer_2");
-extern u8 D_003625e0[] asm("D_003625e0");
+extern u8 ti_mg_hachimitsu_player_vtable[] asm("ti_mg_hachimitsu_player_vtable");
 /*TARGET 002d96d8*/
 // 0x002d72e0: definition moved into src/anon/unit_002d6f70.cpp
 
@@ -30,7 +30,7 @@ void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer(HachiPlayer* o) asm("Ti__MGHachi
 
 void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer(HachiPlayer* o) {
     Ti__MGPlayer__MGPlayer_2(o);
-    o->vtbl = D_003625e0;
+    o->vtbl = ti_mg_hachimitsu_player_vtable;
     o->pot = 0;
     o->pooh = 0;
     o->field_bfc = 1;
@@ -46,13 +46,13 @@ void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer(HachiPlayer* o) {
 namespace n002d9730 {
 // 0x002d7338: definition moved into src/anon/unit_002d6f70.cpp
 
-extern u32 D_003625e0 asm("D_003625e0");
+extern u32 ti_mg_hachimitsu_player_vtable asm("ti_mg_hachimitsu_player_vtable");
 void Ti__MGPlayer__MGPlayer_2(void*) asm("Ti__MGPlayer__MGPlayer_2");
 /*TARGET 002d9730*/
 void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer_2(HachiPlayer* p) asm("Ti__MGHachimitsuPlayer__MGHachimitsuPlayer_2");
 void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer_2(HachiPlayer* p) {
     Ti__MGPlayer__MGPlayer_2(p);
-    p->vtbl = &D_003625e0;
+    p->vtbl = &ti_mg_hachimitsu_player_vtable;
     p->pot = 0;
     p->pooh = 0;
     p->field_bfc = 1;
@@ -147,8 +147,8 @@ struct O2d9810 {
     void* pot; void* pooh; f32 f3064; u8 f3068; u8 pad2[3]; f32 f3072; bool f3076; u8 pad3[11];
     W2d9810Mtx m;
 };
-extern G2d9810* g2d9810_game asm("D_00361f60");
-extern f32 D_00349e10 asm("D_00349e10");
+extern G2d9810* g2d9810_game asm("ti_mini_game_current");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void o2d9810_002d10a0(O2d9810*) asm("Ti__MGPlayer___OVR_pre_exec");
 void* o2d9810_0016b740(s32) asm("YS__OBJ__SearchByEntry");
 void Ti__MGHachimitsuPo__combine(void*, bool) asm("Ti__MGHachimitsuPo__combine");
@@ -205,7 +205,7 @@ void Ti__MGHachimitsuPlayer___OVR_pre_exec(O2d9810* o)
     o2d9810_rotateXYZ(&o->m, o2d9810_get_xyzrot(o));
     o->m.r3 = *o2d9810_0016c028(o);
     o->m.r3.w = 1.0f;
-    if (0.0f < o->f3072) o->f3072 -= D_00349e10;
+    if (0.0f < o->f3072) o->f3072 -= dk_vsync_func_frame_time;
 }
 }  // namespace n002d9810
 
@@ -226,8 +226,8 @@ struct V {
     void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); }
 } __attribute__((aligned(16)));
 struct Snd { void** vt; };
-extern HachiGame* D_00361f60 asm("D_00361f60");
-extern f32 D_00349e10 asm("D_00349e10");
+extern HachiGame* ti_mini_game_current asm("ti_mini_game_current");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 Ti__MGObj__get_prize_count(s32) asm("Ti__MGObj__get_prize_count");
 Snd* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_001d86a0(s32, s32) asm("func_001d86a0");
@@ -259,7 +259,7 @@ void func_002d9ad8(HachiPlayer* o, u16* m)
 {
     u8* s = 0;
     if (*m == 498) {
-        u8* t = func_002d9210(D_00361f60);
+        u8* t = func_002d9210(ti_mini_game_current);
         if (!t) return;
         Ti__MGHachimitsuGopher__combine(t);
         s = t;
@@ -298,8 +298,8 @@ struct V {
     void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); }
 } __attribute__((aligned(16)));
 struct Snd { void** vt; };
-extern HachiGame* D_00361f60 asm("D_00361f60");
-extern f32 D_00349e10 asm("D_00349e10");
+extern HachiGame* ti_mini_game_current asm("ti_mini_game_current");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 Ti__MGObj__get_prize_count(s32) asm("Ti__MGObj__get_prize_count");
 Snd* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_001d86a0(s32, s32) asm("func_001d86a0");
@@ -330,7 +330,7 @@ void func_002d9c10(HachiPlayer* o) asm("func_002d9c10");
 void func_002d9c10(HachiPlayer* o)
 {
     YS__PLAYER___OVR_exec(o);
-    HachiGame* g = D_00361f60;
+    HachiGame* g = ti_mini_game_current;
     if (g->over || g->field_1e0) return;
     if (!is_field340_eq14(o) || (is_field340_eq14(o) && (o->flags & 0x10) && o->move_x != 0.0f)) {
         s32 a = 0, b = 0;
@@ -376,8 +376,8 @@ struct V {
     void Zero() { asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(this) : "memory"); }
 } __attribute__((aligned(16)));
 struct Snd { void** vt; };
-extern HachiGame* D_00361f60 asm("D_00361f60");
-extern f32 D_00349e10 asm("D_00349e10");
+extern HachiGame* ti_mini_game_current asm("ti_mini_game_current");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 Ti__MGObj__get_prize_count(s32) asm("Ti__MGObj__get_prize_count");
 Snd* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void func_001d86a0(s32, s32) asm("func_001d86a0");
@@ -408,7 +408,7 @@ void func_002d9e00(HachiPlayer* o) asm("func_002d9e00");
 void func_002d9e00(HachiPlayer* o)
 {
     Ti__MGPlayer___OVR_post_exec(o);
-    HachiGame* g = D_00361f60;
+    HachiGame* g = ti_mini_game_current;
     if (g->over) {
         V v;
         v.w = v.z = v.y = v.x = 0.0f;
@@ -463,8 +463,8 @@ struct Obj {
     u8 pad2[3068 - 2888];
     u8 f3068;
 };
-extern u8* D_00361f60 asm("D_00361f60");
-extern f32 D_00349e10 asm("D_00349e10");
+extern u8* ti_mini_game_current asm("ti_mini_game_current");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 Ti__MGHachimitsu__is_player_operation(u8*) asm("Ti__MGHachimitsu__is_player_operation");
 s32 Ti__MGHachimitsu__is_reverse_control(u8*) asm("Ti__MGHachimitsu__is_reverse_control");
 f32* func_002d73f0(u8*) asm("func_002d73f0");
@@ -473,7 +473,7 @@ void func_002d9f10(Obj* o) asm("func_002d9f10");
 void func_002d9f10(Obj* o)
 {
     o->move.Zero();
-    u8* g = D_00361f60;
+    u8* g = ti_mini_game_current;
     if (!g || o->f3068) return;
     if (!Ti__MGHachimitsu__is_player_operation(g)) return;
     Tgt* t = o->target;
@@ -481,7 +481,7 @@ void func_002d9f10(Obj* o)
     f32 k = 15.0f;
     if (t->flags & 4) k = func_002d73f0(g)[2] * k;
     else k = func_002d73f0(g)[1] * k;
-    d *= k * D_00349e10 * 0.5f;
+    d *= k * dk_vsync_func_frame_time * 0.5f;
     if (!Ti__MGHachimitsu__is_reverse_control(g)) d *= -1.0f;
     o->move = d;
 }

@@ -17,7 +17,7 @@
 namespace n00204dd8 {
 struct EmG { f32 m[4][4]; f32 v[4]; u8* parts; u8* p84; u8* p88; s32 count; };
 struct CtxG { u8 pad0[12]; s32* off; };
-extern u8* D_01d9e6e4 asm("D_01d9e6e4");
+extern u8* ppp_data_header asm("ppp_data_header");
 extern f32 D_00354be0[3] asm("D_00354be0");
 extern f32 D_01d9e720[4] asm("D_01d9e720");
 extern f32 D_01d9e6f0[4][4] asm("D_01d9e6f0");
@@ -36,14 +36,14 @@ void func_00204dd8(u8* base, u8* d, CtxG* c) {
     u8* w = base + c->off[1] + 160;
     if (e->parts == 0) {
         e->count = *(u16*)(d + 28);
-        if ((e->parts = pppAlloc(D_01d9e6e4, e->count * 96)) != 0)
+        if ((e->parts = pppAlloc(ppp_data_header, e->count * 96)) != 0)
             fill_words(e->parts, 0, e->count * 24);
         if ((u32)(d[204] - 1) < 3) {
-            if ((e->p84 = pppAlloc(D_01d9e6e4, e->count << 6)) != 0)
+            if ((e->p84 = pppAlloc(ppp_data_header, e->count << 6)) != 0)
                 fill_words(e->p84, 0, e->count << 4);
         }
         if (d[201]) {
-            if ((e->p88 = pppAlloc(D_01d9e6e4, e->count << 5)) != 0)
+            if ((e->p88 = pppAlloc(ppp_data_header, e->count << 5)) != 0)
                 fill_words(e->p88, 0, e->count << 3);
         }
         e->v[0] = *(f32*)(d + 152);

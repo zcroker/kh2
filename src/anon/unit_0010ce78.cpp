@@ -43,7 +43,7 @@ static inline f32 Dot10ce(const V10ce& a, const V10ce& b)
                  : "=f"(r) : "r"(&a), "r"(&b) : "$8", "memory");
     return r;
 }
-extern u8* D_00341708 asm("D_00341708");
+extern u8* kn_friend_party_chara asm("kn_friend_party_chara");
 V10ce YS__TARGET__get_pos(u8*) asm("YS__TARGET__get_pos");
 // vec4_from_arg
 V10ce* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
@@ -110,7 +110,7 @@ static inline f32 Dot10ce(const V10ce& a, const V10ce& b)
                  : "=f"(r) : "r"(&a), "r"(&b) : "$8", "memory");
     return r;
 }
-extern u8* D_00341708 asm("D_00341708");
+extern u8* kn_friend_party_chara asm("kn_friend_party_chara");
 V10ce YS__TARGET__get_pos(u8*) asm("YS__TARGET__get_pos");
 // vec4_from_arg
 V10ce* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
@@ -131,7 +131,7 @@ s32 kn__Friend__checkLostTarget_near(u8* o)
     r += kn__FriendPersonality__getAwayDistance(*(u32*)(o + 2912));
     r *= 0.5f;
     r = r * r;
-    d = YS__TARGET__get_pos(o + 2548) - *YS__OBJ__get_pos(D_00341708);  // vec4_from_arg
+    d = YS__TARGET__get_pos(o + 2548) - *YS__OBJ__get_pos(kn_friend_party_chara);  // vec4_from_arg
     if (r < Dot10ce(d, d)) return 1;
     return 0;
 }
@@ -169,7 +169,7 @@ const Vq* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 f32 kn__FriendPersonality__getLostTargetDistance(u32) asm("kn__FriendPersonality__getLostTargetDistance");
 // get_float_at_ptr108
 f32 kn__FriendPersonality__getAwayDistance(u32) asm("kn__FriendPersonality__getAwayDistance");
-extern u32 D_00341708 asm("D_00341708");
+extern u32 kn_friend_party_chara asm("kn_friend_party_chara");
 /*TARGET 0010d038*/
 s32 kn__Friend__checkLostTarget_far(u8* o) asm("kn__Friend__checkLostTarget_far");
 s32 kn__Friend__checkLostTarget_far(u8* o) {
@@ -182,7 +182,7 @@ s32 kn__Friend__checkLostTarget_far(u8* o) {
     if (r < vdot(d, d)) return 1;
     r = kn__FriendPersonality__getAwayDistance(*(u32*)(o + 2912));
     r = r * r;
-    d = vsubn(YS__TARGET__get_pos(o + 2548), *YS__OBJ__get_pos(D_00341708));  // vec4_from_arg
+    d = vsubn(YS__TARGET__get_pos(o + 2548), *YS__OBJ__get_pos(kn_friend_party_chara));  // vec4_from_arg
     if (vdot(d, d) < r) return 1;
     return 0;
 }
@@ -293,7 +293,7 @@ struct Tgt { s32 a, b, c, d, e; };
 struct Hit { s32 p0; f32 r; s32 p8; s32 z; QW v; Hit() { z = 0; } };
 struct Act { u8 pad[0xb60]; s32 b60; };
 extern Tgt D_003417b0 asm("D_003417b0");
-extern Act* D_00341708 asm("D_00341708");
+extern Act* kn_friend_party_chara asm("kn_friend_party_chara");
 f32 kn__FriendPersonality__getSearchEnemyRange(s32) asm("kn__FriendPersonality__getSearchEnemyRange");
 f32 kn__FriendPersonality__getStayDistance(s32) asm("kn__FriendPersonality__getStayDistance");
 void func_00190128(Tgt*) asm("func_00190128");
@@ -348,7 +348,7 @@ void func_0010d570(Act* self, s32, Tgt* out) {
         YS__COLLISION__set(&hit, it.a, k);
         f32 len = dist(&hit.v, YS__OBJ__get_pos(self), &d1) - hit.r;
         if (!(len < best)) continue;
-        f32 len2 = dist(&hit.v, YS__OBJ__get_pos(D_00341708), &d2) - hit.r;
+        f32 len2 = dist(&hit.v, YS__OBJ__get_pos(kn_friend_party_chara), &d2) - hit.r;
         if (!(len2 < lim)) continue;
         // Same code in both arms (a permuter find): the dead test keeps gcc from splitting self's live range for the loop.
         if (self->b60) {
@@ -376,7 +376,7 @@ void func_0010d730(Act* self, s32, Tgt* out) {
         YS__COLLISION__set(&hit, it.a, k);
         f32 len = dist(&hit.v, YS__OBJ__get_pos(self), &d1) - hit.r;
         if (!(len < range)) continue;
-        f32 len2 = dist(&hit.v, YS__OBJ__get_pos(D_00341708), &d2) - hit.r;
+        f32 len2 = dist(&hit.v, YS__OBJ__get_pos(kn_friend_party_chara), &d2) - hit.r;
         if (best < 0.0f || best < len2) {
             best = len2;
             *out = it;

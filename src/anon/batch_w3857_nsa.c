@@ -14,9 +14,9 @@ void sceVu0InterVector(Vq* d, Vq* a, Vq* b, f32 t);
 void ryj_shipoly_bone_uv_rect(u8* prm, s32* x, s32* w, s32* y, s32* h);
 void puts(const char*);
 extern Vq* D_00354680;
-extern s32 D_01d9ea9c;
+extern s32 ppp_stop;
 typedef struct { u8 pad[168]; u64 flags; } PCam;
-extern PCam* D_01d9e6e0;
+extern PCam* ppp_part_mng;
 void ppp_assert_fail(const char*, const char*, s32);
 extern char D_00370378[];
 extern char D_00370390[];
@@ -166,13 +166,13 @@ void ryj_shipoly_bone_build(TrObj* obj, u8* prm, TrSt* st)
         }
     }
     if (prm[13] == 0) {
-        if (D_01d9ea9c == 0 && !(D_01d9e6e0->flags & 0xff0000ff00ULL)) {
+        if (ppp_stop == 0 && !(ppp_part_mng->flags & 0xff0000ff00ULL)) {
             if (++st->cur >= st->cnt) {
                 st->on = 0;
                 st->cur = 0;
             }
         }
-        sceVu0CopyVector((Vq*)D_01d9e6e0, D_00354680);
+        sceVu0CopyVector((Vq*)ppp_part_mng, D_00354680);
     }
 }
 

@@ -3,8 +3,8 @@
 struct Bf { u32 b0 : 1; u32 rest : 15; } __attribute__((packed,aligned(2)));
 typedef struct Bf Bf;
 struct Fl { u8 pad[486]; Bf h486; };
-extern void* D_0035f200;
-extern void* D_0035f214;
+extern void* jiminy_list_sel;
+extern void* jiminy_scroll_bar;
 s32 select_update_input(void*);
 s32 func_00287cd0(void);
 s32 func_00287bc0(void);
@@ -45,13 +45,13 @@ void func_002765e8(s32, s32, s32);
 void func_00287da0(void);
 
 void Tz__JmPuzzle__CtrlTutorial(void) {
-    s32 r = select_update_input(D_0035f200);
+    s32 r = select_update_input(jiminy_list_sel);
     s32 st = func_00287cd0();
     s32 m = func_00287bc0();
     struct Fl* f = func_002a9d68();
     if (st == 2) {
         s32 n = func_00287c10();
-        if (Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
+        if (Tz__Jiminy__isExistParent() || func_0028acc8(jiminy_list_sel) || Tz__Jiminy__isExistSeqTbl()) {
             if (r != -1) {
                 menu_pad_mask_add(0);
                 jmpuzzle_leave_on_puzzle_mode(n != 29);
@@ -61,7 +61,7 @@ void Tz__JmPuzzle__CtrlTutorial(void) {
         jmpuzzle_leave_on_puzzle_mode(n != 29);
         func_00287c30();
         m = func_00287bc0();
-        func_0028af18(D_0035f200, 115);
+        func_0028af18(jiminy_list_sel, 115);
         func_00276690(0);
         Tz__Jiminy__SetParentSeqNum(func_00276358(), 0);
         switch (m) {
@@ -70,22 +70,22 @@ void Tz__JmPuzzle__CtrlTutorial(void) {
         }
         return;
     }
-    if (r != -1 || func_00289310(D_0035f200)) {
+    if (r != -1 || func_00289310(jiminy_list_sel)) {
         if (!state_is_150()) {
             Tz__Jiminy__SetParentSeqNum(0, 2);
             Tz__Jiminy__SetLoopMainFrame();
         }
     }
     if (st == 0 && state_is_150()) func_00287c90(1);
-    if (!func_00242848(Tz__MenuBase__PadSE(r, func_00289310(D_0035f200), 1, (void*)Tz__JmPuzzle__SelCheck, 1))) {
-        if (func_00289310(D_0035f200)) Tz__ScrollBar__SetPos(D_0035f214, func_0028b038(D_0035f200));
+    if (!func_00242848(Tz__MenuBase__PadSE(r, func_00289310(jiminy_list_sel), 1, (void*)Tz__JmPuzzle__SelCheck, 1))) {
+        if (func_00289310(jiminy_list_sel)) Tz__ScrollBar__SetPos(jiminy_scroll_bar, func_0028b038(jiminy_list_sel));
         switch (r) {
         case -4:
             if (!f->h486.b0) f->h486.b0 = 1;
             {
                 s32 a = func_00287bc0();
-                s32 b = func_002891e8(D_0035f200);
-                func_002765e8(a, b, func_0028b038(D_0035f200));
+                s32 b = func_002891e8(jiminy_list_sel);
+                func_002765e8(a, b, func_0028b038(jiminy_list_sel));
             }
             func_00287da0();
             break;

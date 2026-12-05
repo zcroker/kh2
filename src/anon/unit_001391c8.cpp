@@ -81,22 +81,22 @@ void func_00139200(u32 a0) {
 
 // ---- 00139280 from src/harata/libdk/obj2d.cpp
 namespace n00139280 {
-extern u32 D_00347f80 asm("D_00347f80");
+extern u32 dk_obj2d_heap asm("dk_obj2d_heap");
 extern "C" u32 TASK_MANAGER_create_task_raw(u32, u32, u32, u32)
     asm("_ZN12TASK_MANAGER11create_taskEiiPFvP4TASKE");
 extern u8 dk_Obj2D_ExecTask asm("_ZN2dk5Obj2D8ExecTaskEP4TASK");
 }  // namespace n00139280
 namespace dk {
-void Obj2D::link(s32 v) { using namespace ::n00139280; using ::n00139280::D_00347f80; using ::n00139280::dk_Obj2D_ExecTask;
+void Obj2D::link(s32 v) { using namespace ::n00139280; using ::n00139280::dk_obj2d_heap; using ::n00139280::dk_Obj2D_ExecTask;
     Obj2DData* s1 = reinterpret_cast<Obj2DData*>(this);
-    u32 v0 = TASK_MANAGER_create_task_raw(((Obj2DManager*)D_00347f80)->task_manager, 0, (u32)v, (u32)&dk_Obj2D_ExecTask);
-    u32 t = D_00347f80;
+    u32 v0 = TASK_MANAGER_create_task_raw(((Obj2DManager*)dk_obj2d_heap)->task_manager, 0, (u32)v, (u32)&dk_Obj2D_ExecTask);
+    u32 t = dk_obj2d_heap;
 
     ((Obj2DTask*)v0)->obj = (u32)s1;
     ((Obj2DTask*)v0)->manager = t;
     *(u32*)&s1->task = v0;
 
-    Obj2DManager* head = (Obj2DManager*)D_00347f80;
+    Obj2DManager* head = (Obj2DManager*)dk_obj2d_heap;
     Obj2DList* p = &head->list;
     u32 n = p->tail;
 
@@ -141,13 +141,13 @@ void func_00139308(u8* t) {
 namespace n00139390 {
 struct M { u32 f0, f4, f8, f12, f16; };
 struct TASK { u32 x0; M* owner; };
-extern M* D_00347f80 asm("D_00347f80");
+extern M* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__Obj2D__updateViewProjection(void) asm("dk__Obj2D__updateViewProjection");
 void TASK_MANAGER__execAllTasks(u32) asm("TASK_MANAGER__execAllTasks");
 void func_00139390(TASK* t) asm("func_00139390");
 void func_00139390(TASK* t) {
     M* m = t->owner;
-    D_00347f80 = m;
+    dk_obj2d_heap = m;
     dk__Obj2D__updateViewProjection();
     m->f16 = 0;
     m->f12 = 0;
@@ -224,12 +224,12 @@ namespace n001394d8 {
 int obj_is_exist_00139768(void*) asm("_Z13func_00139768jjjjjjjj");
 void dk__Obj2D__DestroyTask(void*) asm("dk__Obj2D__DestroyTask");
 void TASK_MANAGER__destroy(u32) asm("TASK_MANAGER__destroy");
-extern u32* D_00347f80 asm("D_00347f80");
+extern u32* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__Obj2D__destroyWithTask(void* p) asm("dk__Obj2D__destroyWithTask");
 void dk__Obj2D__destroyWithTask(void* p) {
     obj_is_exist_00139768(p);
     dk__Obj2D__DestroyTask(p);
-    TASK_MANAGER__destroy(*D_00347f80);
+    TASK_MANAGER__destroy(*dk_obj2d_heap);
 }
 }  // namespace n001394d8
 
@@ -526,9 +526,9 @@ void func_00139750(u8* p) { ((Obj2DData*)p)->flags &= ~0x80; }
 namespace n00139768 {
 struct Node768 { void (**vt)(Node768*); Node768* next; u32 pad8; u32 flags; };
 struct Head768 { u32 pad; Node768* first; };
-extern Head768* D_00347f80 asm("D_00347f80");
+extern Head768* dk_obj2d_heap asm("dk_obj2d_heap");
 static inline Node768* Next768(Node768* n) {
-    Head768* h = D_00347f80;
+    Head768* h = dk_obj2d_heap;
     if (!n) return h->first;
     return n->next;
 }
@@ -548,9 +548,9 @@ namespace n001397d8 {
 void func_001397d8_i(s32 id) asm("_Z21dk__Obj2D__leaveGroupi");
 struct Node139 { void (**vt)(Node139*); Node139* next; u32 pad[2]; s32 id; };
 struct Head139 { u32 pad; Node139* first; };
-extern Head139* D_00347f80 asm("D_00347f80");
+extern Head139* dk_obj2d_heap asm("dk_obj2d_heap");
 static inline Node139* Next139(Node139* n) {
-    Head139* h = D_00347f80;
+    Head139* h = dk_obj2d_heap;
     if (!n) return h->first;
     return n->next;
 }
@@ -565,10 +565,10 @@ namespace n00139858 {
 void Obj2D_showGroup(int) asm("_ZN2dk5Obj2D9showGroupEi");
 struct Node139858 { u32 f0; Node139858* next; u8 pad8[8]; s32 group; };
 struct List139858 { u32 f0; Node139858* head; };
-extern List139858* D_00347f80 asm("D_00347f80");
+extern List139858* dk_obj2d_heap asm("dk_obj2d_heap");
 void func_00139580(Node139858*) asm("func_00139580");
 static inline Node139858* next139858(Node139858* o) {
-    List139858* l = D_00347f80;
+    List139858* l = dk_obj2d_heap;
     if (!o) return l->head;
     return o->next;
 }
@@ -583,9 +583,9 @@ void Obj2D_showGroup(int group) {
 namespace n001398d0 {
 struct Node139 { u32 f0; Node139* next; u8 pad8[8]; s32 id; };
 struct List139 { u32 f0; Node139* head; };
-extern List139* D_00347f80 asm("D_00347f80");
+extern List139* dk_obj2d_heap asm("dk_obj2d_heap");
 static inline Node139* nextNode(Node139* o) {
-    List139* l = D_00347f80;
+    List139* l = dk_obj2d_heap;
     if (!o) return l->head;
     return o->next;
 }
@@ -602,9 +602,9 @@ void func_001398d0_i(s32 id) {
 namespace n00139948 {
 struct Node139 { u32 f0; Node139* next; u8 pad8[8]; s32 id; };
 struct List139 { u32 f0; Node139* head; };
-extern List139* D_00347f80 asm("D_00347f80");
+extern List139* dk_obj2d_heap asm("dk_obj2d_heap");
 static inline Node139* nextNode(Node139* o) {
-    List139* l = D_00347f80;
+    List139* l = dk_obj2d_heap;
     if (!o) return l->head;
     return o->next;
 }
@@ -621,10 +621,10 @@ void dk__Obj2D__localShowGroup(s32 id) {
 namespace n001399c0 {
 struct Node1399c0 { u32 f0; Node1399c0* next; u8 pad8[8]; void* owner; };
 struct List1399c0 { u32 f0; Node1399c0* head; };
-extern List1399c0* D_00347f80 asm("D_00347f80");
+extern List1399c0* dk_obj2d_heap asm("dk_obj2d_heap");
 void func_00139598(Node1399c0*) asm("func_00139598");
 static inline Node1399c0* nextNode(Node1399c0* o) {
-    List1399c0* l = D_00347f80;
+    List1399c0* l = dk_obj2d_heap;
     if (!o) return l->head;
     return o->next;
 }
@@ -640,9 +640,9 @@ void dk__Obj2D__localHideByOwner(void* owner) {
 namespace n00139a38 {
 struct Node139 { u32 f0; Node139* next; u8 pad8[8]; s32 id; };
 struct List139 { u32 f0; Node139* head; };
-extern List139* D_00347f80 asm("D_00347f80");
+extern List139* dk_obj2d_heap asm("dk_obj2d_heap");
 static inline Node139* nextNode(Node139* o) {
-    List139* l = D_00347f80;
+    List139* l = dk_obj2d_heap;
     if (!o) return l->head;
     return o->next;
 }
@@ -659,9 +659,9 @@ void dk__Obj2D__setPauseGroup(s32 id) {
 namespace n00139ab0 {
 struct Node139 { u32 f0; Node139* next; u8 pad8[8]; s32 id; };
 struct List139 { u32 f0; Node139* head; };
-extern List139* D_00347f80 asm("D_00347f80");
+extern List139* dk_obj2d_heap asm("dk_obj2d_heap");
 static inline Node139* nextNode(Node139* o) {
-    List139* l = D_00347f80;
+    List139* l = dk_obj2d_heap;
     if (!o) return l->head;
     return o->next;
 }
@@ -678,7 +678,7 @@ void dk__Obj2D__resetPauseGroup(s32 id) {
 namespace n00139b28 {
 struct W41Node { u32 f0; W41Node* next; u32 f8, fc; u32 key; };
 struct W41List { u32 f0; W41Node* head; };
-extern W41List* D_00347f80_list asm("D_00347f80");
+extern W41List* D_00347f80_list asm("dk_obj2d_heap");
 void dk__Obj2D__setLocalPause(W41Node*) asm("dk__Obj2D__setLocalPause");
 static inline W41Node* w41NextNode(W41List* l, W41Node* n) { if (n == 0) return l->head; return n->next; }
 void dk__Obj2D__setLocalPauseGroup(u32 key) asm("dk__Obj2D__setLocalPauseGroup");
@@ -694,9 +694,9 @@ void dk__Obj2D__setLocalPauseGroup(u32 key) {
 namespace n00139ba0 {
 struct Node139 { u32 f0; Node139* next; u8 pad8[8]; s32 id; };
 struct List139 { u32 f0; Node139* head; };
-extern List139* D_00347f80 asm("D_00347f80");
+extern List139* dk_obj2d_heap asm("dk_obj2d_heap");
 static inline Node139* nextNode(Node139* o) {
-    List139* l = D_00347f80;
+    List139* l = dk_obj2d_heap;
     if (!o) return l->head;
     return o->next;
 }
@@ -771,13 +771,13 @@ static inline Mtx Mul(const Mtx& a, const Mtx& b)
 }
 struct Cam { u8 p0[32]; Mtx m; };
 struct Mats { u8 p0[16]; Mtx m; };
-extern Cam* D_00347f80 asm("D_00347f80");
+extern Cam* dk_obj2d_heap asm("dk_obj2d_heap");
 Mtx* kn__getProjection(s32) asm("kn__getProjection");
 Mats* kn__getCamera(s32) asm("kn__getCamera");
 void dk__Obj2D__updateViewProjection(void) asm("dk__Obj2D__updateViewProjection");
 void dk__Obj2D__updateViewProjection(void)
 {
-    Mtx* d = &D_00347f80->m;
+    Mtx* d = &dk_obj2d_heap->m;
     Mtx* a = kn__getProjection(0);                   
     Mats* b = kn__getCamera(0);                        
     *d = Mul(*a, b ? b->m : *(Mtx*)0);
@@ -797,15 +797,15 @@ static inline s32 list_has(LNode** hp, u32 a) {
 }
 u8 u_call4_00139d78(u32, u32, u32, u32) asm("_Z16u_call4_00139d78jjjj");
 u8 u_call4_00139d78(u32 a, u32, u32, u32) {
-    *(u32*)&((Obj2DManager*)D_00347f80)->field_64 = a;
-    return list_has(&((LMgr*)D_00347f80)->head, a);
+    *(u32*)&((Obj2DManager*)dk_obj2d_heap)->field_64 = a;
+    return list_has(&((LMgr*)dk_obj2d_heap)->head, a);
 }
 }  // namespace n00139d78
 
 // ---- 00139dc0 from src/anon/tiny_auto80_solver.cpp
 namespace n00139dc0 {
 extern u8 D_00347ea0 asm("D_00347ea0");
-extern u32 D_00347f80_139dc0 asm("D_00347f80");
+extern u32 D_00347f80_139dc0 asm("dk_obj2d_heap");
 void dk__Obj2D__selectManager(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z24dk__Obj2D__selectManagerjjjjjjjj");
 void dk__Obj2D__selectManager(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {                 
     u32 stride = 112;
@@ -841,7 +841,7 @@ static inline __attribute__((always_inline)) W93Vec operator*(const W93Vec& a, f
 { W93Vec r; asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(&r), "r"(&a), "f"(k) : "$8", "memory"); return r; }
 struct W93Task { u32 f0; void* owner; u8 pad[40]; void* fn; };
 struct W93G { u32 f0; u32 f4; u32 f8; u8 pad[8]; u32 f20; };
-extern W93G* D_00347f80 asm("D_00347f80");
+extern W93G* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__Obj2D__selectManager(s32) asm("dk__Obj2D__selectManager");
 W93Task* SHOP__CreateTask(u32, u32, void*) asm("SHOP__CreateTask");
 W93Task* MENU__CreateTask(u32, u32, void*) asm("MENU__CreateTask");
@@ -857,20 +857,20 @@ void dk__Obj2D__menuInit(u32 a, u8 flag)
 {
     W93Task* t;
     dk__Obj2D__selectManager(1);
-    *(W93G**)&((Obj2DManager*)D_00347f80)->allocator = (W93G*)a;
-    D_00347f80->f8 = 0;
-    D_00347f80->f4 = 0;
+    *(W93G**)&((Obj2DManager*)dk_obj2d_heap)->allocator = (W93G*)a;
+    dk_obj2d_heap->f8 = 0;
+    dk_obj2d_heap->f4 = 0;
     if (flag) t = SHOP__CreateTask(0, 0x186a0, (void*)func_00139390);
     else t = MENU__CreateTask(0, 0x186a0, (void*)func_00139390);
     t->fn = (void*)dk__Obj2D__ExecMenuAllTaskFinalizer;
-    t->owner = D_00347f80;
+    t->owner = dk_obj2d_heap;
     if (flag) t = SHOP__CreateTask(0, 0x1944c, (void*)dk__Obj2D__DestroyTask);
     else t = MENU__CreateTask(0, 0x1944c, (void*)dk__Obj2D__DestroyTask);
-    *(W93G**)&((Obj2DTask*)t)->manager = D_00347f80;
+    *(W93G**)&((Obj2DTask*)t)->manager = dk_obj2d_heap;
     *(W93G**)&((Obj2DTask*)t)->finalizer = (W93G*)dk__Obj2D__destroyWithTask;
-    *(W93G**)&((Obj2DManager*)D_00347f80)->task_manager = (W93G*)TASK_MANAGER__allocTask(a);
-    t = func_00102788(D_00347f80->f0, 0, 0x19258, (void*)func_00139308);
-    t->owner = D_00347f80;
+    *(W93G**)&((Obj2DManager*)dk_obj2d_heap)->task_manager = (W93G*)TASK_MANAGER__allocTask(a);
+    t = func_00102788(dk_obj2d_heap->f0, 0, 0x19258, (void*)func_00139308);
+    t->owner = dk_obj2d_heap;
 }
 }  // namespace n00139e00
 
@@ -878,7 +878,7 @@ void dk__Obj2D__menuInit(u32 a, u8 flag)
 namespace n00139f38 {
 struct G139f38 { s32 x0; s32 x4; s32 x8; u8 pad[8]; G139f38* x20; };
 union U139f38 { G139f38* p; void* q; };
-extern U139f38 D_00347f80_u asm("D_00347f80");
+extern U139f38 D_00347f80_u asm("dk_obj2d_heap");
 struct T139f38 { u8 pad[4]; void* x4; u8 pad2[40]; void* x48; };
 void dk__Obj2D__selectManager(s32) asm("dk__Obj2D__selectManager");
 s32 func_00102c80(void) asm("func_00102c80");
@@ -960,30 +960,30 @@ s32* dk__Obj2D__get2DPos(Vec4* v, Vec4* m) {
 
 // ---- 0013a1d8 from src/harata/libdk/obj2d.cpp
 namespace n0013a1d8 {
-extern u32 D_00347f80 asm("D_00347f80");
+extern u32 dk_obj2d_heap asm("dk_obj2d_heap");
 }  // namespace n0013a1d8
 namespace dk {
-u32 Obj2D::GetAllocator() { using namespace ::n0013a1d8; using ::n0013a1d8::D_00347f80;
-    u32 p = D_00347f80;
+u32 Obj2D::GetAllocator() { using namespace ::n0013a1d8; using ::n0013a1d8::dk_obj2d_heap;
+    u32 p = dk_obj2d_heap;
     return ((Obj2DManager*)p)->allocator;
 }
 }  // namespace dk
 
 // ---- 0013a1e8 from src/anon/tiny_more2.cpp
 namespace n0013a1e8 {
-extern u32 D_00347f80 asm("D_00347f80");
+extern u32 dk_obj2d_heap asm("dk_obj2d_heap");
 extern u32 D_00347f84 asm("D_00347f84");
 void dk__Obj2D__pushManager(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z22dk__Obj2D__pushManagerjjjj");
-void dk__Obj2D__pushManager(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; D_00347f84 = D_00347f80; }
+void dk__Obj2D__pushManager(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2; (void)a3; D_00347f84 = dk_obj2d_heap; }
 }  // namespace n0013a1e8
 
 // ---- 0013a200 from src/anon/batch_w1.cpp
 namespace n0013a200 {
-extern s32 D_00347f80 asm("D_00347f80");
+extern s32 dk_obj2d_heap asm("dk_obj2d_heap");
 extern s32 D_00347f84 asm("D_00347f84");
 void dk__Obj2D__popManager(void) asm("dk__Obj2D__popManager");
 void dk__Obj2D__popManager(void) {
-    D_00347f80 = D_00347f84;
+    dk_obj2d_heap = D_00347f84;
     D_00347f84 = 0;
 }
 }  // namespace n0013a200
@@ -992,10 +992,10 @@ void dk__Obj2D__popManager(void) {
 namespace n0013a218 {
 u32 dk__Obj2D__DestroyLoop(u32, u32, u32, u32) asm("_Z22dk__Obj2D__DestroyLoopjjjj");
 u32 dk__Obj2D__destroyLoopExec(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26dk__Obj2D__destroyLoopExecjjjj");
-extern u32 D_00347f80 asm("D_00347f80");
+extern u32 dk_obj2d_heap asm("dk_obj2d_heap");
 u32 dk__Obj2D__destroyLoopExec(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
-    r4 = D_00347f80;
+    r4 = dk_obj2d_heap;
     return dk__Obj2D__DestroyLoop(r4, r5, r6, r7);
 }
 }  // namespace n0013a218

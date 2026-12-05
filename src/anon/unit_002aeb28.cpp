@@ -14,22 +14,22 @@
 
 // 002aeb28 (was src/tozawa/jm_puzzle.cpp)
 namespace Tz { // method 002aeb28
-extern u8* D_0035f638 asm("D_0035f638");
+extern u8* jm_puzzle_work asm("jm_puzzle_work");
 void memset(void*, u32, u32) asm("memset");
 void JmPuzzle::InitInfo() {
     u32 s0 = 0x00360000;
     (void)s0;
-    memset((void*)D_0035f638, 0, 152);
+    memset((void*)jm_puzzle_work, 0, 152);
 
     {
-        u8* p = D_0035f638;
+        u8* p = jm_puzzle_work;
         s32 m = -1;
         *(s8*)(p + 52) = (s8)m;
     }
 
     {
         s32 m = -257;
-        u8* p = D_0035f638;
+        u8* p = jm_puzzle_work;
         u32 w = *(u32*)(p + 52);
         w = w & (u32)m;
         *(u32*)(p + 52) = w;
@@ -37,7 +37,7 @@ void JmPuzzle::InitInfo() {
 
     {
         s32 m = -513;
-        u8* p = D_0035f638;
+        u8* p = jm_puzzle_work;
         u32 w = *(u32*)(p + 52);
         w = w & (u32)m;
         *(u32*)(p + 52) = w;
@@ -45,7 +45,7 @@ void JmPuzzle::InitInfo() {
 
     {
         s32 m = -2049;
-        u8* p = D_0035f638;
+        u8* p = jm_puzzle_work;
         u32 w = *(u32*)(p + 52);
         w = w & (u32)m;
         *(u32*)(p + 52) = w;

@@ -625,6 +625,22 @@ LIBGCC_ALIASES = (
 )
 
 
+DATA_NAMES_TSV = ROOT / "data_names.tsv"
+
+
+def load_data_names() -> list[tuple[str, int]]:
+    """Rows name<TAB>addr<TAB>evidence of data_names.tsv ('#' lines and the header skipped)."""
+    out: list[tuple[str, int]] = []
+    if not DATA_NAMES_TSV.exists():
+        return out
+    for line in DATA_NAMES_TSV.read_text().splitlines():
+        if not line.strip() or line.startswith("#") or line.startswith("name\t"):
+            continue
+        parts = line.split("\t")
+        out.append((parts[0].strip(), int(parts[1], 16)))
+    return out
+
+
 def write_symbols_ld(path: Path) -> int:
     by_name: dict[str, int] = {}
     for alias in load_symbol_aliases(REGISTRY_TSV):
@@ -637,6 +653,13 @@ def write_symbols_ld(path: Path) -> int:
     for alias in collect_named_decl_aliases():
         # PROVIDE only binds a symbol nothing defines; never override an existing alias.
         by_name.setdefault(alias.name, alias.addr)
+    # Named data labels (data_names.tsv, written by tools/rename_data.py): bind each name to its
+    # address, as the D_xxxxxxxx name did before the rename.
+    for name, addr in load_data_names():
+        prev = by_name.get(name)
+        if prev is not None and prev != addr:
+            raise ValueError(f"data name conflict for {name}: 0x{prev:08x} vs 0x{addr:08x}")
+        by_name[name] = addr
     # Data labels named by address (D_xxxxxxxx) that no committed source defines: the game data
     # stays in the user's own SLPM_666.75 (it is not in the repository), so bind each name to its address.
     d_re = re.compile(r"\bD_([0-9a-f]{8})\b")

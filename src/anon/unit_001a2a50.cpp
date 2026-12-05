@@ -6,7 +6,7 @@
 // message buffer in .bss (0x1c6cac0).
 
 static const u16 D_0036d458[8] = { 0x0000, 0x001a, 0x001b, 0x0233, 0x001f, 0x001d, 0x001e, 0x0000 };
-static const u16 D_0036d468[6] = { 0x0015, 0x0016, 0x0017, 0x0018, 0x0057, 0x0058 };
+static const u16 ys_item_magic_to_item[6] = { 0x0015, 0x0016, 0x0017, 0x0018, 0x0057, 0x0058 };
 static u8 D_01c6cac0[32];
 
 // 001a2a50
@@ -168,14 +168,14 @@ namespace i4 {
 typedef struct { u8 pad[0x1090]; u8 tbl[0x140]; u32 bits[8]; } G3018;
 typedef struct { u8 f0, f1, kind, flags; u8 pad[14]; u16 id; } P3018;
 typedef struct { u8 pad[0x12]; u8 n; u8 pad2[0x21]; u16 a[8]; u16 b[8]; } Q3018;
-extern G3018 D_0032e020 asm("D_0032e020");
+extern G3018 saveram_battle asm("saveram_battle");
 Q3018* YS__SAVERAM_BATTLE__get_partram(G3018*, u32) asm("_Z31YS__SAVERAM_BATTLE__get_partramjjjj");
 P3018* YS__ITEM_TABLE__Get(void) asm("YS__ITEM_TABLE__Get");
 s32 YS__ITEM__WhereGet(u32 arg0, u32 arg1, u32 arg2, u32 arg3) asm("_Z18YS__ITEM__WhereGetjjjj");
 s32 YS__ITEM__WhereGet(u32 arg0, u32 arg1, u32 arg2, u32 arg3)
 {
     P3018* p = YS__ITEM_TABLE__Get();
-    G3018* g = &D_0032e020;
+    G3018* g = &saveram_battle;
     u32 flags = p->flags;
     if ((flags & 1) == 1) {  // C++: a plain 'flags & 1' test keeps an extra andi 0xff
         u16 id = p->id;
@@ -223,7 +223,7 @@ namespace i6 {
 struct R3188 { u8 b0, b1, b2, b3; u8 pad[14]; u16 id; };
 struct Bits3188 { u32 w[1]; void set(u32 i) { w[i >> 5] |= 1 << (i & 31); } };
 struct S3188 { u8 pad[0x1898]; Bits3188 bits; };
-extern S3188 D_0032e020 asm("D_0032e020");
+extern S3188 saveram_battle asm("saveram_battle");
 void YS__PARTRAM__add_item(void*, void*) asm("YS__PARTRAM__add_item");
 void func_00188b68(void*, void*, u8) asm("func_00188b68");
 void* YS__SAVERAM_BATTLE__get_partram(void*, s32) asm("YS__SAVERAM_BATTLE__get_partram");
@@ -234,7 +234,7 @@ R3188* YS__ITEM_TABLE__Get(void*, s32) asm("YS__ITEM_TABLE__Get");
 s32 YS__ITEM__Get(void* a0, s32 a1, u8 a2) asm("YS__ITEM__Get");
 s32 YS__ITEM__Get(void* a0, s32 a1, u8 a2) {
     R3188* r = YS__ITEM_TABLE__Get(a0, a1);  // table24_find_by_id
-    S3188* g = &D_0032e020;
+    S3188* g = &saveram_battle;
     s32 n = YS__ITEM__WhereGet(a0, a1, 1);
     u32 one = 1;
     if (n == 0) return 0;
@@ -266,8 +266,8 @@ typedef struct W1925_G1 { u8 pad[0x1090]; u8 cnt[0x140]; u32 bits[1]; } W1925_G1
 typedef struct W1925_G2s { u8 pad[8]; u16 slot[3]; } W1925_G2s;
 typedef struct W1925_G2 { u8 pad[0x36f0]; W1925_G2s s; } W1925_G2;
 typedef struct W1925_It { u8 pad[2]; u8 type; u8 flags; u8 pad2[0xc]; u16 v; u16 id; } W1925_It;
-extern W1925_G2 D_0032bb30 asm("D_0032bb30");
-extern W1925_G1 D_0032e020 asm("D_0032e020");
+extern W1925_G2 save_data asm("save_data");
+extern W1925_G1 saveram_battle asm("saveram_battle");
 static inline bool W1925_isf(W1925_It* it) { return it->flags & 1; }
 void YS__PROGRESS__CheckPooh(s32) asm("YS__PROGRESS__CheckPooh");
 void YS__PROGRESS__CheckLM(void) asm("YS__PROGRESS__CheckLM");
@@ -281,7 +281,7 @@ void YS__ITEM__GetBackyard(s32 id, s32 n)
     s32 had = 0;
     W1925_It* it = YS__ITEM_TABLE__Get(id);
     func_001a3168(id, 100, n);
-    W1925_G1* g = &D_0032e020;
+    W1925_G1* g = &saveram_battle;
     if (W1925_isf(it)) {
         u16 k = it->id;
         u32* bits = g->bits;
@@ -296,7 +296,7 @@ void YS__ITEM__GetBackyard(s32 id, s32 n)
     case 21: YS__ITEM__GetForm(it); return;
     case 18:
         if (had == 0) {
-            W1925_G2* g2 = &D_0032bb30;
+            W1925_G2* g2 = &save_data;
             W1925_G2s* s = &g2->s;
             for (s32 i = 0; i < 3; i++) {
                 if (s->slot[i] == 0) { s->slot[i] = it->v; break; }
@@ -312,11 +312,11 @@ void YS__ITEM__GetBackyard(s32 id, s32 n)
 namespace i8 {
 void YS__ITEM__ReduceBackyard(s32, s32) asm("YS__ITEM__ReduceBackyard");
 u8* YS__SAVERAM_BATTLE__get_partram(void*) asm("YS__SAVERAM_BATTLE__get_partram");
-extern u8 D_0032e020[] asm("D_0032e020");
+extern u8 saveram_battle[] asm("saveram_battle");
 s32 YS_ITEM_Reduce(s32 a, s32 b) asm("_ZN2YS4ITEM6ReduceEii");
 s32 YS_ITEM_Reduce(s32 a, s32 b) {
     if (b == 100) { YS__ITEM__ReduceBackyard(a, 1); return 1; }
-    u8* t = YS__SAVERAM_BATTLE__get_partram(D_0032e020);
+    u8* t = YS__SAVERAM_BATTLE__get_partram(saveram_battle);
     s32 i;
     for (i = t[18] - 1; i >= 0; i--) {
         if (*(u16*)(t + 52 + i * 2) == a) { *(u16*)(t + 52 + i * 2) = 0; return 1; }
@@ -329,12 +329,12 @@ s32 YS_ITEM_Reduce(s32 a, s32 b) {
 namespace i9 {
 struct C34e0 { u8 v:8; };
 typedef struct E34e0 { u8 b0, b1, b2, b3; u8 pad[0xe]; u16 h12; } E34e0;
-extern u8 D_0032e020[] asm("D_0032e020");
+extern u8 saveram_battle[] asm("saveram_battle");
 E34e0* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 void YS__ITEM__ReduceBackyard(s32 a0, s32 a1) asm("YS__ITEM__ReduceBackyard");
 void YS__ITEM__ReduceBackyard(s32 a0, s32 a1) {
     E34e0* e = YS__ITEM_TABLE__Get(a0);
-    u8* base = D_0032e020;
+    u8* base = saveram_battle;
     u32* bits = (u32*)(base + 0x11d0);
     s32 m = 1;
     if (e->b3 & m) {
@@ -350,7 +350,7 @@ void YS__ITEM__ReduceBackyard(s32 a0, s32 a1) {
 // 001a3570
 namespace i10 {
 extern u8 D_0032f1f0 asm("D_0032f1f0");
-extern u8 D_0032bb30 asm("D_0032bb30");
+extern u8 save_data asm("save_data");
 u32 YS__ITEM_TABLE__Get(...) asm("YS__ITEM_TABLE__Get");
 u32 func_001a3570(u32 a0) asm("_ZN2Tz6JmInfo13HasAnsemEntryEj");
 u32 func_001a3570(u32 a0) {
@@ -372,7 +372,7 @@ u32 func_001a3570(u32 a0) {
         return out;
     }
     u32 idx = *(u16*)(p + 18);
-    u8* b = (&D_0032bb30) + idx;
+    u8* b = (&save_data) + idx;
     out = b[13696];
     return out;
 }
@@ -381,7 +381,7 @@ u32 func_001a3570(u32 a0) {
 // 001a35f8
 namespace i11 {
 struct W248Tbl { u8 pad[18]; u8 n; u8 pad2[33]; u16 a[16]; u16 b[80]; };
-extern u8 D_0032e020[] asm("D_0032e020");
+extern u8 saveram_battle[] asm("saveram_battle");
 W248Tbl* YS__SAVERAM_BATTLE__get_partram(void*) asm("YS__SAVERAM_BATTLE__get_partram");
 s32 func_001a3570(u32) asm("_ZN2Tz6JmInfo13HasAnsemEntryEj");
 u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
@@ -391,7 +391,7 @@ s32 YS__ITEM__GetNum(u32 id, s32 mode) {
     if (mode == 100) {
         cnt = func_001a3570(id);
     } else {
-        W248Tbl* t = YS__SAVERAM_BATTLE__get_partram(D_0032e020);
+        W248Tbl* t = YS__SAVERAM_BATTLE__get_partram(saveram_battle);
         switch (YS__ITEM_TABLE__Get(id)[2]) {  // table24_find_by_id
         case 0: {
             s32 i;
@@ -425,13 +425,13 @@ u32 func_001a36e0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 u32 YS__ITEM__MagicToItem(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ITEM__MagicToItem");
 u32 YS__ITEM__MagicToItem(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return D_0036d468[a0];
+    return ys_item_magic_to_item[a0];
 }
 }  // namespace i12
 
 // 001a3710 .. 001a3788
 namespace i14 {
-extern u8 D_0032e020 asm("D_0032e020");
+extern u8 saveram_battle asm("saveram_battle");
 u32 func_001a8bd0(...) asm("func_001a8bd0");
 u32 func_001a8c10(...) asm("func_001a8c10");
 u32 YS__SAVERAM_BATTLE__get_partram(u32 a0, u32 a1) asm("YS__SAVERAM_BATTLE__get_partram");
@@ -447,7 +447,7 @@ void func_001a3710() {
     do {
         u32 v = func_001a8c10(s1, s0);
         s0 = s0 + 1;
-        u32 p = YS__SAVERAM_BATTLE__get_partram((u32)&D_0032e020, v);
+        u32 p = YS__SAVERAM_BATTLE__get_partram((u32)&saveram_battle, v);
         if (p) {
             YS__PARTRAM__recharge(p);
         }
@@ -536,18 +536,18 @@ namespace i20 {
 struct W2368Ent { u16 v; u16 pad; s32 f4; };
 struct W2368Info { u8 pad[4]; s16 kind; };
 struct W2368Arg { u8 pad[0x10]; u16 id; };
-extern u8 D_0032e020 asm("D_0032e020");
+extern u8 saveram_battle asm("saveram_battle");
 W2368Ent* YS__SAVERAM_BATTLE__get_formram(void*, s32) asm("YS__SAVERAM_BATTLE__get_formram");
 W2368Info* YS__COMMAND_ELEM__Get(u16) asm("YS__COMMAND_ELEM__Get");
 u16 item_take_backyard_of_kind(s32) asm("item_take_backyard_of_kind");
 void YS__ITEM__GetForm(W2368Arg* a) asm("YS__ITEM__GetForm");
 void YS__ITEM__GetForm(W2368Arg* a) {
-    W2368Ent* e = YS__SAVERAM_BATTLE__get_formram(&D_0032e020, 6);
+    W2368Ent* e = YS__SAVERAM_BATTLE__get_formram(&saveram_battle, 6);
     e->f4 = 0;
     s16 k = YS__COMMAND_ELEM__Get(a->id)->kind;
     switch (k) {
     case 1: case 4: case 5:
-        e = YS__SAVERAM_BATTLE__get_formram(&D_0032e020, k);
+        e = YS__SAVERAM_BATTLE__get_formram(&saveram_battle, k);
         if (e->v == 0) e->v = item_take_backyard_of_kind(2);
         break;
     }
@@ -587,12 +587,12 @@ typedef struct SA
   u8 pad[0x11f0];
   SS s;
 } SA;
-extern SA D_0032e020 asm("D_0032e020");
+extern SA saveram_battle asm("saveram_battle");
 u16 YS__ITEM__GetCommand(void) asm("YS__ITEM__GetCommand");
 void item_command_list_add(s32 v) asm("item_command_list_add");
 void item_command_list_add(s32 v)
 {
-  SA *d = &D_0032e020;
+  SA *d = &saveram_battle;
   u16 *p;
   SS *new_var;
   s32 i;

@@ -29,7 +29,7 @@ struct FdObj {
     u8* personality;              // +0xb60  (kn::FriendPersonality*)
     u8 pad_b64[0xb6c - 0xb64];
     s32 field_b6c;                // +0xb6c
-    s32 party_slot;               // +0xb70  (index in the party table D_00341708)
+    s32 party_slot;               // +0xb70  (index in the party table kn_friend_party_chara)
     u8 pad_b74[0xb7c - 0xb74];
     u32 flags;                    // +0xb7c  (0x400 system wish dir, 0x1000 no follow enemy, 0x10000 has target)
     u8 pad_b80[0xbe0 - 0xb80];

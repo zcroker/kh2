@@ -225,8 +225,8 @@ extern s32 D_0034ecec asm("D_0034ecec");
 extern s32 D_0034ecf0 asm("D_0034ecf0");
 extern s32 D_0034ecf4 asm("D_0034ecf4");
 extern char* D_0034ecf8 asm("D_0034ecf8");
-extern u32 D_0034f240 asm("D_0034f240");
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 ys_status_flags asm("ys_status_flags");
+extern u32 rand_state asm("rand_state");
 extern f32 D_01c6053c asm("D_01c6053c");
 union W1639Bits { u64 v; s16 h; u8 c; };
 extern W1639Bits D_01c60548 asm("D_01c60548");
@@ -235,7 +235,7 @@ extern s32 D_01c60558 asm("D_01c60558");
 extern char D_01c60560[] asm("D_01c60560");
 extern char* D_0033caf0 asm("D_0033caf0");
 extern char* D_0033caf4 asm("D_0033caf4");
-extern u8 D_0032bae0[] asm("D_0032bae0");
+extern u8 area_current[] asm("area_current");
 extern u8 D_0032bae2 asm("D_0032bae2");
 
 void YS__UNIT__Entry(s32, s32) asm("YS__UNIT__Entry");
@@ -270,12 +270,12 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
         break;
     case 2: {
         u32 n = code->n;
-        u32 r = D_003638d0 *= 0x10dcd;
+        u32 r = rand_state *= 0x10dcd;
         YS__UNIT__Entry(code->arg[(s32)__udivdi3(r, __udivdi3((u64)(n - 1) + 0x100000000ULL, n))], 0);
         break;
     }
     case 3: {
-        u32 r = D_003638d0 *= 0x10dcd;
+        u32 r = rand_state *= 0x10dcd;
         if ((u32)(s32)__udivdi3(r, 0x28f5c29) < (u32)code->arg[0]) {
             YS__UNIT__Entry(code->arg[1], 0);
             return 0;
@@ -327,7 +327,7 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
         D_0034ece8 = code->arg[0];
         break;
     case 20:
-        D_0034f240 |= 4;
+        ys_status_flags |= 4;
         break;
     case 21:
         func_001bb288(code->arg[0], &code->arg[1]);
@@ -342,7 +342,7 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
         break;
     }
     case 23:
-        D_0034f240 |= 0x10;
+        ys_status_flags |= 0x10;
         break;
     case 24:
         D_0034ecec = ((s32*)code->arg)[0];
@@ -377,7 +377,7 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
         D_01c60558 = code->arg[0];
         break;
     case 31:
-        if (area_lottery_visit(D_0032bae0)) {
+        if (area_lottery_visit(area_current)) {
             YS__UNIT__Entry(code->arg[0], 0);
             return 0;
         }

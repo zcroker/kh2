@@ -28,12 +28,12 @@ void YS_CACHE_BUFF_FixFree(void*) asm("_ZN2YS10CACHE_BUFF7FixFreeEPv");
 void StopBgSeHandle(u32, u32) asm("SOUND__destroySe");
 
 extern "C" {
-extern u8 D_0032bae0;
+extern u8 area_current;
 s32 D_00347d20 = -1;
 s32 D_00347d24 = -1;
 u8 D_00347d28;
 static SeInfo D_003b8b20;
-static s32 D_003b8b38;
+static s32 dk_bgse_back_ground_se_bank;
 }
 
 namespace dk {
@@ -67,7 +67,7 @@ void dk__BGSE__loadAreaSe(u32 p) {
     u32 h1 = sound_get_wave_filename(v->f4);
     u32 d1 = dk::BGSE::alloc((char*)h1, sz[1]);
     dk__BGSE__readFileThread(p, h1, d1);
-    sound_set_se_impl(20, d0, sz[0], d1, sz[1], &D_003b8b38, 0, 0);
+    sound_set_se_impl(20, d0, sz[0], d1, sz[1], &dk_bgse_back_ground_se_bank, 0, 0);
     sound_wait_transfer(p);
     dk::BGSE::free((void*)d1);
     dk::BGSE::free((void*)d0);
@@ -111,10 +111,10 @@ void dk__BGSE__areaRead(u32 a) {
     if (r->f0 == -1) SslSetReverbDepth(20);
     else SslSetReverbDepth(r->f0);
     SOUND_setReverb(r->f2);
-    if (D_0032bae0 != D_00347d20) {
+    if (area_current != D_00347d20) {
         dk__BGSE__resetBankIds();
         dk__BGSE__fieldInit();
-        D_00347d20 = D_0032bae0;
+        D_00347d20 = area_current;
         SOUND__worldInit();
     }
     dk__BGSE__clearIfRequested();
@@ -152,17 +152,17 @@ void dk__BGSE__playBackGroundSe(void) {
     else if (p->f8 == D_003b8b20.f8 && p->f4 == D_003b8b20.f4 && p->f6 == D_003b8b20.f6) {}
     else {
         dk_bgse_stop_current();
-        D_00347d24 = SOUND__createBgLoopSe(se_make_id(p->f6, p->f8), D_003b8b38);
+        D_00347d24 = SOUND__createBgLoopSe(se_make_id(p->f6, p->f8), dk_bgse_back_ground_se_bank);
     }
     D_003b8b20 = *p;
 }
 
-s32 dk__BGSE__getBackGroundSeBank(void) { return D_003b8b38; }
+s32 dk__BGSE__getBackGroundSeBank(void) { return dk_bgse_back_ground_se_bank; }
 
 void dk__BGSE__init(void) {
     dk__BGSE__resetBankIds();
     dk__BGSE__fieldInit();
-    D_003b8b38 = -1;
+    dk_bgse_back_ground_se_bank = -1;
     D_003b8b20.f2 = -1;
     D_003b8b20.f0 = -1;
     D_00347d24 = -1;

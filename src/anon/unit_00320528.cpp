@@ -26,12 +26,12 @@ void func_00320400(void*) asm("func_00320400");
 void YS__MISSION2D__init(void*, s32) asm("YS__MISSION2D__init");
 void obj_ctor_3525c8(void*) asm("obj_ctor_3525c8");
 void YS__MISSION_SCORE__MISSION_SCORE_base(void*) asm("YS__MISSION_SCORE__MISSION_SCORE_base");
-extern u8 D_003525c8[] asm("D_003525c8");
+extern u8 ys_mission2d_vtable[] asm("ys_mission2d_vtable");
 extern u8 D_003525a8[] asm("D_003525a8");
 extern u8 D_00352588[] asm("D_00352588");
-extern u8 D_00352560[] asm("D_00352560");
+extern u8 ys_mission_gauge_vtable[] asm("ys_mission_gauge_vtable");
 extern u8 D_00352858[] asm("D_00352858");
-static inline void c320528_B(Mission2D320* p) { p->field_4 = 0; p->field_8 = 0; p->vt = D_003525c8; func_00320400(p->sub_c); YS__MISSION2D__init(p, -1); }
+static inline void c320528_B(Mission2D320* p) { p->field_4 = 0; p->field_8 = 0; p->vt = ys_mission2d_vtable; func_00320400(p->sub_c); YS__MISSION2D__init(p, -1); }
 /*TARGET 00320528*/
 // Constructor: zeroes fields, builds the embedded sub-objects at +0xbc, +0xe8 (x3), +0x190 (x3), +0x22c and +0x260.
 // The +0x5c/+0x78/+0x94/+0xb0 and +0x22c members are pointer-typed (their alias set fixes the store order).
@@ -48,17 +48,17 @@ void __sti___11_mission_cpp_fcee223a(MissionObj320* p) {
     p->field_5c = 0;
     *(u32*)(q + 4) = 0;
     p->field_78 = 0;
-    p->sub_bc.vt_word = (u32)D_003525c8;
+    p->sub_bc.vt_word = (u32)ys_mission2d_vtable;
     p->field_94 = 0;
     p->field_b0 = 0;
     p->sub_bc.field_8 = 0;
     func_00320400(p->sub_bc.sub_c); YS__MISSION2D__init(q, -1); }
     p->sub_bc.vt = D_003525a8;
     { Mission38_320* q = p->m_e8; s32 i = 2; do { c320528_B(&q->base); q->base.vt = D_00352588; q->field_30 = 0; i--; q++; } while (i != -1); }
-    { Mission34_320* q = p->m_190; s32 i = 2; do { c320528_B(&q->base); q->base.vt = D_00352560; q->field_30 = 0; i--; q++; } while (i != -1); }
+    { Mission34_320* q = p->m_190; s32 i = 2; do { c320528_B(&q->base); q->base.vt = ys_mission_gauge_vtable; q->field_30 = 0; i--; q++; } while (i != -1); }
     u8* q;
     q = (u8*)&p->sub_22c;
-    p->sub_22c.field_8 = 0; *(void**)(q + 4) = 0; p->sub_22c.vt = D_003525c8; func_00320400(p->sub_22c.sub_c); YS__MISSION2D__init(q, -1); p->sub_22c.vt = D_00352858;
+    p->sub_22c.field_8 = 0; *(void**)(q + 4) = 0; p->sub_22c.vt = ys_mission2d_vtable; func_00320400(p->sub_22c.sub_c); YS__MISSION2D__init(q, -1); p->sub_22c.vt = D_00352858;
     q = p->sub_260;
     obj_ctor_3525c8(q);
     p->field_2d0 = 0;
@@ -71,12 +71,12 @@ void __sti___11_mission_cpp_fcee223a(MissionObj320* p) {
 namespace n003206c0 {
 // is_halfword42_zero
 u32 func_001d48b0(u32, u32, u32, u32) asm("_Z13func_001d48b0jjjj");
-extern u8 D_00351228 asm("D_00351228");
+extern u8 ys_player_command_vtable asm("ys_player_command_vtable");
 /*TARGET 003206c0*/
 u32 YS__PLAYER_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24YS__PLAYER_COMMAND__dtorjjjj");
 u32 YS__PLAYER_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
-    r15 = (u32)&D_00351228;
+    r15 = (u32)&ys_player_command_vtable;
     ((VObj321*)r4)->vt = r15;
     r14 = (u32)((s32)r4 + (2496));
     r4 = r14;
@@ -91,12 +91,12 @@ namespace n003206f0 {
 void func_00106420(void*) asm("func_00106420");
 // 0x003158c8: definition moved into src/libsupc++/tinfo.cpp
 
-extern u32 D_00351228 asm("D_00351228");
+extern u32 ys_player_command_vtable asm("ys_player_command_vtable");
 void func_001d48b0(void*) asm("func_001d48b0");
 /*TARGET 003206f0*/
 void YS__PLAYER_COMMAND__dtor_delete(u8* p) asm("YS__PLAYER_COMMAND__dtor_delete");
 void YS__PLAYER_COMMAND__dtor_delete(u8* p) {
-    ((VObjP320*)p)->vt = &D_00351228;
+    ((VObjP320*)p)->vt = &ys_player_command_vtable;
     func_001d48b0(p + 2496);
     func_00106420(p);
 }
@@ -128,12 +128,12 @@ void zero_halfword(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_halfword
 namespace n00320738 {
 // is_halfword42_zero
 u32 func_001d48b0(u32, u32, u32, u32) asm("_Z13func_001d48b0jjjj");
-extern u8 D_00351228 asm("D_00351228");
+extern u8 ys_player_command_vtable asm("ys_player_command_vtable");
 /*TARGET 00320738*/
 u32 YS__FIELD_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__FIELD_COMMAND__dtorjjjj");
 u32 YS__FIELD_COMMAND__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
-    r15 = (u32)&D_00351228;
+    r15 = (u32)&ys_player_command_vtable;
     ((VObj321*)r4)->vt = r15;
     r14 = (u32)((s32)r4 + (2496));
     r4 = r14;
@@ -148,11 +148,11 @@ namespace n00320768 {
 // set_vtbl_36eb28_then_call
 void func_00106420(void*) asm("func_00106420");
 void func_001d48b0(void*) asm("func_001d48b0");
-extern u8 D_00351228[] asm("D_00351228");
+extern u8 ys_player_command_vtable[] asm("ys_player_command_vtable");
 /*TARGET 00320768*/
 void YS__FIELD_COMMAND__dtor_delete(u8* p) asm("YS__FIELD_COMMAND__dtor_delete");
 void YS__FIELD_COMMAND__dtor_delete(u8* p) {
-    ((VObjP320*)p)->vt = D_00351228;
+    ((VObjP320*)p)->vt = ys_player_command_vtable;
     func_001d48b0(p + 0x9c0);
     func_00106420(p);
 }
@@ -385,9 +385,9 @@ void YS__VOICE__dtor_base(u32) asm("_Z20YS__VOICE__dtor_basej");
 void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
 void func_0016a358(u32) asm("_Z13func_0016a358j");
 extern u32 D_003503e0 asm("D_003503e0");
-extern u32 D_00350e48 asm("D_00350e48");
+extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 static inline u32 addr_D_003503e0() { return (u32)&D_003503e0; }
-static inline u32 addr_D_00350e48() { return (u32)&D_00350e48; }
+static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
 /*TARGET 00320a70*/
 void func_00320a70(u32 self) asm("func_00320a70");
 void func_00320a70(u32 self) {  // big_obj_dtor
@@ -889,7 +889,7 @@ void YS__CROWD_EVENT__dtor_delete(u32 self) {
 
 // 003212c8 (gap)
 namespace n003212c8 {
-extern u32 D_003521e0 asm("D_003521e0");
+extern u32 ys_trplayer_vtable asm("ys_trplayer_vtable");
 extern u32 D_0034e8b8 asm("D_0034e8b8");
 extern u32 D_0034ee08 asm("D_0034ee08");
 void YS__SINGLETON_SE__dtor(u32) asm("YS__SINGLETON_SE__dtor");
@@ -902,7 +902,7 @@ void big_obj_dtor(u32) asm("big_obj_dtor");
 void func_003212c8(u32 self) asm("func_003212c8");
 void func_003212c8(u32 self) {
     u32 s16 = self;
-    ((VObj321*)s16)->vt = (u32)&D_003521e0;
+    ((VObj321*)s16)->vt = (u32)&ys_trplayer_vtable;
     YS__SINGLETON_SE__dtor(s16 + 2932);
     ((VObj321*)s16)->vt = (u32)&D_0034e8b8;
     YS__VOICE_IOP__dtor(s16 + 2824);
@@ -1094,12 +1094,12 @@ void func_00321608(void* t) {
 // 00321620 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00321620 {
 u32 YS__MISSION_GAUGE__destroy(u32, u32, u32, u32) asm("_Z26YS__MISSION_GAUGE__destroyjjjj");
-extern u8 D_00352560 asm("D_00352560");
+extern u8 ys_mission_gauge_vtable asm("ys_mission_gauge_vtable");
 /*TARGET 00321620*/
 u32 func_00321620(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00321620jjjj");
 u32 func_00321620(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00352560;
+    r15 = (u32)&ys_mission_gauge_vtable;
     ((VObj321*)r4)->vt = r15;
     u32 (*fp_call4_001d1ed0)(u32, u32, u32, u32) = YS__MISSION_GAUGE__destroy;
     r2 = fp_call4_001d1ed0(r4, r5, r6, r7);
@@ -1113,12 +1113,12 @@ namespace n00321648 {
 void func_00106420(void*) asm("func_00106420");
 // 0x00316890: definition moved into src/libsupc++/eh_exception.cpp
 
-extern u32 D_00352560 asm("D_00352560");
+extern u32 ys_mission_gauge_vtable asm("ys_mission_gauge_vtable");
 void YS__MISSION_GAUGE__destroy(void*) asm("YS__MISSION_GAUGE__destroy");
 /*TARGET 00321648*/
 void YS__MISSION_GAUGE__dtor_delete(void** p) asm("YS__MISSION_GAUGE__dtor_delete");
 void YS__MISSION_GAUGE__dtor_delete(void** p) {
-    *p = &D_00352560;
+    *p = &ys_mission_gauge_vtable;
     YS__MISSION_GAUGE__destroy(p);
     func_00106420(p);
 }

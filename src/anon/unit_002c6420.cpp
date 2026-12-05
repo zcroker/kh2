@@ -49,7 +49,7 @@ struct C6490 {
     f32 dur;
 };
 void* kn__getCamera(s32) asm("kn__getCamera");  // buffer_get_by_index
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void worldmap__Camera__initialize(C6490*) asm("worldmap__Camera__initialize");
 f32 sinf(f32) asm("sinf");
 void* kn__getProjection(s32) asm("kn__getProjection");  // buffer_get_256
@@ -62,7 +62,7 @@ s32 worldmap__Camera__update(C6490* p) {
     V4 a = p->a1;
     V4 b = p->b1;
     if (p->t < p->dur) {
-        p->t += D_00349e10;
+        p->t += dk_vsync_func_frame_time;
         if (p->t < p->dur) {
             f32 s = sinf(p->t / p->dur * 1.5707964f);
             a = Lerp(p->a0, p->a1, s);
@@ -92,8 +92,8 @@ void worldmap__Camera__clear_flag0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 002c6610: scaled step towards a target, clamped (from batch_wcx.cpp)
 namespace n002c6610 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern f32 D_00349e18 asm("D_00349e18");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_inv_func_frame_time asm("dk_vsync_inv_func_frame_time");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 static inline void VSub(V4* d, V4* a, V4* b)
 {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
@@ -115,9 +115,9 @@ V4* vec3_toward_clamped_speed(V4* out, u32, V4* a, V4* b, f32 k, f32 lim)
     V4 t, d;
     VSub(&d, b, a);
     VScale(&t, &d, k);
-    f32 s = VNormalize(&t, &t) * D_00349e18;
+    f32 s = VNormalize(&t, &t) * dk_vsync_inv_func_frame_time;
     if (lim < s) s = lim;
-    VScale(out, &t, s * D_00349e10);
+    VScale(out, &t, s * dk_vsync_func_frame_time);
     return out;
 }
 }
@@ -125,7 +125,7 @@ V4* vec3_toward_clamped_speed(V4* out, u32, V4* a, V4* b, f32 k, f32 lim)
 // ---- 002c66b8: derived ctor, C2 copy (from batch_w82.cpp)
 namespace n002c66b8 {
 union PU82 { u8* p; u32 u; f32 f; };
-extern u8 D_00361da8[] asm("D_00361da8");
+extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
 extern u8 D_00361dc8[] asm("D_00361dc8");
 extern u8 D_01e2bdd0[] asm("D_01e2bdd0");
 extern u8 D_01e2bdc0[] asm("D_01e2bdc0");
@@ -136,7 +136,7 @@ void worldmap__ObjCamera__ctor(u8* a0, u32 a1, u32 a2) asm("worldmap__ObjCamera_
 void worldmap__ObjCamera__ctor(u8* a0, u32 a1, u32 a2)
 {
     *(u32*)(a0 + 84) = 0;
-    *(u32*)a0 = (u32)D_00361da8;
+    *(u32*)a0 = (u32)worldmap_camera_vtable;
     *(u32*)(a0 + 92) = 0;
     worldmap__Camera__initialize(a0);
     *(u32*)(a0 + 96) = a1;
@@ -158,14 +158,14 @@ namespace n002c6780 {
 union UA_002c6780 { u32 i; f32 f; u8* p; };
 void func_0031cc28(u8*) asm("_Z13func_0031cc28Ph");
 void worldmap__Camera__initialize(u8*) asm("worldmap__Camera__initialize");
-extern u8 D_00361da8[] asm("D_00361da8");
+extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
 extern u8 D_00361dc8[] asm("D_00361dc8");
 extern UA_002c6780 D_00361db8 asm("D_00361db8");
 extern u8 D_01e2bdd0[] asm("D_01e2bdd0");
 extern u8 D_01e2bdc0[] asm("D_01e2bdc0");
 void worldmap__ObjCamera__ctor_2(u8* p, u32 a1, u32 a2) asm("worldmap__ObjCamera__ctor_2");
 void worldmap__ObjCamera__ctor_2(u8* p, u32 a1, u32 a2) {
-    *(u32*)p = (u32)D_00361da8;
+    *(u32*)p = (u32)worldmap_camera_vtable;
     func_0031cc28(p + 84);
     ((UA_002c6780*)(p + 92))->i = 0;
     worldmap__Camera__initialize(p);
@@ -185,7 +185,7 @@ void worldmap__ObjCamera__ctor_2(u8* p, u32 a1, u32 a2) {
 
 // ---- 002c6850 / 002c6880 / 002c68b0: derived dtor D2, D1 and D0 (never written before)
 namespace n002c6850 {
-extern u8 D_00361da8[] asm("D_00361da8");
+extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
 extern u8 D_00361dc8[] asm("D_00361dc8");
 extern u8* D_00361db8 asm("D_00361db8");
 void func_00105110(u8*) asm("func_00105110");  // operator delete
@@ -193,7 +193,7 @@ static inline void Dtor(u8* p) {
     *(u8**)p = D_00361dc8;
     u8* s = D_00361db8;
     D_00361db8 = (s == p) ? 0 : s;
-    *(u8**)p = D_00361da8;
+    *(u8**)p = worldmap_camera_vtable;
 }
 void func_002c6850(u8* p) asm("func_002c6850");
 void func_002c6850(u8* p) { Dtor(p); }

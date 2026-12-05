@@ -12,19 +12,19 @@
 
 // 001c0638 (from src/anon/tiny.cpp)
 namespace n001c0638 {
-extern u32 D_01d49358 asm("D_01d49358");
+extern u32 sys_bons asm("sys_bons");
 void sys_table_set_bons(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_bonsjjjj");
 void sys_table_set_bons(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d49358 = (u32)a0;
+    sys_bons = (u32)a0;
 }
 } // n001c0638
 
 // 001c0648 (from src/anon/batch_w65.cpp)
 namespace n001c0648 {
-extern u8* D_01d49358 asm("D_01d49358");
+extern u8* sys_bons asm("sys_bons");
 u8* YS__BONUSLEVEL__find_entry(u32 key) asm("YS__BONUSLEVEL__find_entry");
 u8* YS__BONUSLEVEL__find_entry(u32 key) {
-    u8* t = D_01d49358;
+    u8* t = sys_bons;
     s32 n = ((SysTableU1c0*)t)->count;
     u8* e = ((SysTableU1c0*)t)->data;
     s32 i;
@@ -101,8 +101,8 @@ void YS__BONUSLEVEL__up(u8* p, Obj1c0* o) {
 namespace n001c0890 {
 struct BL1c08 { u8 pad[14080]; u8 count; u8 pad2[3]; u32 bits[1]; };
 struct T1c08 { u32 pad; s32 n; u8 e[1]; };
-extern BL1c08 D_0032bb30 asm("D_0032bb30");
-extern T1c08* D_01d49358 asm("D_01d49358");
+extern BL1c08 save_data asm("save_data");
+extern T1c08* sys_bons asm("sys_bons");
 u8* YS__BONUSLEVEL__find_entry(u32) asm("YS__BONUSLEVEL__find_entry");
 s32 YS__BONUSLEVEL__is_flag_set(u32) asm("YS__BONUSLEVEL__is_flag_set");
 u32 YS__SHEET__AllocPart(u8, s32) asm("YS__SHEET__AllocPart");
@@ -115,11 +115,11 @@ void bonuslevel_up(u32 id)
 {
     u8* e = YS__BONUSLEVEL__find_entry(id);
     if (YS__BONUSLEVEL__is_flag_set(id)) return;
-    BL1c08* bl = &D_0032bb30;
+    BL1c08* bl = &save_data;
     bl->count++;
     u32* bits = bl->bits;
     bits[id >> 5] |= 1 << (id & 31);
-    while (e < D_01d49358->e + D_01d49358->n * 16 && e[0] == id) {
+    while (e < sys_bons->e + sys_bons->n * 16 && e[0] == id) {
         u32 x = YS__SHEET__AllocPart(e[1], -1);  // state_dispatch_0_1_14
         YS__BONUSLEVEL__up(e, x);
         e += 16;
@@ -145,10 +145,10 @@ u32 YS__BONUSLEVEL__is_flag_set(u32 a0) {
 
 // 001c09f0 (from src/anon/tiny.cpp)
 namespace n001c09f0 {
-extern u32 D_01d49360 asm("D_01d49360");
+extern u32 sys_btlv asm("sys_btlv");
 void sys_table_set_btlv(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_btlvjjjj");
 void sys_table_set_btlv(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d49360 = (u32)a0;
+    sys_btlv = (u32)a0;
 }
 } // n001c09f0
 
@@ -159,13 +159,13 @@ void entry12_by_index_cached(s32) asm("entry12_by_index_cached");
 extern u8 D_01d49368[] asm("D_01d49368");
 extern void* D_00351338 asm("D_00351338");
 extern s32 D_01d4937c asm("D_01d4937c");
-extern u8 D_0032bae0 asm("D_0032bae0");
+extern u8 area_current asm("area_current");
 void func_001c0a00(s32 a) asm("func_001c0a00");
 void func_001c0a00(s32 a) {
     if (a == 0) {
         bonus_stats_accumulate(D_01d49368);
         D_00351338 = D_01d49368;
-        D_01d4937c = D_01d49368[D_0032bae0];
+        D_01d4937c = D_01d49368[area_current];
     } else {
         D_01d4937c = a;
         D_00351338 = 0;
@@ -297,7 +297,7 @@ struct Item { u8 p0[16]; u8 key[16]; };
 namespace n001c0ae0 {
 struct E { u32 id; u32 f4; u8 data[24]; };
 struct Tbl { u32 f0; s32 n; E e[1]; };
-extern Tbl* D_01d49360 asm("D_01d49360");
+extern Tbl* sys_btlv asm("sys_btlv");
 extern u32 D_0032f254[] asm("D_0032f254");
 void clear_bytes19(void*) asm("clear_bytes19");
 void add_bytes19(void*, void*) asm("add_bytes19");
@@ -305,8 +305,8 @@ void bonus_stats_accumulate(void* o) asm("bonus_stats_accumulate");
 void bonus_stats_accumulate(void* o)
 {
     clear_bytes19(o);
-    E* e = D_01d49360->e;
-    for (s32 i = 0; i < D_01d49360->n; i++, e++) {
+    E* e = sys_btlv->e;
+    for (s32 i = 0; i < sys_btlv->n; i++, e++) {
         if (D_0032f254[e->id >> 5] & (1 << (e->id & 31))) add_bytes19(o, e->data);
     }
 }
@@ -395,15 +395,15 @@ typedef struct Tab
   s32 n;
   Ent e[1];
 } Tab;
-extern Tab *D_01d49360 asm("D_01d49360");
+extern Tab *sys_btlv asm("sys_btlv");
 extern u32 D_0032f254[] asm("D_0032f254");
 void flag_table_set_bits_by_key(s32 key) asm("flag_table_set_bits_by_key");
 void flag_table_set_bits_by_key(s32 key)
 {
   s32 i;
-  Ent *e = D_01d49360->e;
+  Ent *e = sys_btlv->e;
   Tab *t;
-  for (i = 0; i < D_01d49360->n; i++)
+  for (i = 0; i < sys_btlv->n; i++)
   {
     if (e->key == key)
     {
@@ -441,12 +441,12 @@ u32 func_001c0c28() {
 
 // 001c0c38 (from src/anon/batch_w23.cpp)
 namespace n001c0c38 {
-extern u8* D_01d49360 asm("D_01d49360");
+extern u8* sys_btlv asm("sys_btlv");
 extern u32 D_00320888 asm("D_00320888");
 u8 bsearch(void*, void*, u32, s32, void*) asm("bsearch");
 s32 systable_bsearch(void* a) asm("systable_bsearch");
 s32 systable_bsearch(void* a) {
-    return bsearch(a, ((SysTableU1c0*)D_01d49360)->data, (u32)((SysTableU1c0*)D_01d49360)->count, 32, &D_00320888);
+    return bsearch(a, ((SysTableU1c0*)sys_btlv)->data, (u32)((SysTableU1c0*)sys_btlv)->count, 32, &D_00320888);
 }
 } // n001c0c38
 
@@ -1235,7 +1235,7 @@ struct W1957Obj {
 W1957Vec YS__OBJ__get_center_pos(W1957Obj*) asm("YS__OBJ__get_center_pos");
 void YS__ACTION_TORNADO__SetDir(W1957Obj*) asm("YS__ACTION_TORNADO__SetDir");
 void w1957_change_action(W1957Obj*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
-extern s32 D_003638d0 asm("D_003638d0");
+extern s32 rand_state asm("rand_state");
 static inline W1957Vec w1957_sub(const W1957Vec& a, const W1957Vec& b) {
     W1957Vec r;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder"
@@ -1249,8 +1249,8 @@ static inline f32 w1957_len(const W1957Vec& v) {
     return len;
 }
 static inline f32 w1957_frand(void) {
-    D_003638d0 = D_003638d0 * 0x10dcd;
-    return (f32)(u32)D_003638d0 * 2.3283064e-10f;
+    rand_state = rand_state * 0x10dcd;
+    return (f32)(u32)rand_state * 2.3283064e-10f;
 }
 static inline bool w1957_flag(W1957Obj* o) {
     return (o->info->flags & 2) || (o->flags & 0x40);
@@ -1277,15 +1277,15 @@ void YS__BTLOBJ__tornado(W1957Obj* self, W1957Tgt* tgt, u8 on) {
 
 // 001c1cc8 (gap)
 namespace n001c1cc8 {
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 rand_state asm("rand_state");
 void YS__ACTION_TORNADO__SetDir(u8*) asm("YS__ACTION_TORNADO__SetDir");
 void func_0017f540(u8*, s32, f32, f32) asm("func_0017f540");
 typedef void (*VF1cc8)(u8*, u8*, f32);
 void func_001c1cc8(u32, u8* p) asm("func_001c1cc8");
 void func_001c1cc8(u32, u8* p) {
     if (((YsObjU1c0*)p)->field_aac == 0) {
-        D_003638d0 = D_003638d0 * 0x10dcd;
-        f32 r = (f32)D_003638d0 * 2.3283064e-10f * 20.0f;
+        rand_state = rand_state * 0x10dcd;
+        f32 r = (f32)rand_state * 2.3283064e-10f * 20.0f;
         u8* o = (u8*)((YsObjU1c0*)p)->field_c;
         (*(VF1cc8*)(*(u8**)o + 12))(o, p, r);
         func_0017f540(((YsObjU1c0*)p)->motion, 4, 8.0f, 0.0f);
@@ -1335,7 +1335,7 @@ struct W1972Obj {
     f32 dist;               // 0xab0
     f32 f2740;              // 0xab4
 };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 static inline W1972Vec w1972_sub(const W1972Vec& a, const W1972Vec& b) {
     W1972Vec r;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder"
@@ -1377,7 +1377,7 @@ W1972Vec w1972_ctarget(W1972Obj* self) {
     d.y = 0.0f;
     w1972_norm(&d);
     w1972_addto(self->p20, w1972_scale(d, self->f2740));
-    return w1972_scale(self->p20, D_00349e10);
+    return w1972_scale(self->p20, dk_vsync_func_frame_time);
 }
 } // n001c1df8
 
@@ -1462,10 +1462,10 @@ void YS__ACTION_TORNADO__SetDir(u8* p)
 
 // 001c20d8 (from src/anon/tiny.cpp)
 namespace n001c20d8 {
-extern u32 D_01d49510 asm("D_01d49510");
+extern u32 sys_patn asm("sys_patn");
 void sys_table_set_patn(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_patnjjjj");
 void sys_table_set_patn(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d49510 = (u32)a0;
+    sys_patn = (u32)a0;
 }
 } // n001c20d8
 
@@ -1473,7 +1473,7 @@ void sys_table_set_patn(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c20e8 {
 struct E { u8 type; u8 v[31]; };
 struct Tbl { s32 pad; s32 n; E e[1]; };
-extern Tbl* D_01d49510 asm("D_01d49510");
+extern Tbl* sys_patn asm("sys_patn");
 struct C { u8 p[8]; u32 f; };
 struct Y { u8 p[0xc]; C* c; u8 q[0x160-0x10]; u32 fl; };
 struct Z { u8 p[0x588]; u32 f; };
@@ -1485,8 +1485,8 @@ static inline bool nchk(Y* y) { return !chk(y); }
 void YS__PATTERN__Convert(u32 mask, X* x, Y* y) asm("YS__PATTERN__Convert");
 void YS__PATTERN__Convert(u32 mask, X* x, Y* y) {
     if (x->fl & 4) return;
-    E* e = D_01d49510->e;
-    for (s32 i = 0; i < D_01d49510->n; i++, e++) {
+    E* e = sys_patn->e;
+    for (s32 i = 0; i < sys_patn->n; i++, e++) {
         // Constants held in locals: loop.c then keeps 1/7/8 in s5/s7/s8 like the original.
         s32 one = 1, seven = 7, eight = 8;
         s32 t = e->type;
@@ -1781,8 +1781,8 @@ void copy_2quads_and_ratio(f32* o, void* a, void* b, s32 n) {  // copy_2quads_an
 namespace n001c28f8 {
 struct G { f32 x, y, z, pad0; f32 ox, ry, oz, pad1; f32 sx, pad2, sz, pad3; s32 nx, ny, ix, iy; };
 struct V4 { f32 x, y, z, w; };
-extern u32 D_003638d0 asm("D_003638d0");
-static inline f32 frand(f32 max) { D_003638d0 = D_003638d0 * 0x10dcd; return (f32)D_003638d0 * 2.3283064e-10f * max; }
+extern u32 rand_state asm("rand_state");
+static inline f32 frand(f32 max) { rand_state = rand_state * 0x10dcd; return (f32)rand_state * 2.3283064e-10f * max; }
 s32 YS__MASSOBJ__APPEAR_ITER__exec(G* g, V4* o, u8 jit) asm("YS__MASSOBJ__APPEAR_ITER__exec");
 s32 YS__MASSOBJ__APPEAR_ITER__exec(G* g, V4* o, u8 jit) {
     if (g->iy >= g->ny) return 0;

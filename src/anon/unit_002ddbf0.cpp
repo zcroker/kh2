@@ -70,8 +70,8 @@ struct P {
     f32 f3056;
     f32 f3060;
 };
-extern void* D_00361f60 asm("D_00361f60");
-extern f32 D_00349e10 asm("D_00349e10");
+extern void* ti_mini_game_current asm("ti_mini_game_current");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void Ti__MGObj___OVR_begin(P*) asm("_Z21Ti__MGObj___OVR_beginPv");
 s32 lflag_check(u8*, u32) asm("_ZN2Ti5LFlag5checkEj");
 void lflag_zero(u8*) asm("_ZN2Ti5LFlag4zeroEv");
@@ -104,7 +104,7 @@ void func_002ddbf0(P* o)
     lflag_set(st, 0x1000, 0);
     change_action(o, 3);
     o->f264 |= 1;
-    g = D_00361f60;
+    g = ti_mini_game_current;
     if (g == 0) return;
     o->f3056 = 0.0f;
     if (o->prm == 0) return;

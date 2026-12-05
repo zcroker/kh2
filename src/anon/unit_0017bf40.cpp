@@ -327,7 +327,7 @@ struct Obj {
     u8 pad360[1704];
     u32 f2064;      // 2064
 };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 V kn__MotionPrototype0__calcLimitValue(Obj*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 V func_0017c290(void* self, Obj* o) asm("func_0017c290");
 V func_0017c290(void* self, Obj* o) {
@@ -342,7 +342,7 @@ V func_0017c290(void* self, Obj* o) {
     f32 w = v.w;
     if (0.0f < w) {
         v.normalize();
-        v = v * (w * D_00349e10);
+        v = v * (w * dk_vsync_func_frame_time);
         o->dir = v * w;
     } else {
         v.zero();

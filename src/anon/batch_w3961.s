@@ -4,7 +4,7 @@
 #   func_0021d048: GS packet builder around six hand-written VU0 transform/clip loops (vclipw/cfc2
 #     flag tests, vdiv/vwaitq perspective, vftoi4 output), GIF tags built in place, D_00359780 ring.
 #     Closest C: ~/re/kh2/tmp.w3961/best_0021d048.c (= best/0021d048_nsa.c, 310 lines off by
-#     difflib under _nsa): gcse/PRE of hi(D_01da8cd0) and the (flags&0x80) tests, GIF-tag scheduling,
+#     difflib under _nsa): gcse/PRE of hi(ppp_perf_counters) and the (flags&0x80) tests, GIF-tag scheduling,
 #     movz clamps, loop counter register.
 #     No symbol, written as literal lui/addiu values: 0x00370b10 (string for printf),
 #     0x00370b30 (u64 GIF tag constant), 0x00370b38/0x00370b3c/0x00370b40 (float constants),
@@ -96,14 +96,14 @@ func_0021d048:
 	andi	$15,$15,0x8
 	beqz	$15,.L0021e940
 	addu	$5,$4,$14
-	lui	$18,%hi(D_01da8cd0)
+	lui	$18,%hi(ppp_perf_counters)
 	lh	$13,2($4)
-	addiu	$14,$18,%lo(D_01da8cd0)
+	addiu	$14,$18,%lo(ppp_perf_counters)
 	lw	$15,12($14)
 	addu	$15,$15,$13
 	sw	$15,12($14)
 .L0021d184:
-	addiu	$13,$18,%lo(D_01da8cd0)
+	addiu	$13,$18,%lo(ppp_perf_counters)
 	lh	$12,2($4)
 	lw	$14,8($13)
 	lui	$15,%hi(D_00359970)
@@ -268,12 +268,12 @@ func_0021d048:
 	andi	$6,$6,0x8
 	beqz	$6,.L0021d41c
 	andi	$7,$7,0xffff
-	addiu	$14,$18,%lo(D_01da8cd0)
+	addiu	$14,$18,%lo(ppp_perf_counters)
 	lw	$15,28($14)
 	addu	$15,$15,$7
 	sw	$15,28($14)
 .L0021d41c:
-	addiu	$14,$18,%lo(D_01da8cd0)
+	addiu	$14,$18,%lo(ppp_perf_counters)
 	move	$12,$0
 	lw	$15,24($14)
 	addu	$15,$15,$7
@@ -1679,7 +1679,7 @@ func_0021d048:
 	nop
 .L0021e940:
 	b	.L0021d184
-	lui	$18,%hi(D_01da8cd0)
+	lui	$18,%hi(ppp_perf_counters)
 .L0021e948:
 	lui	$10,%hi(D_00359780)
 	lui	$13,%hi(D_00359788)

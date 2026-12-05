@@ -1,4 +1,4 @@
-/* 0020d1d0: draws one coloured render entry (soft-double scale of D_01d9e8c0.f56). */
+/* 0020d1d0: draws one coloured render entry (soft-double scale of ppp_proj_matrix.f56). */
 #include "../common/types.h"
 /* soft-double libcalls bound to the game copies (symbol equates, no code) */
 asm("dpsub = __subdf3");
@@ -27,10 +27,10 @@ typedef struct {
     u32 w68;
     u8 b72;
 } Req20d1d0;
-extern s32 D_01d9ea9c;
-extern Bank20d1d0* D_01d9e6e4;
-extern View20d1d0* D_01d9e6e8;
-extern Blk20d1d0 D_01d9e8c0;
+extern s32 ppp_stop;
+extern Bank20d1d0* ppp_data_header;
+extern View20d1d0* ppp_cur_pobj;
+extern Blk20d1d0 ppp_proj_matrix;
 extern f32 D_00354be0[];
 extern s32 D_00352be4, D_00352be8, D_00352bec, D_00352bf0, D_00352bf8, D_00352bfc;
 extern u64 D_00352c18;
@@ -50,7 +50,7 @@ void pppSnoMdlDttNormDraw(u8* base, Ent20d1d0* e, Ctx20d1d0* c)
     f32 save;
     struct { u8 v; } fl;
     s32 id;
-    if (D_01d9ea9c == 0) {
+    if (ppp_stop == 0) {
         f32 ax = pos[2];
         f32 vx = pos[1] + ax;
         f32 x = pos[0] + vx;
@@ -70,21 +70,21 @@ void pppSnoMdlDttNormDraw(u8* base, Ent20d1d0* e, Ctx20d1d0* c)
       r = col[8]; g = col[9]; bl = col[10];
       v[2] = bl; v[3] = a; v[0] = r; v[1] = g; }
     sceVu0ScaleVector(v, v, 0.0078125f);
-    save = D_01d9e8c0.f56;
-    D_01d9e8c0.f56 = save - e->f24 * 10000000.0 / m->f56;
-    r.p16 = &D_01d9e8c0;
+    save = ppp_proj_matrix.f56;
+    ppp_proj_matrix.f56 = save - e->f24 * 10000000.0 / m->f56;
+    r.p16 = &ppp_proj_matrix;
     r.p20 = m;
     r.p48 = v;
     r.p52 = v;
     r.p24 = spr_alloc(448);
     id = e->id;
-    r.p28 = D_01d9e6e4->tab[id].p28;
+    r.p28 = ppp_data_header->tab[id].p28;
     fl.v = e->b22;
     if (fl.v) r.f32_ = pos[0] * D_00354be0[0];
     else r.f32_ = pos[0];
     r.w36 = e->b21;
-    r.w56 = D_01d9e6e8->w144;
-    r.w60 = D_01d9e6e4->tab[id].w24;
+    r.w56 = ppp_cur_pobj->w144;
+    r.w60 = ppp_data_header->tab[id].w24;
     if (*r.p28 & 2) r.w64 = 0;
     else r.w64 = 1;
     r.w68 = fl.v;
@@ -98,7 +98,7 @@ void pppSnoMdlDttNormDraw(u8* base, Ent20d1d0* e, Ctx20d1d0* c)
     r.q40 = D_00352c18;
     r.b72 = e->b23;
     pppSnoMdlDttNormDrawPacket(&r, e->b28);
-    D_01d9e8c0.f56 = save;
+    ppp_proj_matrix.f56 = save;
     spr_free(448);
 }
 

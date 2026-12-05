@@ -32,8 +32,8 @@ struct TitleMode {
 struct TitleSave { u8 b[8]; };
 
 
-TitleMode D_0032b9a0;
-Allocator* D_0032b9cc = 0;
+TitleMode title_mode;
+Allocator* title_allocator = 0;
 TitleSave D_0032b9d0 = {{0}};
 union TitleFlags {
     s32 w;
@@ -71,22 +71,22 @@ void Setup(TASK* t) {
     zero_global_byte();
     dbuf_set_clear_color(0, 0, 0);
     pad_lock_all();
-    D_0032b9cc = func_00106178(YS__CACHE_BUFF__FixAlloc(0x400000), 0x400000);
+    title_allocator = func_00106178(YS__CACHE_BUFF__FixAlloc(0x400000), 0x400000);
     YS__FILE__ReadBackReserved("ovl_title.x", 0, 0);
     while (func_001688b8()) func_00102448(t, 0);
     func_003058a0(2);
     D_0032b9dc = 1;
-    func_01f18014(0, &D_0032b9a0);
+    func_01f18014(0, &title_mode);
 }
 
 void Ensure(TASK*) {
     func_003058a0(2);
-    func_01f18014(1, &D_0032b9a0);
-    Allocator* a = D_0032b9cc;
+    func_01f18014(1, &title_mode);
+    Allocator* a = title_allocator;
     D_0032b9dc = 0;
     func_00170c00(a);
     func_00170320(0);
-    D_0032b9cc = 0;
+    title_allocator = 0;
 }
 
 }  // namespace TITLE
@@ -94,8 +94,8 @@ void Ensure(TASK*) {
 extern "C" {
 
 void TITLE__Init(void) {
-    D_0032b9a0.setup = (void*)TITLE::Setup;
-    D_0032b9a0.ensure = (void*)TITLE::Ensure;
+    title_mode.setup = (void*)TITLE::Setup;
+    title_mode.ensure = (void*)TITLE::Ensure;
 }
 
 void TITLE__BootInit(void) {
@@ -106,22 +106,22 @@ void TITLE__BootInit(void) {
     memset(&D_0032b9d0, 0, sizeof(D_0032b9d0));
 }
 
-Allocator* TITLE__GetAllocator(void) { return D_0032b9cc; }
+Allocator* TITLE__GetAllocator(void) { return title_allocator; }
 
 void* TITLE__Alloc(u32 size) {
-    return D_0032b9cc->vt->alloc(D_0032b9cc, size, __builtin_return_address(0));
+    return title_allocator->vt->alloc(title_allocator, size, __builtin_return_address(0));
 }
 
 void TITLE__Free(void* p) {
-    D_0032b9cc->vt->free(D_0032b9cc, p);
+    title_allocator->vt->free(title_allocator, p);
 }
 
 u32 TITLE__CreateTask(s32 a, s32 b, void* fn) {
-    return func_00102788(D_0032b9a0.manager, a, b, fn);
+    return func_00102788(title_mode.manager, a, b, fn);
 }
 
 u32 TITLE__CreateThread(s32 a, s32 b, void* fn, u32 d) {
-    return TASK_MANAGER__create_thread(D_0032b9a0.manager, a, b, fn, d);
+    return TASK_MANAGER__create_thread(title_mode.manager, a, b, fn, d);
 }
 
 u32 title_get_flag_bit0(void) { return D_0032b9d8.w & 1; }
@@ -138,5 +138,5 @@ u32 func_00103058(void) { return (D_0032b9d8.w >> 3) & 1; }
 }
 
 TitleMode* getTitleMode() {
-    return &D_0032b9a0;
+    return &title_mode;
 }

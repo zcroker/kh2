@@ -48,7 +48,7 @@ struct YsSheet {
     s32 part_id;            // 0x254 (key for get_partram / AllocParty)
     s32 ref_count;          // 0x258 (AllocParty ++, Free --)
     YsSheetOwner* owner;    // 0x25c
-    u8* saveram;            // 0x260 (&D_0032e020)
+    u8* saveram;            // 0x260 (&saveram_battle)
     u8* field_264;          // 0x264
 };
 typedef char check_YsSheet_mp[(offsetof(YsSheet, mp) == 0x180) ? 1 : -1];
@@ -64,7 +64,7 @@ typedef char check_YsSheet_owner[(offsetof(YsSheet, owner) == 0x25c) ? 1 : -1];
 typedef char check_YsSheet_field_264[(offsetof(YsSheet, field_264) == 0x264) ? 1 : -1];
 typedef char check_YsSheet_size[(sizeof(YsSheet) == 0x268) ? 1 : -1];
 
-// Global parameter block behind the D_00352130 pointer (fields seen in this unit).
+// Global parameter block behind the ys_pref_player pointer (fields seen in this unit).
 struct YsParam {
     u8 pad_0x0[0x68];
     f32 field_68;           // 0x68 (drive time per drive level, see start_drive)

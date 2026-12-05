@@ -16,7 +16,7 @@ struct BGM_SLOT {
 };
 
 extern "C" {
-BGM_SLOT D_00347d30[2];
+BGM_SLOT dk_bgse_bgm_slots[2];
 s32 D_00347d50;
 u8 D_00347d54;
 u8 D_00347d55;
@@ -35,12 +35,12 @@ struct W1618Bgm { s32 f0; s32 id; s32 vol; u32 flags; };
 struct Flag36fd0 { u32 pad[3]; u32 f0 : 1; u32 f1 : 1; u32 rest : 30; };
 struct PadState { s32 a; s32 b; s32 c; u32 f; };
 struct P137180 { u32 cur; u32 prev; u32 f8; u32 flags; };
-extern Slot347d30 D_00347d30_clr[2] asm("D_00347d30");
-extern W1618Bgm D_00347d30_bgm[2] asm("D_00347d30");
-extern Flag36fd0 D_00347d30_flg[2] asm("D_00347d30");
-extern PadState D_00347d30_pad[2] asm("D_00347d30");
-extern P137180 D_00347d30_req[2] asm("D_00347d30");
-extern s32 D_00347d30_w asm("D_00347d30");
+extern Slot347d30 D_00347d30_clr[2] asm("dk_bgse_bgm_slots");
+extern W1618Bgm D_00347d30_bgm[2] asm("dk_bgse_bgm_slots");
+extern Flag36fd0 D_00347d30_flg[2] asm("dk_bgse_bgm_slots");
+extern PadState D_00347d30_pad[2] asm("dk_bgse_bgm_slots");
+extern P137180 D_00347d30_req[2] asm("dk_bgse_bgm_slots");
+extern s32 D_00347d30_w asm("dk_bgse_bgm_slots");
 extern s32 D_00347d40 asm("D_00347d40");
 extern s32 D_00347d44 asm("D_00347d44");
 
@@ -112,11 +112,11 @@ void dk::BGM::fieldExit() {
 }
 
 extern "C" {
-s32 func_00136b28(s32 i, s32 v) { return D_00347d30[i].id == v; }
-void bgm_slot_set_id(s32 i, s32 v) { D_00347d30[i].id = v; }
-void bgm_slot_set_cur(s32 i, s32 v) { D_00347d30[i].cur = v; }
-void bgm_slot_set_volume(s32 i, s32 v) { D_00347d30[i].vol = v; }
-s32 bgm_slot_get_volume(s32 i) { return D_00347d30[i].vol; }
+s32 func_00136b28(s32 i, s32 v) { return dk_bgse_bgm_slots[i].id == v; }
+void bgm_slot_set_id(s32 i, s32 v) { dk_bgse_bgm_slots[i].id = v; }
+void bgm_slot_set_cur(s32 i, s32 v) { dk_bgse_bgm_slots[i].cur = v; }
+void bgm_slot_set_volume(s32 i, s32 v) { dk_bgse_bgm_slots[i].vol = v; }
+s32 bgm_slot_get_volume(s32 i) { return dk_bgse_bgm_slots[i].vol; }
 
 // Load the music118 sound data into a temporary 64-byte aligned buffer, send it, free it.
 void dk__BGM__transferWaveFile(u32 a) {

@@ -26,8 +26,8 @@ typedef struct { u8 pad0[20]; s16* verts; u8 pad24[36 - 24]; } Md203b48;
 typedef struct { s16 model; s16 count; u16* idx; } Vs203b48;
 struct Bk203b48 { u8 pad0[16]; Md203b48* models; u8 pad20[4]; Vs203b48* sets; };
 typedef struct { s16 x, y, z; } Vx203b48;
-extern Wk203b48* D_01d9e6e8;
-extern Bk203b48* D_01d9e6e4;
+extern Wk203b48* ppp_cur_pobj;
+extern Bk203b48* ppp_data_header;
 f32 vu0_rand01_a(void);
 s8 megabirth_rand_spread_s8(u8);
 void fill_words(void*, s32, s32);
@@ -149,10 +149,10 @@ void megabirth_birth(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, 
         break;
     case 6: case 7: case 8: case 9: {
         Vs203b48* vs;
-        s16* verts = D_01d9e6e8->verts;
+        s16* verts = ppp_cur_pobj->verts;
         if (p->h208 < 0) break;
-        vs = &D_01d9e6e4->sets[p->h208];
-        if (!verts) verts = D_01d9e6e4->models[vs->model].verts;
+        vs = &ppp_data_header->sets[p->h208];
+        if (!verts) verts = ppp_data_header->models[vs->model].verts;
         switch (p->b200) {
         default:
         case 0:
@@ -291,10 +291,10 @@ void megabirth_birth(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, 
         sceVu0CopyMatrix(base, (f32*)ob);
         break;
     case 2:
-        sceVu0CopyMatrix(base, D_01d9e6e8->v16);
+        sceVu0CopyMatrix(base, ppp_cur_pobj->v16);
         break;
     case 3:
-        sceVu0MulMatrix(base, (f32*)ob, D_01d9e6e8->v16);
+        sceVu0MulMatrix(base, (f32*)ob, ppp_cur_pobj->v16);
         break;
     }
     if (cf) {
@@ -388,9 +388,9 @@ struct An204bd0 { u8 pad0[6]; s16 count; u8 pad8[16 - 8]; Fr204bd0 fr[1]; };
 struct Set204bd0 { An204bd0* an; u32 pad4; };
 struct Bk204bd0 { u8 pad0[20]; Set204bd0* sets; };
 struct Sys204bd0 { u8 pad0[168]; u64 flags; };
-extern s32 D_01d9ea9c;
-extern Sys204bd0* D_01d9e6e0;
-extern Bk204bd0* D_01d9e6e4_bd0 asm("D_01d9e6e4");
+extern s32 ppp_stop;
+extern Sys204bd0* ppp_part_mng;
+extern Bk204bd0* D_01d9e6e4_bd0 asm("ppp_data_header");
 void func_00204850_bd0(Em204bd0*, Pr204bd0*, Pt204bd0*, s32, Cf204bd0*) asm("megabirth_calc");
 void func_00203b48_bd0(s32, Em204bd0*, Pr204bd0*, s32, Pt204bd0*, Cl204bd0*, Cf204bd0*) asm("megabirth_birth");
 
@@ -402,8 +402,8 @@ void megabirth_update(s32 owner, Em204bd0* em, Pr204bd0* pr, s32 col)
     Cl204bd0* cl = em->col;
     Cf204bd0* cf = em->cf;
     s32 n = em->n;
-    if (D_01d9ea9c != 0) return;
-    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (ppp_stop != 0) return;
+    if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
     if (pr->anim == 0xffff) return;
     em->tick++;
     for (i = 0; i < n; i++) {

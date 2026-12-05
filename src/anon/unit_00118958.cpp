@@ -102,7 +102,7 @@ struct Who118998 {
     V118998 dir;
 };
 struct Ent118998;
-extern f32 D_00349e18 asm("D_00349e18");
+extern f32 dk_vsync_inv_func_frame_time asm("dk_vsync_inv_func_frame_time");
 Lead118998* func_00111e38(s32) asm("func_00111e38");
 void func_00190878(Tgt118998*, s32, s32) asm("func_00190878");
 s32 func_001b58a8(void) asm("func_001b58a8");
@@ -148,7 +148,7 @@ s32 kn__Stitch__lick(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 ch
     case 0: {
         w->dir = w->to - w->from;
         f32 len = w->dir.normalize();
-        f32 sp = len * D_00349e18;
+        f32 sp = len * dk_vsync_inv_func_frame_time;
         w->dir.w = sp;
         if (w->maxSpeed < sp) w->dir.w = w->maxSpeed;
         kn__Stitch__updateYawFromDir(w);
@@ -160,7 +160,7 @@ s32 kn__Stitch__lick(Who118998* w, Ent118998* e, Tgt118998* t, s32* score, u8 ch
     }
     case 1: {
         w->dir = w->to.sub(w->from);
-        f32 sp = w->dir.normalize() * D_00349e18;
+        f32 sp = w->dir.normalize() * dk_vsync_inv_func_frame_time;
         w->dir.w = sp;
         if (w->maxSpeed < sp) w->dir.w = w->maxSpeed;
         if (kn__Stitch__isNearTarget(w)) w->state++;

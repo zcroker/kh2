@@ -76,7 +76,7 @@ static inline void vsub(W78Vec* d, const W78Vec* a, const W78Vec* b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 static inline W78Vec operator-(const W78Vec& a, const W78Vec& b) { W78Vec r; vsub(&r, &a, &b); return r; }
-extern u8 D_0032bae0[] asm("D_0032bae0");
+extern u8 area_current[] asm("area_current");
 void YS__STDOBJ___OVR_initialize(u8*) asm("YS__STDOBJ___OVR_initialize");
 u32 func_0016c008(u8*, s32) asm("func_0016c008");
 u8* YS__TREASURE__TABLE__Get(u8, u8, u32) asm("YS__TREASURE__TABLE__Get");
@@ -86,7 +86,7 @@ void func_001a8678(u8*) asm("func_001a8678");
 void YS__TREASURE_BOX___OVR_initialize(u8* o) asm("YS__TREASURE_BOX___OVR_initialize");
 void YS__TREASURE_BOX___OVR_initialize(u8* o) {
     YS__STDOBJ___OVR_initialize(o);
-    u8* d = D_0032bae0;
+    u8* d = area_current;
     u32 v = func_0016c008(o, 1);
     u8* r = YS__TREASURE__TABLE__Get(d[0], d[1], v);
     *(u8**)(o + 2552) = r;
@@ -189,12 +189,12 @@ struct T1a8 { u32 w0; s32 n; E1a8 e[1]; };
 struct G1a8 { u8 pad[16]; u16 h[18]; };
 extern T1a8* D_01c6cc08 asm("D_01c6cc08");
 extern G1a8 D_01c6cc10 asm("D_01c6cc10");
-extern u8 D_0032bae0[] asm("D_0032bae0");
+extern u8 area_current[] asm("area_current");
 s32 YS__MEMBER__TABLE__InitArea(E1a8*, u8, u8) asm("YS__MEMBER__TABLE__InitArea");
 void YS__CACHE_BUFF__SetPlayerBlockSize(s32, s32) asm("YS__CACHE_BUFF__SetPlayerBlockSize");
 void YS__MEMBER__TABLE__InitArea_2(void) asm("YS__MEMBER__TABLE__InitArea_2");
 void YS__MEMBER__TABLE__InitArea_2(void) {
-    u8* p = D_0032bae0;
+    u8* p = area_current;
     s32 a = 0, b = 0;
     u8 k0 = p[0];
     s32 i;
@@ -286,12 +286,12 @@ void YS__MEMBER__MEMBER(u8* p) {
 
 // 001a8bd0 (from src/yasui/libys/member.cpp, YS::MEMBER::Get)
 namespace n001a8bd0 {
-extern u8 D_0032bae0 asm("D_0032bae0");
+extern u8 area_current asm("area_current");
 extern u8 D_0032f064 asm("D_0032f064");
 u32 MEMBER_Get(s32 index) asm("_ZN2YS6MEMBER3GetEi");
 u32 MEMBER_Get(s32 index) {
     if (index < 0) {
-        index = (s32)(u32)D_0032bae0;
+        index = (s32)(u32)area_current;
     }
     return (u32)((u32)index << 2) + (u32)&D_0032f064;
 }

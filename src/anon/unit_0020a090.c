@@ -19,7 +19,7 @@ typedef struct {
 typedef struct { u8 pad0[6]; s16 h6; } Shape20a090;
 typedef struct { Shape20a090* sh; s32 pad; } ShapeEnt20a090;
 typedef struct { u8 pad0[20]; ShapeEnt20a090* shapes; } Res20a090;
-extern Res20a090* D_01d9e6e4_20a090 asm("D_01d9e6e4"); /* same global as D_01d9e6e4, typed for this function */
+extern Res20a090* D_01d9e6e4_20a090 asm("ppp_data_header"); /* same global as ppp_data_header, typed for this function */
 s8 megabirth_filter_rand_spread_s8(u8);
 f32 vu0_rand01_c(void);
 void birth(Src20a090* s, Dst20a090* d, f32* pos)

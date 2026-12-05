@@ -9,10 +9,10 @@ struct LEnt { s16 a; s16 b; };
 struct LList { s32 n; LEnt e[1]; };
 struct It { u16 h0; u16 name; u16 h4; u16 id; };
 struct Dat { u8 kind; u8 pad[3]; u32 v; };
-extern u32 D_0035f200;
-extern u32 D_0035f214;
+extern u32 jiminy_list_sel;
+extern u32 jiminy_scroll_bar;
 extern u8* D_0035f604;
-extern LList* D_0035f600;
+extern LList* jm_mini_game_work;
 extern const s32 D_00374c2c;
 extern s32 D_00374c30;
 u8* func_002766d0(void);
@@ -46,8 +46,8 @@ void Tz__JmMiniGame__UpdateList(void)
     s32 t;
     s32 w;
     u8* base = func_002766d0();
-    s32 top = func_0028b038(D_0035f200);
-    Tz__ScrollBar__SetPos(D_0035f214, top);
+    s32 top = func_0028b038(jiminy_list_sel);
+    Tz__ScrollBar__SetPos(jiminy_scroll_bar, top);
     memset(D_0035f604 + 8720, 0, 320);
     memset(base + 0x110a0, 0, 640);
     for (i = 0; i < 10; i++) {
@@ -56,12 +56,12 @@ void Tz__JmMiniGame__UpdateList(void)
         *(u32*)(p + 408) = 0;
         func_00138c10(base + i * 408 + 0xa998, 2);
     }
-    s32 n = D_0035f600->n;
+    s32 n = jm_mini_game_work->n;
     if (n >= 11) n = 10;
     for (i = 0; i < n; i++) {
         s32 k = top + i;
-        s32 a = D_0035f600->e[k].a;
-        s32 b = D_0035f600->e[k].b;
+        s32 a = jm_mini_game_work->e[k].a;
+        s32 b = jm_mini_game_work->e[k].b;
         u8* o = D_0035f604 + RowOff(i);
         u8* buf = base + i * 64 + 0x110a0;
 #define it ((It*)a)
@@ -105,9 +105,9 @@ void Tz__JmMiniGame__UpdateList(void)
                 func_00192c90(func_00192048(it->h4), buf + w);
             }
         }
-        w = Tz__JmNewInfo__isMiniGameNew(D_0035f600->e[k].b);
+        w = Tz__JmNewInfo__isMiniGameNew(jm_mini_game_work->e[k].b);
         if (w) {
-            if (Tz__JmNewInfo__isMiniGameHist(D_0035f600->e[k].b)) t = D_00374c30;
+            if (Tz__JmNewInfo__isMiniGameHist(jm_mini_game_work->e[k].b)) t = D_00374c30;
             else t = D_00374c2c;
             func_00138c10(base + i * 408 + 0xa998, t);
         }

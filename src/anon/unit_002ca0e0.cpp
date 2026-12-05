@@ -28,9 +28,9 @@ extern "C" const u16 D_00375850[12] = { 0x4a4d, 0x4a4e, 0x4a4f, 0x4a50, 0x4a51, 
 // ---- 002ca0e0 (from batch_w64.cpp)
 namespace n002ca0e0 {
 // ---------------------------------------------------------------------------
-extern char D_00361e38[] asm("D_00361e38");
-extern char D_00347f98[] asm("D_00347f98");
-extern char D_0035eb98[] asm("D_0035eb98");
+extern char dk_wm_glanding_vtable[] asm("dk_wm_glanding_vtable");
+extern char dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern char tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8* D_00361e28 asm("D_00361e28");
 void func_0031a838(u8*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
@@ -46,12 +46,12 @@ void func_002c5f48(void) asm("func_002c5f48");
 void dk__WM_GLANDING__WM_GLANDING_2(WMGlanding* p) asm("dk__WM_GLANDING__WM_GLANDING_2");
 // Constructor; registers itself as the global instance.
 void dk__WM_GLANDING__WM_GLANDING_2(WMGlanding* p) {
-    *(u32*)&p->layout.vtbl = (u32)D_00347f98;
-    *(u32*)&p->vtbl = (u32)D_00361e38;
+    *(u32*)&p->layout.vtbl = (u32)dk_obj2d_vtable;
+    *(u32*)&p->vtbl = (u32)dk_wm_glanding_vtable;
     p->field_c = 0;
     p->flags = 0;
     func_0031a838(p->layout.field_c);
-    *(u32*)&p->layout.vtbl = (u32)D_0035eb98;
+    *(u32*)&p->layout.vtbl = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(p->layout.image_freeze);  // obj_ctor_36eac8
     YI__LAYOUT__LAYOUT(p->layout.yi_layout);  // obj_ctor_36eae8
     p->select = 0;
@@ -73,9 +73,9 @@ void func_0031a838(void*) asm("func_0031a838");
 
 // 002ee730: moved to src/menu/tutorial_widget.cpp
 
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_00361e38[] asm("D_00361e38");
-extern u8 D_0035eb98[] asm("D_0035eb98");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 dk_wm_glanding_vtable[] asm("dk_wm_glanding_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 // obj_ctor_36eac8
 void YI__LAYOUT__LAYOUT(void*) asm("YI__LAYOUT__LAYOUT");
@@ -87,12 +87,12 @@ void func_002c5f48(void) asm("func_002c5f48");
 extern union { WMGlanding* v; u8 c; } D_00361e28 asm("D_00361e28");
 void dk__WM_GLANDING__WM_GLANDING(WMGlanding* p) asm("dk__WM_GLANDING__WM_GLANDING");
 void dk__WM_GLANDING__WM_GLANDING(WMGlanding* p) {
-    *(u32*)&p->layout.vtbl = (u32)D_00347f98;
-    *(u32*)&p->vtbl = (u32)D_00361e38;
+    *(u32*)&p->layout.vtbl = (u32)dk_obj2d_vtable;
+    *(u32*)&p->vtbl = (u32)dk_wm_glanding_vtable;
     p->field_c = 0;
     p->flags = 0;
     func_0031a838(p->layout.field_c);
-    *(u32*)&p->layout.vtbl = (u32)D_0035eb98;
+    *(u32*)&p->layout.vtbl = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(p->layout.image_freeze);  // obj_ctor_36eac8
     YI__LAYOUT__LAYOUT(p->layout.yi_layout);  // obj_ctor_36eae8
     p->select = 0;
@@ -109,11 +109,11 @@ void dk__WM_GLANDING__WM_GLANDING(WMGlanding* p) {
 
 // ---- 002ca200: D2 dtor (never written before; the D0 at 0x2ca320 without the free)
 namespace n002ca200 {
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00361e38[] asm("D_00361e38");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_wm_glanding_vtable[] asm("dk_wm_glanding_vtable");
 extern u8* D_00361e28 asm("D_00361e28");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 void dk__WM_TOTAL_INFO__start(u8*) asm("dk__WM_TOTAL_INFO__start");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
@@ -121,27 +121,27 @@ void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 void func_002ca200(WMGlanding* o) asm("func_002ca200");
 void func_002ca200(WMGlanding* o)
 {
-    *(u8**)&o->vtbl = D_00361e38;
+    *(u8**)&o->vtbl = dk_wm_glanding_vtable;
     D_00361e28 = D_00361e28 == (u8*)o ? 0 : D_00361e28;
     dk__WM_TOTAL_INFO__start((u8*)o);
-    *(u8**)&o->light_cur.vtbl = D_00347e60;
+    *(u8**)&o->light_cur.vtbl = dk_sprite_vtable;
     func_00239870(o->light_cur.field_18);
-    *(u8**)&o->light_cur.vtbl = D_00347f98;
-    *(u8**)&o->layout.vtbl = D_0035eb98;
+    *(u8**)&o->light_cur.vtbl = dk_obj2d_vtable;
+    *(u8**)&o->layout.vtbl = tz_layout_vtable;
     YI__LAYOUT__dtor(o->layout.yi_layout);
     YI__IMAGE_FREEZE__dtor(o->layout.image_freeze);
-    *(u8**)&o->layout.vtbl = D_00347f98;
-    *(u8**)&o->vtbl = D_00347f98;
+    *(u8**)&o->layout.vtbl = dk_obj2d_vtable;
+    *(u8**)&o->vtbl = dk_obj2d_vtable;
 }
 }  // namespace n002ca200
 
 // ---- 002ca290: D1 dtor (never written before; same body as D2)
 namespace n002ca290 {
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00361e38[] asm("D_00361e38");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_wm_glanding_vtable[] asm("dk_wm_glanding_vtable");
 extern u8* D_00361e28 asm("D_00361e28");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 void dk__WM_TOTAL_INFO__start(u8*) asm("dk__WM_TOTAL_INFO__start");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
@@ -149,29 +149,29 @@ void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 void func_002ca290(WMGlanding* o) asm("func_002ca290");
 void func_002ca290(WMGlanding* o)
 {
-    *(u8**)&o->vtbl = D_00361e38;
+    *(u8**)&o->vtbl = dk_wm_glanding_vtable;
     D_00361e28 = D_00361e28 == (u8*)o ? 0 : D_00361e28;
     dk__WM_TOTAL_INFO__start((u8*)o);
-    *(u8**)&o->light_cur.vtbl = D_00347e60;
+    *(u8**)&o->light_cur.vtbl = dk_sprite_vtable;
     func_00239870(o->light_cur.field_18);
-    *(u8**)&o->light_cur.vtbl = D_00347f98;
-    *(u8**)&o->layout.vtbl = D_0035eb98;
+    *(u8**)&o->light_cur.vtbl = dk_obj2d_vtable;
+    *(u8**)&o->layout.vtbl = tz_layout_vtable;
     YI__LAYOUT__dtor(o->layout.yi_layout);
     YI__IMAGE_FREEZE__dtor(o->layout.image_freeze);
-    *(u8**)&o->layout.vtbl = D_00347f98;
-    *(u8**)&o->vtbl = D_00347f98;
+    *(u8**)&o->layout.vtbl = dk_obj2d_vtable;
+    *(u8**)&o->vtbl = dk_obj2d_vtable;
 }
 }  // namespace n002ca290
 
 // ---- 002ca320 (from batch_w67.cpp)
 namespace n002ca320 {
-extern u8 D_00347e60[] asm("D_00347e60");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 typedef void (*VFn2)(void*, void*);
-extern u8 D_00361e38[] asm("D_00361e38");
+extern u8 dk_wm_glanding_vtable[] asm("dk_wm_glanding_vtable");
 extern u8* D_00361e28 asm("D_00361e28");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
-extern u8* D_00347f80 asm("D_00347f80");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
+extern u8* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__WM_TOTAL_INFO__start(u8*) asm("dk__WM_TOTAL_INFO__start");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
@@ -186,18 +186,18 @@ void dk__WM_GLANDING__dtor_delete(WMGlanding* o) asm("dk__WM_GLANDING__dtor_dele
 // 002ca320: destructor
 void dk__WM_GLANDING__dtor_delete(WMGlanding* o)
 {
-    *(u8**)&o->vtbl = D_00361e38;
+    *(u8**)&o->vtbl = dk_wm_glanding_vtable;
     D_00361e28 = D_00361e28 == (u8*)o ? 0 : D_00361e28;
     dk__WM_TOTAL_INFO__start((u8*)o);
-    *(u8**)&o->light_cur.vtbl = D_00347e60;
+    *(u8**)&o->light_cur.vtbl = dk_sprite_vtable;
     func_00239870(o->light_cur.field_18);
-    *(u8**)&o->light_cur.vtbl = D_00347f98;
-    *(u8**)&o->layout.vtbl = D_0035eb98;
+    *(u8**)&o->light_cur.vtbl = dk_obj2d_vtable;
+    *(u8**)&o->layout.vtbl = tz_layout_vtable;
     YI__LAYOUT__dtor(o->layout.yi_layout);  // set_vtbl_36eae8_then_call
     YI__IMAGE_FREEZE__dtor(o->layout.image_freeze);  // set_vtbl_36eac8_then_call
-    *(u8**)&o->layout.vtbl = D_00347f98;
-    *(u8**)&o->vtbl = D_00347f98;
-    u8* m = *(u8**)(D_00347f80 + 20);
+    *(u8**)&o->layout.vtbl = dk_obj2d_vtable;
+    *(u8**)&o->vtbl = dk_obj2d_vtable;
+    u8* m = *(u8**)(dk_obj2d_heap + 20);
     (*(VFn2*)(*(u8**)m + 4))(m, o);
 }
 }  // namespace n002ca320
@@ -568,7 +568,7 @@ void func_002cab98(u32 a0) {
     func_00138480(0);
     func_0014f2d8();
 
-    u32 t6 = D_00347f80;
+    u32 t6 = dk_obj2d_heap;
     u32 obj = (u32)((U2ca0e0Root*)t6)->heap;
     u32* vt = *(u32**)obj;
     u32 s0 = ((FnAlloc)vt[0])(obj, 652, 0);

@@ -56,11 +56,11 @@ struct M2c90c8 {
     s32 course;
     s32 mode;
 };
-extern u8 D_00361e10[] asm("D_00361e10");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347e40[] asm("D_00347e40");
+extern u8 dk_wm_glanding_info_vtable[] asm("dk_wm_glanding_info_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 extern M2c90c8* D_00361e00 asm("D_00361e00");
 extern u8 D_0033bc10[] asm("D_0033bc10");
 extern s16 D_003757d8[] asm("D_003757d8");
@@ -115,32 +115,32 @@ void func_002c87f8(M2c90c8* t, s32 course) asm("func_002c87f8");
 void func_002c87f8(M2c90c8* t, s32 course)
 {
     t->f12 = 0;
-    t->vt = (u32)D_00361e10;
+    t->vt = (u32)dk_wm_glanding_info_vtable;
     t->f24 = 0;
-    *(u32*)t->lay = (u32)D_00347f98;
+    *(u32*)t->lay = (u32)dk_obj2d_vtable;
     WP2c90c8* head = &t->head;
     W2c90c8* title = &t->title;
     func_0031a838(t->lay + 12);
-    *(u32*)t->lay = (u32)D_0035eb98;
+    *(u32*)t->lay = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(t->lay + 24);
     YI__LAYOUT__LAYOUT(t->lay + 48);
-    t->head.w.vt = (u32)D_00347f98;
+    t->head.w.vt = (u32)dk_obj2d_vtable;
     func_0031a838((u8*)&t->head + 12);
-    t->head.w.vt = (u32)D_00347e60;
+    t->head.w.vt = (u32)dk_sprite_vtable;
     func_00239700(t->head.w.seq);
     head->f408 = 0;
     t->title.f12 = 0;
-    t->title.vt = (u32)D_00347e60;
-    t->head.w.vt = (u32)D_00347e40;
+    t->title.vt = (u32)dk_sprite_vtable;
+    t->head.w.vt = (u32)dk_sprite_message_vtable;
     func_00239700(title->seq);
     W2c90c8* p;
     s32 i;
-    { W2c90c8* q; s32 n; for (q = t->a, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)D_00347e60; func_00239700(q->seq); } }
-    { W2c90c8* q; s32 n; for (q = t->b, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)D_00347e60; func_00239700(q->seq); } }
-    { W2c90c8* q; s32 n; for (q = t->c, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)D_00347e60; func_00239700(q->seq); } }
+    { W2c90c8* q; s32 n; for (q = t->a, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
+    { W2c90c8* q; s32 n; for (q = t->b, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
+    { W2c90c8* q; s32 n; for (q = t->c, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
     W2c90c8 (*row)[3] = t->d;
-    { for (s32 j = 2; j != -1; j--, row++) { W2c90c8* q; s32 n; for (q = *row, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)D_00347e60; func_00239700(q->seq); } } }
-    { W2c90c8* q; s32 n; for (q = t->e, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)D_00347e60; func_00239700(q->seq); } }
+    { for (s32 j = 2; j != -1; j--, row++) { W2c90c8* q; s32 n; for (q = *row, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } } }
+    { W2c90c8* q; s32 n; for (q = t->e, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
 
     asm("" : : "r"(row));
     t->cache = func_001708f8(worldmap__Manager__get2ldFile(), -1);
@@ -267,11 +267,11 @@ struct M2c90c8 {
     s32 course;
     s32 mode;
 };
-extern u8 D_00361e10[] asm("D_00361e10");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347e40[] asm("D_00347e40");
+extern u8 dk_wm_glanding_info_vtable[] asm("dk_wm_glanding_info_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 extern M2c90c8* D_00361e00 asm("D_00361e00");
 extern u8 D_0033bc10[] asm("D_0033bc10");
 extern s16 D_003757d8[] asm("D_003757d8");
@@ -326,32 +326,32 @@ void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(M2c90c8* t, s32 course) asm("dk__WM_
 void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(M2c90c8* t, s32 course)
 {
     t->f12 = 0;
-    t->vt = (u32)D_00361e10;
+    t->vt = (u32)dk_wm_glanding_info_vtable;
     t->f24 = 0;
-    *(u32*)t->lay = (u32)D_00347f98;
+    *(u32*)t->lay = (u32)dk_obj2d_vtable;
     WP2c90c8* head = &t->head;
     W2c90c8* title = &t->title;
     func_0031a838(t->lay + 12);
-    *(u32*)t->lay = (u32)D_0035eb98;
+    *(u32*)t->lay = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(t->lay + 24);
     YI__LAYOUT__LAYOUT(t->lay + 48);
-    t->head.w.vt = (u32)D_00347f98;
+    t->head.w.vt = (u32)dk_obj2d_vtable;
     func_0031a838((u8*)&t->head + 12);
-    t->head.w.vt = (u32)D_00347e60;
+    t->head.w.vt = (u32)dk_sprite_vtable;
     func_00239700(t->head.w.seq);
     head->f408 = 0;
     t->title.f12 = 0;
-    t->title.vt = (u32)D_00347e60;
-    t->head.w.vt = (u32)D_00347e40;
+    t->title.vt = (u32)dk_sprite_vtable;
+    t->head.w.vt = (u32)dk_sprite_message_vtable;
     func_00239700(title->seq);
     W2c90c8* p;
     s32 i;
-    { W2c90c8* q; s32 n; for (q = t->a, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)D_00347e60; func_00239700(q->seq); } }
-    { W2c90c8* q; s32 n; for (q = t->b, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)D_00347e60; func_00239700(q->seq); } }
-    { W2c90c8* q; s32 n; for (q = t->c, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)D_00347e60; func_00239700(q->seq); } }
+    { W2c90c8* q; s32 n; for (q = t->a, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
+    { W2c90c8* q; s32 n; for (q = t->b, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
+    { W2c90c8* q; s32 n; for (q = t->c, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
     W2c90c8 (*row)[3] = t->d;
-    { for (s32 j = 2; j != -1; j--, row++) { W2c90c8* q; s32 n; for (q = *row, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)D_00347e60; func_00239700(q->seq); } } }
-    { W2c90c8* q; s32 n; for (q = t->e, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)D_00347e60; func_00239700(q->seq); } }
+    { for (s32 j = 2; j != -1; j--, row++) { W2c90c8* q; s32 n; for (q = *row, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } } }
+    { W2c90c8* q; s32 n; for (q = t->e, n = 2; n != -1; n--, q++) { q->f12 = 0; q->vt = (u32)dk_sprite_vtable; func_00239700(q->seq); } }
 
     asm("" : : "r"(row));
     t->cache = func_001708f8(worldmap__Manager__get2ldFile(), -1);

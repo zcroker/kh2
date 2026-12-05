@@ -26,7 +26,7 @@ namespace n00110b00 {
 struct RayQ { Vec4 a, b, c, hit; u8 pad[48]; u64 on : 1, rest : 33, hitflag : 1, rest2 : 29; u8 pad2[24]; };
 extern "C" {
 extern u8 D_003a9250[];
-extern u8* D_00341708;
+extern u8* kn_friend_party_chara;
 s32 w146730(void*, u32) asm("_Z25aabbox_transform_verticesjjjj");
 void func_00319e90(RayQ*, void*);
 void dk__Octree__collisionToMap(RayQ*);
@@ -225,7 +225,7 @@ extern void* D_0035dcec;
 extern void* D_0035dcf0;
 extern E52* D_0035dcf4;
 extern E64* D_0035dcf8;
-extern void* D_0035dcfc;
+extern void* sa_event_entry_pool;
 extern E112* D_0035dd00;
 extern void* D_0035db14;
 }
@@ -255,7 +255,7 @@ s32 Tz__JmQuest__GetQuestStat(LRec* r);  // 0x002a99c8: definition moved into sr
 // ---- 002ba3e8
 namespace n002ba3e8 {
 extern "C" {
-extern u8 D_01e2a410[];
+extern u8 se_bank_table[];
 s32 func_002ba620(void);
 s32 SE_BANK__getBackGroundBank(u8*, u32, u32, s32*, s32*);
 s32 se_bank_alloc_slots(u8*, u32, u32, s32*, s32*);
@@ -278,9 +278,9 @@ struct Ch {
     u8 pad[320]; u8 mot[844]; Lv* lv; u8 pad2[1716]; u32 f2884; u8 pad3[32]; f32 timer; f32 tick; u8 flag; u8 pad4[3]; u8 eff[4];
 };
 extern "C" {
-extern f32 D_00349e10;
+extern f32 dk_vsync_func_frame_time;
 extern f32 D_0036e3bc;
-extern Cfg2* D_00352130;
+extern Cfg2* ys_pref_player;
 void YS__PLAYER___OVR_pre_exec(Ch*);
 s32 YS__MOTION__is_in_loop(u8*);
 void YS__SHEET__add_drive(Lv*, u32);  // ring_buffer_index
@@ -339,7 +339,7 @@ namespace n002d5958 {
 struct QV { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Info64 { u8 pad[48]; QV pos; };
 extern "C" {
-extern u32 D_00361f60;
+extern u32 ti_mini_game_current;
 void YS__OBJ__get_bone_matrix(u32, u32, Info64*);
 u8* YS__OBJ__Each(u8*);
 s32 func_0016a060(u8*);

@@ -23,7 +23,7 @@ f32 YS__OBJ__get_weight(u8*);
 void YS__MATH__VectorRotY(f32, VEC*, VEC*);
 void* func_001050d8(u32);
 void func_00105110(void*);
-extern f32 D_00349e10;
+extern f32 dk_vsync_func_frame_time;
 }
 
 static LIST<ATTRACT> D_01d5ba20;
@@ -147,7 +147,7 @@ VEC* YS__VACUUM__sum_movement(VEC* out, u8* b) {
     acc.w = acc.z = acc.y = acc.x = 0.0f;
     ATTRACT* n = 0;
     while ((n = NextAttract(n))) YS__VACUUM__add_movement(n, &acc, b);
-    asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(out), "r"(&acc), "f"(D_00349e10) : "$8", "memory");
+    asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(out), "r"(&acc), "f"(dk_vsync_func_frame_time) : "$8", "memory");
     return out;
 }
 

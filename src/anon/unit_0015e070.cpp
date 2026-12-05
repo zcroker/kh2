@@ -158,7 +158,7 @@ void dk__SpotBlend__draw(Owner15e070* o)
 
 // 0x15e3b8 (C2) / 0x15e4e0 (C1): class A constructor.
 namespace n15e3b8 {
-extern u8 D_0034c6e0[] asm("D_0034c6e0");
+extern u8 dk_spot_blend_vtable[] asm("dk_spot_blend_vtable");
 void rect_sprite_ctor_base(u8*) asm("rect_sprite_ctor_base");
 void rect_sprite_create_packet_2(u8*) asm("rect_sprite_create_packet_2");
 void func_0014b610(u8*, u64) asm("func_0014b610");
@@ -173,7 +173,7 @@ void func_0014b628(u8*, u64) asm("func_0014b628");
 void dk__SpotBlend__SpotBlend(u8* p) asm("dk__SpotBlend__SpotBlend");
 void dk__SpotBlend__SpotBlend(u8* p) {
     *(u32*)(p + 4) = 0;
-    *(u32*)p = (u32)D_0034c6e0;
+    *(u32*)p = (u32)dk_spot_blend_vtable;
     u8* a = p + 144;
     rect_sprite_ctor_base(a);
     rect_sprite_create_packet_2(p + 416);
@@ -207,14 +207,14 @@ void func_0014b5e8(u32, u64, u64) asm("func_0014b5e8");
 void rectbase_set_uv_point(u32, u32, u32) asm("rectbase_set_uv_point");
 void func_0014b628(u32, u64) asm("func_0014b628");
 void func_0014b220(u32, u32, u32, u32, u32) asm("func_0014b220");
-extern u8 D_0034c6e0[] asm("D_0034c6e0");
-extern u8 D_0034c6c8[] asm("D_0034c6c8");
+extern u8 dk_spot_blend_vtable[] asm("dk_spot_blend_vtable");
+extern u8 dk_model_sprite_vtable[] asm("dk_model_sprite_vtable");
 extern u8 D_004f3820[] asm("D_004f3820");
 void gm__SPRITEFROM3D__draw_common(u32 p) asm("gm__SPRITEFROM3D__draw_common");
 void gm__SPRITEFROM3D__draw_common(u32 p) {
     u32 s1, s2;
     *(u32*)(p + 4) = 0;
-    *(u32*)p = (u32)D_0034c6e0;
+    *(u32*)p = (u32)dk_spot_blend_vtable;
     s1 = p + 144;
     rect_sprite_ctor_base(s1);
     s2 = p + 416;
@@ -265,13 +265,13 @@ void dk__ModelSprite__draw(Owner15e608* o)
 
 // 0x15e8c8 (C2) / 0x15e9e0 (C1): class B constructor.
 namespace n15e3b8 {
-extern u8 D_0034c6c8[] asm("D_0034c6c8");
+extern u8 dk_model_sprite_vtable[] asm("dk_model_sprite_vtable");
 extern u8 D_004f3820[] asm("D_004f3820");
 void func_0014b220(u8*, u64, u64, u64, u64) asm("func_0014b220");
 void gm__FRAMEBUFFER__Init(u8* p) asm("gm__FRAMEBUFFER__Init");
 void gm__FRAMEBUFFER__Init(u8* p) {
     *(u32*)(p + 4) = 0;
-    *(u32*)p = (u32)D_0034c6c8;
+    *(u32*)p = (u32)dk_model_sprite_vtable;
     rect_sprite_create_packet_2(p + 80);
     *(u32*)(p + 864) = 0;
     func_0014b610(D_004f3820, 0x131000070ULL);
@@ -295,7 +295,7 @@ void dk__ModelSprite__ModelSprite(u32 p) {
     u32 s2;
     u32 g;
     *(u32*)(p + 4) = 0;
-    *(u32*)p = (u32)D_0034c6c8;
+    *(u32*)p = (u32)dk_model_sprite_vtable;
     s2 = p + 80;
     rect_sprite_create_packet_2(s2);
     *(u32*)(p + 864) = 0;

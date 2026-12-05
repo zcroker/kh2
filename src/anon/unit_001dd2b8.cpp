@@ -68,8 +68,8 @@ void ppp_part_calc_end_nop(void) asm("ppp_part_calc_end_nop");
 void pppDeleteMng(s32) asm("pppDeleteMng");
 void pppSetPartMatrix(W2045_M44*, s32, W2045_V4*, W2045_V4*) asm("pppSetPartMatrix");
 void pppSetFrameTime(f32) asm("pppSetFrameTime");
-extern f32 D_00349e10 asm("D_00349e10");
-extern W2045_Obj* D_00352ae0 asm("D_00352ae0");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+extern W2045_Obj* ryj_effect_list asm("ryj_effect_list");
 extern u8 D_00352b00[] asm("D_00352b00");
 static inline bool w2045_flag26(W2045_Obj* o) { u8 b = (o->flags >> 26) & 1; return b; }
 struct W2045_V4b { f32 x, y, z, w; } __attribute__((aligned(16)));
@@ -94,11 +94,11 @@ void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2) {
         : : "r"(&r), "r"(&m), "r"(&a1->m) : "memory");
     copy_quad4_if_diff(D_00352b00, &r);
     if (a2) func_00143f78(D_00352b00, &v0);
-    pppSetFrameTime(D_00349e10);
+    pppSetFrameTime(dk_vsync_func_frame_time);
     func_001b81e8();
     ppp_dec_timers_and_reset_current();
     W2045_Obj* next;
-    for (W2045_Obj* o = D_00352ae0; o; o = next) {
+    for (W2045_Obj* o = ryj_effect_list; o; o = next) {
         next = o->next;
         if (func_001dc9d0(o) && !w2045_flag26(o) && ryj__EFFECT__is_draw(o)) {
             if (o->h) {

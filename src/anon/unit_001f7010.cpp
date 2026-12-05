@@ -8,14 +8,14 @@ namespace n001f7010 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Mgr { u8 pad[0xa8]; u64 flags; };
 struct Ctx { u8 pad[12]; s32* off; };
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern Mgr* D_01d9e6e0 asm("D_01d9e6e0");
+extern s32 ppp_stop asm("ppp_stop");
+extern Mgr* ppp_part_mng asm("ppp_part_mng");
 s32 ke_born_pt_vec2_angle(V4*, f32*) asm("ke_born_pt_vec2_angle");
 f32 vu_sqrt_f12(f32) asm("vu_sqrt_f12");
 void func_001f7010(u8* o, u8* in, Ctx* c) asm("func_001f7010");
 void func_001f7010(u8* o, u8* in, Ctx* c) {
-    if (D_01d9ea9c != 0) return;
-    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (ppp_stop != 0) return;
+    if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
     s32* off = c->off;
     f32* v = (f32*)(o + off[1] + 160);
     f32 x = v[0];
@@ -45,9 +45,9 @@ struct F7Ctx { u8 pad[12]; F7Idx* idx; };
 struct F7Mot { f32 x, vx, ax; };
 struct F7Req { s32 id; s32 tex; f32 dx, dvx, dax; s32 sx; s32 sy; u8 frame; u8 f29; };
 struct F7Tex { u8 pad[16]; u32 bits; u8 pad2[16]; };
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern F7Gs* D_01d9e6e0 asm("D_01d9e6e0");
-extern F7Gs* D_01d9e6e4 asm("D_01d9e6e4");
+extern s32 ppp_stop asm("ppp_stop");
+extern F7Gs* ppp_part_mng asm("ppp_part_mng");
+extern F7Gs* ppp_data_header asm("ppp_data_header");
 extern u8* D_01d9eaa4 asm("D_01d9eaa4");
 union F7IdU { s32 v; u8 c; };
 union F7TagU { u64 v; u8 c; };
@@ -61,7 +61,7 @@ void pppKeMdlTfdDraw(u8* o, F7Req* r, F7Ctx* c) asm("pppKeMdlTfdDraw");
 void pppKeMdlTfdDraw(u8* o, F7Req* r, F7Ctx* c)
 {
     F7Mot* m = (F7Mot*)(o + c->idx->f8 + 160);
-    if (D_01d9ea9c == 0 && !(D_01d9e6e0->st & 0xff0000ff00ULL)) {
+    if (ppp_stop == 0 && !(ppp_part_mng->st & 0xff0000ff00ULL)) {
         m->vx += m->ax;
         m->x += m->vx;
         if (((F7IdU*)(o + 12))->v == ((F7IdU*)&r->id)->v) {
@@ -75,7 +75,7 @@ void pppKeMdlTfdDraw(u8* o, F7Req* r, F7Ctx* c)
         s32 off = r->tex * 36;
         u32 frame = r->frame * 4;
         u8* p = D_01d9eaa4 + 16;
-        u32 bits = ((F7Tex*)(D_01d9e6e4->ent + off))->bits;
+        u32 bits = ((F7Tex*)(ppp_data_header->ent + off))->bits;
         u8* q;
         sceGsSetDefLoadImage(p, ((bits >> 5) & 0x3fff) + frame, 4, (bits >> 19) & 0xf, 0, 0, 16, 16);
         ((F7TagU*)(p + 80))->v = 0x0800000000008100ULL;
@@ -128,9 +128,9 @@ struct Req1f7398 {
     f32 dy, dvy, day, dz, dvz, daz; u8 f56;
 };
 struct Tex1f7398 { u8 pad[16]; u32 bits; u8 pad2[16]; };
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern Gs1f7398* D_01d9e6e0_x13984 asm("D_01d9e6e0");
-extern Gs1f7398* D_01d9e6e4 asm("D_01d9e6e4");
+extern s32 ppp_stop asm("ppp_stop");
+extern Gs1f7398* D_01d9e6e0_x13984 asm("ppp_part_mng");
+extern Gs1f7398* ppp_data_header asm("ppp_data_header");
 extern u8* D_01d9eaa4 asm("D_01d9eaa4");
 union IdU1f7398 { s32 v; u8 c; };
 union TagU1f7398 { u64 v; u8 c; };
@@ -144,7 +144,7 @@ void pppKeMdlTfdUvDraw(u8* o, Req1f7398* r, Ctx1f7398* c) asm("pppKeMdlTfdUvDraw
 void pppKeMdlTfdUvDraw(u8* o, Req1f7398* r, Ctx1f7398* c)
 {
     Mot1f7398* m = (Mot1f7398*)(o + c->idx->f8 + 160);
-    if (D_01d9ea9c == 0 && !(D_01d9e6e0_x13984->st & 0xff0000ff00ULL)) {
+    if (ppp_stop == 0 && !(D_01d9e6e0_x13984->st & 0xff0000ff00ULL)) {
         m->vx += m->ax;
         m->vy += m->ay;
         m->vz += m->az;
@@ -168,7 +168,7 @@ void pppKeMdlTfdUvDraw(u8* o, Req1f7398* r, Ctx1f7398* c)
         s32 off = r->tex * 36;
         u32 frame = r->frame * 4;
         u8* p = D_01d9eaa4 + 16;
-        u32 bits = ((Tex1f7398*)(D_01d9e6e4->ent + off))->bits;
+        u32 bits = ((Tex1f7398*)(ppp_data_header->ent + off))->bits;
         u8* q;
         sceGsSetDefLoadImage(p, ((bits >> 5) & 0x3fff) + frame, 4, (bits >> 19) & 0xf, 0, 0, 16, 16);
         ((TagU1f7398*)(p + 80))->v = 0x0800000000008100ULL;
@@ -202,9 +202,9 @@ struct F7Ctx { u8 pad[12]; F7Idx* idx; };
 struct F7Mot { f32 x, vx, ax; };
 struct F7Req { s32 id; s32 tex; f32 dx, dvx, dax; s32 sx; s32 sy; u8 frame; u8 f29; };
 struct F7Tex { u8 pad[16]; u32 bits; u8 pad2[16]; };
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern F7Gs* D_01d9e6e0 asm("D_01d9e6e0");
-extern F7Gs* D_01d9e6e4 asm("D_01d9e6e4");
+extern s32 ppp_stop asm("ppp_stop");
+extern F7Gs* ppp_part_mng asm("ppp_part_mng");
+extern F7Gs* ppp_data_header asm("ppp_data_header");
 extern u8* D_01d9eaa4 asm("D_01d9eaa4");
 union F7IdU { s32 v; u8 c; };
 union F7TagU { u64 v; u8 c; };
@@ -218,7 +218,7 @@ void pppKeMdlTfd2Draw(u8* o, F7Req* r, F7Ctx* c) asm("pppKeMdlTfd2Draw");
 void pppKeMdlTfd2Draw(u8* o, F7Req* r, F7Ctx* c)
 {
     F7Mot* m = (F7Mot*)(o + c->idx->f8 + 160);
-    if (D_01d9ea9c == 0 && !(D_01d9e6e0->st & 0xff0000ff00ULL)) {
+    if (ppp_stop == 0 && !(ppp_part_mng->st & 0xff0000ff00ULL)) {
         m->vx += m->ax;
         m->x += m->vx;
         if (((F7IdU*)(o + 12))->v == ((F7IdU*)&r->id)->v) {
@@ -232,7 +232,7 @@ void pppKeMdlTfd2Draw(u8* o, F7Req* r, F7Ctx* c)
         s32 off = r->tex * 36;
         u32 frame = r->frame * 4;
         u8* p = D_01d9eaa4 + 16;
-        u32 bits = ((F7Tex*)(D_01d9e6e4->ent + off))->bits;
+        u32 bits = ((F7Tex*)(ppp_data_header->ent + off))->bits;
         u8* q;
         sceGsSetDefLoadImage(p, ((bits >> 5) & 0x3fff) + frame, 4, (bits >> 19) & 0xf, 0, 0, 16, 16);
         ((F7TagU*)(p + 80))->v = 0x0800000000008100ULL;
@@ -283,9 +283,9 @@ struct Req1f7878 {
     f32 dy, dvy, day, dz, dvz, daz; u8 f56;
 };
 struct Tex1f7878 { u8 pad[16]; u32 bits; u8 pad2[16]; };
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern Gs1f7878* D_01d9e6e0_x14045 asm("D_01d9e6e0");
-extern Gs1f7878* D_01d9e6e4_x14046 asm("D_01d9e6e4");
+extern s32 ppp_stop asm("ppp_stop");
+extern Gs1f7878* D_01d9e6e0_x14045 asm("ppp_part_mng");
+extern Gs1f7878* D_01d9e6e4_x14046 asm("ppp_data_header");
 extern u8* D_01d9eaa4 asm("D_01d9eaa4");
 union IdU1f7878 { s32 v; u8 c; };
 union TagU1f7878 { u64 v; u8 c; };
@@ -299,7 +299,7 @@ void pppKeMdlTfdUv2Draw(u8* o, Req1f7878* r, Ctx1f7878* c) asm("pppKeMdlTfdUv2Dr
 void pppKeMdlTfdUv2Draw(u8* o, Req1f7878* r, Ctx1f7878* c)
 {
     Mot1f7878* m = (Mot1f7878*)(o + c->idx->f8 + 160);
-    if (D_01d9ea9c == 0 && !(D_01d9e6e0_x14045->st & 0xff0000ff00ULL)) {
+    if (ppp_stop == 0 && !(D_01d9e6e0_x14045->st & 0xff0000ff00ULL)) {
         m->vx += m->ax;
         m->vy += m->ay;
         m->vz += m->az;

@@ -95,7 +95,7 @@ namespace n00120648 {
 // ---------------------------------------------------------------------------
 void kn__Model__ctor(void*) asm("kn__Model__ctor");
 // obj_ctor_347940
-extern char D_00347a28[] asm("D_00347a28");
+extern char kn_model_skl_vtable[] asm("kn_model_skl_vtable");
 struct Entry20648 { u32 b0 : 1; u32 m : 28; u32 b29 : 1; u32 hi : 2; u32 pad[7]; };
 struct Hdr20648 { u8 pad[0x1c]; s32 n; Entry20648 e[1]; };
 /*TARGET 00120648*/
@@ -105,7 +105,7 @@ void kn__ModelSKL__ctor_base(u8* self) asm("kn__ModelSKL__ctor_base");
 void kn__ModelSKL__ctor_base(u8* self) {
     kn__Model__ctor(self);  // obj_ctor_347940
     Hdr20648* h = *(Hdr20648**)(self + 4);
-    *(u32*)self = (u32)D_00347a28;
+    *(u32*)self = (u32)kn_model_skl_vtable;
     for (s32 i = 0; i < h->n; i++) {
         if (h->e[i].b0) *(u32*)(self + 12) |= 1;
         if (h->e[i].b29) *(u32*)(self + 12) |= 2;
@@ -120,12 +120,12 @@ struct FlagEnt { u32 f; u32 x[7]; };
 struct FlagHdr { u8 pad[28]; s32 n; FlagEnt e[1]; };
 void kn__Model__ctor(void*) asm("kn__Model__ctor");
 // obj_ctor_347940
-extern u8 D_00347a28[] asm("D_00347a28");
+extern u8 kn_model_skl_vtable[] asm("kn_model_skl_vtable");
 /*TARGET 001206e0*/
 void kn__ModelSKL__ctor(u32* p) asm("kn__ModelSKL__ctor");
 void kn__ModelSKL__ctor(u32* p) {
     kn__Model__ctor(p);  // obj_ctor_347940
-    p[0] = (u32)D_00347a28;
+    p[0] = (u32)kn_model_skl_vtable;
     FlagHdr* d = (FlagHdr*)p[1];
     s32 i;
     for (i = 0; i < d->n; i++) {
@@ -140,12 +140,12 @@ void kn__ModelSKL__ctor(u32* p) {
 // 00120778 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00120778 {
 u32 kn__Model__dtor_base(u32, u32, u32, u32) asm("_Z20kn__Model__dtor_basejjjj");
-extern u8 D_00347a28 asm("D_00347a28");
+extern u8 kn_model_skl_vtable asm("kn_model_skl_vtable");
 /*TARGET 00120778*/
 u32 kn__ModelSKL__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23kn__ModelSKL__dtor_basejjjj");
 u32 kn__ModelSKL__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00347a28;
+    r15 = (u32)&kn_model_skl_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_0011ee58)(u32, u32, u32, u32) = kn__Model__dtor_base;
     r2 = fp_call4_0011ee58(r4, r5, r6, r7);
@@ -156,12 +156,12 @@ u32 kn__ModelSKL__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001207a0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n001207a0 {
 u32 kn__Model__dtor_base(u32, u32, u32, u32) asm("_Z20kn__Model__dtor_basejjjj");
-extern u8 D_00347a28 asm("D_00347a28");
+extern u8 kn_model_skl_vtable asm("kn_model_skl_vtable");
 /*TARGET 001207a0*/
 u32 kn__ModelSKL__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18kn__ModelSKL__dtorjjjj");
 u32 kn__ModelSKL__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00347a28;
+    r15 = (u32)&kn_model_skl_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_0011ee58)(u32, u32, u32, u32) = kn__Model__dtor_base;
     r2 = fp_call4_0011ee58(r4, r5, r6, r7);
@@ -174,12 +174,12 @@ namespace n001207c8 {
 void kn__Model__dtor_base(void*) asm("kn__Model__dtor_base");
 // set_vtbl_347940
 void func_00106420(void*) asm("func_00106420");
-extern u8 D_00347a28 asm("D_00347a28");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
+extern u8 kn_model_skl_vtable asm("kn_model_skl_vtable");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 /*TARGET 001207c8*/
 void kn__ModelSKL__dtor_delete(void** p) asm("kn__ModelSKL__dtor_delete");
 void kn__ModelSKL__dtor_delete(void** p) {
-    *p = &D_00347a28;
+    *p = &kn_model_skl_vtable;
     kn__Model__dtor_base(p);  // set_vtbl_347940
     func_00106420(p);
 }

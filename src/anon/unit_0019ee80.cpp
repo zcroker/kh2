@@ -510,7 +510,7 @@ void func_0019f790() {
 // ---- 0019f7d0 from src/anon/batch_w1785.cpp
 namespace n0019f7d0 {
 struct Pair32 { u8 a; u8 b; };
-extern Pair32 D_0032bae0 asm("D_0032bae0");
+extern Pair32 area_current asm("area_current");
 extern void* D_01c62fb0 asm("D_01c62fb0");
 s8* func_00105ee8(s32) asm("func_00105ee8");
 struct Res168 { u32 x0; u32 x4; u32* x8; };
@@ -518,8 +518,8 @@ Res168* bar_find_named(void*, s32, s32, s32) asm("bar_find_named");
 u32* YS__PLACE__GetElem(s32 idx, s32 id) asm("YS__PLACE__GetElem");
 u32* YS__PLACE__GetElem(s32 idx, s32 id)
 {
-    s32 a = D_0032bae0.a;
-    if (idx < 0) idx = D_0032bae0.b;
+    s32 a = area_current.a;
+    if (idx < 0) idx = area_current.b;
     void* h = D_01c62fb0;
     if (id < 0) id = a;
     s8* p = func_00105ee8(id);

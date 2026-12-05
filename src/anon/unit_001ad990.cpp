@@ -19,11 +19,11 @@ void YS__FADE__start(u32 p, f32 a, f32 b, f32 t) {
 
 // ---- 001ad9c8 from src/anon/batch_w43.cpp
 namespace n001ad9c8 {
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 YS__FADE__exec(f32* p) asm("YS__FADE__exec");
 s32 YS__FADE__exec(f32* p) {                             
     if (p[1] == 0.0f) return 0;
-    f32 v = p[0] + p[1] * D_00349e10;
+    f32 v = p[0] + p[1] * dk_vsync_func_frame_time;
     p[0] = v;
     if (v <= 0.0f) {
         p[0] = 0.0f;

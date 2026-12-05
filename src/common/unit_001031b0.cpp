@@ -277,7 +277,7 @@ void menu_set_request_id(s32 id) {
 
 
 // Globals reached by address (shiftable build).
-extern u32 SR_0032ba14 asm("D_0032ba14");
+extern u32 SR_0032ba14 asm("menu_allocator");
 extern u32 SR_0032ba18 asm("D_0032ba18");
 extern u32 SR_0032ba20 asm("D_0032ba20");
 extern u8 SR_0032ba28 asm("D_0032ba28");
@@ -325,7 +325,7 @@ void func_001036d0__b9(void*, u32) asm("MENU__CreateAllocator_2");
 void* func_00106178__b9(void*, u32) asm("func_00106178");
 void* gumibattle_get_allocator__b9(void) asm("gumibattle_get_allocator");
 u8* YS__CACHE_BUFF__FixAlloc__b9(u32) asm("YS__CACHE_BUFF__FixAlloc");
-extern void* D_0032ba14__b9 asm("D_0032ba14");
+extern void* D_0032ba14__b9 asm("menu_allocator");
 extern void* D_0032ba18__b9 asm("D_0032ba18");
 extern s32 D_0032ba24__b9 asm("D_0032ba24");
 extern u8 D_0032ba30__b9 asm("D_0032ba30");
@@ -336,7 +336,7 @@ extern u8 D_01f4a014__b9[] asm("D_01f4a014");
 #define func_00106178 func_00106178__b9
 #define gumibattle_get_allocator gumibattle_get_allocator__b9
 #define YS__CACHE_BUFF__FixAlloc YS__CACHE_BUFF__FixAlloc__b9
-#define D_0032ba14 D_0032ba14__b9
+#define menu_allocator D_0032ba14__b9
 #define D_0032ba18 D_0032ba18__b9
 #define D_0032ba24 D_0032ba24__b9
 #define D_0032ba30 D_0032ba30__b9
@@ -346,7 +346,7 @@ extern u8 D_01f4a014__b9[] asm("D_01f4a014");
 // 0x103590: sets up the menu allocators: the given buffer, or one picked by the menu mode.
 void MENU__CreateAllocator(s32 lock, void* buf) {
     if (buf) {
-        D_0032ba14 = buf;
+        menu_allocator = buf;
         D_0032ba30 = 1;
         return;
     }
@@ -357,14 +357,14 @@ void MENU__CreateAllocator(s32 lock, void* buf) {
         MENU__CreateAllocator_2(p, 0xa0000);
     } else if (D_003a6a50 == 6) {
         p = D_01f4a014;
-        D_0032ba14 = func_00106178(p, 0x40000);
+        menu_allocator = func_00106178(p, 0x40000);
         D_0032ba18 = func_00106178(p + 0x40000, 0x2e000);
     } else if (m == 2) {
-        D_0032ba14 = gumibattle_get_allocator();
+        menu_allocator = gumibattle_get_allocator();
         D_0032ba18 = 0;
     } else {
         p = YS__CACHE_BUFF__FixAlloc(0xa0000);  // alloc_align128
-        D_0032ba14 = func_00106178(p, 0x38000);
+        menu_allocator = func_00106178(p, 0x38000);
         D_0032ba18 = func_00106178(p + 0x38000, 0x68000);
     }
     D_0032ba30 = lock != 0;
@@ -374,7 +374,7 @@ void MENU__CreateAllocator(s32 lock, void* buf) {
 #undef func_00106178
 #undef gumibattle_get_allocator
 #undef YS__CACHE_BUFF__FixAlloc
-#undef D_0032ba14
+#undef menu_allocator
 #undef D_0032ba18
 #undef D_0032ba24
 #undef D_0032ba30
@@ -384,12 +384,12 @@ void MENU__CreateAllocator(s32 lock, void* buf) {
 
 extern "C" {
 extern u8 D_01f18014__b10[] asm("D_01f18014");
-extern u32 D_0032ba14__b10 asm("D_0032ba14");
+extern u32 D_0032ba14__b10 asm("menu_allocator");
 extern u32 D_0032ba18__b10 asm("D_0032ba18");
 extern u8 D_0032ba30__b10 asm("D_0032ba30");
 u32 func_00106178__b10(void *, int) asm("func_00106178");
 #define D_01f18014 D_01f18014__b10
-#define D_0032ba14 D_0032ba14__b10
+#define menu_allocator D_0032ba14__b10
 #define D_0032ba18 D_0032ba18__b10
 #define D_0032ba30 D_0032ba30__b10
 #define func_00106178 func_00106178__b10
@@ -409,14 +409,14 @@ void MENU__CreateAllocator_2(u8 *base, int size)
   p = new_var2;
   n = size - 0x68000;
   new_var = new_var2;
-  D_0032ba14 = func_00106178(new_var, n);
+  menu_allocator = func_00106178(new_var, n);
   p += n;
   D_0032ba18 = func_00106178(p, 0x68000);
   D_0032ba30 = 1;
 }
 }
 #undef D_01f18014
-#undef D_0032ba14
+#undef menu_allocator
 #undef D_0032ba18
 #undef D_0032ba30
 #undef func_00106178
@@ -425,12 +425,12 @@ extern "C" {
 void func_00170c00__b11(void*) asm("func_00170c00");
 extern u8 D_0032ba30__b11 asm("D_0032ba30");
 extern s32 D_0032ba24__b11 asm("D_0032ba24");
-extern void* D_0032ba14__b11 asm("D_0032ba14");
+extern void* D_0032ba14__b11 asm("menu_allocator");
 extern u32 D_0032ba18__b11 asm("D_0032ba18");
 #define func_00170c00 func_00170c00__b11
 #define D_0032ba30 D_0032ba30__b11
 #define D_0032ba24 D_0032ba24__b11
-#define D_0032ba14 D_0032ba14__b11
+#define menu_allocator D_0032ba14__b11
 #define D_0032ba18 D_0032ba18__b11
 // 0x103748: MENU::DestoryAllocator(): frees the menu allocator unless locked or the mode is 1, 2 or 6.
 void MENU_DestoryAllocator(void) asm("_ZN4MENU16DestoryAllocatorEv");
@@ -440,10 +440,10 @@ void MENU_DestoryAllocator(void) {
         if (m == 1) goto done;
         if (m == 2) goto done;
         if (m == 6) goto done;
-        func_00170c00(D_0032ba14);
+        func_00170c00(menu_allocator);
     }
 done:
-    D_0032ba14 = 0;
+    menu_allocator = 0;
     D_0032ba18 = 0;
     D_0032ba30 = 0;
 }
@@ -451,7 +451,7 @@ done:
 #undef func_00170c00
 #undef D_0032ba30
 #undef D_0032ba24
-#undef D_0032ba14
+#undef menu_allocator
 #undef D_0032ba18
 
 extern "C" {
@@ -497,7 +497,7 @@ extern s32 D_0032ba64__b13 asm("D_0032ba64");
 extern s32 D_003a6a50__b13 asm("D_003a6a50");
 struct St32 { u8 pad[28]; s32 f28; };
 extern St32 D_0032b968__b13 asm("D_0032b968");
-extern St32 D_0032ba48__b13 asm("D_0032ba48");
+extern St32 D_0032ba48__b13 asm("gumi_battle_mode");
 extern u8 D_0032b9e8__b13[] asm("D_0032b9e8");
 #define MENU__SetPauseExitCallBack MENU__SetPauseExitCallBack__b13
 #define func_0014c9d8 func_0014c9d8__b13
@@ -520,7 +520,7 @@ extern u8 D_0032b9e8__b13[] asm("D_0032b9e8");
 #define D_0032ba64 D_0032ba64__b13
 #define D_003a6a50 D_003a6a50__b13
 #define D_0032b968 D_0032b968__b13
-#define D_0032ba48 D_0032ba48__b13
+#define gumi_battle_mode D_0032ba48__b13
 #define D_0032b9e8 D_0032b9e8__b13
 #define IsMode156(m) ((m) == 1 || (m) == 5 || (m) == 6)
 static inline bool Is984Two() { return D_0032b984 == 2; }
@@ -542,7 +542,7 @@ void MENU__pauseExecTask(void* a0)
             if (D_0032b968.f28) D_0032b968.f28 = 2;
         } else if (D_0032ba24 == 2) {
             func_0014df88(); func_0014e0d8();
-            if (D_0032ba48.f28) D_0032ba48.f28 = 2;
+            if (gumi_battle_mode.f28) gumi_battle_mode.f28 = 2;
         }
         set_global_byte1();  // set_global_byte1
         if (IsMode156(D_0032ba24)) r = func_001050c8();
@@ -580,7 +580,7 @@ void MENU__pauseExecTask(void* a0)
 #undef D_0032ba64
 #undef D_003a6a50
 #undef D_0032b968
-#undef D_0032ba48
+#undef gumi_battle_mode
 #undef D_0032b9e8
 
 extern "C" {
@@ -618,7 +618,7 @@ extern u32 D_0032ba24__b15 asm("D_0032ba24");
 extern u32 D_003a6a50__b15 asm("D_003a6a50");
 extern u8 D_0032ba1c__b15 asm("D_0032ba1c");
 extern u32 D_0032b968__b15 asm("D_0032b968");
-extern u32 D_0032ba48__b15 asm("D_0032ba48");
+extern u32 D_0032ba48__b15 asm("gumi_battle_mode");
 #define func_00105300 func_00105300__b15
 #define MENU__IsMapJump MENU__IsMapJump__b15
 #define zero_global_byte zero_global_byte__b15
@@ -633,7 +633,7 @@ extern u32 D_0032ba48__b15 asm("D_0032ba48");
 #define D_003a6a50 D_003a6a50__b15
 #define D_0032ba1c D_0032ba1c__b15
 #define D_0032b968 D_0032b968__b15
-#define D_0032ba48 D_0032ba48__b15
+#define gumi_battle_mode D_0032ba48__b15
 // 0x103a40: MENU::finalize().
 void func_00103a40(void) asm("_ZN4MENU8finalizeEv");
 void func_00103a40(void) {
@@ -662,7 +662,7 @@ void func_00103a40(void) {
 
     s0 = (u8*)&D_0032b968;
     if (*(u32*)(s0 + 28) == 0) {
-        s0 = (u8*)&D_0032ba48;
+        s0 = (u8*)&gumi_battle_mode;
         if (*(u32*)(s0 + 28) == 0) {
             return;
         }
@@ -686,7 +686,7 @@ void func_00103a40(void) {
 #undef D_003a6a50
 #undef D_0032ba1c
 #undef D_0032b968
-#undef D_0032ba48
+#undef gumi_battle_mode
 
 u32 func_00102788__b16(u32, u32, u32, u32) asm("func_00102788");
 extern u8 D_00330000__b16 asm("D_00330000");
@@ -710,16 +710,16 @@ u32 MENU__CreateTask(u32 a0, u32 a1, u32 a2, u32 a3) {
 #undef D_00330000
 
 extern "C" {
-extern void* D_0032b9ec__b17 asm("D_0032b9ec");
+extern void* D_0032b9ec__b17 asm("menu_task_manager");
 u32 func_00102818__b17(void*, u32, u32, u32, u32) asm("TASK_MANAGER__create_thread");
-#define D_0032b9ec D_0032b9ec__b17
+#define menu_task_manager D_0032b9ec__b17
 #define TASK_MANAGER__create_thread func_00102818__b17
 // 0x103b78: creates a coroutine task on the menu's manager.
 u32 MENU__CreateThread(u32 a, u32 b, u32 c, u32 d) {
-    return TASK_MANAGER__create_thread(D_0032b9ec, a, b, c, d);
+    return TASK_MANAGER__create_thread(menu_task_manager, a, b, c, d);
 }
 }
-#undef D_0032b9ec
+#undef menu_task_manager
 #undef TASK_MANAGER__create_thread
 
 extern u32 D_0032ba24__b18 asm("D_0032ba24");

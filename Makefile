@@ -80,7 +80,7 @@ $(BOUNDARIES):
 	@echo "error: missing $(BOUNDARIES)" >&2
 	@exit 1
 
-$(GEN)/objects.mk $(GEN)/layout_status.tsv $(GEN)/symbols.ld: $(BOUNDARIES) $(ROOT)/functions.tsv $(ROOT)/linked_units.tsv $(ROOT)/data_units.tsv $(TOOLS)/build_elf.py $(TOOLS)/common.py
+$(GEN)/objects.mk $(GEN)/layout_status.tsv $(GEN)/symbols.ld: $(BOUNDARIES) $(ROOT)/functions.tsv $(wildcard $(ROOT)/data_names.tsv) $(ROOT)/linked_units.tsv $(ROOT)/data_units.tsv $(TOOLS)/build_elf.py $(TOOLS)/common.py
 	@mkdir -p $(GEN)
 	@python3 $(TOOLS)/build_elf.py objects
 

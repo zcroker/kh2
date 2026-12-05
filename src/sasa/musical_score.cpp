@@ -9,10 +9,10 @@ struct Mgr228f18 { u8 pad[20]; Alc228f18* a; };
 typedef u8* (*AllocFn)(u8*, u32, u32);
 
 extern "C" {
-extern Mgr228f18* D_00347f80;
-extern u8 D_00347f98[];
-extern u8 D_00347e60[];
-extern u8 D_0035e190[];
+extern Mgr228f18* dk_obj2d_heap;
+extern u8 dk_obj2d_vtable[];
+extern u8 dk_sprite_vtable[];
+extern u8 sa_musical_score_vtable[];
 extern u8 D_0035e168[];
 void func_0031a838(void*);
 void func_00239700(void*);
@@ -55,13 +55,13 @@ void sa__MUSICAL_SCORE__create(Ow94* o, s32 n, s32 b, Desc94* d);
 void sa__MUSICAL_SCORE_BASE__create(void* a0, s32 a1);
 void func_00229830(Ow94* o);
 
-static inline void* w1992_kalloc(u32 n) { Alc228f18* a = D_00347f80->a; return a->vt->alloc(a, n, 0); }
-struct B228f18 { u32 vt; u8 pad[8]; u8 m12[12]; B228f18() { vt = (u32)D_00347f98; func_0031a838(m12); } };
-struct Sub228f18 : B228f18 { u8 m24[408 - 24]; Sub228f18() { vt = (u32)D_00347e60; func_00239700(m24); } };
-struct Mid228f18 : B228f18 { Mid228f18() { vt = (u32)D_0035e190; } };
+static inline void* w1992_kalloc(u32 n) { Alc228f18* a = dk_obj2d_heap->a; return a->vt->alloc(a, n, 0); }
+struct B228f18 { u32 vt; u8 pad[8]; u8 m12[12]; B228f18() { vt = (u32)dk_obj2d_vtable; func_0031a838(m12); } };
+struct Sub228f18 : B228f18 { u8 m24[408 - 24]; Sub228f18() { vt = (u32)dk_sprite_vtable; func_00239700(m24); } };
+struct Mid228f18 : B228f18 { Mid228f18() { vt = (u32)sa_musical_score_vtable; } };
 struct Outer228f18 : Mid228f18 { Sub228f18 subs[7]; u8 tail[20];
   void* operator new(unsigned int n) { return w1992_kalloc(n); } };
-struct B0228f18 { u32 vt; u8 pad[8]; u32 f12; u8 pad2[8]; B0228f18() { vt = (u32)D_0035e190; f12 = 0; } };
+struct B0228f18 { u32 vt; u8 pad[8]; u32 f12; u8 pad2[8]; B0228f18() { vt = (u32)sa_musical_score_vtable; f12 = 0; } };
 struct Outer0228f18 : B0228f18 { Sub228f18 subs[7]; u8 tail[20];
   void* operator new(unsigned int n) { return w1992_kalloc(n); } };
 
@@ -130,16 +130,16 @@ void sa__MUSICAL_SCORE1__update(W1572_Mgr* m) {
 }
 
 void musical_score1_new() {
-    u8* h = *(u8**)((u8*)D_00347f80 + 20);
+    u8* h = *(u8**)((u8*)dk_obj2d_heap + 20);
     u8* o = (**(AllocFn**)h)(h, 2476, 0);
     *(u32*)(o + 12) = 0;
     *(u8**)o = D_0035e168;
     u8* e = o + 24;
     s32 i = 5;
     do {
-        *(u8**)e = D_00347f98;
+        *(u8**)e = dk_obj2d_vtable;
         func_0031a838(e + 12);
-        *(u8**)e = D_00347e60;
+        *(u8**)e = dk_sprite_vtable;
         func_00239700(e + 24);
         e += 408;
     } while (--i != -1);

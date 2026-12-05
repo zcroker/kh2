@@ -93,10 +93,10 @@ static inline void addto(V4ff0& a, const V4ff0& b) {
     asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&a), "r"(&b) : "memory");
 }
 struct Obj4ff0 { V4ff0 pos; u8 p16[5]; u8 f21; u8 p22[42]; V4ff0 vel; u8 b80; u8 p81[3]; void* fn; };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void func_001c4ff0(Obj4ff0* o) asm("func_001c4ff0");
 void func_001c4ff0(Obj4ff0* o) {
-    addto(o->pos, o->vel * D_00349e10);
+    addto(o->pos, o->vel * dk_vsync_func_frame_time);
     if (o->b80) { o->b80--; return; }
     o->f21 -= 16;
     if (o->f21 == 0) { o->f21 = 0; o->fn = 0; }

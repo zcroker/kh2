@@ -16,7 +16,7 @@
 
 // ---- 0011a660 gap: C2 copy of the ctor after it
 namespace n0011a660 {
-extern u8 D_003478b0 asm("D_003478b0");
+extern u8 kn_chicken_little_vtable asm("kn_chicken_little_vtable");
 extern u8 D_00347880 asm("D_00347880");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0011a660");
@@ -24,7 +24,7 @@ u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 s0 = a0;
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     *(u32*)(s0 + 48) = 0;
-    *(volatile u32*)s0 = (u32)&D_003478b0;
+    *(volatile u32*)s0 = (u32)&kn_chicken_little_vtable;
     *(u32*)(s0 + 32) = 0;
     *(u32*)(s0 + 12) = 1;
     *(volatile u32*)(s0 + 16) = (u32)&D_00347880;
@@ -34,14 +34,14 @@ u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // ---- 0011a6b0 from src/anon/tiny_auto80_solver.cpp
 namespace n0011a6b0 {
-extern u8 D_003478b0 asm("D_003478b0");
+extern u8 kn_chicken_little_vtable asm("kn_chicken_little_vtable");
 extern u8 D_00347880 asm("D_00347880");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 u32 kn__ChickenLittle__ChickenLittle(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z32kn__ChickenLittle__ChickenLittlejjjjjjjj");
 u32 kn__ChickenLittle__ChickenLittle(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32* p = (u32*)a0;
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    p[0] = (u32)&D_003478b0;
+    p[0] = (u32)&kn_chicken_little_vtable;
     p[3] = 1;
     p[4] = (u32)&D_00347880;
     p[8] = 0;
@@ -54,11 +54,11 @@ u32 kn__ChickenLittle__ChickenLittle(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32
 namespace n0011a700 {
 u32 kn__FriendPersonality__dtor_base(...) asm("kn__FriendPersonality__dtor_base");
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
-extern u8 D_003478b0 asm("D_003478b0");
+extern u8 kn_chicken_little_vtable asm("kn_chicken_little_vtable");
 u32 kn__ChickenLittle__dtor_base(u32 a0) asm("_Z28kn__ChickenLittle__dtor_basej");
 u32 kn__ChickenLittle__dtor_base(u32 a0) {
     u32 r4 = a0, r2, r14, r15, r16;
-    r15 = (u32)&D_003478b0;
+    r15 = (u32)&kn_chicken_little_vtable;
     ((u32*)(u32)r4)[0] = r15;
     r16 = r4;
     r14 = ((u32*)(u32)r4)[12];
@@ -79,11 +79,11 @@ u32 kn__ChickenLittle__dtor_base(u32 a0) {
 namespace n0011a750 {
 u32 kn__FriendPersonality__dtor_base(...) asm("kn__FriendPersonality__dtor_base");
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
-extern u8 D_003478b0 asm("D_003478b0");
+extern u8 kn_chicken_little_vtable asm("kn_chicken_little_vtable");
 u32 kn__ChickenLittle__dtor(u32 a0) asm("_Z23kn__ChickenLittle__dtorj");
 u32 kn__ChickenLittle__dtor(u32 a0) {
     u32 r4 = a0, r2, r14, r15, r16;
-    r15 = (u32)&D_003478b0;
+    r15 = (u32)&kn_chicken_little_vtable;
     ((u32*)(u32)r4)[0] = r15;
     r16 = r4;
     r14 = ((u32*)(u32)r4)[12];
@@ -105,11 +105,11 @@ namespace n0011a7a0 {
 u32 func_00105110(...) asm("func_00105110");
 u32 kn__FriendPersonality__dtor_base(...) asm("kn__FriendPersonality__dtor_base");
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
-extern u8 D_003478b0 asm("D_003478b0");
+extern u8 kn_chicken_little_vtable asm("kn_chicken_little_vtable");
 u32 func_0011a7a0(u32 a0) asm("_Z13func_0011a7a0j");
 u32 func_0011a7a0(u32 a0) {
     u32 tmp;
-    u32 vt = (u32)&D_003478b0;
+    u32 vt = (u32)&kn_chicken_little_vtable;
     ((u32*)(u32)a0)[0] = vt;
     u32 s0 = a0;
     u32 t6 = *(u32*)((u32)a0 + (s32)(48));
@@ -531,7 +531,7 @@ void kn__ChickenLittle__start_limit(Ob_b0a8* o) {
 
 // ---- 0011b250 from src/anon/batch_w281.cpp
 namespace n0011b250 {
-extern u32 D_0034f240 asm("D_0034f240");
+extern u32 ys_status_flags asm("ys_status_flags");
 void* func_0010c778(void*) asm("func_0010c778");
 void func_00135aa0(void*) asm("func_00135aa0");
 u8* func_00111e38(s32) asm("func_00111e38");
@@ -557,7 +557,7 @@ void kn__ChickenLittle__end_limit(u8* p) {
         dk__LockOn__end(*(void**)(p + 48));
         *(void**)(p + 48) = 0;
     }
-    D_0034f240 &= ~0x4000;
+    ys_status_flags &= ~0x4000;
     func_0014ebd8();
     YS__FADE__start(c + 2100, 0.0f, 1.0f, 0.0f);
     YS__FADE__start((u8*)*(u32*)(p + 4) + 2100, 0.0f, 1.0f, 0.0f);

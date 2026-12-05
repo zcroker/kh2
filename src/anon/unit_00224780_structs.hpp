@@ -64,7 +64,7 @@ struct EvCmdName {
 U224780_CHECK(EvCmdName, size, 0x4);
 U224780_CHECK(EvCmdName, name, 0xa);
 
-// 40-byte index entry (table at D_0035dcfc, 96 entries; data at D_0035dd00, 112 bytes each).
+// 40-byte index entry (table at sa_event_entry_pool, 96 entries; data at D_0035dd00, 112 bytes each).
 struct IdxEntry {
     s32 kind;       // 0x0, -1 when unused
     u32 key;        // 0x4, search key

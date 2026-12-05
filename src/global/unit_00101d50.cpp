@@ -117,8 +117,8 @@ u32 D_0032b920;
 static u8 s_heap[0x10000];
 static PROC_LIST s_procs;
 
-extern u8 D_0032bb30[];
-extern PROC D_0032b9a0;
+extern u8 save_data[];
+extern PROC title_mode;
 
 void func_00101d50(void) {
     sound_system_init();
@@ -151,8 +151,8 @@ void func_00101d68(void) {
     GUMIBATTLE__Init();
     GUMIMENU__Init();
     dk_wm_gumi_noop();
-    SAVERAM__Init(D_0032bb30);
-    D_0032b9a0.start();
+    SAVERAM__Init(save_data);
+    title_mode.start();
     for (;;) {
         TASK_MANAGER__execAllTasks(D_0032b91c);
         D_0032b920 = (D_0032b920 + 1) % 1000;

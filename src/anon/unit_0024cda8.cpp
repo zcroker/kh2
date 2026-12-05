@@ -76,8 +76,8 @@ s32 ttpt_any_minigame_cleared(void) asm("ttpt_any_minigame_cleared");
 void ttpt_create_score_cursor(void) asm("ttpt_create_score_cursor");
 void Tz__TTPT__LoopAll(void) asm("Tz__TTPT__LoopAll");
 void func_0024d6b8(void) asm("func_0024d6b8");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8 D_0035edf0 asm("D_0035edf0");
 extern s32 D_0035edf4 asm("D_0035edf4");
 extern u8 D_0035edfc asm("D_0035edfc");
@@ -86,7 +86,7 @@ extern u8* D_0035edd8 asm("D_0035edd8");
 extern u8* D_0035eddc asm("D_0035eddc");
 extern u8* D_0035ede0 asm("D_0035ede0");
 extern u8* D_0035edec asm("D_0035edec");
-extern void* D_0035edcc asm("D_0035edcc");
+extern void* ttpt_top_sel asm("ttpt_top_sel");
 extern "C" u8 D_00372158[];
 extern "C" u8 D_00372190[];
 extern "C" u8 D_00372198[];
@@ -95,9 +95,9 @@ extern "C" u8 D_003721a8[];
 extern "C" u8 D_003721b0[];
 static inline u8* NewLayout(void) {
     u8* o = menu_alloc_caller(160);
-    *(u8**)o = D_00347f98;
+    *(u8**)o = dk_obj2d_vtable;
     func_0031a838(o + 12);
-    *(u8**)o = D_0035eb98;
+    *(u8**)o = tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(o + 24);
     YI__LAYOUT__LAYOUT(o + 48);
     return o;
@@ -134,8 +134,8 @@ void Tz__TTPT__Setup(void) {
         if (ok) {
             n = i; if (D_0035edf4) n = i + 3; if (Tz__SubMenu__isSetNew(0, n) == 0) D_0035edfc |= 1 << i;
             if (e->f10) sel = i;
-            Tz__Select__SetItem(D_0035edcc, i, 0, 0, D_0035edd4, e->f12, e, e->name);
-            o = func_002891b8(D_0035edcc, i);
+            Tz__Select__SetItem(ttpt_top_sel, i, 0, 0, D_0035edd4, e->f12, e, e->name);
+            o = func_002891b8(ttpt_top_sel, i);
             p = func_0023aa98(o + 24);
             *(s32*)(o + 432) = Tz__MenuUtil__GetAlignType(p);
             *(s32*)(o + 428) = func_0028ddd8(p);
@@ -144,16 +144,16 @@ void Tz__TTPT__Setup(void) {
         if (!(*(u8*)&e->on & 1)) func_00139570(o);
     }
     i = 0;
-    cnt = func_002892f8(D_0035edcc);
-    o = func_002891b8(D_0035edcc, 0); w = func_0023aa78(o + 24);
+    cnt = func_002892f8(ttpt_top_sel);
+    o = func_002891b8(ttpt_top_sel, 0); w = func_0023aa78(o + 24);
     half = (w * cnt) / 2; n = half;
     for (; i < cnt; i++) {
-        func_00138c68(func_002891b8(D_0035edcc, i), 0, w * i - n);
+        func_00138c68(func_002891b8(ttpt_top_sel, i), 0, w * i - n);
     }
-    Tz__Select__SetCurrent(D_0035edcc, sel, 0, -1, -1);
+    Tz__Select__SetCurrent(ttpt_top_sel, sel, 0, -1, -1);
     ttpt_pop_cursor_pos();
-    sel = func_002891e8(D_0035edcc);
-    Tz__Select__SetCurrent(D_0035edcc, sel, 1, 0, 2);
+    sel = func_002891e8(ttpt_top_sel);
+    Tz__Select__SetCurrent(ttpt_top_sel, sel, 1, 0, 2);
     n = 0xcb96; Tz__SmHelpMsg__Create(D_0035edec, 30003, D_0035edd4, D_00372158, D_00372190, D_00372198, D_003721a0, D_003721a8, D_003721b0, n, &tbl[sel], 0, 0);
     D_0035eddc = NewLayout();
     {
@@ -165,7 +165,7 @@ void Tz__TTPT__Setup(void) {
     Tz__MenuUtil__CreateLay(D_0035edd8, 30019, 0, 0, 33, 35, 0, 0, 0);
     Tz__Layout__SetImageCache(D_0035edd8);
     if (func_001a6d08(7) && ttpt_any_minigame_cleared()) {
-        func_0028af40(D_0035edcc, 512);
+        func_0028af40(ttpt_top_sel, 512);
         func_0028d980(D_0035ede0, 30011, 0, 0, D_0035edd4, 31, 33, 2887, 0);
         func_00139620(D_0035ede0);
         func_001395f8(D_0035ede0);
@@ -188,7 +188,7 @@ void Tz__TTPT__Setup(void) {
 namespace n0024d348 {
 struct Opt28 { u8 pad[8]; u8 text[8]; s8 def; u8 pad2; u16 id; u8 pad3[16]; };
 extern Opt28 D_00372298[] asm("D_00372298");
-extern u32 D_0035edd0 asm("D_0035edd0");
+extern u32 ttpt_sel asm("ttpt_sel");
 extern u32 D_0035edd4 asm("D_0035edd4");
 extern u32 D_0035edec asm("D_0035edec");
 void Tz__Select__SetItem(u32, s32, s32, s32, u32, u16, Opt28*, u8*) asm("Tz__Select__SetItem");
@@ -210,15 +210,15 @@ void Tz__TTPT__SetupSel(void)
     for (s32 i = 0; i < 2; i++) {
         Opt28* e = (Opt28*)((u8*)(i * 36) + (u32)D_00372298);
         if (e->def) sel = i;
-        Tz__Select__SetItem(D_0035edd0, i, 0, 0, D_0035edd4, e->id, e, (u8*)(i * 36) + (u32)D_00372298[0].text);
-        u8* o = func_002891b8(D_0035edd0, i);
-        Tz__Select__SetExOffset(D_0035edd0, i, func_0023aa78(o + 24), 0);
+        Tz__Select__SetItem(ttpt_sel, i, 0, 0, D_0035edd4, e->id, e, (u8*)(i * 36) + (u32)D_00372298[0].text);
+        u8* o = func_002891b8(ttpt_sel, i);
+        Tz__Select__SetExOffset(ttpt_sel, i, func_0023aa78(o + 24), 0);
         u32 x = func_0023aa98(o + 24);
         *(u32*)(o + 432) = Tz__MenuUtil__GetAlignType(x);
         *(u32*)(o + 428) = func_0028ddd8(x);
         func_001395f8(o);
     }
-    Tz__Select__SetCurrent(D_0035edd0, sel, 1, 0, 2);
+    Tz__Select__SetCurrent(ttpt_sel, sel, 1, 0, 2);
     func_002b4388(D_0035edec, &D_00372298[sel], 0);
 }
 }  // namespace n0024d348
@@ -234,7 +234,7 @@ u32 func_002891e8(u32) asm("func_002891e8");
 u8* ttpt_get_item_info(u32) asm("ttpt_get_item_info");
 void func_0028da70(u32, u32) asm("func_0028da70");
 extern u32 D_0035edd4 asm("D_0035edd4");
-extern u32 D_0035edcc asm("D_0035edcc");
+extern u32 ttpt_top_sel asm("ttpt_top_sel");
 extern u32 D_0035eddc asm("D_0035eddc");
 extern u32 D_0035edd8 asm("D_0035edd8");
 extern u32 D_0035ede0 asm("D_0035ede0");
@@ -244,9 +244,9 @@ extern u32 D_0035ede4 asm("D_0035ede4");
 void Tz__TTPT__LoopAll(void) asm("Tz__TTPT__LoopAll");
 void Tz__TTPT__LoopAll(void) {
     SETANIM(D_0035edd4, 32);
-    if (func_0028acc8(D_0035edcc)) {
-        func_0028ab20(D_0035edcc);
-        u8* s = ttpt_get_item_info(func_002891e8(D_0035edcc));
+    if (func_0028acc8(ttpt_top_sel)) {
+        func_0028ab20(ttpt_top_sel);
+        u8* s = ttpt_get_item_info(func_002891e8(ttpt_top_sel));
         SETANIM(D_0035eddc, *(s16*)(s + 4));
     }
     SETANIM(D_0035edd8, 35);
@@ -264,8 +264,8 @@ extern VObj* D_0035eddc asm("D_0035eddc");
 extern VObj* D_0035edd8 asm("D_0035edd8");
 extern VObj* D_0035ede0 asm("D_0035ede0");
 extern VObj* D_0035ede4 asm("D_0035ede4");
-extern u32 D_0035edcc asm("D_0035edcc");
-extern u32 D_0035edd0 asm("D_0035edd0");
+extern u32 ttpt_top_sel asm("ttpt_top_sel");
+extern u32 ttpt_sel asm("ttpt_sel");
 s32 func_00139d78(u32) asm("func_00139d78");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 void func_0028abe0(u32) asm("func_0028abe0");
@@ -276,8 +276,8 @@ void func_0024d5a8(void) {
     if (func_00139d78((u32)D_0035edd4)) D_0035edd4->vt[5](D_0035edd4);
     if (func_00139d78((u32)D_0035eddc)) D_0035eddc->vt[5](D_0035eddc);
     if (func_00139d78((u32)D_0035edd8)) D_0035edd8->vt[5](D_0035edd8);
-    if (func_0028acc8(D_0035edcc)) func_0028abe0(D_0035edcc);
-    if (func_0028acc8(D_0035edd0)) func_0028abe0(D_0035edd0);
+    if (func_0028acc8(ttpt_top_sel)) func_0028abe0(ttpt_top_sel);
+    if (func_0028acc8(ttpt_sel)) func_0028abe0(ttpt_sel);
     if (func_00139d78((u32)D_0035ede0)) D_0035ede0->vt[5](D_0035ede0);
     if (func_00139d78((u32)D_0035ede4)) D_0035ede4->vt[5](D_0035ede4);
     ttpt_leave_new_marks();
@@ -293,8 +293,8 @@ void func_0024d6b8(void) { D_0035edf0 = 0; }
 
 // 0024d6c8 (was src/anon/batch_w77.cpp)
 namespace n0024d6c8 {
-extern u32 D_0035edcc asm("D_0035edcc");
-extern u32 D_0035edd0 asm("D_0035edd0");
+extern u32 ttpt_top_sel asm("ttpt_top_sel");
+extern u32 ttpt_sel asm("ttpt_sel");
 extern u32 D_0035edd4 asm("D_0035edd4");
 extern u32 D_0035edd8 asm("D_0035edd8");
 extern u32 D_0035eddc asm("D_0035eddc");
@@ -314,7 +314,7 @@ s32 Tz__TTPT__Control(void)
     s32 st = func_00287bc0();
     Tz__MenuBase__SaveMode();  // copy_globals_3words
     if (func_00287db0()) {
-        if (func_0028acc8(D_0035edcc) || func_0028acc8(D_0035edd0) || func_00139d78(D_0035edd4) || func_00139d78(D_0035edd8) || func_00139d78(D_0035eddc)) return 0;
+        if (func_0028acc8(ttpt_top_sel) || func_0028acc8(ttpt_sel) || func_00139d78(D_0035edd4) || func_00139d78(D_0035edd8) || func_00139d78(D_0035eddc)) return 0;
         MENU__pauseExit();
         return 1;
     }
@@ -343,7 +343,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 // 0028fe38: moved to src/anon/unit_0028f1e0.cpp
 // ---- 0024e5b0
-extern u32 D_0035edcc asm("D_0035edcc");
+extern u32 ttpt_top_sel asm("ttpt_top_sel");
 // 0x0024be68: definition moved into src/anon/unit_0024ba58.cpp
 
 // --------------------
@@ -369,16 +369,16 @@ void func_00287cc0(s32) asm("func_00287cc0");
 void Tz__TTPT__CtrlTop() asm("Tz__TTPT__CtrlTop");
 void Tz__TTPT__CtrlTop() {
     s32 a = func_00287cd0();
-    s32 r = func_00289380_x8809(D_0035edcc);
+    s32 r = func_00289380_x8809(ttpt_top_sel);
     if (D_0035edf0) return;
-    if (r != -1 || func_00289310_x8810(D_0035edcc)) {
-        if (!func_0028ae28_x8811(D_0035edcc, 0)) Tz__TTPT__LoopAll();
+    if (r != -1 || func_00289310_x8810(ttpt_top_sel)) {
+        if (!func_0028ae28_x8811(ttpt_top_sel, 0)) Tz__TTPT__LoopAll();
     }
-    if (!a && func_0028ae28_x8811(D_0035edcc, 0)) {
+    if (!a && func_0028ae28_x8811(ttpt_top_sel, 0)) {
         func_00287c90(1);
         Tz__TTPT__CreateNewMark();
     }
-    func_00287df0_x8815(r, func_00289310_x8810(D_0035edcc), 1, 0, 1);
+    func_00287df0_x8815(r, func_00289310_x8810(ttpt_top_sel), 1, 0, 1);
     switch (r) {
     case -6:
         ttpt_push_cursor_pos();
@@ -420,8 +420,8 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-extern s32 D_0035edd0_24d asm("D_0035edd0");
-extern s32 D_0035edcc_24d asm("D_0035edcc");
+extern s32 D_0035edd0_24d asm("ttpt_sel");
+extern s32 D_0035edcc_24d asm("ttpt_top_sel");
 extern s32 D_0035edec_24d asm("D_0035edec");
 extern s32 D_0035edf4_24d asm("D_0035edf4");
 extern s16 D_00372118[] asm("D_00372118");
@@ -485,8 +485,8 @@ void ttpt_ctrl_sel() {
 namespace n0024db28 {
 // 0x0024c1a8: definition moved into src/anon/unit_0024ba58.cpp
 struct Tdb28 { s16 a; s16 b; s16 c; };
-extern s32 D_0035edcc asm("D_0035edcc");
-extern s32 D_0035edd0 asm("D_0035edd0");
+extern s32 ttpt_top_sel asm("ttpt_top_sel");
+extern s32 ttpt_sel asm("ttpt_sel");
 extern s32 D_0035edd4 asm("D_0035edd4");
 extern s32 D_0035edd8 asm("D_0035edd8");
 extern s32 D_0035eddc asm("D_0035eddc");
@@ -525,15 +525,15 @@ void Tz__TTPT__Draw(void) {
     if (func_00287db0() != 0) {
         if (func_002887c8() == 0) {
             func_0028dae0(D_0035edd4, 31);
-            if (func_0028acc8(D_0035edcc) != 0 && func_00139d78(D_0035eddc) != 0) {
-                func_0028dae0(D_0035eddc, ttpt_get_item_info(func_002891e8(D_0035edcc))->b);
+            if (func_0028acc8(ttpt_top_sel) != 0 && func_00139d78(D_0035eddc) != 0) {
+                func_0028dae0(D_0035eddc, ttpt_get_item_info(func_002891e8(ttpt_top_sel))->b);
             }
             func_0028dae0(D_0035edd8, 34);
-            if (func_0028acc8(D_0035edcc) != 0 && func_0028acb8(D_0035edcc) == 0) {
-                func_0028aa40(D_0035edcc);
+            if (func_0028acc8(ttpt_top_sel) != 0 && func_0028acb8(ttpt_top_sel) == 0) {
+                func_0028aa40(ttpt_top_sel);
             }
-            if (func_0028acc8(D_0035edd0) != 0 && func_0028acb8(D_0035edd0) == 0) {
-                func_0028aa40(D_0035edd0);
+            if (func_0028acc8(ttpt_sel) != 0 && func_0028acb8(ttpt_sel) == 0) {
+                func_0028aa40(ttpt_sel);
             }
             func_0028dac8(D_0035ede0, 32);
             func_0028dac8(D_0035ede4, 40);
@@ -543,7 +543,7 @@ void Tz__TTPT__Draw(void) {
     }
     ttpt_clear_select_items();
     if (func_00287db0() == 0) {
-        s32 obj = mode == 0 ? D_0035edcc : D_0035edd0;
+        s32 obj = mode == 0 ? ttpt_top_sel : ttpt_sel;
         s32 side = mode != 0;
         if (func_0028acc8(obj) != 0 && sub == 1) {
             if (Tz__MenuCursor__isExist(side) == 0) {
@@ -622,8 +622,8 @@ void Tz__TTPT__DrawSelector(s32 a0, s32 a1, s32 a2)
 namespace n0024dea8 {
 // 0x002493c8: definition moved into src/anon/unit_00247ff0.cpp
 
-extern u8* D_0035edcc asm("D_0035edcc");
-extern u8* D_0035edd0 asm("D_0035edd0");
+extern u8* ttpt_top_sel asm("ttpt_top_sel");
+extern u8* ttpt_sel asm("ttpt_sel");
 s32 func_002892f8(u8*) asm("func_002892f8");
 s32 func_0028acc8(u8*) asm("func_0028acc8");
 void select_clear_items(u8*) asm("select_clear_items");
@@ -631,20 +631,20 @@ void select_clear_items(u8*) asm("select_clear_items");
 void ttpt_clear_select_items(void) asm("ttpt_clear_select_items");
 void ttpt_clear_select_items(void)
 {
-    if (D_0035edcc) {
-        s32 a = func_002892f8(D_0035edcc);
-        if (!func_0028acc8(D_0035edcc) && a) select_clear_items(D_0035edcc);
+    if (ttpt_top_sel) {
+        s32 a = func_002892f8(ttpt_top_sel);
+        if (!func_0028acc8(ttpt_top_sel) && a) select_clear_items(ttpt_top_sel);
     }
-    if (D_0035edd0) {
-        s32 a = func_002892f8(D_0035edd0);
-        if (!func_0028acc8(D_0035edd0) && a) select_clear_items(D_0035edd0);
+    if (ttpt_sel) {
+        s32 a = func_002892f8(ttpt_sel);
+        if (!func_0028acc8(ttpt_sel) && a) select_clear_items(ttpt_sel);
     }
 }
 }  // namespace n0024dea8
 
 // 0024df58 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0024df58 {
-extern u32 D_0035edcc asm("D_0035edcc");
+extern u32 ttpt_top_sel asm("ttpt_top_sel");
 void save_stack_push(...) asm("save_stack_push");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 u32 func_002891e8(...) asm("func_002891e8");
@@ -656,14 +656,14 @@ void ttpt_push_cursor_pos() asm("_Z20ttpt_push_cursor_posv");
 
 void ttpt_push_cursor_pos() {
     global_flag_nonzero();  // global_flag_nonzero
-    u32 v0 = func_002891e8(D_0035edcc);
+    u32 v0 = func_002891e8(ttpt_top_sel);
     save_stack_push(&v0, 4);
 }
 }  // namespace n0024df58
 
 // 0024df90 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0024df90 {
-extern u32 D_0035edcc asm("D_0035edcc");
+extern u32 ttpt_top_sel asm("ttpt_top_sel");
 void save_stack_pop(...) asm("save_stack_pop");
 u32 global_flag_nonzero(...) asm("global_flag_nonzero");
 void Tz__Select__SetCurrent(...) asm("Tz__Select__SetCurrent");
@@ -673,7 +673,7 @@ void ttpt_pop_cursor_pos() {
     u32 sp0;
     if (global_flag_nonzero() != 0) {  // global_flag_nonzero
         save_stack_pop(&sp0);
-        Tz__Select__SetCurrent(D_0035edcc, sp0, 0, (u32)-1, (u32)-1);
+        Tz__Select__SetCurrent(ttpt_top_sel, sp0, 0, (u32)-1, (u32)-1);
         global_flag_nonzero();  // global_flag_nonzero
     }
 }
@@ -804,7 +804,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 struct It70 { u8 type; u8 pad[3]; u32 v; };
 extern u8* D_0035ede4 asm("D_0035ede4");
 extern char* D_0035edf8 asm("D_0035edf8");
-extern u32 D_0035edcc asm("D_0035edcc");
+extern u32 ttpt_top_sel asm("ttpt_top_sel");
 extern s32 D_0035edf4 asm("D_0035edf4");
 extern u8 D_003722e0[] asm("D_003722e0");
 extern u8 D_003722e8[] asm("D_003722e8");
@@ -828,7 +828,7 @@ void Tz__TTPT__UpdateScore(void)
     memset(D_0035edf8, 0, 32);
     char* buf = D_0035edf8;
     s32 n;
-    s32 i = func_002891e8(D_0035edcc);
+    s32 i = func_002891e8(ttpt_top_sel);
     It70* it = func_001d56c8((!D_0035edf4 ? D_003722e0 : D_003722e8)[i]);
     if (it->type == 4) {
         n = func_00192c40(func_00192048__94859(0xcb99), buf);
@@ -869,7 +869,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 extern s8 D_0035edfc asm("D_0035edfc");
 extern u8* D_0035ede8 asm("D_0035ede8");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
-extern u32 D_0035edcc asm("D_0035edcc");
+extern u32 ttpt_top_sel asm("ttpt_top_sel");
 extern u32 D_0035edd4 asm("D_0035edd4");
 s32 func_00139d78(void*) asm("func_00139d78");
 s32 func_0028afa8(u32) asm("func_0028afa8");
@@ -888,9 +888,9 @@ void Tz__TTPT__CreateNewMark(void)
     if (!D_0035edfc) return;
     if (func_00139d78(D_0035ede8)) return;
     s32 id = D_0035f3d4 + 1;
-    s32 n = func_0028afa8(D_0035edcc);
+    s32 n = func_0028afa8(ttpt_top_sel);
     for (s32 i = 0; i < n; i++) {
-        u8* o = func_002891b8(D_0035edcc, i);
+        u8* o = func_002891b8(ttpt_top_sel, i);
         u8* a = o + 24;
         if ((u8)((D_0035edfc >> i) & 1)) {
             func_0028d8c0__59439(D_0035ede8 + i * 408, id, 0, 0, D_0035edd4, 38, -1, 0);
@@ -946,7 +946,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 void ttpt_mark_current_seen(void) asm("ttpt_mark_current_seen");
 // 0028fe38: moved to src/anon/unit_0028f1e0.cpp
 // ---- 0024e5b0
-extern u32 D_0035edcc asm("D_0035edcc");
+extern u32 ttpt_top_sel asm("ttpt_top_sel");
 extern s8 D_0035edfc asm("D_0035edfc");
 extern u8* D_0035ede8 asm("D_0035ede8");
 extern s32 D_0035edf4 asm("D_0035edf4");
@@ -957,7 +957,7 @@ void Tz__SubMenu__SetNew(u32, s32) asm("Tz__SubMenu__SetNew");
 /*TARGET 0024e5b0*/
 void ttpt_mark_current_seen() asm("ttpt_mark_current_seen");
 void ttpt_mark_current_seen() {
-    s32 i = func_002891e8(D_0035edcc);
+    s32 i = func_002891e8(ttpt_top_sel);
     if (!((D_0035edfc >> i) & 1)) return;
     if (func_00139d78_e5b0(D_0035ede8 + i * 408)) {
         u8* a = D_0035ede8 + i * 408;
@@ -970,7 +970,7 @@ void ttpt_mark_current_seen() {
 // 0024e678 (was src/anon/batch_w80.cpp)
 namespace n0024e678 {
 // ---- unit 13 (good24e.cpp)
-extern void* D_0035ee04 asm("D_0035ee04");
+extern void* ttmy_sel asm("ttmy_sel");
 extern s32 D_0035ee08 asm("D_0035ee08");
 extern s32 D_0035ee0c asm("D_0035ee0c");
 extern s32 D_0035ee2c asm("D_0035ee2c");
@@ -999,7 +999,7 @@ void Tz__TTMY__Init(void) {
     func_00287b18(5, 3);
     o = Tz__Select__Alloc(56);
     select_init_with_tables(o, 5, 1);
-    D_0035ee04 = o;
+    ttmy_sel = o;
     func_00288f48(o, 64, 128, 0, 0);
     D_0035ee08 = 0;
     D_0035ee0c = 0;
@@ -1015,7 +1015,7 @@ void Tz__TTMY__Init(void) {
 namespace n0024e758 {
 struct DV { void* a[4]; void (*del)(void*); };
 struct DO { DV* vt; };
-extern void* D_0035ee04 asm("D_0035ee04");
+extern void* ttmy_sel asm("ttmy_sel");
 extern DO* D_0035ee08 asm("D_0035ee08");
 extern DO* D_0035ee0c asm("D_0035ee0c");
 void func_00288b00(void*) asm("func_00288b00");
@@ -1024,7 +1024,7 @@ void func_0024e758(void) asm("func_0024e758");
 void func_0024e758(void) {
     void* p;
     DO* o;
-    if ((p = D_0035ee04) != 0) { func_00288b00(p); Tz__Select__Free(p); D_0035ee04 = 0; }
+    if ((p = ttmy_sel) != 0) { func_00288b00(p); Tz__Select__Free(p); ttmy_sel = 0; }
     if ((o = D_0035ee08) != 0) { o->vt->del(o); D_0035ee08 = 0; }
     if ((o = D_0035ee0c) != 0) { o->vt->del(o); D_0035ee0c = 0; }
 }

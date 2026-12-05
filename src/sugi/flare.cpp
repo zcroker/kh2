@@ -83,7 +83,7 @@ struct FIELD_COLS {
 
 extern "C" {
 extern u8* D_003633c8;          // the task
-extern void* D_0034e948;
+extern void* ys_player;
 FLARE_POOL* D_01e2bfa0;
 s32 D_01e2bfa4;
 s32 YS__OBJ__is_exist(void*);
@@ -107,7 +107,7 @@ extern "C" {
 void Ts__ExecAllFlare(void) {
     void* x = 0;
     D_01e2bfb0.count = 0;
-    void* s = D_0034e948;
+    void* s = ys_player;
     if (!YS__OBJ__is_exist(s)) return;
     while ((x = func_0016bba8(s, 4, x))) {
         YS__COLLISION__set(&D_01e2bfb0.e[D_01e2bfb0.count], s, x);

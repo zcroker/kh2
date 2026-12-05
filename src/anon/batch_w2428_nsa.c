@@ -11,9 +11,9 @@ typedef struct { u32 clut[256]; union { s8 step[32]; Q16_fc7 q[2]; } u; } Clut_f
 typedef struct { f32 x, y, z, w; } V4_fc7;
 union IdU_fc7 { s32 v; u8 c; };
 
-extern s32 D_01d9ea9c;
-extern Gs_fc7* D_01d9e6e0;
-extern Gs_fc7* D_01d9e6e4;
+extern s32 ppp_stop;
+extern Gs_fc7* ppp_part_mng;
+extern Gs_fc7* ppp_data_header;
 extern Q16_fc7 D_0035da40;
 extern Q16_fc7 D_0035da50;
 extern s8 D_0035da60[];
@@ -31,7 +31,7 @@ void sceGsSyncPath(s32, s32);
 void pppKeTkFadeDraw(u8* o, Req_fc7* r, Ctx_fc7* c)
 {
     Mot_fc7* m = (Mot_fc7*)(o + c->idx->f0 + 160);
-    if (D_01d9ea9c == 0 && !(D_01d9e6e0->st & 0xff0000ff00ULL)) {
+    if (ppp_stop == 0 && !(ppp_part_mng->st & 0xff0000ff00ULL)) {
         m->vx += m->ax;
         m->x += m->vx;
         if (((union IdU_fc7*)(o + 12))->v == ((union IdU_fc7*)&r->id)->v) {
@@ -56,7 +56,7 @@ void pppKeTkFadeDraw(u8* o, Req_fc7* r, Ctx_fc7* c)
         n = (s32)m->x;
         c0 = r->c0;
         c1 = r->c1;
-        t = (Tex_fc7*)(D_01d9e6e4->ent + r->tex * 36);
+        t = (Tex_fc7*)(ppp_data_header->ent + r->tex * 36);
         bits = ((u64)t->hi << 32) | t->lo;
         if (n < 0) {
             if (n < -256) n = -256;

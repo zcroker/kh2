@@ -36,7 +36,7 @@ void YS__MOTION__capture(u8* p, u8* a1, u32 a2, f32 x) {
 // 00180408 (src/anon/batch_w13.cpp)
 namespace g41 {
 void* bar_find_nth(void*, s32, s32) asm("bar_find_nth");  // entry_array_find_nth
-extern void (*D_0035e380[])(void);
+extern void (*yi_mcard_command_table[])(void);
 typedef s32 (*VFn2)(void*, s32);
 
 u32 ys_motion_get_motion_data(void* a0, void* a1) {
@@ -53,7 +53,7 @@ struct VObj;
 struct VObjVt { void* a; void* b; s32 (*get)(struct VObj*); };
 struct VObj { struct VObjVt* vt; };
 struct Obj180 { u8 pad[0x14]; s32 mode; u8 pad2[0x14]; f32 div; f32 base; };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 YS__MOTION__id_to_num(struct Obj180*, s32) asm("YS__MOTION__id_to_num");
 s32 YS__MOTION__start_id(struct Obj180*, s32) asm("YS__MOTION__start_id");
 struct VObj* ys_motion_get_motion_data(struct Obj180*, s32) asm("ys_motion_get_motion_data");
@@ -62,7 +62,7 @@ f32 to_2f9a38(f32, f32) asm("to_2f9a38");
 f32 YS__MOTION__walk_to_run(struct Obj180* o, s32 n, f32 x, f32 y) {
     s32 ok = (u32)(n - 1) < 2;
     if ((u32)(o->mode - 1) < 2 && ok) {
-        f32 t = (o->base + D_00349e10 + x) / o->div;
+        f32 t = (o->base + dk_vsync_func_frame_time + x) / o->div;
         struct VObj* v = ys_motion_get_motion_data(o, YS__MOTION__start_id(o, YS__MOTION__id_to_num(o, n)));
         f32 c = v->vt->get(v);
         return to_2f9a38(c * t, c);

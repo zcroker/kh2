@@ -3,7 +3,7 @@
 
 // 00234f60 (was src/anon/batch_w1697.cpp)
 namespace n00234f60 {
-/* 00234f60: small state machine (D_0035e374 = step) that sets up a 2-entry table,
+/* 00234f60: small state machine (yi_mcard_cmd_step = step) that sets up a 2-entry table,
    waits on sceMcSync, then updates the current slot of a [N][4] slot grid
    from the result code in D_01dae470. */
 struct W1697Slot {
@@ -16,13 +16,13 @@ struct W1697Slot {
     s32 flag18;  /* 0x18 */
     s32 pad1c;   /* 0x1c */
 };
-extern s32 D_0035e374 asm("D_0035e374");
+extern s32 yi_mcard_cmd_step asm("yi_mcard_cmd_step");
 extern s32 D_01dae400 asm("D_01dae400");
 extern s32 D_01dae404 asm("D_01dae404");
 extern s32 D_01dae438 asm("D_01dae438");
 extern s32 D_01dae470 asm("D_01dae470");
-extern s32 D_01dae478 asm("D_01dae478");
-extern s32 D_01dae47c asm("D_01dae47c");
+extern s32 mcard_port asm("mcard_port");
+extern s32 mcard_slot asm("mcard_slot");
 extern W1697Slot D_01dae480[][4] asm("D_01dae480");
 extern s32 D_01dae580[2] asm("D_01dae580");
 extern s32 D_01dae588[2] asm("D_01dae588");
@@ -33,30 +33,30 @@ void sceMcGetInfo(s32, s32, s32*, s32*, s32*) asm("sceMcGetInfo");
 /*TARGET 00234f60*/
 void YI__MCARD__command_get_info(void) asm("YI__MCARD__command_get_info");
 void YI__MCARD__command_get_info(void) {
-    switch (D_0035e374) {
+    switch (yi_mcard_cmd_step) {
     case 0: {
         s32 i;
         for (i = 0; i < 2; i++) {
             D_01dae580[i] = 1;
             D_01dae588[i] = sceMcGetSlotMax(i);
         }
-        sceMcGetInfo(D_01dae478, D_01dae47c, &D_01dae480[D_01dae478][D_01dae47c].state,
-                      &D_01dae480[D_01dae478][D_01dae47c].c, &D_01dae480[D_01dae478][D_01dae47c].b);
-        D_0035e374++;
+        sceMcGetInfo(mcard_port, mcard_slot, &D_01dae480[mcard_port][mcard_slot].state,
+                      &D_01dae480[mcard_port][mcard_slot].c, &D_01dae480[mcard_port][mcard_slot].b);
+        yi_mcard_cmd_step++;
         break;
     }
     case 1:
         if (sceMcSync(1, 0, &D_01dae470)) {
-            D_0035e374++;
+            yi_mcard_cmd_step++;
         }
         break;
     case 2:
         if (D_01dae470 < -2 && D_01dae400 != 0) {
             D_01dae400--;
             D_01dae404 = 1;
-            D_0035e374 = 3;
+            yi_mcard_cmd_step = 3;
         } else {
-            W1697Slot* p = &D_01dae480[D_01dae478][D_01dae47c];
+            W1697Slot* p = &D_01dae480[mcard_port][mcard_slot];
             if (p->state == 3) {
                 p->mode = 3;
             } else {
@@ -78,7 +78,7 @@ void YI__MCARD__command_get_info(void) {
                     D_01dae438 = 0;
                     break;
                 default: {
-                    W1697Slot* q = &D_01dae480[D_01dae478][D_01dae47c];
+                    W1697Slot* q = &D_01dae480[mcard_port][mcard_slot];
                     q->mode = 3;
                     if (D_01dae438 == 0) {
                         q->flag10 = 1;
@@ -96,7 +96,7 @@ void YI__MCARD__command_get_info(void) {
         if (D_01dae404 != 0) {
             D_01dae404--;
         } else {
-            D_0035e374 = 0;
+            yi_mcard_cmd_step = 0;
         }
         break;
     }
@@ -107,7 +107,7 @@ void YI__MCARD__command_get_info(void) {
 namespace n002351f8 {
 struct McSlotS { s32 state, b, c, mode, f10, f14, f18, f1c; };
 extern s32 D_0035e36c asm("D_0035e36c");
-extern s32 D_0035e374 asm("D_0035e374");
+extern s32 yi_mcard_cmd_step asm("yi_mcard_cmd_step");
 extern s32 D_01dae400 asm("D_01dae400");
 extern s32 D_01dae404 asm("D_01dae404");
 extern s32 D_01dae408 asm("D_01dae408");
@@ -116,11 +116,11 @@ extern s32 D_01dae410 asm("D_01dae410");
 extern s32 D_01dae414 asm("D_01dae414");
 extern s32 D_01dae418 asm("D_01dae418");
 extern s32 D_01dae41c asm("D_01dae41c");
-extern s32 D_01dae43c asm("D_01dae43c");
+extern s32 mcard_result_info_root asm("mcard_result_info_root");
 extern s32 D_01dae440 asm("D_01dae440");
 extern s32 D_01dae444 asm("D_01dae444");
 extern s32 D_01dae448 asm("D_01dae448");
-extern s32 D_01dae44c asm("D_01dae44c");
+extern s32 mcard_result_change_dir asm("mcard_result_change_dir");
 extern s32 D_01dae450 asm("D_01dae450");
 extern s32 D_01dae454 asm("D_01dae454");
 extern s32 D_01dae458 asm("D_01dae458");
@@ -130,8 +130,8 @@ extern s32 D_01dae464 asm("D_01dae464");
 extern s32 D_01dae46c asm("D_01dae46c");
 extern s32 D_01dae470 asm("D_01dae470");
 extern s32 D_01dae474 asm("D_01dae474");
-extern s32 D_01dae478 asm("D_01dae478");
-extern s32 D_01dae47c asm("D_01dae47c");
+extern s32 mcard_port asm("mcard_port");
+extern s32 mcard_slot asm("mcard_slot");
 extern McSlotS D_01dae480[][4] asm("D_01dae480");
 void func_002349e8(void) asm("func_002349e8");
 s32 sceMcSync(s32, s32, s32*) asm("sceMcSync");
@@ -150,27 +150,27 @@ void sceMcClose(s32) asm("sceMcClose");
 void sceMcRead(s32, s32, s32) asm("sceMcRead");
 void func_002351f8(void) asm("func_002351f8");
 void func_002351f8(void) {
-    switch (D_0035e374) {
+    switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcGetDir(D_01dae478, D_01dae47c, D_01dae408, 0, D_01dae418, D_01dae46c);
-        D_0035e374++;
+        sceMcGetDir(mcard_port, mcard_slot, D_01dae408, 0, D_01dae418, D_01dae46c);
+        yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
         break;
     case 2:
         if (D_01dae470 >= 0) {
-            D_01dae43c = 0;
-            D_01dae480[D_01dae478][D_01dae47c].f1c = D_01dae470;
+            mcard_result_info_root = 0;
+            D_01dae480[mcard_port][mcard_slot].f1c = D_01dae470;
         } else if (D_01dae470 == -2) {
-            D_01dae43c = 3;
-            D_01dae480[D_01dae478][D_01dae47c].f1c = -1;
+            mcard_result_info_root = 3;
+            D_01dae480[mcard_port][mcard_slot].f1c = -1;
         } else if (D_01dae470 == -4) {
-            D_01dae43c = 1;
-            D_01dae480[D_01dae478][D_01dae47c].f1c = -1;
+            mcard_result_info_root = 1;
+            D_01dae480[mcard_port][mcard_slot].f1c = -1;
         } else {
-            D_01dae43c = 2;
-            D_01dae480[D_01dae478][D_01dae47c].f1c = -1;
+            mcard_result_info_root = 2;
+            D_01dae480[mcard_port][mcard_slot].f1c = -1;
         }
         func_002349e8();
         break;
@@ -178,27 +178,27 @@ void func_002351f8(void) {
 }
 void func_00235398(void) asm("func_00235398");
 void func_00235398(void) {
-    switch (D_0035e374) {
+    switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcGetDir(D_01dae478, D_01dae47c, D_01dae408, 0, D_01dae418, D_01dae46c);
-        D_0035e374++;
+        sceMcGetDir(mcard_port, mcard_slot, D_01dae408, 0, D_01dae418, D_01dae46c);
+        yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
         break;
     case 2:
         if (D_01dae470 >= 0) {
             D_01dae440 = 0;
-            D_01dae480[D_01dae478][D_01dae47c].f1c = D_01dae470;
+            D_01dae480[mcard_port][mcard_slot].f1c = D_01dae470;
         } else if (D_01dae470 == -2) {
             D_01dae440 = 4;
-            D_01dae480[D_01dae478][D_01dae47c].f1c = -1;
+            D_01dae480[mcard_port][mcard_slot].f1c = -1;
         } else if (D_01dae470 == -4) {
             D_01dae440 = 2;
-            D_01dae480[D_01dae478][D_01dae47c].f1c = -1;
+            D_01dae480[mcard_port][mcard_slot].f1c = -1;
         } else {
             D_01dae440 = 3;
-            D_01dae480[D_01dae478][D_01dae47c].f1c = -1;
+            D_01dae480[mcard_port][mcard_slot].f1c = -1;
         }
         func_002349e8();
         break;
@@ -206,20 +206,20 @@ void func_00235398(void) {
 }
 void func_00235528(void) asm("func_00235528");
 void func_00235528(void) {
-    switch (D_0035e374) {
+    switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcFormat(D_01dae478, D_01dae47c);
-        D_0035e374++;
+        sceMcFormat(mcard_port, mcard_slot);
+        yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
         break;
     case 2:
         if (D_01dae470 != 0) {
             if (D_01dae400 != 0) {
                 D_01dae400--;
                 D_01dae404 = 60;
-                D_0035e374 = 3;
+                yi_mcard_cmd_step = 3;
             } else {
                 D_01dae444 = 1;
                 func_002349e8();
@@ -231,26 +231,26 @@ void func_00235528(void) {
         break;
     case 3:
         if (D_01dae404 != 0) D_01dae404--;
-        else D_0035e374 = 0;
+        else yi_mcard_cmd_step = 0;
         break;
     }
 }
 void func_00235638(void) asm("func_00235638");
 void func_00235638(void) {
-    switch (D_0035e374) {
+    switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcUnformat(D_01dae478, D_01dae47c);
-        D_0035e374++;
+        sceMcUnformat(mcard_port, mcard_slot);
+        yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
         break;
     case 2:
         if (D_01dae470 != 0) {
             if (D_01dae400 != 0) {
                 D_01dae400--;
                 D_01dae404 = 60;
-                D_0035e374 = 3;
+                yi_mcard_cmd_step = 3;
             } else {
                 D_01dae448 = 1;
                 func_002349e8();
@@ -262,27 +262,27 @@ void func_00235638(void) {
         break;
     case 3:
         if (D_01dae404 != 0) D_01dae404--;
-        else D_0035e374 = 0;
+        else yi_mcard_cmd_step = 0;
         break;
     }
 }
 void func_00235748(void) asm("func_00235748");
 void func_00235748(void) {
-    switch (D_0035e374) {
+    switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcChdir(D_01dae478, D_01dae47c, D_01dae408, 0);
-        D_0035e374++;
+        sceMcChdir(mcard_port, mcard_slot, D_01dae408, 0);
+        yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
         break;
     case 2:
         switch (D_01dae470) {
-        case 0: D_01dae44c = 0; break;
-        case -2: D_01dae44c = 4; break;
-        case -4: D_01dae44c = 1; break;
-        case -6: D_01dae44c = 3; break;
-        default: D_01dae44c = 2; break;
+        case 0: mcard_result_change_dir = 0; break;
+        case -2: mcard_result_change_dir = 4; break;
+        case -4: mcard_result_change_dir = 1; break;
+        case -6: mcard_result_change_dir = 3; break;
+        default: mcard_result_change_dir = 2; break;
         }
         func_002349e8();
         break;
@@ -290,13 +290,13 @@ void func_00235748(void) {
 }
 void func_00235850(void) asm("func_00235850");
 void func_00235850(void) {
-    switch (D_0035e374) {
+    switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcMkdir(D_01dae478, D_01dae47c, D_01dae408);
-        D_0035e374++;
+        sceMcMkdir(mcard_port, mcard_slot, D_01dae408);
+        yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
         break;
     case 2:
         switch (D_01dae470) {
@@ -312,19 +312,19 @@ void func_00235850(void) {
 }
 void func_00235958(void) asm("func_00235958");
 void func_00235958(void) {
-    switch (D_0035e374) {
+    switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcOpen(D_01dae478, D_01dae47c, D_01dae408, 515);
-        D_0035e374++;
+        sceMcOpen(mcard_port, mcard_slot, D_01dae408, 515);
+        yi_mcard_cmd_step++;
         break;
     case 1:
     case 4:
-        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
         break;
     case 2:
         if (D_01dae470 >= 0) {
             D_01dae474 = D_01dae470;
-            D_0035e374++;
+            yi_mcard_cmd_step++;
         } else {
             if (D_01dae470 == -2) D_01dae454 = 6;
             else if (D_01dae470 == -3) D_01dae454 = 1;
@@ -337,7 +337,7 @@ void func_00235958(void) {
         break;
     case 3:
         sceMcWrite(D_01dae474, D_01dae410, D_01dae414);
-        D_0035e374++;
+        yi_mcard_cmd_step++;
         break;
     case 5:
         if (D_01dae470 >= 0) {
@@ -351,11 +351,11 @@ void func_00235958(void) {
             else if (D_01dae470 == -8) D_01dae454 = 4;
             else D_01dae454 = 5;
         }
-        D_0035e374++;
+        yi_mcard_cmd_step++;
         break;
     case 6:
         sceMcClose(D_01dae474);
-        D_0035e374++;
+        yi_mcard_cmd_step++;
         break;
     case 7:
         if (sceMcSync(1, 0, &D_01dae470)) func_002349e8();
@@ -364,13 +364,13 @@ void func_00235958(void) {
 }
 void func_00235b40(void) asm("func_00235b40");
 void func_00235b40(void) {
-    switch (D_0035e374) {
+    switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcDelete(D_01dae478, D_01dae47c, D_01dae408);
-        D_0035e374++;
+        sceMcDelete(mcard_port, mcard_slot, D_01dae408);
+        yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
         break;
     case 2:
         switch (D_01dae470) {
@@ -387,19 +387,19 @@ void func_00235b40(void) {
 }
 void func_00235c50(void) asm("func_00235c50");
 void func_00235c50(void) {
-    switch (D_0035e374) {
+    switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcOpen(D_01dae478, D_01dae47c, D_01dae408, 1);
-        D_0035e374++;
+        sceMcOpen(mcard_port, mcard_slot, D_01dae408, 1);
+        yi_mcard_cmd_step++;
         break;
     case 1:
     case 4:
-        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
         break;
     case 2:
         if (D_01dae470 >= 0) {
             D_01dae474 = D_01dae470;
-            D_0035e374++;
+            yi_mcard_cmd_step++;
         } else {
             if (D_01dae470 == -2) D_01dae45c = 5;
             else if (D_01dae470 == -3) D_01dae45c = 6;
@@ -412,7 +412,7 @@ void func_00235c50(void) {
         break;
     case 3:
         sceMcRead(D_01dae474, D_01dae410, D_01dae414);
-        D_0035e374++;
+        yi_mcard_cmd_step++;
         break;
     case 5:
         if (D_01dae470 >= 0) {
@@ -425,11 +425,11 @@ void func_00235c50(void) {
             else if (D_01dae470 == -5) D_01dae45c = 2;
             else D_01dae45c = 4;
         }
-        D_0035e374++;
+        yi_mcard_cmd_step++;
         break;
     case 6:
         sceMcClose(D_01dae474);
-        D_0035e374++;
+        yi_mcard_cmd_step++;
         break;
     case 7:
         if (sceMcSync(1, 0, &D_01dae470)) func_002349e8();
@@ -438,19 +438,19 @@ void func_00235c50(void) {
 }
 void func_00235e28(void) asm("func_00235e28");
 void func_00235e28(void) {
-    switch (D_0035e374) {
+    switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcOpen(D_01dae478, D_01dae47c, D_01dae408, 2);
-        D_0035e374++;
+        sceMcOpen(mcard_port, mcard_slot, D_01dae408, 2);
+        yi_mcard_cmd_step++;
         break;
     case 1:
     case 4:
-        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
         break;
     case 2:
         if (D_01dae470 >= 0) {
             D_01dae474 = D_01dae470;
-            D_0035e374++;
+            yi_mcard_cmd_step++;
         } else {
             if (D_01dae470 == -2) D_01dae460 = 7;
             else if (D_01dae470 == -3) D_01dae460 = 1;
@@ -463,7 +463,7 @@ void func_00235e28(void) {
         break;
     case 3:
         sceMcWrite(D_01dae474, D_01dae410, D_01dae414);
-        D_0035e374++;
+        yi_mcard_cmd_step++;
         break;
     case 5:
         if (D_01dae470 >= 0) {
@@ -477,11 +477,11 @@ void func_00235e28(void) {
             else if (D_01dae470 == -8) D_01dae460 = 5;
             else D_01dae460 = 6;
         }
-        D_0035e374++;
+        yi_mcard_cmd_step++;
         break;
     case 6:
         sceMcClose(D_01dae474);
-        D_0035e374++;
+        yi_mcard_cmd_step++;
         break;
     case 7:
         if (sceMcSync(1, 0, &D_01dae470)) func_002349e8();
@@ -490,13 +490,13 @@ void func_00235e28(void) {
 }
 void func_00236010(void) asm("func_00236010");
 void func_00236010(void) {
-    switch (D_0035e374) {
+    switch (yi_mcard_cmd_step) {
     case 0:
-        sceMcRename(D_01dae478, D_01dae47c, D_01dae408, D_01dae40c);
-        D_0035e374++;
+        sceMcRename(mcard_port, mcard_slot, D_01dae408, D_01dae40c);
+        yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) D_0035e374++;
+        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
         break;
     case 2:
         switch (D_01dae470) {
@@ -519,7 +519,7 @@ void func_00236110(void) {
 // 00236148 (was src/anon/batch_w13.cpp)
 namespace n00236148 {
 extern s32 D_0035e370 asm("D_0035e370");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 /*TARGET 00236148*/
 // 0x00232e60: definition moved into src/anon/unit_00231500.cpp
 
@@ -527,7 +527,7 @@ void YI__MCARD__Control(void) asm("YI__MCARD__Control");
 // 0x00232e60: definition moved into src/anon/unit_00231500.cpp
 
 void YI__MCARD__Control(void) {
-    D_0035e380[D_0035e370]();
+    yi_mcard_command_table[D_0035e370]();
 }
 }  // namespace n00236148
 

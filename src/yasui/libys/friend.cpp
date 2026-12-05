@@ -15,11 +15,11 @@ static inline f32 Radians(f32 deg) { return deg * 0.0174532925f; }
 
 // ---- .bss (0x1c60520)
 static f32 s_followAngle asm("D_01c60520") = Radians(20.0f);
-static u32 s_friend[2] asm("D_01c60528");
+static u32 s_friend[2] asm("friend_table");
 
 // 0017d968 (src/anon/batch_w98.cpp)
 namespace f0 {
-extern u32 D_01c60528[2] asm("D_01c60528");
+extern u32 friend_table[2] asm("friend_table");
 extern f32 D_01c60520 asm("D_01c60520");
 extern u32 D_0034ebc8[] asm("D_0034ebc8");
 void YS__PARTY__ctor_b(u8*, u32, s32, u32) asm("YS__PARTY__ctor_b");
@@ -38,10 +38,10 @@ void YS__FRIEND__ctor_base(u8* p, u32 a, u32 b) {
     YS_FRIEND(p)->vt = (u32)D_0034ebc8;
     YS_FRIEND(p)->field_b4c = 0;
     for (; i < 2; i++) {
-        if (!D_01c60528[i]) break;
+        if (!friend_table[i]) break;
     }
     YS_FRIEND(p)->slot = i;
-    D_01c60528[i] = (u32)p;
+    friend_table[i] = (u32)p;
     YS_FRIEND(p)->flags_588 |= 0x4000;
     u8* r = func_001a1540(func_0016a070(p));
     YS_FRIEND(p)->sheet = r;
@@ -59,7 +59,7 @@ void YS__FRIEND__ctor_base(u8* p, u32 a, u32 b) {
 // 0017da90 (src/anon/batch_w99.cpp)
 namespace f1 {
 extern u8 D_0034ebc8[] asm("D_0034ebc8");
-extern u32 D_01c60528[] asm("D_01c60528");
+extern u32 friend_table[] asm("friend_table");
 extern f32 D_01c60520 asm("D_01c60520");
 void YS__PARTY__ctor_b(u8*, u32, s32, u32) asm("YS__PARTY__ctor_b");
 u32 func_0016a070(u8*) asm("func_0016a070");
@@ -77,10 +77,10 @@ void YS__FRIEND__FRIEND(u8* p, u32 a, u32 b)
     YS_FRIEND(p)->vt = (u32)D_0034ebc8;
     YS_FRIEND(p)->field_b4c = 0;
     for (; i < 2; i++) {
-        if (!D_01c60528[i]) break;
+        if (!friend_table[i]) break;
     }
     YS_FRIEND(p)->slot = i;
-    D_01c60528[i] = (u32)p;
+    friend_table[i] = (u32)p;
     YS_FRIEND(p)->flags_588 |= 0x4000;
     u8* r = func_001a1540(func_0016a070(p));
     YS_FRIEND(p)->sheet = r;
@@ -113,11 +113,11 @@ void YS__FRIEND___OVR_initialize(u8* p) {
 // 0017dc08 (src/anon/tiny_auto80_fptr4.cpp)
 namespace f3 {
 u32 YS__BTLOBJ___OVR__destroy(u32, u32, u32, u32) asm("YS__BTLOBJ___OVR__destroy");
-extern u8 D_01c60528 asm("D_01c60528");
+extern u8 friend_table asm("friend_table");
 
 u32 YS__FRIEND___OVR__destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14, r15;
-    r15 = (u32)&D_01c60528;
+    r15 = (u32)&friend_table;
     r14 = YS_FRIEND(r4)->slot;
     r14 = (u32)(r14 << 2);
     r14 = (u32)(r14 + r15);
@@ -187,8 +187,8 @@ struct V287 {
 } __attribute__((aligned(16)));
 struct R287 { f32 x, y, z; s32 w; V287 b; R287() { w = 0; } };
 void YS__COLLISION__set(R287*, u8*, s32) asm("YS__COLLISION__set");
-extern YsFriendCfg* D_00352130 asm("D_00352130");
-extern f32 D_00349e10 asm("D_00349e10");
+extern YsFriendCfg* ys_pref_player asm("ys_pref_player");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 func_001917b0(void) asm("func_001917b0");
 void func_0017de70(u8*) asm("func_0017de70");
 s32 YS__OBJ__can_control(u8*) asm("YS__OBJ__can_control");  // vtable_call_slot64_flags
@@ -210,8 +210,8 @@ static inline bool l287_idle(u8* o) {
 void YS__FRIEND__exec_stun(u8* o) {
     R287 res;
     if (YS_FRIEND(o)->flags_7f8 & 4) {
-        f32 dt = D_00349e10;
-        if (!func_001917b0()) dt *= D_00352130->field_5c;
+        f32 dt = dk_vsync_func_frame_time;
+        if (!func_001917b0()) dt *= ys_pref_player->field_5c;
         YS_FRIEND(o)->stun_timer -= dt;
         if (YS_FRIEND(o)->stun_timer <= 0.0f) func_0017de70(o);
     }
@@ -236,12 +236,12 @@ out:
 
 // 0017de70 (src/anon/batch_w33.cpp)
 namespace f6 {
-extern YsFriendCfg* D_00352130 asm("D_00352130");
+extern YsFriendCfg* ys_pref_player asm("ys_pref_player");
 struct Val17d { s32 a; s32 b; };
 struct Obj17d { void** vt; u8 pad[1160]; Val17d* v; };
 
 s32 func_0017de70(Obj17d* o) {
-    return ((s32 (*)(Obj17d*, s32, s32, s32))o->vt[30])(o, (s32)((f32)o->v->b * D_00352130->field_58), 0, 0);
+    return ((s32 (*)(Obj17d*, s32, s32, s32))o->vt[30])(o, (s32)((f32)o->v->b * ys_pref_player->field_58), 0, 0);
 }
 }  // namespace f6
 
@@ -250,12 +250,12 @@ namespace f7 {
 typedef void (*VFn)(void*);
 void func_00102c18(u32, u32, void (*)(void)) asm("func_00102c18");
 extern "C" void func_001c9770(void) asm("func_001c9770");
-extern u32 D_01c60528[2] asm("D_01c60528");
+extern u32 friend_table[2] asm("friend_table");
 class FRIEND { public: static void Init() asm("_ZN2YS6FRIEND4InitEv"); };
 
 void FRIEND::Init() {
-    D_01c60528[0] = 0;
-    D_01c60528[1] = 0;
+    friend_table[0] = 0;
+    friend_table[1] = 0;
     func_001c9770();
 }
 }  // namespace f7
@@ -309,10 +309,10 @@ void func_0017df40(u8* o) {
 // (a plain function bound to the method's symbol: a method named Get makes the build registry give
 // YS::PARTY::Get (0x176b20) to this file)
 namespace f_df58 {
-extern u32 D_01c60528 asm("D_01c60528");
+extern u32 friend_table asm("friend_table");
 
 u32 FRIEND_Get(s32 index) asm("_ZN2YS6FRIEND3GetEi");
-u32 FRIEND_Get(s32 index) { return *(u32*)((u32)&D_01c60528 + ((u32)index << 2)); }
+u32 FRIEND_Get(s32 index) { return *(u32*)((u32)&friend_table + ((u32)index << 2)); }
 }  // namespace f_df58
 
 // 0017df70 (src/anon/auto80_199_queue.cpp)
@@ -565,7 +565,7 @@ typedef s32 (*VFn)(void*);
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, s32, f32, f32) asm("func_0017f5e0");
 YsFriendInfo* func_00177860(void*) asm("func_00177860");
-extern YsFriendCfg* D_00352130 asm("D_00352130");
+extern YsFriendCfg* ys_pref_player asm("ys_pref_player");
 
 s32 YS__FRIEND__stun_recov(u8* self, s32 n)
 {
@@ -577,7 +577,7 @@ s32 YS__FRIEND__stun_recov(u8* self, s32 n)
     }
     YsFriendInfo* p = func_00177860(self);
     f32 k = 1.0f;
-    if (!(p->flags_10 & 8)) k = D_00352130->field_54;
+    if (!(p->flags_10 & 8)) k = ys_pref_player->field_54;
     return (s32)((f32)n * k);
 }
 }  // namespace f14
@@ -770,7 +770,7 @@ u32 func_0017e3b8(u32 a0) {
 
 // 0017e418 (src/anon/batch_w82.cpp)
 namespace f20 {
-extern u8 D_0032bb30[] asm("D_0032bb30");
+extern u8 save_data[] asm("save_data");
 void YS__SACRIFICE__StartPart(u16, f32) asm("YS__SACRIFICE__StartPart");
 u32 YS__SUMMON__Appear(u32, f32) asm("YS__SUMMON__Appear");
 s32 YS__SACRIFICE__CheckForm(u8, u16) asm("YS__SACRIFICE__CheckForm");  // state_pair_check
@@ -780,11 +780,11 @@ void kn__Friend__Friend(void*, u8*, u32, f32) asm("kn__Friend__Friend");
 u32 YS__FRIEND__Appear(u8* a0, u32 a1, f32 f)
 {
     void* p;
-    if (D_0032bb30[13605]) {
+    if (save_data[13605]) {
         YS__SACRIFICE__StartPart(((YsFriendEntry*)a0)->field_4c, 15.0f);
         return YS__SUMMON__Appear(a1, f);
     }
-    if (YS__SACRIFICE__CheckForm(D_0032bb30[13604], ((YsFriendEntry*)a0)->field_4c)) {  // state_pair_check
+    if (YS__SACRIFICE__CheckForm(save_data[13604], ((YsFriendEntry*)a0)->field_4c)) {  // state_pair_check
         YS__SACRIFICE__StartPart(((YsFriendEntry*)a0)->field_4c, 15.0f);
         return 0;
     }
@@ -810,7 +810,7 @@ struct V1893 {
         return r;
     }
 } __attribute__((aligned(16)));
-extern u32 D_0034e948 asm("D_0034e948");
+extern u32 ys_player asm("ys_player");
 s32 func_0016e920(void) asm("func_0016e920");
 V1893* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 s32 func_001a75d8(V1893*, V1893*, s32) asm("func_001a75d8");
@@ -826,7 +826,7 @@ s32 YS__FRIEND__AppearNearPlayer(void* a, V1893* t, f32 h, f32 x, f32 y) {
     V1893* pq = &q;
     if (a == 0) return 0;
     s32 k = func_0016e920();
-    p = *YS__OBJ__get_pos(D_0034e948);
+    p = *YS__OBJ__get_pos(ys_player);
     p.y -= h;
     if (t != 0) {
         *pq = *t;
@@ -921,8 +921,8 @@ struct VObj { void** vt; };
 typedef void (*VFn)(void*);
 typedef void (*RelFn)(VObj*, u32);
 extern f32 D_0034ebb8 asm("D_0034ebb8");
-extern f32 D_00349e10 asm("D_00349e10");
-extern YsFriendCfg* D_00352130 asm("D_00352130");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+extern YsFriendCfg* ys_pref_player asm("ys_pref_player");
 u32 func_001a8bd0(s32) asm("func_001a8bd0");
 u32 func_001a8c10(u32, s32) asm("func_001a8c10");
 s32 func_0017e668(u32) asm("func_0017e668");
@@ -932,7 +932,7 @@ void YS__SHEET__Free(u8*) asm("YS__SHEET__Free");
 
 void YS__FRIEND__AutoHeal(void)
 {
-    if ((D_0034ebb8 -= D_00349e10) <= 0.0f) {
+    if ((D_0034ebb8 -= dk_vsync_func_frame_time) <= 0.0f) {
         u32 h = func_001a8bd0(-1);
         for (s32 i = 1; i < 4; i++) {
             u32 o = func_001a8c10(h, i);
@@ -942,7 +942,7 @@ void YS__FRIEND__AutoHeal(void)
                 YS__SHEET__Free((u8*)q);
             }
         }
-        D_0034ebb8 = D_00352130->field_168;
+        D_0034ebb8 = ys_pref_player->field_168;
     }
 }
 }  // namespace f24

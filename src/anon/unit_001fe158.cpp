@@ -12,9 +12,9 @@ struct Req {
     s32 id; s32 tex; f32 dx, dvx, dax; s32 sx; s32 sy; u8 frame; u8 b29, b30, b31, b32, b33;
 };
 struct Tex { u8 pad[16]; u32 bits; u8 pad2[16]; };
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern Gs* D_01d9e6e0 asm("D_01d9e6e0");
-extern Gs* D_01d9e6e4 asm("D_01d9e6e4");
+extern s32 ppp_stop asm("ppp_stop");
+extern Gs* ppp_part_mng asm("ppp_part_mng");
+extern Gs* ppp_data_header asm("ppp_data_header");
 extern u8* D_01d9eaa4 asm("D_01d9eaa4");
 union IdU { s32 v; u8 c; };
 union TagU { u64 v; u8 c; };
@@ -27,7 +27,7 @@ void func_001fe158(u8* o, Req* r, Ctx* c) asm("func_001fe158");
 void func_001fe158(u8* o, Req* r, Ctx* c)
 {
     Mot* m = (Mot*)(o + c->idx->f8 + 160);
-    if (D_01d9ea9c == 0 && !(D_01d9e6e0->st & 0xff0000ff00ULL)) {
+    if (ppp_stop == 0 && !(ppp_part_mng->st & 0xff0000ff00ULL)) {
         m->vx += m->ax;
         m->x += m->vx;
         if (((IdU*)(o + 12))->v == ((IdU*)&r->id)->v) {
@@ -41,7 +41,7 @@ void func_001fe158(u8* o, Req* r, Ctx* c)
         s32 off = r->tex * 36;
         u32 frame = r->frame * 4;
         u8* p = D_01d9eaa4 + 16;
-        u32 bits = ((Tex*)(D_01d9e6e4->ent + off))->bits;
+        u32 bits = ((Tex*)(ppp_data_header->ent + off))->bits;
         u8* q;
         sceGsSetDefLoadImage(p, ((bits >> 5) & 0x3fff) + frame, 4, (bits >> 19) & 0xf, 0, 0, 16, 16);
         ((TagU*)(p + 80))->v = 0x0800000000008100ULL;
@@ -79,9 +79,9 @@ struct Req1fe398 {
     f32 dy, dvy, day, dz, dvz, daz; u8 b56, b57, b58, b59, b60;
 };
 struct Tex1fe398 { u8 pad[16]; u32 bits; u8 pad2[16]; };
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern Gs1fe398* D_01d9e6e0_x14106 asm("D_01d9e6e0");
-extern Gs1fe398* D_01d9e6e4_x14107 asm("D_01d9e6e4");
+extern s32 ppp_stop asm("ppp_stop");
+extern Gs1fe398* D_01d9e6e0_x14106 asm("ppp_part_mng");
+extern Gs1fe398* D_01d9e6e4_x14107 asm("ppp_data_header");
 extern u8* D_01d9eaa4 asm("D_01d9eaa4");
 union IdU1fe398 { s32 v; u8 c; };
 union TagU1fe398 { u64 v; u8 c; };
@@ -95,7 +95,7 @@ void pppKeMdlTfdUv3Draw(u8* o, Req1fe398* r, Ctx1fe398* c) asm("pppKeMdlTfdUv3Dr
 void pppKeMdlTfdUv3Draw(u8* o, Req1fe398* r, Ctx1fe398* c)
 {
     Mot1fe398* m = (Mot1fe398*)(o + c->idx->f8 + 160);
-    if (D_01d9ea9c == 0 && !(D_01d9e6e0_x14106->st & 0xff0000ff00ULL)) {
+    if (ppp_stop == 0 && !(D_01d9e6e0_x14106->st & 0xff0000ff00ULL)) {
         m->vx += m->ax;
         m->vy += m->ay;
         m->vz += m->az;
@@ -154,25 +154,25 @@ void func_001fe688(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[0]))->v; v->x = 
 // 001fe6a8 (was gap)
 namespace n001fe6a8 {
 struct PMng { u8 pad[0xa8]; u64 f0 : 8; u64 f1 : 8; u64 f2 : 16; u64 f4 : 8; u64 f5 : 24; };
-extern "C" s32 D_01d9ea9c;
-extern "C" PMng* D_01d9e6e0;
+extern "C" s32 ppp_stop;
+extern "C" PMng* ppp_part_mng;
 struct PDesc { u32 p0, p4, p8; s32* off; };
 struct AK { u8 p0[2]; s16 dur; s8 flags; u8 p5[3]; };
 struct AN { u8 p0[6]; s16 count; u8 p8[8]; AK k[1]; };
 struct AE { AN* an; u32 p4; };
 struct G { u8 pad[20]; AE* tbl; };
-extern "C" G* D_01d9e6e4;
+extern "C" G* ppp_data_header;
 struct V { u16 cnt, frame, idx; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 p0; s32 id; u16 spd; };
 void func_001fe6a8(u8* o, M* m, PDesc* d) asm("func_001fe6a8");
 void func_001fe6a8(u8* o, M* m, PDesc* d)
 {
-    if (D_01d9ea9c == 0 && D_01d9e6e0->f1 == 0 && D_01d9e6e0->f4 == 0) {
+    if (ppp_stop == 0 && ppp_part_mng->f1 == 0 && ppp_part_mng->f4 == 0) {
         V* v = &((PP*)(o + d->off[0]))->v;
         s32 id = m->id;
         if (id == 0xffff) return;
-        AN* an = *(AN**)((u8*)D_01d9e6e4->tbl + (id << 3));
+        AN* an = *(AN**)((u8*)ppp_data_header->tbl + (id << 3));
         u16 fr = v->frame;
         AK* k = &an->k[v->idx];
         v->idx = fr;
@@ -198,8 +198,8 @@ struct Rec { u8 pad[0x10]; s16 off; };
 struct Node { u8 pad[4]; u16 idx; u8 pad6[2]; u8 c[4]; };
 struct Arg1 { u8 pad[4]; s32 id; u8 pad8[4]; u8 bc, bd, be, bf, b10; };
 struct Arg2 { u8 pad[0xc]; s32* offs; };
-extern Tbl* D_01d9e6e4 asm("D_01d9e6e4");
-extern u8* D_01d9e6e8 asm("D_01d9e6e8");
+extern Tbl* ppp_data_header asm("ppp_data_header");
+extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 s32 func_0021d048(u8*, Prm*, s32) asm("func_0021d048");
 /*TARGET 001fe798*/
@@ -210,14 +210,14 @@ void pppDrawShapeXDraw(u8* base, Arg1* a, Arg2* b) {
     Node* n0 = (Node*)(base + offs[0] + 0xa0);
     Node* n1 = (Node*)(base + offs[1] + 0xa0);
     if (id == 0xffff) return;
-    Ent* e = &D_01d9e6e4->ents[id];
+    Ent* e = &ppp_data_header->ents[id];
     Prm p;
     if (!a->bf) p.flags = 0x80; else p.flags = 0;
     if (a->b10 == 1) p.flags |= 0x10;
     if (a->bc) p.flags |= 0x800;
     if (a->bd) p.flags |= 0x400;
     if (a->be) p.p1c = base + offs[3] + 0xa0; else p.p1c = 0;
-    p.p10 = D_01d9e6e8 + 0x50;
+    p.p10 = ppp_cur_pobj + 0x50;
     p.c[0] = n1->c[0];
     p.c[1] = n1->c[1];
     p.c[2] = n1->c[2];

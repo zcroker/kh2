@@ -80,8 +80,8 @@ u32 MCard::ChgWorldName(s32 world) {
 
 // 00241f10 (was src/tozawa/mcard.cpp)
 namespace Tz { // method 00241f10
-extern u32 D_0035ec94 asm("D_0035ec94");
+extern u32 m_card_info asm("m_card_info");
 /*TARGET 00241f10*/
-void* MCard::GetMCInfo() { return reinterpret_cast<void*>(D_0035ec94); }
+void* MCard::GetMCInfo() { return reinterpret_cast<void*>(m_card_info); }
 }  // Tz
 

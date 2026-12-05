@@ -199,7 +199,7 @@ struct Who1185b0 {
     V1185b0 to;
     V1185b0 dir;
 };
-extern f32 D_00349e18 asm("D_00349e18");
+extern f32 dk_vsync_inv_func_frame_time asm("dk_vsync_inv_func_frame_time");
 void func_00190878(Tgt1185b0*, s32, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 s32 func_001b58a8(void) asm("_ZN2YS5LIMIT6IsExecEv");
 s32 kn__Friend__isContinueAction(Model1185b0*) asm("kn__Friend__isContinueAction");
@@ -243,7 +243,7 @@ s32 func_001185b0(Who1185b0* w, void* e, Tgt1185b0* t, s32* score, u8 check)
     case 0: {
         w->dir = w->to - w->from;
         f32 len = w->dir.normalize();
-        f32 sp = len * D_00349e18;
+        f32 sp = len * dk_vsync_inv_func_frame_time;
         w->dir.w = sp;
         if (w->maxSpeed < sp) w->dir.w = w->maxSpeed;
         kn__Stitch__updateYawFromDir(w);
@@ -255,7 +255,7 @@ s32 func_001185b0(Who1185b0* w, void* e, Tgt1185b0* t, s32* score, u8 check)
     }
     case 1: {
         w->dir = w->to.sub(w->from);
-        f32 sp = w->dir.normalize() * D_00349e18;
+        f32 sp = w->dir.normalize() * dk_vsync_inv_func_frame_time;
         w->dir.w = sp;
         if (w->maxSpeed < sp) w->dir.w = w->maxSpeed;
         if (kn__Stitch__isNearTarget(w)) w->state++;

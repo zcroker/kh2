@@ -44,15 +44,15 @@ s32 func_001dc9e0(u8*);
 V1d3148* func_001dc5f8(u8*);
 }
 
-static u8* D_01d5ba0c __attribute__((aligned(4)));
+static u8* sys_evtp __attribute__((aligned(4)));
 static Registry D_01d5ba10 __attribute__((aligned(4)));
 
 extern "C" {
 
-void sys_table_set_evtp(u8* d) { D_01d5ba0c = d; }
+void sys_table_set_evtp(u8* d) { sys_evtp = d; }
 
 u8 event_table_bsearch(u32 a) {
-    u8* d = D_01d5ba0c;
+    u8* d = sys_evtp;
     return func_002fd248_u8(a, d + 8, *(u32*)(d + 4), 8, &D_003216a8);
 }
 

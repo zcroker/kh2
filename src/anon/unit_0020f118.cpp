@@ -196,7 +196,7 @@ extern u8* D_00359788[] asm("D_00359788");
 extern s32 D_00352c38 asm("D_00352c38");
 extern u32 D_00359180[] asm("D_00359180");
 extern u128 D_00359970[] asm("D_00359970");
-extern MdlCounters D_01da8cd0 asm("D_01da8cd0");
+extern MdlCounters ppp_perf_counters asm("ppp_perf_counters");
 extern u128 D_01da8c40[] asm("D_01da8c40");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
 extern u8 D_01dac550[] asm("D_01dac550");
@@ -747,7 +747,7 @@ common:
             w->primTag.d = 0x8025c00000008001ULL;
             w->primRegs = 0x414141ee;
             n = prim->count;
-            D_01da8cd0.c[1] += n;
+            ppp_perf_counters.c[1] += n;
             if (prim->type != 1) {
                 prim = (Prim*)((u8*)prim + 16);
                 asm volatile(".set noreorder\n.set noat\n"
@@ -1408,7 +1408,7 @@ common:
                 }
             }
             n = prim->count;
-            D_01da8cd0.c[1] += n;
+            ppp_perf_counters.c[1] += n;
             {
                 s32 type3 = prim->type;
                 if (type3 != 3) {
@@ -2062,7 +2062,7 @@ common:
             w->primTag.d = 0xa026400000008001ULL;
             w->primRegs = 0x41414141eeULL;
             n = prim->count;
-            D_01da8cd0.c[0] += n;
+            ppp_perf_counters.c[0] += n;
             type = prim->type;
             if (type != 5) {
                 prim = (Prim*)((u8*)prim + 16);
@@ -2780,7 +2780,7 @@ common:
                 }
             }
             n = prim->count;
-            D_01da8cd0.c[0] += n;
+            ppp_perf_counters.c[0] += n;
             {
                 u32* ps;
                 register u32 rv asm("$2") = w->hdr.ret;
@@ -3513,8 +3513,8 @@ common:
         }
     }
 done:
-    D_01da8cd0.c[5] += w->cnt.w[0];
-    D_01da8cd0.c[4] += w->cnt.w[1];
+    ppp_perf_counters.c[5] += w->cnt.w[0];
+    ppp_perf_counters.c[4] += w->cnt.w[1];
     D_00359780--;
     return w->hdr.ret;
 }

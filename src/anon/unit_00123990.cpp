@@ -36,7 +36,7 @@ namespace n001239d8 {
 void kn__Model__ctor(void*) asm("kn__Model__ctor");
 // obj_ctor_347940
 void kn__modelSetup(void*) asm("kn__modelSetup");
-extern u8 D_00347a90[] asm("D_00347a90");
+extern u8 kn_model_multi_vtable[] asm("kn_model_multi_vtable");
 typedef s32 (*PartFn)(void*);
 /*TARGET 001239d8*/
 // constructor: walks the part offset table, accumulating running sizes
@@ -50,7 +50,7 @@ void kn__ModelMulti__ctor_base(KnModelMulti* o) {
     kn__Model__ctor(o);  // obj_ctor_347940
     d = o->data;
     o->model_num = 0;
-    o->vtbl = D_00347a90;
+    o->vtbl = kn_model_multi_vtable;
     list = d->model_offs;
     while (*list) {
         s32* p = (s32*)((u8*)d + *list);
@@ -72,7 +72,7 @@ typedef s32 (*EFn)(Elem*);
 struct Elem { s32 vt; };
 #define VT(e) ((EFn*)(e)->vt)
 typedef KnModelMulti Obj;
-extern u8 D_00347a90[] asm("D_00347a90");
+extern u8 kn_model_multi_vtable[] asm("kn_model_multi_vtable");
 void kn__Model__ctor(Obj*) asm("kn__Model__ctor");
 // obj_ctor_347940
 void kn__modelSetup(Elem*) asm("kn__modelSetup");
@@ -85,7 +85,7 @@ void kn__ModelMulti__ctor(Obj* o)
     kn__Model__ctor(o);  // obj_ctor_347940
     u32* t = (u32*)o->data;
     o->model_num = 0;
-    o->vtbl = D_00347a90;
+    o->vtbl = kn_model_multi_vtable;
     u32* p = (u32*)o->data->model_offs;
     while (*p) {
         Elem* e = (Elem*)((u8*)t + *p++);
@@ -107,12 +107,12 @@ struct NoTail { ~NoTail() {} };
 void kn__modelDestroy(void*) asm("kn__modelDestroy");
 void kn__Model__dtor_base(void*) asm("kn__Model__dtor_base");
 // Destructor: release each offset-listed entry of the attached table.
-extern u32 D_00347a90 asm("D_00347a90");
+extern u32 kn_model_multi_vtable asm("kn_model_multi_vtable");
 /*TARGET 00123ba8*/
 void kn__ModelMulti__dtor_base(KnModelMulti* self) asm("kn__ModelMulti__dtor_base");
 void kn__ModelMulti__dtor_base(KnModelMulti* self) {
     KnModelMultiData* a = self->data;
-    *(u32*)&self->vtbl = (u32)&D_00347a90;
+    *(u32*)&self->vtbl = (u32)&kn_model_multi_vtable;
     for (u32* p = (u32*)a->model_offs; *p; p++) kn__modelDestroy((u8*)a + *p);
     NoTail g;
     kn__Model__dtor_base(self);  // set_vtbl_347940
@@ -122,7 +122,7 @@ void kn__ModelMulti__dtor_base(KnModelMulti* self) {
 // 00123c20 (was src/anon/batch_wcx2.cpp)
 namespace n00123c20 {
 // ---- 00123c20
-extern u8 D_00347a90[] asm("D_00347a90");
+extern u8 kn_model_multi_vtable[] asm("kn_model_multi_vtable");
 void kn__modelDestroy(u8*) asm("kn__modelDestroy");
 void kn__Model__dtor_base(u32*) asm("kn__Model__dtor_base");
 // set_vtbl_347940
@@ -132,7 +132,7 @@ void kn__ModelMulti__dtor(KnModelMulti* p) asm("kn__ModelMulti__dtor");
 void kn__ModelMulti__dtor(KnModelMulti* p) {
     NoTail_00123c20 nt;
     KnModelMultiData* q = p->data;
-    *(u32*)&p->vtbl = (u32)D_00347a90;
+    *(u32*)&p->vtbl = (u32)kn_model_multi_vtable;
     for (s32* s = q->model_offs; *s; s++) kn__modelDestroy((u8*)q + *s);
     kn__Model__dtor_base((u32*)p);  // set_vtbl_347940
 }
@@ -141,7 +141,7 @@ void kn__ModelMulti__dtor(KnModelMulti* p) {
 // 00123c98 (was src/anon/batch_wcx2.cpp)
 namespace n00123c98 {
 // ---- 00123c20
-extern u8 D_00347a90[] asm("D_00347a90");
+extern u8 kn_model_multi_vtable[] asm("kn_model_multi_vtable");
 void kn__modelDestroy(u8*) asm("kn__modelDestroy");
 void kn__Model__dtor_base(u32*) asm("kn__Model__dtor_base");
 // ---- 00123c98
@@ -150,7 +150,7 @@ void func_00106420_3c98(u32*) asm("func_00106420");
 void kn__ModelMulti__dtor_delete(KnModelMulti* p) asm("kn__ModelMulti__dtor_delete");
 void kn__ModelMulti__dtor_delete(KnModelMulti* p) {
     KnModelMultiData* q = p->data;
-    *(u32*)&p->vtbl = (u32)D_00347a90;
+    *(u32*)&p->vtbl = (u32)kn_model_multi_vtable;
     for (s32* s = q->model_offs; *s; s++) kn__modelDestroy((u8*)q + *s);
     kn__Model__dtor_base((u32*)p);  // set_vtbl_347940
     func_00106420_3c98((u32*)p);
@@ -187,7 +187,7 @@ void kn__ModelMulti__getBoundingBox(void* a, void* b, void* c) {
 // 00123d90 (was src/anon/batch_w13.cpp)
 namespace n00123d90 {
 void* kn__ModelMulti__getModel(void*, s32) asm("kn__ModelMulti__getModel");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 typedef s32 (*VFn2)(void*, s32);
 /*TARGET 00123d90*/
 s32 kn__ModelMulti__partName2matrixNo(void* a, s32 b) asm("kn__ModelMulti__partName2matrixNo");
@@ -697,12 +697,12 @@ void skeleton_matrices_mul(Obj00124810* p, Mtx* m)
 namespace n00124bb8 {
 // list_nth_node_rel
 void kn__Motion__ctor(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z16kn__Motion__ctorjjjjjjjj");
-extern u8 D_00347b88 asm("D_00347b88");
+extern u8 kn_motion_vtable asm("kn_motion_vtable");
 /*TARGET 00124bb8*/
 void kn__Motion__ctor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16kn__Motion__ctorjjjjjjjj");
 void kn__Motion__ctor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // obj_ctor_347b88
     KnMotion* o = (KnMotion*)a0;
-    o->vtbl = (u32)&D_00347b88;
+    o->vtbl = (u32)&kn_motion_vtable;
     o->field_04 = a1;
     o->field_08 = 0;
     o->field_0c = 0;
@@ -713,12 +713,12 @@ void kn__Motion__ctor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 
 // 00124be0 (gap function, not written before)
 namespace g00124be0 {
-extern u8 D_00347b88 asm("D_00347b88");
+extern u8 kn_motion_vtable asm("kn_motion_vtable");
 // C1 copy of the ctor at 0x124bb8.
 void func_00124be0(u32 a0, u32 a1) asm("func_00124be0");
 void func_00124be0(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r15;
-    r15 = (u32)&D_00347b88;
+    r15 = (u32)&kn_motion_vtable;
     KnMotion* m = (KnMotion*)r4;
     m->field_04 = r5;
     m->field_14 = 0u;
@@ -731,35 +731,35 @@ void func_00124be0(u32 a0, u32 a1) {
 
 // 00124c08 (was src/anon/tiny.cpp)
 namespace n00124c08 {
-extern u32 D_00347b88 asm("D_00347b88");
+extern u32 kn_motion_vtable asm("kn_motion_vtable");
 /*TARGET 00124c08*/
 void kn__Motion__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21kn__Motion__dtor_basejjjj");
 void kn__Motion__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_347b88
     (void)a1;
     (void)a2;
     (void)a3;
-    ((KnMotion*)a0)->vtbl = (u32)&D_00347b88;
+    ((KnMotion*)a0)->vtbl = (u32)&kn_motion_vtable;
 }
 }  // namespace n00124c08
 
 // 00124c18 (gap function, not written before)
 namespace g00124c18 {
-extern u32 D_00347b88 asm("D_00347b88");
+extern u32 kn_motion_vtable asm("kn_motion_vtable");
 void func_00124c18(u32 a0) asm("func_00124c18");
 void func_00124c18(u32 a0) {
-    ((KnMotion*)a0)->vtbl = (u32)&D_00347b88;
+    ((KnMotion*)a0)->vtbl = (u32)&kn_motion_vtable;
 }
 }  // namespace g00124c18
 
 // 00124c28 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n00124c28 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
-extern u8 D_00347b88 asm("D_00347b88");
+extern u8 kn_motion_vtable asm("kn_motion_vtable");
 /*TARGET 00124c28*/
 u32 kn__Motion__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23kn__Motion__dtor_deletejjjjjjjj");
 u32 kn__Motion__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_00347b88;
+    r15 = (u32)&kn_motion_vtable;
     ((KnMotion*)r4)->vtbl = r15;
     return ((u32(*)())func_00106420)();
 }

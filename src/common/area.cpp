@@ -72,18 +72,18 @@ struct Allocator {
 };
 
 u8 D_0032bad8;                // 1 while an area runs
-AREA D_0032bae0;              // current area
+AREA area_current;              // current area
 AREA D_0032baf0;              // next area
 AREA D_0032bb00;
 AREA D_0032bb10;
-Allocator* D_0032bb1c;        // area heap
-MAPJUMP_TASK* volatile D_0032bb20;
+Allocator* area_allocator;        // area heap
+MAPJUMP_TASK* volatile area_map_jump_exec;
 
 static u8 D_003a7b00;         // a map jump happens inside the thread
 static AREA D_003a7b08;
 
 extern "C" {
-extern u8 D_0032bb30[];       // SAVERAM
+extern u8 save_data[];       // SAVERAM
 extern u32 D_0032b968[];
 extern u32 D_0032b96c;
 extern s32 D_0034ecd0;
@@ -215,15 +215,15 @@ void AREA__mainThread(TASK* task) {
     kn__VU1Draw__init();
     for (;;) {
         YS__AreaInit(task);
-        if (!area_is_skip_area(&D_0032bae0, &j)) break;
+        if (!area_is_skip_area(&area_current, &j)) break;
         set_table_word(6, 0x8c0000);
         AREA__CreateAllocator(0x380000, 0x100000);
-        ryj__PAX__Init(D_0032bb1c, 0x80000, 0x20000);
+        ryj__PAX__Init(area_allocator, 0x80000, 0x20000);
         while (!YS__TREASURE__IsInfoEmpty()) {
             func_001382b8(YS__TREASURE__GetInfoNum(&j));
             func_00102448(task, 0);
         }
-        D_003a7b08 = D_0032bae0;
+        D_003a7b08 = area_current;
         D_003a7b00 = 1;
         asm volatile("");  // sched2 barrier: keeps move a1,zero after the sb, for the jal delay slot
         YS__JUMPER__exec(&j, 0);
@@ -257,7 +257,7 @@ void AREA__mainThread(TASK* task) {
 }
 
 void func_00104cc0(TASK* task) {
-    D_0032bae0.start();
+    area_current.start();
     TASK__kill(task);
 }
 
@@ -275,7 +275,7 @@ void AREA__set(AREA* d, AREA* s) {
     d->world = s->world;
     d->entrance = s->entrance;
     d->area = s->area;
-    Cell104d30* t = (Cell104d30*)(D_0032bb30 + d->world * 384 + d->area * 6);
+    Cell104d30* t = (Cell104d30*)(save_data + d->world * 384 + d->area * 6);
     u16 x = t->x, y = t->y, z = t->z;
     d->id.layout = x;
     d->id.event = y;
@@ -354,37 +354,37 @@ void AREA__MapJump(const AREA* pos, u32 id, u32 mode, u8 flag, u32 snd) {
     }
     pad_lock_all();
     MAPJUMP_TASK* t = func_00102788(D_0032b96c, 0, 0x493e0, AREA::MapJumpTask);
-    D_0032bb20 = t;
+    area_map_jump_exec = t;
     t->counter = mode;
-    D_0032bb20->flag8 = flag;
-    D_0032bb20->id = id;
+    area_map_jump_exec->flag8 = flag;
+    area_map_jump_exec->id = id;
     if (mode == 0) {
-        D_0032bb20->snd = snd;
+        area_map_jump_exec->snd = snd;
         dk__JumpEffect__outByType(id);
     } else {
         YS__RECOV__Exec(snd);
-        D_0032bb20->snd = 0;
+        area_map_jump_exec->snd = 0;
     }
     func_001c8d80(D_00351ec8, 2);
     D_0032baf0 = *pos;
 }
 
 void func_001050b8(void) {
-    D_0032bb20 = 0;
+    area_map_jump_exec = 0;
 }
 
 }
 
 void* AREA::GetAllocator() {
-    return D_0032bb1c;
+    return area_allocator;
 }
 
 void* AREA::Alloc(u32 size) {
-    return D_0032bb1c->vt->alloc(D_0032bb1c, size, __builtin_return_address(0));
+    return area_allocator->vt->alloc(area_allocator, size, __builtin_return_address(0));
 }
 
 void AREA::Free(void* p) {
-    D_0032bb1c->vt->free(D_0032bb1c, p);
+    area_allocator->vt->free(area_allocator, p);
 }
 
 char* AREA::get_area_name(char* buf) const {
@@ -412,16 +412,16 @@ char* AREA__getDebugString(AREA* p) {
 }
 
 void AREA__setCurrent(AREA* a) {
-    AREA__set(&D_0032bae0, a);
-    D_0032bb30[12] = D_0032bae0.world;
-    D_0032bb30[13] = D_0032bae0.area;
-    D_0032bb30[14] = D_0032bae0.entrance;
+    AREA__set(&area_current, a);
+    save_data[12] = area_current.world;
+    save_data[13] = area_current.area;
+    save_data[14] = area_current.entrance;
 }
 
 }
 
 bool AREA::IsMapJumpExec() {
-    return D_0032bb20 != 0;
+    return area_map_jump_exec != 0;
 }
 
 extern "C" {
@@ -434,15 +434,15 @@ s32 area_is_skip_area(AREA* a, Jumper* j) {
 
 void AREA__CreateAllocator(u32 size, u32 a1) {
     void* h = func_00106178(YS__CACHE_BUFF__FixAlloc(size), size);
-    D_0032bb1c = (Allocator*)h;
+    area_allocator = (Allocator*)h;
     draw_buffers_alloc(h, 256, a1);
 }
 
 }
 
 void AREA::DestroyAllocator() {
-    draw_buffers_free(D_0032bb1c);
-    func_00170c00(D_0032bb1c);
+    draw_buffers_free(area_allocator);
+    func_00170c00(area_allocator);
     func_00170320(0);
-    D_0032bb1c = 0;
+    area_allocator = 0;
 }

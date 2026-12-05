@@ -45,8 +45,8 @@ struct RyjXLaserMng {
     u32 field_dd8;         // 0xdd8 freed with func_001dc920
     u32 field_ddc;         // 0xddc freed with func_001dc920
     u32 field_de0;         // 0xde0 freed with func_001dc920
-    union { f32 field_de4; s32 field_de4_i; };  // 0xde4 timer (+= D_00349e10 each frame)
-    union { f32 field_de8; s32 field_de8_i; };  // 0xde8 timer (+= D_00349e10 each frame)
+    union { f32 field_de4; s32 field_de4_i; };  // 0xde4 timer (+= dk_vsync_func_frame_time each frame)
+    union { f32 field_de8; s32 field_de8_i; };  // 0xde8 timer (+= dk_vsync_func_frame_time each frame)
     s32 field_dec;         // 0xdec countdown over lasers
     s32 combo_group;       // 0xdf0 ATTACK_CHECK::NewComboGroup
     union { f32 field_df4; s32 field_df4_i; };  // 0xdf4

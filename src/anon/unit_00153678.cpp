@@ -283,8 +283,8 @@ void func_00153cc8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
 
 // 00153d70 (was src/anon/batch_wcx.cpp)
 namespace n00153d70 {
-extern u8 D_0035eb98[] asm("D_0035eb98");
-extern u8 D_0034a7c0[] asm("D_0034a7c0");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
+extern u8 dk_layout_vtable[] asm("dk_layout_vtable");
 u8* menu_alloc_caller(s32) asm("menu_alloc_caller");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u8*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 // obj_ctor_36eac8
@@ -299,10 +299,10 @@ u8* dk__Layout__create(u32 a, u32 b)
 {
     u8* o = menu_alloc_caller(164);
     *(u32*)(o + 12) = 0;
-    *(void**)o = D_0035eb98;
+    *(void**)o = tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(o + 24);  // obj_ctor_36eac8
     YI__LAYOUT__LAYOUT(o + 48);  // obj_ctor_36eae8
-    *(void**)o = D_0034a7c0;
+    *(void**)o = dk_layout_vtable;
     func_00153cc8(o, a, 4800, b, 0);
     if (func_0013a9d0()) yi_image_freeze_clut_gray_all(o + 24, 1.0f);
     return o;

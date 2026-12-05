@@ -96,7 +96,7 @@ struct SEARCH {
     SEARCH(W1835Vec* v, f32 lo, f32 hi, s32 n);
 };
 extern "C" {
-extern u32 D_003638d0;   // random seed
+extern u32 rand_state;   // random seed
 void* YS__BGHIT__check_line(void*, void*, u32);
 s32 func_001d35e0_hit(W1788Hit*, W1788V4*, W1788V4*, u32) asm("YS__BGHIT__check_line");
 s32 func_001d35e0_4(void*, u32, u32, u32) asm("YS__BGHIT__check_line");
@@ -122,8 +122,8 @@ static inline void W1835Copy(W1835Vec* d, const W1835Vec* s)
 }
 static inline f32 W1835Rnd()
 {
-    D_003638d0 *= 0x10dcd;
-    return (f32)D_003638d0 * 2.3283064365386963e-10f;
+    rand_state *= 0x10dcd;
+    return (f32)rand_state * 2.3283064365386963e-10f;
 }
 static inline f32 W1835RandF(f32 r) __attribute__((always_inline));
 static inline f32 W1835RandF(f32 r) { return W1835Rnd() * r; }
@@ -286,8 +286,8 @@ V1a7da8 bg_search_visible_pos(S1a7da8* s, f32 lo, f32 hi)
         vmul(pm, &v, s->top);
         vadd(pu, &s->pos, pm);
         vcpy(pp, pu);
-        D_003638d0 *= 0x10dcd;
-        p.y -= lo + (f32)D_003638d0 * scale * (hi - lo);
+        rand_state *= 0x10dcd;
+        p.y -= lo + (f32)rand_state * scale * (hi - lo);
         vmul(pm, &v, s->top + up);
         vadd(pu, &s->pos, pm);
         vcpy(&v, pu);

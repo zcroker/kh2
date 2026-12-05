@@ -123,7 +123,7 @@ void func_001c11a8(s32) asm("func_001c11a8");
 void func_001384a0(s32) asm("func_001384a0");
 void func_002bc798(void) asm("func_002bc798");
 void sound_event_mode_off(void) asm("sound_event_mode_off");
-extern u32 D_0035037c asm("D_0035037c");
+extern u32 ys_event_current asm("ys_event_current");
 void func_00196d78(u8* p) asm("func_00196d78");
 void func_00196d78(u8* p) {
     func_00226da8(p);
@@ -133,7 +133,7 @@ void func_00196d78(u8* p) {
     if ((u8)((*(u16*)(*(u8**)(p + 60) + 2) >> 5) & 1) == 0) func_002bc798();
     u32 v = *(u16*)(*(u8**)(p + 60) + 2);
     if ((u8)(v & 1)) sound_event_mode_off();                         
-    D_0035037c = 0;
+    ys_event_current = 0;
 }
 }  // namespace n00196d78
 
@@ -149,7 +149,7 @@ void func_001c11a8(s32) asm("func_001c11a8");
 void func_001384a0(s32) asm("func_001384a0");
 void func_002bc798(void) asm("func_002bc798");
 void sound_event_mode_off(void) asm("sound_event_mode_off");
-extern u32 D_0035037c asm("D_0035037c");
+extern u32 ys_event_current asm("ys_event_current");
 void YS__EVENT__dtor(O196* a) asm("YS__EVENT__dtor");
 void YS__EVENT__dtor(O196* a)
 {
@@ -159,7 +159,7 @@ void YS__EVENT__dtor(O196* a)
     func_001384a0(1);
     if (!fl196_b5(a->fl)) func_002bc798();
     if (fl196_b0(a->fl)) sound_event_mode_off();                         
-    D_0035037c = 0;
+    ys_event_current = 0;
 }
 }  // namespace n00196e00
 
@@ -213,19 +213,19 @@ void func_00197760(void) asm("func_00197760");
 void func_00197c90(void) asm("func_00197c90");
 void SINGLETON_TASK__start(void*, u32) asm("SINGLETON_TASK__start");
 void YS__EVENT__set_phase(P196*, s32, s32, f32) asm("YS__EVENT__set_phase");
-extern P196* D_0035037c asm("D_0035037c");
+extern P196* ys_event_current asm("ys_event_current");
 extern G196 D_0032b968 asm("D_0032b968");
 extern u8 D_01c61b10 asm("D_01c61b10");
 extern u8 D_01c61b20 asm("D_01c61b20");
 void YS__EVENT__start(P196* p) asm("YS__EVENT__start");
 void YS__EVENT__start(P196* p) {
     if (p->f4) sa__EVENT__event_run(p->f4, p->f80, p->f68, p->f8, func_00197d40, p->f156, p->f160);
-    P196* old = D_0035037c;
+    P196* old = ys_event_current;
     if (old) {
         YS__EVENT__dtor(old);
         func_00105110(old);
     }
-    D_0035037c = p;
+    ys_event_current = p;
     YS__SELECTOR__SetPauseMode(12);                               
     func_0014c9d8(4);
     if (!bit3_196(p->f60)) func_00197760();
@@ -259,7 +259,7 @@ struct PoolI {
     PoolI() { LIGHTSET__init(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 struct T197028 { u8 pad[48]; s32 state; s32 wait; f32 fwait; };
 s32 func_002ee530(T197028*) asm("func_002ee530");
 void YS__EVENT__phase_fadeout(T197028*) asm("YS__EVENT__phase_fadeout");
@@ -279,7 +279,7 @@ s32 YS__EVENT__exec(T197028* p) {
             return 1;
         }
         if (p->fwait > 0.0f) {
-            p->fwait -= D_00349e10;
+            p->fwait -= dk_vsync_func_frame_time;
             return 1;
         }
         switch (p->state) {
@@ -590,10 +590,10 @@ u32 YS__EVENT__IsExecPreEvent(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 
 // ---- 001977d8 from src/anon/auto200_999.cpp
 namespace n001977d8 {
-extern u32 D_0035037c asm("D_0035037c");
+extern u32 ys_event_current asm("ys_event_current");
 u32 func_001977d8() asm("_Z13func_001977d8v");
 u32 func_001977d8() {
-    u32 p = D_0035037c;
+    u32 p = ys_event_current;
     u32 ret = 0;
     if (p != 0) {
         u32 v = *(u32 *)p;
@@ -606,10 +606,10 @@ u32 func_001977d8() {
 
 // ---- 00197800 from src/anon/auto200_999.cpp
 namespace n00197800 {
-extern u32 D_0035037c asm("D_0035037c");
+extern u32 ys_event_current asm("ys_event_current");
 u32 YS__EVENT__CanStart() asm("_Z19YS__EVENT__CanStartv");
 u32 YS__EVENT__CanStart() {
-    u32 p = D_0035037c;
+    u32 p = ys_event_current;
     u32 ret = 0;
     if (p != 0) {
         u32 v = *(u32 *)p;
@@ -644,7 +644,7 @@ struct PoolI {
 } __attribute__((aligned(16)));
 struct G197 { u8 pad[60]; u8* o; u8 pad2[80]; f32 f144; };
 union U197 { G197* g; u8** p; };
-extern U197 D_0035037c asm("D_0035037c");
+extern U197 ys_event_current asm("ys_event_current");
 void dk__Vsync__initGameSpeed() asm("dk__Vsync__initGameSpeed");
 s32 func_00242ea8() asm("func_00242ea8");
 s32 func_00224e90() asm("func_00224e90");
@@ -653,8 +653,8 @@ void YS__SELECTOR__SetPauseMode(u32) asm("YS__SELECTOR__SetPauseMode");
 void func_002bc798() asm("func_002bc798");
 void func_00196e88_7828(G197*, u32, u32, f32) asm("YS__EVENT__set_phase");
 struct F197 { u16 pad; u16 b0:1; u16 b1:1; u16 b2:1; u16 b3:1; u16 b4:1; u16 b5:1; };
-static inline u8 b0_197828() { return ((F197*)D_0035037c.g->o)->b0; }
-static inline u8 b5_197828() { return ((F197*)D_0035037c.g->o)->b5; }
+static inline u8 b0_197828() { return ((F197*)ys_event_current.g->o)->b0; }
+static inline u8 b5_197828() { return ((F197*)ys_event_current.g->o)->b5; }
 void YS__EVENT__StartMainEvent(f32 f) asm("YS__EVENT__StartMainEvent");
 void YS__EVENT__StartMainEvent(f32 f) {
     dk__Vsync__initGameSpeed();
@@ -666,8 +666,8 @@ void YS__EVENT__StartMainEvent(f32 f) {
         }
     }
     if (!b5_197828()) func_002bc798();
-    func_00196e88_7828(D_0035037c.g, 5, 0, 0.0f);
-    D_0035037c.g->f144 = f;
+    func_00196e88_7828(ys_event_current.g, 5, 0, 0.0f);
+    ys_event_current.g->f144 = f;
 }
 }  // namespace n00197828
 
@@ -676,18 +676,18 @@ namespace n001978f0 {
 void YS__EVENT__set_phase(u32, u32, u32, f32) asm("_Z20YS__EVENT__set_phasejjjf");
 u32 YS__SELECTOR__SetPauseMode(...) asm("YS__SELECTOR__SetPauseMode");
 void func_001978f0(void) asm("_Z13func_001978f0v");
-extern u32 D_0035037c asm("D_0035037c");
+extern u32 ys_event_current asm("ys_event_current");
 void func_001978f0(void) {
     YS__SELECTOR__SetPauseMode(12u);                               
-    YS__EVENT__set_phase(D_0035037c, 9u, 0u, 0.0f);
+    YS__EVENT__set_phase(ys_event_current, 9u, 0u, 0.0f);
 }
 }  // namespace n001978f0
 
 // ---- 00197920 YS::EVENT::IsExec (from src/yasui/libys/event.cpp)
 namespace n00197920 {
-extern u32 D_0035037c asm("D_0035037c");
+extern u32 ys_event_current asm("ys_event_current");
 u32 EVENT_IsExec() asm("_ZN2YS5EVENT6IsExecEv");
-u32 EVENT_IsExec() { return (D_0035037c != 0); }
+u32 EVENT_IsExec() { return (ys_event_current != 0); }
 }  // namespace n00197920
 
 // ---- 00197930 from src/anon/batch_wcx.cpp
@@ -710,16 +710,16 @@ void YS__EVENT__Start(u32 a, u32 b, S36* c)
 // ---- 001979d8 from src/anon/batch_w7.cpp
 namespace n001979d8 {
 u8 YS__JUMPER__get_jump_area(u32, u32) asm("YS__JUMPER__get_jump_area");
-extern u32 D_0035037c asm("D_0035037c");
+extern u32 ys_event_current asm("ys_event_current");
 u32 YS__EVENT__GetJumpArea(u32 a0) asm("YS__EVENT__GetJumpArea");
 u32 YS__EVENT__GetJumpArea(u32 a0) {
-    return YS__JUMPER__get_jump_area(D_0035037c + 12, a0);
+    return YS__JUMPER__get_jump_area(ys_event_current + 12, a0);
 }
 }  // namespace n001979d8
 
 // ---- 00197a00 from src/anon/batch_w79.cpp
 namespace n00197a00 {
-extern s32 D_0035037c asm("D_0035037c");
+extern s32 ys_event_current asm("ys_event_current");
 s32 YS__EVENT__exec(s32) asm("YS__EVENT__exec");
 void YS__EVENT__dtor(void*) asm("YS__EVENT__dtor");
 void func_00105110(void*) asm("func_00105110");
@@ -729,11 +729,11 @@ void TASK__kill(void*) asm("TASK__kill");
 struct F197a { u16 pad; u16 b0:1; u8 isB0() { return b0; } };
 void YS__EVENT__ExecTask(void* a) asm("YS__EVENT__ExecTask");
 void YS__EVENT__ExecTask(void* a) {
-    if (D_0035037c != 0) {
+    if (ys_event_current != 0) {
         u8* o;
         u8 flag;
-        if (YS__EVENT__exec(D_0035037c) != 0) return;
-        o = (u8*)D_0035037c;
+        if (YS__EVENT__exec(ys_event_current) != 0) return;
+        o = (u8*)ys_event_current;
         flag = (*(F197a**)(o + 60))->isB0();
         if (o != 0) {
             YS__EVENT__dtor(o);
@@ -749,10 +749,10 @@ void YS__EVENT__ExecTask(void* a) {
 namespace n00197ac0 {
 void YS__EVENT_CAMERA__make_matrix(void*) asm("YS__EVENT_CAMERA__make_matrix");
 void TASK__kill(void*) asm("TASK__kill");
-extern u8* D_0035037c asm("D_0035037c");
+extern u8* ys_event_current asm("ys_event_current");
 void YS__EVENT__ExecCameraTask(void* a) asm("YS__EVENT__ExecCameraTask");
 void YS__EVENT__ExecCameraTask(void* a) {
-    u8* p = D_0035037c;
+    u8* p = ys_event_current;
     if (p) YS__EVENT_CAMERA__make_matrix(p + 64);
     else TASK__kill(a);
 }
@@ -760,20 +760,20 @@ void YS__EVENT__ExecCameraTask(void* a) {
 
 // ---- 00197af8 gap: task callback (third static task)
 namespace n00197af8 {
-extern u32* D_0035037c asm("D_0035037c");
+extern u32* ys_event_current asm("ys_event_current");
 u32 YS__EVENT__CanStart() asm("_Z19YS__EVENT__CanStartv");
 void func_0014e098(s32) asm("func_0014e098");
 void func_0014e0d8() asm("func_0014e0d8");
 void TASK__kill(u8*) asm("TASK__kill");
 void func_00197af8(u8* t) asm("func_00197af8");
 void func_00197af8(u8* t) {
-    if (D_0035037c != 0 && YS__EVENT__CanStart() == 0) {
-        if (*D_0035037c & 4) {
+    if (ys_event_current != 0 && YS__EVENT__CanStart() == 0) {
+        if (*ys_event_current & 4) {
             func_0014e098(216);
             return;
         }
         func_0014e0d8();
-        *D_0035037c |= 4;
+        *ys_event_current |= 4;
         return;
     }
     TASK__kill(t);
@@ -783,12 +783,12 @@ void func_00197af8(u8* t) {
 // ---- 00197b98 from src/anon/batch_w213.cpp
 namespace n00197b98 {
 struct E197 { u8 pad[48]; s32 st; };
-extern E197* D_0035037c asm("D_0035037c");
+extern E197* ys_event_current asm("ys_event_current");
 s32 sa__EVENT__getRestFrame() asm("sa__EVENT__getRestFrame");
 float GetRestTime_00197b98() asm("_ZN2YS5EVENT11GetRestTimeEv");
 float GetRestTime_00197b98() {
     float r;
-    E197* p = D_0035037c;
+    E197* p = ys_event_current;
     if (p) {
         r = 3600.0f;
         if (p->st == 8) r = (float)sa__EVENT__getRestFrame();
@@ -799,12 +799,12 @@ float GetRestTime_00197b98() {
 
 // ---- 00197be8 from src/anon/batch_w17.cpp
 namespace n00197be8 {
-extern void* D_0035037c asm("D_0035037c");
+extern void* ys_event_current asm("ys_event_current");
 void YS__EVENT__dtor(void*) asm("YS__EVENT__dtor");
 u8 opDelete_u8(void*) asm("func_00105110");
 u8 EventExit(void) asm("_ZN2YS5EVENT4ExitEv");
 u8 EventExit(void) {
-    void* e = D_0035037c;
+    void* e = ys_event_current;
     if (e) {
         YS__EVENT__dtor(e);
         return opDelete_u8(e);
@@ -891,8 +891,8 @@ u32 YS__EVENT__StartLayerOnTask(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 // ---- 00197d40 gap
 namespace n00197d40 {
-extern u8* D_0035037c asm("D_0035037c");
-extern u8* D_0034e948 asm("D_0034e948");
+extern u8* ys_event_current asm("ys_event_current");
+extern u8* ys_player asm("ys_player");
 u8* func_0014aba8() asm("func_0014aba8");
 void func_0014aa58(u8*, s32, s32) asm("func_0014aa58");
 void YS__EVENT__set_camera_target(u8*, u8*) asm("YS__EVENT__set_camera_target");
@@ -902,46 +902,46 @@ void func_00197d40(s32 m) asm("func_00197d40");
 void func_00197d40(s32 m) {
     switch (m) {
     case 0:
-        if (*(u32*)D_0035037c & 8) func_0014aa58(func_0014aba8(), 15, 0);
+        if (*(u32*)ys_event_current & 8) func_0014aa58(func_0014aba8(), 15, 0);
         break;
     case 1:
-        YS__EVENT__set_camera_target(D_0035037c, D_0034e948);
+        YS__EVENT__set_camera_target(ys_event_current, ys_player);
         break;
     case 2:
-        store_pair(D_0035037c + 64, 4, 0);
+        store_pair(ys_event_current + 64, 4, 0);
         break;
     }
-    YS__EVENT_CAMERA__make_matrix(D_0035037c + 64);
+    YS__EVENT_CAMERA__make_matrix(ys_event_current + 64);
 }
 }  // namespace n00197d40
 
 // ---- 00197df8 YS::EVENT::GetImage (from src/yasui/libys/event.cpp)
 namespace n00197df8 {
-extern u32 D_0035037c asm("D_0035037c");
+extern u32 ys_event_current asm("ys_event_current");
 void* EVENT_GetImage() asm("_ZN2YS5EVENT8GetImageEv");
 void* EVENT_GetImage() {
-    u32 p = D_0035037c;
+    u32 p = ys_event_current;
     return (void*)((s32)p + 148);
 }
 }  // namespace n00197df8
 
 // ---- 00197e08 from src/anon/batch_w23.cpp
 namespace n00197e08 {
-extern u8* D_0035037c asm("D_0035037c");
+extern u8* ys_event_current asm("ys_event_current");
 void YS__EVENT_CAMERA__replace(void*, s32, s32) asm("YS__EVENT_CAMERA__replace");
 void YS__EVENT__Replace(s32 a, s32 b) asm("YS__EVENT__Replace");
 void YS__EVENT__Replace(s32 a, s32 b) {
-    if (D_0035037c) YS__EVENT_CAMERA__replace(D_0035037c + 64, a, b);
+    if (ys_event_current) YS__EVENT_CAMERA__replace(ys_event_current + 64, a, b);
 }
 }  // namespace n00197e08
 
 // ---- 00197e40 from src/anon/tiny_auto80_queue.cpp
 namespace n00197e40 {
 u32 YS__EVENT__IsScene(void) asm("_Z18YS__EVENT__IsScenev");
-extern u32 D_0035037c asm("D_0035037c");
+extern u32 ys_event_current asm("ys_event_current");
 u32 YS__EVENT__IsScene(void) {
     u32 t6 = 0u;
-    u32 t7 = D_0035037c;
+    u32 t7 = ys_event_current;
     u32 v0 = 0u;
     if (t7 != 0u) {
         u32 p = *(u32*)((u32)t7 + (s32)(60));
@@ -955,10 +955,10 @@ u32 YS__EVENT__IsScene(void) {
 // ---- 00197e68 from src/anon/tiny_leaf.cpp
 namespace n00197e68 {
 void YS__EVENT__SetSkipFlag(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__EVENT__SetSkipFlagjjjj");
-extern u32 D_0035037c asm("D_0035037c");
+extern u32 ys_event_current asm("ys_event_current");
 void YS__EVENT__SetSkipFlag(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r13 = 0u, r14 = 0u;
-    r13 = D_0035037c;
+    r13 = ys_event_current;
     r14 = *(u32*)((u32)r13 + (s32)(0));
     r14 = (u32)(r14 | 0x0010u);
     *(u32*)((u32)r13 + (s32)(0)) = r14;
@@ -968,9 +968,9 @@ void YS__EVENT__SetSkipFlag(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00197e80 YS::EVENT::ContinueControlOff (from src/yasui/libys/event.cpp)
 namespace n00197e80 {
 void EVENT_ContinueControlOff() asm("_ZN2YS5EVENT18ContinueControlOffEv");
-extern u32 D_0035037c asm("D_0035037c");
+extern u32 ys_event_current asm("ys_event_current");
 void EVENT_ContinueControlOff() {
-    u32 t6 = D_0035037c;
+    u32 t6 = ys_event_current;
     if (t6 != 0u) {
         u32 t7v = *(u32*)((u32)t6 + (s32)(0));
         t7v = (u32)(t7v | 0x0020u);

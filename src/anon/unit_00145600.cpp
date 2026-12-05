@@ -177,7 +177,7 @@ void dk__OctDrawFile__OctDrawFile(Obj145830* o, Hdr145830* h, u8 flag, s32 a)
 
 // 001459e0 (was gap, never written)
 namespace n001459e0 {
-extern u8 D_0034c6e0[] asm("D_0034c6e0");
+extern u8 dk_spot_blend_vtable[] asm("dk_spot_blend_vtable");
 extern u8 D_00349dc0[] asm("D_00349dc0");
 extern u8 D_00348d58[] asm("D_00348d58");
 void rect_sprite_2_dtor(u8*) asm("rect_sprite_2_dtor");
@@ -208,7 +208,7 @@ void func_001459e0(u8* t) {
         goto top;
     done:;
     }
-    ((OctDrawFile*)t)->vtbl_790 = D_0034c6e0;
+    ((OctDrawFile*)t)->vtbl_790 = dk_spot_blend_vtable;
     rect_sprite_2_dtor(t + 2352);
     ((OctDrawFile*)t)->vtbl_820 = D_00349dc0;
     set_vtbl_3486a8_b(t + 2080);
@@ -235,7 +235,7 @@ struct Q16 { u8 d[16]; };
 struct E80 { Q16 q[5]; };
 // Local whose (empty) destructor keeps the final call from becoming a tail call.
 struct NoTail { ~NoTail() {} };
-extern u8 D_0034c6e0[] asm("D_0034c6e0");
+extern u8 dk_spot_blend_vtable[] asm("dk_spot_blend_vtable");
 extern u8 D_00349dc0[] asm("D_00349dc0");
 extern u8 D_00348d58[] asm("D_00348d58");
 void rect_sprite_2_dtor(u8*) asm("rect_sprite_2_dtor");
@@ -255,7 +255,7 @@ void dk__OctDrawFile__dtor(u8* o) {
     top1:
         if (b != p) { p--; p->vt[0](p); goto top1; }
     }
-    ((OctDrawFile*)o)->vtbl_790 = D_0034c6e0;
+    ((OctDrawFile*)o)->vtbl_790 = dk_spot_blend_vtable;
     rect_sprite_2_dtor(o + 2352);
     ((OctDrawFile*)o)->vtbl_820 = D_00349dc0;
     set_vtbl_3486a8_b(o + 2080);  // set_vtbl_3486a8_b

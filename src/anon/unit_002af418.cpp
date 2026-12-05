@@ -35,8 +35,8 @@ void func_00287cc0(s32);
 extern s32 D_0035f3d4;
 extern s32 D_0035f14c;
 extern s32 D_0035f148;
-extern s32 D_0035f210;
-extern s32 D_0035f200;
+extern s32 jiminy_layout;
+extern s32 jiminy_list_sel;
 void Tz__JmPuzzle__SetupSel(void) {
     s16 arr[2][4]; s32 sz; s32 a; u32 w; s32 n, b, i, j, off, r, c, cnt; E* e;
     a = func_00276348();
@@ -50,7 +50,7 @@ void Tz__JmPuzzle__SetupSel(void) {
     }
     n = D_0035f3d4 - 1;
     func_00276e78();
-    func_0028d8c0(b, n, D_0035f14c, D_0035f148, D_0035f210, 90, -1, 0);
+    func_0028d8c0(b, n, D_0035f14c, D_0035f148, jiminy_layout, 90, -1, 0);
     func_00139620(b);
     func_0028dcc0(b, a);
     sz = func_0023aa78(b + 0x18);
@@ -58,8 +58,8 @@ void Tz__JmPuzzle__SetupSel(void) {
     off = 0;
     for (i = 0; i < 10; i++) {
         c = b + i * 0x198;
-        func_00288d80(D_0035f200, i, D_0035f14c, D_0035f148, D_0035f210, -1, arr[0], arr[1]);
-        r = func_002891b8(D_0035f200, i);
+        func_00288d80(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, arr[0], arr[1]);
+        r = func_002891b8(jiminy_list_sel, i);
         func_00139620(r);
         func_0028dcc0(r, b);
         func_00138c68(r, 0, off);
@@ -69,10 +69,10 @@ void Tz__JmPuzzle__SetupSel(void) {
         *(u32*)(r + 0x1a4) = w;
         func_001395f8(r);
         s32 d = c + 0xa998;
-        func_0028d8c0(d, n + 1, D_0035f14c, D_0035f148, D_0035f210, 2, -1, 0);
+        func_0028d8c0(d, n + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
         func_0028dcc0(d, r);
         d = c + 0x7698;
-        func_0028d8c0(d, n + 2, D_0035f14c, D_0035f148, D_0035f210, 2, -1, 0);
+        func_0028d8c0(d, n + 2, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
         func_0028dcc0(d, r);
     }
     cnt = 0;
@@ -80,12 +80,12 @@ void Tz__JmPuzzle__SetupSel(void) {
     for (i = 0; i < 10; i++, e++) {
         if (e->flags & 0x01000000) cnt++;
     }
-    func_002891f0(D_0035f200, func_00276608(func_00287bc0()), 0, -1, -1);
-    func_0028af90(D_0035f200, cnt);
-    Tz__Select__SetSelectTop(D_0035f200, 0);
+    func_002891f0(jiminy_list_sel, func_00276608(func_00287bc0()), 0, -1, -1);
+    func_0028af90(jiminy_list_sel, cnt);
+    Tz__Select__SetSelectTop(jiminy_list_sel, 0);
     if (cnt >= 2) {
-        func_0028b218(D_0035f200, 1);
-        set_field28_half(D_0035f200, 10);
+        func_0028b218(jiminy_list_sel, 1);
+        set_field28_half(jiminy_list_sel, 10);
     }
     Tz__JmPuzzle__UpdateSelList();
     func_002b1a00();

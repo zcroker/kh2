@@ -111,9 +111,9 @@ func_001f99f0:
 	addiu	$4,$29,224
 	jal	sceVu0DivVector
 	move	$5,$30
-	lui	$15,%hi(D_01d9e6e4)
+	lui	$15,%hi(ppp_data_header)
 	lw	$14,4($19)
-	lw	$13,%lo(D_01d9e6e4)($15)
+	lw	$13,%lo(ppp_data_header)($15)
 	sll	$14,$14,0x3
 	lw	$12,20($13)
 	lw	$15,288($29)
@@ -143,8 +143,8 @@ func_001f99f0:
 .L001f9be8:
 	move	$4,$29
 	lw	$23,0($15)
-	lui	$15,%hi(D_01d9e6e8)
-	lw	$5,%lo(D_01d9e6e8)($15)
+	lui	$15,%hi(ppp_cur_pobj)
+	lw	$5,%lo(ppp_cur_pobj)($15)
 	jal	sceVu0CopyMatrix
 	addiu	$5,$5,16
 	jal	sceVu0UnitMatrix
@@ -220,11 +220,11 @@ func_001f99f0:
 	lq	$14,%lo(D_01d9e760)($15)
 .L001f9d18:
 	lw	$13,288($29)
-	lui	$15,%hi(D_01d9e8c0)
+	lui	$15,%hi(ppp_proj_matrix)
 	lui	$12,%hi(D_00354be0)
 	sq	$14,48($13)
 	addiu	$12,$12,%lo(D_00354be0)
-	lq	$14,%lo(D_01d9e8c0)($15)
+	lq	$14,%lo(ppp_proj_matrix)($15)
 	lw	$13,288($29)
 	lui	$15,%hi(D_01d9e8d0)
 	sq	$14,64($13)
@@ -242,9 +242,9 @@ func_001f99f0:
 	lw	$14,288($29)
 	sw	$0,204($14)
 	lw	$15,288($29)
-	lui	$14,%hi(D_01d9e6e8)
+	lui	$14,%hi(ppp_cur_pobj)
 	sw	$0,220($15)
-	lw	$15,%lo(D_01d9e6e8)($14)
+	lw	$15,%lo(ppp_cur_pobj)($14)
 	lw	$13,288($29)
 	addiu	$15,$15,16
 	lqc2	$vf31,0($12)
@@ -344,8 +344,8 @@ func_001f99f0:
 	addiu	$15,$17,16384
 	srl	$13,$17,0x4
 	srl	$15,$15,0x2
-	lui	$14,%hi(D_00359a20)
-	addiu	$14,$14,%lo(D_00359a20)
+	lui	$14,%hi(ppp_sin_table)
+	addiu	$14,$14,%lo(ppp_sin_table)
 	sll	$13,$13,0x2
 	andi	$15,$15,0x3ffc
 	addu	$13,$13,$14
@@ -448,12 +448,12 @@ func_001f99f0:
 	b	.L001fa030
 	add.s	$f22,$f22,$f20
 .L001fa090:
-	lui	$15,%hi(D_01d9ea9c)
+	lui	$15,%hi(ppp_stop)
 .L001fa094:
-	lw	$14,%lo(D_01d9ea9c)($15)
+	lw	$14,%lo(ppp_stop)($15)
 	bnez	$14,.L001fa0d0
-	lui	$14,%hi(D_01d9e6e0)
-	lw	$13,%lo(D_01d9e6e0)($14)
+	lui	$14,%hi(ppp_part_mng)
+	lw	$13,%lo(ppp_part_mng)($14)
 	li	$14,255
 	ld	$15,168($13)
 	dsll32	$14,$14,0x0
@@ -511,16 +511,16 @@ func_001f99f0:
 	b	.L001f9e2c
 	add.s	$f1,$f1,$f1
 .L001fa174:
-	lui	$15,%hi(D_01d9e840)
+	lui	$15,%hi(ppp_view_matrix)
 	lw	$13,288($29)
-	lq	$14,%lo(D_01d9e840)($15)
+	lq	$14,%lo(ppp_view_matrix)($15)
 	sq	$14,0($13)
-	lui	$15,%hi(D_01d9e840+0x10)
-	lq	$14,%lo(D_01d9e840+0x10)($15)
+	lui	$15,%hi(ppp_view_matrix+0x10)
+	lq	$14,%lo(ppp_view_matrix+0x10)($15)
 	lw	$13,288($29)
-	lui	$15,%hi(D_01d9e840+0x20)
+	lui	$15,%hi(ppp_view_matrix+0x20)
 	sq	$14,16($13)
-	lq	$14,%lo(D_01d9e840+0x20)($15)
+	lq	$14,%lo(ppp_view_matrix+0x20)($15)
 	lw	$13,288($29)
 	lui	$15,%hi(D_01d9e870)
 	sq	$14,32($13)

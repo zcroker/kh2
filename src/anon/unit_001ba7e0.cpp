@@ -16,10 +16,10 @@ void YS__MISSION_SCORE__MISSION_SCORE_base(u8*);
 void sprintf(u8*, const char*, u32, u32);
 void func_00170518(u8*, s32, s32);
 u32 YS__MISSION__OptionInit(u32);
-extern u8 D_003525c8[];
+extern u8 ys_mission2d_vtable[];
 extern u8 D_003525a8[];
 extern u8 D_00352588[];
-extern u8 D_00352560[];
+extern u8 ys_mission_gauge_vtable[];
 extern u8 D_00352858[];
 extern char D_0036dbf0[];
 extern u32 D_0033caf4[];
@@ -94,7 +94,7 @@ static inline void ObjBase_ctor(ObjBase* o)
 {
     o->f4 = 0;
     new (&o->f8) OneC;
-    *(u32*)&o->vt = (u32)D_003525c8;
+    *(u32*)&o->vt = (u32)ys_mission2d_vtable;
     func_00320400(o->body);
     YS__MISSION2D__init((u8*)o, -1);
 }
@@ -120,7 +120,7 @@ extern "C" u32 func_001ba7e0(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a
         ObjBase* o = &self->objA;
         o->f4 = 0;
         *(volatile u32*)&self->objA.f8.v = 0;
-        *(volatile u32*)&o->vt = (u32)D_003525c8;
+        *(volatile u32*)&o->vt = (u32)ys_mission2d_vtable;
         func_00320400(o->body);
         YS__MISSION2D__init((u8*)o, -1);
     }
@@ -135,7 +135,7 @@ extern "C" u32 func_001ba7e0(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a
         u8* q;
         for (q = self->objC[0], j = 2; j != -1; j--, q += 52) {
             ObjBase_ctor((ObjBase*)q);
-            *(u32*)q = (u32)D_00352560;
+            *(u32*)q = (u32)ys_mission_gauge_vtable;
             *(u32*)(q + 48) = 0;
         }
     }
@@ -179,7 +179,7 @@ extern "C" u32 YS__MISSION__MISSION(u1baa58_ctor::CTarget* self, u32 arg, u32 a2
         ObjBase* o = &self->objA;
         o->f4 = 0;
         self->objA.f8.v = 0;
-        *(u32*)&o->vt = (u32)D_003525c8;
+        *(u32*)&o->vt = (u32)ys_mission2d_vtable;
         func_00320400(o->body);
         YS__MISSION2D__init((u8*)o, -1);
     }
@@ -194,7 +194,7 @@ extern "C" u32 YS__MISSION__MISSION(u1baa58_ctor::CTarget* self, u32 arg, u32 a2
         u8* q;
         for (q = self->objC[0], j = 2; j != -1; j--, q += 52) {
             ObjBase_ctor((ObjBase*)q);
-            *(u32*)q = (u32)D_00352560;
+            *(u32*)q = (u32)ys_mission_gauge_vtable;
             *(u32*)(q + 48) = 0;
         }
     }
@@ -231,7 +231,7 @@ u1baa58_prep::W93Res* func_00168b38_prep(u32, s32, s32) asm("bar_find_nth");  //
 void mission_map_prepare_nop(u1baa58_prep::W93Map*);
 void func_00191990(void);
 extern u1baa58_prep::W93UM D_01d49324;
-extern u1baa58_prep::W93UM D_0034f240_prep asm("D_0034f240");
+extern u1baa58_prep::W93UM D_0034f240_prep asm("ys_status_flags");
 
 void YS__MISSION__prepare(u1baa58_prep::W93Fld* f)
 {
@@ -281,7 +281,7 @@ static inline bool has838(Prm838* p) { return p && p->x8 != 0; }
 }  // namespace u1baa58_start
 
 extern "C" {
-extern u1baa58_start::Lv838 D_0032bae0;
+extern u1baa58_start::Lv838 area_current;
 void func_001bb220(void*);
 void YS__MISSION__CodeParser(void*);
 void ys_code_list_each(void*, void (*)(void*), void*);
@@ -315,8 +315,8 @@ void YS__MISSION__activate(u1baa58_start::Obj838* o)
         if (o->data->xa) u->x18 = tail4_192048_1971(o->data->xa);
         if (type_is_2_or_25() || u->x0 == 0x23) YS__RECOV__Exec(9);
         if (iscol_1971()) {
-            s32 max = D_0032bae0.x6 != 0xc4 ? 10 : 50;
-            u8 lv = D_0032bae0.lv;
+            s32 max = area_current.x6 != 0xc4 ? 10 : 50;
+            u8 lv = area_current.lv;
             if (lv == max) { Sub838* s3 = &o->sub3; s3->x14 = 3; }
             else if (lv == max - 1) { Sub838* s3 = &o->sub3; s3->x14 = 4; }
             else { Sub838* s3 = &o->sub3; s3->x18 = lv; }
@@ -376,8 +376,8 @@ struct O_w1568_bb { u32 pad; u32 flags; u32 pad8; u8 x0c[0x78]; Q_w1568 q; u8 pa
 }  // namespace u1baa58_exit
 
 extern "C" {
-extern u1baa58_exit::VObj_w1568* D_0034e948;
-extern u32 D_0034f240;
+extern u1baa58_exit::VObj_w1568* ys_player;
+extern u32 ys_status_flags;
 s32 func_00195328(s32);
 s32 func_00197920(void);
 f32 func_00197b98(void);
@@ -395,7 +395,7 @@ s32 YS__MISSION__exec(u1baa58_exit::O_w1568_bb* o)
     YS__COMBOCOUNTER__tick_timer(o->x260);
     switch (o->state) {
     case 0: {
-        VObj_w1568* v = D_0034e948;
+        VObj_w1568* v = ys_player;
         if (func_00197920() && YS__OBJ__is_exist(v) && !v->vt->fn(v)) return 1;
         if (!(o->flags & 2)) YS__MISSION__activate_2d(o);
         o->state = 1;
@@ -420,7 +420,7 @@ s32 YS__MISSION__exec(u1baa58_exit::O_w1568_bb* o)
             Q_w1568* q = &o->q;
             if (q->id == 0) { q->id = r; q->kind = 566; }
             func_001d5518_x(q, o->x0c, 0);
-            D_0034f240 |= 8;
+            ys_status_flags |= 8;
             mission_set_state_4(o);
         }
         break;

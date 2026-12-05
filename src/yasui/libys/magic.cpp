@@ -94,9 +94,9 @@ static W261Tb* s_table;
 #define D_01c6cb28 s_table
 extern "C" {
 MAGIC_ENT D_00350800[6];
-extern u32 D_0032f274[];
-extern u8 D_0032bae0;
-extern W1626Tune* D_00352130;
+extern u32 magic_mp_drive_bits[];
+extern u8 area_current;
+extern W1626Tune* ys_pref_player;
 extern f32 D_0036d5c0;
 
 W1626Ability* W1626_get_ability(W1626VObj*) asm("_ZN2YS5PARTY11get_abilityEv");
@@ -174,8 +174,8 @@ extern "C" {
 
 // The magic task: deletes the magics whose VM has ended.
 void func_001a5db8(TASK*) {
-    extern u32 D_0034f240 asm("D_0034f240");
-    if (D_0034f240 & 0x20) return;
+    extern u32 ys_status_flags asm("ys_status_flags");
+    if (ys_status_flags & 0x20) return;
     MAGIC* p = s_list.head;
     if (!p) return;
     do {
@@ -303,9 +303,9 @@ W1626Task* YS__MAGIC__Cast(W1626VObj* obj, s32 id, u8 alt)
     len = base - 2;
     if (YS__OBJ__is_jump(obj) != 0) {
         if ((obj->flags & 0x80) && obj->form == 7) {
-            ((void (*)(W1626Sub*, W1626VObj*, f32))obj->sub->vt[3])(obj->sub, obj, D_00352130->blendSpecial);
+            ((void (*)(W1626Sub*, W1626VObj*, f32))obj->sub->vt[3])(obj->sub, obj, ys_pref_player->blendSpecial);
         } else {
-            ((void (*)(W1626Sub*, W1626VObj*, f32))obj->sub->vt[3])(obj->sub, obj, D_00352130->blendNormal);
+            ((void (*)(W1626Sub*, W1626VObj*, f32))obj->sub->vt[3])(obj->sub, obj, ys_pref_player->blendNormal);
         }
         W1626_motion_set(obj->motion, d->motC, d->blendC, 0.0f);
         W1626_motion_push(obj->motion, 4, 8.0f, 0.0f, 0);
@@ -366,19 +366,19 @@ void MAGIC::Read(void) {
 }
 
 void MAGIC::MpDriveEnable(s32 a) {
-    D_0032f274[(u32)a >> 5] &= ~(1 << (a & 31));
+    magic_mp_drive_bits[(u32)a >> 5] &= ~(1 << (a & 31));
 }
 
 void MAGIC::MpDriveDisable(s32 a) {
     func_001a6598(a);
-    D_0032f274[(u32)a >> 5] |= 1 << (a & 31);
+    magic_mp_drive_bits[(u32)a >> 5] |= 1 << (a & 31);
 }
 
 u8 MAGIC::GetMpDriveStatus(s32 a) {
     u8* p = YS__COMMAND_ELEM__Get(func_001a67b0(a));
     u32 mask = 1u << (a & 0x1f);
     if (p[28] >= 255) return 2;
-    return (D_0032f274[(u32)a >> 5] & mask) == 0;
+    return (magic_mp_drive_bits[(u32)a >> 5] & mask) == 0;
 }
 
 bool MAGIC::CanAddCost(f32 f) {
@@ -404,7 +404,7 @@ W261En* YS__MAGIC__GetTable(s32 id) {
     }
     W261Tb* t = D_01c6cb28;
     W261En* end = &t->e[t->n];
-    u8 k = D_0032bae0;
+    u8 k = area_current;
     W261En* p = e + 1;
     while (p < end && p->id == best->id && p->lv <= lv) {
         if (p->kind == 0 || p->kind == k) best = p;

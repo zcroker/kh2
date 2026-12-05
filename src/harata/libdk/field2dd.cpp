@@ -21,12 +21,12 @@ struct Table2DD {
     }
 };
 
-Table2DD<4> D_00347fb0;     // field demo images and sequences
-Table2DD<1> D_00347fd8;     // command demo
+Table2DD<4> dk_field2dd_files;     // field demo images and sequences
+Table2DD<1> dk_field2dd_command_files;     // command demo
 u32 D_00347fe8 = (u32)-1;   // language of the loaded field files
 u32 D_00347fec = (u32)-1;   // room of the loaded command file
 s32 D_00347ff0 = -1;        // chapter of the loaded command file
-u8 D_00347ff4 = 0;          // command demo pending
+u8 dk_field2dd_read_config_command = 0;          // command demo pending
 
 extern "C" {
 extern u8 D_003b8b80[];  // field file name
@@ -34,7 +34,7 @@ extern char D_003b8ba0[];  // command file name
 extern u8 D_003b8bc0[];  // field file buffer
 extern u8 D_004193c0[];  // command file buffer
 extern char* D_0033caf4;
-extern u8 D_0032bae0;
+extern u8 area_current;
 u32 bar_count_type(void*, s32);
 u8* bar_find_nth(void*, s32, s32);  // entry_array_find_nth
 s32 func_0013d498(void);
@@ -58,14 +58,14 @@ void dk_field2dd_reset_command_ids(void);
 // Builds the command demo table from the (25, 24) resource entries of the command file.
 void dk__Field2DD__restartCommand(void) {
     s32 i;
-    D_00347fd8.res = (u32)D_004193c0;
-    D_00347fd8.count = bar_count_type(D_004193c0, 25);
-    for (i = 0; i < D_00347fd8.count; i++) {
-        D_00347fd8.e[i].sqd = *(u32*)(bar_find_nth((void*)D_00347fd8.res, 25, i) + 8);
-        if (bar_find_nth((void*)D_00347fd8.res, 24, 0))
-            D_00347fd8.e[i].imd = *(u32*)(bar_find_nth((void*)D_00347fd8.res, 24, i) + 8);
+    dk_field2dd_command_files.res = (u32)D_004193c0;
+    dk_field2dd_command_files.count = bar_count_type(D_004193c0, 25);
+    for (i = 0; i < dk_field2dd_command_files.count; i++) {
+        dk_field2dd_command_files.e[i].sqd = *(u32*)(bar_find_nth((void*)dk_field2dd_command_files.res, 25, i) + 8);
+        if (bar_find_nth((void*)dk_field2dd_command_files.res, 24, 0))
+            dk_field2dd_command_files.e[i].imd = *(u32*)(bar_find_nth((void*)dk_field2dd_command_files.res, 24, i) + 8);
         else
-            D_00347fd8.e[i].imd = 0;
+            dk_field2dd_command_files.e[i].imd = 0;
     }
     if (func_0013d498()) return;
     command_draw_global_recreate();
@@ -79,7 +79,7 @@ namespace dk {
 void Field2DD::readConfigCommand() {
     if (dk__Field2DD__readCommand()) {
         if (!func_0013d498()) {
-            D_00347ff4 = 1;
+            dk_field2dd_read_config_command = 1;
             dk__COMMAND_DRAW__leaveAll();
         }
     }
@@ -89,8 +89,8 @@ void Field2DD::readConfigCommand() {
 
 extern "C" {
 
-void dk_field2dd_clear_read_config_command(void) { D_00347ff4 = 0; }
-u8 dk__Field2DD__isReadConfigCommand(void) { return D_00347ff4; }
+void dk_field2dd_clear_read_config_command(void) { dk_field2dd_read_config_command = 0; }
+u8 dk__Field2DD__isReadConfigCommand(void) { return dk_field2dd_read_config_command; }
 
 // Loads the command demo file of the current room and chapter when it changed.
 s32 dk__Field2DD__readCommand(void) {
@@ -102,7 +102,7 @@ s32 dk__Field2DD__readCommand(void) {
         D_00347ff0 = -1;
         sprintf(D_003b8ba0, "field2d/%s/zz0command.2dd", D_0033caf4);
     } else {
-        u32 room = D_0032bae0;
+        u32 room = area_current;
         s32 n = func_00194a08();
         if (room == D_00347fec && n == D_00347ff0) return 0;
         D_00347ff0 = n;
@@ -117,7 +117,7 @@ s32 dk__Field2DD__readCommand(void) {
 
 // Loads the field demo file for the current language when it changed.
 void dk__Field2DD__read(void) {
-    u32 v = D_0032bae0;
+    u32 v = area_current;
     if (v == D_00347fe8) return;
     D_00347fe8 = v;
     sprintf((char*)D_003b8b80, "field2d/%s/%s0field.2dd", D_0033caf4, func_00105ee8(v));
@@ -150,31 +150,31 @@ void dk__Field2DD__initField(void) {
 
 // Builds the field demo table from the (25, 24) resource entries of the field file.
 void dk__Field2DD__initArea(void) {
-    D_00347fb0.res = (u32)D_003b8bc0;
-    D_00347fb0.count = bar_count_type(D_003b8bc0, 25);
-    for (s32 i = 0; i < D_00347fb0.count; i++) {
-        D_00347fb0.e[i].sqd = *(u32*)(bar_find_nth((void*)D_00347fb0.res, 25, i) + 8);
-        if (bar_find_nth((void*)D_00347fb0.res, 24, 0))
-            D_00347fb0.e[i].imd = *(u32*)(bar_find_nth((void*)D_00347fb0.res, 24, i) + 8);
+    dk_field2dd_files.res = (u32)D_003b8bc0;
+    dk_field2dd_files.count = bar_count_type(D_003b8bc0, 25);
+    for (s32 i = 0; i < dk_field2dd_files.count; i++) {
+        dk_field2dd_files.e[i].sqd = *(u32*)(bar_find_nth((void*)dk_field2dd_files.res, 25, i) + 8);
+        if (bar_find_nth((void*)dk_field2dd_files.res, 24, 0))
+            dk_field2dd_files.e[i].imd = *(u32*)(bar_find_nth((void*)dk_field2dd_files.res, 24, i) + 8);
         else
-            D_00347fb0.e[i].imd = 0;
+            dk_field2dd_files.e[i].imd = 0;
     }
-    bar_collect_type25_entries(&D_00347fd8, D_004193c0);
+    bar_collect_type25_entries(&dk_field2dd_command_files, D_004193c0);
 }
 
 }
 
 namespace dk {
 
-u32 Field2DD::getImd(s32 index) { return D_00347fb0.e[index].imd; }
-u32 Field2DD::getSqd(s32 index) { return D_00347fb0.e[index].sqd; }
+u32 Field2DD::getImd(s32 index) { return dk_field2dd_files.e[index].imd; }
+u32 Field2DD::getSqd(s32 index) { return dk_field2dd_files.e[index].sqd; }
 
 }  // namespace dk
 
-extern "C" u32 dk_field2dd_get_imd_command(void) { return D_00347fd8.e[0].imd; }
+extern "C" u32 dk_field2dd_get_imd_command(void) { return dk_field2dd_command_files.e[0].imd; }
 
 namespace dk {
 
-u32 Field2DD::getSqdCommand() { return D_00347fd8.e[0].sqd; }
+u32 Field2DD::getSqdCommand() { return dk_field2dd_command_files.e[0].sqd; }
 
 }  // namespace dk

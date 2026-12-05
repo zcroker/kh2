@@ -68,10 +68,10 @@ void func_00139570(void*);
 void func_00139580(void*);
 }
 
-extern u8* D_00347f80;
-extern u8 D_0035e190[];
-extern u8 D_00347f98[];
-extern u8 D_00347e60[];
+extern u8* dk_obj2d_heap;
+extern u8 sa_musical_score_vtable[];
+extern u8 dk_obj2d_vtable[];
+extern u8 dk_sprite_vtable[];
 s32 D_0035dfb0[14] = { 0x96, 0x97, 0x98, 0x99, 0x9a, 0x9b, 0x9c, 0x9d, 0x9e, 0x9f, 0xa0, 0x94, 0x95, 0 };
 s32 D_0035dfe8[13] = { 0xa2, 0xa3, 0xa4, 0xa5, 0xa6, 0xa7, 0xa8, 0xa9, 0xaa, 0xab, 0xac, 0x91, 0x92 };
 s32 D_0035e01c[1] __attribute__((aligned(4))) = { 30000 };
@@ -79,15 +79,15 @@ extern u8 D_0035e028[];
 extern u8 D_0035e050[];
 
 static inline u8* alloc(s32 n) {
-    void* a = *(void**)(D_00347f80 + 20);
+    void* a = *(void**)(dk_obj2d_heap + 20);
     return (**(AF**)a)(a, n, 0);
 }
 static inline void elems(u8* e) {
     s32 i;
     for (i = 6; i != -1; i--) {
-        *(void**)e = D_00347f98;
+        *(void**)e = dk_obj2d_vtable;
         func_0031a838(e + 12);
-        *(void**)e = D_00347e60;
+        *(void**)e = dk_sprite_vtable;
         func_00239700(e + 24);
         e += 408;
     }
@@ -96,13 +96,13 @@ static inline void elems(u8* e) {
 void musical_create_score_displays(void) {
     u8* o = alloc(2900);
     *(s32*)(o + 12) = 0;
-    *(void**)o = D_0035e190;
+    *(void**)o = sa_musical_score_vtable;
     elems(o + 24);
     sa__MUSICAL_SCORE__create(o, 6, musical_score_ptr(), D_0035dfb0);
     o = alloc(2900);
-    *(void**)o = D_00347f98;
+    *(void**)o = dk_obj2d_vtable;
     func_0031a838(o + 12);
-    *(void**)o = D_0035e190;
+    *(void**)o = sa_musical_score_vtable;
     elems(o + 24);
     sa__MUSICAL_SCORE__create(o, 6, D_0035e01c, D_0035dfe8);
 }
@@ -159,16 +159,16 @@ void sa__MUSICAL_GAUGE4__call_slot7_and_update(void** p) {
 }
 
 void sa__MUSICAL_GAUGE4__init(void) {
-    W78Alloc* a = *(W78Alloc**)(D_00347f80 + 20);
+    W78Alloc* a = *(W78Alloc**)(dk_obj2d_heap + 20);
     u8* v = a->vt[0](a, 1248, 0);
     *(u32*)(v + 12) = 0;
     *(u8**)v = D_0035e028;
     W78Item* it = (W78Item*)(v + 24);
     s32 i = 2;
     do {
-        it->vt = D_00347f98;
+        it->vt = dk_obj2d_vtable;
         func_0031a838(it->m1);
-        it->vt = D_00347e60;
+        it->vt = dk_sprite_vtable;
         func_00239700(it->m2);
         it++;
     } while (--i != -1);
@@ -257,7 +257,7 @@ void sa__MUSICAL_GAUGE3__update(void** o) {
 }
 
 static inline u8* alloc_obj(s32 size) {
-    u8* a = *(u8**)(D_00347f80 + 20);
+    u8* a = *(u8**)(dk_obj2d_heap + 20);
     return (**(AF**)a)(a, size, 0);
 }
 
@@ -269,9 +269,9 @@ void sa__MUSICAL_GAUGE3__init(void) {
     *(u32*)v = (u32)D_0035e050;
     e = v + 24;
     for (i = 2; i != -1; i--) {
-        *(u32*)e = (u32)D_00347f98;
+        *(u32*)e = (u32)dk_obj2d_vtable;
         func_0031a838(e + 12);
-        *(u32*)e = (u32)D_00347e60;
+        *(u32*)e = (u32)dk_sprite_vtable;
         func_00239700(e + 24);
         e += 408;
     }

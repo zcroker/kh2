@@ -115,7 +115,7 @@ f32 func_00114370(void*) asm("func_00114370");
 s32 is_field912_set(W2043a_Obj*) asm("is_field912_set");
 void kn__Friend__searchEnemy(W2043a_Obj*) asm("kn__Friend__searchEnemy");
 s32 kn_friend_check_lost_target(W2043a_Obj*) asm("kn_friend_check_lost_target");
-extern u32 D_00341708 asm("D_00341708");
+extern u32 kn_friend_party_chara asm("kn_friend_party_chara");
 s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) asm("_Z24kn__Friend__updateTargetjjjj");
 /*TARGET 0010e130*/
 s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) asm("_Z24kn__Friend__updateTargetjjjj");
@@ -125,7 +125,7 @@ s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) {
     {
     W2043a_Hdl b;
     func_00190128(&b);
-    func_00190878(&b, D_00341708, 0);
+    func_00190878(&b, kn_friend_party_chara, 0);
     W2043a_Vq c = YS__TARGET__get_pos(&b);
     kn__VecSet__set(o->b80, &c, &a);
     }
@@ -410,8 +410,8 @@ struct Fr10e810 {
     s32 f3288;
 };
 extern V10e810 D_00341720[] asm("D_00341720");
-extern Fr10e810* D_00341708 asm("D_00341708");
-extern u8 D_003a9040 asm("D_003a9040");
+extern Fr10e810* kn_friend_party_chara asm("kn_friend_party_chara");
+extern u8 kn_friend_warp_points asm("kn_friend_warp_points");
 s32 f10e810_update(Fr10e810*, const VecSet10e810*) asm("kn__Friend__restrictedMove");
 s32 func_001917c0(void) asm("func_001917c0");
 V10e810* f10e810_attach(Fr10e810*) asm("YS__OBJ__get_pos");
@@ -461,7 +461,7 @@ void f10e810_followMove(Fr10e810* o, const VecSet10e810* vs)
             o->dir.w = f10e810_dist(o, 1);
             if (0.97f < o->fwd.dot(*d)) o->flags &= ~0x10;
         } else {
-            if (D_003a9040 && o->fwd.dot(*d) < 0.5f) o->flags |= 0x10;
+            if (kn_friend_warp_points && o->fwd.dot(*d) < 0.5f) o->flags |= 0x10;
         }
         o->flags &= ~0x40;
     } else {
@@ -508,7 +508,7 @@ void f10e810_followMove(Fr10e810* o, const VecSet10e810* vs)
         o->dir.w = 0.0f;
         o->f3288++;
     }
-    if (!(o->flags & 0x20000) && o->f2064 && D_00341708 && !D_00341708->f2064 && 80.0f < o->own.x) {
+    if (!(o->flags & 0x20000) && o->f2064 && kn_friend_party_chara && !kn_friend_party_chara->f2064 && 80.0f < o->own.x) {
         f10e810_warp(o, 3, reach);
     }
 }

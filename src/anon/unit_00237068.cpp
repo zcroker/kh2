@@ -17,7 +17,7 @@
 
 // 00237068 (was src/anon/batch_w247.cpp)
 namespace n00237068 {
-extern u8 D_0035eae8 asm("D_0035eae8");
+extern u8 yi_sprite_vtable asm("yi_sprite_vtable");
 struct Sub6_247 { u32 a, b, c, d, e, f; };
 struct Obj237 {
     u32 vt; u32 f4, f8, f12;
@@ -33,7 +33,7 @@ void YI__SPRITE__Init(Obj237* o) asm("YI__SPRITE__Init");
 void YI__SPRITE__Init(Obj237* o)
 {
     o->s.a = 0;
-    o->vt = (u32)&D_0035eae8;
+    o->vt = (u32)&yi_sprite_vtable;
     Sub6_247* s = &o->s;
     s->b = 0; s->c = 0; s->d = 0; s->e = 0; s->f = 0;
     o->f4 = 0; o->f8 = 0; o->f12 = 0;
@@ -47,7 +47,7 @@ void YI__SPRITE__Init(Obj237* o)
 
 // 00237150 (was gap)
 namespace n00237150 {
-extern u8 D_0035eae8 asm("D_0035eae8");
+extern u8 yi_sprite_vtable asm("yi_sprite_vtable");
 struct Sub6_247 { u32 a, b, c, d, e, f; };
 struct Obj237 {
     u32 vt; u32 f4, f8, f12;
@@ -61,7 +61,7 @@ void func_00237150(Obj237* o) asm("func_00237150");
 void func_00237150(Obj237* o)
 {
     o->s.a = 0;
-    o->vt = (u32)&D_0035eae8;
+    o->vt = (u32)&yi_sprite_vtable;
     Sub6_247* s = &o->s;
     s->b = 0; s->c = 0; s->d = 0; s->e = 0; s->f = 0;
     o->f4 = 0; o->f8 = 0; o->f12 = 0;
@@ -75,35 +75,35 @@ void func_00237150(Obj237* o)
 
 // 00237238 (was src/anon/tiny.cpp)
 namespace n00237238 {
-extern u32 D_0035eae8 asm("D_0035eae8");
+extern u32 yi_sprite_vtable asm("yi_sprite_vtable");
 /*TARGET 00237238*/
 void func_00237238(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00237238jjjj");
 void func_00237238(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    ((YiSprite*)a0)->vt = (u32)&D_0035eae8;
+    ((YiSprite*)a0)->vt = (u32)&yi_sprite_vtable;
 }
 }  // namespace n00237238
 
 // 00237248 (was gap)
 namespace n00237248 {
-extern u32 D_0035eae8 asm("D_0035eae8");
+extern u32 yi_sprite_vtable asm("yi_sprite_vtable");
 void func_00237248(u32 a0) asm("func_00237248");
 void func_00237248(u32 a0) {
-    ((YiSprite*)a0)->vt = (u32)&D_0035eae8;
+    ((YiSprite*)a0)->vt = (u32)&yi_sprite_vtable;
 }
 }  // namespace n00237248
 
 // 00237258 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n00237258 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
-extern u8 D_0035eae8 asm("D_0035eae8");
+extern u8 yi_sprite_vtable asm("yi_sprite_vtable");
 /*TARGET 00237258*/
 u32 YI__SPRITE__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23YI__SPRITE__dtor_deletejjjjjjjj");
 u32 YI__SPRITE__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_0035eae8;
+    r15 = (u32)&yi_sprite_vtable;
     ((YiSprite*)r4)->vt = r15;
     return ((u32(*)())func_00106420)();
 }
@@ -587,13 +587,13 @@ struct Fade237ae8 {
     u8 pad[68]; f32 speed; f32 time; u8 pad76[4]; s32 state; f32 t; f32 dur; f32 wait;
     s32 dur_init; s32 wait_init; u8 pad104[4]; f32 out;
 };
-extern f32 D_00349e14 asm("D_00349e14");
+extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 f32 sinf(f32 x) asm("sinf");
 /*TARGET 00237ae8*/
 void YI__SPRITE__Control(Fade237ae8* p) asm("YI__SPRITE__Control");
 void YI__SPRITE__Control(Fade237ae8* p)
 {
-    f32 dt = D_00349e14 * p->speed;
+    f32 dt = dk_vsync_frame_time * p->speed;
     p->time += dt;
     switch (p->state) {
     case 0:

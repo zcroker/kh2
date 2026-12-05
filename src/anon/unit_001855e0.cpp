@@ -91,21 +91,21 @@ void YS__WEAPON__appear(Obj1857* o)
 // 00185880 (src/anon/tiny.cpp)
 namespace r1 {
 
-extern u8 D_01c60888 asm("D_01c60888");
+extern u8 ys_weapon_entry_table asm("ys_weapon_entry_table");
 void YS__WEAPON_ENTRY__SysInit(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)&D_01c60888) = (u32)a0;
+    *(u32*)((u32)&ys_weapon_entry_table) = (u32)a0;
 }
 }  // namespace r1
 
 // 00185890 (src/anon/batch_w58.cpp)
 namespace r2 {
-extern u32* D_01c60888 asm("D_01c60888");
+extern u32* ys_weapon_entry_table asm("ys_weapon_entry_table");
 u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");  // table24_find_by_id
 
 u32 YS__WEAPON_ENTRY__Get(s32 a, u32 b) {
-    if (a == 0 || b == 0 || D_01c60888[a] == 0) return 0;
+    if (a == 0 || b == 0 || ys_weapon_entry_table[a] == 0) return 0;
     u8* v = YS__ITEM_TABLE__Get(b);  // table24_find_by_id
-    u32* t = D_01c60888;
+    u32* t = ys_weapon_entry_table;
     u32* q = &t[t[a]];
     return q[*(u16*)(v + 4)];
 }
@@ -114,9 +114,9 @@ u32 YS__WEAPON_ENTRY__Get(s32 a, u32 b) {
 // 00185910 (src/anon/tiny.cpp)
 namespace r3 {
 
-extern u8 D_01c6088c asm("D_01c6088c");
+extern u8 ys_weapon_mset_table asm("ys_weapon_mset_table");
 void YS__WEAPON_MSET__SysInit(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)&D_01c6088c) = (u32)a0;
+    *(u32*)((u32)&ys_weapon_mset_table) = (u32)a0;
 }
 }  // namespace r3
 
@@ -124,13 +124,13 @@ extern "C" const char D_0036c8f0[16] = "obj/%s.mset";
 
 // 00185920 (src/anon/batch_w47.cpp)
 namespace r4 {
-extern u8* D_01c6088c asm("D_01c6088c");
+extern u8* ys_weapon_mset_table asm("ys_weapon_mset_table");
 extern char D_01c60890[] asm("D_01c60890");
 extern char D_0036c8f0[] asm("D_0036c8f0");
 void _Z7sprintfjjjj(char*, const char*, ...) asm("_Z7sprintfjjjj");
 
 char* YS__WEAPON_MSET__GetFilename(s32 i, s32 j, char* buf) {
-    u8* row = D_01c6088c + i * 64;
+    u8* row = ys_weapon_mset_table + i * 64;
     char* s = (char*)(j * 32 + (u32)row);
     if (!*s) return 0;
     if (!buf) buf = D_01c60890;
@@ -360,14 +360,14 @@ void lay_file_build_data(void*, void*) asm("strcpy");
 void select_begin_leave(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void select_set_flag(void*, s32) asm("dk_sprite_set_parent");
 s32 YS__ACT__can_control(void*) asm("YS__ACT__can_control");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 
 void YS__ENEMY___OVR_pre_exec(u8* p)
 {
     if (YS__ACT__can_control(p + 768) && !(*(u32*)(p + 924) & 4)) {
         f32* t = (f32*)(p + 2800);
         if (0.0f < *t) {
-            *t -= D_00349e10;
+            *t -= dk_vsync_func_frame_time;
             if (*t < 0.0f) *t = 0.0f;
         }
     }

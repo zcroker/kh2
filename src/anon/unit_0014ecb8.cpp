@@ -19,7 +19,7 @@ inline void* operator new(unsigned int, void* p) { return p; }
 inline void* operator new[](unsigned int, void* p) { return p; }
 
 // 0014ecb8 (was src/anon/tiny_auto80_queue.cpp)
-extern f32 D_00349e10_g asm("D_00349e10");
+extern f32 D_00349e10_g asm("dk_vsync_func_frame_time");
 extern u32 D_0034a430_g asm("D_0034a430");
 extern u32 D_0034a434_g asm("D_0034a434");
 namespace n0014ecb8 {
@@ -482,9 +482,9 @@ extern void* D_0034a428 asm("D_0034a428");
 extern void* D_0034a42c asm("D_0034a42c");
 extern void* D_0034a430 asm("D_0034a430");
 extern void* D_0034a434 asm("D_0034a434");
-extern u8 D_0034a568[] asm("D_0034a568");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_00347e60[] asm("D_00347e60");
+extern u8 dk_information_window_vtable[] asm("dk_information_window_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 void dk__INFORMATION__clearSlots(void*) asm("dk__INFORMATION__clearSlots");
 void dk__TIMER__ctor(void*) asm("dk__TIMER__ctor");
 void dk__ScisSpriteMessage__ctor(void*) asm("dk__ScisSpriteMessage__ctor");
@@ -492,8 +492,8 @@ void func_0031a838(void*) asm("func_0031a838");
 void func_00239700(void*) asm("func_00239700");
 void dk__NEXT_EXP__ctor(void*) asm("dk__NEXT_EXP__ctor");
 void dk__GET_MUNNY__ctor(void*) asm("dk__GET_MUNNY__ctor");
-extern Sys* D_00347f80 asm("D_00347f80");
-static inline void* halloc(u32 n) { Sys* s = D_00347f80; return s->heap->vt->alloc(s->heap, n, 0); }
+extern Sys* dk_obj2d_heap asm("dk_obj2d_heap");
+static inline void* halloc(u32 n) { Sys* s = dk_obj2d_heap; return s->heap->vt->alloc(s->heap, n, 0); }
 /*TARGET 0014f300*/
 void dk__INFORMATION__init(void* a0) asm("_Z21dk__INFORMATION__initPv");
 void dk__INFORMATION__init(void* a0) {
@@ -504,11 +504,11 @@ void dk__INFORMATION__init(void* a0) {
     g0 = p;
     u8* q = (u8*)halloc(0x3e0);
     *(s32*)(q + 0xc) = 0;
-    *(void**)q = D_0034a568;
+    *(void**)q = dk_information_window_vtable;
     dk__ScisSpriteMessage__ctor(q + 0x30);
-    *(void**)&((DkInfoWindowLayout*)q)->cursor = D_00347f98;
+    *(void**)&((DkInfoWindowLayout*)q)->cursor = dk_obj2d_vtable;
     func_0031a838(q + 0x23c);
-    *(void**)&((DkInfoWindowLayout*)q)->cursor = D_00347e60;
+    *(void**)&((DkInfoWindowLayout*)q)->cursor = dk_sprite_vtable;
     func_00239700(q + 0x248);
     ((DkInfoWindowLayout*)q)->flags = 0;
     D_0034a42c = q;
@@ -783,7 +783,7 @@ void dk__INFORMATION__forceLeaveHiTimer(u32 a0) {
 namespace n0014f8d0 {
 struct Alloc0014 { struct VT { void* (*alloc)(void*, u32, u32); }* vt; };
 struct Mgr0014 { u8 pad[20]; Alloc0014* heap; };
-extern Mgr0014* D_00347f80 asm("D_00347f80");
+extern Mgr0014* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__COUNTER__ctor(void*) asm("dk__COUNTER__ctor");
 void dk__COUNTER__create(void*, u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__COUNTER__create");
 /*TARGET 0014f8d0*/
@@ -796,7 +796,7 @@ void* dk__INFORMATION__openCounter(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32
 // Allocates a 6192-byte object from the global heap and constructs it.
 void* dk__INFORMATION__openCounter(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h)
 {
-    Alloc0014* hp = D_00347f80->heap;
+    Alloc0014* hp = dk_obj2d_heap->heap;
     void* p = hp->vt->alloc(hp, 6192, 0);
     dk__COUNTER__ctor(p);
     dk__COUNTER__create(p, a, b, c, d, e, f, g, h);
@@ -845,13 +845,13 @@ namespace n0014fa48 {
 struct A1Vt { void* (*alloc)(struct A1Obj*, s32, s32); };
 struct A1Obj { struct A1Vt* vt; };
 struct A1Mgr { u8 pad[0x14]; struct A1Obj* heap; };
-extern struct A1Mgr* D_00347f80 asm("D_00347f80");
+extern struct A1Mgr* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__MISSION_GAUGE__ctor(void*) asm("dk__MISSION_GAUGE__ctor");
 void dk__MISSION_GAUGE__create(void*, s32, s32, s32, f32, s32, s32) asm("dk__MISSION_GAUGE__create");
 /*TARGET 0014fa48*/
 void* dk__INFORMATION__openMissionGauge(s32 a, s32 b, s32 c, f32 f, s32 d, s32 e) asm("dk__INFORMATION__openMissionGauge");
 void* dk__INFORMATION__openMissionGauge(s32 a, s32 b, s32 c, f32 f, s32 d, s32 e) {
-    struct A1Obj* h = D_00347f80->heap;
+    struct A1Obj* h = dk_obj2d_heap->heap;
     void* p = h->vt->alloc(h, 0xb60, 0);
     dk__MISSION_GAUGE__ctor(p);
     dk__MISSION_GAUGE__create(p, a, b, c, f, d, e);
@@ -1540,7 +1540,7 @@ void dk__INFORMATION_WINDOW__setMessage(Obj *o, s32 x)
 namespace n00150a18 {
 // 0x0013c080: definition moved into src/anon/unit_0013a8b8.cpp
 
-extern f32 D_00349e14 asm("D_00349e14");
+extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 void dk__INFO_BASE__update(u8*) asm("dk__INFO_BASE__update");
 s32 func_00139538(u8*) asm("func_00139538");
 void func_00139510(u8*) asm("func_00139510");
@@ -1572,7 +1572,7 @@ void dk__INFORMATION_WINDOW__update(u8* p)
     } else {
         scis_set_rect(p + 496, 0, *(s16*)(p + 36), (u16)func_0023aa98(p + 72), 64);
         if (0.0f < ((DkInfoWindowLayout*)p)->wait) {
-            ((DkInfoWindowLayout*)p)->wait -= D_00349e14;
+            ((DkInfoWindowLayout*)p)->wait -= dk_vsync_frame_time;
         } else {
             if (--((DkSpriteExLayout*)m)->field_19c < ((DkInfoWindowLayout*)p)->field_3c8) func_00150b68(p);
         }
@@ -1964,7 +1964,7 @@ void dk__TIMER__update(W1898Menu2* self) {
 namespace n001514b0 {
 // zero_fields_0_4_6_8
 void func_00138c10(void*, s32) asm("func_00138c10");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 /*TARGET 001514b0*/
 // 0x0013f4d8: definition moved into src/anon/unit_0013ef70.cpp
 
@@ -3008,9 +3008,9 @@ void dk__LEVELUP_INFO__update(W1631Disp* self) {
 
 // 00152f40 (was src/anon/batch_w3873_nsa.cpp)
 namespace n00152f40 {
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_0034a700[] asm("D_0034a700");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_levelup_info_vtable[] asm("dk_levelup_info_vtable");
 extern u8 D_0034a760[] asm("D_0034a760");
 extern u8 D_0034a740[] asm("D_0034a740");
 extern u8 D_0034a720[] asm("D_0034a720");
@@ -3020,13 +3020,13 @@ void func_0031cc28(void*) asm("func_0031cc28");
 void dk__LEVELUP_INFO__create(void*) asm("dk__LEVELUP_INFO__create");
 struct HeapA1577 { virtual void* Alloc(u32, u32); };
 struct SysA1577 { u8 pad[20]; HeapA1577* heap; };
-extern SysA1577* D_00347f80 asm("D_00347f80");
+extern SysA1577* dk_obj2d_heap asm("dk_obj2d_heap");
 struct M1_1577 { u8 d[12]; M1_1577() { func_0031a838(this); } };
 struct M2_1577 { u8 d[384]; M2_1577() { func_00239700(this); } };
 struct M3_1577 { u32 d; M3_1577() { func_0031cc28(this); } };
-struct EA0_1577 { u32 vt; EA0_1577() { vt = (u32)D_00347f98; } };
+struct EA0_1577 { u32 vt; EA0_1577() { vt = (u32)dk_obj2d_vtable; } };
 struct EA1577 : EA0_1577 { u32 f4, f8; M1_1577 m12; };
-struct EBv1577 : EA1577 { EBv1577() { vt = (u32)D_00347e60; } };
+struct EBv1577 : EA1577 { EBv1577() { vt = (u32)dk_sprite_vtable; } };
 struct EB1577 : EBv1577 {
     M2_1577 m24;
     u32 f408;
@@ -3049,7 +3049,7 @@ template <int K, int N> struct Grp1577 {
     In1577<K, N> in;
     u8 pad[8];
 };
-struct ObjB1577 { u32 vt; u32 f4, f8, f12; ObjB1577() { f12 = 0; vt = (u32)D_0034a700; } };
+struct ObjB1577 { u32 vt; u32 f4, f8, f12; ObjB1577() { f12 = 0; vt = (u32)dk_levelup_info_vtable; } };
 struct Obj152f40 : ObjB1577 {
     u8 pad[16];
     Grp1577<0, 16> g0;
@@ -3058,7 +3058,7 @@ struct Obj152f40 : ObjB1577 {
 };
 extern Obj152f40* volatile D_0034a6f0 asm("D_0034a6f0");
 void dk__LEVELUP_INFO__init(void) asm("_Z22dk__LEVELUP_INFO__initv");
-void dk__LEVELUP_INFO__init(void) { register Obj152f40* o asm("$20") = (Obj152f40*)D_00347f80->heap->Alloc(14484, 0); new (o) ObjB1577; {EC1577<0>* eb; asm("addiu %0,%1,44" : "=r"(eb) : "r"(o));P1577* p; asm("addiu %0,%1,36" : "=r"(p) : "r"(o)); func_0031cc28(&o->g0.s); new (eb) EC1577<0>[16]; p->clr();} {P1577* p=&o->g1.in.p; func_0031cc28(&o->g1.s); new (o->g1.in.e) EC1577<1>[4]; p->clr();} {P1577* p=&o->g2.in.p; func_0031cc28(&o->g2.s); new (o->g2.in.e) EC1577<2>[4]; p->clr();} D_0034a6f0 = o; dk__LEVELUP_INFO__create(D_0034a6f0); }
+void dk__LEVELUP_INFO__init(void) { register Obj152f40* o asm("$20") = (Obj152f40*)dk_obj2d_heap->heap->Alloc(14484, 0); new (o) ObjB1577; {EC1577<0>* eb; asm("addiu %0,%1,44" : "=r"(eb) : "r"(o));P1577* p; asm("addiu %0,%1,36" : "=r"(p) : "r"(o)); func_0031cc28(&o->g0.s); new (eb) EC1577<0>[16]; p->clr();} {P1577* p=&o->g1.in.p; func_0031cc28(&o->g1.s); new (o->g1.in.e) EC1577<1>[4]; p->clr();} {P1577* p=&o->g2.in.p; func_0031cc28(&o->g2.s); new (o->g2.in.e) EC1577<2>[4]; p->clr();} D_0034a6f0 = o; dk__LEVELUP_INFO__create(D_0034a6f0); }
 }  // namespace n00152f40
 
 // 00153100 (was src/anon/batch_w21.cpp)

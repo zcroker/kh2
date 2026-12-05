@@ -293,13 +293,13 @@ u8 landing_nth_entry_flag(u32 a0, s32 a1) {
 
 // 002c26f8 (gap, never written): C2 copy of the constructor 002c29d8, same body.
 namespace n002c26f8 {
-extern u8 D_00361c20[] asm("D_00361c20");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
+extern u8 dk_wm_landing_vtable[] asm("dk_wm_landing_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8 D_0035ebb8[] asm("D_0035ebb8");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_0035f380[] asm("D_0035f380");
-extern u8 D_00347e40[] asm("D_00347e40");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 tz_lay_seq_vtable[] asm("tz_lay_seq_vtable");
+extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 extern u8* D_00361c10 asm("D_00361c10");
 void func_0031a838(void*) asm("func_0031a838");
 void zero_one_word(void*) asm("zero_one_word");
@@ -317,12 +317,12 @@ struct Id3h2c29d8 { u16 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };
 void func_002c26f8(WmLanding* t) asm("func_002c26f8");
 void func_002c26f8(WmLanding* t)
 {
-    *(u32*)&t->vtable_1c = (u32)D_00347f98;
-    *(u32*)&t->vtable = (u32)D_00361c20;
+    *(u32*)&t->vtable_1c = (u32)dk_obj2d_vtable;
+    *(u32*)&t->vtable = (u32)dk_wm_landing_vtable;
     *(u32*)&t->field_c = 0;
     *(u32*)&t->field_18 = 0;
     func_0031a838(t->obj_28);
-    *(u32*)&t->vtable_1c = (u32)D_0035eb98;
+    *(u32*)&t->vtable_1c = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(t->image_freeze);
     YI__LAYOUT__LAYOUT(t->layout);
     u32* s1 = (u32*)t->lyt;
@@ -335,16 +335,16 @@ void func_002c26f8(WmLanding* t)
     func_0028d140(t->obj_36c);
     u8* e = t->ent_a[0].b;
     for (s32 i = 7; i != -1; i--) {
-        *(u32*)e = (u32)D_00347f98; func_0031a838(e + 12);
-        *(u32*)e = (u32)D_00347e60; func_00239700(e + 24);
-        *(u32*)e = (u32)D_0035f380;
+        *(u32*)e = (u32)dk_obj2d_vtable; func_0031a838(e + 12);
+        *(u32*)e = (u32)dk_sprite_vtable; func_00239700(e + 24);
+        *(u32*)e = (u32)tz_lay_seq_vtable;
         e += 432;
     }
     u8* e2 = t->ent_b[0].b;
     for (s32 i = 7; i != -1; i--) {
-        *(u32*)e2 = (u32)D_00347f98; func_0031a838(e2 + 12);
-        *(u32*)e2 = (u32)D_00347e60; func_00239700(e2 + 24);
-        *(u32*)e2 = (u32)D_0035f380;
+        *(u32*)e2 = (u32)dk_obj2d_vtable; func_0031a838(e2 + 12);
+        *(u32*)e2 = (u32)dk_sprite_vtable; func_00239700(e2 + 24);
+        *(u32*)e2 = (u32)tz_lay_seq_vtable;
         e2 += 432;
     }
     t->field_2028 = 0; t->field_202c = 0; t->exit_kind = 0; t->state = 0;
@@ -360,15 +360,15 @@ void func_002c26f8(WmLanding* t)
         e3 += 448;
     }
     u8* m1 = t->obj_2e60;
-    *(u32*)m1 = (u32)D_00347f98; func_0031a838(m1 + 12);
-    *(u32*)m1 = (u32)D_00347e60; func_00239700(m1 + 24);
-    *(u32*)(m1 + 408) = 0; *(void**)m1 = D_00347e40;
+    *(u32*)m1 = (u32)dk_obj2d_vtable; func_0031a838(m1 + 12);
+    *(u32*)m1 = (u32)dk_sprite_vtable; func_00239700(m1 + 24);
+    *(u32*)(m1 + 408) = 0; *(void**)m1 = dk_sprite_message_vtable;
     Tz__ScrollBar__ctor(t->scroll_bar);
     t->select2 = 0;
     u32* s2 = (u32*)t->seq;
     for (s32 i = 2; i != -1; i--) {
         s2[3] = 0;
-        s2[0] = (u32)D_00347e60;
+        s2[0] = (u32)dk_sprite_vtable;
         func_00239700((u8*)s2 + 24);
         s2 = (u32*)((u8*)s2 + 408);
     }
@@ -376,9 +376,9 @@ void func_002c26f8(WmLanding* t)
     ((Id3h2c29d8*)t->rgb16_352c)->Fill(0xffff);
     func_00190128(t->obj_3534);
     u8* m2 = t->obj_3550;
-    *(u32*)m2 = (u32)D_00347f98; func_0031a838(m2 + 12);
-    *(u32*)m2 = (u32)D_00347e60; func_00239700(m2 + 24);
-    *(u32*)(m2 + 408) = 0; D_00361c10 = (u8*)t; *(void**)m2 = D_00347e40;
+    *(u32*)m2 = (u32)dk_obj2d_vtable; func_0031a838(m2 + 12);
+    *(u32*)m2 = (u32)dk_sprite_vtable; func_00239700(m2 + 24);
+    *(u32*)(m2 + 408) = 0; D_00361c10 = (u8*)t; *(void**)m2 = dk_sprite_message_vtable;
     pad_set_button_map(3);
     func_002c5f48();
 }
@@ -386,13 +386,13 @@ void func_002c26f8(WmLanding* t)
 
 // ---- 002c29d8 from src/anon/batch_w2415.cpp
 namespace n002c29d8 {
-extern u8 D_00361c20[] asm("D_00361c20");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
+extern u8 dk_wm_landing_vtable[] asm("dk_wm_landing_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8 D_0035ebb8[] asm("D_0035ebb8");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_0035f380[] asm("D_0035f380");
-extern u8 D_00347e40[] asm("D_00347e40");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 tz_lay_seq_vtable[] asm("tz_lay_seq_vtable");
+extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 extern u8* D_00361c10 asm("D_00361c10");
 void func_0031a838(void*) asm("func_0031a838");
 void zero_one_word(void*) asm("zero_one_word");
@@ -410,12 +410,12 @@ struct Id3h2c29d8 { u16 a, b, c; void Fill(s32 v) { a = v; b = v; c = v; } };
 void dk__WM_LANDING__WM_LANDING(WmLanding* t) asm("dk__WM_LANDING__WM_LANDING");
 void dk__WM_LANDING__WM_LANDING(WmLanding* t)
 {
-    *(u32*)&t->vtable_1c = (u32)D_00347f98;
-    *(u32*)&t->vtable = (u32)D_00361c20;
+    *(u32*)&t->vtable_1c = (u32)dk_obj2d_vtable;
+    *(u32*)&t->vtable = (u32)dk_wm_landing_vtable;
     *(u32*)&t->field_c = 0;
     *(u32*)&t->field_18 = 0;
     func_0031a838(t->obj_28);
-    *(u32*)&t->vtable_1c = (u32)D_0035eb98;
+    *(u32*)&t->vtable_1c = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(t->image_freeze);
     YI__LAYOUT__LAYOUT(t->layout);
     u32* s1 = (u32*)t->lyt;
@@ -428,16 +428,16 @@ void dk__WM_LANDING__WM_LANDING(WmLanding* t)
     func_0028d140(t->obj_36c);
     u8* e = t->ent_a[0].b;
     for (s32 i = 7; i != -1; i--) {
-        *(u32*)e = (u32)D_00347f98; func_0031a838(e + 12);
-        *(u32*)e = (u32)D_00347e60; func_00239700(e + 24);
-        *(u32*)e = (u32)D_0035f380;
+        *(u32*)e = (u32)dk_obj2d_vtable; func_0031a838(e + 12);
+        *(u32*)e = (u32)dk_sprite_vtable; func_00239700(e + 24);
+        *(u32*)e = (u32)tz_lay_seq_vtable;
         e += 432;
     }
     u8* e2 = t->ent_b[0].b;
     for (s32 i = 7; i != -1; i--) {
-        *(u32*)e2 = (u32)D_00347f98; func_0031a838(e2 + 12);
-        *(u32*)e2 = (u32)D_00347e60; func_00239700(e2 + 24);
-        *(u32*)e2 = (u32)D_0035f380;
+        *(u32*)e2 = (u32)dk_obj2d_vtable; func_0031a838(e2 + 12);
+        *(u32*)e2 = (u32)dk_sprite_vtable; func_00239700(e2 + 24);
+        *(u32*)e2 = (u32)tz_lay_seq_vtable;
         e2 += 432;
     }
     t->field_2028 = 0; t->field_202c = 0; t->exit_kind = 0; t->state = 0;
@@ -453,15 +453,15 @@ void dk__WM_LANDING__WM_LANDING(WmLanding* t)
         e3 += 448;
     }
     u8* m1 = t->obj_2e60;
-    *(u32*)m1 = (u32)D_00347f98; func_0031a838(m1 + 12);
-    *(u32*)m1 = (u32)D_00347e60; func_00239700(m1 + 24);
-    *(u32*)(m1 + 408) = 0; *(void**)m1 = D_00347e40;
+    *(u32*)m1 = (u32)dk_obj2d_vtable; func_0031a838(m1 + 12);
+    *(u32*)m1 = (u32)dk_sprite_vtable; func_00239700(m1 + 24);
+    *(u32*)(m1 + 408) = 0; *(void**)m1 = dk_sprite_message_vtable;
     Tz__ScrollBar__ctor(t->scroll_bar);
     t->select2 = 0;
     u32* s2 = (u32*)t->seq;
     for (s32 i = 2; i != -1; i--) {
         s2[3] = 0;
-        s2[0] = (u32)D_00347e60;
+        s2[0] = (u32)dk_sprite_vtable;
         func_00239700((u8*)s2 + 24);
         s2 = (u32*)((u8*)s2 + 408);
     }
@@ -469,9 +469,9 @@ void dk__WM_LANDING__WM_LANDING(WmLanding* t)
     ((Id3h2c29d8*)t->rgb16_352c)->Fill(0xffff);
     func_00190128(t->obj_3534);
     u8* m2 = t->obj_3550;
-    *(u32*)m2 = (u32)D_00347f98; func_0031a838(m2 + 12);
-    *(u32*)m2 = (u32)D_00347e60; func_00239700(m2 + 24);
-    *(u32*)(m2 + 408) = 0; D_00361c10 = (u8*)t; *(void**)m2 = D_00347e40;
+    *(u32*)m2 = (u32)dk_obj2d_vtable; func_0031a838(m2 + 12);
+    *(u32*)m2 = (u32)dk_sprite_vtable; func_00239700(m2 + 24);
+    *(u32*)(m2 + 408) = 0; D_00361c10 = (u8*)t; *(void**)m2 = dk_sprite_message_vtable;
     pad_set_button_map(3);
     func_002c5f48();
 }
@@ -481,12 +481,12 @@ void dk__WM_LANDING__WM_LANDING(WmLanding* t)
 // object built by 002c26f8/002c29d8 (vtable 0x361c20). Member arrays with virtual destructors
 // (slot 3) are destroyed from the end, as gcc does for arrays.
 namespace n002c2cb8 {
-extern u8 D_00361c20[] asm("D_00361c20");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_0035eb98[] asm("D_0035eb98");
+extern u8 dk_wm_landing_vtable[] asm("dk_wm_landing_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8* D_00361c10 asm("D_00361c10");
-extern u8* D_00347f80 asm("D_00347f80");
+extern u8* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__WM_TOTAL_INFO__start() asm("dk__WM_TOTAL_INFO__start");
 void YI_SEQUENCE_D1(u8*) asm("_ZN2YI8SEQUENCED1Ev");
 void YI_IMAGE_D1(u8*) asm("_ZN2YI5IMAGED1Ev");
@@ -499,12 +499,12 @@ static inline void vdtor(u8* p) { ((VF)(*(void***)p)[3])(p); }
 static inline void body(WmLanding* t) __attribute__((always_inline));
 static inline void body(WmLanding* t)
 {
-    *(u8**)&t->vtable = D_00361c20;
+    *(u8**)&t->vtable = dk_wm_landing_vtable;
     if (D_00361c10 == (u8*)t) D_00361c10 = 0;
     dk__WM_TOTAL_INFO__start();
-    *(u8**)t->obj_3550 = D_00347e60;
+    *(u8**)t->obj_3550 = dk_sprite_vtable;
     YI_SEQUENCE_D1(t->obj_3550 + 24);
-    *(u8**)t->obj_3550 = D_00347f98;
+    *(u8**)t->obj_3550 = dk_obj2d_vtable;
     {
         if (t->seq[0].b != 0) {
             u8* p = t->seq[3].b;
@@ -517,9 +517,9 @@ static inline void body(WmLanding* t)
         }
     }
     Tz__ScrollBar__dtor(t->scroll_bar);
-    *(u8**)t->obj_2e60 = D_00347e60;
+    *(u8**)t->obj_2e60 = dk_sprite_vtable;
     YI_SEQUENCE_D1(t->obj_2e60 + 24);
-    *(u8**)t->obj_2e60 = D_00347f98;
+    *(u8**)t->obj_2e60 = dk_obj2d_vtable;
     {
         u8* b = t->img[0].b;
         if (b) {
@@ -553,9 +553,9 @@ static inline void body(WmLanding* t)
         done4:;
         }
     }
-    *(u8**)t->obj_36c = D_00347e60;
+    *(u8**)t->obj_36c = dk_sprite_vtable;
     YI_SEQUENCE_D1(t->obj_36c + 24);
-    *(u8**)t->obj_36c = D_00347f98;
+    *(u8**)t->obj_36c = dk_obj2d_vtable;
     {
         if (t->lyt[0].b != 0) {
             u8* p = t->lyt[9].b;
@@ -567,11 +567,11 @@ static inline void body(WmLanding* t)
         done5:;
         }
     }
-    *(u8**)&t->vtable_1c = D_0035eb98;
+    *(u8**)&t->vtable_1c = tz_layout_vtable;
     YI__LAYOUT__dtor(t->layout);
     YI__IMAGE_FREEZE__dtor(t->image_freeze);
-    *(u8**)&t->vtable_1c = D_00347f98;
-    *(u8**)&t->vtable = D_00347f98;
+    *(u8**)&t->vtable_1c = dk_obj2d_vtable;
+    *(u8**)&t->vtable = dk_obj2d_vtable;
 }
 void func_002c2cb8(WmLanding* t) asm("func_002c2cb8");
 void func_002c2cb8(WmLanding* t) { body(t); }
@@ -581,7 +581,7 @@ void func_002c3058(WmLanding* t) asm("func_002c3058");
 void func_002c3058(WmLanding* t)
 {
     body(t);
-    u8* a = *(u8**)(D_00347f80 + 20);
+    u8* a = *(u8**)(dk_obj2d_heap + 20);
     ((FreeFn)(*(void***)a)[1])(a, (u8*)t);
 }
 }  // namespace n002c2cb8

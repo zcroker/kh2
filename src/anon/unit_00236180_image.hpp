@@ -4,7 +4,7 @@
 #include "../common/types.h"
 #include <stddef.h>
 
-// YI::IMAGE: texture + CLUT upload descriptor (vtable D_0035ead8).
+// YI::IMAGE: texture + CLUT upload descriptor (vtable yi_image_vtable).
 struct YiImageRaw {
     u32 vtbl;          // 0x00
     s32 tex_bp;        // 0x04 SetTexBP
@@ -37,7 +37,7 @@ struct YiImageRaw {
     u8 pad_19c[4];
 };
 
-// YI::IMAGE_FREEZE (vtable D_0035eac8): owns an array of YiImageRaw.
+// YI::IMAGE_FREEZE (vtable yi_image_freeze_vtable): owns an array of YiImageRaw.
 struct YiImageFreezeRaw {
     u32 vtbl;          // 0x00
     u32 field_4;       // 0x04

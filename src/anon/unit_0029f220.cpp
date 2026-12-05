@@ -3,7 +3,7 @@
 
 // 0029f220 (was src/anon/batch_w1611.cpp)
 namespace n0029f220 {
-extern void* D_0035f200 asm("D_0035f200");
+extern void* jiminy_list_sel asm("jiminy_list_sel");
 s32 func_00242848(s32) asm("func_00242848");
 void Tz__Jiminy__LoadData(s32) asm("Tz__Jiminy__LoadData");
 void Tz__Jiminy__SetLoopMainFrame() asm("Tz__Jiminy__SetLoopMainFrame");
@@ -43,11 +43,11 @@ extern char D_002a0518[] asm("D_002a0518");
 /*TARGET 0029f220*/
 void Tz__JmAnsem__CtrlTop(void) asm("Tz__JmAnsem__CtrlTop");
 void Tz__JmAnsem__CtrlTop(void) {
-    s32 sel = select_update_input(D_0035f200);
+    s32 sel = select_update_input(jiminy_list_sel);
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
+        if (Tz__Jiminy__isExistParent() || func_0028acc8(jiminy_list_sel) || Tz__Jiminy__isExistSeqTbl()) {
             if (sel != -1) {
                 menu_pad_mask_add(0);
                 Tz__JmAnsem__LeaveAll();
@@ -58,7 +58,7 @@ void Tz__JmAnsem__CtrlTop(void) {
         Tz__JmAnsem__LeaveAll();
         func_00287c30();
         s32 mode = func_00287bc0();
-        func_0028af18(D_0035f200, 0x73);
+        func_0028af18(jiminy_list_sel, 0x73);
         Tz__Jiminy__SetParentSeqNum(func_00276358(), 0);
         if (mode == 13) {
             Tz__Jiminy__LoadData(13);
@@ -70,14 +70,14 @@ void Tz__JmAnsem__CtrlTop(void) {
         }
         return;
     }
-    if ((sel != -1 || func_00289310(D_0035f200)) && !state_is_150()) {
+    if ((sel != -1 || func_00289310(jiminy_list_sel)) && !state_is_150()) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
         Tz__Jiminy__SetLoopMainFrame();
     }
     if (st == 0 && state_is_150()) {
         func_00287c90(1);
     }
-    if (!func_00242848(Tz__MenuBase__PadSE(sel, func_00289310(D_0035f200), 1, D_002a0518, 1))) {
+    if (!func_00242848(Tz__MenuBase__PadSE(sel, func_00289310(jiminy_list_sel), 1, D_002a0518, 1))) {
         switch (sel) {
         default:
             Tz__JmAnsem__FadeOutAll();
@@ -87,15 +87,15 @@ void Tz__JmAnsem__CtrlTop(void) {
             func_00287cc0(2);
             {
                 s32 a = func_00287bc0();
-                s32 b = func_002891e8(D_0035f200);
-                func_002765e8(a, b, func_0028b038(D_0035f200));
+                s32 b = func_002891e8(jiminy_list_sel);
+                func_002765e8(a, b, func_0028b038(jiminy_list_sel));
             }
             break;
         case -4:
             {
                 s32 a = func_00287bc0();
-                s32 b = func_002891e8(D_0035f200);
-                func_002765e8(a, b, func_0028b038(D_0035f200));
+                s32 b = func_002891e8(jiminy_list_sel);
+                func_002765e8(a, b, func_0028b038(jiminy_list_sel));
             }
             func_00287da0();
             break;
@@ -110,8 +110,8 @@ void Tz__JmAnsem__CtrlTop(void) {
             func_00287cc0(2);
             {
                 s32 a = func_00287bc0();
-                s32 b = func_002891e8(D_0035f200);
-                func_002765e8(a, b, func_0028b038(D_0035f200));
+                s32 b = func_002891e8(jiminy_list_sel);
+                func_002765e8(a, b, func_0028b038(jiminy_list_sel));
             }
             break;
         }
@@ -138,8 +138,8 @@ void sel_set(s32) asm("func_00287cc0");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
-extern s32 D_0035f210 asm("D_0035f210");
-extern s32 D_0035f214 asm("D_0035f214");
+extern s32 jiminy_layout asm("jiminy_layout");
+extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 struct Lay { u8 pad[40]; void* img; };
 void Tz__Select__SetItem(s32, s32, s32, s32, s32, s32, s16*, s16*) asm("Tz__Select__SetItem");
 struct Obj { u8 pad[408]; s32 x198; u8 pad2[8]; u32 x1a4; u8 pad3[4]; s32 x1ac; s32 x1b0; void* x1b4; };
@@ -151,7 +151,7 @@ struct Ent2 { u8 pad[2]; u16 x2; u16 x4; };
 Ent2* obj4_entry_by_index(s32) asm("obj4_entry_by_index");
 s32 jm_selpos(s32) asm("func_00276638");
 struct RD { s8 x0; s8 x1; s8 x2; s8 x3; u16 x4; s8 items[1]; };
-extern RD* D_0035f5d0 asm("D_0035f5d0");
+extern RD* jm_ansem_work asm("jm_ansem_work");
 s32 yi_cr(void*) asm("func_0023aa78");
 s32 func_00192048(u32) asm("func_00192048");
 s32 YS__MESSAGE__count_lines(s32) asm("YS__MESSAGE__count_lines");
@@ -167,7 +167,7 @@ void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
 void set_field28_half(s32, s32) asm("set_field28_half");
 void sel_loop(s32, s32) asm("func_0028b1e8");
 void select_id_by_state_b(void) asm("select_id_by_state_b");
-extern s32 D_0035f200 asm("D_0035f200");
+extern s32 jiminy_list_sel asm("jiminy_list_sel");
 void Tz__JmAnsem__SetupInfo(void) asm("Tz__JmAnsem__SetupInfo");
 void Tz__JmAnsem__SetupInfo(void) {
     s32 i; s32 pg; u8* seq2; Obj* c; s32 m; s32 n;
@@ -180,26 +180,26 @@ void Tz__JmAnsem__SetupInfo(void) {
     n = D_0035f3d4;
     m = n - 1;
     Tz__Jiminy__CreateCover();
-    pz_cfo(seq, m, D_0035f14c, D_0035f148, D_0035f210, 97, -1, 0);
+    pz_cfo(seq, m, D_0035f14c, D_0035f148, jiminy_layout, 97, -1, 0);
     obj_xyoff(seq);
     mc_as(seq, par);
     seq2 = seq + 1224;
-    pz_cfo(seq2, m, D_0035f14c, D_0035f148, D_0035f210, 100, -1, 0);
+    pz_cfo(seq2, m, D_0035f14c, D_0035f148, jiminy_layout, 100, -1, 0);
     c = (Obj*)(seq + 3376);
     obj_xyoff(seq2);
     mc_as(seq2, par);
     for (i = 0; i < 1; i++) {
-    Tz__Select__SetItem(D_0035f200, i, D_0035f14c, D_0035f148, D_0035f210, -1, h[0], h[1]);
-    obj_xyoff(sel_item(D_0035f200, i));
-    mc_as(sel_item(D_0035f200, i), seq);
-    sel_item(D_0035f200, i)->x1ac = 3;
-    sel_item(D_0035f200, i)->x1a4 = 0x60000008;
-    reset_alpha(sel_item(D_0035f200, i));
+    Tz__Select__SetItem(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, h[0], h[1]);
+    obj_xyoff(sel_item(jiminy_list_sel, i));
+    mc_as(sel_item(jiminy_list_sel, i), seq);
+    sel_item(jiminy_list_sel, i)->x1ac = 3;
+    sel_item(jiminy_list_sel, i)->x1a4 = 0x60000008;
+    reset_alpha(sel_item(jiminy_list_sel, i));
     }
-    sel_item(D_0035f200, 0)->x1b4 = (void*)Tz__JmAnsem__DrawMess;
+    sel_item(jiminy_list_sel, 0)->x1b4 = (void*)Tz__JmAnsem__DrawMess;
     pg = 1;
     for (i = 0; i < 1; i++) {
-    mc_create(c, n, D_0035f14c, D_0035f148, D_0035f210, 98, -1, -1, 0);
+    mc_create(c, n, D_0035f14c, D_0035f148, jiminy_layout, 98, -1, -1, 0);
     obj_xyoff(c);
     mc_as(c, par);
     c->x1a4 = 0x60000008;
@@ -208,29 +208,29 @@ void Tz__JmAnsem__SetupInfo(void) {
     c->x1b0 = 2;
     }
     s32 sp = jm_selpos(24);
-    Ent2* e = obj4_entry_by_index(D_0035f5d0->items[sp]);
-    D_0035f5d0->x4 = e->x4;
-    D_0035f5d0->x2 = yi_cr(seq + 24);
-    D_0035f5d0->x1 = YS__MESSAGE__count_lines(func_00192048(e->x4));
+    Ent2* e = obj4_entry_by_index(jm_ansem_work->items[sp]);
+    jm_ansem_work->x4 = e->x4;
+    jm_ansem_work->x2 = yi_cr(seq + 24);
+    jm_ansem_work->x1 = YS__MESSAGE__count_lines(func_00192048(e->x4));
     c->x198 = func_00192048(e->x2);
-    s8 v = D_0035f5d0->x1;
+    s8 v = jm_ansem_work->x1;
     if (v >= 10) pg = v - 8;
-    Tz__Select__SetSelectMax(D_0035f200, pg);
-    Tz__Select__SetCurrent(D_0035f200, 0, 0, -1, -1);
-    Tz__Select__SetSelectTop(D_0035f200, 0);
+    Tz__Select__SetSelectMax(jiminy_list_sel, pg);
+    Tz__Select__SetCurrent(jiminy_list_sel, 0, 0, -1, -1);
+    Tz__Select__SetSelectTop(jiminy_list_sel, 0);
     m = D_0035f3d4;
-    s32 u = yi_unit(lay_get(D_0035f210), D_0035f14c);
-    s32 im = yi_img(((Lay*)lay_get(D_0035f210))->img, D_0035f148);
-    Tz__ScrollBar__Create(D_0035f214, m, u, im, jm_scrbar(), D_0035f5d0->x1, 9, seq2, 0);
-    Tz__ScrollBar__SetPos(D_0035f214, 0);
-    u32 en = sel_gen(D_0035f200);
+    s32 u = yi_unit(lay_get(jiminy_layout), D_0035f14c);
+    s32 im = yi_img(((Lay*)lay_get(jiminy_layout))->img, D_0035f148);
+    Tz__ScrollBar__Create(jiminy_scroll_bar, m, u, im, jm_scrbar(), jm_ansem_work->x1, 9, seq2, 0);
+    Tz__ScrollBar__SetPos(jiminy_scroll_bar, 0);
+    u32 en = sel_gen(jiminy_list_sel);
     en = Tz__JmAnsem__GetEnableCnt() < 2 ? en : en | 0xc000;
-    sel_sen(D_0035f200, en & ~0x10);
+    sel_sen(jiminy_list_sel, en & ~0x10);
     if (pg >= 2) {
-        Tz__Select__SetPageMode(D_0035f200, 1);
-        set_field28_half(D_0035f200, 9);
+        Tz__Select__SetPageMode(jiminy_list_sel, 1);
+        set_field28_half(jiminy_list_sel, 9);
     }
-    sel_loop(D_0035f200, 0);
+    sel_loop(jiminy_list_sel, 0);
     select_id_by_state_b();
     sel_set(0);
 }

@@ -274,14 +274,14 @@ void YS__ATTACK_CHECK__unhit(u8* bits, u8* o) {
 namespace n001c0490 {
 struct U3_Tmr { u32 id; f32 t; };
 struct U3_TmrSet { u32 f0; u32 bits[10]; f32 f44; U3_Tmr tm[4]; };
-extern union { f32 f; u32 u; } U3_D_00349e10_u asm("D_00349e10");
-extern f32 D_00349e10 asm("D_00349e10");
+extern union { f32 f; u32 u; } U3_D_00349e10_u asm("dk_vsync_func_frame_time");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 YS__BTLOBJ__is_damage_motion(u32) asm("YS__BTLOBJ__is_damage_motion");
 void YS__ATTACK_CHECK__exec(U3_TmrSet* s) asm("YS__ATTACK_CHECK__exec");
 void YS__ATTACK_CHECK__exec(U3_TmrSet* s) {
     s32 i;
     if (s->f44 > 0.0f) {
-        if (!s->f0 || !YS__BTLOBJ__is_damage_motion(s->f0)) s->f44 -= D_00349e10;
+        if (!s->f0 || !YS__BTLOBJ__is_damage_motion(s->f0)) s->f44 -= dk_vsync_func_frame_time;
     }
     U3_Tmr* t = s->tm;
     u32* bits = s->bits;

@@ -29,7 +29,7 @@ extern u8* D_0035f60c asm("D_0035f60c");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
-extern s32 D_0035f210 asm("D_0035f210");
+extern s32 jiminy_layout asm("jiminy_layout");
 u8* func_002766d0(void) asm("func_002766d0");
 void func_0028d980(u8*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
 void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
@@ -48,7 +48,7 @@ void Tz__JmQuest__CreateList(void) {
     for (s32 i = 0; i < 10; i++) {
         u8* p = D_0035f60c + i * 436;
         u8* b = p + 24;
-        func_0028d980(p, id, D_0035f14c, D_0035f148, D_0035f210, 106, -1, -1, 0);
+        func_0028d980(p, id, D_0035f14c, D_0035f148, jiminy_layout, 106, -1, -1, 0);
         s32 h = func_0023aa78(b);
         s32 x = func_0023aa18(b);
         s32 y = func_0023aa38(b);
@@ -58,7 +58,7 @@ void Tz__JmQuest__CreateList(void) {
         *(u32*)(p + 420) = 0x60000008;
         *(s32*)(p + 428) = 3;
         func_00138c10(p, 2);
-        func_0028d8c0(q, id + 1, D_0035f14c, D_0035f148, D_0035f210, 2, -1, 0);
+        func_0028d8c0(q, id + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
         func_0028dcc0(q, p);
         func_00138c68(q, x, y);
         q += 408;
@@ -159,8 +159,8 @@ struct W1610Base
   u8 pad2[(0x110a0 - 0xa998) - 4080];
   u8 name[10][64];
 };
-extern s32 D_0035f200 asm("D_0035f200");
-extern s32 D_0035f214 asm("D_0035f214");
+extern s32 jiminy_list_sel asm("jiminy_list_sel");
+extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern W1610Slot *D_0035f60c asm("D_0035f60c");
 extern W1610Lst *D_0035f608 asm("D_0035f608");
 extern s32 D_00374c38 asm("D_00374c38");
@@ -185,8 +185,8 @@ void Tz__JmQuest__UpdateList(void)
   W1610Base *base = func_002766d0();
   int new_var2;
   s32 new_var;
-  s32 idx = func_0028b038(D_0035f200);
-  Tz__ScrollBar__SetPos(D_0035f214, idx);
+  s32 idx = func_0028b038(jiminy_list_sel);
+  Tz__ScrollBar__SetPos(jiminy_scroll_bar, idx);
   memset(base->name, 0, 640);
   s32 i;
   for (i = 0; i < 10; i++)

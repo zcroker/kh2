@@ -73,8 +73,8 @@ void func_00102788(u32, u32, u32, void (*)(void));
 // --- 00167c30
 struct S167a { u8 pad[68]; void* p; u8 pad2[24]; };
 struct S167b { u8 pad[384]; };
-extern S167a D_0034d6c0[];
-extern S167b D_0034d3c0[];
+extern S167a pad_ports_logical[];
+extern S167b pad_ports[];
 extern s32 D_004f5250;
 extern u32 D_0034d780;
 void pad_set_button_map(int);
@@ -138,8 +138,8 @@ int voice_table_pick(u32 a, u32 b, u32 c, u32* out);  // 0x001afe70: definition 
 
 // --- 001d1fa8
 // Constructor: base part (vtable 0x3525c8), then derived vtable 0x3525e8.
-extern void* D_003525c8[];
-extern void* D_003525e8[];
+extern void* ys_mission2d_vtable[];
+extern void* ys_combocounter_vtable[];
 void func_00320400(u8*);
 void YS__MISSION2D__init(u8*, int);  // obj_init_28bytes
 void func_001d19e8(u8*, int);
@@ -155,21 +155,21 @@ u16 halfword_table_lookup(u16* p, int n, int a, int b);  // 0x001d5ec0: definiti
 
 // --- 001d6e60
 struct S1d6 { u32 a; u32 n; };
-extern S1d6* D_01d5ba98;
+extern S1d6* sys_sumn;
 void YS__SUMMON_TABLE__MakeList(u16*);
 int YS__SUMMON_TABLE__has_any(void);  // 0x001d6e60: definition moved into src/anon/unit_001d68e0.cpp
 
 // --- 001db5a8
 struct S1db { u32 a; u32 n; u8 data[1]; };
-extern S1db* D_01d5baac;
+extern S1db* sys_enmp;
 extern char D_00321b28[];
 int bsearch(int, void*, u32, int, const char*);
 void YS__ENEMYPARAM__Get(int id);  // 0x001db5a8: definition moved into src/anon/unit_001d9d00.cpp
 
 // --- 00200638
-extern u8* D_01d9e6e8;
+extern u8* ppp_cur_pobj;
 extern u8 D_01d9e730[];
-extern u8 D_01d9e8c0[];
+extern u8 ppp_proj_matrix[];
 void sceVu0MulMatrix(u8*, u8*, u8*);
 void pppRyjDrawMatrixWorld(u8* a, u32 unused, u8* c);  // 0x00200638: definition moved into src/anon/unit_00200578.cpp
 
@@ -215,8 +215,8 @@ u32 saveram_get_save_magic(void);
 int savedata_is_valid(S240* p);  // 0x00240a08: definition moved into src/anon/unit_0023f5b8.cpp
 
 // --- 00267320
-extern u32 D_0035f010;
-extern u32* D_0035f0e4;
+extern u32 cm_top_party_info;
+extern u32* cm_stat_work;
 u32 func_002811b0(u32, int);
 u32 func_001a1728(u32, int);
 void Tz__CmStat__AllocPlayerSheet(void);  // 0x00267320: definition moved into src/anon/unit_00265580.cpp
@@ -229,7 +229,7 @@ u32 func_00192048(u16);
 void cmcustom_fill_indi_friend3(void);  // 0x00272a00: definition moved into src/anon/unit_00271e08.cpp
 
 // --- 00276438
-extern u32 D_0035f200;
+extern u32 jiminy_list_sel;
 int func_002892f8(u32);
 int func_0028acc8(u32);
 void select_clear_items(u32);
@@ -262,10 +262,10 @@ void LeaveListItemImpl_impl(void);  // 0x002b5768: definition moved into src/ano
 
 // --- 002bc518
 struct Node2bc { u8 pad[28]; Node2bc* next; u8 pad2[17]; u8 kind; };
-extern Node2bc* D_01e2aa80;
+extern Node2bc* sound_node_list;
 void se3d_node_destroy(Node2bc*, int);
 static inline Node2bc* next2bc(Node2bc* n) {
-    if (!n) return D_01e2aa80;
+    if (!n) return sound_node_list;
     return n->next;
 }
 void SOUND__destroyEventSe(void);  // 0x002bc518: definition moved into src/anon/unit_002bb8b0.cpp
@@ -325,8 +325,8 @@ void findfp_std(File302* f, int flags, int file, void* data);  // 0x00302c28: de
 // --- 0031bf50
 // Constructor: two vtables (multiple inheritance), a member and a member array[7].
 struct VT31b { u32 a[4]; };
-extern VT31b D_0034a618;
-extern VT31b D_00347e60;
+extern VT31b dk_get_munny_vtable;
+extern VT31b dk_sprite_vtable;
 void func_00239700(u8*);
 void dk__GET_MUNNY__ctor(u8* p);  // 0x0031bf50: definition moved into src/anon/unit_0031b9e0.cpp
 

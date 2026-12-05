@@ -61,7 +61,7 @@ extern u8 D_0035de14 asm("D_0035de14");
 extern u8 D_0035de15 asm("D_0035de15");
 extern W1695Mtx* D_0035de18 asm("D_0035de18");
 extern W1695Camera D_0035db20 asm("D_0035db20");
-extern u8 D_0035de90[8][32] asm("D_0035de90");
+extern u8 sa_event_channels[8][32] asm("sa_event_channels");
 static inline __attribute__((always_inline)) void W1695_Ctl(W1695Key* k, void* c, f32 t) { sa__EVENT__calcValue_objDefault(k, c, t); }
 /*TARGET 00231500*/
 void sa__EVENT__camera_ctrl(void) asm("sa__EVENT__camera_ctrl");
@@ -106,7 +106,7 @@ void sa__EVENT__camera_ctrl(void) {
         if (dk__Camera__isMultiCrossFade() == 1 && n == count - 1) W1695_setCameraNumber(1);
         else W1695_setCameraNumber(0);
         if (D_0035de0a == 1 && D_0035de10 == 1) {
-            W1695_Ctl(&key, D_0035de90, t);
+            W1695_Ctl(&key, sa_event_channels, t);
             copy_floats_to_global(&key);
             D_0035db20.fov = key.fov;
             D_0035db20.roll = -key.roll;
@@ -244,7 +244,7 @@ struct W1696Key {
 };
 struct W1696Chan { W1696Key key[2]; };
 struct W1696Player { u8 pad[0x40]; W1696Mtx mtx; };
-extern W1696Chan D_0035de90[8] asm("D_0035de90");
+extern W1696Chan sa_event_channels[8] asm("sa_event_channels");
 extern s32 D_0035de28 asm("D_0035de28");
 void dk__ObjCamera__calcDefaultView(W1696Vec* eye, W1696Vec* at) asm("dk__ObjCamera__calcDefaultView");
 W1696Proj* kn__getProjection(s32) asm("kn__getProjection");
@@ -271,26 +271,26 @@ void sa__EVENT__set_objcamera_event_in(s32 frame) {
     eye = m * eye;
     at = m * at;
     for (s32 i = 0; i < 2; i++) {
-        D_0035de90[0].key[i].type = D_0035de90[1].key[i].type = D_0035de90[2].key[i].type = D_0035de90[3].key[i].type = D_0035de90[4].key[i].type = D_0035de90[5].key[i].type = D_0035de90[6].key[i].type = D_0035de90[7].key[i].type = 2;
-        D_0035de90[0].key[i].tanIn = D_0035de90[1].key[i].tanIn = D_0035de90[2].key[i].tanIn = D_0035de90[4].key[i].tanIn = D_0035de90[3].key[i].tanIn = D_0035de90[5].key[i].tanIn = D_0035de90[6].key[i].tanIn = D_0035de90[7].key[i].tanIn = 0.0f;
+        sa_event_channels[0].key[i].type = sa_event_channels[1].key[i].type = sa_event_channels[2].key[i].type = sa_event_channels[3].key[i].type = sa_event_channels[4].key[i].type = sa_event_channels[5].key[i].type = sa_event_channels[6].key[i].type = sa_event_channels[7].key[i].type = 2;
+        sa_event_channels[0].key[i].tanIn = sa_event_channels[1].key[i].tanIn = sa_event_channels[2].key[i].tanIn = sa_event_channels[4].key[i].tanIn = sa_event_channels[3].key[i].tanIn = sa_event_channels[5].key[i].tanIn = sa_event_channels[6].key[i].tanIn = sa_event_channels[7].key[i].tanIn = 0.0f;
     }
-    D_0035de90[0].key[1].tanOut = D_0035de90[1].key[1].tanOut = D_0035de90[2].key[1].tanOut =
-        D_0035de90[3].key[1].tanOut = D_0035de90[4].key[1].tanOut = D_0035de90[5].key[1].tanOut =
-        D_0035de90[6].key[1].tanOut = D_0035de90[7].key[1].tanOut = 0.0f;
-    D_0035de90[0].key[0].time = D_0035de90[1].key[0].time = D_0035de90[2].key[0].time =
-        D_0035de90[3].key[0].time = D_0035de90[4].key[0].time = D_0035de90[5].key[0].time =
-        D_0035de90[6].key[0].time = D_0035de90[7].key[0].time = (frame << 9) / 30;
-    D_0035de90[0].key[1].time = D_0035de90[1].key[1].time = D_0035de90[2].key[1].time =
-        D_0035de90[3].key[1].time = D_0035de90[4].key[1].time = D_0035de90[5].key[1].time =
-        D_0035de90[6].key[1].time = D_0035de90[7].key[1].time = (D_0035de28 << 9) / 30;
-    D_0035de90[0].key[1].value = eye.x;
-    D_0035de90[1].key[1].value = -eye.y;
-    D_0035de90[2].key[1].value = -eye.z;
-    D_0035de90[3].key[1].value = at.x;
-    D_0035de90[4].key[1].value = -at.y;
-    D_0035de90[5].key[1].value = -at.z;
-    D_0035de90[6].key[1].value = 0.0f;
-    D_0035de90[7].key[1].value = fov;
+    sa_event_channels[0].key[1].tanOut = sa_event_channels[1].key[1].tanOut = sa_event_channels[2].key[1].tanOut =
+        sa_event_channels[3].key[1].tanOut = sa_event_channels[4].key[1].tanOut = sa_event_channels[5].key[1].tanOut =
+        sa_event_channels[6].key[1].tanOut = sa_event_channels[7].key[1].tanOut = 0.0f;
+    sa_event_channels[0].key[0].time = sa_event_channels[1].key[0].time = sa_event_channels[2].key[0].time =
+        sa_event_channels[3].key[0].time = sa_event_channels[4].key[0].time = sa_event_channels[5].key[0].time =
+        sa_event_channels[6].key[0].time = sa_event_channels[7].key[0].time = (frame << 9) / 30;
+    sa_event_channels[0].key[1].time = sa_event_channels[1].key[1].time = sa_event_channels[2].key[1].time =
+        sa_event_channels[3].key[1].time = sa_event_channels[4].key[1].time = sa_event_channels[5].key[1].time =
+        sa_event_channels[6].key[1].time = sa_event_channels[7].key[1].time = (D_0035de28 << 9) / 30;
+    sa_event_channels[0].key[1].value = eye.x;
+    sa_event_channels[1].key[1].value = -eye.y;
+    sa_event_channels[2].key[1].value = -eye.z;
+    sa_event_channels[3].key[1].value = at.x;
+    sa_event_channels[4].key[1].value = -at.y;
+    sa_event_channels[5].key[1].value = -at.z;
+    sa_event_channels[6].key[1].value = 0.0f;
+    sa_event_channels[7].key[1].value = fov;
 
     void* cam = kn__getCamera(1);
     kn__Camera__getPosition(cam, &eye);
@@ -302,14 +302,14 @@ void sa__EVENT__set_objcamera_event_in(s32 frame) {
     f32 fov2 = kn__Projection__fovXToFovY(proj, W1696_getFOV(proj, 0)) * 57.2957763671875f;
     eye = m * eye;
     at = m * at;
-    D_0035de90[0].key[0].value = eye.x;
-    D_0035de90[1].key[0].value = -eye.y;
-    D_0035de90[2].key[0].value = -eye.z;
-    D_0035de90[3].key[0].value = at.x;
-    D_0035de90[4].key[0].value = -at.y;
-    D_0035de90[5].key[0].value = -at.z;
-    D_0035de90[6].key[0].value = roll * 180.0f / 3.14159274f;
-    D_0035de90[7].key[0].value = fov2;
+    sa_event_channels[0].key[0].value = eye.x;
+    sa_event_channels[1].key[0].value = -eye.y;
+    sa_event_channels[2].key[0].value = -eye.z;
+    sa_event_channels[3].key[0].value = at.x;
+    sa_event_channels[4].key[0].value = -at.y;
+    sa_event_channels[5].key[0].value = -at.z;
+    sa_event_channels[6].key[0].value = roll * 180.0f / 3.14159274f;
+    sa_event_channels[7].key[0].value = fov2;
 }
 }  // namespace n002319c0
 #undef W1696_QCOPY
@@ -946,7 +946,7 @@ u32 event_motion_wk_find(u32 a0) {
 // 00232e60 (was src/anon/batch_w13.cpp)
 namespace n00232e60 {
 extern u32* D_0035dcf8 asm("D_0035dcf8");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 /*TARGET 00232e60*/
 u32* event_motion_wk_get_free(void) asm("event_motion_wk_get_free");
 u32* event_motion_wk_get_free(void) {

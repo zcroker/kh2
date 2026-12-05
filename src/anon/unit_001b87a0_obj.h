@@ -59,7 +59,7 @@ U1B87A0_CHECK(U1b87a0Obj, field_b70, 0xb70);
 // YS::WORLDFLAG record passed to YS__WORLDFLAG__exec.
 struct U1b87a0WorldFlag {
     u8 pad_0x0[0xc];
-    s32 code_ofs;             // 0x0c offset of its code from D_01d48d90 (0 = none)
+    s32 code_ofs;             // 0x0c offset of its code from progress_wldf (0 = none)
 };
 U1B87A0_CHECK(U1b87a0WorldFlag, code_ofs, 0xc);
 
@@ -100,7 +100,7 @@ struct U1b87a0Rec8fd8 {
 };
 U1B87A0_CHECK(U1b87a0Rec8fd8, field_6, 0x6);
 
-// Record read by halfword_table_3948: field_26 indexes a halfword table at D_0032bb30 + 0x3948.
+// Record read by halfword_table_3948: field_26 indexes a halfword table at save_data + 0x3948.
 struct U1b87a0Rec90a8 {
     u8 pad_0x0[0x26];
     u16 field_26;             // 0x26

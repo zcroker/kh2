@@ -617,10 +617,10 @@ void YI__SPRITE___Draw2(W1700Sprite* s, s32 x, s32 y, s32 ox, s32 oy) {
 namespace n00239230 {
 // 0x001b8290: definition moved into src/anon/unit_001b6a50.cpp
 
-extern f32 D_00349e14 asm("D_00349e14");
+extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 /*TARGET 00239230*/
 void yi_sprite_advance_time(u8* p) asm("yi_sprite_advance_time");
-void yi_sprite_advance_time(u8* p) { *(f32*)(p + 0x48) += D_00349e14 * *(f32*)(p + 0x44); }
+void yi_sprite_advance_time(u8* p) { *(f32*)(p + 0x48) += dk_vsync_frame_time * *(f32*)(p + 0x44); }
 }  // namespace n00239230
 
 // 00239250 (was src/anon/batch_w3728_nsa.cpp)
@@ -759,7 +759,7 @@ void func_002395a0(Obj237* o) { o->b6 = 0; }
 
 // 002395b8 (was src/anon/batch_wcx2.cpp)
 namespace n002395b8 {
-extern u8 D_0035eaf8[] asm("D_0035eaf8");
+extern u8 yi_sequence_vtable[] asm("yi_sequence_vtable");
 void YI__SPRITE__Init(void*) asm("YI__SPRITE__Init");
 struct Obj20 {
     void* vt;
@@ -821,7 +821,7 @@ void YI__SEQUENCE__SEQUENCE_base(Obj20* p)
     p->f280 = 0;
     p->f284 = 0;
     p->f288 = 0;
-    *(u32*)&p->vt = (u32)D_0035eaf8;
+    *(u32*)&p->vt = (u32)yi_sequence_vtable;
     p->f292 = 0;
     p->f296 = 0;
     p->f300 = 0;
@@ -838,7 +838,7 @@ void YI__SEQUENCE__SEQUENCE_base(Obj20* p)
 
 // 00239700 (was src/anon/batch_w267.cpp)
 namespace n00239700 {
-extern char D_0035eaf8[] asm("D_0035eaf8");
+extern char yi_sequence_vtable[] asm("yi_sequence_vtable");
 void YI__SPRITE__Init(void*) asm("YI__SPRITE__Init");
 struct S239 {
   void* vt; char pad[172];
@@ -856,7 +856,7 @@ void func_00239700(S239* p) asm("_ZN2YI8SEQUENCEC1Ev");
 void func_00239700(S239* p) asm("_ZN2YI8SEQUENCEC1Ev");
 // YI::SEQUENCE::SEQUENCE
 void func_00239700(S239* p) {
-  YI__SPRITE__Init(p); p->vt = D_0035eaf8;
+  YI__SPRITE__Init(p); p->vt = yi_sequence_vtable;
 
   p->a176 = 0; p->a180 = 0; p->b0 = 0; p->c188 = 0; p->b1 = 0;
   p->a192 = 0; p->a196 = 0; p->b2 = 0; p->a200 = 0; p->a204 = 0; p->b3 = 0;
@@ -874,12 +874,12 @@ void func_00239700(S239* p) {
 namespace n00239848 {
 u32 func_00237238(u32, u32, u32, u32) asm("_Z13func_00237238jjjj");
 u32 YI__SEQUENCE__dtor_base(u32, u32, u32, u32) asm("_Z23YI__SEQUENCE__dtor_basejjjj");
-extern u8 D_0035eaf8 asm("D_0035eaf8");
+extern u8 yi_sequence_vtable asm("yi_sequence_vtable");
 /*TARGET 00239848*/
 u32 YI__SEQUENCE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YI__SEQUENCE__dtor_basejjjj");
 u32 YI__SEQUENCE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eb28_then_call
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_0035eaf8;
+    r15 = (u32)&yi_sequence_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_00237238)(u32, u32, u32, u32) = func_00237238;
     r2 = fp_call4_00237238(r4, r5, r6, r7);
@@ -890,12 +890,12 @@ u32 YI__SEQUENCE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eb2
 // 00239870 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00239870 {
 u32 func_00237238(u32, u32, u32, u32) asm("_Z13func_00237238jjjj");
-extern u8 D_0035eaf8 asm("D_0035eaf8");
+extern u8 yi_sequence_vtable asm("yi_sequence_vtable");
 /*TARGET 00239870*/
 u32 func_00239870(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00239870jjjj");
 u32 func_00239870(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_0035eaf8;
+    r15 = (u32)&yi_sequence_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_00237238)(u32, u32, u32, u32) = func_00237238;
     r2 = fp_call4_00237238(r4, r5, r6, r7);
@@ -908,8 +908,8 @@ namespace n00239898 {
 // set_vtbl_347940
 void func_00106420(void*) asm("func_00106420");
 void func_00237238(void*) asm("func_00237238");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
-extern u8 D_0035eaf8 asm("D_0035eaf8");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
+extern u8 yi_sequence_vtable asm("yi_sequence_vtable");
 void SEQUENCE_D0(void*) asm("_ZN2YI8SEQUENCED0Ev");
 /*TARGET 00239898*/
 // 0x00236148: definition moved into src/anon/unit_00234f60.cpp
@@ -918,7 +918,7 @@ void SEQUENCE_D0(void* self) asm("_ZN2YI8SEQUENCED0Ev");
 // 0x00236148: definition moved into src/anon/unit_00234f60.cpp
 
 void SEQUENCE_D0(void* self) {
-    *(void**)self = &D_0035eaf8;
+    *(void**)self = &yi_sequence_vtable;
     func_00237238(self);
     func_00106420(self);
 }

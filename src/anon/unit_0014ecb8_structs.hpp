@@ -130,7 +130,7 @@ struct DkInfoWindowLayout {
     DkSpriteLayout cursor;  // 0x230
     s32 field_3c8;          // 0x3c8
     u32 flags;              // 0x3cc
-    f32 wait;               // 0x3d0, counts down by D_00349e14
+    f32 wait;               // 0x3d0, counts down by dk_vsync_frame_time
     u8 pad_3d4[0xc];
 };
 typedef char check_DkInfoWindowLayout_size[(sizeof(DkInfoWindowLayout) == 0x3e0) ? 1 : -1];

@@ -14,10 +14,10 @@ typedef f32 FMTX208[4][4] __attribute__((aligned(16)));
 
 // 002061d8 (was gap, written for the unit)
 namespace n002061d8 {
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern u8* ppp_part_mng asm("ppp_part_mng");
 void func_002061d8(void) asm("func_002061d8");
 void func_002061d8(void) {
-    D_01d9e6e0[171] = 1;
+    ppp_part_mng[171] = 1;
 }
 }  // namespace n002061d8
 

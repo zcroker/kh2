@@ -33,7 +33,7 @@ struct StdObjRes {
     s32 bar_14;              // 0x14 passed to func_0017ebe8
 };
 
-// YS::VOICE object at StdObj.voice_obj; vtable D_00350e48.
+// YS::VOICE object at StdObj.voice_obj; vtable ys_voice_ee_vtable.
 struct StdObjVoice {
     u32 vt;                  // 0x00
     s32 field_4;             // 0x04
@@ -103,7 +103,7 @@ U197_CHECK(StdObj, se, 0x9dc);
 U197_CHECK(StdObj, owner, 0xaf8);
 U197_CHECK(StdObjVoice, data, 0x1c);
 
-// Object behind the global pointer D_0034e948.
+// Object behind the global pointer ys_player.
 struct StdGlobal34e948 {
     u8 pad_0x0[0xb44];
     u8* field_b44;           // 0xb44 object given to YS__PLAYER_COMMAND__set_special_command

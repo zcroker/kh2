@@ -58,7 +58,7 @@ struct QV323 {
         return len;
     }
 } __attribute__((aligned(16)));
-extern u8* D_00361f60 asm("D_00361f60");
+extern u8* ti_mini_game_current asm("ti_mini_game_current");
 QV323& YS__OBJ__get_pos(void) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
 QV323 Ti__MGOarashi__to_screen_ratio_pos(u8*, const QV323&) asm("Ti__MGOarashi__to_screen_ratio_pos");
@@ -70,7 +70,7 @@ void func_002d4548(u8* self) asm("func_002d4548");
 // fabsf
 void func_002d4548(u8* self) {
     MGOPiglet* s = (MGOPiglet*)self;
-    u8* cam = D_00361f60;
+    u8* cam = ti_mini_game_current;
     f32 save = s->dir[3];
     QV323 v = YS__OBJ__get_pos();  // obj_get_attach_or_alt
     QV323 r = Ti__MGOarashi__to_screen_ratio_pos(cam, v);
@@ -196,7 +196,7 @@ f32 angle_wrap_pi_b(f32 x) {
 // 002d4950 (was never written: gap function, C2 copy of the ctor at 0x2d49c0)
 namespace n002d4950 {
 void Ti__MGPlayer__MGPlayer_2(void*) asm("Ti__MGPlayer__MGPlayer_2");
-extern u8 D_003622c0[] asm("D_003622c0");
+extern u8 ti_mg_oarashi_player_vtable[] asm("ti_mg_oarashi_player_vtable");
 typedef struct V4_w3717 { f32 x, y, z, w; } V4_w3717;
 typedef struct O2d4_w3717 {
     void* vt;
@@ -218,7 +218,7 @@ void func_002d4950(O2d4_w3717* o) asm("func_002d4950");
 // scheduler keeps the original store order without any asm.
 void func_002d4950(O2d4_w3717* o) {
     Ti__MGPlayer__MGPlayer_2(o);
-    o->vt = D_003622c0;
+    o->vt = ti_mg_oarashi_player_vtable;
     o->bf0.i = 0;
     V4_w3717* q = &o->c00;
     f32 v = o->bf0.f;
@@ -239,7 +239,7 @@ void func_002d4950(O2d4_w3717* o) {
 // 002d49c0 (was src/anon/batch_w3717.cpp)
 namespace n002d49c0 {
 void Ti__MGPlayer__MGPlayer_2(void*) asm("Ti__MGPlayer__MGPlayer_2");
-extern u8 D_003622c0[] asm("D_003622c0");
+extern u8 ti_mg_oarashi_player_vtable[] asm("ti_mg_oarashi_player_vtable");
 typedef struct V4_w3717 { f32 x, y, z, w; } V4_w3717;
 typedef struct O2d4_w3717 {
     void* vt;
@@ -262,7 +262,7 @@ void Ti__MGOarashiPlayer__MGOarashiPlayer(O2d4_w3717* o) asm("Ti__MGOarashiPlaye
 // scheduler keeps the original store order without any asm.
 void Ti__MGOarashiPlayer__MGOarashiPlayer(O2d4_w3717* o) {
     Ti__MGPlayer__MGPlayer_2(o);
-    o->vt = D_003622c0;
+    o->vt = ti_mg_oarashi_player_vtable;
     o->bf0.i = 0;
     V4_w3717* q = &o->c00;
     f32 v = o->bf0.f;
@@ -311,7 +311,7 @@ void func_002d4a30(u8* p, Vec4* v) {
 namespace n002d4aa0 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 // 002c6610: moved to src/anon/unit_002c6420.cpp (linked unit)
-extern u32 D_00361f60 asm("D_00361f60");
+extern u32 ti_mini_game_current asm("ti_mini_game_current");
 void func_001780d8(u8*) asm("func_001780d8");
 void func_00198860(u8*, s32) asm("func_00198860");
 u8* Ti__MGOarashi__camera_matrix(u32) asm("Ti__MGOarashi__camera_matrix");
@@ -326,7 +326,7 @@ void Ti__MGOarashiPlayer___OVR_initialize(u8* p)
     func_001780d8(p);
     func_00198860(p, 6);
     V4 a, b;
-    asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&a), "r"(Ti__MGOarashi__camera_matrix(D_00361f60) + 48) : "$8", "memory");  // ptr_add160
+    asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&a), "r"(Ti__MGOarashi__camera_matrix(ti_mini_game_current) + 48) : "$8", "memory");  // ptr_add160
     *(u32*)&a.z = 0;
     func_0016ace0(p, &a);
     asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(((MGOPlayer*)p)->field_c20) : "memory");
@@ -386,7 +386,7 @@ struct W2d4b40Mtx {
     }
 } __attribute__((aligned(16)));
 struct O2d4b40 { u8 pad0[2884]; s32 f2884; u8 pad1[3092 - 2888]; void* h3092; void* h3096; void* f3100; u8 pad2[3128 - 3104]; void* f3128; s32 f3132; };
-extern void* D_00361f60 asm("D_00361f60");
+extern void* ti_mini_game_current asm("ti_mini_game_current");
 void Ti__MGPlayer___OVR_pre_exec(O2d4b40*) asm("Ti__MGPlayer___OVR_pre_exec");
 W2d4b40Vec* YS__OBJ__get_pos(O2d4b40*) asm("YS__OBJ__get_pos");
 W2d4b40Mtx* Ti__MGOarashi__pre_camera_matrix(void*) asm("Ti__MGOarashi__pre_camera_matrix");
@@ -410,7 +410,7 @@ void Ti__MGOarashiPlayer___OVR_pre_exec(O2d4b40* o) asm("Ti__MGOarashiPlayer___O
 void Ti__MGOarashiPlayer___OVR_pre_exec(O2d4b40* o)
 {
     Ti__MGPlayer___OVR_pre_exec(o);
-    void* g = D_00361f60;
+    void* g = ti_mini_game_current;
     if (!g) return;
     {
     W2d4b40Vec p(*YS__OBJ__get_pos(o));
@@ -586,7 +586,7 @@ static inline f32 Length(const V4* v) {
 }
 struct C5088 { u8 pad[16]; V4 v; u8 pad2[2840]; u8* o2872; u8 pad3[228]; V4 v3104; };
 // 00158708: moved to src/harata/libdk/scopecamera.cpp
-extern u8* D_00361f60 asm("D_00361f60");
+extern u8* ti_mini_game_current asm("ti_mini_game_current");
 s32 YS__OBJ__can_control(void) asm("YS__OBJ__can_control");
 // vtable_call_slot64_flags
 s32 oarashi_is_tornado_action(C5088*) asm("oarashi_is_tornado_action");
@@ -596,7 +596,7 @@ void Ti__MGOarashiPlayer___OVR_make_movement(C5088* p) asm("Ti__MGOarashiPlayer_
 void Ti__MGOarashiPlayer___OVR_make_movement(C5088* p) {
     Zero(&p->v);
     if (!YS__OBJ__can_control()) return;
-    u8* cfg = D_00361f60;
+    u8* cfg = ti_mini_game_current;
     V4 a = *(V4*)(p->o2872 + 48);
     a.z = 0.0f;
     a.w = Length(&a);
@@ -695,7 +695,7 @@ struct O2d5200 {
 };
 struct G2d5200 { u8 pad[320]; u8 f320; };
 struct Hit2d5200 { u8 pad[16]; O2d5200* other; u8 pad2[8]; s32 f28; };
-extern G2d5200* g2d5200_game asm("D_00361f60");
+extern G2d5200* g2d5200_game asm("ti_mini_game_current");
 extern V2d5200 g2d5200_zero asm("D_0034eef0");
 V2d5200 o2d5200_0016bda8(O2d5200*) asm("_Z23YS__OBJ__get_target_posjjjj");
 s32 obj_state_is_14(O2d5200*) asm("obj_state_is_14");
@@ -811,7 +811,7 @@ struct W1809R2d5 { u8 pad[16]; s16 h10; };
 
 // 0016c8f8: moved to src/anon/unit_0016c770.cpp
 
-extern s32 D_00361f60 asm("D_00361f60");
+extern s32 ti_mini_game_current asm("ti_mini_game_current");
 s32 func_001c0cd8(void*) asm("func_001c0cd8");
 W1809R2d5* YS__OBJ__search_collision(void*, s32, s32) asm("YS__OBJ__search_collision");
 void YS__OBJ__get_target_pos(W1809V2d5*, void*) asm("YS__OBJ__get_target_pos");
@@ -821,7 +821,7 @@ s32 Ti__MGOarashiPlayer__is_combine_ready(u8* a0) asm("Ti__MGOarashiPlayer__is_c
 // VU0 macro code: d = a - b, then the xyz length of d.
 s32 Ti__MGOarashiPlayer__is_combine_ready(u8* a0) {
     s32 r = 0;
-    if (D_00361f60 != 0) {
+    if (ti_mini_game_current != 0) {
         void* t = ((MGOPlayer*)a0)->field_c14;
         if (t != 0) {
             if (func_001c0cd8(t) != 0) goto no;
@@ -904,7 +904,7 @@ V5748* epos5748(void*) asm("_ZN3ryj6EFFECT3posEv");
 void ekill5748(void*) asm("_ZN3ryj6EFFECT4killEv");
 V5748 getpos5748(void*) asm("_Z23YS__OBJ__get_target_posjjjj");
 void tornado5748(Act5748*) asm("_ZN2Ti15MGOarashiPlayer20start_tornado_attackEv");
-extern Mg5748* D_00361f60 asm("D_00361f60");
+extern Mg5748* ti_mini_game_current asm("ti_mini_game_current");
 void Ti__MGOarashiPo__combine(void*) asm("Ti__MGOarashiPo__combine");
 void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void Ti__MGOarashiPiglet__game_end(s32) asm("Ti__MGOarashiPiglet__game_end");
@@ -912,7 +912,7 @@ void Ti__MGOarashiPiglet__game_end(s32) asm("Ti__MGOarashiPiglet__game_end");
 void Ti__MGOarashiPlayer___OVR_exec_command_player(Act5748* self, u16* msg) asm("Ti__MGOarashiPlayer___OVR_exec_command_player");
 void Ti__MGOarashiPlayer___OVR_exec_command_player(Act5748* self, u16* msg)
 {
-    Mg5748* g = D_00361f60;
+    Mg5748* g = ti_mini_game_current;
     if (g == 0) return;
     s32 c = *msg;
     if ((u16)c == 0x1f0) {
@@ -951,13 +951,13 @@ struct V {
         return len;
     }
 } __attribute__((aligned(16)));
-extern u8* D_00361f60 asm("D_00361f60");
+extern u8* ti_mini_game_current asm("ti_mini_game_current");
 u32 func_001c0cd8(u8*) asm("func_001c0cd8");
 u8* config(u8*) asm("_ZN2Ti9MGOarashi6configEv");
 bool func_002d5890(u8* o, const V& p) asm("func_002d5890");
 bool func_002d5890(u8* o, const V& p)
 {
-    u8* g = D_00361f60;
+    u8* g = ti_mini_game_current;
     if (!g) return 0;
     f32 r;
     u8* e = ((MGOPlayer*)o)->field_c14;
@@ -982,7 +982,7 @@ void Ti__MGOarashiPiglet__set_field3100(void* self, s32 v) { ((MGOPlayer*)self)-
 namespace n002d5958 {
 struct QV { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Info64 { u8 pad[48]; QV pos; };
-extern u32 D_00361f60 asm("D_00361f60");
+extern u32 ti_mini_game_current asm("ti_mini_game_current");
 void YS__OBJ__get_bone_matrix(u32, u32, Info64*) asm("YS__OBJ__get_bone_matrix");
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 s32 func_0016a060(u8*) asm("func_0016a060");
@@ -1005,7 +1005,7 @@ u8* func_002d5958(u32 id) asm("func_002d5958");
 u8* func_002d5958(u32 id) {
     u8* best = 0;
     f32 bestd = 0.0f;
-    u32 area = D_00361f60;
+    u32 area = ti_mini_game_current;
     Info64 info;
     QV pos;
     u8* a = 0;
@@ -1181,7 +1181,7 @@ u32 Ti__MGOarashiPlayer__is_attack_move_bit0(u32 a0) {
 namespace n002d5d10 {
 // 0x002c6158: definition moved into src/worldmap/cameramanager.cpp
 
-extern u32 D_00362428 asm("D_00362428");
+extern u32 ti_mg_oarashi_po_vtable asm("ti_mg_oarashi_po_vtable");
 void obj_init_field1416_bit800(void*, u32, u32, u32) asm("obj_init_field1416_bit800");
 // obj_init_field1416_bit800
 void Ti__IntervalVoice__IntervalVoice(void*) asm("Ti__IntervalVoice__IntervalVoice");
@@ -1189,7 +1189,7 @@ void Ti__IntervalVoice__IntervalVoice(void*) asm("Ti__IntervalVoice__IntervalVoi
 void Ti__MGOarashiPo__ctor(u8* p, u32 a, u32 b) asm("Ti__MGOarashiPo__ctor");
 void Ti__MGOarashiPo__ctor(u8* p, u32 a, u32 b) {
     obj_init_field1416_bit800(p, a, 1, b);  // obj_init_field1416_bit800
-    *(void**)p = &D_00362428;
+    *(void**)p = &ti_mg_oarashi_po_vtable;
     Ti__IntervalVoice__IntervalVoice(((MGOPo*)p)->voice);
 }
 }  // namespace n002d5d10
@@ -1198,7 +1198,7 @@ void Ti__MGOarashiPo__ctor(u8* p, u32 a, u32 b) {
 namespace n002d5d50 {
 // 0x002d1840: definition moved into src/anon/unit_002cf260.cpp
 
-extern u32 D_00362428 asm("D_00362428");
+extern u32 ti_mg_oarashi_po_vtable asm("ti_mg_oarashi_po_vtable");
 void obj_init_field1416_bit800(void*, u32, u32, u32) asm("obj_init_field1416_bit800");
 // obj_init_field1416_bit800
 void Ti__IntervalVoice__IntervalVoice(void*) asm("Ti__IntervalVoice__IntervalVoice");
@@ -1206,14 +1206,14 @@ void Ti__IntervalVoice__IntervalVoice(void*) asm("Ti__IntervalVoice__IntervalVoi
 void Ti__MGOarashiPo__ctor_2(u8* p, u32 a, u32 b) asm("Ti__MGOarashiPo__ctor_2");
 void Ti__MGOarashiPo__ctor_2(u8* p, u32 a, u32 b) {
     obj_init_field1416_bit800(p, a, 1, b);  // obj_init_field1416_bit800
-    *(void**)p = &D_00362428;
+    *(void**)p = &ti_mg_oarashi_po_vtable;
     Ti__IntervalVoice__IntervalVoice(((MGOPo*)p)->voice);
 }
 }  // namespace n002d5d50
 
 // 002d5d90 (was never written: gap function)
 namespace n002d5d90 {
-extern u8 D_00362428[] asm("D_00362428");
+extern u8 ti_mg_oarashi_po_vtable[] asm("ti_mg_oarashi_po_vtable");
 void to_2e7458(u8*) asm("to_2e7458");
 void Ti__MGObj__dtor_2(u8*) asm("Ti__MGObj__dtor_2");
 struct NoTail { ~NoTail() {} };
@@ -1221,7 +1221,7 @@ void func_002d5d90(u8* o) asm("func_002d5d90");
 void func_002d5d90(u8* o)
 {
     NoTail nt;
-    *(u8**)o = D_00362428;
+    *(u8**)o = ti_mg_oarashi_po_vtable;
     to_2e7458(((MGOPo*)o)->voice);
     Ti__MGObj__dtor_2(o);
 }
@@ -1231,11 +1231,11 @@ void func_002d5d90(u8* o)
 namespace n002d5dd0 {
 u8 Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
 u8 to_2e7458(void*) asm("to_2e7458");
-extern u8 D_00362428[] asm("D_00362428");
+extern u8 ti_mg_oarashi_po_vtable[] asm("ti_mg_oarashi_po_vtable");
 /*TARGET 002d5dd0*/
 u32 Ti__MGOarashiPo__dtor(u8* p) asm("Ti__MGOarashiPo__dtor");
 u32 Ti__MGOarashiPo__dtor(u8* p) {
-    *(void**)p = D_00362428;
+    *(void**)p = ti_mg_oarashi_po_vtable;
     to_2e7458(((MGOPo*)p)->voice);  // to_2e7458
     return Ti__MGObj__dtor_2(p);
 }
@@ -1243,7 +1243,7 @@ u32 Ti__MGOarashiPo__dtor(u8* p) {
 
 // 002d5e10 (was src/anon/batch_w32.cpp)
 namespace n002d5e10 {
-extern u8 D_00362428[] asm("D_00362428");
+extern u8 ti_mg_oarashi_po_vtable[] asm("ti_mg_oarashi_po_vtable");
 void to_2e7458(void*) asm("to_2e7458");
 // to_2e7458
 void Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
@@ -1255,7 +1255,7 @@ void Ti__MGOarashiPo__dtor_delete(void** p) asm("Ti__MGOarashiPo__dtor_delete");
 // 0x002bc398: definition moved into src/anon/unit_002bb8b0.cpp
 
 void Ti__MGOarashiPo__dtor_delete(void** p) {
-    p[0] = D_00362428;
+    p[0] = ti_mg_oarashi_po_vtable;
     to_2e7458(((MGOPo*)p)->voice);  // to_2e7458
     Ti__MGObj__dtor_2(p);
     func_00105110(p);
@@ -1276,7 +1276,7 @@ void Ti__IntervalVoice__start(void*, void*, s32, void*, f32, f32) asm("Ti__Inter
 extern u8 D_00362380[] asm("D_00362380");
 extern u8 D_00362388[] asm("D_00362388");
 union PtrWord { void* p; u32 w; };
-extern PtrWord D_00361f60 asm("D_00361f60");
+extern PtrWord ti_mini_game_current asm("ti_mini_game_current");
 /*TARGET 002d5e50*/
 void Ti__MGOarashiPo___OVR_initialize(u8* self) asm("Ti__MGOarashiPo___OVR_initialize");
 void Ti__MGOarashiPo___OVR_initialize(u8* self)
@@ -1291,7 +1291,7 @@ void Ti__MGOarashiPo___OVR_initialize(u8* self)
     s->field_b30 = 0;
     *(u32*)&s->field_b34 = 0;
     u8* x = s->voice;
-    void* q = D_00361f60.p;
+    void* q = ti_mini_game_current.p;
     if (q) {
         MGOConfig* a = (MGOConfig*)func_002d1878(q);
         MGOConfig* b = (MGOConfig*)func_002d1878(q);
@@ -1331,7 +1331,7 @@ struct QM1337 {
 // 0x002d0718: definition moved into src/anon/unit_002cf260.cpp
 
 
-extern u8* D_00361f60 asm("D_00361f60");
+extern u8* ti_mini_game_current asm("ti_mini_game_current");
 void BtlObj_pre_exec(void*) asm("_ZN2YS6BTLOBJ13_OVR_pre_execEv");
 s32 Obj_is_attach(void*) asm("_ZN2YS3OBJ9is_attachEv");
 void Obj_set_pos(void*, const QV1337*) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
@@ -1344,7 +1344,7 @@ void Ti__MGOarashiPo___OVR_pre_exec(u8* self) asm("Ti__MGOarashiPo___OVR_pre_exe
 void Ti__MGOarashiPo___OVR_pre_exec(u8* self) {
     u8* other;
     BtlObj_pre_exec(self);
-    other = D_00361f60;
+    other = ti_mini_game_current;
     if (other == 0) return;
     if (Obj_is_attach(self) == 0) {
         QV1337 pos(*YS__OBJ__get_pos(self));
@@ -1366,7 +1366,7 @@ void Ti__MGOarashiPo___OVR_pre_exec(u8* self) {
 
 // 002d60e8 (was src/anon/batch_w79.cpp)
 namespace n002d60e8 {
-extern void* D_00361f60 asm("D_00361f60");
+extern void* ti_mini_game_current asm("ti_mini_game_current");
 u8* func_002d1878(void*) asm("func_002d1878");
 /*TARGET 002d60e8*/
 // 0x002c5c50: definition moved into src/anon/unit_002c53c8.cpp
@@ -1377,7 +1377,7 @@ f32 Ti__MGOarashiPo__get_separate_speed(u8* p) asm("Ti__MGOarashiPo__get_separat
 
 // Interpolates between two keys by the current time.
 f32 Ti__MGOarashiPo__get_separate_speed(u8* p) {
-    void* o = D_00361f60;
+    void* o = ti_mini_game_current;
     MGOConfig* a = (MGOConfig*)func_002d1878(o);
     MGOConfig* b = (MGOConfig*)func_002d1878(o);
     MGOConfig* c = (MGOConfig*)func_002d1878(o);
@@ -1413,7 +1413,7 @@ struct V {
         return len;
     }
 } __attribute__((aligned(16)));
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__OBJ___OVR_exec(u8*) asm("YS__OBJ___OVR_exec");
 u32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__OBJ__set_xyzrot(u8*, V*) asm("YS__OBJ__set_xyzrot");
@@ -1437,7 +1437,7 @@ void func_002d61c0(u8* o)
         *d = *(V*)s->field_b20;
         d->normalize();
         s->field_10[3] = Ti__MGOarashiPo__get_separate_speed(o);
-        s->field_b34 += D_00349e10;
+        s->field_b34 += dk_vsync_func_frame_time;
     }
 }
 }  // namespace n002d61c0

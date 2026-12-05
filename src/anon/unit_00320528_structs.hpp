@@ -36,7 +36,7 @@ struct Mission38_320 {
 CHECK_OFS_320(Mission38_320, field_30, 0x30);
 CHECK_SIZE_320(Mission38_320, 0x38);
 
-// 0x34-byte element (final vtable D_00352560) with a word at +0x30.
+// 0x34-byte element (final vtable ys_mission_gauge_vtable) with a word at +0x30.
 struct Mission34_320 {
     Mission2D320 base;
     u8 pad_0x2c[4];

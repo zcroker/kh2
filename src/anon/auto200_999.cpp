@@ -49,48 +49,48 @@ extern u8 D_01c60d50;
 extern u32 D_01d49320;
 extern u8 D_0032da20;
 extern u32 D_0032b91c;
-extern u8 D_0032df30;
+extern u8 saveflag_bits;
 extern u8 D_0032fae4;
 extern u8 D_0032fb68;
 extern u8 D_00340ed0;
-extern u32 D_00347f80;
+extern u32 dk_obj2d_heap;
 extern u8 D_00347d18;
 extern u32 D_00347e08;
-extern u8 D_00347940;
+extern u8 kn_model_vtable;
 extern u8 D_003486f0;
-extern u8 D_00347e60;
-extern u8 D_00347f98;
-extern u32 D_0034dca0;
+extern u8 dk_sprite_vtable;
+extern u8 dk_obj2d_vtable;
+extern u32 ys_cache_buff_list;
 extern u32 D_00352bd0;
 extern u32 D_0034e8b8;
 extern u32 D_0034ee08;
-extern u32 D_0035037c;
+extern u32 ys_event_current;
 extern u32 D_003503e0;
 extern u8 D_00350000;
-extern u32 D_00350e48;
-extern u32 D_00350e60;
+extern u32 ys_voice_ee_vtable;
+extern u32 ys_voice_iop_vtable;
 extern u8 D_00351100;
 extern u32 D_00351d98;
-extern u32 D_003528f8;
-extern u32 D_0035f490;
-extern u32 D_0035f01c;
-extern u32 D_0035f04c;
+extern u32 sys_ptya;
+extern u32 tz_help_gra_vtable;
+extern u32 camp_menu_list_sel;
+extern u32 camp_menu_scroll_bar;
 extern u32 D_0035de5c;
 extern u8 D_0035de54;
 extern s32 D_0035de2c;
 extern u16 D_0035ef70;
 extern u32 D_0035f23c;
 extern u32 D_0035f240;
-extern u32 D_0035f30c;
+extern u32 menu_base_phase;
 extern u32 D_0035f310;
-extern u32 D_0035ec94;
+extern u32 m_card_info;
 extern s16 D_0035ecc8;
 extern u32 D_0035f578;
-extern u8 D_0035ef78;
+extern u8 cm_top_cur_pos;
 extern u8 D_00360000;
 extern u8 D_003616f8;
-extern u8 D_00361fc8;
-extern u8 D_00362060;
+extern u8 ti_mg_obj_vtable;
+extern u8 ti_mg_player_vtable;
 extern u8 D_003637e0;
 extern f32 D_0036c1a0;
 extern f32 D_0036c554;
@@ -104,13 +104,13 @@ extern u8 D_004f36a8;
 extern u8 D_004f3700;
 extern u32 D_004f6290;
 
-static inline u32 addr_D_00347e60() { return (u32)&D_00347e60; }
-static inline u32 addr_D_00347f98() { return (u32)&D_00347f98; }
+static inline u32 addr_D_00347e60() { return (u32)&dk_sprite_vtable; }
+static inline u32 addr_D_00347f98() { return (u32)&dk_obj2d_vtable; }
 static inline u32 addr_D_0034e8b8() { return (u32)&D_0034e8b8; }
 static inline u32 addr_D_0034ee08() { return (u32)&D_0034ee08; }
 static inline u32 addr_D_003503e0() { return (u32)&D_003503e0; }
-static inline u32 addr_D_00350e48() { return (u32)&D_00350e48; }
-static inline u32 addr_D_00350e60() { return (u32)&D_00350e60; }
+static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
+static inline u32 addr_D_00350e60() { return (u32)&ys_voice_iop_vtable; }
 
 // 00135e10: moved to src/naka/libkn/effect_observer.cpp
 

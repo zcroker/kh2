@@ -6,9 +6,9 @@ u32 func_001391c8(u32, u32, u32, u32);
 u32 musical_update_max_combo(u32, u32, u32, u32);
 u32 sa__EVENT__event_end_sub(u32, u32, u32, u32);
 
-extern u8 D_00350c30;
+extern u8 ys_window_obj2d_vtable;
 extern u8 D_00360000;
-extern u8 D_00361da8;
+extern u8 worldmap_camera_vtable;
 
 // 001ac7c8: moved to src/anon/unit_001abb28.cpp
 

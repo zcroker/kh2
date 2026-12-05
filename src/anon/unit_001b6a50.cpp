@@ -44,12 +44,12 @@ namespace n001b6ab8 {
 u8* YS__SAVERAM_BATTLE__get_formram(void*, u32) asm("YS__SAVERAM_BATTLE__get_formram");
 void func_001a1cc0(u32, u32, u8) asm("func_001a1cc0");
 void YS__SHEET__Free(u32) asm("YS__SHEET__Free");
-extern u8 D_0032e020 asm("D_0032e020");
+extern u8 saveram_battle asm("saveram_battle");
 /*TARGET 001b6ab8*/
 void YS__CHANGEFORM__dtor(u32* p) asm("YS__CHANGEFORM__dtor");
 void YS__CHANGEFORM__dtor(u32* p) {
     if (p[5]) {
-        u8* e = YS__SAVERAM_BATTLE__get_formram(&D_0032e020, p[1]);
+        u8* e = YS__SAVERAM_BATTLE__get_formram(&saveram_battle, p[1]);
         func_001a1cc0(p[5], p[1], e[2]);
         YS__SHEET__Free(p[5]);
         p[5] = 0;
@@ -72,7 +72,7 @@ void func_001b6298(void*, void*, s32, s32) asm("func_001b6298");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
 void YS__SACRIFICE__StartForm(s32) asm("YS__SACRIFICE__StartForm");
 extern u8 D_0032f054 asm("D_0032f054");
-extern u8 D_0032bb30[] asm("D_0032bb30");
+extern u8 save_data[] asm("save_data");
 /*TARGET 001b6b10*/
 void YS__CHANGEFORM__Start(u8* self, s32 id) asm("YS__CHANGEFORM__Start");
 void YS__CHANGEFORM__Start(u8* self, s32 id)
@@ -90,7 +90,7 @@ void YS__CHANGEFORM__Start(u8* self, s32 id)
         o[28] = 1;
     }
     YS_PARTY(self)->flags_108 |= 0x100;
-    D_0032bb30[13604] = id;
+    save_data[13604] = id;
 }
 }  // namespace n001b6b10
 
@@ -349,7 +349,7 @@ u32 YS__ACTION_FLYJUMP__land(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001b6fa0 (was src/anon/tiny.cpp)
 namespace n001b6fa0 {
-extern u32 D_01d48cb4 asm("D_01d48cb4");
+extern u32 sys_lvup asm("sys_lvup");
 /*TARGET 001b6fa0*/
 // 0x001afae0: definition moved into src/anon/unit_001ada38.cpp
 
@@ -361,7 +361,7 @@ void sys_table_set_lvup(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_l
 // 001b13f0: moved to src/yasui/libys/databuff.cpp
 
 void sys_table_set_lvup(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d48cb4 = (u32)a0;
+    sys_lvup = (u32)a0;
 }
 }  // namespace n001b6fa0
 
@@ -370,16 +370,16 @@ namespace n001b6fb0 {
 struct W1531_Tab { s32 x; s32 count; s32 tab[1]; };
 // 0016d110: moved to src/anon/unit_0016c770.cpp
 
-extern W1531_Tab* D_01d48cb4 asm("D_01d48cb4");
+extern W1531_Tab* sys_lvup asm("sys_lvup");
 s32 func_001b7818(void*) asm("func_001b7818");
 /*TARGET 001b6fb0*/
 u8* YS__LEVELUP__Get(void* self, s32 a) asm("YS__LEVELUP__Get");
 u8* YS__LEVELUP__Get(void* self, s32 a) {
     s32 n = func_001b7818(self);
     if (n == 0) n = 1;
-    W1531_Tab* d = D_01d48cb4;
+    W1531_Tab* d = sys_lvup;
     if (n >= d->count || d->tab[n] == 0) n = 1;
-    W1531_Tab* e = D_01d48cb4;
+    W1531_Tab* e = sys_lvup;
     s32* v = (s32*)e + e->tab[n];
     s32 m = *v;
     if (m < a) a = m;
@@ -399,7 +399,7 @@ u32 YS__LEVELUP__CanAddExp() {
 
     u32 s2 = 0;
     u32 s1 = func_001a8b68(0);
-    u32 s0 = D_0034e948;
+    u32 s0 = ys_player;
     if (YS__OBJ__is_exist(s0) != 0) {
         if (func_0016a070(s0) == s1) {
             u32 v0 = func_00177860(s0);
@@ -418,9 +418,9 @@ namespace n001b70d0 {
 // 0x001b9db0: definition moved into src/anon/unit_001b9880.cpp
 
 struct W93Gold { u8 pad[14048]; s32 munny; };
-extern W93Gold D_0032bb30 asm("D_0032bb30");
-extern u8 D_0032bae0 asm("D_0032bae0");
-extern u8 D_0032e020[] asm("D_0032e020");
+extern W93Gold save_data asm("save_data");
+extern u8 area_current asm("area_current");
+extern u8 saveram_battle[] asm("saveram_battle");
 s32 func_001a8b68(s32) asm("func_001a8b68");
 u32 YS__SAVERAM_BATTLE__get_partram(void*, s32) asm("YS__SAVERAM_BATTLE__get_partram");
 u32 YS__PARTY__GetByPart(s32) asm("YS__PARTY__GetByPart");
@@ -432,18 +432,18 @@ void YS__LEVELUP__AddExp(s32 add) asm("YS__LEVELUP__AddExp");
 // Adds munny (capped at 9,999,999) and refreshes the thirteen status panels.
 void YS__LEVELUP__AddExp(s32 add)
 {
-    s32 v = D_0032bb30.munny + add;
-    D_0032bb30.munny = v > 9999999 ? 9999999 : v;
+    s32 v = save_data.munny + add;
+    save_data.munny = v > 9999999 ? 9999999 : v;
     for (s32 i = 1; i < 14; i++) {
         s32 id = i;
         switch (i) {
         case 1: id = func_001a8b68(0); break;
-        case 6: if (D_0032bae0 == 8) id = func_001a8b68(3); break;
+        case 6: if (area_current == 8) id = func_001a8b68(3); break;
         }
-        u32 x = YS__SAVERAM_BATTLE__get_partram(D_0032e020, id);
+        u32 x = YS__SAVERAM_BATTLE__get_partram(saveram_battle, id);
         YS__LEVELUP__Check(id, x, YS__PARTY__GetByPart(id));
     }
-    YS__PARTRAM__get_next_exp(YS__SAVERAM_BATTLE__get_partram(D_0032e020, 1), 1);
+    YS__PARTRAM__get_next_exp(YS__SAVERAM_BATTLE__get_partram(saveram_battle, 1), 1);
 }
 }  // namespace n001b70d0
 
@@ -453,7 +453,7 @@ namespace n001b71e8 {
 struct U2_Lvl { s32 need; };
 struct U2_Grow { u8 pad[14]; u8 f14; u8 lv; };
 struct U2_GrowOwn { u8 pad[1164]; u32 f1164; };
-extern s32 D_0032bb30[] asm("D_0032bb30");
+extern s32 save_data[] asm("save_data");
 // test_bit_addressable
 U2_Lvl* YS__LEVELUP__Get(void*, u32) asm("YS__LEVELUP__Get");
 void YS__LEVELUP__exec(U2_Lvl*, void*, u32, u32) asm("YS__LEVELUP__exec");
@@ -467,7 +467,7 @@ void YS__LEVELUP__Check(void* o, U2_Grow* g, U2_GrowOwn* own) {
     s32 first = 1;
     for (;;) {
         if (g->lv >= 99) return;
-        if (D_0032bb30[3512] < YS__LEVELUP__Get(o, g->lv)->need) return;
+        if (save_data[3512] < YS__LEVELUP__Get(o, g->lv)->need) return;
         g->lv++;
         YS__LEVELUP__exec(YS__LEVELUP__Get(o, g->lv), o, g->lv, g->f14);
         if (own) {

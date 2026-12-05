@@ -17,12 +17,12 @@
 
 // 00236180 (was gap)
 namespace n00236180 {
-extern u8 D_0035ead8 asm("D_0035ead8");
+extern u8 yi_image_vtable asm("yi_image_vtable");
 // YI::IMAGE::IMAGE (C2 copy)
 void func_00236180(u32 a0) asm("func_00236180");
 void func_00236180(u32 a0) {
     u32 r4 = a0, r15;
-    r15 = (u32)&D_0035ead8;
+    r15 = (u32)&yi_image_vtable;
     ((YiImageRaw*)r4)->gray_done = 0;
     ((YiImageRaw*)r4)->tex_data = 0u;
     ((volatile YiImageRaw*)r4)->vtbl = r15;
@@ -33,12 +33,12 @@ void func_00236180(u32 a0) {
 
 // 002361a0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n002361a0 {
-extern u8 D_0035ead8 asm("D_0035ead8");
+extern u8 yi_image_vtable asm("yi_image_vtable");
 /*TARGET 002361a0*/
 void func_002361a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002361a0jjjjjjjj");
 void func_002361a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r15;
-    r15 = (u32)&D_0035ead8;
+    r15 = (u32)&yi_image_vtable;
     ((YiImageRaw*)r4)->gray_done = 0;
     ((YiImageRaw*)r4)->tex_data = 0u;
     ((YiImageRaw*)r4)->clut_data = 0u;
@@ -49,17 +49,17 @@ void func_002361a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // 002361c0 (was gap)
 namespace n002361c0 {
-extern u32 D_0035ead8 asm("D_0035ead8");
+extern u32 yi_image_vtable asm("yi_image_vtable");
 // YI::IMAGE::~IMAGE (D2 copy)
 void func_002361c0(u32 a0) asm("func_002361c0");
 void func_002361c0(u32 a0) {
-    ((YiImageRaw*)a0)->vtbl = (u32)&D_0035ead8;
+    ((YiImageRaw*)a0)->vtbl = (u32)&yi_image_vtable;
 }
 }  // namespace n002361c0
 
 // 002361d0 (was src/anon/tiny.cpp)
 namespace n002361d0 {
-extern u32 D_0035ead8 asm("D_0035ead8");
+extern u32 yi_image_vtable asm("yi_image_vtable");
 // 0022ab80: moved to src/sasa/musical_input.cpp (linked unit)
 
 void func_002361d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YI5IMAGED1Ev");
@@ -71,19 +71,19 @@ void func_002361d0(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    ((YiImageRaw*)a0)->vtbl = (u32)&D_0035ead8;
+    ((YiImageRaw*)a0)->vtbl = (u32)&yi_image_vtable;
 }
 }  // namespace n002361d0
 
 // 002361e0 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n002361e0 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
-extern u8 D_0035ead8 asm("D_0035ead8");
+extern u8 yi_image_vtable asm("yi_image_vtable");
 /*TARGET 002361e0*/
 u32 YI__IMAGE__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22YI__IMAGE__dtor_deletejjjjjjjj");
 u32 YI__IMAGE__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_0035ead8;
+    r15 = (u32)&yi_image_vtable;
     ((YiImageRaw*)r4)->vtbl = r15;
     return ((u32(*)())func_00106420)();
 }
@@ -462,11 +462,11 @@ void YI__IMAGE__ClutGray(u8* p, f32 x) {
 
 // 00236978 (was gap)
 namespace n00236978 {
-extern u8 D_0035eac8 asm("D_0035eac8");
+extern u8 yi_image_freeze_vtable asm("yi_image_freeze_vtable");
 void func_00236978(u32 a0) asm("func_00236978");
 void func_00236978(u32 a0) {
     u32 r4 = a0, r15;
-    r15 = (u32)&D_0035eac8;
+    r15 = (u32)&yi_image_freeze_vtable;
     ((YiImageFreezeRaw*)r4)->images = 0u;
     ((YiImageFreezeRaw*)r4)->field_4 = 0u;
     ((volatile YiImageFreezeRaw*)r4)->vtbl = r15;
@@ -478,12 +478,12 @@ void func_00236978(u32 a0) {
 
 // 002369a0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n002369a0 {
-extern u8 D_0035eac8 asm("D_0035eac8");
+extern u8 yi_image_freeze_vtable asm("yi_image_freeze_vtable");
 /*TARGET 002369a0*/
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z30YI__IMAGE_FREEZE__IMAGE_FREEZEjjjjjjjj");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // obj_ctor_36eac8
     u32 r4 = a0, r15;
-    r15 = (u32)&D_0035eac8;
+    r15 = (u32)&yi_image_freeze_vtable;
     ((YiImageFreezeRaw*)r4)->images = 0u;
     ((YiImageFreezeRaw*)r4)->field_4 = 0u;
     ((YiImageFreezeRaw*)r4)->field_8 = 0u;
@@ -496,7 +496,7 @@ void YI__IMAGE_FREEZE__IMAGE_FREEZE(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 
 // 002369c8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002369c8 {
 u32 func_00236c38(u32, u32, u32, u32) asm("_Z13func_00236c38jjjj");
-extern u8 D_0035eac8 asm("D_0035eac8");
+extern u8 yi_image_freeze_vtable asm("yi_image_freeze_vtable");
 /*TARGET 002369c8*/
 // 0x00232328: definition moved into src/anon/unit_00231500.cpp
 
@@ -505,7 +505,7 @@ u32 YI__IMAGE_FREEZE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YI__IMA
 
 u32 YI__IMAGE_FREEZE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_0035eac8;
+    r15 = (u32)&yi_image_freeze_vtable;
     ((YiImageFreezeRaw*)r4)->vtbl = r15;
     u32 (*fp_call4_00236c38)(u32, u32, u32, u32) = func_00236c38;
     r2 = fp_call4_00236c38(r4, r5, r6, r7);
@@ -516,12 +516,12 @@ u32 YI__IMAGE_FREEZE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002369f0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002369f0 {
 u32 func_00236c38(u32, u32, u32, u32) asm("_Z13func_00236c38jjjj");
-extern u8 D_0035eac8 asm("D_0035eac8");
+extern u8 yi_image_freeze_vtable asm("yi_image_freeze_vtable");
 /*TARGET 002369f0*/
 u32 YI__IMAGE_FREEZE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YI__IMAGE_FREEZE__dtorjjjj");
 u32 YI__IMAGE_FREEZE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eac8_then_call
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_0035eac8;
+    r15 = (u32)&yi_image_freeze_vtable;
     ((YiImageFreezeRaw*)r4)->vtbl = r15;
     u32 (*fp_call4_00236c38)(u32, u32, u32, u32) = func_00236c38;
     r2 = fp_call4_00236c38(r4, r5, r6, r7);
@@ -533,11 +533,11 @@ u32 YI__IMAGE_FREEZE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eac8
 namespace n00236a18 {
 void func_00236c38(void*) asm("func_00236c38");
 void func_00106420(void*) asm("func_00106420");
-extern void* D_0035eac8[] asm("D_0035eac8");
+extern void* yi_image_freeze_vtable[] asm("yi_image_freeze_vtable");
 /*TARGET 00236a18*/
 void YI__IMAGE_FREEZE__dtor_delete(void** p) asm("YI__IMAGE_FREEZE__dtor_delete");
 void YI__IMAGE_FREEZE__dtor_delete(void** p) {
-    *p = D_0035eac8;
+    *p = yi_image_freeze_vtable;
     func_00236c38(p);
     func_00106420(p);
 }

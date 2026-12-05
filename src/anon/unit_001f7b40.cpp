@@ -27,11 +27,11 @@ typedef struct { u8 pad0[12]; s32* off; } Ctx1f7b40;
 typedef struct { u8 pad0[16]; u8* sets; } Res1f7b40;
 typedef struct { u8 pad0[168]; u64 flags; } Cur1f7b40;
 typedef struct { u8 pad0[144]; s32 p144; } Ovr1f7b40;
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern Cur1f7b40* D_01d9e6e0 asm("D_01d9e6e0");
-extern Res1f7b40* D_01d9e6e4 asm("D_01d9e6e4");
-extern Ovr1f7b40* D_01d9e6e8 asm("D_01d9e6e8");
-extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
+extern s32 ppp_stop asm("ppp_stop");
+extern Cur1f7b40* ppp_part_mng asm("ppp_part_mng");
+extern Res1f7b40* ppp_data_header asm("ppp_data_header");
+extern Ovr1f7b40* ppp_cur_pobj asm("ppp_cur_pobj");
+extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern s32 D_01d9eaa8 asm("D_01d9eaa8");
 extern f32 D_00354be0[] asm("D_00354be0");
@@ -48,7 +48,7 @@ void pppKeMdlDttDraw(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c)
   u8 *col;
   Req1f7b40 r;
   V1f7b40 v;
-  if ((D_01d9ea9c == 0) && ((D_01d9e6e0->flags & 0xff0000ff00ULL) == 0))
+  if ((ppp_stop == 0) && ((ppp_part_mng->flags & 0xff0000ff00ULL) == 0))
   {
     f32 ax = pos[2];
     f32 vx = pos[1] + ax;
@@ -79,15 +79,15 @@ void pppKeMdlDttDraw(u8 *base, Ent1f7b40 *e, Ctx1f7b40 *c)
   v.z = col[10];
   v.w = col[11];
   sceVu0ScaleVector(&v, &v, 0.00392156839f);
-  r.p16 = D_01d9e8c0;
+  r.p16 = ppp_proj_matrix;
   r.p20 = p2;
   r.w24 = D_01d9eaa4;
   r.p48 = &v;
   r.p52 = &v;
-  r.w28 = *((s32 *) ((D_01d9e6e4->sets + (e->set * 36)) + 28));
+  r.w28 = *((s32 *) ((ppp_data_header->sets + (e->set * 36)) + 28));
   *((f32 *) (&r.w32)) = pos[0] * D_00354be0[0];
   r.w36 = e->b21;
-  r.w68 = D_01d9e6e8->p144;
+  r.w68 = ppp_cur_pobj->p144;
   if ((e->b20 >= 4) && ((*((s32 **) (pos + 2))) != 0))
   {
     r.w64 = 1;
@@ -551,10 +551,10 @@ struct G0 { u8 p[168]; u64 f168; };
 struct G8 { u8 p[64]; V16 f64; };
 union U4 { T1* t; u8 c; };
 struct G4b { u8 p[20]; U4* f20; };
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern G0* D_01d9e6e0 asm("D_01d9e6e0");
-extern G4b* D_01d9e6e4 asm("D_01d9e6e4");
-extern G8* D_01d9e6e8 asm("D_01d9e6e8");
+extern s32 ppp_stop asm("ppp_stop");
+extern G0* ppp_part_mng asm("ppp_part_mng");
+extern G4b* ppp_data_header asm("ppp_data_header");
+extern G8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern V16 D_01d9e6f0 asm("D_01d9e6f0");
 void sceVu0ApplyMatrix(V16*, V16*, V16*) asm("sceVu0ApplyMatrix");
 void sceVu0CopyVector(V16*, V16*) asm("sceVu0CopyVector");
@@ -573,24 +573,24 @@ void pppKeShpTail(A0* a, A1* b, A2* c)
     s32 i;
     V16* p;
     u8 cur;
-    if (D_01d9ea9c != 0) return;
-    if (D_01d9e6e0->f168 & 0xff0000ff00LL) return;
+    if (ppp_stop != 0) return;
+    if (ppp_part_mng->f168 & 0xff0000ff00LL) return;
     e = (E2*)((u8*)a + *c->fc + 160);
     if (a->fc == 0 && a->f157 == 0) {
-        if (b->f30 != 0) { sceVu0ApplyMatrix(&tmp, &D_01d9e6f0, &D_01d9e6e8->f64); tmp.w = 1.0f; }
-        else { sceVu0CopyVector(&tmp, &D_01d9e6e8->f64); tmp.w = 1.0f; }
+        if (b->f30 != 0) { sceVu0ApplyMatrix(&tmp, &D_01d9e6f0, &ppp_cur_pobj->f64); tmp.w = 1.0f; }
+        else { sceVu0CopyVector(&tmp, &ppp_cur_pobj->f64); tmp.w = 1.0f; }
         for (i = e->n, p = e->arr; i > 0; i--, p++) sceVu0CopyVector(p, &tmp);  // memcpy16
     }
     if (e->cur == 0) e->cur = e->n;
     e->cur--;
     if (b->f30 != 0) {
-        sceVu0ApplyMatrix(&e->arr[e->cur], &D_01d9e6f0, &D_01d9e6e8->f64);
+        sceVu0ApplyMatrix(&e->arr[e->cur], &D_01d9e6f0, &ppp_cur_pobj->f64);
         e->arr[e->cur].w = 1.0f;
     } else {
-        KeVu0CopyVecXYZ(&e->arr[e->cur], &D_01d9e6e8->f64);  // vec3_copy
+        KeVu0CopyVecXYZ(&e->arr[e->cur], &ppp_cur_pobj->f64);  // vec3_copy
     }
     {
-        T1* t = *(T1**)((u8*)D_01d9e6e4->f20 + (b->f4 << 3));
+        T1* t = *(T1**)((u8*)ppp_data_header->f20 + (b->f4 << 3));
         K8* k = &t->k[e->f4];
         e->f2 += b->f8;
         if (e->f2 < (s16)k->f2) return;

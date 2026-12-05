@@ -128,7 +128,7 @@ namespace v5 {
 typedef void (*VFn)(void*);
 void stream_init_fields(u8*, u32, u32, u32) asm("stream_init_fields");  // stream_init_fields
 void func_001da558(u8*, void*, u32, u32) asm("func_001da558");
-extern u8 D_0034dbf8 asm("D_0034dbf8");
+extern u8 bd_trap_tables asm("bd_trap_tables");
 void YS__VM__dtor(u8*) asm("YS__VM__dtor");
 void func_0016c7d8(u8*) asm("func_0016c7d8");
 typedef void (*VFn2)(void*, u32);
@@ -142,7 +142,7 @@ void YS__VM__dtor_b(u8* o)
     YsVm* vm = (YsVm*)o;
     if (vm->field_24) {
         stream_init_fields(o, vm->field_24, 0, 0);  // stream_init_fields
-        func_001da558(o, &D_0034dbf8, 0, 0);
+        func_001da558(o, &bd_trap_tables, 0, 0);
     }
     u8* n = (u8*)vm->kids_head;
     while (n) {
@@ -163,7 +163,7 @@ struct VObj { void** vt; };
 typedef void (*RelFn)(VObj*, u32);
 struct Node { u8 pad[20]; u32 h20; u32 h24; u8 pad28[8]; u32 f36; Node* next; Node* child; u8 pad48[4]; u32 f52; };
 extern VObj* D_004f6288 asm("D_004f6288");
-extern u8 D_0034dbf8 asm("D_0034dbf8");
+extern u8 bd_trap_tables asm("bd_trap_tables");
 void stream_init_fields(Node*, u32, s32, s32) asm("stream_init_fields");  // stream_init_fields
 void func_001da558(Node*, void*, s32, s32) asm("func_001da558");
 void func_0016c7d8(Node*) asm("func_0016c7d8");
@@ -182,7 +182,7 @@ void YS__VM__dtor(Node* p)
 {
     if (p->f36) {
         stream_init_fields(p, p->f36, 0, 0);  // stream_init_fields
-        func_001da558(p, &D_0034dbf8, 0, 0);
+        func_001da558(p, &bd_trap_tables, 0, 0);
     }
     Node* c = p->child;
     while (c) {
@@ -312,7 +312,7 @@ struct W268VmList { W268Vm* head; W268Vm* tail; };
 struct W268Vm { u8 pad[0x1c]; u32 flags; u8 p20[8]; W268Vm* next; W268VmList kids; };
 extern W268Vm* D_0034d8a4 asm("D_0034d8a4");
 extern W268Vm* D_0034d8a0 asm("D_0034d8a0");
-extern u8 D_0034dbf8[] asm("D_0034dbf8");
+extern u8 bd_trap_tables[] asm("bd_trap_tables");
 s32 func_001da558(W268Vm*, void*, s32, s32) asm("func_001da558");
 void func_0016ce90(W268Vm*) asm("func_0016ce90");
 void YS__VM__dtor(W268Vm*) asm("YS__VM__dtor");
@@ -323,7 +323,7 @@ s32 YS__VM__exec(W268Vm* vm, W268Vm* parent)
     if (!(vm->flags & 2)) {
         D_0034d8a4 = vm;
         D_0034d8a0 = parent ? parent : vm;
-        s32 r = func_001da558(vm, D_0034dbf8, 0, 0);
+        s32 r = func_001da558(vm, bd_trap_tables, 0, 0);
         D_0034d8a4 = 0;
         D_0034d8a0 = 0;
         if (r != 1) func_0016ce90(vm);
@@ -705,10 +705,10 @@ u32 func_0016d080(u32 a0, u32 a1) {
 
 // 0016d0d8 (src/anon/batch_w1667.cpp)
 namespace v19 {
-extern u32 D_0034dbf8[] asm("D_0034dbf8");
+extern u32 bd_trap_tables[] asm("bd_trap_tables");
 
 void wtarget_0016d0d8(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_0016d0d8jjjj");
-void wtarget_0016d0d8(u32 a, u32 b, u32 c, u32 d) { D_0034dbf8[a] = b; }
+void wtarget_0016d0d8(u32 a, u32 b, u32 c, u32 d) { bd_trap_tables[a] = b; }
 }  // namespace v19
 
 // 0016d0f0 (src/anon/tiny_wrappers_more.cpp)
@@ -825,7 +825,7 @@ void vm_refcount_release(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 namespace v25 {
 struct LNode { u32 _0; LNode* next; };
 struct LMgr { u32 _0; LNode* head; u8 _8[92]; u32 cur; };
-extern LMgr* D_00347f80 asm("D_00347f80");
+extern LMgr* dk_obj2d_heap asm("dk_obj2d_heap");
 static inline s32 list_has(LNode** hp, u32 a) {
     LNode* n = 0;
     while ((n = !n ? *(LNode* volatile*)hp : n->next) != 0) {
@@ -837,7 +837,7 @@ u8 u_call4_00139d78(u32, u32, u32, u32) asm("_Z16u_call4_00139d78jjjj");
 u8 u_call4_00139d78(u32 a, u32, u32, u32) asm("func_00139d78");
 void u_call4_00167b08(u32, u32, u32, u32) asm("_Z16u_call4_00167b08jjjj");
 void sif_send_tag(u8*, u32) asm("sif_send_tag");
-extern u8 D_0034d3c0[] asm("D_0034d3c0");
+extern u8 pad_ports[] asm("pad_ports");
 void u_call4_00167b08(u32 a, u32, u32, u32) asm("func_00167b08");
 void YS__VM__static_init(u32, u32, u32, u32) asm("_Z19YS__VM__static_initjjjj");
 extern u32 D_004f6288 asm("D_004f6288");
@@ -877,7 +877,7 @@ void func_0016d2c0(void) asm("func_0016d2c0");
 void func_0016d2c0(void) {}
 void func_0016d2c8(void) asm("func_0016d2c8");
 void func_0016d2c8(void) {}
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void func_0016d2d0(f32* bd) asm("func_0016d2d0");
-void func_0016d2d0(f32* bd) { *bd = D_00349e10; }
+void func_0016d2d0(f32* bd) { *bd = dk_vsync_func_frame_time; }
 }  // namespace v_d2a0

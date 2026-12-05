@@ -16,9 +16,9 @@ struct DrawArgX { u32 a; u16 b; };
 struct DrawArgY { u16 a; u8 b; };
 
 extern "C" {
-extern u8 D_00363860[];
+extern u8 menu_obj_widget_vtable[];
 extern u8 D_003637e0[];
-extern f32 D_00349e10;
+extern f32 dk_vsync_func_frame_time;
 void menu__Widget__ctor(u8*);
 void YS__OBJDATA__clear(u8*);
 void YS__OBJDATA__set(u8*, u32, s32);
@@ -71,7 +71,7 @@ static inline void ViewInit(u8* p, u32 a, u32 b) {
     menu__Widget__ctor(p);
     *(u32*)(p + 40) = a;
     *(u32*)(p + 36) = 0;
-    *(u32*)p = (u32)D_00363860;
+    *(u32*)p = (u32)menu_obj_widget_vtable;
     YS__OBJDATA__clear(p + 44);
     YS__OBJDATA__set(p + 44, b, 0);
     kn__Projection__Projection(p + 80);
@@ -103,7 +103,7 @@ void menu__ObjWidget__ObjWidget(u8* p, u32 a, u32 b) {
 }
 
 static inline void ViewFini(u8* p) {
-    *(u32*)p = (u32)D_00363860;
+    *(u32*)p = (u32)menu_obj_widget_vtable;
     void** v = func_001a93e8(p + 44);
     ((void (*)(void*, u32, u32))(*(void***)v)[10])(v, *(u32*)(p + 40), *(u32*)(p + 68));
     func_00106ac8(p + 80);
@@ -136,7 +136,7 @@ void menu__ObjWidget__pushMotion(u8* p, u32 id, f32 len) {
 }
 
 s32 menu__ObjWidget__update(u8* p) {
-    f32 t = D_00349e10;
+    f32 t = dk_vsync_func_frame_time;
     Seq2ee8a8* s = (Seq2ee8a8*)(p + 456);
     menu__Motion__update(s, t);
     kn__ModelObj__playAnimation(*(s32*)(p + 68), t);

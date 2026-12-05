@@ -30,7 +30,7 @@ s32 entry_megaplace_lamp(W327Mgr388* m, W327Src388* s) {
 
 /* 00206470: allocate the shape/model/lamp buffers of a pppRyjMegaPlace work area (written for the unit). */
 typedef struct Buf470 { s32 n0, n1, n2; u8* p0; u8* p1; u8* p2; } Buf470;
-extern u8* D_01d9e6e4_470 asm("D_01d9e6e4");
+extern u8* D_01d9e6e4_470 asm("ppp_data_header");
 u8* pppAlloc(u8*, s32);
 void memset(u8*, s32, s32);
 void ppp_assert_fail(char*, char*, s32);
@@ -108,13 +108,13 @@ struct Slot65b {
 };
 typedef struct List65b List65b;
 struct List65b { u32 count; u8 pad4[8]; Slot65b* slots; };
-extern Work65b* D_01d9e6e8;
-extern Bank65b* D_01d9e6e4;
-extern State65b* D_01d9e6e0;
-extern s32 D_01d9ea9c;
+extern Work65b* ppp_cur_pobj;
+extern Bank65b* ppp_data_header;
+extern State65b* ppp_part_mng;
+extern s32 ppp_stop;
 extern u8* D_01d9eaa4;
 extern FMTX65b D_01d9e730;
-extern FMTX65b D_01d9e8c0;
+extern FMTX65b ppp_proj_matrix;
 void sceVu0ApplyMatrix(f32* out, f32 (*m)[4], f32* in);
 void sceVu0MulMatrix(f32 (*out)[4], f32 (*a)[4], f32 (*b)[4]);
 void sceVu0CopyVector(f32* out, f32* in);
@@ -126,7 +126,7 @@ void draw_shape(List65b* list) {
     FMTX65b local;
     u32 i;
     p.x18 = 0;
-    p.viewMtx = D_01d9e6e8->view;
+    p.viewMtx = ppp_cur_pobj->view;
     *(u64*)p.x08 = 0;
     for (i = 0; i < list->count; i++) {
         Slot65b* s = &list->slots[i];
@@ -139,7 +139,7 @@ void draw_shape(List65b* list) {
         if (e->x11) p.flags |= 0x400;
         u16 frame = s->frame;
         if (e->anim == 0xffff) continue;
-        AnimRef65b* ref = &D_01d9e6e4->anims[e->anim];
+        AnimRef65b* ref = &ppp_data_header->anims[e->anim];
         p.rgba[0] = e->rgba[0];
         p.rgba[1] = e->rgba[1];
         p.rgba[2] = e->rgba[2];
@@ -148,26 +148,26 @@ void draw_shape(List65b* list) {
         Frame65b* fr = &anim->frames[frame];
         u8* data = (u8*)anim + fr->dataOfs;
         p.localMtx = 0;
-        sceVu0UnitMatrix(D_01d9e6e8->view);
-        D_01d9e6e8->view[0][0] = e->scale[0];
-        D_01d9e6e8->view[1][1] = e->scale[1];
-        D_01d9e6e8->view[2][2] = e->scale[2];
-        sceVu0CopyMatrix(D_01d9e6e8->world, D_01d9e6e8->view);
-        sceVu0CopyVector(D_01d9e6e8->world[3], s->pos);
-        { f32 (*m)[4] = D_01d9e730; sceVu0ApplyMatrix(D_01d9e6e8->view[3], m, s->pos); }
+        sceVu0UnitMatrix(ppp_cur_pobj->view);
+        ppp_cur_pobj->view[0][0] = e->scale[0];
+        ppp_cur_pobj->view[1][1] = e->scale[1];
+        ppp_cur_pobj->view[2][2] = e->scale[2];
+        sceVu0CopyMatrix(ppp_cur_pobj->world, ppp_cur_pobj->view);
+        sceVu0CopyVector(ppp_cur_pobj->world[3], s->pos);
+        { f32 (*m)[4] = D_01d9e730; sceVu0ApplyMatrix(ppp_cur_pobj->view[3], m, s->pos); }
         if (e->hasOffset) {
-            sceVu0CopyMatrix(local, D_01d9e6e8->view);
+            sceVu0CopyMatrix(local, ppp_cur_pobj->view);
             local[3][0] += e->offset[0];
             local[3][1] += e->offset[1];
             local[3][2] += e->offset[2];
-            sceVu0MulMatrix(local, D_01d9e8c0, local);
+            sceVu0MulMatrix(local, ppp_proj_matrix, local);
             p.localMtx = local;
         }
-        sceVu0MulMatrix(D_01d9e6e8->view, D_01d9e8c0, D_01d9e6e8->view);
+        sceVu0MulMatrix(ppp_cur_pobj->view, ppp_proj_matrix, ppp_cur_pobj->view);
         p.packet = D_01d9eaa4;
         D_01d9eaa4 = func_0021d048(data, &p, ref->x4);
-        if (D_01d9ea9c != 0) continue;
-        if (D_01d9e6e0->flags & 0xff0000ff00ULL) continue;
+        if (ppp_stop != 0) continue;
+        if (ppp_part_mng->flags & 0xff0000ff00ULL) continue;
         s->time += e->speed;
         if (s->time >= fr->duration) {
             s->time -= fr->duration;
@@ -240,12 +240,12 @@ typedef struct List206 List206; struct List206 { u32 pad0; u32 count; u8 pad8[8]
 static inline void scaleRow206(f32* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
 }
-extern Work206* D_e6e8_206 asm("D_01d9e6e8");
-extern ModelTab206* D_e6e4_206 asm("D_01d9e6e4");
+extern Work206* D_e6e8_206 asm("ppp_cur_pobj");
+extern ModelTab206* D_e6e4_206 asm("ppp_data_header");
 extern u8* D_01d9eaa4;
 extern u8 D_01d9eac0[];
 extern FMTX206 D_01d9e730;
-extern FMTX206 D_01d9e8c0;
+extern FMTX206 ppp_proj_matrix;
 extern FMTX206 D_01d9ea00;
 void pppGetRotMatrixXYZ(f32 (*m)[4], f32* rot);
 void sceVu0MulMatrix(f32 (*out)[4], f32 (*a)[4], f32 (*b)[4]); // sceVu0MulMatrix
@@ -280,7 +280,7 @@ void draw_model(List206* list) {
         sceVu0CopyVector(D_e6e8_206->world[3], slot->pos);
         if (e->hasOffset) {
             sceVu0MulMatrix(local, D_01d9e730, D_e6e8_206->world);
-            m8 = D_01d9e8c0;
+            m8 = ppp_proj_matrix;
             local[3][0] += e->offset[0];
             local[3][1] += e->offset[1];
             local[3][2] += e->offset[2];

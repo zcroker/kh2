@@ -65,18 +65,18 @@ func_00268460:
 	addiu	$14,$14,10
 	lw	$14,36($29)
 	li	$4,1
-	lui	$16,%hi(D_0035f0ec)
+	lui	$16,%hi(cm_equip_work)
 	sll	$14,$14,0x1
 	jal	func_00257070
 	sw	$14,56($29)
-	lui	$15,%hi(D_0035f010)
+	lui	$15,%hi(cm_top_party_info)
 	move	$5,$2
 	jal	func_00281198
-	lw	$4,%lo(D_0035f010)($15)
+	lw	$4,%lo(cm_top_party_info)($15)
 	lw	$14,56($29)
 	lui	$15,%hi(D_003736f8)
 	addiu	$15,$15,%lo(D_003736f8)
-	lw	$4,%lo(D_0035f0ec)($16)
+	lw	$4,%lo(cm_equip_work)($16)
 	addu	$15,$14,$15
 	addiu	$2,$2,1
 	lh	$6,0($15)
@@ -87,18 +87,18 @@ func_00268460:
 	bne	$14,$15,.L00268578
 	lw	$15,48($29)
 	jal	Tz__ItemInfo__AddKnowItemInfo
-	lw	$4,%lo(D_0035f0ec)($16)
+	lw	$4,%lo(cm_equip_work)($16)
 	jal	Tz__ItemInfo__SortItemInfo
-	lw	$4,%lo(D_0035f0ec)($16)
+	lw	$4,%lo(cm_equip_work)($16)
 	lw	$15,48($29)
 .L00268578:
-	lw	$4,%lo(D_0035f0ec)($16)
+	lw	$4,%lo(cm_equip_work)($16)
 	addiu	$15,$15,-5
 	lw	$5,36($29)
 	jal	Tz__ItemInfo__MakeEmptyMsg
 	sw	$15,60($29)
 	jal	func_00281f18
-	lw	$4,%lo(D_0035f0ec)($16)
+	lw	$4,%lo(cm_equip_work)($16)
 	lw	$14,60($29)
 	sltiu	$15,$14,2
 	beqz	$15,.L00268b20
@@ -117,13 +117,13 @@ func_00268460:
 	lui	$30,%hi(D_0035ef68)
 	lw	$15,36($29)
 	lui	$21,%hi(D_0035ef64)
-	lui	$22,%hi(D_0035f03c)
+	lui	$22,%hi(camp_menu_lay)
 	lw	$6,%lo(D_0035ef68)($30)
 	mult	$14,$15,$16
 	lw	$7,%lo(D_0035ef64)($21)
 	lw	$4,52($29)
 	move	$11,$0
-	lw	$8,%lo(D_0035f03c)($22)
+	lw	$8,%lo(camp_menu_lay)($22)
 	li	$23,8
 	move	$20,$0
 	lui	$15,%hi(D_0035f3d4)
@@ -147,7 +147,7 @@ func_00268460:
 	lw	$7,%lo(D_0035ef64)($21)
 	move	$4,$19
 	addu	$15,$14,$15
-	lw	$8,%lo(D_0035f03c)($22)
+	lw	$8,%lo(camp_menu_lay)($22)
 	lh	$9,0($15)
 	lw	$6,%lo(D_0035ef68)($30)
 	lw	$15,32($29)
@@ -194,7 +194,7 @@ func_00268460:
 	li	$11,-1
 	lw	$7,%lo(D_0035ef64)($21)
 	addiu	$5,$15,1
-	lw	$8,%lo(D_0035f03c)($22)
+	lw	$8,%lo(camp_menu_lay)($22)
 	jal	func_0028d980
 	move	$4,$18
 	lw	$14,44($29)
@@ -217,7 +217,7 @@ func_00268460:
 	li	$14,0x87d0
 	move	$30,$22
 	addu	$21,$15,$14
-	lui	$22,%hi(D_0035f01c)
+	lui	$22,%hi(camp_menu_list_sel)
 	lw	$14,32($29)
 	addiu	$14,$14,2
 	sw	$14,68($29)
@@ -228,12 +228,12 @@ func_00268460:
 	lw	$7,%lo(D_0035ef64)($14)
 	lw	$6,%lo(D_0035ef68)($15)
 	li	$9,-1
-	lw	$4,%lo(D_0035f01c)($22)
+	lw	$4,%lo(camp_menu_list_sel)($22)
 	addiu	$10,$29,16
 	addiu	$11,$29,24
 	jal	Tz__Select__SetItem
 	move	$5,$20
-	lw	$4,%lo(D_0035f01c)($22)
+	lw	$4,%lo(camp_menu_list_sel)($22)
 	jal	func_002891b8
 	move	$5,$20
 	addiu	$16,$2,24
@@ -246,7 +246,7 @@ func_00268460:
 	move	$4,$16
 	jal	func_0023aa38
 	move	$18,$2
-	lw	$4,%lo(D_0035f01c)($22)
+	lw	$4,%lo(camp_menu_list_sel)($22)
 	move	$7,$19
 	move	$6,$0
 	move	$16,$2
@@ -260,7 +260,7 @@ func_00268460:
 	addiu	$20,$20,1
 	sw	$15,436($17)
 	jal	func_002891b8
-	lw	$4,%lo(D_0035f01c)($22)
+	lw	$4,%lo(camp_menu_list_sel)($22)
 	lw	$5,52($29)
 	jal	func_0028dcc0
 	move	$4,$2
@@ -299,7 +299,7 @@ func_00268460:
 	blez	$23,.L0026893c
 	lh	$18,0($15)
 	lw	$17,52($29)
-	lui	$30,%hi(D_0035f03c)
+	lui	$30,%hi(camp_menu_lay)
 	lui	$22,%hi(D_0035ef6c)
 	li	$21,2
 .L002688b0:
@@ -309,7 +309,7 @@ func_00268460:
 	lw	$7,%lo(D_0035ef64)($15)
 	lw	$6,%lo(D_0035ef68)($14)
 	addiu	$16,$17,3376
-	lw	$8,%lo(D_0035f03c)($30)
+	lw	$8,%lo(camp_menu_lay)($30)
 	move	$9,$18
 	lw	$5,32($29)
 	li	$10,-1
@@ -339,9 +339,9 @@ func_00268460:
 	bnez	$15,.L002688b0
 	addiu	$17,$17,436
 .L0026893c:
-	lui	$17,%hi(D_0035f03c)
+	lui	$17,%hi(camp_menu_lay)
 	lui	$18,%hi(D_0035ef68)
-	lw	$4,%lo(D_0035f03c)($17)
+	lw	$4,%lo(camp_menu_lay)($17)
 	li	$23,8
 	lui	$19,%hi(D_0035ef64)
 	jal	func_0023f1b0
@@ -352,7 +352,7 @@ func_00268460:
 	lw	$5,%lo(D_0035ef68)($18)
 	jal	func_0023c4b8
 	movn	$23,$14,$15
-	lw	$4,%lo(D_0035f03c)($17)
+	lw	$4,%lo(camp_menu_lay)($17)
 	jal	func_0023f1b0
 	move	$20,$2
 	lw	$5,%lo(D_0035ef64)($19)
@@ -361,10 +361,10 @@ func_00268460:
 	jal	func_002570f0
 	move	$16,$2
 	sw	$0,0($29)
-	lui	$15,%hi(D_0035f04c)
+	lui	$15,%hi(camp_menu_scroll_bar)
 	lw	$5,32($29)
 	move	$8,$2
-	lw	$4,%lo(D_0035f04c)($15)
+	lw	$4,%lo(camp_menu_scroll_bar)($15)
 	move	$7,$16
 	lw	$9,40($29)
 	move	$6,$20
@@ -386,7 +386,7 @@ func_00268460:
 	lui	$15,%hi(D_003737c8)
 	lw	$7,%lo(D_0035ef64)($19)
 	addiu	$15,$15,%lo(D_003737c8)
-	lw	$8,%lo(D_0035f03c)($17)
+	lw	$8,%lo(camp_menu_lay)($17)
 	addu	$14,$14,$15
 	move	$4,$16
 	lh	$10,4($14)
@@ -396,7 +396,7 @@ func_00268460:
 	move	$8,$0
 	lw	$6,%lo(D_0035ef64)($19)
 	move	$9,$0
-	lw	$7,%lo(D_0035f03c)($17)
+	lw	$7,%lo(camp_menu_lay)($17)
 	move	$10,$0
 	jal	Tz__ItemPicDraw__SetData
 	li	$4,30015
@@ -406,17 +406,17 @@ func_00268460:
 	nop
 	lw	$14,64($29)
 	bnez	$14,.L00268a58
-	lui	$15,%hi(D_0035f01c)
+	lui	$15,%hi(camp_menu_list_sel)
 	lw	$5,40($29)
 	jal	Tz__Select__SetSelectMax
-	lw	$4,%lo(D_0035f01c)($15)
+	lw	$4,%lo(camp_menu_list_sel)($15)
 .L00268a58:
 	jal	Tz__CmEquip__SetEquipDefaultPos
-	lui	$16,%hi(D_0035f01c)
-	lw	$4,%lo(D_0035f01c)($16)
+	lui	$16,%hi(camp_menu_list_sel)
+	lw	$4,%lo(camp_menu_list_sel)($16)
 	jal	Tz__Select__SetPageMode
 	li	$5,1
-	lw	$4,%lo(D_0035f01c)($16)
+	lw	$4,%lo(camp_menu_list_sel)($16)
 	jal	set_field28_half
 	li	$5,8
 	lw	$14,48($29)
@@ -434,11 +434,11 @@ func_00268460:
 	jal	Tz__CmTutorial__isDrawType
 	li	$4,3
 	beqz	$2,.L00268ad8
-	lui	$16,%hi(D_0035f01c)
+	lui	$16,%hi(camp_menu_list_sel)
 .L00268ab4:
 	jal	func_0028af88
-	lw	$4,%lo(D_0035f01c)($16)
-	lw	$4,%lo(D_0035f01c)($16)
+	lw	$4,%lo(camp_menu_list_sel)($16)
+	lw	$4,%lo(camp_menu_list_sel)($16)
 	jal	func_0028af18
 	ori	$5,$2,0x400
 	li	$4,0xcbdd

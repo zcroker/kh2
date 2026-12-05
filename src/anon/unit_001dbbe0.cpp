@@ -42,9 +42,9 @@ f32 func_002f8ad0(f32, f32);
 u8* YS__OBJENTRY__Appear(u32, kn::FVector*, f32);
 void func_0016c018(u8*, s32, u32);
 }
-extern u32 D_0034e948;
-extern f32 D_00349e10;  // frame time
-extern u32 D_003638d0;  // random seed
+extern u32 ys_player;
+extern f32 dk_vsync_func_frame_time;  // frame time
+extern u32 rand_state;  // random seed
 
 static kn::FVector D_01d5bab0;
 f32 D_00352ad0 = 0.0f;
@@ -87,8 +87,8 @@ Obj1dbc58::Obj1dbc58(u32 a1, const kn::FVector& p, u8* d) {
 extern "C" {
 
 void YS__CROWDEFFECT__PreExec(void) {
-    if (YS__OBJ__is_exist(D_0034e948)) D_01d5bab0 = *YS__OBJ__get_pos(D_0034e948);
-    D_00352ad0 -= D_00349e10;
+    if (YS__OBJ__is_exist(ys_player)) D_01d5bab0 = *YS__OBJ__get_pos(ys_player);
+    D_00352ad0 -= dk_vsync_func_frame_time;
 }
 
 s32 YS__CROWDEFFECT__run_callback(Obj1dbc58* o) {
@@ -103,7 +103,7 @@ void YS__CROWDEFFECT__is_culling(const kn::FVector& p) {
     YS__BG__IsCulling(&box);
 }
 
-static inline u32 Rand() { D_003638d0 *= 0x10dcd; return D_003638d0; }
+static inline u32 Rand() { rand_state *= 0x10dcd; return rand_state; }
 static inline f32 Rand1() { return (f32)Rand() * 2.3283064365386963e-10f; }
 static inline f32 RandR(f32 lo, f32 w) { return lo + Rand1() * w; }
 

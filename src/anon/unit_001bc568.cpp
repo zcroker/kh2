@@ -27,7 +27,7 @@ struct P1bc { u8 pad[0x1b1]; u8 b1b1; };
 struct B1bc { u8 pad0[0xc]; T1bc* t; u8 pad10[0x48c - 0x10]; P1bc* p; u8 pad490[0x588 - 0x490]; u32 f588; u8 pad58c[0xb50 - 0x58c]; s32 mode; };
 extern u8 D_00351eb8[] asm("D_00351eb8");
 extern u8 D_00351ec0[] asm("D_00351ec0");
-extern u32 D_0034f240 asm("D_0034f240");
+extern u32 ys_status_flags asm("ys_status_flags");
 s32 elem_is_menu(E1bc*) asm("_ZNK2YS12COMMAND_ELEM7is_menuEv");
 s32 YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
 s32 YS__OBJ__is_exist(B1bc*) asm("YS__OBJ__is_exist");
@@ -44,7 +44,7 @@ s32 YS__COMMAND_SLOT__CanDrive(E1bc* e, B1bc* b) {
         if (YS__MISSION__info_flag_bit1()) return 0;
     }
     s32 r = 0;
-    if (!(D_0034f240 & 0x40000)) { s32 lt = (b->p->b1b1 < e->b1c); r = !lt; }
+    if (!(ys_status_flags & 0x40000)) { s32 lt = (b->p->b1b1 < e->b1c); r = !lt; }
     return r;
 }
 }  // namespace n001bc568
@@ -416,7 +416,7 @@ void player_command_clear_overrides(void*) asm("player_command_clear_overrides")
 void slot_clear(void*) asm("_ZN2YS12COMMAND_SLOT5clearEv");
 void menu_clear(void*) asm("_ZN2YS12COMMAND_MENU5clearEv");
 void menu_reset(void*) asm("_ZN2YS12COMMAND_MENU12reset_cursorEv");
-extern u8 D_00351228[] asm("D_00351228");
+extern u8 ys_player_command_vtable[] asm("ys_player_command_vtable");
 void YS__PLAYER_COMMAND__PLAYER_COMMAND(u8* p) asm("YS__PLAYER_COMMAND__PLAYER_COMMAND");
 void YS__PLAYER_COMMAND__PLAYER_COMMAND(u8* p) {
     u8* m;
@@ -429,7 +429,7 @@ void YS__PLAYER_COMMAND__PLAYER_COMMAND(u8* p) {
     func_00190128(p + 12);
     YS__COMMAND__clear(p + 4);
     YS_CMDPLAYER(p)->flags = 0;
-    *(void**)p = D_00351228;
+    *(void**)p = ys_player_command_vtable;
     m = p + 36;
     n = 18;
     do {
@@ -497,7 +497,7 @@ void player_command_clear_overrides(void*) asm("player_command_clear_overrides")
 void slot_clear(void*) asm("_ZN2YS12COMMAND_SLOT5clearEv");
 void menu_clear(void*) asm("_ZN2YS12COMMAND_MENU5clearEv");
 void menu_reset(void*) asm("_ZN2YS12COMMAND_MENU12reset_cursorEv");
-extern u8 D_00351228[] asm("D_00351228");
+extern u8 ys_player_command_vtable[] asm("ys_player_command_vtable");
 void func_001bd128(u8* p) asm("func_001bd128");
 void func_001bd128(u8* p) {
     u8* m;
@@ -510,7 +510,7 @@ void func_001bd128(u8* p) {
     func_00190128(p + 12);
     YS__COMMAND__clear(p + 4);
     YS_CMDPLAYER(p)->flags = 0;
-    *(void**)p = D_00351228;
+    *(void**)p = ys_player_command_vtable;
     m = p + 36;
     n = 18;
     do {
@@ -1173,14 +1173,14 @@ u32 YS__FIELD_COMMAND__has_magic(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)
 // ---- 001bdff0 from src/anon/batch_w48.cpp
 namespace n001bdff0 {
 struct G32bb30 { u8 pad[13606]; u8 n; u8 pad2[14052 - 13607]; s32 total; u8 pad3[8]; u8 pad4[8]; u16 cur[4]; };
-extern G32bb30 D_0032bb30 asm("D_0032bb30");
+extern G32bb30 save_data asm("save_data");
 u8* YS__COMMAND_ELEM__Get(u32) asm("YS__COMMAND_ELEM__Get");
 u16 func_001a67b0(s32) asm("func_001a67b0");
 void YS__FIELD_COMMAND__InitShortcut(void) asm("YS__FIELD_COMMAND__InitShortcut");
 void YS__FIELD_COMMAND__InitShortcut(void) {
     for (s32 i = 0; i < 4; i++) {
-        YsCmdElem* e = (YsCmdElem*)YS__COMMAND_ELEM__Get(D_0032bb30.cur[i]);
-        if (e->kind == 2) D_0032bb30.cur[i] = func_001a67b0(e->field_4);
+        YsCmdElem* e = (YsCmdElem*)YS__COMMAND_ELEM__Get(save_data.cur[i]);
+        if (e->kind == 2) save_data.cur[i] = func_001a67b0(e->field_4);
     }
 }
 }  // namespace n001bdff0
@@ -1367,7 +1367,7 @@ void YS__FIELD_COMMAND__set_side(u32 a0, u32 a1, u32, u32) {
 
 // ---- 001be540 from src/anon/batch_w67.cpp
 namespace n001be540 {
-extern u8 D_0032bae0 asm("D_0032bae0");
+extern u8 area_current asm("area_current");
 s32 func_001818a0(void*) asm("func_001818a0");
 s32 func_00177870(void*) asm("func_00177870");
 void YS__COMMAND_MENU__add(void*, s32, s32, s32) asm("YS__COMMAND_MENU__add");
@@ -1375,7 +1375,7 @@ void command_menu_add_first_command(u8* o, void* x) asm("command_menu_add_first_
 void command_menu_add_first_command(u8* o, void* x)
 {
     if (!func_001818a0(o)) { YS__COMMAND_MENU__add(x, 104, 0, 1); return; }
-    if (D_0032bae0 == 9) { YS__COMMAND_MENU__add(x, 136, 0, 1); return; }
+    if (area_current == 9) { YS__COMMAND_MENU__add(x, 136, 0, 1); return; }
     YsCmdObj* t = YS_CMDPLAYER(o)->obj;
     if (t->field_b50 == 2) { YS__COMMAND_MENU__add(x, 365, 0, 1); return; }
     if (func_00177870(t)) YS__COMMAND_MENU__add(x, 541, 0, 1);
@@ -1733,7 +1733,7 @@ struct W1835Res { u8 pad[6]; s8 idx; };
 struct W1835Mode { u8 pad[0xb50]; s32 mode; };
 struct W1835Self { u8 pad[0x268]; u8 sub[0x9e0 - 0x268]; W1835Mode* o; };
 struct W1835Tbl { u8 pad[0x36f8]; u16 ids[4]; };
-extern W1835Tbl D_0032bb30 asm("D_0032bb30");
+extern W1835Tbl save_data asm("save_data");
 extern u16 D_0036dc88[4] asm("D_0036dc88");
 void func_001bc778(void*) asm("func_001bc778");
 W1835Res* YS__COMMAND_MENU__add(void*, u16, s32, s32) asm("YS__COMMAND_MENU__add");
@@ -1744,7 +1744,7 @@ void YS__FIELD_COMMAND__make_shortcut(W1835Self* self) {
     void* sub = self->sub;
     s32 i = 0;
     func_001bc778(sub);
-    W1835Tbl* t = &D_0032bb30;
+    W1835Tbl* t = &save_data;
     u16* alt = D_0036dc88;
     u16* ids = t->ids;
     do {
@@ -1898,11 +1898,11 @@ u32 YS__PLAYER_COMMAND__mask_ab0_test(u32 a0, u32 a1) {
 namespace n001bf168 {
 void YS__OBJ__OBJ(u8*, u32, u32*, s32, u32, f32) asm("YS__OBJ__OBJ");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 rand_state asm("rand_state");
 extern u32 D_003512e8[] asm("D_003512e8");
 static inline f32 frand(void) {
-    u32 s = D_003638d0 * 69069;
-    D_003638d0 = s;
+    u32 s = rand_state * 69069;
+    rand_state = s;
     return (f32)s * 2.3283064e-10f;
 }
 static inline f32 rrange(f32 lo, f32 hi) {
@@ -1926,11 +1926,11 @@ void prize_obj_ctor(u8* p, u32* src, u32 arg, u32 owner, f32 f) {
 
 // ---- 001bf270 from src/anon/batch_w253.cpp
 namespace n001bf270 {
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 rand_state asm("rand_state");
 extern u32 D_003512e8 asm("D_003512e8");
 void YS__OBJ__OBJ(void*, u32, void*, s32, s32, f32) asm("YS__OBJ__OBJ");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
-static inline f32 rf() { D_003638d0 = D_003638d0 * 0x10dcd; return (f32)D_003638d0 * 2.3283064e-10f; }
+static inline f32 rf() { rand_state = rand_state * 0x10dcd; return (f32)rand_state * 2.3283064e-10f; }
 static inline f32 rnd2(f32 lo, f32 w) { return lo + rf() * w; }
 void YS__PRIZEBOX__PRIZEBOX(u8* a0, u32* a1, s32 a2, u32 a3, f32 f) asm("YS__PRIZEBOX__PRIZEBOX");
 void YS__PRIZEBOX__PRIZEBOX(u8* a0, u32* a1, s32 a2, u32 a3, f32 f) {
@@ -1993,7 +1993,7 @@ void YS__PRIZEBOX__get(u8* p, u8* t) {
 
 // ---- 001bf4e8 gap
 namespace n001bf4e8 {
-extern u8* D_0034e948 asm("D_0034e948");
+extern u8* ys_player asm("ys_player");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 obj_is_blocked(u8*) asm("obj_is_blocked");
 u32 YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
@@ -2006,7 +2006,7 @@ void YS__PRIZEBOX__get(u8*, u8*) asm("YS__PRIZEBOX__get");
 static inline s32 hit(u8* o, u8* p) { return YS__PRIZE__CanGet(o, YS__OBJ__get_pos(p), 0.0f, 0.0f); }
 void func_001bf4e8(u8* p) asm("func_001bf4e8");
 void func_001bf4e8(u8* p) {
-    u8* o = D_0034e948;
+    u8* o = ys_player;
     if (!YS__OBJ__is_exist(o)) return;
     if (YS_CMDOBJ(o)->flags_588 & 0x2000000) return;
     if (YS_PRIZE(p)->state & 4) return;
@@ -2055,10 +2055,10 @@ void YS__PRIZEBOX__ClearAll(void) {
 
 // ---- 001bf710 gap
 namespace n001bf710 {
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 rand_state asm("rand_state");
 static inline f32 frand(void) {
-    u32 s = D_003638d0 * 69069;
-    D_003638d0 = s;
+    u32 s = rand_state * 69069;
+    rand_state = s;
     return (f32)s * 2.3283064e-10f;
 }
 static inline f32 rrange(f32 lo, f32 hi) {
@@ -2091,7 +2091,7 @@ static inline QV ScaleQ(const QV& a, f32 k) {
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(&r), "r"(&a), "f"(k) : "$8", "memory");
     return r;
 }
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 QV func_001bf890(u32, u8* o) asm("func_001bf890");
 QV func_001bf890(u32, u8* o) {
     f32 v = YS_PRIZE(o)->vel[1];
@@ -2100,7 +2100,7 @@ QV func_001bf890(u32, u8* o) {
     YS_PRIZE(o)->vel[1] = (y < 25.0f) ? y : 25.0f;
     YS_PRIZE(o)->vel[0] *= 0.97f;
     YS_PRIZE(o)->vel[2] *= 0.97f;
-    return ScaleQ(*(QV*)YS_PRIZE(o)->vel, D_00349e10);
+    return ScaleQ(*(QV*)YS_PRIZE(o)->vel, dk_vsync_func_frame_time);
 }
 #undef QCOPY
 }  // namespace n001bf890
@@ -2161,7 +2161,7 @@ static inline void AddTo(QWord* r, const QWord& a, const QWord& b)
 {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(r), "r"(&a), "r"(&b) : "memory");
 }
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 f32 sinf(f32) asm("sinf");
 void YS__OBJ__get_dir(QWord*, u8*) asm("YS__OBJ__get_dir");
@@ -2174,7 +2174,7 @@ typedef void (*VF8)(u8*);
 void YS__ACTION_PRIZEBOX_GET__control(u8* a0, u8* p) asm("YS__ACTION_PRIZEBOX_GET__control");
 void YS__ACTION_PRIZEBOX_GET__control(u8* a0, u8* p)
 {
-    YS_PRIZE(p)->time -= D_00349e10;
+    YS_PRIZE(p)->time -= dk_vsync_func_frame_time;
     f32 r;
     if (YS__OBJ__is_exist((u32)YS_PRIZE(p)->getter) && 0.0f < (r = YS_PRIZE(p)->time)) {
         f32 t = r / YS_PRIZE(p)->time_max;
@@ -2227,10 +2227,10 @@ void YS__PRIZEBOX__Read(void) {
 namespace n001bfc28 {
 void ttarget0_001bfc28(void) asm("_Z17ttarget0_001bfc28v");
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
-extern u32 D_0034e948 asm("D_0034e948");
+extern u32 ys_player asm("ys_player");
 void YS__PRIZEBOX__get(u8*, u32) asm("YS__PRIZEBOX__get");
 void ttarget0_001bfc28(void) {
-    u32 v = D_0034e948;
+    u32 v = ys_player;
     u8* n = 0;
     while ((n = YS__OBJ__Each(n)) != 0)
         if (YS_PRIZE(n)->flags_588 & 0x40000) YS__PRIZEBOX__get(n, v);

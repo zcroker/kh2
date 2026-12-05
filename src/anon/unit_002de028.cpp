@@ -128,8 +128,8 @@ struct P
   f32 f3056;
   f32 f3060;
 };
-extern void *D_00361f60 asm("D_00361f60");
-extern f32 D_00349e10 asm("D_00349e10");
+extern void *ti_mini_game_current asm("ti_mini_game_current");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 lflag_check(u8 *, u32) asm("_ZN2Ti5LFlag5checkEj");
 void lflag_set(u8 *, s32, s32) asm("_Z14Ti__LFlag__setjjjj");
 f32 sinf(f32) asm("sinf");
@@ -144,7 +144,7 @@ void func_002de028(P *o)
   V *pos;
   f32 lim, len, t, t1, f, x;
   YS__OBJ___OVR_exec(o);
-  g = D_00361f60;
+  g = ti_mini_game_current;
   if (g == 0) return;
   pos = &o->pos;
   V p0;
@@ -152,9 +152,9 @@ void func_002de028(P *o)
   if (o->prm == 0) return;
   if (lflag_check(o->st, 4)) return;
   if (lflag_check(o->st, 8)) {
-    o->f3060 -= config(g)->f176 * D_00349e10;
+    o->f3060 -= config(g)->f176 * dk_vsync_func_frame_time;
     if (o->f3060 < 0.0f) o->f3060 = 0.0f;
-    o->pos.y += o->f3060 * D_00349e10;
+    o->pos.y += o->f3060 * dk_vsync_func_frame_time;
     return;
   }
   if (o->b2844 != 0) {
@@ -185,14 +185,14 @@ void func_002de028(P *o)
       V s = vadd(&o->v2912, &d);
       vset(q, &s);
     }
-    lim = o->time * D_00349e10 * 1.5f;
+    lim = o->time * dk_vsync_func_frame_time * 1.5f;
   } else {
     V d;
     vcpy(&d, &o->v2976);
-    vmuleq(&d, d.w * D_00349e10);
+    vmuleq(&d, d.w * dk_vsync_func_frame_time);
     vaddeq(&o->v2960, &d);
     o->v2960.z = 0.0f;
-    lim = o->v2976.w * D_00349e10 * 1.5f;
+    lim = o->v2976.w * dk_vsync_func_frame_time * 1.5f;
   }
   V d = vsub(&o->v2960, pos);
   len = vnorm(&d);
@@ -204,7 +204,7 @@ void func_002de028(P *o)
   if (lim < len) len = lim;
   vmuleq(&d, len);
   vaddeq(pos, &d);
-  o->f3056 += D_00349e10;
+  o->f3056 += dk_vsync_func_frame_time;
 }
 
 }

@@ -84,7 +84,7 @@ extern u8 D_00359180[] asm("D_00359180");
 extern u8 D_00359970[] asm("D_00359970");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
 extern u128 D_01da8c40[] asm("D_01da8c40");
-extern A32 D_01da8cd0[] asm("D_01da8cd0");
+extern A32 ppp_perf_counters[] asm("ppp_perf_counters");
 extern u8 D_01dac550[] asm("D_01dac550");
 void func_00224600(void* out, const void* m, const void* v) asm("func_00224600");
 /*TARGET 00213ea8*/
@@ -602,7 +602,7 @@ u32 func_00213ea8(MdlHdr* mdl, u128* param)
             spr->tag1f8.v = 0x414141;
             spr->tag1f0.v = 0x6025c00000008001ULL;
             s32 left = cmd->count;
-            D_01da8cd0[1].s += left;
+            ppp_perf_counters[1].s += left;
             t = cmd->type;
             cmd++;
             if (t == 1) goto crash;
@@ -929,7 +929,7 @@ u32 func_00213ea8(MdlHdr* mdl, u128* param)
                 : "+r"(w), "+r"(hh) : "r"(tb), "r"(spr)
                 : "$2", "$3", "$4", "$5",  "hi", "lo", "memory");
             s32 left = cmd->count;
-            D_01da8cd0[1].s += left;
+            ppp_perf_counters[1].s += left;
             s32 t3 = cmd->type;
             cmd++;
             if (t3 == 3) goto crash;
@@ -1249,7 +1249,7 @@ u32 func_00213ea8(MdlHdr* mdl, u128* param)
             spr->tag1f8.v = 0x41414141;
             spr->tag1f0.v = 0x8026400000008001ULL;
             s32 left = cmd->count;
-            D_01da8cd0[0].s += left;
+            ppp_perf_counters[0].s += left;
             t = cmd->type;
             cmd++;
             if (t == 5) goto crash;
@@ -1600,7 +1600,7 @@ u32 func_00213ea8(MdlHdr* mdl, u128* param)
                 : "+r"(w), "+r"(hh) : "r"(tb), "r"(spr)
                 : "$2", "$3", "$4", "$5",  "hi", "lo", "memory");
             s32 left = cmd->count;
-            D_01da8cd0[0].s += left;
+            ppp_perf_counters[0].s += left;
 
             t = cmd->type;
             cmd++;
@@ -1956,8 +1956,8 @@ u32 func_00213ea8(MdlHdr* mdl, u128* param)
 crash:
     *(u8*)0 = 0;
 done:
-    D_01da8cd0[5].s += spr->cnt.w[0];
-    D_01da8cd0[4].s += spr->cnt.w[1];
+    ppp_perf_counters[5].s += spr->cnt.w[0];
+    ppp_perf_counters[4].s += spr->cnt.w[1];
     asm volatile(
         ".set noreorder\n.set noat\n"
         "\tlw $6, 820($19)\n"
@@ -2084,7 +2084,7 @@ extern u8 D_00359180[] asm("D_00359180");
 extern u8 D_00359970[] asm("D_00359970");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
 extern u128 D_01da8c40[] asm("D_01da8c40");
-extern A32 D_01da8cd0[] asm("D_01da8cd0");
+extern A32 ppp_perf_counters[] asm("ppp_perf_counters");
 extern u8 D_01dac550[] asm("D_01dac550");
 /*TARGET 00215f28*/
 u32 func_00215f28(MdlHdr* mdl, u128* param) asm("func_00215f28");
@@ -2406,7 +2406,7 @@ u32 func_00215f28(MdlHdr* mdl, u128* param)
             spr->tag1f8.v = 0x414141;
             spr->tag1f0.v = 0x6035c00000008001ULL;
             left = cmd->count;
-            D_01da8cd0[1].s += left;
+            ppp_perf_counters[1].s += left;
             cmd++;
             asm volatile(".set noreorder\n.set noat\n"
                 "sq $16,1008(%[r_t9])\n"
@@ -2756,7 +2756,7 @@ u32 func_00215f28(MdlHdr* mdl, u128* param)
                 : [r_t4] "r" (tb), [r_t9] "r" (spr)
                 : "$2", "$3", "$4", "$5", "memory");
             left = cmd->count;
-            D_01da8cd0[1].s += left;
+            ppp_perf_counters[1].s += left;
             cmd++;
             asm volatile(".set noreorder\n.set noat\n"
                 "sq $16,1008(%[r_t9])\n"
@@ -3097,7 +3097,7 @@ u32 func_00215f28(MdlHdr* mdl, u128* param)
             spr->tag1f8.v = 0x41414141;
             spr->tag1f0.v = 0x8036400000008001ULL;
             left = cmd->count;
-            D_01da8cd0[0].s += left;
+            ppp_perf_counters[0].s += left;
             cmd++;
             asm volatile(".set noreorder\n.set noat\n"
                 "sq $16,1008(%[r_t9])\n"
@@ -3479,7 +3479,7 @@ u32 func_00215f28(MdlHdr* mdl, u128* param)
                 : [r_t4] "r" (tb), [r_t9] "r" (spr)
                 : "$2", "$3", "$4", "$5", "memory");
             left = cmd->count;
-            D_01da8cd0[0].s += left;
+            ppp_perf_counters[0].s += left;
             cmd++;
             asm volatile("" :: "r"(tw));
             asm volatile(".set noreorder\n.set noat\n"
@@ -3869,8 +3869,8 @@ u32 func_00215f28(MdlHdr* mdl, u128* param)
     }
     }
 done:
-    D_01da8cd0[5].s += spr->cnt.w[0];
-    D_01da8cd0[4].s += spr->cnt.w[1];
+    ppp_perf_counters[5].s += spr->cnt.w[0];
+    ppp_perf_counters[4].s += spr->cnt.w[1];
     asm volatile(".set noreorder\n.set noat\n"
         "lw $6,820(%[r_t9])\n"
         "lw $5,724(%[r_t9])\n"
@@ -4008,7 +4008,7 @@ extern u8* D_00359788[] asm("D_00359788");
 extern s32 D_00352c38 asm("D_00352c38");
 extern u32 D_00359180[] asm("D_00359180");
 extern u128 D_00359970[] asm("D_00359970");
-extern MdlCounters D_01da8cd0 asm("D_01da8cd0");
+extern MdlCounters ppp_perf_counters asm("ppp_perf_counters");
 extern u128 D_01da8c40[] asm("D_01da8c40");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
 void func_00224600(void*, void*, void*) asm("func_00224600");
@@ -4705,7 +4705,7 @@ u32 func_00217d80(Mdl* m_, u128* src) {
                 : [r_s4] "r" (w)
                 : "$2", "$3", "$4", "$5", "$6", "memory");
             n = prim->count;
-            { register MdlCounters* cp asm("$14") = &D_01da8cd0; register s32 cv asm("$15") = cp->c[1]; cv += n; cp->c[1] = cv; }
+            { register MdlCounters* cp asm("$14") = &ppp_perf_counters; register s32 cv asm("$15") = cp->c[1]; cv += n; cp->c[1] = cv; }
             prim = (Prim*)((u8*)prim + 32);
             asm volatile(".set noreorder\n.set noat\n"
                 "sq $16,1008(%[r_s4])\n"
@@ -4983,7 +4983,7 @@ u32 func_00217d80(Mdl* m_, u128* src) {
                 : [r_s4] "r" (w)
                 : "$2", "$3", "$4", "$5", "$6", "memory");
             n = prim->count;
-            D_01da8cd0.c[1] += n;
+            ppp_perf_counters.c[1] += n;
             if (prim->type != 1) {
                 prim = (Prim*)((u8*)prim + 16);
                 asm volatile(".set noreorder\n.set noat\n"
@@ -5541,7 +5541,7 @@ u32 func_00217d80(Mdl* m_, u128* src) {
                 : [r_s4] "r" (w)
                 : "$2", "$3", "$4", "$5", "$6", "memory");
             n = prim->count;
-            D_01da8cd0.c[1] += n;
+            ppp_perf_counters.c[1] += n;
             { s32 type3 = prim->type;
             if (type3 != 3) {
                 prim = (Prim*)((u8*)prim + 16);
@@ -6078,11 +6078,11 @@ u32 func_00217d80(Mdl* m_, u128* src) {
                 : [r_s4] "r" (w)
                 : "$2", "$3", "$4", "$5", "$6", "memory");
             asm volatile(".set noreorder\n"
-                "lui $9,%%hi(D_01da8cd0)\n"
+                "lui $9,%%hi(ppp_perf_counters)\n"
                 "lh %0,2(%1)\n"
-                "lw $15,%%lo(D_01da8cd0)($9)\n"
+                "lw $15,%%lo(ppp_perf_counters)($9)\n"
                 "addu $15,$15,%0\n"
-                "sw $15,%%lo(D_01da8cd0)($9)\n"
+                "sw $15,%%lo(ppp_perf_counters)($9)\n"
                 ".set reorder" : "=r"(n) : "r"(prim) : "$9", "$15", "memory");
             type = prim->type;
             if (type != 5) {
@@ -6695,11 +6695,11 @@ u32 func_00217d80(Mdl* m_, u128* src) {
                 : [r_s4] "r" (w)
                 : "$2", "$3", "$4", "$5", "$6", "memory");
             asm volatile(".set noreorder\n"
-                "lui $9,%%hi(D_01da8cd0)\n"
+                "lui $9,%%hi(ppp_perf_counters)\n"
                 "lh %0,2(%1)\n"
-                "lw $15,%%lo(D_01da8cd0)($9)\n"
+                "lw $15,%%lo(ppp_perf_counters)($9)\n"
                 "addu $15,$15,%0\n"
-                "sw $15,%%lo(D_01da8cd0)($9)\n"
+                "sw $15,%%lo(ppp_perf_counters)($9)\n"
                 ".set reorder" : "=r"(n) : "r"(prim) : "$9", "$15", "memory");
             type = prim->type;
             if (type != 7) {
@@ -7280,8 +7280,8 @@ done:
     {
             volatile u32* chcr;
             u32 busy;
-            D_01da8cd0.c[5] += w->cnt.w[0];
-            D_01da8cd0.c[4] += w->cnt.w[1];
+            ppp_perf_counters.c[5] += w->cnt.w[0];
+            ppp_perf_counters.c[4] += w->cnt.w[1];
             chcr = (u32*)0x1000a000;
             do {
                 busy = *chcr & 0x100;

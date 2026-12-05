@@ -29,9 +29,9 @@ void Ts__trap_prize_appear(u32* v) {
 
 // 002e7b30 (was an unwritten gap)
 namespace g002e7b30 {
-extern u8* D_0034e948 asm("D_0034e948");
+extern u8* ys_player asm("ys_player");
 void gap_002e7b30(u32* v) asm("gap_002e7b30");
-void gap_002e7b30(u32* v) { v[0] = *(u32*)(D_0034e948 + 2896); }
+void gap_002e7b30(u32* v) { v[0] = *(u32*)(ys_player + 2896); }
 }  // namespace g002e7b30
 
 // 002e7b48 (was src/anon/tiny_wrappers_imp.cpp)
@@ -47,11 +47,11 @@ u32 func_002e7b48(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e7b48jjjj");
 
 // 002e3890: moved to src/anon/unit_002e2f08.cpp
 
-extern u32 D_0034e948 asm("D_0034e948");
+extern u32 ys_player asm("ys_player");
 u32 func_002e7b48(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     r5 = (u32)((s32)0u + (43));
-    r4 = D_0034e948;
+    r4 = ys_player;
     return func_0016bd60(r4, r5, r6, r7);
 }
 }  // namespace n002e7b48
@@ -61,11 +61,11 @@ namespace n002e7b68 {
 u32 func_0016bd60(u32, u32, u32, u32) asm("_Z13func_0016bd60jjjj");
 /*TARGET 002e7b68*/
 u32 func_002e7b68(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e7b68jjjj");
-extern u32 D_0034e948 asm("D_0034e948");
+extern u32 ys_player asm("ys_player");
 u32 func_002e7b68(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     r5 = (u32)((s32)0u + (46));
-    r4 = D_0034e948;
+    r4 = ys_player;
     return func_0016bd60(r4, r5, r6, r7);
 }
 }  // namespace n002e7b68
@@ -404,7 +404,7 @@ void Ts__trap_target_searcher_get_target_num(u32* a0) {
 namespace n002e7ff8 {
 struct Q128 { u32 w[4]; };
 f32 YS__TARGET__get_dist(void*, void*) asm("YS__TARGET__get_dist");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 /*TARGET 002e7ff8*/
 // 0x002de810: definition moved into src/anon/unit_002de3c8.cpp
 
@@ -515,11 +515,11 @@ namespace g002e8168 {
 void dk__LockOn__hide() asm("dk__LockOn__hide");
 void gap_002e8168(u32* v) asm("gap_002e8168");
 void gap_002e8168(u32* v) { dk__LockOn__hide(); }
-extern u32 D_0034f240 asm("D_0034f240");
+extern u32 ys_status_flags asm("ys_status_flags");
 void gap_002e8180(u32* v) asm("gap_002e8180");
-void gap_002e8180(u32* v) { D_0034f240 |= 0x800; }
+void gap_002e8180(u32* v) { ys_status_flags |= 0x800; }
 void gap_002e8198(u32* v) asm("gap_002e8198");
-void gap_002e8198(u32* v) { D_0034f240 &= ~0x800; }
+void gap_002e8198(u32* v) { ys_status_flags &= ~0x800; }
 }  // namespace g002e8168
 
 // 002e81b0 (was src/anon/tiny_jal_tail_wrappers.cpp)

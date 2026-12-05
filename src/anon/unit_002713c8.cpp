@@ -34,8 +34,8 @@ void Tz__CmCustom__MakeItemMess(s32, u8*, s32, s32, s32) asm("Tz__CmCustom__Make
 void cmcustom_copy_table_message(s32, u8*) asm("cmcustom_copy_table_message");
 u8* Tz__CmCustom__GetFriendInfo(s32, s32) asm("Tz__CmCustom__GetFriendInfo");
 void func_002595b8(s32, u8*, s32) asm("func_002595b8");
-extern u32 D_0035f01c asm("D_0035f01c");
-extern u8* D_0035f12c asm("D_0035f12c");
+extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
+extern u8* cm_custom_work asm("cm_custom_work");
 extern s8* D_01e21ed0 asm("D_01e21ed0");
 extern s8 D_00373aa8[] asm("D_00373aa8");
 // 002713c8: fills the menu entry list (32-byte entries at base+0xae10) for each target type,
@@ -57,7 +57,7 @@ void ttarget0_002713c8() {
     s32 m;
     mode = func_00287bc0();
     base = func_00257770();
-    if (mode == 25) flag = func_0028b040(D_0035f01c);
+    if (mode == 25) flag = func_0028b040(camp_menu_list_sel);
     else flag = func_00257070(25);
     cmcustom_get_type_table(flag, &D_01e21ed0, &count);
     for (i = 0; i < count; i++) {
@@ -85,20 +85,20 @@ void ttarget0_002713c8() {
         done:
             if (D_01e21ed0[i] != 3) {
                 s32 a3;
-                if (*(s16*)(D_0035f12c + j * 8 + 8) != 0 && func_00273140(j)[2] == 18) {
-                    a3 = *(s8*)(D_0035f12c + j * 8 + 10) == 0;
+                if (*(s16*)(cm_custom_work + j * 8 + 8) != 0 && func_00273140(j)[2] == 18) {
+                    a3 = *(s8*)(cm_custom_work + j * 8 + 10) == 0;
                 } else {
-                    a3 = *(s8*)(D_0035f12c + j * 8 + 10) == 1;
+                    a3 = *(s8*)(cm_custom_work + j * 8 + 10) == 1;
                 }
-                Tz__CmCustom__MakeItemMess(*(s16*)(D_0035f12c + j * 8 + 8), base + k * 32 + 0xae10, on, a3, sel);
+                Tz__CmCustom__MakeItemMess(*(s16*)(cm_custom_work + j * 8 + 8), base + k * 32 + 0xae10, on, a3, sel);
                 j++;
             } else {
-                cmcustom_copy_table_message(*(s8*)(D_0035f12c + 3), base + k * 32 + 0xae10);
+                cmcustom_copy_table_message(*(s8*)(cm_custom_work + 3), base + k * 32 + 0xae10);
             }
             if (flag) {
                 s32 a0 = D_01e21ed0[i];
                 if (a0 == 2 || a0 == 4) {
-                    func_002595b8(Tz__CmCustom__GetFriendInfo(a0, *(s8*)(D_0035f12c + j * 8 + 3))[4], base + k * 4 + 0xb110, 1);
+                    func_002595b8(Tz__CmCustom__GetFriendInfo(a0, *(s8*)(cm_custom_work + j * 8 + 3))[4], base + k * 4 + 0xb110, 1);
                 }
             }
         }

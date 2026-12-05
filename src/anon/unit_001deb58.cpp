@@ -707,7 +707,7 @@ void ryj__PAX__MANAGER__system_delete(u8* p) {
 
 // 001dfa38 (was src/anon/batch_wcx2.cpp)
 namespace n001dfa38 {
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 // 0x001112a8: definition moved into src/anon/unit_00110b00.cpp
 
 
@@ -772,7 +772,7 @@ void ryj__PAX__MANAGER__exec(O1dfa38* o)
     if (o->f72 && !(o->flags & 8)) {
         if (((o->flags & 0x10) && (o->def->flags & 0x200)) || (u8)((o->h->bits >> 25) & 1) || ((o->def->flags & 0x400) && ryj__PAX__MANAGER__bind_effect_off(o))) ryj__PAX__MANAGER__system_delete(o);
     }
-    o->time += D_00349e10;
+    o->time += dk_vsync_func_frame_time;
 }
 }  // namespace n001dfa38
 
@@ -959,7 +959,7 @@ void* pax_heap_alloc_2(void* a) {
 // 001e0158 (was src/anon/batch_w13.cpp)
 namespace n001e0158 {
 extern u8* D_01d9e340 asm("D_01d9e340");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 // 0x001dcfb0: definition moved into src/anon/unit_001dbfd8.cpp
 
 typedef void (*VFnP)(void*, void*);

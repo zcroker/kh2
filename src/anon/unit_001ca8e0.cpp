@@ -113,7 +113,7 @@ struct Obj1832 {
 };
 extern u8 D_001cad40 asm("D_001cad40");
 extern f32 D_00351fd8 asm("D_00351fd8");
-extern void* D_00361f60 asm("D_00361f60");
+extern void* ti_mini_game_current asm("ti_mini_game_current");
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get() asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 s32 kn__vrand(s32) asm("kn__vrand");
 void** func_002d1260() asm("func_002d1260");
@@ -130,7 +130,7 @@ bool YS__PRIZEEFFECT_PO__phase_stop(Obj1832* self) {
         self->dir.w = norm1832(d);
         self->f40 = D_00351fd8;
         self->fn = &D_001cad40;
-        void* g = D_00361f60;
+        void* g = ti_mini_game_current;
         ((void (*)(void*, s32, s32))((void**)*(void**)g)[10])(g, 1, *self->p4c);
         YS__PRIZEEFFECT_PO__play_se(self);
         return 1;
@@ -214,7 +214,7 @@ struct W2023Ob {
 struct W2023Pl;
 typedef W2023M* (*W2023PlFn)(W2023Pl*);
 struct W2023Pl { W2023PlFn* vt; };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern f32 D_00351fd8 asm("D_00351fd8");
 extern f32 D_00351fe0 asm("D_00351fe0");
 W2023Pl* W2023_current(void) asm("_ZN2Ti8MGPlayer7currentEv");
@@ -226,7 +226,7 @@ s32 YS__PRIZEEFFECT_PO__phase_get(W2023Ob* o)
 {
     W2023Pl* pl = W2023_current();
     f32 t;
-    o->timer -= D_00349e10;
+    o->timer -= dk_vsync_func_frame_time;
     if (o->timer <= 0.0f || !W2023_ctarget(pl)) return 0;
     t = o->timer / D_00351fd8;
     W2023V v = o->vel;
@@ -271,7 +271,7 @@ struct Tgt1941;
 struct TgtVt1941 { void* f[40]; Mot1941* (*get)(Tgt1941*); };
 struct Tgt1941 { TgtVt1941* vt; };
 struct Ob1941 { Q1941 pos; u8 pad0[6]; u8 b22; u8 pad1[41]; f32 f64; u8 pad2[44]; Q1941 v112; u8 pad3[32]; f32 f160; u8 pad4[4]; f32 f168; f32 f172; };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern f32 D_00351fd8 asm("D_00351fd8");
 Tgt1941* func_002d1260(void) asm("func_002d1260");
 s32 YS__OBJ__is_exist(Tgt1941*) asm("YS__OBJ__is_exist");
@@ -281,9 +281,9 @@ f32 sinf(f32) asm("sinf");
 s32 YS__PRIZEEFFECT_PO__phase_get_po06_rot(Ob1941* self) asm("YS__PRIZEEFFECT_PO__phase_get_po06_rot");
 s32 YS__PRIZEEFFECT_PO__phase_get_po06_rot(Ob1941* self) {
     Tgt1941* t = func_002d1260();
-    self->f64 -= D_00349e10;
+    self->f64 -= dk_vsync_func_frame_time;
     if (self->f64 <= 0.0f || !YS__OBJ__is_exist(t)) return 0;
-    self->f160 += self->f168 * D_00349e10;
+    self->f160 += self->f168 * dk_vsync_func_frame_time;
     f32 k = self->f64 / D_00351fd8;
     f32 a = float_bucket_index_c(self->f160);
     self->pos.x = cosf(a);
@@ -333,7 +333,7 @@ struct QM1567b {
 struct Pl1567;
 struct PlVt1567 { u8 pad[0xa0]; u8* (*get)(Pl1567*); };
 struct Pl1567 { PlVt1567* vt; };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern f32 D_00351fd8 asm("D_00351fd8");
 extern f32 D_00351fe0 asm("D_00351fe0");
 Pl1567* func_002d1260(void) asm("func_002d1260");
@@ -344,7 +344,7 @@ f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
 s32 uc1567(u8* o, u32, u32, u32) asm("_Z39YS__PRIZEEFFECT_PO__phase_get_po06_falljjjj");
 s32 uc1567(u8* o, u32, u32, u32) {
     Pl1567* pl = func_002d1260();
-    *(f32*)(o + 0x40) -= D_00349e10;
+    *(f32*)(o + 0x40) -= dk_vsync_func_frame_time;
     if (*(f32*)(o + 0x40) <= 0.0f || !YS__OBJ__is_exist(pl)) return 0;
     f32 t = *(f32*)(o + 0x40) / D_00351fd8;
     QV1567b v(*(QV1567b*)(o + 0x90));
@@ -420,8 +420,8 @@ struct B1a0Mgr;
 struct B1a0MgrVt { u8 pad[0x28]; void (*f28)(B1a0Mgr*, s32, s32); };
 struct B1a0Mgr { B1a0MgrVt* vt; };
 struct B1a0Obj { f32 pos[4]; void* fn; u8 pad[0x40 - 0x14]; f32 timer; u8 pad2[0x4c - 0x44]; s32* id; };
-extern B1a0Mgr* D_00361f60 asm("D_00361f60");
-extern f32 D_00349e10 asm("D_00349e10");
+extern B1a0Mgr* ti_mini_game_current asm("ti_mini_game_current");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 f32* Ti__MGOarashi__pre_camera_movement(B1a0Mgr*) asm("Ti__MGOarashi__pre_camera_movement");
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(B1a0Obj*) asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 void YS__PRIZEEFFECT_PO__play_se(B1a0Obj*) asm("YS__PRIZEEFFECT_PO__play_se");
@@ -432,18 +432,18 @@ static inline __attribute__((always_inline)) void vadd(f32* d, f32* s) {
 }
 bool YS__PRIZEEFFECT_PO__phase_move(B1a0Obj* self) asm("YS__PRIZEEFFECT_PO__phase_move");
 bool YS__PRIZEEFFECT_PO__phase_move(B1a0Obj* self) {
-    if (D_00361f60) {
-        vadd(self->pos, Ti__MGOarashi__pre_camera_movement(D_00361f60));
+    if (ti_mini_game_current) {
+        vadd(self->pos, Ti__MGOarashi__pre_camera_movement(ti_mini_game_current));
     }
     if (self->timer <= 0.0f) {
         if (YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(self)) {
             self->fn = (void*)YS__PRIZEEFFECT_PO__PhaseGetPO06Fall;
-            D_00361f60->vt->f28(D_00361f60, 1, *self->id);
+            ti_mini_game_current->vt->f28(ti_mini_game_current, 1, *self->id);
             YS__PRIZEEFFECT_PO__play_se(self);
             return 1;
         }
     }
-    self->timer -= D_00349e10;
+    self->timer -= dk_vsync_func_frame_time;
     return !minigame_current_call_slot32_thunk(self);
 }
 }  // namespace n001cb1a0
@@ -488,9 +488,9 @@ struct W1985Self {
     u8 pad80[0x20];
     f32 fa0, fa4, fa8, fac, fb0, fb4;
 };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern f32 D_00351fd8 asm("D_00351fd8");
-extern W1985Mgr* D_00361f60 asm("D_00361f60");
+extern W1985Mgr* ti_mini_game_current asm("ti_mini_game_current");
 W1985Vec* Ti__MGOarashi__pre_camera_movement(W1985Mgr*) asm("Ti__MGOarashi__pre_camera_movement");
 f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
 f32 cosf(f32) asm("cosf");
@@ -505,10 +505,10 @@ u32 YS__PRIZEEFFECT_PO__phase_move_po06_rot(W1985Self* self, u32, u32, u32)
 {
     f32 a;
     if (self->time >= self->t60) {
-        self->fa0 += self->fa8 * D_00349e10;
-        self->fac += self->fb4 * D_00349e10;
+        self->fa0 += self->fa8 * dk_vsync_func_frame_time;
+        self->fac += self->fb4 * dk_vsync_func_frame_time;
     }
-    if (D_00361f60) w1985_vadd((W1985Vec*)self->v70, Ti__MGOarashi__pre_camera_movement(D_00361f60));
+    if (ti_mini_game_current) w1985_vadd((W1985Vec*)self->v70, Ti__MGOarashi__pre_camera_movement(ti_mini_game_current));
     a = float_bucket_index_c(self->fa0);
     self->pos.x = cosf(a);
     self->pos.y = sinf(a);
@@ -521,11 +521,11 @@ u32 YS__PRIZEEFFECT_PO__phase_move_po06_rot(W1985Self* self, u32, u32, u32)
         self->f7c = w1985_vnorm((W1985Vec*)self->v70);
         self->time = D_00351fd8;
         self->fn = func_001caee0;
-        D_00361f60->vt->fn40(D_00361f60, 1, *self->p4c);
+        ti_mini_game_current->vt->fn40(ti_mini_game_current, 1, *self->p4c);
         YS__PRIZEEFFECT_PO__play_se(self);
         return 1;
     }
-    self->time += D_00349e10;
+    self->time += dk_vsync_func_frame_time;
     if (self->time < self->t64) return 1;
     return !minigame_current_call_slot32_thunk(self);
 }
@@ -580,8 +580,8 @@ struct CB470 {
     QV accel;
     QV vel;
 };
-extern void* D_00361f60 asm("D_00361f60");
-extern f32 D_00349e10 asm("D_00349e10");
+extern void* ti_mini_game_current asm("ti_mini_game_current");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern f32 D_00351fd8 asm("D_00351fd8");
 void func_001cb088(void) asm("func_001cb088");
 void YS__PRIZEEFFECT_PO__play_se(CB470*) asm("YS__PRIZEEFFECT_PO__play_se");
@@ -596,13 +596,13 @@ s32 u_call4_001cb470(CB470* o) {
     if (o->t >= o->f60) {
         QV v = o->vel;
         ScaleQIn(&v, v.w);
-        AddIn(&o->pos, ScaleQ(v, D_00349e10));
-        AddIn(&v, ScaleQ(o->accel, D_00349e10));
+        AddIn(&o->pos, ScaleQ(v, dk_vsync_func_frame_time));
+        AddIn(&v, ScaleQ(o->accel, dk_vsync_func_frame_time));
         v.w = NormQ(&v);
         o->vel = v;
     }
-    if (D_00361f60) {
-        AddIn(&o->pos, *Ti__MGOarashi__pre_camera_movement(D_00361f60));
+    if (ti_mini_game_current) {
+        AddIn(&o->pos, *Ti__MGOarashi__pre_camera_movement(ti_mini_game_current));
     }
     if (o->t > o->f68 && YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(o)) {
         {
@@ -614,12 +614,12 @@ s32 u_call4_001cb470(CB470* o) {
             s32* q = o->f4c;
             o->t = D_00351fd8;
             o->f10 = (u32)func_001cb088;
-            ((CB470F28)(*(void***)D_00361f60)[0x28 / 4])(D_00361f60, 1, *q);
+            ((CB470F28)(*(void***)ti_mini_game_current)[0x28 / 4])(ti_mini_game_current, 1, *q);
             YS__PRIZEEFFECT_PO__play_se(o);
             return 1;
         }
     }
-    o->t += D_00349e10;
+    o->t += dk_vsync_func_frame_time;
     if (o->t < o->f64) return 1;
     return !minigame_current_call_slot32_thunk(o);
 }
@@ -697,7 +697,7 @@ struct W1944Fx {
     f32 angVel;
     f32 scale;
 };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern f32 D_00351fd8 asm("D_00351fd8");
 W1944Cam* func_002d1260() asm("func_002d1260");
 s32 YS__OBJ__is_exist(W1944Cam*) asm("YS__OBJ__is_exist");
@@ -708,9 +708,9 @@ s32 YS__PRIZEEFFECT_PO__phase_get_po08(W1944Fx* o) asm("YS__PRIZEEFFECT_PO__phas
 s32 YS__PRIZEEFFECT_PO__phase_get_po08(W1944Fx* o)
 {
     W1944Cam* cam = func_002d1260();
-    o->time -= D_00349e10;
+    o->time -= dk_vsync_func_frame_time;
     if (o->time <= 0.0f || YS__OBJ__is_exist(cam) == 0) return 0;
-    o->ang += o->angVel * D_00349e10;
+    o->ang += o->angVel * dk_vsync_func_frame_time;
     f32 r = o->time / D_00351fd8;
     f32 a = float_bucket_index_c(o->ang);
     o->v.x = cosf(a);
@@ -756,9 +756,9 @@ struct S {
     u8 p80[0xa0 - 0x80];
     f32 fa0, fa4, fa8, fac, fb0, fb4;
 };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern f32 D_00351fd8 asm("D_00351fd8");
-extern ObjB* D_00361f60 asm("D_00361f60");
+extern ObjB* ti_mini_game_current asm("ti_mini_game_current");
 void func_001cb8a0() asm("func_001cb8a0");
 void YS__PRIZEEFFECT_PO__play_se(S*) asm("YS__PRIZEEFFECT_PO__play_se");
 s32 minigame_current_call_slot32_thunk(S*) asm("minigame_current_call_slot32_thunk");
@@ -791,8 +791,8 @@ s32 YS__PRIZEEFFECT_PO__phase_move_po08(S* o) {
                                                                    
     register s32 d asm("$16");
     if (o->t >= o->f60) {
-        o->fa0 += o->fa8 * D_00349e10;
-        o->fac += o->fb4 * D_00349e10;
+        o->fa0 += o->fa8 * dk_vsync_func_frame_time;
+        o->fac += o->fb4 * dk_vsync_func_frame_time;
     }
     f32 a = float_bucket_index_c(o->fa0);
     o->v.x = cosf(a);
@@ -811,12 +811,12 @@ s32 YS__PRIZEEFFECT_PO__phase_move_po08(S* o) {
             o->v70.w = nrm(q);
             o->t = D_00351fd8;
             o->state = (void*)func_001cb8a0;
-            D_00361f60->vt->f(D_00361f60, 1, *o->p4c);
+            ti_mini_game_current->vt->f(ti_mini_game_current, 1, *o->p4c);
             YS__PRIZEEFFECT_PO__play_se(o);
             return 1;
         }
     }
-    o->t += D_00349e10;
+    o->t += dk_vsync_func_frame_time;
     if (o->t < o->f64) return 1;
     return (u8)(minigame_current_call_slot32_thunk(o) ^ 1);
 }
@@ -983,7 +983,7 @@ static inline void SetV(QWord* d, f32 x, f32 y, f32 z, f32 w)
     d->x = x; d->y = y; d->z = z; d->w = w;
 }
 extern s32 D_00351fe4 asm("D_00351fe4");
-extern s32 D_00361f60 asm("D_00361f60");
+extern s32 ti_mini_game_current asm("ti_mini_game_current");
 extern QWord D_0036e180[] asm("D_0036e180");
 void D_001cab08(void) asm("D_001cab08");
 void fmatrix_set_identity(Mtx*) asm("fmatrix_set_identity");
@@ -1009,7 +1009,7 @@ Obj* YS__PRIZE_PO__Appear(QWord* p, void* rot, s32 i) {
         Obj* o = YS__PRIZE_PO__appear(D_00351fe4, &D_0036e180[i], &v, 0);
         o->fn = (void*)D_001cab08;
         o->flags |= 1;
-        if (D_00361f60 && func_002ceb08() == 2) {
+        if (ti_mini_game_current && func_002ceb08() == 2) {
             asm("" : : "r"(k));
             o->flags |= 2;
         }

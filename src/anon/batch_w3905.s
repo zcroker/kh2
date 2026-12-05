@@ -339,10 +339,10 @@ func_00212338:
 	li	$15,4
 	beqz	$14,.L00212880
 	lui	$15,0x2000
-	lui	$13,%hi(D_01da8cd0)
+	lui	$13,%hi(ppp_perf_counters)
 .L0021281c:
 	lw	$11,480($25)
-	addiu	$13,$13,%lo(D_01da8cd0)
+	addiu	$13,$13,%lo(ppp_perf_counters)
 	lq	$16,16($29)
 	lw	$15,20($13)
 	lui	$10,%hi(D_00359780)
@@ -372,8 +372,8 @@ func_00212338:
 	sd	$15,256($25)
 	ld	$15,%lo(D_00370850)($14)
 	sd	$15,496($25)
-	lui	$14,%hi(D_01da8cd0)
-	addiu	$14,$14,%lo(D_01da8cd0)
+	lui	$14,%hi(ppp_perf_counters)
+	addiu	$14,$14,%lo(ppp_perf_counters)
 	lui	$15,0x4141
 	ori	$15,$15,0x41ee
 	sd	$15,504($25)
@@ -755,11 +755,11 @@ func_00212338:
 	mflo	$5
 	mflo	$5
 	sw	$5,868($25)
-	lui	$13,%hi(D_01da8cd0)
+	lui	$13,%hi(ppp_perf_counters)
 	lh	$24,2($19)
-	lw	$15,%lo(D_01da8cd0)($13)
+	lw	$15,%lo(ppp_perf_counters)($13)
 	addu	$15,$15,$24
-	sw	$15,%lo(D_01da8cd0)($13)
+	sw	$15,%lo(ppp_perf_counters)($13)
 	lw	$2,820($25)
 	sw	$2,0($29)
 	addiu	$19,$19,16
@@ -1114,7 +1114,7 @@ func_00212338:
 	lui	$15,0x2000
 	lui	$14,%hi(D_00370868)
 	ori	$15,$15,0xb
-	lui	$13,%hi(D_01da8cd0)
+	lui	$13,%hi(ppp_perf_counters)
 	sd	$15,256($25)
 	ld	$15,%lo(D_00370868)($14)
 	sd	$15,496($25)
@@ -1122,10 +1122,10 @@ func_00212338:
 	ld	$15,%lo(D_00370870)($14)
 	sd	$15,504($25)
 	lh	$24,2($19)
-	lw	$15,%lo(D_01da8cd0)($13)
+	lw	$15,%lo(ppp_perf_counters)($13)
 	addiu	$19,$19,16
 	addu	$15,$15,$24
-	sw	$15,%lo(D_01da8cd0)($13)
+	sw	$15,%lo(ppp_perf_counters)($13)
 	sq	$16,1008($25)
 	sq	$17,992($25)
 	sq	$18,976($25)
@@ -1527,9 +1527,9 @@ func_00212338:
 	mflo	$5
 	mflo	$5
 	sw	$5,868($25)
-	lui	$14,%hi(D_01da8cd0)
+	lui	$14,%hi(ppp_perf_counters)
 	lh	$24,2($19)
-	addiu	$14,$14,%lo(D_01da8cd0)
+	addiu	$14,$14,%lo(ppp_perf_counters)
 	lw	$15,4($14)
 	addiu	$19,$19,16
 	addu	$15,$15,$24

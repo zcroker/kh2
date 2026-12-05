@@ -320,7 +320,7 @@ namespace n00169030 {
 
 // ---- 00169030
 struct Area169 { u8 id; u8 pad[3]; u8 f4[1]; };
-extern Area169 D_0032bae0 asm("D_0032bae0");
+extern Area169 area_current asm("area_current");
 extern u32 D_004f6280 asm("D_004f6280");
 void YS__FILE__Init(u32) asm("YS__FILE__Init");
 s32 func_001688b8(void) asm("func_001688b8");
@@ -344,7 +344,7 @@ void YS__RECOV__Exec(u32) asm("YS__RECOV__Exec");
 /*TARGET 00169030*/
 void YS__AreaInit(u32 a) asm("YS__AreaInit");
 void YS__AreaInit(u32 a) {
-    Area169* ar = &D_0032bae0;
+    Area169* ar = &area_current;
     if (ar->id != D_004f6280) {
         YS__FILE__Init(ar->id);
         while (func_001688b8()) func_00102448(a, 0);
@@ -392,10 +392,10 @@ namespace n00169178 {
 // 0x00137630: definition moved into src/anon/unit_001374c8.cpp
 
 // Rebuild the cached text when the current value changes.
-extern u8 D_0032bae0 asm("D_0032bae0");
+extern u8 area_current asm("area_current");
 // 0x00166618: definition moved into src/anon/unit_001664c0.cpp
 
-extern u32 D_0034f240 asm("D_0034f240");
+extern u32 ys_status_flags asm("ys_status_flags");
 void func_00192260(u32, s32) asm("func_00192260");
 void YS__LIBRETTO__Read(void) asm("YS__LIBRETTO__Read");
 void YS__EFFECT__Read(void) asm("YS__EFFECT__Read");
@@ -408,12 +408,12 @@ void YS__MISSION__ReadRequest(void) asm("YS__MISSION__ReadRequest");
 /*TARGET 00169178*/
 void YS__AreaReadRequest(void) asm("YS__AreaReadRequest");
 void YS__AreaReadRequest(void) {
-    func_00192260(D_0032bae0, 1040);
+    func_00192260(area_current, 1040);
     YS__LIBRETTO__Read();
     YS__EFFECT__Read();
-    if (!(D_0034f240 & 0x80000)) func_001a64c0();
+    if (!(ys_status_flags & 0x80000)) func_001a64c0();
     YS__PRIZE__Read();
-    u32 v = D_0034f240;
+    u32 v = ys_status_flags;
     if (v & 0x200) {
     } else if (v & 0x400) {
     } else {
@@ -428,7 +428,7 @@ void YS__AreaReadRequest(void) {
 // 00169210 (was src/anon/batch_w79.cpp)
 namespace n00169210 {
 u32 func_001050c8(void) asm("func_001050c8");
-extern char D_0032bae0[] asm("D_0032bae0");
+extern char area_current[] asm("area_current");
 void func_00192290(u8, s32) asm("func_00192290");
 void YS__WINDOW__Init(void) asm("YS__WINDOW__Init");
 void func_001b8348(void) asm("func_001b8348");
@@ -467,7 +467,7 @@ void YS__AreaStart(void) asm("YS__AreaStart");
 // 00149cb8: moved to src/harata/libdk/area.cpp
 
 void YS__AreaStart(void) {
-    func_00192290(D_0032bae0[0], 2);
+    func_00192290(area_current[0], 2);
     YS__WINDOW__Init();
     func_001b8348();
     YS__VM__Init(func_001050c8());

@@ -34,8 +34,8 @@ struct Alloc;
 struct AllocVt { void* (*alloc)(Alloc*, s32, s32); };
 struct Alloc { AllocVt* vt; };
 struct Holder { u8 pad[0x14]; s32 a; };
-extern Holder* D_00347f80 asm("D_00347f80");
-extern u8 D_00347e60[] asm("D_00347e60");
+extern Holder* dk_obj2d_heap asm("dk_obj2d_heap");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 D_00288308[] asm("D_00288308");
 extern s16 D_0035f32c asm("D_0035f32c");
 extern s16 D_0035f32e asm("D_0035f32e");
@@ -50,18 +50,18 @@ void Tz__MenuBasic__Init(void) asm("Tz__MenuBasic__Init");
 // Startup: creates the managers kept in D_0035f334..D_0035f340 and starts a thread.
 void Tz__MenuBasic__Init(void) {
     // Taking the reference first creates the store's high half early, so the store is ready
-    // before the D_00347f80 field load (retail order).
+    // before the dk_obj2d_heap field load (retail order).
     s32& g334 = D_0035f334;
     D_0035f32c = -1;
     D_0035f32e = -1;
     s32 r = func_001063c0(0x1C, func_00103570());
     func_0023f800(r);
-    Holder* h = D_00347f80;
+    Holder* h = dk_obj2d_heap;
     g334 = r;
     Alloc* a = (Alloc*)h->a;
     u8* p = (u8*)a->vt->alloc(a, 0x198, 0);
     *(s32*)(p + 0xC) = 0;
-    *(void**)p = D_00347e60;
+    *(void**)p = dk_sprite_vtable;
     func_00239700(p + 0x18);
     D_0035f338 = p;
     r = func_001063c0(0x18, func_00103570());

@@ -51,7 +51,7 @@ s16 func_00281d38(void) {
 // 00281d48 (was src/anon/batch_w85.cpp)
 namespace n00281d48 {
 extern f32 D_0035f294 asm("D_0035f294");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern u8 D_0035f298 asm("D_0035f298");
 struct Snd281 { s16 id; };
 extern Snd281 D_0035f280 asm("D_0035f280");
@@ -66,7 +66,7 @@ void unitload_add_ids(Snd281*, s32) asm("unitload_add_ids");
 void Tz__ItemPicDraw__ChkLoadEntry(void) asm("Tz__ItemPicDraw__ChkLoadEntry");
 void Tz__ItemPicDraw__ChkLoadEntry(void) {
     if (D_0035f294 <= 0.0f) return;
-    if (0.0f < D_0035f294) D_0035f294 = D_0035f294 - D_00349e10;
+    if (0.0f < D_0035f294) D_0035f294 = D_0035f294 - dk_vsync_func_frame_time;
     if (dpcmp(fptodp(D_0035f294), 0.0) < 0) D_0035f294 = 0.0f;
     if (dpcmp(fptodp(D_0035f294), 0.0) > 0) return;
     if (func_001688b8()) return;

@@ -27,27 +27,27 @@ namespace n001fcb18 {
 // 001e0750: static initialiser, now made by gcc in src/anon/unit_001e0398.cpp
 
 // ---- 001fcb18
-extern u8* D_01d9e6e8 asm("D_01d9e6e8");
-extern u8 D_01d9e840[] asm("D_01d9e840");
-extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
+extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
+extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
+extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0MulMatrix(u8*, u8*, u8*) asm("sceVu0MulMatrix");
 void sceVu0CopyMatrix(u8*, u8*) asm("sceVu0CopyMatrix");
 /*TARGET 001fcb18*/
 void pppKeDMat(u8* p, u32, u8* const q) asm("pppKeDMat");
 void pppKeDMat(u8* p, u32, u8* const q) {
     u8* s = p + *(u32*)(*(u8**)(q + 12) + 4) + 160;
-    sceVu0MulMatrix(D_01d9e6e8 + 80, D_01d9e840, D_01d9e6e8 + 16);
-    sceVu0CopyMatrix(s, D_01d9e6e8 + 80);
-    sceVu0MulMatrix(D_01d9e6e8 + 80, D_01d9e8c0, D_01d9e6e8 + 80);
+    sceVu0MulMatrix(ppp_cur_pobj + 80, ppp_view_matrix, ppp_cur_pobj + 16);
+    sceVu0CopyMatrix(s, ppp_cur_pobj + 80);
+    sceVu0MulMatrix(ppp_cur_pobj + 80, ppp_proj_matrix, ppp_cur_pobj + 80);
 }
 }  // namespace n001fcb18
 
 // 001fcb90 (was src/anon/batch_w82.cpp)
 namespace n001fcb90 {
 extern f32 D_00354be0[3] asm("D_00354be0");
-extern u8 D_01d9e840[] asm("D_01d9e840");
-extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
-extern u8* D_01d9e6e8 asm("D_01d9e6e8");
+extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
+extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
+extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 void sceVu0ScaleVector(u8*, u8*, f32) asm("sceVu0ScaleVector");
 // vec_scale_by_f12
 void sceVu0ApplyMatrix(u8*, u8*, u8*) asm("sceVu0ApplyMatrix");
@@ -58,19 +58,19 @@ void pppKeDMatFr(u8* a0, u32, u8* a2) asm("pppKeDMatFr");
 void pppKeDMatFr(u8* a0, u32, u8* a2)
 {
     u8* p = a0 + *(u32*)(*(u8**)(a2 + 12) + 4) + 160;
-    sceVu0ScaleVector(D_01d9e6e8 + 80, D_01d9e6e8 + 16, D_00354be0[0]);  // vec_scale_by_f12
-    sceVu0ScaleVector(D_01d9e6e8 + 96, D_01d9e6e8 + 32, D_00354be0[1]);  // vec_scale_by_f12
-    sceVu0ScaleVector(D_01d9e6e8 + 112, D_01d9e6e8 + 48, D_00354be0[2]);  // vec_scale_by_f12
-    sceVu0ApplyMatrix(D_01d9e6e8 + 128, D_01d9e840, D_01d9e6e8 + 64);
-    sceVu0CopyMatrix(p, D_01d9e6e8 + 80);
-    sceVu0MulMatrix(D_01d9e6e8 + 80, D_01d9e8c0, D_01d9e6e8 + 80);
+    sceVu0ScaleVector(ppp_cur_pobj + 80, ppp_cur_pobj + 16, D_00354be0[0]);  // vec_scale_by_f12
+    sceVu0ScaleVector(ppp_cur_pobj + 96, ppp_cur_pobj + 32, D_00354be0[1]);  // vec_scale_by_f12
+    sceVu0ScaleVector(ppp_cur_pobj + 112, ppp_cur_pobj + 48, D_00354be0[2]);  // vec_scale_by_f12
+    sceVu0ApplyMatrix(ppp_cur_pobj + 128, ppp_view_matrix, ppp_cur_pobj + 64);
+    sceVu0CopyMatrix(p, ppp_cur_pobj + 80);
+    sceVu0MulMatrix(ppp_cur_pobj + 80, ppp_proj_matrix, ppp_cur_pobj + 80);
 }
 }  // namespace n001fcb90
 
 
 // 001fcc58 (gap, written for the unit)
 namespace n001fcc58 {
-extern f32* D_01d9e6e8 asm("D_01d9e6e8");
+extern f32* ppp_cur_pobj asm("ppp_cur_pobj");
 extern f32 D_01dad8d0[] asm("D_01dad8d0");
 void ppp_rot_matrix_zyx(f32*, u8*) asm("ppp_rot_matrix_zyx");
 void sceVu0UnitMatrix(f32*) asm("sceVu0UnitMatrix");
@@ -94,10 +94,10 @@ void func_001fcc58(u8* o, u8* a1, u8* t) {
     D_01dad8d0[12] = tt[0];
     D_01dad8d0[13] = tt[1];
     D_01dad8d0[14] = tt[2];
-    sceVu0UnitMatrix(D_01d9e6e8 + 4);
-    D_01d9e6e8[4] = s[0];
-    D_01d9e6e8[9] = s[1];
-    D_01d9e6e8[14] = s[2];
-    sceVu0CopyVector(D_01d9e6e8 + 16, &D_01dad8d0[12]);
+    sceVu0UnitMatrix(ppp_cur_pobj + 4);
+    ppp_cur_pobj[4] = s[0];
+    ppp_cur_pobj[9] = s[1];
+    ppp_cur_pobj[14] = s[2];
+    sceVu0CopyVector(ppp_cur_pobj + 16, &D_01dad8d0[12]);
 }
 }  // namespace n001fcc58

@@ -84,7 +84,7 @@ struct Ta80Obj239cf0 {
     u32 index;             // 0x114
 };
 
-// Memory card state at D_0035ec94: header, then 32-byte port entries.
+// Memory card state at m_card_info: header, then 32-byte port entries.
 struct Ta80MCardHdr {
     s8 port;               // 0x00
     s8 cur;                // 0x01 used when the caller passes a negative index

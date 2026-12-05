@@ -98,8 +98,8 @@ void func_001444c8(void*, void*, void*);
 u32 Ti__IntervalVoice__update_all(void*);
 }
 
-extern u8 D_00361f70[];
-MG* D_00361f60;
+extern u8 ti_mini_game_vtable[];
+MG* ti_mini_game_current;
 
 u32 vf_culling(void* f, void* box) asm("_ZN2dk11ViewFrustum7cullingERKNS_6AabboxE");
 
@@ -116,23 +116,23 @@ struct MiniGame {
 }
 
 void Ti__MiniGame__dtor_base(MG* p) {
-    p->vt = (MGVt*)D_00361f70;
+    p->vt = (MGVt*)ti_mini_game_vtable;
     Ti__MGObj__release_work(p);
-    D_00361f60 = 0;
+    ti_mini_game_current = 0;
     p->active = 0;
 }
 
 void Ti__MiniGame__dtor(MG* p) {
-    p->vt = (MGVt*)D_00361f70;
+    p->vt = (MGVt*)ti_mini_game_vtable;
     Ti__MGObj__release_work(p);
-    D_00361f60 = 0;
+    ti_mini_game_current = 0;
     p->active = 0;
 }
 
 void Ti__MiniGame__dtor_delete(MG* p) {
-    p->vt = (MGVt*)D_00361f70;
+    p->vt = (MGVt*)ti_mini_game_vtable;
     Ti__MGObj__release_work(p);
-    D_00361f60 = 0;
+    ti_mini_game_current = 0;
     p->active = 0;
     func_00105110(p);
 }
@@ -142,36 +142,36 @@ void Ti::MiniGame::make_data_path(char* out, char* name) {
 }
 
 s32 Ti::MiniGame::type() {
-    MG* g = D_00361f60;
+    MG* g = ti_mini_game_current;
     s32 r = 6;
     if (g != 0) r = ((s32*)g)[20];
     return r;
 }
 
 u8 Ti::MiniGame::be_ready() {
-    MG* g = D_00361f60;
+    MG* g = ti_mini_game_current;
     if (g == 0) return 0;
     return g->active;
 }
 
 void Ti__MiniGame___finalizer(void) {
-    if (!D_00361f60) return;
-    if (D_00361f60->f60) {
-        func_00170950(D_00361f60->f60);
-        D_00361f60->f60 = 0;
+    if (!ti_mini_game_current) return;
+    if (ti_mini_game_current->f60) {
+        func_00170950(ti_mini_game_current->f60);
+        ti_mini_game_current->f60 = 0;
         asm volatile("" ::: "memory");
     }
-    if (D_00361f60) D_00361f60->vt->dtor(D_00361f60);
-    D_00361f60 = 0;
+    if (ti_mini_game_current) ti_mini_game_current->vt->dtor(ti_mini_game_current);
+    ti_mini_game_current = 0;
 }
 
-u32 get_global_361f60(void) { return D_00361f60 != 0; }
+u32 get_global_361f60(void) { return ti_mini_game_current != 0; }
 
 void wt_2cebc0(u32 a, u32 b, u32 c, u32 d) asm("_Z18Ti__MiniGame__stopjjjj");
 void wt_2cebc0(u32 a, u32 b, u32 c, u32 d) {}
 
 u32 Ti__MiniGame__is_enable_unit(u32 a) {
-    u8* o = (u8*)D_00361f60;
+    u8* o = (u8*)ti_mini_game_current;
     if (o) return (*(u32 (**)(void*, u32))(*(u8**)o + 16))(o, a);
     return 0;
 }
@@ -187,7 +187,7 @@ u32 Ti::MiniGame::is_visible(const void* box) {
 }
 
 void minigame_current_call_slot12(u32 a0) {
-    u8* o = (u8*)D_00361f60;
+    u8* o = (u8*)ti_mini_game_current;
     if (o != 0) {
         (*(void (**)(void*, u32))(*(u8**)o + 12))(o, a0);
     }
@@ -199,7 +199,7 @@ void Ti__MiniGame__task_proc_view_info(MdlRef* r) {
     MCOPY(&m, func_00106ad0(kn__getProjection(1)));
     MMulTo(&m, &m, (M4*)(kn__getCamera(1) + 16));
     copy_quad4_if_diff(mdl, &m);
-    if (D_00361f60 && D_00361f60->active) D_00361f60->drawn = 1;
+    if (ti_mini_game_current && ti_mini_game_current->active) ti_mini_game_current->drawn = 1;
 }
 
 u32 Ti::MiniGame::task_last(void* t) { return Ti__MGObj__check_all_leave(t); }
@@ -208,7 +208,7 @@ void Ti__MiniGame__create_task(s32 n, E16* e) {
     for (s32 i = 0; i < n; i++, e++) {
         u8* o = func_00102788(*(u32*)(func_00102c80() + 4), 1, e->a, e->b);
         *(E16**)(o + 8) = e;
-        *(MG**)(o + 4) = D_00361f60;
+        *(MG**)(o + 4) = ti_mini_game_current;
         e->obj = o;
         if (e->c) *(u32*)(o + 48) = e->c;
     }
@@ -232,14 +232,14 @@ s32 Ti__MiniGame__obj_is_visible(void* a, u8* o)
 }
 
 bool Ti__MiniGame__obj_is_visible_2(u32, u8* p) {
-    MG* d = D_00361f60;
+    MG* d = ti_mini_game_current;
     W41S24* s = (W41S24*)(p + 1856);
     W41S24 t = *s;
     return vf_culling(d, &t) != 0;
 }
 
 u32 Ti::MiniGame::bbox_is_visible(const void* box) {
-    return vf_culling(D_00361f60, (void*)box) != 0;
+    return vf_culling(ti_mini_game_current, (void*)box) != 0;
 }
 
 u8 Ti__MiniGame__prize_is_visible(void* a0, V2c* pos) {
@@ -253,7 +253,7 @@ u8 Ti__MiniGame__prize_is_visible(void* a0, V2c* pos) {
     *r3 = *pos;
     m.r[3].w = 1.0f;
     dk__Aabbox__mulMatrix(&box, &m);
-    return vf_culling(D_00361f60, &box) != 0;
+    return vf_culling(ti_mini_game_current, &box) != 0;
 }
 
 static inline void trans2cf(M2cf* m, V2cf* v) {
@@ -286,7 +286,7 @@ void wt_002cf058(u8* self, u8* obj) {
 }
 
 void minigame_current_call_slot20(u32 a0, u32 a1, u32 a2) {
-    u8* o = (u8*)D_00361f60;
+    u8* o = (u8*)ti_mini_game_current;
     if (o != 0) {
         (*(void (**)(void*, u32, u32, u32))(*(u8**)o + 20))(o, a0, a1, a2);
     }
@@ -294,7 +294,7 @@ void minigame_current_call_slot20(u32 a0, u32 a1, u32 a2) {
 
 u32 func_002cf1b8(u32 a0) asm("_Z16u_call4_002cf1b8jjjj");
 u32 func_002cf1b8(u32 a0) {
-    u8* o = (u8*)D_00361f60;
+    u8* o = (u8*)ti_mini_game_current;
     if (o != 0) {
         return (*(u32 (**)(void*, u32))(*(u8**)o + 32))(o, a0);
     }
@@ -302,7 +302,7 @@ u32 func_002cf1b8(u32 a0) {
 }
 
 s32 Ti__MiniGame__check_obj_collision_ok(u8* a, u8* b) {
-    if (D_00361f60 && (*(u32*)(a + 1416) & 0x8000000) && (*(u32*)(b + 1416) & 0x8000000))
+    if (ti_mini_game_current && (*(u32*)(a + 1416) & 0x8000000) && (*(u32*)(b + 1416) & 0x8000000))
         return *(u32*)(a + 2804) == *(u32*)(b + 2804);
     return 1;
 }

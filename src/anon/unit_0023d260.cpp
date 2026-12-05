@@ -175,7 +175,7 @@ u32 Tz__MenuObj__MenuObj(void* a0, u32 a1) {
 
     s2 = (u8*)a0;
     *(u32*)(s2 + 0x0c) = 0;
-    *(u32*)(s2 + 0x00) = (u32)&D_0035eb60;
+    *(u32*)(s2 + 0x00) = (u32)&tz_menu_obj_vtable;
 
     s0 = s2 + 0x20;
     for (i = 3; i != -1; --i) {
@@ -210,7 +210,7 @@ u32 menubase_construct_work(void* a0, u32 a1) {
 
     s2 = (u8*)a0;
     *(u32*)(s2 + 0x0c) = 0;
-    *(u32*)(s2 + 0x00) = (u32)&D_0035eb60;
+    *(u32*)(s2 + 0x00) = (u32)&tz_menu_obj_vtable;
 
     s0 = s2 + 0x20;
     for (i = 3; i != -1; --i) {

@@ -20,7 +20,7 @@ struct RadarS { u8 pad[2928]; void* data; s32 n; };
 void dk__RadarRect__createRect(void*) asm("dk__RadarRect__createRect");
 void dk__RadarRect__updateRect(void*) asm("dk__RadarRect__updateRect");
 void Radar_create(RadarS*, void*) asm("_ZN2dk5Radar6createEPv");
-extern u32 D_0032e020 asm("D_0032e020");
+extern u32 saveram_battle asm("saveram_battle");
 void* YS__SAVERAM_BATTLE__get_formram(void*, u32) asm("YS__SAVERAM_BATTLE__get_formram");
 void func_001891b8(void*, u32) asm("func_001891b8");
 void trap_saveram_set_form_ability(u32*) asm("_ZN2YS29trap_saveram_set_form_abilityEP8BD_VALUE");
@@ -96,7 +96,7 @@ Q16* YS__ACTION__calc_movement(Q16* out) {
 
 // 0017a9e8 (src/anon/batch_w82.cpp)
 namespace b3 {
-extern u8* D_00352130 asm("D_00352130");
+extern u8* ys_pref_player asm("ys_pref_player");
 union FU82 { f32 f; u32 u; };
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 static inline bool Reacts0017(u8* a1) { return (*(u32*)(*(u8**)(a1 + 12) + 8) & 2) || (*(u32*)(a1 + 352) & 0x40); }
@@ -112,7 +112,7 @@ void YS__ACTION__blow(u8* a0, u8* a1)
     } else {
         bool x = Reacts0017(a1);
         if (x) {
-            ((FU82*)(a1 + 36))->f *= *(f32*)(D_00352130 + 68);
+            ((FU82*)(a1 + 36))->f *= *(f32*)(ys_pref_player + 68);
             if (*(u32*)(a0 + 8) & 0x400) func_0016bd60(a1, 33);
             else func_0016bd60(a1, 8);
         } else {
@@ -184,9 +184,9 @@ extern void* D_003624b8[];
 extern void* D_003624e8[];
 extern void* D_00362518[];
 extern void* D_00362548[];
-extern void* D_00362c18[];
-extern void* D_00362c70[];
-extern void* D_00362cc8[];
+extern void* ti_action_po_jump_player_vtable[];
+extern void* ti_action_po_jump_roo_vtable[];
+extern void* ti_action_po_jump_tigger_vtable[];
 extern void* D_00362e00[];
 extern void* D_00362e30[];
 extern void* D_00362ef0[];
@@ -430,11 +430,11 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
     }
     if (prio == 0xffff && init == 1) {
         obj_init_with_floats(&D_01c602c0, 100.0f, 0.0f);
-        D_01c602c0.vt = D_00362cc8;
+        D_01c602c0.vt = ti_action_po_jump_tigger_vtable;
     }
     if (prio == 0xffff && init == 1) {
         obj_init_with_floats(&D_01c60300, -100.0f, 0.0f);
-        D_01c60300.vt = D_00362c70;
+        D_01c60300.vt = ti_action_po_jump_roo_vtable;
     }
     if (prio == 0xffff && init == 1) Ts__ACTION_TT_BALL_BLOW__ctor(&D_01c60340);
     if (prio == 0xffff && init == 1) cmd_set(&D_01c60350, D_00362548, 37, 0x102);
@@ -540,15 +540,15 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
     }
     if (prio == 0xffff && init == 0) D_01c60340.vt = D_00363410;
     if (prio == 0xffff && init == 0) {
-        D_01c60300.vt = D_00362c70;
+        D_01c60300.vt = ti_action_po_jump_roo_vtable;
         set_vtbl_362d20(&D_01c60300);
     }
     if (prio == 0xffff && init == 0) {
-        D_01c602c0.vt = D_00362cc8;
+        D_01c602c0.vt = ti_action_po_jump_tigger_vtable;
         set_vtbl_362d20(&D_01c602c0);
     }
     if (prio == 0xffff && init == 0) {
-        D_01c60220.vt = D_00362c18;
+        D_01c60220.vt = ti_action_po_jump_player_vtable;
         set_vtbl_362d20(&D_01c60220);
     }
 }

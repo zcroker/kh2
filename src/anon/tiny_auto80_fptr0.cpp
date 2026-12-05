@@ -140,4 +140,4 @@ u32 sprintf(u32, u32, u32, u32);
 u32 kprintf_deci2_putc(u32, u32, u32, u32);
 u32 kprintf_sio_putc(u32, u32, u32, u32);
 
-extern u8 D_00362cc8;
+extern u8 ti_action_po_jump_tigger_vtable;

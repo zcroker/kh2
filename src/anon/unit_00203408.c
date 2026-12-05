@@ -12,7 +12,7 @@ typedef struct { u8 pad0[12]; s32* off; } Ctx203408;
 typedef struct { u8 pad0[16]; u8* sets; } Res203408;
 typedef struct { u8 pad0[4]; u8 n; u8 pad5[3]; V203408* hist; } St203408;
 typedef struct { s32 w0; u8 pad4[4]; s32 w8; u8 pad12[16]; u8* data; } Set203408;
-extern Res203408* D_01d9e6e4;
+extern Res203408* ppp_data_header;
 extern V203408* D_00354680;
 extern s32 D_00354684;
 extern char D_003703e0[];
@@ -36,14 +36,14 @@ s32 ryj_shipoly_bone_update_samples(u8* base, Ent203408* e, Ctx203408* c)
     if (st->hist == 0) {
         u8 n = e->n;
         st->n = n;
-        st->hist = pppAlloc(D_01d9e6e4, n * 32);
+        st->hist = pppAlloc(ppp_data_header, n * 32);
         if (st->hist == 0) ppp_assert_fail(D_003703e0, D_00370398, 551);
         for (i = 0; i < st->n; i++) {
             sceVu0CopyVector(&st->hist[i * 2], &D_00354680[0]);
             sceVu0CopyVector(&st->hist[i * 2 + 1], &D_00354680[1]);
         }
     }
-    set = (Set203408*)(D_01d9e6e4->sets + e->set * 36);
+    set = (Set203408*)(ppp_data_header->sets + e->set * 36);
     h = (H203408*)(set->data + *(s32*)(set->data + 4));
     k = 0;
     while (h->type != -1) {
@@ -97,12 +97,12 @@ typedef struct { u32 w0; u8 pad4[18]; u16 h22; } Model203740;
 typedef struct { u8 pad0[28]; Model203740* model; s32 f32; } Ent203740;
 typedef struct { u8 pad0[16]; Ent203740* ents; } Bank203740;
 typedef struct { u8 pad0[4]; s32 id; u8 b8, b9, b10, b11, b12; u8 pad13[6]; u8 b19; } Par203740;
-extern u8* D_01d9e6e8;
+extern u8* ppp_cur_pobj;
 extern s32 D_01d9eaa4;
 extern u8 D_01d9eac0[];
 extern u8 D_01d9e9c0[];
 extern u8 D_01d9e980[];
-extern f32 D_01d9e840[4][4];
+extern f32 ppp_view_matrix[4][4];
 extern f32 D_01d9ea00[4][4];
 void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]);
 void sceVu0UnitMatrix(f32 (*)[4]);
@@ -121,7 +121,7 @@ void func_00203740(u8* base, Par203740* d, Ctx203408* c)
     if (D_00354684 <= 0) return;
     col = base + c->off[0] + 160;
     if ((p.c[3] = col[11]) == 0) return;
-    ent = &((Bank203740*)D_01d9e6e4)->ents[d->id];
+    ent = &((Bank203740*)ppp_data_header)->ents[d->id];
     md = ent->model;
     p.flags = 0;
     if (d->b8 & 2) {
@@ -137,22 +137,22 @@ void func_00203740(u8* base, Par203740* d, Ctx203408* c)
     if (d->b10) {
         p.flags |= 0x2000;
         p.p30 = m;
-        sceVu0MulMatrix(m, D_01d9e840, (f32 (*)[4])(D_01d9e6e8 + 16));
+        sceVu0MulMatrix(m, ppp_view_matrix, (f32 (*)[4])(ppp_cur_pobj + 16));
     }
     ini203740(&p, md);
-    p.f38 = *(s32*)(D_01d9e6e8 + 144);
-    p.f3c = *(s32*)(D_01d9e6e8 + 148);
+    p.f38 = *(s32*)(ppp_cur_pobj + 144);
+    p.f3c = *(s32*)(ppp_cur_pobj + 148);
     p.tex = D_01d9eac0;
-    sceVu0UnitMatrix((f32 (*)[4])(D_01d9e6e8 + 80));
-    sceVu0CopyVector((V203408*)(D_01d9e6e8 + 128), D_00354680);
-    sceVu0MulMatrix((f32 (*)[4])(D_01d9e6e8 + 80), D_01d9ea00, (f32 (*)[4])(D_01d9e6e8 + 80));
-    p.mtx = D_01d9e6e8 + 80;
+    sceVu0UnitMatrix((f32 (*)[4])(ppp_cur_pobj + 80));
+    sceVu0CopyVector((V203408*)(ppp_cur_pobj + 128), D_00354680);
+    sceVu0MulMatrix((f32 (*)[4])(ppp_cur_pobj + 80), D_01d9ea00, (f32 (*)[4])(ppp_cur_pobj + 80));
+    p.mtx = ppp_cur_pobj + 80;
     p.c[0] = col[8];
     p.c[1] = col[9];
     p.c[2] = col[10];
     p.p24 = D_01d9e9c0;
     p.p28 = D_01d9e980;
-    p.p2c = D_01d9e6e8 + 16;
+    p.p2c = ppp_cur_pobj + 16;
     p.prev = D_01d9eaa4;
     p.b4c = d->b12;
     p.b4d = d->b19;

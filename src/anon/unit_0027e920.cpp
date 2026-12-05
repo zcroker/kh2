@@ -30,27 +30,27 @@ struct E27B { u8 d[0x198]; };
 struct O27 { E27A a; E27B b[5]; E27A c[6]; u8 pad[24]; };
 s32 func_00139d78(void*) asm("func_00139d78");
 extern void* D_0035f244 asm("D_0035f244");
-extern O27* D_0035f248 asm("D_0035f248");
+extern O27* simple_stat_work asm("simple_stat_work");
 /*TARGET 0027e920*/
 // Returns the first nonzero func_00139d78 result over D_0035f244 and, for each of the four
-// entries of D_0035f248, its a, b[0], b[1]/b[3], b[2]/b[4], then c[0]/c[3] .. c[2]/c[5].
+// entries of simple_stat_work, its a, b[0], b[1]/b[3], b[2]/b[4], then c[0]/c[3] .. c[2]/c[5].
 s32 Tz__SimpleStat__isExist(void) asm("Tz__SimpleStat__isExist");
 // Returns the first nonzero func_00139d78 result over D_0035f244 and, for each of the four
-// entries of D_0035f248, its a, b[0], b[1]/b[3], b[2]/b[4], then c[0]/c[3] .. c[2]/c[5].
+// entries of simple_stat_work, its a, b[0], b[1]/b[3], b[2]/b[4], then c[0]/c[3] .. c[2]/c[5].
 s32 Tz__SimpleStat__isExist(void)
 {
     s32 i, j;
     s32 r = func_00139d78(D_0035f244);
     for (i = 0; i < 4 && r == 0; i++) {
-        r = func_00139d78(&D_0035f248[i].a);
-        if (r == 0) r = func_00139d78(&D_0035f248[i].b[0]);
+        r = func_00139d78(&simple_stat_work[i].a);
+        if (r == 0) r = func_00139d78(&simple_stat_work[i].b[0]);
         for (j = 0; j < 2 && r == 0; j++) {
-            r = func_00139d78(&D_0035f248[i].b[j + 1]);
-            if (r == 0) r = func_00139d78(&D_0035f248[i].b[j + 3]);
+            r = func_00139d78(&simple_stat_work[i].b[j + 1]);
+            if (r == 0) r = func_00139d78(&simple_stat_work[i].b[j + 3]);
         }
         for (j = 0; j < 3 && r == 0; j++) {
-            r = func_00139d78(&D_0035f248[i].c[j]);
-            if (r == 0) r = func_00139d78(&D_0035f248[i].c[j + 3]);
+            r = func_00139d78(&simple_stat_work[i].c[j]);
+            if (r == 0) r = func_00139d78(&simple_stat_work[i].c[j + 3]);
         }
     }
     return r;
@@ -99,8 +99,8 @@ s32 func_00281100(s32) asm("func_00281100");
 Obj* func_00281180(s32, s32) asm("func_00281180");
 void YS__MESSAGE__Sprintf(char*, const char*, ...) asm("YS__MESSAGE__Sprintf");
 void YI__SEQUENCE__SetScaleY(f32, u8*) asm("YI__SEQUENCE__SetScaleY");
-extern s32 D_0035f010 asm("D_0035f010");
-extern Ent* D_0035f248 asm("D_0035f248");
+extern s32 cm_top_party_info asm("cm_top_party_info");
+extern Ent* simple_stat_work asm("simple_stat_work");
 extern u8 D_0035f24d asm("D_0035f24d");
 extern s8 D_0035f24e asm("D_0035f24e");
 extern char D_00373fd8[] asm("D_00373fd8");
@@ -108,35 +108,35 @@ extern char D_00373fe0[] asm("D_00373fe0");
 /*TARGET 0027eb10*/
 void Tz__SimpleStat__UpdateNum(void) asm("Tz__SimpleStat__UpdateNum");
 void Tz__SimpleStat__UpdateNum(void) {
-    s32 n = D_0035f24e == 4 ? func_00281100(D_0035f010) : 1;
+    s32 n = D_0035f24e == 4 ? func_00281100(cm_top_party_info) : 1;
     s32 i;
     for (i = 0; i < n; i++) {
         s32 k = D_0035f24e;
         if (k == 4) k = i;
-        Obj* o = func_00281180(D_0035f010, k);
+        Obj* o = func_00281180(cm_top_party_info, k);
         switch (D_0035f24d) {
         case 0:
-            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)D_0035f248 + 0x13e4), D_00373fd8, o->sub->lv);
-            { s32 hm = o->hpmax; YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)D_0035f248 + 0x13ec), D_00373fe0, o->hp, hm); }
-            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)D_0035f248 + 0x13f4), D_00373fe0, o->mp, o->mpmax);
-            YI__SEQUENCE__SetScaleY((f32)o->hp / (f32)o->hpmax, D_0035f248[i].g0);
-            YI__SEQUENCE__SetScaleY((f32)o->mp / (f32)o->mpmax, D_0035f248[i].g1);
+            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), D_00373fd8, o->sub->lv);
+            { s32 hm = o->hpmax; YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13ec), D_00373fe0, o->hp, hm); }
+            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13f4), D_00373fe0, o->mp, o->mpmax);
+            YI__SEQUENCE__SetScaleY((f32)o->hp / (f32)o->hpmax, simple_stat_work[i].g0);
+            YI__SEQUENCE__SetScaleY((f32)o->mp / (f32)o->mpmax, simple_stat_work[i].g1);
             break;
         case 1:
-            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)D_0035f248 + 0x13e4), D_00373fd8, o->a188);
+            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), D_00373fd8, o->a188);
             break;
         case 2:
-            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)D_0035f248 + 0x13e4), D_00373fd8, o->a18c);
+            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), D_00373fd8, o->a18c);
             break;
         case 3:
-            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)D_0035f248 + 0x13e4), D_00373fd8, o->a18a);
+            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), D_00373fd8, o->a18a);
             break;
         case 4:
-            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)D_0035f248 + 0x13e4), D_00373fd8, o->a18e);
+            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), D_00373fd8, o->a18e);
             break;
         case 5:
-            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)D_0035f248 + 0x13e4), D_00373fd8, o->b1b1);
-            YI__SEQUENCE__SetScaleY((f32)o->b1b0 / 100.0f, D_0035f248[i].g0);
+            YS__MESSAGE__Sprintf((char*)(i * 5116 + (u32)simple_stat_work + 0x13e4), D_00373fd8, o->b1b1);
+            YI__SEQUENCE__SetScaleY((f32)o->b1b0 / 100.0f, simple_stat_work[i].g0);
             break;
         }
     }

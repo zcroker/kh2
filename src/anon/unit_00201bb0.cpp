@@ -4,7 +4,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 
 // 00201bb0 (was src/anon/batch_w77.cpp)
 namespace n00201bb0 {
-extern u8* D_01d9e6e8 asm("D_01d9e6e8");
+extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern u8 D_01d9e6f0 asm("D_01d9e6f0");
 void sceVu0ApplyMatrix(f32*, void*, f32*) asm("sceVu0ApplyMatrix");
 /*TARGET 00201bb0*/
@@ -18,9 +18,9 @@ void ryj_shipoly_line_ends(u8* p, f32* v1, f32* v2)
     t[1] = a * k;
     t[2] = 0;
     t[3] = 1.0f;
-    sceVu0ApplyMatrix(v1, D_01d9e6e8 + 16, t);
+    sceVu0ApplyMatrix(v1, ppp_cur_pobj + 16, t);
     t[1] = -a * k;
-    sceVu0ApplyMatrix(v2, D_01d9e6e8 + 16, t);
+    sceVu0ApplyMatrix(v2, ppp_cur_pobj + 16, t);
     if (p[21]) {
         sceVu0ApplyMatrix(v1, &D_01d9e6f0, v1);
         sceVu0ApplyMatrix(v2, &D_01d9e6f0, v2);

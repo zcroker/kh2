@@ -5,11 +5,11 @@
 namespace n0029af20 {
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
-extern s32 D_0035f200 asm("D_0035f200");
-extern s32 D_0035f210 asm("D_0035f210");
-extern s32 D_0035f214 asm("D_0035f214");
+extern s32 jiminy_list_sel asm("jiminy_list_sel");
+extern s32 jiminy_layout asm("jiminy_layout");
+extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
-extern s32* D_0035f5ac asm("D_0035f5ac");
+extern s32* jm_dic_work asm("jm_dic_work");
 extern u8 D_0035f5b4 asm("D_0035f5b4");
 struct Lay { u8 pad[40]; s32 img; };
 struct Obj { u8 pad[408]; s32 x198; u8 pad2[8]; u32 x1a4; u8 pad3[4]; s32 x1ac; s32 x1b0; void* x1b4; };
@@ -70,17 +70,17 @@ void Tz__JmDic__SetupWorldSel(void) {
     w2 = w + 0x4C8;
     id = D_0035f3d4 - 1;
     Tz__Jiminy__CreateCover();
-    pz_cfo(w, id, D_0035f14c, D_0035f148, D_0035f210, 90, -1, 0);
+    pz_cfo(w, id, D_0035f14c, D_0035f148, jiminy_layout, 90, -1, 0);
     obj_xyoff(w);
     mc_as(w, cam);
-    pz_cfo(w2, id, D_0035f14c, D_0035f148, D_0035f210, 95, -1, 0);
+    pz_cfo(w2, id, D_0035f14c, D_0035f148, jiminy_layout, 95, -1, 0);
     obj_xyoff(w2);
     mc_as(w2, cam);
     step = yi_cr(w + 0x18);
     id = D_0035f3d4;
     for (i = 0; i < 10; i++) {
-        Tz__Select__SetItem(D_0035f200, i, D_0035f14c, D_0035f148, D_0035f210, -1, tab[0], r1);
-        Obj* o = sel_item(D_0035f200, i);
+        Tz__Select__SetItem(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, tab[0], r1);
+        Obj* o = sel_item(jiminy_list_sel, i);
         obj_xyoff(o);
         mc_as(o, w);
         setOffsetPos(o, 0, i * step);
@@ -90,14 +90,14 @@ void Tz__JmDic__SetupWorldSel(void) {
         o->x1a4 = bf;
         reset_alpha(o);
         Cur* c = (Cur*)(w + 0xA998) + i;
-        pz_cfo(c, id + 1, D_0035f14c, D_0035f148, D_0035f210, 2, -1, 0);
+        pz_cfo(c, id + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
         mc_as(c, o);
     }
     jmdic_build_world_mask();
     s32 cnt = 0;
     s32 sel = 0;
     for (i = 0; i < 19; i++) {
-        if ((u8)((*D_0035f5ac >> i) & 1)) {
+        if ((u8)((*jm_dic_work >> i) & 1)) {
             if (*jm_sel() >= 0 && *jm_sel() != 15 && i != 0) {
                 if (i - 1 == *jm_sel()) sel = cnt;
             }
@@ -120,17 +120,17 @@ void Tz__JmDic__SetupWorldSel(void) {
         n = jm_curpos(m);
         top = jm_curtop(m);
     }
-    Tz__Select__SetSelectMax(D_0035f200, cnt);
-    Tz__Select__SetCurrent(D_0035f200, n, 0, -1, -1);
-    Tz__Select__SetSelectTop(D_0035f200, top);
-    Tz__Select__SetPageMode(D_0035f200, 1);
-    set_field28_half(D_0035f200, 10);
+    Tz__Select__SetSelectMax(jiminy_list_sel, cnt);
+    Tz__Select__SetCurrent(jiminy_list_sel, n, 0, -1, -1);
+    Tz__Select__SetSelectTop(jiminy_list_sel, top);
+    Tz__Select__SetPageMode(jiminy_list_sel, 1);
+    set_field28_half(jiminy_list_sel, 10);
     id = D_0035f3d4;
     if (cnt > 10) n = cnt; else n = 10;
-    s32 a = yi_unit(lay_get(D_0035f210), D_0035f14c);
-    s32 b = yi_img(lay_get(D_0035f210)->img, D_0035f148);
-    Tz__ScrollBar__Create(D_0035f214, id, a, b, jm_scrbar(), n, 10, w2, 0);
-    Tz__ScrollBar__SetPos(D_0035f214, top);
+    s32 a = yi_unit(lay_get(jiminy_layout), D_0035f14c);
+    s32 b = yi_img(lay_get(jiminy_layout)->img, D_0035f148);
+    Tz__ScrollBar__Create(jiminy_scroll_bar, id, a, b, jm_scrbar(), n, 10, w2, 0);
+    Tz__ScrollBar__SetPos(jiminy_scroll_bar, top);
     Tz__JmDic__UpdateWorldSel();
     Tz__JmDic__UpdateHelpMess();
     jm_hide(1);
@@ -143,7 +143,7 @@ namespace n0029b378 {
 // 00180f28: moved to src/yasui/libys/progress.cpp
 
 
-extern u32 D_0035f200 asm("D_0035f200");
+extern u32 jiminy_list_sel asm("jiminy_list_sel");
 s32 select_update_input(u32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 func_00287bc0(void) asm("func_00287bc0");
@@ -180,7 +180,7 @@ s32 func_0028b038(u32) asm("func_0028b038");
 void func_002765e8(s32, s32, s32) asm("func_002765e8");
 void func_002766b0(s32) asm("func_002766b0");
 struct SelState { u32 f0; s8 cur; };
-extern SelState* D_0035f5ac asm("D_0035f5ac");
+extern SelState* jm_dic_work asm("jm_dic_work");
 s32 func_00287c10(void) asm("func_00287c10");
 void Tz__JmDic__LeaveAll(s32) asm("Tz__JmDic__LeaveAll");
 void Tz__JmDic__SetupCharaSel(void) asm("Tz__JmDic__SetupCharaSel");
@@ -193,11 +193,11 @@ void func_0028fb28(s32, s32) asm("func_0028fb28");
 void Tz__JmDic__CtrlWorldSel(void) asm("Tz__JmDic__CtrlWorldSel");
 void Tz__JmDic__CtrlWorldSel(void)
 {
-    s32 sel = select_update_input(D_0035f200);
+    s32 sel = select_update_input(jiminy_list_sel);
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200) || Tz__Jiminy__isExistSeqTbl()) {
+        if (Tz__Jiminy__isExistParent() || func_0028acc8(jiminy_list_sel) || Tz__Jiminy__isExistSeqTbl()) {
             if (sel != -1) {
                 menu_pad_mask_add(0);
                 Tz__JmDic__LeaveAll(func_00287c10());
@@ -208,7 +208,7 @@ void Tz__JmDic__CtrlWorldSel(void)
         Tz__JmDic__LeaveAll(func_00287c10());
         func_00287c30();
         s32 k = func_00287bc0();
-        func_0028af18(D_0035f200, 115);
+        func_0028af18(jiminy_list_sel, 115);
         Tz__Jiminy__SetParentSeqNum(func_00276358(), 0);
         if (k == 13) {
             Tz__Jiminy__LoadData(13);  // state_dispatch_0_1_2
@@ -220,12 +220,12 @@ void Tz__JmDic__CtrlWorldSel(void)
         if (k == 15) Tz__JmDic__SetupCharaSel();
         return;
     }
-    if ((sel != -1 || func_00289310(D_0035f200)) && !state_is_150()) {
+    if ((sel != -1 || func_00289310(jiminy_list_sel)) && !state_is_150()) {
         Tz__Jiminy__SetParentSeqNum(0, 2);
         Tz__Jiminy__SetLoopMainFrame();
     }
     if (st == 0 && state_is_150()) func_00287c90(1);  // state_is_150
-    if (func_00242848(Tz__MenuBase__PadSE(sel, func_00289310(D_0035f200), 1, (s32)Tz__JmDic__SelCheck, 1)) == 0) {
+    if (func_00242848(Tz__MenuBase__PadSE(sel, func_00289310(jiminy_list_sel), 1, (s32)Tz__JmDic__SelCheck, 1)) == 0) {
         switch (sel) {
         case -1: break;
         case -4:
@@ -240,13 +240,13 @@ void Tz__JmDic__CtrlWorldSel(void)
             func_00287cc0(2);
             break;
         default: {
-            D_0035f5ac->cur = Tz__JmDic__GetCur2World(-1);
-            func_0028fb28(1, Tz__JmWorldSel__GetId2WorldName(D_0035f5ac->cur, 0));
+            jm_dic_work->cur = Tz__JmDic__GetCur2World(-1);
+            func_0028fb28(1, Tz__JmWorldSel__GetId2WorldName(jm_dic_work->cur, 0));
             Tz__JmDic__FadeOutAll();
             Tz__Jiminy__FadeOutHelp();
             s32 a = func_00287bc0();
-            s32 b = func_002891e8(D_0035f200);
-            func_002765e8(a, b, func_0028b038(D_0035f200));
+            s32 b = func_002891e8(jiminy_list_sel);
+            func_002765e8(a, b, func_0028b038(jiminy_list_sel));
             func_002765e8(15, 0, 0);
             Tz__Jiminy__SetParentSeqNum(0, 1);
             func_00287c00(15);
@@ -266,12 +266,12 @@ void Tz__JmDic__CtrlWorldSel(void)
 namespace n0029b698 {
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
-extern s32 D_0035f200 asm("D_0035f200");
-extern s32 D_0035f210 asm("D_0035f210");
-extern s32 D_0035f214 asm("D_0035f214");
+extern s32 jiminy_list_sel asm("jiminy_list_sel");
+extern s32 jiminy_layout asm("jiminy_layout");
+extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 struct SelState { u32 f0; s8 f4; s8 cnt; };
-extern SelState* D_0035f5ac asm("D_0035f5ac");
+extern SelState* jm_dic_work asm("jm_dic_work");
 struct Lay { u8 pad[40]; s32 img; };
 struct Obj { u8 pad[408]; s32 x198; u8 pad2[8]; u32 x1a4; u8 pad3[4]; s32 x1ac; s32 x1b0; void* x1b4; };
 struct Cur { u8 pad[408]; };
@@ -333,18 +333,18 @@ void Tz__JmDic__SetupCharaSel(void) {
     }
     id = D_0035f3d4 - 1;
     Tz__Jiminy__CreateCover();
-    pz_cfo(w, id, D_0035f14c, D_0035f148, D_0035f210, 90, -1, 0);
+    pz_cfo(w, id, D_0035f14c, D_0035f148, jiminy_layout, 90, -1, 0);
     obj_xyoff(w);
     mc_as(w, cam);
     w2 = w + 0x4C8;
-    pz_cfo(w2, id, D_0035f14c, D_0035f148, D_0035f210, 95, -1, 0);
+    pz_cfo(w2, id, D_0035f14c, D_0035f148, jiminy_layout, 95, -1, 0);
     obj_xyoff(w2);
     mc_as(w2, cam);
     step = yi_cr(w + 0x18);
     id = D_0035f3d4;
     for (i = 0; i < 10; i++) {
-        Tz__Select__SetItem(D_0035f200, i, D_0035f14c, D_0035f148, D_0035f210, -1, tab[0], tab[1]);
-        Obj* o = sel_item(D_0035f200, i);
+        Tz__Select__SetItem(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, tab[0], tab[1]);
+        Obj* o = sel_item(jiminy_list_sel, i);
         obj_xyoff(o);
         mc_as(o, w);
         setOffsetPos(o, 0, i * step);
@@ -352,28 +352,28 @@ void Tz__JmDic__SetupCharaSel(void) {
         o->x1a4 = (3u << 29) | 8;
         reset_alpha(o);
         Cur* c = (Cur*)(w + 0xA998) + i;
-        pz_cfo(c, id + 1, D_0035f14c, D_0035f148, D_0035f210, 2, -1, 0);
+        pz_cfo(c, id + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
         mc_as(c, o);
     }
     Tz__JmDic__GetCharaIdx();
-    s32 cnt = D_0035f5ac->cnt;
+    s32 cnt = jm_dic_work->cnt;
     s32 a0 = jm_curpos(15);
     s32 a1 = jm_curtop(15);
-    Tz__Select__SetSelectMax(D_0035f200, cnt ? cnt : 1);
-    Tz__Select__SetCurrent(D_0035f200, a0, 0, -1, -1);
-    Tz__Select__SetSelectTop(D_0035f200, a1);
-    Tz__Select__SetPageMode(D_0035f200, 1);
-    set_field28_half(D_0035f200, 10);
+    Tz__Select__SetSelectMax(jiminy_list_sel, cnt ? cnt : 1);
+    Tz__Select__SetCurrent(jiminy_list_sel, a0, 0, -1, -1);
+    Tz__Select__SetSelectTop(jiminy_list_sel, a1);
+    Tz__Select__SetPageMode(jiminy_list_sel, 1);
+    set_field28_half(jiminy_list_sel, 10);
     if (cnt == 0) {
         jm_x(1);
-        func_0028af28(D_0035f200, 16);
+        func_0028af28(jiminy_list_sel, 16);
     }
     id = D_0035f3d4;
     if (cnt > 10) n = cnt; else n = 10;
-    s32 a = yi_unit(lay_get(D_0035f210), D_0035f14c);
-    s32 b = yi_img(lay_get(D_0035f210)->img, D_0035f148);
-    Tz__ScrollBar__Create(D_0035f214, id, a, b, jm_scrbar(), n, 10, w2, 0);
-    Tz__ScrollBar__SetPos(D_0035f214, a1);
+    s32 a = yi_unit(lay_get(jiminy_layout), D_0035f14c);
+    s32 b = yi_img(lay_get(jiminy_layout)->img, D_0035f148);
+    Tz__ScrollBar__Create(jiminy_scroll_bar, id, a, b, jm_scrbar(), n, 10, w2, 0);
+    Tz__ScrollBar__SetPos(jiminy_scroll_bar, a1);
     Tz__JmDic__UpdateCharaSel();
     Tz__JmDic__UpdateNewMark();
     Tz__JmDic__UpdateHelpMess();

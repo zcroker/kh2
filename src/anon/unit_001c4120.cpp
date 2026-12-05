@@ -189,7 +189,7 @@ struct Pos1c4520 {
     Pos1c4520(f32 ax, f32 ay, f32 az) { x = ax; y = ay; z = az; w = 0; }
 } __attribute__((aligned(16)));
 struct Obj1c4520 { u8 p0[81]; u8 variant; u8 p52[2]; void* update; s32 height; u8 p5c[4]; };
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 rand_state asm("rand_state");
 extern s32 D_00351604 asm("D_00351604");
 extern s32 D_00351608 asm("D_00351608");
 extern u8 D_0035160c asm("D_0035160c");
@@ -207,16 +207,16 @@ Obj1c4520* YS__SIZEBLOCK__alloc(void*, s32, void*) asm("YS__SIZEBLOCK__alloc");
 void YS__CROWDEFFECT__CROWDEFFECT(Obj1c4520*, Mgr1c4520*, Pos1c4520*, Pos1c4520*) asm("YS__CROWDEFFECT__CROWDEFFECT");
 void YS__CROWD_M_EX660__ActionIdle(void) asm("YS__CROWD_M_EX660__ActionIdle");
 static inline f32 frand_1c4520(f32 max) {
-    D_003638d0 = D_003638d0 * 0x10dcd;
-    return (f32)D_003638d0 * 2.3283064e-10f * max;
+    rand_state = rand_state * 0x10dcd;
+    return (f32)rand_state * 2.3283064e-10f * max;
 }
 static inline f32 frange_1c4520(f32 lo, f32 hi) {
-    D_003638d0 = D_003638d0 * 0x10dcd;
-    return lo + (f32)D_003638d0 * 2.3283064e-10f * (hi - lo);
+    rand_state = rand_state * 0x10dcd;
+    return lo + (f32)rand_state * 2.3283064e-10f * (hi - lo);
 }
 static inline s32 irand_1c4520(s32 n) {
-    D_003638d0 = D_003638d0 * 0x10dcd;
-    return ((u64)D_003638d0 * n) >> 32;
+    rand_state = rand_state * 0x10dcd;
+    return ((u64)rand_state * n) >> 32;
 }
 Mgr1c4520* YS__CROWD_M_EX660__Create(void* parent, Pos1c4520* centre) asm("YS__CROWD_M_EX660__Create");
 Mgr1c4520* YS__CROWD_M_EX660__Create(void* parent, Pos1c4520* centre)
@@ -326,7 +326,7 @@ extern Wave D_01d49590[8] asm("D_01d49590");
 extern FMtx D_01d49610 asm("D_01d49610");
 extern s32 D_01d49650 asm("D_01d49650");
 extern FVec D_00352a60 asm("D_00352a60");
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 rand_state asm("rand_state");
 s32 get_global_byte_35d60c(void) asm("get_global_byte_35d60c");
 void YS__DEADREQUEST__Clear(void) asm("YS__DEADREQUEST__Clear");
 s32 global_pair_diff(void) asm("global_pair_diff");
@@ -345,8 +345,8 @@ void func_0016c018(void*, s32, s32) asm("func_0016c018");
 
 static inline f32 sgnsq2(f32 x) { f32 r; if (0.0f < x) r = x * x; else r = -(x * x); return r; }
 static inline f32 frange(f32 lo, f32 hi) {
-    D_003638d0 = D_003638d0 * 0x10dcd;
-    return lo + (f32)D_003638d0 * 2.3283064e-10f * (hi - lo);
+    rand_state = rand_state * 0x10dcd;
+    return lo + (f32)rand_state * 2.3283064e-10f * (hi - lo);
 }
 
 void YS__CROWD_M_EX660___OVR_exec(void* obj) asm("YS__CROWD_M_EX660___OVR_exec");

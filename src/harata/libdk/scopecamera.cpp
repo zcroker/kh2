@@ -38,8 +38,8 @@ struct C8708 { V4 p0; u8 pad[80]; V4 p96; u8 pad2[16]; V4 p128; };
 extern u8* D_0034a990;  // target object
 extern f32 D_0034a994;  // eye height offset
 
-extern f32 D_0034a998;  // blend factor
-extern f32 D_0034a99c;  // look distance
+extern f32 dk_light_fadeout;  // blend factor
+extern f32 dk_light_fadein;  // look distance
 extern V4 D_0034a9a0;   // eye position
 
 extern "C" {
@@ -54,9 +54,9 @@ void dk__ScopeCamera__update(C8708* o) {
     a.y -= D_0034a994;
     d = a - D_0034a9a0;
     Normalize(&d);
-    MulS(&d, D_0034a99c);
+    MulS(&d, dk_light_fadein);
     d = D_0034a9a0 + d;
-    o->p96 = Lerp(a, d, D_0034a998);
+    o->p96 = Lerp(a, d, dk_light_fadeout);
     o->p128 = D_0034a9a0;
     o->p0 = D_0034a9a0;
 }
@@ -66,8 +66,8 @@ void dk__ScopeCamera__start(u8* obj, f32 f) {
     *(u32*)(func_00140df0() + 64) = 7;
     D_0034a990 = obj;
     D_0034a994 = f;
-    D_0034a998 = 0.5f;
-    D_0034a99c = 10.0f;
+    dk_light_fadeout = 0.5f;
+    dk_light_fadein = 10.0f;
     asm volatile("sqc2 $vf0, 0(%0)" : : "r"(&D_0034a9a0) : "memory");
 }
 

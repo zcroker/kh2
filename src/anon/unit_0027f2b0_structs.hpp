@@ -6,7 +6,7 @@
 #include "unit_00239988_seq.hpp"
 #include <stddef.h>
 
-// Common base of the menu objects (0x18 bytes, vtable D_00347f98).
+// Common base of the menu objects (0x18 bytes, vtable dk_obj2d_vtable).
 struct GpBase {
     u32 vt;                 // 0x00
     u8 pad_0x4[8];
@@ -14,7 +14,7 @@ struct GpBase {
     u8 pad_0x10[8];
 };
 
-// dk::Sprite work (0x198 bytes, vtable D_00347e60).
+// dk::Sprite work (0x198 bytes, vtable dk_sprite_vtable).
 struct GpSprite {
     GpBase base;            // 0x000
     SeqObj seq;             // 0x018 built by func_00239700
@@ -29,7 +29,7 @@ struct GpSprite {
     u8 pad_0x196[2];
 };
 
-// A sprite with a text pointer (0x1b4 bytes, vtable D_00347e40).
+// A sprite with a text pointer (0x1b4 bytes, vtable dk_sprite_message_vtable).
 struct GpTextSprite {
     GpSprite spr;           // 0x000
     u32 text;               // 0x198 message address

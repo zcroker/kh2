@@ -20,8 +20,8 @@ struct I20c580 { u8 pad[0x20]; u16 busy; u8 pad2[0xa0 - 0x22]; };
 struct M20c580 { I20c580* items; u8* buf; s32 n; s32 pad; u16 tick; };
 struct C20c580 { s32 pad; s32 x4; u8 pad2[4]; u16 max; u16 period; };
 struct G20c580 { u8 pad[0xa8]; u64 flags; };
-extern G20c580* D_01d9e6e0 asm("D_01d9e6e0");
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
+extern G20c580* ppp_part_mng asm("ppp_part_mng");
+extern s32 ppp_stop asm("ppp_stop");
 void megabirth_model_filter_emit(void*, void*, void*, u8*) asm("megabirth_model_filter_emit");
 void megabirth_model_filter_calc(M20c580*, C20c580*, I20c580*, s32, u8*) asm("megabirth_model_filter_calc");
 /*TARGET 0020c580*/
@@ -31,8 +31,8 @@ void megabirth_model_filter_update(M20c580* m, C20c580* c, s32 a2) {
     I20c580* it = m->items;
     u8* buf = m->buf;
     s32 n = m->n;
-    if (D_01d9ea9c != 0) return;
-    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (ppp_stop != 0) return;
+    if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
     if (c->x4 == 0xffff) return;
     m->tick++;
     for (s32 i = 0; i < n; i++) {
@@ -56,7 +56,7 @@ namespace n0020c6c0 {
 struct VG { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct EmG { u8* parts; u8* work; s32 count; f32 f12; u16 timer; u8 on; };
 struct CtxG { u8 pad0[12]; s32* off; };
-extern u8* D_01d9e6e4 asm("D_01d9e6e4");
+extern u8* ppp_data_header asm("ppp_data_header");
 extern VG D_01d9e7f0 asm("D_01d9e7f0");
 extern VG D_00354bc0 asm("D_00354bc0");
 u8* pppAlloc(u8*, s32) asm("pppAlloc");
@@ -71,10 +71,10 @@ void func_0020c6c0(u8* base, u8* d, CtxG* c) {
     EmG* e = (EmG*)(b + 160);
     if (e->parts == 0) {
         e->count = ((PppMbFilterDef*)d)->count;
-        if ((e->parts = pppAlloc(D_01d9e6e4, e->count * 160)) != 0)
+        if ((e->parts = pppAlloc(ppp_data_header, e->count * 160)) != 0)
             memset(e->parts, 0, e->count * 160);
         if (((PppMbFilterDef*)d)->use_work) {
-            if ((e->work = pppAlloc(D_01d9e6e4, e->count << 5)) != 0)
+            if ((e->work = pppAlloc(ppp_data_header, e->count << 5)) != 0)
                 memset(e->work, 0, e->count << 5);
         }
     }
@@ -134,7 +134,7 @@ struct Src20c860 { f32 pos[4]; u8 pad16[24]; union { u64 xy; s32 r[2]; } rot; s3
 struct Par20c860 { u8 pad[224]; f32 hs; f32 ho; };
 extern u8 D_01d9ea40[] asm("D_01d9ea40");
 extern u8 D_01d9e730[] asm("D_01d9e730");
-extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
+extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void func_002f4000_x15402(f32* m) asm("sceVu0UnitMatrix");
 void sceVu0RotMatrix(f32* o, void* a, f32* v) asm("sceVu0RotMatrix");
 void func_002f3d08_x15404(f32* o, void* a, void* b) asm("sceVu0MulMatrix");
@@ -164,7 +164,7 @@ f32 megabirth_model_filter_set_matrix(void* self, f32* m, Par20c860* par, void* 
     m[13] *= par->hs;
     z = m[14];
     m[13] += par->ho;
-    func_002f3d08_x15404(m, D_01d9e8c0, m);
+    func_002f3d08_x15404(m, ppp_proj_matrix, m);
     return z;
 }
 }  // namespace n0020c860
@@ -224,8 +224,8 @@ struct Hdr20c9d0 { u8 pad[4]; s32 off4; s32 off8; };
 struct Arg20c9d0 { u8 pad[12]; Hdr20c9d0* h; };
 struct Par20c9d0 { u8 pad[4]; s32 idx; u8 f8; u8 pad9[0xd0 - 9]; f32 dist; f32 range; };
 struct Obj20c9d0 { u8 pad[64]; };
-extern Tbl20c9d0* D_01d9e6e4 asm("D_01d9e6e4");
-extern Ctx20c9d0* D_01d9e6e8 asm("D_01d9e6e8");
+extern Tbl20c9d0* ppp_data_header asm("ppp_data_header");
+extern Ctx20c9d0* ppp_cur_pobj asm("ppp_cur_pobj");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 s32 megabirth_model_filter_can_emit(Grp20c9d0*, Par20c9d0*) asm("megabirth_model_filter_can_emit");
@@ -249,7 +249,7 @@ void pppRyjDrawMegaBirthModelFilter(u8* base, Par20c9d0* par, Arg20c9d0* arg)
     f32 m[16];
     Param20c9d0 p;
     megabirth_model_filter_nop(&o, par, g);
-    Ent20c9d0* ent = &D_01d9e6e4->ents[idx];
+    Ent20c9d0* ent = &ppp_data_header->ents[idx];
     u16* d = ent->data;
     p.f44 = 0;
     p.p2c = 0;
@@ -257,8 +257,8 @@ void pppRyjDrawMegaBirthModelFilter(u8* base, Par20c9d0* par, Arg20c9d0* arg)
     p.p24 = 0;
     p.b0a = 0;
     p.f1c = 0;
-    p.f38 = D_01d9e6e8->f90;
-    p.f3c = D_01d9e6e8->f94;
+    p.f38 = ppp_cur_pobj->f90;
+    p.f3c = ppp_cur_pobj->f94;
     p.p04 = D_01d9eac0;
     p.flags = 4;
     p.f0c = 0;
@@ -352,7 +352,7 @@ void func_0020cd50(void) {
 // 0020cda8 (was gap, written for the unit)
 namespace n0020cda8 {
 struct EmG { u8* parts; u8* work; s32 count; f32 f12; u16 timer; u8 on; };
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern u8* ppp_part_mng asm("ppp_part_mng");
 void func_0020cda8(u8* base, u8* c) asm("func_0020cda8");
 void func_0020cda8(u8* base, u8* c) {
     EmG* e = (EmG*)(base + (*(s32**)(c + 12))[2] + 160);
@@ -362,7 +362,7 @@ void func_0020cda8(u8* base, u8* c) {
     e->timer = 0;
     e->f12 = 1.0f;
     e->parts = 0;
-    D_01d9e6e0[171] = 1;
+    ppp_part_mng[171] = 1;
 }
 }  // namespace n0020cda8
 
@@ -410,11 +410,11 @@ void pppRyjDrawMegaBirthUserCtrl(u32 a0, u8* a1) {
 
 // 0020ceb0 (was gap, written for the unit)
 namespace n0020ceb0 {
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern u8* ppp_part_mng asm("ppp_part_mng");
 void func_0020ceb0(void) asm("func_0020ceb0");
 void func_0020ceb0(void) {
-    D_01d9e6e0[171] = 1;
-    D_01d9e6e0[168] = 3;
+    ppp_part_mng[171] = 1;
+    ppp_part_mng[168] = 3;
 }
 }  // namespace n0020ceb0
 
@@ -441,11 +441,11 @@ void pppRyjDrawMegaBirthUserCtrl2(u32 a0, u32 a1) {
 
 // 0020cf40 (was gap, written for the unit)
 namespace n0020cf40 {
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern u8* ppp_part_mng asm("ppp_part_mng");
 void func_0020cf40(void) asm("func_0020cf40");
 void func_0020cf40(void) {
-    D_01d9e6e0[171] = 1;
-    D_01d9e6e0[168] = 3;
+    ppp_part_mng[171] = 1;
+    ppp_part_mng[168] = 3;
 }
 }  // namespace n0020cf40
 
@@ -468,11 +468,11 @@ void pppRyjDrawMegaBirthUserCtrl3(u32 a, u8* e) {
 
 // 0020cfb8 (was gap, written for the unit)
 namespace n0020cfb8 {
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern u8* ppp_part_mng asm("ppp_part_mng");
 void func_0020cfb8(void) asm("func_0020cfb8");
 void func_0020cfb8(void) {
-    D_01d9e6e0[171] = 1;
-    D_01d9e6e0[168] = 3;
+    ppp_part_mng[171] = 1;
+    ppp_part_mng[168] = 3;
 }
 }  // namespace n0020cfb8
 
@@ -490,12 +490,12 @@ struct Motion {
     void AddPos(f32 x, f32 y, f32 z) { pos.x += x; pos.y += y; pos.z += z; }
 };
 struct MotionDef { s32 id; Vec3 p, v, a; f32 s, sv, sa; };
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern s32 ppp_stop asm("ppp_stop");
+extern u8* ppp_part_mng asm("ppp_part_mng");
 void func_0020cfd8(u8* base, MotionDef* d, u8* c) asm("func_0020cfd8");
 void func_0020cfd8(u8* base, MotionDef* d, u8* c) {
-    if (D_01d9ea9c != 0) return;
-    if (((PppState*)D_01d9e6e0)->flags & 0xff0000ff00ULL) return;
+    if (ppp_stop != 0) return;
+    if (((PppState*)ppp_part_mng)->flags & 0xff0000ff00ULL) return;
     u8* b = base + ((PppCmd*)c)->offs[0];
     Motion* m = (Motion*)(b + 160);
     if (d->id == ((PppObj*)base)->id) {

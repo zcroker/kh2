@@ -30,7 +30,7 @@ struct AllocVt321 {
 };
 CHECK_OFS_321(AllocVt321, free, 4);
 
-// Object behind the global D_00347f80: the allocator pointer is at +20.
+// Object behind the global dk_obj2d_heap: the allocator pointer is at +20.
 struct HeapRoot321 {
     u8 pad_0x0[20];
     u32 alloc;
@@ -52,7 +52,7 @@ CHECK_OFS_321(Obj3503e0, sub_vt, 0x9bc);
 CHECK_OFS_321(Obj3503e0, nodes, 0x9dc);
 CHECK_SIZE_321(Obj3503e0, 0x9f4);
 
-// 436-byte element (final vtable D_00347e40): sub-objects at +12 and +24, a word at +408.
+// 436-byte element (final vtable dk_sprite_message_vtable): sub-objects at +12 and +24, a word at +408.
 struct Elem436_321 {
     u32 vt;
     u8 pad_0x4[8];
@@ -66,7 +66,7 @@ CHECK_OFS_321(Elem436_321, m18, 24);
 CHECK_OFS_321(Elem436_321, field_198, 408);
 CHECK_SIZE_321(Elem436_321, 436);
 
-// 408-byte element (vtable D_00347e60): a word at +12, sub-object at +24.
+// 408-byte element (vtable dk_sprite_vtable): a word at +12, sub-object at +24.
 struct Elem408_321 {
     u32 vt;
     u8 pad_0x4[8];
@@ -92,7 +92,7 @@ CHECK_OFS_321(MusicalBase321, field_1b0, 0x1b0);
 CHECK_OFS_321(MusicalBase321, field_1b4, 0x1b4);
 CHECK_SIZE_321(MusicalBase321, 440);
 
-// Object with vtable D_0035e1b8 (sa__MUSICAL_COMBO): member arrays from +440, a sub-object at +2560.
+// Object with vtable sa_musical_combo_vtable (sa__MUSICAL_COMBO): member arrays from +440, a sub-object at +2560.
 struct Musical35e1b8_321 {
     MusicalBase321 base;
     u8 elems_1b8[2120];

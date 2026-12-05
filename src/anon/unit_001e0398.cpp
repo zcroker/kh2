@@ -31,7 +31,7 @@ extern "C" {
 void disp_set_offset(s16, s16);
 void fabsf(f32);
 f32 sinf(f32);
-extern f32 D_00349e10;  // frame time
+extern f32 dk_vsync_func_frame_time;  // frame time
 }
 
 PadWave::PadWave() {
@@ -79,12 +79,12 @@ void PadWave::update() {
     }
     p1 = per1;
     if (p1 > 0.0f) {
-        ph1 += D_00349e10;
+        ph1 += dk_vsync_func_frame_time;
         while (ph1 >= p1) ph1 -= p1;
     }
     p2 = per2;
     if (p2 > 0.0f) {
-        f32 d = D_00349e10;
+        f32 d = dk_vsync_func_frame_time;
         f32 ph = ph2 + d;
         ph2 = ph;
         if (ph >= p2) {
@@ -92,16 +92,16 @@ void PadWave::update() {
             ph2 = ph;
         }
     }
-    a1 += v1 * D_00349e10;
+    a1 += v1 * dk_vsync_func_frame_time;
     a1 = clampf(a1, 0.0f, 16.0f);
-    a2 += v2 * D_00349e10;
+    a2 += v2 * dk_vsync_func_frame_time;
     a2 = clampf(a2, 0.0f, 16.0f);
     a = sinf(ph1 / p1 * 3.1415927f * 2.0f - 3.1415927f) * a1;
     b = sinf(ph2 / per2 * 3.1415927f * 2.0f - 3.1415927f) * a2;
     fabsf(a);
     fabsf(b);
     disp_set_offset((s16)(s32)a, (s16)(s32)b);
-    t -= D_00349e10;
+    t -= dk_vsync_func_frame_time;
     t = maxf(t, 0.0f);
 }
 

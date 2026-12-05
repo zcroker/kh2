@@ -6,7 +6,7 @@
 
 #define U2D96D8_CHECK(T, f, off) typedef char check_##T##_##f[((unsigned)&((T*)0)->f == (off)) ? 1 : -1]
 
-// Ti::MGHachimitsu game object (global D_00361f60).
+// Ti::MGHachimitsu game object (global ti_mini_game_current).
 struct HachiGame {
     u8 pad_0x000[0xc9];
     u8 over;             // 0xc9, nothing runs while set

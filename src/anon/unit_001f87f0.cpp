@@ -15,11 +15,11 @@ struct Ring { u8 n; u8 cur; u16 f2; u16 f4; u16 f6; u8 pad[8]; V arr[1]; };
 struct Prm { u8 p0[4]; s32 id; u8 p8[4]; s16 c1[4]; f32 w1; f32 len; u16 num; u8 world; u8 noadd; u8 f32_; };
 struct Ctx { u8 p[12]; s32* ofs; };
 struct Draw { u16 f0; u16 flags; u8 rgba[4]; u16 f8, fa, fc, fe; M* mtx; s32 f14; u8 f18; u8 p19[3]; s32 f1c; u8 pad[16]; };
-extern G4* D_01d9e6e4 asm("D_01d9e6e4");
-extern G8* D_01d9e6e8 asm("D_01d9e6e8");
+extern G4* ppp_data_header asm("ppp_data_header");
+extern G8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern M D_01d9e730 asm("D_01d9e730");
-extern M D_01d9e840 asm("D_01d9e840");
-extern M D_01d9e8c0 asm("D_01d9e8c0");
+extern M ppp_view_matrix asm("ppp_view_matrix");
+extern M ppp_proj_matrix asm("ppp_proj_matrix");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern f32 D_00354be0[] asm("D_00354be0");
 void sceVu0SubVector(V*, V*, V*) asm("sceVu0SubVector");
@@ -111,7 +111,7 @@ void func_001f87f0(u8* o, Prm* p, Ctx* c)
     seg = cnt;
     sceVu0SubVector(&a, &col, &pos);
     sceVu0DivVector(&step, &a, seg);
-    e = (Ent*)(D_01d9e6e4->f20 + p->id * 8);
+    e = (Ent*)(ppp_data_header->f20 + p->id * 8);
     r = (Ring*)(o + c->ofs[0] + 160);
     *(s32*)&dr.f8 = 0;
     dr.f18 = 0;
@@ -121,7 +121,7 @@ void func_001f87f0(u8* o, Prm* p, Ctx* c)
     if (p->f32_ == 1) dr.flags |= 0x10;
     dr.fc = 0; dr.fe = 0;
     K8* kk = e->t->k; spr = (u8*)e->t + kk[r->f6].f0;
-    sceVu0CopyMatrix(&mc, &D_01d9e6e8->m);
+    sceVu0CopyMatrix(&mc, &ppp_cur_pobj->m);
     vscale_xyz(&mc.r[0], &mc.r[0], D_00354be0[0]);
     vscale_xyz(&mc.r[1], &mc.r[1], D_00354be0[1]);
     
@@ -148,8 +148,8 @@ void func_001f87f0(u8* o, Prm* p, Ctx* c)
         vftoi_rgba(dr.rgba, &col);
         vscale_xyz(&pm->r[0], &mc.r[0], w);
         vscale_xyz(&mw.r[1], &mc.r[1], w);
-        if (p->world) vapply(&mw.r[3], &D_01d9e730, &pos); else vapply(&mw.r[3], &D_01d9e840, &pos);
-        vmulmat(pm, &D_01d9e8c0, pm);
+        if (p->world) vapply(&mw.r[3], &D_01d9e730, &pos); else vapply(&mw.r[3], &ppp_view_matrix, &pos);
+        vmulmat(pm, &ppp_proj_matrix, pm);
         dr.f14 = D_01d9eaa4;
         D_01d9eaa4 = func_0021d048(spr, &dr, e->f4);
         if (cnt == 0) return;

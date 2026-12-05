@@ -43,7 +43,7 @@ typedef struct Arg {
     u64 test;
 } Arg;
 typedef struct Scale { u8 pad[48]; f32 s[4]; } Scale;
-extern Scale* D_01d9e6e0;
+extern Scale* ppp_part_mng;
 
 typedef union { u64 d[2]; u128 q; } Tag;
 
@@ -321,7 +321,7 @@ s32 func_00220da0(Arg* a)
     w.pkt = w.pkt0 = a->pkt;
     w.stride = 48;
     CopyMatrix(w.m, a->mtx);
-    g = D_01d9e6e0;
+    g = ppp_part_mng;
     c = a->col;
     w.c0[0] = c->c0[0] * g->s[0];
     w.c0[1] = a->col->c0[1] * g->s[1];

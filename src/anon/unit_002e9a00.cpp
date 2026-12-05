@@ -378,8 +378,8 @@ static inline V operator+(const V& a, const V& b) {
 struct O {
     void** vt; u8 p4[56]; f32 f3c; u8 p40[2420]; u32 f9b4; f32 f9b8; f32 t; f32 tmax; u8 p9c4[12]; V pos;
 };
-extern f32 D_00349e10 asm("D_00349e10");
-extern u8* D_0034e948 asm("D_0034e948");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+extern u8* ys_player asm("ys_player");
 extern "C" f32 sinf(f32);
 V YS__OBJ__get_dir(O*) asm("YS__OBJ__get_dir");
 void set_rot(O*, f32) asm("_ZN2YS3OBJ7set_rotEf");
@@ -390,8 +390,8 @@ void dk__TREASURE_INFO__openPrizeInfo(u32) asm("dk__TREASURE_INFO__openPrizeInfo
 void func_002ea0f0(void*, O* o) asm("func_002ea0f0");
 void func_002ea0f0(void*, O* o)
 {
-    f32 t = o->t - D_00349e10;
-    u8* tgt = D_0034e948;
+    f32 t = o->t - dk_vsync_func_frame_time;
+    u8* tgt = ys_player;
     o->t = t;
     if (0.0f < t) {
         f32 k = t / o->tmax;

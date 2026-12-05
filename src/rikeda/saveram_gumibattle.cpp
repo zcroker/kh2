@@ -169,7 +169,7 @@ struct TRAP { void (*fn)(BD_VALUE*); u32 flags; };
 }  // namespace ryj
 
 extern "C" {
-ryj::TRAP D_00352b88[9] = {
+ryj::TRAP bd_trap_table_8[9] = {
     { ryj::trap_obj_target_radius, 0x40000001 },
     { ryj::trap_1e0b40, 0x40000001 },
     { ryj::trap_obj_set_xyzrot, 2 },

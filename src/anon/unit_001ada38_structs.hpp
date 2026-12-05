@@ -58,7 +58,7 @@ struct U1ada38CdFile {
     U1ada38IdxEntry* entry;  // 0x08
 };
 
-// Wait object kept in D_00350df8 while a voice file loads; pending is cleared by the load-done callback.
+// Wait object kept in ys_voice_read_end while a voice file loads; pending is cleared by the load-done callback.
 struct U1ada38VoiceWait {
     u32 field_00;  // 0x00
     u32 pending;   // 0x04
@@ -74,7 +74,7 @@ struct U1ada38Voice {
     s32 field_18;  // 0x18
 };
 
-// Parameter block behind the D_00352130 pointer (fields seen in this unit).
+// Parameter block behind the ys_pref_player pointer (fields seen in this unit).
 struct U1ada38Param {
     u8 pad_0x00[0xd8];
     f32 field_d8;  // 0xd8

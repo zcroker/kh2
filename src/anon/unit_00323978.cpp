@@ -19,17 +19,17 @@
 
 // 00323978 (was src/anon/batch_w270.cpp)
 namespace n00323978 {
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347e40[] asm("D_00347e40");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 void W270_ErrorRaise(void*) asm("_Z10ErrorRaisePv");
 void func_00239700(void*) asm("func_00239700");
 static inline void w270_init(u8* e) {
-    *(void**)e = D_00347f98;
+    *(void**)e = dk_obj2d_vtable;
     W270_ErrorRaise(e + 12);
-    *(void**)e = D_00347e60;
+    *(void**)e = dk_sprite_vtable;
     func_00239700(e + 24);
-    *(void**)e = D_00347e40;
+    *(void**)e = dk_sprite_message_vtable;
     *(u32*)(e + 408) = 0;
 }
 /*TARGET 00323978*/
@@ -93,18 +93,18 @@ void obj_copy_48_bytes(W26Blk* d, const W26Blk* s) {  // obj_copy_48_bytes
 // 00323b50 (was src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n00323b50 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
-extern u8 D_00347e60 asm("D_00347e60");
-extern u8 D_00347f98 asm("D_00347f98");
+extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
+extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 /*TARGET 00323b50*/
 u32 Tz__LaySeq__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16Tz__LaySeq__dtorjjjj");
 u32 Tz__LaySeq__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = func_00239870(r4, r5, r6, r7);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -120,7 +120,7 @@ void Tz__LaySeq__dtor_delete(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = *(u32*)(u32)&D_00347f80;
+    u32 base = *(u32*)(u32)&dk_obj2d_heap;
     u32 p = *(u32*)(base + 20);
     FnMgr fn = (FnMgr)*(u32*)(*(u32*)p + 4);
     fn(p, s0);
@@ -130,18 +130,18 @@ void Tz__LaySeq__dtor_delete(u32 self) {
 // 00323bf0 (was src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n00323bf0 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
-extern u8 D_00347e60 asm("D_00347e60");
-extern u8 D_00347f98 asm("D_00347f98");
+extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
+extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 /*TARGET 00323bf0*/
 u32 Tz__LaySeqMess__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20Tz__LaySeqMess__dtorjjjj");
 u32 Tz__LaySeqMess__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = func_00239870(r4, r5, r6, r7);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -157,7 +157,7 @@ void Tz__LaySeqMess__dtor_delete(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = *(u32*)(u32)&D_00347f80;
+    u32 base = *(u32*)(u32)&dk_obj2d_heap;
     u32 p = *(u32*)(base + 20);
     FnMgr fn = (FnMgr)*(u32*)(*(u32*)p + 4);
     fn(p, s0);
@@ -167,18 +167,18 @@ void Tz__LaySeqMess__dtor_delete(u32 self) {
 // 00323c90 (was src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n00323c90 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
-extern u8 D_00347e60 asm("D_00347e60");
-extern u8 D_00347f98 asm("D_00347f98");
+extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
+extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 /*TARGET 00323c90*/
 u32 func_00323c90(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00323c90jjjj");
 u32 func_00323c90(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = func_00239870(r4, r5, r6, r7);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -194,7 +194,7 @@ void func_00323cd0(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = *(u32*)(u32)&D_00347f80;
+    u32 base = *(u32*)(u32)&dk_obj2d_heap;
     u32 p = *(u32*)(base + 20);
     FnMgr fn = (FnMgr)*(u32*)(*(u32*)p + 4);
     fn(p, s0);
@@ -204,18 +204,18 @@ void func_00323cd0(u32 self) {
 // 00323d30 (was src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n00323d30 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
-extern u8 D_00347e60 asm("D_00347e60");
-extern u8 D_00347f98 asm("D_00347f98");
+extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
+extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 /*TARGET 00323d30*/
 u32 Tz__LightCur__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18Tz__LightCur__dtorjjjj");
 u32 Tz__LightCur__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = func_00239870(r4, r5, r6, r7);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -231,7 +231,7 @@ void Tz__LightCur__dtor_delete(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = *(u32*)(u32)&D_00347f80;
+    u32 base = *(u32*)(u32)&dk_obj2d_heap;
     u32 p = *(u32*)(base + 20);
     FnMgr fn = (FnMgr)*(u32*)(*(u32*)p + 4);
     fn(p, s0);
@@ -264,7 +264,7 @@ void Tz__HelpGra__dtor_delete(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = *(u32*)(u32)&D_00347f80;
+    u32 base = *(u32*)(u32)&dk_obj2d_heap;
     u32 p = *(u32*)(base + 20);
     FnMgr fn = (FnMgr)*(u32*)(*(u32*)p + 4);
     fn(p, s0);
@@ -276,17 +276,17 @@ namespace n00323e98 {
 // 0x00304ba8: definition moved into src/newlib/libc/reent.c
 
 // ---- 00323e98
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347e40[] asm("D_00347e40");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 void func_0031a838(u8*) asm("func_0031a838");
 void func_00239700(u8*) asm("func_00239700");
 static inline void ctor_323(u8* e) {
-    *(u32*)e = (u32)D_00347f98;
+    *(u32*)e = (u32)dk_obj2d_vtable;
     func_0031a838(e + 12);
-    *(u32*)e = (u32)D_00347e60;
+    *(u32*)e = (u32)dk_sprite_vtable;
     func_00239700(e + 24);
-    *(u32*)e = (u32)D_00347e40;
+    *(u32*)e = (u32)dk_sprite_message_vtable;
     *(u32*)(e + 408) = 0;
 }
 /*TARGET 00323e98*/
@@ -314,29 +314,29 @@ void func_00323e98(u8* p) {
 namespace n00323fd8 {
 void func_0031a838(u8*) asm("func_0031a838");
 void func_00239700(u8*) asm("func_00239700");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347e40[] asm("D_00347e40");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 static inline void CtorC(u8* q) {
-    *(u32*)q = (u32)D_00347f98;
+    *(u32*)q = (u32)dk_obj2d_vtable;
     func_0031a838(q + 12);
-    *(u32*)q = (u32)D_00347e60;
+    *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
     *(u32*)(q + 408) = 0;
-    *(u32*)q = (u32)D_00347e40;
+    *(u32*)q = (u32)dk_sprite_message_vtable;
 }
 static inline void CtorB(u8* q) {
     *(u32*)(q + 12) = 0;
-    *(u32*)q = (u32)D_00347e60;
+    *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
 }
 static inline void CtorArr(u8* q) { for (s32 i = 4; i != -1; i--, q += 436) CtorC(q); }
 static inline void CtorC2(u8* q) {
-    *(u32*)q = (u32)D_00347f98;
+    *(u32*)q = (u32)dk_obj2d_vtable;
     func_0031a838(q + 12);
-    *(u32*)q = (u32)D_00347e60;
+    *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
-    *(u32*)q = (u32)D_00347e40;
+    *(u32*)q = (u32)dk_sprite_message_vtable;
     *(u32*)(q + 408) = 0;
 }
 /*TARGET 00323fd8*/
@@ -358,25 +358,25 @@ void func_00323fd8(u8* p) {
 
 // 003241a0 (was src/anon/batch_w3901.s)
 namespace n003241a0 {
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347e40[] asm("D_00347e40");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 void func_0031a838(u8*) asm("func_0031a838");
 void func_00239700(u8*) asm("func_00239700");
-// 408-byte element (vtable D_00347e60, sequence at +24).
+// 408-byte element (vtable dk_sprite_vtable, sequence at +24).
 static inline void CtorB(u8* q) {
     *(u32*)(q + 12) = 0;
-    *(u32*)q = (u32)D_00347e60;
+    *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
 }
-// 436-byte element (vtable chain D_00347f98 -> D_00347e60 -> D_00347e40). One constructor for every
+// 436-byte element (vtable chain dk_obj2d_vtable -> dk_sprite_vtable -> dk_sprite_message_vtable). One constructor for every
 // use below. The last vtable's address is taken before the sequence constructor call, so it is
 // already in a register when the first of the three single members is built.
 static inline void CtorC(u8* q) {
-    *(u32*)q = (u32)D_00347f98;
+    *(u32*)q = (u32)dk_obj2d_vtable;
     func_0031a838(q + 12);
-    *(u32*)q = (u32)D_00347e60;
-    u8* vt = D_00347e40;
+    *(u32*)q = (u32)dk_sprite_vtable;
+    u8* vt = dk_sprite_message_vtable;
     func_00239700(q + 24);
     *(void**)q = vt;
     *(u32*)(q + 408) = 0;

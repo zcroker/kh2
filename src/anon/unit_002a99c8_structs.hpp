@@ -3,8 +3,8 @@
 #include "../common/types.h"
 #include <stddef.h>
 
-// Jiminy journal flag block (0x968 bytes, allocated by Tz::JmNewInfo::Init; pointer at D_0035f610,
-// a second block with the same layout at D_0035f620). Each field is a bit array (bit n = word n>>5,
+// Jiminy journal flag block (0x968 bytes, allocated by Tz::JmNewInfo::Init; pointer at jm_new_info_flags,
+// a second block with the same layout at jm_complete_flags). Each field is a bit array (bit n = word n>>5,
 // mask 1<<(n&31)). Array lengths only mark where the next known field starts; code indexes past them.
 struct JmSram {
     u32 bits_0[17];       // 0x000

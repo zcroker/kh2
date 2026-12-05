@@ -40,9 +40,9 @@ u8* party_get_sheet(void*, s32) asm("_ZN2Tz9PartyInfo8GetSheetEi");
 u16* Tz__CmEquip__GetItemTbl(s32, s32);
 u8* YS__ITEM_TABLE__Get(s32);  // table24_find_by_id
 u8* YS__ITEM_TABLE__get_param(u8*);
-extern void* D_0035f0ec;
-extern u32 D_0035f01c;
-extern void* D_0035f010;
+extern void* cm_equip_work;
+extern u32 camp_menu_list_sel;
+extern void* cm_top_party_info;
 union W279Slot { u16 raw; struct { u16 id : 15; u16 on : 1; } b; };
 static inline u8 w279_stat(u16 id) {
     if (id == 0) return 0;
@@ -61,7 +61,7 @@ s32 pax_search_id(void*, u64) asm("_ZN3ryj3PAX9search_idEy");
 void* ryj__PAX__start(void*, s32, s32, s32, s32, s32);  // scan_list_by_half
 W279Vq octree_get_normal(u16, bool) asm("_ZN2dk6Octree9getNormalEtb");
 W279Vq YS__MATH__VectorToAngle(const W279Vq&);
-extern f32 D_00349e10;
+extern f32 dk_vsync_func_frame_time;
 typedef void (*W279VFn1)(u8*, s32);
 // 00179718: moved to src/yasui/libys/player.cpp
 

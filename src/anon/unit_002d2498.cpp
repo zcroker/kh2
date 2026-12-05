@@ -197,7 +197,7 @@ struct W1834Vec {
     }
 } __attribute__((aligned(16)));
 struct W1834VObj { u8 pad[0x10]; W1834Vec a; W1834Vec b; };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 // normalize xyz in place, return the old length
 static inline f32 w1834_norm(W1834Vec* v) {
     f32 len;
@@ -229,7 +229,7 @@ W1834Vec Ti__MGOarashi__obj_calc_inertia(void* self, W1834VObj* o, f32 t0, f32 t
         x = w1834_lerp(w1834_mul(o->a, o->a.w), o->b, t1);
     }
     o->b = x;
-    return w1834_mul(x, D_00349e10);
+    return w1834_mul(x, dk_vsync_func_frame_time);
 }
 }  // namespace n002d2740
 
@@ -479,7 +479,7 @@ struct O2d2b50 {
     u8 pad8[3];
     f32 f2948[64];
 };
-extern void* D_00361f60 asm("D_00361f60");
+extern void* ti_mini_game_current asm("ti_mini_game_current");
 void o2d2b50_init(O2d2b50*) asm("_ZN2Ti5MGObj15_OVR_initializeEv");
 void o2d2b50_change_action(O2d2b50*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 s32 YS__OBJ__start_pax(O2d2b50*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
@@ -497,7 +497,7 @@ void Ti__MGOarashiGimObj___OVR_initialize(O2d2b50* o)
 {
     o2d2b50_init(o);
     o2d2b50_change_action(o, 3);
-    void* g = D_00361f60;
+    void* g = ti_mini_game_current;
     if (!o->rec) return;
     f32 ang;
     if (o->rec->angle == 0x7fff) ang = o->pt->angle;
@@ -608,12 +608,12 @@ namespace n002d3128 {
 
 // 002d3128
 u8* func_002d1878(u32) asm("func_002d1878");
-extern u32 D_00361f60 asm("D_00361f60");
+extern u32 ti_mini_game_current asm("ti_mini_game_current");
 /*TARGET 002d3128*/
 void Ti__MGOarashiGimObj__reserve_fall_prize(u8* p, s32 n) asm("Ti__MGOarashiGimObj__reserve_fall_prize");
 void Ti__MGOarashiGimObj__reserve_fall_prize(u8* p, s32 n)
 {
-    f32 s = ((MGOConfig*)func_002d1878(D_00361f60))->field_50;
+    f32 s = ((MGOConfig*)func_002d1878(ti_mini_game_current))->field_50;
     for (s32 i = 0; i < 64 && n > 0; i++) {
         f32* a = ((MGOGimObj*)p)->field_b80 + i;
         if (a[1] < 0.0f) { n--; a[1] = s * (f32)n; }
@@ -684,8 +684,8 @@ struct O2d31b0 {
     f32 timer[64];
     bool InAir() { return 0.0f < height; }
 };
-extern void* D_00361f60 asm("D_00361f60");
-extern f32 D_00349e10 asm("D_00349e10");
+extern void* ti_mini_game_current asm("ti_mini_game_current");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__OBJ___OVR_exec(O2d31b0*) asm("YS__OBJ___OVR_exec");
 void o2d31b0_set(void*, u32, s32) asm("_Z14Ti__LFlag__setjjjj");
 s32 o2d31b0_is_attach(O2d31b0*) asm("_ZN2YS3OBJ9is_attachEv");
@@ -702,7 +702,7 @@ void Ti__MGOarashiGimObj___OVR_exec(O2d31b0* o) asm("Ti__MGOarashiGimObj___OVR_e
 void Ti__MGOarashiGimObj___OVR_exec(O2d31b0* o)
 {
     YS__OBJ___OVR_exec(o);
-    void* g = D_00361f60;
+    void* g = ti_mini_game_current;
     // One scratch word for the flag update, the f2944 test and the rec check (a global pseudo,
     // which gets t7 like the original). The for/break loop keeps the f264 load after g.
     u32 t;
@@ -712,7 +712,7 @@ void Ti__MGOarashiGimObj___OVR_exec(O2d31b0* o)
     t = (u32)o->rec;
     if (!t) return;
     if (o2d31b0_is_attach(o)) return;
-    V2d31b0 v(*Ti__MGOarashi__get_camera_movement(D_00361f60));
+    V2d31b0 v(*Ti__MGOarashi__get_camera_movement(ti_mini_game_current));
     bool air = o->InAir();
     f32 zero = 0.0f;
     if (air) {
@@ -721,12 +721,12 @@ void Ti__MGOarashiGimObj___OVR_exec(O2d31b0* o)
     } else {
         V2d31b0 c = o->pos - o->to;
         V2d31b0 w(o->dir);
-        w *= w.w * D_00349e10;
+        w *= w.w * dk_vsync_func_frame_time;
         v.z = zero;
         v.y = zero;
         w.x += v.x;
         c += w;
-        o->ang = angle_wrap_pi_b(o->ang + o->angVel * D_00349e10);
+        o->ang = angle_wrap_pi_b(o->ang + o->angVel * dk_vsync_func_frame_time);
         f32 cs = cosf(o->ang);
         V2d31b0 r(cs, sinf(o->ang), 0.0f, 0.0f);
         r *= o->radius;
@@ -738,13 +738,13 @@ void Ti__MGOarashiGimObj___OVR_exec(O2d31b0* o)
     o->pos += Ti__MGOarashi__get_vacuum_movement(g, o);
     for (s32 i = 0; i < 64; i++) {
         if (0.0f <= o->timer[i]) {
-            o->timer[i] -= D_00349e10;
+            o->timer[i] -= dk_vsync_func_frame_time;
             if (o->timer[i] < 0.0f) Ti__MGOarashiGimObj__appear_fall_prize(o);
         }
     }
     if (0.0f < o->period) {
         f32 a = o->phase * 6.2831855f / o->period;
-        o->phase += D_00349e10;
+        o->phase += dk_vsync_func_frame_time;
         while (o->period < o->phase) o->phase -= o->period;
         o->bob = sinf(a) * o->f2908;
     }
@@ -753,7 +753,7 @@ void Ti__MGOarashiGimObj___OVR_exec(O2d31b0* o)
 
 // 002d34d8 (was never written: gap function)
 namespace n002d34d8 {
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__STDOBJ___OVR_post_exec(u8*) asm("YS__STDOBJ___OVR_post_exec");
 u32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void func_002d34d8(u8* o) asm("func_002d34d8");
@@ -764,7 +764,7 @@ void func_002d34d8(u8* o)
     if (func_001c0cd8(o)) g->timer = -1.0f;
     f32 t = g->timer;
     if (0.0f < t) {
-        f32 n = t - D_00349e10;
+        f32 n = t - dk_vsync_func_frame_time;
         g->timer = n;
         if (n <= 0.0f) (*(void (**)(u8*))(*(u8**)o + 32))(o);
     }
@@ -857,7 +857,7 @@ struct W1986Cfg {
     f32 f58;
 };
 struct W1986Tmp { u8 d[16]; };
-extern void* D_00361f60 asm("D_00361f60");
+extern void* ti_mini_game_current asm("ti_mini_game_current");
 void Ti__MGOarashiGimObj__get_appear_przie_pos(W1986Tmp*, void*) asm("Ti__MGOarashiGimObj__get_appear_przie_pos");
 W1986Cfg* func_002d1878(void*) asm("func_002d1878");
 W1986Obj* YS__PRIZE_PO__AppearForPO06(W1986Tmp*, s32, s32) asm("YS__PRIZE_PO__AppearForPO06");
@@ -868,7 +868,7 @@ void Ti__MGOarashiGimObj__appear_fall_prize(void* a) asm("Ti__MGOarashiGimObj__a
 void Ti__MGOarashiGimObj__appear_fall_prize(void* a)
 {
     W1986Tmp t;
-    void* g = D_00361f60;
+    void* g = ti_mini_game_current;
     Ti__MGOarashiGimObj__get_appear_przie_pos(&t, a);
     W1986Cfg* c = func_002d1878(g);
     f32 h = c->f58 / 60.0f;
@@ -1059,7 +1059,7 @@ struct O2d3b78 {
     u8 f2944;
 };
 struct Hit2d3b78 { u8 pad[16]; O2d3b78* other; u8 pad2[8]; s32 f28; };
-extern void* D_00361f60 asm("D_00361f60");
+extern void* ti_mini_game_current asm("ti_mini_game_current");
 extern V2d3b78 D_0034eef0 asm("D_0034eef0");
 void Ti__MGOarashiGimObj__exec_damage_self(O2d3b78*, Hit2d3b78*) asm("Ti__MGOarashiGimObj__exec_damage_self");
 void* o2d3b78_current(void) asm("_ZN2Ti8MGPlayer7currentEv");
@@ -1082,7 +1082,7 @@ f32 fabsf(f32) asm("fabsf");
 void Ti__MGOarashiGimObj___OVR_exec_damage(O2d3b78* o, Hit2d3b78* h) asm("Ti__MGOarashiGimObj___OVR_exec_damage");
 void Ti__MGOarashiGimObj___OVR_exec_damage(O2d3b78* o, Hit2d3b78* h)
 {
-    void* g = D_00361f60;
+    void* g = ti_mini_game_current;
     if (o->f2924 >= 0) return;
     if (o->f2944) return;
     O2d3b78* t = h->other;
@@ -1197,7 +1197,7 @@ static inline QVW2037a mulSW2037a(const QVW2037a* d, const f32& s, f32 t) {
     vscaleW2037a(&s2, &s1, t);
     return s2;
 }
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 func_001c0cd8(void*) asm("func_001c0cd8");
 s32 func_002cf270(void*, s32) asm("func_002cf270");
 void YS__OBJ__get_target_pos(QVW2037a*, void*) asm("YS__OBJ__get_target_pos");
@@ -1217,7 +1217,7 @@ QVW2037a Ti__MGOarashiGimObj__vacuum_movement(ObjW2037a* a, ObjW2037a* b) {
     if (lim != 0.0f && lim <= d.w) return QVW2037a(0.0f);
     QVW2037a s2 = mulSW2037a(&d, a->scale, (d.w - a->base) * a->mul);
     vaddW2037a(&r, &r, &s2);
-    vscaleW2037a(&r, &r, D_00349e10);
+    vscaleW2037a(&r, &r, dk_vsync_func_frame_time);
     return r;
 }
 }  // namespace n002d3fa8
@@ -1319,8 +1319,8 @@ struct V {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern u8* D_00361f60 asm("D_00361f60");
-extern f32 D_00349e10 asm("D_00349e10");
+extern u8* ti_mini_game_current asm("ti_mini_game_current");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern u8 D_00362188[] asm("D_00362188");
 void YS__OBJ___OVR_exec(u8*) asm("YS__OBJ___OVR_exec");
 V* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
@@ -1337,7 +1337,7 @@ void func_002d42d0(u8* o) asm("func_002d42d0");
 void func_002d42d0(u8* o)
 {
     YS__OBJ___OVR_exec(o);
-    u8* g = D_00361f60;
+    u8* g = ti_mini_game_current;
     MGOGimObj* m = (MGOGimObj*)o;
     if (!m->field_af8) return;
     V pos = *YS__OBJ__get_pos(o);
@@ -1353,7 +1353,7 @@ void func_002d42d0(u8* o)
             Ti__IntervalVoice__start(m->voice, o, 4, D_00362188, ((MGOConfig*)c1)->field_100, ((MGOConfig*)c2)->field_104);
         }
     }
-    V w = *Ti__MGOarashi__get_camera_movement(D_00361f60);
+    V w = *Ti__MGOarashi__get_camera_movement(ti_mini_game_current);
     w.setz(0.0f);
     w.sety(0.0f);
     if (m->field_c84) func_002d4548(o);
@@ -1361,11 +1361,11 @@ void func_002d42d0(u8* o)
     V* q = (V*)m->field_b40;
     V d = *p - *q;
     V v = *(V*)m->dir;
-    v *= v.w * D_00349e10;
+    v *= v.w * dk_vsync_func_frame_time;
     v.x += w.x;
     d += v;
     t = m->angle;
-    t += m->field_b58 * D_00349e10;
+    t += m->field_b58 * dk_vsync_func_frame_time;
     m->angle = angle_wrap_pi_b(t);
     f32 c = cos_(m->angle);
     V u(c, sin_(m->angle), 0.0f, 0.0f);

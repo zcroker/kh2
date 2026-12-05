@@ -40,7 +40,7 @@ struct W1573_E {
     u8 pad49[15];
 };
 extern W1573_E* D_0035dcf8 asm("D_0035dcf8");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__OBJ__is_valid(u8*) asm("YS__OBJ__is_valid");
 W1573_Q* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void motion_start(void*, void*, f32, f32) asm("_ZN2YS6MOTION5startEPNS_6BINARCEff");
@@ -77,7 +77,7 @@ void sa__EVENT__motion_ctrl(void)
                 e->timer = t;
             }
         }
-        e->timer = e->timer + D_00349e10;
+        e->timer = e->timer + dk_vsync_func_frame_time;
     }
 }
 }  // namespace n00232f08

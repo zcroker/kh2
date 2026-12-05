@@ -124,8 +124,8 @@ void vec3_scale_by_f12(f32, void*, void*);
 void eff_memset(void*, s32, u32) asm("_Z6memsetjjjj");
 void eff_mulvec(void*, void*, void*) asm("_Z17sceVu0ApplyMatrixjjjj");
 void eff_f3f98(void*, void*) asm("_Z16sceVu0CopyMatrixjjjj");
-extern EffData* D_01d9e6e4;
-extern EffCtx* D_01d9e6e8;
+extern EffData* ppp_data_header;
+extern EffCtx* ppp_cur_pobj;
 extern u8 D_01d9e6f0[];
 
 void megabirth_model_birth(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void* p40, EffColor* pcol) {
@@ -240,12 +240,12 @@ void megabirth_model_birth(EffObj* obj, EffDesc* desc, u8* a2, EffOut* out, void
     case 8:
     case 9: {
         s32 si = desc->shape;
-        EffVtx* verts = D_01d9e6e8->verts;
+        EffVtx* verts = ppp_cur_pobj->verts;
         if (si >= 0) {
-            EffShape* sh = &D_01d9e6e4->shapes[si];
+            EffShape* sh = &ppp_data_header->shapes[si];
             f32 r;
             if (verts == 0)
-                verts = D_01d9e6e4->models[sh->model].verts;
+                verts = ppp_data_header->models[sh->model].verts;
             switch (desc->dist) {
             default: {
                 if (obj->seq.v >= sh->count) obj->seq.v = 0;

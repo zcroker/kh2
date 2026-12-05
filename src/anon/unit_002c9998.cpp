@@ -18,10 +18,10 @@
 namespace n002c9998 {
 // ---- 002c9998 / 002c9b38: destructor (two identical ABI copies)
 struct E284 { void (**vt)(E284*); u8 pad[404]; };
-extern u8 D_00361e10[] asm("D_00361e10");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
+extern u8 dk_wm_glanding_info_vtable[] asm("dk_wm_glanding_info_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8* D_00361e00 asm("D_00361e00");
 void func_00170950(u32) asm("func_00170950");
 void func_00239870(u8*) asm("func_00239870");
@@ -32,7 +32,7 @@ void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 
 void dk__WM_GLANDING_INFO__dtor(u8* p) asm("dk__WM_GLANDING_INFO__dtor");
 void dk__WM_GLANDING_INFO__dtor(u8* p) {
-    *(void**)p = D_00361e10;
+    *(void**)p = dk_wm_glanding_info_vtable;
     u32 x = *(u32*)(p + 9604);
     func_00170950(x);
     D_00361e00 = (D_00361e00 == p) ? 0 : D_00361e00;
@@ -41,17 +41,17 @@ void dk__WM_GLANDING_INFO__dtor(u8* p) {
     ARR(3480, 4704)
     ARR(2256, 3480)
     ARR(1032, 2256)
-    *(u32*)(p + 624) = (u32)D_00347e60;
+    *(u32*)(p + 624) = (u32)dk_sprite_vtable;
     func_00239870(p + 648);
-    *(u32*)(p + 624) = (u32)D_00347f98;
-    *(u32*)(p + 188) = (u32)D_00347e60;
+    *(u32*)(p + 624) = (u32)dk_obj2d_vtable;
+    *(u32*)(p + 188) = (u32)dk_sprite_vtable;
     func_00239870(p + 212);
-    *(u32*)(p + 188) = (u32)D_00347f98;
-    *(u32*)(p + 28) = (u32)D_0035eb98;
+    *(u32*)(p + 188) = (u32)dk_obj2d_vtable;
+    *(u32*)(p + 28) = (u32)tz_layout_vtable;
     YI__LAYOUT__dtor(p + 76);  // set_vtbl_36eae8_then_call
     YI__IMAGE_FREEZE__dtor(p + 52);  // set_vtbl_36eac8_then_call
-    *(u32*)(p + 28) = (u32)D_00347f98;
-    *(u32*)p = (u32)D_00347f98;
+    *(u32*)(p + 28) = (u32)dk_obj2d_vtable;
+    *(u32*)p = (u32)dk_obj2d_vtable;
 }
 #undef ARR
 }  // namespace n002c9998
@@ -60,10 +60,10 @@ void dk__WM_GLANDING_INFO__dtor(u8* p) {
 namespace n002c9b38 {
 // ---- 002c9998 / 002c9b38: destructor (two identical ABI copies)
 struct E284 { void (**vt)(E284*); u8 pad[404]; };
-extern u8 D_00361e10[] asm("D_00361e10");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
+extern u8 dk_wm_glanding_info_vtable[] asm("dk_wm_glanding_info_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8* D_00361e00 asm("D_00361e00");
 void func_00170950(u32) asm("func_00170950");
 void func_00239870(u8*) asm("func_00239870");
@@ -75,7 +75,7 @@ void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 
 void dk__WM_GLANDING_INFO__dtor_2(u8* p) asm("dk__WM_GLANDING_INFO__dtor_2");
 void dk__WM_GLANDING_INFO__dtor_2(u8* p) {
-    *(void**)p = D_00361e10;
+    *(void**)p = dk_wm_glanding_info_vtable;
     u32 x = *(u32*)(p + 9604);
     func_00170950(x);
     D_00361e00 = (D_00361e00 == p) ? 0 : D_00361e00;
@@ -84,17 +84,17 @@ void dk__WM_GLANDING_INFO__dtor_2(u8* p) {
     ARR(3480, 4704)
     ARR(2256, 3480)
     ARR(1032, 2256)
-    *(u32*)(p + 624) = (u32)D_00347e60;
+    *(u32*)(p + 624) = (u32)dk_sprite_vtable;
     func_00239870(p + 648);
-    *(u32*)(p + 624) = (u32)D_00347f98;
-    *(u32*)(p + 188) = (u32)D_00347e60;
+    *(u32*)(p + 624) = (u32)dk_obj2d_vtable;
+    *(u32*)(p + 188) = (u32)dk_sprite_vtable;
     func_00239870(p + 212);
-    *(u32*)(p + 188) = (u32)D_00347f98;
-    *(u32*)(p + 28) = (u32)D_0035eb98;
+    *(u32*)(p + 188) = (u32)dk_obj2d_vtable;
+    *(u32*)(p + 28) = (u32)tz_layout_vtable;
     YI__LAYOUT__dtor(p + 76);  // set_vtbl_36eae8_then_call
     YI__IMAGE_FREEZE__dtor(p + 52);  // set_vtbl_36eac8_then_call
-    *(u32*)(p + 28) = (u32)D_00347f98;
-    *(u32*)p = (u32)D_00347f98;
+    *(u32*)(p + 28) = (u32)dk_obj2d_vtable;
+    *(u32*)p = (u32)dk_obj2d_vtable;
 }
 #undef ARR
 }  // namespace n002c9b38
@@ -104,21 +104,21 @@ namespace n002c9cd8 {
 struct Alloc { void (**vt)(Alloc*, ...); };
 struct Holder { u8 pad[0x14]; Alloc* al; };
 typedef void (*DtorFn)(u8*);
-extern void* D_00347f80 asm("D_00347f80");
-extern u8 D_00347e60 asm("D_00347e60");
-extern u8 D_00347f98 asm("D_00347f98");
-extern u8 D_0035eb98 asm("D_0035eb98");
-extern u8 D_00361e10 asm("D_00361e10");
+extern void* dk_obj2d_heap asm("dk_obj2d_heap");
+extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
+extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable asm("tz_layout_vtable");
+extern u8 dk_wm_glanding_info_vtable asm("dk_wm_glanding_info_vtable");
 extern u8* D_00361e00 asm("D_00361e00");
 void func_00170950(s32) asm("func_00170950");
 void func_00239870(u8*) asm("func_00239870");
 void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
-static inline void Free(void* p) { Alloc* al = ((Holder*)D_00347f80)->al; al->vt[1](al, p); }
+static inline void Free(void* p) { Alloc* al = ((Holder*)dk_obj2d_heap)->al; al->vt[1](al, p); }
 
 void dk__WM_GLANDING_INFO__dtor_delete(u8* self) asm("dk__WM_GLANDING_INFO__dtor_delete");
 void dk__WM_GLANDING_INFO__dtor_delete(u8* self) {
-    *(void**)self = &D_00361e10;
+    *(void**)self = &dk_wm_glanding_info_vtable;
     func_00170950(*(s32*)(self + 0x2584));
     D_00361e00 = (D_00361e00 == self) ? 0 : D_00361e00;
     if (self + 0x20b8) {
@@ -166,17 +166,17 @@ out0x8d0:;
         goto top0x408;
     }
 out0x408:;
-    *(void**)(self + 0x270) = &D_00347e60;
+    *(void**)(self + 0x270) = &dk_sprite_vtable;
     func_00239870(self + 0x288);
-    *(void**)(self + 0x270) = &D_00347f98;
-    *(void**)(self + 0xbc) = &D_00347e60;
+    *(void**)(self + 0x270) = &dk_obj2d_vtable;
+    *(void**)(self + 0xbc) = &dk_sprite_vtable;
     func_00239870(self + 0xd4);
-    *(void**)(self + 0xbc) = &D_00347f98;
-    *(void**)(self + 0x1c) = &D_0035eb98;
+    *(void**)(self + 0xbc) = &dk_obj2d_vtable;
+    *(void**)(self + 0x1c) = &tz_layout_vtable;
     YI__LAYOUT__dtor(self + 0x4c);
     YI__IMAGE_FREEZE__dtor(self + 0x34);
-    *(void**)(self + 0x1c) = &D_00347f98;
-    *(void**)self = &D_00347f98;
+    *(void**)(self + 0x1c) = &dk_obj2d_vtable;
+    *(void**)self = &dk_obj2d_vtable;
     Free(self);
 }
 }  // namespace n002c9cd8
@@ -297,7 +297,7 @@ void func_002c9ff8(u8* p) { to_236830(*(u32*)(p + 9600)); }
 namespace n002ca010 {
 typedef void* (*AllocFn)(void*, u32, u32);
 extern u8* D_00361e00 asm("D_00361e00");
-extern u8* D_00347f80 asm("D_00347f80");
+extern u8* dk_obj2d_heap asm("dk_obj2d_heap");
 u32 func_002cab58(u32) asm("func_002cab58");
 void func_002c9f20(u8*) asm("func_002c9f20");
 void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(void*, u32) asm("dk__WM_GLANDING_INFO__WM_GLANDING_INFO");
@@ -312,7 +312,7 @@ void dk__WM_GLANDING_INFO__start(u32 a) {
         func_002c9f20(c);
         D_00361e00 = 0;
     }
-    u8* al = *(u8**)(D_00347f80 + 20);
+    u8* al = *(u8**)(dk_obj2d_heap + 20);
     void* m = (**(AllocFn**)al)(al, 9616, 0);
     dk__WM_GLANDING_INFO__WM_GLANDING_INFO(m, a);
 }

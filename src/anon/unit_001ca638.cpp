@@ -110,9 +110,9 @@ void prize_drop_by_counts(u32 a0, u8* cnt)
 // ---- 001ca830 from src/anon/auto80_199_queue.cpp
 namespace n001ca830 {
 void prize_try_collect(u32, u8* a1) asm("_Z17prize_try_collectjPh");
-extern u32 D_0034e948 asm("D_0034e948");
+extern u32 ys_player asm("ys_player");
 void prize_try_collect(u32, u8* a1) {
-    u32 s0 = D_0034e948;
+    u32 s0 = ys_player;
     if (YS__OBJ__is_exist(s0) == 0) {
         return;
     }

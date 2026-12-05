@@ -62,8 +62,8 @@ struct Cam : Pad16, M {};
 struct Ent { V pos; s32 a; s32 cnt; f32 dist; u32 flags; };
 struct Node { u8 pad[20]; s32 kind; };
 struct Obj { u8 pad[8]; };
-extern u32 D_0034e948 asm("D_0034e948");
-static inline u32& player() { return D_0034e948; }
+extern u32 ys_player asm("ys_player");
+static inline u32& player() { return ys_player; }
 extern Ent D_00351680[] asm("D_00351680");
 #define FLG (&D_00351680[0].flags)
 extern s32 D_00351cc0 asm("D_00351cc0");

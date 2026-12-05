@@ -70,7 +70,7 @@ extern "C" const char D_0036d060[24] __attribute__((aligned(4))) = "00worldpoint
 // ---- 00195e28 from src/anon/batch_wcx.cpp
 namespace n00195e28 {
 extern u8 D_003502d8[] asm("D_003502d8");
-extern u8 D_0032bae0[] asm("D_0032bae0");
+extern u8 area_current[] asm("area_current");
 void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32) asm("YS__STDOBJ__STDOBJ_base");
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 s32 func_0016a020(u8*) asm("func_0016a020");
@@ -87,7 +87,7 @@ void YS__SAVEPOINT__ctor_base(u8* p, u32 a, u32 b)
     p[2556] = 0;
     *(u32*)(p + 2548) = YS__OBJ__start_pax(p, 1, 1, 0, 0);
     if (func_0016a020(p) == 569) {
-        s32 r = YS__WORLDPOINT__AreaToNum(D_0032bae0[0], D_0032bae0[1]);
+        s32 r = YS__WORLDPOINT__AreaToNum(area_current[0], area_current[1]);
         if (r >= 0) worldpoint_set_flag(r);
     }
 }
@@ -96,7 +96,7 @@ void YS__SAVEPOINT__ctor_base(u8* p, u32 a, u32 b)
 // ---- 00195ed8 from src/anon/batch_wcx.cpp
 namespace n00195ed8 {
 extern u8 D_003502d8[] asm("D_003502d8");
-extern u8 D_0032bae0a[] asm("D_0032bae0");
+extern u8 D_0032bae0a[] asm("area_current");
 void YS__STDOBJ__STDOBJ_base(u8*, u32, s32, u32) asm("YS__STDOBJ__STDOBJ_base");
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 s32 func_0016a020(u8*) asm("func_0016a020");
@@ -447,11 +447,11 @@ s32 find_record_by_pair(s32 a, s32 b) {
 
 // ---- 00196670 from src/anon/tiny_auto80_solver.cpp
 namespace n00196670 {
-extern u8 D_0032bb30 asm("D_0032bb30");
+extern u8 save_data asm("save_data");
 void func_00196670(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00196670jjjjjjjj");
 void func_00196670(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_0032bb30;
+    r15 = (u32)&save_data;
     r4 = (u32)(r4 << 2);    r4 = (u32)(r4 + r15);
     r15 = (u32)((s32)r4 + (7904));
     *(u16*)((u32)r15 + (s32)(24)) = (u16)r5;
@@ -462,11 +462,11 @@ void func_00196670(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // ---- 00196698 from src/anon/tiny_auto80_solver.cpp
 namespace n00196698 {
-extern u8 D_0032bb30 asm("D_0032bb30");
+extern u8 save_data asm("save_data");
 void clear_table_entry_u16(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21clear_table_entry_u16jjjjjjjj");
 void clear_table_entry_u16(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_0032bb30;
+    r15 = (u32)&save_data;
     r4 = (u32)(r4 << 2);    r4 = (u32)(r4 + r15);
     *(u16*)((u32)r4 + (s32)(7928)) = (u16)0u;
 }
@@ -476,13 +476,13 @@ void clear_table_entry_u16(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 namespace n001966b0 {
 struct S16x2 { s16 a, b; };
 struct Tbl7928 { u8 pad[7928]; S16x2 arr[1]; };
-extern Tbl7928 D_0032bb30 asm("D_0032bb30");
+extern Tbl7928 save_data asm("save_data");
 extern u8* D_01c61b08 asm("D_01c61b08");
 s32 YS__WORLDPOINT__AreaToNum(u32, u32) asm("YS__WORLDPOINT__AreaToNum");
 void worldpoint_clear_flag(s32) asm("worldpoint_clear_flag");
 void func_001966b0(s32 i) asm("func_001966b0");
 void func_001966b0(s32 i) {
-    D_0032bb30.arr[i].a = -1;
+    save_data.arr[i].a = -1;
     u8* e = (u8*)(i * 2 + (u32)D_01c61b08);
     s32 r = YS__WORLDPOINT__AreaToNum(e[2], e[3]);
     if (r >= 0) worldpoint_clear_flag(r);
@@ -510,13 +510,13 @@ struct W1545T32 { u16 a; u16 b; };
 struct W1545S32 { u8 pad[0x1ef8]; W1545T32 arr[1]; };
 s32 find_record_by_pair() asm("find_record_by_pair");
 s32 YS__CA_SHIP__has_area(s32, s32) asm("YS__CA_SHIP__has_area");
-extern W1545S32 D_0032bb30 asm("D_0032bb30");
+extern W1545S32 save_data asm("save_data");
 s32 func_00196768(s32 a, s32 b) asm("func_00196768");
 s32 func_00196768(s32 a, s32 b) {
     s32 idx = find_record_by_pair();
     s32 r = 0;
     if (idx >= 0) {
-        s32 t = D_0032bb30.arr[idx].a;
+        s32 t = save_data.arr[idx].a;
         if (t != 0 && t != -1) t = -2;
         if (t == 0) { if (YS__CA_SHIP__has_area(a, b)) t = -2; }
         r = t;
@@ -528,7 +528,7 @@ s32 func_00196768(s32 a, s32 b) {
 // ---- 001967f0 from src/anon/batch_w55.cpp
 namespace n001967f0 {
 struct S1967 { u8 pad[7928]; u16 t[1]; };
-extern u8 D_0032bb30[] asm("D_0032bb30");
+extern u8 save_data[] asm("save_data");
 s32 find_record_by_pair(u32, u32, s32) asm("find_record_by_pair");
 u32 YS__CA_SHIP__lookup_area(u32, u32) asm("YS__CA_SHIP__lookup_area");
 s32 func_00192048(u32) asm("func_00192048");
@@ -536,7 +536,7 @@ s32 func_001967f0(u32 a, u32 b, s32 c) asm("func_001967f0");
 s32 func_001967f0(u32 a, u32 b, s32 c) {
     s32 i = find_record_by_pair(a, b, c);
     if (i < 0) return 0;
-    u32 v = ((S1967*)D_0032bb30)->t[i * 2 + c];
+    u32 v = ((S1967*)save_data)->t[i * 2 + c];
     if (!v) v = YS__CA_SHIP__lookup_area(a, b);
     return func_00192048(v);
 }
@@ -546,13 +546,13 @@ s32 func_001967f0(u32 a, u32 b, s32 c) {
 namespace n00196888 {
 void func_0016d110(void) asm("func_0016d110");
 u32 YS__VM__exec(u32, s32) asm("YS__VM__exec");
-extern u32 D_0034f240 asm("D_0034f240");
+extern u32 ys_status_flags asm("ys_status_flags");
 struct P8 { u32 a; u32 b; };
 extern P8 D_00350338[8] asm("D_00350338");
 void YS__UNITSCRIPT__ExecTask(void) asm("YS__UNITSCRIPT__ExecTask");
 void YS__UNITSCRIPT__ExecTask(void) {
     func_0016d110();
-    if (D_0034f240 & 0x20) return;
+    if (ys_status_flags & 0x20) return;
     P8* e = D_00350338;
     for (s32 i = 7; i >= 0; i--, e++) {
         if (e->b && !e->a) e->a = YS__VM__exec(e->b, 0);

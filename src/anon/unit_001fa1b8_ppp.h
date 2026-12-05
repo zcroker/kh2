@@ -12,7 +12,7 @@ struct PppPrgCtx {
     s32* off;              // 0x0c work area offsets (relative to obj + 0xa0)
 };
 
-// D_01d9e6e0 (current part manager / draw state).
+// ppp_part_mng (current part manager / draw state).
 struct PppMgr {
     u8 pad_0x0[0x30];
     f32 s[4];              // 0x30 colour scale (r, g, b, a)
@@ -49,7 +49,7 @@ struct PppPrmLnsLp {
 // Work area of pppKeLnsLp (obj + off[0] + 0xa0).
 struct PppWorkLnsLp {
     u8 pad_0x0[0x80];
-    f32 field_80;          // 0x80 \ copied from D_01d9e6e8 + 0x40..0x48
+    f32 field_80;          // 0x80 \ copied from ppp_cur_pobj + 0x40..0x48
     f32 field_84;          // 0x84 |
     f32 field_88;          // 0x88 /
     u8 pad_0x8c[2];
@@ -64,7 +64,7 @@ struct PppWorkLnsLp {
 // Parameter of the Arnd / Crn / Fls set functions (ke_lns_arnd_update_shape, pppKeLnsClm, ke_lns_crn_update_shape, ke_lns_fls_update_shape).
 struct PppPrmLnsShp {
     s32 id;                // 0x00
-    u32 shp;               // 0x04 shape index into (D_01d9e6e4 + 0x14) (8 bytes each), 0xffff = none
+    u32 shp;               // 0x04 shape index into (ppp_data_header + 0x14) (8 bytes each), 0xffff = none
     u8 pad_0x8[8];
     u16 field_10;          // 0x10
     u16 field_12;          // 0x12
@@ -98,13 +98,13 @@ struct PppShpHdr {
     u16 field_12;          // 0x12
 };
 
-// D_01d9e6e4 (ppp data header): shape table at +0x14.
+// ppp_data_header (ppp data header): shape table at +0x14.
 struct PppDataHdr {
     u8 pad_0x0[0x14];
     u32 shp_tbl;           // 0x14 8-byte shape entries
 };
 
-// D_01d9e6e8 (ppp camera/matrix block).
+// ppp_cur_pobj (ppp camera/matrix block).
 struct PppMtxBlk {
     u8 pad_0x0[0x10];
     u8 mtx[0x30];          // 0x10 matrix passed to sceVu0ApplyMatrix

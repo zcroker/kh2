@@ -4,9 +4,9 @@ extern s32 D_0035f3d4;
 extern s32 D_0035ef68;
 extern s32 D_0035ef64;
 extern s32 D_0035ef6c;
-extern s32 D_0035f03c;
-extern s32 D_0035f01c;
-extern s8* D_0035f234;
+extern s32 camp_menu_lay;
+extern s32 camp_menu_list_sel;
+extern s8* cm_config_work;
 extern const s16 D_00373f08[2];
 u8* func_00257770(void);
 void func_0028d8c0(void*, s32, s32, s32, s32, s32, s32, s32);
@@ -29,11 +29,11 @@ void Tz__CmConfig__CreateList(void) {
     u8* p = func_00257770();
     s32 k = D_0035f3d4;
     s32 n = k - 2;
-    func_0028d8c0(p, n, D_0035ef68, D_0035ef64, D_0035f03c, 233, 234, 0);
+    func_0028d8c0(p, n, D_0035ef68, D_0035ef64, camp_menu_lay, 233, 234, 0);
     n = k - 1;
     for (i = 0; i < 9; i++) {
         u8* e = p + i * 0x1b4 + 0xd30;
-        func_0028d980(e, n, D_0035ef68, D_0035ef64, D_0035f03c, 279, -1, -1, 0);
+        func_0028d980(e, n, D_0035ef68, D_0035ef64, camp_menu_lay, 279, -1, -1, 0);
         h = func_0023aa78(e + 0x18);
         func_0028dcc0(e, p);
         func_00138c68(e, 0, i * h);
@@ -50,9 +50,9 @@ void Tz__CmConfig__CreateList(void) {
             s16 col;
             s32 w, hh;
             if (i == 9) col = tb2[0];
-            else if (D_0035f234[i] == c) col = tb[0];
+            else if (cm_config_work[i] == c) col = tb[0];
             else col = tb[1];
-            func_0028d980(e, n, D_0035ef68, D_0035ef64, D_0035f03c, col, -1, -1, 0);
+            func_0028d980(e, n, D_0035ef68, D_0035ef64, camp_menu_lay, col, -1, -1, 0);
             func_0028dcc0(e, p);
             w = func_0023aa78(e + 0x18);
             hh = func_0023aa98(e + 0x18);
@@ -68,10 +68,10 @@ void Tz__CmConfig__CreateList(void) {
     for (i = 0; i < 4; i++) arr[i] = D_0035ef6c;
     for (i = 0; i < 9; i++) {
         void* v;
-        func_00288d80(D_0035f01c, i, D_0035ef68, D_0035ef64, D_0035f03c, -1, arr, arr);
-        func_00139620(func_002891b8(D_0035f01c, i));
+        func_00288d80(camp_menu_list_sel, i, D_0035ef68, D_0035ef64, camp_menu_lay, -1, arr, arr);
+        func_00139620(func_002891b8(camp_menu_list_sel, i));
         v = func_0027d488(i, 0);
-        func_0028dcc0(func_002891b8(D_0035f01c, i), v);
+        func_0028dcc0(func_002891b8(camp_menu_list_sel, i), v);
     }
 }
 }

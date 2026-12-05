@@ -50,7 +50,7 @@ struct TzHecoPos {
 };
 typedef char check_TzHecoPos_size[(sizeof(TzHecoPos) == 36) ? 1 : -1];
 
-// HECO work buffer D_0035ed40 (0x394c bytes, set up by Tz__JmDic__Init).
+// HECO work buffer heco_sel_info (0x394c bytes, set up by Tz__JmDic__Init).
 struct TzHecoWork {
     u8 pad_0[0x3948];
     s8 field_3948[4];       // 0x3948, zeroed at init; per-entry value + 1 goes to func_002468e8

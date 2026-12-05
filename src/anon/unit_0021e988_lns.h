@@ -7,7 +7,7 @@
 #define U21E_CHECK(T, f, off) typedef char check_u21e_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
 /* Lens object (KeLnsLp_Init/KeLnsLp_Update, read by the KeLns* draw functions).
-   The empty/default one is D_01d9e360. */
+   The empty/default one is ke_lns_default_head. */
 struct KeLnsObj {
     f32 m[4][4];        /* 0x00 world matrix */
     f32 r[3][4];        /* 0x40 facing rows (KeLnsLp_Init writes a unit 4x4 here, row 3 = v) */
@@ -32,7 +32,7 @@ U21E_CHECK(KeLnsObj, len, 0xa4);
 U21E_CHECK(KeLnsObj, range, 0xa8);
 U21E_CHECK(KeLnsObj, field_ac, 0xac);
 
-/* Head of a KeLns* drawer (KeLnsClm/Arnd/Crn/Fls _Init set obj = &D_01d9e360, field_4 = 0). */
+/* Head of a KeLns* drawer (KeLnsClm/Arnd/Crn/Fls _Init set obj = &ke_lns_default_head, field_4 = 0). */
 struct KeLnsHead {
     KeLnsObj* obj;      /* 0x0 */
     u32 field_4;        /* 0x4 count, or the shape for KeLnsCrn_SetShp */

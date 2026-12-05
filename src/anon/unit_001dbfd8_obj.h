@@ -5,7 +5,7 @@
 #include "../common/types.h"
 
 // ryj::EFFECT (56 bytes: func_001dcff0 allocates 56 and runs the ctor ryj__EFFECT__EFFECT).
-// Live effects form a singly linked list D_00352ae0 (head, tail), linked through `next`.
+// Live effects form a singly linked list ryj_effect_list (head, tail), linked through `next`.
 struct RyjEffectObj {
     u32 vt;                // 0x00 vtable (D_00352b48)
     s32 type;              // 0x04 ctor arg 2; 4 = no part manager, 3 checked in state_gate_flags
@@ -21,7 +21,7 @@ struct RyjEffectObj {
     u32 mng;               // 0x1c pppPartMng handle (pppStartPartMng / pppDeleteMng)
     f32 alpha;             // 0x20 1.0 at ctor; fades by fade_speed
     f32 fade_speed;        // 0x24 per-frame change of alpha
-    RyjEffectObj* next;    // 0x28 next in D_00352ae0 list
+    RyjEffectObj* next;    // 0x28 next in ryj_effect_list list
     u8 pad_0x2c[4];
     u32 ref;               // 0x30 pppSetReferencePos / pppSetReferenceMatrix arg 1
     u32 ref_arg;           // 0x34 pppSetReferencePos / pppSetReferenceMatrix arg 2

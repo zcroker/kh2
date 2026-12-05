@@ -25,7 +25,7 @@ void func_00076160(u32);
 void fpscamera_calc_look_angles(void*);
 void dk__ObjCamera__setHome(void*);
 
-extern s32 D_00347f80;
+extern s32 dk_obj2d_heap;
 extern s32 D_00347f84;
 extern u8* D_0034b240;
 extern s32 D_0034c768;

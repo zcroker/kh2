@@ -24,9 +24,9 @@ void func_002891f0(s32, s32, s32, s32, s32);
 void func_00287cc0(s32);
 void func_00271900(void);
 void func_00271b78(void);
-extern s32 D_0035f010;
-extern s32 D_0035f01c;
-extern s32 D_0035f03c;
+extern s32 cm_top_party_info;
+extern s32 camp_menu_list_sel;
+extern s32 camp_menu_lay;
 extern s32 D_0035ef64;
 extern s32 D_0035ef68;
 extern s32 D_0035f3d4;
@@ -44,15 +44,15 @@ void Tz__CmCustom__SetupTop(void)
     s32 save = D_0035f3d4;
     D_0035f3d4 = 30017;
     for (; i < 4; i++) {
-        if (func_00281180(D_0035f010, i)) {
+        if (func_00281180(cm_top_party_info, i)) {
             s32 a = func_00257100(0);
             s32 b = func_00257100(1);
-            func_00288d80(D_0035f01c, n, D_0035ef68, D_0035ef64, D_0035f03c, -1, a, b);
-            u8* o = func_002891b8(D_0035f01c, n);
-            func_00288e08(D_0035f01c, n, 0, -1);
+            func_00288d80(camp_menu_list_sel, n, D_0035ef68, D_0035ef64, camp_menu_lay, -1, a, b);
+            u8* o = func_002891b8(camp_menu_list_sel, n);
+            func_00288e08(camp_menu_list_sel, n, 0, -1);
             n++;
             func_00139620(o);
-            *(s32*)(o + 0x198) = func_00281140(D_0035f010, i);
+            *(s32*)(o + 0x198) = func_00281140(cm_top_party_info, i);
             func_001395f8(o);
             if (i == 0) {
                 s32 id = D_0035f3d4 + 1;
@@ -64,7 +64,7 @@ void Tz__CmCustom__SetupTop(void)
                     off += (s32)w;
                     p = (u8*)off;
                     s32 c = r ? D_003739f0 : D_003739ec;
-                    func_0028d8c0(p, id, D_0035ef68, D_0035ef64, D_0035f03c, c, -1, 0);
+                    func_0028d8c0(p, id, D_0035ef68, D_0035ef64, camp_menu_lay, c, -1, 0);
                     func_0028dcc0(p, o);
                     s32 x = func_0023aa18(o + 0x18);
                     func_00138c68(p, x, func_0023aa38(o + 0x18));
@@ -73,7 +73,7 @@ void Tz__CmCustom__SetupTop(void)
             w += 0x198;
         }
     }
-    func_002891f0(D_0035f01c, func_00257070(25), 1, 0, 2);
+    func_002891f0(camp_menu_list_sel, func_00257070(25), 1, 0, 2);
     func_00287cc0(0);
     D_0035f3d4 = save;
     func_00271900();

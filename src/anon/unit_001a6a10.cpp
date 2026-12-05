@@ -36,8 +36,8 @@ static u8* s_job_obj asm("D_01c6cb78") __attribute__((aligned(8)));
 static YS::TARGET s_job_tgt asm("D_01c6cb7c") __attribute__((aligned(4)));
 #define s_job (*(Job*)((u8*)&s_job_tgt - 4))
 
-extern u32 D_0032dec0[] asm("D_0032dec0");
-extern u32 D_0034f240 asm("D_0034f240");
+extern u32 menuflag_bits[] asm("menuflag_bits");
+extern u32 ys_status_flags asm("ys_status_flags");
 extern u8 D_0034fa78 asm("D_0034fa78");
 extern void* D_00350910[] asm("D_00350910");
 
@@ -132,19 +132,19 @@ u32 FIELDOBJ_is_mark_history(void* o) {
 
 void YS__MENUFLAG__Set(u32 n) asm("YS__MENUFLAG__Set");
 void YS__MENUFLAG__Set(u32 n) {
-    D_0032dec0[n >> 5] |= 1 << (n & 31);
+    menuflag_bits[n >> 5] |= 1 << (n & 31);
     f_menuflag_changed();
 }
 
 void MENUFLAG_Reset(u32) asm("_ZN2YS8MENUFLAG5ResetEi");
 void MENUFLAG_Reset(u32 n) {
-    D_0032dec0[n >> 5] &= ~(1 << (n & 31));
+    menuflag_bits[n >> 5] &= ~(1 << (n & 31));
 }
 
 u32 MENUFLAG_Check(u32) asm("_ZN2YS8MENUFLAG5CheckEi");
 u32 MENUFLAG_Check(u32 n) {
     u32 idx = n >> 5;
-    u32* p = (u32*)((u32)&D_0032dec0 + (idx << 2));
+    u32* p = (u32*)((u32)&menuflag_bits + (idx << 2));
     u32 bit = n & 31;
     u32 val = *p;
     u32 mask = 1u << bit;
@@ -275,7 +275,7 @@ void func_001a7108(JobTask* t) {
     s32 i;
     u8* m;
     *(u32*)(*(u8**)(s_job_obj + 2880) + 44) |= 1;
-    D_0034f240 |= 0x100;
+    ys_status_flags |= 0x100;
     *(u32*)((u8*)s_job_tgt.m_obj + 264) |= 4;
     pos = f_tgt_pos(&((Job*)&s_job_obj)->tgt);
     f_obj_look(s_job_obj, pos - *f_obj_pos(s_job_obj));
@@ -306,7 +306,7 @@ void func_001a7108(JobTask* t) {
         }
         f_unlock(0);
         *(u32*)(*(u8**)(s_job_obj + 2880) + 44) &= ~1;
-        D_0034f240 &= ~0x100;
+        ys_status_flags &= ~0x100;
         *(u32*)((u8*)s_job_tgt.m_obj + 264) &= ~4;
         f_rec_restore(12);
     }

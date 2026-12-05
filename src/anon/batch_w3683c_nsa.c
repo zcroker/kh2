@@ -24,10 +24,10 @@ typedef struct PEnt PEnt; struct PEnt {
 typedef struct PC2 PC2; struct PC2 { s32 x0; s32 x4; s32 x8; };
 typedef struct PCtx PCtx; struct PCtx { u8 pad0[12]; PC2* c; };
 typedef struct PD PD; struct PD { u8 pad0[20]; u8** tbl; };
-extern PD* D_01d9e6e4;
-extern u8* D_01d9e6e8;
+extern PD* ppp_data_header;
+extern u8* ppp_cur_pobj;
 extern u8 D_01d9e730[];
-extern u8 D_01d9e8c0[];
+extern u8 ppp_proj_matrix[];
 extern u8 D_00354be0[];
 extern char D_003704d0[], D_003704e8[];
 s32 megabirth_can_emit(PS*);
@@ -71,14 +71,14 @@ void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
     if (ent->id == 0xffff) return;
     if (!ent->x0f) {
         f32* keys;
-        order = pppAlloc(D_01d9e6e4, s->n << 2);
-        keys = (f32*)pppAlloc(D_01d9e6e4, s->n << 2);
+        order = pppAlloc(ppp_data_header, s->n << 2);
+        keys = (f32*)pppAlloc(ppp_data_header, s->n << 2);
         for (i = 0; i < s->n; i++) {
             order[i] = i;
             keys[i] = a96[i].key;
         }
         qsort_desc_f32_idx(order, keys, 0, s->n - 1);
-        pppFree(D_01d9e6e4, keys);
+        pppFree(ppp_data_header, keys);
     }
     vif1_kick_preset_list(ent->x0c);
     r = ppp_spr_buffer_a();
@@ -86,11 +86,11 @@ void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
     o = spr_alloc(480);
     o->cnt = s->n;
     u4_f3f98(o->m80, D_01d9e730);
-    u4_f3f98(o->mc0, D_01d9e8c0);
-    u4_f3f98(o->m100, D_01d9e6e8 + 16);
+    u4_f3f98(o->mc0, ppp_proj_matrix);
+    u4_f3f98(o->m100, ppp_cur_pobj + 16);
     sceVu0CopyVector(o->v1b0, D_00354be0);
     megabirth_mul_work_matrices(base, o, ent, s);
-    te = &D_01d9e6e4->tbl[ent->id * 2];
+    te = &ppp_data_header->tbl[ent->id * 2];
     {
         s32 v = ent->xcd;
         if (v != 1) v = 0;
@@ -163,5 +163,5 @@ void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
     spr_free(480);
     hw_regs_setup();
     if (ent->xcd == 1) gs_resend_cached_ad_pairs();
-    if (order) pppFree(D_01d9e6e4, order);
+    if (order) pppFree(ppp_data_header, order);
 }

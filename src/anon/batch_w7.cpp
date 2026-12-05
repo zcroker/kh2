@@ -47,9 +47,9 @@ void ssl_bgm_fade(u32, u32, u32);
 u32 func_0010c7e8(u32);
 void func_002eb990(u32, u32, f32);
 
-extern u8* D_00352130;
-extern f32 D_01c61968;
-extern u32 D_0035037c;
+extern u8* ys_pref_player;
+extern f32 ys_status_lock_on_ratio;
+extern u32 ys_event_current;
 extern u32 D_01d48db8[];
 extern s32 D_01d4934c;
 struct Blob10 { u16 h[5]; };
@@ -58,12 +58,12 @@ extern u32 D_01d9e340;
 struct ZeroPair { u32 a, b; };
 extern ZeroPair D_01d9e348;
 extern char D_0035e3f0[];
-extern u8* D_0035ec94;
+extern u8* m_card_info;
 extern u32 D_003718d0[11];
 extern u32 D_0035f074;
 extern u32 D_0035f334;
 extern char D_0035f3a8[];
-extern u32 D_0035f21c;
+extern u32 jiminy_seq_tbl;
 
 struct VObj { void** vtbl; };
 // Script-style argument block: {ptr, int, float, int}

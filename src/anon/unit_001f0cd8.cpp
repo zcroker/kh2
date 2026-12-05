@@ -38,9 +38,9 @@ typedef struct { u8 pad0[12]; s32* off; } Ctx1f0a38;
 typedef struct { u8 pad0[28]; Mdl1f0a38* m; s32 p32; } Set1f0a38;
 typedef struct { u8 pad0[16]; Set1f0a38* sets; } Res1f0a38;
 typedef struct { u8 pad0[16]; M1f0a38 m16; u8 pad1[80 - 80]; u8 m80[64]; s32 p144; s32 p148; } Ovr1f0a38;
-extern Res1f0a38* D_01d9e6e4 asm("D_01d9e6e4");
-extern Ovr1f0a38* D_01d9e6e8 asm("D_01d9e6e8");
-extern M1f0a38 D_01d9e840 asm("D_01d9e840");
+extern Res1f0a38* ppp_data_header asm("ppp_data_header");
+extern Ovr1f0a38* ppp_cur_pobj asm("ppp_cur_pobj");
+extern M1f0a38 ppp_view_matrix asm("ppp_view_matrix");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
@@ -57,7 +57,7 @@ void pppDrawMdlLoopZDraw(u8* base, Ent1f0a38* e, Ctx1f0a38* c)
     Req1f0a38 r;
     M1f0a38 tmp;
     if (e->set == 0xffff) return;
-    m = D_01d9e6e4->sets[e->set].m;
+    m = ppp_data_header->sets[e->set].m;
     col = base + c->off[0] + 160;
     r.rgba[0] = col[8];
     r.rgba[1] = col[9];
@@ -74,7 +74,7 @@ void pppDrawMdlLoopZDraw(u8* base, Ent1f0a38* e, Ctx1f0a38* c)
     if (e->b37) {
         r.flags = (r.flags & ~16) | 0x2000;
         r.mtx = &tmp;
-        sceVu0MulMatrix(&tmp, &D_01d9e840, &D_01d9e6e8->m16);
+        sceVu0MulMatrix(&tmp, &ppp_view_matrix, &ppp_cur_pobj->m16);
     } else {
         r.mtx = 0;
     }
@@ -88,7 +88,7 @@ void pppDrawMdlLoopZDraw(u8* base, Ent1f0a38* e, Ctx1f0a38* c)
     if (e->b38) r.w68 = (s32)(base + c->off[3] + 160);
     else r.w68 = 0;
     *(s32*)((u8*)&r + 28) = 0;
-    Ovr1f0a38* ov = D_01d9e6e8;
+    Ovr1f0a38* ov = ppp_cur_pobj;
     r.p32 = ov->m80;
     r.p36 = D_01d9e9c0;
     r.p40 = D_01d9e980;
@@ -99,14 +99,14 @@ void pppDrawMdlLoopZDraw(u8* base, Ent1f0a38* e, Ctx1f0a38* c)
     r.w64 = 0;
     r.b76 = 0;
     r.b77 = 0;
-    D_01d9eaa4 = ppp_model_make_packet(m, &r, D_01d9e6e4->sets[e->set].p32);
+    D_01d9eaa4 = ppp_model_make_packet(m, &r, ppp_data_header->sets[e->set].p32);
 }
 }  // namespace n001f0a38
 
 // 001f0cd8 (gap, written for the unit: byte-identical twin of 0x1ea970)
 namespace n001f0cd8 {
 union PtrF247 { u8* p; f32 f; };
-extern PtrF247 D_01d9e6e8 asm("D_01d9e6e8");
+extern PtrF247 ppp_cur_pobj asm("ppp_cur_pobj");
 void pppGetRotMatrixXYZ(u8*, u8*) asm("pppGetRotMatrixXYZ");
 // VU0 macro: scale row xyz by k.
 static inline void ScaleRow247(u8* row, f32 k)
@@ -128,20 +128,20 @@ void func_001f0cd8(u8* base, u32 unused, u8* desc)
     u8* p2 = base + d[2];
     f32* t = (f32*)(p0 + 160);
     f32* s = (f32*)(p2 + 160);
-    pppGetRotMatrixXYZ(D_01d9e6e8.p + 16, p1 + 160);
-    ScaleRow247(D_01d9e6e8.p + 16, s[0]);
-    ScaleRow247(D_01d9e6e8.p + 32, s[1]);
-    ScaleRow247(D_01d9e6e8.p + 48, s[2]);
-    *(f32*)(D_01d9e6e8.p + 64) = t[0];
-    *(f32*)(D_01d9e6e8.p + 68) = t[1];
-    *(f32*)(D_01d9e6e8.p + 72) = t[2];
+    pppGetRotMatrixXYZ(ppp_cur_pobj.p + 16, p1 + 160);
+    ScaleRow247(ppp_cur_pobj.p + 16, s[0]);
+    ScaleRow247(ppp_cur_pobj.p + 32, s[1]);
+    ScaleRow247(ppp_cur_pobj.p + 48, s[2]);
+    *(f32*)(ppp_cur_pobj.p + 64) = t[0];
+    *(f32*)(ppp_cur_pobj.p + 68) = t[1];
+    *(f32*)(ppp_cur_pobj.p + 72) = t[2];
 }
 }  // namespace n001f0cd8
 
 // 001f0dc0 (was src/anon/batch_w248.cpp)
 namespace n001f0dc0 {
 union W248Cam { u8* p; f32 f; };
-extern W248Cam D_01d9e6e8 asm("D_01d9e6e8");
+extern W248Cam ppp_cur_pobj asm("ppp_cur_pobj");
 void ppp_rot_matrix_xzy(void*, void*) asm("ppp_rot_matrix_xzy");
 static inline void W248Scale(void* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
@@ -155,20 +155,20 @@ void pppMatrixLoopXZY(u8* o, u32 a1, u8* x) {
     f32* pos = (f32*)(o + off[0] + 160);
     f32* rot = (f32*)(o + off[1] + 160);
     f32* scl = (f32*)(o + off[2] + 160);
-    ppp_rot_matrix_xzy(D_01d9e6e8.p + 16, rot);
-    W248Scale(D_01d9e6e8.p + 16, scl[0]);
-    W248Scale(D_01d9e6e8.p + 32, scl[1]);
-    W248Scale(D_01d9e6e8.p + 48, scl[2]);
-    *(f32*)(D_01d9e6e8.p + 64) = pos[0];
-    *(f32*)(D_01d9e6e8.p + 68) = pos[1];
-    *(f32*)(D_01d9e6e8.p + 72) = pos[2];
+    ppp_rot_matrix_xzy(ppp_cur_pobj.p + 16, rot);
+    W248Scale(ppp_cur_pobj.p + 16, scl[0]);
+    W248Scale(ppp_cur_pobj.p + 32, scl[1]);
+    W248Scale(ppp_cur_pobj.p + 48, scl[2]);
+    *(f32*)(ppp_cur_pobj.p + 64) = pos[0];
+    *(f32*)(ppp_cur_pobj.p + 68) = pos[1];
+    *(f32*)(ppp_cur_pobj.p + 72) = pos[2];
 }
 }  // namespace n001f0dc0
 
 // 001f0ea8 (was src/anon/batch_w248.cpp)
 namespace n001f0ea8 {
 union W248Cam { u8* p; f32 f; };
-extern W248Cam D_01d9e6e8 asm("D_01d9e6e8");
+extern W248Cam ppp_cur_pobj asm("ppp_cur_pobj");
 void ppp_rot_matrix_yxz(void*, void*) asm("ppp_rot_matrix_yxz");
 static inline void W248Scale(void* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
@@ -180,20 +180,20 @@ void pppMatrixLoopYXZ(u8* o, u32 a1, u8* x) {
     f32* pos = (f32*)(o + off[0] + 160);
     f32* rot = (f32*)(o + off[1] + 160);
     f32* scl = (f32*)(o + off[2] + 160);
-    ppp_rot_matrix_yxz(D_01d9e6e8.p + 16, rot);
-    W248Scale(D_01d9e6e8.p + 16, scl[0]);
-    W248Scale(D_01d9e6e8.p + 32, scl[1]);
-    W248Scale(D_01d9e6e8.p + 48, scl[2]);
-    *(f32*)(D_01d9e6e8.p + 64) = pos[0];
-    *(f32*)(D_01d9e6e8.p + 68) = pos[1];
-    *(f32*)(D_01d9e6e8.p + 72) = pos[2];
+    ppp_rot_matrix_yxz(ppp_cur_pobj.p + 16, rot);
+    W248Scale(ppp_cur_pobj.p + 16, scl[0]);
+    W248Scale(ppp_cur_pobj.p + 32, scl[1]);
+    W248Scale(ppp_cur_pobj.p + 48, scl[2]);
+    *(f32*)(ppp_cur_pobj.p + 64) = pos[0];
+    *(f32*)(ppp_cur_pobj.p + 68) = pos[1];
+    *(f32*)(ppp_cur_pobj.p + 72) = pos[2];
 }
 }  // namespace n001f0ea8
 
 // 001f0f90 (was src/anon/batch_w247.cpp)
 namespace n001f0f90 {
 union PtrF247 { u8* p; f32 f; };
-extern PtrF247 D_01d9e6e8 asm("D_01d9e6e8");
+extern PtrF247 ppp_cur_pobj asm("ppp_cur_pobj");
 void ppp_rot_matrix_yzx(u8*, u8*) asm("ppp_rot_matrix_yzx");
 // VU0 macro: scale row xyz by k.
 static inline void ScaleRow247(u8* row, f32 k)
@@ -215,20 +215,20 @@ void pppMatrixLoopYZX(u8* base, u32 unused, u8* desc)
     u8* p2 = base + d[2];
     f32* t = (f32*)(p0 + 160);
     f32* s = (f32*)(p2 + 160);
-    ppp_rot_matrix_yzx(D_01d9e6e8.p + 16, p1 + 160);
-    ScaleRow247(D_01d9e6e8.p + 16, s[0]);
-    ScaleRow247(D_01d9e6e8.p + 32, s[1]);
-    ScaleRow247(D_01d9e6e8.p + 48, s[2]);
-    *(f32*)(D_01d9e6e8.p + 64) = t[0];
-    *(f32*)(D_01d9e6e8.p + 68) = t[1];
-    *(f32*)(D_01d9e6e8.p + 72) = t[2];
+    ppp_rot_matrix_yzx(ppp_cur_pobj.p + 16, p1 + 160);
+    ScaleRow247(ppp_cur_pobj.p + 16, s[0]);
+    ScaleRow247(ppp_cur_pobj.p + 32, s[1]);
+    ScaleRow247(ppp_cur_pobj.p + 48, s[2]);
+    *(f32*)(ppp_cur_pobj.p + 64) = t[0];
+    *(f32*)(ppp_cur_pobj.p + 68) = t[1];
+    *(f32*)(ppp_cur_pobj.p + 72) = t[2];
 }
 }  // namespace n001f0f90
 
 // 001f1078 (was src/anon/batch_w247.cpp)
 namespace n001f1078 {
 union PtrF247 { u8* p; f32 f; };
-extern PtrF247 D_01d9e6e8 asm("D_01d9e6e8");
+extern PtrF247 ppp_cur_pobj asm("ppp_cur_pobj");
 void ppp_rot_matrix_zxy(u8*, u8*) asm("ppp_rot_matrix_zxy");
 // VU0 macro: scale row xyz by k.
 static inline void ScaleRow247(u8* row, f32 k)
@@ -250,20 +250,20 @@ void pppMatrixLoopZXY(u8* base, u32 unused, u8* desc)
     u8* p2 = base + d[2];
     f32* t = (f32*)(p0 + 160);
     f32* s = (f32*)(p2 + 160);
-    ppp_rot_matrix_zxy(D_01d9e6e8.p + 16, p1 + 160);
-    ScaleRow247(D_01d9e6e8.p + 16, s[0]);
-    ScaleRow247(D_01d9e6e8.p + 32, s[1]);
-    ScaleRow247(D_01d9e6e8.p + 48, s[2]);
-    *(f32*)(D_01d9e6e8.p + 64) = t[0];
-    *(f32*)(D_01d9e6e8.p + 68) = t[1];
-    *(f32*)(D_01d9e6e8.p + 72) = t[2];
+    ppp_rot_matrix_zxy(ppp_cur_pobj.p + 16, p1 + 160);
+    ScaleRow247(ppp_cur_pobj.p + 16, s[0]);
+    ScaleRow247(ppp_cur_pobj.p + 32, s[1]);
+    ScaleRow247(ppp_cur_pobj.p + 48, s[2]);
+    *(f32*)(ppp_cur_pobj.p + 64) = t[0];
+    *(f32*)(ppp_cur_pobj.p + 68) = t[1];
+    *(f32*)(ppp_cur_pobj.p + 72) = t[2];
 }
 }  // namespace n001f1078
 
 // 001f1160 (was src/anon/batch_w247.cpp)
 namespace n001f1160 {
 union PtrF247 { u8* p; f32 f; };
-extern PtrF247 D_01d9e6e8 asm("D_01d9e6e8");
+extern PtrF247 ppp_cur_pobj asm("ppp_cur_pobj");
 void ppp_rot_matrix_zyx(u8*, u8*) asm("ppp_rot_matrix_zyx");
 // VU0 macro: scale row xyz by k.
 static inline void ScaleRow247(u8* row, f32 k)
@@ -285,13 +285,13 @@ void pppMatrixLoopZYX(u8* base, u32 unused, u8* desc)
     u8* p2 = base + d[2];
     f32* t = (f32*)(p0 + 160);
     f32* s = (f32*)(p2 + 160);
-    ppp_rot_matrix_zyx(D_01d9e6e8.p + 16, p1 + 160);
-    ScaleRow247(D_01d9e6e8.p + 16, s[0]);
-    ScaleRow247(D_01d9e6e8.p + 32, s[1]);
-    ScaleRow247(D_01d9e6e8.p + 48, s[2]);
-    *(f32*)(D_01d9e6e8.p + 64) = t[0];
-    *(f32*)(D_01d9e6e8.p + 68) = t[1];
-    *(f32*)(D_01d9e6e8.p + 72) = t[2];
+    ppp_rot_matrix_zyx(ppp_cur_pobj.p + 16, p1 + 160);
+    ScaleRow247(ppp_cur_pobj.p + 16, s[0]);
+    ScaleRow247(ppp_cur_pobj.p + 32, s[1]);
+    ScaleRow247(ppp_cur_pobj.p + 48, s[2]);
+    *(f32*)(ppp_cur_pobj.p + 64) = t[0];
+    *(f32*)(ppp_cur_pobj.p + 68) = t[1];
+    *(f32*)(ppp_cur_pobj.p + 72) = t[2];
 }
 }  // namespace n001f1160
 

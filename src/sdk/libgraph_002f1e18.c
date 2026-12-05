@@ -10,7 +10,7 @@ typedef unsigned int u32;
 typedef unsigned int u_long128 __attribute__((mode(TI)));
 
 typedef struct { short inter; short omode; short ffmode; short version; int f8; int fc; } GP;
-extern GP D_00363c40;
+extern GP sce_gs_gparam;
 extern unsigned int D_00363c50[];
 
 extern void SetGsCrt(short, short, short);
@@ -61,7 +61,7 @@ void sceGsResetGraph(short mode, short inter, short omode, short ffmode)
 
 GP *sceGsGetGParam(void)
 {
-    return &D_00363c40;
+    return &sce_gs_gparam;
 }
 
 /* sceGsResetPath: resets VIF1 (FBRST, ERR), sets the VU1 reset bit in vi28 (FBRST via cfc2/ctc2),

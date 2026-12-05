@@ -5,16 +5,16 @@
 #include "fade.hpp"
 
 extern "C" {
-extern u8 D_003493a0[];  // all-screen fade
-extern u8 D_003494b0[];  // 3D fade
+extern u8 dk_fade_all[];  // all-screen fade
+extern u8 dk_fade_3d[];  // 3D fade
 extern u8 D_003495c0[];
 extern u8 D_003496d0[];
 extern u8 D_003497e0[];
 extern u8 D_003498f0[];
-extern u8 D_00349a00[];  // wide mask before fade
+extern u8 dk_fade_wide_mask_before[];  // wide mask before fade
 extern u8 D_00349b10;    // update paused flag
 extern u8 D_00349b28[];  // Fade vtable
-extern f32 D_00349e14;   // frame step (1.0f)
+extern f32 dk_vsync_frame_time;   // frame step (1.0f)
 extern u32 D_0032b91c;
 
 void rect_ctor(void*);  // RectBase C2 ctor
@@ -119,7 +119,7 @@ void dk__Fade__update(W14aaa8* p) {
         p->alpha = 0x80;
         break;
     case 2:
-        p->t -= D_00349e14;
+        p->t -= dk_vsync_frame_time;
         p->alpha = (s32)(p->scale * p->t);
         if (p->t <= 0.0f) {
             p->alpha = 0;
@@ -127,7 +127,7 @@ void dk__Fade__update(W14aaa8* p) {
         }
         break;
     case 3:
-        p->t -= D_00349e14;
+        p->t -= dk_vsync_frame_time;
         p->alpha = 0x80 - (s32)(p->scale * p->t);
         if (p->t <= 0.0f) {
             p->alpha = 0x80;
@@ -145,31 +145,31 @@ extern "C" void Fade_update(u8*) asm("_Z16dk__Fade__updatejjjj");
 
 // 0x14aba8-0x14ac08: the fade objects
 extern "C" u32 getAllFade(void) asm("_ZN2dk10getAllFadeEv");
-extern "C" u32 getAllFade(void) { return (u32)D_003493a0; }
+extern "C" u32 getAllFade(void) { return (u32)dk_fade_all; }
 extern "C" u32 get_data_359840(void) { return (u32)D_003497e0; }
 extern "C" u32 get_data_359950(void) { return (u32)D_003498f0; }
 extern "C" u32 get3DFade(void) asm("_ZN2dk9get3DFadeEv");
-extern "C" u32 get3DFade(void) { return (u32)D_003494b0; }
+extern "C" u32 get3DFade(void) { return (u32)dk_fade_3d; }
 extern "C" u32 get_data_3595a0(void) { return (u32)D_003495c0; }
 extern "C" u32 get_data_3596b0(void) { return (u32)D_003496d0; }
 extern "C" u32 getWideMaskBeforeFade(void) asm("_ZN2dk21getWideMaskBeforeFadeEv");
-extern "C" u32 getWideMaskBeforeFade(void) { return (u32)D_00349a00; }
+extern "C" u32 getWideMaskBeforeFade(void) { return (u32)dk_fade_wide_mask_before; }
 
 // 0x14ac18: task: update the all-screen fade unless paused
 extern "C" void fade_update_all_screen(void) {
     if (D_00349b10 == 0) {
-        Fade_update(D_003493a0);
+        Fade_update(dk_fade_all);
         return;
     }
 }
 
 // 0x14ac48 .. 0x14acb0: tasks that update the other fades
-extern "C" void fade_update_3d(void) { Fade_update(D_003494b0); }
+extern "C" void fade_update_3d(void) { Fade_update(dk_fade_3d); }
 extern "C" void func_0014ac68(void) {
     Fade_update(D_003495c0);
     Fade_update(D_003496d0);
 }
-extern "C" void fade_update_wide_masks(void) { Fade_update(D_00349a00); }
+extern "C" void fade_update_wide_masks(void) { Fade_update(dk_fade_wide_mask_before); }
 extern "C" void func_0014acb0(void) {
     Fade_update(D_003497e0);
     Fade_update(D_003498f0);
@@ -182,7 +182,7 @@ extern "C" void dk__allFadeEnable(void) { D_00349b10 = 0; }
 // 0x14acf8
 extern "C" void fade_reset_all_screen(void) {
     dk__allFadeEnable();
-    clear_fields_244_260(D_003493a0);
+    clear_fields_244_260(dk_fade_all);
 }
 
 // 0x14ad20: reset and start the all-screen fade task
@@ -209,8 +209,8 @@ extern "C" void dk__createFieldFadeTask(void) {
     clear_fields_244_260(D_003496d0);
     clear_fields_244_260(D_003497e0);
     clear_fields_244_260(D_003498f0);
-    clear_fields_244_260(D_00349a00);
-    clear_fields_244_260(D_003494b0);
+    clear_fields_244_260(dk_fade_wide_mask_before);
+    clear_fields_244_260(dk_fade_3d);
     dk__initWide();
     func_00102c18(0, 80000, fade_update_3d);
     func_00102c18(0, 80000, func_0014ac68);
@@ -234,12 +234,12 @@ struct FadeObj {
         d(this);
     }
 };
-FadeObj s_all asm("D_003493a0");
-FadeObj s_3d asm("D_003494b0");
+FadeObj s_all asm("dk_fade_all");
+FadeObj s_3d asm("dk_fade_3d");
 FadeObj s_bar0 asm("D_003495c0");
 FadeObj s_bar1 asm("D_003496d0");
 FadeObj s_bar2 asm("D_003497e0");
 FadeObj s_bar3 asm("D_003498f0");
-FadeObj s_wide asm("D_00349a00");
+FadeObj s_wide asm("dk_fade_wide_mask_before");
 u8 s_paused asm("D_00349b10");
 }  // namespace fade_objs

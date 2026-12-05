@@ -61,7 +61,7 @@ void TASK__finish(TASK* a0) {
 struct C102350 { u8 pad[240]; u8 started; u8 pad2[3]; s32 wait; f32 timer; s32 size; u8 stack[1]; };
 struct T102350;
 struct T102350 { void (*fn)(T102350*); u8 pad[32]; u8* q; u8 pad2[12]; C102350* co; };
-extern f32 D_00349e10;
+extern f32 dk_vsync_func_frame_time;
 void u32_stack_push__102350(u8*) asm("u32_stack_push");
 s32 setjmp_qregs__102350(u8*) asm("setjmp_qregs");
 void u32_stack_pop__102350(void) asm("u32_stack_pop");
@@ -90,7 +90,7 @@ void TASK__exec(T102350* t)
         } else if (c->wait > 0) {
             c->wait--;
         } else if (c->timer > 0.0f) {
-            c->timer -= D_00349e10;
+            c->timer -= dk_vsync_func_frame_time;
         } else {
             longjmp_qregs__102350(c);
         }
@@ -111,7 +111,7 @@ void swap_context_qregs(u8*, u8*);
 // The u8*/f32 union pun (kept from the matched form) makes gcc reload t->co after the store.
 union U102470 { u8* p; f32 f; };
 void TASK__sleep_2(TASK* t, f32 x) {
-    ((U102470*)&((TASK_CO*)((U102470*)&t->co)->p)->timer)->f = x - D_00349e10;
+    ((U102470*)&((TASK_CO*)((U102470*)&t->co)->p)->timer)->f = x - dk_vsync_func_frame_time;
     swap_context_qregs(((U102470*)&t->co)->p, ((TASK_MANAGER*)((U102470*)&t->manager)->p)->jmpbuf);
 }
 }

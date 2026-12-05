@@ -85,10 +85,10 @@ typedef struct
 } W2426Ctx;
 typedef void (*W2426CB)(void *, W2426Prm *, s16 *);
 extern s32 D_01d9eab4 asm("D_01d9eab4");
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
-extern W2426Mgr *D_01d9e6e0 asm("D_01d9e6e0");
-extern W2426Tab *D_01d9e6e4 asm("D_01d9e6e4");
-extern W2426Cam *D_01d9e6e8 asm("D_01d9e6e8");
+extern s32 ppp_stop asm("ppp_stop");
+extern W2426Mgr *ppp_part_mng asm("ppp_part_mng");
+extern W2426Tab *ppp_data_header asm("ppp_data_header");
+extern W2426Cam *ppp_cur_pobj asm("ppp_cur_pobj");
 s32 KeVu0RndI(void) asm("KeVu0RndI");
 W2426Ent *pppCreatePObject(W2426Mgr *, u8 *) asm("pppCreatePObject");
 void pppKeBornRnd4_Born(void *, W2426Prm *, s16 *) asm("pppKeBornRnd4_Born");
@@ -115,11 +115,11 @@ void pppKeBornRnd4(void *owner, W2426Prm *prm, W2426Ctx *c)
   {
     return;
   }
-  if (D_01d9ea9c != 0)
+  if (ppp_stop != 0)
   {
     return;
   }
-  if (((!(D_01d9e6e0->flags & 0xff0000ff00ULL)) && (prm->mask != 255)) && (!((KeVu0RndI() >> 8) & prm->mask)))
+  if (((!(ppp_part_mng->flags & 0xff0000ff00ULL)) && (prm->mask != 255)) && (!((KeVu0RndI() >> 8) & prm->mask)))
   {
     if (prm->idx == (-1))
     {
@@ -135,11 +135,11 @@ void pppKeBornRnd4(void *owner, W2426Prm *prm, W2426Ctx *c)
     }
     KeBornRnd2(owner, prm, pppKeBornRnd4_Born, (u16 *) ((((u8 *) owner) + (*c->ofs)) + 160), prm->g0, prm->rnd, prm->n);
   }
-  if (D_01d9ea9c != 0)
+  if (ppp_stop != 0)
   {
     return;
   }
-  if (__builtin_expect(D_01d9e6e0->flags & 0xff0000ff00ULL, 0))
+  if (__builtin_expect(ppp_part_mng->flags & 0xff0000ff00ULL, 0))
   {
     return;
   }
@@ -166,11 +166,11 @@ void pppKeBornRnd4(void *owner, W2426Prm *prm, W2426Ctx *c)
   }
   base = ((u8 *) owner) + (*c->ofs);
   slot = (u16 *) (base + 160);
-  g = &D_01d9e6e4->grp[prm->g0];
-  pts = D_01d9e6e8->pts;
+  g = &ppp_data_header->grp[prm->g0];
+  pts = ppp_cur_pobj->pts;
   if (pts == 0)
   {
-    pts = D_01d9e6e4->mdl[g->a].pts;
+    pts = ppp_data_header->mdl[g->a].pts;
   }
   rnd = prm->rnd;
   if (rnd != 0)
@@ -185,14 +185,14 @@ void pppKeBornRnd4(void *owner, W2426Prm *prm, W2426Ctx *c)
   {
     W2426Ent *e = 0;
     f32 w = 1.0f;
-    u8 *t = D_01d9e6e0->tbl + (prm->idx * 16);
+    u8 *t = ppp_part_mng->tbl + (prm->idx * 16);
     W2426Pt *p;
     u8 *p0;
     u8 *p1;
     u8 *p2;
     if (t != 0)
     {
-      e = pppCreatePObject(D_01d9e6e0, t);
+      e = pppCreatePObject(ppp_part_mng, t);
       e->owner = owner;
     }
     p = &pts[g->list[idx++]];
@@ -203,9 +203,9 @@ void pppKeBornRnd4(void *owner, W2426Prm *prm, W2426Ctx *c)
     v.y = p->y;
     v.z = p->z;
     v.w = w;
-    sceVu0ApplyMatrix(&v, D_01d9e6e8->m0, &v);
+    sceVu0ApplyMatrix(&v, ppp_cur_pobj->m0, &v);
     KeVu0CopyVecXYZ(p0, &v);
-    sceVu0SubVector(&v, &v, D_01d9e6e8->m1);
+    sceVu0SubVector(&v, &v, ppp_cur_pobj->m1);
     sceVu0Normalize(&v, &v);
     KeVu0CopyVecXYZ(p1, &v);
     sceVu0ScaleVector(&v, &v, prm->scale);
@@ -241,8 +241,8 @@ struct W1833Mgr { u8 pad[0x80]; u8* tbl; };
 struct W1833Cam { u8 pad[0x10]; f32 m0[12]; f32 m1[4]; };
 struct W1833Ent { u8 pad[4]; void* owner; };
 struct W1833Prm { u8 pad[8]; f32 scale; u8 padc[4]; s32 idx; s32 o20; u8 pad18[4]; s32 o28; };
-extern W1833Mgr* D_01d9e6e0 asm("D_01d9e6e0");
-extern W1833Cam* D_01d9e6e8 asm("D_01d9e6e8");
+extern W1833Mgr* ppp_part_mng asm("ppp_part_mng");
+extern W1833Cam* ppp_cur_pobj asm("ppp_cur_pobj");
 W1833Ent* pppCreatePObject(W1833Mgr*, u8*) asm("pppCreatePObject");
 void sceVu0ApplyMatrix(W1833Vec*, void*, W1833Vec*) asm("sceVu0ApplyMatrix");
 void KeVu0CopyVecXYZ(void*, W1833Vec*) asm("KeVu0CopyVecXYZ");
@@ -253,9 +253,9 @@ void sceVu0ScaleVector(W1833Vec*, W1833Vec*, f32) asm("sceVu0ScaleVector");
 void pppKeBornRnd5_Born(void* owner, W1833Prm* prm, s16* pos) asm("pppKeBornRnd5_Born");
 void pppKeBornRnd5_Born(void* owner, W1833Prm* prm, s16* pos) {
     W1833Ent* e = 0;
-    u8* t = D_01d9e6e0->tbl + prm->idx * 16;
+    u8* t = ppp_part_mng->tbl + prm->idx * 16;
     if (t != 0) {
-        e = pppCreatePObject(D_01d9e6e0, t);
+        e = pppCreatePObject(ppp_part_mng, t);
         e->owner = owner;
     }
     u8* p1 = (u8*)e + prm->o28 + 160;
@@ -265,9 +265,9 @@ void pppKeBornRnd5_Born(void* owner, W1833Prm* prm, s16* pos) {
     v.y = pos[1];
     v.z = pos[2];
     v.w = 1.0f;
-    sceVu0ApplyMatrix(&v, D_01d9e6e8->m0, &v);
+    sceVu0ApplyMatrix(&v, ppp_cur_pobj->m0, &v);
     KeVu0CopyVecXYZ(p0, &v);
-    sceVu0SubVector(&v, &v, D_01d9e6e8->m1);
+    sceVu0SubVector(&v, &v, ppp_cur_pobj->m1);
     sceVu0Normalize(&v, &v);
     sceVu0ScaleVector(&v, &v, prm->scale);
     KeVu0CopyVecXYZ(p1, &v);
@@ -280,8 +280,8 @@ namespace n001f6778 {
 
 // --- 001f6778
 extern u32 D_01d9eab4 asm("D_01d9eab4");
-extern u32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern u32 ppp_stop asm("ppp_stop");
+extern u8* ppp_part_mng asm("ppp_part_mng");
 extern u8 D_001f6648[] asm("D_001f6648");
 struct A1f { u8 pad[4]; s16 h; u8 pad2[6]; u8 b12; u8 b13:8; u8 b14; u8 pad3; s32 w16; u32 pad4; s32 w24; };
 struct S1f { u8 pad[2]; u8 cnt:8; };
@@ -290,8 +290,8 @@ void KeBornRnd2(u8*, A1f*, u8*, S1f*, s32, u32, u32) asm("KeBornRnd2");
 void pppKeBornRnd5(u8* base, A1f* a1, u8* a2) asm("pppKeBornRnd5");
 void pppKeBornRnd5(u8* base, A1f* a1, u8* a2) {
     if (D_01d9eab4) return;
-    if (D_01d9ea9c) return;
-    if (*(u64*)(D_01d9e6e0 + 168) & 0x000000ff0000ff00ULL) return;
+    if (ppp_stop) return;
+    if (*(u64*)(ppp_part_mng + 168) & 0x000000ff0000ff00ULL) return;
     if (!a1->b13) return;
     S1f* s = (S1f*)(base + **(u32**)(a2 + 12) + 160);
     if (s->cnt == 0) {

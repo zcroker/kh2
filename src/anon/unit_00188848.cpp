@@ -188,11 +188,11 @@ void func_00188bf8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00188c10 from src/anon/tiny_auto80_solver.cpp
 namespace n00188c10 {
-extern u8 D_0032bb30 asm("D_0032bb30");
+extern u8 save_data asm("save_data");
 void YS__PARTRAM__pop_weapon(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23YS__PARTRAM__pop_weaponjjjjjjjj");
 void YS__PARTRAM__pop_weapon(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r13, r14, r15;
-    r13 = (u32)&D_0032bb30;
+    r13 = (u32)&save_data;
     r14 = (u32)((s32)0u + (41));    r15 = (u32)(*(u16*)((u32)r13 + (s32)(16362)));
     if (r15 == 0u) r15 = r14;
     *(u16*)((u32)r4 + (s32)(0)) = (u16)r15;

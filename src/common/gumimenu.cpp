@@ -53,7 +53,7 @@ static f32 s_rotRight __attribute__((aligned(4))) = half_pi();
 static u8 s_buf0[0x800] __attribute__((aligned(64)));
 static u8 s_buf[2][0x400] __attribute__((aligned(64)));
 
-GumiMenuMode D_0032ba90;
+GumiMenuMode gumimenu_mode;
 void* D_0032babc = 0;
 void* D_0032bac0 = 0;
 void* D_0032bac4 = 0;
@@ -116,13 +116,13 @@ void D_001043e8(TASK* task) {
     p += 0x180000;
     D_0032bac8 = func_00106178(p, 0x20000);
     for (s32 i = 0; i < 3; i++) D_0032bad0[i] = 0;
-    func_01f18014(0, &D_0032ba90);
+    func_01f18014(0, &gumimenu_mode);
 }
 
 void D_001044f0(void) {
     YS__CACHE_BUFF__WaitFlush();
     func_003058a0(2);
-    func_01f18014(1, &D_0032ba90);
+    func_01f18014(1, &gumimenu_mode);
     func_00170c00(D_0032bac0);
     func_00170c00(D_0032babc);
     func_00170320(0);
@@ -132,21 +132,21 @@ void D_001044f0(void) {
 }
 
 void GUMIMENU__Init(void) {
-    D_0032ba90.setup = (void*)D_001043e8;
-    D_0032ba90.ensure = (void*)D_001044f0;
+    gumimenu_mode.setup = (void*)D_001043e8;
+    gumimenu_mode.ensure = (void*)D_001044f0;
 }
 
 u32 GUMIMENU__CreateTask(u32 a0, u32 a1, u32 a2) {
-    return func_00102788(D_0032ba90.manager, a0, a1, a2);
+    return func_00102788(gumimenu_mode.manager, a0, a1, a2);
 }
 
 void gumimenu_create_thread(u32 a, u32 b, u32 c, u32 d) {
-    TASK_MANAGER__create_thread(D_0032ba90.manager, a, b, c, d);
+    TASK_MANAGER__create_thread(gumimenu_mode.manager, a, b, c, d);
 }
 }
 
 GumiMenuMode* getGumiMenuMode(void) {
-    return &D_0032ba90;
+    return &gumimenu_mode;
 }
 
 extern "C" {

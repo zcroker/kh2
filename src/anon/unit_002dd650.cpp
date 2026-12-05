@@ -38,7 +38,7 @@ W1530_E* Ti__MGJump__get_prize_data(W1530_B* b) {
 namespace n002dd6d0 {
 // obj_init_field1416_bit800
 u32 Ti__MGPlayer__MGPlayer_2(u32, u32, u32, u32) asm("_Z24Ti__MGPlayer__MGPlayer_2jjjj");
-extern u8 D_00362a20 asm("D_00362a20");
+extern u8 ti_mg_jump_player_vtable asm("ti_mg_jump_player_vtable");
 /*TARGET 002dd6d0*/
 // 0x002db6b0: definition moved into src/anon/unit_002da040.cpp
 
@@ -49,7 +49,7 @@ u32 Ti__MGJumpPlayer__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = Ti__MGPlayer__MGPlayer_2(r4, r5, r6, r7);
-    r15 = (u32)&D_00362a20;
+    r15 = (u32)&ti_mg_jump_player_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -59,14 +59,14 @@ u32 Ti__MGJumpPlayer__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002dd700 {
 // obj_init_field1416_bit800
 u32 Ti__MGPlayer__MGPlayer_2(u32, u32, u32, u32) asm("_Z24Ti__MGPlayer__MGPlayer_2jjjj");
-extern u8 D_00362a20 asm("D_00362a20");
+extern u8 ti_mg_jump_player_vtable asm("ti_mg_jump_player_vtable");
 /*TARGET 002dd700*/
 u32 Ti__MGJumpPooh__MGJumpPooh(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26Ti__MGJumpPooh__MGJumpPoohjjjj");
 u32 Ti__MGJumpPooh__MGJumpPooh(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = Ti__MGPlayer__MGPlayer_2(r4, r5, r6, r7);
-    r15 = (u32)&D_00362a20;
+    r15 = (u32)&ti_mg_jump_player_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -124,14 +124,14 @@ void YS__OBJ__set_movement(f32, void*, void*) asm("YS__OBJ__set_movement");
 MgJumpConfig* func_002dc7c8(s32) asm("func_002dc7c8");
 f32 func_002dc808(s32) asm("func_002dc808");
 f32 fabsf(f32) asm("fabsf");
-extern s32 D_00361f60 asm("D_00361f60");
+extern s32 ti_mini_game_current asm("ti_mini_game_current");
 /*TARGET 002dd7d0*/
 // Applies a push along the owner's direction vector, then eases the value at +0xc00 within the param range.
 void Ti__MGJumpPlayer___OVR_exec(u8* p) asm("Ti__MGJumpPlayer___OVR_exec");
 // Applies a push along the owner's direction vector, then eases the value at +0xc00 within the param range.
 void Ti__MGJumpPlayer___OVR_exec(u8* p) {
     YS__PLAYER___OVR_exec(p);
-    s32 id = D_00361f60;
+    s32 id = ti_mini_game_current;
     V4 v;
     f32 s = func_002dc808(id) * 10.0f;
     V4* dir = (V4*)((MgJumpPlayer*)p)->player.command->field_a30;
@@ -188,8 +188,8 @@ struct V {
     }
 } __attribute__((aligned(16)));
 extern u8 D_00362b68 asm("D_00362b68");
-extern u8 D_00362d20[] asm("D_00362d20");
-extern u8* D_00361f60 asm("D_00361f60");
+extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
+extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
@@ -230,8 +230,8 @@ struct V {
     }
 } __attribute__((aligned(16)));
 extern u8 D_00362b68 asm("D_00362b68");
-extern u8 D_00362d20[] asm("D_00362d20");
-extern u8* D_00361f60 asm("D_00361f60");
+extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
+extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");
@@ -322,8 +322,8 @@ struct V {
     }
 } __attribute__((aligned(16)));
 extern u8 D_00362b68 asm("D_00362b68");
-extern u8 D_00362d20[] asm("D_00362d20");
-extern u8* D_00361f60 asm("D_00361f60");
+extern u8 ti_action_po_jump_vtable[] asm("ti_action_po_jump_vtable");
+extern u8* ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362bf0[] asm("D_00362bf0");
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 void func_002d00a0(u8*) asm("func_002d00a0");

@@ -54,9 +54,9 @@ namespace n00209df0 {
 // Disables sibling calls (empty destructor keeps a cleanup pending).
 struct NoTail { ~NoTail() {} };
 // ---------------------------------------------------------------------------
-extern u8* D_01d9e6e8 asm("D_01d9e6e8");
+extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern char D_01d9e730[] asm("D_01d9e730");
-extern char D_01d9e8c0[] asm("D_01d9e8c0");
+extern char ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 void sceVu0CopyMatrix(void*, void*) asm("sceVu0CopyMatrix");
 /*TARGET 00209df0*/
@@ -64,10 +64,10 @@ void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, u8* r) asm("pppRyjDrawDrawMatri
 void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, u8* r) {
     NoTail nt;
     u8* b = p + *(s32*)(*(u8**)(r + 12) + 4);
-    sceVu0MulMatrix(D_01d9e6e8 + 80, b + 224, D_01d9e6e8 + 16);
-    sceVu0MulMatrix(D_01d9e6e8 + 80, D_01d9e730, D_01d9e6e8 + 80);
-    sceVu0CopyMatrix(b + 160, D_01d9e6e8 + 80);
-    sceVu0MulMatrix(D_01d9e6e8 + 80, D_01d9e8c0, D_01d9e6e8 + 80);
+    sceVu0MulMatrix(ppp_cur_pobj + 80, b + 224, ppp_cur_pobj + 16);
+    sceVu0MulMatrix(ppp_cur_pobj + 80, D_01d9e730, ppp_cur_pobj + 80);
+    sceVu0CopyMatrix(b + 160, ppp_cur_pobj + 80);
+    sceVu0MulMatrix(ppp_cur_pobj + 80, ppp_proj_matrix, ppp_cur_pobj + 80);
 }
 }  // namespace n00209df0
 
@@ -92,9 +92,9 @@ void pppRyjDrawMatrixWorldDttFrCon(u8* a, u8* b) {
 
 // 00209ed0 (was src/anon/batch_w84.cpp)
 namespace n00209ed0 {
-extern u8* D_01d9e6e8 asm("D_01d9e6e8");
+extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern u8 D_01d9e730[] asm("D_01d9e730");
-extern u8 D_01d9e8c0[] asm("D_01d9e8c0");
+extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0UnitMatrix(void*) asm("sceVu0UnitMatrix");
 // vu_store_w_splat
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
@@ -113,12 +113,12 @@ void pppRyjDrawDrawMatrixWorldDttFr(u8* a, u32, u8* c) {
     m[13] = v[17];
     m[14] = v[18];
     sceVu0MulMatrix(m, D_01d9e730, m);
-    sceVu0ScaleVector(D_01d9e6e8 + 80, D_01d9e6e8 + 16, v[20]);  // vec_scale_by_f12
-    sceVu0ScaleVector(D_01d9e6e8 + 96, D_01d9e6e8 + 32, v[21]);  // vec_scale_by_f12
-    sceVu0ScaleVector(D_01d9e6e8 + 112, D_01d9e6e8 + 48, v[22]);  // vec_scale_by_f12
-    sceVu0ApplyMatrix(D_01d9e6e8 + 128, m, D_01d9e6e8 + 64);
-    sceVu0CopyMatrix(v, D_01d9e6e8 + 80);
-    sceVu0MulMatrix(D_01d9e6e8 + 80, D_01d9e8c0, D_01d9e6e8 + 80);
+    sceVu0ScaleVector(ppp_cur_pobj + 80, ppp_cur_pobj + 16, v[20]);  // vec_scale_by_f12
+    sceVu0ScaleVector(ppp_cur_pobj + 96, ppp_cur_pobj + 32, v[21]);  // vec_scale_by_f12
+    sceVu0ScaleVector(ppp_cur_pobj + 112, ppp_cur_pobj + 48, v[22]);  // vec_scale_by_f12
+    sceVu0ApplyMatrix(ppp_cur_pobj + 128, m, ppp_cur_pobj + 64);
+    sceVu0CopyMatrix(v, ppp_cur_pobj + 80);
+    sceVu0MulMatrix(ppp_cur_pobj + 80, ppp_proj_matrix, ppp_cur_pobj + 80);
 }
 }  // namespace n00209ed0
 

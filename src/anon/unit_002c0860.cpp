@@ -17,10 +17,10 @@ struct Menu {
     Sp tail[2];       /* 0x8b8 */
     s32 image;        /* 0xbe8 */
 };
-extern u8 D_00361aa0[] asm("D_00361aa0");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
-extern u8 D_00347e60[] asm("D_00347e60");
+extern u8 dk_wm_total_info_vtable[] asm("dk_wm_total_info_vtable");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern Menu* D_00361a90 asm("D_00361a90");
 void func_0031a838(void*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
@@ -49,8 +49,8 @@ void func_00139688(Sp*) asm("func_00139688");
 void func_00138c68(Sp*, s32, s32) asm("func_00138c68");
 s32 func_0023aa98(void*) asm("func_0023aa98");
 void func_001391c8(Menu*, s32, s32) asm("func_001391c8");
-static inline void InitSprite(Sp* s) { s->m0c = 0; s->vptr = D_00347e60; func_00239700(s->seq); }
-#define INIT(o) ((o).m0c = 0, (o).vptr = D_00347e60, func_00239700((o).seq))
+static inline void InitSprite(Sp* s) { s->m0c = 0; s->vptr = dk_sprite_vtable; func_00239700(s->seq); }
+#define INIT(o) ((o).m0c = 0, (o).vptr = dk_sprite_vtable, func_00239700((o).seq))
 static inline void InitArray(Sp* s, s32 n) { do { InitSprite(s); n--; s++; } while (n != -1); }
 static inline void SetParent(Sp* s, Sp* p) {
     s->parent = p; dk__Obj2D__DoubleSuicideOn(s);
@@ -65,12 +65,12 @@ void func_002c0860(Menu* self) {
     Sp* title;
     Sp* mid;
     self->m0c = 0;
-    *(u32*)&self->lay.vptr = (u32)D_00347f98;
-    *(u32*)&self->vptr = (u32)D_00361aa0;
+    *(u32*)&self->lay.vptr = (u32)dk_obj2d_vtable;
+    *(u32*)&self->vptr = (u32)dk_wm_total_info_vtable;
     self->m18 = 0;
     title = &self->title;
     func_0031a838(self->lay.m0c);
-    self->lay.vptr = D_0035eb98;
+    self->lay.vptr = tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(self->lay.m18);
     YI__LAYOUT__LAYOUT(self->lay.m30);
     self->cache = 0;
@@ -130,12 +130,12 @@ void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(Menu* self) {
     Sp* title;
     Sp* mid;
     self->m0c = 0;
-    *(u32*)&self->lay.vptr = (u32)D_00347f98;
-    *(u32*)&self->vptr = (u32)D_00361aa0;
+    *(u32*)&self->lay.vptr = (u32)dk_obj2d_vtable;
+    *(u32*)&self->vptr = (u32)dk_wm_total_info_vtable;
     self->m18 = 0;
     title = &self->title;
     func_0031a838(self->lay.m0c);
-    self->lay.vptr = D_0035eb98;
+    self->lay.vptr = tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(self->lay.m18);
     YI__LAYOUT__LAYOUT(self->lay.m30);
     self->cache = 0;

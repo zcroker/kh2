@@ -195,7 +195,7 @@ s32 YS__SACRIFICE__can_end_all(void) {
 
 // ---- 001c9c78 from src/anon/batch_w254.cpp
 namespace n001c9c78 {
-extern s32 D_0034e948 asm("D_0034e948");
+extern s32 ys_player asm("ys_player");
 s32 YS__OBJ__is_exist(s32) asm("YS__OBJ__is_exist");
 void* func_001a8bd0(s32) asm("func_001a8bd0");
 s32 get_bits5_at(void*, s32) asm("get_bits5_at");
@@ -207,7 +207,7 @@ u8* YS__SACRIFICE__Return(s32 a0) {
     void* m;
     s32 i;
     u8* r;
-    if (YS__OBJ__is_exist(D_0034e948) == 0) return 0;
+    if (YS__OBJ__is_exist(ys_player) == 0) return 0;
     m = func_001a8bd0(-1);
     for (i = 1; i < 3; i++) {
         if (get_bits5_at(m, i) == a0) break;

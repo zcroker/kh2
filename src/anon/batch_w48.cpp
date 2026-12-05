@@ -25,7 +25,7 @@ Vq YS__OBJ__get_dir(u32);
 void func_0013fcd8(void*, Vq);
 void kn__Camera__getPosition(void*, void*);  // vec_copy_at80_if_diff
 void dk__OctCollFile__selectOcclusionFrustum(void*, void*, void*, void*, void*);
-extern u8* D_00348800;
+extern u8* dk_octree_draw_file;
 extern u32 D_00348810;
 extern u8 D_0034881f;
 
@@ -55,7 +55,7 @@ static inline u8* next160(u8* p) {
 // 00160f10: moved to src/harata/libdk/bgobj.cpp
 
 struct S10 { u8 a; u8 b; s16 c[4]; };
-extern S10 D_0032bae0;
+extern S10 area_current;
 extern S10 D_0032bb10;
 void set_bit_in_table(s32, s32);
 void YS__CA_SHIP__ArriveArea(S10*);
@@ -108,7 +108,7 @@ struct Obj1bd5b0 { u8 pad[2240]; u8** p; u8 pad2[2536 - 2244]; u8* q; };
 void YS__PLAYER_COMMAND__open(Obj1bd5b0* o, s32 i, u8 flag);  // 0x001bd5b0: definition moved into src/anon/unit_001bc568.cpp
 
 struct G32bb30 { u8 pad[13606]; u8 n; u8 pad2[14052 - 13607]; s32 total; u8 pad3[8]; u8 pad4[8]; u16 cur[4]; };
-extern G32bb30 D_0032bb30;
+extern G32bb30 save_data;
 u8* YS__COMMAND_ELEM__Get(u32);
 u16 func_001a67b0(s32);
 void YS__FIELD_COMMAND__InitShortcut(void);  // 0x001bdff0: definition moved into src/anon/unit_001bc568.cpp
@@ -176,14 +176,14 @@ void* func_00256b68(s32);
 void func_0028dac8(void*, s32);
 s32 func_0028be58(void*);
 void func_0028bdb8(void*);
-extern void* D_0035f04c;
+extern void* camp_menu_scroll_bar;
 void FadeOutCategory2621a0(void) asm("_ZN2Tz6CmItem15FadeOutCategoryEv");
 void FadeOutCategory2621a0(void);  // 0x002621a0: definition moved into src/anon/unit_0025f6b8.cpp
 
-extern u8* D_0035f20c;
+extern u8* jiminy_main_frame;
 s32 func_00192048(s32);
 struct S275 { u8 pad[408]; s32 v; };
-static inline S275* sub275() { return (S275*)(D_0035f20c + 1308); }
+static inline S275* sub275() { return (S275*)(jiminy_main_frame + 1308); }
 void func_00275f08(s32 i);  // 0x00275f08: definition moved into src/anon/unit_002748a0.cpp
 
 u8* func_00294000(s32);
@@ -197,17 +197,17 @@ void Tz__JmAnsem__UpdateTopList(void*);
 void Tz__JmAnsem__UpdateNewMark(void);
 s32 func_0028b038(void*);
 void Tz__ScrollBar__SetPos(void*, s32);
-extern void* D_0035f200;
-extern void* D_0035f214;
+extern void* jiminy_list_sel;
+extern void* jiminy_scroll_bar;
 void Tz__JmAnsem__DrawUpdate(void* o, s32 msg);  // 0x002a0168: definition moved into src/anon/unit_0029f938.cpp
 
 struct T2a1 { s16 a; s16 b; s16 c; };
 extern T2a1 D_00374b60[2];
-extern s8* D_0035f5d4;
+extern s8* jm_diagram_work;
 void* func_002766d0(void);
 void jmdiagram_fade_out_list(void);  // 0x002a1ec8: definition moved into src/anon/unit_002a1d38.cpp
 
-extern u8* D_0035f638;
+extern u8* jm_puzzle_work;
 s32 func_0023f900(void*);
 void layfile_free_data(void*);
 void func_00293d80(s32);

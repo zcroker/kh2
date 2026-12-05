@@ -72,7 +72,7 @@ static f32 D_004f35a4 __attribute__((aligned(4))) = Radians(3.0f);    // turn sp
 static f32 D_004f35a8 __attribute__((aligned(4))) = Radians(10.0f);   // tilt speed
 
 extern "C" {
-extern f32 D_00349e10;  // frame time
+extern f32 dk_vsync_func_frame_time;  // frame time
 u8* func_00140df0(void);   // dk::ObjCamera::getInstance
 s32 func_00140dc0(void);   // dk::ObjCamera::getMode
 void func_00140dd0(u8*);   // dk::ObjCamera::returnMode
@@ -137,7 +137,7 @@ void dk__DangleCamera__calcEyeTarget(BcCam* c);
 
 // Steps the angle toward its target (or snaps it while the hold flag is set).
 void dk__DangleCamera__control(BcPad* a, BcCam* b) {
-    f32 k = D_00349e10;
+    f32 k = dk_vsync_func_frame_time;
     if (a->flags & 0x20000) {
         b->out = dk__ObjCamera__getTargetYaw(b);
         func_0013fd78(b);
@@ -157,7 +157,7 @@ void dk__DangleCamera__calcEyeTarget(BcCam* c) {
     u8* p = (u8*)c;
     VAssign((V4*)(p + 0x80), (V4*)&D_0034a9b0);
     f32 d = *(f32*)(p + 0x48) - *(f32*)(p + 0xd0);
-    f32 dt = D_00349e10;
+    f32 dt = dk_vsync_func_frame_time;
     f32 h = *(f32*)(p + 0xd8) * (d * d);
     *(f32*)(p + 0x4c) = YS__MATH__TurnRadian(*(f32*)(p + 0x4c), *(f32*)(p + 0x50), D_004f35a8 * dt);
     V4 v;

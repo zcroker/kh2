@@ -5,7 +5,7 @@
 // area's systems.
 
 extern "C" {
-extern u8 D_0032bae0;     // the current area (AREA; first byte is the world)
+extern u8 area_current;     // the current area (AREA; first byte is the world)
 extern u8 D_0032bb10;     // the previous area
 extern u32 D_0034b278;
 void dk__Field2DD__read(void);
@@ -95,7 +95,7 @@ void Area::start(void) {
     func_0014f208();
     func_0014f118();
     dk__COMMAND_DRAW__resetBGskip();
-    if (func_001051a0(&D_0032bae0, &D_0032bb10) == 0 && YS__MISSION__IsActivate2d() != 0) {
+    if (func_001051a0(&area_current, &D_0032bb10) == 0 && YS__MISSION__IsActivate2d() != 0) {
         billboard_draw_place_from_map();
         dk__COMMAND_DRAW__setBGskip();
     }
@@ -109,16 +109,16 @@ void Area::exit(void) {
 void Area::cacheBuffDestroy(AREA* a) {
     u8* p = (u8*)a;
     if (func_00242ea8()) return;
-    if (!func_001051a0(&D_0032bae0, p)) YS__CACHE_BUFF__RemoveByPriority(1070);
-    if (*p != D_0032bae0) {
+    if (!func_001051a0(&area_current, p)) YS__CACHE_BUFF__RemoveByPriority(1070);
+    if (*p != area_current) {
         YS__CACHE_BUFF__RemoveByPriority(900);
         YS__CACHE_BUFF__RemoveByPriority(950);
         YS__CACHE_BUFF__RemoveByPriority(1080);
         YS__CACHE_BUFF__RemoveByPriority(1090);
     }
     worldmap__Manager__readPackEnable();
-    if (D_0032bae0 != 15) return;
-    if (*p != D_0032bae0) {
+    if (area_current != 15) return;
+    if (*p != area_current) {
         YS__CACHE_BUFF__RemoveByPriority(1040);
         YS__CACHE_BUFF__RemoveByPriority(1040);
         YS__CACHE_BUFF__RemoveByPriority(2500);

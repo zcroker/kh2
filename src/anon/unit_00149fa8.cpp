@@ -98,27 +98,27 @@ void dk__Field__init(void) {
 }
 
 // ---- LoopDemo / soft reset flags ----
-extern u8 D_00349268 asm("D_00349268");
+extern u8 dk_loop_demo_flag asm("dk_loop_demo_flag");
 extern u8 D_00349269 asm("D_00349269");
 extern u8 D_0034926a asm("D_0034926a");
-extern u8 D_0034926b asm("D_0034926b");
-extern u8 D_0034926b_a[] asm("D_0034926b");  // [1] is the byte at 0x34926c
+extern u8 dk_soft_reset_disabled asm("dk_soft_reset_disabled");
+extern u8 D_0034926b_a[] asm("dk_soft_reset_disabled");  // [1] is the byte at 0x34926c
 
 // 0014a1d0: dk::LoopDemo::set (never written before)
 void LoopDemo_set(void) asm("_ZN2dk8LoopDemo3setEv");
-void LoopDemo_set(void) { D_00349268 = 1; }
+void LoopDemo_set(void) { dk_loop_demo_flag = 1; }
 
 // 0014a1e0: dk::LoopDemo::reset
 void dk__LoopDemo__reset(void) asm("dk__LoopDemo__reset");
-void dk__LoopDemo__reset(void) { D_00349268 = 0; }
+void dk__LoopDemo__reset(void) { dk_loop_demo_flag = 0; }
 
 void func_00138480(u32) asm("func_00138480");
 
 // 0014a1f0: dk::LoopDemo::isLoopDemo
 u8 LoopDemo_isLoopDemo(void) asm("_ZN2dk8LoopDemo10isLoopDemoEv");
 u8 LoopDemo_isLoopDemo(void) {
-    if (D_00349268 == 1) func_00138480(0);
-    return D_00349268;
+    if (dk_loop_demo_flag == 1) func_00138480(0);
+    return dk_loop_demo_flag;
 }
 
 void softreset_task_request_stop(void) asm("softreset_task_request_stop");
@@ -224,12 +224,12 @@ void softreset_task_start(void) {
 
 // 0014a4b0: dk::SoftReset::disable
 void SoftReset_disable(void) asm("_ZN2dk9SoftReset7disableEv");
-void SoftReset_disable(void) { D_0034926b = 1; }
+void SoftReset_disable(void) { dk_soft_reset_disabled = 1; }
 void dk__SoftReset__enable(void) asm("dk__SoftReset__enable");
-void dk__SoftReset__enable(void) { D_0034926b = 0; }
+void dk__SoftReset__enable(void) { dk_soft_reset_disabled = 0; }
 // 0014a4d0, 0014a4e0: never written before
 u8 func_0014a4d0(void) asm("func_0014a4d0");
-u8 func_0014a4d0(void) { return D_0034926b; }
+u8 func_0014a4d0(void) { return dk_soft_reset_disabled; }
 u8 func_0014a4e0(void) asm("func_0014a4e0");
 u8 func_0014a4e0(void) { return D_0034926b_a[1]; }
 void func_0014a4f0(void) asm("func_0014a4f0");
@@ -241,9 +241,9 @@ extern f32 D_00349390 asm("D_00349390");
 extern s32 D_00349394 asm("D_00349394");
 extern f32 D_00349398 asm("D_00349398");
 extern u8 D_0034939c asm("D_0034939c");
-extern u8 D_0034939d asm("D_0034939d");
+extern u8 dk_blur_type asm("dk_blur_type");
 extern u8 D_0034939e asm("D_0034939e");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void f14a500_setRot(void*, f32) asm("_ZN2dk7Ft4Base6setRotEf");
 f32 dk__Ft4Base__getRot(void*) asm("dk__Ft4Base__getRot");
 void f14a500_setGsTex0(void*, u64) asm("_ZN2dk7Ft4Base9setGsTex0Ey");
@@ -263,7 +263,7 @@ void dk__Blur__update(void)
         D_0034939e = 1;
         return;
     }
-    if (D_0034939d == 1) {
+    if (dk_blur_type == 1) {
         if (D_0034939e == 1) {
             f14a500_storeImage();
             D_0034939e = 0;
@@ -283,14 +283,14 @@ void dk__Blur__update(void)
     else {
         rot = dk__Ft4Base__getRot(D_00349270);
         if ((s32)D_00349398 < D_00349394) {
-            rot += D_00349390 * D_00349e10;
+            rot += D_00349390 * dk_vsync_func_frame_time;
             rot = f14a500_FixRadian(rot);
-            D_00349398 += D_00349e10;
+            D_00349398 += dk_vsync_func_frame_time;
         }
     }
     f14a500_setRot(D_00349270, rot);
     dk__Ft4__drawPacket(D_00349270);
-    if (D_0034939d == 1) f14a500_storeImage();
+    if (dk_blur_type == 1) f14a500_storeImage();
 }
 
 void func_0014b208(u8*, s32, s32) asm("func_0014b208");
@@ -302,7 +302,7 @@ void func_0013ee38(u8*, s32) asm("func_0013ee38");
 void dk__Blur__init(void) asm("dk__Blur__init");
 void dk__Blur__init(void) {
     D_00349394 = 1;
-    D_0034939d = 0;
+    dk_blur_type = 0;
     D_00349390 = 0;
     D_00349398 = 0;
     func_0014b208(D_00349270, 256, 208);
@@ -331,7 +331,7 @@ void dk__Blur__setBlurRot(s32 n, f32 rot) {
 
 // 0014a7e8: dk::Blur::setBlurType
 void dk__Blur__setBlurType(u8 t) asm("dk__Blur__setBlurType");
-void dk__Blur__setBlurType(u8 t) { D_0034939d = t; }
+void dk__Blur__setBlurType(u8 t) { dk_blur_type = t; }
 
 // 0014a7f8: dk::Blur::setBlurFlag
 void func_0014a7f8(u8 f) asm("_Z16u_tail4_0014a7f8jjjj");

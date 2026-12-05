@@ -16,7 +16,7 @@
 // 002039c0 (was gap, written for the unit)
 namespace n002039c0 {
 struct StG { s32 w0; u8 b4; u8 b5; u8 pad6[2]; s32 w8; };
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern u8* ppp_part_mng asm("ppp_part_mng");
 void func_002039c0(u8* base, u8* c) asm("func_002039c0");
 void func_002039c0(u8* base, u8* c) {
     StG* s = (StG*)(base + (*(s32**)(c + 12))[1] + 160);
@@ -24,7 +24,7 @@ void func_002039c0(u8* base, u8* c) {
     s->b4 = 0;
     s->b5 = 1;
     s->w8 = 0;
-    D_01d9e6e0[171] = 1;
+    ppp_part_mng[171] = 1;
 }
 }  // namespace n002039c0
 

@@ -80,8 +80,8 @@ struct DamagePool {
 static DamagePool D_01c60bf0;
 
 extern "C" {
-extern DmgPrm* D_00352130;
-extern u32 D_003638d0;  // random seed
+extern DmgPrm* ys_pref_player;
+extern u32 rand_state;  // random seed
 DmgVec* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 u32 YS__SHEET__calc_damage(u32, DmgSrc*, u8*, u8);
 
@@ -190,12 +190,12 @@ void YS__DAMAGE__get_blow(DamageRec* d, f32* x, f32* y);
 f32 YS__DAMAGE__get_hitback(DamageRec* self) {
     DmgVec v;
     DmgVec* pv = &v;
-    f32 r = D_00352130->f30;
+    f32 r = ys_pref_player->f30;
     switch (YS::DAMAGE::GetReactionType(self->type)) {
     case 4:
         YS__DAMAGE__get_blow(self, &pv->y, &pv->z);
         pv->x = 0.0f;
-        r = DmgLength(pv) * D_00352130->f2c;
+        r = DmgLength(pv) * ys_pref_player->f2c;
         break;
     case 5: {
         f32 len;
@@ -205,12 +205,12 @@ f32 YS__DAMAGE__get_hitback(DamageRec* self) {
         len = DmgLength(pv);
         lo = (f32)((DmgRange*)self->prm)->lo;
         hi = (f32)((DmgRange*)self->prm)->hi;
-        D_003638d0 *= 0x10dcd;
-        r = -(len - (lo + (f32)D_003638d0 * 2.3283064365386963e-10f * (hi - lo)));
+        rand_state *= 0x10dcd;
+        r = -(len - (lo + (f32)rand_state * 2.3283064365386963e-10f * (hi - lo)));
         break;
     }
     case 3:
-        r = D_00352130->f34;
+        r = ys_pref_player->f34;
     default:
         if (self->prm && ((DmgRange*)self->prm)->lo != 0x7fff) r = (f32)((DmgRange*)self->prm)->lo;
         break;
@@ -220,8 +220,8 @@ f32 YS__DAMAGE__get_hitback(DamageRec* self) {
 }
 
 void YS__DAMAGE__get_blow(DamageRec* d, f32* x, f32* y) {
-    *x = *(f32*)((u8*)D_00352130 + 36);
-    *y = *(f32*)((u8*)D_00352130 + 40);
+    *x = *(f32*)((u8*)ys_pref_player + 36);
+    *y = *(f32*)((u8*)ys_pref_player + 40);
     if (YS::DAMAGE::GetReactionType(d->type) != 4) return;
     if (!d->prm) return;
     if (!*(u32*)(d->prm + 12)) return;

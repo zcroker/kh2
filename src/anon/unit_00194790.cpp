@@ -22,9 +22,9 @@
 // ---- 00194790 from src/anon/tiny.cpp
 namespace n00194790 {
 void sys_table_set_arif(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_arifjjjj");
-extern u8 D_01c61af0 asm("D_01c61af0");
+extern u8 sys_arif asm("sys_arif");
 void sys_table_set_arif(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)&D_01c61af0) = (u32)a0;
+    *(u32*)((u32)&sys_arif) = (u32)a0;
 }
 }  // namespace n00194790
 
@@ -47,14 +47,14 @@ namespace n001947c0 {
 u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) asm("_Z17YS__AREAINFO__Getjjjj");
 struct E194 { u16 n; u16 off; };
 struct T194 { u32 pad; s32 n; E194 e[1]; };
-extern u8 D_0032bae0 asm("D_0032bae0");
-extern T194* D_01c61af0 asm("D_01c61af0");
+extern u8 area_current asm("area_current");
+extern T194* sys_arif asm("sys_arif");
 u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) {
-    u8* g = &D_0032bae0;
+    u8* g = &area_current;
     if (a < 0) a = g[1];
     if (b < 0) b = g[0];
     if (b >= 0) {
-        T194* t = D_01c61af0;
+        T194* t = sys_arif;
         if (b < t->n && a >= 0 && a < t->e[b].n) return (u8*)t + t->e[b].off + a * 64;
     }
     return 0;
@@ -148,14 +148,14 @@ u32 YS__AREAINFO__IsGlow(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00194930 from src/anon/batch_w50.cpp
 namespace n00194930 {
-extern u8 D_0032bae0[] asm("D_0032bae0");
-extern u8 D_0032bb30[] asm("D_0032bb30");
+extern u8 area_current[] asm("area_current");
+extern u8 save_data[] asm("save_data");
 u8* YS__AREAINFO__Get(u32, u32) asm("YS__AREAINFO__Get");
 void func_001a9110(void*) asm("func_001a9110");
 void YS__AREAINFO__SetBgm(void) asm("YS__AREAINFO__SetBgm");
 void YS__AREAINFO__SetBgm(void) {
-    u8* v = YS__AREAINFO__Get(D_0032bae0[1], D_0032bae0[0]);
-    func_001a9110(v + D_0032bb30[D_0032bae0[0] + 9196] * 4 + 16);
+    u8* v = YS__AREAINFO__Get(area_current[1], area_current[0]);
+    func_001a9110(v + save_data[area_current[0] + 9196] * 4 + 16);
 }
 }  // namespace n00194930
 
@@ -573,14 +573,14 @@ void idset_groups_init_all(void) {
 // ---- 00195778 gap: C2 copy of the ctor at 0x1957e8
 namespace n00195778 {
 union U195 { u8* p; f32 f; };
-extern U195 D_00352130 asm("D_00352130");
+extern U195 ys_pref_player asm("ys_pref_player");
 void func_00195778(f32* p) asm("func_00195778");
 void func_00195778(f32* p) {
     p[0] = 2.0f;
     p[1] = 8.0f;
     p[2] = 160.0f;
     p[3] = 0.19634955f;
-    p[4] = *(f32*)(D_00352130.p + 20);
+    p[4] = *(f32*)(ys_pref_player.p + 20);
     p[6] = 0.95f;
     p[5] = 0;
     p[7] = 0;
@@ -591,14 +591,14 @@ void func_00195778(f32* p) {
 // ---- 001957e8 from src/anon/batch_w40.cpp
 namespace n001957e8 {
 union U195 { u8* p; f32 f; };
-extern U195 D_00352130 asm("D_00352130");
+extern U195 ys_pref_player asm("ys_pref_player");
 void YS__SPEC__SPEC(f32* p) asm("YS__SPEC__SPEC");
 void YS__SPEC__SPEC(f32* p) {
     p[0] = 2.0f;
     p[1] = 8.0f;
     p[2] = 160.0f;
     p[3] = 0.19634955f;
-    p[4] = *(f32*)(D_00352130.p + 20);
+    p[4] = *(f32*)(ys_pref_player.p + 20);
     p[6] = 0.95f;
     p[5] = 0;
     p[7] = 0;
@@ -673,7 +673,7 @@ struct W1618Box {
 struct W1618Ledge { u8 pad[0x10]; f32 drop; f32 minHeight; };
 // Collision body at obj+0x590.
 struct W1618Body { u8 pad[0x20]; f32 radius; };
-// Global collision settings (D_00352130).
+// Global collision settings (ys_pref_player).
 struct W1618Cfg { u8 pad[8]; f32 below; f32 above; f32 margin; };
 struct W1618Flags { u64 lo:33; u64 noStep:1; u64 hi:30; };
 
@@ -697,7 +697,7 @@ struct W1618Bgm { s32 f0; s32 id; s32 vol; u32 flags; };
 // Sequence/stream request filled from a slot.
 struct W1618Req { u32 f0; s32 handle; s32 id; s32 slot; void* alloc; };
 
-extern W1618Cfg* D_00352130 asm("D_00352130");
+extern W1618Cfg* ys_pref_player asm("ys_pref_player");
 void W1618Box_init(W1618Box*) asm("_ZN2dk6Aabbox4initEv");
 void W1618Box_set(W1618Box*, f32, f32, f32, f32, f32, f32) asm("_ZN2dk6Aabbox3setEffffff");
 W1618V* YS__OBJ__get_pos(W1618Obj*) asm("YS__OBJ__get_pos");
@@ -722,11 +722,11 @@ bool YS__ACTION_HANG__Check(W1618Obj* o) {
     if (!l || l->minHeight == 0.0f || (o->flags & 0x4000)) return 0;
     f32 drop = l->drop;
     W1618Body* b = &o->body;
-    f32 r = b->radius + D_00352130->margin;
+    f32 r = b->radius + ys_pref_player->margin;
     pos = *YS__OBJ__get_pos(o);
     pos.y -= drop;
-    W1618Box_set(&box, pos.x - r, pos.y - D_00352130->below, pos.z - r,
-                 pos.x + r, pos.y + D_00352130->above, pos.z + r);
+    W1618Box_set(&box, pos.x - r, pos.y - ys_pref_player->below, pos.z - r,
+                 pos.x + r, pos.y + ys_pref_player->above, pos.z + r);
     dir = YS__OBJ__get_dir(o);
     if (!dk__Octree__getDanglePoint(&pos, &box, &hit, &ea, &eb, &dir, o->colB34)) return 0;
     if (hit.y < box.mn[1] || box.mx[1] < hit.y) return 0;

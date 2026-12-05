@@ -22,9 +22,9 @@
 namespace n002a3318 {
 struct Ent2a3 { u8 b0; u8 n; u8 b2; u8 b3; u8 pad[4]; };
 struct G2a3 { u8 pad[0x1000]; Ent2a3 ent[15]; u8 pad2[0x1084 - 0x1078]; s32 lim; };
-extern G2a3* D_0035f5e4 asm("D_0035f5e4");
-extern u8* D_0035f5e8 asm("D_0035f5e8");
-extern s32 D_0035f214 asm("D_0035f214");
+extern G2a3* jm_treasure_work asm("jm_treasure_work");
+extern u8* jm_treasure_list asm("jm_treasure_list");
+extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern u32 D_00374ba0 asm("D_00374ba0");
 extern u32 D_00374ba4 asm("D_00374ba4");
 extern s32 D_00374b9c asm("D_00374b9c");
@@ -47,13 +47,13 @@ void Tz__JmTreasure__UpdateList(void) {
     u32 t;
     u8* o;
     u8* base = func_002766d0();
-    Tz__ScrollBar__SetPos(D_0035f214, D_0035f5e4->lim);
-    memset(D_0035f5e8 + 0x982c, 0, 32);
+    Tz__ScrollBar__SetPos(jiminy_scroll_bar, jm_treasure_work->lim);
+    memset(jm_treasure_list + 0x982c, 0, 32);
     for (i = 0; i < 9; i++) {
-        o = D_0035f5e8 + i * 0x1b4 + 0x7974;
+        o = jm_treasure_list + i * 0x1b4 + 0x7974;
         func_00138c10(o, 2);
         *(s32*)(o + 0x198) = 0;
-        o = D_0035f5e8 + i * 0x1b4 + 0x88c8;
+        o = jm_treasure_list + i * 0x1b4 + 0x88c8;
         func_00138c10(o, 2);
         *(s32*)(o + 0x198) = 0;
         func_00138c10(base + 0xa998 + i * 0x198, 2);
@@ -62,36 +62,36 @@ void Tz__JmTreasure__UpdateList(void) {
     sum = 0;
     {
         for (i = 0; i < 15; i++) {
-            if (D_0035f5e4->ent[i].n) {
-                if (sum >= D_0035f5e4->lim) break;
-                sum += D_0035f5e4->ent[i].n;
+            if (jm_treasure_work->ent[i].n) {
+                if (sum >= jm_treasure_work->lim) break;
+                sum += jm_treasure_work->ent[i].n;
             }
         }
         k = i;
     }
     for (i = 0; i < 9 && k < 15; i++) {
-        if (i + D_0035f5e4->lim != sum) continue;
-        o = D_0035f5e8 + i * 0x1b4 + 0x7974;
+        if (i + jm_treasure_work->lim != sum) continue;
+        o = jm_treasure_list + i * 0x1b4 + 0x7974;
         func_00138c10(o, 72);
         t = Tz__JmWorldSel__GetId2WorldName(k, 1);
         if (func_002954e0(k)) *(void**)(o + 0x198) = func_00192048(t);
         else *(void**)(o + 0x198) = Tz__MenuUtil__MakeQuestionStr(t, base + i * 64 + 0x110a0, 64);
-        if (!D_0035f5e4->ent[k].b0) {
-            t = (u32)(D_0035f5e8 + i * 0x1b4 + 0x88c8);
+        if (!jm_treasure_work->ent[k].b0) {
+            t = (u32)(jm_treasure_list + i * 0x1b4 + 0x88c8);
             *(void**)((u8*)t + 0x198) = func_00192048(menu_mode_is_7_or_26() ? D_00374ba0 : D_00374ba4);
         }
         if (func_002954e0(k)) {
-            if (D_0035f5e4->ent[k].b2) {
-                if (D_0035f5e4->ent[k].b3) t = D_00374b9c;
+            if (jm_treasure_work->ent[k].b2) {
+                if (jm_treasure_work->ent[k].b3) t = D_00374b9c;
                 else t = D_00374b98;
                 func_00138c10(base + i * 0x198 + 0xa998, t);
             }
         }
-        sum += D_0035f5e4->ent[k].n;
+        sum += jm_treasure_work->ent[k].n;
         {
             s32 j;
             for (j = k + 1; j < 15; j++) {
-                if (D_0035f5e4->ent[j].n) break;
+                if (jm_treasure_work->ent[j].n) break;
             }
             k = j;
         }

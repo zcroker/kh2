@@ -51,10 +51,10 @@ void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
 void func_00287cc0(s32) asm("func_00287cc0");
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern u32 D_0035ef68 asm("D_0035ef68");
-extern u32 D_0035f03c asm("D_0035f03c");
-extern u32 D_0035f01c asm("D_0035f01c");
-extern u32 D_0035f020 asm("D_0035f020");
-extern u32 D_0035f0e4 asm("D_0035f0e4");
+extern u32 camp_menu_lay asm("camp_menu_lay");
+extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
+extern u32 camp_menu_sub_sel asm("camp_menu_sub_sel");
+extern u32 cm_stat_work asm("cm_stat_work");
 extern u32 D_0035ef6c asm("D_0035ef6c");
 extern u16 D_0035ef6c_h asm("D_0035ef6c");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
@@ -73,19 +73,19 @@ void Tz__CmStat__SetupHelp(void) {
     func_00266df8(func_00257070(0x17));
     { s16* p = &nums[0].n; while (i >= 0) { *p++ = D_0035ef6c_h; i--; } }
     s32 top = D_0035f3d4;
-    func_0028d8c0(base, top - 1, D_0035ef68, D_0035ef64, D_0035f03c, 320, 321, 0);
+    func_0028d8c0(base, top - 1, D_0035ef68, D_0035ef64, camp_menu_lay, 320, 321, 0);
     curId = top + 1;
     fadeId = top + 2;
-    *(u8*)(D_0035f0e4 + 0x20) = 0;
-    memset(D_0035f0e4 + 0x524, 0, 0x280);
+    *(u8*)(cm_stat_work + 0x20) = 0;
+    memset(cm_stat_work + 0x524, 0, 0x280);
     col = D_00373502;
     for (i = 0; i < 2; i++) {
-        u32 sel = i ? D_0035f020 : D_0035f01c;
+        u32 sel = i ? camp_menu_sub_sel : camp_menu_list_sel;
         cnt = 0;
         i10 = i * 10;
         s32 j;
         for (j = 0; j < 10; j++) {
-            Tz__Select__SetItem(sel, j, D_0035ef68, D_0035ef64, D_0035f03c, -1, &nums[0].n, &nums[0].n);
+            Tz__Select__SetItem(sel, j, D_0035ef68, D_0035ef64, camp_menu_lay, -1, &nums[0].n, &nums[0].n);
             s32 idx = i10 + j;
             u32 item = func_002891b8(sel, j);
             func_0028dcc0(item, base);
@@ -97,33 +97,33 @@ void Tz__CmStat__SetupHelp(void) {
             s32 py = func_0023aa38(item + 0x18);
             func_00138c10(item, nums[0].n);
             *(u32*)(item + 0x198) = 0;
-            func_0028d980(cur, curId, D_0035ef68, D_0035ef64, D_0035f03c, func_00257140(2), -1, -1, 0);
+            func_0028d980(cur, curId, D_0035ef68, D_0035ef64, camp_menu_lay, func_00257140(2), -1, -1, 0);
             func_0028dcc0(cur, item);
             func_00139620(cur);
             func_001395f8(cur);
             *(u32*)(cur + 0x1B0) = 1;
             func_00138c68(cur, px, py);
-            *(void**)(cur + 0x198) = (void*)(D_0035f0e4 + idx * 32 + 0x524);
+            *(void**)(cur + 0x198) = (void*)(cm_stat_work + idx * 32 + 0x524);
             u32 fade = base + idx * 0x198 + 0x87D0;
-            func_0028d8c0(fade, fadeId, D_0035ef68, D_0035ef64, D_0035f03c, D_0035ef6c, -1, 0);
+            func_0028d8c0(fade, fadeId, D_0035ef68, D_0035ef64, camp_menu_lay, D_0035ef6c, -1, 0);
             func_0028dcc0(fade, item);
             func_00138c68(fade, px, py);
-            if (*(u32*)(D_0035f0e4 + 0x18) & (1 << idx)) cnt++;
+            if (*(u32*)(cm_stat_work + 0x18) & (1 << idx)) cnt++;
         }
         Tz__Select__SetSelectMax(sel, cnt);
     }
-    Tz__Select__SetCurrent(D_0035f01c, 0, 1, 0, 2);
-    Tz__Select__SetCurrent(D_0035f020, 0, 1, 0, 2);
-    u32 en = func_0028af88(D_0035f01c);
+    Tz__Select__SetCurrent(camp_menu_list_sel, 0, 1, 0, 2);
+    Tz__Select__SetCurrent(camp_menu_sub_sel, 0, 1, 0, 2);
+    u32 en = func_0028af88(camp_menu_list_sel);
     en |= 0xC0000;
     en |= 0xC000;
     en &= ~0x10;
-    func_0028af18(D_0035f01c, en);
-    func_0028af18(D_0035f020, en);
-    Tz__Select__SetPageMode(D_0035f01c, 1);
-    set_field28_half(D_0035f01c, 10);
-    Tz__Select__SetPageMode(D_0035f020, 1);
-    set_field28_half(D_0035f020, 10);
+    func_0028af18(camp_menu_list_sel, en);
+    func_0028af18(camp_menu_sub_sel, en);
+    Tz__Select__SetPageMode(camp_menu_list_sel, 1);
+    set_field28_half(camp_menu_list_sel, 10);
+    Tz__Select__SetPageMode(camp_menu_sub_sel, 1);
+    set_field28_half(camp_menu_sub_sel, 10);
     Tz__CmStat__UpdateHelpList();
     Tz__CmStat__UpdateTopListNum();
     Tz__CmStat__UpdateHelpMess();
@@ -175,8 +175,8 @@ void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
 void cmstat_fade_out_list_all() asm("cmstat_fade_out_list_all");
 void func_00256e80() asm("func_00256e80");
 extern u8 D_00267590[] asm("D_00267590");
-extern u32 D_0035f01c asm("D_0035f01c");
-extern u32 D_0035f020 asm("D_0035f020");
+extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
+extern u32 camp_menu_sub_sel asm("camp_menu_sub_sel");
 extern u8 D_0035f0e8 asm("D_0035f0e8");
 /*TARGET 00265018*/
 void Tz__CmStat__CtrlHelp(void) asm("Tz__CmStat__CtrlHelp");
@@ -203,7 +203,7 @@ void Tz__CmStat__CtrlHelp(void) {
             s32 n;
             {
                 /* sched2 tie: gcc puts li a1 in the jal delay slot; the original keeps n's copy there. */
-                u32 g = D_0035f01c;
+                u32 g = camp_menu_list_sel;
                 register u32 a0 asm("$4") = g;
                 register u32 a1 asm("$5") = 0x73;
                 asm volatile(".set noreorder\n\tjal func_0028af18\n\tmove %0,%1\n\t.set reorder"
@@ -211,7 +211,7 @@ void Tz__CmStat__CtrlHelp(void) {
                              : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13",
                                "$14", "$15", "$24", "$25", "$31", "hi", "lo", "memory");
             }
-            func_0028af18(D_0035f020, 0x73);
+            func_0028af18(camp_menu_sub_sel, 0x73);
             func_0028f7e8(1);
             if (n == 23) Tz__CmStat__SetupTop(0);
             else if (n == 24) Tz__CmStat__SetupHelp();
@@ -219,8 +219,8 @@ void Tz__CmStat__CtrlHelp(void) {
     } else {
         if (st != -1 || func_00289310(sel)) {
             if (!func_0028ae28(sel, 0) || !cmstat_is_list_seq_321()) {
-                func_0028ab20(D_0035f01c);
-                func_0028ab20(D_0035f020);
+                func_0028ab20(camp_menu_list_sel);
+                func_0028ab20(camp_menu_sub_sel);
                 cmstat_set_list_seq_321();
                 func_0028fa98(-1);
                 func_00256e30();

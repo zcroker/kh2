@@ -1277,9 +1277,9 @@ struct VObj11c { void (**vt)(VObj11c*, u32, u32); };
 s32 kn__Model__isAnyStealth(VObj11c*, u32) asm("kn__Model__isAnyStealth");
 struct Node139 { void (**vt)(Node139*); Node139* next; u32 pad[2]; s32 id; };
 struct Head139 { u32 pad; Node139* first; };
-extern Head139* D_00347f80 asm("D_00347f80");
+extern Head139* dk_obj2d_heap asm("dk_obj2d_heap");
 static inline Node139* Next139(Node139* n) {
-    Head139* h = D_00347f80;
+    Head139* h = dk_obj2d_heap;
     if (!n) return h->first;
     return n->next;
 }

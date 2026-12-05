@@ -278,7 +278,7 @@ void func_0016d728(u32 a0) {
 // 0016d760 (from anon/batch_wcx.cpp)
 namespace n0016d760 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 static inline f32 VNormalize(V4* d, V4* s)
 {
     f32 r;
@@ -304,7 +304,7 @@ void trap_vector_advance(Mv* m)
     VNormalize(&n, &n);
     V4 b, a;
     VScale(&a, &n, m->speed);
-    VScale(&b, &a, D_00349e10);
+    VScale(&b, &a, dk_vsync_func_frame_time);
     VAdd(pos, pos, &b);
 }
 }  // namespace n0016d760
@@ -714,13 +714,13 @@ void YS__trap_screen_fadein(f32* p) {
 // 0016e090 (from anon/tiny_jal_wrappers_reloc.cpp)
 namespace n0016e090 {
 u32 YS__SAVERAM_BATTLE__get_partram(u32, u32, u32, u32) asm("_Z31YS__SAVERAM_BATTLE__get_partramjjjj");
-extern u8 D_0032e020 asm("D_0032e020");
+extern u8 saveram_battle asm("saveram_battle");
 u32 func_0016e090(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS24trap_saveram_get_partramEP8BD_VALUE");
 u32 func_0016e090(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
     r5 = *(u32*)((u32)r4 + (s32)(0));
-    r4 = (u32)&D_0032e020;
+    r4 = (u32)&saveram_battle;
     r2 = YS__SAVERAM_BATTLE__get_partram(r4, r5, r6, r7);
     *(u32*)((u32)r16 + (s32)(0)) = r2;
     return r2;
@@ -730,32 +730,32 @@ u32 func_0016e090(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0016e0c8 (from anon/tiny_wrappers_more80_reloc.cpp)
 namespace n0016e0c8 {
 u32 YS__SAVERAM_BATTLE__set_partram(u32, u32, u32, u32) asm("YS__SAVERAM_BATTLE__set_partram");
-extern u8 D_0032e020 asm("D_0032e020");
+extern u8 saveram_battle asm("saveram_battle");
 u32 func_0016e0c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS28trap_saveram_set_form_weaponEP8BD_VALUE");
 u32 func_0016e0c8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__SAVERAM_BATTLE__set_partram((u32)&D_0032e020, ((u32)(*(u32*)((u32)(a0) + 0u))), ((u32)(*(u32*)((u32)(a0) + 4u))), ((u32)(*(u32*)((u32)(a0) + 8u))));
+    return YS__SAVERAM_BATTLE__set_partram((u32)&saveram_battle, ((u32)(*(u32*)((u32)(a0) + 0u))), ((u32)(*(u32*)((u32)(a0) + 4u))), ((u32)(*(u32*)((u32)(a0) + 8u))));
 }
 }  // namespace n0016e0c8
 
 // 0016e0f8 (never written before: store a halfword into the form RAM entry)
 namespace g0016e0f8 {
-extern u32 D_0032e020 asm("D_0032e020");
+extern u32 saveram_battle asm("saveram_battle");
 void* YS__SAVERAM_BATTLE__get_formram(void*, u32) asm("_Z31YS__SAVERAM_BATTLE__get_formramjjjj");
 void func_0016e0f8(u32* v) asm("func_0016e0f8");
 void func_0016e0f8(u32* v) {
-    *(u16*)YS__SAVERAM_BATTLE__get_formram(&D_0032e020, v[0]) = *(u16*)&v[1];
+    *(u16*)YS__SAVERAM_BATTLE__get_formram(&saveram_battle, v[0]) = *(u16*)&v[1];
 }
 }  // namespace g0016e0f8
 
 // 0016e130 (from anon/batch_w11.cpp)
 namespace n0016e130 {
-extern u32 D_0032e020 asm("D_0032e020");
+extern u32 saveram_battle asm("saveram_battle");
 void* YS__SAVERAM_BATTLE__get_formram(void*, u32) asm("_Z31YS__SAVERAM_BATTLE__get_formramjjjj");
 void func_001891b8(void*, u32) asm("_ZN2YS7FORMRAM11set_abilityEi");
 void trap_saveram_set_form_ability(u32*) asm("_ZN2YS29trap_saveram_set_form_abilityEP8BD_VALUE");
 void trap_saveram_set_form_ability(u32* v) asm("_ZN2YS29trap_saveram_set_form_abilityEP8BD_VALUE");
 void trap_saveram_set_form_ability(u32* v) {
-    func_001891b8(YS__SAVERAM_BATTLE__get_formram(&D_0032e020, v[0]), v[1]);
+    func_001891b8(YS__SAVERAM_BATTLE__get_formram(&saveram_battle, v[0]), v[1]);
 }
 }  // namespace n0016e130
 

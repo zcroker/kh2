@@ -72,7 +72,7 @@ struct W1816Sub { u8 pad[32]; u32 flags; u8 pad2[252 - 36]; W1816Act* tgt; };
 struct W1816Act { u8 p0[320]; W1816Sub sub; };
 struct W1816Buf { f32 v[8]; };
 #define W1816F(o, off, T) (*(T*)((u8*)(o) + (off)))
-extern W1816Act* D_0034e948 asm("D_0034e948");
+extern W1816Act* ys_player asm("ys_player");
 s32 YS__OBJ__is_exist(W1816Act*) asm("YS__OBJ__is_exist");
 void func_00190128(W1816Buf*) asm("func_00190128");
 void func_00190878(W1816Buf*, W1816Act*, s32) asm("func_00190878");
@@ -80,7 +80,7 @@ s32 YS__PLAYER_COMMAND__force_override(s32, s32, s32, W1816Buf*, s32, s32) asm("
 s32 YS__PLAYER_COMMAND__override(s32, s32, s32, W1816Buf*, s32, s32) asm("YS__PLAYER_COMMAND__override");
 void YS__ANMATR__ReactionCommand(W1816Act* self, s32 a, s32 b) asm("YS__ANMATR__ReactionCommand");
 void YS__ANMATR__ReactionCommand(W1816Act* self, s32 a, s32 b) {
-    W1816Act* pl = D_0034e948;
+    W1816Act* pl = ys_player;
     if (!YS__OBJ__is_exist(pl)) return;
     W1816Buf v; func_00190128(&v);
     if (W1816F(self, 0x588, u32) & 0x80) {

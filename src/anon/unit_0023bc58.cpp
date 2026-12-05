@@ -84,11 +84,11 @@ void YI__WIN_SEQ__SetSize(W1703Layout* l, s32 w, s32 h) {
 
 // 0023bfa0 (was gap)
 namespace n0023bfa0 {
-extern void* D_0035eb08[] asm("D_0035eb08");
+extern void* yi_layout_vtable[] asm("yi_layout_vtable");
 // C2 copy of the constructor at 0x23c008.
 void func_0023bfa0(u32* p) asm("func_0023bfa0");
 void func_0023bfa0(u32* p) {
-    *(void***)p = D_0035eb08;
+    *(void***)p = yi_layout_vtable;
     p[1] = 0;
     p[2] = 0; p[3] = 0; p[4] = 0; p[5] = 0; p[6] = 0; p[7] = 0; p[8] = 0; p[9] = 0;
     p[10] = 0; p[11] = 0; p[12] = 0; p[13] = 0; p[14] = 0; p[15] = 0; p[16] = 0;
@@ -101,7 +101,7 @@ void func_0023bfa0(u32* p) {
 
 // 0023c008 (was src/anon/batch_w43.cpp)
 namespace n0023c008 {
-extern void* D_0035eb08[] asm("D_0035eb08");
+extern void* yi_layout_vtable[] asm("yi_layout_vtable");
 /*TARGET 0023c008*/
 // 0x00225328: definition moved into src/anon/unit_00224780.cpp
 
@@ -109,7 +109,7 @@ void YI__LAYOUT__LAYOUT(u32* p) asm("YI__LAYOUT__LAYOUT");
 // 0x00225328: definition moved into src/anon/unit_00224780.cpp
 
 void YI__LAYOUT__LAYOUT(u32* p) {  // obj_ctor_36eae8
-    *(void***)p = D_0035eb08;
+    *(void***)p = yi_layout_vtable;
     p[1] = 0;
     p[2] = 0; p[3] = 0; p[4] = 0; p[5] = 0; p[6] = 0; p[7] = 0; p[8] = 0; p[9] = 0;
     p[10] = 0; p[11] = 0; p[12] = 0; p[13] = 0; p[14] = 0; p[15] = 0; p[16] = 0;
@@ -123,7 +123,7 @@ void YI__LAYOUT__LAYOUT(u32* p) {  // obj_ctor_36eae8
 // 0023c070 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0023c070 {
 u32 func_0023c300(u32, u32, u32, u32) asm("_Z13func_0023c300jjjj");
-extern u8 D_0035eb08 asm("D_0035eb08");
+extern u8 yi_layout_vtable asm("yi_layout_vtable");
 /*TARGET 0023c070*/
 // 0x00239870: definition moved into src/anon/unit_002384f8.cpp
 
@@ -132,7 +132,7 @@ u32 YI__LAYOUT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YI__LAYOUT__d
 
 u32 YI__LAYOUT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_0035eb08;
+    r15 = (u32)&yi_layout_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_0023c300)(u32, u32, u32, u32) = func_0023c300;
     r2 = fp_call4_0023c300(r4, r5, r6, r7);
@@ -143,12 +143,12 @@ u32 YI__LAYOUT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0023c098 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0023c098 {
 u32 func_0023c300(u32, u32, u32, u32) asm("_Z13func_0023c300jjjj");
-extern u8 D_0035eb08 asm("D_0035eb08");
+extern u8 yi_layout_vtable asm("yi_layout_vtable");
 /*TARGET 0023c098*/
 u32 YI__LAYOUT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16YI__LAYOUT__dtorjjjj");
 u32 YI__LAYOUT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_36eae8_then_call
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_0035eb08;
+    r15 = (u32)&yi_layout_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_0023c300)(u32, u32, u32, u32) = func_0023c300;
     r2 = fp_call4_0023c300(r4, r5, r6, r7);
@@ -161,7 +161,7 @@ namespace n0023c0c0 {
 // set_vtbl_347b88
 void func_00106420(void*) asm("func_00106420");
 void func_0023c300(void*) asm("func_0023c300");
-extern u8 D_0035eb08[] asm("D_0035eb08");
+extern u8 yi_layout_vtable[] asm("yi_layout_vtable");
 /*TARGET 0023c0c0*/
 // 0x00237458: definition moved into src/anon/unit_00237068.cpp
 
@@ -169,7 +169,7 @@ void YI__LAYOUT__dtor_delete(u8* p) asm("YI__LAYOUT__dtor_delete");
 // 0x00237458: definition moved into src/anon/unit_00237068.cpp
 
 void YI__LAYOUT__dtor_delete(u8* p) {
-    *(u8**)p = D_0035eb08;
+    *(u8**)p = yi_layout_vtable;
     func_0023c300(p);
     func_00106420(p);
 }
@@ -431,7 +431,7 @@ s32 YI__LAYOUT__GetAllFrame(Obj* o, s32 g)
 
 // 0023c6b8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023c6b8 {
-extern f32 D_00349e14 asm("D_00349e14");
+extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 // find_entry_in_group
 extern "C" u32 YI__LAYOUT__GetAllFrame(...) asm("YI__LAYOUT__GetAllFrame");
 /*TARGET 0023c6b8*/
@@ -439,7 +439,7 @@ f32 layout_get_all_frame_scaled(u32 a0) asm("_Z27layout_get_all_frame_scaledj");
 f32 layout_get_all_frame_scaled(u32 a0) {
     u32 s0 = a0;
     s32 v0 = (s32)YI__LAYOUT__GetAllFrame(s0);
-    return (f32)v0 * D_00349e14 * *(f32*)(s0 + 72);
+    return (f32)v0 * dk_vsync_frame_time * *(f32*)(s0 + 72);
 }
 }  // namespace n0023c6b8
 

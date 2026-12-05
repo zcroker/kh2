@@ -34,11 +34,11 @@ u32 func_001a9130(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001a9140 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001a9140 {
-extern u8 D_0032bb30 asm("D_0032bb30");
+extern u8 save_data asm("save_data");
 void func_001a9140(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001a9140");
 void func_001a9140(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_0032bb30;
+    r15 = (u32)&save_data;
     r5 = (u32)((s32)r5 + (-1));    r4 = (u32)(r4 + r15);
     r4 = (u32)((s32)r4 + (9184));
     *(u8*)((u32)r4 + (s32)(12)) = (u8)r5;
@@ -47,20 +47,20 @@ void func_001a9140(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // 001a9160 (from src/anon/batch_w1669.cpp)
 namespace n001a9160 {
-extern u32 D_0032df30[] asm("D_0032df30");
+extern u32 saveflag_bits[] asm("saveflag_bits");
 void YS__SAVEFLAG__Set(u32 n) asm("YS__SAVEFLAG__Set");
 void YS__SAVEFLAG__Set(u32 n) {
-    D_0032df30[n >> 5] |= 1 << (n & 31);
+    saveflag_bits[n >> 5] |= 1 << (n & 31);
 }
 } // n001a9160
 
 // 001a9190 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001a9190 {
-extern u8 D_0032df30 asm("D_0032df30");
+extern u8 saveflag_bits asm("saveflag_bits");
 void func_001a9190(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001a9190");
 void func_001a9190(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 idx = a0 >> 5;
-    u32 base = (u32)&D_0032df30;
+    u32 base = (u32)&saveflag_bits;
     idx <<= 2;
     idx += base;
     a0 &= 31;
@@ -75,11 +75,11 @@ void func_001a9190(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // 001a91c8 (from src/anon/auto200_999.cpp, YS::SAVEFLAG::Check)
 namespace n001a91c8 {
-extern u8 D_0032df30 asm("D_0032df30");
+extern u8 saveflag_bits asm("saveflag_bits");
 u32 SAVEFLAG_Check(u32 a0) asm("_ZN2YS8SAVEFLAG5CheckEj");
 u32 SAVEFLAG_Check(u32 a0) {
     u32 idx = a0 >> 5;
-    u32 *p = (u32 *)((u8 *)&D_0032df30 + (idx << 2));
+    u32 *p = (u32 *)((u8 *)&saveflag_bits + (idx << 2));
     u32 bit = a0 & 31;
     u32 val = *p;
     u32 mask = 1u << bit;
@@ -402,9 +402,9 @@ u32 func_001a97b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 001a97e8 (from src/anon/tiny.cpp)
 namespace n001a97e8 {
 void sys_table_set_ftst(u32 a0, u32 a1, u32 a2, u32 a3) asm("sys_table_set_ftst");
-extern u8 D_01c6cc50 asm("D_01c6cc50");
+extern u8 sys_ftst asm("sys_ftst");
 void sys_table_set_ftst(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)&D_01c6cc50) = (u32)a0;
+    *(u32*)((u32)&sys_ftst) = (u32)a0;
 }
 } // n001a97e8
 
@@ -423,10 +423,10 @@ u32 func_001a9808(u32 a0, s32 a1) asm("func_001a9808");
 u32 func_001a9808(u32 a0, s32 a1) {
     s32 s0 = a1;
     if (s0 < 0) {
-        s0 = D_0032bae0;
+        s0 = area_current;
     }
 
-    u32 a1v = D_01c6cc50[0];
+    u32 a1v = sys_ftst[0];
     u32 a3v = 80;
     u32 a2v = *(u32*)(a1v + 4);
     u32 v0 = bsearch(a0, a1v + 8, a2v, a3v, (u32)func_001a97f8);
@@ -531,7 +531,7 @@ struct T1a9 {
 struct S1a9 {
     u32 f0; u32 f4; u32 f8; u8* f12; u8 f16[8]; u32 pad; f32 f28; u32 pad2; Six1a9 f36; u32 f60; u32 pad3; s32 f68; s32 f72; u32 pad4[3]; u32 f88;
 };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__MESSAGEDRAW__ENV__ENV(T1a9*, u32) asm("YS__MESSAGEDRAW__ENV__ENV");
 void align_point_by_mode(u32, u8*, s32*, s32*) asm("align_point_by_mode");
 u32 YS__MESSAGEDRAW__AlignDrawPos(S1a9*, u32) asm("YS__MESSAGEDRAW__AlignDrawPos");
@@ -547,7 +547,7 @@ void wt_001a9ae8(S1a9* self, s32 x, s32 y, u32 z) {
     T1a9 t;
     YS__MESSAGEDRAW__ENV__ENV(&t, self->f4);
     align_point_by_mode(self->f88, self->f16, &x, &y);
-    f32 f = self->f28 + D_00349e10;
+    f32 f = self->f28 + dk_vsync_func_frame_time;
     x = x * 16 + 28672;
     y = y * 16 + 29440;
     self->f28 = f;

@@ -23,7 +23,7 @@ struct G {
     u32 vt; u8 pad0[88]; s32 f92; s32 bar; f32 f100; s32 f104; u8 pad1[40]; s32 f148; s32 id; s32 f156; u8* f160;
     u8 pad2[24]; u8 m188[16]; s32 f204; u8 pad3[256]; u8 f464; u8 f465; u8 f466; u8 pad4[9]; s32 f476;
 };
-extern u8 D_003625a8[] asm("D_003625a8");
+extern u8 ti_mg_hachimitsu_vtable[] asm("ti_mg_hachimitsu_vtable");
 extern u8 D_00362570[] asm("D_00362570");
 void Ti__MiniGame__MiniGame(G*, s32, s32, s32) asm("Ti__MiniGame__MiniGame");
 void Ti__MapPathOpt__MapPathOpt(u8*) asm("Ti__MapPathOpt__MapPathOpt");
@@ -45,7 +45,7 @@ void func_002d6f70(G* g, s32 id, s32 arg, s32 a3)
     u8* m = g->m188;
     g->f104 = a3;
     g->id = id;
-    g->vt = (u32)D_003625a8;
+    g->vt = (u32)ti_mg_hachimitsu_vtable;
     g->f100 = 1.0471975f;
     Ti__MapPathOpt__MapPathOpt(m);
     g->f464 = 0;
@@ -81,7 +81,7 @@ void func_002d6f70(G* g, s32 id, s32 arg, s32 a3)
 // 002d7128 (was src/anon/batch_w288.cpp)
 namespace n002d7128 {
 struct Blk_d7128 { u32 a; u32 b; u32 data; };
-extern char D_003625a8[] asm("D_003625a8");
+extern char ti_mg_hachimitsu_vtable[] asm("ti_mg_hachimitsu_vtable");
 extern char D_00375b68[] asm("D_00375b68");
 extern char D_00362570[] asm("D_00362570");
 void Ti__MiniGame__MiniGame(void*, s32, u32, s32) asm("Ti__MiniGame__MiniGame");
@@ -112,7 +112,7 @@ void Ti__MGHachimitsu__MGHachimitsu(u32 a0, u32 a1, u32 a2, u32 a3) {
     Ti__MiniGame__MiniGame(p, 1, a2, 2048);
     p->f68 = a3;
     p->f98 = a1;
-    p->vt = (u32)D_003625a8;
+    p->vt = (u32)ti_mg_hachimitsu_vtable;
     p->f64 = 1.04719746f;
     f2e34b8(&p->fbc);
     p->f1d0 = 0; p->f1d1 = 0; p->f1dc = 0; p->f9c = 0;
@@ -144,7 +144,7 @@ namespace n002d72e0 {
 void Ti__Afp__dtor(void*) asm("Ti__Afp__dtor");
 void LoadDataFree(...) asm("_ZdlPv");
 u8 Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
-extern u8 D_003625a8[] asm("D_003625a8");
+extern u8 ti_mg_hachimitsu_vtable[] asm("ti_mg_hachimitsu_vtable");
 /*TARGET 002d72e0*/
 // 0x002cff98: definition moved into src/anon/unit_002cf260.cpp
 
@@ -152,7 +152,7 @@ u8 Ti__MGHachimitsu__dtor_2(u8* o) asm("Ti__MGHachimitsu__dtor_2");
 // 0x002cff98: definition moved into src/anon/unit_002cf260.cpp
 
 u8 Ti__MGHachimitsu__dtor_2(u8* o) {
-    *(u8**)o = D_003625a8;
+    *(u8**)o = ti_mg_hachimitsu_vtable;
     void* p = *(void**)(o + 160);
     if (p) {
         Ti__Afp__dtor(p);
@@ -172,14 +172,14 @@ struct NoTail { ~NoTail() {} };
 void func_00106420(void*) asm("func_00106420");
 // 0x002cffe0: definition moved into src/anon/unit_002cf260.cpp
 
-extern u32 D_003625a8 asm("D_003625a8");
+extern u32 ti_mg_hachimitsu_vtable asm("ti_mg_hachimitsu_vtable");
 void Ti__Afp__dtor(void*) asm("Ti__Afp__dtor");
 void Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
 /*TARGET 002d7338*/
 void Ti__MGHachimitsu__dtor(u8* p) asm("Ti__MGHachimitsu__dtor");
 void Ti__MGHachimitsu__dtor(u8* p) {
     NoTail g;
-    *(void**)p = &D_003625a8;
+    *(void**)p = &ti_mg_hachimitsu_vtable;
     void* c = *(void**)(p + 160);
     if (c) {
         Ti__Afp__dtor(c);
@@ -194,7 +194,7 @@ namespace n002d7390 {
 /*TARGET 002d7390*/
 void Ti__MGHachimitsu__dtor_delete(u32 a0) asm("_Z29Ti__MGHachimitsu__dtor_deletej");
 void Ti__MGHachimitsu__dtor_delete(u32 a0) {
-    *(u32*)a0 = (u32)&D_003625a8;
+    *(u32*)a0 = (u32)&ti_mg_hachimitsu_vtable;
     u32 s0 = *(u32*)(a0 + 160);
     if (s0 != 0) {
         Ti__Afp__dtor(s0);
@@ -763,7 +763,7 @@ struct W291O2d {
 };
 // 00176458: moved to src/yasui/libys/party.cpp
 
-extern s32 D_0034e948 asm("D_0034e948");
+extern s32 ys_player asm("ys_player");
 void func_002cf248() asm("func_002cf248");
 void Ti__MGObj__exec_appear() asm("Ti__MGObj__exec_appear");
 W291R2d* func_002d1260() asm("func_002d1260");
@@ -785,7 +785,7 @@ void func_002d84a8_w(W291O2d* o)
     Ti__MGHachimitsu__run_command(o);
     func_002da8f0(r, o->f196);
     if (!o->b480 && o->f164 == 4 && 671.0f <= o->f172) {
-        Ti__MGHachimitsuPlayer__start_special_motion(D_0034e948);
+        Ti__MGHachimitsuPlayer__start_special_motion(ys_player);
         o->b480 = 1;
     }
     if (o->b201) {
@@ -832,7 +832,7 @@ struct P2d86 {
     f32 t; f32 prev; u8 pad4[4]; s32* info; u8 pad5[13]; u8 b201; u8 pad6[70]; M2d86 src; M2d86 dst;
     u8 pad7[65]; u8 b465; u8 done;
 };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 f32* func_002d73f0(P2d86*) asm("func_002d73f0");
 s32 Ti__MGHachimitsu__demo_is_end(P2d86*) asm("Ti__MGHachimitsu__demo_is_end");
 void Ti__MGHachimitsu__reset_course(P2d86*, s32, s32) asm("Ti__MGHachimitsu__reset_course");
@@ -846,7 +846,7 @@ void func_002d8670_(s32 a)
     if (p->b465) goto copy;
     if (!p->done) {
         p->prev = p->t;
-        p->t += *func_002d73f0(p) * D_00349e10 * 0.5f;
+        p->t += *func_002d73f0(p) * dk_vsync_func_frame_time * 0.5f;
         s32 end = p->b201 ? Ti__MGHachimitsu__demo_is_end(p) : ((f32)p->info[1] < p->t);
         if (end) {
             s32 n = ++p->frame;
@@ -900,7 +900,7 @@ u32 Ti__MGHachimitsu__is_player_operation(u32 a0, u32 a1, u32 a2, u32 a3) {  // 
 // 002d88a8 (was src/anon/batch_w1756_g.cpp)
 namespace n002d88a8 {
 struct S10_w1756 { s16 h[5]; };
-extern S10_w1756 D_0032bae0 asm("D_0032bae0");
+extern S10_w1756 area_current asm("area_current");
 void idset_groups_init_all() asm("idset_groups_init_all");
 void AREA__MapJump(S10_w1756*, s32, s32, s32, s32) asm("AREA__MapJump");
 /*TARGET 002d88a8*/
@@ -911,7 +911,7 @@ void mghachimitsu_exit_map_jump() asm("mghachimitsu_exit_map_jump");
 
 void mghachimitsu_exit_map_jump()
 {
-    S10_w1756 x = D_0032bae0;
+    S10_w1756 x = area_current;
     idset_groups_init_all();
     AREA__MapJump(&x, 1, 0, 0, 0);
 }
@@ -1044,7 +1044,7 @@ static inline f32 U23_w80_vlen(const U23_W80Vec* v) {
 struct U23_Ai { u8 pad[448]; U23_W80Vec pos; };
 struct U23_AiTgt { u8 pad[2820]; f32 f2820; };
 struct U23_AiParam { u8 pad[24]; f32 range; };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 U23_W80Vec* w80_pos_vec(void*) asm("YS__OBJ__get_pos");
 U23_AiParam* func_002d73f0(U23_Ai*) asm("func_002d73f0");
 s32 Ti__MiniGame__obj_is_visible_2(U23_Ai*, U23_AiTgt*) asm("Ti__MiniGame__obj_is_visible_2");
@@ -1067,7 +1067,7 @@ s32 Ti__MGHachimitsu__obj_leave_ok(U23_Ai* a, U23_AiTgt* t) {
     f32 dist = U23_w80_vlen(&d);
     if (func_002d73f0(a)->range < dist) return 1;
     if (Ti__MiniGame__obj_is_visible_2(a, t)) t->f2820 = 0;
-    else t->f2820 += D_00349e10;
+    else t->f2820 += dk_vsync_func_frame_time;
     if (60.0f < t->f2820) return 1;
     return 0;
 }
@@ -1330,7 +1330,7 @@ struct V2d9220 {
 } __attribute__((aligned(16)));
 struct Obj2d9220 { u8 pad[320]; u8 motion[16]; };
 struct O2d9220 { u8 pad[172]; s32 f172; u8 pad2[200 - 176]; u8 attached; u8 started; };
-extern void* g2d9220_player asm("D_0034e948");
+extern void* g2d9220_player asm("ys_player");
 Obj2d9220* o2d9220_0016b740(s32) asm("YS__OBJ__SearchByEntry");
 Obj2d9220* YS__OBJENTRY__Appear(s32, const V2d9220&, f32) asm("YS__OBJENTRY__Appear");
 s32 o2d9220_is_attach(Obj2d9220*) asm("_ZN2YS3OBJ9is_attachEv");
@@ -1397,7 +1397,7 @@ void w1799_change(u8* mot, s32 n, f32 a, f32 b) asm("_ZN2YS6MOTION6changeEiff");
 void w1799_ut_1c0d38(u8*, s32, s32, s32) asm("_Z15YS__OBJ__attachjjjj");
 u8* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 void Ti__Afp__calc_local_matrix(u8*, u8) asm("Ti__Afp__calc_local_matrix");
-extern s32 D_0034e948 asm("D_0034e948");
+extern s32 ys_player asm("ys_player");
 struct W1799Obj { u8 pad[200]; u8 flag; u8 active; };
 /*TARGET 002d94b8*/
 s32 Ti__MGHachimitsu__demo_is_end(W1799Obj* self) asm("Ti__MGHachimitsu__demo_is_end");
@@ -1408,7 +1408,7 @@ s32 Ti__MGHachimitsu__demo_is_end(W1799Obj* self) {
             u8* o = YS__OBJ__SearchByEntry(1630);
             w1799_texanm_start(o, 12);
             if (self->flag) {
-                w1799_ut_1c0d38(o, D_0034e948, 67, 0);
+                w1799_ut_1c0d38(o, ys_player, 67, 0);
                 w1799_change(o + 320, 0, 0.0f, 0.0f);
             }
             Ti__Afp__calc_local_matrix(o, self->flag);

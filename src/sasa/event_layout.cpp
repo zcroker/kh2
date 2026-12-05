@@ -83,7 +83,7 @@ extern s32 D_0035de88;
 extern u32 D_0035de8c;
 extern Tbl* D_0035de50;
 extern s32 D_0035de20;
-extern f32 D_00349e10;
+extern f32 dk_vsync_func_frame_time;
 
 static char D_01dad960[48] asm("D_01dad960");
 
@@ -173,7 +173,7 @@ void sa__mu060Task(u8* p) {
     func_00144490(&s, -18000.0f, z, y - 187.5f, 18000.0f, z, y + 187.5f);
     YS__CROWD_N_MU060__MakeBow(&s);
     *(f32*)&((EvTask*)p)->work -= 375.0f;
-    *(f32*)&((EvTask*)p)->field_4 -= D_00349e10;
+    *(f32*)&((EvTask*)p)->field_4 -= dk_vsync_func_frame_time;
     if (*(f32*)&((EvTask*)p)->field_4 < z) TASK__kill(p);
 }
 

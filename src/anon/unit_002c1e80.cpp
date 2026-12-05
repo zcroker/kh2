@@ -12,12 +12,12 @@ typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct O3 { void* vt; u8 pad[0x20c]; V4 a; V4 b; } O3;
 void* func_001050c8(void) asm("func_001050c8");
 void view_init_wrapper(O3*, void*, u32) asm("view_init_wrapper");
-extern u8 D_00361bf0[] asm("D_00361bf0");
+extern u8 worldmap_obj_widget_vtable[] asm("worldmap_obj_widget_vtable");
 static inline void vset(V4* v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 void func_002c1e80(O3* p, u32 a) asm("func_002c1e80");
 void func_002c1e80(O3* p, u32 a) {
     view_init_wrapper(p, func_001050c8(), a);
-    p->vt = D_00361bf0;
+    p->vt = worldmap_obj_widget_vtable;
     vset(&p->a, 0.0f, 0.0f, 0.0f, 0.0f);
     vset(&p->b, 0.0f, 0.0f, 0.0f, 1.0f);
 }
@@ -29,12 +29,12 @@ typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct O3 { void* vt; u8 pad[0x20c]; V4 a; V4 b; } O3;
 void* func_001050c8(void) asm("func_001050c8");
 void view_init_wrapper(O3*, void*, u32) asm("view_init_wrapper");
-extern u8 D_00361bf0[] asm("D_00361bf0");
+extern u8 worldmap_obj_widget_vtable[] asm("worldmap_obj_widget_vtable");
 static inline void vset(V4* v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 void worldmap__ObjWidget__ObjWidget(O3* p, u32 a) asm("worldmap__ObjWidget__ObjWidget");
 void worldmap__ObjWidget__ObjWidget(O3* p, u32 a) {
     view_init_wrapper(p, func_001050c8(), a);
-    p->vt = D_00361bf0;
+    p->vt = worldmap_obj_widget_vtable;
     vset(&p->a, 0.0f, 0.0f, 0.0f, 0.0f);
     vset(&p->b, 0.0f, 0.0f, 0.0f, 1.0f);
 }

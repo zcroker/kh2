@@ -6,7 +6,7 @@
 // Layouts as summon.cpp sees them. Only the fields summon.cpp touches are named.
 
 // A party / friend object: the summon objects (D_01d49960, 0xd00 bytes) and the player
-// (func_001d14a0, D_0034e948) share this layout.
+// (func_001d14a0, ys_player) share this layout.
 struct YsSumObj {
     u32 vt;                     // 0x000 vtable (D_00351e18 for a summon object)
     u8 pad_0x4[0x7c];
@@ -47,7 +47,7 @@ struct YsSumSheet {
 };
 YS_CHECK_OFFSET(YsSumSheet, field_4, 0x4);
 
-// Float parameter block at *D_00352130.
+// Float parameter block at *ys_pref_player.
 struct YsSumParam {
     u8 pad_0x0[0x68];
     f32 field_68;               // 0x68 drive time per point of damage
@@ -76,7 +76,7 @@ struct YsSumTask {
 };
 YS_CHECK_OFFSET(YsSumTask, end_hook, 0x30);
 
-// The summon bytes of the global block D_0032bb30.
+// The summon bytes of the global block save_data.
 struct YsSumGlobal {
     u8 pad_0x0[0x3525];
     u8 summon_id;               // 0x3525

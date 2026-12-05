@@ -22,24 +22,24 @@
 namespace n0028c878 {
 struct Alloc878 { virtual void* Alloc(int, int); virtual void Free(void*); };
 struct Heap878 { u8 pad[20]; Alloc878* a; };
-extern "C" Heap878* D_00347f80;
-extern "C" u8 D_00347e60[];
+extern "C" Heap878* dk_obj2d_heap;
+extern "C" u8 dk_sprite_vtable[];
 extern "C" void func_00239700(void*) asm("func_00239700");
 struct MCObj878 {
     void* vt; u8 p4[8]; u32 f0c; u8 p10[8]; u8 m[384];
-    MCObj878() { f0c = 0; vt = D_00347e60; func_00239700(m); }
+    MCObj878() { f0c = 0; vt = dk_sprite_vtable; func_00239700(m); }
     ~MCObj878() {}
-    static void* operator new[](unsigned int n) { return D_00347f80->a->Alloc(n, 0); }
+    static void* operator new[](unsigned int n) { return dk_obj2d_heap->a->Alloc(n, 0); }
 };
 union F878 { s32 i; void* p; MCObj878* o; s32* q; u8 c; };
 struct MCSave878 { F878 a0, a4, a8, ac, a10, a14, a18; };
-extern s32 D_0035f3f8 asm("D_0035f3f8");
+extern s32 menu_cursor_sel asm("menu_cursor_sel");
 extern MCObj878* D_0035f3fc asm("D_0035f3fc");
 extern "C" s32* D_0035f400;
 extern "C" s32 D_0035f404;
 extern "C" s32* D_0035f408;
 union G40c { s32* p; s32 i; };
-extern "C" G40c D_0035f40c;
+extern "C" G40c menu_cursor_prio;
 extern "C" s32 D_0035f410;
 union G414 { MCSave878* p; s32 i; };
 extern "C" G414 D_0035f414;
@@ -48,23 +48,23 @@ s32* func_001063f0(s32, s32) asm("func_001063f0");
 void Tz__MenuCursor__Init(s32 heap, s32 n) asm("Tz__MenuCursor__Init");
 void Tz__MenuCursor__Init(s32 heap, s32 n)
 {
-    if (D_0035f3f8) {
+    if (menu_cursor_sel) {
         D_0035f414.p = (MCSave878*)func_001063c0(28, heap);
-        D_0035f414.p->a10.i = ((F878*)&D_0035f3f8)->i;
+        D_0035f414.p->a10.i = ((F878*)&menu_cursor_sel)->i;
         D_0035f414.p->a8.i = ((F878*)&D_0035f404)->i;
         D_0035f414.p->a0.o = ((F878*)&D_0035f3fc)->o;
         D_0035f414.p->a4.q = ((F878*)&D_0035f400)->q;
         D_0035f414.p->ac.q = ((F878*)&D_0035f408)->q;
-        D_0035f414.p->a14.q = ((F878*)&D_0035f40c)->q;
+        D_0035f414.p->a14.q = ((F878*)&menu_cursor_prio)->q;
         D_0035f414.p->a18.i = ((F878*)&D_0035f410)->i;
     }
-    D_0035f3f8 = heap;
+    menu_cursor_sel = heap;
     D_0035f404 = n;
     D_0035f3fc = new MCObj878[n];
-    D_0035f400 = func_001063f0(D_0035f404 * 4, D_0035f3f8);
-    D_0035f408 = func_001063f0(D_0035f404 * 4, D_0035f3f8);
-    D_0035f40c.p = func_001063f0(D_0035f404 * 4, D_0035f3f8);
-    for (s32 i = 0; i < D_0035f404; i++) D_0035f40c.p[i] = -1;
+    D_0035f400 = func_001063f0(D_0035f404 * 4, menu_cursor_sel);
+    D_0035f408 = func_001063f0(D_0035f404 * 4, menu_cursor_sel);
+    menu_cursor_prio.p = func_001063f0(D_0035f404 * 4, menu_cursor_sel);
+    for (s32 i = 0; i < D_0035f404; i++) menu_cursor_prio.p[i] = -1;
     D_0035f410 = 0;
 }
 }  // namespace n0028c878
@@ -73,23 +73,23 @@ void Tz__MenuCursor__Init(s32 heap, s32 n)
 namespace n0028ca78 {
 struct Alloc278 { virtual void* Alloc(int, int); virtual void Free(void*); };
 struct Heap278 { u8 pad[20]; Alloc278* a; };
-extern "C" Heap278* D_00347f80;
+extern "C" Heap278* dk_obj2d_heap;
 struct MCObj278 {
     virtual void f0();
     virtual void f1();
     virtual void f2();
     virtual ~MCObj278();
-    static void operator delete[](void* p) { D_00347f80->a->Free(p); }
+    static void operator delete[](void* p) { dk_obj2d_heap->a->Free(p); }
     u8 pad[404];
 };
 union F278 { s32 i; void* p; MCObj278* o; u8 c; };
 struct MCSave278 { F278 a0, a4, a8, ac, a10, a14, a18; };
-extern s32 D_0035f3f8 asm("D_0035f3f8");
+extern s32 menu_cursor_sel asm("menu_cursor_sel");
 extern MCObj278* D_0035f3fc asm("D_0035f3fc");
 extern void* D_0035f400 asm("D_0035f400");
 extern s32 D_0035f404 asm("D_0035f404");
 extern void* D_0035f408 asm("D_0035f408");
-extern void* D_0035f40c asm("D_0035f40c");
+extern void* menu_cursor_prio asm("menu_cursor_prio");
 extern s32 D_0035f410 asm("D_0035f410");
 extern MCSave278* D_0035f414 asm("D_0035f414");
 void record408_alloc_init(s32) asm("record408_alloc_init");
@@ -106,17 +106,17 @@ void Exit278() {
     }
     if (D_0035f400) { DelArr278(D_0035f400); D_0035f400 = 0; }
     if (D_0035f408) { DelArr278(D_0035f408); D_0035f408 = 0; }
-    if (D_0035f40c) { DelArr278(D_0035f40c); D_0035f40c = 0; }
-    D_0035f3f8 = 0;
+    if (menu_cursor_prio) { DelArr278(menu_cursor_prio); menu_cursor_prio = 0; }
+    menu_cursor_sel = 0;
     D_0035f404 = 0;
     if (D_0035f414) {
         MCSave278* s = D_0035f414;
-        ((F278*)&D_0035f3f8)->i = s->a10.i;
+        ((F278*)&menu_cursor_sel)->i = s->a10.i;
         ((F278*)&D_0035f404)->i = s->a8.i;
         ((F278*)&D_0035f3fc)->o = s->a0.o;
         ((F278*)&D_0035f400)->p = s->a4.p;
         ((F278*)&D_0035f408)->p = s->ac.p;
-        ((F278*)&D_0035f40c)->p = s->a14.p;
+        ((F278*)&menu_cursor_prio)->p = s->a14.p;
         ((F278*)&D_0035f410)->i = s->a18.i;
         LoadDataFree278(s);
         D_0035f414 = 0;
@@ -128,8 +128,8 @@ void Exit278() {
 // 0028cbf8 (from src/tozawa/cmenu_selector.cpp)
 namespace Tz {
 extern u32 D_0035f3fc_sel asm("D_0035f3fc");
-extern u32 D_0035f3f8_sel asm("D_0035f3f8");
-extern u32 D_0035f40c_sel asm("D_0035f40c");
+extern u32 D_0035f3f8_sel asm("menu_cursor_sel");
+extern u32 D_0035f40c_sel asm("menu_cursor_prio");
 void func_001396b0_sel(u32) asm("dk__Obj2D__DoubleSuicideOn");
 bool MenuCursor::isInit() { return D_0035f3f8_sel != 0; }
 }  // namespace Tz
@@ -137,21 +137,21 @@ bool MenuCursor::isInit() { return D_0035f3f8_sel != 0; }
 // 0028cc08 (from src/anon/batch_w11.cpp)
 namespace n0028cc08 {
 typedef s32 (*VFn3)(void*, void*, void*);
-extern void* D_0035f3f8 asm("D_0035f3f8");
+extern void* menu_cursor_sel asm("menu_cursor_sel");
 s32 menu_heap_alloc(void* a) asm("menu_heap_alloc");
 s32 menu_heap_alloc(void* a) {
-    void* o = D_0035f3f8;
+    void* o = menu_cursor_sel;
     return (*(VFn3*)(*(u8**)o))(o, a, __builtin_return_address(0));
 }
 }  // namespace n0028cc08
 
 // 0028cc40 (from src/anon/batch_w12.cpp)
 namespace n0028cc40 {
-extern void** D_0035f3f8 asm("D_0035f3f8");
+extern void** menu_cursor_sel asm("menu_cursor_sel");
 void menu_heap_free(void* a) asm("menu_heap_free");
 void menu_heap_free(void* a) {
     if (a) {
-        void** o = D_0035f3f8;
+        void** o = menu_cursor_sel;
         (*(void (**)(void*, void*))((u8*)*o + 4))(o, a);
     }
 }
@@ -169,7 +169,7 @@ extern GE D_0035f3fc asm("D_0035f3fc");
 extern GP D_0035f400 asm("D_0035f400");
 union GW { u32* p; s16 h; };
 extern GW D_0035f408 asm("D_0035f408");
-extern s32* D_0035f40c asm("D_0035f40c");
+extern s32* menu_cursor_prio asm("menu_cursor_prio");
 extern u32 D_0035f410 asm("D_0035f410");
 Obj* func_0023f1b0(u8*) asm("func_0023f1b0");
 s32 func_0023c4b8(Obj*, s32) asm("func_0023c4b8");
@@ -180,7 +180,7 @@ void Tz__MenuCursor__Create(s32 idx, s32 a1, s32 a2, u8* a3, s32 a4, s32 a5) asm
 void Tz__MenuCursor__Create(s32 idx, s32 a1, s32 a2, u8* a3, s32 a4, s32 a5) {
     s32 r1 = func_0023c4b8(func_0023f1b0(a3), a1);
     u8* r2 = func_00236ca8(func_0023f1b0(a3)->x28, a2);
-    dk__Sprite__create(&D_0035f3fc.p[idx], D_0035f40c[idx], r1, r2, a4, 0);
+    dk__Sprite__create(&D_0035f3fc.p[idx], menu_cursor_prio[idx], r1, r2, a4, 0);
     D_0035f400.p[idx].a = a4;
     D_0035f400.p[idx].b = a5;
     D_0035f408.p[idx] = 0;
@@ -273,8 +273,8 @@ void Tz__MenuCursor__SetParent(s32 i, s32 v)
 // 0028cf98 (from src/tozawa/cmenu_selector.cpp)
 namespace Tz {
 extern u32 D_0035f3fc_sel asm("D_0035f3fc");
-extern u32 D_0035f3f8_sel asm("D_0035f3f8");
-extern u32 D_0035f40c_sel asm("D_0035f40c");
+extern u32 D_0035f3f8_sel asm("menu_cursor_sel");
+extern u32 D_0035f40c_sel asm("menu_cursor_prio");
 void func_001396b0_sel(u32) asm("dk__Obj2D__DoubleSuicideOn");
 void MenuCursor::SetParentSeq(s32 index, YI::SEQUENCE* seq) {
     u32 p = D_0035f3fc_sel + (u32)index * 408;
@@ -308,20 +308,20 @@ u8 Tz__MenuCursor__isExist(s32 i)
 namespace n0028d068 {
 void Tz__MenuCursor__SetPri(u32, u32, u32, u32) asm("_Z22Tz__MenuCursor__SetPrijjjj");
 extern s32 D_0035f404 asm("D_0035f404");
-extern u32 D_0035f40c asm("D_0035f40c");
+extern u32 menu_cursor_prio asm("menu_cursor_prio");
 void Tz__MenuCursor__SetPri(u32 a, u32 b, u32, u32) asm("_Z22Tz__MenuCursor__SetPrijjjj");
 void Tz__MenuCursor__SetPri(u32 a, u32 b, u32, u32) {
     if ((s32)b < 0) {
-        for (s32 i = 0; i < D_0035f404; i++) ((u32*)D_0035f40c)[i] = a;
-    } else ((u32*)D_0035f40c)[b] = a;
+        for (s32 i = 0; i < D_0035f404; i++) ((u32*)menu_cursor_prio)[i] = a;
+    } else ((u32*)menu_cursor_prio)[b] = a;
 }
 }  // namespace n0028d068
 
 // 0028d0c8 (from src/tozawa/cmenu_selector.cpp)
 namespace Tz {
 extern u32 D_0035f3fc_sel asm("D_0035f3fc");
-extern u32 D_0035f3f8_sel asm("D_0035f3f8");
-extern u32 D_0035f40c_sel asm("D_0035f40c");
+extern u32 D_0035f3f8_sel asm("menu_cursor_sel");
+extern u32 D_0035f40c_sel asm("menu_cursor_prio");
 void func_001396b0_sel(u32) asm("dk__Obj2D__DoubleSuicideOn");
 u32 MenuCursor::GetPri(s32 index) {
     return *(u32*)(D_0035f40c_sel + (u32)index * 4);
@@ -331,8 +331,8 @@ u32 MenuCursor::GetPri(s32 index) {
 // 0028d0e0 (from src/tozawa/cmenu_selector.cpp)
 namespace Tz {
 extern u32 D_0035f3fc_sel asm("D_0035f3fc");
-extern u32 D_0035f3f8_sel asm("D_0035f3f8");
-extern u32 D_0035f40c_sel asm("D_0035f40c");
+extern u32 D_0035f3f8_sel asm("menu_cursor_sel");
+extern u32 D_0035f40c_sel asm("menu_cursor_prio");
 void func_001396b0_sel(u32) asm("dk__Obj2D__DoubleSuicideOn");
 dk::Sprite* MenuCursor::GetSprite(s32 index) {
     u32 base = D_0035f3fc_sel;
@@ -344,14 +344,14 @@ dk::Sprite* MenuCursor::GetSprite(s32 index) {
 namespace n0028d0f8 {
 void func_00239700(void*) asm("func_00239700");
 void lightcur_init_fields(void*) asm("lightcur_init_fields");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_0035f420[] asm("D_0035f420");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 tz_light_cur_vtable[] asm("tz_light_cur_vtable");
 void Tz__LightCur__LightCur(u8* p) asm("Tz__LightCur__LightCur");
 void Tz__LightCur__LightCur(u8* p) {
     ((Spr878*)p)->flags = 0;
-    *(void**)p = D_00347e60;
+    *(void**)p = dk_sprite_vtable;
     func_00239700(((Spr878*)p)->seq);
-    *(void**)p = D_0035f420;
+    *(void**)p = tz_light_cur_vtable;
     lightcur_init_fields(p);
 }
 }  // namespace n0028d0f8
@@ -361,13 +361,13 @@ namespace n0028d140 {
 void ItemStat_ctor(u32* p) asm("_ZN2Tz8ItemStatC1Ev");
 void func_00239700(void*) asm("func_00239700");
 void lightcur_init_fields(void*) asm("lightcur_init_fields");
-extern u8 D_00347e60[] asm("D_00347e60");
-extern u8 D_0035f420[] asm("D_0035f420");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
+extern u8 tz_light_cur_vtable[] asm("tz_light_cur_vtable");
 void ItemStat_ctor(u32* p) {
     p[3] = 0;
-    *(void**)p = D_00347e60;
+    *(void**)p = dk_sprite_vtable;
     func_00239700(p + 6);
-    *(void**)p = D_0035f420;
+    *(void**)p = tz_light_cur_vtable;
     lightcur_init_fields(p);
 }
 }  // namespace n0028d140
@@ -436,7 +436,7 @@ namespace n0028d2a0 {
 void dk__Sprite__update(void) asm("dk__Sprite__update");
 double fptodp(f32) asm("fptodp");
 s32 dpcmp(double, double) asm("dpcmp");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void Tz__LightCur__update(u8* p) asm("Tz__LightCur__update");
 void Tz__LightCur__update(u8* p) {
     LightCur878* o = (LightCur878*)p;
@@ -444,7 +444,7 @@ void Tz__LightCur__update(u8* p) {
     dk__Sprite__update();
     if (dpcmp(0.0, fptodp(o->field_1a0)) > 0) return;
     if (o->field_1a0 < 30.0f) {
-        o->field_1a0 += D_00349e10;
+        o->field_1a0 += dk_vsync_func_frame_time;
         if (30.0f < o->field_1a0) o->field_1a0 = 30.0f;
     }
 }
@@ -942,38 +942,38 @@ u8* Tz__MenuUtil__MakeQuestionStr_2(u8* dst, s32 n) {
 
 // 0028dfd0 (gap: C2 copy of the ctor at 0x28dfe8)
 namespace n0028dfd0 {
-extern u8 D_0035f440[] asm("D_0035f440");
+extern u8 tz_multi_seq_vtable[] asm("tz_multi_seq_vtable");
 void func_0028dfd0(u32* p) {
     p[14] = 0;
     p[3] = 0;
-    p[0] = (u32)D_0035f440;
+    p[0] = (u32)tz_multi_seq_vtable;
 }
 }  // namespace n0028dfd0
 
 // 0028dfe8 (from src/anon/batch_w2.cpp)
 namespace n0028dfe8 {
-extern u8 D_0035f440[] asm("D_0035f440");
+extern u8 tz_multi_seq_vtable[] asm("tz_multi_seq_vtable");
 void Tz__MultiSeq__MultiSeq(u32* p) asm("Tz__MultiSeq__MultiSeq");
 void Tz__MultiSeq__MultiSeq(u32* p) {  // obj_ctor_36f440
     p[14] = 0;
     p[3] = 0;
-    p[0] = (u32)D_0035f440;
+    p[0] = (u32)tz_multi_seq_vtable;
 }
 }  // namespace n0028dfe8
 
 // 0028e000 (from src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n0028e000 {
 u32 Tz__MultiSeq__DeleteSeqArray(u32, u32, u32, u32) asm("Tz__MultiSeq__DeleteSeqArray");
-extern u8 D_00347f98 asm("D_00347f98");
-extern u8 D_0035f440 asm("D_0035f440");
+extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+extern u8 tz_multi_seq_vtable asm("tz_multi_seq_vtable");
 u32 Tz__MultiSeq__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__MultiSeq__dtor_base");
 u32 Tz__MultiSeq__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
-    r15 = (u32)&D_0035f440;
+    r15 = (u32)&tz_multi_seq_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = Tz__MultiSeq__DeleteSeqArray(r4, r5, r6, r7);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -982,16 +982,16 @@ u32 Tz__MultiSeq__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0028e040 (from src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n0028e040 {
 u32 Tz__MultiSeq__DeleteSeqArray(u32, u32, u32, u32) asm("Tz__MultiSeq__DeleteSeqArray");
-extern u8 D_00347f98 asm("D_00347f98");
-extern u8 D_0035f440 asm("D_0035f440");
+extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+extern u8 tz_multi_seq_vtable asm("tz_multi_seq_vtable");
 u32 Tz__MultiSeq__dtor_complete(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__MultiSeq__dtor_complete");
 u32 Tz__MultiSeq__dtor_complete(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
-    r15 = (u32)&D_0035f440;
+    r15 = (u32)&tz_multi_seq_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = Tz__MultiSeq__DeleteSeqArray(r4, r5, r6, r7);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -999,25 +999,25 @@ u32 Tz__MultiSeq__dtor_complete(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0028e080 (from src/anon/auto80_199_queue.cpp)
 namespace n0028e080 {
-extern u32 D_00347f80 asm("D_00347f80");
-extern u8 D_00347f98 asm("D_00347f98");
+extern u32 dk_obj2d_heap asm("dk_obj2d_heap");
+extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 u32 fn(...) asm("fn");
 void Tz__MultiSeq__DeleteSeqArray(u32) asm("Tz__MultiSeq__DeleteSeqArray");
-extern u32 D_0035f440 asm("D_0035f440");
+extern u32 tz_multi_seq_vtable asm("tz_multi_seq_vtable");
 typedef void (*Fn_0028e080)(u32, u32);
 static inline u32 addr_D_0035f440() {
-    return (u32)&D_0035f440;
+    return (u32)&tz_multi_seq_vtable;
 
 }
 static inline u32 addr_D_00347f98() {
-    return (u32)&D_00347f98;
+    return (u32)&dk_obj2d_vtable;
 }
 void Tz__MultiSeq__dtor_delete(u32 self) asm("Tz__MultiSeq__dtor_delete");
 void Tz__MultiSeq__dtor_delete(u32 self) {
     *(u32*)self = addr_D_0035f440();
     Tz__MultiSeq__DeleteSeqArray(self);
     *(u32*)self = addr_D_00347f98();
-    u32 t = D_00347f80;
+    u32 t = dk_obj2d_heap;
     u32 obj = *(u32*)(t + 20);
     Fn_0028e080 fn = (Fn_0028e080)*(u32*)(*(u32*)obj + 4);
     fn(obj, self);

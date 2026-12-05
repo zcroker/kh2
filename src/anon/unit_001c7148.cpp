@@ -32,14 +32,14 @@ void collision_to_map_from_obj(u8* p) {
 
 // 001c71b8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001c71b8 {
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 YS__PRIZEEFFECT__tick_timer(u8* a0) asm("YS__PRIZEEFFECT__tick_timer");
 s32 YS__PRIZEEFFECT__tick_timer(u8* a0) {
     if ((*(u32*)(a0 + 40) & 4) != 0) {
         return 1;
     }
 
-    f32 f1 = *(f32*)(a0 + 64) - D_00349e10;
+    f32 f1 = *(f32*)(a0 + 64) - dk_vsync_func_frame_time;
     *(f32*)(a0 + 64) = f1;
 
     if (0.0f < f1) {
@@ -227,14 +227,14 @@ static inline QWord MulV(const QMat& m, const QWord& v)
     return r;
 }
 extern f32 D_01d498c4 asm("D_01d498c4");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 void fmatrix_set_identity(QMat*) asm("fmatrix_set_identity");
 QMat* func_0011b720(QMat*, f32) asm("func_0011b720");
 QWord YS__OBJ__get_center_pos(u32) asm("YS__OBJ__get_center_pos");
 s32 YS__PRIZEEFFECT__phase_get(u8* o) asm("YS__PRIZEEFFECT__phase_get");
 s32 YS__PRIZEEFFECT__phase_get(u8* o) {
-    f32 t = *(f32*)(o + 64) - D_00349e10;
+    f32 t = *(f32*)(o + 64) - dk_vsync_func_frame_time;
     *(f32*)(o + 64) = t;
     if (t <= 0.0f || !YS__OBJ__is_exist(*(u32*)(o + 72))) return 0;
     f32 w = *(f32*)(o + 60);
@@ -307,7 +307,7 @@ struct Obj1c7720 {
     u32 pad44;
     u32 p48;
 };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern f32 D_01d498c0 asm("D_01d498c0");
 void fmatrix_set_identity(QM1577*) asm("fmatrix_set_identity");
 QM1577* func_0011b720(QM1577*, f32) asm("func_0011b720");
@@ -315,7 +315,7 @@ QV1577 YS__OBJ__get_center_pos(u32) asm("YS__OBJ__get_center_pos");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 s32 YS__PRIZEEFFECT__phase_al_get(Obj1c7720* p) asm("YS__PRIZEEFFECT__phase_al_get");
 s32 YS__PRIZEEFFECT__phase_al_get(Obj1c7720* p) {
-    if ((p->f40 -= D_00349e10) <= 0.0f || !YS__OBJ__is_exist(p->p48)) return 0;
+    if ((p->f40 -= dk_vsync_func_frame_time) <= 0.0f || !YS__OBJ__is_exist(p->p48)) return 0;
     f32 w = p->v30.w;
     f32 t = p->f40 / 80.0f;
     QM1577 m;

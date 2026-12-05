@@ -44,10 +44,10 @@ extern const s16 D_00373e30[][3] asm("D_00373e30");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s32 D_0035ef68 asm("D_0035ef68");
 extern s32 D_0035ef64 asm("D_0035ef64");
-extern s32 D_0035f03c asm("D_0035f03c");
-extern s32 D_0035f01c asm("D_0035f01c");
-extern s32 D_0035f04c asm("D_0035f04c");
-extern u8* D_0035f230 asm("D_0035f230");
+extern s32 camp_menu_lay asm("camp_menu_lay");
+extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
+extern s32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
+extern u8* cm_ability_work asm("cm_ability_work");
 
 /*TARGET 002788c0*/
 // Menu sprite setup: fills the two colour rows, creates the base sprite, the cursor sprites and one
@@ -71,28 +71,28 @@ void Tz__CmAbility__SetupAbility(void) {
         for (j = 0; j < 4; j++) D_01e21ee0[i][j] = D_00373e50[v];
     }
     id = D_0035f3d4;
-    func_0028d8c0(m, id, D_0035ef68, D_0035ef64, D_0035f03c, D_00373e30[v][0], D_00373e30[v][2], 0);
+    func_0028d8c0(m, id, D_0035ef68, D_0035ef64, camp_menu_lay, D_00373e30[v][0], D_00373e30[v][2], 0);
     id++;
     cmability_split_type_index(func_002570a0(15), &a, &b);
     k = func_002570a0(16);
-    f = *(s8*)(D_0035f230 + k * 8 + 16);
+    f = *(s8*)(cm_ability_work + k * 8 + 16);
     if (a == 0 && b != 0 && v == 0 && f == 0) {
         cnt = 4;
         if (!func_0027c3b8(k)) goto done;
     }
     cnt = 2;
 done:
-    func_0028d980(&M->spr[0], id, D_0035ef68, D_0035ef64, D_0035f03c, D_00373e48[v], -1, -1, 0);
+    func_0028d980(&M->spr[0], id, D_0035ef68, D_0035ef64, camp_menu_lay, D_00373e48[v], -1, -1, 0);
     i = 0;
     s32 id1 = id + 1;
     func_00139620(&M->spr[0]);
     func_0028dcc0(&M->spr[0], m);
     r = func_00257140(0);
-    func_0028d980(&M->spr[52], id1, D_0035ef68, D_0035ef64, D_0035f03c, r, -1, -1, 0);
+    func_0028d980(&M->spr[52], id1, D_0035ef68, D_0035ef64, camp_menu_lay, r, -1, -1, 0);
     func_0028dcc0(&M->spr[52], &M->spr[0]);
     func_00139620(&M->spr[52]);
     func_001395f8(&M->spr[52]);
-    func_0028d980(&M->spr[1], id1, D_0035ef68, D_0035ef64, D_0035f03c, 152, -1, -1, 0);
+    func_0028d980(&M->spr[1], id1, D_0035ef68, D_0035ef64, camp_menu_lay, 152, -1, -1, 0);
     func_0028dcc0(&M->spr[1], &M->spr[0]);
     func_00139620(&M->spr[1]);
     func_001395f8(&M->spr[1]);
@@ -102,28 +102,28 @@ done:
     { Spr* s = &M->spr[1]; s->flag = 1; }
     r = func_00257140(0);
     for (; i < cnt; i++) {
-        Tz__Select__SetItem(D_0035f01c, i, D_0035ef68, D_0035ef64, D_0035f03c, -1, D_01e21ee0[0], D_01e21ee0[1]);
-        o = func_002891b8(D_0035f01c, i);
-        Tz__Select__SetExOffset(D_0035f01c, i, 0, func_0023aa78(o + 24));
+        Tz__Select__SetItem(camp_menu_list_sel, i, D_0035ef68, D_0035ef64, camp_menu_lay, -1, D_01e21ee0[0], D_01e21ee0[1]);
+        o = func_002891b8(camp_menu_list_sel, i);
+        Tz__Select__SetExOffset(camp_menu_list_sel, i, 0, func_0023aa78(o + 24));
         func_0028dcc0(o, m);
         func_00139620(o);
         if (a == 0 && b != 0 && v == 0 && f == 0 && func_0027c3b8(k) == 0) {
             *(void (**)(void))(o + 436) = func_0027b960;
         }
-        func_0028d980(&M->spr[53 + i], id1, D_0035ef68, D_0035ef64, D_0035f03c, r, -1, -1, 0);
+        func_0028d980(&M->spr[53 + i], id1, D_0035ef68, D_0035ef64, camp_menu_lay, r, -1, -1, 0);
         func_0028dcc0(&M->spr[53 + i], o);
-        func_00138c78(func_002891b8(D_0035f01c, i), &x, &y);
+        func_00138c78(func_002891b8(camp_menu_list_sel, i), &x, &y);
         func_00139620(&M->spr[53 + i]);
         func_001395f8(&M->spr[53 + i]);
     }
-    lay = func_0023c4b8(func_0023f1b0(D_0035f03c), D_0035ef68);
-    img = func_00236ca8(*(s32*)(func_0023f1b0(D_0035f03c) + 40), D_0035ef64);
+    lay = func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68);
+    img = func_00236ca8(*(s32*)(func_0023f1b0(camp_menu_lay) + 40), D_0035ef64);
     s32 t = func_002570f0();
-    Tz__ScrollBar__Create(D_0035f04c, id, lay, img, t, cnt, cnt, m, 0);
+    Tz__ScrollBar__Create(camp_menu_scroll_bar, id, lay, img, t, cnt, cnt, m, 0);
     Tz__CmAbility__SetIndiAbilityDefaultPos();
     Tz__CmAbility__UpdateIndiAbilityList();
     if (Tz__CmTutorial__isDrawType(2)) {
-        func_0028af18(D_0035f01c, func_0028af88(D_0035f01c) | 0x400);
+        func_0028af18(camp_menu_list_sel, func_0028af88(camp_menu_list_sel) | 0x400);
         Tz__CmTop__CreatePadHelp(0xcbdd, -1, -1);
     }
     func_00287cc0(0);

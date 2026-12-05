@@ -10,7 +10,7 @@ struct W1637Mdl { W1637VFn* vt; };
 
 extern "C" {
 extern u8 D_0034d850[];
-extern u32 D_0034f240;
+extern u32 ys_status_flags;
 void func_001ddd10(void*);
 void YS__SPEC__SPEC(void*);
 void YS__MOTION__MOTION_C1(void*, void*);
@@ -191,7 +191,7 @@ W1637Obj::W1637Obj(u32 id, W1637Param* prm, s32 a3, const W1637V& pos, f32 rot)
     col8bc.Set(0x80); f8c0 = 1.0f; f8c4 = z; f8c8 = z; f8cc = z; f8d0 = 1.0f; f8d4 = z; f8d8 = 0; b8dc = 1; b8dd = 0;
     o8e0.Init();
     f9a8 = 64.0f;
-    b9ac = (func_001948e0() || (D_0034f240 & 0x10)) ? 0 : prm->b56; b9ad = a3; f9b0 = 0;
+    b9ac = (func_001948e0() || (ys_status_flags & 0x10)) ? 0 : prm->b56; b9ad = a3; f9b0 = 0;
     YS__OBJ__link(this);
     func_0016bd10(this, 0);
     t860.mdl = func_001a93e8(&s7a0);

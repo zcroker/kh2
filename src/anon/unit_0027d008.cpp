@@ -5,10 +5,10 @@ struct W1610Bs { u8 pad[3784]; W1610Lb lb[9]; u8 pad2[13840 - 3784 - 9 * 436]; W
 struct W1610Rc { s16 n; s16 id; u16 ids[8]; };
 struct W1610Pr { s16 on; s16 off; };
 extern "C" {
-extern s32 D_0035f01c;
-extern s32 D_0035f04c;
+extern s32 camp_menu_list_sel;
+extern s32 camp_menu_scroll_bar;
 extern s32 D_0035ef6c;
-extern s8* D_0035f234;
+extern s8* cm_config_work;
 extern const W1610Rc D_00373f10[];
 extern const W1610Pr D_00373ef8;
 extern const W1610Pr D_00373f00;
@@ -36,8 +36,8 @@ void Tz__CmConfig__UpdateList(void) {
     s32 count;
     count = 9;
     b = func_00257770();
-    idx = func_0028b038(D_0035f01c);
-    func_0028be78(D_0035f04c, idx);
+    idx = func_0028b038(camp_menu_list_sel);
+    func_0028be78(camp_menu_scroll_bar, idx);
     for (j = 0; j < count; j++) {
         for (k = 0; k < 4; k++) {
             c = &b->cl[j * 4 + k];
@@ -56,13 +56,13 @@ void Tz__CmConfig__UpdateList(void) {
         for (k = 0; k < getN(r); k++) {
             c = &b->cl[j * 4 + k];
             s32 x, y;
-            s32 a1; if (r == count || D_0035f234[r] == k) a1 = pr->on; else a1 = pr->off; func_00138c10(c, a1);
+            s32 a1; if (r == count || cm_config_work[r] == k) a1 = pr->on; else a1 = pr->off; func_00138c10(c, a1);
             s32 w = func_0023aa78(c->sub);
             s32 h = func_0023aa98(c->sub);
             func_00138c78(c, &x, &y);
             func_00138c68(c, w * k, y);
             u16 id;
-            if (r != count) id = D_00373f10[r].ids[k]; else id = D_00373f10[r].ids[D_0035f234[r]];
+            if (r != count) id = D_00373f10[r].ids[k]; else id = D_00373f10[r].ids[cm_config_work[r]];
             c->txt = func_00192048(id);
             c->h = h;
             c->z = 0;
@@ -70,7 +70,7 @@ void Tz__CmConfig__UpdateList(void) {
     }
     for (j = 0; j < count; j++) {
         void* t = func_0027d488(j, idx);
-        func_0028dcc0(func_002891b8(D_0035f01c, j), t);
+        func_0028dcc0(func_002891b8(camp_menu_list_sel, j), t);
     }
     Tz__CmConfig__UpdateActive();
 }

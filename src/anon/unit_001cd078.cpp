@@ -47,16 +47,16 @@ struct B1cd { u32 w[522]; };
 struct Big1cd { u64 d[0x10fc0 / 8]; } __attribute__((aligned(16)));
 struct Dst1cd { A1cd a; u16 pad; B1cd b; B1cd c; };
 struct Src1cd { B1cd b; B1cd c; };
-extern Big1cd D_0032bb30;
+extern Big1cd save_data;
 extern Big1cd D_01d499b0;
-extern A1cd D_0032bae0;
+extern A1cd area_current;
 extern Src1cd D_0034f250;
 extern Dst1cd D_01d5a970;
 s32 continue_can_save(void);
 void continue_save_if_allowed(void) {
     if (continue_can_save()) {
-        D_01d499b0 = D_0032bb30;
-        D_01d5a970.a = D_0032bae0;
+        D_01d499b0 = save_data;
+        D_01d5a970.a = area_current;
         D_01d5a970.b = D_0034f250.b;
         D_01d5a970.c = D_0034f250.c;
     }
@@ -71,9 +71,9 @@ struct S1cd { u8 a, b, c, pad; Ids81 q; u8 pad2[2]; u8 s1[2088]; u8 s2[16]; };
 extern S1cd D_01d5a970s asm("D_01d5a970");
 void idset_group_init(u8*);
 void continue_save(void) {
-    D_01d499b0 = D_0032bb30;
+    D_01d499b0 = save_data;
     S1cd* s = &D_01d5a970s;
-    u8* src = (u8*)&D_0032bb30;
+    u8* src = (u8*)&save_data;
     s->q.Fill81(0xffff);
     s->a = src[12];
     s->b = src[13];
@@ -94,7 +94,7 @@ void YS__WORLDWORK__Clear(void);  // to_2fd310_block
 void config_apply_vibration_sound(void);
 void YS__FieldInit(void);
 void YS__CONTINUE__Load(void) {
-    D_0032bb30 = D_01d499b0b;
+    save_data = D_01d499b0b;
     D_0034f250m = D_01d5a97c;
     D_0034fa78 = D_01d5b1a4;
     YS__RECOV__Exec(8);
@@ -107,7 +107,7 @@ void YS__CONTINUE__Load(void) {
 s32 YS__MISSION__info_flag_bit12(void);
 s32 func_001bb4a0(void);
 extern u8 D_00350378;
-extern u8 D_0032bae0b asm("D_0032bae0");
+extern u8 D_0032bae0b asm("area_current");
 s32 continue_can_save(void) {
     s32 r;
     u8* g = &D_0032bae0b;

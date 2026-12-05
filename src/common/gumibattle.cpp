@@ -28,10 +28,10 @@ struct PauseParam {
     u32 e;
 };
 
-GumiBattleMode D_0032ba48;
+GumiBattleMode gumi_battle_mode;
 u32 D_0032ba74 = 0;           // overlay memory allocator
-PauseParam* D_0032ba78 = 0;   // pause parameters
-u32 D_0032ba7c = 0;
+PauseParam* pause_param = 0;   // pause parameters
+u32 gumi_battle_stage_no = 0;
 u32 D_0032ba80 = 1;
 s32 D_0032ba84 = 1;
 u8 D_0032ba88 = 0;
@@ -74,16 +74,16 @@ void Setup(TASK* t) {
     p->b = 0;
     p->c = 0;
     p->e = 0;
-    D_0032ba78 = p;
-    func_01f18014(0, &D_0032ba48);
+    pause_param = p;
+    func_01f18014(0, &gumi_battle_mode);
 }
 
 void Ensure(TASK*) {
     func_003058a0(2);
-    func_01f18014(1, &D_0032ba48);
-    func_00106420(D_0032ba78);
+    func_01f18014(1, &gumi_battle_mode);
+    func_00106420(pause_param);
     u32 v = D_0032ba74;
-    D_0032ba78 = 0;
+    pause_param = 0;
     func_00170c00(v);
     func_00170320(0);
     D_0032ba74 = 0;
@@ -94,16 +94,16 @@ void Ensure(TASK*) {
 extern "C" {
 
 void GUMIBATTLE__Init(void) {
-    D_0032ba48.setup = (void*)GUMIBATTLE::Setup;
-    D_0032ba48.ensure = (void*)GUMIBATTLE::Ensure;
+    gumi_battle_mode.setup = (void*)GUMIBATTLE::Setup;
+    gumi_battle_mode.ensure = (void*)GUMIBATTLE::Ensure;
 }
 
 void func_001040a8(s8 a, s8 b, s8 c, u32 e) {
-    D_0032ba78->a = a;
-    D_0032ba78->b = b;
-    D_0032ba78->c = c;
-    D_0032ba78->d = -1;
-    D_0032ba78->e = e;
+    pause_param->a = a;
+    pause_param->b = b;
+    pause_param->c = c;
+    pause_param->d = -1;
+    pause_param->e = e;
 }
 
 }
@@ -111,7 +111,7 @@ void func_001040a8(s8 a, s8 b, s8 c, u32 e) {
 namespace GUMIBATTLE {
 
 PauseParam* GetPauseParam() {
-    return D_0032ba78;
+    return pause_param;
 }
 
 }  // namespace GUMIBATTLE
@@ -141,12 +141,12 @@ void GUMIBATTLE__ChangeGameModeFromPause(void) {
 }
 
 GumiBattleMode* getGumiBattleMode() {
-    return &D_0032ba48;
+    return &gumi_battle_mode;
 }
 
 extern "C" {
 
-u32 getGumiBattleStageNo(void) { return D_0032ba7c; }
+u32 getGumiBattleStageNo(void) { return gumi_battle_stage_no; }
 u32 func_001041b0(void) { return D_0032ba80; }
 
 // One-shot latch: returns the flag, setting it to 1 the first time.
@@ -160,7 +160,7 @@ s32 func_001041c0(void) {
 }
 
 u8 func_001041e0(void) { return D_0032ba88; }
-void setGumiBattleStageNo(u32 a) { D_0032ba7c = a; }
+void setGumiBattleStageNo(u32 a) { gumi_battle_stage_no = a; }
 void func_00104200(u32 a) { D_0032ba80 = a; }
 
 void func_00104210(s32 a) {

@@ -17,7 +17,7 @@
 #include "../taito/debug.hpp"
 
 // 002d62d0 (was src/anon/batch_w2045.cpp)
-extern u32 D_00361f60_g asm("D_00361f60");
+extern u32 D_00361f60_g asm("ti_mini_game_current");
 namespace n002d62d0 {
 struct W2045_V4b { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct W2045_Self { u8 pad[2848]; W2045_V4b dir; };
@@ -25,7 +25,7 @@ W2045_V4b* YS__OBJ__get_pos(void) asm("YS__OBJ__get_pos");
 f32 kn__vrandf_range(f32, f32) asm("kn__vrandf_range");
 void Ti__MGOarashi__to_screen_ratio_pos(W2045_V4b*, void*, W2045_V4b*) asm("Ti__MGOarashi__to_screen_ratio_pos");
 f32 fabsf(f32) asm("fabsf");
-extern void* D_00361f60 asm("D_00361f60");
+extern void* ti_mini_game_current asm("ti_mini_game_current");
 // VU0 normalize xyz in place
 static inline f32 w2045_norm(W2045_V4b* v) {
     f32 len;
@@ -44,7 +44,7 @@ void Ti__Path__search_near_point_from_pre_point_nocycle(W2045_Self* self) asm("T
 void Ti__Path__search_near_point_from_pre_point_nocycle(W2045_Self* self) {
     W2045_V4b v;
     W2045_V4b o;
-    void* s = D_00361f60;
+    void* s = ti_mini_game_current;
     W2045_V4b* pv = &v;
     W2045_V4b* src = YS__OBJ__get_pos();
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(pv), "r"(src) : "$8", "memory");
@@ -70,7 +70,7 @@ void Ti__Path__search_near_point_from_pre_point_nocycle(W2045_Self* self) {
 
 // 002d6518 (was src/anon/batch_w2379.cpp)
 namespace n002d6518 {
-// ---- 002d6518: when the global owner D_00361f60 exists, reset the object's pose, attach it,
+// ---- 002d6518: when the global owner ti_mini_game_current exists, reset the object's pose, attach it,
 // play its effect and place it at the owner's position.
 void func_0017f540(f32, f32, s32, s32) asm("func_0017f540");
 s32 YS__OBJ__attach(s32, s32, s32, s32) asm("YS__OBJ__attach");
@@ -78,14 +78,14 @@ s32 func_002d1260() asm("func_002d1260");
 u8* func_002d1878(s32) asm("func_002d1878");
 void Ti__IntervalVoice__start(f32, f32, s32, s32, s32, void*) asm("Ti__IntervalVoice__start");
 void Ti__play_voice_rand(f32, s32, s32, void*) asm("Ti__play_voice_rand");
-extern s32 D_00361f60 asm("D_00361f60");
+extern s32 ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362380[8] asm("D_00362380");
 extern u8 D_00362388[8] asm("D_00362388");
 /*TARGET 002d6518*/
 void Ti__MGOarashiPo__combine(s32 obj) asm("Ti__MGOarashiPo__combine");
 void Ti__MGOarashiPo__combine(s32 obj) {
     s32 fx = obj + 0xb38;
-    s32 owner = D_00361f60;
+    s32 owner = ti_mini_game_current;
     if (owner != 0) {
         func_0017f540(0.0f, 0.0f, obj + 0x140, 0);
         YS__OBJ__attach(obj, func_002d1260(), 0x43, 0);
@@ -119,8 +119,8 @@ static inline f32 w270_vnorm(W270V* v) {
 }
 struct W270Ys { u8 pad[320]; u8 sub320[2528]; W270V v2848; f32 f2864; f32 f2868; u8 sub2872[4]; };
 struct W270Cfg { u8 pad[256]; f32 f256; f32 f260; };
-extern void* D_00361f60 asm("D_00361f60");
-extern u32 D_0034e948 asm("D_0034e948");
+extern void* ti_mini_game_current asm("ti_mini_game_current");
+extern u32 ys_player asm("ys_player");
 extern u8 D_00362370[] asm("D_00362370");
 extern u8 D_00362378[] asm("D_00362378");
 // 0x0026db60: definition moved into src/anon/unit_0026c450.cpp
@@ -137,12 +137,12 @@ void Ti__IntervalVoice__start(void*, W270Ys*, s32, void*, f32, f32) asm("Ti__Int
 /*TARGET 002d6600*/
 void Ti__MGOarashiPo__separate(W270Ys* o, W270V* dir) asm("Ti__MGOarashiPo__separate");
 void Ti__MGOarashiPo__separate(W270Ys* o, W270V* dir) {
-    void* g = D_00361f60;
+    void* g = ti_mini_game_current;
     if (!W270_is_attach(o)) return;
     W270_detach(o);
     W270_change_action(o, 38);
     W270V t;
-    W270_ctarget(&t, D_0034e948);
+    W270_ctarget(&t, ys_player);
     t.z = 0.0f;
     W270_set_pos(o, &t);
     W270_set_rot(o, 0.0f);
@@ -185,7 +185,7 @@ struct Cfg2d6 { u8 pad[140]; f32 f140; u8 pad2[12]; f32 f156; };
 struct Mg2d6 { u8 pad[320]; u8 f320; };
 // 0x0011b8d0: definition moved into src/anon/unit_0011b3f8.cpp
 
-extern Mg2d6* D_00361f60 asm("D_00361f60");
+extern Mg2d6* ti_mini_game_current asm("ti_mini_game_current");
 Cfg2d6* config2d6(Mg2d6*) asm("_ZN2Ti9MGOarashi6configEv");
 s32 is_attach2d6(Act2d6*) asm("_ZN2YS3OBJ9is_attachEv");
 V299 getpos2d6(Act2d6*) asm("_Z23YS__OBJ__get_target_posjjjj");
@@ -199,7 +199,7 @@ static inline u8 pos2d6(Act2d6* t) { return 0.0f < t->f2780; }
 /*TARGET 002d6750*/
 void Ti__MGOarashiPo___OVR_exec_damage(Act2d6* a, Ctx2d6* c) asm("Ti__MGOarashiPo___OVR_exec_damage");
 void Ti__MGOarashiPo___OVR_exec_damage(Act2d6* a, Ctx2d6* c) {
-    Mg2d6* g = D_00361f60;
+    Mg2d6* g = ti_mini_game_current;
     Cfg2d6* cf = config2d6(g);
     if (is_attach2d6(a)) return;
     if (cf->f156 > a->f2868) return;
@@ -378,8 +378,8 @@ static inline void ScaleQIn(QV* a, f32 k) {
 }
 struct CamP { f32 f0, f4, f8, f12, f16, f20, f24; };
 struct CamIn { u8 pad[12]; f32 f12; };
-extern void* D_00361f60 asm("D_00361f60");
-extern f32 D_00349e10 asm("D_00349e10");
+extern void* ti_mini_game_current asm("ti_mini_game_current");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 Ti__MGOarashiPlayer__is_attack_move_bit0(void*) asm("Ti__MGOarashiPlayer__is_attack_move_bit0");
 CamP* func_002d1878(void*) asm("func_002d1878");
 QV Ti__MGOarashiPlayer__get_attack_dir(void*) asm("Ti__MGOarashiPlayer__get_attack_dir");
@@ -389,7 +389,7 @@ QV Ti__MGOarashi__obj_calc_inertia(void*, void*, f32, f32) asm("Ti__MGOarashi__o
 QV Ti__ACTION_PO_OARASHI__calc_movement(CamIn* in, u8* o) asm("Ti__ACTION_PO_OARASHI__calc_movement");
 // Camera target: clamps the follow distance, refreshes the target vector and returns it scaled.
 QV Ti__ACTION_PO_OARASHI__calc_movement(CamIn* in, u8* o) {
-    void* w = D_00361f60;
+    void* w = ti_mini_game_current;
     QV r;
     if (Ti__MGOarashiPlayer__is_attack_move_bit0(o)) {
         CamP* a = func_002d1878(w);
@@ -401,8 +401,8 @@ QV Ti__ACTION_PO_OARASHI__calc_movement(CamIn* in, u8* o) {
         *v16 = Ti__MGOarashiPlayer__get_attack_dir(o);
         *(f32*)(o + 28) = d;
         r = *v16;
-        ScaleQIn(&r, r.w * D_00349e10);
-        in->f12 += D_00349e10;
+        ScaleQIn(&r, r.w * dk_vsync_func_frame_time);
+        in->f12 += dk_vsync_func_frame_time;
         *(QV*)(o + 32) = ScaleQ(*v16, *(f32*)(o + 28));
     } else {
         CamP* a = func_002d1878(w);
@@ -439,13 +439,13 @@ u8* oarashi_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 // 0x002c1860: definition moved into src/anon/unit_002c10e0.cpp
 
 // 002d6d10
-extern void* D_00361f60 asm("D_00361f60");
+extern void* ti_mini_game_current asm("ti_mini_game_current");
 void Ti__MGOarashi__obj_calc_inertia(void*, void*, u32, f32, f32) asm("Ti__MGOarashi__obj_calc_inertia");
 /*TARGET 002d6d10*/
 void* Ti__ACTION_PO_OARASHI_TORNADO_S__calc_movement(void* ret, u32, u32 a2) asm("Ti__ACTION_PO_OARASHI_TORNADO_S__calc_movement");
 void* Ti__ACTION_PO_OARASHI_TORNADO_S__calc_movement(void* ret, u32, u32 a2)
 {
-    void* c = D_00361f60;
+    void* c = ti_mini_game_current;
     u8* x = oarashi_config(c);
     u8* y = oarashi_config(c);
     Ti__MGOarashi__obj_calc_inertia(ret, c, a2, *(f32*)(x + 208), *(f32*)(y + 212));
@@ -458,12 +458,12 @@ namespace n002d6d88 {
 void Ti__MGOarashiPlayer__stop_tornado_attack(...) asm("Ti__MGOarashiPlayer__stop_tornado_attack");
 // 0x0018c458: definition moved into src/yasui/libys/npc.cpp
 
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 /*TARGET 002d6d88*/
 void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 a0, u32 a1) asm("_Z40Ti__ACTION_PO_OARASHI_TORNADO_S__controljj");
 void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 a0, u32 a1) {
     f32 zero = 0.0f;
-    f32 dec = D_00349e10;
+    f32 dec = dk_vsync_func_frame_time;
     u32 self = a0;
     f32 v = *(f32*)(a0 + 12) - dec;
     *(f32*)(self + 12) = v;
@@ -507,12 +507,12 @@ namespace n002d6e60 {
 void Ti__MGOarashiPlayer__stop_tornado_attack(...) asm("Ti__MGOarashiPlayer__stop_tornado_attack");
 // 0x0018c458: definition moved into src/yasui/libys/npc.cpp
 
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 /*TARGET 002d6e60*/
 void ti_oarashi_timed_action_control(u32 a0, u32 a1) asm("_Z31ti_oarashi_timed_action_controljj");
 void ti_oarashi_timed_action_control(u32 a0, u32 a1) {
     f32 zero = 0.0f;
-    f32 dec = D_00349e10;
+    f32 dec = dk_vsync_func_frame_time;
     u32 self = a0;
     f32 v = *(f32*)(a0 + 12) - dec;
     *(f32*)(self + 12) = v;

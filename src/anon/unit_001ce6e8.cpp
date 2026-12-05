@@ -163,13 +163,13 @@ u32 func_00167f18(s32) asm("func_00167f18");
 void YS__LIGHTCYCLE__create_seq_sides(S1ce*, s32) asm("YS__LIGHTCYCLE__create_seq_sides");
 s32 YS__BTLOBJ__is_damage_motion(u8*) asm("YS__BTLOBJ__is_damage_motion");
 void YS__LIGHTCYCLE__check_turn(S1ce*, u8*, u32) asm("YS__LIGHTCYCLE__check_turn");
-extern u8* D_0034e948 asm("D_0034e948");
+extern u8* ys_player asm("ys_player");
 void wt_001ce930(S1ce*) asm("_Z20YS__LIGHTCYCLE__execjjjj");
 void wt_001ce930(S1ce* s) {
     s32 on = 2;
     s32 one = 1;
     u32 v = func_00167f18(0);
-    u8* t = D_0034e948;
+    u8* t = ys_player;
     if (s->b.r1) {
         s32 st = s->state;
         if (st < 2) {
@@ -379,13 +379,13 @@ ret52:
 namespace n001ced10 {
 void YS__PLAYER__ctor_b(void*, u32, u32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__SINGLETON_SE__SINGLETON_SE(void*) asm("YS__SINGLETON_SE__SINGLETON_SE");
-extern void* D_003521e0[] asm("D_003521e0");
+extern void* ys_trplayer_vtable[] asm("ys_trplayer_vtable");
 void YS__TRPLAYER__TRPLAYER_base(u8* p, u32 a, u32 b, u32 c) asm("YS__TRPLAYER__TRPLAYER_base");
 void YS__TRPLAYER__TRPLAYER_base(u8* p, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(p, a, 0, b, c);
     ((YsObj*)p)->field_b68 = 0;
     ((YsObj*)p)->turn_state = 0;
-    ((YsObj*)p)->vtable = D_003521e0;
+    ((YsObj*)p)->vtable = ys_trplayer_vtable;
     YS__SINGLETON_SE__SINGLETON_SE(((YsObj*)p)->singleton_se);
     ((YsObj*)p)->flags_58c |= 4;
 }
@@ -395,13 +395,13 @@ void YS__TRPLAYER__TRPLAYER_base(u8* p, u32 a, u32 b, u32 c) {
 namespace n001ced68 {
 void YS__PLAYER__ctor_b(void*, u32, u32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__SINGLETON_SE__SINGLETON_SE(void*) asm("YS__SINGLETON_SE__SINGLETON_SE");
-extern u8 D_003521e0[] asm("D_003521e0");
+extern u8 ys_trplayer_vtable[] asm("ys_trplayer_vtable");
 void YS__TRPLAYER__TRPLAYER(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__TRPLAYER__TRPLAYER");
 void YS__TRPLAYER__TRPLAYER(u8* p, u32 a1, u32 a2, u32 a3) {
     YS__PLAYER__ctor_b(p, a1, 0, a2, a3);
     ((YsObj*)p)->field_b68 = 0;
     ((YsObj*)p)->turn_state = 0;
-    ((YsObj*)p)->vtable = D_003521e0;
+    ((YsObj*)p)->vtable = ys_trplayer_vtable;
     YS__SINGLETON_SE__SINGLETON_SE(((YsObj*)p)->singleton_se);
     ((YsObj*)p)->flags_58c |= 4;
 }

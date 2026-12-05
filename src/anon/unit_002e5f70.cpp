@@ -771,7 +771,7 @@ namespace n002e73d8 {
 /*TARGET 002e73d8*/
 void timer_decrement(u32 a0) asm("_Z15timer_decrementj");
 void timer_decrement(u32 a0) {  // timer_decrement
-    f32 t = *(f32*)(a0 + 28) - D_00349e10;
+    f32 t = *(f32*)(a0 + 28) - dk_vsync_func_frame_time;
     *(f32*)(a0 + 28) = t;
     if (t <= 0.0f) {
         u32 v0 = kn__vrand(*(u32*)(a0 + 8));  // int_to_float_scaled

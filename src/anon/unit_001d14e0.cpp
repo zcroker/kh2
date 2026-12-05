@@ -679,17 +679,17 @@ namespace n001d1f38 {
 void YS__MISSION2D__init(void*, s32) asm("YS__MISSION2D__init");
 void func_001d19e8(void*, s32) asm("func_001d19e8");
 void func_001d16e8(void*, u32, u32) asm("func_001d16e8");
-extern u8 D_003525c8[] asm("D_003525c8");
-extern u8 D_003525e8[] asm("D_003525e8");
+extern u8 ys_mission2d_vtable[] asm("ys_mission2d_vtable");
+extern u8 ys_combocounter_vtable[] asm("ys_combocounter_vtable");
 void YS__COMBOCOUNTER__COMBOCOUNTER(u32* p) asm("YS__COMBOCOUNTER__COMBOCOUNTER");
 void YS__COMBOCOUNTER__COMBOCOUNTER(u32* p) {
     p[1] = 0;
-    p[0] = (u32)D_003525c8;
+    p[0] = (u32)ys_mission2d_vtable;
     p[2] = 0;
     p[3] = 0;
     YS__MISSION2D__init(p, -1);
     p[12] = 0;
-    p[0] = (u32)D_003525e8;
+    p[0] = (u32)ys_combocounter_vtable;
     func_001d19e8(p, -1);
     p[11] = 0;
     p[14] = 0;
@@ -699,8 +699,8 @@ void YS__COMBOCOUNTER__COMBOCOUNTER(u32* p) {
 
 // ---- 001d1fa8 from src/anon/batch_w39.cpp
 namespace n001d1fa8 {
-extern void* D_003525c8[] asm("D_003525c8");
-extern void* D_003525e8[] asm("D_003525e8");
+extern void* ys_mission2d_vtable[] asm("ys_mission2d_vtable");
+extern void* ys_combocounter_vtable[] asm("ys_combocounter_vtable");
 void func_00320400(u8*) asm("func_00320400");
 void YS__MISSION2D__init(u8*, int) asm("YS__MISSION2D__init");
 void func_001d19e8(u8*, int) asm("func_001d19e8");
@@ -709,12 +709,12 @@ void obj_ctor_3525c8(u8* p) asm("obj_ctor_3525c8");
 void obj_ctor_3525c8(u8* p) {
     Mission2D* m = (Mission2D*)p;
     m->field_4 = 0;
-    *(u32*)p = (u32)D_003525c8;
+    *(u32*)p = (u32)ys_mission2d_vtable;
     m->field_8 = 0;
     func_00320400(p + 12);
     YS__MISSION2D__init(p, -1);
     m->field_30 = 0;
-    *(u32*)p = (u32)D_003525e8;
+    *(u32*)p = (u32)ys_combocounter_vtable;
     func_001d19e8(p, -1);
     m->count = 0;
     m->field_38 = 0;
@@ -725,11 +725,11 @@ void obj_ctor_3525c8(u8* p) {
 // ---- 001d2020 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001d2020 {
 u32 func_001d2210(u32, u32, u32, u32) asm("_Z13func_001d2210jjjj");
-extern u8 D_003525e8 asm("D_003525e8");
+extern u8 ys_combocounter_vtable asm("ys_combocounter_vtable");
 u32 YS__COMBOCOUNTER__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YS__COMBOCOUNTER__dtor_basejjjj");
 u32 YS__COMBOCOUNTER__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_003525e8;
+    r15 = (u32)&ys_combocounter_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_001d2210)(u32, u32, u32, u32) = func_001d2210;
     r2 = fp_call4_001d2210(r4, r5, r6, r7);
@@ -740,11 +740,11 @@ u32 YS__COMBOCOUNTER__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001d2048 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001d2048 {
 u32 func_001d2210(u32, u32, u32, u32) asm("_Z13func_001d2210jjjj");
-extern u8 D_003525e8 asm("D_003525e8");
+extern u8 ys_combocounter_vtable asm("ys_combocounter_vtable");
 u32 YS__COMBOCOUNTER__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__COMBOCOUNTER__dtorjjjj");
 u32 YS__COMBOCOUNTER__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_003525e8;
+    r15 = (u32)&ys_combocounter_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_001d2210)(u32, u32, u32, u32) = func_001d2210;
     r2 = fp_call4_001d2210(r4, r5, r6, r7);
@@ -756,10 +756,10 @@ u32 YS__COMBOCOUNTER__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d2070 {
 void func_00106420(void*) asm("func_00106420");
 void func_001d2210(void*) asm("func_001d2210");
-extern u8 D_003525e8 asm("D_003525e8");
+extern u8 ys_combocounter_vtable asm("ys_combocounter_vtable");
 void YS__COMBOCOUNTER__dtor_delete(void** p) asm("YS__COMBOCOUNTER__dtor_delete");
 void YS__COMBOCOUNTER__dtor_delete(void** p) {
-    *p = &D_003525e8;
+    *p = &ys_combocounter_vtable;
     func_001d2210(p);
     func_00106420(p);
 }
@@ -860,13 +860,13 @@ u32 YS__COMBOCOUNTER__reset(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001d21c0 from src/anon/batch_w27.cpp
 namespace n001d21c0 {
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__COMBOCOUNTER__reset(void*) asm("YS__COMBOCOUNTER__reset");
 s32 YS__COMBOCOUNTER__tick_timer(u8* p) asm("YS__COMBOCOUNTER__tick_timer");
 s32 YS__COMBOCOUNTER__tick_timer(u8* p) {
     Mission2D* m = (Mission2D*)p;
     if (m->timer > 0.0f) {
-        f32 n = m->timer - D_00349e10;
+        f32 n = m->timer - dk_vsync_func_frame_time;
         m->timer = n;
         if (n <= 0.0f) { YS__COMBOCOUNTER__reset(p); return 0; }
     }
@@ -961,21 +961,21 @@ Vq func_001d2398(u32, u8* o) { KnLimitParam* p = ((KnLimitObj*)o)->field_12c; re
 
 // ---- 001d23d0 from src/anon/tiny.cpp
 namespace n001d23d0 {
-extern u32 D_01d5ba04 asm("D_01d5ba04");
+extern u32 sys_rcct asm("sys_rcct");
 void sys_table_set_rcct(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_rcctjjjj");
 void sys_table_set_rcct(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d5ba04 = (u32)a0;
+    sys_rcct = (u32)a0;
 }
 }  // namespace n001d23d0
 
 // ---- 001d23e0 from src/anon/batch_w16.cpp
 namespace n001d23e0 {
 u8 bsearch(u32, void*, u32, u32, void*) asm("bsearch");
-extern u32* D_01d5ba04 asm("D_01d5ba04");
+extern u32* sys_rcct asm("sys_rcct");
 extern u8 D_00321698 asm("D_00321698");
 u8 rcct_find(u32 a) asm("rcct_find");
 u8 rcct_find(u32 a) {
-    u32* p = D_01d5ba04;
+    u32* p = sys_rcct;
     return bsearch(a, p + 2, p[1], 12, &D_00321698);
 }
 }  // namespace n001d23e0
@@ -1070,7 +1070,7 @@ static inline f32 Normalize1d24(V1d24& v)
 }
 struct O1d24 { u8 pad[16]; V1d24 v16; V1d24 dir; };
 struct G1d24 { u8 pad[224]; f32 speed; };
-extern G1d24* D_00352130 asm("D_00352130");
+extern G1d24* ys_pref_player asm("ys_pref_player");
 double fptodp(f32) asm("fptodp");
 s32 dpcmp(double, double) asm("dpcmp");
 V1d24 YS__OBJ__get_dir(O1d24*) asm("YS__OBJ__get_dir");
@@ -1087,7 +1087,7 @@ void YS__LMPLAYER__swim(O1d24* o)
     }
     o->dir.y = 0.0f;
     Normalize1d24(o->dir);
-    o->dir *= D_00352130->speed;
+    o->dir *= ys_pref_player->speed;
     func_0016bd60_1d2418(o, 39);
     YS__MOTION__start_2((u8*)o + 320, 151, 8.0f, 0.0f);
     func_0017f5e0((u8*)o + 320, 0, 0, 0.0f, 0.0f);
@@ -1111,7 +1111,7 @@ static inline QW1d2 operator*(const QW1d2& a, f32 k) {
 }
 struct Cfg { u8 p[228]; f32 f228; f32 f232; u8 q[268 - 236]; f32 lo268, hi272, lo276; };
 struct Obj1d2 { u8 p0[12]; u8* f12; u8 pp[12]; f32 f28; QW1d2 v32; u8 p1[340 - 48]; s32 f340; u8 rest[2920 - 344]; f32 timer; };
-extern Cfg* D_00352130 asm("D_00352130");
+extern Cfg* ys_pref_player asm("ys_pref_player");
 void func_0016bd60(Obj1d2*, s32) asm("func_0016bd60");
 void YS__OBJ__set_wish_dir(Obj1d2*, QW1d2*) asm("YS__OBJ__set_wish_dir");
 void func_001d2578(void*, Obj1d2* o) asm("func_001d2578");
@@ -1121,7 +1121,7 @@ void func_001d2578(void*, Obj1d2* o) {
         u8* m = o->f12;
         (*(void (**)(u8*, Obj1d2*))(*(u8**)m + 24))(m, o);
     } else {
-        if (o->f28 > 0.0f) o->f28 = D_00352130->f228;
+        if (o->f28 > 0.0f) o->f28 = ys_pref_player->f228;
         QW1d2 v(o->v32);
         YS__OBJ__set_wish_dir(o, &v);
     }
@@ -1142,10 +1142,10 @@ static inline QW1d2 operator*(const QW1d2& a, f32 k) {
 }
 struct Cfg { u8 p[228]; f32 f228; f32 f232; u8 q[268 - 236]; f32 lo268, hi272, lo276; };
 struct Obj1d2 { u8 p0[12]; u8* f12; u8 pp[12]; f32 f28; QW1d2 v32; u8 p1[340 - 48]; s32 f340; u8 rest[2920 - 344]; f32 timer; };
-extern Cfg* D_00352130 asm("D_00352130");
+extern Cfg* ys_pref_player asm("ys_pref_player");
 QW1d2 kn__MotionPrototype0__calcLimitValue(Obj1d2*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 QW1d2 func_001d2608(void*, Obj1d2* o) asm("func_001d2608");
-QW1d2 func_001d2608(void*, Obj1d2* o) { f32 f = D_00352130->f232; return kn__MotionPrototype0__calcLimitValue(o, f, f); }
+QW1d2 func_001d2608(void*, Obj1d2* o) { f32 f = ys_pref_player->f232; return kn__MotionPrototype0__calcLimitValue(o, f, f); }
 }  // namespace g001d2608
 
 // ---- 001d2648 from src/anon/batch_w2.cpp
@@ -1208,7 +1208,7 @@ void func_001d2710(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // ---- 001d2750 from src/anon/batch_w82.cpp
 namespace n001d2750 {
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 union FU001d { f32 f; s32 i; };
 struct Q001d { u32 a; FU001d f; };
 struct S001d { s32 end; s32 cur; Q001d e[3]; u32 cur_a; f32 cur_f; f32 timer; };
@@ -1222,7 +1222,7 @@ void YS__INTERVAL_INFO__exec(S001d* a0)
     if (func_00197920(a0)) return;
     w = a0->cur_a;
     if (w) {
-        a0->timer -= D_00349e10;
+        a0->timer -= dk_vsync_func_frame_time;
         if (a0->timer <= 0.0f) w = 0;
         if (w) return;
     }

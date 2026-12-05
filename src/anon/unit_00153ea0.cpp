@@ -101,9 +101,9 @@ void func_0031a838(void*) asm("func_0031a838");
 void YI__IMAGE_FREEZE__IMAGE_FREEZE(void*) asm("YI__IMAGE_FREEZE__IMAGE_FREEZE");
 void YI__LAYOUT__LAYOUT(void*) asm("YI__LAYOUT__LAYOUT");
 void cachebufflayout_create_by_index(void*, u32, s32, u32, s32) asm("cachebufflayout_create_by_index");
-extern u8 D_00347f98[] asm("D_00347f98");
-extern u8 D_0035eb98[] asm("D_0035eb98");
-extern u8 D_0034a7a0[] asm("D_0034a7a0");
+extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
+extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
+extern u8 dk_cache_buff_layout_vtable[] asm("dk_cache_buff_layout_vtable");
 
 
 void* cam_sxfs(u32, u32) asm("_ZN2dk6Camera20singleCrossFadeStartEf");
@@ -114,12 +114,12 @@ namespace src1 {
 void* cam_sxfs(u32, u32) asm("_ZN2dk6Camera20singleCrossFadeStartEf");
 void* cam_sxfs(u32 a0, u32 a1) {
     u8* p = (u8*)menu_alloc_caller(164);
-    *(void**)p = D_00347f98;
+    *(void**)p = dk_obj2d_vtable;
     func_0031a838(p + 12);
-    *(void**)p = D_0035eb98;
+    *(void**)p = tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(p + 24);  // obj_ctor_36eac8
     YI__LAYOUT__LAYOUT(p + 48);  // obj_ctor_36eae8
-    *(void**)p = D_0034a7a0;
+    *(void**)p = dk_cache_buff_layout_vtable;
     cachebufflayout_create_by_index(p, a0, 4800, a1, 0);
     return p;
 }

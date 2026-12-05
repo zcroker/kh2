@@ -182,26 +182,26 @@ void worldmap__Libretto__start(u32 a) {
 
 // ---- 002be3a8 from src/anon/tiny_wrappers_imp.cpp
 namespace n002be3a8 {
-extern u8 D_003617fc asm("D_003617fc");
+extern u8 worldmap_libretto_current asm("worldmap_libretto_current");
 u32 worldmap__Libretto__exec(u32, u32, u32, u32) asm("_Z24worldmap__Libretto__execjjjj");
 u32 worldmap__Libretto__execThread(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30worldmap__Libretto__execThreadjjjj");
 u32 worldmap__Libretto__execThread(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r5 = r4;
-    r4 = *(u32*)((u32)&D_003617fc);
+    r4 = *(u32*)((u32)&worldmap_libretto_current);
     return worldmap__Libretto__exec(r4, r5, r6, r7);
 }
 }  // namespace n002be3a8
 
 // ---- 002be3c8 from src/anon/tiny_auto80_queue.cpp
 namespace n002be3c8 {
-extern u8 D_003617fc asm("D_003617fc");
+extern u8 worldmap_libretto_current asm("worldmap_libretto_current");
 u32 func_00105110(...) asm("func_00105110");
 u32 worldmap__Libretto__dtor(...) asm("worldmap__Libretto__dtor");
 void func_002be3c8(u32 a0) asm("_Z13func_002be3c8j");
 void func_002be3c8(u32 a0) {
     u32 r4 = a0, r15, r16;
-    r16 = *(u32*)((u32)&D_003617fc);
+    r16 = *(u32*)((u32)&worldmap_libretto_current);
     r4 = r16;
     if (r16 != 0u) {
     u32 (*fp_call4_002bdac8)(u32) = (u32(*)(u32))worldmap__Libretto__dtor;
@@ -215,13 +215,13 @@ void func_002be3c8(u32 a0) {
 
 // ---- 002be408 from src/anon/tiny_wrappers_imp.cpp
 namespace n002be408 {
-extern u8 D_003617fc asm("D_003617fc");
+extern u8 worldmap_libretto_current asm("worldmap_libretto_current");
 u32 worldmap__Libretto__parse(u32, u32, u32, u32) asm("_Z25worldmap__Libretto__parsejjjj");
 u32 func_002be408(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002be408jjjj");
 u32 func_002be408(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r5 = r4;
-    r4 = *(u32*)((u32)&D_003617fc);
+    r4 = *(u32*)((u32)&worldmap_libretto_current);
     return worldmap__Libretto__parse(r4, r5, r6, r7);
 }
 }  // namespace n002be408
@@ -234,22 +234,22 @@ struct W1521Col { u8 r, g, b, a; W1521Col(s32 a0, s32 a1, s32 a2, s32 a3) : r(a0
 struct W1521Holder { s32 a, b; u8 sub[4]; };
 void menu__Widget__updateAll(void*) asm("menu__Widget__updateAll");
 void menu__Widget__drawAll(void*, W1521Pos, W1521Col) asm("menu__Widget__drawAll");
-extern W1521Holder* D_003617fc asm("D_003617fc");
+extern W1521Holder* worldmap_libretto_current asm("worldmap_libretto_current");
 void worldmap__Libretto__widgetTask(void* a0) asm("worldmap__Libretto__widgetTask");
 void worldmap__Libretto__widgetTask(void* a0) {
-    if (D_003617fc == 0) {
+    if (worldmap_libretto_current == 0) {
         TASK__kill(a0);
         return;
     }
-    menu__Widget__updateAll(D_003617fc->sub);
-    menu__Widget__drawAll(D_003617fc->sub, W1521Pos(0, 0), W1521Col(128, 128, 128, 128));
+    menu__Widget__updateAll(worldmap_libretto_current->sub);
+    menu__Widget__drawAll(worldmap_libretto_current->sub, W1521Pos(0, 0), W1521Col(128, 128, 128, 128));
 }
 }  // namespace n002be428
 
 // ---- 002be4a0 from src/worldmap/libretto.cpp
 namespace worldmap {
-extern u32 D_003617fc asm("D_003617fc");
-bool Libretto::isExec() { return D_003617fc != 0; }
+extern u32 worldmap_libretto_current asm("worldmap_libretto_current");
+bool Libretto::isExec() { return worldmap_libretto_current != 0; }
 }  // namespace worldmap
 
 extern "C" const char D_00374fe8[] = "libretto/%s/wm%d.bar";
@@ -306,7 +306,7 @@ void worldmap__Libretto__playVoice(u8* p, u32 x) {
 namespace worldmap {
 u32 Libretto::isExistObj() {
     s32 i = 0;
-    u32* p = (u32*)(D_003617fc + 44);
+    u32* p = (u32*)(worldmap_libretto_current + 44);
     while (true) {
         if (*p != 0) {
             return 1;
@@ -323,11 +323,11 @@ u32 Libretto::isExistObj() {
 
 // ---- 002be5f8 from src/anon/tiny_auto80_queue.cpp
 namespace n002be5f8 {
-extern u32 D_003617fc asm("D_003617fc");
+extern u32 worldmap_libretto_current asm("worldmap_libretto_current");
 u32 func_002be5b8() asm("_Z13func_002be5b8v");
 u32 func_002be5f8() asm("_Z13func_002be5f8v");
 u32 func_002be5f8() {
-    u32 t6 = D_003617fc;
+    u32 t6 = worldmap_libretto_current;
     u32 v0 = 0;
     if (t6 != 0) {
         v0 = ((u32(*)(u32))func_002be5b8)(t6);
@@ -348,11 +348,11 @@ void func_002fd188(void (*)()) asm("func_002fd188");
 void D_002be6e8() asm("D_002be6e8");
 extern s8 D_01e2bc20 asm("D_01e2bc20");
 extern W1790V4 D_01e2bc30 asm("D_01e2bc30");
-extern s32 D_0034e948 asm("D_0034e948");
+extern s32 ys_player asm("ys_player");
 void worldmap__Libretto__gotoHb(void) asm("worldmap__Libretto__gotoHb");
 void worldmap__Libretto__gotoHb(void) {
     s32 v = YS__OBJ__SearchByEntry(931);
-    s32 o = D_0034e948;
+    s32 o = ys_player;
     YS__OBJ__attach(o, v, 0x4002, 0);
 
     if (!D_01e2bc20) {
@@ -375,7 +375,7 @@ void func_002be6e8(void) {
 
 // ---- 002be6f0 from src/anon/tiny_auto80_fptr0.cpp
 namespace n002be6f0 {
-extern u8 D_00361800 asm("D_00361800");
+extern u8 dk_wm_common_world_map asm("dk_wm_common_world_map");
 u32 func_002ba390() asm("_Z13func_002ba390v");
 u32 YS__LANDING__Init() asm("_Z17YS__LANDING__Initv");
 u32 func_002c23f0() asm("_Z13func_002c23f0v");
@@ -383,7 +383,7 @@ u32 func_002be6f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002be6f0jjjj");
 u32 func_002be6f0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
     r14 = (u32)((s32)0u + (1));
-    *(u8*)((u32)&D_00361800) = (u8)r14;
+    *(u8*)((u32)&dk_wm_common_world_map) = (u8)r14;
     u32 (*fp_call0_002ba390)() = func_002ba390;
     r2 = fp_call0_002ba390();
     u32 (*fp_call0_002f1808)() = YS__LANDING__Init;
@@ -394,7 +394,7 @@ u32 func_002be6f0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 002be720 from src/anon/tiny_auto80_fptr0.cpp
 namespace n002be720 {
-extern u8 D_00361800 asm("D_00361800");
+extern u8 dk_wm_common_world_map asm("dk_wm_common_world_map");
 u32 func_002c2458() asm("_Z13func_002c2458v");
 u32 func_002f1850() asm("_Z13func_002f1850v");
 u32 dk__WM_COMMON__exit(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__WM_COMMON__exitjjjj");
@@ -404,16 +404,16 @@ u32 dk__WM_COMMON__exit(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call0_002f1850();
     u32 (*fp_call0_002c2458)() = func_002c2458;
     r2 = fp_call0_002c2458();
-    *(u8*)((u32)&D_00361800) = (u8)0u;
+    *(u8*)((u32)&dk_wm_common_world_map) = (u8)0u;
     return r2;
 }
 }  // namespace n002be720
 
 // ---- 002be750 from src/anon/batch_w1666.cpp
 namespace n002be750 {
-extern s8 D_00361800 asm("D_00361800");
+extern s8 dk_wm_common_world_map asm("dk_wm_common_world_map");
 u32 dk__WM_COMMON__isWorldMap(void) asm("dk__WM_COMMON__isWorldMap");
-u32 dk__WM_COMMON__isWorldMap(void) { return D_00361800 != 0; }
+u32 dk__WM_COMMON__isWorldMap(void) { return dk_wm_common_world_map != 0; }
 }  // namespace n002be750
 
 // ---- 002be760 from src/anon/tiny.cpp
@@ -624,7 +624,7 @@ u32 worldmap__Manager__read(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 namespace n002bea88 {
 extern u8 D_00361898 asm("D_00361898");
 struct W230Z { char p[0x4c]; f32 f; };
-extern W230Z* D_00352130 asm("D_00352130");
+extern W230Z* ys_pref_player asm("ys_pref_player");
 void func_002be6f0(void) asm("func_002be6f0");
 void YS__DARKNESS__Init(void) asm("YS__DARKNESS__Init");
 void* func_002c6218(void) asm("func_002c6218");
@@ -645,7 +645,7 @@ void worldmap__Manager__initialize(void) {
   worldmap__CameraManager__initialize(func_002c6218());
   worldmap__RootWindow__RootWindow(func_001050d8(160));
   YS__STATUS__SetLockOnRatio(k);
-  YS__STATUS__SetLockOutRange(D_00352130->f * k + 500.0f);
+  YS__STATUS__SetLockOutRange(ys_pref_player->f * k + 500.0f);
   worldmap__Course__applyStateAll();
   dk__WM_TOTAL_INFO__start();
   worldmap__Event__create(0);

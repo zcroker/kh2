@@ -34,8 +34,8 @@ struct VecE {
 } __attribute__((aligned(16)));
 struct PairE { VecE a; VecE b; };
 struct ObjE { void* vt; u8 pad[44]; VecE p48; VecE p64; u8 pad2[4]; u8 m84[8]; f32 f5c; f32 f60; };
-extern u8 D_00361da8[] asm("D_00361da8");
-extern u8 D_00361e60[] asm("D_00361e60");
+extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
+extern u8 worldmap_close_up_camera_vtable[] asm("worldmap_close_up_camera_vtable");
 extern ObjE* D_00361e50 asm("D_00361e50");
 extern f32 D_01e2be10 asm("D_01e2be10");
 extern f32 D_01e2be14 asm("D_01e2be14");
@@ -60,11 +60,11 @@ void func_002cac58(ObjE* self, s32* a1, VecE* a2, f32 f) {
     VecE d;
     VecE v;
     *(u32*)self->m84 = 0;
-    self->vt = D_00361da8;
+    self->vt = worldmap_camera_vtable;
     *(u32*)&self->f5c = 0;
     worldmap__Camera__initialize(self);
     *(u32*)&pr.a.w = 0;
-    self->vt = D_00361e60;
+    self->vt = worldmap_close_up_camera_vtable;
     D_00361e50 = self;
     YS__TARGET__make_camera_collision(a1, &pr);
     d.x = z0;
@@ -110,8 +110,8 @@ struct VecE {
 } __attribute__((aligned(16)));
 struct PairE { VecE a; VecE b; };
 struct ObjE { void* vt; u8 pad[44]; VecE p48; VecE p64; u8 pad2[4]; u8 m84[8]; f32 f5c; f32 f60; };
-extern u8 D_00361da8[] asm("D_00361da8");
-extern u8 D_00361e60[] asm("D_00361e60");
+extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
+extern u8 worldmap_close_up_camera_vtable[] asm("worldmap_close_up_camera_vtable");
 extern ObjE* D_00361e50 asm("D_00361e50");
 extern f32 D_01e2be10 asm("D_01e2be10");
 extern f32 D_01e2be14 asm("D_01e2be14");
@@ -135,12 +135,12 @@ void worldmap__CloseUpCamera__CloseUpCamera(ObjE* self, s32* a1, VecE* a2, f32 f
     f32 z0 = 0.0f;
     VecE d;
     VecE v;
-    self->vt = D_00361da8;
+    self->vt = worldmap_camera_vtable;
     func_0031cc28(self->m84);
     *(u32*)&self->f5c = 0;
     worldmap__Camera__initialize(self);
     *(u32*)&pr.a.w = 0;
-    self->vt = D_00361e60;
+    self->vt = worldmap_close_up_camera_vtable;
     D_00361e50 = self;
     YS__TARGET__make_camera_collision(a1, &pr);
     d.x = z0;
@@ -178,16 +178,16 @@ void func_002cb070(u8* p) {
 // ---- 002cb090 / 002cb0a8: D2 / D1 dtors (never written before; the D0 at 0x2cb0c0 without the free)
 namespace n002cb090 {
 extern u8 D_00360000 asm("D_00360000");
-extern u8 D_00361da8 asm("D_00361da8");
+extern u8 worldmap_camera_vtable asm("worldmap_camera_vtable");
 void func_002cb090(u32 a0) asm("func_002cb090");
 void func_002cb090(u32 a0) {
     *(u32*)((u32)((u32)&D_00360000) + 7760u) = (u32)(0x00000000u);
-    *(u32*)((u32)(a0) + 0u) = (u32)((u32)&D_00361da8);
+    *(u32*)((u32)(a0) + 0u) = (u32)((u32)&worldmap_camera_vtable);
 }
 void func_002cb0a8(u32 a0) asm("func_002cb0a8");
 void func_002cb0a8(u32 a0) {
     *(u32*)((u32)((u32)&D_00360000) + 7760u) = (u32)(0x00000000u);
-    *(u32*)((u32)(a0) + 0u) = (u32)((u32)&D_00361da8);
+    *(u32*)((u32)(a0) + 0u) = (u32)((u32)&worldmap_camera_vtable);
 }
 }  // namespace n002cb090
 
@@ -195,13 +195,13 @@ void func_002cb0a8(u32 a0) {
 namespace n002cb0c0 {
 u32 func_00105110(u32, u32, u32, u32) asm("func_00105110");
 extern u8 D_00360000 asm("D_00360000");
-extern u8 D_00361da8 asm("D_00361da8");
+extern u8 worldmap_camera_vtable asm("worldmap_camera_vtable");
 
 
 u32 worldmap__CloseUpCamera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) asm("worldmap__CloseUpCamera__dtor_delete");
 u32 worldmap__CloseUpCamera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)((u32)&D_00360000) + 7760u) = (u32)(0x00000000u);
-    *(u32*)((u32)(a0) + 0u) = (u32)((u32)&D_00361da8);
+    *(u32*)((u32)(a0) + 0u) = (u32)((u32)&worldmap_camera_vtable);
     return func_00105110(a0, a1, a2, a3);
 }
 }  // namespace n002cb0c0

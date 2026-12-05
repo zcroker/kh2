@@ -360,7 +360,7 @@ void Camera::setNoKick() {
 namespace n001617e8 {
 void func_0014e098(s32) asm("func_0014e098");
 void TASK__kill(void*) asm("TASK__kill");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 void Camera_onceCover(void*) asm("_ZN2dk6Camera9onceCoverEP4TASK");
 /*TARGET 001617e8*/
 // 0x001514b0: definition moved into src/anon/unit_0014ecb8.cpp
@@ -658,7 +658,7 @@ namespace g00161c88 {
 extern u32 D_0034c774 asm("D_0034c774");
 extern u32 D_0034c778 asm("D_0034c778");
 extern u8 D_0034c771 asm("D_0034c771");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void task_kill_group5(void) asm("task_kill_group5");
 void dk__Camera__createSingleCameraTask(void) asm("dk__Camera__createSingleCameraTask");
 void TASK__kill(void*) asm("TASK__kill");
@@ -681,7 +681,7 @@ void f(Fade* o) {
     s32 b = (s32)((o->len - t) * o->k);
     screen_blend_b_set_alpha(a);
     screen_blend_a_set_alpha(b);
-    f32 n = o->t - D_00349e10;
+    f32 n = o->t - dk_vsync_func_frame_time;
     o->t = n;
     if (n <= 0.0f) D_0034c771 = 0;
 }
@@ -691,14 +691,14 @@ void f(Fade* o) {
 namespace g00161d48 {
 extern u32 D_0034c774 asm("D_0034c774");
 extern u8 D_0034c770 asm("D_0034c770");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void TASK__kill(void*) asm("TASK__kill");
 void screen_blend_b_set_alpha(s32) asm("screen_blend_b_set_alpha");
 void screen_blend_a_set_alpha(s32) asm("screen_blend_a_set_alpha");
 struct Fade { u32 pad; f32 t; f32 len; f32 k; };
 void f(Fade* o) asm("func_00161d48");
 void f(Fade* o) {
-    f32 t = o->t - D_00349e10;
+    f32 t = o->t - dk_vsync_func_frame_time;
     o->t = t;
     s32 a = (s32)(t * o->k);
     s32 b = (s32)((o->len - t) * o->k);

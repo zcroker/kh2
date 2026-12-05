@@ -7,9 +7,9 @@ typedef struct { R4 r[6]; Vq q[28]; u8 pad[10]; u8 idx; } Trail;
 typedef struct { u8 pad[12]; s32 frame; u8 pad2[141]; u8 off; } PObj;
 typedef struct { u8 pad[12]; s32* ofs; } PWork;
 typedef struct { u8 pad[168]; u64 flags; } PCam;
-extern s32 D_01d9ea9c;
-extern PCam* D_01d9e6e0;
-extern u8* D_01d9e6e8;
+extern s32 ppp_stop;
+extern PCam* ppp_part_mng;
+extern u8* ppp_cur_pobj;
 extern f32 D_01d9e6f0[4][4];
 void sceVu0ApplyMatrix(Vq* out, f32 (*m)[4], Vq* in);
 void sceVu0CopyVector(Vq* d, Vq* s);
@@ -22,18 +22,18 @@ void pppKeShpTail3X(u8* obj, PPrm* prm, PWork* wk)
     Trail* t;
     s32 i;
     u32 idx;
-    if (D_01d9ea9c != 0) return;
-    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (ppp_stop != 0) return;
+    if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
     t = (Trail*)(obj + *wk->ofs + 160);
     if (*(s32*)(obj + 12) == 0 && obj[157] == 0) {
-        if (prm->local) { sceVu0ApplyMatrix(&tmp, D_01d9e6f0, (Vq*)(D_01d9e6e8 + 64)); tmp.w = 1.0f; }
-        else { sceVu0CopyVector(&tmp, (Vq*)(D_01d9e6e8 + 64)); tmp.w = 1.0f; }
+        if (prm->local) { sceVu0ApplyMatrix(&tmp, D_01d9e6f0, (Vq*)(ppp_cur_pobj + 64)); tmp.w = 1.0f; }
+        else { sceVu0CopyVector(&tmp, (Vq*)(ppp_cur_pobj + 64)); tmp.w = 1.0f; }
         { Vq* p = t->q; for (i = 28; i > 0; i--) { sceVu0CopyVector(p, &tmp); p++; } }
     }
     if (t->idx == 0) t->idx = 28;
     t->idx--;
-    if (prm->local) { sceVu0ApplyMatrix(&t->q[t->idx], D_01d9e6f0, (Vq*)(D_01d9e6e8 + 64)); t->q[t->idx].w = 1.0f; }
-    else sceVu0CopyVector(&t->q[t->idx], (Vq*)(D_01d9e6e8 + 64));
+    if (prm->local) { sceVu0ApplyMatrix(&t->q[t->idx], D_01d9e6f0, (Vq*)(ppp_cur_pobj + 64)); t->q[t->idx].w = 1.0f; }
+    else sceVu0CopyVector(&t->q[t->idx], (Vq*)(ppp_cur_pobj + 64));
     t->r[2].x += t->r[3].x; t->r[0].x += t->r[2].x;
     t->r[2].y += t->r[3].y; t->r[0].y += t->r[2].y;
     t->r[2].z += t->r[3].z; t->r[0].z += t->r[2].z;

@@ -53,7 +53,7 @@ void YS__PRIORITYTARGET__search(W1825Slot* s, u32 val, void* obj) {
 // ---- 0x1cd7a8
 namespace n001cd7a8 {
 typedef struct { s32 lvl; s32 id; } W1572_Cand;
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 rand_state asm("rand_state");
 s32 YS__OBJ__is_exist(s32) __asm__("_Z17YS__OBJ__is_existjjjj");
 u64 __udivdi3(u64, u64) asm("__udivdi3");
 static inline u8 W1572_Invalid(s32 id) {
@@ -81,8 +81,8 @@ s32 YS__PRIORITYTARGET__set(W1572_Cand* arg) {
     if (n > 0) {
         u32 r;
         u64 d;
-        r = D_003638d0 * 0x10dcd;
-        D_003638d0 = r;
+        r = rand_state * 0x10dcd;
+        rand_state = r;
         d = __udivdi3((u64)(u32)(n - 1) + 0x100000000ULL, (u64)(u32)n);
         return c[(s32)__udivdi3((u64)r, d)].id;
     }
@@ -447,8 +447,8 @@ extern "C" const char D_0036e2e0[8] = "sstm";
 
 // ---- 0x1ce1a0
 namespace n001ce1a0 {
-extern u32 D_00352134 asm("D_00352134");
-extern u32 D_00352130 asm("D_00352130");
+extern u32 ys_pref_table asm("ys_pref_table");
+extern u32 ys_pref_player asm("ys_pref_player");
 extern u32 D_01d5b9d0 asm("D_01d5b9d0");
 extern u32 D_01d5b9d4 asm("D_01d5b9d4");
 extern u32 D_01d5b9d8 asm("D_01d5b9d8");
@@ -462,19 +462,19 @@ u32 YS__PREF__Get(u32, const char*) asm("YS__PREF__Get");
 u32 offset_table_get_or_default(u32, u32, u32) asm("offset_table_get_or_default");
 void YS__PREF__Init(u32 a) asm("YS__PREF__Init");
 void YS__PREF__Init(u32 a) {
-    D_00352134 = a;
+    ys_pref_table = a;
     D_01d5b9d0 = YS__PREF__Get(2, D_0036e2c0);
     D_01d5b9d4 = YS__PREF__Get(2, D_0036e2c8);
     D_01d5b9d8 = YS__PREF__Get(2, D_0036e2d0);
     D_01d5b9dc = YS__PREF__Get(2, D_0036e2d8);
-    D_00352130 = offset_table_get_or_default(YS__PREF__Get(2, D_0036e2e0), 0, 0);
+    ys_pref_player = offset_table_get_or_default(YS__PREF__Get(2, D_0036e2e0), 0, 0);
 }
 }  // namespace n001ce1a0
 
 // ---- 0x1ce248
 namespace n001ce248 {
 struct W2365_Res { u32 f0; u32 f4; u32 data; };
-extern u32 D_00352134 asm("D_00352134");
+extern u32 ys_pref_table asm("ys_pref_table");
 W2365_Res* bar_find_named(u32, s32, s32, s32) asm("bar_find_named");
 static inline __attribute__((always_inline)) W2365_Res* W2365_Find(u32 h, s32 kind, s32 tag)
 {
@@ -482,7 +482,7 @@ static inline __attribute__((always_inline)) W2365_Res* W2365_Find(u32 h, s32 ki
 }
 u32 YS__PREF__Get(s32 kind, const s8* p) asm("YS__PREF__Get");
 u32 YS__PREF__Get(s32 kind, const s8* p) {
-    return W2365_Find(D_00352134, kind, p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24))->data;
+    return W2365_Find(ys_pref_table, kind, p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24))->data;
 }
 }  // namespace n001ce248
 

@@ -60,7 +60,7 @@ struct Vec4 {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 f32 func_0017ce10(f32) asm("func_0017ce10");
 Vec4 func_0017d0e8(f32) asm("func_0017d0e8");
@@ -68,7 +68,7 @@ Vec4 func_0017d0e8(f32) asm("func_0017d0e8");
 Vec4 func_002ea360(f32 lim, f32* cur, f32* tgt) asm("func_002ea360");
 Vec4 func_002ea360(f32 lim, f32* cur, f32* tgt) {
     Vec4 r;
-    f32 m = lim * D_00349e10;
+    f32 m = lim * dk_vsync_func_frame_time;
     f32 d = func_002f8ad0(tgt[0], tgt[2]);
     f32 c = func_002f8ad0(cur[0], cur[2]);
     d = d - c;
@@ -144,9 +144,9 @@ struct COLL : CB {
     COLL() { coll_ctor(this); }
 };
 struct PARAM { u8 pad[24]; f32 f24; u8 pad2[4]; f32 f32_; };
-extern PARAM* D_00352130 asm("D_00352130");
-extern f32 D_00349e10 asm("D_00349e10");
-extern f32 D_00349e18 asm("D_00349e18");
+extern PARAM* ys_pref_player asm("ys_pref_player");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+extern f32 dk_vsync_inv_func_frame_time asm("dk_vsync_inv_func_frame_time");
 extern f32 D_00363400 asm("D_00363400");
 extern f32 D_00363404 asm("D_00363404");
 struct OBJ {
@@ -173,16 +173,16 @@ V func_002ea450(void*, OBJ* o) {
     V* vel = &o->vel;
     t = *vel;
     t.y = 0.0f;
-    f32 m = t.normalize() * D_00352130->f24;
+    f32 m = t.normalize() * ys_pref_player->f24;
     m = (1.0f < m) ? m : 1.0f;
     o->vel.x = t.x * m;
     o->vel.z = t.z * m;
-    if (o->vel.y < 0.0f) o->vel.y = o->vel.y * D_00352130->f32_;
+    if (o->vel.y < 0.0f) o->vel.y = o->vel.y * ys_pref_player->f32_;
     f32 y = o->vel.y + D_00363404;
     if (!(y < o->f288)) y = o->f288;
     o->vel.y = y;
     V r;
-    r = *vel * D_00349e10;
+    r = *vel * dk_vsync_func_frame_time;
     CB* src = &o->coll;
     (CB&)c = *src;
     c.f128 = 0;
@@ -191,7 +191,7 @@ V func_002ea450(void*, OBJ* o) {
     *(u64*)c.w112 |= 1;
     t = c.v[0] + c.v[1];
     coll_update(&c);
-    t = (c.v[3] - t) * D_00349e18;
+    t = (c.v[3] - t) * dk_vsync_inv_func_frame_time;
     t.y = 0.0f;
     f32 len = t.normalize();
     t.w = len;
@@ -221,7 +221,7 @@ V func_002ea450(void*, OBJ* o) {
             }
         }
     }
-    t = *vel * D_00349e10;
+    t = *vel * dk_vsync_func_frame_time;
     return r;
 }
 }

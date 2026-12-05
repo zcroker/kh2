@@ -26,11 +26,11 @@ typedef struct {
     u64 tag[2];
     u32 data[1];
 } Pkt;
-extern Cam* D_01d9e6e8;
-extern TexMgr* D_01d9e6e4;
+extern Cam* ppp_cur_pobj;
+extern TexMgr* ppp_data_header;
 extern u128 D_01da8be0;
-extern Mq D_01d9e840;
-extern Mq D_01d9e8c0;
+extern Mq ppp_view_matrix;
+extern Mq ppp_proj_matrix;
 extern s32 D_00359780;
 extern u8* D_00359788[];
 float sqrtf(float);
@@ -85,12 +85,12 @@ void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
     if (s->persp) {
         Vq a, b;
         Mq m;
-        func_002f3d08(&m, &D_01d9e840, &D_01d9e6e8->view);
+        func_002f3d08(&m, &ppp_view_matrix, &ppp_cur_pobj->view);
         func_002f3cd8(&a, &m, &q[0]);
         func_002f3f88(&b, &a);
         b.x += s->ofs;
-        func_002f3cd8(&a, &D_01d9e8c0, &a);
-        func_002f3cd8(&b, &D_01d9e8c0, &b);
+        func_002f3cd8(&a, &ppp_proj_matrix, &a);
+        func_002f3cd8(&b, &ppp_proj_matrix, &b);
         if (a.w > 0.0f && b.w > 0.0f) {
             a.w = 1.0f / a.w;
             vec3_scale_by_f12(&a, &a, a.w);
@@ -104,8 +104,8 @@ void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
         func_002f3cd8(&a, &m, &q[1]);
         func_002f3f88(&b, &a);
         b.x += s->ofs;
-        func_002f3cd8(&a, &D_01d9e8c0, &a);
-        func_002f3cd8(&b, &D_01d9e8c0, &b);
+        func_002f3cd8(&a, &ppp_proj_matrix, &a);
+        func_002f3cd8(&b, &ppp_proj_matrix, &b);
         if (a.w > 0.0f && b.w > 0.0f) {
             a.w = 1.0f / a.w;
             vec3_scale_by_f12(&a, &a, a.w);
@@ -120,14 +120,14 @@ void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
     } else {
         Vq a, b;
         Mq m;
-        func_002f3d08(&m, &D_01d9e840, &D_01d9e6e8->view);
+        func_002f3d08(&m, &ppp_view_matrix, &ppp_cur_pobj->view);
         a.x = a.y = a.z = 0.0f;
         a.w = 1.0f;
         func_002f3cd8(&a, &m, &a);
         func_002f3f88(&b, &a);
         b.x += s->ofs;
-        func_002f3cd8(&a, &D_01d9e8c0, &a);
-        func_002f3cd8(&b, &D_01d9e8c0, &b);
+        func_002f3cd8(&a, &ppp_proj_matrix, &a);
+        func_002f3cd8(&b, &ppp_proj_matrix, &b);
         if (a.w > 0.0f && b.w > 0.0f) {
             a.w = 1.0f / a.w;
             vec3_scale_by_f12(&a, &a, a.w);
@@ -139,8 +139,8 @@ void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
             l0 = l1 = 0.0f;
         }
     }
-    func_002f3cd8(&c[2], &D_01d9e6e8->proj, &q[0]);
-    func_002f3cd8(&c[4], &D_01d9e6e8->proj, &q[1]);
+    func_002f3cd8(&c[2], &ppp_cur_pobj->proj, &q[0]);
+    func_002f3cd8(&c[4], &ppp_cur_pobj->proj, &q[1]);
     if (c[2].w <= 0.0f && c[4].w <= 0.0f) return;
     if (c[2].w > 0.0f) {
         iw[0] = c[2].w = 1.0f / c[2].w;
@@ -190,7 +190,7 @@ void pppRyjDrawDrawKekoto(u8* base, Spr* s, SprSrc* src)
         if (col[1][i] < 0) col[1][i] = 0;
         else if (col[1][i] > 255) col[1][i] = 255;
     }
-    { TexEnt* te = &D_01d9e6e4->ents[s->tex]; h = te->hdr; }
+    { TexEnt* te = &ppp_data_header->ents[s->tex]; h = te->hdr; }
     ts = (TexSub*)((u8*)h + h->sub);
     slot = D_00359780;
     pk = (Pkt*)D_00359788[slot++];

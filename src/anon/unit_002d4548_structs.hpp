@@ -126,7 +126,7 @@ U2D4548_CHECK(MGOAnyObj, entry, 0x8);
 U2D4548_CHECK(MGOAnyObj, field_588, 0x588);
 U2D4548_CHECK(MGOAnyObj, field_af0, 0xaf0);
 
-// Ti::MGOarashi (the minigame manager, D_00361f60). Only the fields used in unit_002d2498.cpp.
+// Ti::MGOarashi (the minigame manager, ti_mini_game_current). Only the fields used in unit_002d2498.cpp.
 struct MGOArashi {
     u8 pad_0x0[0x58];
     u8 field_58;            // 0x058 (clamp to view when set)

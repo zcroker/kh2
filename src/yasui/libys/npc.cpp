@@ -456,7 +456,7 @@ static inline f32 w1646_vdot(const W1646Vec* a, const W1646Vec* b) {
         : "=f"(d) : "r"(a), "r"(b) : "$8", "memory");
     return d;
 }
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 func_001c0cd8(W1646Npc*) asm("func_001c0cd8");
 void npc_rtn_action_tick_timer(W1646Act*) asm("npc_rtn_action_tick_timer");
 s32 npc_collides_with_player(W1646Npc*, s32) asm("npc_collides_with_player");
@@ -471,7 +471,7 @@ void YS__NPC__check_run_action(W1646Npc* o) {
     if (func_001c0cd8(o)) return;
     npc_rtn_action_tick_timer(&o->act);
     f32 t = o->timer;
-    if (t > 0.0f) o->timer = t - D_00349e10;
+    if (t > 0.0f) o->timer = t - dk_vsync_func_frame_time;
     s32 type = o->act.type;
     if (type != 4) {
         if (o->prev.type != 4 || (t = o->timer) <= 0.0f) {
@@ -727,14 +727,14 @@ struct S18b { u8 pad[12]; u32 f12; u8 pad2[16]; S18b() { f12 = 0; } };
 u32 YS__OBJ__search_collision(u32, u32, s32) asm("YS__OBJ__search_collision");
 void YS__COLLISION__set(S18b*, u32, u32) asm("YS__COLLISION__set");
 s32 state_dispatch_0_1_3(S18b*, S18b*) asm("state_dispatch_0_1_3");
-extern u32 D_0034e948 asm("D_0034e948");
+extern u32 ys_player asm("ys_player");
 s32 npc_collides_with_player(u32 a, u32 b) asm("npc_collides_with_player");
 s32 npc_collides_with_player(u32 a, u32 b) {
     u32 v = YS__OBJ__search_collision(a, b, -1);
     if (!v) return 0;
     S18b t1;
     YS__COLLISION__set(&t1, a, v);
-    u32 s = D_0034e948;
+    u32 s = ys_player;
     S18b t2;
     if (s) {
         u32 w = YS__OBJ__search_collision(s, 1, -1);
@@ -932,7 +932,7 @@ void YS__OBJ__get_dir(QW18c*, Obj18c*) asm("YS__OBJ__get_dir");
 QW18c* YS__OBJ__get_pos(Obj18c*) asm("YS__OBJ__get_pos");
 s32 npc_rtn_action_is_active(s32*) asm("npc_rtn_action_is_active");
 s32 ctarget_0019ba60_18c(Obj18c*) asm("_Z17YS__OBJ__is_existjjjj");
-extern Obj18c* D_0034e948 asm("D_0034e948");
+extern Obj18c* ys_player asm("ys_player");
 QW18c YS__NPC__get_rtn_action_dir(Obj18c* o) asm("YS__NPC__get_rtn_action_dir");
 QW18c YS__NPC__get_rtn_action_dir(Obj18c* o) {
     QW18c dir;
@@ -960,7 +960,7 @@ QW18c YS__NPC__get_rtn_action_dir(Obj18c* o) {
                 Normalize18c(&dir);
                 break;
             case 2: {
-                Obj18c* t = D_0034e948;
+                Obj18c* t = ys_player;
                 if (t) {
                     QW18c tp(*YS__OBJ__get_pos(t));
                     tp.y = 0.0f;
@@ -1070,12 +1070,12 @@ s32 YS__NPC__RTN_ACTION__param_type_to_motion_id(u32 a) {
 
 // ---- 0018c570 from src/anon/tiny_auto80_queue.cpp
 namespace n0018c570 {
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void npc_rtn_action_tick_timer(u32 a0) asm("_Z25npc_rtn_action_tick_timerj");
 void npc_rtn_action_tick_timer(u32 a0) {
     f32 f1 = ((YsNpcRtnAction*)a0)->field_50;
     if (0.0f < f1) {
-        f32 f0 = *(f32*)((u32)&D_00349e10 + (s32)(0));
+        f32 f0 = *(f32*)((u32)&dk_vsync_func_frame_time + (s32)(0));
         f0 = (f32)(f1 - f0);
         ((YsNpcRtnAction*)a0)->field_50 = f0;
     }

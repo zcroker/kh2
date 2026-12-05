@@ -103,10 +103,10 @@ u32 func_001058d8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001058e8: getSaveRam
 namespace n001058e8 {
-extern u32 D_0032bb30 asm("D_0032bb30");
+extern u32 save_data asm("save_data");
 u32 func_001058e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001058e8jjjj");
 u32 func_001058e8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return (u32)&D_0032bb30;
+    return (u32)&save_data;
 }
 }  // namespace n001058e8
 
@@ -146,5 +146,5 @@ struct SaveBlock {
         d(b + 21920);
     }
 };
-SaveBlock s_saveram asm("D_0032bb30");
+SaveBlock s_saveram asm("save_data");
 }  // namespace n001058f8

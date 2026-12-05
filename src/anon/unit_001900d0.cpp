@@ -465,13 +465,13 @@ void YS__TARGET__search_btlnpc(void*, void*, f32) asm("YS__TARGET__search_btlnpc
 void YS__TARGET__search_auto_lockon(void*, void*, f32) asm("YS__TARGET__search_auto_lockon");
 void w920_set_obj(void*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 f32 w920_lockon(void*) asm("_ZN2YS6STATUS14GetLockOnRatioEv");
-extern void* D_0034e948 asm("D_0034e948");
+extern void* ys_player asm("ys_player");
 void YS__TARGET__search_by_kind(u8* self, u32 kind, u8* obj, u32 a3) asm("_Z26YS__TARGET__search_by_kindjjjj");
 void YS__TARGET__search_by_kind(u8* self, u32 kind, u8* obj, u32 a3) {
     switch (kind) {
     case 0: YS__TARGET__SetBeforePlayer(self, obj); break;
     case 1: YS__TARGET__search_revenge(self, obj); break;
-    case 2: w920_set_obj(self, D_0034e948, 0); break;
+    case 2: w920_set_obj(self, ys_player, 0); break;
     case 3: YS__TARGET__search_btlnpc(self, obj, 0.0f); break;
     case 4: YS__TARGET__search_lockon(self, obj); break;
     case 5: YS__TARGET__search_btlnpc(self, obj, 10000.0f); break;
@@ -492,12 +492,12 @@ namespace n00190a28 {
 void* YS__PRIORITYTARGET__set(void*) asm("YS__PRIORITYTARGET__set");
 void target_set_obj(void*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 extern u8 D_01c60d10[] asm("D_01c60d10");
-extern void* D_0034e948 asm("D_0034e948");
+extern void* ys_player asm("ys_player");
 void YS__TARGET__SetBeforePlayer(void* t, u8* o) asm("YS__TARGET__SetBeforePlayer");
 void YS__TARGET__SetBeforePlayer(void* t, u8* o) {
     void* v = 0;
     if (!(*(u32*)(o + 264) & 0x800)) v = YS__PRIORITYTARGET__set(D_01c60d10);
-    if (!v) v = D_0034e948;
+    if (!v) v = ys_player;
     target_set_obj(t, v, 0);
 }
 }  // namespace n00190a28
@@ -512,7 +512,7 @@ s32 get_byte74(W1786Ob*) asm("get_byte74");
 s32 W1786_ctarget(W1786Ob2*) asm("_Z17YS__OBJ__is_existjjjj");
 void W1786_set_obj(W1786Tg*, void*, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 extern u8 D_01c60d10 asm("D_01c60d10");
-extern W1786Ob2* D_0034e948 asm("D_0034e948");
+extern W1786Ob2* ys_player asm("ys_player");
 void YS__TARGET__search_revenge(W1786Tg* t, W1786Ob* o) asm("YS__TARGET__search_revenge");
 void YS__TARGET__search_revenge(W1786Tg* t, W1786Ob* o) {
     W1786Ob2* r = 0;
@@ -524,7 +524,7 @@ void YS__TARGET__search_revenge(W1786Tg* t, W1786Ob* o) {
         if (get_byte74(o) != 1 && o->faec && W1786_ctarget(o->faec) && !(o->faec->f7f8 & 4))
             r = o->faec;
         else
-            r = D_0034e948;
+            r = ys_player;
     }
     W1786_set_obj(t, r, 0);
 }
@@ -552,7 +552,7 @@ struct W1967Obj { W1967ObjVt* vt; };
 struct W1967Act { u8 pad[0x588]; u32 flags; };
 struct W1967Part { u8 id; u8 pad; u16 flags; };
 struct W1967Cfg { u8 pad[0x4c]; f32 range; };
-extern W1967Cfg* D_00352130 asm("D_00352130");
+extern W1967Cfg* ys_pref_player asm("ys_pref_player");
 f32 w1967_GetLockOnRatio(s32*) asm("_ZN2YS6STATUS14GetLockOnRatioEv");
 void w1967_ctarget_0016bda8(W1967V*, W1967Obj*) asm("_Z23YS__OBJ__get_target_posjjjj");
 void func_00190128(s32*) asm("func_00190128");
@@ -566,7 +566,7 @@ void YS__TARGET__search_lockon(s32* self, W1967Obj* obj) {
     W1967Act* a = 0;
     f32 best = 0.0f;
     f32 r = w1967_GetLockOnRatio(self);
-    f32 range = D_00352130->range * r;
+    f32 range = ys_pref_player->range * r;
     W1967V p0 = obj->vt->getPos(obj);
     W1967V p1;
     w1967_ctarget_0016bda8(&p1, obj);
@@ -629,7 +629,7 @@ struct W1655Prm { u8 p0[0x60]; f32 low; f32 high; u8 p68[4]; f32 yscale; f32 dir
 struct W1655ObjVt { void* f[39]; W1655QW (*getPos)(W1655Obj*); };
 struct W1655Obj { W1655ObjVt* vt; u8 p4[0x130 - 4]; W1655Prm* prm; u8 p134[0x588 - 0x134]; u32 flags; };
 struct W1655Sys { u8 p0[0x4c]; f32 lockRange; };
-extern W1655Sys* D_00352130 asm("D_00352130");
+extern W1655Sys* ys_pref_player asm("ys_pref_player");
 f32 W1655_GetLockOnRatio() asm("_ZN2YS6STATUS14GetLockOnRatioEv");
 W1655Obj* W1655_ctarget(W1655Obj*) asm("_Z13YS__OBJ__Eachjjjj");
 W1655Elem* W1655_each_collision(W1655Obj*, s32, W1655Elem*) asm("_ZN2YS3OBJ14each_collisionEiPKNS_14COLLISION_ELEME");
@@ -642,7 +642,7 @@ struct W1655Best { W1655Tgt t; f32 v; };
 W1655Tgt YS__TARGET__change(W1655Tgt* cur, W1655Obj* self, f32 scale) asm("YS__TARGET__change");
 W1655Tgt YS__TARGET__change(W1655Tgt* cur, W1655Obj* self, f32 scale) {
     f32 ratio = W1655_GetLockOnRatio();
-    f32 range = D_00352130->lockRange * ratio;
+    f32 range = ys_pref_player->lockRange * ratio;
     W1655QW pos = self->vt->getPos(self);
     W1655QW d;
     W1655QW tp = YS__TARGET__get_pos(cur);
@@ -900,7 +900,7 @@ struct W1655Prm { u8 p0[0x60]; f32 low; f32 high; u8 p68[4]; f32 yscale; f32 dir
 struct W1655ObjVt { void* f[39]; W1655QW (*getPos)(W1655Obj*); };
 struct W1655Obj { W1655ObjVt* vt; u8 p4[0x130 - 4]; W1655Prm* prm; u8 p134[0x588 - 0x134]; u32 flags; };
 struct W1655Sys { u8 p0[0x4c]; f32 lockRange; };
-extern W1655Sys* D_00352130 asm("D_00352130");
+extern W1655Sys* ys_pref_player asm("ys_pref_player");
 f32 W1655_GetLockOnRatio() asm("_ZN2YS6STATUS14GetLockOnRatioEv");
 W1655Obj* W1655_ctarget(W1655Obj*) asm("_Z13YS__OBJ__Eachjjjj");
 W1655Elem* W1655_each_collision(W1655Obj*, s32, W1655Elem*) asm("_ZN2YS3OBJ14each_collisionEiPKNS_14COLLISION_ELEME");
@@ -912,7 +912,7 @@ struct W1655Best { W1655Tgt t; f32 v; };
 W1655Tgt YS__TARGET__change_dir(W1655Tgt* cur, W1655Obj* self, const W1655QW* dir) asm("YS__TARGET__change_dir");
 W1655Tgt YS__TARGET__change_dir(W1655Tgt* cur, W1655Obj* self, const W1655QW* dir) {
     f32 ratio = W1655_GetLockOnRatio();
-    f32 range = D_00352130->lockRange * ratio;
+    f32 range = ys_pref_player->lockRange * ratio;
     W1655QW tp = YS__TARGET__get_pos(cur);
     W1655QW pos = self->vt->getPos(self);
     W1655Best b;

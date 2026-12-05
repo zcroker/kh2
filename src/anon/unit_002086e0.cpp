@@ -18,8 +18,8 @@ namespace n002086e0 {
 
 struct O208 { u8 pad[16]; u8* items; u8* b; u8* c; s32 n; u16 f32; };
 struct A208 { u8 pad[30]; u16 max; u16 delay; };
-extern u32 D_01d9ea9c asm("D_01d9ea9c");
-extern u8* D_01d9e6e0 asm("D_01d9e6e0");
+extern u32 ppp_stop asm("ppp_stop");
+extern u8* ppp_part_mng asm("ppp_part_mng");
 void megabirth_model_calc(O208*, A208*, u8*, u32, u8*) asm("megabirth_model_calc");
 void megabirth_model_birth(O208*, A208*, u32, u8*, u8*, u8*) asm("megabirth_model_birth");
 /*TARGET 002086e0*/
@@ -32,8 +32,8 @@ void megabirth_model_update(O208* o, A208* a, u32 arg) {
     u8* b = o->b;
     u8* c = o->c;
     s32 n = o->n;
-    if (D_01d9ea9c) return;
-    if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
+    if (ppp_stop) return;
+    if (*(u64*)(ppp_part_mng + 168) & 0xff0000ff00ULL) return;
     o->f32++;
     for (s32 i = 0; i < n; i++) {
         if (*(u16*)(it + 64)) {
@@ -54,7 +54,7 @@ void megabirth_model_update(O208* o, A208* a, u32 arg) {
 namespace n00208828 {
 struct EmH { f32 v[4]; u8* parts; u8* p20; u8* p24; s32 count; };
 struct CtxG { u8 pad0[12]; s32* off; };
-extern u8* D_01d9e6e4 asm("D_01d9e6e4");
+extern u8* ppp_data_header asm("ppp_data_header");
 u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void memset(u8*, s32, s32) asm("_Z6memsetjjjj");
 void sceVu0Normalize(EmH*, EmH*) asm("sceVu0Normalize");
@@ -66,14 +66,14 @@ void func_00208828(u8* base, u8* d, CtxG* c) {
     u8* w = base + c->off[1] + 160;
     if (e->parts == 0) {
         e->count = *(u16*)(d + 28);
-        if ((e->parts = pppAlloc(D_01d9e6e4, e->count * 176)) != 0)
+        if ((e->parts = pppAlloc(ppp_data_header, e->count * 176)) != 0)
             memset(e->parts, 0, e->count * 176);
         if (d[262]) {
-            if ((e->p20 = pppAlloc(D_01d9e6e4, e->count << 6)) != 0)
+            if ((e->p20 = pppAlloc(ppp_data_header, e->count << 6)) != 0)
                 memset(e->p20, 0, e->count << 6);
         }
         if (d[257]) {
-            if ((e->p24 = pppAlloc(D_01d9e6e4, e->count << 5)) != 0)
+            if ((e->p24 = pppAlloc(ppp_data_header, e->count << 5)) != 0)
                 memset(e->p24, 0, e->count << 5);
         }
         e->v[0] = *(f32*)(d + 208);
@@ -104,8 +104,8 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 // 0x001e2298: definition moved into src/anon/unit_001e0cb8.cpp
 
 // --------------------
-extern u8 D_01d9e840[] asm("D_01d9e840");
-extern u8* D_01d9e6e8 asm("D_01d9e6e8");
+extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
+extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 void func_002f4000_x8625(void*, u8*, u8*) asm("sceVu0UnitMatrix");
 void func_002f3d08_x8626(void*, u8*, u8*) asm("sceVu0MulMatrix");
 /*TARGET 00208978*/
@@ -116,10 +116,10 @@ void megabirth_model_reset_matrix(void* a, u8* b, u8* c) {
     switch (b[38]) {
     case 0: case 2: case 4: case 6: case 8:
     default:
-        if (n == 0) func_002f3d08_x8626(a, D_01d9e840, D_01d9e6e8 + 16);
+        if (n == 0) func_002f3d08_x8626(a, ppp_view_matrix, ppp_cur_pobj + 16);
         break;
     case 1: case 3: case 5: case 7: case 9:
-        func_002f3d08_x8626(a, D_01d9e840, D_01d9e6e8 + 16);
+        func_002f3d08_x8626(a, ppp_view_matrix, ppp_cur_pobj + 16);
         break;
     }
 }

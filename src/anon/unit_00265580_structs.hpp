@@ -9,7 +9,7 @@
 
 #define U265580_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
-// Tz::CmStat work block behind the D_0035f0e4 pointer.
+// Tz::CmStat work block behind the cm_stat_work pointer.
 struct TzCmStatWork {
     YsSheet* sheet[6];      // 0x000 ([0] = Sora, [1..5] = drive forms)
     u32 mask;               // 0x018 (one bit per list entry, 10 per page)

@@ -44,7 +44,7 @@ extern s32 D_0032ba64;
 extern s32 D_003a6a50;
 struct St32 { u8 pad[28]; s32 f28; };
 extern St32 D_0032b968;
-extern St32 D_0032ba48;
+extern St32 gumi_battle_mode;
 extern u8 D_0032b9e8[];
 #define IsMode156(m) ((m) == 1 || (m) == 5 || (m) == 6)
 static inline bool Is984Two() { return D_0032b984 == 2; }
@@ -124,13 +124,13 @@ void dk__OctDrawFile__drawTree(Tree14* t, s32 idx, void* arg);  // 0x00146498: d
 struct NoTail14 { ~NoTail14() {} };
 struct SObj14 { void** vt; u8 pad[268]; };
 extern "C" {
-extern SObj14 D_003493a0;
-extern SObj14 D_003494b0;
+extern SObj14 dk_fade_all;
+extern SObj14 dk_fade_3d;
 extern SObj14 D_003495c0;
 extern SObj14 D_003496d0;
 extern SObj14 D_003497e0;
 extern SObj14 D_003498f0;
-extern SObj14 D_00349a00;
+extern SObj14 dk_fade_wide_mask_before;
 extern void* D_00349b40[];
 void dk__Fade__Fade(SObj14*);
 void set_vtbl_3486a8(SObj14*);  // set_vtbl_3486a8
@@ -143,10 +143,10 @@ extern "C" {
 extern u8 D_00349e20;
 extern u32 D_00349e1c;
 extern u32 D_00349e08;
-extern f32 D_00349e10;
-extern f32 D_00349e0c;
-extern f32 D_00349e14;
-extern f32 D_00349e18;
+extern f32 dk_vsync_func_frame_time;
+extern f32 dk_vsync_game_speed;
+extern f32 dk_vsync_frame_time;
+extern f32 dk_vsync_inv_func_frame_time;
 void worker_signal_all(void);
 void u_tail0_0014d060(void) asm("_Z16u_tail0_0014d060v");
 }
@@ -190,7 +190,7 @@ struct Obj17 {
 };
 typedef void (*MotorFn17)(Motor17*, Obj17*, f32);
 extern "C" {
-extern Info17* D_00352130;
+extern Info17* ys_pref_player;
 s32 YS__ACTION_JUMP__CanHold(void*, Obj17*);
 s32 YS__ACTION_HANG__Check(Obj17*);
 s32 YS__ACTION_JUMP__is_change_fall_motion(void*, Obj17*);  // can_run_when_268_bit0
@@ -240,8 +240,8 @@ struct Info24 { u8 kind; u8 pad[3]; s32 count; };
 struct Sel24 { u8 pad[14664]; s8 cur; };
 struct Sub24 { u8 pad[8]; s8 cur; };
 extern "C" {
-extern void* D_0035ed20;
-extern u8* D_0035ed40;
+extern void* heco_top_sel;
+extern u8* heco_sel_info;
 extern u8 D_00371ca8[];
 extern u8 D_00371cb0[];
 extern u8 D_00371cb8[];
@@ -257,8 +257,8 @@ bool Tz__HECO__MoveMaker(u8 down);  // 0x00247870: definition moved into src/ano
 }
 
 extern "C" {
-extern void* D_0035ee58;
-extern void* D_0035ee5c;
+extern void* cana_top_sel;
+extern void* cana_sel;
 s32 func_00287cd0(void);
 s32 select_update_input(void*);
 s32 cana_main_parts_exist(void);
@@ -285,7 +285,7 @@ void Tz__CANA__ControlSel(void);  // 0x00251780: definition moved into src/anon/
 }
 
 extern "C" {
-extern void* D_0035f024;
+extern void* camp_menu_confirm_sel;
 extern u8 D_0035f0f0;
 s32 select_update_input(void*);
 s32 func_00287cd0(void);
@@ -317,16 +317,16 @@ typedef void* (*AllocFn27)(Heap27*, s32, void*);
 struct Sys27 { u8 pad[20]; Heap27* heap; };
 struct Item27 { void* vt; u8 pad[8]; s32 f12; u8 pad2[8]; u8 sub[384]; };
 extern "C" {
-extern u8 D_00347f98[];
-extern u8 D_0035eb98[];
-extern u8 D_00347e60[];
-extern union { u8* p; s16 h; } D_0035f210;
-extern Item27* D_0035f204;
+extern u8 dk_obj2d_vtable[];
+extern u8 tz_layout_vtable[];
+extern u8 dk_sprite_vtable[];
+extern union { u8* p; s16 h; } jiminy_layout;
+extern Item27* jiminy_parent;
 extern void* D_0035f148;
 extern void* D_0035f14c;
 extern u8 D_00373d78[];
 extern u8 D_00373d80[];
-extern Sys27* D_00347f80;
+extern Sys27* dk_obj2d_heap;
 Pt27* global_ptr_by_flag2(void);  // global_ptr_by_flag2
 void* menu_alloc_caller(s32);
 void func_0031a838(void*);

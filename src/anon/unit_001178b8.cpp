@@ -221,7 +221,7 @@ struct Obj {
     f32 f1576; f32 f1580; s32 f1584; u8 p1588[12]; V4 a; V4 b; u8 p1632[16]; s32 f1648; f32 f1652; u8 p1656[72];
     u8 sub1728[200]; s32 f1928;
 };
-extern u8 D_003476f0[] asm("D_003476f0");
+extern u8 kn_stitch_vtable[] asm("kn_stitch_vtable");
 extern u8 D_00347588[] asm("D_00347588");
 void kn__FriendPersonality__FriendPersonality_base(Obj*) asm("kn__FriendPersonality__FriendPersonality_base");
 void func_0031a060(void*) asm("func_0031a060");
@@ -235,7 +235,7 @@ void kn__Stitch__Stitch_2(Obj* o) asm("kn__Stitch__Stitch_2");
 void kn__Stitch__Stitch_2(Obj* o)
 {
     kn__FriendPersonality__FriendPersonality_base(o);
-    o->vt = D_003476f0;
+    o->vt = kn_stitch_vtable;
     func_0031a060(o->sub32);
     o->f12 = 7;
     o->f16 = D_00347588;
@@ -268,13 +268,13 @@ void* kn__FriendPersonality__getSpecialParam(void*, s32) asm("kn__FriendPersonal
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
 void entry64_clear_fields(void*, s32) asm("entry64_clear_fields");
 // entry64_clear_fields
-extern u8 D_003476f0[] asm("D_003476f0");
+extern u8 kn_stitch_vtable[] asm("kn_stitch_vtable");
 extern u8 D_00347588 asm("D_00347588");
 /*TARGET 00117c28*/
 void kn__Stitch__Stitch(u8* p) asm("kn__Stitch__Stitch");
 void kn__Stitch__Stitch(u8* p) {
     kn__FriendPersonality__FriendPersonality_base(p);
-    *(u32*)p = (u32)D_003476f0;
+    *(u32*)p = (u32)kn_stitch_vtable;
     func_0031a060(p + 32);
     *(s32*)(p + 12) = 7;
     *(void**)(p + 16) = &D_00347588;
@@ -303,7 +303,7 @@ struct Arr24 { E64 e[24]; };
 // 001051b8: moved to src/common/area.cpp
 
 // Destructor: release the 24 slot objects, then the member array and base.
-extern void* D_003476f0[] asm("D_003476f0");
+extern void* kn_stitch_vtable[] asm("kn_stitch_vtable");
 void func_001dc920(void*) asm("func_001dc920");
 void entry64_clear_fields(void*, s32) asm("entry64_clear_fields");
 // entry64_clear_fields
@@ -313,7 +313,7 @@ void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_ba
 void kn__Stitch__dtor_base(u8* p) asm("kn__Stitch__dtor_base");
 void kn__Stitch__dtor_base(u8* p) {
     NoTail nt;
-    *(void**)p = D_003476f0;
+    *(void**)p = kn_stitch_vtable;
     s32 i = 0;
     void** e = (void**)(p + 40);
     do {
@@ -351,7 +351,7 @@ void entry64_clear_fields(void*, s32) asm("entry64_clear_fields");
 // entry64_clear_fields
 void func_0018f028(void*) asm("func_0018f028");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
-extern u8 D_003476f0[] asm("D_003476f0");
+extern u8 kn_stitch_vtable[] asm("kn_stitch_vtable");
 /*TARGET 00117dd8*/
 // destructor body: release the 24 slots, then the base part
 void kn__Stitch__dtor(Obj117* o) asm("kn__Stitch__dtor");
@@ -359,7 +359,7 @@ void kn__Stitch__dtor(Obj117* o) asm("kn__Stitch__dtor");
 void kn__Stitch__dtor(Obj117* o) {
     NoTail g;
     s32 i;
-    o->vtbl = D_003476f0;
+    o->vtbl = kn_stitch_vtable;
     for (i = 0; i < 24; i++) {
         if (o->slots.s[i].p) func_001dc920(o->slots.s[i].p);
         entry64_clear_fields(o, i);  // entry64_clear_fields
@@ -374,7 +374,7 @@ void kn__Stitch__dtor(Obj117* o) {
 namespace n00117e98 {
 void entry64_clear_fields(void*, s32) asm("entry64_clear_fields");
 // entry64_clear_fields
-extern u8 D_003476f0[] asm("D_003476f0");
+extern u8 kn_stitch_vtable[] asm("kn_stitch_vtable");
 // 0x002b3df8: definition moved into src/anon/unit_002b3ac8.cpp
 
 // ---- 0x117e98: deleting destructor ----
@@ -387,7 +387,7 @@ void func_00105110(void*) asm("func_00105110");
 /*TARGET 00117e98*/
 void kn__Stitch__dtor_2(u8* p) asm("kn__Stitch__dtor_2");
 void kn__Stitch__dtor_2(u8* p) {
-    *(u32*)p = (u32)D_003476f0;
+    *(u32*)p = (u32)kn_stitch_vtable;
     s32 i = 0;
     do {
         void* o = ((Obj117*)p)->e[i].h;
@@ -456,7 +456,7 @@ struct Who117f60 {
     V117f60 to;
     V117f60 dir;
 };
-extern f32 D_00349e18 asm("D_00349e18");
+extern f32 dk_vsync_inv_func_frame_time asm("dk_vsync_inv_func_frame_time");
 void func_00190878(Tgt117f60*, s32, s32) asm("_ZN2YS6TARGET7set_objEPNS_3OBJEi");
 s32 func_001b58a8(void) asm("_ZN2YS5LIMIT6IsExecEv");
 s32 kn_friend_choose_action(Model117f60*) asm("kn_friend_choose_action");
@@ -528,7 +528,7 @@ s32 func_00118108(Who117f60* w, s32 a1, Tgt117f60* t, s32* score, u8 check)
         func_0017f540((u8*)w->model + 320, 161, 4.0f, 0.0f);
     }
     w->dir = w->to - w->from;
-    f32 sp = w->dir.normalize() * D_00349e18;
+    f32 sp = w->dir.normalize() * dk_vsync_inv_func_frame_time;
     w->dir.w = sp;
     if (w->maxSpeed < sp) w->dir.w = w->maxSpeed;
     kn__Stitch__updateYawFromDir(w);

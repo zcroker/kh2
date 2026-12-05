@@ -158,7 +158,7 @@ struct W1831Body {
 // Soft-float double helpers (game copies). Declared const so gcc treats them like its own libcalls.
 u64 fptodp(f32)  asm("fptodp")__attribute__((const));
 s32 dpcmp(u64, u64)  asm("dpcmp")__attribute__((const));
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__OBJ__set_wish_dir(W1831Body*, W1831QC) asm("YS__OBJ__set_wish_dir");
 W1831QC YS__OBJ__get_dir(W1831Body*) asm("YS__OBJ__get_dir");
 /*TARGET 002ecef8*/
@@ -172,7 +172,7 @@ W1831QC Ts__ACTION_LIMIT_PETERPAN__calc_movement(void* self, W1831Body* o) {
     a *= o->f114;
     a.y = o->v10.y * o->v10.w * (1.0f - o->ff0) + o->v20.y * o->ff0;
     o->v20 = a;
-    return a * D_00349e10;
+    return a * dk_vsync_func_frame_time;
 }
 }  // namespace n002ecef8
 
@@ -536,7 +536,7 @@ struct W1811V {
 /* 002ed630: homing mover (target at 0x64, turn rate 0x60, speed 0x5c). */
 struct W1811Tgt { s32 a, b, c, d, e; };
 struct W1811Homer { W1811V pos; u8 p10[0x20]; W1811V dir; W1811V vel; u8 p50[0xc]; f32 spd; f32 turn; W1811Tgt tgt; s32 flags; };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 W1811V YS__TARGET__get_pos(W1811Tgt*) asm("YS__TARGET__get_pos");
 W1811V ys_math_rotation_between(W1811V*, W1811V*, f32) asm("ys_math_rotation_between");
 /*TARGET 002ed630*/
@@ -550,7 +550,7 @@ void Ts__TRINITY_SHOT_EFFECT__exec_move(W1811Homer* o) {
         o->dir = YS__TARGET__get_pos(&o->tgt) - o->pos;
         o->vel = ys_math_rotation_between(&o->vel, &o->dir, o->turn);
     }
-    o->pos += o->vel * o->spd * D_00349e10;
+    o->pos += o->vel * o->spd * dk_vsync_func_frame_time;
 }
 }  // namespace n002ed630
 
@@ -562,12 +562,12 @@ namespace n002ed720 {
 void trinity_shot_effect_tick_timer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30trinity_shot_effect_tick_timerjjjj");
 // 0x002e0870: definition moved into src/anon/unit_002de3c8.cpp
 
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void trinity_shot_effect_tick_timer(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     f32 f0 = 0.0f, f1 = 0.0f;
     f0 = ((Effect2ed508*)r4)->field_58;
-    f1 = D_00349e10;
+    f1 = dk_vsync_func_frame_time;
     f0 = f0 - f1;
     ((Effect2ed508*)r4)->field_58 = f0;
 }
@@ -686,7 +686,7 @@ u32 Ts__SUMMON_ENEMY__Get(u32, u32, u32, u32) asm("_Z21Ts__SUMMON_ENEMY__Getjjjj
 // 002cec88: moved to src/taito/minigame_base.cpp (linked unit)
 
 extern u32 D_003637b0[8] asm("D_003637b0");
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 rand_state asm("rand_state");
 u8 YS__OBJENTRY__GetCacheBuffStatus(u32, u32) asm("YS__OBJENTRY__GetCacheBuffStatus");
 u8* func_0016e920(u32) asm("func_0016e920");
 s32 func_00182690(f32) asm("func_00182690");
@@ -709,8 +709,8 @@ u32 Ts__SUMMON_ENEMY__Get(u32 a, u32, u32, u32) {
         }
     }
     if (n > 0) {
-        D_003638d0 *= 0x10dcd;
-        u32 r = D_003638d0;
+        rand_state *= 0x10dcd;
+        u32 r = rand_state;
         return cand[(s32)__udivdi3(r, __udivdi3((u64)(u32)(n - 1) + 0x100000000ULL, (u32)n))];
     }
     return func_0016a020(a);
@@ -775,14 +775,14 @@ void timer_countdown_signal151(u32 a, u32 b, u32 c, u32 d) asm("_Z25timer_countd
 
 // --- 002eda40
 // Count the timer down by one; fire event 151 when it runs out.
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__SIGNAL__Call(u32, u32) asm("YS__SIGNAL__Call");
 /*TARGET 002eda40*/
 void timer_countdown_signal151(u32 a, u32 b, u32 c, u32 d) asm("_Z25timer_countdown_signal151jjjj");
 void timer_countdown_signal151(u32 a, u32 b, u32 c, u32 d) {
     f32* p = (f32*)a;
     if (0.0f < *p) {
-        *p = *p - D_00349e10;
+        *p = *p - dk_vsync_func_frame_time;
         if (*p <= 0.0f) YS__SIGNAL__Call(151, 0);
     }
 }
@@ -969,7 +969,7 @@ struct Vec82 {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 f32 Ts__ACTION_LIB__HeightFromFloor(u32) asm("Ts__ACTION_LIB__HeightFromFloor");
 f32 fabsf(f32) asm("fabsf");
 // fabsf
@@ -997,7 +997,7 @@ Vec82* action_adjust_height_to_floor(Vec82* a0, u32 a1, Vec82* a2, f32 f12, f32 
     double dx;
     *a0 = *a2;
     dx = fptodp(fabsf(diff));  // float_to_double
-    step = f13 * D_00349e10;
+    step = f13 * dk_vsync_func_frame_time;
     if (dpcmp(dpadd(fptodp(step), 10.0), dx) < 0) {  // double_compare
         if (dpcmp(fptodp(diff), 0.0) < 0) a0->y -= step;
         else a0->y += step;
@@ -1181,7 +1181,7 @@ typedef void (*VFn)(u8*);
 // 0x002d4aa0: definition moved into src/anon/unit_002d4548.cpp
 struct HT { u8* head; u8* tail; };
 extern HT D_01e2c080 asm("D_01e2c080");
-extern u8 D_00363808[] asm("D_00363808");
+extern u8 menu_window_vtable[] asm("menu_window_vtable");
 extern u32 D_003637f8 asm("D_003637f8");
 void menu__Widget__ctor(u8*) asm("menu__Widget__ctor");
 // obj_ctor_3637e0
@@ -1194,7 +1194,7 @@ void menu__Window__Window(u8* p) asm("menu__Window__Window");
 void menu__Window__Window(u8* p)
 {
     menu__Widget__ctor(p);  // obj_ctor_3637e0
-    *(u32*)p = (u32)D_00363808;
+    *(u32*)p = (u32)menu_window_vtable;
     if (!D_003637f8) {
         u8* o = menu__Mode__get();  // get_data_1e2c088
         (**(VFn**)o)(o);
@@ -1217,7 +1217,7 @@ typedef void (*VFn)(u8*);
 // 0x002d4aa0: definition moved into src/anon/unit_002d4548.cpp
 struct HT { u8* head; u8* tail; };
 extern HT D_01e2c080 asm("D_01e2c080");
-extern u8 D_00363808[] asm("D_00363808");
+extern u8 menu_window_vtable[] asm("menu_window_vtable");
 extern u32 D_003637f8 asm("D_003637f8");
 void menu__Widget__ctor(u8*) asm("menu__Widget__ctor");
 // obj_ctor_3637e0
@@ -1230,7 +1230,7 @@ void gap_002ee2d0(u8* p) asm("gap_002ee2d0");
 void gap_002ee2d0(u8* p)
 {
     menu__Widget__ctor(p);  // obj_ctor_3637e0
-    *(u32*)p = (u32)D_00363808;
+    *(u32*)p = (u32)menu_window_vtable;
     if (!D_003637f8) {
         u8* o = menu__Mode__get();  // get_data_1e2c088
         (**(VFn**)o)(o);
@@ -1252,7 +1252,7 @@ namespace n002ee380 {
 typedef struct W1767Node { void* vt; u8 pad[0x1c]; struct W1767Node* next; } W1767Node;
 typedef struct W1767List { W1767Node* head; W1767Node* tail; } W1767List;
 extern W1767List D_01e2c080 asm("D_01e2c080");
-extern u8 D_00363808[] asm("D_00363808");
+extern u8 menu_window_vtable[] asm("menu_window_vtable");
 extern u8 D_003637e0[] asm("D_003637e0");
 /*TARGET 002ee380*/
 // 0x001c3b20: definition moved into src/anon/unit_001c2b58.cpp
@@ -1263,7 +1263,7 @@ void menu__Window__dtor(W1767Node* n) asm("menu__Window__dtor");
 void menu__Window__dtor(W1767Node* n) {
     W1767Node* prev;
     W1767Node* c;
-    n->vt = D_00363808;
+    n->vt = menu_window_vtable;
     c = D_01e2c080.head;
     if (n == c) {
         D_01e2c080.head = n->next;
@@ -1283,12 +1283,12 @@ void menu__Window__dtor(W1767Node* n) {
 namespace n002ee400 {
 // destructor twin of 0x2ee448 without the base destructor call
 extern u8 D_01e2c080[] asm("D_01e2c080");
-extern u8 D_00363808[] asm("D_00363808");
+extern u8 menu_window_vtable[] asm("menu_window_vtable");
 extern u8 D_003637e0[] asm("D_003637e0");
 void list_unlink_off32(void*, void*) asm("list_unlink_off32");
 void gap_002ee400(void** p) asm("gap_002ee400");
 void gap_002ee400(void** p) {
-    *(u32*)p = (u32)D_00363808;
+    *(u32*)p = (u32)menu_window_vtable;
     list_unlink_off32(D_01e2c080, p);
     *p = D_003637e0;
 }
@@ -1297,7 +1297,7 @@ void gap_002ee400(void** p) {
 // 002ee448 (was src/anon/batch_w54.cpp)
 namespace n002ee448 {
 extern u8 D_01e2c080[] asm("D_01e2c080");
-extern u8 D_00363808[] asm("D_00363808");
+extern u8 menu_window_vtable[] asm("menu_window_vtable");
 extern u8 D_003637e0[] asm("D_003637e0");
 void list_unlink_off32(void*, void*) asm("list_unlink_off32");
 void func_00106420(void*) asm("func_00106420");
@@ -1306,7 +1306,7 @@ void func_00106420(void*) asm("func_00106420");
 void menu__Window__dtor_delete(void** p) asm("menu__Window__dtor_delete");
 // destructor: unregister from the list at D_01e2c080, then the base destructor
 void menu__Window__dtor_delete(void** p) {
-    *(u32*)p = (u32)D_00363808;
+    *(u32*)p = (u32)menu_window_vtable;
     list_unlink_off32(D_01e2c080, p);
     *p = D_003637e0;
     func_00106420(p);

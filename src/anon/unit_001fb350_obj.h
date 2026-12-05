@@ -39,7 +39,7 @@ struct PppIn {
 PPP1FB_CHECK(PppIn, rgba, 0x8);
 PPP1FB_CHECK(PppIn, field_c, 0xc);
 
-// Global ppp state at D_01d9e6e0.
+// Global ppp state at ppp_part_mng.
 struct PppState {
     u8 pad_0x0[0x30];
     f32 col_scale[4];      // 0x30 RGBA multipliers

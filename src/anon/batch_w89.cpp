@@ -55,7 +55,7 @@ namespace n00136878 {
 struct Pos24 { s16 f0, f2, f4, f6, f8, f10; s16 r[6]; };
 extern "C" {
 extern Pos24 D_003b8b20;
-extern u32 D_003b8b38;
+extern u32 dk_bgse_back_ground_se_bank;
 extern u32 D_00347d24;
 Pos24* get_global_1c9408c(void);  // get_global_1c9408c
 void dk_bgse_stop_current(void);
@@ -101,7 +101,7 @@ void dk__CIRCLE_MASK__create(u8* o, u32 a1, u32 a2, u32 a3);  // 0x0013e0f8: def
 // ---- 0015f8d8
 namespace n0015f8d8 {
 extern "C" {
-extern u8 D_0034c720[];
+extern u8 dk_sky_vtable[];
 void dk__BgObj__ctor_a(u8*, u32, u32, QWord, QWord, QWord, u32, s32, u32, u32, u32);
 void state_set_slot(u8*, u32);
 // Constructor: base init with three vectors by value, then own vtable and defaults.
@@ -167,10 +167,10 @@ namespace n001c2eb8 {
 struct CEnt { u16 id; u8 pad[126]; };
 struct CTbl { u32 f0; s32 count; CEnt e[1]; };
 extern "C" {
-extern CTbl* D_01d4955c;
+extern CTbl* sys_plrp;
 void YS__PLAYERPARAM__apply(CEnt*);
 static inline CEnt* FindC(u32 id) {
-    CTbl* t = D_01d4955c;
+    CTbl* t = sys_plrp;
     s32 n = t->count;
     CEnt* p = t->e;
     for (s32 i = 0; i < n; i++, p++)
@@ -191,7 +191,7 @@ void YS__MENUFLAG__Set(u32);  // set_bit_in_array_b
 s32 func_00181500(u16);
 u8* YS__SAVERAM_BATTLE__get_formram(u8*, s32);
 extern u16 D_0036e628[];
-extern u8 D_0032e020;
+extern u8 saveram_battle;
 extern u8 D_0032f056;
 void u_tail0_001d7880(void) asm("_Z16u_tail0_001d7880v");
 // Sets flag 104 once all listed conditions are met.
@@ -207,7 +207,7 @@ struct E7Def { u8 pad[38]; s16 count; E7Slot slots[1]; };
 struct E7Obj { E7Def* def; void* cur; u32 f8; u16 refs; };
 struct E7Ctx { void* next; u32 f4; E7Obj* obj; };
 extern "C" {
-extern u32 D_01d9e6e4;
+extern u32 ppp_data_header;
 void pppFree(u32, E7Ctx*);
 void pppAllFreePObject(E7Ctx* c);  // 0x001e7be0: definition moved into src/anon/unit_001e0cb8.cpp
 }
@@ -220,8 +220,8 @@ extern "C" {
 extern VObj* D_0035ed28;
 extern VObj* D_0035ed2c;
 extern VObj* D_0035ed30;
-extern void* D_0035ed20;
-extern void* D_0035ed24;
+extern void* heco_top_sel;
+extern void* heco_sel;
 s32 func_00139d78(void*);
 s32 func_0028acc8(void*);
 void func_0028abe0(void*);
@@ -238,7 +238,7 @@ namespace n0024fd28 {
 struct Tbl6 { s16 a, b, c; };
 extern "C" {
 extern void* D_0035ee3c;
-extern void* D_0035ee34;
+extern void* lmmu_top_sel;
 extern void* D_0035ee44;
 extern void* D_0035ee40;
 extern Tbl6 D_00372448[];
@@ -270,12 +270,12 @@ namespace n00257388 {
 struct VObj2 { void (**vt)(VObj2*); };
 struct Pt8 { s16 x, p, y, q; };
 extern "C" {
-extern u32 D_0035f034;
+extern u32 cm_top_seq;
 extern Pt8 D_00372a00;
 extern Pt8 D_00372a08;
 extern u32 D_0035ef68;
 extern u32 D_0035ef64;
-extern u32 D_0035f03c;
+extern u32 camp_menu_lay;
 s32 func_00139d78(void*);
 void func_0028d980(u32, u32, u32, u32, u32, s32, s32, u32, u32);
 void func_00139620(u32);
@@ -286,8 +286,8 @@ void Tz__CmTop__SetupWarningWin(u32 a0, s32 a1);  // 0x00257388: definition move
 // ---- 0026a9f8
 namespace n0026a9f8 {
 extern "C" {
-extern u32 D_0035f01c;
-extern u32 D_0035f0ec;
+extern u32 camp_menu_list_sel;
+extern u32 cm_equip_work;
 s32 func_00287bc0(void);
 s32 Tz__Select__GetPtr2Idx(u32, u8*);  // find_index_in_array
 s32 func_0028b038(u32);
@@ -337,7 +337,7 @@ struct Bits148 { u8 pad[148]; u32 bits[1]; };
 struct Ent16 { u16 id; u8 pad[14]; };
 static inline bool BitTest(u32* b, u32 i) { return b[i >> 5] & (1 << (i & 31)); }
 extern "C" {
-extern Bits148* D_0035f610;
+extern Bits148* jm_new_info_flags;
 Bits148* func_002a9d68(void);
 Tbl* func_00294000(s32);
 s32 Tz__JmNewInfo__isQuestHist(s32);
@@ -349,14 +349,14 @@ s32 Tz__JmNewInfo__isWorldQuestHist(s32 id);  // 0x002aaf40: definition moved in
 namespace n002b3ef0 {
 struct Heap { void (**vt)(Heap*, void*); };
 struct HeapHolder { u8 pad[20]; Heap* heap; };
-extern "C" HeapHolder* D_00347f80;
+extern "C" HeapHolder* dk_obj2d_heap;
 struct Elem76 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual ~Elem76();
     u8 pad[72];
-    static void operator delete[](void* p) { D_00347f80->heap->vt[1](D_00347f80->heap, p); }
+    static void operator delete[](void* p) { dk_obj2d_heap->heap->vt[1](dk_obj2d_heap->heap, p); }
 };
 struct VB { void (**vt)(VB*); };
 struct Res3 { VB* a; Elem76* arr; VB* c; };
@@ -395,7 +395,7 @@ struct E80 { Q16 q[5]; };
 // Local whose (empty) destructor keeps the final call from becoming a tail call.
 struct NoTail { ~NoTail() {} };
 extern "C" {
-extern u8 D_0034c6e0[];
+extern u8 dk_spot_blend_vtable[];
 extern u8 D_00349dc0[];
 extern u8 D_00348d58[];
 void rect_sprite_2_dtor(u8*);
@@ -446,9 +446,9 @@ void plane_from_points(Plane* out, const QWord& p0, const QWord& p1, const QWord
 namespace n0031dc78 {
 struct E256 { void (**vt)(E256*); u8 pad[252]; };
 extern "C" {
-extern u8 D_0034af08[];
+extern u8 dk_radar_vtable[];
 extern u8 D_00349b40[];
-extern u8 D_00347f98[];
+extern u8 dk_obj2d_vtable[];
 void set_vtbl_348c08_b(u8*);  // set_vtbl_348c08_b
 void dk__Ft4__dtor(u8*);  // set_vtbl_3486a8_d
 void set_vtbl_3486a8(u8*);  // set_vtbl_3486a8
@@ -460,7 +460,7 @@ void dk__Radar__dtor(u8* o);  // 0x0031dc78: definition moved into src/anon/unit
 // ---- 0015aba8
 namespace n0015aba8 {
 extern "C" {
-extern u8 D_0032bae0;
+extern u8 area_current;
 void YI__IMAGE__Init(u8*);
 void YI__IMAGE__InitLoadImage(u8*);  // obj_dispatch_bitfield64
 s32 func_00105c30(void);
@@ -482,7 +482,7 @@ void YS__LIGHTCYCLE__check_turn(Cea* o, u8* e, u64* pad);  // 0x001cea48: defini
 // ---- 00244e28
 namespace n00244e28 {
 extern "C" {
-extern u32 D_0035ece8;
+extern u32 heft_top_sel;
 extern s8 D_0035ed14;
 extern u8* D_0035ed04;
 s32 func_002891e8(u32);
@@ -500,7 +500,7 @@ struct Slot8 { u8 b0, b1; u8 pad[6]; };
 struct A4 { u8 pad[4096]; Slot8 s[1]; };
 struct A4h { u8 pad[4228]; s32 base; s32 bits; };
 extern "C" {
-extern u8* D_0035f5e4;
+extern u8* jm_treasure_work;
 s32 Tz__JmTreasure__Cur2WorldId(s32);
 s32 Tz__JmTreasure__GetCurXMax(s32 i);  // 0x002a4a00: definition moved into src/anon/unit_002a40c8.cpp
 }

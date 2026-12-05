@@ -43,7 +43,7 @@ s8 *func_00276568(void) asm("func_00276568");
 void Tz__JmNewInfo__SetStoryFlg(s32, s32) asm("Tz__JmNewInfo__SetStoryFlg");
 s32 Tz__JmNewInfo__isStoryNew(s32, s32) asm("Tz__JmNewInfo__isStoryNew");
 s32 Tz__JmNewInfo__isStoryHist(s32, s32) asm("Tz__JmNewInfo__isStoryHist");
-extern s32 D_0035f200 asm("D_0035f200");
+extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern Hdr *D_0035f594 asm("D_0035f594");
 extern s32 D_00374788 asm("D_00374788");
 extern s32 D_0037478c asm("D_0037478c");
@@ -65,7 +65,7 @@ void Tz__JmStory__UpdateNewMark(void)
   }
 
   sel = 0;
-  v = func_0028b040(D_0035f200);
+  v = func_0028b040(jiminy_list_sel);
   new_var = (acc = 0);
   off = v;
   for (i = 0, new_var; i < D_0035f594->count; i++)

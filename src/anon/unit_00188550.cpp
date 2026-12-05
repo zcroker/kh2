@@ -12,7 +12,7 @@ namespace src0 {
 namespace w100_a11 { extern E11 D_01c608c0[64] asm("D_01c608c0"); }
 namespace src0 {
 }
-namespace w100_a11 { extern u32 D_003638d0 asm("D_003638d0"); }
+namespace w100_a11 { extern u32 rand_state asm("rand_state"); }
 namespace src0 {
 }
 namespace w100_a11 { u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each"); }
@@ -42,8 +42,8 @@ void YS__ACT__ExecTask(void) {
             u32 a = e->a, b = e->b;
             *(u32*)(p + 928) = a;
             *(u32*)(p + 932) = b;
-            D_003638d0 *= 0x10dcd;
-            *(f32*)(p + 936) = (f32)D_003638d0 * 2.3283064365386963e-10f * e->t;
+            rand_state *= 0x10dcd;
+            *(f32*)(p + 936) = (f32)rand_state * 2.3283064365386963e-10f * e->t;
         }
         e->a = 0;
     }

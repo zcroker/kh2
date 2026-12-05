@@ -68,7 +68,7 @@ struct EvCmdScale {
 U22D358_CHECK(EvCmdScale, field_10, 0x10);
 U22D358_CHECK(EvCmdScale, which, 0x12);
 
-// One of the 96 actor entries at D_0035dcfc (40 bytes), as returned by func_00227d10.
+// One of the 96 actor entries at sa_event_entry_pool (40 bytes), as returned by func_00227d10.
 struct EvEntryWork {
     s32 field_0;
     s32 id;         // 0x4

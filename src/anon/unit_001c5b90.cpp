@@ -86,7 +86,7 @@ static inline f32 Normalize(QWord* v)
 }
 extern u32 D_0035169c[] asm("D_0035169c");
 extern QWord D_00352a60 asm("D_00352a60");
-extern u32 D_0034e948 asm("D_0034e948");
+extern u32 ys_player asm("ys_player");
 QWord YS__OBJ__get_dir(u32) asm("YS__OBJ__get_dir");
 void YS__CROWD_M_EX760___Blow(u8*, QWord*) asm("YS__CROWD_M_EX760___Blow");
 s32 YS__CROWD_M_EX760__CheckAttack(u8* o) asm("YS__CROWD_M_EX760__CheckAttack");
@@ -94,7 +94,7 @@ s32 YS__CROWD_M_EX760__CheckAttack(u8* o) {
     if (D_0035169c[o[82] * 8] & 2) {
     QWord d = Sub(*(QWord*)o, D_00352a60);
     d.f[1] = 0.0f;
-    QWord dir = YS__OBJ__get_dir(D_0034e948);
+    QWord dir = YS__OBJ__get_dir(ys_player);
     f32 t = Dot(dir, d);
     if (t < 0.0f || 1000.0f < t) return 0;
     QWord up;
@@ -374,7 +374,7 @@ namespace n001c6320 {
 struct QW { f32 f[4]; } __attribute__((aligned(16)));
 struct P { QW pos; u8 pad[0x40-16]; QW vel; };
 union FU { f32 f; u8 c; };
-extern FU D_00349e10 asm("D_00349e10");
+extern FU dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 YS__CROWD_M_EX760__leave_if_requested(P*) asm("YS__CROWD_M_EX760__leave_if_requested");
 void crowd_set_action_appear(P*) asm("crowd_set_action_appear");
 static inline void Scale(QW* d, QW* a, f32 s) {
@@ -389,9 +389,9 @@ void crowd_particle_update_linear(P* s) asm("crowd_particle_update_linear");
 void crowd_particle_update_linear(P* s) {
     if (YS__CROWD_M_EX760__leave_if_requested(s)) return;
     if (0.0f < s->vel.f[3]) {
-        s->vel.f[3] -= D_00349e10.f;
+        s->vel.f[3] -= dk_vsync_func_frame_time.f;
         QW t;
-        Scale(&t, &s->vel, D_00349e10.f);
+        Scale(&t, &s->vel, dk_vsync_func_frame_time.f);
         Add(&s->pos, &s->pos, &t);
         s->pos.f[3] = 1.0f;
         if (s->vel.f[3] < 4.0f) ((u8*)s)[21] = (s32)(s->vel.f[3] * 0.25f * 128.0f);
@@ -502,7 +502,7 @@ struct N1c6460 {
 };
 extern V1c6460 D_00352a60 asm("D_00352a60");
 extern M1c6460 D_01d497f0 asm("D_01d497f0");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 YS__CROWD_M_EX760__leave_if_requested(N1c6460*) asm("YS__CROWD_M_EX760__leave_if_requested");
 s32 crowd_particle_try_cull(N1c6460*) asm("crowd_particle_try_cull");
 void func_001c6310(N1c6460*) asm("func_001c6310");
@@ -530,8 +530,8 @@ void YS__CROWD_M_EX760__ActionAppear(N1c6460* n)
         return;
     }
     s32 z = n->active != 0; if (z > 0) {
-        n->timer -= D_00349e10;
-        n->pos += d * D_00349e10 * -30.0f;
+        n->timer -= dk_vsync_func_frame_time;
+        n->pos += d * dk_vsync_func_frame_time * -30.0f;
         n->pos.w = 1.0f;
         if (dpcmp(fptodp(n->timer), 0.0) > 0) return;
         func_001c6310(n);
@@ -580,17 +580,17 @@ struct W1811V {
     }
 } __attribute__((aligned(16)));
 struct W1811Part { W1811V pos; u8 pad[5]; u8 alpha; u8 pad2[0x2a]; W1811V vel; };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void crowd_particle_step_drag(W1811Part* o) asm("crowd_particle_step_drag");
 void crowd_particle_step_drag(W1811Part* o) {
     o->vel.x *= 0.95f;
     o->vel.z *= 0.95f;
-    f32 y = o->vel.y + D_00349e10 * 0.41666666f;
+    f32 y = o->vel.y + dk_vsync_func_frame_time * 0.41666666f;
     o->vel.y = (30.0f < y) ? 30.0f : y;
-    o->pos += o->vel * D_00349e10;
+    o->pos += o->vel * dk_vsync_func_frame_time;
     f32 tm = o->vel.w;
     if (tm < 4.0f) o->alpha = (s32)(tm * 0.25f * 128.0f);
-    o->vel.w = tm - D_00349e10;
+    o->vel.w = tm - dk_vsync_func_frame_time;
 }
 }  // namespace n001c6760
 
@@ -650,8 +650,8 @@ void YS__PIERROT__AddExp(s32, s32, Act*) asm("YS__PIERROT__AddExp");
 void YS__SAVERAM_BATTLE__inc_kill_count(void*, s32) asm("YS__SAVERAM_BATTLE__inc_kill_count");
 void addcount_w8017(s32, s32) asm("_ZN2YS7MISSION8AddCountEii");
 void crowd_particle_update_drag(Act*) asm("crowd_particle_update_drag");
-extern u8 D_0032e020[] asm("D_0032e020");
-extern s32 D_0034e948 asm("D_0034e948");
+extern u8 saveram_battle[] asm("saveram_battle");
+extern s32 ys_player asm("ys_player");
 extern s32 D_00351670 asm("D_00351670");
 extern s32 D_00351674 asm("D_00351674");
 extern s32 D_0036df78[] asm("D_0036df78");
@@ -668,9 +668,9 @@ void YS__CROWD_M_EX760___Blow(Act* a, QW* v) {
         if (D_00351670 > 0) r = YS__ENEMYPARAM__Get(D_0036df78[D_00351670 - 1]);
     }
     if (r != 0) {
-        YS__PIERROT__AddExp(r, D_0034e948, a);
+        YS__PIERROT__AddExp(r, ys_player, a);
     }
-    YS__SAVERAM_BATTLE__inc_kill_count(D_0032e020, id);
+    YS__SAVERAM_BATTLE__inc_kill_count(saveram_battle, id);
     addcount_w8017(1, 0);
     D_01d498b0++;
     a->fn = crowd_particle_update_drag;

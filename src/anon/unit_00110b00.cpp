@@ -68,7 +68,7 @@ Vec4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 f32 fabsf(f32) asm("fabsf");
 struct RayQ { Vec4 a, b, c, hit; u8 pad[48]; u64 on : 1, rest : 33, hitflag : 1, rest2 : 29; u8 pad2[24]; };
 extern u8 D_003a9250[] asm("D_003a9250");
-extern u8* D_00341708 asm("D_00341708");
+extern u8* kn_friend_party_chara asm("kn_friend_party_chara");
 s32 w146730(void*, u32) asm("_Z25aabbox_transform_verticesjjjj");
 void func_00319e90(RayQ*, void*) asm("func_00319e90");
 void dk__Octree__collisionToMap(RayQ*) asm("dk__Octree__collisionToMap");
@@ -91,8 +91,8 @@ s32 kn__Friend__canWarp(u8* o, Vec4* pos, u32 a2) {
     f32 k;
     if (r == 1) return 0;
     if (r != 0) return 0;
-    if (*(u32*)(D_00341708 + 352) & 0x4000) return 0;
-    vsub(&d, pos, YS__OBJ__get_pos(D_00341708));  // obj_get_attach_or_alt
+    if (*(u32*)(kn_friend_party_chara + 352) & 0x4000) return 0;
+    vsub(&d, pos, YS__OBJ__get_pos(kn_friend_party_chara));  // obj_get_attach_or_alt
     k = *(f32*)(o + 2944);
     if (0.0f < d.y * k) return 0;
     d.y = 0.0f;
@@ -157,9 +157,9 @@ struct O110c90 {
     f32 f3292;
     s32 f3296;
 };
-extern Pts110c90 D_003a9040 asm("D_003a9040");
+extern Pts110c90 kn_friend_warp_points asm("kn_friend_warp_points");
 extern u8 D_003a9250[] asm("D_003a9250");
-extern O110c90* D_00341708 asm("D_00341708");
+extern O110c90* kn_friend_party_chara asm("kn_friend_party_chara");
 s32 aabbox_transform_vertices(u8*, Box110c90*) asm("aabbox_transform_vertices");
 V110c90* f110c90_attach(O110c90*) asm("YS__OBJ__get_pos");
 s32 kn__Friend__canWarp(O110c90*, V110c90*, Box110c90*) asm("kn__Friend__canWarp");
@@ -170,8 +170,8 @@ s32 kn__Friend__searchWarpPoint(O110c90* o) asm("kn__Friend__searchWarpPoint");
 // Picks a free warp point near o (pb pins &b to s7; gcc swaps it with best otherwise).
 s32 kn__Friend__searchWarpPoint(O110c90* o)
 {
-    Pts110c90* w = &D_003a9040;
-    if (D_003a9040.count < 0) return -1;
+    Pts110c90* w = &kn_friend_warp_points;
+    if (kn_friend_warp_points.count < 0) return -1;
     if (0.0f < o->f3292) return -1;
     if (__builtin_expect(!!(o->f3288 < 40), 1)) return -1;
     Box110c90 box = o->getBox();
@@ -182,7 +182,7 @@ s32 kn__Friend__searchWarpPoint(O110c90* o)
     s32 best = -1;
     V110c90 d;
     if (o->flags & 0x8000) {
-        V110c90 q = *f110c90_attach(D_00341708);
+        V110c90 q = *f110c90_attach(kn_friend_party_chara);
         f32 bestDist = 0.0f;
         for (s32 i = 0; i < 32; i++) {
             d = w->pts[i] - p;
@@ -239,7 +239,7 @@ s32 kn__Friend__searchWarpPoint(O110c90* o)
 // 00111000 (was src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n00111000 {
 u32 kn__PositionBuffer__invalidate(u32, u32, u32, u32) asm("_Z30kn__PositionBuffer__invalidatejjjj");
-extern u8 D_003a9040 asm("D_003a9040");
+extern u8 kn_friend_warp_points asm("kn_friend_warp_points");
 /*TARGET 00111000*/
 // 0010ab80: moved to src/anon/unit_0010a918.cpp
 
@@ -247,18 +247,18 @@ u32 kn__Friend__invalidateWarpPoint(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z31kn_
 // 0010ab80: moved to src/anon/unit_0010a918.cpp
 
 u32 kn__Friend__invalidateWarpPoint(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return kn__PositionBuffer__invalidate((u32)&D_003a9040, a0, a2, a3);
+    return kn__PositionBuffer__invalidate((u32)&kn_friend_warp_points, a0, a2, a3);
 }
 }  // namespace n00111000
 
 // 00111020 (was src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n00111020 {
 u32 kn__PositionBuffer__entry(u32, u32, u32, u32) asm("_Z25kn__PositionBuffer__entryjjjj");
-extern u8 D_003a9040 asm("D_003a9040");
+extern u8 kn_friend_warp_points asm("kn_friend_warp_points");
 /*TARGET 00111020*/
 u32 kn__Friend__addWarpPoint(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24kn__Friend__addWarpPointjjjj");
 u32 kn__Friend__addWarpPoint(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return kn__PositionBuffer__entry((u32)&D_003a9040, a0, a2, a3);
+    return kn__PositionBuffer__entry((u32)&kn_friend_warp_points, a0, a2, a3);
 }
 }  // namespace n00111020
 
@@ -423,7 +423,7 @@ struct Fr1112a8 {
     bool isC() { if (f352 & 0x10) return true; return false; }
     bool busy() { return isA() || isB() || isC(); }
 };
-extern Fr1112a8* g1112a8_leader asm("D_00341708");
+extern Fr1112a8* g1112a8_leader asm("kn_friend_party_chara");
 void f1112a8_setState(Fr1112a8*, s32) asm("func_0016bd60");
 s32 func_00111278(Fr1112a8*) asm("func_00111278");
 s32 is_field912_set(Fr1112a8*) asm("is_field912_set");
@@ -510,9 +510,9 @@ struct Fr {
     u8 padcd8[0xcdc - 0xcd8];
     f32 tmr1;           // 0xcdc
 };
-extern void* D_00341708 asm("D_00341708");
+extern void* kn_friend_party_chara asm("kn_friend_party_chara");
 extern u8 D_00341700 asm("D_00341700");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__COMMAND__clear(u8*) asm("YS__COMMAND__clear");
 void func_00187f90(u8*) asm("func_00187f90");
 void func_0010eed8(Fr*, s32, s32) asm("func_0010eed8");
@@ -530,7 +530,7 @@ void func_00111520(Fr* o) {
         o->vt[37](o);
         o->flags |= 0x20000000;
     }
-    if (!D_00341708) return;
+    if (!kn_friend_party_chara) return;
     o->oldPos = o->pos;
     o->pos.Zero();
     o->oldVel = o->vel;
@@ -544,7 +544,7 @@ void func_00111520(Fr* o) {
     }
     if (!YS__PARTY__exec_hook(o)) {
         o->flags &= ~0x2000;
-        f32 dt = D_00349e10;
+        f32 dt = dk_vsync_func_frame_time;
         if (0.0f < o->tmr1) o->tmr1 -= dt;
         if (0.0f < o->tmr0) o->tmr0 -= dt;
         if (!func_001917c0() && D_00341700) kn_friend_clear_action_history(o);

@@ -133,7 +133,7 @@ s32 jmquest_is_quest_active(u32 id)
 
 // 002a9ce8 (was src/anon/batch_w1586_g.cpp)
 namespace n002a9ce8 {
-extern s32 D_0035f610 asm("D_0035f610");
+extern s32 jm_new_info_flags asm("jm_new_info_flags");
 s32 func_00103570(void) asm("func_00103570");
 s32 func_001063c0(s32, s32) asm("func_001063c0");
 void clear_fixed_blocks(s32) asm("clear_fixed_blocks");
@@ -141,19 +141,19 @@ void Tz__JmNewInfo__Init(void) asm("Tz__JmNewInfo__Init");
 void Tz__JmNewInfo__Init(void) {
     s32 p = func_001063c0(0x968, func_00103570());
     clear_fixed_blocks(p);
-    D_0035f610 = p;
+    jm_new_info_flags = p;
 }
 }  // namespace n002a9ce8
 
 // 002a9d30 (was src/tozawa/jm_newinfo.cpp)
 namespace Tz { // method 002a9d30
 void func_00106420(u32) asm("func_00106420");
-extern u32 D_0035f610 asm("D_0035f610");
+extern u32 jm_new_info_flags asm("jm_new_info_flags");
 void JmNewInfo::Exit() {
-    u32 r15 = D_0035f610;
+    u32 r15 = jm_new_info_flags;
     if (r15 != 0u) {
         func_00106420(r15);
-        D_0035f610 = 0u;
+        jm_new_info_flags = 0u;
     }
 }
 }  // Tz
@@ -203,17 +203,17 @@ u32* func_002a9d68(void) asm("func_002a9d68");
 void func_00294020(u32*) asm("func_00294020");
 BitInfo* func_00294000(s32) asm("func_00294000");
 union PtrWord { u32* p; u32 u; };
-extern PtrWord D_0035f610 asm("D_0035f610");
+extern PtrWord jm_new_info_flags asm("jm_new_info_flags");
 // 002a9df0: clear the bits that are also set in the other set
 void Tz__JmNewInfo__CheckChara(void) asm("Tz__JmNewInfo__CheckChara");
 // 002a9df0: clear the bits that are also set in the other set
 void Tz__JmNewInfo__CheckChara(void)
 {
     u32* other = func_002a9d68();
-    func_00294020(D_0035f610.p);
+    func_00294020(jm_new_info_flags.p);
     BitInfo* v = func_00294000(3);
     for (s32 i = 0; i < v->n; i++) {
-        u32* base = D_0035f610.p;
+        u32* base = jm_new_info_flags.p;
         u32 off = (u32)i >> 5;
         u32 m = 1 << (i & 31);
         u32 w = base[off];
@@ -225,7 +225,7 @@ void Tz__JmNewInfo__CheckChara(void)
 // 002a9e98 (was src/anon/batch_wcx.cpp)
 namespace n002a9e98 {
 u8* func_00294000(s32) asm("func_00294000");
-extern u32* D_0035f610 asm("D_0035f610");
+extern u32* jm_new_info_flags asm("jm_new_info_flags");
 s32 Tz__JmNewInfo__isCharaNew(s32 id) asm("Tz__JmNewInfo__isCharaNew");
 s32 Tz__JmNewInfo__isCharaNew(s32 id)
 {
@@ -233,11 +233,11 @@ s32 Tz__JmNewInfo__isCharaNew(s32 id)
     u8* t = func_00294000(3);
     if (id < 0) {
         for (u32 i = 0; (s32)i < ((JmDataHdr*)t)->count; i++) {
-            r = (D_0035f610[i >> 5] & (1 << (i & 31))) != 0;
+            r = (jm_new_info_flags[i >> 5] & (1 << (i & 31))) != 0;
             if (r) break;
         }
     } else {
-        r = (D_0035f610[(u32)id >> 5] & (1 << (id & 31))) != 0;
+        r = (jm_new_info_flags[(u32)id >> 5] & (1 << (id & 31))) != 0;
     }
     return r;
 }
@@ -246,7 +246,7 @@ s32 Tz__JmNewInfo__isCharaNew(s32 id)
 // 002a9f50 (was src/anon/batch_w86.cpp)
 namespace n002a9f50 {
 struct Lst { u8 p0[8]; s32 n; };
-extern u32* D_0035f610 asm("D_0035f610");
+extern u32* jm_new_info_flags asm("jm_new_info_flags");
 u32* func_002a9d68(void) asm("func_002a9d68");
 Lst* func_00294000(s32) asm("func_00294000");
 s32 Tz__JmNewInfo__isCharaHist(s32 id) asm("Tz__JmNewInfo__isCharaHist");
@@ -259,7 +259,7 @@ s32 Tz__JmNewInfo__isCharaHist(s32 id)
         s32 n = l->n;
         for (s32 i = 0; i < n; i++) {
             u32 m = 1 << (i & 31);
-            if (D_0035f610[(u32)i >> 5] & m) {
+            if (jm_new_info_flags[(u32)i >> 5] & m) {
                 r = (bits[(u32)i >> 5] & m) != 0;
                 if (!r) break;
             }
@@ -267,7 +267,7 @@ s32 Tz__JmNewInfo__isCharaHist(s32 id)
     } else {
         u32 m = 1 << (id & 31);
         s32 t = 0;
-        if (D_0035f610[(u32)id >> 5] & m) t = (bits[(u32)id >> 5] & m) != 0;
+        if (jm_new_info_flags[(u32)id >> 5] & m) t = (bits[(u32)id >> 5] & m) != 0;
         r = t;
     }
     return r;
@@ -289,7 +289,7 @@ void Tz__JmNewInfo__SetCharaFlg(u32 n) {
 
 // 002aa098 (was src/anon/batch_wcx.cpp)
 namespace n002aa098 {
-extern u32* D_0035f610 asm("D_0035f610");
+extern u32* jm_new_info_flags asm("jm_new_info_flags");
 s32 Tz__JmNewInfo__isCharaNew(s32) asm("Tz__JmNewInfo__isCharaNew");
 u8* func_00294000(s32) asm("func_00294000");
 s32 Tz__JmNewInfo__isWorldCharaNew(s32 id) asm("Tz__JmNewInfo__isWorldCharaNew");
@@ -305,7 +305,7 @@ s32 Tz__JmNewInfo__isWorldCharaNew(s32 id)
         for (s32 i = 0; i < n; i++, e += 36) {
             if (*(s8*)e == id) {
                 u32 k = *(u16*)(e + 4);
-                if (D_0035f610[k >> 5] & (1 << (k & 31))) { r = 1; break; }
+                if (jm_new_info_flags[k >> 5] & (1 << (k & 31))) { r = 1; break; }
             }
         }
     }
@@ -319,7 +319,7 @@ namespace n002aa148 {
 JmSram* func_002a9d68(void) asm("func_002a9d68");
 s32 Tz__JmNewInfo__isCharaHist(s32) asm("Tz__JmNewInfo__isCharaHist");
 u8* func_00294000(s32) asm("func_00294000");
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 s32 Tz__JmNewInfo__isWorldCharaHist(s32 id) asm("Tz__JmNewInfo__isWorldCharaHist");
 s32 Tz__JmNewInfo__isWorldCharaHist(s32 id)
 {
@@ -335,7 +335,7 @@ s32 Tz__JmNewInfo__isWorldCharaHist(s32 id)
             if ((s8)e[0] == id) {
                 u16 b = *(u16*)(e + 4);
                 u32 m = 1 << (b & 31);
-                if (D_0035f610->bits_0[b >> 5] & m) {
+                if (jm_new_info_flags->bits_0[b >> 5] & m) {
                     r = (bits->bits_0[b >> 5] & m) != 0;
                     if (!r) break;
                 }
@@ -354,7 +354,7 @@ struct T2aa220 { u8 pad[8]; s32 n; u8 pad2[4]; E2aa220 e[1]; };
 T2aa220* func_00294000_2aa220(s32) asm("func_00294000");
 JmSram* func_002a9d68_2aa220() asm("func_002a9d68");
 s32 func_002943e8_2aa220(E2aa220*) asm("func_002943e8");
-extern JmSram* D_0035f610_2aa220 asm("D_0035f610");
+extern JmSram* D_0035f610_2aa220 asm("jm_new_info_flags");
 void Tz__JmNewInfo__CheckAnsem() asm("Tz__JmNewInfo__CheckAnsem");
 void Tz__JmNewInfo__CheckAnsem()
 {
@@ -378,9 +378,9 @@ void Tz__JmNewInfo__CheckAnsem()
 
 // 002aa2f8 (was src/anon/batch_w51.cpp)
 namespace n002aa2f8 {
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 static inline u32 flagTest(u32 n) {
-    u32* f = D_0035f610->bits_13c;
+    u32* f = jm_new_info_flags->bits_13c;
     return (f[n >> 5] & (1 << (n & 31))) != 0;
 }
 // Test flag n, or any of flags 0..12 when n < 0.
@@ -403,7 +403,7 @@ u32 Tz__JmNewInfo__isAnsemNew(s32 n) {  // test_bit_global_b
 namespace n002aa378 {
 // 002aa148 / 002aa378 / 002ab368: test unlock bits against the "available" mask.
 JmSram* func_002a9d68(void) asm("func_002a9d68");
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 static inline u32 Bit(u32* a, u32 i) { return a[i >> 5] & (1 << (i & 31)); }
 s32 Tz__JmNewInfo__isAnsemHist(s32 id) asm("Tz__JmNewInfo__isAnsemHist");
 s32 Tz__JmNewInfo__isAnsemHist(s32 id)
@@ -412,7 +412,7 @@ s32 Tz__JmNewInfo__isAnsemHist(s32 id)
     s32 r = 1;
     if (id < 0) {
         u32* own = bits->bits_13c;
-        u32* all = D_0035f610->bits_13c;
+        u32* all = jm_new_info_flags->bits_13c;
         for (s32 i = 0; i < 13; i++) {
             if (Bit(all, i)) {
                 r = Bit(own, i) != 0;
@@ -421,7 +421,7 @@ s32 Tz__JmNewInfo__isAnsemHist(s32 id)
         }
     } else {
         s32 k = 0;
-        if (Bit(D_0035f610->bits_13c, id)) k = Bit(bits->bits_13c, id) != 0;
+        if (Bit(jm_new_info_flags->bits_13c, id)) k = Bit(bits->bits_13c, id) != 0;
         r = k;
     }
     return r;
@@ -448,7 +448,7 @@ struct E2aa4a8 { s8 k; u8 pad[11]; };
 struct T2aa4a8 { u8 pad[8]; s32 n; u8 pad2[4]; E2aa4a8 e[1]; };
 T2aa4a8* func_00294000_2aa4a8(s32) asm("func_00294000");
 s32 func_00294268_2aa4a8(E2aa4a8*) asm("func_00294348");
-extern JmSram* D_0035f610_2aa4a8 asm("D_0035f610");
+extern JmSram* D_0035f610_2aa4a8 asm("jm_new_info_flags");
 JmSram* func_002a9d68_2aa4a8() asm("func_002a9d68");
 void Tz__JmNewInfo__CheckAlbum() asm("Tz__JmNewInfo__CheckAlbum");
 void Tz__JmNewInfo__CheckAlbum()
@@ -518,7 +518,7 @@ s32 Tz__JmNewInfo__isAlbumNew(s32, s32) asm("Tz__JmNewInfo__isAlbumNew");
 struct T2aa668 { u8 pad[8]; s32 n; };
 T2aa668* func_00294000_2aa668(s32) asm("func_00294000");
 s32 func_002aa5b8_2aa668(s32, s32) asm("Tz__JmNewInfo__GetAlbumWorldIdx");
-extern JmSram* D_0035f610_2aa668 asm("D_0035f610");
+extern JmSram* D_0035f610_2aa668 asm("jm_new_info_flags");
 s32 Tz__JmNewInfo__isAlbumNew(s32 key, s32 nth) asm("Tz__JmNewInfo__isAlbumNew");
 s32 Tz__JmNewInfo__isAlbumNew(s32 key, s32 nth)
 {
@@ -549,7 +549,7 @@ typedef signed int s32;
 s32 func_002a9d68() asm("_ZN2Tz9JmNewInfo7GetSramEv");
 s32 func_00294000(s32) asm("_ZN2Tz6JmInfo7GetDataEi");
 u32 Tz__JmNewInfo__GetAlbumWorldIdx(s32, s32) asm("Tz__JmNewInfo__GetAlbumWorldIdx");
-extern s32 D_0035f610 asm("D_0035f610");
+extern s32 jm_new_info_flags asm("jm_new_info_flags");
 s32 Tz__JmNewInfo__isAlbumHist(s32 a, s32 id) asm("Tz__JmNewInfo__isAlbumHist");
 s32 Tz__JmNewInfo__isAlbumHist(s32 a, s32 id)
 {
@@ -564,7 +564,7 @@ s32 Tz__JmNewInfo__isAlbumHist(s32 a, s32 id)
       s32 bit = Tz__JmNewInfo__GetAlbumWorldIdx(a, i);
       if (bit >= 0)
       {
-        s32 q = D_0035f610 + (a * 4);
+        s32 q = jm_new_info_flags + (a * 4);
         q += (((u32) bit) >> 5) * 4;
         u32 m = 1 << (bit & 0x1f);
         if (((JmSram*)q)->bits_44[0] & m)
@@ -585,7 +585,7 @@ s32 Tz__JmNewInfo__isAlbumHist(s32 a, s32 id)
   {
     u32 bit = r = Tz__JmNewInfo__GetAlbumWorldIdx(a, id);
     u32 w = bit >> 5;
-    s32 q = D_0035f610 + (a * 4);
+    s32 q = jm_new_info_flags + (a * 4);
     q += w * 4;
     u32 m = 1 << (bit & 0x1f);
     s32 k = 0;
@@ -625,7 +625,7 @@ struct T2aa960 { u8 pad[8]; s32 n; u8 pad2[4]; E2aa960 e[1]; };
 T2aa960* func_00294000_2aa960(s32) asm("func_00294000");
 JmSram* func_002a9d68_2aa960() asm("func_002a9d68");
 s32 func_002944d0_2aa960(E2aa960*) asm("func_002944d0");
-extern JmSram* D_0035f610_2aa960 asm("D_0035f610");
+extern JmSram* D_0035f610_2aa960 asm("jm_new_info_flags");
 void Tz__JmNewInfo__CheckBattle() asm("Tz__JmNewInfo__CheckBattle");
 void Tz__JmNewInfo__CheckBattle()
 {
@@ -650,26 +650,26 @@ void Tz__JmNewInfo__CheckBattle()
 // 002aaa38 (was src/anon/batch_wcx2.cpp)
 namespace n002aaa38 {
 // ---- 002aaa38
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 static inline bool Bit_002aaa38(u32* b, u32 i) { b += i >> 5; return (*b & (1 << (i & 31))) != 0; }
 bool f_002aaa38(s32 n) asm("Tz__JmNewInfo__isBattleNew");
 bool f_002aaa38(s32 n) asm("Tz__JmNewInfo__isBattleNew");
 bool f_002aaa38(s32 n) {
     if (n < 0) {
-        u32* b = D_0035f610->bits_84;
+        u32* b = jm_new_info_flags->bits_84;
         bool r;
         s32 i = 0;
         do { r = (b[(u32)i >> 5] & (1 << (i & 31))) != 0; if (r) break; } while (++i < 32);
         return r;
     }
-    return Bit_002aaa38(D_0035f610->bits_84, n);
+    return Bit_002aaa38(jm_new_info_flags->bits_84, n);
 }
 }  // namespace n002aaa38
 
 // 002aaab8 (was src/anon/batch_w76.cpp)
 namespace n002aaab8 {
 static inline bool TestBit(u32* bits, u32 i) { return (bits[i >> 5] & (1 << (i & 31))) != 0; }
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 JmSram* func_002a9d68(s32) asm("func_002a9d68");
 bool Tz__JmNewInfo__isBattleHist(s32 id) asm("Tz__JmNewInfo__isBattleHist");
 bool Tz__JmNewInfo__isBattleHist(s32 id)
@@ -678,13 +678,13 @@ bool Tz__JmNewInfo__isBattleHist(s32 id)
     bool r = true;
     if (id < 0) {
         for (s32 i = 0; i < 32; i++) {
-            if (TestBit(D_0035f610->bits_84, i)) {
+            if (TestBit(jm_new_info_flags->bits_84, i)) {
                 r = TestBit(a->bits_84, i);
                 if (!r) break;
             }
         }
     } else {
-        r = TestBit(D_0035f610->bits_84, id) && TestBit(a->bits_84, id);
+        r = TestBit(jm_new_info_flags->bits_84, id) && TestBit(a->bits_84, id);
     }
     return r;
 }
@@ -712,7 +712,7 @@ struct T2aabe8 { u8 pad[8]; s32 n; u8 pad2[4]; E2aabe8 e[1]; };
 T2aabe8* func_00294000_2aabe8(s32) asm("func_00294000");
 JmSram* func_002a9d68_2aabe8() asm("func_002a9d68");
 s32 func_002a99c8_2aabe8(E2aabe8*) asm("Tz__JmQuest__GetQuestStat");
-extern JmSram* D_0035f610_2aabe8 asm("D_0035f610");
+extern JmSram* D_0035f610_2aabe8 asm("jm_new_info_flags");
 void Tz__JmNewInfo__CheckQuest() asm("Tz__JmNewInfo__CheckQuest");
 void Tz__JmNewInfo__CheckQuest()
 {
@@ -737,7 +737,7 @@ void Tz__JmNewInfo__CheckQuest()
 
 // 002aacd8 (was src/anon/batch_w54.cpp)
 namespace n002aacd8 {
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 static inline s32 bit_test(u32* b, u32 i) {
     return (b[i >> 5] & (1 << (i & 31))) != 0;
 }
@@ -748,20 +748,20 @@ s32 Tz__JmNewInfo__isQuestNew(s32 n) {  // test_bit_global_d
     if (n < 0) {
         s32 r;
         s32 i;
-        u32* b = D_0035f610->bits_94;
+        u32* b = jm_new_info_flags->bits_94;
         for (i = 0; i < 192; i++) {
             r = bit_test(b, i);
             if (r) break;
         }
         return r;
     }
-    return bit_test(D_0035f610->bits_94, n);
+    return bit_test(jm_new_info_flags->bits_94, n);
 }
 }  // namespace n002aacd8
 
 // 002aad58 (was src/anon/batch_w77.cpp)
 namespace n002aad58 {
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 JmSram* func_002a9d68(void) asm("func_002a9d68");
 static inline s32 TestBit(u32* bits, u32 i)
 {
@@ -774,13 +774,13 @@ s32 Tz__JmNewInfo__isQuestHist(s32 n)
     s32 r = 1;
     if (n < 0) {
         for (s32 i = 0; i < 192; i++) {
-            if (TestBit(D_0035f610->bits_94, i)) {
+            if (TestBit(jm_new_info_flags->bits_94, i)) {
                 r = TestBit(a->bits_94, i) != 0;
                 if (!r) break;
             }
         }
     } else {
-        r = TestBit(D_0035f610->bits_94, n) && TestBit(a->bits_94, n);
+        r = TestBit(jm_new_info_flags->bits_94, n) && TestBit(a->bits_94, n);
     }
     return r;
 }
@@ -810,7 +810,7 @@ struct E2aae88 { u16 id; u8 pad[14]; };
 struct T2aae88 { u8 pad[8]; s32 n; u8 pad2[4]; E2aae88 e[1]; };
 T2aae88* func_00294000_2aae88(s32) asm("func_00294000");
 s32 Tz__JmNewInfo__isQuestNew(s32) asm("Tz__JmNewInfo__isQuestNew");
-extern JmSram* D_0035f610_2aae88 asm("D_0035f610");
+extern JmSram* D_0035f610_2aae88 asm("jm_new_info_flags");
 s32 Tz__JmNewInfo__isWorldQuestNew(s32 id) asm("Tz__JmNewInfo__isWorldQuestNew");
 s32 Tz__JmNewInfo__isWorldQuestNew(s32 id)
 {
@@ -838,7 +838,7 @@ namespace n002aaf40 {
 struct Tbl { u8 pad[8]; s32 count; u32 pad2; };
 struct Ent16 { u16 id; u8 pad[14]; };
 static inline bool BitTest(u32* b, u32 i) { return b[i >> 5] & (1 << (i & 31)); }
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 JmSram* func_002a9d68(void) asm("func_002a9d68");
 Tbl* func_00294000(s32) asm("func_00294000");
 s32 Tz__JmNewInfo__isQuestHist(s32) asm("Tz__JmNewInfo__isQuestHist");
@@ -853,7 +853,7 @@ s32 Tz__JmNewInfo__isWorldQuestHist(s32 id) {
         s32 n = t->count;
         for (u32 i = 0; (s32)i < n; i++, e++) {
             if (e->id != id) continue;
-            if (BitTest(D_0035f610->bits_94, i)) {
+            if (BitTest(jm_new_info_flags->bits_94, i)) {
                 r = BitTest(g->bits_94, i);
                 if (!r) break;
             }
@@ -873,27 +873,27 @@ struct W246Score { u8 v; inline bool ok() { return v >= 2; } };
 W246Sram* GetSram(void) asm("_ZN2Tz9JmNewInfo7GetSramEv");
 u8* JmInfo_GetData(s32) asm("_ZN2Tz6JmInfo7GetDataEi");
 W246Score* GetScore(s32) asm("_ZN2YS8MINIGAME8GetScoreEi");
-extern W246Sram* D_0035f610 asm("D_0035f610");
+extern W246Sram* jm_new_info_flags asm("jm_new_info_flags");
 void Tz__JmNewInfo__CheckMiniGame(void) asm("Tz__JmNewInfo__CheckMiniGame");
 void Tz__JmNewInfo__CheckMiniGame(void) {
     W246Sram* sram = GetSram();
     u8* data = JmInfo_GetData(7);
     for (s32 i = 0; i < ((JmDataHdr*)data)->count; i++) {
         W246Score* sc = GetScore(*(u16*)(data + 22 + i * 8));
-        if (sc->ok() && !sram->bits.test(i)) D_0035f610->bits.set(i);
+        if (sc->ok() && !sram->bits.test(i)) jm_new_info_flags->bits.set(i);
     }
 }
 }  // namespace n002ab020
 
 // 002ab100 (was src/anon/batch_w55.cpp)
 namespace n002ab100 {
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 // Tests flag n, or whether any of the 96 flags is set when n is negative.
 s32 Tz__JmNewInfo__isMiniGameNew(s32 n) asm("Tz__JmNewInfo__isMiniGameNew");
 // Tests flag n, or whether any of the 96 flags is set when n is negative.
 s32 Tz__JmNewInfo__isMiniGameNew(s32 n) {  // test_bit_global_c
     if (n < 0) {
-        u32* bits = D_0035f610->bits_88;
+        u32* bits = jm_new_info_flags->bits_88;
         s32 r;
         s32 i = 0;
         do {
@@ -903,7 +903,7 @@ s32 Tz__JmNewInfo__isMiniGameNew(s32 n) {  // test_bit_global_c
         } while (i < 96);
         return r;
     }
-    JmSram* b = D_0035f610;
+    JmSram* b = jm_new_info_flags;
     u32 o = ((u32)n >> 5) * 4;
     b = (JmSram*)((u8*)b + o);
     return (b->bits_88[0] & (1 << (n & 31))) != 0;
@@ -914,7 +914,7 @@ s32 Tz__JmNewInfo__isMiniGameNew(s32 n) {  // test_bit_global_c
 namespace n002ab180 {
 // --------------------
 JmSram* func_002a9d68_2ab180() asm("func_002a9d68");
-extern JmSram* D_0035f610_2ab180 asm("D_0035f610");
+extern JmSram* D_0035f610_2ab180 asm("jm_new_info_flags");
 s32 Tz__JmNewInfo__isMiniGameHist(s32 id) asm("Tz__JmNewInfo__isMiniGameHist");
 s32 Tz__JmNewInfo__isMiniGameHist(s32 id)
 {
@@ -961,7 +961,7 @@ namespace n002ab2b0 {
 void* func_00294000(s32) asm("func_00294000");
 s32 Tz__JmNewInfo__isMiniGameNew(s32) asm("Tz__JmNewInfo__isMiniGameNew");
 // test_bit_global_c
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 s32 Tz__JmNewInfo__isWorldMiniGameNew(s32 id) asm("Tz__JmNewInfo__isWorldMiniGameNew");
 s32 Tz__JmNewInfo__isWorldMiniGameNew(s32 id) {
     s32 r = 0;
@@ -978,7 +978,7 @@ s32 Tz__JmNewInfo__isWorldMiniGameNew(s32 id) {
                 u16 v = *e;
                 e += 4;
                 if (v == id) {
-                    u32* bits = D_0035f610->bits_88;
+                    u32* bits = jm_new_info_flags->bits_88;
 
                     if (bits[(u32)i >> 5] & (1 << (i & 31))) { r = 1; break; }
                 }
@@ -996,7 +996,7 @@ namespace n002ab368 {
 JmSram* func_002a9d68(void) asm("func_002a9d68");
 u8* func_00294000(s32) asm("func_00294000");
 s32 Tz__JmNewInfo__isMiniGameHist(s32) asm("Tz__JmNewInfo__isMiniGameHist");
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 static inline u32 Bit(u32* a, u32 i) { return a[i >> 5] & (1 << (i & 31)); }
 s32 Tz__JmNewInfo__isWorldMiniGameHist(s32 id) asm("Tz__JmNewInfo__isWorldMiniGameHist");
 s32 Tz__JmNewInfo__isWorldMiniGameHist(s32 id)
@@ -1010,7 +1010,7 @@ s32 Tz__JmNewInfo__isWorldMiniGameHist(s32 id)
     } else {
         s32 n = ((JmDataHdr*)tbl)->count;
         for (s32 i = 0; i < n; i++, e += 4) {
-            if (*e == id && Bit(D_0035f610->bits_88, i)) {
+            if (*e == id && Bit(jm_new_info_flags->bits_88, i)) {
                 r = Bit(bits->bits_88, i) != 0;
                 if (!r) break;
             }
@@ -1023,7 +1023,7 @@ s32 Tz__JmNewInfo__isWorldMiniGameHist(s32 id)
 // 002ab448 (was src/anon/batch_w83.cpp)
 namespace n002ab448 {
 s32 func_00181500(s32) asm("func_00181500");
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 JmSram* func_002a9d68(void) asm("func_002a9d68");
 u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 void* Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
@@ -1045,7 +1045,7 @@ void Tz__JmNewInfo__CheckTreasure(void) {
         u32 bit = 1 << (i & 31);
         if (v) {
             if (!(bits[w] & bit)) {
-                u8* a = (u8*)D_0035f610->bits_ec;
+                u8* a = (u8*)jm_new_info_flags->bits_ec;
                 a += w * 4;
                 *(u32*)a |= bit;
             }
@@ -1058,7 +1058,7 @@ void Tz__JmNewInfo__CheckTreasure(void) {
 namespace n002ab540 {
 // --- 002ab540
 static inline bool tbit91(u32* a, u32 i) { return (a[i >> 5] & (1 << (i & 31))) != 0; }
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 u32 Tz__JmNewInfo__isTreasureNew(s32 who) asm("Tz__JmNewInfo__isTreasureNew");
@@ -1073,7 +1073,7 @@ u32 Tz__JmNewInfo__isTreasureNew(s32 who) {
         if (t == 0 || t == 2048) continue;
         s32 v = Tz__Jiminy__AreaWorld2JmWorld(p[5]);
         if (who >= 0 && v != who) continue;
-        if (tbit91(D_0035f610->bits_ec, i)) { r = 1; break; }
+        if (tbit91(jm_new_info_flags->bits_ec, i)) { r = 1; break; }
     }
     return r;
 }
@@ -1082,7 +1082,7 @@ u32 Tz__JmNewInfo__isTreasureNew(s32 who) {
 // 002ab620 (was src/anon/batch_w3881.cpp)
 namespace n002ab620 {
 JmSram* func_002a9d68() asm("func_002a9d68");
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 // Walks every entry and checks that each one selected (not hidden, kind not 0 or 0x800, matching key
@@ -1102,7 +1102,7 @@ s32 Tz__JmNewInfo__isTreasureHist(s32 key)
         if (e == 0) break;
         if (e[4] == 0 && ((TreasureEnt*)e)->field_8 != 0 && ((TreasureEnt*)e)->field_8 != 0x800
             && (key < 0 || Tz__Jiminy__AreaWorld2JmWorld(e[5]) == key)) {
-            u32* gb = D_0035f610->bits_ec;
+            u32* gb = jm_new_info_flags->bits_ec;
             u32 m = 1 << (i & 31);
             if (gb[(u32)i >> 5] & m) {
                 r = (sb[(u32)i >> 5] & m) != 0;
@@ -1119,7 +1119,7 @@ s32 Tz__JmNewInfo__isTreasureHist(s32 key)
 namespace n002ab728 {
 void Tz__JmNewInfo__SetTreasureFlg(s32) asm("Tz__JmNewInfo__SetTreasureFlg");
 JmSram* func_002a9d68(s32) asm("func_002a9d68");
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void Tz__JmNewInfo__SetTreasureFlg(s32 id) asm("Tz__JmNewInfo__SetTreasureFlg");
@@ -1136,7 +1136,7 @@ void Tz__JmNewInfo__SetTreasureFlg(s32 id) {
         if (Tz__Jiminy__AreaWorld2JmWorld(e[5]) != id) continue;
         u32 m = 1 << (i & 31);
         u32 w4 = (i >> 5) * 4;
-        if (((JmSram*)((u8*)D_0035f610 + w4))->bits_ec[0] & m) {
+        if (((JmSram*)((u8*)jm_new_info_flags + w4))->bits_ec[0] & m) {
             u32 w = bits[i >> 5];
             if (!(w & m)) bits[i >> 5] = w | m;
         }
@@ -1153,7 +1153,7 @@ W1799T* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 W1799E* YS__TREASURE__TABLE__Each(W1799E*) asm("YS__TREASURE__TABLE__Each");
 s32 func_002a43b0(W1799E*) asm("func_002a43b0");
 JmSram* func_002a9d68() asm("func_002a9d68");
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 void Tz__JmNewInfo__CheckNavi(void) asm("Tz__JmNewInfo__CheckNavi");
 void Tz__JmNewInfo__CheckNavi(void) {
     W1799E* p = 0;
@@ -1171,7 +1171,7 @@ void Tz__JmNewInfo__CheckNavi(void) {
             i++;
             if (__builtin_expect(r == 0, 0)) continue;
             if (*(u32*)(w + bits) & m) continue;
-            s32 d = (s32)D_0035f610->bits_12c; *(u32*)(d + w) |= m;
+            s32 d = (s32)jm_new_info_flags->bits_12c; *(u32*)(d + w) |= m;
         }
     }
 }
@@ -1180,7 +1180,7 @@ void Tz__JmNewInfo__CheckNavi(void) {
 // 002ab8e8 (was src/anon/batch_w76.cpp)
 namespace n002ab8e8 {
 static inline bool TestBit(u32* bits, u32 i) { return (bits[i >> 5] & (1 << (i & 31))) != 0; }
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 u8* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
@@ -1197,7 +1197,7 @@ bool Tz__JmNewInfo__isNaviNew(s32 who)
         if (!e) break;
         if (YS__ITEM_TABLE__Get(((TreasureEnt*)e)->item)[2] != 22) continue;
         if (who >= 0 && Tz__Jiminy__AreaWorld2JmWorld(e[5]) != who) { idx++; continue; }
-        if (TestBit(D_0035f610->bits_12c, idx)) { r = true; break; }
+        if (TestBit(jm_new_info_flags->bits_12c, idx)) { r = true; break; }
         idx++;
     }
     return r;
@@ -1209,7 +1209,7 @@ namespace n002ab9c8 {
 s32 Tz__JmNewInfo__isNaviHist(s32) asm("Tz__JmNewInfo__isNaviHist");
 // --------------------
 JmSram* func_002a9d68_2ab9c8() asm("func_002a9d68");
-extern JmSram* D_0035f610_2ab9c8 asm("D_0035f610");
+extern JmSram* D_0035f610_2ab9c8 asm("jm_new_info_flags");
 u8* func_001a82b0_2ab9c8(u8*) asm("YS__TREASURE__TABLE__Each");
 u8* func_001a80c8_2ab9c8(u16) asm("YS__ITEM_TABLE__Get");
 s32 func_002764b0_2ab9c8(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
@@ -1241,7 +1241,7 @@ s32 Tz__JmNewInfo__isNaviHist(s32 key)
 namespace n002abac8 {
 // --------------------
 JmSram* func_002a9d68_2abac8() asm("func_002a9d68");
-extern JmSram* D_0035f610_2abac8 asm("D_0035f610");
+extern JmSram* D_0035f610_2abac8 asm("jm_new_info_flags");
 u8* func_001a82b0_2abac8(u8*) asm("YS__TREASURE__TABLE__Each");
 u8* func_001a80c8_2abac8(u16) asm("YS__ITEM_TABLE__Get");
 s32 func_002764b0_2abac8(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
@@ -1277,7 +1277,7 @@ static inline void w1790_bitSet(u32* p, u32 i) { *(u32*)((u8*)p + ((i >> 5) << 2
 JmSram* jm_GetSram(void) asm("_ZN2Tz9JmNewInfo7GetSramEv");
 s32 Tz__JmSynthe__isEnableRecipe(void) asm("Tz__JmSynthe__isEnableRecipe");
 s32 Tz__JmSynthe__isEnableMaterial(void) asm("Tz__JmSynthe__isEnableMaterial");
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 void Tz__JmNewInfo__CheckSynthesis(void) asm("Tz__JmNewInfo__CheckSynthesis");
 void Tz__JmNewInfo__CheckSynthesis(void) {
     JmSram* p = jm_GetSram();
@@ -1290,7 +1290,7 @@ void Tz__JmNewInfo__CheckSynthesis(void) {
         s32 f;
         if (i == 0 || i == 3) f = a; else f = b;
         if (f) {
-            if (!w1790_bitTest(bits, i)) w1790_bitSet(D_0035f610->bits_140, i);
+            if (!w1790_bitTest(bits, i)) w1790_bitSet(jm_new_info_flags->bits_140, i);
         }
     }
 }
@@ -1301,7 +1301,7 @@ namespace n002abc60 {
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
-extern JmSram *D_0035f610 asm("D_0035f610");
+extern JmSram *jm_new_info_flags asm("jm_new_info_flags");
 inline static s32 chk2(u32 *b, u32 n)
 {
   return (b[n >> 5] & (1 << (n & 31))) != 0;
@@ -1314,7 +1314,7 @@ s32 Tz__JmNewInfo__isSynthesisNew(s32 n)
   {
     s32 r;
     s32 i;
-    u32 *b = D_0035f610->bits_140;
+    u32 *b = jm_new_info_flags->bits_140;
     for (i = 0; i < 4; i++)
     {
       r = chk2(b, i);
@@ -1328,7 +1328,7 @@ s32 Tz__JmNewInfo__isSynthesisNew(s32 n)
     return new_var;
   }
   new_var = n;
-  return chk2(D_0035f610->bits_140, new_var);
+  return chk2(jm_new_info_flags->bits_140, new_var);
 }
 }  // namespace n002abc60
 
@@ -1336,7 +1336,7 @@ s32 Tz__JmNewInfo__isSynthesisNew(s32 n)
 namespace n002abce8 {
 static inline bool TB(u32* b, u32 i) { return (b[i >> 5] & (1 << (i & 31))) != 0; }
 JmSram* func_002a9d68() asm("func_002a9d68");
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 s32 Tz__JmNewInfo__isSynthesisHist(s32 x) asm("Tz__JmNewInfo__isSynthesisHist");
 s32 Tz__JmNewInfo__isSynthesisHist(s32 x)
 {
@@ -1346,7 +1346,7 @@ s32 Tz__JmNewInfo__isSynthesisHist(s32 x)
     if (x < 0) {
         for (s32 i = 0; i < 4; i++) {
             k = i;
-            if (TB(D_0035f610->bits_140, k)) {
+            if (TB(jm_new_info_flags->bits_140, k)) {
                 r = TB(base->bits_140, k);
                 if (!r) break;
             }
@@ -1354,7 +1354,7 @@ s32 Tz__JmNewInfo__isSynthesisHist(s32 x)
     } else {
         k = x;
         s32 t = 0;
-        if (TB(D_0035f610->bits_140, k)) t = TB(base->bits_140, k);
+        if (TB(jm_new_info_flags->bits_140, k)) t = TB(base->bits_140, k);
         r = t;
     }
     return r;
@@ -1383,7 +1383,7 @@ struct E2abe28 { s8 k; u8 pad[11]; };
 struct T2abe28 { u8 pad[8]; s32 n; u8 pad2[4]; E2abe28 e[1]; };
 T2abe28* func_00294000_2abe28(s32) asm("func_00294000");
 s32 func_00294268_2abe28(E2abe28*) asm("func_00294268");
-extern JmSram* D_0035f610_2abe28 asm("D_0035f610");
+extern JmSram* D_0035f610_2abe28 asm("jm_new_info_flags");
 JmSram* func_002a9d68_2abe28() asm("func_002a9d68");
 void Tz__JmNewInfo__CheckStory() asm("Tz__JmNewInfo__CheckStory");
 void Tz__JmNewInfo__CheckStory()
@@ -1451,11 +1451,11 @@ s32 Tz__JmNewInfo__GetStoryWorldIdx(s32 key, s32 nth)
 
 // 002abff0 (was src/anon/batch_w257.cpp)
 namespace n002abff0 {
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 u8* func_00294000(s32) asm("func_00294000");
 s32 Tz__JmNewInfo__GetStoryWorldIdx(s32, s32) asm("Tz__JmNewInfo__GetStoryWorldIdx");
 static inline s32 tst_002abff0(s32 a0, s32 b) {
-    u32* p = &D_0035f610->bits_ac[a0]; return (p[(u32)b >> 5] & (1 << (b & 31))) != 0;
+    u32* p = &jm_new_info_flags->bits_ac[a0]; return (p[(u32)b >> 5] & (1 << (b & 31))) != 0;
 }
 s32 Tz__JmNewInfo__isStoryNew(s32 a0, s32 a1) asm("Tz__JmNewInfo__isStoryNew");
 s32 Tz__JmNewInfo__isStoryNew(s32 a0, s32 a1) {
@@ -1481,7 +1481,7 @@ namespace n002ac110 {
 s32 Jm_GetSram_w8028(void) asm("_ZN2Tz9JmNewInfo7GetSramEv");
 s32 Jm_GetData_w8028(s32) asm("_ZN2Tz6JmInfo7GetDataEi");
 u32 Tz__JmNewInfo__GetStoryWorldIdx(s32, s32) asm("Tz__JmNewInfo__GetStoryWorldIdx");
-extern s32 D_0035f610 asm("D_0035f610");
+extern s32 jm_new_info_flags asm("jm_new_info_flags");
 s32 Tz__JmNewInfo__isStoryHist(s32 a, s32 id) asm("Tz__JmNewInfo__isStoryHist");
 s32 Tz__JmNewInfo__isStoryHist(s32 a, s32 id) {
     s32 base = Jm_GetSram_w8028();
@@ -1492,7 +1492,7 @@ s32 Tz__JmNewInfo__isStoryHist(s32 a, s32 id) {
         for (i = 0; i < ((JmDataHdr*)t)->count; i++) {
             s32 bit = Tz__JmNewInfo__GetStoryWorldIdx(a, i);
             if (bit >= 0) {
-                s32 q = D_0035f610 + a * 4;
+                s32 q = jm_new_info_flags + a * 4;
                 q += ((u32)bit >> 5) * 4;
                 u32 m = 1 << (bit & 0x1f);
                 if (((JmSram*)q)->bits_ac[0] & m) {
@@ -1506,7 +1506,7 @@ s32 Tz__JmNewInfo__isStoryHist(s32 a, s32 id) {
     } else {
         id = Tz__JmNewInfo__GetStoryWorldIdx(a, id);
         u32 m = 1 << (id & 0x1f);
-        s32 q = D_0035f610 + a * 4;
+        s32 q = jm_new_info_flags + a * 4;
         q += ((u32)id >> 5) * 4;
         s32 k = 0;
         if (((JmSram*)q)->bits_ac[0] & m) {
@@ -1547,7 +1547,7 @@ struct Bits {
     void Set(u32 b) { u32* p = &w[b >> 5]; *p |= 1 << (b & 31); }
 };
 struct Flags { u8 pad[0x144]; Bits x[10]; Bits y[10]; };
-extern Flags* D_0035f610 asm("D_0035f610");
+extern Flags* jm_new_info_flags asm("jm_new_info_flags");
 Flags* func_002a9d68(void) asm("func_002a9d68");
 Ent* YS__JIGSAW__Each(Ent*) asm("YS__JIGSAW__Each");
 s32 YS__JIGSAW__is_get(Ent*) asm("YS__JIGSAW__is_get");
@@ -1558,10 +1558,10 @@ void Tz__JmNewInfo__CheckPuzzle(void) {
     Flags* f = func_002a9d68();
     while ((e = YS__JIGSAW__Each(e)) != 0) {
         if (YS__JIGSAW__is_get(e)) {
-            if (!f->x[e->a].Test(e->b)) D_0035f610->x[e->a].Set(e->b);
+            if (!f->x[e->a].Test(e->b)) jm_new_info_flags->x[e->a].Set(e->b);
         }
         if (func_00181500(e->id)) {
-            if (!f->y[e->a].Test(e->b)) D_0035f610->y[e->a].Set(e->b);
+            if (!f->y[e->a].Test(e->b)) jm_new_info_flags->y[e->a].Set(e->b);
         }
     }
 }
@@ -1573,7 +1573,7 @@ struct Ent2ac4 { s8 id; u8 kind; u8 pad[14]; };
 struct Tbl2ac4 { u32 pad[2]; s32 count; u32 pad2; Ent2ac4 e[1]; };
 Tbl2ac4* func_00294000_2ac420(s32) asm("func_00294000");
 s32 func_002b3ac8(s8) asm("func_002b3ac8");
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 // Returns 1 if any flag bit is set for the matching entries of table 9.
 s32 Tz__JmNewInfo__isPuzzlePieceNew(s32 id) asm("Tz__JmNewInfo__isPuzzlePieceNew");
 // Returns 1 if any flag bit is set for the matching entries of table 9.
@@ -1587,7 +1587,7 @@ s32 Tz__JmNewInfo__isPuzzlePieceNew(s32 id)
         if (id >= 0 && e->id != id) continue;
         n = func_002b3ac8((s8)(e->kind & 0xf));
         for (j = 0; j < n; j++) {
-            u32* bits = D_0035f610->bits_144[e->id];
+            u32* bits = jm_new_info_flags->bits_144[e->id];
             if (bits[(u32)j >> 5] & (1 << (j & 31))) { found = 1; break; }
         }
         if (id >= 0 && e->id == id) break;
@@ -1603,7 +1603,7 @@ struct L2ac { u32 f0, f4; s32 count; u32 f12; E2ac e[1]; };
 JmSram* func_002a9d68(void) asm("func_002a9d68");
 L2ac* func_00294000(s32) asm("func_00294000");
 s32 func_002b3ac8(s8) asm("func_002b3ac8");
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 s32 Tz__JmNewInfo__isPuzzlePieceHist(s32 kind) asm("Tz__JmNewInfo__isPuzzlePieceHist");
 s32 Tz__JmNewInfo__isPuzzlePieceHist(s32 kind) {
     s32 res = 1;
@@ -1614,7 +1614,7 @@ s32 Tz__JmNewInfo__isPuzzlePieceHist(s32 kind) {
         if (kind >= 0 && e->id != kind) continue;
         s32 n = func_002b3ac8(e->lo);
         for (s32 j = 0; j < n; j++) {
-            u32* a = D_0035f610->bits_144[e->id];
+            u32* a = jm_new_info_flags->bits_144[e->id];
             u32* b = m->bits_144[e->id];
             u32 bit = 1 << (j & 31);
             if (a[(u32)j >> 5] & bit) {
@@ -1637,14 +1637,14 @@ struct W2441Bits { u32 w[2]; };
 struct W2441Rec { u8 pad[324]; W2441Bits b[1]; };
 W2441Hdr* func_00294000(s32) asm("func_00294000");
 s32 func_002b3ac8(s8) asm("func_002b3ac8");
-extern W2441Rec* D_0035f610 asm("D_0035f610");
+extern W2441Rec* jm_new_info_flags asm("jm_new_info_flags");
 void Tz__JmNewInfo__SetPuzzlePieceFlg(s32 idx) asm("Tz__JmNewInfo__SetPuzzlePieceFlg");
 void Tz__JmNewInfo__SetPuzzlePieceFlg(s32 idx) {
     W2441Rec* base = (W2441Rec*)func_002a9d68();
     W2441Ent* e = func_00294000(9)->e;
     e += idx;
     s32 n = func_002b3ac8(e->f1 & 0xf);
-    for (s32 i = 0; i < n; i++) { u32* s = D_0035f610->b[e->slot].w; u32 w = (u32)i >> 5; u32 m = 1 << (i & 31);
+    for (s32 i = 0; i < n; i++) { u32* s = jm_new_info_flags->b[e->slot].w; u32 w = (u32)i >> 5; u32 m = 1 << (i & 31);
  if (s[w] & m) { u32* d = base->b[e->slot].w; if (!(d[w] & m)) d[w] |= m; } }
 }
 }  // namespace n002ac678
@@ -1653,7 +1653,7 @@ void Tz__JmNewInfo__SetPuzzlePieceFlg(s32 idx) {
 namespace n002ac748 {
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32) asm("Tz__JmNewInfo__isPuzzleInfoNew");
 // --------------------
-extern JmSram* D_0035f610_2ac748 asm("D_0035f610");
+extern JmSram* D_0035f610_2ac748 asm("jm_new_info_flags");
 u8* YS__JIGSAW__Each(u8*) asm("YS__JIGSAW__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 s32 Tz__JmNewInfo__isPuzzleInfoNew(s32 key) asm("Tz__JmNewInfo__isPuzzleInfoNew");
@@ -1680,7 +1680,7 @@ s32 Tz__JmNewInfo__isPuzzleInfoNew(s32 key)
 namespace n002ac800 {
 // --- 002ab540
 static inline bool tbit91(u32* a, u32 i) { return (a[i >> 5] & (1 << (i & 31))) != 0; }
-extern JmSram* D_0035f610 asm("D_0035f610");
+extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 // --- 002ac800
 JmSram* func_002a9d68(void) asm("func_002a9d68");
@@ -1696,7 +1696,7 @@ u32 Tz__JmNewInfo__isPuzzleInfoHist(s32 who) {
         p = YS__JIGSAW__Each(p);  // record_range_check_or_first
         if (!p) break;
         if (who >= 0 && Tz__Jiminy__AreaWorld2JmWorld(p[4]) != who) continue;
-        if (!tbit91(D_0035f610->bits_194[p[0]], p[1])) continue;
+        if (!tbit91(jm_new_info_flags->bits_194[p[0]], p[1])) continue;
         r = tbit91(x->bits_194[p[0]], p[1]);
         if (!r) break;
     }
@@ -1707,7 +1707,7 @@ u32 Tz__JmNewInfo__isPuzzleInfoHist(s32 who) {
 // 002ac8e0 (was src/anon/batch_wcx2.cpp)
 namespace n002ac8e0 {
 // --------------------
-extern JmSram* D_0035f610_2ac8e0 asm("D_0035f610");
+extern JmSram* D_0035f610_2ac8e0 asm("jm_new_info_flags");
 u8* func_001d9e30_2ac8e0(u8*) asm("YS__JIGSAW__Each");
 s32 func_002764b0_2ac8e0(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 JmSram* func_002a9d68_2ac8e0() asm("func_002a9d68");
@@ -1903,7 +1903,7 @@ extern u32 D_0035f62c asm("D_0035f62c");
 extern u8 D_0035f614 asm("D_0035f614");
 extern u32 D_0035f618 asm("D_0035f618");
 extern u32 D_0035f61c asm("D_0035f61c");
-extern u8* D_0035f620 asm("D_0035f620");
+extern u8* jm_complete_flags asm("jm_complete_flags");
 extern u8* D_0035f624 asm("D_0035f624");
 struct Pair_w96 { u32 a; u32 b; };
 void Tz__JmComplete__Init(void) asm("Tz__JmComplete__Init");
@@ -1929,7 +1929,7 @@ void Tz__JmComplete__Init(void) {
     {
         u8* p = func_001063c0(2408, D_0035f618);
         clear_fixed_blocks(p);  // clear_fixed_blocks
-        D_0035f620 = p;
+        jm_complete_flags = p;
     }
     q = (Pair_w96*)func_001063f0(80, D_0035f618);
     {
@@ -1946,7 +1946,7 @@ void Tz__JmComplete__Init(void) {
 
 // 002aceb0 (was src/tozawa/jm_complete.cpp)
 namespace Tz { // method 002aceb0
-extern void* D_0035f620 asm("D_0035f620");
+extern void* jm_complete_flags asm("jm_complete_flags");
 extern void* D_0035f624 asm("D_0035f624");
 extern void* D_0035f61c asm("D_0035f61c");
 extern s8 D_0035f614 asm("D_0035f614");
@@ -1956,10 +1956,10 @@ void func_00106450(void*) asm("func_00106450");
 void func_00293eb0() asm("func_00293eb0");
 void func_00170c00(void*) asm("func_00170c00");
 void JmComplete::Exit() {
-    void* t7 = D_0035f620;
+    void* t7 = jm_complete_flags;
     if (t7 != 0) {
         func_00106420(t7);
-        D_0035f620 = 0;
+        jm_complete_flags = 0;
     }
 
     t7 = D_0035f624;
@@ -2023,7 +2023,7 @@ void Tz__JmComplete__CheckAll(void) {
 
 // 002ad018 (was src/anon/batch_w84.cpp)
 namespace n002ad018 {
-extern u32 D_0035f620 asm("D_0035f620");
+extern u32 jm_complete_flags asm("jm_complete_flags");
 extern u32 D_0035f62c asm("D_0035f62c");
 extern u32 D_0035f628 asm("D_0035f628");
 void Tz__JmComplete__Init(void) asm("Tz__JmComplete__Init");
@@ -2038,7 +2038,7 @@ s32 jmcomplete_get_percent(u32, u32, u32, u32) asm("_Z22jmcomplete_get_percentjj
 
 // Accumulates two counters and returns their ratio as a percentage.
 s32 jmcomplete_get_percent(u32, u32, u32, u32) {
-    if (D_0035f620 == 0) Tz__JmComplete__Init();
+    if (jm_complete_flags == 0) Tz__JmComplete__Init();
     Tz__JmComplete__CheckAll();
     u32 a, b;
     b = 0;
@@ -2059,7 +2059,7 @@ union GWord { s32 v; u8 c; };
 struct BitInfo { u32 a, b; s32 n; };
 void func_00294020(u32*) asm("func_00294020");
 BitInfo* func_00294000(s32) asm("func_00294000");
-extern u32* D_0035f620 asm("D_0035f620");
+extern u32* jm_complete_flags asm("jm_complete_flags");
 extern GWord D_0035f628 asm("D_0035f628");
 extern GWord D_0035f62c asm("D_0035f62c");
 // 002ad110: count set bits
@@ -2067,11 +2067,11 @@ void Tz__JmComplete__CheckChara(void) asm("Tz__JmComplete__CheckChara");
 // 002ad110: count set bits
 void Tz__JmComplete__CheckChara(void)
 {
-    func_00294020(D_0035f620);
+    func_00294020(jm_complete_flags);
     BitInfo* v = func_00294000(3);
     D_0035f628.v += v->n;
     for (s32 i = 0; i < v->n; i++) {
-        if (D_0035f620[(u32)i >> 5] & (1 << (i & 31))) D_0035f62c.v++;
+        if (jm_complete_flags[(u32)i >> 5] & (1 << (i & 31))) D_0035f62c.v++;
     }
 }
 }  // namespace n002ad110
@@ -2080,7 +2080,7 @@ void Tz__JmComplete__CheckChara(void)
 namespace n002ad1b0 {
 /* ---- 002ad1b0 ---- */
 u8* func_00294000(s32) asm("func_00294000");
-extern u32* D_0035f620 asm("D_0035f620");
+extern u32* jm_complete_flags asm("jm_complete_flags");
 s32 Tz__JmComplete__isCharaComp(s32 id) asm("Tz__JmComplete__isCharaComp");
 s32 Tz__JmComplete__isCharaComp(s32 id) {
     s32 ok = 1;
@@ -2091,7 +2091,7 @@ s32 Tz__JmComplete__isCharaComp(s32 id) {
     for (i = 0; i < n; i++, e += 36) {
         if (id < 0 || *(s8*)e == id) {
             u16 f = *(u16*)(e + 4);
-            if (!(D_0035f620[f >> 5] & (1 << (f & 31)))) { ok = 0; break; }
+            if (!(jm_complete_flags[f >> 5] & (1 << (f & 31)))) { ok = 0; break; }
         }
     }
     return ok;
@@ -2105,7 +2105,7 @@ struct E2ad258 { u8 d[8]; };
 struct T2ad258 { u8 pad[8]; s32 n; u8 pad2[4]; E2ad258 e[1]; };
 T2ad258* func_00294000_2ad258(s32) asm("func_00294000");
 s32 func_002943e8_2ad258(E2ad258*) asm("func_002943e8");
-extern JmSram* D_0035f620 asm("D_0035f620");
+extern JmSram* jm_complete_flags asm("jm_complete_flags");
 union C2ad258 { s32 i; u32 u; };
 extern C2ad258 D_0035f628 asm("D_0035f628");
 extern s32 D_0035f62c asm("D_0035f62c");
@@ -2118,7 +2118,7 @@ void Tz__JmComplete__CheckAnsem()
     E2ad258* e = t->e;
     for (; i < t->n; i++) {
         if (func_002943e8_2ad258(&e[i])) {
-            u32* gb = D_0035f620->bits_13c;
+            u32* gb = jm_complete_flags->bits_13c;
             u32 m = 1 << (i & 31);
             u32* q = &gb[(u32)i >> 5];
             *q |= m;
@@ -2130,12 +2130,12 @@ void Tz__JmComplete__CheckAnsem()
 
 // 002ad338 (was src/anon/batch_w52.cpp)
 namespace n002ad338 {
-extern JmSram* D_0035f620 asm("D_0035f620");
+extern JmSram* jm_complete_flags asm("jm_complete_flags");
 // True when flags 0..12 are all set.
 u32 Tz__JmComplete__isAnsemComp(void) asm("Tz__JmComplete__isAnsemComp");
 // True when flags 0..12 are all set.
 u32 Tz__JmComplete__isAnsemComp(void) {
-    u32* bits = D_0035f620->bits_13c;
+    u32* bits = jm_complete_flags->bits_13c;
     s32 i;
     u32 r = 1;
     for (i = 0; i < 13; i++) {
@@ -2155,7 +2155,7 @@ struct E2ad390 { s8 k; u8 pad[11]; };
 struct T2ad390 { u8 pad[8]; s32 n; u8 pad2[4]; E2ad390 e[1]; };
 T2ad390* func_00294000_2ad390(s32) asm("func_00294000");
 s32 func_00294268_2ad390(E2ad390*) asm("func_00294348");
-extern JmSram* D_0035f620_2ad390 asm("D_0035f620");
+extern JmSram* D_0035f620_2ad390 asm("jm_complete_flags");
 union C2ad390 { s32 i; u32 u; };
 extern C2ad390 D_0035f628_2ad390 asm("D_0035f628");
 extern s32 D_0035f62c_2ad390 asm("D_0035f62c");
@@ -2191,7 +2191,7 @@ namespace n002ad4a8 {
 struct w243_L4 { u8 pad[8]; s32 n; };
 w243_L4* func_00294000(s32) asm("func_00294000");
 s32 Tz__JmNewInfo__GetAlbumWorldIdx(s32, s32) asm("Tz__JmNewInfo__GetAlbumWorldIdx");
-extern JmSram* D_0035f620 asm("D_0035f620");
+extern JmSram* jm_complete_flags asm("jm_complete_flags");
 s32 Tz__JmComplete__isAlbumComp(s32 a) asm("Tz__JmComplete__isAlbumComp");
 s32 Tz__JmComplete__isAlbumComp(s32 a) {
     s32 i; s32 ok = 1;
@@ -2199,7 +2199,7 @@ s32 Tz__JmComplete__isAlbumComp(s32 a) {
     for (i = 0; i < l->n; i++) {
         s32 r = Tz__JmNewInfo__GetAlbumWorldIdx(a, i);
         if (r >= 0) {
-            u32* q = &D_0035f620->bits_44[a];
+            u32* q = &jm_complete_flags->bits_44[a];
             if (!(q[(u32)r >> 5] & (1 << (r & 31)))) { ok = 0; break; }
         }
     }
@@ -2214,7 +2214,7 @@ struct E2ad580 { u8 d[8]; };
 struct T2ad580 { u8 pad[8]; s32 n; u8 pad2[4]; E2ad580 e[1]; };
 T2ad580* func_00294000_2ad580(s32) asm("func_00294000");
 s32 func_002944d0_2ad580(E2ad580*) asm("func_002944d0");
-extern JmSram* D_0035f620_2ad580 asm("D_0035f620");
+extern JmSram* D_0035f620_2ad580 asm("jm_complete_flags");
 union C2ad580 { s32 i; u32 u; };
 extern C2ad580 D_0035f628_2ad580 asm("D_0035f628");
 extern s32 D_0035f62c_2ad580 asm("D_0035f62c");
@@ -2240,13 +2240,13 @@ void Tz__JmComplete__CheckBattle()
 // 002ad660 (was src/anon/batch_w61.cpp)
 namespace n002ad660 {
 u8* func_00294000(u32) asm("func_00294000");
-extern JmSram* D_0035f620 asm("D_0035f620");
+extern JmSram* jm_complete_flags asm("jm_complete_flags");
 s32 Tz__JmComplete__isBattleComp(void) asm("Tz__JmComplete__isBattleComp");
 s32 Tz__JmComplete__isBattleComp(void) {
     s32 r = 1;
     u8* v = func_00294000(6);
     for (s32 i = 0; i < ((JmDataHdr*)v)->count; i++) {
-        u32* bits = D_0035f620->bits_84;
+        u32* bits = jm_complete_flags->bits_84;
         if (!(*(u32*)(((u32)i >> 5) * 4 + (u32)bits) & (1 << (i & 31)))) {
             r = 0;
             break;
@@ -2263,7 +2263,7 @@ struct E2ad6e8 { u8 d[16]; };
 struct T2ad6e8 { u8 pad[8]; s32 n; u8 pad2[4]; E2ad6e8 e[1]; };
 T2ad6e8* func_00294000_2ad6e8(s32) asm("func_00294000");
 s32 func_002a99c8_2ad6e8(E2ad6e8*) asm("Tz__JmQuest__GetQuestStat");
-extern JmSram* D_0035f620_2ad6e8 asm("D_0035f620");
+extern JmSram* D_0035f620_2ad6e8 asm("jm_complete_flags");
 union C2ad6e8 { s32 i; u32 u; };
 extern C2ad6e8 D_0035f628_2ad6e8 asm("D_0035f628");
 extern s32 D_0035f62c_2ad6e8 asm("D_0035f62c");
@@ -2289,7 +2289,7 @@ void Tz__JmComplete__CheckQuest()
 // 002ad7d0 (was src/anon/batch_wcx.cpp)
 namespace n002ad7d0 {
 u8* func_00294000(s32) asm("func_00294000");
-extern JmSram* D_0035f620 asm("D_0035f620");
+extern JmSram* jm_complete_flags asm("jm_complete_flags");
 s32 Tz__JmComplete__isQuestComp(s32 id) asm("Tz__JmComplete__isQuestComp");
 s32 Tz__JmComplete__isQuestComp(s32 id)
 {
@@ -2299,7 +2299,7 @@ s32 Tz__JmComplete__isQuestComp(s32 id)
     u16* e = (u16*)(t + 16);
     for (u32 i = 0; (s32)i < n; i++, e += 8) {
         if (id >= 0 && *e != id) continue;
-        u32* bits = D_0035f620->bits_94;
+        u32* bits = jm_complete_flags->bits_94;
         if (!(bits[i >> 5] & (1 << (i & 31)))) { r = 0; break; }
     }
     return r;
@@ -2314,7 +2314,7 @@ struct U17_GotList { u8 pad[8]; s32 n; u8 pad2[4]; U17_GotEnt e[1]; };
 typedef JmSram U17_GotBits;
 extern union { s32 v; u32* p; } U17_D_0035f628_u asm("D_0035f628");
 #define U17_D_0035f628 U17_D_0035f628_u.v
-extern union { U17_GotBits* p; s32 v; } U17_D_0035f620_u asm("D_0035f620");
+extern union { U17_GotBits* p; s32 v; } U17_D_0035f620_u asm("jm_complete_flags");
 #define U17_D_0035f620 U17_D_0035f620_u.p
 extern s32 D_0035f62c asm("D_0035f62c");
 U17_GotList* func_00294000(u32) asm("func_00294000");
@@ -2338,7 +2338,7 @@ void Tz__JmComplete__CheckMiniGame(void) {
 // 002ad950 (was src/anon/batch_wcx.cpp)
 namespace n002ad950 {
 u8* func_00294000(s32) asm("func_00294000");
-extern JmSram* D_0035f620 asm("D_0035f620");
+extern JmSram* jm_complete_flags asm("jm_complete_flags");
 s32 Tz__JmComplete__isMiniGameComp(s32 id) asm("Tz__JmComplete__isMiniGameComp");
 s32 Tz__JmComplete__isMiniGameComp(s32 id)
 {
@@ -2348,7 +2348,7 @@ s32 Tz__JmComplete__isMiniGameComp(s32 id)
     u16* e = (u16*)(t + 16);
     for (u32 i = 0; (s32)i < n; i++, e += 4) {
         if (id >= 0 && *e != id) continue;
-        u32* bits = D_0035f620->bits_88;
+        u32* bits = jm_complete_flags->bits_88;
         if (!(bits[i >> 5] & (1 << (i & 31)))) { r = 0; break; }
     }
     return r;
@@ -2365,7 +2365,7 @@ Ev2ad* YS__TREASURE__TABLE__Each(Ev2ad*) asm("YS__TREASURE__TABLE__Each");
 s32 func_002a4390(Ev2ad*) asm("func_002a4390");
 extern s32 D_0035f628 asm("D_0035f628");
 extern s32 D_0035f62c asm("D_0035f62c");
-extern JmSram* D_0035f620 asm("D_0035f620");
+extern JmSram* jm_complete_flags asm("jm_complete_flags");
 // counts unlocked entries and marks the ones that pass in the bitmask
 void Tz__JmComplete__CheckTreasure(void) asm("Tz__JmComplete__CheckTreasure");
 // counts unlocked entries and marks the ones that pass in the bitmask
@@ -2378,7 +2378,7 @@ void Tz__JmComplete__CheckTreasure(void) {
         if (!p->done && p->id && p->id != 2048 && func_00181500(p->id)) {
             D_0035f628++;
             if (func_002a4390(p)) {
-                { u32 o = (idx >> 5) * 4; u32 m = 1 << (idx & 31); u8* b = (u8*)D_0035f620->bits_ec; *(u32*)(b + o) |= m; }
+                { u32 o = (idx >> 5) * 4; u32 m = 1 << (idx & 31); u8* b = (u8*)jm_complete_flags->bits_ec; *(u32*)(b + o) |= m; }
                 D_0035f62c++;
             }
         }
@@ -2390,7 +2390,7 @@ void Tz__JmComplete__CheckTreasure(void) {
 // 002adaf0 (was src/anon/batch_w76.cpp)
 namespace n002adaf0 {
 static inline bool TestBit(u32* bits, u32 i) { return (bits[i >> 5] & (1 << (i & 31))) != 0; }
-extern JmSram* D_0035f620 asm("D_0035f620");
+extern JmSram* jm_complete_flags asm("jm_complete_flags");
 u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 s32 Tz__Jiminy__AreaWorld2JmWorld(u8) asm("Tz__Jiminy__AreaWorld2JmWorld");
 bool Tz__JmComplete__isTreasureComp(s32 who) asm("Tz__JmComplete__isTreasureComp");
@@ -2406,7 +2406,7 @@ bool Tz__JmComplete__isTreasureComp(s32 who)
             u16 k = ((TreasureEnt*)e)->field_8;
             if (k != 0 && k != 2048) {
                 if (who < 0 || Tz__Jiminy__AreaWorld2JmWorld(e[5]) == who) {
-                    if (!TestBit(D_0035f620->bits_ec, idx)) { r = false; break; }
+                    if (!TestBit(jm_complete_flags->bits_ec, idx)) { r = false; break; }
                 }
             }
         }
@@ -2422,7 +2422,7 @@ namespace n002adbd0 {
 typedef JmSram U18_GotBits;
 extern union { s32 v; u32* p; } U18_D_0035f628_u asm("D_0035f628");
 #define U18_D_0035f628 U18_D_0035f628_u.v
-extern union { U18_GotBits* p; s32 v; } U18_D_0035f620_u asm("D_0035f620");
+extern union { U18_GotBits* p; s32 v; } U18_D_0035f620_u asm("jm_complete_flags");
 #define U18_D_0035f620 U18_D_0035f620_u.p
 extern s32 D_0035f62c asm("D_0035f62c");
 struct U18_Evt { u8 pad[2]; u16 id; };
@@ -2454,7 +2454,7 @@ void Tz__JmComplete__CheckNavi(void) {
 // 002adcb0 (was src/anon/batch_w81.cpp)
 namespace n002adcb0 {
 // --- 002adcb0: 1 unless an entry of type 22 (matching id, if id >= 0) has its flag bit clear
-extern JmSram* D_0035f620 asm("D_0035f620");
+extern JmSram* jm_complete_flags asm("jm_complete_flags");
 u8* YS__TREASURE__TABLE__Each(u8*) asm("YS__TREASURE__TABLE__Each");
 u8* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
@@ -2469,7 +2469,7 @@ s32 Tz__JmComplete__isNaviComp(s32 id) {
         if (!e) break;
         if (YS__ITEM_TABLE__Get(((TreasureEnt*)e)->item)[2] != 22) continue;
         if (id >= 0 && Tz__Jiminy__AreaWorld2JmWorld(e[5]) != id) { i++; continue; }
-        u32* f = D_0035f620->bits_12c;
+        u32* f = jm_complete_flags->bits_12c;
         if (!(f[i >> 5] & (1 << (i & 31)))) { r = 0; break; }
         i++;
     }
@@ -2483,7 +2483,7 @@ namespace n002add90 {
 
 
 extern s32 D_0035f628 asm("D_0035f628");
-extern JmSram* D_0035f620 asm("D_0035f620");
+extern JmSram* jm_complete_flags asm("jm_complete_flags");
 extern s32 D_0035f62c asm("D_0035f62c");
 u8* func_001058e8(void) asm("func_001058e8");
 s32 Tz__JmSynthe__isEnableRecipe(void) asm("Tz__JmSynthe__isEnableRecipe");
@@ -2516,7 +2516,7 @@ void Tz__JmComplete__CheckSynthesis(void)
         case 3: ok = cnt2ad(s, 28, 80) >= 59; break;
         }
         if (ok) {
-            sb2ad(D_0035f620->bits_140, i);
+            sb2ad(jm_complete_flags->bits_140, i);
             D_0035f62c++;
         }
     }
@@ -2526,11 +2526,11 @@ void Tz__JmComplete__CheckSynthesis(void)
 // 002adf60 (was src/anon/batch_w47.cpp)
 namespace n002adf60 {
 // 1 if bit a (or every bit 0..3 when a < 0) is set in the mask at +320.
-extern JmSram* D_0035f620 asm("D_0035f620");
+extern JmSram* jm_complete_flags asm("jm_complete_flags");
 s32 Tz__JmComplete__isSynthesisComp(s32 a) asm("Tz__JmComplete__isSynthesisComp");
 s32 Tz__JmComplete__isSynthesisComp(s32 a) {
     s32 r = 1;
-    u32* bits = D_0035f620->bits_140;
+    u32* bits = jm_complete_flags->bits_140;
     for (s32 i = 0; i < 4; i++) {
         if (a < 0 || a == i) {
             if (!(bits[(u32)i >> 5] & (1 << (i & 31)))) { r = 0; break; }
@@ -2547,7 +2547,7 @@ struct E2adfd0 { s8 k; u8 pad[11]; };
 struct T2adfd0 { u8 pad[8]; s32 n; u8 pad2[4]; E2adfd0 e[1]; };
 T2adfd0* func_00294000_2adfd0(s32) asm("func_00294000");
 s32 func_00294268_2adfd0(E2adfd0*) asm("func_00294268");
-extern JmSram* D_0035f620_2adfd0 asm("D_0035f620");
+extern JmSram* D_0035f620_2adfd0 asm("jm_complete_flags");
 void Tz__JmComplete__CheckStory() asm("Tz__JmComplete__CheckStory");
 void Tz__JmComplete__CheckStory()
 {
@@ -2581,7 +2581,7 @@ struct JmEnt_2ae0c0 { s8 id; u8 pad[11]; };
 struct JmData_2ae0c0 { int a; int b; int n; int c; JmEnt_2ae0c0 e[1]; };
 JmData_2ae0c0* jm_getdata_2ae0c0(int) asm("_ZN2Tz6JmInfo7GetDataEi");
 u32 Tz__JmNewInfo__GetStoryWorldIdx(int, int) asm("Tz__JmNewInfo__GetStoryWorldIdx");
-extern JmSram* D_0035f620 asm("D_0035f620");
+extern JmSram* jm_complete_flags asm("jm_complete_flags");
 int Tz__JmComplete__isStoryComp(int id) asm("Tz__JmComplete__isStoryComp");
 int Tz__JmComplete__isStoryComp(int id)
 {
@@ -2594,7 +2594,7 @@ int Tz__JmComplete__isStoryComp(int id)
         if (id != e[i].id || i + 1 >= d->n) {
             if (found || i + 1 >= d->n) {
             u32 k = Tz__JmNewInfo__GetStoryWorldIdx(id, i - (i + 1 < d->n));
-            u32* b = &D_0035f620->bits_ac[id];
+            u32* b = &jm_complete_flags->bits_ac[id];
                 r = (b[k >> 5] & (1 << (k & 31))) != 0;
                 break;
             }
@@ -2671,7 +2671,7 @@ struct HBits {
 struct Flags { u8 pad[0x144]; Bits x[10]; Bits y[10]; u8 pad2[484 - 0x144 - 160]; HBits hb; };
 struct Rec { u8 a; u8 b; u8 pad[14]; };
 struct Tbl { u8 pad[8]; s32 n; u8 pad2[4]; Rec r[1]; };
-extern Flags* D_0035f620 asm("D_0035f620");
+extern Flags* jm_complete_flags asm("jm_complete_flags");
 extern Bits* D_0035f624 asm("D_0035f624");
 extern s32 D_0035f628 asm("D_0035f628");
 extern s32 D_0035f62c asm("D_0035f62c");
@@ -2682,8 +2682,8 @@ s32 YS__JIGSAW__is_get(Ent*) asm("YS__JIGSAW__is_get");
 s32 func_002b3ac8(s32) asm("func_002b3ac8");
 static inline s32 T1(u8 a, u8 b) { return D_0035f624[a].Test(b); }
 static inline void S1(u8 a, u8 b) { D_0035f624[a].Set(b); }
-static inline s32 TY(u8 a, u8 b) { return D_0035f620->y[a].Test(b); }
-static inline void SY(u8 a, u8 b) { D_0035f620->y[a].Set(b); }
+static inline s32 TY(u8 a, u8 b) { return jm_complete_flags->y[a].Test(b); }
+static inline void SY(u8 a, u8 b) { jm_complete_flags->y[a].Set(b); }
 // Rebuilds the seen/collected bit tables and their counters (D_0035f628 total, D_0035f62c set).
 // The unused i++ in the second loop gives it one latch, which matches the original block frequencies.
 void Tz__JmComplete__CheckPuzzle(void) asm("Tz__JmComplete__CheckPuzzle");
@@ -2707,7 +2707,7 @@ void Tz__JmComplete__CheckPuzzle(void) {
         if (!T1(e->a, e->b)) D_0035f628++;
         S1(e->a, e->b);
         if (YS__JIGSAW__is_get(e)) {
-            D_0035f620->x[e->a].Set(e->b);
+            jm_complete_flags->x[e->a].Set(e->b);
             if (!TY(e->a, e->b)) D_0035f62c++;
             SY(e->a, e->b);
         }
@@ -2716,13 +2716,13 @@ void Tz__JmComplete__CheckPuzzle(void) {
         s32 n = func_002b3ac8((s8)(r->b & 15));
         D_0035f628 += n;
         for (s32 j = 0; j < n; j++) {
-            if (D_0035f620->x[i].Test(j)) D_0035f62c++;
+            if (jm_complete_flags->x[i].Test(j)) D_0035f62c++;
         }
     }
     for (i = 0; i < t->n; i++) {
         D_0035f628++;
         if (f->hb.Test(i)) {
-            D_0035f620->hb.Set(i);
+            jm_complete_flags->hb.Set(i);
             D_0035f62c++;
         }
     }
@@ -2735,7 +2735,7 @@ namespace n002ae660 {
 struct Ent2ae { u8 f0; u8 f1; u8 pad[14]; };
 struct List2ae { u8 pad[8]; s32 count; u8 pad12[4]; Ent2ae ent[1]; };
 struct Prog2ae { u8 pad[324]; u32 bits[1][2]; };
-extern Prog2ae* D_0035f620 asm("D_0035f620");
+extern Prog2ae* jm_complete_flags asm("jm_complete_flags");
 List2ae* func_00294000(s32) asm("func_00294000");
 s32 func_002b3ac8(s8) asm("func_002b3ac8");
 static inline bool testb(u32* p, u32 n) { return p[n >> 5] & (1 << (n & 31)); }
@@ -2748,7 +2748,7 @@ s32 Tz__JmComplete__isPuzzlePieceComp(s32 sel) {
         if (sel >= 0 && sel != i) continue;
         s32 n = func_002b3ac8((s8)(e->f1 & 0xf));
         for (s32 j = 0; j < n; j++) {
-            if (!testb(D_0035f620->bits[i], j)) {
+            if (!testb(jm_complete_flags->bits[i], j)) {
                 ok = 0;
                 break;
             }
@@ -2767,7 +2767,7 @@ struct G { u8 pad[484]; u16 bits[1]; };
 union UPg { G* p; u16 h; };
 G* func_002a9d68(void) asm("func_002a9d68");
 T9* func_00294000(s32) asm("func_00294000");
-extern UPg D_0035f620 asm("D_0035f620");
+extern UPg jm_complete_flags asm("jm_complete_flags");
 static inline u32 bt(u16* b, s32 i) { return b[(u32)i >> 4] & (1 << (i & 15)); }
 static inline void bs(u16* b, s32 i) {
     if (!bt(b, i)) b[(u32)i >> 4] |= 1 << (i & 15);
@@ -2779,11 +2779,11 @@ s32 Tz__JmComplete__isPuzzleGameComp(s32 a0) {
     T9* t = func_00294000(9);
     s32 i;
     for (i = 0; i < t->n.n; i++) {
-        if (bt(p->bits, i)) bs(D_0035f620.p->bits, i);
+        if (bt(p->bits, i)) bs(jm_complete_flags.p->bits, i);
     }
     for (i = 0; i < t->n.n; i++) {
         if (a0 >= 0 && a0 != i) continue;
-        if (!bt(D_0035f620.p->bits, i)) {
+        if (!bt(jm_complete_flags.p->bits, i)) {
             ret = 0;
             break;
         }
@@ -2890,19 +2890,19 @@ void func_0023f800(s32) asm("func_0023f800");
 void Tz__ItemPicDraw__Init() asm("Tz__ItemPicDraw__Init");
 void func_002aeb28() asm("func_002aeb28");
 extern s32 D_0035f630 asm("D_0035f630");
-extern s32 D_0035f634 asm("D_0035f634");
-extern s32 D_0035f638 asm("D_0035f638");
+extern s32 jm_puzzle_cursor asm("jm_puzzle_cursor");
+extern s32 jm_puzzle_work asm("jm_puzzle_work");
 void Tz__JmPuzzle__Init(void) asm("Tz__JmPuzzle__Init");
 void Tz__JmPuzzle__Init(void) {
     D_0035f630 = func_001063f0(0x168, func_00103570());
     s32 v = func_001063c0(0x6048, func_00103570());
     sa__MUSICAL_SCORE5__init(v);
-    D_0035f634 = v;
+    jm_puzzle_cursor = v;
     s32 w = func_001063c0(0x98, func_00103570());
     func_0023f800(w);
     *(s32*)(w + 0x2c) = 0;
     *(s32*)(w + 0x30) = 0;
-    D_0035f638 = w;
+    jm_puzzle_work = w;
     Tz__ItemPicDraw__Init();
     func_002aeb28();
 }

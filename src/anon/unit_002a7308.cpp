@@ -200,13 +200,13 @@ void sprite_message_grid_10x2_ctor(void*) asm("sprite_message_grid_10x2_ctor");
 // 0x002a1f88: definition moved into src/anon/unit_002a1d38.cpp
 
 /* 002a7678 */
-extern void* D_0035f600 asm("D_0035f600");
+extern void* jm_mini_game_work asm("jm_mini_game_work");
 extern void* D_0035f604 asm("D_0035f604");
 /*TARGET 002a7678*/
 void Tz__JmMiniGame__Init(void) asm("Tz__JmMiniGame__Init");
 void Tz__JmMiniGame__Init(void) {
     void* t;
-    D_0035f600 = tz_alloc(0x104, tz_lsys());
+    jm_mini_game_work = tz_alloc(0x104, tz_lsys());
     t = tz_alloc(0x2350, tz_lsys());
     sprite_message_grid_10x2_ctor(t);
     D_0035f604 = t;
@@ -217,7 +217,7 @@ void Tz__JmMiniGame__Init(void) {
 namespace n002a76d8 {
 typedef void (*VFn)(void*);
 void func_00106420(void*) asm("func_00106420");
-extern void* D_0035f600 asm("D_0035f600");
+extern void* jm_mini_game_work asm("jm_mini_game_work");
 extern u8* D_0035f604 asm("D_0035f604");
 /*TARGET 002a76d8*/
 // 0x0029ec40: definition moved into src/anon/unit_0029d008.cpp
@@ -226,9 +226,9 @@ void Tz__JmMiniGame__Exit(void) asm("Tz__JmMiniGame__Exit");
 // 0x0029ec40: definition moved into src/anon/unit_0029d008.cpp
 
 void Tz__JmMiniGame__Exit(void) {
-    if (D_0035f600) {
-        func_00106420(D_0035f600);
-        D_0035f600 = 0;
+    if (jm_mini_game_work) {
+        func_00106420(jm_mini_game_work);
+        jm_mini_game_work = 0;
     }
     u8* p = D_0035f604;
     if (p) {
@@ -286,8 +286,8 @@ void sel_set(s32) asm("_ZN2Tz8Selector8SetStateEi");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
-extern s32 D_0035f210 asm("D_0035f210");
-extern s32 D_0035f214 asm("D_0035f214");
+extern s32 jiminy_layout asm("jiminy_layout");
+extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 struct Lay77 { u8 pad[40]; void* img; };
 void Tz__JmMiniGame__ChkMGameInfo(void) asm("Tz__JmMiniGame__ChkMGameInfo");
 void Tz__JmMiniGame__CreateList(void) asm("Tz__JmMiniGame__CreateList");
@@ -304,8 +304,8 @@ void jm_hide(s32) asm("_ZN2Tz6Jiminy13SetHideCursorEb");
 void sel_dis(s32, s32) asm("_ZN2Tz6Select16SetDisableButtonEj");
 void Tz__Select__SetPageMode(s32, s32) asm("Tz__Select__SetPageMode");
 void set_field28_half(s32, s32) asm("set_field28_half");
-extern s32 D_0035f200 asm("D_0035f200");
-extern s32* D_0035f600 asm("D_0035f600");
+extern s32 jiminy_list_sel asm("jiminy_list_sel");
+extern s32* jm_mini_game_work asm("jm_mini_game_work");
 static inline s32 GetImg77(s32 i, void* self) { return yi_img(self, i); }
 /*TARGET 002a77a0*/
 void Tz__JmMiniGame__Setup(void) asm("Tz__JmMiniGame__Setup");
@@ -318,33 +318,33 @@ void Tz__JmMiniGame__Setup(void) {
     Tz__JmMiniGame__ChkMGameInfo();
     s32 n = D_0035f3d4 - 1;
     Tz__Jiminy__CreateCover();
-    pz_cfo(seq, n, D_0035f14c, D_0035f148, D_0035f210, 101, -1, 0);
+    pz_cfo(seq, n, D_0035f14c, D_0035f148, jiminy_layout, 101, -1, 0);
     u8* seq2 = seq + 1224;
     obj_xyoff(seq);
     mc_as(seq, par);
-    pz_cfo(seq2, n, D_0035f14c, D_0035f148, D_0035f210, 109, -1, 0);
+    pz_cfo(seq2, n, D_0035f14c, D_0035f148, jiminy_layout, 109, -1, 0);
     obj_xyoff(seq2);
     mc_as(seq2, par);
-    Tz__Select__SetItem(D_0035f200, 0, D_0035f14c, D_0035f148, D_0035f210, -1, h, h);
-    void* it = sel_item(D_0035f200, 0);
+    Tz__Select__SetItem(jiminy_list_sel, 0, D_0035f14c, D_0035f148, jiminy_layout, -1, h, h);
+    void* it = sel_item(jiminy_list_sel, 0);
     obj_xyoff(it);
     mc_as(it, seq);
     Tz__JmMiniGame__CreateList();
     s32 n2 = D_0035f3d4;
-    s32 pg = *D_0035f600 - 10;
+    s32 pg = *jm_mini_game_work - 10;
     if (pg > 0) pg = pg + 1; else pg = 1;
-    s32 u = yi_unit(lay_get(D_0035f210), D_0035f14c);
-    Lay77* lay = (Lay77*)lay_get(D_0035f210);
+    s32 u = yi_unit(lay_get(jiminy_layout), D_0035f14c);
+    Lay77* lay = (Lay77*)lay_get(jiminy_layout);
     s32 im = GetImg77(D_0035f148, lay->img);
-    Tz__ScrollBar__Create(D_0035f214, n2, u, im, jm_scrbar(), *D_0035f600, 10, seq2, 0);
-    Tz__Select__SetSelectMax(D_0035f200, pg);
-    Tz__Select__SetCurrent(D_0035f200, 0, 0, -1, -1);
-    Tz__Select__SetSelectTop(D_0035f200, 0);
+    Tz__ScrollBar__Create(jiminy_scroll_bar, n2, u, im, jm_scrbar(), *jm_mini_game_work, 10, seq2, 0);
+    Tz__Select__SetSelectMax(jiminy_list_sel, pg);
+    Tz__Select__SetCurrent(jiminy_list_sel, 0, 0, -1, -1);
+    Tz__Select__SetSelectTop(jiminy_list_sel, 0);
     jm_hide(1);
-    sel_dis(D_0035f200, 16);
+    sel_dis(jiminy_list_sel, 16);
     if (pg >= 2) {
-        Tz__Select__SetPageMode(D_0035f200, 1);
-        set_field28_half(D_0035f200, 10);
+        Tz__Select__SetPageMode(jiminy_list_sel, 1);
+        set_field28_half(jiminy_list_sel, 10);
     }
     Tz__JmMiniGame__AdjustPos();
     Tz__JmMiniGame__UpdateNewMark();
@@ -387,7 +387,7 @@ void func_00287cc0(s32 s) asm("func_00287cc0");
 void func_00287da0(void) asm("func_00287da0");
 s32 func_00288040(void) asm("func_00288040");
 void global_zero_4dwords(void) asm("global_zero_4dwords");
-extern void *D_0035f200 asm("D_0035f200");
+extern void *jiminy_list_sel asm("jiminy_list_sel");
 s32 func_0028acc8(void *s) asm("func_0028acc8");
 int func_0028af18(void *s, u32 a) asm("func_0028af18");
 s32 func_00289310(void *s) asm("func_00289310");
@@ -400,18 +400,18 @@ void Tz__JmMiniGame__FadeOutAll(void) asm("Tz__JmMiniGame__FadeOutAll");
 void Tz__JmMiniGame__Control(void) asm("Tz__JmMiniGame__Control");
 void Tz__JmMiniGame__Control(void)
 {
-  s32 cur = select_update_input(D_0035f200);
+  s32 cur = select_update_input(jiminy_list_sel);
   s32 st = func_00287cd0();
   s32 mode = func_00287bc0();
   if (st == 2)
   {
-    if ((Tz__Jiminy__isExistParent() || func_0028acc8(D_0035f200)) || Tz__Jiminy__isExistSeqTbl())
+    if ((Tz__Jiminy__isExistParent() || func_0028acc8(jiminy_list_sel)) || Tz__Jiminy__isExistSeqTbl())
     {
       if (cur == (-1))
       {
         return;
       }
-      if (mode || D_0035f200)
+      if (mode || jiminy_list_sel)
       {
         menu_pad_mask_add(0);
         Tz__JmMiniGame__LeaveAll();
@@ -431,7 +431,7 @@ void Tz__JmMiniGame__Control(void)
     Tz__JmMiniGame__LeaveAll();
     func_00287c30();
     mode = func_00287bc0();
-    func_0028af18(D_0035f200, 115);
+    func_0028af18(jiminy_list_sel, 115);
     func_00276690(0);
     Tz__Jiminy__SetParentSeqNum(func_00276358(), 0);
     Tz__Jiminy__LoadData(mode);
@@ -447,7 +447,7 @@ void Tz__JmMiniGame__Control(void)
     }
     return;
   }
-  if ((cur != (-1)) || func_00289310(D_0035f200))
+  if ((cur != (-1)) || func_00289310(jiminy_list_sel))
   {
     if (!state_is_150())
     {
@@ -459,7 +459,7 @@ void Tz__JmMiniGame__Control(void)
   {
     func_00287c90(1);
   }
-  if (!func_00242848(Tz__MenuBase__PadSE(cur, func_00289310(D_0035f200), 1, 0, 1)))
+  if (!func_00242848(Tz__MenuBase__PadSE(cur, func_00289310(jiminy_list_sel), 1, 0, 1)))
   {
     switch (cur)
     {
@@ -479,8 +479,8 @@ void Tz__JmMiniGame__Control(void)
         func_00287cc0(2);
       {
         s32 m = func_00287bc0();
-        s32 a = func_002891e8(D_0035f200);
-        func_002765e8(m, a, func_0028b038(D_0035f200));
+        s32 a = func_002891e8(jiminy_list_sel);
+        func_002765e8(m, a, func_0028b038(jiminy_list_sel));
       }
         break;
 
@@ -501,8 +501,8 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 // ---- 002a7d10
 struct E2a7 { s16 a, b; };
 struct T2a7 { s32 n; E2a7 e[1]; };
-extern T2a7* D_0035f600 asm("D_0035f600");
-extern u32 D_0035f200 asm("D_0035f200");
+extern T2a7* jm_mini_game_work asm("jm_mini_game_work");
+extern u32 jiminy_list_sel asm("jiminy_list_sel");
 s8* func_00276568(void) asm("func_00276568");
 s32 func_0028afa8(u32) asm("func_0028afa8");
 void Tz__Select__SetSelectTop(u32, s32) asm("Tz__Select__SetSelectTop");
@@ -515,17 +515,17 @@ void Tz__JmMiniGame__AdjustPos(void) {
     if (func_00287bc0() == 36) {
         n = 0;
     } else {
-        s32 cnt = D_0035f600->n;
+        s32 cnt = jm_mini_game_work->n;
         s8 c = *func_00276568();
         s32 i;
         for (i = 0; i < cnt; i++) {
-            E2a7* e = &D_0035f600->e[i];
+            E2a7* e = &jm_mini_game_work->e[i];
             if (c == e->a && e->b < 0) break;
         }
         n = i;
-        if (n >= func_0028afa8(D_0035f200)) n = func_0028afa8(D_0035f200) - 1;
+        if (n >= func_0028afa8(jiminy_list_sel)) n = func_0028afa8(jiminy_list_sel) - 1;
     }
-    Tz__Select__SetSelectTop(D_0035f200, n);  // obj_set_signed18
+    Tz__Select__SetSelectTop(jiminy_list_sel, n);  // obj_set_signed18
 }
 }  // namespace n002a7d10
 
@@ -582,7 +582,7 @@ struct T2a7d { u32 pad[2]; s32 count; u32 pad2; E2a7d e[1]; };
 struct P2a7d { s16 a; s16 b; };
 struct O2a7d { s32 count; P2a7d e[64]; };
 union U2a7d { O2a7d* p; u32 w; s16 h; };
-extern U2a7d D_0035f600 asm("D_0035f600");
+extern U2a7d jm_mini_game_work asm("jm_mini_game_work");
 T2a7d* func_00294000(s32) asm("func_00294000");
 void memset(void*, s32, u32) asm("memset");
 u8* func_001d56c8(u16) asm("func_001d56c8");
@@ -598,21 +598,21 @@ void Tz__JmMiniGame__ChkMGameInfo(void)
     s32 i = 0;
     T2a7d* t = func_00294000(7);
     E2a7d* es = t->e;
-    memset(D_0035f600.p, 0, 260);
+    memset(jm_mini_game_work.p, 0, 260);
     for (; i < t->count; i++) {
         E2a7d* e = &es[i];
         if (Ge2a7d(*func_001d56c8(e->h6)) || func_00276c18()) {
-            if (n == 0 || D_0035f600.p->e[n - 1].a != e->id) {
-                D_0035f600.p->e[n].a = e->id;
-                D_0035f600.p->e[n].b = -1;
+            if (n == 0 || jm_mini_game_work.p->e[n - 1].a != e->id) {
+                jm_mini_game_work.p->e[n].a = e->id;
+                jm_mini_game_work.p->e[n].b = -1;
                 n++;
             }
-            D_0035f600.p->e[n].a = es[i].id;
-            D_0035f600.p->e[n].b = i;
+            jm_mini_game_work.p->e[n].a = es[i].id;
+            jm_mini_game_work.p->e[n].b = i;
             n++;
         }
     }
-    D_0035f600.p->count = n;
+    jm_mini_game_work.p->count = n;
 }
 }  // namespace n002a7dc8
 
@@ -648,7 +648,7 @@ extern u8* D_0035f604 asm("D_0035f604");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
-extern s32 D_0035f210 asm("D_0035f210");
+extern s32 jiminy_layout asm("jiminy_layout");
 /*TARGET 002a7f58*/
 /* 002a7f58: sets up 10 rows of three sprites (two 436-byte items in D_0035f604's table at 872 bytes per row,
    plus one 408-byte item at w+0xa998), each placed from its parent and given draw flags 0x60000008. */
@@ -666,7 +666,7 @@ void Tz__JmMiniGame__CreateList(void) {
     u8* a;
     for (; i < 10; i++) {
         a = D_0035f604 + off;
-        func_0028d980(a, base, D_0035f14c, D_0035f148, D_0035f210, 108, -1, -1, 0);
+        func_0028d980(a, base, D_0035f14c, D_0035f148, jiminy_layout, 108, -1, -1, 0);
         s32 x = func_0023aa78(a + 24);
         s32 y = func_0023aa18(a + 24);
         s32 z = func_0023aa38(a + 24);
@@ -678,7 +678,7 @@ void Tz__JmMiniGame__CreateList(void) {
         *(u32*)(a + 420) = f;
         func_00138c10(a, 2);
         a = D_0035f604 + off + 436;
-        func_0028d980(a, base + 1, D_0035f14c, D_0035f148, D_0035f210, 2, -1, -1, 0);
+        func_0028d980(a, base + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, -1, 0);
         func_00139620(a);
         func_00138c68(a, y, z);
         func_0028dcc0(a, D_0035f604 + off);
@@ -687,7 +687,7 @@ void Tz__JmMiniGame__CreateList(void) {
         *(u32*)(a + 420) = f;
         *(s32*)(a + 432) = 1;
         *(u8**)(a + 408) = D_0035f604 + i * 32 + 8720;
-        func_0028d8c0(q, base + 2, D_0035f14c, D_0035f148, D_0035f210, 2, -1, 0);
+        func_0028d8c0(q, base + 2, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
         func_0028dcc0(q, a);
         q += 408;
     }

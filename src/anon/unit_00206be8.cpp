@@ -65,14 +65,14 @@ struct Slot206b {
     u8 pad24[0xc];
 };
 struct List206b { u8 pad0[8]; u32 count; u8 padc[8]; Slot206b* slots; };
-extern Work206b* D_01d9e6e8 asm("D_01d9e6e8");
-extern Bank206b* D_01d9e6e4 asm("D_01d9e6e4");
-extern State206b* D_01d9e6e0 asm("D_01d9e6e0");
-extern s32 D_01d9ea9c asm("D_01d9ea9c");
+extern Work206b* ppp_cur_pobj asm("ppp_cur_pobj");
+extern Bank206b* ppp_data_header asm("ppp_data_header");
+extern State206b* ppp_part_mng asm("ppp_part_mng");
+extern s32 ppp_stop asm("ppp_stop");
 extern u8* D_01d9eaa4 asm("D_01d9eaa4");
 extern FMTX206 D_01d9e730 asm("D_01d9e730");
-extern FMTX206 D_01d9e8c0 asm("D_01d9e8c0");
-extern f32 D_00359a20[] asm("D_00359a20");
+extern FMTX206 ppp_proj_matrix asm("ppp_proj_matrix");
+extern f32 ppp_sin_table[] asm("ppp_sin_table");
 void sceVu0ApplyMatrix(f32* out, f32 (*m)[4], f32* in) asm("sceVu0ApplyMatrix");
 // sceVu0ApplyMatrix
 void sceVu0MulMatrix(f32 (*out)[4], f32 (*a)[4], f32 (*b)[4]) asm("sceVu0MulMatrix");
@@ -91,7 +91,7 @@ void draw_lamp(List206b* list) {
     FMTX206 local;
     u32 i;
     p.x18 = 0;
-    p.viewMtx = D_01d9e6e8->view;
+    p.viewMtx = ppp_cur_pobj->view;
     *(u64*)p.x08 = 0;
     for (i = 0; i < list->count; i++) {
         Slot206b* s = &list->slots[i];
@@ -116,11 +116,11 @@ void draw_lamp(List206b* list) {
         if (e->x11) p.flags |= 0x400;
         u16 frame = s->frame;
         if (e->anim == 0xffff) continue;
-        AnimRef206b* ref = &D_01d9e6e4->anims[e->anim];
+        AnimRef206b* ref = &ppp_data_header->anims[e->anim];
         p.rgba[0] = e->rgb[0];
         p.rgba[1] = e->rgb[1];
         p.rgba[2] = e->rgb[2];
-        f32 f = D_00359a20[(s->phase & 0xffff) >> 4];
+        f32 f = ppp_sin_table[(s->phase & 0xffff) >> 4];
         if (f < 0.0f) f = -f;
         s32 a = e->alpha - (u8)(s32)(e->flicker * f);
         if (a < 0) a = 0;
@@ -129,26 +129,26 @@ void draw_lamp(List206b* list) {
         Frame206b* fr = &anim->frames[frame];
         u8* data = (u8*)anim + fr->dataOfs;
         p.localMtx = 0;
-        sceVu0UnitMatrix(D_01d9e6e8->view);
-        D_01d9e6e8->view[0][0] = e->scale[0];
-        D_01d9e6e8->view[1][1] = e->scale[1];
-        D_01d9e6e8->view[2][2] = e->scale[2];
-        sceVu0CopyMatrix(D_01d9e6e8->world, D_01d9e6e8->view);
-        sceVu0CopyVector(D_01d9e6e8->world[3], s->pos);
-        sceVu0ApplyMatrix(D_01d9e6e8->view[3], D_01d9e730, s->pos);
+        sceVu0UnitMatrix(ppp_cur_pobj->view);
+        ppp_cur_pobj->view[0][0] = e->scale[0];
+        ppp_cur_pobj->view[1][1] = e->scale[1];
+        ppp_cur_pobj->view[2][2] = e->scale[2];
+        sceVu0CopyMatrix(ppp_cur_pobj->world, ppp_cur_pobj->view);
+        sceVu0CopyVector(ppp_cur_pobj->world[3], s->pos);
+        sceVu0ApplyMatrix(ppp_cur_pobj->view[3], D_01d9e730, s->pos);
         if (e->hasOffset) {
-            sceVu0CopyMatrix(local, D_01d9e6e8->view);
+            sceVu0CopyMatrix(local, ppp_cur_pobj->view);
             local[3][0] += e->offset[0];
             local[3][1] += e->offset[1];
             local[3][2] += e->offset[2];
-            sceVu0MulMatrix(local, D_01d9e8c0, local);
+            sceVu0MulMatrix(local, ppp_proj_matrix, local);
             p.localMtx = local;
         }
-        sceVu0MulMatrix(D_01d9e6e8->view, D_01d9e8c0, D_01d9e6e8->view);
+        sceVu0MulMatrix(ppp_cur_pobj->view, ppp_proj_matrix, ppp_cur_pobj->view);
         p.packet = D_01d9eaa4;
         D_01d9eaa4 = func_0021d048(data, &p, ref->x4);
-        if (D_01d9ea9c != 0) continue;
-        if (D_01d9e6e0->flags & 0xff0000ff00ULL) continue;
+        if (ppp_stop != 0) continue;
+        if (ppp_part_mng->flags & 0xff0000ff00ULL) continue;
         s->time += e->speed;
         if (s->time >= fr->duration) {
             s->time -= fr->duration;
@@ -198,7 +198,7 @@ void func_00207020(u8* base, u8* c) {
 namespace n00207050 {
 // 0x001dffd8: definition moved into src/anon/unit_001deb58.cpp
 
-extern u32 D_01d9e6e4 asm("D_01d9e6e4");
+extern u32 ppp_data_header asm("ppp_data_header");
 void pppFree(u32, u32) asm("pppFree");
 /*TARGET 00207050*/
 // Releases the three handles at +12/+16/+20 of the sub-block.
@@ -206,9 +206,9 @@ void pppRyjMegaPlaceDes(u8* p, u8* d) asm("pppRyjMegaPlaceDes");
 // Releases the three handles at +12/+16/+20 of the sub-block.
 void pppRyjMegaPlaceDes(u8* p, u8* d) {
     u32* s = (u32*)(p + **(s32**)(d + 12) + 160);
-    if (s[3]) { pppFree(D_01d9e6e4, s[3]); s[3] = 0; }
-    if (s[4]) { pppFree(D_01d9e6e4, s[4]); s[4] = 0; }
-    if (s[5]) { pppFree(D_01d9e6e4, s[5]); s[5] = 0; }
+    if (s[3]) { pppFree(ppp_data_header, s[3]); s[3] = 0; }
+    if (s[4]) { pppFree(ppp_data_header, s[4]); s[4] = 0; }
+    if (s[5]) { pppFree(ppp_data_header, s[5]); s[5] = 0; }
 }
 }  // namespace n00207050
 

@@ -13,9 +13,9 @@ static inline u32 Key4(s8* k) { return k[0] | k[1] << 8 | k[2] << 16 | k[3] << 2
 extern "C" {
 extern u8 D_00350388;
 extern u8 D_003503e0[];
-extern u8 D_00350e48[];
+extern u8 ys_voice_ee_vtable[];
 extern u8 D_0032f054;
-extern StdGlobal34e948* D_0034e948;
+extern StdGlobal34e948* ys_player;
 void YS__OBJ__OBJ(void*, u32, u32*, s32, s32);
 void* bar_find_nth(s32, s32, s32);
 u8* bar_find_named(void*, s32, s32, s32);  // find_entry16_by_half_word
@@ -99,7 +99,7 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
     *(s32*)(s0 + 4) = 0;
     *(s32*)(s0 + 0xC) = 0;
     *(s32*)(s0 + 0x10) = 0;
-    ((StdObj*)p)->voice_obj.vt = (u32)D_00350e48;
+    ((StdObj*)p)->voice_obj.vt = (u32)ys_voice_ee_vtable;
     YS__SINGLETON_SE__SINGLETON_SE(&((StdObj*)p)->se[0]);
     YS__SINGLETON_SE__SINGLETON_SE(&((StdObj*)p)->se[1]);
     *(s32*)&((StdObj*)p)->flags_588 |= 1;
@@ -116,7 +116,7 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
                 *(s32*)(s0 + 8) = -1;
                 *(s32*)(s0 + 0x14) = 0x1800;
                 *(s32*)(s0 + 0x10) = 0;
-                ((StdObj*)p)->voice_obj.vt = (u32)D_00350e48;
+                ((StdObj*)p)->voice_obj.vt = (u32)ys_voice_ee_vtable;
                 ((StdObjVoice*)s0)->data = (void*)t;  // a pointer field: no alias with the int stores
                 *(s32*)(s0 + 4) = 2;
                 ((StdObj*)p)->voice = (u32)s0;
@@ -278,7 +278,7 @@ void YS::STDOBJ::set_special_command(int cmd)
     void* h = (void*)sub->bar;
     u32 a = r1->data;
     StdBarEntry* r2 = (StdBarEntry*)bar_find_named(h, 25, ID4(D_0036d0c8), 0);
-    u8* o = D_0034e948->field_b44;
+    u8* o = ys_player->field_b44;
     YS__PLAYER_COMMAND__set_special_command(o, cmd, a, r2->data, self);
     recom_release_and_init(o + 2552);
     ((StdObj*)self)->flags_10c |= 0x800;
@@ -288,7 +288,7 @@ void YS::STDOBJ::set_special_command(int cmd)
 void YS__STDOBJ__reset_special_command(u8* p, u32, u32, u32)
 {
     if (((StdObj*)p)->flags_10c & 0x800) {
-        u8* o = D_0034e948->field_b44;
+        u8* o = ys_player->field_b44;
         ((void (*)(void*))(*(void***)o)[6])(o);
         ((StdObj*)p)->special_cmd_count -= 1;
         ((StdObj*)p)->flags_10c &= ~0x800;

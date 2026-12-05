@@ -71,11 +71,11 @@ U2CA0E0_CHECK(GLandingItem, field_19c, 0x19c);
 U2CA0E0_CHECK(GLandingItem, field_1a0, 0x1a0);
 U2CA0E0_CHECK(GLandingItem, field_1b0, 0x1b0);
 
-// Allocator reached through D_00347f80+0x14: vtbl[0] allocates, vtbl[1] frees.
+// Allocator reached through dk_obj2d_heap+0x14: vtbl[0] allocates, vtbl[1] frees.
 struct U2ca0e0Heap {
     void** vtbl;                // 0x00
 };
-// Object D_00347f80 points to (only the heap pointer is used here).
+// Object dk_obj2d_heap points to (only the heap pointer is used here).
 struct U2ca0e0Root {
     u8 pad_0x0[0x14];
     U2ca0e0Heap* heap;          // 0x14

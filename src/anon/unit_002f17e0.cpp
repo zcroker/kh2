@@ -17,7 +17,7 @@ void func_001dc818(u32);
 u32 ryj_EFFECT_is_alive(u32) asm("_ZN3ryj6EFFECT8is_aliveEv");
 
 const char* D_00363c20 = "70landing.bar";
-u32 D_00363c24;
+u32 ys_landing_list;
 static u32 D_01e2c0d0;
 
 extern "C" {
@@ -29,7 +29,7 @@ u32 YS__LANDING__ReadRequest(void) {
 void YS__LANDING__Init(void) {
     u32 v = func_001708f8(D_00363c20, -1);
     D_01e2c0d0 = v;
-    D_00363c24 = *(u32*)(bar_find_nth(v, 2, 0) + 8);
+    ys_landing_list = *(u32*)(bar_find_nth(v, 2, 0) + 8);
 }
 
 void func_002f1850(void) {
@@ -40,7 +40,7 @@ void func_002f1850(void) {
 }
 
 u32 YS__LANDING__GetList(void) {
-    return D_00363c24;
+    return ys_landing_list;
 }
 
 u32 YS__LANDING__GetSqd(void) {

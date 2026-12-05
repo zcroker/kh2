@@ -12,10 +12,10 @@ namespace ryj {
     };
 }  // namespace ryj
 
-ryj::PAX D_0034c6f0 asm("D_0034c6f0");
-u8 D_0034c70c asm("D_0034c70c");  // the PAX holds the map's effects
+ryj::PAX dk_map_pax asm("dk_map_pax");
+u8 dk_map_pax_exist asm("dk_map_pax_exist");  // the PAX holds the map's effects
 u8 D_0034c70d asm("D_0034c70d");
-u64 D_0034c710 asm("D_0034c710");  // visible groups, one bit each
+u64 dk_map_group_mask asm("dk_map_group_mask");  // visible groups, one bit each
 
 extern "C" {
 void ryj__PAX__start_group(void*, s32, s32, s32, s32, s32);
@@ -47,9 +47,9 @@ void dk__Map__clearFlag140(void)
     u8* o = 0;
     dk__Octree__clearFlag140();
     bgobj_global_flag_clear();
-    if (D_0034c70c != 1) return;
+    if (dk_map_pax_exist != 1) return;
     for (s32 i = 0; i < 64; i++) {
-        while ((o = ryj__PAX__each_group(&D_0034c6f0, i, o))) {
+        while ((o = ryj__PAX__each_group(&dk_map_pax, i, o))) {
             if (func_001dc9e0(o)) set_flag_bit21(o, 0);
         }
     }
@@ -60,9 +60,9 @@ void func_0015f340(void)
     u8* o = 0;
     dk__Octree__setFlag140();
     bgobj_global_flag_set();
-    if (D_0034c70c != 1) return;
+    if (dk_map_pax_exist != 1) return;
     for (s32 i = 0; i < 64; i++) {
-        while ((o = ryj__PAX__each_group(&D_0034c6f0, i, o))) {
+        while ((o = ryj__PAX__each_group(&dk_map_pax, i, o))) {
             if (func_001dc9e0(o)) set_flag_bit21(o, 1);
         }
     }
@@ -73,9 +73,9 @@ void func_0015f3e8(void)
     dk__Octree__releaseHideSky();
     for (s32 i = 0; i < 64; i++) {
         u64 bit = (u64)1 << i;
-        if (!(D_0034c710 & bit)) continue;
+        if (!(dk_map_group_mask & bit)) continue;
         dk__ObjEntry__show(i);
-        if (D_0034c70c == 1) ryj__PAX__start_group(&D_0034c6f0, i, 1, 2, 0, 0);
+        if (dk_map_pax_exist == 1) ryj__PAX__start_group(&dk_map_pax, i, 1, 2, 0, 0);
     }
 }
 
@@ -84,9 +84,9 @@ void dk__Map__hideAll(void)
     dk__Octree__forceHideSky();
     for (s32 i = 0; i < 64; i++) {
         u64 bit = (u64)1 << i;
-        if (!(D_0034c710 & bit)) continue;
+        if (!(dk_map_group_mask & bit)) continue;
         dk__ObjEntry__hide(i);
-        if (D_0034c70c == 1) ryj__PAX__kill_group(&D_0034c6f0, i);
+        if (dk_map_pax_exist == 1) ryj__PAX__kill_group(&dk_map_pax, i);
     }
 }
 
@@ -97,13 +97,13 @@ void dk__Map__drawAll(void)
     u8* p;
     dk__Octree__releaseHideSky();
     for (i = 0; i < 64; i++) {
-        if ((D_0034c710 & (one << i)) != 0) dk__BgObj__showGroup(i);
+        if ((dk_map_group_mask & (one << i)) != 0) dk__BgObj__showGroup(i);
     }
     p = 0;
-    if (D_0034c70c == 1) {
+    if (dk_map_pax_exist == 1) {
         s32 j;
         for (j = 0; j < 64; j++) {
-            while ((p = ryj__PAX__each_group(&D_0034c6f0, j, p)) != 0) {
+            while ((p = ryj__PAX__each_group(&dk_map_pax, j, p)) != 0) {
                 if (func_001dc9e0(p)) func_001dcc48(p);
             }
         }
@@ -117,13 +117,13 @@ void dk__Map__noDrawAll(void)
     u8* p;
     dk__Octree__forceHideSky();
     for (i = 0; i < 64; i++) {
-        if ((D_0034c710 & (one << i)) != 0) dk__BgObj__hideGroup(i);
+        if ((dk_map_group_mask & (one << i)) != 0) dk__BgObj__hideGroup(i);
     }
     p = 0;
-    if (D_0034c70c == 1) {
+    if (dk_map_pax_exist == 1) {
         s32 j;
         for (j = 0; j < 64; j++) {
-            while ((p = ryj__PAX__each_group(&D_0034c6f0, j, p)) != 0) {
+            while ((p = ryj__PAX__each_group(&dk_map_pax, j, p)) != 0) {
                 if (func_001dc9e0(p)) func_001dcc30(p);
             }
         }
@@ -133,5 +133,5 @@ void dk__Map__noDrawAll(void)
 u32 dk__Map__showSky(u32 a) { return dk__Octree__showSky(a); }
 u32 dk__Map__hideSky(u32 a) { return dk__Octree__hideSky(a); }
 
-u8 dk__Map__isOnGroup(u32 g) { return (D_0034c710 >> g) & 1; }
+u8 dk__Map__isOnGroup(u32 g) { return (dk_map_group_mask >> g) & 1; }
 }

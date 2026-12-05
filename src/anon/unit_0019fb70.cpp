@@ -43,8 +43,8 @@ void YS__ACTION_BLOW__start(u32 a0, u8* a1) {
         "vwaitq\n\t"
         "cfc2.ni $8,$22\n\t"
         "mtc1 $8,$f1\n\t"
-        "lui $15,%%hi(D_00352130)\n\t"
-        "lw $14,%%lo(D_00352130)($15)\n\t"
+        "lui $15,%%hi(ys_pref_player)\n\t"
+        "lw $14,%%lo(ys_pref_player)($15)\n\t"
         "lwc1 $f0,28($14)\n\t"
         "mul.s $f1,$f1,$f0\n\t"
         "sw $0,248(%1)\n\t"
@@ -87,20 +87,20 @@ struct V4fbe0 {
 } __attribute__((aligned(16)));
 struct Prmfbe0 { u8 pad[24]; f32 a; u8 pad2[4]; f32 b; };
 struct Objfbe0 { u8 pad[32]; V4fbe0 vel; u8 pad2[244 - 48]; f32 f244; f32 f248; u8 pad3[288 - 252]; f32 f288; };
-extern "C" { extern Prmfbe0* D_00352130; }
-extern "C" { extern f32 D_00349e10; }
-extern f32 D_00349e10_b asm("D_00349e10");
-extern Prmfbe0* D_00352130_b asm("D_00352130");
+extern "C" { extern Prmfbe0* ys_pref_player; }
+extern "C" { extern f32 dk_vsync_func_frame_time; }
+extern f32 D_00349e10_b asm("dk_vsync_func_frame_time");
+extern Prmfbe0* D_00352130_b asm("ys_pref_player");
 V4fbe0 YS__ACTION_BLOW__calc_movement(void* unused, Objfbe0* o) asm("YS__ACTION_BLOW__calc_movement");
 V4fbe0 YS__ACTION_BLOW__calc_movement(void* unused, Objfbe0* o) {
-    o->f248 = o->f248 + D_00349e10;
+    o->f248 = o->f248 + dk_vsync_func_frame_time;
     V4fbe0 r;
     r = o->vel;
     r.y = 0;
     f32 B, C, D;
     register f32 L asm("$f3") = r.normalize();
     register f32 K asm("$f3") = L; asm("" : "+f"(K));                                                                   
-    f32 P = D_00352130->a;
+    f32 P = ys_pref_player->a;
     f32 A = L * P;
     f32 M = o->f244;
     if (!(M < A)) A = M;
@@ -833,14 +833,14 @@ struct Vec4 {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 f32 YS__ACTION_JUMP__calc_movement_y(void*, void*) asm("YS__ACTION_JUMP__calc_movement_y");
 Vec4 kn__MotionPrototype0__calcLimitValue(f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 s32 YS__MOTION__is_in_loop(void*) asm("YS__MOTION__is_in_loop");
 Vec4 YS__ACTION_DUSKJUMP__calc_movement(void* a, u8* o) asm("YS__ACTION_DUSKJUMP__calc_movement");
 Vec4 YS__ACTION_DUSKJUMP__calc_movement(void* a, u8* o) {
     Vec4 r;
-    f32 t = ((YsObj*)o)->field_d0 + D_00349e10;
+    f32 t = ((YsObj*)o)->field_d0 + dk_vsync_func_frame_time;
     if (t < ((YsObj*)o)->field_d4) {
         ((YsObj*)o)->field_d0 = t;
         r.y = YS__ACTION_JUMP__calc_movement_y(a, o);
@@ -1005,7 +1005,7 @@ struct Dst {
 };
 struct Src { u16 h0; u16 id; u16 v[32]; u16 m44; u16 m46; u16 k[7]; };
 struct G { u8 pad[300]; f32 f; };
-extern G* D_00352130 asm("D_00352130");
+extern G* ys_pref_player asm("ys_pref_player");
 u16* entry12_by_index(u16) asm("entry12_by_index");
 u16* get_global_35c63c(void) asm("get_global_35c63c");
 void YS__SHEET__set(Dst* d, Src* s) asm("YS__SHEET__set");
@@ -1026,7 +1026,7 @@ void YS__SHEET__set(Dst* d, Src* s) {
     d->w1a0 = (r * s->m44 + 9999) / 10000;
     d->w1a4 = (r * s->m46 + 9999) / 10000;
     for (i = 0; i < 7; i++) d->b1a8[i] = s->k[i];
-    d->f1c4 = D_00352130->f;
+    d->f1c4 = ys_pref_player->f;
     d->src = s;
 }
 }  // namespace n001a0ee0
@@ -1085,12 +1085,12 @@ W447E1a1* enemy_sheet_find_or_alloc(u32 a0)
 // ---- 001a11b0 from src/anon/tiny_jal_wrappers_reloc.cpp
 namespace n001a11b0 {
 u32 YS__SAVERAM_BATTLE__get_formram(u32, u32, u32, u32) asm("_Z31YS__SAVERAM_BATTLE__get_formramjjjj");
-extern u8 D_0032e020 asm("D_0032e020");
+extern u8 saveram_battle asm("saveram_battle");
 u32 func_001a11b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001a11b0jjjj");
 u32 func_001a11b0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
-    r4 = (u32)&D_0032e020;
+    r4 = (u32)&saveram_battle;
     r2 = YS__SAVERAM_BATTLE__get_formram(r4, r5, r6, r7);
     *(u32*)((u32)r16 + (s32)(584)) = r2;
     return r2;
@@ -1229,7 +1229,7 @@ void SHEET_reload(void* s) {
 // ---- 001a1490 from src/anon/batch_wcx.cpp
 namespace n001a1490 {
 extern u8 D_01c62fb8[] asm("D_01c62fb8");
-extern u8 D_0032e020[] asm("D_0032e020");
+extern u8 saveram_battle[] asm("saveram_battle");
 u8* entry_pool_next_unused(u8*, u8*) asm("entry_pool_next_unused");
 void YS__SHEET__save(u8*) asm("YS__SHEET__save");
 u8* YS__SHEET__alloc(void) asm("YS__SHEET__alloc");
@@ -1248,7 +1248,7 @@ u8* YS__SHEET__AllocParty(s32 k)
     }
     o = YS__SHEET__alloc();
     ((YsSheet*)o)->part_id = k;
-    *(u32*)&((YsSheet*)o)->partram = YS__SAVERAM_BATTLE__get_partram(D_0032e020, k);
+    *(u32*)&((YsSheet*)o)->partram = YS__SAVERAM_BATTLE__get_partram(saveram_battle, k);
     return o;
 }
 }  // namespace n001a1490
@@ -1267,7 +1267,7 @@ u32 func_001a1540(u32 a0) {
 
     s0 = YS__SHEET__alloc();
     *(u32*)&((YsSheet*)s0)->part_id = s1;
-    u32 r = YS__SAVERAM_BATTLE__get_partram((u32)&D_0032e020, 1);
+    u32 r = YS__SAVERAM_BATTLE__get_partram((u32)&saveram_battle, 1);
     YS__SHEET__load(s0, r);
     YS__SHEET__add_hp(s0, *(u32*)&((YsSheet*)s0)->max_hp, 0, 0);
     return s0;
@@ -1284,7 +1284,7 @@ u32 func_001a15d0(u32 a0, s32 a1) {
     if (s0) {
         if (s1 == 1 || s1 == 14) {
             if (*(u32*)&((YsSheet*)s0)->saveram == 0) {
-                *(u32*)&((YsSheet*)s0)->saveram = (u32)&D_0032e020;
+                *(u32*)&((YsSheet*)s0)->saveram = (u32)&saveram_battle;
             }
             if (s2 >= 0) {
                 func_001a11b0(s0, (u32)s2);
@@ -1337,7 +1337,7 @@ u32 func_001a1728(u32 a0, u32 a1) {
     u32 s1 = YS__SHEET__alloc();
     *(u32*)&((YsSheet*)s1)->part_id = s2;
 
-    u32 s3 = (u32)&D_0032e020;
+    u32 s3 = (u32)&saveram_battle;
     *(u32*)&((YsSheet*)s1)->partram = YS__SAVERAM_BATTLE__get_partram(s3, s2);
 
     if (s2 == 1 || s2 == 14) {
@@ -1428,7 +1428,7 @@ u32 func_001a1990(u32 a0, s32 a1) {
     s32 s0 = a1;
     if (YS__SHEET__is_mpdrive(a0)) {
         if (s0 > 0) {
-            f32 k = ((YsParam*)D_00352130)->field_7c;
+            f32 k = ((YsParam*)ys_pref_player)->field_7c;
             f32 v = (f32)s0 * k;
             sheet_add_mpdrive_time(s1, -v);
         }
@@ -1554,11 +1554,11 @@ void YS__SHEET__add_drive_time(u8* p, f32 d) {
 
 // ---- 001a1c30 from src/anon/tiny_auto80_queue.cpp
 namespace n001a1c30 {
-extern u32 D_00352130 asm("D_00352130");
+extern u32 ys_pref_player asm("ys_pref_player");
 s32 sheet_drive_gauge_level(u32 a0) asm("_Z23sheet_drive_gauge_levelj");
 s32 sheet_drive_gauge_level(u32 a0) {
     f32 cur = ((YsSheet*)a0)->drive_time;
-    s32 out = (s32)(cur / ((YsParam*)D_00352130)->field_68);
+    s32 out = (s32)(cur / ((YsParam*)ys_pref_player)->field_68);
     if (cur == ((YsSheet*)a0)->drive_time_max) {
         out -= 1;
     }
@@ -1580,12 +1580,12 @@ void YS__SHEET__max_drive(u32 a0) {
 
 // ---- 001a1c90 from src/yasui/libys/sheet.cpp
 namespace YS {
-extern u32 D_00352130 asm("D_00352130");
+extern u32 ys_pref_player asm("ys_pref_player");
 void SHEET::start_drive(s32 a1, s32 a2) {
     a2 += 3;
     ((YsSheet*)this)->drive_form = (u8)a1;
     ((YsSheet*)this)->field_1b3 = (u8)a2;
-    f32 v = ((YsParam*)D_00352130)->field_68 * (f32)a2;
+    f32 v = ((YsParam*)ys_pref_player)->field_68 * (f32)a2;
     ((YsSheet*)this)->drive_time_max = v;
     ((YsSheet*)this)->drive_time = v;
 }
@@ -1603,7 +1603,7 @@ u32 func_001a1cc0(u32 a0, u32 a1, u32 a2) {
     YS__SHEET__add_hp(s0, v1, z, z);
     func_001a1a50(s0, 0);
     if (s1 == 6) {
-        s2 = *(u32*)&((YsParam*)D_00352130)->field_8c - 2;
+        s2 = *(u32*)&((YsParam*)ys_pref_player)->field_8c - 2;
     }
     return func_001a1c90(s0, 2, s2);
 }
@@ -1754,7 +1754,7 @@ struct W1635Param {
     u8 pad98[0x178 - 0x98];
     s32 x178;                      
 };
-extern W1635Param* D_00352130 asm("D_00352130");
+extern W1635Param* ys_pref_player asm("ys_pref_player");
 W1635Info* func_00177860(W1635Obj*) asm("func_00177860");
 s32 YS__OBJ__is_exist(W1635Obj*) asm("YS__OBJ__is_exist");
 s32 YS__SHEET__is_mpdrive(W1635Sheet*) asm("YS__SHEET__is_mpdrive");
@@ -1809,14 +1809,14 @@ s32 YS__SHEET__calc_damage(W1635Sheet* s, W1635Attack* a, W1635AttackData* ad, s
         v = YS__SHEET__adjust_lose_count(s, v);
         if (YS__OBJ__is_exist(s->owner)) {
             W1635Obj* ow = s->owner;
-            if ((ow->flags & 0x80) && W1635_is6(ow)) v = (s32)(v * D_00352130->f94);
+            if ((ow->flags & 0x80) && W1635_is6(ow)) v = (s32)(v * ys_pref_player->f94);
         }
         v = YS__SHEET__adjust_element_ability(s, v, sh, ad);
         v = YS__SHEET__adjust_combo_damage(s, v, sh, ad);
         break;
     }
     }
-    if ((s32)(s->g[idx].max * s->f240) >= s->g[idx].cur) v = (v * D_00352130->x178 + 99) / 100;
+    if ((s32)(s->g[idx].max * s->f240) >= s->g[idx].cur) v = (v * ys_pref_player->x178 + 99) / 100;
     return v;
 }
 }  // namespace n001a1e20
@@ -1847,14 +1847,14 @@ s32 YS__SHEET__adjust_game_level(u8* a, s32 v, u8* b) {
 
 // ---- 001a2200 from src/anon/batch_wcx.cpp
 namespace n001a2200 {
-extern u32 D_0034f240 asm("D_0034f240");
+extern u32 ys_status_flags asm("ys_status_flags");
 u8* func_001ba158(void) asm("func_001ba158");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 YS__SHEET__adjust_lose_count(u8* p, s32 n) asm("YS__SHEET__adjust_lose_count");
 s32 YS__SHEET__adjust_lose_count(u8* p, s32 n)
 {
     if (n <= 0) return n;
-    if (!(D_0034f240 & 0x20000)) return n;
+    if (!(ys_status_flags & 0x20000)) return n;
     s32 c = *(s32*)(func_001ba158() + 8) + 1;
     if (c < 2) return n;
     if (YS__OBJ__is_exist((u8*)((YsSheet*)p)->owner) && (((YsSheet*)p)->owner->flags & 0x80)) {

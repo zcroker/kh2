@@ -19,16 +19,16 @@ void Ti__IntervalVoice__clear_all(void);
 }
 void Ti__MiniGame__create_task(s32 n, E16* e);
 
-extern u8 D_00361f70[];
+extern u8 ti_mini_game_vtable[];
 extern u8 D_00361f40[];
-extern MG* D_00361f60;
+extern MG* ti_mini_game_current;
 
 MG::MG(s32 kind_, s32 arg_, s32 heap) : kind(kind_), arg(arg_) {
-    vt = (MGVt*)D_00361f70;
+    vt = (MGVt*)ti_mini_game_vtable;
     drawn = 0;
     f5c = 0;
     f60 = 0;
-    D_00361f60 = this;
+    ti_mini_game_current = this;
     active = 0;
     Ti__MiniGame__create_task(2, (E16*)D_00361f40);
     Ti__MGObj__alloc_work(heap);

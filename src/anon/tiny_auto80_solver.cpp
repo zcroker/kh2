@@ -999,25 +999,25 @@ extern u8 D_001892d8;
 extern u8 D_00189740;
 extern u8 D_00197cf0;
 extern u8 D_001ba6b0;
-extern u8 D_0032b9a0;
+extern u8 title_mode;
 extern u8 D_0032b9d0;
 extern u32 D_0032b9d8;
-extern u8 D_0032ba48;
-extern u8 D_0032ba90;
+extern u8 gumi_battle_mode;
+extern u8 gumimenu_mode;
 extern u8 D_0032bb28;
 extern u8 D_003168d8;
 extern u8 D_0032de28;
-extern u8 D_0032dfd0;
+extern u8 jigsaw_bits;
 extern u8 D_003a7b60;
 extern u8 D_0033cb80;
 extern u8 D_002ef778;
 extern u8 D_00340000;
-extern u8 D_003478b0;
-extern u8 D_00347b88;
+extern u8 kn_chicken_little_vtable;
+extern u8 kn_motion_vtable;
 extern u8 D_00348698;
 extern u8 D_003486f0;
 extern u8 D_00349de8;
-extern u8 D_00349dec;
+extern u8 dk_timer_pause_flags;
 extern u8 D_00349df8;
 extern u8 D_00349dfc;
 extern u8 D_00349e28;
@@ -1028,12 +1028,12 @@ extern u32 D_0034dc9c;
 extern u8 D_00350440;
 extern u8 D_00350f28;
 extern u8 D_0035ee08;
-extern u8 D_0035ead8;
+extern u8 yi_image_vtable;
 extern u8 D_0035ed00;
 extern u8 D_0035eee0;
-extern u8 D_0035ef78;
-extern u8 D_0035f158;
-extern u8 D_00361fc8;
+extern u8 cm_top_cur_pos;
+extern u8 jiminy_cur_pos;
+extern u8 ti_mg_obj_vtable;
 extern u8 D_0036afb8;
 extern u8 D_00372348;
 extern u8 D_00374cd0;
@@ -1046,43 +1046,43 @@ extern u8 D_01c5c440;
 extern u8 D_01c61970;
 extern u8 D_01d49658;
 extern u8 D_01d5ba58;
-extern u8 D_01d9e360;
-extern u32 D_0035f304;
+extern u8 ke_lns_default_head;
+extern u32 menu_base_s_mode;
 extern u32 D_0035f308;
 extern u8 D_01dac450;
 extern u8 D_01dae480;
 extern u8 D_01dae6c0;
 extern u8 D_01e4c7a0;
 extern u8 D_01c94100;
-extern u8 D_0032bae0;
-extern u8 D_0032bb30;
+extern u8 area_current;
+extern u8 save_data;
 extern u8 D_0032da20;
-extern u8 D_0032dec0;
-extern u8 D_0032df30;
-extern u8 D_0032e020;
+extern u8 menuflag_bits;
+extern u8 saveflag_bits;
+extern u8 saveram_battle;
 extern u8 D_0032f234;
-extern u8 D_0032f274;
+extern u8 magic_mp_drive_bits;
 extern u8 D_0032fae4;
 extern u8 D_0032fb68;
 extern u8 D_0033cae8;
 extern u8 D_0033cb20;
 extern u8 D_0033cc18;
 extern u8 D_00340000;
-extern u8 D_00345cf8;
+extern u8 kn_friend_personality_vtable;
 extern u8 D_00345f10;
-extern u8 D_003461e8;
+extern u8 kn_donald_vtable;
 extern u8 D_00346220;
-extern u8 D_003464b0;
+extern u8 kn_goofy_vtable;
 extern u8 D_003464e8;
-extern u8 D_00346658;
+extern u8 kn_auron_vtable;
 extern u8 D_00346690;
 extern u8 D_003467b8;
 extern u8 D_003467f0;
-extern u8 D_00346960;
+extern u8 kn_mulan_vtable;
 extern u8 D_00346998;
-extern u8 D_00346b08;
+extern u8 kn_aladdin_vtable;
 extern u8 D_00346b40;
-extern u8 D_00346cd8;
+extern u8 kn_sparrow_vtable;
 extern u8 D_00346d10;
 extern u8 D_00346e80;
 extern u8 D_00346eb8;
@@ -1094,40 +1094,40 @@ extern u8 D_003473c8;
 extern u8 D_00347400;
 extern u8 D_00347550;
 extern u8 D_00347728;
-extern u8 D_003477a0;
+extern u8 kn_genie_vtable;
 extern u8 D_003477d8;
-extern u8 D_00347808;
-extern u8 D_00347848;
+extern u8 kn_peterpan_vtable;
+extern u8 kn_tink_vtable;
 extern u8 D_00347880;
-extern u8 D_003479a8;
-extern u8 D_00347a28;
-extern u8 D_00347bb0;
-extern u8 D_00347bd8;
-extern u8 D_00347c30;
-extern u8 D_00347c60;
-extern u8 D_00347c88;
+extern u8 kn_model_bg_vtable;
+extern u8 kn_model_skl_vtable;
+extern u8 kn_motion_prototype0_vtable;
+extern u8 kn_motion_raw_vtable;
+extern u8 kn_tex_anm_work_vtable;
+extern u8 kn_uv_scroll_work_vtable;
+extern u8 kn_vif1_packet_buffer;
 extern u8 D_00347d00;
 extern u8 D_00347d18;
-extern u8 D_00347e40;
-extern u8 D_00347e60;
-extern u8 D_00347e80;
+extern u8 dk_sprite_message_vtable;
+extern u8 dk_sprite_vtable;
+extern u8 dk_sprite_image_vtable;
 extern u8 D_00347ea0;
-extern u8 D_00347f98;
+extern u8 dk_obj2d_vtable;
 extern u8 D_00348000;
-extern u8 D_00348638;
-extern u8 D_003486d8;
-extern u8 D_00348710;
+extern u8 dk_gauge_work;
+extern u8 dk_ft4_vtable;
+extern u8 dk_obj_camera_instance;
 extern u8 D_00348d68;
 extern u8 D_00349270;
-extern u8 D_003493a0;
+extern u8 dk_fade_all;
 extern u8 D_00349b28;
 extern u8 D_00349d90;
 extern u8 D_00349e48;
 extern u8 D_00349f00;
 extern u8 D_0034b268;
-extern u8 D_0034c720;
-extern u8 D_0034d3c0;
-extern u8 D_0034d6c0;
+extern u8 dk_sky_vtable;
+extern u8 pad_ports;
+extern u8 pad_ports_logical;
 extern u8 D_0034e8a8;
 extern u8 D_0034ee08;
 extern u8 D_0034f250;
@@ -1136,68 +1136,68 @@ extern u8 D_00350388;
 extern u8 D_00350448;
 extern u8 D_00350778;
 extern u8 D_003507a0;
-extern u8 D_00350bf0;
-extern u8 D_00350c50;
-extern u8 D_00350e48;
-extern u8 D_00350e60;
-extern u8 D_00350e78;
+extern u8 ys_window_credit_vtable;
+extern u8 ys_window_vtable;
+extern u8 ys_voice_ee_vtable;
+extern u8 ys_voice_iop_vtable;
+extern u8 ys_voice_vtable;
 extern u8 D_00351100;
-extern u8 D_00351228;
+extern u8 ys_player_command_vtable;
 extern u8 D_00351248;
 extern u8 D_003512e8;
 extern u8 D_00351580;
 extern u8 D_00351da8;
 extern u8 D_00351f78;
 extern u8 D_00351ff0;
-extern u8 D_00352060;
+extern u8 ys_prize_ca_vtable;
 extern u8 D_003520d0;
-extern u8 D_00352560;
-extern u8 D_003525e8;
+extern u8 ys_mission_gauge_vtable;
+extern u8 ys_combocounter_vtable;
 extern u8 D_00352678;
 extern u8 D_003527f0;
 extern u8 D_00352878;
 extern u8 D_00352970;
 extern u8 D_00352a20;
-extern u8 D_00352a38;
+extern u8 ys_sizeblock_vtable;
 extern u8 D_00354bc0;
-extern u8 D_0035eac8;
-extern u8 D_0035eaf8;
-extern u8 D_0035eb08;
-extern u8 D_0035eb98;
-extern u8 D_0035ebd8;
-extern u8 D_0035f3a0;
-extern u8 D_0035f420;
+extern u8 yi_image_freeze_vtable;
+extern u8 yi_sequence_vtable;
+extern u8 yi_layout_vtable;
+extern u8 tz_layout_vtable;
+extern u8 tz_lay_file_vtable;
+extern u8 tz_save_file_vtable;
+extern u8 tz_light_cur_vtable;
 extern u32 D_0035f480;
-extern u8 D_0035f4b0;
+extern u8 tz_menu_file_vtable;
 extern u32 D_0035f660;
 extern u8 D_00361980;
 extern u8 D_00361b20;
-extern u8 D_00361bf0;
+extern u8 worldmap_obj_widget_vtable;
 extern u8 D_00361c40;
 extern u8 D_00361ca0;
-extern u8 D_00361da8;
-extern u8 D_00361f70;
-extern u8 D_00362060;
-extern u8 D_00362158;
+extern u8 worldmap_camera_vtable;
+extern u8 ti_mini_game_vtable;
+extern u8 ti_mg_player_vtable;
+extern u8 ti_mg_oarashi_vtable;
 extern u8 D_003621a0;
 extern u8 D_00362230;
-extern u8 D_003622c0;
+extern u8 ti_mg_oarashi_player_vtable;
 extern u8 D_00362398;
-extern u8 D_00362428;
+extern u8 ti_mg_oarashi_po_vtable;
 extern u8 D_003626a8;
 extern u8 D_00362738;
-extern u8 D_003627c8;
+extern u8 ti_mg_hachimitsu_gopher_vtable;
 extern u8 D_00362858;
-extern u8 D_00362908;
-extern u8 D_003629e8;
-extern u8 D_00362a20;
-extern u8 D_00362ad8;
+extern u8 ti_mg_hachimitsu_po_vtable;
+extern u8 ti_mg_jump_vtable;
+extern u8 ti_mg_jump_player_vtable;
+extern u8 ti_mg_jump_pooh_vtable;
 extern u8 D_00362b68;
-extern u8 D_00362c18;
-extern u8 D_00362c70;
-extern u8 D_00362cc8;
+extern u8 ti_action_po_jump_player_vtable;
+extern u8 ti_action_po_jump_roo_vtable;
+extern u8 ti_action_po_jump_tigger_vtable;
 extern u8 D_003637e0;
-extern u8 D_00363808;
+extern u8 menu_window_vtable;
 extern u8 D_00363880;
 extern u8 D_003638a8;
 extern u8 D_00363c20;
@@ -1676,7 +1676,7 @@ void kn__FriendPersonality__FriendPersonality(u32 a0, u32 a1, u32 a2, u32 a3, u3
 
 u32 duplicate_unplaced_00113688(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_00345cf8;
+    r15 = (u32)&kn_friend_personality_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00105110)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
@@ -1687,7 +1687,7 @@ u32 kn__Donald__Donald(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 
 u32 duplicate_unplaced_00114800(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_003461e8;
+    r15 = (u32)&kn_donald_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -1695,7 +1695,7 @@ u32 duplicate_unplaced_00114800(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00114828(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_003461e8;
+    r15 = (u32)&kn_donald_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -1703,7 +1703,7 @@ u32 duplicate_unplaced_00114828(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00114850(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_003461e8;
+    r15 = (u32)&kn_donald_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -1715,7 +1715,7 @@ u32 kn__Goofy__Goofy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 
 u32 duplicate_unplaced_00114918(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_003464b0;
+    r15 = (u32)&kn_goofy_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -1723,7 +1723,7 @@ u32 duplicate_unplaced_00114918(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00114940(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_003464b0;
+    r15 = (u32)&kn_goofy_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -1731,7 +1731,7 @@ u32 duplicate_unplaced_00114940(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00114968(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_003464b0;
+    r15 = (u32)&kn_goofy_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -1745,7 +1745,7 @@ u32 kn__Auron__Auron_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 
 u32 duplicate_unplaced_00114b40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00346658;
+    r15 = (u32)&kn_auron_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -1753,7 +1753,7 @@ u32 duplicate_unplaced_00114b40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00114b68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00346658;
+    r15 = (u32)&kn_auron_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -1761,7 +1761,7 @@ u32 duplicate_unplaced_00114b68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00114b90(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00346658;
+    r15 = (u32)&kn_auron_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -1803,7 +1803,7 @@ u32 kn__Mulan__Mulan(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 
 u32 duplicate_unplaced_00114d90(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00346960;
+    r15 = (u32)&kn_mulan_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -1811,7 +1811,7 @@ u32 duplicate_unplaced_00114d90(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00114db8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00346960;
+    r15 = (u32)&kn_mulan_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -1819,7 +1819,7 @@ u32 duplicate_unplaced_00114db8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00114de0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00346960;
+    r15 = (u32)&kn_mulan_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -1835,7 +1835,7 @@ u32 kn__Aladdin__Aladdin_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 
 u32 duplicate_unplaced_00114ee8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00346b08;
+    r15 = (u32)&kn_aladdin_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -1843,7 +1843,7 @@ u32 duplicate_unplaced_00114ee8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00114f10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00346b08;
+    r15 = (u32)&kn_aladdin_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -1851,7 +1851,7 @@ u32 duplicate_unplaced_00114f10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00114f38(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00346b08;
+    r15 = (u32)&kn_aladdin_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -1867,7 +1867,7 @@ u32 kn__Sparrow__Sparrow_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 
 u32 duplicate_unplaced_00115040(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00346cd8;
+    r15 = (u32)&kn_sparrow_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -1875,7 +1875,7 @@ u32 duplicate_unplaced_00115040(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00115068(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00346cd8;
+    r15 = (u32)&kn_sparrow_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -1883,7 +1883,7 @@ u32 duplicate_unplaced_00115068(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00115090(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00346cd8;
+    r15 = (u32)&kn_sparrow_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -2066,7 +2066,7 @@ u32 duplicate_unplaced_00119c88(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00119ce0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_003477a0;
+    r15 = (u32)&kn_genie_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2074,7 +2074,7 @@ u32 duplicate_unplaced_00119ce0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00119d08(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_003477a0;
+    r15 = (u32)&kn_genie_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -2086,7 +2086,7 @@ u32 kn__Peterpan__Peterpan(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 
 u32 duplicate_unplaced_0011a2f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347808;
+    r15 = (u32)&kn_peterpan_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2094,7 +2094,7 @@ u32 duplicate_unplaced_0011a2f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0011a318(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347808;
+    r15 = (u32)&kn_peterpan_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2102,7 +2102,7 @@ u32 duplicate_unplaced_0011a318(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0011a340(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347808;
+    r15 = (u32)&kn_peterpan_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -2126,7 +2126,7 @@ u32 duplicate_unplaced_0011a460(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347848;
+    r15 = (u32)&kn_tink_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -2135,14 +2135,14 @@ u32 duplicate_unplaced_0011a490(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347848;
+    r15 = (u32)&kn_tink_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_0011a4c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347848;
+    r15 = (u32)&kn_tink_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2150,7 +2150,7 @@ u32 duplicate_unplaced_0011a4c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0011a4e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347848;
+    r15 = (u32)&kn_tink_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2158,7 +2158,7 @@ u32 duplicate_unplaced_0011a4e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0011a510(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347848;
+    r15 = (u32)&kn_tink_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -2288,7 +2288,7 @@ u32 duplicate_unplaced_0011f3b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0011f550(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_003479a8;
+    r15 = (u32)&kn_model_bg_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Model__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2296,7 +2296,7 @@ u32 duplicate_unplaced_0011f550(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0011f578(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_003479a8;
+    r15 = (u32)&kn_model_bg_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Model__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2304,7 +2304,7 @@ u32 duplicate_unplaced_0011f578(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0011f5a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_003479a8;
+    r15 = (u32)&kn_model_bg_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Model__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -2321,7 +2321,7 @@ u32 kn__ModelBG__drawOnShadow(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 
 u32 duplicate_unplaced_00120778(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347a28;
+    r15 = (u32)&kn_model_skl_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Model__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2329,7 +2329,7 @@ u32 duplicate_unplaced_00120778(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_001207a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347a28;
+    r15 = (u32)&kn_model_skl_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Model__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2337,7 +2337,7 @@ u32 duplicate_unplaced_001207a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_001207c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347a28;
+    r15 = (u32)&kn_model_skl_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Model__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -2431,7 +2431,7 @@ u32 duplicate_unplaced_00127da0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00127fb8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347bb0;
+    r15 = (u32)&kn_motion_prototype0_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Motion__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2439,7 +2439,7 @@ u32 duplicate_unplaced_00127fb8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00127fe0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347bb0;
+    r15 = (u32)&kn_motion_prototype0_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Motion__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2447,7 +2447,7 @@ u32 duplicate_unplaced_00127fe0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00128008(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347bb0;
+    r15 = (u32)&kn_motion_prototype0_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Motion__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -2459,7 +2459,7 @@ u32 duplicate_unplaced_001316c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Motion__ctor)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347bd8;
+    r15 = (u32)&kn_motion_raw_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -2468,14 +2468,14 @@ u32 duplicate_unplaced_001316f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Motion__ctor)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347bd8;
+    r15 = (u32)&kn_motion_raw_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_00131720(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347bd8;
+    r15 = (u32)&kn_motion_raw_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Motion__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2483,7 +2483,7 @@ u32 duplicate_unplaced_00131720(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00131748(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347bd8;
+    r15 = (u32)&kn_motion_raw_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Motion__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2491,7 +2491,7 @@ u32 duplicate_unplaced_00131748(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00131770(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347bd8;
+    r15 = (u32)&kn_motion_raw_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Motion__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -2514,7 +2514,7 @@ u32 duplicate_unplaced_00132130(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00132540(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347c30;
+    r15 = (u32)&kn_tex_anm_work_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__AnimationWork__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2522,7 +2522,7 @@ u32 duplicate_unplaced_00132540(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00132568(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347c30;
+    r15 = (u32)&kn_tex_anm_work_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__AnimationWork__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2530,7 +2530,7 @@ u32 duplicate_unplaced_00132568(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00132590(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347c30;
+    r15 = (u32)&kn_tex_anm_work_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__AnimationWork__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -2546,7 +2546,7 @@ u32 kn__UVScrollWork__ctor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 
 u32 duplicate_unplaced_001331d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347c60;
+    r15 = (u32)&kn_uv_scroll_work_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__AnimationWork__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2554,7 +2554,7 @@ u32 duplicate_unplaced_001331d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00133200(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347c60;
+    r15 = (u32)&kn_uv_scroll_work_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__AnimationWork__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -2562,7 +2562,7 @@ u32 duplicate_unplaced_00133200(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00133228(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347c60;
+    r15 = (u32)&kn_uv_scroll_work_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__AnimationWork__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -2696,25 +2696,25 @@ u32 duplicate_unplaced_00133be8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00133d18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
-    r4 = (u32)&D_00347c88;
+    r4 = (u32)&kn_vif1_packet_buffer;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Vif1PacketBuffer__releasePacketBuffer)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 u32 duplicate_unplaced_00133f20(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
-    r4 = (u32)&D_00347c88;
+    r4 = (u32)&kn_vif1_packet_buffer;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Vif1PacketBuffer__saveCurrent)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 u32 duplicate_unplaced_00133f40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
-    r4 = (u32)&D_00347c88;
+    r4 = (u32)&kn_vif1_packet_buffer;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Vif1PacketBuffer__restoreCurrent)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 u32 duplicate_unplaced_00133f60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
-    r4 = (u32)&D_00347c88;
+    r4 = (u32)&kn_vif1_packet_buffer;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Vif1PacketBuffer__getUsedSize)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
@@ -2732,7 +2732,7 @@ u32 duplicate_unplaced_001342c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r15 = r5;
     r5 = r4;
     r7 = r6;
-    r4 = (u32)&D_00347c88;
+    r4 = (u32)&kn_vif1_packet_buffer;
     r6 = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Vif1PacketBuffer__addGsDirectPacket)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
@@ -2740,7 +2740,7 @@ u32 duplicate_unplaced_001342c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 u32 duplicate_unplaced_00134320(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
     r5 = r4;
-    r4 = (u32)&D_00347c88;
+    r4 = (u32)&kn_vif1_packet_buffer;
     r6 = 0u;
     r7 = 0u;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))forward_sub24_to_133848)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -2766,7 +2766,7 @@ u32 duplicate_unplaced_00134428(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00134470(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
-    r4 = (u32)&D_00347c88;
+    r4 = (u32)&kn_vif1_packet_buffer;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__Vif1PacketBuffer__restoreTop)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
@@ -3191,7 +3191,7 @@ u32 duplicate_unplaced_0013dd78(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 u32 duplicate_unplaced_0013dda0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
     r5 = r4;
-    r4 = (u32)&D_00348638;
+    r4 = (u32)&dk_gauge_work;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__GAUGE__getObjAt)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
@@ -3208,7 +3208,7 @@ u32 duplicate_unplaced_0013ddc0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 u32 duplicate_unplaced_0013dde8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
     r5 = r4;
-    r4 = (u32)&D_00348638;
+    r4 = (u32)&dk_gauge_work;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__GAUGE__clearObj)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
@@ -3245,7 +3245,7 @@ u32 duplicate_unplaced_0013ee58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__Ft4Base__Ft4Base)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_003486d8;
+    r15 = (u32)&dk_ft4_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -3254,7 +3254,7 @@ u32 duplicate_unplaced_0013ee88(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__Ft4Base__Ft4Base)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_003486d8;
+    r15 = (u32)&dk_ft4_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -3339,7 +3339,7 @@ u32 duplicate_unplaced_00140ce8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r2 = ((u32(*)())dk__EventCamera__resetEventInterpolation)();
     r4 = 0u;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__pushCameraNumber)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r4 = (u32)&D_00348710;
+    r4 = (u32)&dk_obj_camera_instance;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__ObjCamera__reset)(r4, r5, r6, r7, r8, r9, r10, r11);
     r2 = ((u32(*)())func_00102c80)();
     r4 = *(volatile u32*)((u32)r2 + (s32)(4));
@@ -3465,7 +3465,7 @@ void dk__OctDrawFile__drawRequestOneObject(u32 a0, u32 a1, u32 a2, u32 a3, u32 a
 
 u32 duplicate_unplaced_00149350(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7;
-    r4 = (u32)&D_0032bae0;
+    r4 = (u32)&area_current;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00149370)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
@@ -3599,7 +3599,7 @@ u32 duplicate_unplaced_0014aa80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 u32 duplicate_unplaced_0014acf8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2;
     r2 = ((u32(*)())dk__allFadeEnable)();
-    r4 = (u32)&D_003493a0;
+    r4 = (u32)&dk_fade_all;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))clear_fields_244_260)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
@@ -4578,7 +4578,7 @@ void duplicate_unplaced_001671e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5,
 
 u32 duplicate_unplaced_00167b60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
-    r16 = (u32)&D_0034d3c0;
+    r16 = (u32)&pad_ports;
     r4 = r16;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))pad_read_port)(r4, r5, r6, r7, r8, r9, r10, r11);
     r16 = (u32)((s32)r16 + (384));
@@ -4606,7 +4606,7 @@ u32 duplicate_unplaced_00167e28(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00167e70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
-    r16 = (u32)&D_0034d6c0;
+    r16 = (u32)&pad_ports_logical;
     r4 = r16;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))pad_update_logical)(r4, r5, r6, r7, r8, r9, r10, r11);
     r16 = (u32)((s32)r16 + (96));
@@ -4617,7 +4617,7 @@ u32 duplicate_unplaced_00167e70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00167ea8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
-    r16 = (u32)&D_0034d6c0;
+    r16 = (u32)&pad_ports_logical;
     r4 = r16;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))pad_lock)(r4, r5, r6, r7, r8, r9, r10, r11);
     r16 = (u32)((s32)r16 + (96));
@@ -4628,7 +4628,7 @@ u32 duplicate_unplaced_00167ea8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00167ee0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
-    r16 = (u32)&D_0034d6c0;
+    r16 = (u32)&pad_ports_logical;
     r4 = r16;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))pad_unlock)(r4, r5, r6, r7, r8, r9, r10, r11);
     r16 = (u32)((s32)r16 + (96));
@@ -4784,7 +4784,7 @@ u32 duplicate_unplaced_0016e0c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r7 = *(volatile u32*)((u32)r4 + (s32)(8));
     r5 = *(volatile u32*)((u32)r4 + (s32)(0));
     r6 = *(volatile u32*)((u32)r15 + (s32)(4));
-    r4 = (u32)&D_0032e020;
+    r4 = (u32)&saveram_battle;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__SAVERAM_BATTLE__set_partram)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
@@ -4792,7 +4792,7 @@ u32 duplicate_unplaced_0016e130(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
     r16 = r4;
     r5 = *(volatile u32*)((u32)r4 + (s32)(0));
-    r4 = (u32)&D_0032e020;
+    r4 = (u32)&saveram_battle;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__SAVERAM_BATTLE__get_formram)(r4, r5, r6, r7, r8, r9, r10, r11);
     r5 = *(volatile u32*)((u32)r16 + (s32)(4));
     r4 = r2;
@@ -5573,7 +5573,7 @@ u32 duplicate_unplaced_00181a90(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00181178)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = (u32)((s32)0u + (18505));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00181178)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r14 = (u32)&D_0032bb30;
+    r14 = (u32)&save_data;
     r15 = (u32)((s32)0u + (18));
     r13 = (u32)((s32)0u + (99));
     *(volatile u8*)((u32)r14 + (s32)(13)) = (u8)r15;
@@ -5978,7 +5978,7 @@ u32 duplicate_unplaced_00194930(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r4 = (u32)(*(volatile u8*)((u32)r15 + (s32)(1)));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__AREAINFO__Get)(r4, r5, r6, r7, r8, r9, r10, r11);
     r13 = (u32)(*(volatile u8*)((u32)r16 + (s32)(-17696)));
-    r15 = (u32)&D_0032bb30;
+    r15 = (u32)&save_data;
     r13 = (u32)(r13 + r15);
     r14 = (u32)(*(volatile u8*)((u32)r13 + (s32)(9196)));
     r14 = (u32)(r14 << 2);
@@ -6531,7 +6531,7 @@ u32 duplicate_unplaced_001a6c60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 u32 duplicate_unplaced_001a6c90(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r13, r14, r15;
     r13 = (u32)(r4 >> 5);
-    r15 = (u32)&D_0032dec0;
+    r15 = (u32)&menuflag_bits;
     r13 = (u32)(r13 << 2);
     r13 = (u32)(r13 + r15);
     r14 = *(volatile u32*)((u32)r13 + (s32)(0));
@@ -6680,7 +6680,7 @@ void func_001a9190(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 u32 duplicate_unplaced_001a91c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r14 = (u32)(r4 >> 5);
-    r15 = (u32)&D_0032df30;
+    r15 = (u32)&saveflag_bits;
     r14 = (u32)(r14 << 2);
     r14 = (u32)(r14 + r15);
     r4 = (u32)(r4 & 0x001fu);
@@ -6845,7 +6845,7 @@ u32 duplicate_unplaced_001ac258(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_001ac660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00350c50;
+    r15 = (u32)&ys_window_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r4 = (u32)(0x01c7u << 16);
@@ -6939,7 +6939,7 @@ u32 duplicate_unplaced_001adb80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_001adbc0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_0032bb30;
+    r15 = (u32)&save_data;
     r5 = (u32)((s32)0u + (-1));
     *(volatile u8*)((u32)r15 + (s32)(13605)) = (u8)0u;
     r4 = (u32)((s32)0u + (1));
@@ -7010,7 +7010,7 @@ u32 duplicate_unplaced_001af778(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_001b01d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00350e78;
+    r15 = (u32)&ys_voice_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_001b0330)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -8008,7 +8008,7 @@ u32 duplicate_unplaced_001cc048(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r7 = (u32)((s32)0u + (96));
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__PRIZE__PRIZE)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00352060;
+    r15 = (u32)&ys_prize_ca_vtable;
     r14 = (u32)(0x0035u << 16);
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     *(volatile u32*)((u32)r14 + (s32)(8272)) = r16;
@@ -8017,7 +8017,7 @@ u32 duplicate_unplaced_001cc048(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_001cc0e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16;
-    r15 = (u32)&D_00352060;
+    r15 = (u32)&ys_prize_ca_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r14 = (u32)(0x0035u << 16);
     r16 = r4;
@@ -8155,7 +8155,7 @@ u32 duplicate_unplaced_001d1cd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_001d2070(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_003525e8;
+    r15 = (u32)&ys_combocounter_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_001d2210)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -8638,7 +8638,7 @@ u32 duplicate_unplaced_001da278(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_001db7d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15;
-    r15 = (u32)&D_00352a38;
+    r15 = (u32)&ys_sizeblock_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r13 = *(volatile u32*)((u32)r4 + (s32)(4));
     r5 = *(volatile u32*)((u32)r4 + (s32)(12));
@@ -8651,7 +8651,7 @@ u32 duplicate_unplaced_001db7d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_001db808(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15, r16;
-    r15 = (u32)&D_00352a38;
+    r15 = (u32)&ys_sizeblock_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r13 = *(volatile u32*)((u32)r4 + (s32)(4));
@@ -9622,7 +9622,7 @@ void YI__IMAGE_FREEZE__IMAGE_FREEZE(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 
 
 u32 duplicate_unplaced_00236a18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_0035eac8;
+    r15 = (u32)&yi_image_freeze_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00236c38)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -9750,7 +9750,7 @@ void duplicate_unplaced_00237640(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5,
 
 u32 duplicate_unplaced_00239848(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_0035eaf8;
+    r15 = (u32)&yi_sequence_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00237238)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -9758,7 +9758,7 @@ u32 duplicate_unplaced_00239848(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00239870(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_0035eaf8;
+    r15 = (u32)&yi_sequence_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00237238)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -9766,7 +9766,7 @@ u32 duplicate_unplaced_00239870(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00239898(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_0035eaf8;
+    r15 = (u32)&yi_sequence_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00237238)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -9799,7 +9799,7 @@ u32 func_0023aa98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 u32 duplicate_unplaced_0023c0c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_0035eb08;
+    r15 = (u32)&yi_layout_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0023c300)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -9985,21 +9985,21 @@ u32 duplicate_unplaced_0023f740(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0023f7e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_0035ebd8;
+    r15 = (u32)&tz_lay_file_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Tz__LayFile__Init)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 u32 duplicate_unplaced_0023f800(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_0035ebd8;
+    r15 = (u32)&tz_lay_file_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Tz__LayFile__Init)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 u32 duplicate_unplaced_0023f870(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_0035ebd8;
+    r15 = (u32)&tz_lay_file_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0023f8c8)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -11548,7 +11548,7 @@ u32 duplicate_unplaced_0028b750(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))layfile_construct)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_0035f3a0;
+    r15 = (u32)&tz_save_file_vtable;
     r4 = r16;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Tz__SaveFile__Init)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -11558,7 +11558,7 @@ u32 duplicate_unplaced_0028b788(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))layfile_construct)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_0035f3a0;
+    r15 = (u32)&tz_save_file_vtable;
     r4 = r16;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Tz__SaveFile__Init)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -11566,7 +11566,7 @@ u32 duplicate_unplaced_0028b788(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0028b7f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_0035f3a0;
+    r15 = (u32)&tz_save_file_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Tz__SaveFile__free)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -11577,7 +11577,7 @@ u32 duplicate_unplaced_0028b7f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0028b830(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_0035f3a0;
+    r15 = (u32)&tz_save_file_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Tz__SaveFile__free)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -11614,12 +11614,12 @@ void duplicate_unplaced_0028cc40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5,
 u32 duplicate_unplaced_0028d0f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     *(volatile u32*)((u32)r4 + (s32)(12)) = 0u;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239700)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_0035f420;
+    r15 = (u32)&tz_light_cur_vtable;
     r4 = r16;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))lightcur_init_fields)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -11628,12 +11628,12 @@ u32 duplicate_unplaced_0028d0f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 u32 duplicate_unplaced_0028d140(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     *(volatile u32*)((u32)r4 + (s32)(12)) = 0u;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239700)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_0035f420;
+    r15 = (u32)&tz_light_cur_vtable;
     r4 = r16;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))lightcur_init_fields)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -11723,7 +11723,7 @@ void func_0028fb68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 u32 duplicate_unplaced_00290870(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_0035f4b0;
+    r15 = (u32)&tz_menu_file_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_002908f0)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -12558,7 +12558,7 @@ u32 duplicate_unplaced_002c0448(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)(0x0036u << 16);
     *(volatile u32*)((u32)r15 + (s32)(6768)) = 0u;
-    r15 = (u32)&D_00361da8;
+    r15 = (u32)&worldmap_camera_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00105110)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
@@ -12746,7 +12746,7 @@ u32 duplicate_unplaced_002cb0c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)(0x0036u << 16);
     *(volatile u32*)((u32)r15 + (s32)(7760)) = 0u;
-    r15 = (u32)&D_00361da8;
+    r15 = (u32)&worldmap_camera_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00105110)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
@@ -12773,7 +12773,7 @@ u32 duplicate_unplaced_002cb708(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002ceaa8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00361f70;
+    r15 = (u32)&ti_mini_game_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGObj__release_work)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -12882,7 +12882,7 @@ u32 duplicate_unplaced_002d0ef0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r6 = (u32)((s32)0u + (11));
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__PLAYER__ctor_b)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00362060;
+    r15 = (u32)&ti_mg_player_vtable;
     r14 = (u32)(0x0036u << 16);
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = r16;
@@ -12904,7 +12904,7 @@ u32 duplicate_unplaced_002d1270(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002d17f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00362158;
+    r15 = (u32)&ti_mg_oarashi_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MiniGame__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -12912,7 +12912,7 @@ u32 duplicate_unplaced_002d17f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002d1818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00362158;
+    r15 = (u32)&ti_mg_oarashi_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MiniGame__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -12920,7 +12920,7 @@ u32 duplicate_unplaced_002d1818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002d1840(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00362158;
+    r15 = (u32)&ti_mg_oarashi_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MiniGame__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -13015,7 +13015,7 @@ u32 duplicate_unplaced_002d5d10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r6 = (u32)((s32)0u + (1));
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))obj_init_field1416_bit800)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00362428;
+    r15 = (u32)&ti_mg_oarashi_po_vtable;
     r4 = (u32)((s32)r16 + (2872));
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__IntervalVoice__IntervalVoice)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -13027,7 +13027,7 @@ u32 duplicate_unplaced_002d5d50(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r6 = (u32)((s32)0u + (1));
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))obj_init_field1416_bit800)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00362428;
+    r15 = (u32)&ti_mg_oarashi_po_vtable;
     r4 = (u32)((s32)r16 + (2872));
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__IntervalVoice__IntervalVoice)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -13035,7 +13035,7 @@ u32 duplicate_unplaced_002d5d50(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002d5dd0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00362428;
+    r15 = (u32)&ti_mg_oarashi_po_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (2872));
@@ -13047,7 +13047,7 @@ u32 duplicate_unplaced_002d5dd0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002d5e10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00362428;
+    r15 = (u32)&ti_mg_oarashi_po_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (2872));
@@ -13190,7 +13190,7 @@ u32 duplicate_unplaced_002daca0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002dacf0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_003627c8;
+    r15 = (u32)&ti_mg_hachimitsu_gopher_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGObj__dtor_2)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -13198,7 +13198,7 @@ u32 duplicate_unplaced_002dacf0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002dad18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_003627c8;
+    r15 = (u32)&ti_mg_hachimitsu_gopher_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGObj__dtor_2)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -13206,7 +13206,7 @@ u32 duplicate_unplaced_002dad18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002dad40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_003627c8;
+    r15 = (u32)&ti_mg_hachimitsu_gopher_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGObj__dtor_2)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -13336,7 +13336,7 @@ u32 duplicate_unplaced_002db858(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002db8a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00362908;
+    r15 = (u32)&ti_mg_hachimitsu_po_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (2976));
@@ -13348,7 +13348,7 @@ u32 duplicate_unplaced_002db8a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002db8e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00362908;
+    r15 = (u32)&ti_mg_hachimitsu_po_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (2976));
@@ -13360,7 +13360,7 @@ u32 duplicate_unplaced_002db8e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002db928(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00362908;
+    r15 = (u32)&ti_mg_hachimitsu_po_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (2976));
@@ -13385,7 +13385,7 @@ u32 duplicate_unplaced_002dc278(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002dc708(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_003629e8;
+    r15 = (u32)&ti_mg_jump_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (256));
@@ -13397,7 +13397,7 @@ u32 duplicate_unplaced_002dc708(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002dc748(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_003629e8;
+    r15 = (u32)&ti_mg_jump_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (256));
@@ -13409,7 +13409,7 @@ u32 duplicate_unplaced_002dc748(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002dc788(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_003629e8;
+    r15 = (u32)&ti_mg_jump_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (256));
@@ -13424,7 +13424,7 @@ u32 duplicate_unplaced_002dd6d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGPlayer__MGPlayer_2)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00362a20;
+    r15 = (u32)&ti_mg_jump_player_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -13433,7 +13433,7 @@ u32 duplicate_unplaced_002dd700(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGPlayer__MGPlayer_2)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00362a20;
+    r15 = (u32)&ti_mg_jump_player_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -13467,7 +13467,7 @@ u32 duplicate_unplaced_002de750(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r6 = 0u;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))obj_init_field1416_bit800)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00362ad8;
+    r15 = (u32)&ti_mg_jump_pooh_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -13478,14 +13478,14 @@ u32 duplicate_unplaced_002de788(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r6 = 0u;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))obj_init_field1416_bit800)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00362ad8;
+    r15 = (u32)&ti_mg_jump_pooh_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_002de7c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00362ad8;
+    r15 = (u32)&ti_mg_jump_pooh_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGObj__dtor_2)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -13493,7 +13493,7 @@ u32 duplicate_unplaced_002de7c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002de7e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00362ad8;
+    r15 = (u32)&ti_mg_jump_pooh_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGObj__dtor_2)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -13501,7 +13501,7 @@ u32 duplicate_unplaced_002de7e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002de810(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00362ad8;
+    r15 = (u32)&ti_mg_jump_pooh_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGObj__dtor_2)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -13986,7 +13986,7 @@ void duplicate_unplaced_002edf68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5,
 
 u32 duplicate_unplaced_002ee448(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00363808;
+    r15 = (u32)&menu_window_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r4 = (u32)(0x01e3u << 16);
@@ -14975,7 +14975,7 @@ u32 duplicate_unplaced_003197f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00319f88(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00350e60;
+    r15 = (u32)&ys_voice_iop_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__VOICE__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -14989,19 +14989,19 @@ u32 duplicate_unplaced_0031a048(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031a2b0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_0031a508(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
@@ -15013,55 +15013,55 @@ u32 duplicate_unplaced_0031a508(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031ab38(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e80;
+    r15 = (u32)&dk_sprite_image_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (32));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_002361d0)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_0031abd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_0031acc0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_0031ad60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_0031ae18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15;
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r5 = r4;
     r15 = (u32)(0x0034u << 16);
@@ -15075,12 +15075,12 @@ u32 duplicate_unplaced_0031ae18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031af68(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -15096,7 +15096,7 @@ u32 duplicate_unplaced_0031b070(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r16 = r4;
     r4 = (u32)((s32)r4 + (284));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     *(volatile u32*)((u32)r16 + (s32)(260)) = r15;
     return r2;
@@ -15112,12 +15112,12 @@ u32 duplicate_unplaced_0031bab8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031c028(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -15137,7 +15137,7 @@ u32 duplicate_unplaced_0031c068(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031c0b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15;
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r5 = r4;
     r15 = (u32)(0x0034u << 16);
@@ -15151,7 +15151,7 @@ u32 duplicate_unplaced_0031c0b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031c8e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
@@ -15163,7 +15163,7 @@ u32 duplicate_unplaced_0031c8e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031c980(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347e40;
+    r15 = (u32)&dk_sprite_message_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__Sprite__dtor_3)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -15171,7 +15171,7 @@ u32 duplicate_unplaced_0031c980(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031c9a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15, r16;
-    r15 = (u32)&D_00347e40;
+    r15 = (u32)&dk_sprite_message_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__Sprite__dtor_3)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15187,7 +15187,7 @@ u32 duplicate_unplaced_0031c9a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031c9f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00347e40;
+    r15 = (u32)&dk_sprite_message_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__Sprite__dtor_3)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -15195,7 +15195,7 @@ u32 duplicate_unplaced_0031c9f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031ca20(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15, r16;
-    r15 = (u32)&D_00347e40;
+    r15 = (u32)&dk_sprite_message_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__Sprite__dtor_3)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15211,40 +15211,40 @@ u32 duplicate_unplaced_0031ca20(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031cd50(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_0031cd90(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_0035eb98;
+    r15 = (u32)&tz_layout_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (48));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__LAYOUT__dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = (u32)((s32)r16 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__IMAGE_FREEZE__dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_0031cdd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_0035eb98;
+    r15 = (u32)&tz_layout_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (48));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__LAYOUT__dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = (u32)((s32)r16 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__IMAGE_FREEZE__dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     r4 = r16;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))menu_free_if_set)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15252,14 +15252,14 @@ u32 duplicate_unplaced_0031cdd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031ce70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_0035eb98;
+    r15 = (u32)&tz_layout_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (48));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__LAYOUT__dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = (u32)((s32)r16 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__IMAGE_FREEZE__dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     r4 = r16;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))menu_free_if_set)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15267,19 +15267,19 @@ u32 duplicate_unplaced_0031ce70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031d6c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_0031d770(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15;
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r5 = r4;
     r15 = (u32)(0x0034u << 16);
@@ -15293,7 +15293,7 @@ u32 duplicate_unplaced_0031d770(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031d7c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15;
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r5 = r4;
     r15 = (u32)(0x0034u << 16);
@@ -15307,19 +15307,19 @@ u32 duplicate_unplaced_0031d7c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031d800(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_0031d978(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15;
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r5 = r4;
     r15 = (u32)(0x0034u << 16);
@@ -15369,7 +15369,7 @@ u32 duplicate_unplaced_0031e0b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031e110(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16;
-    r15 = (u32)&D_0034c720;
+    r15 = (u32)&dk_sky_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__BgObj__dtor_a)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15402,7 +15402,7 @@ u32 duplicate_unplaced_0031e668(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031e7f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_00350e48;
+    r15 = (u32)&ys_voice_ee_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__VOICE__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
@@ -15474,7 +15474,7 @@ u32 duplicate_unplaced_0031f340(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0031f4b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00350bf0;
+    r15 = (u32)&ys_window_credit_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__WINDOW__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15524,7 +15524,7 @@ u32 duplicate_unplaced_0031ff88(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00320050(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00350e60;
+    r15 = (u32)&ys_voice_iop_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__VOICE__dtor_base)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15574,7 +15574,7 @@ u32 duplicate_unplaced_00320290(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_003206f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00351228;
+    r15 = (u32)&ys_player_command_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (2496));
@@ -15585,7 +15585,7 @@ u32 duplicate_unplaced_003206f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00320768(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00351228;
+    r15 = (u32)&ys_player_command_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (2496));
@@ -15631,7 +15631,7 @@ u32 duplicate_unplaced_00320c80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00321648(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00352560;
+    r15 = (u32)&ys_mission_gauge_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__MISSION_GAUGE__destroy)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15698,24 +15698,24 @@ u32 duplicate_unplaced_00321b00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00321da8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_003228c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -15741,28 +15741,28 @@ u32 duplicate_unplaced_00322ba8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00322d70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_0035eb98;
+    r15 = (u32)&tz_layout_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (48));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__LAYOUT__dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = (u32)((s32)r16 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__IMAGE_FREEZE__dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_00322db8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_0035eb98;
+    r15 = (u32)&tz_layout_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (48));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__LAYOUT__dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = (u32)((s32)r16 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YI__IMAGE_FREEZE__dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     r4 = r16;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))menu_free_if_set)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15770,7 +15770,7 @@ u32 duplicate_unplaced_00322db8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00322e18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15;
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r5 = r4;
     r15 = (u32)(0x0034u << 16);
@@ -15784,48 +15784,48 @@ u32 duplicate_unplaced_00322e18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00323b50(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_00323bf0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_00323c90(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
 
 u32 duplicate_unplaced_00323d30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00347e60;
+    r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00239870)(r4, r5, r6, r7, r8, r9, r10, r11);
-    r15 = (u32)&D_00347f98;
+    r15 = (u32)&dk_obj2d_vtable;
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     return r2;
 }
@@ -15876,7 +15876,7 @@ u32 duplicate_unplaced_00324b08(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00324b78(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00361bf0;
+    r15 = (u32)&worldmap_obj_widget_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_002eec58)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15886,14 +15886,14 @@ u32 duplicate_unplaced_00324b78(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_003251f8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_00361da8;
+    r15 = (u32)&worldmap_camera_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00105110)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 u32 duplicate_unplaced_00325408(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_003622c0;
+    r15 = (u32)&ti_mg_oarashi_player_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_002d0f38)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15903,7 +15903,7 @@ u32 duplicate_unplaced_00325408(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00325550(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00362a20;
+    r15 = (u32)&ti_mg_jump_player_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_002d0f38)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15915,7 +15915,7 @@ u32 Ti__ACTION_PO_JUMP_TIGGER__dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 
 
 u32 duplicate_unplaced_003255b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00362cc8;
+    r15 = (u32)&ti_action_po_jump_tigger_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))set_vtbl_362d20)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15925,7 +15925,7 @@ u32 duplicate_unplaced_003255b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00325618(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00362c70;
+    r15 = (u32)&ti_action_po_jump_roo_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))set_vtbl_362d20)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -15935,7 +15935,7 @@ u32 duplicate_unplaced_00325618(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_00325678(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
-    r15 = (u32)&D_00362c18;
+    r15 = (u32)&ti_action_po_jump_player_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))set_vtbl_362d20)(r4, r5, r6, r7, r8, r9, r10, r11);

@@ -167,7 +167,7 @@ u32 prize_colosseum_phase_move_step(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001d76e8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d76e8 {
 void YS__PRIZEEFFECT__get(...) asm("YS__PRIZEEFFECT__get");
-extern u8 D_0034e948 asm("D_0034e948");
+extern u8 ys_player asm("ys_player");
 void YS__PRIZEOBJ__VTABLE_PRIZE_COLOSSEUM__check_get(u32 a0, u8* a1) asm("YS__PRIZEOBJ__VTABLE_PRIZE_COLOSSEUM__check_get");
 void YS__PRIZEOBJ__VTABLE_PRIZE_COLOSSEUM__check_get(u32 a0, u8* a1) {
     (void)a0;
@@ -177,7 +177,7 @@ void YS__PRIZEOBJ__VTABLE_PRIZE_COLOSSEUM__check_get(u32 a0, u8* a1) {
     if (!(0.0f < *(f32*)(a1 + 52))) {
         return;
     }
-    YS__PRIZEEFFECT__get((u32)a1, *(u32*)&D_0034e948, 0);
+    YS__PRIZEEFFECT__get((u32)a1, *(u32*)&ys_player, 0);
 }
 } // n001d76e8
 
@@ -217,14 +217,14 @@ namespace n001d77a0 {
 s32 func_001a6d08(s32) asm("func_001a6d08");
 u8* YS__SAVERAM_BATTLE__get_formram(void*, s32) asm("YS__SAVERAM_BATTLE__get_formram");
 void YS__MENUFLAG__Set(s32) asm("YS__MENUFLAG__Set");
-extern u8 D_0032e020[] asm("D_0032e020");
+extern u8 saveram_battle[] asm("saveram_battle");
 void u_call0_001d77a0(void) asm("_Z16u_call0_001d77a0v");
 void u_call0_001d77a0(void)
 {
     if (func_001a6d08(106)) return;
     if (!func_001a6d08(101)) return;
     for (s32 i = 1; i < 5; i++) {
-        if (YS__SAVERAM_BATTLE__get_formram(D_0032e020, i)[2] < 5) return;
+        if (YS__SAVERAM_BATTLE__get_formram(saveram_battle, i)[2] < 5) return;
     }
     YS__MENUFLAG__Set(106);                       
 }
@@ -254,7 +254,7 @@ void YS__MENUFLAG__Set(u32) asm("YS__MENUFLAG__Set");
 s32 func_00181500(u16) asm("func_00181500");
 u8* YS__SAVERAM_BATTLE__get_formram(u8*, s32) asm("YS__SAVERAM_BATTLE__get_formram");
 extern u16 D_0036e628[] asm("D_0036e628");
-extern u8 D_0032e020 asm("D_0032e020");
+extern u8 saveram_battle asm("saveram_battle");
 extern u8 D_0032f056 asm("D_0032f056");
 void u_tail0_001d7880(void) asm("_Z16u_tail0_001d7880v");
 void u_tail0_001d7880(void) {
@@ -263,7 +263,7 @@ void u_tail0_001d7880(void) {
     for (u32 i = 0; i < 11; i++)
         if (!func_00181500(*p++)) return;
     for (s32 j = 1; j < 6; j++)
-        if (YS__SAVERAM_BATTLE__get_formram(&D_0032e020, j)[2] < 7) return;
+        if (YS__SAVERAM_BATTLE__get_formram(&saveram_battle, j)[2] < 7) return;
     if (D_0032f056 < 7) return;
     YS__MENUFLAG__Set(104);                       
 }
@@ -367,7 +367,7 @@ void YS__STOP__exec(u32 a0) {
         if (((YsStopEntry*)(s16 + 4))->kind != 0) {
             f32 f1 = ((YsStopEntry*)(s16 + 4))->time;
             if (0.0f < f1) {
-                f32 f0 = f1 - D_00349e10;
+                f32 f0 = f1 - dk_vsync_func_frame_time;
                 ((YsStopEntry*)(s16 + 4))->time = f0;
                 if (f0 <= 0.0f) {
                     ((YsStopEntry*)(s16 + 4))->kind = 0;
@@ -576,20 +576,20 @@ void YS__ENEMYBASE___OVR__dead(u8* p) {
 // 001d7eb8 (from src/anon/tiny.cpp)
 namespace n001d7eb8 {
 void sys_table_set_ptya(u32 a0, u32 a1, u32 a2, u32 a3) asm("sys_table_set_ptya");
-extern u32 D_003528f8 asm("D_003528f8");
+extern u32 sys_ptya asm("sys_ptya");
 void sys_table_set_ptya(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_003528f8 = a0;
+    sys_ptya = a0;
 }
 } // n001d7eb8
 
 // 001d7ec8 (from src/anon/batch_w26.cpp)
 namespace n001d7ec8 {
 s32 offset_table_has_entry(s32) asm("offset_table_has_entry");
-extern u8* D_003528f8 asm("D_003528f8");
+extern u8* sys_ptya asm("sys_ptya");
 u8* offset_table_get_entry(s32 i) asm("offset_table_get_entry");
 u8* offset_table_get_entry(s32 i) {
     if (!offset_table_has_entry(i)) return 0;
-    u8* b = D_003528f8;
+    u8* b = sys_ptya;
     return b + ((u32*)b)[i + 2];
 }
 } // n001d7ec8
@@ -597,10 +597,10 @@ u8* offset_table_get_entry(s32 i) {
 // 001d7f10 (from src/anon/auto200_999.cpp)
 namespace n001d7f10 {
 u32 offset_table_has_entry(u32 a0) asm("offset_table_has_entry");
-extern u32 D_003528f8 asm("D_003528f8");
+extern u32 sys_ptya asm("sys_ptya");
 u32 offset_table_has_entry(u32 a0) {
     u32 off = a0 << 2;
-    register u32 base asm("$13") = D_003528f8;
+    register u32 base asm("$13") = sys_ptya;
     u32 ret = 0;
     u32 count = *(u32 *)(base + 4);
     u32 ok = (s32)a0 < (s32)count;
@@ -1696,7 +1696,7 @@ void YS__MISSION__DisableWatch(u32 a0) {
 
 // 001d94f8 (from src/anon/batch_w95.cpp)
 namespace n001d94f8 {
-extern u8 D_0032e020[] asm("D_0032e020");
+extern u8 saveram_battle[] asm("saveram_battle");
 s32 get_bits5_at(u32*, s32) asm("get_bits5_at");
 void masked_byte_store(u32*, s32, s32) asm("masked_byte_store");
 u32 func_001a8c10(u32*, s32) asm("func_001a8c10");
@@ -1716,7 +1716,7 @@ void party_remove_members_in(u32 a, u32* other) {
     }
     for (s32 i = 0; i < 4; i++) {
         if (get_bits5_at(&p, i) == 18) continue;
-        u8* e = YS__SAVERAM_BATTLE__get_partram(D_0032e020, func_001a8c10(&p, i));
+        u8* e = YS__SAVERAM_BATTLE__get_partram(saveram_battle, func_001a8c10(&p, i));
         give_and_clear_items(e + 20, 8);
         give_and_clear_items(e + 36, 8);
         give_and_clear_items(e + 52, 8);
@@ -1862,7 +1862,7 @@ u32 func_001d9850() {
 // 001d98a0 (from src/anon/batch_w76.cpp)
 namespace n001d98a0 {
 s32 YS__ITEM__GetNum(s32, u32) asm("YS__ITEM__GetNum");
-extern u8 D_0032bb30[] asm("D_0032bb30");
+extern u8 save_data[] asm("save_data");
 extern u8 D_0033bc10[] asm("D_0033bc10");
 s32 func_00105868(void*) asm("func_00105868");
 s32 func_00276fd0(void) asm("func_00276fd0");
@@ -1871,7 +1871,7 @@ static inline bool Is100() { return func_00276fd0() == 100; }
 bool IsFMSecretMovie(void) asm("_ZN2YS13BATTLE_REPORT15IsFMSecretMovieEv");
 bool IsFMSecretMovie(void)
 {
-    switch (func_00105868(D_0032bb30)) {
+    switch (func_00105868(save_data)) {
     case 0:
         return false;
     case 1:
@@ -1891,9 +1891,9 @@ namespace n001d9980 {
 u32 YS__BATTLE_REPORT__get_result_picture_kind(u32, u32, u32, u32) asm("_Z42YS__BATTLE_REPORT__get_result_picture_kindjjjj");
 s32 func_00105868(void*) asm("func_00105868");
 s32 func_00276fd0(void) asm("func_00276fd0");
-extern u8 D_0032bb30[] asm("D_0032bb30");
+extern u8 save_data[] asm("save_data");
 u32 YS__BATTLE_REPORT__get_result_picture_kind(u32, u32, u32, u32) {
-    s32 v = func_00105868(D_0032bb30);
+    s32 v = func_00105868(save_data);
     switch (v) {
     case 0:
         return 0;
@@ -1911,8 +1911,8 @@ u32 YS__BATTLE_REPORT__get_result_picture_kind(u32, u32, u32, u32) {
 // 001d9a18 (from src/anon/batch_w84.cpp)
 namespace n001d9a18 {
 u64 __udivdi3(u64, u64) asm("__udivdi3");
-extern u32 D_003638d0 asm("D_003638d0");
-static inline u32 Rand() { return D_003638d0 = D_003638d0 * 69069; }
+extern u32 rand_state asm("rand_state");
+static inline u32 Rand() { return rand_state = rand_state * 69069; }
 void area_lottery_reset(u32 a0, u32 a1, u32, u32) asm("area_lottery_reset");
 void area_lottery_reset(u32 a0, u32 a1, u32, u32) {
     u8* p = (u8*)a0;
@@ -1970,7 +1970,7 @@ u32 area_lottery_find_current(u8* a0) {
 // 001d9b40 (from src/anon/batch_wcx2.cpp)
 namespace n001d9b40 {
 extern u8 D_01d5baa0[5] asm("D_01d5baa0");
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 rand_state asm("rand_state");
 s32 area_lottery_find_current(void) asm("area_lottery_find_current");
 u64 __udivdi3(u64, u64) asm("__udivdi3");
 s32 all5_equal_one(u8*) asm("all5_equal_one");
@@ -1987,7 +1987,7 @@ bool area_lottery_visit(void)
         if (!D_01d5baa0[i]) buf[n++] = i;
     }
     if (n > 0) {
-        u32 seed = D_003638d0 *= 0x10dcd;
+        u32 seed = rand_state *= 0x10dcd;
         u64 step = __udivdi3((u32)(n - 1) + 0x100000000ULL, (u32)n);
         D_01d5baa0[(s8)buf[(s32)__udivdi3(seed, step)]] = 2;
     }

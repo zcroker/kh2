@@ -55,7 +55,7 @@ struct ItemStatData {
 typedef char check_ItemStatData_layout[(offsetof(ItemStatData, layout) == 0x2b10) ? 1 : -1];
 typedef char check_ItemStatData_2b1c[(offsetof(ItemStatData, field_2b1c) == 0x2b1c) ? 1 : -1];
 
-// Global object at D_00347f80; the word at 0x14 is the heap used by the menu parts
+// Global object at dk_obj2d_heap; the word at 0x14 is the heap used by the menu parts
 // (heap vtable slot 0 = alloc(heap, size, 0)).
 struct TzHeapHolder {
     u8 pad_0x0[0x14];

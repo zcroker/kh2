@@ -93,7 +93,7 @@ f32 func_00131688(O* o) { C* c = o->c; return (c->cur - c->a) * 60.0f / c->len; 
 // 001316c0 (was src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n001316c0 {
 u32 kn__Motion__ctor(u32, u32, u32, u32) asm("_Z16kn__Motion__ctorjjjj");
-extern u8 D_00347bd8 asm("D_00347bd8");
+extern u8 kn_motion_raw_vtable asm("kn_motion_raw_vtable");
 /*TARGET 001316c0*/
 // 0x0011a490: definition moved into src/anon/unit_0011a260.cpp
 
@@ -104,7 +104,7 @@ u32 kn__MotionRAW__ctor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = kn__Motion__ctor(r4, r5, r6, r7);  // obj_ctor_347b88
-    r15 = (u32)&D_00347bd8;
+    r15 = (u32)&kn_motion_raw_vtable;
     ((U131418_VObj*)r16)->vtbl = r15;
     return r2;
 }
@@ -113,14 +113,14 @@ u32 kn__MotionRAW__ctor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001316f0 (was src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n001316f0 {
 u32 kn__Motion__ctor(u32, u32, u32, u32) asm("_Z16kn__Motion__ctorjjjj");
-extern u8 D_00347bd8 asm("D_00347bd8");
+extern u8 kn_motion_raw_vtable asm("kn_motion_raw_vtable");
 /*TARGET 001316f0*/
 u32 kn__MotionRAW__ctor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19kn__MotionRAW__ctorjjjj");
 u32 kn__MotionRAW__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = kn__Motion__ctor(r4, r5, r6, r7);  // obj_ctor_347b88
-    r15 = (u32)&D_00347bd8;
+    r15 = (u32)&kn_motion_raw_vtable;
     ((U131418_VObj*)r16)->vtbl = r15;
     return r2;
 }
@@ -130,12 +130,12 @@ u32 kn__MotionRAW__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00131720 {
 // set_vtbl_347940
 u32 kn__Motion__dtor_base(u32, u32, u32, u32) asm("_Z21kn__Motion__dtor_basejjjj");
-extern u8 D_00347bd8 asm("D_00347bd8");
+extern u8 kn_motion_raw_vtable asm("kn_motion_raw_vtable");
 /*TARGET 00131720*/
 u32 kn__MotionRAW__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24kn__MotionRAW__dtor_basejjjj");
 u32 kn__MotionRAW__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00347bd8;
+    r15 = (u32)&kn_motion_raw_vtable;
     ((U131418_VObj*)r4)->vtbl = r15;
     u32 (*fp_call4_00124c08)(u32, u32, u32, u32) = kn__Motion__dtor_base;
     r2 = fp_call4_00124c08(r4, r5, r6, r7);
@@ -147,12 +147,12 @@ u32 kn__MotionRAW__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00131748 {
 // set_vtbl_347940
 u32 kn__Motion__dtor_base(u32, u32, u32, u32) asm("_Z21kn__Motion__dtor_basejjjj");
-extern u8 D_00347bd8 asm("D_00347bd8");
+extern u8 kn_motion_raw_vtable asm("kn_motion_raw_vtable");
 /*TARGET 00131748*/
 u32 kn__MotionRAW__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19kn__MotionRAW__dtorjjjj");
 u32 kn__MotionRAW__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00347bd8;
+    r15 = (u32)&kn_motion_raw_vtable;
     ((U131418_VObj*)r4)->vtbl = r15;
     u32 (*fp_call4_00124c08)(u32, u32, u32, u32) = kn__Motion__dtor_base;
     r2 = fp_call4_00124c08(r4, r5, r6, r7);
@@ -164,14 +164,14 @@ u32 kn__MotionRAW__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00131770 {
 // 0x0011b6a8: definition moved into src/anon/unit_0011b3f8.cpp
 
-extern u8 D_00347bd8 asm("D_00347bd8");
+extern u8 kn_motion_raw_vtable asm("kn_motion_raw_vtable");
 void kn__Motion__dtor_base(void*) asm("kn__Motion__dtor_base");
 // set_vtbl_347b88
 void func_00106420(void*) asm("func_00106420");
 /*TARGET 00131770*/
 void kn__MotionRAW__dtor_delete(void** self) asm("kn__MotionRAW__dtor_delete");
 void kn__MotionRAW__dtor_delete(void** self) {
-    *self = &D_00347bd8;
+    *self = &kn_motion_raw_vtable;
     kn__Motion__dtor_base(self);  // set_vtbl_347b88
     func_00106420(self);
 }
@@ -656,7 +656,7 @@ L0013225c:
 
 // 00132270 (was src/anon/batch_wlit.cpp)
 namespace n00132270 {
-extern u32 D_00347c00 asm("D_00347c00");
+extern u32 kn_animation_work_vtable asm("kn_animation_work_vtable");
 /*TARGET 00132270*/
 // 0x002c1a18: definition moved into src/anon/unit_002c10e0.cpp
 
@@ -670,7 +670,7 @@ void kn__AnimationWork__ctor(u32* p, u32 a) {  // obj_ctor_347c00
     p[2] = 0;
     p[3] = 0;
     p[4] = 0;
-    p[0] = (u32)&D_00347c00;
+    p[0] = (u32)&kn_animation_work_vtable;
     p[5] = 0;
     p[7] = 0;
     p[8] = 0;
@@ -680,38 +680,38 @@ void kn__AnimationWork__ctor(u32* p, u32 a) {  // obj_ctor_347c00
 
 // 001322b0 (was unwritten gap)
 namespace n001322b0 {
-extern u8 D_00347c00[] asm("D_00347c00");
+extern u8 kn_animation_work_vtable[] asm("kn_animation_work_vtable");
 struct O { void* vt; u32 a; u32 b; u32 c; u32 d; u32 e; f32 f; u32 g; u32 h; };
 void func_001322b0(O* o, u32 a) asm("func_001322b0");
 void func_001322b0(O* o, u32 a) {
-    o->b = 0; o->c = 0; o->f = 1.0f; o->d = 0; o->vt = D_00347c00; o->e = 0; o->g = 0; o->h = 0; o->a = a;
+    o->b = 0; o->c = 0; o->f = 1.0f; o->d = 0; o->vt = kn_animation_work_vtable; o->e = 0; o->g = 0; o->h = 0; o->a = a;
 }
 }  // namespace
 
 // 001322f0 (was src/anon/tiny.cpp)
 namespace n001322f0 {
-extern u32 D_00347c00 asm("D_00347c00");
+extern u32 kn_animation_work_vtable asm("kn_animation_work_vtable");
 /*TARGET 001322f0*/
 void kn__AnimationWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28kn__AnimationWork__dtor_basejjjj");
 void kn__AnimationWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_347c00
     (void)a1;
     (void)a2;
     (void)a3;
-    ((U131418_AnimationWork*)a0)->vtbl = (u32)&D_00347c00;
+    ((U131418_AnimationWork*)a0)->vtbl = (u32)&kn_animation_work_vtable;
 }
 }  // namespace n001322f0
 
 // 00132300 (was unwritten gap)
 namespace n00132300 {
-extern u8 D_00347c00[] asm("D_00347c00");
+extern u8 kn_animation_work_vtable[] asm("kn_animation_work_vtable");
 void func_00132300(void** o) asm("func_00132300");
-void func_00132300(void** o) { *o = D_00347c00; }
+void func_00132300(void** o) { *o = kn_animation_work_vtable; }
 }  // namespace
 
 // 00132310 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n00132310 {
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00106420jjjjjjjj");
-extern u8 D_00347c00 asm("D_00347c00");
+extern u8 kn_animation_work_vtable asm("kn_animation_work_vtable");
 /*TARGET 00132310*/
 // 0x00124c28: definition moved into src/anon/unit_00123990.cpp
 
@@ -720,7 +720,7 @@ u32 kn__AnimationWork__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a
 
 u32 kn__AnimationWork__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
-    r15 = (u32)&D_00347c00;
+    r15 = (u32)&kn_animation_work_vtable;
     ((U131418_AnimationWork*)r4)->vtbl = r15;
     return ((u32(*)())func_00106420)();
 }
@@ -829,14 +829,14 @@ void kn__AnimationWork__ctor(u8*) asm("kn__AnimationWork__ctor");
 // obj_ctor_347c00
 void clear_quads_set_flags(u8*) asm("clear_quads_set_flags");
 // clear_quads_set_flags
-extern u8 D_00347c30[] asm("D_00347c30");
+extern u8 kn_tex_anm_work_vtable[] asm("kn_tex_anm_work_vtable");
 /*TARGET 00132430*/
 // Constructor: base, vtable, four 144-byte members at +48.
 void kn__TEXAnmWork__ctor_base(u8* p) asm("kn__TEXAnmWork__ctor_base");
 // Constructor: base, vtable, four 144-byte members at +48.
 void kn__TEXAnmWork__ctor_base(u8* p) {
     kn__AnimationWork__ctor(p);  // obj_ctor_347c00
-    *(u32*)p = (u32)D_00347c30;
+    *(u32*)p = (u32)kn_tex_anm_work_vtable;
     u8* e = p + 48;
     for (s32 i = 3; i != -1; i--) {
         clear_quads_set_flags(e + 16);  // clear_quads_set_flags
@@ -855,7 +855,7 @@ namespace n001324b8 {
 void kn__AnimationWork__ctor(void*) asm("kn__AnimationWork__ctor");
 // obj_ctor_347c00
 void clear_quads_set_flags(void*) asm("clear_quads_set_flags");
-extern u8 D_00347c30[] asm("D_00347c30");
+extern u8 kn_tex_anm_work_vtable[] asm("kn_tex_anm_work_vtable");
 /*TARGET 001324b8*/
 // Frame/system reset sequence.
 // 00104e18: moved to src/common/area.cpp
@@ -874,7 +874,7 @@ void kn__TEXAnmWork__TEXAnmWork(u8* p) asm("kn__TEXAnmWork__TEXAnmWork");
 // Constructor: base ctor, vtable, four 144-byte members, cleared tail fields.
 void kn__TEXAnmWork__TEXAnmWork(u8* p) {
     kn__AnimationWork__ctor(p);  // obj_ctor_347c00
-    *(void**)p = D_00347c30;
+    *(void**)p = kn_tex_anm_work_vtable;
     u8* e = p + 48;
     for (s32 i = 3; i != -1; i--) {
         clear_quads_set_flags(e + 16);  // clear_quads_set_flags
@@ -892,12 +892,12 @@ void kn__TEXAnmWork__TEXAnmWork(u8* p) {
 namespace n00132540 {
 // set_vtbl_347b88
 u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32) asm("_Z28kn__AnimationWork__dtor_basejjjj");
-extern u8 D_00347c30 asm("D_00347c30");
+extern u8 kn_tex_anm_work_vtable asm("kn_tex_anm_work_vtable");
 /*TARGET 00132540*/
 u32 kn__TEXAnmWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25kn__TEXAnmWork__dtor_basejjjj");
 u32 kn__TEXAnmWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00347c30;
+    r15 = (u32)&kn_tex_anm_work_vtable;
     ((U131418_AnimationWork*)r4)->vtbl = r15;
     u32 (*fp_call4_001322f0)(u32, u32, u32, u32) = kn__AnimationWork__dtor_base;
     r2 = fp_call4_001322f0(r4, r5, r6, r7);
@@ -909,12 +909,12 @@ u32 kn__TEXAnmWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00132568 {
 // set_vtbl_347b88
 u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32) asm("_Z28kn__AnimationWork__dtor_basejjjj");
-extern u8 D_00347c30 asm("D_00347c30");
+extern u8 kn_tex_anm_work_vtable asm("kn_tex_anm_work_vtable");
 /*TARGET 00132568*/
 u32 kn__TEXAnmWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__TEXAnmWork__dtorjjjj");
 u32 kn__TEXAnmWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00347c30;
+    r15 = (u32)&kn_tex_anm_work_vtable;
     ((U131418_AnimationWork*)r4)->vtbl = r15;
     u32 (*fp_call4_001322f0)(u32, u32, u32, u32) = kn__AnimationWork__dtor_base;
     r2 = fp_call4_001322f0(r4, r5, r6, r7);
@@ -926,11 +926,11 @@ u32 kn__TEXAnmWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00132590 {
 u8 func_00106420(void*) asm("func_00106420");
 void kn__AnimationWork__dtor_base(void*) asm("kn__AnimationWork__dtor_base");
-extern u8 D_00347c30 asm("D_00347c30");
+extern u8 kn_tex_anm_work_vtable asm("kn_tex_anm_work_vtable");
 /*TARGET 00132590*/
 void kn__TEXAnmWork__dtor_delete(void* p) asm("kn__TEXAnmWork__dtor_delete");
 void kn__TEXAnmWork__dtor_delete(void* p) {
-    *(void**)p = &D_00347c30;
+    *(void**)p = &kn_tex_anm_work_vtable;
     kn__AnimationWork__dtor_base(p);  // set_vtbl_347c00
     func_00106420(p);
 }
@@ -1456,13 +1456,13 @@ s32 kn__TEXAnmWork__getActiveTEXAnmWork_2(void* a, u32* tab, u32, u32 n, u32 x) 
 // 00133158 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00133158 {
 u32 kn__AnimationWork__ctor(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23kn__AnimationWork__ctorjjjjjjjj");
-extern u8 D_00347c60 asm("D_00347c60");
+extern u8 kn_uv_scroll_work_vtable asm("kn_uv_scroll_work_vtable");
 /*TARGET 00133158*/
 u32 kn__UVScrollWork__ctor_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z27kn__UVScrollWork__ctor_basejjjjjjjj");
 u32 kn__UVScrollWork__ctor_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 s0 = a0;
     u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__AnimationWork__ctor)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 vt = (u32)&D_00347c60;
+    u32 vt = (u32)&kn_uv_scroll_work_vtable;
     ((U131418_UVScrollWork*)s0)->field_28 = 0;
     u32 two = 2;
     ((U131418_UVScrollWork*)s0)->field_24 = 0;
@@ -1475,13 +1475,13 @@ u32 kn__UVScrollWork__ctor_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 // 00133198 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00133198 {
 u32 kn__AnimationWork__ctor(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23kn__AnimationWork__ctorjjjjjjjj");
-extern u8 D_00347c60 asm("D_00347c60");
+extern u8 kn_uv_scroll_work_vtable asm("kn_uv_scroll_work_vtable");
 /*TARGET 00133198*/
 u32 kn__UVScrollWork__ctor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22kn__UVScrollWork__ctorjjjjjjjj");
 u32 kn__UVScrollWork__ctor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 s0 = a0;
     u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__AnimationWork__ctor)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 vt = (u32)&D_00347c60;
+    u32 vt = (u32)&kn_uv_scroll_work_vtable;
     ((U131418_UVScrollWork*)s0)->field_28 = 0;
     u32 two = 2;
     ((U131418_UVScrollWork*)s0)->field_24 = 0;
@@ -1495,12 +1495,12 @@ u32 kn__UVScrollWork__ctor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 namespace n001331d8 {
 // set_vtbl_347b88
 u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32) asm("_Z28kn__AnimationWork__dtor_basejjjj");
-extern u8 D_00347c60 asm("D_00347c60");
+extern u8 kn_uv_scroll_work_vtable asm("kn_uv_scroll_work_vtable");
 /*TARGET 001331d8*/
 u32 kn__UVScrollWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27kn__UVScrollWork__dtor_basejjjj");
 u32 kn__UVScrollWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00347c60;
+    r15 = (u32)&kn_uv_scroll_work_vtable;
     ((U131418_AnimationWork*)r4)->vtbl = r15;
     u32 (*fp_call4_001322f0)(u32, u32, u32, u32) = kn__AnimationWork__dtor_base;
     r2 = fp_call4_001322f0(r4, r5, r6, r7);
@@ -1512,12 +1512,12 @@ u32 kn__UVScrollWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00133200 {
 // set_vtbl_347b88
 u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32) asm("_Z28kn__AnimationWork__dtor_basejjjj");
-extern u8 D_00347c60 asm("D_00347c60");
+extern u8 kn_uv_scroll_work_vtable asm("kn_uv_scroll_work_vtable");
 /*TARGET 00133200*/
 u32 kn__UVScrollWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22kn__UVScrollWork__dtorjjjj");
 u32 kn__UVScrollWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00347c60;
+    r15 = (u32)&kn_uv_scroll_work_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
     u32 (*fp_call4_001322f0)(u32, u32, u32, u32) = kn__AnimationWork__dtor_base;
     r2 = fp_call4_001322f0(r4, r5, r6, r7);
@@ -1529,14 +1529,14 @@ u32 kn__UVScrollWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00133228 {
 // 0x00115290: definition moved into src/anon/unit_00114a90.cpp
 
-extern u32 D_00347c60 asm("D_00347c60");
+extern u32 kn_uv_scroll_work_vtable asm("kn_uv_scroll_work_vtable");
 void kn__AnimationWork__dtor_base(void*) asm("kn__AnimationWork__dtor_base");
 // set_vtbl_347c00
 void func_00106420(void*) asm("func_00106420");
 /*TARGET 00133228*/
 void kn__UVScrollWork__dtor_delete(void** p) asm("kn__UVScrollWork__dtor_delete");
 void kn__UVScrollWork__dtor_delete(void** p) {
-    *p = &D_00347c60;
+    *p = &kn_uv_scroll_work_vtable;
     kn__AnimationWork__dtor_base(p);  // set_vtbl_347c00
     func_00106420(p);
 }

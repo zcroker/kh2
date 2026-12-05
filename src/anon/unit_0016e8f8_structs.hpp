@@ -5,7 +5,7 @@
 #include "../common/types.h"
 #include <stddef.h>
 
-// One entry of the YS::CACHE_BUFF linked list (head pointer D_0034dca0).
+// One entry of the YS::CACHE_BUFF linked list (head pointer ys_cache_buff_list).
 struct YsCacheHeader {
     u8 type;          // 0x00: 1 = ReadRequestApdx, 2 = ReadRequestPack
     u8 state;         // 0x01: 0 idle, 3 done (IsFlushingList)

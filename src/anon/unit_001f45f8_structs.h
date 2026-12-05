@@ -12,7 +12,7 @@ struct WorkShipolyDes {
 };
 PPP1F45_CHECK(WorkShipolyDes, buf, 0x8);
 
-// 16-byte entry of the table at PppState::tbl (D_01d9e6e0 + 0x80).
+// 16-byte entry of the table at PppState::tbl (ppp_part_mng + 0x80).
 struct PppTblEnt {
     s32 field_0;           // 0x00
     u8* base;              // 0x04 object base; work areas at base + ofs + 0xa0

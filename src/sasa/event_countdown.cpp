@@ -57,12 +57,12 @@ void func_002361a0(void*);  // YI::IMAGE::IMAGE
 s32 func_00139d78(void*);
 }
 
-extern Mgr8* D_00347f80;
-extern u8 D_00347e60[];
-extern u8 D_00347e80[];
-extern u8 D_00347f98[];
+extern Mgr8* dk_obj2d_heap;
+extern u8 dk_sprite_vtable[];
+extern u8 dk_sprite_image_vtable[];
+extern u8 dk_obj2d_vtable[];
 extern u8 D_0035e320[];
-extern u8 D_0035e340[];
+extern u8 sa_countdown_vtable[];
 extern s32 D_0035de64;
 extern u32 D_0035de68;
 extern s32 D_0035de6c;
@@ -119,34 +119,34 @@ void sa__EVENT__set_bin_countdown(Arg8* arg) {
     case 5: n = 5; break;
     }
     {
-        Alloc8* a = D_00347f80->a;
+        Alloc8* a = dk_obj2d_heap->a;
         p = (Obj8*)a->vt->alloc(a, 0x370, 0);
     }
     p->f0c = 0;
-    p->vt = D_00347e60;
+    p->vt = dk_sprite_vtable;
     {
-    void* vb = D_00347f98;
+    void* vb = dk_obj2d_vtable;
     func_00239700(p->m18);
     p->vt2 = vb;
     }
-    p->vt = D_0035e340;
+    p->vt = sa_countdown_vtable;
     func_0031a838(p->err);
-    p->vt2 = D_00347e80;
+    p->vt2 = dk_sprite_image_vtable;
     func_002361a0(p->img);
     func_0022bda0((u8*)p, n, 1);
     if (D_0035de6c != -1) {
-        Alloc8* a = D_00347f80->a;
+        Alloc8* a = dk_obj2d_heap->a;
         Big8* q = (Big8*)a->vt->alloc(a, 0x4e4, 0);
         Elem8* e;
         s32 i;
-        q->vt = D_00347f98;
+        q->vt = dk_obj2d_vtable;
         e = q->e;
         func_0031a838(q->err);
         q->vt = D_0035e320;
         for (i = 2; i != -1; i--) {
-            e->vt = D_00347f98;
+            e->vt = dk_obj2d_vtable;
             func_0031a838(e->err);
-            e->vt = D_00347e60;
+            e->vt = dk_sprite_vtable;
             func_00239700(e->m);
             e++;
         }
@@ -155,7 +155,7 @@ void sa__EVENT__set_bin_countdown(Arg8* arg) {
 }
 
 static inline u8* alloc_obj(s32 size) {
-    u8* a = *(u8**)((u8*)D_00347f80 + 20);
+    u8* a = *(u8**)((u8*)dk_obj2d_heap + 20);
     return (**(AllocFn**)a)(a, size, 0);
 }
 
@@ -168,14 +168,14 @@ void sa__EVENT__last_countdown(void) {
     if (m != 1) mode = m == 2 ? 5 : 0;
     D_0035de64 = 0;
     v = alloc_obj(880);
-    *(u32*)v = (u32)D_00347f98;
+    *(u32*)v = (u32)dk_obj2d_vtable;
     func_0031a838(v + 12);
-    *(u32*)v = (u32)D_00347e60;
+    *(u32*)v = (u32)dk_sprite_vtable;
     func_00239700(v + 24);
-    *(u32*)(v + 416) = (u32)D_00347f98;
-    *(u32*)v = (u32)D_0035e340;
+    *(u32*)(v + 416) = (u32)dk_obj2d_vtable;
+    *(u32*)v = (u32)sa_countdown_vtable;
     func_0031a838(v + 428);
-    *(u32*)(v + 416) = (u32)D_00347e80;
+    *(u32*)(v + 416) = (u32)dk_sprite_image_vtable;
     func_002361a0(v + 448);
     func_0022bda0(v, mode, 0);
 }

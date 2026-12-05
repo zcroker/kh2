@@ -5,9 +5,9 @@
 // PAX itself and the static init) is map_effect.cpp.
 
 namespace ryj { class PAX; }
-extern ryj::PAX D_0034c6f0 asm("D_0034c6f0");
-extern u8 D_0034c70c asm("D_0034c70c");  // the PAX holds the map's effects
-extern u64 D_0034c710 asm("D_0034c710");  // visible groups, one bit each
+extern ryj::PAX dk_map_pax asm("dk_map_pax");
+extern u8 dk_map_pax_exist asm("dk_map_pax_exist");  // the PAX holds the map's effects
+extern u64 dk_map_group_mask asm("dk_map_group_mask");  // visible groups, one bit each
 
 // lq/sq 128-bit copy and VU0 vf0 store (hand-written VU idioms)
 #define QCOPY_15eba8(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
@@ -49,7 +49,7 @@ void dk__BgObj__setAnimationSpeedRatioAll(u32, f32);
 void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
 {
     dk__Map__changeColorEnable();
-    D_0034c710 = mask;
+    dk_map_group_mask = mask;
     dk__BgObj__init(x, o);
     dk__Octree__create(o, x, flag, mask);
     V15eba8 a, b, c;
@@ -72,23 +72,23 @@ void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
         dk__Sky__Sky(p, made, &ta, &tb, &tc, made, 1);
     }
     dk__ObjEntry__create(n0 + n1, mask);
-    D_0034c70c = 0;
+    dk_map_pax_exist = 0;
     if (dk__MapFile__getPaxAddress(o)) {
-        ryj__PAX__init(&D_0034c6f0, dk__MapFile__getPaxAddress(o));
-        D_0034c70c = 1;
+        ryj__PAX__init(&dk_map_pax, dk__MapFile__getPaxAddress(o));
+        dk_map_pax_exist = 1;
         u64 one = 1;
         for (s32 i = 0; i < 64; i++) {
-            if (mask & (one << i)) ryj__PAX__start_group(&D_0034c6f0, i, 1, 2, 0, 0);
+            if (mask & (one << i)) ryj__PAX__start_group(&dk_map_pax, i, 1, 2, 0, 0);
         }
     }
 }
 
 void dk__Map__destroy(void)
 {
-    if (D_0034c70c == 1) {
-        if (func_001de568(&D_0034c6f0)) ryj__PAX__ensure(&D_0034c6f0);
+    if (dk_map_pax_exist == 1) {
+        if (func_001de568(&dk_map_pax)) ryj__PAX__ensure(&dk_map_pax);
     }
-    D_0034c70c = 0;
+    dk_map_pax_exist = 0;
     dk__Octree__destroy();
 }
 }
@@ -98,25 +98,25 @@ namespace dk {
 // Clear the group's bit in the visible-group mask and refresh.
 void Map::setHideGroup(u32 g)
 {
-    D_0034c710 = ~(1ULL << g) & D_0034c710;
+    dk_map_group_mask = ~(1ULL << g) & dk_map_group_mask;
     dk__Octree__disableGroup();
     pointlight_set_flag_by_id(g);
     dk__ObjEntry__hide(g);
-    if (D_0034c70c == 1) ryj__PAX__kill_group(&D_0034c6f0, g);
+    if (dk_map_pax_exist == 1) ryj__PAX__kill_group(&dk_map_pax, g);
 }
 
 void Map::setVisibleGroup(u32 g)
 {
-    D_0034c710 = (1ULL << g) | D_0034c710;
+    dk_map_group_mask = (1ULL << g) | dk_map_group_mask;
     dk__Octree__enableGroup(g);
     pointlight_clear_flag_by_id(g);
     dk__ObjEntry__show(g);
-    if (D_0034c70c == 1) ryj__PAX__start_group(&D_0034c6f0, g, 1, 2, 0, 0);
+    if (dk_map_pax_exist == 1) ryj__PAX__start_group(&dk_map_pax, g, 1, 2, 0, 0);
 }
 
-u32 Map::isPaxExist() { return D_0034c70c; }
+u32 Map::isPaxExist() { return dk_map_pax_exist; }
 
-void* Map::getPax() { return &D_0034c6f0; }
+void* Map::getPax() { return &dk_map_pax; }
 
 }  // namespace dk
 
@@ -213,9 +213,9 @@ void dk__Map__setColor(u8 r, u8 g, u8 b)
     u8* o = 0;
     dk__Octree__setColor(r, g, b);
     dk__BgObj__setColorAll(r, g, b);
-    if (D_0034c70c != 1) return;
+    if (dk_map_pax_exist != 1) return;
     for (s32 i = 0; i < 64; i++) {
-        while ((o = ryj__PAX__each_group(&D_0034c6f0, i, o))) {
+        while ((o = ryj__PAX__each_group(&dk_map_pax, i, o))) {
             if (func_001dc9e0(o)) {
                 f32* col = func_001dc670(o);
                 col[0] = fr;

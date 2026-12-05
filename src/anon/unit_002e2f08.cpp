@@ -19,7 +19,7 @@ namespace n2e2f08 {
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct HeapE;
 void* operator new[](unsigned int, HeapE*) asm("func_001063f0");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 f32 fabsf(f32) asm("fabsf");
 static inline void vu_Scale11(Vec4* s, Vec4* d, f32 f)
 {
@@ -54,16 +54,16 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
     return r;
 }
 f32 fabsf(f32) asm("fabsf");
-extern f32 D_00349e10 asm("D_00349e10");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 f32 fabsf(f32 x) asm("fabsf");
 f32 fabsf(f32 x) asm("fabsf");
 f32 fabsf(f32 x) asm("fabsf");
-extern u8* D_00361f60 asm("D_00361f60");
-extern f32 D_00349e10 asm("D_00349e10");
-extern f32 D_00349e10 asm("D_00349e10");
-extern f32 D_00349e10 asm("D_00349e10");
-extern f32 D_00349e10 asm("D_00349e10");
+extern u8* ti_mini_game_current asm("ti_mini_game_current");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 struct V2e2f08 {
     f32 x, y, z, w;
     V2e2f08() {}
@@ -81,7 +81,7 @@ static inline V2e2f08 Mul2e2f08(const f32* m, const V2e2f08& v)
 }
 V2e2f08 func_00184540__2e2f08(u32, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 f32* Ti__MG_EHSidecar__camera_matrix__2e2f08(u32) asm("Ti__MG_EHSidecar__camera_matrix");
-extern u32 D_00361f60__2e2f08 asm("D_00361f60");
+extern u32 D_00361f60__2e2f08 asm("ti_mini_game_current");
 extern "C" V2e2f08 Ti__ACTION_EH_SIDECAR__calc_movement(u32 self, u32 a)
 {
     V2e2f08 v = func_00184540__2e2f08(a, 0.8f, 0.8f);
@@ -129,7 +129,7 @@ struct W1618M4 {
 } __attribute__((aligned(16)));
 struct W1618MG;
 struct W1618Ob;
-extern W1618MG* D_00361f60 asm("D_00361f60");
+extern W1618MG* ti_mini_game_current asm("ti_mini_game_current");
 extern f32 D_00362e78 asm("D_00362e78");
 s32 W1618_IsExec(void) asm("_ZN2YS5EVENT6IsExecEv");
 s32 W1618_be_ready(void) asm("_ZN2Ti8MiniGame8be_readyEv");
@@ -140,7 +140,7 @@ void W1618_set_pos(W1618Ob*, const W1618V4&) asm("_ZN2YS3OBJ7set_posERKN2kn7FVec
 void W1618_set_dir(W1618Ob*, const W1618V4&) asm("_ZN2YS3OBJ7set_dirERKN2kn7FVectorE");
 extern "C" void Ti__ACTION_EH_SIDECAR__control(u32 self, W1618Ob* o) {
     if (W1618_IsExec()) return;
-    W1618MG* mg = D_00361f60;
+    W1618MG* mg = ti_mini_game_current;
     if (!W1618_be_ready()) return;
     W1618M4 a(*Ti__MG_EHSidecar__camera_matrix(mg));
     W1618M4 b(*Ti__MG_EHSidecar__pre_camera_matrix(mg));
@@ -163,12 +163,12 @@ namespace n2e31f0 {
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 Vec4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 s32 func_002ceb28(u32, u8*) asm("func_002ceb28");
-extern void* D_0034e948 asm("D_0034e948");
+extern void* ys_player asm("ys_player");
 void func_0016ace0(u8*, Vec4*) asm("func_0016ace0");
 void func_0016aeb8(u8*, f32) asm("func_0016aeb8");
 extern "C" void Ti__ACTION_EH_SIDECAR_MACHINE__control(u32 a, u8* b) {
     if (!func_002ceb28(a, b)) return;
-    func_0016ace0(b, YS__OBJ__get_pos(D_0034e948));
+    func_0016ace0(b, YS__OBJ__get_pos(ys_player));
     func_0016aeb8(b, 3.1415927f);
 }
 }

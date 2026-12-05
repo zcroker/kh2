@@ -674,7 +674,7 @@ typedef struct PEnt PEnt; struct PEnt { u8 pad0[204]; u8 mode; };
 typedef struct P96 P96; struct P96 {
     Vec4 pos; u8 pad10[46 - 16]; s16 rot; u8 pad30[52 - 48]; f32 x34; f32 x38; u8 pad3c[88 - 60]; f32 x58;
 };
-extern f32 D_00359a20[];
+extern f32 ppp_sin_table[];
 
 void func_00205798(u8* base, PO* o, Mtx* mtx, PEnt* ent, Mtx* s, P96* p, Mtx* m)
 {
@@ -693,9 +693,9 @@ void func_00205798(u8* base, PO* o, Mtx* mtx, PEnt* ent, Mtx* s, P96* p, Mtx* m)
     mtx->m[2][2] = o->scl.x;
     mtx->m[1][1] = o->scl.z;
     if ((f32)p->rot != 0.0f) {
-        f32 sn = D_00359a20[((u32)p->rot >> 4) & 0xfff];
+        f32 sn = ppp_sin_table[((u32)p->rot >> 4) & 0xfff];
         o->rot.m[0][1] = sn;
-        c = D_00359a20[((u32)(p->rot + 0x4000) >> 4) & 0xfff];
+        c = ppp_sin_table[((u32)(p->rot + 0x4000) >> 4) & 0xfff];
         o->rot.m[1][0] = -sn;
         o->rot.m[1][1] = c;
         o->rot.m[0][0] = c;
@@ -720,7 +720,7 @@ void func_00205798(u8* base, PO* o, Mtx* mtx, PEnt* ent, Mtx* s, P96* p, Mtx* m)
 }
 
 /* 00205d20: copy an entry's three colour bytes into the system state when its owner id matches (written for the linked unit). */
-extern u8* D_01d9e6e0_d20 asm("D_01d9e6e0");
+extern u8* D_01d9e6e0_d20 asm("ppp_part_mng");
 void func_00205d20(u8* a, u8* b)
 {
     if (*(s32*)b == *(s32*)(a + 12)) {

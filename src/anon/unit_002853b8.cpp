@@ -111,7 +111,7 @@ namespace n002854d8 {
 struct Sub297 { u8 pad[184]; u32 f; void Set8() { f |= 8; } };
 union UP297 { u8* p; u32 u; u8 c; };
 extern UP297 D_0035f2d8 asm("D_0035f2d8");
-extern UP297 D_0035f2dc asm("D_0035f2dc");
+extern UP297 ending_sel asm("ending_sel");
 extern s32 D_0035f2c8 asm("D_0035f2c8");
 extern u8 D_00374378[] asm("D_00374378");
 void func_00139d78(void*) asm("func_00139d78");
@@ -143,15 +143,15 @@ void Tz__Ending__CreateWin(void* p, u8 flag) {
     s32 n, m;
     if (flag) { m = 1; n = 2; }
     else { m = 0; n = 1; }
-    Tz__CmComm__CreateConfirmSelector(D_0035f2dc.p, 30013, 0, 0, D_0035f2c8, m, D_00374378);
+    Tz__CmComm__CreateConfirmSelector(ending_sel.p, 30013, 0, 0, D_0035f2c8, m, D_00374378);
     for (s32 i = 0; i < n; i++) {
-        func_0028dcc0(func_002891b8(D_0035f2dc.p, i), D_0035f2d8.p);
-        s32 w = func_0023aa78(func_002891b8(D_0035f2dc.p, i) + 24);
-        func_00138c68(func_002891b8(D_0035f2dc.p, i), x + w * i, y);
-        ((Sub297*)(func_002891b8(D_0035f2dc.p, i) + 24))->Set8();
+        func_0028dcc0(func_002891b8(ending_sel.p, i), D_0035f2d8.p);
+        s32 w = func_0023aa78(func_002891b8(ending_sel.p, i) + 24);
+        func_00138c68(func_002891b8(ending_sel.p, i), x + w * i, y);
+        ((Sub297*)(func_002891b8(ending_sel.p, i) + 24))->Set8();
     }
-    func_00288f48(D_0035f2dc.p, 128, 64, 0, 0);
-    func_0028af28(D_0035f2dc.p, flag ? 64 : 96);
+    func_00288f48(ending_sel.p, 128, 64, 0, 0);
+    func_0028af28(ending_sel.p, flag ? 64 : 96);
 }
 }  // namespace n002854d8
 
@@ -162,22 +162,22 @@ void Tz__Ending__FadeOutWin(void) asm("_Z22Tz__Ending__FadeOutWinv");
 void Tz__Ending__FadeOutWin(void) {
     func_0028dac8(D_0035f2d8, 6);
 
-    if (func_0028acc8(D_0035f2dc) == 0) {
+    if (func_0028acc8(ending_sel) == 0) {
         return;
     }
 
-    if (func_0028acb8(D_0035f2dc) != 0) {
+    if (func_0028acb8(ending_sel) != 0) {
         return;
     }
 
-    func_0028aa40(D_0035f2dc);
+    func_0028aa40(ending_sel);
 }
 }  // namespace n002856c8
 
 // 00285728 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00285728 {
 extern u32 D_0035f2d8 asm("D_0035f2d8");
-extern u32 D_0035f2dc asm("D_0035f2dc");
+extern u32 ending_sel asm("ending_sel");
 u32 func_0028acc8(...) asm("func_0028acc8");
 u32 func_00139d78(...) asm("func_00139d78");
 /*TARGET 00285728*/
@@ -185,7 +185,7 @@ u32 Tz__Ending__isExistWin() asm("_Z22Tz__Ending__isExistWinv");
 u32 Tz__Ending__isExistWin() {
     u32 v0 = func_00139d78((void*)(*(u32*)(u32)&D_0035f2d8));
     if (v0 == 0u) {
-        v0 = func_0028acc8(*(u32*)(u32)&D_0035f2dc);
+        v0 = func_0028acc8(*(u32*)(u32)&ending_sel);
     }
     return v0;
 }
@@ -202,20 +202,20 @@ s32 func_0028ae28(void*, s32) asm("func_0028ae28");
 void func_00138c10(void*, s32) asm("func_00138c10");
 void func_0028ab20(void*) asm("func_0028ab20");
 void Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
-extern void* D_0035f2dc asm("D_0035f2dc");
+extern void* ending_sel asm("ending_sel");
 extern void* D_0035f2d8 asm("D_0035f2d8");
 /*TARGET 00285760*/
 s32 Tz__Ending__SelCtrl(void) asm("Tz__Ending__SelCtrl");
 s32 Tz__Ending__SelCtrl(void)
 {
-    s32 r = select_update_input(D_0035f2dc);
-    if (r != -1 || func_00289310(D_0035f2dc)) {
-        if (!func_0028ae28(D_0035f2dc, 0)) {
+    s32 r = select_update_input(ending_sel);
+    if (r != -1 || func_00289310(ending_sel)) {
+        if (!func_0028ae28(ending_sel, 0)) {
             func_00138c10(D_0035f2d8, 5);
-            func_0028ab20(D_0035f2dc);
+            func_0028ab20(ending_sel);
         }
     }
-    Tz__MenuBase__PadSE(r, func_00289310(D_0035f2dc), 0, 0, 1);
+    Tz__MenuBase__PadSE(r, func_00289310(ending_sel), 0, 0, 1);
     switch (r) {
     case 0: case -2: return 0;
     case 1: return 1;
@@ -228,7 +228,7 @@ s32 Tz__Ending__SelCtrl(void)
 namespace n00285828 {
 // ---- 00285828
 struct O285828 { s32 a[20]; s32 b[3]; s32 c[18]; s32 d[9]; s32 e; u8 f[0x11c - 0xcc]; };
-extern O285828* volatile D_0035f2e4 asm("D_0035f2e4");
+extern O285828* volatile cm_new_flg_bits asm("cm_new_flg_bits");
 s32 func_00103570() asm("func_00103570");
 O285828* func_001063c0(s32, s32) asm("func_001063c0");
 void zero_20_words(void*) asm("zero_20_words");
@@ -245,8 +245,8 @@ void cmnewflg_create_work() {
     p = o->d; n = 8; do { *p = 0; n--; p++; } while (n >= 0);
     o->e = 0;
     zero_20_words(o->f);
-    D_0035f2e4 = o;
-    memset(D_0035f2e4, 0, 0x11c);
+    cm_new_flg_bits = o;
+    memset(cm_new_flg_bits, 0, 0x11c);
     Tz__CmNewFlg__Init();
 }
 }  // namespace n00285828
@@ -259,21 +259,21 @@ extern void (**D_0032b914)() asm("D_0032b914");
 // OR the pending bitset (640 bits) into the destination set, then free it.
 u32* func_002859a0(void) asm("func_002859a0");
 void func_00106420(void*) asm("func_00106420");
-extern union { u32* p; u8 c; } D_0035f2e4 asm("D_0035f2e4");
+extern union { u32* p; u8 c; } cm_new_flg_bits asm("cm_new_flg_bits");
 /*TARGET 00285910*/
 void cmnewflg_commit_temp_flags(void) asm("cmnewflg_commit_temp_flags");
 void cmnewflg_commit_temp_flags(void) {
     u32* dst = func_002859a0();
     s32 i = 0;
     do {
-        u8* s = (u8*)D_0035f2e4.p;
+        u8* s = (u8*)cm_new_flg_bits.p;
         u32 off = ((u32)i >> 5) << 2;
         if (*(u32*)(s + off + 204) & (1 << (i & 31))) *(u32*)((u8*)dst + off) |= 1 << (i & 31);
         i++;
     } while (i < 640);
-    if (D_0035f2e4.p) {
-        func_00106420(D_0035f2e4.p);
-        D_0035f2e4.p = 0;
+    if (cm_new_flg_bits.p) {
+        func_00106420(cm_new_flg_bits.p);
+        cm_new_flg_bits.p = 0;
     }
 }
 }  // namespace n00285910
@@ -316,7 +316,7 @@ namespace n002859f0 {
 // ---- 002859f0
 struct Save285 { u32 seen[51]; u32 fresh[64]; };
 // Reloaded after every u32 store in the original (no strict aliasing).
-extern union { Save285* p; u32 u; } D_0035f2e4 asm("D_0035f2e4");
+extern union { Save285* p; u32 u; } cm_new_flg_bits asm("cm_new_flg_bits");
 u32* func_002859a0(void) asm("func_002859a0");
 void* func_001a8bd0_59f0(s32 a) asm("func_001a8bd0");
 u32 func_001a8c10(void* p, s32 i) asm("func_001a8c10");
@@ -331,14 +331,14 @@ s32 func_001a3570_59f0(u16 id) asm("func_001a3570");
 void ucall_2859f0(void) asm("_Z16u_call0_002859f0v");
 static inline void MarkFresh(u32* have, u32 id) {
     if (id && !(have[id >> 5] & (1 << (id & 31)))) {
-        u32* f = D_0035f2e4.p->fresh;
+        u32* f = cm_new_flg_bits.p->fresh;
         f += id >> 5;
         *f |= 1 << (id & 31);
     }
 }
 static inline void MarkSeen(u32* have, u32 id) {
     if (!(have[id >> 5] & (1 << (id & 31)))) {
-        u32* f = D_0035f2e4.p->seen;
+        u32* f = cm_new_flg_bits.p->seen;
         f += id >> 5;
         *f |= 1 << (id & 31);
     }
@@ -403,7 +403,7 @@ s32 byte_list_contains(s32 x) {  // byte_list_contains
 // 00285d58 (was src/anon/batch_w86.cpp)
 namespace n00285d58 {
 struct Rec { u8 f0, f1, kind; };
-extern u32* D_0035f2e4 asm("D_0035f2e4");
+extern u32* cm_new_flg_bits asm("cm_new_flg_bits");
 Rec* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
 s32 byte_list_contains(u8) asm("byte_list_contains");
@@ -413,10 +413,10 @@ s32 Tz__CmNewFlg__isItemNew(s32 id)
 {
     s32 r = 0;
     if (id >= 0) {
-        r = (D_0035f2e4[(u32)id >> 5] & (1 << (id & 31))) != 0;
+        r = (cm_new_flg_bits[(u32)id >> 5] & (1 << (id & 31))) != 0;
     } else {
         for (s32 i = 0; i < 640; i++) {
-            if (!(D_0035f2e4[(u32)i >> 5] & (1 << (i & 31)))) continue;
+            if (!(cm_new_flg_bits[(u32)i >> 5] & (1 << (i & 31)))) continue;
             if (byte_list_contains(YS__ITEM_TABLE__Get(i)->kind)) { r = 1; break; }
         }
     }
@@ -426,7 +426,7 @@ s32 Tz__CmNewFlg__isItemNew(s32 id)
 
 // 00285e30 (was src/anon/batch_w98.cpp)
 namespace n00285e30 {
-extern u32* D_0035f2e4 asm("D_0035f2e4");
+extern u32* cm_new_flg_bits asm("cm_new_flg_bits");
 u32* func_002859a0(void) asm("func_002859a0");
 u8* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
@@ -440,10 +440,10 @@ s32 Tz__CmNewFlg__isItemHist(s32 id) {
     s32 ok = 1;
     u32* got = func_002859a0();
     if (id >= 0) {
-        ok = Bit285(D_0035f2e4, id) && Bit285(got, id);
+        ok = Bit285(cm_new_flg_bits, id) && Bit285(got, id);
     } else {
         for (s32 i = 0; i < 640; i++) {
-            if (!Bit285(D_0035f2e4, i)) continue;
+            if (!Bit285(cm_new_flg_bits, i)) continue;
             if (!byte_list_contains(YS__ITEM_TABLE__Get(i)[2])) continue;
             ok = Bit285(got, i) != 0;
             if (!ok) break;
@@ -477,7 +477,7 @@ u32* func_002859a0(void) asm("func_002859a0");
 u8* func_001a8110(u8*) asm("func_001a8110");
 s32 func_00286058(u8) asm("func_00286058");
 s32 func_001a3570(u16) asm("func_001a3570");
-extern u32* D_0035f2e4 asm("D_0035f2e4");
+extern u32* cm_new_flg_bits asm("cm_new_flg_bits");
 /*TARGET 00285fa0*/
 // 00285fa0
 void u_call0_00285fa0(void) asm("_Z16u_call0_00285fa0v");
@@ -495,7 +495,7 @@ void u_call0_00285fa0(void)
         u32 m = 1 << (id & 31);
         u32 off = id >> 5;
         if (bits[off] & m) continue;
-        u32* d = D_0035f2e4;
+        u32* d = cm_new_flg_bits;
         d += off;
         *d |= m;
     }
@@ -518,9 +518,9 @@ s64 func_00286058(s64 param0, s64 param1, s64 param2, s64 param3) {
 // 00286068 (was src/anon/batch_w82.cpp)
 namespace n00286068 {
 u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
-extern u32* D_0035f2e4 asm("D_0035f2e4");
+extern u32* cm_new_flg_bits asm("cm_new_flg_bits");
 s32 func_00286058(u8) asm("func_00286058");
-static inline s32 Bit0028(s32 i) { return (D_0035f2e4[(u32)i >> 5] & (1 << (i & 31))) != 0; }
+static inline s32 Bit0028(s32 i) { return (cm_new_flg_bits[(u32)i >> 5] & (1 << (i & 31))) != 0; }
 /*TARGET 00286068*/
 // id >= 0: whether item id is flagged and usable; id < 0: whether any of the 640 is.
 s32 Tz__CmNewFlg__isMagicNew(s32 id) asm("Tz__CmNewFlg__isMagicNew");
@@ -545,7 +545,7 @@ s32 Tz__CmNewFlg__isMagicNew(s32 id)
 
 // 00286160 (was src/anon/batch_w99.cpp)
 namespace n00286160 {
-extern u32* D_0035f2e4 asm("D_0035f2e4");
+extern u32* cm_new_flg_bits asm("cm_new_flg_bits");
 u32* func_002859a0(void) asm("func_002859a0");
 u8* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 // table24_find_by_id
@@ -553,7 +553,7 @@ s32 func_00286058(u8) asm("func_00286058");
 static inline s32 Check286(u32* got, u32 i)
 {
     u32 m = 1 << (i & 31);
-    if (!(D_0035f2e4[i >> 5] & m)) return 0;
+    if (!(cm_new_flg_bits[i >> 5] & m)) return 0;
     return (got[i >> 5] & m) != 0;
 }
 /*TARGET 00286160*/
@@ -567,7 +567,7 @@ s32 Tz__CmNewFlg__isMagicHist(s32 id)
         r = Check286(got, id);
     } else {
     for (i = 0; i < 640; i++) {
-        if (!(D_0035f2e4[(u32)i >> 5] & (1 << ((u32)i & 31)))) continue;
+        if (!(cm_new_flg_bits[(u32)i >> 5] & (1 << ((u32)i & 31)))) continue;
         if (!func_00286058(YS__ITEM_TABLE__Get(i)[2])) continue;
         r = (got[(u32)i >> 5] & (1 << ((u32)i & 31))) != 0;
         if (!r) break;
@@ -597,7 +597,7 @@ struct Bits_w8004 {
 };
 struct BitsC8_w8004 { u8 pad[0xc8]; Bits_w8004 bits; };
 struct BitsCC_w8004 { u8 pad[0xcc]; Bits_w8004 bits; };
-extern BitsC8_w8004* D_0035f2e4 asm("D_0035f2e4");
+extern BitsC8_w8004* cm_new_flg_bits asm("cm_new_flg_bits");
 extern s16 D_003743d8[] asm("D_003743d8");
 extern s16 D_003743e8[] asm("D_003743e8");
 BitsCC_w8004* func_002859a0(void) asm("func_002859a0");
@@ -613,10 +613,10 @@ void u_call0_00286298(void)
     u32 i = 0;
     BitsCC_w8004* cur = func_002859a0();
     for (; D_003743d8[i] >= 0; i++) {
-        if (func_001a3570(func_001a36e0(D_003743d8[i])) && !cur->bits.Test(i)) D_0035f2e4->bits.Set(i);
+        if (func_001a3570(func_001a36e0(D_003743d8[i])) && !cur->bits.Test(i)) cm_new_flg_bits->bits.Set(i);
     }
     for (u32 j = 0; D_003743e8[j] >= 0; j++) {
-        if (func_001a3570(D_003743e8[j]) && !cur->bits.Test(j + 5)) D_0035f2e4->bits.Set(j + 5);
+        if (func_001a3570(D_003743e8[j]) && !cur->bits.Test(j + 5)) cm_new_flg_bits->bits.Set(j + 5);
     }
 }
 }  // namespace n00286298
@@ -625,19 +625,19 @@ void u_call0_00286298(void)
 namespace n00286418 {
 // ---- 0x286418 / 0x2864f8: flag-bit queries ----
 struct Flags { u8 pad[200]; u32 bits[2]; };
-extern Flags* D_0035f2e4 asm("D_0035f2e4");
+extern Flags* cm_new_flg_bits asm("cm_new_flg_bits");
 s32 Tz__PartyInfo__isIllegalWorld(void) asm("Tz__PartyInfo__isIllegalWorld");
 /*TARGET 00286418*/
 s32 Tz__CmNewFlg__isStatNew(s32 n) asm("Tz__CmNewFlg__isStatNew");
 s32 Tz__CmNewFlg__isStatNew(s32 n) {
     s32 r;
     if (n >= 0) {
-        u32* w = &D_0035f2e4->bits[(u32)n >> 5];
+        u32* w = &cm_new_flg_bits->bits[(u32)n >> 5];
         r = (*w & (1 << (n & 31))) != 0;
         if (Tz__PartyInfo__isIllegalWorld() && n < 5) r = 0;
     } else {
         for (s32 i = 0; i < 9; i++) {
-            u32* w = &D_0035f2e4->bits[(u32)i >> 5];
+            u32* w = &cm_new_flg_bits->bits[(u32)i >> 5];
             r = (*w & (1 << (i & 31))) != 0;
             if (Tz__PartyInfo__isIllegalWorld() && i < 5) r = 0;
             if (r) break;
@@ -652,7 +652,7 @@ namespace n002864f8 {
 // ---- 0x286418 / 0x2864f8: flag-bit queries ----
 struct Flags { u8 pad[200]; u32 bits[2]; };
 struct Flags2 { u8 pad[204]; u32 bits[2]; };
-extern Flags* D_0035f2e4 asm("D_0035f2e4");
+extern Flags* cm_new_flg_bits asm("cm_new_flg_bits");
 Flags2* func_002859a0(void) asm("func_002859a0");
 /*TARGET 002864f8*/
 s32 func_002864f8(s32 n) asm("func_002864f8");
@@ -663,11 +663,11 @@ s32 func_002864f8(s32 n) {
         u32 m = 1 << (n & 31);
         u32 w = (u32)n >> 5;
         s32 res = 0;
-        u32* pa = &D_0035f2e4->bits[w];
+        u32* pa = &cm_new_flg_bits->bits[w];
         if (*pa & m) { u32* pb = &t->bits[w]; res = (*pb & m) != 0; }
         return res;
     }
-    u32* db = D_0035f2e4->bits;
+    u32* db = cm_new_flg_bits->bits;
     u32* tb = t->bits;
     for (s32 i = 0; i < 9; i++) {
         u32 m = 1 << (i & 31);
@@ -713,7 +713,7 @@ struct W1716Sram {
 struct W1716Tbl { u32 hdr; u16 ids[80]; };
 struct W1716SrcA { u8 pad[0x50]; W1716Tbl tbl; };
 struct W1716SrcB { u8 pad[8]; u16 ids[80]; };
-extern W1716Sram* D_0035f2e4 asm("D_0035f2e4");
+extern W1716Sram* cm_new_flg_bits asm("cm_new_flg_bits");
 W1716Sram* W1716_GetSram(void) asm("_ZN2Tz8CmNewFlg7GetSramEv");
 u8* W1716_getSaveRam(void) asm("_Z10getSaveRamv");
 W1716SrcA* W1716_ctarget_00188fe0(void*, s32) asm("_Z31YS__SAVERAM_BATTLE__get_partramjjjj");
@@ -726,7 +726,7 @@ static inline u32* W1716Bits(W1716Sram* s, s32 grp) {
 }
 static inline void W1716MarkNew(W1716Sram* s, s32 grp, u32 bit) {
     if (W1716Test(W1716Bits(s, grp), bit) == 0) {
-        u32* f = W1716Bits(D_0035f2e4, grp);
+        u32* f = W1716Bits(cm_new_flg_bits, grp);
         f += bit >> 5;
         *f |= 1 << (bit & 31);
     }

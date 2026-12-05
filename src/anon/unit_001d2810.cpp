@@ -202,7 +202,7 @@ static inline Vq operator*(const Vq& a, f32 s) {
 }
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 f32 func_00184a90(u8*) asm("func_00184a90");
 Vq* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 struct VqI { FI x, y, z, w; } __attribute__((aligned(16)));
@@ -218,9 +218,9 @@ Vq YS__ACTION_DEADSORA__calc_movement(u32, u8* o) {
     if (h < 300.0f) {
         v.y.f = (v.y.f - 0.5f) * 0.95f + 0.5f;
     } else {
-        v.y.f = MIN(v.y.f + D_00349e10 * 0.2f, 6.0f);
+        v.y.f = MIN(v.y.f + dk_vsync_func_frame_time * 0.2f, 6.0f);
     }
-    return *(Vq*)&v * D_00349e10;
+    return *(Vq*)&v * dk_vsync_func_frame_time;
 }
 }  // namespace n001d2a68
 
@@ -238,12 +238,12 @@ static inline QW1d2 operator*(const QW1d2& a, f32 k) {
 }
 struct Cfg { u8 p[228]; f32 f228; f32 f232; u8 q[268 - 236]; f32 lo268, hi272, lo276; };
 struct Obj1d2 { u8 p0[12]; u8* f12; u8 pp[12]; f32 f28; QW1d2 v32; u8 p1[340 - 48]; s32 f340; u8 rest[2920 - 344]; f32 timer; };
-extern Cfg* D_00352130 asm("D_00352130");
+extern Cfg* ys_pref_player asm("ys_pref_player");
 QW1d2 v2e68(void*, Obj1d2*) asm("YS__ACTION_LM_DOLPHIN__GetNearVector");
 f32 lerp_param_clamped(void*, f32) asm("lerp_param_clamped");
 void func_001d2bb0(void* a0, Obj1d2* o) asm("func_001d2bb0");
 void func_001d2bb0(void* a0, Obj1d2* o) {
-    Cfg* c = D_00352130;
+    Cfg* c = ys_pref_player;
     QW1d2 r = v2e68(a0, o);
     o->v32 = r * lerp_param_clamped(a0, r.w);
     f32 t = r.w * c->lo268;
@@ -285,16 +285,16 @@ QW1d2 ctarget_0016bda8_1d2(Obj1d2*) asm("_Z23YS__OBJ__get_target_posjjjj");
 void f17f488_1d2(void*, s32, f32, f32) asm("_Z19YS__MOTION__start_2iiff");
 void push_1d2(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 void chg_1d2(Obj1d2*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
-extern Cfg1d2* D_00352130 asm("D_00352130");
-extern f32 D_00349e10 asm("D_00349e10");
+extern Cfg1d2* ys_pref_player asm("ys_pref_player");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__ACTION_LM_DOLPHIN__control(void* a0, Obj1d2* o) asm("YS__ACTION_LM_DOLPHIN__control");
 void YS__ACTION_LM_DOLPHIN__control(void* a0, Obj1d2* o) {
-    Cfg1d2* cfg = D_00352130;
+    Cfg1d2* cfg = ys_pref_player;
     Res1d2 r = YS__ACTION_LM_DOLPHIN__GetNearVector(a0, o);
     YS__OBJ__set_movement(o, &r, lerp_param_clamped(a0, r.f));
     QW1d2 v(o->v32);
     YS__OBJ__set_wish_dir(o, &v);
-    o->timer -= D_00349e10;
+    o->timer -= dk_vsync_func_frame_time;
     if (o->timer <= 0.0f) {
         if (Tgt1d2_is_exist(o->tgt)) {
             SubL(YS__TARGET__get_pos(o->tgt), ctarget_0016bda8_1d2(o), &v);
@@ -347,7 +347,7 @@ static inline f32 norm_1d2e68(V1d2e68* v) {
 struct P1d2e68 { u8 p0[256]; f32 f100; f32 f104; f32 f108; };
 struct S1d2e68 { f32 a, b, c; s32 d; V1d2e68 pos; u8 pad[16]; };
 struct O1d2e68 { u8 p0[2548]; u8 tgt[4]; };
-extern u8 D_00352130[] asm("D_00352130");
+extern u8 ys_pref_player[] asm("ys_pref_player");
 s32 func_00190140(void*) asm("_ZNK2YS6TARGET8is_existEv");
 void YS__TARGET__make_collision(void*, S1d2e68*) asm("YS__TARGET__make_collision");
 V1d2e68 YS__OBJ__get_target_pos(O1d2e68*) asm("_Z23YS__OBJ__get_target_posjjjj");
@@ -356,7 +356,7 @@ V1d2e68 YS__OBJ__get_dir(O1d2e68*) asm("YS__OBJ__get_dir");
 V1d2e68 YS__ACTION_LM_DOLPHIN__GetNearVector(void* self, O1d2e68* o) asm("YS__ACTION_LM_DOLPHIN__GetNearVector");
 V1d2e68 YS__ACTION_LM_DOLPHIN__GetNearVector(void* self, O1d2e68* o) {
     V1d2e68 r;
-    P1d2e68* prm = *(P1d2e68**)D_00352130;
+    P1d2e68* prm = *(P1d2e68**)ys_pref_player;
     S1d2e68 s;
     s.d = 0;
     if (func_00190140(o->tgt)) {
@@ -384,10 +384,10 @@ V1d2e68 YS__ACTION_LM_DOLPHIN__GetNearVector(void* self, O1d2e68* o) {
 // ---- 001d3000 from src/anon/batch_w27.cpp
 namespace n001d3000 {
 struct Lerp1d3000 { u8 pad[240]; f32 hiVal; f32 loVal; f32 hi; f32 lo; };
-extern Lerp1d3000* D_00352130 asm("D_00352130");
+extern Lerp1d3000* ys_pref_player asm("ys_pref_player");
 f32 lerp_param_clamped(f32 x) asm("lerp_param_clamped");
 f32 lerp_param_clamped(f32 x) {
-    Lerp1d3000* t = D_00352130;
+    Lerp1d3000* t = ys_pref_player;
     if (x >= t->hi) return t->hiVal;
     if (x <= t->lo) return t->loVal;
     x -= t->lo;

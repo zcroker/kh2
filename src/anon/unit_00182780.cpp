@@ -30,7 +30,7 @@ void YS__UNIT_GROUP__init_minigame(void*);
 }
 
 s32 D_0034ed00 = 0;   // units in use
-u8* D_0034ed04 = 0;   // player
+u8* ys_unit_player = 0;   // player
 
 namespace YS {
 
@@ -149,13 +149,13 @@ void YS__UNIT__ExecTask(void) {
     while ((n = YS__BTLOBJ__Each(n)) != 0) {
         *(u32*)(n + 2728) |= 0x10000;
     }
-    if (YS__OBJ__is_exist(D_0034ed04) && !(*(u32*)(D_0034ed04 + 2040) & 4)) {
+    if (YS__OBJ__is_exist(ys_unit_player) && !(*(u32*)(ys_unit_player + 2040) & 4)) {
         UnitQ q;
-        UnitQ* v = YS__OBJ__get_pos(D_0034ed04);
+        UnitQ* v = YS__OBJ__get_pos(ys_unit_player);
         s32 i;
         if (&q != v) UNIT_QCOPY(&q, v);
-        if (*(u32*)(D_0034ed04 + 1416) & 0x80) {
-            *(s32*)(D_0034ed04 + 2892) = -1;
+        if (*(u32*)(ys_unit_player + 1416) & 0x80) {
+            *(s32*)(ys_unit_player + 2892) = -1;
         }
         for (i = 0; i < D_0034ed00; i++) {
             D_01c60588[i].draw(&q);
@@ -175,7 +175,7 @@ void u_call0_00182d80(void) {
     for (s32 i = D_0034ed00 - 1; i >= 0; i--) delete &D_01c60588[i];
 }
 
-void YS__UNIT__ClearPlayer(void) { D_0034ed04 = 0; }
+void YS__UNIT__ClearPlayer(void) { ys_unit_player = 0; }
 void func_00182e00(void) {}
 
 u32 YS__UNIT__GetPath(u32 a0) {
@@ -195,7 +195,7 @@ u32 YS__UNIT__GetPathByID(u32 x) {
     return 0;
 }
 
-void YS__UNIT__SetPlayer(u8* p) { D_0034ed04 = p; }
+void YS__UNIT__SetPlayer(u8* p) { ys_unit_player = p; }
 
 void YS__UNIT__InitMinigame(void) {
     for (s32 i = 0; i < D_0034ed00; i++) YS__UNIT_GROUP__init_minigame(D_01c60588[i].obj);

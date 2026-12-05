@@ -28,7 +28,7 @@ typedef char check_FpFriend_9f4[(offsetof(FpFriend, field_9f4) == 0x9f4) ? 1 : -
 
 // kn::FriendPersonality instance data. Pointers kept as u32 to keep the code as it was.
 struct FpData {
-    u32 vtbl;             // D_00345cf8
+    u32 vtbl;             // kn_friend_personality_vtable
     u32 obj;              // kn::Friend* (see setObj)
     u32 param;            // FpParam*
     s32 action_tbl_size;

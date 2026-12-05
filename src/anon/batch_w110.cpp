@@ -64,30 +64,30 @@ void Tz__MenuObj__Init(Work* w);  // 0x0023d5b8: definition moved into src/anon/
 extern "C" {
 void func_0031a838(u8*);
 void func_00239700(u8*);
-extern u8 D_00347f98[];
-extern u8 D_00347e60[];
-extern u8 D_00347e40[];
+extern u8 dk_obj2d_vtable[];
+extern u8 dk_sprite_vtable[];
+extern u8 dk_sprite_message_vtable[];
 }
 static inline void CtorC(u8* q) {
-    *(u32*)q = (u32)D_00347f98;
+    *(u32*)q = (u32)dk_obj2d_vtable;
     func_0031a838(q + 12);
-    *(u32*)q = (u32)D_00347e60;
+    *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
     *(u32*)(q + 408) = 0;
-    *(u32*)q = (u32)D_00347e40;
+    *(u32*)q = (u32)dk_sprite_message_vtable;
 }
 static inline void CtorB(u8* q) {
     *(u32*)(q + 12) = 0;
-    *(u32*)q = (u32)D_00347e60;
+    *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
 }
 static inline void CtorArr(u8* q) { for (s32 i = 4; i != -1; i--, q += 436) CtorC(q); }
 static inline void CtorC2(u8* q) {
-    *(u32*)q = (u32)D_00347f98;
+    *(u32*)q = (u32)dk_obj2d_vtable;
     func_0031a838(q + 12);
-    *(u32*)q = (u32)D_00347e60;
+    *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
-    *(u32*)q = (u32)D_00347e40;
+    *(u32*)q = (u32)dk_sprite_message_vtable;
     *(u32*)(q + 408) = 0;
 }
 extern "C" {
@@ -106,8 +106,8 @@ extern u64 D_00352c08, D_00352c10, D_00352c18, D_00352c20, D_00352c28, D_00352c3
 extern u32 D_00352c40, D_00352c44;
 extern u8 D_00352c48[], D_00353e48[], D_00354248[];
 extern Obj6 D_01d9e6b8;
-extern Obj6* D_01d9e6e4;
-extern u32 D_01d9ea9c, D_01d9eaa0;
+extern Obj6* ppp_data_header;
+extern u32 ppp_stop, D_01d9eaa0;
 extern u8 D_01d9ea40[];
 union QU { u128 q; f32 f[4]; };
 extern QU D_01d9ea80;
@@ -225,8 +225,8 @@ static inline void ScaleQIn(QV* a, f32 k) {
 struct CamP { f32 f0, f4, f8, f12, f16, f20, f24; };
 struct CamIn { u8 pad[12]; f32 f12; };
 extern "C" {
-extern void* D_00361f60;
-extern f32 D_00349e10;
+extern void* ti_mini_game_current;
+extern f32 dk_vsync_func_frame_time;
 s32 Ti__MGOarashiPlayer__is_attack_move_bit0(void*);
 CamP* func_002d1878(void*);
 QV Ti__MGOarashiPlayer__get_attack_dir(void*);
@@ -241,7 +241,7 @@ struct ItemRec { u8 f0, f1; u16 id; u8 pad4; u8 f5; };
 struct ItemDef { u8 f0, f1, type; };
 extern "C" {
 union TblPtr { EntTbl* p; u32 w; u16 h; u8 b; };
-extern TblPtr D_0035f5e4;
+extern TblPtr jm_treasure_work;
 u32 func_00276c18(void);
 void memset(void*, s32, s32);
 ItemRec* YS__TREASURE__TABLE__Each(ItemRec*);
@@ -260,7 +260,7 @@ struct SysA { u32 f0; u32 f4; };
 struct Tbl16 { u8 pad[16]; u16 v[1]; };
 extern "C" {
 extern u8 D_0035f4f8;
-extern void* D_0035f4f4;
+extern void* chg_member_member;
 void* func_001a8bd0(s32);
 void func_00170320(s32);
 s32 get_bits5_at(void*, s32);  // get_bits5_at
@@ -277,7 +277,7 @@ u8 Tz__ChgMember__ChkChangeMember(void);  // 0x00293948: definition moved into s
 
 struct IdList { u8 pad[5]; s8 count; u8 pad6[2]; s16 ids[1]; };
 extern "C" {
-extern IdList* D_0035f5ac;
+extern IdList* jm_dic_work;
 u8* func_00294000(s32);
 s32 func_00276638(s32);
 s32 func_00276620(s32);
@@ -290,7 +290,7 @@ void Tz__JmDic__MovePage(s32 dir);  // 0x0029cb28: definition moved into src/ano
 }
 
 extern "C" {
-extern u32 D_0035ef64, D_0035ef68, D_0035ef6c, D_0035f03c;
+extern u32 D_0035ef64, D_0035ef68, D_0035ef6c, camp_menu_lay;
 u8* func_00257770(void);
 s32 func_00139d78(u8*);
 void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32);
@@ -311,7 +311,7 @@ void Tz__CmItem__CreateEquipList(void);  // 0x00261b30: definition moved into sr
 extern "C" {
 extern s8 D_0035ed44;
 extern u8* D_0035ed34;
-extern void* D_0035ed20;
+extern void* heco_top_sel;
 extern u32 D_0035ed28;
 extern s32 D_0035f3d4;
 s32 func_0028afa8(void*);
@@ -359,9 +359,9 @@ struct DrawReq {
     u8 pad48[16];
 };
 extern "C" {
-extern Model D_01d9e360;
+extern Model ke_lns_default_head;
 struct CamBlk { u8 pad[48]; f32 pos[3]; };
-extern CamBlk D_01d9e840;
+extern CamBlk ppp_view_matrix;
 void sceVu0CopyVector(V4r*, V4r*);  // memcpy16
 void sceVu0ScaleVector(V4r*, V4r*, f32);  // vec_scale_by_f12
 void sceVu0MulMatrix(M4r*, void*, M4r*);

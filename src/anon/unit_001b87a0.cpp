@@ -19,10 +19,10 @@
 
 // 001b87a0 (was src/anon/tiny.cpp)
 namespace n001b87a0 {
-extern u32 D_01d48d90 asm("D_01d48d90");
+extern u32 progress_wldf asm("progress_wldf");
 void progress_table_set_wldf(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23progress_table_set_wldfjjjj");
 void progress_table_set_wldf(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d48d90 = (u32)a0;
+    progress_wldf = (u32)a0;
 }
 }  // namespace n001b87a0
 
@@ -52,11 +52,11 @@ void u_tail0_001b87b0(void) {
 namespace n001b8800 {
 // scan_list_by_half
 u8 bsearch(u32, void*, u32, u32, void*) asm("bsearch");
-extern u32* D_01d48d90 asm("D_01d48d90");
+extern u32* progress_wldf asm("progress_wldf");
 extern u8 D_00320448 asm("D_00320448");
 u8 YS__WORLDFLAG__Get(u32 a) asm("YS__WORLDFLAG__Get");
 u8 YS__WORLDFLAG__Get(u32 a) {
-    u32* p = D_01d48d90;
+    u32* p = progress_wldf;
     return bsearch(a, p + 2, p[1], 16, &D_00320448);
 }
 }  // namespace n001b8800
@@ -116,14 +116,14 @@ u32 WORLDFLAG_Check(s32 a0) {
 // 001b8988 (was src/anon/batch_w65.cpp)
 namespace n001b8988 {
 extern struct { u8 v; } D_01d48d94 asm("D_01d48d94");
-extern u8* D_01d48d90 asm("D_01d48d90");
+extern u8* progress_wldf asm("progress_wldf");
 void YS__WORLDFLAG__exec_cmd(void) asm("YS__WORLDFLAG__exec_cmd");
 void ys_code_list_each(void*, void (*)(void), s32) asm("ys_code_list_each");
 void YS__WORLDFLAG__exec(u8* p, u8 v) asm("YS__WORLDFLAG__exec");
 void YS__WORLDFLAG__exec(u8* p, u8 v) {
     D_01d48d94.v = v;
     s32 o = ((U1b87a0WorldFlag*)p)->code_ofs;
-    if (o) ys_code_list_each(D_01d48d90 + o, YS__WORLDFLAG__exec_cmd, 0);
+    if (o) ys_code_list_each(progress_wldf + o, YS__WORLDFLAG__exec_cmd, 0);
 }
 }  // namespace n001b8988
 
@@ -264,13 +264,13 @@ struct T1b8 {
     s32 n;
     E1b8 e[1];
 };
-extern T1b8* D_01d48d90 asm("D_01d48d90");
+extern T1b8* progress_wldf asm("progress_wldf");
 void YS__WORLDFLAG__Set(u8) asm("YS__WORLDFLAG__Set");
 void YS__WORLDFLAG__ProgressCallback(u32 key) asm("YS__WORLDFLAG__ProgressCallback");
 void YS__WORLDFLAG__ProgressCallback(u32 key) {
-    E1b8* e = D_01d48d90->e;
+    E1b8* e = progress_wldf->e;
     s32 i;
-    for (i = 0; i < D_01d48d90->n; i++, e++) {
+    for (i = 0; i < progress_wldf->n; i++, e++) {
         if (e->key == key) YS__WORLDFLAG__Set(e->id);
     }
 }
@@ -327,10 +327,10 @@ void YS__WORLDFLAG__ClearGumiStage(s32 i) {
 
 // 001b8e78 (was src/anon/tiny.cpp)
 namespace n001b8e78 {
-extern u32 D_01d48d98 asm("D_01d48d98");
+extern u32 sys_cmd asm("sys_cmd");
 void sys_table_set_cmd(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17sys_table_set_cmdjjjj");
 void sys_table_set_cmd(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d48d98 = (u32)a0;
+    sys_cmd = (u32)a0;
 }
 }  // namespace n001b8e78
 
@@ -339,7 +339,7 @@ namespace n001b8e88 {
 // Local whose (empty) destructor keeps the final call from becoming a tail call.
 struct NoTail { ~NoTail() {} };
 struct Tbl1d5 { u32 f0; u32 n; u8 data[1]; };
-extern Tbl1d5* D_01d48d98 asm("D_01d48d98");
+extern Tbl1d5* sys_cmd asm("sys_cmd");
 extern u8 D_00320458[] asm("D_00320458");
 struct R1b8 { u16 h0; u16 h2; s16 h4; };
 R1b8* bsearch(u32, u8*, u32, u32, u8*) asm("bsearch");
@@ -348,10 +348,10 @@ void YS__COMMAND_ELEM__Get(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__COMMAND_
 void YS__COMMAND_ELEM__Get(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__COMMAND_ELEM__Getjjjj");
 void YS__COMMAND_ELEM__Get(u32 a0, u32 a1, u32 a2, u32 a3) {
     NoTail g;
-    R1b8* r = bsearch(a0, D_01d48d98->data, D_01d48d98->n, 48, D_00320458);
+    R1b8* r = bsearch(a0, sys_cmd->data, sys_cmd->n, 48, D_00320458);
     if (r->h2 != 2) return;
     if (r->h0 == r->h2) return;
-    Tbl1d5* t = D_01d48d98;
+    Tbl1d5* t = sys_cmd;
     bsearch(func_001a67b0(r->h4), t->data, t->n, 48, D_00320458);
 }
 }  // namespace n001b8e88
@@ -411,23 +411,23 @@ struct W1786Flags { u8 pad[0xc]; s32 fl;
   u8 bd(s32 n) { return fl >> n; } };
 s32 YS__OBJ__is_jump(s32) asm("YS__OBJ__is_jump");
 s32 W1786_IsBattleMode() asm("_ZN2YS6STATUS12IsBattleModeEv");
-extern s32 D_0034f240 asm("D_0034f240");
+extern s32 ys_status_flags asm("ys_status_flags");
 s32 YS__COMMAND_ELEM__is_invalid(W1786Flags* o, s32 a1) asm("YS__COMMAND_ELEM__is_invalid");
 s32 YS__COMMAND_ELEM__is_invalid(W1786Flags* o, s32 a1) {
     s32 r = 0;
-    if (((o->bd(1) & 1) && YS__OBJ__is_jump(a1)) || ((o->bd(16) & 1) && !W1786_IsBattleMode()) || ((o->bd(5) & 1) == 0 && (D_0034f240 & 2))) r = 1;
+    if (((o->bd(1) & 1) && YS__OBJ__is_jump(a1)) || ((o->bd(16) & 1) && !W1786_IsBattleMode()) || ((o->bd(5) & 1) == 0 && (ys_status_flags & 2))) r = 1;
     return r;
 }
 }  // namespace n001b8ff8
 
 // 001b90a8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n001b90a8 {
-extern u8 D_0032bb30 asm("D_0032bb30");
+extern u8 save_data asm("save_data");
 u32 halfword_table_3948(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19halfword_table_3948jjjj");
 u32 halfword_table_3948(u32 a0, u32 a1, u32 a2, u32 a3) {  // halfword_table_3948
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
     r14 = (u32)(((U1b87a0Rec90a8*)r4)->field_26);
-    r15 = (u32)&D_0032bb30;
+    r15 = (u32)&save_data;
     r14 = (u32)(r14 << 1);
     r14 = (u32)(r14 + r15);
     r2 = (u32)(*(u16*)((u32)r14 + (s32)(14664)));
@@ -598,8 +598,8 @@ typedef s32 (*VF)(void*);
 #define VC(o) ((VF)((*(void***)self)[(o) / 4]))(self)
 typedef void (*VV_)(void*);
 #define VV(o) ((VV_)((*(void***)self)[(o) / 4]))(self)
-extern f32 D_00349e10 asm("D_00349e10");
-extern u32 D_0034f240 asm("D_0034f240");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+extern u32 ys_status_flags asm("ys_status_flags");
 struct List1d4 { U1b87a0Obj* head; U1b87a0Obj* tail; };
 extern List1d4 D_01d48db0 asm("D_01d48db0");
 s32 objIsLeave(void*) asm("_ZN2YS3OBJ8is_leaveEv");
@@ -613,7 +613,7 @@ void YS__OBJ__move(void*) asm("YS__OBJ__move");
 void kn__ModelObj__playAnimation(u32, f32) asm("kn__ModelObj__playAnimation");
 void YS__OBJ__sys_exec(U1b87a0Obj* self) asm("YS__OBJ__sys_exec");
 void YS__OBJ__sys_exec(U1b87a0Obj* self) {
-    f32 dt = D_00349e10;
+    f32 dt = dk_vsync_func_frame_time;
     if (self->flags_108 & 0x10000000) {
         if (VC(36)) VV(40);
     }
@@ -622,7 +622,7 @@ void YS__OBJ__sys_exec(U1b87a0Obj* self) {
     } else {
         if (!(self->flags_7f8 & 0x80)) VV(8);
         YS__STOP__exec(self->stop_518);
-        if (!ctarget(self) && !(D_0034f240 & 0x20)) {
+        if (!ctarget(self) && !(ys_status_flags & 0x20)) {
             if (objIsDummy(self)) {
                 VV(20);
             } else {

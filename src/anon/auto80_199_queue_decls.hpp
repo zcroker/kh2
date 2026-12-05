@@ -33,11 +33,11 @@ u32 func_001045f0(void);
 
 void GAME_MODE__getExecMode(void*);
 
-extern u8 D_0032ba48;
+extern u8 gumi_battle_mode;
 
 extern u32 D_0032ba74;
 
-extern u32 D_0032ba78;
+extern u32 pause_param;
 
 u32 func_003058a0(...);
 
@@ -144,7 +144,7 @@ u32 check_2924_lt14(void*);
 
 u32 func_00111e20(void*);
 
-extern u32 D_00341708;
+extern u32 kn_friend_party_chara;
 
 u32 kn_friend_can_attack_target(void*);
 
@@ -284,7 +284,7 @@ void forward_sub24_to_133980(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
 void kn__Vif1PacketBuffer__getFreeSize(u32 a0);
 
-extern u32 D_00347c88;
+extern u32 kn_vif1_packet_buffer;
 
 extern u32 D_0032a870;
 
@@ -310,7 +310,7 @@ void SOUND__bgmFadeOut(u32 a0, u32 a1);
 
 void SOUND__bgmPlay(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);
 
-extern u32 D_00347d30;
+extern u32 dk_bgse_bgm_slots;
 
 extern u32 D_00347d40;
 
@@ -344,7 +344,7 @@ u32 dk__Obj2D__get2DPos(u32 a0, u32 a1);
 
 void dk__Sprite__update(u32 a0);
 
-extern u32 D_00347f80;
+extern u32 dk_obj2d_heap;
 
 u32 func_00102788(...);
 
@@ -354,9 +354,9 @@ u32 YS__AREAINFO__IsMonochrome(u32 a0, u32 a1);
 
 void ryj__EFFECT__Monochrome(u32 a0);
 
-extern u8 D_0032bae0;
+extern u8 area_current;
 
-extern u32 D_00347ff8;
+extern u32 dk_monochrome_mode;
 
 extern u8 D_00347ffc;
 
@@ -374,7 +374,7 @@ void dk__COMMAND_DRAW__off(void);
 
 void obj2d_pop_manager_if_menu(void);
 
-extern u32 D_003484a0;
+extern u32 dk_command_draw_instance;
 
 void dk__COMMAND_DRAW__create(u32 a0);
 
@@ -486,11 +486,11 @@ u32 func_001069e8(void);
 
 u32 kn__pushCameraNumber(u32);
 
-extern u8 D_00348710[];
+extern u8 dk_obj_camera_instance[];
 
-extern u32 D_00348800;
+extern u32 dk_octree_draw_file;
 
-extern u32 D_00348804;
+extern u32 dk_octree_coll_file;
 
 extern u32 D_00348808;
 
@@ -510,7 +510,7 @@ u32 mark_records_by_index(u32, u32);
 
 extern u32 D_00348818;
 
-extern f32 D_00349e10;
+extern f32 dk_vsync_func_frame_time;
 
 u32 dk__OctDrawFile__clearObjDrawList(u32);
 
@@ -716,11 +716,11 @@ extern void dk__ObjEntry__show(u32);
 
 extern void ryj__PAX__start_group(void*, u32, u32, u32, u32, u32);
 
-extern u64 D_0034c710;
+extern u64 dk_map_group_mask;
 
-extern u8 D_0034c70c;
+extern u8 dk_map_pax_exist;
 
-extern u8 D_0034c6f0[];
+extern u8 dk_map_pax[];
 
 extern void func_001ddd10(void*);
 
@@ -882,7 +882,7 @@ void func_00170e58();
 
 void YS__CACHE_BUFF__remove_header(u32, u32);
 
-extern u32 D_0034dca0;
+extern u32 ys_cache_buff_list;
 
 void func_0016bae8(u32, u32, u32, void*);
 
@@ -906,7 +906,7 @@ void kn__ModelObj__setAnimationSpeedRatio(u32, u32, u32, u32, f32);
 
 void YS__PLAYER_COMMAND__override_top(u32, u32, u32);
 
-extern u32 D_0034e948;
+extern u32 ys_player;
 
 u32 YS__MISSION__info_flag_bit4(u32);
 
@@ -950,7 +950,7 @@ u32 YS__OBJ___OVR_is_control();
 
 u32 func_001ad938();
 
-extern u32 D_0034f240;
+extern u32 ys_status_flags;
 
 u32 YS__BTLOBJ__is_damage_motion(u32);
 
@@ -1283,7 +1283,7 @@ extern u32 D_01c70000[];
 
 u32 YS__SHEET__SHEET_C1(...);
 
-extern u8 D_0032e020;
+extern u8 saveram_battle;
 
 u32 YS__SHEET__AllocParty(u32 a0);
 
@@ -1301,7 +1301,7 @@ u32 YS__SHEET__is_mpdrive(u32 a0);
 
 void sheet_add_mpdrive_time(u32 a0, f32 a1);
 
-extern u32 D_00352130;
+extern u32 ys_pref_player;
 
 void func_001a1a50(u32 a0, u32 a1);
 
@@ -1313,7 +1313,7 @@ u32 YS__ITEM_TABLE__Get(...);
 
 extern u8 D_0032f1f0;
 
-extern u8 D_0032bb30;
+extern u8 save_data;
 
 u32 func_001a8c10(...);
 
@@ -1353,7 +1353,7 @@ void YS__MAGIC__MAGIC(u32 a0, u32 a1, u32 a2);
 
 u32 func_001a67b0(u32 a0);
 
-extern u32 D_0032f274[];
+extern u32 magic_mp_drive_bits[];
 
 u32 YS__SELECTOR__SetPauseMode(u32 a0);
 
@@ -1386,7 +1386,7 @@ u32 YS__OBJENTRY__make_mset_path(u32 a0, u32 a1, u32 a2);
 void YS__OBJDATA__clear(void* a0);
 
 
-extern u32 D_01c6cc50[3];
+extern u32 sys_ftst[3];
 
 u32 func_001a97f8();
 
@@ -1683,7 +1683,7 @@ void YS__PLAYER_COMMAND__open(u32 a0, u32 a1, u32 a2);
 
 u32 table_find_short(u32, u32);
 
-extern u32 D_01d49560;
+extern u32 progress_epsd;
 
 extern u32 D_0032fcb8[];
 
@@ -2329,7 +2329,7 @@ u32 func_0022b720();
 
 extern u8 D_00340000;
 
-extern u8 D_0035df98;
+extern u8 sa_musical_clear_vtable;
 
 u32 func_00239700(...);
 
@@ -2337,9 +2337,9 @@ u32 sa__MUSICAL_CLEAR__create(u32, u32);
 
 u32 func_002251c8(u32);
 
-extern u8 D_00347f98;
+extern u8 dk_obj2d_vtable;
 
-extern u8 D_00347e60;
+extern u8 dk_sprite_vtable;
 
 u32 func_0031a838(...);
 
@@ -2387,13 +2387,13 @@ u32 sa__MUSICAL_INPUT__BadPrint(u32);
 
 u32 sa__MUSICAL_INPUT__scorePrint(s32, u32);
 
-extern u8 D_0035e2a8;
+extern u8 sa_musical_target_vtable;
 
 extern u32 D_0035e298;
 
 u32 sa__MUSICAL_TARGET__start(u32, u32, u32);
 
-extern u8 D_00347e80;
+extern u8 dk_sprite_image_vtable;
 
 u32 func_002361a0(...);
 
@@ -2534,7 +2534,7 @@ extern u32 D_00349e1c;
 
 void func_0014ce30(u32);
 
-extern u32 D_0035eb60;
+extern u32 tz_menu_obj_vtable;
 
 void kn__Projection__Projection(void*);
 
@@ -2578,7 +2578,7 @@ extern u32 D_0035ec88;
 
 extern u32 D_0035ec8c;
 
-extern u32 D_0035ec94;
+extern u32 m_card_info;
 
 u32 strcat(...);
 
@@ -2602,7 +2602,7 @@ void SysDataKH2__SetGameClear(u32 a0);
 
 extern u32 D_0035ecc0;
 
-extern u32 D_0035ecd4;
+extern u32 menu_sound_bg_se;
 
 u32 SOUND__isPlaySe(u32 a0);
 
@@ -2722,7 +2722,7 @@ u32 Tz__LMMU__Control(void);
 
 void Tz__LMMU__Draw(void);
 
-extern u32 D_0035ee34;
+extern u32 lmmu_top_sel;
 
 extern u8 D_00372438[];
 
@@ -2738,7 +2738,7 @@ void Tz__CANA__Draw(void);
 
 extern u32 D_0035ee80;
 
-extern u32 D_0035ee5c;
+extern u32 cana_sel;
 
 u32 func_0028acc8(...);
 
@@ -2799,7 +2799,7 @@ extern u32 D_0035ef50;
 
 extern u32 D_0035ef54;
 
-extern u8 D_0035ef58;
+extern u8 cm_data_back_read;
 
 struct Entry00253818 {
     u32 a0;
@@ -2869,9 +2869,9 @@ void munnydraw_restore_seq(u32);
 
 void timedraw_restore_seq(u32);
 
-extern u32 D_0035f03c;
+extern u32 camp_menu_lay;
 
-extern u32 D_0035f01c;
+extern u32 camp_menu_list_sel;
 
 extern u32 D_0035f044;
 
@@ -2921,9 +2921,9 @@ extern u8 D_00372a00;
 
 extern u8 D_00372a08;
 
-extern u32 D_0035f034;
+extern u32 cm_top_seq;
 
-extern u32 D_0035f024;
+extern u32 camp_menu_confirm_sel;
 
 struct Vtbl002575a8 {
     u32 pad0[5];
@@ -2941,7 +2941,7 @@ u32 func_002576d0(u32);
 
 u32 func_0028da70(...);
 
-extern u32 D_0035f038;
+extern u32 cm_top_list_buffer;
 
 u32 func_0028d8c0(...);
 
@@ -3031,13 +3031,13 @@ u32 func_0028ce38(...);
 
 u32 Tz__CmSLBase__DeleteSelectorItem(void);
 
-extern u32 D_0035f664;
+extern u32 cm_sl_layout;
 
-extern u32 D_0035f64c;
+extern u32 cm_sl_list_sel;
 
-extern u32 D_0035f650;
+extern u32 cm_sl_confirm_sel;
 
-extern u32 D_0035f67c;
+extern u32 cm_sl_light_cur;
 
 extern u32 D_0035f66c;
 
@@ -3148,7 +3148,7 @@ u32 func_0028be58(...);
 
 u32 func_0028bdb8(...);
 
-extern void* D_0035f04c;
+extern void* camp_menu_scroll_bar;
 
 struct Vtbl_00262208 {
     u32 unk0;
@@ -3226,7 +3226,7 @@ u32 func_002811b0(...);
 
 u32 YS__ITEM__CanUse(u32 a0, u32 a1);
 
-extern void* D_0035f010;
+extern void* cm_top_party_info;
 
 u32 func_00257070(...);
 
@@ -3279,11 +3279,11 @@ u32 Tz__ItemGet__PauseThread(void);
 
 void func_00263e98(void);
 
-extern void* D_0035f020;
+extern void* camp_menu_sub_sel;
 
 extern u16 D_00373470[4];
 
-extern u32* D_0035f0e4;
+extern u32* cm_stat_work;
 
 u32 mask_bit_rank(u32 a0);
 
@@ -3307,9 +3307,9 @@ struct Obj0 {
 
 };
 
-extern Obj0* D_0032ba14;
+extern Obj0* menu_allocator;
 
-extern u32 D_0035f0ec;
+extern u32 cm_equip_work;
 
 u32 item_info_ctor_b(u32 a0);
 
@@ -3430,17 +3430,17 @@ u32 func_00290740(...);
 
 extern "C" u32 func_00242618(...) asm("_ZN2Tz9MenuSound6PlaySEEib");
 
-extern u32 D_0035f12c;
+extern u32 cm_custom_work;
 
 u32 func_00103570(...);
 
 u32 func_001063c0(...);
 
-extern u32 D_0035f200;
+extern u32 jiminy_list_sel;
 
-extern u32 D_0035f204;
+extern u32 jiminy_parent;
 
-extern u32 D_0035f214;
+extern u32 jiminy_scroll_bar;
 
 void Tz__Jiminy__LeaveSeqTbl();
 
@@ -3458,7 +3458,7 @@ extern u32 D_0035f14c;
 
 extern u32 D_0035f148;
 
-extern u32 D_0035f210;
+extern u32 jiminy_layout;
 
 u32 Tz__MenuCursor__isExist(...);
 
@@ -3466,7 +3466,7 @@ void Tz__MenuCursor__Create(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5);
 
 void Tz__MenuCursor__SetParent(u32 a0, u32 a1);
 
-extern u32 D_0035f218;
+extern u32 jiminy_light_cur;
 
 extern u8 D_00373d80;
 
@@ -3476,13 +3476,13 @@ void Tz__LightCur__Create(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
 
 u32 Tz__LightCur__setParent(...);
 
-extern u32 D_0035f20c;
+extern u32 jiminy_main_frame;
 
 void Tz__Jiminy__SetupMainFrameLR();
 
 void Tz__Jiminy__LeaveMainFrameLR();
 
-extern u32 D_0035f21c;
+extern u32 jiminy_seq_tbl;
 
 void Tz__CmAbility__FadeOutSelList();
 
@@ -3500,13 +3500,13 @@ extern s16 D_00373e30[];
 
 u32 Tz__CmAbility__Cur2AbiltyType();
 
-extern u32 D_0035f230;
+extern u32 cm_ability_work;
 
 u32 Tz__CmAbility__GetTopSelMessage();
 
 u32 func_00257780(void);
 
-extern s8* D_0035f234;
+extern s8* cm_config_work;
 
 extern u8 D_00373f10;
 
@@ -3541,7 +3541,7 @@ extern s8 D_0035f24c;
 
 extern u8 D_00374050;
 
-extern u32 D_0035f250;
+extern u32 gumi_game_over_layout;
 
 void Tz__MenuUtil__CreateLay(u32, u32, u32, u32, u32, s32, u32, u32, u32);
 
@@ -3563,13 +3563,13 @@ u32 Tz__GumiPause__Control(void);
 
 void Tz__GumiPause__Draw(void);
 
-extern u32 D_0035f254;
+extern u32 gumi_game_over_sel;
 
 extern s8 D_00374168;
 
 extern u32 D_0035f264;
 
-extern u32 D_0035f260;
+extern u32 gumi_pause_work;
 
 extern u8 D_003740c0;
 
@@ -3688,9 +3688,9 @@ void func_0023fa90(u32, u32);
 
 extern u32 D_0035f2d8;
 
-extern u32 D_0035f2dc;
+extern u32 ending_sel;
 
-extern u32 D_0035f2e8;
+extern u32 menu_base_signal;
 
 extern u32 D_0035f2ec;
 
@@ -3700,7 +3700,7 @@ extern u32 D_0035f2f4;
 
 extern u32 D_0035f318;
 
-extern u32 D_0035f31c;
+extern u32 menu_base_menu_obj;
 
 void func_0028c4f8(void);
 
@@ -3877,17 +3877,17 @@ u32 field400;
 
 void Tz__MultiSeq__DeleteSeqArray(u32);
 
-extern u32 D_0035f440;
+extern u32 tz_multi_seq_vtable;
 
 
 typedef void (*Fn_0028e080)(u32, u32);
 
 static inline u32 addr_D_0035f440() {
-    return (u32)&D_0035f440;
+    return (u32)&tz_multi_seq_vtable;
 
 }
 static inline u32 addr_D_00347f98() {
-    return (u32)&D_00347f98;
+    return (u32)&dk_obj2d_vtable;
 }
 
 struct Obj_0028e350 {
@@ -4034,7 +4034,7 @@ s16 arr[8];
 };
 
 
-extern u32 D_0035f490;
+extern u32 tz_help_gra_vtable;
 
 struct Obj_00290668 {
     u8 pad0[208];
@@ -4051,7 +4051,7 @@ u32 field408;
 
 };
 
-extern u32 D_0035f4b0;
+extern u32 tz_menu_file_vtable;
 
 u32 func_001063f0(u32, u32);
 
@@ -4101,7 +4101,7 @@ u32 func_00290940(...);
 
 void func_00290a60(u32);
 
-extern u32 D_0035f570;
+extern u32 jm_info_init;
 
 extern u32 D_0035f574;
 
@@ -4174,7 +4174,7 @@ extern u8 D_0015de58;
 
 void glow_destroy_panel(void);
 
-extern u32 D_0035f5d8;
+extern u32 jm_diagram_layout;
 
 void jmdiagram_file_free(void);
 
@@ -4182,7 +4182,7 @@ void Tz__JmDic__LeaveDicSeq(void);
 
 extern u32 D_0035f5dc;
 
-extern u8* D_0035f5d4;
+extern u8* jm_diagram_work;
 
 extern u8 D_0035f5e0;
 
@@ -4192,7 +4192,7 @@ void Tz__JmTreasure__LeaveList(void);
 
 extern "C" void func_0028d5d0(u32 a0) asm("_ZN2Tz8LightCur7FadeOutEv");
 
-extern u32 D_0035f5e8;
+extern u32 jm_treasure_list;
 
 u32 Tz__JmSynthe__isEnableRecipe(void);
 
@@ -4226,7 +4226,7 @@ void Tz__JmNewInfo__CheckPuzzle(void);
 
 extern "C" void func_00293eb0(void) asm("_ZN2Tz6JmInfo4ExitEv");
 
-extern void* D_0035f620;
+extern void* jm_complete_flags;
 
 extern void* D_0035f624;
 
@@ -4242,7 +4242,7 @@ s32 Tz__Jiminy__AreaWorld2JmWorld(u32 a0);
 
 u32 YS__JIGSAW__is_get(void* a0);
 
-extern volatile u8* volatile D_0035f638;
+extern volatile u8* volatile jm_puzzle_work;
 
 void Tz__JmPuzzle__LeaveAll();
 
@@ -4264,11 +4264,11 @@ u8* p8;
 
 };
 
-extern u8* D_0035f6cc;
+extern u8* cm_sl_seq_num_tbl;
 
-extern void* D_0035f654;
+extern void* cm_sl_warning_win;
 
-extern u8 D_0035f6d0;
+extern u8 cm_sl_warning_win_wait;
 
 
 extern u8* D_0035f658;
@@ -4294,7 +4294,7 @@ extern void* D_0035f674;
 
 extern void* D_0035f6dc;
 
-extern void* D_0035f6d8;
+extern void* synthe_data_mix_data_fname;
 
 void ssl_bgm_stop();
 
@@ -4382,9 +4382,9 @@ void YI__LAYOUT__dtor(void*);
 
 void YI__IMAGE_FREEZE__dtor(void*);
 
-extern u8 D_003619a8;
+extern u8 worldmap_root_window_vtable;
 
-extern u32 D_00361998;
+extern u32 worldmap_root_window_instance;
 
 extern u8 D_00363880;
 
@@ -4544,7 +4544,7 @@ u32 Ti__Afp__dtor(...);
 
 u32 Ti__MiniGame__dtor_base(...);
 
-extern u8 D_003625a8;
+extern u8 ti_mg_hachimitsu_vtable;
 
 void dk__BgObj__initMotionTimeGroup(u32 a0);
 
@@ -4581,11 +4581,11 @@ u32 set_float24_scaled(u32, f32, f32);
 
 u32 Ti__ACTION_PO_JUMP__start(u32, u32);
 
-extern u32 D_00361f60;
+extern u32 ti_mini_game_current;
 
-extern u8 D_00362dc8;
+extern u8 ti_mg_al_escape_vtable;
 
-extern u8 D_00362eb8;
+extern u8 ti_mg_eh_sidecar_vtable;
 
 u32 Ti__MapPathOpt__get_course_count(...);
 
@@ -4680,24 +4680,24 @@ void uw_update_context_1(u32);
 
 void func_002361d0(u32);
 
-extern u32 D_0034aad8;
+extern u32 dk_billboard_place_vtable;
 
 typedef void (*Fn_0031d8f8)(u32, u32);
 
 static inline u32 addr_D_0034aad8() {
-    return (u32)&D_0034aad8;
+    return (u32)&dk_billboard_place_vtable;
 
 }
 static inline u32 addr_D_00347e60() {
-    return (u32)&D_00347e60;
+    return (u32)&dk_sprite_vtable;
 }
 
-extern u32 D_0034ab80;
+extern u32 dk_exp_vtable;
 
 typedef void (*Fn_0031d9b8)(u32);
 
 static inline u32 addr_D_0034ab80() {
-    return (u32)&D_0034ab80;
+    return (u32)&dk_exp_vtable;
 }
 
 void dk__RectScis__RectScis(u32);
@@ -4724,7 +4724,7 @@ void YS__VOICE_EE__dtor(u32);
 
 void func_0016a358(u32);
 
-extern u32 D_00350e60;
+extern u32 ys_voice_iop_vtable;
 
 extern u32 D_0034e8b8;
 
@@ -4736,15 +4736,15 @@ void YS__VOICE_IOP__dtor(u32);
 
 void big_obj_dtor(u32);
 
-extern u32 D_00350e48;
+extern u32 ys_voice_ee_vtable;
 
-extern u32 D_00350c30;
+extern u32 ys_window_obj2d_vtable;
 
 typedef void (*Fn_0031f968)(u32);
 
 typedef void (*Fn_0031f9c0)(u32);
 
-extern u32 D_003521e0;
+extern u32 ys_trplayer_vtable;
 
 extern u32 D_0035e028;
 
@@ -4769,7 +4769,7 @@ typedef void (*Fn_00322080_dtor)(u32);
 
 typedef void (*Fn_00322080_mgr)(u32, u32);
 
-extern u32 D_0035e190;
+extern u32 sa_musical_score_vtable;
 
 typedef void (*Fn_00322118_dtor)(u32);
 
@@ -4784,7 +4784,7 @@ extern u32 D_0035e320;
 typedef void (*Fn_00322a98)(u32);
 
 
-extern u32 D_0035e340;
+extern u32 sa_countdown_vtable;
 
 typedef void (*Fn_00322a10)(u32, u32);
 
@@ -4794,21 +4794,21 @@ typedef void (*Fn_00322b10_mgr)(u32, u32);
 
 typedef void (*FnMgr)(u32, u32);
 
-extern u32 D_00347e40;
+extern u32 dk_sprite_message_vtable;
 
 static inline u32 addr_D_0034e8b8() { return (u32)&D_0034e8b8; }
 
-static inline u32 addr_D_00350e60() { return (u32)&D_00350e60; }
+static inline u32 addr_D_00350e60() { return (u32)&ys_voice_iop_vtable; }
 
 static inline u32 addr_D_0034ee08() { return (u32)&D_0034ee08; }
 
 static inline u32 addr_D_003503e0() { return (u32)&D_003503e0; }
 
-static inline u32 addr_D_00350e48() { return (u32)&D_00350e48; }
+static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
 
-static inline u32 addr_D_00350c30() { return (u32)&D_00350c30; }
+static inline u32 addr_D_00350c30() { return (u32)&ys_window_obj2d_vtable; }
 
-static inline u32 addr_D_003521e0() { return (u32)&D_003521e0; }
+static inline u32 addr_D_003521e0() { return (u32)&ys_trplayer_vtable; }
 
 static inline u32 addr_D_0035e028() { return (u32)&D_0035e028; }
 
@@ -4816,16 +4816,16 @@ static inline u32 addr_D_0035e050() { return (u32)&D_0035e050; }
 
 static inline u32 addr_D_0035e168() { return (u32)&D_0035e168; }
 
-static inline u32 addr_D_0035e190() { return (u32)&D_0035e190; }
+static inline u32 addr_D_0035e190() { return (u32)&sa_musical_score_vtable; }
 
 static inline u32 addr_D_0035e320() { return (u32)&D_0035e320; }
 
-static inline u32 addr_D_0035e340() { return (u32)&D_0035e340; }
+static inline u32 addr_D_0035e340() { return (u32)&sa_countdown_vtable; }
 
-static inline u32 addr_D_00347e80() { return (u32)&D_00347e80; }
+static inline u32 addr_D_00347e80() { return (u32)&dk_sprite_image_vtable; }
 
-static inline u32 addr_D_0035f490() { return (u32)&D_0035f490; }
+static inline u32 addr_D_0035f490() { return (u32)&tz_help_gra_vtable; }
 
-static inline u32 addr_D_00347e40() { return (u32)&D_00347e40; }
+static inline u32 addr_D_00347e40() { return (u32)&dk_sprite_message_vtable; }
 void func_00242fc8(s32 a0) asm("_ZN2Tz7SubMenu4ExitEi");
 void func_002430d8(const char* a0) asm("_ZN2Tz7SubMenu11SetLeadDataEPKc");

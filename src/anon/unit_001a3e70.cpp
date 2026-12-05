@@ -320,8 +320,8 @@ f32 sinf(f32) asm("sinf");
 void func_0018a958(W1686Col*, s32, f32, f32) asm("_ZN2YS9COLLISION4makeEiff");
 s32 YS__ATTACK_WORK_MANAGER__add(void*, W1686Work*) asm("YS__ATTACK_WORK_MANAGER__add");
 void YS__ATTACK__check_bg_hit(W1686Magic*, W1686Vec*, W1686Vec*) asm("YS__ATTACK__check_bg_hit");
-extern u32 D_0034f240 asm("D_0034f240");
-extern f32 D_00349e10 asm("D_00349e10");
+extern u32 ys_status_flags asm("ys_status_flags");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 static inline W1686Vec w1686_lerp(const W1686Vec& a, const W1686Vec& b, f32 t) {
     W1686Vec r;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tmfc1 $8, %3\n\tqmtc2 $8, $vf3\n\tvaddw.x $vf4, $vf0, $vf0w\n\tvsub.x $vf4, $vf4, $vf3\n\tvmulax.wxyz ACC, $vf2, $vf3x\n\tvmaddx.wxyz $vf1, $vf1, $vf4x\n\tsqc2 $vf1, 0(%0)\n\t.set reorder"
@@ -361,8 +361,8 @@ void YS__ATTACK_MAGIC__make_work(W1686Magic* self, void* mgr) {
         YS__ATTACK_MAGIC__set_pos(self, func_001dc5f8(self->effect));
     }
     if (self->time_max > 0.0f) {
-        if (!(D_0034f240 & 0x20)) {
-            self->time += D_00349e10;
+        if (!(ys_status_flags & 0x20)) {
+            self->time += dk_vsync_func_frame_time;
             if (self->time_max < self->time) { func_0018f028(self); return; }
         }
         size = w1686_lerp(self->size_start, self->size, sinf(self->time / self->time_max * 3.1415927f * 0.5f));
@@ -418,7 +418,7 @@ static inline f32 VLength(const Vq& v) {
     return d;
 }
 struct Trk { u32 _0; u32 flags; u8 _8[216]; Vq cur; Vq prev; };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__ATTACK_MAGIC__set_pos(Trk* t, Vq* v) asm("YS__ATTACK_MAGIC__set_pos");
 void YS__ATTACK_MAGIC__set_pos(Trk* t, Vq* v) {
     u32 f = t->flags & 1;
@@ -427,7 +427,7 @@ void YS__ATTACK_MAGIC__set_pos(Trk* t, Vq* v) {
         Vq d;
         d = VSub(*v, t->cur);
         f32 len = VLength(d);
-        if (D_00349e10 * 2.0f < len) t->flags |= 4;
+        if (dk_vsync_func_frame_time * 2.0f < len) t->flags |= 4;
         else t->flags &= ~4;
     } else {
         t->prev = *v;

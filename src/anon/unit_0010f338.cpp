@@ -489,10 +489,10 @@ void kn__Friend__updateEmergencyTarget(u8* a0) {
     u8* s0 = a0;
     u32 s1;
 
-    u32 g = D_00341708;
+    u32 g = kn_friend_party_chara;
     if (g != 0) {
         if (count_div4_compare((u32)((FrObj*)g)->sheet) != 0) {  // count_div4_compare
-            g = D_00341708;
+            g = kn_friend_party_chara;
             ((FrObj*)s0)->emergency_target = g;
             return;
         }

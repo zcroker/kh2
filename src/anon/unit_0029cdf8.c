@@ -19,33 +19,33 @@ void Tz__MenuUtil__MakeQuestionStr(s32, char*, s32);
 Ent9cd* func_002891b8(u32, s32);
 s32 Tz__JmNewInfo__isWorldCharaNew(s32);
 s32 Tz__JmNewInfo__isWorldCharaHist(s32);
-extern u32 D_0035f200;
-extern u32 D_0035f214;
-extern Lst9cd* D_0035f5ac;
+extern u32 jiminy_list_sel;
+extern u32 jiminy_scroll_bar;
+extern Lst9cd* jm_dic_work;
 extern u32 D_00374ad0;
 extern u32 D_00374ad4;
 void Tz__JmDic__UpdateWorldSel(void) {
     Big9cd* b = func_002766d0();
-    s32 n = func_0028b038(D_0035f200);
+    s32 n = func_0028b038(jiminy_list_sel);
     s32 i, k, cnt, v;
-    Tz__ScrollBar__SetPos(D_0035f214, n);
+    Tz__ScrollBar__SetPos(jiminy_scroll_bar, n);
     for (i = 0; i < 10; i++) func_00138c10(&b->spr[i], 2);
-    memset(D_0035f5ac->names, 0, 640);
+    memset(jm_dic_work->names, 0, 640);
     k = 0;
-    cnt = func_0028afa8(D_0035f200);
+    cnt = func_0028afa8(jiminy_list_sel);
     if (cnt >= 11) cnt = 10;
     i = 0;
     if (k < cnt) {
       Spr9cd* sp = b->spr;
       for (; i < 19 && k < cnt; i++) {
         if (i < n) continue;
-        if ((u8)((u32)(D_0035f5ac->mask >> i) & 1)) {
+        if ((u8)((u32)(jm_dic_work->mask >> i) & 1)) {
             s32 id = i ? i - 1 : 16;
             s32 h = Tz__JmWorldSel__GetId2WorldName(id, 1);
             v = func_002954e0(id);
-            if (v) func_00192c90(func_00192048(h), D_0035f5ac->names[k]);
-            else Tz__MenuUtil__MakeQuestionStr(h, D_0035f5ac->names[k], 64);
-            func_002891b8(D_0035f200, k)->name = D_0035f5ac->names[k];
+            if (v) func_00192c90(func_00192048(h), jm_dic_work->names[k]);
+            else Tz__MenuUtil__MakeQuestionStr(h, jm_dic_work->names[k], 64);
+            func_002891b8(jiminy_list_sel, k)->name = jm_dic_work->names[k];
             if (v && Tz__JmNewInfo__isWorldCharaNew(id)) {
                 s32 r = Tz__JmNewInfo__isWorldCharaHist(id);
                 func_00138c10(sp, r ? D_00374ad4 : D_00374ad0);

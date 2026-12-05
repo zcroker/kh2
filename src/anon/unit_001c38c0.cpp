@@ -14,13 +14,13 @@
 
 // ---- 001c38c0 from src/anon/batch_w66.cpp
 namespace n001c38c0 {
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
 void YS__ACTION_AIRSLIDE__control(u32, u8* p) asm("YS__ACTION_AIRSLIDE__control");
 void YS__ACTION_AIRSLIDE__control(u32, u8* p) {
     if (0.0f < *(f32*)(p + 244)) {
-        if (*(u32*)(p + 268) & 4) *(f32*)(p + 244) -= D_00349e10;
+        if (*(u32*)(p + 268) & 4) *(f32*)(p + 244) -= dk_vsync_func_frame_time;
         else *(f32*)(p + 244) = 0.0f;
         if (*(f32*)(p + 244) <= 0.0f) {
             *(f32*)(p + 240) = *(f32*)(p + 248);
@@ -46,11 +46,11 @@ struct V3978 {
     }
 } __attribute__((aligned(16)));
 struct O3978 { u8 pad[0x20]; V3978 v20; u8 p30[240 - 0x30]; f32 f240; };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 V3978 func_001c3978(void* a, O3978* o) asm("func_001c3978");
 V3978 func_001c3978(void* a, O3978* o) {
     o->v20 = o->v20 * o->f240;
-    return o->v20 * D_00349e10;
+    return o->v20 * dk_vsync_func_frame_time;
 }
 }  // namespace n001c3978
 
@@ -112,7 +112,7 @@ struct W1767Vec {
     }
 } __attribute__((aligned(16)));
 struct W1767Obj { u8 pad[0x20]; W1767Vec v20; };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 f32 YS__ACTION_GLIDEHOVER__calc_movement_y(void*, W1767Obj*) asm("YS__ACTION_GLIDEHOVER__calc_movement_y");
 W1767Vec YS__ACTION_GLIDEHOVER__calc_movement(void* a, W1767Obj* o) asm("YS__ACTION_GLIDEHOVER__calc_movement");
 W1767Vec YS__ACTION_GLIDEHOVER__calc_movement(void* a, W1767Obj* o) {
@@ -120,7 +120,7 @@ W1767Vec YS__ACTION_GLIDEHOVER__calc_movement(void* a, W1767Obj* o) {
     W1767Vec t;
     t = o->v20;
     t.y = YS__ACTION_GLIDEHOVER__calc_movement_y(a, o);
-    return t * D_00349e10;
+    return t * dk_vsync_func_frame_time;
 }
 }  // namespace n001c3b20
 
@@ -231,7 +231,7 @@ static inline W1830QW w1830_vscale(const W1830QW& a, f32 k) {
 }
 struct W1830Prm { u8 p0[0x20]; f32 f20; u8 p24[0xc]; f32 f30; };
 struct W1830Obj2 { u8 p0[0x20]; W1830QW v20; u8 p30[0xf0 - 0x30]; W1830Prm* prm; };
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 W1830QW YS__OBJ__get_dir(void*) asm("YS__OBJ__get_dir");
 f32 YS__ACTION_GLIDEHOVER__calc_movement_y(void*, W1830Obj2*) asm("YS__ACTION_GLIDEHOVER__calc_movement_y");
 W1830QW YS__ACTION_GLIDE__calc_movement(void* a1, W1830Obj2* o) asm("YS__ACTION_GLIDE__calc_movement");
@@ -242,16 +242,16 @@ W1830QW YS__ACTION_GLIDE__calc_movement(void* a1, W1830Obj2* o) {
     c = w1830_vscale(YS__OBJ__get_dir(o), o->prm->f20 * (1.0f - k) + len * k);
     o->v20 = c;
     c.y = YS__ACTION_GLIDEHOVER__calc_movement_y(a1, o);
-    return w1830_vscale(c, D_00349e10);
+    return w1830_vscale(c, dk_vsync_func_frame_time);
 }
 }  // namespace n001c3e20
 
 // ---- 001c3f48 from src/anon/tiny.cpp
 namespace n001c3f48 {
-extern u32 D_01d49568 asm("D_01d49568");
+extern u32 progress_wlds asm("progress_wlds");
 void progress_table_set_wlds(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23progress_table_set_wldsjjjj");
 void progress_table_set_wlds(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d49568 = (u32)a0;
+    progress_wlds = (u32)a0;
 }
 }  // namespace n001c3f48
 
@@ -264,7 +264,7 @@ struct Tbl { u32 pad; s32 count; Ent e[1]; };
 struct S3 { u16 x, y, z; };
 struct R { u8 a, b, c, pad; S3 s; };
 struct Q { u8 x; u8 kind; };
-extern Tbl* D_01d49568 asm("D_01d49568");
+extern Tbl* progress_wlds asm("progress_wlds");
 extern R D_01d49570 asm("D_01d49570");
 Q* table_entry_ptr_b(s32) asm("table_entry_ptr_b");
 R func_00199718(u8 c, s32 id) asm("func_00199718");
@@ -272,8 +272,8 @@ static inline void init3(S3* s, u32 a, u32 m) { s->x = a; s->y = m; s->z = m; }
 R* wlds_find(s32 id) asm("wlds_find");
 R* wlds_find(s32 id) {
     Q* q = table_entry_ptr_b(id);
-    Ent* e = D_01d49568->e;
-    for (s32 i = 0; i < D_01d49568->count; i++, e++) {
+    Ent* e = progress_wlds->e;
+    for (s32 i = 0; i < progress_wlds->count; i++, e++) {
         if (e->id == id && e->kind == q->kind) {
             u8 c = e->c;
             if (c < 51) {

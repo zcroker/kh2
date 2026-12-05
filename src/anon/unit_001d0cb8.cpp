@@ -15,7 +15,7 @@
 #include "../yasui/libys/sora.hpp"
 
 // Globals reached by address (symbols for the shiftable build).
-extern u32 SR_00352400 asm("D_00352400");
+extern u32 SR_00352400 asm("ys_sora");
 
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 
@@ -67,7 +67,7 @@ static inline __attribute__((always_inline)) W93Vec operator*(const W93Vec& a, f
 struct W93Q16 { u8 v[16]; } __attribute__((aligned(16)));
 struct W93Map { u8 pad[4]; u16 flags; };
 union W93UM { W93Map* p; u32 u; };
-extern W93UM D_0034f240 asm("D_0034f240");
+extern W93UM ys_status_flags asm("ys_status_flags");
 struct W93Pl { u8 pad[2896]; s32 state; };
 s32 func_001bb7f8(void) asm("func_001bb7f8");
 void YS__PLAYER___OVR__dead(W93Pl*) asm("YS__PLAYER___OVR__dead");
@@ -86,7 +86,7 @@ static inline bool W93Dead(W93Pl* p) { return p->state == 12; }
 void YS__SORA___OVR__dead(W93Pl* p) asm("YS__SORA___OVR__dead");
 void YS__SORA___OVR__dead(W93Pl* p)
 {
-    if (D_0034f240.u & 0x20000) {
+    if (ys_status_flags.u & 0x20000) {
         if (func_001bb7f8()) {
             YS__SIGNAL__Call(90, 0);
             return;

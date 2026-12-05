@@ -549,7 +549,7 @@ static inline bool W1637_Flag12(u32 f) { return (f & 1) || (f & 2); }
 static inline bool W1637_Bit(u32 f, u32 m) { return (f & m) != 0; }
 static inline bool W1637_Flag4(u32 f) { return W1637_Bit(f, 4) || W1637_Bit(f, 8) || W1637_Bit(f, 0x10); }
 static inline bool W1637_Flag20(u32 f) { return W1637_Bit(f, 0x20) || W1637_Bit(f, 0x1000000); }
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern W1637Mtx D_003511d0 asm("D_003511d0");
 s32 W1637_is_attach(W1637Obj2*) asm("_ZN2YS3OBJ9is_attachEv");
 void W1637_detach(W1637Obj2*) asm("_ZN2YS3OBJ6detachEv");
@@ -578,7 +578,7 @@ void YS__OBJ___OVR_pre_exec(W1637Obj2* o)
     }
     if (o->f9b0 > 0.0f) {
         if (!W1637_Flag4(o->f160)) o->f9b0 = 0.0f;
-        else o->f9b0 -= D_00349e10;
+        else o->f9b0 -= dk_vsync_func_frame_time;
     }
     o->v010.Zero();
     if (o->f108 & 0x10) {
@@ -667,7 +667,7 @@ void func_0016ae58(W2044Obj*, f32) asm("func_0016ae58");
 void func_002ccf98(void*, W2044Obj*) asm("func_002ccf98");
 void func_001b04d8(void*) asm("func_001b04d8");
 void YS__OBJ__exec_pirate(W2044Obj*) asm("YS__OBJ__exec_pirate");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 static inline u32 t264a(W2044Obj* o) { return o->f264 & 0x800000; }
 static inline u32 t264b(W2044Obj* o) { return o->f264 & 0x1000000; }
 static inline u32 t352a(W2044Obj* o) { return o->f352 & 0x20; }
@@ -701,7 +701,7 @@ void YS__OBJ___OVR_post_exec(W2044Obj* o) {
   }
   W2044P* p = o->p;
   p->vt->f24(p, o);
-  if (func_0019c400(o) == 0) func_0016ae58(o, YS__MATH__TurnRadian(o->f1372, o->f1644, o->f284 * D_00349e10));
+  if (func_0019c400(o) == 0) func_0016ae58(o, YS__MATH__TurnRadian(o->f1372, o->f1644, o->f284 * dk_vsync_func_frame_time));
   if (o->p1288) func_002ccf98(o->p1288, o);
   func_001b04d8(o->sub1184);
   if (qbit(o)) YS__OBJ__exec_pirate(o);
@@ -1023,7 +1023,7 @@ u32 func_0016b0a0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0016b0d0 { // method (was YS::OBJ::GetPlayer)
 /*TARGET 0016b0d0*/
 u32 OBJ_GetPlayer(void* self) asm("_ZN2YS3OBJ9GetPlayerEv");
-extern u32 D_0034e948_6b0d0 asm("D_0034e948");
+extern u32 D_0034e948_6b0d0 asm("ys_player");
 u32 OBJ_GetPlayer(void* self) {
     return D_0034e948_6b0d0;
 }
@@ -1183,7 +1183,7 @@ Vec4* YS__OBJ__get_bone_pos(Vec4* out, f32 s, u32 a, u32 b) {
 namespace n0016b518 {
 u8 func_00176db0(void*, u32) asm("func_00176db0");
 u8 func_0016b558(void*, u32) asm("func_0016b558");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 /*TARGET 0016b518*/
 // 0x00165ef0: definition moved into src/anon/unit_00165db8.cpp
 
@@ -1293,13 +1293,13 @@ void YS__OBJ___OVR_leave(Obj* o)
 
 // 0016b740 (was src/anon/batch_w43.cpp)
 namespace n0016b740 {
-extern u32 D_0034e948 asm("D_0034e948");
+extern u32 ys_player asm("ys_player");
 u32 func_0016e920(u32) asm("func_0016e920");
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 /*TARGET 0016b740*/
 u32 YS__OBJ__SearchByEntry(u32 id) asm("YS__OBJ__SearchByEntry");
 u32 YS__OBJ__SearchByEntry(u32 id) {
-    if (id == 566) return D_0034e948;
+    if (id == 566) return ys_player;
     u32 key = func_0016e920(id);
     u8* v = 0;
     while ((v = YS__OBJ__Each(v)) != 0) {
@@ -1708,7 +1708,7 @@ u32 OBJ_get_appear_way(void* self) {
 namespace n0016bf38 {
 void func_0016c028x() asm("YS__OBJ__get_pos");
 void YS__PRIZE_CA__InitAppear(void*, u32) asm("YS__PRIZE_CA__InitAppear");
-extern u8 D_0032bae0 asm("D_0032bae0");
+extern u8 area_current asm("area_current");
 /*TARGET 0016bf38*/
 // 0x0014a9a0: definition moved into src/harata/libdk/fade.cpp
 
@@ -1725,7 +1725,7 @@ void YS__OBJ___OVR_set_unit_data(char* a, u32 a1, char* c) {
     for (int i = 0; i < 2; i++) o->unit_arg[1 + i] = d->arg[i];
     u32 b = d->field_31;
     if (b) {
-        u32 g = D_0032bae0;
+        u32 g = area_current;
         if (g != 14) {
             if (g == 16) {
                 if (o->flags_588 & 2) {

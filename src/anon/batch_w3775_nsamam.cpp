@@ -39,9 +39,9 @@ typedef struct EfState { u8 pad0[0xa8]; u64 flags; } EfState;
 typedef struct EfDef { u32 pad0; s32 anim; u16 speed; u8 padA[6]; u16 maxSpawn; u16 interval; } EfDef;
 typedef struct EfPart { u8 pad0[0x20]; u16 time; u16 frame; u16 curFrame; u16 active; u8 pad28[0x38]; } EfPart;
 typedef struct EfEmitter { EfPart* parts; u8* work; s32 count; u8 padC[4]; u16 timer; } EfEmitter;
-extern s32 D_01d9ea9c;
-extern EfState* D_01d9e6e0;
-extern EfBank* D_01d9e6e4;
+extern s32 ppp_stop;
+extern EfState* ppp_part_mng;
+extern EfBank* ppp_data_header;
 void init_param(EfEmitter* e, EfDef* def, EfPart* p, u32 a3, u8* w);
 void megabirth_filter_emit(EfEmitter* e, EfDef* def, EfPart* p, u8* w);
 
@@ -51,8 +51,8 @@ void megabirth_filter_update(EfEmitter* e, EfDef* def, u32 arg2) {
     EfPart* p = e->parts;
     u8* w = e->work;
     s32 n = e->count;
-    if (D_01d9ea9c != 0) return;
-    if (D_01d9e6e0->flags & 0xff0000ff00ULL) return;
+    if (ppp_stop != 0) return;
+    if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
     if (def->anim == 0xffff) return;
     e->timer++;
     for (i = 0; i < n; i++) {
@@ -62,7 +62,7 @@ void megabirth_filter_update(EfEmitter* e, EfDef* def, u32 arg2) {
             u16 frame;
             s32 sum, rem, dur; register s32 nf asm("$9"); u16 n16;
             { EfPart* q = p; asm("" : "+r"(q)); init_param(e, def, q, arg2, w); }
-            { EfAnimRef* r = D_01d9e6e4->anims; r += def->anim; anim = r->anim; }
+            { EfAnimRef* r = ppp_data_header->anims; r += def->anim; anim = r->anim; }
             frame = p->frame;
             nf = frame + 1;
             f = &anim->frames[p->curFrame];

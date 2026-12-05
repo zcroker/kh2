@@ -22,9 +22,9 @@ s32 func_00181500(u32) asm("func_00181500");
 u8* func_001b90c8(u32) asm("func_001b90c8");
 u8* YS__SAVERAM_BATTLE__get_formram(void *, u32) asm("YS__SAVERAM_BATTLE__get_formram");
 f32 func_002f8b30(f32, f32) asm("func_002f8b30");
-extern u8 D_0032e020[] asm("D_0032e020");
-extern u8 *D_00352130 asm("D_00352130");
-extern u32 D_003638d0 asm("D_003638d0");
+extern u8 saveram_battle[] asm("saveram_battle");
+extern u8 *ys_pref_player asm("ys_pref_player");
+extern u32 rand_state asm("rand_state");
 s32 YS__ANTI_FORM__IsFinal(u8 *a0) asm("YS__ANTI_FORM__IsFinal");
 s32 YS__ANTI_FORM__IsFinal(u8 *a0)
 {
@@ -51,17 +51,17 @@ s32 YS__ANTI_FORM__IsFinal(u8 *a0)
   {
     return 0;
   }
-  q = YS__SAVERAM_BATTLE__get_formram(D_0032e020, 5);
-  g = D_00352130;
+  q = YS__SAVERAM_BATTLE__get_formram(saveram_battle, 5);
+  g = ys_pref_player;
   new_var = 100.0f;
   f = (*((f32 *) (g + 152))) * func_002f8b30(*((f32 *) (g + 156)), (f32) (*((s32 *) (q + 4))));
-  lim = *((f32 *) (D_00352130 + 160));
+  lim = *((f32 *) (ys_pref_player + 160));
   if (lim < f)
   {
     f = lim;
   }
-  D_003638d0 *= 0x10dcd;
-  r = ((f32) D_003638d0) * 2.3283064365386963e-10f;
+  rand_state *= 0x10dcd;
+  r = ((f32) rand_state) * 2.3283064365386963e-10f;
   (*((s32 *) (q + 4)))++;
   r = r * new_var;
   if (f <= r)
@@ -130,10 +130,10 @@ static inline V1d65f8 sub_1d65f8(const V1d65f8& a, const V1d65f8& b) {
         : : "r"(&r), "r"(&a), "r"(&b) : "memory");
     return r;
 }
-extern u32 D_003638d0 asm("D_003638d0");
+extern u32 rand_state asm("rand_state");
 static inline s32 rnd_1d65f8(s32 n) {
-    D_003638d0 = D_003638d0 * 0x10dcd;
-    return ((u64)D_003638d0 * n) >> 32;
+    rand_state = rand_state * 0x10dcd;
+    return ((u64)rand_state * n) >> 32;
 }
 struct O1d65f8 { u8 p0[64]; V1d65f8 v40; u8 p50[4]; void* cb; void* owner; u8 p5c[4]; };
 struct T1d65f8 { u8 p0[2548]; T1d65f8* p9f4; };

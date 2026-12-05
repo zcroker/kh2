@@ -112,10 +112,10 @@ u32 func_0015cc60(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0x0015cc70 (src/harata/libdk/mapcolor.cpp)
 namespace n0015cc70 {
-extern u32 D_004f3694 asm("D_004f3694");
+extern u32 dk_fog_default asm("dk_fog_default");
 // dk::MapColor::getFogDefault
 void* getFogDefault() asm("_ZN2dk8MapColor13getFogDefaultEv");
-void* getFogDefault() { return &D_004f3694; }
+void* getFogDefault() { return &dk_fog_default; }
 }
 
 // ---- 0x0015cc80 (src/anon/batch_w44.cpp)
@@ -135,12 +135,12 @@ s32 test_float12_zero_and_bits(u8* p) {  // test_float12_zero_and_bits
 // ---- 0x0015ccf0 (src/anon/batch_w65.cpp)
 namespace n0015ccf0 {
 struct FadeEnt { u32 pad[3]; u32 count; f32 alpha; };
-extern FadeEnt D_004f3694 asm("D_004f3694");
+extern FadeEnt dk_fog_default asm("dk_fog_default");
 extern FadeEnt D_004f36ec asm("D_004f36ec");
 extern FadeEnt D_004f3744 asm("D_004f3744");
 void dk__MapColor__static_init_and_destroy(u32 a, u32 b, u32 c, u32 d) asm("_Z37dk__MapColor__static_init_and_destroyjjjj");
 void dk__MapColor__static_init_and_destroy(u32 a, u32 b, u32 c, u32 d) {
-    if (b == 0xffff && a == 1) { D_004f3694.count = 0; D_004f3694.alpha = 255.0f; }
+    if (b == 0xffff && a == 1) { dk_fog_default.count = 0; dk_fog_default.alpha = 255.0f; }
     if (b == 0xffff && a == 1) { D_004f36ec.count = 0; D_004f36ec.alpha = 255.0f; }
     if (b == 0xffff && a == 1) { D_004f3744.count = 0; D_004f3744.alpha = 255.0f; }
 }

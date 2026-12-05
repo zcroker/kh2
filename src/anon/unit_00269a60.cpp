@@ -10,8 +10,8 @@
 // v also holds the func_0028b038 result before it is reused for the loop-1 value: the extra refs give v a
 // higher global-alloc priority than the cat range copy, so v gets s1 (ledger logs O10_00269658, O15_00269658).
 namespace n00269658 {
-extern u32 D_0035f01c asm("D_0035f01c");
-extern u32 D_0035f04c asm("D_0035f04c");
+extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
+extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern u32 D_0035ef6c asm("D_0035ef6c");
 extern s16 D_00373738[] asm("D_00373738");
 extern s16 D_00373748[] asm("D_00373748");
@@ -58,11 +58,11 @@ void Tz__CmEquip__UpdateTopList(void)
     nwrap = func_00281f18(func_00257130());
     base = func_00257770();
     func_00139d78(base);
-    v = func_0028b038(D_0035f01c);
-    Tz__ScrollBar__SetPos(D_0035f04c, v);
+    v = func_0028b038(camp_menu_list_sel);
+    Tz__ScrollBar__SetPos(camp_menu_scroll_bar, v);
     v = func_00257140(0);
     for (; cat < 9; cat++) {
-        func_00138c10(func_002891b8(D_0035f01c, cat), D_0035ef6c);
+        func_00138c10(func_002891b8(camp_menu_list_sel, cat), D_0035ef6c);
         func_00138c10(base + cat * 436 + 24304, v);
         *(s32*)(base + cat * 436 + 24712) = 0;
         func_00138c10(base + cat * 436 + 3376, D_0035ef6c);
@@ -78,10 +78,10 @@ void Tz__CmEquip__UpdateTopList(void)
     s32 k = 0;
     slot = 0;
     cat = 0;
-    top = func_0028b038(D_0035f01c);
+    top = func_0028b038(camp_menu_list_sel);
     w40 = func_00281f30(func_00257130());
     w44 = func_00281f20(func_00257130());
-    lim = func_0028afa8(D_0035f01c);
+    lim = func_0028afa8(camp_menu_list_sel);
     for (;;) {
         if (top + slot >= lim) break;
         for (s32 j = 0; j < n[cat] && slot < 9; j++, k++) {
@@ -112,7 +112,7 @@ void Tz__CmEquip__UpdateTopList(void)
             }
             if (cat != 1) a = A38(cat); else a = D_00373748[i];
             b = (top + slot) % nwrap;
-            func_00138c10(func_002891b8(D_0035f01c, slot), a);
+            func_00138c10(func_002891b8(camp_menu_list_sel, slot), a);
             i = func_00257140(0);
             if (cat == 4) {
                 i = func_00257140(Tz__CmTop__GetItemFontColor(*(u16*)&w44[b * 6], w44[b * 6 + 2], w44[b * 6 + 3] != 0));
@@ -149,10 +149,10 @@ s32 func_0028b040(s32) asm("func_0028b040");
 void func_00291068(s32, s32, u16, u8*, s32, s32) asm("func_00291068");
 void Tz__ItemStat__CreateEquip(s32, s32, s32, u16, u8*, s32, s32) asm("Tz__ItemStat__CreateEquip");
 void func_00291358(s32) asm("func_00291358");
-extern s32 D_0035f010 asm("D_0035f010");
+extern s32 cm_top_party_info asm("cm_top_party_info");
 extern s32 D_0035f018 asm("D_0035f018");
-extern s32 D_0035f01c asm("D_0035f01c");
-extern s32 D_0035f0ec asm("D_0035f0ec");
+extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
+extern s32 cm_equip_work asm("cm_equip_work");
 /*TARGET 00269a60*/
 void Tz__CmEquip__UpdateHelpMess(void) asm("Tz__CmEquip__UpdateHelpMess");
 void Tz__CmEquip__UpdateHelpMess(void)
@@ -160,11 +160,11 @@ void Tz__CmEquip__UpdateHelpMess(void)
     s32 none = 0;
     u8* buf = func_00257770();
     s32 mode = func_00287bc0();
-    s32 idx = func_0028b040(D_0035f01c);
+    s32 idx = func_0028b040(camp_menu_list_sel);
     s32 msg;
     if (mode == 2) goto A;
     if (mode == 5 || mode == 6) {
-        if (!func_00281f18(D_0035f0ec)) { none = 1; goto B; }
+        if (!func_00281f18(cm_equip_work)) { none = 1; goto B; }
     A:
         if (!Tz__CmEquip__GetItemTbl(idx, -1) || !*Tz__CmEquip__GetItemTbl(idx, -1)) none = 1;
     } else if (!idx || !Tz__CmEquip__GetItemTbl(idx - 1, -1) || !*Tz__CmEquip__GetItemTbl(idx - 1, -1)) {
@@ -175,7 +175,7 @@ B:
         if (none) msg = -1;
         else msg = (u16)(Tz__CmEquip__GetItemTbl(idx, -1)[5] | 0x8000);
     } else if (mode == 5 || mode == 6) {
-        if (func_00281f18(D_0035f0ec)) msg = (u16)(Tz__CmEquip__GetItemTbl(idx, -1)[5] | 0x8000);
+        if (func_00281f18(cm_equip_work)) msg = (u16)(Tz__CmEquip__GetItemTbl(idx, -1)[5] | 0x8000);
         else msg = 0x844a;
     } else if (!idx) {
         if (mode == 7) msg = 0xcb8d;
@@ -184,9 +184,9 @@ B:
         msg = (u16)(Tz__CmEquip__GetItemTbl(idx - 1, -1)[5] | 0x8000);
     }
     func_00263a58(msg, 1);
-    s32 s4 = func_002811b0(D_0035f010, func_00257070(1));
+    s32 s4 = func_002811b0(cm_top_party_info, func_00257070(1));
     s32 v;
-    if (mode == 2) v = func_0028b040(D_0035f01c);
+    if (mode == 2) v = func_0028b040(camp_menu_list_sel);
     else v = func_00257070(2);
     s32 s3;
     if (func_00269508(v) == 1) s3 = Tz__CmEquip__CurPos2FormType(v); else s3 = 0;
@@ -225,7 +225,7 @@ void func_0028bdb8(u32) asm("func_0028bdb8");
 struct E6 { s16 a; s16 b; s16 c; };
 extern E6 D_00373798[] asm("D_00373798");
 extern E6 D_003737c8[] asm("D_003737c8");
-extern u32 D_0035f04c asm("D_0035f04c");
+extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 /*TARGET 00269e20*/
 void Tz__CmEquip__FadeOutList(void) asm("Tz__CmEquip__FadeOutList");
 void Tz__CmEquip__FadeOutList(void) {
@@ -240,8 +240,8 @@ void Tz__CmEquip__FadeOutList(void) {
         func_0028dac8(p, 0xe5);
         func_0028dac8(p + 0xb350, 0x121);
     }
-    if (func_0028be58(D_0035f04c)) {
-        func_0028bdb8(D_0035f04c);
+    if (func_0028be58(camp_menu_scroll_bar)) {
+        func_0028bdb8(camp_menu_scroll_bar);
     }
 }
 }  // namespace n00269e20
@@ -253,22 +253,22 @@ s32 func_0028be58(void*) asm("func_0028be58");
 void func_0028be18(void*) asm("func_0028be18");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 void func_0028abe0(void*) asm("func_0028abe0");
-extern void* D_0035f04c asm("D_0035f04c");
-extern void* D_0035f01c asm("D_0035f01c");
+extern void* camp_menu_scroll_bar asm("camp_menu_scroll_bar");
+extern void* camp_menu_list_sel asm("camp_menu_list_sel");
 /*TARGET 00269ef8*/
 void Tz__CmEquip__LeaveList(void) asm("Tz__CmEquip__LeaveList");
 void Tz__CmEquip__LeaveList(void) {
     func_002579e0();
-    if (func_0028be58(D_0035f04c)) func_0028be18(D_0035f04c);
-    if (func_0028acc8(D_0035f01c)) func_0028abe0(D_0035f01c);
+    if (func_0028be58(camp_menu_scroll_bar)) func_0028be18(camp_menu_scroll_bar);
+    if (func_0028acc8(camp_menu_list_sel)) func_0028abe0(camp_menu_list_sel);
 }
 }  // namespace n00269ef8
 
 // 00269f58 (was src/anon/batch_w43.cpp)
 namespace n00269f58 {
 s32 func_00257780(void) asm("func_00257780");
-extern void* D_0035f04c asm("D_0035f04c");
-extern void* D_0035f01c asm("D_0035f01c");
+extern void* camp_menu_scroll_bar asm("camp_menu_scroll_bar");
+extern void* camp_menu_list_sel asm("camp_menu_list_sel");
 s32 func_0028be58(void*) asm("func_0028be58");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 /*TARGET 00269f58*/
@@ -276,9 +276,9 @@ s32 Tz__CmEquip__isExistList(void) asm("Tz__CmEquip__isExistList");
 s32 Tz__CmEquip__isExistList(void) {
     s32 r = func_00257780();
     if (r) return r;
-    if (D_0035f04c) r = func_0028be58(D_0035f04c) != 0;
+    if (camp_menu_scroll_bar) r = func_0028be58(camp_menu_scroll_bar) != 0;
     if (r) return r;
-    if (D_0035f01c) r = func_0028acc8(D_0035f01c) != 0;
+    if (camp_menu_list_sel) r = func_0028acc8(camp_menu_list_sel) != 0;
     return r;
 }
 }  // namespace n00269f58
@@ -321,7 +321,7 @@ void func_0028bd60(u32) asm("func_0028bd60");
 struct E6 { s16 a; s16 b; s16 c; };
 extern E6 D_00373798[] asm("D_00373798");
 extern E6 D_003737c8[] asm("D_003737c8");
-extern u32 D_0035f04c asm("D_0035f04c");
+extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 static inline void set_0026a060(u8* q, s32 v) {
     if (func_00139d78(q) && *(s32*)(q + 0x184) != v) func_00138c10(q, v);
 }
@@ -339,8 +339,8 @@ void Tz__CmEquip__SetLoopList(void) {
     }
     if (p) set_0026a060(p, a);
     if (p) set_0026a060(p + 0xb350, b);
-    if (func_0028be58(D_0035f04c)) {
-        func_0028bd60(D_0035f04c);
+    if (func_0028be58(camp_menu_scroll_bar)) {
+        func_0028bd60(camp_menu_scroll_bar);
     }
 }
 }  // namespace n0026a060
@@ -348,7 +348,7 @@ void Tz__CmEquip__SetLoopList(void) {
 // 0026a178 (was src/anon/batch_w82.cpp)
 namespace n0026a178 {
 s32 func_00287bc0(void) asm("func_00287bc0");
-extern u32 D_0035f0ec asm("D_0035f0ec");
+extern u32 cm_equip_work asm("cm_equip_work");
 u32 func_00257130(void) asm("func_00257130");
 u8* func_00281f20(u32) asm("func_00281f20");
 u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
@@ -367,8 +367,8 @@ u8* Tz__CmEquip__GetItemTbl(s32 idx, s32 mode)
         tbl = func_00281f20(func_00257130());
         ok = func_00281f18(func_00257130());
     } else {
-        tbl = func_00281f20(D_0035f0ec);
-        ok = func_00281f18(D_0035f0ec);
+        tbl = func_00281f20(cm_equip_work);
+        ok = func_00281f18(cm_equip_work);
     }
     if (ok) {
         u16 id = *(u16*)(tbl + idx * 6);
@@ -434,9 +434,9 @@ void Tz__CmEquip__DrawUpdate(u32 p, s32 k)
 namespace n0026a3b8 {
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern u32 D_0035ef68 asm("D_0035ef68");
-extern u32 D_0035f03c asm("D_0035f03c");
+extern u32 camp_menu_lay asm("camp_menu_lay");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
-extern u32 D_0035f01c asm("D_0035f01c");
+extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s16 D_003737e8[] asm("D_003737e8");
 u8* func_00257770(void) asm("func_00257770");
 s32 func_00139d78(void*) asm("func_00139d78");
@@ -473,7 +473,7 @@ void Tz__CmEquip__UpdateTopSelActive(void* target, u8 follow)
                 kind = func_00269508(func_002570a0(2));
                 id = D_003737e8[kind + 5];
             }
-            func_0028d8c0(obj, n, D_0035ef68, D_0035ef64, D_0035f03c, id, -1, 0);
+            func_0028d8c0(obj, n, D_0035ef68, D_0035ef64, camp_menu_lay, id, -1, 0);
             func_0028dcc0(obj, work);
             func_00138c78(*(u32*)(func_0028d0e0(target) + 396), &x, &y);
             func_00138c68(obj, x, y);
@@ -484,7 +484,7 @@ void Tz__CmEquip__UpdateTopSelActive(void* target, u8 follow)
         }
         if (func_00139d78(work + 2504) && !follow) return;
         if (mode == 2) {
-            kind = func_00269508(func_0028b040(D_0035f01c));
+            kind = func_00269508(func_0028b040(camp_menu_list_sel));
         } else {
             kind = func_00269508(func_002570a0(2));
         }
@@ -514,9 +514,9 @@ struct E2 { u8 pad[408]; };
 struct B { u8 pad[3376]; E1 a[64]; };
 struct R1 { u16 h0; u16 h2; };
 struct R2 { u8 pad[8]; u16 h8; };
-extern s32 D_0035f0ec asm("D_0035f0ec");
-extern s32 D_0035f01c asm("D_0035f01c");
-extern s32 D_0035f04c asm("D_0035f04c");
+extern s32 cm_equip_work asm("cm_equip_work");
+extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
+extern s32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern s32 D_0035ef6c asm("D_0035ef6c");
 extern s16 D_00373800[] asm("D_00373800");
 extern s32 D_00373730 asm("D_00373730");
@@ -543,8 +543,8 @@ R2* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 s32 Tz__CmNewFlg__isItemNew(u16) asm("Tz__CmNewFlg__isItemNew");
 s32 Tz__CmNewFlg__isItemHist(u16) asm("Tz__CmNewFlg__isItemHist");
 void Tz__CmEquip__UpdateEquipList(void) asm("Tz__CmEquip__UpdateEquipList");
-static inline s32& Lst() { return D_0035f01c; }
-static inline s32& Mnu() { return D_0035f0ec; }
+static inline s32& Lst() { return camp_menu_list_sel; }
+static inline s32& Mnu() { return cm_equip_work; }
 void Tz__CmEquip__UpdateEquipList(void) {
     s32 adj;
     s32 st;
@@ -567,7 +567,7 @@ void Tz__CmEquip__UpdateEquipList(void) {
     func_00139d78(b);
     st = func_00287bc0();
     sel = func_0028b038(Lst());
-    Tz__ScrollBar__SetPos(D_0035f04c, sel);
+    Tz__ScrollBar__SetPos(camp_menu_scroll_bar, sel);
     v = func_002892f8(Lst());
     n = v;
     for (i = 0; i < n; i++) {

@@ -13,8 +13,8 @@ struct FV6 {
     ~FV6() {}
 } __attribute__((aligned(16)));
 extern "C" {
-extern u8* D_00361f60 asm("D_00361f60");
-extern u8 D_00362eb8[] asm("D_00362eb8");
+extern u8* ti_mini_game_current asm("ti_mini_game_current");
+extern u8 ti_mg_eh_sidecar_vtable[] asm("ti_mg_eh_sidecar_vtable");
 void Ti__Afp__dtor(void*);
 void func_00106420(void*);
 void Ti__MiniGame__dtor_base(void*);
@@ -44,14 +44,14 @@ struct MG_EHSidecar {
 
 namespace Ti {
 void MG_EHSidecar::MoveToBeforePoint() {
-    u8* m = D_00361f60;
+    u8* m = ti_mini_game_current;
     if (m) MiniGame::type();
     Ti__MG_EHSidecar__MoveToNextPoint(m);
 }
 }
 
 extern "C" void Ti__MG_EHSidecar__current_move_to_prev_point(void) {
-    u8* m = D_00361f60;
+    u8* m = ti_mini_game_current;
     if (m) Ti::MiniGame::type();
     Ti__MG_EHSidecar__move_to_prev_point(m);
 }
@@ -59,21 +59,21 @@ extern "C" void Ti__MG_EHSidecar__current_move_to_prev_point(void) {
 void Ti__MG_EHSidecar__PlayPath(s32 a, u32 b) asm("_Z26Ti__MG_EHSidecar__PlayPathjjjj");
 void Ti__MG_EHSidecar__PlayPath(s32 a, u32 b) {
     u8 c = b;
-    u8* m = D_00361f60;
+    u8* m = ti_mini_game_current;
     if (m) Ti::MiniGame::type();
     *(s32*)(m + 276) = a;
     m[280] = c;
 }
 
 extern "C" s32 Ti__MG_EHSidecar__IsPointMoving(void) {
-    u8* m = D_00361f60;
+    u8* m = ti_mini_game_current;
     if (m) Ti::MiniGame::type();
     return *(s32*)(m + 272) != 0;
 }
 
 namespace Ti {
 s32 MG_EHSidecar::GetCurrentPoint() {
-    u8* m = D_00361f60;
+    u8* m = ti_mini_game_current;
     if (m) MiniGame::type();
     return *(s32*)(m + 264);
 }

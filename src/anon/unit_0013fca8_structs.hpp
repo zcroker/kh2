@@ -1,4 +1,4 @@
-// Struct layouts used by src/anon/unit_0013fca8.cpp (dk::ObjCamera work data at D_00348710).
+// Struct layouts used by src/anon/unit_0013fca8.cpp (dk::ObjCamera work data at dk_obj_camera_instance).
 #ifndef UNIT_0013FCA8_STRUCTS_HPP
 #define UNIT_0013FCA8_STRUCTS_HPP
 
@@ -15,7 +15,7 @@ struct ObjCamTarget {
 };
 U13FCA8_CHECK(ObjCamTarget, field_114, 0x114);
 
-// dk::ObjCamera data (global instance D_00348710). Same layout as ObjCameraLayout
+// dk::ObjCamera data (global instance dk_obj_camera_instance). Same layout as ObjCameraLayout
 // in harata/libdk/objcamera.hpp for radius/defaultRadius/defaultLockRadius.
 // Full size unknown; only the part used here is laid out.
 struct ObjCamData {

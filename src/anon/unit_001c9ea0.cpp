@@ -105,7 +105,7 @@ struct Mv {
 };
 struct G1f34 { f32 a, b; u8 pad[32]; f32 f28; };
 extern G1f34* D_00351f34 asm("D_00351f34");
-extern f32 D_00349e10 asm("D_00349e10");
+extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 QWord YS__MATH__VectorRotY(f32, const QWord&) asm("YS__MATH__VectorRotY");
 QWord func_001ca060(void* self, Mv* m) asm("func_001ca060");
 QWord func_001ca060(void* self, Mv* m) {
@@ -120,6 +120,6 @@ QWord func_001ca060(void* self, Mv* m) {
     m->v2.f[2] = z;
     f32 f = m->f66c;   // a local for the call argument: gives z the f0 register
     w = YS__MATH__VectorRotY(f, w);
-    return Scale(w, D_00349e10);
+    return Scale(w, dk_vsync_func_frame_time);
 }
 }  // namespace n001ca060

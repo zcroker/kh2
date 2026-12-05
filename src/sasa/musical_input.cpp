@@ -108,12 +108,12 @@ struct ItemPanel { void* vt; u8 pad4[8]; u32 f12; u8 pad16[8]; ItemSlot slot[7];
 union HeapOwnerRef { HeapOwner* p; s32 i; };
 
 extern "C" {
-extern f32 D_00349e10;
+extern f32 dk_vsync_func_frame_time;
 extern u8 D_00340000[];
-extern HeapOwnerRef D_00347f80;
-extern u8 D_0035e190[];
-extern u8 D_00347f98[];
-extern u8 D_00347e60[];
+extern HeapOwnerRef dk_obj2d_heap;
+extern u8 sa_musical_score_vtable[];
+extern u8 dk_obj2d_vtable[];
+extern u8 dk_sprite_vtable[];
 s32 func_00225e48(void);
 W1636Ent* func_00227d10(s32);
 s32 YS__OBJ__is_valid(u32);
@@ -225,7 +225,7 @@ void sa__MUSICAL_COMBO__printTask(W1636Task* t)
             else spr->vt->setOff(spr);
         }
         ((void (*)(W1636Sprite*, W1636Vec))dk__Sprite3D__setPos)(spr, pos);
-        *ptime += D_00349e10;
+        *ptime += dk_vsync_func_frame_time;
         return;
     }
 done:
@@ -279,7 +279,7 @@ void func_0022a200(u8* a0) {
 }
 
 void* musical_input_new(s32 type) {
-    Heap2* h = D_00347f80.p->heap;
+    Heap2* h = dk_obj2d_heap.p->heap;
     W1636Score* o = (W1636Score*)h->vt->alloc(h, sizeof(W1636Score), 0);
     sa__MUSICAL_INPUT__ctor(o);
     sa__MUSICAL_INPUT__create(o, type);
@@ -540,15 +540,15 @@ void sa__MUSICAL_INPUT__scorePrint(s32 n, u32 b) {
     if (n <= 0) return;
     if (sa__MUSICAL__getStage() != 5) return;
     s32 cnt = n;
-    Heap2* h = D_00347f80.p->heap;
+    Heap2* h = dk_obj2d_heap.p->heap;
     ItemPanel* o = (ItemPanel*)h->vt->alloc(h, 2900, 0);
     o->f12 = 0;
-    o->vt = D_0035e190;
+    o->vt = sa_musical_score_vtable;
     ItemSlot* s = o->slot;
     for (s32 i = 6; i != -1; i--) {
-        s->vt = D_00347f98;
+        s->vt = dk_obj2d_vtable;
         func_0031a838(s->a);
-        s->vt = D_00347e60;
+        s->vt = dk_sprite_vtable;
         func_00239700(s->b);
         s++;
     }
@@ -752,7 +752,7 @@ void func_0022b108(W1636Task* t)
         spr->vt->setPos(spr, 0);
         if (!before) spr->vt->setPos(spr, now - start);
         ((void (*)(W1636Sprite*, W1636Vec))dk__Sprite3D__setPos)(spr, pos);
-        *ptime += D_00349e10;
+        *ptime += dk_vsync_func_frame_time;
         return;
     }
 done:

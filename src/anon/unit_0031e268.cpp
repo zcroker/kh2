@@ -147,11 +147,11 @@ namespace n0031e398 {
 // ---- 0x2816f0: reset state and release three owned objects ----
 typedef void (*VFn)(void*);
 void func_00105110(void*) asm("func_00105110");
-extern u8 D_00350ab0[] asm("D_00350ab0");
+extern u8 ys_window_tutorial_vtable[] asm("ys_window_tutorial_vtable");
 void func_00239870(void*) asm("func_00239870");
 // ---- 0x31e398: deleting destructor ----
 extern u8 D_0034e888[] asm("D_0034e888");
-extern u8 D_00363828[] asm("D_00363828");
+extern u8 menu_tutorial_widget_vtable[] asm("menu_tutorial_widget_vtable");
 extern u8 D_003637e0[] asm("D_003637e0");
 void big_obj_dtor_b(void*) asm("big_obj_dtor_b");
 void menu__Window__dtor(void*) asm("menu__Window__dtor");
@@ -161,8 +161,8 @@ void YS__TUTORIAL_PAUSE__dtor_delete(u8* p) {
     void** q36 = (void**)&((Obj398*)p)->vt_24;
     u8* o = p + offsetof(Obj398, inner);
     *(void**)&((Obj398*)p)->vt = D_0034e888;
-    *q36 = D_00363828;
-    *(void**)&((Win590*)o)->vt = D_00350ab0;
+    *q36 = menu_tutorial_widget_vtable;
+    *(void**)&((Win590*)o)->vt = ys_window_tutorial_vtable;
     if (o + offsetof(Win398Inner, items2)) {
         u8* e = o + sizeof(Win398Inner);
         u8* b = o + offsetof(Win398Inner, items2);
@@ -183,10 +183,10 @@ void YS__TUTORIAL_PAUSE__dtor_delete(u8* p) {
 // 0031e460 (gap)
 namespace n0031e460 {
 typedef void (*VFn)(void*);
-extern u8 D_00350ab0[] asm("D_00350ab0");
+extern u8 ys_window_tutorial_vtable[] asm("ys_window_tutorial_vtable");
 void func_00239870(void*) asm("func_00239870");
 extern u8 D_0034e888[] asm("D_0034e888");
-extern u8 D_00363828[] asm("D_00363828");
+extern u8 menu_tutorial_widget_vtable[] asm("menu_tutorial_widget_vtable");
 extern u8 D_003637e0[] asm("D_003637e0");
 void big_obj_dtor_b(void*) asm("big_obj_dtor_b");
 void menu__Window__dtor(void*) asm("menu__Window__dtor");
@@ -197,8 +197,8 @@ void func_0031e460(u8* p) {
     void** q36 = (void**)&((Obj398*)p)->vt_24;
     u8* o = p + offsetof(Obj398, inner);
     *(void**)&((Obj398*)p)->vt = D_0034e888;
-    *q36 = D_00363828;
-    *(void**)&((Win590*)o)->vt = D_00350ab0;
+    *q36 = menu_tutorial_widget_vtable;
+    *(void**)&((Win590*)o)->vt = ys_window_tutorial_vtable;
     if (o + offsetof(Win398Inner, items2)) {
         u8* e = o + sizeof(Win398Inner);
         u8* b = o + offsetof(Win398Inner, items2);
@@ -242,7 +242,7 @@ s32 YS__TUTORIAL_PAUSE__update(VObj* p) {
 // 0031e590 (was src/anon/batch_wcx.cpp)
 namespace n0031e590 {
 typedef void (*VFn)(void*);
-extern u8 D_00350bb0[] asm("D_00350bb0");
+extern u8 ys_window_base_vtable[] asm("ys_window_base_vtable");
 extern u8 D_0034e8a8[] asm("D_0034e8a8");
 void func_00239870(u8*) asm("func_00239870");
 void YI__SEQUENCE__dtor_base(u8*) asm("YI__SEQUENCE__dtor_base");
@@ -254,7 +254,7 @@ void big_obj_dtor_b(u8* p) asm("big_obj_dtor_b");
 void big_obj_dtor_b(u8* p)
 {
     NoTail g;
-    *(void**)&((Win590*)p)->vt = D_00350bb0;
+    *(void**)&((Win590*)p)->vt = ys_window_base_vtable;
     if (p != (u8*)-offsetof(Win590, items)) {
         u8* q = p + sizeof(Win590);
         u8* a = p + offsetof(Win590, items);
@@ -336,11 +336,11 @@ void YS__VOICE_EE__dtor(u32) asm("_Z18YS__VOICE_EE__dtorj");
 extern u32 D_0034e8b8 asm("D_0034e8b8");
 extern u32 D_0034ee08 asm("D_0034ee08");
 extern u32 D_003503e0 asm("D_003503e0");
-extern u32 D_00350e60 asm("D_00350e60");
+extern u32 ys_voice_iop_vtable asm("ys_voice_iop_vtable");
 static inline u32 addr_D_0034e8b8() { return (u32)&D_0034e8b8; }
 static inline u32 addr_D_0034ee08() { return (u32)&D_0034ee08; }
 static inline u32 addr_D_003503e0() { return (u32)&D_003503e0; }
-static inline u32 addr_D_00350e60() { return (u32)&D_00350e60; }
+static inline u32 addr_D_00350e60() { return (u32)&ys_voice_iop_vtable; }
 /*TARGET 0031e690*/
 void YS__PARTY__dtor(u32 self) asm("_Z15YS__PARTY__dtorj");
 void YS__PARTY__dtor(u32 self) {
@@ -414,7 +414,7 @@ void YS__PARTY__dtor_delete(u32 self) {
 
 // 0031e7f8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n0031e7f8 {
-extern u8 D_00350e48 asm("D_00350e48");
+extern u8 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 // 0x001a9798: definition moved into src/anon/unit_001a9130.cpp
 
 u32 YS__VOICE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__VOICE__dtor_basejjjj");
@@ -422,7 +422,7 @@ u32 YS__VOICE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__VOICE__dto
 u32 YS__VOICE_EE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18YS__VOICE_EE__dtorjjjj");
 u32 YS__VOICE_EE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
-    r15 = (u32)&D_00350e48;
+    r15 = (u32)&ys_voice_ee_vtable;
     ((VtWord*)r4)->vt = r15;
     u32 (*fp_call4_001b0188)(u32, u32, u32, u32) = YS__VOICE__dtor_base;
     r2 = fp_call4_001b0188(r4, r5, r6, r7);
@@ -640,9 +640,9 @@ void YS__VOICE__dtor_base(u32) asm("_Z20YS__VOICE__dtor_basej");
 void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
 void func_0016a358(u32) asm("_Z13func_0016a358j");
 extern u32 D_003503e0 asm("D_003503e0");
-extern u32 D_00350e48 asm("D_00350e48");
+extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 static inline u32 addr_D_003503e0() { return (u32)&D_003503e0; }
-static inline u32 addr_D_00350e48() { return (u32)&D_00350e48; }
+static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
 /*TARGET 0031ea00*/
 void func_0031ea00(u32 self) asm("func_0031ea00");
 void func_0031ea00(u32 self) {  // big_obj_dtor
@@ -1107,9 +1107,9 @@ void YS__VOICE__dtor_base(u32) asm("_Z20YS__VOICE__dtor_basej");
 void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
 void func_0016a358(u32) asm("_Z13func_0016a358j");
 extern u32 D_003503e0 asm("D_003503e0");
-extern u32 D_00350e48 asm("D_00350e48");
+extern u32 ys_voice_ee_vtable asm("ys_voice_ee_vtable");
 static inline u32 addr_D_003503e0() { return (u32)&D_003503e0; }
-static inline u32 addr_D_00350e48() { return (u32)&D_00350e48; }
+static inline u32 addr_D_00350e48() { return (u32)&ys_voice_ee_vtable; }
 /*TARGET 0031f040*/
 void func_0031f040(u32 self) asm("func_0031f040");
 void func_0031f040(u32 self) {  // big_obj_dtor

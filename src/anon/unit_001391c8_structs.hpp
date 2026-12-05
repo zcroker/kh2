@@ -23,7 +23,7 @@ struct Obj2DList {
     u32 tail;
 };
 
-// One of the two Obj2D managers at D_00347ea0 (stride 0x70); D_00347f80 points at the current one.
+// One of the two Obj2D managers at D_00347ea0 (stride 0x70); dk_obj2d_heap points at the current one.
 struct Obj2DManager {
     u32 task_manager;   // 0x00 TASK_MANAGER from TASK_MANAGER__allocTask
     Obj2DList list;     // 0x04 object list (Obj2DData::next)

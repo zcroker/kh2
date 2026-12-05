@@ -24,7 +24,7 @@
 namespace n00286d28 {
 typedef struct W1949_Flags { u8 pad[80]; u32 f80[3]; u32 f92[8]; } W1949_Flags;
 static inline s32 W1949_Bit(u32* a, u32 n) { return (a[n >> 5] & (1 << (n & 31))) != 0; }
-extern W1949_Flags* D_0035f2e4 asm("D_0035f2e4");
+extern W1949_Flags* cm_new_flg_bits asm("cm_new_flg_bits");
 s32 func_00258108(void) asm("func_00258108");
 s32 func_002811b0(s32, s32) asm("func_002811b0");
 s32 func_001b7818(s32) asm("func_001b7818");
@@ -37,11 +37,11 @@ s32 Tz__CmNewFlg__isAbilityNewMember(s32 a, s32 b) {
     if (a <= 0) {
         if (b < 0) {
             for (i = 0; i < 80; i++) {
-                r = W1949_Bit(D_0035f2e4->f80, i);
+                r = W1949_Bit(cm_new_flg_bits->f80, i);
                 if (r) break;
             }
         } else {
-            r = W1949_Bit(D_0035f2e4->f80, b);
+            r = W1949_Bit(cm_new_flg_bits->f80, b);
         }
         if (r || a == 0) return r;
     }
@@ -53,7 +53,7 @@ s32 Tz__CmNewFlg__isAbilityNewMember(s32 a, s32 b) {
                 s32 j;
                 for (j = 0; j < 48; j++) {
                     if (b < 0 || j == b) {
-                        v = g * 48 + j; r = W1949_Bit(D_0035f2e4->f92, v);
+                        v = g * 48 + j; r = W1949_Bit(cm_new_flg_bits->f92, v);
                         if (r) break;
                     }
                 }
@@ -68,7 +68,7 @@ s32 Tz__CmNewFlg__isAbilityNewMember(s32 a, s32 b) {
 // 00286ec8 (was src/anon/batch_w272.cpp)
 namespace n00286ec8 {
 // 0x002693a8: definition moved into src/anon/unit_00268b30.cpp
-extern u8* D_0035f2e4 asm("D_0035f2e4");
+extern u8* cm_new_flg_bits asm("cm_new_flg_bits");
 s32 func_002813b8(void) asm("func_002813b8");
 s32 func_0027aa78(void) asm("func_0027aa78");
 s32 Tz__PartyInfo__isIllegalWorld(void) asm("Tz__PartyInfo__isIllegalWorld");
@@ -88,7 +88,7 @@ s32 Tz__CmNewFlg__isAbilityNewForm(s32 sel, s32 n) {
         if (IsOffI(flags, i)) continue;
         for (s32 j = 0; j < 48; j++) {
             if (n >= 0 && j != n) continue;
-            res = TestBit((u32*)(D_0035f2e4 + 164), k * 48 + j);
+            res = TestBit((u32*)(cm_new_flg_bits + 164), k * 48 + j);
             if (res) break;
         }
         if (res) break;
@@ -100,18 +100,18 @@ s32 Tz__CmNewFlg__isAbilityNewForm(s32 sel, s32 n) {
 // 00287028 (was src/anon/batch_w3770.cpp)
 namespace n00287028 {
 struct Save { u8 p0[80]; u32 a[3]; u32 b[1]; };
-extern Save* D_0035f2e4 asm("D_0035f2e4");
+extern Save* cm_new_flg_bits asm("cm_new_flg_bits");
 Save* func_002859a0(void) asm("func_002859a0");
 void* func_00258108(void) asm("func_00258108");
 s32 func_002811b0(void*, s32) asm("func_002811b0");
 s32 func_001b7818(s32) asm("func_001b7818");
 static inline s32 bit(const u32* b, u32 i) { return (b[i >> 5] & (1 << (i & 31))) != 0; }
 /*TARGET 00287028*/
-// 00287028: checks that every flag set in D_0035f2e4's bitsets is also set in the
+// 00287028: checks that every flag set in cm_new_flg_bits's bitsets is also set in the
 // save data (first set: 80 bits or the one bit 'id'; second: 48 bits per entry
 // for entries 1..3 or just entry 'mode'). Returns 1 when all are set, else 0.
 s32 Tz__CmNewFlg__isAbilityHistMember(s32 mode, s32 id) asm("Tz__CmNewFlg__isAbilityHistMember");
-// 00287028: checks that every flag set in D_0035f2e4's bitsets is also set in the
+// 00287028: checks that every flag set in cm_new_flg_bits's bitsets is also set in the
 // save data (first set: 80 bits or the one bit 'id'; second: 48 bits per entry
 // for entries 1..3 or just entry 'mode'). Returns 1 when all are set, else 0.
 s32 Tz__CmNewFlg__isAbilityHistMember(s32 mode, s32 id)
@@ -123,7 +123,7 @@ s32 Tz__CmNewFlg__isAbilityHistMember(s32 mode, s32 id)
     if (mode <= 0) {
         if (id < 0) {
             for (i = 0; i < 80; i++) {
-                if (bit(D_0035f2e4->a, i)) {
+                if (bit(cm_new_flg_bits->a, i)) {
                     r = bit(s->a, i);
                     if (!r) break;
                 }
@@ -132,7 +132,7 @@ s32 Tz__CmNewFlg__isAbilityHistMember(s32 mode, s32 id)
             u32 m = 1 << (id & 31);
             u32 k = ((u32)id >> 5) * 4;
             s32 t = 0;
-            if (*(u32*)((u8*)D_0035f2e4 + k + 80) & m) t = (*(u32*)((u8*)s + k + 80) & m) != 0;
+            if (*(u32*)((u8*)cm_new_flg_bits + k + 80) & m) t = (*(u32*)((u8*)s + k + 80) & m) != 0;
             r = t;
         }
         if (mode == 0) return r;
@@ -147,7 +147,7 @@ s32 Tz__CmNewFlg__isAbilityHistMember(s32 mode, s32 id)
         for (s32 j = 0; j < 48; j++) {
             if (id >= 0 && j != id) continue;
             k = base + j;
-            if (bit(D_0035f2e4->b, k)) {
+            if (bit(cm_new_flg_bits->b, k)) {
                 r = bit(s->b, k);
                 if (!r) return r;
             }
@@ -160,15 +160,15 @@ s32 Tz__CmNewFlg__isAbilityHistMember(s32 mode, s32 id)
 
 // 00287218 (was src/anon/batch_w3795.cpp)
 namespace n00287218 {
-extern u8* D_0035f2e4 asm("D_0035f2e4");
+extern u8* cm_new_flg_bits asm("cm_new_flg_bits");
 u8* func_002859a0(void) asm("func_002859a0");
 s32 func_002813b8(void) asm("func_002813b8");
 s32 func_0027aa78(void) asm("func_0027aa78");
 /*TARGET 00287218*/
-// Returns 0 if any bit that is set in D_0035f2e4's 48-bit-per-slot table (slots 1..7, 6 skipped,
+// Returns 0 if any bit that is set in cm_new_flg_bits's 48-bit-per-slot table (slots 1..7, 6 skipped,
 // filtered by a0/a1 when >= 0) is clear in func_002859a0()'s table; 1 otherwise.
 s32 Tz__CmNewFlg__isAbilityHistForm(s32 a0, s32 a1) asm("Tz__CmNewFlg__isAbilityHistForm");
-// Returns 0 if any bit that is set in D_0035f2e4's 48-bit-per-slot table (slots 1..7, 6 skipped,
+// Returns 0 if any bit that is set in cm_new_flg_bits's 48-bit-per-slot table (slots 1..7, 6 skipped,
 // filtered by a0/a1 when >= 0) is clear in func_002859a0()'s table; 1 otherwise.
 s32 Tz__CmNewFlg__isAbilityHistForm(s32 a0, s32 a1) {
     u8* p = func_002859a0();
@@ -177,7 +177,7 @@ s32 Tz__CmNewFlg__isAbilityHistForm(s32 a0, s32 a1) {
     s32 i, k, j;
     u8* q;
     if (func_0027aa78()) bits |= 0x80;
-    q = D_0035f2e4;
+    q = cm_new_flg_bits;
     for (i = 1, j = 0; i < 8; i++, j++) {
         u8 clr;
         if (i == 6) { j--; continue; }
@@ -258,9 +258,9 @@ void sprintf(char*, const char*, ...) asm("sprintf");
 extern u32 D_0033caf4 asm("D_0033caf4");
 void func_00239700(u32) asm("func_00239700");
 typedef u8* (*AllocFn_w96)(void*, u32, u32);
-extern u8* D_00347f80 asm("D_00347f80");
-extern u8 D_00347e80[] asm("D_00347e80");
-extern u8 D_00347e60[] asm("D_00347e60");
+extern u8* dk_obj2d_heap asm("dk_obj2d_heap");
+extern u8 dk_sprite_image_vtable[] asm("dk_sprite_image_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 void func_002361a0(u8*) asm("func_002361a0");
 void func_0023f800(u32) asm("func_0023f800");
 extern char D_01e21ef8[] asm("D_01e21ef8");
@@ -269,7 +269,7 @@ void func_0023fa90(u32, char*) asm("func_0023fa90");
 u32 func_0023f988(u32, u32) asm("func_0023f988");
 void dk__SpriteImage__create(u8*, u32, u32, u32) asm("dk__SpriteImage__create");
 static inline u8* heap_alloc_w96(u32 size) {
-    void* h = *(void**)(D_00347f80 + 20);
+    void* h = *(void**)(dk_obj2d_heap + 20);
     return (**(AllocFn_w96**)h)(h, size, 0);
 }
 /*TARGET 002874b0*/
@@ -279,14 +279,14 @@ void func_002874b0(u8* self) {
     s32 i;
     o = heap_alloc_w96(448);
     *(u32*)(o + 12) = 0;
-    *(u32*)o = (u32)D_00347e80;
+    *(u32*)o = (u32)dk_sprite_image_vtable;
     func_002361a0(o + 32);
     *(u8**)self = o;
     func_0023f800((u32)self + 12);
     for (i = 0; i < 2; i++) {
         o = heap_alloc_w96(408);
         *(u32*)(o + 12) = 0;
-        *(u32*)o = (u32)D_00347e60;
+        *(u32*)o = (u32)dk_sprite_vtable;
         func_00239700((u32)o + 24);
         ((u8**)(self + 4))[i] = o;
     }
@@ -302,9 +302,9 @@ struct Alloc287;
 typedef u8* (*AllocFn287)(Alloc287*, s32, s32);
 struct Alloc287 { AllocFn287* vt; };
 struct Heap287 { u8 pad[20]; Alloc287* alloc; };
-extern Heap287* D_00347f80 asm("D_00347f80");
-extern u8 D_00347e80[] asm("D_00347e80");
-extern u8 D_00347e60[] asm("D_00347e60");
+extern Heap287* dk_obj2d_heap asm("dk_obj2d_heap");
+extern u8 dk_sprite_image_vtable[] asm("dk_sprite_image_vtable");
+extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern char D_01e21ef8[] asm("D_01e21ef8");
 extern char D_003743f8[] asm("D_003743f8");
 extern u32 D_0033caf4 asm("D_0033caf4");
@@ -318,19 +318,19 @@ void dk__SpriteImage__create(u8*, s32, u32, s32) asm("dk__SpriteImage__create");
 /*TARGET 002875e8*/
 void Tz__Mg2DTron__Mg2DTron(u8** o) asm("Tz__Mg2DTron__Mg2DTron");
 void Tz__Mg2DTron__Mg2DTron(u8** o) {
-    Alloc287* a = D_00347f80->alloc;
+    Alloc287* a = dk_obj2d_heap->alloc;
     u8* v = a->vt[0](a, 448, 0);
     *(u32*)(v + 12) = 0;
-    *(u32*)v = (u32)D_00347e80;
+    *(u32*)v = (u32)dk_sprite_image_vtable;
     func_002361a0(v + 32);
     o[0] = v;
     func_0023f800((u8*)(o + 3));
     u8** slot = o + 1;
     for (s32 k = 1; k >= 0; k--) {
-        a = D_00347f80->alloc;
+        a = dk_obj2d_heap->alloc;
         v = a->vt[0](a, 408, 0);
         *(u32*)(v + 12) = 0;
-        *(u32*)v = (u32)D_00347e60;
+        *(u32*)v = (u32)dk_sprite_vtable;
         func_00239700(v + 24);
         *slot++ = v;
     }
@@ -441,12 +441,12 @@ struct Heap2Vt { void* (*alloc)(Heap2*, u32, u32); };
 struct Heap2 { Heap2Vt* vt; };
 struct HeapOwner { u8 pad[20]; Heap2* heap; };
 union HeapOwnerRef { HeapOwner* p; s32 i; };
-extern HeapOwnerRef D_00347f80 asm("D_00347f80");
+extern HeapOwnerRef dk_obj2d_heap asm("dk_obj2d_heap");
 extern u32 D_0035f318 asm("D_0035f318");
 extern u32 D_0035f2ec asm("D_0035f2ec");
-extern void* D_0035f31c asm("D_0035f31c");
+extern void* menu_base_menu_obj asm("menu_base_menu_obj");
 extern u8 D_0035f314 asm("D_0035f314");
-extern u32 D_0035f2e8 asm("D_0035f2e8");
+extern u32 menu_base_signal asm("menu_base_signal");
 extern u8 D_0035f320 asm("D_0035f320");
 u32 func_00103570(void) asm("func_00103570");
 void dk__Obj2D__menuInit(u32, u8) asm("dk__Obj2D__menuInit");
@@ -475,15 +475,15 @@ void Tz__MenuBase__Init(u32 a, u32 b, u8 c) {
     D_0035f318 = b;
     D_0035f2ec = a;
     if (b) {
-        Heap2* h = D_00347f80.p->heap;
+        Heap2* h = dk_obj2d_heap.p->heap;
         void* m = h->vt->alloc(h, 5360, 0);
         menubase_construct_work(m, D_0035f318);
-        D_0035f31c = m;
+        menu_base_menu_obj = m;
     }
     D_0035f314 = 0;
     clear_global_flag_return_m1();  // clear_global_flag_return_m1
     Tz__MenuItem__init(func_00103570());
-    D_0035f2e8 = 0;
+    menu_base_signal = 0;
     D_0035f320 = 0;
     Tz__MenuBase__SavePadInit(func_00103570());
 }
@@ -505,8 +505,8 @@ extern s32 D_0035f2ec asm("D_0035f2ec");
 extern s32 D_0035f318 asm("D_0035f318");
 extern s32 D_0035f2f0 asm("D_0035f2f0");
 extern s32 D_0035f2f4 asm("D_0035f2f4");
-extern VObj* D_0035f31c asm("D_0035f31c");
-extern void* D_0035f2e8 asm("D_0035f2e8");
+extern VObj* menu_base_menu_obj asm("menu_base_menu_obj");
+extern void* menu_base_signal asm("menu_base_signal");
 /*TARGET 00287a28*/
 void Tz__MenuBase__Exit(void) asm("Tz__MenuBase__Exit");
 void Tz__MenuBase__Exit(void) {
@@ -519,13 +519,13 @@ void Tz__MenuBase__Exit(void) {
     D_0035f2f0 = 0;
     D_0035f2f4 = 0;
     clear_global_flag_return_m1();  // clear_global_flag_return_m1
-    if (D_0035f31c) {
-        D_0035f31c->vt[4](D_0035f31c);
-        D_0035f31c = 0;
+    if (menu_base_menu_obj) {
+        menu_base_menu_obj->vt[4](menu_base_menu_obj);
+        menu_base_menu_obj = 0;
     }
     Tz__MenuBase__SavePadExit();
-    if (D_0035f2e8) YS__SIGNAL__Call((u32)D_0035f2e8, 0);
-    D_0035f2e8 = 0;
+    if (menu_base_signal) YS__SIGNAL__Call((u32)menu_base_signal, 0);
+    menu_base_signal = 0;
 }
 }  // namespace n00287a28
 
@@ -553,9 +553,9 @@ u32 reset_globals_chain(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00287b08 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00287b08
-extern u32 D_0035f2e8 asm("D_0035f2e8");
+extern u32 menu_base_signal asm("menu_base_signal");
 /*TARGET 00287b08*/
-void MenuBase::SetSignal(s32 v) { D_0035f2e8 = (u32)v; }
+void MenuBase::SetSignal(s32 v) { menu_base_signal = (u32)v; }
 }  // Tz
 
 // 00287b18 (was src/tozawa/cmenu_slbase.cpp)
@@ -572,17 +572,17 @@ void MenuBase::SetModeMax(s32 modeMax, s32 smodeMax) {
 // 00287b30 (was src/anon/batch_w13.cpp)
 namespace n00287b30 {
 void store_global_m1_pair(s32) asm("store_global_m1_pair");
-extern void (*D_0035e380[])(void) asm("D_0035e380");
+extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 extern s32 D_0035f2f0 asm("D_0035f2f0");
 extern s32 D_0035f2f4 asm("D_0035f2f4");
-extern s32 D_0035f2f8 asm("D_0035f2f8");
+extern s32 menu_base_mode asm("menu_base_mode");
 extern s32 D_0035f2fc asm("D_0035f2fc");
 /*TARGET 00287b30*/
 void menubase_reset_mode_state(void) asm("menubase_reset_mode_state");
 void menubase_reset_mode_state(void) {
     D_0035f2f0 = 0;
     D_0035f2f4 = 0;
-    D_0035f2f8 = 0;
+    menu_base_mode = 0;
     D_0035f2fc = -1;
     store_global_m1_pair(0);
 }
@@ -590,12 +590,12 @@ void menubase_reset_mode_state(void) {
 
 // 00287b70 (was gap, written for the unit)
 namespace n00287b70 {
-extern s32 D_0035f2f8 asm("D_0035f2f8");
+extern s32 menu_base_mode asm("menu_base_mode");
 void store_global_m1_pair(void) asm("store_global_m1_pair");
 void clear_global_flag_return_m1(void) asm("clear_global_flag_return_m1");
 void func_00287b70(void) asm("func_00287b70");
 void func_00287b70(void) {
-    D_0035f2f8++;
+    menu_base_mode++;
     store_global_m1_pair();
     clear_global_flag_return_m1();
 }
@@ -605,7 +605,7 @@ void func_00287b70(void) {
 namespace n00287b98 {
 void store_global_m1_pair(void) asm("store_global_m1_pair");
 void clear_global_flag_return_m1(void) asm("clear_global_flag_return_m1");
-extern s32 D_0035f2f8 asm("D_0035f2f8");
+extern s32 menu_base_mode asm("menu_base_mode");
 /*TARGET 00287b98*/
 // 0x0025cd40: definition moved into src/anon/unit_002588e8.cpp
 
@@ -613,7 +613,7 @@ void menubase_prev_mode(void) asm("menubase_prev_mode");
 // 0x0025cd40: definition moved into src/anon/unit_002588e8.cpp
 
 void menubase_prev_mode(void) {
-    D_0035f2f8--;
+    menu_base_mode--;
     store_global_m1_pair();
     clear_global_flag_return_m1();  // clear_global_flag_return_m1
 }
@@ -621,14 +621,14 @@ void menubase_prev_mode(void) {
 
 // 00287bc0 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00287bc0
-extern u32 D_0035f2f8 asm("D_0035f2f8");
+extern u32 menu_base_mode asm("menu_base_mode");
 /*TARGET 00287bc0*/
-s32 MenuBase::GetMode() { return (s32)D_0035f2f8; }
+s32 MenuBase::GetMode() { return (s32)menu_base_mode; }
 }  // Tz
 
 // 00287bd0 (was src/anon/batch_w8.cpp)
 namespace n00287bd0 {
-extern s32 D_0035f2f8 asm("D_0035f2f8");
+extern s32 menu_base_mode asm("menu_base_mode");
 void clear_global_flag_return_m1(void) asm("clear_global_flag_return_m1");
 // clear_global_flag_return_m1
 void store_global_m1_pair(s32) asm("store_global_m1_pair");
@@ -636,7 +636,7 @@ void next_mode_to_mode(s32 mode, s32 next) asm("_ZN2Tz8MenuBase14NextModeToModeE
 /*TARGET 00287bd0*/
 void next_mode_to_mode(s32 mode, s32 next) asm("_ZN2Tz8MenuBase14NextModeToModeEz");
 void next_mode_to_mode(s32 mode, s32 next) {
-    D_0035f2f8 = mode;
+    menu_base_mode = mode;
     clear_global_flag_return_m1();  // clear_global_flag_return_m1
     store_global_m1_pair(next);
 }
@@ -644,21 +644,21 @@ void next_mode_to_mode(s32 mode, s32 next) {
 
 // 00287c00 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00287c00
-extern u32 D_0035f300 asm("D_0035f300");
+extern u32 menu_base_next_mode asm("menu_base_next_mode");
 /*TARGET 00287c00*/
-void MenuBase::SetNextMode(s32 v) { D_0035f300 = (u32)v; }
+void MenuBase::SetNextMode(s32 v) { menu_base_next_mode = (u32)v; }
 }  // Tz
 
 // 00287c10 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00287c10
-extern u32 D_0035f300 asm("D_0035f300");
+extern u32 menu_base_next_mode asm("menu_base_next_mode");
 /*TARGET 00287c10*/
-s32 MenuBase::GetNextMode() { return (s32)D_0035f300; }
+s32 MenuBase::GetNextMode() { return (s32)menu_base_next_mode; }
 }  // Tz
 
 // 00287c20 (was src/anon/tiny.cpp)
 namespace n00287c20 {
-extern u32 D_0035f300 asm("D_0035f300");
+extern u32 menu_base_next_mode asm("menu_base_next_mode");
 /*TARGET 00287c20*/
 void clear_global_flag_return_m1(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27clear_global_flag_return_m1jjjj");
 void clear_global_flag_return_m1(u32 a0, u32 a1, u32 a2, u32 a3) {  // clear_global_flag_return_m1
@@ -666,7 +666,7 @@ void clear_global_flag_return_m1(u32 a0, u32 a1, u32 a2, u32 a3) {  // clear_glo
     (void)a1;
     (void)a2;
     (void)a3;
-    D_0035f300 = (u32)((s32)-1);
+    menu_base_next_mode = (u32)((s32)-1);
 }
 }  // namespace n00287c20
 
@@ -674,23 +674,23 @@ void clear_global_flag_return_m1(u32 a0, u32 a1, u32 a2, u32 a3) {  // clear_glo
 namespace Tz { // method 00287c30
 u32 func_00287bd0(...) asm("func_00287bd0");
 /*TARGET 00287c30*/
-extern u32 D_0035f300 asm("D_0035f300");
+extern u32 menu_base_next_mode asm("menu_base_next_mode");
 u32 MenuBase::NextMode2Mode() {
     u32 r5 = 0u;
-    u32 r4 = D_0035f300;
+    u32 r4 = menu_base_next_mode;
     return func_00287bd0(r4, r5);
 }
 }  // Tz
 
 // 00287c50 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00287c50
-extern u32 D_0035f2f8 asm("D_0035f2f8");
+extern u32 menu_base_mode asm("menu_base_mode");
 extern u32 D_0035f2fc asm("D_0035f2fc");
 /*TARGET 00287c50*/
 u32 MenuBase::IsChgMode() {
     s32 t = (s32)D_0035f2fc;
     if (t >= 0) {
-        return ((u32)(D_0035f2f8 ^ (u32)t)) != 0u;
+        return ((u32)(menu_base_mode ^ (u32)t)) != 0u;
     }
     return 0u;
 }
@@ -700,112 +700,112 @@ u32 MenuBase::IsChgMode() {
 namespace n00287c78 {
 // clear_global_flag_return_m1
 void store_global_m1_pair(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z20store_global_m1_pairjjjjjjjj");
-extern u32 D_0035f304 asm("D_0035f304");
+extern u32 menu_base_s_mode asm("menu_base_s_mode");
 extern u32 D_0035f308 asm("D_0035f308");
 /*TARGET 00287c78*/
 void store_global_m1_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20store_global_m1_pairjjjjjjjj");
 void store_global_m1_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
     r14 = (u32)((s32)0u + (-1));
-    D_0035f304 = r4;
+    menu_base_s_mode = r4;
     D_0035f308 = r14;
 }
 }  // namespace n00287c78
 
 // 00287c90 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00287c90
-extern u32 D_0035f304 asm("D_0035f304");
+extern u32 menu_base_s_mode asm("menu_base_s_mode");
 /*TARGET 00287c90*/
-void MenuBase::IncSMode(s32 delta) { D_0035f304 = D_0035f304 + (u32)delta; }
+void MenuBase::IncSMode(s32 delta) { menu_base_s_mode = menu_base_s_mode + (u32)delta; }
 }  // Tz
 
 // 00287ca8 (was gap, written for the unit)
 namespace n00287ca8 {
-extern s32 D_0035f304 asm("D_0035f304");
+extern s32 menu_base_s_mode asm("menu_base_s_mode");
 void func_00287ca8(void) asm("func_00287ca8");
 void func_00287ca8(void) {
-    D_0035f304--;
+    menu_base_s_mode--;
 }
 }  // namespace n00287ca8
 
 // 00287cc0 (was src/tozawa/cmenu_selector.cpp)
 namespace Tz { // method 00287cc0
-extern u32 D_0035f304 asm("D_0035f304");
+extern u32 menu_base_s_mode asm("menu_base_s_mode");
 /*TARGET 00287cc0*/
-void Selector::SetState(s32 v) { D_0035f304 = (u32)v; }
+void Selector::SetState(s32 v) { menu_base_s_mode = (u32)v; }
 }  // Tz
 
 // 00287cd0 (was src/tozawa/cmenu_selector.cpp)
 namespace Tz { // method 00287cd0
-extern u32 D_0035f304 asm("D_0035f304");
+extern u32 menu_base_s_mode asm("menu_base_s_mode");
 /*TARGET 00287cd0*/
-u32 Selector::GetState() { return D_0035f304; }
+u32 Selector::GetState() { return menu_base_s_mode; }
 }  // Tz
 
 // 00287ce0 (was gap, written for the unit)
 namespace n00287ce0 {
-extern s32 D_0035f304 asm("D_0035f304");
+extern s32 menu_base_s_mode asm("menu_base_s_mode");
 extern s32 D_0035f308 asm("D_0035f308");
 u32 func_00287ce0(void) asm("func_00287ce0");
 u32 func_00287ce0(void) {
     s32 v = D_0035f308;
-    if (v >= 0) return D_0035f304 != v;
+    if (v >= 0) return menu_base_s_mode != v;
     return 0;
 }
 }  // namespace n00287ce0
 
 // 00287d08 (was src/anon/auto200_999.cpp)
 namespace n00287d08 {
-extern u32 D_0035f30c asm("D_0035f30c");
+extern u32 menu_base_phase asm("menu_base_phase");
 extern u32 D_0035f310 asm("D_0035f310");
 /*TARGET 00287d08*/
 void reset_global_pair_0_m1() asm("_Z22reset_global_pair_0_m1v");
 void reset_global_pair_0_m1() {
-    D_0035f30c = 0;
+    menu_base_phase = 0;
     D_0035f310 = 0xffffffff;
 }
 }  // namespace n00287d08
 
 // 00287d20 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00287d20
-extern u32 D_0035f30c asm("D_0035f30c");
+extern u32 menu_base_phase asm("menu_base_phase");
 /*TARGET 00287d20*/
-void MenuBase::SetPhase(s32 v) { D_0035f30c = (u32)v; }
+void MenuBase::SetPhase(s32 v) { menu_base_phase = (u32)v; }
 }  // Tz
 
 // 00287d30 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00287d30
-extern u32 D_0035f30c asm("D_0035f30c");
+extern u32 menu_base_phase asm("menu_base_phase");
 /*TARGET 00287d30*/
-s32 MenuBase::GetPhase() { return (s32)D_0035f30c; }
+s32 MenuBase::GetPhase() { return (s32)menu_base_phase; }
 }  // Tz
 
 // 00287d40 (was gap, written for the unit)
 namespace n00287d40 {
-extern s32 D_0035f30c asm("D_0035f30c");
+extern s32 menu_base_phase asm("menu_base_phase");
 extern s32 D_0035f310 asm("D_0035f310");
 u32 func_00287d40(void) asm("func_00287d40");
 u32 func_00287d40(void) {
     s32 v = D_0035f310;
-    if (v >= 0) return D_0035f30c != v;
+    if (v >= 0) return menu_base_phase != v;
     return 0;
 }
 }  // namespace n00287d40
 
 // 00287d68 (was src/anon/batch_w19.cpp)
 namespace n00287d68 {
-extern s32 D_0035f2f8 asm("D_0035f2f8");
+extern s32 menu_base_mode asm("menu_base_mode");
 extern s32 D_0035f2fc asm("D_0035f2fc");
-extern s32 D_0035f304 asm("D_0035f304");
+extern s32 menu_base_s_mode asm("menu_base_s_mode");
 extern s32 D_0035f308 asm("D_0035f308");
-extern s32 D_0035f30c asm("D_0035f30c");
+extern s32 menu_base_phase asm("menu_base_phase");
 extern s32 D_0035f310 asm("D_0035f310");
 /*TARGET 00287d68*/
 void Tz__MenuBase__SaveMode(void) asm("Tz__MenuBase__SaveMode");
 void Tz__MenuBase__SaveMode(void) {  // copy_globals_3words
-    D_0035f2fc = D_0035f2f8;
-    D_0035f308 = D_0035f304;
-    D_0035f310 = D_0035f30c;
+    D_0035f2fc = menu_base_mode;
+    D_0035f308 = menu_base_s_mode;
+    D_0035f310 = menu_base_phase;
 }
 }  // namespace n00287d68
 
@@ -832,9 +832,9 @@ u32 CmItem::isPadHelpVisible() {
 
 // 00287dc0 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00287dc0
-extern u32 D_0035f31c asm("D_0035f31c");
+extern u32 menu_base_menu_obj asm("menu_base_menu_obj");
 /*TARGET 00287dc0*/
-void* MenuBase::GetMenuObj() { return reinterpret_cast<void*>(D_0035f31c); }
+void* MenuBase::GetMenuObj() { return reinterpret_cast<void*>(menu_base_menu_obj); }
 }  // Tz
 
 // 00287dd0 (was gap, written for the unit)

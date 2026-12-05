@@ -16,7 +16,7 @@ struct PppEmit8ac8 {
     u32 field_c;           // 0x0c
 };
 
-// Particle part manager (336 bytes; the current one is D_01d9e6e0).
+// Particle part manager (336 bytes; the current one is ppp_part_mng).
 struct PppMng8ac8 {
     u8 pad_0x0[0x40];
     f32 field_40;          // 0x40 scale factor read by pppChrScl*Matrix
@@ -48,7 +48,7 @@ PPP8AC8_CHECK(PppMng8ac8, flags, 0xa8);
 typedef char check8ac8_PppMng8ac8_size[(sizeof(PppMng8ac8) == 0x150) ? 1 : -1];
 typedef char check8ac8_PppEmit8ac8_size[(sizeof(PppEmit8ac8) == 16) ? 1 : -1];
 
-// Particle object (made by pppCreatePObject; the current one is D_01d9e6e8).
+// Particle object (made by pppCreatePObject; the current one is ppp_cur_pobj).
 // Program work areas live at this + PppCmd::offs[i] + 0xa0.
 struct PppPObj8ac8 {
     u8* next;              // 0x00
@@ -104,7 +104,7 @@ struct PppPrmVtx8ac8 {
 };
 PPP8AC8_CHECK(PppPrmVtx8ac8, vtx, 0xc);
 
-// 36-byte record of the particle resource's set table (D_01d9e6e4 + 0x10).
+// 36-byte record of the particle resource's set table (ppp_data_header + 0x10).
 struct PppSet8ac8 {
     s16 field_0;           // 0x00
     u8 pad_0x2[0x12];

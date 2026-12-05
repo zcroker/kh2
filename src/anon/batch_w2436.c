@@ -21,8 +21,8 @@ _Bool func_0031b940(void* self, s32 k, u32* fl) {
    before the return, so it falls into the bare jr ra that the branches target. */
 typedef struct Ent233e70 { s32 a; s32 b; u8 pad[24]; } Ent233e70;
 extern Ent233e70 D_01dadc00[64];
-extern s32 D_0035e360;
-extern s32 D_0035e364;
+extern s32 yi_mcard_queue_head;
+extern s32 yi_mcard_queue_tail;
 extern s32 D_0035e36c;
 extern s32 D_0035e370;
 

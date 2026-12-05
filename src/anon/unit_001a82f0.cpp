@@ -53,7 +53,7 @@ struct RING {
 static RING s_ring;
 
 extern "C" {
-extern void* D_0034e948;
+extern void* ys_player;
 extern u32 D_0032dedc[];
 void sys_table_set_item_stat(void*);
 s32 item_stat_find(u32);
@@ -74,7 +74,7 @@ u32 YS__TREASURE__TABLE___get(TBOX* s) {
     s_ring.head = (i + 1) % 8;
     u8* b = (u8*)&s_ring + i * 12;
     RING_ENT* e = (RING_ENT*)(b + 8);
-    void* o = D_0034e948;
+    void* o = ys_player;
     s32 r = 100;
     YS::ITEM_TABLE* inf = YS__ITEM_TABLE__Get(s->item);
     ((RING_ENT*)(b + 8))->a = func_00192048(inf->a);

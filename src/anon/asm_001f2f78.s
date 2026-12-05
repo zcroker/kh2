@@ -51,9 +51,9 @@ func_001f2f78:
 	beq	$14,$15,.L001f3028
 	addiu	$21,$11,-1
 	li	$12,36
-	lui	$15,%hi(D_01d9e6e4)
+	lui	$15,%hi(ppp_data_header)
 	mult	$12,$14,$12
-	lw	$14,%lo(D_01d9e6e4)($15)
+	lw	$14,%lo(ppp_data_header)($15)
 	lw	$13,16($14)
 	addu	$13,$13,$12
 	sw	$13,236($29)
@@ -287,8 +287,8 @@ func_001f2f78:
 	lw	$14,-5476($15)
 	bnez	$14,.L001f3400
 	lui	$7,%hi(D_01da0000+0x6ad0)
-	lui	$14,%hi(D_01d9e6e0)
-	lw	$13,%lo(D_01d9e6e0)($14)
+	lui	$14,%hi(ppp_part_mng)
+	lw	$13,%lo(ppp_part_mng)($14)
 	li	$14,255
 	ld	$15,168($13)
 	dsll32	$14,$14,0x0
@@ -773,7 +773,7 @@ func_001f2f78:
 	.globl func_001f3ab8
 func_001f3ab8:
 	addiu	$29,$29,-112
-	lui	$15,%hi(D_01d9ea9c)
+	lui	$15,%hi(ppp_stop)
 	sd	$16,64($29)
 	sd	$17,72($29)
 	sd	$19,88($29)
@@ -782,13 +782,13 @@ func_001f3ab8:
 	sd	$31,96($29)
 	move	$19,$4
 	lw	$14,12($6)
-	lw	$13,%lo(D_01d9ea9c)($15)
+	lw	$13,%lo(ppp_stop)($15)
 	lw	$15,12($14)
 	addu	$12,$4,$15
 	bnez	$13,.L001f426c
 	addiu	$16,$12,160
-	lui	$14,%hi(D_01d9e6e0)
-	lw	$13,%lo(D_01d9e6e0)($14)
+	lui	$14,%hi(ppp_part_mng)
+	lw	$13,%lo(ppp_part_mng)($14)
 	li	$14,255
 	ld	$15,168($13)
 	dsll32	$14,$14,0x0
@@ -799,9 +799,9 @@ func_001f3ab8:
 	lbu	$15,10($5)
 	bnezl	$15,.L001f3b58
 	lw	$15,220($16)
-	lui	$14,%hi(D_01d9e6e8)
+	lui	$14,%hi(ppp_cur_pobj)
 	addiu	$13,$12,208
-	lw	$15,%lo(D_01d9e6e8)($14)
+	lw	$15,%lo(ppp_cur_pobj)($14)
 	addiu	$15,$15,16
 	lq	$8,0($15)
 	lq	$9,16($15)
@@ -831,8 +831,8 @@ func_001f3ab8:
 .L001f3b8c:
 	bnez	$15,.L001f446c
 	lbu	$5,4($16)
-	lui	$15,%hi(D_01d9e6e4)
-	lw	$4,%lo(D_01d9e6e4)($15)
+	lui	$15,%hi(ppp_data_header)
+	lw	$4,%lo(ppp_data_header)($15)
 	sll	$5,$5,0x5
 .L001f3ba0:
 	jal	pppAlloc
@@ -985,13 +985,13 @@ func_001f3ab8:
 	slt	$15,$9,$15
 	bnezl	$15,.L001f3d1c
 	lw	$15,0($16)
-	lui	$15,%hi(D_01d9ea9c)
+	lui	$15,%hi(ppp_stop)
 .L001f3dd8:
-	lw	$14,%lo(D_01d9ea9c)($15)
+	lw	$14,%lo(ppp_stop)($15)
 	bnezl	$14,.L001f3e5c
 	lbu	$15,29($17)
-	lui	$14,%hi(D_01d9e6e0)
-	lw	$13,%lo(D_01d9e6e0)($14)
+	lui	$14,%hi(ppp_part_mng)
+	lw	$13,%lo(ppp_part_mng)($14)
 	li	$14,255
 	ld	$15,168($13)
 	dsll32	$14,$14,0x0
@@ -1053,13 +1053,13 @@ func_001f3ab8:
 	slt	$14,$10,$14
 	bnezl	$14,.L001f3e8c
 	lw	$15,0($16)
-	lui	$15,%hi(D_01d9ea9c)
+	lui	$15,%hi(ppp_stop)
 .L001f3ed4:
-	lw	$14,%lo(D_01d9ea9c)($15)
+	lw	$14,%lo(ppp_stop)($15)
 	bnezl	$14,.L001f3fd4
 	lbu	$14,30($17)
-	lui	$14,%hi(D_01d9e6e0)
-	lw	$13,%lo(D_01d9e6e0)($14)
+	lui	$14,%hi(ppp_part_mng)
+	lw	$13,%lo(ppp_part_mng)($14)
 	li	$14,255
 	ld	$15,168($13)
 	dsll32	$14,$14,0x0
@@ -1201,13 +1201,13 @@ func_001f3ab8:
 	slt	$14,$10,$14
 	bnezl	$14,.L001f4008
 	lbu	$14,30($17)
-	lui	$15,%hi(D_01d9ea9c)
+	lui	$15,%hi(ppp_stop)
 .L001f4108:
-	lw	$14,%lo(D_01d9ea9c)($15)
+	lw	$14,%lo(ppp_stop)($15)
 	bnezl	$14,.L001f4248
 	lbu	$15,10($17)
-	lui	$14,%hi(D_01d9e6e0)
-	lw	$13,%lo(D_01d9e6e0)($14)
+	lui	$14,%hi(ppp_part_mng)
+	lw	$13,%lo(ppp_part_mng)($14)
 	li	$14,255
 	ld	$15,168($13)
 	dsll32	$14,$14,0x0
@@ -1431,8 +1431,8 @@ func_001f3ab8:
 	b	.L001f3bd8
 	sw	$15,36($16)
 .L001f446c:
-	lui	$15,%hi(D_01d9e6e4)
-	lw	$4,%lo(D_01d9e6e4)($15)
+	lui	$15,%hi(ppp_data_header)
+	lw	$4,%lo(ppp_data_header)($15)
 	b	.L001f3ba0
 	sll	$5,$5,0x4
 .L001f447c:

@@ -7,7 +7,7 @@
 #include "unit_00242478_structs.hpp"
 #include <stddef.h>
 
-// Main frame block D_0035f20c: four frame sprites and the two text buffers of the L/R frame messages.
+// Main frame block jiminy_main_frame: four frame sprites and the two text buffers of the L/R frame messages.
 struct TzJmFrame {
     TzSelItem item[4];      // 0x000 [0] L frame, [1] R frame, [2] main frame, [3] main frame cursor
     char mess_l[0x40];      // 0x6d0 text built for item[0] (SetMainFrameLRMess)
@@ -16,7 +16,7 @@ struct TzJmFrame {
 typedef char check_TzJmFrame_mess_l[(offsetof(TzJmFrame, mess_l) == 0x6d0) ? 1 : -1];
 typedef char check_TzJmFrame_mess_r[(offsetof(TzJmFrame, mess_r) == 0x710) ? 1 : -1];
 
-// Sequence table block D_0035f21c (0x110a0 bytes, freed by the Jiminy menu exit).
+// Sequence table block jiminy_seq_tbl (0x110a0 bytes, freed by the Jiminy menu exit).
 struct TzJmMenu {
     DkSpriteLayout sprite[4];   // 0x0000
     TzSelItem item[6];          // 0x0660 [5] help window (CreateHelp)
@@ -34,13 +34,13 @@ typedef char check_TzJmMenu_rows2[(offsetof(TzJmMenu, rows2) == 0xa998) ? 1 : -1
 typedef char check_TzJmMenu_list_e[(offsetof(TzJmMenu, list_e) == 0xdca0) ? 1 : -1];
 typedef char check_TzJmMenu_size[(sizeof(TzJmMenu) == 0x110a0) ? 1 : -1];
 
-// Menu info D_0035f1fc (Tz::Jiminy::GetMenuInfo).
+// Menu info jiminy_menu_info (Tz::Jiminy::GetMenuInfo).
 struct TzJmMenuInfo {
     u8 field_0;             // 0x0, set by func_00276578
     u8 cover;               // 0x1, Tz::Jiminy::SetCover
 };
 
-// Saved cursor positions D_0035f158 (cleared by jiminy_clear_tables).
+// Saved cursor positions jiminy_cur_pos (cleared by jiminy_clear_tables).
 struct TzJmCurPos {
     u16 cur[41];            // 0x00 Tz::Jiminy::SaveCurPos pos
     u16 top[41];            // 0x52 Tz::Jiminy::SaveCurPos topPos

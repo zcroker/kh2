@@ -10,7 +10,7 @@ struct CcTargetVt { void* f[16]; s32 (*IsValid)(CcTarget*); };
 struct CcTarget { CcTargetVt* vt; };
 
 extern "C" {
-extern f32 D_00349e10;  // frame time
+extern f32 dk_vsync_func_frame_time;  // frame time
 u8* func_00167f18(u32) asm("_ZN2Tz10MenuCursor13GetInputStateEz");
 void func_0013fd78(f32, u8*, u8*) asm("_ZN2dk9ObjCamera10initRadiusEv");
 void dk__ObjCamera__objectiveUpDown(f32, u8*, u8*);
@@ -25,7 +25,7 @@ void dk__ObjCamera__loadPreset(u8*, u32) asm("_Z25dk__ObjCamera__loadPresetjjjj"
 // Turns the camera with the pad (or resets the radius while the hold flag is set).
 void dk__CannonCamera__control(u8* p) {
     u8* pad = func_00167f18(0);
-    f32 t = D_00349e10;
+    f32 t = dk_vsync_func_frame_time;
     f32 r;
     if (*(u64*)(pad + 8) & 0x20000) {
         r = t;

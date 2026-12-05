@@ -24,7 +24,7 @@ u32 func_0023aa98(u8*) asm("func_0023aa98");
 void func_00138c68(u8*, u32, u32) asm("func_00138c68");
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern u32 D_0035ef68 asm("D_0035ef68");
-extern u32 D_0035f03c asm("D_0035f03c");
+extern u32 camp_menu_lay asm("camp_menu_lay");
 /*TARGET 00268b30*/
 void Tz__CmEquip__SetupTitleAbility(s32 idx) asm("Tz__CmEquip__SetupTitleAbility");
 void Tz__CmEquip__SetupTitleAbility(s32 idx) {
@@ -36,7 +36,7 @@ void Tz__CmEquip__SetupTitleAbility(s32 idx) {
     u8* o = w + 2504;
     id = YS__ITEM_TABLE__Get(id)[4];
     u8* m = w + 1656;
-    func_0028d980(o, idx + 1, D_0035ef68, D_0035ef64, D_0035f03c, func_00257140(2), -1, -1, 0);
+    func_0028d980(o, idx + 1, D_0035ef68, D_0035ef64, camp_menu_lay, func_00257140(2), -1, -1, 0);
     *(u32*)(o + 408) = func_00192048(id);
     func_0028dcc0(o, w + 1632);
     func_00139620(o);
@@ -62,9 +62,9 @@ void Tz__Select__SetCurrent(u32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent
 void Tz__Select__SetSelectTop(u32, s32) asm("Tz__Select__SetSelectTop");
 // obj_set_signed18
 void Tz__ScrollBar__SetPos(u32, s32) asm("Tz__ScrollBar__SetPos");
-extern u32 D_0035f0ec asm("D_0035f0ec");
-extern u32 D_0035f01c asm("D_0035f01c");
-extern u32 D_0035f04c asm("D_0035f04c");
+extern u32 cm_equip_work asm("cm_equip_work");
+extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
+extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 /*TARGET 00268c68*/
 void Tz__CmEquip__SetEquipDefaultPos(void) asm("Tz__CmEquip__SetEquipDefaultPos");
 void Tz__CmEquip__SetEquipDefaultPos(void) {
@@ -72,10 +72,10 @@ void Tz__CmEquip__SetEquipDefaultPos(void) {
     s32 top = 0;
     s32 k = func_002570a0(2);
     u32 mode = func_00269508(k);
-    s32 n = func_00281f18(D_0035f0ec);
+    s32 n = func_00281f18(cm_equip_work);
     u16 id = func_00281f20(func_00257130())[k].id;
     if (id) {
-        E268* p = func_00281f20(D_0035f0ec);
+        E268* p = func_00281f20(cm_equip_work);
         for (s32 i = 0; i < n; i++, p++) {
             if (p->id == id) {
                 cur = i;
@@ -93,9 +93,9 @@ void Tz__CmEquip__SetEquipDefaultPos(void) {
         top = cur - n + 1;
         cur = n - 1;
     }
-    Tz__Select__SetCurrent(D_0035f01c, cur, 0, -1, -1);
-    Tz__Select__SetSelectTop(D_0035f01c, top);  // obj_set_signed18
-    Tz__ScrollBar__SetPos(D_0035f04c, top);
+    Tz__Select__SetCurrent(camp_menu_list_sel, cur, 0, -1, -1);
+    Tz__Select__SetSelectTop(camp_menu_list_sel, top);  // obj_set_signed18
+    Tz__ScrollBar__SetPos(camp_menu_scroll_bar, top);
 }
 }  // namespace n00268c68
 
@@ -117,10 +117,10 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 // 0x002648b8: definition moved into src/anon/unit_002640a8.cpp
 
 // ---- 00268db8
-extern void* D_0035f01c_8db8 asm("D_0035f01c");
+extern void* D_0035f01c_8db8 asm("camp_menu_list_sel");
 extern void* D_0035f018_8db8 asm("D_0035f018");
-extern void* D_0035f010_8db8 asm("D_0035f010");
-extern void* D_0035f0ec asm("D_0035f0ec");
+extern void* D_0035f010_8db8 asm("cm_top_party_info");
+extern void* cm_equip_work asm("cm_equip_work");
 s32 func_00287cd0(void) asm("func_00287cd0");
 s32 select_update_input(void* s) asm("select_update_input");
 s32 func_00289310_8db8(void* s) asm("func_00289310");
@@ -239,7 +239,7 @@ void Tz__CmEquip__CtrlEquip(void) {
             break;
         default:
             if (cur >= 0 && cur < max) {
-                Ent268* tbl = func_00281f20(D_0035f0ec);
+                Ent268* tbl = func_00281f20(cm_equip_work);
                 if (Tz__CmEquip__isApFull()) {
                     Tz__CmEquip__SetupAbilityWarning();
                     func_00287bd0(4, 0);
@@ -300,7 +300,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-extern u32 D_0035f024 asm("D_0035f024");
+extern u32 camp_menu_confirm_sel asm("camp_menu_confirm_sel");
 // --------------------
 s32 func_00289380_x8962(s32) asm("select_update_input");
 s32 func_00287cd0() asm("func_00287cd0");
@@ -324,7 +324,7 @@ void func_00281e20() asm("func_00281e20");
 /*TARGET 002691f8*/
 void func_002691f8() asm("func_002691f8");
 void func_002691f8() {
-    s32 r = func_00289380_x8962(D_0035f024);
+    s32 r = func_00289380_x8962(camp_menu_confirm_sel);
     s32 a = func_00287cd0();
     func_00287bc0_x8964();
     if (a == 2) {
@@ -335,11 +335,11 @@ void func_002691f8() {
         }
         return;
     }
-    if (r != -1 || func_00289310_x8969(D_0035f024)) {
+    if (r != -1 || func_00289310_x8969(camp_menu_confirm_sel)) {
         if (!Tz__CmTop__isLoopWarningWin(0)) func_00257670(0);
     }
     if (!a && Tz__CmTop__isLoopWarningWin(0)) func_00287c90(1);
-    if (!func_00242848(Tz__MenuBase__PadSE(r, func_00289310_x8969(D_0035f024), 0, 0, 1))) {
+    if (!func_00242848(Tz__MenuBase__PadSE(r, func_00289310_x8969(camp_menu_confirm_sel), 0, 0, 1))) {
         switch (r) {
         case 1:
             Tz__CmEquip__CtrlAutoConfirm();
@@ -376,7 +376,7 @@ void Tz__CmEquip__SetupAbilityWarning(void) {
 
 // 002693a8 (was src/anon/batch_w272.cpp)
 namespace n002693a8 {
-extern s32 D_0035f024 asm("D_0035f024");
+extern s32 camp_menu_confirm_sel asm("camp_menu_confirm_sel");
 s32 select_update_input(s32) asm("select_update_input");
 s32 func_00287cd0(void) asm("func_00287cd0");
 void func_00287bc0(void) asm("func_00287bc0");
@@ -396,7 +396,7 @@ void func_00281e20(void) asm("func_00281e20");
 /*TARGET 002693a8*/
 void Tz__CmEquip__CtrlAbilityWarning(void) asm("Tz__CmEquip__CtrlAbilityWarning");
 void Tz__CmEquip__CtrlAbilityWarning(void) {
-    s32 a = select_update_input(D_0035f024);
+    s32 a = select_update_input(camp_menu_confirm_sel);
     s32 b = func_00287cd0();
     func_00287bc0();
     if (b == 2) {
@@ -406,11 +406,11 @@ void Tz__CmEquip__CtrlAbilityWarning(void) {
         func_00287cc0(1);
         return;
     }
-    if (a != -1 || func_00289310(D_0035f024)) {
+    if (a != -1 || func_00289310(camp_menu_confirm_sel)) {
         if (!Tz__CmTop__isLoopWarningWin(0)) func_00257670(0);
     }
     if (b == 0 && Tz__CmTop__isLoopWarningWin(0)) func_00287c90(1);
-    if (!func_00242848(Tz__MenuBase__PadSE(a, func_00289310(D_0035f024), 0, 0, 1))) {
+    if (!func_00242848(Tz__MenuBase__PadSE(a, func_00289310(camp_menu_confirm_sel), 0, 0, 1))) {
         if (a == -2) goto d;
         if (a < -1) goto e;
         if (a == -1) goto e;

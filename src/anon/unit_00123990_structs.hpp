@@ -31,7 +31,7 @@ typedef char check_KnModelMulti_14[(offsetof(KnModelMulti, field_14) == 0x14) ? 
 typedef char check_KnModelMulti_gs[(offsetof(KnModelMulti, group_sum) == 0x20) ? 1 : -1];
 typedef char check_KnModelMulti_size[(sizeof(KnModelMulti) == 0x2c) ? 1 : -1];
 
-// kn::Motion object (size 0x18): vtable D_00347b88, ctor stores one argument and clears the rest.
+// kn::Motion object (size 0x18): vtable kn_motion_vtable, ctor stores one argument and clears the rest.
 struct KnMotion {
     u32 vtbl;       // 0x00
     u32 field_04;   // 0x04, ctor argument

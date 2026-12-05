@@ -1,4 +1,4 @@
-// Memory card work area pointed to by D_0035ec94 (allocated with 0xc68 bytes in Tz::MCard init).
+// Memory card work area pointed to by m_card_info (allocated with 0xc68 bytes in Tz::MCard init).
 #ifndef UNIT_0023F5B8_MCARD_HPP
 #define UNIT_0023F5B8_MCARD_HPP
 #include "../common/types.h"
@@ -29,9 +29,9 @@ typedef char check_McWork_find_system[(offsetof(McWork, find_system) == 0x5) ? 1
 typedef char check_McWork_file[(offsetof(McWork, file) == 0x8) ? 1 : -1];
 typedef char check_McWork_size[(sizeof(McWork) == 0xc68) ? 1 : -1];
 
-// Tz::LayFile object (vtable D_0035ebd8). The data pointer is released with func_00170950.
+// Tz::LayFile object (vtable tz_lay_file_vtable). The data pointer is released with func_00170950.
 struct LayFileObj {
-    u32 vtbl;         // 0x00: &D_0035ebd8
+    u32 vtbl;         // 0x00: &tz_lay_file_vtable
     u32 data;         // 0x04: file data (set by LeadDataSetText, cleared on free)
     u32 count_28;     // 0x08: bar_count_type(data, 28)
     u32 count_25;     // 0x0c: bar_count_type(data, 25)
