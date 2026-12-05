@@ -900,7 +900,7 @@ static inline f32 Normalize(QWord* v)
 namespace src21 {
 }
 namespace n00186a90 { 
-struct Ent { u8 pad[1164]; u8* tgt; u8 pad2[2768 - 1168]; QWord dir; f32 f2784; }; }
+struct Ent { u8 pad[1164]; YsSheet* tgt; u8 pad2[2768 - 1168]; QWord dir; f32 f2784; }; }
 namespace src21 {
 }
 namespace n00186a90 { 
@@ -925,7 +925,7 @@ void YS__BTLOBJ__set_hitback(Ent* p, QWord* v, f32 k)
     } else {
         p->dir = *v;
     }
-    if (p->tgt) k += *(f32*)(p->tgt + 456);
+    if (p->tgt) k += p->tgt->field_1c8;
     Normalize(&p->dir);
     YS_BTL(p)->hitback[3] = k * 0.1f;
 }
@@ -2201,7 +2201,7 @@ void YS__ACT__child_push(u32 a0, u32 a1) {
     t14 = t14 - t15;
 
     u32 p = s0 + ((u32)t14 << 3);
-    *(u32*)(p + 12) |= 1;
+    YS_ACT(s0)->ent[t14].flags |= 1;
 }
 }
 
@@ -2253,7 +2253,7 @@ u32 YS__ACT__callback(u8* p, s32 i, u32* a2, u32 a3) {
         a2 = &tmp;
         a3 = 1;
     }
-    return act_owner_vm_syscallback(p, *(u16*)(t + i * 2 + 10), a2, a3);
+    return act_owner_vm_syscallback(p, (&((YsActDesc*)t)->field_a)[i], a2, a3);
 }
 }
 

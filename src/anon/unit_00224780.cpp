@@ -1,5 +1,7 @@
 // Linked unit 0x00224780-0x00228490.
 #include "../common/types.h"
+#include "../harata/libdk/fade_obj.h"  // DkFade
+#include "task_mgr_holder.hpp"  // TaskMgrHolder (func_00102c80)
 #include "../tozawa/cmenu_top.hpp"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
@@ -1292,7 +1294,7 @@ extern s32 D_0035de20 asm("D_0035de20");
 extern s32 D_0035de28 asm("D_0035de28");
 extern s32 D_0035de2c asm("D_0035de2c");
 extern u8 D_0035de56 asm("D_0035de56");
-static inline s32 is4_w2387() { return *(s32*)(func_0014ac08() + 0xfc) == 4; }
+static inline s32 is4_w2387() { return ((DkFade*)func_0014ac08())->state == 4; }
 /*TARGET 00225b88*/
 void sa__EVENT__checkEnd(void) asm("sa__EVENT__checkEnd");
 void sa__EVENT__checkEnd(void) {
@@ -2442,7 +2444,7 @@ void func_00227108(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00227118 {
 /*TARGET 00227118*/
 u8 func_00227118(void* self) asm("_Z13func_00227118Pv");
-u8 func_00227118(void* self) { return (u8)(*(u8*)((char*)self + 9)); }
+u8 func_00227118(void* self) { return (u8)(((EvState227118*)self)->field_9); }
 }  // namespace n00227118
 
 // 00227120 (was src/anon/tiny.cpp)
@@ -3203,7 +3205,7 @@ void sa__EVENT__event_task_create(u32 a) asm("sa__EVENT__event_task_create");
 void sa__EVENT__event_task_create(u32 a) {
     event_free_heap_buffers();
     u32 w = sa__EVENT__getEventPriority();  // limit_15000_or_25000
-    D_0035de3c = *(u32*)(func_00102c80() + 4);
+    D_0035de3c = ((TaskMgrHolder*)func_00102c80())->task_mgr;
     if (!D_0035de30) D_0035de30 = TASK_MANAGER__create_thread(D_0035de3c, a, w, (void*)sa__EVENT__event_file, 0x2000);
     if (!D_0035de34) D_0035de34 = TASK_MANAGER__create_thread(D_0035de3c, a, w, (void*)sa__EVENT__event_ctrl, 0x2000);
     if (!D_0035de38) {

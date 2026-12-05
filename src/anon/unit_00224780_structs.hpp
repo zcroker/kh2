@@ -34,6 +34,12 @@ U224780_CHECK(ReadWk, size, 0x1c);
 U224780_CHECK(ReadWk, name, 0x30);
 U224780_SIZE(ReadWk, 0x54);
 
+// Object read by func_00227118 (byte 9 returned); passed in as YsEvent::field_4 (unit_00196ca8).
+struct EvState227118 {
+    u8 pad_0[9];
+    u8 field_9;     // 0x9
+};
+U224780_CHECK(EvState227118, field_9, 0x9);
 // Block header in the small heap set up by func_00225e70.
 struct HeapBlk {
     HeapBlk* next;  // 0x0

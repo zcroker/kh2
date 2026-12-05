@@ -104,7 +104,10 @@ U22D358_CHECK(EvActor, field_9a8, 0x9a8);
 // Task made by the scale/turn handlers (func_00102c18 / field_create_task).
 struct EvObjTask {
     u8 pad_0[4];
-    u32 obj;            // 0x4, target actor
+    union {
+        u32 obj;        // 0x4, target actor
+        s32 arg;        // 0x4, read-work index (event_free_read_wk_task)
+    };
     u32 work;           // 0x8, allocated lerp/turn work
     s32 which;          // 0xc, scale axis selector
     u8 pad_10[0x20];
@@ -114,5 +117,14 @@ U22D358_CHECK(EvObjTask, obj, 0x4);
 U22D358_CHECK(EvObjTask, work, 0x8);
 U22D358_CHECK(EvObjTask, which, 0xc);
 U22D358_CHECK(EvObjTask, finalizer, 0x30);
+
+// Event effect (event_effect_is_alive): a PAX group handle and the group list it is searched in.
+struct EvEffect {
+    u8 pad_0[0xc];
+    u32 group;          // 0xc, compared with each group of the list
+    u8 groups[4];       // 0x10, list walked by ryj__PAX__each_group
+};
+U22D358_CHECK(EvEffect, group, 0xc);
+U22D358_CHECK(EvEffect, groups, 0x10);
 
 #endif

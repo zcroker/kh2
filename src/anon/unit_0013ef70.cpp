@@ -18,11 +18,7 @@
 #include "../harata/libdk/objcamera.hpp"
 #include "../harata/libdk/fade_obj.h"
 #include "unit_0013fca8_structs.hpp"
-// Object returned by func_00102c80 (only the task manager word is used here).
-struct TaskMgrHolder {
-    u32 field_0;
-    u32 task_mgr;   // 0x4 TASK_MANAGER passed to func_00102788 / create_thread
-};
+#include "task_mgr_holder.hpp"  // TaskMgrHolder (func_00102c80)
 
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 

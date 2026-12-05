@@ -9,6 +9,8 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "auto80_199_queue_decls.hpp"
+#include "unit_0028c878_structs.hpp"  // SprInfo878 (func_0023f1b0 layout)
+#include "unit_001a2a50_structs.hpp"  // YsItemEntry24
 #include "auto80_199_queue_structs.hpp"
 #include "../harata/libdk/ft4.hpp"
 #include "../harata/libdk/sprite.hpp"
@@ -445,7 +447,7 @@ void Tz__CmItem__SetupStock(void)
     s32 n = cnt ? cnt : 1;
     h = func_00256b68(1);
     s32 c = func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68);
-    s32 d = func_00236ca8(*(s32*)(func_0023f1b0(camp_menu_lay) + 40), D_0035ef64);
+    s32 d = func_00236ca8(((SprInfo878*)func_0023f1b0(camp_menu_lay))->field_28, D_0035ef64);
     // p is reused for the half count (one pseudo for p and half gives the original registers)
     p = (u8*)(n / 2);
     p += n & 1;
@@ -1075,7 +1077,7 @@ void Tz__CmItem__SetupItemUseWarning(void) {
     u8* p = Tz__CmItem__isSoraOnly(func_002570a0(10));
     s32 a = func_00192048(0xBB90);
     s32 b = func_00192048(Tz__CmComm__GetItemIconMsgId(p[2]));
-    s32 c = func_00192048(*(u16*)(p + 8));
+    s32 c = func_00192048(((YsItemEntry24*)p)->message_id);
     base += 0xB290;
     message_format(a, base, 0xC0, b, c);
     Tz__CmTop__SetupWarningWin_2(base, 0);
@@ -1176,7 +1178,7 @@ void Tz__CmItem__SetupItemDumpConfirm(void) {
     u8* p = Tz__CmItem__isSoraOnly(func_002570a0(10));
     s32 a = func_00192048(0xB94F);
     s32 b = func_00192048(Tz__CmComm__GetItemIconMsgId(p[2]));
-    s32 c = func_00192048(*(u16*)(p + 8));
+    s32 c = func_00192048(((YsItemEntry24*)p)->message_id);
     base += 0xB290;
     message_format(a, base, 0xC0, b, c);
     Tz__CmTop__SetupWarningWin_2(base, 0);

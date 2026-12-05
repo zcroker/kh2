@@ -247,7 +247,7 @@ void YS__OBJ__exec_fade(u8* o, f32 v) asm("YS__OBJ__exec_fade");
 void YS__OBJ__exec_fade(u8* o, f32 v) {
     f32 c = v < 0.0f ? 0.0f : (1.0f < v ? 1.0f : v);
     o[1696] = (s32)(c * 255.0f);
-    u16 type = *(u16*)(YS_PARTY(o)->entry_bytes + 76);
+    u16 type = YS_PARTY(o)->entry->part_num;
     if (type != 5000) {
         if (type == 5002) {
             YS__OBJ__set_tex_fade(o, 0, 1.0f - c);
@@ -410,8 +410,8 @@ f32 func_00194690(u32 a0) {
     u32 s0 = a0;
     f32 s4 = YS_PARTY(a0)->fade_82c[0] * *(f32*)YS_PARTY(a0)->fade_834;
     if (func_001c0cd8(a0) != 0) {
-        if ((*(u16*)(s0 + 1398) & 4) == 0) {
-            s4 = s4 * func_00194690(*(u32*)(s0 + 1392));
+        if ((YS_PARTY(s0)->attach_flags & 4) == 0) {
+            s4 = s4 * func_00194690((u32)YS_PARTY(s0)->parent);
         }
     }
     return s4;

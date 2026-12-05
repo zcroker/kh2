@@ -1,5 +1,6 @@
 // Linked unit 0x1aaa08-0x1aaea8 (YS file 0x1a8618-0x1abad8, part).
 #include "../common/types.h"
+#include "../yasui/libys/areadata.h"  // BarEntry
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
 #include "../harata/libdk/ft4.hpp"
@@ -89,13 +90,13 @@ void YS__FONT__InitTexture(void) {
     sprintf(path, D_00350a2c, D_0033caf4);
     h = YS__CACHE_BUFF__FixAlloc(0x80000);                   
     func_00168328(path, h);
-    p = *(u32*)(bar_find_nth(h, 36, 0) + 8);                         
+    p = ((BarEntry*)bar_find_nth(h, 36, 0))->data;                         
     gs_load_image_sync(0, 8, 36, 512, 256, p);
     gs_load_image_sync(0, 8, 44, 512, 256, p + 0x10000);
-    p = *(u32*)(bar_find_nth(h, 36, 1) + 8);                         
+    p = ((BarEntry*)bar_find_nth(h, 36, 1))->data;                         
     gs_load_image_sync(2048, 8, 36, 512, 512, p);
     gs_load_image_sync(2048, 8, 44, 512, 512, p + 0x20000);
-    p = *(u32*)(bar_find_nth(h, 36, 2) + 8);                         
+    p = ((BarEntry*)bar_find_nth(h, 36, 2))->data;                         
     gs_load_image_sync(6144, 4, 27, 256, 160, p);
     gs_load_image_sync(16380, 1, 0, 16, 16, p + 0xa000);
     func_00170c00(h);

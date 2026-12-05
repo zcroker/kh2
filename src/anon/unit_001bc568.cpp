@@ -186,7 +186,7 @@ void YS__COMMAND_MENU__make(u32 a0, u32 a1) asm("_Z22YS__COMMAND_MENU__makejj");
 void YS__COMMAND_MENU__make(u32 a0, u32 a1) {
     u32 s0 = a1;
     u32 s1 = a0;
-    u32 v1 = *(u16*)(s0 + 0);
+    u32 v1 = *(u16*)s0;
     s0 += 2;
     if (v1 == 0) {
         return;
@@ -194,7 +194,7 @@ void YS__COMMAND_MENU__make(u32 a0, u32 a1) {
 
     while (1) {
         YS__COMMAND_MENU__add(s1, v1, 0, 1);
-        v1 = *(u16*)(s0 + 0);
+        v1 = *(u16*)s0;
         s0 += 2;
         if (v1 == 0) {
             return;
@@ -880,7 +880,7 @@ u32 YS__PLAYER_COMMAND__decide_command(u32 a0, u32 a1, u32 a2) {
     u32 t6 = 0;
     if (v0 != 0) {
         YS__COMMAND__set(s1 + 4, ((YsCmdElem*)s2)->field_0, s0, 0);
-        *(u8*)(s1 + 9) = ((YsCmdElem*)s2)->field_1c;
+        YS_CMDPLAYER(s1)->field_9 = ((YsCmdElem*)s2)->field_1c;
         t6 = 1;
     }
     return t6;

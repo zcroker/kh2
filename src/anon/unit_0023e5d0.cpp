@@ -22,6 +22,7 @@
 #include "../tozawa/file_address_layout.hpp"
 #include "../tozawa/mcard.hpp"
 #include "unit_0023e5d0_structs.hpp"
+#include "unit_0028c878_structs.hpp"  // SprInfo878 (func_0023f1b0 layout)
 
 // 0023e5d0 (was src/anon/auto80_199_queue.cpp)
 namespace n0023e5d0 {
@@ -842,7 +843,7 @@ void Tz__LayMsg__create(Snd23* p, u32 a1, u32 bank, u32 a3, u32 t0, u32 t1, u32 
     p->bank = bank;
     Tz__LayMsg__SetLayNum(p, a3);  // copy_3halfwords_44
     Tz__LayMsg__SetSeqNum(p, t0);  // copy_3halfwords_50
-    s32 id = *(s32*)(func_0023f1b0(p->bank) + 76);
+    s32 id = ((SprInfo878*)func_0023f1b0(p->bank))->field_4c;
     p->voice = 0;
     for (s32 i = 0; i < 3; i++) {
         if (id == p->ids[i]) p->voice = YI__LAYOUT__SearchSequence(func_0023f1b0(p->bank), p->sel[i], 0);
@@ -898,7 +899,7 @@ void func_0023f340(LM* p) {
         p->voice = 0;
         return;
     }
-    s32 id = *(s32*)(func_0023f1b0(p->bank) + 76);
+    s32 id = ((SprInfo878*)func_0023f1b0(p->bank))->field_4c;
     if (id == p->cur) return;
     for (s32 i = 0; i < 3; i++) {
         if (id == p->ids[i]) {
@@ -924,7 +925,7 @@ void func_0023f418(LM* p) {
     if (p->f36 < 0 && p->f32_ == 0) return;
     if (func_00139d78(p->bank) == 0) return;
     for (s32 i = 0; i < 3; i++) {
-        if (*(s32*)(func_0023f1b0(p->bank) + 76) == p->ids[i]) {
+        if (((SprInfo878*)func_0023f1b0(p->bank))->field_4c == p->ids[i]) {
             m = YI__LAYOUT__SearchSequence(func_0023f1b0(p->bank), p->sel[i], 0);
             break;
         }

@@ -12,6 +12,20 @@ struct LibrettoSlot {
     LibrettoSlot() { key = 0; count = 0; }
 };
 
+// Libretto table data: a count, then 8-byte entries sorted for bsearch.
+struct LibrettoEntry {
+    u16 field_0;     // 0 bsearch key
+    u16 count;       // 2 command count (LibrettoSlot::count)
+    u32 data_off;    // 4 byte offset of the entry's data from the table start
+};
+struct LibrettoTable {
+    u32 field_0;     // 0
+    u32 count;       // 4 number of entries
+    LibrettoEntry entries[1];  // 8
+};
+typedef char check_LibrettoEntry_data_off[(((u32)&((LibrettoEntry*)0)->data_off) == 4) ? 1 : -1];
+typedef char check_LibrettoTable_entries[(((u32)&((LibrettoTable*)0)->entries) == 8) ? 1 : -1];
+
 extern "C" void func_00320408(void);           // bsearch compare
 extern "C" void index_pool_init8(void* pool);     // reset the free list
 
@@ -76,18 +90,18 @@ void Ensure() {
 extern "C" {
 
 u8* YS__LIBRETTO__init(u32 key) {
-    return bsearch(key, D_01d48cc4 + 8, *(u32*)(D_01d48cc4 + 4), 8, func_00320408);
+    return bsearch(key, D_01d48cc4 + 8, ((LibrettoTable*)D_01d48cc4)->count, 8, func_00320408);
 }
 
 u32 YS__LIBRETTO__get_entry_data(u32 key) {
     u8* e = YS__LIBRETTO__init(key);
-    return (u32)(D_01d48cc4 + *(u32*)(e + 4));
+    return (u32)(D_01d48cc4 + ((LibrettoEntry*)e)->data_off);
 }
 
 void libretto_slot_init(LibrettoSlot* s, u32 key, s32 (*fn)(void*, LibrettoSlot*)) {
     u8* e = YS__LIBRETTO__init(key);
     s->key = key;
-    if (e) s->count = *(u16*)(e + 2);
+    if (e) s->count = ((LibrettoEntry*)e)->count;
     else s->count = 0;
     s->fn = fn;
     s->cur = 0;

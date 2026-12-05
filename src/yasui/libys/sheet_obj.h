@@ -75,7 +75,7 @@ struct YsSheet {
     f32 mpdrive_time;           // 0x1bc
     f32 mpdrive_time_max;       // 0x1c0 is_mpdrive: > 0
     f32 field_1c4;              // 0x1c4 added to the prize pick-up radius
-    u8 pad_0x1c8[4];
+    f32 field_1c8;              // 0x1c8 added to the hitback strength (unit_00185d10)
     YsPartyAbility ability;     // 0x1cc
     u8 pad_0x1e4[0x244 - 0x1e4];
     union {

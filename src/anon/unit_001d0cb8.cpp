@@ -13,6 +13,7 @@
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
 #include "../yasui/libys/sora.hpp"
+#include "../yasui/libys/player_obj.h"  // YsPlayerObj
 
 // Globals reached by address (symbols for the shiftable build).
 extern u32 SR_00352400 asm("ys_sora");
@@ -46,7 +47,7 @@ static inline bool InRange(s32 v) { return v != 0 && v < 7; }
 void func_001d0d08(u8* p) asm("func_001d0d08");
 void func_001d0d08(u8* p) {
     YS__BTLOBJ___OVR__destroy(p);
-    if (InRange(*(s32*)(p + 2896))) func_001c8d98(D_00351eb8, 0);
+    if (InRange(YS_PLAYER(p)->kind)) func_001c8d98(D_00351eb8, 0);
 }
 }  // namespace g001d0d08
 
@@ -202,7 +203,7 @@ void YS__PLAYER_COMMAND__override(u32, s32, u16, B1d1*, s32, s32) asm("YS__PLAYE
 extern u16 D_0036e390[] asm("D_0036e390");
 s32 YS__SORA__try_item_command_override(u8* self) asm("YS__SORA__try_item_command_override");
 s32 YS__SORA__try_item_command_override(u8* self) {
-    if (YS__PLAYER__is_changing(self) || !count_div4_compare(*(u32*)(self + 1164))) return 0;
+    if (YS__PLAYER__is_changing(self) || !count_div4_compare(YS_PLAYER(self)->sheet_u)) return 0;
     u32* bits = func_00177860(self);
     u16* ids = D_0036e390;
     for (u32 i = 0; i < 4; i++) {
@@ -212,7 +213,7 @@ s32 YS__SORA__try_item_command_override(u8* self) {
             if (YS__COMMAND_SLOT__GetStatus(YS__COMMAND_ELEM__Get(t->id), self, 0) < 4) {
             B1d1 b;
             func_00190128(&b);
-            YS__PLAYER_COMMAND__override(*(u32*)(self + 2884), 1, t->id, &b, 1, 0);
+            YS__PLAYER_COMMAND__override((u32)YS_PLAYER(self)->command, 1, t->id, &b, 1, 0);
             return 1;
             }
         }

@@ -1,5 +1,6 @@
 // Linked unit 0x00203408-0x002039c0 (ryjProg/pppRyjDrawShipolyBone.c: trail/strip set-up and draw; set-up moved from src/anon/batch_wcx2_nsi.c, draw 0x203740 was a gap).
 #include "../common/types.h"
+#include "batch_w3853b_nsa.h"  /* PppPObjC, ShipolyDataHdr */
 
 /* 00203408: trail/strip effect set-up: allocate the history vectors, then number the vertices of
    every strip record (types 4 and 6) in the model set; unknown record types print an error. */
@@ -44,7 +45,7 @@ s32 ryj_shipoly_bone_update_samples(u8* base, Ent203408* e, Ctx203408* c)
         }
     }
     set = (Set203408*)(ppp_data_header->sets + e->set * 36);
-    h = (H203408*)(set->data + *(s32*)(set->data + 4));
+    h = (H203408*)(set->data + ((ShipolyDataHdr*)set->data)->rec_off);
     k = 0;
     while (h->type != -1) {
         size = 0;
@@ -140,8 +141,8 @@ void func_00203740(u8* base, Par203740* d, Ctx203408* c)
         sceVu0MulMatrix(m, ppp_view_matrix, (f32 (*)[4])(ppp_cur_pobj + 16));
     }
     ini203740(&p, md);
-    p.f38 = *(s32*)(ppp_cur_pobj + 144);
-    p.f3c = *(s32*)(ppp_cur_pobj + 148);
+    p.f38 = ((PppPObjC*)ppp_cur_pobj)->field_90;
+    p.f3c = ((PppPObjC*)ppp_cur_pobj)->field_94;
     p.tex = D_01d9eac0;
     sceVu0UnitMatrix((f32 (*)[4])(ppp_cur_pobj + 80));
     sceVu0CopyVector((V203408*)(ppp_cur_pobj + 128), D_00354680);

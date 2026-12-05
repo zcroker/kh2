@@ -6,6 +6,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
+#include "unit_001fa1b8_ppp.h"  // PppPrgCtx
 
 // 00202978 (was gap, written for the unit): trail reset (ryjProg/pppRyjDrawShipoly.c, the init of
 // func_00202428/ryj_shipoly_build's state; same shape as func_002039c0).
@@ -29,11 +30,11 @@ extern "C" void pppFree(...) asm("pppFree");
 /*TARGET 002029a0*/
 void pppRyjDrawShipolyDes(u32 a0, u8* a1) asm("_Z20pppRyjDrawShipolyDesjPh");
 void pppRyjDrawShipolyDes(u32 a0, u8* a1) {
-    u8* s0 = (u8*)(a0 + *(u32*)(*(u32*)(a1 + 12) + 8) + 160);
-    u32 v = *(u32*)(s0 + 8);
+    n00202978::StG* s0 = (n00202978::StG*)(a0 + ((PppPrgCtx*)a1)->off[2] + 160);
+    u32 v = (u32)s0->key;
     if (v != 0) {
         pppFree(*(u32*)((u32)&D_01da0000 - 6428u), v);
-        *(u32*)(s0 + 8) = 0;
+        s0->key = 0;
     }
 }
 }  // namespace n002029a0

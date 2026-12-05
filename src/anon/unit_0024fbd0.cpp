@@ -48,8 +48,8 @@ void Tz__LMMU__SetupSel(void)
         u8* o = func_002891b8(lmmu_sel, i);
         Tz__Select__SetExOffset(lmmu_sel, i, func_0023aa78(o + 24), 0);
         u32 x = func_0023aa98(o + 24);
-        *(u32*)(o + 432) = Tz__MenuUtil__GetAlignType(x);
-        *(u32*)(o + 428) = func_0028ddd8(x);
+        ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType(x);
+        ((DkSpriteMessage*)o)->field_1ac = func_0028ddd8(x);
         func_001395f8(o);
     }
     Tz__Select__SetCurrent(lmmu_sel, sel, 1, 0, 2);
@@ -557,7 +557,7 @@ void lmmu_mark_current_seen(void)
     if (!((D_0035ee51 >> i) & 1)) return;
     if (u_call4_00139d78(D_0035ee48 + i * 408)) {
         u8* o = D_0035ee48 + i * 408;
-        if (*(s32*)(o + 388) != 34) func_00138c10(o, 34);
+        if (((DkSprite*)o)->anim != 34) func_00138c10(o, 34);
     }
     Tz__SubMenu__SetNew(6, i);
 }

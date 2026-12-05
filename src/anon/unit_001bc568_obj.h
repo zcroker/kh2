@@ -89,7 +89,14 @@ YSC_CHECK(YsCmdOverride, level, 0x20);
 struct YsCmdPlayer {
     void** vtbl;                // 0x0
     u8 pad_4[4];                // 0x4 YS::COMMAND
-    u32 field_8;                // 0x8 request bits
+    union {
+        u32 field_8;            // 0x8 request bits
+        struct {
+            u8 field_8b;        // 0x8
+            u8 field_9;         // 0x9 set from YsCmdElem::field_1c by decide_command
+            u8 pad_a[2];
+        };
+    };
     u8 pad_c[0x20 - 0xc];
     u32 flags;                  // 0x20
     YsCmdMenu menu[19];         // 0x24

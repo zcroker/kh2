@@ -27,6 +27,14 @@ struct PmHdr {
     s16 n;
     u8 pad4[12];
 };
+/* Model data at Pm::p28: byte offsets (from the data start) of the part headers and two S3 arrays. */
+struct PmData {
+    u32 field_0;
+    u32 hdr_off;    /* 0x4 PmHdr list */
+    u32 off_8;      /* 0x8 S3 array used when Pm::p56 is 0 */
+    u32 off_c;      /* 0xc S3 array used when Pm::p60 is 0 */
+};
+typedef char check_PmData_off_c[(((u32)&((PmData*)0)->off_c) == 0xc) ? 1 : -1];
 struct Pm {
     u16 w0;
     u16 pad2;
@@ -68,7 +76,7 @@ void pppSnoMdlDttNormDrawPacket(Pm* pm, u8 flag)
     S3* p56 = pm->p56;
     S3* p60 = pm->p60;
     pkt = (Pk*)pm->p24;
-    hdrs = (PmHdr*)(h + *(u32*)(h + 4));
+    hdrs = (PmHdr*)(h + ((PmData*)h)->hdr_off);
     pkt++;
     Pk* pk2 = pkt;
     *(u128*)pkt = 0x70000002;
@@ -85,8 +93,8 @@ void pppSnoMdlDttNormDrawPacket(Pm* pm, u8 flag)
     }
     dma_wait_and_send(pk2);
     Scr* s = (Scr*)spr_alloc(288);
-    if (!p56) p56 = (S3*)(pm->p28 + *(u32*)(pm->p28 + 8));
-    if (!p60) p60 = (S3*)(pm->p28 + *(u32*)(pm->p28 + 12));
+    if (!p56) p56 = (S3*)(pm->p28 + ((PmData*)pm->p28)->off_8);
+    if (!p60) p60 = (S3*)(pm->p28 + ((PmData*)pm->p28)->off_c);
     s->g[0] = D_00370708;
     s->g[1] = D_00370710;
     s->g[2] = pm->q8;

@@ -15,6 +15,7 @@
 #include "../sasa/event.hpp"
 #include "../tozawa/menu_sound.hpp"
 #include "./unit_0022d358_structs.hpp"
+#include "./unit_00224780_structs.hpp"  // ReadWk
 
 // 0022d358 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0022d358 {
@@ -668,8 +669,8 @@ u32 ryj__PAX__each_group(u8*, u32, u32) asm("ryj__PAX__each_group");
 s32 event_effect_is_alive(u8* p) asm("event_effect_is_alive");
 s32 event_effect_is_alive(u8* p) {
     u32 v = 0;
-    while ((v = ryj__PAX__each_group(p + 16, 0, v))) {
-        if (*(u32*)(p + 12) == v) return 1;
+    while ((v = ryj__PAX__each_group(((EvEffect*)p)->groups, 0, v))) {
+        if (((EvEffect*)p)->group == v) return 1;
     }
     return 0;
 }
@@ -708,7 +709,7 @@ void ryj__PAX__Setup(u32) asm("ryj__PAX__Setup");
 void sa__EVENT__effectCallback(u32 a, u32 b, u8* c) asm("sa__EVENT__effectCallback");
 void sa__EVENT__effectCallback(u32 a, u32 b, u8* c) {
     read_wk_loaded_cb(a, b, c);
-    ryj__PAX__Setup(*(u32*)(c + 20));
+    ryj__PAX__Setup(((ReadWk*)c)->buf);
 }
 }  // namespace n0022e160
 
@@ -1468,7 +1469,7 @@ void sa__EVENT__set_bin_seq_mem(HP* hp)
     (*(VFn*)(*(u8**)((EvEntryWork*)e)->obj + 40))((u8*)((EvEntryWork*)e)->obj);
     ((EvEntryWork*)e)->obj = 0;
     sa__EVENT__clearMotionCtrlWk(hp->h[3]);
-    *(s32*)(func_00102c18(1, 0xa7ee, event_free_read_wk_task) + 4) = hp->h[3];
+    ((EvObjTask*)func_00102c18(1, 0xa7ee, event_free_read_wk_task))->arg = hp->h[3];
 }
 }  // namespace n0022f308
 
