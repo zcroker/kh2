@@ -1000,19 +1000,26 @@ void func_002babf0(void) { ssl_cmd54(); }
 
 // 002bac08 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002bac08 {
+// One 12-byte slot of the SE_BANK object se_bank_table (27 slots, reset by the static init).
+struct SeBankSlot {
+    s32 field_0;  // 0x0 (-1 = empty)
+    s32 field_4;  // 0x4 (-1 = empty)
+    u32 field_8;  // 0x8
+};
+typedef char check_SeBankSlot_size[(sizeof(SeBankSlot) == 12) ? 1 : -1];
 extern u8 se_bank_table asm("se_bank_table");
 /*TARGET 002bac08*/
 void sound_cpp_static_init(u32 a0, u32 a1) asm("_Z21sound_cpp_static_initjj");
 void sound_cpp_static_init(u32 a0, u32 a1) {
     if (a1 == 0xffffu && a0 == 1u) {
-        u32 p = (u32)&se_bank_table;
+        SeBankSlot* p = (SeBankSlot*)&se_bank_table;
         s32 i = 26;
         do {
-            *(s32*)(p + 0) = -1;
-            *(s32*)(p + 4) = -1;
-            *(u32*)(p + 8) = 0;
+            p->field_0 = -1;
+            p->field_4 = -1;
+            p->field_8 = 0;
             i -= 1;
-            p += 12;
+            p++;
         } while (i != -1);
     }
 }

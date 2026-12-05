@@ -339,11 +339,22 @@ void Tz__JmPuzzle__UpdateGra(void) {
 }
 }  // namespace n002b24c8
 
+// jm_puzzle_work (a layout file object) as seen by FileAlloc / LeaveAll: the word at 0x34 holds
+// the piece index in its low byte (S2b2::idx), bit 0x100 (S2b2::flag) and bit 0x200 (graphics loaded).
+struct JmPuzzleWork {
+    u8 pad_0x0[0x34];
+    union {
+        s8 idx_34;       // 0x34
+        u32 flags_34;    // 0x34
+    };
+};
+typedef char check_JmPuzzleWork_flags_34[(offsetof(JmPuzzleWork, flags_34) == 0x34) ? 1 : -1];
+
 // 002b27c8 (was src/anon/batch_w37.cpp)
 namespace n002b27c8 {
 // 0x0028afd0: definition moved into src/anon/unit_00288b00.cpp
 
-extern u8* jm_puzzle_work asm("jm_puzzle_work");
+extern JmPuzzleWork* jm_puzzle_work asm("jm_puzzle_work");
 void func_0023f900(void*) asm("func_0023f900");
 s32 func_00292630(void) asm("func_00292630");
 u8* func_00294000(u32) asm("func_00294000");
@@ -355,9 +366,9 @@ void Tz__JmPuzzle__FileAlloc(void) {
     func_0023f900(jm_puzzle_work);
     if (func_00292630()) return;
     u8* v = func_00294000(9);
-    void* x = func_00293db8(5, v + ((s8*)jm_puzzle_work)[52] * 16 + 22);
+    void* x = func_00293db8(5, v + jm_puzzle_work->idx_34 * 16 + 22);
     func_0023fa08(jm_puzzle_work, x);
-    *(u32*)(jm_puzzle_work + 52) |= 0x200;
+    jm_puzzle_work->flags_34 |= 0x200;
 }
 }  // namespace n002b27c8
 
@@ -365,18 +376,18 @@ void Tz__JmPuzzle__FileAlloc(void) {
 namespace n002b2840 {
 // 0x002a1ec8: definition moved into src/anon/unit_002a1d38.cpp
 
-extern u8* jm_puzzle_work asm("jm_puzzle_work");
+extern JmPuzzleWork* jm_puzzle_work asm("jm_puzzle_work");
 s32 func_0023f900(void*) asm("func_0023f900");
 void layfile_free_data(void*) asm("layfile_free_data");
 void func_00293d80(s32) asm("func_00293d80");
 /*TARGET 002b2840*/
 void Tz__JmPuzzle__LeaveAll(void) asm("Tz__JmPuzzle__LeaveAll");
 void Tz__JmPuzzle__LeaveAll(void) {
-    if (*(u32*)(jm_puzzle_work + 52) & 0x200) {
+    if (jm_puzzle_work->flags_34 & 0x200) {
         if (func_0023f900(jm_puzzle_work)) layfile_free_data(jm_puzzle_work);
     }
     func_00293d80(5101);
-    *(u32*)(jm_puzzle_work + 52) &= ~0x200;
+    jm_puzzle_work->flags_34 &= ~0x200;
 }
 }  // namespace n002b2840
 

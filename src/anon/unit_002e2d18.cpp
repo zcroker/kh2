@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_002e1908_structs.hpp"
 
 // Ti::MG_EHSidecar (the side-car shooting minigame), second part 0x2e2d18-0x2e2ed0 (after 0x2e2c98).
 // Linked unit. The vtables and task tables (0x362e80-0x362f48) stay retail data; the up vector set by
@@ -61,21 +62,21 @@ void Ti__MG_EHSidecar__PlayPath(s32 a, u32 b) {
     u8 c = b;
     u8* m = ti_mini_game_current;
     if (m) Ti::MiniGame::type();
-    *(s32*)(m + 276) = a;
-    m[280] = c;
+    ((TiEHSidecar*)m)->next_path = a;
+    ((TiEHSidecar*)m)->next_path_arg = c;
 }
 
 extern "C" s32 Ti__MG_EHSidecar__IsPointMoving(void) {
     u8* m = ti_mini_game_current;
     if (m) Ti::MiniGame::type();
-    return *(s32*)(m + 272) != 0;
+    return ((TiEHSidecar*)m)->move_state != 0;
 }
 
 namespace Ti {
 s32 MG_EHSidecar::GetCurrentPoint() {
     u8* m = ti_mini_game_current;
     if (m) MiniGame::type();
-    return *(s32*)(m + 264);
+    return ((TiEHSidecar*)m)->point;
 }
 }
 

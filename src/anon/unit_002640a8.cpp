@@ -149,6 +149,13 @@ void Tz__IShopInfo__SetDataPtr(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00264328 (was src/anon/batch_w42.cpp)
 namespace n00264328 {
 // 00264328: index of `id` in the 128-entry table, or -1
+// Head of the shop info data at get_global_36f1d0: the word at 0xc is the byte offset of the
+// 128-entry u16 item id table.
+struct IShopInfoHead {
+    u8 pad_0x0[0xc];
+    u32 field_c;  // 0xc
+};
+typedef char check_IShopInfoHead_field_c[(offsetof(IShopInfoHead, field_c) == 0xc) ? 1 : -1];
 u8* get_global_36f1d0(void) asm("get_global_36f1d0");
 /*TARGET 00264328*/
 // get_global_36f1d0
@@ -157,7 +164,7 @@ s32 ishopinfo_find_item_index(u32 id) asm("ishopinfo_find_item_index");
 s32 ishopinfo_find_item_index(u32 id)
 {
     u8* h = get_global_36f1d0();  // get_global_36f1d0
-    u16* t = (u16*)(h + *(u32*)(h + 12));
+    u16* t = (u16*)(h + ((IShopInfoHead*)h)->field_c);
     s32 r = -1;
     for (s32 i = 0; i < 128; i++) {
         if (t[i] == id) { r = i; break; }
@@ -372,7 +379,7 @@ void Tz__CmStat__SetupTop(u8 flag)
         case 9:
             break;
         }
-        *(s32*)(o + 408) = func_00192048(id);
+        ((DkSpriteMessage*)o)->text = func_00192048(id);
         if (r >= 0) func_00138c10(base + i * 408 + 0x87d0, r);
     }
     s32 v = mask_bit_rank(func_00257070(23));
@@ -505,7 +512,7 @@ void Tz__CmStat__CtrlTop(void) {
         default:
             Tz__CMenuHelp__FadeOut();  // sync_global_index_if_changed
             Tz__CmStat__FadeOutTopList();
-            func_0028fb68(1, *(u32*)(func_002891b8_48b8(D_0035f01c_48b8, cur) + 408));
+            func_0028fb68(1, ((DkSpriteMessage*)func_002891b8_48b8(D_0035f01c_48b8, cur))->text);
             func_00257050_48b8(23, cmstat_mask_nth_set_bit(func_002891e8_48b8(D_0035f01c_48b8)), 0);
             func_00287c00(24);
             func_00287c90(1);

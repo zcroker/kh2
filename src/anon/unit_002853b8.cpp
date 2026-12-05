@@ -133,11 +133,11 @@ void Tz__Ending__CreateWin(void* p, u8 flag) {
     func_00139d78(D_0035f2d8.p);
     func_0028d980(D_0035f2d8.p, 30013, 0, 0, D_0035f2c8, 4, 5, -1, 0);
     func_00139620(D_0035f2d8.p);
-    *(s32*)(D_0035f2d8.p + 432) = 2;
+    ((DkSpriteMessage*)D_0035f2d8.p)->align_type = 2;
     D_0035f2d8.p[405] = 1;
     ((Sub297*)(D_0035f2d8.p + 24))->Set8();
     u8* q = D_0035f2d8.p;
-    *(s32*)(q + 408) = func_00192048(p);
+    ((DkSpriteMessage*)q)->text = func_00192048(p);
     s32 x = func_0023aa18(D_0035f2d8.p + 24);
     s32 y = func_0023aa38(D_0035f2d8.p + 24);
     s32 n, m;
@@ -259,16 +259,19 @@ extern void (**D_0032b914)() asm("D_0032b914");
 // OR the pending bitset (640 bits) into the destination set, then free it.
 u32* func_002859a0(void) asm("func_002859a0");
 void func_00106420(void*) asm("func_00106420");
-extern union { u32* p; u8 c; } cm_new_flg_bits asm("cm_new_flg_bits");
+// cm_new_flg_bits work: the pending (fresh) bitset follows the 51 seen words (as Save285 below).
+struct CmNewFlgBits { u32 seen[51]; u32 fresh[64]; };
+typedef char check_CmNewFlgBits_fresh[(offsetof(CmNewFlgBits, fresh) == 0xcc) ? 1 : -1];
+extern union { CmNewFlgBits* p; u8 c; } cm_new_flg_bits asm("cm_new_flg_bits");
 /*TARGET 00285910*/
 void cmnewflg_commit_temp_flags(void) asm("cmnewflg_commit_temp_flags");
 void cmnewflg_commit_temp_flags(void) {
     u32* dst = func_002859a0();
     s32 i = 0;
     do {
-        u8* s = (u8*)cm_new_flg_bits.p;
+        CmNewFlgBits* s = cm_new_flg_bits.p;
         u32 off = ((u32)i >> 5) << 2;
-        if (*(u32*)(s + off + 204) & (1 << (i & 31))) *(u32*)((u8*)dst + off) |= 1 << (i & 31);
+        if (*(u32*)((u8*)s->fresh + off) & (1 << (i & 31))) *(u32*)((u8*)dst + off) |= 1 << (i & 31);
         i++;
     } while (i < 640);
     if (cm_new_flg_bits.p) {

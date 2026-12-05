@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 
 // 0x2efd68-0x2f0700: friend/party motion controllers (idle/turn motion choice, move speed from the
 // velocity, reaction and pose helpers). Linked unit. The motion tables (0x3638d8) and the six
@@ -33,12 +34,19 @@ struct W1634MotObj {
     u32 motFlags;            // +352
 };
 
+// Parameter block behind the ys_pref_player pointer (only the word used here).
+struct W1634Pref {
+    u8 pad_0x0[0x3c];
+    f32 field_3c;            // 0x3c (velocity damping factor for FRIEND_FLY_BLOW)
+};
+typedef char check_W1634Pref_field_3c[(offsetof(W1634Pref, field_3c) == 0x3c) ? 1 : -1];
+
 struct M2efe18 { u8 pad0[48]; f32 time; };
 struct O2efe18 { u8 pad0[320]; M2efe18 mot; };
 
 extern "C" {
 extern f32 dk_vsync_func_frame_time;
-extern u8* ys_pref_player;
+extern W1634Pref* ys_pref_player;
 extern s32 D_003638d8[3][6];   // motion id tables: idle, idle2, stop, turn right, turn left
 s32 func_0016a070(W1634MotObj*);   // YS::OBJ::get_part_num
 f32 fabsf(f32);
@@ -265,7 +273,7 @@ extern "C" {
 
 void kn__ACTION_FRIEND_FLY_BLOW__control(void* self, W1634MotObj* obj) {
     W1634Vec* v = &obj->dir;
-    W1634Scale(v, v, *(f32*)(ys_pref_player + 60));
+    W1634Scale(v, v, ys_pref_player->field_3c);
     if (W1634Length(v) < obj->stopSpeed) {
         W1634Zero(v);
         YS__MOTION__start_2(&obj->motion, 0, 0.0f, 0.0f);
@@ -308,8 +316,8 @@ extern "C" void kn__ACTION_CHICKENLITTLE_FPS__party_jump(void* self, u8* obj, u8
     YS__OBJ__prepare_jump(obj, &v);
     obj[1300] = 9;
     YS__MOTION__start_2(obj + 320, w, 0.0f, 0.0f);
-    *(u32*)(obj + 256) = 4;
-    *(u32*)(obj + 260) = 5;
+    ((YsObj*)obj)->field_100_u = 4;
+    ((YsObj*)obj)->field_104_u = 5;
 }
 
 extern "C" void kn__ACTION_CHICKENLITTLE_FPS_JUMP__jump(void* self, void* o, W1634Vec* q) {

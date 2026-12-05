@@ -1,5 +1,6 @@
 // Linked unit 0x00282620-0x00282b00 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "unit_00282c68_structs.hpp"
 #include "../tozawa/gumi_pause.hpp"
 #include "../tozawa/cmenu_config.hpp"
 #include "auto80_199_queue_decls.hpp"
@@ -62,13 +63,13 @@ s32 func_00281420_x9060() asm("func_00281420");
 s32 Tz__ItemInfo__CalcEquipMax(u8* p, s32 a, s32 k) asm("Tz__ItemInfo__CalcEquipMax");
 s32 Tz__ItemInfo__CalcEquipMax(u8* p, s32 a, s32 k) {
     s32 r = 0;
-    u8* t = *(u8**)(func_00281180_x9057(*(s32*)(p + 4100)) + 580);
+    u8* t = *(u8**)(func_00281180_x9057(((TzItemInfo283*)p)->field_1004) + 580);
     switch (k) {
     case 0:
         r = 1;
         break;
     case 1:
-        if (func_00281480(*(s32*)(p + 4100), a)) {
+        if (func_00281480(((TzItemInfo283*)p)->field_1004, a)) {
             s32 m = func_002813b8();
             m &= func_00281420_x9060();
             s32 i;
@@ -112,7 +113,7 @@ void Tz__ItemInfo__MakeMsgTbl(u8* a, s32 b, s32 c) asm("Tz__ItemInfo__MakeMsgTbl
 void Tz__ItemInfo__MakeMsgTbl(u8* a, s32 b, s32 c) {
     item_info_clear_table(a, b, c);
     u8* p = a;
-    s32 t = *(s32*)(p + 4104);
+    s32 t = ((TzItemInfo283*)p)->field_1008;
     u8* r4 = p;
     register s32 r5 asm("$5") = b;
     register s32 r6 asm("$6") = c;

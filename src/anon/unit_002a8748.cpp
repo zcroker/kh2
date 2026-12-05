@@ -123,11 +123,11 @@ void Tz__JmQuest__Init(void)
     u8* p = arr;
     s32 i = 9;
     do {
-        *(u32*)(p + 12) = 0;
+        ((DkSprite*)p)->flags = 0;
         *(u8**)p = dk_sprite_vtable;
         func_00239700(p + 24);
         *(u8**)p = dk_sprite_message_vtable;
-        *(u32*)(p + 408) = 0;
+        ((DkSpriteMessage*)p)->text = 0;
         p += 436;
     } while (--i != -1);
     D_0035f60c = arr;
@@ -161,7 +161,7 @@ L_loop:
 
     {
         u32 t6 = *(u32*)s0;
-        u32 t7 = *(u32*)(t6 + 12);
+        u32 t7 = ((u32*)t6)[3];  // vtable slot 3 (destructor)
         ((void (*)(u32))t7)(s0);
     }
     goto L_loop;

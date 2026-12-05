@@ -6,6 +6,8 @@
 #include "tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
+#include "unit_002588e8_structs.hpp"
+#include "unit_002c9998_structs.hpp"
 #include <stdarg.h>
 #include "../tozawa/cmenu_top.hpp"
 #include "auto80_199_queue_decls.hpp"
@@ -155,7 +157,7 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
     Tz__Layout__SetImageCache(lay);
     Tz__Layout__setNextNum(lay, func_002c3240_4e98(p, 2));
     ((WmLanding*)p)->field_3548 = func_0023c4b8_4e98(func_0023f1b0_4e98(lay), 1);
-    ((WmLanding*)p)->field_354c = func_00236ca8_4e98(*(u32*)(func_0023f1b0_4e98(lay) + 40), 1);
+    ((WmLanding*)p)->field_354c = func_00236ca8_4e98(((YiLayout259*)func_0023f1b0_4e98(lay))->field_28, 1);
     if (func_002c5120(p)) {
         func_002cb0e8_4e98(arg, D_01e2bd30, 0.0f);
         dk__WM_LANDING__createSelect(p);
@@ -239,9 +241,9 @@ void func_002c5190(u32 a0) {
     func_0014f2d8();
 
     u32 t6 = dk_obj2d_heap;
-    u32 obj = *(u32*)(t6 + 20);
+    u32 obj = (u32)((DkObj2dHeap*)t6)->al;
     u32 vt = *(u32*)obj;
-    u32 s0 = ((u32 (*)(u32, u32, u32))*(u32*)(vt + 0))(obj, 14096, 0);
+    u32 s0 = ((u32 (*)(u32, u32, u32))*(u32*)vt)(obj, 14096, 0);
     dk__WM_LANDING__WM_LANDING(s0);
     u32 v0 = worldmap__Manager__get2ldFile();
     dk__WM_LANDING__create(s0, v0, a0);

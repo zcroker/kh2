@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "../anon/unit_001abb28_structs.hpp"
 
 // menu::TutorialWidget and menu::Mode (0x2ee588-0x2ee8a8). The vtables are at 0x363820
 // (TutorialWidget) and 0x363840 (Mode); the constructors store vtable + 8.
@@ -24,6 +25,14 @@ struct TutorialPos { s32 x, y; };
 struct TutorialArg { s16 a, b; };
 struct TASK;
 
+// Game mode object returned by GAME_MODE__getCurrent (same layout as D_0032b968 /
+// gumi_battle_mode): only the word at 0x1c is known (set to 2 / 1 here).
+struct GameModeObj {
+    u8 pad_0x0[0x1c];
+    s32 field_1c;  // 0x1c
+};
+typedef char check_GameModeObj_field_1c[(offsetof(GameModeObj, field_1c) == 0x1c) ? 1 : -1];
+
 namespace menu {
 
 struct TutorialWidget {
@@ -44,7 +53,7 @@ TutorialWidget::TutorialWidget(s32 a) {
     YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(widget, a);
 }
 
-static inline bool is_phase(u8* w, s32 p) { return *(s32*)(w + 112) == p; }
+static inline bool is_phase(u8* w, s32 p) { return ((YsWindow*)w)->state == p; }
 
 s32 TutorialWidget::update() {
     u8* w = widget;
@@ -116,12 +125,12 @@ void Mode::initialize(TASK* t) {
     func_0014c9d8(1, t);
     func_0014df88();
     func_0014e0d8();
-    if (task) *(s32*)(task + 28) = 2;
+    if (task) ((GameModeObj*)task)->field_1c = 2;
 }
 
 void Mode::finalize() {
     zero_global_byte();
-    if (task) *(s32*)(task + 28) = 1;
+    if (task) ((GameModeObj*)task)->field_1c = 1;
 }
 
 }  // namespace menu

@@ -13,9 +13,11 @@
 
 // The object at YsFriendObj.field_c (only its flag word is read).
 struct YsFriendSub {
-    u8 pad_0x0[8];
+    u32 field_0;  // 0x00
+    s32 field_4;  // 0x04 (returned by the script trap func_002e8f38)
     u32 flags_8;  // 0x08 bit 2 tested by the stun idle check
 };
+YS_FRIEND_CHECK(YsFriendSub, field_4, 0x4);
 YS_FRIEND_CHECK(YsFriendSub, flags_8, 0x8);
 
 // The record at YsFriendObj.field_12c.

@@ -637,7 +637,7 @@ extern u32 D_0032ba48__b15 asm("gumi_battle_mode");
 // 0x103a40: MENU::finalize().
 void func_00103a40(void) asm("_ZN4MENU8finalizeEv");
 void func_00103a40(void) {
-    u8* s0;
+    St32* s0;
 
     if (func_00105300() == 0) {
         if (MENU__IsMapJump() == 0) {  // get_hook_ptr
@@ -660,17 +660,17 @@ void func_00103a40(void) {
         pad_lock_all();
     }
 
-    s0 = (u8*)&D_0032b968;
-    if (*(u32*)(s0 + 28) == 0) {
-        s0 = (u8*)&gumi_battle_mode;
-        if (*(u32*)(s0 + 28) == 0) {
+    s0 = (St32*)&D_0032b968;
+    if (s0->f28 == 0) {
+        s0 = (St32*)&gumi_battle_mode;
+        if (s0->f28 == 0) {
             return;
         }
     }
 
     func_0023d368();
     pad_lock_all();
-    *(u32*)(s0 + 28) = 1;
+    s0->f28 = 1;
 }
 #undef func_00105300
 #undef MENU__IsMapJump

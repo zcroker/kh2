@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "../yasui/libys/areadata.h"
 
 // Game file 0x2f17e0-0x2f1a68: the "70landing.bar" archive (loaded by name, entries looked up by
 // kind) and small helpers that start, check and stop ryj effects held in a handle slot.
@@ -29,7 +30,7 @@ u32 YS__LANDING__ReadRequest(void) {
 void YS__LANDING__Init(void) {
     u32 v = func_001708f8(D_00363c20, -1);
     D_01e2c0d0 = v;
-    ys_landing_list = *(u32*)(bar_find_nth(v, 2, 0) + 8);
+    ys_landing_list = ((BarEntry*)bar_find_nth(v, 2, 0))->data;
 }
 
 void func_002f1850(void) {
@@ -44,13 +45,13 @@ u32 YS__LANDING__GetList(void) {
 }
 
 u32 YS__LANDING__GetSqd(void) {
-    return *(u32*)(bar_find_nth(D_01e2c0d0, 25, 0) + 8);
+    return ((BarEntry*)bar_find_nth(D_01e2c0d0, 25, 0))->data;
 }
 
 u32 func_002f18c8(u8* a0) {
     u8* e = bar_find_nth(D_01e2c0d0, 24, a0[3]);
     u32 r = 0;
-    if (e) r = *(u32*)(e + 8);
+    if (e) r = ((BarEntry*)e)->data;
     return r;
 }
 

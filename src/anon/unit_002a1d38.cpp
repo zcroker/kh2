@@ -67,10 +67,10 @@ void Tz__JmDiagram__UpdateGra(void) {
             bool on = 1; *(bool*)(q + 400) = on;
             dk__Sprite__create(o, k, m, q, D_00374b60[idx].a, 0);
             q += 0x1a0;
-            *(s32*)(p + 0x4520) = D_00374b60[idx].c;
+            ((DkSprite*)(p + 0x4398))->sq_num = D_00374b60[idx].c;
             func_00139620(o);
-            *(s8*)(p + 0x452d) = 1;
-            *(s32*)(p + 0x4468) |= 8;
+            ((DkSprite*)(p + 0x4398))->field_195 = 1;
+            ((DkSprite*)(p + 0x4398))->seq.flags.w |= 8;
             func_0028dcc0(o, p + 0x1098);
             u32 hi; asm("lui %0,%%hi(jm_diagram_work)" : "=r"(hi) : "r"(p)); t = *(T2a1d38**)(hi - 2604); p += 0x198;
         } while (i < t->n);

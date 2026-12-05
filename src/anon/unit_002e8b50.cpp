@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "../yasui/libys/friend_obj.h"
 
 // Ts traps (0x2e8b50-0x2e9248): script traps for attacks, flares, friends and Trinity shots, with
 // one static work vector (0x1e2bf90) that some traps return a pointer to. The 128-bit lq/sq
@@ -24,6 +25,23 @@ struct OBJ {
     u32 f0;
     void* f4;
 };
+
+// Objects passed by pointer to the trap func_002e8c80 / func_002e8c90 (type not known).
+struct TsTrapTarget {
+    u8 pad_0x0[0x30];
+    void* field_30;  // 0x30 (set to a script object's f4)
+    u8 pad_0x34[0x8];
+    s32 field_3c;    // 0x3c
+};
+typedef char check_TsTrapTarget_field_30[(offsetof(TsTrapTarget, field_30) == 0x30) ? 1 : -1];
+typedef char check_TsTrapTarget_field_3c[(offsetof(TsTrapTarget, field_3c) == 0x3c) ? 1 : -1];
+
+// Object passed by pointer to the trap func_002e9148 (type not known).
+struct TsTrapTarget14 {
+    u8 pad_0x0[0x14];
+    f32 field_14;    // 0x14
+};
+typedef char check_TsTrapTarget14_field_14[(offsetof(TsTrapTarget14, field_14) == 0x14) ? 1 : -1];
 
 struct HIT {
     u32 f0;
@@ -127,11 +145,11 @@ extern "C" void Ts__trap_flare_set_radius(BD_VALUE* bd) {
 }
 
 extern "C" void func_002e8c80(BD_VALUE* bd) {
-    *(s32*)((u8*)bd[0].p + 60) = bd[1].i;
+    ((TsTrapTarget*)bd[0].p)->field_3c = bd[1].i;
 }
 
 extern "C" void func_002e8c90(BD_VALUE* bd) {
-    *(void**)((u8*)bd[0].p + 48) = ((OBJ*)bd[1].p)->f4;
+    ((TsTrapTarget*)bd[0].p)->field_30 = ((OBJ*)bd[1].p)->f4;
 }
 
 extern "C" void Ts__trap_flare_get_pos(BD_VALUE* bd) {
@@ -191,9 +209,9 @@ extern "C" void func_002e8f08(BD_VALUE* bd) {
 }
 
 extern "C" void func_002e8f38(BD_VALUE* bd) {
-    u8* p = *(u8**)((u8*)((OBJ*)bd[0].p)->f4 + 12);
+    YsFriendSub* p = ((YsObj*)((OBJ*)bd[0].p)->f4)->ctl_friend;
     s32 r = -1;
-    if (p) r = *(s32*)(p + 4);
+    if (p) r = p->field_4;
     bd[0].i = r;
 }
 
@@ -269,7 +287,7 @@ void trap_friend_call(BD_VALUE* bd) {
 }  // namespace Ts
 
 extern "C" void func_002e9148(BD_VALUE* bd) {
-    *(f32*)((u8*)bd[0].p + 20) = bd[1].f;
+    ((TsTrapTarget14*)bd[0].p)->field_14 = bd[1].f;
 }
 
 namespace Ts {
