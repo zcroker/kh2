@@ -16,6 +16,7 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "../yasui/libys/obj.hpp"
+#include "../yasui/libys/party_obj.h"
 #include "../tozawa/menu_sound.hpp"
 
 // ---- 00193be8 from src/anon/batch_w100.cpp
@@ -97,10 +98,10 @@ void YS__OBJ__make_matrix_lk(u8* p, u32 a1)
     VecD out[2];
     VA14 dir;
     b.d = 0;
-    u32* q = (u32*)(p + 1636);
+    u32* q = YS_PARTY(p)->field_664;
     for (s32 i = 0; i < 2; i++) {
         YS__COLLISION__set(&b, p, *q++);
-        YS__BG__GetGroundPos(&b.pos, &out[i], ((s32)(*(s64*)(p + 1536) << 29 >> 32)) & 0xf, 0.0f, b.c);
+        YS__BG__GetGroundPos(&b.pos, &out[i], ((s32)(*(s64*)&YS_PARTY(p)->flags_600 << 29 >> 32)) & 0xf, 0.0f, b.c);
     }
     dir = out[0] - out[1];
     asm volatile("lqc2 $vf1, 0(%0)\n\tvmul.xyz $vf2, $vf1, $vf1\n\tvaddy.x $vf2, $vf2, $vf2y\n\tvaddz.x $vf2, $vf2, $vf2z\n\t"
@@ -159,10 +160,10 @@ void YS__OBJ__make_draw_matrix(u8* o)
     pm->r[3].f[0] = -v.f[0];
     pm->r[3].f[1] = -v.f[1];
     pm->r[3].f[2] = -v.f[2];
-    *(QMat*)(o + 1712) = Mul(*(QMat*)(o + 64), *func_0011b720(pm, -v.f[3]));
-    *(QWord*)(o + 1840) = *(QWord*)(o + 112);
-    if (*(u32*)(o + 1416) & 0x8000000)
-        ((VF2)((*(void***)o)[32]))(o, (QMat*)(o + 1712));
+    *(QMat*)YS_PARTY(o)->mtx_6b0 = Mul(*(QMat*)YS_PARTY(o)->mtx_40, *func_0011b720(pm, -v.f[3]));
+    *(QWord*)YS_PARTY(o)->field_730 = *(QWord*)&YS_PARTY(o)->mtx_40[12];
+    if (YS_PARTY(o)->flags_588 & 0x8000000)
+        ((VF2)((*(void***)o)[32]))(o, (QMat*)YS_PARTY(o)->mtx_6b0);
 }
 }  // namespace n00193e88
 
@@ -175,7 +176,7 @@ u32 YS__OBJ__exec_fades(u32 a0) {
     YS__FADE__exec(s0 + 2240);                             
     obj_set_effect_colors(s0);
     if (YS__FADE__exec(s0 + 2248) != 0) {                             
-        YS__OBJ__exec_fade(s0, *(f32*)(s0 + 2248));
+        YS__OBJ__exec_fade(s0, YS_PARTY(s0)->fade_8c8[0]);
     }
     YS__FADE__exec(s0 + 2256);                             
     return YS__FADE__exec(s0 + 2100);                             
@@ -187,7 +188,7 @@ namespace n00194070 {
 u32 kn__ModelObj__setDefaultTexanm(u32, u32, u32, u32) asm("_Z30kn__ModelObj__setDefaultTexanmjjjj");
 u32 func_00194070(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00194070jjjj");
 u32 func_00194070(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return kn__ModelObj__setDefaultTexanm(((u32)(*(u32*)((u32)(a0) + 1648u))), a1, a2, a3);
+    return kn__ModelObj__setDefaultTexanm(((u32)YS_PARTY(a0)->field_670), a1, a2, a3);
 }
 }  // namespace n00194070
 
@@ -196,7 +197,7 @@ namespace n00194088 {
 u32 kn__ModelObj__resetDefaultTexanm(u32, u32, u32, u32) asm("_Z32kn__ModelObj__resetDefaultTexanmjjjj");
 u32 func_00194088(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00194088jjjj");
 u32 func_00194088(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return kn__ModelObj__resetDefaultTexanm(((u32)(*(u32*)((u32)(a0) + 1648u))), a1, a2, a3);
+    return kn__ModelObj__resetDefaultTexanm(((u32)YS_PARTY(a0)->field_670), a1, a2, a3);
 }
 }  // namespace n00194088
 
@@ -205,7 +206,7 @@ namespace n001940a0 {
 u32 kn__ModelObj__setTexanm(u32, u32, u32, u32) asm("_Z23kn__ModelObj__setTexanmjjjj");
 u32 YS__OBJ__texanm_set(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YS__OBJ__texanm_setjjjj");
 u32 YS__OBJ__texanm_set(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return kn__ModelObj__setTexanm(((u32)(*(u32*)((u32)(a0) + 1648u))), a1, a2, a3);
+    return kn__ModelObj__setTexanm(((u32)YS_PARTY(a0)->field_670), a1, a2, a3);
 }
 }  // namespace n001940a0
 
@@ -217,7 +218,7 @@ void YS__OBJ__set_fog(u8* p, u32 a, u32 b, u32 c, f32 x, f32 y) {
     p[1664] = a;
     p[1665] = b;
     p[1666] = c;
-    YS__FADE__start((u32)(p + 2240), *(f32*)(p + 2240), x, y);
+    YS__FADE__start((u32)(p + 2240), YS_PARTY(p)->fade_8c0[0], x, y);
 }
 }  // namespace n001940b8
 
@@ -226,7 +227,7 @@ namespace n001940f0 {
 u32 kn__ModelObj__showPart(u32, u32, u32, u32) asm("_Z22kn__ModelObj__showPartjjjj");
 u32 func_001940f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001940f0jjjj");
 u32 func_001940f0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return kn__ModelObj__showPart(((u32)(*(u32*)((u32)(a0) + 1648u))), a1, a2, a3);
+    return kn__ModelObj__showPart(((u32)YS_PARTY(a0)->field_670), a1, a2, a3);
 }
 }  // namespace n001940f0
 
@@ -235,7 +236,7 @@ namespace n00194108 {
 u32 kn__ModelObj__hidePart(u32, u32, u32, u32) asm("_Z22kn__ModelObj__hidePartjjjj");
 u32 func_00194108(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00194108jjjj");
 u32 func_00194108(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return kn__ModelObj__hidePart(((u32)(*(u32*)((u32)(a0) + 1648u))), a1, a2, a3);
+    return kn__ModelObj__hidePart(((u32)YS_PARTY(a0)->field_670), a1, a2, a3);
 }
 }  // namespace n00194108
 
@@ -246,7 +247,7 @@ void YS__OBJ__exec_fade(u8* o, f32 v) asm("YS__OBJ__exec_fade");
 void YS__OBJ__exec_fade(u8* o, f32 v) {
     f32 c = v < 0.0f ? 0.0f : (1.0f < v ? 1.0f : v);
     o[1696] = (s32)(c * 255.0f);
-    u16 type = *(u16*)(*(u8**)(o + 8) + 76);
+    u16 type = *(u16*)(YS_PARTY(o)->field_8 + 76);
     if (type != 5000) {
         if (type == 5002) {
             YS__OBJ__set_tex_fade(o, 0, 1.0f - c);
@@ -285,7 +286,7 @@ void ryj__EFFECT__set_color(u32, u8*) asm("ryj__EFFECT__set_color");
 void obj_set_effect_colors(u8* p) asm("obj_set_effect_colors");
 void obj_set_effect_colors(u8* p) {
     for (s32 i = 0; i < 16; i++) {
-        u32 x = *(u32*)(p + 1976 + i * 4);
+        u32 x = YS_PARTY(p)->effect_7b8[i];
         if (x) ryj__EFFECT__set_color(x, p + 1880);
     }
 }
@@ -302,7 +303,7 @@ void YS__OBJ__exec_pirate(u8* self)
     self[2269] = v < 0 ? 0 : (v < 129 ? v : 128);
     u8* a = YS__PARTS_COLOR__get_work(self + 2272, 0xffc00);
     u8* b = YS__PARTS_COLOR__get_work(self + 2272, 0x3ff00000);
-    *(u32*)(self + 1656) |= 0x10;
+    YS_PARTY(self)->flags_678 |= 0x10;
     u8 x = self[2269];
     if (x < 64) { a[7] = 0x80; b[7] = self[2269] * 2; }
     else { a[7] = -(x * 2); b[7] = 0x80; }
@@ -378,11 +379,12 @@ void func_00194610(u32 a0, f32 a1) {
 // ---- 00194648 from src/yasui/libys/obj.cpp
 namespace YS {
 void OBJ::attach_camera(kn::FMatrix* camera) {
-    u32 v0 = *(u32*)((u32)this + 268);
-    u32 v1 = *(u32*)((u32)this + 1896);
-    *(u32*)((u32)this + 1936) = (u32)camera;
-    *(u32*)((u32)this + 268) = v0 | 0x40u;
-    *(u32*)((u32)this + 1896) = v1 | 0x1000u;
+    YsPartyObj* o = YS_PARTY(this);
+    u32 v0 = o->flags_10c;
+    u32 v1 = o->flags_768;
+    o->camera_790 = (u32)camera;
+    o->flags_10c = v0 | 0x40u;
+    o->flags_768 = v1 | 0x1000u;
 }
 }  // namespace YS
 
@@ -390,13 +392,14 @@ void OBJ::attach_camera(kn::FMatrix* camera) {
 namespace n00194668 {
 void YS__OBJ__detach_camera(u32 a0) asm("_Z22YS__OBJ__detach_cameraj");
 void YS__OBJ__detach_camera(u32 a0) {
-    u32 v0 = *(u32 *)(a0 + 268);
-    u32 v1 = *(u32 *)(a0 + 1896);
+    YsPartyObj* o = YS_PARTY(a0);
+    u32 v0 = o->flags_10c;
+    u32 v1 = o->flags_768;
     v0 &= 0xffffffbf;
-    *(u32 *)(a0 + 1936) = 0;
+    o->camera_790 = 0;
     v1 &= 0xffffefff;
-    *(u32 *)(a0 + 268) = v0;
-    *(u32 *)(a0 + 1896) = v1;
+    o->flags_10c = v0;
+    o->flags_768 = v1;
 }
 }  // namespace n00194668
 
@@ -405,7 +408,7 @@ namespace n00194690 {
 f32 func_00194690(u32 a0) asm("_Z13func_00194690j");
 f32 func_00194690(u32 a0) {
     u32 s0 = a0;
-    f32 s4 = *(f32*)(a0 + 2092) * *(f32*)(a0 + 2100);
+    f32 s4 = YS_PARTY(a0)->fade_82c[0] * *(f32*)YS_PARTY(a0)->fade_834;
     if (func_001c0cd8(a0) != 0) {
         if ((*(u16*)(s0 + 1398) & 4) == 0) {
             s4 = s4 * func_00194690(*(u32*)(s0 + 1392));
@@ -419,7 +422,7 @@ f32 func_00194690(u32 a0) {
 namespace n001946f0 {
 u32 YS_OBJ_get_draw_color(u32) asm("_ZN2YS3OBJ14get_draw_colorEv");
 u32 YS_OBJ_get_draw_color(u32 a0) {
-    u32 flag = *(u32 *)(a0 + 1416);
+    u32 flag = YS_PARTY(a0)->flags_588;
     u32 alt = a0 + 1880;
     flag &= 0x20000000;
     a0 += 2236;

@@ -1,4 +1,6 @@
 #include "../../common/types.h"
+#include "lookat.h"
+#include "party_obj.h"
 
 // YS::LOOKAT (0x1b0448-0x1b13d8): head/eye look-at control (aim with yaw/pitch limits, facing
 // cone test). Assembled from the matched per-function sources; each source's declarations stay
@@ -39,7 +41,7 @@ bool YS__LOOKAT__is_exec(Ref0498* p) asm("YS__LOOKAT__is_exec");
 bool YS__LOOKAT__is_exec(Ref0498* p) {  // obj_check_ready_flags
     u8* o = p->o;
     if (!o) return false;
-    return (u8)(!p->f & 1) || (*(u32*)(o + 352) & 0x4000000) != 0;
+    return (u8)(!p->f & 1) || (YS_PARTY(o)->flags_160 & 0x4000000) != 0;
 }
 }
 
@@ -62,33 +64,33 @@ void func_001b04d8(u32 a0) {
     if (YS__LOOKAT__is_exec(s0) == 0) {  // obj_check_ready_flags
         const f32 z = 0.0f;
         u32 t7 = 1;
-        if (*(f32*)(s0 + 20) == z) {
+        if (((YsLookAt*)s0)->fade_10[1] == z) {
             t7 = 0;
         }
         u32 t6 = t7 & 0xff;
         if (t6 != 0) {
-            *(f32*)(s0 + 16) = z;
+            ((YsLookAt*)s0)->fade_10[0] = z;
         }
         return;
     }
 
     YS__FADE__exec(s0 + 16);  // float_accumulate_clamped
 
-    if (*(f32*)(s0 + 16) == 0.0f) {
-        *(u32*)(s0 + 4) = 0;
+    if (((YsLookAt*)s0)->fade_10[0] == 0.0f) {
+        ((YsLookAt*)s0)->mode = 0;
     }
 
-    if (*(u32*)(s0 + 4) != 2) {
+    if ((u32)((YsLookAt*)s0)->mode != 2) {
         return;
     }
 
-    u32 v0 = YS__OBJ__is_exist(*(u32*)(s0 + 48));
+    u32 v0 = YS__OBJ__is_exist(((YsLookAt*)s0)->target_30);
     if (v0 != 0) {
         u8 tmp[16];
-        ys_obj_get_aim_pos(tmp, *(u32*)(s0 + 48));
+        ys_obj_get_aim_pos(tmp, ((YsLookAt*)s0)->target_30);
         YS__LOOKAT__set_pos_limit_can_look(s0, tmp);
     } else {
-        *(u32*)(s0 + 4) = 0;
+        ((YsLookAt*)s0)->mode = 0;
     }
 }
 }
@@ -160,7 +162,7 @@ void YS__FADE__start(u32, f32, f32, f32) asm("YS__FADE__start");
 namespace src4 {
 void func_001b0700(u8* a0, f32 a1) asm("func_001b0700");
 void func_001b0700(u8* a0, f32 a1) {
-    YS__FADE__start((u32)(a0 + 16), *(f32*)(a0 + 16), 0.0f, a1);
+    YS__FADE__start((u32)(a0 + 16), ((YsLookAt*)a0)->fade_10[0], 0.0f, a1);
 }
 }
 
@@ -177,12 +179,12 @@ void YS__FADE__start(void*, f32, f32, f32) asm("YS__FADE__start");
 namespace src5 {
 void YS__LOOKAT__start(u8* o, Q16* q, u32 c, f32 f) asm("YS__LOOKAT__start");
 void YS__LOOKAT__start(u8* o, Q16* q, u32 c, f32 f) {
-    if (*(s32*)(o + 12) >= 0) {
-        *(u32*)(o + 4) = 1;
+    if (((YsLookAt*)o)->field_c >= 0) {
+        ((YsLookAt*)o)->mode = 1;
         Q16* d = (Q16*)(o + 32);
         if (d != q) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(q) : "$8", "memory");
         YS__FADE__start(o + 16, 0.0f, 1.0f, f);
-        *(u32*)(o + 8) = c;
+        ((YsLookAt*)o)->field_8 = c;
     }
 }
 }
@@ -223,7 +225,7 @@ void YS__LOOKAT__start_2(OBv* o, s32 a, s32 b, f32 t) asm("YS__LOOKAT__start_2")
 void YS__LOOKAT__start_2(OBv* o, s32 a, s32 b, f32 t) {
     VB* v;
     Q16 tmp;
-    if (*(s32*)((u8*)o + 12) < 0) return;
+    if (o->f12 < 0) return;
     v = (VB*)YS__OBJ__search_collision(o->f0, 20, -1);
     if (v == 0) return;
     {
@@ -251,11 +253,11 @@ void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 namespace src7 {
 void YS__LOOKAT__start_dir(u8* a0, f32 f, u32 a1, u32 a2) asm("YS__LOOKAT__start_dir");
 void YS__LOOKAT__start_dir(u8* a0, f32 f, u32 a1, u32 a2) {
-    if (*(s32*)(a0 + 12) >= 0) {
-        *(u32*)(a0 + 4) = 3;
+    if (((YsLookAt*)a0)->field_c >= 0) {
+        ((YsLookAt*)a0)->mode = 3;
         lookat_set_dir(a0, a1);
         YS__FADE__start(a0 + 16, 0.0f, 1.0f, f);
-        *(u32*)(a0 + 8) = a2;
+        ((YsLookAt*)a0)->field_8 = a2;
     }
 }
 }
@@ -581,7 +583,7 @@ void YS__LOOKAT__Replace(s32 from, s32 to) asm("YS__LOOKAT__Replace");
 void YS__LOOKAT__Replace(s32 from, s32 to) {
     u8* o = 0;
     while ((o = YS__OBJ__Each(o))) {
-        if (*(s32*)(o + 1188) == 2 && *(s32*)(o + 1232) == from) *(s32*)(o + 1232) = to;
+        if (((YsLookAt*)YS_PARTY(o)->field_4a0)->mode == 2 && (s32)((YsLookAt*)YS_PARTY(o)->field_4a0)->target_30 == from) ((YsLookAt*)YS_PARTY(o)->field_4a0)->target_30 = to;
     }
 }
 }

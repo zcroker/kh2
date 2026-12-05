@@ -20,7 +20,7 @@ struct TASK_CO {
 // One task (72 bytes).
 struct TASK {
     u32 fn;          // 0x00: task function
-    u8 pad_0x4[0x20];
+    u32 user[8];     // 0x04: words the creator fills in (thread arguments)
     u32 manager;     // 0x24: owning TASK_MANAGER
     u32 flags;       // 0x28: matched by (mask, value) in the kill/exec walks
     u32 priority;    // 0x2c: list sort key
@@ -53,6 +53,7 @@ TASK_CHECK(TASK_CO, started, 0xf0);
 TASK_CHECK(TASK_CO, wait, 0xf4);
 TASK_CHECK(TASK_CO, timer, 0xf8);
 TASK_CHECK(TASK_CO, size, 0xfc);
+TASK_CHECK(TASK, user, 0x04);
 TASK_CHECK(TASK, manager, 0x24);
 TASK_CHECK(TASK, flags, 0x28);
 TASK_CHECK(TASK, priority, 0x2c);

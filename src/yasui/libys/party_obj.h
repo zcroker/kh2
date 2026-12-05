@@ -77,8 +77,11 @@ struct YsPartyObj {
     f32 field_10[4];            // 0x010 vector (w: speed, set by YS::ACTION_LKDASH)
     f32 field_20[4];            // 0x020
     u8 pad_0x30[0x10];
-    f32 field_40[4];            // 0x040 (passed by address to kn__ModelObj__calcWithMatrix)
-    u8 pad_0x50[0xa0];
+    union {
+        f32 field_40[4];        // 0x040 (passed by address to kn__ModelObj__calcWithMatrix)
+        f32 mtx_40[16];         // 0x040 4x4 matrix (YS__OBJ__make_draw_matrix; row 3 copied too)
+    };
+    u8 pad_0x80[0x70];
     f32 field_f0;               // 0x0f0 timer (YS::ACTION_LKDASH counts it down)
     u8 pad_0xf4[4];
     f32 field_f8;               // 0x0f8
@@ -114,15 +117,32 @@ struct YsPartyObj {
     u32 flags_588;              // 0x588
     u8 pad_0x58c[0x74];
     u32 flags_600;              // 0x600
-    u8 pad_0x604[0x6c];
+    u8 pad_0x604[0x60];
+    u32 field_664[2];           // 0x664 two collision words (YS__COLLISION__set)
+    u8 pad_0x66c[4];
     u32 field_670;              // 0x670
-    u8 pad_0x674[0x184];
+    u8 pad_0x674[4];
+    u32 flags_678;              // 0x678
+    u8 pad_0x67c[0x6b0 - 0x67c];
+    f32 mtx_6b0[16];            // 0x6b0 draw matrix (YS__OBJ__make_draw_matrix)
+    u8 pad_0x6f0[0x40];
+    f32 field_730[4];           // 0x730 copy of row 3 of mtx_40
+    u8 pad_0x740[0x28];
+    u32 flags_768;              // 0x768 bit 0x1000 set while a camera is attached
+    u8 pad_0x76c[0x24];
+    u32 camera_790;             // 0x790 kn::FMatrix* (YS::OBJ::attach_camera)
+    u8 pad_0x794[0x24];
+    u32 effect_7b8[16];         // 0x7b8 effect handles (ryj__EFFECT__set_color)
     u32 flags_7f8;              // 0x7f8
-    u8 pad_0x7fc[0x834 - 0x7fc];
+    u8 pad_0x7fc[0x82c - 0x7fc];
+    f32 fade_82c[2];            // 0x82c YS::FADE (word 0 is the value)
     u8 fade_834[4];             // 0x834 YS::FADE sub-object (YS__FADE__start; size unknown)
     u8 pad_0x838[0x860 - 0x838];
     f32 field_860[4];           // 0x860 vector (jump direction source in YS::ACTION_LKDASH)
-    u8 pad_0x870[0x9b8 - 0x870];
+    u8 pad_0x870[0x8c0 - 0x870];
+    f32 fade_8c0[2];            // 0x8c0 YS::FADE fog (word 0 is the value)
+    f32 fade_8c8[2];            // 0x8c8 YS::FADE (word 0 passed to YS__OBJ__exec_fade)
+    u8 pad_0x8d0[0x9b8 - 0x8d0];
     u8* voice;                  // 0x9b8 points at voice_b08 or another voice handle
     u8 pad_0x9bc[0x38];
     union {
@@ -147,6 +167,17 @@ struct YsPartyObj {
     u32 field_b40;              // 0xb40
 };
 YS_CHECK_OFFSET(YsPartyObj, field_8, 0x8);
+YS_CHECK_OFFSET(YsPartyObj, mtx_40, 0x40);
+YS_CHECK_OFFSET(YsPartyObj, field_664, 0x664);
+YS_CHECK_OFFSET(YsPartyObj, flags_678, 0x678);
+YS_CHECK_OFFSET(YsPartyObj, mtx_6b0, 0x6b0);
+YS_CHECK_OFFSET(YsPartyObj, field_730, 0x730);
+YS_CHECK_OFFSET(YsPartyObj, flags_768, 0x768);
+YS_CHECK_OFFSET(YsPartyObj, camera_790, 0x790);
+YS_CHECK_OFFSET(YsPartyObj, effect_7b8, 0x7b8);
+YS_CHECK_OFFSET(YsPartyObj, fade_82c, 0x82c);
+YS_CHECK_OFFSET(YsPartyObj, fade_8c0, 0x8c0);
+YS_CHECK_OFFSET(YsPartyObj, fade_8c8, 0x8c8);
 YS_CHECK_OFFSET(YsPartyObj, field_20, 0x20);
 YS_CHECK_OFFSET(YsPartyObj, field_f8, 0xf8);
 YS_CHECK_OFFSET(YsPartyObj, field_104, 0x104);

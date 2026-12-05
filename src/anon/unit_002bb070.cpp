@@ -12,6 +12,7 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_002bb8b0_structs.hpp"
 
 // 002bb070 (from src/anon/batch_w8.cpp)
 namespace n002bb070 {
@@ -52,8 +53,8 @@ void se3d_set_distance_scale(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
 namespace n002bb0e0 {
 void se3d_node_check_handle(u32 a0) asm("se3d_node_check_handle");
 void se3d_node_check_handle(u32 a0) {
-    if (*(u32*)(a0 + 24) == 0xffffffffu) {
-        *(u8*)(a0 + 48) = 3;
+    if (((Se3dNode*)a0)->bank == 0xffffffffu) {
+        ((Se3dNode*)a0)->state = 3;
     }
 }
 } // n002bb0e0
@@ -87,7 +88,7 @@ u32 se_bank_lookup_loaded_default(...) asm("se_bank_lookup_loaded_default");
 void se_number_split(s32 a0, s32* a1, s32* a2) asm("se_number_split");
 void obj_init_with_temp_blocks(u32 a0, u32 a1) asm("obj_init_with_temp_blocks");
 void obj_init_with_temp_blocks(u32 a0, u32 a1) {
-    *(u16*)(a0 + 42) = 0;
+    ((Se3dNode*)a0)->field_2a = 0;
 
     u32 s0 = a0;
     u32 out0;
@@ -97,8 +98,8 @@ void obj_init_with_temp_blocks(u32 a0, u32 a1) {
     u32 v0 = se_bank_lookup_loaded_default(out0);
     u32 t7 = out1;
 
-    *(u32*)(s0 + 16) = t7;
-    *(u32*)(s0 + 24) = v0;
+    ((Se3dNode*)s0)->field_10 = t7;
+    *&((Se3dNode*)s0)->bank = v0;
 }
 } // n002bb180
 
@@ -164,7 +165,7 @@ u32 se3d_node_init_bg_loop_se(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 
     next_global_id(s16, a3, 2);
     obj_init_with_temp_blocks(s16, s17);
-    *(u32*)(s16 + 24) = s18;
+    ((Se3dNode*)s16)->bank = s18;
     return se3d_node_check_handle(s16);
 }
 } // n002bb2b8
@@ -185,8 +186,8 @@ u32 SE3D__playPolygonSe(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, 
 
     next_global_id(s16, 0, 4);
     obj_init_with_temp_blocks(s16, s17);
-    *(u32*)(s16 + 24) = s18;
-    *(u16*)(s16 + 46) = (u16)s19;
+    ((Se3dNode*)s16)->bank = s18;
+    ((Se3dNode*)s16)->polygon = (u16)s19;
     return se3d_node_check_handle(s16);
 }
 } // n002bb310
@@ -207,9 +208,9 @@ u32 se3d_node_init_iop_voice(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
 
     next_global_id(s16, 1, 5);
     se3d_node_set_pos(s16, s17);
-    *(u32*)(s16 + 24) = s18;
-    *(u32*)(s16 + 16) = s19;
-    *(u16*)(s16 + 42) = (u16)s20;
+    ((Se3dNode*)s16)->bank = s18;
+    ((Se3dNode*)s16)->field_10 = s19;
+    ((Se3dNode*)s16)->field_2a = (u16)s20;
     return se3d_node_check_handle(s16);
 }
 } // n002bb378
@@ -222,9 +223,9 @@ void se3d_node_init_vsb_voice(u8* p, u32 a, u32 b, u32 c, u32 d) asm("se3d_node_
 void se3d_node_init_vsb_voice(u8* p, u32 a, u32 b, u32 c, u32 d) {
     next_global_id(p, 1, 6);
     se3d_node_set_pos(p, c);
-    *(u32*)(p + 24) = a;
-    *(u32*)(p + 16) = b;
-    *(u16*)(p + 42) = d;
+    ((Se3dNode*)p)->bank = a;
+    ((Se3dNode*)p)->field_10 = b;
+    ((Se3dNode*)p)->field_2a = d;
 }
 } // n002bb3f0
 
@@ -268,14 +269,14 @@ u32 ssl_se_play_pending_count(u32, u32, u32) asm("ssl_se_play_pending_count");
 u32 se3d_node_is_playing(u8* p) asm("se3d_node_is_playing");
 u32 se3d_node_is_playing(u8* p) {
     list_contains_node(sound_node_list, p);
-    if (p[48] == 1) return 1;
-    switch (p[49]) {
+    if (((Se3dNode*)p)->state == 1) return 1;
+    switch (((Se3dNode*)p)->type) {
     case 5:
-        return ssl_voice_pending_count(*(u32*)(p + 24), *(u32*)(p + 16), 0) != 0;
+        return ssl_voice_pending_count(((Se3dNode*)p)->bank, ((Se3dNode*)p)->field_10, 0) != 0;
     case 6:
-        return vsb_voice_pending_count(*(u32*)(p + 24), *(u32*)(p + 16)) != 0;
+        return vsb_voice_pending_count(((Se3dNode*)p)->bank, ((Se3dNode*)p)->field_10) != 0;
     default:
-        return ssl_se_play_pending_count(*(u32*)(p + 24), *(u32*)(p + 16), *(u32*)(p + 20)) != 0;
+        return ssl_se_play_pending_count(((Se3dNode*)p)->bank, ((Se3dNode*)p)->field_10, ((Se3dNode*)p)->handle) != 0;
     }
 }
 } // n002bb510

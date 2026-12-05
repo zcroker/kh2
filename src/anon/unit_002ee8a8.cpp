@@ -1,12 +1,10 @@
 #include "../common/types.h"
+#include "unit_002ee8a8_structs.hpp"
 
 // 0x2ee8a8-0x2ef1f8: a model view object (model, light/camera block at +80, a motion sequencer at
 // +456 with a 4-entry request queue). Linked unit. The vtable (0x363860) stays retail data; the
 // constructors and destructors are written as plain functions.
 
-struct VObj;
-struct VObjVt { void* a; void* b; s32 (*get)(VObj*); };
-struct VObj { VObjVt* vt; };
 struct Ent2eef08 { u8 pad[8]; u32 v; };
 struct V4 {
     f32 x, y, z, w;
@@ -44,21 +42,6 @@ void YS__ANMATR__each_trigger(u32, s32 (*)(u8*), void*, f32, f32);
 s32 SOUND__createSe(s32);
 }
 
-struct QEnt2ee8a8 { u32 id; f32 len; };
-struct SeqQ2ee8a8 {
-    s32 w[2];            // write index, read index
-    QEnt2ee8a8 q[4];
-};
-struct Seq2ee8a8 {
-    u32 busy : 1;
-    u32 rest : 31;
-    u8* user;            // +4
-    VObj* src;           // +8
-    u32 target;          // +12
-    f32 t;               // +16
-    f32 len;             // +20
-    SeqQ2ee8a8 queue;    // +24
-};
 
 extern "C" {
 
@@ -69,8 +52,9 @@ void menu__Motion__update(Seq2ee8a8* s, f32 dt);
 
 static inline void ViewInit(u8* p, u32 a, u32 b) {
     menu__Widget__ctor(p);
-    *(u32*)(p + 40) = a;
-    *(u32*)(p + 36) = 0;
+    MenuObjWidget* w = (MenuObjWidget*)p;
+    w->field_28 = a;
+    w->field_24 = 0;
     *(u32*)p = (u32)menu_obj_widget_vtable;
     YS__OBJDATA__clear(p + 44);
     YS__OBJDATA__set(p + 44, b, 0);
@@ -78,10 +62,12 @@ static inline void ViewInit(u8* p, u32 a, u32 b) {
     kn__DrawParam__DrawParam(p + 400);
     menu__Motion__ctor((Seq2ee8a8*)(p + 456), p);
     void** v = func_001a93e8(p + 44);
-    *(u32*)(p + 68) = ((u32 (*)(void*, u32))(*(void***)v)[9])(v, *(u32*)(p + 40));
+    w->model = ((u32 (*)(void*, u32))(*(void***)v)[9])(v, w->field_28);
     u32 s = func_001a9420(p + 44);
-    kn__ModelObj__setChunkList(*(u32*)(p + 68), s);
-    *(u32*)(p + 436) = s;
+    kn__ModelObj__setChunkList(w->model, s);
+    w->draw.field_24 = s;
+    // w->draw.color[0..3], w->draw.field_20 and w->draw.flags; written through p because the
+    // field form schedules these stores differently.
     *(u8*)(p + 408) = 0x80;
     *(u8*)(p + 409) = 0x80;
     *(u8*)(p + 410) = 0x80;
@@ -105,7 +91,7 @@ void menu__ObjWidget__ObjWidget(u8* p, u32 a, u32 b) {
 static inline void ViewFini(u8* p) {
     *(u32*)p = (u32)menu_obj_widget_vtable;
     void** v = func_001a93e8(p + 44);
-    ((void (*)(void*, u32, u32))(*(void***)v)[10])(v, *(u32*)(p + 40), *(u32*)(p + 68));
+    ((void (*)(void*, u32, u32))(*(void***)v)[10])(v, ((MenuObjWidget*)p)->field_28, ((MenuObjWidget*)p)->model);
     func_00106ac8(p + 80);
     func_001a9350(p + 44);
     *(u32*)p = (u32)D_003637e0;
@@ -139,20 +125,20 @@ s32 menu__ObjWidget__update(u8* p) {
     f32 t = dk_vsync_func_frame_time;
     Seq2ee8a8* s = (Seq2ee8a8*)(p + 456);
     menu__Motion__update(s, t);
-    kn__ModelObj__playAnimation(*(s32*)(p + 68), t);
+    kn__ModelObj__playAnimation(((MenuObjWidget*)p)->model, t);
     f32 y = s->t;
     s32 x = (s32)s->src;
-    kn__ModelObj__calcWithMatrix(*(s32*)(p + 68), p + 336, x, 0, 0, 0, y);
+    kn__ModelObj__calcWithMatrix(((MenuObjWidget*)p)->model, p + 336, x, 0, 0, 0, y);
     return 1;
 }
 
 void menu__ObjWidget__draw(u8* p, DrawArgX x, DrawArgY y) {
-    kn__ModelObj__drawImmediate(*(s32*)(p + 0x44), p + 0x50, p + 0x150, p + 0x190, 0);
+    kn__ModelObj__drawImmediate(((MenuObjWidget*)p)->model, p + 0x50, p + 0x150, p + 0x190, 0);
     sceGsSyncPath(0, 0);
 }
 
 void menu__ObjWidget__setTexanm(u8* p, s32 id) {
-    kn__ModelObj__setTexanm(*(s32*)(p + 68), id);
+    kn__ModelObj__setTexanm(((MenuObjWidget*)p)->model, id);
 }
 
 static inline void SeqInit(Seq2ee8a8* s, u8* user) {
@@ -229,7 +215,7 @@ void menu__Motion__update(Seq2ee8a8* s, f32 dt) {
 
 void seq_2ef148(u8* ev, u8* user) {
     if (ev[4] == 23)
-        menu__ObjWidget__setTexanm(user, *(u16*)(ev + 6));
+        menu__ObjWidget__setTexanm(user, ((AnmatrRangeEv*)ev)->field_6);
 }
 
 s32 seq_2ef1b8(u8* ev);
@@ -241,7 +227,7 @@ void menu__Motion___start(Seq2ee8a8* s, f32 from, f32 to) {
 s32 seq_2ef1b8(u8* ev) {
     s32 r;
     if (ev[2] == 8)
-        r = SOUND__createSe(*(u16*)(ev + 4) * 1000 + *(u16*)(ev + 6));
+        r = SOUND__createSe(((AnmatrTriggerEv*)ev)->field_4 * 1000 + ((AnmatrTriggerEv*)ev)->field_6);
     return r;
 }
 

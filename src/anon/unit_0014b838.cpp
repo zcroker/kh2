@@ -12,6 +12,7 @@ typedef unsigned int W1820u128 __attribute__((mode(TI)));
 #include "../harata/libdk/timer.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../harata/libdk/clock.hpp"
+#include "unit_0014b838_structs.hpp"
 
 // 0014b838 (was src/anon/batch_wcx.cpp)
 namespace n0014b838 {
@@ -65,7 +66,7 @@ void scis_set_rect(u8* p, s16 x, s16 y, u16 w, u16 h) asm("scis_set_rect");
 
 // GS SCISSOR register value from x/y/w/h.
 void scis_set_rect(u8* p, s16 x, s16 y, u16 w, u16 h) {
-    *(u64*)(p + 16) = (u64)x | ((u64)(x + w - 1) << 16) | ((u64)y << 32) | ((u64)(y + h - 1) << 48);
+    ((DkGsRegPkt*)p)->data = (u64)x | ((u64)(x + w - 1) << 16) | ((u64)y << 32) | ((u64)(y + h - 1) << 48);
 }
 }  // namespace n0014b950
 
@@ -107,14 +108,15 @@ void rectscis_create_packet(u8* p) {
     dk__RectBase__createPacket(p);
     u64 d = D_0036b0d8;
     *(void**)p = D_00349da8;
-    *(u64*)(p + 288) = 0x1000000000008001ULL;
-    *(u64*)(p + 296) = 14;
-    *(u64*)(p + 304) = d;
-    *(u64*)(p + 312) = 64;
-    *(u64*)(p + 256) = 0x1000000000008001ULL;
-    *(u64*)(p + 264) = 14;
-    *(u64*)(p + 272) = d;
-    *(u64*)(p + 280) = 64;
+    DkRectScisHead* r = (DkRectScisHead*)p;
+    r->scis_120.tag_lo = 0x1000000000008001ULL;
+    r->scis_120.tag_hi = 14;
+    r->scis_120.data = d;
+    r->scis_120.addr = 64;
+    r->scis_100.tag_lo = 0x1000000000008001ULL;
+    r->scis_100.tag_hi = 14;
+    r->scis_100.data = d;
+    r->scis_100.addr = 64;
 }
 }  // namespace n0014ba20
 
@@ -133,14 +135,15 @@ void dk__RectScis__RectScis(u8* p) {
     dk__RectBase__createPacket(p);
     u64 d = D_0036b0e0;
     *(void**)p = D_00349da8;
-    *(u64*)(p + 288) = 0x1000000000008001ULL;
-    *(u64*)(p + 296) = 14;
-    *(u64*)(p + 304) = d;
-    *(u64*)(p + 312) = 64;
-    *(u64*)(p + 256) = 0x1000000000008001ULL;
-    *(u64*)(p + 264) = 14;
-    *(u64*)(p + 272) = d;
-    *(u64*)(p + 280) = 64;
+    DkRectScisHead* r = (DkRectScisHead*)p;
+    r->scis_120.tag_lo = 0x1000000000008001ULL;
+    r->scis_120.tag_hi = 14;
+    r->scis_120.data = d;
+    r->scis_120.addr = 64;
+    r->scis_100.tag_lo = 0x1000000000008001ULL;
+    r->scis_100.tag_hi = 14;
+    r->scis_100.data = d;
+    r->scis_100.addr = 64;
 }
 }  // namespace n0014ba90
 
@@ -172,9 +175,15 @@ struct BObj {
     u32 z;
     u8 r, g, b, a;
     u8 pad14[0xc];
-    u128 q20[13];
+    union {
+        u128 q20[13];
+        DkRectPrim prim;     // 0x20
+    };
     u8 padf0[0x10];
-    u128 q100[2];
+    union {
+        u128 q100[2];
+        DkGsRegPkt scis_100; // 0x100
+    };
     u128 q120[2];
     s16 sx, sy;
     u16 sw, sh;
@@ -187,11 +196,11 @@ void rectscis_draw_packet(BObj* o) asm("rectscis_draw_packet");
 void rectscis_draw_packet(BObj* o) {
     BPkt k1, k2, k3;
     s32 i;
-    *(u64*)((u8*)o + 0x110) = (u64)(s16)o->sx | ((u64)(o->sx + o->sw - 1) << 16) | ((u64)o->sy << 32) | ((u64)(o->sy + o->sh - 1) << 48);
-    *(u64*)((u8*)o + 0xc8) = (u64)o->r | ((u64)o->g << 8) | ((u64)o->b << 16) | ((u64)o->a << 24) | (1ULL << 32);
+    o->scis_100.data = (u64)(s16)o->sx | ((u64)(o->sx + o->sw - 1) << 16) | ((u64)o->sy << 32) | ((u64)(o->sy + o->sh - 1) << 48);
+    o->prim.rgbaq = (u64)o->r | ((u64)o->g << 8) | ((u64)o->b << 16) | ((u64)o->a << 24) | (1ULL << 32);
     u64 z = (u64)o->z << 32;
-    *(u64*)((u8*)o + 0xd8) = (u64)(o->x * 16 + 0x7000) | ((u64)(o->y * 16 + 0x7300) << 16) | z;
-    *(u64*)((u8*)o + 0xe8) = (u64)((o->x + o->w) * 16 + 0x7000) | ((u64)((o->y + o->h) * 16 + 0x7300) << 16) | z;
+    o->prim.xyz_0 = (u64)(o->x * 16 + 0x7000) | ((u64)(o->y * 16 + 0x7300) << 16) | z;
+    o->prim.xyz_1 = (u64)((o->x + o->w) * 16 + 0x7000) | ((u64)((o->y + o->h) * 16 + 0x7300) << 16) | z;
     {
         k1.p = 0; k1.b = 0; k1.a = 0;
         qwbuf_alloc(&k1, 32);

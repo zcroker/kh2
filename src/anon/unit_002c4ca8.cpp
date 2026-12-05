@@ -16,6 +16,7 @@
 #include "../tozawa/help_gra.hpp"
 #include "../worldmap/menu.hpp"
 #include "../worldmap/wm_landing_info.hpp"
+#include "unit_002c2228_structs.hpp"
 
 namespace Tz { class Select { public: u32 isCursorMove(); u32 isSelectTopMove(); }; }
 
@@ -50,20 +51,20 @@ void dk__WM_LANDING__createSelectDeparture(u8* p) {
     D_0035f3d4 = 30020;
     void* g = Tz__Select__Alloc(56);
     select_init_with_tables(g, 2, 1);
-    *(void**)(p + 872) = g;
+    ((WmLanding*)p)->select = (u32)g;
     for (s32 i = 0; i < 2; i++) {
         s32 id = 18564;
-        if (i == 0) id = D_00375608[*(s32*)(p + 8236)];
-        u8* o = menuitem_alloc_from_pool(*(s32*)(p + 13640), *(s32*)(p + 13644), 58, id, 0);
-        *(s32*)(o + 392) = 59;
+        if (i == 0) id = D_00375608[(s32)((WmLanding*)p)->field_202c];
+        u8* o = menuitem_alloc_from_pool((s32)((WmLanding*)p)->field_3548, (s32)((WmLanding*)p)->field_354c, 58, id, 0);
+        ((dk::SpriteMessageLayout*)o)->sprite.field_188 = 59;
         func_00138c68(o, 0, func_0023aa98(o + 24) * i);
-        *(s32*)(o + 432) = 2;
+        ((dk::SpriteMessageLayout*)o)->field_1b0 = 2;
         u8 buf[352] __attribute__((aligned(16)));
         obj_ctor_copy(buf, o + 24);
         s32 w = -func_0023aa18(buf);
         s32 h = -func_0023aa38(buf);
-        *(s32*)(o + 412) = w;
-        *(s32*)(o + 416) = h;
+        ((dk::SpriteMessageLayout*)o)->field_19c = w;
+        ((dk::SpriteMessageLayout*)o)->field_1a0 = h;
         Tz__Select__Set(g, o, i, D_003755d0, D_003755d8);
         func_00239870(buf);
     }
@@ -139,22 +140,22 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg) asm("dk__WM_LANDING__
 void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
 {
     La98 la;
-    *(Init5_98*)(p + 13620) = *arg;
+    *(Init5_98*)((WmLanding*)p)->obj_3534 = *arg;
     u8 kind = (*(u8**)(arg->obj + 2808))[4];
-    *(u32*)(p + 8236) = kind;
-    if (dk__WM_LANDING_LIST__createLandingList(p + 8272, kind, p + 8248)) *(s32*)(p + 8244) = 1;
-    else *(s32*)(p + 8244) = 0;
+    ((WmLanding*)p)->field_202c = kind;
+    if (dk__WM_LANDING_LIST__createLandingList((u8*)((WmLanding*)p)->img, kind, (u8*)&((WmLanding*)p)->field_2038)) ((WmLanding*)p)->state = 1;
+    else ((WmLanding*)p)->state = 0;
     func_0023f800(&la);
     u8* lay = p + 28;
-    *(u32*)(p + 8232) = func_001708f8_4e98(res, -1);
-    func_0023fa08(&la, *(u32*)(p + 8232));
+    ((WmLanding*)p)->field_2028 = func_001708f8_4e98(res, -1);
+    func_0023fa08(&la, ((WmLanding*)p)->field_2028);
     u32 w = func_0023f948(&la, 0);
     u32 h = func_0023f908(&la, 0);
     Tz__Layout__create(lay, 30001, w, h, func_002c3240_4e98(p, 0), 0);
     Tz__Layout__SetImageCache(lay);
     Tz__Layout__setNextNum(lay, func_002c3240_4e98(p, 2));
-    *(u32*)(p + 13640) = func_0023c4b8_4e98(func_0023f1b0_4e98(lay), 1);
-    *(u32*)(p + 13644) = func_00236ca8_4e98(*(u32*)(func_0023f1b0_4e98(lay) + 40), 1);
+    ((WmLanding*)p)->field_3548 = func_0023c4b8_4e98(func_0023f1b0_4e98(lay), 1);
+    ((WmLanding*)p)->field_354c = func_00236ca8_4e98(*(u32*)(func_0023f1b0_4e98(lay) + 40), 1);
     if (func_002c5120(p)) {
         func_002cb0e8_4e98(arg, D_01e2bd30, 0.0f);
         dk__WM_LANDING__createSelect(p);
@@ -163,7 +164,7 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
         dk__WM_LANDING__createSelectDeparture(p);
     }
     if (func_002c5120(p)) {
-        u8* o = p + 188;
+        u8* o = ((WmLanding*)p)->lyt[0].b;
         Ent98* e = D_00375630;
         s32 i;
         for (i = 0; i < 9; i++) {
@@ -175,10 +176,10 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
             o += 76;
             e++;
         }
-        func_0023f618(p + 720, wm_story_msg_lookup_first(*(u32*)(p + 8236)));
-        func_00139638_4e98(p + 720);
-        func_0023f618(p + 796, wm_story_msg_lookup_second(*(u32*)(p + 8236)));
-        func_00139638_4e98(p + 796);
+        func_0023f618(((WmLanding*)p)->lyt[7].b, wm_story_msg_lookup_first(((WmLanding*)p)->field_202c));
+        func_00139638_4e98(((WmLanding*)p)->lyt[7].b);
+        func_0023f618(((WmLanding*)p)->lyt[8].b, wm_story_msg_lookup_second(((WmLanding*)p)->field_202c));
+        func_00139638_4e98(((WmLanding*)p)->lyt[8].b);
     }
     func_001391c8_4e98(p, 30002, 0);
     func_0023f848(&la);
@@ -188,13 +189,13 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
 // ---- 002c5120 from src/worldmap/wm_landing_info.cpp
 namespace n002c5120 {
 bool WM_LANDING_isListType(u8* t) asm("_ZN2dk10WM_LANDING10isListTypeEv");
-bool WM_LANDING_isListType(u8* t) { return *(u32*)((u32)t + 8244) != 0; }
+bool WM_LANDING_isListType(u8* t) { return (u32)((WmLanding*)t)->state != 0; }
 }  // namespace n002c5120
 
 // ---- 002c5130 from src/worldmap/wm_landing_info.cpp
 namespace n002c5130 {
 bool WM_LANDING_isEpisodeType(u8* t) asm("_ZN2dk10WM_LANDING13isEpisodeTypeEv");
-bool WM_LANDING_isEpisodeType(u8* t) { return ((*(u32*)((u32)t + 8244) ^ 2u) == 0); }
+bool WM_LANDING_isEpisodeType(u8* t) { return (((u32)((WmLanding*)t)->state ^ 2u) == 0); }
 }  // namespace n002c5130
 
 // ---- 002c5140 from src/anon/tiny.cpp
@@ -204,7 +205,7 @@ u32 dk__WM_LANDING__get_jump_flag(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 v = *(u32*)((u32)a0 + (24));
+    u32 v = ((WmLanding*)a0)->field_18;
     v &= 0x0002u;
     return (v != 0);
 }

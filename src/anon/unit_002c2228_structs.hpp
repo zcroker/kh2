@@ -53,7 +53,9 @@ struct WmLanding {
     WmLandingSeq seq[3];          // 0x3060
     u8 exit_obj[0x4];             // 0x3528  colour triple (u8), passed to WM_EXIT::jumpField
     u8 rgb16_352c[0x8];           // 0x352c  colour triple (u16)
-    u8 obj_3534[0x1c];            // 0x3534
+    u8 obj_3534[0x14];            // 0x3534  20-byte record (copied from the create argument; func_00190128)
+    u32 field_3548;               // 0x3548  first argument of menuitem_alloc_from_pool
+    u32 field_354c;               // 0x354c  second argument of menuitem_alloc_from_pool
     u8 obj_3550[0x1b4];           // 0x3550  vtable at +0, YI::SEQUENCE at +0x18
 };
 
@@ -81,6 +83,8 @@ U2C2228_CHECK(WmLanding, seq, 0x3060);
 U2C2228_CHECK(WmLanding, exit_obj, 0x3528);
 U2C2228_CHECK(WmLanding, rgb16_352c, 0x352c);
 U2C2228_CHECK(WmLanding, obj_3534, 0x3534);
+U2C2228_CHECK(WmLanding, field_3548, 0x3548);
+U2C2228_CHECK(WmLanding, field_354c, 0x354c);
 U2C2228_CHECK(WmLanding, obj_3550, 0x3550);
 U2C2228_SIZE(WmLanding, 0x3704);
 

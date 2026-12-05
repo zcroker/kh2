@@ -214,3 +214,76 @@ struct YsOccEntry {
 };
 typedef char check_u1b_YsOccEntry_size[(sizeof(YsOccEntry) == 144) ? 1 : -1];
 U1B_CHECK(YsOccEntry, occ, 0x80);
+
+// Header of the occ list (word [1] is the entry count).
+struct YsOccHdr {
+    u32 field_0;             // 0x00
+    s32 count;               // 0x04
+};
+U1B_CHECK(YsOccHdr, count, 0x4);
+
+// Record behind YsU1bObj::field_9b4.
+struct YsU1bSeRef {
+    s16 field_0;             // 0x00
+    s16 se_id;               // 0x02 se id (-1 when no record)
+};
+U1B_CHECK(YsU1bSeRef, se_id, 0x2);
+
+// Object data behind YsU1bObj::field_c.
+struct YsU1bObjData {
+    u32 field_0;             // 0x00
+    u32 kind;                // 0x04 (0x17 checked)
+};
+U1B_CHECK(YsU1bObjData, kind, 0x4);
+
+// Record behind YsU1bSheet::field_264 (passed to YS__PIERROT__AddExp).
+struct YsU1bExpData {
+    u8 pad_0x00[0x58];
+    u16 field_58;            // 0x58 passed to func_0016be00 when non-zero
+};
+U1B_CHECK(YsU1bExpData, field_58, 0x58);
+
+// Parameter block behind ys_pref_player (fields seen in this unit).
+struct YsU1bPrefPlayer {
+    u8 pad_0x00[0xb0];
+    f32 field_b0;            // 0xb0 compared with YsU1bObj::field_f0 (carpet)
+};
+U1B_CHECK(YsU1bPrefPlayer, field_b0, 0xb0);
+
+// Position vector returned by YS__OBJ__get_pos.
+struct YsU1bPos {
+    f32 x;                   // 0x00
+    f32 y;                   // 0x04
+    f32 z;                   // 0x08
+    f32 w;                   // 0x0c
+};
+U1B_CHECK(YsU1bPos, y, 0x4);
+
+// Ability parameters returned by ys_party_get_ability_w1670.
+struct YsU1bAbility {
+    u8 pad_0x00[0x60];
+    f32 field_60;            // 0x60 limit gauge drain rate
+};
+U1B_CHECK(YsU1bAbility, field_60, 0x60);
+
+// Object returned by func_001b1928 (limit effect).
+struct YsU1bLimitFx {
+    u8 pad_0x00[0x10];
+    u32 flags;               // 0x10 (bit 1 set on start)
+};
+U1B_CHECK(YsU1bLimitFx, flags, 0x10);
+
+// Record whose byte 0x1c is passed to YS__MISSION__SetCountWarningSe.
+struct YsU1bWarn {
+    u8 pad_0x00[0x1c];
+    u8 field_1c;             // 0x1c
+};
+U1B_CHECK(YsU1bWarn, field_1c, 0x1c);
+
+// Record with the attacker word at 0x8 (hit source, attack param).
+struct YsU1bSrc {
+    u32 field_0;             // 0x00
+    u32 field_4;             // 0x04
+    u32 field_8;             // 0x08
+};
+U1B_CHECK(YsU1bSrc, field_8, 0x8);

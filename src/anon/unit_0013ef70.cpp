@@ -16,6 +16,13 @@
 #include "../tozawa/menu_sound.hpp"
 #include "../tozawa/dbg_smenu.hpp"
 #include "../harata/libdk/objcamera.hpp"
+#include "../harata/libdk/fade_obj.h"
+#include "unit_0013fca8_structs.hpp"
+// Object returned by func_00102c80 (only the task manager word is used here).
+struct TaskMgrHolder {
+    u32 field_0;
+    u32 task_mgr;   // 0x4 TASK_MANAGER passed to func_00102788 / create_thread
+};
 
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 
@@ -178,7 +185,7 @@ void dk__FadeBlackJumpEffect__jumpEffectOut_task(u32 a0) asm("_Z43dk__FadeBlackJ
 void dk__FadeBlackJumpEffect__jumpEffectOut_task(u32 a0) {
     u32 s0 = a0;
     u32 r2 = func_0014aba8();
-    u32 t7 = *(u32*)((u32)r2 + (s32)(252));
+    u32 t7 = ((DkFade*)r2)->state;
     t7 = (u32)(t7 ^ 4u);
     if (t7 == 0u) {
         TASK__kill(s0);
@@ -197,7 +204,7 @@ void dk_jump_effect_wait_fade_task(u32 a0) asm("_Z29dk_jump_effect_wait_fade_tas
 void dk_jump_effect_wait_fade_task(u32 a0) {
     u32 s0 = a0;
     u32 r2 = func_0014aba8();
-    u32 t7 = *(u32*)((u32)r2 + (s32)(252));
+    u32 t7 = ((DkFade*)r2)->state;
     if (t7 == 0u) {
         TASK__kill(s0);
         func_0013f048();
@@ -212,7 +219,7 @@ u32 dk__JumpEffect__out(void) asm("_Z19dk__JumpEffect__outv");
 u32 dk__JumpEffect__out(void) {
     dk__JumpEffect__outInit();
     u32 v0 = func_00102c80();
-    u32 a0 = *(u32*)(v0 + 4);
+    u32 a0 = ((TaskMgrHolder*)v0)->task_mgr;
     u32 a2 = 0x00040000;
     u32 a3 = (u32)&dk__FadeBlackJumpEffect__jumpEffectOut_task;
     func_00102788(a0, 0, a2 | 0x93E0, a3);
@@ -227,7 +234,7 @@ u32 dk__JumpEffect__in(void) asm("_Z18dk__JumpEffect__inv");
 u32 dk__JumpEffect__in(void) {
     func_0013f030();
     u32 v0 = func_00102c80();
-    u32 a0 = *(u32*)(v0 + 4);
+    u32 a0 = ((TaskMgrHolder*)v0)->task_mgr;
     u32 a2 = 0x00040000;
     u32 a3 = (u32)&dk_jump_effect_wait_fade_task;
     func_00102788(a0, 1, a2 | 0x93E0, a3);
@@ -243,7 +250,7 @@ void taskEnd(void*) asm("TASK__kill");
 void outFinal(void) asm("_ZN2dk10JumpEffect8outFinalEv");
 void func_0013f2e0(void* t) asm("func_0013f2e0");
 void func_0013f2e0(void* t) {
-    bool done = *(s32*)(getAllFade() + 252) == 4;
+    bool done = (s32)((DkFade*)getAllFade())->state == 4;
     if (done) {
         taskEnd(t);
         outFinal();
@@ -260,7 +267,7 @@ void dk__FadeBlackJumpEffect__jumpEffectIn_task(u32 a0) asm("_Z42dk__FadeBlackJu
 void dk__FadeBlackJumpEffect__jumpEffectIn_task(u32 a0) {
     u32 s0 = a0;
     u32 r2 = func_0014aba8();
-    u32 t7 = *(u32*)((u32)r2 + (s32)(252));
+    u32 t7 = ((DkFade*)r2)->state;
     if (t7 == 0u) {
         TASK__kill(s0);
         func_0013f048();
@@ -275,7 +282,7 @@ u32 dk__FadeBlackJumpEffect__out(void) asm("_Z28dk__FadeBlackJumpEffect__outv");
 u32 dk__FadeBlackJumpEffect__out(void) {
     dk__JumpEffect__outInit();
     u32 v0 = func_00102c80();
-    u32 a0 = *(u32*)(v0 + 4);
+    u32 a0 = ((TaskMgrHolder*)v0)->task_mgr;
     u32 a2 = 0x00040000;
     u32 a3 = (u32)&func_0013f2e0;
     func_00102788(a0, 0, a2 | 0x93E0, a3);
@@ -290,7 +297,7 @@ u32 dk__FadeBlackJumpEffect__in(void) asm("_Z27dk__FadeBlackJumpEffect__inv");
 u32 dk__FadeBlackJumpEffect__in(void) {
     func_0013f030();
     u32 v0 = func_00102c80();
-    u32 a0 = *(u32*)(v0 + 4);
+    u32 a0 = ((TaskMgrHolder*)v0)->task_mgr;
     u32 a2 = 0x00040000;
     u32 a3 = (u32)&dk__FadeBlackJumpEffect__jumpEffectIn_task;
     func_00102788(a0, 1, a2 | 0x93E0, a3);
@@ -335,7 +342,7 @@ void func_0013f428(void) asm("func_0013f428");
 void dk__StopJumpEffect__out(void) asm("dk__StopJumpEffect__out");
 void dk__StopJumpEffect__out(void) {
     dk__JumpEffect__outInit();
-    func_00102788(*(u32*)(func_00102c80() + 4), 0, 300000, (void*)func_0013f428);
+    func_00102788(((TaskMgrHolder*)func_00102c80())->task_mgr, 0, 300000, (void*)func_0013f428);
 }
 }  // namespace n0013f498
 
@@ -349,7 +356,7 @@ void dk__StopJumpEffect__in(void) asm("dk__StopJumpEffect__in");
 void dk__StopJumpEffect__in(void) {
     func_0013f030();
     u8* v = (u8*)func_00102c80();
-    TASK_MANAGER__create_thread(*(u32*)(v + 4), 1, 0x493e0, (void*)func_0013f450, 4096);
+    TASK_MANAGER__create_thread(((TaskMgrHolder*)v)->task_mgr, 1, 0x493e0, (void*)func_0013f450, 4096);
 }
 }  // namespace n0013f4d8
 
@@ -357,13 +364,13 @@ void dk__StopJumpEffect__in(void) {
 namespace n0013f518 {
 void func_0013f518(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0013f518");
 void func_0013f518(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0;
-    *(volatile u32*)((u32)r4 + (s32)(68)) = 0u;
-    *(u8*)((u32)r4 + (s32)(56)) = (u8)0u;
-    *(volatile u8*)((u32)r4 + (s32)(57)) = (u8)0u;
-    *(u8*)((u32)r4 + (s32)(59)) = (u8)0u;
-    *(volatile u32*)((u32)r4 + (s32)(60)) = 0u;
-    *(volatile u32*)((u32)r4 + (s32)(64)) = 0u;
+    ObjCamData* c = (ObjCamData*)a0;
+    *(volatile u32*)&c->target = 0u;
+    c->field_38 = (u8)0u;
+    *(volatile u8*)&c->home_request = (u8)0u;
+    c->field_3b = (u8)0u;
+    *(volatile u32*)&c->preset = 0u;
+    *(volatile u32*)&c->mode = 0u;
 }
 }  // namespace n0013f518
 
@@ -396,11 +403,11 @@ void dk__ObjCamera__reset(u8* p) {
     p[56] = 0;
     p[59] = 0;
     asm volatile("sqc2 $vf0, 0(%0)" : : "r"(p + 160) : "memory");
-    *(u32*)(p + 52) = 0;
-    if (*(u32*)(p + 68)) {
+    *(u32*)&((ObjCamData*)p)->field_34 = 0;
+    if (((ObjCamData*)p)->target) {
         f32 x = dk__ObjCamera__getTargetYaw(p);
-        *(f32*)(p + 80) = x;
-        *(f32*)(p + 76) = x;
+        ((ObjCamData*)p)->field_50 = x;
+        ((ObjCamData*)p)->field_4c = x;
         dk__ObjCamera__setTargetFromObj(p);
         dk__ObjCamera__calcEyeTarget(p, p + 128, 0);
         dk__ObjCamera__setDefaultFovRoll(p);
@@ -416,10 +423,10 @@ void dk__ObjCamera__setDefaultFovRoll(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32d
 void dk__ObjCamera__setDefaultFovRoll(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     f32 f0 = 0.0f, f1 = 0.0f;
-    f0 = *(f32*)((u32)r4 + (s32)(220));
-    f1 = *(f32*)((u32)r4 + (s32)(224));
-    *(f32*)((u32)r4 + (s32)(48)) = f0;
-    *(f32*)((u32)r4 + (s32)(52)) = f1;
+    f0 = ((ObjCamData*)r4)->field_dc;
+    f1 = ((ObjCamData*)r4)->field_e0;
+    ((ObjCamData*)r4)->field_30 = f0;
+    ((ObjCamData*)r4)->field_34 = f1;
 }
 }  // namespace n0013f5f0
 
@@ -607,22 +614,23 @@ f32 YS__MATH__TurnRadian(f32, f32, f32) asm("YS__MATH__TurnRadian");
 void dk__ObjCamera__resetVectors(u8*) asm("dk__ObjCamera__resetVectors");
 void dk__ObjCamera__calcEyeTarget(u8* p, V4* pos, u8 mode) asm("dk__ObjCamera__calcEyeTarget");
 void dk__ObjCamera__calcEyeTarget(u8* p, V4* pos, u8 mode) {
-    f32 d = *(f32*)(p + 0x48) - *(f32*)(p + 0xd0);
-    f32 h = *(f32*)(p + 0xd8) * (d * d);
-    if (mode == 1) *(f32*)(p + 0x4c) = *(f32*)(p + 0x50);
+    ObjCamData* c = (ObjCamData*)p;
+    f32 d = c->radius - c->min_radius;
+    f32 h = c->field_d8 * (d * d);
+    if (mode == 1) c->field_4c = c->field_50;
     else {
         f32 dt = dk_vsync_func_frame_time;
-        *(f32*)(p + 0x4c) = YS__MATH__TurnRadian(*(f32*)(p + 0x4c), *(f32*)(p + 0x50), D_004573dc * dt);
+        c->field_4c = YS__MATH__TurnRadian(c->field_4c, c->field_50, D_004573dc * dt);
     }
     V4 v;
     v.w = v.y = v.x = 0.0f;
-    v.z = *(f32*)(p + 0x48);
+    v.z = c->radius;
     M4 m;
     fmatrix_set_identity(&m);
-    func_0011b720(&m, *(f32*)(p + 0x4c));
+    func_0011b720(&m, c->field_4c);
     ApplyTo(&v, &m, &v);
-    VAddTo((V4*)(p + 0x60), pos, &v);
-    *(f32*)(p + 0x64) = pos->y - -150.0f - h;
+    VAddTo((V4*)c->field_60, pos, &v);
+    c->field_60[1] = pos->y - -150.0f - h;
     if (mode == 1) dk__ObjCamera__resetVectors(p);
 }
 }  // namespace n0013f888

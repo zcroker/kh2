@@ -19,6 +19,8 @@
 #include "../tozawa/jm_info.hpp"
 #include "../tozawa/file_address_layout.hpp"
 #include "../tozawa/menu_sound.hpp"
+#include "../global/task.h"
+#include "tiny_auto80_queue_objs.hpp"
 
 // Globals reached by address (symbols for the shiftable build).
 extern u32 SR_0035f4f4 asm("chg_member_member");
@@ -34,15 +36,23 @@ extern u8 SR_0035f591 asm("D_0035f591");
 
 // 00292e60 (gap: load-done callback)
 namespace g00292e60 {
+// Read request handed to the unit-load read callback.
+struct UnitLoadReq {
+    u32 field_0;
+    s32 field_4;   // set to 1 by the callback
+    u32 field_8;   // gets the callback's a1
+    s32 field_c;   // callback does nothing when 0
+};
 extern s16 D_0035f4e0 asm("D_0035f4e0");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
 void unitload_queue_pop_front(void) asm("unitload_queue_pop_front");
 s32 Tz__UnitLoad__ReadCallback(void) asm("Tz__UnitLoad__ReadCallback");
 void cb(u32 a0, u32 a1, u8* a2) asm("D_00292e60");
 void cb(u32 a0, u32 a1, u8* a2) {
-    if (a2 && *(s32*)(a2 + 12)) {
-        *(u32*)(a2 + 8) = a1;
-        *(s32*)(a2 + 4) = 1;
+    UnitLoadReq* r = (UnitLoadReq*)a2;
+    if (r && r->field_c) {
+        r->field_8 = a1;
+        r->field_4 = 1;
     }
     D_0035f4e2 = 0;
     unitload_queue_pop_front();
@@ -275,7 +285,7 @@ void Tz__ChgWeapon__LoadWeaponThread(void) asm("Tz__ChgWeapon__LoadWeaponThread"
 /*TARGET 00293350*/
 void chgweapon_start_load_thread(u32 a, u32 b, u32 c) asm("chgweapon_start_load_thread");
 void chgweapon_start_load_thread(u32 a, u32 b, u32 c) {
-    u32* r = TASK_MANAGER__create_thread(*(u32*)(func_00103eb0() + 4), 0, 0x222e0, Tz__ChgWeapon__LoadWeaponThread, 4096);
+    u32* r = TASK_MANAGER__create_thread(((Ta80Sys*)func_00103eb0())->task_mgr, 0, 0x222e0, Tz__ChgWeapon__LoadWeaponThread, 4096);
     r[1] = a;
     r[2] = b;
     r[3] = c;
@@ -292,7 +302,8 @@ u32 Tz__ChgWeapon__LoadWeaponThread(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z31Tz_
 // 00292550: moved to src/anon/unit_00290f78.cpp
 
 u32 Tz__ChgWeapon__LoadWeaponThread(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__PARTY__ChangeWeapon(a0, ((u32)(*(u32*)((u32)(a0) + 4u))), ((u32)(*(u32*)((u32)(a0) + 8u))), ((u32)(*(u32*)((u32)(a0) + 12u))));
+    TASK* t = (TASK*)a0;
+    return YS__PARTY__ChangeWeapon(a0, t->user[0], t->user[1], t->user[2]);
 }
 }  // namespace n002933b8
 
@@ -427,7 +438,7 @@ extern s16* D_0035f4e8 asm("D_0035f4e8");
 s32 Tz__ChgWeapon__isExist(void) asm("Tz__ChgWeapon__isExist");
 s32 Tz__ChgWeapon__isExist(void) {
     s32 r = 0;
-    if (!TASK_MANAGER__hasTask(*(void**)(func_00103eb0() + 4), (void*)Tz__ChgWeapon__LoadWeaponThread)) {  // list_contains_id
+    if (!TASK_MANAGER__hasTask((void*)((Ta80Sys*)func_00103eb0())->task_mgr, (void*)Tz__ChgWeapon__LoadWeaponThread)) {  // list_contains_id
         s16* p = D_0035f4e8;
         for (s32 i = 0; i < 8; i++, p += 3) {
             if (*p >= 0) { r = 1; break; }
@@ -541,7 +552,7 @@ void chgmember_start_load_thread(void) {
         D_0035f4f8 = 0;
         D_0035f4fa = 0;
         func_00170320(5100);
-        TASK_MANAGER__create_thread(*(u32*)(func_00103eb0() + 4), 0, 0x222e0, func_00293848, 4096);
+        TASK_MANAGER__create_thread(((Ta80Sys*)func_00103eb0())->task_mgr, 0, 0x222e0, func_00293848, 4096);
     }
 }
 }  // namespace n002937c0
@@ -589,7 +600,7 @@ u32 ChgMember::isLoadFinish() {
     if (D_0035f4f9 == 0) {
         return 0;
     }
-    if (TASK_MANAGER__hasTask(*(u32*)(func_00103eb0() + 4), (u32)&D_00293848) != 0) {  // list_contains_id
+    if (TASK_MANAGER__hasTask(((Ta80Sys*)func_00103eb0())->task_mgr, (u32)&D_00293848) != 0) {  // list_contains_id
         return 0;
     }
     return (YS__CACHE_BUFF__IsFlushing() ^ 1) & 0xff;
@@ -661,13 +672,14 @@ void func_00170888(u8*) asm("func_00170888");
 void task(u8* p) asm("D_00293b08");
 void task(u8* p) {
     u8 buf[16];
-    s32 t = *(s32*)(p + 4);
+    TASK* task = (TASK*)p;
+    s32 t = (s32)task->user[0];
     if (t) {
-        YS__CHANGEIN__CHANGEIN(buf, 1, t, *(s32*)(p + 8));
+        YS__CHANGEIN__CHANGEIN(buf, 1, t, (s32)task->user[1]);
         YS__CHANGEIN__exec(buf, p);
         func_00170888(p);
     }
-    party_move_member_to_last(func_001a8bd0(-1), *(s32*)(p + 12));
+    party_move_member_to_last(func_001a8bd0(-1), (s32)task->user[2]);
 }
 }  // namespace g00293b08
 
@@ -683,7 +695,7 @@ u32 ChgMember_isExec(void) asm("_ZN2Tz9ChgMember18isExecChangeMemberEv");
 /*TARGET 00293b70*/
 u32 ChgMember_isExec(void) asm("_ZN2Tz9ChgMember18isExecChangeMemberEv");
 u32 ChgMember_isExec(void) {
-    return TASK_MANAGER__hasTask(*(u32*)(func_00103eb0() + 4), func_00293b08);  // list_contains_id
+    return TASK_MANAGER__hasTask(((Ta80Sys*)func_00103eb0())->task_mgr, func_00293b08);  // list_contains_id
 }
 }  // namespace n00293b70
 
@@ -994,11 +1006,11 @@ void func_00294020(u32* bits)
 namespace Tz { // method 002941a8
 /*TARGET 002941a8*/
 u32 JmInfo::isWorldOpen(JmWorldDataInfo const* info) {
-    u32 r15 = (u32)(s32)(*(s8*)((u32)info + (s32)(0)));
+    u32 r15 = (u32)(s32)info->world;
     r15 = ((s32)r15 < (16));
     u32 r2 = 1u;
     if (r15 != 0u) {
-        u32 r4 = (u32)(*(u16*)((u32)info + (s32)(8)));
+        u32 r4 = (u32)info->progress_flag;
         r2 = YS::PROGRESS::CheckFlag((s32)r4);
     }
     return r2;
@@ -1010,7 +1022,7 @@ namespace Tz { // method 002941d8
 /*TARGET 002941d8*/
 u32 JmInfo::isWorldChgName(JmWorldDataInfo const* info) {
     u32 r2 = 0u;
-    u32 r15 = (u32)(*(u16*)((u32)info + (s32)(14)));
+    u32 r15 = (u32)info->chgname_flag;
     u32 r4 = r15;
     if (r15 != 0u) {
         r2 = YS::PROGRESS::CheckFlag((s32)r4);
@@ -1029,7 +1041,7 @@ u8 func_002941d8(u8*) asm("func_002941d8");
 s32 Tz__JmInfo__GetStoryLog(s32 id) asm("Tz__JmInfo__GetStoryLog");
 s32 Tz__JmInfo__GetStoryLog(s32 id) {
     u8* t = func_00294000(0);
-    s32 n = *(s32*)(t + 8);
+    s32 n = ((Tz::JmDataTable*)t)->count;
     u8* e = t + 16;
     for (s32 i = 0; i < n; i++, e += 16) {
         if (*(s8*)e == id) return func_002941d8(e);
@@ -1042,7 +1054,7 @@ s32 Tz__JmInfo__GetStoryLog(s32 id) {
 namespace Tz { // method 00294268
 /*TARGET 00294268*/
 u32 JmInfo::isEnableStory(JmStoryDataInfo const* info) {
-    u32 r4 = (u32)(*(u16*)((u32)info + (s32)(10)));
+    u32 r4 = (u32)info->progress_flag;
     u32 r2 = YS::PROGRESS::CheckFlag((s32)r4);
     r2 = ((u32)0u < (u32)r2);
     return r2;
@@ -1076,7 +1088,7 @@ void jminfo_get_story_msg_ids(s32 id, u32* a, u32* b) {
     *b = 0x8adc;
     *a = 0x8adc;
     u8* base = t + 16;
-    for (s32 i = 0; i < *(s32*)(t + 8); i++) {
+    for (s32 i = 0; i < ((Tz::JmDataTable*)t)->count; i++) {
         u8* e = base + i * 12;
         if (*(s8*)e == id && func_00294268(e)) {
             *a = ((UH_294288*)(e + 4))->h;
@@ -1091,7 +1103,7 @@ void jminfo_get_story_msg_ids(s32 id, u32* a, u32* b) {
 namespace Tz { // method 00294348
 /*TARGET 00294348*/
 u32 JmInfo::isEnableAlbum(JmAlbumDataInfo const* info) {
-    u32 r4 = (u32)(*(u16*)((u32)info + (s32)(6)));
+    u32 r4 = (u32)info->progress_flag;
     u32 r2 = YS::PROGRESS::CheckFlag((s32)r4);
     r2 = ((u32)0u < (u32)r2);
     return r2;
@@ -1102,11 +1114,11 @@ u32 JmInfo::isEnableAlbum(JmAlbumDataInfo const* info) {
 namespace Tz { // method 00294368
 /*TARGET 00294368*/
 u32 JmInfo::GetDefeatCnt(JmCharaDataInfo const* info) {
-    u32 r15 = (u32)(*(u16*)((u32)info + (s32)(16)));
+    u32 r15 = (u32)info->flags;
     r15 = (u32)(r15 & 0x0800u);
     u32 r2 = 0u;
     if (r15 != 0u) {
-        u32 r4 = (u32)(*(u16*)((u32)info + (s32)(12)));
+        u32 r4 = (u32)info->chara;
         r2 = GetCharaData(r4);
         u32 r16 = (u32)(*(u16*)((u32)r2 + (s32)(76)));
         r2 = JiminyGetBase();
@@ -1136,7 +1148,7 @@ u32 test_bit_global_array(u32 a0) {  // test_bit_global_array
 namespace Tz { // method 002943e8
 /*TARGET 002943e8*/
 u32 JmInfo::isHaveAnsem(JmAnsemDataInfo const* info) {
-    u32 r4 = (u32)(*(u16*)((u32)info + (s32)(0)));
+    u32 r4 = (u32)info->id;
     u32 r2 = HasAnsemEntry(r4);
     r2 = ((u32)0u < (u32)r2);
     return r2;
@@ -1183,7 +1195,7 @@ s32 Tz__JmInfo__isEnableDiagramChara(u16* o) {  // record_lookup_success
 namespace Tz { // method 002944d0
 /*TARGET 002944d0*/
 u32 JmInfo::isEnableLimit(JmLimitDataInfo const* info) {
-    u32 r4 = (u32)(*(u16*)((u32)info + (s32)(0)));
+    u32 r4 = (u32)info->id;
     u32 r2 = GetLimitEntry(r4);
     r4 = r2;
     r2 = IsLimitEnabled(r4);
@@ -1374,7 +1386,7 @@ void Tz__JmWorldSel__Setup(void)
                 s32 c = *e;
                 if (r || func_00276c18()) {
                     func_00138c10(func_002891b8(jiminy_list_sel, cnt), 173);
-                    *(s32*)(func_002891b8(jiminy_list_sel, cnt) + 392) = -1;
+                    ((dk::SpriteLayout*)func_002891b8(jiminy_list_sel, cnt))->field_188 = -1;
                     if (r) {
                         if (Tz__JmNewInfo__isWorldNew(c)) func_00138c10((u8*)&bb->e[cnt + 32], Tz__JmNewInfo__isWorldHist(c) ? D_003746b8 : D_003746b4);
                         if (Tz__JmComplete__isWorldComp(c)) func_00138c10((u8*)&bb->e[cnt], 176);
@@ -1644,7 +1656,7 @@ void Tz__JmWorldSel__CreateGra(u8 flag) {
     s32 v;
     s32 cnt = 0;
     u8* t = func_00294000(0);
-    s32 n = *(s32*)(t + 8);
+    s32 n = ((Tz::JmDataTable*)t)->count;
     v = D_0035f3d4 + 1;
     u8* base = t + 16;
     if (n > 0) {
@@ -1667,7 +1679,7 @@ void Tz__JmWorldSel__CreateGra(u8 flag) {
                 u8* p = o + 0x4398;
                 dk__Sprite__create(p, v, x, a2, q, 0);
                 a += 416;
-                *(s32*)(o + 0x4520) = m;
+                ((dk::SpriteLayout*)(o + 0x4398))->field_188 = m;
                 func_00139620(p);
                 a2 += 416;
                 o[0x452d] = 1;
@@ -1697,7 +1709,7 @@ s32 Tz__JmWorldSel__GetCur2Idx(s32 k) {
     s32 res = -1;
     u8* t = func_00294000(0);
     u8* base = t + 16;
-    for (s32 i = 0; i < *(s32*)(t + 8); i++) {
+    for (s32 i = 0; i < ((Tz::JmDataTable*)t)->count; i++) {
         u8* e = base + i * 16;
         if (*(s8*)e < 16 && (func_002941a8(e) || func_00276c18())) {
             cnt++;
@@ -1787,7 +1799,7 @@ struct E2953 { s8 id; u8 pad[15]; };
 E2953* Tz__JmWorldSel__GetId2Info(s32 id) asm("Tz__JmWorldSel__GetId2Info");
 E2953* Tz__JmWorldSel__GetId2Info(s32 id) {
     u8* t = func_00294000(0);
-    s32 n = *(s32*)(t + 8);
+    s32 n = ((Tz::JmDataTable*)t)->count;
     E2953* e = (E2953*)(t + 16);
     s32 i;
     for (i = 0; i < n; i++) {
@@ -1898,7 +1910,7 @@ void Tz__JmWorldSel__DrawUpdate(void) {
     s32 n = func_0028afa8(jiminy_list_sel);
     s32 cur = func_0028b040(jiminy_list_sel);
     for (; i < n; i++) {
-        if (*(s32*)(func_002891b8(jiminy_list_sel, i) + 388) == 172) func_00138c10(func_002891b8(jiminy_list_sel, i), 173);
+        if (((dk::SpriteLayout*)func_002891b8(jiminy_list_sel, i))->field_184 == 172) func_00138c10(func_002891b8(jiminy_list_sel, i), 173);
         if (i == cur) func_00138c10(func_002891b8(jiminy_list_sel, i), 172);
     }
 }

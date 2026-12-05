@@ -17,7 +17,7 @@ struct Se3dNode {
     u8 pad_0x20[0x4];
     u32 flags;           // 0x24, 4: volume * 0.8 (muted bg se), 8: stop
     s16 volume;          // 0x28
-    u8 pad_0x2a[0x2];
+    u16 field_2a;        // 0x2a, 0 for se nodes; set by the iop/vsb voice inits
     s16 field_2c;        // 0x2c
     u16 polygon;         // 0x2e, polygon id passed to dk__POLYGONSE__calc
     u8 state;            // 0x30, 4 once destroyed
@@ -30,6 +30,7 @@ U2BB8B0_CHECK(Se3dNode, bank, 0x18);
 U2BB8B0_CHECK(Se3dNode, next, 0x1c);
 U2BB8B0_CHECK(Se3dNode, flags, 0x24);
 U2BB8B0_CHECK(Se3dNode, volume, 0x28);
+U2BB8B0_CHECK(Se3dNode, field_2a, 0x2a);
 U2BB8B0_CHECK(Se3dNode, field_2c, 0x2c);
 U2BB8B0_CHECK(Se3dNode, polygon, 0x2e);
 U2BB8B0_CHECK(Se3dNode, state, 0x30);

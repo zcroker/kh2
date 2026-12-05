@@ -1,5 +1,7 @@
 #include "../common/types.h"
 #include "../yasui/libys/target.hpp"
+#include "../global/task.h"
+#include "unit_00185d10_obj.h"
 
 // 0x1a6a10-0x1a7588: a small buffer cache (8 entries keyed by id), field object
 // helpers, menu flag bits, and two window "job" tasks that hold a target object while
@@ -20,6 +22,8 @@ struct V4 {
 } __attribute__((aligned(16)));
 
 struct JobTask { u32 f0; u32 p; };
+// Job buffer handle: pool and the buffer taken from it.
+struct JobBuf { u32 pool; u32 buf; };
 struct WinMsg { u16 type; u16 pad; u32 arg; };
 struct WinTask { u8 pad[16]; u32 task; };
 struct CacheEnt { u32 key; u8* buf; };
@@ -100,20 +104,20 @@ void YS__FIELDOBJ__ctor_base(u8* p, u32 a, u32 b) asm("YS__FIELDOBJ__ctor_base")
 void YS__FIELDOBJ__ctor_base(u8* p, u32 a, u32 b) {
     f_btlobj_ctor(p, a, 4, b);
     *(void**)p = D_00350910;
-    *(u32*)(p + 1416) |= 0x100;
-    *(u32*)(p + 944) = 3;
-    ((B600*)(p + 1536))->m = 1;
-    *(u32*)(p + 2748) |= 4;
+    ((YsBtlObj*)p)->flags_588 |= 0x100;
+    ((YsBtlObj*)p)->field_3b0 = 3;
+    ((B600*)&((YsBtlObj*)p)->flags_600)->m = 1;
+    ((YsBtlObj*)p)->field_abc[0] |= 4;
 }
 
 void YS__FIELDOBJ__FIELDOBJ(u8* p, u32 a, u32 b) asm("YS__FIELDOBJ__FIELDOBJ");
 void YS__FIELDOBJ__FIELDOBJ(u8* p, u32 a, u32 b) {
     f_btlobj_ctor(p, a, 4, b);
     *(void**)p = D_00350910;
-    *(u32*)(p + 1416) |= 0x100;
-    *(u32*)(p + 944) = 3;
-    ((B600*)(p + 1536))->m = 1;
-    *(u32*)(p + 2748) |= 4;
+    ((YsBtlObj*)p)->flags_588 |= 0x100;
+    ((YsBtlObj*)p)->field_3b0 = 3;
+    ((B600*)&((YsBtlObj*)p)->flags_600)->m = 1;
+    ((YsBtlObj*)p)->field_abc[0] |= 4;
 }
 
 // ---- field object history ----
@@ -155,20 +159,20 @@ u32 MENUFLAG_Check(u32 n) {
 
 void job_buffer_free(u32 a0) asm("job_buffer_free");
 void job_buffer_free(u32 a0) {
-    u32 p = *(u32*)(a0 + 4);
+    u32 p = ((JobBuf*)a0)->buf;
     if (p != 0u) f_pool_free(p);
 }
 
 void YS__SYSRC__dtor(u32 a0) asm("YS__SYSRC__dtor");
 void YS__SYSRC__dtor(u32 a0) {
-    u32 p = *(u32*)(a0 + 4);
+    u32 p = ((JobBuf*)a0)->buf;
     if (p != 0u) f_pool_free(p);
 }
 
 void YS__TEST_LIBRETTO__ExecThread(u32 a0, u32 a1, u32 a2, u32 a3) {
-    if (f_pool_alive(*(u32*)(a0 + 4), a1, a2, a3) == 0u) {
-        f_pool_free(*(u32*)(a0 + 4));
-        *(u32*)(a0 + 4) = 0;
+    if (f_pool_alive(((JobBuf*)a0)->buf, a1, a2, a3) == 0u) {
+        f_pool_free(((JobBuf*)a0)->buf);
+        ((JobBuf*)a0)->buf = 0;
     }
 }
 
@@ -178,7 +182,7 @@ void job_start_with_buffer(u32* p, u32 b, S20* src, u32 d, u32 e) {
     if (!p[1]) p[1] = f_pool_alloc(p[0], e);
     ((JobW*)&s_job_obj)->b = b;
     ((JobW*)&s_job_obj)->s = *src;
-    *(u32**)(f_task_start(1, 15000, d, 4096) + 4) = p;
+    ((TASK*)f_task_start(1, 15000, d, 4096))->user[0] = (u32)p;
 }
 
 void func_001a6ef0(JobTask* t) asm("func_001a6ef0");
@@ -207,9 +211,9 @@ void func_001a6ef0(JobTask* t) {
     V4 pos;
     pos = f_tgt_pos(tg);
     f_obj_look(((u8**)tg)[-1], pos - *f_obj_pos(((u8**)tg)[-1]));
-    if (*(u32*)(o + 1416) & 8) f_npc_before(o);
+    if (((YsBtlObj*)o)->flags_588 & 8) f_npc_before(o);
     f_job_poll(p, (u32)t);
-    if (*(u32*)(o + 1416) & 8) f_npc_after(o);
+    if (((YsBtlObj*)o)->flags_588 & 8) f_npc_after(o);
     if (!f_event_exec()) {
         f_unlock(0);
         f_rec_restore(12);
@@ -274,18 +278,18 @@ void func_001a7108(JobTask* t) {
     V4 dir;
     s32 i;
     u8* m;
-    *(u32*)(*(u8**)(s_job_obj + 2880) + 44) |= 1;
+    *(u32*)(((YsBtlObj*)s_job_obj)->lockon + 44) |= 1;
     ys_status_flags |= 0x100;
-    *(u32*)((u8*)s_job_tgt.m_obj + 264) |= 4;
+    *&((YsBtlObj*)s_job_tgt.m_obj)->flags_108 |= 4;
     pos = f_tgt_pos(&((Job*)&s_job_obj)->tgt);
     f_obj_look(s_job_obj, pos - *f_obj_pos(s_job_obj));
-    f_tgt_lock(&s_job_tgt, !(*(u32*)(o + 1416) & 8) || f_npc_check(o));
+    f_tgt_lock(&s_job_tgt, !(((YsBtlObj*)o)->flags_588 & 8) || f_npc_check(o));
     for (i = 0; i < 3; i++) {
         m = f_party_get(i);
-        if (m && !(*(u32*)(m + 2040) & 0x10)) f_member_face(m + 2092, 1.0f, 0.0f, 10.0f);
+        if (m && !(((YsBtlObj*)m)->flags_7f8 & 0x10)) f_member_face(((YsBtlObj*)m)->fade_82c, 1.0f, 0.0f, 10.0f);
     }
     dir = f_obj_dir(o);
-    if (*(u32*)(o + 1416) & 8) {
+    if (((YsBtlObj*)o)->flags_588 & 8) {
         f_npc_face(o, f_obj_pos(s_job_obj), 0.0f);
     } else {
         f_obj_set_dir(o, *f_obj_pos(s_job_obj) - *f_obj_pos(o));
@@ -296,18 +300,18 @@ void func_001a7108(JobTask* t) {
     if (!f_event_exec()) {
         f_obj_set_dir(o, dir);
         f_texanm_stop(o, 33);
-        if (*(u32*)(o + 1416) & 8) f_npc_end(o);
+        if (((YsBtlObj*)o)->flags_588 & 8) f_npc_end(o);
         else f_motion_set(o + 320, 0, 0.0f, 0.0f);
         f_tgt_unlock();
         f_task_wait((u32)t, 0);
         for (i = 0; i < 3; i++) {
             m = f_party_get(i);
-            if (m && !(*(u32*)(m + 2040) & 0x10)) f_member_face(m + 2092, 0.0f, 1.0f, 10.0f);
+            if (m && !(((YsBtlObj*)m)->flags_7f8 & 0x10)) f_member_face(((YsBtlObj*)m)->fade_82c, 0.0f, 1.0f, 10.0f);
         }
         f_unlock(0);
-        *(u32*)(*(u8**)(s_job_obj + 2880) + 44) &= ~1;
+        *(u32*)(((YsBtlObj*)s_job_obj)->lockon + 44) &= ~1;
         ys_status_flags &= ~0x100;
-        *(u32*)((u8*)s_job_tgt.m_obj + 264) &= ~4;
+        *&((YsBtlObj*)s_job_tgt.m_obj)->flags_108 &= ~4;
         f_rec_restore(12);
     }
 }
@@ -330,6 +334,6 @@ s32 func_001a7440(WinMsg* m, WinTask* t) {
 u8 win_wait_job_obj(void) asm("win_wait_job_obj");
 u8 win_wait_job_obj(void) {
     u32 v = f_win_busy();
-    *(u8**)(s_job.obj + 2480) = 0;
+    ((YsBtlObj*)s_job.obj)->field_9b0 = 0;
     return f_win_wait(s_job.obj, v);
 }

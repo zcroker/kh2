@@ -14,6 +14,7 @@
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
 #include "../tozawa/menu_sound.hpp"
+#include "unit_001a9130_structs.hpp"
 
 #ifndef QCOPY
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
@@ -211,11 +212,11 @@ u32 func_001a93e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r5 = (u32)((s32)0u + (4));
     r6 = 0u;
-    r4 = *(u32*)((u32)r4 + (s32)(12));
+    r4 = ((U1a9ObjData*)r4)->bar_c;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))bar_find_nth)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = 0u;
     if (r2 != 0u) {
-        r15 = *(u32*)((u32)r2 + (s32)(8));
+        r15 = ((U1a9BarEntry*)r2)->data;
     }
     r2 = r15;
     return r2;
@@ -230,11 +231,11 @@ u32 func_001a9420(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r5 = (u32)((s32)0u + (7));
     r6 = 0u;
-    r4 = *(u32*)((u32)r4 + (s32)(12));
+    r4 = ((U1a9ObjData*)r4)->bar_c;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))bar_find_nth)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = 0u;
     if (r2 != 0u) {
-        r15 = *(u32*)((u32)r2 + (s32)(8));
+        r15 = ((U1a9BarEntry*)r2)->data;
     }
     r2 = r15;
     return r2;
@@ -260,20 +261,20 @@ u8* bar_find_nth(u8*, s32, s32) asm("bar_find_nth");
 u32 YS__OBJDATA__get_kna(u8* o, s32 a, s32 b) asm("YS__OBJDATA__get_kna");
 u32 YS__OBJDATA__get_kna(u8* o, s32 a, s32 b) {
     u8* r = 0;
-    if (get_flag_bit0(*(u32*)(o + 20))) {
+    if (get_flag_bit0(((U1a9ObjData*)o)->bar_14)) {
         a *= 4;
-        if (b >= 0) r = func_001a97b8(*(u32*)(o + 20), a + b);
+        if (b >= 0) r = func_001a97b8(((U1a9ObjData*)o)->bar_14, a + b);
         if (!r) {
             for (b = 3; b >= 0; b--) {
-                r = func_001a97b8(*(u32*)(o + 20), a + b);
+                r = func_001a97b8(((U1a9ObjData*)o)->bar_14, a + b);
                 if (r) break;
             }
         }
     } else {
-        r = func_001a97b8(*(u32*)(o + 20), a);
+        r = func_001a97b8(((U1a9ObjData*)o)->bar_14, a);
     }
     u8* v;
-    if (r && (v = bar_find_nth(r, 9, 0)) != 0) return *(u32*)(v + 8);
+    if (r && (v = bar_find_nth(r, 9, 0)) != 0) return ((U1a9BarEntry*)v)->data;
     return 0;
 }
 } // n001a9458
@@ -286,11 +287,11 @@ u32 func_001a9528(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r5 = (u32)((s32)0u + (18));
     r6 = 0u;
-    r4 = *(u32*)((u32)r4 + (s32)(12));
+    r4 = ((U1a9ObjData*)r4)->bar_c;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))bar_find_nth)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = 0u;
     if (r2 != 0u) {
-        r15 = *(u32*)((u32)r2 + (s32)(8));
+        r15 = ((U1a9BarEntry*)r2)->data;
     }
     r2 = r15;
     return r2;
@@ -307,9 +308,9 @@ void YS__OBJDATA__start_model_effect(u8* self, s32 a1, s32 a2, s32* out) {
     s32 v = func_001a9528(self);
     if (!v) return;
     ryj__PAX__init(a2, v);
-    u8* o = *(u8**)(self + 8);
+    u8* o = (u8*)((U1a9ObjData*)self)->model;
     s32 i;
-    switch (*(u16*)(o + 76)) {
+    switch (((U1a9Model*)o)->field_4c) {
     case 5013:
         for (i = 0; i < 3; i++) out[i] = ryj__PAX__start(a2, i, 0, 1, 0, a1);
         break;
@@ -359,7 +360,7 @@ u32 get_flag_bit0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r2 = 0u;
     if (r4 != 0u) {
-        r15 = *(u32*)((u32)r4 + (s32)(12));
+        r15 = ((U1a9BarHdr*)r4)->flags;
         r2 = (u32)(r15 & 0x0001u);
     }
     return r2;
@@ -373,7 +374,7 @@ u32 func_001a9798(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r2 = 0u;
     if (r4 != 0u) {
-        r15 = *(u32*)((u32)r4 + (s32)(12));
+        r15 = ((U1a9BarHdr*)r4)->flags;
         r15 = (u32)(r15 & 0x0002u);
         r2 = ((u32)0u < (u32)r15);
     }
@@ -392,7 +393,7 @@ u32 func_001a97b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))bar_find_nth)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = 0u;
     if (r2 != 0u) {
-        r15 = *(u32*)((u32)r2 + (s32)(8));
+        r15 = ((U1a9BarEntry*)r2)->data;
     }
     r2 = r15;
     return r2;
@@ -428,7 +429,7 @@ u32 func_001a9808(u32 a0, s32 a1) {
 
     u32 a1v = sys_ftst[0];
     u32 a3v = 80;
-    u32 a2v = *(u32*)(a1v + 4);
+    u32 a2v = ((U1a9Ftst*)a1v)->count;
     u32 v0 = bsearch(a0, a1v + 8, a2v, a3v, (u32)func_001a97f8);
     return v0 + (s0 << 2) + 4;
 }
@@ -488,17 +489,17 @@ void YS__MESSAGEDRAW__set_font_size(char* t, int n) asm("YS__MESSAGEDRAW__set_fo
 void YS__MESSAGEDRAW__set_font_size(char* t, int n) {
     float f;
     if (n) {
-        f = (float)n / (float)*(u8*)(*(u32*)(t + 4) + 17);
+        f = (float)n / (float)((U1a9Font*)((U1a9MessageDraw*)t)->font)->size_11;
     } else {
         f = 1.0f;
     }
-    *(float*)(t + 56) = f;
-    *(float*)(t + 40) = f;
-    u32 o = *(u32*)(t + 8);
+    ((U1a9MessageDraw*)t)->measure.scale_14 = f;
+    ((U1a9MessageDraw*)t)->measure.scale_4 = f;
+    u32 o = ((U1a9MessageDraw*)t)->msg;
     if (o) {
-        S6 s = *(S6*)(t + 36);
-        message_measure_text(o, *(u32*)(t + 4), &s, t + 80);
-        YS__MESSAGEDRAW__set_page(t, *(u32*)(t + 8));
+        S6 s = *(S6*)&((U1a9MessageDraw*)t)->measure;
+        message_measure_text(o, ((U1a9MessageDraw*)t)->font, &s, ((U1a9MessageDraw*)t)->text);
+        YS__MESSAGEDRAW__set_page(t, ((U1a9MessageDraw*)t)->msg);
     }
 }
 } // n001a9970
@@ -930,8 +931,8 @@ namespace n001aa668 {
 u32 YS__MESSAGEDRAW__set_page(u32, u32, u32, u32) asm("YS__MESSAGEDRAW__set_page");
 u32 YS__MESSAGEDRAW__set_window(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__MESSAGEDRAW__set_window");
 u32 YS__MESSAGEDRAW__set_window(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)(a0) + 24u) = (u32)(a1);
-    return YS__MESSAGEDRAW__set_page(a0, ((u32)(*(u32*)((u32)(a0) + 12u))), a2, a3);
+    ((U1a9MessageDraw*)a0)->window = (u32)(a1);
+    return YS__MESSAGEDRAW__set_page(a0, ((u32)((U1a9MessageDraw*)a0)->page), a2, a3);
 }
 } // n001aa668
 
@@ -941,7 +942,7 @@ u32 message_next_page(...) asm("message_next_page");
 void YS__MESSAGEDRAW__set_page(...) asm("YS__MESSAGEDRAW__set_page");
 u32 messagedraw_try_next_page(u32 a0) asm("messagedraw_try_next_page");
 u32 messagedraw_try_next_page(u32 a0) {
-    u32 r = message_next_page(*(u32*)(a0 + 0xC));
+    u32 r = message_next_page(((U1a9MessageDraw*)a0)->page);
     u32 out = 0;
     if (r != 0u) {
         YS__MESSAGEDRAW__set_page(a0, r);
@@ -956,8 +957,8 @@ namespace n001aa6d0 {
 u32 YS__MESSAGEDRAW__set_page(u32, u32, u32, u32) asm("YS__MESSAGEDRAW__set_page");
 u32 YS__MESSAGEDRAW__set_line_space(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__MESSAGEDRAW__set_line_space");
 u32 YS__MESSAGEDRAW__set_line_space(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)(a0) + 48u) = (u32)(a1);
-    return YS__MESSAGEDRAW__set_page(a0, ((u32)(*(u32*)((u32)(a0) + 12u))), a2, a3);
+    ((U1a9MessageDraw*)a0)->measure.line_space = (u32)(a1);
+    return YS__MESSAGEDRAW__set_page(a0, ((u32)((U1a9MessageDraw*)a0)->page), a2, a3);
 }
 } // n001aa6d0
 
@@ -965,7 +966,7 @@ u32 YS__MESSAGEDRAW__set_line_space(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001aa6f0 {
 u32 YS__MESSAGEDRAW__AlignDrawPos(u32 a0, u32 a1) asm("YS__MESSAGEDRAW__AlignDrawPos");
 u32 YS__MESSAGEDRAW__AlignDrawPos(u32 a0, u32 a1) {
-    u32 alpha = ((a1 >> 24) * *(u8 *)(a0 + 63)) >> 7;
+    u32 alpha = ((a1 >> 24) * ((U1a9MessageDraw*)a0)->alpha) >> 7;
     if (alpha >= 256) {
         alpha = 255;
     }
@@ -1035,7 +1036,7 @@ void YS__MESSAGEDRAW__ENV__ENV(u32* p, u32 a) {
 namespace n001aa850 {
 void font_packet_alloc(s32* a0, s32 a1) asm("font_packet_alloc");
 void font_packet_alloc(s32* a0, s32 a1) {
-    qwbuf_alloc(a0 + 16, (*(s32*)(a0[0] + 0x18) * a1) + 1);
+    qwbuf_alloc(a0 + 16, (((U1a9Font*)a0[0])->field_18 * a1) + 1);
     s32 t15 = a0[18];
     a0[1] = 0;
     s32 t14 = t15;
@@ -1050,7 +1051,7 @@ namespace n001aa8a8 {
 u8 YS__FONT__make_packet_italic(u32, u32*, u32, u32, u32, u32, f32, f32) asm("YS__FONT__make_packet_italic");
 u8 font_packet_make_italic(u32* p, u32 a, u32 b, u32 c, u32 d) asm("font_packet_make_italic");
 u8 font_packet_make_italic(u32* p, u32 a, u32 b, u32 c, u32 d) {
-    return YS__FONT__make_packet_italic(p[0], p + 16, a, b, c, d, *(f32*)(p + 9), *(f32*)(p + 10));
+    return YS__FONT__make_packet_italic(p[0], p + 16, a, b, c, d, ((U1a9FontPacket*)p)->field_24, ((U1a9FontPacket*)p)->field_28);
 }
 } // n001aa8a8
 
@@ -1062,7 +1063,8 @@ void font_packet_put_glyph(u8* p, u32 a1, u32 a2, u32 a3, u32 a4) asm("font_pack
 void font_packet_put_glyph(u8* p, u32 a1, u32 a2, u32 a3, u32 a4)
 {
     NoTail g;
-    font_put_glyph(*(u32*)p, p + 64, a1, a2, a3, a4, *(u32*)(p + 56), *(f32*)(p + 36), *(f32*)(p + 40));
+    U1a9FontPacket* fp = (U1a9FontPacket*)p;
+    font_put_glyph(fp->font, fp->qwbuf, a1, a2, a3, a4, fp->field_38, fp->field_24, fp->field_28);
 }
 } // n001aa8f0
 

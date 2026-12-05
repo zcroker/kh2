@@ -13,6 +13,7 @@
 #include "../harata/libdk/sprite.hpp"
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_002c9998_structs.hpp"
 
 // ---- 002c9998 (from batch_w284.cpp)
 namespace n002c9998 {
@@ -33,7 +34,7 @@ void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 void dk__WM_GLANDING_INFO__dtor(u8* p) asm("dk__WM_GLANDING_INFO__dtor");
 void dk__WM_GLANDING_INFO__dtor(u8* p) {
     *(void**)p = dk_wm_glanding_info_vtable;
-    u32 x = *(u32*)(p + 9604);
+    u32 x = ((DkWmGlandingInfo*)p)->field_2584;
     func_00170950(x);
     D_00361e00 = (D_00361e00 == p) ? 0 : D_00361e00;
     ARR(8376, 9600)
@@ -41,16 +42,16 @@ void dk__WM_GLANDING_INFO__dtor(u8* p) {
     ARR(3480, 4704)
     ARR(2256, 3480)
     ARR(1032, 2256)
-    *(u32*)(p + 624) = (u32)dk_sprite_vtable;
+    ((DkWmGlandingInfo*)p)->sprite_vt_270 = (u32)dk_sprite_vtable;
     func_00239870(p + 648);
-    *(u32*)(p + 624) = (u32)dk_obj2d_vtable;
-    *(u32*)(p + 188) = (u32)dk_sprite_vtable;
+    ((DkWmGlandingInfo*)p)->sprite_vt_270 = (u32)dk_obj2d_vtable;
+    ((DkWmGlandingInfo*)p)->sprite_vt_bc = (u32)dk_sprite_vtable;
     func_00239870(p + 212);
-    *(u32*)(p + 188) = (u32)dk_obj2d_vtable;
-    *(u32*)(p + 28) = (u32)tz_layout_vtable;
+    ((DkWmGlandingInfo*)p)->sprite_vt_bc = (u32)dk_obj2d_vtable;
+    ((DkWmGlandingInfo*)p)->layout_vt_1c = (u32)tz_layout_vtable;
     YI__LAYOUT__dtor(p + 76);  // set_vtbl_36eae8_then_call
     YI__IMAGE_FREEZE__dtor(p + 52);  // set_vtbl_36eac8_then_call
-    *(u32*)(p + 28) = (u32)dk_obj2d_vtable;
+    ((DkWmGlandingInfo*)p)->layout_vt_1c = (u32)dk_obj2d_vtable;
     *(u32*)p = (u32)dk_obj2d_vtable;
 }
 #undef ARR
@@ -76,7 +77,7 @@ void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 void dk__WM_GLANDING_INFO__dtor_2(u8* p) asm("dk__WM_GLANDING_INFO__dtor_2");
 void dk__WM_GLANDING_INFO__dtor_2(u8* p) {
     *(void**)p = dk_wm_glanding_info_vtable;
-    u32 x = *(u32*)(p + 9604);
+    u32 x = ((DkWmGlandingInfo*)p)->field_2584;
     func_00170950(x);
     D_00361e00 = (D_00361e00 == p) ? 0 : D_00361e00;
     ARR(8376, 9600)
@@ -84,16 +85,16 @@ void dk__WM_GLANDING_INFO__dtor_2(u8* p) {
     ARR(3480, 4704)
     ARR(2256, 3480)
     ARR(1032, 2256)
-    *(u32*)(p + 624) = (u32)dk_sprite_vtable;
+    ((DkWmGlandingInfo*)p)->sprite_vt_270 = (u32)dk_sprite_vtable;
     func_00239870(p + 648);
-    *(u32*)(p + 624) = (u32)dk_obj2d_vtable;
-    *(u32*)(p + 188) = (u32)dk_sprite_vtable;
+    ((DkWmGlandingInfo*)p)->sprite_vt_270 = (u32)dk_obj2d_vtable;
+    ((DkWmGlandingInfo*)p)->sprite_vt_bc = (u32)dk_sprite_vtable;
     func_00239870(p + 212);
-    *(u32*)(p + 188) = (u32)dk_obj2d_vtable;
-    *(u32*)(p + 28) = (u32)tz_layout_vtable;
+    ((DkWmGlandingInfo*)p)->sprite_vt_bc = (u32)dk_obj2d_vtable;
+    ((DkWmGlandingInfo*)p)->layout_vt_1c = (u32)tz_layout_vtable;
     YI__LAYOUT__dtor(p + 76);  // set_vtbl_36eae8_then_call
     YI__IMAGE_FREEZE__dtor(p + 52);  // set_vtbl_36eac8_then_call
-    *(u32*)(p + 28) = (u32)dk_obj2d_vtable;
+    ((DkWmGlandingInfo*)p)->layout_vt_1c = (u32)dk_obj2d_vtable;
     *(u32*)p = (u32)dk_obj2d_vtable;
 }
 #undef ARR
@@ -119,7 +120,7 @@ static inline void Free(void* p) { Alloc* al = ((Holder*)dk_obj2d_heap)->al; al-
 void dk__WM_GLANDING_INFO__dtor_delete(u8* self) asm("dk__WM_GLANDING_INFO__dtor_delete");
 void dk__WM_GLANDING_INFO__dtor_delete(u8* self) {
     *(void**)self = &dk_wm_glanding_info_vtable;
-    func_00170950(*(s32*)(self + 0x2584));
+    func_00170950((s32)((DkWmGlandingInfo*)self)->field_2584);
     D_00361e00 = (D_00361e00 == self) ? 0 : D_00361e00;
     if (self + 0x20b8) {
         u8* p = self + 0x2580;
@@ -166,16 +167,16 @@ out0x8d0:;
         goto top0x408;
     }
 out0x408:;
-    *(void**)(self + 0x270) = &dk_sprite_vtable;
+    ((DkWmGlandingInfo*)self)->sprite_vt_270 = (u32)&dk_sprite_vtable;
     func_00239870(self + 0x288);
-    *(void**)(self + 0x270) = &dk_obj2d_vtable;
-    *(void**)(self + 0xbc) = &dk_sprite_vtable;
+    ((DkWmGlandingInfo*)self)->sprite_vt_270 = (u32)&dk_obj2d_vtable;
+    ((DkWmGlandingInfo*)self)->sprite_vt_bc = (u32)&dk_sprite_vtable;
     func_00239870(self + 0xd4);
-    *(void**)(self + 0xbc) = &dk_obj2d_vtable;
-    *(void**)(self + 0x1c) = &tz_layout_vtable;
+    ((DkWmGlandingInfo*)self)->sprite_vt_bc = (u32)&dk_obj2d_vtable;
+    ((DkWmGlandingInfo*)self)->layout_vt_1c = (u32)&tz_layout_vtable;
     YI__LAYOUT__dtor(self + 0x4c);
     YI__IMAGE_FREEZE__dtor(self + 0x34);
-    *(void**)(self + 0x1c) = &dk_obj2d_vtable;
+    ((DkWmGlandingInfo*)self)->layout_vt_1c = (u32)&dk_obj2d_vtable;
     *(void**)self = &dk_obj2d_vtable;
     Free(self);
 }
@@ -222,7 +223,7 @@ u32 func_002c9ed8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r15 = (u32)&D_003757e0;
     r16 = (u32)((s32)r4 + (188));
-    r14 = *(u32*)((u32)r4 + (s32)(9612));
+    r14 = ((DkWmGlandingInfo*)r4)->index_258c;
     r14 = (u32)(r14 << 1);
     r4 = r16;
     r14 = (u32)(r14 + r15);
@@ -259,7 +260,7 @@ void dk__WM_GLANDING_INFO__update(u8* a0) {
     u8* t6 = a0 + 188;
     u8* s0;
 
-    u32 t7 = *(u32*)(a0 + 24);
+    u32 t7 = ((DkWmGlandingInfo*)a0)->flags_18;
     t7 = t7 & 1;
     if (t7 != 0) {
         u32* vt = *(u32**)a0;
@@ -276,9 +277,9 @@ void dk__WM_GLANDING_INFO__update(u8* a0) {
         func_00139510(s0);
     }
 
-    t7 = *(u32*)(s1 + 24);
+    t7 = ((DkWmGlandingInfo*)s1)->flags_18;
     t7 = t7 | 1;
-    *(u32*)(s1 + 24) = t7;
+    ((DkWmGlandingInfo*)s1)->flags_18 = t7;
     return;
 
 L_fail:
@@ -290,7 +291,7 @@ L_fail:
 namespace n002c9ff8 {
 void to_236830(u32) asm("to_236830");
 void func_002c9ff8(u8* p) asm("func_002c9ff8");
-void func_002c9ff8(u8* p) { to_236830(*(u32*)(p + 9600)); }
+void func_002c9ff8(u8* p) { to_236830(((DkWmGlandingInfo*)p)->handle_2580); }
 }  // namespace n002c9ff8
 
 // ---- 002ca010 (from batch_w53.cpp)
@@ -308,11 +309,11 @@ void dk__WM_GLANDING_INFO__start(u32 a) {
     if (func_002cab58(a)) return;
     u8* c = D_00361e00;
     if (c) {
-        if (*(u32*)(c + 9608) == a) return;
+        if (((DkWmGlandingInfo*)c)->id_2588 == a) return;
         func_002c9f20(c);
         D_00361e00 = 0;
     }
-    u8* al = *(u8**)(dk_obj2d_heap + 20);
+    u8* al = ((DkObj2dHeap*)dk_obj2d_heap)->al;
     void* m = (**(AllocFn**)al)(al, 9616, 0);
     dk__WM_GLANDING_INFO__WM_GLANDING_INFO(m, a);
 }

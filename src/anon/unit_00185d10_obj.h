@@ -45,13 +45,18 @@ struct YsBtlObj {
     u8 pad_0x490[0x88];
     u8 stop[0x70];         // 0x518 YS::STOP (is_star)
     u32 flags_588;         // 0x588
-    u8 pad_0x58c[0x26c];
+    u8 pad_0x58c[0x74];
+    u32 flags_600;         // 0x600 (bits 3-6 set by the YS::FIELDOBJ constructor)
+    u8 pad_0x604[0x1f4];
     u32 flags_7f8;         // 0x7f8
     u8 pad_0x7fc[0x1c];
     u32 field_818;         // 0x818
     u8 pad_0x81c[0xc];
     u32 field_828;         // 0x828
-    u8 pad_0x82c[0x1c8];
+    u8 fade_82c[4];        // 0x82c YS::FADE sub-object (YS__FADE__start; size unknown)
+    u8 pad_0x830[0x180];
+    u8* field_9b0;         // 0x9b0 (cleared by win_wait_job_obj)
+    u8 pad_0x9b4[0x40];
     u8 target[0x14];       // 0x9f4 YS::TARGET
     u8 attack[0x9c];       // 0xa08 YS::OBJ_ATTACK
     s32 field_aa4;         // 0xaa4
@@ -82,7 +87,10 @@ YS_BTL_CHECK(YsBtlObj, field_484, 0x484);
 YS_BTL_CHECK(YsBtlObj, sheet, 0x48c);
 YS_BTL_CHECK(YsBtlObj, stop, 0x518);
 YS_BTL_CHECK(YsBtlObj, flags_588, 0x588);
+YS_BTL_CHECK(YsBtlObj, flags_600, 0x600);
 YS_BTL_CHECK(YsBtlObj, flags_7f8, 0x7f8);
+YS_BTL_CHECK(YsBtlObj, fade_82c, 0x82c);
+YS_BTL_CHECK(YsBtlObj, field_9b0, 0x9b0);
 YS_BTL_CHECK(YsBtlObj, field_818, 0x818);
 YS_BTL_CHECK(YsBtlObj, field_828, 0x828);
 YS_BTL_CHECK(YsBtlObj, target, 0x9f4);
