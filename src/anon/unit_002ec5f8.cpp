@@ -209,8 +209,8 @@ extern "C" void Ts__ACTION_SKATEBOARDEDGE__Jump(u8* p, u128* v, s32 n)
     YS__OBJ__prepare_jump(p, &tmp);
     p[1300] = 8;
     Ts__skateboard_motion_start(p, n, 0.0f);
-    ((YsObj*)p)->field_100 = n + 1;
-    ((YsObj*)p)->field_104 = n + 2;
+    ((YsObj*)p)->jump_fall_motion = n + 1;
+    ((YsObj*)p)->jump_land_motion = n + 2;
 }
 }
 

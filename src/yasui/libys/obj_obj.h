@@ -152,10 +152,10 @@ struct YsObj {
     s32 field_98;                   // 0x098
     u8 field_9c[0x24];              // 0x09c
     f32 field_c0[4];                // 0x0c0
-    f32 field_d0;                   // 0x0d0
+    f32 jump_time;                   // 0x0d0
     union {
-        f32 field_d4;               // 0x0d4
-        u32 field_d4_u;
+        f32 jump_up_time;               // 0x0d4
+        u32 jump_up_time_u;
     };
     f32 field_d8;                   // 0x0d8
     union {
@@ -172,12 +172,12 @@ struct YsObj {
     f32 field_f8;                   // 0x0f8
     u32 field_fc;                   // 0x0fc
     union {
-        s32 field_100;              // 0x100
-        u32 field_100_u;
+        s32 jump_fall_motion;              // 0x100
+        u32 jump_fall_motion_u;
     };
     union {
-        s32 field_104;              // 0x104
-        u32 field_104_u;
+        s32 jump_land_motion;              // 0x104
+        u32 jump_land_motion_u;
     };
     u32 flags_108;                  // 0x108
     u32 flags_10c;                  // 0x10c
@@ -186,7 +186,7 @@ struct YsObj {
         u8 sub_110[4];              // 0x110 sub-object start (0x30 bytes in two views)
     };
     f32 move_speed_2;               // 0x114
-    f32 field_118;                  // 0x118
+    f32 jump_height;                  // 0x118
     f32 field_11c;                  // 0x11c
     f32 field_120;                  // 0x120
     u8 pad_0x124[8];

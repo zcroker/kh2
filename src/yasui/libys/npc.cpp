@@ -218,8 +218,8 @@ void func_0018afb0(YsNpc* p) {
     YsNpcVObj* o = p->ctl_npc;
     ((void (*)(YsNpcVObj*, YsNpc*, f32))o->vt[3])(o, p, 0.0f);
     p->flags_108 |= 0x4000000;
-    p->field_100 = -1;
-    p->field_104 = -1;
+    p->jump_fall_motion = -1;
+    p->jump_land_motion = -1;
 }
 }  // namespace n0018afb0
 

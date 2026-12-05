@@ -1109,8 +1109,8 @@ u32 YS__MISSION__IsCountWarning(s32 i) {
 
 // 001d8908 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8908 {
-void YS__MISSION__disable_count_part(u32 a0) asm("YS__MISSION__disable_count_part");
-void YS__MISSION__disable_count_part(u32 a0) {
+void YS__MISSION__DisableCount(u32 a0) asm("YS__MISSION__DisableCount");
+void YS__MISSION__DisableCount(u32 a0) {
     u32 s16 = a0;
 
     if (func_001bb4a0(s16) == 0) {
@@ -1136,8 +1136,8 @@ void YS__MISSION__disable_count_part(u32 a0) {
 
 // 001d8978 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8978 {
-void func_001d8978(u32 a0, u32 a1) asm("func_001d8978");
-void func_001d8978(u32 a0, u32 a1) {
+void YS__MISSION__SetCountWarningSe(u32 a0, u32 a1) asm("YS__MISSION__SetCountWarningSe");
+void YS__MISSION__SetCountWarningSe(u32 a0, u32 a1) {
     u32 s16 = a1;
     u32 s17 = a0;
 

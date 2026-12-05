@@ -73,7 +73,7 @@ struct W93Pl { u8 pad[2896]; s32 state; };
 s32 func_001bb7f8(void) asm("func_001bb7f8");
 void YS__PLAYER___OVR__dead(W93Pl*) asm("YS__PLAYER___OVR__dead");
 s32 YS__PLAYER__is_changing(W93Pl*) asm("YS__PLAYER__is_changing");
-void func_001d0eb8(W93Pl*) asm("func_001d0eb8");
+void YS__SORA__set_dead_action(W93Pl*) asm("YS__SORA__set_dead_action");
 void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void YS__CHANGEFORM__Dead(W93Pl*) asm("YS__CHANGEFORM__Dead");
 s32 func_001c8b48(void) asm("func_001c8b48");
@@ -97,19 +97,19 @@ void YS__SORA___OVR__dead(W93Pl* p)
             YS__CHANGEFORM__Dead(p);
             return;
         }
-        func_001d0eb8(p);
+        YS__SORA__set_dead_action(p);
         YS__SIGNAL__Call(90, 0);
         return;
     }
     YS__PLAYER___OVR__dead(p);
     if (func_001c8b48()) {
         if (W93Dead(p)) { YS__CHANGEFORM__Dead(p); return; }
-        func_001d0eb8(p);
+        YS__SORA__set_dead_action(p);
         gameover_create_mode2(p);
         return;
     }
     if (type_is_2_or_25()) {                    
-        func_001d0eb8(p);
+        YS__SORA__set_dead_action(p);
         gameover_create_mode3(p);
         return;
     }
@@ -118,7 +118,7 @@ void YS__SORA___OVR__dead(W93Pl* p)
         return;
     }
     if (func_001c8ab0() == 2) func_001d1408(p);
-    func_001d0eb8(p);
+    YS__SORA__set_dead_action(p);
     gameover_create(p);
 }
 }  // namespace n001d0d60
@@ -129,8 +129,8 @@ void YS__MOTION__start_2(...) asm("YS__MOTION__start_2");
 u32 func_001c0e60(...) asm("func_001c0e60");
 u32 func_0016bd60(...) asm("func_0016bd60");
 u32 func_001c0cd8(...) asm("func_001c0cd8");
-void func_001d0eb8(u8* a0) asm("_Z13func_001d0eb8Ph");
-void func_001d0eb8(u8* a0) {
+void YS__SORA__set_dead_action(u8* a0) asm("_Z25YS__SORA__set_dead_actionPh");
+void YS__SORA__set_dead_action(u8* a0) {
     u8* s0 = a0;
     if (func_001c0cd8(s0) != 0) {
         func_001c0e60(s0);

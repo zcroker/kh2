@@ -2778,7 +2778,7 @@ YS__MISSION__score_on_attack	001bbd58
 YS__MISSION__play_se_if	001bbe18
 YS__MISSION__set_flags528	001bbe38
 YS__MISSION__clear_flags528	001bbe78
-YS__MISSION__SetCountWarningSe	001bbf80
+YS__MISSION__get_count_warning_se	001bbf80
 _ZNK2YS13MISSION_TABLE12is_colosseumEv	001bc090
 mission_set_state_4	001bc0d0
 YS__MISSION__static_init_destruct	001bc188
@@ -2879,7 +2879,7 @@ unit_001c6c60__static_init_destruct	001c6c78
 unit_001c6c60__static_init	001c6e18
 YS__PRIZEOBJ__PRIZEOBJ	001c6e58
 YS__PRIZEOBJ__PRIZEOBJ_c1	001c6ea0
-_ZN2YS10MASSEFFECT7MANAGER10exec_zsortEv	001c6ee8
+YS__PRIZEOBJ___OVR_exec	001c6ee8
 YS__PRIZEOBJ__appear	001c6f10
 YS__PRIZEEFFECT__tick_timer	001c71b8
 _Z16u_call4_001c73e0jjjj	001c73e0
@@ -2995,7 +2995,7 @@ _ZN2YS6MICKEY9_OVR_execEv	001d05b8
 _ZN2YS10INDICATION7disableEv	001d07e0
 YS__MICKEY__IsExist	001d0820
 _ZN2YS3OBJ6VTABLEINS_5PARTYEE9leave_reqEPS0_	001d0ce8
-_ZN2YS4SORA10_OVR__deadEv	001d0eb8
+YS__SORA__set_dead_action	001d0eb8
 _ZN2YS6SUMMON3EndEv	001d1408
 _ZN2YS4SORA10GetEntryIdEi	001d1438
 _ZN2YS4SORA3GetEv	001d14a0
@@ -3171,8 +3171,8 @@ _ZN2YS7MISSION8SetCountEii	001d8618
 _ZN2YS7MISSION8AddCountEii	001d86a0
 _ZN2YS7MISSION8GetCountEi	001d87b8
 _ZN2YS7MISSION10ResetCountEi	001d8820
-YS__MISSION__disable_count_part	001d8908
-_ZN2YS7MISSION12DisableCountEi	001d8978
+YS__MISSION__DisableCount	001d8908
+YS__MISSION__SetCountWarningSe	001d8978
 _ZN2YS7MISSION11start_gaugeEPKNS_9MISSION2D5TABLEE	001d8b68
 YS__MISSION__SetGaugeParam	001d8bd0
 YS__MISSION__SetGauge	001d8c70
@@ -5091,7 +5091,7 @@ dk__WM_LANDING__static_init	002c5388
 dk__WM_EXIT__jumpGumiMenu	002c5418
 dk__WM_EXIT__jumpField	002c5460
 dk__WM_EXIT__WM_EXIT	002c54c8
-_ZN2YS10WORLDPOINT16GetDisableReasonEi	002c5508
+dk__WM_OBJ__WM_OBJ_base	002c5508
 dk__WM_OBJ__WM_OBJ	002c5558
 dk__WM_OBJ___OVR_pre_exec	002c55b0
 dk__WM_OBJ___OVR_post_exec	002c55f0
@@ -5387,7 +5387,7 @@ Ti__MG_EHSidecar__camera_matrix	002e2930
 _ZN2Ti12MG_EHSidecar18task_update_cameraEP4TASK	002e2c50
 Ti__MG_EHSidecar__task_update_camera_2	002e2c68
 Ti__MG_EHSidecar__task_post_exec	002e2c80
-_ZN2Ti12MG_EHSidecar17MoveToBeforePointEv	002e2d18
+Ti__MG_EHSidecar__current_move_to_next_point	002e2d18
 Ti__MG_EHSidecar__PlayPath	002e2d88
 _ZN2Ti12MG_EHSidecar15GetCurrentPointEv	002e2e18
 Ti__MG_EHSidecar__static_init_body	002e2e50
@@ -8165,7 +8165,7 @@ record408_alloc_init	0028cdb8
 vsb_voice_stop	002b96a4
 dk__WM_GLANDING__WM_GLANDING_2	002ca0e0
 Ti__Path__CreateActivePath	002cd1d8
-Ti__ACTION_AL_ESCAPE__calc_movement_slot	002e1908
+Ti__ACTION_AL_ESCAPE__calc_movement	002e1908
 dk__COUNTER__dtor	0031c1b0
 kn__FriendSaveRam__item2index	001145b0
 kn__ModelObj__removeProperty	0011ecc8
@@ -8686,7 +8686,7 @@ Tz__JmNewInfo__CheckTreasure	002ab448
 vsb_voice_pending_count	002b986c
 Ti__MGHachimitsu__obj_appear_ok	002d89b0
 Ti__MGHachimitsuPlayer__is_gopher_ready	002da308
-Ti__ACTION_AL_ESCAPE__calc_movement	002e17a0
+Ti__MG_ALEscape__calc_movement	002e17a0
 func_002ea360	002ea360
 dk__TIMER__dtor_delete	0031c368
 dk__GAUGE_FRIEND__dtor	0031d0f8

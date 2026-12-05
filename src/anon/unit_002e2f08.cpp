@@ -336,7 +336,7 @@ void Ti__MG_EHSidecar__PlayPath(s32, s32);
 s32 Ti__MG_EHSidecar__IsPointMoving(void);
 }
 s32 NPC_is_rtn_change_dir(void*) asm("_ZN2YS3NPC17is_rtn_change_dirEv");
-void MG_MoveToBeforePoint(void) asm("_ZN2Ti12MG_EHSidecar17MoveToBeforePointEv");
+extern "C" void Ti__MG_EHSidecar__current_move_to_next_point(void);
 s32 MG_GetCurrentPoint(void) asm("_ZN2Ti12MG_EHSidecar15GetCurrentPointEv");
 
 static FV2e3 s_vec;      // 0x1e2be20
@@ -567,7 +567,7 @@ static void trap_2e3e38(BD_VALUE* bd) {
 }
 
 void trap_eh22_path_move_before(BD_VALUE* bd) {
-    MG_MoveToBeforePoint();
+    Ti__MG_EHSidecar__current_move_to_next_point();
 }
 
 static void trap_2e3e68(BD_VALUE* bd) {

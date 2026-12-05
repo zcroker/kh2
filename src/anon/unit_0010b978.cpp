@@ -445,15 +445,15 @@ void kn__Friend__jump(u8* p, s32 n, f32 t)
     FriendObj10b978* f = (FriendObj10b978*)p;
     u8* c = f->ctl;
     if (c && stateIsOne(c)) return;
-    f32 m = f->field_118;
+    f32 m = f->jump_height;
     if (m < t) t = m;
     Vec4 v;
     v = *(Vec4*)f->movement;
     v.y = t;
     YS__OBJ__prepare_jump(p, v);
     YS__MOTION__start_2(f->motion, n, 0.0f, 0.0f);
-    f->field_100 = n + 1;
-    f->field_104 = n + 2;
+    f->jump_fall_motion = n + 1;
+    f->jump_land_motion = n + 2;
     f->flags_108 |= 0x10000;
 }
 }  // namespace n0010c940
@@ -484,8 +484,8 @@ void kn__Friend__startHop(u8* p, f32 a, f32 b, f32 c, f32 d, f32 e) {
     v.w = c;
     YS__OBJ__prepare_hop(p, v, e, d);
     YS__MOTION__start_2(f->motion, 3, 0.0f, 0.0f);
-    f->field_100 = 4;
-    f->field_104 = 5;
+    f->jump_fall_motion = 4;
+    f->jump_land_motion = 5;
 }
 }  // namespace n0010c9f8
 

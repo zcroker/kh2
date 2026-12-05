@@ -500,7 +500,7 @@ u32 YS__MISSION__info_flag_bit1(void) {
     return r;
 }
 
-u32 YS__MISSION__SetCountWarningSe(u32 a0) {
+u32 YS__MISSION__get_count_warning_se(u32 a0) {
     u32 s0 = a0;
     if (func_001bb4a0() != 0) {
         YsMission* p = func_001bbcb0();

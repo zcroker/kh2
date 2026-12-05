@@ -316,8 +316,8 @@ extern "C" void kn__ACTION_CHICKENLITTLE_FPS__party_jump(void* self, u8* obj, u8
     YS__OBJ__prepare_jump(obj, &v);
     obj[1300] = 9;
     YS__MOTION__start_2(obj + 320, w, 0.0f, 0.0f);
-    ((YsObj*)obj)->field_100_u = 4;
-    ((YsObj*)obj)->field_104_u = 5;
+    ((YsObj*)obj)->jump_fall_motion_u = 4;
+    ((YsObj*)obj)->jump_land_motion_u = 5;
 }
 
 extern "C" void kn__ACTION_CHICKENLITTLE_FPS_JUMP__jump(void* self, void* o, W1634Vec* q) {

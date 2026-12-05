@@ -73,7 +73,7 @@ s32 dk__WM_LANDING_LIST__createLandingList(W1938Mgr* m, s32 type, s32* out) {
 namespace n002cb378 {
 extern WmGumiRow D_00361e70[9] asm("D_00361e70");
 extern u8 D_00361ee8 asm("D_00361ee8");
-void wp_ctor_w1672(u8*, u32, u32, u32, u32) asm("_ZN2YS10WORLDPOINT16GetDisableReasonEi");
+void wp_ctor_w1672(u8*, u32, u32, u32, u32) asm("dk__WM_OBJ__WM_OBJ_base");
 s32 get_part_num_w1672(u8*) asm("_ZN2YS3OBJ12get_part_numEv");
 void func_002cb378(u8* p, u32 a1, u32 a2) asm("func_002cb378");
 void func_002cb378(u8* p, u32 a1, u32 a2) {
@@ -91,7 +91,7 @@ void func_002cb378(u8* p, u32 a1, u32 a2) {
 namespace n002cb3f8 {
 extern WmGumiRow D_00361e70[9] asm("D_00361e70");
 extern u8 D_00361ee8 asm("D_00361ee8");
-void wp_ctor_w1672(u8*, u32, u32, u32, u32) asm("_ZN2YS10WORLDPOINT16GetDisableReasonEi");
+void wp_ctor_w1672(u8*, u32, u32, u32, u32) asm("dk__WM_OBJ__WM_OBJ_base");
 s32 get_part_num_w1672(u8*) asm("_ZN2YS3OBJ12get_part_numEv");
 void dk__WM_GUMI__WM_GUMI(u8* p, u32 a1, u32 a2) asm("dk__WM_GUMI__WM_GUMI");
 void dk__WM_GUMI__WM_GUMI(u8* p, u32 a1, u32 a2) {

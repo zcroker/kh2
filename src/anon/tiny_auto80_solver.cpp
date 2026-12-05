@@ -866,7 +866,7 @@ u32 worldmap__Symbol__setState(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_002c1b48(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 worldmap__Gumi__setState(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_002c23d8(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_002c5508(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 dk__WM_OBJ__WM_OBJ_base(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 worldmap__CameraManager__initialize(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_002c6218(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 worldmap__CameraManager__remove(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -12672,7 +12672,7 @@ u32 duplicate_unplaced_002c5418(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 dk__WM_EXIT__WM_EXIT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002c54c8: definition moved into src/anon/unit_002c53c8.cpp
 
-u32 func_002c5508(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002c5508: definition moved into src/anon/unit_002c53c8.cpp
+u32 dk__WM_OBJ__WM_OBJ_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002c5508: definition moved into src/anon/unit_002c53c8.cpp
 
 u32 dk__WM_OBJ__WM_OBJ(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002c5558: definition moved into src/anon/unit_002c53c8.cpp
 

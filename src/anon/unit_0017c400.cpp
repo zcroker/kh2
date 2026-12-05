@@ -25,10 +25,10 @@ void YS__OBJ__set_prepare_jump(u32 a0_, u32 a1) {
     a0->field_514 = a1;
     v &= m;
     asm volatile("" ::: "memory");
-    *(volatile s32*)&a0->field_100 = neg;
+    *(volatile s32*)&a0->jump_fall_motion = neg;
     m = 5;
     a0->flags_10c = v;
-    a0->field_104_u = m;
+    a0->jump_land_motion_u = m;
     *(volatile u32*)&a0->field_c0[3] = 0;
 }
 }  // namespace x6
@@ -269,7 +269,7 @@ void crt0_exit(s32) asm("crt0_exit") __attribute__((noreturn));
 
 Q16* action_jump_calc_movement_limit(Q16* ret, u8* a1, u8* a2) {
     union UF { u32 u; f32 f; };
-    ((UF*)&((YsObj17c400*)a2)->field_d0)->f += dk_vsync_func_frame_time;
+    ((UF*)&((YsObj17c400*)a2)->jump_time)->f += dk_vsync_func_frame_time;
     ((UF*)&((YsObj17c400*)a2)->movement[1])->u = 0;
     Q16 t;
     kn__MotionPrototype0__calcLimitValue(&t, a2);
@@ -351,9 +351,9 @@ s32 YS__ACTION_JUMP__CanHold(void* self, u8* p_)
     u8 m = ca88_anyFlag(p->flags_160);
     if (!m) return 0;
     if ((p->flags_588 & 2) && (p->flags_7f8 & 4)) return 0;
-    f32 h = p->field_d4;
-    if (h == 0.0f) return 15.0f < p->field_d0;
-    return h + 6.0f < p->field_d0;
+    f32 h = p->jump_up_time;
+    if (h == 0.0f) return 15.0f < p->jump_time;
+    return h + 6.0f < p->jump_time;
 }
 }  // namespace x15
 
@@ -366,7 +366,7 @@ u32 YS__ACTION_JUMP__is_change_fall_motion(u32 a0, u32 a1) {  // can_run_when_26
     u32 t7 = ((YsObj17c400*)a1)->flags_10c;
     t7 = (u32)(t7 & 1u);
     if (t7 != 0u) {
-        t7 = ((YsObj17c400*)a1)->field_100;
+        t7 = ((YsObj17c400*)a1)->jump_fall_motion;
         if ((s32)t7 >= 0) {
             t7 = ((YsObj17c400*)a1)->flags_168;
             t7 = (u32)(t7 & 0x10u);
@@ -385,7 +385,7 @@ void motion_start_or_capture(u8*, s32, f32) asm("motion_start_or_capture");
 void YS__ACTION_JUMP__change_fall_motion(void* unused, u8* p_)
 {
     YsObj17c400* p = (YsObj17c400*)p_;
-    s32 s = p->field_100;
+    s32 s = p->jump_fall_motion;
     if (s == 4) YS__MOTION__start_2(p->motion, 4, 8.0f, 0.0f);
     else if (s >= 0) motion_start_or_capture(p->motion, s, 8.0f);
     p->flags_10c &= ~1;
@@ -477,8 +477,8 @@ void YS__ACTION_JUMP__party_jump(u8* a0, u8* a1_)
         (*(void (**)(u8*, YsObj17c400*, Vec82*))(*(u8**)o + 8))(o, a1, &v);
     }
     a1->flags_108 |= 0x10000;
-    a1->field_100 = 4;
-    a1->field_104_u = 5;
+    a1->jump_fall_motion = 4;
+    a1->jump_land_motion_u = 5;
     a1->flags_10c &= ~2;
 }
 }  // namespace x19

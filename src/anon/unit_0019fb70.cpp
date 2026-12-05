@@ -498,14 +498,14 @@ void trap_mission_add_count(BD_VALUE* bd) { YS_MISSION_AddCount(bd->i, bd[1].i);
 
 // ---- 001a0340 gap trap
 namespace n001a0340 {
-void YS__MISSION__disable_count_part(s32) asm("YS__MISSION__disable_count_part");
+void YS__MISSION__DisableCount(s32) asm("YS__MISSION__DisableCount");
 void trap_001a0340(BD_VALUE* bd) asm("func_001a0340");
-void trap_001a0340(BD_VALUE* bd) { YS__MISSION__disable_count_part(bd->i); }
+void trap_001a0340(BD_VALUE* bd) { YS__MISSION__DisableCount(bd->i); }
 }  // namespace n001a0340
 
 // ---- 001a0358 from src/ys/traps.cpp
 namespace n001a0358 {
-extern void YS_MISSION_DisableCount(s32, s32) asm("_ZN2YS7MISSION12DisableCountEi");
+extern void YS_MISSION_DisableCount(s32, s32) asm("YS__MISSION__SetCountWarningSe");
 void trap_mission_disable_count(BD_VALUE* bd) asm("_ZN2YS26trap_mission_disable_countEP8BD_VALUE");
 void trap_mission_disable_count(BD_VALUE* bd) { YS_MISSION_DisableCount(bd->i, bd[1].i); }
 }  // namespace n001a0358

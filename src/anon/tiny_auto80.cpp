@@ -796,7 +796,7 @@ u32 worldmap__Symbol__setState(u32, u32, u32, u32);
 u32 func_002c1b48(u32, u32, u32, u32);
 u32 worldmap__Gumi__setState(u32, u32, u32, u32);
 u32 func_002c23d8(u32, u32, u32, u32);
-u32 func_002c5508(u32, u32, u32, u32);
+u32 dk__WM_OBJ__WM_OBJ_base(u32, u32, u32, u32);
 u32 worldmap__CameraManager__initialize(u32, u32, u32, u32);
 u32 func_002c6218(u32, u32, u32, u32);
 u32 worldmap__CameraManager__remove(u32, u32, u32, u32);

@@ -40,7 +40,7 @@ static inline void vcopy(void* d, void* s) {
 extern u32 ti_mini_game_current asm("ti_mini_game_current");
 void kn__MotionPrototype0__calcLimitValue(V16*, u32, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 void Ti__MG_ALEscape__calc_afp_matrix_1(V16*, u32) asm("Ti__MG_ALEscape__calc_afp_matrix_1");
-extern "C" V16* Ti__ACTION_AL_ESCAPE__calc_movement_slot(V16* out, u32 a1, u32 a2) {
+extern "C" V16* Ti__ACTION_AL_ESCAPE__calc_movement(V16* out, u32 a1, u32 a2) {
     V16 m[4];
     V16 t;
     kn__MotionPrototype0__calcLimitValue(out, a2, 0.800000012f, 0.800000012f);
@@ -791,7 +791,6 @@ struct TASK;
 namespace Ti {
 struct MG_EHSidecar {
     static void task_update_camera(TASK* t);
-    static void MoveToBeforePoint();
     static s32 GetCurrentPoint();
 };
 void MG_EHSidecar::task_update_camera(TASK* t) {

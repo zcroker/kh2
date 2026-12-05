@@ -1986,7 +1986,7 @@ f32* to_1ce2a0_index_minus1(s32) asm("to_1ce2a0_index_minus1");
 f32 YS__OBJ__get_jump_height_2(u8* p, S32c* out) asm("YS__OBJ__get_jump_height_2");
 // to_1ce2a0_index_minus1
 f32 YS__OBJ__get_jump_height_2(u8* p, S32c* out) {
-    f32 r = ((U169Obj*)p)->field_118;
+    f32 r = ((U169Obj*)p)->jump_height;
     out->v = 3;
     if (((U169Obj*)p)->flags_588 & 4) {
         if (((U169Obj*)p)->ctl_169->flags_8 & 0x800) return r;

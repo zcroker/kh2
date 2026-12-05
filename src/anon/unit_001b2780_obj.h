@@ -203,7 +203,7 @@ struct YsU1bLimitFx {
 };
 U1B_CHECK(YsU1bLimitFx, flags, 0x10);
 
-// Record whose byte 0x1c is passed to YS__MISSION__SetCountWarningSe.
+// Record whose byte 0x1c is passed to YS__MISSION__get_count_warning_se.
 struct YsU1bWarn {
     u8 pad_0x00[0x1c];
     u8 field_1c;             // 0x1c

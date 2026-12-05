@@ -35,7 +35,6 @@ struct MiniGame {
     static s32 type();
 };
 struct MG_EHSidecar {
-    static void MoveToBeforePoint();
     static s32 GetCurrentPoint();
 };
 }
@@ -43,12 +42,11 @@ struct MG_EHSidecar {
 // 0x2e2c98 (a FVector maker: scale 25, normalise, w = length) is not linked: gcc hoists the
 // literal load above the stores, retail does not. Two units around it.
 
-namespace Ti {
-void MG_EHSidecar::MoveToBeforePoint() {
+// Runs MoveToNextPoint on the current minigame (called by the trap at 0x2e3e50).
+extern "C" void Ti__MG_EHSidecar__current_move_to_next_point(void) {
     u8* m = ti_mini_game_current;
-    if (m) MiniGame::type();
+    if (m) Ti::MiniGame::type();
     Ti__MG_EHSidecar__MoveToNextPoint(m);
-}
 }
 
 extern "C" void Ti__MG_EHSidecar__current_move_to_prev_point(void) {

@@ -149,7 +149,7 @@
     LONG(ABSOLUTE(worldmap__CloseUpCamera__static_init))  /* src/anon/unit_002cac58.cpp */
     LONG(ABSOLUTE(_Z21Ti__Path__static_initjjjj))  /* src/taito/path.cpp */
     LONG(ABSOLUTE(_Z26Ti__MG_ALEscape__task_execjjjj))  /* src/anon/unit_002de3c8.cpp */
-    KEEP(out/build/src/anon/unit_002e2d18.o(.ctors))  /* _GLOBAL__I__ZN2Ti12MG_EHSidecar17MoveToBeforePointEv */
+    KEEP(out/build/src/anon/unit_002e2d18.o(.ctors))  /* _GLOBAL__I_Ti__MG_EHSidecar__current_move_to_next_point */
     KEEP(out/build/src/anon/unit_002e2f08.o(.ctors))  /* _GLOBAL__I_func_002e2ed0 */
     LONG(ABSOLUTE(_Z26unit_002e5f70__static_initjjjj))  /* src/anon/unit_002e5f70.cpp */
     KEEP(out/build/src/anon/unit_002e7658.o(.ctors))  /* _GLOBAL__I__ZN10Flag2e7688C2Ev */
@@ -231,7 +231,7 @@
     LONG(ABSOLUTE(func_002c53a8))  /* src/anon/unit_002c4ca8.cpp */
     LONG(ABSOLUTE(func_002c6e98))  /* src/anon/unit_002c6420.cpp */
     LONG(ABSOLUTE(func_002e18d8))  /* src/anon/unit_002de3c8.cpp */
-    KEEP(out/build/src/anon/unit_002e2d18.o(.dtors))  /* _GLOBAL__D__ZN2Ti12MG_EHSidecar17MoveToBeforePointEv */
+    KEEP(out/build/src/anon/unit_002e2d18.o(.dtors))  /* _GLOBAL__D_Ti__MG_EHSidecar__current_move_to_next_point */
     KEEP(out/build/src/anon/unit_002e2f08.o(.dtors))  /* _GLOBAL__D_func_002e2ed0 */
     KEEP(out/build/src/anon/unit_002e7658.o(.dtors))  /* _GLOBAL__D__ZN10Flag2e7688C2Ev */
     LONG(ABSOLUTE(gap_002e8b30))  /* src/anon/unit_002e7b10.cpp */

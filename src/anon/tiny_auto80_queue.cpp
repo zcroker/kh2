@@ -2631,7 +2631,7 @@ u32 func_002c2458(u32 a0) {
     return r2;
 }
 
-extern "C" u32 func_002c5508(...);
+extern "C" u32 dk__WM_OBJ__WM_OBJ_base(...);
 extern u8 D_00361c40;
 
 
@@ -12415,7 +12415,7 @@ u32 float2608_negative(u8* a0);  // 0x001cf0b0: definition moved into src/anon/u
 
 u32 YS__MICKEY__IsExist();  // 0x001d0820: definition moved into src/anon/unit_001cf0b0.cpp
 
-void func_001d0eb8(u8* a0);  // 0x001d0eb8: definition moved into src/anon/unit_001d0cb8.cpp
+void YS__SORA__set_dead_action(u8* a0);  // 0x001d0eb8: definition moved into src/anon/unit_001d0cb8.cpp
 
 void YS__MISSION2D__set_param(u8* a0, u32 a1, u32 a2, u32 a3);  // 0x001d1698: definition moved into src/anon/unit_001d14e0.cpp
 

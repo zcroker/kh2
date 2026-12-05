@@ -51,7 +51,7 @@ void dk__WM_EXIT__jumpField(u32 a) {
 // 002c5488 (gap, C2 copy of 002c54c8) and 002c54c8 (from src/anon/tiny_auto80_solver.cpp)
 namespace n002c54c8 {
 extern u8 D_00361c40 asm("D_00361c40");
-u32 func_002c5508(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_002c5508");
+u32 dk__WM_OBJ__WM_OBJ_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__WM_OBJ__WM_OBJ_base");
 u32 func_002c5488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_002c5488");
 u32 func_002c5488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
@@ -59,7 +59,7 @@ u32 func_002c5488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     r6 = (u32)((s32)0u + (5));
     r8 = (u32)((s32)0u + (3));
     r16 = r4;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_002c5508)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__WM_OBJ__WM_OBJ_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = (u32)&D_00361c40;
     ((WmObj*)r16)->vt = r15;
     return r2;
@@ -71,7 +71,7 @@ u32 dk__WM_EXIT__WM_EXIT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
     r6 = (u32)((s32)0u + (5));
     r8 = (u32)((s32)0u + (3));
     r16 = r4;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_002c5508)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))dk__WM_OBJ__WM_OBJ_base)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = (u32)&D_00361c40;
     ((WmObj*)r16)->vt = r15;
     return r2;
@@ -82,8 +82,8 @@ u32 dk__WM_EXIT__WM_EXIT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 namespace n002c5508 {
 extern u8 D_00361ca0 asm("D_00361ca0");
 u32 YS__STDOBJ__STDOBJ_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
-u32 func_002c5508(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_002c5508");
-u32 func_002c5508(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 dk__WM_OBJ__WM_OBJ_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__WM_OBJ__WM_OBJ_base");
+u32 dk__WM_OBJ__WM_OBJ_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 s0 = a0;
     u32 s1 = a4;
     u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__STDOBJ__STDOBJ_base)(a0, a1, a2, a3, a4, a5, a6, a7);

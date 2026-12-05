@@ -3189,9 +3189,9 @@ struct Vec4 {
 s32 func_002e0fe8(void*) asm("func_002e0fe8");
 /*TARGET 002e17a0*/
 // Direction (scaled xy, normalized) with its length in w; zero if a is not ready.
-Vec4 Ti__ACTION_AL_ESCAPE__calc_movement(void* a, f32* b) asm("Ti__ACTION_AL_ESCAPE__calc_movement");
+Vec4 Ti__MG_ALEscape__calc_movement(void* a, f32* b) asm("Ti__MG_ALEscape__calc_movement");
 // Direction (scaled xy, normalized) with its length in w; zero if a is not ready.
-Vec4 Ti__ACTION_AL_ESCAPE__calc_movement(void* a, f32* b) {
+Vec4 Ti__MG_ALEscape__calc_movement(void* a, f32* b) {
     if (!func_002e0fe8(a)) {
         return Vec4(0.0f, 0.0f, 0.0f, 0.0f);
     }

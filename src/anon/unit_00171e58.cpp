@@ -232,8 +232,8 @@ void YS__method_obj_jump(u32* p) {
     YS__MOTION__start_2(&o->motion, p[2], *(f32*)&p[3], 0.0f);
     if (p[4]) {
         s32 v = p[2];
-        o->field_100 = v + 1;
-        o->field_104 = v + 2;
+        o->jump_fall_motion = v + 1;
+        o->jump_land_motion = v + 2;
     }
 }
 }  // namespace n00172158
@@ -255,13 +255,13 @@ void func_00172210(BD_VALUE* bd) asm("func_00172210");
 void func_00172210(BD_VALUE* bd) {
     s32 v = bd[1].i;
     YsTrapObj* o = ((YsTrapRef*)bd[0].p)->obj;
-    o->field_100 = v + 1;
-    o->field_104 = v + 2;
+    o->jump_fall_motion = v + 1;
+    o->jump_land_motion = v + 2;
 }
 void func_00172230(BD_VALUE* bd) asm("func_00172230");
-void func_00172230(BD_VALUE* bd) { ((YsTrapRef*)bd[0].p)->obj->field_100 = bd[1].i; }
+void func_00172230(BD_VALUE* bd) { ((YsTrapRef*)bd[0].p)->obj->jump_fall_motion = bd[1].i; }
 void func_00172248(BD_VALUE* bd) asm("func_00172248");
-void func_00172248(BD_VALUE* bd) { ((YsTrapRef*)bd[0].p)->obj->field_104 = bd[1].i; }
+void func_00172248(BD_VALUE* bd) { ((YsTrapRef*)bd[0].p)->obj->jump_land_motion = bd[1].i; }
 }  // namespace g00172210
 
 // ---- 00172260 from src/anon/batch_w60.cpp
@@ -288,8 +288,8 @@ void YS__trap_obj_hop(Args172* s) {
     YS__MOTION__start_2(&o->motion, s->e, s->f, 0.0f);
     if (s->g) {
         s32 e = s->e;
-        o->field_100 = e + 1;
-        o->field_104 = e + 2;
+        o->jump_fall_motion = e + 1;
+        o->jump_land_motion = e + 2;
     }
 }
 }  // namespace n00172260
@@ -310,8 +310,8 @@ void YS__trap_obj_flyjump(S172* s) {
     YS__MOTION__start_2(&o->motion, s->n, s->f, 0.0f);
     if (s->flag) {
         u32 n = s->n;
-        o->field_100 = n + 1;
-        o->field_104 = n + 2;
+        o->jump_fall_motion = n + 1;
+        o->jump_land_motion = n + 2;
     }
 }
 }  // namespace n001722e8

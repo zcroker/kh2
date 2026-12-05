@@ -111,8 +111,8 @@ void YS__ACTION_CARPET__party_jump(u32, u8* p, u8 f) {
     YS__OBJ__prepare_flyjump(p, v);
     U1B_OBJ(p)->field_514 = 4;
     YS__MOTION__start_2(U1B_OBJ(p)->motion, x, 0.0f, 0.0f);
-    U1B_OBJ(p)->field_100_u = 4;
-    U1B_OBJ(p)->field_104_u = 5;
+    U1B_OBJ(p)->jump_fall_motion_u = 4;
+    U1B_OBJ(p)->jump_land_motion_u = 5;
 }
 }  // namespace n001b27f0
 
@@ -2492,11 +2492,11 @@ s32 YS__LIMIT__GetCommandStatus(u8* self, u16* ev, s32 r) {
 
 // 001b5c60 (was src/anon/tiny_wrappers_more.cpp)
 namespace n001b5c60 {
-u32 YS__MISSION__SetCountWarningSe(u32, u32, u32, u32) asm("_Z30YS__MISSION__SetCountWarningSejjjj");
+u32 YS__MISSION__get_count_warning_se(u32, u32, u32, u32) asm("_Z33YS__MISSION__get_count_warning_sejjjj");
 /*TARGET 001b5c60*/
 u32 to_1bbf80_field28(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17to_1bbf80_field28jjjj");
 u32 to_1bbf80_field28(u32 a0, u32 a1, u32 a2, u32 a3) {  // to_1bbf80_field28
-    return YS__MISSION__SetCountWarningSe(((u32)((YsU1bWarn*)a0)->field_1c), a1, a2, a3);
+    return YS__MISSION__get_count_warning_se(((u32)((YsU1bWarn*)a0)->field_1c), a1, a2, a3);
 }
 }  // namespace n001b5c60
 

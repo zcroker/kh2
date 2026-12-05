@@ -71,13 +71,13 @@ extern f32 D_0036344c asm("D_0036344c");
 void func_002eab20(void*, u8* o) asm("func_002eab20");
 void func_002eab20(void*, u8* o) {
     *(f32*)&YS_PARTY(o)->field_11c = D_00363448;
-    *(f32*)&YS_PARTY(o)->field_118 = D_0036344c;
+    *(f32*)&YS_PARTY(o)->jump_height = D_0036344c;
 }
 void func_002eab40(void*, u8* o) asm("func_002eab40");
 void func_002eab40(void*, u8* o) {
     TsDiceParam* t = (TsDiceParam*)YS_PARTY(o)->param;
     YS_PARTY(o)->field_11c = t->field_c;
-    YS_PARTY(o)->field_118 = t->field_8;
+    YS_PARTY(o)->jump_height = t->field_8;
 }
 void func_002eab58(void*, u8* o) asm("func_002eab58");
 void func_002eab58(void*, u8* o) {
@@ -151,8 +151,8 @@ void Ts__ACTION_DICE__party_jump(void* self, u8* o, u8 c) {
     YS__OBJ__prepare_jump(o, w);
     o[1300] = 7;
     YS__MOTION__start_2(o + 320, k, 0.0f, 0.0f);
-    YS_PARTY(o)->field_100 = 4;
-    YS_PARTY(o)->field_104 = 5;
+    YS_PARTY(o)->jump_fall_motion = 4;
+    YS_PARTY(o)->jump_land_motion = 5;
 }
 }  // namespace n002eabe8
 

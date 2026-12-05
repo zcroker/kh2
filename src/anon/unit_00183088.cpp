@@ -880,8 +880,8 @@ void ys_obj_fly_to_jump(u8* self) {
     func_0016bd60(self, 1);
     f32 t = o->field_860[1] / 0.408163249f;
     o->field_dc_u = 0;
-    o->field_d4_u = 0;
-    o->field_d0 = t;
+    o->jump_up_time_u = 0;
+    o->jump_time = t;
     o->field_d8 = o->pos[1] - t * 0.408163249f * t * 0.5f;
     vcopy(o->vel, o->field_860);
 }

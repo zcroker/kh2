@@ -1355,7 +1355,7 @@ void YS__PARTY__partyattack(u8* p, W1621Act* e, W1621Rec20* r)
         v.y = a;
         W1621Ctl* o = ((W1621Pl*)p)->ctl;
         o->vt->set(o, p, &v);
-        YS_PARTY(p)->field_104 = 5;
+        YS_PARTY(p)->jump_land_motion = 5;
     } else if (W1621Any2(p)) {
         if (W1621Valid(r)) {
             f32 base = YS__PARTY__collision_offset_to_target(p, r, &v);

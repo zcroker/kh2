@@ -195,7 +195,7 @@ extern "C" u32 YS_OBJ_ControlOff(u32, u32, u32, u32) asm("_ZN2YS3OBJ10ControlOff
 extern "C" u32 YS_OBJ_ControlOn(u32, u32, u32, u32) asm("_ZN2YS3OBJ9ControlOnEi");
 u32 objlist_static_init_destruct(u32, u32, u32, u32);
 u32 item_effect_static_init_destruct(u32, u32, u32, u32);
-u32 YS__MISSION__SetCountWarningSe(u32, u32, u32, u32);
+u32 YS__MISSION__get_count_warning_se(u32, u32, u32, u32);
 u32 YS__MISSION__static_init_destruct(u32, u32, u32, u32);
 u32 unit_001bff88__static_init_destruct(u32, u32, u32, u32);
 u32 func_001c0e60(u32, u32, u32, u32);

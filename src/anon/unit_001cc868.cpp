@@ -187,12 +187,12 @@ u32 GetAppearNum(void) {
     return v0;
 }
 
-void func_001c6ee8(u8*);
+void YS__PRIZEOBJ___OVR_exec(u8*);
 void* func_001c16f0v(void*, void*) asm("func_001c16f0");
 void* func_00186078v(void*) asm("YS__BTLOBJ__Each");
 // Drains two iterators.
 void YS__OBJ__VTABLE_PRIZE_CA__exec(u8* p) {
-    func_001c6ee8(p);
+    YS__PRIZEOBJ___OVR_exec(p);
     for (void* v = 0; (v = func_001c16f0v(((YsPrizeHolder*)p)->list, v)) != 0;) ;
     for (void* w = 0; (w = func_00186078v(w)) != 0;) ;
 }

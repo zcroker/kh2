@@ -223,8 +223,8 @@ void YS__ACTION_LKDASH__party_jump(void* a, u8* o, u8 f)
         YS__OBJ__prepare_jump(o, v);
     }
     YS__MOTION__start_2(o + 320, x, 0.0f, 0.0f);
-    po->field_100 = 4;
-    po->field_104 = 5;
+    po->jump_fall_motion = 4;
+    po->jump_land_motion = 5;
 }
 }  // namespace n001c96c8
 
