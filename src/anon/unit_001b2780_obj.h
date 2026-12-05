@@ -2,84 +2,28 @@
 // Object layouts seen through raw offsets in unit_001b2780.cpp (carpet actions, BTLNPC/PIERROT,
 // YS::LIMIT, CHANGEIN, CHANGEFORM). Only the fields this unit touches are named; the rest is padding.
 #include <stddef.h>
+#include "../yasui/libys/obj_obj.h"
 #include "../common/types.h"
 #include "../yasui/libys/sheet_obj.h"
 
 #define U1B_CHECK(T, f, off) typedef char check_u1b_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
 // YS::OBJ / BTLOBJ / PIERROT game object (same base as YsPartyObj in yasui/libys/party_obj.h).
-struct YsU1bObj {
-    u32 vt;                  // 0x000
-    u8 pad_0x4[8];
-    u8* field_c;             // 0x00c object data; word [1] is the kind (0x17 checked)
-    u8 pad_0x10[0x70];
-    u8 pax_80[0x60];         // 0x080 ryj::PAX (YS__LIMIT__GetPax)
-    f32 field_e0;            // 0x0e0
-    u8 pad_0xe4[0xc];
-    f32 field_f0;            // 0x0f0
-    u8 pad_0xf4[0xc];
-    u32 field_100;           // 0x100
-    u32 field_104;           // 0x104
-    u32 flags_108;           // 0x108
-    u32 flags_10c;           // 0x10c
-    u8 pad_0x110[0x30];
-    u8 motion_140[0x28];     // 0x140 motion sub-object (YS__MOTION__start_2)
-    u32 flags_168;           // 0x168
-    u8 pad_0x16c[0x300 - 0x16c];
-    u8 act_300[0xb0];        // 0x300 YS::ACT
-    u32 field_3b0;           // 0x3b0 (1 for BTLNPC)
-    u8 pad_0x3b4[0x484 - 0x3b4];
-    u32 vm;                  // 0x484 YS::VM handle (callbacks)
-    u8 pad_0x488[4];
-    u8* sheet;               // 0x48c YS::SHEET
-    u8 pad_0x490[0x514 - 0x490];
-    u8 field_514;            // 0x514
-    u8 pad_0x515[0x588 - 0x515];
-    u32 flags_588;           // 0x588
-    u32 flags_58c;           // 0x58c
-    u8 pad_0x590[0x600 - 0x590];
-    u32 flags_600;           // 0x600
-    u8 pad_0x604[0x7ac - 0x604];
-    s32 field_7ac;           // 0x7ac
-    u8 pad_0x7b0[0x7f8 - 0x7b0];
-    u32 flags_7f8;           // 0x7f8
-    u8 field_7fc;            // 0x7fc damage se counter
-    u8 pad_0x7fd[0x82c - 0x7fd];
-    u8 fade_82c[0x188];      // 0x82c YS::FADE
+struct YsU1bObj : YsObj {
     u8* field_9b4;           // 0x9b4 (s16 at +2 is a se id)
-    u8 pad_0x9b8[0x9f4 - 0x9b8];
+    u8 pad_0x9b8[0x3c];
     u8 field_9f4[0xc8];      // 0x9f4 sub-object passed to YS__TARGET__search_by_kind
     u32 mask_abc[3];         // 0xabc on, set, off
-    u8 pad_0xac8[0xae4 - 0xac8];
+    u8 pad_0xac8[0x1c];
     u32 attacker;            // 0xae4 set by YS__PIERROT__set_attacker
     u32 field_ae8;           // 0xae8
     u32 field_aec;           // 0xaec attacker when its field_3b0 == 1
-    u8 pad_0xaf0[0xb44 - 0xaf0];
+    u8 pad_0xaf0[0x54];
     void* field_b44;         // 0xb44 player command object
-    u8 pad_0xb48[4];
+    u8 pad_0xb48[0x4];
     u8 field_b4c;            // 0xb4c
+    u8 pad_0xb4d[0x3];
 };
-U1B_CHECK(YsU1bObj, field_c, 0xc);
-U1B_CHECK(YsU1bObj, pax_80, 0x80);
-U1B_CHECK(YsU1bObj, field_e0, 0xe0);
-U1B_CHECK(YsU1bObj, field_f0, 0xf0);
-U1B_CHECK(YsU1bObj, field_100, 0x100);
-U1B_CHECK(YsU1bObj, flags_108, 0x108);
-U1B_CHECK(YsU1bObj, flags_10c, 0x10c);
-U1B_CHECK(YsU1bObj, motion_140, 0x140);
-U1B_CHECK(YsU1bObj, flags_168, 0x168);
-U1B_CHECK(YsU1bObj, act_300, 0x300);
-U1B_CHECK(YsU1bObj, field_3b0, 0x3b0);
-U1B_CHECK(YsU1bObj, vm, 0x484);
-U1B_CHECK(YsU1bObj, sheet, 0x48c);
-U1B_CHECK(YsU1bObj, field_514, 0x514);
-U1B_CHECK(YsU1bObj, flags_588, 0x588);
-U1B_CHECK(YsU1bObj, flags_58c, 0x58c);
-U1B_CHECK(YsU1bObj, flags_600, 0x600);
-U1B_CHECK(YsU1bObj, field_7ac, 0x7ac);
-U1B_CHECK(YsU1bObj, flags_7f8, 0x7f8);
-U1B_CHECK(YsU1bObj, field_7fc, 0x7fc);
-U1B_CHECK(YsU1bObj, fade_82c, 0x82c);
 U1B_CHECK(YsU1bObj, field_9b4, 0x9b4);
 U1B_CHECK(YsU1bObj, field_9f4, 0x9f4);
 U1B_CHECK(YsU1bObj, mask_abc, 0xabc);

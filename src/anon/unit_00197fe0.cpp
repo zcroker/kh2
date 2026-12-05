@@ -89,7 +89,7 @@ public:
 STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
     u8* p = (u8*)this;
     u8* s0 = p + 0x9BC;
-    StdObjRes* s2 = &((StdObj*)p)->res;
+    YsObjRes* s2 = &((StdObj*)p)->res;
     YS__OBJ__OBJ(p, *a1, a1, a2, a3);
     *(s32*)&((StdObj*)p)->se_bank = 0;
     ((StdObj*)p)->voice = 0;
@@ -125,8 +125,8 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
         *(s32*)&((StdObj*)p)->se_bank = obj_get_payload(s2->bar);
         v = (u8*)bar_find_nth(s2->bar, 0x26, 0);
         if (v != 0 && ((StdBarEntry*)v)->data != 0) {
-            StdObjOcc* q = &((StdObj*)p)->occ;
-            YS__OBJOCC__init(q, ((StdBarEntry*)v)->data, (u8)((((StdObjEntry*)a1)->flags_48 >> 6) & 1));
+            YsObjOcc* q = &((StdObj*)p)->occ;
+            YS__OBJOCC__init(q, ((StdBarEntry*)v)->data, (u8)((((YsObjEntry*)a1)->flags16 >> 6) & 1));
             ((StdObj*)p)->field_60c = q->field_c;
         }
     }
@@ -273,7 +273,7 @@ void YS::STDOBJ::set_special_command(int cmd)
 {
     u8* self = (u8*)this;
     ((void (*)(u8*))YS__STDOBJ__reset_special_command)(self);
-    StdObjRes* sub = &((StdObj*)self)->res;
+    YsObjRes* sub = &((StdObj*)self)->res;
     StdBarEntry* r1 = (StdBarEntry*)bar_find_named((void*)sub->bar, 24, ID4(D_0036d0c8), 0);
     void* h = (void*)sub->bar;
     u32 a = r1->data;
@@ -298,7 +298,7 @@ void YS__STDOBJ__reset_special_command(u8* p, u32, u32, u32)
 void YS::STDOBJ::hook_command_image()
 {
     u8* p = (u8*)this;
-    StdObjRes* q = &((StdObj*)p)->res;
+    YsObjRes* q = &((StdObj*)p)->res;
     StdBarEntry* r1 = (StdBarEntry*)bar_find_named((void*)q->bar, 24, Key4(D_0036d0c8), 0);
     u32 k2 = Key4(D_0036d0c8);
     void* o = (void*)q->bar;

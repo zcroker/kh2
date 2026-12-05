@@ -3,56 +3,17 @@
 // Fields of a YS::OBJ (any object on the D_01d48da0 list) as used in unit_001b87a0.cpp.
 // Only the fields this unit touches are named; the rest is padding.
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 #include <stddef.h>
 
 #define U1B87A0_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
-struct U1b87a0Obj {
-    u8* vt;                   // 0x000 vtable (slot 40 finalizer, slot 60 priority, slot 64 can-control check)
-    u8 pad_0x4[0x104];
-    u32 flags_108;            // 0x108 bit 0x80000 = skip finalizer
-    u32 flags_10c;            // 0x10c bit 0x80 = hidden, bit 0x200000 = no control
-    u8 pad_0x110[0x50];
-    u32 flags_160;            // 0x160
-    u8 pad_0x164[0x3ac];
-    u32 clsn;                 // 0x510 YS::OBJCLSN, passed to YS__OBJCLSN__set
-    u8 pad_0x514[4];
-    u8 stop_518[0x58];        // 0x518 YS::STOP part (YS__STOP__exec)
-    U1b87a0Obj* parent;       // 0x570 attached-to object (when func_001c0cd8 is true)
-    u8 pad_0x574[0x14];
-    u32 flags_588;            // 0x588 bit 0x20 = skip in Hide/Show
-    u8 pad_0x58c[0xe4];
-    u32 field_670;            // 0x670 draw if non-zero
-    u8 pad_0x674[0x184];
-    u32 flags_7f8;            // 0x7f8 bit 0x800 = executed this frame
-    u8 pad_0x7fc[4];
-    s32 field_800;            // 0x800 start of the YS::OBJOCC part
-    u8 pad_0x804[0x28];
-    f32 field_82c;            // 0x82c
-    u8 pad_0x830[0x84];
-    U1b87a0Obj* next;         // 0x8b4 next object in the list
-    U1b87a0Obj* exec_next;    // 0x8b8 next object in the executed list (D_01d48db0)
-    u8 pad_0x8bc[0x14];
-    f32 field_8d0;            // 0x8d0
-    u8 pad_0x8d4[0x27c];
+struct U1b87a0Obj : YsObj {
+    u8 pad_0x9b4[0x19c];
     s32 field_b50;            // 0xb50
     u8 pad_0xb54[0x1c];
     s32 field_b70;            // 0xb70
 };
-U1B87A0_CHECK(U1b87a0Obj, flags_108, 0x108);
-U1B87A0_CHECK(U1b87a0Obj, flags_10c, 0x10c);
-U1B87A0_CHECK(U1b87a0Obj, flags_160, 0x160);
-U1B87A0_CHECK(U1b87a0Obj, clsn, 0x510);
-U1B87A0_CHECK(U1b87a0Obj, parent, 0x570);
-U1B87A0_CHECK(U1b87a0Obj, flags_588, 0x588);
-U1B87A0_CHECK(U1b87a0Obj, field_670, 0x670);
-U1B87A0_CHECK(U1b87a0Obj, flags_7f8, 0x7f8);
-U1B87A0_CHECK(U1b87a0Obj, field_800, 0x800);
-U1B87A0_CHECK(U1b87a0Obj, stop_518, 0x518);
-U1B87A0_CHECK(U1b87a0Obj, field_82c, 0x82c);
-U1B87A0_CHECK(U1b87a0Obj, next, 0x8b4);
-U1B87A0_CHECK(U1b87a0Obj, exec_next, 0x8b8);
-U1B87A0_CHECK(U1b87a0Obj, field_8d0, 0x8d0);
 U1B87A0_CHECK(U1b87a0Obj, field_b50, 0xb50);
 U1B87A0_CHECK(U1b87a0Obj, field_b70, 0xb70);
 

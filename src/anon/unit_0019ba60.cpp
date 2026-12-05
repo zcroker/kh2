@@ -86,7 +86,7 @@ u32 obj_is_blocked(u32 a0) {
     if (t7 != 0u) {
         return v0;
     }
-    a0 = (u32)YS_OBJ(a0)->field_828;
+    a0 = (u32)YS_OBJ(a0)->clsn_828_p;
     if (a0 == 0u) {
         return v0;
     }
@@ -111,7 +111,7 @@ u32 YS__OBJ__is_hit_attack(u32 a0) {
     if (t7 != 0u) {
         return v0;
     }
-    a0 = (u32)YS_OBJ(a0)->field_510;
+    a0 = (u32)YS_OBJ(a0)->clsn_510_p;
     if (a0 == 0u) {
         return v0;
     }
@@ -130,7 +130,7 @@ s32 YS__OBJ__is_heavy(u8* p) asm("YS__OBJ__is_heavy");
 s32 YS__OBJ__is_heavy(u8* p) {
     s32 r = 0;
     if (YS__OBJ__get_weight(p) == 0.0f || (YS_OBJ(p)->flags_108 & 4) || (YS_OBJ(p)->flags_160 & 0x2000000)
-        || func_001c0cd8(p) || (YS_OBJ(p)->ctl->flags_8 & 4) || YS__OBJ__is_stop(p))
+        || func_001c0cd8(p) || (YS_OBJ(p)->ctl_ba60->flags_8 & 4) || YS__OBJ__is_stop(p))
         r = 1;
     return r;
 }
@@ -200,7 +200,7 @@ namespace n0019be88 {
 extern "C" u32 YS_STATUS_IsBattleMode(void) asm("_ZN2YS6STATUS12IsBattleModeEv");
 void YS__OBJ__check_battle_to_relax(u32 a0) asm("_Z30YS__OBJ__check_battle_to_relaxj");
 void YS__OBJ__check_battle_to_relax(u32 a0) {
-    u32 v0 = (*(u32 (**)(u32))((u32)YS_OBJ(a0)->vt + 0x40))(a0);
+    u32 v0 = (*(u32 (**)(u32))((u32)YS_OBJ(a0)->vtbl + 0x40))(a0);
     if (v0 == 0) {
         return;
     }
@@ -331,7 +331,7 @@ s32 YS__OBJ__can_land(u8* p) {
     s32 r = 0;
     if (YS__OBJ__is_jump(p)) {                   
         if (!(YS_OBJ(p)->flags_160 & 0x20)) {
-            u32 m = YS_OBJ(p)->ctl->flags_8 & 0x200;
+            u32 m = YS_OBJ(p)->ctl_ba60->flags_8 & 0x200;
             r = m == 0;
         }
     }
@@ -342,7 +342,7 @@ s32 YS__OBJ__can_land(u8* p) {
 // ---- 0019c158 from src/anon/batch_w1667.cpp
 namespace n0019c158 {
 u8 YS__OBJ__is_entry_fly(u8* p) asm("YS__OBJ__is_entry_fly");
-u8 YS__OBJ__is_entry_fly(u8* p) { return (YS_OBJ(p)->info->flags_48 >> 3) & 1; }
+u8 YS__OBJ__is_entry_fly(u8* p) { return (YS_OBJ(p)->entry->flags16 >> 3) & 1; }
 }  // namespace n0019c158
 
 // ---- 0019c170 from src/anon/batch_w235.cpp
@@ -516,7 +516,7 @@ u32 YS__OBJ__can_subjective(u32 a0) {
 // ---- 0019c4d0 from src/yasui/libys/obj.cpp
 namespace YS {  // n0019c4d0
 u32 OBJ::is_updown() {
-    u32 v = YS_OBJ(this)->ctl->flags_8;
+    u32 v = YS_OBJ(this)->ctl_ba60->flags_8;
     v &= 0x8u;
     return (0u < v);
 }
@@ -682,9 +682,9 @@ s32 YS__OBJ__is_jump_area(u8* a0, u8* a1)
 {
     s32 r = 0;
     Vec82 t;
-    if (YS__OBJ__can_control(a0, a1) && 0.0f < YS_OBJ(a0)->field_10[3]) {                             
+    if (YS__OBJ__can_control(a0, a1) && 0.0f < YS_OBJ(a0)->movement[3]) {                             
         YS__OBJ__get_dir(&t, a0);
-        if (Dot82(a1, &t) >= 0.7f && Dot82(a1, YS_OBJ(a0)->field_10) >= 0.7f) r = 1;
+        if (Dot82(a1, &t) >= 0.7f && Dot82(a1, YS_OBJ(a0)->movement) >= 0.7f) r = 1;
     }
     return r;
 }
@@ -1105,11 +1105,11 @@ void YS__LOCKON__exec(u8* p) asm("YS__LOCKON__exec");
 void YS__LOCKON__exec(u8* p) {
     u8* o;
     if (func_001c8ab0(p) == 1 || (ys_status_flags & 0x4000) || !(o = (u8*)YS_LOCKON(p)->player) ||
-        (YS_OBJ(o)->ctl->flags_8 & 0x20000)) {
+        (YS_OBJ(o)->ctl_ba60->flags_8 & 0x20000)) {
         YS__LOCKON__release(p);
         return;
     }
-    if (((IFn)YS_OBJ(o)->vt[16])(o)) {
+    if (((IFn)YS_OBJ(o)->vtbl[16])(o)) {
         YS__LOCKON__check_release(p);
         YS__LOCKON__check_lockon(p);
     }
@@ -1183,7 +1183,7 @@ void LOCKON::auto_lock() {
         return;
     }
     u32 target = (u32)YS_LOCKON(this)->player;
-    u32 obj = (u32)YS_OBJ(target)->field_130;
+    u32 obj = (u32)YS_OBJ(target)->field_130_ba60;
     reinterpret_cast<LOCKONLayout*>(this)->lock_value = ((YsObjSub130*)obj)->field_68;
 }
 }  // namespace YS (0019d358)
@@ -2002,7 +2002,7 @@ u8 YS__RC_SEARCHER__check_auto(void*, void*, void*, u32) asm("YS__RC_SEARCHER__c
 extern u8 D_0036d3f0[] asm("D_0036d3f0");
 u8 func_0019e6e8(void* a, u8* b) asm("func_0019e6e8");
 u8 func_0019e6e8(void* a, u8* b) {
-    void* t = YS_OBJ(b)->sheet;
+    void* t = YS_OBJ(b)->sheet_p;
     if (!t || !count_div4_compare(t)) return 0;
     return YS__RC_SEARCHER__check_auto(a, b, D_0036d3f0, 5);
 }
@@ -2039,7 +2039,7 @@ extern u8 D_0036d400[] asm("D_0036d400");
 s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t) asm("YS__RC_SEARCHER__check_auto_summon");
 s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t)
 {
-    if ((u32)YS_OBJ(t)->sheet != 0 && (*(u32*)(func_00177860_19e758(t) + 4) & 0x1000000)) {
+    if ((u32)YS_OBJ(t)->sheet_p != 0 && (*(u32*)(func_00177860_19e758(t) + 4) & 0x1000000)) {
         s32* p = (s32*)YS_OBJ(t)->command->field_9e8;
         if (p == 0 || *p != 6) return 0;
         s32 found = 0;

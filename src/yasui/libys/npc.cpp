@@ -187,7 +187,7 @@ void func_0018ae30(YsNpc* p) {
     npc_exec_turn_fade(p);
     u8* t = p->field_81c;
     if (t && t[28] == 2) {
-        YsNpcFade* s = &p->field_82c;
+        YsFade* s = &p->field_82c;
         if (!nz(s->field_4) && !YS__STATUS__IsDisableZone() && !(*(u32*)(p->field_818 + 4) & 8)) {
             if (++p->field_b0c >= 5) {
                 if (!(p->field_7f8 & 0x10)) {

@@ -1197,7 +1197,7 @@ void YS__UNIT_GROUP__appear_npc(u8* o) {
         W78Sub* s = (W78Sub*)&((UgDef*)((u8*)(i * 64) + (u32)((UnitGroup*)o)->def))->e[0].x;
         if (s->kind == 2 && !YS__OBJ__SearchBySerial(s->id)) {
             u8* r = func_00199938(&((UnitGroup*)o)->def->e[i], o);
-            if (!(((UgBtlObj*)r)->flags_7f8 & 0x10)) YS__FADE__start(((UgBtlObj*)r)->fade, 0.0f, 1.0f, 10.0f);
+            if (!(((UgBtlObj*)r)->flags_7f8 & 0x10)) YS__FADE__start(((UgBtlObj*)r)->fade_82c_bytes, 0.0f, 1.0f, 10.0f);
         }
     }
 }

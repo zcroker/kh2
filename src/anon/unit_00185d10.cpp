@@ -122,7 +122,7 @@ void YS__ENEMY__push_out_all(u32 a) asm("YS__ENEMY__push_out_all");
 void YS__ENEMY__push_out_all(u32 a) {
     u8* e = 0;
     while ((e = (u8*)YS__ENEMY__Each(e)) != 0) {
-        u32 t = YS_BTL(e)->field_828;
+        u32 t = YS_BTL(e)->clsn_828;
         if (t) YS__OBJCLSN__push_out(t, a);
     }
 }
@@ -436,7 +436,7 @@ static inline bool flags_2_and_40(u32 fl) {
 namespace src13 {
 void YS__BTLOBJ__exec_damage_small(u8* p, s32 a, f32 x) asm("YS__BTLOBJ__exec_damage_small");
 void YS__BTLOBJ__exec_damage_small(u8* p, s32 a, f32 x) {
-    if (YS_BTL(p)->ctl->flags_8 & 0x10) {
+    if (YS_BTL(p)->ctl_btl->flags_8 & 0x10) {
         btlobj_exec_damage_small_air_hitback(p, a, x);
         return;
     }
@@ -445,7 +445,7 @@ void YS__BTLOBJ__exec_damage_small(u8* p, s32 a, f32 x) {
         YS__BTLOBJ__exec_damage_small_tornado(p, a, x);
         return;
     }
-    u32 fl = YS_BTL(p)->ctl->flags_8;
+    u32 fl = YS_BTL(p)->ctl_btl->flags_8;
     if (flags_2_and_40(fl)) YS__ACTION_FLYBLOW__Break(p);
     btlobj_exec_damage_small_spot_hitback(p, a, x);
 }
@@ -760,12 +760,12 @@ void btl_blow(u8* self, const FV& v)
     t = v;
     t.y = 0.0f;
     Normalize(&t);
-    FV* dir = (FV*)YS_BTL(self)->dir;
+    FV* dir = (FV*)YS_BTL(self)->vel;
     FV r;
     Scale(&r, &t, v.w);
     *dir = r;
-    YS_BTL(self)->dir[1] = -v.y;
-    YS__ACTION__blow((u32)YS_BTL(self)->ctl, self);
+    YS_BTL(self)->vel[1] = -v.y;
+    YS__ACTION__blow((u32)YS_BTL(self)->ctl_btl, self);
 }
 }
 
@@ -1014,7 +1014,7 @@ void YS__BTLOBJ__exec_damage_hitback(u8* o, Q16* v, f32 s) {
     if (!YS__OBJ__can_hitback(o)) return;
     Q16 t;
     QCOPY(&t, v);
-    VP* h = (VP*)YS_BTL(o)->ctl;
+    VP* h = (VP*)YS_BTL(o)->ctl_btl;
     t.w = s * ((YsPrefPlayer*)ys_pref_player)->field_38;
     t.y = 50.0f;
     (*(VFn3*)(h->vt + 8))(h, o, &t);
@@ -1030,7 +1030,7 @@ namespace src24 {
 namespace src24 {
 u32 YS__BTLOBJ__is_damage_motion(u32 a0, u32, u32, u32) asm("_Z28YS__BTLOBJ__is_damage_motionjjjj");
 u32 YS__BTLOBJ__is_damage_motion(u32 a0, u32, u32, u32) {
-    u32* p = YS_BTL(a0)->motion;
+    u32* p = YS_BTL(a0)->motion_w;
     if (p[0] == 0) return 0;
     s32 v = p[5];
     if (v < 10) return 0;
@@ -1048,7 +1048,7 @@ namespace src25 {
 namespace src25 {
 bool YS__BTLOBJ__is_reflect_motion(u8* a0) asm("YS__BTLOBJ__is_reflect_motion");
 bool YS__BTLOBJ__is_reflect_motion(u8* a0) {  // check_size140to150
-    u32* p = YS_BTL(a0)->motion;
+    u32* p = YS_BTL(a0)->motion_w;
     if (*p == 0) return false;
     s32 v = p[5];
     if (v < 140) return false;
@@ -1282,7 +1282,7 @@ namespace src15 {
 void YS__BTLOBJ___OVR_exec_reflect_bg(u32 a0, u32 a1) asm("YS__BTLOBJ___OVR_exec_reflect_bg");
 void YS__BTLOBJ___OVR_exec_reflect_bg(u32 a0, u32 a1) {
     u32 t6 = a1;
-    u32 t7 = (u32)YS_BTL(a0)->field_484;
+    u32 t7 = (u32)YS_BTL(a0)->vm_p;
     if (t7 != 0u) {
         struct { u32 w0; u32 w1; } sp;
         sp.w0 = t6;
@@ -1525,7 +1525,7 @@ void _ZN2YS6BTLOBJ4deadEv(u8*) asm("_ZN2YS6BTLOBJ4deadEv");
 namespace src33 {
 s32 YS__BTLOBJ___OVR_add_hp(u8* self, s32 n, s32 idx, u8 flag) asm("YS__BTLOBJ___OVR_add_hp");
 s32 YS__BTLOBJ___OVR_add_hp(u8* self, s32 n, s32 idx, u8 flag) {
-    E187* t = (E187*)YS_BTL(self)->sheet;
+    E187* t = (E187*)YS_BTL(self)->sheet_p;
     if (!t || !t[idx].f4) return 0;
     if (YS_BTL(self)->flags_588 & 0x4000) {
         if (n > 0) {
@@ -1537,7 +1537,7 @@ s32 YS__BTLOBJ___OVR_add_hp(u8* self, s32 n, s32 idx, u8 flag) {
         }
     }
     if (YS_BTL(self)->flags_7f8 & 4) return 0;
-    s32 r = YS__SHEET___add_hp((E187*)YS_BTL(self)->sheet, n, idx);  // entry12_add_clamped
+    s32 r = YS__SHEET___add_hp((E187*)YS_BTL(self)->sheet_p, n, idx);  // entry12_add_clamped
     if (n > 0) {
         dk__GAUGE__cure(self);
         YS__LOCKON__Cure(self, idx, r);
@@ -1565,13 +1565,13 @@ s32 YS__BTLOBJ__add_mp(u8* o, s32 n, u32 flag, u32) asm("_Z18YS__BTLOBJ__add_mpj
 namespace src34 {
 s32 YS__BTLOBJ__add_mp(u8* o, s32 n, u32 flag, u32) asm("_Z18YS__BTLOBJ__add_mpjjjj");
 s32 YS__BTLOBJ__add_mp(u8* o, s32 n, u32 flag, u32) {
-    u8* t = YS_BTL(o)->sheet;
+    u8* t = YS_BTL(o)->sheet_p;
     s32 r = 0;
     flag &= 0xff;
     if (t == 0 || (YS_BTL(o)->flags_7f8 & 4)) return 0;
     if ((YS_BTL(o)->flags_588 & 0x4000) && n > 0 && flag && !(YS_BTL(o)->flags_160 & 0x4000)) {
         ((VObjV81*)o)->vt[21](o, 20, 0);
-        t = YS_BTL(o)->sheet;
+        t = YS_BTL(o)->sheet_p;
     }
     if (YS_SHEET(t)->mp + n < 0) {
         _ZN2YS5SHEET7mpdriveEf(o, 1.0f);
@@ -1661,7 +1661,7 @@ void _ZN2YS6BTLOBJ8sys_deadEv(u32 a0) asm("_ZN2YS6BTLOBJ8sys_deadEv");
 void _ZN2YS6BTLOBJ8sys_deadEv(u32 a0) {
     u32 s0 = a0;
     if ((YS_BTL(a0)->flags_7f8 & 4) != 0) return;
-    u32 t7 = YS_BTL(a0)->field_818;
+    u32 t7 = YS_BTL(a0)->unit_group_u;
     if (t7 != 0) YS__UNIT_GROUP__dead_enemy(t7, s0);
     btlobj_dead_stop_all(s0);
 }
@@ -2269,7 +2269,7 @@ s32 act_owner_vm_syscallback(u8* o, void* a, void* b, void* c) asm("act_owner_vm
 s32 act_owner_vm_syscallback(u8* o, void* a, void* b, void* c) {
     void* w;
     u8* x = YS_ACT(o)->owner;
-    w = (void*)YS_BTL(((YsActOwner*)x)->obj)->field_484;
+    w = (void*)YS_BTL(((YsActOwner*)x)->obj)->vm_p;
     if (w) {
         if (a) { YS__VM__syscallback(w, a, b, c, 0); return 1; }
     }

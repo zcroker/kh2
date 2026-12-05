@@ -35,7 +35,7 @@ void YS__OBJ___OVR_initialize(u8* a0) {
     }
 
     kn::FVector* t6 = (kn::FVector*)((U169Obj*)a0)->first_pos;
-    kn::FVector* t7 = (kn::FVector*)((U169Obj*)a0)->field_540;
+    kn::FVector* t7 = (kn::FVector*)((U169Obj*)a0)->pos;
     if (t6 != t7) {
         *t6 = *t7;
     }
@@ -371,10 +371,10 @@ void u_call4_0016a358(u32 a0, u32, u32, u32)
     u8* o = (u8*)a0;
     u32 p;
     ((U169Obj*)o)->vt = (u32)D_0034d850;
-    if (((U169Obj*)o)->sheet) YS__SHEET__Free(((U169Obj*)o)->sheet);
+    if (((U169Obj*)o)->sheet_u) YS__SHEET__Free(((U169Obj*)o)->sheet_u);
     if (((U169Obj*)o)->clsn_828) YS__OBJCLSN__free(((U169Obj*)o)->clsn_828);  // to_105110
     if (((U169Obj*)o)->clsn_510) YS__OBJCLSN__free(((U169Obj*)o)->clsn_510);  // to_105110
-    p = ((U169Obj*)o)->path;
+    p = ((U169Obj*)o)->path_u;
     if (p) {
         Ti__Path__dtor_delete(p);
         func_00105110(p);
@@ -412,10 +412,10 @@ void YS__OBJ__dtor(u8* p) asm("YS__OBJ__dtor");
 void YS__OBJ__dtor(u8* p) {
     NoTail nt;
     *(u32*)p = (u32)D_0034d850;
-    if (((U169Obj*)p)->sheet) YS__SHEET__Free((void*)((U169Obj*)p)->sheet);
+    if (((U169Obj*)p)->sheet_u) YS__SHEET__Free((void*)((U169Obj*)p)->sheet_u);
     if (((U169Obj*)p)->clsn_828) YS__OBJCLSN__free((void*)((U169Obj*)p)->clsn_828);  // to_105110
     if (((U169Obj*)p)->clsn_510) YS__OBJCLSN__free((void*)((U169Obj*)p)->clsn_510);  // to_105110
-    void* s = (void*)((U169Obj*)p)->path;
+    void* s = (void*)((U169Obj*)p)->path_u;
     if (s) {
         Ti__Path__dtor_delete(s);
         func_00105110(s);
@@ -451,10 +451,10 @@ void func_001ddd88(u8*) asm("func_001ddd88");
 void YS__OBJ__deleting_dtor(u8* o) asm("YS__OBJ__deleting_dtor");
 void YS__OBJ__deleting_dtor(u8* o) {
     ((U169Obj*)o)->vt = (u32)D_0034d850;
-    if (((U169Obj*)o)->sheet) YS__SHEET__Free(((U169Obj*)o)->sheet);
+    if (((U169Obj*)o)->sheet_u) YS__SHEET__Free(((U169Obj*)o)->sheet_u);
     if (((U169Obj*)o)->clsn_828) YS__OBJCLSN__free(((U169Obj*)o)->clsn_828);  // to_105110
     if (((U169Obj*)o)->clsn_510) YS__OBJCLSN__free(((U169Obj*)o)->clsn_510);  // to_105110
-    u32 p = ((U169Obj*)o)->path;
+    u32 p = ((U169Obj*)o)->path_u;
     if (p) { Ti__Path__dtor_delete(p); func_00105110(p); }
     occ_list_destroy(o + 2048);
     func_001a9350(o + 1952);
@@ -720,7 +720,7 @@ u32 func_0016abf8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0016abf8jjjj");
 u32 func_0016abf8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t0 = a3;
     a3 = 1u;
-    u32 p = ((U169Obj*)a0)->field_80;
+    u32 p = ((U169Obj*)a0)->pax;
     if (p == 0u) {
         return 0u;
     }
@@ -1244,7 +1244,7 @@ u32 YS__OBJ___OVR_check_leave(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
     r2 = YS__OBJ__exec_vm(r4, r5, r6, r7);
-    r2 = ((U169Obj*)r16)->field_488;
+    r2 = ((U169Obj*)r16)->special_cmd_count_u;
     r2 = ((u32)r2 < 0x00000001u);
     return r2;
 }
@@ -1352,7 +1352,7 @@ u8* func_0016b860(u32 id) asm("func_0016b860");
 u8* func_0016b860(u32 id) {
     u8* o = 0;
     while ((o = YS__OBJ__Each(o)) != 0) {
-        u8* q = (u8*)((U169Obj*)o)->field_818;
+        u8* q = (u8*)((U169Obj*)o)->unit_group_u;
         if (q && ((U169Sub818*)q)->rec->id == id) break;
     }
     return o;
@@ -1593,7 +1593,7 @@ u32 func_0016bd60(u32 a0, u32 a1) asm("_Z13func_0016bd60jj");
 u32 func_0016bd60(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s1 = a1;
-    u32 obj = (u32)((U169Obj*)a0)->ctl;
+    u32 obj = (u32)((U169Obj*)a0)->ctl_169;
     void (**vt)() = *(void (***)())obj;
     ((void (*)(u32, u32))vt[1])(obj, s0);
     return ((u32(*)(u32, u32))func_0016bd10)(s0, s1);
@@ -1656,7 +1656,7 @@ void YS_OBJ_scatter_prize(u8* self, s32 n) asm("_ZN2YS3OBJ13scatter_prizeEi");
 void YS_OBJ_scatter_prize(u8* self, s32 n) {
     Vec4 c;
     Vec4 t;
-    Vec4 a(*(Vec4*)((U169Obj*)self)->field_540);
+    Vec4 a(*(Vec4*)((U169Obj*)self)->pos);
     a.y -= ((U169Obj*)self)->field_5fc;
     Vec4 b = YS__OBJ__get_target_pos(self);
     if (YS__BGHIT__check_line(&c, &a, &b, 6)) b = c;
@@ -1719,7 +1719,7 @@ void YS__OBJ___OVR_set_unit_data(char* a, u32 a1, char* c) {
     U169Obj* o = (U169Obj*)a;
     U169UnitData* d = (U169UnitData*)c;
     o->unit_arg[0] = (u32)c;
-    o->field_818 = a1;
+    o->unit_group_u = a1;
     u32 h = d->field_28;
     if (h) o->field_500 = h;
     for (int i = 0; i < 2; i++) o->unit_arg[1 + i] = d->arg[i];
@@ -1940,7 +1940,7 @@ void func_0016c358(u8* p) {
     if (((U169Obj*)p)->field_8b0) {
         u32 v = func_001050c8();
         u32 o = ((U169Obj*)p)->field_8b0;
-        (*(Fn3*)(**(u8***)&((U169Obj*)p)->field_8b0 + 40))(o, v, ((U169Obj*)p)->field_670);
+        (*(Fn3*)(**(u8***)&((U169Obj*)p)->field_8b0 + 40))(o, v, ((U169Obj*)p)->model);
         ((U169Obj*)p)->field_8b0 = 0;
     }
 }
@@ -1989,7 +1989,7 @@ f32 YS__OBJ__get_jump_height_2(u8* p, S32c* out) {
     f32 r = ((U169Obj*)p)->field_118;
     out->v = 3;
     if (((U169Obj*)p)->flags_588 & 4) {
-        if (((U169Obj*)p)->ctl->flags_8 & 0x800) return r;
+        if (((U169Obj*)p)->ctl_169->flags_8 & 0x800) return r;
         s32 k = YS__ABILITY__get_level(func_00177860(), 0);
         if (k > 0) {
             r = *to_1ce2a0_index_minus1(k);  // to_1ce2a0_index_minus1

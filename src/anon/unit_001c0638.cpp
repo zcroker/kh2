@@ -562,8 +562,8 @@ u8* YS__OBJ__attach(u32 self, u32 own, u32 a, u32 b) {
         P->flags_7f8 |= 8;
     }
     func_0016bd60(p, 3);
-    YsObjU1c0List* l = &O->children;
-    YsObjU1c0Node* n = &P->attach_node;
+    YsObjNodeList* l = &O->children;
+    YsObjNode* n = &P->attach_node;
     if (l->tail == 0) { l->tail = n; l->head = n; P->attach_node.next = 0; } else { l->tail->next = n; P->attach_node.next = 0; l->tail = n; }
     if (P->field_80c == 0) P->field_60c = O->field_80c;
     else if (O->field_80c == 0) O->field_60c = P->field_80c;
@@ -610,9 +610,9 @@ void YS::OBJ::detach() {
     QV unused;
     if (!func_001c0cd8(o)) return;
     YsObjU1c0* par;
-    YsObjU1c0List* l = &O->attach_parent->children;
-    YsObjU1c0Node* node = &O->attach_node;
-    YsObjU1c0Node* prev;
+    YsObjNodeList* l = &O->attach_parent->children;
+    YsObjNode* node = &O->attach_node;
+    YsObjNode* prev;
     if (node == l->head) {
         prev = 0;
         l->head = O->attach_node.next;

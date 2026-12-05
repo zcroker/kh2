@@ -1,6 +1,7 @@
 #pragma once
 // Layouts seen through raw offsets in unit_002bebd0.cpp.
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 #include <stddef.h>
 
 #include "../yasui/libys/party_obj.h"
@@ -68,17 +69,14 @@ U2BEBD0_CHECK(WmActionShip, field_110, 0x110);
 U2BEBD0_CHECK(WmActionShip, field_140, 0x140);
 
 // worldmap::Symbol (YS::OBJ based)
-struct WmSymbol {
-    u8 pad_0x0[0x588];
-    u32 flags_588;          // 0x588 (bit 31: appear episode)
-    u8 pad_0x58c[0xae4 - 0x58c];
+struct WmSymbol : YsObj {
+    u8 pad_0x9b4[0x130];
     u8 field_ae4;           // 0xae4
-    u8 pad_0xae5[2];
+    u8 pad_0xae5[0x2];
     u8 field_ae7;           // 0xae7
-    u8 pad_0xae8[0xaf8 - 0xae8];
+    u8 pad_0xae8[0x10];
     u8* field_af8;          // 0xaf8
 };
-U2BEBD0_CHECK(WmSymbol, flags_588, 0x588);
 U2BEBD0_CHECK(WmSymbol, field_ae4, 0xae4);
 U2BEBD0_CHECK(WmSymbol, field_ae7, 0xae7);
 U2BEBD0_CHECK(WmSymbol, field_af8, 0xaf8);

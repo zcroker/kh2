@@ -3,6 +3,7 @@
 #ifndef UNIT_00199688_STRUCTS_HPP
 #define UNIT_00199688_STRUCTS_HPP
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 #include <stddef.h>
 
 #define U199688_CHECK(T, f, off) typedef char check199688_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
@@ -79,13 +80,8 @@ struct UnitGroup {
 };
 
 // Battle object fields reached from the unit group code.
-struct UgBtlObj {
-    u8 pad_0x0[0x588];
-    u32 flags_588;      // 0x588
-    u8 pad_0x58c[0x26c];
-    u32 flags_7f8;      // 0x7f8
-    u8 pad_0x7fc[0x30];
-    u8 fade[0x27c];     // 0x82c
+struct UgBtlObj : YsObj {
+    u8 pad_0x9b4[0xf4];
     u32 group_id;       // 0xaa8
 };
 
@@ -109,9 +105,6 @@ U199688_CHECK(UnitGroup, field_18, 0x18);
 U199688_CHECK(UnitGroup, level, 0x20);
 U199688_CHECK(UnitGroup, paths, 0x2c);
 U199688_CHECK(UnitGroup, rtn_param, 0x30);
-U199688_CHECK(UgBtlObj, flags_588, 0x588);
-U199688_CHECK(UgBtlObj, flags_7f8, 0x7f8);
-U199688_CHECK(UgBtlObj, fade, 0x82c);
 U199688_CHECK(UgBtlObj, group_id, 0xaa8);
 
 #endif

@@ -28,8 +28,8 @@ void YS__OBJ__set_prepare_jump(u32 a0_, u32 a1) {
     *(volatile s32*)&a0->field_100 = neg;
     m = 5;
     a0->flags_10c = v;
-    a0->field_104 = m;
-    *(volatile u32*)&a0->field_cc = 0;
+    a0->field_104_u = m;
+    *(volatile u32*)&a0->field_c0[3] = 0;
 }
 }  // namespace x6
 
@@ -116,15 +116,15 @@ void flagupd_0017c578(void*, YsObj17c400* o)
     o->flags_108 &= ~0x10000;
     f32* v = YS__OBJ__get_pos(o);  // obj_get_attach_or_alt
     o->field_d8 += v[1];
-    if (0.0f < o->field_cc) {
-        Q16* d = (Q16*)o->field_20;
+    if (0.0f < o->field_c0[3]) {
+        Q16* d = (Q16*)o->vel;
         Q16* s = (Q16*)o->field_c0;
         if (d != s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
     }
     o->flags_108 &= ~0x800000;
     o->flags_10c |= 1;
     o->flags_108 &= ~0x1000000;
-    if (!InfoFlag(o->info)) o->flags_10c |= 2;
+    if (!InfoFlag(o->ctl)) o->flags_10c |= 2;
 }
 }  // namespace x9
 
@@ -270,7 +270,7 @@ void crt0_exit(s32) asm("crt0_exit") __attribute__((noreturn));
 Q16* action_jump_calc_movement_limit(Q16* ret, u8* a1, u8* a2) {
     union UF { u32 u; f32 f; };
     ((UF*)&((YsObj17c400*)a2)->field_d0)->f += dk_vsync_func_frame_time;
-    ((UF*)&((YsObj17c400*)a2)->field_10[1])->u = 0;
+    ((UF*)&((YsObj17c400*)a2)->movement[1])->u = 0;
     Q16 t;
     kn__MotionPrototype0__calcLimitValue(&t, a2);
     if (ret != &t) QCOPY(ret, &t);
@@ -468,17 +468,17 @@ void YS__ACTION_JUMP__party_jump(u8* a0, u8* a1_)
         if (!(a1->flags_10c & 2)) return;
     }
     r = to_1ce2a0_index_minus1(n);  // to_1ce2a0_index_minus1
-    v = *(Vec82*)a1->field_10;
+    v = *(Vec82*)a1->movement;
     if (0.0f < v.w) v.w = r->field_8;
     v.y = r->field_4;
     YS__MOTION__start_2(a1->motion, 202, 0.0f, 0.0f);
     {
-        u8* o = a1->info;
+        u8* o = a1->ctl;
         (*(void (**)(u8*, YsObj17c400*, Vec82*))(*(u8**)o + 8))(o, a1, &v);
     }
     a1->flags_108 |= 0x10000;
     a1->field_100 = 4;
-    a1->field_104 = 5;
+    a1->field_104_u = 5;
     a1->flags_10c &= ~2;
 }
 }  // namespace x19

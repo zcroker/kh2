@@ -2,6 +2,7 @@
 // YS::NPC object layout as seen through raw offsets in npc.cpp.
 // Only fields that npc.cpp touches are named; everything else is padding.
 #include <stddef.h>
+#include "obj_obj.h"
 #include "../../common/types.h"
 
 struct YsNpcVObj { void** vt; };
@@ -26,10 +27,6 @@ struct YsNpcRtnAction {
     u8 pad_0x54[0x60 - 0x54];
 };
 
-struct YsNpcFade {
-    f32 field_0;           // 0x00
-    f32 field_4;           // 0x04 current value
-};
 
 struct YsNpc {
     void* vtable;          // 0x000
@@ -54,7 +51,7 @@ struct YsNpc {
     u8* field_818;         // 0x818
     u8* field_81c;         // 0x81c
     u8 pad_0x820[0x82c - 0x820];
-    YsNpcFade field_82c;   // 0x82c YS::FADE
+    YsFade field_82c;   // 0x82c YS::FADE
     u8 pad_0x834[0xa00 - 0x834];
     u8 field_a00;          // 0xa00
     u8 pad_0xa01[3];
@@ -62,7 +59,7 @@ struct YsNpc {
     f32 field_a08;         // 0xa08
     u8 pad_0xa0c[4];
     f32 field_a10[4];      // 0xa10
-    YsNpcFade field_a20;   // 0xa20 YS::FADE
+    YsFade field_a20;   // 0xa20 YS::FADE
     u8 pad_0xa28[8];
     s32 field_a30;         // 0xa30
     u8 pad_0xa34[0xa40 - 0xa34];

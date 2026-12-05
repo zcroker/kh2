@@ -42,7 +42,7 @@ struct YsMotion {
 };
 
 // YS::OBJ (fields seen in this unit).
-struct YsObj {
+struct YsObj19fb70 {
     u8 pad_0x0[0xc];
     YsObjAction* action;    // 0xc
     u8 pad_0x10[0x20 - 0x10];
@@ -57,12 +57,12 @@ struct YsObj {
     u8 pad_0x10c[0x140 - 0x10c];
     YsMotion motion;        // 0x140
 };
-typedef char check_YsObj_action[(offsetof(YsObj, action) == 0xc) ? 1 : -1];
-typedef char check_YsObj_velocity[(offsetof(YsObj, velocity) == 0x20) ? 1 : -1];
-typedef char check_YsObj_field_d0[(offsetof(YsObj, field_d0) == 0xd0) ? 1 : -1];
-typedef char check_YsObj_field_f0[(offsetof(YsObj, field_f0) == 0xf0) ? 1 : -1];
-typedef char check_YsObj_flags[(offsetof(YsObj, flags) == 0x108) ? 1 : -1];
-typedef char check_YsObj_motion[(offsetof(YsObj, motion) == 0x140) ? 1 : -1];
+typedef char check_YsObj_action[(offsetof(YsObj19fb70, action) == 0xc) ? 1 : -1];
+typedef char check_YsObj_velocity[(offsetof(YsObj19fb70, velocity) == 0x20) ? 1 : -1];
+typedef char check_YsObj_field_d0[(offsetof(YsObj19fb70, field_d0) == 0xd0) ? 1 : -1];
+typedef char check_YsObj_field_f0[(offsetof(YsObj19fb70, field_f0) == 0xf0) ? 1 : -1];
+typedef char check_YsObj_flags[(offsetof(YsObj19fb70, flags) == 0x108) ? 1 : -1];
+typedef char check_YsObj_motion[(offsetof(YsObj19fb70, motion) == 0x140) ? 1 : -1];
 
 // Attack parameter table (base at D_01c60000 + 0x2fb4): header then 48-byte entries.
 struct YsAttackParam {

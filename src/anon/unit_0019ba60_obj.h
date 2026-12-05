@@ -3,20 +3,16 @@
 // YS::OBJ, YS::LOCKON and YS::RC_SEARCHER layouts as seen through raw offsets in unit_0019ba60.cpp.
 // Only the fields that unit_0019ba60.cpp touches are named; everything else is padding.
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
+#include "../yasui/libys/objentry_obj.h"
 
 #define YS_OBJ_OFFSETOF(T, f) ((u32)&((T*)0)->f)
 #define YS_OBJ_CHECK(T, f, off) typedef char check_##T##_##f[(YS_OBJ_OFFSETOF(T, f) == (off)) ? 1 : -1]
 
-struct YsObj;
+struct YsObj19ba60;
 
-// Object at YsObj.info (0x008).
-struct YsObjInfo {
-    u8 pad_0x0[0x48];
-    u16 flags_48;          // 0x48 bit 3 tested by YS__OBJ__is_entry_fly
-};
-YS_OBJ_CHECK(YsObjInfo, flags_48, 0x48);
 
-// Controller object at YsObj.ctl (0x00c).
+// Controller object at YsObj19ba60.ctl (0x00c).
 struct YsObjCtl {
     void** vt;             // 0x00
     u32 field_4;           // 0x04
@@ -24,70 +20,34 @@ struct YsObjCtl {
 };
 YS_OBJ_CHECK(YsObjCtl, flags_8, 0x8);
 
-// YS::PLAYER_COMMAND at YsObj.command (0xb44).
+// YS::PLAYER_COMMAND at YsObj19ba60.command (0xb44).
 struct YsObjCommand {
     u8 pad_0x0[0x9e0];
-    YsObj* owner;          // 0x9e0
+    YsObj19ba60* owner;          // 0x9e0
     u8 pad_0x9e4[4];
     u8* field_9e8;         // 0x9e8 passed to YS::SHEET::is_pinch
 };
 YS_OBJ_CHECK(YsObjCommand, owner, 0x9e0);
 YS_OBJ_CHECK(YsObjCommand, field_9e8, 0x9e8);
 
-// Object at YsObj.field_130 (LOCKON::auto_lock reads a float from it).
+// Object at YsObj19ba60.field_130 (LOCKON::auto_lock reads a float from it).
 struct YsObjSub130 {
     u8 pad_0x0[0x68];
     f32 field_68;          // 0x68 copied to LOCKONLayout.lock_value
 };
 YS_OBJ_CHECK(YsObjSub130, field_68, 0x68);
 
-struct YsObj {
-    void** vt;             // 0x000 slot 16 (+0x40) called by check_battle_to_relax / LOCKON exec
-    u8 pad_0x4[4];
-    YsObjInfo* info;       // 0x008
-    YsObjCtl* ctl;         // 0x00c
-    f32 field_10[4];       // 0x010 vector (is_jump_area)
-    u8 pad_0x20[0xe8];
-    u32 flags_108;         // 0x108
-    u32 flags_10c;         // 0x10c
-    u8 pad_0x110[0x20];
-    YsObjSub130* field_130; // 0x130 (LOCKON::auto_lock)
-    u8 pad_0x134[0x2c];
-    u32 flags_160;         // 0x160
-    u8 pad_0x164[0x328];
-    u8* sheet;             // 0x48c (same offset as YsPlayerObj.sheet)
-    u8 pad_0x490[0x7c];
-    s32 field_50c;         // 0x50c command id (RC_SEARCHER)
-    s32* field_510;        // 0x510 (is_hit_attack)
-    u8 pad_0x514[0x74];
-    u32 flags_588;         // 0x588
-    u8 pad_0x58c[0x26c];
-    u32 flags_7f8;         // 0x7f8
-    u8 pad_0x7fc[0x2c];
-    s32* field_828;        // 0x828 (obj_is_blocked)
-    u8 pad_0x82c[0x314];
+struct YsObj19ba60 : YsObj {
+    u8 pad_0x9b4[0x18c];
     u32* field_b40;        // 0xb40 record, word 0 == 2 means word 1 is an object
     YsObjCommand* command; // 0xb44 YS::PLAYER_COMMAND
     s32 field_b48;         // 0xb48
 };
-YS_OBJ_CHECK(YsObj, info, 0x8);
-YS_OBJ_CHECK(YsObj, ctl, 0xc);
-YS_OBJ_CHECK(YsObj, field_10, 0x10);
-YS_OBJ_CHECK(YsObj, flags_108, 0x108);
-YS_OBJ_CHECK(YsObj, flags_10c, 0x10c);
-YS_OBJ_CHECK(YsObj, field_130, 0x130);
-YS_OBJ_CHECK(YsObj, flags_160, 0x160);
-YS_OBJ_CHECK(YsObj, sheet, 0x48c);
-YS_OBJ_CHECK(YsObj, field_50c, 0x50c);
-YS_OBJ_CHECK(YsObj, field_510, 0x510);
-YS_OBJ_CHECK(YsObj, flags_588, 0x588);
-YS_OBJ_CHECK(YsObj, flags_7f8, 0x7f8);
-YS_OBJ_CHECK(YsObj, field_828, 0x828);
-YS_OBJ_CHECK(YsObj, field_b40, 0xb40);
-YS_OBJ_CHECK(YsObj, command, 0xb44);
-YS_OBJ_CHECK(YsObj, field_b48, 0xb48);
+YS_OBJ_CHECK(YsObj19ba60, field_b40, 0xb40);
+YS_OBJ_CHECK(YsObj19ba60, command, 0xb44);
+YS_OBJ_CHECK(YsObj19ba60, field_b48, 0xb48);
 
-#define YS_OBJ(p) ((YsObj*)(p))
+#define YS_OBJ(p) ((YsObj19ba60*)(p))
 
 // YS::LOCKON (fields seen in YS__LOCKON__reset / func_0019ca90 / libra / exec).
 struct YsLockon {
@@ -97,7 +57,7 @@ struct YsLockon {
     u32 field_1c;          // 0x1c (LOCKONLayout.lock_value)
     u32 libra;             // 0x20 handle freed by lockon_release_libra
     u32 field_24;          // 0x24
-    YsObj* player;         // 0x28
+    YsObj19ba60* player;         // 0x28
     u32 field_2c;          // 0x2c
 };
 YS_OBJ_CHECK(YsLockon, target, 0x4);

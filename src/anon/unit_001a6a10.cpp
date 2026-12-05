@@ -286,7 +286,7 @@ void func_001a7108(JobTask* t) {
     f_tgt_lock(&s_job_tgt, !(((YsBtlObj*)o)->flags_588 & 8) || f_npc_check(o));
     for (i = 0; i < 3; i++) {
         m = f_party_get(i);
-        if (m && !(((YsBtlObj*)m)->flags_7f8 & 0x10)) f_member_face(((YsBtlObj*)m)->fade_82c, 1.0f, 0.0f, 10.0f);
+        if (m && !(((YsBtlObj*)m)->flags_7f8 & 0x10)) f_member_face(((YsBtlObj*)m)->fade_82c_bytes, 1.0f, 0.0f, 10.0f);
     }
     dir = f_obj_dir(o);
     if (((YsBtlObj*)o)->flags_588 & 8) {
@@ -306,7 +306,7 @@ void func_001a7108(JobTask* t) {
         f_task_wait((u32)t, 0);
         for (i = 0; i < 3; i++) {
             m = f_party_get(i);
-            if (m && !(((YsBtlObj*)m)->flags_7f8 & 0x10)) f_member_face(((YsBtlObj*)m)->fade_82c, 0.0f, 1.0f, 10.0f);
+            if (m && !(((YsBtlObj*)m)->flags_7f8 & 0x10)) f_member_face(((YsBtlObj*)m)->fade_82c_bytes, 0.0f, 1.0f, 10.0f);
         }
         f_unlock(0);
         *(u32*)(((YsBtlObj*)s_job_obj)->lockon + 44) &= ~1;

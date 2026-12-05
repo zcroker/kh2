@@ -132,9 +132,9 @@ void YS__ACTION_BLOW___land(u32 a0, u32 a1, u32 a2) {
     v0 = YS__ACTION_BLOW__GetLandMotion(s0);
     ((void(*)(u32, u32, f32, f32))YS__MOTION__start_2)(s1, v0, f20, f20);
     ((u32(*)(u32, u32, u32, f32, f32))func_0017f5e0)(s1, 0, 0, f20, f20);
-    t7 = ((YsObj*)s0)->flags;
+    t7 = ((YsObj19fb70*)s0)->flags;
     t7 = t7 | 0x08000000;
-    ((YsObj*)s0)->flags = t7;
+    ((YsObj19fb70*)s0)->flags = t7;
 }
 }  // namespace n0019fd00
 
@@ -175,11 +175,11 @@ void YS__OBJ__fly(u8* self, W1545V4* v, f32 s) asm("YS__OBJ__fly");
 void YS__OBJ__fly(u8* self, W1545V4* v, f32 s) {                     
     f32 w = v->w;
     w1545_vnorm(v);
-    W1545V4* d = (W1545V4*)((YsObj*)self)->velocity;
+    W1545V4* d = (W1545V4*)((YsObj19fb70*)self)->velocity;
     W1545V4 t;
     asm volatile(W1545_VSCALE : : "r"(&t), "r"(v), "f"(w) : "$8", "memory");
     *d = t;
-    ((YsObj*)self)->field_f0 = s;
+    ((YsObj19fb70*)self)->field_f0 = s;
     func_0016bd60(self, 5);
 }
 }  // namespace n0019fdc0
@@ -189,7 +189,7 @@ namespace n0019fe48 {
 void kn__MotionPrototype0__calcLimitValue(u32, u32, f32, f32) asm("_Z36kn__MotionPrototype0__calcLimitValuejjff");
 u32 func_0019fe48(u32 a0, u32, u32 a2) asm("_Z13func_0019fe48jjj");
 u32 func_0019fe48(u32 a0, u32, u32 a2) {
-    f32 v = ((YsObj*)a2)->field_f0;
+    f32 v = ((YsObj19fb70*)a2)->field_f0;
     kn__MotionPrototype0__calcLimitValue(a0, a2, v, v);
     return a0;
 }
@@ -729,11 +729,11 @@ void YS__OBJ__hover(u8* self, W1545V4* v, f32 s) asm("YS__OBJ__hover");
 void YS__OBJ__hover(u8* self, W1545V4* v, f32 s) {
     f32 w = v->w;
     w1545_vnorm(v);
-    W1545V4* d = (W1545V4*)((YsObj*)self)->velocity;
+    W1545V4* d = (W1545V4*)((YsObj19fb70*)self)->velocity;
     W1545V4 t;
     asm volatile(W1545_VSCALE : : "r"(&t), "r"(v), "f"(w) : "$8", "memory");
     *d = t;
-    ((YsObj*)self)->field_f0 = s;
+    ((YsObj19fb70*)self)->field_f0 = s;
     func_0016bd60(self, 6);
 }
 }  // namespace n001a0710
@@ -741,7 +741,7 @@ void YS__OBJ__hover(u8* self, W1545V4* v, f32 s) {
 // ---- 001a0798 from src/yasui/libys/obj.cpp
 namespace YS {
 u32 OBJ::is_hover() {
-    u32 v = ((YsObj*)this)->action->kind;
+    u32 v = ((YsObj19fb70*)this)->action->kind;
     v ^= 0x6u;
     return (v < 1u);
 }
@@ -813,8 +813,8 @@ void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_001a09f0(void* self, u8* o) asm("func_001a09f0");
 void func_001a09f0(void* self, u8* o) {
     struct NoTail { ~NoTail() {} } nt;
-    if (((YsObj*)o)->field_d4 <= ((YsObj*)o)->field_d0 + 5.0f) {
-        u8* s = (u8*)&((YsObj*)o)->motion;
+    if (((YsObj19fb70*)o)->field_d4 <= ((YsObj19fb70*)o)->field_d0 + 5.0f) {
+        u8* s = (u8*)&((YsObj19fb70*)o)->motion;
         if (((YsMotion*)s)->motion_id == 155) YS__MOTION__start_2(s, 156, 0.0f, 0.0f);
     }
 }
@@ -840,20 +840,20 @@ s32 YS__MOTION__is_in_loop(void*) asm("YS__MOTION__is_in_loop");
 Vec4 YS__ACTION_DUSKJUMP__calc_movement(void* a, u8* o) asm("YS__ACTION_DUSKJUMP__calc_movement");
 Vec4 YS__ACTION_DUSKJUMP__calc_movement(void* a, u8* o) {
     Vec4 r;
-    f32 t = ((YsObj*)o)->field_d0 + dk_vsync_func_frame_time;
-    if (t < ((YsObj*)o)->field_d4) {
-        ((YsObj*)o)->field_d0 = t;
+    f32 t = ((YsObj19fb70*)o)->field_d0 + dk_vsync_func_frame_time;
+    if (t < ((YsObj19fb70*)o)->field_d4) {
+        ((YsObj19fb70*)o)->field_d0 = t;
         r.y = YS__ACTION_JUMP__calc_movement_y(a, o);
         r.x = r.z = 0.0f;
         return r;
     }
     r = kn__MotionPrototype0__calcLimitValue(0.95f, 0.9f);
-    u8* s = (u8*)&((YsObj*)o)->motion;
+    u8* s = (u8*)&((YsObj19fb70*)o)->motion;
     if (((YsMotion*)s)->motion_id == 156 && !YS__MOTION__is_in_loop(s)) {
         r.y = 0;
         return r;
     }
-    ((YsObj*)o)->field_d0 = t;
+    ((YsObj19fb70*)o)->field_d0 = t;
     r.y = YS__ACTION_JUMP__calc_movement_y(a, o);
     return r;
 }
@@ -871,7 +871,7 @@ void func_001a0b40(void* self, u8* o) {
     u8* s = o + 320;
     YS__MOTION__start_2(s, 157, z, z);
     func_0017f5e0(s, 0, 0, z, z);
-    ((YsObj*)o)->flags |= 0x8000000;
+    ((YsObj19fb70*)o)->flags |= 0x8000000;
 }
 }  // namespace n001a0b40
 

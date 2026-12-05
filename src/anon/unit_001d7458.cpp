@@ -519,8 +519,8 @@ void YS__ENEMYBASE__ENEMYBASE_base(u8* p, u8* q, u32 c) {
     func_001b3b70(p, q, 3, c);
     ((YsU1bObj*)p)->vt = (u32)D_00352878;
     ((YsU1bObj*)p)->flags_588 |= 0x20000;
-    if (!YS__OBJ__is_kinoko(p)) ((YsU1bObj*)p)->field_3b0 = 2;
-    ((Bits1536*)&((YsU1bObj*)p)->flags_600)->v = (((YsObjInfo*)q)->flags_48 >> 3 & 1) ? 2 : 1;
+    if (!YS__OBJ__is_kinoko(p)) ((YsU1bObj*)p)->field_3b0_u = 2;
+    ((Bits1536*)&((YsU1bObj*)p)->flags_600)->v = (((YsObjEntry*)q)->flags16 >> 3 & 1) ? 2 : 1;
 }
 } // n001d7cd0
 
@@ -535,8 +535,8 @@ void YS__ENEMYBASE__ENEMYBASE(u8* o, u8* a, u32 b) {
     func_001b3b70(o, a, 3, b);
     ((YsU1bObj*)o)->vt = (u32)D_00352878;
     ((YsU1bObj*)o)->flags_588 |= 0x20000;
-    if (!YS__OBJ__is_kinoko(o)) ((YsU1bObj*)o)->field_3b0 = 2;
-    ((Bits1536*)&((YsU1bObj*)o)->flags_600)->kind = (((YsObjInfo*)a)->flags_48 >> 3 & 1) ? 2 : 1;
+    if (!YS__OBJ__is_kinoko(o)) ((YsU1bObj*)o)->field_3b0_u = 2;
+    ((Bits1536*)&((YsU1bObj*)o)->flags_600)->kind = (((YsObjEntry*)a)->flags16 >> 3 & 1) ? 2 : 1;
 }
 } // n001d7d68
 

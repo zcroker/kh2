@@ -109,9 +109,9 @@ void YS__ACTION_CARPET__party_jump(u32, u8* p, u8 f) {
     Vc v = YS__ACTION_IDLE__Jump(p, &x, f);
     YS__OBJ__prepare_flyjump(p, v);
     U1B_OBJ(p)->field_514 = 4;
-    YS__MOTION__start_2(U1B_OBJ(p)->motion_140, x, 0.0f, 0.0f);
-    U1B_OBJ(p)->field_100 = 4;
-    U1B_OBJ(p)->field_104 = 5;
+    YS__MOTION__start_2(U1B_OBJ(p)->motion, x, 0.0f, 0.0f);
+    U1B_OBJ(p)->field_100_u = 4;
+    U1B_OBJ(p)->field_104_u = 5;
 }
 }  // namespace n001b27f0
 
@@ -854,7 +854,7 @@ void func_001b3a10(u8* p, u32 a1, u32 a2) {
     U1B_OBJ(p)->flags_588 |= 0x10000;
     *(void**)p = D_00351078;
     U1B_OBJ(p)->flags_600 &= ~0x78;
-    U1B_OBJ(p)->field_3b0 = 1;
+    U1B_OBJ(p)->field_3b0_u = 1;
     if (func_0016a070(p) == 5008) D_00351068 = p;
 }
 }
@@ -875,7 +875,7 @@ void YS__BTLNPC__BTLNPC(u8* p, u32 a1, u32 a2) {
     U1B_OBJ(p)->flags_588 |= 0x10000;
     *(void**)p = D_00351078;
     U1B_OBJ(p)->flags_600 &= ~0x78;
-    U1B_OBJ(p)->field_3b0 = 1;
+    U1B_OBJ(p)->field_3b0_u = 1;
     if (func_0016a070(p) == 5008) D_00351068 = p;
 }
 }  // namespace n001b3a90
@@ -959,13 +959,13 @@ void func_001b3c00(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s1 = a1;
 
-    u32 t7 = (u32)U1B_OBJ(a0)->sheet;
+    u32 t7 = (u32)U1B_OBJ(a0)->sheet_p;
     if (t7 != 0) {
         YS__SHEET__Free(t7);
     }
 
     u32 v0 = YS__SHEET__AllocEnemy(s1);
-    U1B_OBJ(s0)->sheet = (u8*)v0;
+    U1B_OBJ(s0)->sheet_p = (u8*)v0;
     if (v0 != 0) {
         ((YsSheet*)v0)->owner = s0;
     }
@@ -980,13 +980,13 @@ void YS__PIERROT__dup_sheet(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s1 = a1;
 
-    u32 t7 = (u32)U1B_OBJ(a0)->sheet;
+    u32 t7 = (u32)U1B_OBJ(a0)->sheet_p;
     if (t7 != 0) {
         YS__SHEET__Free(t7);
     }
 
     u32 v0 = enemy_sheet_find_or_alloc(s1);
-    U1B_OBJ(s0)->sheet = (u8*)v0;
+    U1B_OBJ(s0)->sheet_p = (u8*)v0;
     if (v0 != 0) {
         ((YsSheet*)v0)->owner = s0;
     }
@@ -1005,7 +1005,7 @@ void YS__PIERROT__set_attacker(u8* a0, u32 a1) {
     u32 s0 = a1;
     U1B_OBJ(s1)->attacker = s0;
     if (YS__OBJ__is_exist(s0) != 0) {
-        if (U1B_OBJ(s0)->field_3b0 == 1) {
+        if (U1B_OBJ(s0)->field_3b0_u == 1) {
             U1B_OBJ(s1)->field_aec = s0;
         }
     }
@@ -1049,7 +1049,7 @@ void YS__PIERROT___OVR_exec_damage(Chr11* p, Hit11* h)
         YS__BTLOBJ__add_damage(p, h);
         if (!(U1B_OBJ(b)->flags_7f8 & 4) || !(U1B_OBJ(b)->flags_588 & 0x800)) YS__PATTERN__Convert((U1B_OBJ(b)->mask_abc[0] | m->set) & ~m->off, h, p);
         if (U1B_OBJ(b)->vm) {
-            YS__ACT__damage(U1B_OBJ(b)->act_300, h);
+            YS__ACT__damage(U1B_OBJ(b)->act_bytes, h);
             u32 t = (u32)h;
             func_0016cce8(U1B_OBJ(b)->vm, 6, (Hit11**)&t, 1, 0);
         }
@@ -1072,7 +1072,7 @@ void YS__PIERROT__damage_se(u8* o, u8* e) {
     s32 id = p ? ((YsU1bSeRef*)p)->se_id : -1;
     if (id >= 0) {
         s32 k = -1;
-        bool isK = ((YsU1bObjData*)U1B_OBJ(o)->field_c)->kind == 0x17;
+        bool isK = ((YsU1bObjData*)U1B_OBJ(o)->ctl)->kind == 0x17;
         if (isK) {
             switch (((u8*)((n001b3d00::Hit11*)e)->def)[43]) {
             case 0: k = 0; break;
@@ -1107,7 +1107,7 @@ void func_001b3f88(u8* self, O** po, u8** pk) asm("func_001b3f88");
 void func_001b3f88(u8* self, O** po, u8** pk) {
     w3cb0(self, ((YsU1bSrc*)*pk)->field_8);
     if (U1B_OBJ(self)->vm) {
-        YS__ACT__reflect(U1B_OBJ(self)->act_300, *po, *pk);
+        YS__ACT__reflect(U1B_OBJ(self)->act_bytes, *po, *pk);
         u32 args[2];
         args[0] = (u32)*po;
         args[1] = (u32)*pk;
@@ -1118,10 +1118,10 @@ void func_001b3f88(u8* self, O** po, u8** pk) {
     u8 c = (*po)->f40->f21;
     if (c) {
         YS__BTLOBJ__exec_reflect_default(self, *po, *pk, c, (f32)(*po)->f40->f22);
-        act_clear(U1B_OBJ(self)->act_300);
+        act_clear(U1B_OBJ(self)->act_bytes);
     }
     D40* d = (*po)->f40;
-    if (d->f24) act_push(U1B_OBJ(self)->act_300, YS__ATTACKPARAM__get_reflect_act(d));
+    if (d->f24) act_push(U1B_OBJ(self)->act_bytes, YS__ATTACKPARAM__get_reflect_act(d));
     (*po)->f4 |= 0x40;
 }
 }
@@ -1159,14 +1159,14 @@ void YS__BTLOBJ___OVR__dead(u8*) asm("YS__BTLOBJ___OVR__dead");
 void YS__PIERROT___OVR__dead(u8* p) asm("YS__PIERROT___OVR__dead");
 void YS__PIERROT___OVR__dead(u8* p)
 {
-    u8* q = U1B_OBJ(p)->act_300;
+    u8* q = U1B_OBJ(p)->act_bytes;
     if (func_001883d8(q, D_0036da70)) func_001880b0(q, D_0036da70);
-    YsSheet* t = (YsSheet*)U1B_OBJ(p)->sheet;
+    YsSheet* t = (YsSheet*)U1B_OBJ(p)->sheet_p;
     if (t && t->field_264) {
         Tmp48 tmp;
         ys_obj_get_aim_pos(&tmp, p);
-        YS__PIERROT__AddExp(((YsSheet*)U1B_OBJ(p)->sheet)->field_264, U1B_OBJ(p)->attacker, &tmp);
-        u16 v = ((YsU1bExpData*)((YsSheet*)U1B_OBJ(p)->sheet)->field_264)->field_58;
+        YS__PIERROT__AddExp(((YsSheet*)U1B_OBJ(p)->sheet_p)->field_264, U1B_OBJ(p)->attacker, &tmp);
+        u16 v = ((YsU1bExpData*)((YsSheet*)U1B_OBJ(p)->sheet_p)->field_264)->field_58;
         if (v) func_0016be00(p, v);
     }
     YS__BTLOBJ___OVR__dead(p);
@@ -1210,7 +1210,7 @@ void YS__PIERROT__AddExp(Obj62* o, u8* e, const V62* pos)
                 if (!dmg) dmg = 1;
             }
             if (YS__OBJ__is_exist(e) && (U1B_OBJ(e)->flags_588 & 0x80)) {
-                Hp62* h = (Hp62*)U1B_OBJ(pl)->sheet;
+                Hp62* h = (Hp62*)U1B_OBJ(pl)->sheet_p;
                 if ((f32)h->hp / (f32)h->max <= D_00352130__89182->thr) dmg *= st[47];
             }
             s32 r = YS__LEVELUP__AddExp(dmg);
@@ -2471,12 +2471,12 @@ s32 YS__LIMIT__GetCommandStatus(u8* self, u16* ev, s32 r) {
     } else if (ev[1] == 81 && YS__MUTEX__is_lock(&D_00351ec0, 0)) {
         r = 5;
     } else if (func_001d3f80(o)) {
-        if (((C1b5*)U1B_OBJ(self)->sheet)->f436 == 0.0f) r = 5;
+        if (((C1b5*)U1B_OBJ(self)->sheet_p)->f436 == 0.0f) r = 5;
     } else {
         s32 n = to_1bbf80_field28(ev);  // to_1bbf80_field28
         if (n > 0) {
-            if (YS__SHEET__is_mpdrive((C1b5*)U1B_OBJ(self)->sheet)) r = 5;
-            else if (((C1b5*)U1B_OBJ(self)->sheet)->f384 < n) r = 2;
+            if (YS__SHEET__is_mpdrive((C1b5*)U1B_OBJ(self)->sheet_p)) r = 5;
+            else if (((C1b5*)U1B_OBJ(self)->sheet_p)->f384 < n) r = 2;
         }
     }
     if (ev[1] == 707 && r < 4) {
@@ -2602,7 +2602,7 @@ s32 YS__CHANGEIN__exec(O5cf8* o, void* a1)
     s32 s5 = -1;
     s32 s6 = func_0016a070(o->p4);
     s32 id = ((s32 (*)(u8*))(*(void***)o->p4)[15])(o->p4);
-    s32 s4 = U1B_OBJ(o->p4)->field_7ac;
+    s32 s4 = U1B_OBJ(o->p4)->field_7ac_s;
     switch (id) {
     case 2410: s5 = 5; break;
     case 2420: s5 = 6; break;
@@ -2612,7 +2612,7 @@ s32 YS__CHANGEIN__exec(O5cf8* o, void* a1)
     switch (o->f0) {
     case 0: {
         u8* p = o->p4;
-        if (!(U1B_OBJ(p)->flags_7f8 & 0x10)) { f32 c = 8.0f; YS__FADE__start(U1B_OBJ(p)->fade_82c, 1.0f, 0.0f, c); }
+        if (!(U1B_OBJ(p)->flags_7f8 & 0x10)) { f32 c = 8.0f; YS__FADE__start(U1B_OBJ(p)->fade_82c_bytes, 1.0f, 0.0f, c); }
         U1B_OBJ(p)->flags_7f8 |= 0x10;
         while (YS__OBJ__is_valid(o->p4)) func_00102448(a1, 0);  // list_contains_ptr
         func_00102448(a1, 1);

@@ -22,7 +22,7 @@ namespace g001ce6e8 {
 u32 YS__ACTION_JUMP__start(u32, u8*) asm("YS__ACTION_JUMP__start");
 u32 func_001ce6e8(u32 a, u8* o) asm("func_001ce6e8");
 u32 func_001ce6e8(u32 a, u8* o) {
-    ((YsObj*)o)->flags_10c = (((YsObj*)o)->flags_10c | 0x10) & ~0x80000;
+    ((YsObj1ce6e8*)o)->flags_10c = (((YsObj1ce6e8*)o)->flags_10c | 0x10) & ~0x80000;
     return YS__ACTION_JUMP__start(a, o);
 }
 }  // namespace g001ce6e8
@@ -32,7 +32,7 @@ namespace g001ce718 {
 u32 YS__ACTION_JUMP__end(u32, u8*) asm("YS__ACTION_JUMP__end");
 u32 func_001ce718(u32 a, u8* o) asm("func_001ce718");
 u32 func_001ce718(u32 a, u8* o) {
-    ((YsObj*)o)->flags_10c &= ~0x10;
+    ((YsObj1ce6e8*)o)->flags_10c &= ~0x10;
     return YS__ACTION_JUMP__end(a, o);
 }
 }  // namespace g001ce718
@@ -44,14 +44,14 @@ void YS__ACTION_JUMP__control(u32, u8*) asm("YS__ACTION_JUMP__control");
 Vq YS__OBJ__get_wish_dir() asm("YS__OBJ__get_wish_dir");
 void func_001ce740(u32 a, u8* o) asm("func_001ce740");
 void func_001ce740(u32 a, u8* o) {
-    YsObj* ob = (YsObj*)o;
+    YsObj1ce6e8* ob = (YsObj1ce6e8*)o;
     u32 f = ob->flags_10c;
     if (f & 0x80000) {
-        ob->field_10[3] = 0.0f;
+        ob->movement[3] = 0.0f;
     } else {
         if (f & 0x40000) ob->flags_10c = f | 0x80000;
-        if (ob->field_10[3] == 0.0f) *(Vq*)ob->field_10 = YS__OBJ__get_wish_dir();
-        ob->field_10[3] = ob->param->field_24;
+        if (ob->movement[3] == 0.0f) *(Vq*)ob->movement = YS__OBJ__get_wish_dir();
+        ob->movement[3] = ob->param_ce6e8->field_24;
     }
     YS__ACTION_JUMP__control(a, o);
 }
@@ -63,7 +63,7 @@ struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm vol
 Vq action_jump_calc_movement_limit(u32, u8*, f32, f32) asm("action_jump_calc_movement_limit");
 Vq func_001ce7e8(u32 a, u8* o) asm("func_001ce7e8");
 Vq func_001ce7e8(u32 a, u8* o) {
-    YsObjParam* p = ((YsObj*)o)->param;
+    YsObjParam* p = ((YsObj1ce6e8*)o)->param_ce6e8;
     return action_jump_calc_movement_limit(a, o, p->field_28, p->field_2c);
 }
 }  // namespace g001ce7e8
@@ -177,7 +177,7 @@ void wt_001ce930(S1ce* s) {
             s->state = on;
             st = on;
         }
-        if (st == on && (!YS__BTLOBJ__is_damage_motion(t) || (((YsObj*)t)->flags_160 & 0x10))) YS__LIGHTCYCLE__check_turn(s, t, v);
+        if (st == on && (!YS__BTLOBJ__is_damage_motion(t) || (((YsObj1ce6e8*)t)->flags_160 & 0x10))) YS__LIGHTCYCLE__check_turn(s, t, v);
     } else if (s->b.r0) {
         if (s->state <= 0) {
             YS__LIGHTCYCLE__create_seq_sides(s, 0);
@@ -221,12 +221,12 @@ void YS__LIGHTCYCLE__check_turn(Cea* o, u8* e, u64* pad) {
     if ((b & (1ULL << 34)) && (u8)o->b0) {
         Tz__Mg2DTron__CreateSeq((u8*)o + 12, 0, 3);
         if (o->b1) Tz__Mg2DTron__CreateSeq((u8*)o + 12, 1, 4);
-        ((YsObj*)e)->turn_state = 1;
+        ((YsObj1ce6e8*)e)->turn_state = 1;
         o->state = 3;
     } else if ((b & (1ULL << 35)) && o->b1) {
         Tz__Mg2DTron__CreateSeq((u8*)o + 12, 1, 3);
         if ((u8)o->b0) Tz__Mg2DTron__CreateSeq((u8*)o + 12, 0, 4);
-        ((YsObj*)e)->turn_state = 2;
+        ((YsObj1ce6e8*)e)->turn_state = 2;
         o->state = 3;
     }
 }
@@ -383,11 +383,11 @@ extern void* ys_trplayer_vtable[] asm("ys_trplayer_vtable");
 void YS__TRPLAYER__TRPLAYER_base(u8* p, u32 a, u32 b, u32 c) asm("YS__TRPLAYER__TRPLAYER_base");
 void YS__TRPLAYER__TRPLAYER_base(u8* p, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(p, a, 0, b, c);
-    ((YsObj*)p)->field_b68 = 0;
-    ((YsObj*)p)->turn_state = 0;
-    ((YsObj*)p)->vtable = ys_trplayer_vtable;
-    YS__SINGLETON_SE__SINGLETON_SE(((YsObj*)p)->singleton_se);
-    ((YsObj*)p)->flags_58c |= 4;
+    ((YsObj1ce6e8*)p)->field_b68 = 0;
+    ((YsObj1ce6e8*)p)->turn_state = 0;
+    ((YsObj1ce6e8*)p)->vtable = ys_trplayer_vtable;
+    YS__SINGLETON_SE__SINGLETON_SE(((YsObj1ce6e8*)p)->singleton_se);
+    ((YsObj1ce6e8*)p)->flags_58c |= 4;
 }
 }  // namespace n001ced10
 
@@ -399,11 +399,11 @@ extern u8 ys_trplayer_vtable[] asm("ys_trplayer_vtable");
 void YS__TRPLAYER__TRPLAYER(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__TRPLAYER__TRPLAYER");
 void YS__TRPLAYER__TRPLAYER(u8* p, u32 a1, u32 a2, u32 a3) {
     YS__PLAYER__ctor_b(p, a1, 0, a2, a3);
-    ((YsObj*)p)->field_b68 = 0;
-    ((YsObj*)p)->turn_state = 0;
-    ((YsObj*)p)->vtable = ys_trplayer_vtable;
-    YS__SINGLETON_SE__SINGLETON_SE(((YsObj*)p)->singleton_se);
-    ((YsObj*)p)->flags_58c |= 4;
+    ((YsObj1ce6e8*)p)->field_b68 = 0;
+    ((YsObj1ce6e8*)p)->turn_state = 0;
+    ((YsObj1ce6e8*)p)->vtable = ys_trplayer_vtable;
+    YS__SINGLETON_SE__SINGLETON_SE(((YsObj1ce6e8*)p)->singleton_se);
+    ((YsObj1ce6e8*)p)->flags_58c |= 4;
 }
 }  // namespace n001ced68
 
@@ -441,14 +441,14 @@ void YS__OBJ__VTABLE_TRPLAYER__initialize(u8* p) asm("YS__OBJ__VTABLE_TRPLAYER__
 void YS__OBJ__VTABLE_TRPLAYER__initialize(u8* p) {
     func_001780d8(p);
     u8* r = func_0016b740_edc0(1620);
-    ((YsObj*)p)->attached = (YsObj*)r;
+    ((YsObj1ce6e8*)p)->attached = (YsObj1ce6e8*)r;
     if (r) {
         YS__OBJ__attach(r, p, 16386, 0);
-        func_0017fd30(((YsObj*)p)->motion, ((YsObj*)p)->attached->motion);
+        func_0017fd30(((YsObj1ce6e8*)p)->motion, ((YsObj1ce6e8*)p)->attached->motion);
     }
     f32 z = 0.0f;
-    func_0017f488_edc0(((YsObj*)p)->motion, 44, z, z);
-    func_0017f5e0(((YsObj*)p)->motion, 0, 0, z, z);
+    func_0017f488_edc0(((YsObj1ce6e8*)p)->motion, 44, z, z);
+    func_0017f5e0(((YsObj1ce6e8*)p)->motion, 0, 0, z, z);
     func_0016bd60_edc0(p, 23);
     func_00198860(p, 9);
 }
@@ -459,16 +459,16 @@ namespace g001cee80 {
 struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory"); return *this; } } __attribute__((aligned(16)));
 void func_001cee80(u8* p) asm("func_001cee80");
 void func_001cee80(u8* p) {
-    YsObj* o = (YsObj*)p;
-    YsObj* q = o->field_b44;
+    YsObj1ce6e8* o = (YsObj1ce6e8*)p;
+    YsObj1ce6e8* q = o->field_b44;
     f32 v = q->field_a30 * q->field_a3c;
     if (v != 0.0f) {
         f32 s;
         if (v > 0.0f) s = 1.0f; else s = -1.0f;
-        o->field_10[0] = s; o->field_10[1] = 0.0f; o->field_10[2] = 0.0f; o->field_10[3] = o->field_110;
+        o->movement[0] = s; o->movement[1] = 0.0f; o->movement[2] = 0.0f; o->movement[3] = o->move_speed_1;
     } else {
-        *(Vq*)o->field_10 = *(Vq*)o->field_550;
-        o->field_10[3] = 0.0f;
+        *(Vq*)o->movement = *(Vq*)o->xyzrot;
+        o->movement[3] = 0.0f;
     }
 }
 }  // namespace g001cee80

@@ -168,7 +168,7 @@ u32 func_00171210(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00171258 gap
 namespace g00171258 {
 void func_00171258(BD_VALUE* bd) asm("func_00171258");
-void func_00171258(BD_VALUE* bd) { bd->i = U170(bd[0].p)->field_154; }
+void func_00171258(BD_VALUE* bd) { bd->i = U170(bd[0].p)->motion_id; }
 }  // namespace g00171258
 
 // ---- 00171268 from src/anon/batch_w210.cpp
@@ -443,7 +443,7 @@ void func_00171740(u32* a0) {
     u32 t7 = U170(t6)->flags_588;
     if ((t7 & 2) != 0) {
         t6 = (u32)U170(t6)->field_4;
-        t7 = (u32)U170(t6)->vt;
+        t7 = (u32)U170(t6)->vtbl;
         u32 fn = (u32)((void**)t7)[24];
         u32 v0 = ((u32(*)(u32))fn)(t6);
         *s0 = v0;
@@ -494,7 +494,7 @@ namespace n00171810 {
 void trap_obj_voice(u32* v) asm("_ZN2YS14trap_obj_voiceEP8BD_VALUE");
 void trap_obj_voice(u32* v) {
     u8* o = (u8*)U170(v[0])->field_4;
-    ((void (*)(u8*, u32, u32))U170(o)->vt[21])(o, v[1], v[2]);
+    ((void (*)(u8*, u32, u32))U170(o)->vtbl[21])(o, v[1], v[2]);
 }
 }  // namespace n00171810
 
@@ -571,7 +571,7 @@ void trap_obj_set_wish_dir(u8** p) {
 // ---- 00171960 gap
 namespace g00171960 {
 void func_00171960(BD_VALUE* bd) asm("func_00171960");
-void func_00171960(BD_VALUE* bd) { bd->f = U170(bd[0].p)->field_4->field_8->field_50; }
+void func_00171960(BD_VALUE* bd) { bd->f = U170(bd[0].p)->field_4->entry->weight; }
 }  // namespace g00171960
 
 // ---- 00171978 from src/ys/traps.cpp
@@ -681,7 +681,7 @@ namespace n00171b80 {
 extern void YS_OCC_disable(void*) asm("_ZN2YS6OBJOCC11disable_allEv");
 void trap_obj_disable_occ(BD_VALUE* bd) asm("_ZN2YS20trap_obj_disable_occEP8BD_VALUE");
 void trap_obj_disable_occ(BD_VALUE* bd) {
-    YS_OCC_disable(U170(bd->i)->field_4->occ);
+    YS_OCC_disable(U170(bd->i)->field_4->occ_w);
 }
 }  // namespace n00171b80
 
@@ -690,7 +690,7 @@ namespace n00171ba0 {
 extern void YS_OCC_enable(void*) asm("_ZN2YS6OBJOCC10enable_allEv");
 void trap_obj_enable_occ(BD_VALUE* bd) asm("_ZN2YS19trap_obj_enable_occEP8BD_VALUE");
 void trap_obj_enable_occ(BD_VALUE* bd) {
-    YS_OCC_enable(U170(bd->i)->field_4->occ);
+    YS_OCC_enable(U170(bd->i)->field_4->occ_w);
 }
 }  // namespace n00171ba0
 
@@ -699,7 +699,7 @@ namespace n00171bc0 {
 extern void YS_OCC_disable_bone(void*, s32) asm("_ZN2YS6OBJOCC7disableEi");
 void trap_obj_disable_occ_bone(BD_VALUE* bd) asm("_ZN2YS25trap_obj_disable_occ_boneEP8BD_VALUE");
 void trap_obj_disable_occ_bone(BD_VALUE* bd) {
-    YS_OCC_disable_bone(U170(bd->i)->field_4->occ, bd[1].i);
+    YS_OCC_disable_bone(U170(bd->i)->field_4->occ_w, bd[1].i);
 }
 }  // namespace n00171bc0
 
@@ -707,13 +707,13 @@ void trap_obj_disable_occ_bone(BD_VALUE* bd) {
 namespace g00171be8 {
 void func_001b32c8(u8*, s32) asm("func_001b32c8");
 void func_00171be8(BD_VALUE* bd) asm("func_00171be8");
-void func_00171be8(BD_VALUE* bd) { func_001b32c8((u8*)U170(bd[0].p)->field_4->occ, bd[1].i); }
+void func_00171be8(BD_VALUE* bd) { func_001b32c8((u8*)U170(bd[0].p)->field_4->occ_w, bd[1].i); }
 struct W4 {
     u32 a, b, c, d;
     void clr() { a = 0; b = 0; c = 0; d = 0; }
 };
 void func_00171c10(BD_VALUE* bd) asm("func_00171c10");
-void func_00171c10(BD_VALUE* bd) { ((W4*)U170(bd[0].p)->field_4->occ)->clr(); }
+void func_00171c10(BD_VALUE* bd) { ((W4*)U170(bd[0].p)->field_4->occ_w)->clr(); }
 }  // namespace g00171be8
 
 // ---- 00171c30 from src/ys/traps.cpp

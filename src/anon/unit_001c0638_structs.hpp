@@ -2,6 +2,7 @@
 // Layout of the YS::OBJ fields that src/anon/unit_001c0638.cpp touches.
 // Only fields seen in that file are named; the rest is padding.
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 #include <stddef.h>
 
 #define U1C0638_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
@@ -15,16 +16,7 @@ struct YsObjU1c0Info {
     u32 flags_8;     // 0x8 bit 1 tested by attach
 };
 
-// Link in a parent's list of attached children (node at 0x670, next at 0x75c).
-struct YsObjU1c0Node {
-    u8 pad_0x0[0xec];
-    YsObjU1c0Node* next;  // 0xec
-};
 
-struct YsObjU1c0List {
-    YsObjU1c0Node* head;
-    YsObjU1c0Node* tail;
-};
 
 struct YsMassEffectU1c0;
 
@@ -96,8 +88,8 @@ struct YsObjU1c0 {
     u8 pad_0x608[4];
     s32 field_60c;                // 0x60c
     u8 pad_0x610[0x60];
-    YsObjU1c0Node attach_node;    // 0x670 link in the parent's child list
-    YsObjU1c0List children;       // 0x760 attached children
+    YsObjNode attach_node;    // 0x670 link in the parent's child list
+    YsObjNodeList children;       // 0x760 attached children
     u32 flags_768;                // 0x768
     u8 pad_0x76c[0x8c];
     u32 flags_7f8;                // 0x7f8

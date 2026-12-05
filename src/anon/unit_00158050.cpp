@@ -76,7 +76,7 @@ u32 func_00158138(u32 a0, u32 a1, u32 a2, u32 a3) {
     g->mp_drive = 0;
 
     if (a1 != 0) {
-        u32 t6 = *(u32*)*(u32*)&((YsBtlObj*)a1)->sheet;
+        u32 t6 = *(u32*)*(u32*)&((YsBtlObj*)a1)->sheet_p;
         g->field_28 = t6;
         g->field_24 = t6;
     } else {
@@ -133,7 +133,7 @@ void func_001581f8(u32 a0) {
 u32 checkMpDrawTrigger(u8* p) asm("_ZN2dk11GAUGE_PARTY18checkMpDrawTriggerEv");
 u32 checkMpDrawTrigger(u8* p) {
     DkGaugePartyLayout* g = (DkGaugePartyLayout*)p;
-    s32 v = YS__SHEET__is_mpdrive((u32)g->obj->sheet);
+    s32 v = YS__SHEET__is_mpdrive((u32)g->obj->sheet_p);
     u8 old = g->mp_drive;
     g->mp_drive = v;
     return old != (u32)v;

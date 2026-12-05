@@ -428,7 +428,7 @@ namespace n0016f610 {
 extern u8 saveram_battle[] asm("saveram_battle");
 u16* YS__SAVERAM_BATTLE__get_formram(void*, s32) asm("YS__SAVERAM_BATTLE__get_formram");
 u16* YS__SAVERAM_BATTLE__get_partram(void*, u16) asm("YS__SAVERAM_BATTLE__get_partram");
-static inline __attribute__((always_inline)) u16 getK_0016f610(YsObjEntry* o) { return o->field_4c; }
+static inline __attribute__((always_inline)) u16 getK_0016f610(YsObjEntry* o) { return o->part_num; }
 u16 ys_obj_get_party_ram_value(YsObjEntry* o, s32 a1) asm("ys_obj_get_party_ram_value");
 u16 ys_obj_get_party_ram_value(YsObjEntry* o, s32 a1) {
     u16 r;

@@ -3,6 +3,7 @@
 // Only the fields this unit touches are named; the rest is padding.
 // Reuses YsBtlObj (unit_00185d10_obj.h) and YsLimit (unit_001b2780_obj.h).
 #include <stddef.h>
+#include "../yasui/libys/obj_obj.h"
 #include "../common/types.h"
 #include "unit_00185d10_obj.h"
 #include "unit_001b2780_obj.h"
@@ -17,8 +18,8 @@ struct YsTrapRef {
 U18F_CHECK(YsTrapRef, obj, 0x4);
 
 // YsBtlObj field past the named part of unit_00185d10_obj.h (inside its pad_0xae8).
-struct YsBtlObjAf4 {
-    u8 pad_0x0[0xaf4];
+struct YsBtlObjAf4 : YsObj {
+    u8 pad_0x9b4[0x140];
     f32 field_af4;           // 0xaf4 set by trap 0x18f410
 };
 U18F_CHECK(YsBtlObjAf4, field_af4, 0xaf4);

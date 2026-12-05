@@ -77,7 +77,7 @@ void YS__ZAKO___OVR__dead(u32 a0) {
     YS__SIGNAL__Call(75, v0);
 
     f32 f12 = 0.0f;
-    u32 t6 = (u32)((YsBtlObj*)s0)->ctl;
+    u32 t6 = (u32)((YsBtlObj*)s0)->ctl_btl;
     u32 t7 = ((YsBtlCtl*)t6)->field_4;
     t7 ^= 0x17;
     if (t7 == 0) {
@@ -274,7 +274,7 @@ struct NoTail { ~NoTail() {} };
 void func_001b2108(void* s, u8* o) {
     NoTail nt;
     if (YS__ACTION_JUMP__is_change_fall_motion(s, o)) {
-        if (0.0f <= ((YsBtlObj*)o)->dir[1] + ((YsBtlObj*)o)->field_f4 * 5.0f) YS__ACTION_JUMP__change_fall_motion(s, o);
+        if (0.0f <= ((YsBtlObj*)o)->vel[1] + ((YsBtlObj*)o)->field_f4 * 5.0f) YS__ACTION_JUMP__change_fall_motion(s, o);
     }
 }
 }  // namespace n001b2108
@@ -295,14 +295,14 @@ Vec4 kn__MotionPrototype0__calcLimitValue(u8*, f32, f32) asm("kn__MotionPrototyp
 Vec4 YS__ACTION_HOP__calc_movement(void* self, u8* o) asm("YS__ACTION_HOP__calc_movement");
 Vec4 YS__ACTION_HOP__calc_movement(void* self, u8* o)
 {
-    f32 y0 = *(f32*)&((YsBtlObj*)o)->dir[1];
+    f32 y0 = *(f32*)&((YsBtlObj*)o)->vel[1];
     Vec4 r;
     r = kn__MotionPrototype0__calcLimitValue(o, ((YsBtlObj*)o)->field_f0, ((YsBtlObj*)o)->field_f0);
     f32 v = y0 + ((YsBtlObj*)o)->field_f4 * dk_vsync_func_frame_time;
     f32 m = ((YsBtlObj*)o)->field_120;
     f32 c;
     if (v < m) c = v; else c = m;
-    *(f32*)&((YsBtlObj*)o)->dir[1] = c;
+    *(f32*)&((YsBtlObj*)o)->vel[1] = c;
     r.y = c * dk_vsync_func_frame_time;
     return r;
 }

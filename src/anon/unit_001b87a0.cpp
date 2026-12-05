@@ -550,7 +550,7 @@ void YS__OBJ__ExecAllTaskFinalizer(void) {
     func_001b5400();
     U1b87a0Obj* n = 0;
     while ((n = b9next(n))) {
-        if (!(n->flags_108 & 0x80000)) (*(VFn*)(n->vt + 40))(n);
+        if (!(n->flags_108 & 0x80000)) (*(VFn*)(n->vt_bytes + 40))(n);
     }
     TASK_MANAGER__destroy(D_00351214);
 }
@@ -621,7 +621,7 @@ void YS__OBJ__sys_exec(U1b87a0Obj* self) {
         self->flags_7f8 |= 0x100;
     } else {
         if (!(self->flags_7f8 & 0x80)) VV(8);
-        YS__STOP__exec(self->stop_518);
+        YS__STOP__exec(self->stop);
         if (!ctarget(self) && !(ys_status_flags & 0x20)) {
             if (objIsDummy(self)) {
                 VV(20);
@@ -629,7 +629,7 @@ void YS__OBJ__sys_exec(U1b87a0Obj* self) {
                 VV(12);
                 if (!(self->flags_10c & 0x400000)) {
                     YS__MOTION__add_time((u8*)self + 320, dt);
-                    if (self->flags_7f8 & 2) kn__ModelObj__playAnimation(self->field_670, dt);
+                    if (self->flags_7f8 & 2) kn__ModelObj__playAnimation(self->model, dt);
                 }
                 VV(16);
                 if (VC(64)) VV(20);
@@ -638,7 +638,7 @@ void YS__OBJ__sys_exec(U1b87a0Obj* self) {
                 YS__OBJ__move(self);
             }
             YS__OBJ__exec_fades(self);
-            if ((self->field_82c == 0.0f && (self->flags_7f8 & 0x10)) || self->field_8d0 == 0.0f) VV(32);
+            if ((self->fade_82c[0] == 0.0f && (self->flags_7f8 & 0x10)) || self->field_8d0 == 0.0f) VV(32);
         } else {
             if (!objIsDummy(self)) YS__MOTION__exec((u8*)self + 320);
         }
@@ -702,7 +702,7 @@ void func_001b9670(void) {
         while ((o = Next(o))) {
             D_00351210 = (u32)o;
             if (*(u32*)&o->flags_7f8 & 0x800) continue;
-            if (!func_001c0cd8(o) || (o->parent->flags_7f8 & 0x800)) {
+            if (!func_001c0cd8(o) || (o->parent_1b87a0->flags_7f8 & 0x800)) {
                 YS__OBJ__sys_exec(o);
                 c--;
             }
@@ -716,7 +716,7 @@ void func_001b9670(void) {
     while ((p = Next(p))) {
         D_00351210 = (u32)p;
         if (!(*(u32*)&p->flags_7f8 & 0x800)) continue;
-        if (!func_0019baa8(p) && p->field_670) YS__OBJ__draw(p);
+        if (!func_0019baa8(p) && p->model) YS__OBJ__draw(p);
         p->flags_7f8 &= ~0x800;
         p->flags_7f8 &= ~0x100;
     }
@@ -970,7 +970,7 @@ void func_001b9b28(u32 a0) {
 
     if (func_0019c768(a0) == 0) {
         if (func_001c0cd8(a0) != 0) {
-            YS__OBJ__make_matrix((u32)((U1b87a0Obj*)a0)->parent);
+            YS__OBJ__make_matrix((u32)((U1b87a0Obj*)a0)->parent_1b87a0);
         }
 
         YS__OBJ__make_matrix(a0);
@@ -980,7 +980,7 @@ void func_001b9b28(u32 a0) {
             YS__OBJOCC__set_matrix(a0 + 2048, a0);
         }
 
-        u32 t7 = ((U1b87a0Obj*)a0)->clsn;
+        u32 t7 = ((U1b87a0Obj*)a0)->clsn_510;
         if (t7 != 0) {
             YS__OBJCLSN__set(t7);
         }
@@ -1065,7 +1065,7 @@ s32 YS__OBJ__can_control(U1b87a0Obj* p) asm("YS__OBJ__can_control");
 
 s32 YS__OBJ__can_control(U1b87a0Obj* p) {  // vtable_call_slot64_flags
     s32 r = 0;
-    if ((*(s32 (**)(U1b87a0Obj*))(p->vt + 64))(p)) {
+    if ((*(s32 (**)(U1b87a0Obj*))(p->vt_bytes + 64))(p)) {
         u32 f = p->flags_160;
         s32 t = 0;
         if (f & 4) goto one;
@@ -1140,7 +1140,7 @@ void YS__OBJ__Hide(s32 lim) {
     while ((o = Next1b9(o))) {
         if (o->flags_588 & 0x20) continue;
         typedef s32 (*Fn)(U1b87a0Obj*);
-        if ((*(Fn*)(o->vt + 60))(o) < lim) o->flags_10c |= 0x80;
+        if ((*(Fn*)(o->vt_bytes + 60))(o) < lim) o->flags_10c |= 0x80;
     }
 }
 }  // namespace n001b9ee8
@@ -1156,7 +1156,7 @@ void YS__OBJ__Show(s32 lv)
     U1b87a0Obj* n = 0;
     while ((n = NextB(n))) {
         if (n->flags_588 & 0x20) continue;
-        if ((*(Fn60*)(n->vt + 60))(n) < lv) n->flags_10c &= ~0x80;
+        if ((*(Fn60*)(n->vt_bytes + 60))(n) < lv) n->flags_10c &= ~0x80;
     }
 }
 }  // namespace n001b9f80
