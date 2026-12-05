@@ -4,7 +4,7 @@ ENTRY(_start);
 SECTIONS {
   /* @CXX_SECTIONS@ */
 
-  /* @CTORS_DTORS@ (src/data/ctors_dtors.ld: .ctors 0x37a4b4, .dtors 0x37a6e8) */
+  /* @CTORS_DTORS@ (src/data/ctors_dtors.ld: .ctors at __kh2_ordered_end, then .dtors; retail 0x37a4b4, 0x37a6e8) */
 
   /* The values crt0 (src/sdk/sdk_asm_0010001c.s) uses. They follow .dtors and .kh2bss, so they move
      when code or data grows. _gp: the game's gp, the 0x18-byte .reginfo slot right after .dtors

@@ -871,7 +871,7 @@ def check_fixed_overlaps(units, data_units) -> None:
 
 SYMBOLS_LINK_LD_OUT = GENERATED_DIR / "symbols_link.ld"
 # Ordered mode (link-sections --ordered) places the sections that start in this range one after the
-# other; .ctors/.dtors (at __kh2_ordered_end in the shift test) and .kh2bss follow them; the function path's .cxx_* keep their address.
+# other; .ctors/.dtors (at __kh2_ordered_end) and .kh2bss follow them; the function path's .cxx_* keep their address.
 ORDERED_LO, ORDERED_HI = 0x0010001C, 0x0037A4B4
 # The game's .bss (retail 0x37a880-0x1e4c868) is one NOLOAD output section, .kh2bss, written to
 # bss_section.ld (kh2.ld pastes it at "@BSS_SECTION@", after .dtors). Every placed section that starts
@@ -987,7 +987,7 @@ def ordered_section_lines(sections: list[LinkSection], sizes_elf: Path, grow: tu
         prev_overlap = k + 1 < len(seq) and seq[k + 1].addr < end
         # The pads go between the output sections, so each section keeps its own size.
         lines.append(f"{pre}  {s.name} {hdr} : {{\n{s.body}  }}\n{extra}")
-    if seq:  # where .ctors starts (the shift test pastes ctors_dtors.ld with `. = __kh2_ordered_end;`)
+    if seq:  # where .ctors starts (ctors_dtors.ld has `. = __kh2_ordered_end;`)
         tail = ORDERED_HI - (seq[-1].addr + sizes[seq[-1].name])
         lines.append(f"  {'. += %d;  /* retail gap */ ' % tail if tail > 0 else ''}__kh2_ordered_end = .;\n")
     lines += [f"  {s.name} 0x{s.addr:08x} : {{\n{s.body}  }}\n" for s in sections if s.name not in seq_names]
@@ -1092,6 +1092,9 @@ def generate_link_sections(out_path: Path = CXX_SECTIONS_OUT, symbols_out: Path 
         lines += ordered_section_lines(sections, sizes_elf, grow)
     else:
         lines += [f"  {s.name} 0x{s.addr:08x} : {{\n{s.body}  }}\n" for s in sections]
+        # Where .ctors starts (src/data/ctors_dtors.ld: `. = __kh2_ordered_end;`): every section has its
+        # retail address here, so the end of the game's code and data is the retail one too.
+        lines.append(f"  __kh2_ordered_end = 0x{ORDERED_HI:08x};\n")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("".join(lines))
     bss_out.write_text("".join(bss_section_lines(bss_members, ordered)))

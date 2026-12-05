@@ -14,9 +14,13 @@
      needed: ee-ld 2.12 writes a bare symbol in LONG() as its offset inside its own section.
    - Head and end words: crtbegin/crtend's list markers; no unit holds them.
    A unit that gains a .ctors/.dtors entry must be listed here at its place (by address); the
-   catch-all KEEP(*(...)) would otherwise make the table too long and the build stops. */
+   catch-all KEEP(*(...)) would otherwise make the table too long and the build stops.
+   No fixed address: .ctors starts at __kh2_ordered_end, the end of the game's code and data, which
+   build_elf.py link-sections writes (retail 0x37a4b4 in the normal build; after the last placed
+   section in the shift test), and .dtors follows it. Every entry is a relocation or a symbol value,
+   so the tables follow the code when it moves. */
 
-  . = 0x0037A4B4;
+  . = __kh2_ordered_end;
   .ctors : {
     LONG(0xFFFFFFFF)  /* list head (crtbegin; no unit) */
     KEEP(out/build/src/global/unit_00101d50.o(.ctors))  /* _GLOBAL__I_D_0032b91c */
@@ -162,7 +166,7 @@
     LONG(0)  /* end of list (crtend; no unit) */
   }
 
-  . = 0x0037A6E8;
+  /* .dtors follows .ctors directly (retail 0x37a6e8). */
   .dtors : {
     LONG(0xFFFFFFFF)  /* list head (crtbegin; no unit) */
     KEEP(out/build/src/common/gumimenu.o(.dtors))  /* _GLOBAL__D_D_0032ba90 */

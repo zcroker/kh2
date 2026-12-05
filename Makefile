@@ -252,13 +252,12 @@ shift-test: $(TARGET)
 
 inner-shift-test:
 	@mkdir -p $(SHIFT_DIR)
-	@sed -e 's/^  \. = 0x0037A4B4;/  . = __kh2_ordered_end;/' -e '/^  \. = 0x0037A6E8;/d' $(CTORS_LD) > $(SHIFT_DIR)/ctors_dtors.ld
 	@set -e; for v in ordered grown; do \
 		if [ $$v = grown ]; then grow="--grow $(SHIFT_GROW)"; else grow=; fi; \
 		python3 $(TOOLS)/build_elf.py link-sections --ordered $$grow $(if $(filter abs,$(SHIFT_SYMS)),--abs-symbols) \
 		    --out $(SHIFT_DIR)/$$v.sections.ld --symbols-out $(SHIFT_DIR)/$$v.symbols.ld --bss-out $(SHIFT_DIR)/$$v.bss.ld; \
 		sed -e '/\/\* @CXX_SECTIONS@ \*\//r $(SHIFT_DIR)/'$$v'.sections.ld' -e '/\/\* @CXX_SECTIONS@ \*\//d' \
-		    -e '/\/\* @CTORS_DTORS@/r $(SHIFT_DIR)/ctors_dtors.ld' -e '/\/\* @CTORS_DTORS@/d' \
+		    -e '/\/\* @CTORS_DTORS@/r $(CTORS_LD)' -e '/\/\* @CTORS_DTORS@/d' \
 		    -e '/\/\* @BSS_SECTION@/r $(SHIFT_DIR)/'$$v'.bss.ld' -e '/\/\* @BSS_SECTION@/d' \
 		    -e 's|^INCLUDE out/generated/symbols_link.ld|INCLUDE $(SHIFT_DIR)/'$$v'.symbols.ld|' $(ROOT)/kh2.ld > $(SHIFT_DIR)/$$v.ld; \
 		/opt/ps2/gcc/bin/ee-ld -T $(SHIFT_DIR)/$$v.ld -T $(LINK_RSP) -o $(SHIFT_DIR)/$$v.elf -Map $(SHIFT_DIR)/$$v.map $(SHIFT_LD_FLAGS); \

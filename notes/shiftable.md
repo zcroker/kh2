@@ -25,7 +25,7 @@ scripts are in `scratch/` of the work copy (not committed): `shift_exp.py`, `ref
   - the gaps nobody wrote yet: 0x366450 (288 bytes), 0x366824 (420), 0x366dd0 (40),
     0x366fd8 (784), 3 zero gaps (20, 56 and 28 bytes), 29 zero pads of 4 bytes, and 0x100000-0x10001c
   - `.ctors`/`.dtors`: the linker's tables have 66 + 32 entries, retail has 139 + 70 (and a
-    different order)
+    different order) (fixed since: see "Step 7")
   - the 5 patched function-path functions and the 8 `:nocopy` typeinfo sections
 - Every code and data section has its own fixed address in the linker script: 1,684 sections
   between 0x10001c and 0x37a4b4 (909 code, 775 data).
@@ -89,7 +89,7 @@ What still breaks after that, and why:
    retail address with no recorded alignment. A grown function must keep 16-byte data aligned.
 6. **Bytes that still come from SLPM**:
    - 1,532 bytes of gap code and 104 bytes of zero gaps.
-   - `.ctors`/`.dtors`: 73 + 38 entries are missing, and the order is wrong.
+   - `.ctors`/`.dtors`: 73 + 38 entries are missing, and the order is wrong. (Done: see "Step 7".)
    - 8 typeinfo sections (`:nocopy`). Their typeinfo objects land in `.cxx_rodata` at 0x401000.
    - The 15 function-path functions.
 7. **`$gp` and crt0.** `_gp` is fixed at 0x37a800 in `kh2.ld`. 3 units are `-G8` (8 GPREL
@@ -177,7 +177,7 @@ data -> code 308, data -> data 70; 1,084 in 234 objects (`SHIFT_SYMS=abs`: 24,18
 - sifrpc: `sifrpc_002f1b48.c` and `sifrpc_002f1da0.c` are now `-G8` rows like their two siblings; the
   semaphore is `extern int D_00378ae0` (5 GPREL16 relocations), the `register asm("$28")` variables and
   the `lw -7456($28)` inline asm are gone. Still matching.
-- **Left:** `unit_002b6678.cpp` (9 fixed `$28` reads, 3 `register asm("$28")` pins: two globals at
+- **Left (done 2026-12-05, see "Step 7"):** `unit_002b6678.cpp` (9 fixed `$28` reads, 3 `register asm("$28")` pins: two globals at
   gp-7464/gp-7460 and the two `.sdata` strings at gp-7480/gp-7472). A real fix needs the unit built `-G8`
   with its `.sdata` strings placed at 0x378ac8 (cut out of `data_00378a80`), `D_0032b920` declared as an
   unsized array so it stays `lui`-addressed, and the gas delay-slot problem noted in the file solved. The
@@ -354,10 +354,10 @@ Rule for every step: `make` still prints `MATCHED!` and `cmp kh2.elf SLPM_666.75
 | 1 | **Done 2026-12-04.** `write_symbols_ld`: write every name inside a placed section as `ADDR(section) + offset`, INCLUDE at the end of the script. | 0.5 day | no (one tool) |
 | 2 | **Done 2026-12-04.** Optional ordered mode in `link-sections` (as in `shift_exp.py`): the first section has an address, the rest follow, retail gaps as explicit pads. Add a `make shift-test` that grows one unit by 16 bytes and runs `refcheck`. | 1 day | no |
 | 3 | **Done 2026-12-04** (one block; the split is open). `.bss` as one moving block: one NOLOAD output section of retail size after the data, names as `ADDR + offset`. Later split it into per-unit `.bss`. | 0.5 day, later split 3+ days | the split: yes, by address range |
-| 4 | **Done 2026-12-04** except `unit_002b6678.cpp`. crt0 and `$gp`: `_gp`, `_fbss`, `_end`, stack and heap as linker symbols in `sdk_asm_0010001c.s`. Fix the 14 `$28` reads and 8 C pins. | 0.5-1 day | no |
+| 4 | **Done 2026-12-04** (`unit_002b6678.cpp` on 2026-12-05). crt0 and `$gp`: `_gp`, `_fbss`, `_end`, stack and heap as linker symbols in `sdk_asm_0010001c.s`. Fix the 14 `$28` reads and 8 C pins. | 0.5-1 day | no |
 | 5 | Remove hardcoded addresses: 423 hardcoded references in 137 objects (2026-12-04, by relocations). `out/shift/refcheck.tsv` gives the exact list per object. One object per job, it must still match. | 3-5 helper-days | yes, very well suited |
 | 6 | Take the last bytes off SLPM: write the 4 gap functions as asm units, move the 15 function-path functions into units (end `retarget_local_data_refs`), fix the typeinfo `:nocopy` sections. | 1-2 days | yes, small jobs |
-| 7 | `.ctors`/`.dtors`: add the 111 missing entries and keep retail order (list the objects in order in `kh2.ld`). | 1 day | no |
+| 7 | **Done 2026-12-05** (see "Step 7"). `.ctors`/`.dtors`: add the 111 missing entries and keep retail order (list the objects in order in `kh2.ld`). | 1 day | no |
 | 8 | **Done 2026-12-04** (see "Step 8"). Alignment: record the real alignment of every section. VU/DMA data and `lq` targets need 16. Make the ordered script honour it. Test shifts of 4, 8, 16 and 64 bytes at several places. Also fix the 70 data words that point to data. | 1-2 days | partly (checking ranges) |
 | 9 | **Done 2026-12-04** except one function (see "Step 9" below). ELF packer: write `kh2.elf` from the link output alone (headers, `main`, `.reginfo`, overlay section, DVP sections with a rebuilt ovlytab). No SLPM bytes. Compare with `cmp`. | 1-2 days | no |
 | 10 | Switch tools to names: `normalize` becomes "pack the link output", `fast-link` and objdiff use symbols from the link, `layout.tsv` becomes a report. Keep a "compare with retail" check that only reads SLPM. | 1-2 days | partly |
@@ -370,3 +370,28 @@ Rough total: about 2 weeks of single-agent work plus 3-5 helper-days of parallel
 ## 0x13f9e0 fixed (2026-12-04)
 
 `dk__ObjCamera__collision_2` is now a linked unit (`src/anon/batch_w3906.cpp`, `.rodata@0036adc0`), so its float addresses are relocations. `make pack-check` matches: kh2.elf can be built from the link alone. The function keeps one empty asm with a `$f0` clobber (in the style the file already used) to put the 30.0 load after `li 1`.
+
+
+## Step 7 and the step 4 leftover (done 2026-12-05)
+
+- **.ctors/.dtors.** `src/data/ctors_dtors.ld` already lists every entry in retail order (it was
+  written for "all data from source"): 98 entries are the units' own `.ctors`/`.dtors` input sections
+  (`KEEP(unit.o(.ctors))`), 109 are `LONG(ABSOLUTE(func))` for units whose source writes the static
+  init/exit function as a plain function, plus the head and end words. So 141 + 70 words, the same as
+  retail. What was left were the two fixed addresses. Now `.ctors` starts at `__kh2_ordered_end` and
+  `.dtors` follows it directly. `link-sections` writes `__kh2_ordered_end`: in the normal build it is
+  0x37a4b4 (every section there has its retail address anyway); in ordered mode it is the end of the
+  last placed section. The Makefile no longer edits the file with `sed` for the shift test.
+- Check: in `make shift-test` (grow 0x100228 by 16) `.ctors` moves from 0x37a4b4 to 0x37a4c4, and all
+  207 entries point to the same function as in the ungrown link, 16 bytes later.
+- **unit_002b6678.cpp** is now built `-O0 -G8` (row in `linked_units.tsv`) with no `$28` in the
+  source. The two globals are `extern s32 D_00378ad8`, `D_00378adc` and the two short strings are
+  `extern char D_00378ac8[6]`, `D_00378ad0[5]`, each with an `__asm__(".extern name, size")` line so the
+  assembler knows they are small (as in `unit_002b823c.c`). That gives 9 GPREL16 relocations.
+  `D_0032b920` is an unsized array so it stays `lui`-addressed. The strings stay in the data file, so
+  no data had to be cut out. The delay-slot problem went away: gas does not move these gp loads into
+  the `jal` slot either. Still matching.
+- Note: in a tree without the local data files (`src/data/data_*`), the data names (for example
+  `D_00378ad8`, the `.rodata` targets of many units) stay numbers, and `make shift-test` reports about
+  2,029 `reloc-broken` `lui` pairs whose target did not move (base = grown target). That comes from the
+  missing data, not from the code. With the local data they become `ADDR + offset` names.
