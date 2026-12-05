@@ -38,10 +38,42 @@ struct DmgSrc {
     virtual void v1();
     virtual DmgVec get(void);
     virtual DmgVec get(int);
+    u32 pad_4;       // 0x04
+    u32 owner;       // 0x08 copied to DamageRec.owner
 };
-struct DmgRange { u8 pad[12]; s16 lo; s16 hi; };
-struct DmgPrm { u8 pad[44]; f32 f2c; f32 f30; f32 f34; f32 f38; f32 f3c; };
+// Attack parameters (DamageRec.prm).
+struct DmgRange {
+    u8 pad[9];
+    u8 field_9;      // 0x09 index into DmgSheet.field_1a8
+    u8 reaction;     // 0x0a
+    u8 pad_b;
+    s16 lo;          // 0x0c (also read as one u32 with hi)
+    s16 hi;          // 0x0e
+};
+// Player preferences (ys_pref_player).
+struct DmgPrm { u8 pad[36]; f32 blow_x; f32 blow_y; f32 f2c; f32 f30; f32 f34; f32 f38; f32 f3c; };
 
+// YS::SHEET fields read by YS::DAMAGE::set.
+struct DmgSheet {
+    u8 pad_0[0x1a8];
+    u8 field_1a8[6];  // 0x1a8 indexed by DmgRange.field_9
+    u8 field_1ae;     // 0x1ae
+};
+// YS::OBJ fields read here.
+struct DmgObj {
+    u8 pad_0[0x48c];
+    u32 sheet;        // 0x48c YS::SHEET
+    u8 pad_490[0x588 - 0x490];
+    u32 flags;        // 0x588 (flags_588)
+};
+typedef char check_DmgSrc_owner[(((u32)&((DmgSrc*)0)->owner) == 0x8) ? 1 : -1];
+typedef char check_DmgRange_field_9[(((u32)&((DmgRange*)0)->field_9) == 0x9) ? 1 : -1];
+typedef char check_DmgRange_lo[(((u32)&((DmgRange*)0)->lo) == 0xc) ? 1 : -1];
+typedef char check_DmgPrm_blow_x[(((u32)&((DmgPrm*)0)->blow_x) == 0x24) ? 1 : -1];
+typedef char check_DmgPrm_f2c[(((u32)&((DmgPrm*)0)->f2c) == 0x2c) ? 1 : -1];
+typedef char check_DmgSheet_field_1ae[(((u32)&((DmgSheet*)0)->field_1ae) == 0x1ae) ? 1 : -1];
+typedef char check_DmgObj_sheet[(((u32)&((DmgObj*)0)->sheet) == 0x48c) ? 1 : -1];
+typedef char check_DmgObj_flags[(((u32)&((DmgObj*)0)->flags) == 0x588) ? 1 : -1];
 extern "C" void func_0031e2b8(void*);  // DAMAGE flags constructor
 
 struct DamageRec {
@@ -105,7 +137,7 @@ void YS__DAMAGE__set_dir(DamageRec* o);
 void YS__DAMAGE__set(DamageRec* d, DmgSrc* src, u8* prm, u32 target, u32 attr) {
     d->src = src;
     d->prm = prm;
-    u32 t = *(u32*)((u8*)src + 8);
+    u32 t = src->owner;
     d->target = target;
     d->owner = t;
     d->attr = attr;
@@ -113,11 +145,11 @@ void YS__DAMAGE__set(DamageRec* d, DmgSrc* src, u8* prm, u32 target, u32 attr) {
     d->type = v;
     d->kind = v;
     YS__DAMAGE__set_dir(d);
-    u32 s1 = *(u32*)(d->target + 1164);
+    u32 s1 = ((DmgObj*)d->target)->sheet;
     if (s1 != 0) {
         d->combo = YS__SHEET__calc_damage(s1, d->src, d->prm, d->attr);
-        u32 t2 = *(u8*)(s1 + 430);
-        u32 t4 = *(u8*)(*(u8*)(d->prm + 9) + s1 + 424);
+        u32 t2 = ((DmgSheet*)s1)->field_1ae;
+        u32 t4 = ((DmgSheet*)(((DmgRange*)d->prm)->field_9 + s1))->field_1a8[0];  // field_1a8[field_9]
         if (t4 * t2 == 0) {
             d->kind = 0;
             d->flags |= 4;
@@ -220,13 +252,13 @@ f32 YS__DAMAGE__get_hitback(DamageRec* self) {
 }
 
 void YS__DAMAGE__get_blow(DamageRec* d, f32* x, f32* y) {
-    *x = *(f32*)((u8*)ys_pref_player + 36);
-    *y = *(f32*)((u8*)ys_pref_player + 40);
+    *x = ys_pref_player->blow_x;
+    *y = ys_pref_player->blow_y;
     if (YS::DAMAGE::GetReactionType(d->type) != 4) return;
     if (!d->prm) return;
-    if (!*(u32*)(d->prm + 12)) return;
-    *x = (f32)*(s16*)(d->prm + 12);
-    *y = (f32)*(s16*)(d->prm + 14);
+    if (!*(u32*)&((DmgRange*)d->prm)->lo) return;
+    *x = (f32)((DmgRange*)d->prm)->lo;
+    *y = (f32)((DmgRange*)d->prm)->hi;
 }
 
 }
@@ -235,11 +267,11 @@ namespace YS {
 
 u32 DAMAGE::is_count_combo() const {
     u32 v0 = 0u;
-    u32 t7 = *(u32*)((u32)this + (s32)(24));
+    u32 t7 = ((const DamageRec*)this)->flags;
     t7 = (u32)(t7 & 0x4u);
     if (t7 != 0u) goto Lret;
-    if (*(u8*)((u32)this + (s32)(38)) != (u8)5u) goto Lset;
-    if (*(u32*)((u32)this + (s32)(40)) != 0u) goto Lset;
+    if (((const DamageRec*)this)->kind != (u8)5u) goto Lset;
+    if (((const DamageRec*)this)->combo != 0u) goto Lset;
     goto Lret;
 Lset:
     v0 = 1u;
@@ -266,7 +298,7 @@ u32 DAMAGE::is_player_attack() const {
     u32 o = ((const DamageRec*)this)->owner;
     u32 r = 0;
     if (o) {
-        u32 f = *(u32*)(o + 1416) & 0x80;
+        u32 f = ((DmgObj*)o)->flags & 0x80;
         r = f != 0;
     }
     return r;

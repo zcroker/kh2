@@ -16,6 +16,7 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
+#include "unit_00295d28_structs.hpp"
 
 // 00295d28 (was src/anon/batch_w1613.cpp)
 namespace n00295d28 {
@@ -128,7 +129,7 @@ void Tz__JmReport__SetupSelMess(void)
             break;
         }
         u8* o = func_002891b8(jiminy_list_sel, cnt);
-        *(s32*)(o + 0x198) = func_00192048(D_00374758[i]);
+        ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(D_00374758[i]);
         if (a) { s32 v; if (b) v = D_00374754; else v = D_00374750; func_00138c10(base + cnt * 408 + 0xa998, v); }
         if (c) func_00138c10(base + cnt * 408 + 0x7698, 160);
         cnt++;
@@ -154,10 +155,10 @@ void jmreport_set_story_mess(void) {
     u8* d = s + 2940;
     s32 x, y;
     jminfo_get_story_msg_ids(*q, &x, &y);
-    *(s32*)(a + 408) = tail4_w1772(x);
-    *(s32*)(b + 408) = tail4_w1772(12883);
-    *(s32*)(c + 408) = tail4_w1772(y);
-    *(s32*)(d + 408) = tail4_w1772(12884);
+    ((dk::SpriteMessageLayout*)a)->field_198 = tail4_w1772(x);
+    ((dk::SpriteMessageLayout*)b)->field_198 = tail4_w1772(12883);
+    ((dk::SpriteMessageLayout*)c)->field_198 = tail4_w1772(y);
+    ((dk::SpriteMessageLayout*)d)->field_198 = tail4_w1772(12884);
 }
 }  // namespace n002960d0
 
@@ -393,7 +394,7 @@ void Tz__JmReport__SetupRoxas(void)
     func_0028d980(cur, id, D_0035f14c, D_0035f148, jiminy_layout, 3, -1, -1, 0);
     func_00139620(cur);
     func_0028dcc0(cur, par);
-    *(s32*)(cur + 0x1B0) = 2;
+    ((dk::SpriteMessageLayout*)cur)->field_1b0 = 2;
     s = (Sub*)(w + 0x82C); s->fl |= 8;
     cur[0x195] = one;
     cur = w + 0x9C8;
@@ -407,7 +408,7 @@ void Tz__JmReport__SetupRoxas(void)
     func_0028d980(cur, id, D_0035f14c, D_0035f148, jiminy_layout, 3, -1, -1, 0);
     func_00139620(cur);
     func_0028dcc0(cur, par2);
-    *(s32*)(cur + 0x1B0) = 2;
+    ((dk::SpriteMessageLayout*)cur)->field_1b0 = 2;
     s = (Sub*)(w + 0xB94); s->fl |= 8;
     cur[0x195] = one;
     Tz__Select__SetItem(jiminy_list_sel, 0, D_0035f14c, D_0035f148, jiminy_layout, -1, tab, tab);
@@ -589,9 +590,9 @@ void Tz__JmReport__CreateGra(u8 flag) {
         u8* o = ob + 0x4398;
         u8* o2 = ob + 0x43b0;
         dk__Sprite__create(o, id, c, w + i * 0x1a0 + 0xdca0, x, 0);
-        *(s32*)(o + 0x188) = y;
+        ((dk::SpriteLayout*)o)->field_188 = y;
         func_00139620(o);
-        *(u32*)(o2 + 0xb8) |= 8;
+        ((JmSpriteSeq*)o2)->flags_b8 |= 8;
         o[0x195] = 1;
         if (i == 0) {
             u8* p = w + 0x4398;
@@ -861,7 +862,7 @@ void Tz__JmStory__Setup(void)
     func_002891f0_m7050(jiminy_list_sel, 0, 0, -1, -1);
     Tz__Select__SetSelectTop(jiminy_list_sel, sum);
     s32 r1 = func_0023c4b8(func_0023f1b0(jiminy_layout), D_0035f14c);
-    s32 r2 = func_00236ca8(*(s32*)((u8*)func_0023f1b0(jiminy_layout) + 40), D_0035f148);
+    s32 r2 = func_00236ca8(((JmLayoutHead*)func_0023f1b0(jiminy_layout))->field_28, D_0035f148);
     s32 last2 = D_0035f594->e[D_0035f594->n - 1].x;
     m = D_0035f3d4;
     s32 v = sum + 10;

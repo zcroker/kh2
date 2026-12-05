@@ -5,6 +5,8 @@
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
+#include "../harata/libdk/sprite.hpp"
+#include "unit_002a5a90_structs.hpp"
 
 // 002a5a90 (was src/anon/batch_wcx2.cpp)
 namespace n002a5a90 {
@@ -143,7 +145,7 @@ void Tz__JmBattle__GetEnableLimit() {
     u8* t = func_00294000(6);
     jm_battle_work[0] = 0;
     u8* base = t + 16;
-    for (; i < *(s32*)(t + 8); i++) {
+    for (; i < ((JmEntryTable*)t)->count; i++) {
         if (func_002944d0(base + i * 8) || func_00276c18()) {
             jm_battle_work[n + 6] = i;
             n++;
@@ -210,7 +212,7 @@ void Tz__JmBattle__UpdateTopList(void) {
             v = 0;
             Tz__MenuUtil__MakeQuestionStr(id, w + k * 64 + 0x110a0, 64);
         }
-        *(u8**)(func_002891b8(jiminy_list_sel, k) + 0x198) = w + k * 64 + 0x110a0;
+        *(u8**)&((dk::SpriteMessageLayout*)func_002891b8(jiminy_list_sel, k))->field_198 = w + k * 64 + 0x110a0;
         s32 len = func_00192b30(YS__MESSAGE__Sprintf(((W2408Name*)(jm_battle_work + 0x1f))[k].c, &D_00374ba8, v));
         func_00192c90(func_00192048(19206), &((W2408Name*)(jm_battle_work + 0x1f))[k].c[len]);
         if (ok && Tz__JmNewInfo__isBattleNew(((s8*)jm_battle_work)[i + 6])) {
@@ -607,13 +609,13 @@ void Tz__JmSynthe__Exit(void)
     loop:
         if (a == q) goto done;
         q -= 436;
-        (*(VFn*)(*(u8**)q + 12))(q);
+        ((JmVObj*)q)->vt->fn_c(q);
         goto loop;
     done:
         func_00106420(a);
         D_0035f5f4 = 0;
     }
-    if (D_0035f5f8) { (*(VFn*)(*(u8**)D_0035f5f8 + 4))(D_0035f5f8); D_0035f5f8 = 0; }
+    if (D_0035f5f8) { ((JmVObj*)D_0035f5f8)->vt->fn_4(D_0035f5f8); D_0035f5f8 = 0; }
     D_0035f5fc = -1;
     D_0035f5fd = -1;
 }
@@ -882,15 +884,15 @@ void Tz__JmSynthe__CreateList(void)
             func_00139620(o);
             func_00138c68(o, 0, cr * row);
             func_0028dcc0(o, seq);
-            *(s32*)(o + 428) = 3;
-            *(u32*)(o + 420) = 0x60000008;
+            ((dk::SpriteMessageLayout*)o)->field_1ac = 3;
+            ((dk::SpriteMessageLayout*)o)->color = 0x60000008;
             if (en) {
                 if (i == 0) {
                     p = D_0035f5f4 + row * 32 + 0xda0;
-                    *(u8**)(o + 408) = p;
+                    ((dk::SpriteMessageLayout*)o)->field_198 = (u32)p;
                     YS__MESSAGE__Sprintf(p + func_00192c40(func_00192048(D_00374bf8[0]), p), D_00374be0, sv[576] + 1);
                 } else {
-                    *(s32*)(o + 408) = func_00192048(D_00374bf8[i]);
+                    ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(D_00374bf8[i]);
                 }
                 s32 off = row * 872;
                 o = D_0035f5f4 + off + 436;
@@ -898,16 +900,16 @@ void Tz__JmSynthe__CreateList(void)
                 func_00139620(seq);
                 func_00138c68(o, x, y);
                 func_0028dcc0(o, D_0035f5f4 + off);
-                *(s32*)(o + 432) = 1;
-                *(s32*)(o + 428) = 3;
-                *(u32*)(o + 420) = 0x60000008;
+                ((dk::SpriteMessageLayout*)o)->field_1b0 = 1;
+                ((dk::SpriteMessageLayout*)o)->field_1ac = 3;
+                ((dk::SpriteMessageLayout*)o)->color = 0x60000008;
                 if (i == 0) {
-                    *(s32*)(o + 408) = func_00192048(D_00374c00[sv[576]]);
+                    ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(D_00374c00[sv[576]]);
                 } else {
                     s32 v;
                     s32 m;
                     p = D_0035f5f4 + row * 32 + 0xda0;
-                    *(u8**)(o + 408) = p;
+                    ((dk::SpriteMessageLayout*)o)->field_198 = (u32)p;
                     if (i == 1) {
                         v = c1;
                         m = 60;
@@ -922,7 +924,7 @@ void Tz__JmSynthe__CreateList(void)
                     else YS__MESSAGE__Sprintf(p, D_00374be0, v, m);
                 }
             } else if (full) {
-                *(s32*)(o + 408) = func_00192048(0x36f8);
+                ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(0x36f8);
             }
             p = seq + row * 408 + 0xa998;
             func_0028d8c0(p, n + 2, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);

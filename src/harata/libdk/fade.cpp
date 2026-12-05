@@ -43,21 +43,21 @@ extern "C" void dk__Fade__Fade(void** p) {
 
 // 0x14a988: reset the fade state
 extern "C" void clear_fields_244_260(void* v) {
-    u8* p = (u8*)v;
-    *(u32*)(p + 248) = 0;
-    *(u8*)(p + 244) = 0;
-    *(u32*)(p + 252) = 0;
-    *(float*)(p + 256) = 0.0f;
-    *(float*)(p + 260) = 0.0f;
+    DkFadeData* p = (DkFadeData*)v;
+    p->count = 0;
+    p->white = 0;
+    p->state = 0;
+    p->t = 0.0f;
+    p->scale = 0.0f;
 }
 
 // 0x14a9a0: dk::Fade::fadeSetup
 extern "C" void dk__Fade__fadeSetup(char* p, u32 n) {
     if (!n) n = 1;
     float f = (float)(n << 1);
-    *(float*)(p + 256) = f;
-    *(float*)(p + 260) = 128.0f / f;
-    if (*(u8*)(p + 244) == 0) {
+    ((DkFadeData*)p)->t = f;
+    ((DkFadeData*)p)->scale = 128.0f / f;
+    if (((DkFadeData*)p)->white == 0) {
         Fade_setColor(p, 0, 0, 0, 0);
         Fade_setGsAlpha(p, 68);
     } else {
@@ -87,9 +87,9 @@ void Fade::fadeOut(u32 a0, bool a1) {
 
 // 0x14aa80: dk::Fade::fadeIn
 extern "C" void dk__Fade__fadeIn(char* p, u32 n, u8 c) {
-    *(u32*)(p + 252) = 1;
-    *(u8*)(p + 244) = c;
-    *(u32*)(p + 248) = 1;
+    ((DkFadeData*)p)->state = 1;
+    ((DkFadeData*)p)->white = c;
+    ((DkFadeData*)p)->count = 1;
     dk__Fade__fadeSetup(p, n);
 }
 

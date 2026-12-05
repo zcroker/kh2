@@ -459,8 +459,8 @@ struct Rec_w2372 {
     u32 x, y;
     Rec120_w2372 r120;
 };
-#define R96(p) ((Rec96_w2372*)((u8*)(p) + 96))
-#define R120(p) ((Rec120_w2372*)((u8*)(p) + 120))
+#define R96(p) (&(p)->r96)
+#define R120(p) (&(p)->r120)
 /*TARGET 00319e90*/
 // Copies one 132-byte record: six quadwords, then the scalar tail group by group.
 void func_00319e90(Rec_w2372* d, Rec_w2372* s) asm("func_00319e90");
@@ -472,8 +472,8 @@ void func_00319e90(Rec_w2372* d, Rec_w2372* s) {
         f32 f0 = R96(s)->f0, f1 = R96(s)->f1;
         R96(d)->f0 = f0; R96(d)->h0 = h0; R96(d)->h1 = h1; R96(d)->h2 = h2; R96(d)->h3 = h3; R96(d)->f1 = f1;
     }
-    *(u32*)((u8*)d + 112) = *(u32*)((u8*)s + 112);
-    *(u32*)((u8*)d + 116) = *(u32*)((u8*)s + 116);
+    *(u32*)&d->x = *(u32*)&s->x;
+    *(u32*)&d->y = *(u32*)&s->y;
     R120(d)->a = R120(s)->a; R120(d)->b = R120(s)->b; R120(d)->c = R120(s)->c;
 }
 }  // namespace n00319e90
@@ -679,9 +679,9 @@ void dk__TREASURE_INFO_BASE__operator_assign(u8*, u8*) asm("dk__TREASURE_INFO_BA
 /*TARGET 0031a1a0*/
 Obj31a* treasure_record_operator_assign(Obj31a* d, Obj31a* s) asm("treasure_record_operator_assign");
 Obj31a* treasure_record_operator_assign(Obj31a* d, Obj31a* s) {
-    *(u32*)((u8*)d + 4) = *(u32*)((u8*)s + 4);
-    *(u32*)((u8*)d + 8) = *(u32*)((u8*)s + 8);
-    *(u32*)((u8*)d + 12) = *(u32*)((u8*)s + 12);
+    *(u32*)&d->a = *(u32*)&s->a;
+    *(u32*)&d->b = *(u32*)&s->b;
+    *(u32*)&d->c = *(u32*)&s->c;
     d->d.x = s->d.x;
     d->d.y = s->d.y;
     dk__TREASURE_INFO_BASE__operator_assign(d->sub, s->sub);
@@ -1063,7 +1063,7 @@ void dk__TREASURE_INFO__dtor(char* t) {
 namespace n0031a830 {
 /*TARGET 0031a830*/
 void zero_one_word(void* self) asm("_Z13zero_one_wordPv");
-void zero_one_word(void* self) { *(s32*)((char*)self + 0) = 0; }
+void zero_one_word(void* self) { *(s32*)self = 0; }
 }  // namespace n0031a830
 
 // 0031a838 (was src/global/misc.cpp)

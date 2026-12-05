@@ -3,6 +3,9 @@
 #include "../common/types.h"
 #include <stddef.h>
 
+#include "../yasui/libys/party_obj.h"
+#include "../yasui/libys/areadata.h"
+
 #define U2BEBD0_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
 // Message box object owned by worldmap::MessageWidget (made by YS__WINDOW_BALLOON__ctor_dup / YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL).
@@ -91,3 +94,12 @@ struct WmSys {
     WmLayerObj* layer;      // 0xb40
 };
 U2BEBD0_CHECK(WmSys, layer, 0xb40);
+
+// Parameter record at YsPartyObj.field_12c, as read by func_002bec38 (limits for calcLimitValue).
+struct WmMotionLimitParam {
+    u8 pad_0x0[0x28];
+    f32 limit_min;          // 0x28 first limit passed to kn__MotionPrototype0__calcLimitValue
+    f32 limit_max;          // 0x2c second limit
+};
+U2BEBD0_CHECK(WmMotionLimitParam, limit_min, 0x28);
+U2BEBD0_CHECK(WmMotionLimitParam, limit_max, 0x2c);

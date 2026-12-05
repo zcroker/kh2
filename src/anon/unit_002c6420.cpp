@@ -4,6 +4,7 @@
 // The vtables (0x361da8 base, 0x361dc8 derived), the instance pointer (0x361db8) and the five
 // vectors (.bss 0x1e2bdc0..) stay retail data; the functions are written as plain functions.
 #include "../common/types.h"
+#include "unit_002c6420_structs.hpp"
 
 // ---- 002c6420: base Init (from batch_w46.cpp)
 namespace n002c6420 {
@@ -14,13 +15,14 @@ u8* kn__getProjection(u32) asm("kn__getProjection");  // buffer_get_256
 f32 func_00106f30(u8*, u32) asm("func_00106f30");
 void worldmap__Camera__initialize(u8* p) asm("worldmap__Camera__initialize");
 void worldmap__Camera__initialize(u8* p) {
-    *(u32*)(p + 84) = 0;
+    WmCamera* c = (WmCamera*)p;
+    c->flags = 0;
     u8* v = kn__getCamera(1);  // buffer_get_by_index
-    kn__Camera__getPosition(v, p + 16);  // vec_copy_at80_if_diff
-    kn__Camera__getReference(v, p + 32);  // vec_copy_at96_if_diff
+    kn__Camera__getPosition(v, (u8*)c->position);  // vec_copy_at80_if_diff
+    kn__Camera__getReference(v, (u8*)c->reference);  // vec_copy_at96_if_diff
     f32 f = func_00106f30(kn__getProjection(1), 0);
-    *(f32*)(p + 80) = f;
-    *(u32*)(p + 88) = 0;
+    c->field_50 = f;
+    c->t.u = 0;
 }
 }
 
@@ -135,20 +137,21 @@ void worldmap__Camera__initialize(u8*) asm("worldmap__Camera__initialize");
 void worldmap__ObjCamera__ctor(u8* a0, u32 a1, u32 a2) asm("worldmap__ObjCamera__ctor");
 void worldmap__ObjCamera__ctor(u8* a0, u32 a1, u32 a2)
 {
-    *(u32*)(a0 + 84) = 0;
-    *(u32*)a0 = (u32)worldmap_camera_vtable;
-    *(u32*)(a0 + 92) = 0;
+    WmCamera* c = (WmCamera*)a0;
+    c->flags = 0;
+    c->vt = (u32)worldmap_camera_vtable;
+    c->dur.u = 0;
     worldmap__Camera__initialize(a0);
-    *(u32*)(a0 + 96) = a1;
-    *(u32*)a0 = (u32)D_00361dc8;
-    *(u32*)(a0 + 100) = a2;
-    QCopy82(a0 + 112, D_01e2bdd0);
-    QCopy82(a0 + 128, D_01e2bdc0);
+    c->obj = a1;
+    c->vt = (u32)D_00361dc8;
+    c->field_64 = a2;
+    QCopy82(c->field_70, D_01e2bdd0);
+    QCopy82(c->field_80, D_01e2bdc0);
     D_00361db8.p = a0;
-    *(u32*)(a0 + 84) |= 1;
-    *(f32*)(a0 + 144) = 65.0f;
-    *(f32*)(a0 + 92) = 60.0f;
-    *(f32*)(a0 + 88) = 60.0f;
+    c->flags |= 1;
+    c->field_90 = 65.0f;
+    c->dur.f = 60.0f;
+    c->t.f = 60.0f;
 }
 }
 

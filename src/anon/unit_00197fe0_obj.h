@@ -9,9 +9,21 @@
 
 // Object entry record at StdObj.entry (0x08).
 struct StdObjEntry {
-    u8 pad_0x0[0x4e];
+    u8 pad_0x0[0x48];
+    u16 flags_48;            // 0x48 bit 6 passed to YS::OBJOCC::init
+    u8 pad_0x4a[0x4e - 0x4a];
     u16 field_4e;            // 0x4e passed to func_00195858
 };
+
+U197_CHECK(StdObjEntry, flags_48, 0x48);
+U197_CHECK(StdObjEntry, field_4e, 0x4e);
+
+// YS::EVENT made by YS::STDOBJ::start_camera (176 bytes); only one field is known.
+struct StdEvent {
+    u8 pad_0x0[8];
+    u8* field_8;             // 0x08 set to the object's ryj::PAX before YS::EVENT::start
+};
+U197_CHECK(StdEvent, field_8, 0x8);
 
 // Entry returned by bar_find_nth / bar_find_named.
 struct StdBarEntry {

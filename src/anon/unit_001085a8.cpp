@@ -25,10 +25,10 @@ u32 kn__PartsColor__setPacket(u32 a0, const u8* a1) {
     const u8* s0 = a1;
     u32 v0 = forward_sub24_to_133848(a0, 1, 0x01000101, 0x6c010001);  // forward_sub24_to_133848
 
-    *(u32*)(v0 + 0) = s0[0];
-    *(u32*)(v0 + 4) = s0[1];
-    *(u32*)(v0 + 8) = s0[2];
-    *(u32*)(v0 + 12) = s0[3];
+    ((KnPacketWords*)v0)->w0 = s0[0];
+    ((KnPacketWords*)v0)->w1 = s0[1];
+    ((KnPacketWords*)v0)->w2 = s0[2];
+    ((KnPacketWords*)v0)->w3 = s0[3];
     return v0;
 }
 }  // namespace n001085a8
@@ -697,7 +697,7 @@ void draw_buffers_free(void* a0) {
     u32 v = D_0033cc64;
     if (v != 0) {
         u32 vtbl = *(u32*)s0;
-        u32 fn = *(u32*)(vtbl + 4);
+        u32 fn = ((KnBufOwnerVtbl*)vtbl)->fn_4;
         ((void (*)(void*, u32))fn)(s0, v);
         D_0033cc64 = 0;
     }
@@ -705,7 +705,7 @@ void draw_buffers_free(void* a0) {
     v = D_0033cc6c;
     if (v != 0) {
         u32 vtbl = *(u32*)s0;
-        u32 fn = *(u32*)(vtbl + 4);
+        u32 fn = ((KnBufOwnerVtbl*)vtbl)->fn_4;
         ((void (*)(void*, u32))fn)(s0, v);
         D_0033cc6c = 0;
     }
@@ -713,7 +713,7 @@ void draw_buffers_free(void* a0) {
     v = D_0033cc70;
     if (v != 0) {
         u32 vtbl = *(u32*)s0;
-        u32 fn = *(u32*)(vtbl + 4);
+        u32 fn = ((KnBufOwnerVtbl*)vtbl)->fn_4;
         ((void (*)(void*, u32))fn)(s0, v);
         D_0033cc70 = 0;
     }
@@ -779,10 +779,10 @@ u32 kn__VU1Draw__setModePacket(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
     u32 cmd = (n << 16) | 0x6c004009;
     u32 v0 = forward_sub24_to_133848(a0, n, 0x01000101, cmd);  // forward_sub24_to_133848
 
-    *(u32*)(v0 + 0) = s3;
-    *(u32*)(v0 + 4) = s0;
-    *(u32*)(v0 + 8) = s1;
-    *(u32*)(v0 + 12) = s2;
+    ((KnPacketWords*)v0)->w0 = s3;
+    ((KnPacketWords*)v0)->w1 = s0;
+    ((KnPacketWords*)v0)->w2 = s1;
+    ((KnPacketWords*)v0)->w3 = s2;
     return v0 + 16;
 }
 }  // namespace n001093c8

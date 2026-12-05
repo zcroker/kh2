@@ -13,6 +13,8 @@
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
 #include "../kn/fmatrix.hpp"
+#include "../kn/friend_personality.hpp"
+#include "unit_00113628_structs.hpp"
 
 // ---- 0011a260 gap: C2 copy of the ctor after it
 namespace n0011a260 {
@@ -26,10 +28,10 @@ u32 func_0011a260(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 r15 = (u32)&D_003477d8;
     u32 r14 = (u32)&D_00340000;
-    *(volatile u32*)(r16 + 16) = r15;
+    ((volatile KnFriendPersonality*)r16)->vt2 = r15;
     r14 = (u32)&kn_peterpan_vtable;
-    *(u32*)r16 = r14;
-    *(volatile u32*)(r16 + 12) = 1;
+    ((KnFriendPersonality*)r16)->vt = r14;
+    ((volatile KnFriendPersonality*)r16)->field_c = 1;
     return r2;
 }
 }  // namespace n0011a260
@@ -46,10 +48,10 @@ u32 kn__Peterpan__Peterpan(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
     u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 r15 = (u32)&D_003477d8;
     u32 r14 = (u32)&D_00340000;
-    *(volatile u32*)(r16 + 16) = r15;
+    ((volatile KnFriendPersonality*)r16)->vt2 = r15;
     r14 = (u32)&kn_peterpan_vtable;
-    *(u32*)r16 = r14;
-    *(volatile u32*)(r16 + 12) = 1;
+    ((KnFriendPersonality*)r16)->vt = r14;
+    ((volatile KnFriendPersonality*)r16)->field_c = 1;
     return r2;
 }
 }  // namespace n0011a2a8
@@ -104,16 +106,16 @@ u32 func_0011a378(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) asm("func_0011a378")
 u32 func_0011a378(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) {
     if ((a4 & 0xff) != 0) {
         *a3 = 0;
-        u8* t5 = *(u8**)(a0 + 4);
-        a2[0] = *(u32*)(t5 + 0x9f4);
-        a2[1] = *(u32*)(t5 + 0x9f8);
-        a2[2] = *(u32*)(t5 + 0x9fc);
-        a2[3] = *(u32*)(t5 + 0xa00);
-        a2[4] = *(u32*)(t5 + 0xa04);
+        FpFriend* t5 = (FpFriend*)((KnFriendPersonality*)a0)->obj;
+        a2[0] = t5->field_9f4[0];
+        a2[1] = t5->field_9f4[1];
+        a2[2] = t5->field_9f4[2];
+        a2[3] = t5->field_9f4[3];
+        a2[4] = t5->field_9f4[4];
         return 1;
     }
 
-    u32 p = *(u32*)(a0 + 4);
+    u32 p = ((KnFriendPersonality*)a0)->obj;
     func_00188170(p + 0x300, *(u32*)(a1 + 0x20));
     return 1;
 }
@@ -135,7 +137,7 @@ u32 func_00119f48(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00119f48
 u32 func_0011a408(u32) asm("_Z13func_0011a408j");
 u32 func_0011a408(u32 a0) asm("_Z13func_0011a408j");
 u32 func_0011a408(u32 a0) {
-    u32 v0 = ((u32(*)(u32))kn__Friend__getFlag)(*(u32*)(a0 + 4));
+    u32 v0 = ((u32(*)(u32))kn__Friend__getFlag)(((KnFriendPersonality*)a0)->obj);
     u32 ret = ((u32(*)(u32))func_00119f48)(v0);
     if (ret != 0) {
         return ret;
@@ -150,7 +152,7 @@ u32 kn__Friend__getFlag(void*) asm("kn__Friend__getFlag");
 void kn__Friend__setFlag(void*, u32) asm("kn__Friend__setFlag");
 void Peterpan_acceptNotifyPlayerTarget(void*) asm("_ZN2kn8Peterpan24acceptNotifyPlayerTargetEv");
 void Peterpan_acceptNotifyPlayerTarget(void* s) {
-    kn__Friend__setFlag(*(void**)((u8*)s + 4), kn__Friend__getFlag(*(void**)((u8*)s + 4)) | 0x200);
+    kn__Friend__setFlag((void*)((KnFriendPersonality*)s)->obj, kn__Friend__getFlag((void*)((KnFriendPersonality*)s)->obj) | 0x200);
 }
 }  // namespace n0011a430
 

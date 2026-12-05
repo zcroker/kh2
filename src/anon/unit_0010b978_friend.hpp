@@ -18,14 +18,20 @@ struct FriendObj10b978 {
     s32 field_100;               // 0x100
     s32 field_104;               // 0x104
     u32 field_108;               // 0x108 bit 0x10000 set on jump
-    u8 pad_10c[0x118 - 0x10c];
+    u8 pad_10c[0x110 - 0x10c];
+    f32 move_speed_1;            // 0x110 kn__Friend__getMoveSpeed(1)
+    f32 move_speed_2;            // 0x114 kn__Friend__getMoveSpeed(2)
     f32 field_118;               // 0x118 jump height cap
     u8 pad_11c[0x140 - 0x11c];
     u8 motion[0x48c - 0x140];    // 0x140 YS::MOTION (start of, size unknown)
     s32 field_48c;               // 0x48c
     u8 pad_490[0x55c - 0x490];
     f32 field_55c;               // 0x55c angle (radians)
-    u8 pad_560[0x9f4 - 0x560];
+    u8 pad_560[0x5b0 - 0x560];
+    f32 field_5b0;               // 0x5b0 height offset added by check_step_3_heights
+    u8 pad_5b4[0x810 - 0x5b4];
+    s32 field_810;               // 0x810 nonzero: check_step_3_heights returns 0
+    u8 pad_814[0x9f4 - 0x814];
     FriendTarget10b978 target;   // 0x9f4
     u8 pad_a08[0xb50 - 0xa08];
     u32 magic;                   // 0xb50 freed with YS::MAGIC::Delete
@@ -46,7 +52,8 @@ struct FriendObj10b978 {
     FriendTarget10b978 cmd_target; // 0xc38 copy of target
     f32 field_c4c;               // 0xc4c
     u32 field_c50;               // 0xc50
-    u8 pad_c54[0xc68 - 0xc54];
+    u32 action_history[3];       // 0xc54 newest first (kn_friend_push_action_history)
+    u8 pad_c60[0xc68 - 0xc60];
     u8* field_c68;               // 0xc68 command attack data
 };
 typedef char check_f10b978_c[(offsetof(FriendObj10b978, field_c) == 0xc) ? 1 : -1];
@@ -68,5 +75,10 @@ typedef char check_f10b978_c30[(offsetof(FriendObj10b978, field_c30) == 0xc30) ?
 typedef char check_f10b978_c35[(offsetof(FriendObj10b978, field_c35) == 0xc35) ? 1 : -1];
 typedef char check_f10b978_c38[(offsetof(FriendObj10b978, cmd_target) == 0xc38) ? 1 : -1];
 typedef char check_f10b978_c4c[(offsetof(FriendObj10b978, field_c4c) == 0xc4c) ? 1 : -1];
+typedef char check_f10b978_110[(offsetof(FriendObj10b978, move_speed_1) == 0x110) ? 1 : -1];
+typedef char check_f10b978_114[(offsetof(FriendObj10b978, move_speed_2) == 0x114) ? 1 : -1];
+typedef char check_f10b978_5b0[(offsetof(FriendObj10b978, field_5b0) == 0x5b0) ? 1 : -1];
+typedef char check_f10b978_810[(offsetof(FriendObj10b978, field_810) == 0x810) ? 1 : -1];
+typedef char check_f10b978_c54[(offsetof(FriendObj10b978, action_history) == 0xc54) ? 1 : -1];
 typedef char check_f10b978_c68[(offsetof(FriendObj10b978, field_c68) == 0xc68) ? 1 : -1];
 #endif

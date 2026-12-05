@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_0017bf40_obj.h"
 
 // 0x17bf40-0x17c400: start of the file before YS::FRIEND (its classes have vtables at 0x34eb58/0x34eb88,
 // retail data, with the base methods 0x17a8f8/0x17a938 from the previous file), up to the VU0 vtable
@@ -73,12 +74,12 @@ typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
 void YS__COMMAND__clear(u32 a0) {
-    *(u16*)(a0 + 0) = 0;
+    ((YsCommand17b*)a0)->id = 0;
 
     u32 s0 = a0;
-    func_00190128(a0 + 8);
+    func_00190128((u32)((YsCommand17b*)a0)->queue);
 
-    u32 t7 = *(u32*)(s0 + 4);
+    u32 t7 = ((YsCommand17b*)s0)->flags;
     u32 t6 = (u32)-2;
     u32 t5 = (u32)-3;
     t7 &= t6;
@@ -89,7 +90,7 @@ void YS__COMMAND__clear(u32 a0) {
     t7 &= t5;
     t6 = (u32)-17;
     t7 &= t6;
-    *(u32*)(s0 + 4) = t7;
+    ((YsCommand17b*)s0)->flags = t7;
 }
 }  // namespace x0
 
@@ -169,7 +170,7 @@ struct Auto80_199QueueCopy {
 };
 
 void YS__COMMAND__set(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u16*)(a0 + 0) = (u16)a1;
+    ((YsCommand17b*)a0)->id = (u16)a1;
 
     u32 s0 = a0;
     u32 v0 = a3;
@@ -179,15 +180,15 @@ void YS__COMMAND__set(u32 a0, u32 a1, u32 a2, u32 a3) {
         v0 = YS__COMMAND_ELEM__Get(a1);
     }
 
-    u32 t7 = *(u16*)(v0 + 4);
-    *(u16*)(s0 + 2) = (u16)t7;
+    u32 t7 = ((YsCommandElem17b*)v0)->kind;
+    ((YsCommand17b*)s0)->kind = (u16)t7;
 
     if (s1 == 0) {
-        func_00190128(s0 + 8);
+        func_00190128((u32)((YsCommand17b*)s0)->queue);
         return;
     }
 
-    *(Auto80_199QueueCopy*)(s0 + 8) = *(Auto80_199QueueCopy*)s1;
+    *(Auto80_199QueueCopy*)((YsCommand17b*)s0)->queue = *(Auto80_199QueueCopy*)s1;
 }
 }  // namespace x1
 
@@ -201,10 +202,10 @@ void* TASK_MANAGER__create_thread(u32, u32, u32, void*, u32) asm("TASK_MANAGER__
 Tk* func_00102818_t(u32, u32, u32, void*, u32) asm("TASK_MANAGER__create_thread");
 
 u8* YS__ACTION_IDLE__Jump(u8* out, u8* obj, void* a2, u8 flag) {
-    u8* src = obj + 16;
+    u8* src = (u8*)&((YsObj17b*)obj)->pos;
     if (out != src) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(out), "r"(src) : "$8", "memory");
-    *(f32*)(out + 4) = YS__OBJ__get_jump_height_2(obj, a2);
-    if (flag) *(u32*)(obj + 264) |= 0x10000;
+    ((YsVec17b*)out)->y = YS__OBJ__get_jump_height_2(obj, a2);
+    if (flag) ((YsObj17b*)obj)->flags |= 0x10000;
     return out;
 }
 }  // namespace x2
@@ -228,9 +229,9 @@ void YS__ACTION_IDLE__party_jump(u32 a0, u8* obj, u8 flag) {
     YS__ACTION_IDLE__Jump(tmp, obj, &w, flag);
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(v), "r"(tmp) : "$8", "memory");
     YS__OBJ__prepare_jump(obj, v);
-    YS__MOTION__start_2(obj + 320, w, 0.0f, 0.0f);
-    *(u32*)(obj + 256) = 4;
-    *(u32*)(obj + 260) = 5;
+    YS__MOTION__start_2(((YsObj17b*)obj)->motion, w, 0.0f, 0.0f);
+    ((YsObj17b*)obj)->field_100 = 4;
+    ((YsObj17b*)obj)->field_104 = 5;
 }
 }  // namespace x3
 
@@ -241,7 +242,7 @@ static inline __attribute__((always_inline)) void h_0017c108(u8* q, u32 f, u32 v
     if ((f & 4) || ((f & 0x10) && v)) func_0017f540(q, v, 8.0f, 0.0f);
 }
 void YS__ACTION_IDLE__change_motion(u32 a0, u8* p, u32 a2) asm("YS__ACTION_IDLE__change_motion");
-void YS__ACTION_IDLE__change_motion(u32 a0, u8* p, u32 a2) { h_0017c108(p + 320, *(u32*)(p + 352), a2); }
+void YS__ACTION_IDLE__change_motion(u32 a0, u8* p, u32 a2) { h_0017c108(((YsObj17b*)p)->motion, ((YsObj17b*)p)->flags_160, a2); }
 }  // namespace x4
 
 // 0017c160 (src/anon/batch_w1834.cpp)

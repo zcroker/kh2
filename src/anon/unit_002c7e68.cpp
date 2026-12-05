@@ -9,6 +9,8 @@
 #include "../harata/libdk/sprite.hpp"
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_0014ecb8_structs.hpp"
+#include "unit_002c7e68_structs.hpp"
 
 // ---- 002c7e68 (from batch_w289.cpp)
 namespace n002c7e68 {
@@ -31,7 +33,7 @@ typedef void (*Dtor2c7e68)(u8*);
         for (;;) { \
             if (b == e) break; \
             e -= (SZ); \
-            (*(Dtor2c7e68*)(*(u8**)e + 12))(e); \
+            (*(Dtor2c7e68**)e)[3](e); \
         } \
     }
 static inline __attribute__((always_inline)) void Seq2c7e68(u8* q) {
@@ -41,7 +43,7 @@ static inline __attribute__((always_inline)) void Seq2c7e68(u8* q) {
 }
 static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
     *(void***)p = dk_wm_landing_info_vtable;
-    func_00170950(*(void**)(p + 188));
+    func_00170950((void*)((WmLandingInfo*)p)->field_bc);
     D_00361dd8 = (D_00361dd8 == p) ? 0 : D_00361dd8;
     DestroyArr2c7e68(p + 5120, p + 5936, 408);
     Seq2c7e68(p + 4712);
@@ -51,10 +53,10 @@ static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
     Seq2c7e68(p + 1856);
     DestroyArr2c7e68(p + 632, p + 1856, 408);
     Seq2c7e68(p + 196);
-    *(void***)(p + 28) = tz_layout_vtable;
+    ((WmLandingInfo*)p)->sub_vt = tz_layout_vtable;
     YI__LAYOUT__dtor(p + 76);  // set_vtbl_36eae8_then_call
     YI__IMAGE_FREEZE__dtor(p + 52);  // set_vtbl_36eac8_then_call
-    *(void***)(p + 28) = dk_obj2d_vtable;
+    ((WmLandingInfo*)p)->sub_vt = dk_obj2d_vtable;
     *(void***)p = dk_obj2d_vtable;
 }
 
@@ -86,7 +88,7 @@ typedef void (*Dtor2c7e68)(u8*);
         for (;;) { \
             if (b == e) break; \
             e -= (SZ); \
-            (*(Dtor2c7e68*)(*(u8**)e + 12))(e); \
+            (*(Dtor2c7e68**)e)[3](e); \
         } \
     }
 static inline __attribute__((always_inline)) void Seq2c7e68(u8* q) {
@@ -96,7 +98,7 @@ static inline __attribute__((always_inline)) void Seq2c7e68(u8* q) {
 }
 static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
     *(void***)p = dk_wm_landing_info_vtable;
-    func_00170950(*(void**)(p + 188));
+    func_00170950((void*)((WmLandingInfo*)p)->field_bc);
     D_00361dd8 = (D_00361dd8 == p) ? 0 : D_00361dd8;
     DestroyArr2c7e68(p + 5120, p + 5936, 408);
     Seq2c7e68(p + 4712);
@@ -106,10 +108,10 @@ static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
     Seq2c7e68(p + 1856);
     DestroyArr2c7e68(p + 632, p + 1856, 408);
     Seq2c7e68(p + 196);
-    *(void***)(p + 28) = tz_layout_vtable;
+    ((WmLandingInfo*)p)->sub_vt = tz_layout_vtable;
     YI__LAYOUT__dtor(p + 76);  // set_vtbl_36eae8_then_call
     YI__IMAGE_FREEZE__dtor(p + 52);  // set_vtbl_36eac8_then_call
-    *(void***)(p + 28) = dk_obj2d_vtable;
+    ((WmLandingInfo*)p)->sub_vt = dk_obj2d_vtable;
     *(void***)p = dk_obj2d_vtable;
 }
 
@@ -157,7 +159,7 @@ struct W290Big : W290B0 {
 };
 inline W290Big::~W290Big() {
         *(void***)this = dk_wm_landing_info_vtable;
-        func_00170950(*(u32*)((u8*)this + 188));
+        func_00170950(((WmLandingInfo*)this)->field_bc);
         u32 t = D_00361dd8;
         if (t == (u32)this) t = 0;
         D_00361dd8 = t;
@@ -195,7 +197,7 @@ void dk__WM_LANDING_INFO__update(u8* a0) {
     u8* t6 = a0 + 196;
     u8* s0;
 
-    u32 t7 = *(u32*)(a0 + 24);
+    u32 t7 = ((WmLandingInfo*)a0)->flags;
     t7 = t7 & 1;
     if (t7 != 0) {
         u32* vt = *(u32**)a0;
@@ -218,9 +220,9 @@ void dk__WM_LANDING_INFO__update(u8* a0) {
         func_00139510(s0);
     }
 
-    t7 = *(u32*)(s1 + 24);
+    t7 = ((WmLandingInfo*)s1)->flags;
     t7 = t7 | 1;
-    *(u32*)(s1 + 24) = t7;
+    ((WmLandingInfo*)s1)->flags = t7;
     return;
 
 L_fail:
@@ -232,7 +234,7 @@ L_fail:
 namespace n002c8478 {
 void to_236830(u32) asm("to_236830");
 void func_002c8478(u8* p) asm("func_002c8478");
-void func_002c8478(u8* p) { to_236830(*(u32*)(p + 5936)); }
+void func_002c8478(u8* p) { to_236830(((WmLandingInfo*)p)->field_1730); }
 }  // namespace n002c8478
 
 // ---- 002c8490 (from auto80_199_queue.cpp)
@@ -285,15 +287,15 @@ void func_002c8550(u8* a0) {
     s32 s1 = -1;
 
     func_00138c10(s2, 154);
-    *(s32*)(s2 + 392) = s1;
+    ((DkSpriteLayout*)s2)->field_188 = s1;
 
     u8* s3 = s0 + 1856;
     func_00138c10(s3, 74);
-    *(s32*)(s3 + 392) = s1;
+    ((DkSpriteLayout*)s3)->field_188 = s1;
 
     s0 = s0 + 2264;
     func_00138c10(s0, 67);
-    *(s32*)(s0 + 392) = s1;
+    ((DkSpriteLayout*)s0)->field_188 = s1;
 }
 }  // namespace n002c8550
 
@@ -312,7 +314,7 @@ void dk__WM_LANDING_INFO__start(u32 a)
     if (dk__WM_LANDING__is_jump(a)) return;
     u8* p = D_00361dd8;
     if (p) {
-        if (*(u32*)(p + 192) == a) return;
+        if (((WmLandingInfo*)p)->id == a) return;
         dk__WM_LANDING_INFO__leave_req(p);
         D_00361dd8 = 0;
     }
@@ -368,7 +370,7 @@ void dk__WM_LANDING_INFO__setupKey(Self* self, s32 arg) {
         if (i < n) {
 c = &self->cnt; z = (u8*)self + 0x290;
             do {
-                dk__Sprite__create(SubAt(self, i), 0x7585, *(s32*)((u8*)self + 0x1734), *(s32*)((u8*)self + 0x1730), i < m ? 150 : 149, 201);
+                dk__Sprite__create(SubAt(self, i), 0x7585, ((WmLandingInfo*)self)->field_1734, (s32)((WmLandingInfo*)self)->field_1730, i < m ? 150 : 149, 201);
                 SubAt(self, i)->p18c = c;
                 dk__Obj2D__DoubleSuicideOn(SubAt(self, i));
                 if (SubAt(self, i)->p18c) {

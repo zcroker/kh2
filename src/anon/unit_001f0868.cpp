@@ -1,6 +1,8 @@
 // Linked unit 0x001f0868-0x001f0a38 (ppp oscillator programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
 #include "../tozawa/menu_sound.hpp"
+#include "unit_001e8ac8_ppp.h"
+#include "unit_001f0868_structs.hpp"
 
 // 001f0868 (was src/anon/auto200_999.cpp)
 namespace n001f0868 {
@@ -13,16 +15,19 @@ void ppp_draw_mdl_loop_z_init(u32 a0, u32 a1) asm("_Z24ppp_draw_mdl_loop_z_initj
 
 
 void ppp_draw_mdl_loop_z_init(u32 a0, u32 a1) {
-    f32 f1 = *(f32 *)(a0 + 8);
+    PppLoopZParam* in = (PppLoopZParam*)a0;
+    PppLoopZWork* o = (PppLoopZWork*)a1;
+    volatile PppLoopZWork* vo = (volatile PppLoopZWork*)a1;
+    f32 f1 = in->pos;
     f32 z = 0.0f;
-    *(volatile f32 *)(a1 + 4) = f1;
-    f32 f2 = *(volatile f32 *)(a0 + 20);
-    *(volatile u32 *)a1 = a0;
-    *(f32 *)(a1 + 16) = f2;
-    *(volatile f32 *)(a1 + 8) = z;
-    *(f32 *)(a1 + 24) = z;
-    *(volatile f32 *)(a1 + 20) = z;
-    *(volatile f32 *)(a1 + 12) = z;
+    vo->pos = f1;
+    f32 f2 = ((volatile PppLoopZParam*)in)->pos2;
+    vo->on = a0;
+    o->pos2 = f2;
+    vo->vel = z;
+    o->acc2 = z;
+    vo->vel2 = z;
+    vo->acc = z;
 }
 }  // namespace n001f0868
 
@@ -31,17 +36,17 @@ namespace n001f0898 {
 struct XfCtx2 { u8 pad[12]; s32* offs; };
 void func_001f0898(u8* base, XfCtx2* c) asm("func_001f0898");
 void func_001f0898(u8* base, XfCtx2* c) {
-    *(u32*)(base + c->offs[2] + 160) = 0;
+    *(u32*)(base + c->offs[2] + offsetof(PppPObj8ac8, work)) = 0;
 }
 }  // namespace n001f0898
 
 // 001f08b0 (gap, written for the unit)
 namespace n001f08b0 {
-struct Osc { u32 on; f32 pos; f32 vel; f32 acc; f32 pos2; f32 vel2; f32 acc2; };
+typedef PppLoopZWork Osc;
 struct XfCtx2 { u8 pad[12]; s32* offs; };
 void func_001f08b0(u8* base, XfCtx2* c) asm("func_001f08b0");
 void func_001f08b0(u8* base, XfCtx2* c) {
-    Osc* o = (Osc*)(base + c->offs[2] + 160);
+    Osc* o = (Osc*)(base + c->offs[2] + offsetof(PppPObj8ac8, work));
     o->vel = o->acc = o->vel2 = o->acc2 = 0.0f;
 }
 }  // namespace n001f08b0
@@ -67,8 +72,8 @@ static inline Vq operator*(const Vq& a, f32 s) {
     return r;
 }
 struct XfCtx2 { u8 pad[12]; u32* offs; };
-struct Osc { u32 on; f32 pos; f32 vel; f32 acc; f32 pos2; f32 vel2; f32 acc2; };
-struct OscIn { u32 id; u32 pad[2]; f32 a, b; u32 pad2; f32 c, d; };
+typedef PppLoopZWork Osc;
+typedef PppLoopZParam OscIn;
 extern u32 ppp_stop asm("ppp_stop");
 extern u32 D_01d9eab4 asm("D_01d9eab4");
 extern u8* ppp_part_mng asm("ppp_part_mng");
@@ -79,11 +84,11 @@ f32 to_2f9a38(f32, f32) asm("to_2f9a38");
 void pppDrawMdlLoopZ(u8* base, OscIn* in, XfCtx2* c) asm("pppDrawMdlLoopZ");
 // to_2f9a38
 void pppDrawMdlLoopZ(u8* base, OscIn* in, XfCtx2* c) {
-    Osc* o = (Osc*)(base + c->offs[2] + 160);
+    Osc* o = (Osc*)(base + c->offs[2] + offsetof(PppPObj8ac8, work));
     if (o->on == 0) ppp_draw_mdl_loop_z_init(in, o);
     if (ppp_stop) return;
-    if (*(u64*)(ppp_part_mng + 168) & 0x000000ff0000ff00ULL) return;
-    if (in->id == *(u32*)(base + 12)) {
+    if (((PppMng8ac8*)ppp_part_mng)->flags & 0x000000ff0000ff00ULL) return;
+    if (in->id == (u32)((PppPObj8ac8*)base)->id) {
         o->vel += in->a;
         o->acc += in->b;
         o->vel2 += in->c;

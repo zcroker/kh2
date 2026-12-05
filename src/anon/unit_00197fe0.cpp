@@ -94,11 +94,11 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
     *(s32*)&((StdObj*)p)->se_bank = 0;
     ((StdObj*)p)->voice = 0;
     ((StdObj*)p)->vt = (u32)D_003503e0;
-    *(s32*)(s0 + 8) = -1;
-    *(s32*)(s0 + 0x14) = 0x1800;
-    *(s32*)(s0 + 4) = 0;
-    *(s32*)(s0 + 0xC) = 0;
-    *(s32*)(s0 + 0x10) = 0;
+    *(s32*)&((StdObjVoice*)s0)->field_8 = -1;
+    *(s32*)&((StdObjVoice*)s0)->field_14 = 0x1800;
+    *(s32*)&((StdObjVoice*)s0)->field_4 = 0;
+    *(s32*)&((StdObjVoice*)s0)->field_c = 0;
+    *(s32*)&((StdObjVoice*)s0)->field_10 = 0;
     ((StdObj*)p)->voice_obj.vt = (u32)ys_voice_ee_vtable;
     YS__SINGLETON_SE__SINGLETON_SE(&((StdObj*)p)->se[0]);
     YS__SINGLETON_SE__SINGLETON_SE(&((StdObj*)p)->se[1]);
@@ -112,13 +112,13 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
         if (v != 0) {
             s32 t = ((StdBarEntry*)v)->data;
             if (t != 0) {
-                *(s32*)(s0 + 0xC) = 0;
-                *(s32*)(s0 + 8) = -1;
-                *(s32*)(s0 + 0x14) = 0x1800;
-                *(s32*)(s0 + 0x10) = 0;
+                *(s32*)&((StdObjVoice*)s0)->field_c = 0;
+                *(s32*)&((StdObjVoice*)s0)->field_8 = -1;
+                *(s32*)&((StdObjVoice*)s0)->field_14 = 0x1800;
+                *(s32*)&((StdObjVoice*)s0)->field_10 = 0;
                 ((StdObj*)p)->voice_obj.vt = (u32)ys_voice_ee_vtable;
                 ((StdObjVoice*)s0)->data = (void*)t;  // a pointer field: no alias with the int stores
-                *(s32*)(s0 + 4) = 2;
+                *(s32*)&((StdObjVoice*)s0)->field_4 = 2;
                 ((StdObj*)p)->voice = (u32)s0;
             }
         }
@@ -126,7 +126,7 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
         v = (u8*)bar_find_nth(s2->bar, 0x26, 0);
         if (v != 0 && ((StdBarEntry*)v)->data != 0) {
             StdObjOcc* q = &((StdObj*)p)->occ;
-            YS__OBJOCC__init(q, ((StdBarEntry*)v)->data, (u8)((*(u16*)((u8*)a1 + 0x48) >> 6) & 1));
+            YS__OBJOCC__init(q, ((StdBarEntry*)v)->data, (u8)((((StdObjEntry*)a1)->flags_48 >> 6) & 1));
             ((StdObj*)p)->field_60c = q->field_c;
         }
     }
@@ -245,7 +245,7 @@ s32 YS__STDOBJ__start_camera(u8* a0, s8* a1, u32 a2, u32) {
     u8* s1 = (u8*)&((StdObj*)a0)->pax;
     u8* s3 = func_001050d8(176);
     YS__EVENT__EVENT(s3, 11, s2);
-    *(u8**)(s3 + 8) = s1;
+    ((StdEvent*)s3)->field_8 = s1;
     if (a2 != 0) {
         YS__EVENT__set_camera_target(s3, a2);
     }
@@ -329,7 +329,7 @@ void YS__STDOBJ__motion_attack_on(u8* p, u32 a, u32 b, u32 c)
     u8* q = ((StdObj*)p)->attack_bits;
     if (bitset_test(q, b) || !bitset_test_after_count(q, b)) {
         YS__COLLISION_FLAG__enable(((StdObj*)p)->collision_flag, b);
-        (*(Fn80*)(*(u8**)p + 80))(p, a, b, p, c);
+        (*(Fn80*)((u8*)((StdObj*)p)->vt + 80))(p, a, b, p, c);
     }
 }
 }

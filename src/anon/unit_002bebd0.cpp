@@ -37,8 +37,8 @@ namespace n002bec38 {
 void kn__MotionPrototype0__calcLimitValue(void*, void*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 void* func_002bec38(void* a, void*, u8* c) asm("func_002bec38");
 void* func_002bec38(void* a, void*, u8* c) {
-    u8* t = *(u8**)(c + 300);
-    kn__MotionPrototype0__calcLimitValue(a, c, *(f32*)(t + 40), *(f32*)(t + 44));
+    WmMotionLimitParam* t = (WmMotionLimitParam*)((YsPartyObj*)c)->field_12c;
+    kn__MotionPrototype0__calcLimitValue(a, c, t->limit_min, t->limit_max);
     return a;
 }
 }  // namespace n002bec38
@@ -132,7 +132,7 @@ void func_002bee08(u8* p) {
     WmMessageWidget* w = (WmMessageWidget*)p;
     w->vtbl = D_00361980;
     WmMsgBox* o = w->box;
-    (*(VFn*)((u8*)o->vtbl + 12))(o);
+    ((VFn*)o->vtbl)[3](o);
     w->vtbl = D_003637e0;
 }
 }  // namespace n002bee08
@@ -147,7 +147,7 @@ void worldmap__MessageWidget__dtor(u8* p) {
     WmMessageWidget* w = (WmMessageWidget*)p;
     w->vtbl = D_00361980;
     WmMsgBox* o = w->box;
-    (*(VFn*)((u8*)o->vtbl + 12))(o);
+    ((VFn*)o->vtbl)[3](o);
     w->vtbl = D_003637e0;
 }
 }  // namespace n002bee58
@@ -177,7 +177,7 @@ u32 worldmap_msgwidget_update(u8* self) {
     WmMessageWidget* w = (WmMessageWidget*)self;
     u32 a0 = (u32)w->box;
     u32 t7 = *(u32*)a0;
-    ((void (*)(u32))*(u32*)(t7 + 20))(a0);
+    ((void (*)(u32))((u32*)t7)[5])(a0);
 
     u32 t = w->flags;
     t = t & 1u;
@@ -191,7 +191,7 @@ u32 worldmap_msgwidget_update(u8* self) {
     }
 
     u32 vt = (u32)box->vtbl;
-    u32 fn = *(u32*)(vt + 32);
+    u32 fn = ((u32*)vt)[8];
     ((void (*)(u32))fn)((u32)box);
     func_002baa60();
     w->flags |= 1u;
@@ -256,7 +256,7 @@ void worldmap__RootWindow__RootWindow_2(u8* o)
     r->cache_buf = func_001708f8(worldmap__Manager__get2ldFile(), -1);
     u8* x = bar_find_nth(r->cache_buf, 28, 0);
     u8* y = bar_find_nth(r->cache_buf, 29, 0);
-    func_002ef1f8(o, *(u32*)(x + 8), *(u32*)(y + 8));
+    func_002ef1f8(o, ((BarEntry*)x)->data, ((BarEntry*)y)->data);
     r->flags |= 1;
     func_00102c18(1, 0x19258, (void*)worldmap__RootWindow__execTask);
 }
@@ -292,7 +292,7 @@ void worldmap__RootWindow__RootWindow(u8* p)
     r->cache_buf = func_001708f8(worldmap__Manager__get2ldFile(), -1);
     u8* a = bar_find_nth(r->cache_buf, 28, 0);
     u8* b = bar_find_nth(r->cache_buf, 29, 0);
-    func_002ef1f8(p, *(u32*)(a + 8), *(u32*)(b + 8));
+    func_002ef1f8(p, ((BarEntry*)a)->data, ((BarEntry*)b)->data);
     r->flags |= 1;
     func_00102c18(1, 0x19258, &D_002bf308);
 }
@@ -316,7 +316,7 @@ void func_002bf170(u8* self) {
     u32 obj = (u32)r->child;
     if (obj != 0) {
         u32 vt = *(u32*)obj;
-        ((void (*)(u32))*(u32*)(vt + 4))(obj);
+        ((void (*)(u32))((u32*)vt)[1])(obj);
     }
 
     func_00170950(r->cache_buf);
@@ -338,7 +338,7 @@ void worldmap__RootWindow__dtor(u8* self) {
     u32 obj = (u32)r->child;
     if (obj != 0) {
         u32 vt = *(u32*)obj;
-        ((void (*)(u32))*(u32*)(vt + 4))(obj);
+        ((void (*)(u32))((u32*)vt)[1])(obj);
     }
 
     func_00170950(r->cache_buf);
@@ -360,7 +360,7 @@ u32 worldmap__RootWindow__dtor_delete(u8* self) {
     u32 obj = (u32)r->child;
     if (obj != 0) {
         u32 vt = *(u32*)obj;
-        ((void (*)(u32))*(u32*)(vt + 4))(obj);
+        ((void (*)(u32))((u32*)vt)[1])(obj);
     }
 
     func_00170950(r->cache_buf);
@@ -515,7 +515,7 @@ void func_002bf538(u8* p) asm("func_002bf538");
 void func_002bf538(u8* p) {
     if (!(((WmSymbol*)p)->field_ae4 < 2) && (((WmSymbol*)p)->field_ae7 & 2)) {
         YS__COLLISION_FLAG__enable(p + 1140, 1);
-        (*(Msg2bf538*)(*(u8**)p + 80))(p, 258, 1, p, 0);
+        (*(Msg2bf538**)p)[20](p, 258, 1, p, 0);
     }
     YS__OBJ___OVR_exec(p);
 }

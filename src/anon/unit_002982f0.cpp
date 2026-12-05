@@ -15,6 +15,7 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_002982f0_structs.hpp"
 
 // Globals reached by address (symbols for the shiftable build).
 extern u8 SR_0035f5a9 asm("D_0035f5a9");
@@ -356,14 +357,14 @@ void Tz__JmAlbum__PhotoSetup(void) {
     func_0028d980(c, i, D_0035f14c, D_0035f148, jiminy_layout, 88, -1, -1, 0);
     func_00139620(c);
     func_0028dcc0(c, a);
-    *(s32*)(c + 0x1ac) = 3;
-    *(u32*)(c + 0x1a4) = L.attr;
+    ((dk::SpriteMessageLayout*)c)->field_1ac = 3;
+    ((dk::SpriteMessageLayout*)c)->color = L.attr;
     func_001395f8(c);
     Tz__Select__SetItem(jiminy_list_sel, 0, D_0035f14c, D_0035f148, jiminy_layout, -1, L.arr[0], L.arr[1]);
     func_00139620(func_002891b8(jiminy_list_sel, 0));
     func_0028dcc0(func_002891b8(jiminy_list_sel, 0), b);
-    *(s32*)(func_002891b8(jiminy_list_sel, 0) + 0x1ac) = 3;
-    *(u32*)(func_002891b8(jiminy_list_sel, 0) + 0x1a4) = L.attr;
+    ((dk::SpriteMessageLayout*)func_002891b8(jiminy_list_sel, 0))->field_1ac = 3;
+    ((dk::SpriteMessageLayout*)func_002891b8(jiminy_list_sel, 0))->color = L.attr;
     func_001395f8(func_002891b8(jiminy_list_sel, 0));
     for (i = 0; ({ register s32 n asm("$15") = D_0035f598->n; i < n; }); i++) func_00294348(func_002983d8(D_0035f598->id[i]));
     func_0028af18(jiminy_list_sel, func_0028af88(jiminy_list_sel) | 0xc000);
@@ -566,9 +567,9 @@ void Tz__JmAlbum__UpdateMess(void) {
     u8* v;
     u8* s = func_002766d0() + 3376;
     v = func_002983d8(D_0035f598[D_0035f5a0 + 2]);
-    *(u32*)(s + 408) = func_00192048(*(u16*)(v + 8));
+    ((dk::SpriteMessageLayout*)s)->field_198 = func_00192048(((JmAlbumEntry*)v)->field_8);
     u8* s2 = func_002891b8(jiminy_list_sel, 0);
-    *(u32*)(s2 + 408) = func_00192048(*(u16*)(v + 10));
+    ((dk::SpriteMessageLayout*)s2)->field_198 = func_00192048(((JmAlbumEntry*)v)->field_a);
 }
 }  // namespace n00298e48
 
@@ -641,7 +642,7 @@ void JmAlbum::RequestGraLoad(s32 a0) {
     off <<= 1;
     off += D_0035f598;
     D_0035f5a1 = (s8)a0;
-    u32 s0 = (u32)GetAlbumData(*(s16*)(off + 4));
+    u32 s0 = (u32)GetAlbumData(((s16*)off)[2]);
     if (LoadDataIsFlushing() != 0) {
         D_0035f5a3 = 0;
         return;
@@ -823,7 +824,7 @@ void Tz__JmAlbum__UpdateNewMark(void) {
     u32 bit = Tz__JmNewInfo__GetAlbumWorldIdx(c, id);
     s32 q = s2 + c * 4;
     q += (bit >> 5) * 4;
-    if (*(u32*)(q + 0x44) & (1 << (bit & 0x1f))) return;
+    if (((JmNewInfoWork*)q)->album_flags[0] & (1 << (bit & 0x1f))) return;
     Tz__JmNewInfo__SetAlbumFlg(*func_00276568(), id);
     if (mode != 4) return;
     s32 p = 0x198;

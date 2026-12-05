@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_001cc868_obj.h"
 
 // YS::PRIZE / PRIZE_CA, second part (0x1cc868-0x1cd078): prize motion callbacks (fall, scatter,
 // fly to the owner), the pick-up area check, a second effect set (D_003520c0) and the
@@ -57,7 +58,7 @@ u32 c_001cc920(u8* to, u8* from, s32 n) {
     s32 i = 0;
     if (n > 0) {
         while (1) {
-            if (*(u32*)(from + 2760) == 0) {
+            if (((YsPrizeHolder*)from)->prize_num == 0) {
                 return 1;
             }
             u8* obj = func_001cc128(D_00352050, &pos);
@@ -66,7 +67,7 @@ u32 c_001cc920(u8* to, u8* from, s32 n) {
             }
             YS__PRIZEEFFECT__vacuum_ca(obj, (u32)to);
             i = i + 1;
-            *(u32*)(from + 2760) = *(u32*)(from + 2760) - 1;
+            ((YsPrizeHolder*)from)->prize_num = ((YsPrizeHolder*)from)->prize_num - 1;
             if (!(i < n)) {
                 break;
             }
@@ -89,8 +90,8 @@ u8* func_001c16f0(u8*, u8*);
 void YS__PRIZE_CA__VacuumRange(u8* o, f32 r) {
     Vc pos(*(Vc*)YS__OBJ__get_pos(o));  // obj_get_attach_or_alt
     u8* e = 0;
-    while ((e = func_001c16f0(*(u8**)(D_00352050 + 2548), e)) != 0) {
-        if (*(u32*)(e + 72)) continue;
+    while ((e = func_001c16f0((u8*)((YsPrizeHolder*)D_00352050)->list, e)) != 0) {
+        if (((YsPrizeEffect*)e)->owner) continue;
         Vc d;
         f32 len;
         asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&d), "r"(e), "r"(&pos) : "memory");
@@ -151,9 +152,9 @@ s32 func_001ccaa0(ObjH* a0) {
     return move(a0);
 }
 void YS__PRIZEEFFECT__vacuum_ca(u8* a0, u32 a1) {
-    *(u32*)(a0 + 16) = (u32)func_001ccaa0;
-    *(u32*)(a0 + 72) = a1;
-    V4* v = (V4*)(a0 + 48);
+    *(u32*)&((YsPrizeEffect*)a0)->phase = (u32)func_001ccaa0;
+    *(u32*)&((YsPrizeEffect*)a0)->owner = a1;
+    V4* v = (V4*)((YsPrizeEffect*)a0)->vel;
     f32 x = rng(20.0f, -10.0f);
     f32 y = rng(10.0f, -30.0f);
     f32 z = rng(20.0f, -10.0f);
@@ -166,7 +167,7 @@ s32 YS__PRIZEEFFECT__phase_ca_vacuum(ObjH* a0) {
     a0->vel = Lerp(a0->vel, d, 0.1f);
     a0->pos += a0->vel * dk_vsync_func_frame_time;
     if (len < 100.0f) {
-        ++*(s32*)(a0->owner + 2760);
+        ++((YsPrizeHolder*)a0->owner)->prize_num;
         return 0;
     }
     return 1;
@@ -179,8 +180,8 @@ u32 GetAppearNum(void) asm("_ZN2YS8PRIZE_CA12GetAppearNumEv");
 u32 GetAppearNum(void) {
     u8* t7 = D_00352050;
     if (t7 != 0) {
-        u8* t7b = *(u8**)(t7 + 2548);
-        return *(u32*)(t7b + 52);
+        YsPrizeList* t7b = ((YsPrizeHolder*)t7)->list;
+        return t7b->appear_num;
     }
     u32 v0 = 0;
     return v0;
@@ -192,7 +193,7 @@ void* func_00186078v(void*) asm("YS__BTLOBJ__Each");
 // Drains two iterators.
 void YS__OBJ__VTABLE_PRIZE_CA__exec(u8* p) {
     func_001c6ee8(p);
-    for (void* v = 0; (v = func_001c16f0v(*(void**)(p + 0x9f4), v)) != 0;) ;
+    for (void* v = 0; (v = func_001c16f0v(((YsPrizeHolder*)p)->list, v)) != 0;) ;
     for (void* w = 0; (w = func_00186078v(w)) != 0;) ;
 }
 
@@ -213,7 +214,7 @@ u32 YS__PRIZE_TT__PRIZE_TT_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&D_003520d0;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    ((YsVtHead*)r16)->vt = r15;
     *(u32*)&D_003520c0 = r16;
     return r2;
 }
@@ -225,7 +226,7 @@ u32 YS__PRIZE_TT__PRIZE_TT(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = YS__PRIZE__PRIZE(r4, r5, r6, r7);
     r15 = (u32)&D_003520d0;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    ((YsVtHead*)r16)->vt = r15;
     *(u32*)&D_003520c0 = r16;
     return r2;
 }
@@ -233,7 +234,7 @@ u32 YS__PRIZE_TT__PRIZE_TT(u32 a0, u32 a1, u32 a2, u32 a3) {
 u32 YS__PRIZE_TT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_003520d0;
-    *(u32*)((u32)r4 + (s32)(0)) = r14;
+    ((YsVtHead*)r4)->vt = r14;
     *(u32*)&D_003520c0 = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = (u32 (*)(u32, u32, u32, u32))func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
@@ -243,7 +244,7 @@ u32 YS__PRIZE_TT__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 u32 YS__PRIZE_TT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_003520d0;
-    *(u32*)((u32)r4 + (s32)(0)) = r14;
+    ((YsVtHead*)r4)->vt = r14;
     *(u32*)&D_003520c0 = 0u;
     u32 (*fp_call4_001a4e30)(u32, u32, u32, u32) = (u32 (*)(u32, u32, u32, u32))func_001a4e30;
     r2 = fp_call4_001a4e30(r4, r5, r6, r7);
@@ -264,7 +265,7 @@ void YS__PRIZE_TT__Scatter(void* a0, s32 a1, s32 n) {
         s32 i;
         for (i = 0; i < n; i++) {
             u8* r = prize_appear_scattered(D_003520c0, D_0036e278[a1], a0);
-            *(u32*)(r + 40) |= 4;
+            ((YsPrizeEffect*)r)->flags |= 4;
         }
     }
 }
@@ -277,15 +278,15 @@ void func_001d86a0(s32, s32);
 u8* func_00186078b(u8*) asm("YS__BTLOBJ__Each");
 struct Fl40 { u32 on:1; u32 rest:31; };
 void YS__PRIZE_TT___OVR_check_get(void* self, u8* a) {
-    if (((Fl40*)(a + 40))->on) {
+    if (((Fl40*)&((YsPrizeEffect*)a)->flags)->on) {
         u8* it = 0;
         while ((it = func_00186078b(it)) != 0) {
             if (YS__BTLOBJ__is_damage_motion(it)) continue;
             if (YS__BTLOBJ__is_reflect_motion(it)) continue;
-            if (*(u32*)(it + 360) & 0x40) continue;
+            if (((YsPrizeHolder*)it)->flags_168 & 0x40) continue;
             if (!func_001c7950b(a, it, 0.0f, 0.0f)) continue;
             func_001c79a0b(a, it, 0);
-            u32 m = *(u32*)(it + 1416) & 0x80;
+            u32 m = ((YsPrizeHolder*)it)->flags & 0x80;
             func_001d86a0(1, m == 0);
             return;
         }

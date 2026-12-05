@@ -1,5 +1,7 @@
 // Musical (Atlantica) minigame gauges and selectors (vtables 0x35e028, 0x35e050). Linked unit 0x228618-0x228f18.
 #include "../common/types.h"
+#include "unit_001391c8_structs.hpp"
+#include "unit_0014ecb8_structs.hpp"
 
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct QV {
@@ -79,7 +81,7 @@ extern u8 D_0035e028[];
 extern u8 D_0035e050[];
 
 static inline u8* alloc(s32 n) {
-    void* a = *(void**)(dk_obj2d_heap + 20);
+    void* a = (void*)((Obj2DManager*)dk_obj2d_heap)->allocator;
     return (**(AF**)a)(a, n, 0);
 }
 static inline void elems(u8* e) {
@@ -95,7 +97,7 @@ static inline void elems(u8* e) {
 
 void musical_create_score_displays(void) {
     u8* o = alloc(2900);
-    *(s32*)(o + 12) = 0;
+    ((Obj2DData*)o)->flags = 0;
     *(void**)o = sa_musical_score_vtable;
     elems(o + 24);
     sa__MUSICAL_SCORE__create(o, 6, musical_score_ptr(), D_0035dfb0);
@@ -154,14 +156,14 @@ void sa__MUSICAL_GAUGE4__update(u8* self) {
 }
 
 void sa__MUSICAL_GAUGE4__call_slot7_and_update(void** p) {
-    (*(void (**)(void*))(*(u8**)p + 28))(p);
+    (*(void (***)(void*))p)[7](p);
     sa__MUSICAL_GAUGE4__update((u8*)p);
 }
 
 void sa__MUSICAL_GAUGE4__init(void) {
-    W78Alloc* a = *(W78Alloc**)(dk_obj2d_heap + 20);
+    W78Alloc* a = (W78Alloc*)((Obj2DManager*)dk_obj2d_heap)->allocator;
     u8* v = a->vt[0](a, 1248, 0);
-    *(u32*)(v + 12) = 0;
+    ((Obj2DData*)v)->flags = 0;
     *(u8**)v = D_0035e028;
     W78Item* it = (W78Item*)(v + 24);
     s32 i = 2;
@@ -177,10 +179,10 @@ void sa__MUSICAL_GAUGE4__init(void) {
 
 static inline void Settle228(u8* m) {
     dk__Obj2D__DoubleSuicideOn(m);
-    if (*(u32*)(m + 396)) {
-        *(u32*)(m + 400) = 0;
+    if (((DkSpriteLayout*)m)->parent) {
+        ((DkSpriteLayout*)m)->field_190 = 0;
         dk__Obj2D__DoubleSuicideOn(m);
-        if (*(u32*)(m + 400)) dk_sprite_set_parent(m, 0);
+        if (((DkSpriteLayout*)m)->field_190) dk_sprite_set_parent(m, 0);
     }
 }
 
@@ -191,14 +193,14 @@ void sa__MUSICAL_GAUGE3__create(u8* o) {
     u32 a = func_0022b9e0();
     u32 b = func_0022b720();
     dk__Sprite__create(m2, 2800, a, b, 28, 11);
-    *(u32*)(m2 + 392) = 29;
+    ((DkSpriteLayout*)m2)->field_188 = 29;
     dk__Sprite__create(m1, 2800, a, b, 23, 11);
-    *(u8**)(m1 + 396) = m2;
+    ((DkSpriteLayout*)m1)->parent = (u32)m2;
     Settle228(m1);
-    *(u32*)(m2 + 396) = 0;
+    ((DkSpriteLayout*)m2)->parent = 0;
     Settle228(m2);
-    *(f32*)(o + 1248) = *(f32*)(o + 1252) = 0.0f;
-    *(u32*)(o + 1256) = sa__MUSICAL__getScore();
+    ((C8BD8O*)o)->f4e0 = ((C8BD8O*)o)->f4e4 = 0.0f;
+    ((C8BD8O*)o)->f4e8 = sa__MUSICAL__getScore();
 }
 
 static inline __attribute__((always_inline)) void c8bd8_setflag(C8BD8Sel* s, void* f) {
@@ -257,7 +259,7 @@ void sa__MUSICAL_GAUGE3__update(void** o) {
 }
 
 static inline u8* alloc_obj(s32 size) {
-    u8* a = *(u8**)(dk_obj2d_heap + 20);
+    u8* a = (u8*)((Obj2DManager*)dk_obj2d_heap)->allocator;
     return (**(AF**)a)(a, size, 0);
 }
 
@@ -265,7 +267,7 @@ void sa__MUSICAL_GAUGE3__init(void) {
     u8* v = alloc_obj(1260);
     u8* e;
     s32 i;
-    *(u32*)(v + 12) = 0;
+    ((Obj2DData*)v)->flags = 0;
     *(u32*)v = (u32)D_0035e050;
     e = v + 24;
     for (i = 2; i != -1; i--) {

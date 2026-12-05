@@ -11,9 +11,9 @@ struct YsPrizeEffect {
     u8 pad_17[0x11];
     u32 flags;          /* 0x28 */
     u8 pad_2c[4];
-    f32 dir[4];         /* 0x30 dir[3] (0x3c) is the orbit radius */
+    f32 dir[4];         /* 0x30 dir[3] (0x3c) is the orbit radius; check_get needs dir[1] > 0 */
     f32 timer;          /* 0x40 */
-    u8 pad_44;
+    u8 field_44;        /* 0x44 nonzero: check_get may hand the prize over */
     u8 countdown;       /* 0x45 */
     u8 pad_46[2];
     u32 target;         /* 0x48 object handle */

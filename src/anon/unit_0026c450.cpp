@@ -20,6 +20,7 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "../tozawa/cmenu_custom.hpp"
+#include "unit_0026c450_structs.hpp"
 
 // Globals reached by address (symbols for the shiftable build).
 extern u32 SR_0035f0f8 asm("D_0035f0f8");
@@ -345,7 +346,7 @@ namespace n0026cc30 {
 
 // ---- g1.cpp
 typedef void (*VFn26cc30)(u8*);
-#define VCALL26cc30(p) (*(VFn26cc30*)(*(u8**)(p) + 20))(p)
+#define VCALL26cc30(p) ((VFn26cc30)((dk::SpriteLayout*)(p))->vt[5])(p)
 extern u8* cm_party_work asm("cm_party_work");
 extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s32 camp_menu_confirm_sel asm("camp_menu_confirm_sel");
@@ -626,7 +627,7 @@ u32 cmparty_is_base_seq_313() {
     u32 s0 = func_00256b68(1);
     if (s0 != 0) {
         if (func_00139d78(s0) != 0) {
-            u32 v = *(u32*)(s0 + 388);
+            u32 v = ((dk::SpriteLayout*)s0)->field_184;
             s1 = ((v ^ 0x139) < 1);
         }
     }
@@ -642,9 +643,9 @@ void cmparty_set_base_seq_313() {
     u32 s0 = func_00256b68(1);
     if (s0 != 0) {
         if (func_00139d78(s0) != 0) {
-            if (*(u32*)(s0 + 388) != 313) {
+            if (((dk::SpriteLayout*)s0)->field_184 != 313) {
                 func_00138c10(s0, 313);
-                *(u32*)(s0 + 392) = 0xFFFFFFFF;
+                ((dk::SpriteLayout*)s0)->field_188 = 0xFFFFFFFF;
             }
         }
     }
@@ -692,11 +693,11 @@ void Tz__CmParty__UpdateTopSelActive(u32 w, u8 sync)
         if (!busy) {
             func_0028d8c0(cm_party_work, 30015, D_0035ef68, D_0035ef64, camp_menu_lay, 317, -1, 0);
             func_0028dcc0(cm_party_work, snd);
-            func_00138c78(*(u32*)(func_0028d0e0(w) + 396), &a, &b);
+            func_00138c78(((dk::SpriteLayout*)func_0028d0e0(w))->parent, &a, &b);
             func_00138c68(cm_party_work, a, b);
         }
         if (sync) {
-            func_00138c78(*(u32*)(func_0028d0e0(w) + 396), &a, &b);
+            func_00138c78(((dk::SpriteLayout*)func_0028d0e0(w))->parent, &a, &b);
             func_00138c68(cm_party_work, a, b);
         }
     } else if (busy) {
@@ -1068,8 +1069,8 @@ void Tz__Selector__SetupSelector(void) {
   if (G118->w24) {
     Tz__Selector__CreateSeq(1, 14, -1);
     gspxy_x((u8*)D_0035f104 + 436);
-    *(u32*)((u8*)D_0035f104 + 868) = 3;
-    *(u32*)((u8*)D_0035f104 + 844) = G118->w24;
+    ((dk::SpriteMessageLayout*)D_0035f104)[1].field_1b0 = 3;
+    ((dk::SpriteMessageLayout*)D_0035f104)[1].field_198 = G118->w24;
   }
   if (D_0035f11c && *D_0035f11c) Tz__Selector__CreateSeq(2, 13, -1);
   for (i = 0; i < 4; i++) { a[i] = 12; b[i] = 11; }
@@ -1079,7 +1080,7 @@ void Tz__Selector__SetupSelector(void) {
     if (G118->e[i].id) {
       u8* v = Tz__MenuItem__start(12, 0, 0, D_0035f100, G118->e[i].h2, 0);
       gspxy_x(v);
-      *(u32*)(v + 432) = 2;
+      ((dk::SpriteMessageLayout*)v)->field_1b0 = 2;
       Tz__Select__Set((void*)selector_sel, v, k, a, b);
       D_0035f114[k++] = G118->e[i].id;
     }
@@ -1111,7 +1112,7 @@ void Tz__Selector__CreateSeq(s32 i, u32 b, s32 c) {
     func_0028d980(D_0035f104 + i * 436, D_0035f3d4, 0, 0, D_0035f100, b, -1, -1, 0);
     if (c >= 0) {
         u8* e = D_0035f104 + i * 436;
-        *(u32*)(e + 408) = func_00192048(c);
+        ((dk::SpriteMessageLayout*)e)->field_198 = func_00192048(c);
     }
 }
 }  // namespace n0026e140
@@ -1354,7 +1355,7 @@ void Tz_Selector_Control(TASK*) {
         }
         return;
     }
-    u64 f = *(u64*)(s0 + 8);
+    u64 f = ((TzInputState*)s0)->field_8;
     if ((f & 0xC) == 0) {
         return;
     }

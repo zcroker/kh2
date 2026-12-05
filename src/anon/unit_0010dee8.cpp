@@ -17,6 +17,7 @@
 #include "../../src/common/types.h"
 extern "C" float fabsf(float);
 #include "tiny_auto80_solver_structs.hpp"
+#include "unit_0010b978_friend.hpp"
 
 // 0010dee8 (was src/anon/auto200_999.cpp)
 namespace n0010dee8 {
@@ -96,7 +97,8 @@ struct W2043a_Obj {
     void* b60;
     u8 p2[0xb7c - 0xb64];
     s32 flags;           // b7c
-    u8 b80[0x30];        // b80
+    u8 b80[0x2c];        // b80
+    f32 bac;             // bac
     f32 fbb0pad[0];
     u8 bb0[0x1c];        // bb0
     f32 bcc;             // bcc
@@ -134,7 +136,7 @@ s32 W2043_ctarget_0010e130(W2043a_Obj* o, u8 a1) {
     case 2: d *= 0.5f; break;
     case 3: case 5: d *= 2.0f; break;
     }
-    if (!(o->flags & 0x20000) && d < *(f32*)((u8*)o + 0xbac)) o->flags |= 0x40;
+    if (!(o->flags & 0x20000) && d < o->bac) o->flags |= 0x40;
     if (func_001917c0()) {
         if (a1 || (!is_field912_set(o) && !(o->flags & 0x10000) && kn_friend_check_lost_target(o))) kn__Friend__searchEnemy(o);
         W2043a_Hdl* h = &o->h;
@@ -291,10 +293,11 @@ s32 YS__OBJ__check_step(void*, s32, f32, f32, f32) asm("YS__OBJ__check_step");
 /*TARGET 0010e6e0*/
 s32 kn_friend_check_step_3_heights(u8* p, s32 a, f32 x, f32 y, f32 z) asm("kn_friend_check_step_3_heights");
 s32 kn_friend_check_step_3_heights(u8* p, s32 a, f32 x, f32 y, f32 z) {
-    if (*(s32*)(p + 2064) != 0) return 0;
-    s32 r0 = YS__OBJ__check_step(p, a, *(f32*)(p + 1456) + x, y * 0.1f, z);
-    if (r0 == YS__OBJ__check_step(p, a, *(f32*)(p + 1456) + x, y * 0.9f, z)) return r0;
-    return YS__OBJ__check_step(p, a, *(f32*)(p + 1456) + x, y * 0.5f, z);
+    FriendObj10b978* f = (FriendObj10b978*)p;
+    if (f->field_810 != 0) return 0;
+    s32 r0 = YS__OBJ__check_step(p, a, f->field_5b0 + x, y * 0.1f, z);
+    if (r0 == YS__OBJ__check_step(p, a, f->field_5b0 + x, y * 0.9f, z)) return r0;
+    return YS__OBJ__check_step(p, a, f->field_5b0 + x, y * 0.5f, z);
 }
 }  // namespace n0010e6e0
 
@@ -305,9 +308,9 @@ f32 kn__Friend__getMoveSpeed(u8* a0, u32 a1) asm("_Z24kn__Friend__getMoveSpeedPh
 f32 kn__Friend__getMoveSpeed(u8* a0, u32 a1) {  // float2_get_by_index
     switch (a1) {
     case 1:
-        return *(f32*)(a0 + 0x110);
+        return ((FriendObj10b978*)a0)->move_speed_1;
     case 2:
-        return *(f32*)(a0 + 0x114);
+        return ((FriendObj10b978*)a0)->move_speed_2;
     default:
         return 0.0f;
     }
@@ -551,6 +554,8 @@ void kn_friend_push_action_history(u32 a0, u32 a1) asm("_Z29kn_friend_push_actio
 // 0010a800: moved to src/anon/unit_00109c30.cpp
 
 void kn_friend_push_action_history(u32 a0, u32 a1) {
+    // Left in raw form: the field form compiles 4 bytes shorter. History words at 0xc54/0xc58/0xc5c
+    // (FriendObj10b978::action_history, newest first).
     u32 p = a0 + 8;
     *(u32 *)(p + 3156) = *(u32 *)(p + 3152);
     p = a0 + 4;

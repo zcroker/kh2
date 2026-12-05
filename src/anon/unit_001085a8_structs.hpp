@@ -49,4 +49,20 @@ typedef char check_dp_28[(offsetof(KnDrawParam, field_28) == 0x28) ? 1 : -1];
 typedef char check_dp_2c[(offsetof(KnDrawParam, parts_colors) == 0x2c) ? 1 : -1];
 typedef char check_dp_size[(sizeof(KnDrawParam) == 0x38) ? 1 : -1];
 
+// Four words written at the start of a VIF packet returned by forward_sub24_to_133848.
+struct KnPacketWords {
+    u32 w0;  // 0x00
+    u32 w1;  // 0x04
+    u32 w2;  // 0x08
+    u32 w3;  // 0x0c
+};
+typedef char check_kpw_size[(sizeof(KnPacketWords) == 0x10) ? 1 : -1];
+
+// Vtable of the object passed to draw_buffers_free; slot 1 is called with each buffer.
+struct KnBufOwnerVtbl {
+    u32 fn_0;  // 0x00
+    u32 fn_4;  // 0x04 called as fn(obj, buffer)
+};
+typedef char check_kbov_4[(offsetof(KnBufOwnerVtbl, fn_4) == 0x04) ? 1 : -1];
+
 #endif

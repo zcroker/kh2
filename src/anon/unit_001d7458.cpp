@@ -16,6 +16,8 @@
 #include "../tozawa/menu_sound.hpp"
 #include "./unit_001d7458_mission.hpp"
 #include "./unit_001b2780_obj.h"
+#include "unit_001c7148_structs.hpp"
+#include "unit_0019ba60_obj.h"
 
 // 001d7418 (gap: C2 twin of 001d7458)
 namespace n001d7418 {
@@ -145,7 +147,7 @@ void colosseum_prize_appear(u32 a0, s32 i) {
     u8* r = prize_appear_scattered(D_003527e4, &D_0036e600[i], a0);
     if (!r) return;
     u32 v = D_0036e620[i];
-    *(void**)(r + 16) = (void*)prize_colosseum_phase_move_step;
+    *(void**)&((YsPrizeEffect*)r)->phase_fn = (void*)prize_colosseum_phase_move_step;
     if (!func_001bb4a0()) return;
     YS__MISSION__AddCountForce(v, 0);
     ((YsColosseumRecord*)func_001ba158())->field_4 += v;
@@ -171,10 +173,10 @@ extern u8 ys_player asm("ys_player");
 void YS__PRIZEOBJ__VTABLE_PRIZE_COLOSSEUM__check_get(u32 a0, u8* a1) asm("YS__PRIZEOBJ__VTABLE_PRIZE_COLOSSEUM__check_get");
 void YS__PRIZEOBJ__VTABLE_PRIZE_COLOSSEUM__check_get(u32 a0, u8* a1) {
     (void)a0;
-    if (a1[68] == 0) {
+    if (((YsPrizeEffect*)a1)->field_44 == 0) {
         return;
     }
-    if (!(0.0f < *(f32*)(a1 + 52))) {
+    if (!(0.0f < ((YsPrizeEffect*)a1)->dir[1])) {
         return;
     }
     YS__PRIZEEFFECT__get((u32)a1, *(u32*)&ys_player, 0);
@@ -518,7 +520,7 @@ void YS__ENEMYBASE__ENEMYBASE_base(u8* p, u8* q, u32 c) {
     ((YsU1bObj*)p)->vt = (u32)D_00352878;
     ((YsU1bObj*)p)->flags_588 |= 0x20000;
     if (!YS__OBJ__is_kinoko(p)) ((YsU1bObj*)p)->field_3b0 = 2;
-    ((Bits1536*)&((YsU1bObj*)p)->flags_600)->v = (*(u16*)(q + 72) >> 3 & 1) ? 2 : 1;
+    ((Bits1536*)&((YsU1bObj*)p)->flags_600)->v = (((YsObjInfo*)q)->flags_48 >> 3 & 1) ? 2 : 1;
 }
 } // n001d7cd0
 
@@ -534,7 +536,7 @@ void YS__ENEMYBASE__ENEMYBASE(u8* o, u8* a, u32 b) {
     ((YsU1bObj*)o)->vt = (u32)D_00352878;
     ((YsU1bObj*)o)->flags_588 |= 0x20000;
     if (!YS__OBJ__is_kinoko(o)) ((YsU1bObj*)o)->field_3b0 = 2;
-    ((Bits1536*)&((YsU1bObj*)o)->flags_600)->kind = (*(u16*)(a + 72) >> 3 & 1) ? 2 : 1;
+    ((Bits1536*)&((YsU1bObj*)o)->flags_600)->kind = (((YsObjInfo*)a)->flags_48 >> 3 & 1) ? 2 : 1;
 }
 } // n001d7d68
 
@@ -598,15 +600,23 @@ u8* offset_table_get_entry(s32 i) {
 namespace n001d7f10 {
 u32 offset_table_has_entry(u32 a0) asm("offset_table_has_entry");
 extern u32 sys_ptya asm("sys_ptya");
+// Table at sys_ptya: a word count at 4, then one word per entry (nonzero = present).
+struct SysPtyaTable {
+    u32 field_0;     // 0x0
+    u32 count;       // 0x4 number of entries
+    u32 entry[1];    // 0x8 one word per entry
+};
+typedef char check_SysPtyaTable_count[(offsetof(SysPtyaTable, count) == 4) ? 1 : -1];
+typedef char check_SysPtyaTable_entry[(offsetof(SysPtyaTable, entry) == 8) ? 1 : -1];
 u32 offset_table_has_entry(u32 a0) {
     u32 off = a0 << 2;
     register u32 base asm("$13") = sys_ptya;
     u32 ret = 0;
-    u32 count = *(u32 *)(base + 4);
+    u32 count = ((SysPtyaTable*)base)->count;
     u32 ok = (s32)a0 < (s32)count;
     off += base;
     if (ok != 0) {
-        u32 v = *(u32 *)(off + 8);
+        u32 v = *(u32 *)(off + offsetof(SysPtyaTable, entry));
         ret = v != 0;
     }
     return ret;
@@ -634,7 +644,7 @@ void YS__MISSION__activate_2d(u8* p) asm("YS__MISSION__activate_2d");
 void YS__MISSION__activate_2d(u8* p) {
     for (s32 i = 0; i < ((YsMissionParts*)p)->part2d_count; i++) {
         u8* o = (u8*)((YsMissionParts*)p)->part2d[i];
-        if (!(((YsMission2dHead*)o)->flags.word & 0x10)) (*(VFn*)(*(u8**)o + 4))(o);
+        if (!(((YsMission2dHead*)o)->flags.word & 0x10)) (*(VFn**)o)[1](o);
     }
     ((YsMissionParts*)p)->flags |= 1;
 }
@@ -730,7 +740,7 @@ void YS__MISSION__init_mission2d(u32 a, u32 b, u32 c, u32)
 {
     YsMissionParts* p = (YsMissionParts*)a; YsMissionPartParam* d = (YsMissionPartParam*)b; u8* o = (u8*)c;
     (**(VF0**)o)(o, d->slot);
-    (*(VF5*)(*(u8**)o + 20))(o, d->field_4, d->field_8, d->field_c);
+    (*(VF5**)o)[5](o, d->field_4, d->field_8, d->field_c);
     if (p->bar) {
         u16 k = d->image;
         if (k) {
@@ -782,7 +792,7 @@ void YS__MISSION__SetTimerParam(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t6 = ((YsMissionTimer*)(a4 + 188))->vtbl;
     u32 a6 = s18;
     u32 a7 = s19;
-    u32 fn = *(u32*)(t6 + 20);
+    u32 fn = ((u32*)t6)[5];
     ((Fn_001d8270)fn)(a4 + 188, a5, a6, a7);
 }
 } // n001d8270
@@ -817,7 +827,7 @@ void func_001d8310(s32 a0, u32 a1) {
     t5 = t5 & 4u;
     if (t5 == 0) {
         u32 vt = ((YsMissionTimer*)(v0 + 188))->vtbl;
-        u32 fn = *(u32*)(vt + 4);
+        u32 fn = ((u32*)vt)[1];
         ((Fn_001d8310)fn)(s16);
     }
 
@@ -893,7 +903,7 @@ void func_001d8470(u32 a0) {
     v0 = func_001bbcb0();
     u32 a4 = v0 + s16;
     u32 vt = ((YsMissionTimer*)(a4 + 188))->vtbl;
-    u32 fn = *(u32*)(vt + 12);
+    u32 fn = ((u32*)vt)[3];
     ((Fn_001d8470)fn)(a4 + 188);
 }
 } // n001d8470
@@ -965,7 +975,7 @@ void YS__MISSION__SetCountParam(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t6 = ((YsMissionCount*)(a4 + 232))->vtbl;
     u32 a6 = s18;
     u32 a7 = s19;
-    u32 fn = *(u32*)(t6 + 20);
+    u32 fn = ((u32*)t6)[5];
     ((Fn_001d8578)fn)(a4 + 232, a5, a6, a7);
 }
 } // n001d8578
@@ -1186,9 +1196,9 @@ void YS__MISSION__WarningCount(s32 idx, u8 flag) {
         if (on) {
             typedef void (*Fn)(u8*);
             if (flag) {
-                if (!(f & 8)) (*(Fn*)(*(u8**)o + 12))(o);
+                if (!(f & 8)) (*(Fn**)o)[3](o);
             } else {
-                if (f & 8) (*(Fn*)(*(u8**)o + 16))(o);
+                if (f & 8) (*(Fn**)o)[4](o);
             }
         }
     }
@@ -1247,7 +1257,7 @@ void YS__MISSION__SetGaugeParam(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t6 = ((YsMissionGauge*)(a4 + 400))->vtbl;
     u32 a6 = s18;
     u32 a7 = s19;
-    u32 fn = *(u32*)(t6 + 20);
+    u32 fn = ((u32*)t6)[5];
     ((Fn_001d8bd0)fn)(a4 + 400, a5, a6, a7);
 }
 } // n001d8bd0
@@ -1581,7 +1591,7 @@ void YS__MISSION__SetComboCounterParam(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t6 = ((YsMissionCombo*)(a4 + 608))->vtbl;
     u32 a6 = s18;
     u32 a7 = s19;
-    u32 fn = *(u32*)(t6 + 20);
+    u32 fn = ((u32*)t6)[5];
     ((Fn_001d9288)fn)(a4 + 608, a5, a6, a7);
 }
 } // n001d9288
