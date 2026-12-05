@@ -215,19 +215,20 @@ void func_00224600(void*, void*, void*) asm("func_00224600");
     } while (0)
 /*TARGET 0020f338*/
 u32 func_0020f338(Mdl* m_, u128* src) asm("func_0020f338");
-u32 func_0020f338(Mdl* m_, u128* src) {
-    register Mdl* m asm("$30") = m_;
+u32 func_0020f338(Mdl* const m, u128* const src) {
     MdlWorkC* w;
     MdlHdr* h;
     u8* pos;
     register u8* nrm asm("$23");
     u8* vtx;
     u8* nout;
-    register Prim* prim asm("$25");
+    Prim* prim;
     u32 flags;
     register u8* nrmOut asm("$14");
-    register u8* vtxOut asm("$12");
+    u8* vtxOut;
     s32 i;
+    s32 tmp;        /* h->pos test, primOff, then prim->type */
+    u32 fl;         /* 0x40-path output pointer, then the header flags */
 
     asm volatile("");
     i = D_00359780;
@@ -244,13 +245,14 @@ u32 func_0020f338(Mdl* m_, u128* src) {
     asm volatile("sq $0,%0" : "=m"(w->cnt));
     h->ret = (h->ret + 63) & 0x0fffffc0;
     {
-        register u8* t asm("$13") = h->pos;
+        tmp = (s32)h->pos;
         u8* t2;
-        if (t == 0) pos = (u8*)m + m->posOff;
-        else pos = t;
+        s32 ofs;
+        if (tmp == 0) { ofs = m->posOff; pos = (u8*)m + ofs; }
+        else pos = (u8*)tmp;
         t2 = h->nrm;
         nrm = t2;
-        if (t2 == 0) nrm = (u8*)m + m->nrmOff;
+        if (t2 == 0) { ofs = m->nrmOff; nrm = (u8*)m + ofs; }
     }
     h->pos = pos;
     h->nrm = nrm;
@@ -494,7 +496,6 @@ u32 func_0020f338(Mdl* m_, u128* src) {
         vtx = w->vtxOut;
         nout = w->nrmOut;
     } else {
-        u8* o1;
         u8* o2;
         register s32 n asm("$16");
         register void* pa asm("$12");
@@ -507,7 +508,7 @@ u32 func_0020f338(Mdl* m_, u128* src) {
         vtx = w->vtxOut;
         nout = w->nrmOut;
         pa = h->mtx32;
-        o1 = vtx;
+        fl = (u32)vtx;
         asm volatile("");
         n = m->nvtx;
         o2 = nout;
@@ -687,19 +688,20 @@ u32 func_0020f338(Mdl* m_, u128* src) {
                 "addiu %[r_s7],%[r_s7],6\n"
                 "addiu %[r_s1],%[r_s1],16\n"
                 ".set at\n.set reorder"
-                : [r_t8] "+r" (pp), [r_s7] "+r" (nrm), [r_s2] "+r" (o1), [r_s1] "+r" (o2)
+                : [r_t8] "+r" (pp), [r_s7] "+r" (nrm), [r_s2] "+r" (fl), [r_s1] "+r" (o2)
                 : [r_t3] "r" (mk), [r_t2] "r" (one)
                 : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "memory");
         }
     }
 common:
     {
-    s32 off = m->primOff;
+    tmp = m->primOff;
     w->gifTag = 0x5000000000008001ULL;
     w->gifRegs = 0xeeeeeULL;
     w->r296 = 6;
     asm volatile("");
-    prim = (Prim*)((u8*)m + off);
+    prim = (Prim*)m;
+    prim = (Prim*)((u8*)prim + tmp);
     }
     if (h->alpha.h != 0) {
         w->alpha0 = h->alpha.b[0];
@@ -759,13 +761,11 @@ common:
                     : [r_s3] "r" (w)
                     : "$17", "$18", "memory");
                 {
-                    register u32 fl asm("$18");
                     register u8* vp asm("$17");
-                    s32 c4k;
                     register u32 q asm("$2");
                     fl = w->hdr.flags;
                     vp = vtx;
-                    c4k = 4096;
+                    vtxOut = (u8*)4096;
                     {
                         register u64 mlo asm("$10");
                         register u64 mqw asm("$11");
@@ -1018,7 +1018,7 @@ common:
                             "addi %[r_t5],%[r_t5],1\n"
                             "1:\n"
                             ".set at\n.set reorder"
-                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (c4k), [r_t5] "+r" (k), [r_v0] "+r" (c)
+                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (vtxOut), [r_t5] "+r" (k), [r_v0] "+r" (c)
                             : [r_s3] "r" (w), [r_s4] "r" (vtx)
                             : "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$14", "$15", "memory");
                     }
@@ -1043,13 +1043,11 @@ common:
                     : [r_s3] "r" (w)
                     : "$17", "$18", "memory");
                 {
-                    register u32 fl asm("$18");
                     register u8* vp asm("$17");
-                    s32 c4k;
                     register u32 q asm("$2");
                     fl = w->hdr.flags;
                     vp = vtx;
-                    c4k = 4096;
+                    vtxOut = (u8*)4096;
                     {
                         register u64 mlo asm("$10");
                         register u64 mqw asm("$11");
@@ -1315,7 +1313,7 @@ common:
                             "addi %[r_t5],%[r_t5],1\n"
                             "1:\n"
                             ".set at\n.set reorder"
-                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (c4k), [r_t5] "+r" (k), [r_v0] "+r" (c)
+                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (vtxOut), [r_t5] "+r" (k), [r_v0] "+r" (c)
                             : [r_s3] "r" (w), [r_s4] "r" (vtx), [r_s5] "r" (nout)
                             : "$3", "$4", "$5", "$6", "$7", "$9", "$14", "$15", "memory");
                     }
@@ -1422,13 +1420,11 @@ common:
                     : [r_s3] "r" (w)
                     : "$17", "$18", "memory");
                 {
-                    register u32 fl asm("$18");
                     register u8* vp asm("$17");
-                    s32 c4k;
                     register u32 q asm("$2");
                     fl = w->hdr.flags;
                     vp = vtx;
-                    c4k = 4096;
+                    vtxOut = (u8*)4096;
                     {
                         register u64 mlo asm("$10");
                         register u64 mqw asm("$11");
@@ -1711,7 +1707,7 @@ common:
                             "addi %[r_t5],%[r_t5],1\n"
                             "1:\n"
                             ".set at\n.set reorder"
-                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (c4k), [r_t5] "+r" (k), [r_v0] "+r" (c)
+                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (vtxOut), [r_t5] "+r" (k), [r_v0] "+r" (c)
                             : [r_s3] "r" (w), [r_s4] "r" (vtx)
                             : "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$14", "$15", "memory");
                     }
@@ -1736,13 +1732,11 @@ common:
                     : [r_s3] "r" (w)
                     : "$17", "$18", "memory");
                 {
-                    register u32 fl asm("$18");
                     register u8* vp asm("$17");
-                    s32 c4k;
                     register u32 q asm("$2");
                     fl = w->hdr.flags;
                     vp = vtx;
-                    c4k = 4096;
+                    vtxOut = (u8*)4096;
                     {
                         register u64 mlo asm("$10");
                         register u64 mqw asm("$11");
@@ -2038,7 +2032,7 @@ common:
                             "addi %[r_t5],%[r_t5],1\n"
                             "1:\n"
                             ".set at\n.set reorder"
-                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (c4k), [r_t5] "+r" (k), [r_v0] "+r" (c)
+                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (vtxOut), [r_t5] "+r" (k), [r_v0] "+r" (c)
                             : [r_s3] "r" (w), [r_s4] "r" (vtx), [r_s5] "r" (nout)
                             : "$3", "$4", "$5", "$6", "$7", "$9", "$14", "$15", "memory");
                     }
@@ -2075,13 +2069,11 @@ common:
                     : [r_s3] "r" (w)
                     : "$17", "$18", "memory");
                 {
-                    register u32 fl asm("$18");
                     register u8* vp asm("$17");
-                    s32 c4k;
                     register u32 q asm("$2");
                     fl = w->hdr.flags;
                     vp = vtx;
-                    c4k = 4096;
+                    vtxOut = (u8*)4096;
                     {
                         register u64 mlo asm("$10");
                         register u64 mqw asm("$11");
@@ -2359,7 +2351,7 @@ common:
                             "addi %[r_t5],%[r_t5],1\n"
                             "1:\n"
                             ".set at\n.set reorder"
-                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (c4k), [r_t5] "+r" (k), [r_v0] "+r" (c)
+                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (vtxOut), [r_t5] "+r" (k), [r_v0] "+r" (c)
                             : [r_s3] "r" (w), [r_s4] "r" (vtx)
                             : "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$14", "$15", "memory");
                     }
@@ -2384,13 +2376,11 @@ common:
                     : [r_s3] "r" (w)
                     : "$17", "$18", "memory");
                 {
-                    register u32 fl asm("$18");
                     register u8* vp asm("$17");
-                    s32 c4k;
                     register u32 q asm("$2");
                     fl = w->hdr.flags;
                     vp = vtx;
-                    c4k = 4096;
+                    vtxOut = (u8*)4096;
                     {
                         register u64 mlo asm("$10");
                         register u64 mqw asm("$11");
@@ -2686,7 +2676,7 @@ common:
                             "addi %[r_t5],%[r_t5],1\n"
                             "1:\n"
                             ".set at\n.set reorder"
-                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (c4k), [r_t5] "+r" (k), [r_v0] "+r" (c)
+                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (vtxOut), [r_t5] "+r" (k), [r_v0] "+r" (c)
                             : [r_s3] "r" (w), [r_s4] "r" (vtx), [r_s5] "r" (nout)
                             : "$3", "$4", "$5", "$6", "$7", "$9", "$14", "$15", "memory");
                     }
@@ -2789,8 +2779,8 @@ common:
             }
             asm volatile("");
             {
-            register s32 type7 asm("$13") = prim->type;
-            if (type7 != 7) {
+            tmp = prim->type;
+            if (tmp != 7) {
                 prim = (Prim*)((u8*)prim + 16);
                 asm volatile(".set noreorder\n.set noat\n"
                     "sq $16,1008(%[r_s3])\n"
@@ -2801,13 +2791,11 @@ common:
                     : [r_s3] "r" (w)
                     : "$17", "$18", "memory");
                 {
-                    register u32 fl asm("$18");
                     register u8* vp asm("$17");
-                    s32 c4k;
                     register u32 q asm("$2");
                     fl = w->hdr.flags;
                     vp = vtx;
-                    c4k = 4096;
+                    vtxOut = (u8*)4096;
                     {
                         register u64 mlo asm("$10");
                         register u64 mqw asm("$11");
@@ -3124,7 +3112,7 @@ common:
                             "addi %[r_t5],%[r_t5],1\n"
                             "1:\n"
                             ".set at\n.set reorder"
-                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (c4k), [r_t5] "+r" (k), [r_v0] "+r" (c)
+                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (vtxOut), [r_t5] "+r" (k), [r_v0] "+r" (c)
                             : [r_s3] "r" (w), [r_s4] "r" (vtx)
                             : "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$14", "$15", "memory");
                     }
@@ -3149,13 +3137,11 @@ common:
                     : [r_s3] "r" (w)
                     : "$17", "$18", "memory");
                 {
-                    register u32 fl asm("$18");
                     register u8* vp asm("$17");
-                    s32 c4k;
                     register u32 q asm("$2");
                     fl = w->hdr.flags;
                     vp = vtx;
-                    c4k = 4096;
+                    vtxOut = (u8*)4096;
                     {
                         register u64 mlo asm("$10");
                         register u64 mqw asm("$11");
@@ -3490,7 +3476,7 @@ common:
                             "addi %[r_t5],%[r_t5],1\n"
                             "1:\n"
                             ".set at\n.set reorder"
-                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (c4k), [r_t5] "+r" (k), [r_v0] "+r" (c)
+                            : [r_t9] "+r" (prim), [r_t8] "+r" (n), [r_s2] "+r" (fl), [r_s1] "+r" (vp), [r_t4] "+r" (vtxOut), [r_t5] "+r" (k), [r_v0] "+r" (c)
                             : [r_s3] "r" (w), [r_s4] "r" (vtx), [r_s5] "r" (nout)
                             : "$3", "$4", "$5", "$6", "$7", "$9", "$14", "$15", "memory");
                     }

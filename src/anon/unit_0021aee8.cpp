@@ -323,10 +323,10 @@ u32 func_0021aee8(MdlHdr* obj, u128* param)
     }
     if (obj->flags & 4) spr->tag150.v = 0;
     else spr->tag150.v = 5;
-    { register u64 k asm("$14") = 8; spr->tag158.v = k; }
-    vend = e;
     {
     u8* ft = D_00359970;
+    spr->tag158.v = 8;
+    vend = e;
     asm volatile(".set noreorder\n.set noat\n"
         "lqc2 $vf27,48(%[r_t7])\n"
         "lqc2 $vf28,64(%[r_t7])\n"

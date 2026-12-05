@@ -905,9 +905,13 @@ static inline void W1632_setParent2(W1632Sprite2* obj, W1632Sprite2* parent) {
     }
 }
 
+union W1632ParentWord {
+    void* p;
+    u32 w;
+};
+
 static inline void W1632_setParent2b(W1632Sprite2* obj, W1632Sprite2* parent) {
-    obj->parent = parent;
-    asm volatile("" ::: "memory");
+    ((W1632ParentWord*)&obj->parent)->p = parent;
     dk__Obj2D__DoubleSuicideOn(obj);
     if (obj->parent != 0) {
         obj->flag = 0;

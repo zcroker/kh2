@@ -87,7 +87,7 @@ struct MGVt {
     void* f1c;
     u32 (*slot_20)(MG*, u32);
 };
-struct MG { MGVt* vt; u8 drawn; u8 pad5[75]; s32 type; u8 pad54[4]; u8 active; u8 pad89[7]; u32 f60; };
+struct MG { MGVt* vt; u8 drawn; u8 pad5[75]; s32 type; u8 pad54[4]; u8 active; u8 pad89[7]; MG* f60; };
 #define MG_CHECK(T, f, o) typedef char check_##T##_##f[(offsetof(T, f) == (o)) ? 1 : -1]
 MG_CHECK(MG, drawn, 0x4);
 MG_CHECK(MG, type, 0x50);
@@ -126,7 +126,7 @@ extern "C" {
 void sprintf(char*, const char*, ...);
 u32 Ti__MGObj__release_work(void*);
 void func_00105110(void*);
-void func_00170950(u32);
+void func_00170950(MG*);
 u32 aabbox_transform_vertices(void*, void*);
 u32 kn__getProjection(u32);
 M4* func_00106ad0(u32);
@@ -203,8 +203,8 @@ void Ti__MiniGame___finalizer(void) {
     if (!ti_mini_game_current) return;
     if (ti_mini_game_current->f60) {
         func_00170950(ti_mini_game_current->f60);
-        ti_mini_game_current->f60 = 0;
-        asm volatile("" ::: "memory");
+        MG** p = &ti_mini_game_current->f60;
+        *p = 0;
     }
     if (ti_mini_game_current) ti_mini_game_current->vt->dtor(ti_mini_game_current);
     ti_mini_game_current = 0;
