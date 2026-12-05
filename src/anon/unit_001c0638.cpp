@@ -504,7 +504,7 @@ u32 get_global_35c63c(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_35c63c
 // 001c0cd8 (from src/yasui/libys/obj.cpp)
 namespace YS {
 u32 OBJ::is_attach() {
-    return (((YsObjU1c0*)this)->attach_parent != 0);
+    return (((YsObjU1c0*)this)->parent_1c0 != 0);
 }
 }
 
@@ -515,7 +515,7 @@ s32 YS__OBJ__attach_parent_is_player(u8* o) asm("YS__OBJ__attach_parent_is_playe
 s32 YS__OBJ__attach_parent_is_player(u8* o) {
     s32 r = 0;
     if (obj_is_attach(o)) {
-        u32 m = ((YsObjU1c0*)o)->attach_parent->flags_588 & 0x80;
+        u32 m = ((YsObjU1c0*)o)->parent_1c0->flags_588 & 0x80;
         r = m != 0;
     }
     return r;
@@ -539,7 +539,7 @@ struct List1c0 {
 };
 static inline u8 busy2(u8* p) {
     u8 r = 0;
-    if ((((YsObjU1c0*)p)->field_c->flags_8 & 2) || (((YsObjU1c0*)p)->flags_160 & 0x40)) r = 1;
+    if ((((YsObjU1c0*)p)->ctl_1c0->flags_8 & 2) || (((YsObjU1c0*)p)->flags_160 & 0x40)) r = 1;
     return r;
 }
 #define p ((u8*)self)
@@ -550,15 +550,15 @@ u8* YS__OBJ__attach(u32 self, u32 own, u32 a, u32 b) asm("_Z15YS__OBJ__attachjjj
 u8* YS__OBJ__attach(u32 self, u32 own, u32 a, u32 b) {
     if (func_001c0cd8(p)) func_001c0e60(p);
     P->attach_arg = a;
-    P->attach_parent = O;
+    P->parent_1c0 = O;
     P->attach_flags = b;
 
     u32 st = busy2(p) ? 5 : 0;
     P->field_57c = 0;
     P->field_578 = st;
-    asm volatile("sqc2 $vf0, 0(%0)" : : "r"(P->field_540) : "memory");
+    asm volatile("sqc2 $vf0, 0(%0)" : : "r"(P->pos) : "memory");
     if (!(b & 2)) {
-        asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(P->field_550) : "memory");
+        asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(P->xyzrot) : "memory");
         P->flags_7f8 |= 8;
     }
     func_0016bd60(p, 3);
@@ -567,7 +567,7 @@ u8* YS__OBJ__attach(u32 self, u32 own, u32 a, u32 b) {
     if (l->tail == 0) { l->tail = n; l->head = n; P->attach_node.next = 0; } else { l->tail->next = n; P->attach_node.next = 0; l->tail = n; }
     if (P->field_80c == 0) P->field_60c = O->field_80c;
     else if (O->field_80c == 0) O->field_60c = P->field_80c;
-    return (u8*)&P->attach_parent;
+    return (u8*)&P->parent_1c0;
 }
 } // n001c0d38
 #undef p
@@ -610,7 +610,7 @@ void YS::OBJ::detach() {
     QV unused;
     if (!func_001c0cd8(o)) return;
     YsObjU1c0* par;
-    YsObjNodeList* l = &O->attach_parent->children;
+    YsObjNodeList* l = &O->parent_1c0->children;
     YsObjNode* node = &O->attach_node;
     YsObjNode* prev;
     if (node == l->head) {
@@ -622,13 +622,13 @@ void YS::OBJ::detach() {
     }
     if (node == l->tail) l->tail = prev;
     node->next = 0;
-    if (O->field_c->field_4 != O->field_578)
+    if (O->ctl_1c0->field_4 != O->field_578)
         func_0016bd60(o, O->field_578);
-    p = *YS__OBJ__get_pos((u8*)O->attach_parent);
+    p = *YS__OBJ__get_pos((u8*)O->parent_1c0);
     O->field_60c = O->field_80c;
-    par = (YsObjU1c0*)(s32)O->attach_parent;
+    par = (YsObjU1c0*)(s32)O->parent_1c0;
     *(s32*)&par->field_60c = *(s32*)&par->field_80c;
-    O->attach_parent = 0;
+    O->parent_1c0 = 0;
     asm volatile("" ::: "memory");
     u8 b = (O->attach_flags >> 1) & 1;
     if (!b) {
@@ -636,7 +636,7 @@ void YS::OBJ::detach() {
         func_0016aeb8(o, func_002f8ad0(-O->field_60, -O->field_68));
     }
     if (YS__OBJ__is_hit_bg(o)) {
-        QV* pos = (QV*)O->pos;
+        QV* pos = (QV*)O->mtx_pos;
         asm volatile("");
         *(QV*)O->field_590 = p;
         QV* dst = (QV*)O->field_5a0;
@@ -645,11 +645,11 @@ void YS::OBJ::detach() {
         QV* tp; asm("la %0,%1" : "=r"(tp) : "m"(t), "r"(src));
         asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(tp), "r"(src), "r"(&p) : "memory");
         *dst = *tp;
-        O->flags_600 |= 1;
+        *(u64*)&O->flags_600 |= 1;
         dk__Octree__collisionToMap((QV*)O->field_590, pos);
         func_0016ace0(o, (QV*)O->field_5c0);
     } else {
-        func_0016ace0(o, (QV*)O->pos);
+        func_0016ace0(o, (QV*)O->mtx_pos);
     }
     if (O->field_57c) {
         s32 t = O->field_584;
@@ -1286,7 +1286,7 @@ void func_001c1cc8(u32, u8* p) {
     if (((YsObjU1c0*)p)->field_aac == 0) {
         rand_state = rand_state * 0x10dcd;
         f32 r = (f32)rand_state * 2.3283064e-10f * 20.0f;
-        u8* o = (u8*)((YsObjU1c0*)p)->field_c;
+        u8* o = (u8*)((YsObjU1c0*)p)->ctl_1c0;
         (*(VF1cc8*)(*(u8**)o + 12))(o, p, r);
         func_0017f540(((YsObjU1c0*)p)->motion, 4, 8.0f, 0.0f);
         return;

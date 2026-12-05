@@ -159,8 +159,8 @@ f32 func_0017ce10(f32) asm("func_0017ce10");
 void YS__OBJ__add_rot(u8* o, f32 d) {
     if (func_0019c400(o)) return;
     YsMoveObj* m = (YsMoveObj*)o;
-    func_0016ae58(o, m->field_550[3] + d);
-    m->field_66c = func_0017ce10(m->field_66c + d);
+    func_0016ae58(o, m->xyzrot[3] + d);
+    m->wish_dir = func_0017ce10(m->wish_dir + d);
 }
 }  // namespace o1
 
@@ -335,14 +335,14 @@ void YS__OBJ__check_collisions_with_all(u8* a, u32 b) {
         if (!obj_is_blocked(o)) continue;
         YsMoveObj* ma = (YsMoveObj*)a;
         YsMoveObj* mo = (YsMoveObj*)o;
-        if (ma->field_570 == o) continue;
-        if (mo->field_570 == a) continue;
+        if (ma->parent == o) continue;
+        if (mo->parent == a) continue;
         if (o == a) continue;
         if (ma->field_8b0 && mo->field_8b0) {
             if (!dk__Aabbox__intersectInBox(ma->aabb, mo->aabb)) continue;
         }
         if (!Ti__MiniGame__check_obj_collision_ok(a, o)) continue;
-        YS__OBJCLSN__check(ma->clsn, mo->clsn, b);
+        YS__OBJCLSN__check(ma->clsn_828, mo->clsn_828, b);
     }
 }
 }  // namespace o5
@@ -674,7 +674,7 @@ typedef void (*Fn_002f07c8)(u32);
 void YS__OBJ___OVR_fall(u32 a0) {
     f32 f12 = 0.0f;
     u32 s0 = a0;
-    a0 = (u32)((YsMoveObj*)s0)->ctl;
+    a0 = (u32)((YsMoveObj*)s0)->ctl_move;
     u32 t7 = (u32)((YsMoveCtl*)a0)->vt;
     u32 t6 = ((u32*)t7)[3];
     ((void(*)(u32,u32,f32))(u32)t6)(a0, s0, f12);
@@ -879,11 +879,11 @@ void ys_obj_fly_to_jump(u8* self) {
     YsMoveObj* o = (YsMoveObj*)self;
     func_0016bd60(self, 1);
     f32 t = o->field_860[1] / 0.408163249f;
-    o->field_dc = 0;
-    o->field_d4 = 0;
+    o->field_dc_u = 0;
+    o->field_d4_u = 0;
     o->field_d0 = t;
     o->field_d8 = o->pos[1] - t * 0.408163249f * t * 0.5f;
-    vcopy(o->field_20, o->field_860);
+    vcopy(o->vel, o->field_860);
 }
 }  // namespace o_46f8
 
@@ -949,7 +949,7 @@ s32 YS__OBJ__check_step(W2042Obj* o, W2042Vec* dir, f32 s, f32 d, f32 e) {
 namespace o_49b8 {
 u32 OBJ_get_ground(u8* self) asm("_ZN2YS3OBJ10get_groundEv");
 u32 OBJ_get_ground(u8* self) {
-    u32 r14 = (u32)((YsMoveObj*)self)->ctl;
+    u32 r14 = (u32)((YsMoveObj*)self)->ctl_move;
     u32 r15 = ((YsMoveCtl*)r14)->flags_8;
     r15 = (u32)(r15 & 0x0020u);
     u32 r2 = (u32)((s32)0u + 18);
@@ -991,7 +991,7 @@ typedef u32  (*Fn_002cf1b8)(u32, u32);
 f32 YS__OBJ__get_shadow_height(u32) asm("YS__OBJ__get_shadow_height");
 
 f32 func_00184a90(u32 a0) {
-    u32 t7 = (u32)((YsMoveObj*)a0)->ctl;
+    u32 t7 = (u32)((YsMoveObj*)a0)->ctl_move;
     u32 t6 = ((YsMoveCtl*)t7)->flags_8;
     u32 t5 = (u32)(t6 & 1u);
     t6 = (u32)(t6 & 0x20u);
@@ -1403,7 +1403,7 @@ Vec4* YS__OBJ__get_path_movement(Vec4* out, u8* p) {
         return out;
     }
     Vec4 t;
-    Ti__Path__get_next_movement(&t, (u32)o->path, YS__OBJ__get_pos(p), (u8*)o->field_550);
+    Ti__Path__get_next_movement(&t, (u32)o->path, YS__OBJ__get_pos(p), (u8*)o->xyzrot);
     if (out != &t) QCOPY(out, &t);
     return out;
 }
@@ -1428,10 +1428,10 @@ void func_00185118(u32 a0) {
     u32 t7 = ((YsMoveObj*)a0)->field_810;
     if (t7 != 0u) {
         f32 f0 = *(f32*)((u32)&D_0034ed0c + (s32)(0));
-        ((YsMoveObj*)a0)->field_610.f = f0;
+        ((YsMoveObj*)a0)->field_610 = f0;
         return;
     }
-    ((YsMoveObj*)a0)->field_610.u = 0u;
+    ((YsMoveObj*)a0)->field_610_u = 0u;
 }
 }  // namespace o27
 
@@ -1538,7 +1538,7 @@ void func_0016ace0(void*, void*) asm("func_0016ace0");
 void YS__OBJ__set_ground_pos(u8* p) {
     u8 buf[16];
     u32 v = YS__OBJ__get_pos(p);  // obj_get_attach_or_alt
-    if (YS__BG__GetGroundPos(v, buf, (((s32)(((YsMoveObj*)p)->field_600 << 29 >> 32)) & 0xf) | 0x10000, 100000.0f, 200.0f))
+    if (YS__BG__GetGroundPos(v, buf, (((s32)((*(s64*)&((YsMoveObj*)p)->flags_600) << 29 >> 32)) & 0xf) | 0x10000, 100000.0f, 200.0f))
         func_0016ace0(p, buf);
 }
 }  // namespace o30
@@ -1578,7 +1578,7 @@ void ys_weapon_obj_ctor(u8* p, u32 a1, u8* owner, u32 a3, u32 a4, u32 a5) {
     YsMoveObj* o = (YsMoveObj*)p;
     o->flags_588 |= 0x40;
     o->flags_108 |= 2;
-    o->field_3b0 = 1;
+    o->field_3b0_u = 1;
     o->owner = owner;
     o->field_9f8 = 0;
     o->field_9fc = a4;
@@ -1616,7 +1616,7 @@ void YS__WEAPON__WEAPON(u8* p, u32 a1, u8* owner, u32 a3, u32 t0, u32 t1) {
     YsMoveObj* o = (YsMoveObj*)p;
     o->flags_588 |= 0x40;
     o->flags_108 |= 2;
-    o->field_3b0 = 1;
+    o->field_3b0_u = 1;
     o->owner = owner;
     o->field_9f8 = 0;
     o->field_9fc = t0;
