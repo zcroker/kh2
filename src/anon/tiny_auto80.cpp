@@ -398,7 +398,7 @@ void func_0019ec88(u32, u32, u32, u32);
 u32 YS__BLUR__stop(u32, u32, u32, u32);
 u32 YS__JUMPER__get_jump_area(u32, u32, u32, u32);
 u32 YS__OBJ_ATTACK__clear(u32, u32, u32, u32);  // array8_free_slots
-u32 func_001a0e78(u32, u32, u32, u32);
+u32 YS__SHEET__alloc(u32, u32, u32, u32);
 u32 YS__SHEET__set(u32, u32, u32, u32);
 u32 YS__SHEET__load(u32, u32, u32, u32);
 u32 func_001a15d0(u32, u32, u32, u32);
@@ -447,7 +447,7 @@ u32 YS__WINDOW__dtor_base(u32, u32, u32, u32);
 u32 YS__WINDOW_BASE__page_end(u32, u32, u32, u32);
 u32 YS__WINDOW_BASE___draw(u32, u32, u32, u32);
 u32 YS__WINDOW_TUTORIAL__ctor_base(u32, u32, u32, u32);
-u32 YS__WINDOW_TUTORIAL__ctor(u32, u32, u32, u32);
+u32 YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u32, u32, u32, u32);
 u32 YS__RECOV__Exec(u32, u32, u32, u32);
 u32 idx_read_file(u32, u32, u32, u32);
 u32 idx_read_sectors(u32, u32, u32, u32);
@@ -475,7 +475,7 @@ void func_001b9c58(u32, u32, u32, u32);
 u32 YS__OBJ__LeaveAll(u32, u32, u32, u32);
 u32 YS__OBJ__is_valid(u32, u32, u32, u32);  // list_contains_ptr
 u32 func_001ba158(u32, u32, u32, u32);
-u32 YS__ITEM_EFFECT__use(u32, u32, u32, u32);
+u32 YS__ITEM_EFFECT__end(u32, u32, u32, u32);
 u32 func_001ba740(u32, u32, u32, u32);
 u32 func_001badd8(u32, u32, u32, u32);
 u32 func_001bb468(u32, u32, u32, u32);
@@ -813,7 +813,7 @@ u32 func_002d0f38(u32, u32, u32, u32);
 u32 Ti__MGOarashi__MGOarashi(u32, u32, u32, u32);
 u32 Ti__MGOarashi__task_pre_exec(u32, u32, u32, u32);
 u32 func_002d2948(u32, u32, u32, u32);
-u32 Ti__MGOarashiGimObj__dtor(u32, u32, u32, u32);
+u32 Ti__MGOarashiGimObj__dtor_2(u32, u32, u32, u32);
 u32 Ti__MGHachimitsuYukidama__dtor_2(u32, u32, u32, u32);
 u32 Ti__MGHachimitsuPod__set_run_effect(u32, u32, u32, u32);
 u32 Ti__MGJump__MGJump(u32, u32, u32, u32);
@@ -849,7 +849,7 @@ u32 dma_wait_channel_stop(u32, u32, u32, u32);
 u32 sceDmaGetChan(u32, u32, u32, u32);
 u32 sceDmaSend(u32, u32, u32, u32);
 u32 sceVu0CopyVector(u32, u32, u32, u32);  // memcpy16
-u32 sif_wait(u32, u32, u32, u32);
+u32 sceCdSync(u32, u32, u32, u32);
 u32 sceCdDiskReady(u32, u32, u32, u32);
 u32 sceCdBreak(u32, u32, u32, u32);
 u32 sceMcOpen(u32, u32, u32, u32);
@@ -1107,7 +1107,7 @@ u32 func_001740b8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001740b8: definition mo
 
 // 00177a28: moved to src/yasui/libys/party.cpp
 
-void func_0018c438(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0018c438: definition moved into src/yasui/libys/npc.cpp
+void npc_rtn_action_reset(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0018c438: definition moved into src/yasui/libys/npc.cpp
 
 void YS__COLLISION_FLAG__clear(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0019f480: definition moved into src/anon/unit_0019ee80.cpp
 

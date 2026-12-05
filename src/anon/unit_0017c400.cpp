@@ -705,8 +705,8 @@ void ssl_bgm_stop(void) asm("_Z12ssl_bgm_stopjjjj");
 u8* oarashi_config(void*) asm("_ZN2Ti9MGOarashi6configEv");
 f32 acos_2f8aa0(f32) asm("_ZN3Axa15InnerProductXYZERKNS_8FVECTOR4ES2_");
 void lay_file_build_data(void*, void*) asm("strcpy");
-void select_begin_leave(void*) asm("_ZN2Tz6Select10BeginLeaveEz");
-void select_set_flag(void*, s32) asm("_ZN2Tz6Select7SetFlagEz");
+void select_begin_leave(void*) asm("dk__Obj2D__DoubleSuicideOn");
+void select_set_flag(void*, s32) asm("dk_sprite_set_parent");
 
 // 0017d160: angle between two vectors (VU0 dot product, clamped acos)
 f32 YS__MATH__VectorAngle(void* a, void* b)

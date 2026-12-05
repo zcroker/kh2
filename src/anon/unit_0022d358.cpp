@@ -402,7 +402,7 @@ void *W1688_area_alloc(u32) asm("_ZN4AREA5AllocEj");
 void W1688_obj2d_ctor(void *self, void *win) asm("_ZN2YS12WINDOW_OBJ2DC1EPNS_6WINDOWE");
 void func_00102448(u32, s32) asm("_ZN2Tz9TaskYieldEz");
 void YS__WINDOW_BALLOON__ctor_dup(void *, s32, s32) asm("YS__WINDOW_BALLOON__ctor_dup");
-void YS__WINDOW_TUTORIAL__ctor(void *, s32) asm("YS__WINDOW_TUTORIAL__ctor");
+void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(void *, s32) asm("YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL");
 void sa__EVENT__waitMessageOn(void) asm("sa__EVENT__waitMessageOn");
 void sa__EVENT__waitMessageOff(void) asm("sa__EVENT__waitMessageOff");
 s32 sa__EVENT__isJumpMode(s32) asm("sa__EVENT__isJumpMode");
@@ -449,7 +449,7 @@ void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task)
           {
             s16 id = req->id;
             void* w = W1688_area_alloc(0x1230);
-            YS__WINDOW_TUTORIAL__ctor(w, id);
+            YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(w, id);
             W1688_obj2d_ctor(W1688_area_alloc(0x1c), w);
             D_01dad9c0[i].obj = (void **) w;
             break;
@@ -458,7 +458,7 @@ void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task)
           {
             s16 id = req->id;
             void* w = W1688_area_alloc(0x1230);
-            YS__WINDOW_TUTORIAL__ctor(w, id);
+            YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(w, id);
             W1688_obj2d_ctor(W1688_area_alloc(0x1c), w);
             D_01dad9c0[i].obj = (void **) w;
             break;

@@ -469,7 +469,7 @@ void worldmap__Player__landingWorld(void* a, u32* b) {
 // 002c5d38 (from src/anon/auto80_199_queue.cpp)
 namespace n002c5d38 {
 u32 func_001b8958(u32) asm("func_001b8958");
-void worldmap__Event__Event(u32) asm("worldmap__Event__Event");
+void worldmap__Event__create(u32) asm("worldmap__Event__create");
 u32 func_002c5d38(u32 a0, u32 a1) asm("func_002c5d38");
 u32 func_002c5d38(u32 a0, u32 a1) {
     (void)a0;
@@ -478,7 +478,7 @@ u32 func_002c5d38(u32 a0, u32 a1) {
     if (a1 == 930) {
         if (func_001b8958(1) != 0) {
             if (func_001b8958(2) == 0) {
-                worldmap__Event__Event(1837);
+                worldmap__Event__create(1837);
                 return 1;
             }
         }
@@ -496,7 +496,7 @@ u32 func_002c5d38(u32 a0, u32 a1) {
         goto fail;
     }
 
-    worldmap__Event__Event(1836);
+    worldmap__Event__create(1836);
     return 1;
 
 fail:

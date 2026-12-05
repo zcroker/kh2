@@ -40,8 +40,8 @@ namespace n001d2850 {
 extern u8 D_00352668 asm("D_00352668");
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 D_00352678 asm("D_00352678");
-u32 YS__PRIZE_HE__PRIZE_HE(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__PRIZE_HE__PRIZE_HEjjjj");
-u32 YS__PRIZE_HE__PRIZE_HE(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_TR__PRIZE_TR(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__PRIZE_TR__PRIZE_TRjjjj");
+u32 YS__PRIZE_TR__PRIZE_TR(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (100));
     r7 = (u32)((s32)0u + (96));

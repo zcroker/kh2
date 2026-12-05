@@ -635,7 +635,7 @@ void YS__STATUS__SetLockOnRatio(f32) asm("YS__STATUS__SetLockOnRatio");
 void YS__STATUS__SetLockOutRange(f32) asm("YS__STATUS__SetLockOutRange");
 void worldmap__Course__applyStateAll(void) asm("worldmap__Course__applyStateAll");
 void dk__WM_TOTAL_INFO__start(void) asm("dk__WM_TOTAL_INFO__start");
-void worldmap__Event__Event(int) asm("worldmap__Event__Event");
+void worldmap__Event__create(int) asm("worldmap__Event__create");
 void worldmap__Manager__initialize(void) asm("worldmap__Manager__initialize");
 void worldmap__Manager__initialize(void) {
   D_00361898 = 1;
@@ -648,7 +648,7 @@ void worldmap__Manager__initialize(void) {
   YS__STATUS__SetLockOutRange(D_00352130->f * k + 500.0f);
   worldmap__Course__applyStateAll();
   dk__WM_TOTAL_INFO__start();
-  worldmap__Event__Event(0);
+  worldmap__Event__create(0);
 }
 }  // namespace n002bea88
 

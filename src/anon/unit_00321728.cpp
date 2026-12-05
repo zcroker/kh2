@@ -1718,8 +1718,8 @@ static inline __attribute__((always_inline)) void L408(u8* q)
     s32 i = 31; do { ((Elem408_321*)q)->field_c = 0; ((VObj321*)q)->vt = (u32)D_00347e60; func_00239700(q + 24); i--; q += 408; } while (i != -1);
 }
 /*TARGET 00323540*/
-void dk__INFORMATION__init(u8* p) asm("dk__INFORMATION__init");
-void dk__INFORMATION__init(u8* p) {
+void obj_11320_ctor(u8* p) asm("obj_11320_ctor");
+void obj_11320_ctor(u8* p) {
     u32 vb = (u32)D_00347e60; u32 va = (u32)D_00347f98;
     H408(p, vb); H408(p + 408, vb); H408(p + 816, vb); H408(p + 1224, vb);
     H436(p + 1632, va, vb); H436(p + 2068, va, vb); H436(p + 2504, va, vb);

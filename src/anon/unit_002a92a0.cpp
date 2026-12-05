@@ -174,7 +174,7 @@ s32 Tz__JmWorldSel__GetId2WorldName(s32, s32) asm("Tz__JmWorldSel__GetId2WorldNa
 s32 func_002954e0(s32) asm("_ZN2Tz10JmWorldSel11isWorldOpenEi");
 s32 func_00192048(s32) asm("_Z16u_tail4_00192048jjjj");
 s32 Tz__MenuUtil__MakeQuestionStr(s32, void *, s32) asm("Tz__MenuUtil__MakeQuestionStr");
-s32 Tz__JmNewInfo__CheckQuest(s32) asm("Tz__JmNewInfo__CheckQuest");
+s32 jmquest_is_quest_active(s32) asm("jmquest_is_quest_active");
 W1610Rec *obj_type8_entry(s32) asm("obj_type8_entry");
 s32 Tz__JmQuest__GetQuestStat(W1610Rec *) asm("Tz__JmQuest__GetQuestStat");
 s32 Tz__JmNewInfo__isQuestNew(s32) asm("Tz__JmNewInfo__isQuestNew");
@@ -226,7 +226,7 @@ void Tz__JmQuest__UpdateList(void)
     {
       func_00138c10(s, 104);
       h = D_0035f608->e[idx + i].c;
-      if (Tz__JmNewInfo__CheckQuest(h))
+      if (jmquest_is_quest_active(h))
       {
         s->h = func_00192048(h);
       }

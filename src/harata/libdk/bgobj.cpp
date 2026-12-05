@@ -148,7 +148,7 @@ extern void* D_0034c738 asm("D_0034c738");
 extern ObjList D_004f3b38 asm("D_004f3b38");
 void dk__Motion__Motion(void*, Obj*) asm("dk__Motion__Motion");
 void obj_init_large(void*) asm("obj_init_large");
-Model* entry_get_78(void*, u32) asm("entry_get_78");
+Model* dk__MapFile__getBgObjModelAddress(void*, u32) asm("dk__MapFile__getBgObjModelAddress");
 u32 get_entry12_field124(void*, u32) asm("get_entry12_field124");
 void* entry_get_80(void*, u32) asm("entry_get_80");
 void kn__ModelObj__setChunkList(void*, u32) asm("kn__ModelObj__setChunkList");
@@ -191,7 +191,7 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     o->field_1ac = a10;
     o->field_1b0 = 0;
     obj_init_large(&o->gfx);
-    o->model = entry_get_78(D_0034c73c, kind);
+    o->model = dk__MapFile__getBgObjModelAddress(D_0034c73c, kind);
     o->gfx = ((void* (*)(Model*, void*))o->model->vt->f[9])(o->model, D_0034c738);
     kn__ModelObj__setChunkList(o->gfx, get_entry12_field124(D_0034c73c, kind));
     o->field_1ec = get_entry12_field124(D_0034c73c, kind);
@@ -279,7 +279,7 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     o->field_1ac = a10;
     o->field_1b0 = 0;
     obj_init_large(&o->gfx);
-    o->model = entry_get_78(D_0034c73c, kind);
+    o->model = dk__MapFile__getBgObjModelAddress(D_0034c73c, kind);
     o->gfx = ((void* (*)(Model*, void*))o->model->vt->f[9])(o->model, D_0034c738);
     kn__ModelObj__setChunkList(o->gfx, get_entry12_field124(D_0034c73c, kind));
     o->field_1ec = get_entry12_field124(D_0034c73c, kind);

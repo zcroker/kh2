@@ -107,13 +107,13 @@ namespace n002d47a8 {
 extern u8 D_003621a0 asm("D_003621a0");
 void to_2e7458(void*) asm("to_2e7458");
 // to_2e7458
-u8 Ti__MGOarashiGimObj__dtor(void*) asm("Ti__MGOarashiGimObj__dtor");
+u8 Ti__MGOarashiGimObj__dtor_2(void*) asm("Ti__MGOarashiGimObj__dtor_2");
 /*TARGET 002d47a8*/
 u8 Ti__MGOarashiPiglet__dtor_2(void** self) asm("Ti__MGOarashiPiglet__dtor_2");
 u8 Ti__MGOarashiPiglet__dtor_2(void** self) {
     *self = &D_003621a0;
     to_2e7458(((MGOPiglet*)self)->voice);  // to_2e7458
-    return Ti__MGOarashiGimObj__dtor(self);
+    return Ti__MGOarashiGimObj__dtor_2(self);
 }
 }  // namespace n002d47a8
 
@@ -121,7 +121,7 @@ u8 Ti__MGOarashiPiglet__dtor_2(void** self) {
 namespace n002d47e8 {
 u8 to_2e7458(void*) asm("to_2e7458");
 // to_2e7458
-u8 Ti__MGOarashiGimObj__dtor(void*) asm("Ti__MGOarashiGimObj__dtor");
+u8 Ti__MGOarashiGimObj__dtor_2(void*) asm("Ti__MGOarashiGimObj__dtor_2");
 extern u8 D_003621a0 asm("D_003621a0");
 /*TARGET 002d47e8*/
 // 0x002c22b8: definition moved into src/anon/unit_002c2228.cpp
@@ -132,7 +132,7 @@ u8 Ti__MGOarashiPiglet__dtor(u8* p) asm("Ti__MGOarashiPiglet__dtor");
 u8 Ti__MGOarashiPiglet__dtor(u8* p) {
     *(void**)p = &D_003621a0;
     to_2e7458(((MGOPiglet*)p)->voice);  // to_2e7458
-    return Ti__MGOarashiGimObj__dtor(p);
+    return Ti__MGOarashiGimObj__dtor_2(p);
 }
 }  // namespace n002d47e8
 
@@ -142,7 +142,7 @@ void func_00105110(void*) asm("func_00105110");
 extern void* D_003621a0[] asm("D_003621a0");
 void to_2e7458(void*) asm("to_2e7458");
 // to_2e7458
-void Ti__MGOarashiGimObj__dtor(void*) asm("Ti__MGOarashiGimObj__dtor");
+void Ti__MGOarashiGimObj__dtor_2(void*) asm("Ti__MGOarashiGimObj__dtor_2");
 /*TARGET 002d4828*/
 // 0x002bbe80: definition moved into src/anon/unit_002bb8b0.cpp
 
@@ -152,7 +152,7 @@ void Ti__MGOarashiPiglet__dtor_delete(void** p) asm("Ti__MGOarashiPiglet__dtor_d
 void Ti__MGOarashiPiglet__dtor_delete(void** p) {
     *p = D_003621a0;
     to_2e7458(((MGOPiglet*)p)->voice);  // to_2e7458
-    Ti__MGOarashiGimObj__dtor(p);
+    Ti__MGOarashiGimObj__dtor_2(p);
     func_00105110(p);
 }
 }  // namespace n002d4828
@@ -1233,8 +1233,8 @@ u8 Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
 u8 to_2e7458(void*) asm("to_2e7458");
 extern u8 D_00362428[] asm("D_00362428");
 /*TARGET 002d5dd0*/
-u32 Ti__MGOarashiPo__MGOarashiPo(u8* p) asm("Ti__MGOarashiPo__MGOarashiPo");
-u32 Ti__MGOarashiPo__MGOarashiPo(u8* p) {
+u32 Ti__MGOarashiPo__dtor(u8* p) asm("Ti__MGOarashiPo__dtor");
+u32 Ti__MGOarashiPo__dtor(u8* p) {
     *(void**)p = D_00362428;
     to_2e7458(((MGOPo*)p)->voice);  // to_2e7458
     return Ti__MGObj__dtor_2(p);

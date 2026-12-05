@@ -574,9 +574,9 @@ u32 Ti__MGOarashi__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d17f0: defin
 
 u32 Ti__MGOarashi__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d1818: definition moved into src/anon/unit_002cf260.cpp
 
-u32 Ti__MGOarashiGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d2a08: definition moved into src/anon/unit_002d2498.cpp
+u32 Ti__MGOarashiGimObj__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d2a08: definition moved into src/anon/unit_002d2498.cpp
 
-u32 Ti__MGOarashi__PadToMovement(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d2a30: definition moved into src/anon/unit_002d2498.cpp
+u32 Ti__MGOarashiGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d2a30: definition moved into src/anon/unit_002d2498.cpp
 
 u32 Ti__MGOarashiBalloon__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002d6aa0: definition moved into src/anon/unit_002d62d0.cpp
 

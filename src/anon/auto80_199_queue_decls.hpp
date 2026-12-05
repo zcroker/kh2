@@ -61,7 +61,7 @@ void AREA__Exit();
 
 void YS__CONTINUE__Load();
 
-void func_00104da0(void*);
+void area_start_thread(void*);
 
 void func_001050b8();
 
@@ -628,11 +628,11 @@ u32 gauge_player_calc_drive_bar_fill(u32, u32, u32);
 
 u32 gauge_player_sheet_mode_is_zero(u32);
 
-u32 func_00156030(u32);
+u32 gauge_player_sheet_mode_is_4(u32);
 
-u32 func_001396b0(...);
+u32 dk__Obj2D__DoubleSuicideOn(...);
 
-u32 func_0031a260(...);
+u32 dk_sprite_set_parent(...);
 
 u32 gauge_player_hide_overlay_sprite(...);
 
@@ -1130,9 +1130,9 @@ u32 YS__NPC__check_friendship(u32 a0, u32 a1);
 
 void npc_start_give_way(u32 a0, u32 a1);
 
-void func_0018c438(u32 a0);
+void npc_rtn_action_reset(u32 a0);
 
-u32 npc_rtn_param_type_to_motion_id(u32 a0);
+u32 YS__NPC__RTN_ACTION__param_type_to_motion_id(u32 a0);
 
 u32 npc_rtn_action_motion_reached(u32 a0, u32 a1);
 
@@ -1287,7 +1287,7 @@ extern u8 D_0032e020;
 
 u32 YS__SHEET__AllocParty(u32 a0);
 
-void* func_001a0e78();
+void* YS__SHEET__alloc();
 
 void YS__SHEET__load(u32 a0, u32 a1);
 
@@ -1864,7 +1864,7 @@ extern u8 D_0032f056[];
 void YS__STOP__update_flags(u32 a0);
 
 
-u32 dk_timer_new(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
+u32 dk__INFORMATION__openHiTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
 union U32U8_001d7c38 {
     u32 u;
@@ -2141,7 +2141,7 @@ void sceVu0ApplyMatrix(u32 a0, u32 a1, u32 a2);
 
 void sceVu0CopyVector(u32 a0, u32 a1);
 
-f32 vu_const_5f();
+f32 vu0_rand01_a();
 
 u32 func_002061f8(u32 a0, u32 a1);
 
@@ -2153,9 +2153,9 @@ extern u8 D_01da0000;
 
 void pppFree(u32 a0, u32 a1);
 
-f32 vu_const_5f_c(u32 a0);
+f32 vu0_rand01_c(u32 a0);
 
-f32 vu_const_5f_b(u32 a0);
+f32 vu0_rand01_b(u32 a0);
 
 void megabirth_user_ctrl2_draw_models(u32 a0, u32 a1, u32 a2, u32 a3);
 
@@ -4210,7 +4210,7 @@ void Tz__JmNewInfo__CheckAlbum(void);
 
 void Tz__JmNewInfo__CheckBattle(void);
 
-void jmnewinfo_check_quest(void);
+void Tz__JmNewInfo__CheckQuest(void);
 
 void Tz__JmNewInfo__CheckMiniGame(void);
 
@@ -4454,7 +4454,7 @@ extern u32 D_00361c10;
 
 u32 func_001b8958(u32);
 
-void worldmap__Event__Event(u32);
+void worldmap__Event__create(u32);
 
 void worldmap__Player__ctor(f32, u32, u32, u32, u32);
 

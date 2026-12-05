@@ -172,7 +172,7 @@ void cmstat_toggle_selector() asm("cmstat_toggle_selector");
 void func_002674f8(s32) asm("func_002674f8");
 void Tz__CMenuHelp__FadeOut() asm("Tz__CMenuHelp__FadeOut");
 void Tz__SelHist__FadeOut(s32) asm("Tz__SelHist__FadeOut");
-void Tz__CmAbility__FadeOutAll() asm("Tz__CmAbility__FadeOutAll");
+void cmstat_fade_out_list_all() asm("cmstat_fade_out_list_all");
 void func_00256e80() asm("func_00256e80");
 extern u8 D_00267590[] asm("D_00267590");
 extern u32 D_0035f01c asm("D_0035f01c");
@@ -242,7 +242,7 @@ void Tz__CmStat__CtrlHelp(void) {
                 func_002674f8(st == -10);
                 Tz__CMenuHelp__FadeOut();
                 Tz__SelHist__FadeOut(1);
-                Tz__CmAbility__FadeOutAll();
+                cmstat_fade_out_list_all();
                 func_00287c00(func_00287bc0());
                 func_00287cc0(2);
                 break;
@@ -251,7 +251,7 @@ void Tz__CmStat__CtrlHelp(void) {
             case -2:
                 Tz__CMenuHelp__FadeOut();
                 Tz__SelHist__FadeOut(1);
-                Tz__CmAbility__FadeOutAll();
+                cmstat_fade_out_list_all();
                 func_00256e80();
                 func_00287c00(23);
                 func_00287c90(1);

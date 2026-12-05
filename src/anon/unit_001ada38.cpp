@@ -536,23 +536,23 @@ void cd_search_file_retry(u32 a0, u32 a1) {
 
 // ---- 001ae620 from src/anon/batch_w21.cpp
 namespace n001ae620 {
-s32 sif_wait(s32) asm("sif_wait");
+s32 sceCdSync(s32) asm("sceCdSync");
 void to_306698_arg10(void) asm("to_306698_arg10");
 void cd_sync_wait(void) asm("cd_sync_wait");
 void cd_sync_wait(void) {
-    while (sif_wait(1)) to_306698_arg10();
+    while (sceCdSync(1)) to_306698_arg10();
 }
 }  // namespace n001ae620
 
 // ---- 001ae650 from src/anon/batch_w7.cpp
 namespace n001ae650 {
 void sceCdBreak(void) asm("sceCdBreak");
-void sif_wait(u32) asm("sif_wait");
+void sceCdSync(u32) asm("sceCdSync");
 void sceCdDiskReady(u32) asm("sceCdDiskReady");
 void cd_break_and_sync(void) asm("cd_break_and_sync");
 void cd_break_and_sync(void) {
     sceCdBreak();
-    sif_wait(0);
+    sceCdSync(0);
     sceCdDiskReady(0);
 }
 }  // namespace n001ae650

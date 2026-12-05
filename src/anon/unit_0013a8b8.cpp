@@ -965,8 +965,8 @@ struct W1639Cmd {
 extern s32 D_00348430[] asm("D_00348430");
 s32 is_zero_arg(W1639Cmd*, s32) asm("is_zero_arg");
 W1639Sprite* dk__COMMAND_DRAW__open(f32, W1639Cmd*, s32, s32, s32, u8, s32, s32, s32, s32, s32) asm("dk__COMMAND_DRAW__open");
-void func_001396b0(W1639Sprite*) asm("func_001396b0");
-void func_0031a260(W1639Sprite*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(W1639Sprite*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(W1639Sprite*, s32) asm("dk_sprite_set_parent");
 void func_00139570(W1639Sprite*) asm("func_00139570");
 void func_00139580(W1639Sprite*) asm("func_00139580");
 void dk__COMMAND_DRAW__openHidden(W1639Cmd*, s32) asm("dk__COMMAND_DRAW__openHidden");
@@ -974,11 +974,11 @@ s32 func_001bdcd0(s32) asm("func_001bdcd0");
 static inline __attribute__((always_inline)) void W1639_SetShow(W1639Sprite* p, s32 v)
 {
     p->on18c = v;
-    func_001396b0(p);
+    dk__Obj2D__DoubleSuicideOn(p);
     if (p->on18c) {
         p->on190 = 0;
-        func_001396b0(p);
-        if (p->on190) func_0031a260(p, 0);
+        dk__Obj2D__DoubleSuicideOn(p);
+        if (p->on190) dk_sprite_set_parent(p, 0);
     }
 }
 void dk__COMMAND_DRAW__drawCurrentIcon(W1639Cmd* self, s32* sel, s32 a2, s32 idx, u8 t0, s32 t1, u8* info, s32 show) asm("dk__COMMAND_DRAW__drawCurrentIcon");
@@ -1972,7 +1972,7 @@ extern void* D_003485f0 asm("D_003485f0");
 extern void* D_003485f4 asm("D_003485f4");
 extern void* D_003485f8 asm("D_003485f8");
 void func_002361a0(void*) asm("func_002361a0");
-void dk__INFORMATION__openHiTimer(void*) asm("dk__INFORMATION__openHiTimer");
+void obj_3d00_ctor(void*) asm("obj_3d00_ctor");
 void dk__GAUGE_FRIEND__ctor(void*) asm("dk__GAUGE_FRIEND__ctor");
 void dk__GAUGE_ENEMY__ctor(void*) asm("dk__GAUGE_ENEMY__ctor");
 s32 func_0013a7d0(s32) asm("func_0013a7d0");
@@ -1995,7 +1995,7 @@ void ttarget0_0013d820(void) {
     D_003485e8 = o;
     h = D_00347f80->heap;
     p = h->vt->alloc(h, 15616, 0);
-    dk__INFORMATION__openHiTimer(p);
+    obj_3d00_ctor(p);
     D_003485ec = p;
     h = D_00347f80->heap;
     p = h->vt->alloc(h, 5552, 0);

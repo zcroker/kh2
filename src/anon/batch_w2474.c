@@ -22,7 +22,7 @@ void sceVu0AddVector(V20bef8*, V20bef8*, V20bef8*);
 void sceVu0SubVector(V20bef8*, V20bef8*, V20bef8*);
 void sceVu0Normalize(V20bef8*, V20bef8*);
 f32 sceVu0InnerProduct(V20bef8*, V20bef8*);
-f32 vu_const_5f_b(void);
+f32 vu0_rand01_b(void);
 void sceVu0RotMatrix(M20bef8*, M20bef8*, V20bef8*);
 void sceVu0ApplyMatrix(V20bef8*, M20bef8*, V20bef8*);
 void sceVu0ScaleVector(V20bef8*, V20bef8*, f32);
@@ -124,7 +124,7 @@ void megabirth_model_filter_calc(void* unused, Src20bef8* s, Dst20bef8* d, void*
     {
         f32 far = s->f216 + s->f220;
         if (far < dist) {
-            for (i = 0; i < 3; i++) (&t.x)[i] = vu_const_5f_b() * 1.2566371f - 0.62831855f;
+            for (i = 0; i < 3; i++) (&t.x)[i] = vu0_rand01_b() * 1.2566371f - 0.62831855f;
             sceVu0RotMatrix(&m, &D_01d9ea40, &t);
             sceVu0ApplyMatrix(&t, &m, &n);
             sceVu0ScaleVector(&t, &t, -far);

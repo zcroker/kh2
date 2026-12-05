@@ -505,10 +505,10 @@ union UD16 { u32 u; f32 f; };
 struct B16 { f32 a, y, c; UD16 d; f32 pos[4]; };
 struct Fx16 { f32 t; u32 id; u8 pad[8]; u32 target; };
 extern f32 D_00349e10;
-void func_001ba340_x1290(Fx16*) asm("func_001ba340");
+void func_001ba340_x1290(Fx16*) asm("YS__ITEM_EFFECT__use");
 u8* YS__ITEM_TABLE__Get(u32);  // table24_find_by_id
 void func_001ba528(Fx16*, u16, u32);
-void YS__ITEM_EFFECT__use(Fx16*);
+void YS__ITEM_EFFECT__end(Fx16*);
 u8* func_00176b20(s32);
 s32 YS__OBJ__is_exist(u8*);
 u32 func_0016a070(u8*);
@@ -578,8 +578,8 @@ void dk__Sprite__create(Sub4*, s32, u32, u8*, s32, s32);
 void YI__IMAGE__SetTexBP(u8*, s32);  // obj_set4_then_call
 void YI__IMAGE__SetClutBP(u8*, s32);  // obj_set32_then_call
 void YI__IMAGE__InitLoadImage(u8*);  // obj_dispatch_bitfield64
-void func_001396b0(Sub4*);
-void func_0031a260(Sub4*, s32);
+void dk__Obj2D__DoubleSuicideOn(Sub4*);
+void dk_sprite_set_parent(Sub4*, s32);
 void func_002ba2e8(s32, s32);
 void func_001395a8(u8*);
 void func_00138840__43679(u8*) asm("dk__Sprite__update");
@@ -1546,7 +1546,7 @@ s32 func_002891e8(u32);
 void func_002890e0(u32, s32, s32, s32, s32);
 void Tz__Select__SetSeqNum(u32, s32, s32, s32, s32, s32, s32);
 void Tz__LightCur__setParent(u8*, u32);  // record_set_value_refresh
-void func_001396b0_116312(u8*) asm("func_001396b0");
+void func_001396b0_116312(u8*) asm("dk__Obj2D__DoubleSuicideOn");
 void dk__WM_LANDING__drawList(Obj98* o);  // 0x002c40d8: definition moved into src/anon/unit_002c3c90.cpp
 
 // ---- 00226478
@@ -2527,11 +2527,11 @@ void func_00107360(void*, f32);
 // 00107a90: moved to src/naka/libkn/camera.cpp
 
 // ---- 00157c88
-void func_001396b0(Sub4*);
-void func_0031a260(Sub4*, s32);
+void dk__Obj2D__DoubleSuicideOn(Sub4*);
+void dk_sprite_set_parent(Sub4*, s32);
 void func_00156408(u8*);
 s32 gauge_player_sheet_mode_is_zero(u8*);
-s32 func_00156030(u8*);
+s32 gauge_player_sheet_mode_is_4(u8*);
 s32 state_code_is_2(u8*);  // state_code_is_2
 s32 state_code_is_3(u8*);  // state_code_is_3
 void func_00155d80(u8*);
@@ -3628,7 +3628,7 @@ void YS__PRIZE_CA__PRIZE_CA(void*, u8*);
 void func_001ca678(void*, u8*);
 void YS__PRIZE_TT__PRIZE_TT(void*, u8*);
 void YS__PRIZE_PO__PRIZE_PO(void*, u8*);
-void YS__PRIZE_HE__PRIZE_HE(void*, u8*);
+void YS__PRIZE_TR__PRIZE_TR(void*, u8*);
 void YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(void*, u8*);
 void func_001da1d8(void*, u8*);
 // 001c25e8: moved to src/anon/unit_001c0638.cpp
@@ -6295,7 +6295,7 @@ struct E2a9c40 { u16 a; u16 id; u8 pad[12]; };
 struct T2a9c40 { u8 pad[8]; s32 n; u8 pad2[4]; E2a9c40 e[1]; };
 T2a9c40* func_00294000_2a9c40(s32) asm("func_00294000");
 s32 Tz__JmQuest__GetQuestStat(E2a9c40*);
-s32 Tz__JmNewInfo__CheckQuest(u32 id);  // 0x002a9c40: definition moved into src/anon/unit_002a99c8.cpp
+s32 jmquest_is_quest_active(u32 id);  // 0x002a9c40: definition moved into src/anon/unit_002a99c8.cpp
 
 // --------------------
 struct E2ae280 { u8 b[12]; };
@@ -6625,7 +6625,7 @@ T2aabe8* func_00294000_2aabe8(s32) asm("func_00294000");
 u8* func_002a9d68_2aabe8() asm("func_002a9d68");
 s32 func_002a99c8_2aabe8(E2aabe8*) asm("Tz__JmQuest__GetQuestStat");
 extern u8* D_0035f610_2aabe8 asm("D_0035f610");
-void jmnewinfo_check_quest();  // 0x002aabe8: definition moved into src/anon/unit_002a99c8.cpp
+void Tz__JmNewInfo__CheckQuest();  // 0x002aabe8: definition moved into src/anon/unit_002a99c8.cpp
 
 // --------------------
 struct AVt31ca70 { void* alloc; void (*free)(void* self, void* p); };

@@ -42,8 +42,8 @@ void* func_0023f1b0(Lay*) asm("func_0023f1b0");
 s32 func_0023c4b8(void*, s32) asm("func_0023c4b8");
 s32 func_00236ca8(s32, s32) asm("func_00236ca8");
 void dk__Sprite__create(Sp*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
-void func_001396b0(Sp*) asm("func_001396b0");
-void func_0031a260(Sp*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(Sp*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(Sp*, s32) asm("dk_sprite_set_parent");
 void func_00139660(Sp*) asm("func_00139660");
 void func_00139688(Sp*) asm("func_00139688");
 void func_00138c68(Sp*, s32, s32) asm("func_00138c68");
@@ -53,8 +53,8 @@ static inline void InitSprite(Sp* s) { s->m0c = 0; s->vptr = D_00347e60; func_00
 #define INIT(o) ((o).m0c = 0, (o).vptr = D_00347e60, func_00239700((o).seq))
 static inline void InitArray(Sp* s, s32 n) { do { InitSprite(s); n--; s++; } while (n != -1); }
 static inline void SetParent(Sp* s, Sp* p) {
-    s->parent = p; func_001396b0(s);
-    if (s->parent != 0) { s->m190 = 0; func_001396b0(s); if (s->m190 != 0) func_0031a260(s, 0); }
+    s->parent = p; dk__Obj2D__DoubleSuicideOn(s);
+    if (s->parent != 0) { s->m190 = 0; dk__Obj2D__DoubleSuicideOn(s); if (s->m190 != 0) dk_sprite_set_parent(s, 0); }
 }
 // The constructor exists twice in retail (0x2c0860 and 0x2c0ca0, byte-identical apart from relocations):
 // gcc emits one copy per constructor clone (complete and base object), both from this one body.
@@ -101,7 +101,7 @@ void func_002c0860(Menu* self) {
         func_00139660(&self->icons[j]);
         func_00139688(&self->icons[j]);
         func_00138c68(&self->icons[j], x, 0);
-        func_001396b0(&self->icons[j]);
+        dk__Obj2D__DoubleSuicideOn(&self->icons[j]);
         x += func_0023aa98(self->icons[j].seq);
     }
     dk__Sprite__create(mid, 30105, unit, self->image, 49, 201);
@@ -109,7 +109,7 @@ void func_002c0860(Menu* self) {
     func_00139660(mid);
     func_00139688(mid);
     func_00138c68(mid, x, 0);
-    func_001396b0(mid);
+    dk__Obj2D__DoubleSuicideOn(mid);
     x += func_0023aa98(self->mid.seq);
     for (s32 j = 0; j < 2; j++) {
         dk__Sprite__create(&self->tail[j], 30105, unit, self->image, 39, 201);
@@ -117,7 +117,7 @@ void func_002c0860(Menu* self) {
         func_00139660(&self->tail[j]);
         func_00139688(&self->tail[j]);
         func_00138c68(&self->tail[j], x, 0);
-        func_001396b0(&self->tail[j]);
+        dk__Obj2D__DoubleSuicideOn(&self->tail[j]);
         x += func_0023aa98(self->tail[j].seq);
     }
     func_001391c8(self, 30102, 201);
@@ -166,7 +166,7 @@ void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(Menu* self) {
         func_00139660(&self->icons[j]);
         func_00139688(&self->icons[j]);
         func_00138c68(&self->icons[j], x, 0);
-        func_001396b0(&self->icons[j]);
+        dk__Obj2D__DoubleSuicideOn(&self->icons[j]);
         x += func_0023aa98(self->icons[j].seq);
     }
     dk__Sprite__create(mid, 30105, unit, self->image, 49, 201);
@@ -174,7 +174,7 @@ void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(Menu* self) {
     func_00139660(mid);
     func_00139688(mid);
     func_00138c68(mid, x, 0);
-    func_001396b0(mid);
+    dk__Obj2D__DoubleSuicideOn(mid);
     x += func_0023aa98(self->mid.seq);
     for (s32 j = 0; j < 2; j++) {
         dk__Sprite__create(&self->tail[j], 30105, unit, self->image, 39, 201);
@@ -182,7 +182,7 @@ void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(Menu* self) {
         func_00139660(&self->tail[j]);
         func_00139688(&self->tail[j]);
         func_00138c68(&self->tail[j], x, 0);
-        func_001396b0(&self->tail[j]);
+        dk__Obj2D__DoubleSuicideOn(&self->tail[j]);
         x += func_0023aa98(self->tail[j].seq);
     }
     func_001391c8(self, 30102, 201);

@@ -144,7 +144,7 @@ struct W22Bits {
 struct W22P;
 void YS__STDOBJ___OVR_initialize(W22P*) asm("YS__STDOBJ___OVR_initialize");
 W22Ent* func_0019b308(W22Q*) asm("func_0019b308");
-s32 npc_rtn_param_type_to_motion_id(u8) asm("npc_rtn_param_type_to_motion_id");
+s32 YS__NPC__RTN_ACTION__param_type_to_motion_id(u8) asm("YS__NPC__RTN_ACTION__param_type_to_motion_id");
 struct W22P {
     u8 pad[0x818]; W22Q* f818; W22R* f81c;
     u8 pad2[0xa40 - 0x820]; s32 a40; s32 a44; s32 a48;
@@ -155,7 +155,7 @@ struct W22P {
         s32 n = q->s->n;
         W22Ent* e = func_0019b308(q);
         for (s32 j = 0; j < n; j++) {
-            if ((e[j].w & 0xff0000ff) == 0x04000000) a48 = npc_rtn_param_type_to_motion_id(((u8*)&e[j])[1]);
+            if ((e[j].w & 0xff0000ff) == 0x04000000) a48 = YS__NPC__RTN_ACTION__param_type_to_motion_id(((u8*)&e[j])[1]);
         }
     }
 };
@@ -388,7 +388,7 @@ void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 YS__LOOKAT__is_exec(u8*) asm("YS__LOOKAT__is_exec");
 void func_001b0700(u8*, f32) asm("func_001b0700");
-void func_0018c438(u8*) asm("func_0018c438");
+void npc_rtn_action_reset(u8*) asm("npc_rtn_action_reset");
 s32 func_001883d8(u8*, const char*) asm("func_001883d8");
 void func_001880b0(u8*, const char*) asm("func_001880b0");
 struct Q265g { u8 pad[8]; u8* t; u8 pad1[2620]; s32 a; u8 pad2[180]; f32 f2816; u32 b0 : 1; u32 rest : 31; Q265g* o; };
@@ -404,7 +404,7 @@ void YS__NPC__after_talk(Q265g* p, f32 x) {
         q = (u8*)p + 1184;
         if (YS__LOOKAT__is_exec(q)) func_001b0700(q, 0.0f);                          
         ((YsNpc*)p)->field_aa0.field_0 = 4;
-        func_0018c438((u8*)&((YsNpc*)p)->rtn_action);
+        npc_rtn_action_reset((u8*)&((YsNpc*)p)->rtn_action);
         p->f2816 = ((YsNpc*)p)->time_param[2] + 60.0f;
     }
     p = (Q265g*)((u8*)p + 768);
@@ -460,7 +460,7 @@ extern f32 D_00349e10 asm("D_00349e10");
 s32 func_001c0cd8(W1646Npc*) asm("func_001c0cd8");
 void npc_rtn_action_tick_timer(W1646Act*) asm("npc_rtn_action_tick_timer");
 s32 npc_collides_with_player(W1646Npc*, s32) asm("npc_collides_with_player");
-void func_0018c438(W1646Act*) asm("func_0018c438");
+void npc_rtn_action_reset(W1646Act*) asm("npc_rtn_action_reset");
 f32 w1646_angle(f32, f32) asm("_Z16kn__vrandf_rangejjjjjjjj");
 W1646Npc* npc_find_friend_partner(W1646Npc*, s32*) asm("npc_find_friend_partner");
 void YS__OBJ__get_dir(W1646Vec*, W1646Npc*) asm("YS__OBJ__get_dir");
@@ -477,7 +477,7 @@ void YS__NPC__check_run_action(W1646Npc* o) {
         if (o->prev.type != 4 || (t = o->timer) <= 0.0f) {
             if (npc_collides_with_player(o, 5)) {
                 if (o->act.type != 0) o->prev = o->act;
-                func_0018c438(&o->act);
+                npc_rtn_action_reset(&o->act);
                 o->act.f50 = w1646_angle(o->fb10, o->fb14);
                 o->act.type = 4;
                 o->act.h.f04 = 2;
@@ -535,7 +535,7 @@ struct Q16 {
 };
 Q16* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 s32 YS__UNIT_GROUP__get_in_rtn_appeal_zone(void*, Q16*) asm("YS__UNIT_GROUP__get_in_rtn_appeal_zone");
-void func_0018c438(void*) asm("func_0018c438");
+void npc_rtn_action_reset(void*) asm("npc_rtn_action_reset");
 s32 func_0019b308(void*) asm("func_0019b308");
 void YS__NPC__RTN_ACTION__lot(void*, Q16*, u32, s32, s32, f32, f32) asm("YS__NPC__RTN_ACTION__lot");
 void YS__NPC__check_in_zone(YsNpc* p) asm("YS__NPC__check_in_zone");
@@ -551,7 +551,7 @@ void YS__NPC__check_in_zone(YsNpc* p) {
     {
         YsNpcRtnAction* q = &p->rtn_action;
         if (q->field_30 == 0) {
-            func_0018c438(q);
+            npc_rtn_action_reset(q);
             if (id != 0) {
                 Q16* v = YS__OBJ__get_pos(p);                          
                 void* tt = p->field_818;
@@ -608,7 +608,7 @@ void npc_check_give_way(u32 a0) {
 
 // ---- 0018ba28 from src/anon/batch_w77.cpp
 namespace n0018ba28 {
-void func_0018c438(void*) asm("func_0018c438");
+void npc_rtn_action_reset(void*) asm("npc_rtn_action_reset");
 void npc_set_sidestep_dir(void*, void*, f32) asm("npc_set_sidestep_dir");
 void npc_start_give_way(YsNpc* a, YsNpc* b) asm("npc_start_give_way");
 void npc_start_give_way(YsNpc* a, YsNpc* b)
@@ -620,7 +620,7 @@ void npc_start_give_way(YsNpc* a, YsNpc* b)
         lo = a;
     }
     f32 k = 120.0f;
-    func_0018c438(&hi->rtn_action);
+    npc_rtn_action_reset(&hi->rtn_action);
     hi->rtn_action.field_50 = k;
     hi->rtn_action.field_31 = 1;
     hi->rtn_action.field_4 = 1;
@@ -628,7 +628,7 @@ void npc_start_give_way(YsNpc* a, YsNpc* b)
     hi->rtn_action.field_24 = 0;
     hi->rtn_action.field_0 = 3;
     npc_set_sidestep_dir(hi, lo, 200.0f);
-    func_0018c438(&lo->rtn_action);
+    npc_rtn_action_reset(&lo->rtn_action);
     lo->rtn_action.field_50 = k;
     lo->rtn_action.field_31 = 1;
     lo->rtn_action.field_0 = 7;
@@ -664,14 +664,14 @@ void npc_start_friend_rtn_action(u32 a0, u32 a1, u32 a2, u32 a3, float f12) {
     u32 s2 = a2;
     u32 s3 = a1;
 
-    func_0018c438((u32)&((YsNpc*)s0)->rtn_action);
+    npc_rtn_action_reset((u32)&((YsNpc*)s0)->rtn_action);
     ((YsNpc*)s0)->rtn_action.field_50 = f12;
     ((YsNpc*)s0)->rtn_action.field_31 = 1;
     ((YsNpc*)s0)->rtn_action.field_0 = 5;
     ((YsNpc*)s0)->rtn_action.field_c = (u8*)s2;
     ((YsNpc*)s0)->rtn_action.field_4 = 1;
     ((YsNpc*)s0)->rtn_action.field_24 = (u8)s1;
-    ((YsNpc*)s0)->rtn_action.field_8 = npc_rtn_param_type_to_motion_id(*(u8*)(s3 + 1));
+    ((YsNpc*)s0)->rtn_action.field_8 = YS__NPC__RTN_ACTION__param_type_to_motion_id(*(u8*)(s3 + 1));
 }
 }  // namespace n0018bb70
 
@@ -876,13 +876,13 @@ struct W78St {
     f32 x50;
 };
 void func_0018c480(W78St*, s32) asm("func_0018c480");
-void func_0018c438(W78St*) asm("func_0018c438");
+void npc_rtn_action_reset(W78St*) asm("npc_rtn_action_reset");
 void YS__NPC__end_rtn_action(YsNpc* p) asm("YS__NPC__end_rtn_action");
 void YS__NPC__end_rtn_action(YsNpc* p) {
     W78St* s = (W78St*)&p->rtn_action;
     *(W78St*)&p->field_aa0 = *s;
     func_0018c480(s, 0);
-    func_0018c438(s);
+    npc_rtn_action_reset(s);
     s32 m = p->rtn_action.field_0;
     f32 f;
     switch (m) {
@@ -978,22 +978,22 @@ QW18c YS__NPC__get_rtn_action_dir(Obj18c* o) {
 
 // ---- 0018c408 gap: C2 copy of 0x18c420 (never written before)
 namespace n0018c408 {
-void func_0018c438(void*) asm("_Z13func_0018c438Pv");
+void npc_rtn_action_reset(void*) asm("_Z20npc_rtn_action_resetPv");
 void func_0018c408(BD_VALUE* bd) asm("func_0018c408");
-void func_0018c408(BD_VALUE* bd) { func_0018c438(bd); }
+void func_0018c408(BD_VALUE* bd) { npc_rtn_action_reset(bd); }
 }  // namespace n0018c408
 
 // ---- 0018c420 from src/anon/tiny.cpp
 namespace n0018c420 {
-void func_0018c438(void*) asm("_Z13func_0018c438Pv");
+void npc_rtn_action_reset(void*) asm("_Z20npc_rtn_action_resetPv");
 void npc_trap_rtn_action_clear(BD_VALUE* bd) asm("_Z25npc_trap_rtn_action_clearP8BD_VALUE");
-void npc_trap_rtn_action_clear(BD_VALUE* bd) { func_0018c438(bd); }
+void npc_trap_rtn_action_clear(BD_VALUE* bd) { npc_rtn_action_reset(bd); }
 }  // namespace n0018c420
 
 // ---- 0018c438 (RTN_ACTION clear; store order written rotated to get the retail schedule under -g)
 namespace n0018c438 {
-void func_0018c438(YsNpcRtnAction* p) asm("_Z13func_0018c438jjjj");
-void func_0018c438(YsNpcRtnAction* p) {
+void npc_rtn_action_reset(YsNpcRtnAction* p) asm("_Z20npc_rtn_action_resetjjjj");
+void npc_rtn_action_reset(YsNpcRtnAction* p) {
     p->field_30 = 0;
     p->field_0 = 0;
     p->field_4 = 0;
@@ -1054,8 +1054,8 @@ s32 npc_rtn_action_motion_reached(YsNpcRtnAction* p) {
 
 // ---- 0018c528 from src/anon/batch_w1744.cpp
 namespace n0018c528 {
-s32 npc_rtn_param_type_to_motion_id(u32 a) asm("npc_rtn_param_type_to_motion_id");
-s32 npc_rtn_param_type_to_motion_id(u32 a) {
+s32 YS__NPC__RTN_ACTION__param_type_to_motion_id(u32 a) asm("YS__NPC__RTN_ACTION__param_type_to_motion_id");
+s32 YS__NPC__RTN_ACTION__param_type_to_motion_id(u32 a) {
     s32 r = 0;
     switch (a) {
     case 2: r = 287; break;
@@ -1117,8 +1117,8 @@ struct H318 { u16 h0, h2; };
 struct O318 { u8 pad[108]; H318* h; };
 struct R318c { s32 a; s32 b; s32 c; s32 d; Q318 q; O318* obj; u8 b36; u8 pad[3]; f32 f40; f32 f44; u8 pad2[32]; f32 f80; };
 u32 kn__vrand(int) asm("kn__vrand");
-void func_0018c438(R318c*) asm("func_0018c438");
-int npc_rtn_param_type_to_motion_id(int) asm("npc_rtn_param_type_to_motion_id");
+void npc_rtn_action_reset(R318c*) asm("npc_rtn_action_reset");
+int YS__NPC__RTN_ACTION__param_type_to_motion_id(int) asm("YS__NPC__RTN_ACTION__param_type_to_motion_id");
 int YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 f32 kn__vrandf(f32) asm("kn__vrandf");
 f32 YS__ZONE__get_box_ratio(O318*, Q318) asm("YS__ZONE__get_box_ratio");
@@ -1140,9 +1140,9 @@ int YS__NPC__RTN_ACTION__lot(R318c* o, Q318* v, int n, E318c* tab, O318* obj, f3
         }
     }
     if (sel) {
-    func_0018c438(o);
+    npc_rtn_action_reset(o);
     o->a = sel->b1 == 1 ? 6 : 2;
-    o->c = npc_rtn_param_type_to_motion_id(sel->b1);
+    o->c = YS__NPC__RTN_ACTION__param_type_to_motion_id(sel->b1);
     switch (sel->b3) {
     case 1:
         o->b = 1;

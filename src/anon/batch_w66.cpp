@@ -209,8 +209,8 @@ u32 sa__MUSICAL__getSuccessNg(void);  // get_global_36daf4
 u32 func_0022b9e0(void);
 u32 func_0022b720(void);
 void dk__Sprite__create(u8*, s32, u32, u32, s32, s32);
-void func_001396b0(u8*);
-void func_0031a260(u8*, s32);
+void dk__Obj2D__DoubleSuicideOn(u8*);
+void dk_sprite_set_parent(u8*, s32);
 struct S229 { u8 pad[392]; s32 f392; u32 f396; u32 f400; };
 static inline void init229(S229* s, u32 x, u32 y) { dk__Sprite__create((u8*)s, 2800, x, y, 21, 11); s->f396 = 0; s->f392 = 22; }
 void sa__MUSICAL_SCORE1__init(u8* p);  // 00229120: moved to src/sasa/musical_score.cpp (linked unit)

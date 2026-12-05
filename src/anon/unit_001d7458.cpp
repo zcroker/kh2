@@ -464,7 +464,7 @@ u32 YS__MISSION_WATCH__set_param(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d7c38 (from src/anon/auto80_199_queue.cpp)
 namespace n001d7c38 {
-u32 dk_timer_new(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("dk_timer_new");
+u32 dk__INFORMATION__openHiTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("dk__INFORMATION__openHiTimer");
 void YS__MISSION_WATCH__activate(u32 a0) asm("YS__MISSION_WATCH__activate");
 void YS__MISSION_WATCH__activate(u32 a0) {
     u32 s16 = a0;
@@ -477,7 +477,7 @@ void YS__MISSION_WATCH__activate(u32 a0) {
         return;
     }
 
-    u32 v0 = dk_timer_new(
+    u32 v0 = dk__INFORMATION__openHiTimer(
         ((YsMissionWatch*)s16)->field_4,
         ((YsMissionWatch*)s16)->field_8,
         ((YsMissionWatch*)s16)->field_20,

@@ -202,18 +202,18 @@ void Tz__CmStat__Exit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 // 00264408 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00264408 {
 void Tz__CmStat__FadeOutTopList(...) asm("Tz__CmStat__FadeOutTopList");
-void Tz__CmAbility__FadeOutAll(...) asm("Tz__CmAbility__FadeOutAll");
+void cmstat_fade_out_list_all(...) asm("cmstat_fade_out_list_all");
 u32 func_00287db0(...) asm("func_00287db0");
 u32 func_00287bc0(...) asm("func_00287bc0");
 u32 func_00256e80(...) asm("func_00256e80");
 /*TARGET 00264408*/
-void cmstat_fade_out_windows() asm("_Z23cmstat_fade_out_windowsv");
-void cmstat_fade_out_windows() {
+void Tz__CmStat__FadeOutAll() asm("_Z22Tz__CmStat__FadeOutAllv");
+void Tz__CmStat__FadeOutAll() {
     if ((u32)(func_00287bc0() - 23u) >= 2u) {
         return;
     }
     Tz__CmStat__FadeOutTopList();
-    Tz__CmAbility__FadeOutAll();
+    cmstat_fade_out_list_all();
     if (func_00287db0() == 0u) {
         return;
     }

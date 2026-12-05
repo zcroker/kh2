@@ -56,9 +56,9 @@ u32 state_code_is_2(u32) asm("state_code_is_2");
 u32 state_code_is_3(u32) asm("state_code_is_3");
 u32 gauge_player_calc_drive_bar_fill(u32, u32, u32) asm("gauge_player_calc_drive_bar_fill");
 u32 gauge_player_sheet_mode_is_zero(u32) asm("gauge_player_sheet_mode_is_zero");
-u32 func_00156030(u32) asm("func_00156030");
-u32 func_001396b0(...) asm("func_001396b0");
-u32 func_0031a260(...) asm("func_0031a260");
+u32 gauge_player_sheet_mode_is_4(u32) asm("gauge_player_sheet_mode_is_4");
+u32 dk__Obj2D__DoubleSuicideOn(...) asm("dk__Obj2D__DoubleSuicideOn");
+u32 dk_sprite_set_parent(...) asm("dk_sprite_set_parent");
 u32 gauge_player_hide_overlay_sprite(...) asm("gauge_player_hide_overlay_sprite");
 u32 dk__GAUGE_PLAYER__getDriveInSqNum(u32) asm("dk__GAUGE_PLAYER__getDriveInSqNum");
 
@@ -127,8 +127,8 @@ void* cam_sxfs(u32 a0, u32 a1) {
 
 // ==== from src/anon/batch_wcx.cpp
 namespace src2 {
-void func_001396b0(u8*) asm("func_001396b0");
-void func_0031a260(u8*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(u8*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(u8*, s32) asm("dk_sprite_set_parent");
 void func_0031ac78(u8*, s32) asm("func_0031ac78");
 void dk__Sprite__initWork(u8* p) asm("dk__Sprite__initWork");
 
@@ -302,7 +302,7 @@ namespace src6 {
  u32 dk__Sprite__draw(...) asm("dk__Sprite__draw");
  u32 dk__Sprite__update(...) asm("dk__Sprite__update");
  u32 func_00138c10(...) asm("func_00138c10");
-u32 func_00156030(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00156030");
+u32 gauge_player_sheet_mode_is_4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("gauge_player_sheet_mode_is_4");
 u32 state_code_is_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("state_code_is_2");
 u32 state_code_is_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("state_code_is_3");
  u32 dk__Sprite__update(...) asm("dk__Sprite__update");
@@ -442,8 +442,8 @@ void dk__INFO_BASE__create(W1632Menu*, u32, s32, u32, u32, s32) asm("dk__INFO_BA
 u32 func_0013a7e8(s32) asm("func_0013a7e8");
 u32 func_0013d7e0(void) asm("func_0013d7e0");
 void dk__Sprite__create(W1632Sprite*, u32, u32, u32, u32, u32) asm("dk__Sprite__create");
-void func_001396b0(W1632Sprite*) asm("func_001396b0");
-void func_0031a260(W1632Sprite*, u32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(W1632Sprite*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(W1632Sprite*, u32) asm("dk_sprite_set_parent");
 void func_00138c68(W1632Sprite*, s32, s32) asm("func_00138c68");
 s32 func_0023aa98(W1632Seq*) asm("func_0023aa98");
 void dk__Obj2D__localHideByOwner(s32) asm("dk__Obj2D__localHideByOwner");
@@ -451,12 +451,12 @@ void dk__Obj2D__localHideByOwner(s32) asm("dk__Obj2D__localHideByOwner");
 
 static inline void W1632_setParent(W1632Sprite* obj, W1632Sprite* parent) {
     obj->parent = parent;
-    func_001396b0(obj);
+    dk__Obj2D__DoubleSuicideOn(obj);
     if (obj->parent != 0) {
         obj->flag = 0;
-        func_001396b0(obj);
+        dk__Obj2D__DoubleSuicideOn(obj);
         if (obj->flag != 0) {
-            func_0031a260(obj, 0);
+            dk_sprite_set_parent(obj, 0);
         }
     }
 }
@@ -883,8 +883,8 @@ void dk__FACE__create(W1632Sprite2*, u32, s32, s32, s32, u32) asm("dk__FACE__cre
 u32 func_00139d78(void*) asm("func_00139d78");
 void func_0014b208(W1632Rect*, u32, u32) asm("func_0014b208");
 void func_0014b200(W1632Rect*, u32) asm("func_0014b200");
-void func_001396b0(void*) asm("func_001396b0");
-void func_0031a260(void*, u32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(void*, u32) asm("dk_sprite_set_parent");
 void func_001395e8(void*) asm("func_001395e8");
 void func_00139610(void*) asm("func_00139610");
 s32 dk__GAUGE_FRIEND__getBaseSqNum(W1632Party*) asm("dk__GAUGE_FRIEND__getBaseSqNum");
@@ -895,12 +895,12 @@ void func_001582a8(W1632Party*) asm("func_001582a8");
 
 static inline void W1632_setParent2(W1632Sprite2* obj, W1632Sprite2* parent) {
     obj->parent = parent;
-    func_001396b0(obj);
+    dk__Obj2D__DoubleSuicideOn(obj);
     if (obj->parent != 0) {
         obj->flag = 0;
-        func_001396b0(obj);
+        dk__Obj2D__DoubleSuicideOn(obj);
         if (obj->flag != 0) {
-            func_0031a260(obj, 0);
+            dk_sprite_set_parent(obj, 0);
         }
     }
 }
@@ -908,12 +908,12 @@ static inline void W1632_setParent2(W1632Sprite2* obj, W1632Sprite2* parent) {
 static inline void W1632_setParent2b(W1632Sprite2* obj, W1632Sprite2* parent) {
     obj->parent = parent;
     asm volatile("" ::: "memory");
-    func_001396b0(obj);
+    dk__Obj2D__DoubleSuicideOn(obj);
     if (obj->parent != 0) {
         obj->flag = 0;
-        func_001396b0(obj);
+        dk__Obj2D__DoubleSuicideOn(obj);
         if (obj->flag != 0) {
-            func_0031a260(obj, 0);
+            dk_sprite_set_parent(obj, 0);
         }
     }
 }void dk__GAUGE_FRIEND__create(W1632Party* self, u32 a1, u32 a2) asm("dk__GAUGE_FRIEND__create");
@@ -949,15 +949,15 @@ u32 dk__GAUGE_PLAYER__getDriveInSqNum(W1632Panel*) asm("dk__GAUGE_PLAYER__getDri
 u32 gauge_player_get_panel_sq_num(W1632Panel*) asm("gauge_player_get_panel_sq_num");
 u32 dk__GAUGE_PLAYER__getDriveCounter(W1632Panel*) asm("dk__GAUGE_PLAYER__getDriveCounter");
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(W1632Panel*) asm("dk__GAUGE_PLAYER__getDriveLoopSqNum");
-s32 func_00156030(W1632Panel*) asm("func_00156030");
+s32 gauge_player_sheet_mode_is_4(W1632Panel*) asm("gauge_player_sheet_mode_is_4");
 void func_00156408(W1632Panel*) asm("func_00156408");
 void dk__GAUGE_ONE__create(W1632Sprite2*, u32, u32, u32, u32, u32, u32) asm("dk__GAUGE_ONE__create");
 void func_0013dfb8(W1632Bar*, u32, u32) asm("func_0013dfb8");
 void dk__Sprite__create(W1632Sprite*, u32, u32, u32, u32, u32) asm("dk__Sprite__create");
 u32 func_00139d78(void*) asm("func_00139d78");
 void func_0014b200(W1632Rect*, u32) asm("func_0014b200");
-void func_001396b0(void*) asm("func_001396b0");
-void func_0031a260(void*, u32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(void*, u32) asm("dk_sprite_set_parent");
 void func_001395e8(void*) asm("func_001395e8");
 void func_00139610(void*) asm("func_00139610");
 void func_00139598(void*) asm("func_00139598");
@@ -969,24 +969,24 @@ void func_00138c10(void*, s32) asm("func_00138c10");
 
 static inline void W1632_link2(W1632Sprite2* obj, void* parent) {
     obj->parent = parent;
-    func_001396b0(obj);
+    dk__Obj2D__DoubleSuicideOn(obj);
     if (obj->parent != 0) {
         obj->flag = 0;
-        func_001396b0(obj);
+        dk__Obj2D__DoubleSuicideOn(obj);
         if (obj->flag != 0) {
-            func_0031a260(obj, 0);
+            dk_sprite_set_parent(obj, 0);
         }
     }
 }
 
 static inline void W1632_link(W1632Sprite* obj, void* parent) {
     obj->parent = parent;
-    func_001396b0(obj);
+    dk__Obj2D__DoubleSuicideOn(obj);
     if (obj->parent != 0) {
         obj->flag = 0;
-        func_001396b0(obj);
+        dk__Obj2D__DoubleSuicideOn(obj);
         if (obj->flag != 0) {
-            func_0031a260(obj, 0);
+            dk_sprite_set_parent(obj, 0);
         }
     }
 }
@@ -1673,8 +1673,8 @@ u32 gauge_player_sheet_mode_is_zero(u32 a0) {
 
 // 156030
 namespace src6 {
-u32 func_00156030(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00156030");
-u32 func_00156030(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 gauge_player_sheet_mode_is_4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("gauge_player_sheet_mode_is_4");
+u32 gauge_player_sheet_mode_is_4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r14 = (u32)((DkGaugePlayer*)r4)->owner;
     r2 = 0u;
@@ -1782,7 +1782,7 @@ void dk__GAUGE_PLAYER__createDrive(W1632Panel* self, u32 tex, u32 img, u32 grp) 
     y = func_0023aa38(&self->spr[0].seq);
     func_00138c68(&self->spr[2], x, y);
     head->f392 = dk__GAUGE_PLAYER__getDriveLoopSqNum(self);
-    if (func_00156030(self)) {
+    if (gauge_player_sheet_mode_is_4(self)) {
         func_00138c10(head, 18);
         head->f392 = dk__GAUGE_PLAYER__getDriveLoopSqNum(self);
     }
@@ -1812,7 +1812,7 @@ void func_00156408(u32 a0) {
         return;
     }
 
-    if (func_00156030(s0) == 0) {
+    if (gauge_player_sheet_mode_is_4(s0) == 0) {
         goto L_after_56030;
     }
     s0 = s0 + 12060;
@@ -1854,13 +1854,13 @@ u32 gauge_player_create_overlay_sprite(u32 a0, u32 a1, u32 a2, u32 a3) {
 
     dk__Sprite__create(s16, 7005, a1, a2, 27, a3);
     ((DkSprite*)s16)->parent = (void*)(s17 + 6704);
-    func_001396b0(s16);
+    dk__Obj2D__DoubleSuicideOn(s16);
 
     if (((DkSprite*)s16)->parent != 0) {
         ((DkSprite*)s16)->field_190 = 0;
-        func_001396b0(s16);
+        dk__Obj2D__DoubleSuicideOn(s16);
         if (((DkSprite*)s16)->field_190 != 0) {
-            func_0031a260(s16, 0);
+            dk_sprite_set_parent(s16, 0);
         }
     }
 
@@ -2091,22 +2091,22 @@ void dk__GAUGE_PLAYER__createDrive(W1633Hud *, u32, u32, u32) asm("dk__GAUGE_PLA
 void gauge_player_create_overlay_sprite(W1633Hud *, u32, u32, u32) asm("gauge_player_create_overlay_sprite");
 void func_001582a8(W1633Hud *) asm("func_001582a8");
 s32 table_word_indexed_by_3(W1633Hud *, u32) asm("table_word_indexed_by_3");
-void func_001396b0(W1633Sprite *) asm("func_001396b0");
-void func_0031a260(W1633Sprite *, u32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(W1633Sprite *) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(W1633Sprite *, u32) asm("dk_sprite_set_parent");
 void func_001395e8(W1633Sprite *) asm("func_001395e8");
 void func_00139610(W1633Sprite *) asm("func_00139610");
 
 inline static void W1633_setParent(W1633Sprite *obj, W1633Sprite *parent)
 {
   obj->parent = parent;
-  func_001396b0(obj);
+  dk__Obj2D__DoubleSuicideOn(obj);
   if (obj->parent != 0)
   {
     obj->flag = 0;
-    func_001396b0(obj);
+    dk__Obj2D__DoubleSuicideOn(obj);
     if (obj->flag != 0)
     {
-      func_0031a260(obj, 0);
+      dk_sprite_set_parent(obj, 0);
     }
   }
 }
@@ -2184,8 +2184,8 @@ u32 gauge_player_get_panel_sq_num(u8*) asm("gauge_player_get_panel_sq_num");
 void func_00138c10(u8*, u32) asm("func_00138c10");
 s32 dk__Obj2D__checkDoubleCreate(u8*) asm("dk__Obj2D__checkDoubleCreate");
 void dk__Sprite__create(u8*, s32, u32, u32, s32, u32) asm("dk__Sprite__create");
-void func_001396b0(u8*) asm("func_001396b0");
-void func_0031a260(u8*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(u8*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(u8*, s32) asm("dk_sprite_set_parent");
 
 }
 
@@ -2204,11 +2204,11 @@ void dk__GAUGE_PLAYER__returnNormal(u8* p) {
         u8* e = p + dk__Obj2D__checkDoubleCreate(p + 4180) * 408 + 4180;
         dk__Sprite__create(e, 7000, b, c, 53, a);
         ((DkSprite*)e)->parent = q;
-        func_001396b0(e);
+        dk__Obj2D__DoubleSuicideOn(e);
         if (((DkSprite*)e)->parent) {
             ((DkSprite*)e)->field_190 = 0;
-            func_001396b0(e);
-            if (((DkSprite*)e)->field_190) func_0031a260(e, 0);
+            dk__Obj2D__DoubleSuicideOn(e);
+            if (((DkSprite*)e)->field_190) dk_sprite_set_parent(e, 0);
         }
     }
 }
@@ -2222,14 +2222,14 @@ s32 func_0013dda0(int) asm("func_0013dda0");
 s32 func_00158290(void*) asm("func_00158290");
 s32 func_0013a7e8(int) asm("func_0013a7e8");
 s32 func_0013d7e0(void) asm("func_0013d7e0");
-int func_00156030(void*) asm("func_00156030");
+int gauge_player_sheet_mode_is_4(void*) asm("gauge_player_sheet_mode_is_4");
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(void*) asm("dk__GAUGE_PLAYER__getDriveLoopSqNum");
 s32 dk__GAUGE_PLAYER__getDriveInSqNum(void*) asm("dk__GAUGE_PLAYER__getDriveInSqNum");
 s32 gauge_player_get_panel_sq_num(void*) asm("gauge_player_get_panel_sq_num");
 int dk__Obj2D__checkDoubleCreate(void*) asm("dk__Obj2D__checkDoubleCreate");
 void dk__Sprite__create(void*, int, s32, s32, int, s32) asm("dk__Sprite__create");
-void func_001396b0(void*) asm("func_001396b0");
-void func_0031a260(void*, int) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(void*, int) asm("dk_sprite_set_parent");
 int func_001396c0(void*) asm("func_001396c0");
 void func_00139570(void*) asm("func_00139570");
 int state_code_is_2(void*) asm("state_code_is_2");
@@ -2253,7 +2253,7 @@ void dk__GAUGE_PLAYER__reload(u8* p) {
     s32 c = func_0013a7e8(1);
     s32 d = func_0013d7e0();
     DkSprite* k;
-    if (func_00156030(p)) goto out;
+    if (gauge_player_sheet_mode_is_4(p)) goto out;
     k = (DkSprite*)(p + 11648);
     {
     s32 v1 = k->field_184;
@@ -2270,11 +2270,11 @@ void dk__GAUGE_PLAYER__reload(u8* p) {
             t = &((DkSprite*)(p + 3364))[i];
             dk__Sprite__create(t, 7000, c, d, 130, b);
             t->parent = q;
-            func_001396b0(t);
+            dk__Obj2D__DoubleSuicideOn(t);
             if (t->parent) {
                 t->field_190 = 0;
-                func_001396b0(t);
-                if (t->field_190) func_0031a260(t, 0);
+                dk__Obj2D__DoubleSuicideOn(t);
+                if (t->field_190) dk_sprite_set_parent(t, 0);
             }
             if (func_001396c0(q)) func_00139570(&((DkSprite*)(p + 3364))[i]);
         }
@@ -2408,14 +2408,14 @@ namespace src40 {
 struct R157 { u32 f0; void* f4; };
 R157* func_00102c18(s32, u32, void (*)(void*)) asm("func_00102c18");
 void gauge_player_summon_face_task(void*) asm("gauge_player_summon_face_task");
-s32 func_00156030(u8*) asm("func_00156030");
+s32 gauge_player_sheet_mode_is_4(u8*) asm("gauge_player_sheet_mode_is_4");
 u32 func_00158290(u8*) asm("func_00158290");
 u32 func_0013a7e8(s32) asm("func_0013a7e8");
 u32 func_0013d7e0(void) asm("func_0013d7e0");
 s32 dk__Obj2D__checkDoubleCreate(u8*) asm("dk__Obj2D__checkDoubleCreate");
 void dk__Sprite__create(DkSprite*, s32, u32, u32, s32, u32) asm("dk__Sprite__create");
-void func_001396b0(DkSprite*) asm("func_001396b0");
-void func_0031a260(DkSprite*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(DkSprite*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(DkSprite*, s32) asm("dk_sprite_set_parent");
 u32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8*) asm("dk__GAUGE_PLAYER__getDriveLoopSqNum");
 u32 gauge_player_get_panel_sq_num(u8*) asm("gauge_player_get_panel_sq_num");
 void func_00138c10(void*, s32) asm("func_00138c10");
@@ -2427,18 +2427,18 @@ namespace src40 {
 void dk__GAUGE_PLAYER__summonStart(u8* p) asm("dk__GAUGE_PLAYER__summonStart");
 void dk__GAUGE_PLAYER__summonStart(u8* p) {
     func_00102c18(1, 0x19258, gauge_player_summon_face_task)->f4 = p;
-    if (func_00156030(p)) return;
+    if (gauge_player_sheet_mode_is_4(p)) return;
     u32 c = func_00158290(p);
     u32 a = func_0013a7e8(1);
     u32 b = func_0013d7e0();
     DkSprite* q = (DkSprite*)(p + 3364) + dk__Obj2D__checkDoubleCreate(p + 3364);
     dk__Sprite__create(q, 7000, a, b, 130, c);
     q->parent = p + 6704;
-    func_001396b0(q);
+    dk__Obj2D__DoubleSuicideOn(q);
     if (q->parent) {
         q->field_190 = 0;
-        func_001396b0(q);
-        if (q->field_190) func_0031a260(q, 0);
+        dk__Obj2D__DoubleSuicideOn(q);
+        if (q->field_190) dk_sprite_set_parent(q, 0);
     }
     func_00138c10(p + 11648, dk__GAUGE_PLAYER__getDriveLoopSqNum(p));
     func_00138c10(p + 12060, gauge_player_get_panel_sq_num(p));
@@ -2448,8 +2448,8 @@ void dk__GAUGE_PLAYER__summonStart(u8* p) {
 
 // ==== from src/anon/batch_w117.cpp
 namespace src41 {
-void func_001396b0(u8*) asm("func_001396b0");
-void func_0031a260(u8*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(u8*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(u8*, s32) asm("dk_sprite_set_parent");
 void func_00139660(u8*) asm("func_00139660");
 void func_00139688(u8*) asm("func_00139688");
 u32 func_00158290(u8*) asm("func_00158290");
@@ -2462,11 +2462,11 @@ u32 func_0017df58(s32) asm("func_0017df58");
 s32 YS__OBJ__get_face(u32, s32*, s32*) asm("YS__OBJ__get_face");
 
 static inline void settle(u8* m) {
-    func_001396b0(m);
+    dk__Obj2D__DoubleSuicideOn(m);
     if (((DkSprite*)m)->parent) {
         ((DkSprite*)m)->field_190 = 0;
-        func_001396b0(m);
-        if (((DkSprite*)m)->field_190) func_0031a260(m, 0);
+        dk__Obj2D__DoubleSuicideOn(m);
+        if (((DkSprite*)m)->field_190) dk_sprite_set_parent(m, 0);
     }
 }
 void wt_001572e8(u8* p, u32 a, u32 b, u32) asm("_Z31dk__GAUGE_PLAYER__setSummonFacejjjj");

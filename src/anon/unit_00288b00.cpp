@@ -1419,7 +1419,7 @@ s32 func_00139d78(u32) asm("func_00139d78");
 // --- 0028b3c0
 u8* func_0023f1b0(u32) asm("func_0023f1b0");
 u32 YI__LAYOUT__SearchSequence(u8*, s16, u32) asm("YI__LAYOUT__SearchSequence");
-void func_001396b0(u8*) asm("func_001396b0");
+void dk__Obj2D__DoubleSuicideOn(u8*) asm("dk__Obj2D__DoubleSuicideOn");
 void func_0031ac78(u8*, u32) asm("func_0031ac78");
 void dk__Sprite__update(u8*) asm("dk__Sprite__update");
 /*TARGET 0028b3c0*/
@@ -1436,10 +1436,10 @@ void Tz__LaySeq__update(u8* o) {
         for (; k < 3; k++, q += 2) {
             if (cur == ((LaySeqData*)q)->seqNum[0]) {
                 ((LaySeqData*)o)->field_190 = YI__LAYOUT__SearchSequence(func_0023f1b0(((LaySeqData*)o)->layout), ((LaySeqData*)q)->layNum[0], 0);
-                func_001396b0(o);
+                dk__Obj2D__DoubleSuicideOn(o);
                 if (((LaySeqData*)o)->field_190) {
                     ((LaySeqData*)o)->field_18c = 0;
-                    func_001396b0(o);
+                    dk__Obj2D__DoubleSuicideOn(o);
                     if (((LaySeqData*)o)->field_18c) func_0031ac78(o, 0);
                 }
                 break;
@@ -1525,7 +1525,7 @@ struct LD { LFn* vt; u8 p4[392]; void* f396; void* f400; u8 p404[32]; void* f436
 s32 func_00139d78(void*) asm("func_00139d78");
 u8* func_0023f1b0(void*) asm("func_0023f1b0");
 void* YI__LAYOUT__SearchSequence(u8*, s32, s32) asm("YI__LAYOUT__SearchSequence");
-void func_001396b0(void*) asm("func_001396b0");
+void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void func_0031ac78(void*, s32) asm("func_0031ac78");
 void dk__SpriteMessage__update(void*) asm("dk__SpriteMessage__update");
 void func_0028b5f0(LD* o) asm("func_0028b5f0");
@@ -1536,10 +1536,10 @@ void func_0028b5f0(LD* o) {
         for (s32 i = 0; i < 3; i++) {
             if (v == o->a444[i]) {
                 o->f400 = YI__LAYOUT__SearchSequence(func_0023f1b0(o->f436), o->a450[i], 0);
-                func_001396b0(o);
+                dk__Obj2D__DoubleSuicideOn(o);
                 if (o->f400) {
                     o->f396 = 0;
-                    func_001396b0(o);
+                    dk__Obj2D__DoubleSuicideOn(o);
                     if (o->f396) func_0031ac78(o, 0);
                 }
                 break;

@@ -347,8 +347,8 @@ struct Self {
 s32 worldmap__Key__getOpenNum(s32) asm("worldmap__Key__getOpenNum");
 s32 worldmap__Key__countBothFlagsSet(s32) asm("worldmap__Key__countBothFlagsSet");
 void dk__Sprite__create(Sub*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
-void func_001396b0(Sub*) asm("func_001396b0");
-void func_0031a260(Sub*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(Sub*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(Sub*, s32) asm("dk_sprite_set_parent");
 void func_00139660(Sub*) asm("func_00139660");
 void func_00139688(Sub*) asm("func_00139688");
 s32 func_0023aa18(void*) asm("func_0023aa18");
@@ -370,17 +370,17 @@ c = &self->cnt; z = (u8*)self + 0x290;
             do {
                 dk__Sprite__create(SubAt(self, i), 0x7585, *(s32*)((u8*)self + 0x1734), *(s32*)((u8*)self + 0x1730), i < m ? 150 : 149, 201);
                 SubAt(self, i)->p18c = c;
-                func_001396b0(SubAt(self, i));
+                dk__Obj2D__DoubleSuicideOn(SubAt(self, i));
                 if (SubAt(self, i)->p18c) {
                     SubAt(self, i)->x190 = 0;
-                    func_001396b0(SubAt(self, i));
-                    if (SubAt(self, i)->x190) func_0031a260(SubAt(self, i), 0);
+                    dk__Obj2D__DoubleSuicideOn(SubAt(self, i));
+                    if (SubAt(self, i)->x190) dk_sprite_set_parent(SubAt(self, i), 0);
                 }
                 func_00139660(SubAt(self, i));
                 func_00139688(SubAt(self, i));
                 s32 a = func_0023aa18(z);
                 func_00138c68(SubAt(self, i), a - func_0023aa58(z) * i, 0);
-                func_001396b0(SubAt(self, i));
+                dk__Obj2D__DoubleSuicideOn(SubAt(self, i));
                 i++;
             } while (i < n);
         } else {

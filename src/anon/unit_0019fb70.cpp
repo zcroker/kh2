@@ -980,8 +980,8 @@ void YS__SHEET__SHEET_C1(W1834Big* o) {
 
 // ---- 001a0e78 from src/anon/auto80_199_queue.cpp
 namespace n001a0e78 {
-void* func_001a0e78() asm("_Z13func_001a0e78v");
-void* func_001a0e78() {
+void* YS__SHEET__alloc() asm("_Z16YS__SHEET__allocv");
+void* YS__SHEET__alloc() {
     u8* base = D_01c62fb8;
     u32 n = ((YsSheetPool*)base)->nfree - 1;
     ((YsSheetPool*)base)->nfree = n;
@@ -1034,7 +1034,7 @@ void YS__SHEET__set(Dst* d, Src* s) {
 // ---- 001a1018 from src/anon/batch_w26.cpp
 namespace n001a1018 {
 inline void* operator new(unsigned int, void* p) { return p; }
-void* sheet_ctor(void*) asm("_ZN2YS5SHEETC1Ev");
+void* sheet_ctor(void*) asm("YS__SHEET__alloc");
 void* YS__ENEMYPARAM__Get(void*) asm("YS__ENEMYPARAM__Get");
 void YS__SHEET__set(void*, void*) asm("YS__SHEET__set");
 void* YS__SHEET__AllocEnemy(void* a) asm("YS__SHEET__AllocEnemy");
@@ -1232,7 +1232,7 @@ extern u8 D_01c62fb8[] asm("D_01c62fb8");
 extern u8 D_0032e020[] asm("D_0032e020");
 u8* entry_pool_next_unused(u8*, u8*) asm("entry_pool_next_unused");
 void YS__SHEET__save(u8*) asm("YS__SHEET__save");
-u8* func_001a0e78(void) asm("func_001a0e78");
+u8* YS__SHEET__alloc(void) asm("YS__SHEET__alloc");
 u32 YS__SAVERAM_BATTLE__get_partram(u8*, s32) asm("YS__SAVERAM_BATTLE__get_partram");
 u8* YS__SHEET__AllocParty(s32 k) asm("YS__SHEET__AllocParty");
 u8* YS__SHEET__AllocParty(s32 k)
@@ -1246,7 +1246,7 @@ u8* YS__SHEET__AllocParty(s32 k)
             return o;
         }
     }
-    o = func_001a0e78();
+    o = YS__SHEET__alloc();
     ((YsSheet*)o)->part_id = k;
     *(u32*)&((YsSheet*)o)->partram = YS__SAVERAM_BATTLE__get_partram(D_0032e020, k);
     return o;
@@ -1255,7 +1255,7 @@ u8* YS__SHEET__AllocParty(s32 k)
 
 // ---- 001a1540 from src/anon/auto80_199_queue.cpp
 namespace n001a1540 {
-void* func_001a0e78() asm("_Z13func_001a0e78v");
+void* YS__SHEET__alloc() asm("_Z16YS__SHEET__allocv");
 u32 func_001a1540(u32 a0) asm("_Z13func_001a1540j");
 u32 func_001a1540(u32 a0) {
     u32 s1 = a0;
@@ -1265,7 +1265,7 @@ u32 func_001a1540(u32 a0) {
         return s0;
     }
 
-    s0 = func_001a0e78();
+    s0 = YS__SHEET__alloc();
     *(u32*)&((YsSheet*)s0)->part_id = s1;
     u32 r = YS__SAVERAM_BATTLE__get_partram((u32)&D_0032e020, 1);
     YS__SHEET__load(s0, r);
@@ -1329,12 +1329,12 @@ u32 func_001a16b0(s32 kind, s32 n) {
 
 // ---- 001a1728 from src/anon/auto80_199_queue.cpp
 namespace n001a1728 {
-void* func_001a0e78() asm("_Z13func_001a0e78v");
+void* YS__SHEET__alloc() asm("_Z16YS__SHEET__allocv");
 u32 func_001a1728(u32 a0, u32 a1) asm("_Z13func_001a1728jj");
 u32 func_001a1728(u32 a0, u32 a1) {
     u32 s2 = a0;
     u32 s0 = a1;
-    u32 s1 = func_001a0e78();
+    u32 s1 = YS__SHEET__alloc();
     *(u32*)&((YsSheet*)s1)->part_id = s2;
 
     u32 s3 = (u32)&D_0032e020;

@@ -172,7 +172,7 @@ void func_00170c00(void*);
 void func_00170320(s32);
 
 void func_00104cc0(TASK* task);
-void func_00104da0(AREA* a);
+void area_start_thread(AREA* a);
 void AREA__Exit(void);
 void func_001050b8(void);
 void AREA__setCurrent(AREA* a);
@@ -283,7 +283,7 @@ void AREA__set(AREA* d, AREA* s) {
     area_ids_merge(&d->id.layout, &s->id.layout);
 }
 
-void func_00104da0(AREA* a) {
+void area_start_thread(AREA* a) {
     D_003a7b00 = 0;
     AREA__setCurrent(a);
     TASK_MANAGER__create_thread(D_0032b96c, 1, 5000, AREA__mainThread, 0x2000);
@@ -301,7 +301,7 @@ void area_start_by_entrance(u32 world, u32 area, u32 entrance) {
     s.layout = m;
     s.event = m;
     s.btl = m;
-    func_00104da0((AREA*)&s);
+    area_start_thread((AREA*)&s);
 }
 
 void AREA__Exit(void) {
@@ -338,7 +338,7 @@ void AREA::MapJumpTask(TASK* t) {
         YS__CONTINUE__Load();
         D_0032bb10.world = 0xff;
     }
-    func_00104da0(&D_0032baf0);
+    area_start_thread(&D_0032baf0);
     func_001050b8();
     TASK__kill(t);
 }

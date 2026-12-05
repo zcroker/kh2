@@ -41,8 +41,8 @@ void MapFile::clear(void) {
     owa = 0;
     mon = 0;
     bop = 0;
-    telopImd = 0;
-    telopSqd = 0;
+    pointLight = 0;
+    plx = 0;
     pax = 0;
     mcl = 0;
     f104 = 0;
@@ -69,8 +69,8 @@ u32 MapFile::getOclAddress(void) { return ocl; }
 u32 MapFile::getOwaAddress(void) { return owa; }
 u32 MapFile::getMonAddress(void) { return mon; }
 u32 MapFile::getBopAddress(void) { return bop; }
-u32 MapFile::getTelopImdAddress(void) { return telopImd; }
-u32 MapFile::getTelopSqdAddress(void) { return telopSqd; }
+u32 MapFile::getPointLightAddress(void) { return pointLight; }
+u32 MapFile::getPlxAddress(void) { return plx; }
 u32 MapFile::getPaxAddress(void) { return pax; }
 u32 MapFile::getRadarAddress(s32 i) { return radar[i]; }
 u32 MapFile::getMclAddress(void) { return mcl; }
@@ -138,13 +138,13 @@ void MapFile::init(void) {
         if (GetEnt(bar, 7, bob, j)) bgObj[n].tex = GetEnt(bar, 7, bob, j)->data;
         if (GetEnt(bar, 30, bob, j)) bgObj[n].motionSet = GetEnt(bar, 30, bob, j)->data;
     }
-    if (bar_find_nth(bar, 14, 0)) telopSqd = bar_find_nth(bar, 14, 0)->data;
+    if (bar_find_nth(bar, 14, 0)) plx = bar_find_nth(bar, 14, 0)->data;
     if (bar_find_nth(bar, 15, 0)) ocl = bar_find_nth(bar, 15, 0)->data;
     if (bar_find_nth(bar, 19, 0)) owa = bar_find_nth(bar, 19, 0)->data;
     if (bar_find_nth(bar, 39, 0)) mon = bar_find_nth(bar, 39, 0)->data;
     if (bar_find_nth(bar, 18, 0)) pax = bar_find_nth(bar, 18, 0)->data;
     if (bar_find_nth(bar, 21, 0)) bop = bar_find_nth(bar, 21, 0)->data;
-    if (bar_find_nth(bar, 27, 0)) telopImd = bar_find_nth(bar, 27, 0)->data;
+    if (bar_find_nth(bar, 27, 0)) pointLight = bar_find_nth(bar, 27, 0)->data;
     if (bar_find_nth(bar, 24, 0)) mcl = bar_find_nth(bar, 24, 0)->data;
     if (bar_find_nth(bar, 25, 0)) f104 = bar_find_nth(bar, 25, 0)->data;
     nRadar = bar_count_type(bar, 10);

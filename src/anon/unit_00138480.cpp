@@ -186,8 +186,8 @@ void dk__Sprite__create(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1) {
 
 // ---- 00138748 from src/anon/batch_wcx.cpp
 namespace n00138748 {
-void func_001396b0(u8*) asm("func_001396b0");
-void func_0031a260(u8*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(u8*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(u8*, s32) asm("dk_sprite_set_parent");
 void func_0031ac78(u8*, s32) asm("func_0031ac78");
 void dk__Sprite__initWork(u8*) asm("dk__Sprite__initWork");
 void dk__Sprite__initWork(u8* p) asm("dk__Sprite__initWork");
@@ -199,17 +199,17 @@ void dk__Sprite__initWork(u8* p)
     *(f32*)(p + 384) = 1.0f;
     *(u32*)(p + 380) = 0;
     *(u32*)(p + 396) = 0;
-    func_001396b0(p);
+    dk__Obj2D__DoubleSuicideOn(p);
     if (*(u32*)(p + 396)) {
         *(u32*)(p + 400) = 0;
-        func_001396b0(p);
-        if (*(u32*)(p + 400)) func_0031a260(p, 0);
+        dk__Obj2D__DoubleSuicideOn(p);
+        if (*(u32*)(p + 400)) dk_sprite_set_parent(p, 0);
     }
     *(u32*)(p + 400) = 0;
-    func_001396b0(p);
+    dk__Obj2D__DoubleSuicideOn(p);
     if (*(u32*)(p + 400)) {
         *(u32*)(p + 396) = 0;
-        func_001396b0(p);
+        dk__Obj2D__DoubleSuicideOn(p);
         if (*(u32*)(p + 396)) func_0031ac78(p, 0);
     }
     p[405] = 0;

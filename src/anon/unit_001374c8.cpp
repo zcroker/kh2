@@ -121,8 +121,8 @@ void dk__Sprite__create(Sub4*, s32, u32, u8*, s32, s32) asm("dk__Sprite__create"
 void YI__IMAGE__SetTexBP(u8*, s32) asm("YI__IMAGE__SetTexBP");
 void YI__IMAGE__SetClutBP(u8*, s32) asm("YI__IMAGE__SetClutBP");
 void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
-void func_001396b0(Sub4*) asm("func_001396b0");
-void func_0031a260(Sub4*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(Sub4*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(Sub4*, s32) asm("dk_sprite_set_parent");
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 void func_001395a8(u8*) asm("func_001395a8");
 void func_00138840__43679(u8*) asm("dk__Sprite__update");
@@ -149,11 +149,11 @@ void dk__TREASURE_BOX_INFO__update(u8* p)
         YI__IMAGE__InitLoadImage(w);
         Sub4* s = (Sub4*)(p + 896);
         s->owner = p;
-        func_001396b0(s);
+        dk__Obj2D__DoubleSuicideOn(s);
         if (s->owner) {
             s->f400 = 0;
-            func_001396b0(s);
-            if (s->f400) func_0031a260(s, 0);
+            dk__Obj2D__DoubleSuicideOn(s);
+            if (s->f400) dk_sprite_set_parent(s, 0);
         }
     }
     if (-20000.0f < ((TreasureObj*)p)->timer) {
@@ -227,16 +227,16 @@ void dk__TREASURE_EVENT_INFO__destroy(u8* p) {
 // ---- 001379e0 from src/anon/batch_w114.cpp
 namespace n001379e0 {
 static inline void settle(u8* m) {
-    func_001396b0(m);
+    dk__Obj2D__DoubleSuicideOn(m);
     if (((TreasureSpriteBase*)m)->owner) {
         ((TreasureSpriteBase*)m)->field_190 = 0;
-        func_001396b0(m);
-        if (((TreasureSpriteBase*)m)->field_190) func_0031a260(m, 0);
+        dk__Obj2D__DoubleSuicideOn(m);
+        if (((TreasureSpriteBase*)m)->field_190) dk_sprite_set_parent(m, 0);
     }
 }
 extern f32 D_00349e14 asm("D_00349e14");
-void func_001396b0(u8*) asm("func_001396b0");
-void func_0031a260(u8*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(u8*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(u8*, s32) asm("dk_sprite_set_parent");
 s32 YS__ITEMPIC__CanGetImageData(s32) asm("YS__ITEMPIC__CanGetImageData");
 u32 YS__ITEMPIC__GetImageData(s32) asm("YS__ITEMPIC__GetImageData");
 u32 func_001b1e70(void) asm("func_001b1e70");

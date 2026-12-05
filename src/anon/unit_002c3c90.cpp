@@ -197,7 +197,7 @@ s32 func_002891e8(u32) asm("func_002891e8");
 void func_002890e0(u32, s32, s32, s32, s32) asm("func_002890e0");
 void Tz__Select__SetSeqNum(u32, s32, s32, s32, s32, s32, s32) asm("Tz__Select__SetSeqNum");
 void Tz__LightCur__setParent(u8*, u32) asm("Tz__LightCur__setParent");
-void func_001396b0_116312(u8*) asm("func_001396b0");
+void func_001396b0_116312(u8*) asm("dk__Obj2D__DoubleSuicideOn");
 void dk__WM_LANDING__drawList(Obj98* o) asm("dk__WM_LANDING__drawList");
 void dk__WM_LANDING__drawList(Obj98* o)
 {
@@ -236,7 +236,7 @@ void func_002c4240(u8* self) {
     Tz__Select__SetSeqNum(s1, s0, 1, 1, 2, 0, -1);
     u32 v0 = func_002891d0(s1);
     Tz__LightCur__setParent(s2, v0);                             
-    func_001396b0(s2);
+    dk__Obj2D__DoubleSuicideOn(s2);
 }
 }  // namespace n002c4240
 

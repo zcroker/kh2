@@ -371,10 +371,10 @@ void dk__LAYER_MAP__off(void* self) {}
 
 // 0014f208 (was src/anon/tiny.cpp)
 namespace n0014f208 {
-void dk_information_alloc_layouts(void*) asm("_Z28dk_information_alloc_layoutsPv");
+void dk__INFORMATION__init(void*) asm("_Z21dk__INFORMATION__initPv");
 /*TARGET 0014f208*/
 void func_0014f208(BD_VALUE* bd) asm("_Z13func_0014f208P8BD_VALUE");
-void func_0014f208(BD_VALUE* bd) { dk_information_alloc_layouts(bd); }
+void func_0014f208(BD_VALUE* bd) { dk__INFORMATION__init(bd); }
 }  // namespace n0014f208
 
 // 0014f220 (was src/anon/tiny.cpp)
@@ -495,8 +495,8 @@ void dk__GET_MUNNY__ctor(void*) asm("dk__GET_MUNNY__ctor");
 extern Sys* D_00347f80 asm("D_00347f80");
 static inline void* halloc(u32 n) { Sys* s = D_00347f80; return s->heap->vt->alloc(s->heap, n, 0); }
 /*TARGET 0014f300*/
-void dk_information_alloc_layouts(void* a0) asm("_Z28dk_information_alloc_layoutsPv");
-void dk_information_alloc_layouts(void* a0) {
+void dk__INFORMATION__init(void* a0) asm("_Z21dk__INFORMATION__initPv");
+void dk__INFORMATION__init(void* a0) {
     void*& g0 = D_0034a428; void*& g2 = D_0034a430;
     dk__INFORMATION__clearSlots(a0);
     void* p = halloc(0x19b0);
@@ -712,12 +712,12 @@ namespace n0014f788 {
 
 // 0014ddb0: moved to src/anon/unit_0014d680.cpp
 
-u32 dk_timer_new(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("_Z12dk_timer_newjjjjj");
+u32 dk__INFORMATION__openHiTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("_Z28dk__INFORMATION__openHiTimerjjjjj");
 // 001491d8: moved to src/harata/libdk/mapfile.cpp
 
 // 0014ddb0: moved to src/anon/unit_0014d680.cpp
 
-u32 dk_timer_new(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
+u32 dk__INFORMATION__openHiTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 b34 = 0x00340000;
     u32 s1 = a4;
     u32 s2 = a1;
@@ -1070,8 +1070,8 @@ struct W1630Menu
 };
 void dk__SpriteImage__create(W1630Sprite *, u32, u32, u32) asm("dk__SpriteImage__create");
 void dk__Sprite__create(W1630Sprite *, u32, u32, void *, u32, u32) asm("dk__Sprite__create");
-void func_001396b0(W1630Sprite *) asm("_ZN2Tz6Select10BeginLeaveEz");
-void func_0031a260(W1630Sprite *, u32) asm("_ZN2Tz6Select7SetFlagEz");
+void dk__Obj2D__DoubleSuicideOn(W1630Sprite *) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(W1630Sprite *, u32) asm("dk_sprite_set_parent");
 void func_00139660(W1630Sprite *) asm("_ZN2dk5Obj2D19getParentSeqColorOnEv");
 void func_00139688(W1630Sprite *) asm("_ZN2dk5Obj2D21getParentSeqAlphaOnlyEv");
 void func_00138c68(W1630Sprite *, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii");
@@ -1088,14 +1088,14 @@ void dk_counter_reset_sprite_loops(W1630Menu *) asm("dk_counter_reset_sprite_loo
 inline static void W1630_setParent(W1630Sprite *obj, W1630Sprite *parent)
 {
   obj->parent = parent;
-  func_001396b0(obj);
+  dk__Obj2D__DoubleSuicideOn(obj);
   if (obj->parent != 0)
   {
     obj->flag = 0;
-    func_001396b0(obj);
+    dk__Obj2D__DoubleSuicideOn(obj);
     if (obj->flag != 0)
     {
-      func_0031a260(obj, 0);
+      dk_sprite_set_parent(obj, 0);
     }
   }
 }
@@ -1379,8 +1379,8 @@ namespace n001506e0 {
 u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 void func_00139510(void*) asm("func_00139510");
 // --- 001506e0
-void func_001396b0(void*) asm("func_001396b0");
-void func_0031a260(void*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(void*, s32) asm("dk_sprite_set_parent");
 struct Ent506 { void (**vt)(Ent506*); u8 pad[392]; u32 a; u32 b; u8 pad2[4]; };
 struct Own506 { void (**vt)(Own506*); u8 pad[44]; u8 sub[792]; Ent506 e[13]; };
 /*TARGET 001506e0*/
@@ -1391,11 +1391,11 @@ void dk__COUNTER__forceLeave(Own506* p) {
     for (s32 i = 0; i < 13; i++) {
         if (u_call4_00139d78(&p->e[i])) {
             p->e[i].a = 0;
-            func_001396b0(&p->e[i]);
+            dk__Obj2D__DoubleSuicideOn(&p->e[i]);
             if (p->e[i].a) {
                 p->e[i].b = 0;
-                func_001396b0(&p->e[i]);
-                if (p->e[i].b) func_0031a260(&p->e[i], 0);
+                dk__Obj2D__DoubleSuicideOn(&p->e[i]);
+                if (p->e[i].b) dk_sprite_set_parent(&p->e[i], 0);
             }
             p->e[i].vt[5](&p->e[i]);
         }
@@ -1627,19 +1627,19 @@ s32 INFORMATION_WINDOW_getMessage(INFORMATION_WINDOW* self) {
 
 // 00150be8 (was src/anon/batch_w114.cpp)
 namespace n00150be8 {
-void func_001396b0(u8*) asm("func_001396b0");
-void func_0031a260(u8*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(u8*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(u8*, s32) asm("dk_sprite_set_parent");
 void func_00139660(u8*) asm("func_00139660");
 void func_00139688(u8*) asm("func_00139688");
 void func_00138c40(u8*, s32, u32) asm("func_00138c40");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 s32 func_0023aa98(u8*) asm("func_0023aa98");
 static inline void settle(u8* m) {
-    func_001396b0(m);
+    dk__Obj2D__DoubleSuicideOn(m);
     if (((DkSpriteLayout*)m)->parent) {
         ((DkSpriteLayout*)m)->field_190 = 0;
-        func_001396b0(m);
-        if (((DkSpriteLayout*)m)->field_190) func_0031a260(m, 0);
+        dk__Obj2D__DoubleSuicideOn(m);
+        if (((DkSpriteLayout*)m)->field_190) dk_sprite_set_parent(m, 0);
     }
 }
 void dk__TIMER__init(u8* p) asm("dk__TIMER__init");
@@ -2099,8 +2099,8 @@ void dk__Sprite__create(W2418Sprite*, u32, u32, void*, u32, u32) asm("dk__Sprite
 s32 func_0013a9d0(void) asm("func_0013a9d0");
 void YI__IMAGE__ClutGray(void*, f32) asm("YI__IMAGE__ClutGray");
 void YI__IMAGE__InitLoadImage(void*) asm("YI__IMAGE__InitLoadImage");
-void func_001396b0(W2418Sprite*) asm("func_001396b0");
-void func_0031a260(W2418Sprite*, u32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(W2418Sprite*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(W2418Sprite*, u32) asm("dk_sprite_set_parent");
 void func_00139660(W2418Sprite*) asm("func_00139660");
 void func_00139688(W2418Sprite*) asm("func_00139688");
 void func_00138c68(W2418Sprite*, s32, s32) asm("func_00138c68");
@@ -2118,12 +2118,12 @@ void dk__MISSION_GAUGE__updateGauge(W2418Menu3*) asm("dk__MISSION_GAUGE__updateG
 void dk_mission_gauge_reset_sprite_loops(W2418Menu3*) asm("dk_mission_gauge_reset_sprite_loops");
 static inline void W2418_setParent(W2418Sprite* obj, W2418Sprite* parent) {
     obj->parent = parent;
-    func_001396b0(obj);
+    dk__Obj2D__DoubleSuicideOn(obj);
     if (obj->parent != 0) {
         obj->flag = 0;
-        func_001396b0(obj);
+        dk__Obj2D__DoubleSuicideOn(obj);
         if (obj->flag != 0) {
-            func_0031a260(obj, 0);
+            dk_sprite_set_parent(obj, 0);
         }
     }
 }
@@ -2327,8 +2327,8 @@ struct Elem { void** vt; u8 pad[392]; u32 f396; u32 f400; u8 pad2[4]; };
 struct Own { void** vt; u8 pad[44]; u8 sub[792]; Elem e[5]; };
 s32 func_00139d78(void*) asm("func_00139d78");
 void func_00139510(void*) asm("func_00139510");
-void func_001396b0(void*) asm("func_001396b0");
-void func_0031a260(void*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(void*, s32) asm("dk_sprite_set_parent");
 /*TARGET 00151c70*/
 void dk__MISSION_GAUGE__forceLeave(Own* p) asm("dk__MISSION_GAUGE__forceLeave");
 void dk__MISSION_GAUGE__forceLeave(Own* p)
@@ -2339,11 +2339,11 @@ void dk__MISSION_GAUGE__forceLeave(Own* p)
     for (s32 i = 0; i < 5; i++, e++) {
         if (func_00139d78(e)) {
             p->e[i].f396 = 0;
-            func_001396b0(e);
+            dk__Obj2D__DoubleSuicideOn(e);
             if (p->e[i].f396) {
                 p->e[i].f400 = 0;
-                func_001396b0(e);
-                if (p->e[i].f400) func_0031a260(e, 0);
+                dk__Obj2D__DoubleSuicideOn(e);
+                if (p->e[i].f400) dk_sprite_set_parent(e, 0);
             }
             ((VFn)p->e[i].vt[5])(e);
         }
@@ -2398,8 +2398,8 @@ void dk__GET_MUNNY__addMunny(u32, u32) asm("dk__GET_MUNNY__addMunny");
 u32 func_0013e678(void) asm("func_0013e678");
 u32 func_0013a7e8(u32) asm("func_0013a7e8");
 void dk__Sprite__create(u8*, u32, u32, u32, u32, u32) asm("dk__Sprite__create");
-void func_001396b0(u8*) asm("func_001396b0");
-void func_0031a260(u8*, u32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(u8*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(u8*, u32) asm("dk_sprite_set_parent");
 void func_00138c40(u8*, u32, u32) asm("func_00138c40");
 void YI__SEQUENCE__Init(u8*, u32, u32) asm("YI__SEQUENCE__Init");
 void YI__SEQUENCE__SetNumber(u8*, u32) asm("YI__SEQUENCE__SetNumber");
@@ -2420,11 +2420,11 @@ void dk__GET_MUNNY__create(u32 a, u32 b, u32, u32) {
     u8* q = p + 48;
     dk__Sprite__create(q, 4600, m, w, 17, 7);
     ((DkSpriteLayout*)q)->parent = 0;
-    func_001396b0(q);
+    dk__Obj2D__DoubleSuicideOn(q);
     if (((DkSpriteLayout*)q)->parent) {
         ((DkSpriteLayout*)q)->field_190 = 0;
-        func_001396b0(q);
-        if (((DkSpriteLayout*)q)->field_190) func_0031a260(q, 0);
+        dk__Obj2D__DoubleSuicideOn(q);
+        if (((DkSpriteLayout*)q)->field_190) dk_sprite_set_parent(q, 0);
     }
     func_00138c40(q, 0, ((DkInfoBaseLayout*)p)->pos_y);
     u8* r = p + 456;
@@ -2542,8 +2542,8 @@ void dk__NEXT_EXP__setNumber(u32, u32) asm("dk__NEXT_EXP__setNumber");
 u32 func_0013e678(void) asm("func_0013e678");
 u32 func_0013a7e8(u32) asm("func_0013a7e8");
 void dk__Sprite__create(u32, u32, u32, u32, u32, u32) asm("dk__Sprite__create");
-void func_001396b0(u32) asm("func_001396b0");
-void func_0031a260(u32, u32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(u32) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(u32, u32) asm("dk_sprite_set_parent");
 void func_00138c40(u32, u32, u32) asm("func_00138c40");
 void YI__SEQUENCE__Init(u32, u32, u32) asm("YI__SEQUENCE__Init");
 void YI__SEQUENCE__SetNumber(u32, u32) asm("YI__SEQUENCE__SetNumber");
@@ -2569,12 +2569,12 @@ void dk__NEXT_EXP__create(u32 self, u32 id, u32, u32) {
     obj = self + 48;
     dk__Sprite__create(obj, 4500, s3, s4, 48, 7);
     ((DkSpriteLayout*)obj)->parent = 0;
-    func_001396b0(obj);
+    dk__Obj2D__DoubleSuicideOn(obj);
     if (((DkSpriteLayout*)obj)->parent != 0) {
         ((DkSpriteLayout*)obj)->field_190 = 0;
-        func_001396b0(obj);
+        dk__Obj2D__DoubleSuicideOn(obj);
         if (((DkSpriteLayout*)obj)->field_190 != 0) {
-            func_0031a260(obj, 0);
+            dk_sprite_set_parent(obj, 0);
         }
     }
     func_00138c40(obj, 0, ((DkInfoBaseLayout*)self)->pos_y);

@@ -139,8 +139,8 @@ void dk__Ft4__drawPacket(void*);
 void dk__Rect__drawPacket(void*);
 void sa__MUSICAL_INPUT__ctor(void*);
 f32 func_0017ce10(f32);
-void func_001396b0(void*);
-void func_0031a260(void*, s32);
+void dk__Obj2D__DoubleSuicideOn(void*);
+void dk_sprite_set_parent(void*, s32);
 u32 func_0022b720(void);
 u32 func_0022b9e0(void);
 void dk__GAUGE_ONE__create(void*, s32, u32, u32, s32, s32, s32);
@@ -367,13 +367,13 @@ void sa__MUSICAL_INPUT__createCircle(W1636Score* s, s32 i, u32 z1, u32 z2, f32 x
 inline static void W1636_setParent(W1636Spr* s, W1636Score* p)
 {
     s->parent = p;
-    func_001396b0(s);
+    dk__Obj2D__DoubleSuicideOn(s);
     if (s->parent)
     {
         s->settled = 0;
-        func_001396b0(s);
+        dk__Obj2D__DoubleSuicideOn(s);
         if (s->settled)
-            func_0031a260(s, 0);
+            dk_sprite_set_parent(s, 0);
     }
 }
 

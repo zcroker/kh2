@@ -429,8 +429,8 @@ void func_00139698(u8* p) { ((Obj2DData*)p)->flags &= ~0x800; }
 
 // ---- 001396b0 from src/anon/tiny.cpp
 namespace n001396b0 {
-void func_001396b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001396b0jjjj");
-void func_001396b0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__Obj2D__DoubleSuicideOn(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26dk__Obj2D__DoubleSuicideOnjjjj");
+void dk__Obj2D__DoubleSuicideOn(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t = ((Obj2DData*)a0)->flags;
     t |= 0x0800u;
     ((Obj2DData*)a0)->flags = t;

@@ -9047,3 +9047,43 @@ addr	name	source	confidence	reason
 0010001c	crt0_start	opus-helper	sure	ELF entry point (e_entry 0x10001c, kh2.ld _start); Sony crt0 start that clears the registers
 001002a0	crt0_exit	opus-helper	sure	Sony crt0 _exit: tail jump to thread_exit; src/newlib/libc/exit.c aliases _exit to it
 0015aea8	dk_billboard_disable_reason_set	opus-helper	likely	switches sprite sq 48 to 47 (Sprite::setNum) and stores a1 at +408; between BILLBOARD_DISABLE_REASON::update and draw
+00203a40	vu0_rand01_a	opus-fix	sure	was vu_const_5f: VU0 random in [0,1) (five vrnext steps, plus vitof0(-1)); not a constant
+0020b410	vu0_rand01_b	opus-fix	sure	was vu_const_5f_b: same VU0 random body
+00209fb8	vu0_rand01_c	opus-fix	sure	was vu_const_5f_c: same VU0 random body
+002677f0	cmequip_setup_top_by_mode	opus-fix	likely	was _ZN2Tz6CmItem8SetupTopEi: sits in CmEquip code; mode 1 calls CmItem SetupTop, else sets selection and calls CmEquip SetupTop
+00265a30	cmstat_fade_out_list_all	opus-fix	likely	was Tz__CmAbility__FadeOutAll: sits in CmStat unit; fade-out pair of cmstat_leave_list_all, called by CmStat FadeOutAll 0x264408
+00264408	Tz__CmStat__FadeOutAll	opus-fix	sure	was cmstat_fade_out_windows: between CmStat Exit and LeaveAll, same mode check as LeaveAll, FadeOutTopList + list fade
+002770a8	Tz__CmAbility__FadeOutAll	opus-fix	sure	was _ZN2Tz6CmStat10FadeOutAllEv: between CmAbility Exit and LeaveAll; fades CmAbility sel and ability lists
+002a9c40	jmquest_is_quest_active	opus-fix	likely	was Tz__JmNewInfo__CheckQuest: sits in JmQuest code; looks up quest id in table 8, true when GetQuestStat is 1 or 2
+002aabe8	Tz__JmNewInfo__CheckQuest	opus-fix	sure	was jmnewinfo_check_quest: sets quest new-bits; CheckAll calls it between CheckBattle and CheckMiniGame
+001d2850	YS__PRIZE_TR__PRIZE_TR	opus-fix	sure	was YS__PRIZE_HE__PRIZE_HE: stores PRIZE_TR vtable D_00352678, same body as PRIZE_TR_base (complete ctor)
+001ba340	YS__ITEM_EFFECT__use	opus-fix	sure	was func_001ba340: itemeffect.o symbol at this offset is ITEM_EFFECT::use
+001ba528	YS__ITEM_EFFECT__hit	opus-fix	sure	was _ZN2gb10GOAL_EVENT9key_startEf: itemeffect.o symbol at this offset is ITEM_EFFECT::hit
+001ba598	YS__ITEM_EFFECT__end	opus-fix	sure	was YS__ITEM_EFFECT__use: itemeffect.o symbol at this offset is ITEM_EFFECT::end
+001492d0	dk__MapFile__getPointLightAddress	opus-fix	likely	was mapfile_get_bar27_data: returns MapFile field 72 (BAR type 27), passed to pointlight_init; field telopImd renamed pointLight
+001492d8	dk__MapFile__getPlxAddress	opus-fix	likely	was mapfile_get_bar14_data: E3 getPlxAddress; returns field 76 (BAR type 14, fog colour) for MapColor setup; field telopSqd renamed plx
+00323540	obj_11320_ctor	opus-fix	likely	was dk__INFORMATION__init: constructor of a 0x11320-byte array object (Big() in unit_00271e08); INFORMATION::init is 0x14f300
+0031b130	obj_3d00_ctor	opus-fix	likely	was dk__INFORMATION__openHiTimer: constructor of a 15616-byte object (vtable D_0034a920); openHiTimer is 0x14f788
+0014f300	dk__INFORMATION__init	opus-fix	sure	was dk_information_alloc_layouts: clearSlots then allocates TIMER, info window, NEXT_EXP, GET_MUNNY; next to INFORMATION::exit
+0014f788	dk__INFORMATION__openHiTimer	opus-fix	sure	was dk_timer_new: 5 args like E3 openHiTimer, allocs a TIMER, sits before closeHiTimer
+0018c438	npc_rtn_action_reset	opus-fix	sure	was _ZN2YS3NPC10RTN_ACTION23param_type_to_motion_idEi: only clears RTN_ACTION fields
+0018c528	YS__NPC__RTN_ACTION__param_type_to_motion_id	opus-fix	sure	was npc_rtn_param_type_to_motion_id: the param type to motion id switch
+001ac258	ys_window_tutorial_part_ctor	opus-fix	sure	was YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL: complete ctor of the tutorial part (pair of ys_window_tutorial_part_ctor_base), run on the part member
+001ad330	YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL	opus-fix	likely	was YS__WINDOW_TUTORIAL__ctor: complete ctor (ctor_base 0x1ad280), WINDOW_BASE naming pattern
+001ad638	YS__WINDOW_SYSTEM_TUTORIAL__dtor_base	opus-fix	likely	was YS__WINDOW_SYSTEM_TUTORIAL__dtor: first of three vtable-0x350a70 dtor copies (D2)
+001ad738	YS__WINDOW_SYSTEM_TUTORIAL__dtor	opus-fix	sure	was YS__WINDOW_BASE__dtor: vtable 0x350a70 slot 1, sets 0x350a70 then tears down (D1)
+001ad838	YS__WINDOW_SYSTEM_TUTORIAL__dtor_delete	opus-fix	sure	was YS__WINDOW_TUTORIAL__dtor: vtable 0x350a70 slot 2, dtor body then AREA::Free
+002d2a08	Ti__MGOarashiGimObj__dtor_2	opus-fix	likely	was Ti__MGOarashiGimObj__dtor: first of the vtable-0x362230 dtor copies (D2), Piglet naming pattern
+002d2a30	Ti__MGOarashiGimObj__dtor	opus-fix	sure	was Ti__MGOarashi__PadToMovement: vtable 0x362230 slot 0, stores vtable then MGObj dtor
+002d2a58	Ti__MGOarashiGimObj__dtor_delete	opus-fix	sure	was Ti__MGOarashi__dtor_delete: vtable 0x362230 (MGOarashiGimObj) slot 1, dtor + free
+002d5dd0	Ti__MGOarashiPo__dtor	opus-fix	sure	was Ti__MGOarashiPo__MGOarashiPo: vtable 0x362428 slot 0, voice dtor then MGObj dtor
+002bf9d8	worldmap__Event__create	opus-fix	sure	was worldmap__Event__Event: creates a thread then news an Event via worldmap__Event__ctor
+00305d20	sbrk	opus-fix	sure	was intr_disable_block: newlib sbrk (heap bump, ENOMEM), sbrkr.c aliased sbrk to it
+002f71b0	sceCdSync	opus-fix	sure	was sif_wait: libcdvd N-command wait ("N cmd wait"), pair of sceCdSyncS
+001400b0	dk__ObjCamera__stepRadiusToDefaultLock	opus-fix	sure	was dk__ObjCamera__stepRadiusToDefault: steps radius toward defaultLockRadius (half-step one uses defaultRadius)
+001396b0	dk__Obj2D__DoubleSuicideOn	opus-fix	likely	was Tz::Select::BeginLeave(...): sets Obj2D flag 0x800 on dk::Sprite objects; E3 match dk::Obj2D::DoubleSuicideOn
+0031a260	dk_sprite_set_parent	opus-fix	likely	was Tz::Select::SetFlag(...): stores the dk::Sprite parent (0x18c) and sets the 0x800 flag; called on dk::Sprite objects
+00156030	gauge_player_sheet_mode_is_4	opus-fix	sure	was _ZN2dk12GAUGE_PLAYER18getDriveMeterSqNumEv: only returns owner sheet field_1af == 4
+00104da0	area_start_thread	opus-fix	sure	was _ZN8GUMIMENU12CreateThreadEiiPFvP4TASKEi: takes an AREA*, AREA__setCurrent then creates the AREA__mainThread task
+00149308	dk__MapFile__getBgObjModelAddress	opus-fix	sure	was entry_get_78: returns MapFile bgObj[i].model (0x78 + 12*i); BgObj init calls it with the kind index
+001a0e78	YS__SHEET__alloc	opus-fix	sure	was _ZN2YS5SHEETC1Ev: takes a slot from the SHEET pool free list then runs the real ctor YS__SHEET__SHEET_C1

@@ -18,7 +18,7 @@ void dk__Aabbox__setMerge(void*);
 void pyramid_corners_to_planes(void*);
 void dk__MapFile__clear(void*);
 void dk__BILLBOARD__exit(void*);
-void dk_information_alloc_layouts(void*);
+void dk__INFORMATION__init(void*);
 void dk__INFORMATION__exit(void*);
 void dk__INFORMATION__on(void*);
 void dk__INFORMATION__off(void*);
@@ -34,7 +34,7 @@ void idx_load_gumi(void*);
 void YS__PLAYER__detach(void*);
 void YS__STDOBJ___OVR__destroy(void*);
 void btlobj_dead_stop_all(void*);
-void func_0018c438(void*);
+void npc_rtn_action_reset(void*);
 void message_measure_page(void*);
 void idset_groups_init_all(void*);
 void YS__WINDOW__close(void*);
@@ -1273,4 +1273,4 @@ void func_00320400(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00320400: definition m
 // 001bbcb0: moved to src/yasui/libys/mission.cpp
 
 // 0x1c8ab0: moved to src/yasui/libys/summon.cpp
-void func_001396b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001396b0: definition moved into src/anon/unit_001393c8.cpp
+void dk__Obj2D__DoubleSuicideOn(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001396b0: definition moved into src/anon/unit_001393c8.cpp

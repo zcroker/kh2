@@ -56,7 +56,7 @@ namespace n002bec88 {
 void menu__Widget__ctor(u8*) asm("menu__Widget__ctor");
 u8* func_001050d8(u32) asm("func_001050d8");
 void YS__WINDOW_BALLOON__ctor_dup(u8*, u32, s32) asm("YS__WINDOW_BALLOON__ctor_dup");
-void YS__WINDOW_TUTORIAL__ctor(u8*, u32) asm("YS__WINDOW_TUTORIAL__ctor");
+void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8*, u32) asm("YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL");
 extern u8 D_00361980[] asm("D_00361980");
 union PtrS { u8* p; s32 i; };
 void worldmap__MessageWidget__MessageWidget_2(u8* o, s32 kind, u32 arg) asm("worldmap__MessageWidget__MessageWidget_2");
@@ -79,7 +79,7 @@ void worldmap__MessageWidget__MessageWidget_2(u8* o, s32 kind, u32 arg)
     }
     case 1: {
         u8* p = func_001050d8(4656);
-        YS__WINDOW_TUTORIAL__ctor(p, arg);
+        YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(p, arg);
         w->box = (WmMsgBox*)p;
         break;
     }
@@ -93,7 +93,7 @@ extern u8 D_00361980[] asm("D_00361980");
 void menu__Widget__ctor(u8*) asm("menu__Widget__ctor");
 u8* func_001050d8(s32) asm("func_001050d8");
 void YS__WINDOW_BALLOON__ctor_dup(u8*, u32, s32) asm("YS__WINDOW_BALLOON__ctor_dup");
-void YS__WINDOW_TUTORIAL__ctor(u8*, u32) asm("YS__WINDOW_TUTORIAL__ctor");
+void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8*, u32) asm("YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL");
 void worldmap__MessageWidget__MessageWidget(u8* p, s32 kind, u32 c) asm("worldmap__MessageWidget__MessageWidget");
 void worldmap__MessageWidget__MessageWidget(u8* p, s32 kind, u32 c)
 {
@@ -114,7 +114,7 @@ void worldmap__MessageWidget__MessageWidget(u8* p, s32 kind, u32 c)
     }
     case 1: {
         u8* o = func_001050d8(4656);
-        YS__WINDOW_TUTORIAL__ctor(o, c);
+        YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(o, c);
         w->box = (WmMsgBox*)o;
         break;
     }
@@ -686,8 +686,8 @@ void* func_001050d8(s32) asm("func_001050d8");
 void worldmap__Event__ctor(void*, void*, void*) asm("worldmap__Event__ctor");
 void func_002bfd90(void) asm("func_002bfd90");
 void func_002bfdb0(void) asm("func_002bfdb0");
-void worldmap__Event__Event(void* arg) asm("worldmap__Event__Event");
-void worldmap__Event__Event(void* arg)
+void worldmap__Event__create(void* arg) asm("worldmap__Event__create");
+void worldmap__Event__create(void* arg)
 {
     u8* t = (u8*)FIELD__CreateThread(1, 15000, func_002bfd90, 16384);
     *(void (**)(void))(t + 48) = func_002bfdb0;

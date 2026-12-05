@@ -194,7 +194,7 @@ typedef struct { unsigned int lsn; unsigned int size; char name[16]; unsigned ch
 typedef struct { int pad[9]; char name[256]; void *buf; int x128; } SearchArg;
 extern void scePrintf_v(const char *fmt, ...) asm("scePrintf");
 extern void func_002f69c8_v(void) asm("cdvd_create_semaphores");
-extern int sif_wait(int m);
+extern int sceCdSync(int m);
 extern volatile int D_00363da8_s asm("D_00363da8");
 extern SearchArg D_01e33240;
 extern int D_01e33380[4];
@@ -209,7 +209,7 @@ int sceCdSearchFile(CdlFILE *fp, const char *name, int x)
     if (D_00363da8_s != func_00305670(D_00363da8_s))
         return 0;
     D_00363d9c = 1;
-    if (sif_wait(1)) {
+    if (sceCdSync(1)) {
         func_00305640(D_00363da8_s);
         return 0;
     }
@@ -277,7 +277,7 @@ int cdvd_check_ncmd(int cmd)
         return 0;
     }
     D_00363d9c = cmd;
-    if (sif_wait(1)) {
+    if (sceCdSync(1)) {
         func_00305640_v(D_00363da8_n);
         return 0;
     }
@@ -315,7 +315,7 @@ int sceCdGetReadPos(void)
 
 /* ---- N command busy check / wait. */
 extern void scePrintf_p(void *) asm("scePrintf");
-int sif_wait(int mode)
+int sceCdSync(int mode)
 {
     if (mode == 0) {
         if (D_00363d90 > 0)

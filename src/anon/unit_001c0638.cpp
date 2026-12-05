@@ -1707,7 +1707,7 @@ void YS__PRIZE_CA__PRIZE_CA(void*, u8*) asm("YS__PRIZE_CA__PRIZE_CA");
 void func_001ca678(void*, u8*) asm("func_001ca678");
 void YS__PRIZE_TT__PRIZE_TT(void*, u8*) asm("YS__PRIZE_TT__PRIZE_TT");
 void YS__PRIZE_PO__PRIZE_PO(void*, u8*) asm("YS__PRIZE_PO__PRIZE_PO");
-void YS__PRIZE_HE__PRIZE_HE(void*, u8*) asm("YS__PRIZE_HE__PRIZE_HE");
+void YS__PRIZE_TR__PRIZE_TR(void*, u8*) asm("YS__PRIZE_TR__PRIZE_TR");
 void YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(void*, u8*) asm("YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM");
 void func_001da1d8(void*, u8*) asm("func_001da1d8");
 void* YS__MASSOBJ__Create(u8* d) asm("YS__MASSOBJ__Create");
@@ -1721,7 +1721,7 @@ void* YS__MASSOBJ__Create(u8* d) {
     case 7: { void* p = func_001050d8_x9233(2560); func_001ca678(p, d); return p; }
     case 8: { void* p = func_001050d8_x9233(2560); YS__PRIZE_TT__PRIZE_TT(p, d); return p; }
     case 9: { void* p = func_001050d8_x9233(2560); YS__PRIZE_PO__PRIZE_PO(p, d); return p; }
-    case 12: { void* p = func_001050d8_x9233(2560); YS__PRIZE_HE__PRIZE_HE(p, d); return p; }
+    case 12: { void* p = func_001050d8_x9233(2560); YS__PRIZE_TR__PRIZE_TR(p, d); return p; }
     case 13: { void* p = func_001050d8_x9233(2560); YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(p, d); return p; }
     case 10: case 11: case 14: return YS__CROWD_EVENT__Create(d);
     case 15: return YS__CROWD_N_MU060__Create(d);

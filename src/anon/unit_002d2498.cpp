@@ -335,10 +335,10 @@ extern u8 D_00362230 asm("D_00362230");
 /*TARGET 002d2a08*/
 // 0x002d1818: definition moved into src/anon/unit_002cf260.cpp
 
-u32 Ti__MGOarashiGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Ti__MGOarashiGimObj__dtorjjjj");
+u32 Ti__MGOarashiGimObj__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27Ti__MGOarashiGimObj__dtor_2jjjj");
 // 0x002d1818: definition moved into src/anon/unit_002cf260.cpp
 
-u32 Ti__MGOarashiGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGOarashiGimObj__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00362230;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -353,8 +353,8 @@ namespace n002d2a30 {
 u32 Ti__MGObj__dtor_2(u32, u32, u32, u32) asm("_Z17Ti__MGObj__dtor_2jjjj");
 extern u8 D_00362230 asm("D_00362230");
 /*TARGET 002d2a30*/
-u32 Ti__MGOarashi__PadToMovement(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Ti__MGOarashi__PadToMovementjjjj");
-u32 Ti__MGOarashi__PadToMovement(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGOarashiGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Ti__MGOarashiGimObj__dtorjjjj");
+u32 Ti__MGOarashiGimObj__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00362230;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -370,8 +370,8 @@ void func_00105110(void*) asm("func_00105110");
 u8 Ti__MGObj__dtor_2(void*) asm("Ti__MGObj__dtor_2");
 extern u8 D_00362230[] asm("D_00362230");
 /*TARGET 002d2a58*/
-void Ti__MGOarashi__dtor_delete(void** p) asm("Ti__MGOarashi__dtor_delete");
-void Ti__MGOarashi__dtor_delete(void** p) {
+void Ti__MGOarashiGimObj__dtor_delete(void** p) asm("Ti__MGOarashiGimObj__dtor_delete");
+void Ti__MGOarashiGimObj__dtor_delete(void** p) {
     *p = D_00362230;
     Ti__MGObj__dtor_2(p);
     func_00105110(p);

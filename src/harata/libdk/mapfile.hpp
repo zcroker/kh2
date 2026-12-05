@@ -17,8 +17,8 @@ namespace dk {
         u32 model;           // 36: the MAP model entry (type 4)
         u32 tex;             // 40: the MAP texture entry (type 7)
         u32 ocd, occ, och, ocl, owa, mon, bop;  // 44-68 (ocd/occ: types 5/6, the draw/collision octrees)
-        u32 telopImd;        // 72
-        u32 telopSqd;        // 76
+        u32 pointLight;      // 72: BAR type 27, the point light table (pointlight_init)
+        u32 plx;             // 76: BAR type 14, the fog colour data (MapColor setup); E3 getPlxAddress
         u32 pax;             // 80
         u32 radar[4];        // 84
         u32 mcl;             // 100
@@ -42,8 +42,8 @@ namespace dk {
         u32 getOwaAddress(void);
         u32 getMonAddress(void);
         u32 getBopAddress(void);
-        u32 getTelopImdAddress(void);
-        u32 getTelopSqdAddress(void);
+        u32 getPointLightAddress(void);
+        u32 getPlxAddress(void);
         u32 getPaxAddress(void);
         u32 getRadarAddress(s32 a0);
         u32 getMclAddress(void);

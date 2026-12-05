@@ -55,8 +55,8 @@ void sa__MUSICAL_SCORE_BASE__create(void*, s32);
 s32 func_0022b9e0(void);
 s32 func_0022b720(void);
 void dk__Sprite__create(void*, s32, s32, s32, s32, s32);
-void func_001396b0(void*);
-void func_0031a260(void*, s32);
+void dk__Obj2D__DoubleSuicideOn(void*);
+void dk_sprite_set_parent(void*, s32);
 s32 sa__MUSICAL__getScore(void);
 void YI__SEQUENCE__SetScaleY(void* p, f32 v);
 void sa__MUSICAL__setScore(s32);
@@ -108,12 +108,12 @@ void musical_create_score_displays(void) {
 }
 
 static inline void Upd_w(W_w* w) {
-    func_001396b0(w);
+    dk__Obj2D__DoubleSuicideOn(w);
     if (w->x18c) {
         w->x190 = 0;
-        func_001396b0(w);
+        dk__Obj2D__DoubleSuicideOn(w);
         if (w->x190)
-            func_0031a260(w, 0);
+            dk_sprite_set_parent(w, 0);
     }
 }
 
@@ -176,11 +176,11 @@ void sa__MUSICAL_GAUGE4__init(void) {
 }
 
 static inline void Settle228(u8* m) {
-    func_001396b0(m);
+    dk__Obj2D__DoubleSuicideOn(m);
     if (*(u32*)(m + 396)) {
         *(u32*)(m + 400) = 0;
-        func_001396b0(m);
-        if (*(u32*)(m + 400)) func_0031a260(m, 0);
+        dk__Obj2D__DoubleSuicideOn(m);
+        if (*(u32*)(m + 400)) dk_sprite_set_parent(m, 0);
     }
 }
 
@@ -203,11 +203,11 @@ void sa__MUSICAL_GAUGE3__create(u8* o) {
 
 static inline __attribute__((always_inline)) void c8bd8_setflag(C8BD8Sel* s, void* f) {
     s->f18c = f;
-    func_001396b0(s);
+    dk__Obj2D__DoubleSuicideOn(s);
     if (s->f18c) {
         s->f190 = 0;
-        func_001396b0(s);
-        if (s->f190) func_0031a260(s, 0);
+        dk__Obj2D__DoubleSuicideOn(s);
+        if (s->f190) dk_sprite_set_parent(s, 0);
     }
 }
 

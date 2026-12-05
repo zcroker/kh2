@@ -126,7 +126,7 @@ struct YsAttackTable {
 typedef char check_YsAttackParam_size[(sizeof(YsAttackParam) == 0x30) ? 1 : -1];
 typedef char check_YsAttackTable_entries[(offsetof(YsAttackTable, entries) == 0x8) ? 1 : -1];
 
-// Pool of 64 sheets at D_01c62fb8 (func_001a0e78 allocates, YS__SHEET__Free releases).
+// Pool of 64 sheets at D_01c62fb8 (YS__SHEET__alloc allocates, YS__SHEET__Free releases).
 struct YsSheetPool {
     YsSheet items[64];      // 0x0
     s32 free_list[64];      // 0x9a00

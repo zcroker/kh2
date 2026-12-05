@@ -20,7 +20,7 @@ struct V20bdb0 { f32 x, y, z, w; };
 struct I20bdb0 { V20bdb0 pos; V20bdb0 q; };
 struct M20bdb0 { u8 pad[0xb8]; f32 x, y, z; u8 pad2[0xd8 - 0xc4]; f32 r0, r1; };
 extern u8 D_01d9e7b0[] asm("D_01d9e7b0");
-f32 vu_const_5f_b() asm("vu_const_5f_b");
+f32 vu0_rand01_b() asm("vu0_rand01_b");
 void birth_2(M20bdb0*, I20bdb0*, u8*) asm("birth_2");
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
 void sceVu0Normalize(void*, void*) asm("sceVu0Normalize");
@@ -42,9 +42,9 @@ void megabirth_model_filter_emit(void* self, void* mv, void* itv, u8* buf) {
     f32 d = r + r;
     f32 len;
     do {
-        it->pos.x = d * vu_const_5f_b() - r;
-        it->pos.y = d * vu_const_5f_b() - r;
-        it->pos.z = d * vu_const_5f_b() - r;
+        it->pos.x = d * vu0_rand01_b() - r;
+        it->pos.y = d * vu0_rand01_b() - r;
+        it->pos.z = d * vu0_rand01_b() - r;
         asm volatile(
             "lqc2 $vf10,0(%1)\n"
             "vmul.xyz $vf10,$vf10,$vf10\n"

@@ -194,8 +194,8 @@ void Tz__CmStat__UpdateTopList(void) {
 // 00265a30 (was src/anon/auto80_199_queue.cpp)
 namespace n00265a30 {
 /*TARGET 00265a30*/
-void Tz__CmAbility__FadeOutAll(void) asm("_Z25Tz__CmAbility__FadeOutAllv");
-void Tz__CmAbility__FadeOutAll(void) {
+void cmstat_fade_out_list_all(void) asm("_Z24cmstat_fade_out_list_allv");
+void cmstat_fade_out_list_all(void) {
     u32 s0 = func_00257770();
 
     if (func_00287bc0() != 24) {
@@ -1335,8 +1335,8 @@ void cmequip_bd_reset_itempic(BD_VALUE* bd) { itempicdraw_reset_state(bd); }
 // 002677f0 (was src/anon/auto80_199_queue.cpp)
 namespace n002677f0 {
 /*TARGET 002677f0*/
-u32 func_002677f0(u32 a0, u32 a1) asm("_Z13func_002677f0jj");
-u32 func_002677f0(u32 a0, u32 a1) {
+u32 cmequip_setup_top_by_mode(u32 a0, u32 a1) asm("_Z25cmequip_setup_top_by_modejj");
+u32 cmequip_setup_top_by_mode(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s1 = a1;
 

@@ -130,7 +130,7 @@ u32 YS__PRIZE_PO__PRIZE_PO(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001cbb58: defi
 
 u32 YS__PRIZE_TR__PRIZE_TR_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d2810: definition moved into src/anon/unit_001d2810.cpp
 
-u32 YS__PRIZE_HE__PRIZE_HE(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d2850: definition moved into src/anon/unit_001d2810.cpp
+u32 YS__PRIZE_TR__PRIZE_TR(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d2850: definition moved into src/anon/unit_001d2810.cpp
 
 // 001d33e0: moved to src/anon/unit_001d30b0.cpp
 

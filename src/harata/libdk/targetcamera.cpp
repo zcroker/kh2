@@ -121,7 +121,7 @@ void* cameraconfig_is_yaw_dec(TcPad*);
 s32 cameraconfig_is_yaw_inc(TcPad*);
 void* func_0019c4d0(u32);
 void func_0013fd90(TcCam*);
-void dk__ObjCamera__stepRadiusToDefault(f32, TcCam*);
+void dk__ObjCamera__stepRadiusToDefaultLock(f32, TcCam*);
 void dk__ObjCamera__collision_2(void*, void*, void*, u32, u32);
 void dk__ObjCamera__calcEyeTarget(TcCam*, TcVec*, u32);
 void func_0013fca8(TcCam*);
@@ -279,7 +279,7 @@ void dk::TargetCamera::updateTargetCamera(TcCam* self, TcVec* target, f32 t) {
     if (e.length() > 300.0f && dir.y > 0.5f) {
         dk__TargetCamera__getTargetPos(self, &cur);
     } else {
-        if (vis0 == 0 && vis1 == 0) dk__ObjCamera__stepRadiusToDefault(D_00349e10, self);
+        if (vis0 == 0 && vis1 == 0) dk__ObjCamera__stepRadiusToDefaultLock(D_00349e10, self);
         s32 id;
         if (id0 != 0) {
             id = id0;

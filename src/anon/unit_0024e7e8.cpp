@@ -118,7 +118,7 @@ extern s32 D_0035ee08 asm("D_0035ee08");
 u8* Tz__MenuItem__start(s32, s32, s32, s32, s32, s32) asm("Tz__MenuItem__start");
 s32 to_28dbf8_entry6(s32) asm("to_28dbf8_entry6");
 // to_28dbf8_entry6
-void func_001396b0(void*) asm("func_001396b0");
+void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void func_0031ac78(void*, s32) asm("func_0031ac78");
 /*TARGET 0024e9c0*/
 void Tz__TTMY__SetupCMark(void) asm("Tz__TTMY__SetupCMark");
@@ -130,10 +130,10 @@ void Tz__TTMY__SetupCMark(void) {
             ((UP*)(D_0035ee18[i].p + 392))->i = 1;
             u8* o = D_0035ee18[i].p;
             *(s32*)(o + 400) = to_28dbf8_entry6(i);
-            func_001396b0(o);
+            dk__Obj2D__DoubleSuicideOn(o);
             if (*(s32*)(o + 400)) {
                 *(s32*)(o + 396) = 0;
-                func_001396b0(o);
+                dk__Obj2D__DoubleSuicideOn(o);
                 if (*(s32*)(o + 396)) func_0031ac78(o, 0);
             }
         }

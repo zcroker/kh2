@@ -33,8 +33,8 @@ void func_0023a9c0(void*, s32*, s32*);
 s32 func_0023aa18(void*);
 s32 func_0023aa38(void*);
 void dk__Sprite__create(void*, s32, s32, void*, s32, s32);
-void func_001396b0(void*);
-void func_0031a260(void*, s32);
+void dk__Obj2D__DoubleSuicideOn(void*);
+void dk_sprite_set_parent(void*, s32);
 void func_00139660(void*);
 void func_00139688(void*);
 void func_00138c10(void*, s32);
@@ -202,12 +202,12 @@ void sa__ROUND_NUMBER__create(Obj* self, void* a1, u8* a2) {
         for (i = 2; i >= 0; i--) {
         dk__Sprite__create(s, 26000, t->f4, p, *bp, 16);
         s->f18c = (s32)a2;
-        func_001396b0(s);
+        dk__Obj2D__DoubleSuicideOn(s);
         if (s->f18c != 0) {
             s->f190 = 0;
-            func_001396b0(s);
+            dk__Obj2D__DoubleSuicideOn(s);
             if (s->f190 != 0) {
-                func_0031a260(s, 0);
+                dk_sprite_set_parent(s, 0);
             }
         }
         func_00139660(s);

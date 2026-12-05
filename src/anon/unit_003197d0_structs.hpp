@@ -82,7 +82,7 @@ U3197D0_CHECK(DkWidgetHead, field_c, 0xc);
 U3197D0_CHECK(DkWidgetHead, m40, 0x40);
 U3197D0_SIZE(DkWidgetHead, 916);
 
-// dk INFORMATION object torn down by dk__INFORMATION__openHiTimer (0x0031b130).
+// dk INFORMATION object torn down by obj_3d00_ctor (0x0031b130).
 struct DkInformation {
     DkWidgetHead head;
     DkObj408 m394;

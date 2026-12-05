@@ -127,9 +127,9 @@ namespace n00209fb8 {
 union FU { u32 u; f32 f; };
 /*TARGET 00209fb8*/
 // VU0 random float: reseed/step R five times. Hand-written VU0 assembly.
-f32 vu_const_5f_c(void) asm("vu_const_5f_c");
+f32 vu0_rand01_c(void) asm("vu0_rand01_c");
 // VU0 random float: reseed/step R five times. Hand-written VU0 assembly.
-f32 vu_const_5f_c(void) {  // vu_const_5f_c
+f32 vu0_rand01_c(void) {  // vu0_rand01_c
     u32 x;
     asm volatile("addi $8, $0, -1\n\tqmtc2 $8, $vf2\n\t"
         "vrxor R, $vf2x\n\tvrnext.x $vf1, R\n\tvrxor R, $vf2x\n\tvrnext.x $vf1, R\n\t"
@@ -149,7 +149,7 @@ s32 megabirth_filter_rand_spread_s8(u32 a0) asm("_Z31megabirth_filter_rand_sprea
 s32 megabirth_filter_rand_spread_s8(u32 a0) {
     u32 s0 = a0 & 0xff;
     f32 f20 = (f32)(s32)(s0 << 1);
-    f32 f0 = vu_const_5f_c(a0);  // vu_const_5f_c
+    f32 f0 = vu0_rand01_c(a0);  // vu0_rand01_c
     f20 = f20 * f0;
     f0 = (f32)(s32)(s0 >> 1);
     f20 = f20 - f0;

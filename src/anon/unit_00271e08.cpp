@@ -1447,7 +1447,7 @@ Sys* LoadDataGetSystem(void) asm("func_00103570");
 void* LoadDataAlloc(u32, Sys*) asm("func_001063c0");
 void SeqCtor(u8*) asm("_ZN2YI8SEQUENCEC1Ev");
 void func_0031a838(u8*) asm("func_0031a838");
-void dk__INFORMATION__init(void*) asm("dk__INFORMATION__init");
+void obj_11320_ctor(void*) asm("obj_11320_ctor");
 u8* NewArr(u32, void*) asm("_Znaj");
 s32 isMonochrome(void) asm("_ZN2dk10Monochrome12isMonochromeEv");
 s8 dk__Monochrome__setType(s32) asm("dk__Monochrome__setType");
@@ -1510,7 +1510,7 @@ static inline void CtorB3(u8* q, u32 f98) {
     *(u32*)(q + 408) = 0;
 }
 struct Q4 { u8 d[1872]; Q4() { u8* q = (u8*)this; u32 k98 = (u32)D_00347f98; CtorA(q); CtorB1(q + 436, k98); CtorB2(q + 872, k98); CtorB3(q + 1308, k98); } static void* operator new(unsigned int n, Sys* s) { return LoadDataAlloc(n, s); } };
-struct Big { u8 d[0x11320]; Big() { dk__INFORMATION__init(this); } static void* operator new(unsigned int n, Sys* s) { return LoadDataAlloc(n, s); } };
+struct Big { u8 d[0x11320]; Big() { obj_11320_ctor(this); } static void* operator new(unsigned int n, Sys* s) { return LoadDataAlloc(n, s); } };
 void func_00273fa0(void) asm("func_00273fa0");
 void func_00273fa0(void) {
     s32 sel;

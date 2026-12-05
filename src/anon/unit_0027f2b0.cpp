@@ -1884,8 +1884,8 @@ void dk__Sprite__create(u8*, s32, s32, u8*, s32, s32) asm("dk__Sprite__create");
 s32 func_0023aa98(s32) asm("func_0023aa98");
 s32 func_0023f1b0(s32) asm("func_0023f1b0");
 s32 YI__LAYOUT__SearchSequence(s32, s32, s32) asm("YI__LAYOUT__SearchSequence");
-void func_001396b0(u8*) asm("func_001396b0");
-void func_0031a260(u8*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(u8*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(u8*, s32) asm("dk_sprite_set_parent");
 void func_0031ac78(u8*, s32) asm("func_0031ac78");
 u64 fptodp(f32) asm("fptodp");
 u64 dpdiv(u64, u64)  asm("dpdiv")__attribute__((const));
@@ -1920,20 +1920,20 @@ void Tz__ItemPicDraw__Create(s32 arg0) {
         n = func_0023aa98(D_0035f28c + 0x18);
         u8* p = D_0035f290;
         ((GpSprite*)p)->parent = D_0035f28c;
-        func_001396b0(p);
+        dk__Obj2D__DoubleSuicideOn(p);
         if (((GpSprite*)p)->parent != 0) {
             ((GpSprite*)p)->field_190 = 0;
-            func_001396b0(p);
-            if (((GpSprite*)p)->field_190 != 0) func_0031a260(p, 0);
+            dk__Obj2D__DoubleSuicideOn(p);
+            if (((GpSprite*)p)->field_190 != 0) dk_sprite_set_parent(p, 0);
         }
     } else {
         n = func_0023aa98(YI__LAYOUT__SearchSequence(func_0023f1b0(D_0035f284), D_0035f2a0[2], 0));
         o = D_0035f290;
         ((GpSprite*)o)->field_190 = YI__LAYOUT__SearchSequence(func_0023f1b0(D_0035f284), D_0035f2a0[2], 0);
-        func_001396b0(o);
+        dk__Obj2D__DoubleSuicideOn(o);
         if (((GpSprite*)o)->field_190 != 0) {
             ((GpSprite*)o)->parent = 0;
-            func_001396b0(o);
+            dk__Obj2D__DoubleSuicideOn(o);
             if (((GpSprite*)o)->parent != 0) func_0031ac78(o, 0);
         }
     }
@@ -1944,7 +1944,7 @@ void Tz__ItemPicDraw__Create(s32 arg0) {
     u8* q = D_0035f290;
     ((GpSprite*)q)->field_180 = __truncdfsf2(dpdiv(d, 0x4059000000000000ULL));
     ((GpSprite*)D_0035f290)->field_195 = 1;
-    func_001396b0(D_0035f290);
+    dk__Obj2D__DoubleSuicideOn(D_0035f290);
 }
 }  // namespace n002818b8
 

@@ -449,7 +449,7 @@ void func_00259020(
     Tz__MultiSeq__setParent(s0, s1);
     func_00139660(s0);
     func_00139688(s0);
-    func_001396b0(s0);
+    dk__Obj2D__DoubleSuicideOn(s0);
     func_0028ebf0(s0, 3);
 }
 }  // namespace n00259020

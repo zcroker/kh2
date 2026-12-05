@@ -4,8 +4,8 @@ struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 extern "C" {
 
-void func_001396b0(u8*);
-void func_0031a260(u8*, s32);
+void dk__Obj2D__DoubleSuicideOn(u8*);
+void dk_sprite_set_parent(u8*, s32);
 void func_0031ac78(u8*, s32);
 
 // 00138748: reset the state block and run the two settle passes
@@ -594,7 +594,7 @@ f32* kn__UVScrollWork__getChunkData(u8*);
 f32 fabsf(f32);  // fabsf
 void obj_clamp_min(u8*);
 void obj_clamp_max(u8*);
-void dk__ObjCamera__stepRadiusToDefault(u8* p, f32 x);  // 0x001400b0: definition moved into src/anon/unit_0013fca8.cpp
+void dk__ObjCamera__stepRadiusToDefaultLock(u8* p, f32 x);  // 0x001400b0: definition moved into src/anon/unit_0013fca8.cpp
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct Seg { V4 a, b; };
 void func_00144490(Seg*, f32, f32, f32, f32, f32, f32);
@@ -674,7 +674,7 @@ void YS__RC_SEARCHER__check_obj(u8**, u32);
 void YS__RC_SEARCHER__check_all_obj(u8** p);  // 0x0019e170: definition moved into src/anon/unit_0019ba60.cpp
 extern u8 D_00350ab0[];
 void YS__WINDOW_BASE__ctor_base(u8*, s32, s32, u32, s32, s32, s32, s32);
-void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8*);
+void ys_window_tutorial_part_ctor(u8*);
 void func_00239700(u8*);
 void YS__MESSAGEDRAW__set_font_size(u8*, s32);
 // 001ad280: moved to src/anon/unit_001abb28.cpp
@@ -929,7 +929,7 @@ namespace w72_e1 {
 extern "C" {
 extern u8 D_00350ab0[];
 void YS__WINDOW_BASE__ctor_base(u8*, s32, s32, u32, s32, s32, s32, s32);
-void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8*);
+void ys_window_tutorial_part_ctor(u8*);
 void func_00239700(u8*);
 void YS__MESSAGEDRAW__set_font_size(u8*, s32);
 // 001ad330: moved to src/anon/unit_001abb28.cpp
@@ -1074,7 +1074,7 @@ extern u8 D_01c62fb8[];
 extern u8 D_0032e020[];
 u8* entry_pool_next_unused(u8*, u8*);
 void YS__SHEET__save(u8*);
-u8* func_001a0e78(void);
+u8* YS__SHEET__alloc(void);
 u32 YS__SAVERAM_BATTLE__get_partram(u8*, s32);
 u8* YS__SHEET__AllocParty(s32 k);  // 0x001a1490: definition moved into src/anon/unit_0019fb70.cpp
 s32 func_001de2e0(u32, u32);
@@ -1553,7 +1553,7 @@ void YS__UNIT_GROUP__static_init_destruct(u32, u32, u32, u32) asm("_Z36YS__UNIT_
 void YS__RC_SEARCHER__check_obj(u8**, u32);
 extern u8 D_00350ab0[];
 void YS__WINDOW_BASE__ctor_base(u8*, s32, s32, u32, s32, s32, s32, s32);
-void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8*);
+void ys_window_tutorial_part_ctor(u8*);
 void func_00239700(u8*);
 void YS__MESSAGEDRAW__set_font_size(u8*, s32);
 }

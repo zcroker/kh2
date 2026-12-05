@@ -35,9 +35,9 @@ void func_00138c68(u8*, s32, s32);
 void YI__IMAGE__Init(u8*, s32);
 void YI__IMAGE__InitLoadImage(u8*);
 u8* menuitem_alloc_from_pool(s32, s32, s32, s32, s32);
-void func_001396b0(u8*);
+void dk__Obj2D__DoubleSuicideOn(u8*);
 void func_0031ac78(u8*, s32);
-void func_0031a260(u8*, s32);
+void dk_sprite_set_parent(u8*, s32);
 void Tz__Select__Set(void*, u8*, s32, u8*, u8*);
 void func_00139548(u8*);
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32);
@@ -187,10 +187,10 @@ void dk__WM_LANDING__createSelect(P44b8* p)
                 u8* v = menuitem_alloc_from_pool(h, (s32)o, 11, -1, 0);
                 *(u8**)(v + 400) = box;
                 *(s32*)(v + 392) = 11;
-                func_001396b0(v);
+                dk__Obj2D__DoubleSuicideOn(v);
                 if (*(s32*)(v + 400)) {
                     *(s32*)(v + 396) = 0;
-                    func_001396b0(v);
+                    dk__Obj2D__DoubleSuicideOn(v);
                     if (*(s32*)(v + 396)) func_0031ac78(v, 0);
                 }
                 func_00139660(v);
@@ -217,7 +217,7 @@ done:
     Tz__MenuCursor__SetPri(30040, -1);
     Tz__LightCur__Create(rec, 30050, 1, 1, lay, D_00375598, 0);
     Tz__LightCur__setParent(rec, func_002891d0(g));
-    func_001396b0(rec);
+    dk__Obj2D__DoubleSuicideOn(rec);
     func_00138c68(rec, func_0023aa98(p->items[0].box), 0);
     s32 k = landing_entry_count(p->f8236);
     p->pages = k;
@@ -246,11 +246,11 @@ done:
         p->slots[i] = v;
         *(s32*)(v + 392) = kind;
         *(u8**)(v + 396) = pg;
-        func_001396b0(v);
+        dk__Obj2D__DoubleSuicideOn(v);
         if (*(s32*)(v + 396)) {
             *(s32*)(v + 400) = 0;
-            func_001396b0(v);
-            if (*(s32*)(v + 400)) func_0031a260(v, 0);
+            dk__Obj2D__DoubleSuicideOn(v);
+            if (*(s32*)(v + 400)) dk_sprite_set_parent(v, 0);
         }
         func_00139660(v);
         func_001395f8(v);
@@ -263,13 +263,13 @@ done:
         u8* b = p->btns[i].pad;
         dk__Sprite__create(b, 30038, res, p->f13644, tex, 0);
         *(u8**)(b + 396) = v;
-        func_001396b0(b);
+        dk__Obj2D__DoubleSuicideOn(b);
         if (*(s32*)(b + 396)) {
             *(s32*)(b + 400) = 0;
-            func_001396b0(b);
-            if (*(s32*)(b + 400)) func_0031a260(b, 0);
+            dk__Obj2D__DoubleSuicideOn(b);
+            if (*(s32*)(b + 400)) dk_sprite_set_parent(b, 0);
         }
-        func_001396b0(p->btns[i].pad);
+        dk__Obj2D__DoubleSuicideOn(p->btns[i].pad);
     }
     Tz__Select__SetCurrent(lst, 0, 1, 0, 2);
     if (p->pages < 4) Tz__Select__SetSelectMax(lst, p->pages);

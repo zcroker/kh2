@@ -59,8 +59,8 @@ s32 dk__MapFile__getOchAddress(void*) asm("dk__MapFile__getOchAddress");
 s32 dk__MapFile__getOclAddress(void*) asm("dk__MapFile__getOclAddress");
 s32 dk__MapFile__getOwaAddress(void*) asm("dk__MapFile__getOwaAddress");
 s32 dk__MapFile__getMonAddress(void*) asm("dk__MapFile__getMonAddress");
-s32 mapfile_get_bar27_data(void*) asm("mapfile_get_bar27_data");
-s32 mapfile_get_bar14_data(void*) asm("mapfile_get_bar14_data");
+s32 dk__MapFile__getPointLightAddress(void*) asm("dk__MapFile__getPointLightAddress");
+s32 dk__MapFile__getPlxAddress(void*) asm("dk__MapFile__getPlxAddress");
 void dk__POLYGONSE__init(void) asm("dk__POLYGONSE__init");
 void pointlight_init(s32, u64, s32) asm("pointlight_init");
 void dk__MapColor__init(void) asm("dk__MapColor__init");
@@ -123,8 +123,8 @@ void dk__Octree__create(void* setup, s32 heap, u8 flag, u64 mask) {
         D_00348814 = q;
     }
     dk__MapColor__init();
-    if (mapfile_get_bar14_data(setup)) dk__MapColor__setup(mapfile_get_bar14_data(setup));
-    pointlight_init(mapfile_get_bar27_data(setup), mask, heap);
+    if (dk__MapFile__getPlxAddress(setup)) dk__MapColor__setup(dk__MapFile__getPlxAddress(setup));
+    pointlight_init(dk__MapFile__getPointLightAddress(setup), mask, heap);
 }
 }  // namespace n00142c90
 

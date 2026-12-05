@@ -37,20 +37,20 @@ void dk__Sprite__create(W1635Sel*, s32, void*, void*, s32, s32);
 void W1635_hide(W1635Sel*) asm("_ZN2dk5Obj2D4hideEv");
 u8 W1635_call139d78(W1635ComboPart*) asm("_Z16u_call4_00139d78jjjj");
 void W1635_setZ(void*, u32) asm("_ZN2dk13RectParamBase4setZEj");
-void func_001396b0(W1635Sel*);
-void func_0031a260(W1635Sel*, s32);
+void dk__Obj2D__DoubleSuicideOn(W1635Sel*);
+void dk_sprite_set_parent(W1635Sel*, s32);
 
 static inline void W1635_setParent(W1635Sel* p, void* parent) {
     p->parent = parent;
-    func_001396b0(p);
+    dk__Obj2D__DoubleSuicideOn(p);
     if (p->parent) {
         p->flag = 0;
-        func_001396b0(p);
-        if (p->flag) func_0031a260(p, 0);
+        dk__Obj2D__DoubleSuicideOn(p);
+        if (p->flag) dk_sprite_set_parent(p, 0);
     }
 }
 
-#define SETPARENT(P, PAR) do { (P)->parent = (PAR); func_001396b0(P); if ((P)->parent) { (P)->flag = 0; func_001396b0(P); if ((P)->flag) func_0031a260(P, 0); } } while (0)
+#define SETPARENT(P, PAR) do { (P)->parent = (PAR); dk__Obj2D__DoubleSuicideOn(P); if ((P)->parent) { (P)->flag = 0; dk__Obj2D__DoubleSuicideOn(P); if ((P)->flag) dk_sprite_set_parent(P, 0); } } while (0)
 
 typedef u8* (*AllocFn)(u8*, u32, u32);
 extern u8 D_00340000[];

@@ -48,7 +48,7 @@ int func_00305d10(void) { return -1; }
 
 int glue_lseek(int fd, int off, int whence) { return -1; }
 
-void *intr_disable_block(int incr)
+void *sbrk(int incr)
 {
     int st, x;
     char *old, *nw;

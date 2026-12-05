@@ -726,7 +726,7 @@ namespace n00290368 {
 u32 dk__Sprite__create(...) asm("dk__Sprite__create");
 u32 func_001395e8(...) asm("func_001395e8");
 u32 func_00139610(...) asm("func_00139610");
-u32 func_001396b0(...) asm("func_001396b0");
+u32 dk__Obj2D__DoubleSuicideOn(...) asm("dk__Obj2D__DoubleSuicideOn");
 void multiseq_create_list(u32, u32, u32, u32, u32, u32, u32) asm("multiseq_create_list");
 void Tz__MultiSeq__setParamXYToOffset(u32, u32) asm("Tz__MultiSeq__setParamXYToOffset");
 void Tz__MultiSeq__setParent(u32, u32) asm("Tz__MultiSeq__setParent");

@@ -702,18 +702,18 @@ Obj31a* treasure_record_operator_assign(Obj31a* d, Obj31a* s) {
 
 // 0031a260 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0031a260 {
-void func_001396b0(...) asm("func_001396b0");
+void dk__Obj2D__DoubleSuicideOn(...) asm("dk__Obj2D__DoubleSuicideOn");
 /*TARGET 0031a260*/
-void func_0031a260(u8* s0, u32 a1) asm("func_0031a260");
-void func_0031a260(u8* s0, u32 a1) {
+void dk_sprite_set_parent(u8* s0, u32 a1) asm("dk_sprite_set_parent");
+void dk_sprite_set_parent(u8* s0, u32 a1) {
     while (1) {
         ((DkSpriteLayout*)s0)->parent = a1;
-        func_001396b0((u32)s0);
+        dk__Obj2D__DoubleSuicideOn((u32)s0);
         if (((DkSpriteLayout*)s0)->parent == 0) {
             break;
         }
         ((DkSpriteLayout*)s0)->field_190 = 0;
-        func_001396b0((u32)s0);
+        dk__Obj2D__DoubleSuicideOn((u32)s0);
         if (((DkSpriteLayout*)s0)->field_190 == 0) {
             break;
         }
@@ -1299,15 +1299,15 @@ void dk__Sprite__dtor_delete(u32 self) {
 
 // 0031ac78 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0031ac78 {
-void func_001396b0(...) asm("func_001396b0");
-void func_0031a260(...) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(...) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(...) asm("dk_sprite_set_parent");
 /*TARGET 0031ac78*/
 void func_0031ac78(u8* a0, u32 a1) asm("_Z13func_0031ac78Phj");
 void func_0031ac78(u8* a0, u32 a1) {
     ((DkSpriteLayout*)a0)->field_190 = a1;
-    func_001396b0((u32)a0);
+    dk__Obj2D__DoubleSuicideOn((u32)a0);
     if (((DkSpriteLayout*)a0)->field_190 != 0) {
-        func_0031a260((u32)a0, 0);
+        dk_sprite_set_parent((u32)a0, 0);
     }
 }
 }  // namespace n0031ac78
@@ -1635,8 +1635,8 @@ extern u8 D_0034a958[] asm("D_0034a958");
 extern u8 D_00348678[] asm("D_00348678");
 extern u8 D_00348658[] asm("D_00348658");
 /*TARGET 0031b130*/
-void dk__INFORMATION__openHiTimer(u8* t) asm("dk__INFORMATION__openHiTimer");
-void dk__INFORMATION__openHiTimer(u8* t)
+void obj_3d00_ctor(u8* t) asm("obj_3d00_ctor");
+void obj_3d00_ctor(u8* t)
 {
     DkInformation* o = (DkInformation*)t;
     *(u32*)&o->head.m40.vt = (u32)D_00347f98;

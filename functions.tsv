@@ -96,7 +96,7 @@ gumimenu_static_init	00104640
 gumimenu_global_ctors	001048d0
 gumimenu_global_dtors	001048f0
 _ZN4AREA5startEv	00104910
-_ZN8GUMIMENU12CreateThreadEiiPFvP4TASKEi	00104da0
+area_start_thread	00104da0
 area_start_by_entrance	00104de0
 _ZN4AREA11MapJumpTaskEP4TASK	00104e98
 func_001050b8	001050b8
@@ -676,7 +676,7 @@ _ZN2dk5Obj2D16getSeqPraramXYOnEv	00139638
 _ZN2dk5Obj2D20getParentSeqColorOffEv	00139648
 _ZN2dk5Obj2D19getParentSeqColorOnEv	00139660
 _ZN2dk5Obj2D21getParentSeqAlphaOnlyEv	00139688
-Tz::Select::BeginLeave(...)	001396b0
+dk__Obj2D__DoubleSuicideOn	001396b0
 _ZN2dk5Obj2D6isHideEv	001396c0
 dk__Obj2D__setPause	001396d0
 dk__Obj2D__resetPause	001396e0
@@ -950,13 +950,13 @@ dk__MapFile__getOclAddress	001492b0
 dk__MapFile__getOwaAddress	001492b8
 dk__MapFile__getMonAddress	001492c0
 dk__MapFile__getBopAddress	001492c8
-mapfile_get_bar27_data	001492d0
-mapfile_get_bar14_data	001492d8
+dk__MapFile__getPointLightAddress	001492d0
+dk__MapFile__getPlxAddress	001492d8
 dk__MapFile__getPaxAddress	001492e0
 mapfile_get_radar_data	001492e8
 mapfile_get_bar24_data	001492f8
 mapfile_get_bar25_data	00149300
-entry_get_78	00149308
+dk__MapFile__getBgObjModelAddress	00149308
 get_entry12_field124	00149320
 entry_get_80	00149338
 dk__MapFile__setAreaName	00149350
@@ -1120,7 +1120,7 @@ _ZN2dk12LAYER_COMMON4initEPNS_7MapFileE	0014f268
 dk__LAYER_COMMON__finalizer	0014f288
 _ZN2dk12LAYER_COMMON2onEv	0014f2b0
 _ZN2dk12LAYER_COMMON3offEv	0014f2d8
-dk_information_alloc_layouts	0014f300
+dk__INFORMATION__init	0014f300
 dk__INFORMATION__exit	0014f428
 dk__INFORMATION__on	0014f4d8
 dk__INFORMATION__off	0014f528
@@ -1130,7 +1130,7 @@ dk__INFORMATION__openTimer	0014f688
 dk__INFORMATION__closeTimer	0014f6c8
 dk__INFORMATION__alertTimer	0014f708
 dk__INFORMATION__forceLeaveTimer	0014f748
-dk_timer_new	0014f788
+dk__INFORMATION__openHiTimer	0014f788
 dk__INFORMATION__closeHiTimer	0014f830
 dk__INFORMATION__isOpenHiTimer	0014f870
 dk__INFORMATION__forceLeaveHiTimer	0014f890
@@ -1219,7 +1219,7 @@ table_word_indexed_by_3	00155d58
 _ZN2dk12GAUGE_PLAYER18getDriveTimeStatusERiS1_	00155d80
 dk__GAUGE_PLAYER__getDriveInSqNum	00155ee8
 gauge_player_sheet_mode_is_zero	00156010
-_ZN2dk12GAUGE_PLAYER18getDriveMeterSqNumEv	00156030
+gauge_player_sheet_mode_is_4	00156030
 state_code_is_2	00156058
 state_code_is_3	00156080
 gauge_player_calc_drive_bar_fill	001560a8
@@ -2009,7 +2009,7 @@ npc_start_friend_rtn_action	0018bb70
 YS__NPC__get_start_rtn_action	0018bbf8
 _ZN2YS3NPC17is_rtn_change_dirEv	0018c250
 npc_trap_rtn_action_clear	0018c420
-_ZN2YS3NPC10RTN_ACTION23param_type_to_motion_idEi	0018c438
+npc_rtn_action_reset	0018c438
 npc_rtn_action_is_active	0018c458
 func_0018c480	0018c480
 npc_rtn_action_tick_timer	0018c570
@@ -2371,7 +2371,7 @@ func_001a06e0	001a06e0
 _ZN2YS3OBJ8is_hoverEv	001a0798
 func_001a07b0	001a07b0
 sheet_pool_init	001a0bc0
-_ZN2YS5SHEETC1Ev	001a0e78
+YS__SHEET__alloc	001a0e78
 YS__SHEET__AllocEnemy	001a1018
 _ZN2YS5SHEET8set_formEi	001a11b0
 _ZN2YS5SHEET6reloadEv	001a1460
@@ -2544,7 +2544,7 @@ ys_window_tail_ctor	001ac028
 YS__WINDOW_BASE__set_tail	001ac078
 ys_window_tail_next_frame	001ac0d0
 ys_window_tutorial_part_ctor_base	001ac208
-YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL	001ac258
+ys_window_tutorial_part_ctor	001ac258
 ys_window_tutorial_part_set	001ac2a8
 YS__WINDOW__dtor	001ac660
 YS__WINDOW__destroy	001ac6a0
@@ -2743,7 +2743,7 @@ YS__WORLDWORK__Clear	001ba138
 _ZN2YS9WORLDWORK3GetEv	001ba158
 _ZN2YS11ITEM_EFFECTD1Ev	001ba310
 YS__ITEM_EFFECT__exec	001ba408
-_ZN2gb10GOAL_EVENT9key_startEf	001ba528
+YS__ITEM_EFFECT__hit	001ba528
 _ZN2YS11ITEM_EFFECT4CastEPNS_3OBJE	001ba650
 _ZN2YS11ITEM_EFFECT4ExecEP4TASK	001ba6b0
 YS__ITEM_EFFECT__Init	001ba718
@@ -3037,7 +3037,7 @@ sys_table_set_rcct	001d23d0
 info_win_user_open	001d2668
 _ZN2YS10INDICATION8_disableEv	001d2710
 YS__PRIZE_TR__PRIZE_TR_base	001d2810
-YS__PRIZE_HE__PRIZE_HE	001d2850
+YS__PRIZE_TR__PRIZE_TR	001d2850
 YS__PRIZE_TR__dtor_base	001d2890
 YS__PRIZE_TR__dtor	001d28c0
 YS__PRIZE_TR__dtor_delete	001d28f0
@@ -4221,11 +4221,11 @@ get_global_36f1d0	00263ea8
 Tz__IShopInfo__ChkData	00263eb8
 Tz__IShopInfo__SetDataPtr	00264318
 Tz__CmStat__Exit	002643d0
-cmstat_fade_out_windows	00264408
+Tz__CmStat__FadeOutAll	00264408
 Tz__CmStat__LeaveAll	00264458
 Tz__CmStat__FadeOutTopList	00265580
 cmstat_set_top_list_seq_141	00265780
-Tz__CmAbility__FadeOutAll	00265a30
+cmstat_fade_out_list_all	00265a30
 cmstat_set_list_seq_321	00265c50
 cmstat_ansem_report_mask	00266c00
 func_00266c70	00266c70
@@ -4241,7 +4241,7 @@ cmequip_free_item_info	00267690
 _ZN2Tz7CmEquip10FadeOutAllEv	002676e8
 _ZN2Tz7CmEquip8LeaveAllEv	00267768
 cmequip_bd_reset_itempic	002677d8
-_ZN2Tz6CmItem8SetupTopEi	002677f0
+cmequip_setup_top_by_mode	002677f0
 cmequip_setup_yes_no_confirm	002691c8
 Tz__CmEquip__SetupAbilityWarning	00269378
 _ZN2Tz8ItemInfo11GetEquipMaxEi	00269508
@@ -4342,7 +4342,7 @@ global_ptr_by_flag2	00276fa8
 _ZN2Tz6Jiminy21GetAccomplishmentRateEv	00276fd0
 cmability_bd_exit	00277008
 Tz__CmAbility__Exit	00277070
-_ZN2Tz6CmStat10FadeOutAllEv	002770a8
+Tz__CmAbility__FadeOutAll	002770a8
 _ZN2Tz9CmAbility8LeaveAllEv	00277128
 Tz__CmAbility__FadeOutSelList	0027a108
 Tz__CmAbility__LeaveSelList	0027a180
@@ -5230,9 +5230,9 @@ Ti__MGOarashi__task_set_flag88	002d2058
 Ti__MGOarashi___prepare_zone	002d2140
 _ZN2Ti15MGOarashiGimObjC1EPKN2YS8OBJENTRYEjRKN2kn7FVectorEf	002d2948
 Ti__MGOarashiGimObj__MGOarashiGimObj	002d29a8
-Ti__MGOarashiGimObj__dtor	002d2a08
-Ti__MGOarashi__PadToMovement	002d2a30
-Ti__MGOarashi__dtor_delete	002d2a58
+Ti__MGOarashiGimObj__dtor_2	002d2a08
+Ti__MGOarashiGimObj__dtor	002d2a30
+Ti__MGOarashiGimObj__dtor_delete	002d2a58
 Ti__MGOarashiPiglet__MGOarashiPiglet	002d4200
 YS__OBJ__VTABLE_MGOarashiPiglet___destroy	002d4290
 Ti__MGOarashiPiglet__dtor_2	002d47a8
@@ -5248,7 +5248,7 @@ _ZN2Ti15MGOarashiPlayer15appear_prize_okEv	002d5c98
 func_002d5cc8	002d5cc8
 Ti__MGOarashiPo__ctor	002d5d10
 Ti__MGOarashiPo__ctor_2	002d5d50
-Ti__MGOarashiPo__MGOarashiPo	002d5dd0
+Ti__MGOarashiPo__dtor	002d5dd0
 Ti__MGOarashiPo__dtor_delete	002d5e10
 Ti__MGOarashiBalloon__MGOarashiBalloon	002d6990
 Ti__MGOarashiBalloon__MGOarashiBalloon_2	002d69c8
@@ -5885,7 +5885,7 @@ big_obj_dtor	00319fb0
 func_0031a030	0031a030
 YS__STDOBJ__attack_combo_start	0031a048
 _Z13func_0031a060Pv	0031a060
-Tz::Select::SetFlag(...)	0031a260
+dk_sprite_set_parent	0031a260
 dk__SpriteMessage__dtor	0031a2b0
 dk__SpriteMessage__dtor_delete	0031a2f0
 dk__TREASURE_PRIZE_INFO__dtor	0031a508
@@ -7150,7 +7150,7 @@ YS__TREASURE__TABLE__GetEvent	001a8258
 sheet_apply_max_drive	001adbc0
 YS__LIMIT__Finalizer	001b43e0
 func_001dc790	001dc790
-vu_const_5f	00203a40
+vu0_rand01_a	00203a40
 megabirth_model_can_update	00207308
 savedata_crc_equal	00241670
 mask_bit_rank	002670f8
@@ -7768,7 +7768,7 @@ YS__PLAYER_COMMAND__override_top	001bd4e8
 YS__INDICATION__start	001d6938
 YS__ENEMYBASE__ENEMYBASE	001d7d68
 ryj_shipoly_bone_spline_eval	00202ba0
-vu_const_5f_c	00209fb8
+vu0_rand01_c	00209fb8
 ppp_rot_matrix_z	0021ead0
 ppp_print_vector	00223608
 Tz__Config__Init	00242880
@@ -7802,7 +7802,7 @@ YS__OBJCLSN__check_collision	001b7998
 YS__MISSION__score_add_steps	001bbdb8
 YS__MASSEFFECT__dtor	001c1808
 YS__MISSION__OptionEnd	001d7380
-vu_const_5f_b	0020b410
+vu0_rand01_b	0020b410
 mat4_transform_vec	00222898
 sa__EVENT__effect_read_set	0022e1f8
 sa__EVENT__set_seq_save_point	00233410
@@ -8219,7 +8219,7 @@ dk__COMMAND_ONE__start	0013aa78
 dk__COMMAND_DRAW__drawBG	0013d3f8
 dk__COMMAND_DRAW__setCommandImage	0013d6b0
 dk__Ft4Base__calcRot	0013ea50
-dk__ObjCamera__stepRadiusToDefault	001400b0
+dk__ObjCamera__stepRadiusToDefaultLock	001400b0
 dk__ObjCamera__stepRadiusHalfToDefault	00140150
 dk__OctCollFile__selectDownAllPolygon	00142848
 dk__Aabbox__getCenter	00144908
@@ -8269,13 +8269,13 @@ YS__EFFECT__CategoryStart	001a3b48
 job_start_with_buffer	001a6dd8
 YS__TURNPAGE__draw	001abf38
 YS__WINDOW_TUTORIAL__ctor_base	001ad280
-YS__WINDOW_TUTORIAL__ctor	001ad330
+YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL	001ad330
 idx_read_async	001ae8d8
 YS__VOICE__GetPartyNum	001afee8
 YS__ACTION_CARPETJUMP__CheckLand	001b2d10
 YS__PIERROT___OVR__dead	001b40e0
 YS__OBJ__Show	001b9f80
-YS__ITEM_EFFECT__use	001ba598
+YS__ITEM_EFFECT__end	001ba598
 YS__PLAYER_COMMAND__set_special_command	001bdb70
 YS__FIELD_COMMAND__make_genie_form	001bf010
 YS__SUMMON__Appear	001c88a8
@@ -8577,7 +8577,7 @@ YS__PLAYER__ability_lkdash	00179450
 YS__OBJ__turn_to_dir	00184ad0
 YS__OBJ__set_path	00184eb8
 YS__MESSAGE__format_six_numbers	001920f0
-YS__WINDOW_TUTORIAL__dtor	001ad838
+YS__WINDOW_SYSTEM_TUTORIAL__dtor_delete	001ad838
 YS__LEVELUP__Check	001b71e8
 YS__ATTACK_CHECK__exec	001c0490
 YS__ACTION_GLIDEHOVER___control	001c39d0
@@ -8806,7 +8806,7 @@ dk__Exp__print	0015b680
 YS__BTLOBJ___OVR_is_star	00187920
 func_0019ad58	0019ad58
 YS__SHEET__add_drive_time	001a1b68
-YS__WINDOW_BASE__dtor	001ad738
+YS__WINDOW_SYSTEM_TUTORIAL__dtor	001ad738
 YS__COMMAND_MENU__exec_shortcut	001bcc28
 YS__MASSEFFECT__make_reference	001c1a30
 func_001ce0a8	001ce0a8
@@ -8903,7 +8903,7 @@ dk__GAUGE_ENEMY__damage	00154c10
 YS__BTLOBJ__exec_damage_small	001863a8
 message_format	00192e50
 YS__WORLDPOINT__ProgressCallback	00196540
-YS__WINDOW_SYSTEM_TUTORIAL__dtor	001ad638
+YS__WINDOW_SYSTEM_TUTORIAL__dtor_base	001ad638
 YS__COMMAND_MENU__check_close	001bcd08
 YS__ABILITY__check	001c3060
 YS__ACTION_LKDASH__start	001c91c8
@@ -9975,7 +9975,7 @@ targetcamera_calc_saved_yaw	0015a098
 dk__Map__drawAll	0015f548
 YS__BATTLE__SysInit	00194a30
 YS__TEAMWORK__Alloc	001a6a20
-func_001ba340	001ba340
+YS__ITEM_EFFECT__use	001ba340
 summon_obj_dtor	001c8118
 YS__SUMMON__EndThread	001c89a8
 func_002c62c8	002c62c8
@@ -10028,7 +10028,7 @@ SyncDCache	00305f18
 InvalidDCache	00306058
 cdvd_end_command_callback	002f6700
 cdvd_delete_semaphores	002f6ab0
-sif_wait	002f71b0
+sceCdSync	002f71b0
 sceSifSearchModuleByName	0030e3d8
 iFreeTimerCounter	00310090
 TimerBusClock2USec	003107e8
@@ -10056,7 +10056,7 @@ sceVu0CameraMatrix	002f4310
 InitOsd	0030f190
 iStartTimerCounter	00310230
 kprintf_deci2_putc	00306e80
-intr_disable_block	00305d20
+sbrk	00305d20
 sceMcGetEntSpace	002fd050
 _read_r	00305168
 sceCdBreak	002f7e60
@@ -10175,7 +10175,7 @@ vif1_dma_kick_chain	001e75a8
 pppMatrixScl	001eaf50
 Tz__MCard__SetSizeFullInfo	002417a0
 Tz__JmWorldSel__GetId2WorldName	00295430
-Tz__JmNewInfo__CheckQuest	002a9c40
+jmquest_is_quest_active	002a9c40
 Tz__JmNewInfo__GetAlbumWorldIdx	002aa5b8
 Tz__JmNewInfo__isWorldQuestNew	002aae88
 Tz__JmNewInfo__GetStoryWorldIdx	002abf40
@@ -10275,7 +10275,7 @@ Tz__Select__SetCurrent	002891f0
 Tz__MenuItem__start	0028c198
 Tz__JmNewInfo__CheckAlbum	002aa4a8
 Tz__JmNewInfo__isAlbumNew	002aa668
-jmnewinfo_check_quest	002aabe8
+Tz__JmNewInfo__CheckQuest	002aabe8
 Tz__JmNewInfo__isNaviHist	002ab9c8
 Tz__JmNewInfo__CheckStory	002abe28
 Tz__JmComplete__CheckAlbum	002ad390
@@ -10715,7 +10715,7 @@ YS__ATTACK_CHECK__hit_interval_attack	001c0410
 Tz__CmCustom__SetupAutoConfirm	0026ff30
 YS__BTLOBJ__VTABLE_MGOarashiPlayer__is_star	002d5bd8
 trap_vector_cross	0016d888
-npc_rtn_param_type_to_motion_id	0018c528
+YS__NPC__RTN_ACTION__param_type_to_motion_id	0018c528
 YS__CURSOR__draw	001abba8
 dk__ObjEntry__setup	0015c228
 YS__VOICE__GetTableNum	001aff90
@@ -11355,7 +11355,7 @@ Tz__MCard__SetFileInfo	00240c08
 __cxxabiv1____unexpected	00315458
 std__unexpected	00315470
 std__set_terminate	00315488
-worldmap__Event__Event	002bf9d8
+worldmap__Event__create	002bf9d8
 worldmap__Event__ctor_2	002bfa40
 __cxa_throw	00315500
 __cxa_rethrow	00315578
@@ -11463,7 +11463,7 @@ Tz__JmDiagram__GetCharaIdx	002a18d0
 ryj__EFFECT__SortEffect	001dd6a0
 pppVertexAp	001e9e48
 pppVertexApLc	001ea1b0
-dk__INFORMATION__init	00323540
+obj_11320_ctor	00323540
 dk__INFORMATION_WINDOW__setMessage	00150940
 dk__LEVELUP_INFO__openChara	001531f8
 dk__LEVELUP_INFO__pushRequest	00153350
@@ -11611,7 +11611,7 @@ sa__EVENT__audio_ctrl	00232738
 Ti__Tim2__init	002e5fb8
 Tz__GumiGameOver__Init	00280720
 Tz__MenuBasic__Init	002880b8
-dk__INFORMATION__openHiTimer	0031b130
+obj_3d00_ctor	0031b130
 __sti___11_mission_cpp_fcee223a	00320528
 dk__Aabbox__mulMatrix	001449a8
 YS__PRIZEEFFECT__Init	001c70e8

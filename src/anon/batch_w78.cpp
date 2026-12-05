@@ -145,7 +145,7 @@ struct W78St {
     f32 x50;
 };
 void func_0018c480(W78St*, s32);
-void func_0018c438(W78St*);
+void npc_rtn_action_reset(W78St*);
 void YS__NPC__end_rtn_action(u8* p);  // 0x0018c150: definition moved into src/yasui/libys/npc.cpp
 }
 

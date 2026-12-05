@@ -417,7 +417,7 @@ u32 YS__JUMPER__get_jump_area(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__OBJ_ATTACK__clear(u32, u32, u32, u32, u32, u32, u32, u32);  // array8_free_slots
 u32 YS__OBJ_ATTACK__combo_start(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_001a0798(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_001a0e78(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 YS__SHEET__alloc(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__SHEET__set(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__SHEET__load(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_001a15d0(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -471,7 +471,7 @@ u32 YS__WINDOW__dtor_base(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__WINDOW_BASE__page_end(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__WINDOW_BASE___draw(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__WINDOW_TUTORIAL__ctor_base(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 YS__WINDOW_TUTORIAL__ctor(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__RECOV__Exec(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 idx_read_file(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 idx_read_sectors(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -502,7 +502,7 @@ void func_001b9c58(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__OBJ__LeaveAll(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 YS__OBJ__is_valid(u32, u32, u32, u32, u32, u32, u32, u32);  // list_contains_ptr
 u32 func_001ba158(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 YS__ITEM_EFFECT__use(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 YS__ITEM_EFFECT__end(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_001ba740(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_001badd8(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_001bb468(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -886,7 +886,7 @@ u32 func_002d0f38(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 Ti__MGOarashi__MGOarashi(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 Ti__MGOarashi__set_flag88(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 func_002d2948(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 Ti__MGOarashiGimObj__dtor(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 Ti__MGOarashiGimObj__dtor_2(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 Ti__MGHachimitsuYukidama__dtor_2(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 Ti__MGHachimitsuPod__set_run_effect(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -928,7 +928,7 @@ u32 dma_wait_channel_stop(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 sceDmaGetChan(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 sceDmaSend(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 sceVu0CopyVector(u32, u32, u32, u32, u32, u32, u32, u32);  // memcpy16
-u32 sif_wait(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 sceCdSync(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 sceCdDiskReady(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 sceCdBreak(u32, u32, u32, u32, u32, u32, u32, u32);
 u32 sceMcOpen(u32, u32, u32, u32, u32, u32, u32, u32);
@@ -6376,7 +6376,7 @@ u32 duplicate_unplaced_001a07b0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 u32 duplicate_unplaced_001a1018(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16, r17;
     r16 = r4;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_001a0e78)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__SHEET__alloc)(r4, r5, r6, r7, r8, r9, r10, r11);
     r17 = r2;
     r4 = r16;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__ENEMYPARAM__Get)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -6956,7 +6956,7 @@ u32 duplicate_unplaced_001ae650(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2;
     r2 = ((u32(*)())sceCdBreak)();
     r4 = 0u;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))sif_wait)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))sceCdSync)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = 0u;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))sceCdDiskReady)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
@@ -7386,7 +7386,7 @@ void func_001b9c58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 u32 duplicate_unplaced_001ba310(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
     r16 = r4;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__ITEM_EFFECT__use)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__ITEM_EFFECT__end)(r4, r5, r6, r7, r8, r9, r10, r11);
     r5 = r16;
     r4 = (u32)&D_01d48de0;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_003204c8)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -12980,7 +12980,7 @@ u32 duplicate_unplaced_002d47a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r4 = (u32)((s32)r4 + (3208));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))to_2e7458)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGOarashiGimObj__dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGOarashiGimObj__dtor_2)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
 }
 
@@ -12992,7 +12992,7 @@ u32 duplicate_unplaced_002d47e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r4 = (u32)((s32)r4 + (3208));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))to_2e7458)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGOarashiGimObj__dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGOarashiGimObj__dtor_2)(r4, r5, r6, r7, r8, r9, r10, r11);
     return r2;
 }
 
@@ -13004,7 +13004,7 @@ u32 duplicate_unplaced_002d4828(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r4 = (u32)((s32)r4 + (3208));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))to_2e7458)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
-    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGOarashiGimObj__dtor)(r4, r5, r6, r7, r8, r9, r10, r11);
+    r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Ti__MGOarashiGimObj__dtor_2)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
     return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00105110)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
@@ -14011,7 +14011,7 @@ u32 duplicate_unplaced_002ee5d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
     r4 = (u32)((s32)r16 + (44));
     r5 = r17;
-    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__WINDOW_TUTORIAL__ctor)(r4, r5, r6, r7, r8, r9, r10, r11);
+    return ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL)(r4, r5, r6, r7, r8, r9, r10, r11);
 }
 
 void duplicate_unplaced_002ee730(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

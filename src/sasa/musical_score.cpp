@@ -22,8 +22,8 @@ s32 sa__MUSICAL__getSuccessNg(void);
 s32 func_0022b9e0(void);
 s32 func_0022b720(void);
 void dk__Sprite__create(void*, s32, s32, s32, s32, s32);
-void func_001396b0(void*);
-void func_0031a260(void*, s32);
+void dk__Obj2D__DoubleSuicideOn(void*);
+void dk_sprite_set_parent(void*, s32);
 s32 func_00139d78(void*);
 void func_00138c10(void*, s32);
 void func_00139660(void*);
@@ -84,12 +84,12 @@ void sa__MUSICAL_SCORE1__init(u8* p) {
     u32 y = func_0022b720();
     S229* s = (S229*)(p + 24);
     init229(s, x, y);
-    func_001396b0((u8*)s);
+    dk__Obj2D__DoubleSuicideOn((u8*)s);
     if (!s->f396) return;
     s->f400 = 0;
-    func_001396b0((u8*)s);
+    dk__Obj2D__DoubleSuicideOn((u8*)s);
     if (!s->f400) return;
-    func_0031a260((u8*)s, 0);
+    dk_sprite_set_parent((u8*)s, 0);
 }
 
 struct W1572_Obj { u8 pad[388]; s32 id; s32 val; u8 pad2[12]; };
@@ -166,11 +166,11 @@ void func_00229498(u8* p) {
 
 static inline void setParent_2294c8(Nd94* n, Nd94* p) {
     n->parent = p;
-    func_001396b0(n);
+    dk__Obj2D__DoubleSuicideOn(n);
     if (n->parent) {
         n->x190 = 0;
-        func_001396b0(n);
-        if (n->x190) func_0031a260(n, 0);
+        dk__Obj2D__DoubleSuicideOn(n);
+        if (n->x190) dk_sprite_set_parent(n, 0);
     }
 }
 
@@ -187,7 +187,7 @@ void sa__MUSICAL_SCORE__create(Ow94* o, s32 n, s32 b, Desc94* d) {
         Nd94* e = &o->elems[i];
         dk__Sprite__create(e, 2800, r1, r2, *(s32*)o->xb4c, 11);
         setParent_2294c8(e, &o->root);
-        func_001396b0(e);
+        dk__Obj2D__DoubleSuicideOn(e);
         func_00139660(e);
         func_00139688(e);
         func_00138c68(e, k * func_0023aa98((u8*)o + 456), 0);
@@ -206,12 +206,12 @@ void MUSICAL_SCORE::setBaseParent(dk::Sprite* parent, int base) {
     u8* self = (u8*)this;
     u8* s = self + 24;
     *(dk::Sprite**)(s + 396) = parent;
-    func_001396b0(s);
+    dk__Obj2D__DoubleSuicideOn(s);
     if (*(u32*)(s + 396) != 0) {
         *(u32*)(s + 400) = 0;
-        func_001396b0(s);
+        dk__Obj2D__DoubleSuicideOn(s);
         if (*(u32*)(s + 400) != 0) {
-            func_0031a260(s, 0);
+            dk_sprite_set_parent(s, 0);
         }
     }
     *(s32*)(self + 2896) = base;

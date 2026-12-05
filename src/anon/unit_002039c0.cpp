@@ -51,11 +51,11 @@ namespace n00203a40 {
 // 0x001dc790: definition moved into src/anon/unit_001dbfd8.cpp
 
 // VU0 random: five vrnext steps seeded with -1, plus 1.0 (hand-written VU0 macro code).
-f32 vu_const_5f(void) asm("vu_const_5f");
+f32 vu0_rand01_a(void) asm("vu0_rand01_a");
 // 0x001dc790: definition moved into src/anon/unit_001dbfd8.cpp
 
 // VU0 random: five vrnext steps seeded with -1, plus 1.0 (hand-written VU0 macro code).
-f32 vu_const_5f(void) {  // vu_const_5f
+f32 vu0_rand01_a(void) {  // vu0_rand01_a
     u32 r;
     asm volatile(
         "addi $8, $0, -1\n\tqmtc2 $8, $vf2\n\t"
@@ -86,7 +86,7 @@ s32 megabirth_rand_spread_s8(u32 a0) {
     u32 t7 = s0 << 1;
     f32 f20 = (f32)(s32)t7;
     s0 = s0 >> 1;
-    f32 f0 = vu_const_5f();  // vu_const_5f
+    f32 f0 = vu0_rand01_a();  // vu0_rand01_a
     f20 = f20 * f0;
     f0 = (f32)(s32)s0;
     f20 = f20 - f0;

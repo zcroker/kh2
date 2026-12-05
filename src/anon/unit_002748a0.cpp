@@ -2092,7 +2092,7 @@ void cmability_fade_out_sub_win(...) asm("cmability_fade_out_sub_win");
 /*TARGET 002770a8*/
 // 0x002674f8: definition moved into src/anon/unit_00265580.cpp
 
-void Tz_CmStat_FadeOutAll() asm("_ZN2Tz6CmStat10FadeOutAllEv");
+void Tz_CmStat_FadeOutAll() asm("Tz__CmAbility__FadeOutAll");
 void Tz_CmStat_FadeOutAll() {
     u32 mode = func_00287bc0();
     if ((u32)(mode - 15) >= 5) {

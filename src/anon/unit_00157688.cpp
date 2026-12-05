@@ -297,7 +297,7 @@ namespace g8 {
 struct Sub4 { u8 pad[396]; void* owner; s32 f400; };
 void func_00156408(u8*) asm("func_00156408");
 s32 gauge_player_sheet_mode_is_zero(u8*) asm("gauge_player_sheet_mode_is_zero");
-s32 func_00156030(u8*) asm("func_00156030");
+s32 gauge_player_sheet_mode_is_4(u8*) asm("gauge_player_sheet_mode_is_4");
 s32 state_code_is_2(u8*) asm("state_code_is_2");  // state_code_is_2
 s32 state_code_is_3(u8*) asm("state_code_is_3");  // state_code_is_3
 void func_00155d80(u8*) asm("func_00155d80");
@@ -316,15 +316,15 @@ u32 func_0013d7e0(void) asm("func_0013d7e0");
 s32 dk__Obj2D__checkDoubleCreate(u8*) asm("dk__Obj2D__checkDoubleCreate");
 s32 func_00139d78(Sub4*) asm("func_00139d78");
 void dk__Sprite__create(Sub4*, s32, u32, u32, s32, u32) asm("dk__Sprite__create");
-void func_001396b0(Sub4*) asm("func_001396b0");
-void func_0031a260(Sub4*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(Sub4*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(Sub4*, s32) asm("dk_sprite_set_parent");
 
 void dk__GAUGE_PLAYER__updateDrive(u8* p) asm("dk__GAUGE_PLAYER__updateDrive");
 void dk__GAUGE_PLAYER__updateDrive(u8* p)
 {
     func_00156408(p);
     if (gauge_player_sheet_mode_is_zero(p)) return;
-    if (!func_00156030(p)) {
+    if (!gauge_player_sheet_mode_is_4(p)) {
         if (state_code_is_2(p) || state_code_is_3(p)) {  // state_code_is_2
             s32 a = 0;
             s32 b = 0;
@@ -364,11 +364,11 @@ void dk__GAUGE_PLAYER__updateDrive(u8* p)
             if (!func_00139d78(s)) {
                 dk__Sprite__create(s, 7000, h, w, 22, c);
                 s->owner = p + 11648;
-                func_001396b0(s);
+                dk__Obj2D__DoubleSuicideOn(s);
                 if (s->owner) {
                     s->f400 = 0;
-                    func_001396b0(s);
-                    if (s->f400) func_0031a260(s, 0);
+                    dk__Obj2D__DoubleSuicideOn(s);
+                    if (s->f400) dk_sprite_set_parent(s, 0);
                 }
             }
             p[15608] = 0;

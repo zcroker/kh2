@@ -112,8 +112,8 @@ struct E2a9c40 { u16 a; u16 id; u8 pad[12]; };
 struct T2a9c40 { u8 pad[8]; s32 n; u8 pad2[4]; E2a9c40 e[1]; };
 T2a9c40* func_00294000_2a9c40(s32) asm("func_00294000");
 s32 Tz__JmQuest__GetQuestStat(E2a9c40*) asm("Tz__JmQuest__GetQuestStat");
-s32 Tz__JmNewInfo__CheckQuest(u32 id) asm("Tz__JmNewInfo__CheckQuest");
-s32 Tz__JmNewInfo__CheckQuest(u32 id)
+s32 jmquest_is_quest_active(u32 id) asm("jmquest_is_quest_active");
+s32 jmquest_is_quest_active(u32 id)
 {
     s32 i = 0;
     s32 r = 0;
@@ -174,7 +174,7 @@ void Tz__JmNewInfo__CheckChara(...) asm("Tz__JmNewInfo__CheckChara");
 void Tz__JmNewInfo__CheckAnsem(...) asm("Tz__JmNewInfo__CheckAnsem");
 void Tz__JmNewInfo__CheckAlbum(...) asm("Tz__JmNewInfo__CheckAlbum");
 void Tz__JmNewInfo__CheckBattle(...) asm("Tz__JmNewInfo__CheckBattle");
-void jmnewinfo_check_quest(...) asm("jmnewinfo_check_quest");
+void Tz__JmNewInfo__CheckQuest(...) asm("Tz__JmNewInfo__CheckQuest");
 void Tz__JmNewInfo__CheckMiniGame(...) asm("Tz__JmNewInfo__CheckMiniGame");
 void Tz__JmNewInfo__CheckTreasure(...) asm("Tz__JmNewInfo__CheckTreasure");
 void Tz__JmNewInfo__CheckNavi(...) asm("Tz__JmNewInfo__CheckNavi");
@@ -186,7 +186,7 @@ void JmNewInfo::CheckAll() {
     Tz__JmNewInfo__CheckAnsem();
     Tz__JmNewInfo__CheckAlbum();
     Tz__JmNewInfo__CheckBattle();
-    jmnewinfo_check_quest();
+    Tz__JmNewInfo__CheckQuest();
     Tz__JmNewInfo__CheckMiniGame();
     Tz__JmNewInfo__CheckTreasure();
     Tz__JmNewInfo__CheckNavi();
@@ -713,8 +713,8 @@ T2aabe8* func_00294000_2aabe8(s32) asm("func_00294000");
 JmSram* func_002a9d68_2aabe8() asm("func_002a9d68");
 s32 func_002a99c8_2aabe8(E2aabe8*) asm("Tz__JmQuest__GetQuestStat");
 extern JmSram* D_0035f610_2aabe8 asm("D_0035f610");
-void jmnewinfo_check_quest() asm("jmnewinfo_check_quest");
-void jmnewinfo_check_quest()
+void Tz__JmNewInfo__CheckQuest() asm("Tz__JmNewInfo__CheckQuest");
+void Tz__JmNewInfo__CheckQuest()
 {
     s32 i = 0;
     JmSram* save = func_002a9d68_2aabe8();

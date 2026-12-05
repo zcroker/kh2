@@ -1311,8 +1311,8 @@ struct Obj
 };
 Obj *Tz__MenuItem__start(s32, s32, s32, s32, s32, s32) asm("Tz__MenuItem__start");
 s32 func_002891b8(s32, s32) asm("_ZN2Tz6Select10GetItemPtrEi");
-void func_001396b0(Obj *) asm("_ZN2Tz6Select10BeginLeaveEz");
-void func_0031a260(Obj *, s32) asm("_ZN2Tz6Select7SetFlagEz");
+void dk__Obj2D__DoubleSuicideOn(Obj *) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(Obj *, s32) asm("dk_sprite_set_parent");
 void func_00139620(Obj *) asm("_ZN2dk5Obj2D17getSeqPraramXYOffEv");
 void func_00139660(Obj *) asm("_ZN2dk5Obj2D19getParentSeqColorOnEv");
 void func_00139688(Obj *) asm("_ZN2dk5Obj2D21getParentSeqAlphaOnlyEv");
@@ -1366,14 +1366,14 @@ void Tz__CmSLBase__SetupListGra(void)
       Obj *o = Tz__MenuItem__start(a, c, b, D_0035f664, -1, new_var2);
       D_0035f690[i][j] = o;
       (*o).a18c = func_002891b8(D_0035f64c, j);
-      func_001396b0(o);
+      dk__Obj2D__DoubleSuicideOn(o);
       if (o->a18c != new_var2)
       {
         o->a190 = new_var2;
-        func_001396b0(o);
+        dk__Obj2D__DoubleSuicideOn(o);
         if (o->a190 != (new_var2 * new_var2))
         {
-          func_0031a260(o, new_var2);
+          dk_sprite_set_parent(o, new_var2);
  do { } while (new_var2);
         }
       }

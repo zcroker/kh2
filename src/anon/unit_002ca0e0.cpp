@@ -388,7 +388,7 @@ void dk__WM_GLANDING__drawSelectDeparture(WMGlanding* a0) {
 
     u32 v0 = func_002891d0(s1);
     Tz__LightCur__setParent(s2, v0);  // record_set_value_refresh
-    func_001396b0(s2);
+    dk__Obj2D__DoubleSuicideOn(s2);
 }
 }  // namespace n002ca6f8
 
@@ -445,7 +445,7 @@ u32 Tz__LightCur__Create(...) asm("Tz__LightCur__Create");
 u32 func_002891d0(...) asm("func_002891d0");
 u32 Tz__LightCur__setParent(...) asm("Tz__LightCur__setParent");
 // record_set_value_refresh
-u32 func_001396b0(...) asm("func_001396b0");
+u32 dk__Obj2D__DoubleSuicideOn(...) asm("dk__Obj2D__DoubleSuicideOn");
 struct W319C { void f(s32, s32) asm("select_init_with_tables"); };
 
 void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) asm("dk__WM_GLANDING__createSelectDeparture");
@@ -485,7 +485,7 @@ void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) {
     Tz__MenuCursor__SetPri(30040, -1);
     Tz__LightCur__Create(&p->light_cur, 30050, 1, 1, &p->layout, D_00375838, 0);
     Tz__LightCur__setParent((u8*)&p->light_cur, func_002891d0(s2));  // record_set_value_refresh
-    func_001396b0((u8*)&p->light_cur);
+    dk__Obj2D__DoubleSuicideOn((u8*)&p->light_cur);
 }
 }  // namespace n002ca828
 

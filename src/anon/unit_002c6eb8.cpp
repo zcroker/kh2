@@ -170,8 +170,8 @@ void dk__WM_LANDING_INFO__setupKey(W1722Menu*, s32) asm("dk__WM_LANDING_INFO__se
 void dk__Sprite__create(W1722Sprite*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
 u8* get_global_35c638(void) asm("get_global_35c638");
 s32 dk__WM_LANDING__makeNumber(s32, s32, s32*) asm("dk__WM_LANDING__makeNumber");
-void func_001396b0(W1722Sprite*) asm("func_001396b0");
-void func_0031a260(W1722Sprite*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(W1722Sprite*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(W1722Sprite*, s32) asm("dk_sprite_set_parent");
 void func_00139660(W1722Sprite*) asm("func_00139660");
 void func_00139688(W1722Sprite*) asm("func_00139688");
 void func_00138c68(W1722Sprite*, s32, s32) asm("func_00138c68");
@@ -196,12 +196,12 @@ static inline void W1722CreateMsg(W1722Sprite* s, s32 a, s32 b, s32 c, s32 d, s3
 }
 static inline void W1722SetParent(W1722Sprite* s, W1722Sprite* p) {
     s->parent = p;
-    func_001396b0(s);
+    dk__Obj2D__DoubleSuicideOn(s);
     if (s->parent != 0) {
         s->m190 = 0;
-        func_001396b0(s);
+        dk__Obj2D__DoubleSuicideOn(s);
         if (s->m190 != 0) {
-            func_0031a260(s, 0);
+            dk_sprite_set_parent(s, 0);
         }
     }
 }
@@ -290,7 +290,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
             func_00139660(&self->numA[j]);
             func_00139688(&self->numA[j]);
             func_00138c68(&self->numA[j], x, 0);
-            func_001396b0(&self->numA[j]);
+            dk__Obj2D__DoubleSuicideOn(&self->numA[j]);
             x += func_0023aa98(self->numA[j].seq);
         }
     }
@@ -304,7 +304,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
         func_00139660(&self->numB[i]);
         func_00139688(&self->numB[i]);
         func_00138c68(&self->numB[i], ofs, 0);
-        func_001396b0(&self->numB[i]);
+        dk__Obj2D__DoubleSuicideOn(&self->numB[i]);
         ofs += func_0023aa98(self->numB[i].seq);
     }
 
@@ -313,7 +313,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
     func_00139660(sep);
     func_00139688(sep);
     func_00138c68(sep, ofs, 0);
-    func_001396b0(sep);
+    dk__Obj2D__DoubleSuicideOn(sep);
     m = self;
     ofs += func_0023aa98(m->sep.seq);
 
@@ -324,7 +324,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
         func_00139660(&m->numC[i]);
         func_00139688(&m->numC[i]);
         func_00138c68(&m->numC[i], ofs, 0);
-        func_001396b0(&m->numC[i]);
+        dk__Obj2D__DoubleSuicideOn(&m->numC[i]);
         ofs += func_0023aa98(m->numC[i].seq);
     }
 
@@ -415,8 +415,8 @@ void dk__WM_LANDING_INFO__setupKey(W1722Menu*, s32) asm("dk__WM_LANDING_INFO__se
 void dk__Sprite__create(W1722Sprite*, s32, s32, s32, s32, s32) asm("dk__Sprite__create");
 u8* get_global_35c638(void) asm("get_global_35c638");
 s32 dk__WM_LANDING__makeNumber(s32, s32, s32*) asm("dk__WM_LANDING__makeNumber");
-void func_001396b0(W1722Sprite*) asm("func_001396b0");
-void func_0031a260(W1722Sprite*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(W1722Sprite*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(W1722Sprite*, s32) asm("dk_sprite_set_parent");
 void func_00139660(W1722Sprite*) asm("func_00139660");
 void func_00139688(W1722Sprite*) asm("func_00139688");
 void func_00138c68(W1722Sprite*, s32, s32) asm("func_00138c68");
@@ -441,12 +441,12 @@ static inline void W1722CreateMsg(W1722Sprite* s, s32 a, s32 b, s32 c, s32 d, s3
 }
 static inline void W1722SetParent(W1722Sprite* s, W1722Sprite* p) {
     s->parent = p;
-    func_001396b0(s);
+    dk__Obj2D__DoubleSuicideOn(s);
     if (s->parent != 0) {
         s->m190 = 0;
-        func_001396b0(s);
+        dk__Obj2D__DoubleSuicideOn(s);
         if (s->m190 != 0) {
-            func_0031a260(s, 0);
+            dk_sprite_set_parent(s, 0);
         }
     }
 }
@@ -535,7 +535,7 @@ void func_002c77b8(W1722Menu* self, s32 kind) {
             func_00139660(&self->numA[j]);
             func_00139688(&self->numA[j]);
             func_00138c68(&self->numA[j], x, 0);
-            func_001396b0(&self->numA[j]);
+            dk__Obj2D__DoubleSuicideOn(&self->numA[j]);
             x += func_0023aa98(self->numA[j].seq);
         }
     }
@@ -549,7 +549,7 @@ void func_002c77b8(W1722Menu* self, s32 kind) {
         func_00139660(&self->numB[i]);
         func_00139688(&self->numB[i]);
         func_00138c68(&self->numB[i], ofs, 0);
-        func_001396b0(&self->numB[i]);
+        dk__Obj2D__DoubleSuicideOn(&self->numB[i]);
         ofs += func_0023aa98(self->numB[i].seq);
     }
 
@@ -558,7 +558,7 @@ void func_002c77b8(W1722Menu* self, s32 kind) {
     func_00139660(sep);
     func_00139688(sep);
     func_00138c68(sep, ofs, 0);
-    func_001396b0(sep);
+    dk__Obj2D__DoubleSuicideOn(sep);
     m = self;
     ofs += func_0023aa98(m->sep.seq);
 
@@ -569,7 +569,7 @@ void func_002c77b8(W1722Menu* self, s32 kind) {
         func_00139660(&m->numC[i]);
         func_00139688(&m->numC[i]);
         func_00138c68(&m->numC[i], ofs, 0);
-        func_001396b0(&m->numC[i]);
+        dk__Obj2D__DoubleSuicideOn(&m->numC[i]);
         ofs += func_0023aa98(m->numC[i].seq);
     }
 

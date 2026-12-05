@@ -28,7 +28,7 @@ struct Bk203b48 { u8 pad0[16]; Md203b48* models; u8 pad20[4]; Vs203b48* sets; };
 typedef struct { s16 x, y, z; } Vx203b48;
 extern Wk203b48* D_01d9e6e8;
 extern Bk203b48* D_01d9e6e4;
-f32 vu_const_5f(void);
+f32 vu0_rand01_a(void);
 s8 megabirth_rand_spread_s8(u8);
 void fill_words(void*, s32, s32);
 void sceVu0UnitMatrix(f32*);
@@ -61,7 +61,7 @@ void megabirth_birth(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, 
         dir[2] = p->f148;
         dir[3] = 0.0f;
         for (i = 0; i < 3; i++) {
-            ang[i] = sz2 * vu_const_5f() - sz;
+            ang[i] = sz2 * vu0_rand01_a() - sz;
             ang[i] = ang[i] * 3.1415927f / 180.0f;
         }
         if ((u8)(p->b38 - 2) < 2) {
@@ -84,20 +84,20 @@ void megabirth_birth(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, 
         if (rad == 0.0f) break;
         switch (p->b200) {
         case 1:
-            vu_const_5f();
-            rad = p->f184 * vu_const_5f();
+            vu0_rand01_a();
+            rad = p->f184 * vu0_rand01_a();
             break;
         case 2:
-            rad = p->f184 * vu_const_5f() * vu_const_5f();
+            rad = p->f184 * vu0_rand01_a() * vu0_rand01_a();
             break;
         case 3:
-            rad = p->f184 - p->f184 * vu_const_5f() * vu_const_5f() * 0.7f;
+            rad = p->f184 - p->f184 * vu0_rand01_a() * vu0_rand01_a() * 0.7f;
             break;
         case 4:
-            rad = p->f184 * vu_const_5f() * vu_const_5f() * vu_const_5f() * vu_const_5f();
+            rad = p->f184 * vu0_rand01_a() * vu0_rand01_a() * vu0_rand01_a() * vu0_rand01_a();
             break;
         case 5:
-            rad = p->f184 - p->f184 * vu_const_5f() * vu_const_5f() * vu_const_5f() * 0.5f;
+            rad = p->f184 - p->f184 * vu0_rand01_a() * vu0_rand01_a() * vu0_rand01_a() * 0.5f;
             break;
         }
         vec3_scale_by_f12(rad, pt->pos, pt->vel);
@@ -108,36 +108,36 @@ void megabirth_birth(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, 
         switch (p->b200) {
         default:
         case 0:
-            for (i = 0; i < 3; i++) pt->pos[i] = p->f184 * vu_const_5f() - half;
+            for (i = 0; i < 3; i++) pt->pos[i] = p->f184 * vu0_rand01_a() - half;
             break;
         case 1:
-            vu_const_5f();
-            for (i = 0; i < 3; i++) pt->pos[i] = p->f184 * vu_const_5f() - half;
+            vu0_rand01_a();
+            for (i = 0; i < 3; i++) pt->pos[i] = p->f184 * vu0_rand01_a() - half;
             break;
         case 2:
             for (i = 0; i < 3; i++) {
-                r = p->f184 * vu_const_5f() * vu_const_5f();
+                r = p->f184 * vu0_rand01_a() * vu0_rand01_a();
                 r = r - half;
                 pt->pos[i] = r;
             }
             break;
         case 3:
             for (i = 0; i < 3; i++) {
-                r = p->f184 * vu_const_5f() * vu_const_5f();
+                r = p->f184 * vu0_rand01_a() * vu0_rand01_a();
                 r = r * 0.7f;
                 pt->pos[i] = p->f184 - r - half;
             }
             break;
         case 4:
             for (i = 0; i < 3; i++) {
-                r = p->f184 * vu_const_5f() * vu_const_5f() * vu_const_5f() * vu_const_5f();
+                r = p->f184 * vu0_rand01_a() * vu0_rand01_a() * vu0_rand01_a() * vu0_rand01_a();
                 r = r - half;
                 pt->pos[i] = r;
             }
             break;
         case 5:
             for (i = 0; i < 3; i++) {
-                r = p->f184 * vu_const_5f() * vu_const_5f() * vu_const_5f();
+                r = p->f184 * vu0_rand01_a() * vu0_rand01_a() * vu0_rand01_a();
                 r = r * 0.5f;
                 pt->pos[i] = p->f184 - r - half;
             }
@@ -160,32 +160,32 @@ void megabirth_birth(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, 
             vx = ((Vx203b48*)verts)[vs->idx[ob->h98++]];
             break;
         case 1:
-            vu_const_5f();
-            r = vu_const_5f();
+            vu0_rand01_a();
+            r = vu0_rand01_a();
             goto pick;
         case 2:
-            r = vu_const_5f();
-            r = r * vu_const_5f();
-            r = r * vu_const_5f();
+            r = vu0_rand01_a();
+            r = r * vu0_rand01_a();
+            r = r * vu0_rand01_a();
             goto pick;
         case 3:
-            r = vu_const_5f();
-            r = r * vu_const_5f();
-            r = r * vu_const_5f();
+            r = vu0_rand01_a();
+            r = r * vu0_rand01_a();
+            r = r * vu0_rand01_a();
             r = __truncdfsf2(__subdf3(1.0, fptodp(r)));
             goto pick;
         case 4:
-            r = vu_const_5f();
-            r = r * vu_const_5f();
-            r = r * vu_const_5f();
-            r = r * vu_const_5f();
+            r = vu0_rand01_a();
+            r = r * vu0_rand01_a();
+            r = r * vu0_rand01_a();
+            r = r * vu0_rand01_a();
             goto pick;
         case 5:
-            r = vu_const_5f();
-            r = r * vu_const_5f();
-            r = r * vu_const_5f();
-            r = r * vu_const_5f();
-            r = r * vu_const_5f();
+            r = vu0_rand01_a();
+            r = r * vu0_rand01_a();
+            r = r * vu0_rand01_a();
+            r = r * vu0_rand01_a();
+            r = r * vu0_rand01_a();
             r = __truncdfsf2(__subdf3(1.0, fptodp(r)));
         pick:
             if (!(ob->h98 < vs->count)) ob->h98 = 0;
@@ -220,9 +220,9 @@ void megabirth_birth(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, 
     pt->h46 = p->f124 * 32768.0f / 180.0f;
     pt->h48 = p->f128 * 32768.0f / 180.0f;
     if (p->b203) {
-        pt->h50 = vu_const_5f() * p->f136 * 32768.0f / 180.0f;
+        pt->h50 = vu0_rand01_a() * p->f136 * 32768.0f / 180.0f;
         if ((p->b203 & 1) && (p->b203 & 2)) {
-            if (0.5f < vu_const_5f()) pt->h50 = -pt->h50;
+            if (0.5f < vu0_rand01_a()) pt->h50 = -pt->h50;
         } else if (p->b203 & 2) {
             pt->h50 = -pt->h50;
         }
@@ -235,9 +235,9 @@ void megabirth_birth(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, 
     pt->f64 = p->f92;
     if (p->b202) {
         if (p->b202 & 0x20) {
-            pt->f68 = pt->f72 = vu_const_5f() * p->f112;
+            pt->f68 = pt->f72 = vu0_rand01_a() * p->f112;
             if ((p->b202 & 1) && (p->b202 & 2)) {
-                if (0.5f < vu_const_5f()) {
+                if (0.5f < vu0_rand01_a()) {
                     pt->f68 = -pt->f68;
                     pt->f72 = -pt->f72;
                 }
@@ -246,11 +246,11 @@ void megabirth_birth(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, 
                 pt->f72 = -pt->f72;
             }
         } else {
-            pt->f68 = vu_const_5f() * p->f112;
-            pt->f72 = vu_const_5f() * p->f116;
+            pt->f68 = vu0_rand01_a() * p->f112;
+            pt->f72 = vu0_rand01_a() * p->f116;
             if ((p->b202 & 1) && (p->b202 & 2)) {
-                if (0.5f < vu_const_5f()) pt->f68 = -pt->f68;
-                if (0.5f < vu_const_5f()) pt->f72 = -pt->f72;
+                if (0.5f < vu0_rand01_a()) pt->f68 = -pt->f68;
+                if (0.5f < vu0_rand01_a()) pt->f72 = -pt->f72;
             } else if (p->b202 & 2) {
                 pt->f68 = -pt->f68;
                 pt->f72 = -pt->f72;
@@ -269,20 +269,20 @@ void megabirth_birth(void* e, Ob203b48* ob, Pr203b48* p, u8* col, Pt203b48* pt, 
     case 0:
         break;
     case 1:
-        if (0.5f < vu_const_5f()) pt->f52 = -pt->f52;
+        if (0.5f < vu0_rand01_a()) pt->f52 = -pt->f52;
         break;
     case 2:
-        if (0.5f < vu_const_5f()) pt->f56 = -pt->f56;
+        if (0.5f < vu0_rand01_a()) pt->f56 = -pt->f56;
         break;
     case 3:
-        if (0.5f < vu_const_5f()) pt->f52 = -pt->f52;
-        if (0.5f < vu_const_5f()) pt->f56 = -pt->f56;
+        if (0.5f < vu0_rand01_a()) pt->f52 = -pt->f52;
+        if (0.5f < vu0_rand01_a()) pt->f56 = -pt->f56;
         break;
     }
     pt->f76 = p->f164;
     pt->f80 = p->f176;
-    if (p->f172 != 0.0f) pt->f76 += (p->f172 + p->f172) * vu_const_5f() - p->f172;
-    if (p->f216 != 0.0f) pt->f80 += (p->f216 + p->f216) * vu_const_5f() - p->f216;
+    if (p->f172 != 0.0f) pt->f76 += (p->f172 + p->f172) * vu0_rand01_a() - p->f172;
+    if (p->f216 != 0.0f) pt->f80 += (p->f216 + p->f216) * vu0_rand01_a() - p->f216;
     if (!p->h34) pt->h38 = -1;
     else pt->h38 = p->h34;
     pt->b44 = 0;

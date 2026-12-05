@@ -21,7 +21,7 @@ extern u8 D_0032b998_b asm("D_0032b998");
 void func_00170a50(void);
 void YS__FieldInit(void);
 extern u32 D_0032b994_w asm("D_0032b994");
-void func_00104da0(u32);
+void area_start_thread(u32);
 void area_start_by_entrance(u8, u8, u8);
 extern u8 D_0032bb30[];
 extern s8 D_0032bb10;
@@ -40,7 +40,7 @@ void func_00102a70(TASK* t) {
     if (D_0032b998_b) func_00170a50();
     YS__FieldInit();
     if (D_0032b994_w) {
-        func_00104da0(D_0032b994_w);
+        area_start_thread(D_0032b994_w);
         D_0032b994_w = 0;
     } else {
         area_start_by_entrance(D_0032bb30[12], D_0032bb30[13], D_0032bb30[14]);

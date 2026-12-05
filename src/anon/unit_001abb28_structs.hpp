@@ -55,7 +55,7 @@ struct YsWinTail {
 };
 U1ABB_SIZE(YsWinTail, 0x15c);
 
-// Tutorial part (0x164 bytes): ctor YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL.
+// Tutorial part (0x164 bytes): ctor ys_window_tutorial_part_ctor.
 struct YsWinTutorialPart {
     u32 on;              // 0x00
     s32 x;               // 0x04

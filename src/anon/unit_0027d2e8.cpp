@@ -201,8 +201,8 @@ s32 func_0027d488(s32, s32) asm("func_0027d488");
 void func_0028dcc0(u8*, s32) asm("func_0028dcc0");
 s32 func_00289358(u32) asm("func_00289358");
 void func_00138c10(u8*, s32) asm("func_00138c10");
-void func_001396b0(u8*) asm("func_001396b0");
-void func_0031a260(u8*, s32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(u8*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(u8*, s32) asm("dk_sprite_set_parent");
 u8* func_002891d0(u32) asm("func_002891d0");
 void Tz__LightCur__setParent(u8*, s32) asm("Tz__LightCur__setParent");
 /*TARGET 0027d5d8*/
@@ -228,11 +228,11 @@ void Tz__CmConfig__UpdateActive(void)
         if (cur == func_0027d488(a, b) && !func_00289358(D_0035f01c)) return;
         func_00138c10(w, D_01e21ef0->h4);
         *(s32*)(w + 396) = func_0027d488(a, b);
-        func_001396b0(w);
+        dk__Obj2D__DoubleSuicideOn(w);
         if (*(s32*)(w + 396)) {
             *(s32*)(w + 400) = 0;
-            func_001396b0(w);
-            if (*(s32*)(w + 400)) func_0031a260(w, 0);
+            dk__Obj2D__DoubleSuicideOn(w);
+            if (*(s32*)(w + 400)) dk_sprite_set_parent(w, 0);
         }
         if (!func_00139d78(D_0035f050)) return;
         s32 v = *(s32*)(D_0035f050 + 396);

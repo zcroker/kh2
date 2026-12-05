@@ -44,7 +44,7 @@ void Tz__MenuCursor__SetPri(s32, s32) asm("Tz__MenuCursor__SetPri");
 void Tz__LightCur__Create(void*, s32, s32, s32, void*, void*, s32) asm("Tz__LightCur__Create");
 s32 func_002891d0(void*) asm("func_002891d0");
 void Tz__LightCur__setParent(void*, s32) asm("Tz__LightCur__setParent");
-void func_001396b0(void*) asm("func_001396b0");
+void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void dk__WM_LANDING__createSelectDeparture(u8* p) asm("dk__WM_LANDING__createSelectDeparture");
 void dk__WM_LANDING__createSelectDeparture(u8* p) {
     D_0035f3d4 = 30020;
@@ -74,7 +74,7 @@ void dk__WM_LANDING__createSelectDeparture(u8* p) {
     Tz__MenuCursor__SetPri(30040, -1);
     Tz__LightCur__Create(p + 876, 30050, 1, 1, p + 28, D_00375598, 0);
     Tz__LightCur__setParent(p + 876, func_002891d0(g));                             
-    func_001396b0(p + 876);
+    dk__Obj2D__DoubleSuicideOn(p + 876);
 }
 }  // namespace n002c4ca8
 

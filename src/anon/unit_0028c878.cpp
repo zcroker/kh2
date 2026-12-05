@@ -130,7 +130,7 @@ namespace Tz {
 extern u32 D_0035f3fc_sel asm("D_0035f3fc");
 extern u32 D_0035f3f8_sel asm("D_0035f3f8");
 extern u32 D_0035f40c_sel asm("D_0035f40c");
-void func_001396b0_sel(u32) asm("func_001396b0");
+void func_001396b0_sel(u32) asm("dk__Obj2D__DoubleSuicideOn");
 bool MenuCursor::isInit() { return D_0035f3f8_sel != 0; }
 }  // namespace Tz
 
@@ -253,8 +253,8 @@ u32 get_table_entry(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_table_entry
 
 // 0028cf28 (from src/anon/batch_w42.cpp)
 namespace n0028cf28 {
-void select_begin_leave(void*) asm("_ZN2Tz6Select10BeginLeaveEz");
-void select_set_flag(void*, s32) asm("_ZN2Tz6Select7SetFlagEz");
+void select_begin_leave(void*) asm("dk__Obj2D__DoubleSuicideOn");
+void select_set_flag(void*, s32) asm("dk_sprite_set_parent");
 extern u8* D_0035f3fc asm("D_0035f3fc");
 void Tz__MenuCursor__SetParent(s32 i, s32 v) asm("Tz__MenuCursor__SetParent");
 void Tz__MenuCursor__SetParent(s32 i, s32 v)
@@ -275,7 +275,7 @@ namespace Tz {
 extern u32 D_0035f3fc_sel asm("D_0035f3fc");
 extern u32 D_0035f3f8_sel asm("D_0035f3f8");
 extern u32 D_0035f40c_sel asm("D_0035f40c");
-void func_001396b0_sel(u32) asm("func_001396b0");
+void func_001396b0_sel(u32) asm("dk__Obj2D__DoubleSuicideOn");
 void MenuCursor::SetParentSeq(s32 index, YI::SEQUENCE* seq) {
     u32 p = D_0035f3fc_sel + (u32)index * 408;
     ((Spr878*)p)->field_190 = (u32)seq;
@@ -322,7 +322,7 @@ namespace Tz {
 extern u32 D_0035f3fc_sel asm("D_0035f3fc");
 extern u32 D_0035f3f8_sel asm("D_0035f3f8");
 extern u32 D_0035f40c_sel asm("D_0035f40c");
-void func_001396b0_sel(u32) asm("func_001396b0");
+void func_001396b0_sel(u32) asm("dk__Obj2D__DoubleSuicideOn");
 u32 MenuCursor::GetPri(s32 index) {
     return *(u32*)(D_0035f40c_sel + (u32)index * 4);
 }
@@ -333,7 +333,7 @@ namespace Tz {
 extern u32 D_0035f3fc_sel asm("D_0035f3fc");
 extern u32 D_0035f3f8_sel asm("D_0035f3f8");
 extern u32 D_0035f40c_sel asm("D_0035f40c");
-void func_001396b0_sel(u32) asm("func_001396b0");
+void func_001396b0_sel(u32) asm("dk__Obj2D__DoubleSuicideOn");
 dk::Sprite* MenuCursor::GetSprite(s32 index) {
     u32 base = D_0035f3fc_sel;
     return reinterpret_cast<dk::Sprite*>(base + ((u32)index * 408));
@@ -583,8 +583,8 @@ void LightCur::Leave() {
 namespace n0028d660 {
 extern void (**D_0032b914)() asm("void");
 void func_0028d6e8(void*) asm("func_0028d6e8");
-void func_001396b0(void*) asm("func_001396b0");
-void func_0031a260(void*, u32) asm("func_0031a260");
+void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
+void dk_sprite_set_parent(void*, u32) asm("dk_sprite_set_parent");
 struct T28d { u8 p[396]; u32 f396; u32 f400; u8 p2[9]; u8 b413; };
 void Tz__LightCur__setParent(T28d* t, u32 v) asm("Tz__LightCur__setParent");
 void Tz__LightCur__setParent(T28d* t, u32 v) {  // record_set_value_refresh
@@ -592,11 +592,11 @@ void Tz__LightCur__setParent(T28d* t, u32 v) {  // record_set_value_refresh
     if (t->f396 != v) {
         t->f396 = v;
         t->b413 = 1;
-        func_001396b0(t);
+        dk__Obj2D__DoubleSuicideOn(t);
         if (t->f396) {
             t->f400 = 0;
-            func_001396b0(t);
-            if (t->f400) func_0031a260(t, 0);
+            dk__Obj2D__DoubleSuicideOn(t);
+            if (t->f400) dk_sprite_set_parent(t, 0);
         }
     }
 }
@@ -809,28 +809,28 @@ u32 Tz__MenuUtil__GetLaySeq(void* a, s16* keys, s16* vals)
 // 0028dcc0 (from src/anon/batch_w38.cpp)
 namespace n0028dcc0 {
 void MenuCursor_AttachSprite(u8*, u32) asm("_ZN2Tz10MenuCursor12AttachSpriteEz");
-void func_001396b0(void*) asm("func_001396b0");
+void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void func_00139660(void*) asm("func_00139660");
 void func_00139688(void*) asm("func_00139688");
-void func_0031a260(void*, s32) asm("func_0031a260");
+void dk_sprite_set_parent(void*, s32) asm("dk_sprite_set_parent");
 void MenuCursor_AttachSprite(u8* p, u32 s) {
     ((Spr878*)p)->field_18c = s;
-    func_001396b0(p);
+    dk__Obj2D__DoubleSuicideOn(p);
     if (((Spr878*)p)->field_18c) {
         ((Spr878*)p)->field_190 = 0;
-        func_001396b0(p);
-        if (((Spr878*)p)->field_190) func_0031a260(p, 0);
+        dk__Obj2D__DoubleSuicideOn(p);
+        if (((Spr878*)p)->field_190) dk_sprite_set_parent(p, 0);
     }
     func_00139660(p);
     func_00139688(p);
-    func_001396b0(p);
+    dk__Obj2D__DoubleSuicideOn(p);
 }
 }  // namespace n0028dcc0
 
 
 // 0028dd28 (from src/anon/auto80_199_queue.cpp)
 namespace n0028dd28 {
-u32 func_001396b0(...) asm("func_001396b0");
+u32 dk__Obj2D__DoubleSuicideOn(...) asm("dk__Obj2D__DoubleSuicideOn");
 void func_00139660(u32) asm("func_00139660");
 void func_00139688(u32) asm("func_00139688");
 u32 func_0031ac78(...) asm("func_0031ac78");
@@ -845,17 +845,17 @@ u32 field400;
 void func_0028dd28(Obj_0028dd28* self, u32 value) asm("_ZN2Tz8MenuUtil16SetSprtParentSeqEPN2dk6SpriteEPN2YI8SEQUENCEE");
 void func_0028dd28(Obj_0028dd28* self, u32 value) {
     self->field400 = value;
-    func_001396b0((u32)self);
+    dk__Obj2D__DoubleSuicideOn((u32)self);
     if (self->field400 != 0) {
         self->field396 = 0;
-        func_001396b0((u32)self);
+        dk__Obj2D__DoubleSuicideOn((u32)self);
         if (self->field396 != 0) {
             func_0031ac78((u32)self, 0);
         }
     }
     func_00139660((u32)self);
     func_00139688((u32)self);
-    func_001396b0((u32)self);
+    dk__Obj2D__DoubleSuicideOn((u32)self);
 }
 }  // namespace n0028dd28
 
