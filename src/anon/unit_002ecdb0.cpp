@@ -229,7 +229,7 @@ s32 dpcmp(u64, u64) asm("dpcmp");
 void YS__OBJ__set_movement(O*, QV*, f32) asm("YS__OBJ__set_movement");
 // copy_quad_at16_and_len
 QV kn__MotionPrototype0__calcLimitValue(O*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
-void YS__OBJ__turn_to_dir(O*, QV*) asm("YS__OBJ__turn_to_dir");
+void YS__OBJ__turn_to_dir(O*, QV*, f32) asm("YS__OBJ__turn_to_dir");
 QV action_adjust_height_to_floor(O*, QV*, f32, f32) asm("action_adjust_height_to_floor");
 /*TARGET 002ed068*/
 QV Ts__ACTION_LIMIT_HOVER__calc_movement(void* unused, O* o) asm("Ts__ACTION_LIMIT_HOVER__calc_movement");
@@ -244,8 +244,7 @@ QV Ts__ACTION_LIMIT_HOVER__calc_movement(void* unused, O* o) {
     f32 t = (D_00363630.f24 < o->v16.w) ? D_00363630.f16 : D_00363630.f20;
     r = kn__MotionPrototype0__calcLimitValue(o, D_00363630.f12, 1.0f - t);
     f32 d = dot3(&r);
-    register f32 z asm("$f12") = 0.0f;
-    if (z < d) YS__OBJ__turn_to_dir(o, &r);
+    if (0.0f < d) YS__OBJ__turn_to_dir(o, &r, 0.0f);
     r = action_adjust_height_to_floor(o, &r, D_00363630.f28, D_00363630.g32);
     return r;
 }

@@ -9765,17 +9765,15 @@ void duplicate_unplaced_0019f490(u32 a0, u32 a1) {
 }
 
 void duplicate_unplaced_0019f4b8(u32 a0, u32 a1) {
-    register u32 t7 asm("$15") = (u32)(a1 >> 5);
-    a0 = (u32)((s32)a0 + (4));
-    t7 = (u32)(t7 << 2);
-    a1 = (u32)(a1 & 31u);
-    a0 = (u32)(a0 + t7);
-    register u32 t6 asm("$14") = *(u32*)((u32)a0 + (s32)(0));
-    t7 = 1u;
-    t7 = (u32)(t7 << (a1 & 31u));
-    u32 m = t7;
-    t6 = (u32)(t6 | m);
-    *(u32*)((u32)a0 + (s32)(0)) = t6;
+    u32 idx = a1 >> 5;
+    a0 += 4;
+    idx <<= 2;
+    a1 &= 31;
+    a0 += idx;
+    u32 val = *(u32*)a0;
+    u32 mask = 1u << a1;
+    val |= mask;
+    *(u32*)a0 = val;
 }
 
 void func_0019f578(u32 a0) {
