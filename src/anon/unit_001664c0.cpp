@@ -367,7 +367,7 @@ f32 dk__GAUGE_STATUS__getHpRate(u32 a0) {
     if (a0 == 0u) {
         return 0.0f;
     }
-    FrSheet* t7 = ((FrObj*)a0)->sheet;
+    YsSheet* t7 = ((FrObj*)a0)->sheet;
     u32 y = t7->max_hp;
     u32 x = t7->hp;
     return int_div_float(x, y);
@@ -382,7 +382,7 @@ f32 dk__GAUGE_STATUS__getMpRate(u32 a0) {
     if (a0 == 0u) {
         return 0.0f;
     }
-    FrSheet* t7 = ((FrObj*)a0)->sheet;
+    YsSheet* t7 = ((FrObj*)a0)->sheet;
     u32 y = t7->max_mp;
     u32 x = t7->mp;
     return int_div_float(x, y);

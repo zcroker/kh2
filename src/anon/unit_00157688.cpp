@@ -215,8 +215,8 @@ void gauge_player_update_hp_bars(u32 a0) {
 
     dk__GAUGE_PLAYER__checkHPold(s0);
     p = ((DkGaugeParty*)s0)->owner->sheet;
-    s1 = ((DkGaugeSheet*)p)->field_4;
-    s2 = ((DkGaugeSheet*)p)->field_0;
+    s1 = ((YsSheet*)p)->max_hp;
+    s2 = ((YsSheet*)p)->hp;
 
     dk__GAUGE_PLAYER__createCircle(s0, s1, 1);  // entry592_process
     dk__GAUGE_PLAYER__createBar(s0, s1, 4);
@@ -241,8 +241,8 @@ void dk__GAUGE_PLAYER__skip(u8* p) {
 
 // 157ae0
 namespace g7 {
-s32 YS__SHEET__is_mpdrive(DkGaugeSheet*) asm("_Z21YS__SHEET__is_mpdrivejjjj");
-f32 YS__SHEET__mpdrive_ratio(DkGaugeSheet*) asm("YS__SHEET__mpdrive_ratio");
+s32 YS__SHEET__is_mpdrive(YsSheet*) asm("_Z21YS__SHEET__is_mpdrivejjjj");
+f32 YS__SHEET__mpdrive_ratio(YsSheet*) asm("YS__SHEET__mpdrive_ratio");
 s32 func_00158250(u8*) asm("func_00158250");
 s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8*) asm("dk__GAUGE_PLAYER__getDriveLoopSqNum");
 void func_00138c10(u8*, s32) asm("func_00138c10");
@@ -255,7 +255,7 @@ void func_001395a8(u8*) asm("func_001395a8");
 void dk__GAUGE_PLAYER__updateMP(u8* o) asm("dk__GAUGE_PLAYER__updateMP");
 void dk__GAUGE_PLAYER__updateMP(u8* o) {
     if (YS__SHEET__is_mpdrive(DKG_SHEET(((DkGaugeParty*)o)->owner)) == 0) {
-        DkGaugeSheet* c;
+        YsSheet* c;
         u32 b;
         if (func_00158250(o)) {
             func_00138c10(o + 11648, dk__GAUGE_PLAYER__getDriveLoopSqNum(o));
@@ -268,8 +268,8 @@ void dk__GAUGE_PLAYER__updateMP(u8* o) {
             gauge_player_hide_overlay_sprite(o);
         }
         c = DKG_SHEET(((DkGaugeParty*)o)->owner);
-        u32 a = c->field_184;
-        b = c->field_180;
+        u32 a = c->max_mp;
+        b = c->mp;
         gauge_player_set_bar_scale(o, a, 9);
         gauge_player_set_bar_scale(o, b, 10);
     } else {
@@ -335,10 +335,10 @@ void dk__GAUGE_PLAYER__updateDrive(u8* p)
                 func_00138c10(p + 12472, dk__GAUGE_PLAYER__getDriveCounter(p));
             }
         } else {
-            dk__GAUGE_PLAYER__createDriveCircle(p, DKG_SHEET(((DkGaugeParty*)p)->owner)->field_1b0);
+            dk__GAUGE_PLAYER__createDriveCircle(p, DKG_SHEET(((DkGaugeParty*)p)->owner)->drive_gauge);
             func_00155d80(p);
-            DkGaugeSheet* q = DKG_SHEET(((DkGaugeParty*)p)->owner);
-            bool full = q->field_1b1 >= q->field_1b2;
+            YsSheet* q = DKG_SHEET(((DkGaugeParty*)p)->owner);
+            bool full = q->drive_count >= q->drive_count_max;
             if (full) {
                 if (!p[15609]) {
                     if (p[15608] == 1 && !func_00105300()) func_002ba2e8(33, 0);
@@ -418,6 +418,6 @@ void gauge_player_update_body(u8* p) {
     } else {
         dk__GAUGE_PLAYER__updateDrive(p);
     }
-    ((DkGaugePlayer*)p)->field_3cf0 = DKG_SHEET(((DkGaugeParty*)p)->owner)->field_1af;
+    ((DkGaugePlayer*)p)->field_3cf0 = DKG_SHEET(((DkGaugeParty*)p)->owner)->drive_form;
 }
 }  // namespace g9

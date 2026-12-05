@@ -201,7 +201,7 @@ namespace n0010f6b8 {
 s32 kn__Friend__checkHpRatio(FrObj* p, f32 scale) asm("kn__Friend__checkHpRatio");
 // Is base*scale over the limit?
 s32 kn__Friend__checkHpRatio(FrObj* p, f32 scale) {  // count_reached_threshold
-    FrSheet* l = p->sheet;
+    YsSheet* l = p->sheet;
     if (l != 0) {
         s32 n = (s32)((f32)l->max_hp * scale);
         if (l->hp < n) return 1;
@@ -225,7 +225,7 @@ s32 kn__Friend__checkMpRatio(u8* p, f32 f) asm("kn__Friend__checkMpRatio");
 s32 kn__Friend__checkMpRatio(u8* p, f32 f) {  // count_reached_threshold_b
     FrObj* o = (FrObj*)p;
     if (o->flags_7f8 & 4) return 0;
-    FrSheet* q = o->sheet;
+    YsSheet* q = o->sheet;
     if (q) {
         s32 lim = (s32)((f32)q->max_mp * f);
         if (q->mp < lim) return 1;

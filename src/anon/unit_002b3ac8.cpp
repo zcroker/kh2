@@ -824,15 +824,15 @@ void Tz__CmSLBase__SetupWarningWin(s32 code)
     } else {
         u8* o = D_0035f654_2b4dd0.p;
         T2b4dd0* t = D_0035f6cc_2b4dd0->t;
-        if (((dk::SpriteLayout*)o)->field_184 == t->h2) {
+        if (((DkSprite*)o)->anim == t->h2) {
             func_00138c10((Obj3*)o, t->h0);
-            ((dk::SpriteLayout*)D_0035f654_2b4dd0.p)->field_188 = D_0035f6cc_2b4dd0->t->h4;
+            ((DkSprite*)D_0035f654_2b4dd0.p)->sq_num = D_0035f6cc_2b4dd0->t->h4;
         }
         u8* p = D_0035f654_2b4dd0.p;
-        ((dk::SpriteMessageLayout*)p)->field_198 = func_00192048(code);
+        ((DkSpriteMessage*)p)->text = func_00192048(code);
     }
     func_00139620(D_0035f654_2b4dd0.p);
-    ((dk::SpriteMessageLayout*)D_0035f654_2b4dd0.p)->field_1b0 = 2;
+    ((DkSpriteMessage*)D_0035f654_2b4dd0.p)->align_type = 2;
     u8* sb = D_0035f654_2b4dd0.p + 24;
     *(u32*)(sb + 184) |= 8;
     D_0035f6d0_2b4dd0.b = 1;
@@ -936,7 +936,7 @@ u32 CmSLBase_isLoopWarningWin() {
 
     u8* t3 = cm_sl_warning_win;
     u8* t5 = cm_sl_seq_num_tbl;
-    u32 t6 = ((dk::SpriteLayout*)t3)->field_184;
+    u32 t6 = ((DkSprite*)t3)->anim;
     TzSLAnimSet* t4 = ((TzSLWork*)t5)->warn_anim;
     s32 t7 = (s32)t4->field_4;
 
@@ -1118,7 +1118,7 @@ u32 CmSLBase_isLoopList() {
         t7 = D_0035f658;
     }
 
-    u32 t4 = ((dk::SpriteLayout*)t7)->field_184;
+    u32 t4 = ((DkSprite*)t7)->anim;
     u8* t6 = cm_sl_seq_num_tbl;
     TzSLAnimSet* t5 = ((TzSLWork*)t6)->list_anim;
     s32 t7i = (s32)t5->field_4;
@@ -1592,7 +1592,7 @@ void Tz__CmSLBase__UpdateListMess(s32 arg0)
         s32 idx = (start + i) % cnt;
         Line* ln = &D_0035f65c[i];
         u8* ent = func_002891b8(cm_sl_list_sel, i);
-        ((dk::SpriteMessageLayout*)ent)->field_198 = Print(ln->f0, D_00374cf0, idx + 1);
+        ((DkSpriteMessage*)ent)->text = Print(ln->f0, D_00374cf0, idx + 1);
         Rec* r = &recs[idx];
         s32 n = r->info.flags;
         Info* info = &r->info;

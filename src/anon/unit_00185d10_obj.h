@@ -3,6 +3,7 @@
 // YS::BTLOBJ and YS::ACT layouts as seen through raw offsets in unit_00185d10.cpp.
 // Only the fields that unit_00185d10.cpp touches are named; everything else is padding.
 #include "../common/types.h"
+#include "../yasui/libys/sheet_obj.h"
 
 #define YS_BTL_OFFSETOF(T, f) ((u32)&((T*)0)->f)
 #define YS_BTL_CHECK(T, f, off) typedef char check_##T##_##f[(YS_BTL_OFFSETOF(T, f) == (off)) ? 1 : -1]
@@ -134,31 +135,13 @@ YS_BTL_CHECK(YsAct, flags_9c, 0x9c);
 
 #define YS_ACT(p) ((YsAct*)(p))
 
-// Object at YsSheet.field_12c.
-struct YsSheetSub12c {
-    u8 pad_0x0[0x1c];
-    f32 field_1c;          // 0x1c scaled by SHEET::mpdrive
-};
-
-// YS::SHEET (only what SHEET::mpdrive reads).
-struct YsSheet {
-    s32 field_0;           // 0x0 compared with field_4 (YS::SHEET full checks)
-    s32 field_4;           // 0x4
-    u8 pad_0x8[0x124];
-    YsSheetSub12c* field_12c; // 0x12c
-    u8 pad_0x130[0x50];
-    s32 field_180;         // 0x180 (BTLOBJ::add_mp checks field_180 + n < 0)
-    s32 field_184;         // 0x184 compared with field_180
-    u8 pad_0x188[0x304];
+// YS::SHEET layout: src/yasui/libys/sheet_obj.h (YsSheet, YsSheetSub12c).
+// SHEET::mpdrive also reads a word at this+0x48c, past the end of a sheet (0x268 bytes); kept as a local view.
+struct YsSheetMpdrive {
+    u8 pad_0x0[0x48c];
     u32 field_48c;         // 0x48c passed to func_001a1d40
 };
-YS_BTL_CHECK(YsSheetSub12c, field_1c, 0x1c);
-YS_BTL_CHECK(YsSheet, field_4, 0x4);
-YS_BTL_CHECK(YsSheet, field_12c, 0x12c);
-YS_BTL_CHECK(YsSheet, field_184, 0x184);
-typedef char check_YsSheet_size[(sizeof(YsSheet) == 0x490) ? 1 : -1];
-YS_BTL_CHECK(YsSheet, field_180, 0x180);
-YS_BTL_CHECK(YsSheet, field_48c, 0x48c);
+YS_BTL_CHECK(YsSheetMpdrive, field_48c, 0x48c);
 
 #define YS_SHEET(p) ((YsSheet*)(p))
 

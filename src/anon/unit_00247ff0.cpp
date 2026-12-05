@@ -140,8 +140,8 @@ void Tz__MUMI__Setup(void) {
             Tz__Select__SetItem(mumi_top_sel, i, 0, 0, D_0035ed54, D_00371d90[i].f12, nm, nm2);
             o = func_002891b8(mumi_top_sel, i);
             p = (VObj*)func_0023aa98(o + 24);
-            ((dk::SpriteMessageLayout*)o)->field_1b0 = Tz__MenuUtil__GetAlignType((s32)p);
-            ((dk::SpriteMessageLayout*)o)->field_1ac = func_0028ddd8((s32)p);
+            ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType((s32)p);
+            ((DkSpriteMessage*)o)->field_1ac = func_0028ddd8((s32)p);
             func_001395f8(o);
         }
     }
@@ -218,8 +218,8 @@ void Tz__MUMI__SetupSel(void) {
         u8* w = func_002891b8(mumi_sel, i);
         Tz__Select__SetExOffset(mumi_sel, i, func_0023aa78(w + 24), 0);
         u32 x = func_0023aa98(w + 24);
-        ((dk::SpriteMessageLayout*)w)->field_1b0 = Tz__MenuUtil__GetAlignType(x);
-        ((dk::SpriteMessageLayout*)w)->field_1ac = func_0028ddd8(x);
+        ((DkSpriteMessage*)w)->align_type = Tz__MenuUtil__GetAlignType(x);
+        ((DkSpriteMessage*)w)->field_1ac = func_0028ddd8(x);
         func_001395f8(w);
     }
     Tz__Select__SetCurrent(mumi_sel, sel, 1, 0, 2);
@@ -757,7 +757,7 @@ void mumi_mark_current_seen(void)
     if (!((D_0035ed69 >> i) & 1)) return;
     if (u_call4_00139d78(D_0035ed64 + i * 408)) {
         u8* o = D_0035ed64 + i * 408;
-        if (((dk::SpriteLayout*)o)->field_184 != 37) func_00138c10(o, 37);
+        if (((DkSprite*)o)->anim != 37) func_00138c10(o, 37);
     }
     Tz__SubMenu__SetNew(5, i);
 }
@@ -854,9 +854,9 @@ void func_00249508(void) {
         Alloc* al = dk_obj2d_heap->al;
         o = (u8*)(*al->vt)(al, 436, 0);
         *(void**)o = e60;
-        ((dk::SpriteLayout*)o)->flags = 0;
+        ((DkSprite*)o)->flags = 0;
         func_00239700(o + 24);
-        ((dk::SpriteMessageLayout*)o)->field_198 = 0;
+        ((DkSpriteMessage*)o)->text = 0;
         *(void**)o = e40;
         D_0035ed84 = o;
     }
@@ -868,7 +868,7 @@ void func_00249508(void) {
         *(void**)o = e60;
         func_00239700(o + 24);
         *(void**)o = e40;
-        ((dk::SpriteMessageLayout*)o)->field_198 = 0;
+        ((DkSpriteMessage*)o)->text = 0;
         D_0035ed88 = o;
     }
     v = func_001063f0(0x20, func_00103570());
@@ -885,7 +885,7 @@ void func_00249508(void) {
         register s32 m1 asm("$22") = -1;
         *p = 2;
         do {
-            ((dk::SpriteLayout*)q)->flags = 0;
+            ((DkSprite*)q)->flags = 0;
             *(void**)q = vt;
             i--;
             func_00239700(q + 0x18);
@@ -1080,8 +1080,8 @@ void Tz__TRTE__Setup(void) {
             Tz__Select__SetItem(trte_top_sel, i, 0, 0, D_0035ed78, e->f12, e, e->name);
             o = func_002891b8(trte_top_sel, i);
             p = func_0023aa98(o + 24);
-            ((dk::SpriteMessageLayout*)o)->field_1b0 = Tz__MenuUtil__GetAlignType(p);
-            ((dk::SpriteMessageLayout*)o)->field_1ac = func_0028ddd8(p);
+            ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType(p);
+            ((DkSpriteMessage*)o)->field_1ac = func_0028ddd8(p);
             func_001395f8(o);
         }
     }
@@ -1112,9 +1112,9 @@ void Tz__TRTE__Setup(void) {
         func_0028d980(D_0035ed84, 30011, 0, 0, D_0035ed78, 31, 33, 1074, 0);
         func_00139620(D_0035ed84);
         func_001395f8(D_0035ed84);
-        ((dk::SpriteLayout*)D_0035ed84)->field_195 = 1;
+        ((DkSprite*)D_0035ed84)->field_195 = 1;
         { u8* a = D_0035ed84 + 24; ((U247FF0_Seq*)a)->flags |= 8; }
-        ((dk::SpriteMessageLayout*)D_0035ed84)->field_1b0 = 2;
+        ((DkSpriteMessage*)D_0035ed84)->align_type = 2;
     }
     Tz__TRTE__CreateScore();
     func_00287bd0(0, 0);

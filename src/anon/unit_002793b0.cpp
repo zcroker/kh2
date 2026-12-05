@@ -377,10 +377,10 @@ void Tz__CmAbility__UpdateTopList(void) {
     for (s32 j = 0; j < 20; j++) {
         o = (s32)(b + j * 0x1B4 + 0x3610);
         func_00138c10(o, D_0035ef6c);
-        ((dk::SpriteMessageLayout*)o)->field_198 = 0;
+        ((DkSpriteMessage*)o)->text = 0;
         o = (s32)(b + j * 0x1B4 + 0xD30);
         func_00138c10(o, D_0035ef6c);
-        ((dk::SpriteMessageLayout*)o)->field_198 = 0;
+        ((DkSpriteMessage*)o)->text = 0;
     }
     s32 n = cm_ability_work->n;
     s32 i = 20;
@@ -394,13 +394,13 @@ void Tz__CmAbility__UpdateTopList(void) {
             r = colOf(cm_ability_work->e[i].col);
             func_00138c10(o, r);
             r = func_00259618(cm_ability_work->e[i].id, (s32)(b + 0xAE10 + cnt * 32), 1);
-            ((dk::SpriteMessageLayout*)o)->field_198 = r;
+            ((DkSpriteMessage*)o)->text = r;
             if (cm_ability_work->e[i].kind >= 0 && cm_ability_work->e[i].on) {
                 o = (s32)(b + cnt * 0x1B4 + 0xD30);
                 func_00138c10(o, func_00257140(0));
                 r = k4(cm_ability_work->e[i].kind);
                 r = func_002595b8(r, (s32)(b + 0xB110 + cnt * 4), 1);
-                ((dk::SpriteMessageLayout*)o)->field_198 = r;
+                ((DkSpriteMessage*)o)->text = r;
             }
             cnt++;
         }

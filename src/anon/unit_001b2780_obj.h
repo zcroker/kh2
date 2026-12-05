@@ -3,6 +3,7 @@
 // YS::LIMIT, CHANGEIN, CHANGEFORM). Only the fields this unit touches are named; the rest is padding.
 #include <stddef.h>
 #include "../common/types.h"
+#include "../yasui/libys/sheet_obj.h"
 
 #define U1B_CHECK(T, f, off) typedef char check_u1b_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
@@ -87,16 +88,6 @@ U1B_CHECK(YsU1bObj, field_aec, 0xaec);
 U1B_CHECK(YsU1bObj, field_b44, 0xb44);
 U1B_CHECK(YsU1bObj, field_b4c, 0xb4c);
 #define U1B_OBJ(p) ((YsU1bObj*)(p))
-
-// YS::SHEET (only the back pointers used here).
-struct YsU1bSheet {
-    u8 pad_0x0[0x25c];
-    u32 owner;               // 0x25c object the sheet belongs to
-    u8 pad_0x260[4];
-    u8* field_264;           // 0x264 (u16 at +0x58 is checked after AddExp)
-};
-U1B_CHECK(YsU1bSheet, owner, 0x25c);
-U1B_CHECK(YsU1bSheet, field_264, 0x264);
 
 // Task / thread block (TASK_MANAGER__create_thread, func_00102c18).
 struct YsU1bTask {
@@ -236,7 +227,7 @@ struct YsU1bObjData {
 };
 U1B_CHECK(YsU1bObjData, kind, 0x4);
 
-// Record behind YsU1bSheet::field_264 (passed to YS__PIERROT__AddExp).
+// Record behind YsSheet::field_264 (passed to YS__PIERROT__AddExp).
 struct YsU1bExpData {
     u8 pad_0x00[0x58];
     u16 field_58;            // 0x58 passed to func_0016be00 when non-zero

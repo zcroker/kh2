@@ -88,7 +88,7 @@ void Tz__CmEquip__DrawStockNum(s32 x, s32 y, u32 a2, u32 a3, u8* o) {
         if (n == 0) return;
         n--;
     }
-    YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, base + n * 80, ((dk::SpriteMessageLayout*)o)->field_1a8, 1);
+    YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, base + n * 80, ((DkSpriteMessage*)o)->field_1a8, 1);
     s32 px = func_0023aa18(o + 24) + x;
     s32 py = func_0023aa38(o + 24) + y;
     YS__MESSAGEDRAW__draw(buf, px, py, func_0023a918(o + 24));
@@ -974,7 +974,7 @@ void Tz__CmParty__Setup(void)
         if (func_00281180(cm_top_party_info, i)) {
             Tz__Select__SetItem(camp_menu_list_sel, n, D_0035ef68, D_0035ef64, camp_menu_lay, -1, cm_party_work->arr[n], cm_party_work->arr[n]);
             func_00138c10(func_002891b8(camp_menu_list_sel, n), cm_party_work->arr[n][2].h);
-            ((dk::SpriteLayout*)func_002891b8(camp_menu_list_sel, n))->field_188 = -1;
+            ((DkSprite*)func_002891b8(camp_menu_list_sel, n))->sq_num = -1;
             Tz__Select__SetExOffset(camp_menu_list_sel, n, -1, 0);
             func_0028dcc0(func_002891b8(camp_menu_list_sel, n), h);
             n++;

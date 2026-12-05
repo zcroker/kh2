@@ -3,6 +3,7 @@
 #define UNIT_00321728_STRUCTS_HPP
 #include "../common/types.h"
 #include <stddef.h>
+#include "../harata/libdk/sprite_obj.h"
 
 #define CHECK_OFS_321(T, f, o) typedef char check_##T##_##f[(offsetof(T, f) == (o)) ? 1 : -1]
 #define CHECK_SIZE_321(T, s) typedef char check_size_##T[(sizeof(T) == (s)) ? 1 : -1]
@@ -51,32 +52,6 @@ struct Obj3503e0 {
 CHECK_OFS_321(Obj3503e0, sub_vt, 0x9bc);
 CHECK_OFS_321(Obj3503e0, nodes, 0x9dc);
 CHECK_SIZE_321(Obj3503e0, 0x9f4);
-
-// 436-byte element (final vtable dk_sprite_message_vtable): sub-objects at +12 and +24, a word at +408.
-struct Elem436_321 {
-    u32 vt;
-    u8 pad_0x4[8];
-    u8 m0c[12];
-    u8 m18[384];
-    u32 field_198;
-    u8 pad_0x19c[24];
-};
-CHECK_OFS_321(Elem436_321, m0c, 12);
-CHECK_OFS_321(Elem436_321, m18, 24);
-CHECK_OFS_321(Elem436_321, field_198, 408);
-CHECK_SIZE_321(Elem436_321, 436);
-
-// 408-byte element (vtable dk_sprite_vtable): a word at +12, sub-object at +24.
-struct Elem408_321 {
-    u32 vt;
-    u8 pad_0x4[8];
-    u32 field_c;
-    u8 pad_0x10[8];
-    u8 m18[384];
-};
-CHECK_OFS_321(Elem408_321, field_c, 12);
-CHECK_OFS_321(Elem408_321, m18, 24);
-CHECK_SIZE_321(Elem408_321, 408);
 
 // Base of the sa__MUSICAL_* objects (440 bytes): sub-objects at +12 and +24, a word and a byte at +432/+436.
 struct MusicalBase321 {

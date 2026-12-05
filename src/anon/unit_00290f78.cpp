@@ -48,12 +48,12 @@ void* ItemStat::ClearSeq() {
         s0 = s1 + 4;
         if (u_call4_00139d78_is(s0) != 0) {
             dk_Sprite_setNum_raw_is(s0, s2);
-            ((dk::SpriteMessageLayout*)s0)->field_198 = 0;
+            ((DkSpriteMessage*)s0)->text = 0;
         }
         s0 = s1 + 2184;
         if (u_call4_00139d78_is(s0) != 0) {
             dk_Sprite_setNum_raw_is(s0, s2);
-            ((dk::SpriteMessageLayout*)s0)->field_198 = 0;
+            ((DkSpriteMessage*)s0)->text = 0;
         }
         s1 += 436;
     } while (s1 < s3);
@@ -63,7 +63,7 @@ void* ItemStat::ClearSeq() {
     do {
         if (u_call4_00139d78_is(s0) != 0) {
             dk_Sprite_setNum_raw_is(s0, s2);
-            ((dk::SpriteMessageLayout*)s0)->field_198 = 0;
+            ((DkSpriteMessage*)s0)->text = 0;
         }
         s1 -= 1;
         s0 += 436;
@@ -163,7 +163,7 @@ void Tz__ItemStat__isExist(u32 self) {
 // 00291288 (from src/anon/batch_w90.cpp)
 namespace n00291288 {
 struct VObj { void** vt; };
-typedef dk::SpriteMessageLayout SprMsg;
+typedef DkSpriteMessage SprMsg;
 s32 func_00139d78(void*) asm("func_00139d78");
 // 00265ab8: stop every active effect slot.
 typedef void (*VoidFn)(void*);
@@ -297,7 +297,7 @@ s32 item_kind_in_list(u32 a0, u32 a1) {
 
 // 00291510 (from src/anon/batch_w2457.cpp)
 namespace n00291510 {
-typedef dk::SpriteMessageLayout SprMsg;
+typedef DkSpriteMessage SprMsg;
 extern u16 D_00374548[] asm("D_00374548");
 extern u16 D_00374560[] asm("D_00374560");
 extern u32 D_00374498 asm("D_00374498");
@@ -355,7 +355,7 @@ void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
         if (mode != 0) t = D_00374560[i];
         else t = D_00374548[i];
         if (t == 0) t = D_00374548[i];
-        ((SprMsg*)e)->field_198 = func_00192048(t);
+        ((SprMsg*)e)->text = func_00192048(t);
         if (mode - 2u < 2) {
             e = obj + k * 436 + 2184;
             if (mode == 2) t = w->font_seq[11];
@@ -393,15 +393,15 @@ void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
         case 7: t = p[12]; break;
         case 8: t = ((U290ItemParam*)p)->field_2; break;
         }
-        ((SprMsg*)e)->field_1b0 = 1;
+        ((SprMsg*)e)->align_type = 1;
         if (i == 8) {
             u8* it = YS__ITEM_TABLE__Get(t);
-            if (mode == 1) ((SprMsg*)e)->field_1b0 = 2;
-            ((SprMsg*)e)->field_198 = func_00192048(((U290ItemEntry*)it)->field_8);
+            if (mode == 1) ((SprMsg*)e)->align_type = 2;
+            ((SprMsg*)e)->text = func_00192048(((U290ItemEntry*)it)->field_8);
         } else {
             if (i - 4 < 4) YS__MESSAGE__Sprintf(obj + k * 8 + 10904, &D_00374498, 100 - t);
             else YS__MESSAGE__Sprintf(obj + k * 8 + 10904, &D_003744a0, t);
-            ((SprMsg*)e)->field_198 = (u32)(obj + k * 8 + 10904);
+            ((SprMsg*)e)->text = (u32)(obj + k * 8 + 10904);
         }
         k++;
     }
@@ -453,7 +453,7 @@ void Tz__ItemStat__UpdateNewItem(u8* obj, s32 mode, s32 id1, s32 id2, s32 mask) 
         case 6: a = p2[11]; b = p1[11]; break;
         case 7: a = p2[12]; b = p1[12]; break;
         }
-        ((dk::SpriteMessageLayout*)d)->field_1b0 = 1;
+        ((DkSpriteMessage*)d)->align_type = 1;
         if (i - 4 < 4) {
             s32 r;
             if (a < b) r = 6; else r = (b < a) ? 3 : 0;
@@ -466,7 +466,7 @@ void Tz__ItemStat__UpdateNewItem(u8* obj, s32 mode, s32 id1, s32 id2, s32 mask) 
             YS__MESSAGE__Sprintf(obj + m * 8 + 0x2a98, &D_003744a0, a);
         }
         k++;
-        ((dk::SpriteMessageLayout*)d)->field_198 = (u32)(obj + m * 8 + 0x2a98);
+        ((DkSpriteMessage*)d)->text = (u32)(obj + m * 8 + 0x2a98);
     }
 }
 }  // namespace n00291918
@@ -525,7 +525,7 @@ void func_00291ba8(u8* w, s32 mode, s32 a2, s32 a3, s32 a4, s32 mask) {
         if ((u32)(i - 4) < 4) YS__MESSAGE__Sprintf((char*)(w + k * 8 + 10904), D_00374498, 100 - val);
         else YS__MESSAGE__Sprintf((char*)(w + k * 8 + 10904), D_003744a0, val);
         n++;
-        ((dk::SpriteMessageLayout*)o)->field_198 = (u32)(w + k * 8 + 10904);
+        ((DkSpriteMessage*)o)->text = (u32)(w + k * 8 + 10904);
     }
     YS__SHEET__Free(r);
 }

@@ -675,9 +675,9 @@ void Tz__JmMiniGame__CreateList(void) {
         func_00139620(a);
         func_00138c68(a, 0, x * i);
         func_0028dcc0(a, w);
-        ((dk::SpriteMessageLayout*)a)->field_1ac = 3;
+        ((DkSpriteMessage*)a)->field_1ac = 3;
         u32 f = flags | 8; /* loop-invariant: hoisted after base+1/base+2 like the original */
-        ((dk::SpriteMessageLayout*)a)->color = f;
+        ((DkSpriteMessage*)a)->color = f;
         func_00138c10(a, 2);
         a = D_0035f604 + off + 436;
         func_0028d980(a, base + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, -1, 0);
@@ -685,10 +685,10 @@ void Tz__JmMiniGame__CreateList(void) {
         func_00138c68(a, y, z);
         func_0028dcc0(a, D_0035f604 + off);
         off += 872;
-        ((dk::SpriteMessageLayout*)a)->field_1ac = 3;
-        ((dk::SpriteMessageLayout*)a)->color = f;
-        ((dk::SpriteMessageLayout*)a)->field_1b0 = 1;
-        ((dk::SpriteMessageLayout*)a)->field_198 = (u32)(D_0035f604 + i * 32 + 8720);
+        ((DkSpriteMessage*)a)->field_1ac = 3;
+        ((DkSpriteMessage*)a)->color = f;
+        ((DkSpriteMessage*)a)->align_type = 1;
+        ((DkSpriteMessage*)a)->text = (u32)(D_0035f604 + i * 32 + 8720);
         func_0028d8c0(q, base + 2, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
         func_0028dcc0(q, a);
         q += 408;

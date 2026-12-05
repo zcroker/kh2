@@ -287,15 +287,15 @@ void func_002c8550(u8* a0) {
     s32 s1 = -1;
 
     func_00138c10(s2, 154);
-    ((DkSpriteLayout*)s2)->field_188 = s1;
+    ((DkSprite*)s2)->sq_num = s1;
 
     u8* s3 = s0 + 1856;
     func_00138c10(s3, 74);
-    ((DkSpriteLayout*)s3)->field_188 = s1;
+    ((DkSprite*)s3)->sq_num = s1;
 
     s0 = s0 + 2264;
     func_00138c10(s0, 67);
-    ((DkSpriteLayout*)s0)->field_188 = s1;
+    ((DkSprite*)s0)->sq_num = s1;
 }
 }  // namespace n002c8550
 

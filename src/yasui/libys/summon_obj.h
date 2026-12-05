@@ -2,6 +2,7 @@
 
 #include "../../common/types.h"
 #include "party_obj.h"
+#include "sheet_obj.h"
 
 // Layouts as summon.cpp sees them. Only the fields summon.cpp touches are named.
 
@@ -39,13 +40,6 @@ YS_CHECK_OFFSET(YsSumObj, flags_768, 0x768);
 YS_CHECK_OFFSET(YsSumObj, field_810, 0x810);
 YS_CHECK_OFFSET(YsSumObj, field_b68, 0xb68);
 typedef char check_YsSumObj_size[(sizeof(YsSumObj) == 0xd00) ? 1 : -1];
-
-// YS::SHEET as add_hp reads it.
-struct YsSumSheet {
-    u8 pad_0x0[4];
-    s32 field_4;                // 0x04 returned by add_hp; divisor of the drive time
-};
-YS_CHECK_OFFSET(YsSumSheet, field_4, 0x4);
 
 // Float parameter block at *ys_pref_player.
 struct YsSumParam {

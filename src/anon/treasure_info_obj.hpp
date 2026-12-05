@@ -2,19 +2,7 @@
 
 #include "../common/types.h"
 #include <stddef.h>
-
-// Sprite-derived object used by the treasure info popups (dk::TREASURE_*_INFO).
-struct TreasureSpriteBase {
-    u8* vtable;             // 0x000
-    u8 pad_4[8];
-    u8 field_c[0xc];        // 0x00c
-    u8 seq[0x16c];          // 0x018
-    s32 field_184;          // 0x184
-    u8 pad_188[4];
-    void* owner;            // 0x18c
-    u32 field_190;          // 0x190
-    u8 pad_194[4];
-};
+#include "../harata/libdk/sprite_obj.h"
 
 struct TreasureSubImage {
     u8* vtable;             // 0x000
@@ -23,7 +11,7 @@ struct TreasureSubImage {
 };
 
 struct TreasureObj {
-    TreasureSpriteBase sp;  // 0x000
+    DkSprite sp;  // 0x000
     u32 field_198;          // 0x198
     u8 pad_19c[0xc];
     u32 field_1a8;          // 0x1a8
@@ -37,14 +25,11 @@ struct TreasureObj {
     u8 pad_1bc[4];
     TreasureSubImage sub_image; // 0x1c0
     u8 image[0x1a0];        // 0x1e0
-    TreasureSpriteBase sprite2; // 0x380
+    DkSprite sprite2; // 0x380
     u32 image_data;         // 0x518, from YS__ITEMPIC__GetImageData
     u32 msg_id;             // 0x51c, passed to MESSAGEDRAW
 };
 
-typedef char check_tsb_size[(sizeof(TreasureSpriteBase) == 0x198) ? 1 : -1];
-typedef char check_tsb_owner[(offsetof(TreasureSpriteBase, owner) == 0x18c) ? 1 : -1];
-typedef char check_tsb_184[(offsetof(TreasureSpriteBase, field_184) == 0x184) ? 1 : -1];
 typedef char check_to_198[(offsetof(TreasureObj, field_198) == 0x198) ? 1 : -1];
 typedef char check_to_1a8[(offsetof(TreasureObj, field_1a8) == 0x1a8) ? 1 : -1];
 typedef char check_to_timer[(offsetof(TreasureObj, timer) == 0x1b4) ? 1 : -1];
@@ -58,7 +43,7 @@ typedef char check_to_size[(sizeof(TreasureObj) == 0x520) ? 1 : -1];
 
 // 476-byte entry of the prize ring in TreasureInfoMgr.
 struct TreasurePrizeEntry {
-    TreasureSpriteBase sp;  // 0x000
+    DkSprite sp;  // 0x000
     u32 field_198;          // 0x198
     u8 pad_19c[0x40];
 };

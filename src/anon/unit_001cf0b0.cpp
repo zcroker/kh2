@@ -489,7 +489,7 @@ extern f32 D_0036e3bc asm("D_0036e3bc");
 extern u8 D_00351ec0[] asm("D_00351ec0");
 void YS__PLAYER__ctor_b(u8*, u32, s32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__PLAYER___OVR_add_hp(u8*, u32, s32, s32) asm("YS__PLAYER___OVR_add_hp");
-void func_001a1a50(Ys1cfSheet*, s32) asm("func_001a1a50");
+void func_001a1a50(YsSheet*, s32) asm("func_001a1a50");
 void YS__INTERVAL_INFO__start(u8*, s32, f32) asm("YS__INTERVAL_INFO__start");
 void func_001c8d80(u8*, s32) asm("func_001c8d80");
 void YS__MICKEY__MICKEY_base(u8* p, u32 a1, u32 a2, u32 a3) asm("YS__MICKEY__MICKEY_base");
@@ -505,13 +505,13 @@ void YS__MICKEY__MICKEY_base(u8* p, u32 a1, u32 a2, u32 a3) {
     s2->b = 0;
     s2->c = 0;
     U1CF_PL(p)->flags_588 |= 0x2000000;
-    U1CF_PL(p)->sheet->field_1b0 = 0;
-    U1CF_PL(p)->sheet->field_1b1 = 0;
-    U1CF_PL(p)->sheet->field_1b2 = 3;
-    YS__PLAYER___OVR_add_hp(p, U1CF_PL(p)->sheet->field_4, 0, 0);
+    U1CF_PL(p)->sheet->drive_gauge = 0;
+    U1CF_PL(p)->sheet->drive_count = 0;
+    U1CF_PL(p)->sheet->drive_count_max = 3;
+    YS__PLAYER___OVR_add_hp(p, U1CF_PL(p)->sheet->max_hp, 0, 0);
     func_001a1a50(U1CF_PL(p)->sheet, 0);
     f32 k = D_0036e3bc;
-    U1CF_PL(p)->sheet->field_1af = 1;
+    U1CF_PL(p)->sheet->drive_form = 1;
     if (save_data.a < 999) save_data.a++;
     if (save_data.b < 999) save_data.b++;
     U1CF_PL(p)->flags_abc |= 0x240;
@@ -529,7 +529,7 @@ static inline void init1cf(Sub1cf* p) { p->a = 0; p->b = 0; p->c = 0; }
 struct G1cf { u8 pad[15792]; u16 c0; u16 c1; };
 void YS__PLAYER__ctor_b(u8*, u32, s32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__PLAYER___OVR_add_hp(u8*, u32, s32, s32) asm("YS__PLAYER___OVR_add_hp");
-void func_001a1a50(Ys1cfSheet*, s32) asm("func_001a1a50");
+void func_001a1a50(YsSheet*, s32) asm("func_001a1a50");
 void YS__INTERVAL_INFO__start(u8*, u32, f32) asm("YS__INTERVAL_INFO__start");
 void func_001c8d80(void*, s32) asm("func_001c8d80");
 extern u8 ys_mickey_vtable asm("ys_mickey_vtable");
@@ -546,13 +546,13 @@ void YS__MICKEY__MICKEY(u8* self, u32 a, u32 b, u32 c) {
     U1CF_MK(self)->field_b70 = 0;
     init1cf((Sub1cf*)sub);
     U1CF_PL(self)->flags_588 |= 0x2000000;
-    U1CF_PL(self)->sheet->field_1b0 = 0;
-    U1CF_PL(self)->sheet->field_1b1 = 0;
-    U1CF_PL(self)->sheet->field_1b2 = 3;
-    YS__PLAYER___OVR_add_hp(self, U1CF_PL(self)->sheet->field_4, 0, 0);
+    U1CF_PL(self)->sheet->drive_gauge = 0;
+    U1CF_PL(self)->sheet->drive_count = 0;
+    U1CF_PL(self)->sheet->drive_count_max = 3;
+    YS__PLAYER___OVR_add_hp(self, U1CF_PL(self)->sheet->max_hp, 0, 0);
     func_001a1a50(U1CF_PL(self)->sheet, 0);
     f32 k = D_0036e3bc;
-    U1CF_PL(self)->sheet->field_1af = 1;
+    U1CF_PL(self)->sheet->drive_form = 1;
     G1cf* g = (G1cf*)&save_data;
     if (g->c0 < 999) g->c0++;
     if (g->c1 < 999) g->c1++;
@@ -902,7 +902,7 @@ void func_001d05b8(u32 a0) {
     u8 pad[16];
     (void)pad;
 
-    if (U1CF_PL(a0)->sheet->field_0 == 1) {
+    if (U1CF_PL(a0)->sheet->hp == 1) {
         YS__INDICATION__release_lockon(U1CF_PL(a0)->field_b3c);
 
         U1CF_PL(s1)->flags_108 = U1CF_PL(s1)->flags_108 | 0x100u;
@@ -1043,10 +1043,10 @@ void skateboard_player_ctor(u8* o, u32 a, s32 kind)
     U1CF_SO(o)->skateboard_mode = 0;
     ys_sora = (u32)o;
     if (func_00181978()) {
-        if (ys_status_flags & 0x40000) U1CF_PL(o)->sheet->field_1af = 4;
+        if (ys_status_flags & 0x40000) U1CF_PL(o)->sheet->drive_form = 4;
         else if (U1CF_PL(o)->field_b50 == 12) func_001a1c90((u8*)U1CF_PL(o)->sheet, 2, -1);
-        else if (func_001d6d88()) U1CF_PL(o)->sheet->field_1af = 3;
-        else U1CF_PL(o)->sheet->field_1af = 1;
+        else if (func_001d6d88()) U1CF_PL(o)->sheet->drive_form = 3;
+        else U1CF_PL(o)->sheet->drive_form = 1;
     }
     if (kind == 6) {
         u8* r = YS__SELECTOR__SetPauseMode(29);                               
@@ -1080,13 +1080,13 @@ void YS__SORA__SORA(u8* p, s32 a1, s32 a2) {
     ys_sora = p;
     if (func_00181978() != 0) {
         if (ys_status_flags & 0x40000) {
-            U1CF_PL(p)->sheet->field_1af = 4;
+            U1CF_PL(p)->sheet->drive_form = 4;
         } else if (U1CF_PL(p)->field_b50 == 0xC) {
             func_001a1c90(U1CF_PL(p)->sheet, 2, -1);
         } else if (func_001d6d88() != 0) {
-            U1CF_PL(p)->sheet->field_1af = 3;
+            U1CF_PL(p)->sheet->drive_form = 3;
         } else {
-            U1CF_PL(p)->sheet->field_1af = 1;
+            U1CF_PL(p)->sheet->drive_form = 1;
         }
     }
     if (a2 == 6) {

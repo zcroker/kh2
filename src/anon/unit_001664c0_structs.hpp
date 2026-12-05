@@ -1,5 +1,5 @@
 // Layouts seen through raw offsets in unit_001664c0.cpp. Unclear fields are named by offset.
-// The status object at +0x48c (hp/max_hp/mp/max_mp) and its flags at +0x7f8 reuse FrObj/FrSheet
+// The status object at +0x48c (hp/max_hp/mp/max_mp) and its flags at +0x7f8 reuse FrObj/YsSheet
 // from unit_0010f338_structs.hpp.
 #ifndef UNIT_001664C0_STRUCTS_HPP
 #define UNIT_001664C0_STRUCTS_HPP

@@ -460,8 +460,8 @@ void Tz__JmTreasure__MoveCurcor(Pad2a* pad) {
         o = jm_treasure_list + 29376;
         func_00138c68(o, t0, t1);
         s32 k = Tz__JmTreasure__Cur2WorldId(idx);
-        if (!jm_treasure_work->world[k].flags && ((dk::SpriteLayout*)o)->field_184 != 66) func_00138c10(o, 66);
-        else if (jm_treasure_work->world[k].flags && ((dk::SpriteLayout*)o)->field_184 == 66) func_00138c10(o, 65);
+        if (!jm_treasure_work->world[k].flags && ((DkSprite*)o)->anim != 66) func_00138c10(o, 66);
+        else if (jm_treasure_work->world[k].flags && ((DkSprite*)o)->anim == 66) func_00138c10(o, 65);
         jm_treasure_work->top_row = top;
         jm_treasure_work->cursor = sel;
         Tz__JmTreasure__UpdateNewMark();

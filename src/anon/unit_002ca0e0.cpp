@@ -462,14 +462,14 @@ void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) {
     s7 = func_0023c4b8(func_0023f1b0(&p->layout), 1);
     s6 = func_00236ca8(*(u32*)(func_0023f1b0(&p->layout) + 40), 1);
     for (i = 0; i < 2; i++) {
-        GLandingItem* v;
+        DkSpriteMessage* v;
         u8* o;
         s32 a, b;
-        v = (GLandingItem*)menuitem_alloc_from_pool(s7, s6, 58, i ? 18564 : D_00375850[p->field_280 - 1], 0);
-        v->field_188 = 59;
-        o = v->field_18;
+        v = (DkSpriteMessage*)menuitem_alloc_from_pool(s7, s6, 58, i ? 18564 : D_00375850[p->field_280 - 1], 0);
+        v->sprite.sq_num = 59;
+        o = (u8*)&v->sprite.seq;
         func_00138c68(v, 0, func_0023aa98(o) * i);
-        v->field_1b0 = 2;
+        v->align_type = 2;
         obj_ctor_copy(buf, o);
         a = -func_0023aa18(buf);
         b = -func_0023aa38(buf);

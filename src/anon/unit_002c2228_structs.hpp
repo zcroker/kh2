@@ -4,6 +4,7 @@
 // byte arrays at their offsets. Also the 16-byte worldmap key record (worldmap::Key, bsearch stride 16).
 #include "../common/types.h"
 #include <stddef.h>
+#include "../harata/libdk/sprite_obj.h"
 
 #define U2C2228_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 #define U2C2228_SIZE(T, n) typedef char check_size_##T[(sizeof(T) == (n)) ? 1 : -1]
@@ -52,8 +53,6 @@ struct WmKeyTable {
     u32 entries[4];     // 0x8 first 16-byte entry
 };
 U2C2228_CHECK(WmKeyTable, entries, 0x8);
-// Member with vtable at +0 and a YI::SEQUENCE-like object at +24, 408 bytes.
-struct WmLandingSeq { u8 b[408]; };
 
 struct WmLanding {
     u32 vtable;                   // 0x0000
@@ -88,7 +87,7 @@ struct WmLanding {
     u8 pad_0x304c[0x4];
     u32 field_3050;               // 0x3050
     u8 pad_0x3054[0xc];
-    WmLandingSeq seq[3];          // 0x3060
+    DkSprite seq[3];          // 0x3060
     u8 exit_obj[0x4];             // 0x3528  colour triple (u8), passed to WM_EXIT::jumpField
     u8 rgb16_352c[0x8];           // 0x352c  colour triple (u16)
     u8 obj_3534[0x14];            // 0x3534  20-byte record (copied from the create argument; func_00190128)

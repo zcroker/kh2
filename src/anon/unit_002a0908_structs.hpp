@@ -27,9 +27,9 @@ typedef char check_JmDiagramWork_it[(offsetof(JmDiagramWork, it) == 0x50) ? 1 : 
 
 /* What jm_diagram_layout points to. */
 struct JmDiagramLayout {
-    DkSpriteLayout sprite_0;        /* 0x000 */
-    DkSpriteLayout active;          /* 0x198 built by Tz::JmDiagram::CreateActive */
-    DkSpriteLayout cursor;          /* 0x330 built by Tz::JmDiagram::CreateCursor */
+    DkSprite sprite_0;        /* 0x000 */
+    DkSprite active;          /* 0x198 built by Tz::JmDiagram::CreateActive */
+    DkSprite cursor;          /* 0x330 built by Tz::JmDiagram::CreateCursor */
     DkSpriteExLayout name_sprite;   /* 0x4c8 shows JmDiagramWork::name */
 };
 typedef char check_JmDiagramLayout_active[(offsetof(JmDiagramLayout, active) == 0x198) ? 1 : -1];

@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include "../common/types.h"
+#include "../harata/libdk/sprite_obj.h"
 
 // Field layouts used by src/anon/unit_0013a8b8.cpp (dk::COMMAND_DRAW and the
 // objects it reaches). Names are by observed use only; unknowns are field_<hex>.
@@ -25,26 +26,6 @@ typedef char check_CmdDrawPlayerCmd_menus[(offsetof(CmdDrawPlayerCmd, menus) == 
 typedef char check_CmdDrawPlayerCmd_a1e[(offsetof(CmdDrawPlayerCmd, field_a1e) == 0xa1e) ? 1 : -1];
 typedef char check_CmdDrawPlayerCmd_a24[(offsetof(CmdDrawPlayerCmd, field_a24) == 0xa24) ? 1 : -1];
 
-// Sprite object embedded in COMMAND_DRAW at +0x104 and returned by
-// dk::COMMAND_DRAW::open (0x198 bytes, vtable dk_sprite_vtable).
-struct CmdDrawSprite {
-    void* vtable;
-    u8 pad_4[8];
-    u32 field_c;
-    u8 pad_10[8];
-    u8 field_18[0x188 - 0x18]; // sub-object, constructed by func_00239700
-    s32 field_188;
-    s32 field_18c;
-    s32 field_190;
-    u8 field_194;
-    u8 pad_195[3];
-};
-typedef char check_CmdDrawSprite_c[(offsetof(CmdDrawSprite, field_c) == 0xc) ? 1 : -1];
-typedef char check_CmdDrawSprite_18[(offsetof(CmdDrawSprite, field_18) == 0x18) ? 1 : -1];
-typedef char check_CmdDrawSprite_188[(offsetof(CmdDrawSprite, field_188) == 0x188) ? 1 : -1];
-typedef char check_CmdDrawSprite_194[(offsetof(CmdDrawSprite, field_194) == 0x194) ? 1 : -1];
-typedef char check_CmdDrawSprite_size[(sizeof(CmdDrawSprite) == 0x198) ? 1 : -1];
-
 // dk::COMMAND_DRAW data (0x2b8 bytes, allocated in func_0013b348, global dk_command_draw_instance).
 struct CmdDrawData {
     void* vtable;              // 0x000: dk_command_draw_vtable
@@ -64,7 +45,7 @@ struct CmdDrawData {
     u8 field_fe;
     u8 field_ff;
     u32 field_100;
-    CmdDrawSprite sprite;      // 0x104
+    DkSprite sprite;      // 0x104
     CmdDrawPlayerCmd* player_cmd; // 0x29c: set by dk_command_draw_set_player_cmd
     u32 special_image;         // 0x2a0: set by setSpecialCommandImage
     u32 command_image;         // 0x2a4: set by setCommandImage
@@ -89,9 +70,9 @@ typedef char check_CmdDrawData_2ac[(offsetof(CmdDrawData, field_2ac) == 0x2ac) ?
 typedef char check_CmdDrawData_2b4[(offsetof(CmdDrawData, field_2b4) == 0x2b4) ? 1 : -1];
 typedef char check_CmdDrawData_size[(sizeof(CmdDrawData) == 0x2b8) ? 1 : -1];
 
-// dk::COMMAND_ONE (0x310 bytes): a CmdDrawSprite followed by its own fields.
+// dk::COMMAND_ONE (0x310 bytes): a DkSprite followed by its own fields.
 struct CmdOneData {
-    CmdDrawSprite sprite;
+    DkSprite sprite;
     u32 field_198;
     s32 field_19c;
     s32 field_1a0;
@@ -117,7 +98,7 @@ struct CmdOnePool {
 };
 typedef char check_CmdOnePool_n[(offsetof(CmdOnePool, n) == 0x6ed0) ? 1 : -1];
 struct CmdSpritePool {
-    CmdDrawSprite e[32];
+    DkSprite e[32];
     s32 free[32];
     s32 n;
 };

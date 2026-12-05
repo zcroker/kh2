@@ -108,7 +108,7 @@ s32 cmstat_is_top_list_seq_141(void) asm("cmstat_is_top_list_seq_141");
 s32 cmstat_is_top_list_seq_141(void) {
     u32 p = func_00257770();
     func_00139d78(p);
-    return ((Obj2DData*)p)->field_184 == 0x8D;
+    return ((DkSprite*)p)->anim == 0x8D;
 }
 }  // namespace n00265740
 
@@ -283,7 +283,7 @@ s32 cmstat_is_list_seq_321(void) asm("cmstat_is_list_seq_321");
 s32 cmstat_is_list_seq_321(void) {
     u32 p = func_00257770();
     func_00139d78(p);
-    return ((Obj2DData*)p)->field_184 == 0x141;
+    return ((DkSprite*)p)->anim == 0x141;
 }
 }  // namespace n00265c10
 
@@ -339,7 +339,7 @@ void Tz__CmStat__UpdateTopListNum(void) {
         if (v) o = func_00281180(cm_top_party_info, k);
         else o = *(u8**)cm_stat_work;
         YsSheet* sh = (YsSheet*)o;
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x524, D_00373370, sh->partram[0xF]);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x524, D_00373370, sh->partram_bytes[0xF]);
         YS__MESSAGE__Sprintf(cm_stat_work + 0x544, D_00373370, ((YsSaveBattle*)sv)->field_11f0);
         u32 y = sh->part_id;
         YS__MESSAGE__Sprintf(cm_stat_work + 0x564, D_00373370, YS__PARTRAM__get_next_exp((u32)sh->partram, y));
@@ -462,7 +462,7 @@ void Tz__CmStat__UpdateHelpList(void) {
             if (((TzCmStatWork*)cm_stat_work)->mask & (1 << idx)) {
                 u32 t;   // one scratch variable: first the item's sub-object, later the stat slot
                 u32 item = func_002891b8(sel, n);
-                ((Tex*)&((SpriteMsgData*)item)->field_198)->v = func_00192048(((Item6*)*pt)[j].id);
+                ((Tex*)&((DkSpriteMessage*)item)->text)->v = func_00192048(((Item6*)*pt)[j].id);
                 s32 k;
                 for (k = 0; k < 4; k++) cols[k] = D_00373500[((Item6*)*pt)[j].c].v;
                 anim_copy4(sel, n, cols, cols);
@@ -491,14 +491,14 @@ void Tz__CmStat__UpdateHelpList(void) {
         for (j = n; j < 10; j++) {
             u32 item = func_002891b8(sel, j);
             func_00138c10(item, D_0035ef6c);
-            ((SpriteMsgData*)item)->field_198 = 0;
+            ((DkSpriteMessage*)item)->text = 0;
         }
         for (j = 0; j < 10; j++) {
             if (!(((TzCmStatWork*)cm_stat_work)->mask & (1 << (i * 10 + j)))) {
                 u32 p1 = base + (i * 10 + j) * 0x1B4 + 0x5EF0;
                 u32 p2 = base + (i * 10 + j) * 0x198 + 0x87D0;
                 func_00138c10(p1, D_0035ef6c);
-                ((SpriteMsgData*)p1)->field_198 = 0;
+                ((DkSpriteMessage*)p1)->text = 0;
                 u32 item = func_002891b8(sel, j);
                 func_0028dcc0(p1, item);
                 func_0028dcc0(p2, item);
@@ -993,7 +993,7 @@ s32 cmstat_sum_sheet_item_field7(u32 a) asm("cmstat_sum_sheet_item_field7");
 // Sums byte 7 of every enabled entry's record over the 80-entry list.
 s32 cmstat_sum_sheet_item_field7(u32 a) {
     u8* o = func_00281180(cm_top_party_info, a);
-    Ent267* p = (Ent267*)(((YsSheet*)o)->partram + 84);
+    Ent267* p = (Ent267*)(((YsSheet*)o)->partram_bytes + 84);
     s32 sum = 0;
     for (s32 i = 79; i >= 0; i--) {
         u16 id = p->id;
@@ -1451,7 +1451,7 @@ void Tz__CmEquip__SetupTop(void) {
         Tz__Select__SetExOffset(camp_menu_list_sel, i, 0, func_0023aa78(func_002891b8(camp_menu_list_sel, i) + 24));
         func_00139620(func_002891b8(camp_menu_list_sel, i));
         func_00138c10(func_002891b8(camp_menu_list_sel, i), D_0035ef6c);
-        *(s32*)&((Obj2DData*)func_002891b8(camp_menu_list_sel, i))->field_188 = -1;  // s32 lvalue keeps the store order
+        *(s32*)&((DkSprite*)func_002891b8(camp_menu_list_sel, i))->sq_num = -1;  // s32 lvalue keeps the store order
         func_0028dcc0(func_002891b8(camp_menu_list_sel, i), m);
         func_0028d980(q, v, D_0035ef68, D_0035ef64, camp_menu_lay, func_00257140(0), -1, -1, 0);
         func_0028dcc0(q, func_002891b8(camp_menu_list_sel, i));
@@ -1465,7 +1465,7 @@ void Tz__CmEquip__SetupTop(void) {
         func_00138c10(OBJ(m + 3376, i), D_0035ef6c);
         func_001395f8(OBJ(m + 3376, i));
         func_0028dcc0(OBJ(m + 3376, i), m);
-        ((SpriteMsgData*)OBJ(m + 3376, i))->field_1b0 = 2;
+        ((DkSpriteMessage*)OBJ(m + 3376, i))->align_type = 2;
     }
     lay = func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68);
     img = func_00236ca8(((TzLayoutHead*)func_0023f1b0(camp_menu_lay))->field_28, D_0035ef64);

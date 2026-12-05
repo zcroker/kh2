@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../../common/types.h"
+#include "sheet_obj.h"
 
 // Memory layout of a YS::FRIEND object (a YS::PARTY with friend fields after it), as seen from
 // friend.cpp. Only the fields friend.cpp touches are named; the rest is padding.
@@ -54,26 +55,12 @@ struct YsFriendEntry {
 };
 YS_FRIEND_CHECK(YsFriendEntry, field_4c, 0x4c);
 
-// A YS::SHEET part (from YS__SHEET__AllocPart).
-struct YsFriendSheet {
-    u8 pad_0x0[0x1dc];
-    u32 flags_1dc;  // 0x1dc bit 0x10 enables auto-heal
-};
-YS_FRIEND_CHECK(YsFriendSheet, flags_1dc, 0x1dc);
-
 // The motion sub-object embedded at YsFriendObj.motion (0x140).
 struct YsFriendMotion {
     u8 pad_0x0[0x14];
     s32 field_14;  // 0x14 motion number (54/55 = stun motions)
 };
 YS_FRIEND_CHECK(YsFriendMotion, field_14, 0x14);
-
-// The object func_001a1540 returns (stored in YsFriendObj.sheet).
-struct YsFriendSheetObj {
-    u8 pad_0x0[0x25c];
-    u8* field_25c;  // 0x25c set to the friend that owns it
-};
-YS_FRIEND_CHECK(YsFriendSheetObj, field_25c, 0x25c);
 
 struct YsFriendObj {
     u32 vt;                  // 0x000 vtable (D_0034ebc8)

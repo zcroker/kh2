@@ -4,6 +4,7 @@
 
 #include "../common/types.h"
 #include <stddef.h>
+#include "../yasui/libys/sheet_obj.h"
 
 // Owner object of a sheet (YS::BTLOBJ-like). Only the fields seen in this unit.
 struct YsSheetOwner {
@@ -14,55 +15,6 @@ struct YsSheetOwner {
 };
 typedef char check_YsSheetOwner_flags[(offsetof(YsSheetOwner, flags) == 0x588) ? 1 : -1];
 typedef char check_YsSheetOwner_field_b50[(offsetof(YsSheetOwner, field_b50) == 0xb50) ? 1 : -1];
-
-// YS::SHEET, 0x268 bytes (pool element size in YS__SHEET__Free).
-struct YsSheet {
-    s32 hp;                 // 0x0
-    s32 max_hp;             // 0x4
-    u32 field_8;            // 0x8
-    u8 pad_0xc[0x180 - 0xc];
-    s32 mp;                 // 0x180
-    s32 max_mp;             // 0x184
-    u16 attack;             // 0x188 (YS__SHEET__add_attack)
-    u16 wisdom;             // 0x18a (YS__SHEET__add_wisdom)
-    u16 defence;            // 0x18c (YS__SHEET__add_defence)
-    u16 ap;                 // 0x18e (YS__SHEET__add_ap)
-    u16 attack2;            // 0x190 (second copy, also raised by add_attack)
-    u16 wisdom2;            // 0x192
-    u16 defence2;           // 0x194
-    u16 ap2;                // 0x196
-    u8 pad_0x198[0x1af - 0x198];
-    u8 drive_form;          // 0x1af (start_drive arg 1)
-    u8 drive_gauge;         // 0x1b0 (add_drive, 0..100)
-    u8 drive_count;         // 0x1b1
-    u8 drive_count_max;     // 0x1b2
-    u8 field_1b3;           // 0x1b3 (start_drive arg 2 + 3)
-    f32 drive_time;         // 0x1b4
-    f32 drive_time_max;     // 0x1b8
-    f32 mpdrive_time;       // 0x1bc
-    f32 mpdrive_time_max;   // 0x1c0 (is_mpdrive: > 0)
-    u8 pad_0x1c4[0x244 - 0x1c4];
-    u8* partram;            // 0x244 (YS__SAVERAM_BATTLE__get_partram)
-    u8 pad_0x248[0x250 - 0x248];
-    u32 flags;              // 0x250
-    s32 part_id;            // 0x254 (key for get_partram / AllocParty)
-    s32 ref_count;          // 0x258 (AllocParty ++, Free --)
-    YsSheetOwner* owner;    // 0x25c
-    u8* saveram;            // 0x260 (&saveram_battle)
-    u8* field_264;          // 0x264
-};
-typedef char check_YsSheet_mp[(offsetof(YsSheet, mp) == 0x180) ? 1 : -1];
-typedef char check_YsSheet_attack[(offsetof(YsSheet, attack) == 0x188) ? 1 : -1];
-typedef char check_YsSheet_ap2[(offsetof(YsSheet, ap2) == 0x196) ? 1 : -1];
-typedef char check_YsSheet_drive_form[(offsetof(YsSheet, drive_form) == 0x1af) ? 1 : -1];
-typedef char check_YsSheet_drive_time[(offsetof(YsSheet, drive_time) == 0x1b4) ? 1 : -1];
-typedef char check_YsSheet_mpdrive_time_max[(offsetof(YsSheet, mpdrive_time_max) == 0x1c0) ? 1 : -1];
-typedef char check_YsSheet_partram[(offsetof(YsSheet, partram) == 0x244) ? 1 : -1];
-typedef char check_YsSheet_flags[(offsetof(YsSheet, flags) == 0x250) ? 1 : -1];
-typedef char check_YsSheet_part_id[(offsetof(YsSheet, part_id) == 0x254) ? 1 : -1];
-typedef char check_YsSheet_owner[(offsetof(YsSheet, owner) == 0x25c) ? 1 : -1];
-typedef char check_YsSheet_field_264[(offsetof(YsSheet, field_264) == 0x264) ? 1 : -1];
-typedef char check_YsSheet_size[(sizeof(YsSheet) == 0x268) ? 1 : -1];
 
 // Global parameter block behind the ys_pref_player pointer (fields seen in this unit).
 struct YsParam {

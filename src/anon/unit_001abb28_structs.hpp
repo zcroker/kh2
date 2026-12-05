@@ -3,24 +3,10 @@
 #define UNIT_001ABB28_STRUCTS_HPP
 #include "../common/types.h"
 #include <stddef.h>
+#include "../ishi/sequence_obj.h"
 
 #define U1ABB_CHECK(T, f, off) typedef char check_u1abb_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 #define U1ABB_SIZE(T, n) typedef char check_u1abb_##T##_size[(sizeof(T) == (n)) ? 1 : -1]
-
-// YI::SEQUENCE as embedded in the windows (0x158 bytes); x/y are its draw position.
-struct YiSeq {
-    void* vt;            // 0x00
-    u8 pad_0x04[0x114 - 0x04];
-    u32 field_114;       // 0x114 (current number, see ys_window_tail_next_frame)
-    u8 pad_0x118[0x148 - 0x118];
-    s32 x;               // 0x148
-    s32 y;               // 0x14c
-    u8 pad_0x150[0x158 - 0x150];
-};
-U1ABB_CHECK(YiSeq, field_114, 0x114);
-U1ABB_CHECK(YiSeq, x, 0x148);
-U1ABB_CHECK(YiSeq, y, 0x14c);
-U1ABB_SIZE(YiSeq, 0x158);
 
 // YS::CURSOR (0x16c bytes): ctor YS__CURSOR__ctor.
 struct YsCursor {
@@ -29,7 +15,7 @@ struct YsCursor {
     s32 field_8;         // 0x08
     s32 x;               // 0x0c (draw position, copied to seq)
     s32 y;               // 0x10
-    YiSeq seq;           // 0x14
+    YiSequence seq;           // 0x14
 };
 U1ABB_CHECK(YsCursor, x, 0x0c);
 U1ABB_CHECK(YsCursor, seq, 0x14);
@@ -38,7 +24,7 @@ U1ABB_SIZE(YsCursor, 0x16c);
 // YS::TURNPAGE (0x2c8 bytes): ctor YS__TURNPAGE__ctor. mode 1 = arrow sequence, 2 = cursor.
 struct YsTurnPage {
     s32 mode;            // 0x00
-    YiSeq seq;           // 0x04
+    YiSequence seq;           // 0x04
     YsCursor cursor;     // 0x15c
 };
 U1ABB_CHECK(YsTurnPage, seq, 0x04);
@@ -51,7 +37,7 @@ struct YsWinTail {
     u8 field_1;          // 0x01
     u8 mode;             // 0x02 (alignment, see ys_window_tail_draw)
     u8 pad_0x03;
-    YiSeq seq;           // 0x04
+    YiSequence seq;           // 0x04
 };
 U1ABB_SIZE(YsWinTail, 0x15c);
 
@@ -60,7 +46,7 @@ struct YsWinTutorialPart {
     u32 on;              // 0x00
     s32 x;               // 0x04
     s32 y;               // 0x08
-    YiSeq seq;           // 0x0c
+    YiSequence seq;           // 0x0c
 };
 U1ABB_SIZE(YsWinTutorialPart, 0x164);
 
@@ -107,12 +93,12 @@ U1ABB_SIZE(YsWindow, 0x84);
 // YS::WINDOW_BASE (0xb6c bytes): ctor YS__WINDOW_BASE__ctor_base / YS__WINDOW_BASE__WINDOW_BASE.
 struct YsWindowBase {
     YsWindow win;        // 0x000
-    YiSeq frame;         // 0x084
+    YiSequence frame;         // 0x084
     s32 kind;            // 0x1dc (index into the colour table D_00350a38)
     YsTurnPage turnpage; // 0x1e0
     YsWindow* child;     // 0x4a8 (balloon window opened by open_window)
     YsWinTail tail;      // 0x4ac
-    YiSeq anime[4];      // 0x608
+    YiSequence anime[4];      // 0x608
     s32 anime_count;     // 0xb68
 };
 U1ABB_CHECK(YsWindowBase, frame, 0x84);
@@ -128,7 +114,7 @@ U1ABB_SIZE(YsWindowBase, 0xb6c);
 struct YsWindowTutorial {
     YsWindowBase base;        // 0x000
     YsWinTutorialPart part;   // 0xb6c
-    YiSeq items[4];           // 0xcd0
+    YiSequence items[4];           // 0xcd0
 };
 U1ABB_CHECK(YsWindowTutorial, part, 0xb6c);
 U1ABB_CHECK(YsWindowTutorial, items, 0xcd0);

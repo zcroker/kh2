@@ -1,6 +1,8 @@
 #pragma once
 
 #include "../common/types.h"
+#include "../harata/libdk/sprite_obj.h"
+#include "../yasui/libys/sheet_obj.h"
 
 // Memory layouts of the dk gauge objects (FACE, GAUGE_ENEMY, GAUGE_FRIEND, GAUGE_PLAYER) as
 // unit_00153ea0.cpp sees them. Only the fields that file touches are named; the rest is padding.
@@ -8,68 +10,19 @@
 #define DKG_OFFSETOF(T, f) ((u32)&((T*)0)->f)
 #define DKG_CHECK(T, f, off) typedef char dkg_check_##T##_##f[(DKG_OFFSETOF(T, f) == (off)) ? 1 : -1]
 
-// Part of the YS::SHEET an owner object points at (YsPartyObj.sheet), as the gauges read it.
-struct DkGaugeSheet {
-    u32 field_0;                // 0x000 copied into the gauge on cure/reload
-    u32 field_4;                // 0x004 divisor of DkGaugeParty.field_24 in gauge_friend_update_hp_rings
-    u8 pad_0x8[0x180 - 0x8];
-    u32 field_180;              // 0x180 bar scale 10 (dk__GAUGE_PLAYER__updateMP)
-    u32 field_184;              // 0x184 bar scale 9 (dk__GAUGE_PLAYER__updateMP)
-    u8 pad_0x188[0x1af - 0x188];
-    u8 field_1af;               // 0x1af state code (0..4)
-    u8 field_1b0;               // 0x1b0 passed to dk__GAUGE_PLAYER__createDriveCircle
-    u8 field_1b1;               // 0x1b1
-    u8 field_1b2;               // 0x1b2 drive is full when field_1b1 >= field_1b2
-    u8 field_1b3;               // 0x1b3 divisor of field_1b8
-    f32 field_1b4;              // 0x1b4
-    f32 field_1b8;              // 0x1b8
-    u8 pad_0x1bc[0x250 - 0x1bc];
-    u32 flags_250;              // 0x250
-};
-DKG_CHECK(DkGaugeSheet, field_4, 0x4);
-DKG_CHECK(DkGaugeSheet, field_180, 0x180);
-DKG_CHECK(DkGaugeSheet, field_184, 0x184);
-DKG_CHECK(DkGaugeSheet, field_1af, 0x1af);
-DKG_CHECK(DkGaugeSheet, field_1b0, 0x1b0);
-DKG_CHECK(DkGaugeSheet, field_1b2, 0x1b2);
-DKG_CHECK(DkGaugeSheet, field_1b1, 0x1b1);
-DKG_CHECK(DkGaugeSheet, field_1b3, 0x1b3);
-DKG_CHECK(DkGaugeSheet, field_1b4, 0x1b4);
-DKG_CHECK(DkGaugeSheet, field_1b8, 0x1b8);
-DKG_CHECK(DkGaugeSheet, flags_250, 0x250);
-
 // The owner object of a party gauge (the same layout as YsPartyObj in yasui/libys/party_obj.h
 // at these offsets). sheet is kept as an address word: as a pointer type it changes the load order
 // in dk__GAUGE_FRIEND__setDamage.
 struct DkGaugeOwner {
     u8 pad_0x0[0x48c];
-    u32 sheet;                  // 0x48c DkGaugeSheet* (YS::SHEET)
+    u32 sheet;                  // 0x48c YsSheet* (YS::SHEET)
     u8 pad_0x490[0x588 - 0x490];
     u32 flags_588;              // 0x588
 };
 DKG_CHECK(DkGaugeOwner, sheet, 0x48c);
 DKG_CHECK(DkGaugeOwner, flags_588, 0x588);
 
-#define DKG_SHEET(o) ((DkGaugeSheet*)(o)->sheet)
-
-// dk::Sprite work (0x198 bytes; arrays of them use a stride of 408).
-struct DkSprite {
-    u8 pad_0x0[0x184];
-    s32 field_184;              // 0x184 compared with the sq numbers in GAUGE_PLAYER::reload
-    s32 sq_num;                 // 0x188 sequence number
-    void* parent;               // 0x18c
-    s32 field_190;              // 0x190
-    u8 field_194;               // 0x194
-    u8 field_195;               // 0x195 set to 1 by Tz::Pause::StartFade
-    u8 pad_0x196[2];
-};
-DKG_CHECK(DkSprite, field_195, 0x195);
-DKG_CHECK(DkSprite, field_184, 0x184);
-DKG_CHECK(DkSprite, sq_num, 0x188);
-DKG_CHECK(DkSprite, parent, 0x18c);
-DKG_CHECK(DkSprite, field_190, 0x190);
-DKG_CHECK(DkSprite, field_194, 0x194);
-typedef char dkg_check_DkSprite_size[(sizeof(DkSprite) == 0x198) ? 1 : -1];
+#define DKG_SHEET(o) ((YsSheet*)(o)->sheet)
 
 // dk::FACE: a sprite with its own image (0x350 bytes; arrays of them use a stride of 848).
 struct DkFace {
@@ -157,7 +110,7 @@ DKG_CHECK(DkGaugeFriend, field_15a2, 0x15a2);
 // dk::GAUGE_PLAYER.
 struct DkGaugePlayer : DkGaugeParty {
     u8 pad_0x390[0x3cf0 - 0x390];
-    u32 field_3cf0;             // 0x3cf0 state code compared with DkGaugeSheet.field_1af
+    u32 field_3cf0;             // 0x3cf0 state code compared with YsSheet.field_1af
     u8 field_3cf4;              // 0x3cf4
     u8 field_3cf5;              // 0x3cf5
     u8 field_3cf6;              // 0x3cf6

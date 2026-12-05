@@ -14,7 +14,7 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
-#include "unit_00265580_structs.hpp"  // TzCmStatMenu (list buffer), SpriteMsgData, Obj2DData
+#include "unit_00265580_structs.hpp"  // TzCmStatMenu (list buffer), DkSpriteMessage, DkSprite
 
 // Item table entry (from func_00273140 / YS__ITEM_TABLE__Get).
 struct CmItemEntry {
@@ -73,8 +73,8 @@ void Tz__CmCustom__UpdateTopList(void) {
         u8* p = m + i * 436;
         setNum(p + 13840, D_0035ef6c);
         setNum(p + 24304, col);
-        ((TzCmStatMenu*)m)->list_b[i].field_198 = 0;
-        ((TzCmStatMenu*)m)->icon[i].field_198 = 0;
+        ((TzCmStatMenu*)m)->list_b[i].text = 0;
+        ((TzCmStatMenu*)m)->icon[i].text = 0;
     }
     for (i = 0; i < cnt; i++) vals[i] = func_00272c20(D_01e21ed4[i]);
     idx = 0;
@@ -91,8 +91,8 @@ void Tz__CmCustom__UpdateTopList(void) {
             col = EntryColor(i, idx);
             setNum(sp + 24304, col);
             // sp is row (base + j) of the list buffer; indexing [base + j] from m changes the code
-            ((TzCmStatMenu*)sp)->list_b[0].field_198 = (u32)e32p;
-            if (flag && D_01e21ed4[i] != 3) ((TzCmStatMenu*)sp)->icon[0].field_198 = (u32)e4p;
+            ((TzCmStatMenu*)sp)->list_b[0].text = (u32)e32p;
+            if (flag && D_01e21ed4[i] != 3) ((TzCmStatMenu*)sp)->icon[0].text = (u32)e4p;
             idx++;
         }
         base += n;
@@ -204,9 +204,9 @@ void Tz__CmCustom__UpdateCustomList(void) {
     for (i = 0; i < 9; i++) {
         s32 id = v;
         func_00138c10(b + i * 436 + 24304, id);
-        ((TzCmStatMenu*)b)->list_b[i].field_198 = 0;
+        ((TzCmStatMenu*)b)->list_b[i].text = 0;
         func_00138c10(b + i * 436 + 3376, D_0035ef6c);
-        ((TzCmStatMenu*)b)->icon[i].field_198 = 0;
+        ((TzCmStatMenu*)b)->icon[i].text = 0;
         func_00138c10(b + i * 408 + 0x87d0, D_0035ef6c);
     }
     func_0028b040(camp_menu_list_sel);
@@ -227,7 +227,7 @@ void Tz__CmCustom__UpdateCustomList(void) {
                 // lbl is reused for the colour id below (an a1 argument), so it is allocated to a1
                 lbl = D_00373a18[t];
                 if (!t) lbl = D_00373a28[idx];
-                ((SpriteMsgData*)e)->field_198 = func_00192048(lbl);
+                ((DkSpriteMessage*)e)->text = func_00192048(lbl);
             }
             v = D_003739f8[D_01e21ed8[i]];
             func_00138c10(func_002891b8(camp_menu_list_sel, k), v);
@@ -236,7 +236,7 @@ void Tz__CmCustom__UpdateCustomList(void) {
             if (type != 3) r = func_00257140(Tz__CmTop__GetItemFontColor(((Ent8*)(cm_custom_work + idx * 8))->h, 1, type == 1)); else r = func_00257140(0);
             u8* f = b + k * 436 + 24304;
             func_00138c10(f, r);
-            ((SpriteMsgData*)f)->field_198 = (u32)((TzCmStatMenu*)b)->text_ae10[idx];
+            ((DkSpriteMessage*)f)->text = (u32)((TzCmStatMenu*)b)->text_ae10[idx];
             if (Tz__CmNewFlg__isMagicNew(((Ent8*)(cm_custom_work + idx * 8))->h))
             {
                 lbl = Tz__CmNewFlg__isMagicHist(((Ent8*)(cm_custom_work + idx * 8))->h) ? D_003739f0 : D_003739ec;
@@ -337,7 +337,7 @@ void Tz__CmCustom__SetLoopList(void) {
     s32 m = func_00287bc0();
     u8* b = cmtop_list_buffer2();
     if (!(m == 26 || m == 27)) v = D_00373a30[Tz__CmCustom__CurPos2CustomType(cmtop_select_pos(26))].c;
-    if (b && u_call4_00139d78(b) && ((Obj2DData*)b)->field_184 != v) func_00138c10(b, v);
+    if (b && u_call4_00139d78(b) && ((DkSprite*)b)->anim != v) func_00138c10(b, v);
     if (func_0028be58(camp_menu_scroll_bar)) func_0028bd60(camp_menu_scroll_bar);
 }
 }  // namespace n00272468
@@ -361,7 +361,7 @@ s32 func_00272538(void) {
     if (p && func_00139d78(p)) {
         s32 v = 228;
         if (id != 26 && id != 27) v = D_00373a30[Tz__CmCustom__CurPos2CustomType(func_002570a0(26))].v;
-        r = ((Obj2DData*)p)->field_184 == v;
+        r = ((DkSprite*)p)->anim == v;
     }
     return r;
 }
@@ -394,7 +394,7 @@ void Tz__CmCustom__UpdateIndiCustomList(void) {
     func_002892f8(camp_menu_list_sel);
     for (; i < func_002892f8(camp_menu_list_sel); i++) {
         func_00138c10(p, s);
-        ((SpriteMsgData*)p)->field_198 = 0;
+        ((DkSpriteMessage*)p)->text = 0;
         p += 436;
     }
     switch (Tz__CmCustom__CurPos2CustomType(func_002570a0(26))) {
@@ -470,7 +470,7 @@ void cmcustom_fill_indi_fixed()
     u16* id = D_00373a78;
     for (s32 i = 0; i < 2; i++) {
         func_00138c10(p, func_00257140(0));
-        ((SpriteMsgData*)p)->field_198 = func_00192048(*id++);
+        ((DkSpriteMessage*)p)->text = func_00192048(*id++);
         p += 436;
     }
 }
@@ -495,14 +495,14 @@ void Tz__CmCustom__UpdateItemList(void) {
     s = b + 24740;
     for (i = 0; i < 2; i++) {
         func_00138c10(s, func_00257140(0));
-        ((SpriteMsgData*)s)->field_198 = func_00192048(D_00373a88[i]);
+        ((DkSpriteMessage*)s)->text = func_00192048(D_00373a88[i]);
         s += 436;
     }
     if (func_00257070(25)) {
         s = b + 25612;
         for (i = 0; i < 2; i++) {
             func_00138c10(s, func_00257140(0));
-            ((SpriteMsgData*)s)->field_198 = func_00192048(D_00373a88[i]);
+            ((DkSpriteMessage*)s)->text = func_00192048(D_00373a88[i]);
             s += 436;
         }
     }
@@ -527,7 +527,7 @@ void cmcustom_fill_indi_friend3(void) {
     u8* p = func_00257770() + 24740;
     for (int i = 0; i < 6; i++, p += 436) {
         func_00138c10(p, func_00257140(0));
-        ((SpriteMsgData*)p)->field_198 = func_00192048(*Tz__CmCustom__GetFriendInfo(3, i));
+        ((DkSpriteMessage*)p)->text = func_00192048(*Tz__CmCustom__GetFriendInfo(3, i));
     }
 }
 }  // namespace n00272a00
@@ -546,7 +546,7 @@ void cmcustom_fill_indi_friend4(void) {
     u8* s = (u8*)func_00257770() + 24740;
     for (s32 i = 0; i < 3; i++, s += 436) {
         func_00138c10(s, func_00257140(0));
-        ((SpriteMsgData*)s)->field_198 = func_00192048(*Tz__CmCustom__GetFriendInfo(4, i));
+        ((DkSpriteMessage*)s)->text = func_00192048(*Tz__CmCustom__GetFriendInfo(4, i));
     }
 }
 }  // namespace n00272a70
@@ -743,7 +743,7 @@ void func_00272f48(s32 a0, s32 a1, u32 a2, u32 a3, u8* o) {
     u8* p = func_00257770();
     s32 n = Tz__Select__GetPtr2Idx(camp_menu_list_sel, o);
     if ((u32)(m - 27) < 2 && n < func_0028afa8(camp_menu_list_sel) && Tz__CmCustom__CurPos2CustomType(n) != 3) {
-        YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, ((TzCmStatMenu*)p)->text_b110[n], ((SpriteMsgData*)o)->field_1a8, 1);
+        YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, ((TzCmStatMenu*)p)->text_b110[n], ((DkSpriteMessage*)o)->field_1a8, 1);
         dk__Sprite__getPosAddOffset(o, &x, &y);
         func_00138cb8(o, &w, &h);
         w += func_0023aa18(o + 24) + x;
@@ -774,7 +774,7 @@ void Tz__CmCustom__DrawItemAILv(u8* base, u32 a1, u32 a2, u32 a3, u8* p) {
     u32 x;
     if (func_00287bc0() != 31) return;
     v = Tz__Select__GetPtr2Idx(camp_menu_list_sel, p);  // find_index_in_array
-    x = ((SpriteMsgData*)p)->field_1a8;
+    x = ((DkSpriteMessage*)p)->field_1a8;
     YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, func_00192048(D_00373af8[v / 2].id), x, 0);
     YS__MESSAGEDRAW__draw(buf, base + func_0023aa98(p + 24), a1, func_0023a918(p + 24));
 }
@@ -915,11 +915,11 @@ void Tz__CmCustom__UpdateTopSelActive(u8* p, u8 flag) {
             if ((u32)(mode - 26) >= 2) c = D_00373a60[Tz__CmCustom__CurPos2CustomType(func_002570a0(26)) + 5];
             func_0028d8c0(e, id, D_0035ef68, D_0035ef64, camp_menu_lay, c, -1, 0);
             func_0028dcc0(e, m);
-            func_00138c78(((Obj2DData*)func_0028d0e0(p))->field_18c, &x, &y);
+            func_00138c78(((DkSprite*)func_0028d0e0(p))->parent, &x, &y);
             func_00138c68(e, x, y);
         }
         if (flag) {
-            func_00138c78(((Obj2DData*)func_0028d0e0(p))->field_18c, &x, &y);
+            func_00138c78(((DkSprite*)func_0028d0e0(p))->parent, &x, &y);
             func_00138c68(e, x, y);
         }
         if (func_00139d78(m + 2504) && !flag) return;
@@ -1498,18 +1498,18 @@ Mm* getMenuMode(void) asm("func_00103eb0");
 void TASK_MANAGER__create_thread(u32, s32, s32, void (*)(void), s32) asm("TASK_MANAGER__create_thread");
 void PauseThread(void) asm("Tz__Jiminy__PauseThread");
 static inline void CtorA(u8* q) {
-    ((SpriteMsgData*)q)->obj.field_c = 0;
+    ((DkSpriteMessage*)q)->sprite.flags = 0;
     *(u32*)q = (u32)dk_sprite_vtable;
     SeqCtor(q + 24);
     *(u32*)q = (u32)dk_sprite_message_vtable;
-    ((SpriteMsgData*)q)->field_198 = 0;
+    ((DkSpriteMessage*)q)->text = 0;
 }
 static inline void CtorB1(u8* q, u32 f98) {
     *(u32*)q = f98;
     func_0031a838(q + 12);
     *(u32*)q = (u32)dk_sprite_vtable;
     SeqCtor(q + 24);
-    ((SpriteMsgData*)q)->field_198 = 0;
+    ((DkSpriteMessage*)q)->text = 0;
     *(u32*)q = (u32)dk_sprite_message_vtable;
 }
 static inline void CtorB2(u8* q, u32 f98) {
@@ -1517,7 +1517,7 @@ static inline void CtorB2(u8* q, u32 f98) {
     func_0031a838(q + 12);
     *(u32*)q = (u32)dk_sprite_vtable;
     SeqCtor(q + 24);
-    ((SpriteMsgData*)q)->field_198 = 0;
+    ((DkSpriteMessage*)q)->text = 0;
     *(u32*)q = (u32)dk_sprite_message_vtable;
 }
 static inline void CtorB3(u8* q, u32 f98) {
@@ -1526,7 +1526,7 @@ static inline void CtorB3(u8* q, u32 f98) {
     *(u32*)q = (u32)dk_sprite_vtable;
     SeqCtor(q + 24);
     *(u32*)q = (u32)dk_sprite_message_vtable;
-    ((SpriteMsgData*)q)->field_198 = 0;
+    ((DkSpriteMessage*)q)->text = 0;
 }
 struct Q4 { u8 d[1872]; Q4() { u8* q = (u8*)this; u32 k98 = (u32)dk_obj2d_vtable; CtorA(q); CtorB1(q + 436, k98); CtorB2(q + 872, k98); CtorB3(q + 1308, k98); } static void* operator new(unsigned int n, Sys* s) { return LoadDataAlloc(n, s); } };
 struct Big { u8 d[0x11320]; Big() { obj_11320_ctor(this); } static void* operator new(unsigned int n, Sys* s) { return LoadDataAlloc(n, s); } };

@@ -118,7 +118,7 @@ void Tz__JmDiagram__Setup(s32 sel)
             q += 408;
             func_0028d8c0(o2, z6, D_0035f14c, D_0035f148, jiminy_layout, c, -1, 0);
             { s32 m = 408; m = i * m; i++; func_0028dcc0(o2, base + m + 4248); }
-            { u8* s = o2 + 24; ((DkSequenceLayout*)s)->flags_b8 |= 8; }
+            { u8* s = o2 + 24; ((YiSequence*)s)->flags.w |= 8; }
             np = (s8*)jm_diagram_work.p; nn = np[0];
         } while (i < nn);
     }

@@ -1538,7 +1538,7 @@ static inline __attribute__((always_inline)) void W1628_ctor436(u8* e)
 {
     ((VObj321*)e)->vt = (u32)dk_obj2d_vtable; func_0031a838(e + 12);
     ((VObj321*)e)->vt = (u32)dk_sprite_vtable; func_00239700(e + 24);
-    ((Elem436_321*)e)->field_198 = 0; ((VObj321*)e)->vt = (u32)dk_sprite_message_vtable;
+    ((DkSpriteMessage*)e)->text = 0; ((VObj321*)e)->vt = (u32)dk_sprite_message_vtable;
 }
 /*TARGET 00322e58*/
 void Tz__JmDic__Init(u8* t) asm("Tz__JmDic__Init");
@@ -1553,7 +1553,7 @@ void Tz__JmDic__Init(u8* t)
         for (; i != -1; i--, e += 436) {
             ((VObj321*)e)->vt = (u32)dk_obj2d_vtable; func_0031a838(e + 12);
             ((VObj321*)e)->vt = (u32)dk_sprite_vtable; func_00239700(e + 24);
-            ((VObj321*)e)->vt = (u32)dk_sprite_message_vtable; ((Elem436_321*)e)->field_198 = 0;
+            ((VObj321*)e)->vt = (u32)dk_sprite_message_vtable; ((DkSpriteMessage*)e)->text = 0;
         }
     }
     {
@@ -1562,7 +1562,7 @@ void Tz__JmDic__Init(u8* t)
         for (; i != -1; i--, e += 436) {
             ((VObj321*)e)->vt = (u32)dk_obj2d_vtable; func_0031a838(e + 12);
             ((VObj321*)e)->vt = (u32)dk_sprite_vtable; func_00239700(e + 24);
-            ((VObj321*)e)->vt = (u32)dk_sprite_message_vtable; ((Elem436_321*)e)->field_198 = 0;
+            ((VObj321*)e)->vt = (u32)dk_sprite_message_vtable; ((DkSpriteMessage*)e)->text = 0;
         }
     }
     {
@@ -1571,7 +1571,7 @@ void Tz__JmDic__Init(u8* t)
         for (; i != -1; i--, e += 436) {
             ((VObj321*)e)->vt = (u32)dk_obj2d_vtable; func_0031a838(e + 12);
             ((VObj321*)e)->vt = (u32)dk_sprite_vtable; func_00239700(e + 24);
-            ((VObj321*)e)->vt = (u32)dk_sprite_message_vtable; ((Elem436_321*)e)->field_198 = 0;
+            ((VObj321*)e)->vt = (u32)dk_sprite_message_vtable; ((DkSpriteMessage*)e)->text = 0;
         }
     }
     {
@@ -1580,35 +1580,35 @@ void Tz__JmDic__Init(u8* t)
         for (; i != -1; i--, e += 436) {
             ((VObj321*)e)->vt = (u32)dk_obj2d_vtable; func_0031a838(e + 12);
             ((VObj321*)e)->vt = (u32)dk_sprite_vtable; func_00239700(e + 24);
-            ((VObj321*)e)->vt = (u32)dk_sprite_message_vtable; ((Elem436_321*)e)->field_198 = 0;
+            ((VObj321*)e)->vt = (u32)dk_sprite_message_vtable; ((DkSpriteMessage*)e)->text = 0;
         }
     }
     {
         u8* e = t + 7848;
         s32 i = 3;
         for (; i != -1; i--, e += 408) {
-            ((Elem408_321*)e)->field_c = 0; ((VObj321*)e)->vt = (u32)dk_sprite_vtable; func_00239700(e + 24);
+            ((DkSprite*)e)->flags = 0; ((VObj321*)e)->vt = (u32)dk_sprite_vtable; func_00239700(e + 24);
         }
     }
     {
         u8* e = t + 9480;
         s32 i = 3;
         for (; i != -1; i--, e += 408) {
-            ((Elem408_321*)e)->field_c = 0; ((VObj321*)e)->vt = (u32)dk_sprite_vtable; func_00239700(e + 24);
+            ((DkSprite*)e)->flags = 0; ((VObj321*)e)->vt = (u32)dk_sprite_vtable; func_00239700(e + 24);
         }
     }
     {
         u8* e = t + 11112;
         s32 i = 3;
         for (; i != -1; i--, e += 408) {
-            ((Elem408_321*)e)->field_c = 0; ((VObj321*)e)->vt = (u32)dk_sprite_vtable; func_00239700(e + 24);
+            ((DkSprite*)e)->flags = 0; ((VObj321*)e)->vt = (u32)dk_sprite_vtable; func_00239700(e + 24);
         }
     }
     {
         u8* e = t + 12744;
         s32 i = 3;
         for (; i != -1; i--, e += 408) {
-            ((Elem408_321*)e)->field_c = 0; ((VObj321*)e)->vt = (u32)dk_sprite_vtable; func_00239700(e + 24);
+            ((DkSprite*)e)->flags = 0; ((VObj321*)e)->vt = (u32)dk_sprite_vtable; func_00239700(e + 24);
         }
     }
 }
@@ -1701,21 +1701,21 @@ static inline __attribute__((always_inline)) void H436(u8* e, u32 a, u32 b)
 {
     *(u32*)e = a; func_0031a838(e + 12);
     *(u32*)e = b; func_00239700(e + 24);
-    ((Elem436_321*)e)->field_198 = 0; *(volatile u32*)e = (u32)dk_sprite_message_vtable;
+    ((DkSpriteMessage*)e)->text = 0; *(volatile u32*)e = (u32)dk_sprite_message_vtable;
 }
 static inline __attribute__((always_inline)) void H436b(u8* e, u32 a, u32 b)
 {
     *(volatile u32*)e = a; func_0031a838(e + 12);
     *(u32*)e = b; func_00239700(e + 24);
-    ((VObj321*)e)->vt = (u32)dk_sprite_message_vtable; ((Elem436_321*)e)->field_198 = 0;
+    ((VObj321*)e)->vt = (u32)dk_sprite_message_vtable; ((DkSpriteMessage*)e)->text = 0;
 }
 static inline __attribute__((always_inline)) void H408(u8* e, u32 b)
 {
-    ((Elem408_321*)e)->field_c = 0; *(u32*)e = b; func_00239700(e + 24);
+    ((DkSprite*)e)->flags = 0; *(u32*)e = b; func_00239700(e + 24);
 }
 static inline __attribute__((always_inline)) void L408(u8* q)
 {
-    s32 i = 31; do { ((Elem408_321*)q)->field_c = 0; ((VObj321*)q)->vt = (u32)dk_sprite_vtable; func_00239700(q + 24); i--; q += 408; } while (i != -1);
+    s32 i = 31; do { ((DkSprite*)q)->flags = 0; ((VObj321*)q)->vt = (u32)dk_sprite_vtable; func_00239700(q + 24); i--; q += 408; } while (i != -1);
 }
 /*TARGET 00323540*/
 void obj_11320_ctor(u8* p) asm("obj_11320_ctor");
@@ -1738,8 +1738,8 @@ extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 static inline void c3237e0_A(u8* p) { *(void**)p = dk_obj2d_vtable; func_0031a838(p + 0xc); }
 static inline void cB(u8* p) { c3237e0_A(p); *(void**)p = dk_sprite_vtable; func_00239700(p + 0x18); }
-static inline void cC(u8* p) { cB(p); *(void**)p = dk_sprite_message_vtable; ((Elem436_321*)p)->field_198 = 0; }
-static inline void cD(u8* p) { ((Elem408_321*)p)->field_c = 0; *(void**)p = dk_sprite_vtable; func_00239700(p + 0x18); }
+static inline void cC(u8* p) { cB(p); *(void**)p = dk_sprite_message_vtable; ((DkSpriteMessage*)p)->text = 0; }
+static inline void cD(u8* p) { ((DkSprite*)p)->flags = 0; *(void**)p = dk_sprite_vtable; func_00239700(p + 0x18); }
 /*TARGET 003237e0*/
 void func_003237e0(u8* p) asm("func_003237e0");
 void func_003237e0(u8* p) {

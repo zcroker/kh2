@@ -1176,8 +1176,8 @@ void _ZN2YI8SEQUENCEC1Ev(u8*) asm("_ZN2YI8SEQUENCEC1Ev");
 
 static inline __attribute__((always_inline)) u8* w1825_mk() {
     u8* a = SYS->heap->vt->alloc(SYS->heap, 408, 0);
-    ((dk::SpriteLayout*)a)->vt = (u32*)dk_sprite_vtable;
-    ((dk::SpriteLayout*)a)->flags = 0;
+    ((DkSprite*)a)->vt = (u32*)dk_sprite_vtable;
+    ((DkSprite*)a)->flags = 0;
     _ZN2YI8SEQUENCEC1Ev(a + 24);
     return a;
 }
@@ -1573,7 +1573,7 @@ s32 YS__BTLOBJ__add_mp(u8* o, s32 n, u32 flag, u32) {
         ((VObjV81*)o)->vt[21](o, 20, 0);
         t = YS_BTL(o)->sheet;
     }
-    if (YS_SHEET(t)->field_180 + n < 0) {
+    if (YS_SHEET(t)->mp + n < 0) {
         _ZN2YS5SHEET7mpdriveEf(o, 1.0f);
     } else {
         r = _ZN2YS5SHEET7_add_mpEi(t, n);
@@ -1591,7 +1591,7 @@ void YS::SHEET::mpdrive(f32 ratio) {
     f32 f0 = ratio;
     u32 t7 = (u32)YS_SHEET(this)->field_12c;
     f32 f12 = ((YsSheetSub12c*)t7)->field_1c;
-    u32 a0 = YS_SHEET(this)->field_48c;
+    u32 a0 = ((YsSheetMpdrive*)this)->field_48c;
     f12 = (f32)(f12 * f0);
     func_001a1d40(a0, f12);
 }

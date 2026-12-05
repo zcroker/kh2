@@ -194,22 +194,22 @@ void dk__Sprite__initWork(u8*) asm("dk__Sprite__initWork");
 void dk__Sprite__initWork(u8* p) asm("dk__Sprite__initWork");
 void dk__Sprite__initWork(u8* p)
 {
-    dk::SpriteLayout* s = (dk::SpriteLayout*)p;
-    s->posX = 0;
-    s->posY = 0;
-    s->offsetX = 0;
+    DkSprite* s = (DkSprite*)p;
+    s->pos_x = 0;
+    s->pos_y = 0;
+    s->offset_x = 0;
     s->field_180 = 1.0f;
-    s->offsetY = 0;
+    s->offset_y = 0;
     s->parent = 0;
     dk__Obj2D__DoubleSuicideOn(p);
     if (s->parent) {
-        s->field_190 = 0;
+        s->parent_seq = 0;
         dk__Obj2D__DoubleSuicideOn(p);
-        if (s->field_190) dk_sprite_set_parent(p, 0);
+        if (s->parent_seq) dk_sprite_set_parent(p, 0);
     }
-    s->field_190 = 0;
+    s->parent_seq = 0;
     dk__Obj2D__DoubleSuicideOn(p);
-    if (s->field_190) {
+    if (s->parent_seq) {
         s->parent = 0;
         dk__Obj2D__DoubleSuicideOn(p);
         if (s->parent) func_0031ac78(p, 0);
@@ -226,7 +226,7 @@ void dk__Sprite__initSqd(u8* p, u32 a1, u32 a2, u32 a3) asm("dk__Sprite__initSqd
 void dk__Sprite__initSqd(u8* p, u32 a1, u32 a2, u32 a3) {
     YI__SEQUENCE__Init(p + 24);
     func_00138c10(p, a3);
-    ((dk::SpriteLayout*)p)->field_188 = -1;
+    ((DkSprite*)p)->sq_num = -1;
 }
 }  // namespace n001387f8
 
@@ -405,9 +405,9 @@ namespace n00138c40 {
 }  // namespace n00138c40
 namespace dk {
 void Sprite::setPos(s32 x, s32 y) { using namespace ::n00138c40;
-    SpriteLayout* s = reinterpret_cast<SpriteLayout*>(this);
-    s->posX = x;
-    s->posY = y;
+    DkSprite* s = reinterpret_cast<DkSprite*>(this);
+    s->pos_x = x;
+    s->pos_y = y;
 }
 }  // namespace dk
 
@@ -416,9 +416,9 @@ namespace n00138c50 {
 }  // namespace n00138c50
 namespace dk {
 void Sprite::getPos(s32& x, s32& y) { using namespace ::n00138c50;
-    SpriteLayout* s = reinterpret_cast<SpriteLayout*>(this);
-    x = s->posX;
-    y = s->posY;
+    DkSprite* s = reinterpret_cast<DkSprite*>(this);
+    x = s->pos_x;
+    y = s->pos_y;
 }
 }  // namespace dk
 
@@ -427,9 +427,9 @@ namespace n00138c68 {
 }  // namespace n00138c68
 namespace dk {
 void Sprite::setOffsetPos(s32 x, s32 y) { using namespace ::n00138c68;
-    SpriteLayout* s = reinterpret_cast<SpriteLayout*>(this);
-    s->offsetX = x;
-    s->offsetY = y;
+    DkSprite* s = reinterpret_cast<DkSprite*>(this);
+    s->offset_x = x;
+    s->offset_y = y;
 }
 }  // namespace dk
 
@@ -438,18 +438,18 @@ namespace n00138c78 {
 }  // namespace n00138c78
 namespace dk {
 void Sprite::getOffsetPos(s32& x, s32& y) { using namespace ::n00138c78;
-    SpriteLayout* s = reinterpret_cast<SpriteLayout*>(this);
-    x = s->offsetX;
-    y = s->offsetY;
+    DkSprite* s = reinterpret_cast<DkSprite*>(this);
+    x = s->offset_x;
+    y = s->offset_y;
 }
 }  // namespace dk
 
 // ---- 00138c90 from src/anon/tiny_auto80.cpp
 namespace n00138c90 {
-void dk__Sprite__getPosAddOffset(dk::SpriteLayout* s, s32* x, s32* y) asm("_Z27dk__Sprite__getPosAddOffsetjjjj");
-void dk__Sprite__getPosAddOffset(dk::SpriteLayout* s, s32* x, s32* y) {
-    *x = s->posX + s->offsetX;
-    *y = s->posY + s->offsetY;
+void dk__Sprite__getPosAddOffset(DkSprite* s, s32* x, s32* y) asm("_Z27dk__Sprite__getPosAddOffsetjjjj");
+void dk__Sprite__getPosAddOffset(DkSprite* s, s32* x, s32* y) {
+    *x = s->pos_x + s->offset_x;
+    *y = s->pos_y + s->offset_y;
 }
 }  // namespace n00138c90
 
@@ -470,9 +470,9 @@ extern u32 YI_SEQUENCE_GetActiveXY(void*, s32*, s32*) asm("_ZN2YI8SEQUENCE11GetA
 namespace dk {
 void Sprite::getSeqActiveXYAddOffset(s32& x, s32& y) { using namespace ::n00138cd0; using ::n00138cd0::YI_SEQUENCE_GetActiveXY;
     YI_SEQUENCE_GetActiveXY(reinterpret_cast<u8*>(this) + 24u, &x, &y);
-    SpriteLayout* s = reinterpret_cast<SpriteLayout*>(this);
-    x += s->offsetX;
-    y += s->offsetY;
+    DkSprite* s = reinterpret_cast<DkSprite*>(this);
+    x += s->offset_x;
+    y += s->offset_y;
 }
 }  // namespace dk
 
@@ -500,21 +500,21 @@ void func_00138d60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) asm("
 void func_00138d60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
     dk__Sprite__create(a0, a1, a2, a3, a4, a6);
 
-    ((dk::SpriteMessageLayout*)a0)->field_198 = a5;
-    ((dk::SpriteMessageLayout*)a0)->field_19c = 0;
-    ((dk::SpriteMessageLayout*)a0)->color = 0x80E5E5E5;
-    ((dk::SpriteMessageLayout*)a0)->field_1a0 = 0;
-    ((dk::SpriteMessageLayout*)a0)->field_1b0 = 0;
+    ((DkSpriteMessage*)a0)->text = a5;
+    ((DkSpriteMessage*)a0)->field_19c = 0;
+    ((DkSpriteMessage*)a0)->color = 0x80E5E5E5;
+    ((DkSpriteMessage*)a0)->field_1a0 = 0;
+    ((DkSpriteMessage*)a0)->align_type = 0;
 
     s32 v0 = func_0023aa58(a0 + 24);
-    ((dk::SpriteMessageLayout*)a0)->field_1ac = 0;
+    ((DkSpriteMessage*)a0)->field_1ac = 0;
 
     u32 v1 = 15;
     if (0 < v0) {
         v1 = (u32)v0;
     }
 
-    ((dk::SpriteMessageLayout*)a0)->field_1a8 = v1;
+    ((DkSpriteMessage*)a0)->field_1a8 = v1;
     func_001395e8(a0);
     func_00139610(a0);
     func_00139638(a0);
@@ -640,14 +640,14 @@ void func_001390e8(u8*) {}
 namespace n001390f0 {
 void dk__Sprite3D__update(u32 a0) asm("_Z20dk__Sprite3D__updatej");
 void dk__Sprite3D__update(u32 a0) {
-    dk::Sprite3DLayout* s = (dk::Sprite3DLayout*)a0;
+    DkSprite3D* s = (DkSprite3D*)a0;
     if ((s->sprite.flags & 0x100) != 0) {
         return;
     }
 
     u32 v0 = dk__Obj2D__get2DPos((u32)s->pos3d, dk_obj2d_heap + 32);
-    s->sprite.posX = ((s32*)v0)[0];
-    s->sprite.posY = ((s32*)v0)[1];
+    s->sprite.pos_x = ((s32*)v0)[0];
+    s->sprite.pos_y = ((s32*)v0)[1];
     s->field_1b0 = ((u32*)v0)[2];
 
     ((void (*)(u32))(s->sprite.vt[6]))(a0);

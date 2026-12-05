@@ -9,7 +9,7 @@
 
 // Main frame block jiminy_main_frame: four frame sprites and the two text buffers of the L/R frame messages.
 struct TzJmFrame {
-    TzSelItem item[4];      // 0x000 [0] L frame, [1] R frame, [2] main frame, [3] main frame cursor
+    DkSpriteMessage item[4];      // 0x000 [0] L frame, [1] R frame, [2] main frame, [3] main frame cursor
     char mess_l[0x40];      // 0x6d0 text built for item[0] (SetMainFrameLRMess)
     char mess_r[1];         // 0x710 text built for item[1]; length not known
 };
@@ -18,12 +18,12 @@ typedef char check_TzJmFrame_mess_r[(offsetof(TzJmFrame, mess_r) == 0x710) ? 1 :
 
 // Sequence table block jiminy_seq_tbl (0x110a0 bytes, freed by the Jiminy menu exit).
 struct TzJmMenu {
-    DkSpriteLayout sprite[4];   // 0x0000
-    TzSelItem item[6];          // 0x0660 [5] help window (CreateHelp)
-    DkSpriteLayout list_a[32];  // 0x1098
-    DkSpriteLayout list_b[32];  // 0x4398
-    DkSpriteLayout rows[32];    // 0x7698 jiminy_*_list_rows
-    DkSpriteLayout rows2[32];   // 0xa998 jiminy_*_list_rows2
+    DkSprite sprite[4];   // 0x0000
+    DkSpriteMessage item[6];          // 0x0660 [5] help window (CreateHelp)
+    DkSprite list_a[32];  // 0x1098
+    DkSprite list_b[32];  // 0x4398
+    DkSprite rows[32];    // 0x7698 jiminy_*_list_rows
+    DkSprite rows2[32];   // 0xa998 jiminy_*_list_rows2
     u8 pad_dc98[8];
     u8 list_e[32][0x1a0];       // 0xdca0 32 objects of 0x1a0 bytes (destroyed through vtable slot 0)
 };

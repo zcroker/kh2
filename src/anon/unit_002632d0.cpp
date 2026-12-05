@@ -93,9 +93,9 @@ void Tz__CmItem__UpdateTopSelActive(u32 id, u8 show) {
     if (Tz__MenuCursor__isExist(id)) {
         if (!busy) {
             func_0028d8c0(m, D_0035f3d4 + 2, D_0035ef68, D_0035ef64, camp_menu_lay, 290, -1, 0);
-            func_0028dcc0(m, ((dk::SpriteLayout*)func_0028d0e0(id))->parent);
+            func_0028dcc0(m, ((DkSprite*)func_0028d0e0(id))->parent);
         }
-        if (show) func_0028dcc0(m, ((dk::SpriteLayout*)func_0028d0e0(id))->parent);
+        if (show) func_0028dcc0(m, ((DkSprite*)func_0028d0e0(id))->parent);
     } else if (busy) {
         (*(void (**)(u8*))(*(u8**)m + 20))(m);
     }
@@ -432,19 +432,19 @@ void Tz__CMenuHelp__Create_2(u32 a0, u8 a1) {
     if (Tz__CMenuHelp__isExist() == 0) {
         u32 p1 = D_0035f3d4;
         Tz__LaySeqMess__create(G, p1, D_0035f0bc, D_0035f0b8, D_0035f0c0, &D_0035f0c8, &D_0035f0d0, D_0035f0d0.d, -1, 0);
-        ((dk::SpriteMessageLayout*)G)->field_198 = a0;
+        ((DkSpriteMessage*)G)->text = a0;
         if (a1) {
-            u32 h = ((dk::SpriteMessageLayout*)G)->sprite.field_190;
+            u32 h = ((DkSpriteMessage*)G)->sprite.parent_seq;
             u32 x = func_0023aa18(h);
             func_00138c68(G, x, func_0023aa38(h));
         }
         func_001395f8(G);
         return;
     }
-    ((dk::SpriteMessageLayout*)G)->field_198 = a0;
-    if (((dk::SpriteMessageLayout*)G)->sprite.field_184 != D_0035f0d0.d) {
+    ((DkSpriteMessage*)G)->text = a0;
+    if (((DkSpriteMessage*)G)->sprite.anim != D_0035f0d0.d) {
         func_00138c10(G, D_0035f0d0.d);
-        ((dk::SpriteMessageLayout*)G)->sprite.field_188 = -1;
+        ((DkSpriteMessage*)G)->sprite.sq_num = -1;
     }
 }
 #undef D_0035f0d0
@@ -484,9 +484,9 @@ void Tz__CMenuHelp__FadeOut(void) asm("Tz__CMenuHelp__FadeOut");
 void Tz__CMenuHelp__FadeOut(void) {  // sync_global_index_if_changed
     if (Tz__CMenuHelp__isExist()) {
         s16 v = D_0035f0d8;
-        if (((dk::SpriteLayout*)D_0035f0dc)->field_184 != v) {
+        if (((DkSprite*)D_0035f0dc)->anim != v) {
             func_00138c10(D_0035f0dc, v);
-            ((dk::SpriteLayout*)D_0035f0dc)->field_188 = -1;
+            ((DkSprite*)D_0035f0dc)->sq_num = -1;
         }
     }
 }

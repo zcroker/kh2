@@ -4,23 +4,9 @@
 // Only offsets seen in that file are named; names say how the code uses a field.
 #include "../common/types.h"
 #include <stddef.h>
+#include "../harata/libdk/sprite_obj.h"
 
 #define U2C10E0_CHECK(T, f, off) typedef char check_u2c10e0_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
-
-// One 0x198-byte layout element of dk::WM_TOTAL_INFO: vtable, a YI::SEQUENCE at 0x18
-// (destroyed by func_00239870 / YI::SEQUENCE::~SEQUENCE), destroyed through vtable slot 3.
-struct WmTiSeqObj {
-    void* vt;                   // 0x000
-    u8 pad_0x4[0x18 - 0x4];
-    u8 seq[0x184 - 0x18];       // 0x018: YI::SEQUENCE
-    s32 field_184;              // 0x184: fadeout compares it with 77 before func_00138c10(this, 77)
-    s32 field_188;              // 0x188: fadeout sets -1
-    u8 pad_0x18c[0x198 - 0x18c];
-};
-U2C10E0_CHECK(WmTiSeqObj, seq, 0x18);
-U2C10E0_CHECK(WmTiSeqObj, field_184, 0x184);
-U2C10E0_CHECK(WmTiSeqObj, field_188, 0x188);
-typedef char check_u2c10e0_WmTiSeqObj_size[(sizeof(WmTiSeqObj) == 0x198) ? 1 : -1];
 
 // dk::Obj2D part of dk::WM_TOTAL_INFO at +0x1c (vtable 0x35eb98 while alive).
 struct WmTiObj2D {
@@ -41,10 +27,10 @@ struct WmTotalInfo {
     u32 flag_18 : 1;            // 0x018 bit 0: set by update when func_00139538(&seq_c0) is true
     u32 : 31;
     WmTiObj2D obj2d;            // 0x01c
-    WmTiSeqObj seq_c0;          // 0x0c0 (fadeout target)
-    WmTiSeqObj digits[3];       // 0x258: numbers from makeNumber(a, 3)
-    WmTiSeqObj seq_720;         // 0x720
-    WmTiSeqObj digits2[2];      // 0x8b8: numbers from makeNumber(b, 2)
+    DkSprite seq_c0;          // 0x0c0 (fadeout target)
+    DkSprite digits[3];       // 0x258: numbers from makeNumber(a, 3)
+    DkSprite seq_720;         // 0x720
+    DkSprite digits2[2];      // 0x8b8: numbers from makeNumber(b, 2)
     u32 field_be8;              // 0xbe8: passed to to_236830
 };
 U2C10E0_CHECK(WmTotalInfo, obj2d, 0x1c);

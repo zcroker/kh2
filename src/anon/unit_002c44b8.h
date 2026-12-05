@@ -1,7 +1,7 @@
 #ifndef UNIT_002C44B8_H
 #define UNIT_002C44B8_H
 // C views of the dk sprite objects used by dk::WM_LANDING::createSelect (unit_002c44b8.c).
-// C++ code should use src/harata/libdk/sprite.hpp (dk::SpriteLayout / dk::SpriteMessageLayout);
+// C++ code should use src/harata/libdk/sprite.hpp (DkSprite / DkSpriteMessage);
 // these match those layouts at the offsets named here.
 #include "../common/types.h"
 

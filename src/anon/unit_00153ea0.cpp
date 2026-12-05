@@ -1077,7 +1077,7 @@ L_after_flag:
 
     p = (u32)((DkGaugeFriend*)s0)->owner;
     if (p != 0) {
-        u32 v = DKG_SHEET((DkGaugeOwner*)p)->field_0;
+        u32 v = DKG_SHEET((DkGaugeOwner*)p)->hp;
         ((DkGaugeFriend*)s0)->field_28 = v;
         ((DkGaugeFriend*)s0)->field_24 = v;
     }
@@ -1098,7 +1098,7 @@ void dk__GAUGE_FRIEND__setDamage(u32 a0, u32 a1) {
     u32 s2 = a1;
 
     ((DkGaugeFriend*)s0)->field_24 = ((DkGaugeFriend*)a0)->field_28;
-    ((DkGaugeFriend*)s0)->field_28 = DKG_SHEET(((DkGaugeFriend*)s0)->owner)->field_0;
+    ((DkGaugeFriend*)s0)->field_28 = DKG_SHEET(((DkGaugeFriend*)s0)->owner)->hp;
 
     func_00138c10(a0 + 1328, 64);
     func_00138c10(s1, s2);
@@ -1119,7 +1119,7 @@ void func_00154408(void*, u32) asm("func_00154408");
 namespace src21 {
 void dk__GAUGE_FRIEND__cure(u8* p) asm("dk__GAUGE_FRIEND__cure");
 void dk__GAUGE_FRIEND__cure(u8* p) {
-    u32 v = DKG_SHEET(((DkGaugeParty*)p)->owner)->field_0;
+    u32 v = DKG_SHEET(((DkGaugeParty*)p)->owner)->hp;
     ((DkGaugeParty*)p)->field_28 = v;
     ((DkGaugeParty*)p)->field_24 = v;
     func_00138c10(p + 916, dk__GAUGE_FRIEND__getBaseSqNum(p));
@@ -1271,7 +1271,7 @@ void gauge_friend_update_hp_rings(DkGaugeFriend* p) {
     f32 a = dk__GAUGE_STATUS__getHpRate(p->owner);
     DkGaugeOwner* o = p->owner;
     void* q = (void*)p->field_24;
-    f32 b = int_div_float(q, DKG_SHEET(o)->field_4);
+    f32 b = int_div_float(q, DKG_SHEET(o)->max_hp);
     gauge_friend_set_hp_ring(p, 1, b);
     gauge_friend_set_hp_ring(p, 2, a);
 }
@@ -1555,7 +1555,7 @@ L_path2:
         v0 = 0;
         goto L_end;
     }
-    v0 = (u32)DKG_SHEET((DkGaugeOwner*)p)->field_1b1;
+    v0 = (u32)DKG_SHEET((DkGaugeOwner*)p)->drive_count;
     cur = (u32)((DkGaugePlayer*)s0)->field_3cf4;
     if (cur != v0) {
         if (cur < v0) {
@@ -1576,7 +1576,7 @@ s32 dk__GAUGE_PLAYER__getDriveCounter(u8* p) asm("dk__GAUGE_PLAYER__getDriveCoun
 s32 dk__GAUGE_PLAYER__getDriveCounter(u8* p) {
     DkGaugeOwner* o = ((DkGaugePlayer*)p)->owner;
     if (o != 0) {
-        switch (DKG_SHEET(o)->field_1af) {
+        switch (DKG_SHEET(o)->drive_form) {
         case 2:
             func_00155d80_r(p);
             return D_0034a8f0[func_00155d80_r(p)];
@@ -1598,7 +1598,7 @@ s32 dk__GAUGE_PLAYER__getDriveInSqNum(u8* p) asm("dk__GAUGE_PLAYER__getDriveInSq
 s32 dk__GAUGE_PLAYER__getDriveInSqNum(u8* p) {
     DkGaugeOwner* o = ((DkGaugePlayer*)p)->owner;
     if (!o) goto def;
-    switch (DKG_SHEET(o)->field_1af) {
+    switch (DKG_SHEET(o)->drive_form) {
     case 4: return 18;
     case 0: case 1:
     def:
@@ -1623,7 +1623,7 @@ s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8* p) {
     DkGaugeOwner* q = ((DkGaugePlayer*)p)->owner;
     s32 r;
     if (q) {
-        switch (DKG_SHEET(q)->field_1af) {
+        switch (DKG_SHEET(q)->drive_form) {
         case 4: r = 0x13; break;
         default:
         case 0: case 1:
@@ -1646,7 +1646,7 @@ s32 gauge_player_get_panel_sq_num(u8* p) asm("gauge_player_get_panel_sq_num");
 s32 gauge_player_get_panel_sq_num(u8* p) {
     DkGaugeOwner* o = ((DkGaugePlayer*)p)->owner;
     if (o) {
-        switch (DKG_SHEET(o)->field_1af) {
+        switch (DKG_SHEET(o)->drive_form) {
         case 2: return 49;
         case 3: return 139;
         case 0: case 1: case 4: break;
@@ -1664,7 +1664,7 @@ u32 gauge_player_sheet_mode_is_zero(u32 a0) {
     u32 v0 = 0u;
     if (t7 != 0u) {
         u32 p = ((DkGaugeOwner*)t7)->sheet;
-        u32 t6 = (u32)((DkGaugeSheet*)p)->field_1af;
+        u32 t6 = (u32)((YsSheet*)p)->drive_form;
         v0 = (u32)(t6 < 1u);
     }
     return v0;
@@ -1680,7 +1680,7 @@ u32 gauge_player_sheet_mode_is_4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5,
     r2 = 0u;
     if (r14 != 0u) {
         r14 = ((DkGaugeOwner*)r14)->sheet;
-        r15 = (u32)((DkGaugeSheet*)r14)->field_1af;
+        r15 = (u32)((YsSheet*)r14)->drive_form;
         r15 = (u32)(r15 ^ 0x0004u);
         r2 = ((u32)r15 < 0x00000001u);
     }
@@ -1697,7 +1697,7 @@ u32 state_code_is_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 
     r2 = 0u;
     if (r14 != 0u) {
         r14 = ((DkGaugeOwner*)r14)->sheet;
-        r15 = (u32)((DkGaugeSheet*)r14)->field_1af;
+        r15 = (u32)((YsSheet*)r14)->drive_form;
         r15 = (u32)(r15 ^ 0x0002u);
         r2 = ((u32)r15 < 0x00000001u);
     }
@@ -1714,7 +1714,7 @@ u32 state_code_is_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 
     r2 = 0u;
     if (r14 != 0u) {
         r14 = ((DkGaugeOwner*)r14)->sheet;
-        r15 = (u32)((DkGaugeSheet*)r14)->field_1af;
+        r15 = (u32)((YsSheet*)r14)->drive_form;
         r15 = (u32)(r15 ^ 0x0003u);
         r2 = ((u32)r15 < 0x00000001u);
     }
@@ -1731,10 +1731,10 @@ namespace src33 {
 namespace src33 {
 u8 gauge_player_calc_drive_bar_fill(u8* o, s32* outA, s32* outB) asm("gauge_player_calc_drive_bar_fill");
 u8 gauge_player_calc_drive_bar_fill(u8* o, s32* outA, s32* outB) {
-    DkGaugeSheet* x = DKG_SHEET(((DkGaugePlayer*)o)->owner);
+    YsSheet* x = DKG_SHEET(((DkGaugePlayer*)o)->owner);
     u8 n = x->field_1b3;
-    s32 per = (s32)(x->field_1b8 / n);
-    s32 cur = (s32)x->field_1b4;
+    s32 per = (s32)(x->drive_time_max / n);
+    s32 cur = (s32)x->drive_time;
     *outB = per;
     if (per == 0) {
         *outA = 0;
@@ -1857,9 +1857,9 @@ u32 gauge_player_create_overlay_sprite(u32 a0, u32 a1, u32 a2, u32 a3) {
     dk__Obj2D__DoubleSuicideOn(s16);
 
     if (((DkSprite*)s16)->parent != 0) {
-        ((DkSprite*)s16)->field_190 = 0;
+        ((DkSprite*)s16)->parent_seq = 0;
         dk__Obj2D__DoubleSuicideOn(s16);
-        if (((DkSprite*)s16)->field_190 != 0) {
+        if (((DkSprite*)s16)->parent_seq != 0) {
             dk_sprite_set_parent(s16, 0);
         }
     }
@@ -1988,7 +1988,7 @@ void dk__GAUGE_PLAYER__createMP(u8* p, u32 a1, u32 a2, u32 a3)
     dk__GAUGE_ONE__create(p + 10824, 7000, a1, a2, 115, 0, a3);
     dk__GAUGE_ONE__create(p + 11236, 7000, a1, a2, 120, 0, a3);
     DkGaugeOwner* o = ((DkGaugePlayer*)p)->owner;
-    if (o && (DKG_SHEET(o)->flags_250 & 4)) {
+    if (o && (DKG_SHEET(o)->flags & 4)) {
         func_00139598(p + 10000);
         func_00139598(p + 10412);
         func_00139598(p + 10824);
@@ -2206,9 +2206,9 @@ void dk__GAUGE_PLAYER__returnNormal(u8* p) {
         ((DkSprite*)e)->parent = q;
         dk__Obj2D__DoubleSuicideOn(e);
         if (((DkSprite*)e)->parent) {
-            ((DkSprite*)e)->field_190 = 0;
+            ((DkSprite*)e)->parent_seq = 0;
             dk__Obj2D__DoubleSuicideOn(e);
-            if (((DkSprite*)e)->field_190) dk_sprite_set_parent(e, 0);
+            if (((DkSprite*)e)->parent_seq) dk_sprite_set_parent(e, 0);
         }
     }
 }
@@ -2256,11 +2256,11 @@ void dk__GAUGE_PLAYER__reload(u8* p) {
     if (gauge_player_sheet_mode_is_4(p)) goto out;
     k = (DkSprite*)(p + 11648);
     {
-    s32 v1 = k->field_184;
+    s32 v1 = k->anim;
     if (v1 == dk__GAUGE_PLAYER__getDriveLoopSqNum(p)) goto out;
     }
     {
-    s32 v2 = k->field_184;
+    s32 v2 = k->anim;
     if (v2 == dk__GAUGE_PLAYER__getDriveInSqNum(p)) goto out;
     }
     {
@@ -2272,9 +2272,9 @@ void dk__GAUGE_PLAYER__reload(u8* p) {
             t->parent = q;
             dk__Obj2D__DoubleSuicideOn(t);
             if (t->parent) {
-                t->field_190 = 0;
+                t->parent_seq = 0;
                 dk__Obj2D__DoubleSuicideOn(t);
-                if (t->field_190) dk_sprite_set_parent(t, 0);
+                if (t->parent_seq) dk_sprite_set_parent(t, 0);
             }
             if (func_001396c0(q)) func_00139570(&((DkSprite*)(p + 3364))[i]);
         }
@@ -2318,7 +2318,7 @@ u32 gauge_player_mode_entered_4(u8 *a0) {
     if (t4 != 4) {
         u32 p15 = (u32)((DkGaugePlayer *)a0)->owner;
         u32 p14 = ((DkGaugeOwner *)p15)->sheet;
-        if (((DkGaugeSheet *)p14)->field_1af == 4) {
+        if (((YsSheet *)p14)->drive_form == 4) {
             return 1;
         }
         v0 = 0;
@@ -2336,7 +2336,7 @@ u32 gauge_player_mode_left_4(u8* a0) {
     if (t4 == 4) {
         u32 p15 = (u32)((DkGaugePlayer*)a0)->owner;
         u32 p14 = ((DkGaugeOwner*)p15)->sheet;
-        if (((DkGaugeSheet*)p14)->field_1af != t4) {
+        if (((YsSheet*)p14)->drive_form != t4) {
             return 1;
         }
         v0 = 0;
@@ -2354,7 +2354,7 @@ u32 gauge_player_mode_entered_3(u8* a0) {
     if (t4 != 3) {
         u32 p15 = (u32)((DkGaugePlayer*)a0)->owner;
         u32 p14 = ((DkGaugeOwner*)p15)->sheet;
-        if (((DkGaugeSheet*)p14)->field_1af == 3) {
+        if (((YsSheet*)p14)->drive_form == 3) {
             return 1;
         }
         v0 = 0;
@@ -2372,7 +2372,7 @@ u32 gauge_player_mode_left_3(u8* a0) {
     if (t4 == 3) {
         u32 p15 = (u32)((DkGaugePlayer*)a0)->owner;
         u32 p14 = ((DkGaugeOwner*)p15)->sheet;
-        if (((DkGaugeSheet*)p14)->field_1af != t4) {
+        if (((YsSheet*)p14)->drive_form != t4) {
             return 1;
         }
         v0 = 0;
@@ -2436,9 +2436,9 @@ void dk__GAUGE_PLAYER__summonStart(u8* p) {
     q->parent = p + 6704;
     dk__Obj2D__DoubleSuicideOn(q);
     if (q->parent) {
-        q->field_190 = 0;
+        q->parent_seq = 0;
         dk__Obj2D__DoubleSuicideOn(q);
-        if (q->field_190) dk_sprite_set_parent(q, 0);
+        if (q->parent_seq) dk_sprite_set_parent(q, 0);
     }
     func_00138c10(p + 11648, dk__GAUGE_PLAYER__getDriveLoopSqNum(p));
     func_00138c10(p + 12060, gauge_player_get_panel_sq_num(p));
@@ -2464,9 +2464,9 @@ s32 YS__OBJ__get_face(u32, s32*, s32*) asm("YS__OBJ__get_face");
 static inline void settle(u8* m) {
     dk__Obj2D__DoubleSuicideOn(m);
     if (((DkSprite*)m)->parent) {
-        ((DkSprite*)m)->field_190 = 0;
+        ((DkSprite*)m)->parent_seq = 0;
         dk__Obj2D__DoubleSuicideOn(m);
-        if (((DkSprite*)m)->field_190) dk_sprite_set_parent(m, 0);
+        if (((DkSprite*)m)->parent_seq) dk_sprite_set_parent(m, 0);
     }
 }
 void wt_001572e8(u8* p, u32 a, u32 b, u32) asm("_Z31dk__GAUGE_PLAYER__setSummonFacejjjj");
@@ -2554,7 +2554,7 @@ void dk__GAUGE_PLAYER__setDamage(u32 a, u32 b, u32, u32) {
 namespace src27 {
 void dk__GAUGE_PLAYER__setCure(u8* p) asm("_Z25dk__GAUGE_PLAYER__setCurejjjj");
 void dk__GAUGE_PLAYER__setCure(u8* p) {
-    u32 v = DKG_SHEET(((DkGaugeParty*)p)->owner)->field_0;
+    u32 v = DKG_SHEET(((DkGaugeParty*)p)->owner)->hp;
     u8 c = ((DkGaugePlayer*)p)->field_3cfb;
     ((DkGaugeParty*)p)->field_28 = v;
     ((DkGaugeParty*)p)->field_24 = v;

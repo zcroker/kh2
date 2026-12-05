@@ -707,14 +707,14 @@ void dk__Obj2D__DoubleSuicideOn(...) asm("dk__Obj2D__DoubleSuicideOn");
 void dk_sprite_set_parent(u8* s0, u32 a1) asm("dk_sprite_set_parent");
 void dk_sprite_set_parent(u8* s0, u32 a1) {
     while (1) {
-        ((DkSpriteLayout*)s0)->parent = a1;
+        ((DkSprite*)s0)->parent = a1;
         dk__Obj2D__DoubleSuicideOn((u32)s0);
-        if (((DkSpriteLayout*)s0)->parent == 0) {
+        if (((DkSprite*)s0)->parent == 0) {
             break;
         }
-        ((DkSpriteLayout*)s0)->field_190 = 0;
+        ((DkSprite*)s0)->parent_seq = 0;
         dk__Obj2D__DoubleSuicideOn((u32)s0);
-        if (((DkSpriteLayout*)s0)->field_190 == 0) {
+        if (((DkSprite*)s0)->parent_seq == 0) {
             break;
         }
         a1 = 0;
@@ -1304,9 +1304,9 @@ void dk_sprite_set_parent(...) asm("dk_sprite_set_parent");
 /*TARGET 0031ac78*/
 void func_0031ac78(u8* a0, u32 a1) asm("_Z13func_0031ac78Phj");
 void func_0031ac78(u8* a0, u32 a1) {
-    ((DkSpriteLayout*)a0)->field_190 = a1;
+    ((DkSprite*)a0)->parent_seq = a1;
     dk__Obj2D__DoubleSuicideOn((u32)a0);
-    if (((DkSpriteLayout*)a0)->field_190 != 0) {
+    if (((DkSprite*)a0)->parent_seq != 0) {
         dk_sprite_set_parent((u32)a0, 0);
     }
 }
@@ -1647,39 +1647,39 @@ void obj_3d00_ctor(u8* t)
     func_00239700(o->head.m40.sub_18);
     o->head.m40.vt = (u32)dk_face_vtable;
     func_002361a0(o->head.m40.sub_1a0);
-    o->m394.field_c = 0;
+    o->m394.flags = 0;
     o->m394.vt = (u32)dk_sprite_vtable;
     o->head.vt = (u32)dk_gauge_player_vtable;
-    func_00239700(o->m394.sub_18);
-    o->m52c.field_c = 0;
+    func_00239700(o->m394.seq);
+    o->m52c.flags = 0;
     o->m52c.vt = (u32)dk_sprite_vtable;
-    func_00239700(o->m52c.sub_18);
+    func_00239700(o->m52c.seq);
     {
-        DkObj408* e = o->a6c4;
+        DkSprite* e = o->a6c4;
         s32 i = 1;
         for (; i != -1; i--, e++) {
-            e->field_c = 0; e->vt = (u32)dk_sprite_vtable; func_00239700(e->sub_18);
+            e->flags = 0; e->vt = (u32)dk_sprite_vtable; func_00239700(e->seq);
         }
     }
     {
-        DkObj408* e = o->a9f4;
+        DkSprite* e = o->a9f4;
         s32 i = 1;
         for (; i != -1; i--, e++) {
-            e->field_c = 0; e->vt = (u32)dk_sprite_vtable; func_00239700(e->sub_18);
+            e->flags = 0; e->vt = (u32)dk_sprite_vtable; func_00239700(e->seq);
         }
     }
     {
-        DkObj408* e = o->ad24;
+        DkSprite* e = o->ad24;
         s32 i = 1;
         for (; i != -1; i--, e++) {
-            e->field_c = 0; e->vt = (u32)dk_sprite_vtable; func_00239700(e->sub_18);
+            e->flags = 0; e->vt = (u32)dk_sprite_vtable; func_00239700(e->seq);
         }
     }
     {
-        DkObj408* e = o->b054;
+        DkSprite* e = o->b054;
         s32 i = 1;
         for (; i != -1; i--, e++) {
-            e->field_c = 0; e->vt = (u32)dk_sprite_vtable; func_00239700(e->sub_18);
+            e->flags = 0; e->vt = (u32)dk_sprite_vtable; func_00239700(e->seq);
         }
     }
     {
@@ -1780,20 +1780,20 @@ void dk__GAUGE_ENEMY__ctor(u8* p) {
     DkWidget4f0* o = (DkWidget4f0*)p;
     o->field_c = 0;
     o->vt = (u32)dk_gauge_enemy_vtable;
-    DkObj408* e = o->a30;
+    DkSprite* e = o->a30;
     for (s32 n = 5; n != -1; n--) {
-        e->field_c = 0;
+        e->flags = 0;
         e->vt = (u32)dk_sprite_vtable;
-        func_00239700(e->sub_18);
+        func_00239700(e->seq);
         e++;
     }
-    DkObj408 (*row)[2] = o->a9c0;
+    DkSprite (*row)[2] = o->a9c0;
     for (s32 r = 15; r != -1; r--) {
-        DkObj408* q = *row;
+        DkSprite* q = *row;
         for (s32 n = 1; n != -1; n--) {
-            q->field_c = 0;
+            q->flags = 0;
             q->vt = (u32)dk_sprite_vtable;
-            func_00239700(q->sub_18);
+            func_00239700(q->seq);
             q++;
         }
         row++;

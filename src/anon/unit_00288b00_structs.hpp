@@ -4,6 +4,7 @@
 
 #include "../common/types.h"
 #include <stddef.h>
+#include "../harata/libdk/sprite_obj.h"
 
 // One 8-byte entry of the two per-item tables of a Select (returned by lookup_by_index_align).
 struct SelectSeqEntry {
@@ -11,18 +12,6 @@ struct SelectSeqEntry {
     s16 field_2;
     s16 field_4;
     s16 field_6;
-};
-
-// Sprite object kept in Select::items (a dk::Sprite or subclass).
-struct SelectItemSprite {
-    u8 pad_0[0x12c];
-    u32 field_12c;  // read at (sub-object at +0x18) + 0x114
-    u8 pad_130[0x54];
-    s32 field_184;  // compared with the anim set through func_00138c10
-    s32 field_188;
-    u8 pad_18c[8];
-    u8 field_194;
-    u8 pad_195[3];
 };
 
 // Full data layout of Tz::Select (the class in ../tozawa/select.hpp has no data members).
@@ -102,9 +91,6 @@ struct VCallObj {
 };
 
 #define U288B00_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
-U288B00_CHECK(SelectItemSprite, field_12c, 0x12c);
-U288B00_CHECK(SelectItemSprite, field_184, 0x184);
-U288B00_CHECK(SelectItemSprite, field_194, 0x194);
 U288B00_CHECK(SelectData, fadeCount, 0x0e);
 U288B00_CHECK(SelectData, selectTop, 0x12);
 U288B00_CHECK(SelectData, field_1c, 0x1c);

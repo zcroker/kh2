@@ -129,7 +129,7 @@ void Tz__JmReport__SetupSelMess(void)
             break;
         }
         u8* o = func_002891b8(jiminy_list_sel, cnt);
-        ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(D_00374758[i]);
+        ((DkSpriteMessage*)o)->text = func_00192048(D_00374758[i]);
         if (a) { s32 v; if (b) v = D_00374754; else v = D_00374750; func_00138c10(base + cnt * 408 + 0xa998, v); }
         if (c) func_00138c10(base + cnt * 408 + 0x7698, 160);
         cnt++;
@@ -155,10 +155,10 @@ void jmreport_set_story_mess(void) {
     u8* d = s + 2940;
     s32 x, y;
     jminfo_get_story_msg_ids(*q, &x, &y);
-    ((dk::SpriteMessageLayout*)a)->field_198 = tail4_w1772(x);
-    ((dk::SpriteMessageLayout*)b)->field_198 = tail4_w1772(12883);
-    ((dk::SpriteMessageLayout*)c)->field_198 = tail4_w1772(y);
-    ((dk::SpriteMessageLayout*)d)->field_198 = tail4_w1772(12884);
+    ((DkSpriteMessage*)a)->text = tail4_w1772(x);
+    ((DkSpriteMessage*)b)->text = tail4_w1772(12883);
+    ((DkSpriteMessage*)c)->text = tail4_w1772(y);
+    ((DkSpriteMessage*)d)->text = tail4_w1772(12884);
 }
 }  // namespace n002960d0
 
@@ -394,7 +394,7 @@ void Tz__JmReport__SetupRoxas(void)
     func_0028d980(cur, id, D_0035f14c, D_0035f148, jiminy_layout, 3, -1, -1, 0);
     func_00139620(cur);
     func_0028dcc0(cur, par);
-    ((dk::SpriteMessageLayout*)cur)->field_1b0 = 2;
+    ((DkSpriteMessage*)cur)->align_type = 2;
     s = (Sub*)(w + 0x82C); s->fl |= 8;
     cur[0x195] = one;
     cur = w + 0x9C8;
@@ -408,7 +408,7 @@ void Tz__JmReport__SetupRoxas(void)
     func_0028d980(cur, id, D_0035f14c, D_0035f148, jiminy_layout, 3, -1, -1, 0);
     func_00139620(cur);
     func_0028dcc0(cur, par2);
-    ((dk::SpriteMessageLayout*)cur)->field_1b0 = 2;
+    ((DkSpriteMessage*)cur)->align_type = 2;
     s = (Sub*)(w + 0xB94); s->fl |= 8;
     cur[0x195] = one;
     Tz__Select__SetItem(jiminy_list_sel, 0, D_0035f14c, D_0035f148, jiminy_layout, -1, tab, tab);
@@ -590,7 +590,7 @@ void Tz__JmReport__CreateGra(u8 flag) {
         u8* o = ob + 0x4398;
         u8* o2 = ob + 0x43b0;
         dk__Sprite__create(o, id, c, w + i * 0x1a0 + 0xdca0, x, 0);
-        ((dk::SpriteLayout*)o)->field_188 = y;
+        ((DkSprite*)o)->sq_num = y;
         func_00139620(o);
         ((JmSpriteSeq*)o2)->flags_b8 |= 8;
         o[0x195] = 1;

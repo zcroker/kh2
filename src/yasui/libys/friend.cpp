@@ -45,7 +45,7 @@ void YS__FRIEND__ctor_base(u8* p, u32 a, u32 b) {
     YS_FRIEND(p)->flags_588 |= 0x4000;
     u8* r = func_001a1540(func_0016a070(p));
     YS_FRIEND(p)->sheet = r;
-    if (r) ((YsFriendSheetObj*)r)->field_25c = p;
+    if (r) ((YsSheet*)r)->owner = p;
     f32 w = D_01c60520;
     YS_FRIEND(p)->follow_angle = (w + w) * i - w;
     for (i = 0; i < 2; i++) {
@@ -84,7 +84,7 @@ void YS__FRIEND__FRIEND(u8* p, u32 a, u32 b)
     YS_FRIEND(p)->flags_588 |= 0x4000;
     u8* r = func_001a1540(func_0016a070(p));
     YS_FRIEND(p)->sheet = r;
-    if (r) ((YsFriendSheetObj*)r)->field_25c = p;
+    if (r) ((YsSheet*)r)->owner = p;
     f32 c = D_01c60520;
     YS_FRIEND(p)->follow_angle = (c + c) * (f32)i - c;
     for (i = 0; i < 2; i++) {
@@ -926,7 +926,7 @@ extern YsFriendCfg* ys_pref_player asm("ys_pref_player");
 u32 func_001a8bd0(s32) asm("func_001a8bd0");
 u32 func_001a8c10(u32, s32) asm("func_001a8c10");
 s32 func_0017e668(u32) asm("func_0017e668");
-YsFriendSheet* YS__SHEET__AllocPart(u32, s32) asm("YS__SHEET__AllocPart");  // state_dispatch_0_1_14
+YsSheet* YS__SHEET__AllocPart(u32, s32) asm("YS__SHEET__AllocPart");  // state_dispatch_0_1_14
 void YS__SHEET__add_hp(u8*, s32, s32, s32) asm("YS__SHEET__add_hp");
 void YS__SHEET__Free(u8*) asm("YS__SHEET__Free");
 
@@ -937,8 +937,8 @@ void YS__FRIEND__AutoHeal(void)
         for (s32 i = 1; i < 4; i++) {
             u32 o = func_001a8c10(h, i);
             if (o && !func_0017e668(o)) {
-                YsFriendSheet* q = YS__SHEET__AllocPart(o, -1);  // state_dispatch_0_1_14
-                if (q->flags_1dc & 0x10) YS__SHEET__add_hp((u8*)q, 1, 0, 0);
+                YsSheet* q = YS__SHEET__AllocPart(o, -1);  // state_dispatch_0_1_14
+                if (q->ability.flags_10 & 0x10) YS__SHEET__add_hp((u8*)q, 1, 0, 0);
                 YS__SHEET__Free((u8*)q);
             }
         }

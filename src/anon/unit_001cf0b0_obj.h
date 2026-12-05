@@ -3,22 +3,9 @@
 // and the player base they share). Only the fields this unit touches are named; the rest is padding.
 #include <stddef.h>
 #include "../common/types.h"
+#include "../yasui/libys/sheet_obj.h"
 
 #define U1CF_CHECK(T, f, off) typedef char check_u1cf_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
-
-// YS::SHEET (status sheet at player +0x48c).
-struct Ys1cfSheet {
-    u32 field_0;             // 0x000 (1 checked in func_001d05b8)
-    u32 field_4;             // 0x004 passed to YS__PLAYER___OVR_add_hp
-    u8 pad_0x8[0x1af - 0x8];
-    u8 field_1af;            // 0x1af
-    u8 field_1b0;            // 0x1b0
-    u8 field_1b1;            // 0x1b1
-    u8 field_1b2;            // 0x1b2
-};
-U1CF_CHECK(Ys1cfSheet, field_4, 0x4);
-U1CF_CHECK(Ys1cfSheet, field_1af, 0x1af);
-U1CF_CHECK(Ys1cfSheet, field_1b2, 0x1b2);
 
 // Object at player +0xb44 (player command object).
 struct Ys1cfCommand {
@@ -50,7 +37,7 @@ struct Ys1cfPlayer {
     u8 pad_0x110[0x140 - 0x110];
     Ys1cfMotion motion;      // 0x140
     u8 pad_0x2d8[0x48c - 0x2d8];
-    Ys1cfSheet* sheet;       // 0x48c
+    YsSheet* sheet;       // 0x48c
     u8 pad_0x490[0x588 - 0x490];
     u32 flags_588;           // 0x588
     u8 pad_0x58c[0xa08 - 0x58c];

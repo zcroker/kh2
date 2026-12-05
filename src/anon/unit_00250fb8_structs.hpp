@@ -1,17 +1,11 @@
 #ifndef UNIT_00250FB8_STRUCTS_HPP
 #define UNIT_00250FB8_STRUCTS_HPP
 // Data layouts used by unit_00250fb8.cpp (Tz camp-menu parts: cana / ALCA screens).
-// Sprites use dk::SpriteLayout / dk::SpriteMessageLayout from ../harata/libdk/sprite.hpp.
+// Sprites use DkSprite / DkSpriteMessage from ../harata/libdk/sprite.hpp.
 #include "../common/types.h"
+#include "../ishi/sequence_obj.h"
 
 #define U250FB8_CHECK(T, f, off) typedef char check_##T##_##f[((unsigned)&((T*)0)->f == (off)) ? 1 : -1]
-
-// Sequence member of a sprite (at sprite + 0x18); only the flag word is known here.
-struct U250Seq {
-    u8 pad_0x00[0xb8];
-    u32 flags;           // 0xb8, the camp-menu parts set bit 8
-};
-U250FB8_CHECK(U250Seq, flags, 0xb8);
 
 // Global dk_obj2d_heap.
 struct U250Root {

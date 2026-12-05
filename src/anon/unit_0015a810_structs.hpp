@@ -19,7 +19,7 @@ U15A810_CHECK(DkBillboardBase, field_20, 0x20);
 
 // dk::BILLBOARD (place): a dk::Sprite with a YI::IMAGE at 0x1a0.
 struct DkBillboardPlace {
-    dk::SpriteLayout sprite;  // 0x000
+    DkSprite sprite;  // 0x000
     u8 pad198[8];
     u8 image[0x20];           // 0x1a0 YI::IMAGE (size not known)
 };
@@ -27,7 +27,7 @@ U15A810_CHECK(DkBillboardPlace, image, 0x1a0);
 
 // dk::BILLBOARD_DISABLE_REASON: a dk::SpriteMessage with a timer.
 struct DkBillboardDisableReason {
-    dk::SpriteMessageLayout msg;  // 0x000 (field_1ac set to 1 on create)
+    DkSpriteMessage msg;  // 0x000 (field_1ac set to 1 on create)
     f32 timer;                    // 0x1b4 20000.0f means stopped
 };
 typedef char check_DkBillboardDisableReason_1ac[(U15A810_OFF(DkBillboardDisableReason, msg.field_1ac) == 0x1ac) ? 1 : -1];

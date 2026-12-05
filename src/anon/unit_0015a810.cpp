@@ -267,12 +267,12 @@ void dk_billboard_disable_reason_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32
     r15 = (u32)((s32)0u + (48));
     r16 = r4;
     r17 = r5;
-    r14 = ((dk::SpriteLayout*)r4)->field_184;
+    r14 = ((DkSprite*)r4)->anim;
     r5 = (u32)((s32)0u + (47));
     if (r14 == r15) {
         ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_00138c10)(r4, r5, r6, r7, r8, r9, r10, r11);
     }
-    ((DkBillboardDisableReason*)r16)->msg.field_198 = r17;
+    ((DkBillboardDisableReason*)r16)->msg.text = r17;
 }
 }  // namespace n0015aea8
 

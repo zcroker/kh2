@@ -1374,14 +1374,14 @@ extern u32 D_01c6cabc asm("D_01c6cabc");
 void YS__SHEET__save(u8* p, u32, u32, u32) asm("_Z15YS__SHEET__savejjjj");
 void YS__SHEET__save(u8* p, u32, u32, u32) {
     YsSheet* sh = (YsSheet*)p;
-    u8* q = sh->partram;
+    u8* q = sh->partram_bytes;
     if (q) {
         q[4] = *(u8*)&sh->hp;
-        sh->partram[5] = *(u8*)&sh->max_hp;
-        sh->partram[6] = *(u8*)&sh->mp;
-        sh->partram[7] = *(u8*)&sh->max_mp;
-        sh->partram[12] = (s32)(sh->mpdrive_time / 60.0f);
-        sh->partram[13] = (s32)(sh->mpdrive_time_max / 60.0f);
+        sh->partram_bytes[5] = *(u8*)&sh->max_hp;
+        sh->partram_bytes[6] = *(u8*)&sh->mp;
+        sh->partram_bytes[7] = *(u8*)&sh->max_mp;
+        sh->partram_bytes[12] = (s32)(sh->mpdrive_time / 60.0f);
+        sh->partram_bytes[13] = (s32)(sh->mpdrive_time_max / 60.0f);
     }
     u8* r = sh->saveram;
     if (r) {
@@ -1536,7 +1536,7 @@ void YS__SUMMON_LEVEL__add_exp(s32) asm("YS__SUMMON_LEVEL__add_exp");
 void YS__SHEET__add_drive_time(u8* p, f32 d) asm("YS__SHEET__add_drive_time");
 void YS__SHEET__add_drive_time(u8* p, f32 d) {
     YS__OBJ__is_exist((u32)((YsSheet*)p)->owner);
-    s32 m = ((YsSheet*)p)->owner->field_b50;
+    s32 m = ((YsSheet*)p)->owner_obj->field_b50;
     bool neg = m == 6;
     if (neg) {
         if (0.0f < d) d = -d;
@@ -1835,7 +1835,7 @@ s32 YS__SHEET__adjust_game_level(u8* a, s32 v, u8* b) {
         case 3: m1 = 200; m2 = 125; break;
         default: return v;
         }
-        if (((YsSheet*)a)->owner->flags & 4) {
+        if (((YsSheet*)a)->owner_obj->flags & 4) {
             v = (v * m1 + 99) / 100;
         } else if (YS__OBJ__is_exist((u32)b) && (((YsSheetOwner*)b)->flags & 4)) {
             v = (v * m2 + 99) / 100;
@@ -1857,7 +1857,7 @@ s32 YS__SHEET__adjust_lose_count(u8* p, s32 n)
     if (!(ys_status_flags & 0x20000)) return n;
     s32 c = *(s32*)(func_001ba158() + 8) + 1;
     if (c < 2) return n;
-    if (YS__OBJ__is_exist((u8*)((YsSheet*)p)->owner) && (((YsSheet*)p)->owner->flags & 0x80)) {
+    if (YS__OBJ__is_exist((u8*)((YsSheet*)p)->owner) && (((YsSheet*)p)->owner_obj->flags & 0x80)) {
         n /= c;
         if (n <= 0) n = 1;
     } else {
@@ -1968,7 +1968,7 @@ void YS__SHEET__apply_item(St1a2* o, u32 id) {
 namespace n001a2578 {
 void YS__SHEET__add_attack(u8* p, s32 n) asm("YS__SHEET__add_attack");
 void YS__SHEET__add_attack(u8* p, s32 n) {
-    u8* s = ((YsSheet*)p)->partram;
+    u8* s = ((YsSheet*)p)->partram_bytes;
     if (s) {
         if (s[9] + n > 100) n = 100 - s[9];
         s[9] += n;
@@ -1997,7 +1997,7 @@ void YS__SHEET__add_wisdom(Obj1a2* o, s32 n) {
 namespace n001a2618 {
 void YS__SHEET__add_defence(u8* p, s32 n) asm("YS__SHEET__add_defence");
 void YS__SHEET__add_defence(u8* p, s32 n) {
-    u8* q = ((YsSheet*)p)->partram;
+    u8* q = ((YsSheet*)p)->partram_bytes;
     if (q) {
         if (q[11] + n > 100) n = 100 - q[11];
         q[11] += n;
@@ -2011,7 +2011,7 @@ void YS__SHEET__add_defence(u8* p, s32 n) {
 namespace n001a2668 {
 void YS__SHEET__add_ap(u8* p, s32 n) asm("YS__SHEET__add_ap");
 void YS__SHEET__add_ap(u8* p, s32 n) {
-    u8* q = ((YsSheet*)p)->partram;
+    u8* q = ((YsSheet*)p)->partram_bytes;
     if (q) {
         if (q[8] + n > 100) n = 100 - q[8];
         q[8] += n;

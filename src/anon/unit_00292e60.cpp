@@ -1386,7 +1386,7 @@ void Tz__JmWorldSel__Setup(void)
                 s32 c = *e;
                 if (r || func_00276c18()) {
                     func_00138c10(func_002891b8(jiminy_list_sel, cnt), 173);
-                    ((dk::SpriteLayout*)func_002891b8(jiminy_list_sel, cnt))->field_188 = -1;
+                    ((DkSprite*)func_002891b8(jiminy_list_sel, cnt))->sq_num = -1;
                     if (r) {
                         if (Tz__JmNewInfo__isWorldNew(c)) func_00138c10((u8*)&bb->e[cnt + 32], Tz__JmNewInfo__isWorldHist(c) ? D_003746b8 : D_003746b4);
                         if (Tz__JmComplete__isWorldComp(c)) func_00138c10((u8*)&bb->e[cnt], 176);
@@ -1679,7 +1679,7 @@ void Tz__JmWorldSel__CreateGra(u8 flag) {
                 u8* p = o + 0x4398;
                 dk__Sprite__create(p, v, x, a2, q, 0);
                 a += 416;
-                ((dk::SpriteLayout*)(o + 0x4398))->field_188 = m;
+                ((DkSprite*)(o + 0x4398))->sq_num = m;
                 func_00139620(p);
                 a2 += 416;
                 o[0x452d] = 1;
@@ -1910,7 +1910,7 @@ void Tz__JmWorldSel__DrawUpdate(void) {
     s32 n = func_0028afa8(jiminy_list_sel);
     s32 cur = func_0028b040(jiminy_list_sel);
     for (; i < n; i++) {
-        if (((dk::SpriteLayout*)func_002891b8(jiminy_list_sel, i))->field_184 == 172) func_00138c10(func_002891b8(jiminy_list_sel, i), 173);
+        if (((DkSprite*)func_002891b8(jiminy_list_sel, i))->anim == 172) func_00138c10(func_002891b8(jiminy_list_sel, i), 173);
         if (i == cur) func_00138c10(func_002891b8(jiminy_list_sel, i), 172);
     }
 }

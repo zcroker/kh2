@@ -388,10 +388,10 @@ void Tz__CmTutorial__CreateList(void) asm("Tz__CmTutorial__CreateList");
 void Tz__CmTutorial__CreateList(void) {
     if (!u_call4_00139d78_283(D_0035f2b8 + 852)) {
         func_0028d980(D_0035f2b8 + 852, 30022, D_0035ef68, D_0035ef64, camp_menu_lay, 18, 19, -1, 0);
-        ((CmTutorialWork*)D_0035f2b8)->list.field_198 = (u32)(D_0035f2b4 + 15);
+        ((CmTutorialWork*)D_0035f2b8)->list.text = (u32)(D_0035f2b4 + 15);
         getXY_283(D_0035f2b8 + 852);
         resetA_283(D_0035f2b8 + 852);
-        ((CmTutorialWork*)D_0035f2b8)->list.field_1b0 = 2;
+        ((CmTutorialWork*)D_0035f2b8)->list.align_type = 2;
     }
     s8* s = D_0035f2b4 + 15;
     s += msgcopy_283(u_tail4_00192048_283(0xcbd8), s);
@@ -400,10 +400,10 @@ void Tz__CmTutorial__CreateList(void) {
         func_0028d980(D_0035f2b8 + 416, 30022, D_0035ef68, D_0035ef64, camp_menu_lay, 15, 16, -1, 0);
         getXY_283(D_0035f2b8 + 416);
         resetA_283(D_0035f2b8 + 416);
-        ((CmTutorialWork*)D_0035f2b8)->page.field_1b0 = 2;
+        ((CmTutorialWork*)D_0035f2b8)->page.align_type = 2;
     }
     u8* o = D_0035f2b8 + 416;
-    ((dk::SpriteMessageLayout*)o)->field_198 = u_tail4_00192048_283(D_00374318[D_003742c8[D_0035f2b4[D_0035f2b4[14] + 4]].idx]);
+    ((DkSpriteMessage*)o)->text = u_tail4_00192048_283(D_00374318[D_003742c8[D_0035f2b4[D_0035f2b4[14] + 4]].idx]);
 }
 }  // namespace n002833f8
 
@@ -466,13 +466,13 @@ s32 cmtutorial_is_loop(void) asm("cmtutorial_is_loop");
 // True when every active sub-object is in its expected state.
 s32 cmtutorial_is_loop(void) {
     s32 ok = 1;
-    if (func_00139d78(D_0035f2b8 + 852) && ((CmTutorialWork*)D_0035f2b8)->list.sprite.field_184 != 0x13) ok = 0;
+    if (func_00139d78(D_0035f2b8 + 852) && ((CmTutorialWork*)D_0035f2b8)->list.sprite.anim != 0x13) ok = 0;
     if (ok) {
-        if (func_00139d78(D_0035f2b8 + 416) && ((CmTutorialWork*)D_0035f2b8)->page.sprite.field_184 != 0x10) ok = 0;
+        if (func_00139d78(D_0035f2b8 + 416) && ((CmTutorialWork*)D_0035f2b8)->page.sprite.anim != 0x10) ok = 0;
         if (ok) {
-            if (func_00139d78(D_0035f2b8 + 1288) && ((CmTutorialWork*)D_0035f2b8)->spr_508.field_184 != 2) ok = 0;
+            if (func_00139d78(D_0035f2b8 + 1288) && ((CmTutorialWork*)D_0035f2b8)->spr_508.anim != 2) ok = 0;
             if (ok) {
-                if (func_00139d78(D_0035f2b8 + 1696) && ((CmTutorialWork*)D_0035f2b8)->spr_6a0.field_184 != 5) ok = 0;
+                if (func_00139d78(D_0035f2b8 + 1696) && ((CmTutorialWork*)D_0035f2b8)->spr_6a0.anim != 5) ok = 0;
             }
         }
     }

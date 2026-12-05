@@ -4,7 +4,7 @@
 
 #include "../common/types.h"
 #include <stddef.h>
-#include "unit_0028f1e0.hpp"        // Obj2DData (408 bytes), SpriteMsgData (436 bytes)
+#include "unit_0028f1e0.hpp"        // DkSprite (408 bytes), DkSpriteMessage (436 bytes)
 #include "unit_0019fb70_structs.hpp" // YsSheet
 
 #define U265580_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
@@ -30,12 +30,12 @@ U265580_CHECK(TzCmStatWork, buf, 0x7a4);
 // Menu object returned by func_00257770 (starts with an Obj2D). Also the list buffer of
 // Tz::CmCustom (unit_00271e08), which uses all 24 rows of each array.
 struct TzCmStatMenu {
-    Obj2DData obj;              // 0x0000
+    DkSprite obj;              // 0x0000
     u8 pad_0x198[0xd30 - 0x198];
-    SpriteMsgData icon[24];     // 0x0d30
-    SpriteMsgData list_a[24];   // 0x3610
-    SpriteMsgData list_b[24];   // 0x5ef0
-    Obj2DData fade[24];         // 0x87d0
+    DkSpriteMessage icon[24];     // 0x0d30
+    DkSpriteMessage list_a[24];   // 0x3610
+    DkSpriteMessage list_b[24];   // 0x5ef0
+    DkSprite fade[24];         // 0x87d0
     u8 text_ae10[24][32];       // 0xae10 (32-byte strings, one per row)
     u8 text_b110[24][4];        // 0xb110 (4-byte entries, one per row)
 };

@@ -124,7 +124,7 @@ void dk__Exp__create(u32 self, u32 a1, u32 a2, u32 a3) {
     sum += v;
     half = sum / 2;
     sum = 0;
-    ((DkExpLayout*)self)->sprite.field_178 = half - v;
+    ((DkExpLayout*)self)->sprite.offset_x = half - v;
     for (; i < ((DkExpLayout*)self)->digit_count; i++) {
         ((DkExpLayout*)self)->digit_x[i] = sum - half;
         sum += func_0023aa98((u32)&((DkExpLayout*)self)->digits[i]);
@@ -225,8 +225,8 @@ void func_0015b5d8(u32 a0) {
         t1 = ((DkExpLayout*)s1)->sprite.pos_y;
         s3 += 1;
         s2 += 4;
-        ((DkSequenceLayout*)s0)->pos_x = t0 + v;
-        ((DkSequenceLayout*)s0)->pos_y = t1;
+        ((YiSequence*)s0)->x = t0 + v;
+        ((YiSequence*)s0)->y = t1;
         YI__SEQUENCE__Draw(s0);
         if ((s32)s3 < ((DkExpLayout*)s1)->digit_count) {
             s0 += 344;
@@ -255,7 +255,7 @@ extern u8 dk_exp_vtable[] asm("dk_exp_vtable");
 void dk__Exp__print(V4* pos, u32 a, u32 b) asm("dk__Exp__print");
 void dk__Exp__print(V4* pos, u32 a, u32 b) {
     u8* o = func_001063c0(2880, func_001050c8());
-    ((DkExpLayout*)o)->sprite.field_c = 0;
+    ((DkExpLayout*)o)->sprite.flags = 0;
     *(u32*)o = (u32)dk_sprite_vtable;
     func_00239700((u8*)&((DkExpLayout*)o)->sprite.seq);
     ((DkExpLayout*)o)->field_1b0 = 0;

@@ -336,15 +336,15 @@ void func_002c26f8(WmLanding* t)
     func_0028d140(t->obj_36c);
     u8* e = t->ent_a[0].b;
     for (s32 i = 7; i != -1; i--) {
-        *(u32*)e = (u32)dk_obj2d_vtable; func_0031a838(&((dk::SpriteLayout*)e)->flags);
-        *(u32*)e = (u32)dk_sprite_vtable; func_00239700(((dk::SpriteLayout*)e)->seq);
+        *(u32*)e = (u32)dk_obj2d_vtable; func_0031a838(&((DkSprite*)e)->flags);
+        *(u32*)e = (u32)dk_sprite_vtable; func_00239700(((DkSprite*)e)->seq);
         *(u32*)e = (u32)tz_lay_seq_vtable;
         e += 432;
     }
     u8* e2 = t->ent_b[0].b;
     for (s32 i = 7; i != -1; i--) {
-        *(u32*)e2 = (u32)dk_obj2d_vtable; func_0031a838(&((dk::SpriteLayout*)e2)->flags);
-        *(u32*)e2 = (u32)dk_sprite_vtable; func_00239700(((dk::SpriteLayout*)e2)->seq);
+        *(u32*)e2 = (u32)dk_obj2d_vtable; func_0031a838(&((DkSprite*)e2)->flags);
+        *(u32*)e2 = (u32)dk_sprite_vtable; func_00239700(((DkSprite*)e2)->seq);
         *(u32*)e2 = (u32)tz_lay_seq_vtable;
         e2 += 432;
     }
@@ -361,25 +361,25 @@ void func_002c26f8(WmLanding* t)
         e3 += 448;
     }
     u8* m1 = t->obj_2e60;
-    *(u32*)m1 = (u32)dk_obj2d_vtable; func_0031a838(&((dk::SpriteLayout*)m1)->flags);
-    *(u32*)m1 = (u32)dk_sprite_vtable; func_00239700(((dk::SpriteLayout*)m1)->seq);
-    ((dk::SpriteMessageLayout*)m1)->field_198 = 0; *(void**)m1 = dk_sprite_message_vtable;
+    *(u32*)m1 = (u32)dk_obj2d_vtable; func_0031a838(&((DkSprite*)m1)->flags);
+    *(u32*)m1 = (u32)dk_sprite_vtable; func_00239700(((DkSprite*)m1)->seq);
+    ((DkSpriteMessage*)m1)->text = 0; *(void**)m1 = dk_sprite_message_vtable;
     Tz__ScrollBar__ctor(t->scroll_bar);
     t->select2 = 0;
     u32* s2 = (u32*)t->seq;
     for (s32 i = 2; i != -1; i--) {
-        ((dk::SpriteLayout*)s2)->flags = 0;
+        ((DkSprite*)s2)->flags = 0;
         s2[0] = (u32)dk_sprite_vtable;
-        func_00239700(((dk::SpriteLayout*)s2)->seq);
-        s2 = (u32*)((u8*)s2 + sizeof(dk::SpriteLayout));
+        func_00239700(((DkSprite*)s2)->seq);
+        s2 = (u32*)((u8*)s2 + sizeof(DkSprite));
     }
     ((Id3b2c29d8*)t->exit_obj)->Fill(0xffff);
     ((Id3h2c29d8*)t->rgb16_352c)->Fill(0xffff);
     func_00190128(t->obj_3534);
     u8* m2 = t->obj_3550;
-    *(u32*)m2 = (u32)dk_obj2d_vtable; func_0031a838(&((dk::SpriteLayout*)m2)->flags);
-    *(u32*)m2 = (u32)dk_sprite_vtable; func_00239700(((dk::SpriteLayout*)m2)->seq);
-    ((dk::SpriteMessageLayout*)m2)->field_198 = 0; D_00361c10 = (u8*)t; *(void**)m2 = dk_sprite_message_vtable;
+    *(u32*)m2 = (u32)dk_obj2d_vtable; func_0031a838(&((DkSprite*)m2)->flags);
+    *(u32*)m2 = (u32)dk_sprite_vtable; func_00239700(((DkSprite*)m2)->seq);
+    ((DkSpriteMessage*)m2)->text = 0; D_00361c10 = (u8*)t; *(void**)m2 = dk_sprite_message_vtable;
     pad_set_button_map(3);
     func_002c5f48();
 }
@@ -429,15 +429,15 @@ void dk__WM_LANDING__WM_LANDING(WmLanding* t)
     func_0028d140(t->obj_36c);
     u8* e = t->ent_a[0].b;
     for (s32 i = 7; i != -1; i--) {
-        *(u32*)e = (u32)dk_obj2d_vtable; func_0031a838(&((dk::SpriteLayout*)e)->flags);
-        *(u32*)e = (u32)dk_sprite_vtable; func_00239700(((dk::SpriteLayout*)e)->seq);
+        *(u32*)e = (u32)dk_obj2d_vtable; func_0031a838(&((DkSprite*)e)->flags);
+        *(u32*)e = (u32)dk_sprite_vtable; func_00239700(((DkSprite*)e)->seq);
         *(u32*)e = (u32)tz_lay_seq_vtable;
         e += 432;
     }
     u8* e2 = t->ent_b[0].b;
     for (s32 i = 7; i != -1; i--) {
-        *(u32*)e2 = (u32)dk_obj2d_vtable; func_0031a838(&((dk::SpriteLayout*)e2)->flags);
-        *(u32*)e2 = (u32)dk_sprite_vtable; func_00239700(((dk::SpriteLayout*)e2)->seq);
+        *(u32*)e2 = (u32)dk_obj2d_vtable; func_0031a838(&((DkSprite*)e2)->flags);
+        *(u32*)e2 = (u32)dk_sprite_vtable; func_00239700(((DkSprite*)e2)->seq);
         *(u32*)e2 = (u32)tz_lay_seq_vtable;
         e2 += 432;
     }
@@ -454,25 +454,25 @@ void dk__WM_LANDING__WM_LANDING(WmLanding* t)
         e3 += 448;
     }
     u8* m1 = t->obj_2e60;
-    *(u32*)m1 = (u32)dk_obj2d_vtable; func_0031a838(&((dk::SpriteLayout*)m1)->flags);
-    *(u32*)m1 = (u32)dk_sprite_vtable; func_00239700(((dk::SpriteLayout*)m1)->seq);
-    ((dk::SpriteMessageLayout*)m1)->field_198 = 0; *(void**)m1 = dk_sprite_message_vtable;
+    *(u32*)m1 = (u32)dk_obj2d_vtable; func_0031a838(&((DkSprite*)m1)->flags);
+    *(u32*)m1 = (u32)dk_sprite_vtable; func_00239700(((DkSprite*)m1)->seq);
+    ((DkSpriteMessage*)m1)->text = 0; *(void**)m1 = dk_sprite_message_vtable;
     Tz__ScrollBar__ctor(t->scroll_bar);
     t->select2 = 0;
     u32* s2 = (u32*)t->seq;
     for (s32 i = 2; i != -1; i--) {
-        ((dk::SpriteLayout*)s2)->flags = 0;
+        ((DkSprite*)s2)->flags = 0;
         s2[0] = (u32)dk_sprite_vtable;
-        func_00239700(((dk::SpriteLayout*)s2)->seq);
-        s2 = (u32*)((u8*)s2 + sizeof(dk::SpriteLayout));
+        func_00239700(((DkSprite*)s2)->seq);
+        s2 = (u32*)((u8*)s2 + sizeof(DkSprite));
     }
     ((Id3b2c29d8*)t->exit_obj)->Fill(0xffff);
     ((Id3h2c29d8*)t->rgb16_352c)->Fill(0xffff);
     func_00190128(t->obj_3534);
     u8* m2 = t->obj_3550;
-    *(u32*)m2 = (u32)dk_obj2d_vtable; func_0031a838(&((dk::SpriteLayout*)m2)->flags);
-    *(u32*)m2 = (u32)dk_sprite_vtable; func_00239700(((dk::SpriteLayout*)m2)->seq);
-    ((dk::SpriteMessageLayout*)m2)->field_198 = 0; D_00361c10 = (u8*)t; *(void**)m2 = dk_sprite_message_vtable;
+    *(u32*)m2 = (u32)dk_obj2d_vtable; func_0031a838(&((DkSprite*)m2)->flags);
+    *(u32*)m2 = (u32)dk_sprite_vtable; func_00239700(((DkSprite*)m2)->seq);
+    ((DkSpriteMessage*)m2)->text = 0; D_00361c10 = (u8*)t; *(void**)m2 = dk_sprite_message_vtable;
     pad_set_button_map(3);
     func_002c5f48();
 }
@@ -504,12 +504,12 @@ static inline void body(WmLanding* t)
     if (D_00361c10 == (u8*)t) D_00361c10 = 0;
     dk__WM_TOTAL_INFO__start();
     *(u8**)t->obj_3550 = dk_sprite_vtable;
-    YI_SEQUENCE_D1(((dk::SpriteLayout*)t->obj_3550)->seq);
+    YI_SEQUENCE_D1((u8*)&((DkSprite*)t->obj_3550)->seq);
     *(u8**)t->obj_3550 = dk_obj2d_vtable;
     {
-        if (t->seq[0].b != 0) {
-            u8* p = t->seq[3].b;
-            u8* b = t->seq[0].b;
+        if ((u8*)&t->seq[0] != 0) {
+            u8* p = (u8*)&t->seq[3];
+            u8* b = (u8*)&t->seq[0];
             top1:
             if (b == p) goto done1;
             p -= 408; vdtor(p);
@@ -519,7 +519,7 @@ static inline void body(WmLanding* t)
     }
     Tz__ScrollBar__dtor(t->scroll_bar);
     *(u8**)t->obj_2e60 = dk_sprite_vtable;
-    YI_SEQUENCE_D1(((dk::SpriteLayout*)t->obj_2e60)->seq);
+    YI_SEQUENCE_D1((u8*)&((DkSprite*)t->obj_2e60)->seq);
     *(u8**)t->obj_2e60 = dk_obj2d_vtable;
     {
         u8* b = t->img[0].b;
@@ -555,7 +555,7 @@ static inline void body(WmLanding* t)
         }
     }
     *(u8**)t->obj_36c = dk_sprite_vtable;
-    YI_SEQUENCE_D1(((dk::SpriteLayout*)t->obj_36c)->seq);
+    YI_SEQUENCE_D1((u8*)&((DkSprite*)t->obj_36c)->seq);
     *(u8**)t->obj_36c = dk_obj2d_vtable;
     {
         if (t->lyt[0].b != 0) {
@@ -706,7 +706,7 @@ void dk__WM_LANDING__set_mode2(WmLanding* o)
     u8* t = o->obj_2e60;
     if (func_00139d78(t)) {
         func_00138c10__84943(t, 94);
-        ((dk::SpriteLayout*)t)->field_188 = 95;
+        ((DkSprite*)t)->sq_num = 95;
     }
     func_002cb0e8(o->obj_3534, D_01e2bd40, 0.0f);
 }
@@ -765,7 +765,7 @@ void dk__WM_LANDING__set_mode3(WmLanding* o)
     u8* t = o->obj_2e60;
     if (func_00139d78(t)) {
         func_00138c10__99908(t, 96);
-        ((dk::SpriteLayout*)t)->field_188 = 1;
+        ((DkSprite*)t)->sq_num = 1;
     }
     func_002cb0e8(o->obj_3534, D_01e2bd30, 0.0f);
 }

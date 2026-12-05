@@ -191,14 +191,14 @@ u32 YS__BTLOBJ__VTABLE_SUMMON__add_hp(u8* a0, s32 a1)
 {
     if (a1 < 0) {
         f32 f1 = (f32)a1;
-        YsSumSheet* obj = (YsSumSheet*)((YsSumObj*)a0)->sheet;
+        YsSheet* obj = (YsSheet*)((YsSumObj*)a0)->sheet;
         f32 f12 = ys_pref_player->field_68;
-        f32 f0 = (f32)obj->field_4;
+        f32 f0 = (f32)obj->max_hp;
         f12 = f12 * f1;
         f12 = f12 / f0;
         YS__SHEET__add_drive_time((u32)ys_player->sheet, f12);
     }
-    return ((YsSumSheet*)((YsSumObj*)a0)->sheet)->field_4;
+    return ((YsSheet*)((YsSumObj*)a0)->sheet)->max_hp;
 }
 
 // 0x1c8300: start a summon (id), runs the appear thread 0x1c83f8.

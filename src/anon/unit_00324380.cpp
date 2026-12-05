@@ -36,7 +36,7 @@ void sprite_message_grid_4x2_ctor(u32 self) {
             *(u32*)s16 = addr_D_00347e60();
             func_00239700(s16 + 24);
             *(u32*)s16 = addr_D_00347e40();
-            ((dk::SpriteMessageLayout*)s16)->field_198 = 0;
+            ((DkSpriteMessage*)s16)->text = 0;
             s16 += 436;
             --s17;
         } while (s17 != s19);
@@ -66,7 +66,7 @@ void sprite_message_grid_10x2_ctor(u32 self) {
             *(u32*)s16 = addr_D_00347e60();
             func_00239700(s16 + 24);
             *(u32*)s16 = addr_D_00347e40();
-            ((dk::SpriteMessageLayout*)s16)->field_198 = 0;
+            ((DkSpriteMessage*)s16)->text = 0;
             s16 += 436;
             --s17;
         } while (s17 != s19);
@@ -86,23 +86,23 @@ extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 static inline __attribute__((always_inline)) void W1986_ctor408(u8* e)
 {
-    ((dk::SpriteLayout*)e)->flags = 0; *(u32*)e = (u32)dk_sprite_vtable; func_00239700(e + 24);
+    ((DkSprite*)e)->flags = 0; *(u32*)e = (u32)dk_sprite_vtable; func_00239700(e + 24);
 }
 static inline __attribute__((always_inline)) void H436(u8* e, u32 a, u32 b)
 {
     *(u32*)e = a; func_0031a838(e + 12);
     *(u32*)e = b; func_00239700(e + 24);
-    ((dk::SpriteMessageLayout*)e)->field_198 = 0; *(volatile u32*)e = (u32)dk_sprite_message_vtable;
+    ((DkSpriteMessage*)e)->text = 0; *(volatile u32*)e = (u32)dk_sprite_message_vtable;
 }
 static inline __attribute__((always_inline)) void H408(u8* e, u32 b)
 {
-    ((dk::SpriteLayout*)e)->flags = 0; *(u32*)e = b; func_00239700(e + 24);
+    ((DkSprite*)e)->flags = 0; *(u32*)e = b; func_00239700(e + 24);
 }
 static inline __attribute__((always_inline)) void H436b(u8* e, u32 a, u32 b)
 {
     *(volatile u32*)e = a; func_0031a838(e + 12);
     *(u32*)e = b; func_00239700(e + 24);
-    *(u32*)e = (u32)dk_sprite_message_vtable; ((dk::SpriteMessageLayout*)e)->field_198 = 0;
+    *(u32*)e = (u32)dk_sprite_message_vtable; ((DkSpriteMessage*)e)->text = 0;
 }
 /*TARGET 00324510*/
 void sa__MUSICAL_SCORE5__init(u8* t) asm("sa__MUSICAL_SCORE5__init");
@@ -112,7 +112,7 @@ void sa__MUSICAL_SCORE5__init(u8* t)
         u8* e = t;
         s32 i = 47;
         for (; i != -1; i--, e += 408) {
-            ((dk::SpriteLayout*)e)->flags = 0; *(u32*)e = (u32)dk_sprite_vtable; func_00239700(e + 24);
+            ((DkSprite*)e)->flags = 0; *(u32*)e = (u32)dk_sprite_vtable; func_00239700(e + 24);
         }
     }
     W1986_ctor408(t + 19584);
@@ -120,7 +120,7 @@ void sa__MUSICAL_SCORE5__init(u8* t)
         u8* e = t + 19992;
         s32 i = 1;
         for (; i != -1; i--, e += 408) {
-            ((dk::SpriteLayout*)e)->flags = 0; *(u32*)e = (u32)dk_sprite_vtable; func_00239700(e + 24);
+            ((DkSprite*)e)->flags = 0; *(u32*)e = (u32)dk_sprite_vtable; func_00239700(e + 24);
         }
     }
     u32 va = (u32)dk_obj2d_vtable; u32 vb = (u32)dk_sprite_vtable;

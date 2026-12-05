@@ -9,7 +9,7 @@
 
 // dk::GAUGE_ONE: a dk::Sprite with a draw Z after the sprite body.
 struct DkGaugeOneLayout {
-    DkSpriteLayout sprite;  // 0x0
+    DkSprite sprite;  // 0x0
     u32 draw_z;             // 0x198, 0 = draw with the sprite's own Z (passed to YI__SPRITE__SetDrawZ)
 };
 typedef char check_DkGaugeOneLayout_draw_z[(offsetof(DkGaugeOneLayout, draw_z) == 0x198) ? 1 : -1];

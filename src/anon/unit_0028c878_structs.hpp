@@ -4,6 +4,7 @@
 
 #include "../common/types.h"
 #include <stddef.h>
+#include "../harata/libdk/sprite_obj.h"
 
 #define U28C878_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
@@ -30,30 +31,9 @@ U28C878_CHECK(Seq878, field_168, 0x168);
 U28C878_CHECK(Seq878, field_16c, 0x16c);
 typedef char check_Seq878_size[(sizeof(Seq878) == 0x17c) ? 1 : -1];
 
-// dk::Sprite based menu object (Tz::Select / Tz::MenuCursor element, stride 408).
-struct Spr878 {
-    void* vt;
-    u8 pad_0x4[8];
-    u32 flags;          // bit 0x100 skips LightCur::update
-    u8 pad_0x10[8];
-    u8 seq[0x184 - 0x18]; // embedded sequence (its field_114 is at seq+0x114)
-    s32 field_184;      // compared with the argument of Select::SetSequence
-    s32 field_188;
-    u32 field_18c;      // set by MenuCursor::AttachSprite / SetParent
-    u32 field_190;      // set by MenuCursor::SetParentSeq
-    u8 pad_0x194[4];
-};
-U28C878_CHECK(Spr878, flags, 0xc);
-U28C878_CHECK(Spr878, seq, 0x18);
-U28C878_CHECK(Spr878, field_184, 0x184);
-U28C878_CHECK(Spr878, field_188, 0x188);
-U28C878_CHECK(Spr878, field_18c, 0x18c);
-U28C878_CHECK(Spr878, field_190, 0x190);
-typedef char check_Spr878_size[(sizeof(Spr878) == 0x198) ? 1 : -1];
-
-// Tz::LightCur: a Spr878 plus its own fields.
+// Tz::LightCur: a DkSprite plus its own fields.
 struct LightCur878 {
-    Spr878 base;
+    DkSprite base;
     s16 field_198;
     u8 pad_0x19a[2];
     u8 field_19c;

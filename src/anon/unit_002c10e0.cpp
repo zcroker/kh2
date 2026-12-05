@@ -91,7 +91,7 @@ void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 typedef void (*VF12)(u8*);
 void dk__WM_TOTAL_INFO__dtor(WmTotalInfo* p) asm("dk__WM_TOTAL_INFO__dtor");
 void dk__WM_TOTAL_INFO__dtor(WmTotalInfo* p) {
-    WmTiSeqObj* e;
+    DkSprite* e;
     p->vt = dk_wm_total_info_vtable;
     CACHE_BUFF_Free((void*)p->obj2d.cache_buf);
     D_00361a90 = (D_00361a90 == (u8*)p) ? 0 : D_00361a90;
@@ -105,9 +105,9 @@ void dk__WM_TOTAL_INFO__dtor(WmTotalInfo* p) {
         }
     }
     e = &p->seq_720;
-    p->seq_720.vt = dk_sprite_vtable;
-    SEQUENCE_dtor(p->seq_720.seq);
-    p->seq_720.vt = dk_obj2d_vtable;
+    p->seq_720.vt = (u32*)dk_sprite_vtable;
+    SEQUENCE_dtor((u8*)&p->seq_720.seq);
+    p->seq_720.vt = (u32*)dk_obj2d_vtable;
     if (p->digits) {
     L2:
         if (p->digits != e) {
@@ -116,9 +116,9 @@ void dk__WM_TOTAL_INFO__dtor(WmTotalInfo* p) {
             goto L2;
         }
     }
-    p->seq_c0.vt = dk_sprite_vtable;
-    SEQUENCE_dtor(p->seq_c0.seq);
-    p->seq_c0.vt = dk_obj2d_vtable;
+    p->seq_c0.vt = (u32*)dk_sprite_vtable;
+    SEQUENCE_dtor((u8*)&p->seq_c0.seq);
+    p->seq_c0.vt = (u32*)dk_obj2d_vtable;
     p->obj2d.vt = tz_layout_vtable;
     YI__LAYOUT__dtor(p->obj2d.layout);
     YI__IMAGE_FREEZE__dtor(p->obj2d.image_freeze);
@@ -147,7 +147,7 @@ void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) {
     func_00170950(p->obj2d.cache_buf);
     D_00361a90 = (D_00361a90 == (u8*)p) ? 0 : D_00361a90;
     if (p->digits2 != 0) {
-        WmTiSeqObj* e = p->digits2 + 2;
+        DkSprite* e = p->digits2 + 2;
     top1:
         if (p->digits2 == e) goto out1;
         e--;
@@ -156,10 +156,10 @@ void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) {
     out1:;
     }
     {
-        WmTiSeqObj* m = &p->seq_720;
-        m->vt = dk_sprite_vtable;
-        func_00239870(p->seq_720.seq);
-        m->vt = dk_obj2d_vtable;
+        DkSprite* m = &p->seq_720;
+        m->vt = (u32*)dk_sprite_vtable;
+        func_00239870((u8*)&p->seq_720.seq);
+        m->vt = (u32*)dk_obj2d_vtable;
         if (p->digits != 0) {
         top2:
             if (p->digits == m) goto out2;
@@ -169,9 +169,9 @@ void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) {
         out2:;
         }
     }
-    p->seq_c0.vt = dk_sprite_vtable;
-    func_00239870(p->seq_c0.seq);
-    p->seq_c0.vt = dk_obj2d_vtable;
+    p->seq_c0.vt = (u32*)dk_sprite_vtable;
+    func_00239870((u8*)&p->seq_c0.seq);
+    p->seq_c0.vt = (u32*)dk_obj2d_vtable;
     p->obj2d.vt = tz_layout_vtable;
     YI__LAYOUT__dtor(p->obj2d.layout);
     YI__IMAGE_FREEZE__dtor(p->obj2d.image_freeze);
@@ -211,10 +211,10 @@ namespace n002c14a8 {
 void wm_total_info_fadeout(void*) asm("_ZN2dk13WM_TOTAL_INFO7fadeoutEv");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void wm_total_info_fadeout(void* self) {
-    WmTiSeqObj* s = &((WmTotalInfo*)self)->seq_c0;
-    if (s->field_184 != 77) {
+    DkSprite* s = &((WmTotalInfo*)self)->seq_c0;
+    if (s->anim != 77) {
         func_00138c10((u8*)s, 77);
-        s->field_188 = -1;
+        s->sq_num = -1;
     }
 }
 }  // namespace n002c14a8
@@ -254,7 +254,7 @@ void dk__WM_TOTAL_INFO__update(WmTotalInfo* self) {
     func_0014cbe0(&a, &b, &c, &d);
     s32 pos = 0;
     s32 n = dk__WM_LANDING__makeNumber(a, 3, ids);
-    s32 step = func_0023aa98(self->digits[0].seq);
+    s32 step = func_0023aa98((u8*)&self->digits[0].seq);
     if (!func_001396c0((u8*)&self->seq_c0)) {
         for (s32 i = 0; i < 3; i++) {
             u8* o = (u8*)&self->digits[i];
@@ -269,7 +269,7 @@ void dk__WM_TOTAL_INFO__update(WmTotalInfo* self) {
         }
     }
     func_00138c68((u8*)&self->seq_720, pos, 0);
-    pos += func_0023aa98(self->seq_720.seq);
+    pos += func_0023aa98((u8*)&self->seq_720.seq);
     dk__WM_LANDING__makeNumber(b, 2, ids2);
     u8* o = (u8*)self->digits2;
     for (s32 i = 0; i < 2; i++) {

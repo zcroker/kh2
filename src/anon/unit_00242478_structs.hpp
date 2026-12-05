@@ -5,6 +5,7 @@
 #include "../common/types.h"
 #include "unit_0014ecb8_structs.hpp"
 #include <stddef.h>
+#include "../harata/libdk/sprite_obj.h"
 
 // One 12-byte entry of the sub-menu table D_00371840 (returned by submenu_find_entry_by_id).
 struct TzSubMenuEntry {
@@ -14,18 +15,6 @@ struct TzSubMenuEntry {
     void (*exit)();         // 0x8, called by Tz::SubMenu::Exit
 };
 typedef char check_TzSubMenuEntry_exit[(offsetof(TzSubMenuEntry, exit) == 0x8) ? 1 : -1];
-
-// 0x1b4-byte sprite: the Tz::Select items (func_002891b8) and the HEFT / HECO score sprites.
-struct TzSelItem {
-    DkSpriteLayout sprite;  // 0x000
-    u32 field_198;          // 0x198, zeroed by the constructor; message (id or pointer) in the Jiminy menu
-    u8 pad_19c[0x10];
-    s32 field_1ac;          // 0x1ac, func_0028ddd8 of the item's sequence
-    s32 align_type;         // 0x1b0, Tz__MenuUtil__GetAlignType of the item's sequence
-};
-typedef char check_TzSelItem_field_198[(offsetof(TzSelItem, field_198) == 0x198) ? 1 : -1];
-typedef char check_TzSelItem_align_type[(offsetof(TzSelItem, align_type) == 0x1b0) ? 1 : -1];
-typedef char check_TzSelItem_size[(sizeof(TzSelItem) == 0x1b4) ? 1 : -1];
 
 // Tz::SmHelpMsg (12 bytes, allocated by the HEFT / HECO init).
 struct TzSmHelpMsg {

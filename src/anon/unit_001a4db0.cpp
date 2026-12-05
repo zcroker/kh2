@@ -119,7 +119,7 @@ s32 YS__PRIZE__CanGet(u8* o, Vq_w96* p, f32 r, f32 h) {
         r = 120.0f;
         if (YS_PARTY(o)->flags_588 & 4) r = *(f32*)(func_00177860() + 52) + r;
     }
-    if (YS_PARTY(o)->sheet) r = r + ((YsPartySheet*)YS_PARTY(o)->sheet)->field_1c4;
+    if (YS_PARTY(o)->sheet) r = r + ((YsSheet*)YS_PARTY(o)->sheet)->field_1c4;
     if (h <= 0.0f) h = 30.0f;
     d = vsubn_w96(*p, *(Vq_w96*)YS__OBJ__get_pos(o));  // obj_get_attach_or_alt
     if (h < fabsf(d.y)) return 0;

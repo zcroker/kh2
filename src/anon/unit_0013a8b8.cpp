@@ -255,9 +255,9 @@ void dk__COMMAND_ONE__init(void) {
     s32 n = 35;
     p = m;
     do {
-        ((CmdOneData*)p)->sprite.field_c = 0;
+        ((CmdOneData*)p)->sprite.flags = 0;
         *(u32*)p = (u32)dk_sprite_vtable;
-        func_00239700(((CmdOneData*)p)->sprite.field_18);
+        func_00239700(((CmdOneData*)p)->sprite.seq);
         ((CmdOneData*)p)->field_198 = 0;
         *(u32*)p = (u32)dk_command_one_vtable;
         func_00239700(p + 0x1b4);
@@ -392,9 +392,9 @@ void dk__COMMAND_DRAW__COMMAND_DRAW(u8* p) {
     d->field_fe = 0;
     d->field_ff = 0;
     d->field_100 = 0;
-    d->sprite.vtable = dk_sprite_vtable;
-    d->sprite.field_c = 0;
-    func_00239700(d->sprite.field_18);
+    d->sprite.vt = (u32*)dk_sprite_vtable;
+    d->sprite.flags = 0;
+    func_00239700(d->sprite.seq);
     d->player_cmd = 0;
     d->special_image = 0;
     d->command_image = 0;
@@ -933,7 +933,7 @@ u8* dk__COMMAND_DRAW__openTitle(void* a0, u8* a1, s32 a2, s32 a3, u8 b, s32 c, s
     s32 r24 = -1;
     s32 ok = dk__COMMAND_DRAW__getTitleSeq(a0, a2, a3, &b, d, &r20, &r24);
     u8* r = dk__COMMAND_DRAW__open(a0, a2, r20, 0, b, c + 28, 388 - ((CmdMenu*)a1)->count * 22, 0, 1.0f, 0x80b4b4b4, 2);
-    if (ok) ((CmdDrawSprite*)r)->field_188 = r24;
+    if (ok) ((DkSprite*)r)->sq_num = r24;
     return r;
 }
 } // n0013bb58
@@ -1083,7 +1083,7 @@ void dk__COMMAND_DRAW__drawCurrent(u8* p, u8* a1, s32 a2, s32 a3, u8 t0, s32 t1,
     if (is_zero_arg(p, a2) && dk__COMMAND_DRAW__isMenuSwap0And6(p, t1)) flag = 1;
     v = YS__COMMAND_ELEM__Get(((CmdMenu*)a1)->ent[s4].id);
     r = dk__COMMAND_DRAW__open(p, a2, w20, s6, flag, t2 + 8, t3, func_00192048(((CmdElem*)v)->field_8), 1.0f, s8, 2);
-    if (w24 != -1) ((CmdDrawSprite*)r)->field_188 = w24;
+    if (w24 != -1) ((DkSprite*)r)->sq_num = w24;
     dk__COMMAND_DRAW__drawCurrentIcon(p, a1, a2, a3, flag, s8, v, r);
     ((CmdDrawData*)p)->field_cc[a2] = s4;
 }
@@ -1664,7 +1664,7 @@ void dk__COMMAND_DRAW__createBGSprite(u8* o) {
     Pair8* e = &D_00348578[b];
     dk__Sprite__create(s, 5301, c, a, e->x, 1);
     func_00138c40(s, 28, 322);
-    ((CmdDrawSprite*)s)->field_188 = e->y;
+    ((DkSprite*)s)->sq_num = e->y;
     f32 r = mul_float684_692(o);                     
     func_00138d48(s, 1.0f, 1.0f, 1.0f, r);
     dk__COMMAND_DRAW__hideBGIfFlag8(o);
@@ -1704,7 +1704,7 @@ u32 dk__COMMAND_DRAW__updateBGSkip(u32 a0) {
     u32 s0 = (u32)&((CmdDrawData*)a0)->sprite;
     u32 v0;
 
-    if (((CmdDrawSprite*)s0)->field_194 != 0) {
+    if (((DkSprite*)s0)->field_194 != 0) {
         goto Lret1;
     }
 
@@ -1816,7 +1816,7 @@ void dk__COMMAND_DRAW__setSpecialCommandImage(u32 a, u32 b) {
     dk_command_draw_instance->special_image = b;
     command_draw_global_reset();
     dk__Sprite__initSqd((u8*)&dk_command_draw_instance->sprite, b, get_global_358050() + 32, D_00348578.f8);
-    dk_command_draw_instance->sprite.field_188 = D_00348578.f12;
+    dk_command_draw_instance->sprite.sq_num = D_00348578.f12;
     command_draw_global_set_f2b0(0.0f);
 }
 } // n0013d550
@@ -1841,7 +1841,7 @@ void dk__COMMAND_DRAW__resetSpecialCommandImage(void) {
     u32 s = func_0013a810();
     u32 v = get_global_358050();                      
     dk__Sprite__initSqd((u32)&((CmdDrawData*)dk_command_draw_instance)->sprite, s, v + 32, D_00348578[0]);
-    ((CmdDrawData*)dk_command_draw_instance)->sprite.field_188 = D_00348578[1];
+    ((CmdDrawData*)dk_command_draw_instance)->sprite.sq_num = D_00348578[1];
     command_draw_global_set_f2b0(0.0f);
 }
 } // n0013d620
@@ -1867,7 +1867,7 @@ void dk__COMMAND_DRAW__setCommandImage(u32 a, u32 b)
     command_draw_global_reset();
     u8* r = get_global_358050();                      
     dk__Sprite__initSqd((u8*)&((CmdDrawData*)dk_command_draw_instance)->sprite, b, r + 32, D_00348578.a);
-    ((CmdDrawData*)dk_command_draw_instance)->sprite.field_188 = D_00348578.b;
+    ((CmdDrawData*)dk_command_draw_instance)->sprite.sq_num = D_00348578.b;
     command_draw_global_set_f2b0(0.0f);
 }
 } // n0013d6b0

@@ -212,7 +212,7 @@ void Tz__JmBattle__UpdateTopList(void) {
             v = 0;
             Tz__MenuUtil__MakeQuestionStr(id, w + k * 64 + 0x110a0, 64);
         }
-        *(u8**)&((dk::SpriteMessageLayout*)func_002891b8(jiminy_list_sel, k))->field_198 = w + k * 64 + 0x110a0;
+        *(u8**)&((DkSpriteMessage*)func_002891b8(jiminy_list_sel, k))->text = w + k * 64 + 0x110a0;
         s32 len = func_00192b30(YS__MESSAGE__Sprintf(((W2408Name*)(jm_battle_work + 0x1f))[k].c, &D_00374ba8, v));
         func_00192c90(func_00192048(19206), &((W2408Name*)(jm_battle_work + 0x1f))[k].c[len]);
         if (ok && Tz__JmNewInfo__isBattleNew(((s8*)jm_battle_work)[i + 6])) {
@@ -884,15 +884,15 @@ void Tz__JmSynthe__CreateList(void)
             func_00139620(o);
             func_00138c68(o, 0, cr * row);
             func_0028dcc0(o, seq);
-            ((dk::SpriteMessageLayout*)o)->field_1ac = 3;
-            ((dk::SpriteMessageLayout*)o)->color = 0x60000008;
+            ((DkSpriteMessage*)o)->field_1ac = 3;
+            ((DkSpriteMessage*)o)->color = 0x60000008;
             if (en) {
                 if (i == 0) {
                     p = D_0035f5f4 + row * 32 + 0xda0;
-                    ((dk::SpriteMessageLayout*)o)->field_198 = (u32)p;
+                    ((DkSpriteMessage*)o)->text = (u32)p;
                     YS__MESSAGE__Sprintf(p + func_00192c40(func_00192048(D_00374bf8[0]), p), D_00374be0, sv[576] + 1);
                 } else {
-                    ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(D_00374bf8[i]);
+                    ((DkSpriteMessage*)o)->text = func_00192048(D_00374bf8[i]);
                 }
                 s32 off = row * 872;
                 o = D_0035f5f4 + off + 436;
@@ -900,16 +900,16 @@ void Tz__JmSynthe__CreateList(void)
                 func_00139620(seq);
                 func_00138c68(o, x, y);
                 func_0028dcc0(o, D_0035f5f4 + off);
-                ((dk::SpriteMessageLayout*)o)->field_1b0 = 1;
-                ((dk::SpriteMessageLayout*)o)->field_1ac = 3;
-                ((dk::SpriteMessageLayout*)o)->color = 0x60000008;
+                ((DkSpriteMessage*)o)->align_type = 1;
+                ((DkSpriteMessage*)o)->field_1ac = 3;
+                ((DkSpriteMessage*)o)->color = 0x60000008;
                 if (i == 0) {
-                    ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(D_00374c00[sv[576]]);
+                    ((DkSpriteMessage*)o)->text = func_00192048(D_00374c00[sv[576]]);
                 } else {
                     s32 v;
                     s32 m;
                     p = D_0035f5f4 + row * 32 + 0xda0;
-                    ((dk::SpriteMessageLayout*)o)->field_198 = (u32)p;
+                    ((DkSpriteMessage*)o)->text = (u32)p;
                     if (i == 1) {
                         v = c1;
                         m = 60;
@@ -924,7 +924,7 @@ void Tz__JmSynthe__CreateList(void)
                     else YS__MESSAGE__Sprintf(p, D_00374be0, v, m);
                 }
             } else if (full) {
-                ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(0x36f8);
+                ((DkSpriteMessage*)o)->text = func_00192048(0x36f8);
             }
             p = seq + row * 408 + 0xa998;
             func_0028d8c0(p, n + 2, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);

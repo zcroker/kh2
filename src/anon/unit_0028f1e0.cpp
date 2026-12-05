@@ -84,11 +84,11 @@ struct Rec0028f280 {
     ~Rec0028f280() {}
 };
 inline Rec0028f280::Rec0028f280() {
-        ((SpriteMsgData*)a)->obj.field_c = 0;
-        ((SpriteMsgData*)a)->obj.vtbl = (u32)dk_sprite_vtable;
-        func_00239700(((SpriteMsgData*)a)->obj.seq);
-        ((SpriteMsgData*)a)->obj.vtbl = (u32)dk_sprite_message_vtable;
-        ((SpriteMsgData*)a)->field_198 = 0;
+        ((DkSpriteMessage*)a)->sprite.flags = 0;
+        ((DkSpriteMessage*)a)->sprite.vt = (u32)dk_sprite_vtable;
+        func_00239700((u8*)&((DkSpriteMessage*)a)->sprite.seq);
+        ((DkSpriteMessage*)a)->sprite.vt = (u32)dk_sprite_message_vtable;
+        ((DkSpriteMessage*)a)->text = 0;
         func_0028d140(b);
 }
 void Tz__SelHist__Init(u32 a, u32 b, u32 c, u16* d, u16* e) asm("Tz__SelHist__Init");
@@ -185,13 +185,13 @@ void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) {
     s32 id = D_0035f3d4;
     s16* t = sel ? D_0035f470 : D_0035f468;
     dk_SpriteMessage_create(e, id, unit, img, t[0], 0, 0);
-    ((SelHistEntry*)e)->spr.obj.field_188 = t[2];
-    dk_setOffsetPos(e, yi_GetParamEx(((SelHistEntry*)e)->spr.obj.seq) * idx, 0);
+    ((SelHistEntry*)e)->spr.sprite.sq_num = t[2];
+    dk_setOffsetPos(e, yi_GetParamEx((u8*)&((SelHistEntry*)e)->spr.sprite.seq) * idx, 0);
     dk_getSeqPraramXYOff(e);
     ((SelHistEntry*)e)->spr.field_1ac = 1;
     if (msg >= 0) tz_SetMsgId(idx, msg);
     s32 off = idx * 884;
-    *(u32*)&((SelHistEntry*)e)->spr.field_198 = ((SelHistEntry*)D_0035f480)[idx].msg;
+    *(u32*)&((SelHistEntry*)e)->spr.text = ((SelHistEntry*)D_0035f480)[idx].msg;
     Tz__LightCur__Create(BASE + off + 436, D_0035f3d4 + 1, D_0035f45c, D_0035f458, (void*)D_0035f460, D_0035f478, 0);
     Tz__LightCur__setParent(BASE + off + 436, e);  // record_set_value_refresh
 }
@@ -208,7 +208,7 @@ Ent8* record884_type_index(s32 i) asm("record884_type_index");
 Ent8* record884_type_index(s32 i) {  // record884_type_index
     u8* q = D_0035f480;
     q += i * 884;
-    s32 v = ((SelHistEntry*)q)->spr.obj.field_184;
+    s32 v = ((SelHistEntry*)q)->spr.sprite.anim;
     Ent8* r = 0;
     for (s32 k = 0; k < 3; k++)
         if (v == D_0035f468[0].ids[k]) r = &D_0035f468[0];
@@ -231,9 +231,9 @@ void Tz__SelHist__FadeOut(s32 i) {  // record884_refresh_by_index
     s32 off = i * 884;
     if (!func_00139d78_f6f0(D_0035f480.p + off)) return;
     s16* v = record884_type_index(i);  // record884_type_index
-    if (((SelHistEntry*)(D_0035f480.p + off))->spr.obj.field_184 == v[1]) return;
+    if (((SelHistEntry*)(D_0035f480.p + off))->spr.sprite.anim == v[1]) return;
     func_00138c10_f6f0(D_0035f480.p + off, v[1]);
-    ((SelHistEntry*)(D_0035f480.p + off))->spr.obj.field_188 = -1;
+    ((SelHistEntry*)(D_0035f480.p + off))->spr.sprite.sq_num = -1;
     func_0028d5d0(((SelHistEntry*)(D_0035f480.p + off))->light_cur);
 }
 }  // namespace n0028f6f0
@@ -335,7 +335,7 @@ s32 func_0028f9d8(s32 idx) {
         if (!f_139d78(D_0035f480 + off)) continue;
         u8* e = f_28f690(i);
         u8* o = D_0035f480 + off;
-        if (((SelHistEntry*)o)->spr.obj.field_184 != ((TzSelType*)e)->ids[2]) { r = 0; break; }
+        if (((SelHistEntry*)o)->spr.sprite.anim != ((TzSelType*)e)->ids[2]) { r = 0; break; }
         f_28d6e8(((SelHistEntry*)o)->light_cur);
     }
     return r;
@@ -407,9 +407,9 @@ void munnydraw_construct_parts(u8** o, u32 a, u32 b, u16* c) asm("munnydraw_cons
 void munnydraw_construct_parts(u8** o, u32 a, u32 b, u16* c) {
     VObjP81* al = (VObjP81*)((TzHeapHolder*)dk_obj2d_heap)->heap;
     u8* p = al->vt[0](al, 408, 0);
-    ((Obj2DData*)p)->field_c = 0;
-    ((Obj2DData*)p)->vtbl = (u32)dk_sprite_vtable;
-    func_00239700(((Obj2DData*)p)->seq);
+    ((DkSprite*)p)->flags = 0;
+    ((DkSprite*)p)->vt = (u32)dk_sprite_vtable;
+    func_00239700((u8*)&((DkSprite*)p)->seq);
     o[0] = p;
     al = (VObjP81*)((TzHeapHolder*)dk_obj2d_heap)->heap;
     u8* q = al->vt[0](al, 60, 0);
@@ -438,9 +438,9 @@ void Tz__MunnyDraw__MunnyDraw(Mgr0014** a0, u32 a1, u32 a2, u16* a3)
 {
     u8* o = (u8*)Alloc82(408);
     s32 i;
-    ((Obj2DData*)o)->field_c = 0;
-    ((Obj2DData*)o)->vtbl = (u32)dk_sprite_vtable;
-    func_00239700(((Obj2DData*)o)->seq);
+    ((DkSprite*)o)->flags = 0;
+    ((DkSprite*)o)->vt = (u32)dk_sprite_vtable;
+    func_00239700((u8*)&((DkSprite*)o)->seq);
     a0[0] = (Mgr0014*)o;
     o = (u8*)Alloc82(60);
     Tz__MultiSeq__MultiSeq(o);  // obj_ctor_36f440
@@ -528,7 +528,7 @@ void func_0028fe38_fe38(u8* p, u32 a1, u32 a2, u32 a3) {
     munnydraw_is_exist(p, a1, a2, a3);
     TzDrawParts* m = (TzDrawParts*)p;
     func_001386e0_fe38((u32)m->obj2d, a1, a2, a3, m->ids[0], 0);
-    ((Obj2DData*)m->obj2d)->field_188 = m->ids[2];
+    ((DkSprite*)m->obj2d)->sq_num = m->ids[2];
     u16 buf[6];
     u16* d = buf;
     for (s32 i = 5; i >= 0; i--) *d++ = ((UH28f*)&m->field_10)->h;
@@ -553,9 +553,9 @@ struct SprRef { u8* o; u32 pad[2]; s16 h12; };
 void munnydraw_restore_seq(SprRef* p) asm("munnydraw_restore_seq");
 void munnydraw_restore_seq(SprRef* p) {
     munnydraw_is_exist(p);
-    if (((Obj2DData*)p->o)->field_184 != p->h12) {
+    if (((DkSprite*)p->o)->anim != p->h12) {
         func_00138c10(p->o, p->h12);
-        ((Obj2DData*)p->o)->field_188 = -1;
+        ((DkSprite*)p->o)->sq_num = -1;
     }
 }
 }  // namespace n0028ff18
@@ -595,9 +595,9 @@ void obj_process_field0(Obj_0028ffe8* self, u32 idx) {
     if (func_00139d78(self->field0) != 0) {
         s32 value = (s32)self->arr[idx];
         u32 base = self->field0;
-        if (((Obj2DData*)base)->field_184 != value) {
+        if (((DkSprite*)base)->anim != value) {
             func_00138c10(base, (u32)value);
-            ((Obj2DData*)self->field0)->field_188 = -1;
+            ((DkSprite*)self->field0)->sq_num = -1;
         }
     }
 }
@@ -657,9 +657,9 @@ void timedraw_construct_parts(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src) a
 void timedraw_construct_parts(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src)
 {
     u8* a = HeapAlloc(408);
-    ((Obj2DData*)a)->field_c = 0;
+    ((DkSprite*)a)->flags = 0;
     *(void**)a = dk_sprite_vtable;
-    func_00239700(((Obj2DData*)a)->seq);
+    func_00239700((u8*)&((DkSprite*)a)->seq);
     self->a = a;
     u8* b = HeapAlloc(60);
     Tz__MultiSeq__MultiSeq(b);  // obj_ctor_36f440
@@ -683,9 +683,9 @@ void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) {
     TzDrawParts* d = (TzDrawParts*)self;
     u8* h = ((TzHeapHolder*)dk_obj2d_heap)->heap;
     u8* o = (**(AllocFn91**)h)(h, 408, 0);
-    ((Obj2DData*)o)->field_c = 0;
+    ((DkSprite*)o)->flags = 0;
     *(u8**)o = dk_sprite_vtable;
-    func_00239700(((Obj2DData*)o)->seq);
+    func_00239700((u8*)&((DkSprite*)o)->seq);
     d->obj2d = o;
     u8* h2 = ((TzHeapHolder*)dk_obj2d_heap)->heap;
     u8* o2 = (**(AllocFn91**)h2)(h2, 60, 0);
@@ -792,7 +792,7 @@ void func_00259020(
 void Tz__TimeDraw__Create(Obj_00290368* self, u32 a1, u32 a2, u32 a3) asm("Tz__TimeDraw__Create");
 void Tz__TimeDraw__Create(Obj_00290368* self, u32 a1, u32 a2, u32 a3) {
     dk__Sprite__create(self->field0, a1, a2, a3, (u32)(s32)self->field8, 0);
-    ((Obj2DData*)self->field0)->field_188 = (s32)self->field12;
+    ((DkSprite*)self->field0)->sq_num = (s32)self->field12;
 
     u16 tmp[9];
     u16 v = self->field16;
@@ -821,9 +821,9 @@ void timedraw_restore_seq(u8* p) {
     timedraw_is_exist(p);
     u8* o = *(u8**)p;
     s16 k = ((TzDrawParts*)p)->ids[2];
-    if (((Obj2DData*)o)->field_184 != k) {
+    if (((DkSprite*)o)->anim != k) {
         func_00138c10(o, k);
-        (*(Obj2DData**)p)->field_188 = -1;
+        (*(DkSprite**)p)->sq_num = -1;
     }
 }
 }  // namespace n00290438
@@ -862,9 +862,9 @@ void obj_process_arg(Obj_00290508* self, u32 idx) {
     if (func_00139d78(self->field0) != 0) {
         s32 value = (s32)self->arr[idx];
         u32 base = self->field0;
-        if (((Obj2DData*)base)->field_184 != value) {
+        if (((DkSprite*)base)->anim != value) {
             func_00138c10(base, (u32)value);
-            ((Obj2DData*)self->field0)->field_188 = -1;
+            ((DkSprite*)self->field0)->sq_num = -1;
         }
     }
 }
@@ -917,10 +917,10 @@ extern u32 tz_help_gra_vtable asm("tz_help_gra_vtable");
 void Tz__HelpGra__HelpGra_2(u32 self) asm("Tz__HelpGra__HelpGra_2");
 void Tz__HelpGra__HelpGra_2(u32 self) {
     TzHelpGraData* h = (TzHelpGraData*)self;
-    h->obj.field_c = 0;
-    h->obj.vtbl = (u32)&dk_sprite_vtable;
+    h->obj.flags = 0;
+    h->obj.vt = (u32)&dk_sprite_vtable;
     func_00239700(h->obj.seq);
-    h->obj.vtbl = (u32)&tz_help_gra_vtable;
+    h->obj.vt = (u32)&tz_help_gra_vtable;
     func_002361a0(h->image);
     func_00290738(self, 30022);
 }
@@ -936,10 +936,10 @@ extern u32 tz_help_gra_vtable asm("tz_help_gra_vtable");
 void Tz__HelpGra__HelpGra(u32 self) asm("Tz__HelpGra__HelpGra");
 void Tz__HelpGra__HelpGra(u32 self) {
     TzHelpGraData* h = (TzHelpGraData*)self;
-    h->obj.field_c = 0;
-    h->obj.vtbl = (u32)&dk_sprite_vtable;
+    h->obj.flags = 0;
+    h->obj.vt = (u32)&dk_sprite_vtable;
     func_00239700(h->obj.seq);
-    h->obj.vtbl = (u32)&tz_help_gra_vtable;
+    h->obj.vt = (u32)&tz_help_gra_vtable;
     func_002361a0(h->image);
     func_00290738(self, 30022);
 }
@@ -960,7 +960,7 @@ void Selector_CreateHelpGra(u8* t, u32 a1, u32 a2, u32 a3) {
     YI__IMAGE__Init(s0, a2);
     YI__IMAGE__InitLoadImage(s0);  // obj_dispatch_bitfield64
     dk__Sprite__create(t, ((TzHelpGraData*)t)->field_198, a1, s0, a3, 0);
-    u32* q = (u32*)((TzHelpGraData*)t)->obj.seq;
+    u32* q = (u32*)&((TzHelpGraData*)t)->obj.seq;
     q[46] |= 8;
     t[405] = 1;
 }

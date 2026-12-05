@@ -2,50 +2,14 @@
 
 #include "../common/types.h"
 #include <stddef.h>
+#include "../harata/libdk/sprite_obj.h"
 
 // Raw data layouts seen through unit_0028f1e0.cpp. Field names are offsets
 // unless the use is clear from the code.
 
-// dk::Obj2D data: 408 bytes (allocated with size 408; vtable at 0,
-// YI::SEQUENCE constructed at 0x18 by func_00239700).
-struct Obj2DData {
-    u32 vtbl;             // 0x000
-    u8 pad_0x4[8];
-    u32 field_c;          // 0x00c (cleared by the constructor)
-    u8 pad_0x10[8];
-    u8 seq[0x184 - 0x18]; // 0x018 (YI::SEQUENCE)
-    s32 field_184;        // 0x184 (compared with sequence ids, set by func_00138c10)
-    s32 field_188;        // 0x188
-    u32 field_18c;        // 0x18c (passed to func_00138c78 by Tz::CmCustom)
-    u32 field_190;        // 0x190
-    u8 pad_0x194[0x198 - 0x194];
-};
-typedef char check_Obj2DData_190[(offsetof(Obj2DData, field_190) == 0x190) ? 1 : -1];
-typedef char check_Obj2DData_18c[(offsetof(Obj2DData, field_18c) == 0x18c) ? 1 : -1];
-typedef char check_Obj2DData_184[(offsetof(Obj2DData, field_184) == 0x184) ? 1 : -1];
-typedef char check_Obj2DData_188[(offsetof(Obj2DData, field_188) == 0x188) ? 1 : -1];
-typedef char check_Obj2DData_size[(sizeof(Obj2DData) == 408) ? 1 : -1];
-
-// dk::SpriteMessage data: 436 bytes (Obj2D data + sprite fields).
-struct SpriteMsgData {
-    Obj2DData obj;        // 0x000
-    u32 field_198;        // 0x198 (message set by Tz::CmCustom)
-    s32 field_19c;        // 0x19c (y offset, set by the pause menu select setup)
-    s32 field_1a0;        // 0x1a0
-    u32 field_1a4;        // 0x1a4
-    u32 field_1a8;        // 0x1a8 (passed to YS::MESSAGEDRAW by Tz::CmCustom)
-    s32 field_1ac;        // 0x1ac
-    s32 field_1b0;        // 0x1b0
-};
-typedef char check_SpriteMsgData_198[(offsetof(SpriteMsgData, field_198) == 0x198) ? 1 : -1];
-typedef char check_SpriteMsgData_19c[(offsetof(SpriteMsgData, field_19c) == 0x19c) ? 1 : -1];
-typedef char check_SpriteMsgData_1a8[(offsetof(SpriteMsgData, field_1a8) == 0x1a8) ? 1 : -1];
-typedef char check_SpriteMsgData_1ac[(offsetof(SpriteMsgData, field_1ac) == 0x1ac) ? 1 : -1];
-typedef char check_SpriteMsgData_size[(sizeof(SpriteMsgData) == 436) ? 1 : -1];
-
 // Tz::SelHist entry: 884 bytes, array of 4 at D_0035f480.
 struct SelHistEntry {
-    SpriteMsgData spr;    // 0x000
+    DkSpriteMessage spr;    // 0x000
     u8 light_cur[444];    // 0x1b4 (Tz::LightCur)
     u32 msg;              // 0x370 (set by Tz::SelHist::SetMsg)
 };
@@ -87,7 +51,7 @@ typedef char check_TzDrawParts_size[(sizeof(TzDrawParts) == 20) ? 1 : -1];
 
 // Tz::HelpGra: an Obj2D followed by a YI::IMAGE (size unknown).
 struct TzHelpGraData {
-    Obj2DData obj;        // 0x000
+    DkSprite obj;        // 0x000
     u32 field_198;        // 0x198 (passed to dk::Sprite::create)
     u8 pad_0x19c[4];
     u8 image[4];          // 0x1a0 YI::IMAGE (size unknown)

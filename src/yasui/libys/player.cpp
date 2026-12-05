@@ -45,13 +45,13 @@ void YS__PLAYER__ctor_b(u8* p, u32 res, s32 kind, u32 a3, u32 t0)
     D_0034e948__48451 = (u32)p;
     YS_PLAYER(p)->flags_768 |= 0x10;
     u8* o = func_001a15d0(func_0016a070__48451(p), YS_PLAYER(p)->kind);
-    YS_PLAYER(p)->sheet = (YsPlayerSheet*)o;
+    YS_PLAYER(p)->sheet = (YsSheet*)o;
     if (o) {
-        ((YsPlayerSheet*)o)->owner = p;
-        YS_PLAYER(p)->sheet->field_1af = 0;
+        ((YsSheet*)o)->owner = p;
+        YS_PLAYER(p)->sheet->drive_form = 0;
         if (!func_001818a0()) {
-            YS_PLAYER(p)->sheet->flags_250 |= 2;
-            YS_PLAYER(p)->sheet->flags_250 |= 4;
+            YS_PLAYER(p)->sheet->flags |= 2;
+            YS_PLAYER(p)->sheet->flags |= 4;
         }
     }
     u32 x = func_0016f6a0(res, 0);
@@ -101,13 +101,13 @@ void YS__PLAYER__PLAYER(u8* p, u32 res, s32 kind, u32 a3, u32 t0)
     D_0034e948__48451 = (u32)p;
     YS_PLAYER(p)->flags_768 |= 0x10;
     u8* o = func_001a15d0(func_0016a070__48451(p), YS_PLAYER(p)->kind);
-    YS_PLAYER(p)->sheet = (YsPlayerSheet*)o;
+    YS_PLAYER(p)->sheet = (YsSheet*)o;
     if (o) {
-        ((YsPlayerSheet*)o)->owner = p;
-        YS_PLAYER(p)->sheet->field_1af = 0;
+        ((YsSheet*)o)->owner = p;
+        YS_PLAYER(p)->sheet->drive_form = 0;
         if (!func_001818a0()) {
-            YS_PLAYER(p)->sheet->flags_250 |= 2;
-            YS_PLAYER(p)->sheet->flags_250 |= 4;
+            YS_PLAYER(p)->sheet->flags |= 2;
+            YS_PLAYER(p)->sheet->flags |= 4;
         }
     }
     u32 x = func_0016f6a0(res, 0);
@@ -512,10 +512,10 @@ void YS__PLAYER___OVR_pre_exec(u8* p)
     func_00175af8(p);
     YS__PLAYER__exec_barrier_effect(p);
     if ((*(s32 (**)(u8*))(YS_PLAYER(p)->vt + 64))(p) && (u8*)YS_PLAYER(p)->sheet && !func_00197920()
-        && (u32)(YS_PLAYER(p)->sheet->field_1af - 2) < 2) {
+        && (u32)(YS_PLAYER(p)->sheet->drive_form - 2) < 2) {
         f32 s = dk_vsync_func_frame_time;
         if (!func_001917c0()) s *= ((YsPrefPlayer*)ys_pref_player)->field_6c;
-        switch (YS_PLAYER(p)->sheet->field_1af) {
+        switch (YS_PLAYER(p)->sheet->drive_form) {
         case 2:
             s *= ((YsAbility*)func_00177860(p))->field_40;
             break;
@@ -1294,8 +1294,8 @@ void YS__SHEET__add_drive_time(void*, f32) asm("YS__SHEET__add_drive_time");
 static inline bool Is12(u8* p) { return YS_PLAYER(p)->kind == 12; }
 
 void YS__PLAYER__add_drive(u8* p, f32 f) {
-    YsPlayerSheet* q = YS_PLAYER(p)->sheet;
-    switch (q->field_1af) {
+    YsSheet* q = YS_PLAYER(p)->sheet;
+    switch (q->drive_form) {
     case 2:
         if (Is12(p)) break;
     case 3:
@@ -1706,7 +1706,7 @@ typedef int (*VFn4)(void*, u32, int, int);
 int func_00179f80(u8* p) {
     func_00179f10(p);
     func_001d6ab0(YS_PLAYER(p)->indication);
-    u32 a = YS_PLAYER(p)->sheet->field_4;
+    u32 a = YS_PLAYER(p)->sheet->max_hp;
     return (*(VFn4*)(YS_PLAYER(p)->vt + 120))(p, a, 0, 0);
 }
 }  // namespace q48
@@ -2060,11 +2060,11 @@ void YS__PLAYER___OVR_add_hp(u32 a0, u32 a1, u32 a2, u32 a3) {
 
     u32 t5 = (u32)YS_PLAYER(a0)->sheet;
     if (t5 != 0) {
-        u8 t6 = ((YsPlayerSheet*)t5)->field_1af;
+        u8 t6 = ((YsSheet*)t5)->drive_form;
         if (t6 == 1) {
             if ((s32)s1 < 0) {
                 u32 t7 = (u32)(-(s32)s1);
-                s32 i0 = ((YsPlayerSheet*)t5)->field_4;
+                s32 i0 = ((YsSheet*)t5)->max_hp;
                 f32 f0 = (f32)i0;
                 f32 f20 = (f32)(s32)t7;
                 f20 = f20 / f0;

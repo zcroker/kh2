@@ -179,10 +179,10 @@ void sa__MUSICAL_GAUGE4__init(void) {
 
 static inline void Settle228(u8* m) {
     dk__Obj2D__DoubleSuicideOn(m);
-    if (((DkSpriteLayout*)m)->parent) {
-        ((DkSpriteLayout*)m)->field_190 = 0;
+    if (((DkSprite*)m)->parent) {
+        ((DkSprite*)m)->parent_seq = 0;
         dk__Obj2D__DoubleSuicideOn(m);
-        if (((DkSpriteLayout*)m)->field_190) dk_sprite_set_parent(m, 0);
+        if (((DkSprite*)m)->parent_seq) dk_sprite_set_parent(m, 0);
     }
 }
 
@@ -193,11 +193,11 @@ void sa__MUSICAL_GAUGE3__create(u8* o) {
     u32 a = func_0022b9e0();
     u32 b = func_0022b720();
     dk__Sprite__create(m2, 2800, a, b, 28, 11);
-    ((DkSpriteLayout*)m2)->field_188 = 29;
+    ((DkSprite*)m2)->sq_num = 29;
     dk__Sprite__create(m1, 2800, a, b, 23, 11);
-    ((DkSpriteLayout*)m1)->parent = (u32)m2;
+    ((DkSprite*)m1)->parent = (u32)m2;
     Settle228(m1);
-    ((DkSpriteLayout*)m2)->parent = 0;
+    ((DkSprite*)m2)->parent = 0;
     Settle228(m2);
     ((C8BD8O*)o)->f4e0 = ((C8BD8O*)o)->f4e4 = 0.0f;
     ((C8BD8O*)o)->f4e8 = sa__MUSICAL__getScore();

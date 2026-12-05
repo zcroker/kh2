@@ -1317,11 +1317,11 @@ void dk__COUNTER__releaseAlert(u32 a0) {
     func_00138c10(s1, 4);
 
     s32 s2 = -1;
-    ((DkSpriteLayout*)s1)->field_188 = s2;
+    ((DkSprite*)s1)->sq_num = s2;
 
     u32 s0 = a0 + 1248;
     func_00138c10(s0, 10);
-    ((DkSpriteLayout*)s0)->field_188 = s2;
+    ((DkSprite*)s0)->sq_num = s2;
 }
 }  // namespace n001505b0
 
@@ -1353,7 +1353,7 @@ namespace n00150660 {
 void dk_counter_reset_sprite_loops(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z29dk_counter_reset_sprite_loopsjjjj");
 // 0x0013c720: definition moved into src/anon/unit_0013a8b8.cpp
 
-void dk_counter_reset_sprite_loops(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; ((DkCounterLayout*)a0)->frame.field_188 = 4; ((DkCounterLayout*)a0)->alert.field_188 = 10; }
+void dk_counter_reset_sprite_loops(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; ((DkCounterLayout*)a0)->frame.sq_num = 4; ((DkCounterLayout*)a0)->alert.sq_num = 10; }
 }  // namespace n00150660
 
 // 00150678 (was src/anon/auto80_199_queue.cpp)
@@ -1367,11 +1367,11 @@ void dk__COUNTER__close(u32 a0) {
     func_00138c10(s1, 5);
 
     s32 s2 = -1;
-    ((DkSpriteLayout*)s1)->field_188 = s2;
+    ((DkSprite*)s1)->sq_num = s2;
 
     u32 s0 = a0 + 1248;
     func_00138c10(s0, 11);
-    ((DkSpriteLayout*)s0)->field_188 = s2;
+    ((DkSprite*)s0)->sq_num = s2;
 }
 }  // namespace n00150678
 
@@ -1598,7 +1598,7 @@ void INFORMATION_WINDOW_close(INFORMATION_WINDOW* self) {
 
     func_00138c10(s1, 3u);
 
-    ((DkSpriteExLayout*)s1)->sprite.field_188 = -1;
+    ((DkSpriteExLayout*)s1)->sprite.sq_num = -1;
     func_00139598(s0 + 560);
 }
 }  // dk
@@ -1637,10 +1637,10 @@ void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 s32 func_0023aa98(u8*) asm("func_0023aa98");
 static inline void settle(u8* m) {
     dk__Obj2D__DoubleSuicideOn(m);
-    if (((DkSpriteLayout*)m)->parent) {
-        ((DkSpriteLayout*)m)->field_190 = 0;
+    if (((DkSprite*)m)->parent) {
+        ((DkSprite*)m)->parent_seq = 0;
         dk__Obj2D__DoubleSuicideOn(m);
-        if (((DkSpriteLayout*)m)->field_190) dk_sprite_set_parent(m, 0);
+        if (((DkSprite*)m)->parent_seq) dk_sprite_set_parent(m, 0);
     }
 }
 void dk__TIMER__init(u8* p) asm("dk__TIMER__init");
@@ -1652,17 +1652,17 @@ void dk__TIMER__init(u8* p) {
     s32 i, off;
     DkTimerLayout* t = (DkTimerLayout*)p;
     t->closing = 0;
-    ((DkSpriteLayout*)m)->field_188 = 4;
-    t->digits[1].field_188 = 10;
+    ((DkSprite*)m)->sq_num = 4;
+    t->digits[1].sq_num = 10;
     e = m;
     for (i = 9; i >= 0; i--) {
-        ((DkSpriteLayout*)e)->parent = (u32)m;
+        ((DkSprite*)e)->parent = (u32)m;
         settle(e);
         func_00139660(e);
         func_00139688(e);
         e += 408;
     }
-    ((DkSpriteLayout*)m)->parent = 0;
+    ((DkSprite*)m)->parent = 0;
     settle(m);
     func_00138c40(m, t->base.pos_x, t->base.pos_y);
     func_00138c68(p + 1312, 0, 0);
@@ -2014,11 +2014,11 @@ void dk__TIMER__close(u32 a0) {
     func_00138c10(s1, 5);
 
     s32 s2 = -1;
-    ((DkSpriteLayout*)s1)->field_188 = s2;
+    ((DkSprite*)s1)->sq_num = s2;
 
     u32 s0 = a0 + 904;
     func_00138c10(s0, 11);
-    ((DkSpriteLayout*)s0)->field_188 = s2;
+    ((DkSprite*)s0)->sq_num = s2;
 }
 }  // namespace n00151528
 
@@ -2272,11 +2272,11 @@ void dk__MISSION_GAUGE__releaseAlert(u32 a0) {
     func_00138c10(s1, 4);
 
     s32 s2 = -1;
-    ((DkSpriteLayout*)s1)->field_188 = s2;
+    ((DkSprite*)s1)->sq_num = s2;
 
     u32 s0 = a0 + 2472;
     func_00138c10(s0, 10);
-    ((DkSpriteLayout*)s0)->field_188 = s2;
+    ((DkSprite*)s0)->sq_num = s2;
 }
 }  // namespace n00151b78
 
@@ -2284,7 +2284,7 @@ void dk__MISSION_GAUGE__releaseAlert(u32 a0) {
 namespace n00151bd8 {
 /*TARGET 00151bd8*/
 void dk_mission_gauge_reset_sprite_loops(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z35dk_mission_gauge_reset_sprite_loopsjjjj");
-void dk_mission_gauge_reset_sprite_loops(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; ((DkMissionGaugeLayout*)a0)->frame.field_188 = 4; ((DkMissionGaugeLayout*)a0)->alert.field_188 = 10; }
+void dk_mission_gauge_reset_sprite_loops(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; ((DkMissionGaugeLayout*)a0)->frame.sq_num = 4; ((DkMissionGaugeLayout*)a0)->alert.sq_num = 10; }
 }  // namespace n00151bd8
 
 // 00151bf0 (was src/anon/auto80_199_queue.cpp)
@@ -2302,8 +2302,8 @@ void dk__MISSION_GAUGE__close(u32 a0) {
     func_00138c10(s0, 11);
 
     s32 v = -1;
-    ((DkSpriteLayout*)s1)->field_188 = v;
-    ((DkSpriteLayout*)s0)->field_188 = v;
+    ((DkSprite*)s1)->sq_num = v;
+    ((DkSprite*)s0)->sq_num = v;
 }
 }  // namespace n00151bf0
 
@@ -2420,12 +2420,12 @@ void dk__GET_MUNNY__create(u32 a, u32 b, u32, u32) {
     u32 m = func_0013a7e8(0);
     u8* q = p + 48;
     dk__Sprite__create(q, 4600, m, w, 17, 7);
-    ((DkSpriteLayout*)q)->parent = 0;
+    ((DkSprite*)q)->parent = 0;
     dk__Obj2D__DoubleSuicideOn(q);
-    if (((DkSpriteLayout*)q)->parent) {
-        ((DkSpriteLayout*)q)->field_190 = 0;
+    if (((DkSprite*)q)->parent) {
+        ((DkSprite*)q)->parent_seq = 0;
         dk__Obj2D__DoubleSuicideOn(q);
-        if (((DkSpriteLayout*)q)->field_190) dk_sprite_set_parent(q, 0);
+        if (((DkSprite*)q)->parent_seq) dk_sprite_set_parent(q, 0);
     }
     func_00138c40(q, 0, ((DkInfoBaseLayout*)p)->pos_y);
     u8* r = p + 456;
@@ -2479,8 +2479,8 @@ void func_00151fe0(u8* p) {
     x += dx; y += dy;
     for (; i < ((DkInfoNumberLayout*)p)->digit_count; i++) {
         u8* e = p + 456 + i * 344;
-        ((DkSequenceLayout*)e)->pos_x = x + ((DkInfoNumberLayout*)p)->digit_x[i];
-        ((DkSequenceLayout*)e)->pos_y = y;
+        ((YiSequence*)e)->x = x + ((DkInfoNumberLayout*)p)->digit_x[i];
+        ((YiSequence*)e)->y = y;
         YI__SEQUENCE__Draw(e);
     }
 }
@@ -2569,12 +2569,12 @@ void dk__NEXT_EXP__create(u32 self, u32 id, u32, u32) {
     s3 = func_0013a7e8(0);
     obj = self + 48;
     dk__Sprite__create(obj, 4500, s3, s4, 48, 7);
-    ((DkSpriteLayout*)obj)->parent = 0;
+    ((DkSprite*)obj)->parent = 0;
     dk__Obj2D__DoubleSuicideOn(obj);
-    if (((DkSpriteLayout*)obj)->parent != 0) {
-        ((DkSpriteLayout*)obj)->field_190 = 0;
+    if (((DkSprite*)obj)->parent != 0) {
+        ((DkSprite*)obj)->parent_seq = 0;
         dk__Obj2D__DoubleSuicideOn(obj);
-        if (((DkSpriteLayout*)obj)->field_190 != 0) {
+        if (((DkSprite*)obj)->parent_seq != 0) {
             dk_sprite_set_parent(obj, 0);
         }
     }
@@ -2631,8 +2631,8 @@ void func_001523b8(u8* p) {
     x += dx; y += dy;
     for (; i < ((DkInfoNumberLayout*)p)->digit_count; i++) {
         u8* e = p + 456 + i * 344;
-        ((DkSequenceLayout*)e)->pos_x = x + ((DkInfoNumberLayout*)p)->digit_x[i];
-        ((DkSequenceLayout*)e)->pos_y = y;
+        ((YiSequence*)e)->x = x + ((DkInfoNumberLayout*)p)->digit_x[i];
+        ((YiSequence*)e)->y = y;
         YI__SEQUENCE__Draw(e);
     }
 }

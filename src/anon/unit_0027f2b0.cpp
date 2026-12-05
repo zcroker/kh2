@@ -66,14 +66,14 @@ static inline void CtorC2(u8* q) {
     ((GpBase*)q)->vt = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
     ((GpBase*)q)->vt = (u32)dk_sprite_message_vtable;
-    ((GpTextSprite*)q)->text = 0;
+    ((DkSpriteMessage*)q)->text = 0;
 }
 static inline void CtorC(u8* q) {
     ((GpBase*)q)->vt = (u32)dk_obj2d_vtable;
     func_0031a838(q + 12);
     ((GpBase*)q)->vt = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
-    ((GpTextSprite*)q)->text = 0;
+    ((DkSpriteMessage*)q)->text = 0;
     ((GpBase*)q)->vt = (u32)dk_sprite_message_vtable;
 }
 static inline void CtorB1(u8* q) {
@@ -745,15 +745,15 @@ void Tz__GumiPause__CreateAdvice(void)
     func_0028d980(p, 30045, 0, 0, gumi_game_over_layout, 7, 8, -1, 0);
     func_00139620(p);
     func_001395f8(p);
-    ((GpTextSprite*)p)->field_1b0 = 2;
-    ((GpTextSprite*)p)->text = func_00192048(18691);
+    ((DkSpriteMessage*)p)->align_type = 2;
+    ((DkSpriteMessage*)p)->text = func_00192048(18691);
     p = (u8*)D_0035f264 + 460;
     func_0028d980(p, 30046, 0, 0, gumi_game_over_layout, 10, 11, -1, 0);
     wt82((u8*)D_0035f264 + 1304, 0, 8);
     func_00139620(p);
     func_001395f8(p);
-    ((GpTextSprite*)p)->field_1b0 = 2;
-    ((GpTextSprite*)p)->text = D_0035f264 + 1304;
+    ((DkSpriteMessage*)p)->align_type = 2;
+    ((DkSpriteMessage*)p)->text = D_0035f264 + 1304;
 }
 }  // namespace n00280148
 
@@ -812,12 +812,12 @@ u32 gumipause_is_advice_loop(void) asm("_Z24gumipause_is_advice_loopv");
 u32 gumipause_is_advice_loop(void) {
     u32 ok = 0;
     if (func_00139d78(D_0035f264 + 24) != 0) {
-        ok = (((GpAdvice*)D_0035f264)->text[0].spr.field_184 == 8);
+        ok = (((GpAdvice*)D_0035f264)->text[0].sprite.anim == 8);
     }
 
     if (ok == 0) {
         if (func_00139d78(D_0035f264 + 460) != 0) {
-            ok = (((GpAdvice*)D_0035f264)->text[1].spr.field_184 == 11);
+            ok = (((GpAdvice*)D_0035f264)->text[1].sprite.anim == 11);
         }
     }
     return ok;
@@ -961,9 +961,9 @@ void Tz__GumiPause__CreateAdviceGra(void)
     u32 x = func_0023c4b8(func_0023f1b0(gumi_game_over_layout), 0);
     u32 y = func_00236ca8(D_0035f264, 0);
     dk__Sprite__create(s1, 30047, x, y, 1, 0);
-    ((GpSprite*)s1)->field_188 = 2;
-    ((GpSprite*)s1)->field_195 = 1;
-    ((SeqObj*)s0)->flags.w |= 8;
+    ((DkSprite*)s1)->sq_num = 2;
+    ((DkSprite*)s1)->field_195 = 1;
+    ((YiSequence*)s0)->flags.w |= 8;
 }
 }  // namespace n002805d0
 
@@ -1086,7 +1086,7 @@ void Tz__GumiGameOver__Init(void) {
         ((GpBase*)q)->vt = (u32)dk_sprite_vtable;
         func_00239700(q + 24);
         ((GpBase*)q)->vt = (u32)dk_sprite_message_vtable;
-        ((GpTextSprite*)q)->text = 0;
+        ((DkSpriteMessage*)q)->text = 0;
     }
     D_0035f25c = a;
     TASK_MANAGER__create_thread(*(u32*)(func_00103eb0() + 4), 0, 2000, func_002809d8, 4096);
@@ -1168,8 +1168,8 @@ u8* func_002891b8(s32, s32) asm("func_002891b8");
 void func_00139620(u8*) asm("func_00139620");
 void func_0028af28(s32, s32) asm("func_0028af28");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
-static inline void setf8(u8* p) { ((SeqObj*)p)->flags.w |= 8; }
-static inline void set432(u8* p, s32 v) { ((GpTextSprite*)p)->field_1b0 = v; }
+static inline void setf8(u8* p) { ((YiSequence*)p)->flags.w |= 8; }
+static inline void set432(u8* p, s32 v) { ((DkSpriteMessage*)p)->align_type = v; }
 /*TARGET 00280a50*/
 void Tz__GumiGameOver__Setup(void) asm("Tz__GumiGameOver__Setup");
 void Tz__GumiGameOver__Setup(void) {
@@ -1919,31 +1919,31 @@ void Tz__ItemPicDraw__Create(s32 arg0) {
     if (D_0035f274 == 0) {
         n = func_0023aa98(D_0035f28c + 0x18);
         u8* p = D_0035f290;
-        ((GpSprite*)p)->parent = D_0035f28c;
+        ((DkSprite*)p)->parent = D_0035f28c;
         dk__Obj2D__DoubleSuicideOn(p);
-        if (((GpSprite*)p)->parent != 0) {
-            ((GpSprite*)p)->field_190 = 0;
+        if (((DkSprite*)p)->parent != 0) {
+            ((DkSprite*)p)->parent_seq = 0;
             dk__Obj2D__DoubleSuicideOn(p);
-            if (((GpSprite*)p)->field_190 != 0) dk_sprite_set_parent(p, 0);
+            if (((DkSprite*)p)->parent_seq != 0) dk_sprite_set_parent(p, 0);
         }
     } else {
         n = func_0023aa98(YI__LAYOUT__SearchSequence(func_0023f1b0(D_0035f284), D_0035f2a0[2], 0));
         o = D_0035f290;
-        ((GpSprite*)o)->field_190 = YI__LAYOUT__SearchSequence(func_0023f1b0(D_0035f284), D_0035f2a0[2], 0);
+        ((DkSprite*)o)->parent_seq = YI__LAYOUT__SearchSequence(func_0023f1b0(D_0035f284), D_0035f2a0[2], 0);
         dk__Obj2D__DoubleSuicideOn(o);
-        if (((GpSprite*)o)->field_190 != 0) {
-            ((GpSprite*)o)->parent = 0;
+        if (((DkSprite*)o)->parent_seq != 0) {
+            ((DkSprite*)o)->parent = 0;
             dk__Obj2D__DoubleSuicideOn(o);
-            if (((GpSprite*)o)->parent != 0) func_0031ac78(o, 0);
+            if (((DkSprite*)o)->parent != 0) func_0031ac78(o, 0);
         }
     }
     if (n <= 0) n = 100;
     u8* s = D_0035f290 + 0x18;
-    ((SeqObj*)s)->flags.w |= 8;
+    ((YiSequence*)s)->flags.w |= 8;
     u64 d = fptodp((f32)n);
     u8* q = D_0035f290;
-    ((GpSprite*)q)->field_180 = __truncdfsf2(dpdiv(d, 0x4059000000000000ULL));
-    ((GpSprite*)D_0035f290)->field_195 = 1;
+    ((DkSprite*)q)->field_180 = __truncdfsf2(dpdiv(d, 0x4059000000000000ULL));
+    ((DkSprite*)D_0035f290)->field_195 = 1;
     dk__Obj2D__DoubleSuicideOn(D_0035f290);
 }
 }  // namespace n002818b8
@@ -1966,11 +1966,11 @@ void CmItem_FadeOutHelp(void) asm("_ZN2Tz6CmItem11FadeOutHelpEv");
 void CmItem_FadeOutHelp(void) asm("_ZN2Tz6CmItem11FadeOutHelpEv");
 void CmItem_FadeOutHelp(void)
 {
-    if (D_0035f299 && !D_0035f274 && u_call4_00139d78(D_0035f28c) && ((GpSprite*)D_0035f28c)->field_184 != D_0035f2a2) {
+    if (D_0035f299 && !D_0035f274 && u_call4_00139d78(D_0035f28c) && ((DkSprite*)D_0035f28c)->anim != D_0035f2a2) {
         func_0028dac8(D_0035f28c, D_0035f2a2);
         D_0035f280 = -1;
     }
-    if (func_00281c30() && ((GpSprite*)D_0035f290)->field_184 != D_0035f2aa) {
+    if (func_00281c30() && ((DkSprite*)D_0035f290)->anim != D_0035f2aa) {
         func_0028dac8(D_0035f290, D_0035f2aa);
         D_0035f280 = -1;
     }

@@ -130,14 +130,14 @@ void Tz__TTMY__SetupCMark(void) {
         s32 id = D_00372308[i];
         if (id == 0 || func_001a6d08(id)) {
             D_0035ee18[i].p = Tz__MenuItem__start(0, 2, 2, D_0035ee08, -1, 0);
-            ((dk::SpriteLayout*)D_0035ee18[i].p)->field_188 = 1;
+            ((DkSprite*)D_0035ee18[i].p)->sq_num = 1;
             u8* o = D_0035ee18[i].p;
-            ((dk::SpriteLayout*)o)->field_190 = to_28dbf8_entry6(i);
+            ((DkSprite*)o)->parent_seq = to_28dbf8_entry6(i);
             dk__Obj2D__DoubleSuicideOn(o);
-            if (((dk::SpriteLayout*)o)->field_190) {
-                ((dk::SpriteLayout*)o)->parent = 0;
+            if (((DkSprite*)o)->parent_seq) {
+                ((DkSprite*)o)->parent = 0;
                 dk__Obj2D__DoubleSuicideOn(o);
-                if (((dk::SpriteLayout*)o)->parent) func_0031ac78(o, 0);
+                if (((DkSprite*)o)->parent) func_0031ac78(o, 0);
             }
         }
     }
@@ -468,10 +468,10 @@ void func_0024f1a0(void)
     if (!u_call4_00139d78(D_0035ee10)) return;
     s32 k = word_table_372368(D_0035ee2c);  // word_table_372368
     s16 v = D_00372390[k].b;
-    if (((dk::SpriteLayout*)D_0035ee10)->field_184 == v) return;
+    if (((DkSprite*)D_0035ee10)->anim == v) return;
     D_0035ee2c = -1;
     func_00138c10(D_0035ee10, v);
-    ((dk::SpriteLayout*)D_0035ee10)->field_188 = -1;
+    ((DkSprite*)D_0035ee10)->sq_num = -1;
 }
 }  // namespace n0024f1a0
 
@@ -489,7 +489,7 @@ s32 func_0024f240(void) asm("func_0024f240");
 s32 func_0024f240(void) {
     if (D_0035ee10 == 0 || !func_00139d78(D_0035ee10)) return 1;
     s32 i = word_table_372368(D_0035ee2c);  // word_table_372368
-    return ((dk::SpriteLayout*)D_0035ee10)->field_184 == D_00372390[i].b;
+    return ((DkSprite*)D_0035ee10)->anim == D_00372390[i].b;
 }
 }  // namespace n0024f240
 
@@ -786,8 +786,8 @@ void Tz__LMMU__Setup(void) {
             Tz__Select__SetItem(lmmu_top_sel, i, 0, 0, D_0035ee3c, D_00372490[i].f12, (u8*)&D_00372490[i], D_00372490[i].name);
             o = func_002891b8(lmmu_top_sel, i);
             s32 p = func_0023aa98(o + 24);
-            ((dk::SpriteMessageLayout*)o)->field_1b0 = Tz__MenuUtil__GetAlignType(p);
-            ((dk::SpriteMessageLayout*)o)->field_1ac = func_0028ddd8(p);
+            ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType(p);
+            ((DkSpriteMessage*)o)->field_1ac = func_0028ddd8(p);
             func_001395f8(o);
         }
         if (!(D_00372490[i].flag&1)) func_00139570(o);

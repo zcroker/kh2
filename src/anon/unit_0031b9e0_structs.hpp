@@ -91,18 +91,8 @@ typedef char check_Sys00347f80_alloc[(offsetof(Sys00347f80, alloc) == 0x14) ? 1 
 // dk panel objects built by the constructors in this unit (0x31bc58, 0x31bcf8, 0x31bd98).
 // Sequence body (0x158 bytes) comes from unit_0014ecb8_structs.hpp.
 #include "./unit_0014ecb8_structs.hpp"
-
-// One sprite element (0x198 bytes): vtable, a word at 0xc, a sequence at 0x18.
-struct DkSprite198 {
-    u32 vt;                     // 0x00
-    u8 pad_4[8];
-    u32 field_c;                // 0x0c
-    u8 pad_10[8];
-    DkSequenceLayout seq;       // 0x18: built by func_00239700
-    u8 pad_170[0x28];
-};
-typedef char check_DkSprite198_seq[(offsetof(DkSprite198, seq) == 0x18) ? 1 : -1];
-typedef char check_DkSprite198_size[(sizeof(DkSprite198) == 0x198) ? 1 : -1];
+#include "../ishi/sequence_obj.h"
+#include "../harata/libdk/sprite_obj.h"
 
 // The panels start with two base sub-objects (multiple inheritance), each with a vtable and a word at 0xc.
 struct DkPanelBase0 {
@@ -130,16 +120,16 @@ typedef char check_DkPanelHead_size[(sizeof(DkPanelHead) == 0x1f0) ? 1 : -1];
 // dk::COUNTER (vtable dk_counter_vtable, constructor 0x31bc58): a sequence and 13 sprites.
 struct DkCounter {
     DkPanelHead head;           // 0x000
-    DkSequenceLayout seq_1f0;   // 0x1f0
-    DkSprite198 sprites[13];    // 0x348
+    YiSequence seq_1f0;   // 0x1f0
+    DkSprite sprites[13];    // 0x348
 };
 typedef char check_DkCounter_sprites[(offsetof(DkCounter, sprites) == 0x348) ? 1 : -1];
 
 // dk::MISSION_GAUGE (vtable dk_mission_gauge_vtable, constructor 0x31bcf8): a sequence and 5 sprites.
 struct DkMissionGauge {
     DkPanelHead head;           // 0x000
-    DkSequenceLayout seq_1f0;   // 0x1f0
-    DkSprite198 sprites[5];     // 0x348
+    YiSequence seq_1f0;   // 0x1f0
+    DkSprite sprites[5];     // 0x348
 };
 typedef char check_DkMissionGauge_sprites[(offsetof(DkMissionGauge, sprites) == 0x348) ? 1 : -1];
 typedef char check_DkMissionGauge_size[(sizeof(DkMissionGauge) == 0xb40) ? 1 : -1];
@@ -147,21 +137,14 @@ typedef char check_DkMissionGauge_size[(sizeof(DkMissionGauge) == 0xb40) ? 1 : -
 // dk::TIMER (vtable dk_timer_vtable, constructor 0x31bd98): 10 + 4 sprites, a sequence, a word.
 struct DkTimer {
     DkPanelHead head;           // 0x0000
-    DkSprite198 sprites_a[10];  // 0x01f0
-    DkSprite198 sprites_b[4];   // 0x11e0
-    DkSequenceLayout seq_1840;  // 0x1840
+    DkSprite sprites_a[10];  // 0x01f0
+    DkSprite sprites_b[4];   // 0x11e0
+    YiSequence seq_1840;  // 0x1840
     u32 field_1998;             // 0x1998
 };
 typedef char check_DkTimer_sprites_b[(offsetof(DkTimer, sprites_b) == 0x11e0) ? 1 : -1];
 typedef char check_DkTimer_seq_1840[(offsetof(DkTimer, seq_1840) == 0x1840) ? 1 : -1];
 typedef char check_DkTimer_field_1998[(offsetof(DkTimer, field_1998) == 0x1998) ? 1 : -1];
-
-// A sequence element with its own vtable (0x158 bytes); slot 0 destroys it.
-struct DkSeqElem {
-    u32 vt;                     // 0x00
-    u8 pad_4[0x154];
-};
-typedef char check_DkSeqElem_size[(sizeof(DkSeqElem) == 0x158) ? 1 : -1];
 
 // dk::GET_MUNNY (vtable dk_get_munny_vtable) and dk::NEXT_EXP (vtable dk_next_exp_vtable): a sprite and 7 sequences.
 struct DkNumberPanel {
@@ -169,8 +152,8 @@ struct DkNumberPanel {
     u8 pad_4[8];
     u32 field_c;                // 0x00c
     u8 pad_10[0x20];
-    DkSprite198 sprite_30;      // 0x030
-    DkSeqElem seqs[7];          // 0x1c8
+    DkSprite sprite_30;      // 0x030
+    YiSequence seqs[7];          // 0x1c8
 };
 typedef char check_DkNumberPanel_sprite_30[(offsetof(DkNumberPanel, sprite_30) == 0x30) ? 1 : -1];
 typedef char check_DkNumberPanel_seqs[(offsetof(DkNumberPanel, seqs) == 0x1c8) ? 1 : -1];
@@ -180,9 +163,9 @@ typedef char check_DkNumberPanel_size[(sizeof(DkNumberPanel) == 0xb30) ? 1 : -1]
 struct DkInfoWindow {
     u32 vt;                     // 0x000
     u8 pad_4[0x2c];
-    DkSprite198 obj_30;         // 0x030: torn down with dk__Obj2D__dtor_base
+    DkSprite obj_30;         // 0x030: torn down with dk__Obj2D__dtor_base
     u8 pad_1c8[0x68];
-    DkSprite198 sprite_230;     // 0x230
+    DkSprite sprite_230;     // 0x230
 };
 typedef char check_DkInfoWindow_obj_30[(offsetof(DkInfoWindow, obj_30) == 0x30) ? 1 : -1];
 typedef char check_DkInfoWindow_sprite_230[(offsetof(DkInfoWindow, sprite_230) == 0x230) ? 1 : -1];
@@ -201,12 +184,12 @@ struct DkObj0034a920 {
     u32 vt;                         // 0x0000
     u8 pad_4[0x3c];
     u8 face[0x354];                 // 0x0040: dk::FACE
-    DkSprite198 sprite_394;         // 0x0394
-    DkSprite198 sprite_52c;         // 0x052c
-    DkSprite198 sprites_6c4[2];     // 0x06c4
-    DkSprite198 sprites_9f4[2];     // 0x09f4
-    DkSprite198 sprites_d24[2];     // 0x0d24
-    DkSprite198 sprites_1054[2];    // 0x1054
+    DkSprite sprite_394;         // 0x0394
+    DkSprite sprite_52c;         // 0x052c
+    DkSprite sprites_6c4[2];     // 0x06c4
+    DkSprite sprites_9f4[2];     // 0x09f4
+    DkSprite sprites_d24[2];     // 0x0d24
+    DkSprite sprites_1054[2];    // 0x1054
     u8 pad_1384[0xc];
     DkElem350 elems_1390[2];        // 0x1390
     DkElem19c elems_1a30[15];       // 0x1a30
@@ -228,7 +211,7 @@ typedef char check_DkObj0034a920_size[(sizeof(DkObj0034a920) == 0x3cf0) ? 1 : -1
 
 // Sprite subclass with vtable dk_scis_sprite_message_vtable (constructor 0x31be70).
 struct DkSprite0034a440 {
-    DkSprite198 sprite;         // 0x000
+    DkSprite sprite;         // 0x000
     u32 field_198;              // 0x198
     u8 pad_19c[0x24];
     u8 field_1c0[0x20];         // 0x1c0: built by scis_init_packet

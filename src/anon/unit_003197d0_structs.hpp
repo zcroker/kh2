@@ -4,22 +4,10 @@
 #define UNIT_003197D0_STRUCTS_HPP
 #include "../common/types.h"
 #include <stddef.h>
+#include "../harata/libdk/sprite_obj.h"
 
 #define U3197D0_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 #define U3197D0_SIZE(T, n) typedef char check_size_##T[(sizeof(T) == (n)) ? 1 : -1]
-
-// 408 bytes: vt 00347e60, sub-object at +24 (func_00239700).
-struct DkObj408 {
-    u32 vt;
-    u32 field_4;
-    u32 field_8;
-    u32 field_c;
-    u8 pad_10[8];
-    u8 sub_18[384];
-};
-U3197D0_CHECK(DkObj408, field_c, 0xc);
-U3197D0_CHECK(DkObj408, sub_18, 0x18);
-U3197D0_SIZE(DkObj408, 408);
 
 // 412 bytes: 00347f98 base (sub-object at +12) -> 00347e60 (sub-object at +24) -> vt 0034a958.
 struct DkObj412 {
@@ -85,12 +73,12 @@ U3197D0_SIZE(DkWidgetHead, 916);
 // dk INFORMATION object torn down by obj_3d00_ctor (0x0031b130).
 struct DkInformation {
     DkWidgetHead head;
-    DkObj408 m394;
-    DkObj408 m52c;
-    DkObj408 a6c4[2];
-    DkObj408 a9f4[2];
-    DkObj408 ad24[2];
-    DkObj408 b054[2];
+    DkSprite m394;
+    DkSprite m52c;
+    DkSprite a6c4[2];
+    DkSprite a9f4[2];
+    DkSprite ad24[2];
+    DkSprite b054[2];
     u8 pad_1384[12];
     DkObj848 a1390[2];
     DkObj412 a1a30[15];
@@ -125,8 +113,8 @@ struct DkWidget4f0 {
     u8 pad_4[8];
     u32 field_c;
     u8 pad_10[32];
-    DkObj408 a30[6];
-    DkObj408 a9c0[16][2];
+    DkSprite a30[6];
+    DkSprite a9c0[16][2];
 };
 U3197D0_CHECK(DkWidget4f0, field_c, 0xc);
 U3197D0_CHECK(DkWidget4f0, a30, 48);

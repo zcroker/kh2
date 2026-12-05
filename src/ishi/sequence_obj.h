@@ -1,6 +1,8 @@
 #pragma once
-// Layout of a YI::SEQUENCE object (animated 2D sprite track) as used by
-// src/anon/unit_00239988.cpp. Names only where the use is clear in that file.
+// YI::SEQUENCE (animated 2D sprite track, 0x158 bytes; array stride 0x158): the one shared layout.
+// Implementation: src/anon/unit_00239988.cpp. Embedded in dk::Sprite at +0x18 (src/harata/libdk/sprite_obj.h).
+// Replaces the views SeqObj (unit_00239988_seq.hpp, removed), YiSeq (unit_001abb28), DkSequenceLayout
+// (unit_0014ecb8), DkSeqElem (unit_0031b9e0) and U250Seq (unit_00250fb8).
 #include "../common/types.h"
 #include <stddef.h>
 
@@ -19,9 +21,9 @@ struct SeqKey {
 struct SeqRange {
     u16 first;          // 0x00 first key index
     u16 count;          // 0x02 number of keys
-    u16 loops;          // 0x04 copied to SeqObj::loops_left
+    u16 loops;          // 0x04 copied to YiSequence::loops_left
     u16 field_6;        // 0x06
-    u32 loop_start;     // 0x08 copied to SeqObj::loop_start
+    u32 loop_start;     // 0x08 copied to YiSequence::loop_start
     s32 field_c;        // 0x0c
     u32 field_10;       // 0x10
     u32 field_14;       // 0x14
@@ -30,7 +32,7 @@ struct SeqRange {
     u32 field_20;       // 0x20
 };
 
-// Bits of SeqObj::flags (0xb8).
+// Bits of YiSequence::flags (0xb8).
 struct SeqFlagBits {
     u32 rotated : 1;    // set when any rotation is non-zero
     u32 scaled : 1;     // set when the scale is not (1, 1, 1)
@@ -46,12 +48,13 @@ struct SeqFlagBits {
     u32 rest : 21;
 };
 
-struct SeqObj;
-typedef void (*SeqEndCb)(SeqObj*);
+struct YiSequence;
+typedef void (*SeqEndCb)(YiSequence*);
 
-struct SeqObj {
-    u8 pad_0x0[0x10];
-    u32 field_10;           // 0x10
+struct YiSequence {
+    void* vt;               // 0x00
+    u8 pad_0x4[0x10 - 0x4];
+    u32 draw_flags;         // 0x10 bit 1 cleared by dk::GAUGE_ONE::draw before YI__SPRITE__SetDrawZ (was field_10, YiSequence flags)
     u8 pad_0x14[0x44 - 0x14];
     f32 speed;              // 0x44 multiplies the frame step
     u8 pad_0x48[0xb0 - 0x48];
@@ -91,22 +94,27 @@ struct SeqObj {
     f32 scale[3];           // 0x134 x, y, z
     s32 loops_left;         // 0x140
     s32 loop_start;         // 0x144
-    s32 field_148;          // 0x148
-    s32 field_14c;          // 0x14c
+    s32 x;                  // 0x148 set before YI__SEQUENCE__Draw (was field_148, pos_x)
+    s32 y;                  // 0x14c (was field_14c, pos_y)
+    u8 pad_0x150[0x158 - 0x150];
 };
 
 typedef char check_SeqKey_size[(sizeof(SeqKey) == 0x90) ? 1 : -1];
 typedef char check_SeqRange_size[(sizeof(SeqRange) == 0x24) ? 1 : -1];
 typedef char check_SeqKey_84[(offsetof(SeqKey, field_84) == 0x84) ? 1 : -1];
-typedef char check_SeqObj_speed[(offsetof(SeqObj, speed) == 0x44) ? 1 : -1];
-typedef char check_SeqObj_keys[(offsetof(SeqObj, keys) == 0xb0) ? 1 : -1];
-typedef char check_SeqObj_flags[(offsetof(SeqObj, flags) == 0xb8) ? 1 : -1];
-typedef char check_SeqObj_calced[(offsetof(SeqObj, calced) == 0xbc) ? 1 : -1];
-typedef char check_SeqObj_active[(offsetof(SeqObj, active_valid) == 0xd4) ? 1 : -1];
-typedef char check_SeqObj_end_cb[(offsetof(SeqObj, end_cb) == 0xec) ? 1 : -1];
-typedef char check_SeqObj_play_mode[(offsetof(SeqObj, play_mode) == 0xfc) ? 1 : -1];
-typedef char check_SeqObj_number[(offsetof(SeqObj, number) == 0x114) ? 1 : -1];
-typedef char check_SeqObj_color[(offsetof(SeqObj, color) == 0x118) ? 1 : -1];
-typedef char check_SeqObj_scale[(offsetof(SeqObj, scale) == 0x134) ? 1 : -1];
-typedef char check_SeqObj_14c[(offsetof(SeqObj, field_14c) == 0x14c) ? 1 : -1];
-typedef char check_SeqObj_size[(sizeof(SeqObj) == 0x150) ? 1 : -1];
+typedef char check_YiSequence_speed[(offsetof(YiSequence, speed) == 0x44) ? 1 : -1];
+typedef char check_YiSequence_keys[(offsetof(YiSequence, keys) == 0xb0) ? 1 : -1];
+typedef char check_YiSequence_flags[(offsetof(YiSequence, flags) == 0xb8) ? 1 : -1];
+typedef char check_YiSequence_calced[(offsetof(YiSequence, calced) == 0xbc) ? 1 : -1];
+typedef char check_YiSequence_active[(offsetof(YiSequence, active_valid) == 0xd4) ? 1 : -1];
+typedef char check_YiSequence_end_cb[(offsetof(YiSequence, end_cb) == 0xec) ? 1 : -1];
+typedef char check_YiSequence_play_mode[(offsetof(YiSequence, play_mode) == 0xfc) ? 1 : -1];
+typedef char check_YiSequence_number[(offsetof(YiSequence, number) == 0x114) ? 1 : -1];
+typedef char check_YiSequence_color[(offsetof(YiSequence, color) == 0x118) ? 1 : -1];
+typedef char check_YiSequence_scale[(offsetof(YiSequence, scale) == 0x134) ? 1 : -1];
+typedef char check_YiSequence_y[(offsetof(YiSequence, y) == 0x14c) ? 1 : -1];
+typedef char check_YiSequence_size[(sizeof(YiSequence) == 0x158) ? 1 : -1];
+
+typedef char check_YiSequence_draw_flags[(offsetof(YiSequence, draw_flags) == 0x10) ? 1 : -1];
+typedef char check_YiSequence_x[(offsetof(YiSequence, x) == 0x148) ? 1 : -1];
+

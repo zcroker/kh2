@@ -2,6 +2,7 @@
 
 #include "../../common/types.h"
 #include "party_obj.h"
+#include "sheet_obj.h"
 
 // Memory layout of a YS::PLAYER object (Sora), as seen from player.cpp. The first 0xb38 bytes are
 // the YS::PARTY part (see party_obj.h, same names where both files touch a field); the player's own
@@ -10,23 +11,6 @@
 #define YS_PLAYER(p) ((YsPlayerObj*)(p))
 
 // YsPlayerC (object at player+0x00c) is defined in party_obj.h.
-
-// YS::SHEET at player+0x48c (add_drive_time, add_drive, is_mpdrive).
-struct YsPlayerSheet {
-    u8 pad_0x0[4];
-    s32 field_4;     // 0x004 divisor in add_hp
-    u8 pad_0x8[0x1a7];
-    u8 field_1af;    // 0x1af state switched on (1, 2, 3)
-    u8 pad_0x1b0[4];
-    f32 field_1b4;   // 0x1b4
-    u8 pad_0x1b8[0x98];
-    u32 flags_250;   // 0x250
-    u8 pad_0x254[8];
-    u8* owner;       // 0x25c set to the player by the constructor
-};
-YS_CHECK_OFFSET(YsPlayerSheet, field_1af, 0x1af);
-YS_CHECK_OFFSET(YsPlayerSheet, flags_250, 0x250);
-YS_CHECK_OFFSET(YsPlayerSheet, owner, 0x25c);
 
 // YS::PLAYER_COMMAND at player+0xb44 (close_submenu); the constructor points it at D_01c5f530.
 struct YsPlayerCommand {
@@ -72,7 +56,7 @@ struct YsPlayerObj {
     u8 pad_0x164[0x170];
     void* field_2d4;            // 0x2d4 callback (motion_140 + 0x194)
     u8 pad_0x2d8[0x1b4];
-    YsPlayerSheet* sheet;       // 0x48c YS::SHEET
+    YsSheet* sheet;       // 0x48c YS::SHEET
     u8 pad_0x490[0xb0];
     f32 field_540[4];           // 0x540 vector
     u8 pad_0x550[0x38];

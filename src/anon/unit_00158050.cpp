@@ -41,10 +41,10 @@ void dk__GAUGE_ONE__draw(u32 a0) {
     u32 s0 = a0;
     if (((DkGaugeOneLayout*)a0)->draw_z != 0) {
         gauge_one_send_ztest_always();
-        DkSequenceLayout* p = &((DkGaugeOneLayout*)s0)->sprite.seq;
+        YiSequence* p = &((DkGaugeOneLayout*)s0)->sprite.seq;
         u32 m = 0xfffffffd;
-        u32 x = p->flags;
-        p->flags = x & m;
+        u32 x = p->draw_flags;
+        p->draw_flags = x & m;
         YI__SPRITE__SetDrawZ((u32)p, ((DkGaugeOneLayout*)s0)->draw_z);
     }
     return dk__Sprite__draw(s0);

@@ -228,10 +228,10 @@ void dk__TREASURE_EVENT_INFO__destroy(u8* p) {
 namespace n001379e0 {
 static inline void settle(u8* m) {
     dk__Obj2D__DoubleSuicideOn(m);
-    if (((TreasureSpriteBase*)m)->owner) {
-        ((TreasureSpriteBase*)m)->field_190 = 0;
+    if (((DkSprite*)m)->parent) {
+        ((DkSprite*)m)->parent_seq = 0;
         dk__Obj2D__DoubleSuicideOn(m);
-        if (((TreasureSpriteBase*)m)->field_190) dk_sprite_set_parent(m, 0);
+        if (((DkSprite*)m)->parent_seq) dk_sprite_set_parent(m, 0);
     }
 }
 extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
@@ -269,7 +269,7 @@ void dk__TREASURE_EVENT_INFO__update(u8* p) {
             YI__IMAGE__SetTexBP(m, 14080);
             YI__IMAGE__SetClutBP(m, 10752);
             YI__IMAGE__InitLoadImage(m);
-            ((TreasureSpriteBase*)q)->owner = p;
+            ((DkSprite*)q)->parent = p;
             settle(q);
         } else {
             f32 f = ((TreasureObj*)p)->timer;
@@ -277,7 +277,7 @@ void dk__TREASURE_EVENT_INFO__update(u8* p) {
                 ((TreasureObj*)p)->timer = f - dk_vsync_frame_time;
             } else {
                 u8* v = func_00167f18(0);
-                if (((TreasureObj*)p)->sp.field_184 != 78 && (*(u64*)(v + 8) & 0x40c)) {
+                if (((TreasureObj*)p)->sp.anim != 78 && (*(u64*)(v + 8) & 0x40c)) {
                     func_002ba2e8(24, 0);
                     func_001395a8(p);
                     func_00138c10(p, 78);
@@ -631,19 +631,19 @@ void dk__TREASURE_INFO__createEventInfo(void)
     D_00347d5c = a;
     dk__SpriteImage__create(D_00347d5c, 6000, func_0013a7d0(1), 0);
     u8* b = Alloc1382n(1312);
-    ((TreasureObj*)b)->sp.vtable = dk_obj2d_vtable;
+    ((TreasureObj*)b)->sp.vt = (u32*)dk_obj2d_vtable;
     func_0031a838(b + 12);
-    ((TreasureObj*)b)->sp.vtable = dk_sprite_vtable;
+    ((TreasureObj*)b)->sp.vt = (u32*)dk_sprite_vtable;
     func_00239700(b + 24);
     ((TreasureObj*)b)->sub_image.vtable = dk_obj2d_vtable;
     ((TreasureObj*)b)->field_198 = 0;
-    ((TreasureObj*)b)->sp.vtable = dk_treasure_event_info_vtable;
+    ((TreasureObj*)b)->sp.vt = (u32*)dk_treasure_event_info_vtable;
     func_0031a838(b + 460);
     ((TreasureObj*)b)->sub_image.vtable = dk_sprite_image_vtable;
     func_002361a0(b + 480);
-    ((TreasureObj*)b)->sprite2.vtable = dk_obj2d_vtable;
+    ((TreasureObj*)b)->sprite2.vt = (u32*)dk_obj2d_vtable;
     func_0031a838(b + 908);
-    ((TreasureObj*)b)->sprite2.vtable = dk_sprite_vtable;
+    ((TreasureObj*)b)->sprite2.vt = (u32*)dk_sprite_vtable;
     func_00239700(b + 920);
     D_00347d60 = b;
     dk__TREASURE_EVENT_INFO__init(b, cfg[0], cfg[2], cfg[1]);

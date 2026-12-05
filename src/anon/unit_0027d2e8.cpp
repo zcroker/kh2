@@ -87,7 +87,7 @@ u32 CmTop_isExistListAll() {
     u32 r2 = func_00139d78(r16);
     u32 r4 = 0u;
     if (r2 != 0u) {
-        u32 r15 = ((Obj2DData*)(r16))->field_184;
+        u32 r15 = ((DkSprite*)(r16))->anim;
         r15 = (u32)(r15 ^ 0x00eau);
         r4 = ((u32)r15 < 0x00000001u);
     }
@@ -225,20 +225,20 @@ void Tz__CmConfig__UpdateActive(void)
             func_0028dcc0(w, func_0027d488(a, b));
             return;
         }
-        s32 cur = ((Obj2DData*)(w))->field_18c;
+        s32 cur = ((DkSprite*)(w))->parent;
         if (cur == func_0027d488(a, b) && !func_00289358(camp_menu_list_sel)) return;
         func_00138c10(w, D_01e21ef0->h4);
-        ((Obj2DData*)(w))->field_18c = func_0027d488(a, b);
+        ((DkSprite*)(w))->parent = func_0027d488(a, b);
         dk__Obj2D__DoubleSuicideOn(w);
-        if (((Obj2DData*)(w))->field_18c) {
-            ((Obj2DData*)(w))->field_190 = 0;
+        if (((DkSprite*)(w))->parent) {
+            ((DkSprite*)(w))->parent_seq = 0;
             dk__Obj2D__DoubleSuicideOn(w);
-            if (((Obj2DData*)(w))->field_190) dk_sprite_set_parent(w, 0);
+            if (((DkSprite*)(w))->parent_seq) dk_sprite_set_parent(w, 0);
         }
         if (!func_00139d78(cm_top_light_cur)) return;
-        s32 v = ((Obj2DData*)(cm_top_light_cur))->field_18c;
-        if (v == ((Obj2DData*)(func_002891d0(camp_menu_list_sel)))->field_18c) return;
-        Tz__LightCur__setParent(cm_top_light_cur, ((Obj2DData*)(func_002891d0(camp_menu_list_sel)))->field_18c);  // record_set_value_refresh
+        s32 v = ((DkSprite*)(cm_top_light_cur))->parent;
+        if (v == ((DkSprite*)(func_002891d0(camp_menu_list_sel)))->parent) return;
+        Tz__LightCur__setParent(cm_top_light_cur, ((DkSprite*)(func_002891d0(camp_menu_list_sel)))->parent);  // record_set_value_refresh
     } else {
         u8* w = base + 816;
         if (func_00139d78(w)) func_00139510(w);
@@ -481,9 +481,9 @@ void Tz__SimpleStat__Init(void) asm("Tz__SimpleStat__Init");
 void Tz__SimpleStat__Init(void) {
     VObj* h = dk_obj2d_heap->a;
     u8* o = ((AllocFn*)h->vt)[0](h, 408, 0);
-    ((Obj2DData*)(o))->field_c = 0;
+    ((DkSprite*)(o))->flags = 0;
     *(void**)o = dk_sprite_vtable;
-    func_00239700(((Obj2DData*)(o))->seq);
+    func_00239700(((DkSprite*)(o))->seq);
     D_0035f244 = o;
     u8* m = func_001063f0(20468, func_00103570());
     *(u32*)m = 4;

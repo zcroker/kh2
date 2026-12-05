@@ -358,7 +358,7 @@ void kn_friend_roll_magic_flag(u8* p)
     ((kn::FriendLayout*)p)->flags_b7c &= ~0x20;
     if (((YsPartyObj*)p)->sheet) {
         f32 a = kn__FriendPersonality__getMagicRatio(((kn::FriendLayout*)p)->personality);
-        YsPartySheet* q = (YsPartySheet*)((YsPartyObj*)p)->sheet;
+        YsSheet* q = (YsSheet*)((YsPartyObj*)p)->sheet;
         a *= (f32)q->mp / (f32)q->max_mp * 0.75f + 0.25f;
         if (kn__Friend__getFRand() <= a) ((kn::FriendLayout*)p)->flags_b7c |= 0x20;
     }

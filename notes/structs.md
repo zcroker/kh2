@@ -15,7 +15,7 @@ Already shared (no work needed): `src/yasui/libys/party_obj.h` (`YsPartyObj`) is
 
 ### 1a. Views grouped by game class
 
-Only classes that have two or more views are listed here. Size is `sizeof` as the compiler lays the struct out (clang, MIPS 32-bit little endian).
+Rows for YI::SEQUENCE, dk::Sprite, dk::SpriteMessage and YS::SHEET describe the views before the merge of 5 Dec 2026 (section 3e); those structs no longer exist. Only classes that have two or more views are listed here. Size is `sizeof` as the compiler lays the struct out (clang, MIPS 32-bit little endian).
 
 | Game class | Header | Struct | Size | Used by |
 |---|---|---|---|---|
@@ -467,6 +467,8 @@ Shared offsets: 5 (names differ at 1, type or sign differs at 1). Offsets named 
 
 ### YS::SHEET
 
+**Merged (5 Dec 2026)** into `src/yasui/libys/sheet_obj.h` (`YsSheet`); see section 3e. The table below is the pre-merge comparison.
+
 Status sheet at YS::OBJ+0x48c. Pool element size is 0x268 (unit_0019fb70_structs.hpp).
 
 Views: `DkGaugeSheet` (unit_00153ea0.h, 0x254); `YsSheet@00185d10` (unit_00185d10_obj.h, 0x490); `YsSheet@0019fb70` (unit_0019fb70_structs.hpp, 0x268); `YsU1bSheet` (unit_001b2780_obj.h, 0x268); `Ys1cfSheet` (unit_001cf0b0_obj.h, 0x1b4); `YsFriendSheet` (friend_obj.h, 0x1e0); `YsFriendSheetObj` (friend_obj.h, 0x260); `YsPlayerSheet` (player_obj.h, 0x260); `YsSumSheet` (summon_obj.h, 0x8); `FrSheet` (unit_0010f338_structs.hpp, 0x188)
@@ -655,6 +657,8 @@ Shared offsets: 2 (names differ at 0, type or sign differs at 2). Offsets named 
 
 ### YI::SEQUENCE
 
+**Merged (5 Dec 2026)** into `src/ishi/sequence_obj.h` (`YiSequence`); see section 3e. The table below is the pre-merge comparison.
+
 Array stride 0x158. Seq878 (0x17c) is a MultiSeq slot that holds a sequence.
 
 Views: `YiSeq` (unit_001abb28_structs.hpp, 0x158); `DkSequenceLayout` (unit_0014ecb8_structs.hpp, 0x158); `DkSeqElem` (unit_0031b9e0_structs.hpp, 0x158); `SeqObj` (unit_00239988_seq.hpp, 0x150); `Seq878` (unit_0028c878_structs.hpp, 0x17c)
@@ -669,6 +673,8 @@ Shared offsets: 4 (names differ at 2, type or sign differs at 2). Offsets named 
 | 0x14c | `s32 y`: YiSeq<br>`s32 pos_y`: DkSequenceLayout<br>`s32 field_14c`: SeqObj | names differ | `y` |
 
 ### dk::Sprite (0x198 bytes)
+
+**Merged (5 Dec 2026)** into `src/harata/libdk/sprite_obj.h` (`DkSprite`); see section 3e. The table below is the pre-merge comparison.
 
 vtable D_00347e60, a word at +0xc, a sequence at +0x18.
 
@@ -688,6 +694,8 @@ Shared offsets: 8 (names differ at 2, type or sign differs at 4). Offsets named 
 | 0x194 | `u8 field_194`: DkSpriteLayout, DkSprite, GpSprite, SelectItemSprite | same | `field_194` |
 
 ### dk::SpriteMessage / text sprite (0x1b4 bytes)
+
+**Merged (5 Dec 2026)** into `src/harata/libdk/sprite_obj.h` (`DkSpriteMessage`); see section 3e. The table below is the pre-merge comparison.
 
 vtable D_00347e40.
 
@@ -1156,3 +1164,24 @@ Value = how many separate views go away times how many units then share one name
 5. **YS::MOTION**: 7 views, 9 users; also fixes the embedded-member vs object confusion.
 
 dk::OctDrawFile is the best first merge to prove the method: two views, two units, one real size question.
+
+### 3e. Merge status (5 Dec 2026)
+
+Each merged class has one definition in its canonical header; the old view structs were deleted and their users renamed
+(type names and field names, by offset). Every step was checked with `make -j8` (MATCHED!) and `cmp kh2.elf SLPM_666.75`.
+
+| Game class | Canonical header | Struct | Views folded in (deleted) | Kept, and why |
+|---|---|---|---|---|
+| YI::SEQUENCE | `src/ishi/sequence_obj.h` | `YiSequence` (0x158), with `SeqKey`, `SeqRange`, `SeqFlagBits` | `SeqObj` (its header `unit_00239988_seq.hpp` was removed), `YiSeq`, `DkSequenceLayout`, `DkSeqElem`, `U250Seq` | `Seq878` (unit_0028c878): a MultiSeq slot that holds a sequence, not a sequence. |
+| dk::Sprite | `src/harata/libdk/sprite_obj.h` (included by `sprite.hpp`) | `DkSprite` (0x198) | `dk::SpriteLayout`, `DkSpriteLayout`, `DkSprite` (unit_00153ea0), `GpSprite`, `SelectItemSprite`, `Spr878`, `DkSprite198`, `DkObj408`, `Elem408_321`, `WmLandingSeq`, `Obj2DData` (unit_0028f1e0), `TreasureSpriteBase`, `WmTiSeqObj`, `CmdDrawSprite` | `GpBase` (unit_0027f2b0): the 0x18-byte dk::Obj2D base, also cast onto Tz::Layout there (belongs with `Obj2DData` of unit_001391c8, the dk::Obj2D class). `DkSprite44b8` (unit_002c44b8.h): view for a C file; `sprite_obj.h` is C++ only. Local structs inside .cpp files (for example `W2417_B` in unit_00321728.cpp, with a constructor the match needs) were left alone. |
+| dk::SpriteMessage | `src/harata/libdk/sprite_obj.h` | `DkSpriteMessage` (0x1b4) | `dk::SpriteMessageLayout`, `GpTextSprite`, `SpriteMsgData`, `GLandingItem`, `Elem436_321`, `TzSelItem` | `DkSpriteMsg44b8` (C view, as above). |
+| dk::Sprite3D | `src/harata/libdk/sprite_obj.h` | `DkSprite3D` | `dk::Sprite3DLayout` | none |
+| YS::SHEET | `src/yasui/libys/sheet_obj.h` | `YsSheet` (0x268), with `YsPartyParam`, `YsPartyAbility`, `YsSheetSub12c` (moved from party_obj.h / unit_00185d10_obj.h) | `YsSheet` (unit_0019fb70), `YsPartySheet`, `YsPlayerSheet`, `YsFriendSheet`, `YsFriendSheetObj`, `YsSumSheet`, `DkGaugeSheet`, `YsU1bSheet`, `Ys1cfSheet`, `FrSheet`, and the hp/mp/0x12c part of `YsSheet` (unit_00185d10_obj.h) | `YsSheetMpdrive` (unit_00185d10_obj.h): `YS::SHEET::mpdrive` reads a word at this+0x48c, past the end of a 0x268-byte sheet (0x48c is `YS::OBJ.sheet`, so the function's `this` may really be the object; check when YS::OBJ is merged). `YsSheetOwner` (unit_0019fb70) stays: it is a YS::BTLOBJ view, part of the YS::OBJ merge. |
+
+Type conflicts and how they were settled (all checked by the match):
+- dk::Sprite 0x0 `vt` is `u32*`; 0x18c `parent` and 0x190 `parent_seq` are `u32` (views had `void*`, `s32`, `u8*`); 0xc `flags` is `u32` (one view had `s32`). No unit changed.
+- dk::SpriteMessage 0x19c, 0x1a0, 0x1ac, 0x1b0 are `s32` (dk::SpriteMessageLayout had `u32`; 30 users still match).
+- Views that typed the sequence as a byte array now take `(u8*)&s->seq` where the code passes it to a `u8*`/`u32*` parameter (26 places); the code is the same.
+- YiSequence 0x10 is `draw_flags` (old `DkSequenceLayout::flags`); 0xb8 is the `flags` union (`flags.w` for the old `flags_b8` / `U250Seq::flags`).
+- YsSheet 0x244 and 0x25c are unions: `partram` (`YsPartyParam*`) / `partram_bytes` (`u8*`, unit_0019fb70 and unit_00265580 index it by byte; using the typed pointer there changed the code), `owner` (`u8*`) / `owner_obj` (`YsSheetOwner*`, unit_0019fb70). hp/max_hp/mp/max_mp are `s32` (three views had `u32`; no unit changed).
+- dk::Sprite 0x4 to 0x14 now carry the dk::Obj2D names (`next`, `next_queue`, `group`, `task`) from `Obj2DData` in unit_001391c8_structs.hpp.

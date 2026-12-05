@@ -922,9 +922,9 @@ void sel_start(Sel* s) {
             u8* r = lookup_by_index_align(s, i);  // lookup_by_index_align
             if (!r) continue;
             s16 v = ((SelectSeqEntry*)r)->field_2;
-            if (((SelectItemSprite*)s->arr[i])->field_184 == v) continue;
+            if (((DkSprite*)s->arr[i])->anim == v) continue;
             func_00138c10(s->arr[i], v);
-            ((SelectItemSprite*)s->arr[i])->field_188 = -1;
+            ((DkSprite*)s->arr[i])->sq_num = -1;
         }
     }
     s->done = 1;
@@ -950,7 +950,7 @@ void SelectLeave81(u8* o) {
         u8* v = lookup_by_index_align(o, i);  // lookup_by_index_align
         if (!v) continue;
         func_00138c10(((SelectData*)o)->items[i], ((SelectSeqEntry*)v)->field_4);
-        ((SelectItemSprite*)((SelectData*)o)->items[i])->field_188 = -1;
+        ((DkSprite*)((SelectData*)o)->items[i])->sq_num = -1;
     }
     ((SelectData*)o)->fadeCount = 0;
 }
@@ -1038,7 +1038,7 @@ s32 select_is_all_items_loop(u8* p) {
         if (func_001396c0(o)) continue;
         u8* q = ((SelectData*)p)->items[i] + 24;
         if ((u8)func_00239d30i(q, *(u32*)(q + 276))) continue;
-        if (!((SelectItemSprite*)((SelectData*)p)->items[i])->field_194) return 0;
+        if (!((DkSprite*)((SelectData*)p)->items[i])->field_194) return 0;
     }
     return 1;
 }
@@ -1057,7 +1057,7 @@ int IsSeqDone_impl(S28a* p, int i) asm("_ZN2Tz6Select9IsSeqDoneEz");
 int IsSeqDone_impl(S28a* p, int i) {
     func_00139d78(p->items[i]);
     s16* r = lookup_by_index_align(p, i);  // lookup_by_index_align
-    return ((SelectItemSprite*)p->items[i])->field_184 == ((SelectSeqEntry*)r)->field_4;
+    return ((DkSprite*)p->items[i])->anim == ((SelectSeqEntry*)r)->field_4;
 }
 }  // namespace n0028ae28
 
@@ -1073,7 +1073,7 @@ s32 select_is_item_seq_done(u8* p, u32 i) {
     u8* o = ((SelectData*)p)->items[i];
     if (o) func_00139d78(o);
     s16* r = lookup_by_index_align(p, i);  // lookup_by_index_align
-    return ((SelectItemSprite*)((SelectData*)p)->items[i])->field_184 == ((SelectSeqEntry*)r)->field_6;
+    return ((DkSprite*)((SelectData*)p)->items[i])->anim == ((SelectSeqEntry*)r)->field_6;
 }
 }  // namespace n0028ae98
 

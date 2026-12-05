@@ -959,9 +959,9 @@ void Tz__HEFT__Init(void) {
         Alloc* al = dk_obj2d_heap->al;
         o = (u8*)(*al->vt)(al, 436, 0);
         *(void**)o = e60;
-        ((TzSelItem*)o)->sprite.field_c = 0;
-        func_00239700(&((DkSpriteLayout*)o)->seq);
-        ((TzSelItem*)o)->field_198 = 0;
+        ((DkSpriteMessage*)o)->sprite.flags = 0;
+        func_00239700(&((DkSprite*)o)->seq);
+        ((DkSpriteMessage*)o)->text = 0;
         *(void**)o = e40;
         D_0035ecfc = o;
     }
@@ -971,9 +971,9 @@ void Tz__HEFT__Init(void) {
         *(void**)o = &dk_obj2d_vtable;
         func_0031a838(o + 12);
         *(void**)o = e60;
-        func_00239700(&((DkSpriteLayout*)o)->seq);
+        func_00239700(&((DkSprite*)o)->seq);
         *(void**)o = e40;
-        ((TzSelItem*)o)->field_198 = 0;
+        ((DkSpriteMessage*)o)->text = 0;
         D_0035ed00 = o;
     }
     v = func_001063f0(0x20, func_00103570());
@@ -990,10 +990,10 @@ void Tz__HEFT__Init(void) {
         register s32 m1 asm("$22") = -1;
         *p = 2;
         do {
-            ((DkSpriteLayout*)q)->field_c = 0;
+            ((DkSprite*)q)->flags = 0;
             *(void**)q = vt;
             i--;
-            func_00239700(&((DkSpriteLayout*)q)->seq);
+            func_00239700(&((DkSprite*)q)->seq);
             q += 0x198;
         } while (i != m1);
         D_0035ed04 = base;
@@ -1213,15 +1213,15 @@ void Tz__HEFT__Setup(void)
       }
       Tz__Select__SetItem(heft_top_sel, k, 0, 0, D_0035ecf0, D_003719a0[i].f12, &D_003719a0[i], D_003719a0[i].name);
       o = func_002891b8(heft_top_sel, k++);
-      p = (VObj *) func_0023aa98((u8*)&((DkSpriteLayout*)o)->seq);
-      ((TzSelItem*)o)->align_type = Tz__MenuUtil__GetAlignType((s32) p);
-      ((TzSelItem*)o)->field_1ac = func_0028ddd8((s32) p);
+      p = (VObj *) func_0023aa98((u8*)&((DkSprite*)o)->seq);
+      ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType((s32) p);
+      ((DkSpriteMessage*)o)->field_1ac = func_0028ddd8((s32) p);
       func_001395f8(o);
     }
   }
 
   n = func_002892f8(heft_top_sel);
-  w = func_0023aa78((u8*)&((DkSpriteLayout*)func_002891b8(heft_top_sel, 0))->seq);
+  w = func_0023aa78((u8*)&((DkSprite*)func_002891b8(heft_top_sel, 0))->seq);
   half = (w * n) / 2;
   for (i = 0; i < n; i++)
   {
@@ -1246,10 +1246,10 @@ void Tz__HEFT__Setup(void)
     func_0028d980(D_0035ecfc, 30011, 0, 0, D_0035ecf0, 31, 33, 3971, 0);
     func_00139620(D_0035ecfc);
     func_001395f8(D_0035ecfc);
-    ((DkSpriteLayout *) D_0035ecfc)->field_195 = 1;
+    ((DkSprite *) D_0035ecfc)->field_195 = 1;
     {
-      DkSequenceLayout *q = &((DkSpriteLayout *) D_0035ecfc)->seq;
-      q->flags_b8 |= 8;
+      YiSequence *q = &((DkSprite *) D_0035ecfc)->seq;
+      q->flags.w |= 8;
     }
   }
   heft_create_score_cursor();
@@ -1316,10 +1316,10 @@ void Tz__HEFT__SetupSel(void) {
         if (D_003719e8[i].sel) sel = i;
         Tz__Select__SetItem(heft_sel, i, 0, 0, D_0035ecf0, D_003719e8[i].icon, &D_003719e8[i], D_003719e8[i].name);
         w = func_002891b8(heft_sel, i);
-        Tz__Select__SetExOffset(heft_sel, i, func_0023aa78((u32)&((DkSpriteLayout*)w)->seq), 0);
-        h = func_0023aa98((u32)&((DkSpriteLayout*)w)->seq);
-        ((TzSelItem*)w)->align_type = Tz__MenuUtil__GetAlignType(h);
-        ((TzSelItem*)w)->field_1ac = func_0028ddd8(h);
+        Tz__Select__SetExOffset(heft_sel, i, func_0023aa78((u32)&((DkSprite*)w)->seq), 0);
+        h = func_0023aa98((u32)&((DkSprite*)w)->seq);
+        ((DkSpriteMessage*)w)->align_type = Tz__MenuUtil__GetAlignType(h);
+        ((DkSpriteMessage*)w)->field_1ac = func_0028ddd8(h);
         func_001395f8(w);
     }
     Tz__Select__SetCurrent(heft_sel, sel, 1, 0, 2);
@@ -1961,7 +1961,7 @@ void Tz__HEFT__UpdateNewMark(void) {
     if (off) return;
     if (func_00139d78(D_0035ed04 + i * 408)) {
         u8* e = D_0035ed04 + i * 408;
-        if (((DkSpriteLayout*)e)->anim != 37) func_00138c10(e, 37);
+        if (((DkSprite*)e)->anim != 37) func_00138c10(e, 37);
     }
     Tz__SubMenu__SetNew(3, b);
 }
@@ -2048,10 +2048,10 @@ void Tz__HECO__Init(void) {
         s32 i = 3;
         *p = 4;
         do {
-            ((DkSpriteLayout*)q)->field_c = 0;
+            ((DkSprite*)q)->flags = 0;
             *(void**)q = &dk_sprite_vtable;
             i--;
-            func_00239700(&((DkSpriteLayout*)q)->seq);
+            func_00239700(&((DkSprite*)q)->seq);
             q += 0x198;
         } while (i != -1);
         D_0035ed34 = base;
@@ -2271,15 +2271,15 @@ void Tz__HECO__Setup(void) {
             if (tbl[i].f10) sel = i;
             func_00288d80_b(heco_top_sel, k, 0, 0, D_0035ed28, tbl[i].f12, &tbl[i], tbl[i].name);
             o = func_002891b8_b(heco_top_sel, k++);
-            p = (u8*)func_0023aa98((u8*)&((DkSpriteLayout*)o)->seq);
-            ((TzSelItem*)o)->align_type = Tz__MenuUtil__GetAlignType((s32)p);
-            ((TzSelItem*)o)->field_1ac = func_0028ddd8((s32)p);
+            p = (u8*)func_0023aa98((u8*)&((DkSprite*)o)->seq);
+            ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType((s32)p);
+            ((DkSpriteMessage*)o)->field_1ac = func_0028ddd8((s32)p);
             func_001395f8(o);
         }
     }
     func_002892f8(heco_top_sel);
     n = func_002892f8(heco_top_sel);
-    w = func_0023aa78((u8*)&((DkSpriteLayout*)func_002891b8_b(heco_top_sel, 0))->seq);
+    w = func_0023aa78((u8*)&((DkSprite*)func_002891b8_b(heco_top_sel, 0))->seq);
     half = (w * n) / 2;
     for (i = 0; i < n; i++) {
         func_00138c68(func_002891b8_b(heco_top_sel, i), 0, i * w - half);
@@ -2305,10 +2305,10 @@ void Tz__HECO__Setup(void) {
         func_0028d980_b(t, 30011, 0, 0, D_0035ed28, 77, 78, 3971, 0);
         func_00139620(t);
         func_001395f8(t);
-        ((DkSpriteLayout*)t)->field_195 = 1;
+        ((DkSprite*)t)->field_195 = 1;
         {
-            DkSequenceLayout* q = &((DkSpriteLayout*)t)->seq;
-            q->flags_b8 |= 8;
+            YiSequence* q = &((DkSprite*)t)->seq;
+            q->flags.w |= 8;
         }
     }
     Tz__HECO__CleateSelInfo();
@@ -2413,10 +2413,10 @@ void Tz__HECO__SetupSel(void) {
         Tz__Select__SetItem(heco_sel, i, 0, 0, D_0035ed28, e->f18, e, (u8*)(off + (u32)D_00371c50[0].f8));
         off += 36;
         u8* m = func_002891b8(heco_sel, i);
-        Tz__Select__SetExOffset(heco_sel, i, func_0023aa78((u8*)&((DkSpriteLayout*)m)->seq), 0);
-        u32 h = func_0023aa98((u8*)&((DkSpriteLayout*)m)->seq);
-        ((TzSelItem*)m)->align_type = Tz__MenuUtil__GetAlignType(h);
-        ((TzSelItem*)m)->field_1ac = func_0028ddd8(h);
+        Tz__Select__SetExOffset(heco_sel, i, func_0023aa78((u8*)&((DkSprite*)m)->seq), 0);
+        u32 h = func_0023aa98((u8*)&((DkSprite*)m)->seq);
+        ((DkSpriteMessage*)m)->align_type = Tz__MenuUtil__GetAlignType(h);
+        ((DkSpriteMessage*)m)->field_1ac = func_0028ddd8(h);
         func_001395f8(m);
     }
     Tz__Select__SetCurrent(heco_sel, sel, 1, 0, 2);

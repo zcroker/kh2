@@ -337,10 +337,10 @@ void dk__COUNTER__ctor(DkCounter* t) {
     b30->field_c = 0;
     func_002361a0(t->head.field_50);
     func_00239700(&t->seq_1f0);
-    DkSprite198* e = t->sprites;
+    DkSprite* e = t->sprites;
     int i = 12;
     do {
-        e->field_c = 0;
+        e->flags = 0;
         e->vt = (u32)&dk_sprite_vtable;
         func_00239700(&e->seq);
         e++;
@@ -368,9 +368,9 @@ void dk__MISSION_GAUGE__ctor(DkMissionGauge* t) {
     b30->field_c = 0;
     func_002361a0(t->head.field_50);
     func_00239700(&t->seq_1f0);
-    DkSprite198* s = t->sprites;
+    DkSprite* s = t->sprites;
     for (int i = 4; i != -1; i--) {
-        s->field_c = 0;
+        s->flags = 0;
         s->vt = (u32)dk_sprite_vtable;
         func_00239700(&s->seq);
         s++;
@@ -397,16 +397,16 @@ void dk__TIMER__ctor(DkTimer* p) {
     b0->field_c = 0;
     b30->field_c = 0;
     func_002361a0(p->head.field_50);
-    DkSprite198* e = p->sprites_a;
+    DkSprite* e = p->sprites_a;
     for (s32 i = 9; i != -1; i--) {
-        e->field_c = 0;
+        e->flags = 0;
         e->vt = (u32)dk_sprite_vtable;
         func_00239700(&e->seq);
         e++;
     }
     e = p->sprites_b;
     for (s32 i = 3; i != -1; i--) {
-        e->field_c = 0;
+        e->flags = 0;
         e->vt = (u32)dk_sprite_vtable;
         func_00239700(&e->seq);
         e++;
@@ -428,7 +428,7 @@ void scis_init_packet(u8*) asm("scis_init_packet");
 void dk__ScisSpriteMessage__ctor(DkSprite0034a440* p) asm("dk__ScisSpriteMessage__ctor");
 void dk__ScisSpriteMessage__ctor(DkSprite0034a440* p) {
     p->sprite.vt = (u32)dk_obj2d_vtable;
-    func_0031a838((u8*)&p->sprite.field_c);
+    func_0031a838((u8*)&p->sprite.flags);
     p->sprite.vt = (u32)dk_sprite_vtable;
     func_00239700((u8*)&p->sprite.seq);
     p->sprite.vt = (u32)dk_scis_sprite_message_vtable;
@@ -448,14 +448,14 @@ extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 
 void dk__NEXT_EXP__ctor(DkNumberPanel* t) asm("dk__NEXT_EXP__ctor");
 void dk__NEXT_EXP__ctor(DkNumberPanel* t) {
-    DkSprite198* s = &t->sprite_30;
+    DkSprite* s = &t->sprite_30;
     t->vt = (u32)&dk_next_exp_vtable;
     s->vt = (u32)&dk_sprite_vtable;
     t->field_c = 0;
-    s->field_c = 0;
+    s->flags = 0;
     func_00239700((u8*)&t->sprite_30.seq);
     s32 i = 6;
-    DkSeqElem* p = t->seqs;
+    YiSequence* p = t->seqs;
     do { func_00239700((u8*)p); p++; } while (--i != -1);
 }
 }  // namespace n0031bed8
@@ -473,13 +473,13 @@ void func_00239700(u8*) asm("func_00239700");
 /*TARGET 0031bf50*/
 void dk__GET_MUNNY__ctor(DkNumberPanel* t) asm("dk__GET_MUNNY__ctor");
 void dk__GET_MUNNY__ctor(DkNumberPanel* t) {
-    DkSprite198* s = &t->sprite_30;
+    DkSprite* s = &t->sprite_30;
     t->vt = (u32)&dk_get_munny_vtable;
     s->vt = (u32)&dk_sprite_vtable;
     t->field_c = 0;
-    s->field_c = 0;
+    s->flags = 0;
     func_00239700((u8*)&t->sprite_30.seq);
-    DkSeqElem* q = t->seqs;
+    YiSequence* q = t->seqs;
     for (int i = 6; i != -1; i--, q++) func_00239700((u8*)q);
 }
 }  // namespace n0031bf50
@@ -599,8 +599,8 @@ void dk__COUNTER__dtor_delete(DkCounter* o) asm("dk__COUNTER__dtor_delete");
 void dk__COUNTER__dtor_delete(DkCounter* o) {
     o->head.base0.vt = (u32)&dk_counter_vtable;
     if (o->sprites) {
-        DkSprite198* p = o->sprites + 13;
-        DkSprite198* end = o->sprites;
+        DkSprite* p = o->sprites + 13;
+        DkSprite* end = o->sprites;
     loop:
         if (end == p) goto done;
         p--;
@@ -635,7 +635,7 @@ void dk__COUNTER__dtor(DkCounter* p) asm("dk__COUNTER__dtor");
 void dk__COUNTER__dtor(DkCounter* p) {
     p->head.base0.vt = (u32)dk_counter_vtable;
     if (p->sprites != 0) {
-        DkSprite198* e = p->sprites + 13;
+        DkSprite* e = p->sprites + 13;
         for (;;) {
             if (p->sprites == e) break;
             e--;
@@ -664,7 +664,7 @@ void dk__INFORMATION_WINDOW__dtor(DkInfoWindow* p)
     p->vt = (u32)dk_information_window_vtable;
     p->sprite_230.vt = (u32)dk_sprite_vtable;
     func_00239870(&p->sprite_230.seq);
-    DkSprite198* b = &p->obj_30;
+    DkSprite* b = &p->obj_30;
     p->sprite_230.vt = (u32)dk_obj2d_vtable;
     b->vt = (u32)dk_sprite_vtable;
     func_00239870(&b->seq);
@@ -691,7 +691,7 @@ void dk__INFORMATION_WINDOW__dtor_delete(DkInfoWindow* p) {
     p->vt = (u32)dk_information_window_vtable;
     p->sprite_230.vt = (u32)dk_sprite_vtable;
     func_00239870(&p->sprite_230.seq);
-    DkSprite198* q = &p->obj_30;
+    DkSprite* q = &p->obj_30;
     q->vt = (u32)dk_sprite_vtable;
     p->sprite_230.vt = (u32)dk_obj2d_vtable;
     func_00239870(&q->seq);
@@ -719,19 +719,19 @@ void dk__TIMER__dtor_delete(DkTimer* p) {
     p->head.base0.vt = (u32)dk_timer_vtable;
     func_00239870(&p->seq_1840);
     if (p->sprites_b) {
-        DkSprite198* e = (p->sprites_b + 4);
+        DkSprite* e = (p->sprites_b + 4);
         for (;;) {
             if (p->sprites_b == e) break;
             --e;
-            ((void (**)(DkSprite198*))e->vt)[3](e);
+            ((void (**)(DkSprite*))e->vt)[3](e);
         }
     }
     if (p->sprites_a) {
-        DkSprite198* e = (p->sprites_a + 10);
+        DkSprite* e = (p->sprites_a + 10);
         for (;;) {
             if (p->sprites_a == e) break;
             --e;
-            ((void (**)(DkSprite198*))e->vt)[3](e);
+            ((void (**)(DkSprite*))e->vt)[3](e);
         }
     }
     p->head.base30.vt = (u32)dk_sprite_image_vtable;
@@ -822,8 +822,8 @@ void dk__MISSION_GAUGE__dtor_delete(DkMissionGauge* p)
 {
     p->head.base0.vt = (u32)dk_mission_gauge_vtable;
     if (p->sprites != 0) {
-        DkSprite198* q = p->sprites + 5;
-        DkSprite198* a = p->sprites;
+        DkSprite* q = p->sprites + 5;
+        DkSprite* a = p->sprites;
     loop840:
         if (a == q) goto done840;
         q--;
@@ -853,8 +853,8 @@ void dk__MISSION_GAUGE__dtor(DkMissionGauge* t) asm("dk__MISSION_GAUGE__dtor");
 void dk__MISSION_GAUGE__dtor(DkMissionGauge* t) {
     t->head.base0.vt = (u32)dk_mission_gauge_vtable;
     if (t->sprites != 0) {
-        DkSprite198* p = t->sprites + 5;
-        DkSprite198* q = t->sprites;
+        DkSprite* p = t->sprites + 5;
+        DkSprite* q = t->sprites;
     top:
         if (q == p) goto out;
         p--;
@@ -884,11 +884,11 @@ void dk__GET_MUNNY__dtor(DkNumberPanel* p) asm("dk__GET_MUNNY__dtor");
 void dk__GET_MUNNY__dtor(DkNumberPanel* p) {
     p->vt = (u32)dk_get_munny_vtable;
     if (p->seqs != 0) {
-        DkSeqElem* e = p->seqs + 7;
+        YiSequence* e = p->seqs + 7;
         for (;;) {
             if (p->seqs == e) break;
             e--;
-            (*(void (**)(DkSeqElem*))e->vt)(e);
+            (*(void (**)(YiSequence*))e->vt)(e);
         }
     }
     p->sprite_30.vt = (u32)dk_sprite_vtable;
@@ -912,12 +912,12 @@ void dk__GET_MUNNY__dtor_delete(DkNumberPanel* p) asm("dk__GET_MUNNY__dtor_delet
 void dk__GET_MUNNY__dtor_delete(DkNumberPanel* p) {
     p->vt = (u32)dk_get_munny_vtable;
     if (p->seqs != 0) {
-        DkSeqElem* q = p->seqs + 7;
-        DkSeqElem* a = p->seqs;
+        YiSequence* q = p->seqs + 7;
+        YiSequence* a = p->seqs;
     loop:
         if (a == q) goto done;
         q--;
-        (*(void (**)(DkSeqElem*))q->vt)(q);
+        (*(void (**)(YiSequence*))q->vt)(q);
         goto loop;
     }
 done:
@@ -946,11 +946,11 @@ void dk__NEXT_EXP__dtor(DkNumberPanel* p) asm("dk__NEXT_EXP__dtor");
 void dk__NEXT_EXP__dtor(DkNumberPanel* p) {
     p->vt = (u32)dk_next_exp_vtable;
     if (p->seqs != 0) {
-        DkSeqElem* e = p->seqs + 7;
+        YiSequence* e = p->seqs + 7;
         for (;;) {
             if (p->seqs == e) break;
             e--;
-            (*(void (**)(DkSeqElem*))e->vt)(e);
+            (*(void (**)(YiSequence*))e->vt)(e);
         }
     }
     p->sprite_30.vt = (u32)dk_sprite_vtable;
@@ -974,12 +974,12 @@ void dk__NEXT_EXP__dtor_delete(DkNumberPanel* p) asm("dk__NEXT_EXP__dtor_delete"
 void dk__NEXT_EXP__dtor_delete(DkNumberPanel* p) {
     p->vt = (u32)dk_next_exp_vtable;
     if (p->seqs != 0) {
-        DkSeqElem* q = p->seqs + 7;
-        DkSeqElem* a = p->seqs;
+        YiSequence* q = p->seqs + 7;
+        YiSequence* a = p->seqs;
     loop:
         if (a == q) goto done;
         q--;
-        (*(void (**)(DkSeqElem*))q->vt)(q);
+        (*(void (**)(YiSequence*))q->vt)(q);
         goto loop;
     }
 done:

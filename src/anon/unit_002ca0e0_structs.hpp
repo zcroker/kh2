@@ -2,6 +2,7 @@
 // Layouts seen through raw offsets in unit_002ca0e0.cpp (dk::WM_GLANDING, world map gummi landing menu).
 #include "../common/types.h"
 #include <stddef.h>
+#include "../harata/libdk/sprite_obj.h"
 
 #define U2CA0E0_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
@@ -53,23 +54,6 @@ U2CA0E0_CHECK(WMGlanding, field_280, 0x280);
 U2CA0E0_CHECK(WMGlanding, field_284, 0x284);
 U2CA0E0_CHECK(WMGlanding, field_288, 0x288);
 typedef char check_WMGlanding_size[(sizeof(WMGlanding) == 0x28c) ? 1 : -1];
-
-// Menu item returned by menuitem_alloc_from_pool in createSelectDeparture (only the fields used here).
-struct GLandingItem {
-    u8 pad_0x0[0x18];
-    u8 field_18[0x188 - 0x18];  // 0x018 (passed to func_0023aa98 / obj_ctor_copy)
-    s32 field_188;              // 0x188
-    u8 pad_0x18c[0x19c - 0x18c];
-    s32 field_19c;              // 0x19c
-    s32 field_1a0;              // 0x1a0
-    u8 pad_0x1a4[0x1b0 - 0x1a4];
-    s32 field_1b0;              // 0x1b0
-};
-U2CA0E0_CHECK(GLandingItem, field_18, 0x18);
-U2CA0E0_CHECK(GLandingItem, field_188, 0x188);
-U2CA0E0_CHECK(GLandingItem, field_19c, 0x19c);
-U2CA0E0_CHECK(GLandingItem, field_1a0, 0x1a0);
-U2CA0E0_CHECK(GLandingItem, field_1b0, 0x1b0);
 
 // Allocator reached through dk_obj2d_heap+0x14: vtbl[0] allocates, vtbl[1] frees.
 struct U2ca0e0Heap {

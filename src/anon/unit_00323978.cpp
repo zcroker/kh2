@@ -31,7 +31,7 @@ static inline void w270_init(u8* e) {
     *(void**)e = dk_sprite_vtable;
     func_00239700(e + 24);
     *(void**)e = dk_sprite_message_vtable;
-    ((dk::SpriteMessageLayout*)e)->field_198 = 0;
+    ((DkSpriteMessage*)e)->text = 0;
 }
 /*TARGET 00323978*/
 // 0x002d6600: definition moved into src/anon/unit_002d62d0.cpp
@@ -288,7 +288,7 @@ static inline void ctor_323(u8* e) {
     *(u32*)e = (u32)dk_sprite_vtable;
     func_00239700(e + 24);
     *(u32*)e = (u32)dk_sprite_message_vtable;
-    ((dk::SpriteMessageLayout*)e)->field_198 = 0;
+    ((DkSpriteMessage*)e)->text = 0;
 }
 /*TARGET 00323e98*/
 void func_00323e98(u8* p) asm("func_00323e98");
@@ -323,11 +323,11 @@ static inline void CtorC(u8* q) {
     func_0031a838(q + 12);
     *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
-    ((dk::SpriteMessageLayout*)q)->field_198 = 0;
+    ((DkSpriteMessage*)q)->text = 0;
     *(u32*)q = (u32)dk_sprite_message_vtable;
 }
 static inline void CtorB(u8* q) {
-    ((dk::SpriteLayout*)q)->flags = 0;
+    ((DkSprite*)q)->flags = 0;
     *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
 }
@@ -338,7 +338,7 @@ static inline void CtorC2(u8* q) {
     *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
     *(u32*)q = (u32)dk_sprite_message_vtable;
-    ((dk::SpriteMessageLayout*)q)->field_198 = 0;
+    ((DkSpriteMessage*)q)->text = 0;
 }
 /*TARGET 00323fd8*/
 // Constructs the member objects (vtable chain A -> B -> C) of a 6.5 KB container.
@@ -366,7 +366,7 @@ void func_0031a838(u8*) asm("func_0031a838");
 void func_00239700(u8*) asm("func_00239700");
 // 408-byte element (vtable dk_sprite_vtable, sequence at +24).
 static inline void CtorB(u8* q) {
-    ((dk::SpriteLayout*)q)->flags = 0;
+    ((DkSprite*)q)->flags = 0;
     *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
 }
@@ -380,7 +380,7 @@ static inline void CtorC(u8* q) {
     u8* vt = dk_sprite_message_vtable;
     func_00239700(q + 24);
     *(void**)q = vt;
-    ((dk::SpriteMessageLayout*)q)->field_198 = 0;
+    ((DkSpriteMessage*)q)->text = 0;
 }
 /*TARGET 003241a0*/
 // Constructor of a 38.9 KB container: A[9][8], A, three C, C[9], C[9] (A = 408 bytes, C = 436 bytes).

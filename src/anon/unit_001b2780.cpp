@@ -967,7 +967,7 @@ void func_001b3c00(u32 a0, u32 a1) {
     u32 v0 = YS__SHEET__AllocEnemy(s1);
     U1B_OBJ(s0)->sheet = (u8*)v0;
     if (v0 != 0) {
-        ((YsU1bSheet*)v0)->owner = s0;
+        ((YsSheet*)v0)->owner = s0;
     }
 }
 }  // namespace n001b3c00
@@ -988,7 +988,7 @@ void YS__PIERROT__dup_sheet(u32 a0, u32 a1) {
     u32 v0 = enemy_sheet_find_or_alloc(s1);
     U1B_OBJ(s0)->sheet = (u8*)v0;
     if (v0 != 0) {
-        ((YsU1bSheet*)v0)->owner = s0;
+        ((YsSheet*)v0)->owner = s0;
     }
 }
 }  // namespace n001b3c58
@@ -1161,12 +1161,12 @@ void YS__PIERROT___OVR__dead(u8* p)
 {
     u8* q = U1B_OBJ(p)->act_300;
     if (func_001883d8(q, D_0036da70)) func_001880b0(q, D_0036da70);
-    YsU1bSheet* t = (YsU1bSheet*)U1B_OBJ(p)->sheet;
+    YsSheet* t = (YsSheet*)U1B_OBJ(p)->sheet;
     if (t && t->field_264) {
         Tmp48 tmp;
         ys_obj_get_aim_pos(&tmp, p);
-        YS__PIERROT__AddExp(((YsU1bSheet*)U1B_OBJ(p)->sheet)->field_264, U1B_OBJ(p)->attacker, &tmp);
-        u16 v = ((YsU1bExpData*)((YsU1bSheet*)U1B_OBJ(p)->sheet)->field_264)->field_58;
+        YS__PIERROT__AddExp(((YsSheet*)U1B_OBJ(p)->sheet)->field_264, U1B_OBJ(p)->attacker, &tmp);
+        u16 v = ((YsU1bExpData*)((YsSheet*)U1B_OBJ(p)->sheet)->field_264)->field_58;
         if (v) func_0016be00(p, v);
     }
     YS__BTLOBJ___OVR__dead(p);

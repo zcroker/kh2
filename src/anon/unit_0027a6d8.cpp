@@ -158,7 +158,7 @@ u32 func_0027a990() {
     if (func_00139d78(s0) == 0) {
         return 0;
     }
-    return (u32)((u32)((dk::SpriteLayout*)s0)->field_184 == (u32)s1);
+    return (u32)((u32)((DkSprite*)s0)->anim == (u32)s1);
 }
 }  // namespace n0027a990
 
@@ -230,9 +230,9 @@ void Tz__CmAbility__UpdateIndiAbilityList(void) {
     Tz__ScrollBar__SetPos(camp_menu_scroll_bar, func_0028b038(camp_menu_list_sel));
     s32 k = func_002570a0(16);
     func_00138c10(o, func_00257140(0));
-    ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(((CmItemEntry27*)cmability_get_item_entry(k))->field_8);
+    ((DkSpriteMessage*)o)->text = func_00192048(((CmItemEntry27*)cmability_get_item_entry(k))->field_8);
     o = w + 2068;
-    ((dk::SpriteMessageLayout*)o)->field_198 = YS__MESSAGE__Sprintf(w + 0xb170, &D_00373de0, ((Tz::CmAbilityData*)cm_ability_work)->entry[k].field_5);
+    ((DkSpriteMessage*)o)->text = YS__MESSAGE__Sprintf(w + 0xb170, &D_00373de0, ((Tz::CmAbilityData*)cm_ability_work)->entry[k].field_5);
     cmability_split_type_index(func_002570a0(15), &a, &b);
     s32 f = Tz__CmAbility__Cur2AbiltyType();
     s32 m = func_002570a0(16);
@@ -250,7 +250,7 @@ two:
 go:
     for (k = 0; k < n; k++) {
         func_00138c10(&(((TzCmStatMenu*)w)->list_b + 1)[k], func_00257140(0));
-        (((TzCmStatMenu*)w)->list_b + 1)[k].field_198 = func_00192048(D_00373e60[k != 0]);
+        (((TzCmStatMenu*)w)->list_b + 1)[k].text = func_00192048(D_00373e60[k != 0]);
     }
 }
 }  // namespace n0027aaa0
@@ -497,8 +497,8 @@ void Tz__CmAbility__CreateGauge(void) {
         s32 id = D_0035f3d4;
         func_0028d980(w, id, D_0035ef68, D_0035ef64, camp_menu_lay, 272, 273, -1, 0);
         H1881* h = cm_ability_work;
-        s32 a2 = h->h4; s32 a3 = h->h2; ((dk::SpriteMessageLayout*)w)->field_198 = YS__MESSAGE__Sprintf(h->body, D_00373de8, a2, a3);
-        ((dk::SpriteMessageLayout*)w)->field_1b0 = 1;
+        s32 a2 = h->h4; s32 a3 = h->h2; ((DkSpriteMessage*)w)->text = YS__MESSAGE__Sprintf(h->body, D_00373de8, a2, a3);
+        ((DkSpriteMessage*)w)->align_type = 1;
         u8* w2 = base + 0xb504;
         func_0028d8c0(w2, id + 1, D_0035ef68, D_0035ef64, camp_menu_lay, 269, -1, 100);
         func_0028dcc0(w2, w);
@@ -547,7 +547,7 @@ void Tz__CmAbility__UpdateGauge(s32 arg0) {
     s32 cur = ((Tz::CmAbilityData*)cm_ability_work)->cur;
     s32 max = ((Tz::CmAbilityData*)cm_ability_work)->max;
     f32 fmax = max;
-    ((dk::SpriteMessageLayout*)o)->field_198 = YS__MESSAGE__Sprintf((u8*)((Tz::CmAbilityData*)cm_ability_work)->msg, &D_00373de8, cur, max);
+    ((DkSpriteMessage*)o)->text = YS__MESSAGE__Sprintf((u8*)((Tz::CmAbilityData*)cm_ability_work)->msg, &D_00373de8, cur, max);
     f32 r1 = (f32)cur / fmax;
     if (1.0f < r1) r1 = 1.0f;
     cmability_split_type_index(func_002570a0(15), &la, &lb);
@@ -867,7 +867,7 @@ void func_0027b960(u32 a0, u32 a1, s32 a2, u32 a3, u8* o)
             if (cm_ability_work->e[v].kind < 0) return;
             if (cm_ability_work->e[v].on == 0) return;
             u8* seq = o + 24;
-            YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, b + k * 4 + 0xb110, ((dk::SpriteMessageLayout*)o)->field_1a8, 1);
+            YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, b + k * 4 + 0xb110, ((DkSpriteMessage*)o)->field_1a8, 1);
             dk__Sprite__getPosAddOffset(o, &x, &y);
             getSeqActiveXY(o, &w, &h);
             w += GetParamX(seq) + x;
@@ -888,7 +888,7 @@ void func_0027b960(u32 a0, u32 a1, s32 a2, u32 a3, u8* o)
             if (GetItemTbl(p16)) return;
             u8* t = Tz__CmCustom__GetFriendInfo(4, -1);
             u8* seq = o + 24;
-            u32 m = ((dk::SpriteMessageLayout*)o)->field_1a8;
+            u32 m = ((DkSpriteMessage*)o)->field_1a8;
             YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, func_00192048(*(u16*)(t + v * 8 - 8)), m, 1);
             dk__Sprite__getPosAddOffset(o, &x, &y);
             getSeqActiveXY(o, &w, &h);
@@ -1016,11 +1016,11 @@ void Tz__CmAbility__UpdateTopSelActive(void* p, u8 flag) {
     if (m != 16) c = D_00373e50.t[Tz__CmAbility__Cur2AbiltyType()];
     pz_cfo(o, s, D_0035ef68, D_0035ef64, camp_menu_lay, c, -1, 0);
     mc_as(o, w);
-    sp_gop(((dk::SpriteLayout*)mc_gs(p))->parent, &v[2], &v[3]);
+    sp_gop(((DkSprite*)mc_gs(p))->parent, &v[2], &v[3]);
     sp_sop(o, v[2], v[3]);
   }
   if (flag) {
-    sp_gop(((dk::SpriteLayout*)mc_gs(p))->parent, &v[2], &v[3]);
+    sp_gop(((DkSprite*)mc_gs(p))->parent, &v[2], &v[3]);
     sp_sop(o, v[2], v[3]);
   }
   if (chk_139d78(w + 2504) && !flag) return;

@@ -617,7 +617,7 @@ void Tz__JmDic__UpdateGra(void) {
     YI__IMAGE__Init(e, Tz__UnitLoad__GetAddr(kind));
     w1944_set8(e + 0x190, 1);
     dk__Sprite__create(obj, s1, s2, e, 1, 0);
-    ((DkSpriteLayout*)obj)->field_188 = 2;
+    ((DkSprite*)obj)->sq_num = 2;
     func_00139620(obj);
     W1944S43* f = (W1944S43*)(w + 0x43B0);
     f->fl |= 8;
@@ -717,7 +717,7 @@ u32 jmdic_is_base_win_loop() {
     u32 s1 = 0;
     u32 s0 = func_002766d0() + 18528;
     if (func_00139d78((void*)s0) != 0) {
-        s1 = ((u32)((DkSpriteLayout*)s0)->anim == 5);
+        s1 = ((u32)((DkSprite*)s0)->anim == 5);
     }
     return s1;
 }

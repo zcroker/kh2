@@ -127,9 +127,9 @@ s32 YS__ITEM__CanUse(s32 id, s32 a)
 // 001a2e50
 namespace i3 {
 bool YS__SHEET__is_mpdrive(u8*) asm("_Z21YS__SHEET__is_mpdrivejjjj");
-static inline bool IsFullA(u8* p) { return YS_SHEET(p)->field_0 >= YS_SHEET(p)->field_4; }
+static inline bool IsFullA(u8* p) { return YS_SHEET(p)->hp >= YS_SHEET(p)->max_hp; }
 static inline bool HasC(u8* p) { return p[433] < p[434]; }
-static inline bool IsFullB(u8* p) { return !YS__SHEET__is_mpdrive(p) && YS_SHEET(p)->field_180 >= YS_SHEET(p)->field_184; }
+static inline bool IsFullB(u8* p) { return !YS__SHEET__is_mpdrive(p) && YS_SHEET(p)->mp >= YS_SHEET(p)->max_mp; }
 u8* YS__SHEET__AllocPart(s32, s32) asm("YS__SHEET__AllocPart");
 void YS__SHEET__Free(u8*) asm("YS__SHEET__Free");
 bool YS__SHEET__is_attack_max(u8*) asm("YS__SHEET__is_attack_max");

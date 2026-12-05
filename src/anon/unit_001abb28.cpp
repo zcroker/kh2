@@ -70,7 +70,7 @@ void YI__SEQUENCE__Control(void*) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Draw(void*) asm("YI__SEQUENCE__Draw");
 void YS__CURSOR__draw(YsCursor* a) asm("YS__CURSOR__draw");
 void YS__CURSOR__draw(YsCursor* a) {
-    YiSeq* s = &a->seq;
+    YiSequence* s = &a->seq;
     YI__SEQUENCE__Control(s);
     s32 c = a->x;
     s32 d = a->y;
@@ -222,7 +222,7 @@ void YS__CURSOR__draw(u8*, u32, u32) asm("YS__CURSOR__draw");
 void YS__TURNPAGE__draw(YsTurnPage* p, u32 a, u32 b) asm("YS__TURNPAGE__draw");
 void YS__TURNPAGE__draw(YsTurnPage* p, u32 a, u32 b)
 {
-    YiSeq* q = &p->seq;
+    YiSequence* q = &p->seq;
     switch (p->mode) {
     case 0:
         break;
@@ -288,9 +288,9 @@ namespace taq3 {
 void YI__SEQUENCE__SetNumber(u32, u32) asm("YI__SEQUENCE__SetNumber");
 void ys_window_tail_next_frame(u8* a0) asm("ys_window_tail_next_frame");
 void ys_window_tail_next_frame(u8* a0) {
-    YiSeq* p = &((YsWinTail*)a0)->seq;
+    YiSequence* p = &((YsWinTail*)a0)->seq;
     if (((YsWinTail*)a0)->on != 0u) {
-        YI__SEQUENCE__SetNumber((u32)p, p->field_114 + 1u);
+        YI__SEQUENCE__SetNumber((u32)p, p->number + 1u);
     }
 }
 }
@@ -307,7 +307,7 @@ void ys_window_tail_draw(W108* o, s32 x, s32 y, s32 w, s32 h) {
     if (o->mode < 4) y -= h / 2;
     else y += h / 2;
     x += (s32)(w * D_00350a58[o->mode & 3]);
-    YiSeq* p = &((YsWinTail*)o)->seq;
+    YiSequence* p = &((YsWinTail*)o)->seq;
     YI__SEQUENCE__Control((u8*)p);
     p->x = x;
     p->y = y;
@@ -372,7 +372,7 @@ void YI__SEQUENCE__Draw(u8*) asm("YI__SEQUENCE__Draw");
 void ys_window_tutorial_part_draw(YsWinTutorialPart* o) asm("ys_window_tutorial_part_draw");
 void ys_window_tutorial_part_draw(YsWinTutorialPart* o) {
     if (o->on == 0) return;
-    YiSeq* s = &o->seq;
+    YiSequence* s = &o->seq;
     YI__SEQUENCE__Control((u8*)s);
     u32 a = o->x;
     u32 b = o->y;
@@ -664,7 +664,7 @@ void YS__WINDOW_BASE__ctor_base(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5
     p = (u32)w->anime;
     for (s32 k = 3; k != -1; k--) {
         func_00239700(p);
-        p += sizeof(YiSeq);
+        p += sizeof(YiSequence);
     }
     w->anime_count = 0;
     {
@@ -707,7 +707,7 @@ void YS__WINDOW_BASE__WINDOW_BASE(YsWindowBase* p, u32 a1, u32 a2, u32 a3, s32 a
     {
         u8* e = (u8*)p->anime;
         s32 i = 3;
-        do { func_00239700(e); i--; e += sizeof(YiSeq); } while (i != -1);
+        do { func_00239700(e); i--; e += sizeof(YiSequence); } while (i != -1);
     }
     p->anime_count = 0;
     {
@@ -842,7 +842,7 @@ void YS__WINDOW_BASE___draw(YsWindowBase* o, u32 a, u32 b, u32 c, u32 d, u32 e)
 {
     to_236830(func_001ab800());
     if (!e) e = o->win.width;
-    YiSeq* s = &o->frame;
+    YiSequence* s = &o->frame;
     YI__WIN_SEQ__SetSize((u8*)s, e, o->win.height);
     YI__SEQUENCE__Control((u8*)s);
     s->x = a;
@@ -899,7 +899,7 @@ void YI__SEQUENCE__SetNumber(void*, s32) asm("_Z23YI__SEQUENCE__SetNumberjjjj");
 void YS__WINDOW_BASE__draw_anime(YsWindowBase* p, s32 x, s32 y, s32 a3) asm("YS__WINDOW_BASE__draw_anime");
 void YS__WINDOW_BASE__draw_anime(YsWindowBase* p, s32 x, s32 y, s32 a3)
 {
-    YiSeq* e = &p->anime[p->anime_count++];
+    YiSequence* e = &p->anime[p->anime_count++];
     YI__SEQUENCE__SetNumber(e, a3 + 10);
     e->x = (x - 0x7000) >> 4;
     e->y = (y - 0x7300) >> 4;
@@ -974,7 +974,7 @@ void YS__WINDOW_TUTORIAL__ctor_base(u8* p, u32 a)
     t->base.win.vt = ys_window_tutorial_vtable;
     ys_window_tutorial_part_ctor((u8*)&t->part);
     u8* q = (u8*)t->items;
-    for (s32 k = 3; k != -1; k--) { func_00239700(q); q += sizeof(YiSeq); }
+    for (s32 k = 3; k != -1; k--) { func_00239700(q); q += sizeof(YiSequence); }
     YS__MESSAGEDRAW__set_font_size((u8*)&t->base.win.msg, 16);
     t->base.win.field_68.u = 0;
     t->base.win.y += t->base.win.height >> 1;
@@ -987,7 +987,7 @@ void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8* p, u32 a)
     t->base.win.vt = ys_window_tutorial_vtable;
     ys_window_tutorial_part_ctor((u8*)&t->part);
     u8* q = (u8*)t->items;
-    for (s32 k = 3; k != -1; k--) { func_00239700(q); q += sizeof(YiSeq); }
+    for (s32 k = 3; k != -1; k--) { func_00239700(q); q += sizeof(YiSequence); }
     YS__MESSAGEDRAW__set_font_size((u8*)&t->base.win.msg, 16);
     t->base.win.field_68.u = 0;
     t->base.win.y += t->base.win.height >> 1;
@@ -1114,7 +1114,7 @@ void YS__WINDOW_SYSTEM_TUTORIAL__dtor_base(YsWindowTutorial* p) {
         u8* b = (u8*)p->items;
         for (;;) {
             if (b == e) break;
-            e -= sizeof(YiSeq);
+            e -= sizeof(YiSequence);
             (**(VFn**)e)(e);
         }
     }
@@ -1125,7 +1125,7 @@ void YS__WINDOW_SYSTEM_TUTORIAL__dtor_base(YsWindowTutorial* p) {
         u8* b = (u8*)p->base.anime;
         for (;;) {
             if (b == e) break;
-            e -= sizeof(YiSeq);
+            e -= sizeof(YiSequence);
             (**(VFn**)e)(e);
         }
     }
@@ -1160,14 +1160,14 @@ void YS__WINDOW_SYSTEM_TUTORIAL__dtor(YsWindowTutorial* o) {
     if ((u8*)o->items != 0) {
         u8* e = (u8*)(o->items + 4);
     l1:
-        if ((u8*)o->items != e) { e -= sizeof(YiSeq); (**(Dtor**)e)(e); goto l1; }
+        if ((u8*)o->items != e) { e -= sizeof(YiSequence); (**(Dtor**)e)(e); goto l1; }
     }
     func_00239870(&o->part.seq);
     o->base.win.vt = ys_window_base_vtable;
     if ((u8*)o->base.anime != 0) {
         u8* e = (u8*)(o->base.anime + 4);
     l2:
-        if ((u8*)o->base.anime != e) { e -= sizeof(YiSeq); (**(Dtor**)e)(e); goto l2; }
+        if ((u8*)o->base.anime != e) { e -= sizeof(YiSequence); (**(Dtor**)e)(e); goto l2; }
     }
     func_00239870(&o->base.tail.seq);
     func_00239870(&o->base.turnpage.cursor.seq);

@@ -37,8 +37,8 @@ void Tz__HBTE__SetupSel(void) {
         u8* v = func_002891b8(hbte_sel, i);
         Tz__Select__SetExOffset(hbte_sel, i, func_0023aa78(v + 24), 0);
         u32 s = func_0023aa98(v + 24);
-        ((dk::SpriteMessageLayout*)v)->field_1b0 = Tz__MenuUtil__GetAlignType(s);
-        ((dk::SpriteMessageLayout*)v)->field_1ac = func_0028ddd8(s);
+        ((DkSpriteMessage*)v)->align_type = Tz__MenuUtil__GetAlignType(s);
+        ((DkSpriteMessage*)v)->field_1ac = func_0028ddd8(s);
         func_001395f8(v);
     }
     Tz__Select__SetCurrent(hbte_sel, sel, 1, 0, 2);
@@ -568,7 +568,7 @@ void hbte_mark_current_seen(void)
     if (!((D_0035edc5 >> i) & 1)) return;
     if (u_call4_00139d78(D_0035edbc + i * 408)) {
         u8* o = D_0035edbc + i * 408;
-        if (((dk::SpriteLayout*)o)->field_184 != 37) func_00138c10(o, 37);
+        if (((DkSprite*)o)->anim != 37) func_00138c10(o, 37);
     }
     Tz__SubMenu__SetNew(7, i);
 }
@@ -635,10 +635,10 @@ void Tz__TTPT__Init(void) {
     asm("li %1,436\n\tsb $0,%%lo(D_0035edf0)(%2)" : "=m"(*f0), "=r"(a1) : "r"(f0));
     Alloc* h = dk_obj2d_heap->heap;
     u8* p = h->vt->alloc(h, a1, 0);
-    ((dk::SpriteLayout*)p)->flags = 0;
+    ((DkSprite*)p)->flags = 0;
     *(u32**)p = &dk_sprite_vtable;
     func_00239700(p + 0x18);
-    ((dk::SpriteMessageLayout*)p)->field_198 = 0;
+    ((DkSpriteMessage*)p)->text = 0;
     *(u32**)p = &dk_sprite_message_vtable;
     D_0035ede0 = p;
     Alloc* h2 = dk_obj2d_heap->heap;
@@ -648,7 +648,7 @@ void Tz__TTPT__Init(void) {
     *(u32**)q = &dk_sprite_vtable;
     func_00239700(q + 0x18);
     *(u32**)q = &dk_sprite_message_vtable;
-    ((dk::SpriteMessageLayout*)q)->field_198 = 0;
+    ((DkSpriteMessage*)q)->text = 0;
     D_0035ede4 = q;
     u32 w = func_001063f0(32, func_00103570());
     D_0035edf8 = w;
@@ -661,7 +661,7 @@ void Tz__TTPT__Init(void) {
     u8* e = arr;
     if (n != 0) {
         do {
-            ((dk::SpriteLayout*)e)->flags = 0;
+            ((DkSprite*)e)->flags = 0;
             *(u32**)e = &dk_sprite_vtable;
             func_00239700(e + 0x18);
             i--;

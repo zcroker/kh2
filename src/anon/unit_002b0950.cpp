@@ -309,26 +309,26 @@ void Tz__JmPuzzle__SetupItemGet(void)
     u8* o = (u8*)jm_puzzle_cursor + 23776;
     func_0028d980(o, 30061, D_0035f14c, D_0035f148, jiminy_layout, 122, 123, -1, 0);
     func_00139620(o);
-    ((dk::SpriteMessageLayout*)o)->field_1b0 = 2;
-    ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(20689);
+    ((DkSpriteMessage*)o)->align_type = 2;
+    ((DkSpriteMessage*)o)->text = func_00192048(20689);
     o = (u8*)jm_puzzle_cursor + 22904;
     u8* sub = o + 24;
     func_0028d980(o, 30061, D_0035f14c, D_0035f148, jiminy_layout, 128, 129, -1, 0);
-    ((dk::SpriteMessageLayout*)o)->field_1b0 = 2;
+    ((DkSpriteMessage*)o)->align_type = 2;
     func_00139620(o);
     func_001395f8(o);
     func_00192c90(item_make_message_static(id, -1), jm_puzzle_work + 56);
-    ((dk::SpriteMessageLayout*)o)->field_198 = (u32)(jm_puzzle_work + 56);
+    ((DkSpriteMessage*)o)->text = (u32)(jm_puzzle_work + 56);
     s32 x = func_0023aa18(sub);
     s32 y = func_0023aa38(sub);
     o = (u8*)jm_puzzle_cursor + 23340;
     func_0028d980(o, 30061, D_0035f14c, D_0035f148, jiminy_layout, 3, -1, -1, 0);
     func_0028dcc0(o, (u8*)jm_puzzle_cursor + 22904);
-    ((dk::SpriteMessageLayout*)o)->field_1b0 = 2;
+    ((DkSpriteMessage*)o)->align_type = 2;
     func_00139620(o);
     func_00138c68(o, x, y);
     func_00139688(o);
-    ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(((JmItemEntry*)info)->field_a);
+    ((DkSpriteMessage*)o)->text = func_00192048(((JmItemEntry*)info)->field_a);
     Tz__ItemPicDraw__SetData(30062, D_0035f14c, D_0035f148, jiminy_layout, 0, 0, D_00374ce8);  // store_globals_quad
     store_global_and_clear_flag((u8*)jm_puzzle_cursor + 21624);  // store_global_and_clear_flag
     func_00281e20();
@@ -376,7 +376,7 @@ void Tz__JmPuzzle__CtrlItemGet(void)
         if (check_global_blocks()) return;
         YS__ITEM__Get(*Tz__JmPuzzle__GetImageInfo(-1), 100, 0);
         u8* o = D_0035f634__83558 + 22468;
-        ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048__83558(jmpuzzle_get_image_help_msg());
+        ((DkSpriteMessage*)o)->text = func_00192048__83558(jmpuzzle_get_image_help_msg());
         func_002b1af0();
         func_00139580(D_0035f634__83558 + 24212);
         itempicdraw_reset_state();
@@ -467,7 +467,7 @@ void Tz__JmPuzzle__UpdateTopList(void) {
     u8* w = base + 0xa998;
     for (i = 0; i < 3; w += 408, i++) {
         u8* it = func_002891b8(jiminy_list_sel, i);
-        ((dk::SpriteMessageLayout*)it)->field_198 = func_00192048(D_00374cb0[i][0]);
+        ((DkSpriteMessage*)it)->text = func_00192048(D_00374cb0[i][0]);
         if (i == 2) continue;
         s32 a, b;
         if (i == 0) a = Tz__JmNewInfo__isPuzzlePieceNew(-1);
@@ -600,10 +600,10 @@ void func_002b1af0(void)
     func_0028d980(o, k, D_0035f14c, D_0035f148, jiminy_layout, 131, -1, -1, 0);
     func_00139620(o);
     func_0028dcc0(o, r);
-    ((dk::SpriteMessageLayout*)o)->field_1b0 = 2;
+    ((DkSpriteMessage*)o)->align_type = 2;
     u32 x = func_00192048(20688);
     message_format(x, jm_puzzle_work + 88, 64, item_make_message_static(*Tz__JmPuzzle__GetImageInfo(-1), -1));
-    ((dk::SpriteMessageLayout*)o)->field_198 = (u32)(jm_puzzle_work + 88);
+    ((DkSpriteMessage*)o)->text = (u32)(jm_puzzle_work + 88);
 }
 }  // namespace n002b1af0
 

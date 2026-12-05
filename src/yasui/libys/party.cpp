@@ -1737,13 +1737,13 @@ namespace p_party {
 u32 PARTY_get_partram(u8* self) asm("_ZN2YS5PARTY11get_partramEv");
 u32 PARTY_get_partram(u8* self) {
     u32 p = (u32)YS_PARTY(self)->sheet;
-    return (u32)((YsPartySheet*)p)->partram;
+    return (u32)((YsSheet*)p)->partram;
 }
 
 u32 PARTY_get_ability(u8* self) asm("_ZN2YS5PARTY11get_abilityEv");
 u32 PARTY_get_ability(u8* self) {
     u32 v = (u32)YS_PARTY(self)->sheet;
-    return (u32)&((YsPartySheet*)v)->ability;
+    return (u32)&((YsSheet*)v)->ability;
 }
 }  // namespace p_party
 
@@ -2009,7 +2009,7 @@ void YS__BTLOBJ___OVR_add_hp(void*, s32, u32, u8) asm("YS__BTLOBJ___OVR_add_hp")
 void YS__PARTY___OVR_add_hp(u8* o, s32 dmg, u32 c, u8 flag) {
     u32 st = (u32)YS_PARTY(o)->sheet;
     if (st && !YS__SHEET__is_mpdrive(st) && dmg < 0) {
-        f32 r = (f32)(-dmg) / (f32)((YsPartySheet*)YS_PARTY(o)->sheet)->field_4;
+        f32 r = (f32)(-dmg) / (f32)((YsSheet*)YS_PARTY(o)->sheet)->max_hp;
         r *= ((YsPartyParam*)func_00177860(o))->field_58;
         s32 n = (s32)r;
         if (n > 0) YS__BTLOBJ__add_mp(o, n, 0);
@@ -2056,9 +2056,9 @@ u32 YS__PARTY___OVR_is_withstand(u32 a0, u32 a1) {
 
     if (t7 < 0) {
         u32 t14 = (u32)YS_PARTY(s0)->sheet;
-        t7 = ((YsPartySheet*)t14)->field_8;
+        t7 = ((YsSheet*)t14)->field_8;
         if (t7 == 0) {
-            t7 = ((YsPartySheet*)t14)->field_0;
+            t7 = ((YsSheet*)t14)->hp;
             t7 = (u32)((s32)t7 < 2);
             if (t7 == 0) {
                 t6 = 1;

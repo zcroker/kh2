@@ -56,15 +56,15 @@ void dk__WM_LANDING__createSelectDeparture(u8* p) {
         s32 id = 18564;
         if (i == 0) id = D_00375608[(s32)((WmLanding*)p)->field_202c];
         u8* o = menuitem_alloc_from_pool((s32)((WmLanding*)p)->field_3548, (s32)((WmLanding*)p)->field_354c, 58, id, 0);
-        ((dk::SpriteMessageLayout*)o)->sprite.field_188 = 59;
+        ((DkSpriteMessage*)o)->sprite.sq_num = 59;
         func_00138c68(o, 0, func_0023aa98(o + 24) * i);
-        ((dk::SpriteMessageLayout*)o)->field_1b0 = 2;
+        ((DkSpriteMessage*)o)->align_type = 2;
         u8 buf[352] __attribute__((aligned(16)));
         obj_ctor_copy(buf, o + 24);
         s32 w = -func_0023aa18(buf);
         s32 h = -func_0023aa38(buf);
-        ((dk::SpriteMessageLayout*)o)->field_19c = w;
-        ((dk::SpriteMessageLayout*)o)->field_1a0 = h;
+        ((DkSpriteMessage*)o)->field_19c = w;
+        ((DkSpriteMessage*)o)->field_1a0 = h;
         Tz__Select__Set(g, o, i, D_003755d0, D_003755d8);
         func_00239870(buf);
     }

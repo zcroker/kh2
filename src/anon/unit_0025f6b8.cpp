@@ -17,7 +17,7 @@
 #include "../tozawa/help_gra.hpp"
 #include "../tozawa/scroll_bar.hpp"
 #include "../tozawa/cmenu_help.hpp"
-#include "unit_00242478_structs.hpp"  // TzSelItem (DkSpriteLayout + message)
+#include "unit_00242478_structs.hpp"  // DkSpriteMessage (DkSprite + message)
 
 // 0025f6b8 (was src/tozawa/cmenu_item.cpp)
 namespace Tz { // method 0025f6b8
@@ -329,7 +329,7 @@ void Tz__CmItem__CtrlTop(void) {
                 } else {
                     m = 2;
                 }
-                func_0028fb68(1, ((TzSelItem*)func_002891b8_fb48(D_0035f01c_fb48, cur))->field_198);
+                func_0028fb68(1, ((DkSpriteMessage*)func_002891b8_fb48(D_0035f01c_fb48, cur))->text);
                 Tz__CMenuHelp__FadeOut();  // sync_global_index_if_changed
                 func_002620a0();
                 func_00287c90(1);
@@ -415,7 +415,7 @@ void Tz__CmItem__SetupStock(void)
     u8* h = func_00256b68(1);
     func_0028d8c0(h, 0x753d, D_0035ef68, D_0035ef64, camp_menu_lay, 293, 294, 0);
     u8* t = h + 24;
-    *(s32*)&((DkSequenceLayout*)t)->flags_b8 |= 8;
+    *(s32*)&((YiSequence*)t)->flags.w |= 8;
     Tz__ItemPicDraw__SetData(0x753f, D_0035ef68, D_0035ef64, camp_menu_lay, 0, &D_00373280, 0);
     saved = D_0035f3d4;
     D_0035f3d4 = 0x753e;
@@ -426,7 +426,7 @@ void Tz__CmItem__SetupStock(void)
         Tz__Select__SetItem(camp_menu_list_sel, i, D_0035ef68, D_0035ef64, camp_menu_lay, -1, tab[0], tab[1]);
         p = func_002891b8(camp_menu_list_sel, i);
         func_00138c10(p, 304);
-        ((TzSelItem*)p)->sprite.field_188 = -1;
+        ((DkSpriteMessage*)p)->sprite.sq_num = -1;
         u8* b = p + 24;
         s32 w = func_0023aa98(b);
         s32 hh = func_0023aa78(b);
@@ -707,7 +707,7 @@ void Tz__CmItem__SetupItemUse(void) {
         r = func_00281f30(func_00257130());
         func_00139620(q);
         func_0028dcc0(q, base);
-        ((TzSelItem*)q)->field_198 = r + h * 80 + 16;
+        ((DkSpriteMessage*)q)->text = r + h * 80 + 16;
     }
     q2 = base + 0xd30;
     if (!func_00139d78(q2)) {
@@ -719,8 +719,8 @@ void Tz__CmItem__SetupItemUse(void) {
         x = func_0023aa18(m);
         y = func_0023aa38(m);
         func_00138c68(q2, x, y);
-        ((TzSelItem*)q2)->align_type = 1;
-        ((TzSelItem*)q2)->field_198 = r + h * 80;
+        ((DkSpriteMessage*)q2)->align_type = 1;
+        ((DkSpriteMessage*)q2)->text = r + h * 80;
     }
     h = func_002570a0(10);
     r2 = func_002635d8(h) ? 2 : 1;
@@ -729,7 +729,7 @@ void Tz__CmItem__SetupItemUse(void) {
         if (i < r2) { o = base + 24304; do {
             Tz__Select__SetItem(camp_menu_list_sel, i, D_0035ef68, D_0035ef64, camp_menu_lay, mo, tbl[0], tbl[1]);
             e = func_002891b8(camp_menu_list_sel, i);
-            ((TzSelItem*)e)->sprite.field_188 = mo;
+            ((DkSpriteMessage*)e)->sprite.sq_num = mo;
             func_00138c68(e, 0, func_0023aa78(e + 24) * i);
             func_00139620(e);
             func_0028dcc0(e, base);
@@ -742,7 +742,7 @@ void Tz__CmItem__SetupItemUse(void) {
             n = i;
             n++;
             if (!func_002635d8(h)) i = n;
-            ((TzSelItem*)o)->field_198 = func_00192048(D_00373298[i]);
+            ((DkSpriteMessage*)o)->text = func_00192048(D_00373298[i]);
             i = n;
             o += 436;
         } while (i < r2); }
@@ -929,18 +929,18 @@ void Tz__CmItem__SetupItemUseParty(void)
     func_00281f30(func_00257130());
     func_00139620(b);
     func_0028dcc0(b, a);
-    ((TzSelItem*)b)->field_198 = func_00192048(0xb943);
+    ((DkSpriteMessage*)b)->text = func_00192048(0xb943);
     k = func_002570a0(10);
     if (func_00263688(k) || cmitem_id_in_list(k)) cnt = 1;
     else cnt = func_00281100(cm_top_party_info);
     for (i = 0; i < cnt; i++) {
         Tz__Select__SetItem(camp_menu_sub_sel, i, D_0035ef68, D_0035ef64, camp_menu_lay, -1, h[0], h[1]);
         u8* p = func_002891b8(camp_menu_sub_sel, i);
-        ((TzSelItem*)p)->sprite.field_188 = -1;
+        ((DkSpriteMessage*)p)->sprite.sq_num = -1;
         func_00138c68(p, 0, func_0023aa78(p + 24) * i);
         func_00139620(p);
         func_0028dcc0(p, a);
-        ((TzSelItem*)p)->field_198 = func_00263688(k) ? func_00192048(0xb944) : func_00281140(cm_top_party_info, i);
+        ((DkSpriteMessage*)p)->text = func_00263688(k) ? func_00192048(0xb944) : func_00281140(cm_top_party_info, i);
     }
     func_0028b1e8(camp_menu_sub_sel, 1);
     Tz__Select__SetCurrent(camp_menu_sub_sel, 0, 1, 0, 2);
@@ -1443,7 +1443,7 @@ void Tz__CmItem__UpdateStockList(void) {
         u8* e = p + i * 0x1B4;
         func_00138c10(e + 0x3610, 0x8F);
         func_00138c10(e + 0x5EF0, k);
-        ((TzSelItem*)(e + 0x5EF0))->field_198 = q + 16 + i * 0x50;
+        ((DkSpriteMessage*)(e + 0x5EF0))->text = q + 16 + i * 0x50;
     }
 }
 }  // namespace n00261fb8
@@ -1744,7 +1744,7 @@ s32 func_002626f0() asm("func_002626f0");
 s32 func_002626f0() {
     u8* o = func_00257770() + 2504;
     func_00139d78(o);
-    return ((DkSpriteLayout*)o)->anim == 0xf2;
+    return ((DkSprite*)o)->anim == 0xf2;
 }
 
 }  // namespace n002626f0
@@ -1819,14 +1819,14 @@ void Tz__CmItem__UpdateListMess(void) {
     s32 cnt = func_00281f18(func_00257130());
     s32 n = func_002892f8(camp_menu_list_sel);
     for (i = 0; i < n; i++) {
-        *(s32*)&((TzSelItem*)func_002891b8(camp_menu_list_sel, i))->field_198 = 0;
+        *(s32*)&((DkSpriteMessage*)func_002891b8(camp_menu_list_sel, i))->text = 0;
         func_00138c10(g + 0x87d0 + i * 408, D_0035ef6c);
     }
     if (cnt == 0) {
         func_00138c10(func_002891b8(camp_menu_list_sel, 0), 302);
         u8* p = func_002891b8(camp_menu_list_sel, 0);
-        ((TzSelItem*)p)->field_198 = func_00192048(0x845a);
-        ((TzSelItem*)func_002891b8(camp_menu_list_sel, 0))->align_type = 2;
+        ((DkSpriteMessage*)p)->text = func_00192048(0x845a);
+        ((DkSpriteMessage*)func_002891b8(camp_menu_list_sel, 0))->align_type = 2;
     } else {
         s32 sel = func_0028b038(camp_menu_list_sel);
         Tz__ItemInfo__MakeMsgTbl(func_00257130(), sel, 18);
@@ -1836,7 +1836,7 @@ void Tz__CmItem__UpdateListMess(void) {
         u8* q = g + 0x87d0;
         for (i = 0; i < 18; i++) {
             if (i + sel >= cnt) break;
-            ((TzSelItem*)func_002891b8(camp_menu_list_sel, i))->field_198 = (u32)(b + 16 + i * 80);
+            ((DkSpriteMessage*)func_002891b8(camp_menu_list_sel, i))->text = (u32)(b + 16 + i * 80);
             if (Tz__CmNewFlg__isItemNew(l[sel + i].id)) func_00138c10(q, Tz__CmNewFlg__isItemHist(l[sel + i].id) ? D_0037327c : D_00373278);
             q += 408;
         }

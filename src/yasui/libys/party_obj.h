@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../../common/types.h"
+#include "sheet_obj.h"
 
 // Memory layout of a YS::PARTY object (player and friends), as seen from party.cpp.
 // Only the fields party.cpp touches are named; the rest is padding.
@@ -30,52 +31,12 @@ struct YsPlayerC {
 };
 YS_CHECK_OFFSET(YsPlayerC, flags_8, 0x8);
 
-// Party parameter row (YS::PARTY::get_partram, sheet->partram).
-struct YsPartyParam {
-    u32 flags_0;                // 0x00 bit 0x100000 checked by check_blow_recov
-    u8 pad_0x4[8];
-    s32 field_c;                // 0x0c bit 0x800 gates is_mpdrive; < 0 checked by is_withstand
-    u32 flags_10;               // 0x10 bit 0 read by is_withstand
-    u8 pad_0x14[0x18];
-    s8 field_2c;                // 0x2c combo limit on the ground
-    s8 field_2d;                // 0x2d combo limit in the air
-    u8 pad_0x2e[0xa];
-    f32 field_38;               // 0x38 scales the mp drive time step
-    u8 pad_0x3c[0x1c];
-    f32 field_58;               // 0x58 scales the damage in add_hp
-};
 YS_CHECK_OFFSET(YsPartyParam, field_c, 0xc);
 YS_CHECK_OFFSET(YsPartyParam, field_2c, 0x2c);
 YS_CHECK_OFFSET(YsPartyParam, field_38, 0x38);
 YS_CHECK_OFFSET(YsPartyParam, field_58, 0x58);
 
-// Ability block inside the sheet (YS::PARTY::get_ability returns sheet + 0x1cc).
-struct YsPartyAbility {
-    u8 pad_0x0[0x14];
-    u32 flags_14;               // 0x14 bit 0x2000 checked before check_combo_continue
-};
 YS_CHECK_OFFSET(YsPartyAbility, flags_14, 0x14);
-
-// YS::SHEET as seen by party.cpp (party.sheet).
-struct YsPartySheet {
-    s32 field_0;                // 0x000
-    s32 field_4;                // 0x004 divisor in add_hp
-    s32 field_8;                // 0x008
-    u8 pad_0xc[0x180 - 0xc];
-    s32 mp;                     // 0x180
-    s32 max_mp;                 // 0x184
-    u8 pad_0x188[0x1c4 - 0x188];
-    f32 field_1c4;              // 0x1c4 added to the prize pick-up radius
-    u8 pad_0x1c8[4];
-    YsPartyAbility ability;     // 0x1cc
-    u8 pad_0x1e4[0x244 - 0x1e4];
-    YsPartyParam* partram;      // 0x244
-};
-YS_CHECK_OFFSET(YsPartySheet, mp, 0x180);
-YS_CHECK_OFFSET(YsPartySheet, max_mp, 0x184);
-YS_CHECK_OFFSET(YsPartySheet, field_1c4, 0x1c4);
-YS_CHECK_OFFSET(YsPartySheet, ability, 0x1cc);
-YS_CHECK_OFFSET(YsPartySheet, partram, 0x244);
 
 struct YsPartyObj {
     u32 vt;                     // 0x000 vtable (D_0034e8b8)

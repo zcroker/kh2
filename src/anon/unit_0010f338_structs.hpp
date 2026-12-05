@@ -4,6 +4,7 @@
 #define UNIT_0010F338_STRUCTS_HPP
 #include "../common/types.h"
 #include <stddef.h>
+#include "../yasui/libys/sheet_obj.h"
 
 #define U10F338_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
@@ -12,18 +13,6 @@ struct FrKind {
     s32 field_0;
     s32 kind;  // +0x04
 };
-
-// Status sheet at Friend+0x48c (checkHpRatio / checkMpRatio).
-struct FrSheet {
-    s32 hp;              // +0x000
-    s32 max_hp;          // +0x004
-    u8 pad_8[0x180 - 0x8];
-    s32 mp;              // +0x180
-    s32 max_mp;          // +0x184
-};
-U10F338_CHECK(FrSheet, max_hp, 0x4);
-U10F338_CHECK(FrSheet, mp, 0x180);
-U10F338_CHECK(FrSheet, max_mp, 0x184);
 
 // Range entry tested by kn__Friend__isInActionRange (flags bits pick which tests run).
 struct FrActRange {
@@ -60,7 +49,7 @@ struct FrObj {
     u8 pad_164[0x390 - 0x164];
     u32 field_390;                // +0x390
     u8 pad_394[0x48c - 0x394];
-    FrSheet* sheet;               // +0x48c
+    YsSheet* sheet;               // +0x48c
     u8 pad_490[0x7f8 - 0x490];
     u32 flags_7f8;                // +0x7f8
     u8 pad_7fc[0xb7c - 0x7fc];
