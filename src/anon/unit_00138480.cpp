@@ -14,6 +14,7 @@
 #include "../harata/libdk/ft4.hpp"
 #include "../tozawa/help_gra.hpp"
 #include "../harata/libdk/obj2d.hpp"
+#include "unit_00138480_structs.hpp"
 
 // ---- 00138480 from src/anon/auto200_999.cpp
 namespace n00138480 {
@@ -64,9 +65,9 @@ namespace n001384d0 {
 s32 dk__Pause__isDisable(void) asm("dk__Pause__isDisable");
 extern u8 D_0032bad8 asm("D_0032bad8");
 s32 func_00103b38(void) asm("func_00103b38");
-u8* func_0014aba8(void) asm("func_0014aba8");
+U138480Obj14aba8* func_0014aba8(void) asm("func_0014aba8");
 s32 func_002ee530(void) asm("func_002ee530");
-u8* func_00167f18(u32) asm("func_00167f18");
+U138480Obj167f18* func_00167f18(u32) asm("func_00167f18");
 u32 func_001c1218(void) asm("func_001c1218");
 s32 func_001688b8(void) asm("func_001688b8");
 void Tz__CampMenu__Start(u32, s32) asm("Tz__CampMenu__Start");
@@ -79,8 +80,8 @@ void dk__Pause__pause_thread(u32 a)
 {
     for (;;) {
         if (!dk__Pause__isDisable() && D_0032bad8 && !func_00103b38()
-            && *(u32*)(func_0014aba8() + 252) == 0 && !func_002ee530()
-            && (*(u64*)(func_00167f18(0) + 8) & 2)) {
+            && func_0014aba8()->field_fc == 0 && !func_002ee530()
+            && (func_00167f18(0)->field_8 & 2)) {
             u32 v = func_001c1218();
             if (!v) { if (!func_001688b8()) Tz__CampMenu__Start(0, -1); }
             else Tz__CampMenu__StartSelector(v, 0);
@@ -193,26 +194,27 @@ void dk__Sprite__initWork(u8*) asm("dk__Sprite__initWork");
 void dk__Sprite__initWork(u8* p) asm("dk__Sprite__initWork");
 void dk__Sprite__initWork(u8* p)
 {
-    *(u32*)(p + 368) = 0;
-    *(u32*)(p + 372) = 0;
-    *(u32*)(p + 376) = 0;
-    *(f32*)(p + 384) = 1.0f;
-    *(u32*)(p + 380) = 0;
-    *(u32*)(p + 396) = 0;
+    dk::SpriteLayout* s = (dk::SpriteLayout*)p;
+    s->posX = 0;
+    s->posY = 0;
+    s->offsetX = 0;
+    s->field_180 = 1.0f;
+    s->offsetY = 0;
+    s->parent = 0;
     dk__Obj2D__DoubleSuicideOn(p);
-    if (*(u32*)(p + 396)) {
-        *(u32*)(p + 400) = 0;
+    if (s->parent) {
+        s->field_190 = 0;
         dk__Obj2D__DoubleSuicideOn(p);
-        if (*(u32*)(p + 400)) dk_sprite_set_parent(p, 0);
+        if (s->field_190) dk_sprite_set_parent(p, 0);
     }
-    *(u32*)(p + 400) = 0;
+    s->field_190 = 0;
     dk__Obj2D__DoubleSuicideOn(p);
-    if (*(u32*)(p + 400)) {
-        *(u32*)(p + 396) = 0;
+    if (s->field_190) {
+        s->parent = 0;
         dk__Obj2D__DoubleSuicideOn(p);
-        if (*(u32*)(p + 396)) func_0031ac78(p, 0);
+        if (s->parent) func_0031ac78(p, 0);
     }
-    p[405] = 0;
+    s->field_195 = 0;
 }
 }  // namespace n00138748
 
@@ -224,7 +226,7 @@ void dk__Sprite__initSqd(u8* p, u32 a1, u32 a2, u32 a3) asm("dk__Sprite__initSqd
 void dk__Sprite__initSqd(u8* p, u32 a1, u32 a2, u32 a3) {
     YI__SEQUENCE__Init(p + 24);
     func_00138c10(p, a3);
-    *(s32*)(p + 392) = -1;
+    ((dk::SpriteLayout*)p)->field_188 = -1;
 }
 }  // namespace n001387f8
 
@@ -498,21 +500,21 @@ void func_00138d60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) asm("
 void func_00138d60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
     dk__Sprite__create(a0, a1, a2, a3, a4, a6);
 
-    *(u32*)(a0 + 408) = a5;
-    *(u32*)(a0 + 412) = 0;
-    *(u32*)(a0 + 420) = 0x80E5E5E5;
-    *(u32*)(a0 + 416) = 0;
-    *(u32*)(a0 + 432) = 0;
+    ((dk::SpriteMessageLayout*)a0)->field_198 = a5;
+    ((dk::SpriteMessageLayout*)a0)->field_19c = 0;
+    ((dk::SpriteMessageLayout*)a0)->color = 0x80E5E5E5;
+    ((dk::SpriteMessageLayout*)a0)->field_1a0 = 0;
+    ((dk::SpriteMessageLayout*)a0)->field_1b0 = 0;
 
     s32 v0 = func_0023aa58(a0 + 24);
-    *(u32*)(a0 + 428) = 0;
+    ((dk::SpriteMessageLayout*)a0)->field_1ac = 0;
 
     u32 v1 = 15;
     if (0 < v0) {
         v1 = (u32)v0;
     }
 
-    *(u32*)(a0 + 424) = v1;
+    ((dk::SpriteMessageLayout*)a0)->field_1a8 = v1;
     func_001395e8(a0);
     func_00139610(a0);
     func_00139638(a0);
@@ -638,16 +640,17 @@ void func_001390e8(u8*) {}
 namespace n001390f0 {
 void dk__Sprite3D__update(u32 a0) asm("_Z20dk__Sprite3D__updatej");
 void dk__Sprite3D__update(u32 a0) {
-    if ((*(u32*)(a0 + 12) & 0x100) != 0) {
+    dk::Sprite3DLayout* s = (dk::Sprite3DLayout*)a0;
+    if ((s->sprite.flags & 0x100) != 0) {
         return;
     }
 
-    u32 v0 = dk__Obj2D__get2DPos(a0 + 416, D_00347f80 + 32);
-    *(u32*)(a0 + 368) = *(u32*)(v0 + 0);
-    *(u32*)(a0 + 372) = *(u32*)(v0 + 4);
-    *(u32*)(a0 + 432) = *(u32*)(v0 + 8);
+    u32 v0 = dk__Obj2D__get2DPos((u32)s->pos3d, D_00347f80 + 32);
+    s->sprite.posX = ((s32*)v0)[0];
+    s->sprite.posY = ((s32*)v0)[1];
+    s->field_1b0 = ((u32*)v0)[2];
 
-    ((void (*)(u32))(*(u32*)(*(u32*)a0 + 24)))(a0);
+    ((void (*)(u32))(s->sprite.vt[6]))(a0);
     dk__Sprite__update(a0);
 }
 }  // namespace n001390f0

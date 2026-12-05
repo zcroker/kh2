@@ -85,7 +85,8 @@ struct PppWorkLnsShp {
 struct PppWorkLnsShp2 {
     u32 link;              // 0x00
     u32 shp;               // 0x04
-    u8 pad_0x8[2];
+    u8 field_8;            // 0x08 set to 4 by pppKeLnsClmCon
+    u8 pad_0x9;
     u16 field_a;           // 0x0a from PppPrmLnsShp::field_12
     u16 field_c;           // 0x0c from PppPrmLnsShp::field_10
     u8 field_e;            // 0x0e from PppPrmLnsShp::field_17
@@ -127,6 +128,7 @@ PPP1FA_CHECK(PppPrmLnsShp, field_10, 0x10);
 PPP1FA_CHECK(PppPrmLnsShp, field_16, 0x16);
 PPP1FA_CHECK(PppPrmLnsShp, field_17, 0x17);
 PPP1FA_CHECK(PppWorkLnsShp, field_a, 0xa);
+PPP1FA_CHECK(PppWorkLnsShp2, field_8, 0x8);
 PPP1FA_CHECK(PppWorkLnsShp2, field_e, 0xe);
 PPP1FA_CHECK(PppShpHdr, field_12, 0x12);
 PPP1FA_CHECK(PppDataHdr, shp_tbl, 0x14);

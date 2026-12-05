@@ -1,6 +1,9 @@
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
+#include "./tiny_auto80_queue_objs.hpp"
+#include "./unit_001fa1b8_ppp.h"
+#include "../global/task.h"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 extern "C" void dk_Timer_start_exact_0014c9b8(void) asm("_ZN2dk5Timer5startEv");
@@ -9928,24 +9931,24 @@ u32 ryj__PAX__ReadRequest(u32 a0);  // 0x001de7b0: definition moved into src/ano
 u32 duplicate_unplaced_001de948(u32 a0) {
     u32 a1 = a0;
     u32 r4 = D_01d9e340;
-    u32 t7 = *(u32*)(u32)(r4 + 0);
-    u32 v0 = *(u32*)(u32)(t7 + 0);
+    u32 t7 = (u32)((Ta80VObj*)r4)->vt;
+    u32 v0 = ((Ta80Vtbl*)t7)->slot_00;
     return ((u32(*)(u32, u32, u32))(u32)v0)(r4, a1, 0u);
 }
 
 u32 duplicate_unplaced_001e0128(u32 a0) {
     u32 a1 = a0;
     u32 r4 = D_01d9e340;
-    u32 t7 = *(u32*)(u32)(r4 + 0);
-    u32 v0 = *(u32*)(u32)(t7 + 0);
+    u32 t7 = (u32)((Ta80VObj*)r4)->vt;
+    u32 v0 = ((Ta80Vtbl*)t7)->slot_00;
     return ((u32(*)(u32, u32, u32))(u32)v0)(r4, a1, 0u);
 }
 
 u32 duplicate_unplaced_001e0188(u32 a0) {
     u32 a1 = a0;
     u32 r4 = D_01d9e340;
-    u32 t7 = *(u32*)(u32)(r4 + 0);
-    u32 v0 = *(u32*)(u32)(t7 + 0);
+    u32 t7 = (u32)((Ta80VObj*)r4)->vt;
+    u32 v0 = ((Ta80Vtbl*)t7)->slot_00;
     return ((u32(*)(u32, u32, u32))(u32)v0)(r4, a1, 0u);
 }
 
@@ -10051,39 +10054,39 @@ extern "C" void KeLnsArnd_Init(...);
 extern "C" void KeLnsCrn_Init(...);
 extern "C" void KeLnsFls_Init(...);
 void duplicate_unplaced_001fa928(u32 a0, u8* a1) {
-    KeLnsArnd_Init(a0 + *(u32*)(*(u32*)(a1 + 12) + 0) + 160);
+    KeLnsArnd_Init(a0 + *((PppPrgCtx*)a1)->off + 160);
 }
 
 void duplicate_unplaced_001fab08(u32 a0, u8* a1) {
-    u8* s0 = (u8*)(a0 + *(u32*)(*(u32*)(a1 + 12) + 0) + 160);
+    u8* s0 = (u8*)(a0 + *((PppPrgCtx*)a1)->off + 160);
     KeLnsClm_Init((u32)s0);
-    *(u8*)(s0 + 8) = 4;
+    ((PppWorkLnsShp2*)s0)->field_8 = 4;
 }
 
 void duplicate_unplaced_001facd0(u32 a0, u8* a1) {
-    KeLnsCrn_Init(a0 + *(u32*)(*(u32*)(a1 + 12) + 0) + 160);
+    KeLnsCrn_Init(a0 + *((PppPrgCtx*)a1)->off + 160);
 }
 
 void duplicate_unplaced_001fae80(u32 a0, u8* a1) {
-    KeLnsFls_Init(a0 + *(u32*)(*(u32*)(a1 + 12) + 0) + 160);
+    KeLnsFls_Init(a0 + *((PppPrgCtx*)a1)->off + 160);
 }
 
 void duplicate_unplaced_001fb698(u32 a0, u8* a1) {
-    KeLnsArnd_Init(a0 + *(u32*)(*(u32*)(a1 + 12) + 0) + 160);
+    KeLnsArnd_Init(a0 + *((PppPrgCtx*)a1)->off + 160);
 }
 
 void duplicate_unplaced_001fb870(u32 a0, u8* a1) {
-    u8* s0 = (u8*)(a0 + *(u32*)(*(u32*)(a1 + 12) + 0) + 160);
+    u8* s0 = (u8*)(a0 + *((PppPrgCtx*)a1)->off + 160);
     KeLnsClm_Init((u32)s0);
-    *(u8*)(s0 + 8) = 4;
+    ((PppWorkLnsShp2*)s0)->field_8 = 4;
 }
 
 void duplicate_unplaced_001fba88(u32 a0, u8* a1) {
-    KeLnsCrn_Init(a0 + *(u32*)(*(u32*)(a1 + 12) + 0) + 160);
+    KeLnsCrn_Init(a0 + *((PppPrgCtx*)a1)->off + 160);
 }
 
 void duplicate_unplaced_001fbc78(u32 a0, u8* a1) {
-    KeLnsFls_Init(a0 + *(u32*)(*(u32*)(a1 + 12) + 0) + 160);
+    KeLnsFls_Init(a0 + *((PppPrgCtx*)a1)->off + 160);
 }
 
 void pppRyjDrawShipolyDes(u32 a0, u8* a1);  // 0x002029a0: definition moved into src/anon/unit_002029a0.cpp
@@ -10130,7 +10133,7 @@ u32 duplicate_unplaced_00225640(u32 a0, u32 a1, u32 a2) {
 extern "C" void read_wk_clear(...);
 extern "C" u32 func_00225a30(...);
 void duplicate_unplaced_00225690(u8* a0) {
-    event_heap_free(*(u32*)((u8*)&D_00360000 - 9500u), *(u32*)(a0 + 24));
+    event_heap_free(*(u32*)((u8*)&D_00360000 - 9500u), ((Ta80ReadWk*)a0)->buffer);
     read_wk_clear((u32)a0);
 }
 
@@ -10166,16 +10169,16 @@ s32 sa__EVENT__getRestFrame();  // 0x002283f8: definition moved into src/anon/un
 
 void duplicate_unplaced_002289c0(u32 a0) {
     u32 s0 = a0;
-    u32 vtbl = *(u32*)(a0 + 0);
-    void (*fn)(u32) = (void (*)(u32))*(u32*)(vtbl + 28);
+    u32 vtbl = (u32)((Ta80VObj*)a0)->vt;
+    void (*fn)(u32) = (void (*)(u32))((Ta80Vtbl*)vtbl)->slot_1c;
     fn(a0);
     sa__MUSICAL_GAUGE4__update(s0);
 }
 
 void duplicate_unplaced_00228e28(u32 a0) {
     u32 s0 = a0;
-    u32 vtbl = *(u32*)(a0 + 0);
-    void (*fn)(u32) = (void (*)(u32))*(u32*)(vtbl + 28);
+    u32 vtbl = (u32)((Ta80VObj*)a0)->vt;
+    void (*fn)(u32) = (void (*)(u32))((Ta80Vtbl*)vtbl)->slot_1c;
     fn(a0);
     sa__MUSICAL_GAUGE3__calcCursorPos(s0);
 }
@@ -10239,7 +10242,7 @@ extern "C" void read_wk_loaded_cb(...);
 void duplicate_unplaced_0022e160(u32 a0, u32 a1, u32 a2) {
     u32 s0 = a2;
     read_wk_loaded_cb(a0, a1, a2);
-    ryj__PAX__Setup(*(u32*)(s0 + 20));
+    ryj__PAX__Setup(((Ta80ReadWk*)s0)->field_14);
 }
 
 void sa__EVENT__objScaleTaskFinalizer(u32* a0);  // 0x0022e7e8: definition moved into src/anon/unit_0022d358.cpp
@@ -10282,12 +10285,12 @@ void YI__SPRITE__SetScale(u8* a0, f32 a1, f32 a2, f32 a3);  // 0x00237a68: defin
 f32 yi_sequence_get_total_time(u8* a0);  // 0x00239bb8: definition moved into src/anon/unit_00239988.cpp
 
 u32 duplicate_unplaced_00239cf0(u8* a0) {
-    u32 t7 = *(u32*)(a0 + 276);
+    u32 t7 = ((Ta80Obj239cf0*)a0)->index;
     u32 t6 = 36;
-    u32 t5 = *(u32*)(a0 + 180);
+    u32 t5 = ((Ta80Obj239cf0*)a0)->table;
     t7 = t7 * t6;
     t7 = t7 + t5;
-    u32 v0 = *(u16*)(t7 + 2);
+    u32 v0 = ((Ta80Ent36*)t7)->field_2;
     return (v0 < 1);
 }
 
@@ -10368,7 +10371,7 @@ void duplicate_unplaced_0023fb90(u32 a0) {
         u32 a1 = a0;
         a0 = D_0035ebe0;
         u32 t6 = *(u32*)a0;
-        u32 t7 = *(u32*)(t6 + 4);
+        u32 t7 = ((Ta80Vtbl*)t6)->slot_04;
         ((void(*)(u32, u32))t7)(a0, a1);
     }
 }
@@ -10380,7 +10383,7 @@ void duplicate_unplaced_0023fe28(u32 a0) {
         u32 a1 = a0;
         a0 = D_0035ec84;
         u32 t6 = *(u32*)a0;
-        u32 t7 = *(u32*)(t6 + 4);
+        u32 t7 = ((Ta80Vtbl*)t6)->slot_04;
         ((void(*)(u32, u32))t7)(a0, a1);
     }
 }
@@ -10417,20 +10420,20 @@ void duplicate_unplaced_00240e10() {
 void duplicate_unplaced_00240fd8(s32 a0, u32 a1) {
     if (a0 < 0) {
         u32 t7 = D_0035ec94;
-        a0 = *(s8*)(t7 + 1);
+        a0 = ((Ta80MCardHdr*)t7)->cur;
     }
 
     u32 t5 = D_0035ec94;
     u32 t6 = ((u32)a0) << 5;
     t6 += t5;
-    u32 t7 = *(u32*)(t6 + 8);
+    u32 t7 = ((Ta80MCardEntry*)t6)->flags;
     t7 |= a1;
-    *(u32*)(t6 + 8) = t7;
+    ((Ta80MCardEntry*)t6)->flags = t7;
 }
 
 void duplicate_unplaced_00241320() {
     u32 a0 = D_0035ec98;
-    u32 t7 = *(u32*)(a0 + 4);
+    u32 t7 = ((Ta80MCardSlots*)a0)->cur;
     a0 += t7 * 40;
     a0 += 8;
     memset(a0, 0, 40);
@@ -10454,7 +10457,7 @@ void duplicate_unplaced_00241568() {
 void duplicate_unplaced_00241740(s32 a0) {
     if (a0 < 0) {
         u32 t6 = D_0035ec94;
-        a0 = *(s8*)(t6 + 1);
+        a0 = ((Ta80MCardHdr*)t6)->cur;
     }
     Tz__MCard__SetFileInfo((u32)a0, 0, 19);
 }
@@ -10462,13 +10465,13 @@ void duplicate_unplaced_00241740(s32 a0) {
 u32 duplicate_unplaced_00241770(s32 a0) {
     if (a0 < 0) {
         u32 t7 = D_0035ec94;
-        a0 = *(s8*)(t7 + 1);
+        a0 = ((Ta80MCardHdr*)t7)->cur;
     }
 
     u32 t7 = D_0035ec94;
     u32 t6 = ((u32)a0) << 5;
     t6 += t7;
-    s32 v0 = *(s32*)(t6 + 8);
+    s32 v0 = (s32)((Ta80MCardEntry*)t6)->flags;
     v0 >>= 4;
     return (u32)(v0 & 1);
 }
@@ -10487,14 +10490,14 @@ void duplicate_unplaced_00242368(u32 a0) {
         u32 a1 = a0;
         a0 = D_0035ecbc;
         u32 t6 = *(u32*)a0;
-        u32 t7 = *(u32*)(t6 + 4);
+        u32 t7 = ((Ta80Vtbl*)t6)->slot_04;
         ((void(*)(u32, u32))t7)(a0, a1);
     }
 }
 
 u32 duplicate_unplaced_002424c0(u32 a0) {
     u32 s0 = a0;
-    u32 t7 = *(u32*)(func_001058e8() + 9280);
+    u32 t7 = ((Ta80Save*)func_001058e8())->field_2440;
     u32 v0 = 0x000F423F;
     t7 += s0;
     return (u32)!((u32)(v0 < t7));
@@ -10506,61 +10509,61 @@ void Tz__MenuSound__SetCommonSE(u32 a0);  // 0x002425d0: definition moved into s
 void duplicate_unplaced_00242a28(u32 a0) {
     u32 s0 = a0 & 0xFF;
     s0 = (u32)(0 < s0);
-    u32 v0 = func_001058e8() + 16800;
-    u32 t7 = *(u32*)(v0 + 4);
+    u32 v0 = (u32)&((Ta80Save*)func_001058e8())->opt;
+    u32 t7 = ((Ta80SaveFlags*)v0)->flags;
     t7 &= (u32)-2;
     t7 |= s0;
-    *(u32*)(v0 + 4) = t7;
+    ((Ta80SaveFlags*)v0)->flags = t7;
 }
 
 void duplicate_unplaced_00242b10(u32 a0) {
     u32 s0 = a0 & 0xFF;
     s0 = (u32)(0 < s0);
-    u32 v0 = func_001058e8() + 16800;
-    u32 t7 = *(u32*)(v0 + 4);
+    u32 v0 = (u32)&((Ta80Save*)func_001058e8())->opt;
+    u32 t7 = ((Ta80SaveFlags*)v0)->flags;
     t7 &= (u32)-9;
     t7 |= s0 * 8;
-    *(u32*)(v0 + 4) = t7;
+    ((Ta80SaveFlags*)v0)->flags = t7;
 }
 
 void duplicate_unplaced_00242b88(u32 a0) {
     u32 s0 = a0 & 0xFF;
     s0 = (u32)(s0 < 1);
-    u32 v0 = func_001058e8() + 16800;
-    u32 t7 = *(u32*)(v0 + 4);
+    u32 v0 = (u32)&((Ta80Save*)func_001058e8())->opt;
+    u32 t7 = ((Ta80SaveFlags*)v0)->flags;
     t7 &= (u32)-17;
     t7 |= s0 * 16;
-    *(u32*)(v0 + 4) = t7;
+    ((Ta80SaveFlags*)v0)->flags = t7;
 }
 
 void duplicate_unplaced_00242ca0(u32 a0) {
     u32 s0 = a0 & 0xFF;
     s0 = (u32)(s0 < 1);
-    u32 v0 = func_001058e8() + 16800;
-    u32 t7 = *(u32*)(v0 + 4);
+    u32 v0 = (u32)&((Ta80Save*)func_001058e8())->opt;
+    u32 t7 = ((Ta80SaveFlags*)v0)->flags;
     t7 &= (u32)-65;
     t7 |= s0 * 64;
-    *(u32*)(v0 + 4) = t7;
+    ((Ta80SaveFlags*)v0)->flags = t7;
 }
 
 void duplicate_unplaced_00242d10(u32 a0) {
     u32 s0 = a0 & 0xFF;
     s0 = (u32)(0 < s0);
-    u32 v0 = func_001058e8() + 16800;
-    u32 t7 = *(u32*)(v0 + 4);
+    u32 v0 = (u32)&((Ta80Save*)func_001058e8())->opt;
+    u32 t7 = ((Ta80SaveFlags*)v0)->flags;
     t7 &= (u32)-129;
     t7 |= s0 * 128;
-    *(u32*)(v0 + 4) = t7;
+    ((Ta80SaveFlags*)v0)->flags = t7;
 }
 
 void duplicate_unplaced_00242d80(u32 a0) {
     u32 s0 = a0 & 0xFF;
     s0 = (u32)(0 < s0);
-    u32 v0 = func_001058e8() + 16800;
-    u32 t7 = *(u32*)(v0 + 4);
+    u32 v0 = (u32)&((Ta80Save*)func_001058e8())->opt;
+    u32 t7 = ((Ta80SaveFlags*)v0)->flags;
     t7 &= (u32)-257;
     t7 |= s0 * 256;
-    *(u32*)(v0 + 4) = t7;
+    ((Ta80SaveFlags*)v0)->flags = t7;
 }
 
 void cache_buff_free_if_nonnull(u32 a0);  // 0x00243130: definition moved into src/anon/unit_00242478.cpp
@@ -10617,7 +10620,7 @@ void duplicate_unplaced_00252618() {
     v0 = v0 * t7;
 
     v0 = v0 + (u32)&D_00372650;
-    u32 a1 = (u32)*(s16*)(v0 + 2);
+    u32 a1 = (u32)((Ta80Ent6*)v0)->field_2;
     func_0028dac8(D_0035ee7c, a1);
 }
 
@@ -10632,7 +10635,7 @@ void cmdata_release_slot(u32 a0);  // 0x002537e0: definition moved into src/anon
 u32 duplicate_unplaced_002538f8(u32 a0) {
     a0 <<= 4;
     u32 t7 = a0 + (u32)&D_0035eee0;
-    u32 v0 = *(u32*)(t7 + 4);
+    u32 v0 = ((Ta80Ent16*)t7)->flags;
     u8 b = (u8)(v0 & 1);
     return (u32)b;
 }
@@ -10699,7 +10702,7 @@ u32 Tz__CmItem__isExistTop();  // 0x00262160: definition moved into src/anon/uni
 extern "C" void func_00262538() asm("_ZN2Tz9ScrollBar7FadeOutEv");
 
 u32 duplicate_unplaced_00263d70() {
-    u32 a0 = *(u32*)((u32)func_00103eb0() + 4u);
+    u32 a0 = ((Ta80Sys*)func_00103eb0())->task_mgr;
     return ((u32(*)(u32, u32, u32, const char*, u32))TASK_MANAGER__create_thread)(a0, 0u, 2000u, (const char*)&D_00263db0, 4096u);
 }
 
@@ -10729,7 +10732,7 @@ u32 duplicate_unplaced_00269378() {
 u32 duplicate_unplaced_0026dcb8() {
     Tz__Selector__Init();
     func_00287bd0(0u, 0u);
-    u32 a0 = *(u32*)((u32)func_00103eb0() + 4u);
+    u32 a0 = ((Ta80Sys*)func_00103eb0())->task_mgr;
     return ((u32(*)(u32, u32, u32, const char*, u32))TASK_MANAGER__create_thread)(a0, 0u, 2000u, (const char*)&D_0026dd40, 4096u);
 }
 
@@ -10845,7 +10848,7 @@ void duplicate_unplaced_00284ea8() {
     global_cleanup();
     u32 a0 = func_00103580();
     u32 vt = *(u32*)a0;
-    u32 fn = *(u32*)(vt + 4u);
+    u32 fn = ((Ta80Vtbl*)vt)->slot_04;
     ((void(*)(u32, u32))fn)(a0, *(u32*)(u32)&D_0035f2c0);
     *(u32*)(u32)&D_0035f2c0 = 0u;
 }
@@ -10879,7 +10882,7 @@ void duplicate_unplaced_00287d08() {
 
 extern "C" u32 func_00167f18(...);
 s32 duplicate_unplaced_00288088() {
-    u64 v0 = *(u64*)((u8*)func_00167f18(0) + 8);
+    u64 v0 = ((Ta80Obj167f18*)func_00167f18(0))->field_8;
     return (s32)(v0 != 0ull);
 }
 
@@ -10888,16 +10891,16 @@ void menubasic_leave_fade_obj();  // 0x002885d0: definition moved into src/anon/
 void duplicate_unplaced_00288c20(void* a0) {
     if (a0 != (void*)0) {
         void* obj = D_0035f34c;
-        ((void (*)(void*, void*))(*(u32*)(*(u32*)obj + 4u)))(obj, a0);
+        ((void (*)(void*, void*))(((Ta80VObj*)obj)->vt->slot_04))(obj, a0);
     }
 }
 
 void duplicate_unplaced_00288c58(void* a0, u32 a1) {
     u8* s1 = (u8*)a0;
     u32 s0 = a1 << 3;
-    *(u32*)(s1 + 40) = Tz__Select__Alloc(a1 << 2);
-    *(u32*)(s1 + 44) = Tz__Select__Alloc(s0);
-    *(u32*)(s1 + 48) = Tz__Select__Alloc(s0);
+    ((Ta80Select*)s1)->buf_28 = Tz__Select__Alloc(a1 << 2);
+    ((Ta80Select*)s1)->buf_2c = Tz__Select__Alloc(s0);
+    ((Ta80Select*)s1)->buf_30 = Tz__Select__Alloc(s0);
 }
 
 
@@ -10909,10 +10912,10 @@ void duplicate_unplaced_0028af90(void* a0, s32 a1) {
         t7 = (u32)a1;
         goto done;
     } else {
-        t7 = (u32)*(u16*)((u8*)a0 + 4);
+        t7 = (u32)((Ta80Obj28af90*)a0)->field_4;
     }
 done:
-    *(u16*)((u8*)a0 + 22) = (u16)t7;
+    ((Ta80Obj28af90*)a0)->field_16 = (u16)t7;
 }
 
 void Tz__LaySeq__SetSeqNum(void* a0, void* a1);  // 0x0028b4c0: definition moved into src/anon/unit_00288b00.cpp
@@ -10926,7 +10929,7 @@ void Tz__LaySeqMess__SetSeqNum(void* a0, void* a1);  // 0x0028b720: definition m
 void duplicate_unplaced_0028cc40(void* a0) {
     if (a0 != (void*)0) {
         void* obj = D_0035f3f8;
-        ((void (*)(void*, void*))(*(u32*)(*(u32*)obj + 4u)))(obj, a0);
+        ((void (*)(void*, void*))(((Ta80VObj*)obj)->vt->slot_04))(obj, a0);
     }
 }
 
@@ -10936,7 +10939,7 @@ void duplicate_unplaced_0028e710(void* a0, u32 a1) {
     u8* s0 = (u8*)a0;
     u32 s1 = a1;
     func_00139d78(s0);
-    *(u32*)(s0 + 48) = s1;
+    ((Ta80Obj28e*)s0)->field_30 = s1;
 }
 
 extern "C" u32 func_0023aa18(...);
@@ -10944,8 +10947,8 @@ extern "C" u32 func_0023aa38(...);
 void duplicate_unplaced_0028eab8(void* a0, void* a1) {
     u8* s0 = (u8*)a1 + 24;
     u8* s1 = (u8*)a0;
-    *(u32*)(s1 + 36) = func_0023aa18(s0);
-    *(u32*)(s1 + 40) = func_0023aa38(s0);
+    ((Ta80Obj28e*)s1)->field_24 = func_0023aa18(s0);
+    ((Ta80Obj28e*)s1)->field_28 = func_0023aa38(s0);
 }
 
 void multiseq_set_field2c(void* a0, f32 a1);  // 0028eb00: moved to src/anon/unit_0028c878.cpp
@@ -10963,14 +10966,14 @@ void duplicate_unplaced_00290a10(void* a0, void* a1, void* a2) {
     void* s0 = a2;
     u32 v0 = func_001708f8(a1, (u32)-1);
     Tz__MenuFile__buildData((u32)s1, v0, (u32)s0);
-    *(u8*)(s1 + 16) = 1;
+    ((Ta80MenuFile*)s1)->built = 1;
 }
 
 u32 duplicate_unplaced_002925c0() {
     u32 v0 = func_00103eb0();
-    u32 a0 = *(u32*)(v0 + 4);
+    u32 a0 = ((Ta80Sys*)v0)->task_mgr;
     v0 = TASK_MANAGER__create_thread(a0, 0, 0x000222e0u, (u32)func_00292608, 4096u);
-    *(u32*)(v0 + 48) = (u32)D_00292620;
+    ((TASK*)v0)->exit_fn = (u32)D_00292620;
     return v0;
 }
 
@@ -10983,7 +10986,7 @@ void duplicate_unplaced_00293f78(u32 a0) {
         u32 base = 0x00360000u;
         u32 obj = *(u32*)(base + (s32)-2704);
         u32 vtbl = *(u32*)obj;
-        u32 fn = *(u32*)(vtbl + 4);
+        u32 fn = ((Ta80Vtbl*)vtbl)->slot_04;
         ((void(*)(u32, u32))fn)(obj, a0);
     }
 }
@@ -10996,7 +10999,7 @@ u32 duplicate_unplaced_00293fc0() {
 }
 
 u32 duplicate_unplaced_002943b0(void* a0) {
-    u32 d = *(u16*)((u8*)a0 + 4);
+    u32 d = ((Ta80BitIdx*)a0)->bit;
     u32 base = 0x00360000u;
     u32 table = *(u32*)(base + (s32)-2696);
     u32 off = (d >> 5) << 2;
@@ -11027,8 +11030,8 @@ void func_0029dd60() {
     u32 base = 0x00360000u;
     v0 = v0 << 1;
     v0 = v0 + *(u32*)(base + (s32)-2644);
-    v0 = jmdic_info3_entry((u32)(s16)*(u16*)(v0 + 8));
-    tmp = *(s8*)(v0 + 1);
+    v0 = jmdic_info3_entry((u32)(s16)((Ta80JmEnt*)v0)->id);
+    tmp = ((Ta80JmInfo3*)v0)->field_1;
     unitload_add_ids(&tmp, 1);
 }
 
@@ -11250,18 +11253,18 @@ u32 duplicate_unplaced_002beb90(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 void duplicate_unplaced_002bee58(u32* a0) {
     a0[0] = (u32)&func_00361980;
-    u32 t5 = *(u32*)((u8*)a0 + 36);
+    u32 t5 = (u32)((Ta80Obj2bee58*)a0)->child;
     u32 t7 = *(u32*)t5;
-    void (*fn)(u32) = (void(*)(u32))(*(u32*)(t7 + 12));
+    void (*fn)(u32) = (void(*)(u32))(((Ta80Vtbl*)t7)->slot_0c);
     fn(t5);
     a0[0] = (u32)&D_003637e0;
 }
 
 void duplicate_unplaced_002beea8(u32* a0) {
     a0[0] = (u32)&func_00361980;
-    u32 t5 = *(u32*)((u8*)a0 + 36);
+    u32 t5 = (u32)((Ta80Obj2bee58*)a0)->child;
     u32 t7 = *(u32*)t5;
-    void (*fn)(u32) = (void(*)(u32))(*(u32*)(t7 + 12));
+    void (*fn)(u32) = (void(*)(u32))(((Ta80Vtbl*)t7)->slot_0c);
     fn(t5);
     a0[0] = (u32)&D_003637e0;
     func_00105110((u32)a0);
@@ -11273,9 +11276,9 @@ void duplicate_unplaced_002bfaf0() {
 
     u32* p35 = (u32*)0x00350000;
     u32 t6 = *(u32*)((u8*)p35 + (s16)0xe948);
-    u32 t5 = *(u32*)(t6 + 2880);
-    u32 t7 = *(u32*)(t5 + 44);
-    *(u32*)(t5 + 44) = t7 & 0xFFFFFFFE;
+    u32 t5 = ((Ta80YsObj*)t6)->field_b40;
+    u32 t7 = ((Ta80B40*)t5)->flags;
+    ((Ta80B40*)t5)->flags = t7 & 0xFFFFFFFE;
 
     YS::EVENT::ControlOn();
     YS__EVENT__LayerOn();
@@ -11288,9 +11291,9 @@ void duplicate_unplaced_002bfb40() {
 
     u32* p35 = (u32*)0x00350000;
     u32 t6 = *(u32*)((u8*)p35 + (s16)0xe948);
-    u32 t5 = *(u32*)(t6 + 2880);
-    u32 t7 = *(u32*)(t5 + 44);
-    *(u32*)(t5 + 44) = t7 & 0xFFFFFFFE;
+    u32 t5 = ((Ta80YsObj*)t6)->field_b40;
+    u32 t7 = ((Ta80B40*)t5)->flags;
+    ((Ta80B40*)t5)->flags = t7 & 0xFFFFFFFE;
 
     YS::EVENT::ControlOn();
     YS__EVENT__LayerOn();
@@ -11333,15 +11336,15 @@ void duplicate_unplaced_002c5418(u32 a0) {
 void dk__WM_OBJ___OVR_pre_exec(u32 a0);  // 0x002c55b0: definition moved into src/anon/unit_002c53c8.cpp
 
 void duplicate_unplaced_002c5628(u32 a0) {
-    u32 v13 = *(u32*)(a0 + 264);
-    u32 v12 = *(u32*)(a0 + 268);
+    u32 v13 = ((Ta80YsObj*)a0)->flags_108;
+    u32 v12 = ((Ta80YsObj*)a0)->flags_10c;
 
     v13 &= 0xfffffffdu;
     v13 &= 0xffffffbfu;
     v12 &= 0xfffffeffu;
 
-    *(u32*)(a0 + 264) = v13;
-    *(u32*)(a0 + 268) = v12;
+    ((Ta80YsObj*)a0)->flags_108 = v13;
+    ((Ta80YsObj*)a0)->flags_10c = v12;
 }
 
 void worldmap__CameraManager__initialize(u32 a0);  // 0x002c6190: definition moved into src/worldmap/cameramanager.cpp
@@ -11382,7 +11385,7 @@ void duplicate_unplaced_002cff00(u32 a0) {
     func_001b3b70(a0);
     *(u32*)a0 = (u32)D_00361fc8;
     func_002cf268(a0 + 2800, 0);
-    *(u32*)(a0 + 1416) |= 0x08000000u;
+    ((Ta80YsObj*)a0)->flags_588 |= 0x08000000u;
     Ti__MGObj__clear_fields(a0);
 }
 
@@ -11446,19 +11449,19 @@ void duplicate_unplaced_002daa98(u32 a0, u32 a1, u32 a2) {
 
 void duplicate_unplaced_002dac50(u32 a0, u32 a1, u32 a2) {
     obj_init_field1416_bit800(a0, a1, 3, a2);  // obj_init_field1416_bit800
-    *(u32*)(a0 + 2836) = 0;
-    *(u8*)(a0 + 2840) = 0;
+    ((Ta80YsObj*)a0)->field_b14 = 0;
+    ((Ta80YsObj*)a0)->field_b18 = 0;
     *(u32*)a0 = (u32)D_003627c8;
-    *(u32*)(a0 + 2844) = 0;
+    ((Ta80YsObj*)a0)->field_b1c = 0;
     Ti__LFlag__set(a0 + 2800, 1, 0);
 }
 
 void duplicate_unplaced_002daca0(u32 a0, u32 a1, u32 a2) {
     obj_init_field1416_bit800(a0, a1, 3, a2);  // obj_init_field1416_bit800
-    *(u32*)(a0 + 2836) = 0;
-    *(u8*)(a0 + 2840) = 0;
+    ((Ta80YsObj*)a0)->field_b14 = 0;
+    ((Ta80YsObj*)a0)->field_b18 = 0;
     *(u32*)a0 = (u32)D_003627c8;
-    *(u32*)(a0 + 2844) = 0;
+    ((Ta80YsObj*)a0)->field_b1c = 0;
     Ti__LFlag__set(a0 + 2800, 1, 0);
 }
 
@@ -11505,7 +11508,7 @@ void func_002e9cb8(u8* a0, u32 a1, u32 a2);  // 002e9cb8: moved to src/anon/unit
 
 void duplicate_unplaced_002ead20(u32 a0, u32 a1) {
     u32 t6 = *(u32*)a0;
-    Fn_002ead20 fn = *(Fn_002ead20*)(t6 + 36);
+    Fn_002ead20 fn = (Fn_002ead20)((Ta80Vtbl*)t6)->slot_24;
     fn(a0, a1, 43);
 }
 
@@ -11520,7 +11523,7 @@ extern "C" u32 func_002cbed8(...);
 
 void duplicate_unplaced_002ecdb0(u32 a0) {
     u32 t6 = *(u32*)a0;
-    Fn_002ecdb0 fn = *(Fn_002ecdb0*)(t6 + 36);
+    Fn_002ecdb0 fn = (Fn_002ecdb0)((Ta80Vtbl*)t6)->slot_24;
     fn(a0);
 }
 
@@ -11529,7 +11532,7 @@ void duplicate_unplaced_002ecdf8(u32 a0, u32 a1) {
     u32 s1 = a1;
     func_00195858((void*)(s1 + 272), 60);
     u32 t6 = *(u32*)s0;
-    Fn_002ecdf8 fn = *(Fn_002ecdf8*)(t6 + 36);
+    Fn_002ecdf8 fn = (Fn_002ecdf8)((Ta80Vtbl*)t6)->slot_24;
     fn(s0, s1);
 }
 
@@ -11538,7 +11541,7 @@ void duplicate_unplaced_002ece48(u32 a0, u32 a1) {
     u32 s1 = a1;
     func_00195858((void*)(s1 + 272), 63);
     u32 t6 = *(u32*)s0;
-    Fn_002ece48 fn = *(Fn_002ece48*)(t6 + 36);
+    Fn_002ece48 fn = (Fn_002ece48)((Ta80Vtbl*)t6)->slot_24;
     fn(s0, s1);
 }
 
@@ -11553,19 +11556,19 @@ void Ts__TRINITY_SHOT_OBJ__Ensure();  // 0x002ed478: definition moved into src/a
 void duplicate_unplaced_002ed508(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 s1 = a2;
     u32 s0 = a0;
-    obj_init_from_src(s0, *(u32*)(a1 + 2548), a3, a4);  // obj_init_from_src
-    *(u32*)(s0 + 80) = s1;
+    obj_init_from_src(s0, ((Ta80YsObj*)a1)->field_9f4, a3, a4);  // obj_init_from_src
+    ((Ta80Obj2ed508*)s0)->field_50 = s1;
     func_00190128(s0 + 100);
-    *(u32*)(s0 + 120) = 0;
+    ((Ta80Obj2ed508*)s0)->field_78 = 0;
 }
 
 void duplicate_unplaced_002ed558(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 s1 = a2;
     u32 s0 = a0;
-    obj_init_from_src(s0, *(u32*)(a1 + 2548), a3, a4);  // obj_init_from_src
-    *(u32*)(s0 + 80) = s1;
+    obj_init_from_src(s0, ((Ta80YsObj*)a1)->field_9f4, a3, a4);  // obj_init_from_src
+    ((Ta80Obj2ed508*)s0)->field_50 = s1;
     func_00190128(s0 + 100);
-    *(u32*)(s0 + 120) = 0;
+    ((Ta80Obj2ed508*)s0)->field_78 = 0;
 }
 
 void func_002edaf8(f32* a0);  // 0x002edaf8: definition moved into src/anon/unit_002ecdb0.cpp
@@ -11582,17 +11585,17 @@ void func_002edfa8(u32* a0, u32 a1);  // 0x002edfa8: definition moved into src/a
 
 void duplicate_unplaced_002f0798(u32* a0) {
     u32 t7 = a0[0];
-    u32 v0 = func_0010c7e8(*(u32*)(t7 + 4));
+    u32 v0 = func_0010c7e8(((Ta80Obj2f0798*)t7)->field_4);
     u32 t6 = *(u32*)v0;
-    Fn_002f0798 fn = *(Fn_002f0798*)(t6 + 40);
+    Fn_002f0798 fn = (Fn_002f0798)((Ta80Vtbl*)t6)->slot_28;
     fn(v0);
 }
 
 void duplicate_unplaced_002f07c8(u32* a0) {
     u32 t7 = a0[0];
-    u32 v0 = func_0010c7e8(*(u32*)(t7 + 4));
+    u32 v0 = func_0010c7e8(((Ta80Obj2f0798*)t7)->field_4);
     u32 t6 = *(u32*)v0;
-    Fn_002f07c8 fn = *(Fn_002f07c8*)(t6 + 44);
+    Fn_002f07c8 fn = (Fn_002f07c8)((Ta80Vtbl*)t6)->slot_2c;
     fn(v0);
 }
 
@@ -11720,14 +11723,12 @@ f32 kn__Friend__getMoveSpeed(u8* a0, u32 a1);  // 0x0010e7e0: definition moved i
 void kn_friend_clear_action_history(u8* a0);  // 0x0010eee8: definition moved into src/anon/unit_0010dee8.cpp
 
 void duplicate_unplaced_0010ef28(u8* a0, u32 a1) {
-    u32 t7;
-    u8* t6 = a0 + 8;
-    t7 = *(u32*)(t6 + 0xc50);
-    *(u32*)(t6 + 0xc54) = t7;
-    t6 = a0 + 4;
-    t7 = *(u32*)(t6 + 0xc50);
-    *(u32*)(t6 + 0xc54) = t7;
-    *(u32*)(a0 + 0xc54) = a1;
+    Ta80Obj10ef28* o = (Ta80Obj10ef28*)a0;
+    s32 i;
+    for (i = 2; i > 0; i--) {
+        o->hist[i] = o->hist[i - 1];
+    }
+    o->hist[0] = a1;
 }
 
 s32 kn_ability_info_ability2index(u32 a0);  // 0x00114690: definition moved into src/anon/unit_001142a0.cpp
@@ -11746,50 +11747,50 @@ void kn__Motion__clearIKAdjustResult(u32 a0);  // 0x00127cf8: definition moved i
 void kn__Vif1PacketBuffer__swapBuffer(u32 a0);  // 0x00133690: definition moved into src/anon/unit_00131418.cpp
 
 u32 duplicate_unplaced_00133938(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
-    *(u8*)(*(u32*)(a0 + 0) + 2) = 0;
-    *(u32*)(*(u32*)(a0 + 0) + 8) = a3;
-    *(u32*)(*(u32*)(a0 + 0) + 12) = a4;
-    *(u8*)(*(u32*)(a0 + 0) + 3) = 32;
-    *(u32*)(*(u32*)(a0 + 0) + 4) = a1;
+    ((Ta80PktTag*)*(u32*)a0)->field_2 = 0;
+    ((Ta80PktTag*)*(u32*)a0)->field_8 = a3;
+    ((Ta80PktTag*)*(u32*)a0)->field_c = a4;
+    ((Ta80PktTag*)*(u32*)a0)->field_3 = 32;
+    ((Ta80PktTag*)*(u32*)a0)->field_4 = a1;
     volatile u32* q = (volatile u32*)a0;
     u32 t7 = q[0];
-    *(volatile u16*)(t7 + 0) = (u16)a2;
+    *(volatile u16*)t7 = (u16)a2;
     u32 v0 = q[0];
-    *(u32*)(a0 + 0) = a1;
+    *(u32*)a0 = a1;
     return v0 + 16;
 }
 
 u32 duplicate_unplaced_00133980(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 ofs = a2 << 4;
-    *(u8*)(*(u32*)(a0 + 0) + 2) = 0;
-    *(u32*)(*(u32*)(a0 + 0) + 8) = a3;
-    *(u32*)(*(u32*)(a0 + 0) + 12) = a4;
-    *(u8*)(*(u32*)(a0 + 0) + 3) = 80;
-    *(u32*)(*(u32*)(a0 + 0) + 4) = a1;
+    ((Ta80PktTag*)*(u32*)a0)->field_2 = 0;
+    ((Ta80PktTag*)*(u32*)a0)->field_8 = a3;
+    ((Ta80PktTag*)*(u32*)a0)->field_c = a4;
+    ((Ta80PktTag*)*(u32*)a0)->field_3 = 80;
+    ((Ta80PktTag*)*(u32*)a0)->field_4 = a1;
     volatile u32* q = (volatile u32*)a0;
     u32 t7 = q[0];
-    *(volatile u16*)(t7 + 0) = (u16)a2;
+    *(volatile u16*)t7 = (u16)a2;
     u32 v0 = q[0];
     u32 next = v0 + ofs;
     next += 16;
     v0 += 16;
-    *(u32*)(a0 + 0) = next;
+    *(u32*)a0 = next;
     return v0;
 }
 
 u32 duplicate_unplaced_001339d0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 v0 = a1;
-    *(u8*)(*(u32*)(a0 + 0) + 2) = 0;
-    *(u32*)(*(u32*)(a0 + 0) + 8) = a3;
-    *(u32*)(*(u32*)(a0 + 0) + 12) = a4;
-    *(u8*)(*(u32*)(a0 + 0) + 3) = 48;
-    *(u32*)(*(u32*)(a0 + 0) + 4) = a1;
+    ((Ta80PktTag*)*(u32*)a0)->field_2 = 0;
+    ((Ta80PktTag*)*(u32*)a0)->field_8 = a3;
+    ((Ta80PktTag*)*(u32*)a0)->field_c = a4;
+    ((Ta80PktTag*)*(u32*)a0)->field_3 = 48;
+    ((Ta80PktTag*)*(u32*)a0)->field_4 = a1;
     volatile u32* q = (volatile u32*)a0;
     u32 t5 = q[0];
-    *(volatile u16*)(t5 + 0) = (u16)a2;
+    *(volatile u16*)t5 = (u16)a2;
     u32 t7 = q[0];
     t7 += 16;
-    *(u32*)(a0 + 0) = t7;
+    *(u32*)a0 = t7;
     return v0;
 }
 
@@ -11826,7 +11827,7 @@ void duplicate_unplaced_001387f8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s1 = a3;
     YI__SEQUENCE__Init(a0 + 24);
     func_00138c10(s0, s1);
-    *(u32*)(s0 + 392) = 0xFFFFFFFFu;
+    ((Ta80Obj1387f8*)s0)->field_188 = 0xFFFFFFFFu;
 }
 
 void dk__COMMAND_DRAW__releaseRowsIfCountChanged(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0013c900: definition moved into src/anon/unit_0013a8b8.cpp
@@ -11872,13 +11873,13 @@ void pointlight_set_attenuation(f32 a0, f32 a1, f32 a2);  // 0x001535f0: definit
 void pointlight_exit();  // 0x001537f8: definition moved into src/anon/unit_00153678.cpp
 
 void duplicate_unplaced_00155410(u8* a0) {
-    u32 p15 = *(u32*)(a0 + 52);
-    u32 p14 = *(u32*)(p15 + 1164);
+    u32 p15 = ((Ta80GaugeFriend*)a0)->field_34;
+    u32 p14 = ((Ta80Gf34*)p15)->field_48c;
     u32 v = *(u32*)p14;
-    *(u32*)(a0 + 40) = v;
-    u32 m = (*(u32*)(a0 + 36) = v, dk__GAUGE_FRIEND__getBaseSqNum((u32)a0));  // field24_state_code
+    ((Ta80GaugeFriend*)a0)->field_28 = v;
+    u32 m = (((Ta80GaugeFriend*)a0)->field_24 = v, dk__GAUGE_FRIEND__getBaseSqNum((u32)a0));  // field24_state_code
     func_00138c10(a0 + 916, m);
-    func_00154408((u32)(a0 + 64), *(u32*)(a0 + 24));
+    func_00154408((u32)(a0 + 64), ((Ta80GaugeFriend*)a0)->field_18);
 }
 
 // 001570d0: moved to src/anon/unit_00153ea0.cpp
@@ -11908,7 +11909,7 @@ void duplicate_unplaced_0015b4c0(u32 a0) {
 
 void duplicate_unplaced_001618b8() {
     u8* p = (u8*)func_00102c18(1, 0x00016b48u, &D_001dda78);
-    *(u32*)(p + 48) = (u32)&D_001ddb30;
+    ((TASK*)p)->exit_fn = (u32)&D_001ddb30;
 }
 
 void dk__Camera__singleAfter2CameraTask(u32 a0);  // 0x00161c20: definition moved into src/anon/unit_001614e8.cpp
@@ -11964,10 +11965,10 @@ void func_001a1a50(u32 a0, u32 a1);  // 0x001a1a50: definition moved into src/an
 s32 sheet_drive_gauge_level(u32 a0);  // 0x001a1c30: definition moved into src/anon/unit_0019fb70.cpp
 
 void duplicate_unplaced_001a1c70(u32 a0) {
-    *(u8*)(a0 + 0x1B0) = 100;
-    *(u8*)(a0 + 0x1B1) = *(u8*)(a0 + 0x1B2);
-    *(u32*)(a0 + 0x1B4) = 0;
-    *(u32*)(a0 + 0x1B8) = 0;
+    ((Ta80Obj1a1c70*)a0)->field_1b0 = 100;
+    ((Ta80Obj1a1c70*)a0)->field_1b1 = ((Ta80Obj1a1c70*)a0)->field_1b2;
+    ((Ta80Obj1a1c70*)a0)->field_1b4 = 0;
+    ((Ta80Obj1a1c70*)a0)->field_1b8 = 0;
 }
 
 extern "C" void func_001a1c90(u32, u32, s32) asm("_ZN2YS5SHEET11start_driveEii");
@@ -12045,7 +12046,7 @@ u32 duplicate_unplaced_001a84f0(void) {
 
 void duplicate_unplaced_001a8548(void) {
     u32 p = YS__TREASURE__GetInfo();
-    dk__TREASURE_INFO__openBoxInfo(*(u32*)(p + 0), *(u32*)(p + 8));
+    dk__TREASURE_INFO__openBoxInfo(((Ta80TreasureInfo*)p)->field_0, ((Ta80TreasureInfo*)p)->field_8);
 }
 #undef YS__TREASURE__GetInfo
 
@@ -12062,7 +12063,7 @@ u32 duplicate_unplaced_001a91c8(u32 a0) {
 }
 
 u32 duplicate_unplaced_001aa6f0(u32 a0, u32 a1) {
-    u32 v = ((a1 >> 24) * (u32)*(u8*)(a0 + 0x3F)) >> 7;
+    u32 v = ((a1 >> 24) * (u32)((Ta80Obj1aa6f0*)a0)->alpha) >> 7;
     if (v > 0xFFu) {
         v = 0xFFu;
     }
@@ -12132,10 +12133,10 @@ void duplicate_unplaced_001ac660(u32 a0) {
 // 001ac728: moved to src/anon/unit_001abb28.cpp
 
 void duplicate_unplaced_001ad3e0(u32 a0) {
-    u32 a3 = *(u32*)(a0 + 92) >> 1;
-    u32 t0 = *(u32*)(a0 + 96) >> 1;
-    u32 a1 = *(u32*)(a0 + 4);
-    u32 a2 = *(u32*)(a0 + 8);
+    u32 a3 = ((Ta80WinBase*)a0)->w >> 1;
+    u32 t0 = ((Ta80WinBase*)a0)->h >> 1;
+    u32 a1 = ((Ta80WinBase*)a0)->x;
+    u32 a2 = ((Ta80WinBase*)a0)->y;
     {
         u32 t1 = a1;
         u32 t2 = a3;
@@ -12205,13 +12206,13 @@ u32 YS__ACTION_CARPET__calc_movement(u8* a0);  // 0x001b2b58: definition moved i
 void duplicate_unplaced_001b3bb8(u8* a0) {
     u8* s0 = a0;
     YS__BTLOBJ__ctor_base((u32)s0);
-    u32 v = *(u32*)(s0 + 1420);
+    u32 v = ((Ta80YsObj*)s0)->flags_58c;
     u32 p = (u32)((u8*)&D_00350000 + 4352u);
-    *(u32*)(s0 + 2796) = 0;
+    ((Ta80YsObj*)s0)->field_aec = 0;
     v |= 2;
-    *(u32*)(s0 + 0) = p;
-    *(u32*)(s0 + 1420) = v;
-    *(u32*)(s0 + 2788) = 0;
+    ((Ta80YsObj*)s0)->vtbl = p;
+    ((Ta80YsObj*)s0)->flags_58c = v;
+    ((Ta80YsObj*)s0)->field_ae4 = 0;
 }
 
 void YS__PIERROT__set_attacker(u8* a0, u32 a1);  // 0x001b3cb0: definition moved into src/anon/unit_001b2780.cpp
@@ -12228,7 +12229,7 @@ void YS__LIMIT__ComboHit();  // 0x001b5ab0: definition moved into src/anon/unit_
 
 void duplicate_unplaced_001b6c60(u8* a0) {
     u8* s0 = a0;
-    func_001b0330(*(u32*)(a0 + 2488));
+    func_001b0330(((Ta80YsObj*)a0)->field_9b8);
     u8* b = (u8*)0x00330000;
     b[-4012] = 0;
     u32 p = func_001050d8(32);
@@ -12292,20 +12293,20 @@ void YS__FIELD_COMMAND__init_field(u8* a0);  // 0x001bde88: definition moved int
 void duplicate_unplaced_001bdf38(u32 a0) {
     u32 s0 = a0;
     func_001bd2d0(s0);
-    u32 a1 = *(u32*)(s0 + 2724);
+    u32 a1 = ((Ta80YsObj*)s0)->cmd_aa4;
     YS__PLAYER_COMMAND__open(s0, a1, 0);
 }
 
 void duplicate_unplaced_001befa8(u32 a0) {
     u32 s0 = a0;
     func_001bdc18(s0);
-    u32 a1 = *(u32*)(s0 + 2724);
+    u32 a1 = ((Ta80YsObj*)s0)->cmd_aa4;
     YS__PLAYER_COMMAND__open(s0, a1, 0);
 }
 
 void duplicate_unplaced_001befd8(u32 a0, u32 a1, u32 a2) {
-    *(u32*)(a0 + 2728) = a1;
-    *(u32*)(a0 + 2732) = a2;
+    ((Ta80YsObj*)a0)->field_aa8 = a1;
+    ((Ta80YsObj*)a0)->field_aac = a2;
     u32 s0 = a0;
     YS__PLAYER_COMMAND__close_all(s0);
     YS__PLAYER_COMMAND__open(s0, 10, 0);
@@ -12315,7 +12316,7 @@ u32 duplicate_unplaced_001bf140(u32 a0, u32 a1) {
     if (a1 == 0) {
         return 0;
     }
-    u32 t6 = *(u32*)(a0 + 2736);
+    u32 t6 = ((Ta80YsObj*)a0)->cmd_mask;
     u32 t7 = 1u << a1;
     t6 &= t7;
     return (u32)(0 < t6);
@@ -12346,8 +12347,8 @@ u32 duplicate_unplaced_001c4170() {
 }
 
 void duplicate_unplaced_001c6c60(u8* a0) {
-    *(u8*)(a0 + 21) = 0;
-    *(u32*)(a0 + 84) = (u32)&D_001c6a28;
+    ((Ta80Obj1c6c60*)a0)->field_15 = 0;
+    ((Ta80Obj1c6c60*)a0)->field_54 = (u32)&D_001c6a28;
 }
 
 // 001c71b8: moved to src/anon/unit_001c7148.cpp (linked unit)
@@ -12432,18 +12433,18 @@ u32 duplicate_unplaced_001d3f98(u8* a0) {
 }
 
 u32 duplicate_unplaced_001d4528(u8* a0) {
-    return (s32)YS__ITEM__GetNum(*(u16*)(a0 + 42), a0[1]) > 0;
+    return (s32)YS__ITEM__GetNum(((Ta80Obj1d4528*)a0)->item, a0[1]) > 0;
 }
 
 void YS__LIMIT_TABLE__update_score(u8* a0, u32 a1);  // 0x001d4570: definition moved into src/anon/unit_001d3c08.cpp
 
 void duplicate_unplaced_001d4dc0(u8* a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)(a0 + 568) = a1;
-    *(u32*)(a0 + 24) = 9999;
-    *(u32*)(a0 + 572) = a2;
-    *(u32*)(a0 + 576) = a3;
-    *(u32*)(a0 + 44) = 0;
-    ((void (*)(u8*))(*(u32*)(*(u32*)a0 + 4)))(a0);
+    ((Ta80Obj1d4dc0*)a0)->field_238 = a1;
+    ((Ta80Obj1d4dc0*)a0)->field_18 = 9999;
+    ((Ta80Obj1d4dc0*)a0)->field_23c = a2;
+    ((Ta80Obj1d4dc0*)a0)->field_240 = a3;
+    ((Ta80Obj1d4dc0*)a0)->field_2c = 0;
+    ((void (*)(u8*))(((Ta80VObj*)a0)->vt->slot_04))(a0);
 }
 
 u32 func_001d4ff0(u8* a0);  // 0x001d4ff0: definition moved into src/anon/unit_001d4f40.cpp
@@ -12451,7 +12452,7 @@ u32 func_001d4ff0(u8* a0);  // 0x001d4ff0: definition moved into src/anon/unit_0
 void duplicate_unplaced_001d5030(u32 a0) {
     D_00352768 = a0;
     u32 v0 = bar_find_nth(a0, 2, 0);  // entry_array_find_nth
-    D_01d5ba68 = *(u32*)(v0 + 8);
+    D_01d5ba68 = ((Ta80BarEnt*)v0)->field_8;
 }
 
 u32 duplicate_unplaced_001d5668(u32 a0) {
@@ -12496,17 +12497,17 @@ u32 func_001d9d88(u8* a0);  // 0x001d9d88: definition moved into src/anon/unit_0
 void duplicate_unplaced_001d9eb0(u8* a0, u32 a1, u32 a2) {
     u8* s0 = a0;
     YS__STDOBJ__STDOBJ_base((u32)a0, a1, 10, a2);
-    *(u32*)(s0 + 2552) = 0;
-    *(u32*)(s0 + 2548) = 0;
-    *(u32*)(s0 + 0) = (u32)&D_00352908;
+    ((Ta80YsObj*)s0)->field_9f8 = 0;
+    ((Ta80YsObj*)s0)->field_9f4 = 0;
+    ((Ta80YsObj*)s0)->vtbl = (u32)&D_00352908;
 }
 
 void duplicate_unplaced_001d9ef0(u8* a0, u32 a1, u32 a2) {
     u8* s0 = a0;
     YS__STDOBJ__STDOBJ_base((u32)a0, a1, 10, a2);
-    *(u32*)(s0 + 2552) = 0;
-    *(u32*)(s0 + 2548) = 0;
-    *(u32*)(s0 + 0) = (u32)&D_00352908;
+    ((Ta80YsObj*)s0)->field_9f8 = 0;
+    ((Ta80YsObj*)s0)->field_9f4 = 0;
+    ((Ta80YsObj*)s0)->vtbl = (u32)&D_00352908;
 }
 
 u32 player_exists_and_can_control();  // 0x001db200: definition moved into src/anon/unit_001d9d00.cpp
@@ -12514,8 +12515,8 @@ u32 player_exists_and_can_control();  // 0x001db200: definition moved into src/a
 u32 duplicate_unplaced_001dc488(u32 a0) {
     u32 a1 = a0;
     u32 a0g = D_01d5bb00;
-    u32 t15 = *(u32*)(a0g + 0);
-    u32 fn = *(u32*)(t15 + 0);
+    u32 t15 = (u32)((Ta80VObj*)a0g)->vt;
+    u32 fn = ((Ta80Vtbl*)t15)->slot_00;
     return ((u32 (*)(u32, u32, u32))fn)(a0g, a1, 0);
 }
 

@@ -63,7 +63,8 @@ struct YsPlayerObj {
     };
     f32 field_f4;               // 0x0f4
     f32 field_f8;               // 0x0f8
-    u8 pad_0xfc[0x10];
+    u8 pad_0xfc[0xc];
+    u32 flags_108;              // 0x108
     u32 flags_10c;              // 0x10c
     u8 pad_0x110[0x30];
     u8 motion_140[0x14];        // 0x140 start of the motion sub-object (YsMotion)
@@ -74,7 +75,9 @@ struct YsPlayerObj {
     void* field_2d4;            // 0x2d4 callback (motion_140 + 0x194)
     u8 pad_0x2d8[0x1b4];
     YsPlayerSheet* sheet;       // 0x48c YS::SHEET
-    u8 pad_0x490[0xf8];
+    u8 pad_0x490[0xb0];
+    f32 field_540[4];           // 0x540 vector
+    u8 pad_0x550[0x38];
     u32 flags_588;              // 0x588
     u8 pad_0x58c[0x44];
     f32 field_5d0[4];           // 0x5d0 vector (barrier effect position)
@@ -108,7 +111,9 @@ YS_CHECK_OFFSET(YsPlayerObj, field_c, 0xc);
 YS_CHECK_OFFSET(YsPlayerObj, field_20, 0x20);
 YS_CHECK_OFFSET(YsPlayerObj, field_f0, 0xf0);
 YS_CHECK_OFFSET(YsPlayerObj, field_f8, 0xf8);
+YS_CHECK_OFFSET(YsPlayerObj, flags_108, 0x108);
 YS_CHECK_OFFSET(YsPlayerObj, flags_10c, 0x10c);
+YS_CHECK_OFFSET(YsPlayerObj, field_540, 0x540);
 YS_CHECK_OFFSET(YsPlayerObj, motion_140, 0x140);
 YS_CHECK_OFFSET(YsPlayerObj, field_154, 0x154);
 YS_CHECK_OFFSET(YsPlayerObj, flags_160, 0x160);

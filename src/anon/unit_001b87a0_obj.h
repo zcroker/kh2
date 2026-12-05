@@ -65,9 +65,12 @@ U1B87A0_CHECK(U1b87a0WorldFlag, code_ofs, 0xc);
 
 // Item table entry (YS__ITEM_TABLE__Get).
 struct U1b87a0ItemEntry {
-    u8 pad_0x0[0x10];
+    u8 pad_0x0[0x8];
+    u16 message_id;           // 0x08 passed to func_00192048 (message lookup)
+    u8 pad_0xa[0x6];
     u16 command_id;           // 0x10 passed to YS__COMMAND_ELEM__Get
 };
+U1B87A0_CHECK(U1b87a0ItemEntry, message_id, 0x8);
 U1B87A0_CHECK(U1b87a0ItemEntry, command_id, 0x10);
 
 // YS::COMMAND_ELEM (YS__COMMAND_ELEM__Get).

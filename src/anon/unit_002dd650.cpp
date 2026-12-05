@@ -1,5 +1,6 @@
 // Linked unit 0x002dd650-0x002ddbf0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "unit_002dd650_structs.hpp"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
 #include "../harata/libdk/ft4.hpp"
@@ -92,9 +93,9 @@ void Ti__MGJumpPlayer___OVR_initialize(u8* p) asm("Ti__MGJumpPlayer___OVR_initia
 void Ti__MGJumpPlayer___OVR_initialize(u8* p) {
     func_001780d8(p);
     func_00198860(p, 8);
-    *(Vq*)(p + 3056) = *(Vq*)(p + 1344);
+    *(Vq*)((MgJumpPlayer*)p)->field_bf0 = *(Vq*)((MgJumpPlayer*)p)->player.field_540;
     func_0017a7d8(p);
-    *(f32*)(p + 3072) = 1.0f;
+    ((MgJumpPlayer*)p)->field_c00 = 1.0f;
 }
 }  // namespace n002dd730
 
@@ -107,8 +108,8 @@ void Ti__MGPlayer___OVR_pre_exec(void*) asm("Ti__MGPlayer___OVR_pre_exec");
 void YS__OBJ__VTABLE_MGJumpPlayer__pre_exec(u8* p) asm("YS__OBJ__VTABLE_MGJumpPlayer__pre_exec");
 void YS__OBJ__VTABLE_MGJumpPlayer__pre_exec(u8* p) {
     Ti__MGPlayer___OVR_pre_exec(p);
-    u8* d = p + 3056;
-    u8* s = p + 1344;
+    u8* d = (u8*)((MgJumpPlayer*)p)->field_bf0;
+    u8* s = (u8*)((MgJumpPlayer*)p)->player.field_540;
     if (d != s) {
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
     }
@@ -120,7 +121,7 @@ namespace n002dd7d0 {
 typedef struct V4 { f32 x, y, z, w; } V4;
 void YS__PLAYER___OVR_exec(void*) asm("YS__PLAYER___OVR_exec");
 void YS__OBJ__set_movement(f32, void*, void*) asm("YS__OBJ__set_movement");
-u8* func_002dc7c8(s32) asm("func_002dc7c8");
+MgJumpConfig* func_002dc7c8(s32) asm("func_002dc7c8");
 f32 func_002dc808(s32) asm("func_002dc808");
 f32 fabsf(f32) asm("fabsf");
 extern s32 D_00361f60 asm("D_00361f60");
@@ -133,27 +134,27 @@ void Ti__MGJumpPlayer___OVR_exec(u8* p) {
     s32 id = D_00361f60;
     V4 v;
     f32 s = func_002dc808(id) * 10.0f;
-    V4* dir = (V4*)(*(u8**)(p + 0xb44) + 0xa30);
+    V4* dir = (V4*)((MgJumpPlayer*)p)->player.command->field_a30;
     v.w = v.z = v.y = 0.0f;
     v.x = dir->x;
     YS__OBJ__set_movement(s, p, &v);
-    if (*(u32*)(*(u8**)(p + 0xb44) + 8) & 2) {
-        *(u32*)(p + 0x108) |= 0x10000;
+    if (((MgJumpPlayer*)p)->player.command->flags_8 & 2) {
+        ((MgJumpPlayer*)p)->player.flags_108 |= 0x10000;
     }
-    u8* prm = func_002dc7c8(id);
-    f32* lo = (f32*)(func_002dc7c8(id) + 0x98);
-    f32* hi = (f32*)(func_002dc7c8(id) + 0x9c);
-    if (fabsf(*(f32*)(*(u8**)(p + 0xb44) + 0xa34)) < 0.1f) {
-        f32 d = 1.0f - *(f32*)(p + 0xc00);
-        f32 m = (fabsf(d) < *(f32*)(prm + 0x94)) ? fabsf(d) : *(f32*)(prm + 0x94);
-        if (d < 0.0f) *(f32*)(p + 0xc00) = *(f32*)(p + 0xc00) - m;
-        else *(f32*)(p + 0xc00) = *(f32*)(p + 0xc00) + m;
+    MgJumpConfig* prm = func_002dc7c8(id);
+    f32* lo = &func_002dc7c8(id)->field_98;
+    f32* hi = &func_002dc7c8(id)->field_9c;
+    if (fabsf(((MgJumpPlayer*)p)->player.command->field_a30[1]) < 0.1f) {
+        f32 d = 1.0f - ((MgJumpPlayer*)p)->field_c00;
+        f32 m = (fabsf(d) < prm->field_94) ? fabsf(d) : prm->field_94;
+        if (d < 0.0f) ((MgJumpPlayer*)p)->field_c00 = ((MgJumpPlayer*)p)->field_c00 - m;
+        else ((MgJumpPlayer*)p)->field_c00 = ((MgJumpPlayer*)p)->field_c00 + m;
     } else {
-        *(f32*)(p + 0xc00) = *(f32*)(p + 0xc00) + *(f32*)(*(u8**)(p + 0xb44) + 0xa34) * *(f32*)(prm + 0x94);
+        ((MgJumpPlayer*)p)->field_c00 = ((MgJumpPlayer*)p)->field_c00 + ((MgJumpPlayer*)p)->player.command->field_a30[1] * prm->field_94;
     }
-    f32 c = *(f32*)(p + 0xc00);
-    if (c < *lo) *(f32*)(p + 0xc00) = *lo;
-    else if (*hi < c) *(f32*)(p + 0xc00) = *hi;
+    f32 c = ((MgJumpPlayer*)p)->field_c00;
+    if (c < *lo) ((MgJumpPlayer*)p)->field_c00 = *lo;
+    else if (*hi < c) ((MgJumpPlayer*)p)->field_c00 = *hi;
 }
 }  // namespace n002dd7d0
 
@@ -169,7 +170,7 @@ void mgjumpplayer_override_cmd565(u32 a0) {
     u32 scratch[8];
     func_00190128(scratch);
     func_00190878(scratch, a0, 0);
-    YS__PLAYER_COMMAND__override(*(u32*)(a0 + 0xb44), 1, 565, scratch, 1, 100);
+    YS__PLAYER_COMMAND__override((u32)((YsPlayerObj*)a0)->command, 1, 565, scratch, 1, 100);
 }
 }  // namespace n002dd968
 
@@ -212,7 +213,7 @@ struct K { void** vt; u8 pad[80]; u8 b84; u8 pad2[7]; f32 f92; };
 void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 
 void func_002dd9c0(u8* p) asm("func_002dd9c0");
-void func_002dd9c0(u8* p) { *(u32*)(p + 264) |= 0x10000; }
+void func_002dd9c0(u8* p) { ((YsPlayerObj*)p)->flags_108 |= 0x10000; }
 }  // namespace n002dd9c0
 
 // 002dd9d8 (was never written: gap function)
@@ -275,12 +276,12 @@ void Ti__MGJumpGimObj__MGJumpGimObj_2(u8* o, Word* p, s32 c)
 {
     obj_init_field1416_bit800(o, p, 3, c);  // obj_init_field1416_bit800
     *(u8**)o = D_00362b68;
-    *(f32*)(o + 2840) = 300.0f;
+    ((MgJumpGimObj*)o)->field_b18 = 300.0f;
     switch (p->u) {
-    case 1637: *(s32*)(o + 2836) = 1; break;
-    case 1636: *(s32*)(o + 2836) = 2; break;
-    case 1638: *(s32*)(o + 2836) = 0; break;
-    case 1639: *(s32*)(o + 2836) = 3; break;
+    case 1637: ((MgJumpGimObj*)o)->field_b14 = 1; break;
+    case 1636: ((MgJumpGimObj*)o)->field_b14 = 2; break;
+    case 1638: ((MgJumpGimObj*)o)->field_b14 = 0; break;
+    case 1639: ((MgJumpGimObj*)o)->field_b14 = 3; break;
     }
 }
 }  // namespace n002dd9e0
@@ -297,12 +298,12 @@ void Ti__MGJumpGimObj__MGJumpGimObj(u8* o, U20* a1, u32 a2) asm("Ti__MGJumpGimOb
 void Ti__MGJumpGimObj__MGJumpGimObj(u8* o, U20* a1, u32 a2) {
     obj_init_field1416_bit800(o, a1, 3, a2);  // obj_init_field1416_bit800
     *(u32*)o = (u32)&D_00362b68;
-    *(f32*)(o + 2840) = 300.0f;
+    ((MgJumpGimObj*)o)->field_b18 = 300.0f;
     switch (a1->id) {
-    case 1636: *(s32*)(o + 2836) = 2; break;
-    case 1637: *(s32*)(o + 2836) = 1; break;
-    case 1638: *(s32*)(o + 2836) = 0; break;
-    case 1639: *(s32*)(o + 2836) = 3; break;
+    case 1636: ((MgJumpGimObj*)o)->field_b14 = 2; break;
+    case 1637: ((MgJumpGimObj*)o)->field_b14 = 1; break;
+    case 1638: ((MgJumpGimObj*)o)->field_b14 = 0; break;
+    case 1639: ((MgJumpGimObj*)o)->field_b14 = 3; break;
     }
 }
 }  // namespace n002dda88

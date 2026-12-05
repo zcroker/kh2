@@ -17,7 +17,9 @@ struct MgJumpConfig {
     f32 field_74;           // 0x74
     u8 pad_0x78[0x18];
     f32 field_90;           // 0x90, stored to K::f92 when the flag is clear
-    u8 pad_0x94[0xc];
+    f32 field_94;           // 0x94, step size used by MGJumpPlayer::exec
+    f32 field_98;           // 0x98, lower clamp of MGJumpPlayer field_c00
+    f32 field_9c;           // 0x9c, upper clamp of MGJumpPlayer field_c00
     f32 field_a0;           // 0xa0
     f32 field_a4;           // 0xa4
     f32 field_a8;           // 0xa8
@@ -47,6 +49,8 @@ struct MgJumpConfig {
 MJ_CHECK(MgJumpConfig, field_10, 0x10);
 MJ_CHECK(MgJumpConfig, field_40, 0x40);
 MJ_CHECK(MgJumpConfig, field_74, 0x74);
+MJ_CHECK(MgJumpConfig, field_94, 0x94);
+MJ_CHECK(MgJumpConfig, field_9c, 0x9c);
 MJ_CHECK(MgJumpConfig, field_90, 0x90);
 MJ_CHECK(MgJumpConfig, field_a0, 0xa0);
 MJ_CHECK(MgJumpConfig, freeze_time, 0xac);
@@ -135,11 +139,15 @@ MJ_CHECK(ActPoJump, field_54, 0x54);
 // Ti::MGJumpGimObj (partial view): common Ti::MG* object prefix plus the freeze timer.
 struct MgJumpGimObj {
     HM_OBJ_FIELDS
-    u8 pad_0xb14[0xe0];
+    s32 field_b14;          // 0xb14, 0..3 chosen from the entry id (1636..1639) by the constructor
+    f32 field_b18;          // 0xb18, 300.0 after construction
+    u8 pad_0xb1c[0xd8];
     f32 freeze_time;        // 0xbf4, set from MgJumpConfig::freeze_time by MGJumpGimObj::freeze
 };
 MJ_CHECK(MgJumpGimObj, flags, 0x108);
 MJ_CHECK(MgJumpGimObj, lflag, 0xaf0);
+MJ_CHECK(MgJumpGimObj, field_b14, 0xb14);
+MJ_CHECK(MgJumpGimObj, field_b18, 0xb18);
 MJ_CHECK(MgJumpGimObj, freeze_time, 0xbf4);
 
 #endif

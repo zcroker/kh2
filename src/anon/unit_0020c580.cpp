@@ -1,5 +1,6 @@
 // Linked unit 0x0020c580-0x0020d178 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "unit_0020c580_structs.hpp"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
 #include "../harata/libdk/ft4.hpp"
@@ -68,17 +69,17 @@ void func_0020c6c0(u8* base, u8* d, CtxG* c) {
     u8* b = base + c->off[2];
     u8* w = base + c->off[1] + 160;
     EmG* e = (EmG*)(b + 160);
-    if (*(u8**)(b + 160) == 0) {
-        e->count = *(u16*)(d + 10);
-        if ((*(u8**)(b + 160) = pppAlloc(D_01d9e6e4, e->count * 160)) != 0)
-            memset(*(u8**)(b + 160), 0, e->count * 160);
-        if (d[242]) {
+    if (e->parts == 0) {
+        e->count = ((PppMbFilterDef*)d)->count;
+        if ((e->parts = pppAlloc(D_01d9e6e4, e->count * 160)) != 0)
+            memset(e->parts, 0, e->count * 160);
+        if (((PppMbFilterDef*)d)->use_work) {
             if ((e->work = pppAlloc(D_01d9e6e4, e->count << 5)) != 0)
                 memset(e->work, 0, e->count << 5);
         }
     }
     if (!megabirth_filter_can_emit(e, d)) return;
-    if (d[240]) {
+    if (((PppMbFilterDef*)d)->dist_check) {
         VG v;
         f32 len;
         sceVu0SubVector(&v, &D_01d9e7f0, &D_00354bc0);
@@ -91,11 +92,11 @@ void func_0020c6c0(u8* base, u8* d, CtxG* c) {
             "vwaitq\n"
             "vaddq.x $vf10,$vf0,Q\n"
             "qmfc2 %0,$vf10\n" : "=r"(len) : "r"(&v));
-        if (*(f32*)(d + 232) < len) {
+        if (((PppMbFilterDef*)d)->range < len) {
             e->on = 0;
         } else {
             e->on = 1;
-            if (*(f32*)(d + 232) - len < *(f32*)(d + 236)) e->f12 = (*(f32*)(d + 232) - len) / *(f32*)(d + 236);
+            if (((PppMbFilterDef*)d)->range - len < ((PppMbFilterDef*)d)->fade) e->f12 = (((PppMbFilterDef*)d)->range - len) / ((PppMbFilterDef*)d)->fade;
             else e->f12 = 1.0f;
         }
     }
@@ -370,21 +371,21 @@ namespace n0020cdf0 {
 /*TARGET 0020cdf0*/
 void pppRyjMegaBirthModelFilterDes(u32 a0, u32 a1) asm("_Z29pppRyjMegaBirthModelFilterDesjj");
 void pppRyjMegaBirthModelFilterDes(u32 a0, u32 a1) {
-    u32 t7 = *(u32*)(a1 + 12);
-    u32 t6 = *(u32*)(t7 + 8);
+    u32 t7 = (u32)((PppCmd*)a1)->offs;
+    u32 t6 = ((u32*)t7)[2];
     u32 s0 = a0 + t6;
     u32 s1 = s0 + 160;
 
-    u32 p0 = *(u32*)(s0 + 160);
+    u32 p0 = *(u32*)((PppObj*)s0)->work;
     if (p0 != 0) {
         pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p0);
-        *(u32*)(s0 + 160) = 0;
+        *(u32*)((PppObj*)s0)->work = 0;
     }
 
-    u32 p1 = *(u32*)(s1 + 4);
+    u32 p1 = (u32)((PppMbEmit*)s1)->work;
     if (p1 != 0) {
         pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p1);
-        *(u32*)(s1 + 4) = 0;
+        ((PppMbEmit*)s1)->work = 0;
     }
 }
 }  // namespace n0020cdf0
@@ -401,7 +402,7 @@ void pppRyjDrawMegaBirthUserCtrl(u32 a0, u8* a1) {
     if (*(s32*)((u8*)&D_00350000 + 18048u) != 0) {
         u8* t5 = a1;
         if (*(s32*)((u8*)&D_00350000 + 18052u) > 0) {
-            megabirth_user_ctrl_draw_shapes(*(u32*)(t5 + 4), (u32)(a1 + 8), *(u8*)(a1 + 16), *(u8*)(t5 + 17));
+            megabirth_user_ctrl_draw_shapes(((PppMbUserCtrlIn*)t5)->field_4, (u32)((PppMbUserCtrlIn*)a1)->field_8, ((PppMbUserCtrlIn*)a1)->field_10, ((PppMbUserCtrlIn*)t5)->field_11);
         }
     }
 }
@@ -426,13 +427,13 @@ void pppRyjDrawMegaBirthUserCtrl2(u32 a0, u32 a1) {
     u32 s0 = a1;
     if (*(s32*)(D_00350000 + 18056) != 0) {
         if (*(s32*)(D_00350000 + 18060) > 0) {
-            u32 a2 = *(u8*)(s0 + 24);
-            u32 a3 = *(u8*)(s0 + 25);
-            megabirth_user_ctrl2_draw_models(*(u32*)(s0 + 16), s0 + 20, a2, a3);
+            u32 a2 = ((PppMbUserCtrl2In*)s0)->field_18;
+            u32 a3 = ((PppMbUserCtrl2In*)s0)->field_19;
+            megabirth_user_ctrl2_draw_models(((PppMbUserCtrl2In*)s0)->field_10, (u32)((PppMbUserCtrl2In*)s0)->field_14, a2, a3);
 
-            a2 = *(u8*)(s0 + 24);
-            a3 = *(u8*)(s0 + 25);
-            megabirth_user_ctrl2_draw_shapes(*(u32*)(s0 + 4), s0 + 8, a2, a3);
+            a2 = ((PppMbUserCtrl2In*)s0)->field_18;
+            a3 = ((PppMbUserCtrl2In*)s0)->field_19;
+            megabirth_user_ctrl2_draw_shapes(((PppMbUserCtrl2In*)s0)->field_4, (u32)((PppMbUserCtrl2In*)s0)->field_8, a2, a3);
         }
     }
 }
@@ -461,7 +462,7 @@ void pppRyjDrawMegaBirthUserCtrl3(u32 a, u8* e) asm("pppRyjDrawMegaBirthUserCtrl
 
 void pppRyjDrawMegaBirthUserCtrl3(u32 a, u8* e) {
     if (D_00354688 && D_0035468c > 0)
-        megabirth_user_ctrl3_draw_shapes(*(u32*)(e + 4), e + 8, e[28], e[29], *(f32*)(e + 12), *(f32*)(e + 16), *(u32*)(e + 20));
+        megabirth_user_ctrl3_draw_shapes(((PppMbUserCtrl3In*)e)->field_4, ((PppMbUserCtrl3In*)e)->field_8, ((PppMbUserCtrl3In*)e)->field_1c, ((PppMbUserCtrl3In*)e)->field_1d, ((PppMbUserCtrl3In*)e)->field_c, ((PppMbUserCtrl3In*)e)->field_10, ((PppMbUserCtrl3In*)e)->field_14);
 }
 }  // namespace n0020cf60
 
@@ -494,10 +495,10 @@ extern u8* D_01d9e6e0 asm("D_01d9e6e0");
 void func_0020cfd8(u8* base, MotionDef* d, u8* c) asm("func_0020cfd8");
 void func_0020cfd8(u8* base, MotionDef* d, u8* c) {
     if (D_01d9ea9c != 0) return;
-    if (*(u64*)(D_01d9e6e0 + 168) & 0xff0000ff00ULL) return;
-    u8* b = base + (*(s32**)(c + 12))[0];
+    if (((PppState*)D_01d9e6e0)->flags & 0xff0000ff00ULL) return;
+    u8* b = base + ((PppCmd*)c)->offs[0];
     Motion* m = (Motion*)(b + 160);
-    if (d->id == *(s32*)(base + 12)) {
+    if (d->id == ((PppObj*)base)->id) {
         m->AddAcc(d->a.x, d->a.y, d->a.z);
         m->AddVel(d->v.x, d->v.y, d->v.z);
         m->AddPos(d->p.x, d->p.y, d->p.z);

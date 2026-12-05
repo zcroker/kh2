@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_001a3e70_structs.hpp"
 
 // YS attack objects (0x1a3e70-0x1a4db0): a track attack (vtable 0x350758: C2/C1, D2/D1/D0 and
 // make_work 0x1a40d0) and YS::ATTACK_MAGIC (vtable 0x350778). Each function keeps the declarations
@@ -13,26 +14,28 @@ void YS__ATTACK__ctor_base(u8*, u8*, u32, u32, u32, s32, u32) asm("YS__ATTACK__c
 static inline u32 K1a3f08(u8* p)
 {
     u8* q;
-    if (p != 0 && (q = *(u8**)(p + 0x48c)) != 0) return q[0x24c];
+    if (p != 0 && (q = ((YsAtkBtlObj*)p)->sheet) != 0) return q[0x24c];
     return 0;
 }
 void func_001a3e70(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z) asm("func_001a3e70");
 void func_001a3e70(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z)
 {
+    YsAttackTrack* t = (YsAttackTrack*)o;
     YS__ATTACK__ctor_base(o, p, a2, a3, K1a3f08(p), -1, y);
-    *(u32*)(o + 0xc4) = z;
-    *(u32*)(o + 0x2d0) = x;
+    t->id = z;
+    t->owner_slot = (u32*)x;
     *(u32*)o = (u32)D_00350758;
-    if (!(*(*(u8**)(o + 0x28) + 0x12) & 0xa)) *(u32*)(o + 0x24) = *(u32*)(o + 0x10) + 128;
+    if (!(t->base.info->flags_12 & 0xa)) t->base.effect_list = &t->base.field_10->effect_list;
 }
 void YS__ATTACK_OBJ__ATTACK_OBJ(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z) asm("YS__ATTACK_OBJ__ATTACK_OBJ");
 void YS__ATTACK_OBJ__ATTACK_OBJ(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z)
 {
+    YsAttackTrack* t = (YsAttackTrack*)o;
     YS__ATTACK__ctor_base(o, p, a2, a3, K1a3f08(p), -1, y);
-    *(u32*)(o + 0xc4) = z;
-    *(u32*)(o + 0x2d0) = x;
+    t->id = z;
+    t->owner_slot = (u32*)x;
     *(u32*)o = (u32)D_00350758;
-    if (!(*(*(u8**)(o + 0x28) + 0x12) & 0xa)) *(u32*)(o + 0x24) = *(u32*)(o + 0x10) + 128;
+    if (!(t->base.info->flags_12 & 0xa)) t->base.effect_list = &t->base.field_10->effect_list;
 }
 }  // namespace n001a3f08
 
@@ -140,7 +143,7 @@ void func_001a40d0(Atk* self, void* mgr) {
         return;
     }
     if (!YS__OBJ__is_exist(self->target)) return;
-    if (*(u32*)(self->target + 2040) & 4) return;
+    if (((YsAtkBtlObj*)self->target)->flags_7f8 & 4) return;
     work.owner = self;
     e = 0;
     self->count = 0;
@@ -180,10 +183,10 @@ void YS__ATTACK_OBJ__Exec(void) asm("YS__ATTACK_OBJ__Exec");
 void YS__ATTACK_OBJ__Exec(void) {
     VObj* o = 0;
     while ((o = (VObj*)YS__BTLOBJ__Each(o)) != 0) {
-        if (*(u32*)((u8*)o + 268) & 0x100000) continue;
+        if (((YsAtkBtlObj*)o)->flags_10c & 0x100000) continue;
         u8* e = 0;
         while ((e = func_0016bba8(o, 13, e)) != 0)
-            ((void (*)(void*, u16, u8, void*, s32))o->vt[20])(o, *(u16*)(e + 2), e[0], o, 0);
+            ((void (*)(void*, u16, u8, void*, s32))o->vt[20])(o, ((YsColElem*)e)->field_2, ((YsColElem*)e)->id, o, 0);
     }
 }
 }  // namespace n001a4388
@@ -232,9 +235,9 @@ namespace n001a4530 {
 void func_001a4510(u32 a0) asm("func_001a4510");
 void func_001a4510(u32 a0) {
     f32 z = 0.0f;
-    u32 p = a0 + 0x20;
+    u32 p = (u32)((YsAtkReaction*)a0)->vec;
     volatile f32* vp = (f32*)p;
-    *(u32*)(a0 + 8) = 0;
+    ((YsAtkReaction*)a0)->field_8 = 0;
     vp[0] = z;
     vp[3] = z;
     vp[1] = z;
@@ -243,8 +246,8 @@ void func_001a4510(u32 a0) {
 void func_001a4530(u32 a0) asm("_ZN2YS6ATTACKC2EPNS_6BTLOBJEPNS_6STDOBJEiiii");
 void func_001a4530(u32 a0) {
     f32 z = 0.0f;
-    f32* v = (f32*)(a0 + 0x20);
-    *(u32*)(a0 + 8) = 0;
+    f32* v = ((YsAtkReaction*)a0)->vec;
+    ((YsAtkReaction*)a0)->field_8 = 0;
     v[0] = z;
     v[1] = z;
     v[2] = z;
@@ -258,15 +261,16 @@ u32 func_001050d8(...) asm("func_001050d8");
 void YS__ATTACK_MAGIC__ATTACK_MAGIC(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) asm("YS__ATTACK_MAGIC__ATTACK_MAGIC");
 u32 func_001a4550(u32 a0, u32 a1) asm("_ZN2YS12ATTACK_MAGIC3dupEi");
 u32 func_001a4550(u32 a0, u32 a1) {
-    u32 s1 = func_001050d8(320);
+    u32 s1 = func_001050d8(sizeof(YsAttackMagic));
+    YsAttack* src = (YsAttack*)a0;
     YS__ATTACK_MAGIC__ATTACK_MAGIC(
         s1,
-        *(u32*)(a0 + 12),
+        (u32)src->field_c,
         a1,
-        *(u32*)(a0 + 32),
-        *(u32*)(a0 + 24),
-        *(u32*)(a0 + 28));
-    *(u32*)(s1 + 36) = *(u32*)(a0 + 36);
+        src->field_20,
+        src->field_18,
+        src->attack_id);
+    ((YsAttack*)s1)->effect_list = src->effect_list;
     return s1;
 }
 }  // namespace n001a4550
@@ -437,11 +441,12 @@ void YS__ATTACK_MAGIC__set_pos(Trk* t, Vq* v) {
 namespace n001a49a0 {
 void YS__ATTACK_MAGIC__set_line(u8* p, u8* a, u8* b) asm("YS__ATTACK_MAGIC__set_line");
 void YS__ATTACK_MAGIC__set_line(u8* p, u8* a, u8* b) {
-    u8* d = p + 224;
+    YsAttackMagic* m = (YsAttackMagic*)p;
+    u8* d = (u8*)m->line_start;
     if (d != a) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(a) : "$8", "memory");
-    d = p + 240;
+    d = (u8*)m->line_end;
     if (d != b) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(b) : "$8", "memory");
-    *(u32*)(p + 4) |= 0x20;
+    m->base.flags |= 0x20;
 }
 }  // namespace n001a49a0
 
@@ -449,11 +454,12 @@ void YS__ATTACK_MAGIC__set_line(u8* p, u8* a, u8* b) {
 namespace n001a49d8 {
 void YS__ATTACK_MAGIC__set_size(f32 a0, f32 a1, u32 a2) asm("YS__ATTACK_MAGIC__set_size");
 void YS__ATTACK_MAGIC__set_size(f32 a0, f32 a1, u32 a2) {
-    *(f32*)(a2 + 0x100) = a0;
+    YsAttackMagic* m = (YsAttackMagic*)a2;
+    m->size_x = a0;
     if (!(0.0f < a1)) {
         a1 = a0;
     }
-    *(f32*)(a2 + 0x104) = a1;
+    m->size_y = a1;
 }
 }  // namespace n001a49d8
 
@@ -573,38 +579,40 @@ V58e* YS__ATTACK_MAGIC__get_reflect_vector(V58e* r, O58e* o) {
 namespace n001a4d40 {
 void YS__ATTACK_MAGIC__set_reaction_command(f32 a0, f32 a1, u32 a2, u32 a3, u32 a4) asm("YS__ATTACK_MAGIC__set_reaction_command");
 void YS__ATTACK_MAGIC__set_reaction_command(f32 a0, f32 a1, u32 a2, u32 a3, u32 a4) {
-    *(u32*)(a2 + 0x110) = a3;
-    *(u32*)(a2 + 0x114) = *(u32*)(a2 + 0x0C);
-    *(u32*)(a2 + 0x118) = a4;
-    *(f32*)(a2 + 0x11C) = a0;
+    YsAttackMagic* m = (YsAttackMagic*)a2;
+    m->reaction.command = a3;
+    m->reaction.target = (u32)m->base.field_c;
+    m->reaction.field_8 = a4;
+    m->reaction.field_c = a0;
     if (!(0.0f < a1)) {
         a1 = a0;
     }
-    *(f32*)(a2 + 0x120) = a1;
+    m->reaction.field_10 = a1;
 }
 }  // namespace n001a4d40
 
 // 001a4d70 (from anon/batch_w1664.cpp)
 namespace n001a4d70 {
 void func_001a4d70(u8* p, u32 v) asm("func_001a4d70");
-void func_001a4d70(u8* p, u32 v) { *(u32*)(p + 196) = v; }
+void func_001a4d70(u8* p, u32 v) { ((YsAttackMagic*)p)->effect = (void*)v; }
 }  // namespace n001a4d70
 
 // 001a4d78 (from anon/tiny_auto80_queue.cpp)
 namespace n001a4d78 {
 void YS__ATTACK_MAGIC__set_time(u32 a0, f32 a1, f32 a2, f32 a3) asm("YS__ATTACK_MAGIC__set_time");
 void YS__ATTACK_MAGIC__set_time(u32 a0, f32 a1, f32 a2, f32 a3) {
-    *(u32*)(a0 + 0xC8) = 0;
-    *(f32*)(a0 + 0xCC) = a1;
-    f32 t = *(f32*)(a0 + 0xC8);
+    YsAttackMagic* m = (YsAttackMagic*)a0;
+    m->time.bits = 0;
+    m->time_max = a1;
+    f32 t = m->time.f;
     if (!(t < a2)) {
-        a2 = *(f32*)(a0 + 0x100);
+        a2 = m->size_x;
     }
-    *(f32*)(a0 + 0xD0) = a2;
+    m->size_start_x = a2;
     if (!(0.0f < a3)) {
-        a3 = *(f32*)(a0 + 0x104);
+        a3 = m->size_y;
     }
-    *(f32*)(a0 + 0xD4) = a3;
+    m->size_start_y = a3;
 }
 }  // namespace n001a4d78
 

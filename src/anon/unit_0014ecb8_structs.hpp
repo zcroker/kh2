@@ -8,28 +8,41 @@
 
 // YI::SEQUENCE body (0x158 bytes, the stride of sequence arrays).
 struct DkSequenceLayout {
-    u8 pad_0[0x148];
+    u8 pad_0[0x10];
+    u32 flags;              // 0x10, bit 1 cleared by dk::GAUGE_ONE::draw before YI__SPRITE__SetDrawZ
+    u8 pad_14[0xa4];
+    u32 flags_b8;           // 0xb8, bit 3 set by the HEFT / HECO setup on the score sprite
+    u8 pad_bc[0x8c];
     s32 pos_x;              // 0x148, set before YI__SEQUENCE__Draw
     s32 pos_y;              // 0x14c
     u8 pad_150[0x8];
 };
 typedef char check_DkSequenceLayout_size[(sizeof(DkSequenceLayout) == 0x158) ? 1 : -1];
+typedef char check_DkSequenceLayout_flags[(offsetof(DkSequenceLayout, flags) == 0x10) ? 1 : -1];
+typedef char check_DkSequenceLayout_flags_b8[(offsetof(DkSequenceLayout, flags_b8) == 0xb8) ? 1 : -1];
 typedef char check_DkSequenceLayout_pos_x[(offsetof(DkSequenceLayout, pos_x) == 0x148) ? 1 : -1];
 
 // dk::Sprite body (0x198 bytes, the stride of sprite arrays).
 struct DkSpriteLayout {
-    u8 pad_0[0x18];
+    u8 pad_0[0xc];
+    s32 field_c;            // 0xc, zeroed by the constructors
+    u8 pad_10[0x8];
     DkSequenceLayout seq;   // 0x18
     s32 pos_x;              // 0x170 (dk::Sprite::setPos)
     s32 pos_y;              // 0x174
-    u8 pad_178[0x10];
+    u8 pad_178[0xc];
+    s32 anim;               // 0x184, the animation set with func_00138c10
     s32 field_188;          // 0x188
     u32 parent;             // 0x18c, another sprite this one follows (0 = none)
     u32 field_190;          // 0x190
     u8 field_194;           // 0x194
-    u8 pad_195[3];
+    u8 field_195;           // 0x195
+    u8 pad_196[2];
 };
 typedef char check_DkSpriteLayout_size[(sizeof(DkSpriteLayout) == 0x198) ? 1 : -1];
+typedef char check_DkSpriteLayout_field_c[(offsetof(DkSpriteLayout, field_c) == 0xc) ? 1 : -1];
+typedef char check_DkSpriteLayout_anim[(offsetof(DkSpriteLayout, anim) == 0x184) ? 1 : -1];
+typedef char check_DkSpriteLayout_field_195[(offsetof(DkSpriteLayout, field_195) == 0x195) ? 1 : -1];
 typedef char check_DkSpriteLayout_pos_x[(offsetof(DkSpriteLayout, pos_x) == 0x170) ? 1 : -1];
 typedef char check_DkSpriteLayout_field_188[(offsetof(DkSpriteLayout, field_188) == 0x188) ? 1 : -1];
 typedef char check_DkSpriteLayout_parent[(offsetof(DkSpriteLayout, parent) == 0x18c) ? 1 : -1];

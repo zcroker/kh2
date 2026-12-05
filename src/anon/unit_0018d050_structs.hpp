@@ -9,19 +9,24 @@ struct YsAtkBtlObj {
     u32 effect_list;            // 0x080 passed to YS__EFFECT__CategoryStart
     u8 pad_0x84[0x108 - 0x84];
     u32 flags_108;              // 0x108
-    u8 pad_0x10c[0x23c - 0x10c];
+    u32 flags_10c;              // 0x10c bit 0x100000: skipped by YS__ATTACK_OBJ__Exec
+    u8 pad_0x110[0x23c - 0x110];
     s32 field_23c;              // 0x23c
     u8 pad_0x240[0x3b0 - 0x240];
     u32 team;                   // 0x3b0 passed to YS__ATTACK__set_team
-    u8 pad_0x3b4[0x488 - 0x3b4];
+    u8 pad_0x3b4[0x47c - 0x3b4];
+    u8 bitset_47c[0xc];         // 0x47c passed to bitset_test_after_count with an attack id
     s32 ref_count;              // 0x488 ++ when an attack holds it, -- on release
-    u8 pad_0x48c[0x510 - 0x48c];
+    u8* sheet;                  // 0x48c YS::SHEET (0 = none)
+    u8 pad_0x490[0x510 - 0x490];
     u32 clsn;                   // 0x510 passed to YS__OBJCLSN__check_collision
     u8 pad_0x514[0x588 - 0x514];
     u32 flags_588;              // 0x588
     u8 pad_0x58c[0x730 - 0x58c];
     u32 pos[4];                 // 0x730 position (quadword)
-    u8 pad_0x740[0xa50 - 0x740];
+    u8 pad_0x740[0x7f8 - 0x740];
+    u32 flags_7f8;              // 0x7f8
+    u8 pad_0x7fc[0xa50 - 0x7fc];
     u8 attack_check[0x5c];      // 0xa50 YS::ATTACK_CHECK
     s32 attack_id;              // 0xaac compared with attack ids
     u8 pad_0xab0[0xabc - 0xab0];
@@ -102,7 +107,11 @@ YSATK_CHECK(YsAtkBtlObj, effect_list, 0x80);
 YSATK_CHECK(YsAtkBtlObj, flags_108, 0x108);
 YSATK_CHECK(YsAtkBtlObj, field_23c, 0x23c);
 YSATK_CHECK(YsAtkBtlObj, team, 0x3b0);
+YSATK_CHECK(YsAtkBtlObj, flags_10c, 0x10c);
+YSATK_CHECK(YsAtkBtlObj, bitset_47c, 0x47c);
 YSATK_CHECK(YsAtkBtlObj, ref_count, 0x488);
+YSATK_CHECK(YsAtkBtlObj, sheet, 0x48c);
+YSATK_CHECK(YsAtkBtlObj, flags_7f8, 0x7f8);
 YSATK_CHECK(YsAtkBtlObj, clsn, 0x510);
 YSATK_CHECK(YsAtkBtlObj, flags_588, 0x588);
 YSATK_CHECK(YsAtkBtlObj, pos, 0x730);

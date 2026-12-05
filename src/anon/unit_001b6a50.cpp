@@ -15,22 +15,24 @@
 #include "tiny_auto80_solver_structs.hpp"
 #include "../tozawa/menu_sound.hpp"
 #include "../yasui/libys/levelup.hpp"
+#include "../yasui/libys/party_obj.h"
+#include "unit_001b6a50_structs.hpp"
+#include "unit_001b87a0_obj.h"
 
 // 001b6a50 (was gap, never written)
 namespace n001b6a50 {
-struct X { u8 p[20]; u8* f20; };
-extern X* D_00351184 asm("D_00351184");
+extern YsChangeForm* D_00351184 asm("D_00351184");
 void ys_printf(const char*) asm("TASK__kill");
 void YS__SHEET__add_hp(u8*, s32, s32, s32) asm("YS__SHEET__add_hp");
 void YS__SHEET__add_mp(u8*, s32, s32) asm("YS__SHEET__add_mp");
 void func_001b6a50(const char* m) asm("func_001b6a50");
 void func_001b6a50(const char* m) {
-    if (D_00351184 == 0 || D_00351184->f20 == 0) {
+    if (D_00351184 == 0 || D_00351184->sheet == 0) {
         ys_printf(m);
         return;
     }
-    YS__SHEET__add_hp(D_00351184->f20, 6, 0, 0);
-    YS__SHEET__add_mp(D_00351184->f20, 6, 0);
+    YS__SHEET__add_hp(D_00351184->sheet, 6, 0, 0);
+    YS__SHEET__add_mp(D_00351184->sheet, 6, 0);
 }
 }
 
@@ -87,7 +89,7 @@ void YS__CHANGEFORM__Start(u8* self, s32 id)
     } else {
         o[28] = 1;
     }
-    *(u32*)(self + 264) |= 0x100;
+    YS_PARTY(self)->flags_108 |= 0x100;
     D_0032bb30[13604] = id;
 }
 }  // namespace n001b6b10
@@ -145,7 +147,7 @@ extern u8 D_0032f054 asm("D_0032f054");
 /*TARGET 001b6c60*/
 void YS__CHANGEFORM__Dead(u8* p) asm("YS__CHANGEFORM__Dead");
 void YS__CHANGEFORM__Dead(u8* p) {
-    func_001b0330(*(u32*)(p + 2488));
+    func_001b0330((u32)YS_PARTY(p)->voice);
     D_0032f054 = 0;
     func_001b6298(func_001050d8(32), p, 0, 0);
 }
@@ -157,7 +159,7 @@ u32 YS__CHANGEFORM__exec(u32, u32, u32, u32) asm("_Z20YS__CHANGEFORM__execjjjj")
 /*TARGET 001b6ca8*/
 u32 func_001b6ca8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001b6ca8jjjj");
 u32 func_001b6ca8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__CHANGEFORM__exec(((u32)(*(u32*)((u32)(a0) + 4u))), a0, a2, a3);
+    return YS__CHANGEFORM__exec(((u32)(((YsChangeFormHolder*)a0)->form)), a0, a2, a3);
 }
 }  // namespace n001b6ca8
 
@@ -168,7 +170,7 @@ void area_free(u8*) asm("_ZN4AREA4FreeEPv");
 void func_001b6cc8(u8* o) asm("func_001b6cc8");
 void func_001b6cc8(u8* o) {
     struct NoTail { ~NoTail() {} } nt;
-    u8* p = *(u8**)(o + 4);
+    u8* p = ((YsChangeFormHolder*)o)->form;
     if (p) {
         YS__CHANGEFORM__cleanup(p);
         area_free(p);
@@ -181,7 +183,7 @@ namespace n001b6d00 {
 // 0x001af328: definition moved into src/anon/unit_001ada38.cpp
 
 // --- 001b6d00
-extern u8* D_00351184 asm("D_00351184");
+extern YsChangeForm* D_00351184 asm("D_00351184");
 extern u32 D_00351214 asm("D_00351214");
 void to_1025f8(u32, u32) asm("to_1025f8");
 /*TARGET 001b6d00*/
@@ -190,7 +192,7 @@ void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
 // to_1025f8
 void YS__CHANGEFORM__End(void) {
     if (D_00351184) {
-        to_1025f8(D_00351214, *(u32*)(D_00351184 + 24));  // to_1025f8
+        to_1025f8(D_00351214, D_00351184->field_18);  // to_1025f8
         D_00351184 = 0;
     }
 }
@@ -274,21 +276,21 @@ void YS__ACTION_FLYJUMP__start(u32 a0, u32 a1) asm("_Z25YS__ACTION_FLYJUMP__star
 void YS__ACTION_FLYJUMP__start(u32 a0, u32 a1) {
     (void)a0;
     u32 s0 = a1;
-    *(u32*)(a1 + 0xf0) = *(u32*)(*(u32*)(a1 + 0x0c) + 4);
+    ((YsJumpObj*)a1)->field_f0 = ((YsJumpObj*)a1)->ctl->field_4;
     YS__ACTION_JUMP__start();
 
     f32 f20 = func_00184a90(s0);
-    f32 f1 = *(f32*)(YS__OBJ__get_pos(s0) + 4);  // obj_get_attach_or_alt
+    f32 f1 = ((YsPos4*)YS__OBJ__get_pos(s0))->y;  // obj_get_attach_or_alt
     f20 = f20 - f1;
 
     if (0.0f < f20) {
         f20 = func_00184a90(s0);
-        f1 = f20 - *(f32*)(YS__OBJ__get_pos(s0) + 4);  // obj_get_attach_or_alt
+        f1 = f20 - ((YsPos4*)YS__OBJ__get_pos(s0))->y;  // obj_get_attach_or_alt
     } else {
         f1 = 0.0f;
     }
 
-    *(f32*)(s0 + 0xe0) = f1;
+    ((YsJumpObj*)s0)->field_e0 = f1;
 }
 }  // namespace n001b6e08
 
@@ -302,22 +304,22 @@ void YS__ACTION_FLYJUMP__control(u32 a0, u32 a1) {
 
     YS__ACTION_JUMP__control(s1);
 
-    f32 f1cmp = *(f32*)(s0 + 0xd0);
-    f32 f0cmp = *(f32*)(s0 + 0xd4);
+    f32 f1cmp = ((YsJumpObj*)s0)->field_d0;
+    f32 f0cmp = ((YsJumpObj*)s0)->field_d4;
     if (f0cmp <= f1cmp) {
         f32 f20 = func_00184a90(s0);
-        f32 f1 = *(f32*)(YS__OBJ__get_pos(s0) + 4);  // obj_get_attach_or_alt
+        f32 f1 = ((YsPos4*)YS__OBJ__get_pos(s0))->y;  // obj_get_attach_or_alt
         f20 = f20 - f1;
 
         if (0.0f < f20) {
             f20 = func_00184a90(s0);
-            f1 = f20 - *(f32*)(YS__OBJ__get_pos(s0) + 4);  // obj_get_attach_or_alt
+            f1 = f20 - ((YsPos4*)YS__OBJ__get_pos(s0))->y;  // obj_get_attach_or_alt
         } else {
             f1 = 0.0f;
         }
 
-        if (f1 <= *(f32*)(s0 + 0xe0)) {
-            VirtCall2 fn = (VirtCall2)(*(u32*)(*(u32*)s1 + 0x14));
+        if (f1 <= ((YsJumpObj*)s0)->field_e0) {
+            VirtCall2 fn = (VirtCall2)(((YsVtObj*)s1)->vt[5]);
             fn(s1, s0);
         }
     }
@@ -341,7 +343,7 @@ u32 YS__ACTION_JUMP___land(u32, u32, u32, u32) asm("_Z22YS__ACTION_JUMP___landjj
 /*TARGET 001b6f88*/
 u32 YS__ACTION_FLYJUMP__land(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24YS__ACTION_FLYJUMP__landjjjj");
 u32 YS__ACTION_FLYJUMP__land(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__ACTION_JUMP___land(a0, a1, ((u32)(*(u32*)((u32)(a1) + 240u))), a3);
+    return YS__ACTION_JUMP___land(a0, a1, ((YsJumpObj*)a1)->field_f0, a3);
 }
 }  // namespace n001b6f88
 
@@ -401,7 +403,7 @@ u32 YS__LEVELUP__CanAddExp() {
     if (YS__OBJ__is_exist(s0) != 0) {
         if (func_0016a070(s0) == s1) {
             u32 v0 = func_00177860(s0);
-            u32 masked = *(u32*)(v0 + 0x0c) & 0x00100000;
+            u32 masked = ((Ys177860Obj*)v0)->flags_c & 0x00100000;
             s2 = (masked < 1);
         }
     }
@@ -500,7 +502,7 @@ void YS__LEVELUP__exec(u8* p, u32 b, u32 c, s32 idx)
     s32 d = YS__LEVELUP__get_ap(p, b);  // compute_avg_state
     d -= YS__LEVELUP__get_ap(p - 16, b);  // compute_avg_state
     func_001b7508(&s, d, 0x8ae1);
-    u16 id = *(u16*)(p + idx * 2 + 8);
+    u16 id = ((YsLvupRec*)p)->item[idx];
     if (id) {
         YS__ITEM__Get(id, b, 0);
         func_001b7538(&s, id);
@@ -561,9 +563,9 @@ namespace YS { namespace LEVELUP { // method 001b74b8
 /*TARGET 001b74b8*/
 INFO::INFO() {
     INFO_Layout* i = reinterpret_cast<INFO_Layout*>(this);
-    i->v2 = 0;
-    i->v0 = 0;
-    i->v1 = 0;
+    i->count = 0;
+    i->msg[0] = 0;
+    i->msg[1] = 0;
 }
 }}  // YS::LEVELUP
 
@@ -610,15 +612,15 @@ void func_001b7538(u32 a0, u32 a1) {
         YS__ITEM__MakeMessage(stack_buf, a1, -1);
         u32 v0 = func_00192048(0x8ae8);
 
-        u32 s0 = *(u32*)(s1 + 8);
+        u32 s0 = ((YS::LEVELUP::INFO_Layout*)s1)->count;
         u32 base = s1 + (s0 << 5) + 12;
         u32 out_index = (s0 << 2) + s1;
         v0 = message_format(v0, base, 32, (u32)stack_buf);
 
-        u32 next = *(u32*)(s1 + 8);
-        *(u32*)(out_index + 0) = v0;
+        u32 next = ((YS::LEVELUP::INFO_Layout*)s1)->count;
+        *(u32*)out_index = v0;
         next = next + 1;
-        *(u32*)(s1 + 8) = next;
+        ((YS::LEVELUP::INFO_Layout*)s1)->count = next;
     }
 }
 }  // namespace n001b7538
@@ -652,7 +654,7 @@ u32 func_001b75e8(u32 a0, u32 a1, u32 a2) {
     u32 s3 = a2;
     u32 s2 = func_001b77a8(s1);
     u32 t0 = arg123_to_index(s0, s1);
-    return dk__LEVELUP_INFO__openChara(s2, *(u32*)(s0 + 0), *(u32*)(s0 + 4), s3, t0);
+    return dk__LEVELUP_INFO__openChara(s2, ((YS::LEVELUP::INFO_Layout*)s0)->msg[0], ((YS::LEVELUP::INFO_Layout*)s0)->msg[1], s3, t0);
 }
 }  // namespace n001b75e8
 
@@ -666,7 +668,7 @@ u32 func_001b7658(u32 a0, u32 a1, u32 a2) {
     u32 s3 = a2;
     u32 s2 = func_001b77a8(s1);
     u32 t0 = arg123_to_index(s0, s1);
-    return levelup_info_push_ring_request(s2, *(u32*)(s0 + 0), *(u32*)(s0 + 4), s3, t0);
+    return levelup_info_push_ring_request(s2, ((YS::LEVELUP::INFO_Layout*)s0)->msg[0], ((YS::LEVELUP::INFO_Layout*)s0)->msg[1], s3, t0);
 }
 }  // namespace n001b7658
 
@@ -678,7 +680,7 @@ void func_001b76c8(u32 a0, u32 a1, u32 a2) {
     u32 s0 = a0;
     u32 s1 = a1;
     u32 s2 = a2;
-    if (*(u32*)(a0 + 0) == 0) {
+    if (((YS::LEVELUP::INFO_Layout*)a0)->msg[0] == 0) {
         return;
     }
 
@@ -688,10 +690,10 @@ void func_001b76c8(u32 a0, u32 a1, u32 a2) {
     } else {
         u32 v0 = func_001a36e0(s1);
         v0 = YS__ITEM_TABLE__Get(v0);  // table24_find_by_id
-        out = func_00192048(*(u16*)(v0 + 8));
+        out = func_00192048(((U1b87a0ItemEntry*)v0)->message_id);
     }
 
-    dk__LEVELUP_INFO__pushRequest(out, *(u32*)(s0 + 0), *(u32*)(s0 + 4), s2, s1);
+    dk__LEVELUP_INFO__pushRequest(out, ((YS::LEVELUP::INFO_Layout*)s0)->msg[0], ((YS::LEVELUP::INFO_Layout*)s0)->msg[1], s2, s1);
 }
 }  // namespace n001b76c8
 
@@ -800,10 +802,10 @@ u32 func_001b7850(u32 a0, u32 a1, u32 a2) {
     u32 t6 = 0;
     if (v0 != 0) {
         u32 p = func_001050d8((v0 << 5) + 16);
-        *(u32*)(p + 4) = s1;
+        ((YsObjClsn*)p)->obj = (YsClsnOwner*)s1;
         t6 = p;
-        *(u32*)(p + 8) = s0;
-        *(u32*)(p + 0) = 0;
+        ((YsObjClsn*)p)->field_8 = s0;
+        ((YsObjClsn*)p)->field_0 = 0;
     }
     return t6;
 }
@@ -951,24 +953,24 @@ void YS__OBJCLSN__make_space(void*, V7b*) asm("YS__OBJCLSN__make_space");
 void YS__OBJCLSN__avoid(u8* a, u8* b, V7b* src, V7b* dst) asm("YS__OBJCLSN__avoid");
 // add_vec_to_records
 void YS__OBJCLSN__avoid(u8* a, u8* b, V7b* src, V7b* dst) {
-    if (YS__OBJ__is_heavy(*(void**)(b + 4))) {
-        if (YS__OBJ__is_heavy(*(void**)(a + 4))) {
+    if (YS__OBJ__is_heavy(((YsObjClsn*)b)->obj)) {
+        if (YS__OBJ__is_heavy(((YsObjClsn*)a)->obj)) {
             *dst = *src;
         }
         return;
     }
-    if (YS__OBJ__is_heavy(*(void**)(a + 4))) {
-        *(V7b*)(*(u8**)(b + 4) + 2160) += *dst;
+    if (YS__OBJ__is_heavy(((YsObjClsn*)a)->obj)) {
+        *(V7b*)((YsObjClsn*)b)->obj->push += *dst;
         YS__OBJCLSN__make_space(b, dst);  // add_vec_to_records
         dst->zero();
         return;
     }
-    f32 ma = YS__OBJ__get_weight(*(void**)(a + 4));
-    f32 mb = YS__OBJ__get_weight(*(void**)(b + 4));
+    f32 ma = YS__OBJ__get_weight(((YsObjClsn*)a)->obj);
+    f32 mb = YS__OBJ__get_weight(((YsObjClsn*)b)->obj);
     V7b v;
     v = scl(*dst, ma, ma + mb);
     *dst = scl(v, mb, ma);
-    *(V7b*)(*(u8**)(b + 4) + 2160) += v;
+    *(V7b*)((YsObjClsn*)b)->obj->push += v;
     YS__OBJCLSN__make_space(b, &v);  // add_vec_to_records
 }
 }  // namespace n001b7b10
@@ -1024,12 +1026,12 @@ void body_pushout_if_round(u8*, u32, Vec4*) asm("body_pushout_if_round");
 /*TARGET 001b7df0*/
 void YS__OBJCLSN__push_out(u8* p, u32 b) asm("YS__OBJCLSN__push_out");
 void YS__OBJCLSN__push_out(u8* p, u32 b) {
-    if (YS__OBJ__is_heavy(*(u8**)(p + 4))) return;
+    if (YS__OBJ__is_heavy((u8*)((YsObjClsn*)p)->obj)) return;
     u8* v = YS__OBJCLSN__check_collision(p, b);
     if (!v) return;
     Vec4 t;
     body_pushout_if_round(v, b, &t);
-    u8* d = *(u8**)(p + 4) + 2160;
+    u8* d = (u8*)((YsObjClsn*)p)->obj->push;
     asm volatile("lqc2 $vf1,0(%0)\n\tlqc2 $vf2,0(%1)\n\tvsub.wxyz $vf1,$vf1,$vf2\n\tsqc2 $vf1,0(%0)" : : "r"(d), "r"(&t) : "memory");
 }
 }  // namespace n001b7df0
