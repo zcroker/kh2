@@ -1,14 +1,15 @@
 #ifndef JM_PUZZLE_WORK_HPP
 #define JM_PUZZLE_WORK_HPP
 // Tz::JmPuzzle work area (jm_puzzle_work, 0x98 bytes, cleared by JmPuzzle::InitInfo).
-// Also viewed as S638 (unit_002af748.cpp) and GG (unit_002b2a18.cpp).
+// Also viewed as S638 (unit_002af748.cpp), GG (unit_002b2a18.cpp, bit-fields of flags) and G1615
+// (unit_002b0950.cpp); the copies in unit_002b3ac8_structs.hpp and unit_002b1db8.cpp were merged here.
 #include "../common/types.h"
 #include <stddef.h>
 
 struct JmPuzzleWork {
     u8 pad_0x0[0x1c];
-    s16 x[2];                  // 0x1c
-    s16 y[2];                  // 0x20
+    s16 x[2];                  // 0x1c cursor column, [flags bit 11] picks the entry (jmpuzzle_grid_index(x, y))
+    s16 y[2];                  // 0x20 cursor row
     s16 field_24;              // 0x24
     s16 field_26;              // 0x26
     u8 pad_0x28[4];

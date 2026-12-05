@@ -153,7 +153,7 @@ s32 Tz__JmPuzzle__GameSelCheck(u32 mask) {
     u8* t = jm_puzzle_work;
     s32 k = (((JmPuzzleWork*)t)->flags >> 10) & 2;  // sel * 2
     u8* tk = (u8*)k + (u32)t;
-    s32 v = jmpuzzle_grid_index(((JmPuzzleWork*)tk)->y[0], ((JmPuzzleWork*)tk)->x[0]);  // y[sel], x[sel]
+    s32 v = jmpuzzle_grid_index(((JmPuzzleWork*)tk)->x[0], ((JmPuzzleWork*)tk)->y[0]);  // x[sel], y[sel]
     s8 x = ((JmSav3c38*)b)->slot[a[2] * 48 + v].c0;
     if ((mask & 0xc0004) && !(((JmPuzzleWork*)jm_puzzle_work)->flags & 0x800)) r = x >= 0;
     return r;
