@@ -6,7 +6,7 @@
 
 typedef unsigned int u128g __attribute__((mode(TI)));
 
-// Work area of pppRyjMegaBirthModel (at PppObj::work + PppCmd::offs[2]).
+// Work area of pppRyjMegaBirthModel (at PppPObj::work + PppCmd::offs[2]).
 struct EmH {
     u128g v;      // 0x00 cleared as one quadword
     u8* parts;    // 0x10 pppFree'd by the destructor

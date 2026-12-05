@@ -5,14 +5,14 @@
 
 #define PPP1F45_CHECK(T, f, off) typedef char check1f45_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
-// pppEiDrawShipolyDes work area (PppObj::work + PppCmd::offs[3]).
+// pppEiDrawShipolyDes work area (PppPObj::work + PppCmd::offs[3]).
 struct WorkShipolyDes {
     u8 pad_0x0[8];
     u32 buf;               // 0x08 pppFree'd buffer, cleared after free
 };
 PPP1F45_CHECK(WorkShipolyDes, buf, 0x8);
 
-// 16-byte entry of the table at PppState::tbl (ppp_part_mng + 0x80).
+// 16-byte entry of the table at PppMng::tbl (ppp_part_mng + 0x80).
 struct PppTblEnt {
     s32 field_0;           // 0x00
     u8* base;              // 0x04 object base; work areas at base + ofs + 0xa0

@@ -24,8 +24,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; f32 s; u8 flag; };
-void func_001ec098(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec098");
-void func_001ec098(PppPObj8ac8* o, M* m, PppCmd* d)
+void func_001ec098(PppPObj* o, M* m, PppCmd* d) asm("func_001ec098");
+void func_001ec098(PppPObj* o, M* m, PppCmd* d)
 {
     if (ppp_stop == 0 && ppp_part_mng->f1 == 0 && ppp_part_mng->f4 == 0) {
         f32* v;
@@ -62,8 +62,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; f32 s; u8 flag; };
-void func_001ec1d8(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec1d8");
-void func_001ec1d8(PppPObj8ac8* o, M* m, PppCmd* d)
+void func_001ec1d8(PppPObj* o, M* m, PppCmd* d) asm("func_001ec1d8");
+void func_001ec1d8(PppPObj* o, M* m, PppCmd* d)
 {
     if (ppp_stop == 0 && ppp_part_mng->f1 == 0 && ppp_part_mng->f4 == 0) {
         f32* v;
@@ -100,8 +100,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; f32 s; u8 flag; };
-void func_001ec328(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec328");
-void func_001ec328(PppPObj8ac8* o, M* m, PppCmd* d)
+void func_001ec328(PppPObj* o, M* m, PppCmd* d) asm("func_001ec328");
+void func_001ec328(PppPObj* o, M* m, PppCmd* d)
 {
     if (ppp_stop == 0 && ppp_part_mng->f1 == 0 && ppp_part_mng->f4 == 0) {
         f32* v;
@@ -138,8 +138,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u8 s; u8 flag; };
-void func_001ec478(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec478");
-void func_001ec478(PppPObj8ac8* o, M* m, PppCmd* d)
+void func_001ec478(PppPObj* o, M* m, PppCmd* d) asm("func_001ec478");
+void func_001ec478(PppPObj* o, M* m, PppCmd* d)
 {
     if (ppp_stop == 0 && ppp_part_mng->f1 == 0 && ppp_part_mng->f4 == 0) {
         f32* v;
@@ -176,8 +176,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u8 s; u8 flag; };
-void func_001ec5c8(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec5c8");
-void func_001ec5c8(PppPObj8ac8* o, M* m, PppCmd* d)
+void func_001ec5c8(PppPObj* o, M* m, PppCmd* d) asm("func_001ec5c8");
+void func_001ec5c8(PppPObj* o, M* m, PppCmd* d)
 {
     if (ppp_stop == 0 && ppp_part_mng->f1 == 0 && ppp_part_mng->f4 == 0) {
         f32* v;
@@ -214,8 +214,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u8 s; u8 flag; };
-void func_001ec728(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec728");
-void func_001ec728(PppPObj8ac8* o, M* m, PppCmd* d)
+void func_001ec728(PppPObj* o, M* m, PppCmd* d) asm("func_001ec728");
+void func_001ec728(PppPObj* o, M* m, PppCmd* d)
 {
     if (ppp_stop == 0 && ppp_part_mng->f1 == 0 && ppp_part_mng->f4 == 0) {
         f32* v;
@@ -252,8 +252,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u16 s; u8 flag; };
-void func_001ec888(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec888");
-void func_001ec888(PppPObj8ac8* o, M* m, PppCmd* d)
+void func_001ec888(PppPObj* o, M* m, PppCmd* d) asm("func_001ec888");
+void func_001ec888(PppPObj* o, M* m, PppCmd* d)
 {
     if (ppp_stop == 0 && ppp_part_mng->f1 == 0 && ppp_part_mng->f4 == 0) {
         f32* v;
@@ -290,8 +290,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u16 s; u8 flag; };
-void func_001ec9d8(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ec9d8");
-void func_001ec9d8(PppPObj8ac8* o, M* m, PppCmd* d)
+void func_001ec9d8(PppPObj* o, M* m, PppCmd* d) asm("func_001ec9d8");
+void func_001ec9d8(PppPObj* o, M* m, PppCmd* d)
 {
     if (ppp_stop == 0 && ppp_part_mng->f1 == 0 && ppp_part_mng->f4 == 0) {
         f32* v;
@@ -328,8 +328,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u16 s; u8 flag; };
-void func_001ecb38(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ecb38");
-void func_001ecb38(PppPObj8ac8* o, M* m, PppCmd* d)
+void func_001ecb38(PppPObj* o, M* m, PppCmd* d) asm("func_001ecb38");
+void func_001ecb38(PppPObj* o, M* m, PppCmd* d)
 {
     if (ppp_stop == 0 && ppp_part_mng->f1 == 0 && ppp_part_mng->f4 == 0) {
         f32* v;
@@ -366,8 +366,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u32 s; u8 flag; };
-void func_001ecc98(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ecc98");
-void func_001ecc98(PppPObj8ac8* o, M* m, PppCmd* d)
+void func_001ecc98(PppPObj* o, M* m, PppCmd* d) asm("func_001ecc98");
+void func_001ecc98(PppPObj* o, M* m, PppCmd* d)
 {
     if (ppp_stop == 0 && ppp_part_mng->f1 == 0 && ppp_part_mng->f4 == 0) {
         f32* v;
@@ -404,8 +404,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u32 s; u8 flag; };
-void func_001ece30(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ece30");
-void func_001ece30(PppPObj8ac8* o, M* m, PppCmd* d)
+void func_001ece30(PppPObj* o, M* m, PppCmd* d) asm("func_001ece30");
+void func_001ece30(PppPObj* o, M* m, PppCmd* d)
 {
     if (ppp_stop == 0 && ppp_part_mng->f1 == 0 && ppp_part_mng->f4 == 0) {
         f32* v;
@@ -442,8 +442,8 @@ static inline f32 rnd(void)
     return r;
 }
 struct M { s32 id; s32 k; u32 s; u8 flag; };
-void func_001ecfb0(PppPObj8ac8* o, M* m, PppCmd* d) asm("func_001ecfb0");
-void func_001ecfb0(PppPObj8ac8* o, M* m, PppCmd* d)
+void func_001ecfb0(PppPObj* o, M* m, PppCmd* d) asm("func_001ecfb0");
+void func_001ecfb0(PppPObj* o, M* m, PppCmd* d)
 {
     if (ppp_stop == 0 && ppp_part_mng->f1 == 0 && ppp_part_mng->f4 == 0) {
         f32* v;
@@ -498,11 +498,11 @@ struct A1ed140 { s32 id; s32 idx; f32 a, b, c; u8 flag; };
 struct B1ed140 { u8 pad[12]; s32* off; };
 f32 ppp_rand_fv_scale(f32, f32) asm("ppp_rand_fv_scale");
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern f32 ke_lns_default_head[] asm("ke_lns_default_head");
 /*TARGET 001ed140*/
-void pppRandFV(PppPObj8ac8* p, A1ed140* __restrict a, B1ed140* b) asm("pppRandFV");
-void pppRandFV(PppPObj8ac8* p, A1ed140* __restrict a, B1ed140* b) {
+void pppRandFV(PppPObj* p, A1ed140* __restrict a, B1ed140* b) asm("pppRandFV");
+void pppRandFV(PppPObj* p, A1ed140* __restrict a, B1ed140* b) {
     f32* base;
     f32* d;
     if (ppp_stop != 0) return;
@@ -549,16 +549,16 @@ struct W1573_RandArg { s32 id; s32 off; f32 a; f32 b; f32 c; u8 two; };
 struct W1573_T1 { u8 pad[12]; s32* p; };
 union W1573_FU { f32 f; s32 i; };
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern f32 ke_lns_default_head[] asm("ke_lns_default_head");
 f32 ppp_rand_up_fv_scale(f32, f32) asm("ppp_rand_up_fv_scale");
 /*TARGET 001ed2e0*/
 // 0x001bcf80: definition moved into src/anon/unit_001bc568.cpp
 
-void pppRandUpFV(PppPObj8ac8* o, W1573_RandArg* __restrict__ s, W1573_T1* t) asm("pppRandUpFV");
+void pppRandUpFV(PppPObj* o, W1573_RandArg* __restrict__ s, W1573_T1* t) asm("pppRandUpFV");
 // 0x001bcf80: definition moved into src/anon/unit_001bc568.cpp
 
-void pppRandUpFV(PppPObj8ac8* o, W1573_RandArg* __restrict__ s, W1573_T1* t)
+void pppRandUpFV(PppPObj* o, W1573_RandArg* __restrict__ s, W1573_T1* t)
 {
     W1573_FU* pr;
     f32* d;
@@ -601,12 +601,12 @@ struct W1573_RandArg { s32 id; s32 off; f32 a; f32 b; f32 c; u8 two; };
 struct W1573_T1 { u8 pad[12]; s32* p; };
 union W1573_FU { f32 f; s32 i; };
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern f32 ke_lns_default_head[] asm("ke_lns_default_head");
 f32 ppp_rand_down_fv_scale(f32, f32) asm("ppp_rand_down_fv_scale");
 /*TARGET 001ed490*/
-void pppRandDownFV(PppPObj8ac8* o, W1573_RandArg* __restrict__ s, W1573_T1* t) asm("pppRandDownFV");
-void pppRandDownFV(PppPObj8ac8* o, W1573_RandArg* __restrict__ s, W1573_T1* t)
+void pppRandDownFV(PppPObj* o, W1573_RandArg* __restrict__ s, W1573_T1* t) asm("pppRandDownFV");
+void pppRandDownFV(PppPObj* o, W1573_RandArg* __restrict__ s, W1573_T1* t)
 {
     W1573_FU* pr;
     f32* d;
@@ -657,14 +657,14 @@ namespace n001ed658 {
 union JF278 { f32 f; s32 i; u8 c; };
 struct JEnt278 { s32 id; s32 off; void* a; void* b; void* c; u8 flag; };
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern s32 ke_lns_default_head[] asm("ke_lns_default_head");
 s32 ppp_rand_iv_scale(f32, void*) asm("ppp_rand_iv_scale");
 /*TARGET 001ed658*/
 // int_float_mul_sub
-void pppRandIV(PppPObj8ac8* o, JEnt278* e, PppCmd* r) asm("pppRandIV");
+void pppRandIV(PppPObj* o, JEnt278* e, PppCmd* r) asm("pppRandIV");
 // int_float_mul_sub
-void pppRandIV(PppPObj8ac8* o, JEnt278* e, PppCmd* r) {
+void pppRandIV(PppPObj* o, JEnt278* e, PppCmd* r) {
     if (ppp_stop) return;
     if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
     if (e->id != o->id) return;
@@ -705,15 +705,15 @@ static inline f32 VRand(void)
 struct S1 { s32 id; s32 off; void* a; void* b; void* c; u8 two; };
 struct T1 { u8 pad[12]; s32* p; };
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern s32 ke_lns_default_head[] asm("ke_lns_default_head");
 union FU { f32 f; s32 i; };
 s32 ppp_rand_up_iv_scale(void*, f32) asm("ppp_rand_up_iv_scale");
 /*TARGET 001ed7f0*/
 // int_float_mul_m1_b
-void pppRandUpIV(PppPObj8ac8* o, S1* s, T1* t) asm("pppRandUpIV");
+void pppRandUpIV(PppPObj* o, S1* s, T1* t) asm("pppRandUpIV");
 // int_float_mul_m1_b
-void pppRandUpIV(PppPObj8ac8* o, S1* s, T1* t)
+void pppRandUpIV(PppPObj* o, S1* s, T1* t)
 {
     if (ppp_stop) return;
     if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
@@ -750,15 +750,15 @@ static inline f32 VRand_w1568(void)
 /* 001ed990 */
 s32 ppp_rand_down_iv_scale(f32, s32) asm("ppp_rand_down_iv_scale");
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern s32 ke_lns_default_head[] asm("ke_lns_default_head");
 enum E_w1568_ed990 { E_w1568_0 = 0, E_w1568_BIG = 0x7fffffff };
 struct P1_w1568_ed990 { s32 id; s32 off; E_w1568_ed990 a; E_w1568_ed990 b; E_w1568_ed990 c; u8 two; };
 struct P2_w1568_ed990 { u8 pad[0xc]; s32* off; };
 union U_w1568_ed990 { f32 f; s32 v[3]; };
 /*TARGET 001ed990*/
-void pppRandDownIV(PppPObj8ac8* obj, P1_w1568_ed990* p, P2_w1568_ed990* q) asm("pppRandDownIV");
-void pppRandDownIV(PppPObj8ac8* obj, P1_w1568_ed990* p, P2_w1568_ed990* q)
+void pppRandDownIV(PppPObj* obj, P1_w1568_ed990* p, P2_w1568_ed990* q) asm("pppRandDownIV");
+void pppRandDownIV(PppPObj* obj, P1_w1568_ed990* p, P2_w1568_ed990* q)
 {
     if (ppp_stop != 0) return;
     if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
@@ -811,14 +811,14 @@ struct W283_C8 { u8 r, g, b, a; };
 struct W283_Arg8 { s32 id; s32 idx; W283_C8 add; u8 flag; };
 union W283_FU { f32 f; u8 c; };
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head[] asm("ke_lns_default_head");
 u8 ppp_rand_cv_scale(s32, f32) asm("ppp_rand_cv_scale");
 /*TARGET 001edb48*/
 // fix16_mul_e
-void pppRandCV(PppPObj8ac8* a0, W283_Arg8* a1, PppCmd* a2) asm("pppRandCV");
+void pppRandCV(PppPObj* a0, W283_Arg8* a1, PppCmd* a2) asm("pppRandCV");
 // fix16_mul_e
-void pppRandCV(PppPObj8ac8* a0, W283_Arg8* a1, PppCmd* a2) {
+void pppRandCV(PppPObj* a0, W283_Arg8* a1, PppCmd* a2) {
     if (ppp_stop != 0) return;
     if ((ppp_part_mng->flags & 0xff0000ff00ULL) != 0) return;
     if (a1->id != a0->id) return;
@@ -869,12 +869,12 @@ struct W1572_Arg8 { s32 id; s32 idx; W1572_C8 add; u8 flag; };
 union W1572_FU { f32 f; u8 c; };
 // 0x001d4940: definition moved into src/anon/unit_001d3c08.cpp
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head[] asm("ke_lns_default_head");
 u8 ppp_rand_up_cv_scale(s32, f32) asm("ppp_rand_up_cv_scale");
 /*TARGET 001edd08*/
-void pppRandUpCV(PppPObj8ac8* a0, W1572_Arg8* a1, PppCmd* a2) asm("pppRandUpCV");
-void pppRandUpCV(PppPObj8ac8* a0, W1572_Arg8* a1, PppCmd* a2) {
+void pppRandUpCV(PppPObj* a0, W1572_Arg8* a1, PppCmd* a2) asm("pppRandUpCV");
+void pppRandUpCV(PppPObj* a0, W1572_Arg8* a1, PppCmd* a2) {
     if (ppp_stop != 0) return;
     if ((ppp_part_mng->flags & 0xff0000ff00ULL) != 0) return;
     if (a1->id != a0->id) return;
@@ -925,12 +925,12 @@ struct W1572_Arg8 { s32 id; s32 idx; W1572_C8 add; u8 flag; };
 union W1572_FU { f32 f; u8 c; };
 // 0x001d4940: definition moved into src/anon/unit_001d3c08.cpp
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head[] asm("ke_lns_default_head");
 u8 ppp_rand_down_cv_scale(s32, f32) asm("ppp_rand_down_cv_scale");
 /*TARGET 001eded0*/
-void pppRandDownCV(PppPObj8ac8* a0, W1572_Arg8* a1, PppCmd* a2) asm("pppRandDownCV");
-void pppRandDownCV(PppPObj8ac8* a0, W1572_Arg8* a1, PppCmd* a2) {
+void pppRandDownCV(PppPObj* a0, W1572_Arg8* a1, PppCmd* a2) asm("pppRandDownCV");
+void pppRandDownCV(PppPObj* a0, W1572_Arg8* a1, PppCmd* a2) {
     if (ppp_stop != 0) return;
     if ((ppp_part_mng->flags & 0xff0000ff00ULL) != 0) return;
     if (a1->id != a0->id) return;
@@ -983,13 +983,13 @@ struct W283_C16 { u16 r, g, b, a; };
 struct W283_Arg16 { s32 id; s32 idx; W283_C16 add; u8 flag; };
 union W283_FU { f32 f; u8 c; };
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head[] asm("ke_lns_default_head");
 // fix8_mul_e
 u16 ppp_rand_hcv_scale(s32, f32) asm("ppp_rand_hcv_scale");
 /*TARGET 001ee0a0*/
-void pppRandHCV(PppPObj8ac8* a0, W283_Arg16* a1, PppCmd* a2) asm("pppRandHCV");
-void pppRandHCV(PppPObj8ac8* a0, W283_Arg16* a1, PppCmd* a2) {
+void pppRandHCV(PppPObj* a0, W283_Arg16* a1, PppCmd* a2) asm("pppRandHCV");
+void pppRandHCV(PppPObj* a0, W283_Arg16* a1, PppCmd* a2) {
     if (ppp_stop != 0) return;
     if ((ppp_part_mng->flags & 0xff0000ff00ULL) != 0) return;
     if (a1->id != a0->id) return;
@@ -1040,12 +1040,12 @@ struct W1572_C16 { u16 r, g, b, a; };
 struct W1572_Arg16 { s32 id; s32 idx; W1572_C16 add; u8 flag; };
 // 0x001d4940: definition moved into src/anon/unit_001d3c08.cpp
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head[] asm("ke_lns_default_head");
 u16 ppp_rand_up_hcv_scale(s32, f32) asm("ppp_rand_up_hcv_scale");
 /*TARGET 001ee260*/
-void pppRandUpHCV(PppPObj8ac8* a0, W1572_Arg16* a1, PppCmd* a2) asm("pppRandUpHCV");
-void pppRandUpHCV(PppPObj8ac8* a0, W1572_Arg16* a1, PppCmd* a2) {
+void pppRandUpHCV(PppPObj* a0, W1572_Arg16* a1, PppCmd* a2) asm("pppRandUpHCV");
+void pppRandUpHCV(PppPObj* a0, W1572_Arg16* a1, PppCmd* a2) {
     if (ppp_stop != 0) return;
     if ((ppp_part_mng->flags & 0xff0000ff00ULL) != 0) return;
     if (a1->id != a0->id) return;
@@ -1096,12 +1096,12 @@ struct W1572_C16 { u16 r, g, b, a; };
 struct W1572_Arg16 { s32 id; s32 idx; W1572_C16 add; u8 flag; };
 // 0x001d4940: definition moved into src/anon/unit_001d3c08.cpp
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head[] asm("ke_lns_default_head");
 u16 ppp_rand_down_hcv_scale(s32, f32) asm("ppp_rand_down_hcv_scale");
 /*TARGET 001ee428*/
-void pppRandDownHCV(PppPObj8ac8* a0, W1572_Arg16* a1, PppCmd* a2) asm("pppRandDownHCV");
-void pppRandDownHCV(PppPObj8ac8* a0, W1572_Arg16* a1, PppCmd* a2) {
+void pppRandDownHCV(PppPObj* a0, W1572_Arg16* a1, PppCmd* a2) asm("pppRandDownHCV");
+void pppRandDownHCV(PppPObj* a0, W1572_Arg16* a1, PppCmd* a2) {
     if (ppp_stop != 0) return;
     if ((ppp_part_mng->flags & 0xff0000ff00ULL) != 0) return;
     if (a1->id != a0->id) return;
@@ -1165,13 +1165,13 @@ namespace n001ee670 {
 struct W1835V3 { f32 x, y, z; };
 struct W1835Src { s32 id; s32 off; W1835V3 v; u8 k; };
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern W1835V3 ke_lns_default_head asm("ke_lns_default_head");
 f32 ppp_srand_fv_vrand2(u8) asm("ppp_srand_fv_vrand2");
 f32 ppp_srand_fv_scale(f32, f32) asm("ppp_srand_fv_scale");
 /*TARGET 001ee670*/
-void pppSRandFV(PppPObj8ac8* self, W1835Src* p, PppCmd* q) asm("pppSRandFV");
-void pppSRandFV(PppPObj8ac8* self, W1835Src* p, PppCmd* q) {
+void pppSRandFV(PppPObj* self, W1835Src* p, PppCmd* q) asm("pppSRandFV");
+void pppSRandFV(PppPObj* self, W1835Src* p, PppCmd* q) {
     f32* t;
     W1835V3* d;
     if (ppp_stop != 0) return;
@@ -1224,13 +1224,13 @@ namespace n001ee850 {
 struct W1835V3 { f32 x, y, z; };
 struct W1835Src { s32 id; s32 off; W1835V3 v; u8 k; };
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern W1835V3 ke_lns_default_head asm("ke_lns_default_head");
 f32 ppp_srand_up_fv_vrand2(u8) asm("ppp_srand_up_fv_vrand2");
 f32 ppp_srand_up_fv_scale(f32, f32) asm("ppp_srand_up_fv_scale");
 /*TARGET 001ee850*/
-void pppSRandUpFV(PppPObj8ac8* self, W1835Src* p, PppCmd* q) asm("pppSRandUpFV");
-void pppSRandUpFV(PppPObj8ac8* self, W1835Src* p, PppCmd* q) {
+void pppSRandUpFV(PppPObj* self, W1835Src* p, PppCmd* q) asm("pppSRandUpFV");
+void pppSRandUpFV(PppPObj* self, W1835Src* p, PppCmd* q) {
     f32* t;
     W1835V3* d;
     if (ppp_stop != 0) return;
@@ -1284,13 +1284,13 @@ namespace n001eea30 {
 struct W1835V3 { f32 x, y, z; };
 struct W1835Src { s32 id; s32 off; W1835V3 v; u8 k; };
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern W1835V3 ke_lns_default_head asm("ke_lns_default_head");
 f32 ppp_srand_down_fv_vrand2(u8) asm("ppp_srand_down_fv_vrand2");
 f32 ppp_srand_down_fv_scale(f32, f32) asm("ppp_srand_down_fv_scale");
 /*TARGET 001eea30*/
-void pppSRandDownFV(PppPObj8ac8* self, W1835Src* p, PppCmd* q) asm("pppSRandDownFV");
-void pppSRandDownFV(PppPObj8ac8* self, W1835Src* p, PppCmd* q) {
+void pppSRandDownFV(PppPObj* self, W1835Src* p, PppCmd* q) asm("pppSRandDownFV");
+void pppSRandDownFV(PppPObj* self, W1835Src* p, PppCmd* q) {
     f32* t;
     W1835V3* d;
     if (ppp_stop != 0) return;
@@ -1356,15 +1356,15 @@ f32 ppp_srand_cv_vrand2(u8 a) {
 namespace n001eec28 {
 struct W264In8 { u32 id; union { s32 o; f32 fo; }; s8 c[4]; u8 k; };
 extern u32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
 f32 ppp_srand_cv_vrand2(u8) asm("ppp_srand_cv_vrand2");
 s8 ppp_srand_cv_scale(s8, f32) asm("ppp_srand_cv_scale");
 /*TARGET 001eec28*/
 // fix8_mul_sub
-void pppSRandCV(PppPObj8ac8* base, const W264In8* in, PppCmd* desc) asm("pppSRandCV");
+void pppSRandCV(PppPObj* base, const W264In8* in, PppCmd* desc) asm("pppSRandCV");
 // fix8_mul_sub
-void pppSRandCV(PppPObj8ac8* base, const W264In8* in, PppCmd* desc)
+void pppSRandCV(PppPObj* base, const W264In8* in, PppCmd* desc)
 {
     if (ppp_stop) return;
     if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
@@ -1372,7 +1372,7 @@ void pppSRandCV(PppPObj8ac8* base, const W264In8* in, PppCmd* desc)
     u32 off = (u32)*desc->offs;
     f32 t = ppp_srand_cv_vrand2(in->k);
     u8* p = (u8*)base + off;
-    f32* q = (f32*)((PppPObj8ac8*)p)->work;
+    f32* q = (f32*)((PppPObj*)p)->work;
     q[0] = t;
     q[1] = ppp_srand_cv_vrand2(in->k);
     q[2] = ppp_srand_cv_vrand2(in->k);
@@ -1431,15 +1431,15 @@ f32 ppp_srand_up_cv_vrand2(u8 a) {
 namespace n001eee30 {
 struct W264In8 { u32 id; union { s32 o; f32 fo; }; s8 c[4]; u8 k; };
 extern u32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
 f32 ppp_srand_up_cv_vrand2(u8) asm("ppp_srand_up_cv_vrand2");
 s8 ppp_srand_up_cv_scale(s8, f32) asm("ppp_srand_up_cv_scale");
 /*TARGET 001eee30*/
 // fix8_mul_b
-void pppSRandUpCV(PppPObj8ac8* base, const W264In8* in, PppCmd* desc) asm("pppSRandUpCV");
+void pppSRandUpCV(PppPObj* base, const W264In8* in, PppCmd* desc) asm("pppSRandUpCV");
 // fix8_mul_b
-void pppSRandUpCV(PppPObj8ac8* base, const W264In8* in, PppCmd* desc)
+void pppSRandUpCV(PppPObj* base, const W264In8* in, PppCmd* desc)
 {
     if (ppp_stop) return;
     if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
@@ -1447,7 +1447,7 @@ void pppSRandUpCV(PppPObj8ac8* base, const W264In8* in, PppCmd* desc)
     u32 off = (u32)*desc->offs;
     f32 t = ppp_srand_up_cv_vrand2(in->k);
     u8* p = (u8*)base + off;
-    f32* q = (f32*)((PppPObj8ac8*)p)->work;
+    f32* q = (f32*)((PppPObj*)p)->work;
     q[0] = t;
     q[1] = ppp_srand_up_cv_vrand2(in->k);
     q[2] = ppp_srand_up_cv_vrand2(in->k);
@@ -1510,13 +1510,13 @@ struct W1840C8 { u8 r, g, b, a; };
 struct W1840Arg8 { s32 id; s32 idx; W1840C8 add; u8 flag; };
 union W1840FU { f32 f; u8 c; };
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head[] asm("ke_lns_default_head");
 f32 ppp_srand_down_cv_vrand2(u8) asm("ppp_srand_down_cv_vrand2");
 s8 ppp_srand_down_cv_scale(s32, f32) asm("ppp_srand_down_cv_scale");
 /*TARGET 001ef038*/
-void pppSRandDownCV(PppPObj8ac8* a0, W1840Arg8* a1, PppCmd* a2) asm("pppSRandDownCV");
-void pppSRandDownCV(PppPObj8ac8* a0, W1840Arg8* a1, PppCmd* a2) {
+void pppSRandDownCV(PppPObj* a0, W1840Arg8* a1, PppCmd* a2) asm("pppSRandDownCV");
+void pppSRandDownCV(PppPObj* a0, W1840Arg8* a1, PppCmd* a2) {
     if (ppp_stop != 0) return;
     if ((ppp_part_mng->flags & 0xff0000ff00ULL) != 0) return;
     if (a1->id != a0->id) return;
@@ -1578,15 +1578,15 @@ namespace n001ef238 {
 union W264H { u16 h; u8 b; };
 struct W264In16 { u32 id; union { s32 o; f32 fo; }; s16 c[4]; u8 k; };
 extern u32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
 f32 ppp_srand_hcv_vrand2(u8) asm("ppp_srand_hcv_vrand2");
 s16 ppp_srand_hcv_scale(s16, f32) asm("ppp_srand_hcv_scale");
 /*TARGET 001ef238*/
 // fix16_mul_sub
-void pppSRandHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc) asm("pppSRandHCV");
+void pppSRandHCV(PppPObj* base, const W264In16* in, PppCmd* desc) asm("pppSRandHCV");
 // fix16_mul_sub
-void pppSRandHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc)
+void pppSRandHCV(PppPObj* base, const W264In16* in, PppCmd* desc)
 {
     if (ppp_stop) return;
     if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
@@ -1594,7 +1594,7 @@ void pppSRandHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc)
     u32 off = (u32)*desc->offs;
     f32 t = ppp_srand_hcv_vrand2(in->k);
     u8* p = (u8*)base + off;
-    f32* q = (f32*)((PppPObj8ac8*)p)->work;
+    f32* q = (f32*)((PppPObj*)p)->work;
     q[0] = t;
     q[1] = ppp_srand_hcv_vrand2(in->k);
     q[2] = ppp_srand_hcv_vrand2(in->k);
@@ -1659,15 +1659,15 @@ namespace n001ef440 {
 union W264H { u16 h; u8 b; };
 struct W264In16 { u32 id; union { s32 o; f32 fo; }; s16 c[4]; u8 k; };
 extern u32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
 f32 ppp_srand_up_hcv_vrand2(u8) asm("ppp_srand_up_hcv_vrand2");
 s8 ppp_srand_up_hcv_scale(s16, f32) asm("ppp_srand_up_hcv_scale");
 /*TARGET 001ef440*/
 // fix16_mul_b
-void pppSRandUpHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc) asm("pppSRandUpHCV");
+void pppSRandUpHCV(PppPObj* base, const W264In16* in, PppCmd* desc) asm("pppSRandUpHCV");
 // fix16_mul_b
-void pppSRandUpHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc)
+void pppSRandUpHCV(PppPObj* base, const W264In16* in, PppCmd* desc)
 {
     if (ppp_stop) return;
     if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
@@ -1675,7 +1675,7 @@ void pppSRandUpHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc)
     u32 off = (u32)*desc->offs;
     f32 t = ppp_srand_up_hcv_vrand2(in->k);
     u8* p = (u8*)base + off;
-    f32* q = (f32*)((PppPObj8ac8*)p)->work;
+    f32* q = (f32*)((PppPObj*)p)->work;
     q[0] = t;
     q[1] = ppp_srand_up_hcv_vrand2(in->k);
     q[2] = ppp_srand_up_hcv_vrand2(in->k);
@@ -1741,15 +1741,15 @@ namespace n001ef648 {
 union W264H { u16 h; u8 b; };
 struct W264In16 { u32 id; union { s32 o; f32 fo; }; s16 c[4]; u8 k; };
 extern u32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ke_lns_default_head asm("ke_lns_default_head");
 f32 ppp_srand_down_hcv_vrand2(u8) asm("ppp_srand_down_hcv_vrand2");
 s8 ppp_srand_down_hcv_scale(s16, f32) asm("ppp_srand_down_hcv_scale");
 /*TARGET 001ef648*/
 // fix16_mul
-void pppSRandDownHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc) asm("pppSRandDownHCV");
+void pppSRandDownHCV(PppPObj* base, const W264In16* in, PppCmd* desc) asm("pppSRandDownHCV");
 // fix16_mul
-void pppSRandDownHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc)
+void pppSRandDownHCV(PppPObj* base, const W264In16* in, PppCmd* desc)
 {
     if (ppp_stop) return;
     if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
@@ -1757,7 +1757,7 @@ void pppSRandDownHCV(PppPObj8ac8* base, const W264In16* in, PppCmd* desc)
     u32 off = (u32)*desc->offs;
     f32 t = ppp_srand_down_hcv_vrand2(in->k);
     u8* p = (u8*)base + off;
-    f32* q = (f32*)((PppPObj8ac8*)p)->work;
+    f32* q = (f32*)((PppPObj*)p)->work;
     q[0] = t;
     q[1] = ppp_srand_down_hcv_vrand2(in->k);
     q[2] = ppp_srand_down_hcv_vrand2(in->k);

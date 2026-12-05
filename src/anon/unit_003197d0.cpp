@@ -1561,11 +1561,11 @@ typedef void (*VFn2)(void*, void*);
 /*TARGET 0031b000*/
 void dk__COMMAND_ONE__dtor_delete(u8* p) asm("dk__COMMAND_ONE__dtor_delete");
 void dk__COMMAND_ONE__dtor_delete(u8* p) {
-    ((DkCommandOne*)p)->vt = dk_command_one_vtable;
-    func_00239870(((DkCommandOne*)p)->sub_1b4);
-    ((DkCommandOne*)p)->vt = dk_sprite_vtable;
-    func_00239870(((DkCommandOne*)p)->sub_18);
-    ((DkCommandOne*)p)->vt = dk_obj2d_vtable;
+    *(u8**)&((DkCommandOne*)p)->sprite.vt = dk_command_one_vtable;
+    func_00239870(((DkCommandOne*)p)->seq);
+    *(u8**)&((DkCommandOne*)p)->sprite.vt = dk_sprite_vtable;
+    func_00239870((u8*)&((DkCommandOne*)p)->sprite.seq);
+    *(u8**)&((DkCommandOne*)p)->sprite.vt = dk_obj2d_vtable;
     u8* o = ((DkAllocHolder*)D_00347f80_p)->allocator;
     ((VFn2)((DkVtSlots*)((DkVtObj*)o)->vt)->slot_4)(o, p);
 }
@@ -1581,9 +1581,9 @@ extern void* dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 void dk__COMMAND_DRAW__dtor(u8* p) asm("dk__COMMAND_DRAW__dtor");
 void dk__COMMAND_DRAW__dtor(u8* p) {
     ((DkCommandDraw*)p)->vt = dk_command_draw_vtable;
-    ((DkCommandDraw*)p)->vt_104 = dk_sprite_vtable;
-    func_00239870(((DkCommandDraw*)p)->sub_11c);
-    ((DkCommandDraw*)p)->vt_104 = dk_obj2d_vtable;
+    *(void**)&((DkCommandDraw*)p)->sprite.vt = dk_sprite_vtable;
+    func_00239870((u8*)&((DkCommandDraw*)p)->sprite.seq);
+    *(void**)&((DkCommandDraw*)p)->sprite.vt = dk_obj2d_vtable;
     ((DkCommandDraw*)p)->vt = dk_obj2d_vtable;
 }
 }  // namespace n0031b070
@@ -1602,9 +1602,9 @@ extern void* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__COMMAND_DRAW__dtor_delete(u8* o) asm("dk__COMMAND_DRAW__dtor_delete");
 void dk__COMMAND_DRAW__dtor_delete(u8* o) {
     ((DkCommandDraw*)o)->vt = dk_command_draw_vtable;
-    ((DkCommandDraw*)o)->vt_104 = dk_sprite_vtable;
-    func_00239870(((DkCommandDraw*)o)->sub_11c);
-    ((DkCommandDraw*)o)->vt_104 = dk_obj2d_vtable;
+    *(void**)&((DkCommandDraw*)o)->sprite.vt = dk_sprite_vtable;
+    func_00239870((u8*)&((DkCommandDraw*)o)->sprite.seq);
+    *(void**)&((DkCommandDraw*)o)->sprite.vt = dk_obj2d_vtable;
     ((DkCommandDraw*)o)->vt = dk_obj2d_vtable;
     void** m = (void**)((DkAllocHolder*)dk_obj2d_heap)->allocator;
     (*(void (**)(void*, void*))(*(u8**)m + 4))(m, o);
@@ -2029,13 +2029,13 @@ void dk__LockOn__dtor(u8* a0) asm("dk__LockOn__dtor");
 
 // destructor chain: three vtables, two embedded members
 void dk__LockOn__dtor(u8* a0) {
-    ((DkLockOn*)a0)->vt = dk_lock_on_vtable;
-    ((DkLockOn*)a0)->vt_1c0 = dk_sprite_vtable;
-    func_00239870(((DkLockOn*)a0)->sub_1d8);
-    ((DkLockOn*)a0)->vt = dk_sprite_vtable;
-    ((DkLockOn*)a0)->vt_1c0 = dk_obj2d_vtable;
-    func_00239870(((DkLockOn*)a0)->sub_18);
-    ((DkLockOn*)a0)->vt = dk_obj2d_vtable;
+    *(void**)&((DkLockOn*)a0)->sprite.vt = dk_lock_on_vtable;
+    *(void**)&((DkLockOn*)a0)->sub.vt = dk_sprite_vtable;
+    func_00239870((u8*)&((DkLockOn*)a0)->sub.seq);
+    *(void**)&((DkLockOn*)a0)->sprite.vt = dk_sprite_vtable;
+    *(void**)&((DkLockOn*)a0)->sub.vt = dk_obj2d_vtable;
+    func_00239870((u8*)&((DkLockOn*)a0)->sprite.seq);
+    *(void**)&((DkLockOn*)a0)->sprite.vt = dk_obj2d_vtable;
 }
 }  // namespace n0031b7e8
 
@@ -2054,13 +2054,13 @@ extern union { Mgr* p; u8 c; } dk_obj2d_heap asm("dk_obj2d_heap");
 /*TARGET 0031b858*/
 void dk__LockOn__dtor_delete(u8* p) asm("dk__LockOn__dtor_delete");
 void dk__LockOn__dtor_delete(u8* p) {
-    ((DkLockOn*)p)->vt = dk_lock_on_vtable;
-    ((DkLockOn*)p)->vt_1c0 = dk_sprite_vtable;
-    func_00239870(((DkLockOn*)p)->sub_1d8);
-    ((DkLockOn*)p)->vt = dk_sprite_vtable;
-    ((DkLockOn*)p)->vt_1c0 = dk_obj2d_vtable;
-    func_00239870(((DkLockOn*)p)->sub_18);
-    ((DkLockOn*)p)->vt = dk_obj2d_vtable;
+    *(void**)&((DkLockOn*)p)->sprite.vt = dk_lock_on_vtable;
+    *(void**)&((DkLockOn*)p)->sub.vt = dk_sprite_vtable;
+    func_00239870((u8*)&((DkLockOn*)p)->sub.seq);
+    *(void**)&((DkLockOn*)p)->sprite.vt = dk_sprite_vtable;
+    *(void**)&((DkLockOn*)p)->sub.vt = dk_obj2d_vtable;
+    func_00239870((u8*)&((DkLockOn*)p)->sprite.seq);
+    *(void**)&((DkLockOn*)p)->sprite.vt = dk_obj2d_vtable;
     VObj* o = dk_obj2d_heap.p->f20;
     ((void (*)(void*, void*))o->vt[1])(o, p);
 }

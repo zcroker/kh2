@@ -21,7 +21,7 @@ extern char D_0036ef98[] asm("D_0036ef98");
 extern char D_0036ef88[] asm("D_0036ef88");
 void printf(const char*, ...) asm("printf");
 // device_vprintf_va
-PppPObj8ac8* pppCreatePObject(PppMng8ac8*, PppEmit8ac8*) asm("pppCreatePObject");
+PppPObj* pppCreatePObject(PppMng*, PppEmit*) asm("pppCreatePObject");
 static inline void AssertFail(const char* expr, const char* file, u32 line)
 {
     printf(D_0036ef58, expr);  // device_vprintf_va
@@ -29,15 +29,15 @@ static inline void AssertFail(const char* expr, const char* file, u32 line)
     asm volatile("break");
 }
 /*TARGET 001e8ac8*/
-void pppRunPartExec(PppMng8ac8* o) asm("pppRunPartExec");
-void pppRunPartExec(PppMng8ac8* o)
+void pppRunPartExec(PppMng* o) asm("pppRunPartExec");
+void pppRunPartExec(PppMng* o)
 {
     for (s32 i = 0; i < o->n_emit; i++) {
-        PppEmit8ac8* e = &o->emit[i];
+        PppEmit* e = &o->emit[i];
         if (!e) AssertFail(D_0036efb8, D_0036ef88, 964);
         if (o->time < e->start) continue;
         e->start = 0x7fffffff;
-        PppPObj8ac8* r = pppCreatePObject(o, e);
+        PppPObj* r = pppCreatePObject(o, e);
         e->obj = (u8*)r;
         r->field_9c = 0;
     }
@@ -88,10 +88,10 @@ static inline void ryjAssert(const char* e, const char* f, s32 l) {
 void func_001e8558(void*, s32) asm("func_001e8558");
 void ppp_mng_run_handlers_slot24(void*) asm("ppp_mng_run_handlers_slot24");
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 /*TARGET 001e8c28*/
-s32 pppRunPart(PppMng8ac8* p, void* b) asm("pppRunPart");
-s32 pppRunPart(PppMng8ac8* p, void* b) {
+s32 pppRunPart(PppMng* p, void* b) asm("pppRunPart");
+s32 pppRunPart(PppMng* p, void* b) {
     s32 v, nv;
     if (!p) ryjAssert(D_0036efc8, D_0036ef88, 1000);
     func_001e8558(p, (s32)b);
@@ -123,9 +123,9 @@ static inline void ryjAssert(const char* e, const char* f, s32 l) {
     asm volatile("break");
 }
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
-s32 func_001e8d38(PppMng8ac8* p) asm("func_001e8d38");
-s32 func_001e8d38(PppMng8ac8* p) {
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
+s32 func_001e8d38(PppMng* p) asm("func_001e8d38");
+s32 func_001e8d38(PppMng* p) {
     s32 v, nv;
     if (!p) ryjAssert(D_0036efc8, D_0036ef88, 1030);
     if (ppp_stop != 0 || (ppp_part_mng->flags & 0xff0000ff00ULL)) return 0;
@@ -270,19 +270,19 @@ void pppGetRotMatrixXYZ(u32 a0, u32 a1) {
 
 // 001e9078 (was src/anon/batch_w55.cpp)
 namespace n001e9078 {
-typedef void (*CbW55)(PppPObj8ac8*, u32);
+typedef void (*CbW55)(PppPObj*, u32);
 extern u32 D_01d9eaa0 asm("D_01d9eaa0");
 /*TARGET 001e9078*/
 // 0x001d2690: definition moved into src/anon/unit_001d14e0.cpp
 
 // 001d34d0: moved to src/anon/unit_001d30b0.cpp
 
-void pppDrawHookDraw(PppPObj8ac8* a, PppPrmHdr8ac8* b, PppCmd* c) asm("pppDrawHookDraw");
+void pppDrawHookDraw(PppPObj* a, PppPrmHdr8ac8* b, PppCmd* c) asm("pppDrawHookDraw");
 // 0x001d2690: definition moved into src/anon/unit_001d14e0.cpp
 
 // 001d34d0: moved to src/anon/unit_001d30b0.cpp
 
-void pppDrawHookDraw(PppPObj8ac8* a, PppPrmHdr8ac8* b, PppCmd* c) {
+void pppDrawHookDraw(PppPObj* a, PppPrmHdr8ac8* b, PppCmd* c) {
     *(u32*)(a->work + *c->offs) = b->field_4;
     CbW55* t = (CbW55*)D_01d9eaa0;
     if (!t) return;
@@ -686,10 +686,10 @@ void sceVu0ApplyMatrix(union FH*, void*, union FH*) asm("sceVu0ApplyMatrix");
 /*TARGET 001e9c28*/
 // 001b0798: moved to src/yasui/libys/lookat.cpp
 
-void pppVertexAttend(PppPObj8ac8* base, PppPrmVtx8ac8* a1, PppCmd* a2) asm("pppVertexAttend");
+void pppVertexAttend(PppPObj* base, PppPrmVtx8ac8* a1, PppCmd* a2) asm("pppVertexAttend");
 // 001b0798: moved to src/yasui/libys/lookat.cpp
 
-void pppVertexAttend(PppPObj8ac8* base, PppPrmVtx8ac8* a1, PppCmd* a2) {
+void pppVertexAttend(PppPObj* base, PppPrmVtx8ac8* a1, PppCmd* a2) {
     union FH v[4];
     s32 k = a1->vtx;
     if (k >= 0) {
@@ -734,7 +734,7 @@ struct Oe9 { u8 p0[0x80]; u8* f80; };
 struct Re9 { u32 a; s32 f4; };
 struct Ae9 { u8 p0[0xc]; s32 idx; s32 f10; };
 extern Oe9* ppp_part_mng asm("ppp_part_mng");
-extern PppPObj8ac8* ppp_cur_pobj asm("ppp_cur_pobj");
+extern PppPObj* ppp_cur_pobj asm("ppp_cur_pobj");
 Re9* pppCreatePObject(Oe9*, void*) asm("pppCreatePObject");
 void sceVu0ApplyMatrix(V4e9*, void*, V4e9*) asm("sceVu0ApplyMatrix");
 /*TARGET 001e9d48*/
@@ -751,7 +751,7 @@ void apea(s32 a0, Ae9* a1, s16* a2) {
         V4e9 v;
         v.x = a2[0]; v.y = a2[1]; v.z = a2[2]; v.w = 1.0f;
         sceVu0ApplyMatrix(&v, (u8*)ppp_cur_pobj->mtx[0], &v);
-        V3e9* d = (V3e9*)(((PppPObj8ac8*)r)->work + a1->f10);
+        V3e9* d = (V3e9*)(((PppPObj*)r)->work + a1->f10);
         d->x = v.x; d->y = v.y; d->z = v.z;
     }
 }
@@ -787,7 +787,7 @@ void pppVertexAp(u8* base, Emit1e9e48* e, EmitCtx1e9e48* c) asm("pppVertexAp");
 /* partMng particle emitter: spawn e->num points per tick (sequential or VU0-random pick) */
 void pppVertexAp(u8* base, Emit1e9e48* e, EmitCtx1e9e48* c)
 {
-    EmitSt1e9e48* st = (EmitSt1e9e48*)(((PppPObj8ac8*)base)->work + *c->off);
+    EmitSt1e9e48* st = (EmitSt1e9e48*)(((PppPObj*)base)->work + *c->off);
     EmitTbl1e9e48* t;
     EmitPt1e9e48* src;
     EmitPt1e9e48 pt;
@@ -846,8 +846,8 @@ void func_001ea0e8(u8* o, PDesc* d) { V* v = &((PP*)(o + d->off[0]))->v; v->x = 
 
 // 001ea100 (was src/anon/batch_wcx.cpp)
 namespace n001ea100 {
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
-PppPObj8ac8* pppCreatePObject(PppMng8ac8*, PppEmit8ac8*) asm("pppCreatePObject");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
+PppPObj* pppCreatePObject(PppMng*, PppEmit*) asm("pppCreatePObject");
 union HF { s16 h; f32 f; };
 /*TARGET 001ea100*/
 void pppVertexApLcCreatePObject(u32 x, PppPrmCreate8ac8* d, HF* v) asm("pppVertexApLcCreatePObject");
@@ -855,9 +855,9 @@ void pppVertexApLcCreatePObject(u32 x, PppPrmCreate8ac8* d, HF* v)
 {
     s32 k = d->emit;
     if (k == -1) return;
-    PppPObj8ac8* r = 0;
-    PppMng8ac8* base = ppp_part_mng;
-    PppEmit8ac8* a = &base->emit[k];
+    PppPObj* r = 0;
+    PppMng* base = ppp_part_mng;
+    PppEmit* a = &base->emit[k];
     if (a) { r = pppCreatePObject(base, a); r->owner = x; }
     f32* q = (f32*)(r->work + d->off);
     q[0] = ((HF*)((s16*)v + 0))->h;
@@ -896,7 +896,7 @@ void pppVertexApLc(u8* base, Emit1e9e48* e, EmitCtx1e9e48* c) asm("pppVertexApLc
 /* twin of pppVertexAp with a different spawn callee */
 void pppVertexApLc(u8* base, Emit1e9e48* e, EmitCtx1e9e48* c)
 {
-    EmitSt1e9e48* st = (EmitSt1e9e48*)(((PppPObj8ac8*)base)->work + *c->off);
+    EmitSt1e9e48* st = (EmitSt1e9e48*)(((PppPObj*)base)->work + *c->off);
     EmitTbl1e9e48* t;
     EmitPt1e9e48* src;
     EmitPt1e9e48 pt;
@@ -946,15 +946,15 @@ namespace n001ea458 {
 // 0x001e0de8: definition moved into src/anon/unit_001e0cb8.cpp
 
 // --- 001ea458
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
-PppPObj8ac8* pppCreatePObject(PppMng8ac8*, PppEmit8ac8*) asm("pppCreatePObject");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
+PppPObj* pppCreatePObject(PppMng*, PppEmit*) asm("pppCreatePObject");
 /*TARGET 001ea458*/
 void ppp_create_child_pobject_u16(u32 a, PppPrmCreate8ac8* b, u16 c) asm("ppp_create_child_pobject_u16");
 void ppp_create_child_pobject_u16(u32 a, PppPrmCreate8ac8* b, u16 c) {
     if (b->emit == -1) return;
-    PppMng8ac8* m = ppp_part_mng;
-    PppPObj8ac8* r = 0;
-    PppEmit8ac8* e = &m->emit[b->emit];
+    PppMng* m = ppp_part_mng;
+    PppPObj* r = 0;
+    PppEmit* e = &m->emit[b->emit];
     if (e) {
         r = pppCreatePObject(m, e);
         r->owner = a;
@@ -986,7 +986,7 @@ static __inline__ f32 VRand(void)
 void pppVertexApAt(s32 base, Obj4d8* o, Arg4d8* arg) asm("pppVertexApAt");
 void pppVertexApAt(s32 base, Obj4d8* o, Arg4d8* arg)
 {
-    Cnt4d8* c = (Cnt4d8*)(((PppPObj8ac8*)base)->work + *arg->ofs);
+    Cnt4d8* c = (Cnt4d8*)(((PppPObj*)base)->work + *arg->ofs);
     s16 idx;
     if (ppp_stop != 0) return;
     if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
@@ -1055,7 +1055,7 @@ void pppDrawVtMime(u8* base, W1944MorphKeys* k, W1944MorphCtx* c) asm("pppDrawVt
 void pppDrawVtMime(u8* base, W1944MorphKeys* k, W1944MorphCtx* c)
 {
     if (k->from == 0xffff && k->to == 0xffff) return;
-    W1944MorphState* st = (W1944MorphState*)(((PppPObj8ac8*)base)->work + *c->offset);
+    W1944MorphState* st = (W1944MorphState*)(((PppPObj*)base)->work + *c->offset);
     W1944SV* va = ppp_data_header->shapes[k->from].verts;
     W1944SV* vb = ppp_data_header->shapes[k->to].verts;
     s32 n = ppp_data_header->shapes[k->from].count;
@@ -1096,10 +1096,10 @@ extern void* ppp_data_header asm("ppp_data_header");
 /*TARGET 001ea928*/
 // 0x001dc738: definition moved into src/anon/unit_001dbfd8.cpp
 
-void pppVtMimeDes(PppPObj8ac8* a, PppCmd* b) asm("pppVtMimeDes");
+void pppVtMimeDes(PppPObj* a, PppCmd* b) asm("pppVtMimeDes");
 // 0x001dc738: definition moved into src/anon/unit_001dbfd8.cpp
 
-void pppVtMimeDes(PppPObj8ac8* a, PppCmd* b) {
+void pppVtMimeDes(PppPObj* a, PppCmd* b) {
     PppWorkVtMime8ac8* s = (PppWorkVtMime8ac8*)(a->work + *b->offs);
     void* e = s->buf;
     if (e) {
@@ -1111,7 +1111,7 @@ void pppVtMimeDes(PppPObj8ac8* a, PppCmd* b) {
 
 // 001ea970 (was src/anon/batch_w247.cpp)
 namespace n001ea970 {
-union PtrF247 { u8* p; f32 f; PppPObj8ac8* o; };
+union PtrF247 { u8* p; f32 f; PppPObj* o; };
 extern PtrF247 ppp_cur_pobj asm("ppp_cur_pobj");
 void pppGetRotMatrixXYZ(u8*, u8*) asm("pppGetRotMatrixXYZ");
 // VU0 macro: scale row xyz by k.
@@ -1129,9 +1129,9 @@ void pppMatrixXYZ(u8* base, u32 unused, PppCmd* desc) asm("pppMatrixXYZ");
 void pppMatrixXYZ(u8* base, u32 unused, PppCmd* desc)
 {
     u32* d = (u32*)desc->offs;
-    u8* p0 = ((PppPObj8ac8*)base)->work + d[0];
-    u8* p1 = ((PppPObj8ac8*)base)->work + d[1];
-    u8* p2 = ((PppPObj8ac8*)base)->work + d[2];
+    u8* p0 = ((PppPObj*)base)->work + d[0];
+    u8* p1 = ((PppPObj*)base)->work + d[1];
+    u8* p2 = ((PppPObj*)base)->work + d[2];
     f32* t = (f32*)p0;
     f32* s = (f32*)p2;
     pppGetRotMatrixXYZ((u8*)ppp_cur_pobj.o->mtx[0], p1);
@@ -1146,7 +1146,7 @@ void pppMatrixXYZ(u8* base, u32 unused, PppCmd* desc)
 
 // 001eaa58 (was src/anon/batch_w248.cpp)
 namespace n001eaa58 {
-union W248Cam { u8* p; f32 f; PppPObj8ac8* o; };
+union W248Cam { u8* p; f32 f; PppPObj* o; };
 extern W248Cam ppp_cur_pobj asm("ppp_cur_pobj");
 void ppp_rot_matrix_xzy(void*, void*) asm("ppp_rot_matrix_xzy");
 static inline void W248Scale(void* row, f32 s) {
@@ -1156,9 +1156,9 @@ static inline void W248Scale(void* row, f32 s) {
 void pppMatrixXZY(u8* o, u32 a1, PppCmd* x) asm("pppMatrixXZY");
 void pppMatrixXZY(u8* o, u32 a1, PppCmd* x) {
     s32* off = x->offs;
-    f32* pos = (f32*)(((PppPObj8ac8*)o)->work + off[0]);
-    f32* rot = (f32*)(((PppPObj8ac8*)o)->work + off[1]);
-    f32* scl = (f32*)(((PppPObj8ac8*)o)->work + off[2]);
+    f32* pos = (f32*)(((PppPObj*)o)->work + off[0]);
+    f32* rot = (f32*)(((PppPObj*)o)->work + off[1]);
+    f32* scl = (f32*)(((PppPObj*)o)->work + off[2]);
     ppp_rot_matrix_xzy((u8*)ppp_cur_pobj.o->mtx[0], rot);
     W248Scale((u8*)ppp_cur_pobj.o->mtx[0], scl[0]);
     W248Scale((u8*)ppp_cur_pobj.o->mtx[1], scl[1]);
@@ -1171,7 +1171,7 @@ void pppMatrixXZY(u8* o, u32 a1, PppCmd* x) {
 
 // 001eab40 (was src/anon/batch_w248.cpp)
 namespace n001eab40 {
-union W248Cam { u8* p; f32 f; PppPObj8ac8* o; };
+union W248Cam { u8* p; f32 f; PppPObj* o; };
 extern W248Cam ppp_cur_pobj asm("ppp_cur_pobj");
 void ppp_rot_matrix_yzx(void*, void*) asm("ppp_rot_matrix_yzx");
 static inline void W248Scale(void* row, f32 s) {
@@ -1181,9 +1181,9 @@ static inline void W248Scale(void* row, f32 s) {
 void pppMatrixYZX(u8* o, u32 a1, PppCmd* x) asm("pppMatrixYZX");
 void pppMatrixYZX(u8* o, u32 a1, PppCmd* x) {
     s32* off = x->offs;
-    f32* pos = (f32*)(((PppPObj8ac8*)o)->work + off[0]);
-    f32* rot = (f32*)(((PppPObj8ac8*)o)->work + off[1]);
-    f32* scl = (f32*)(((PppPObj8ac8*)o)->work + off[2]);
+    f32* pos = (f32*)(((PppPObj*)o)->work + off[0]);
+    f32* rot = (f32*)(((PppPObj*)o)->work + off[1]);
+    f32* scl = (f32*)(((PppPObj*)o)->work + off[2]);
     ppp_rot_matrix_yzx((u8*)ppp_cur_pobj.o->mtx[0], rot);
     W248Scale((u8*)ppp_cur_pobj.o->mtx[0], scl[0]);
     W248Scale((u8*)ppp_cur_pobj.o->mtx[1], scl[1]);
@@ -1196,7 +1196,7 @@ void pppMatrixYZX(u8* o, u32 a1, PppCmd* x) {
 
 // 001eac28 (was src/anon/batch_w247.cpp)
 namespace n001eac28 {
-union PtrF247 { u8* p; f32 f; PppPObj8ac8* o; };
+union PtrF247 { u8* p; f32 f; PppPObj* o; };
 extern PtrF247 ppp_cur_pobj asm("ppp_cur_pobj");
 void ppp_rot_matrix_yxz(u8*, u8*) asm("ppp_rot_matrix_yxz");
 // VU0 macro: scale row xyz by k.
@@ -1214,9 +1214,9 @@ void pppMatrixYXZ(u8* base, u32 unused, PppCmd* desc) asm("pppMatrixYXZ");
 void pppMatrixYXZ(u8* base, u32 unused, PppCmd* desc)
 {
     u32* d = (u32*)desc->offs;
-    u8* p0 = ((PppPObj8ac8*)base)->work + d[0];
-    u8* p1 = ((PppPObj8ac8*)base)->work + d[1];
-    u8* p2 = ((PppPObj8ac8*)base)->work + d[2];
+    u8* p0 = ((PppPObj*)base)->work + d[0];
+    u8* p1 = ((PppPObj*)base)->work + d[1];
+    u8* p2 = ((PppPObj*)base)->work + d[2];
     f32* t = (f32*)p0;
     f32* s = (f32*)p2;
     ppp_rot_matrix_yxz((u8*)ppp_cur_pobj.o->mtx[0], p1);
@@ -1235,7 +1235,7 @@ namespace n001ead10 {
 
 // --- 001ead10
 // Scales the work matrix rows by the bone's scale and copies its translation.
-union GP91 { u8* p; f32 f; PppPObj8ac8* o; };
+union GP91 { u8* p; f32 f; PppPObj* o; };
 extern GP91 ppp_cur_pobj asm("ppp_cur_pobj");
 void ppp_rot_matrix_zxy(u8*, u8*) asm("ppp_rot_matrix_zxy");
 static inline void vscl91(u8* m, u32 s) {
@@ -1245,9 +1245,9 @@ static inline void vscl91(u8* m, u32 s) {
 void pppMatrixZXY(u8* base, u32, PppCmd* a2) asm("pppMatrixZXY");
 void pppMatrixZXY(u8* base, u32, PppCmd* a2) {
     u32* t = (u32*)a2->offs;
-    u8* m = ((PppPObj8ac8*)base)->work + t[1];
-    f32* tr = (f32*)(((PppPObj8ac8*)base)->work + t[0]);
-    u32* sc = (u32*)(((PppPObj8ac8*)base)->work + t[2]);
+    u8* m = ((PppPObj*)base)->work + t[1];
+    f32* tr = (f32*)(((PppPObj*)base)->work + t[0]);
+    u32* sc = (u32*)(((PppPObj*)base)->work + t[2]);
     ppp_rot_matrix_zxy((u8*)ppp_cur_pobj.o->mtx[0], m);
     vscl91((u8*)ppp_cur_pobj.o->mtx[0], sc[0]);
     vscl91((u8*)ppp_cur_pobj.o->mtx[1], sc[1]);
@@ -1262,7 +1262,7 @@ void pppMatrixZXY(u8* base, u32, PppCmd* a2) {
 namespace n001eadf8 {
 // 001dbe78: moved to src/anon/unit_001dbbe0.cpp
 
-union PtrF { u8* p; f32 f; PppPObj8ac8* o; };
+union PtrF { u8* p; f32 f; PppPObj* o; };
 extern PtrF ppp_cur_pobj asm("ppp_cur_pobj");
 void ppp_rot_matrix_zyx(u8*, u8*) asm("ppp_rot_matrix_zyx");
 static inline void ScaleRow(u8* row, f32 k)
@@ -1279,9 +1279,9 @@ void pppMatrixZYX(u8* base, u32 unused, PppCmd* desc) asm("pppMatrixZYX");
 void pppMatrixZYX(u8* base, u32 unused, PppCmd* desc)
 {
     u32* d = (u32*)desc->offs;
-    u8* p0 = ((PppPObj8ac8*)base)->work + d[0];
-    u8* p1 = ((PppPObj8ac8*)base)->work + d[1];
-    u8* p2 = ((PppPObj8ac8*)base)->work + d[2];
+    u8* p0 = ((PppPObj*)base)->work + d[0];
+    u8* p1 = ((PppPObj*)base)->work + d[1];
+    u8* p2 = ((PppPObj*)base)->work + d[2];
     f32* t = (f32*)p0;
     f32* s = (f32*)p2;
     ppp_rot_matrix_zyx((u8*)ppp_cur_pobj.o->mtx[0], p1);
@@ -1313,7 +1313,7 @@ void pppMatrixLoc(s32 a0, s32 a1, u32** a2) asm("pppMatrixLoc");
 void pppMatrixLoc(s32 a0, s32 a1, u32** a2) {
     u8* p = (u8*)(a0 + *((PppCmd*)a2)->offs);
     sceVu0UnitMatrix((u8*)ppp_cur_pobj.p + 0x10);
-    f32 f = *(f32*)((PppPObj8ac8*)p)->work;
+    f32 f = *(f32*)((PppPObj*)p)->work;
     register f32* v asm("$13");
     asm("addiu %0,%1,160" : "=r"(v) : "r"(p) : "memory");
     ppp_cur_pobj.p->x = f;
@@ -1352,8 +1352,8 @@ void pppMatrixScl(u8* base, u32, H1eaf50* h) asm("pppMatrixScl");
 void pppMatrixScl(u8* base, u32, H1eaf50* h)
 {
     O1eaf50* o = h->ofs;
-    u8* r = ((PppPObj8ac8*)base)->work + o->a;
-    u8* q = ((PppPObj8ac8*)base)->work + o->b;
+    u8* r = ((PppPObj*)base)->work + o->a;
+    u8* q = ((PppPObj*)base)->work + o->b;
     P1eaf50* s = (P1eaf50*)q;
     sceVu0UnitMatrix(D_01d9e6e8_1eaf50.p->m);
     P1eaf50* t = (P1eaf50*)r;
@@ -1376,7 +1376,7 @@ u32 pppParMatrix(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r14 = r4;
     r4 = ppp_cur_pobj;
-    r5 = ((PppPObj8ac8*)r14)->owner;
+    r5 = ((PppPObj*)r14)->owner;
     r4 = (u32)((s32)r4 + (64));
     r5 = (u32)((s32)r5 + (16));
     r6 = r4;
@@ -1389,8 +1389,8 @@ namespace n001eb030 {
 void sceVu0UnitMatrix(f32*) asm("sceVu0UnitMatrix");
 // vu_store_w_splat
 void sceVu0MulMatrix(void*, f32*, void*) asm("sceVu0MulMatrix");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
-extern PppPObj8ac8* ppp_cur_pobj asm("ppp_cur_pobj");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
+extern PppPObj* ppp_cur_pobj asm("ppp_cur_pobj");
 /*TARGET 001eb030*/
 // scale matrix built from two clamped factors
 void pppChrSclXYZMatrix(void* a0, f32* s) asm("pppChrSclXYZMatrix");
@@ -1400,7 +1400,7 @@ void pppChrSclXYZMatrix(void* a0, f32* s) {
     sceVu0UnitMatrix(m);  // vu_store_w_splat
     f32 k = s[1];
     f32 mx = s[2];
-    PppMng8ac8* t = ppp_part_mng;
+    PppMng* t = ppp_part_mng;
     f32 x = t->field_40;
     m[0] = x + x * k;
     if (mx < m[0]) m[0] = mx;
@@ -1419,8 +1419,8 @@ namespace n001eb0c8 {
 void sceVu0UnitMatrix(void*) asm("sceVu0UnitMatrix");
 // vu_store_w_splat
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
-extern PppPObj8ac8* ppp_cur_pobj asm("ppp_cur_pobj");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
+extern PppPObj* ppp_cur_pobj asm("ppp_cur_pobj");
 /*TARGET 001eb0c8*/
 void pppChrSclXZMatrix(void* unused, f32* s) asm("pppChrSclXZMatrix");
 void pppChrSclXZMatrix(void* unused, f32* s) {
@@ -1443,8 +1443,8 @@ void sceVu0UnitMatrix(void*) asm("sceVu0UnitMatrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 // 0x001dd2b8: definition moved into src/anon/unit_001dd2b8.cpp
 
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
-extern PppPObj8ac8* ppp_cur_pobj asm("ppp_cur_pobj");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
+extern PppPObj* ppp_cur_pobj asm("ppp_cur_pobj");
 /*TARGET 001eb140*/
 void pppChrSclYMatrix(void*, f32* v) asm("pppChrSclYMatrix");
 void pppChrSclYMatrix(void*, f32* v) {
@@ -1466,8 +1466,8 @@ void sceVu0UnitMatrix(void*) asm("sceVu0UnitMatrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 // 0x001dd2b8: definition moved into src/anon/unit_001dd2b8.cpp
 
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
-extern PppPObj8ac8* ppp_cur_pobj asm("ppp_cur_pobj");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
+extern PppPObj* ppp_cur_pobj asm("ppp_cur_pobj");
 /*TARGET 001eb1b0*/
 void pppChrYSclXYZMatrix(void*, f32* v) asm("pppChrYSclXYZMatrix");
 void pppChrYSclXYZMatrix(void*, f32* v) {
@@ -1488,8 +1488,8 @@ namespace n001eb228 {
 void sceVu0UnitMatrix(f32*) asm("sceVu0UnitMatrix");
 // vu_store_w_splat
 void sceVu0MulMatrix(u8*, f32*, u8*) asm("sceVu0MulMatrix");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
-extern PppPObj8ac8* ppp_cur_pobj asm("ppp_cur_pobj");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
+extern PppPObj* ppp_cur_pobj asm("ppp_cur_pobj");
 /*TARGET 001eb228*/
 // scale matrix (clamped) applied to the global transform
 void pppChrXSclXYZMatrix(u32 a0, f32* a1) asm("pppChrXSclXYZMatrix");
@@ -1535,7 +1535,7 @@ u32 pppDrawMatrix(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001eb2d0 (gap, written for the unit)
 namespace n001eb2d0 {
 extern "C" f32 D_00354be0[3];
-extern "C" PppPObj8ac8* ppp_cur_pobj;
+extern "C" PppPObj* ppp_cur_pobj;
 extern "C" u8 ppp_view_matrix[], ppp_proj_matrix[];
 void sceVu0ScaleVector(void*, void*, f32) asm("sceVu0ScaleVector");
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
@@ -1595,7 +1595,7 @@ void sceVu0ScaleVector(u8*, u8*, f32) asm("sceVu0ScaleVector");
 // vec_scale_by_f12
 void sceVu0MulMatrix(u8*, u8*, u8*) asm("sceVu0MulMatrix");
 void sceVu0ApplyMatrix(u8*, u8*, u8*) asm("sceVu0ApplyMatrix");
-union GPV { u8* p; V4 v; PppPObj8ac8* o; };
+union GPV { u8* p; V4 v; PppPObj* o; };
 extern GPV D_01d9e6e8u asm("ppp_cur_pobj");
 /*TARGET 001eb460*/
 void pppDrawMatrixWood(void) asm("pppDrawMatrixWood");
@@ -1616,7 +1616,7 @@ namespace n001eb508 {
 struct PDesc { u32 p0, p4, p8; s32* off; };
 extern "C" u8* D_01d9ea94;
 void func_001eb508(u8* o, void* m, PDesc* d) asm("func_001eb508");
-void func_001eb508(u8* o, void* m, PDesc* d) { D_01d9ea94 = ((PppPObj8ac8*)o)->work + d->off[0]; }
+void func_001eb508(u8* o, void* m, PDesc* d) { D_01d9ea94 = ((PppPObj*)o)->work + d->off[0]; }
 }  // namespace n001eb508
 
 // 001eb528 (was src/anon/batch_w3832_nsa.c)
@@ -1644,7 +1644,7 @@ void pppDrawMdlDraw(u8* base, Arg1* a, Arg2* b) {
     Prm prm;
     s32 idx = a->idx;
     if (idx == 0xffff) return;
-    Col* c = (Col*)(((PppPObj8ac8*)base)->work + *b->off);
+    Col* c = (Col*)(((PppPObj*)base)->work + *b->off);
     prm.c27 = c->a;
     if (prm.c27 == 0) return;
     Slot* s = &ppp_data_header->slots[idx];
@@ -1703,7 +1703,7 @@ void pppDrawMdlSemiDraw(u8* base, Arg11eb668* a, Arg21eb668* b) {
     Prm1eb668 prm;
     s32 idx = a->idx;
     if (idx == 0xffff) return;
-    u8* q = ((PppPObj8ac8*)base)->work + *b->off;
+    u8* q = ((PppPObj*)base)->work + *b->off;
     Pos1eb668* ps = (Pos1eb668*)q;
     prm.c27 = ps->v[3] >> 7;
     if (prm.c27 == 0) return;
@@ -1796,9 +1796,9 @@ void pppDrawMdlTsDraw(u8* base, Arg1* a, Arg2* b) {
     Prm prm;
     s32* off = b->off;
     s32 idx = a->idx;
-    Pos* ps = (Pos*)(((PppPObj8ac8*)base)->work + off[2]);
+    Pos* ps = (Pos*)(((PppPObj*)base)->work + off[2]);
     if (idx == 0xffff) return;
-    Col* c = (Col*)(((PppPObj8ac8*)base)->work + off[0]);
+    Col* c = (Col*)(((PppPObj*)base)->work + off[0]);
     prm.c27 = c->a;
     if (prm.c27 == 0) return;
     Slot* s = &ppp_data_header->slots[idx];
@@ -1880,7 +1880,7 @@ void func_001eba40(u8* o, M* m, PDesc* d)
 
 // 001ebb30 (was src/anon/batch_w1815_nsa.cpp)
 namespace n001ebb30 {
-extern PppPObj8ac8* ppp_cur_pobj asm("ppp_cur_pobj");
+extern PppPObj* ppp_cur_pobj asm("ppp_cur_pobj");
 struct Peb { u16 a0; u16 flags; u8 c[4]; u64 f8; u8* f10; s32 f14; u8 f18; u32 f1c; u8 pad[16]; };
 struct Teb { s32 a; s32 b; };
 struct A2eb { u8 p0[0xc]; Teb* fc; };
@@ -1893,8 +1893,8 @@ s32 func_0021d048(u8*, Peb*, s32) asm("func_0021d048");
 /*TARGET 001ebb30*/
 void pppDrawShapeDraw(u8* a0, A1eb* a1, A2eb* a2) asm("pppDrawShapeDraw");
 void pppDrawShapeDraw(u8* a0, A1eb* a1, A2eb* a2) {
-    u8* q = ((PppPObj8ac8*)a0)->work + a2->fc->a;
-    u8* t = ((PppPObj8ac8*)a0)->work + a2->fc->b;
+    u8* q = ((PppPObj*)a0)->work + a2->fc->a;
+    u8* t = ((PppPObj*)a0)->work + a2->fc->b;
     if (a1->f4 != 0xffff) {
         Eeb* e = &ppp_data_header->f14[a1->f4];
         Peb p;
@@ -1936,7 +1936,7 @@ void func_001ebc30(PObj* o, M* m, PDesc* d)
         V* v = &((PP*)((u8*)o + d->off[0]))->v;
         if (m->id == o->id) {
             V3* n;
-            if (m->k != -1) n = (V3*)(((PppPObj8ac8*)ppp_part_mng->tbl[m->k].obj)->work + m->off);
+            if (m->k != -1) n = (V3*)(((PppPObj*)ppp_part_mng->tbl[m->k].obj)->work + m->off);
             else n = &ke_lns_default_head;
             v->src = n;
         }
@@ -1965,7 +1965,7 @@ struct W1836EbArg1 { s32 pad0; s32 idx; s32 ofs; u8 reset; u8 cnt; };
 struct W1836V3c { f32 x, y, z; };
 // 0x001e3330: definition moved into src/anon/unit_001e0cb8.cpp
 
-PppPObj8ac8* pppCreatePObject(W1836Ebc*, u8*) asm("pppCreatePObject");
+PppPObj* pppCreatePObject(W1836Ebc*, u8*) asm("pppCreatePObject");
 extern s32 ppp_stop asm("ppp_stop");
 extern W1836Ebc* ppp_part_mng asm("ppp_part_mng");
 /*TARGET 001ebcf0*/
@@ -1973,8 +1973,8 @@ void pppPointAp(u8* a0, W1836EbArg1* a1, W1836EbArg2* a2) asm("pppPointAp");
 void pppPointAp(u8* a0, W1836EbArg1* a1, W1836EbArg2* a2)
 {
     W1836EbOff* o = a2->off;
-    f32* src = (f32*)(((PppPObj8ac8*)a0)->work + o->a);
-    u8* st = ((PppPObj8ac8*)a0)->work + o->b;
+    f32* src = (f32*)(((PppPObj*)a0)->work + o->a);
+    u8* st = ((PppPObj*)a0)->work + o->b;
     s32 n;
 
     if (ppp_stop != 0)
@@ -1984,7 +1984,7 @@ void pppPointAp(u8* a0, W1836EbArg1* a1, W1836EbArg2* a2)
     if (st[1] == 0) {
         n = a1->cnt;
         while (n-- != 0) {
-            PppPObj8ac8* v = 0;
+            PppPObj* v = 0;
             u8* t = ppp_part_mng->tbl + a1->idx * 16;
             if (t != 0) {
                 v = pppCreatePObject(ppp_part_mng, t);
@@ -2035,7 +2035,7 @@ void pppPointRAp(u8* base, Spawn1ebe40* e, SpCtx1ebe40* c) asm("pppPointRAp");
    point on a sphere of radius e->rad around pos, moving outwards at e->speed. */
 void pppPointRAp(u8* base, Spawn1ebe40* e, SpCtx1ebe40* c)
 {
-    SpSt1ebe40* st = (SpSt1ebe40*)(((PppPObj8ac8*)base)->work + c->off[1]);
+    SpSt1ebe40* st = (SpSt1ebe40*)(((PppPObj*)base)->work + c->off[1]);
     SpV1ebe40* pos;
     SpObj1ebe40* o;
     u8* tmpl;
@@ -2047,7 +2047,7 @@ void pppPointRAp(u8* base, Spawn1ebe40* e, SpCtx1ebe40* c)
     if (ppp_stop) return;
     if (ppp_part_mng->stopA || ppp_part_mng->stopB) return;
     if (st->wait == 0) {
-        pos = (SpV1ebe40*)(((PppPObj8ac8*)base)->work + c->off[0]);
+        pos = (SpV1ebe40*)(((PppPObj*)base)->work + c->off[0]);
         if (e->obj == -1) return;
         tmpl = ppp_part_mng->objs + e->obj * 16;
         if (!tmpl) {
@@ -2064,8 +2064,8 @@ void pppPointRAp(u8* base, Spawn1ebe40* e, SpCtx1ebe40* c)
         a = r * 32768.0f * 2.0f;
         sb = SIN1ebe40(a) * ca;
         ca = ca * COS1ebe40(a);
-        p = (SpV1ebe40*)(((PppPObj8ac8*)o)->work + e->posOff);
-        v = (SpV1ebe40*)(((PppPObj8ac8*)o)->work + e->velOff);
+        p = (SpV1ebe40*)(((PppPObj*)o)->work + e->posOff);
+        v = (SpV1ebe40*)(((PppPObj*)o)->work + e->velOff);
         p->x = pos->x + sb;
         p->y = pos->y + sa;
         p->z = pos->z + ca;

@@ -36,7 +36,7 @@ namespace n001f0898 {
 struct XfCtx2 { u8 pad[12]; s32* offs; };
 void func_001f0898(u8* base, XfCtx2* c) asm("func_001f0898");
 void func_001f0898(u8* base, XfCtx2* c) {
-    *(u32*)(base + c->offs[2] + offsetof(PppPObj8ac8, work)) = 0;
+    *(u32*)(base + c->offs[2] + offsetof(PppPObj, work)) = 0;
 }
 }  // namespace n001f0898
 
@@ -46,7 +46,7 @@ typedef PppLoopZWork Osc;
 struct XfCtx2 { u8 pad[12]; s32* offs; };
 void func_001f08b0(u8* base, XfCtx2* c) asm("func_001f08b0");
 void func_001f08b0(u8* base, XfCtx2* c) {
-    Osc* o = (Osc*)(base + c->offs[2] + offsetof(PppPObj8ac8, work));
+    Osc* o = (Osc*)(base + c->offs[2] + offsetof(PppPObj, work));
     o->vel = o->acc = o->vel2 = o->acc2 = 0.0f;
 }
 }  // namespace n001f08b0
@@ -84,11 +84,11 @@ f32 to_2f9a38(f32, f32) asm("to_2f9a38");
 void pppDrawMdlLoopZ(u8* base, OscIn* in, XfCtx2* c) asm("pppDrawMdlLoopZ");
 // to_2f9a38
 void pppDrawMdlLoopZ(u8* base, OscIn* in, XfCtx2* c) {
-    Osc* o = (Osc*)(base + c->offs[2] + offsetof(PppPObj8ac8, work));
+    Osc* o = (Osc*)(base + c->offs[2] + offsetof(PppPObj, work));
     if (o->on == 0) ppp_draw_mdl_loop_z_init(in, o);
     if (ppp_stop) return;
-    if (((PppMng8ac8*)ppp_part_mng)->flags & 0x000000ff0000ff00ULL) return;
-    if (in->id == (u32)((PppPObj8ac8*)base)->id) {
+    if (((PppMng*)ppp_part_mng)->flags & 0x000000ff0000ff00ULL) return;
+    if (in->id == (u32)((PppPObj*)base)->id) {
         o->vel += in->a;
         o->acc += in->b;
         o->vel2 += in->c;

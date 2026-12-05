@@ -206,7 +206,7 @@ void pppFree(u32, u32) asm("pppFree");
 void pppRyjMegaPlaceDes(u8* p, u8* d) asm("pppRyjMegaPlaceDes");
 // Releases the three handles at +12/+16/+20 of the sub-block.
 void pppRyjMegaPlaceDes(u8* p, u8* d) {
-    u32* s = (u32*)&((PppObj*)p)->work[*((PppCmd*)d)->offs];
+    u32* s = (u32*)&((PppPObj*)p)->work[*((PppCmd*)d)->offs];
     if (s[3]) { pppFree(ppp_data_header, s[3]); s[3] = 0; }
     if (s[4]) { pppFree(ppp_data_header, s[4]); s[4] = 0; }
     if (s[5]) { pppFree(ppp_data_header, s[5]); s[5] = 0; }
@@ -218,7 +218,7 @@ namespace n002070d0 {
 /*TARGET 002070d0*/
 void pppRyjMegaPlaceShape(u32 a0, u32 a1, u32 a2) asm("_Z20pppRyjMegaPlaceShapejjj");
 void pppRyjMegaPlaceShape(u32 a0, u32 a1, u32 a2) {
-    PppObj* o = (PppObj*)a0;
+    PppPObj* o = (PppPObj*)a0;
     s32* offs = ((PppCmd*)a2)->offs;
     u8* done = &o->work[offs[1]];
     if (*done != 0) {
@@ -237,8 +237,8 @@ namespace n00207128 {
 void func_00207128(u8* base, u8* c) asm("func_00207128");
 void func_00207128(u8* base, u8* c) {
     s32* off = ((PppCmd*)c)->offs;
-    u8* p = &((PppObj*)base)->work[off[1]];
-    s32* q = (s32*)&((PppObj*)base)->work[off[0]];
+    u8* p = &((PppPObj*)base)->work[off[1]];
+    s32* q = (s32*)&((PppPObj*)base)->work[off[0]];
     *p = 0;
     q[0]++;
 }
@@ -249,7 +249,7 @@ namespace n00207150 {
 /*TARGET 00207150*/
 void pppRyjMegaPlaceModel(u32 a0, u32 a1, u32 a2) asm("_Z20pppRyjMegaPlaceModeljjj");
 void pppRyjMegaPlaceModel(u32 a0, u32 a1, u32 a2) {
-    PppObj* o = (PppObj*)a0;
+    PppPObj* o = (PppPObj*)a0;
     s32* offs = ((PppCmd*)a2)->offs;
     u8* done = &o->work[offs[1]];
     if (*done != 0) {
@@ -268,8 +268,8 @@ namespace n002071a8 {
 void func_002071a8(u8* base, u8* c) asm("func_002071a8");
 void func_002071a8(u8* base, u8* c) {
     s32* off = ((PppCmd*)c)->offs;
-    u8* p = &((PppObj*)base)->work[off[1]];
-    s32* q = (s32*)&((PppObj*)base)->work[off[0]];
+    u8* p = &((PppPObj*)base)->work[off[1]];
+    s32* q = (s32*)&((PppPObj*)base)->work[off[0]];
     *p = 0;
     q[1]++;
 }
@@ -280,7 +280,7 @@ namespace n002071d8 {
 /*TARGET 002071d8*/
 void pppRyjMegaPlaceLamp(u32 a0, u32 a1, u32 a2) asm("_Z19pppRyjMegaPlaceLampjjj");
 void pppRyjMegaPlaceLamp(u32 a0, u32 a1, u32 a2) {
-    PppObj* o = (PppObj*)a0;
+    PppPObj* o = (PppPObj*)a0;
     s32* offs = ((PppCmd*)a2)->offs;
     u8* done = &o->work[offs[1]];
     if (*done != 0) {
@@ -299,8 +299,8 @@ namespace n00207230 {
 void func_00207230(u8* base, u8* c) asm("func_00207230");
 void func_00207230(u8* base, u8* c) {
     s32* off = ((PppCmd*)c)->offs;
-    u8* p = &((PppObj*)base)->work[off[1]];
-    s32* q = (s32*)&((PppObj*)base)->work[off[0]];
+    u8* p = &((PppPObj*)base)->work[off[1]];
+    s32* q = (s32*)&((PppPObj*)base)->work[off[0]];
     *p = 0;
     q[2]++;
 }

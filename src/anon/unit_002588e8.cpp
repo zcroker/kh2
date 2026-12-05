@@ -1064,7 +1064,7 @@ void Tz__CmSave__Setup(void)
 {
     s32 h;
     u8* o = menu_alloc_caller(160);
-    ((Tz::LayoutFull*)o)->field_c = 0;
+    ((TzLayout*)o)->flags = 0;
     *(u8**)o = tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(o + 24);
     YI__LAYOUT__LAYOUT(o + 48);
@@ -3733,7 +3733,7 @@ void Tz__CmLoad__Setup(void) asm("Tz__CmLoad__Setup");
 void Tz__CmLoad__Setup(void)
 {
     u8* o = menu_alloc_caller(160);
-    ((Tz::LayoutFull*)o)->field_c = 0;
+    ((TzLayout*)o)->flags = 0;
     *(void**)o = tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(o + 24);  // obj_ctor_36eac8
     YI__LAYOUT__LAYOUT(o + 48);  // obj_ctor_36eae8

@@ -125,7 +125,7 @@ void func_00139598(u8*) asm("func_00139598");
 void dk__Obj2D__setLocalPause(u8*) asm("dk__Obj2D__setLocalPause");
 void dk__LockOn__start(u8* p, u32 a, u32 b) asm("dk__LockOn__start");
 void dk__LockOn__start(u8* p, u32 a, u32 b) {
-    ((LockOnFields*)p)->field_1b4 = a;
+    ((DkLockOn*)p)->field_1b4 = a;
     dk__Sprite__create(p, 4000, func_0013a7e8(0), b, a, 17);
     dk__Sprite__create(p + 448, 4000, func_0013a7e8(0), b, 20, 17);
     func_00139598(p + 448);
@@ -170,10 +170,10 @@ void dk__LockOn__setPos(u8* o, Vq* v) {
 namespace n0013e410 {
 void func_0013e410(u8* o) asm("func_0013e410");
 void func_0013e410(u8* o) {
-    f32 v = (f32)((LockOnFields*)o)->field_1b0 * 1e-05f + 0.4f;
+    f32 v = (f32)((DkLockOn*)o)->field_1b0 * 1e-05f + 0.4f;
     if (v > 1.0f) v = 1.0f;
     if (v < 0.5f) v = 0.5f;
-    ((LockOnFields*)o)->scale = v;
+    ((DkLockOn*)o)->sprite.field_180 = v;
 }
 }  // namespace n0013e410
 
@@ -187,7 +187,7 @@ void dk__LockOn__update(u32 a0) {
     dk__Sprite3D__update(a0);
     u32 dst = (u32)((s32)base + (448));
     if (func_00139d78(dst) != 0u) {
-        ((LockOnFields*)dst)->scale = ((LockOnFields*)base)->scale;
+        ((DkLockOn*)dst)->sprite.field_180 = ((DkLockOn*)base)->sprite.field_180;
     }
 }
 }  // namespace n0013e470

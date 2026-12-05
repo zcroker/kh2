@@ -5,6 +5,7 @@
 #include "../common/types.h"
 #include <stddef.h>
 #include "../harata/libdk/sprite_obj.h"
+#include "../tozawa/light_cur_obj.h"
 
 #define U28C878_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
@@ -31,26 +32,7 @@ U28C878_CHECK(Seq878, field_168, 0x168);
 U28C878_CHECK(Seq878, field_16c, 0x16c);
 typedef char check_Seq878_size[(sizeof(Seq878) == 0x17c) ? 1 : -1];
 
-// Tz::LightCur: a DkSprite plus its own fields.
-struct LightCur878 {
-    DkSprite base;
-    s16 field_198;
-    u8 pad_0x19a[2];
-    u8 field_19c;
-    u8 field_19d;
-    u8 pad_0x19e[2];
-    f32 field_1a0;      // reset to 30.0f, counts up to 30.0f in update
-    u32 field_1a4;
-    u32 field_1a8;
-    u32 field_1ac;
-    u32 field_1b0;
-    u32 field_1b4;
-    u32 field_1b8;
-};
-U28C878_CHECK(LightCur878, field_198, 0x198);
-U28C878_CHECK(LightCur878, field_19c, 0x19c);
-U28C878_CHECK(LightCur878, field_1a0, 0x1a0);
-U28C878_CHECK(LightCur878, field_1b8, 0x1b8);
+// Tz::LightCur: TzLightCur in ../tozawa/light_cur_obj.h.
 
 // Tz::MultiSeq.
 struct MultiSeq878 {

@@ -30,20 +30,20 @@ u32 pppSnoScaleAllCon(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0020d1a0 (was gap, written for the unit)
 namespace n0020d1a0 {
-// Work area (at PppPObj8ac8::work + program offset) cleared by these two programs.
+// Work area (at PppPObj::work + program offset) cleared by these two programs.
 struct PppWork0d1a0 {
     u64 field_0;  // 0x0
     u32 field_8;  // 0x8
 };
 void func_0020d1a0(u8* self, u8* t) asm("func_0020d1a0");
 void func_0020d1a0(u8* self, u8* t) {
-    PppWork0d1a0* w = (PppWork0d1a0*)(((PppPObj8ac8*)self)->work + **(s32**)(t + 12));
+    PppWork0d1a0* w = (PppWork0d1a0*)(((PppPObj*)self)->work + **(s32**)(t + 12));
     w->field_0 = 0;
     w->field_8 = 0;
 }
 void func_0020d1b8(u8* self, u8* t) asm("func_0020d1b8");
 void func_0020d1b8(u8* self, u8* t) {
-    PppWork0d1a0* w = (PppWork0d1a0*)(((PppPObj8ac8*)self)->work + **(s32**)(t + 12));
+    PppWork0d1a0* w = (PppWork0d1a0*)(((PppPObj*)self)->work + **(s32**)(t + 12));
     w->field_0 = 0;
     w->field_8 = 0;
 }

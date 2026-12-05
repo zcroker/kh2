@@ -155,8 +155,8 @@ namespace n002090c0 {
 void func_002090c0(u8* base, u8* c) asm("func_002090c0");
 void func_002090c0(u8* base, u8* c) {
     u8* b = base + ((PppCmd*)c)->offs[2];
-    *(u128g*)((PppObj*)b)->work = 0;
-    EmH* e = (EmH*)((PppObj*)b)->work;
+    *(u128g*)((PppPObj*)b)->work = 0;
+    EmH* e = (EmH*)((PppPObj*)b)->work;
     e->parts = 0;
     e->p20 = 0;
     e->p24 = 0;
@@ -173,7 +173,7 @@ extern u8 ppp_data_header asm("ppp_data_header");
 void pppRyjMegaBirthModelDes(u32 a0, u32 a1) asm("_Z23pppRyjMegaBirthModelDesjj");
 void pppRyjMegaBirthModelDes(u32 a0, u32 a1) {
     s32 t6 = ((PppCmd*)a1)->offs[2];
-    EmH* s0 = (EmH*)((PppObj*)(a0 + t6))->work;
+    EmH* s0 = (EmH*)((PppPObj*)(a0 + t6))->work;
 
     u8* p0 = s0->parts;
     if (p0 != 0) {
@@ -238,8 +238,8 @@ u8 get_st(void*, void*) asm("get_st");
 /*TARGET 002092e0*/
 void pppRyjDrawKekoto(u8* a, u32* b, u8* c) asm("pppRyjDrawKekoto");
 void pppRyjDrawKekoto(u8* a, u32* b, u8* c) {
-    u8* t = ((PppObj*)(a + ((PppCmd*)c)->offs[2]))->work;
-    if (*b == (u32)((PppObj*)a)->id) {
+    u8* t = ((PppPObj*)(a + ((PppCmd*)c)->offs[2]))->work;
+    if (*b == (u32)((PppPObj*)a)->id) {
         struct NoTail { ~NoTail() {} } g; // keeps the call a jal
         get_st(b, t);
     }

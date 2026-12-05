@@ -3,6 +3,7 @@
 // Only fields that the unit touches are named; everything else is padding.
 #include <stddef.h>
 #include "../common/types.h"
+#include "../ryj/ppp_obj.h"
 
 // One 64-byte slot of RyjXLaserMng::slots (indexed by RyjLaser::slot).
 struct RyjLaserSlot {
@@ -72,61 +73,7 @@ typedef char check_RyjXLaserPart_size[(sizeof(RyjXLaserPart) == 16) ? 1 : -1];
 typedef char check_RyjXLaserMng_size[(sizeof(RyjXLaserMng) == 0xe10) ? 1 : -1];
 
 // pppPartMng (particle part manager, 336 bytes: ppp_part_mng_clear clears 336, pppDeleteMng).
-struct PppPartMng {
-    u8 pad_0x0[0x74];
-    u8* first;             // 0x74 object list (each freed with pppAllFreePObject; next at +0)
-    u8 pad_0x78[8];
-    u32 field_80;          // 0x80 freed with pppFree
-    u8 field_84;           // 0x84
-    u8 loop_end;           // 0x85 set to 1 by pppLoopEnd
-    u16 field_86;          // 0x86 (8 after ppp_part_mng_clear)
-    u32 field_88;          // 0x88 data passed to pppStartPartMng
-    union { u8* field_8c; s32 field_8c_i; };  // 0x8c part data (bit masks at +0xc0/+0xd0/+0xe0)
-    u8 pad_0x90;
-    u8 field_91;           // 0x91 passed to ppp_vcache_alloc (ppp_vcache_alloc_tex)
-    u8 field_92;           // 0x92 passed to ppp_vcache_alloc (ppp_vcache_alloc_clut)
-    u8 field_93;           // 0x93 index set by pppStartPartMng
-    u32 field_94;          // 0x94
-    u8 pad_0x98[4];
-    u16 field_9c;          // 0x9c set by ppp_vcache_alloc_tex
-    u16 field_9e;          // 0x9e set by ppp_vcache_alloc_clut
-    u32 field_a0;          // 0xa0
-    f32 field_a4;          // 0xa4 > 0 means waiting (pppPartMngIsWaiting)
-    u8 mode;               // 0xa8 draw mode (pppSetDrawFirst / pppSetDrawLast)
-    u8 stop;               // 0xa9 set by pppStopParticle
-    u8 pad_0xaa[0xc4 - 0xaa];
-    s32 field_c4;          // 0xc4 (ppp_format_performance prints the s32 fields below)
-    u8 pad_0xc8[0xc];
-    s32 field_d4;          // 0xd4
-    u8 pad_0xd8[0xc];
-    s32 field_e4;          // 0xe4
-    u8 pad_0xe8[0xc];
-    s32 field_f4;          // 0xf4
-    u8 pad_0xf8[0xc];
-    s32 field_104;         // 0x104
-    s32 field_108;         // 0x108
-    u8 pad_0x10c[8];
-    s32 field_114;         // 0x114
-    s32 field_118;         // 0x118
-    u8 pad_0x11c[0x144 - 0x11c];
-    s32 field_144;         // 0x144
-    u8 pad_0x148[8];
-};
-RYJ_CHECK(PppPartMng, first, 0x74);
-RYJ_CHECK(PppPartMng, field_80, 0x80);
-RYJ_CHECK(PppPartMng, field_86, 0x86);
-RYJ_CHECK(PppPartMng, field_91, 0x91);
-RYJ_CHECK(PppPartMng, field_94, 0x94);
-RYJ_CHECK(PppPartMng, field_9c, 0x9c);
-RYJ_CHECK(PppPartMng, field_a4, 0xa4);
-RYJ_CHECK(PppPartMng, stop, 0xa9);
-RYJ_CHECK(PppPartMng, field_8c, 0x8c);
-RYJ_CHECK(PppPartMng, field_c4, 0xc4);
-RYJ_CHECK(PppPartMng, field_f4, 0xf4);
-RYJ_CHECK(PppPartMng, field_104, 0x104);
-RYJ_CHECK(PppPartMng, field_114, 0x114);
-RYJ_CHECK(PppPartMng, field_144, 0x144);
-typedef char check_PppPartMng_size[(sizeof(PppPartMng) == 0x150) ? 1 : -1];
+// (PppMng in ../ryj/ppp_obj.h)
 
 // pppCreateHeap / pppAlloc heap header and block header (same layout as W2381Heap / W2381Blk).
 struct PppHeapBlk {

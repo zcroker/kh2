@@ -5,6 +5,7 @@
 #include "../common/types.h"
 #include <stddef.h>
 #include "../harata/libdk/sprite_obj.h"
+#include "../tozawa/layseq_obj.h"
 
 // One 8-byte entry of the two per-item tables of a Select (returned by lookup_by_index_align).
 struct SelectSeqEntry {
@@ -43,18 +44,7 @@ struct SelectData {
     u32 enableButton;     // 0x34 (button flags)
 };
 
-// Tz::LaySeq (a dk::Sprite subclass).
-struct LaySeqData {
-    u8 pad_0[0x18c];
-    u32 field_18c;        // 0x18c
-    u32 field_190;        // 0x190 (sequence from YI__LAYOUT__SearchSequence)
-    u8 pad_194[4];
-    u32 layout;           // 0x198 (handle given to func_0023f1b0)
-    u8 pad_19c[4];
-    s16 seqNum[3];        // 0x1a0 (SetSeqNum)
-    s16 layNum[3];        // 0x1a6 (SetLayNum)
-    s16 field_1ac;        // 0x1ac (last value of the layout's field_4c)
-};
+// Tz::LaySeq: TzLaySeq in ../tozawa/layseq_obj.h.
 
 // Tz::LaySeqMess (a dk::SpriteMessage subclass).
 struct LaySeqMessData {
@@ -97,11 +87,6 @@ U288B00_CHECK(SelectData, field_1c, 0x1c);
 U288B00_CHECK(SelectData, selectDisable, 0x20);
 U288B00_CHECK(SelectData, items, 0x28);
 U288B00_CHECK(SelectData, enableButton, 0x34);
-U288B00_CHECK(LaySeqData, field_18c, 0x18c);
-U288B00_CHECK(LaySeqData, layout, 0x198);
-U288B00_CHECK(LaySeqData, seqNum, 0x1a0);
-U288B00_CHECK(LaySeqData, layNum, 0x1a6);
-U288B00_CHECK(LaySeqData, field_1ac, 0x1ac);
 U288B00_CHECK(LaySeqMessData, layout, 0x1b4);
 U288B00_CHECK(LaySeqMessData, field_1bc, 0x1bc);
 U288B00_CHECK(LaySeqMessData, field_1c2, 0x1c2);

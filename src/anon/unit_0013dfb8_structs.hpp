@@ -2,6 +2,7 @@
 
 #include "../common/types.h"
 #include <stddef.h>
+#include "../harata/libdk/lockon_obj.h"
 
 // Full field view of dk::Ft4Base (see ../harata/libdk/ft4.hpp for the class).
 struct Ft4Fields {
@@ -59,24 +60,11 @@ typedef char check_cm_rect[(offsetof(CircleMaskFields, rect) == 0x140) ? 1 : -1]
 typedef char check_cm_target[(offsetof(CircleMaskFields, target) == 0x240) ? 1 : -1];
 typedef char check_cm_mode[(offsetof(CircleMaskFields, mode) == 0x244) ? 1 : -1];
 
-// dk::LockOn sprite: Sprite3D base, second sprite at 0x1c0.
-struct LockOnFields {
-    u8 pad_0x0[0x180];
-    f32 scale;               // 0x180
-    u8 pad_0x184[0x2c];
-    s32 field_1b0;           // 0x1b0
-    u32 field_1b4;           // 0x1b4
-    u8 pad_0x1b8[0x8];
-    u8 sub[0x1c0];           // 0x1c0
-};
-typedef char check_lo_scale[(offsetof(LockOnFields, scale) == 0x180) ? 1 : -1];
-typedef char check_lo_1b0[(offsetof(LockOnFields, field_1b0) == 0x1b0) ? 1 : -1];
-typedef char check_lo_1b4[(offsetof(LockOnFields, field_1b4) == 0x1b4) ? 1 : -1];
-typedef char check_lo_sub[(offsetof(LockOnFields, sub) == 0x1c0) ? 1 : -1];
+// dk::LockOn sprite: DkLockOn in ../harata/libdk/lockon_obj.h.
 
 // Pool of 9 LockOn elements (0x380 bytes each) with a free list.
 struct LockOnPoolFields {
-    u8 elems[9][0x380];
+    DkLockOn elems[9];
     s32 free_list[9];        // 0x1f80
     s32 free_count;          // 0x1fa4
 };

@@ -377,10 +377,10 @@ void pppRyjMegaBirthModelFilterDes(u32 a0, u32 a1) {
     u32 s0 = a0 + t6;
     u32 s1 = s0 + 160;
 
-    u32 p0 = *(u32*)((PppObj*)s0)->work;
+    u32 p0 = *(u32*)((PppPObj*)s0)->work;
     if (p0 != 0) {
         pppFree(*(u32*)&ppp_data_header, p0);
-        *(u32*)((PppObj*)s0)->work = 0;
+        *(u32*)((PppPObj*)s0)->work = 0;
     }
 
     u32 p1 = (u32)((PppMbEmit*)s1)->work;
@@ -499,10 +499,10 @@ extern u8* ppp_part_mng asm("ppp_part_mng");
 void func_0020cfd8(u8* base, MotionDef* d, u8* c) asm("func_0020cfd8");
 void func_0020cfd8(u8* base, MotionDef* d, u8* c) {
     if (ppp_stop != 0) return;
-    if (((PppState*)ppp_part_mng)->flags & 0xff0000ff00ULL) return;
+    if (((PppMng*)ppp_part_mng)->flags & 0xff0000ff00ULL) return;
     u8* b = base + ((PppCmd*)c)->offs[0];
     Motion* m = (Motion*)(b + 160);
-    if (d->id == ((PppObj*)base)->id) {
+    if (d->id == ((PppPObj*)base)->id) {
         m->AddAcc(d->a.x, d->a.y, d->a.z);
         m->AddVel(d->v.x, d->v.y, d->v.z);
         m->AddPos(d->p.x, d->p.y, d->p.z);

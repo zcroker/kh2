@@ -46,14 +46,14 @@ void func_002c5f48(void) asm("func_002c5f48");
 void dk__WM_GLANDING__WM_GLANDING_2(WMGlanding* p) asm("dk__WM_GLANDING__WM_GLANDING_2");
 // Constructor; registers itself as the global instance.
 void dk__WM_GLANDING__WM_GLANDING_2(WMGlanding* p) {
-    *(u32*)&p->layout.vtbl = (u32)dk_obj2d_vtable;
+    *(u32*)&p->layout.vt = (u32)dk_obj2d_vtable;
     *(u32*)&p->vtbl = (u32)dk_wm_glanding_vtable;
     p->field_c = 0;
     p->flags = 0;
-    func_0031a838(p->layout.field_c);
-    *(u32*)&p->layout.vtbl = (u32)tz_layout_vtable;
+    func_0031a838((u8*)&p->layout.flags);
+    *(u32*)&p->layout.vt = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(p->layout.image_freeze);  // obj_ctor_36eac8
-    YI__LAYOUT__LAYOUT(p->layout.yi_layout);  // obj_ctor_36eae8
+    YI__LAYOUT__LAYOUT(p->layout.layout);  // obj_ctor_36eae8
     p->select = 0;
     func_0028d140((u8*)&p->light_cur);
     p->field_27c = 0;
@@ -87,14 +87,14 @@ void func_002c5f48(void) asm("func_002c5f48");
 extern union { WMGlanding* v; u8 c; } D_00361e28 asm("D_00361e28");
 void dk__WM_GLANDING__WM_GLANDING(WMGlanding* p) asm("dk__WM_GLANDING__WM_GLANDING");
 void dk__WM_GLANDING__WM_GLANDING(WMGlanding* p) {
-    *(u32*)&p->layout.vtbl = (u32)dk_obj2d_vtable;
+    *(u32*)&p->layout.vt = (u32)dk_obj2d_vtable;
     *(u32*)&p->vtbl = (u32)dk_wm_glanding_vtable;
     p->field_c = 0;
     p->flags = 0;
-    func_0031a838(p->layout.field_c);
-    *(u32*)&p->layout.vtbl = (u32)tz_layout_vtable;
+    func_0031a838(&p->layout.flags);
+    *(u32*)&p->layout.vt = (u32)tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(p->layout.image_freeze);  // obj_ctor_36eac8
-    YI__LAYOUT__LAYOUT(p->layout.yi_layout);  // obj_ctor_36eae8
+    YI__LAYOUT__LAYOUT(p->layout.layout);  // obj_ctor_36eae8
     p->select = 0;
     func_0028d140(&p->light_cur);
     p->field_27c = 0;
@@ -124,13 +124,13 @@ void func_002ca200(WMGlanding* o)
     *(u8**)&o->vtbl = dk_wm_glanding_vtable;
     D_00361e28 = D_00361e28 == (u8*)o ? 0 : D_00361e28;
     dk__WM_TOTAL_INFO__start((u8*)o);
-    *(u8**)&o->light_cur.vtbl = dk_sprite_vtable;
-    func_00239870(o->light_cur.field_18);
-    *(u8**)&o->light_cur.vtbl = dk_obj2d_vtable;
-    *(u8**)&o->layout.vtbl = tz_layout_vtable;
-    YI__LAYOUT__dtor(o->layout.yi_layout);
+    *(u8**)&o->light_cur.vt = dk_sprite_vtable;
+    func_00239870((u8*)&o->light_cur.seq);
+    *(u8**)&o->light_cur.vt = dk_obj2d_vtable;
+    *(u8**)&o->layout.vt = tz_layout_vtable;
+    YI__LAYOUT__dtor(o->layout.layout);
     YI__IMAGE_FREEZE__dtor(o->layout.image_freeze);
-    *(u8**)&o->layout.vtbl = dk_obj2d_vtable;
+    *(u8**)&o->layout.vt = dk_obj2d_vtable;
     *(u8**)&o->vtbl = dk_obj2d_vtable;
 }
 }  // namespace n002ca200
@@ -152,13 +152,13 @@ void func_002ca290(WMGlanding* o)
     *(u8**)&o->vtbl = dk_wm_glanding_vtable;
     D_00361e28 = D_00361e28 == (u8*)o ? 0 : D_00361e28;
     dk__WM_TOTAL_INFO__start((u8*)o);
-    *(u8**)&o->light_cur.vtbl = dk_sprite_vtable;
-    func_00239870(o->light_cur.field_18);
-    *(u8**)&o->light_cur.vtbl = dk_obj2d_vtable;
-    *(u8**)&o->layout.vtbl = tz_layout_vtable;
-    YI__LAYOUT__dtor(o->layout.yi_layout);
+    *(u8**)&o->light_cur.vt = dk_sprite_vtable;
+    func_00239870((u8*)&o->light_cur.seq);
+    *(u8**)&o->light_cur.vt = dk_obj2d_vtable;
+    *(u8**)&o->layout.vt = tz_layout_vtable;
+    YI__LAYOUT__dtor(o->layout.layout);
     YI__IMAGE_FREEZE__dtor(o->layout.image_freeze);
-    *(u8**)&o->layout.vtbl = dk_obj2d_vtable;
+    *(u8**)&o->layout.vt = dk_obj2d_vtable;
     *(u8**)&o->vtbl = dk_obj2d_vtable;
 }
 }  // namespace n002ca290
@@ -189,13 +189,13 @@ void dk__WM_GLANDING__dtor_delete(WMGlanding* o)
     *(u8**)&o->vtbl = dk_wm_glanding_vtable;
     D_00361e28 = D_00361e28 == (u8*)o ? 0 : D_00361e28;
     dk__WM_TOTAL_INFO__start((u8*)o);
-    *(u8**)&o->light_cur.vtbl = dk_sprite_vtable;
-    func_00239870(o->light_cur.field_18);
-    *(u8**)&o->light_cur.vtbl = dk_obj2d_vtable;
-    *(u8**)&o->layout.vtbl = tz_layout_vtable;
-    YI__LAYOUT__dtor(o->layout.yi_layout);  // set_vtbl_36eae8_then_call
+    *(u8**)&o->light_cur.vt = dk_sprite_vtable;
+    func_00239870((u8*)&o->light_cur.seq);
+    *(u8**)&o->light_cur.vt = dk_obj2d_vtable;
+    *(u8**)&o->layout.vt = tz_layout_vtable;
+    YI__LAYOUT__dtor(o->layout.layout);  // set_vtbl_36eae8_then_call
     YI__IMAGE_FREEZE__dtor(o->layout.image_freeze);  // set_vtbl_36eac8_then_call
-    *(u8**)&o->layout.vtbl = dk_obj2d_vtable;
+    *(u8**)&o->layout.vt = dk_obj2d_vtable;
     *(u8**)&o->vtbl = dk_obj2d_vtable;
     u8* m = *(u8**)(dk_obj2d_heap + 20);
     (*(VFn2*)(*(u8**)m + 4))(m, o);
@@ -318,7 +318,7 @@ void func_002ca5b8(WMGlanding* a0) {
     WMGlanding* s0 = a0;
 
     u32 v0 = func_002ca3d0((u32)a0, 1);
-    WMGlandingLightCur* s1 = &s0->light_cur;
+    TzLightCur* s1 = &s0->light_cur;
 
     func_0023f070(&s0->layout, v0, -1);
     func_0028aa40(s0->select);
@@ -338,7 +338,7 @@ void func_002ca630(WMGlanding* a0) asm("func_002ca630");
 void func_002ca630(WMGlanding* a0) {
     WMGlanding* s0 = a0;
     YI__IMAGE_CACHE__Clear();  // clear_64_entries_24
-    WMGlandingLayout* s1 = &s0->layout;
+    TzLayout* s1 = &s0->layout;
 
     if (func_00139d78(s1) != 0) {
         if (func_00139538(s1) != 0) {
@@ -375,7 +375,7 @@ void func_002890e0(Obj_002890e0* self, u32 a1, s32 a2, u32 a3, s32 a4) asm("func
 
 void dk__WM_GLANDING__drawSelectDeparture(WMGlanding* a0) asm("dk__WM_GLANDING__drawSelectDeparture");
 void dk__WM_GLANDING__drawSelectDeparture(WMGlanding* a0) {
-    WMGlandingLightCur* s2 = &a0->light_cur;
+    TzLightCur* s2 = &a0->light_cur;
     u32 s1 = a0->select;
 
     if (((Tz::Select*)s1)->isCursorMove() == 0) {
@@ -401,7 +401,7 @@ void dk__WM_GLANDING__drawSelectDeparture(u8* a0) asm("dk__WM_GLANDING__drawSele
 
 void dk__WM_GLANDING__draw(WMGlanding* a0) asm("dk__WM_GLANDING__draw");
 void dk__WM_GLANDING__draw(WMGlanding* a0) {
-    WMGlandingLayout* s0 = &a0->layout;
+    TzLayout* s0 = &a0->layout;
     WMGlanding* s1 = a0;
 
     if (func_00139538(s0) == 0) {

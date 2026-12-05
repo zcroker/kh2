@@ -127,7 +127,7 @@ typedef struct {
 typedef struct { s32 f0; f32 f4, f8, f12, f16, f20; u8 b24; u8 b25; } Ent1fa2b0;
 typedef PppPrgCtx Ctx1fa2b0;
 extern s32 ppp_stop asm("ppp_stop");
-extern PppMgr* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern u32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u32 D_01d9eaa8 asm("D_01d9eaa8");
@@ -341,18 +341,18 @@ void pppKeLnsArnd(BD_VALUE* bd) { ke_lns_arnd_update_shape(bd); }
 namespace n001fa848 {
 struct Prm { u8 pad[8]; u8 c[4]; f32 f; };
 struct Spr { u8* p; u8 c[4]; void* tex; f32 f; void* uv; };
-extern PppMgr* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern u8 D_00354be0[] asm("D_00354be0");
 void KeLnsArnd_Draw(Spr*, s32) asm("KeLnsArnd_Draw");
 void func_001fa848(u8* o, Prm* prm, PppPrgCtx* c) asm("func_001fa848");
 void func_001fa848(u8* o, Prm* prm, PppPrgCtx* c) {
     Spr s;
-    PppMgr* m = ppp_part_mng;
-    s.c[0] = (s32)((f32)prm->c[0] * m->s[0]);
-    s.c[1] = (s32)((f32)prm->c[1] * m->s[1]);
-    s.c[2] = (s32)((f32)prm->c[2] * m->s[2]);
-    s.c[3] = (s32)((f32)prm->c[3] * m->s[3]);
+    PppMng* m = ppp_part_mng;
+    s.c[0] = (s32)((f32)prm->c[0] * m->col_scale[0]);
+    s.c[1] = (s32)((f32)prm->c[1] * m->col_scale[1]);
+    s.c[2] = (s32)((f32)prm->c[2] * m->col_scale[2]);
+    s.c[3] = (s32)((f32)prm->c[3] * m->col_scale[3]);
     s.f = prm->f;
     s.tex = ppp_proj_matrix;
     s.uv = D_00354be0;
@@ -426,19 +426,19 @@ void func_001faa00(u8* a, u8* b, u8* c) { pppKeLnsClm(a, b, c); }
 namespace n001faa18 {
 struct Prm { u8 pad[8]; u8 c[4]; f32 f; u8 p2[4]; u16 h; };
 struct Spr { u8* p; u8 c[4]; void* tex; f32 f; f32 h; void* uv; };
-extern PppMgr* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern u8 D_00354be0[] asm("D_00354be0");
 void KeLnsClm_Draw(Spr*, s32) asm("KeLnsClm_Draw");
 void func_001faa18(u8* o, Prm* prm, PppPrgCtx* c) asm("func_001faa18");
 void func_001faa18(u8* o, Prm* prm, PppPrgCtx* c) {
     Spr s;
-    PppMgr* m = ppp_part_mng;
+    PppMng* m = ppp_part_mng;
     s.h = prm->h;
-    s.c[0] = (s32)((f32)prm->c[0] * m->s[0]);
-    s.c[1] = (s32)((f32)prm->c[1] * m->s[1]);
-    s.c[2] = (s32)((f32)prm->c[2] * m->s[2]);
-    s.c[3] = (s32)((f32)prm->c[3] * m->s[3]);
+    s.c[0] = (s32)((f32)prm->c[0] * m->col_scale[0]);
+    s.c[1] = (s32)((f32)prm->c[1] * m->col_scale[1]);
+    s.c[2] = (s32)((f32)prm->c[2] * m->col_scale[2]);
+    s.c[3] = (s32)((f32)prm->c[3] * m->col_scale[3]);
     s.f = prm->f;
     s.tex = ppp_proj_matrix;
     s.p = o + *c->off + 160;
@@ -496,18 +496,18 @@ void pppKeLnsCrn(BD_VALUE* bd) { ke_lns_crn_update_shape(bd); }
 namespace n001fabe0 {
 struct Prm { u8 pad[8]; u8 c[4]; f32 f; u16 h0, h1; };
 struct Spr { u8* p; u8 c[4]; void* tex; f32 f; u16 h0, h1; void* uv; };
-extern PppMgr* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern u8 D_00354be0[] asm("D_00354be0");
 void KeLnsCrn_Draw(Spr*, s32) asm("KeLnsCrn_Draw");
 void func_001fabe0(u8* o, Prm* prm, PppPrgCtx* c) asm("func_001fabe0");
 void func_001fabe0(u8* o, Prm* prm, PppPrgCtx* c) {
     Spr s;
-    PppMgr* m = ppp_part_mng;
-    s.c[0] = (s32)((f32)prm->c[0] * m->s[0]);
-    s.c[1] = (s32)((f32)prm->c[1] * m->s[1]);
-    s.c[2] = (s32)((f32)prm->c[2] * m->s[2]);
-    s.c[3] = (s32)((f32)prm->c[3] * m->s[3]);
+    PppMng* m = ppp_part_mng;
+    s.c[0] = (s32)((f32)prm->c[0] * m->col_scale[0]);
+    s.c[1] = (s32)((f32)prm->c[1] * m->col_scale[1]);
+    s.c[2] = (s32)((f32)prm->c[2] * m->col_scale[2]);
+    s.c[3] = (s32)((f32)prm->c[3] * m->col_scale[3]);
     s.h0 = prm->h0;
     s.h1 = prm->h1;
     s.f = prm->f;
@@ -586,18 +586,18 @@ void pppKeLnsFls(BD_VALUE* bd) { ke_lns_fls_update_shape(bd); }
 namespace n001fad90 {
 struct Prm { u8 pad[8]; u8 c[4]; f32 f; u16 h0, h1; };
 struct Spr { u8* p; u8 c[4]; void* tex; f32 f; u16 h0, h1; void* uv; };
-extern PppMgr* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 extern u8 D_00354be0[] asm("D_00354be0");
 void KeLnsFls_Draw(Spr*, s32) asm("KeLnsFls_Draw");
 void func_001fad90(u8* o, Prm* prm, PppPrgCtx* c) asm("func_001fad90");
 void func_001fad90(u8* o, Prm* prm, PppPrgCtx* c) {
     Spr s;
-    PppMgr* m = ppp_part_mng;
-    s.c[0] = (s32)((f32)prm->c[0] * m->s[0]);
-    s.c[1] = (s32)((f32)prm->c[1] * m->s[1]);
-    s.c[2] = (s32)((f32)prm->c[2] * m->s[2]);
-    s.c[3] = (s32)((f32)prm->c[3] * m->s[3]);
+    PppMng* m = ppp_part_mng;
+    s.c[0] = (s32)((f32)prm->c[0] * m->col_scale[0]);
+    s.c[1] = (s32)((f32)prm->c[1] * m->col_scale[1]);
+    s.c[2] = (s32)((f32)prm->c[2] * m->col_scale[2]);
+    s.c[3] = (s32)((f32)prm->c[3] * m->col_scale[3]);
     s.f = prm->f;
     s.h0 = prm->h0;
     s.h1 = prm->h1;

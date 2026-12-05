@@ -1,6 +1,6 @@
 // Linked unit 0x001f0a38-0x001f1978 (model render request, ppp matrix and spline programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
-#include "unit_001e8ac8_ppp.h"  // PppPObj8ac8, PppCmd
+#include "unit_001e8ac8_ppp.h"  // PppPObj, PppCmd
 typedef unsigned int u128 __attribute__((mode(TI)));
 
 // 001f0a38 (was whole asm, src/anon/batch_w3899.s): model render request (twin of 0x1f0600 with an optional
@@ -133,9 +133,9 @@ void func_001f0cd8(u8* base, u32 unused, u8* desc)
     ScaleRow247(ppp_cur_pobj.p + 16, s[0]);
     ScaleRow247(ppp_cur_pobj.p + 32, s[1]);
     ScaleRow247(ppp_cur_pobj.p + 48, s[2]);
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][0] = t[0];
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][1] = t[1];
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][2] = t[2];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][0] = t[0];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][1] = t[1];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][2] = t[2];
 }
 }  // namespace n001f0cd8
 
@@ -160,9 +160,9 @@ void pppMatrixLoopXZY(u8* o, u32 a1, u8* x) {
     W248Scale(ppp_cur_pobj.p + 16, scl[0]);
     W248Scale(ppp_cur_pobj.p + 32, scl[1]);
     W248Scale(ppp_cur_pobj.p + 48, scl[2]);
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][0] = pos[0];
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][1] = pos[1];
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][2] = pos[2];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][0] = pos[0];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][1] = pos[1];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][2] = pos[2];
 }
 }  // namespace n001f0dc0
 
@@ -185,9 +185,9 @@ void pppMatrixLoopYXZ(u8* o, u32 a1, u8* x) {
     W248Scale(ppp_cur_pobj.p + 16, scl[0]);
     W248Scale(ppp_cur_pobj.p + 32, scl[1]);
     W248Scale(ppp_cur_pobj.p + 48, scl[2]);
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][0] = pos[0];
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][1] = pos[1];
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][2] = pos[2];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][0] = pos[0];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][1] = pos[1];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][2] = pos[2];
 }
 }  // namespace n001f0ea8
 
@@ -220,9 +220,9 @@ void pppMatrixLoopYZX(u8* base, u32 unused, u8* desc)
     ScaleRow247(ppp_cur_pobj.p + 16, s[0]);
     ScaleRow247(ppp_cur_pobj.p + 32, s[1]);
     ScaleRow247(ppp_cur_pobj.p + 48, s[2]);
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][0] = t[0];
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][1] = t[1];
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][2] = t[2];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][0] = t[0];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][1] = t[1];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][2] = t[2];
 }
 }  // namespace n001f0f90
 
@@ -255,9 +255,9 @@ void pppMatrixLoopZXY(u8* base, u32 unused, u8* desc)
     ScaleRow247(ppp_cur_pobj.p + 16, s[0]);
     ScaleRow247(ppp_cur_pobj.p + 32, s[1]);
     ScaleRow247(ppp_cur_pobj.p + 48, s[2]);
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][0] = t[0];
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][1] = t[1];
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][2] = t[2];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][0] = t[0];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][1] = t[1];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][2] = t[2];
 }
 }  // namespace n001f1078
 
@@ -290,9 +290,9 @@ void pppMatrixLoopZYX(u8* base, u32 unused, u8* desc)
     ScaleRow247(ppp_cur_pobj.p + 16, s[0]);
     ScaleRow247(ppp_cur_pobj.p + 32, s[1]);
     ScaleRow247(ppp_cur_pobj.p + 48, s[2]);
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][0] = t[0];
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][1] = t[1];
-    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][2] = t[2];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][0] = t[0];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][1] = t[1];
+    ((PppPObj*)ppp_cur_pobj.p)->mtx[3][2] = t[2];
 }
 }  // namespace n001f1160
 

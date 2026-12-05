@@ -1395,19 +1395,19 @@ void Tz__LaySeq__create(u8* a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, 
 {
     s32 cur;
     s32 i;
-    ((LaySeqData*)a0)->layout = t0;
+    ((TzLaySeq*)a0)->layout = t0;
     func_0028d8c0(a0, a1, a2, a3, t0, t3, -1, 0);
     Tz__LaySeq__SetSeqNum(a0, t1);  // copy_3halfwords_416
     Tz__LaySeq__SetLayNum(a0, t2);  // copy_3halfwords_422
-    cur = ((LayoutData4c*)func_0023f1b0(((LaySeqData*)a0)->layout))->field_4c;
+    cur = ((LayoutData4c*)func_0023f1b0(((TzLaySeq*)a0)->layout))->field_4c;
     {
         u8* p = a0;
         for (i = 0; i < 3; i++, p += 2) {
-            if (cur == ((LaySeqData*)p)->seqNum[0])
-                func_0028dd28(a0, YI__LAYOUT__SearchSequence(func_0023f1b0(((LaySeqData*)a0)->layout), ((LaySeqData*)p)->layNum[0], 0));
+            if (cur == ((TzLaySeq*)p)->seqNum[0])
+                func_0028dd28(a0, YI__LAYOUT__SearchSequence(func_0023f1b0(((TzLaySeq*)a0)->layout), ((TzLaySeq*)p)->layNum[0], 0));
         }
     }
-    ((LaySeqData*)a0)->field_1ac = cur;
+    ((TzLaySeq*)a0)->field_1ac = cur;
 }
 }  // namespace n0028b300
 
@@ -1425,28 +1425,28 @@ void dk__Sprite__update(u8*) asm("dk__Sprite__update");
 /*TARGET 0028b3c0*/
 void Tz__LaySeq__update(u8* o) asm("Tz__LaySeq__update");
 void Tz__LaySeq__update(u8* o) {
-    if (!func_00139d78(((LaySeqData*)o)->layout)) {
+    if (!func_00139d78(((TzLaySeq*)o)->layout)) {
         ((VObjV81*)o)->vt[5](o);
         return;
     }
-    s32 cur = ((LayoutData4c*)func_0023f1b0(((LaySeqData*)o)->layout))->field_4c;
-    if (cur != ((LaySeqData*)o)->field_1ac) {
+    s32 cur = ((LayoutData4c*)func_0023f1b0(((TzLaySeq*)o)->layout))->field_4c;
+    if (cur != ((TzLaySeq*)o)->field_1ac) {
         s32 k = 0;
         u8* q = o;
         for (; k < 3; k++, q += 2) {
-            if (cur == ((LaySeqData*)q)->seqNum[0]) {
-                ((LaySeqData*)o)->field_190 = YI__LAYOUT__SearchSequence(func_0023f1b0(((LaySeqData*)o)->layout), ((LaySeqData*)q)->layNum[0], 0);
+            if (cur == ((TzLaySeq*)q)->seqNum[0]) {
+                ((TzLaySeq*)o)->parent_seq = YI__LAYOUT__SearchSequence(func_0023f1b0(((TzLaySeq*)o)->layout), ((TzLaySeq*)q)->layNum[0], 0);
                 dk__Obj2D__DoubleSuicideOn(o);
-                if (((LaySeqData*)o)->field_190) {
-                    ((LaySeqData*)o)->field_18c = 0;
+                if (((TzLaySeq*)o)->parent_seq) {
+                    ((TzLaySeq*)o)->parent = 0;
                     dk__Obj2D__DoubleSuicideOn(o);
-                    if (((LaySeqData*)o)->field_18c) func_0031ac78(o, 0);
+                    if (((TzLaySeq*)o)->parent) func_0031ac78(o, 0);
                 }
                 break;
             }
         }
     }
-    ((LaySeqData*)o)->field_1ac = cur;
+    ((TzLaySeq*)o)->field_1ac = cur;
     dk__Sprite__update(o);
 }
 }  // namespace n0028b3c0
@@ -1460,7 +1460,7 @@ void Tz__LaySeq__SetSeqNum(void* a0, void* a1) {  // copy_3halfwords_416
     do {
         s32 off = i << 1;
         u16 v = *(u16*)((u32)off + (u32)a1);
-        *(u16*)((u32)off + (u32)a0 + offsetof(LaySeqData, seqNum)) = v;
+        *(u16*)((u32)off + (u32)a0 + offsetof(TzLaySeq, seqNum)) = v;
         i = i + 1;
     } while (i < 3);
 }
@@ -1471,7 +1471,7 @@ namespace n0028b4f0 {
 /*TARGET 0028b4f0*/
 void Tz__LaySeq__SetLayNum(void* a0, void* a1) asm("_Z21Tz__LaySeq__SetLayNumPvS_");
 void Tz__LaySeq__SetLayNum(void* a0, void* a1) {  // copy_3halfwords_422
-    u8* p0 = (u8*)((LaySeqData*)a0)->layNum;
+    u8* p0 = (u8*)((TzLaySeq*)a0)->layNum;
     u8* p1 = (u8*)a1;
     s32 i = 0;
     for (;;) {

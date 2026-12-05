@@ -5,6 +5,8 @@
 #include "../common/types.h"
 #include <stddef.h>
 #include "../harata/libdk/sprite_obj.h"
+#include "../harata/libdk/command_draw_obj.h"
+#include "../harata/libdk/lockon_obj.h"
 
 #define U3197D0_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 #define U3197D0_SIZE(T, n) typedef char check_size_##T[(sizeof(T) == (n)) ? 1 : -1]
@@ -195,15 +197,6 @@ struct DkVtObj {
 };
 
 // dk::COMMAND_DRAW: vt, member at 0x104 (vt, sub-object at +24).
-struct DkCommandDraw {
-    void* vt;
-    u8 pad_4[0x100];
-    void* vt_104;
-    u8 pad_108[20];
-    u8 sub_11c[4];          // 0x11c (size not known)
-};
-U3197D0_CHECK(DkCommandDraw, vt_104, 0x104);
-U3197D0_CHECK(DkCommandDraw, sub_11c, 0x11c);
 
 // Objects whose destructors reset vtables at 0, 0x20 and 0x140 (same shape as DkObj592).
 struct DkVt592 {
@@ -217,25 +210,8 @@ U3197D0_CHECK(DkVt592, vt_20, 0x20);
 U3197D0_CHECK(DkVt592, vt_140, 0x140);
 
 // dk::LockOn: vt, sub-object at +24, member at 0x1c0 (vt, sub-object at +24).
-struct DkLockOn {
-    void* vt;
-    u8 pad_4[20];
-    u8 sub_18[424];
-    void* vt_1c0;
-    u8 pad_1c4[20];
-    u8 sub_1d8[4];          // 0x1d8 (size not known)
-};
-U3197D0_CHECK(DkLockOn, vt_1c0, 0x1c0);
-U3197D0_CHECK(DkLockOn, sub_1d8, 0x1d8);
 
 // dk::COMMAND_ONE: vt, sub-objects at +24 and +436.
-struct DkCommandOne {
-    void* vt;
-    u8 pad_4[20];
-    u8 sub_18[412];
-    u8 sub_1b4[4];          // 0x1b4 (size not known)
-};
-U3197D0_CHECK(DkCommandOne, sub_1b4, 0x1b4);
 
 // BAR archive entry as bar_find_nth returns it.
 struct BarEntryView {

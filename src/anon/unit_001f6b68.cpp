@@ -49,7 +49,7 @@ namespace n001f6b68 {
 
 extern u32 ppp_stop asm("ppp_stop");
 extern u32 D_01d9eab4 asm("D_01d9eab4");
-extern PppState* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 void func_001f69c0(void) asm("func_001f69c0");
 void KeBornRnd2(u8*, u8*, void*, u8*, s16, u8, u8) asm("KeBornRnd2");
 // pppKeBornRnd6 program input record.
@@ -168,7 +168,7 @@ void func_001f6e38(u8* o, In* in, u8* c) {
 namespace n001f6ea0 {
 void func_001f6ea0(u8* self, u8* t) asm("func_001f6ea0");
 void func_001f6ea0(u8* self, u8* t) {
-    *(u32*)(((PppObj*)self)->work + ((PppCmd*)t)->offs[0]) = 0;
+    *(u32*)(((PppPObj*)self)->work + ((PppCmd*)t)->offs[0]) = 0;
 }
 }  // namespace n001f6ea0
 

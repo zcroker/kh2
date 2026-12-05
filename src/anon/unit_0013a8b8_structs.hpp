@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "../common/types.h"
 #include "../harata/libdk/sprite_obj.h"
+#include "../harata/libdk/command_draw_obj.h"
 #include "../yasui/libys/playercommand_obj.h"
 #include "../yasui/libys/commandelem_obj.h"
 
@@ -12,73 +13,12 @@
 // The PLAYER_COMMAND object that COMMAND_DRAW keeps at +0x29c.
 typedef YsPlayerCommand CmdDrawPlayerCmd;  // YS::PLAYER_COMMAND (playercommand_obj.h)
 
-// dk::COMMAND_DRAW data (0x2b8 bytes, allocated in func_0013b348, global dk_command_draw_instance).
-struct CmdDrawData {
-    void* vtable;              // 0x000: dk_command_draw_vtable
-    u8 pad_4[8];
-    u32 field_c;
-    u8 pad_10[8];
-    void* field_18[4][9];      // 0x018: per menu page and row, released through vtable slot 5
-    u8 field_a8[4][9];         // 0x0a8: per menu page and row
-    s32 field_cc[4];           // 0x0cc: per menu page
-    u32 field_dc[4];           // 0x0dc: per menu page
-    s32 menu_type;             // 0x0ec: first word of the top menu, set by update
-    u32 field_f0;
-    s32 field_f4;
-    u32 last_mode;             // 0x0f8: YS::STATUS::GetMode() of the last update
-    u8 field_fc;
-    u8 field_fd;
-    u8 field_fe;
-    u8 field_ff;
-    u32 field_100;
-    DkSprite sprite;      // 0x104
-    CmdDrawPlayerCmd* player_cmd; // 0x29c: set by dk_command_draw_set_player_cmd
-    u32 special_image;         // 0x2a0: set by setSpecialCommandImage
-    u32 command_image;         // 0x2a4: set by setCommandImage
-    u8 on;                     // 0x2a8: 1 after on(), 0 after off()
-    u8 field_2a9;
-    u8 pad_2aa[2];
-    f32 field_2ac;
-    f32 field_2b0;
-    f32 field_2b4;
-};
-typedef char check_CmdDrawData_18[(offsetof(CmdDrawData, field_18) == 0x18) ? 1 : -1];
-typedef char check_CmdDrawData_a8[(offsetof(CmdDrawData, field_a8) == 0xa8) ? 1 : -1];
-typedef char check_CmdDrawData_cc[(offsetof(CmdDrawData, field_cc) == 0xcc) ? 1 : -1];
-typedef char check_CmdDrawData_dc[(offsetof(CmdDrawData, field_dc) == 0xdc) ? 1 : -1];
-typedef char check_CmdDrawData_ec[(offsetof(CmdDrawData, menu_type) == 0xec) ? 1 : -1];
-typedef char check_CmdDrawData_f8[(offsetof(CmdDrawData, last_mode) == 0xf8) ? 1 : -1];
-typedef char check_CmdDrawData_fc[(offsetof(CmdDrawData, field_fc) == 0xfc) ? 1 : -1];
-typedef char check_CmdDrawData_sprite[(offsetof(CmdDrawData, sprite) == 0x104) ? 1 : -1];
-typedef char check_CmdDrawData_29c[(offsetof(CmdDrawData, player_cmd) == 0x29c) ? 1 : -1];
-typedef char check_CmdDrawData_2a8[(offsetof(CmdDrawData, on) == 0x2a8) ? 1 : -1];
-typedef char check_CmdDrawData_2ac[(offsetof(CmdDrawData, field_2ac) == 0x2ac) ? 1 : -1];
-typedef char check_CmdDrawData_2b4[(offsetof(CmdDrawData, field_2b4) == 0x2b4) ? 1 : -1];
-typedef char check_CmdDrawData_size[(sizeof(CmdDrawData) == 0x2b8) ? 1 : -1];
-
-// dk::COMMAND_ONE (0x310 bytes): a DkSprite followed by its own fields.
-struct CmdOneData {
-    DkSprite sprite;
-    u32 field_198;
-    s32 field_19c;
-    s32 field_1a0;
-    u8 pad_1a4[4];
-    s32 field_1a8;
-    s32 field_1ac;
-    u32 field_1b0;
-    u8 seq[0x30c - 0x1b4];     // 0x1b4: YI::SEQUENCE
-    s32 number;                // 0x30c: passed on to YI__SEQUENCE__SetNumber
-};
-typedef char check_CmdOneData_19c[(offsetof(CmdOneData, field_19c) == 0x19c) ? 1 : -1];
-typedef char check_CmdOneData_1a8[(offsetof(CmdOneData, field_1a8) == 0x1a8) ? 1 : -1];
-typedef char check_CmdOneData_1b0[(offsetof(CmdOneData, field_1b0) == 0x1b0) ? 1 : -1];
-typedef char check_CmdOneData_seq[(offsetof(CmdOneData, seq) == 0x1b4) ? 1 : -1];
-typedef char check_CmdOneData_size[(sizeof(CmdOneData) == 0x310) ? 1 : -1];
+// dk::COMMAND_DRAW and dk::COMMAND_ONE: DkCommandDraw, DkCommandOne in ../harata/libdk/command_draw_obj.h.
 
 // Pools made by dk::COMMAND_ONE::init: 36 COMMAND_ONE and 32 sprites, each
 // followed by a free-index list and a count.
 struct CmdOnePool {
-    CmdOneData e[36];
+    DkCommandOne e[36];
     s32 free[36];
     s32 n;
 };

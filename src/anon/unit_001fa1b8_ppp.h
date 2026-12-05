@@ -4,6 +4,7 @@
 #ifndef UNIT_001FA1B8_PPP_H
 #define UNIT_001FA1B8_PPP_H
 #include "../common/types.h"
+#include "../ryj/ppp_obj.h"
 #include <stddef.h>
 
 // Program context (third argument of every ppp program function).
@@ -12,13 +13,7 @@ struct PppPrgCtx {
     s32* off;              // 0x0c work area offsets (relative to obj + 0xa0)
 };
 
-// ppp_part_mng (current part manager / draw state).
-struct PppMgr {
-    u8 pad_0x0[0x30];
-    f32 s[4];              // 0x30 colour scale (r, g, b, a)
-    u8 pad_0x40[0x68];
-    u64 flags;             // 0xa8 nonzero bits under 0xff0000ff00 stop pppKeShpDttDraw from moving
-};
+// ppp_part_mng (current part manager / draw state): PppMng in ../ryj/ppp_obj.h.
 
 // Work area cleared by func_001fa5f8 (obj + off[0] + 0xa0).
 struct PppWork1fa5f8 {
@@ -26,11 +21,7 @@ struct PppWork1fa5f8 {
     u32 field_8;           // 0x08
 };
 
-// Particle object (first argument); only the id is read through it here.
-struct PppPObj {
-    u8 pad_0x0[0xc];
-    s32 id;                // 0x0c compared with PppPrmHdr::id before a parameter is applied
-};
+// Particle object (first argument): PppPObj in ../ryj/ppp_obj.h.
 
 // Common head of a program parameter block (second argument).
 struct PppPrmHdr {
@@ -115,9 +106,6 @@ struct PppMtxBlk {
 
 #define PPP1FA_CHECK(T, f, o) typedef char check1fa_##T##_##f[(offsetof(T, f) == (o)) ? 1 : -1]
 PPP1FA_CHECK(PppPrgCtx, off, 0xc);
-PPP1FA_CHECK(PppPObj, id, 0xc);
-PPP1FA_CHECK(PppMgr, s, 0x30);
-PPP1FA_CHECK(PppMgr, flags, 0xa8);
 PPP1FA_CHECK(PppWork1fa5f8, field_8, 0x8);
 PPP1FA_CHECK(PppPrmLnsLp, field_d, 0xd);
 PPP1FA_CHECK(PppWorkLnsLp, field_80, 0x80);

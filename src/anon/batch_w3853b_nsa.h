@@ -1,7 +1,7 @@
 #ifndef BATCH_W3853B_NSA_H
 #define BATCH_W3853B_NSA_H
 /* C views for the ppp "shipoly" trail program (batch_w3853b_nsa.c). The ppp particle object is the
-   same object as PppObj in unit_001fb350_obj.h (C++ only); the offsets named here agree with it. */
+   same object as PppPObj in ../ryj/ppp_obj.h (C++ only); the offsets named here agree with it. */
 #include "../common/types.h"
 
 #define W3853B_OFF(T, f) ((u32)&((T*)0)->f)

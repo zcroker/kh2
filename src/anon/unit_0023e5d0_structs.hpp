@@ -2,6 +2,7 @@
 // Field layouts for Tz::MenuObj and Tz::Layout as used in src/anon/unit_0023e5d0.cpp.
 #include "../common/types.h"
 #include <stddef.h>
+#include "../tozawa/layout_obj.h"
 
 namespace Tz {
 
@@ -65,25 +66,6 @@ typedef char check_MenuObjLayout_sync_laymsg[(offsetof(MenuObjLayout, sync_layms
 typedef char check_MenuObjLayout_delay_sprite[(offsetof(MenuObjLayout, delay_sprite) == 0x14d0) ? 1 : -1];
 typedef char check_MenuObjLayout_copy_draw_buff[(offsetof(MenuObjLayout, copy_draw_buff) == 0x14e2) ? 1 : -1];
 
-// Tz::Layout fields (extends the num/nextNum view in ../tozawa/layout.hpp).
-struct LayoutFull {
-    u32 vtable;          // 0x00
-    u8 pad_0x4[0x8];
-    u32 field_c;         // 0x0c cleared after allocation
-    u8 pad_0x10[0x8];
-    u8 field_18[0x18];   // 0x18 sub-object (func_00236a58)
-    u8 layout[0x5c];     // 0x30 YI::LAYOUT
-    s32 num;             // 0x8c
-    s32 nextNum;         // 0x90
-    u8 changed;          // 0x94 isChgNext
-    u8 pad_0x95[3];
-    s32 shown_num;       // 0x98 -10 after update
-    s32 field_9c;        // 0x9c
-};
-typedef char check_LayoutFull_c[(offsetof(LayoutFull, field_c) == 0x0c) ? 1 : -1];
-typedef char check_LayoutFull_layout[(offsetof(LayoutFull, layout) == 0x30) ? 1 : -1];
-typedef char check_LayoutFull_num[(offsetof(LayoutFull, num) == 0x8c) ? 1 : -1];
-typedef char check_LayoutFull_changed[(offsetof(LayoutFull, changed) == 0x94) ? 1 : -1];
-typedef char check_LayoutFull_field_9c[(offsetof(LayoutFull, field_9c) == 0x9c) ? 1 : -1];
+// Tz::Layout fields: TzLayout in ../tozawa/layout_obj.h.
 
 }  // namespace Tz

@@ -381,7 +381,7 @@ namespace n0028d188 {
 
 void lightcur_init_fields(u8* p) asm("lightcur_init_fields");
 void lightcur_init_fields(u8* p) {
-    LightCur878* o = (LightCur878*)p;
+    TzLightCur* o = (TzLightCur*)p;
     o->field_19c = 0;
     o->field_19d = 0;
     o->field_1a0 = 30.0f;
@@ -441,8 +441,8 @@ s32 dpcmp(double, double) asm("dpcmp");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void Tz__LightCur__update(u8* p) asm("Tz__LightCur__update");
 void Tz__LightCur__update(u8* p) {
-    LightCur878* o = (LightCur878*)p;
-    if (o->base.flags & 0x100) return;
+    TzLightCur* o = (TzLightCur*)p;
+    if (o->flags & 0x100) return;
     dk__Sprite__update();
     if (dpcmp(0.0, fptodp(o->field_1a0)) > 0) return;
     if (o->field_1a0 < 30.0f) {
@@ -559,8 +559,8 @@ u32 func_00139d78_lc(...) asm("func_00139d78");
 void LightCur::FadeOut() {
     u8* s0 = (u8*)this;
     if (((LightCur*)s0)->isExist() != 0u) {
-        s32 t6 = (s32)((LightCur878*)s0)->field_198;
-        s32 t7 = ((LightCur878*)s0)->base.anim;
+        s32 t6 = (s32)((TzLightCur*)s0)->field_198;
+        s32 t7 = ((TzLightCur*)s0)->anim;
         if (t7 != t6) {
             u32 t6v = *(u32*)s0;
             ((void (*)(void*))(*(u32*)(t6v + 20u)))(s0);

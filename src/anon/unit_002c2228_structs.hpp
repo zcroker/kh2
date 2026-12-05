@@ -5,14 +5,15 @@
 #include "../common/types.h"
 #include <stddef.h>
 #include "../harata/libdk/sprite_obj.h"
+#include "../tozawa/light_cur_obj.h"
+#include "../tozawa/layout_obj.h"
+#include "../tozawa/layseq_obj.h"
 
 #define U2C2228_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 #define U2C2228_SIZE(T, n) typedef char check_size_##T[(sizeof(T) == (n)) ? 1 : -1]
 
 // Tz::LayMsg-like member (vtable at +0, field at +12), 76 bytes.
 struct WmLandingLyt { u8 b[76]; };
-// Tz::LaySeq-like member (vtable at +0, YI::SEQUENCE-like object at +24), 432 bytes.
-struct WmLandingEnt { u8 b[432]; };
 // Member with three words cleared, a YI::IMAGE at +16 and colour triples at +436/+440, 448 bytes.
 struct WmLandingImg { u8 b[448]; };
 // Field views of WmLandingLyt and WmLandingImg (the members themselves stay byte arrays).
@@ -60,16 +61,12 @@ struct WmLanding {
     u32 field_c;                  // 0x000c
     u8 pad_0x10[0x8];
     u32 field_18;                 // 0x0018
-    u32 vtable_1c;                // 0x001c  vtable of the base sub-object at +0x1c
-    u8 pad_0x20[0x8];
-    u8 obj_28[0x0c];              // 0x0028
-    u8 image_freeze[0x18];        // 0x0034  YI::IMAGE_FREEZE
-    u8 layout[0x70];              // 0x004c  YI::LAYOUT
+    TzLayout layout;              // 0x001c  Tz::Layout (IMAGE_FREEZE at 0x34, YI::LAYOUT at 0x4c)
     WmLandingLyt lyt[9];          // 0x00bc
     u32 select;                   // 0x0368  Tz::Select object, deleted in destroy
-    u8 obj_36c[0x1bc];            // 0x036c  vtable at +0, YI::SEQUENCE at +0x18
-    WmLandingEnt ent_a[8];        // 0x0528
-    WmLandingEnt ent_b[8];        // 0x12a8
+    TzLightCur light_cur;         // 0x036c  Tz::LightCur (built by func_0028d140)
+    TzLaySeq ent_a[8];        // 0x0528
+    TzLaySeq ent_b[8];        // 0x12a8
     u32 field_2028;               // 0x2028
     u32 field_202c;               // 0x202c
     s32 exit_kind;                // 0x2030  0: none, 1: jump field (destroy)
@@ -96,13 +93,10 @@ struct WmLanding {
     u8 obj_3550[0x1b4];           // 0x3550  vtable at +0, YI::SEQUENCE at +0x18
 };
 
-U2C2228_CHECK(WmLanding, vtable_1c, 0x1c);
-U2C2228_CHECK(WmLanding, obj_28, 0x28);
-U2C2228_CHECK(WmLanding, image_freeze, 0x34);
-U2C2228_CHECK(WmLanding, layout, 0x4c);
+U2C2228_CHECK(WmLanding, layout, 0x1c);
 U2C2228_CHECK(WmLanding, lyt, 0xbc);
 U2C2228_CHECK(WmLanding, select, 0x368);
-U2C2228_CHECK(WmLanding, obj_36c, 0x36c);
+U2C2228_CHECK(WmLanding, light_cur, 0x36c);
 U2C2228_CHECK(WmLanding, ent_a, 0x528);
 U2C2228_CHECK(WmLanding, ent_b, 0x12a8);
 U2C2228_CHECK(WmLanding, field_2028, 0x2028);

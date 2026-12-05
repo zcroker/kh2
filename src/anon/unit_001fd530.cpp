@@ -114,7 +114,7 @@ void func_001fd530(u8* o, In* in, u8* t) asm("func_001fd530");
 void func_001fd530(u8* o, In* in, u8* t)
 {
     M m;
-    u8* p = ((PppObj*)(o + ((PppCmd*)t)->offs[0]))->work;
+    u8* p = ((PppPObj*)(o + ((PppCmd*)t)->offs[0]))->work;
     sceVu0ScaleVector(m.m[0], ppp_cur_pobj + 16, in->sx);
     sceVu0ScaleVector(m.m[1], ppp_cur_pobj + 32, in->sy);
     sceVu0ScaleVector(m.m[2], ppp_cur_pobj + 48, in->sz);
@@ -170,7 +170,7 @@ void func_001fd728(u8* o, In* in, u8* t)
 {
     M m;
     V v;
-    u8* p = ((PppObj*)(o + ((PppCmd*)t)->offs[0]))->work;
+    u8* p = ((PppPObj*)(o + ((PppCmd*)t)->offs[0]))->work;
     sceVu0ScaleVector(m.m[0], ppp_cur_pobj + 16, D_00354be0[0]);
     sceVu0ScaleVector(m.m[1], ppp_cur_pobj + 32, D_00354be0[1]);
     sceVu0ScaleVector(m.m[2], ppp_cur_pobj + 48, D_00354be0[2]);
@@ -343,7 +343,7 @@ namespace n001fddc8 {
 struct V { f32 a, b, c, d, e, f; };
 void func_001fddc8(u8* a0, u8* t) asm("func_001fddc8");
 void func_001fddc8(u8* a0, u8* t) {
-    V* v = (V*)(((PppObj*)(a0 + ((PppCmd*)t)->offs[2]))->work);
+    V* v = (V*)(((PppPObj*)(a0 + ((PppCmd*)t)->offs[2]))->work);
     v->b = v->c = v->d = v->e = v->f = 0.0f;
     v->a = 0.0f;
 }
@@ -357,14 +357,14 @@ extern u32 ppp_stop asm("ppp_stop");
 extern u8* ppp_part_mng asm("ppp_part_mng");
 void func_001fddf8(u8* a0, In* in, u8* t) asm("func_001fddf8");
 void func_001fddf8(u8* a0, In* in, u8* t) {
-    V* m = (V*)(((PppObj*)(a0 + ((PppCmd*)t)->offs[2]))->work);
+    V* m = (V*)(((PppPObj*)(a0 + ((PppCmd*)t)->offs[2]))->work);
     if (ppp_stop) return;
-    if (((PppMng8ac8*)ppp_part_mng)->flags & 0xff0000ff00ULL) return;
+    if (((PppMng*)ppp_part_mng)->flags & 0xff0000ff00ULL) return;
     m->vx += m->ax;
     m->x += m->vx;
     m->vy += m->ay;
     m->y += m->vy;
-    if (in->id != ((PppObj*)a0)->id) return;
+    if (in->id != ((PppPObj*)a0)->id) return;
     m->x += in->x;
     m->vx += in->vx;
     m->ax += in->ax;

@@ -3,24 +3,11 @@
 // Only fields that the unit touches are named; everything else is padding.
 #include <stddef.h>
 #include "../common/types.h"
+#include "../ryj/ppp_obj.h"
 
 #define PPP1FB_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
-// Particle object passed as the first argument of the ppp program callbacks.
-// Program work areas live at this + PppCmd::offs[i] + 0xa0.
-struct PppObj {
-    u8 pad_0x0[4];
-    u8* field_4;           // 0x04 set to the creating object by pppKeHitBorn
-    u8 pad_0x8[4];
-    s32 id;                // 0x0c compared with PppIn::id
-    u8 pad_0x10[0x8d];
-    u8 field_9d;           // 0x9d
-    u8 pad_0x9e[2];
-    u8 work[1];            // 0xa0 start of the work areas
-};
-PPP1FB_CHECK(PppObj, id, 0xc);
-PPP1FB_CHECK(PppObj, field_9d, 0x9d);
-PPP1FB_CHECK(PppObj, work, 0xa0);
+// Particle object passed as the first argument of the ppp program callbacks: PppPObj in ../ryj/ppp_obj.h.
 
 // Program command (third argument): offs[] gives the work area offsets.
 struct PppCmd {
@@ -31,7 +18,7 @@ PPP1FB_CHECK(PppCmd, offs, 0xc);
 
 // Program input record (second argument); only the common head.
 struct PppIn {
-    s32 id;                // 0x00 matched against PppObj::id
+    s32 id;                // 0x00 matched against PppPObj::id
     u8 pad_0x4[4];
     u8 rgba[4];            // 0x08 colour bytes (0..255)
     f32 field_c;           // 0x0c
@@ -39,20 +26,9 @@ struct PppIn {
 PPP1FB_CHECK(PppIn, rgba, 0x8);
 PPP1FB_CHECK(PppIn, field_c, 0xc);
 
-// Global ppp state at ppp_part_mng.
-struct PppState {
-    u8 pad_0x0[0x30];
-    f32 col_scale[4];      // 0x30 RGBA multipliers
-    u8 pad_0x40[0x40];
-    u8* tbl;               // 0x80 16-byte entries
-    u8 pad_0x84[0x24];
-    u64 flags;             // 0xa8
-};
-PPP1FB_CHECK(PppState, col_scale, 0x30);
-PPP1FB_CHECK(PppState, tbl, 0x80);
-PPP1FB_CHECK(PppState, flags, 0xa8);
+// Global ppp state at ppp_part_mng: PppMng in ../ryj/ppp_obj.h.
 
-// KeLns work area shared by Arnd/Crn/Fls (at PppObj work + 0x00).
+// KeLns work area shared by Arnd/Crn/Fls (at PppPObj work + 0x00).
 struct KeLnsWork {
     u8 pad_0x0[0x10];
     u8 sub[0x10];          // 0x10

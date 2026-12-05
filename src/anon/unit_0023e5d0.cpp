@@ -633,10 +633,10 @@ void Tz__Layout__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e)
     u8* q = p + 24;
     func_00236a58(q, c, D_0035eb88);
     func_0023c100(p + 48, b, q, D_0035eb88);
-    ((Tz::LayoutFull*)p)->shown_num = -10;
-    ((Tz::LayoutFull*)p)->field_9c = -10;
+    ((TzLayout*)p)->shown_num = -10;
+    ((TzLayout*)p)->field_9c = -10;
     func_0023f070(p, d, -1);
-    ((Tz::LayoutFull*)p)->changed = 0;
+    ((TzLayout*)p)->changed = 0;
     Tz__Layout__update(p);
 }
 }  // namespace n0023eea0
@@ -670,7 +670,7 @@ void layout_full_control(u8* p)
     Tz__Layout__update(p);
     u8* q = p + 48;
     YI__LAYOUT__Control(q);
-    Tz::LayoutFull* l = (Tz::LayoutFull*)p;
+    TzLayout* l = (TzLayout*)p;
     if (l->changed) l->changed = 0;
     if (YI__LAYOUT__isPlaying(q)) return;
     if (l->nextNum != -1) {
@@ -705,8 +705,8 @@ void Layout_setNum(void* l, s32 n, s32 m) asm("_ZN2Tz6Layout6setNumEii");
 
 void Layout_setNum(void* l, s32 n, s32 m) {
     func_00139d78(l);
-    ((Tz::LayoutFull*)l)->num = n;
-    ((Tz::LayoutFull*)l)->shown_num = n;
+    ((TzLayout*)l)->num = n;
+    ((TzLayout*)l)->shown_num = n;
     Tz__Layout__setNextNum(l, m);
 }
 }  // namespace n0023f070
@@ -714,7 +714,7 @@ void Layout_setNum(void* l, s32 n, s32 m) {
 // 0023f0c0 (was src/tozawa/layout.cpp)
 namespace Tz { // method 0023f0c0
 /*TARGET 0023f0c0*/
-s32 Layout::getNum() { return reinterpret_cast<LayoutLayout*>(this)->num; }
+s32 Layout::getNum() { return reinterpret_cast<TzLayout*>(this)->num; }
 }  // Tz
 
 // 0023f0c8 (was src/anon/batch_w16.cpp)
@@ -728,14 +728,14 @@ void Tz__Layout__setNextNum(u8* p, u32 v) asm("Tz__Layout__setNextNum");
 
 void Tz__Layout__setNextNum(u8* p, u32 v) {
     func_00139d78(p);
-    ((Tz::LayoutFull*)p)->nextNum = v;
+    ((TzLayout*)p)->nextNum = v;
 }
 }  // namespace n0023f0c8
 
 // 0023f100 (was src/tozawa/layout.cpp)
 namespace Tz { // method 0023f100
 /*TARGET 0023f100*/
-s32 Layout::getNextNum() { return reinterpret_cast<LayoutLayout*>(this)->nextNum; }
+s32 Layout::getNextNum() { return reinterpret_cast<TzLayout*>(this)->nextNum; }
 }  // Tz
 
 // 0023f108 (was src/anon/tiny_jal_wrappers_flex.cpp)
@@ -747,10 +747,10 @@ u32 func_0023f108(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (-1));
     r16 = r4;
-    r5 = ((Tz::LayoutFull*)r4)->nextNum;
+    r5 = ((TzLayout*)r4)->nextNum;
     r2 = Tz_Layout_setNum(r4, r5, r6, r7);
     r15 = (u32)((s32)0u + (1));
-    ((Tz::LayoutFull*)r16)->changed = (u8)r15;
+    ((TzLayout*)r16)->changed = (u8)r15;
     return r2;
 }
 }  // namespace n0023f108
@@ -764,7 +764,7 @@ u32 Tz__Layout__isChgNext(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
     r2 = func_00139d78(r4, r5, r6, r7);
-    r2 = ((Tz::LayoutFull*)r16)->changed;
+    r2 = ((TzLayout*)r16)->changed;
     return r2;
 }
 }  // namespace n0023f140
@@ -776,7 +776,7 @@ u32 YI__LAYOUT__SetNumber(...) asm("YI__LAYOUT__SetNumber");
 void Tz__Layout__update(u32 a0) asm("_Z18Tz__Layout__updatej");
 void Tz__Layout__update(u32 a0) {
     s32 s1 = -10;
-    Tz::LayoutFull* l = (Tz::LayoutFull*)a0;
+    TzLayout* l = (TzLayout*)a0;
     if (l->shown_num != s1) {
         YI__LAYOUT__SetNumber(l->layout, l->num);
         l->shown_num = s1;

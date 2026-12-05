@@ -29,7 +29,7 @@ U20C580_CHECK(PppMbFilterDef, fade, 0xec);
 U20C580_CHECK(PppMbFilterDef, dist_check, 0xf0);
 U20C580_CHECK(PppMbFilterDef, use_work, 0xf2);
 
-// MegaBirth emitter state (in a PppObj work area).
+// MegaBirth emitter state (in a PppPObj work area).
 struct PppMbEmit {
     u8* parts;         // 0x00 count * 0xa0 bytes (pppAlloc)
     u8* work;          // 0x04 count * 0x20 bytes (pppAlloc), optional

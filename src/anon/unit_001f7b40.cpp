@@ -1,7 +1,7 @@
 // Linked unit 0x001f7b40-0x001f87f0 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
 #include <stdarg.h>
-#include "unit_001e8ac8_ppp.h"  // PppPObj8ac8 (work areas at +0xa0)
+#include "unit_001e8ac8_ppp.h"  // PppPObj (work areas at +0xa0)
 
 // Work area of the shape programs func_001f7e60 / func_001f7e78 (cleared on init).
 struct PppShapeWork {
@@ -134,8 +134,8 @@ namespace n001f7e60 {
 void func_001f7e60(u8* self, u8* t) asm("func_001f7e60");
 void func_001f7e60(u8* self, u8* t) {
     u8* b = self + **(s32**)(t + 12);
-    ((PppShapeWork*)((PppPObj8ac8*)b)->work)->field_0 = 0;
-    ((PppShapeWork*)((PppPObj8ac8*)b)->work)->field_8 = 0;
+    ((PppShapeWork*)((PppPObj*)b)->work)->field_0 = 0;
+    ((PppShapeWork*)((PppPObj*)b)->work)->field_8 = 0;
 }
 }  // namespace n001f7e60
 
@@ -144,8 +144,8 @@ namespace n001f7e78 {
 void func_001f7e78(u8* self, u8* t) asm("func_001f7e78");
 void func_001f7e78(u8* self, u8* t) {
     u8* b = self + **(s32**)(t + 12);
-    ((PppShapeWork*)((PppPObj8ac8*)b)->work)->field_0 = 0;
-    ((PppShapeWork*)((PppPObj8ac8*)b)->work)->field_8 = 0;
+    ((PppShapeWork*)((PppPObj*)b)->work)->field_0 = 0;
+    ((PppShapeWork*)((PppPObj*)b)->work)->field_8 = 0;
 }
 }  // namespace n001f7e78
 

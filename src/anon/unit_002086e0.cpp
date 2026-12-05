@@ -24,7 +24,7 @@ struct MbPart { u8 pad_0x0[0x40]; u16 alive; u8 pad_0x42[0xb0 - 0x42]; };
 typedef char check_MbPart_alive[(offsetof(MbPart, alive) == 0x40) ? 1 : -1];
 typedef char check_MbPart_size[(sizeof(MbPart) == 0xb0) ? 1 : -1];
 extern u32 ppp_stop asm("ppp_stop");
-extern PppMng8ac8* ppp_part_mng asm("ppp_part_mng");
+extern PppMng* ppp_part_mng asm("ppp_part_mng");
 void megabirth_model_calc(O208*, A208*, MbPart*, u32, u8*) asm("megabirth_model_calc");
 void megabirth_model_birth(O208*, A208*, u32, MbPart*, u8*, u8*) asm("megabirth_model_birth");
 /*TARGET 002086e0*/

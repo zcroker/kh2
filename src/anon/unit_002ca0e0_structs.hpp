@@ -3,24 +3,12 @@
 #include "../common/types.h"
 #include <stddef.h>
 #include "../harata/libdk/sprite_obj.h"
+#include "../tozawa/light_cur_obj.h"
+#include "../tozawa/layout_obj.h"
 
 #define U2CA0E0_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
-// Layout member at WM_GLANDING+0x1c (vtable 0x35eb98; Tz::Layout calls take its address).
-struct WMGlandingLayout {
-    void* vtbl;                 // 0x00
-    u8 pad_0x4[0xc - 0x4];
-    u8 field_c[0x18 - 0xc];     // 0x0c (built by func_0031a838)
-    u8 image_freeze[0x30 - 0x18];   // 0x18 YI::IMAGE_FREEZE
-    u8 yi_layout[0xa0 - 0x30];  // 0x30 YI::LAYOUT
-};
-
-// Tz::LightCur member at WM_GLANDING+0xc0 (vtable 0x347e60 while alive).
-struct WMGlandingLightCur {
-    void* vtbl;                 // 0x00
-    u8 pad_0x4[0x18 - 0x4];
-    u8 field_18[0x1bc - 0x18];  // 0x18 (destroyed by func_00239870)
-};
+// Layout member at WM_GLANDING+0x1c: TzLayout (vtable 0x35eb98; Tz::Layout calls take its address).
 
 // dk::WM_GLANDING, 0x28c bytes (allocated with size 652; global instance at D_00361e28).
 struct WMGlanding {
@@ -29,21 +17,15 @@ struct WMGlanding {
     u32 field_c;                // 0x00c
     u8 pad_0x10[0x18 - 0x10];
     u32 flags;                  // 0x018 bit 0 = jump flag (get_jump_flag)
-    WMGlandingLayout layout;    // 0x01c
+    TzLayout layout;            // 0x01c Tz::Layout
     u32 select;                 // 0x0bc Tz::Select* (Tz__Select__Alloc result)
-    WMGlandingLightCur light_cur;   // 0x0c0
+    TzLightCur light_cur;           // 0x0c0 Tz::LightCur (vtable 0x347e60 while alive)
     u32 field_27c;              // 0x27c (from func_001708f8, passed to func_00170950)
     s32 field_280;              // 0x280 (create arg; 1-based table index, jumpGumiMenu(v - 1))
     s32 field_284;              // 0x284 (0 or 1; 1 calls jumpGumiMenu on exit)
     s32 field_288;              // 0x288 (row of the D_00375818 table)
 };
 
-U2CA0E0_CHECK(WMGlandingLayout, field_c, 0xc);
-U2CA0E0_CHECK(WMGlandingLayout, image_freeze, 0x18);
-U2CA0E0_CHECK(WMGlandingLayout, yi_layout, 0x30);
-typedef char check_WMGlandingLayout_size[(sizeof(WMGlandingLayout) == 0xa0) ? 1 : -1];
-U2CA0E0_CHECK(WMGlandingLightCur, field_18, 0x18);
-typedef char check_WMGlandingLightCur_size[(sizeof(WMGlandingLightCur) == 0x1bc) ? 1 : -1];
 U2CA0E0_CHECK(WMGlanding, field_c, 0xc);
 U2CA0E0_CHECK(WMGlanding, flags, 0x18);
 U2CA0E0_CHECK(WMGlanding, layout, 0x1c);
