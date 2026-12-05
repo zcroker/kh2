@@ -1,4 +1,5 @@
 #include "magic.hpp"
+#include "obj_obj.h"
 
 // YS::MAGIC (0x1a5c08-0x1a6a10): the magic system. Six magic slots (scripts and PAX effects loaded
 // from the magic table), the list of magics being cast, MP-drive flags and costs.
@@ -342,7 +343,7 @@ W1626Task* YS__MAGIC__Cast(W1626VObj* obj, s32 id, u8 alt)
 }
 
 void YS__MAGIC__shot(MAGIC* p) {
-    if (*(u32*)((u8*)p->obj + 1416) & 4) func_00177998(p->obj);
+    if (((YsObj*)p->obj)->flags_588 & 4) func_00177998(p->obj);
     func_0016cbc8(p->vm, 21, 0, 0);
 }
 
@@ -442,13 +443,23 @@ void MAGIC::Delete(MAGIC* n) {
 
 extern "C" {
 
+// Script VM of a YS::MAGIC (MAGIC::vm) as IsFriendCasting reads it.
+struct MagicVm {
+    u8 pad_0x0[0x1c];
+    u32 flags;             // 0x1c bit 2 = skip
+    u8 pad_0x20[0x18];
+    u8* obj;               // 0x38 caster object
+};
+typedef char check_MagicVm_flags[(offsetof(MagicVm, flags) == 0x1c) ? 1 : -1];
+typedef char check_MagicVm_obj[(offsetof(MagicVm, obj) == 0x38) ? 1 : -1];
+
 u32 YS__MAGIC__IsFriendCasting(void) {
     for (MAGIC* n = s_list.head; n; n = n->next) {
         u8* o = (u8*)n->vm;
-        if (*(u32*)(o + 28) & 4) continue;
-        u8* a = *(u8**)(o + 56);
+        if (((MagicVm*)o)->flags & 4) continue;
+        u8* a = ((MagicVm*)o)->obj;
         if (!YS__OBJ__is_exist(a)) continue;
-        u32 fl = *(u32*)(a + 1416);
+        u32 fl = ((YsObj*)a)->flags_588;
         if (!(fl & 0x4000)) continue;
         if (!(fl & 0x400000)) return 1;
     }

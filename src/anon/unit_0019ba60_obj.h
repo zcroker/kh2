@@ -71,7 +71,10 @@ YS_OBJ_CHECK(YsLockon, field_2c, 0x2c);
 // What YsRcSearcher.owner points at: its first word is the PLAYER_COMMAND.
 struct YsRcOwner {
     YsObjCommand* command; // 0x00
+    u8 pad_0x4[0x22];
+    u16 field_26;          // 0x26 passed to YS::LIMIT_TABLE::GetAutoCommand
 };
+YS_OBJ_CHECK(YsRcOwner, field_26, 0x26);
 
 // YS::RC_SEARCHER (also written by the constructors at 0x19d9d8 / 0x19da20).
 struct YsRcSearcher {
@@ -119,5 +122,22 @@ YS_OBJ_CHECK(YsRecom, target, 0xc);
 YS_OBJ_CHECK(YsRecom, slot, 0x24);
 
 #define YS_RECOM(p) ((YsRecom*)(p))
+
+// Command record passed to YS::RC_SEARCHER::set (a1) and YS::COMMAND_SLOT::set.
+struct YsCommandRec {
+    u8 pad_0x0[0x28];
+    u16 field_28;          // 0x28 range: 0 = none, else max distance to the target
+};
+YS_OBJ_CHECK(YsCommandRec, field_28, 0x28);
+
+// Record returned by YS::PLAYER_COMMAND::get_override.
+struct YsCommandOverride {
+    u16 field_0;           // 0x00
+    u16 field_2;           // 0x02 command id
+    u8 pad_0x4[8];
+    u8 target[0x14];       // 0x0c YS::TARGET record
+};
+YS_OBJ_CHECK(YsCommandOverride, field_2, 0x2);
+YS_OBJ_CHECK(YsCommandOverride, target, 0xc);
 
 #endif

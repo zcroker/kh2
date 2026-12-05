@@ -686,14 +686,15 @@ void camera_task(void) asm("_ZN2dk11camera_taskEP4TASK");
 void dk__EventCamera__resetEventInterpolation(void) asm("dk__EventCamera__resetEventInterpolation");
 void kn__pushCameraNumber(u32) asm("kn__pushCameraNumber");
 void dk__ObjCamera__reset(void*) asm("dk__ObjCamera__reset");
-u8* func_00102c80(void) asm("func_00102c80");
+struct GameMode { u32 field_0; u32 field_4; };
+GameMode* func_00102c80(void) asm("func_00102c80");
 void func_00102788(u32, u32, u32, void*) asm("func_00102788");
 extern u8 dk_obj_camera_instance[] asm("dk_obj_camera_instance");
 void createTask(void) {
     dk__EventCamera__resetEventInterpolation();                       
     kn__pushCameraNumber(0);                     
     dk__ObjCamera__reset(dk_obj_camera_instance);
-    func_00102788(*(u32*)(func_00102c80() + 4), 1, 26000, (void*)camera_task);
+    func_00102788(func_00102c80()->field_4, 1, 26000, (void*)camera_task);
 }
 }  // namespace n00140ce8
 
@@ -737,11 +738,12 @@ s32 ObjCamera::getMode() { return (s32)dk_obj_camera_mode; }
 // ---- 00140dd0 from src/anon/auto200_999.cpp
 namespace dk {
 void ObjCamera::returnMode() {
-    if (*(u8 *)((u8 *)this + 59) != 0) {
-        *(u32 *)((u8 *)this + 64) = 2;
+    ObjCameraLayout* c = reinterpret_cast<ObjCameraLayout*>(this);
+    if (c->field_3b != 0) {
+        c->field_40 = 2;
         return;
     }
-    *(u32 *)((u8 *)this + 64) = 0;
+    c->field_40 = 0;
 }
 }  // namespace dk
 

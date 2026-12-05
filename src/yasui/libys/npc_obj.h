@@ -69,3 +69,25 @@ YSNPC_CHECK(YsNpc, option_flags, 0xb04);
 YSNPC_CHECK(YsNpc, field_b08, 0xb08);
 YSNPC_CHECK(YsNpc, field_b0c, 0xb0c);
 YSNPC_CHECK(YsNpc, time_param, 0xb10);
+
+// Data block at YsUnitGroup.data.
+struct YsUnitGroupData {
+    u8 pad_0x0[0xa];
+    u16 field_a;           // 0x0a passed to YS::NPC::RTN_ACTION::lot
+};
+YSNPC_CHECK(YsUnitGroupData, field_a, 0xa);
+
+// YS::UNIT_GROUP as YsObj.unit_group points at it.
+struct YsUnitGroup {
+    u32 field_0;           // 0x00
+    u32 flags;             // 0x04 bit 3 tested by func_0018ae30
+    YsUnitGroupData* data; // 0x08
+};
+YSNPC_CHECK(YsUnitGroup, flags, 0x4);
+YSNPC_CHECK(YsUnitGroup, data, 0x8);
+
+// Parameter record given to npc_start_friend_rtn_action (a1).
+struct YsNpcFriendRtnParam {
+    u8 field_0;            // 0x00
+    u8 type;               // 0x01 passed to YS::NPC::RTN_ACTION::param_type_to_motion_id
+};

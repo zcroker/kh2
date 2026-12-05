@@ -100,7 +100,7 @@ void func_001fcf48(u8* base, Arg1* a, Arg2* b) {
     prm.flags = 0; if (a->b8 & 2) { prm.flags = 4; u32 h1a = *h & 1; if (!h1a) prm.flags |= 8; } else { if ((u8)(a->b8 & 1)) prm.flags = 128; u32 h1 = *h & 1; if (!h1) prm.flags |= 8; }
     if (!(*h & 2)) prm.flags |= 0x10;
     Sys2* g = ppp_cur_pobj;
-    *(u16*)((u8*)&prm + 8) = ((u16*)h)[0x16 / 2];
+    *(u16*)&prm.h8 = ((u16*)h)[0x16 / 2];
     prm.b10 = 0;
     prm.w28 = 0;
     prm.w56 = g->w144;
@@ -156,7 +156,7 @@ void func_001fd0d8(u8* base, Arg1* a, Arg2* b) {
     prm.flags = 0; if (a->b10 & 2) { prm.flags = 4; u32 h1a = *h & 1; if (!h1a) prm.flags |= 8; } else { if ((u8)(a->b10 & 1)) prm.flags = 128; u32 h1 = *h & 1; if (!h1) prm.flags |= 8; }
     if (!(*h & 2)) prm.flags |= 0x10;
     Sys2* g = ppp_cur_pobj;
-    *(u16*)((u8*)&prm + 8) = a->h8;
+    *(u16*)&prm.h8 = a->h8;
     prm.b10 = 0;
     prm.w28 = 0;
     prm.w56 = g->w144;
@@ -193,18 +193,20 @@ void func_001fd260(u8* a0, u8* t) {
 namespace n001fd290 {
 struct V { f32 x, vx, ax, y, vy, ay; };
 struct In { s32 id; s32 pad; f32 x, vx, ax, y, vy, ay; };
+struct Obj { u8 pad_0x0[12]; s32 id; };
+struct PartMng { u8 pad_0x0[168]; u64 flags; };
 extern u32 ppp_stop asm("ppp_stop");
-extern u8* ppp_part_mng asm("ppp_part_mng");
+extern PartMng* ppp_part_mng asm("ppp_part_mng");
 void func_001fd290(u8* a0, In* in, u8* t) asm("func_001fd290");
 void func_001fd290(u8* a0, In* in, u8* t) {
     V* m = (V*)(a0 + (*(s32**)(t + 12))[2] + 160);
     if (ppp_stop) return;
-    if (*(u64*)(ppp_part_mng + 168) & 0xff0000ff00ULL) return;
+    if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
     m->vx += m->ax;
     m->x += m->vx;
     m->vy += m->ay;
     m->y += m->vy;
-    if (in->id != *(s32*)(a0 + 12)) return;
+    if (in->id != ((Obj*)a0)->id) return;
     m->x += in->x;
     m->vx += in->vx;
     m->ax += in->ax;

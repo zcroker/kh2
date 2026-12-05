@@ -15,6 +15,7 @@
 #include "../tozawa/help_gra.hpp"
 #include "../harata/libdk/obj2d.hpp"
 #include "treasure_info_obj.hpp"
+#include "unit_001391c8_structs.hpp"
 
 // ---- 001374c8 from src/anon/batch_w57.cpp
 namespace n001374c8 {
@@ -248,7 +249,9 @@ void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 void func_00139598(u8*) asm("func_00139598");
 void func_001395a8(u8*) asm("func_001395a8");
 void dk__Sprite__update(u8*) asm("dk__Sprite__update");
-u8* func_00167f18(s32) asm("func_00167f18");
+// Pad state returned by func_00167f18.
+struct PadState { u8 pad_0x0[8]; u64 trig; };
+PadState* func_00167f18(s32) asm("func_00167f18");
 void func_002ba2e8(s32, s32) asm("func_002ba2e8");
 void func_00138c10(u8*, u32) asm("func_00138c10");
 void dk__TREASURE_EVENT_INFO__update(u8* p) asm("dk__TREASURE_EVENT_INFO__update");
@@ -276,8 +279,8 @@ void dk__TREASURE_EVENT_INFO__update(u8* p) {
             if (0.0f < f) {
                 ((TreasureObj*)p)->timer = f - dk_vsync_frame_time;
             } else {
-                u8* v = func_00167f18(0);
-                if (((TreasureObj*)p)->sp.anim != 78 && (*(u64*)(v + 8) & 0x40c)) {
+                PadState* v = func_00167f18(0);
+                if (((TreasureObj*)p)->sp.anim != 78 && (v->trig & 0x40c)) {
                     func_002ba2e8(24, 0);
                     func_001395a8(p);
                     func_00138c10(p, 78);
@@ -569,9 +572,9 @@ void func_00192c90(u32, void*) asm("func_00192c90");
 void func_00192b30(u32) asm("func_00192b30");
 void dk__TREASURE_INFO__openPrizeInfo(u32 a) asm("dk__TREASURE_INFO__openPrizeInfo");
 void dk__TREASURE_INFO__openPrizeInfo(u32 a) {
-    u8* q = D_00347d64 + 10692;
+    u8* q = (u8*)&((TreasureInfoMgr*)D_00347d64)->prize_head;
     s32 h = *(s32*)q;
-    s32 d = h - *(s32*)(q + 4);
+    s32 d = h - ((s32*)q)[1];  // prize_tail, the word after prize_head
     s32 r = (d + 16) % 16;
     if (r < 15) {
         *(s32*)q = (h + 1) % 16;
@@ -625,7 +628,7 @@ void dk__TREASURE_INFO__createEventInfo(void)
     YS__ITEMPIC__ReadImage(cfg[2]);
     u8* a = Alloc1382n(448);
     *(u8**)a = dk_obj2d_vtable;
-    *(u32*)(a + 12) = 0;
+    ((Obj2DData*)a)->flags = 0;
     *(u8**)a = dk_sprite_image_vtable;
     func_002361a0(a + 32);
     D_00347d5c = a;
@@ -653,12 +656,12 @@ void dk__TREASURE_INFO__createEventInfo(void)
 
 // ---- 00138440 from src/harata/libdk/treasure_info.cpp
 namespace n00138440 {
-extern u8 D_00347d60 asm("D_00347d60");
+extern u32 D_00347d60 asm("D_00347d60");
 extern "C" u32 dk_treasure_info_open_event_info(u32) asm("_Z16u_call4_00139d78jjjj");
 }  // namespace n00138440
 namespace dk {
 u32 TREASURE_INFO::isEventInfoExist() { using namespace ::n00138440; using ::n00138440::D_00347d60; using ::n00138440::dk_treasure_info_open_event_info;
-    u32 r14 = *(u32*)((u32)&D_00347d60 + 0);
+    u32 r14 = D_00347d60;
     u32 r2 = 0u;
     if (r14 != 0u) {
         r2 = dk_treasure_info_open_event_info(r14);

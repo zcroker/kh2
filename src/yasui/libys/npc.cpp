@@ -188,7 +188,7 @@ void func_0018ae30(YsNpc* p) {
     u8* t = p->unit_arg_p;
     if (t && t[28] == 2) {
         YsFade* s = &p->fade;
-        if (!nz(s->field_4) && !YS__STATUS__IsDisableZone() && !(*(u32*)(p->unit_group + 4) & 8)) {
+        if (!nz(s->field_4) && !YS__STATUS__IsDisableZone() && !(((YsUnitGroup*)p->unit_group)->flags & 8)) {
             if (++p->field_b0c >= 5) {
                 if (!(p->flags_7f8 & 0x10)) {
                     f32 c = 10.0f;
@@ -555,7 +555,7 @@ void YS__NPC__check_in_zone(YsNpc* p) {
             if (id != 0) {
                 Q16* v = YS__OBJ__get_pos(p);                          
                 void* tt = p->unit_group;
-                u32 k = *(u16*)(*(u8**)((u8*)tt + 8) + 10);
+                u32 k = ((YsUnitGroup*)tt)->data->field_a;
                 YS__NPC__RTN_ACTION__lot(q, v, k, func_0019b308(tt), id, p->time_param[6], p->time_param[7]);
             }
         }
@@ -671,7 +671,7 @@ void npc_start_friend_rtn_action(u32 a0, u32 a1, u32 a2, u32 a3, float f12) {
     ((YsNpc*)s0)->rtn_action.field_c = (u8*)s2;
     ((YsNpc*)s0)->rtn_action.field_4 = 1;
     ((YsNpc*)s0)->rtn_action.field_24 = (u8)s1;
-    ((YsNpc*)s0)->rtn_action.field_8 = YS__NPC__RTN_ACTION__param_type_to_motion_id(*(u8*)(s3 + 1));
+    ((YsNpc*)s0)->rtn_action.field_8 = YS__NPC__RTN_ACTION__param_type_to_motion_id(((YsNpcFriendRtnParam*)s3)->type);
 }
 }  // namespace n0018bb70
 

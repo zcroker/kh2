@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_0011c128_structs.hpp"
 
 // Draw-state helpers (0x109c30-0x10a918), incl. the never-written getters 0x10a888 and 0x10a8c0. -g from the old _g copy of 0x109e30, -fno-strict-aliasing from 0x109d00.
 // Each function keeps the declarations of the source it was matched in (namespace nADDR); every symbol
@@ -190,8 +191,8 @@ void vu1draw_draw_model_list(N7* n) {
     if (n->w0 != 0) {
       if (!(n->w24 & 2)) { n->b32 = D_00340ed0[0]; n->b33 = D_00340ed0[1]; n->b34 = D_00340ed0[2]; }
       if ((s8)n->b31 < 0) {
-        s32 a = gs_alpha_for_blend_mode(D_00340ed4, *(u32*)(*(u32*)(*(u32*)((u8*)n->w0 + 20) + 4) + 4), n->b31);
-        s32 b = gs_test_for_blend_mode(D_00340ed4, *(u32*)(*(u32*)(*(u32*)((u8*)n->w0 + 20) + 4) + 4), n->b31);
+        s32 a = gs_alpha_for_blend_mode(D_00340ed4, ((KnModelHeader*)((KnModel*)((KnModelObj*)n->w0)->model)->header)->field_4, n->b31);
+        s32 b = gs_test_for_blend_mode(D_00340ed4, ((KnModelHeader*)((KnModel*)((KnModelObj*)n->w0)->model)->header)->field_4, n->b31);
         kn__VU1DrawContext__setPacket(D_00340ed8, 63, n->d40, n->d48 & ~(1ull << 32), b, a,
           ((u64)n->b32 << 0) | ((u64)n->b33 << 8) | ((u64)n->b34 << 16),
           ((u64)n->b28 << 0) | ((u64)n->b29 << 8) | ((u64)n->b30 << 16) | ((u64)n->b31 << 24) | ((u64)0x3f800000 << 32));
@@ -326,18 +327,21 @@ namespace n0010a580 {
 void kn__Vif1__addFlushTag() asm("kn__Vif1__addFlushTag");
 extern u8 D_0033cc84 asm("D_0033cc84");
 u32 fn(...) asm("fn");
+// Draw list node (same layout as N7 in vu1draw_draw_model_list).
+struct DrawNode { u8 pad_0x0[16]; u8* next; u8 pad_0x14[0x3c]; u32 cb80; u32 cb84; };
+typedef char check_DrawNode_cb80[((u32)&((DrawNode*)0)->cb80 == 80) ? 1 : -1];
 void vu1draw_run_list_callbacks(u32 a0) asm("vu1draw_run_list_callbacks");
 void vu1draw_run_list_callbacks(u32 a0) {
     u32 s1 = a0 & 0xff;
     u8* s0 = *(u8**)&D_0033cc84;
 
     while (s0 != 0) {
-        u32 fn = *(u32*)(s0 + 80);
+        u32 fn = ((DrawNode*)s0)->cb80;
         if (fn != 0) {
             ((void (*)(u8*, u32))fn)(s0, s1);
         }
 
-        fn = *(u32*)(s0 + 84);
+        fn = ((DrawNode*)s0)->cb84;
         if (fn != 0) {
             ((void (*)(u8*, u32))fn)(s0, s1);
         }

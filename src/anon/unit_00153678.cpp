@@ -17,6 +17,20 @@
 inline void* operator new(unsigned int, void* p) { return p; }
 inline void* operator new[](unsigned int, void* p) { return p; }
 
+// dk::Layout (164 bytes, built by dk__Layout__create).
+struct DkLayout {
+    void* vt;              // 0x00
+    u8 pad_0x4[8];
+    u32 field_c;           // 0x0c
+    u8 pad_0x10[8];
+    u8 image_freeze[0x18]; // 0x18 YI::IMAGE_FREEZE
+    u8 layout[0x70];       // 0x30 YI::LAYOUT
+    u32 field_a0;          // 0xa0 data handle passed to func_00153cc8, freed by func_00170950
+};
+typedef char check_DkLayout_field_c[((u32)&((DkLayout*)0)->field_c == 0xc) ? 1 : -1];
+typedef char check_DkLayout_field_a0[((u32)&((DkLayout*)0)->field_a0 == 0xa0) ? 1 : -1];
+typedef char check_DkLayout_size[(sizeof(DkLayout) == 164) ? 1 : -1];
+
 // 00153678 (was src/anon/batch_w1941_nsa.cpp)
 namespace n00153678 {
 struct Al1941;
@@ -268,10 +282,10 @@ void func_00153cc8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 s3 = a3;
     u32 s4 = a4;
 
-    *(u32*)(s0 + 160) = a1;
+    ((DkLayout*)s0)->field_a0 = a1;
 
     func_0023f800(ctx);
-    func_0023fa08(ctx, *(u32*)(s0 + 160));
+    func_0023fa08(ctx, ((DkLayout*)s0)->field_a0);
 
     u32 s1 = func_0023f948(ctx, 0);
     u32 v = func_0023f908(ctx, 0);
@@ -298,7 +312,7 @@ u8* dk__Layout__create(u32 a, u32 b) asm("dk__Layout__create");
 u8* dk__Layout__create(u32 a, u32 b)
 {
     u8* o = menu_alloc_caller(164);
-    *(u32*)(o + 12) = 0;
+    ((DkLayout*)o)->field_c = 0;
     *(void**)o = tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(o + 24);  // obj_ctor_36eac8
     YI__LAYOUT__LAYOUT(o + 48);  // obj_ctor_36eae8
@@ -329,7 +343,7 @@ void func_00170950(u32) asm("func_00170950");
 void dk__Layout__destroy(u8*) asm("dk__Layout__destroy");
 void func_00153e70(u8* p) asm("func_00153e70");
 void func_00153e70(u8* p) {
-    func_00170950(*(u32*)(p + 160));
+    func_00170950(((DkLayout*)p)->field_a0);
     dk__Layout__destroy(p);
 }
 }  // namespace

@@ -1583,7 +1583,7 @@ void kn__ModelObj__setTexanm(u32 a0, u32 a1) {
 
     while (s0 != 0) {
         u32 t7 = *(u32*)s0;
-        u32 v0 = ((Fn4)(*(u32*)(t7 + 0xc)))(s0, 1, 0xffff, s1);
+        u32 v0 = ((Fn4)(((u32*)t7)[3]))(s0, 1, 0xffff, s1);
         if (v0 != 0) {
             kn__TEXAnmWork__set(s0, s1);
         }
@@ -1607,7 +1607,7 @@ void kn__ModelObj__setDefaultTexanm(u32 a0, u32 a1) {
 
     while (s0 != 0) {
         u32 t7 = *(u32*)s0;
-        u32 v0 = ((Fn4)(*(u32*)(t7 + 0xc)))(s0, 1, 0xffff, s1);
+        u32 v0 = ((Fn4)(((u32*)t7)[3]))(s0, 1, 0xffff, s1);
         if (v0 != 0) {
             kn__TEXAnmWork__setDefaultSequence(s0, s1);
         }
@@ -1631,7 +1631,7 @@ void kn__ModelObj__resetDefaultTexanm(u32 a0, u32 a1) {
 
     while (s0 != 0) {
         u32 t7 = *(u32*)s0;
-        u32 v0 = ((Fn4)(*(u32*)(t7 + 0xc)))(s0, 1, 0xffff, s1);
+        u32 v0 = ((Fn4)(((u32*)t7)[3]))(s0, 1, 0xffff, s1);
         if (v0 != 0) {
             kn__TEXAnmWork__resetDefaultSequence(s0);
         }
@@ -1687,7 +1687,7 @@ void kn__ModelObj__setProperty(KnModelObj* a0, u32 a1, u32 a2, u32 a3) {
 
     u32 obj = (u32)s2->allocator;
     u32 t7 = *(u32*)obj;
-    u32 v0 = ((FnAlloc)(*(u32*)(t7 + 0x0)))(obj, s1 + 0x10, 0);
+    u32 v0 = ((FnAlloc)(((u32*)t7)[0]))(obj, s1 + 0x10, 0);
 
     ((KnDataNode*)v0)->key = s3;
     ((KnDataNode*)v0)->size = s1;

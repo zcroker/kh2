@@ -1550,13 +1550,13 @@ void YS__RC_SEARCHER__set(u8* a0, u8* a1, u8* a2, s32 a3, s32 a4) {
     if (a3 != 0xc9 && ((s32)YS_OBJ(o)->flags_588 & 0x80)) {
         YS_OBJ(o)->field_b48 = 0;
     }
-    if (*(u16*)(a1 + 0x28) != 0 && YS_RCS(a0)->field_24 <= 0x3fffffff) {
+    if (((YsCommandRec*)a1)->field_28 != 0 && YS_RCS(a0)->field_24 <= 0x3fffffff) {
         QV d = vsub_w1883(YS__TARGET__get_pos(a2), YS__OBJ__get_pos(o));
         f32 len;
         d.y = 0;
                                                                       
         asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tvsqrt Q, $vf1x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tmtc1 $8, %0" : "=f"(len) : "r"(&d) : "$8", "memory");
-        if ((f32)*(u16*)(a1 + 0x28) < len) {
+        if ((f32)((YsCommandRec*)a1)->field_28 < len) {
             YS_RCS(a0)->field_24 |= 0x40000000;
         }
     }
@@ -1661,7 +1661,7 @@ void YS__RC_SEARCHER__exec(u8* self)
     }
     {
         u8* v = dd_get_override(**(void***)self, 1);
-        if (v) YS__RC_SEARCHER__check_set(self, *(u16*)(v + 2), v + 12, 203, 0);
+        if (v) YS__RC_SEARCHER__check_set(self, ((YsCommandOverride*)v)->field_2, ((YsCommandOverride*)v)->target, 203, 0);
     }
     Sub140* sub = (Sub140*)(ob + 0x140);
     if (YS_OBJ(ob)->flags_160 & 0x100000) {
@@ -2031,7 +2031,7 @@ struct V2e2350 {
                                         
     V2e2350& operator=(const V2e2350& s) { if (this != &s) QCOPY(this, &s); return *this; }
 } __attribute__((aligned(16)));
-u8* func_00177860_19e758(u8*) asm("func_00177860");
+u32* func_00177860_19e758(u8*) asm("func_00177860");
 u8* func_0017df58_19e758(s32) asm("func_0017df58");
 s32 func_0019ba60_19e758(u8*) asm("YS__OBJ__is_exist");
 u8 func_0019e848_19e758(u8*, u8*, u8*, s32) asm("YS__RC_SEARCHER__check_auto");
@@ -2039,7 +2039,7 @@ extern u8 D_0036d400[] asm("D_0036d400");
 s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t) asm("YS__RC_SEARCHER__check_auto_summon");
 s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t)
 {
-    if ((u32)YS_OBJ(t)->sheet_p != 0 && (*(u32*)(func_00177860_19e758(t) + 4) & 0x1000000)) {
+    if ((u32)YS_OBJ(t)->sheet_p != 0 && (func_00177860_19e758(t)[1] & 0x1000000)) {
         s32* p = (s32*)YS_OBJ(t)->command->field_9e8;
         if (p == 0 || *p != 6) return 0;
         s32 found = 0;

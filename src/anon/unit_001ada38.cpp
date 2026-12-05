@@ -113,6 +113,8 @@ void sheet_apply_max_drive(void) {
 
 // ---- 001adc08 from src/anon/tiny_auto80_queue.cpp
 namespace n001adc08 {
+// 16-byte table entry; the table's first word is the entry count.
+struct Ent { u32 field_0; u32 field_4; u32 field_8; u32 off; };
 void add_offset_to_entries(u32* a0, u32* a1, u32* a2) asm("_Z21add_offset_to_entriesPjS_S_");
 void add_offset_to_entries(u32* a0, u32* a1, u32* a2) {
     (void)a1;
@@ -120,11 +122,11 @@ void add_offset_to_entries(u32* a0, u32* a1, u32* a2) {
     if ((s32)a0[0] <= 0) {
         return;
     }
-    u8* p = (u8*)a0;
+    Ent* p = (Ent*)a0;
     do {
-        *(u32*)(p + 12) = *(u32*)(p + 12) + a2[0];
+        p->off = p->off + a2[0];
         i += 1;
-        p += 16;
+        p++;
     } while (i < (s32)a0[0]);
 }
 }  // namespace n001adc08
@@ -724,6 +726,7 @@ namespace n001aea60 {
 extern u32 D_00350cc8 asm("D_00350cc8");
 extern u32 D_00350ccc asm("D_00350ccc");
 extern u32 D_00350cd0 asm("D_00350cd0");
+struct Pax { u32 field_0; u32 field_4; };
 u32 func_001aea60(u32 a0) asm("_Z13func_001aea60j");
 u32 func_001aea60(u32 a0) {
     u32 s0 = a0;
@@ -737,7 +740,7 @@ u32 func_001aea60(u32 a0) {
     v0 = YS__OBJ__start_pax(s0, 0, 1, 0, 0);
     D_00350ccc = v0;
     if (v0 != 0) {
-        *(u32*)(v0 + 4) = 3;
+        ((Pax*)v0)->field_4 = 3;
     }
 
     v0 = func_0016a020(s0);
@@ -797,14 +800,16 @@ u32 func_001aeb40(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001aeb80 from src/anon/batch_w45.cpp
 namespace n001aeb80 {
 u32 YS__DATABUFF__ReadBar(u32) asm("YS__DATABUFF__ReadBar");
-u8* bar_find_nth(u32, u32, s32) asm("bar_find_nth");
+// BAR archive entry as bar_find_nth returns it.
+struct BarEntryView { u32 field_0; u32 field_4; u32 field_8; };
+BarEntryView* bar_find_nth(u32, u32, s32) asm("bar_find_nth");
 extern u32 D_00350de8 asm("D_00350de8");
 extern u32 D_01c94040[] asm("D_01c94040");
 void YS__LOCALSET__SysInit(void) asm("YS__LOCALSET__SysInit");
 void YS__LOCALSET__SysInit(void) {
     u32 v = YS__DATABUFF__ReadBar(D_00350de8);
     for (s32 i = 0; i < 19; i++) {
-        D_01c94040[i] = *(u32*)(bar_find_nth(v, 2, i) + 8);
+        D_01c94040[i] = bar_find_nth(v, 2, i)->field_8;
     }
 }
 }  // namespace n001aeb80

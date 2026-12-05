@@ -65,12 +65,13 @@ s32 YS__JIGSAW__is_get(BitKey* k) {
 // 001d9d88 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001d9d88 {
 u32 func_00181500(...) asm("func_00181500");
+struct Arg { u8 pad_0x0[8]; u16 field_8; };
 /*TARGET 001d9d88*/
 u32 func_001d9d88(u8* a0) asm("_Z13func_001d9d88Ph");
 u32 func_001d9d88(u8* a0) {
     u32 s0 = 0;
     u32 v0;
-    u32 t15 = *(u16*)(a0 + 8);
+    u32 t15 = ((Arg*)a0)->field_8;
     if (t15 == 0) {
         goto set1;
     }
@@ -1094,6 +1095,8 @@ void YS__ENEMYPARAM__Get(int id) {
 
 // 001db610 (was src/anon/auto80_199_queue.cpp)
 namespace n001db610 {
+// Code list entry: a u16 code (0 ends the list) and the entry's size in words.
+struct CodeEnt { u16 code; u16 nwords; };
 /*TARGET 001db610*/
 u32 ys_code_list_each(u32 a0, Func_001db610_cb a1, u32 a2) asm("_Z17ys_code_list_eachjPFjjjEj");
 u32 ys_code_list_each(u32 a0, Func_001db610_cb a1, u32 a2) {
@@ -1102,13 +1105,13 @@ u32 ys_code_list_each(u32 a0, Func_001db610_cb a1, u32 a2) {
     Func_001db610_cb s2 = a1;
     u32 ret;
 
-    if (*(u16*)(s0 + 0) == 0) {
+    if (((CodeEnt*)s0)->code == 0) {
         goto L_zero;
     }
 
     while (1) {
         u32 v0 = s2(s0, s1);
-        u32 t7 = *(u16*)(s0 + 2);
+        u32 t7 = ((CodeEnt*)s0)->nwords;
         t7 = t7 << 2;
         t7 = func_001db610_add(s0, t7);
         s0 = t7 + 4;
@@ -1116,7 +1119,7 @@ u32 ys_code_list_each(u32 a0, Func_001db610_cb a1, u32 a2) {
             ret = s0;
             goto L_ret;
         }
-        t7 = *(u16*)(t7 + 4);
+        t7 = ((CodeEnt*)(t7 + 4))->code;
         if (t7 == 0) {
             goto L_zero;
         }

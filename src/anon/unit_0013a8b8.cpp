@@ -628,7 +628,7 @@ void func_0013b458(void) {
 
     u32 p = dk_command_draw_instance;
     if (p != 0) {
-        ((void (*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
+        ((void (*)(u32))(((u32*)*(u32*)p)[4]))(p);
         dk_command_draw_instance = 0;
     }
 
@@ -797,7 +797,7 @@ L0013b884:
             {
                 u32 p = (u32)s0->field_18[0][0];
                 if (p != 0) {
-                    ((void (*)(u32))(*(u32*)(*(u32*)p + 20)))(p);
+                    ((void (*)(u32))(((u32*)*(u32*)p)[5]))(p);
                     s0->field_18[0][0] = 0;
                 }
                 s1 = s1 + 1;
@@ -841,7 +841,7 @@ L0013b92c:
         {
             u32 p = (u32)s0->field_18[0][0];
             if (p != 0) {
-                ((void (*)(u32))(*(u32*)(*(u32*)p + 20)))(p);
+                ((void (*)(u32))(((u32*)*(u32*)p)[5]))(p);
                 s0->field_18[0][0] = 0;
             }
             s1 = s1 - 1;
@@ -1249,7 +1249,9 @@ void command_draw_global_set_fe(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a
 namespace n0013c738 {
 struct VObj { void** vt; };
 VObj* func_0016b0d0(void) asm("func_0016b0d0");
-u8* func_00167f18(s32) asm("func_00167f18");
+// Pad state returned by func_00167f18.
+struct PadState { u8 pad_0x0[8]; u64 trig; };
+PadState* func_00167f18(s32) asm("func_00167f18");
 s32 obj_has_sub(u8*) asm("obj_has_sub");
 s32 func_0013c8b0(u8*) asm("func_0013c8b0");
 s32 dk__COMMAND_DRAW__is_Command_Skip(u8* p) asm("dk__COMMAND_DRAW__is_Command_Skip");
@@ -1260,7 +1262,7 @@ s32 dk__COMMAND_DRAW__is_Command_Skip(u8* p) {
     }
     VObj* o = func_0016b0d0();
     if (o && ((s32 (*)(void*))o->vt[16])(o)) {
-        if (*(u64*)(func_00167f18(0) + 8)) return 1;
+        if (func_00167f18(0)->trig) return 1;
     }
     if (obj_has_sub(p)) return 1;
     return func_0013c8b0(p) != 0;

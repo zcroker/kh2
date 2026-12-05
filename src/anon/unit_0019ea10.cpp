@@ -15,6 +15,7 @@
 #include "../tozawa/menu_sound.hpp"
 #include "../yasui/libys/lockon.hpp"
 #include "tiny_auto80_solver_structs.hpp"
+#include "unit_0019ba60_obj.h"
 
 // ---- 0019ea10 from src/anon/batch_w83.cpp
 namespace n0019ea10 {
@@ -22,12 +23,14 @@ s32 func_001a3570(s32) asm("func_001a3570");
 u32* func_00177860(void) asm("func_00177860");
 s32 YS__COMMAND_SLOT__GetStatus(void*, void*, s32) asm("YS__COMMAND_SLOT__GetStatus");
 static inline bool lt4(void* c, void* a) { return YS__COMMAND_SLOT__GetStatus(c, a, 0) < 4; }
+// Auto command record: field_2 selects how field_0 / field_4 are checked.
+struct AutoCmd { u16 field_0; u8 field_2; u8 field_3; u16 field_4; };
 bool YS__RC_SEARCHER__CheckAutoCommand(void* a, u8* b, void* c) asm("YS__RC_SEARCHER__CheckAutoCommand");
 bool YS__RC_SEARCHER__CheckAutoCommand(void* a, u8* b, void* c) {
     u32* bits = func_00177860();
     switch (b[2]) {
     case 19: {
-        u32 id = *(u16*)(b + 4);
+        u32 id = ((AutoCmd*)b)->field_4;
         if (!(bits[id >> 5] & (1 << (id & 31)))) return 0;
         break;
     }
@@ -48,7 +51,7 @@ void YS__RC_SEARCHER__set(u8*, void*, void*, u32, u32) asm("YS__RC_SEARCHER__set
 u32 YS__RC_SEARCHER__set_limit_auto_command(u8* p, u32 b) asm("YS__RC_SEARCHER__set_limit_auto_command");
 u32 YS__RC_SEARCHER__set_limit_auto_command(u8* p, u32 b) {
     u8 buf[32];
-    void* o = YS__LIMIT_TABLE__GetAutoCommand(b, *(u16*)(*(u8**)p + 38));
+    void* o = YS__LIMIT_TABLE__GetAutoCommand(b, YS_RCS(p)->owner->field_26);
     if (o) {
         func_00190128(buf);
         func_00190878(buf, b, 0);
@@ -172,6 +175,15 @@ void func_0019ed78(u32 a0, f32 a1) {
 
 // ---- 0019eda0 from src/anon/auto80_199_queue.cpp
 namespace n0019eda0 {
+// YS::BLUR as YS__BLUR__exec reads it.
+struct Blur {
+    u32 flags;             // 0x00 bit 0 = started
+    u32 field_4;           // 0x04
+    s32 field_8;           // 0x08 scaled by the fade value, low byte goes to func_0014a768
+    u8 pad_0xc[0x10];
+    f32 fade;              // 0x1c YS::FADE, its first word is the current value
+};
+typedef char check_Blur_fade[((u32)&((Blur*)0)->fade == 0x1c) ? 1 : -1];
 void YS__BLUR__exec(u32 a0) asm("_Z14YS__BLUR__execj");
 void YS__BLUR__exec(u32 a0) {
     u32 *s0 = (u32 *)a0;
@@ -186,12 +198,12 @@ void YS__BLUR__exec(u32 a0) {
         return;
     }
     YS__FADE__exec((void *)((u8 *)s0 + 28));                             
-    f1 = *(f32 *)((u8 *)s0 + 28);
+    f1 = ((Blur *)s0)->fade;
     if (f1 == 0.0f) {
         YS__BLUR__stop((u32)s0);
         return;
     }
-    i0 = *(s32 *)((u8 *)s0 + 8);
+    i0 = ((Blur *)s0)->field_8;
     f0 = (f32)i0;
     f0 = f0 * f1;
     i0 = (s32)f0;

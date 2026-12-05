@@ -135,14 +135,14 @@ void dk__BgObj__init(s32 a0, s32 a1) {
     GAME_MODE__getExecMode(&cur);
     W1578Mode* c = cur;
     if (c == f) {
-        *(s32*)((u8*)W1578_FIELD_CreateTask(1, 28000, func_00160b88) + 0x30) = (s32)func_00160bb8;
-        *(s32*)((u8*)W1578_FIELD_CreateTask(1, 0x16378, dk__BgObj__reapStopped) + 0x30) = (s32)func_00160cf0;
+        *(s32*)&W1578_FIELD_CreateTask(1, 28000, func_00160b88)->fn = (s32)func_00160bb8;
+        *(s32*)&W1578_FIELD_CreateTask(1, 0x16378, dk__BgObj__reapStopped)->fn = (s32)func_00160cf0;
         s32 t = TASK_MANAGER__allocTask(D_0034c738);
         D_004f3b30 = t;
         W1578_TM_create_task(t, 0, 28000, dk__BgObj__drawList);
     } else if (c == g) {
-        *(s32*)((u8*)W1578_TM_create_task(g->id, 0, 0xabe0, func_00160b88) + 0x30) = (s32)func_00160bb8;
-        *(s32*)((u8*)W1578_TM_create_task(g->id, 0, 0x11558, dk__BgObj__reapStopped) + 0x30) = (s32)func_00160cf0;
+        *(s32*)&W1578_TM_create_task(g->id, 0, 0xabe0, func_00160b88)->fn = (s32)func_00160bb8;
+        *(s32*)&W1578_TM_create_task(g->id, 0, 0x11558, dk__BgObj__reapStopped)->fn = (s32)func_00160cf0;
         s32 t = TASK_MANAGER__allocTask(D_0034c738);
         D_004f3b30 = t;
         W1578_TM_create_task(t, 0, 0xabe0, dk__BgObj__drawList);
