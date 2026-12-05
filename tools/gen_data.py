@@ -16,7 +16,7 @@ What goes into a file (bytes from SLPM_666.75):
   Names: the names in out/generated/symbols.ld at that address, else D_<addr>. Labels are global.
 - `.word <symbol>` (a relocation) for an aligned word whose value is a function start, a place inside
   a function (`func+0x10`, jump tables), a label, or a 4-aligned place inside a linked unit's .rodata
-  or the .ctors/.dtors tables (`D_003719e8+0x48`, `__DTOR_LIST__+0x4`); `.word 0x...` for other words;
+  or the .ctors/.dtors tables (`D_003719e8+0x48`, `__DTOR_LIST__+0x4`), except inside VU microcode; `.word 0x...` for other words;
 - `.asciz`/`.ascii` for clear ASCII / Shift-JIS strings (non-ASCII bytes as octal escapes);
 - `.space N` for zero runs, `.byte` for the rest.
 
@@ -99,6 +99,19 @@ def elf_sections(path: Path):
         if sh[2] & 2:  # SHF_ALLOC
             out.append((d[shstr + sh[0]:d.index(b"\0", shstr + sh[0])].decode("latin-1"), sh[3], sh[5]))
     return out
+
+
+def vu_microcode_ranges() -> list[tuple[int, int]]:
+    """[(start, end)] of the VU microcode in main: per DVP overlay its LMA (from .DVP.ovlytab in
+    src/elf/elf_sections.s), minus the 8-byte VIF header, plus the overlay size."""
+    src = (ROOT / "src" / "elf" / "elf_sections.s").read_text()
+    lmas = [int(m.group(1), 16) + int(m.group(2), 16) for m in
+            re.finditer(r"\.word\s+ovly_name_\w+ - ovlystrtab,\s*D_([0-9a-fA-F]{8})\s*\+\s*0x([0-9a-fA-F]+)", src)]
+    sizes = [int(m.group(1), 16) for m in
+             re.finditer(r'\.section\s+"\.DVP\.overlay\.\.[^"]+"[^\n]*\n\s*\.space\s+0x([0-9a-fA-F]+)', src)]
+    if len(lmas) != len(sizes):
+        sys.exit(f"gen_data: {len(lmas)} ovlytab entries but {len(sizes)} overlay sections")
+    return [(a - 8, a + n) for a, n in zip(lmas, sizes)]
 
 
 def owned_ranges() -> list[tuple[int, int, str]]:
@@ -321,6 +334,14 @@ def main() -> int:
         i = bisect.bisect_right(starts, v) - 1
         return i >= 0 and pieces[i][0] <= v < pieces[i][1]
 
+    # VU microcode (the DVP overlays listed in src/elf/elf_sections.s): its words are VU instructions,
+    # never addresses, even when one happens to equal a function address (a relocation there changes
+    # the microcode in a grown build: 2026-12-05 emulator test, "Unknown Micro VU opcode").
+    vu_ranges = vu_microcode_ranges()
+
+    def in_vu(a: int) -> bool:
+        return any(x <= a < y for x, y in vu_ranges)
+
     # Labels: code references and pointers in the data of the whole data area.
     labels: set[int] = {p[0] for p in pieces}
     for v in code_refs(img):
@@ -331,7 +352,8 @@ def main() -> int:
         for a in range((x + 3) & ~3, y - 3, 4):
             v = img.word(a)
             if DATA_LO <= v < BSS_HI:
-                data_ptr_words[a] = v
+                if not in_vu(a):
+                    data_ptr_words[a] = v
     # Pointers anywhere in the data (also in other data files and unit data) need a label here.
     funcs = names.funcs
     prev_end = DATA_LO

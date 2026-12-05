@@ -600,5 +600,17 @@ inside a linked unit's .rodata or inside .ctors/.dtors becomes `symbol+offset`).
 `D_0035ed18` and `D_0035ed1c` are `D_003719e8+0x48` and `+0x58`. `D_0036e640` (0x32faf4, inside
 `save_data`) stays a number: it is not clear that it is an address.
 
+**Emulator test, 2026-12-05, third run (scripted key presses, new game):** the grown ELF starts a new
+game, plays the opening movie (ovl_movie) and goes on to the in-engine intro. Found and fixed: the
+VU microcode in main (the 7 DVP programs, 14 overlays listed in src/elf/elf_sections.s) had words
+that happen to equal function or label addresses, and gen_data.py wrote them as relocations, so a
+grown build changed the microcode ("microVU1: Unknown Micro VU opcode called" at the intro, then
+garbage). gen_data.py now never relocates inside those ranges (`vu_microcode_ranges()`).
+Still open: pressing Start during the first event calls Tz__CampMenu__Start with an id that
+campmenu_find_entry does not know (TLB miss at Tz__CampMenu__Start+0x68, null entry); the normal
+ELF shows the event pause menu there. Cause not found yet. Also a real pointer left as a number:
+`D_0036e640` (0x32faf4 = save_data+0x3fc4, the battle report counters, read by
+battle_report_counter_get; counter_inc reads the same word as `D_00370000 - 6592`).
+
 At the end run `make local-data-clean` (the local data files must never be committed).
 
