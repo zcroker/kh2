@@ -417,7 +417,7 @@ Rule for every step: `make` still prints `MATCHED!` and `cmp kh2.elf SLPM_666.75
 | 8 | **Done 2026-12-04** (see "Step 8"). Alignment: record the real alignment of every section. VU/DMA data and `lq` targets need 16. Make the ordered script honour it. Test shifts of 4, 8, 16 and 64 bytes at several places. Also fix the 70 data words that point to data. | 1-2 days | partly (checking ranges) |
 | 9 | **Done 2026-12-04** except one function (see "Step 9" below). ELF packer: write `kh2.elf` from the link output alone (headers, `main`, `.reginfo`, overlay section, DVP sections with a rebuilt ovlytab). No SLPM bytes. Compare with `cmp`. | 1-2 days | no |
 | 10 | **Done 2026-12-05** (see "Steps 10 and 11"). Switch tools to names: `normalize` becomes "pack the link output", `fast-link` and objdiff use symbols from the link, `layout.tsv` becomes a report. Keep a "compare with retail" check that only reads SLPM. | 1-2 days | partly |
-| 11 | **Automated half done 2026-12-05** (`make shift-proof`, see "Steps 10 and 11"). Proof: grow a function in a real C file, rebuild, `refcheck` shows 0 broken references, and the game boots in an emulator (**a person must still check this**). | 0.5 day + human test | no |
+| 11 | **Automated half done 2026-12-05** (`make shift-proof`, see "Steps 10 and 11"). Proof: grow a function in a real C file, rebuild, `refcheck` shows 0 broken references, and the game boots in an emulator. **Emulator test 2026-12-05: boots further after the kernel-patch fix, then the disc overlays (absolute calls into the main ELF) crash; see "Emulator test" below.** | 0.5 day + human test | no |
 
 Rough total: about 2 weeks of single-agent work plus 3-5 helper-days of parallel work
 (steps 3-split, 5 and 6). Steps 1-2 are cheap and already proven by the experiment, so do them first.
@@ -545,6 +545,39 @@ all known:
    confirms the row is real; fixing it is step 5 work).
 4. For comparison boot `kh2.elf` (the normal build) the same way.
 5. Write the result here (date, what worked, what broke).
+
+**Emulator test, 2026-12-05 (PCSX2, Japan ISO, `-elf`): the grown ELF does not reach the title screen.**
+Two causes, found in this order:
+1. *Fixed.* The crash about 0.25 s after start (`Unknown R5900 SPECIAL: 01000001`, then a kernel TLB
+   miss at 0x80081000) came from the libkernl kernel-patch tables. They are `(syscall, handler)` word
+   pairs inside the hand-written `.s` blobs, in an `"ax"` (code) section, and their handler addresses
+   were numbers: `src/sdk/libkernl_00366824.s` 0x366954 `0x0030f0e0` and 0x36696c `0x0030f250`,
+   `src/sdk/libkernl_00366fd8.s` 0x3670dc `0x0030f500`. `_InitSys`/`InitOsd` hand them to the
+   kernel (syscall 0x5a = kCopy), so after the shift the kernel copied 8 bytes into the wrong function
+   and ran data. They are now `.word func_0030f0e0` / `func_0030f250` / `func_0030f500` (relocations;
+   the normal build is unchanged). refcheck never saw them: it scans words only in non-`.text`
+   sections. New refcheck kind `text->code`: a word in a `.text` section that is the start of a
+   function (SPECIAL opcode range, not a sll/srl/sra with rs = 0, which are real code). Before the fix it
+   lists exactly these 3 rows; after it, 0.
+2. *Not fixed: a design limit, not a bug in the build.* With fix 1 the grown ELF runs about 3.4 s and
+   then jumps to 0x2610f484 (`Jump to unmapped recLUT page`). The overlays are the cause. The game loads
+   code files from the disc (`OVL.IDX`/`OVL.IMG`: `ovl_movie.x`, `ovl_title.x`, `ovl_gumibattle.x`,
+   `ovl_gumimenu.x`, `ovl_shop.x`) to 0x1f18000 (`YS__FILE__ReadBackReserved`, mode 2, then
+   `func_01f1801c`). They are already linked: plain code with absolute `jal`s and `lui` pairs into
+   the main ELF, with no relocations. Calls into code after 0x10fb08: `ovl_movie.x` 152 (the opening
+   movie, loaded at boot), `ovl_title.x` 654 (+55 lui pairs), `ovl_gumibattle.x` 1,425,
+   `ovl_gumimenu.x` 915, `ovl_shop.x` 1,806. A check that grows the last function of
+   `unit_002eaf38.cpp` (0x2eb7xx, so only the end of the code and the data move) crashes later, at
+   pc=0x1f1a440, which is inside the overlay. So **any** shift of the main ELF breaks the overlays, and
+   no grow point reaches the title screen. Ways forward (a decision for the owner): (a) relocate the
+   overlays when they load (a table of old to new addresses made by the build, used by the loader only
+   in shifted builds); (b) decompile/rebuild the overlays and link them against the new ELF (a local
+   patched disc image is then needed); (c) keep every function and variable the overlays use at its
+   retail address (pinned sections; the grow must then fit in slack).
+Other numbers found while checking (not boot problems, still wrong after a shift; the generated data files
+write them as numbers because they point into the middle of an object): `D_0032b914` = 0x37a6ec
+(`.dtors` + 4, the crtstuff dtor cursor, used at exit), `D_0035ed18`/`D_0035ed1c` = 0x371a30/0x371a40
+(the strings "he_co.2ld"/"he_co2.2ld" in `unit_00242478` .rodata). Unclear: `D_0036e640` = 0x32faf4.
 
 At the end run `make local-data-clean` (the local data files must never be committed).
 

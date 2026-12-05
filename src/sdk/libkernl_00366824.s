@@ -92,13 +92,13 @@ D_00366824:
 	.word	0xffffc402	# 366948
 	.word	0x80074498	# 36694c
 	.word	0x0000005a	# 366950
-	.word	0x0030f0e0	# 366954
+	.word	func_0030f0e0	# 366954 (handler address, relocated)
 	.word	0x0000005b	# 366958
 	.word	0x80074000	# 36695c
 	.word	0xffffc402	# 366960
 	.word	0x00000000	# 366964
 	.word	0x0000005a	# 366968
-	.word	0x0030f250	# 36696c
+	.word	func_0030f250	# 36696c (handler address, relocated)
 	.globl D_00366970
 D_00366970:
 	.globl func_00366970

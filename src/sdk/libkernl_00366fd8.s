@@ -95,7 +95,7 @@ D_003670c8:
 	.word	0x00000000	# 3670d0
 	.word	0x00000000	# 3670d4
 	.word	0x0000005a	# 3670d8
-	.word	0x0030f500	# 3670dc
+	.word	func_0030f500	# 3670dc (handler address, relocated)
 	.word	0x0000005b	# 3670e0
 	.word	0x80076000	# 3670e4
 	.word	0x000000fc	# 3670e8

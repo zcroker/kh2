@@ -14,6 +14,8 @@ objects' relocations (the grown link's -Map file says where each input section w
                 lui-pair   lui + the next addiu or load/store on the same register (up to 9 words);
                            lui + ori is a number (gcc never builds an address with ori), e.g. the
                            VU clip mask 0x0028514a
+                text->code a word in a .text input section that is the start of a function of BASE
+                           (SPECIAL opcode range, so a data word: the hand-written libkernl patch tables)
                 data       a word in a non-.text input section that equals a symbol address of BASE
                            (4-aligned if it points into code)
   Targets in .kh2bss (the game's .bss, one moving block) count as lui->bss / data->bss; .ctors/.dtors
@@ -45,7 +47,7 @@ CODE_RE = re.compile(r"\.kh2(unit|cxx)_[0-9a-f]{8}")
 PAIR_OPS = {0x09, 0x0D, 0x20, 0x21, 0x23, 0x24, 0x25, 0x27, 0x28, 0x29, 0x2B, 0x31, 0x39, 0x37, 0x3F, 0x1E, 0x1F}
 LO_ADDR, HI_ADDR = 0x100000, 0x1F20000
 R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16 = 2, 4, 5, 6
-KINDS = ("jal", "j", "lui-pair", "lui->bss", "data->code", "data->data", "data->bss")
+KINDS = ("jal", "j", "lui-pair", "lui->bss", "text->code", "data->code", "data->data", "data->bss")
 # .kh2bss: the game's .bss as one NOLOAD block (link-sections); .ctors/.dtors: the constructor tables.
 BSS_SEC, TABLE_SECS = ".kh2bss", (".ctors", ".dtors")
 
@@ -257,6 +259,17 @@ def run_relocs(args, bd, bsecs, wb, bfuncs, bsyms, gd, gsecs, wg):
                 continue
             if is_text:
                 op = w >> 26
+                if (op == 0 and LO_ADDR <= w < HI_ADDR and w % 4 == 0 and w in bfuncs
+                        and not ((w & 0x3F) in (0, 2, 3) and (w >> 21) & 31 == 0)):
+                    # a data word inside a code section (hand-written .s blobs, e.g. the libkernl
+                    # kernel-patch (syscall, handler) tables): the start of a function and not a
+                    # shift instruction (sll/srl/sra with rs = 0 are real code), so an address
+                    ag = gw(o)
+                    if wb(w) != wg(ag):
+                        note("text->code", "hardcoded", o, w, ag)
+                    else:
+                        numbers["text->code"] += 1
+                    continue
                 if op in (2, 3):
                     ab = ((b0 + o0 + o) & 0xF0000000) | (w & 0x3FFFFFF) << 2
                     if LO_ADDR <= ab < HI_ADDR:
