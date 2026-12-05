@@ -1,5 +1,6 @@
 // Linked unit 0x00231500-0x00232f08 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "unit_00231500_structs.hpp"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
@@ -144,11 +145,11 @@ void func_00231928(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00231928jjjj");
 extern u32 D_0035dce0 asm("D_0035dce0");
 void func_00231928(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13 = 0u, r14 = 0u, r15 = 0u;
-    r15 = (u32)(s32)(*(s16*)((u32)r4 + (s32)(4)));
+    r15 = (u32)(s32)(((EvCmd*)r4)->start_id);
     r13 = D_0035dce0;
     r15 = (u32)(r15 << 2);
     r15 = (u32)(r15 + r13);
-    *(u32*)((u32)r15 + (s32)(0)) = r4;
+    *(u32*)r15 = r4;
 }
 }  // namespace n00231928
 
@@ -162,15 +163,15 @@ void sa__EVENT__set_bin_seq_crossfade(u32 a0) {
     s32 a4;
     f32 f12;
 
-    if (sa__EVENT__checkStart(*(s16*)(a0 + 4)) != 0) {
+    if (sa__EVENT__checkStart(((EvCmd*)a0)->start_id) != 0) {
         return;
     }
-    if (sa__EVENT__isJumpMode(*(s16*)(s16v + 4)) != 0) {  // flag_query_by_index
+    if (sa__EVENT__isJumpMode(((EvCmd*)s16v)->start_id) != 0) {  // flag_query_by_index
         return;
     }
 
     t14 = 0;
-    a4 = *(s16*)(s16v + 6);
+    a4 = ((EvCmd*)s16v)->arg_6;
     if ((a4 & 0x8000) != 0) {
         a4 = a4 & 0x7fff;
         t14 = 1;
@@ -441,8 +442,8 @@ s32 func_002282f0u(u16) asm("sa__EVENT__checkStart");
 /*TARGET 002322b8*/
 void sa__EVENT__set_player_offset_camera(u8* p) asm("sa__EVENT__set_player_offset_camera");
 void sa__EVENT__set_player_offset_camera(u8* p) {
-    if (func_002282f0u(*(u16*)(p + 4))) return;
-    if (!*(u16*)(p + 6)) {
+    if (func_002282f0u(((EvCmdU*)p)->start_id)) return;
+    if (!((EvCmdU*)p)->arg_6) {
         if (D_0035de26) return;
         func_00102c18(1, 29990, D_00232150);
         D_0035de26 = 1;
@@ -607,14 +608,14 @@ s32 sa__EVENT__isTTPacheVoicePlay(u8* o) {
     s32 r = 0;
     if (D_0035e359 == 1) {
     sprintf(buf, D_00371300, sa__EVENT__getVoiceLanguage());
-    if (!strncmp((char*)(o + 48), buf, 24)) {
+    if (!strncmp(((EvCmdVoice*)o)->name, buf, 24)) {
         r = 1;
-        SOUND__voicePlay(*(u32*)(o + 20), *(u32*)(o + 28), 16383, 0);
+        SOUND__voicePlay(((EvCmdVoice*)o)->voice_a, ((EvCmdVoice*)o)->voice_b, 16383, 0);
     }
     sprintf(buf, D_00371320, sa__EVENT__getVoiceLanguage());
-    if (!strncmp((char*)(o + 48), buf, 24)) {
+    if (!strncmp(((EvCmdVoice*)o)->name, buf, 24)) {
         r = 1;
-        SOUND__voicePlay(*(u32*)(o + 20), *(u32*)(o + 28), 16383, 127);
+        SOUND__voicePlay(((EvCmdVoice*)o)->voice_a, ((EvCmdVoice*)o)->voice_b, 16383, 127);
     }
     }
     return r;
@@ -632,7 +633,7 @@ void event_voice_play(u32* a0) {
     if (sa__EVENT__isTTPacheVoicePlay((u32)a0) != 0) {
         return;
     }
-    SOUND__voicePlay(*(u32*)(s0 + 20), *(u32*)(s0 + 28), 16383, 64);
+    SOUND__voicePlay(((EvCmdVoice*)s0)->voice_a, ((EvCmdVoice*)s0)->voice_b, 16383, 64);
 }
 }  // namespace n002326d0
 
@@ -887,10 +888,10 @@ void SOUND__silentBgSeOff(...) asm("SOUND__silentBgSeOff");
 void sa__EVENT__set_bin_seq_bgse(u8* a0) asm("_Z27sa__EVENT__set_bin_seq_bgsePh");
 void sa__EVENT__set_bin_seq_bgse(u8* a0) {
     u8* s0 = a0;
-    if (sa__EVENT__checkStart((u32)*(s16*)(a0 + 4)) != 0) {
+    if (sa__EVENT__checkStart((u32)((EvCmdBU*)a0)->start_id) != 0) {
         return;
     }
-    if (*(u8*)(s0 + 6) == 0) {
+    if (((EvCmdBU*)s0)->arg_6 == 0) {
         SOUND__silentBgSeOn();
     } else {
         SOUND__silentBgSeOff();
@@ -928,8 +929,8 @@ u32 event_motion_wk_find(u32 a0) {
     s32 i = 0;
     u8* t6 = *(u8**)((u8*)&D_00360000 - 8968u);
     while (true) {
-        if (*(s32*)(t6 + 0) != -1) {
-            if (*(u32*)(t6 + 4) == a0) {
+        if (((EvMotionWk*)t6)->kind != -1) {
+            if (((EvMotionWk*)t6)->id == a0) {
                 return (u32)t6;
             }
         }

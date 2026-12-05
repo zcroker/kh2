@@ -15,6 +15,7 @@
 #include "../tozawa/help_gra.hpp"
 #include "../taito/mg_hachimitsu.hpp"
 #include "../taito/debug.hpp"
+#include "unit_002d62d0_structs.hpp"
 
 // 002d62d0 (was src/anon/batch_w2045.cpp)
 extern u32 D_00361f60_g asm("ti_mini_game_current");
@@ -92,7 +93,7 @@ void Ti__MGOarashiPo__combine(s32 obj) {
         Ti__play_voice_rand(1.0f, obj, 2, D_00362380);
         u8* p = func_002d1878(owner);
         u8* q = func_002d1878(owner);
-        Ti__IntervalVoice__start(*(f32*)(p + 0x100), *(f32*)(q + 0x104), fx, obj, 3, D_00362388);
+        Ti__IntervalVoice__start(((MGOConfig*)p)->field_100, ((MGOConfig*)q)->field_104, fx, obj, 3, D_00362388);
     }
 }
 }  // namespace n002d6518
@@ -233,7 +234,7 @@ u32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void Ti__MGObj__VTABLE_MGOarashiPo__correct_draw_matrix(u8* p, u8* o) asm("Ti__MGObj__VTABLE_MGOarashiPo__correct_draw_matrix");
 void Ti__MGObj__VTABLE_MGOarashiPo__correct_draw_matrix(u8* p, u8* o)
 {
-    if (!func_001c0cd8(p)) *(f32*)(o + 56) -= 50.0f;
+    if (!func_001c0cd8(p)) ((U2D62D0_Matrix*)o)->m[3][2] -= 50.0f;
 }
 }  // namespace n002d6948
 
@@ -254,7 +255,7 @@ u32 Ti__MGOarashiBalloon__MGOarashiBalloon(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = obj_init_field1416_bit800(r4, r5, r6, r7);  // obj_init_field1416_bit800
     r15 = (u32)&D_00362398;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    ((U2D62D0_VObj*)r16)->vt = r15;
     return r2;
 }
 }  // namespace n002d6990
@@ -272,7 +273,7 @@ u32 Ti__MGOarashiBalloon__MGOarashiBalloon_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r2 = obj_init_field1416_bit800(r4, r5, r6, r7);  // obj_init_field1416_bit800
     r15 = (u32)&D_00362398;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    ((U2D62D0_VObj*)r16)->vt = r15;
     return r2;
 }
 }  // namespace n002d69c8
@@ -313,7 +314,7 @@ u32 Ti__MGOarashiBalloon__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Ti__MG
 u32 Ti__MGOarashiBalloon__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00362398;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((U2D62D0_VObj*)r4)->vt = r15;
     u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
     return r2;
@@ -329,7 +330,7 @@ u32 Ti__MGOarashiBalloon__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26Ti__MGOa
 u32 Ti__MGOarashiBalloon__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00362398;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((U2D62D0_VObj*)r4)->vt = r15;
     u32 (*fp_call4_002cff98)(u32, u32, u32, u32) = Ti__MGObj__dtor_2;
     r2 = fp_call4_002cff98(r4, r5, r6, r7);
     return r2;
@@ -353,7 +354,7 @@ void Ti__MGOarashiBalloon__dtor_delete(void** p) {
 // 002d6b28 (was never written: gap function)
 namespace n002d6b28 {
 void func_002d6b28(u8* o) asm("func_002d6b28");
-void func_002d6b28(u8* o) { *(u32*)(o + 12) = 0; }
+void func_002d6b28(u8* o) { ((U2D62D0_Obj*)o)->field_c = 0; }
 }  // namespace n002d6b28
 
 // 002d6b30 (was src/anon/batch_w110.cpp)
@@ -376,6 +377,12 @@ static inline QV ScaleQ(const QV& a, f32 k) {
 static inline void ScaleQIn(QV* a, f32 k) {
     asm volatile("lqc2 $vf1, 0(%0)\n\tmfc1 $8, %1\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(a), "f"(k) : "$8", "memory");
 }
+// Object moved by the camera-target action: direction at 0x10 (w = distance), movement at 0x20.
+struct OarashiMoveObj {
+    u8 pad_0[0x10];
+    QV dir;     // 0x10
+    QV move;    // 0x20
+};
 struct CamP { f32 f0, f4, f8, f12, f16, f20, f24; };
 struct CamIn { u8 pad[12]; f32 f12; };
 extern void* ti_mini_game_current asm("ti_mini_game_current");
@@ -397,13 +404,13 @@ QV Ti__ACTION_PO_OARASHI__calc_movement(CamIn* in, u8* o) {
         CamP* c = func_002d1878(w);
         f32 d = a->f16 - b->f20 * in->f12;
         if (d < c->f24) d = c->f24;
-        QV* v16 = (QV*)(o + 16);
+        QV* v16 = &((OarashiMoveObj*)o)->dir;
         *v16 = Ti__MGOarashiPlayer__get_attack_dir(o);
-        *(f32*)(o + 28) = d;
+        ((OarashiMoveObj*)o)->dir.w = d;
         r = *v16;
         ScaleQIn(&r, r.w * dk_vsync_func_frame_time);
         in->f12 += dk_vsync_func_frame_time;
-        *(QV*)(o + 32) = ScaleQ(*v16, *(f32*)(o + 28));
+        ((OarashiMoveObj*)o)->move = ScaleQ(*v16, ((OarashiMoveObj*)o)->dir.w);
     } else {
         CamP* a = func_002d1878(w);
         CamP* b = func_002d1878(w);
@@ -429,7 +436,7 @@ u32 func_002d1878(...) asm("func_002d1878");
 void Ti__ACTION_PO_OARASHI_TORNADO_S__start(u32 a0) asm("_Z38Ti__ACTION_PO_OARASHI_TORNADO_S__startj");
 void Ti__ACTION_PO_OARASHI_TORNADO_S__start(u32 a0) {
     u32 p = func_002d1878(D_00361f60_g);
-    *(f32*)(a0 + 12) = *(f32*)(p + 172);
+    ((U2D62D0_Action*)a0)->timer = ((MGOConfig*)p)->field_ac;
 }
 }  // namespace n002d6cd8
 
@@ -448,7 +455,7 @@ void* Ti__ACTION_PO_OARASHI_TORNADO_S__calc_movement(void* ret, u32, u32 a2)
     void* c = ti_mini_game_current;
     u8* x = oarashi_config(c);
     u8* y = oarashi_config(c);
-    Ti__MGOarashi__obj_calc_inertia(ret, c, a2, *(f32*)(x + 208), *(f32*)(y + 212));
+    Ti__MGOarashi__obj_calc_inertia(ret, c, a2, ((MGOConfig*)x)->field_d0, ((MGOConfig*)y)->field_d4);
     return ret;
 }
 }  // namespace n002d6d10
@@ -465,8 +472,8 @@ void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 a0, u32 a1) {
     f32 zero = 0.0f;
     f32 dec = dk_vsync_func_frame_time;
     u32 self = a0;
-    f32 v = *(f32*)(a0 + 12) - dec;
-    *(f32*)(self + 12) = v;
+    f32 v = ((U2D62D0_Action*)a0)->timer - dec;
+    ((U2D62D0_Action*)self)->timer = v;
     if (v <= zero) {
         Ti__MGOarashiPlayer__stop_tornado_attack(a1);
     }
@@ -480,7 +487,7 @@ u32 func_002d1878(...) asm("func_002d1878");
 void ti_oarashi_timed_action_start(u32 a0) asm("_Z29ti_oarashi_timed_action_startj");
 void ti_oarashi_timed_action_start(u32 a0) {
     u32 p = func_002d1878(D_00361f60_g);
-    *(f32*)(a0 + 12) = *(f32*)(p + 176);
+    ((U2D62D0_Action*)a0)->timer = ((MGOConfig*)p)->field_b0;
 }
 }  // namespace n002d6dd0
 
@@ -514,8 +521,8 @@ void ti_oarashi_timed_action_control(u32 a0, u32 a1) {
     f32 zero = 0.0f;
     f32 dec = dk_vsync_func_frame_time;
     u32 self = a0;
-    f32 v = *(f32*)(a0 + 12) - dec;
-    *(f32*)(self + 12) = v;
+    f32 v = ((U2D62D0_Action*)a0)->timer - dec;
+    ((U2D62D0_Action*)self)->timer = v;
     if (v <= zero) {
         Ti__MGOarashiPlayer__stop_tornado_attack(a1);
     }
@@ -544,7 +551,7 @@ u8* func_002d6ec8(u8* out, u32 a1, u32 a2) {
     u8 tmp[16] __attribute__((aligned(16)));
     kn__MotionPrototype0__calcLimitValue(tmp, a2, 0.8f, 0.0f);
     if (out != tmp) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(out), "r"(tmp) : "$8", "memory");
-    *(f32*)(out + 8) = 0.0f;
+    ((U2D62D0_Vec4*)out)->z = 0.0f;
     return out;
 }
 }  // namespace n002d6ec8

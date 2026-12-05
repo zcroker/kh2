@@ -47,9 +47,21 @@ s32 D_0035e118[6] __attribute__((aligned(4))) = { 1, 5, 9, 13, 17, 0 };
 s32 D_0035e130[6] = { 2, 6, 10, 14, 18, 0 };
 s32 D_0035e148[6] = { 3, 7, 11, 15, 19, 0 };
 
-struct Nd94 { u8 p0[0x18c]; struct Nd94* parent; s32 x190; u8 p194[4]; };
-struct Desc94 { u8 p0[0x2c]; s32 x2c; };
-struct Ow94 { u8 p0[0x18]; Nd94 root; Nd94 elems[6]; u8 pad[0xb40 - 0x18 - 408*7]; s32 xb40; s32 xb44; s32 xb48; u32 xb4c; };
+// 408-byte dk::Sprite element.
+struct Nd94 { u8 p0[0x188]; s32 x188; struct Nd94* parent; s32 x190; u8 p194[4]; };
+// Counter description (the s32 tables D_0035e070 etc.): x0 = digit sprite, x28 = blank digit.
+struct Desc94 { s32 x0; u8 p4[0x24]; s32 x28; s32 x2c; s32 x30; };
+// sa::MUSICAL_SCORE counter: xb40 points at the shown value (or at xb50), xb44 = last shown value,
+// xb48 = digit count, xb4c = Desc94*.
+struct Ow94 { u8 p0[0x18]; Nd94 root; Nd94 elems[6]; u8 pad[0xb40 - 0x18 - 408*7]; s32 xb40; s32 xb44; s32 xb48; u32 xb4c; s32 xb50; };
+#define OW94_CHECK(T, f, off) typedef char check_##T##_##f[((u32)&((T*)0)->f == (off)) ? 1 : -1]
+OW94_CHECK(Nd94, x188, 0x188);
+OW94_CHECK(Nd94, parent, 0x18c);
+OW94_CHECK(Desc94, x28, 0x28);
+OW94_CHECK(Desc94, x30, 0x30);
+OW94_CHECK(Ow94, elems, 0x1b0);
+OW94_CHECK(Ow94, xb40, 0xb40);
+OW94_CHECK(Ow94, xb50, 0xb50);
 
 void sa__MUSICAL_SCORE__create(Ow94* o, s32 n, s32 b, Desc94* d);
 void sa__MUSICAL_SCORE_BASE__create(void* a0, s32 a1);
@@ -74,12 +86,16 @@ void musical_score_create_counters() {
     sa__MUSICAL_SCORE__create((Ow94*)c, 3, (s32)D_0035e114, (Desc94*)D_0035e0e0);
 }
 
+struct W1572_Obj { u8 pad[388]; s32 id; s32 val; u8 pad2[12]; };
+struct W1572_Vt { u8 pad[28]; void (*fn)(void*); };
+struct W1572_Mgr { W1572_Vt* vt; u8 pad[428]; W1572_Obj objs[5]; u8 pad3[2472 - 432 - 5 * 408]; s32 cur; };
+
 struct S229 { u8 pad[392]; s32 f392; u32 f396; u32 f400; };
 static inline void init229(S229* s, u32 x, u32 y) { dk__Sprite__create((u8*)s, 2800, x, y, 21, 11); s->f396 = 0; s->f392 = 22; }
 
 void sa__MUSICAL_SCORE1__init(u8* p) {
     sa__MUSICAL_SCORE_BASE__create(p, 2800);
-    *(u32*)(p + 2472) = sa__MUSICAL__getSuccessNg();
+    ((W1572_Mgr*)p)->cur = sa__MUSICAL__getSuccessNg();
     u32 x = func_0022b9e0();
     u32 y = func_0022b720();
     S229* s = (S229*)(p + 24);
@@ -92,9 +108,6 @@ void sa__MUSICAL_SCORE1__init(u8* p) {
     dk_sprite_set_parent((u8*)s, 0);
 }
 
-struct W1572_Obj { u8 pad[388]; s32 id; s32 val; u8 pad2[12]; };
-struct W1572_Vt { u8 pad[28]; void (*fn)(void*); };
-struct W1572_Mgr { W1572_Vt* vt; u8 pad[428]; W1572_Obj objs[5]; u8 pad3[2472 - 432 - 5 * 408]; s32 cur; };
 
 void sa__MUSICAL_SCORE1__update(W1572_Mgr* m) {
     m->vt->fn(m);
@@ -132,7 +145,7 @@ void sa__MUSICAL_SCORE1__update(W1572_Mgr* m) {
 void musical_score1_new() {
     u8* h = *(u8**)((u8*)dk_obj2d_heap + 20);
     u8* o = (**(AllocFn**)h)(h, 2476, 0);
-    *(u32*)(o + 12) = 0;
+    ((B0228f18*)o)->f12 = 0;
     *(u8**)o = D_0035e168;
     u8* e = o + 24;
     s32 i = 5;
@@ -148,9 +161,13 @@ void musical_score1_new() {
 
 void sa__MUSICAL_SCORE_BASE__create(void* a0, s32 a1) { dk_Obj2D_create(a0, a1, 11); }
 
+// Object returned by func_0014aba8.
+struct Pause94 { u8 pad_0[0xfc]; u32 field_fc; /* 0xfc, nonzero = local pause group on */ };
+OW94_CHECK(Pause94, field_fc, 0xfc);
+
 void sa__MUSICAL_SCORE_BASE__updateInit(void* a0) {
-    u8* p = func_0014aba8(a0);
-    if (*(u32*)(p + 252) != 0) {
+    Pause94* p = (Pause94*)func_0014aba8(a0);
+    if (p->field_fc != 0) {
         dk__Obj2D__setLocalPauseGroup(11);
     } else {
         dk__Obj2D__resetLocalPauseGroup(11);
@@ -185,7 +202,7 @@ void sa__MUSICAL_SCORE__create(Ow94* o, s32 n, s32 b, Desc94* d) {
     s32 k = o->xb48 - 1;
     for (; i < o->xb48; i++, k--) {
         Nd94* e = &o->elems[i];
-        dk__Sprite__create(e, 2800, r1, r2, *(s32*)o->xb4c, 11);
+        dk__Sprite__create(e, 2800, r1, r2, ((Desc94*)o->xb4c)->x0, 11);
         setParent_2294c8(e, &o->root);
         dk__Obj2D__DoubleSuicideOn(e);
         func_00139660(e);
@@ -203,19 +220,19 @@ namespace sa {
 struct MUSICAL_SCORE { void setBaseParent(dk::Sprite*, int); };
 
 void MUSICAL_SCORE::setBaseParent(dk::Sprite* parent, int base) {
-    u8* self = (u8*)this;
-    u8* s = self + 24;
-    *(dk::Sprite**)(s + 396) = parent;
+    Ow94* self = (Ow94*)this;
+    Nd94* s = &self->root;
+    s->parent = (Nd94*)parent;
     dk__Obj2D__DoubleSuicideOn(s);
-    if (*(u32*)(s + 396) != 0) {
-        *(u32*)(s + 400) = 0;
+    if (s->parent != 0) {
+        s->x190 = 0;
         dk__Obj2D__DoubleSuicideOn(s);
-        if (*(u32*)(s + 400) != 0) {
+        if (s->x190 != 0) {
             dk_sprite_set_parent(s, 0);
         }
     }
-    *(s32*)(self + 2896) = base;
-    *(u8**)(self + 2880) = self + 2896;
+    self->xb50 = base;
+    self->xb40 = (s32)&self->xb50;
 }
 }  // namespace sa
 
@@ -229,23 +246,24 @@ void sa__MUSICAL_SCORE__update(u8* o) {
     u32 buf[6];
     s32 i;
     s32 j;
-    u32 cur = **(u32**)(o + 2880);
-    if (*(u32*)(o + 2884) != cur) {
-        func_00150260(*(u8**)(o + 2892), cur, 6, buf);
-        for (i = *(s32*)(o + 2888) - 1; i >= 0; i--) {
-            u8* e = o + 432 + i * 408;
+    Ow94* w = (Ow94*)o;
+    u32 cur = *(u32*)w->xb40;
+    if ((u32)w->xb44 != cur) {
+        func_00150260((u8*)w->xb4c, cur, 6, buf);
+        for (i = w->xb48 - 1; i >= 0; i--) {
+            u8* e = (u8*)&w->elems[i];
             func_00138c10(e, buf[i]);
             func_001395a8(e);
         }
-        for (j = *(s32*)(o + 2888) - 1; j > 0; j--) {
-            u8* t = *(u8**)(o + 2892);
-            if (buf[j] != *(u32*)t) break;
-            func_00138c10(o + 432 + j * 408, *(u32*)(t + 40));
+        for (j = w->xb48 - 1; j > 0; j--) {
+            Desc94* t = (Desc94*)w->xb4c;
+            if (buf[j] != (u32)t->x0) break;
+            func_00138c10(&w->elems[j], t->x28);
         }
     }
-    *(u32*)(o + 2884) = cur;
+    w->xb44 = cur;
 }
 
 void func_00229830(Ow94* o) {
-    *(u32*)((u8*)o + 416) = *(u32*)(o->xb4c + 48);
+    o->root.x188 = ((Desc94*)o->xb4c)->x30;
 }

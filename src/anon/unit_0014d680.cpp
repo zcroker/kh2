@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_0014d680_structs.hpp"
 
 // Display set-up file (0x14d680-0x14e2c0): GS reset and init packet, the draw-environment and
 // sprite-strip packet objects (464-byte base + zbuf/colour fields), the frame-capture
@@ -98,14 +99,14 @@ void dbuf_clear_both_frames(void) {
 
 // --- 0014d8a8
 namespace n0014d8a8 {
-extern u8 D_00349ef8 asm("D_00349ef8");
+extern u32 D_00349ef8 asm("D_00349ef8");
 u32 sceDmaGetChan(u32, u32, u32, u32) asm("sceDmaGetChan");
 u32 dbuf_get_gif_dma_chan(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21dbuf_get_gif_dma_chanjjjj");
 u32 dbuf_get_gif_dma_chan(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     r4 = (u32)((s32)0u + (2));
     r2 = sceDmaGetChan(r4, r5, r6, r7);
-    *(u32*)((u32)&D_00349ef8) = r2;
+    D_00349ef8 = r2;
     return r2;
 }
 }  // namespace n0014d8a8
@@ -249,8 +250,8 @@ extern "C" {
 void vec3_set_shorts(u8*, u16, u32, u16, u16);
 void drawbuf_set(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
     vec3_set_shorts(p, a, b, c, d);
-    *(u16*)(p + 0x1d4) = e;
-    *(u32*)(p + 0x1d0) = f;
+    ((DrawBuf*)p)->zpsm = e;
+    ((DrawBuf*)p)->zbp = f;
 }
 }
 }  // namespace n0014db78
@@ -261,12 +262,12 @@ extern "C" {
 void zero_fields_0_4_6_8(u8*);
 void drawbuf_init_zero(u8* p) {
     zero_fields_0_4_6_8(p);  // zero_fields_0_4_6_8
-    *(u32*)(p + 464) = 0;
-    *(u16*)(p + 468) = 0;
-    p[470] = 0;
-    p[471] = 0;
-    p[472] = 0;
-    p[473] = 0;
+    ((DrawBuf*)p)->zbp = 0;
+    ((DrawBuf*)p)->zpsm = 0;
+    ((DrawBuf*)p)->clear_r = 0;
+    ((DrawBuf*)p)->clear_g = 0;
+    ((DrawBuf*)p)->clear_b = 0;
+    ((DrawBuf*)p)->clear_on = 0;
 }
 }
 }  // namespace n0014dbc8
@@ -277,12 +278,12 @@ extern "C" {
 void zero_fields_0_4_6_8(u8*);
 void drawbuf_reset(u8* p) {
     zero_fields_0_4_6_8(p);  // zero_fields_0_4_6_8
-    *(s32*)(p + 464) = 0;
-    *(s16*)(p + 468) = 0;
-    p[470] = 0;
-    p[471] = 0;
-    p[472] = 0;
-    p[473] = 0;
+    ((DrawBuf*)p)->zbp = 0;
+    ((DrawBuf*)p)->zpsm = 0;
+    ((DrawBuf*)p)->clear_r = 0;
+    ((DrawBuf*)p)->clear_g = 0;
+    ((DrawBuf*)p)->clear_b = 0;
+    ((DrawBuf*)p)->clear_on = 0;
 }
 }
 }  // namespace n0014dc08
@@ -293,12 +294,12 @@ extern "C" {
 void obj_store_masked(void*, u16, u32, u16, u16);  // obj_store_masked
 void drawbuf_init(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
     obj_store_masked(p, a, b, c, d);  // obj_store_masked
-    *(u32*)(p + 464) = f;
-    *(u16*)(p + 468) = e;
-    p[470] = 0;
-    p[471] = 0;
-    p[472] = 0;
-    p[473] = 0;
+    ((DrawBuf*)p)->zbp = f;
+    ((DrawBuf*)p)->zpsm = e;
+    ((DrawBuf*)p)->clear_r = 0;
+    ((DrawBuf*)p)->clear_g = 0;
+    ((DrawBuf*)p)->clear_b = 0;
+    ((DrawBuf*)p)->clear_on = 0;
 }
 }
 }  // namespace n0014dc48
@@ -309,12 +310,12 @@ extern "C" {
 void obj_store_masked(u8*, u16, u32, u16, u16);  // obj_store_masked
 void drawbuf_ctor(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
     obj_store_masked(p, a, b, c, d);  // obj_store_masked
-    *(u32*)(p + 464) = f;
-    *(u16*)(p + 468) = e;
-    p[470] = 0;
-    p[471] = 0;
-    p[472] = 0;
-    p[473] = 0;
+    ((DrawBuf*)p)->zbp = f;
+    ((DrawBuf*)p)->zpsm = e;
+    ((DrawBuf*)p)->clear_r = 0;
+    ((DrawBuf*)p)->clear_g = 0;
+    ((DrawBuf*)p)->clear_b = 0;
+    ((DrawBuf*)p)->clear_on = 0;
 }
 }
 }  // namespace n0014dca8
@@ -339,7 +340,7 @@ void drawbuf_build_packets(u32 a0) asm("_Z21drawbuf_build_packetsj");
 void drawbuf_build_packets(u32 a0) {
     u32 s0 = a0;
     drawbuf_build_env_packet(a0);
-    if (*(u8*)((u32)s0 + (s32)(473)) == (u8)1u) {
+    if (((DrawBuf*)s0)->clear_on == (u8)1u) {
         drawbuf_build_clear_packet(s0);
         return;
     }
@@ -348,12 +349,12 @@ void drawbuf_build_packets(u32 a0) {
 
 // --- 0014dd60
 namespace n0014dd60 {
-struct S { u8 pad[470]; u8 r, g, b; };
+typedef DrawBuf S;
 void store_3bytes_470(S* p, u8 r, u8 g, u8 b) asm("_Z16store_3bytes_470jjjj");
 void store_3bytes_470(S* p, u8 r, u8 g, u8 b) {
-    p->r = r;
-    p->g = g;
-    p->b = b;
+    p->clear_r = r;
+    p->clear_g = g;
+    p->clear_b = b;
 }
 }  // namespace n0014dd60
 
@@ -361,9 +362,9 @@ void store_3bytes_470(S* p, u8 r, u8 g, u8 b) {
 namespace n0014dd80 {
 extern "C" {
 void drawbuf_get_clear_color(u8* p, u8* a, u8* b, u8* c) {
-    *a = p[470];
-    *b = p[471];
-    *c = p[472];
+    *a = ((DrawBuf*)p)->clear_r;
+    *b = ((DrawBuf*)p)->clear_g;
+    *c = ((DrawBuf*)p)->clear_b;
 }
 }
 }  // namespace n0014dd80
@@ -375,7 +376,7 @@ void store_byte_473(u32 a0, u32 a1, u32 a2, u32 a3) {  // store_byte_473
     (void)a2;
     (void)a3;
     u32 v = a1 & 0x00ffu;
-    *(u8*)((u32)a0 + (473)) = (u8)v;
+    ((DrawBuf*)a0)->clear_on = (u8)v;
 }
 }  // namespace n0014dda0
 
@@ -385,20 +386,20 @@ void gif_dma_send_sync(u32) asm("gif_dma_send_sync");
 void drawbuf_send(u32 a0) asm("_Z12drawbuf_sendj");
 void drawbuf_send(u32 a0) {
     u32 s0 = a0;
-    gif_dma_send_sync(a0 + 16);
-    u32 p = s0 + 144;
-    if (*(u8*)(s0 + 473) != 1) {
+    gif_dma_send_sync((u32)((DrawBuf*)a0)->env_pk);
+    u32 p = (u32)((DrawBuf*)s0)->clear_pk;
+    if (((DrawBuf*)s0)->clear_on != 1) {
         return;
     }
 
-    u8 b2 = *(u8*)(s0 + 472);
-    u8 b0 = *(u8*)(s0 + 470);
-    u8 b1 = *(u8*)(s0 + 471);
+    u8 b2 = ((DrawBuf*)s0)->clear_b;
+    u8 b0 = ((DrawBuf*)s0)->clear_r;
+    u8 b1 = ((DrawBuf*)s0)->clear_g;
     u64 v = ((u64)b0) | (1ULL << 32);
     u64 t = (((u64)b2) << 16) | (1ULL << 31);
     v |= t;
     v |= ((u64)b1) << 8;
-    *(u64*)(s0 + 184) = v;
+    ((DrawBuf*)s0)->field_b8 = v;
     gif_dma_send_sync(p);
 }
 }  // namespace n0014ddb0
@@ -456,7 +457,7 @@ void func_0014df88(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)&D_0034a3e0 = (u8)v;
+    D_0034a3e0 = (u8)v;
 }
 }  // namespace n0014df88
 
@@ -465,7 +466,7 @@ namespace n0014df98 {
 extern u8 D_0034a3e0 asm("D_0034a3e0");
 void zero_global_byte(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16zero_global_bytejjjj");
 void zero_global_byte(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_byte
-    *(u8*)((u32)&D_0034a3e0) = (u8)0;
+    D_0034a3e0 = (u8)0;
 }
 }  // namespace n0014df98
 

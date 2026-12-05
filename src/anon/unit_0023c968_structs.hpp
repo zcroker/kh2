@@ -1,0 +1,62 @@
+// Struct layouts used by src/anon/unit_0023c968.cpp (YI::LAYOUT, YI::VIBRATION).
+#ifndef UNIT_0023C968_STRUCTS_HPP
+#define UNIT_0023C968_STRUCTS_HPP
+
+#include "../common/types.h"
+#include <stddef.h>
+
+#define U23C968_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
+
+// 24-byte record of YI::LAYOUT.seq_tab: one sequence placed by the layout.
+struct U23C968_SeqRec {
+    s32 id;                 // 0x00
+    u32 seq_index;          // 0x04 index into the 344-byte sequence array
+    u32 field_8;            // 0x08 passed with the sequence to func_00239d30
+    s32 start;              // 0x0c start time (compared with the layout time)
+    s32 x;                  // 0x10
+    s32 y;                  // 0x14
+};
+U23C968_CHECK(U23C968_SeqRec, seq_index, 0x4);
+U23C968_CHECK(U23C968_SeqRec, start, 0xc);
+typedef char check_size_U23C968_SeqRec[(sizeof(U23C968_SeqRec) == 24) ? 1 : -1];
+
+// 20-byte record of YI::LAYOUT.anim_tab: a range of seq_tab records.
+struct U23C968_AnimRec {
+    u16 first;              // 0x00 first seq_tab record
+    u16 count;              // 0x02 number of records
+    u32 field_4;            // 0x04
+    u32 field_8[3];         // 0x08 indexed by func_0023ca30
+};
+U23C968_CHECK(U23C968_AnimRec, count, 0x2);
+U23C968_CHECK(U23C968_AnimRec, field_8, 0x8);
+typedef char check_size_U23C968_AnimRec[(sizeof(U23C968_AnimRec) == 20) ? 1 : -1];
+
+// YI::LAYOUT (only the fields used in this unit).
+struct U23C968_Layout {
+    u8 pad_0[0x10];
+    u32 seq_tab;            // 0x10 U23C968_SeqRec[]
+    u32 anim_tab;           // 0x14 U23C968_AnimRec[]
+    u8 pad_18[0x2c - 0x18];
+    u32 field_2c;           // 0x2c base of 344-byte sequences (GetLoopMode)
+    u8 pad_30[0x38 - 0x30];
+    s32 state;              // 0x38 2 and 3 = playing
+    u8 pad_3c[0x4c - 0x3c];
+    u32 anim_index;         // 0x4c selects anim_tab[]
+    u8 pad_50[0x54 - 0x50];
+    s32 x;                  // 0x54
+    s32 y;                  // 0x58
+};
+U23C968_CHECK(U23C968_Layout, seq_tab, 0x10);
+U23C968_CHECK(U23C968_Layout, anim_tab, 0x14);
+U23C968_CHECK(U23C968_Layout, field_2c, 0x2c);
+U23C968_CHECK(U23C968_Layout, state, 0x38);
+U23C968_CHECK(U23C968_Layout, anim_index, 0x4c);
+U23C968_CHECK(U23C968_Layout, x, 0x54);
+U23C968_CHECK(U23C968_Layout, y, 0x58);
+
+// Any object seen only through its vtable word.
+struct U23C968_VObj {
+    u32 vt;                 // 0x0
+};
+
+#endif

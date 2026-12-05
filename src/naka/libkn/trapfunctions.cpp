@@ -1,4 +1,5 @@
 #include "../../common/types.h"
+#include "../../yasui/libys/friend_obj.h"
 
 // kn script traps (0x2f0700-0x2f12b0). Linked unit; the trap table is .data at 0x363a40
 // and the vector the vector traps return is .bss at 0x1e2c0c0.
@@ -77,6 +78,13 @@ static kn::FVector s_ret;
 
 static inline bool test(u32 v, u32 m) { return (v & m) != 0; }
 
+// Script trap argument that refers to an object (OBJ() reads the pointer at +4).
+struct KnTrapRef {
+    u32 field_0;   // 0x0
+    s32 field_4;   // 0x4
+};
+YS_FRIEND_CHECK(KnTrapRef, field_4, 0x4);
+
 namespace kn {
 
 static void trap_2f0700(BD_VALUE* bd) {}
@@ -149,7 +157,7 @@ namespace kn {
 
 void trap_stitch_effect_start(BD_VALUE* bd) {
     void* p = Friend_getPersonality(OBJ(bd));
-    bd[0].i = kn__Stitch__startEffect(p, bd[1].i, bd[2].p ? *(s32*)((u8*)bd[2].p + 4) : 0, bd[3].i, bd[4].i,
+    bd[0].i = kn__Stitch__startEffect(p, bd[1].i, bd[2].p ? ((KnTrapRef*)bd[2].p)->field_4 : 0, bd[3].i, bd[4].i,
                             bd[5].i != 0, bd[6].i, bd[7].i);
 }
 
@@ -175,15 +183,15 @@ void trap_stitch_effect_kill(BD_VALUE* bd) {
 }
 
 static void trap_2f0aa0(BD_VALUE* bd) {
-    bd[0].i = test(*(u32*)((u8*)bd[0].p + 1416), 0x800);
+    bd[0].i = test(YS_FRIEND(bd[0].p)->flags_588, 0x800);
 }
 
 static void trap_2f0ab8(BD_VALUE* bd) {
-    bd[0].i = test(*(u32*)((u8*)bd[0].p + 1416), 0x400);
+    bd[0].i = test(YS_FRIEND(bd[0].p)->flags_588, 0x400);
 }
 
 static void trap_2f0ad0(BD_VALUE* bd) {
-    bd[0].i = test(*(u32*)((u8*)bd[0].p + 268), 0x10000);
+    bd[0].i = test(YS_FRIEND(bd[0].p)->flags_10c, 0x10000);
 }
 
 }  // namespace kn
@@ -209,14 +217,14 @@ void kn__trap_friend_follow_enemy(BD_VALUE* bd) {
 namespace kn {
 
 static void trap_2f0bd0(BD_VALUE* bd) {
-    u8* t = *(u8**)((u8*)bd[0].p + 12);
+    YsFriendSub* t = YS_FRIEND(bd[0].p)->field_c;
     s32 r = 0;
-    if (t) r = test(*(u32*)(t + 8), 0x40);
+    if (t) r = test(t->flags_8, 0x40);
     bd[0].i = r;
 }
 
 static void trap_2f0bf8(BD_VALUE* bd) {
-    bd[0].i = *(s32*)(OBJ(bd) + 2788) == *(s32*)((u8*)bd[1].p + 4);
+    bd[0].i = YS_FRIEND(OBJ(bd))->field_ae4 == ((KnTrapRef*)bd[1].p)->field_4;
 }
 
 void tarp_friend_is_equiped_ability(BD_VALUE* bd) {
@@ -242,20 +250,20 @@ static void trap_2f0d00(BD_VALUE* bd) {
 }
 
 static void trap_2f0d20(BD_VALUE* bd) {
-    kn__Friend__setCommandItem(OBJ(bd), bd[1].i, *(s32*)((u8*)bd[2].p + 4), bd[3].i);
+    kn__Friend__setCommandItem(OBJ(bd), bd[1].i, ((KnTrapRef*)bd[2].p)->field_4, bd[3].i);
 }
 
 static void trap_2f0d50(BD_VALUE* bd) {
     u8* o = (u8*)bd[0].p;
-    u8* t = *(u8**)(o + 12);
+    YsFriendSub* t = YS_FRIEND(o)->field_c;
     s32 r = 0;
-    if (t && (*(u32*)(t + 8) & 0x40))
-        r = test(*(u32*)(o + 268), 0x20000);
+    if (t && (t->flags_8 & 0x40))
+        r = test(YS_FRIEND(o)->flags_10c, 0x20000);
     bd[0].i = r;
 }
 
 static void trap_2f0d88(BD_VALUE* bd) {
-    bd[0].i = test(*(u32*)((u8*)bd[0].p + 1416), 0x400000);
+    bd[0].i = test(YS_FRIEND(bd[0].p)->flags_588, 0x400000);
 }
 
 void trap_friend_get_player_attacker(BD_VALUE* bd) {
@@ -279,7 +287,7 @@ void trap_friend_get_action_param(BD_VALUE* bd) {
 }
 
 static void trap_2f0ea0(BD_VALUE* bd) {
-    u32 f = *(u32*)(OBJ(bd) + 352);
+    u32 f = YS_FRIEND(OBJ(bd))->flags_160;
     s32 r = 0;
     if (test(f, 4) || test(f, 8) || test(f, 0x10))
         r = 1;
@@ -287,7 +295,7 @@ static void trap_2f0ea0(BD_VALUE* bd) {
 }
 
 static void trap_2f0ee0(BD_VALUE* bd) {
-    bd[0].i = test(*(u32*)(OBJ(bd) + 352), 0x40000000);
+    bd[0].i = test(YS_FRIEND(OBJ(bd))->flags_160, 0x40000000);
 }
 
 void trap_attack_is_finish(BD_VALUE* bd) {
@@ -312,16 +320,16 @@ static void trap_2f0fb8(BD_VALUE* bd) {
 
 static void trap_2f0fe8(BD_VALUE* bd) {
     s32 v = bd[1].i;
-    *(u8*)(OBJ(bd) + 2804) = v;
+    YS_FRIEND(OBJ(bd))->field_af4 = v;
 }
 
 static void trap_2f1000(BD_VALUE* bd) {
-    u8* t = *(u8**)(OBJ(bd) + 12);
-    bd[0].i = test(*(u32*)(t + 8), 0x10);
+    YsFriendSub* t = YS_FRIEND(OBJ(bd))->field_c;
+    bd[0].i = test(t->flags_8, 0x10);
 }
 
 static void trap_2f1020(BD_VALUE* bd) {
-    bd[0].f = *(f32*)((u8*)bd[0].p + 436);
+    bd[0].f = YS_FRIEND(bd[0].p)->field_1b4;
 }
 
 void trap_friend_disable_follow_enemy(BD_VALUE* bd) {
@@ -341,7 +349,7 @@ static void trap_2f1090(BD_VALUE* bd) {
 }
 
 static void trap_2f10b0(BD_VALUE* bd) {
-    bd[0].i = *(s32*)((u8*)bd[0].p + 384);
+    bd[0].i = YS_FRIEND(bd[0].p)->field_180;
 }
 
 }  // namespace kn

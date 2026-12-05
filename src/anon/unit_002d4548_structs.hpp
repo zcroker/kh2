@@ -97,9 +97,13 @@ struct MGOConfig {
     f32 field_a0;           // 0x0a0
     f32 field_a4;           // 0x0a4
     f32 field_a8;           // 0x0a8
-    u8 pad_0xac[0xcc - 0xac];
+    f32 field_ac;           // 0x0ac tornado start timer (ACTION_PO_OARASHI_TORNADO_S::start)
+    f32 field_b0;           // 0x0b0 timer set by ti_oarashi_timed_action_start
+    u8 pad_0xb4[0xcc - 0xb4];
     f32 field_cc;           // 0x0cc
-    u8 pad_0xd0[0x100 - 0xd0];
+    f32 field_d0;           // 0x0d0
+    f32 field_d4;           // 0x0d4
+    u8 pad_0xd8[0x100 - 0xd8];
     f32 field_100;          // 0x100
     f32 field_104;          // 0x104
 };
@@ -109,9 +113,14 @@ U2D4548_CHECK(MGOConfig, field_20, 0x20);
 U2D4548_CHECK(MGOConfig, field_50, 0x50);
 U2D4548_CHECK(MGOConfig, field_9c, 0x9c);
 U2D4548_CHECK(MGOConfig, field_a8, 0xa8);
+U2D4548_CHECK(MGOConfig, field_ac, 0xac);
+U2D4548_CHECK(MGOConfig, field_b0, 0xb0);
 U2D4548_CHECK(MGOConfig, field_cc, 0xcc);
+U2D4548_CHECK(MGOConfig, field_d0, 0xd0);
+U2D4548_CHECK(MGOConfig, field_d4, 0xd4);
 U2D4548_CHECK(MGOConfig, field_100, 0x100);
 U2D4548_CHECK(MGOConfig, field_104, 0x104);
+typedef char check_size_MGOConfig[(sizeof(MGOConfig) == 0x108) ? 1 : -1];
 
 // Any object walked by YS::OBJ::Each in func_002d5958. Only the fields used in this unit.
 struct MGOAnyObj {

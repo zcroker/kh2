@@ -23,6 +23,8 @@ struct CallSub { f32 a; u32 b; u32 c; u32 d; u32 e; };
 struct CallMgr { u8 pad[24]; CallSub s0; u8 pad2[9644 - 44]; CallSub s1; u8 pad3[12064 - 9664]; CallSub s2; };
 extern u32 D_0034a6f0 asm("D_0034a6f0");
 // CallMgr*, kept as an integer (it is reloaded after the u32 stores)
+// The m-relative stores go through a pointer cast (*(T*)&m->sN.f): as plain member stores gcc
+// treats them as not aliasing D_0034a6f0 and stops reloading it.
 void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
 void dk__Obj2D__leaveGroup(s32) asm("dk__Obj2D__leaveGroup");
 /*TARGET 00153158*/
@@ -35,32 +37,32 @@ void dk__LEVELUP_INFO__off(void) {
     {
         CallMgr* m = (CallMgr*)D_0034a6f0;
         CallSub* s = &m->s0;
-        *(f32*)((u8*)m + 24) = 0;
-        *(u32*)((u8*)s + 4) = 0;
-        *(u32*)((u8*)m + 32) = 0;
-        *(u32*)((u8*)s + 12) = 0;
+        *(f32*)&m->s0.a = 0;
+        s->b = 0;
+        *(u32*)&m->s0.c = 0;
+        s->d = 0;
         s->c |= 1;
-        *(u32*)((u8*)m + 40) = 0;
+        *(u32*)&m->s0.e = 0;
     }
     {
         CallMgr* m = (CallMgr*)D_0034a6f0;
         CallSub* s = &m->s1;
-        *(f32*)((u8*)m + 9644) = 0;
-        *(u32*)((u8*)s + 4) = 0;
-        *(u32*)((u8*)m + 9652) = 0;
-        *(u32*)((u8*)s + 12) = 0;
+        *(f32*)&m->s1.a = 0;
+        s->b = 0;
+        *(u32*)&m->s1.c = 0;
+        s->d = 0;
         s->c |= 1;
-        *(u32*)((u8*)m + 9660) = 0;
+        *(u32*)&m->s1.e = 0;
     }
     {
         CallMgr* m = (CallMgr*)D_0034a6f0;
         CallSub* s = &m->s2;
-        *(f32*)((u8*)m + 12064) = 0;
-        *(u32*)((u8*)s + 4) = 0;
-        *(u32*)((u8*)m + 12072) = 0;
-        *(u32*)((u8*)s + 12) = 0;
+        *(f32*)&m->s2.a = 0;
+        s->b = 0;
+        *(u32*)&m->s2.c = 0;
+        s->d = 0;
         s->c |= 1;
-        *(u32*)((u8*)m + 12080) = 0;
+        *(u32*)&m->s2.e = 0;
     }
 }
 }  // namespace n00153158

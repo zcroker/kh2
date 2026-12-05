@@ -1,18 +1,22 @@
 // Linked unit 0x001f5978-0x001f6298 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
+#include "unit_001fb350_obj.h"
+
+// Vertex of three s16 coordinates (6 bytes), as read by func_001f59b0.
+struct PppSVec3 { s16 x, y, z; };
+PPP1FB_CHECK(PppSVec3, z, 0x4);
 
 // 001f5978 (gap, written for the unit)
 namespace n001f5978 {
 struct S { u64 a, b, c, d; s32 e, f, g, h; };
 void func_001f5978(u8* self, u8* t) asm("func_001f5978");
 void func_001f5978(u8* self, u8* t) {
-    u8* b = self + **(s32**)(t + 12);
-    S* s = (S*)(b + 0xa0);
+    S* s = (S*)(((PppObj*)self)->work + *((PppCmd*)t)->offs);
     s->g = 0;
     s->e = 0;
     s->f = 0;
     s->h = 0;
-    *(u64*)(b + 160) = 0;
+    *(u64*)s = 0;  // s->a; the member form schedules differently
     s->b = 0;
     s->c = 0;
     s->d = 0;
@@ -107,14 +111,14 @@ void pppKeBornRnd(void* owner, W2417Prm* prm_, W2417Ctx* c)
         u8* pp = (u8*)p0 + k;
         asm("lui %0,%%hi(ppp_cur_pobj)" : "=r"(h) : "r"(a));
         asm("lw %0,%%lo(ppp_cur_pobj)(%2)" : "=r"(cam), "+r"(pp) : "r"(h), "r"(q));
-        v.x = *(s16*)(pp + 0);
-        v.y = *(s16*)(pp + 2);
-        v.z = *(s16*)(pp + 4);
+        v.x = ((PppSVec3*)pp)->x;
+        v.y = ((PppSVec3*)pp)->y;
+        v.z = ((PppSVec3*)pp)->z;
         sceVu0ApplyMatrix(a, cam->m0, &v);
         }
-        v.x = *(s16*)((u8*)p1 + k + 0);
-        v.y = *(s16*)((u8*)p1 + k + 2);
-        v.z = *(s16*)((u8*)p1 + k + 4);
+        v.x = ((PppSVec3*)((u8*)p1 + k))->x;
+        v.y = ((PppSVec3*)((u8*)p1 + k))->y;
+        v.z = ((PppSVec3*)((u8*)p1 + k))->z;
         sceVu0ApplyMatrix(&v, m, &v);
         KeVu0SubVecXYZ(q, &v, ppp_cur_pobj->m1);
         if (rnd != 0) {
@@ -131,7 +135,7 @@ void pppKeBornRnd(void* owner, W2417Prm* prm_, W2417Ctx* c)
 namespace n001f5cb0 {
 void func_001f5cb0(u8* self, u8* t) asm("func_001f5cb0");
 void func_001f5cb0(u8* self, u8* t) {
-    *(s16*)(self + **(s32**)(t + 12) + 0xa0) = 0;
+    *(s16*)&((PppObj*)self)->work[*((PppCmd*)t)->offs] = 0;
 }
 }  // namespace n001f5cb0
 
@@ -196,12 +200,12 @@ void pppKeBornRnd2(u8* a0, Ev001f* e, u8* a2)
 {
     if (D_01d9eab4) return;
     if (ppp_stop) return;
-    if (*(u64*)(ppp_part_mng + 168) & 0xff0000ff00ULL) return;
+    if (((PppState*)ppp_part_mng)->flags & 0xff0000ff00ULL) return;
     if (e->f13 == 255) return;
     if ((KeVu0RndI() >> 8) & e->f13) return;
     if (e->f16 == -1) return;
     if (e->f24 == -1) return;
-    KeBornRnd2(a0, e, (void*)pppKeBornRnd2_Born, a0 + **(u32**)(a2 + 12) + 160, e->f4, e->f14, e->f12);
+    KeBornRnd2(a0, e, (void*)pppKeBornRnd2_Born, ((PppObj*)a0)->work + *((PppCmd*)a2)->offs, e->f4, e->f14, e->f12);
 }
 }  // namespace n001f5df8
 
@@ -209,7 +213,7 @@ void pppKeBornRnd2(u8* a0, Ev001f* e, u8* a2)
 namespace n001f5ef8 {
 void func_001f5ef8(u8* self, u8* t) asm("func_001f5ef8");
 void func_001f5ef8(u8* self, u8* t) {
-    *(s16*)(self + **(s32**)(t + 12) + 0xa0) = 0;
+    *(s16*)&((PppObj*)self)->work[*((PppCmd*)t)->offs] = 0;
 }
 }  // namespace n001f5ef8
 
@@ -264,16 +268,32 @@ s32 KeVu0RndI(void) asm("KeVu0RndI");
 // vu_const_5f_d
 void KeBornRnd2(void*, void*, void (*)(), void*, s32, u32, u32) asm("KeBornRnd2");
 /*TARGET 001f6030*/
+// pppKeBornRnd3 input record.
+struct BornRnd3In {
+    u8 pad_0[4];
+    s16 field_4;    // 0x4
+    u8 field_6;     // 0x6
+    u8 field_7;     // 0x7, random mask (255 = never)
+    u8 field_8;     // 0x8
+    u8 pad_9[3];
+    s32 field_c;    // 0xc, -1 = off
+    u8 pad_10[4];
+    s32 field_14;   // 0x14, -1 = off
+};
+PPP1FB_CHECK(BornRnd3In, field_7, 0x7);
+PPP1FB_CHECK(BornRnd3In, field_c, 0xc);
+PPP1FB_CHECK(BornRnd3In, field_14, 0x14);
 void pppKeBornRnd3(u8* p, u8* e, u8* c) asm("pppKeBornRnd3");
 void pppKeBornRnd3(u8* p, u8* e, u8* c) {
     if (D_01d9eab4) return;
     if (ppp_stop) return;
-    if (*(u64*)(ppp_part_mng + 168) & 0xff0000ff00ull) return;
-    if (e[7] == 255) return;
-    if ((KeVu0RndI() >> 8) & e[7]) return;
-    if (*(s32*)(e + 12) == -1) return;
-    if (*(s32*)(e + 20) == -1) return;
-    KeBornRnd2(p, e, pppKeBornRnd3_Born, p + **(s32**)(c + 12) + 160, *(s16*)(e + 4), e[8], e[6]);
+    BornRnd3In* in = (BornRnd3In*)e;
+    if (((PppState*)ppp_part_mng)->flags & 0xff0000ff00ull) return;
+    if (in->field_7 == 255) return;
+    if ((KeVu0RndI() >> 8) & in->field_7) return;
+    if (in->field_c == -1) return;
+    if (in->field_14 == -1) return;
+    KeBornRnd2(p, e, pppKeBornRnd3_Born, ((PppObj*)p)->work + *((PppCmd*)c)->offs, in->field_4, in->field_8, in->field_6);
 }
 }  // namespace n001f6030
 
@@ -281,7 +301,7 @@ void pppKeBornRnd3(u8* p, u8* e, u8* c) {
 namespace n001f6130 {
 void func_001f6130(u8* self, u8* t) asm("func_001f6130");
 void func_001f6130(u8* self, u8* t) {
-    *(s16*)(self + **(s32**)(t + 12) + 0xa0) = 0;
+    *(s16*)&((PppObj*)self)->work[*((PppCmd*)t)->offs] = 0;
 }
 }  // namespace n001f6130
 

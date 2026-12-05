@@ -17,6 +17,7 @@
 #include "../worldmap/rootwindow.hpp"
 #include "../worldmap/messagewidget.hpp"
 #include "../ohori/sebank.hpp"
+#include "unit_002be020_structs.hpp"
 
 // ---- 002be020 from src/anon/auto80_199_queue.cpp
 namespace n002be020 {
@@ -43,7 +44,7 @@ u32 func_002be020(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
     u32 off = s19 << 2;
     off = off + s17;
-    *(u32*)(off + 44) = s16;
+    ((worldmap::Libretto*)off)->field_2c[0] = s16;
 
     return func_002edfa8(s17 + 8, s16);
 }
@@ -62,7 +63,7 @@ void worldmap__Libretto__leaveObj(u8* p, s32 i) {
     u8** slot = (u8**)((u8*)(i * 4) + (u32)p + 44);
     if (*slot) {
         menu__Widget__unlink(p + 8, *slot);
-        if (*slot) (*(VFn*)(*(u8**)*slot + 4))(*slot);
+        if (*slot) (((worldmap::LibrettoChild*)*slot)->vt[1])(*slot);
         *slot = 0;
     }
     if (!func_002be5b8(p)) {
@@ -92,11 +93,11 @@ void menu__ObjWidget__startMotion(u32, u32, f32) asm("menu__ObjWidget__startMoti
 void menu__ObjWidget__pushMotion(u32, u32, f32) asm("menu__ObjWidget__pushMotion");
 void worldmap__Libretto__startMotion(u8* o, s32 idx, u32* list, s32 n) asm("worldmap__Libretto__startMotion");
 void worldmap__Libretto__startMotion(u8* o, s32 idx, u32* list, s32 n) {
-    u32 t = ((u32*)(o + 44))[idx];
-    menu__ObjWidget__startMotion(t, *(u32*)(bar_find_nth(*(u32*)(o + 104), -1, list[0]) + 8), 0.0f);
+    u32 t = ((worldmap::Libretto*)o)->field_2c[idx];
+    menu__ObjWidget__startMotion(t, ((U2BE020_BarEntry*)bar_find_nth(((worldmap::Libretto*)o)->field_68, -1, list[0]))->field_8, 0.0f);
     s32 i;
     for (i = 1; i < n; i++) {
-        menu__ObjWidget__pushMotion(t, *(u32*)(bar_find_nth(*(u32*)(o + 104), -1, list[i]) + 8), 0.0f);
+        menu__ObjWidget__pushMotion(t, ((U2BE020_BarEntry*)bar_find_nth(((worldmap::Libretto*)o)->field_68, -1, list[i]))->field_8, 0.0f);
     }
 }
 }  // namespace n002be190
@@ -114,7 +115,7 @@ void worldmap__Libretto__pushMotion(u32 a0, u32 a1, u32 a2, s32 a3, u32 a4, u32 
     off = off + a0;
 
     u32 s19 = a0;
-    u32 s18 = *(u32*)(off + 44);
+    u32 s18 = ((worldmap::Libretto*)off)->field_2c[0];
 
     if (a3 <= 0) {
         return;
@@ -125,10 +126,10 @@ void worldmap__Libretto__pushMotion(u32 a0, u32 a1, u32 a2, s32 a3, u32 a4, u32 
     u32 a2v = *(u32*)s17;
 
 L290:
-    u32 h = bar_find_nth(*(u32*)(s19 + 104), -1, a2v);
+    u32 h = bar_find_nth(((worldmap::Libretto*)s19)->field_68, -1, a2v);
     s16 = s16 - 1;
     s17 = s17 + 4;
-    menu__ObjWidget__pushMotion(s18, *(u32*)(h + 8), 0.0f);
+    menu__ObjWidget__pushMotion(s18, ((U2BE020_BarEntry*)h)->field_8, 0.0f);
     if (s16 != 0) {
         a2v = *(u32*)s17;
         goto L290;
@@ -156,7 +157,7 @@ namespace n002be318 {
 void entry_set_vec4(u32 a0, u32 a1, kn::FVector* a2) asm("_Z14entry_set_vec4jjPN2kn7FVectorE");
 void entry_set_vec4(u32 a0, u32 a1, kn::FVector* a2) {
     u32 p = (a1 << 2) + a0;
-    kn::FVector* dst = (kn::FVector*)(*(u32*)(p + 44) + 0x210);
+    kn::FVector* dst = (kn::FVector*)((U2BE020_ObjWidget*)((worldmap::Libretto*)p)->field_2c[0])->vec;
     *dst = *a2;
 }
 }  // namespace n002be318
@@ -182,26 +183,26 @@ void worldmap__Libretto__start(u32 a) {
 
 // ---- 002be3a8 from src/anon/tiny_wrappers_imp.cpp
 namespace n002be3a8 {
-extern u8 worldmap_libretto_current asm("worldmap_libretto_current");
+extern u32 worldmap_libretto_current asm("worldmap_libretto_current");
 u32 worldmap__Libretto__exec(u32, u32, u32, u32) asm("_Z24worldmap__Libretto__execjjjj");
 u32 worldmap__Libretto__execThread(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30worldmap__Libretto__execThreadjjjj");
 u32 worldmap__Libretto__execThread(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r5 = r4;
-    r4 = *(u32*)((u32)&worldmap_libretto_current);
+    r4 = worldmap_libretto_current;
     return worldmap__Libretto__exec(r4, r5, r6, r7);
 }
 }  // namespace n002be3a8
 
 // ---- 002be3c8 from src/anon/tiny_auto80_queue.cpp
 namespace n002be3c8 {
-extern u8 worldmap_libretto_current asm("worldmap_libretto_current");
+extern u32 worldmap_libretto_current asm("worldmap_libretto_current");
 u32 func_00105110(...) asm("func_00105110");
 u32 worldmap__Libretto__dtor(...) asm("worldmap__Libretto__dtor");
 void func_002be3c8(u32 a0) asm("_Z13func_002be3c8j");
 void func_002be3c8(u32 a0) {
     u32 r4 = a0, r15, r16;
-    r16 = *(u32*)((u32)&worldmap_libretto_current);
+    r16 = worldmap_libretto_current;
     r4 = r16;
     if (r16 != 0u) {
     u32 (*fp_call4_002bdac8)(u32) = (u32(*)(u32))worldmap__Libretto__dtor;
@@ -215,13 +216,13 @@ void func_002be3c8(u32 a0) {
 
 // ---- 002be408 from src/anon/tiny_wrappers_imp.cpp
 namespace n002be408 {
-extern u8 worldmap_libretto_current asm("worldmap_libretto_current");
+extern u32 worldmap_libretto_current asm("worldmap_libretto_current");
 u32 worldmap__Libretto__parse(u32, u32, u32, u32) asm("_Z25worldmap__Libretto__parsejjjj");
 u32 func_002be408(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002be408jjjj");
 u32 func_002be408(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r5 = r4;
-    r4 = *(u32*)((u32)&worldmap_libretto_current);
+    r4 = worldmap_libretto_current;
     return worldmap__Libretto__parse(r4, r5, r6, r7);
 }
 }  // namespace n002be408
@@ -279,12 +280,12 @@ extern void* YS_CACHE_BUFF_Alloc(char const*, s32) asm("_ZN2YS10CACHE_BUFF5Alloc
 namespace worldmap {
 void Libretto::waitFlush() {
     u8* s0 = (u8*)this;
-    u32 t7 = *(u32*)(s0 + 4);
-    YS__CACHE_BUFF__WaitFlush(*(u32*)(t7 + 16));
-    s8 t = *(s8*)(s0 + 64);
+    u32 t7 = ((Libretto*)s0)->slot;
+    YS__CACHE_BUFF__WaitFlush(((U2BE020_LibrettoSlot*)t7)->field_10);
+    s8 t = *(s8*)&((Libretto*)s0)->field_40;
     if (t != 0) {
-        u32 v = (u32)YS_CACHE_BUFF_Alloc((char const*)(s0 + 64), -1);
-        *(u32*)(s0 + 104) = v;
+        u32 v = (u32)YS_CACHE_BUFF_Alloc((char const*)&((Libretto*)s0)->field_40, -1);
+        ((Libretto*)s0)->field_68 = v;
     }
 }
 }  // namespace worldmap
@@ -297,7 +298,7 @@ void SOUND__voicePlay(u32, u32, s32, s32) asm("SOUND__voicePlay");
 void worldmap__Libretto__playVoice(u8* p, u32 x) asm("worldmap__Libretto__playVoice");
 void worldmap__Libretto__playVoice(u8* p, u32 x) {
     func_002baa60(p);
-    u32* r = bar_find_nth(*(u32*)(p + 104), -1, x);
+    u32* r = bar_find_nth(((worldmap::Libretto*)p)->field_68, -1, x);
     SOUND__voicePlay(r[2], r[3], 16383, 64);
 }
 }  // namespace n002be568
@@ -383,7 +384,7 @@ u32 func_002be6f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002be6f0jjjj");
 u32 func_002be6f0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
     r14 = (u32)((s32)0u + (1));
-    *(u8*)((u32)&dk_wm_common_world_map) = (u8)r14;
+    dk_wm_common_world_map = (u8)r14;
     u32 (*fp_call0_002ba390)() = func_002ba390;
     r2 = fp_call0_002ba390();
     u32 (*fp_call0_002f1808)() = YS__LANDING__Init;
@@ -404,7 +405,7 @@ u32 dk__WM_COMMON__exit(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call0_002f1850();
     u32 (*fp_call0_002c2458)() = func_002c2458;
     r2 = fp_call0_002c2458();
-    *(u8*)((u32)&dk_wm_common_world_map) = (u8)0u;
+    dk_wm_common_world_map = (u8)0u;
     return r2;
 }
 }  // namespace n002be720
@@ -424,7 +425,7 @@ void func_002be760(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    *(u8*)((u32)a0 + (428)) = (u8)v;
+    ((U2BE020_Flag1ac*)a0)->field_1ac = (u8)v;
 }
 }  // namespace n002be760
 
@@ -436,7 +437,7 @@ void worldmap__Obj__ctor_2(u8* p, u32 a, u32 b) asm("worldmap__Obj__ctor_2");
 void worldmap__Obj__ctor_2(u8* p, u32 a, u32 b) {
     YS__BTLOBJ__ctor_base(p, a, 4, b);
     *(void**)p = &D_00361810;
-    *(u32*)(p + 1416) |= 0x40000000;
+    ((U2BE020_Obj*)p)->flags_588 |= 0x40000000;
 }
 }  // namespace n002be770
 
@@ -448,7 +449,7 @@ void worldmap__Obj__ctor(u8* p, u32 a, u32 b) asm("worldmap__Obj__ctor");
 void worldmap__Obj__ctor(u8* p, u32 a, u32 b) {
     YS__BTLOBJ__ctor_base(p, a, 4, b);
     *(void**)p = D_00361810;
-    *(u32*)(p + 0x588) |= 0x40000000;
+    ((U2BE020_Obj*)p)->flags_588 |= 0x40000000;
 }
 }  // namespace n002be7b8
 
@@ -494,7 +495,7 @@ void* worldmap__Obj__next(void* p) asm("worldmap__Obj__next");
 void* worldmap__Obj__next(void* p)
 {
     while ((p = YS__OBJ__Each(p)) != 0) {
-        if (*(u32*)((u8*)p + 0x588) & 0x40000000) return p;
+        if (((U2BE020_Obj*)p)->flags_588 & 0x40000000) return p;
     }
     return 0;
 }
@@ -519,7 +520,7 @@ typedef void (*VFn)(void*);
 void worldmap__Obj__applyStateAll(void) asm("worldmap__Obj__applyStateAll");
 void worldmap__Obj__applyStateAll(void) {
     void* o = 0;
-    while ((o = worldmap__Obj__next(o)) != 0) (*(VFn*)(*(u8**)o + 124))(o);
+    while ((o = worldmap__Obj__next(o)) != 0) (((U2BE020_VObj*)o)->vt[31])(o);
     worldmap__Course__applyStateAll();
 }
 }  // namespace n002be9b0
@@ -529,7 +530,7 @@ namespace n002bea00 {
 extern u8 D_00361899 asm("D_00361899");
 void worldmap__Manager__readPackEnable(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z33worldmap__Manager__readPackEnablejjjj");
 void worldmap__Manager__readPackEnable(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u8*)((u32)&D_00361899) = (u8)0;
+    D_00361899 = (u8)0;
 }
 }  // namespace n002bea00
 
@@ -660,8 +661,7 @@ void worldmap__Manager__exit() {
     v0 = func_002c61c0(v0);
     v0 = func_002bf2f8();
     if (v0 != 0) {
-        u32 vt = *(u32*)v0;
-        void (*fn)(u32) = (void (*)(u32))*(u32*)(vt + 4);
+        void (*fn)(u32) = (void (*)(u32))((U2BE020_VObj*)v0)->vt[1];
         fn(v0);
     }
     dk__WM_COMMON__exit();

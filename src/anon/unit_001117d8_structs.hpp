@@ -33,11 +33,19 @@ struct FdObj {
     u8 pad_b74[0xb7c - 0xb74];
     u32 flags;                    // +0xb7c  (0x400 system wish dir, 0x1000 no follow enemy, 0x10000 has target)
     u8 pad_b80[0xbe0 - 0xb80];
-    u8 field_be0[0xcd0 - 0xbe0];  // +0xbe0  (address returned by kn__Friend__getFieldBe0)
+    union {
+        u8 field_be0[0xcd0 - 0xbe0];  // +0xbe0  (address returned by kn__Friend__getFieldBe0)
+        struct {
+            u8 pad_be0[0xc00 - 0xbe0];
+            f32 movement[4];      // +0xc00  (w at +0xc0c: speed, compared with kn__Friend__getMoveSpeed)
+        } be0;
+    };
     s32 field_cd0;                // +0xcd0
     u8 pad_cd4[0xcd8 - 0xcd4];
     u32 field_cd8;                // +0xcd8
-    u8 pad_cdc[0xcf4 - 0xcdc];
+    u8 pad_cdc[0xcec - 0xcdc];
+    u32 field_cec;                // +0xcec  (set from the damage record's +0x10 object)
+    u8 pad_cf0[0xcf4 - 0xcf0];
     u32 field_cf4;                // +0xcf4
     u32 to_script;                // +0xcf8
     u32 call_from_script;         // +0xcfc  (function pointer)
@@ -56,6 +64,9 @@ U1117D8_CHECK(FdObj, flags, 0xb7c);
 U1117D8_CHECK(FdObj, field_be0, 0xbe0);
 U1117D8_CHECK(FdObj, field_cd0, 0xcd0);
 U1117D8_CHECK(FdObj, field_cd8, 0xcd8);
+U1117D8_CHECK(FdObj, field_cec, 0xcec);
+typedef char check_FdObj_movement[(offsetof(FdObj, be0.movement) == 0xc00) ? 1 : -1];
+typedef char check_FdObj_size[(sizeof(FdObj) == 0xd00) ? 1 : -1];
 U1117D8_CHECK(FdObj, field_cf4, 0xcf4);
 U1117D8_CHECK(FdObj, to_script, 0xcf8);
 U1117D8_CHECK(FdObj, call_from_script, 0xcfc);

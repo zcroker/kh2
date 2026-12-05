@@ -1,0 +1,25 @@
+// Struct layouts used by src/anon/unit_00247ff0.cpp (Tz MUMI / TRTE sub-menus).
+// dk::Sprite and dk::SpriteMessage are in src/harata/libdk/sprite.hpp.
+#ifndef UNIT_00247FF0_STRUCTS_HPP
+#define UNIT_00247FF0_STRUCTS_HPP
+
+#include "../common/types.h"
+#include <stddef.h>
+
+#define U247FF0_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
+
+// YI::SEQUENCE (embedded in a dk::Sprite at 0x18): flag word at 0xb8.
+struct U247FF0_Seq {
+    u8 pad_0[0xb8];
+    u32 flags;              // 0xb8
+};
+U247FF0_CHECK(U247FF0_Seq, flags, 0xb8);
+
+// Object at D_0035ed60: the word at 0x08 is passed to func_00139d78 and func_0023e9b0.
+struct U247FF0_Ed60 {
+    u8 pad_0[8];
+    s32 field_8;            // 0x08
+};
+U247FF0_CHECK(U247FF0_Ed60, field_8, 0x8);
+
+#endif

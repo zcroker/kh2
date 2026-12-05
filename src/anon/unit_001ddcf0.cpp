@@ -12,6 +12,7 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_001ddcf0_structs.hpp"
 
 // 001ddcf0 (was gap)
 namespace n001ddcf0 {
@@ -108,7 +109,7 @@ void ryj__PAX__init(u32 x0, u32 x1, u32, u32) {
     u8* a1 = (u8*)x1;
     a0->f0 = (u32)a1;
     a0->f4 = (u32)(a1 + 16);
-    func_001dc010((u8*)a0 + 8, (u8*)(*(u32*)(a1 + 12) + (u32)a1));
+    func_001dc010((u8*)a0 + 8, (u8*)(((U1DDCF0_PaxData*)a1)->effect_off + (u32)a1));
     LList2* l = &D_01d9e348;
     if (l->tail == 0) {
         l->tail = a0;
@@ -245,7 +246,7 @@ u32 ryj__PAX__start(u32** o, u32 id) {  // scan_list_by_half
     s32 i;
     for (i = 0; i < n; i++) {
         u8* e = (u8*)o[1] + i * 80;
-        if (*(u16*)(e + 2) == id) {
+        if (((U1DDCF0_PaxEntry*)e)->id == id) {
             r = ryj__PAX__create_user(o, e);
             break;
         }
@@ -289,7 +290,7 @@ void ryj__PAX__create_user(u8**, u8*, u32, u32, u32, u32) asm("ryj__PAX__create_
 void ryj__PAX__start_group(u8** p, u32 k, u32 c, u32 d, u32 e, u32 f) asm("ryj__PAX__start_group");
 void ryj__PAX__start_group(u8** p, u32 k, u32 c, u32 d, u32 e, u32 f)
 {
-    s32 n = *(s32*)(p[0] + 8);
+    s32 n = ((U1DDCF0_PaxHeader*)p[0])->count;
     for (s32 i = 0; i < n; i++) {
         u8* x = p[1] + i * 80;
         if (x[4] == k) ryj__PAX__create_user(p, x, c, d, e, f);
@@ -302,15 +303,15 @@ namespace n001de2e0 {
 /*TARGET 001de2e0*/
 s32 func_001de2e0(u32 a0, u64 a1) asm("_Z13func_001de2e0jy");
 s32 func_001de2e0(u32 a0, u64 a1) {
-    s32 t5 = *(s32*)(u32)(*(u32*)(u32)(a0 + 0) + 8);
+    s32 t5 = ((U1DDCF0_PaxHeader*)((U1DDCF0_PaxSet*)a0)->hdr)->count;
     s32 t6 = 0;
     if (t5 > 0) {
-        u32 v0 = *(u32*)(u32)(a0 + 4);
+        u32 v0 = ((U1DDCF0_PaxSet*)a0)->entries;
         while (1) {
-            u64 t7 = *(u64*)(u32)(v0 + 8);
+            u64 t7 = ((U1DDCF0_PaxEntry*)v0)->mask;
             t7 = (u64)(t7 & a1);
             if (a1 == t7) {
-                return (s32)(*(u16*)(u32)(v0 + 2));
+                return (s32)(((U1DDCF0_PaxEntry*)v0)->id);
             }
             t6 = (s32)(t6 + 1);
             if (t6 < t5) {
@@ -389,18 +390,18 @@ void ryj__PAX__kill_group(u32 a0, u32 a1) asm("_Z20ryj__PAX__kill_groupjj");
 void ryj__PAX__kill_group(u32 a0, u32 a1) {
     u32 s2 = a1;
     u32 s3 = a0;
-    u32 s0 = *(u32*)(a0 + 12);
+    u32 s0 = ((U1DDCF0_PaxManager*)a0)->users;
     if (s0 == 0) {
         return;
     }
 
     while (1) {
-        u32 t6 = *(u32*)(s0 + 68);
-        u32 t7 = *(u8*)(t6 + 4);
-        u32 s1 = *(u32*)(s0 + 96);
+        u32 t6 = ((U1DDCF0_PaxUser*)s0)->entry;
+        u32 t7 = ((U1DDCF0_PaxEntry*)t6)->group;
+        u32 s1 = ((U1DDCF0_PaxUser*)s0)->next;
         if (t7 == s2) {
             list_unlink_node(s3 + 12, s0);  // list_unlink_node
-            func_001dc920(*(u32*)(s0 + 64));
+            func_001dc920(((U1DDCF0_PaxUser*)s0)->effect);
             ryj__PAX__watch(s0);
         }
         if (s1 != 0) {
@@ -513,11 +514,11 @@ void f1de590_update(u8*) asm("ryj__PAX__MANAGER__exec");
 /*TARGET 001de590*/
 void ryj__PAX__MANAGER__update_all(u8* p) asm("ryj__PAX__MANAGER__update_all");
 void ryj__PAX__MANAGER__update_all(u8* p) {
-    u8* o = *(u8**)(p + 12);
+    u8* o = (u8*)((U1DDCF0_PaxManager*)p)->users;
     while (o) {
-        u8* nx = *(u8**)(o + 96);
-        if (func_001dc9e0(*(u8**)(o + 64))) {
-            u8 b = (*(s32*)(*(u8**)(o + 64) + 8) >> 26) & 1;
+        u8* nx = (u8*)((U1DDCF0_PaxUser*)o)->next;
+        if (func_001dc9e0((u8*)((U1DDCF0_PaxUser*)o)->effect)) {
+            u8 b = (((U1DDCF0_Effect*)((U1DDCF0_PaxUser*)o)->effect)->flags >> 26) & 1;
             if (!b) {
                 D_00352b58 = o;
                 f1de590_update(o);
@@ -543,11 +544,11 @@ void ryj__PAX__watch(void*) asm("ryj__PAX__watch");
 /*TARGET 001de610*/
 void effect_group_prune_finished(u8* t) asm("effect_group_prune_finished");
 void effect_group_prune_finished(u8* t) {
-    u8* n = *(u8**)(t + 12);
+    u8* n = (u8*)((U1DDCF0_PaxManager*)t)->users;
     while (n) {
-        u8* a = *(u8**)(n + 64);
-        u8 bit = (*(s32*)(a + 8) >> 26) & 1;
-        u8* nx = *(u8**)(n + 96);
+        u8* a = (u8*)((U1DDCF0_PaxUser*)n)->effect;
+        u8 bit = (((U1DDCF0_Effect*)a)->flags >> 26) & 1;
+        u8* nx = (u8*)((U1DDCF0_PaxUser*)n)->next;
         if (!bit) {
             if (get_bit20_of_field8(a)) {  // get_bit20_of_field8
                 list_unlink_node(t + 12, n);  // list_unlink_node
@@ -568,7 +569,7 @@ void ryj__PAX__ExecTask(void) asm("_Z18ryj__PAX__ExecTaskv");
 void ryj__PAX__ExecTask(void) {
     u32 s0 = D_01d9e348;
     while (s0 != 0u) {
-        u32 next = *(u32*)(u32)(s0 + 20);
+        u32 next = ((U1DDCF0_PaxManager*)s0)->next;
         ryj__PAX__MANAGER__update_all(s0);
         s0 = next;
     }
@@ -584,7 +585,7 @@ void effect_groups_prune_all(void) asm("_Z23effect_groups_prune_allv");
 void effect_groups_prune_all(void) {
     u32 s0 = D_01d9e348;
     while (s0 != 0u) {
-        u32 next = *(u32*)(u32)(s0 + 20);
+        u32 next = ((U1DDCF0_PaxManager*)s0)->next;
         effect_group_prune_finished(s0);
         s0 = next;
     }
@@ -600,7 +601,7 @@ void ryj__PAX__WatchTaskFinalizer(void) asm("_Z28ryj__PAX__WatchTaskFinalizerv")
 void ryj__PAX__WatchTaskFinalizer(void) {
     u32 s0 = D_01d9e348;
     while (s0 != 0u) {
-        u32 next = *(u32*)(u32)(s0 + 20);
+        u32 next = ((U1DDCF0_PaxManager*)s0)->next;
         ryj__PAX__ensure(s0);
         s0 = next;
     }
@@ -617,7 +618,7 @@ u32 ryj__PAX__Setup(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15ryj__PAX__Setupjjjj
 // 0x001ddcb0: definition moved into src/anon/unit_001dd920.cpp
 
 u32 ryj__PAX__Setup(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return ryj__EFFECT_DATA__Setup(((u32)(((u32)(*(u32*)((u32)(a0) + 12u)))) + (u32)(a0)), a1, a2, a3);
+    return ryj__EFFECT_DATA__Setup((((U1DDCF0_PaxData*)a0)->effect_off + (u32)(a0)), a1, a2, a3);
 }
 }  // namespace n001de750
 
@@ -627,7 +628,7 @@ u32 ryj__EFFECT_DATA__Shift(u32, u32, u32, u32) asm("_Z23ryj__EFFECT_DATA__Shift
 /*TARGET 001de770*/
 u32 ryj__PAX__Shift(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15ryj__PAX__Shiftjjjj");
 u32 ryj__PAX__Shift(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return ryj__EFFECT_DATA__Shift(((u32)(((u32)(*(u32*)((u32)(a0) + 12u)))) + (u32)(a0)), ((u32)(((u32)(*(u32*)((u32)(a0) + 12u)))) + (u32)(a1)), a2, a3);
+    return ryj__EFFECT_DATA__Shift((((U1DDCF0_PaxData*)a0)->effect_off + (u32)(a0)), (((U1DDCF0_PaxData*)a0)->effect_off + (u32)(a1)), a2, a3);
 }
 }  // namespace n001de770
 

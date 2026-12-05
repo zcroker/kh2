@@ -21,11 +21,12 @@
 #include "../tozawa/layfile.hpp"
 #include "../tozawa/file_address_layout.hpp"
 #include "../tozawa/mcard.hpp"
+#include "unit_0023c968_structs.hpp"
 
 // 0023c968 (was gap)
 namespace n0023c968 {
 u32 func_0023c968(u8* p) asm("func_0023c968");
-u32 func_0023c968(u8* p) { return (u32)(*(s32*)(p + 56) - 2) < 2; }
+u32 func_0023c968(u8* p) { return (u32)(((U23C968_Layout*)p)->state - 2) < 2; }
 }  // namespace n0023c968
 
 // 0023c978 (was src/anon/auto80_199_queue.cpp)
@@ -41,22 +42,22 @@ u32 YI__LAYOUT__GetLoopMode(void* a0) {
     s2 = (u8*)a0;
     s3 = 0;
 
-    s1 = (u8*)(*(u32*)(s2 + 0x14) + (*(u32*)(s2 + 0x4c) * 20u));
-    s0 = (u8*)(*(u32*)(s2 + 0x10) + ((u32)*(u16*)(s1 + 0) * 24u));
+    s1 = (u8*)(((U23C968_Layout*)s2)->anim_tab + (((U23C968_Layout*)s2)->anim_index * 20u));
+    s0 = (u8*)(((U23C968_Layout*)s2)->seq_tab + ((u32)((U23C968_AnimRec*)s1)->first * 24u));
 
-    if (*(u16*)(s1 + 2) != 0) {
+    if (((U23C968_AnimRec*)s1)->count != 0) {
         for (;;) {
             u32 idx;
             u32 v0;
 
-            idx = *(u32*)(s0 + 4);
-            v0 = func_00239d30((void*)(*(u32*)(s2 + 0x2c) + (idx * 344u)), *(u32*)(s0 + 8));
+            idx = ((U23C968_SeqRec*)s0)->seq_index;
+            v0 = func_00239d30((void*)(((U23C968_Layout*)s2)->field_2c + (idx * 344u)), ((U23C968_SeqRec*)s0)->field_8);
             s0 += 24;
             if (v0 != 0) {
                 return 1;
             }
             s3 += 1;
-            if (s3 < (s32)*(u16*)(s1 + 2)) {
+            if (s3 < (s32)((U23C968_AnimRec*)s1)->count) {
                 continue;
             }
             break;
@@ -72,14 +73,14 @@ namespace n0023ca30 {
 /*TARGET 0023ca30*/
 u32 func_0023ca30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023ca30jjjjjjjj");
 u32 func_0023ca30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 n = *(u32*)(a0 + 76);
+    u32 n = ((U23C968_Layout*)a0)->anim_index;
     u32 scale = 20;
-    u32 base = *(u32*)(a0 + 20);
+    u32 base = ((U23C968_Layout*)a0)->anim_tab;
     a1 <<= 2;
     n *= scale;
     n += base;
     a1 += n;
-    return *(u32*)(a1 + 8);
+    return ((U23C968_AnimRec*)a1)->field_8[0];
 }
 }  // namespace n0023ca30
 
@@ -87,8 +88,8 @@ u32 func_0023ca30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n0023ca58 {
 void func_0023ca58(u8* p, s32* x, s32* y) asm("func_0023ca58");
 void func_0023ca58(u8* p, s32* x, s32* y) {
-    *x = *(s32*)(p + 84);
-    *y = *(s32*)(p + 88);
+    *x = ((U23C968_Layout*)p)->x;
+    *y = ((U23C968_Layout*)p)->y;
 }
 }  // namespace n0023ca58
 
@@ -102,8 +103,8 @@ void func_0023ca70(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023ca70jjjj");
 
 void func_0023ca70(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a3;
-    *(u32*)((u32)a0 + (84)) = a1;
-    *(u32*)((u32)a0 + (88)) = a2;
+    ((U23C968_Layout*)a0)->x = a1;
+    ((U23C968_Layout*)a0)->y = a2;
 }
 }  // namespace n0023ca70
 
@@ -159,7 +160,7 @@ void YI__LAYOUT__Control(W283_WT* p, u32, u32, u32) {
     s32 busy = 0;
     for (s32 i = 0; i < p->count; i++, e += 24) {
         u8* o = p->arr + i * 344;
-        if ((f32)*(s32*)(e + 12) <= p->t1) {
+        if ((f32)((U23C968_SeqRec*)e)->start <= p->t1) {
             YI__SEQUENCE__Control(o);
             if (W283_GetPlayMode(o)) busy = 1;
         } else {
@@ -191,7 +192,7 @@ void YI__LAYOUT__Draw(P265* p) {
     if (p->st < 0) return;
     if (p->st < 2) return;
     if (p->st >= 4) return;
-    { s32 k = p->sel * 20; u8* r = p->recs; it = (I265*)(p->tbl + *(u16*)(r + k) * 24); }
+    { s32 k = p->sel * 20; u8* r = p->recs; it = (I265*)(p->tbl + ((U23C968_AnimRec*)(r + k))->first * 24); }
     YI__IMAGE_CACHE__Clear();  // clear_64_entries_24
     last = -1;
     for (i = 0; i < p->cnt; i++, it++) {
@@ -217,7 +218,7 @@ namespace n0023cd58 {
 extern u32 yi_vibration_vtable asm("yi_vibration_vtable");
 void func_0023cd58(u32 a0) asm("func_0023cd58");
 void func_0023cd58(u32 a0) {
-    *(u32*)((u32)a0 + (0)) = (u32)&yi_vibration_vtable;
+    ((U23C968_VObj*)a0)->vt = (u32)&yi_vibration_vtable;
 }
 }  // namespace n0023cd58
 
@@ -230,7 +231,7 @@ void func_0023cd68(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    *(u32*)((u32)a0 + (0)) = (u32)&yi_vibration_vtable;
+    ((U23C968_VObj*)a0)->vt = (u32)&yi_vibration_vtable;
 }
 }  // namespace n0023cd68
 
@@ -239,7 +240,7 @@ namespace n0023cd78 {
 extern u32 yi_vibration_vtable asm("yi_vibration_vtable");
 void func_0023cd78(u32 a0) asm("func_0023cd78");
 void func_0023cd78(u32 a0) {
-    *(u32*)((u32)a0 + (0)) = (u32)&yi_vibration_vtable;
+    ((U23C968_VObj*)a0)->vt = (u32)&yi_vibration_vtable;
 }
 }  // namespace n0023cd78
 
@@ -248,7 +249,7 @@ namespace n0023cd88 {
 extern u32 yi_vibration_vtable asm("yi_vibration_vtable");
 void func_0023cd88(u32 a0) asm("func_0023cd88");
 void func_0023cd88(u32 a0) {
-    *(u32*)((u32)a0 + (0)) = (u32)&yi_vibration_vtable;
+    ((U23C968_VObj*)a0)->vt = (u32)&yi_vibration_vtable;
 }
 }  // namespace n0023cd88
 
@@ -265,7 +266,7 @@ u32 YI__VIBRATION__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u
 u32 YI__VIBRATION__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&yi_vibration_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((U23C968_VObj*)r4)->vt = r15;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n0023cd98

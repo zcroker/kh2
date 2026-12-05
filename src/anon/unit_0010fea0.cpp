@@ -1,5 +1,6 @@
 // Linked unit 0x0010fea0-0x001109c8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "unit_001117d8_structs.hpp"  // FdObj (kn::Friend)
 #include "../tozawa/cmenu_top.hpp"
 #include <stdarg.h>
 #include "../naka/libkn/friend.hpp"
@@ -245,19 +246,19 @@ static inline f32 vlen(void* v) {
 void kn__Friend__followPlayer(u8* p) asm("kn__Friend__followPlayer");
 void kn__Friend__followPlayer(u8* p) {
     func_0010e810(p, p + 2944);
-    switch (*(s32*)(p + 2924)) {
+    switch (((FdObj*)p)->field_b6c) {
     case 12:
     case 15:
     case 16:
-        if (kn__Friend__getMoveSpeed(p, 1) < *(f32*)(p + 3084)) {  // float2_get_by_index
+        if (kn__Friend__getMoveSpeed(p, 1) < ((FdObj*)p)->be0.movement[3]) {  // float2_get_by_index
             f32 l = vlen(kn_friend_party_chara + 0x860);
-            if (*(f32*)(p + 3084) < l) *(f32*)(p + 3084) = l + 2.0f;
+            if (((FdObj*)p)->be0.movement[3] < l) ((FdObj*)p)->be0.movement[3] = l + 2.0f;
         }
         break;
     case 13:
-        if (kn__Friend__getMoveSpeed(p, 1) < *(f32*)(p + 3084)) {  // float2_get_by_index
+        if (kn__Friend__getMoveSpeed(p, 1) < ((FdObj*)p)->be0.movement[3]) {  // float2_get_by_index
             f32 l = vlen(kn_friend_party_chara + 0x860);
-            if (*(f32*)(p + 3084) < l) *(f32*)(p + 3084) = l;
+            if (((FdObj*)p)->be0.movement[3] < l) ((FdObj*)p)->be0.movement[3] = l;
         }
         break;
     }
@@ -281,14 +282,14 @@ u32 kn_friend_can_attack_target(u8* a0) asm("_Z27kn_friend_can_attack_targetPh")
 /*AMBIG*/ void func_00110630(u8* a0);
 void func_00110630(u8* a0) {
     u8* s0 = a0;
-    u32 t6 = *(u32*)(s0 + 2940);
+    u32 t6 = ((FdObj*)s0)->flags;
 
     if ((t6 & 0x1000) == 0) {
         if (kn_friend_can_attack_target(s0) != 0) {
             func_00110618(s0);
             return;
         }
-        t6 = *(u32*)(s0 + 2940);
+        t6 = ((FdObj*)s0)->flags;
     }
 
     if ((t6 & 0x20000) != 0) {
@@ -388,12 +389,18 @@ struct C; struct CVt { void* f0; void* f4; void* f8; void (*f12)(C*); };
 struct C { CVt* vt; };
 void YS__FRIEND___OVR_exec_damage(u8*, u8*) asm("YS__FRIEND___OVR_exec_damage");
 s32 kn__Friend__is_active_enemy_obj(u32) asm("kn__Friend__is_active_enemy_obj");
+// Damage record passed to func_001108f0.
+struct Dmg1108f0 {
+    u8 pad_0[0x10];
+    u32 field_10;       // 0x10, object checked with kn__Friend__is_active_enemy_obj
+};
+typedef char check_Dmg1108f0_field_10[(offsetof(Dmg1108f0, field_10) == 0x10) ? 1 : -1];
 void func_001108f0(u8* p, u8* m) asm("func_001108f0");
 void func_001108f0(u8* p, u8* m) {
-    C* c = *(C**)(p + 2912);
+    C* c = (C*)((FdObj*)p)->personality;
     c->vt->f12(c);
     YS__FRIEND___OVR_exec_damage(p, m);
-    if (*(u32*)(m + 16) && kn__Friend__is_active_enemy_obj(*(u32*)(m + 16))) *(u32*)(p + 3308) = *(u32*)(m + 16);
+    if (((Dmg1108f0*)m)->field_10 && kn__Friend__is_active_enemy_obj(((Dmg1108f0*)m)->field_10)) ((FdObj*)p)->field_cec = ((Dmg1108f0*)m)->field_10;
 }
 }
 
@@ -407,9 +414,9 @@ void kn__Friend___OVR_attack_callback(u8* a0, u32 a1, u32 a2, u32 a3) {
     u32 s1 = a2;
     u32 s2 = a3;
 
-    u32 p = *(u32*)(s0 + 2912);
+    u32 p = (u32)((FdObj*)s0)->personality;
     u32 vtbl = *(u32*)p;
-    u32 fn = *(u32*)(vtbl + 16);
+    u32 fn = ((u32*)vtbl)[4];
     ((void (*)(u32))fn)(p);
 
     YS__PARTY___OVR_attack_callback(s0, s3, s1, s2);

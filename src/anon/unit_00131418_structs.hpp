@@ -146,4 +146,30 @@ struct U131418_MotionRAW {
 };
 U131418_CHECK(U131418_MotionRAW, data, 0x4);
 
+// Relocatable chunk tree node (chunk_tree_rebase, entry_ptr_from_header).
+// type -1: count at +4, child offsets from +8. type 0: table of 144-byte entries.
+struct U131418_ChunkNode {
+    s16 type;                       // 0x00 -1 = group, 0 = table
+    u16 field_2;                    // 0x02
+    s32 count;                      // 0x04 group: child count; table: entry index
+    s32 field_8;                    // 0x08 group: first child offset; table: last entry index
+    u8 pad_c[0x14 - 0xc];
+    s32 entries;                    // 0x14 table: offset of the 144-byte entries
+    u8 pad_18[0x20 - 0x18];
+    s32 field_20;                   // 0x20 table: offset added in entry_ptr_from_header
+};
+U131418_CHECK(U131418_ChunkNode, count, 0x4);
+U131418_CHECK(U131418_ChunkNode, field_8, 0x8);
+U131418_CHECK(U131418_ChunkNode, entries, 0x14);
+U131418_CHECK(U131418_ChunkNode, field_20, 0x20);
+
+// 144-byte entry of a type-0 chunk node; ptr at +116 is rebased.
+struct U131418_ChunkEntry {
+    u8 pad_0[0x74];
+    u32 ptr;                        // 0x74
+    u8 pad_78[0x90 - 0x78];
+};
+U131418_CHECK(U131418_ChunkEntry, ptr, 0x74);
+U131418_SIZE(U131418_ChunkEntry, 0x90);
+
 #endif

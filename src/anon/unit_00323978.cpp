@@ -15,6 +15,7 @@
 #include "../yasui/libys/progress.hpp"
 #include "../tozawa/menu_sound.hpp"
 #include "../global/misc.hpp"
+#include "unit_00323978_structs.hpp"
 
 
 // 00323978 (was src/anon/batch_w270.cpp)
@@ -30,7 +31,7 @@ static inline void w270_init(u8* e) {
     *(void**)e = dk_sprite_vtable;
     func_00239700(e + 24);
     *(void**)e = dk_sprite_message_vtable;
-    *(u32*)(e + 408) = 0;
+    ((dk::SpriteMessageLayout*)e)->field_198 = 0;
 }
 /*TARGET 00323978*/
 // 0x002d6600: definition moved into src/anon/unit_002d62d0.cpp
@@ -101,11 +102,11 @@ u32 Tz__LaySeq__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    ((U323978_VObj*)r16)->vt = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = func_00239870(r4, r5, r6, r7);
     r15 = (u32)&dk_obj2d_vtable;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    ((U323978_VObj*)r16)->vt = r15;
     return r2;
 }
 }  // namespace n00323b50
@@ -120,9 +121,9 @@ void Tz__LaySeq__dtor_delete(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = *(u32*)(u32)&dk_obj2d_heap;
-    u32 p = *(u32*)(base + 20);
-    FnMgr fn = (FnMgr)*(u32*)(*(u32*)p + 4);
+    u32 base = dk_obj2d_heap;
+    u32 p = ((U323978_AllocHolder*)base)->allocator;
+    FnMgr fn = (FnMgr)((U323978_AllocVt*)((U323978_VObj*)p)->vt)->free;
     fn(p, s0);
 }
 }  // namespace n00323b90
@@ -138,11 +139,11 @@ u32 Tz__LaySeqMess__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    ((U323978_VObj*)r16)->vt = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = func_00239870(r4, r5, r6, r7);
     r15 = (u32)&dk_obj2d_vtable;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    ((U323978_VObj*)r16)->vt = r15;
     return r2;
 }
 }  // namespace n00323bf0
@@ -157,9 +158,9 @@ void Tz__LaySeqMess__dtor_delete(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = *(u32*)(u32)&dk_obj2d_heap;
-    u32 p = *(u32*)(base + 20);
-    FnMgr fn = (FnMgr)*(u32*)(*(u32*)p + 4);
+    u32 base = dk_obj2d_heap;
+    u32 p = ((U323978_AllocHolder*)base)->allocator;
+    FnMgr fn = (FnMgr)((U323978_AllocVt*)((U323978_VObj*)p)->vt)->free;
     fn(p, s0);
 }
 }  // namespace n00323c30
@@ -175,11 +176,11 @@ u32 func_00323c90(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    ((U323978_VObj*)r16)->vt = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = func_00239870(r4, r5, r6, r7);
     r15 = (u32)&dk_obj2d_vtable;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    ((U323978_VObj*)r16)->vt = r15;
     return r2;
 }
 }  // namespace n00323c90
@@ -194,9 +195,9 @@ void func_00323cd0(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = *(u32*)(u32)&dk_obj2d_heap;
-    u32 p = *(u32*)(base + 20);
-    FnMgr fn = (FnMgr)*(u32*)(*(u32*)p + 4);
+    u32 base = dk_obj2d_heap;
+    u32 p = ((U323978_AllocHolder*)base)->allocator;
+    FnMgr fn = (FnMgr)((U323978_AllocVt*)((U323978_VObj*)p)->vt)->free;
     fn(p, s0);
 }
 }  // namespace n00323cd0
@@ -212,11 +213,11 @@ u32 Tz__LightCur__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r15 = (u32)&dk_sprite_vtable;
     r16 = r4;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    ((U323978_VObj*)r16)->vt = r15;
     r4 = (u32)((s32)r4 + (24));
     r2 = func_00239870(r4, r5, r6, r7);
     r15 = (u32)&dk_obj2d_vtable;
-    *(u32*)((u32)r16 + (s32)(0)) = r15;
+    ((U323978_VObj*)r16)->vt = r15;
     return r2;
 }
 }  // namespace n00323d30
@@ -231,9 +232,9 @@ void Tz__LightCur__dtor_delete(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = *(u32*)(u32)&dk_obj2d_heap;
-    u32 p = *(u32*)(base + 20);
-    FnMgr fn = (FnMgr)*(u32*)(*(u32*)p + 4);
+    u32 base = dk_obj2d_heap;
+    u32 p = ((U323978_AllocHolder*)base)->allocator;
+    FnMgr fn = (FnMgr)((U323978_AllocVt*)((U323978_VObj*)p)->vt)->free;
     fn(p, s0);
 }
 }  // namespace n00323d70
@@ -264,9 +265,9 @@ void Tz__HelpGra__dtor_delete(u32 self) {
     func_00239870(s0 + 24);
     *(u32*)s0 = addr_D_00347f98();
 
-    u32 base = *(u32*)(u32)&dk_obj2d_heap;
-    u32 p = *(u32*)(base + 20);
-    FnMgr fn = (FnMgr)*(u32*)(*(u32*)p + 4);
+    u32 base = dk_obj2d_heap;
+    u32 p = ((U323978_AllocHolder*)base)->allocator;
+    FnMgr fn = (FnMgr)((U323978_AllocVt*)((U323978_VObj*)p)->vt)->free;
     fn(p, s0);
 }
 }  // namespace n00323e28
@@ -287,7 +288,7 @@ static inline void ctor_323(u8* e) {
     *(u32*)e = (u32)dk_sprite_vtable;
     func_00239700(e + 24);
     *(u32*)e = (u32)dk_sprite_message_vtable;
-    *(u32*)(e + 408) = 0;
+    ((dk::SpriteMessageLayout*)e)->field_198 = 0;
 }
 /*TARGET 00323e98*/
 void func_00323e98(u8* p) asm("func_00323e98");
@@ -322,11 +323,11 @@ static inline void CtorC(u8* q) {
     func_0031a838(q + 12);
     *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
-    *(u32*)(q + 408) = 0;
+    ((dk::SpriteMessageLayout*)q)->field_198 = 0;
     *(u32*)q = (u32)dk_sprite_message_vtable;
 }
 static inline void CtorB(u8* q) {
-    *(u32*)(q + 12) = 0;
+    ((dk::SpriteLayout*)q)->flags = 0;
     *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
 }
@@ -337,7 +338,7 @@ static inline void CtorC2(u8* q) {
     *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
     *(u32*)q = (u32)dk_sprite_message_vtable;
-    *(u32*)(q + 408) = 0;
+    ((dk::SpriteMessageLayout*)q)->field_198 = 0;
 }
 /*TARGET 00323fd8*/
 // Constructs the member objects (vtable chain A -> B -> C) of a 6.5 KB container.
@@ -365,7 +366,7 @@ void func_0031a838(u8*) asm("func_0031a838");
 void func_00239700(u8*) asm("func_00239700");
 // 408-byte element (vtable dk_sprite_vtable, sequence at +24).
 static inline void CtorB(u8* q) {
-    *(u32*)(q + 12) = 0;
+    ((dk::SpriteLayout*)q)->flags = 0;
     *(u32*)q = (u32)dk_sprite_vtable;
     func_00239700(q + 24);
 }
@@ -379,7 +380,7 @@ static inline void CtorC(u8* q) {
     u8* vt = dk_sprite_message_vtable;
     func_00239700(q + 24);
     *(void**)q = vt;
-    *(u32*)(q + 408) = 0;
+    ((dk::SpriteMessageLayout*)q)->field_198 = 0;
 }
 /*TARGET 003241a0*/
 // Constructor of a 38.9 KB container: A[9][8], A, three C, C[9], C[9] (A = 408 bytes, C = 436 bytes).

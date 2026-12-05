@@ -445,13 +445,13 @@ u8* chunk_tree_rebase(u8* p, u32 base) {
     s16 t = *(s16*)p;
     if (t != -1) {
         if (t == 0) {
-            u8* e = p + *(s32*)(p + 20);
-            for (s32 i = 0; i <= *(s32*)(p + 8); i++, e += 144)
-                *(u32*)(e + 116) = (u32)p + (*(u32*)(e + 116) - base);
+            u8* e = p + ((U131418_ChunkNode*)p)->entries;
+            for (s32 i = 0; i <= ((U131418_ChunkNode*)p)->field_8; i++, e += 144)
+                ((U131418_ChunkEntry*)e)->ptr = (u32)p + (((U131418_ChunkEntry*)e)->ptr - base);
         }
     } else {
         u32* q = (u32*)(p + 8);
-        for (u32 i = 0; i < *(u32*)(p + 4); i++) {
+        for (u32 i = 0; i < (u32)((U131418_ChunkNode*)p)->count; i++) {
             u32 off = *q++;
             u32 nb = base + off;
             chunk_tree_rebase(p + off, nb);
@@ -471,10 +471,10 @@ u8* entry_ptr_from_header(u8* p) {  // entry_ptr_from_header
     if (p) {
         s16 t = *(s16*)p;
         if (t != -1) {
-            if (t == 0) return p + (*(s32*)(p + 32) + *(s32*)(p + 4) * 4);
+            if (t == 0) return p + (((U131418_ChunkNode*)p)->field_20 + ((U131418_ChunkNode*)p)->count * 4);
             return 0;
         }
-        return entry_ptr_from_header(p + ((s32*)(p + 4))[*(s32*)(p + 4)]);  // entry_ptr_from_header
+        return entry_ptr_from_header(p + (&((U131418_ChunkNode*)p)->count)[((U131418_ChunkNode*)p)->count]);  // entry_ptr_from_header
     }
     return 0;
 }
@@ -842,11 +842,11 @@ void kn__TEXAnmWork__ctor_base(u8* p) {
         clear_quads_set_flags(e + 16);  // clear_quads_set_flags
         e += 144;
     }
-    *(u32*)(p + 8) = 1;
-    *(u32*)(p + 628) = 0;
-    *(u32*)(p + 632) = 0;
-    *(u32*)(p + 636) = 0;
-    *(u32*)(p + 624) = 0;
+    ((U131418_TEXAnmWork*)p)->base.type = 1;
+    ((U131418_TEXAnmWork*)p)->default_seq = 0;
+    ((U131418_TEXAnmWork*)p)->field_278 = 0;
+    ((U131418_TEXAnmWork*)p)->field_27c = 0;
+    ((U131418_TEXAnmWork*)p)->member_index = 0;
 }
 }  // namespace n00132430
 
@@ -880,11 +880,11 @@ void kn__TEXAnmWork__TEXAnmWork(u8* p) {
         clear_quads_set_flags(e + 16);  // clear_quads_set_flags
         e += 144;
     }
-    *(u32*)(p + 624) = 0;
-    *(u32*)(p + 628) = 0;
-    *(u32*)(p + 632) = 0;
-    *(u32*)(p + 636) = 0;
-    *(u32*)(p + 8) = 1;
+    ((U131418_TEXAnmWork*)p)->member_index = 0;
+    ((U131418_TEXAnmWork*)p)->default_seq = 0;
+    ((U131418_TEXAnmWork*)p)->field_278 = 0;
+    ((U131418_TEXAnmWork*)p)->field_27c = 0;
+    ((U131418_TEXAnmWork*)p)->base.type = 1;
 }
 }  // namespace n001324b8
 
@@ -1518,7 +1518,7 @@ u32 kn__UVScrollWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22kn__UVScroll
 u32 kn__UVScrollWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_uv_scroll_work_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((U131418_VObj*)r4)->vtbl = r15;
     u32 (*fp_call4_001322f0)(u32, u32, u32, u32) = kn__AnimationWork__dtor_base;
     r2 = fp_call4_001322f0(r4, r5, r6, r7);
     return r2;
