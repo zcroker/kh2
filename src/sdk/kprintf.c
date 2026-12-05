@@ -1,4 +1,5 @@
-/* Sony PS2 Runtime Library 3.0.0: libkernl printf (kprintf.o), 0x306ff8-0x3081d0 (the functions before the formatter are in kprintf_00306e48.c). Built with ee-gcc 2.9-991111 -O2 -G0.
+/* Sony PS2 Runtime Library 3.0.0: libkernl printf (kprintf.o), 0x306ff8-0x3081d0 (the functions before the formatter are in kprintf_00306e48.c). Built with ee-gcc 2.9-991111-01 -O2 -G0: its assembler leaves out the hazard nop
+ * between mtc1 and c.eq.s in kprintf_vformat, as the original does (2.9-991111's assembler adds one).
  * Third-party code notice: these functions were rebuilt to match Sony Computer Entertainment's
  * PS2 runtime libraries that the game links. That code is not covered by this project's MIT License.
  * Linked unit (linked_units.tsv). Output goes to the SIO port, the Deci2 console (a 128-byte line
@@ -72,7 +73,6 @@ int kprintf_vformat(OutFn fn, void *arg, int size, const char *fmt, va_list ap)
     int len, flags, width, prec, plen, count, n, padc, left, isstr;
     unsigned long uv;
     float f;
-    float z;
     int c;
 
     end = &buf[31];
@@ -252,10 +252,7 @@ int kprintf_vformat(OutFn fn, void *arg, int size, const char *fmt, va_list ap)
         case 'e':
         case 'f':
             f = __truncdfsf2(*(double *)((ap += 8) - 8));
-            /* the original's assembler emitted no hazard nop between mtc1 and c.eq.s here (but kept the one
-             * after c.eq.s); none of the assemblers at hand does both, so the mtc1 stays under noreorder */
-            __asm__ volatile (".set noreorder\n\tmtc1 $0,%0\n\t.set reorder" : "=f"(z));
-            if (f == z) {
+            if (f == 0.0f) {
                 count += fn(arg, &size, '0');
                 goto next;
             }
