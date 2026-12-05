@@ -1173,11 +1173,11 @@ void func_002c0430(u8* p) {
 // ---- 002c0448 from src/anon/tiny_wrappers_more80_relaxed.cpp
 namespace n002c0448 {
 u32 func_00105110(u32, u32, u32, u32) asm("_Z13func_00105110jjjj");
-extern u8 D_00360000 asm("D_00360000");
+extern u8 D_00361a70 asm("D_00361a70");
 extern u8 worldmap_camera_vtable asm("worldmap_camera_vtable");
 u32 worldmap__LockOnCamera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35worldmap__LockOnCamera__dtor_deletejjjj");
 u32 worldmap__LockOnCamera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)((u32)&D_00360000) + 6768u) = (u32)(0x00000000u);
+    *(u32*)((u32)((u32)&D_00361a70)) = (u32)(0x00000000u);
     *(u32*)((u32)(a0) + 0u) = (u32)((u32)&worldmap_camera_vtable);
     return func_00105110(a0, a1, a2, a3);
 }

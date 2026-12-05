@@ -283,6 +283,7 @@ void Ti__MGOarashi__on_get_prize(u32 x, u32 m, s32 i) {
 
 // 002d2948 (was src/anon/auto80_199_queue.cpp)
 namespace n002d2948 {
+extern u8 D_00362230 asm("D_00362230");
 /*TARGET 002d2948*/
 // 0x002ce870: definition moved into src/taito/path.cpp
 
@@ -295,7 +296,7 @@ void func_002d2948(u8* a0) {
     obj_init_field1416_bit800((u32)a0);  // obj_init_field1416_bit800
 
     MGOGimObj* g = (MGOGimObj*)s0;
-    g->vtable = (u8*)(&D_00360000 + 0x2230);
+    g->vtable = (u8*)(&D_00362230);
     Ti__LFlag__set(g->lflag, 1, 0);
 
     u32 t7 = g->flags_10c;
@@ -310,6 +311,7 @@ void func_002d2948(u8* a0) {
 
 // 002d29a8 (was src/anon/auto80_199_queue.cpp)
 namespace n002d29a8 {
+extern u8 D_00362230 asm("D_00362230");
 /*TARGET 002d29a8*/
 void Ti__MGOarashiGimObj__MGOarashiGimObj(u8* a0) asm("_Z36Ti__MGOarashiGimObj__MGOarashiGimObjPh");
 void Ti__MGOarashiGimObj__MGOarashiGimObj(u8* a0) {
@@ -318,7 +320,7 @@ void Ti__MGOarashiGimObj__MGOarashiGimObj(u8* a0) {
     obj_init_field1416_bit800((u32)a0);  // obj_init_field1416_bit800
 
     MGOGimObj* g = (MGOGimObj*)s0;
-    g->vtable = (u8*)(&D_00360000 + 0x2230);
+    g->vtable = (u8*)(&D_00362230);
     Ti__LFlag__set(g->lflag, 1, 0);
 
     u32 t7 = g->flags_10c;

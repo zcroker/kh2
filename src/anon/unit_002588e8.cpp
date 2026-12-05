@@ -176,12 +176,13 @@ void Pause::SetNextMenu(s32 nextMenu) {
 // 00258b00 (was src/anon/tiny_wrappers_more80_relaxed.cpp)
 namespace n00258b00 {
 u32 func_00138480(u32, u32, u32, u32) asm("_Z13func_00138480jjjj");
-extern u8 D_00360000 asm("D_00360000");
+extern u8 D_0035f080 asm("D_0035f080");
+extern u8 D_0035f084 asm("D_0035f084");
 /*TARGET 00258b00*/
 u32 func_00258b00(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00258b00jjjj");
 u32 func_00258b00(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)((u32)&D_00360000) - 3968u) = (u32)(a0);
-    *(u32*)((u32)((u32)&D_00360000) - 3964u) = (u32)(a1);
+    *(u32*)((u32)((u32)&D_0035f080)) = (u32)(a0);
+    *(u32*)((u32)((u32)&D_0035f084)) = (u32)(a1);
     return func_00138480(0x00000000u, a1, a2, a3);
 }
 }  // namespace n00258b00

@@ -143,7 +143,7 @@ s32 YI__SEQUENCE__GetAllFrame(u8* p, s32 i) {  // find_entry_in_group
 
 // 00239bb8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00239bb8 {
-extern u8  D_00350000 asm("D_00350000");
+extern u8 dk_vsync_frame_time asm("dk_vsync_frame_time");
 s32 YI__SEQUENCE__GetAllFrame(...) asm("YI__SEQUENCE__GetAllFrame");
 /*TARGET 00239bb8*/
 // 0x00237a68: definition moved into src/anon/unit_00237068.cpp
@@ -155,7 +155,7 @@ f32 yi_sequence_get_total_time(u8* a0) {
     u8* s0 = a0;
     s32 v0 = YI__SEQUENCE__GetAllFrame((u32)a0);  // find_entry_in_group
     f32 f0 = (f32)v0;
-    f32 f1 = *(f32*)((u8*)&D_00350000 - 25068u);
+    f32 f1 = *(f32*)((u8*)&dk_vsync_frame_time);
     f32 f2 = ((YiSequence*)s0)->speed;
     f0 = f0 * f1;
     f0 = f0 * f2;

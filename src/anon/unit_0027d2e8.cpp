@@ -373,11 +373,13 @@ void Tz__CmGra__PauseThread(u32 a0) {
 // 0027db28 (was src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n0027db28 {
 u32 func_00290668(u32, u32, u32, u32) asm("_Z13func_00290668jjjj");
-extern u8 D_00360000 asm("D_00360000");
+extern u8 D_0035f238 asm("D_0035f238");
+extern u8 D_0035f240 asm("D_0035f240");
+extern u8 D_0035f23c asm("D_0035f23c");
 /*TARGET 0027db28*/
 u32 Tz__CmGra__Setup(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16Tz__CmGra__Setupjjjj");
 u32 Tz__CmGra__Setup(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00290668(((u32)(*(u32*)((u32)((u32)&D_00360000) - 3528u))), ((u32)(*(u32*)((u32)((u32)&D_00360000) - 3520u))), ((u32)(*(u32*)((u32)((u32)&D_00360000) - 3524u))), 0x00000000u);
+    return func_00290668(((u32)(*(u32*)((u32)((u32)&D_0035f238)))), ((u32)(*(u32*)((u32)((u32)&D_0035f240)))), ((u32)(*(u32*)((u32)((u32)&D_0035f23c)))), 0x00000000u);
 }
 }  // namespace n0027db28
 

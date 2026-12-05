@@ -178,16 +178,16 @@ void func_002cb070(u8* p) {
 
 // ---- 002cb090 / 002cb0a8: D2 / D1 dtors (never written before; the D0 at 0x2cb0c0 without the free)
 namespace n002cb090 {
-extern u8 D_00360000 asm("D_00360000");
+extern u8 D_00361e50 asm("D_00361e50");
 extern u8 worldmap_camera_vtable asm("worldmap_camera_vtable");
 void func_002cb090(u32 a0) asm("func_002cb090");
 void func_002cb090(u32 a0) {
-    *(u32*)((u32)((u32)&D_00360000) + 7760u) = (u32)(0x00000000u);
+    *(u32*)((u32)((u32)&D_00361e50)) = (u32)(0x00000000u);
     *(u32*)((u32)(a0) + 0u) = (u32)((u32)&worldmap_camera_vtable);
 }
 void func_002cb0a8(u32 a0) asm("func_002cb0a8");
 void func_002cb0a8(u32 a0) {
-    *(u32*)((u32)((u32)&D_00360000) + 7760u) = (u32)(0x00000000u);
+    *(u32*)((u32)((u32)&D_00361e50)) = (u32)(0x00000000u);
     *(u32*)((u32)(a0) + 0u) = (u32)((u32)&worldmap_camera_vtable);
 }
 }  // namespace n002cb090
@@ -195,13 +195,13 @@ void func_002cb0a8(u32 a0) {
 // ---- 002cb0c0 (from tiny_wrappers_more80_relaxed.cpp)
 namespace n002cb0c0 {
 u32 func_00105110(u32, u32, u32, u32) asm("func_00105110");
-extern u8 D_00360000 asm("D_00360000");
+extern u8 D_00361e50 asm("D_00361e50");
 extern u8 worldmap_camera_vtable asm("worldmap_camera_vtable");
 
 
 u32 worldmap__CloseUpCamera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) asm("worldmap__CloseUpCamera__dtor_delete");
 u32 worldmap__CloseUpCamera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)((u32)&D_00360000) + 7760u) = (u32)(0x00000000u);
+    *(u32*)((u32)((u32)&D_00361e50)) = (u32)(0x00000000u);
     *(u32*)((u32)(a0) + 0u) = (u32)((u32)&worldmap_camera_vtable);
     return func_00105110(a0, a1, a2, a3);
 }

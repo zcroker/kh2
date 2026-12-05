@@ -857,10 +857,10 @@ void sound_stream_start(s32 a, void* b, void* c, void* d) {
 // ---- 002bd760 from src/anon/tiny_wrappers_more80_reloc.cpp
 namespace n002bd760 {
 u32 voice_stream_fade(u32, u32, u32, u32) asm("_Z17voice_stream_fadejjjj");
-extern u8 D_00360000 asm("D_00360000");
+extern u8 D_003617ec asm("D_003617ec");
 u32 sound_stream_fade(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17sound_stream_fadejjjj");
 u32 sound_stream_fade(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return voice_stream_fade(((u32)(*(u32*)((u32)((u32)&D_00360000) + 6124u))), 0x00000000u, a0, a3);
+    return voice_stream_fade(((u32)(*(u32*)((u32)((u32)&D_003617ec)))), 0x00000000u, a0, a3);
 }
 }  // namespace n002bd760
 

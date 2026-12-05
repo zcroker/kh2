@@ -537,7 +537,6 @@ void Tz_Jiminy_WMInit(ALLOCATOR* a0) {
 
 // 00274f50 (was src/tozawa/cmenu_jiminy.cpp)
 namespace Tz { // method 00274f50
-extern u8 D_00360000 asm("D_00360000");
 u32 jiminy_message_exit(...) asm("jiminy_message_exit");
 // record_set_value_refresh
 extern "C" void func_00293eb0() asm("_ZN2Tz6JmInfo4ExitEv");
@@ -545,11 +544,11 @@ u32 func_00293d80(...) asm("func_00293d80");
 /*TARGET 00274f50*/
 u32 Tz_Jiminy_WMExit() asm("_ZN2Tz6Jiminy6WMExitEv");
 u32 Tz_Jiminy_WMExit() {
-    *(u32*)((u8*)&D_00360000 - 3776) &= (u32)-13;
+    *(u32*)((u8*)&D_0035f140) &= (u32)-13;
     ((u32(*)())jiminy_message_exit)();
     func_00293eb0();
     u32 v0 = ((u32(*)(u32))func_00293d80)(0);
-    *(u32*)((u8*)&D_00360000 - 3776) = 0;
+    *(u32*)((u8*)&D_0035f140) = 0;
     return v0;
 }
 }  // Tz
@@ -1105,12 +1104,12 @@ void Tz__Jiminy__SetupMainFrameLR(void)
 namespace n00275dd0 {
 u32 Tz__Jiminy__FadeOutMainFrameLR(void) asm("_Z30Tz__Jiminy__FadeOutMainFrameLRv");
 u32 func_0028dac8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0028dac8jjjjjjjj");
-extern u8 D_00360000 asm("D_00360000");
+extern u8 jiminy_main_frame asm("jiminy_main_frame");
 /*TARGET 00275dd0*/
 u32 Tz__Jiminy__FadeOutMainFrameLR(void) asm("_Z30Tz__Jiminy__FadeOutMainFrameLRv");
 u32 Tz__Jiminy__FadeOutMainFrameLR(void) {
-    ((u32(*)(u32, u32))func_0028dac8)(*(u32*)((u8*)&D_00360000 - 3572), 49);
-    return ((u32(*)(u32, u32))func_0028dac8)(*(u32*)((u8*)&D_00360000 - 3572) + 436, 52);
+    ((u32(*)(u32, u32))func_0028dac8)(*(u32*)((u8*)&jiminy_main_frame), 49);
+    return ((u32(*)(u32, u32))func_0028dac8)(*(u32*)((u8*)&jiminy_main_frame) + 436, 52);
 }
 }  // namespace n00275dd0
 

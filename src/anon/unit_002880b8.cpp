@@ -396,15 +396,14 @@ namespace Tz { // method 00288820
 u32 func_00139d78(u32) asm("func_00139d78");
 u32 func_00258cd8(...) asm("func_00258cd8");
 u32 func_00258c48(...) asm("func_00258c48");
-extern u8 D_00360000 asm("D_00360000");
 /*TARGET 00288820*/
 u32 MenuBasic::CheckFade() {
     u32 v0;
     if (func_00258cd8() != 0u) {
         v0 = func_00258c48();
     } else {
-        func_00139d78(*(u32*)((u8*)&D_00360000 - 3272u));
-        u32 t6 = *(u32*)((u8*)&D_00360000 - 3272u);
+        func_00139d78(*(u32*)((u8*)&D_0035f338));
+        u32 t6 = *(u32*)((u8*)&D_0035f338);
         v0 = (*(u32*)(t6 + 388u)) == 1u;
     }
     return v0;

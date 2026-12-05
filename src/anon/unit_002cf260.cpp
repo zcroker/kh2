@@ -1175,14 +1175,14 @@ u32 YS__PLAYER__ctor_b(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18YS__PLAY
 u32 YS__UNIT__SetPlayer(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z19YS__UNIT__SetPlayerjjjjjjjj");
 u32 Ti__MGPlayer__MGPlayer_2(u32, u32, u32, u32) asm("_Z24Ti__MGPlayer__MGPlayer_2jjjj");
 extern u8 ti_mg_player_vtable asm("ti_mg_player_vtable");
-extern u8 D_00360000 asm("D_00360000");
+extern u8 D_00362050 asm("D_00362050");
 /*TARGET 002d0ea8*/
 u32 Ti__MGPlayer__MGPlayer_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24Ti__MGPlayer__MGPlayer_2jjjj");
 u32 Ti__MGPlayer__MGPlayer_2(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s0 = a0;
     ((u32(*)(u32, u32, u32, u32, u32))YS__PLAYER__ctor_b)(a0, a1, 11, a2, a3);
     *(u32*)s0 = (u32)&ti_mg_player_vtable;
-    *(u32*)((u8*)&D_00360000 + 8272) = s0;
+    *(u32*)((u8*)&D_00362050) = s0;
     return ((u32(*)(u32))YS__UNIT__SetPlayer)(s0);
 }
 }  // namespace n002d0ea8
@@ -1191,7 +1191,7 @@ u32 Ti__MGPlayer__MGPlayer_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002d0ef0 {
 u32 YS__PLAYER__ctor_b(...) asm("_Z18YS__PLAYER__ctor_bz");
 u32 YS__UNIT__SetPlayer(...) asm("_Z19YS__UNIT__SetPlayerz");
-extern u8 D_00360000 asm("D_00360000");
+extern u8 D_00362050 asm("D_00362050");
 extern u8 ti_mg_player_vtable asm("ti_mg_player_vtable");
 /*TARGET 002d0ef0*/
 u32 Ti__MGPlayer__MGPlayer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Ti__MGPlayer__MGPlayerjjjj");
@@ -1199,7 +1199,7 @@ u32 Ti__MGPlayer__MGPlayer(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s0 = a0;
     ((u32 (*)(u32, u32, u32, u32, u32))YS__PLAYER__ctor_b)(a0, a1, 11, a2, a3);
     *(u32 *)s0 = (u32)&ti_mg_player_vtable;
-    *(u32 *)((u8 *)&D_00360000 + 8272) = s0;
+    *(u32 *)((u8 *)&D_00362050) = s0;
     return ((u32 (*)(u32))YS__UNIT__SetPlayer)(s0);
 }
 }  // namespace n002d0ef0

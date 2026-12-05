@@ -550,14 +550,14 @@ void jmcollection_on_cursor_move(void) {
 
 // 0029a740 (was src/tozawa/jm_collection.cpp)
 namespace Tz { // method 0029a740
-extern u8 D_00360000 asm("D_00360000");
+extern u8 jiminy_list_sel asm("jiminy_list_sel");
 extern u8 D_00374928 asm("D_00374928");
 u32 func_0028b040(u32) asm("func_0028b040");
 u32 Tz__JmCollection__Cur2SelNum(u32) asm("Tz__JmCollection__Cur2SelNum");
 u32 func_00276c50(u32, u32) asm("func_00276c50");
 /*TARGET 0029a740*/
 u32 JmCollection::DrawUpdate(Select*, s32, s32) {
-    u32 v = func_0028b040(*(u32*)((u8*)&D_00360000 - 3584));
+    u32 v = func_0028b040(*(u32*)((u8*)&jiminy_list_sel));
     v = Tz__JmCollection__Cur2SelNum(v);
     v <<= 1;
     v = (u32)((u8*)&D_00374928 + v);

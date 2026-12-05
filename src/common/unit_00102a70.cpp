@@ -123,10 +123,10 @@ void FIELD__Init(void) {
 
 // 0x102c18: FIELD::CreateTask(int, int, void (*)(TASK*)).
 u32 func_00102788(u32, u32, u32, u32);
-extern u8 D_00330000;
+extern "C" u32 D_0032b96c;
 u32 func_00102c18(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN5FIELD10CreateTaskEiiPFvP4TASKE");
 u32 func_00102c18(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00102788(((u32)(*(u32*)((u32)((u32)&D_00330000) - 18068u))), a0, a1, a2);
+    return func_00102788(((u32)(*(u32*)((u32)((u32)&D_0032b96c)))), a0, a1, a2);
 }
 
 // 0x102c48: creates a coroutine task on the field's manager.

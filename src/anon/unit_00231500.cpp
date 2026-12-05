@@ -922,12 +922,12 @@ void sa__EVENT__clearMotionCtrlWk(s32 id) {
 
 // 00232e18 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00232e18 {
-extern u8  D_00360000 asm("D_00360000");
+extern u8 D_0035dcf8 asm("D_0035dcf8");
 /*TARGET 00232e18*/
 u32 event_motion_wk_find(u32 a0) asm("_Z20event_motion_wk_findj");
 u32 event_motion_wk_find(u32 a0) {
     s32 i = 0;
-    u8* t6 = *(u8**)((u8*)&D_00360000 - 8968u);
+    u8* t6 = *(u8**)((u8*)&D_0035dcf8);
     while (true) {
         if (((EvMotionWk*)t6)->kind != -1) {
             if (((EvMotionWk*)t6)->id == a0) {

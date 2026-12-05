@@ -689,9 +689,8 @@ void func_00103a40(void) {
 #undef gumi_battle_mode
 
 u32 func_00102788__b16(u32, u32, u32, u32) asm("func_00102788");
-extern u8 D_00330000__b16 asm("D_00330000");
+extern u8 D_0032b9ec__b16 asm("menu_task_manager");
 #define func_00102788 func_00102788__b16
-#define D_00330000 D_00330000__b16
 // 0x103b38: MENU::isRunning().
 u32 func_00103b38(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN4MENU9isRunningEv");
 u32 func_00103b38(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -704,10 +703,9 @@ u32 func_00103b38(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0x103b48: creates a task on the menu's manager.
 u32 MENU__CreateTask(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00102788(((u32)(*(u32*)((u32)((u32)&D_00330000) - 17940u))), a0, a1, a2);
+    return func_00102788(((u32)(*(u32*)((u32)((u32)&D_0032b9ec__b16)))), a0, a1, a2);
 }
 #undef func_00102788
-#undef D_00330000
 
 extern "C" {
 extern void* D_0032b9ec__b17 asm("menu_task_manager");

@@ -19,7 +19,7 @@
 
 // 0022d358 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0022d358 {
-extern u8  D_00360000 asm("D_00360000");
+extern u8 D_0035de44 asm("D_0035de44");
 void sa__EVENT__fixAlloc(...) asm("sa__EVENT__fixAlloc");
 // 0x0013f330: definition moved into src/anon/unit_0013ef70.cpp
 
@@ -37,7 +37,7 @@ void func_0022d358(u32 a0) {
         }
         func_00102448(s0, 0);
     }
-    *(u8*)((u8*)&D_00360000 - 8636u) = 1;
+    *(u8*)((u8*)&D_0035de44) = 1;
     sa__EVENT__fixAlloc();
 }
 }  // namespace n0022d358
@@ -189,7 +189,7 @@ void sa__EVENT__set_bin_bg_grupe(u32 a0) {
 
 // 0022d688 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0022d688 {
-extern u8  D_00360000 asm("D_00360000");
+extern u8 D_0035e358 asm("D_0035e358");
 u32 get_data_359840(...) asm("get_data_359840");
 // get_data_359840
 extern "C" u32 get_data_359950(...) asm("get_data_359950");
@@ -201,13 +201,13 @@ void sa__EVENT__set_bin_wide_mask() {
     dk__Fade__fadeIn(v0, 1, 0);
     v0 = get_data_359950();  // get_data_359950
     dk__Fade__fadeIn(v0, 1, 0);
-    *(u8*)((u8*)&D_00360000 - 7336u) = 0;
+    *(u8*)((u8*)&D_0035e358) = 0;
 }
 }  // namespace n0022d688
 
 // 0022d6d8 (was src/sasa/event.cpp)
 namespace sa { // method 0022d6d8
-extern u8 D_00360000 asm("D_00360000");
+extern u8 D_0035e358 asm("D_0035e358");
 u32 get_data_359840(...) asm("get_data_359840");
 // get_data_359840
 extern "C" u32 get_data_359950(...) asm("get_data_359950");
@@ -219,7 +219,7 @@ void EVENT::wide_on() {
     func_0014aa58(v0, 1, 0);
     v0 = get_data_359950();  // get_data_359950
     func_0014aa58(v0, 1, 0);
-    *(u8*)((u8*)&D_00360000 - 7336u) = 1;
+    *(u8*)((u8*)&D_0035e358) = 1;
 }
 }  // sa
 

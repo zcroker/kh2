@@ -411,11 +411,11 @@ void Tz__CmTutorial__CreateList(void) {
 namespace n002835a8 {
 u32 cmtutorial_fade_out_page(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z24cmtutorial_fade_out_pagejjjjjjjj");
 u32 func_0028dac8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0028dac8jjjjjjjj");
-extern u8 D_00360000 asm("D_00360000");
+extern u8 D_0035f2b8 asm("D_0035f2b8");
 /*TARGET 002835a8*/
 u32 cmtutorial_fade_out_list(void) asm("_Z24cmtutorial_fade_out_listv");
 u32 cmtutorial_fade_out_list(void) {
-    ((u32(*)(u32, u32))func_0028dac8)(*(u32*)((u8*)&D_00360000 - 3400) + 852, 20);
+    ((u32(*)(u32, u32))func_0028dac8)(*(u32*)((u8*)&D_0035f2b8) + 852, 20);
     return ((u32(*)(u32))cmtutorial_fade_out_page)(1);
 }
 }  // namespace n002835a8

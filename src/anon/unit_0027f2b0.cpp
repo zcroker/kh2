@@ -842,13 +842,13 @@ void gumipause_set_advice_loop(void) {
 // 00280420 (was src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n00280420 {
 u32 sprintf(u32, u32, u32, u32) asm("_Z7sprintfjjjj");
-extern u8 D_00340000 asm("D_00340000");
-extern u8 D_00360000 asm("D_00360000");
+extern u8 D_0033caf4 asm("D_0033caf4");
+extern u8 gumi_pause_work asm("gumi_pause_work");
 extern u8 D_003740c8 asm("D_003740c8");
 /*TARGET 00280420*/
 u32 format_gumi_advice_path(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23format_gumi_advice_pathjjjj");
 u32 format_gumi_advice_path(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return sprintf(a0, (u32)&D_003740c8, ((u32)(*(u32*)((u32)((u32)&D_00340000) - 13580u))), ((u32)(*(s8*)((u32)(((u32)(((u32)(*(u32*)((u32)((u32)&D_00360000) - 3488u)))) + (u32)(a1))) + 8u))));
+    return sprintf(a0, (u32)&D_003740c8, ((u32)(*(u32*)((u32)((u32)&D_0033caf4)))), ((u32)(*(s8*)((u32)(((u32)(((u32)(*(u32*)((u32)((u32)&gumi_pause_work))))) + (u32)(a1))) + 8u))));
 }
 }  // namespace n00280420
 
@@ -1825,13 +1825,15 @@ void Tz__ItemPicDraw__Exit(void) {
 // 002817b8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n002817b8 {
 void itempicdraw_reset_state(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23itempicdraw_reset_statejjjjjjjj");
-extern u8 D_00360000 asm("D_00360000");
+extern u8 D_0035f280 asm("D_0035f280");
+extern u8 D_0035f294 asm("D_0035f294");
+extern u8 D_0035f298 asm("D_0035f298");
 /*TARGET 002817b8*/
 void itempicdraw_reset_state(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23itempicdraw_reset_statejjjjjjjj");
 void itempicdraw_reset_state(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    *(u16*)((u32)&D_00360000 - 3456) = (u16)-1;
-    *(u32*)((u32)&D_00360000 - 3436) = 0u;
-    *(u8*)((u32)&D_00360000 - 3432) = 0u;
+    *(u16*)((u32)&D_0035f280) = (u16)-1;
+    *(u32*)((u32)&D_0035f294) = 0u;
+    *(u8*)((u32)&D_0035f298) = 0u;
 }
 }  // namespace n002817b8
 
