@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_001a4db0_structs.hpp"
 
 // YS prize/attack-effect manager (0x1a4db0-0x1a5b58, vtable 0x350798): C2/C1 constructors that
 // register the single instance (D_00350790), D2/D1/D0, the hit test, the prize drops and the
@@ -112,13 +113,13 @@ f32 fabsf(f32) asm("fabsf");
 s32 YS__PRIZE__CanGet(u8* o, Vq_w96* p, f32 r, f32 h) asm("YS__PRIZE__CanGet");
 s32 YS__PRIZE__CanGet(u8* o, Vq_w96* p, f32 r, f32 h) {
     Vq_w96 d;
-    if (*(u32*)(o + 2040) & 4) return 0;
-    if (*(u32*)(*(u8**)(o + 12) + 8) & 0x40000) return 1;
+    if (YS_PARTY(o)->flags_7f8 & 4) return 0;
+    if (((YsPlayerC*)YS_PARTY(o)->field_c)->flags_8 & 0x40000) return 1;
     if (r <= 0.0f) {
         r = 120.0f;
-        if (*(u32*)(o + 1416) & 4) r = *(f32*)(func_00177860() + 52) + r;
+        if (YS_PARTY(o)->flags_588 & 4) r = *(f32*)(func_00177860() + 52) + r;
     }
-    if (*(u8**)(o + 1164)) r = r + *(f32*)(*(u8**)(o + 1164) + 452);
+    if (YS_PARTY(o)->sheet) r = r + ((YsPartySheet*)YS_PARTY(o)->sheet)->field_1c4;
     if (h <= 0.0f) h = 30.0f;
     d = vsubn_w96(*p, *(Vq_w96*)YS__OBJ__get_pos(o));  // obj_get_attach_or_alt
     if (h < fabsf(d.y)) return 0;
@@ -136,7 +137,7 @@ u8* func_00176b20(s32) asm("_ZN2YS5PARTY3GetEi");
 s32 YS__OBJ__is_exist(u8*) asm("_Z17YS__OBJ__is_existjjjj");
 s32 YS__OBJ__is_exist(u8*) asm("_Z17YS__OBJ__is_existjjjj");
 s32 YS__OBJ__is_exist(u8*) asm("_Z17YS__OBJ__is_existjjjj");
-struct Act40 { u8 pad[20]; u8 kind; u8 pad2[19]; u32 fl; u8 pad3[24]; u8 lv; };
+typedef YsPrizeEffect Act40;
 extern u8* ys_player asm("ys_player");
 s32 YS__STATUS__IsPeterpanPrizeDrain(void) asm("YS__STATUS__IsPeterpanPrizeDrain");
 s32 YS__STATUS__IsPrizeDrain(void) asm("YS__STATUS__IsPrizeDrain");
@@ -144,24 +145,24 @@ void prize_get_with_effect(u8*, u8*, Act40*) asm("prize_get_with_effect");
 u8* func_00176b20(s32) asm("_ZN2YS5PARTY3GetEi");
 s32 YS__OBJ__is_exist(u8*) asm("_Z17YS__OBJ__is_existjjjj");
 s32 YS__PRIZEEFFECT__can_get(Act40*, u8*, f32, f32) asm("YS__PRIZEEFFECT__can_get");
-static inline bool Is40(u8* e) { return *(s32*)(e + 2896) == 6; }
+static inline bool Is40(u8* e) { return ((YsPlayerObj*)e)->kind == 6; }
 struct Vec4x { f32 a,b,c,d; } __attribute__((aligned(16)));
 struct NoTail40 { Vec4x v; ~NoTail40() {} };
 void YS__PRIZE___OVR_check_get(u8* o, Act40* a) asm("YS__PRIZE___OVR_check_get");
 void YS__PRIZE___OVR_check_get(u8* o, Act40* a)
 {
     NoTail40 nt;
-    if (YS__STATUS__IsPeterpanPrizeDrain()) a->fl |= 8;
+    if (YS__STATUS__IsPeterpanPrizeDrain()) a->flags |= 8;
     if (YS__STATUS__IsPrizeDrain()) {
         prize_get_with_effect(o, ys_player, a);
         return;
     }
-    if ((a->fl & 8) && a->lv >= 3) prize_get_with_effect(o, ys_player, a);
+    if ((a->flags & 8) && a->lv >= 3) prize_get_with_effect(o, ys_player, a);
     for (s32 i = 0; i < 3; i++) {
         u8* e = func_00176b20(i);
         if (!YS__OBJ__is_exist(e)) continue;
-        if (*(u32*)(e + 2040) & 4) continue;
-        if (*(u32*)(e + 1416) & 0x80) {
+        if (YS_PARTY(e)->flags_7f8 & 4) continue;
+        if (YS_PARTY(e)->flags_588 & 0x80) {
             if (Is40(e) && a->kind < 2) continue;
         } else {
             if ((u32)(a->kind - 7) < 2) continue;
@@ -400,7 +401,7 @@ void YS__PRIZE__CheckGetGauge(u32 a0, u32 a1, f32 a2) {
     if (YS__OBJ__is_exist(s0) == 0) {
         return;
     }
-    if ((*(u32*)(a0 + 40) & 1) == 0) {
+    if ((((YsPrizeEffect*)a0)->flags & 1) == 0) {
         return;
     }
     if (((u32(*)(u32, u32, f32, f32))YS__PRIZEEFFECT__can_get)(a0, s0, 0.0f, 0.0f) == 0) {
@@ -423,7 +424,7 @@ void ctarget0_001a5a48(void) asm("_Z17ctarget0_001a5a48v");
 void ctarget0_001a5a48(void) {
     Ent* p = 0;
     Ent* q;
-    while ((q = func_001c16f0(*(void**)(D_00350790 + 2548), p)) != 0) {
+    while ((q = func_001c16f0(((YsPrizeMgr*)D_00350790)->mass, p)) != 0) {
         p = q;
         if (!q->on) continue;
         u32 k = ys_player;
@@ -439,7 +440,7 @@ u32 func_001a5ac8(void) asm("_ZN2YS5PRIZE12GetAppearNumEv");
 u32 func_001a5ac8(void) {
     u32 p = D_00350790;
     if (p != 0u) {
-        return *(u32*)(*(u32*)(p + 0x9F4) + 0x34);
+        return ((YsPrizeMgr*)p)->mass->field_34;
     }
     return 0;
 }

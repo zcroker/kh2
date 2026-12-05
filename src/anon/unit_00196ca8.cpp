@@ -18,6 +18,7 @@
 #include "../harata/libdk/sprite.hpp"
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_00196ca8_structs.hpp"
 
 // ---- 00196bf0 gap: record init (area id triples reset to 0xffff at +16/+20), same placement-new
 // triple ctors as the EVENT88 constructors (unit_00198e40.cpp).
@@ -130,8 +131,8 @@ void func_00196d78(u8* p) {
     func_0014c9f0(4);
     func_001c11a8(12);
     func_001384a0(1);
-    if ((u8)((*(u16*)(*(u8**)(p + 60) + 2) >> 5) & 1) == 0) func_002bc798();
-    u32 v = *(u16*)(*(u8**)(p + 60) + 2);
+    if ((u8)((((YsEvent*)p)->info->bits >> 5) & 1) == 0) func_002bc798();
+    u32 v = ((YsEvent*)p)->info->bits;
     if ((u8)(v & 1)) sound_event_mode_off();                         
     ys_event_current = 0;
 }
@@ -181,8 +182,8 @@ void store_pair(u8*, int, int) asm("store_pair");
 void YS__EVENT__set_camera_target(u8* p, int x) asm("YS__EVENT__set_camera_target");
 void YS__EVENT__set_camera_target(u8* p, int x) {
     if (!x) return;
-    if (func_00227118(*(u32*)(p + 4)) == 2) store_pair(p + 64, 3, x);
-    else store_pair(p + 64, 2, x);
+    if (func_00227118(((YsEvent*)p)->field_4) == 2) store_pair(((YsEvent*)p)->camera_target, 3, x);
+    else store_pair(((YsEvent*)p)->camera_target, 2, x);
 }
 }  // namespace n00196e98
 
@@ -334,14 +335,14 @@ void func_00197280(u32 a0) asm("_Z13func_00197280j");
 void func_00197280(u32 a0) {
     u32 s0 = a0;
     if (YS__CACHE_BUFF__IsFlushing(a0) != 0) {
-        *(u32*)(s0 + 52) = 1;
+        ((YsEvent*)s0)->field_34 = 1;
         return;
     }
-    u32 t = *(u32*)(s0 + 60);
-    u32 f = (u32)*(u16*)(t + 2);
+    u32 t = (u32)((YsEvent*)s0)->info;
+    u32 f = (u32)((YsEventInfo*)t)->bits;
     if ((u8)((f >> 1) & 1) == 0) {
         if (YS__EVENT__phase_wait_fade(s0) != 0) {
-            *(u32*)(s0 + 52) = 1;
+            ((YsEvent*)s0)->field_34 = 1;
             return;
         }
     }
@@ -411,7 +412,7 @@ struct Flags2 {
     u16 a;
     u16 on : 1;
 };
-static inline u8 is_on(u8* p) { return (*(Flags2**)(p + 60))->on; }
+static inline u8 is_on(u8* p) { return ((Flags2*)((YsEvent*)p)->info)->on; }
 void func_001973f0(u8* p) asm("func_001973f0");
 void func_001973f0(u8* p) {
     if (is_on(p)) YS__EVENT__set_phase(p, 6, 2, 0.0f);
@@ -702,7 +703,7 @@ void YS__EVENT__Start(u32 a, u32 b, S36* c)
 {
     u8* o = func_001050d8(176);
     YS__EVENT__EVENT(o, b, func_00181c80(a));
-    *(S36*)(o + 12) = *c;
+    *(S36*)((YsEvent*)o)->start_arg = *c;
     YS__EVENT__start(o);
 }
 }  // namespace n00197930
@@ -734,7 +735,7 @@ void YS__EVENT__ExecTask(void* a) {
         u8 flag;
         if (YS__EVENT__exec(ys_event_current) != 0) return;
         o = (u8*)ys_event_current;
-        flag = (*(F197a**)(o + 60))->isB0();
+        flag = ((F197a*)((YsEvent*)o)->info)->isB0();
         if (o != 0) {
             YS__EVENT__dtor(o);
             func_00105110(o);
@@ -818,9 +819,9 @@ bool dk__JumpEffect__outIsExist(void) asm("dk__JumpEffect__outIsExist");
 u8* func_0014aba8(void) asm("func_0014aba8");
 bool YS__EVENT__phase_wait_fade(u8* p) asm("YS__EVENT__phase_wait_fade");
 bool YS__EVENT__phase_wait_fade(u8* p) {
-    s32 t = (*(u8**)(p + 60))[1];
+    s32 t = ((YsEvent*)p)->info->kind;
     switch (t) {
-    case 1: case 2: return *(s32*)(func_0014aba8() + 252) != 4;
+    case 1: case 2: return (s32)((DkFade*)func_0014aba8())->state != 4;
     case 3: return !dk__JumpEffect__outIsExist();                           
     }
     return 0;
@@ -1028,7 +1029,7 @@ void func_00197f80(u8* o, u32* a, u32 b, u32 c) asm("func_00197f80");
 void func_00197f80(u8* o, u32* a, u32 b, u32 c) {
     YS__OBJ__OBJ(o, *a | 0x40000000, a, b, c);
     *(void**)o = &D_00350388;
-    *(u32*)(o + 1416) |= 0x20;
+    YS_PARTY(o)->flags_588 |= 0x20;
 }
 }  // namespace n00197f80
 

@@ -17,6 +17,8 @@
 #include "../tozawa/help_gra.hpp"
 #include "../tozawa/scroll_bar.hpp"
 #include "../tozawa/cmenu_help.hpp"
+#include "unit_00250fb8_structs.hpp"
+#include "unit_002632d0_structs.hpp"
 
 // 002632d0 (was src/anon/auto80_199_queue.cpp)
 namespace n002632d0 {
@@ -91,9 +93,9 @@ void Tz__CmItem__UpdateTopSelActive(u32 id, u8 show) {
     if (Tz__MenuCursor__isExist(id)) {
         if (!busy) {
             func_0028d8c0(m, D_0035f3d4 + 2, D_0035ef68, D_0035ef64, camp_menu_lay, 290, -1, 0);
-            func_0028dcc0(m, *(u32*)(func_0028d0e0(id) + 396));
+            func_0028dcc0(m, ((dk::SpriteLayout*)func_0028d0e0(id))->parent);
         }
-        if (show) func_0028dcc0(m, *(u32*)(func_0028d0e0(id) + 396));
+        if (show) func_0028dcc0(m, ((dk::SpriteLayout*)func_0028d0e0(id))->parent);
     } else if (busy) {
         (*(void (**)(u8*))(*(u8**)m + 20))(m);
     }
@@ -360,7 +362,7 @@ void Tz__CMenuHelp__Init(u32 a, u32 b, u32 c, u32 d, u32 e) {  // store_globals_
     D_0035f0bc = b;
     D_0035f0c0 = c;
     Tz__CMenuHelp__SetLaySeqNum(d, e);
-    u8* h = *(u8**)(dk_obj2d_heap + 20);
+    u8* h = (u8*)((U250Root*)dk_obj2d_heap)->alloc;
     typedef u32* (*Fn)(u8*, u32, u32);
     u32* o = (**(Fn**)h)(h, 460, 0);
     o[3] = 0;
@@ -430,19 +432,19 @@ void Tz__CMenuHelp__Create_2(u32 a0, u8 a1) {
     if (Tz__CMenuHelp__isExist() == 0) {
         u32 p1 = D_0035f3d4;
         Tz__LaySeqMess__create(G, p1, D_0035f0bc, D_0035f0b8, D_0035f0c0, &D_0035f0c8, &D_0035f0d0, D_0035f0d0.d, -1, 0);
-        *(u32*)(G + 0x198) = a0;
+        ((dk::SpriteMessageLayout*)G)->field_198 = a0;
         if (a1) {
-            u32 h = *(u32*)(G + 0x190);
+            u32 h = ((dk::SpriteMessageLayout*)G)->sprite.field_190;
             u32 x = func_0023aa18(h);
             func_00138c68(G, x, func_0023aa38(h));
         }
         func_001395f8(G);
         return;
     }
-    *(u32*)(G + 0x198) = a0;
-    if (*(s32*)(G + 0x184) != D_0035f0d0.d) {
+    ((dk::SpriteMessageLayout*)G)->field_198 = a0;
+    if (((dk::SpriteMessageLayout*)G)->sprite.field_184 != D_0035f0d0.d) {
         func_00138c10(G, D_0035f0d0.d);
-        *(s32*)(G + 0x188) = -1;
+        ((dk::SpriteMessageLayout*)G)->sprite.field_188 = -1;
     }
 }
 #undef D_0035f0d0
@@ -482,9 +484,9 @@ void Tz__CMenuHelp__FadeOut(void) asm("Tz__CMenuHelp__FadeOut");
 void Tz__CMenuHelp__FadeOut(void) {  // sync_global_index_if_changed
     if (Tz__CMenuHelp__isExist()) {
         s16 v = D_0035f0d8;
-        if (*(s32*)(D_0035f0dc + 388) != v) {
+        if (((dk::SpriteLayout*)D_0035f0dc)->field_184 != v) {
             func_00138c10(D_0035f0dc, v);
-            *(s32*)(D_0035f0dc + 392) = -1;
+            ((dk::SpriteLayout*)D_0035f0dc)->field_188 = -1;
         }
     }
 }
@@ -550,7 +552,7 @@ void Tz__ItemGet__Thread(void) asm("Tz__ItemGet__Thread");
 /*TARGET 00263d70*/
 void Tz__ItemGet__Init(void) asm("Tz__ItemGet__Init");
 void Tz__ItemGet__Init(void) {
-    TASK_MANAGER__create_thread(*(void**)(func_00103eb0() + 4), 0, 2000, (u32)Tz__ItemGet__Thread, 4096);
+    TASK_MANAGER__create_thread((void*)((U250TaskInfo*)func_00103eb0())->field_4, 0, 2000, (u32)Tz__ItemGet__Thread, 4096);
 }
 }  // namespace n00263d70
 
@@ -667,8 +669,8 @@ namespace n00263eb8 {
 u32 Tz__IShopInfo__ChkData(void* a0) asm("_Z22Tz__IShopInfo__ChkDataPv");
 u32 Tz__IShopInfo__ChkData(void* a0) {
     u32 v0 = 0u;
-    if (*(u32*)a0 == 0x48535a54u) {
-        v0 = (u32)(*(s16*)((u8*)a0 + 4) == 7);
+    if (((IShopInfoHeader*)a0)->magic == 0x48535a54u) {
+        v0 = (u32)(((IShopInfoHeader*)a0)->version == 7);
     }
     return v0;
 }

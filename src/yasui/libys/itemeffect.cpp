@@ -1,4 +1,5 @@
 #include "itemeffect.hpp"
+#include "itemeffect_obj.h"
 
 // YS::ITEM_EFFECT (0x1ba168-0x1ba7e0). The 128-bit lq/sq copy is hand-written inline asm.
 
@@ -83,12 +84,12 @@ s32 ITEM_EFFECT::exec(void) {
     if (time <= 0.0f) {
         u8* d = YS__ITEM_TABLE__Get(id);
         if (target) {
-            hit(*(u16*)(d + 6), target);
+            hit(((YsItemEffectEntry*)d)->effect, target);
         } else {
             for (s32 i = 0; i < 3; i++) {
                 u8* o = func_00176b20(i);
-                if (YS__OBJ__is_exist(o) && !(*(u32*)(o + 1416) & 0x400000))
-                    hit(*(u16*)(d + 6), func_0016a070((OBJ*)o));
+                if (YS__OBJ__is_exist(o) && !(YS_PARTY(o)->flags_588 & 0x400000))
+                    hit(((YsItemEffectEntry*)d)->effect, func_0016a070((OBJ*)o));
             }
         }
         end();
@@ -116,8 +117,8 @@ void ITEM_EFFECT::end(void) {
 
 void ITEM_EFFECT::Cast(OBJ* o) {
     u8* p = (u8*)o;
-    if (!func_00176e78(o, *(u16*)(p + 2860), *(u16*)(p + 2862))) return;
-    new ITEM_EFFECT(o, *(u16*)(p + 2860), *(u32*)(p + 2864));
+    if (!func_00176e78(o, YS_PARTY(p)->item_b2c, YS_PARTY(p)->field_b2e)) return;
+    new ITEM_EFFECT(o, YS_PARTY(p)->item_b2c, YS_PARTY(p)->field_b30);
 }
 
 void ITEM_EFFECT::Exec(TASK*) {

@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_002e2f08_structs.hpp"
 
 // Ti path follow actions (vtables at 0x362ef0/0x362f20 stay retail data) and the Ti path traps
 // (0x2e2ed0-0x2e3f38, starting with an action method at 0x2e2ed0). Linked unit; trap table .data at 0x362f48, return buffers .bss at 0x1e2be20.
@@ -9,7 +10,7 @@
 void set_special_command_2ed0(u8*, s32) asm("_ZN2YS6STDOBJ19set_special_commandEi");
 extern "C" void func_002e2ed0(void* self, u8* o) {
     set_special_command_2ed0(o, 11);
-    *(u32*)(o + 2748) |= 0x40;
+    ((StdObj*)o)->flags_abc |= 0x40;
 }
 
 // ---- 2e2f08 (src/anon/batch_wcx2.cpp)
@@ -185,7 +186,7 @@ ZV2e3250 act_2e3250(void* self) {
 namespace n2e3260 {
 struct Ent32 { u32 key; u16 id; u8 pad[26]; };
 extern "C" Ent32* lookup_entry_by_half(u8* p, u32 key, u32 id) {
-    s32 n = *(s32*)(p + 8);
+    s32 n = ((TiSeqFileHdr*)p)->count;
     Ent32* e = (Ent32*)(p + 16);
     for (s32 i = 0; i < n; i++, e++) {
         if (!key || !e->key || ((e->key & 0xffff0000) == (key & 0xffff0000) && e->id == id)) return e;
@@ -197,7 +198,7 @@ extern "C" Ent32* lookup_entry_by_half(u8* p, u32 key, u32 id) {
 // ---- 2e32c0
 struct Hd2e32c0 { u8 c0; u8 c1; u16 n; u32 it[1]; };
 Hd2e32c0* find_2e32c0(u8* p, u32 c0, u32 c1) {
-    s32 n = *(s32*)(p + 8);
+    s32 n = ((TiSeqFileHdr*)p)->count;
     if (!n) return 0;
     Hd2e32c0* h = (Hd2e32c0*)(p + 16);
     for (s32 i = 0; i < n; i++) {
@@ -213,9 +214,9 @@ struct It8 { u16 key; u16 pad; u32 val; };
 struct Hd8 { u8 c0; u8 c1; u16 n:16; It8 it[1]; };
 extern "C" s32 Ti__MGUnitSeq__find_unit(u8* p, u32* out, s32 max, u32 key, u32 c0, u32 c1) {
     s32 n = 0;
-    if (*(s32*)(p + 8) == 0) return 0;
+    if (((TiSeqFileHdr*)p)->count == 0) return 0;
     Hd8* h = (Hd8*)(p + 16);
-    for (s32 i = 0; i < *(s32*)(p + 8); i++) {
+    for (s32 i = 0; i < ((TiSeqFileHdr*)p)->count; i++) {
         if (h->c0 == c0 && h->c1 == c1) {
             for (s32 j = 0; j < h->n; j++) {
                 It8* it = &h->it[j];
@@ -244,7 +245,7 @@ struct SecW55 { u8 k; u8 type; u16 cnt; PairW55 p[1]; };
 s32 Ti__MGUnitSeq__find_pair_value(u32, u32, u32, u32) asm("_Z30Ti__MGUnitSeq__find_pair_valuejjjj");
 s32 Ti__MGUnitSeq__find_pair_value(u32 a, u32 b, u32 c, u32 d) {
     u8* h = (u8*)a;
-    s32 n = *(s32*)(h + 8);
+    s32 n = ((TiSeqFileHdr*)h)->count;
     if (!n) return -1;
     SecW55* e = (SecW55*)(h + 16);
     s32 i;
@@ -271,7 +272,7 @@ struct Ref2e34b0 {
 Ref2e34b0::Ref2e34b0() { v = 0; }
 void Ref2e34b0::set(s32 x) { v = x; }
 extern "C" u32 Ti__MapPathOpt__get_course_count(u8** p) {
-    return *(u32*)(*p + 8);
+    return (u32)((TiSeqFileHdr*)*p)->count;
 }
 
 // ---- 2e34d8 (src/anon/batch_w14.cpp)
@@ -341,8 +342,8 @@ s32 MG_GetCurrentPoint(void) asm("_ZN2Ti12MG_EHSidecar15GetCurrentPointEv");
 static FV2e3 s_vec;      // 0x1e2be20
 static V3_2e3 s_v3;      // 0x1e2be30
 
-#define TOBJ(bd) (*(u8**)((u8*)(bd)[0].p + 4))
-#define PATH(o) (*(u8**)((o) + 1288))
+#define TOBJ(bd) YS_BD_OBJ((bd)[0])
+#define PATH(o) (*(u8**)&((U169Obj*)(o))->path)
 
 namespace Ti {
 
@@ -427,13 +428,13 @@ namespace Ti {
 
 void trap_create_active_path(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
-    YS__OBJ__create_active_path(o, *(void**)((u8*)bd[1].p + 4));
+    YS__OBJ__create_active_path(o, (void*)YS_BD_OBJ(bd[1]));
 }
 
 static void trap_2e38b8(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (o && PATH(o) && PATH(o)[135]) {
-        u8* tgt = *(u8**)((u8*)bd[1].p + 4);
+        u8* tgt = YS_BD_OBJ(bd[1]);
         FV2e3* pos = YS__OBJ__get_pos(tgt);
         s_vec = Ti__Path__get_dir(PATH(o), pos, YS__OBJ__get_dir(tgt), bd[2].f, 1.0f);
         bd[0].p = &s_vec;
@@ -510,7 +511,7 @@ void trap_clear_active_path(BD_VALUE* bd) {
 
 extern "C" void Ti__trap_reset_leave_way(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
-    void* t = *(void**)((u8*)bd[1].p + 4);
+    void* t = (void*)YS_BD_OBJ(bd[1]);
     if (o && PATH(o) && t)
         Ti__Path__reset_leave_way(PATH(o), o, t);
 }
@@ -562,7 +563,7 @@ void trap_set_path_by_group(BD_VALUE* bd) {
 }
 
 static void trap_2e3e38(BD_VALUE* bd) {
-    *(u32*)(TOBJ(bd) + 2824) = *(u32*)((u8*)bd[1].p + 4);
+    *(u32*)&((YsNpc*)TOBJ(bd))->field_b08 = (u32)YS_BD_OBJ(bd[1]);
 }
 
 void trap_eh22_path_move_before(BD_VALUE* bd) {

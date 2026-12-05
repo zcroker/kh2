@@ -70,7 +70,9 @@ struct YsBtlObj {
     f32 hitback[4];        // 0xad0 hitback vector; [3] is its speed
     u8* hitmark;           // 0xae0 ryj::EFFECT (bind_hitmark)
     u8* field_ae4;         // 0xae4 another object (checked with YS__OBJ__is_exist)
-    u8 pad_0xae8[0x58];
+    u8 pad_0xae8[8];
+    u32 field_af0;         // 0xaf0 id saved by the lock-on code (Lockon::objId)
+    u8 pad_0xaf4[0x4c];
     u8* lockon;            // 0xb40 YS::LOCKON
 };
 YS_BTL_CHECK(YsBtlObj, ctl, 0xc);
@@ -98,6 +100,7 @@ YS_BTL_CHECK(YsBtlObj, attack, 0xa08);
 YS_BTL_CHECK(YsBtlObj, field_aa4, 0xaa4);
 YS_BTL_CHECK(YsBtlObj, field_ab8, 0xab8);
 YS_BTL_CHECK(YsBtlObj, field_abc, 0xabc);
+YS_BTL_CHECK(YsBtlObj, field_af0, 0xaf0);
 YS_BTL_CHECK(YsBtlObj, hitback, 0xad0);
 YS_BTL_CHECK(YsBtlObj, hitmark, 0xae0);
 YS_BTL_CHECK(YsBtlObj, field_ae4, 0xae4);

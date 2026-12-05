@@ -32,3 +32,11 @@ struct ATTRACT {
 };
 
 #include "../yasui/libys/list.hpp"
+
+// Object a YS::BGHIT points at when the hit is on a background object (BGHIT::hit != 0):
+// the word at +4 is its dk::OctCollFile.
+struct BGHIT_OBJ {
+    u32 field_0;   // 0x0
+    u32 coll;      // 0x4 dk::OctCollFile (getNormal, func_00142398)
+};
+typedef char check_BGHIT_OBJ_coll[((u32)&((BGHIT_OBJ*)0)->coll == 4) ? 1 : -1];

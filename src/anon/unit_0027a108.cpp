@@ -6,6 +6,7 @@
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
+#include "../harata/libdk/sprite.hpp"
 
 // 0027a108 (was src/anon/batch_w41.cpp)
 namespace n0027a108 {
@@ -134,21 +135,21 @@ void Tz__CmAbility__UpdateSelList(void) {
         func_00138c10(func_002891b8(camp_menu_list_sel, i), D_0035ef6c);
         o = base + i * 436 + 24304;
         func_00138c10(o, D_0035ef6c);
-        *(s32*)(o + 408) = 0;
+        ((dk::SpriteMessageLayout*)o)->field_198 = 0;
         o = base + i * 436 + 3376;
         func_00138c10(o, D_0035ef6c);
-        *(s32*)(o + 408) = 0;
+        ((dk::SpriteMessageLayout*)o)->field_198 = 0;
         o = base + i * 436 + 13840;
         func_00138c10(o, D_0035ef6c);
-        *(s32*)(o + 408) = 0;
+        ((dk::SpriteMessageLayout*)o)->field_198 = 0;
         func_00138c10(base + i * 408 + 0x87d0, D_0035ef6c);
     }
     if (cm_ability_work->count == 0) {
         o = base + 24304;
         func_00138c10(func_002891b8(camp_menu_list_sel, 0), 236);
         func_00138c10(o, func_00257140(0));
-        *(s32*)(o + 432) = 2;
-        *(s32*)(o + 408) = func_00192048(0xb372);
+        ((dk::SpriteMessageLayout*)o)->field_1b0 = 2;
+        ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(0xb372);
         return;
     }
     k = func_0028b038(camp_menu_list_sel);
@@ -163,7 +164,7 @@ void Tz__CmAbility__UpdateSelList(void) {
         if (cur != c) {
             u8* p1 = base + i * 436 + 3376;
             func_00138c10(p1, D_00373e20[c]);
-            *(s32*)(p1 + 408) = func_00192048(D_00373e28[c]);
+            ((dk::SpriteMessageLayout*)p1)->field_198 = func_00192048(D_00373e28[c]);
         }
         cur = cm_ability_work->e[k + 1].b0;
         func_00138c10(func_002891b8(camp_menu_list_sel, i), v = D_00373e18[cur]);
@@ -171,13 +172,13 @@ void Tz__CmAbility__UpdateSelList(void) {
         o2 = base + i * 436;
         h = cm_ability_work->e[k].h;
         func_00138c10(p = o2 + 24304, func_00257140(ability_entry_selectable(k) == 0));
-        *(s32*)(p + 408) = func_00259618(h, base + i * 32 + 0xae10, cm_ability_work->e[k].f != 0);
+        ((dk::SpriteMessageLayout*)p)->field_198 = func_00259618(h, base + i * 32 + 0xae10, cm_ability_work->e[k].f != 0);
         if (!flag) {
             p = o2 + 13840;
             if (cm_ability_work->e[k + 1].b1) {
                 o = p;
                 func_00138c10(o, 251);
-                *(s32*)(o + 408) = YS__MESSAGE__Sprintf(base + i * 4 + 0xb170, D_00373de0, cm_ability_work->e[k + 1].b1);
+                ((dk::SpriteMessageLayout*)o)->field_198 = YS__MESSAGE__Sprintf(base + i * 4 + 0xb170, D_00373de0, cm_ability_work->e[k + 1].b1);
             }
         }
         if (cm_ability_work->e[k + 1].b2 >= 0) {

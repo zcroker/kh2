@@ -15,6 +15,7 @@
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
 #include "../harata/libdk/glow.hpp"
+#include "unit_0029d008_structs.hpp"
 
 // 0029d008 (was src/anon/perm_0029d008.cpp)
 namespace n0029d008 {
@@ -547,8 +548,8 @@ void JmDic::RequestGraLoad() {
     u32 v0 = func_00276638(15);
     v0 = v0 << 1;
     v0 = v0 + jm_dic_work;
-    v0 = jmdic_info3_entry((u32)(s16)*(u16*)(v0 + 8));
-    tmp = *(s8*)(v0 + 1);
+    v0 = jmdic_info3_entry((u32)(s16)*(u16*)((JmDicWork*)v0)->ids);
+    tmp = ((JmInfo3Entry*)v0)->load_unit;
     unitload_add_ids(&tmp, 1);
 }
 }  // Tz
@@ -569,8 +570,8 @@ void Tz__JmDic__ChkGraLoad(void) asm("Tz__JmDic__ChkGraLoad");
 
 void Tz__JmDic__ChkGraLoad(void) {
     s32 i = func_00276638(15);
-    u8* e = jmdic_info3_entry(*(s16*)(jm_dic_work + i * 2 + 8));
-    s32 s = *(s8*)(e + 1);
+    u8* e = jmdic_info3_entry(((JmDicWork*)jm_dic_work)->ids[i]);
+    s32 s = ((JmInfo3Entry*)e)->load_unit;
     if (Tz__UnitLoad__isLoad(s)) return;
     if (unitload_has_id(s)) return;
     func_0029dd60();
@@ -616,7 +617,7 @@ void Tz__JmDic__UpdateGra(void) {
     YI__IMAGE__Init(e, Tz__UnitLoad__GetAddr(kind));
     w1944_set8(e + 0x190, 1);
     dk__Sprite__create(obj, s1, s2, e, 1, 0);
-    *(s32*)(obj + 0x188) = 2;
+    ((DkSpriteLayout*)obj)->field_188 = 2;
     func_00139620(obj);
     W1944S43* f = (W1944S43*)(w + 0x43B0);
     f->fl |= 8;
@@ -685,7 +686,7 @@ void func_0029e078(void) {
     u8* b = func_002766d0();
     u8* o = b + 0x4860;
     if (func_00139d78(o)) {
-        void** vt = *(void***)(b + 0x4860);
+        void** vt = *(void***)&((TzJmMenu*)b)->list_b[3];
         ((void (*)(u8*))vt[5])(o);
     }
 }
@@ -716,7 +717,7 @@ u32 jmdic_is_base_win_loop() {
     u32 s1 = 0;
     u32 s0 = func_002766d0() + 18528;
     if (func_00139d78((void*)s0) != 0) {
-        s1 = (*(u32*)(s0 + 388) == 5);
+        s1 = ((u32)((DkSpriteLayout*)s0)->anim == 5);
     }
     return s1;
 }
@@ -1036,10 +1037,10 @@ void Tz__JmDic__ZoomYrot(s32 dir) {
     f32 a = v[1];
     if (dir == -12) {
         a += 2.0f;
-        if (find_halfword_in_table(*(u16*)(e + 12)) && 16.0f < a) a = 16.0f;
+        if (find_halfword_in_table(((JmInfo3Entry*)e)->field_c) && 16.0f < a) a = 16.0f;
     } else {
         a -= 2.0f;
-        if (find_halfword_in_table(*(u16*)(e + 12)) && a < -16.0f) a = -16.0f;
+        if (find_halfword_in_table(((JmInfo3Entry*)e)->field_c) && a < -16.0f) a = -16.0f;
     }
     double d = fptodp(a);  // float_to_double
     if (dpcmp(360.0, d) <= 0) a -= 360.0f;
@@ -1097,7 +1098,7 @@ void Glow::menuDestroy() {
     }
 
     u32 v0 = func_00103eb0();
-    to_1025f8(*(u32*)(v0 + 4), D_0035f5c0);  // to_1025f8
+    to_1025f8(((Ta80Sys*)v0)->task_mgr, D_0035f5c0);  // to_1025f8
     glow_destroy_panel();
 
     D_0035f5c0 = 0;

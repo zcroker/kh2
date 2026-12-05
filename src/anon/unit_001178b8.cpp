@@ -1,5 +1,6 @@
 // Linked unit 0x00117778-0x00119bf8.
 #include "../naka/libkn/stitch.hpp"
+#include "unit_001178b8_structs.hpp"
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
@@ -276,22 +277,22 @@ void kn__Stitch__Stitch(u8* p) {
     kn__FriendPersonality__FriendPersonality_base(p);
     *(u32*)p = (u32)kn_stitch_vtable;
     func_0031a060(p + 32);
-    *(s32*)(p + 12) = 7;
-    *(void**)(p + 16) = &D_00347588;
+    ((KnStitch*)p)->field_c = 7;
+    ((KnStitch*)p)->field_10 = &D_00347588;
     FU* v = (FU*)kn__FriendPersonality__getSpecialParam(p, 128);
-    *(FU**)(p + 20) = v;
-    ((FU*)(p + 1584))->i = 0;
-    ((FU*)(p + 1648))->i = 0;
-    ((FU*)(p + 1652))->f = v[1].f;
-    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(p + 1600) : "memory");
-    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(p + 1616) : "memory");
-    *(f32*)(p + 1608) = *(f32*)(p + 1624) = 1024.0f;
-    *(f32*)(p + 1576) = 15.0f;
-    *(f32*)(p + 1580) = 0.19634954631328583f;
-    fmatrix_set_identity(p + 1728);
+    ((KnStitch*)p)->special_param = v;
+    ((KnStitch*)p)->field_630 = 0;
+    ((KnStitch*)p)->field_670 = 0;
+    ((KnStitch*)p)->field_674 = v[1].f;
+    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(((KnStitch*)p)->vec_640) : "memory");
+    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(((KnStitch*)p)->vec_650) : "memory");
+    ((KnStitch*)p)->vec_640[2] = ((KnStitch*)p)->vec_650[2] = 1024.0f;
+    ((KnStitch*)p)->field_628 = 15.0f;
+    ((KnStitch*)p)->field_62c = 0.19634954631328583f;
+    fmatrix_set_identity(((KnStitch*)p)->mtx_6c0);
     for (s32 i = 0; i < 24; i++) entry64_clear_fields(p, i);  // entry64_clear_fields
-    *(s32*)(p + 1568) = 0;
-    *(s32*)(p + 1928) = 0;
+    ((KnStitch*)p)->handle_620 = 0;
+    ((KnStitch*)p)->field_788 = 0;
 }
 }  // namespace n00117c28
 
@@ -323,10 +324,10 @@ void kn__Stitch__dtor_base(u8* p) {
         entry64_clear_fields(p, i);  // entry64_clear_fields
         i++;
     } while (i < 24);
-    void* x = *(void**)(p + 1568);
+    void* x = ((KnStitch*)p)->handle_620;
     if (x) {
         func_0018f028(x);
-        *(void**)(p + 1568) = 0;
+        ((KnStitch*)p)->handle_620 = 0;
     }
     ((Arr24*)(p + 32))->~Arr24();
     kn__FriendPersonality__dtor_base(p);
@@ -394,9 +395,9 @@ void kn__Stitch__dtor_2(u8* p) {
         if (o) func_001dc920(o);
         entry64_clear_fields(p, i);  // entry64_clear_fields
     } while (++i < 24);
-    if (*(void**)(p + 1568)) {
-        func_0018f028(*(void**)(p + 1568));
-        *(void**)(p + 1568) = 0;
+    if (((KnStitch*)p)->handle_620) {
+        func_0018f028(((KnStitch*)p)->handle_620);
+        ((KnStitch*)p)->handle_620 = 0;
     }
     Elem64* b = ((Obj117*)p)->e;
     if (b) {
@@ -494,7 +495,7 @@ s32 func_00117f60(Who117f60* w, void* e, Tgt117f60* t, s32* score, u8 check)
             x = x * 2.0f + 60.0f;
             y = y * 2.0f + 60.0f;
         }
-        if (0.7853982f < func_002f8870(func_0017ce10(*(f32*)((u8*)w + 1612)))) {
+        if (0.7853982f < func_002f8870(func_0017ce10(((KnStitch*)w)->vec_640[3]))) {
             x *= 0.3f;
             y *= 0.3f;
         }

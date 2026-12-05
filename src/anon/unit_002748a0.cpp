@@ -708,9 +708,9 @@ s32 Tz__Jiminy__Control(void) {
 out:
     return 0;
 other:
-    if (func_00139d78(jiminy_layout) && func_0023f0c0(jiminy_layout) != *(s16*)(p + 4)) {
+    if (func_00139d78(jiminy_layout) && func_0023f0c0(jiminy_layout) != ((TzJmSelPt*)p)->y) {
         if (!Tz__MenuBase__isPressAnyKey()) goto out;
-        func_0023f070(jiminy_layout, *(s16*)(p + 4), -1);
+        func_0023f070(jiminy_layout, ((TzJmSelPt*)p)->y, -1);
     }
     switch (func_00287bc0()) {
     case 0:

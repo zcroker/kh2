@@ -1,4 +1,6 @@
 #include "saveram_gumibattle.hpp"
+#include "../yasui/libys/player_obj.h"
+#include "../yasui/libys/bd_obj_ref.h"
 
 // ryj::SAVERAM_GUMIBATTLE (gumi battle records in the save data) and the ryj gumi traps
 // (0x1e0808-0x1e0cb8). Linked unit; the trap table is .data at 0x352b88.
@@ -18,18 +20,19 @@ void ryj_xlaser_set_state7(BD_VALUE*);
 namespace ryj {
 
 SAVERAM_GUMIBATTLE::SAVERAM_GUMIBATTLE() {
+    SAVERAM_GUMIBATTLE_DATA* d = (SAVERAM_GUMIBATTLE_DATA*)this;
     s32 t6 = 19;
-    u32 t7 = (u32)this + 3712;
+    u32* t7 = d->field_e80;
     do {
-        *(u32*)(t7 + 0) = 0;
+        *t7 = 0;
         t6 = t6 - 1;
-        t7 = t7 + 4;
+        t7 = t7 + 1;
     } while (t6 >= 0);
 
-    *(u32*)((u32)this + 3792) = 0;
-    *(u32*)((u32)this + 3796) = 0;
-    *(u32*)((u32)this + 3800) = 0;
-    *(u32*)((u32)this + 3804) = 0;
+    d->field_ed0[0] = 0;
+    d->field_ed0[1] = 0;
+    d->field_ed0[2] = 0;
+    d->field_ed0[3] = 0;
     saveram_gumibattle_add_initial((u8*)this);
     gumibattle_records_init_ids((GB_REC*)this);
 }
@@ -47,7 +50,7 @@ void saveram_gumibattle_add_initial(u8* p) {
     s32 i;
     for (i = 0; t[i].off; i++) {
         s32 a = t[i].add;
-        u8* b = p + 3456;
+        u8* b = ((SAVERAM_GUMIBATTLE_DATA*)p)->field_d80;
         b[t[i].off] += a;
     }
 }
@@ -93,30 +96,26 @@ bool SAVERAM_GUMIBATTLE::is_treasure_complete(void) {
 }
 
 void trap_obj_target_radius(BD_VALUE* bd) {
-    u8 spv[64];
-    u32 a0 = (u32)bd;
-    u32 s1 = a0;
-    u32 t7 = *(u32*)(a0 + 0);
-    u32 s0 = *(u32*)(t7 + 4);
-    func_00190128((u32)&spv[0]);
-    func_00190878((u32)&spv[0], s0, 0);
-    *(u32*)(&spv[44]) = 0;
-    YS__TARGET__make_collision((u32)&spv[0], (u32)&spv[32]);
-    f32 f0 = *(f32*)(&spv[36]);
-    *(f32*)(s1 + 0) = f0;
+    GB_TARGET spv;
+    u32 s0 = (u32)YS_BD_OBJ(bd[0]);
+    func_00190128((u32)&spv);
+    func_00190878((u32)&spv, s0, 0);
+    spv.field_2c = 0;
+    YS__TARGET__make_collision((u32)&spv, (u32)&spv.col_20);
+    bd[0].f = spv.col_24;
 }
 
 void trap_obj_set_xyzrot(BD_VALUE* bd) {
-    YS__OBJ__set_xyzrot(*(void**)((char*)bd[0].p + 4), bd[1].i);
+    YS__OBJ__set_xyzrot(YS_BD_OBJ(bd[0]), bd[1].i);
 }
 
 static void trap_1e0b40(BD_VALUE* bd) {
-    u8* o = *(u8**)(*(u8**)((char*)bd[0].p + 4) + 0xb44);
-    bd[0].i = (*(u32*)(o + 8) >> 2) & 1;
+    YsPlayerCommand* o = ((YsPlayerObj*)YS_BD_OBJ(bd[0]))->command;
+    bd[0].i = (o->flags_8 >> 2) & 1;
 }
 
 void trap_player_push_ability_button(BD_VALUE* bd) {
-    ryj__LAST_XEMNUS_LASER__Start(*(void**)((char*)bd[0].p + 4));
+    ryj__LAST_XEMNUS_LASER__Start(YS_BD_OBJ(bd[0]));
 }
 
 static void trap_1e0b80(BD_VALUE* bd) { ryj_xlaser_set_state3(bd); }

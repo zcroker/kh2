@@ -91,7 +91,9 @@ struct StdObj {
     u32 voice;               // 0x9b8 YS::VOICE handle (&voice_obj or 0)
     StdObjVoice voice_obj;    // 0x9bc pointed to by voice once a voice bar entry is found
     StdObjSe se[2];          // 0x9dc
-    u8 pad_0x9f4[0xaf8 - 0x9f4];
+    u8 pad_0x9f4[0xabc - 0x9f4];
+    u32 flags_abc;           // 0xabc bit 0x40 set with special command 11
+    u8 pad_0xac0[0xaf8 - 0xac0];
     u8* owner;               // 0xaf8 owner object used when flags_588 & 4
 };
 
@@ -112,6 +114,7 @@ U197_CHECK(StdObj, se_bank, 0x9b4);
 U197_CHECK(StdObj, voice, 0x9b8);
 U197_CHECK(StdObj, voice_obj, 0x9bc);
 U197_CHECK(StdObj, se, 0x9dc);
+U197_CHECK(StdObj, flags_abc, 0xabc);
 U197_CHECK(StdObj, owner, 0xaf8);
 U197_CHECK(StdObjVoice, data, 0x1c);
 

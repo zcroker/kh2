@@ -1,6 +1,7 @@
 // Linked unit 0x1fd368-0x1fe158: 0x1fd368 (was whole asm), then six ppp functions that were never written as separate matches (no
 // layout.tsv row), between whole-asm 0x1fd368 and the old whole-asm 0x1fded0, plus 0x1fded0 itself. Flags -G0 -fno-strict-aliasing.
 #include "../common/types.h"
+#include "unit_001e8ac8_ppp.h"
 // 001fd368 (was whole asm, batch_w3908.s): render request, the same fill as 0x1fded0 without the matrix/flag bytes.
 namespace n001fd368 {
 typedef struct { f32 m[4][4]; } __attribute__((aligned(16))) M1fd368;
@@ -56,7 +57,7 @@ void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c)
     col = base + c->off[0] + 160;
     if ((r.rgba[3] = col[11]) == 0) return;
     set = ppp_data_header->sets + e->set * 36;
-    m = *(Mdl1fd368**)(set + 28);
+    m = (Mdl1fd368*)((PppSet8ac8*)set)->mdl;
     r.flags = 0;
     if (e->mode & 2) {
         r.flags = 4;
@@ -90,7 +91,7 @@ void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c)
     r.p52 = D_01d9eaa4;
     r.b76 = 0;
     r.b77 = e->b33;
-    D_01d9eaa4 = ppp_model_make_packet(m, &r, *(s32*)(set + 32));
+    D_01d9eaa4 = ppp_model_make_packet(m, &r, ((PppSet8ac8*)set)->field_20);
 }
 }  // namespace n001fd368
 
@@ -113,7 +114,7 @@ void func_001fd530(u8* o, In* in, u8* t) asm("func_001fd530");
 void func_001fd530(u8* o, In* in, u8* t)
 {
     M m;
-    u8* p = o + (*(s32**)(t + 12))[0] + 160;
+    u8* p = ((PppObj*)(o + ((PppCmd*)t)->offs[0]))->work;
     sceVu0ScaleVector(m.m[0], ppp_cur_pobj + 16, in->sx);
     sceVu0ScaleVector(m.m[1], ppp_cur_pobj + 32, in->sy);
     sceVu0ScaleVector(m.m[2], ppp_cur_pobj + 48, in->sz);
@@ -169,7 +170,7 @@ void func_001fd728(u8* o, In* in, u8* t)
 {
     M m;
     V v;
-    u8* p = o + (*(s32**)(t + 12))[0] + 160;
+    u8* p = ((PppObj*)(o + ((PppCmd*)t)->offs[0]))->work;
     sceVu0ScaleVector(m.m[0], ppp_cur_pobj + 16, D_00354be0[0]);
     sceVu0ScaleVector(m.m[1], ppp_cur_pobj + 32, D_00354be0[1]);
     sceVu0ScaleVector(m.m[2], ppp_cur_pobj + 48, D_00354be0[2]);
@@ -342,7 +343,7 @@ namespace n001fddc8 {
 struct V { f32 a, b, c, d, e, f; };
 void func_001fddc8(u8* a0, u8* t) asm("func_001fddc8");
 void func_001fddc8(u8* a0, u8* t) {
-    V* v = (V*)(a0 + (*(s32**)(t + 12))[2] + 160);
+    V* v = (V*)(((PppObj*)(a0 + ((PppCmd*)t)->offs[2]))->work);
     v->b = v->c = v->d = v->e = v->f = 0.0f;
     v->a = 0.0f;
 }
@@ -356,14 +357,14 @@ extern u32 ppp_stop asm("ppp_stop");
 extern u8* ppp_part_mng asm("ppp_part_mng");
 void func_001fddf8(u8* a0, In* in, u8* t) asm("func_001fddf8");
 void func_001fddf8(u8* a0, In* in, u8* t) {
-    V* m = (V*)(a0 + (*(s32**)(t + 12))[2] + 160);
+    V* m = (V*)(((PppObj*)(a0 + ((PppCmd*)t)->offs[2]))->work);
     if (ppp_stop) return;
-    if (*(u64*)(ppp_part_mng + 168) & 0xff0000ff00ULL) return;
+    if (((PppMng8ac8*)ppp_part_mng)->flags & 0xff0000ff00ULL) return;
     m->vx += m->ax;
     m->x += m->vx;
     m->vy += m->ay;
     m->y += m->vy;
-    if (in->id != *(s32*)(a0 + 12)) return;
+    if (in->id != ((PppObj*)a0)->id) return;
     m->x += in->x;
     m->vx += in->vx;
     m->ax += in->ax;
@@ -432,7 +433,7 @@ void pppDrawMdlTs3Draw(u8* base, Ent1fded0* e, Ctx1fded0* c)
     col = base + c->off[0] + 160;
     if ((r.rgba[3] = col[11]) == 0) return;
     set = ppp_data_header->sets + e->set * 36;
-    m = *(Mdl1fded0**)(set + 28);
+    m = (Mdl1fded0*)((PppSet8ac8*)set)->mdl;
     r.flags = 0;
     if (e->mode & 2) {
         r.flags = 4;
@@ -474,6 +475,6 @@ void pppDrawMdlTs3Draw(u8* base, Ent1fded0* e, Ctx1fded0* c)
     r.p52 = D_01d9eaa4;
     r.b76 = 0;
     r.b77 = e->b37;
-    D_01d9eaa4 = ppp_model_make_packet(m, &r, *(s32*)(set + 32));
+    D_01d9eaa4 = ppp_model_make_packet(m, &r, ((PppSet8ac8*)set)->field_20);
 }
 }  // namespace n001fded0

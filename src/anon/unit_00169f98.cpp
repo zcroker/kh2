@@ -27,7 +27,7 @@ void YS__OBJ___OVR_initialize(u8* a0) {
         u32 t2 = bar_find_nth(((U169Obj*)a0)->field_7ac, 3, 0);  // entry_array_find_nth
         D_004f6284 = t2;
         if (t2 != 0) {
-            u32 t5 = *(u32*)(t2 + 8);
+            u32 t5 = ((U169BarEntry*)t2)->field_8;
             if (t5 != 0) {
                 YS__OBJ__start_vm((u32)a0, t5);
             }
@@ -412,10 +412,10 @@ void YS__OBJ__dtor(u8* p) asm("YS__OBJ__dtor");
 void YS__OBJ__dtor(u8* p) {
     NoTail nt;
     *(u32*)p = (u32)D_0034d850;
-    if (*(void**)(p + 1164)) YS__SHEET__Free(*(void**)(p + 1164));
-    if (*(void**)(p + 2088)) YS__OBJCLSN__free(*(void**)(p + 2088));  // to_105110
-    if (*(void**)(p + 1296)) YS__OBJCLSN__free(*(void**)(p + 1296));  // to_105110
-    void* s = *(void**)(p + 1288);
+    if (((U169Obj*)p)->sheet) YS__SHEET__Free((void*)((U169Obj*)p)->sheet);
+    if (((U169Obj*)p)->clsn_828) YS__OBJCLSN__free((void*)((U169Obj*)p)->clsn_828);  // to_105110
+    if (((U169Obj*)p)->clsn_510) YS__OBJCLSN__free((void*)((U169Obj*)p)->clsn_510);  // to_105110
+    void* s = (void*)((U169Obj*)p)->path;
     if (s) {
         Ti__Path__dtor_delete(s);
         func_00105110(s);
@@ -906,7 +906,7 @@ u32 func_0016aef0(u32 a0, u32 a1) {
         return YS__OBJ__set_xyzrot(a0, a1);
     }
 
-    f32 f0 = func_002f8ad0(*(f32*)(a1 + 0), *(f32*)(a1 + 8));
+    f32 f0 = func_002f8ad0(((f32*)a1)[0], ((f32*)a1)[2]);
     return ((u32(*)(u32, f32))func_0016aeb8)(a0, f0);
 }
 }  // namespace n0016aef0
@@ -999,7 +999,7 @@ void YS__OBJ__set_xyzrot(u32 a0, u32 a1, u32, u32) {
     u8* p = (u8*)a0;
     u8* d = (u8*)((U169Obj*)p)->xyzrot;
     if (d != (u8*)a1) QCOPY(d, a1);
-    ((U169Obj*)p)->field_55c = *(f32*)(a1 + 4);
+    ((U169Obj*)p)->field_55c = ((f32*)a1)[1];
     ((U169Obj*)p)->flags_7f8 |= 8;
 }
 }  // namespace n0016b070
@@ -1206,8 +1206,8 @@ f32 func_0016b558(u32 a0, u32 a1) {
     u32 s2 = a1;
     u32 s1 = a0;
     u8* s0 = YS__OBJ__search_collision(a0, 15, 0xFFFFFFFFu);
-    YS__OBJ__get_bone_matrix(s1, *(u16*)(s0 + 6), s2);
-    return (f32)*(s16*)(s0 + 8);
+    YS__OBJ__get_bone_matrix(s1, ((U169Collision*)s0)->bone, s2);
+    return (f32)((U169Collision*)s0)->field_8;
 }
 }  // namespace n0016b558
 
@@ -1353,7 +1353,7 @@ u8* func_0016b860(u32 id) {
     u8* o = 0;
     while ((o = YS__OBJ__Each(o)) != 0) {
         u8* q = (u8*)((U169Obj*)o)->field_818;
-        if (q && *(u16*)(*(u8**)(q + 8) + 2) == id) break;
+        if (q && ((U169Sub818*)q)->rec->id == id) break;
     }
     return o;
 }
@@ -2036,7 +2036,7 @@ Q16* YS__OBJ__get_subjective_camera_pos(Q16* out, u8* o) asm("YS__OBJ__get_subje
 Q16* YS__OBJ__get_subjective_camera_pos(Q16* out, u8* o) {
     QCOPY(out, YS__OBJ__get_pos((u32)o));  // obj_get_attach_or_alt
     u8* f = YS__PREF__Party(((U169Obj*)o)->entry->field_4e);
-    ((f32*)out)[1] -= *(f32*)(f + 0x30);
+    ((f32*)out)[1] -= ((U169PrefParty*)f)->field_30;
     return out;
 }
 }  // namespace n0016c508

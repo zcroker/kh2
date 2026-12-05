@@ -16,6 +16,7 @@
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
 #include "../yasui/libys/npc.hpp"
+#include "unit_00189d38_structs.hpp"
 
 // ---- 00189d38 from src/anon/batch_w8002_nsa.cpp
 namespace n00189d38 {
@@ -34,12 +35,12 @@ void YS__ANMATR__TriggerEffect(Obj189d38* self, Arg189d38* arg) {
         if (*self->list != 0) r = ryj__PAX__start(self->list, arg->id, 1, 1, 0, owner);
         else r = 0;
         u8* t = self->alt ?: owner;
-        if (YS__LIMIT__AnmatrEffect(self->list, owner, arg->id, r) == 0 && *(s32*)(t + 0x484) != 0) {
+        if (YS__LIMIT__AnmatrEffect(self->list, owner, arg->id, r) == 0 && (s32)YS_PARTY(t)->field_484 != 0) {
             Msg189d38 m;
             m.a = (s32)owner;
             m.b = arg->id;
             m.c = r;
-            func_0016cce8(*(s32*)(t + 0x484), 16, &m, 3, 0);
+            func_0016cce8((s32)YS_PARTY(t)->field_484, 16, &m, 3, 0);
         }
     }
 }
@@ -111,8 +112,8 @@ struct W78VecC { f32 x,y,z,w; W78VecC(const W78VecC& o) { asm volatile("lq $8, 0
 static inline W78Vec operator-(const W78Vec& a, const W78Vec& b) { W78Vec r; vsub(&r, &a, &b); return r; }
 static inline bool inRange(u8* p, f32 t) {
     bool r = false;
-    if ((f32)*(u16*)p <= t) {
-        if (*(u16*)(p + 2) != 0xffff) { if (t < (f32)*(u16*)(p + 2)) r = true; }
+    if ((f32)((AnmatrRange*)p)->start <= t) {
+        if (((AnmatrRange*)p)->end != 0xffff) { if (t < (f32)((AnmatrRange*)p)->end) r = true; }
         else r = true;
     }
     return r;
@@ -267,18 +268,18 @@ static inline f32 vdot3m(const W253Vec& a, const W253Vec& b) {
 s32 body_cylinder_overlap(u8* a0, u8* a1) asm("body_cylinder_overlap");
 s32 body_cylinder_overlap(u8* a0, u8* a1) {
     W253Vec d;
-    d = vsub((f32*)(a1 + 16), (f32*)(a0 + 16));
+    d = vsub(((BodyCylinder*)a1)->pos, ((BodyCylinder*)a0)->pos);
     f32 dy;
     dy = fabsf(d.y);
-    f32 r1 = *(f32*)(a1 + 8);
-    f32 r0 = *(f32*)(a0 + 8);
+    f32 r1 = ((BodyCylinder*)a1)->height;
+    f32 r0 = ((BodyCylinder*)a0)->height;
     if (r0 + r1 <= dy) return 0;
     f32 lim;
     if (r1 < dy) {
         dy = (dy - r1) / r0;
-        lim = __builtin_sqrtf(1.0f - dy * dy) * *(f32*)(a0 + 4) + *(f32*)(a1 + 4);
+        lim = __builtin_sqrtf(1.0f - dy * dy) * ((BodyCylinder*)a0)->radius + ((BodyCylinder*)a1)->radius;
     } else {
-        lim = *(f32*)(a0 + 4) + *(f32*)(a1 + 4);
+        lim = ((BodyCylinder*)a0)->radius + ((BodyCylinder*)a1)->radius;
     }
     d.y = 0;
     if (vdot3m(d, d) < lim * lim) return 1;

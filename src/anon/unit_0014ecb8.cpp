@@ -15,6 +15,7 @@
 #include "tiny_auto80_solver_structs.hpp"
 #include "../harata/libdk/information.hpp"
 #include "unit_0014ecb8_structs.hpp"
+#include "unit_00250fb8_structs.hpp"
 inline void* operator new(unsigned int, void* p) { return p; }
 inline void* operator new[](unsigned int, void* p) { return p; }
 
@@ -503,7 +504,7 @@ void dk__INFORMATION__init(void* a0) {
     dk__TIMER__ctor(p);
     g0 = p;
     u8* q = (u8*)halloc(0x3e0);
-    *(s32*)(q + 0xc) = 0;
+    ((DkInfoWindowLayout*)q)->base.field_c = 0;
     *(void**)q = dk_information_window_vtable;
     dk__ScisSpriteMessage__ctor(q + 0x30);
     *(void**)&((DkInfoWindowLayout*)q)->cursor = dk_obj2d_vtable;
@@ -726,7 +727,7 @@ u32 dk__INFORMATION__openHiTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 s5 = a0;
 
     u32 t = *(u32*)(b34 + 32640);
-    u32 obj = *(u32*)(t + 20);
+    u32 obj = (u32)((U250Root*)t)->alloc;
     u32 fn = *(u32*)(*(u32*)obj + 0);
     u32 s0 = ((u32 (*)(u32, u32, u32))fn)(obj, 6576, 0);
     dk__TIMER__ctor(s0);
@@ -1568,9 +1569,9 @@ void dk__INFORMATION_WINDOW__update(u8* p)
     if (o->fl.busy) return;
     if (m[404] && !o->fl.alt) o->fl.alt = 1;
     if (!o->fl.alt) {
-        scis_set_rect(p + 496, 0, *(s16*)(p + 36), 1, 1);
+        scis_set_rect(p + 496, 0, *(s16*)&((DkInfoWindowLayout*)p)->base.pos_y, 1, 1);
     } else {
-        scis_set_rect(p + 496, 0, *(s16*)(p + 36), (u16)func_0023aa98(p + 72), 64);
+        scis_set_rect(p + 496, 0, *(s16*)&((DkInfoWindowLayout*)p)->base.pos_y, (u16)func_0023aa98(p + 72), 64);
         if (0.0f < ((DkInfoWindowLayout*)p)->wait) {
             ((DkInfoWindowLayout*)p)->wait -= dk_vsync_frame_time;
         } else {

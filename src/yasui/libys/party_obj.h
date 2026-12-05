@@ -64,13 +64,16 @@ struct YsPartySheet {
     u8 pad_0xc[0x180 - 0xc];
     s32 mp;                     // 0x180
     s32 max_mp;                 // 0x184
-    u8 pad_0x188[0x1cc - 0x188];
+    u8 pad_0x188[0x1c4 - 0x188];
+    f32 field_1c4;              // 0x1c4 added to the prize pick-up radius
+    u8 pad_0x1c8[4];
     YsPartyAbility ability;     // 0x1cc
     u8 pad_0x1e4[0x244 - 0x1e4];
     YsPartyParam* partram;      // 0x244
 };
 YS_CHECK_OFFSET(YsPartySheet, mp, 0x180);
 YS_CHECK_OFFSET(YsPartySheet, max_mp, 0x184);
+YS_CHECK_OFFSET(YsPartySheet, field_1c4, 0x1c4);
 YS_CHECK_OFFSET(YsPartySheet, ability, 0x1cc);
 YS_CHECK_OFFSET(YsPartySheet, partram, 0x244);
 
@@ -95,7 +98,10 @@ struct YsPartyObj {
     s32 field_104;              // 0x104
     u32 flags_108;              // 0x108
     u32 flags_10c;              // 0x10c
-    u8 pad_0x110[0x1c];
+    u8 pad_0x110[8];
+    f32 field_118;              // 0x118
+    f32 field_11c;              // 0x11c
+    u8 pad_0x120[0xc];
     u8* field_12c;              // 0x12c parameter record (f32 at 0x24 and 0x28)
     u8* field_130;              // 0x130
     u8 pad_0x134[0xc];
@@ -169,7 +175,10 @@ struct YsPartyObj {
     u8 pad_0xb06[2];
     YsPartyVoice voice_b08;     // 0xb08
     s32 field_b28;              // 0xb28
-    u8 pad_0xb2c[0x14];
+    u16 item_b2c;               // 0xb2c item id given to YS::ITEM_EFFECT::Cast
+    u16 field_b2e;              // 0xb2e
+    u32 field_b30;              // 0xb30 third ITEM_EFFECT constructor argument
+    u8 pad_0xb34[0xc];
     u32 field_b40;              // 0xb40
 };
 YS_CHECK_OFFSET(YsPartyObj, field_8, 0x8);
@@ -196,6 +205,8 @@ YS_CHECK_OFFSET(YsPartyObj, field_4a0, 0x4a0);
 YS_CHECK_OFFSET(YsPartyObj, field_10, 0x10);
 YS_CHECK_OFFSET(YsPartyObj, field_f0, 0xf0);
 YS_CHECK_OFFSET(YsPartyObj, field_100, 0x100);
+YS_CHECK_OFFSET(YsPartyObj, field_118, 0x118);
+YS_CHECK_OFFSET(YsPartyObj, field_11c, 0x11c);
 YS_CHECK_OFFSET(YsPartyObj, field_12c, 0x12c);
 YS_CHECK_OFFSET(YsPartyObj, field_860, 0x860);
 YS_CHECK_OFFSET(YsPartyObj, field_518, 0x518);
@@ -218,5 +229,7 @@ YS_CHECK_OFFSET(YsPartyObj, field_ae4, 0xae4);
 YS_CHECK_OFFSET(YsPartyObj, field_af8, 0xaf8);
 YS_CHECK_OFFSET(YsPartyObj, field_b00, 0xb00);
 YS_CHECK_OFFSET(YsPartyObj, voice_b08, 0xb08);
+YS_CHECK_OFFSET(YsPartyObj, item_b2c, 0xb2c);
+YS_CHECK_OFFSET(YsPartyObj, field_b30, 0xb30);
 YS_CHECK_OFFSET(YsPartyObj, field_b28, 0xb28);
 YS_CHECK_OFFSET(YsPartyObj, field_b40, 0xb40);

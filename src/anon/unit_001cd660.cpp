@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_001cd660_structs.hpp"
 
 // Lock-on target file (0x1cd660-0x1ce6e8): the 8-entry target slot list, the lock-on state
 // (C2/C1 constructor pair 0x1cd948/0x1cda88), the target scan, the 4-char resource tags
@@ -144,7 +145,7 @@ void func_001cd948(Lockon* l, u32 obj, u32 tgt) {
     l->target = func_00190140(tgt) ? tgt : 0;
     aim[3] = 0;
     l->obj = obj;
-    l->objId = *(u32*)(obj + 2800);
+    l->objId = ((YsBtlObj*)obj)->field_af0;
     QCOPY(opos, YS__OBJ__get_pos((u8*)obj));                          
     l->t96 = 0;
     l->t100 = 0;
@@ -215,7 +216,7 @@ void YS__CHOOSE_ATTACK__CHOOSE_ATTACK(Lockon* l, u32 obj, u32 tgt) {
     l->target = func_00190140(tgt) ? tgt : 0;
     aim[3] = 0;
     l->obj = obj;
-    l->objId = *(u32*)(obj + 2800);
+    l->objId = ((YsBtlObj*)obj)->field_af0;
     QCOPY(opos, YS__OBJ__get_pos((u8*)obj));                          
     l->t96 = 0;
     l->t100 = 0;
@@ -310,7 +311,7 @@ void YS__CHOOSE_ATTACK__check_enemy(u32 a) {
     b.d = 0;
     u8* o = 0;
     while ((o = YS__TARGET__each(&it, o)) != 0) {
-        if (*(u32*)(it.cur + 1416) & 0x20000) {
+        if (YS_PARTY(it.cur)->flags_588 & 0x20000) {
             YS__COLLISION__set(&b, it.cur, o);
             YS__CHOOSE_ATTACK__check_collision(a, &b, 2);
         }
@@ -423,13 +424,13 @@ struct E1ce0a8 { u8 a; u8 b; s8 link; u8 c; u8 pad[4]; u16 id; u8 rest[58]; };
 struct T1ce0a8 { s32 n; E1ce0a8 e[1]; };
 s32 find_slot_by_byte(T1ce0a8*, s32) asm("find_slot_by_byte");
 static inline u32 Bit1ce0a8(u32* b, u32 i) { return b[i >> 5] & (1 << (i & 31)); }
-#define TAB1ce0a8 (*(T1ce0a8**)(p + 68))
+#define TAB1ce0a8 (*(T1ce0a8**)&((YsChooseAttack*)p)->table)
 E1ce0a8* YS__CHOOSE_ATTACK__select_entry(u8* p) asm("YS__CHOOSE_ATTACK__select_entry");
 E1ce0a8* YS__CHOOSE_ATTACK__select_entry(u8* p) {
     E1ce0a8* r = 0;
     for (s32 i = 0; i < TAB1ce0a8->n; i++) {
-        if (Bit1ce0a8((u32*)(p + 96), i)) {
-            if (TAB1ce0a8->e[i].link == TAB1ce0a8->e[i].a || TAB1ce0a8->e[i].id != *(u32*)(*(u8**)(p + 64) + 340)) return &TAB1ce0a8->e[i];
+        if (Bit1ce0a8(((YsChooseAttack*)p)->enabled, i)) {
+            if (TAB1ce0a8->e[i].link == TAB1ce0a8->e[i].a || TAB1ce0a8->e[i].id != (u32)YS_PARTY(((YsChooseAttack*)p)->obj)->field_154) return &TAB1ce0a8->e[i];
             if (!r && TAB1ce0a8->e[i].link >= 0) r = &TAB1ce0a8->e[find_slot_by_byte(TAB1ce0a8, TAB1ce0a8->e[i].link)];
         }
     }
@@ -547,11 +548,11 @@ void YS__CROWDOBJ__inc_child(u32) asm("YS__CROWDOBJ__inc_child");
 void YS__CROWD_EVENT__CROWD_EVENT_base(u8* p, u32 a, u32 b) asm("YS__CROWD_EVENT__CROWD_EVENT_base");
 void YS__CROWD_EVENT__CROWD_EVENT_base(u8* p, u32 a, u32 b) {
     YS__STDOBJ__STDOBJ_base(p, b, 4);
-    *(u32*)(p + 2548) = a;
+    *(u32*)&((YsCrowdEvent*)p)->crowd = a;
     *(void**)p = D_00352140;
     YS__CROWDOBJ__inc_child(a);
-    *(u32*)(p + 1416) |= 0x800000;
-    *(void**)(p + 2552) = D_01d5b9e0;
+    YS_PARTY(p)->flags_588 |= 0x800000;
+    ((YsCrowdEvent*)p)->effect_param = D_01d5b9e0;
 }
 }  // namespace n001ce378
 
@@ -564,11 +565,11 @@ extern u8 D_01d5b9e0[] asm("D_01d5b9e0");
 void YS__CROWD_EVENT__CROWD_EVENT(u8* p, void* a, u32 b) asm("YS__CROWD_EVENT__CROWD_EVENT");
 void YS__CROWD_EVENT__CROWD_EVENT(u8* p, void* a, u32 b) {
     YS__STDOBJ__STDOBJ_base(p, b, 4);
-    *(void**)(p + 2548) = a;
+    ((YsCrowdEvent*)p)->crowd = (u8*)a;
     *(void**)p = D_00352140;
     YS__CROWDOBJ__inc_child(a);
-    *(u32*)(p + 1416) |= 0x800000;
-    *(void**)(p + 2552) = D_01d5b9e0;
+    YS_PARTY(p)->flags_588 |= 0x800000;
+    ((YsCrowdEvent*)p)->effect_param = D_01d5b9e0;
 }
 }  // namespace n001ce3e8
 
@@ -578,7 +579,7 @@ void YS__CROWDOBJ__dec_child(void*) asm("YS__CROWDOBJ__dec_child");
 void YS__OBJ___OVR_leave_req(void*) asm("YS__OBJ___OVR_leave_req");
 void YS__CROWD_EVENT___OVR_leave_req(u8* p) asm("YS__CROWD_EVENT___OVR_leave_req");
 void YS__CROWD_EVENT___OVR_leave_req(u8* p) {
-    YS__CROWDOBJ__dec_child(*(void**)(p + 2548));
+    YS__CROWDOBJ__dec_child(((YsCrowdEvent*)p)->crowd);
     YS__OBJ___OVR_leave_req(p);
 }
 }  // namespace n001ce458
@@ -626,10 +627,10 @@ void YS__CROWD_EVENT___OVR_appear(u8* p, u32 a1, u32 a2) {
     It18 it;
     VB18 pos;
     copy_2quads_and_ratio(&it, YS__OBJ__get_pos(p), a1, a2);                          
-    u8* pool = *(u8**)(*(u8**)(p + 2548) + 2548);
+    u8* pool = ((YsCrowdObj*)((YsCrowdEvent*)p)->crowd)->pool;
     while (YS__MASSOBJ__APPEAR_ITER__exec(&it, &pos, 1)) {
         Pt18* o = YS__SIZEBLOCK__alloc(pool + 20, 96, __builtin_return_address(0));                      
-        YS__CROWDEFFECT__CROWDEFFECT(o, pool, &pos, *(u32*)(p + 2552));
+        YS__CROWDEFFECT__CROWDEFFECT(o, pool, &pos, (u32)((YsCrowdEvent*)p)->effect_param);
         o->rel = pos - *YS__OBJ__get_pos(p);                          
         o->rel.w = life;
         o->owner = p;

@@ -7,7 +7,7 @@
 typedef ATTRACT_VEC VEC;
 
 struct LINE { VEC a, b; };
-struct BGHIT { u8 pad[16]; s32 hit; s32 id; };
+struct BGHIT { u8 pad[16]; s32 hit; s32 id; };  // hit: BGHIT_OBJ* or 0; id read as u16 by the getters
 
 extern "C" {
 s32 dk__Octree__intersectLine(LINE*, BGHIT*, u16*, s32*, u32);
@@ -54,28 +54,28 @@ s32 YS__BGHIT__check_line(BGHIT* o, const VEC& a, const VEC& b, u32 flags) {
 
 void* BGHIT_get_normal(void* a0, u8* a1) asm("_ZN2YS5BGHIT10get_normalEv");
 void* BGHIT_get_normal(void* a0, u8* a1) {
-    u32 t7 = *(u32*)(a1 + 16);
+    u32 t7 = ((BGHIT*)a1)->hit;
     void* s0 = a0;
     if (t7 == 0) {
-        u32 a5 = *(u16*)(a1 + 20);
+        u32 a5 = *(u16*)&((BGHIT*)a1)->id;
         func_00143e50(s0, a5, 0);
         return s0;
     }
-    u32 a6 = *(u16*)(a1 + 20);
-    u32 a5 = *(u32*)(t7 + 4);
+    u32 a6 = *(u16*)&((BGHIT*)a1)->id;
+    u32 a5 = ((BGHIT_OBJ*)t7)->coll;
     dk__OctCollFile__getNormal(s0, a5, a6);
     return s0;
 }
 
 extern "C" u32 YS__BGHIT__get_kind(u8* a0) {
-    u32 t7 = *(u32*)(a0 + 16);
+    u32 t7 = ((BGHIT*)a0)->hit;
     if (t7 != 0) {
-        u32 a5 = *(u16*)(a0 + 20);
-        u32* v0 = func_00142398(*(u32*)(t7 + 4), a5);
+        u32 a5 = *(u16*)&((BGHIT*)a0)->id;
+        u32* v0 = func_00142398(((BGHIT_OBJ*)t7)->coll, a5);
         u32 v = *v0;
         return v & 0xF;
     }
-    u32 a4 = *(u16*)(a0 + 20);
+    u32 a4 = *(u16*)&((BGHIT*)a0)->id;
     return func_00143f28(a4, 0);
 }
 

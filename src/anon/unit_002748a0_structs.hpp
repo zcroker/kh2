@@ -46,3 +46,11 @@ struct TzJmCurPos {
     u16 top[41];            // 0x52 Tz::Jiminy::SaveCurPos topPos
 };
 typedef char check_TzJmCurPos_top[(offsetof(TzJmCurPos, top) == 82) ? 1 : -1];
+
+// Record returned by global_ptr_by_flag2 (same layout as the local Pt27 in unit_002748a0.cpp).
+struct TzJmSelPt {
+    s16 x;                  // 0x0
+    s16 pad_2;
+    s16 y;                  // 0x4 compared with the layout's current sequence (func_0023f0c0)
+};
+typedef char check_TzJmSelPt_y[(offsetof(TzJmSelPt, y) == 4) ? 1 : -1];

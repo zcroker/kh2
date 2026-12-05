@@ -7,6 +7,7 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_002090c0_structs.hpp"
 #include <stdarg.h>
 typedef f32 FMTX65b[4][4] __attribute__((aligned(16)));
 typedef f32 FMTX206[4][4] __attribute__((aligned(16)));
@@ -151,13 +152,11 @@ void func_00208cb0(u8* base, ParD* d, CtxD* c)
 
 // 002090c0 (was gap, written for the unit)
 namespace n002090c0 {
-typedef unsigned int u128g __attribute__((mode(TI)));
-struct EmH { u128g v; u8* parts; u8* p20; u8* p24; s32 count; u16 h32; u16 h34; };
 void func_002090c0(u8* base, u8* c) asm("func_002090c0");
 void func_002090c0(u8* base, u8* c) {
-    u8* b = base + (*(s32**)(c + 12))[2];
-    *(u128g*)(b + 160) = 0;
-    EmH* e = (EmH*)(b + 160);
+    u8* b = base + ((PppCmd*)c)->offs[2];
+    *(u128g*)((PppObj*)b)->work = 0;
+    EmH* e = (EmH*)((PppObj*)b)->work;
     e->parts = 0;
     e->p20 = 0;
     e->p24 = 0;
@@ -172,26 +171,25 @@ namespace n002090f8 {
 /*TARGET 002090f8*/
 void pppRyjMegaBirthModelDes(u32 a0, u32 a1) asm("_Z23pppRyjMegaBirthModelDesjj");
 void pppRyjMegaBirthModelDes(u32 a0, u32 a1) {
-    u32 t7 = *(u32*)(a1 + 12);
-    u32 t6 = *(u32*)(t7 + 8);
-    u32 s0 = a0 + t6 + 160;
+    s32 t6 = ((PppCmd*)a1)->offs[2];
+    EmH* s0 = (EmH*)((PppObj*)(a0 + t6))->work;
 
-    u32 p0 = *(u32*)(s0 + 16);
+    u8* p0 = s0->parts;
     if (p0 != 0) {
-        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p0);
-        *(u32*)(s0 + 16) = 0;
+        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), (u32)p0);
+        s0->parts = 0;
     }
 
-    u32 p1 = *(u32*)(s0 + 20);
+    u8* p1 = s0->p20;
     if (p1 != 0) {
-        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p1);
-        *(u32*)(s0 + 20) = 0;
+        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), (u32)p1);
+        s0->p20 = 0;
     }
 
-    u32 p2 = *(u32*)(s0 + 24);
+    u8* p2 = s0->p24;
     if (p2 != 0) {
-        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p2);
-        *(u32*)(s0 + 24) = 0;
+        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), (u32)p2);
+        s0->p24 = 0;
     }
 }
 }  // namespace n002090f8
@@ -239,8 +237,8 @@ u8 get_st(void*, void*) asm("get_st");
 /*TARGET 002092e0*/
 void pppRyjDrawKekoto(u8* a, u32* b, u8* c) asm("pppRyjDrawKekoto");
 void pppRyjDrawKekoto(u8* a, u32* b, u8* c) {
-    u8* t = a + *(s32*)(*(u8**)(c + 12) + 8) + 160;
-    if (*b == *(u32*)(a + 12)) {
+    u8* t = ((PppObj*)(a + ((PppCmd*)c)->offs[2]))->work;
+    if (*b == (u32)((PppObj*)a)->id) {
         struct NoTail { ~NoTail() {} } g; // keeps the call a jal
         get_st(b, t);
     }

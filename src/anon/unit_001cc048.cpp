@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_00185d10_obj.h"
 
 // Globals reached by address (symbols for the shiftable build).
 extern u32 SR_00352050 asm("D_00352050");
@@ -21,6 +22,10 @@ struct PrizeSet;
 struct PrizeSetVt { void* f[22]; void (*take)(PrizeSet*, u8*); };
 struct PrizeSet { PrizeSetVt* vt; };
 
+// YS::PRIZE object made by YS::PRIZE::appear.
+struct Prize1cc5c8 { u8 pad0[16]; void (*phase)(void); u8 pad14[20]; u32 flags; u8 pad2c[4]; Vn1cc0 pos; u8 pad40[8]; u8* target; };
+typedef char check_Prize1cc5c8_flags[((u32)&((Prize1cc5c8*)0)->flags == 0x28) ? 1 : -1];
+typedef char check_Prize1cc5c8_pos[((u32)&((Prize1cc5c8*)0)->pos == 0x30) ? 1 : -1];
 struct O1cc220 { u8 pad[0x588]; u32 flags; u8 pad2[0x7f8 - 0x58c]; u32 flags2; };
 
 extern "C" {
@@ -101,7 +106,7 @@ u8* PrizeSetAppear(void* self, void* pos) asm("_ZN2YS5PRIZE6appearEPKNS_11PRIZEE
 u8* PrizeSetAppear(void* self, void* pos)
 {
     u8* p = prize_appear_scattered(self, (u8*)D_0036e228, pos);
-    if (p) *(u32*)(p + 40) |= 4;
+    if (p) ((Prize1cc5c8*)p)->flags |= 4;
     return p;
 }
 
@@ -109,7 +114,7 @@ u8* PrizeSetAppear(void* self, void* pos)
 void PrizeAppear(u8* obj, s32 n) asm("_ZN2YS8PRIZE_CA6AppearEPNS_6BTLOBJEi");
 void PrizeAppear(u8* obj, s32 n)
 {
-    if (*(s32*)(obj + 2760) < n) n = *(s32*)(obj + 2760);
+    if (((YsBtlObj*)obj)->field_ac8 < n) n = ((YsBtlObj*)obj)->field_ac8;
     if (!D_00352050) return;
     if (n == 0) return;
     Vn1cc0 pos;
@@ -118,8 +123,8 @@ void PrizeAppear(u8* obj, s32 n)
     for (i = 0; i < n; i++) {
         u8* p = PrizeSetAppear(D_00352050, &pos);
         if (!p) return;
-        *(u32*)(p + 16) = (u32)func_001cc358;
-        (*(s32*)(obj + 2760))--;
+        *(u32*)&((Prize1cc5c8*)p)->phase = (u32)func_001cc358;
+        ((YsBtlObj*)obj)->field_ac8--;
     }
 }
 
@@ -146,7 +151,7 @@ s32 YS__PRIZE_CA___OVR_check_get(void* self, void* target)
 s32 YS__PRIZE_CA__on_get(O1cc220* o, void* b)
 {
     YS__PRIZEEFFECT__get(b, o, 0);
-    (*(s32*)((u8*)o + 0xac8))++;
+    ((YsBtlObj*)o)->field_ac8++;
     return YS__SIGNAL__Call(0x11, 0);
 }
 
@@ -197,7 +202,6 @@ void YS__PRIZE_CA__InitAppear(Vn1cc0* pos, s32 n)
     }
 }
 
-struct Prize1cc5c8 { u8 pad0[16]; void (*phase)(void); u8 pad14[28]; Vn1cc0 pos; u8 pad40[8]; u8* target; };
 extern s8 D_01d49990;      // guard of the function-static offset below
 extern Vn1cc0 D_01d499a0;  // static FVector(0, -100, -80, 1)
 void func_001ccdf0(void);
@@ -229,14 +233,14 @@ s32 YS__PRIZE_CA__Return(u8* from, u8* to, s32 n)
     asm volatile("lqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\tvmulax.wxyz ACC, $vf1, $vf5x\n\tvmadday.wxyz ACC, $vf2, $vf5y\n\tvmaddaz.wxyz ACC, $vf3, $vf5z\n\tvmaddw.wxyz $vf5, $vf4, $vf5w\n\tsqc2 $vf5, 0(%0)" : : "r"(&ofs), "r"(from + 64), "r"(&D_01d499a0) : "memory");
     const Vn1cc0 pos = YS__OBJ__get_target_pos(to);
     for (s32 i = 0; i < n; i++) {
-        if (*(s32*)(from + 2760) == 0) return 1;
+        if (((YsBtlObj*)from)->field_ac8 == 0) return 1;
         Prize1cc5c8* p = (Prize1cc5c8*)PrizeSetAppear(PrizeSet1cc5c8(), &ofs);
         if (!p) return 1;
         p->target = to;
         p->phase = func_001cc868;
         p->pos.set(Addf(RandRange(-50.0f, 50.0f), pos.x), -4.0f, Addf(RandRange(-20.0f, 20.0f), pos.z), 0.0f);
-        (*(s32*)(from + 2760))--;
-        (*(s32*)(to + 2760))++;
+        ((YsBtlObj*)from)->field_ac8--;
+        ((YsBtlObj*)to)->field_ac8++;
     }
     return 0;
 }

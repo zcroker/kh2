@@ -12,6 +12,7 @@
 #include "../tozawa/cmenu_top.hpp"
 #include "../taito/mg_oarashi.hpp"
 #include "unit_002cf260_structs.hpp"
+#include "../naka/libkn/camera.hpp"
 
 // 002cf260, 002cf268: Ti::LFlag::LFlag (C2 copy, never written before, and C1; was src/taito/minigame.cpp)
 namespace nLFlag {
@@ -685,7 +686,7 @@ namespace n002d00d8 {
 void Ti__MGObj___OVR_begin(void* self) asm("_Z21Ti__MGObj___OVR_beginPv");
 // 0x002cb918: definition moved into src/taito/path.cpp
 
-void Ti__MGObj___OVR_begin(void* self) { *(s32*)((char*)self + 2832) = 0; }
+void Ti__MGObj___OVR_begin(void* self) { ((MGObjFields*)self)->hibernate_count = 0; }
 }  // namespace n002d00d8
 
 // 002d00e0 (was src/anon/batch_w92.cpp)
@@ -1932,9 +1933,9 @@ void Ti__MGOarashi__clamp_to_view(u8* cam, Vec4* v, f32* hi, f32* lo) asm("Ti__M
 // 002d1bf8: clamp v (relative to the camera at +208) inside the view frustum, with margins lo/hi
 void Ti__MGOarashi__clamp_to_view(u8* cam, Vec4* v, f32* hi, f32* lo)
 {
-    Vec4* c = (Vec4*)(cam + 208);
+    Vec4* c = (Vec4*)((MGOClampCam*)cam)->pos;
     asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(v), "r"(c) : "memory");
-    f32 h = tanf(*(f32*)(cam + 112) * 0.5f * 0.017453292f);
+    f32 h = tanf(((MGOClampCam*)cam)->fov * 0.5f * 0.017453292f);
     h *= fabsf(v->z);  // fabsf
     f32 w = h * 4.0f / 3.0f;
     if (w - lo[0] < v->x) v->x = w - lo[0];
@@ -1972,8 +1973,8 @@ struct W78VecC2 {
 W78VecC2* Ti__MGOarashi__to_screen_ratio_pos(W78VecC2* out, u8* cam, W78VecC2* pos) asm("Ti__MGOarashi__to_screen_ratio_pos");
 W78VecC2* Ti__MGOarashi__to_screen_ratio_pos(W78VecC2* out, u8* cam, W78VecC2* pos) {
     *out = *pos;
-    vsub((W78Vec*)out, (W78Vec*)out, (W78Vec*)(cam + 208));
-    f32 t = tanf(*(f32*)(cam + 112) * 0.5f * 0.01745329238474369f);
+    vsub((W78Vec*)out, (W78Vec*)out, (W78Vec*)((MGOClampCam*)cam)->pos);
+    f32 t = tanf(((MGOClampCam*)cam)->fov * 0.5f * 0.01745329238474369f);
     t *= fabsf(out->z);  // fabsf
     out->z = 0.0f;
     out->x = out->x / (t * 4.0f / 3.0f);
@@ -2133,7 +2134,7 @@ u8* kn__getCamera(u32) asm("kn__getCamera");
 void Ti__MGOarashi__task_update_camera(u8* o) asm("Ti__MGOarashi__task_update_camera");
 // buffer_get_by_index
 void Ti__MGOarashi__task_update_camera(u8* o) {
-    M81 m = *(M81*)(*(u8**)(o + 4) + 160);
+    M81 m = *(M81*)((MGOCamSrc*)((MGOCamTask*)o)->src)->mtx;
     // transpose the 3x3 part, translation = -(R^T * t)
     asm volatile(
         "lq $8, 0(%0)\n\tlq $9, 16(%0)\n\tlq $10, 32(%0)\n\tqmfc2 $11, $vf0\n\tlqc2 $vf4, 48(%0)\n\t"
@@ -2143,7 +2144,7 @@ void Ti__MGOarashi__task_update_camera(u8* o) {
         "vmulax.xyz ACC, $vf1, $vf4x\n\tvmadday.xyz ACC, $vf2, $vf4y\n\tvmaddz.xyz $vf4, $vf3, $vf4z\n\tvsub.xyz $vf4, $vf0, $vf4\n\t"
         "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsqc2 $vf4, 48(%0)"
         : : "r"(&m) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
-    *(M81*)(kn__getCamera(1) + 16) = m;
+    *(M81*)((kn::CameraLayout*)kn__getCamera(1))->viewMatrix = m;
 }
 }  // namespace n002d1f88
 
@@ -2192,7 +2193,7 @@ V func_002d20c8(u8* self, const V& b)
 }
 namespace n002d2128 {
 u32 func_002d2128(u8* self, u8* a, u8* b) asm("func_002d2128");
-u32 func_002d2128(u8* self, u8* a, u8* b) { return (b ? *(u32*)(b + 104) : *(u32*)(a + 104)) & 1; }
+u32 func_002d2128(u8* self, u8* a, u8* b) { return (b ? ((MGZoneObj*)b)->flags_68 : ((MGZoneObj*)a)->flags_68) & 1; }
 }  // namespace n002d2128
 
 // 002d2140 (was src/anon/tiny_wrappers_more.cpp)
@@ -2214,9 +2215,9 @@ u32 func_002d2158(u8* self, u8* e)
 {
     u32 r = 0;
     if (self[88]) {
-        u8* t = *(u8**)(e + 28);
+        u8* t = ((MGZoneEntry*)e)->field_1c;
         if (t) r = func_002cf270(t + 4, 32);
-        else r = Ti__MiniGame__obj_is_visible(self, *(u32*)(e + 12));
+        else r = Ti__MiniGame__obj_is_visible(self, ((MGZoneEntry*)e)->obj);
     }
     return r;
 }

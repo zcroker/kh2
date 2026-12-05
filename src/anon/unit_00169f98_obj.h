@@ -138,4 +138,39 @@ U169_CHECK(U169Obj, coll_data, 0x8d8);
 U169_CHECK(U169Obj, field_ac8, 0xac8);
 U169_CHECK(U169Obj, field_acc, 0xacc);
 
+// Entry returned by bar_find_nth on U169Obj.field_7ac (type 3).
+struct U169BarEntry {
+    u8 pad_0x0[8];
+    u32 field_8;             // 0x08 VM program given to YS__OBJ__start_vm (0 = none)
+};
+U169_CHECK(U169BarEntry, field_8, 0x8);
+
+// Record returned by YS__OBJ__search_collision (func_0016b558).
+struct U169Collision {
+    u8 pad_0x0[6];
+    u16 bone;                // 0x06 bone index for YS__OBJ__get_bone_matrix
+    s16 field_8;             // 0x08 returned as a float
+};
+U169_CHECK(U169Collision, bone, 0x6);
+U169_CHECK(U169Collision, field_8, 0x8);
+
+// Object at U169Obj.field_818 (same view as YsTrapSub818 in unit_00171e58_obj.h).
+struct U169Sub818Rec {
+    u16 field_0;             // 0x00
+    u16 id;                  // 0x02 matched by func_0016b860
+};
+struct U169Sub818 {
+    u32 field_0;             // 0x00
+    u32 flags_4;             // 0x04
+    U169Sub818Rec* rec;      // 0x08
+};
+U169_CHECK(U169Sub818, rec, 0x8);
+
+// Party tuning record returned by YS__PREF__Party.
+struct U169PrefParty {
+    u8 pad_0x0[0x30];
+    f32 field_30;            // 0x30 subtracted from the y of the subjective camera position
+};
+U169_CHECK(U169PrefParty, field_30, 0x30);
+
 #endif
