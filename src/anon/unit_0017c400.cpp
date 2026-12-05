@@ -18,18 +18,11 @@ void dk_RectParamBase_setColor(u32, u32, u32, u32,
 
 void YS__OBJ__set_prepare_jump(u32 a0_, u32 a1) {
     YsObj17c400* a0 = (YsObj17c400*)a0_;
-    u32 v = a0->flags_10c;
-    register u32 m asm("$15") = (u32)-2;
-    u32 neg = (u32)-1;
-    asm volatile("" : "+r"(v), "+r"(m), "+r"(neg));
     a0->field_514 = a1;
-    v &= m;
-    asm volatile("" ::: "memory");
-    *(volatile s32*)&a0->jump_fall_motion = neg;
-    m = 5;
-    a0->flags_10c = v;
-    a0->jump_land_motion_u = m;
-    *(volatile u32*)&a0->field_c0[3] = 0;
+    a0->flags_10c &= ~1;
+    a0->jump_land_motion_u = 5;
+    a0->field_c0[3] = 0.0f;
+    a0->jump_fall_motion = -1;
 }
 }  // namespace x6
 
