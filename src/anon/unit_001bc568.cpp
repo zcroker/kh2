@@ -88,7 +88,7 @@ namespace n001bc710 {
 u32 func_001bc710(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001bc710jjjj");
 u32 func_001bc710(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    r2 = (u32)(((YsCmdSlot*)r4)->state);
+    r2 = (u32)(((YsCommandSlot*)r4)->state);
     r2 = (u32)((s32)r2 + (-5));
     r2 = ((u32)r2 < 0x00000002u);
     return r2;
@@ -223,7 +223,7 @@ static inline bool w2045_entry_busy(void* e) {
     if (func_001bcf18(e) || YS__COMMAND_MENU__is_shortcut_menu(e)) b = true;
     return b;
 }
-static inline bool w2045_kind_ok(YsCmdSlot* e) { return e->state < 4; }
+static inline bool w2045_kind_ok(YsCommandSlot* e) { return e->state < 4; }
 s32 YS__COMMAND_MENU__exec(YsCmdMenu* p) asm("YS__COMMAND_MENU__exec");
 s32 YS__COMMAND_MENU__exec(YsCmdMenu* p) {
     YsCmdPad* s1 = p->owner->pad;
@@ -255,7 +255,7 @@ s32 YS__COMMAND_MENU__exec(YsCmdMenu* p) {
             else YS__COMMAND_MENU__set_cursor(p, 0);
             func_002ba2e8(1, 0);
         } else if (f & 0x10000000) {
-            YsCmdSlot* e = &p->slot[p->cursor];
+            YsCommandSlot* e = &p->slot[p->cursor];
             if (w2045_kind_ok(e)) {
                 s32 b = (s8)YS__COMMAND_ELEM__Get(e->id)[6];
                 if (b >= 0) YS__PLAYER_COMMAND__open(p->owner, b, 1);
@@ -281,7 +281,7 @@ void YS__COMMAND_MENU__exec_shortcut(YsCmdMenu* p) {
     }
     s32 idx = p->cursor;
     if (idx >= 0) {
-        YsCmdSlot* e = p->slot;
+        YsCommandSlot* e = p->slot;
         u16 v = e[idx].id;
         if (v != 0) {
             if (v == 454) { t1->field_8 |= 2; return; }
@@ -347,7 +347,7 @@ void YS__COMMAND_MENU__resync_cursor(YsCmdMenu* p)
     s32 n;
     if (cur < 0 || cur >= (n = p->count)) { func_001bc720(p); return; }
     u32 id = p->cursor_id;
-    YsCmdSlot* e = p->slot;
+    YsCommandSlot* e = p->slot;
     if (e[cur].id == id) return;
     s32 i;
     for (i = 0; i < n; i++)
@@ -864,7 +864,7 @@ void YS__PLAYER_COMMAND___decide(u8* p) asm("YS__PLAYER_COMMAND___decide");
 void YS__PLAYER_COMMAND___decide(u8* p) {
     NoTail g;
     YsCmdMenu* t = *YS_CMDPLAYER(p)->sp;
-    YsCmdSlot* e = &t->slot[t->cursor];
+    YsCommandSlot* e = &t->slot[t->cursor];
     YS__PLAYER_COMMAND__decide_command(p, YS__COMMAND_ELEM__Get(e->id), 0);
 }
 }  // namespace n001bd8c8
@@ -879,8 +879,8 @@ u32 YS__PLAYER_COMMAND__decide_command(u32 a0, u32 a1, u32 a2) {
     u32 v0 = YS__COMMAND_ELEM__can_decide(s2, (u32)YS_CMDPLAYER(a0)->obj);
     u32 t6 = 0;
     if (v0 != 0) {
-        YS__COMMAND__set(s1 + 4, ((YsCmdElem*)s2)->field_0, s0, 0);
-        YS_CMDPLAYER(s1)->field_9 = ((YsCmdElem*)s2)->field_1c;
+        YS__COMMAND__set(s1 + 4, ((YsCommandElem*)s2)->field_0, s0, 0);
+        YS_CMDPLAYER(s1)->field_9 = ((YsCommandElem*)s2)->field_1c;
         t6 = 1;
     }
     return t6;
@@ -1179,7 +1179,7 @@ u16 func_001a67b0(s32) asm("func_001a67b0");
 void YS__FIELD_COMMAND__InitShortcut(void) asm("YS__FIELD_COMMAND__InitShortcut");
 void YS__FIELD_COMMAND__InitShortcut(void) {
     for (s32 i = 0; i < 4; i++) {
-        YsCmdElem* e = (YsCmdElem*)YS__COMMAND_ELEM__Get(save_data.cur[i]);
+        YsCommandElem* e = (YsCommandElem*)YS__COMMAND_ELEM__Get(save_data.cur[i]);
         if (e->kind == 2) save_data.cur[i] = func_001a67b0(e->field_4);
     }
 }
@@ -1222,16 +1222,16 @@ struct TG {
     u32 w[5];
     TG() { tgt_ctor(this); }
 };
-YsCmdElem* elem_get(u32) asm("_Z21YS__COMMAND_ELEM__Getjjjj");
-s32 YS__PLAYER_COMMAND__decide_command(YsCmdPlayer*, YsCmdElem*, TG*) asm("_Z34YS__PLAYER_COMMAND__decide_commandjjj");
+YsCommandElem* elem_get(u32) asm("_Z21YS__COMMAND_ELEM__Getjjjj");
+s32 YS__PLAYER_COMMAND__decide_command(YsCmdPlayer*, YsCommandElem*, TG*) asm("_Z34YS__PLAYER_COMMAND__decide_commandjjj");
 void YS__PLAYER_COMMAND__open(YsCmdPlayer*, s32, s32) asm("YS__PLAYER_COMMAND__open");
-static inline YsCmdSlot* cur(YsCmdMenu* m) { return &m->slot[m->cursor]; }
+static inline YsCommandSlot* cur(YsCmdMenu* m) { return &m->slot[m->cursor]; }
 static inline TG* owner_tgt(YsCmdPlayer* p) { u8* o = p->obj->field_b40; return (TG*)(o + 4); }
 s32 func_001be168(YsCmdPlayer* p) asm("func_001be168");
 s32 func_001be168(YsCmdPlayer* p) {
     YsCmdMenu* m = *p->sp;
     TG t;
-    YsCmdElem* e;
+    YsCommandElem* e;
     switch (m->index) {
     case 4: {
         YsCmdMenu* pm = p->sp[-1];

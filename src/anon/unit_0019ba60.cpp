@@ -1442,12 +1442,12 @@ void func_00190128(Tgt*) asm("func_00190128");
 V YS__TARGET__get_pos(Tgt*) asm("YS__TARGET__get_pos");
 static inline bool hasobj(u8* s) { bool r = false; if (tgt_exist((Tgt*)YS_RECOM(s)->target)) r = ((Tgt*)YS_RECOM(s)->target)->obj != 0; return r; }
 static inline bool is6(Q* q) { return q->fb50 == 6; }
-static inline bool low(u8* s) { return YS_RECOM(s)->slot.field_5 < 4; }
+static inline bool low(u8* s) { return YS_RECOM(s)->slot.state < 4; }
 #define SELF_P(s)   (*(P**)&YS_RECOM(s)->owner)
 #define SELF_VO(s)  (*(VObj**)&YS_RECOM(s)->field_8)
 #define SELF_TGT(s) ((Tgt*)YS_RECOM(s)->target)
-#define SELF_ID(s)  (YS_RECOM(s)->slot.field_2)
-#define SELF_ST(s)  (YS_RECOM(s)->slot.field_5)
+#define SELF_ID(s)  (YS_RECOM(s)->slot.id)
+#define SELF_ST(s)  (YS_RECOM(s)->slot.state)
 void YS__RECOM__exec(u8* self) asm("YS__RECOM__exec");
 void YS__RECOM__exec(u8* self)
 {

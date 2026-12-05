@@ -94,11 +94,11 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
     *(s32*)&((StdObj*)p)->se_bank = 0;
     ((StdObj*)p)->voice = 0;
     ((StdObj*)p)->vt = (u32)D_003503e0;
-    *(s32*)&((StdObjVoice*)s0)->field_8 = -1;
-    *(s32*)&((StdObjVoice*)s0)->field_14 = 0x1800;
-    *(s32*)&((StdObjVoice*)s0)->field_4 = 0;
-    *(s32*)&((StdObjVoice*)s0)->field_c = 0;
-    *(s32*)&((StdObjVoice*)s0)->field_10 = 0;
+    *(s32*)&((YsVoice*)s0)->field_8 = -1;
+    *(s32*)&((YsVoice*)s0)->field_14 = 0x1800;
+    *(s32*)&((YsVoice*)s0)->active = 0;
+    *(s32*)&((YsVoice*)s0)->field_c = 0;
+    *(s32*)&((YsVoice*)s0)->field_10 = 0;
     ((StdObj*)p)->voice_obj.vt = (u32)ys_voice_ee_vtable;
     YS__SINGLETON_SE__SINGLETON_SE(&((StdObj*)p)->se[0]);
     YS__SINGLETON_SE__SINGLETON_SE(&((StdObj*)p)->se[1]);
@@ -112,13 +112,13 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
         if (v != 0) {
             s32 t = ((StdBarEntry*)v)->data;
             if (t != 0) {
-                *(s32*)&((StdObjVoice*)s0)->field_c = 0;
-                *(s32*)&((StdObjVoice*)s0)->field_8 = -1;
-                *(s32*)&((StdObjVoice*)s0)->field_14 = 0x1800;
-                *(s32*)&((StdObjVoice*)s0)->field_10 = 0;
+                *(s32*)&((YsVoice*)s0)->field_c = 0;
+                *(s32*)&((YsVoice*)s0)->field_8 = -1;
+                *(s32*)&((YsVoice*)s0)->field_14 = 0x1800;
+                *(s32*)&((YsVoice*)s0)->field_10 = 0;
                 ((StdObj*)p)->voice_obj.vt = (u32)ys_voice_ee_vtable;
-                ((StdObjVoice*)s0)->data = (void*)t;  // a pointer field: no alias with the int stores
-                *(s32*)&((StdObjVoice*)s0)->field_4 = 2;
+                ((YsVoice*)s0)->data = (void*)t;  // a pointer field: no alias with the int stores
+                *(s32*)&((YsVoice*)s0)->active = 2;
                 ((StdObj*)p)->voice = (u32)s0;
             }
         }

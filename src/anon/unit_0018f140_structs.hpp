@@ -4,6 +4,7 @@
 // Reuses YsBtlObj (unit_00185d10_obj.h) and YsLimit (unit_001b2780_obj.h).
 #include <stddef.h>
 #include "../yasui/libys/obj_obj.h"
+#include "../yasui/libys/target_obj.h"
 #include "../common/types.h"
 #include "unit_00185d10_obj.h"
 #include "unit_001b2780_obj.h"
@@ -24,14 +25,6 @@ struct YsBtlObjAf4 : YsObj {
 };
 U18F_CHECK(YsBtlObjAf4, field_af4, 0xaf4);
 #define U18F_AF4(o) (((YsBtlObjAf4*)(o))->field_af4)
-
-// YS::TARGET (YsBtlObj.target, 0x14 bytes).
-struct YsTarget18f {
-    u8 pad_0x0[0xc];
-    s32 field_c;             // 0xc
-    u8 pad_0x10[4];
-};
-U18F_CHECK(YsTarget18f, field_c, 0xc);
 
 // Record at YsObj18f4a0.field_20.
 struct YsObj18f4a0Sub {

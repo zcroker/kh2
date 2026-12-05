@@ -1082,7 +1082,7 @@ void dk__COMMAND_DRAW__drawCurrent(u8* p, u8* a1, s32 a2, s32 a3, u8 t0, s32 t1,
     dk__COMMAND_DRAW__checkOverRide(p, s6, a2, a3, &flag, 1, &w20, &w24);
     if (is_zero_arg(p, a2) && dk__COMMAND_DRAW__isMenuSwap0And6(p, t1)) flag = 1;
     v = YS__COMMAND_ELEM__Get(((CmdMenu*)a1)->ent[s4].id);
-    r = dk__COMMAND_DRAW__open(p, a2, w20, s6, flag, t2 + 8, t3, func_00192048(((CmdElem*)v)->field_8), 1.0f, s8, 2);
+    r = dk__COMMAND_DRAW__open(p, a2, w20, s6, flag, t2 + 8, t3, func_00192048(((YsCommandElem*)v)->field_8), 1.0f, s8, 2);
     if (w24 != -1) ((DkSprite*)r)->sq_num = w24;
     dk__COMMAND_DRAW__drawCurrentIcon(p, a1, a2, a3, flag, s8, v, r);
     ((CmdDrawData*)p)->field_cc[a2] = s4;
@@ -1166,7 +1166,7 @@ void dk__COMMAND_DRAW__drawCommandPage(W1639Cmd* self, W1639Menu* m, s32 slot, s
             W1639Entry* e = &m->ent[i];
 
             dk__COMMAND_DRAW__checkOverRide(self, e, slot, col, &flag, 2, &v, &extra);
-            s32 r = func_00192048((s32)((CmdElem*)item)->field_8);
+            s32 r = func_00192048((s32)((YsCommandElem*)item)->field_8);
             s32 q = table_by_arg_flags(self, m, k, i, 0, 0);
             W1639Sprite* p = dk__COMMAND_DRAW__open(1.0f, self, slot, v, e, flag, sx + 28, y, r, q, 2);
             s32 c = -1;
@@ -1480,7 +1480,7 @@ void dk__COMMAND_DRAW__shortCut(u8* self, W317H* h, u8 a2) {
             s32 r = table_by_arg_flags(self, h, p->e[0].b, i++, 0, 1);                       
             if (p->e[0].c) c = D_00348520[idx][p->e[0].c];
             p = (W317H*)((u8*)p + 12);
-            u32 t = func_00192048(((CmdElem*)q)->field_8);
+            u32 t = func_00192048(((YsCommandElem*)q)->field_8);
             dk__COMMAND_DRAW__open(self, 0, c, e, a2, 28, y, t, 1.0f, r, 2);
             y += 22;
             e++;
@@ -1591,9 +1591,9 @@ void dk__COMMAND_DRAW__recom(W1640Cmd* self, s32 n)
         s32 r = idx * 6;
         c = ((s32*)D_00348548)[r];
         if (kind == 7) c = D_00348548[idx][1];
-        else if ((u8)((((CmdElem*)item)->flags >> 3) & 1)) c = D_00348548[idx][2];
+        else if ((u8)((((YsCommandElem*)item)->flags >> 3) & 1)) c = D_00348548[idx][2];
         if (c != self->lastCol) changed = 1;
-        u32 t = func_00192048(((CmdElem*)item)->field_8);
+        u32 t = func_00192048(((YsCommandElem*)item)->field_8);
         self->tag = t;
         p = dk__COMMAND_DRAW__open(self, 0, c, info, changed, 36, y, t, D_0036ad70[kind], D_003484f8[kind], 2);
         func_00139580(p);

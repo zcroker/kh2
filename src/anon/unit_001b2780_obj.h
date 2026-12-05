@@ -3,6 +3,7 @@
 // YS::LIMIT, CHANGEIN, CHANGEFORM). Only the fields this unit touches are named; the rest is padding.
 #include <stddef.h>
 #include "../yasui/libys/obj_obj.h"
+#include "../yasui/libys/voice_obj.h"
 #include "../common/types.h"
 #include "../yasui/libys/sheet_obj.h"
 
@@ -86,12 +87,6 @@ struct YsLimitGauge {
     f32 field_2c;            // 0x2c
 };
 
-// YS::VOICE at YS::LIMIT+0x48.
-struct YsLimitVoice {
-    u32 vt;                  // 0x00
-    u8 pad_0x4[0x1c];
-};
-
 // YS::LIMIT (task object of the limit command).
 struct YsLimit {
     YsLimitData* data;       // 0x00
@@ -105,7 +100,7 @@ struct YsLimit {
     s32 field_3c;            // 0x3c special command count
     u32 flags_40;            // 0x40
     u32 field_44;            // 0x44 points at voice
-    YsLimitVoice voice;      // 0x48 YS::VOICE
+    YsVoice voice;      // 0x48 YS::VOICE
     YsLimitCount count;      // 0x68
     YsLimitGauge gauge;      // 0xa8
 };

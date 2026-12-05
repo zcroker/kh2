@@ -2,18 +2,13 @@
 #define UNIT_0010B978_FRIEND_HPP
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
+#include "../yasui/libys/target_obj.h"
 #include <stddef.h>
-
-// YS::TARGET as embedded in kn::Friend (passed to YS::TARGET::set_obj; first word is the object).
-struct FriendTarget10b978 {
-    u32 obj;         // 0x00 target object
-    u32 field_4[4];  // 0x04
-};
 
 // kn::Friend object fields used by unit 0x0010b978 (accessors kn__Friend__*).
 struct FriendObj10b978 : YsObj {
     u8 pad_0x9b4[0x40];
-    FriendTarget10b978 target;   // 0x9f4
+    YsTarget target;   // 0x9f4
     u8 pad_0xa08[0x148];
     u32 magic;                   // 0xb50 freed with YS::MAGIC::Delete
     u32 area_buf;                // 0xb54 freed with AREA::Free
@@ -30,7 +25,7 @@ struct FriendObj10b978 : YsObj {
     u8 field_c34;                // 0xc34
     u8 field_c35;                // 0xc35
     u8 pad_0xc36[0x2];
-    FriendTarget10b978 cmd_target; // 0xc38 copy of target
+    YsTarget cmd_target; // 0xc38 copy of target
     f32 field_c4c;               // 0xc4c
     u32 field_c50;               // 0xc50
     u32 action_history[3];       // 0xc54 newest first (kn_friend_push_action_history)

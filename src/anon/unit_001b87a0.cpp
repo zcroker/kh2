@@ -456,18 +456,18 @@ namespace n001b90f0 {
 
 // ---- 0x1b90f0 ----
 s32 func_0016a080(void*) asm("func_0016a080");
-s32 YS__COMMAND_ELEM__can_use(U1b87a0CommandElem* o, u8* p) asm("YS__COMMAND_ELEM__can_use");
-s32 YS__COMMAND_ELEM__can_use(U1b87a0CommandElem* o, u8* p) {
+s32 YS__COMMAND_ELEM__can_use(YsCommandElem* o, u8* p) asm("YS__COMMAND_ELEM__can_use");
+s32 YS__COMMAND_ELEM__can_use(YsCommandElem* o, u8* p) {
     U1b87a0Obj* q = (U1b87a0Obj*)p;
     if (q->field_b50 == 12) return 0;
     if ((q->flags_588 & 0x1000000) && q->field_b70) {
-        if (o->flags_c & 0x8000) return 0;
+        if (o->flags & 0x8000) return 0;
     } else {
         switch (func_0016a080(p)) {
-        case 1: if (o->flags_c & 0x400) return 0; break;
-        case 14: if (o->flags_c & 0x800) return 0; break;
-        case 20: if (o->flags_c & 0x1000) return 0; break;
-        case 27: if (o->flags_c & 0x2000) return 0; break;
+        case 1: if (o->flags & 0x400) return 0; break;
+        case 14: if (o->flags & 0x800) return 0; break;
+        case 20: if (o->flags & 0x1000) return 0; break;
+        case 27: if (o->flags & 0x2000) return 0; break;
         }
     }
     return 1;
@@ -480,8 +480,8 @@ u32 func_001b91d0(u32 a0, u32 a1) asm("_Z13func_001b91d0jj");
 u32 func_001b91d0(u32 a0, u32 a1) {
     u32 s0 = a1;
     u32 t5 = a0;
-    U1b87a0CommandElem* e = (U1b87a0CommandElem*)a0;
-    u16 t6 = e->field_2;
+    YsCommandElem* e = (YsCommandElem*)a0;
+    u16 t6 = e->kind;
     u16 t7 = e->field_0;
     if (t7 != t6) {
         u32 v0 = YS__COMMAND_ELEM__Get(t6);
@@ -489,7 +489,7 @@ u32 func_001b91d0(u32 a0, u32 a1) {
         u32 out = rec(v0, s0);
         return out;
     }
-    s32 bits = (u32)((U1b87a0CommandElem*)t5)->bits_2c;
+    s32 bits = (u32)((YsCommandElem*)t5)->bits_2c;
     bits = bits >> s0;
     bits = bits & 1;
     u32 v = (u8)bits;

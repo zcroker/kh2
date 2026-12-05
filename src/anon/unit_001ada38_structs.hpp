@@ -3,6 +3,7 @@
 #define UNIT_001ADA38_STRUCTS_HPP
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
+#include "../yasui/libys/voice_obj.h"
 #include <stddef.h>
 
 // 28-byte sub-record of YsGameOver (two copies, at 0x14 and 0x30).
@@ -65,16 +66,6 @@ struct U1ada38VoiceWait {
     u32 pending;   // 0x04
 };
 
-// YS::VOICE fields seen in YS__VOICE__request.
-struct U1ada38Voice {
-    u8 pad_0x00[0x8];
-    s32 field_08;  // 0x08 (request id, < 0 when idle)
-    s32 field_0c;  // 0x0c (request priority)
-    s32 field_10;  // 0x10
-    s32 field_14;  // 0x14
-    s32 field_18;  // 0x18
-};
-
 // Parameter block behind the ys_pref_player pointer (fields seen in this unit).
 struct U1ada38Param {
     u8 pad_0x00[0xd8];
@@ -100,8 +91,6 @@ struct U1ada38Obj : YsObj {
 typedef char check_U1ada38IdxEntry_sector[(offsetof(U1ada38IdxEntry, sector) == 0x8) ? 1 : -1];
 typedef char check_U1ada38CdFile_entry[(offsetof(U1ada38CdFile, entry) == 0x8) ? 1 : -1];
 typedef char check_U1ada38VoiceWait_pending[(offsetof(U1ada38VoiceWait, pending) == 0x4) ? 1 : -1];
-typedef char check_U1ada38Voice_field_08[(offsetof(U1ada38Voice, field_08) == 0x8) ? 1 : -1];
-typedef char check_U1ada38Voice_field_18[(offsetof(U1ada38Voice, field_18) == 0x18) ? 1 : -1];
 typedef char check_U1ada38Param_field_d8[(offsetof(U1ada38Param, field_d8) == 0xd8) ? 1 : -1];
 typedef char check_U1ada38Param_field_dc[(offsetof(U1ada38Param, field_dc) == 0xdc) ? 1 : -1];
 typedef char check_U1ada38ObjSub670_field_104[(offsetof(U1ada38ObjSub670, field_104) == 0x104) ? 1 : -1];

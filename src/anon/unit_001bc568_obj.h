@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../common/types.h"
+#include "../yasui/libys/commandelem_obj.h"
 #include "../yasui/libys/obj_obj.h"
 #include "../yasui/libys/playercommand_obj.h"
 
@@ -29,19 +30,7 @@ YSC_CHECK(YsCmdObj, field_acc, 0xacc);
 YSC_CHECK(YsCmdObj, field_b40, 0xb40);
 YSC_CHECK(YsCmdObj, field_b50, 0xb50);
 
-// YS::COMMAND_ELEM (command table record, from YS__COMMAND_ELEM__Get).
-struct YsCmdElem {
-    u16 field_0;    // 0x0
-    u16 kind;       // 0x2
-    s16 field_4;    // 0x4
-    s8 submenu;     // 0x6 menu opened by this command (< 0: none)
-    u8 field_7;     // 0x7
-    u8 pad_8[0x1c - 0x8];
-    u8 field_1c;    // 0x1c
-};
-YSC_CHECK(YsCmdElem, submenu, 0x6);
-YSC_CHECK(YsCmdElem, field_1c, 0x1c);
-
+// YsCmdElem is YsCommandElem (commandelem_obj.h).
 // YsCmdSlot, YsCmdMenu, YsCmdPad and YsCmdOverride are defined in playercommand_obj.h.
 
 // YS::PLAYER_COMMAND (playercommand_obj.h).

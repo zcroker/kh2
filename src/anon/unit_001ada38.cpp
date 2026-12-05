@@ -1774,11 +1774,11 @@ void YS__VOICE__deletingDtor(void** p) {
 
 // ---- 001b0210 from src/anon/batch_w13.cpp
 namespace n001b0210 {
-void YS__VOICE__request(U1ada38Voice* p, s32 a1, s32 a2, s32 a3) asm("YS__VOICE__request");
-void YS__VOICE__request(U1ada38Voice* p, s32 a1, s32 a2, s32 a3) {
-    if ((p->field_08 < 0 && p->field_10 == 0) || a2 >= p->field_0c) {
-        p->field_08 = a1;
-        p->field_0c = a2;
+void YS__VOICE__request(YsVoice* p, s32 a1, s32 a2, s32 a3) asm("YS__VOICE__request");
+void YS__VOICE__request(YsVoice* p, s32 a1, s32 a2, s32 a3) {
+    if ((p->field_8 < 0 && p->field_10 == 0) || a2 >= p->field_c) {
+        p->field_8 = a1;
+        p->field_c = a2;
         p->field_18 = a3;
     }
 }

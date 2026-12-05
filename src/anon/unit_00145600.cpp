@@ -1,6 +1,6 @@
 // Linked unit 0x00145600-0x00147140 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
-#include "./unit_00145600_obj.hpp"
+#include "../harata/libdk/octfile_obj.h"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
@@ -208,11 +208,11 @@ void func_001459e0(u8* t) {
         goto top;
     done:;
     }
-    ((OctDrawFile*)t)->vtbl_790 = dk_spot_blend_vtable;
+    ((DkOctDrawFile*)t)->vtbl_790 = dk_spot_blend_vtable;
     rect_sprite_2_dtor(t + 2352);
-    ((OctDrawFile*)t)->vtbl_820 = D_00349dc0;
+    ((DkOctDrawFile*)t)->vtbl_820 = D_00349dc0;
     set_vtbl_3486a8_b(t + 2080);
-    ((OctDrawFile*)t)->vtbl_790 = D_00348d58;
+    ((DkOctDrawFile*)t)->vtbl_790 = D_00348d58;
     if (t + 624 != 0) {
         u8* p = t + 1904;
         u8* b = t + 624;
@@ -255,11 +255,11 @@ void dk__OctDrawFile__dtor(u8* o) {
     top1:
         if (b != p) { p--; p->vt[0](p); goto top1; }
     }
-    ((OctDrawFile*)o)->vtbl_790 = dk_spot_blend_vtable;
+    ((DkOctDrawFile*)o)->vtbl_790 = dk_spot_blend_vtable;
     rect_sprite_2_dtor(o + 2352);
-    ((OctDrawFile*)o)->vtbl_820 = D_00349dc0;
+    ((DkOctDrawFile*)o)->vtbl_820 = D_00349dc0;
     set_vtbl_3486a8_b(o + 2080);  // set_vtbl_3486a8_b
-    ((OctDrawFile*)o)->vtbl_790 = D_00348d58;
+    ((DkOctDrawFile*)o)->vtbl_790 = D_00348d58;
     if (o + 624 != 0) {
         E80* p = (E80*)(o + 624) + 16;
         E80* b = (E80*)(o + 624);
@@ -310,9 +310,9 @@ struct Ent28 {
 /*TARGET 00145c28*/
 void dk__OctDrawFile__deactivateId(u8* p, u8 id) asm("dk__OctDrawFile__deactivateId");
 void dk__OctDrawFile__deactivateId(u8* p, u8 id) {
-    s32 n = ((OctDrawFile*)p)->n_ents28;
+    s32 n = ((DkOctDrawFile*)p)->n_ents28;
     for (s32 i = 0; i < n; i++) {
-        Ent28* e = (Ent28*)(i * 28 + (u32)((OctDrawFile*)p)->ents28);
+        Ent28* e = (Ent28*)(i * 28 + (u32)((DkOctDrawFile*)p)->ents28);
         if (e->id == id) e->active = 0;
     }
 }
@@ -451,21 +451,21 @@ namespace n00146070 {
 void dk_octdrawfile_set_idx_list(void* self, s32 v) asm("_Z27dk_octdrawfile_set_idx_listPvi");
 // 0x0013fd88: definition moved into src/anon/unit_0013fca8.cpp
 
-void dk_octdrawfile_set_idx_list(void* self, s32 v) { ((OctDrawFile*)self)->idx_list = (u16*)v; }
+void dk_octdrawfile_set_idx_list(void* self, s32 v) { ((DkOctDrawFile*)self)->idx_list = (u16*)v; }
 }  // namespace n00146070
 
 // 00146078 (was src/anon/misc_1.cpp)
 namespace n00146078 {
 /*TARGET 00146078*/
 void dk__OctDrawFile__setDrawMapModel(void* self, s32 v) asm("_Z32dk__OctDrawFile__setDrawMapModelPvi");
-void dk__OctDrawFile__setDrawMapModel(void* self, s32 v) { ((OctDrawFile*)self)->draw_map_model = v; }
+void dk__OctDrawFile__setDrawMapModel(void* self, s32 v) { ((DkOctDrawFile*)self)->draw_map_model = v; }
 }  // namespace n00146078
 
 // 00146080 (was src/anon/misc_1.cpp)
 namespace n00146080 {
 /*TARGET 00146080*/
 void dk__OctDrawFile__sethitTableAddress(void* self, s32 v) asm("_Z35dk__OctDrawFile__sethitTableAddressPvi");
-void dk__OctDrawFile__sethitTableAddress(void* self, s32 v) { ((OctDrawFile*)self)->hit_table_address = v; }
+void dk__OctDrawFile__sethitTableAddress(void* self, s32 v) { ((DkOctDrawFile*)self)->hit_table_address = v; }
 }  // namespace n00146080
 
 // 00146088 (was src/anon/batch_w45.cpp)
@@ -480,7 +480,7 @@ s32 dk__OctDrawFile__occlusionCulling(u8* a0, u32 a1) asm("dk__OctDrawFile__occl
 
 // true if any of the a0+624 entries (stride 80) accepts a1
 s32 dk__OctDrawFile__occlusionCulling(u8* a0, u32 a1) {
-    s32 n = ((OctDrawFile*)a0)->n_occl;
+    s32 n = ((DkOctDrawFile*)a0)->n_occl;
     for (s32 i = 0; i < n; i++) {
         if (dk__OcclusionFrustum__culling(a0 + 624 + i * 80, a1)) return 1;
     }
@@ -500,7 +500,7 @@ void array_push_short(u32 a0, u32 a1, u32 a2, u32 a3) {  // array_push_short
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13 = 0u, r14 = 0u, r15 = 0u;
     r14 = *(u32*)((u32)r5 + (s32)(0));
     r6 = (u32)(r6 << 16);
-    r13 = (u32)((OctDrawFile*)r4)->idx_list;
+    r13 = (u32)((DkOctDrawFile*)r4)->idx_list;
     r6 = (u32)((s32)r6 >> 16);
     r15 = (u32)(r14 << 1);
     r15 = (u32)(r15 + r13);
@@ -521,10 +521,10 @@ void array_push_short(void*, s32*, s16) asm("array_push_short");
 void dk__OctDrawFile__classifyEntry(u8* self, s32* cnt, s16 idx) asm("dk__OctDrawFile__classifyEntry");
 void dk__OctDrawFile__classifyEntry(u8* self, s32* cnt, s16 idx)
 {
-    switch (aabbox_transform_vertices(self + 560, ((OctDrawFile*)self)->ents28 + idx * 28 + 4)) {
+    switch (aabbox_transform_vertices(self + 560, ((DkOctDrawFile*)self)->ents28 + idx * 28 + 4)) {
     case 0: break;
     case 1: array_push_short(self, cnt, idx); break;
-    case 2: ((OctDrawFile*)self)->idx_list[*cnt] = idx | 0x8000; (*cnt)++; break;
+    case 2: ((DkOctDrawFile*)self)->idx_list[*cnt] = idx | 0x8000; (*cnt)++; break;
     }
 }
 }  // namespace n00146128
@@ -534,20 +534,20 @@ namespace n001461f0 {
 /*TARGET 001461f0*/
 void dk__OctDrawFile__drawSlotList(u32 a0, u8* a1) asm("_Z29dk__OctDrawFile__drawSlotListjPh");
 void dk__OctDrawFile__drawSlotList(u32 a0, u8* a1) {
-    u32 s0 = (u32)((OdfSlot*)a1)->head;
+    u32 s0 = (u32)((DkOctSlot*)a1)->head;
     u32 s1 = a0;
     if (s0 == 0) {
         return;
     }
 
     do {
-        u32 t7 = ((OdfNode*)s0)->flags;
+        u32 t7 = ((DkOctDrawObj*)s0)->flags;
         if ((t7 & 0x800) == 0) {
             octdrawfile_draw_request_clear_flag4(s1, s0);
         } else {
             octdrawfile_draw_request_clear_flag4(s1, s0);
         }
-        s0 = (u32)((OdfNode*)s0)->next;
+        s0 = (u32)((DkOctDrawObj*)s0)->next;
     } while (s0 != 0);
 }
 }  // namespace n001461f0
@@ -912,16 +912,16 @@ void dk__OctDrawFile__clearNodeObjDrawList(u32 a0) asm("_Z37dk__OctDrawFile__cle
 // Pointer fields are read/written as u32 here: the original accesses were all u32, and typed
 // pointer accesses change alias analysis (load hoisting/reordering).
 void dk__OctDrawFile__clearNodeObjDrawList(u32 a0) {
-    ((OctDrawFile*)a0)->n_draw = 0;
-    s32 n = ((OctDrawFile*)a0)->n_slots;
+    ((DkOctDrawFile*)a0)->n_draw = 0;
+    s32 n = ((DkOctDrawFile*)a0)->n_slots;
     if (n <= 0) return;
     s32 cnt = n;
     u32 idx = 0u;
 L:
-    u32 base = *(u32*)&((OctDrawFile*)a0)->slots;
+    u32 base = *(u32*)&((DkOctDrawFile*)a0)->slots;
     cnt = (s32)(cnt - 1);
     u32 s = (u32)(idx + base); base = s;
-    *(u32*)&((OdfSlot*)base)->head = 0u;
+    *(u32*)&((DkOctSlot*)base)->head = 0u;
     if (cnt != 0) {
         idx = (u32)(idx + (48));
         goto L;
@@ -967,20 +967,20 @@ namespace n00146de0 {
 /*TARGET 00146de0*/
 void dk__OctDrawFile__clearDrawListFlags(u32 a0) asm("_Z35dk__OctDrawFile__clearDrawListFlagsj");
 void dk__OctDrawFile__clearDrawListFlags(u32 a0) {
-    s32 t7 = ((OctDrawFile*)a0)->n_draw;
+    s32 t7 = ((DkOctDrawFile*)a0)->n_draw;
     if (t7 <= 0) return;
     s32 t4 = t7;
     u32 t2 = (u32)-3;
     u32 t3 = (u32)-2;
 L:
-    u32 t7p = (u32)((OctDrawFile*)a0)->draw_list[0].node;
+    u32 t7p = (u32)((DkOctDrawFile*)a0)->draw_list[0].node;
     t4 = (s32)(t4 - 1);
-    u32 t6 = ((OdfNode*)t7p)->flags;
+    u32 t6 = ((DkOctDrawObj*)t7p)->flags;
     t6 = (u32)(t6 & t2);
-    ((OdfNode*)t7p)->flags = t6;
-    u32 t5 = ((OctDrawFile*)a0)->draw_list[0].flags;
+    ((DkOctDrawObj*)t7p)->flags = t6;
+    u32 t5 = ((DkOctDrawFile*)a0)->draw_list[0].flags;
     t5 = (u32)(t5 & t3);
-    ((OctDrawFile*)a0)->draw_list[0].flags = t5;
+    ((DkOctDrawFile*)a0)->draw_list[0].flags = t5;
     if (t4 != 0) {
         a0 = (u32)((s32)a0 + (8));
         goto L;
@@ -1003,25 +1003,25 @@ void dk_octdrawfile_push_draw_entry(u32 a0, u32 a1) {
         u32 w;
         u16 h;
     };
-    Cnt* c = (Cnt*)&((OctDrawFile*)a0)->n_draw;
+    Cnt* c = (Cnt*)&((DkOctDrawFile*)a0)->n_draw;
 
     u16 t7 = c->h;
-    ((OdfNode*)a1)->draw_index = t7;
+    ((DkOctDrawObj*)a1)->draw_index = t7;
 
     u32 t6 = c->w;
     u32 t7w = t6 << 3;
     t7w += a0;
     u32 t6n = t6 + 1;
-    *(u32*)&((OctDrawFile*)t7w)->draw_list[0].node = a1;
+    *(u32*)&((DkOctDrawFile*)t7w)->draw_list[0].node = a1;
     c->w = t6n;
 
-    u32 t5 = *(u32*)&((OctDrawFile*)a0)->slots;
-    u32 t7i = ((OdfNode*)a1)->slot;
+    u32 t5 = *(u32*)&((DkOctDrawFile*)a0)->slots;
+    u32 t7i = ((DkOctDrawObj*)a1)->slot;
     t7i *= 48;
     t5 += t7i;
-    u32 t6v = (u32)((OdfSlot*)t5)->head;
-    ((OdfNode*)a1)->next = (OdfNode*)t6v;
-    ((OdfSlot*)t5)->head = (OdfNode*)a1;
+    u32 t6v = (u32)((DkOctSlot*)t5)->head;
+    ((DkOctDrawObj*)a1)->next = (DkOctDrawObj*)t6v;
+    ((DkOctSlot*)t5)->head = (DkOctDrawObj*)a1;
 }
 }  // namespace n00146e28
 
@@ -1031,10 +1031,10 @@ namespace n00146e70 {
 void dk_octdrawfile_set_sky_object(u32 a0, u32 a1, u32 a2) asm("_Z29dk_octdrawfile_set_sky_objectjjj");
 void dk_octdrawfile_set_sky_object(u32 a0, u32 a1, u32 a2) {
     if (a2 == 0u) {
-        ((OctDrawFile*)a0)->field_5370 = a1;
+        ((DkOctDrawFile*)a0)->field_5370 = (DkOctDrawObj*)a1;
         return;
     }
-    ((OctDrawFile*)a0)->field_5374 = a1;
+    ((DkOctDrawFile*)a0)->field_5374 = (DkOctDrawObj*)a1;
 }
 }  // namespace n00146e70
 
@@ -1047,7 +1047,7 @@ void dk_octdrawfile_push_draw_entry(u32 a0, u32 a1) asm("_Z30dk_octdrawfile_push
 /*TARGET 00146e88*/
 void dk_octdrawfile_request_draw_object(u32 a0, u32 a1) asm("_Z34dk_octdrawfile_request_draw_objectjj");
 void dk_octdrawfile_request_draw_object(u32 a0, u32 a1) {
-    u32 t7 = ((OdfNode*)a1)->flags;
+    u32 t7 = ((DkOctDrawObj*)a1)->flags;
     u32 t6 = t7 & 8;
     t7 &= 4;
     if (t7 == 0) {
@@ -1055,12 +1055,12 @@ void dk_octdrawfile_request_draw_object(u32 a0, u32 a1) {
             return;
         }
     }
-    u32 t6w = ((OctDrawFile*)a0)->n_draw;
+    u32 t6w = ((DkOctDrawFile*)a0)->n_draw;
     t6w <<= 3;
     t6w = add_lhs(a0, t6w);
-    u32 t7w = ((OctDrawFile*)t6w)->draw_list[0].flags;
+    u32 t7w = ((DkOctDrawFile*)t6w)->draw_list[0].flags;
     t7w |= 2;
-    ((OctDrawFile*)t6w)->draw_list[0].flags = t7w;
+    ((DkOctDrawFile*)t6w)->draw_list[0].flags = t7w;
     dk_octdrawfile_push_draw_entry(a0, a1);
 }
 }  // namespace n00146e88

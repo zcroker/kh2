@@ -5,6 +5,7 @@
 
 #include <stddef.h>
 #include "../yasui/libys/obj_obj.h"
+#include "../yasui/libys/target_obj.h"
 #include "../common/types.h"
 #include "../yasui/libys/playercommand_obj.h"
 
@@ -30,9 +31,7 @@ WM53_CHECK(WmObj, effect, 0x9f8);
 typedef char check_WmObj_size[(sizeof(WmObj) == 0xa00) ? 1 : -1];
 
 // Target record copied in Player::_OVR_exec_command_player (a YS::TARGET).
-struct WmQuad { u32 v[4]; };
-struct WmTarget { u32 a; WmQuad b; };
-struct WmTargetSrc { u32 f0; WmTarget r; };
+struct WmTargetSrc { u32 f0; YsTarget r; };
 
 // WmCmdSlot (YS::RECOM at WmFieldCommand +0x9f8) is defined in playercommand_obj.h.
 
@@ -42,7 +41,7 @@ typedef YsPlayerCommand WmFieldCommand;  // YS::FIELD_COMMAND (playercommand_obj
 // worldmap::Player (vtable 0x361d00), built on YS::PLAYER by 0x2c5850.
 struct WmPlayer : YsObj {
     u8 pad_0x9b4[0x40];
-    WmTarget target;                // 0x9f4: copied from field_b40->r
+    YsTarget target;                // 0x9f4: copied from field_b40->r
     u8 pad_0xa08[0xb4];
     u32 flags_abc;                  // 0xabc: ctor sets 0x10
     u8 pad_0xac0[0x78];

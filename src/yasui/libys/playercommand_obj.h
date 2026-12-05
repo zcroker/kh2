@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../../common/types.h"
+#include "commandelem_obj.h"
 
 // YS::PLAYER_COMMAND / YS::FIELD_COMMAND: the command object a player points at from +0xb44
 // (YS::PLAYER's constructor points it at D_01c5f530). One definition for every unit; the old
@@ -15,17 +16,7 @@ struct YsPlayerCommand;
 struct YsCmdObj;    // YS::OBJ the command belongs to (unit_001bc568_obj.h)
 
 // YS::COMMAND_SLOT, 12 bytes (an entry of a command menu).
-struct YsCmdSlot {
-    u16 flags;      // 0x0 (bit 0: linked)
-    u16 id;         // 0x2 COMMAND_ELEM id
-    u8 field_4;     // 0x4
-    u8 state;       // 0x5 (< 4: usable)
-    u8 field_6;     // 0x6
-    u8 pad_7;
-    u32 field_8;    // 0x8
-};
-YPC_CHECK(YsCmdSlot, state, 0x5);
-YPC_CHECK(YsCmdSlot, field_8, 0x8);
+typedef YsCommandSlot YsCmdSlot;  // YS::COMMAND_SLOT (commandelem_obj.h)
 
 // YS::COMMAND_MENU, 116 bytes.
 struct YsCmdMenu {

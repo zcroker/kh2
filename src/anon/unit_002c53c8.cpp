@@ -374,8 +374,8 @@ static inline Vq vsub(const Vq& a, const Vq& b) {
                  : : "r"(&r), "r"(&a), "r"(&b) : "memory");
     return r;
 }
-typedef WmQuad Quad2c5;
-typedef WmTarget Rec2c5;
+typedef YsTargetTail Quad2c5;
+typedef YsTarget Rec2c5;
 typedef WmTargetSrc Src2c5;
 struct Msg2c5 { u16 f0; u16 id; };
 void worldmap__Player__landingGumi(u8*, u8*) asm("worldmap__Player__landingGumi");
@@ -397,8 +397,8 @@ void worldmap__Player___OVR_exec_command_player(u8* o, Msg2c5* m) {
         break;
     case 582: {
         Rec2c5* sr = &((Src2c5*)((WmPlayer*)o)->field_b40)->r;
-        ((WmPlayer*)o)->target.a = sr->a;
-        ((WmPlayer*)o)->target.b = sr->b;
+        ((WmPlayer*)o)->target.obj = sr->obj;
+        ((WmPlayer*)o)->target.tail = sr->tail;
         Rec2c5* r = &((WmPlayer*)o)->target;
         if (func_00190140(r)) {
             func_002f1990((u8*)&((WmPlayer*)o)->dash_effect);

@@ -6,6 +6,7 @@
 #include "../yasui/libys/obj_obj.h"
 #include "../yasui/libys/objentry_obj.h"
 #include "../yasui/libys/playercommand_obj.h"
+#include "../yasui/libys/commandelem_obj.h"
 
 #define YS_OBJ_OFFSETOF(T, f) ((u32)&((T*)0)->f)
 #define YS_OBJ_CHECK(T, f, off) typedef char check_##T##_##f[(YS_OBJ_OFFSETOF(T, f) == (off)) ? 1 : -1]
@@ -91,17 +92,6 @@ YS_OBJ_CHECK(YsRcSearcher, field_3c, 0x3c);
 YS_OBJ_CHECK(YsRcSearcher, field_50, 0x50);
 
 #define YS_RCS(p) ((YsRcSearcher*)(p))
-
-// YS::COMMAND_SLOT (12 bytes; embedded in RC_SEARCHER at 0x04 and RECOM at 0x24).
-struct YsCommandSlot {
-    u16 field_0;           // 0x00
-    u16 field_2;           // 0x02 command id
-    u8 field_4;            // 0x04
-    u8 field_5;            // 0x05
-    u8 pad_0x6[6];
-};
-YS_OBJ_CHECK(YsCommandSlot, field_2, 0x2);
-YS_OBJ_CHECK(YsCommandSlot, field_5, 0x5);
 
 // YS::RECOM (YS__RECOM__init / recom_clear / YS__RECOM__exec).
 struct YsRecom {

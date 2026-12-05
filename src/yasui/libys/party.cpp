@@ -29,7 +29,7 @@ s32 YS__PARTY__ctor_b(u8* p, u32 a1, u32 a2, u32 a3) {
     YS_PARTY(p)->field_b00 = 0;
     YS_PARTY(p)->field_b04 = 0;
     YS_PARTY(p)->field_b05 = 0;
-    YsPartyVoice* s = &YS_PARTY(p)->voice_b08;
+    YsVoice* s = &YS_PARTY(p)->voice_b08;
     s->active = 0;
     s->field_8 = -1;
     s->field_c = 0;
@@ -79,7 +79,7 @@ s32 YS__PARTY__PARTY(u8* p, u32 a1, u32 a2, u32 a3) {
     YS_PARTY(p)->field_b00 = 0;
     YS_PARTY(p)->field_b04 = 0;
     YS_PARTY(p)->field_b05 = 0;
-    YsPartyVoice* s = &YS_PARTY(p)->voice_b08;
+    YsVoice* s = &YS_PARTY(p)->voice_b08;
     s->active = 0;
     s->field_8 = -1;
     s->field_c = 0;

@@ -3,6 +3,7 @@
 #include "../../common/types.h"
 #include "obj_obj.h"
 #include "sheet_obj.h"
+#include "voice_obj.h"
 
 // Memory layout of a YS::PARTY object (player and friends), as seen from party.cpp.
 // Only the fields party.cpp touches are named; the rest is padding.
@@ -10,19 +11,6 @@
 #define YS_OFFSETOF(T, f) ((u32)&((T*)0)->f)
 #define YS_PARTY(p) ((YsPartyObj*)(p))
 #define YS_CHECK_OFFSET(T, f, off) typedef char check_##T##_##f[(YS_OFFSETOF(T, f) == (off)) ? 1 : -1]
-
-// Voice handle embedded in the party object at 0xb08 (party.voice points at it once a bank exists).
-struct YsPartyVoice {
-    u32 vt;          // 0x00 (ys_voice_iop_vtable)
-    s32 active;      // 0x04 set to 1 when the bank is bound
-    s32 field_8;     // 0x08
-    s32 field_c;     // 0x0c
-    s32 field_10;    // 0x10
-    s32 field_14;    // 0x14
-    u8 pad_0x18[4];  // 0x18
-    s32 bank;        // 0x1c result of YS__VOICE__GetBank
-};
-YS_CHECK_OFFSET(YsPartyVoice, bank, 0x1c);
 
 // Object at party+0x00c (has a vtable; slot 8 is called by exec_reaction_command).
 struct YsPlayerC {
@@ -73,7 +61,7 @@ struct YsPartyObj : YsObj {
     u8 field_b04;               // 0xb04
     u8 field_b05;               // 0xb05
     u8 pad_0xb06[0x2];
-    YsPartyVoice voice_b08;     // 0xb08
+    YsVoice voice_b08;     // 0xb08
     s32 field_b28;              // 0xb28
     u16 item_b2c;               // 0xb2c item id given to YS::ITEM_EFFECT::Cast
     u16 field_b2e;              // 0xb2e

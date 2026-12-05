@@ -528,7 +528,7 @@ namespace n0010cb50 {
 void kn_friend_set_command_target(u8* a0, s32 a1, u32 a2) asm("_Z28kn_friend_set_command_targetPhij");
 void kn_friend_set_command_target(u8* a0, s32 a1, u32 a2) {
     FriendObj10b978* f = (FriendObj10b978*)a0;
-    FriendTarget10b978* p = &f->target;
+    YsTarget* p = &f->target;
     if (a2 == 0) {
         return;
     }

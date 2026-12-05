@@ -10,7 +10,7 @@
 #include "tiny_auto80_solver_structs.hpp"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
-#include "unit_00145600_obj.hpp"
+#include "../harata/libdk/octfile_obj.h"
 #include "../harata/libdk/ft4.hpp"
 #include "../harata/libdk/sprite.hpp"
 #include "../harata/libdk/treasure_info.hpp"
@@ -429,8 +429,8 @@ u32 dk_octree_request_draw_object(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00143348 {
 s16 dk__OctDrawFile__findDrawObject(u32, u32, void*, u32, void*) asm("dk__OctDrawFile__findDrawObject");
 extern u32 dk_octree_draw_file asm("dk_octree_draw_file");
-void dk__Octree__findDrawObject(OdfNode* p) asm("dk__Octree__findDrawObject");
-void dk__Octree__findDrawObject(OdfNode* p) {
+void dk__Octree__findDrawObject(DkOctDrawObj* p) asm("dk__Octree__findDrawObject");
+void dk__Octree__findDrawObject(DkOctDrawObj* p) {
     s16 t[2];
     *(s32*)t = 0;
     p->slot = dk__OctDrawFile__findDrawObject(dk_octree_draw_file, 0, p, 0, t);
@@ -1031,7 +1031,7 @@ extern u8 D_0034881f asm("D_0034881f");
 void dk__Octree__buildOcclusionFrustum(void) asm("dk__Octree__buildOcclusionFrustum");
 void dk__Octree__buildOcclusionFrustum(void) {
     u8 buf[16];
-    ((OctDrawFile*)dk_octree_draw_file)->n_occl = 0;
+    ((DkOctDrawFile*)dk_octree_draw_file)->n_occl = 0;
     if (D_00348810 != 0 && D_0034881f != 0) {
         kn__Camera__getPosition(kn__getCamera(1), buf);                          
         u8* q = dk_octree_draw_file;

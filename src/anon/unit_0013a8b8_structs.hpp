@@ -4,6 +4,7 @@
 #include "../common/types.h"
 #include "../harata/libdk/sprite_obj.h"
 #include "../yasui/libys/playercommand_obj.h"
+#include "../yasui/libys/commandelem_obj.h"
 
 // Field layouts used by src/anon/unit_0013a8b8.cpp (dk::COMMAND_DRAW and the
 // objects it reaches). Names are by observed use only; unknowns are field_<hex>.
@@ -115,10 +116,3 @@ struct CmdMenu {
 typedef char check_CmdMenuEntry_size[(sizeof(CmdMenuEntry) == 12) ? 1 : -1];
 typedef char check_CmdMenu_sel[(offsetof(CmdMenu, sel) == 108) ? 1 : -1];
 
-// Element returned by YS::COMMAND_ELEM::Get.
-struct CmdElem {
-    u8 pad_0[8];
-    u32 field_8;               // passed to func_00192048
-    s32 flags;                 // bit 3 tested by the command row draw
-};
-typedef char check_CmdElem_flags[(offsetof(CmdElem, flags) == 12) ? 1 : -1];

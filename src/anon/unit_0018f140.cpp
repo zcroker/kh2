@@ -33,7 +33,7 @@ void func_0018f140(BD_VALUE* bd) {
     u8* t = o->target;
     if (!tgt_is_exist(t)) {
         if (o->flags_588 & 0x10) {
-            if (((YsTarget18f*)t)->field_c != 3) tgt_set(t, 2, (u8*)((YsTrapRef*)bd[0].p)->obj);
+            if (((YsTarget*)t)->id != 3) tgt_set(t, 2, (u8*)((YsTrapRef*)bd[0].p)->obj);
         }
     }
     bd[0].p = t;
