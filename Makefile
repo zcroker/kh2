@@ -17,6 +17,16 @@ TMP_LD := $(GEN)/kh2.temp.ld
 CTORS_LD := $(ROOT)/src/data/ctors_dtors.ld
 LINK_RSP := $(OUT)/link.rsp
 SLPM := $(ROOT)/SLPM_666.75
+# Sections not in the link (DVP overlays, .mdebug.eabi64): pack_elf.py adds them (notes/shiftable.md, step 9).
+ELF_SECTIONS_OBJ := out/build/src/elf/elf_sections.o
+LD_LIBS := -L/opt/ps2/gcc/lib/gcc-lib/ee/3.2-ee-040921 -lgcc
+# kh2.ld with the generated sections, .ctors/.dtors and .bss pasted in (read kh2.ld from stdin/arg).
+TMP_LD_SED = sed -e '/\/\* @CXX_SECTIONS@ \*\//r $(GEN)/cxx_sections.ld' \
+	-e '/\/\* @CXX_SECTIONS@ \*\//d' \
+	-e '/\/\* @CTORS_DTORS@/r $(CTORS_LD)' \
+	-e '/\/\* @CTORS_DTORS@/d' \
+	-e '/\/\* @BSS_SECTION@/r $(GEN)/bss_section.ld' \
+	-e '/\/\* @BSS_SECTION@/d'
 
 MAKE_JOBS ?= $(shell nproc 2>/dev/null || getconf _NPROCESSORS_ONLN 2>/dev/null || echo 1)
 KH2_PS2_IMAGE ?= kh2-local/ps2-compiler:3.2-ee-040921-objdiff
@@ -55,7 +65,7 @@ define require_slpm
 endef
 
 .PHONY: all build verify clean distclean preflight ps2-docker toolchain-check \
-        regen-layout progress inner-all local-data local-data-clean shift-test inner-shift-test section-align pack-check inner-pack objdiff-config objdiff-report FORCE
+        regen-layout progress inner-all local-data local-data-clean retail-check layout-report shift-proof shift-test inner-shift-test section-align pack-check inner-pack objdiff-config objdiff-report FORCE
 
 all: build
 
@@ -94,15 +104,10 @@ regen-layout: $(GEN)/objects.mk
 
 $(TMP_LD): $(ROOT)/kh2.ld $(CTORS_LD) $(GEN)/cxx_sections.ld $(GEN)/bss_section.ld
 	@mkdir -p $(GEN)
-	@sed -e '/\/\* @CXX_SECTIONS@ \*\//r $(GEN)/cxx_sections.ld' \
-	     -e '/\/\* @CXX_SECTIONS@ \*\//d' \
-	     -e '/\/\* @CTORS_DTORS@/r $(CTORS_LD)' \
-	     -e '/\/\* @CTORS_DTORS@/d' \
-	     -e '/\/\* @BSS_SECTION@/r $(GEN)/bss_section.ld' \
-	     -e '/\/\* @BSS_SECTION@/d' $(ROOT)/kh2.ld > $@
+	@$(TMP_LD_SED) $(ROOT)/kh2.ld > $@
 
 $(TARGET): $(SLPM) $(BOUNDARIES) $(ROOT)/linked_units.tsv $(ROOT)/data_units.tsv $(DATA_UNITS_LOCAL) $(GEN)/objects.mk $(GEN)/layout_status.tsv $(GEN)/symbols.ld $(ROOT)/functions.tsv $(ROOT)/kh2.ld $(CTORS_LD) \
-           $(TOOLS)/build_elf.py $(TOOLS)/common.py $(BUILD_INPUTS_STAMP)
+           $(TOOLS)/build_elf.py $(TOOLS)/common.py $(TOOLS)/pack_elf.py $(BUILD_INPUTS_STAMP)
 	@$(PS2_PREP)
 	@$(DOCKER_RUN_PS2) bash -lc '/usr/bin/make -j"$(MAKE_JOBS)" inner-all'
 	@echo "Built $@"
@@ -110,19 +115,27 @@ $(TARGET): $(SLPM) $(BOUNDARIES) $(ROOT)/linked_units.tsv $(ROOT)/data_units.tsv
 $(OBJDIFF_CONFIG_PATH): $(TARGET) $(BOUNDARIES) $(GEN)/objects.mk $(GEN)/layout_status.tsv $(GEN)/symbols.ld $(ROOT)/functions.tsv $(TOOLS)/objdiff.py $(TOOLS)/common.py
 	@python3 $(TOOLS)/objdiff.py config --elf $(TARGET)
 
-inner-all: $(GEN)/objects.mk $(ORDERED_OBJS)
+# The final step (shiftable step 10, notes/shiftable.md):
+# - with local data (data_units.local.tsv, `make local-data`): "pack the link output". Always a full
+#   link, then tools/pack_elf.py writes kh2.elf from the link alone; SLPM_666.75 is not read. The
+#   comparison with retail is a separate check (`make verify`, `make retail-check`).
+# - without it (the default tree has no game data): the fast link of changed function-path objects
+#   if it is safe, else the full link, then `normalize` pastes the link output into a copy of SLPM.
+inner-all: $(GEN)/objects.mk $(ORDERED_OBJS) $(if $(DATA_UNITS_LOCAL),$(ELF_SECTIONS_OBJ))
 	@python3 $(TOOLS)/build_elf.py link-sections
 	$(file >$(LINK_RSP),INPUT ( $(ORDERED_OBJS) ))
+ifneq ($(DATA_UNITS_LOCAL),)
+	@$(TMP_LD_SED) $(ROOT)/kh2.ld > $(TMP_LD)
+	@/opt/ps2/gcc/bin/ee-ld --no-check-sections -T $(TMP_LD) -T $(LINK_RSP) -o $(TMP_LINK_ELF) $(LD_LIBS)
+	@python3 $(TOOLS)/pack_elf.py pack --linked-elf $(TMP_LINK_ELF) --sections-obj $(ELF_SECTIONS_OBJ) --out $(TARGET)
+	@rm -f $(GEN)/normalize_cache.json  # the next normalize (after local-data-clean) starts from SLPM again
+else
 	@if ! python3 $(TOOLS)/build_elf.py fast-link --linked-elf $(FAST_LINK_ELF) --out-elf $(TARGET) --full-linked-elf $(TMP_LINK_ELF); then \
-		sed -e '/\/\* @CXX_SECTIONS@ \*\//r $(GEN)/cxx_sections.ld' \
-		    -e '/\/\* @CXX_SECTIONS@ \*\//d' \
-		    -e '/\/\* @CTORS_DTORS@/r $(CTORS_LD)' \
-		    -e '/\/\* @CTORS_DTORS@/d' \
-		    -e '/\/\* @BSS_SECTION@/r $(GEN)/bss_section.ld' \
-		    -e '/\/\* @BSS_SECTION@/d' $(ROOT)/kh2.ld > $(TMP_LD); \
-		/opt/ps2/gcc/bin/ee-ld --no-check-sections -T $(TMP_LD) -T $(LINK_RSP) -o $(TMP_LINK_ELF) -L/opt/ps2/gcc/lib/gcc-lib/ee/3.2-ee-040921 -lgcc; \
+		$(TMP_LD_SED) $(ROOT)/kh2.ld > $(TMP_LD); \
+		/opt/ps2/gcc/bin/ee-ld --no-check-sections -T $(TMP_LD) -T $(LINK_RSP) -o $(TMP_LINK_ELF) $(LD_LIBS); \
 		python3 $(TOOLS)/build_elf.py normalize --linked-elf $(TMP_LINK_ELF) --out-elf $(TARGET); \
 	fi
+endif
 
 # UNIT_FLAGS: extra flags for linked units (linked_units.tsv), set per object in out/generated/objects.mk.
 
@@ -270,6 +283,23 @@ inner-shift-test:
 	@python3 $(TOOLS)/refcheck.py $(TMP_LINK_ELF) $(SHIFT_DIR)/grown.elf --map $(SHIFT_DIR)/grown.map --list $(SHIFT_DIR)/refcheck.tsv
 	@echo "full list: $(SHIFT_DIR)/refcheck.tsv (unsure data words: refcheck_maybe.tsv; old value mode: refcheck.py --values)"
 
+# Step 10 of notes/shiftable.md: the one check that reads SLPM_666.75. kh2.elf must be the retail file
+# (`make verify`, the default goal, does the same with a per-function report).
+retail-check: $(TARGET)
+	@python3 $(TOOLS)/pack_elf.py compare $(TARGET) $(SLPM) >/dev/null || python3 $(TOOLS)/pack_elf.py compare $(TARGET) $(SLPM)
+	@cmp $(TARGET) $(SLPM) && echo "RETAIL MATCHED!"
+
+# layout.tsv as a report (step 10): where the last full link put every retail function.
+layout-report: $(TARGET)
+	@python3 $(TOOLS)/build_elf.py layout-report --elf $(TMP_LINK_ELF)
+
+# Step 11 of notes/shiftable.md: grow one real function (a copy in out/shift_proof/, the source is not
+# changed), link in ordered mode, refcheck, and pack out/shift_proof/kh2_grown.elf for an emulator test.
+# Needs local data (make local-data). tools/shift_proof.sh has the exact steps.
+shift-proof: $(TARGET)
+	@test -f $(ROOT)/data_units.local.tsv || (echo "error: shift-proof needs local data: run make local-data first" >&2; exit 1)
+	@$(DOCKER_RUN_PS2) bash -lc 'tools/shift_proof.sh'
+
 # Step 8 of notes/shiftable.md: rescan section_align.tsv (the alignment each placed section needs) from
 # the last full link. Run it after adding or moving a section; link-sections --ordered reads the table.
 section-align: $(TARGET)
@@ -282,7 +312,6 @@ section-align: $(TARGET)
 PACK_DIR := $(OUT)/pack
 PACK_ELF := $(PACK_DIR)/kh2.elf
 PACK_LINKED_ELF := $(PACK_DIR)/linked.elf
-ELF_SECTIONS_OBJ := out/build/src/elf/elf_sections.o
 
 pack-check: $(TARGET)
 	@$(DOCKER_RUN_PS2) bash -lc '/usr/bin/make --no-print-directory inner-pack'

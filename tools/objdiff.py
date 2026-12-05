@@ -35,6 +35,7 @@ from common import (
     _symbol_to_qualified_name,
     addr_to_file_offset,
     load_boundaries,
+    load_link_addr_map,
     load_elf_image,
     parse_hex_addr,
     read_elf_vaddr,
@@ -664,6 +665,9 @@ def build_units(
         raise FileNotFoundError(f"missing original binary: {SLPM_PATH}")
     orig = SLPM_PATH.read_bytes()
     requested_obj = requested_obj.replace("\\", "/") if requested_obj else None
+    # Shiftable step 10: the built bytes are read where the link put each function (by the placed
+    # sections' names); the retail bytes at the retail address. Without a link both are the same.
+    link_addr, _moved = load_link_addr_map()
 
     if materialize:
         for p in [BASE_BIN_DIR, TARGET_BIN_DIR, BASE_ASM_DIR, TARGET_ASM_DIR, BASE_OBJ_DIR, TARGET_OBJ_DIR]:
@@ -733,7 +737,7 @@ def build_units(
         for addr, sym, size in spec.funcs:
             off = addr_to_file_offset(addr)
             base_bytes = orig[off:off + size]
-            target_bytes = read_elf_vaddr(elf_image, addr, size)
+            target_bytes = read_elf_vaddr(elf_image, link_addr(addr), size)
             if target_bytes is None or len(target_bytes) != size:
                 continue
             base_blob.extend(base_bytes)

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import bisect
 import csv
 import os
 import re
@@ -809,3 +810,38 @@ def read_elf_vaddr(
         off = seg.offset + (vaddr - start)
         return data[off : off + size]
     return None
+
+
+FULL_LINK_ELF = OUT_DIR / "linked.tmp.elf"
+_PLACED_SECTION_RE = re.compile(r"\.kh2(?:unit|cxx|data)_([0-9a-f]{8})$")
+
+
+def load_link_addr_map(linked_elf: Path = FULL_LINK_ELF):
+    """Shiftable step 10: where the link put a retail address. Every placed output section is named
+    after its retail start (.kh2unit_ADDR, .kh2cxx_ADDR, .kh2data_ADDR), so a retail address inside
+    one maps to ADDR(section) + offset. Returns (map function, number of sections that moved).
+    Without a link (or for an address in no placed section) the address stays as it is."""
+    spans: List[Tuple[int, int, int]] = []
+    data = linked_elf.read_bytes() if linked_elf.exists() else b""
+    if _elf_endian(data) == "little":
+        shoff = int.from_bytes(data[0x20:0x24], "little")
+        shnum = int.from_bytes(data[0x30:0x32], "little")
+        shstr = int.from_bytes(data[0x32:0x34], "little")
+        hdr = lambda i, f: int.from_bytes(data[shoff + i * 40 + f: shoff + i * 40 + f + 4], "little")
+        stroff = hdr(shstr, 0x10)
+        for i in range(shnum):
+            n = stroff + hdr(i, 0)
+            m = _PLACED_SECTION_RE.match(data[n: data.index(b"\0", n)].decode("ascii", "ignore"))
+            if m and hdr(i, 0x08) & 2 and hdr(i, 0x14):
+                spans.append((int(m.group(1), 16), hdr(i, 0x14), hdr(i, 0x0C)))
+    spans.sort()
+    starts = [s[0] for s in spans]
+    moved = sum(1 for s in spans if s[0] != s[2])
+
+    def link_addr(addr: int) -> int:
+        i = bisect.bisect_right(starts, addr) - 1
+        if i >= 0 and addr < spans[i][0] + spans[i][1]:
+            return spans[i][2] + addr - spans[i][0]
+        return addr
+
+    return link_addr, moved

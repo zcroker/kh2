@@ -412,8 +412,8 @@ Rule for every step: `make` still prints `MATCHED!` and `cmp kh2.elf SLPM_666.75
 | 7 | **Done 2026-12-05** (see "Step 7"). `.ctors`/`.dtors`: add the 111 missing entries and keep retail order (list the objects in order in `kh2.ld`). | 1 day | no |
 | 8 | **Done 2026-12-04** (see "Step 8"). Alignment: record the real alignment of every section. VU/DMA data and `lq` targets need 16. Make the ordered script honour it. Test shifts of 4, 8, 16 and 64 bytes at several places. Also fix the 70 data words that point to data. | 1-2 days | partly (checking ranges) |
 | 9 | **Done 2026-12-04** except one function (see "Step 9" below). ELF packer: write `kh2.elf` from the link output alone (headers, `main`, `.reginfo`, overlay section, DVP sections with a rebuilt ovlytab). No SLPM bytes. Compare with `cmp`. | 1-2 days | no |
-| 10 | Switch tools to names: `normalize` becomes "pack the link output", `fast-link` and objdiff use symbols from the link, `layout.tsv` becomes a report. Keep a "compare with retail" check that only reads SLPM. | 1-2 days | partly |
-| 11 | Proof: grow a function in a real C file, rebuild, `refcheck` shows 0 broken references, and the game boots in an emulator (a person checks this). | 0.5 day + human test | no |
+| 10 | **Done 2026-12-05** (see "Steps 10 and 11"). Switch tools to names: `normalize` becomes "pack the link output", `fast-link` and objdiff use symbols from the link, `layout.tsv` becomes a report. Keep a "compare with retail" check that only reads SLPM. | 1-2 days | partly |
+| 11 | **Automated half done 2026-12-05** (`make shift-proof`, see "Steps 10 and 11"). Proof: grow a function in a real C file, rebuild, `refcheck` shows 0 broken references, and the game boots in an emulator (**a person must still check this**). | 0.5 day + human test | no |
 
 Rough total: about 2 weeks of single-agent work plus 3-5 helper-days of parallel work
 (steps 3-split, 5 and 6). Steps 1-2 are cheap and already proven by the experiment, so do them first.
@@ -480,3 +480,66 @@ Rough total: about 2 weeks of single-agent work plus 3-5 helper-days of parallel
   0x1f5100, 0x1f5400, 0x1e9c00, 0x3256c0). Most look like numbers; the `lui` ones are step 5 work.
 - Once, ee-ld crashed (segfault) inside `make shift-test` with 8 builds running on the machine; the
   same link run again by hand and a second `make shift-test` worked. If it happens, run it again.
+
+## Steps 10 and 11 (2026-12-05)
+
+**Step 10: the tools think in names.**
+- With local data (`make local-data`), `make` now packs the link output: a full link, then
+  `tools/pack_elf.py pack` writes `kh2.elf`. The build does not read `SLPM_666.75` at all. The fast
+  link is not used in this mode (pack needs the whole link).
+- Without local data (a fresh clone) nothing changed: fast link or full link, then `normalize` pastes
+  the link output into a copy of `SLPM_666.75`. That is still needed, because the game data is not in
+  the repository.
+- The one check that reads `SLPM_666.75`: `make verify` (the default goal, prints `MATCHED!`) and the new
+  `make retail-check` (`pack_elf.py compare` lists the first differences by section, then `cmp`; prints
+  `RETAIL MATCHED!`).
+- `tools/common.py load_link_addr_map()`: every placed section is named after its retail start
+  (`.kh2unit_ADDR`, `.kh2cxx_ADDR`, `.kh2data_ADDR`), so a retail address maps to "where the link put
+  it" = `ADDR(section) + offset`. objdiff now reads the built bytes there (the retail bytes still come
+  from the retail address). In a matching build both are the same address.
+- `fast-link` places each function of a changed object where the last full link put it (by the symbol
+  name in `out/linked.tmp.elf`), not where `layout.tsv` says. A name that is not unique, a new function
+  or a size change takes the full link. Two old bugs made the fast link dead: `link-sections` rewrote
+  `cxx_sections.ld` on every build (fast link saw a new time stamp and gave up), and `normalize` wanted
+  `.ctors` in the fast link's output. Both are fixed; touching `src/anon/attractlist.cpp` now takes the
+  fast link and still gives `MATCHED!`.
+- `layout.tsv` is a report now, not a placement input for the units: `make layout-report`
+  (`build_elf.py layout-report`) writes `out/generated/layout_report.tsv`: for every retail function the
+  link address, how far it moved, the function symbol at that address and its source. On the normal
+  build: 0 moved. `layout.tsv` is still the list of retail functions (objdiff cuts the retail side with
+  it, `gen_data.py` leaves function bytes out with it) and still gives the address of the 3
+  function-path functions (`.kh2cxx_<addr>`) in the default link.
+
+**Step 11: the proof (automated half).** `make shift-proof` (needs `make local-data` and a build;
+the exact steps are in `tools/shift_proof.sh`):
+1. Copies `src/anon/unit_0010f338.cpp` to `out/shift_proof/` and grows `kn__Friend__getEmergencyTarget`
+   (0x10fb08, the last function of the unit) with a volatile store of the value it reads back into the
+   same field. The unit's own compile command (`make -n`) builds the copy. The source is never changed.
+   Result: the unit's `.text` is 8 bytes longer.
+2. Links twice in ordered mode (`link-sections --ordered`): the normal objects, and with the grown
+   object. The normal ordered link, packed, must be byte for byte `kh2.elf`.
+3. `refcheck` (normal link vs grown link) and `layout-report` of the grown link. The script stops if a
+   relocation broke.
+4. Packs `out/shift_proof/kh2_grown.elf`.
+
+Result (2026-12-05): 1,701 of 1,744 sections moved (901 by 8, 800 by 16: 16-aligned sections take 8 bytes
+of padding), 0 off their alignment phase, 105,132 relocations checked, **0 reloc-broken**, 7 hardcoded,
+all known:
+- `unit_002793b0.cpp` +0x18c: `lui 0x36` + offset to `D_0035f230` (`cm_ability_work`, written as inline
+  asm in `FUN_002793b0`). **A real wrong address in the grown ELF**: after the shift it reads 16 bytes
+  before the table. The name suggests the camp menu ability list (so expect trouble there, see below).
+- Numbers, not addresses: `unit_00128480.cpp` 0x200000 (a flag bit), `unit_001a2a50.cpp` .rodata
+  0x1a0000 (a `u16` table), `unit_00242478.cpp` .rodata 0x00340033 / 0x00310030 (UTF-16 digit pairs, 4 rows).
+
+**What a person must test** (the half a script cannot do):
+1. `make local-data`, `make -j8`, `make shift-proof`.
+2. Boot `out/shift_proof/kh2_grown.elf` in PCSX2 with your KH2 disc image (for example "Run ELF" with
+   the ISO set as the CD, or put the ELF in a copy of the ISO as `SLPM_666.75`). Never share this file.
+3. Check: the title screen, start or load a game, walk, fight, open a menu, a cutscene, a world change.
+   Opening Camp menu -> Abilities may misbehave because of the `D_0035f230` row above (if it does, that
+   confirms the row is real; fixing it is step 5 work).
+4. For comparison boot `kh2.elf` (the normal build) the same way.
+5. Write the result here (date, what worked, what broke).
+
+At the end run `make local-data-clean` (the local data files must never be committed).
+

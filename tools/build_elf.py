@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import collections
 import csv
 import json
 import re
@@ -20,6 +21,7 @@ from common import (
     _symbol_to_qualified_name,
     addr_to_file_offset,
     load_boundaries,
+    load_link_addr_map,
     load_elf_image,
     load_registry,
     load_symbol_aliases,
@@ -919,6 +921,11 @@ class LinkSection:
     end: int  # end of its bytes (from the objects); end == addr when unknown or empty
 
 
+def _write_if_changed(path: Path, text: str) -> None:
+    if not path.exists() or path.read_text() != text:
+        path.write_text(text)
+
+
 def write_symbols_link_ld(path: Path, spans: list[LinkSection], absolute: bool = False) -> int:
     """The symbols.ld the full link INCLUDEs (at the end of its script). Every name that lies inside a
     placed output section becomes ADDR(section) + offset, so it moves with the section; the rest (.bss
@@ -949,7 +956,7 @@ def write_symbols_link_ld(path: Path, spans: list[LinkSection], absolute: bool =
         value = f"ADDR({s.name}) + 0x{int(m.group(3), 16) - s.addr:x}"
         out.append(f"PROVIDE({m.group(2)} = {value});\n" if m.group(1) else f"{m.group(2)} = {value};\n")
         nrel += 1
-    path.write_text("".join(out))
+    _write_if_changed(path, "".join(out))
     return nrel
 
 
@@ -1120,8 +1127,10 @@ def generate_link_sections(out_path: Path = CXX_SECTIONS_OUT, symbols_out: Path 
         # retail address here, so the end of the game's code and data is the retail one too.
         lines.append(f"  __kh2_ordered_end = 0x{ORDERED_HI:08x};\n")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text("".join(lines))
-    bss_out.write_text("".join(bss_section_lines(bss_members, ordered)))
+    # Only rewrite a script whose text changed: fast-link checks that cxx_sections.ld is the one of
+    # the last full link by its time stamp (before, every build rewrote it, so fast-link never ran).
+    _write_if_changed(out_path, "".join(lines))
+    _write_if_changed(bss_out, "".join(bss_section_lines(bss_members, ordered)))
     # Names: .ctors/.dtors and .kh2bss are spans too (D_0037a6e4 = __CTOR_END__, the .bss names).
     spans = sections + [LinkSection(".ctors", CTORS_START, "", DTORS_START),
                         LinkSection(".dtors", DTORS_START, "", DTORS_END),
@@ -1159,7 +1168,13 @@ def try_fast_link(linked_elf: Path, out_elf: Path, full_linked_elf: Path = FULL_
     if cache.get("symbols_stamp") != _path_stamp(SYMBOLS_LD_OUT):
         return 1
 
-    prev_linked_syms = {sym.name: sym for sym in load_text_symbols(full_linked_elf)}
+    # Shiftable step 10: each function of a changed object goes where the last full link put it (by
+    # its name in that link), not where layout.tsv says; so a fast link never needs the retail map.
+    # A name that is not unique in the link (two static functions), a new function or one whose size
+    # changed takes the full link.
+    prev_all = load_text_symbols(full_linked_elf)
+    name_count = collections.Counter(sym.name for sym in prev_all)
+    prev_linked_syms = {sym.name: sym for sym in prev_all if name_count[sym.name] == 1}
     if not prev_linked_syms:
         return 1
 
@@ -1188,20 +1203,11 @@ def try_fast_link(linked_elf: Path, out_elf: Path, full_linked_elf: Path = FULL_
         if any(not _is_fast_link_eligible_section(section) for section in alloc_sections):
             return 1
 
-        tracked_by_name: dict[str, int] = {}
-        for addr, symbol in sorted(by_source[source]):
-            obj_sym = pick_obj_symbol(obj_syms, symbol, addr)
-            if obj_sym is None:
-                return 1
-            tracked_by_name[obj_sym.name] = addr
-
         for sym in obj_syms:
-            addr = tracked_by_name.get(sym.name)
-            if addr is None:
-                prev_sym = prev_linked_syms.get(sym.name)
-                if prev_sym is None or prev_sym.size != sym.size:
-                    return 1
-                addr = prev_sym.addr
+            prev_sym = prev_linked_syms.get(sym.name)
+            if prev_sym is None or prev_sym.size != sym.size:
+                return 1
+            addr = prev_sym.addr
             script_lines.append(f"  .kh2fast_{addr:08x} 0x{addr:08x} : {{\n")
             for pattern in section_patterns(sym.name):
                 script_lines.append(f"    KEEP(*({pattern}))\n")
@@ -1242,7 +1248,7 @@ def try_fast_link(linked_elf: Path, out_elf: Path, full_linked_elf: Path = FULL_
     proc = subprocess.run(cmd, cwd=ROOT)
     if proc.returncode != 0:
         return 1
-    return normalize_final_elf(linked_elf, out_elf)
+    return normalize_final_elf(linked_elf, out_elf, fast=True)
 
 
 
@@ -1256,7 +1262,7 @@ def image_file_offset(image, addr: int, size: int) -> int | None:
     return None
 
 
-def normalize_final_elf(linked_elf: Path, out_elf: Path) -> int:
+def normalize_final_elf(linked_elf: Path, out_elf: Path, fast: bool = False) -> int:
     if not linked_elf.exists():
         raise FileNotFoundError(f"missing linked ELF: {linked_elf}")
     if not SLPM_PATH.exists():
@@ -1320,8 +1326,9 @@ def normalize_final_elf(linked_elf: Path, out_elf: Path) -> int:
             return
         out_data[foff : foff + sec.size] = linked
 
-    if changed_sources:
-        # The .ctors/.dtors tables (src/data/ctors_dtors.ld), whole, after every link.
+    if changed_sources and not fast:
+        # The .ctors/.dtors tables (src/data/ctors_dtors.ld), whole, after every full link (a fast
+        # link holds only the changed function-path objects; the tables are already in out_elf).
         copy_data(CTORS_DTORS_LD.relative_to(ROOT).as_posix(), ".ctors", CTORS_START, DTORS_START - CTORS_START)
         copy_data(CTORS_DTORS_LD.relative_to(ROOT).as_posix(), ".dtors", DTORS_START, DTORS_END - DTORS_START)
 
@@ -1465,6 +1472,40 @@ def normalize_final_elf(linked_elf: Path, out_elf: Path) -> int:
     return 0
 
 
+LAYOUT_REPORT_OUT = GENERATED_DIR / "layout_report.tsv"
+
+
+def layout_report(linked_elf: Path, out_path: Path = LAYOUT_REPORT_OUT) -> int:
+    """Shiftable step 10: layout.tsv as a report. For every retail function (layout.tsv) write where
+    the link put it (by the placed sections' names), the function symbol the link has there and its
+    source. With nothing grown every row has moved = 0; after a grow the rows show the shift."""
+    link_addr, moved_secs = load_link_addr_map(linked_elf)
+    by_addr: dict[int, TextSym] = {}
+    for sym in load_text_symbols(linked_elf):
+        if sym.size and sym.addr not in by_addr:
+            by_addr[sym.addr] = sym
+    sources: dict[int, str] = {}
+    if LAYOUT_STATUS_OUT.exists():
+        for row in csv.DictReader(LAYOUT_STATUS_OUT.open(), delimiter="\t"):
+            sources[int(row["addr"], 16)] = row["source"]
+    lines = ["retail_addr\tlink_addr\tmoved\tsize\tlayout_name\tlink_symbol\tsource\n"]
+    moved = nosym = sizediff = 0
+    for b in load_boundaries():
+        a = link_addr(b.addr)
+        sym = by_addr.get(a)
+        moved += a != b.addr
+        nosym += sym is None
+        sizediff += sym is not None and sym.size != b.size
+        lines.append(f"{b.addr:08x}\t{a:08x}\t{a - b.addr:+d}\t{b.size}\t{b.name}\t"
+                     f"{sym.name if sym else '-'}\t{sources.get(b.addr, '-')}\n")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text("".join(lines))
+    print(f"layout-report: {len(lines) - 1} functions, {moved} moved ({moved_secs} placed sections moved), "
+          f"{nosym} with no function symbol at the link address, {sizediff} with another symbol size; "
+          f"{out_path}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="ELF build helpers: generate layout outputs, linker sections, and normalize the final ELF"
@@ -1511,6 +1552,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     normalize.add_argument("--linked-elf", required=True, help="temporary linked ELF (relaxed layout)")
     normalize.add_argument("--out-elf", required=True, help="output ELF path")
+    report = sub.add_parser("layout-report", help="where the link put every layout.tsv function (step 10)")
+    report.add_argument("--elf", default=str(FULL_LINKED_ELF), help="a full link (default: out/linked.tmp.elf)")
+    report.add_argument("--out", default=str(LAYOUT_REPORT_OUT), help="report path")
     return parser
 
 
@@ -1533,6 +1577,8 @@ def main() -> int:
         return try_fast_link(Path(args.linked_elf), Path(args.out_elf), Path(args.full_linked_elf))
     if args.cmd == "normalize":
         return normalize_final_elf(Path(args.linked_elf), Path(args.out_elf))
+    if args.cmd == "layout-report":
+        return layout_report(Path(args.elf), Path(args.out))
     parser.error(f"unknown command: {args.cmd}")
     return 2
 

@@ -24,6 +24,10 @@ After `make local-data`, `make pack-check` prints `PACK MATCHED!`: the whole `kh
 the link alone. Without local data the normal `make` still works (the data bytes come from your
 `SLPM_666.75`), but `make pack-check` does not match.
 
+With local data, the normal `make` also builds `kh2.elf` this way (since step 10 of notes/shiftable.md):
+a full link, then `tools/pack_elf.py` writes the file from the link. `SLPM_666.75` is then only read by
+the checks (`make verify`, `make retail-check`).
+
 `make local-data-clean` deletes the local files and builds again without them.
 
 `tools/gen_data.py ... --add` always writes its rows to `data_units.local.tsv`, never to
