@@ -44,6 +44,9 @@ LINKED_ELF = ROOT / "out" / "linked.tmp.elf"
 SYMBOLS_LD = ROOT / "out" / "generated" / "symbols.ld"
 DATA_DIR = ROOT / "src" / "data"
 DATA_UNITS_LOCAL_TSV = ROOT / "data_units.local.tsv"   # git-ignored list of the local data files
+# Data words that are pointers into the middle of a linked unit's .data (see forced_ptr in main()):
+# 0x36e640 D_0036e640 = save_data + 0x3fc4, the battle report counters (battle_report_counter_get).
+FORCED_PTR_WORDS = {0x36E640}
 
 
 # ---------------------------------------------------------------- inputs
@@ -264,23 +267,28 @@ class Names:
         # Sections whose inside may be pointed at (inside(): symbol + offset): linked-unit .rodata and
         # the .ctors/.dtors tables.
         self.in_secs: list[tuple[int, int, str]] = []
+        self.in_secs_any: list[tuple[int, int, str]] = []
         self.in_syms: dict[str, list[tuple[int, str]]] = {}
         if LINKED_ELF.exists():
             for name, start, size in elf_sections(LINKED_ELF):
                 if re.fullmatch(r"\.kh2unit_[0-9a-f]{8}_rodata|\.ctors|\.dtors", name) and size:
                     self.in_secs.append((start, start + size, name))
+                if re.fullmatch(r"\.kh2unit_[0-9a-f]{8}_(rodata|data)|\.ctors|\.dtors", name) and size:
+                    self.in_secs_any.append((start, start + size, name))
+            self.in_secs_any.sort()
             self.in_secs.sort()
             for name, val, sec in elf_symbols(LINKED_ELF):
                 self.in_syms.setdefault(sec, []).append((val, name))
             for v in self.in_syms.values():
                 v.sort()
 
-    def inside(self, addr: int) -> str | None:
+    def inside(self, addr: int, any_data: bool = False) -> str | None:
         import bisect
-        i = bisect.bisect_right(self.in_secs, (addr, 0xFFFFFFFF, "")) - 1
-        if i < 0 or not self.in_secs[i][0] <= addr < self.in_secs[i][1]:
+        secs = self.in_secs_any if any_data else self.in_secs
+        i = bisect.bisect_right(secs, (addr, 0xFFFFFFFF, "")) - 1
+        if i < 0 or not secs[i][0] <= addr < secs[i][1]:
             return None
-        syms = self.in_syms.get(self.in_secs[i][2], [])
+        syms = self.in_syms.get(secs[i][2], [])
         j = bisect.bisect_right(syms, (addr, "\xff")) - 1
         if j < 0:
             return None
@@ -389,13 +397,18 @@ def main() -> int:
             return None
         return names.inside(v)
 
+    # Words known to be pointers into the middle of a linked unit's .data (the general rule skips
+    # .data: too many numbers land in save_data). Checked by reading the code that uses each one.
+    def forced_ptr(a: int, v: int) -> str | None:
+        return names.inside(v, any_data=True) if a in FORCED_PTR_WORDS else None
+
     # Pointer words (a relocation each) must stay whole words. A label at an unaligned address inside
     # one comes from a number that only looks like an address (a string, a lui pair that builds an
     # offset): drop it, or the word would be cut into bytes and lose its relocation. Then the words
     # that pointed at a dropped label are numbers again, so repeat until nothing changes.
     piece_starts = {p[0] for p in pieces}
     while True:
-        ptr_words = {a: e for a, v in data_ptr_words.items() if (e := ptr_expr(v))}
+        ptr_words = {a: e for a, v in data_ptr_words.items() if (e := ptr_expr(v) or forced_ptr(a, v))}
         drop = {l for l in labels if l & 3 and (l & ~3) in ptr_words and l not in piece_starts}
         if not drop:
             break

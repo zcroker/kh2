@@ -608,9 +608,9 @@ grown build changed the microcode ("microVU1: Unknown Micro VU opcode called" at
 garbage). gen_data.py now never relocates inside those ranges (`vu_microcode_ranges()`).
 Still open: pressing Start during the first event calls Tz__CampMenu__Start with an id that
 campmenu_find_entry does not know (TLB miss at Tz__CampMenu__Start+0x68, null entry); the normal
-ELF shows the event pause menu there. Cause not found yet. Also a real pointer left as a number:
-`D_0036e640` (0x32faf4 = save_data+0x3fc4, the battle report counters, read by
-battle_report_counter_get; counter_inc reads the same word as `D_00370000 - 6592`).
+ELF shows the event pause menu there. Cause not found yet. Fixed after that run: `D_0036e640` (0x32faf4 = save_data+0x3fc4, the battle report counters, read by
+battle_report_counter_get) is a real pointer; gen_data.py relocates it (FORCED_PTR_WORDS), and
+battle_report_counter_inc reads it by name instead of `D_00370000 - 6592`.
 
 At the end run `make local-data-clean` (the local data files must never be committed).
 

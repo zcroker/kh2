@@ -1764,10 +1764,10 @@ u8 counter_inc_cap99(R3* a, u32 b, u32 c, u32) {
 // 001d96c0 (from src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n001d96c0 {
 u32 counter_inc_cap99(u32, u32, u32, u32) asm("counter_inc_cap99");
-extern u8 D_00370000 asm("D_00370000");
+extern u32 D_0036e640 asm("D_0036e640");  // pointer to the battle report counters (save_data + 0x3fc4)
 u32 battle_report_counter_inc(u32 a0, u32 a1, u32 a2, u32 a3) asm("battle_report_counter_inc");
 u32 battle_report_counter_inc(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return counter_inc_cap99(((u32)(*(u32*)((u32)((u32)&D_00370000) - 6592u))), a0, a1, a3);
+    return counter_inc_cap99(D_0036e640, a0, a1, a3);
 }
 } // n001d96c0
 
