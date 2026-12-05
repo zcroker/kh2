@@ -4,24 +4,25 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
+#include "./unit_0015bab8_structs.hpp"
 #include <stdarg.h>
 
 // ---- 0x0015bab8 (src/anon/batch_w94.cpp)
 namespace n0015bab8 {
 void func_0014b1e0(u8*, s32, s16) asm("func_0014b1e0");
 void dk__RectScis__setScis(u8*, s32, s16, s32, s32) asm("dk__RectScis__setScis");
-void dk__RadarRect__updateRect(u8* p) asm("dk__RadarRect__updateRect");
-void dk__RadarRect__updateRect(u8* p) {
-    func_0014b1e0(p + 624, 408, *(s16*)(p + 2932) + 8);
-    func_0014b1e0(p + 880, 408, *(s16*)(p + 2932));
-    func_0014b1e0(p + 1136, 408, *(s16*)(p + 2932) + 88);
-    func_0014b1e0(p + 1392, 400, *(s16*)(p + 2932) + 8);
-    func_0014b1e0(p + 1648, 488, *(s16*)(p + 2932) + 8);
-    func_0014b1e0(p + 1904, 400, *(s16*)(p + 2932));
-    func_0014b1e0(p + 2160, 488, *(s16*)(p + 2932));
-    func_0014b1e0(p + 2416, 400, *(s16*)(p + 2932) + 88);
-    func_0014b1e0(p + 2672, 488, *(s16*)(p + 2932) + 88);
-    dk__RectScis__setScis(p, 400, *(s16*)(p + 2932), 96, 96);
+void dk__RadarRect__updateRect(DkRadarMap* p) asm("dk__RadarRect__updateRect");
+void dk__RadarRect__updateRect(DkRadarMap* p) {
+    func_0014b1e0((u8*)&p->frame, 408, p->yoff_s16 + 8);
+    func_0014b1e0((u8*)&p->ringA[0], 408, p->yoff_s16);
+    func_0014b1e0((u8*)&p->ringA[1], 408, p->yoff_s16 + 88);
+    func_0014b1e0((u8*)&p->ringA[2], 400, p->yoff_s16 + 8);
+    func_0014b1e0((u8*)&p->ringA[3], 488, p->yoff_s16 + 8);
+    func_0014b1e0((u8*)&p->ringB[0], 400, p->yoff_s16);
+    func_0014b1e0((u8*)&p->ringB[1], 488, p->yoff_s16);
+    func_0014b1e0((u8*)&p->ringB[2], 400, p->yoff_s16 + 88);
+    func_0014b1e0((u8*)&p->ringB[3], 488, p->yoff_s16 + 88);
+    dk__RectScis__setScis((u8*)&p->gauge, 400, p->yoff_s16, 96, 96);
 }
 }  // namespace n0015bab8
 
@@ -34,12 +35,12 @@ void tim2_load_and_store_back(u32) asm("tim2_load_and_store_back");
 void dk__Radar__init(u8* p, s32 a1) asm("dk__Radar__init");
 void dk__Radar__init(u8* p, s32 a1) {
     dk__INFO_BASE__create(p, 18, 0, 5000, 0, 1);
-    func_0015b7c0(p + 48, a1);
+    func_0015b7c0(&((DkRadar*)p)->map, a1);
     dk__Radar__setImageSize(p, a1);
-    tim2_load_and_store_back(*(u32*)(p + 2976));
-    *(f32*)(p + 2992) = 1.0f;
-    *(u8*)(p + 3024) = 1;
-    *(u8*)(p + 3025) = 96;
+    tim2_load_and_store_back((u32)((DkRadar*)p)->map.texsrc);
+    ((DkRadar*)p)->scale = 1.0f;
+    ((DkRadar*)p)->enabled = 1;
+    ((DkRadar*)p)->alpha = 96;
 }
 }  // namespace n0015bbc8
 
@@ -51,9 +52,9 @@ u32 func_0015bc50(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = dk__INFO_BASE__update(r4, r5, r6, r7);
-    r15 = *(u32*)((u32)r16 + (s32)(36));
+    r15 = ((DkRadar*)r16)->base.pos_y;
     r15 = (u32)((s32)r15 + (16));
-    *(u32*)((u32)r16 + (s32)(2980)) = r15;
+    ((DkRadar*)r16)->map.yoff = r15;
     return r2;
 }
 }  // namespace n0015bc50
@@ -67,37 +68,10 @@ struct W1646Vec {
     W1646Vec(const W1646Vec& o) { W1646_QCOPY(this, &o); }
     W1646Vec& operator=(const W1646Vec& o) { if (this != &o) W1646_QCOPY(this, &o); return *this; }
 } __attribute__((aligned(16)));
-struct W1646SprVt { void* fn[3]; };
-struct W1646Spr {
-    W1646SprVt* vt;
-    u8 pad[0xfc];
-};
-struct W1646Map {
-    W1646Spr gauge;
-    u8 pad100[0x50];
-    W1646Spr arrow;
-    u8 pad250[0x20];
-    W1646Spr frame;
-    W1646Spr ringA[4];
-    W1646Spr ringB[4];
-    void* texsrc;
-    s32 yoff;
-};
-struct W1646Hud {
-    u8 pad00[0x30];
-    W1646Map map;
-    u8 padba8[8];
-    f32 scale;
-    f32 div;
-    s32 w;
-    s32 h;
-    s32 x;
-    s32 y;
-    u32 scrW;
-    u32 scrH;
-    u8 enabled;
-    u8 alpha;
-};
+typedef DkRadarSprVt W1646SprVt;
+typedef DkRadarSpr W1646Spr;
+typedef DkRadarMap W1646Map;
+typedef DkRadar W1646Hud;
 extern u8 D_0034ac00 asm("D_0034ac00");
 void func_0013edd0(W1646Spr*, f32) asm("func_0013edd0");
 void func_0013ee28(W1646Spr*, u64) asm("func_0013ee28");
@@ -196,8 +170,8 @@ s32 dk__Tim2__getWidthHeight(void*, f32*, f32*, f32*, f32*, f32*, f32*) asm("dk_
 void dk__Radar__setImageSize(u8* p, void* a) asm("dk__Radar__setImageSize");
 void dk__Radar__setImageSize(u8* p, void* a)
 {
-    u32 n = dk__Tim2__getWidthHeight(a, (f32*)(p + 3000), (f32*)(p + 3004), (f32*)(p + 3016), (f32*)(p + 3020), (f32*)(p + 3008), (f32*)(p + 3012));
-    *(f32*)(p + 2996) = (f32)n * 100.0f * 0.001953125f;
+    u32 n = dk__Tim2__getWidthHeight(a, (f32*)&((DkRadar*)p)->w, (f32*)&((DkRadar*)p)->h, (f32*)&((DkRadar*)p)->scrW, (f32*)&((DkRadar*)p)->scrH, (f32*)&((DkRadar*)p)->x, (f32*)&((DkRadar*)p)->y);
+    ((DkRadar*)p)->div = (f32)n * 100.0f * 0.001953125f;
 }
 }  // namespace n0015c068
 
@@ -222,9 +196,9 @@ void ctarget0_0015c0f8(void* p) asm("_Z17ctarget0_0015c0f8v");
 void ctarget0_0015c0f8(void* p) {
     Alloc1* a = dk_obj2d_heap->alloc;
     u8* o = (u8*)a->vt[0](a, 3040, 0);
-    *(u32*)(o + 12) = 0;
-    *(void**)o = &dk_radar_vtable;
-    func_0031daf0(o + 48);
+    ((DkRadar*)o)->base.field_c = 0;
+    ((DkRadar*)o)->base.vtbl = &dk_radar_vtable;
+    func_0031daf0(&((DkRadar*)o)->map);
     D_0034ae80 = o;
     s32 id = D_0034ece0;
     if (id == 99) return;
@@ -242,7 +216,7 @@ void func_0015c1b0(void) {
     u32 t7 = *(u32*)((u32)s0 + (s32)(0));
     if (t7 != 0u) {
         u32 a0 = t7;
-        u32 t6 = *(u32*)((u32)*(u32*)((u32)t7 + (s32)(0)) + (s32)(16));
+        u32 t6 = ((u32*)((DkRadar*)t7)->base.vtbl)[4];
         ((void(*)(u32))t6)(a0);
         *(u32*)((u32)s0 + (s32)(0)) = 0u;
     }
@@ -258,7 +232,7 @@ void func_0015c1f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
     r14 = D_0034ae80;
     r15 = (u32)((s32)0u + (1));
     if (r14 != 0u) {
-        *(u8*)((u32)r14 + (s32)(3024)) = (u8)r15;
+        ((DkRadar*)r14)->enabled = (u8)r15;
     }
 }
 }  // namespace n0015c1f0
@@ -271,7 +245,7 @@ void func_0015c210(void) asm("_Z16u_tail0_0015c210v");
 void func_0015c210(void) {
     u32 t7 = *(u32*)(u32)&D_0034ae80;
     if (t7 != 0u) {
-        *(u8*)((u32)t7 + (s32)(3024)) = (u8)0u;
+        ((DkRadar*)t7)->enabled = (u8)0u;
     }
 }
 }  // namespace n0015c210

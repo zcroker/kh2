@@ -59,9 +59,11 @@ void Tz__CmAbility__GetFormAbilityInfo(void) {
             case 3: cm_ability_work->e[c].col = 1; break;
             }
             cm_ability_work->e[c].x11 = 0;
-            Tbl* q = cm_ability_work; register u32 h asm("$14"); asm("lui %0,0x36" : "=r"(h) : "r"(q));
+            // less-asm: %hi/%lo of cm_ability_work as asm so that the address is relocated; plain C
+            // reloads it with a different schedule (69-71 diffs). "memory" keeps the lw after the store.
+            Tbl* q = cm_ability_work; register u32 h asm("$14"); asm("lui %0,%%hi(cm_ability_work)" : "=r"(h) : "r"(q));
             q->e[c].x12 = -1;
-            register Tbl* t asm("$15") = *(Tbl**)(h - 3536);
+            register Tbl* t asm("$15"); asm("lw %0,%%lo(cm_ability_work)(%1)" : "=r"(t) : "r"(h) : "memory");
             s32 k;
             for (k = 0; k < 48; k++) {
                 if (((Rows*)base)->r[row][k] == t->e[c].id) break;

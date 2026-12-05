@@ -8,6 +8,7 @@
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
 #include "../harata/libdk/ft4.hpp"
+#include "./unit_00221e28_structs.hpp"
 #include "../harata/libdk/sprite.hpp"
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
@@ -100,12 +101,12 @@ namespace n00221f98 {
 u32 pop_free_node(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13pop_free_nodejjjjjjjj");
 u32 pop_free_node(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
-    r14 = *(u32*)((u32)r4 + (s32)(4));
+    r14 = (u32)((KeThResHd*)r4)->free_list;
     r2 = 0u;
     if (r14 != 0u) {
-        r15 = *(u32*)((u32)r14 + (s32)(0));
+        r15 = (u32)((KeThBpNode*)r14)->next;
         r2 = r14;
-        *(u32*)((u32)r4 + (s32)(4)) = r15;
+        ((KeThResHd*)r4)->free_list = (KeThBpNode*)r15;
     }
     return r2;
 }
@@ -119,13 +120,13 @@ void KeThResHd_Init(u32 a0, u32 a1, u32 a2) {
     a2 = a2 & 0xff;
     a1 = a1 & 0xff;
 
-    *(u8*)(a0 + 1) = (u8)a2;
+    ((KeThResHd*)a0)->item_count = (u8)a2;
     u32 t7 = a2 - 1;
     u32 t6 = a0 + 16;
-    *(u8*)(a0 + 0) = (u8)a1;
+    ((KeThResHd*)a0)->node_count = (u8)a1;
 
     a2 = t7 & 0xff;
-    *(u32*)(a0 + 4) = t6;
+    ((KeThResHd*)a0)->free_list = (KeThBpNode*)t6;
 
     t7 = 48;
     a1 = a1 - 1;
@@ -133,17 +134,17 @@ void KeThResHd_Init(u32 a0, u32 a1, u32 a2) {
     t7 = t7 + 128;
     a2 = t7 & 0xffff;
 
-    *(u16*)(a0 + 2) = (u16)a2;
+    ((KeThResHd*)a0)->stride = (u16)a2;
     if ((s32)a1 > 0) {
         do {
             u32 t7p = t6;
             a1 = a1 - 1;
             t6 = t6 + a2;
-            *(u32*)(t7p + 0) = t6;
+            ((KeThBpNode*)t7p)->next = (KeThBpNode*)t6;
         } while ((s32)a1 > 0);
     }
 
-    *(u32*)(t6 + 0) = 0;
+    ((KeThBpNode*)t6)->next = 0;
 }
 }  // namespace n00221fb8
 
@@ -154,20 +155,20 @@ void ke_thbp_list_quit_all(u32 a0, u32 a1) asm("_Z21ke_thbp_list_quit_alljj");
 void ke_thbp_list_quit_all(u32 a0, u32 a1) {
     u32 s2 = a1;
     u32 s3 = a0;
-    u32 s1 = *(u32*)(a0 + 0);
+    u32 s1 = (u32)((KeThCp*)a0)->head;
 
     if (s1 != 0) {
         do {
             u32 s0 = s1;
-            s1 = *(u32*)(s1 + 0);
+            s1 = (u32)((KeThBpNode*)s1)->next;
             KeThBP_Quit(s0);
-            u32 t7 = *(u32*)(s2 + 4);
-            *(u32*)(s0 + 0) = t7;
-            *(u32*)(s2 + 4) = s0;
+            u32 t7 = (u32)((KeThResHd*)s2)->free_list;
+            ((KeThBpNode*)s0)->next = (KeThBpNode*)t7;
+            ((KeThResHd*)s2)->free_list = (KeThBpNode*)s0;
         } while (s1 != 0);
     }
 
-    *(u32*)(s3 + 0) = 0;
+    ((KeThCp*)s3)->head = 0;
 }
 }  // namespace n00222018
 
@@ -189,24 +190,24 @@ void KeThCp_AddBp(u8* list, u8* a1, s32 a2, s32 a3) {
     if (!n) return;
     Key k;
     k.p = n;
-    k.b = a1[1];
+    k.b = ((KeThResHd*)a1)->item_count;
     u32 fl = 256;
     KeThBP_Init(&k);
-    *(s32*)(n + 92) = 0;
-    *(s32*)(n + 48) = 0;
-    u8 c = list[4];
+    ((KeThBpNode*)n)->field_5c = 0;
+    ((KeThBpNode*)n)->field_30 = 0;
+    u8 c = ((KeThCp*)list)->flags;
     if (c & 4) fl = 384;
     if (c & 0x10) fl |= 0x200;
     if (c & 8) fl |= 0x400;
     if (c & 0x20) fl |= 0x1000;
-    *(u16*)(n + 62) |= fl;
-    KeVu0CopyVecXYZ(n + 64, a2);  // vec3_copy
-    KeVu0CopyVecXYZ(n + 96, a3);  // vec3_copy
-    u8* h = *(u8**)list;
-    if (h) *(u8**)(h + 4) = n;
-    *(u8**)n = h;
-    *(u8**)(n + 4) = list;
-    *(u8**)list = n;
+    ((KeThBpNode*)n)->flags |= fl;
+    KeVu0CopyVecXYZ(((KeThBpNode*)n)->field_40, a2);  // vec3_copy
+    KeVu0CopyVecXYZ(((KeThBpNode*)n)->field_60, a3);  // vec3_copy
+    u8* h = (u8*)((KeThCp*)list)->head;
+    if (h) ((KeThBpNode*)h)->prev = n;
+    ((KeThBpNode*)n)->next = (KeThBpNode*)h;
+    ((KeThBpNode*)n)->prev = list;
+    ((KeThCp*)list)->head = (KeThBpNode*)n;
 }
 }  // namespace n00222080
 
@@ -339,8 +340,8 @@ namespace n002223e0 {
 /*TARGET 002223e0*/
 void KeThCp_Init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z11KeThCp_Initjjjj");
 void KeThCp_Init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)a0 = 0;
-    *(u8*)(a0 + 4) = 0;
+    ((KeThCp*)a0)->head = 0;
+    ((KeThCp*)a0)->flags = 0;
 }
 }  // namespace n002223e0
 

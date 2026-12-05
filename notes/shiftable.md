@@ -352,12 +352,16 @@ It is `func_001f3ab8` now (a global label in the .s, no byte change) and both wo
   now `lui %0,%%hi(D_00374cd8)` and `addiu %0,%1,%%lo(D_00374cd8)` (two asm lines, same count of asm
   as before). Both halves are relocations. Plain C (`s16* tbl = D_00374cd8;`) does not match: gcc then
   rebuilds the address inside the loop instead of keeping it in `$s8`.
-- `unit_002793b0.cpp` +0x18c (lui to 0x35f230, `D_0035f230`): not fixed. The same split into
-  `%hi`/`%lo` asm lines gets within 4 instructions (one register swap), but no version matched
-  (about 25 tried: asm load with `"m"` inputs, pinned registers, a second name for the symbol).
-- `unit_001b87a0.cpp` +0x12b0 (lui to the `.bss` list `D_01d48db0`): not fixed. The original keeps
-  the high half as a constant that gcc hoists into a branch delay slot at the top of the function;
-  an asm `lui` is not a constant, so gcc does not hoist it (8 bytes longer, about 15 tried).
+- `unit_002793b0.cpp` +0x18c (lui to 0x35f230, `cm_ability_work`): **fixed 2026-12-05** (less-asm). The
+  `lui` and the `lw` are two asm lines with `%hi(cm_ability_work)` / `%lo(cm_ability_work)`; the `lw` asm
+  needs a `"memory"` clobber, which keeps it after the `x12` store (without it gcc moves the load up, 17
+  diffs; `asm volatile` or an `"m"` input give 6-18 diffs). Plain C reloads give 69-71 diffs.
+- `unit_001b87a0.cpp` +0x12b0 (lui to the `.bss` list `D_01d48db0`): **fixed 2026-12-05** with the
+  workaround: `YS__OBJ__CalcMotion` is a top-level `asm()` in the unit with `%hi`/`%lo(D_01d48db0)` (the old
+  C is kept under `#if 0`). Both `lui s5` (+0x125c in the delay slot and +0x12b0) and the two `lw` were
+  numbers. Best C: plain `while ((h = D_01d48db0.head) != 0)` gives `lui t6` + `move s5,t6` (5 diffs);
+  an asm `lui` is never moved into a delay slot (2 diffs). Note for asm functions in a C unit: do not
+  write `.text` again in the asm (ee-as then pads the section with 20 bytes of zeros).
 - Checked and left alone because they are numbers: `unit_00128480.cpp` 0x200000 (a flag bit),
   `unit_001a2a50.cpp` `.rodata` 0x1a0000 (a `u16` table: 0, 0x1a), the word 0x00252000 at 0x372c48
   (a table of `u16` flag + `u16` id pairs), `unit_0019ba60.cpp` 0x1000000 and `libdma.o` 0xffffff
@@ -528,6 +532,7 @@ all known:
 - `unit_002793b0.cpp` +0x18c: `lui 0x36` + offset to `D_0035f230` (`cm_ability_work`, written as inline
   asm in `FUN_002793b0`). **A real wrong address in the grown ELF**: after the shift it reads 16 bytes
   before the table. The name suggests the camp menu ability list (so expect trouble there, see below).
+  Fixed 2026-12-05 (relocations now); `make shift-proof` with local data then shows 6 hardcoded rows, all numbers.
 - Numbers, not addresses: `unit_00128480.cpp` 0x200000 (a flag bit), `unit_001a2a50.cpp` .rodata
   0x1a0000 (a `u16` table), `unit_00242478.cpp` .rodata 0x00340033 / 0x00310030 (UTF-16 digit pairs, 4 rows).
 

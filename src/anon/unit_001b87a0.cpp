@@ -807,10 +807,12 @@ void list_unlink_off2232(Nd2List*, Nd2*) asm("list_unlink_off2232");
 // Pins: p in s1 and h in t7 give the original's register rotation; hb is the list's high
 // half held in s5 before the sweep loop's entry test, as the original hoists it.
 void YS__OBJ__CalcMotion(void) asm("YS__OBJ__CalcMotion");
-// Unlinks every node flagged dead, then repeatedly sweeps the list, releasing nodes that
-// func_001c0cd8 rejects or whose 0x100 flag is set, until the list is empty.
-// Pins: p in s1 and h in t7 give the original's register rotation; hb is the list's high
-// half held in s5 before the sweep loop's entry test, as the original hoists it.
+// less-asm (shiftable step 5): this function is asm so that the list address in s5 is
+// %hi/%lo relocations, not the number 0x1d50000 (it moves when the build grows). The C
+// below matched only with that number: gcc hoists the constant's lui into the delay slot of
+// the first beqz. Plain C (while ((h = D_01d48db0.head) != 0)) gives lui t6 + move s5,t6
+// (5 diffs, permuter did not fix it); an asm lui is never put in a delay slot (2 diffs).
+#if 0
 void YS__OBJ__CalcMotion(void)
 {
     register Nd2* p asm("$17");
@@ -849,6 +851,111 @@ void YS__OBJ__CalcMotion(void)
         }
     }
 }
+#endif
+asm(".set push\n\t.set noreorder\n\t.set noat\n\t.globl YS__OBJ__CalcMotion\n\t.type YS__OBJ__CalcMotion, @function\n\t.ent YS__OBJ__CalcMotion\n"
+    "YS__OBJ__CalcMotion:\n"
+    "\taddiu\t$29,$29,-64\n"
+    "\tlui\t$15,%hi(D_01d48db0)\n"
+    "\tsd\t$16,0($29)\n"
+    "\tsd\t$17,8($29)\n"
+    "\tsd\t$18,16($29)\n"
+    "\tsd\t$19,24($29)\n"
+    "\tsd\t$20,32($29)\n"
+    "\tsd\t$21,40($29)\n"
+    "\tsd\t$31,48($29)\n"
+    "\tlw\t$17,%lo(D_01d48db0)($15)\n"
+    "\tbeqz\t$17,.L_cm_12b4\n"
+    "\tlui\t$21,%hi(D_01d48db0)\n"
+    "\tmove\t$18,$15\n"
+    ".L_cm_1264:\n"
+    "\tlw\t$15,2048($17)\n"
+    "\tbeqz\t$15,.L_cm_12a8\n"
+    "\tlw\t$16,2232($17)\n"
+    "\tjal\tfunc_001b9b28\n"
+    "\tmove\t$4,$17\n"
+    "\tlui\t$14,%hi(D_01d48db0)\n"
+    "\tlw\t$15,%lo(D_01d48db0)($14)\n"
+    "\tbnel\t$17,$15,.L_cm_1354\n"
+    "\tlw\t$14,2232($15)\n"
+    "\tlw\t$15,2232($17)\n"
+    "\tmove\t$13,$0\n"
+    "\tsw\t$15,%lo(D_01d48db0)($14)\n"
+    ".L_cm_1294:\n"
+    "\taddiu\t$14,$18,%lo(D_01d48db0)\n"
+    "\tlw\t$15,4($14)\n"
+    "\tbeql\t$17,$15,.L_cm_12a4\n"
+    "\tsw\t$13,4($14)\n"
+    ".L_cm_12a4:\n"
+    "\tsw\t$0,2232($17)\n"
+    ".L_cm_12a8:\n"
+    "\tbnez\t$16,.L_cm_1264\n"
+    "\tmove\t$17,$16\n"
+    "\tlui\t$21,%hi(D_01d48db0)\n"
+    ".L_cm_12b4:\n"
+    "\tlw\t$15,%lo(D_01d48db0)($21)\n"
+    "\tbeqz\t$15,.L_cm_1334\n"
+    "\tld\t$16,0($29)\n"
+    "\tmove\t$17,$15\n"
+    ".L_cm_12c4:\n"
+    "\tbeqz\t$15,.L_cm_1324\n"
+    "\tmove\t$18,$15\n"
+    "\tlui\t$19,%hi(D_01d48db0)\n"
+    "\tmove\t$20,$19\n"
+    ".L_cm_12d4:\n"
+    "\tbnezl\t$18,.L_cm_12e0\n"
+    "\tlw\t$16,2232($18)\n"
+    "\tlw\t$16,%lo(D_01d48db0)($20)\n"
+    ".L_cm_12e0:\n"
+    "\tmove\t$4,$17\n"
+    "\tjal\tfunc_001c0cd8\n"
+    "\tmove\t$18,$16\n"
+    "\tbeqz\t$2,.L_cm_1308\n"
+    "\tmove\t$4,$17\n"
+    "\tlw\t$14,1392($17)\n"
+    "\tlw\t$15,2040($14)\n"
+    "\tandi\t$15,$15,0x100\n"
+    "\tbeqz\t$15,.L_cm_131c\n"
+    "\tnop\n"
+    ".L_cm_1308:\n"
+    "\tjal\tfunc_001b9b28\n"
+    "\tnop\n"
+    "\tmove\t$5,$17\n"
+    "\tjal\tlist_unlink_off2232\n"
+    "\taddiu\t$4,$19,%lo(D_01d48db0)\n"
+    ".L_cm_131c:\n"
+    "\tbnez\t$16,.L_cm_12d4\n"
+    "\tmove\t$17,$16\n"
+    ".L_cm_1324:\n"
+    "\tlw\t$15,%lo(D_01d48db0)($21)\n"
+    "\tbnez\t$15,.L_cm_12c4\n"
+    "\tmove\t$17,$15\n"
+    "\tld\t$16,0($29)\n"
+    ".L_cm_1334:\n"
+    "\tld\t$17,8($29)\n"
+    "\tld\t$18,16($29)\n"
+    "\tld\t$19,24($29)\n"
+    "\tld\t$20,32($29)\n"
+    "\tld\t$21,40($29)\n"
+    "\tld\t$31,48($29)\n"
+    "\tjr\t$31\n"
+    "\taddiu\t$29,$29,64\n"
+    ".L_cm_1354:\n"
+    "\tbeq\t$14,$17,.L_cm_1378\n"
+    "\tmove\t$13,$15\n"
+    ".L_cm_135c:\n"
+    "\tlw\t$15,2232($14)\n"
+    "\tmove\t$13,$14\n"
+    "\tnop\n"
+    "\tnop\n"
+    "\tnop\n"
+    "\tbne\t$15,$17,.L_cm_135c\n"
+    "\tmove\t$14,$15\n"
+    ".L_cm_1378:\n"
+    "\tlw\t$15,2232($17)\n"
+    "\tb\t.L_cm_1294\n"
+    "\tsw\t$15,2232($13)\n"
+    "\tnop\n"
+    "\t.end YS__OBJ__CalcMotion\n\t.size YS__OBJ__CalcMotion, .-YS__OBJ__CalcMotion\n\t.set pop");
 }  // namespace n001b99d0
 
 // 001b9b28 (was src/anon/auto80_199_queue.cpp)

@@ -3,6 +3,7 @@
 // The .bss globals (D_01d498c0, D_01d498c4, D_01d498d0) stay extern (symbols.ld provides them);
 // the static init and both stubs are plain functions, so the retail .ctors entry stays as it is.
 #include "../common/types.h"
+#include "./unit_001c7148_structs.hpp"
 
 struct NoTail { ~NoTail() {} };
 
@@ -21,10 +22,10 @@ void dk__Octree__collisionToMap(M1c7148*) asm("dk__Octree__collisionToMap");
 void collision_to_map_from_obj(u8* p) asm("collision_to_map_from_obj");
 void collision_to_map_from_obj(u8* p) {
     M1c7148* m = &D_01d498d0;
-    m->a = *(Vq*)p;
-    m->a.y += *(f32*)(*(u8**)(p + 76) + 4);
+    m->a = *(Vq*)((YsPrizeEffect*)p)->pos;
+    m->a.y += ((YsPrizeEffect*)p)->field_4c[1];
     m->a.w = 1.0f;
-    m->b = *(Vq*)(p + 48);
+    m->b = *(Vq*)((YsPrizeEffect*)p)->dir;
     m->b.w = 1.0f;
     dk__Octree__collisionToMap(m);
 }
@@ -35,12 +36,12 @@ namespace n001c71b8 {
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 YS__PRIZEEFFECT__tick_timer(u8* a0) asm("YS__PRIZEEFFECT__tick_timer");
 s32 YS__PRIZEEFFECT__tick_timer(u8* a0) {
-    if ((*(u32*)(a0 + 40) & 4) != 0) {
+    if ((((YsPrizeEffect*)a0)->flags & 4) != 0) {
         return 1;
     }
 
-    f32 f1 = *(f32*)(a0 + 64) - dk_vsync_func_frame_time;
-    *(f32*)(a0 + 64) = f1;
+    f32 f1 = ((YsPrizeEffect*)a0)->timer - dk_vsync_func_frame_time;
+    ((YsPrizeEffect*)a0)->timer = f1;
 
     if (0.0f < f1) {
         return 1;
@@ -154,18 +155,18 @@ void YS__PRIZEEFFECT__phase_move(u8* self, u8 flag)
 {
     NoTail g;
     f32 lim = 12.0f;
-    f32 t = *(f32*)(self + 64);
+    f32 t = ((YsPrizeEffect*)self)->timer;
     if (t < lim) {
-        self[22] = (s32)(t * 255.0f / lim);
+        ((YsPrizeEffect*)self)->alpha = (s32)(t * 255.0f / lim);
     } else {
         if (flag) {
-            if (--self[69] == 0) {
+            if (--((YsPrizeEffect*)self)->countdown == 0) {
                 collision_to_map_from_obj(self);
-                if (D_01d49940 & (1ULL << 32)) *(u32*)(self + 16) = (u32)YS__PRIZEEFFECT__PhaseMove_thunk;
-                self[69] = 30;
+                if (D_01d49940 & (1ULL << 32)) ((YsPrizeEffect*)self)->phase_fn = (u32)YS__PRIZEEFFECT__PhaseMove_thunk;
+                ((YsPrizeEffect*)self)->countdown = 30;
             }
         }
-        VObj* o = *(VObj**)(self + 80);
+        VObj* o = (VObj*)((YsPrizeEffect*)self)->owner;
         ((void (*)(void*, void*))o->vt[22])(o, self);
     }
     YS__PRIZEEFFECT__tick_timer(self);
@@ -234,19 +235,19 @@ QMat* func_0011b720(QMat*, f32) asm("func_0011b720");
 QWord YS__OBJ__get_center_pos(u32) asm("YS__OBJ__get_center_pos");
 s32 YS__PRIZEEFFECT__phase_get(u8* o) asm("YS__PRIZEEFFECT__phase_get");
 s32 YS__PRIZEEFFECT__phase_get(u8* o) {
-    f32 t = *(f32*)(o + 64) - dk_vsync_func_frame_time;
-    *(f32*)(o + 64) = t;
-    if (t <= 0.0f || !YS__OBJ__is_exist(*(u32*)(o + 72))) return 0;
-    f32 w = *(f32*)(o + 60);
-    f32 r = *(f32*)(o + 64) / 40.0f;
+    f32 t = ((YsPrizeEffect*)o)->timer - dk_vsync_func_frame_time;
+    ((YsPrizeEffect*)o)->timer = t;
+    if (t <= 0.0f || !YS__OBJ__is_exist(((YsPrizeEffect*)o)->target)) return 0;
+    f32 w = ((YsPrizeEffect*)o)->dir[3];
+    f32 r = ((YsPrizeEffect*)o)->timer / 40.0f;
     QMat m;
     fmatrix_set_identity(&m);
     f32 s = 30.0f / (w * r);
     m = *func_0011b720(&m, s < D_01d498c4 ? s : D_01d498c4);
-    *(QWord*)(o + 48) = MulV(m, *(QWord*)(o + 48));
-    *(f32*)(o + 60) = w;
-    *(QWord*)o = Add(Scale(*(QWord*)(o + 48), w * r), YS__OBJ__get_center_pos(*(u32*)(o + 72)));
-    *(u8*)(o + 22) = (s32)(r * 255.0f);
+    *(QWord*)((YsPrizeEffect*)o)->dir = MulV(m, *(QWord*)((YsPrizeEffect*)o)->dir);
+    ((YsPrizeEffect*)o)->dir[3] = w;
+    *(QWord*)((YsPrizeEffect*)o)->pos = Add(Scale(*(QWord*)((YsPrizeEffect*)o)->dir, w * r), YS__OBJ__get_center_pos(((YsPrizeEffect*)o)->target));
+    ((YsPrizeEffect*)o)->alpha = (s32)(r * 255.0f);
     return 1;
 }
 } // n001c7540
@@ -346,7 +347,7 @@ u32 func_001c78e0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c7900 {
 u32 YS__PRIZEEFFECT__call_owner_slot22(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__PRIZEEFFECT__call_owner_slot22");
 u32 YS__PRIZEEFFECT__call_owner_slot22(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 obj = *(u32*)(a0 + 80);
+    u32 obj = (u32)((YsPrizeEffect*)a0)->owner;
     void (**vt)() = *(void (***)())obj;
     ((void (*)(u32, u32, u32, u32, u32, u32, u32, u32))vt[22])(obj, a0, a2, a3, a4, a5, a6, a7);
     return 1;
@@ -377,7 +378,7 @@ s32 YS__PRIZEEFFECT__can_get(u8* p, void* o) {  // copy_quad_if_flag
     if (!((F28*)p)->on) return 0;
     f32 v[4] __attribute__((aligned(16)));
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(v), "r"(p) : "$8", "memory");
-    v[1] += *(f32*)(*(u8**)(p + 0x4c) + 4);
+    v[1] += ((YsPrizeEffect*)p)->field_4c[1];
     return YS__PRIZE__CanGet(o, v);
 }
 } // n001c7950

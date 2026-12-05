@@ -18,6 +18,29 @@
 #include "../tozawa/load_data.hpp"
 #include "unit_0028f1e0.hpp"
 
+// Any object called through its vtable in this file (slot n = vt[n]).
+struct TzVtObj { u32* vt; };
+
+// The Tz::ItemStat fields that ItemStatData (unit_0028f1e0.hpp) does not name.
+struct ItemStatView {
+    u8 pad_0x0[4];
+    u8 items_4[5][436];   // 0x0004 three arrays of 436-byte objects, destroyed through vtable slot 3
+    u8 items_888[5][436]; // 0x0888
+    u8 items_110c[15][436]; // 0x110c
+    u8 field_2a98[120];   // 0x2a98 (cleared by Init)
+    u8 pad_0x2b10[0x10];  // 0x2b10 ItemStatData::layout .. field_2b1c
+    u16 field_2b20[7];    // 0x2b20 (copied from Init argument 6)
+    u16 field_2b2e[7];    // 0x2b2e (copied from Init argument 5)
+    u8 field_2b3c[8];     // 0x2b3c (constructors clear 16 bytes from here)
+    u8 field_2b44[7];     // 0x2b44 (constructors fill with 100)
+};
+typedef char check_ItemStatView_items_888[(offsetof(ItemStatView, items_888) == 0x888) ? 1 : -1];
+typedef char check_ItemStatView_items_110c[(offsetof(ItemStatView, items_110c) == 0x110c) ? 1 : -1];
+typedef char check_ItemStatView_2a98[(offsetof(ItemStatView, field_2a98) == 0x2a98) ? 1 : -1];
+typedef char check_ItemStatView_2b20[(offsetof(ItemStatView, field_2b20) == 0x2b20) ? 1 : -1];
+typedef char check_ItemStatView_2b2e[(offsetof(ItemStatView, field_2b2e) == 0x2b2e) ? 1 : -1];
+typedef char check_ItemStatView_2b44[(offsetof(ItemStatView, field_2b44) == 0x2b44) ? 1 : -1];
+
 // 0028f1e0 (from src/anon/batch_wcx.cpp)
 namespace n0028f1e0 {
 f32 hermite_key_interp(f32* a, f32* b, f32 x) asm("hermite_key_interp");
@@ -442,12 +465,12 @@ void Tz__MunnyDraw__Leave(Obj_0028fd68* self) {
     munnydraw_leave_parts((u32)self);
     if (self->p0 != 0) {
         u32 p = self->p0;
-        ((void(*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
+        ((void(*)(u32))(((TzVtObj*)p)->vt[4]))(p);
         self->p0 = 0;
     }
     if (self->p1 != 0) {
         u32 p = self->p1;
-        ((void(*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
+        ((void(*)(u32))(((TzVtObj*)p)->vt[4]))(p);
         self->p1 = 0;
     }
 }
@@ -467,12 +490,12 @@ void Tz__MunnyDraw__dtor(Obj_0028fdd0* self) {
     munnydraw_leave_parts((u32)self);
     if (self->p0 != 0) {
         u32 p = self->p0;
-        ((void(*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
+        ((void(*)(u32))(((TzVtObj*)p)->vt[4]))(p);
         self->p0 = 0;
     }
     if (self->p1 != 0) {
         u32 p = self->p1;
-        ((void(*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
+        ((void(*)(u32))(((TzVtObj*)p)->vt[4]))(p);
         self->p1 = 0;
     }
 }
@@ -546,8 +569,8 @@ s32 func_00139d78(void*) asm("func_00139d78");
 // ---------------------------------------------------------------------------
 void munnydraw_leave_parts(u8** p) asm("munnydraw_leave_parts");
 void munnydraw_leave_parts(u8** p) {
-    if (p[0] && func_00139d78(p[0])) (*(VFn*)(*(u8**)p[0] + 20))(p[0]);
-    if (p[1] && func_00139d78(p[1])) (*(VFn*)(*(u8**)p[1] + 20))(p[1]);
+    if (p[0] && func_00139d78(p[0])) ((VFn)((TzVtObj*)p[0])->vt[5])(p[0]);
+    if (p[1] && func_00139d78(p[1])) ((VFn)((TzVtObj*)p[1])->vt[5])(p[1]);
 }
 }  // namespace n0028ff68
 
@@ -688,12 +711,12 @@ void Tz__TimeDraw__Leave(Obj_00290298* self) {
     timedraw_leave_parts((u32)self);
     if (self->p0 != 0) {
         u32 p = self->p0;
-        ((void(*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
+        ((void(*)(u32))(((TzVtObj*)p)->vt[4]))(p);
         self->p0 = 0;
     }
     if (self->p1 != 0) {
         u32 p = self->p1;
-        ((void(*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
+        ((void(*)(u32))(((TzVtObj*)p)->vt[4]))(p);
         self->p1 = 0;
     }
 }
@@ -713,12 +736,12 @@ void obj_release_via_vtable(Obj_00290300* self) {
     timedraw_leave_parts((u32)self);
     if (self->p0 != 0) {
         u32 p = self->p0;
-        ((void(*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
+        ((void(*)(u32))(((TzVtObj*)p)->vt[4]))(p);
         self->p0 = 0;
     }
     if (self->p1 != 0) {
         u32 p = self->p1;
-        ((void(*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
+        ((void(*)(u32))(((TzVtObj*)p)->vt[4]))(p);
         self->p1 = 0;
     }
 }
@@ -1021,7 +1044,7 @@ u32 wordarray_destruct(u32 a0, u32 a1, u32 a2, u32 a3) asm("wordarray_destruct")
 u32 wordarray_destruct(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&tz_menu_file_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((TzMenuFile*)r4)->vtbl = r15;
     u32 (*fp_call4_002908f0)(u32, u32, u32, u32) = func_002908f0;
     r2 = fp_call4_002908f0(r4, r5, r6, r7);
     return r2;
@@ -1036,7 +1059,7 @@ u32 Tz__MenuFile__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__MenuFile__dtor")
 u32 Tz__MenuFile__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&tz_menu_file_vtable;
-    *(u32*)((u32)r4 + (s32)(0)) = r15;
+    ((TzMenuFile*)r4)->vtbl = r15;
     u32 (*fp_call4_002908f0)(u32, u32, u32, u32) = func_002908f0;
     r2 = fp_call4_002908f0(r4, r5, r6, r7);
     return r2;
@@ -1172,13 +1195,13 @@ void itemstat_ctor_a(u32 self) {
     s32 neg1 = -1;
     ((ItemStatData*)self)->layout = 0;
     ((ItemStatData*)self)->field_2b14 = neg1;
-    u32 p = self + 11068;
+    u32 p = (u32)((ItemStatView*)self)->field_2b3c;
     ((ItemStatData*)self)->field_2b18 = neg1;
     u32 z = 0;
     ((ItemStatData*)self)->field_2b1c = neg1;
     memset(p, z, 16);
 
-    self = self + 11076;
+    self = (u32)((ItemStatView*)self)->field_2b44;
     u32 fill = 100;
     s32 n = 6;
     do {
@@ -1199,13 +1222,13 @@ void itemstat_ctor_b(u32 self) {
     s32 neg1 = -1;
     ((ItemStatData*)self)->layout = 0;
     ((ItemStatData*)self)->field_2b14 = neg1;
-    u32 p = self + 11068;
+    u32 p = (u32)((ItemStatView*)self)->field_2b3c;
     ((ItemStatData*)self)->field_2b18 = neg1;
     u32 z = 0;
     ((ItemStatData*)self)->field_2b1c = neg1;
     memset(p, z, 16);
 
-    self = self + 11076;
+    self = (u32)((ItemStatView*)self)->field_2b44;
     u32 fill = 100;
     s32 n = 6;
     do {
@@ -1225,38 +1248,38 @@ void itemstat_dtor_a(u32 self) {
     u32 s17;
 
     if (s18 != (u32)-4364) {
-        s16 = s18 + 10904;
-        s17 = s18 + 4364;
+        s16 = (u32)((ItemStatView*)s18)->field_2a98;
+        s17 = (u32)((ItemStatView*)s18)->items_110c;
         for (;;) {
             if (s17 == s16) {
                 break;
             }
             s16 -= 436;
-            ((void (*)(u32))(*(u32*)(*(u32*)s16 + 12)))(s16);
+            ((void (*)(u32))(((TzVtObj*)s16)->vt[3]))(s16);
         }
     }
 
     if (s18 != (u32)-2184) {
-        s16 = s18 + 4364;
-        s17 = s18 + 2184;
+        s16 = (u32)((ItemStatView*)s18)->items_110c;
+        s17 = (u32)((ItemStatView*)s18)->items_888;
         for (;;) {
             if (s17 == s16) {
                 break;
             }
             s16 -= 436;
-            ((void (*)(u32))(*(u32*)(*(u32*)s16 + 12)))(s16);
+            ((void (*)(u32))(((TzVtObj*)s16)->vt[3]))(s16);
         }
     }
 
     if (s18 != (u32)-4) {
-        s16 = s18 + 2184;
-        s17 = s18 + 4;
+        s16 = (u32)((ItemStatView*)s18)->items_888;
+        s17 = (u32)((ItemStatView*)s18)->items_4;
         for (;;) {
             if (s17 == s16) {
                 break;
             }
             s16 -= 436;
-            ((void (*)(u32))(*(u32*)(*(u32*)s16 + 12)))(s16);
+            ((void (*)(u32))(((TzVtObj*)s16)->vt[3]))(s16);
         }
     }
 }
@@ -1271,38 +1294,38 @@ void itemstat_dtor_b(u32 self) {
     u32 s17;
 
     if (s18 != (u32)-4364) {
-        s16 = s18 + 10904;
-        s17 = s18 + 4364;
+        s16 = (u32)((ItemStatView*)s18)->field_2a98;
+        s17 = (u32)((ItemStatView*)s18)->items_110c;
         for (;;) {
             if (s17 == s16) {
                 break;
             }
             s16 -= 436;
-            ((void (*)(u32))(*(u32*)(*(u32*)s16 + 12)))(s16);
+            ((void (*)(u32))(((TzVtObj*)s16)->vt[3]))(s16);
         }
     }
 
     if (s18 != (u32)-2184) {
-        s16 = s18 + 4364;
-        s17 = s18 + 2184;
+        s16 = (u32)((ItemStatView*)s18)->items_110c;
+        s17 = (u32)((ItemStatView*)s18)->items_888;
         for (;;) {
             if (s17 == s16) {
                 break;
             }
             s16 -= 436;
-            ((void (*)(u32))(*(u32*)(*(u32*)s16 + 12)))(s16);
+            ((void (*)(u32))(((TzVtObj*)s16)->vt[3]))(s16);
         }
     }
 
     if (s18 != (u32)-4) {
-        s16 = s18 + 2184;
-        s17 = s18 + 4;
+        s16 = (u32)((ItemStatView*)s18)->items_888;
+        s17 = (u32)((ItemStatView*)s18)->items_4;
         for (;;) {
             if (s17 == s16) {
                 break;
             }
             s16 -= 436;
-            ((void (*)(u32))(*(u32*)(*(u32*)s16 + 12)))(s16);
+            ((void (*)(u32))(((TzVtObj*)s16)->vt[3]))(s16);
         }
     }
 }
@@ -1319,7 +1342,7 @@ void func_00290cf0(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
     ((ItemStatData*)self)->layout = a1;
     i = 0;
     ((ItemStatData*)self)->field_2b14 = a2;
-    dst = self + 11054;
+    dst = (u32)((ItemStatView*)self)->field_2b2e;
     ((ItemStatData*)self)->field_2b18 = a3;
     ((ItemStatData*)self)->field_2b1c = a4;
 
@@ -1336,14 +1359,14 @@ void func_00290cf0(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
     i = 0;
     for (;;) {
         u32 off = (u32)(i << 1);
-        *(u16*)(off + self + 11040) = *(u16*)(off + a6);
+        *(u16*)(off + self + offsetof(ItemStatView, field_2b20)) = *(u16*)(off + a6);
         i = i + 1;
         if (i >= 7) {
             break;
         }
     }
 
-    memset(self + 10904, 0, 120);
+    memset(((ItemStatView*)self)->field_2a98, 0, 120);
 }
 }  // namespace n00290cf0
 

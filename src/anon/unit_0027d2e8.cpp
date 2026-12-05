@@ -20,6 +20,7 @@
 #include "../tozawa/cmenu_config.hpp"
 #include "../tozawa/menu_sound.hpp"
 #include "../tozawa/simple_stat.hpp"
+#include "unit_0028f1e0.hpp"
 
 // 0027d2e8 (was src/anon/auto80_199_queue.cpp)
 namespace n0027d2e8 {
@@ -86,7 +87,7 @@ u32 CmTop_isExistListAll() {
     u32 r2 = func_00139d78(r16);
     u32 r4 = 0u;
     if (r2 != 0u) {
-        u32 r15 = *(u32*)((u32)r16 + (s32)(388));
+        u32 r15 = ((Obj2DData*)(r16))->field_184;
         r15 = (u32)(r15 ^ 0x00eau);
         r4 = ((u32)r15 < 0x00000001u);
     }
@@ -224,20 +225,20 @@ void Tz__CmConfig__UpdateActive(void)
             func_0028dcc0(w, func_0027d488(a, b));
             return;
         }
-        s32 cur = *(s32*)(w + 396);
+        s32 cur = ((Obj2DData*)(w))->field_18c;
         if (cur == func_0027d488(a, b) && !func_00289358(camp_menu_list_sel)) return;
         func_00138c10(w, D_01e21ef0->h4);
-        *(s32*)(w + 396) = func_0027d488(a, b);
+        ((Obj2DData*)(w))->field_18c = func_0027d488(a, b);
         dk__Obj2D__DoubleSuicideOn(w);
-        if (*(s32*)(w + 396)) {
-            *(s32*)(w + 400) = 0;
+        if (((Obj2DData*)(w))->field_18c) {
+            ((Obj2DData*)(w))->field_190 = 0;
             dk__Obj2D__DoubleSuicideOn(w);
-            if (*(s32*)(w + 400)) dk_sprite_set_parent(w, 0);
+            if (((Obj2DData*)(w))->field_190) dk_sprite_set_parent(w, 0);
         }
         if (!func_00139d78(cm_top_light_cur)) return;
-        s32 v = *(s32*)(cm_top_light_cur + 396);
-        if (v == *(s32*)(func_002891d0(camp_menu_list_sel) + 396)) return;
-        Tz__LightCur__setParent(cm_top_light_cur, *(s32*)(func_002891d0(camp_menu_list_sel) + 396));  // record_set_value_refresh
+        s32 v = ((Obj2DData*)(cm_top_light_cur))->field_18c;
+        if (v == ((Obj2DData*)(func_002891d0(camp_menu_list_sel)))->field_18c) return;
+        Tz__LightCur__setParent(cm_top_light_cur, ((Obj2DData*)(func_002891d0(camp_menu_list_sel)))->field_18c);  // record_set_value_refresh
     } else {
         u8* w = base + 816;
         if (func_00139d78(w)) func_00139510(w);
@@ -312,18 +313,20 @@ s32 func_0027d9e8(void) { return 0; }
 
 // 0027d9f0 (was src/anon/auto80_199_queue.cpp)
 namespace n0027d9f0 {
+// Record returned by func_00103eb0; the word at 4 is passed to TASK_MANAGER__create_thread.
+struct Obj103eb0 { u32 field_0; u32 field_4; };
 void Tz__CmGra__PauseThread(u32 a0) asm("_Z22Tz__CmGra__PauseThreadj");
 /*TARGET 0027d9f0*/
 void func_0027d9f0(void) asm("_Z13func_0027d9f0v");
 void func_0027d9f0(void) {
     u32 root = *(u32*)&dk_obj2d_heap;
-    u32 obj = *(u32*)(root + 20);
-    u32 fn = *(u32*)(*(u32*)obj + 0);
+    u32 obj = (u32)((TzHeapHolder*)root)->heap;
+    u32 fn = **(u32**)obj;
     u32 s0 = ((u32 (*)(u32, u32, u32))fn)(obj, 832, 0);
     u32 v = Tz__HelpGra__HelpGra(s0);
     D_0035f238 = s0;
     v = func_00103eb0();
-    TASK_MANAGER__create_thread(*(u32*)(v + 4), 0, 2000, (u32)Tz__CmGra__PauseThread, 4096);
+    TASK_MANAGER__create_thread(((Obj103eb0*)v)->field_4, 0, 2000, (u32)Tz__CmGra__PauseThread, 4096);
     dk__allFadeDisable();
 }
 }  // namespace n0027d9f0
@@ -338,7 +341,7 @@ void Tz__CmGra__Exit(void) {
     u32 p = D_0035f238;
     if (p != 0) {
         u32 vt = *(u32*)p;
-        u32 fn = *(u32*)(vt + 16);
+        u32 fn = ((u32*)vt)[4];
         ((void (*)(u32))fn)(p);
         D_0035f238 = 0;
     }
@@ -384,6 +387,8 @@ namespace n0027db58 {
 
 // --- 0027db58
 u8* func_00167f18(u32) asm("func_00167f18");
+// Record returned by func_00167f18(0); bits 2-3 of the doubleword at 8 are tested.
+struct Obj167f18 { u8 pad_0[8]; u64 field_8; };
 u32 func_00287db0(void) asm("func_00287db0");
 u32 func_00290740(u32) asm("func_00290740");
 void MENU__pauseExit(void) asm("MENU__pauseExit");
@@ -399,7 +404,7 @@ u32 cmgra_control(void) {
         MENU__pauseExit();
         return 1;
     }
-    if (*(u64*)(o + 8) & 0xc) {
+    if (((Obj167f18*)o)->field_8 & 0xc) {
         func_00242618(9, 1);
         func_00287da0();
     }
@@ -476,9 +481,9 @@ void Tz__SimpleStat__Init(void) asm("Tz__SimpleStat__Init");
 void Tz__SimpleStat__Init(void) {
     VObj* h = dk_obj2d_heap->a;
     u8* o = ((AllocFn*)h->vt)[0](h, 408, 0);
-    *(u32*)(o + 12) = 0;
+    ((Obj2DData*)(o))->field_c = 0;
     *(void**)o = dk_sprite_vtable;
-    func_00239700(o + 24);
+    func_00239700(((Obj2DData*)(o))->seq);
     D_0035f244 = o;
     u8* m = func_001063f0(20468, func_00103570());
     *(u32*)m = 4;

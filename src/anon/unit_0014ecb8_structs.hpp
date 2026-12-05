@@ -30,7 +30,8 @@ struct DkSpriteLayout {
     DkSequenceLayout seq;   // 0x18
     s32 pos_x;              // 0x170 (dk::Sprite::setPos)
     s32 pos_y;              // 0x174
-    u8 pad_178[0xc];
+    s32 field_178;          // 0x178 (dk::Exp::create stores a centring offset here)
+    u8 pad_17c[0x8];
     s32 anim;               // 0x184, the animation set with func_00138c10
     s32 field_188;          // 0x188
     u32 parent;             // 0x18c, another sprite this one follows (0 = none)
@@ -41,6 +42,7 @@ struct DkSpriteLayout {
 };
 typedef char check_DkSpriteLayout_size[(sizeof(DkSpriteLayout) == 0x198) ? 1 : -1];
 typedef char check_DkSpriteLayout_field_c[(offsetof(DkSpriteLayout, field_c) == 0xc) ? 1 : -1];
+typedef char check_DkSpriteLayout_field_178[(offsetof(DkSpriteLayout, field_178) == 0x178) ? 1 : -1];
 typedef char check_DkSpriteLayout_anim[(offsetof(DkSpriteLayout, anim) == 0x184) ? 1 : -1];
 typedef char check_DkSpriteLayout_field_195[(offsetof(DkSpriteLayout, field_195) == 0x195) ? 1 : -1];
 typedef char check_DkSpriteLayout_pos_x[(offsetof(DkSpriteLayout, pos_x) == 0x170) ? 1 : -1];
@@ -56,13 +58,14 @@ struct DkSpriteExLayout {
     u32 flags;              // 0x1a4, low 24 bits; the top byte comes from the sequence
     u32 field_1a8;          // 0x1a8
     u32 field_1ac;          // 0x1ac
-    u8 pad_1b0[0x4];
+    s32 field_1b0;          // 0x1b0
     u32 field_1b4;          // 0x1b4
     u32 field_1b8;          // 0x1b8
     u32 field_1bc;          // 0x1bc
     u32 field_1c0;          // 0x1c0
 };
 typedef char check_DkSpriteExLayout_field_198[(offsetof(DkSpriteExLayout, field_198) == 0x198) ? 1 : -1];
+typedef char check_DkSpriteExLayout_field_1b0[(offsetof(DkSpriteExLayout, field_1b0) == 0x1b0) ? 1 : -1];
 typedef char check_DkSpriteExLayout_flags[(offsetof(DkSpriteExLayout, flags) == 0x1a4) ? 1 : -1];
 typedef char check_DkSpriteExLayout_field_1b4[(offsetof(DkSpriteExLayout, field_1b4) == 0x1b4) ? 1 : -1];
 typedef char check_DkSpriteExLayout_field_1c0[(offsetof(DkSpriteExLayout, field_1c0) == 0x1c0) ? 1 : -1];
@@ -70,7 +73,9 @@ typedef char check_DkSpriteExLayout_field_1c0[(offsetof(DkSpriteExLayout, field_
 // dk::INFO_BASE head, shared by all info panels.
 struct DkInfoBaseLayout {
     void* vtbl;             // 0x0
-    u8 pad_4[0x14];
+    u8 pad_4[0x8];
+    s32 field_c;            // 0xc, zeroed by the constructors
+    u8 pad_10[0x8];
     s32 table_row;          // 0x18, row in the D_0034a458 height table
     s32 table_col;          // 0x1c, column in that table
     s32 pos_x;              // 0x20
@@ -78,6 +83,7 @@ struct DkInfoBaseLayout {
     f32 field_28;           // 0x28
     f32 field_2c;           // 0x2c
 };
+typedef char check_DkInfoBaseLayout_field_c[(offsetof(DkInfoBaseLayout, field_c) == 0xc) ? 1 : -1];
 typedef char check_DkInfoBaseLayout_table_row[(offsetof(DkInfoBaseLayout, table_row) == 0x18) ? 1 : -1];
 typedef char check_DkInfoBaseLayout_pos_y[(offsetof(DkInfoBaseLayout, pos_y) == 0x24) ? 1 : -1];
 typedef char check_DkInfoBaseLayout_size[(sizeof(DkInfoBaseLayout) == 0x30) ? 1 : -1];

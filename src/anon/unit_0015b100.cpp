@@ -7,6 +7,7 @@
 #include "../tozawa/help_gra.hpp"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
+#include "./unit_0015b100_structs.hpp"
 
 // ---- 0x0015b100 (src/anon/batch_wcx.cpp)
 namespace n0015b100 {
@@ -15,7 +16,7 @@ extern void* D_0034aaa4 asm("D_0034aaa4");
 extern void* D_0034aa9c asm("D_0034aa9c");
 extern void* D_0034aaa0 asm("D_0034aaa0");
 typedef void (*VFn)(void*);
-#define VDEL(o) if (o) { (*(VFn*)(*(u8**)o + 16))(o); o = 0; }
+#define VDEL(o) if (o) { ((*(VFn**)o)[4])(o); o = 0; }
 void dk__BILLBOARD__exit(void*) asm("_Z19dk__BILLBOARD__exitPv");
 void dk__BILLBOARD__exit(void*) asm("dk__BILLBOARD__exit");
 void dk__BILLBOARD__exit(void*)
@@ -111,22 +112,22 @@ void dk__Exp__create(u32 self, u32 a1, u32 a2, u32 a3) {
     s32 half, v;
     u32 s5 = func_0013a7e8(0);
     dk__Sprite__create(self, 3800, s5, a2, a1, 15);
-    *(s32*)(self + 436) = dk__Exp__getSeqNumber(D_0034ab50, a3, ids);
-    for (; i < *(s32*)(self + 436); i++) {
-        u32 p = self + 440 + i * 344;
+    ((DkExpLayout*)self)->digit_count = dk__Exp__getSeqNumber(D_0034ab50, a3, ids);
+    for (; i < ((DkExpLayout*)self)->digit_count; i++) {
+        u32 p = (u32)&((DkExpLayout*)self)->digits[i];
         YI__SEQUENCE__Init(p, s5, a2);
         YI__SEQUENCE__SetNumber(p, ids[i]);
         sum += func_0023aa98(p);
     }
-    v = func_0023aa98(self + 24);
+    v = func_0023aa98((u32)&((DkExpLayout*)self)->sprite.seq);
     i = 0;
     sum += v;
     half = sum / 2;
     sum = 0;
-    *(s32*)(self + 376) = half - v;
-    for (; i < *(s32*)(self + 436); i++) {
-        ((s32*)(self + 2848))[i] = sum - half;
-        sum += func_0023aa98(self + 440 + i * 344);
+    ((DkExpLayout*)self)->sprite.field_178 = half - v;
+    for (; i < ((DkExpLayout*)self)->digit_count; i++) {
+        ((DkExpLayout*)self)->digit_x[i] = sum - half;
+        sum += func_0023aa98((u32)&((DkExpLayout*)self)->digits[i]);
     }
 }
 }  // namespace n0015b368
@@ -138,7 +139,7 @@ void* func_001050c8(void*) asm("func_001050c8");
 void area_allocator_free(void* p) asm("area_allocator_free");
 void area_allocator_free(void* p) {
     void* o = func_001050c8(p);
-    (*(VFn1*)(*(u8**)o + 4))(o, p);
+    ((*(VFn1**)o)[1])(o, p);
 }
 }  // namespace n0015b4c0
 
@@ -171,13 +172,13 @@ void dk__Exp__update(u32 a0) {
     u32 s0;
     s32 n;
 
-    n = *(s32*)(a0 + 436);
+    n = ((DkExpLayout*)a0)->digit_count;
     if (n > 0) {
-        s0 = a0 + 440;
+        s0 = (u32)((DkExpLayout*)a0)->digits;
         do {
             YI__SEQUENCE__Control(s0);
             s1 += 1;
-            n = *(s32*)(s2 + 436);
+            n = ((DkExpLayout*)s2)->digit_count;
             if ((s32)s1 < n) {
                 s0 += 344;
                 continue;
@@ -202,7 +203,7 @@ void func_0015b5d8(u32 a0) {
     u32 t0;
     u32 t1;
 
-    n = *(s32*)(a0 + 432);
+    n = ((DkExpLayout*)a0)->field_1b0;
     if (n <= 0) {
         return;
     }
@@ -212,22 +213,22 @@ void func_0015b5d8(u32 a0) {
 
     func_00139170();
     s3 = 0;
-    if (*(s32*)(s1 + 436) <= 0) {
+    if (((DkExpLayout*)s1)->digit_count <= 0) {
         return;
     }
-    s2 = s1 + 2848;
-    s0 = s1 + 440;
+    s2 = (u32)((DkExpLayout*)s1)->digit_x;
+    s0 = (u32)((DkExpLayout*)s1)->digits;
 
     do {
-        v = *(u32*)(s2 + 0);
-        t0 = *(u32*)(s1 + 368);
-        t1 = *(u32*)(s1 + 372);
+        v = *(u32*)s2;
+        t0 = ((DkExpLayout*)s1)->sprite.pos_x;
+        t1 = ((DkExpLayout*)s1)->sprite.pos_y;
         s3 += 1;
         s2 += 4;
-        *(u32*)(s0 + 328) = t0 + v;
-        *(u32*)(s0 + 332) = t1;
+        ((DkSequenceLayout*)s0)->pos_x = t0 + v;
+        ((DkSequenceLayout*)s0)->pos_y = t1;
         YI__SEQUENCE__Draw(s0);
-        if ((s32)s3 < *(s32*)(s1 + 436)) {
+        if ((s32)s3 < ((DkExpLayout*)s1)->digit_count) {
             s0 += 344;
             continue;
         }
@@ -254,12 +255,12 @@ extern u8 dk_exp_vtable[] asm("dk_exp_vtable");
 void dk__Exp__print(V4* pos, u32 a, u32 b) asm("dk__Exp__print");
 void dk__Exp__print(V4* pos, u32 a, u32 b) {
     u8* o = func_001063c0(2880, func_001050c8());
-    *(u32*)(o + 12) = 0;
+    ((DkExpLayout*)o)->sprite.field_c = 0;
     *(u32*)o = (u32)dk_sprite_vtable;
-    func_00239700(o + 24);
-    *(u32*)(o + 432) = 0;
+    func_00239700((u8*)&((DkExpLayout*)o)->sprite.seq);
+    ((DkExpLayout*)o)->field_1b0 = 0;
     *(u32*)o = (u32)dk_exp_vtable;
-    u8* q = o + 440;
+    u8* q = (u8*)((DkExpLayout*)o)->digits;
     for (s32 i = 6; i != -1; i--, q += 344) func_00239700(q);
     dk__Exp__create(o, 16, func_0013e678(), a);
     V4 t;
