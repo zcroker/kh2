@@ -4654,10 +4654,9 @@ void ppp_mng_run_handlers_slot16(Obj*) asm("ppp_mng_run_handlers_slot16");
 /*TARGET 001e8048*/
 void pppStartPart(Obj* o, s32* d, s32 go) asm("pppStartPart");
 void pppStartPart(Obj* o, s32* d, s32 go) {
-    s32* p = d + 1;
-    asm("" : "+r"(p));
+    s32* p = d;
     ppp_part_mng = o;
-    o->w54 = d[0];
+    o->w54 = *p++;
     s32 fl = *p++;
     s32* a = (s32*)((u8*)d + *p++);
     s32* b = (s32*)((u8*)d + *p++);
