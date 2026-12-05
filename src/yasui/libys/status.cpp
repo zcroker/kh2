@@ -1,4 +1,18 @@
 #include "status.hpp"
+#include "obj_obj.h"
+
+// Parameter block behind ys_pref_player (fields seen in this unit).
+struct YsStatusPref {
+    u8 pad_0x0[0x50];
+    f32 lock_out_range;   // 0x50 lock-out range at lock-on ratio 1
+};
+YS_OBJ_CHECK(YsStatusPref, lock_out_range, 0x50);
+// Object returned by func_00177860 (only the prize ratio is read here).
+struct YsStatus177860 {
+    u8 pad_0x0[0x64];
+    f32 prize_ratio;      // 0x64 added to ys_status_prize_ratio
+};
+YS_OBJ_CHECK(YsStatus177860, prize_ratio, 0x64);
 
 // YS::STATUS (0x191758-0x191f20): the player's battle state (field, battle, boss), its
 // switch timers, the lock-on ratios and the status flags.
@@ -19,7 +33,7 @@ static inline f32 Length(const V4* v) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tvsqrt Q, $vf1x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tmtc1 $8, %0" : "=f"(r) : "r"(v) : "$8", "memory");
     return r;
 }
-static inline u8 IsMode2(u8* e) { return *(s32*)(e + 944) == 2; }
+static inline u8 IsMode2(u8* e) { return ((YsObj*)e)->field_3b0 == 2; }
 
 struct StatusFlags {
     u32 bits;
@@ -196,14 +210,14 @@ f32 func_00191b70() {
     do {
         u8* o = func_00176b20(i);
         i++;
-        if (YS__OBJ__is_exist(o) && *(u32*)(o + 1164)) s += *(f32*)(func_00177860(o) + 100);
+        if (YS__OBJ__is_exist(o) && ((YsObj*)o)->sheet_u) s += ((YsStatus177860*)func_00177860(o))->prize_ratio;
     } while (i < 3);
     return s;
 }
 
 void YS__STATUS__SetLockOnRatio(f32 x) {
     ys_status_lock_on_ratio = x;
-    YS__STATUS__SetLockOutRange(*(f32*)(ys_pref_player + 80) * x);
+    YS__STATUS__SetLockOutRange(*(f32*)&((YsStatusPref*)ys_pref_player)->lock_out_range * x);
 }
 
 }
@@ -250,7 +264,7 @@ void YS__STATUS__CheckEnemy(void) {
     V4 a = *YS__OBJ__get_pos(pl);
     u8* e = 0;
     while ((e = YS__ENEMY__Each(e)) != 0) {
-        if (*(u32*)(e + 1416) & 0x400) { ys_status_flags.bits |= 0x10000; return; }
+        if (((YsObj*)e)->flags_588 & 0x400) { ys_status_flags.bits |= 0x10000; return; }
         if (!IsMode2(e)) continue;
         if (YS__OBJ__is_kinoko(e)) { ys_status_flags.bits |= 0x10000; return; }
         V4 d = *YS__OBJ__get_pos(e) - a;

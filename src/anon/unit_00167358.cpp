@@ -30,6 +30,20 @@ struct PadFilter : PadBase {
     PadFilter() { x44 = 0; PadList_g(&x48); x4c = 0; }
 };
 PadSlot pad_ports[2];
+// Logical pad as pad_update_logical / pad_unlock see it (same layout as PadFilter).
+struct PadPortView {
+    u8 pad_0x0[0x48];
+    s32 connected;   // 0x48 (p11::Pad::connected)
+};
+struct PadLogical {
+    u64 btn;              // 0x0
+    u8 pad_0x8[0x3c];
+    PadPortView* port;    // 0x44 (PadFilter::x44)
+    u32 flags;            // 0x48 (PadFilter::x48) bit 0 locked, bit 1 take the remapped buttons
+};
+typedef char check_PadPortView_connected[((u32)&((PadPortView*)0)->connected == 0x48) ? 1 : -1];
+typedef char check_PadLogical_port[((u32)&((PadLogical*)0)->port == 0x44) ? 1 : -1];
+typedef char check_PadLogical_flags[((u32)&((PadLogical*)0)->flags == 0x48) ? 1 : -1];
 PadFilter pad_ports_logical[2];
 s32 D_0034d780 = 0;
 
@@ -195,7 +209,7 @@ void YS__PAD__clear(u32 a, u64 m, u32, u32) {
     p[1] &= m;
     p[2] &= m;
     p[3] &= m;
-    *(u32*)(a + 64) = 0;
+    ((PadBase*)a)->x40 = 0;
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(a + 32) : "memory");
     asm volatile(".set noreorder\n\tvsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(a + 48) : "memory");
 }
@@ -680,14 +694,14 @@ void pad_update_logical(u8* p) {
         YS__PAD__clear(p, 0);
     } else {
         u64 v = pad_remap_port(p);
-        if (*(u32*)(p + 72) & 2) *(u64*)p = v;
+        if (((PadLogical*)p)->flags & 2) *(u64*)p = v;
         pad_update_button_state(p, v);
-        if (*(s32*)(*(u8**)(p + 68) + 72) == 1) {
-            *(u32*)(p + 72) &= ~2;
+        if (((PadLogical*)p)->port->connected == 1) {
+            ((PadLogical*)p)->flags &= ~2;
             return;
         }
     }
-    *(u32*)(p + 72) |= 2;
+    ((PadLogical*)p)->flags |= 2;
 }
 }  // namespace p21
 
@@ -705,7 +719,7 @@ namespace p23 {
 void YS__PAD__clear(void*, int) asm("YS__PAD__clear");
 u64 pad_remap_port(void*) asm("pad_remap_port");
 void pad_unlock(u8* p) {
-    *(u32*)(p + 72) &= ~1;
+    ((PadLogical*)p)->flags &= ~1;
     YS__PAD__clear(p, 0);
     *(u64*)p = pad_remap_port(p);
 }

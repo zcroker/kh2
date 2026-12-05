@@ -233,3 +233,18 @@ struct DkObj0034a848 {
 typedef char check_DkObj0034a848_elems_394[(offsetof(DkObj0034a848, elems_394) == 0x394) ? 1 : -1];
 typedef char check_DkObj0034a848_elems_a10[(offsetof(DkObj0034a848, elems_a10) == 0xa10) ? 1 : -1];
 typedef char check_DkObj0034a848_size[(sizeof(DkObj0034a848) == 0x15a0) ? 1 : -1];
+
+// Object built by func_0031dd50 (vtable D_0034b250; destructors 0x31ddf0 / 0x31dee8).
+struct DkObj0034b250 {
+    u32 vt;                         // 0x0 D_0034b250
+    u8 field_4;                     // 0x4
+    u8 pad_0x5[0xb];
+    u32 packet_10_vt;               // 0x10 rect sprite packet (0x210 bytes; second one at 0x220)
+};
+typedef char check_DkObj0034b250_field_4[(offsetof(DkObj0034b250, field_4) == 0x4) ? 1 : -1];
+typedef char check_DkObj0034b250_packet_10_vt[(offsetof(DkObj0034b250, packet_10_vt) == 0x10) ? 1 : -1];
+
+// The one-word table cleared by func_0031cc28 (W1637TabA in unit_00169398.cpp).
+struct W1637TabView {
+    s32 v[1];                       // 0x0
+};

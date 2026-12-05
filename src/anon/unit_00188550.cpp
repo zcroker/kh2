@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 
 // yasui/libys battle objects, second part (0x188550-0x188848; plain -O2, unlike the first part).
 
@@ -40,10 +41,10 @@ void YS__ACT__ExecTask(void) {
                 continue;
             }
             u32 a = e->a, b = e->b;
-            *(u32*)(p + 928) = a;
-            *(u32*)(p + 932) = b;
+            *(u32*)&((YsObj*)p)->field_3a0 = a;
+            *(u32*)&((YsObj*)p)->field_3a4 = b;
             rand_state *= 0x10dcd;
-            *(f32*)(p + 936) = (f32)rand_state * 2.3283064365386963e-10f * e->t;
+            ((YsObj*)p)->field_3a8 = (f32)rand_state * 2.3283064365386963e-10f * e->t;
         }
         e->a = 0;
     }
@@ -87,7 +88,7 @@ s32 func_001886d0(u8* o) asm("func_001886d0");
 s32 func_001886d0(u8* o) {
     s32 r = 0;
     if (func_001c0cd8(*(void**)(*(u8**)(o + 136) + 4)) != 0 || YS__OBJ__is_jump(*(void**)(*(u8**)(o + 136) + 4)) == 0) {
-        u32 m = *(u32*)(*(u8**)(*(u8**)(o + 136) + 4) + 352) & 0x200;
+        u32 m = ((YsObj*)*(u8**)(*(u8**)(o + 136) + 4))->flags_160 & 0x200;
         r = m == 0;
     }
     return r;
@@ -115,7 +116,7 @@ u32 YS__ACT__end(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace src4 {
 
 
-struct B156 { u8 p[156]; u32 bit:1; };
+struct B156 { u8 p[140]; u32 table; u8 pad_0x90[8]; s32 field_98; u32 bit:1; };  // YS::ACT (YsAct) with flags_9c bit 0
 u32 func_00187e20(void) asm("func_00187e20");
 u32 YS__ACT__is_damage_motion(void*) asm("YS__ACT__is_damage_motion");
 
@@ -126,11 +127,11 @@ namespace src4 {
 u32 YS__ACT__can_control(B156* t) asm("YS__ACT__can_control");
 u32 YS__ACT__can_control(B156* t) {
     u32 r = 0;
-    if (*(u32*)((u8*)t + 140)) {
+    if (t->table) {
         u8 b = t->bit;
         if (!b) {
             if (!func_00187e20()) {
-                if (*(s32*)((u8*)t + 152) >= 300 || !YS__ACT__is_damage_motion(t)) r = 1;
+                if (t->field_98 >= 300 || !YS__ACT__is_damage_motion(t)) r = 1;
             }
         }
     }

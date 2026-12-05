@@ -1,4 +1,14 @@
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
+
+// Parameter block behind ys_pref_player (fields seen in this unit).
+struct U1a28f8Pref {
+    u8 pad_0x0[0x3c];
+    f32 field_3c;   // 0x3c velocity damping factor (YS::ACTION_FLYBLOW)
+    f32 field_40;   // 0x40 scales the minimum speed
+};
+YS_OBJ_CHECK(U1a28f8Pref, field_3c, 0x3c);
+YS_OBJ_CHECK(U1a28f8Pref, field_40, 0x40);
 
 // Object movement helpers (0x1a28b8-0x1a2a50), the end of the file before YS::ITEM: a forwarder,
 // a velocity damping step that stops the object below a minimum speed, the velocity scaled
@@ -16,8 +26,8 @@ static inline f32 vu_len(void* v) {
 extern u8* ys_pref_player asm("ys_pref_player");
 void func_001a28b8(u32, u8* o) asm("func_001a28b8");
 void func_001a28b8(u32, u8* o) {
-    *(f32*)(o + 244) = vu_len(o + 32) * *(f32*)(ys_pref_player + 64);
-    *(f32*)(o + 248) = 0.0f;
+    ((YsObj*)o)->field_f4 = vu_len(o + 32) * ((U1a28f8Pref*)ys_pref_player)->field_40;
+    ((YsObj*)o)->field_f8 = 0.0f;
 }
 }  // namespace jm1
 
@@ -50,8 +60,8 @@ void YS__ACTION_FLYBLOW__Break(u8*) asm("YS__ACTION_FLYBLOW__Break");
 void YS__ACTION_FLYBLOW__control(u32, u8* o) asm("YS__ACTION_FLYBLOW__control");
 void YS__ACTION_FLYBLOW__control(u32, u8* o) {
     u8* v = o + 32;
-    vu_scale(v, *(f32*)(ys_pref_player + 60));
-    if (vu_len(v) < *(f32*)(o + 244)) {
+    vu_scale(v, ((U1a28f8Pref*)ys_pref_player)->field_3c);
+    if (vu_len(v) < ((YsObj*)o)->field_f4) {
         f32 z = 0.0f;
         YS__MOTION__start_2(o + 320, YS__ACTION_BLOW__GetLandMotion(o), z, z);
         func_0017f5e0(o + 320, 0, 0, z, z);
@@ -83,7 +93,7 @@ void YS__ACTION_FLYBLOW__Break(u8* p) asm("YS__ACTION_FLYBLOW__Break");
 void YS__ACTION_FLYBLOW__Break(u8* p) {
     u8* vec = p + 32;
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(vec) : "memory");
-    u32 flags = *(u32*)(p + 352);
+    u32 flags = ((YsObj*)p)->flags_160;
     if (flags & 0x40) func_0016bd60(p, 0);
     else func_0016bd60(p, 5);
 }

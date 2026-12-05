@@ -239,7 +239,10 @@ struct YsObj {
             u32 field_390;          // 0x390 (YsAct.desc)
         };
     };
-    u8 pad_0x3a0[0xf];
+    u32 field_3a0;                  // 0x3a0 set from the YS__ACT__ExecTask queue entry (word 0)
+    u32 field_3a4;                  // 0x3a4 set from the YS__ACT__ExecTask queue entry (word 1)
+    f32 field_3a8;                  // 0x3a8 random delay (queue entry time * rand)
+    u8 pad_0x3ac[3];
     u8 field_3af;                   // 0x3af
     union {
         s32 field_3b0;              // 0x3b0
@@ -451,6 +454,8 @@ YS_OBJ_CHECK(YsObj, field_23c, 0x23c);
 YS_OBJ_CHECK(YsObj, motion_callback, 0x2d4);
 YS_OBJ_CHECK(YsObj, act, 0x300);
 YS_OBJ_CHECK(YsObj, field_390, 0x390);
+YS_OBJ_CHECK(YsObj, field_3a0, 0x3a0);
+YS_OBJ_CHECK(YsObj, field_3a8, 0x3a8);
 YS_OBJ_CHECK(YsObj, field_3af, 0x3af);
 YS_OBJ_CHECK(YsObj, field_414, 0x414);
 YS_OBJ_CHECK(YsObj, attack_bits, 0x47c);

@@ -14,6 +14,16 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "tiny_auto80_solver_structs.hpp"
+#include "unit_0011c128_structs.hpp"
+
+// kn::Motion context as kn__Motion__destroyMotionContext sees it.
+struct KnMotionContext {
+    u8 pad_0x0[0xc];
+    u32 field_c;    // 0xc  heap block freed with the context
+    u32 field_10;   // 0x10 heap block freed with the context
+};
+typedef char check_KnMotionContext_field_c[(offsetof(KnMotionContext, field_c) == 0xc) ? 1 : -1];
+typedef char check_KnMotionContext_field_10[(offsetof(KnMotionContext, field_10) == 0x10) ? 1 : -1];
 
 // 00127a88 (was src/anon/batch_w111.cpp)
 namespace n00127a88 {
@@ -87,12 +97,12 @@ void kn__Motion__destroyMotionContext(u32 a0, Obj* a1, u32 a2) {
     Obj* s0 = a1;
     u32 s1 = a2;
 
-    u32 t7 = *(u32*)(s1 + 12);
+    u32 t7 = ((KnMotionContext*)s1)->field_c;
     if (t7 != 0) {
         ((VCall4)s0->vtbl[1])(s0, t7);
     }
 
-    t7 = *(u32*)(s1 + 16);
+    t7 = ((KnMotionContext*)s1)->field_10;
     if (t7 != 0) {
         ((VCall4)s0->vtbl[1])(s0, t7);
     }
@@ -114,17 +124,17 @@ void kn__Motion__clearIKAdjustResult(u32 a0) {
 
     u64 mask = 1;
     mask <<= 53;
-    u64 flags = *(u64*)(a0 + 16);
+    u64 flags = ((KnIKAdjust*)a0)->flags;
     if ((flags & mask) != 0) {
         return;
     }
 
-    *(u32*)(a0 + 16) = 0;
+    ((KnIKAdjust*)a0)->flags_lo = 0;
 loop:
     a0 += 32;
-    flags = *(u64*)(a0 + 16);
+    flags = ((KnIKAdjust*)a0)->flags;
     if ((flags & mask) == 0) {
-        *(u32*)(a0 + 16) = 0;
+        ((KnIKAdjust*)a0)->flags_lo = 0;
         goto loop;
     }
 }

@@ -1,4 +1,12 @@
 #include "../common/types.h"
+#include "unit_00185d10_obj.h"
+
+// The player as YS__UNIT__ExecTask sees it (YS::BTLOBJ plus one word).
+struct U182780Player : YsBtlObj {
+    u8 pad_0xb44[8];
+    s32 field_b4c;         // 0xb4c reset to -1 while flags_588 bit 0x80 is set
+};
+YS_BTL_CHECK(U182780Player, field_b4c, 0xb4c);
 
 // YS::UNIT (0x182780-0x183088): one battle unit (an object with its own update and draw
 // routines). Units live in a static pool of 64 and are created per object from its data.
@@ -147,15 +155,15 @@ void YS__UNIT__Activate(s8* k) {
 void YS__UNIT__ExecTask(void) {
     u8* n = 0;
     while ((n = YS__BTLOBJ__Each(n)) != 0) {
-        *(u32*)(n + 2728) |= 0x10000;
+        ((YsBtlObj*)n)->field_aa8 |= 0x10000;
     }
-    if (YS__OBJ__is_exist(ys_unit_player) && !(*(u32*)(ys_unit_player + 2040) & 4)) {
+    if (YS__OBJ__is_exist(ys_unit_player) && !(((YsObj*)ys_unit_player)->flags_7f8 & 4)) {
         UnitQ q;
         UnitQ* v = YS__OBJ__get_pos(ys_unit_player);
         s32 i;
         if (&q != v) UNIT_QCOPY(&q, v);
-        if (*(u32*)(ys_unit_player + 1416) & 0x80) {
-            *(s32*)(ys_unit_player + 2892) = -1;
+        if (((YsObj*)ys_unit_player)->flags_588 & 0x80) {
+            ((U182780Player*)ys_unit_player)->field_b4c = -1;
         }
         for (i = 0; i < D_0034ed00; i++) {
             D_01c60588[i].draw(&q);
@@ -163,8 +171,8 @@ void YS__UNIT__ExecTask(void) {
     }
     n = 0;
     while ((n = YS__BTLOBJ__Each(n)) != 0) {
-        if (*(u32*)(n + 2728) & 0x10000) {
-            *(s32*)(n + 2728) = -1;
+        if (((YsBtlObj*)n)->field_aa8 & 0x10000) {
+            ((YsBtlObj*)n)->field_aa8 = -1;
         }
     }
 }

@@ -1188,7 +1188,7 @@ void dk__LEVELUP_INFO__dtor(u8* o) {
 namespace n0031cc28 {
 /*TARGET 0031cc28*/
 void func_0031cc28(void* self) asm("_ZN9W1637TabAIvE5ClearEv");  // the out-of-line W1637Tab Clear() of unit_00169398.cpp
-void func_0031cc28(void* self) { *(s32*)((char*)self + 0) = 0; }
+void func_0031cc28(void* self) { ((W1637TabView*)self)->v[0] = 0; }
 }  // namespace n0031cc28
 
 // 0031cc30 (was src/anon/batch_w1829.cpp)
@@ -1866,7 +1866,7 @@ void dk__Exp__dtor(u32 self) {
                 break;
             }
             end -= 344;
-            Fn_0031d9b8 fn = (Fn_0031d9b8)*(u32*)(*(u32*)end + 0);
+            Fn_0031d9b8 fn = (Fn_0031d9b8)(*(u32**)end)[0];
             fn(end);
         } while (1);
     }
@@ -2050,7 +2050,7 @@ namespace n0031dd50 {
 /*TARGET 0031dd50*/
 void func_0031dd50(u32 self) asm("_Z13func_0031dd50j");
 void func_0031dd50(u32 self) {
-    *(u8*)(self + 4) = 0;
+    ((DkObj0034b250*)self)->field_4 = 0;
     *(u32*)self = addr_D_0034b250();
 
     u32 s18 = self;
@@ -2108,7 +2108,7 @@ void func_0031ddf0(u8* a0) {
     t3:
         if (a0 + 544 != e) { e -= 528; (*(DtorFn*)*(u32*)e)(e); goto t3; }
     }
-    *(u32*)(a0 + 16) = (u32)&D_00348698;
+    ((DkObj0034b250*)a0)->packet_10_vt = (u32)&D_00348698;
     *(u32*)a0 = (u32)&D_0034b268;
 }
 }  // namespace n0031ddf0
@@ -2144,7 +2144,7 @@ void func_0031dee8(u8* a0) {
     t3:
         if (a0 + 544 != e) { e -= 528; (*(DtorFn*)*(u32*)e)(e); goto t3; }
     }
-    *(u32*)(a0 + 16) = (u32)&D_00348698;
+    ((DkObj0034b250*)a0)->packet_10_vt = (u32)&D_00348698;
     *(u32*)a0 = (u32)&D_0034b268;
     VObj* o = (VObj*)D_0034b278;
     ((void (*)(VObj*, u8*))o->vt[1])(o, a0);

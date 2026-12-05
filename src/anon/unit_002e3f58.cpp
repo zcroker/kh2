@@ -118,10 +118,11 @@ void gap_002e4080(u32 a0, u32 a1) {
     f32 f1 = s[0];
     f32 f2 = s[1];
     f32 f3 = s[2];
-    *(volatile f32*)(a0 + 12) = f0;
-    *(f32*)(a0 + 0) = f1;
-    *(volatile f32*)(a0 + 4) = f2;
-    *(volatile f32*)(a0 + 8) = f3;
+    volatile f32* d = (f32*)a0;
+    d[3] = f0;
+    ((f32*)a0)[0] = f1;
+    d[1] = f2;
+    d[2] = f3;
 }
 }  // namespace n002e4080
 
@@ -504,8 +505,11 @@ void in_even_range(C2e4a90* c) {  // in_even_range
 // 002e4af0 (was src/anon/misc_2.cpp)
 namespace n002e4af0 {
 /*TARGET 002e4af0*/
+struct TiCord {
+    f32 length;  // 0x0
+};
 f32 Ti__Cord__get_length(void* self) asm("_Z20Ti__Cord__get_lengthPv");
-f32 Ti__Cord__get_length(void* self) { return (f32)(*(f32*)((char*)self + 0)); }
+f32 Ti__Cord__get_length(void* self) { return (f32)(((TiCord*)self)->length); }
 }  // namespace n002e4af0
 
 // 002e4af8 (was src/anon/batch_w2044_nsa.cpp)

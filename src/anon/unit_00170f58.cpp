@@ -590,15 +590,15 @@ void func_00171998(u32 a0) {
     u8 local[32];
     u32 s0 = a0;
 
-    u32 t7a = *(u32*)(a0 + 12);
+    u32 t7a = ((BD_VALUE*)a0)[3].u;
     u32 s1 = (u32)U170(t7a)->field_4;
 
     func_00190128(local);
     func_00190878(local, s1, 0);
 
-    u32 t6 = *(u32*)(s0 + 4);
-    u32 t7 = *(u32*)(s0 + 0);
-    u32 a2 = *(u32*)(s0 + 8);
+    u32 t6 = ((BD_VALUE*)s0)[1].u;
+    u32 t7 = ((BD_VALUE*)s0)[0].u;
+    u32 a2 = ((BD_VALUE*)s0)[2].u;
     u32 a1 = (u32)U170(t6)->field_4;
     u32 a0v = (u32)U170(t7)->field_4;
 
@@ -648,10 +648,10 @@ void func_00171ac8(u32* a0) {
     u8* s1 = local + 16;
     u32* s0 = a0;
 
-    u32 t7 = *(u32*)(a0 + 1);
+    u32 t7 = a0[1];
     YS__OBJ__get_target_pos(local, (u32)U170(t7)->field_4);
 
-    t7 = *(u32*)(s0 + 0);
+    t7 = s0[0];
     YS__OBJ__get_target_pos(s1, (u32)U170(t7)->field_4);
 
     *s0 = func_001a75d8((u32)s1, (u32)local, 4);

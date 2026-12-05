@@ -14,6 +14,17 @@
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
 #include "../tozawa/menu_sound.hpp"
+#include "../yasui/libys/obj_obj.h"
+
+// YS::TREASURE_BOX (derives from YS::STDOBJ; only the fields its constructor sets).
+struct YsTreasureBox : YsObj {
+    u8 pad_0x9b4[0x40];
+    u8 has_camera;          // 0x9f4 YS__STDOBJ__get_camera_data found camera data
+    u8 pad_0x9f5[3];
+    u32 field_9f8;          // 0x9f8
+};
+YS_OBJ_CHECK(YsTreasureBox, has_camera, 0x9f4);
+YS_OBJ_CHECK(YsTreasureBox, field_9f8, 0x9f8);
 
 #ifndef QCOPY
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
@@ -26,9 +37,9 @@ void func_001a85b8(u32 a0, u32 a1, u32 a2) {
     YS__STDOBJ__STDOBJ_base(a0, a1, 8, a2);
     *(u32*)a0 = (u32)&D_003509c0;
     u32 ok = YS__STDOBJ__get_camera_data(a0, D_003509b0);
-    *(u8*)(a0 + 2548) = (ok != 0);
-    *(u32*)(a0 + 2552) = 0;
-    *(u32*)(a0 + 1416) |= 0x200;
+    ((YsTreasureBox*)a0)->has_camera = (ok != 0);
+    ((YsTreasureBox*)a0)->field_9f8 = 0;
+    ((YsTreasureBox*)a0)->flags_588 |= 0x200;
 }
 } // n001a85b8
 
@@ -39,9 +50,9 @@ void YS__TREASURE_BOX__TREASURE_BOX(u32 a0, u32 a1, u32 a2) {
     YS__STDOBJ__STDOBJ_base(a0, a1, 8, a2);
     *(u32*)a0 = (u32)&D_003509c0;
     u32 ok = YS__STDOBJ__get_camera_data(a0, D_003509b0);
-    *(u8*)(a0 + 2548) = (ok != 0);
-    *(u32*)(a0 + 2552) = 0;
-    *(u32*)(a0 + 1416) |= 0x200;
+    ((YsTreasureBox*)a0)->has_camera = (ok != 0);
+    ((YsTreasureBox*)a0)->field_9f8 = 0;
+    ((YsTreasureBox*)a0)->flags_588 |= 0x200;
 }
 } // n001a8618
 

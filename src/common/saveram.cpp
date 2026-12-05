@@ -34,8 +34,8 @@ void SAVERAM__Init(u8* p) {
     YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(a);
     init_18x4_entries(b);
     clear_20words_blocks(p + 16808);
-    *(u32*)(p + 18904) = 0;
-    *(u32*)(p + 18908) = 0;
+    ((SAVERAM::Layout*)p)->field_49d8 = 0;
+    ((SAVERAM::Layout*)p)->field_49dc = 0;
     Q* q = (Q*)(p + 18912);
     u32* w = q->w;
     for (s32 i = 3; i >= 0; i--) *w++ = 0;
@@ -45,8 +45,8 @@ void SAVERAM__Init(u8* p) {
     Ts__EDITSAVE__ctor_b(p + 21920);
     u8* c = p + 0x100e0;
     ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(c);
-    *(u32*)(p + 0) = saveram_get_save_magic();
-    *(u32*)(p + 4) = 58;
+    ((SAVERAM::Layout*)p)->magic = saveram_get_save_magic();
+    ((SAVERAM::Layout*)p)->field_4 = 58;
     YS__SAVERAM_BATTLE__new_game(a);
     func_002be760(b);
     ryj__SAVERAM_GUMIBATTLE__new_game(c);
@@ -60,7 +60,7 @@ void SAVERAM__Init(u8* p) {
 // 00105860
 namespace n00105860 {
 void SAVERAM__SetGameLevel(void* self, s32 v) asm("_Z21SAVERAM__SetGameLevelPvi");
-void SAVERAM__SetGameLevel(void* self, s32 v) { *(s32*)((char*)self + 9368) = v; }
+void SAVERAM__SetGameLevel(void* self, s32 v) { ((SAVERAM::Layout*)self)->gameLevel = v; }
 }  // namespace n00105860
 
 // 00105868

@@ -18,6 +18,29 @@
 #include "../harata/libdk/sprite.hpp"
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "../yasui/libys/obj_obj.h"
+
+// Set of up to 256 16-bit ids (idset256_*; 0x208 bytes).
+struct IdSet256 {
+    u32 field_0;        // 0x0
+    u32 field_4;        // 0x4
+    u16 ids[256];       // 0x8
+};
+// Four id sets and a word (idset_group_*).
+struct IdSetGroup {
+    IdSet256 sets[4];   // 0x0
+    u32 field_820;      // 0x820
+    u32 field_824;      // 0x824
+};
+// Parameter block behind ys_pref_player (fields seen in this unit).
+struct U194790Pref {
+    u8 pad_0x0[0x14];
+    f32 field_14;       // 0x14 copied into YS::SPEC word 4
+};
+YS_OBJ_CHECK(IdSet256, ids, 0x8);
+typedef char check_IdSet256_size[(sizeof(IdSet256) == 0x208) ? 1 : -1];
+YS_OBJ_CHECK(IdSetGroup, field_824, 0x824);
+YS_OBJ_CHECK(U194790Pref, field_14, 0x14);
 
 // ---- 00194790 from src/anon/tiny.cpp
 namespace n00194790 {
@@ -432,7 +455,7 @@ void idset256_add(u32 a, u32 b, u32, u32) {
     u8* p = (u8*)a;
     if (idset256_contains(p) == 0) {
         s32 i = _Z13idset256_findjjjj(p, 0);
-        if (i >= 0) *(u16*)(p + i * 2 + 8) = b;
+        if (i >= 0) ((IdSet256*)p)->ids[i] = b;
     }
 }
 }  // namespace n001954a0
@@ -472,7 +495,7 @@ void idset_group_init(u8* p) asm("idset_group_init");
 void idset_group_init(u8* p) {
     u8* q;
     for (q = p; (s32)q < (s32)(p + 2080); q += 520) _Z13idset256_initjjjj(q);
-    *(u32*)(p + 2084) = 0;
+    ((IdSetGroup*)p)->field_824 = 0;
 }
 }  // namespace n00195558
 
@@ -580,7 +603,7 @@ void func_00195778(f32* p) {
     p[1] = 8.0f;
     p[2] = 160.0f;
     p[3] = 0.19634955f;
-    p[4] = *(f32*)(ys_pref_player.p + 20);
+    p[4] = ((U194790Pref*)ys_pref_player.p)->field_14;
     p[6] = 0.95f;
     p[5] = 0;
     p[7] = 0;
@@ -598,7 +621,7 @@ void YS__SPEC__SPEC(f32* p) {
     p[1] = 8.0f;
     p[2] = 160.0f;
     p[3] = 0.19634955f;
-    p[4] = *(f32*)(ys_pref_player.p + 20);
+    p[4] = ((U194790Pref*)ys_pref_player.p)->field_14;
     p[6] = 0.95f;
     p[5] = 0;
     p[7] = 0;
@@ -759,7 +782,7 @@ void dk__DangleCamera__create() asm("dk__DangleCamera__create");
 void func_00195c08(u8*, u8* o) asm("func_00195c08");
 void func_00195c08(u8*, u8* o) {
     YS__MOTION__start_2(o + 320, 7, 0.0f, 0.0f);
-    if (*(u32*)(o + 1416) & 0x80) dk__DangleCamera__create();
+    if (((YsObj*)o)->flags_588 & 0x80) dk__DangleCamera__create();
 }
 }  // namespace n00195c08
 
@@ -768,7 +791,7 @@ namespace n00195c58 {
 void dk__DangleCamera__destroy(void*) asm("dk__DangleCamera__destroy");
 void YS__ACTION_HANG__end(void* a0, u8* a1) asm("YS__ACTION_HANG__end");
 void YS__ACTION_HANG__end(void* a0, u8* a1) {
-    if (*(u32*)(a1 + 0x588) & 0x80) dk__DangleCamera__destroy(a0);
+    if (((YsObj*)a1)->flags_588 & 0x80) dk__DangleCamera__destroy(a0);
 }
 }  // namespace n00195c58
 

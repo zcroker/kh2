@@ -54,7 +54,10 @@ struct KnModel {
 // kn::IKAdjust.
 struct KnIKAdjust {
     u8 pad_0[0x10];
-    u64 flags;   // 0x10 bit 53: terminator
+    union {
+        u64 flags;   // 0x10 bit 53: terminator
+        u32 flags_lo; // 0x10 low word (cleared by kn__Motion__clearIKAdjustResult)
+    };
     u8 pad_18[6];
     u16 bone;    // 0x1e
 };
@@ -71,6 +74,7 @@ typedef char check_KnModelObj_data_list[(offsetof(KnModelObj, data_list) == 0x12
 typedef char check_KnDataNode_next[(offsetof(KnDataNode, next) == 0xc) ? 1 : -1];
 typedef char check_KnModel_flags[(offsetof(KnModel, flags) == 0xc) ? 1 : -1];
 typedef char check_KnIKAdjust_flags[(offsetof(KnIKAdjust, flags) == 0x10) ? 1 : -1];
+typedef char check_KnIKAdjust_size[(sizeof(KnIKAdjust) == 0x20) ? 1 : -1];
 typedef char check_KnIKAdjust_bone[(offsetof(KnIKAdjust, bone) == 0x1e) ? 1 : -1];
 
 // One 64-byte hierarchy entry returned by the model's vtable slot 8 (getHrcParent).
