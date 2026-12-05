@@ -1,6 +1,7 @@
 // Linked unit 0x2c6eb8-0x2c7e68: world map landing info window (dk::WM_LANDING_INFO), first part:
 // two helpers and the C2/C1 ctor pair. The rest of the file is unit_002c7e68.cpp.
 #include "../common/types.h"
+#include "unit_002588e8_structs.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
@@ -260,7 +261,7 @@ void func_002c7108(W1722Menu* self, s32 kind) {
     Tz__Layout__setNextNum(&self->lay, halfword_375540_b(self, 2));
     func_00139570(&self->lay);
     self->unit = func_0023c4b8(func_0023f1b0(&self->lay), 1);
-    self->image = func_00236ca8(*(s32*)((u8*)func_0023f1b0(&self->lay) + 0x28), 1);
+    self->image = func_00236ca8(((YiLayout259*)func_0023f1b0(&self->lay))->field_28, 1);
     if (kind == 4 && func_00181500(0x1077) != 0) {
         msg = 0x8ae9;
     } else {
@@ -505,7 +506,7 @@ void dk__WM_LANDING_INFO__WM_LANDING_INFO(W1722Menu* self, s32 kind) {
     Tz__Layout__setNextNum(&self->lay, halfword_375540_b(self, 2));
     func_00139570(&self->lay);
     self->unit = func_0023c4b8(func_0023f1b0(&self->lay), 1);
-    self->image = func_00236ca8(*(s32*)((u8*)func_0023f1b0(&self->lay) + 0x28), 1);
+    self->image = func_00236ca8(((YiLayout259*)func_0023f1b0(&self->lay))->field_28, 1);
     if (kind == 4 && func_00181500(0x1077) != 0) {
         msg = 0x8ae9;
     } else {

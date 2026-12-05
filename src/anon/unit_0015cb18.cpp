@@ -46,7 +46,7 @@ void dk_MapColor_getOnColorTable(u32 a0, u32 a1) {
     *(u8 *)a0 = p[5];
     a0 += 1;
     *(u8 *)a0 = p[6];
-    *(u8 *)(a0 + 1) = p[7];
+    ((u8 *)a0)[1] = p[7];
 }
 }  // namespace n0015cb78
 
@@ -121,9 +121,11 @@ void* getFogDefault() { return &dk_fog_default; }
 // ---- 0x0015cc80 (src/anon/batch_w44.cpp)
 namespace n0015cc80 {
 extern u8 D_00340eb0 asm("D_00340eb0");
-s32 test_float12_zero_and_bits(u8* p) asm("test_float12_zero_and_bits");
-s32 test_float12_zero_and_bits(u8* p) {  // test_float12_zero_and_bits
-    if (*(f32*)(p + 12) == 0.0f && *(f32*)(p + 16) == 255.0f && (*(u32*)p & 0xffffff) == 0x808080) {
+// Fog colour/range set (layout as dk::Map's Fog in src/harata/libdk/map.cpp): true for the neutral fog.
+struct Fog { u32 rgba; f32 near, far, min, max; };
+s32 test_float12_zero_and_bits(Fog* p) asm("test_float12_zero_and_bits");
+s32 test_float12_zero_and_bits(Fog* p) {  // test_float12_zero_and_bits
+    if (p->min == 0.0f && p->max == 255.0f && (p->rgba & 0xffffff) == 0x808080) {
         D_00340eb0 = 0;
         return 1;
     }

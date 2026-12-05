@@ -100,12 +100,12 @@ void dk__RectParamBase__getXY(u32 a0, u32 a1, u32 a2, u32 a3) {  // copy_halfwor
 // 14b270, 14b288 (never written before): width/height and alpha getters
 void func_0014b270(u32 a0, u16* w, u16* h) asm("func_0014b270");
 void func_0014b270(u32 a0, u16* w, u16* h) {
-    *w = *(u16*)(a0 + 4);
-    *h = *(u16*)(a0 + 6);
+    *w = ((k0::Obj_0014b150*)a0)->h4;
+    *h = ((k0::Obj_0014b150*)a0)->h6;
 }
 
 u8 func_0014b288(u32 a0) asm("func_0014b288");
-u8 func_0014b288(u32 a0) { return *(u8*)(a0 + 19); }
+u8 func_0014b288(u32 a0) { return ((k0::Obj_0014b150*)a0)->b19; }
 }  // namespace k1
 
 // 14b290, 14b2c8: filled rectangle constructor (C1, C2)

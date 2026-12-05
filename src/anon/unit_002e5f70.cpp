@@ -325,9 +325,9 @@ void Ti__Afp__Data__find_key(KHdr* h, s32* idx, f32* frac, f32 t) {
         s32 hi = n - 1, lo = 0;
         while (hi - lo >= 2) {
             s32 mid = (hi - lo) / 2 + lo;
-            f32 m = *(f32*)((u8*)h + (mid << 5) + 44);
+            f32 m = ((KEnt*)((u8*)h + (mid << 5) + 16))->t;
             if (t == m) { *idx = mid; goto zero; }
-            if (*(f32*)((u8*)h + (lo << 5) + 44) < t && t <= m) hi = mid;
+            if (((KEnt*)((u8*)h + (lo << 5) + 16))->t < t && t <= m) hi = mid;
             else lo = mid;
         }
         *idx = lo;

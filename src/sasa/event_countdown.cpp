@@ -172,10 +172,10 @@ void sa__EVENT__last_countdown(void) {
     func_0031a838(v + 12);
     *(u32*)v = (u32)dk_sprite_vtable;
     func_00239700(v + 24);
-    *(u32*)(v + 416) = (u32)dk_obj2d_vtable;
+    ((Obj8*)v)->vt2 = dk_obj2d_vtable;
     *(u32*)v = (u32)sa_countdown_vtable;
     func_0031a838(v + 428);
-    *(u32*)(v + 416) = (u32)dk_sprite_image_vtable;
+    ((Obj8*)v)->vt2 = dk_sprite_image_vtable;
     func_002361a0(v + 448);
     func_0022bda0(v, mode, 0);
 }

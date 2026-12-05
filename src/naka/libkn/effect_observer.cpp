@@ -74,12 +74,10 @@ EffectObserver::~EffectObserver() {
 
 void EffectObserver::clear() {
     s32 i;
-    u8* p = (u8*)this;
     entryNum = 0;
-    for (i = 31; i >= 0; i--) {
-        *(u32*)(p + 16) = 0;
-        *(u32*)(p + 20) = 0;
-        p += 8;
+    for (i = 0; i < 32; i++) {
+        array[i].obj = 0;
+        array[i].id = 0;
     }
 }
 

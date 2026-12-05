@@ -689,7 +689,6 @@ void YS__EVENT__EVENT(u8*, s32, u32);
 void YS__EVENT__set_camera_target(u8*, u32);
 void YS__EVENT__start(u8*);
 #define ID4(s) ((s)[0] | ((s)[1] << 8) | ((s)[2] << 16) | ((s)[3] << 24))
-static inline bool Valid13(u8* r) { return r && *(u32*)(r + 8); }
 void YS__LIMIT__camera_start(u8* p, s8* id, u8 flag, f32 shake);  // 0x001b50e0: definition moved into src/anon/unit_001b2780.cpp
 
 extern u32 D_01d48cb0;
@@ -934,7 +933,6 @@ void prize_get_with_effect(u8*, u8*, Act40*);
 u8* func_00176b20(s32);
 s32 YS__OBJ__is_exist(u8*);
 s32 YS__PRIZEEFFECT__can_get(Act40*, u8*, f32, f32);  // copy_quad_if_flag
-static inline bool Is40(u8* e) { return *(s32*)(e + 2896) == 6; }
 struct Vec4x { f32 a,b,c,d; } __attribute__((aligned(16)));
 struct NoTail40 { Vec4x v; ~NoTail40() {} };
 // 001a5140: moved to src/anon/unit_001a4db0.cpp
@@ -1193,7 +1191,6 @@ Snd63* YS__COMMAND_MENU__add(u8*, s32, s32, s32);
 s32 YS__PLAYER_COMMAND__is_disable_item(Obj63*);
 s32 YS__PLAYER__is_changing(u8*);
 s32 func_001917c0(void);
-static inline bool Is63(u8* p) { return *(s32*)(p + 2896) == 6; }
 void YS__FIELD_COMMAND__make_top_a(Obj63* o);  // 0x001be5f0: definition moved into src/anon/unit_001bc568.cpp
 
 struct Snd64 { u8 pad[5]; u8 pri; };

@@ -1,6 +1,7 @@
 // Linked unit 0x2c0860-0x2c10e0: constructor (both clones) of a menu object (layout file + 3 + 1 + 2 sprites with parents), written in C++
 // from the retail asm (was whole asm, L135 2026-11-18). Needs -fno-gcse: with gcse the &mid.seq address is shared and spilled.
 #include "../common/types.h"
+#include "unit_002588e8_structs.hpp"
 struct LayFile { u8 pad[0x1c]; };
 struct Sp {
     void* vptr; u8 pad04[0x8]; s32 m0c; u8 pad10[0x8]; u8 seq[0x170];
@@ -92,7 +93,7 @@ void func_002c0860(Menu* self) {
     Tz__Layout__setNextNum(&self->lay, func_002c1460(self, 2));
     func_00139570(&self->lay);
     unit = func_0023c4b8(func_0023f1b0(&self->lay), 1);
-    self->image = func_00236ca8(*(s32*)((u8*)func_0023f1b0(&self->lay) + 0x28), 1);
+    self->image = func_00236ca8(((YiLayout259*)func_0023f1b0(&self->lay))->field_28, 1);
     dk__Sprite__create(title, 30105, unit, self->image, 75, 201);
     title->m188 = 76;
     for (s32 j = 0; j < 3; j++) {
@@ -157,7 +158,7 @@ void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(Menu* self) {
     Tz__Layout__setNextNum(&self->lay, func_002c1460(self, 2));
     func_00139570(&self->lay);
     unit = func_0023c4b8(func_0023f1b0(&self->lay), 1);
-    self->image = func_00236ca8(*(s32*)((u8*)func_0023f1b0(&self->lay) + 0x28), 1);
+    self->image = func_00236ca8(((YiLayout259*)func_0023f1b0(&self->lay))->field_28, 1);
     dk__Sprite__create(title, 30105, unit, self->image, 75, 201);
     title->m188 = 76;
     for (s32 j = 0; j < 3; j++) {

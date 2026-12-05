@@ -1,5 +1,6 @@
 #include "../../common/types.h"
 #include "../../yasui/libys/target.hpp"
+#include "objcamera.hpp"
 
 // dk::TargetCamera (0x159ce0-0x15a810): camera that follows the locked-on target. The eye
 // is eased toward the player, kept on screen and above the target, and turned by the pad.
@@ -338,8 +339,9 @@ void dk::TargetCamera::create(YS::TARGET* t) {
     o[59] = 1;
     s32 m = func_00140dc0();
     if (m == 6 || m == 8) return;
-    f32 x = *(f32*)(o + 72);
-    *(u32*)(o + 64) = 2;
+    dk::ObjCameraLayout* oc = (dk::ObjCameraLayout*)o;
+    f32 x = oc->radius;
+    oc->field_40 = 2;
     D_0034aa84 = x;
     change(t);
 }

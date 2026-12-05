@@ -16,6 +16,20 @@ struct WinObj2d {
 };
 U31F2F8_CHECK(WinObj2d, child, 0x18);
 
+// Vtable of the WinObj2d child: slot 0x8 is called by the window dtors, slot 0x10 by draw.
+struct WinChildVt {
+    u32 fn_0;
+    u32 fn_4;
+    u32 dtor;     // 0x8
+    u32 fn_c;
+    u32 draw;     // 0x10
+};
+U31F2F8_CHECK(WinChildVt, dtor, 0x8);
+U31F2F8_CHECK(WinChildVt, draw, 0x10);
+struct WinChild {
+    WinChildVt* vt;
+};
+
 // Object whose word at 0x70 is set to 3 by func_0031f8c8.
 struct Word70Obj {
     u8 pad_0[0x70];

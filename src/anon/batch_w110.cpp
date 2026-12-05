@@ -68,28 +68,6 @@ extern u8 dk_obj2d_vtable[];
 extern u8 dk_sprite_vtable[];
 extern u8 dk_sprite_message_vtable[];
 }
-static inline void CtorC(u8* q) {
-    *(u32*)q = (u32)dk_obj2d_vtable;
-    func_0031a838(q + 12);
-    *(u32*)q = (u32)dk_sprite_vtable;
-    func_00239700(q + 24);
-    *(u32*)(q + 408) = 0;
-    *(u32*)q = (u32)dk_sprite_message_vtable;
-}
-static inline void CtorB(u8* q) {
-    *(u32*)(q + 12) = 0;
-    *(u32*)q = (u32)dk_sprite_vtable;
-    func_00239700(q + 24);
-}
-static inline void CtorArr(u8* q) { for (s32 i = 4; i != -1; i--, q += 436) CtorC(q); }
-static inline void CtorC2(u8* q) {
-    *(u32*)q = (u32)dk_obj2d_vtable;
-    func_0031a838(q + 12);
-    *(u32*)q = (u32)dk_sprite_vtable;
-    func_00239700(q + 24);
-    *(u32*)q = (u32)dk_sprite_message_vtable;
-    *(u32*)(q + 408) = 0;
-}
 extern "C" {
 // Constructs the member objects (vtable chain A -> B -> C) of a 6.5 KB container.
 void func_00323fd8(u8* p);  // 0x00323fd8: definition moved into src/anon/unit_00323978.cpp

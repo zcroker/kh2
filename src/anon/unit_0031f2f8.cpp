@@ -496,7 +496,7 @@ void YS__WINDOW_OBJ2D__dtor(u32 self) {
 
     u32 p = ((WinObj2d*)self)->child;
     if (p != 0) {
-        Fn_0031f968 fn = (Fn_0031f968)*(u32*)(*(u32*)p + 8);
+        Fn_0031f968 fn = (Fn_0031f968)((WinChild*)p)->vt->dtor;
         fn(p);
     }
 
@@ -514,7 +514,7 @@ void YS__WINDOW_OBJ2D__dtor_delete(u32 self) {
 
     u32 p = ((WinObj2d*)self)->child;
     if (p != 0) {
-        Fn_0031f9c0 fn = (Fn_0031f9c0)*(u32*)(*(u32*)p + 8);
+        Fn_0031f9c0 fn = (Fn_0031f9c0)((WinChild*)p)->vt->dtor;
         fn(p);
     }
 

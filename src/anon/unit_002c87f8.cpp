@@ -2,6 +2,7 @@
 // first part: the C2/C1 ctor pair and the file's .rodata tables at 0x3757d8. The ctors need
 // -fno-strict-aliasing, the dtors after them strict aliasing, so the rest is unit_002c9998.cpp.
 #include "../common/types.h"
+#include "unit_002588e8_structs.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
@@ -157,7 +158,7 @@ void func_002c87f8(M2c90c8* t, s32 course)
     func_00139570(t->lay);
     course = func_0023c4b8(func_0023f1b0(t->lay), 1);
 
-    t->img = func_00236ca8(*(s32*)(func_0023f1b0(t->lay) + 40), 1);
+    t->img = func_00236ca8(((YiLayout259*)func_0023f1b0(t->lay))->field_28, 1);
     Rec2c90c8* rec[3];
     Rec2c90c8* rec2[3];
     for (s32 r = 0; r < 3; r++) rec[r] = ryj__SAVERAM_GUMIBATTLE__get_record(D_0033bc10, cm1, r + 1, 0);
@@ -368,7 +369,7 @@ void dk__WM_GLANDING_INFO__WM_GLANDING_INFO(M2c90c8* t, s32 course)
     func_00139570(t->lay);
     course = func_0023c4b8(func_0023f1b0(t->lay), 1);
 
-    t->img = func_00236ca8(*(s32*)(func_0023f1b0(t->lay) + 40), 1);
+    t->img = func_00236ca8(((YiLayout259*)func_0023f1b0(t->lay))->field_28, 1);
     Rec2c90c8* rec[3];
     Rec2c90c8* rec2[3];
     for (s32 r = 0; r < 3; r++) rec[r] = ryj__SAVERAM_GUMIBATTLE__get_record(D_0033bc10, cm1, r + 1, 0);

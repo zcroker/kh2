@@ -33,7 +33,7 @@ struct VecE {
     }
 } __attribute__((aligned(16)));
 struct PairE { VecE a; VecE b; };
-struct ObjE { void* vt; u8 pad[44]; VecE p48; VecE p64; u8 pad2[4]; u8 m84[8]; f32 f5c; f32 f60; };
+struct ObjE { void* vt; u8 pad[44]; VecE p48; VecE p64; f32 f50; u8 m84[8]; f32 f5c; f32 f60; };
 extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
 extern u8 worldmap_close_up_camera_vtable[] asm("worldmap_close_up_camera_vtable");
 extern ObjE* D_00361e50 asm("D_00361e50");
@@ -109,7 +109,7 @@ struct VecE {
     }
 } __attribute__((aligned(16)));
 struct PairE { VecE a; VecE b; };
-struct ObjE { void* vt; u8 pad[44]; VecE p48; VecE p64; u8 pad2[4]; u8 m84[8]; f32 f5c; f32 f60; };
+struct ObjE { void* vt; u8 pad[44]; VecE p48; VecE p64; f32 f50; u8 m84[8]; f32 f5c; f32 f60; };
 extern u8 worldmap_camera_vtable[] asm("worldmap_camera_vtable");
 extern u8 worldmap_close_up_camera_vtable[] asm("worldmap_close_up_camera_vtable");
 extern ObjE* D_00361e50 asm("D_00361e50");
@@ -170,7 +170,8 @@ s32 worldmap__Camera__update(u8*) asm("worldmap__Camera__update");
 void func_002cb070(u8* p) asm("func_002cb070");
 void func_002cb070(u8* p) {
     NoTail nt;
-    *(f32*)(p + 80) = *(f32*)(p + 96);
+    n002cae60::ObjE* o = (n002cae60::ObjE*)p;
+    o->f50 = o->f60;
     worldmap__Camera__update(p);
 }
 }  // namespace n002cb070

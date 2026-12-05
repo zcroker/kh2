@@ -55,7 +55,7 @@ u32 YS__MOTIONSET__is_raw(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0017ebe8 (src/anon/misc_1.cpp)
 namespace g4 {
 
-void func_0017ebe8(void* self, s32 v) { *(s32*)((char*)self + 0) = v; }
+void func_0017ebe8(void* self, s32 v) { *(s32*)self = v; }
 }  // namespace g4
 
 // 0017ebf0 (src/anon/tiny_auto80_queue.cpp)
@@ -1410,6 +1410,11 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// The motion's anim object: called through vtable slot 0x14 with two output buffers (the AABB).
+struct AnimVt { u32 fn_0, fn_4, fn_8, fn_c, fn_10, fn_14; };
+struct AnimObj { AnimVt* vt; };
+typedef char check_AnimVt_fn_14[((u32)&((AnimVt*)0)->fn_14 == 0x14) ? 1 : -1];
+
 void YS__MOTION__update_aabb(u32 a0) {
     u8 buf[32];
 
@@ -1418,7 +1423,7 @@ void YS__MOTION__update_aabb(u32 a0) {
 
     if (func_00180cd0(s0) == 0) {
         u32 t5 = (u32)YS_MOTION(s0)->anim;
-        u32 fn = *(u32*)(*(u32*)(t5 + 0) + 20);
+        u32 fn = ((AnimObj*)t5)->vt->fn_14;
         ((void(*)(u32, u32, u32))fn)(t5, (u32)buf, s1);
 
         func_001447e0((u32)YS_MOTION(s0)->field_d8, (u32)buf, s1);

@@ -1,4 +1,5 @@
 #include "map.hpp"
+#include "mapfile.hpp"
 
 // dk::Map, first part (0x15eba8-0x15efa0): map load/unload, visible groups, the PAX getters and the
 // animation speed, then the colour/fog tint setter (0x15efa0). The rest of the file (effects, the
@@ -56,7 +57,7 @@ void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
     Unit15eba8(&a);
     Unit15eba8(&b);
     c.x = 1.0f; c.y = 1.0f; c.z = 1.0f; c.w = 1.0f;
-    s32 n0 = *(s32*)(o + 0x6c);
+    s32 n0 = ((dk::MapFile*)o)->nSk0;
     s32 made = 0;
     if (n0 == 1) {
         void* p = D_0034c738->vt->alloc(D_0034c738, 752, __builtin_return_address(0));
@@ -64,7 +65,7 @@ void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
         dk__Sky__Sky(p, 0, &ta, &tb, &tc, 0, 0);
         made = 1;
     }
-    s32 n1 = *(s32*)(o + 0x70);
+    s32 n1 = ((dk::MapFile*)o)->nSk1;
     if (n1 == 1) {
         void* p = D_0034c738->vt->alloc(D_0034c738, 752, __builtin_return_address(0));
         V15eba8 tc, tb, ta;
