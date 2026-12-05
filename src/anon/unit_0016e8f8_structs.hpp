@@ -43,8 +43,11 @@ struct YsObjEntry {
     u8 pad_05[3];
     char name[32];       // 0x08: used by make_apdx_path / make_mset_path
     char mset_name[32];  // 0x28: is_exist_mset tests its first char
-    u8 flags;            // 0x48: bit 0 tested before make_apdx_path
-    u8 pad_49[3];
+    union {
+        u8 flags;        // 0x48: bit 0 tested before make_apdx_path
+        u16 flags16;     // 0x48: bit 3 = place in the air (YS__UNIT_GROUP__RandomPos)
+    };
+    u8 pad_4a[2];
     u16 field_4c;        // 0x4c: get_partram key
     u16 field_4e;        // 0x4e: passed to YS::WEAPON_ENTRY::Get
     u8 pad_50[7];

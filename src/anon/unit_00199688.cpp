@@ -13,6 +13,8 @@
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
 #include "unit_00199688_structs.hpp"
+#include "../yasui/libys/areadata.h"
+#include "unit_0016e8f8_structs.hpp"
 
 // Globals reached by address (symbols for the shiftable build).
 extern u32 SR_00350440 asm("D_00350440");
@@ -23,7 +25,7 @@ u8* bar_find_nth(void*, u32, s32) asm("bar_find_nth");
 u32 YS__DATABUFF__ReadBar(u32) asm("YS__DATABUFF__ReadBar");
 extern u32 D_0035043c asm("D_0035043c");
 extern u32 D_01c62148[19] asm("D_01c62148");
-static inline bool hasValue8(u8* r) { return r && *(u32*)(r + 8); }
+static inline bool hasValue8(u8* r) { return r && ((BarEntry*)r)->data; }
 void YS__SOUNDINFO__Init(void) asm("YS__SOUNDINFO__Init");
 void YS__SOUNDINFO__Init(void) {
     u32 o = YS__DATABUFF__ReadBar(D_0035043c);
@@ -31,7 +33,7 @@ void YS__SOUNDINFO__Init(void) {
         u8* r = bar_find_nth((void*)o, 2, i);
         bool ok = hasValue8(r);
         u32 v = 0;
-        if (ok) v = *(u32*)(r + 8);
+        if (ok) v = ((BarEntry*)r)->data;
         D_01c62148[i] = v;
     }
 }
@@ -101,14 +103,15 @@ s32 YS__UNIT_GROUP__get_level_cost(u8*) asm("YS__UNIT_GROUP__get_level_cost");
 void YS__HISTORY__set(u8*, u16) asm("YS__HISTORY__set");
 extern u8 D_0034f250[] asm("D_0034f250");
 typedef void (*Fn56)(u8*, u32, u8*);
-u8* YS__UNIT_DATA_OBJ__appear(u8* p, u32 a, u32 b) asm("YS__UNIT_DATA_OBJ__appear");
-u8* YS__UNIT_DATA_OBJ__appear(u8* p, u32 a, u32 b)
+struct VObj56 { Fn56* vt; };  // vtable slot 14 (+0x38)
+u8* YS__UNIT_DATA_OBJ__appear(UgDefEntry* p, u32 a, u32 b) asm("YS__UNIT_DATA_OBJ__appear");
+u8* YS__UNIT_DATA_OBJ__appear(UgDefEntry* p, u32 a, u32 b)
 {
-    f32 r = func_0017ce10(3.14159274f - *(f32*)(p + 20));
-    u8* o = YS__OBJENTRY__Appear(*(u32*)p, b, r);
+    f32 r = func_0017ce10(3.14159274f - p->angle_14);
+    u8* o = YS__OBJENTRY__Appear(p->obj, b, r);
     if (o) {
-        (*(Fn56*)(*(u8**)o + 56))(o, a, p);
-        if (YS__UNIT_GROUP__get_level_cost(p)) YS__HISTORY__set(D_0034f250, *(u16*)(p + 30));
+        ((VObj56*)o)->vt[14](o, a, (u8*)p);
+        if (YS__UNIT_GROUP__get_level_cost((u8*)p)) YS__HISTORY__set(D_0034f250, p->id);
     }
     return o;
 }
@@ -121,9 +124,9 @@ void func_00199938(u32 a0, u32 a1) asm("func_00199938");
 void func_00199938(u32 a0, u32 a1) {
     V4_00199938 v;
     v.w = 0;
-    f32 x = *(f32*)(a0 + 4);
-    f32 y = *(f32*)(a0 + 8);
-    f32 z = *(f32*)(a0 + 12);
+    f32 x = ((UgDefEntry*)a0)->x;
+    f32 y = ((UgDefEntry*)a0)->y;
+    f32 z = ((UgDefEntry*)a0)->z;
     v.x = x;
     v.y = y;
     v.z = z;
@@ -269,10 +272,10 @@ struct P199 { u32 f0; u32 flag : 1; u32 rest : 31; u32 f8; u8* o; u32 f16; };
 void func_00199c68(P199* p) asm("func_00199c68");
 void func_00199c68(P199* p) {
     p->flag = 1;
-    u8* o = p->o;
+    UgListObj* o = (UgListObj*)p->o;
     while (o) {
-        u8* n = *(u8**)(o + 96);
-        if (o) (*(void (**)(void*))(*(u8**)o + 4))(o);
+        UgListObj* n = o->next;
+        if (o) o->vt[1](o);
         o = n;
     }
     p->f16 = 0;
@@ -286,10 +289,10 @@ struct P199 { u32 f0; u32 flag : 1; u32 rest : 31; u32 f8; u8* o; u32 f16; };
 void unit_group_delete_objs(P199* p) asm("unit_group_delete_objs");
 void unit_group_delete_objs(P199* p) {
     p->flag = 1;
-    u8* o = p->o;
+    UgListObj* o = (UgListObj*)p->o;
     while (o) {
-        u8* n = *(u8**)(o + 96);
-        if (o) (*(void (**)(void*))(*(u8**)o + 4))(o);
+        UgListObj* n = o->next;
+        if (o) o->vt[1](o);
         o = n;
     }
     p->f16 = 0;
@@ -382,14 +385,14 @@ u32 func_0019ab30(char*, u32) asm("func_0019ab30");
 void func_00199938(char*, char*) asm("_ZNK2YS13UNIT_DATA_OBJ6appearEPNS_10UNIT_GROUPE");
 void unit_group_appear_obj(char* t, char* s) asm("unit_group_appear_obj");
 void unit_group_appear_obj(char* t, char* s) {
-    u32 w = *(u32*)(t + 4);
+    u32 w = ((UnitGroup*)t)->flags;
     u8 fl = w & 1;
     if (!fl) {
-        char* r = func_0016e920(*(u32*)s);
+        char* r = func_0016e920(((UgDefEntry*)s)->obj);
         if (YS__UNIT_GROUP__init_appear_sub(s)) {
-            u32 v = *(u8*)(r + 4);
+            u32 v = ((YsObjEntry*)r)->type;
             if (v == 4 || v == 21) {
-                if (func_0019ab30(t, *(u16*)(s + 30)))
+                if (func_0019ab30(t, ((UgDefEntry*)s)->id))
                     func_00199938(s, t);
             } else {
                 func_00199938(s, t);
@@ -989,7 +992,7 @@ void func_001a7888(u8*, u32, s32, f32, f32, f32, f32) asm("func_001a7888");
 u8* YS__UNIT_GROUP__RandomPos(u8* a, u32 b, u32 c, f32 f, f32 g) asm("YS__UNIT_GROUP__RandomPos");
 u8* YS__UNIT_GROUP__RandomPos(u8* a, u32 b, u32 c, f32 f, f32 g) {
     u8* o = func_0016e920(b);
-    if ((u8)((*(u16*)(o + 72) >> 3) & 1)) YS__BG__RandomPosAir(a, c, 2, 0.0f, f, -g, g);
+    if ((u8)((((YsObjEntry*)o)->flags16 >> 3) & 1)) YS__BG__RandomPosAir(a, c, 2, 0.0f, f, -g, g);
     else func_001a7888(a, c, 1, 0.0f, f, -g, g);
     return a;
 }
@@ -1105,9 +1108,9 @@ u8* YS__UNIT_GROUP__get_path_by_id(O19b* o, u32 id) asm("YS__UNIT_GROUP__get_pat
 u8* YS__UNIT_GROUP__get_path_by_id(O19b* o, u32 id) {
     s32 i;
     u8* e = o->first;
-    for (i = 0; i < *(u16*)(o->hdr + 8); i++) {
+    for (i = 0; i < ((UgDef*)o->hdr)->path_count; i++) {
         if (e[5] == id) return e;
-        e = e + *(u16*)(e + 2) * 12 + 8;
+        e = e + ((UgPath*)e)->count * 12 + 8;
     }
     return 0;
 }
@@ -1184,17 +1187,16 @@ static inline void vsub(W78Vec* d, const W78Vec* a, const W78Vec* b) {
 }
 static inline W78Vec operator-(const W78Vec& a, const W78Vec& b) { W78Vec r; vsub(&r, &a, &b); return r; }
 struct W78Sub { u8 pad[24]; u8 kind; u8 p25; u16 id; u8 pad2[12]; };
-struct W78Ent64 { u32 x0; W78Sub s; u8 pad[20]; };
-struct W78List { u8 pad[4]; u16 n; u8 pad2[38]; W78Ent64 e[1]; };
 s32 YS__OBJ__SearchBySerial(u16) asm("YS__OBJ__SearchBySerial");
-u8* func_00199938(W78Ent64*, void*) asm("func_00199938");
+u8* func_00199938(UgDefEntry*, void*) asm("func_00199938");
 void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 void YS__UNIT_GROUP__appear_npc(u8* o) asm("YS__UNIT_GROUP__appear_npc");
 void YS__UNIT_GROUP__appear_npc(u8* o) {
-    for (s32 i = 0; i < (*(W78List**)(o + 8))->n; i++) {
-        W78Sub* s = (W78Sub*)((u8*)(i * 64) + (u32)*(W78List**)(o + 8) + 48);
+    for (s32 i = 0; i < ((UnitGroup*)o)->def->count; i++) {
+        // entry i, viewed from its +4 (W78Sub: kind/id at 0x18/0x1a); this address form keeps the match
+        W78Sub* s = (W78Sub*)&((UgDef*)((u8*)(i * 64) + (u32)((UnitGroup*)o)->def))->e[0].x;
         if (s->kind == 2 && !YS__OBJ__SearchBySerial(s->id)) {
-            u8* r = func_00199938(&(*(W78List**)(o + 8))->e[i], o);
+            u8* r = func_00199938(&((UnitGroup*)o)->def->e[i], o);
             if (!(((UgBtlObj*)r)->flags_7f8 & 0x10)) YS__FADE__start(((UgBtlObj*)r)->fade, 0.0f, 1.0f, 10.0f);
         }
     }
@@ -1204,24 +1206,27 @@ void YS__UNIT_GROUP__appear_npc(u8* o) {
 // 0019b5d8 (from src/anon/auto80_199_queue.cpp)
 namespace n0019b5d8 {
 void YS__UNIT_GROUP__activate(u32 a0, u32 a1) asm("YS__UNIT_GROUP__activate");
+// a1 holds at +0x6c a record whose bytes 0x2e/0x2f are map group numbers plus one.
+struct Act19Info { u8 pad_0x0[0x2e]; u8 group_2e; u8 group_2f; };
+struct Act19 { u8 pad_0x0[0x6c]; u32 info; };
 void YS__UNIT_GROUP__activate(u32 a0, u32 a1) {
     (void)a0;
     u32 s0 = a1;
-    u32 t6 = *(u32*)(a1 + 0x6c);
-    u32 t7 = *(u8*)(t6 + 0x2e);
+    u32 t6 = ((Act19*)a1)->info;
+    u32 t7 = ((Act19Info*)t6)->group_2e;
     if (t7 != 0) {
         if (dk__Map__isOnGroup(t7 - 1) == 0) {
-            u32 t7b = *(u32*)(s0 + 0x6c);
-            func_0015ee90(*(u8*)(t7b + 0x2e) - 1);
+            u32 t7b = ((Act19*)s0)->info;
+            func_0015ee90(((Act19Info*)t7b)->group_2e - 1);
         }
-        t6 = *(u32*)(s0 + 0x6c);
+        t6 = ((Act19*)s0)->info;
     }
 
-    t7 = *(u8*)(t6 + 0x2f);
+    t7 = ((Act19Info*)t6)->group_2f;
     if (t7 != 0) {
         if (dk__Map__isOnGroup(t7 - 1) != 0) {
-            u32 t7b = *(u32*)(s0 + 0x6c);
-            func_0015ee10(*(u8*)(t7b + 0x2f) - 1);
+            u32 t7b = ((Act19*)s0)->info;
+            func_0015ee10(((Act19Info*)t7b)->group_2f - 1);
             return;
         }
     }

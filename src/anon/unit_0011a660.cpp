@@ -13,6 +13,8 @@
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
 #include "../kn/fmatrix.hpp"
+#include "../kn/friend_personality.hpp"
+#include "../yasui/libys/party_obj.h"
 
 // ---- 0011a660 gap: C2 copy of the ctor after it
 namespace n0011a660 {
@@ -23,11 +25,11 @@ u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 s0 = a0;
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    *(u32*)(s0 + 48) = 0;
-    *(volatile u32*)s0 = (u32)&kn_chicken_little_vtable;
-    *(u32*)(s0 + 32) = 0;
-    *(u32*)(s0 + 12) = 1;
-    *(volatile u32*)(s0 + 16) = (u32)&D_00347880;
+    ((KnFriendPersonality*)s0)->lockon = 0;
+    *(volatile u32*)&((KnFriendPersonality*)s0)->vt = (u32)&kn_chicken_little_vtable;
+    ((KnFriendPersonality*)s0)->flags = 0;
+    ((KnFriendPersonality*)s0)->field_c = 1;
+    *(volatile u32*)&((KnFriendPersonality*)s0)->vt2 = (u32)&D_00347880;
     return r;
 }
 }  // namespace n0011a660
@@ -112,10 +114,10 @@ u32 func_0011a7a0(u32 a0) {
     u32 vt = (u32)&kn_chicken_little_vtable;
     ((u32*)(u32)a0)[0] = vt;
     u32 s0 = a0;
-    u32 t6 = *(u32*)((u32)a0 + (s32)(48));
+    u32 t6 = (u32)((KnFriendPersonality*)a0)->lockon;
     if (t6 != 0u) {
         dk__LockOn__end(t6);
-        *(u32*)((u32)s0 + (s32)(48)) = 0u;
+        ((KnFriendPersonality*)s0)->lockon = 0;
     }
     kn__FriendPersonality__dtor_base(s0);
     return func_00105110(s0);
@@ -128,16 +130,16 @@ u32 kn__ChickenLittle__execScriptAttack(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4
 u32 kn__ChickenLittle__execScriptAttack(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) {
     if ((a4 & 0xff) != 0) {
         *a3 = 0;
-        u8* t5 = *(u8**)(a0 + 4);
-        a2[0] = *(u32*)(t5 + 0x9f4);
-        a2[1] = *(u32*)(t5 + 0x9f8);
-        a2[2] = *(u32*)(t5 + 0x9fc);
-        a2[3] = *(u32*)(t5 + 0xa00);
-        a2[4] = *(u32*)(t5 + 0xa04);
+        YsPartyObj* t5 = YS_PARTY(((KnFriendPersonality*)a0)->obj);
+        a2[0] = t5->rec_9f4[0];
+        a2[1] = t5->rec_9f4[1];
+        a2[2] = t5->rec_9f4[2];
+        a2[3] = t5->rec_9f4[3];
+        a2[4] = t5->rec_9f4[4];
         return 1;
     }
 
-    u32 p = *(u32*)(a0 + 4);
+    u32 p = ((KnFriendPersonality*)a0)->obj;
     func_00188170(p + 0x300, *(u32*)(a1 + 0x20));
     return 1;
 }
@@ -176,9 +178,9 @@ V11a858 kn__ChickenLittle__calc_center(void) asm("kn__ChickenLittle__calc_center
 V11a858 kn__ChickenLittle__calc_center(void) {
     u8* c = kn__getCamera(1);
     V11a858 p = kn__Camera__getEyeFromMatrix(c);
-    f32 x = *(f32*)(c + 0x18);
-    f32 y = *(f32*)(c + 0x28);
-    f32 z = *(f32*)(c + 0x38);
+    f32 x = ((KnCameraView*)c)->field_18;
+    f32 y = ((KnCameraView*)c)->field_28;
+    f32 z = ((KnCameraView*)c)->field_38;
     V11a858 d;
     d.x = x; d.y = y; d.z = z; d.w = 0.0f;
     V11a858 r = p + d * 300.0f;
@@ -442,8 +444,8 @@ void kn__ChickenLittle__exec_fps(s32 a) {
     kn__ChickenLittle__update_lockon(a);
     u8* p = kn__getCamera(1);
     f32 v[4];
-    f32 x = *(f32*)(p + 24);
-    f32 z = *(f32*)(p + 56);
+    f32 x = ((KnCameraView*)p)->field_18;
+    f32 z = ((KnCameraView*)p)->field_38;
     v[0] = x;
     v[2] = z;
     v[3] = v[1] = 0.0f;
@@ -543,31 +545,33 @@ void YS__FADE__start(void*, f32, f32, f32) asm("YS__FADE__start");
 void func_00190128(void*) asm("func_00190128");
 void YS__LOCKON__release(void*) asm("YS__LOCKON__release");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
-void kn__ChickenLittle__end_limit(u8* p) asm("kn__ChickenLittle__end_limit");
-void kn__ChickenLittle__end_limit(u8* p) {
+void kn__ChickenLittle__end_limit(KnFriendPersonality* p) asm("kn__ChickenLittle__end_limit");
+// Object at YsPartyObj+0x0c: vtable, then an id (0x3f checked here); slot 3 (+0x0c) is called.
+struct Ctl11b250 { void (**vt)(void*, void*, f32); s32 id; };
+void kn__ChickenLittle__end_limit(KnFriendPersonality* p) {
     u8* c;
-    func_00135aa0(func_0010c778((void*)*(u32*)(p + 4)));
+    func_00135aa0(func_0010c778((void*)p->obj));
     c = func_00111e38(0);
-    *(u32*)(c + 264) &= ~0x100;
-    *(u32*)(c + 268) &= ~0x4000;
-    *(u32*)((u8*)*(u32*)(p + 4) + 264) &= ~0x100;
-    func_001c0e60((void*)*(u32*)(p + 4));
-    YS__STDOBJ__reset_special_command((void*)*(u32*)(p + 4));
-    if (*(void**)(p + 48)) {
-        dk__LockOn__end(*(void**)(p + 48));
-        *(void**)(p + 48) = 0;
+    YS_PARTY(c)->flags_108 &= ~0x100;
+    YS_PARTY(c)->flags_10c &= ~0x4000;
+    YS_PARTY(p->obj)->flags_108 &= ~0x100;
+    func_001c0e60((void*)p->obj);
+    YS__STDOBJ__reset_special_command((void*)p->obj);
+    if (p->lockon) {
+        dk__LockOn__end(p->lockon);
+        p->lockon = 0;
     }
     ys_status_flags &= ~0x4000;
     func_0014ebd8();
-    YS__FADE__start(c + 2100, 0.0f, 1.0f, 0.0f);
-    YS__FADE__start((u8*)*(u32*)(p + 4) + 2100, 0.0f, 1.0f, 0.0f);
-    *(u32*)(p + 32) &= ~1;
-    func_00190128((u8*)*(u32*)(p + 4) + 2548);
-    if (*(void**)(c + 2880)) YS__LOCKON__release(*(void**)(c + 2880));
-    if ((*(s32*)(*(u8**)(c + 12) + 4) ^ 0x3f) == 0) {
+    YS__FADE__start(YS_PARTY(c)->fade_834, 0.0f, 1.0f, 0.0f);
+    YS__FADE__start(YS_PARTY(p->obj)->fade_834, 0.0f, 1.0f, 0.0f);
+    p->flags &= ~1;
+    func_00190128(YS_PARTY(p->obj)->rec_9f4);
+    if ((void*)YS_PARTY(c)->field_b40) YS__LOCKON__release((void*)YS_PARTY(c)->field_b40);
+    if ((((Ctl11b250*)YS_PARTY(c)->field_c)->id ^ 0x3f) == 0) {
         func_0016bd60(c, 0);
-        u8* o = *(u8**)(c + 12);
-        (*(void (**)(void*, void*, f32))(*(u8**)o + 12))(o, c, 0.0f);
+        Ctl11b250* o = (Ctl11b250*)YS_PARTY(c)->field_c;
+        o->vt[3](o, c, 0.0f);
     } else func_0016bd60(c, 0);
 }
 }  // namespace n0011b250

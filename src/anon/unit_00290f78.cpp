@@ -14,6 +14,13 @@
 #include "../tozawa/jm_info.hpp"
 #include "../tozawa/file_address_layout.hpp"
 #include "../tozawa/item_stat.hpp"
+#include "unit_0019fb70_structs.hpp"
+#include "../global/task.h"
+
+// Item parameter record (YS__ITEM_TABLE__get_param / ItemStatLayout::default_param).
+struct U290ItemParam { u8 field_0; u8 field_1; u16 field_2; u8 stat[4]; u8 field_8; u8 resist[4]; };
+// Item table entry (YS__ITEM_TABLE__Get).
+struct U290ItemEntry { u8 pad_0x0[8]; u16 field_8; };
 #include "../harata/libdk/obj2d.hpp"
 #include "../tozawa/load_data.hpp"
 
@@ -41,12 +48,12 @@ void* ItemStat::ClearSeq() {
         s0 = s1 + 4;
         if (u_call4_00139d78_is(s0) != 0) {
             dk_Sprite_setNum_raw_is(s0, s2);
-            *(u32*)(s0 + 408) = 0;
+            ((dk::SpriteMessageLayout*)s0)->field_198 = 0;
         }
         s0 = s1 + 2184;
         if (u_call4_00139d78_is(s0) != 0) {
             dk_Sprite_setNum_raw_is(s0, s2);
-            *(u32*)(s0 + 408) = 0;
+            ((dk::SpriteMessageLayout*)s0)->field_198 = 0;
         }
         s1 += 436;
     } while (s1 < s3);
@@ -56,7 +63,7 @@ void* ItemStat::ClearSeq() {
     do {
         if (u_call4_00139d78_is(s0) != 0) {
             dk_Sprite_setNum_raw_is(s0, s2);
-            *(u32*)(s0 + 408) = 0;
+            ((dk::SpriteMessageLayout*)s0)->field_198 = 0;
         }
         s1 -= 1;
         s0 += 436;
@@ -156,6 +163,7 @@ void Tz__ItemStat__isExist(u32 self) {
 // 00291288 (from src/anon/batch_w90.cpp)
 namespace n00291288 {
 struct VObj { void** vt; };
+typedef dk::SpriteMessageLayout SprMsg;
 s32 func_00139d78(void*) asm("func_00139d78");
 // 00265ab8: stop every active effect slot.
 typedef void (*VoidFn)(void*);
@@ -164,17 +172,18 @@ static inline void StopIfActive(VObj* o) { if (func_00139d78(o)) ((VoidFn)o->vt[
 void statwin_stop_all_parts(u8* self) asm("statwin_stop_all_parts");
 void statwin_stop_all_parts(u8* self)
 {
-    u8* p = self;
+    // p walks one row (0x1b4 bytes) per step, so p's label[0]/value[0]/stat[0] are row i
+    Tz::ItemStatLayout* p = (Tz::ItemStatLayout*)self;
     s32 i;
     for (i = 4; i >= 0; i--) {
-        StopIfActive((VObj*)(p + 4));
-        StopIfActive((VObj*)(p + 2184));
-        p += 436;
+        StopIfActive((VObj*)p->label);
+        StopIfActive((VObj*)p->value);
+        p = (Tz::ItemStatLayout*)((u8*)p + sizeof(SprMsg));
     }
-    p = self;
+    p = (Tz::ItemStatLayout*)self;
     for (i = 14; i >= 0; i--) {
-        StopIfActive((VObj*)(p + 4364));
-        p += 436;
+        StopIfActive((VObj*)p->stat);
+        p = (Tz::ItemStatLayout*)((u8*)p + sizeof(SprMsg));
     }
 }
 }  // namespace n00291288
@@ -189,7 +198,7 @@ void ItemStat_Clear(void* p) { static_cast<void>(ClearSeq(p)); }
 
 // 00291370 (from src/tozawa/item_stat.cpp)
 namespace Tz {
-s32 ItemStat::GetFontSeq(s32 idx) { return *(s16*)((u8*)this + 0x2b20 + idx * 2); }
+s32 ItemStat::GetFontSeq(s32 idx) { return ((ItemStatLayout*)this)->font_seq[idx]; }
 }  // namespace Tz
 
 // 00291380 (from src/anon/perm_00291380.cpp)
@@ -262,7 +271,7 @@ u32 Tz__ItemStat__CheckParam(u32 a, u32 id)
   {
     r |= 128;
   }
-  if (item_kind_in_list(a, id) && (*((u16 *) (p + 2))))
+  if (item_kind_in_list(a, id) && (((U290ItemParam*)p)->field_2))
   {
     r |= 256;
   }
@@ -288,6 +297,7 @@ s32 item_kind_in_list(u32 a0, u32 a1) {
 
 // 00291510 (from src/anon/batch_w2457.cpp)
 namespace n00291510 {
+typedef dk::SpriteMessageLayout SprMsg;
 extern u16 D_00374548[] asm("D_00374548");
 extern u16 D_00374560[] asm("D_00374560");
 extern u32 D_00374498 asm("D_00374498");
@@ -306,34 +316,35 @@ void YS__MESSAGE__Sprintf(u8*, u32*, s32) asm("YS__MESSAGE__Sprintf");
 void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask) asm("Tz__ItemStat__Update");
 void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
 {
+    Tz::ItemStatLayout* w = (Tz::ItemStatLayout*)obj;
     u8* p = find_or_default_offset(obj, id);
     s32 c;
     switch (mode) {
     case 0:
     case 4:
-        c = *(s16*)(obj + 11054);
+        c = w->font_seq[7];
         break;
     case 1:
-        c = *(s16*)(obj + 11056);
+        c = w->font_seq[8];
         break;
     case 2:
-        c = *(s16*)(obj + 11060);
+        c = w->font_seq[10];
         break;
     case 3:
     default:
-        c = *(s16*)(obj + 11064);
+        c = w->font_seq[12];
         break;
     }
     s32 k = 0;
     s32 t;
-    u8* o = *(u8**)(obj + 400) + 24;
+    u8* o = (u8*)w->label[0].sprite.parent + 24;
     s32 x2, y2;
     s32 X = func_0023aa18(o);
     s32 Y = func_0023aa38(o);
     for (u32 i = 0; (s32)i < 9; i++) {
         if (((mask >> i) ^ 1) & 1) continue;
         u8* e = obj + k * 436 + 4;
-        if (mode == 1 && i == 8) c = *(s16*)(obj + 11058);
+        if (mode == 1 && i == 8) c = w->font_seq[9];
         func_00138c10(e, c);
         s32 x = X;
         s32 h = func_0023aa78(e + 24);
@@ -344,11 +355,11 @@ void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
         if (mode != 0) t = D_00374560[i];
         else t = D_00374548[i];
         if (t == 0) t = D_00374548[i];
-        *(s32*)(e + 408) = func_00192048(t);
+        ((SprMsg*)e)->field_198 = func_00192048(t);
         if (mode - 2u < 2) {
             e = obj + k * 436 + 2184;
-            if (mode == 2) t = *(s16*)(obj + 11062);
-            else t = *(s16*)(obj + 11066);
+            if (mode == 2) t = w->font_seq[11];
+            else t = w->font_seq[13];
             func_00138c10(e, t);
             func_00138c68(e, X, y);
         }
@@ -380,17 +391,17 @@ void Tz__ItemStat__Update(u8* obj, s32 mode, s32 id, s32 mask)
         case 5: t = p[10]; break;
         case 6: t = p[11]; break;
         case 7: t = p[12]; break;
-        case 8: t = *(u16*)(p + 2); break;
+        case 8: t = ((U290ItemParam*)p)->field_2; break;
         }
-        *(s32*)(e + 432) = 1;
+        ((SprMsg*)e)->field_1b0 = 1;
         if (i == 8) {
             u8* it = YS__ITEM_TABLE__Get(t);
-            if (mode == 1) *(s32*)(e + 432) = 2;
-            *(s32*)(e + 408) = func_00192048(*(u16*)(it + 8));
+            if (mode == 1) ((SprMsg*)e)->field_1b0 = 2;
+            ((SprMsg*)e)->field_198 = func_00192048(((U290ItemEntry*)it)->field_8);
         } else {
             if (i - 4 < 4) YS__MESSAGE__Sprintf(obj + k * 8 + 10904, &D_00374498, 100 - t);
             else YS__MESSAGE__Sprintf(obj + k * 8 + 10904, &D_003744a0, t);
-            *(u8**)(e + 408) = obj + k * 8 + 10904;
+            ((SprMsg*)e)->field_198 = (u32)(obj + k * 8 + 10904);
         }
         k++;
     }
@@ -442,7 +453,7 @@ void Tz__ItemStat__UpdateNewItem(u8* obj, s32 mode, s32 id1, s32 id2, s32 mask) 
         case 6: a = p2[11]; b = p1[11]; break;
         case 7: a = p2[12]; b = p1[12]; break;
         }
-        *(s32*)(d + 0x1b0) = 1;
+        ((dk::SpriteMessageLayout*)d)->field_1b0 = 1;
         if (i - 4 < 4) {
             s32 r;
             if (a < b) r = 6; else r = (b < a) ? 3 : 0;
@@ -455,7 +466,7 @@ void Tz__ItemStat__UpdateNewItem(u8* obj, s32 mode, s32 id1, s32 id2, s32 mask) 
             YS__MESSAGE__Sprintf(obj + m * 8 + 0x2a98, &D_003744a0, a);
         }
         k++;
-        *(u8**)(d + 0x198) = obj + m * 8 + 0x2a98;
+        ((dk::SpriteMessageLayout*)d)->field_198 = (u32)(obj + m * 8 + 0x2a98);
     }
 }
 }  // namespace n00291918
@@ -481,7 +492,7 @@ void func_00291ba8(u8* w, s32 mode, s32 a2, s32 a3, s32 a4, s32 mask) {
     if (mode == 4) return;
     u8* r = func_001a1728(a3, a4);
     s32 base;
-    if ((mode == 2)) base = *(s16*)(w + 11062);
+    if ((mode == 2)) base = ((Tz::ItemStatLayout*)w)->font_seq[11];
     else base = func_00291370(w, 2);
     s32 n = 0;
     u8* q = w + 28;
@@ -501,10 +512,10 @@ void func_00291ba8(u8* w, s32 mode, s32 a2, s32 a3, s32 a4, s32 mask) {
         func_00138c68(o, v, 0);
         s32 val = -1;
         switch (i) {
-        case 0: val = *(u16*)(r + 398); break;
-        case 1: val = *(u16*)(r + 392); break;
-        case 2: val = *(u16*)(r + 394); break;
-        case 3: val = *(u16*)(r + 396); break;
+        case 0: val = ((YsSheet*)r)->ap; break;
+        case 1: val = ((YsSheet*)r)->attack; break;
+        case 2: val = ((YsSheet*)r)->wisdom; break;
+        case 3: val = ((YsSheet*)r)->defence; break;
         case 4: val = r[425]; break;
         case 5: val = r[426]; break;
         case 6: val = r[427]; break;
@@ -514,7 +525,7 @@ void func_00291ba8(u8* w, s32 mode, s32 a2, s32 a3, s32 a4, s32 mask) {
         if ((u32)(i - 4) < 4) YS__MESSAGE__Sprintf((char*)(w + k * 8 + 10904), D_00374498, 100 - val);
         else YS__MESSAGE__Sprintf((char*)(w + k * 8 + 10904), D_003744a0, val);
         n++;
-        *(u8**)(o + 408) = w + k * 8 + 10904;
+        ((dk::SpriteMessageLayout*)o)->field_198 = (u32)(w + k * 8 + 10904);
     }
     YS__SHEET__Free(r);
 }
@@ -589,7 +600,7 @@ void itemstat_calc_ap_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("items
 void itemstat_calc_ap_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
     u8* x = find_or_default_offset(a0, a2);
     u8* y = find_or_default_offset(a0, a3);
-    s32 v = *(u16*)(t0 + 0x18e);
+    s32 v = ((YsSheet*)t0)->ap;
     *a1 = v - x[7] + y[7];
     int_compare_lt2_eq1_gt0(a0, x[7], y[7]);
 }
@@ -603,7 +614,7 @@ void itemstat_calc_strength_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm(
 void itemstat_calc_strength_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
     u8* x = find_or_default_offset(a0, a2);
     u8* y = find_or_default_offset(a0, a3);
-    s32 v = *(u16*)(t0 + 0x188);
+    s32 v = ((YsSheet*)t0)->attack;
     *a1 = v - x[4] + y[4];
     int_compare_lt2_eq1_gt0(a0, x[4], y[4]);
 }
@@ -617,7 +628,7 @@ void itemstat_calc_magic_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) asm("it
 void itemstat_calc_magic_change(s32 a0, s32* a1, s32 a2, s32 a3, u8* t0) {
     u8* x = find_or_default_offset(a0, a2);
     u8* y = find_or_default_offset(a0, a3);
-    s32 v = *(u16*)(t0 + 0x18a);
+    s32 v = ((YsSheet*)t0)->wisdom;
     *a1 = v - x[5] + y[5];
     int_compare_lt2_eq1_gt0(a0, x[5], y[5]);
 }
@@ -748,7 +759,7 @@ void Tz::LoadDataFlush() {
     using namespace n002925c0;
     u8* t = func_00103eb0();
     u8* r = TASK_MANAGER__create_thread(*(u32*)(t + 4), 0, 0x222e0, (void*)func_00292608, 4096);
-    *(void**)(r + 0x30) = (void*)func_00292620;
+    ((TASK*)r)->exit_fn = (u32)func_00292620;
 }
 
 // 00292608 (from src/tozawa/load_data.cpp)

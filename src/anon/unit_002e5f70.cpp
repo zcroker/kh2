@@ -1,6 +1,7 @@
 // Linked unit 0x002e5f28-0x002e7658 (0x2e5f28 is a twin of 0x2e5f70).
 #include "../common/types.h"
 #include "../taito/afp.hpp"
+#include "unit_002e5f70_structs.hpp"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
@@ -20,27 +21,27 @@ namespace n002e5f70 {
 
 void clear_quads_set_flags(void*) asm("clear_quads_set_flags");
 // 0x2e5f28 (gap): twin of Ti__Tim2__Tim2 below (C2/C1 pair)
-extern "C" void func_002e5f28(u8* p) {
-    clear_quads_set_flags(p + 16);
-    clear_quads_set_flags(p + 288);
-    *(u32*)(p + 544) = 0;
-    *(u32*)(p + 548) = 0;
-    *(u32*)(p + 552) = 0;
-    *(u32*)(p + 556) = 0;
-    *(u64*)(p + 560) = 0;
+extern "C" void func_002e5f28(TiTim2* p) {
+    clear_quads_set_flags(p->quads0);
+    clear_quads_set_flags(p->quads1);
+    p->field_220 = 0;
+    p->field_224 = 0;
+    p->field_228 = 0;
+    p->field_22c = 0;
+    p->field_230 = 0;
 }
 /*TARGET 002e5f70*/
 // clear_quads_set_flags
-void Ti__Tim2__Tim2(u8* p) asm("Ti__Tim2__Tim2");
+void Ti__Tim2__Tim2(TiTim2* p) asm("Ti__Tim2__Tim2");
 // clear_quads_set_flags
-void Ti__Tim2__Tim2(u8* p) {
-    clear_quads_set_flags(p + 16);  // clear_quads_set_flags
-    clear_quads_set_flags(p + 288);  // clear_quads_set_flags
-    *(u32*)(p + 544) = 0;
-    *(u32*)(p + 548) = 0;
-    *(u32*)(p + 552) = 0;
-    *(u32*)(p + 556) = 0;
-    *(u64*)(p + 560) = 0;
+void Ti__Tim2__Tim2(TiTim2* p) {
+    clear_quads_set_flags(p->quads0);  // clear_quads_set_flags
+    clear_quads_set_flags(p->quads1);  // clear_quads_set_flags
+    p->field_220 = 0;
+    p->field_224 = 0;
+    p->field_228 = 0;
+    p->field_22c = 0;
+    p->field_230 = 0;
 }
 }  // namespace n002e5f70
 
@@ -226,7 +227,7 @@ u32 Ti__Afp__getData(s32 a0, u32 a1) {  // list_advance_count
     u32 v0 = a1 + 16;
     if (a0 > 0) {
         do {
-            u32 t = *(u32*)(v0 + 12);
+            u32 t = ((Ti::AfpEntry*)v0)->size;
             a0 -= 1;
             v0 = v0 + t;
         } while (a0 != 0);
@@ -240,21 +241,21 @@ namespace n002e64e8 {
 /*TARGET 002e64e8*/
 // 0x002deac0: definition moved into src/anon/unit_002de3c8.cpp
 
-s32 Ti__Afp__find_data_index(u32 a0, u32 a1, u8* a2) asm("Ti__Afp__find_data_index");
+s32 Ti__Afp__find_data_index(u32 a0, u32 a1, Ti::AfpLayout* a2) asm("Ti__Afp__find_data_index");
 // 0x002deac0: definition moved into src/anon/unit_002de3c8.cpp
 
-s32 Ti__Afp__find_data_index(u32 a0, u32 a1, u8* a2) {
-    s32 n = *(s32*)(a2 + 12);
+s32 Ti__Afp__find_data_index(u32 a0, u32 a1, Ti::AfpLayout* a2) {
+    s32 n = a2->count;
     a0 &= 0xff; a1 &= 0xff;
     s32 i = 0;
-    u8* p = a2 + 16;
+    u8* p = (u8*)&a2->first;
     if (n > 0) {
         s32 m = n;
         do {
             n = p[0];
             if (n == a0) { if (p[1] == a1) return i; }
             i++;
-            p += *(s32*)(p + 12);
+            p += ((Ti::AfpEntry*)p)->size;
         } while (i < m);
     }
     return -1;
@@ -263,19 +264,19 @@ s32 Ti__Afp__find_data_index(u32 a0, u32 a1, u8* a2) {
 
 // 002e6540, 002e6598 (were unwritten gaps): find an entry by its two id bytes; time to key position
 namespace n002e6540 {
-u8* gap_002e6540(u32 a0, u32 a1, u8* a2) asm("gap_002e6540");
-u8* gap_002e6540(u32 a0, u32 a1, u8* a2) {
-    s32 n = *(s32*)(a2 + 12);
+u8* gap_002e6540(u32 a0, u32 a1, Ti::AfpLayout* a2) asm("gap_002e6540");
+u8* gap_002e6540(u32 a0, u32 a1, Ti::AfpLayout* a2) {
+    s32 n = a2->count;
     a0 &= 0xff; a1 &= 0xff;
     s32 i = 0;
-    u8* p = a2 + 16;
+    u8* p = (u8*)&a2->first;
     if (n > 0) {
         s32 m = n;
         do {
             n = p[0];
             if (n == a0) { if (p[1] == a1) return p; }
             i++;
-            p += *(s32*)(p + 12);
+            p += ((Ti::AfpEntry*)p)->size;
         } while (i < m);
     }
     return 0;
@@ -595,12 +596,13 @@ void Ti__Afp__Afp(u32* p, u32 b) {
 // 002e7058 (was src/anon/batch_w31.cpp)
 namespace n002e7058 {
 struct Elem64 { u8 d[64]; ~Elem64() {} } __attribute__((aligned(16)));
+struct Afp7058 { u32 field_0; Elem64* elems; };
 /*TARGET 002e7058*/
 // delete[] of an array of 64-byte elements with an empty destructor.
-void Ti__Afp__free_elems(u8* p) asm("Ti__Afp__free_elems");
+void Ti__Afp__free_elems(Afp7058* p) asm("Ti__Afp__free_elems");
 // delete[] of an array of 64-byte elements with an empty destructor.
-void Ti__Afp__free_elems(u8* p) {
-    delete[] *(Elem64**)(p + 4);
+void Ti__Afp__free_elems(Afp7058* p) {
+    delete[] p->elems;
 }
 }  // namespace n002e7058
 
@@ -608,16 +610,17 @@ void Ti__Afp__free_elems(u8* p) {
 namespace n002e70b0 {
 // 64-byte element with an empty destructor; arrays of it get a destructor loop.
 struct Elem64 { u8 d[64] __attribute__((aligned(16))); ~Elem64() {} };
+struct Afp70b0 { u32 field_0; Elem64* elems; };
 /*TARGET 002e70b0*/
 // 0x002daca0: definition moved into src/anon/unit_002da040.cpp
 
 // delete[] of the 64-byte element array.
-void Ti__Afp__dtor(u8* o) asm("Ti__Afp__dtor");
+void Ti__Afp__dtor(Afp70b0* o) asm("Ti__Afp__dtor");
 // 0x002daca0: definition moved into src/anon/unit_002da040.cpp
 
 // delete[] of the 64-byte element array.
-void Ti__Afp__dtor(u8* o) {
-    delete[] *(Elem64**)(o + 4);
+void Ti__Afp__dtor(Afp70b0* o) {
+    delete[] o->elems;
 }
 }  // namespace n002e70b0
 
@@ -759,10 +762,10 @@ namespace n002e73a8 {
 f32 kn__vrandf_range(f32, f32) asm("_Z16kn__vrandf_rangejjjjjjjj");
 /*TARGET 002e73a8*/
 // 0x001a9160: definition moved into src/anon/unit_001a9130.cpp
-void Ti__IntervalVoice__reset_timer(u8* p) asm("Ti__IntervalVoice__reset_timer");
+void Ti__IntervalVoice__reset_timer(TiIntervalVoice* p) asm("Ti__IntervalVoice__reset_timer");
 // 0x001a9160: definition moved into src/anon/unit_001a9130.cpp
-void Ti__IntervalVoice__reset_timer(u8* p) {
-    *(f32*)(p + 0x1c) = kn__vrandf_range(*(f32*)(p + 0x10), *(f32*)(p + 0x14));
+void Ti__IntervalVoice__reset_timer(TiIntervalVoice* p) {
+    p->timer = kn__vrandf_range(p->min, p->max);
 }
 }  // namespace n002e73a8
 
@@ -771,15 +774,16 @@ namespace n002e73d8 {
 /*TARGET 002e73d8*/
 void timer_decrement(u32 a0) asm("_Z15timer_decrementj");
 void timer_decrement(u32 a0) {  // timer_decrement
-    f32 t = *(f32*)(a0 + 28) - dk_vsync_func_frame_time;
-    *(f32*)(a0 + 28) = t;
+    TiIntervalVoice* v = (TiIntervalVoice*)a0;
+    f32 t = v->timer - dk_vsync_func_frame_time;
+    v->timer = t;
     if (t <= 0.0f) {
-        u32 v0 = kn__vrand(*(u32*)(a0 + 8));  // int_to_float_scaled
-        u32 obj = *(u32*)(a0 + 4);
-        u32 t7 = *(u32*)(a0 + 12) + v0;
+        u32 v0 = kn__vrand(v->count);  // int_to_float_scaled
+        u32 obj = v->obj;
+        u32 t7 = v->table + v0;
         u32 vt = *(u32*)obj;
-        u32 a2 = *(u32*)(a0 + 24);
-        VFn73d8 fn = *(VFn73d8*)(vt + 84);
+        u32 a2 = v->arg;
+        VFn73d8 fn = ((VFn73d8*)vt)[21];  // vtable +0x54
         fn(obj, *(u8*)t7, a2);
         Ti__IntervalVoice__reset_timer(a0);
     }
@@ -858,6 +862,7 @@ f32 kn__vrandf(f32) asm("kn__vrandf");
 s32 kn__vrand(s32) asm("kn__vrand");
 // int_to_float_scaled
 typedef void (*Fn84)(u8*, s32, s32);
+struct Voice7568 { Fn84* vt; };  // object with a vtable; slot 21 (+0x54) plays a voice
 /*TARGET 002e7568*/
 // 002e7568: with probability x pick a random entry of the table and apply it
 s32 Ti__play_voice_rand(u8* obj, s32 n, u8* tbl, f32 x) asm("Ti__play_voice_rand");
@@ -868,7 +873,7 @@ s32 Ti__play_voice_rand(u8* obj, s32 n, u8* tbl, f32 x)
     if (x < 1.0f && x < kn__vrandf(1.0f)) return -1;
     s32 a = tbl[0];
     s32 b = tbl[kn__vrand(m) + 1];
-    (*(Fn84*)(*(u8**)obj + 84))(obj, b, a);
+    ((Voice7568*)obj)->vt[21](obj, b, a);
     return b;
 }
 }  // namespace n002e7568

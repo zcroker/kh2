@@ -12,6 +12,8 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "../ryj/pax_obj.hpp"
+#include "../yasui/libys/party_obj.h"
 
 // Globals reached by address (symbols for the shiftable build).
 extern u32 SR_00352b54 asm("D_00352b54");
@@ -233,13 +235,13 @@ struct E16 { u8 d[16]; ~E16() {} } __attribute__((aligned(16)));
 struct Odee { u8 pad[32]; E16 e[2]; static void operator delete(void* p) asm("pax_heap_free_1"); };
 void pax_heap_free_2(void*) asm("pax_heap_free_2");
 /*TARGET 001dee10*/
-void ryj__PAX__free_buffer(u8* p) asm("ryj__PAX__free_buffer");
-void ryj__PAX__free_buffer(u8* p)
+void ryj__PAX__free_buffer(RyjPaxObj* p) asm("ryj__PAX__free_buffer");
+void ryj__PAX__free_buffer(RyjPaxObj* p)
 {
     NoTail keep_frame; // forces jal instead of a sibling call
-    u32 fl = *(u32*)(p + 92);
-    if (fl & 4) delete *(Odee**)(p + 88);
-    else if (fl & 8) pax_heap_free_2(*(void**)(p + 88));
+    u32 fl = p->flags;
+    if (fl & 4) delete (Odee*)p->buffer;
+    else if (fl & 8) pax_heap_free_2(p->buffer);
 }
 }  // namespace n001dee10
 
@@ -693,15 +695,15 @@ namespace n001df9c8 {
 void func_001dc840(u32) asm("func_001dc840");
 void func_001dc978(u32, f32) asm("func_001dc978");
 /*TARGET 001df9c8*/
-void ryj__PAX__MANAGER__system_delete(u8* p) asm("ryj__PAX__MANAGER__system_delete");
-void ryj__PAX__MANAGER__system_delete(u8* p) {
-    u32 f = *(u32*)(p + 92);
+void ryj__PAX__MANAGER__system_delete(RyjPaxObj* p) asm("ryj__PAX__MANAGER__system_delete");
+void ryj__PAX__MANAGER__system_delete(RyjPaxObj* p) {
+    u32 f = p->flags;
     if (f & 0x20) return;
-    *(u32*)(p + 92) = f | 0x20;
-    u8* x = *(u8**)(p + 68);
-    u32 g = *(u32*)(x + 16);
-    if (g & 0x80) func_001dc840(*(u32*)(p + 64));
-    else if (g & 0x40) func_001dc978(*(u32*)(p + 64), (f32)x[5]);
+    p->flags = f | 0x20;
+    RyjPaxDef* x = p->def;
+    u32 g = x->flags;
+    if (g & 0x80) func_001dc840(p->effect);
+    else if (g & 0x40) func_001dc978(p->effect, (f32)x->field_5);
 }
 }  // namespace n001df9c8
 
@@ -785,14 +787,14 @@ V1df* func_001dc670(u32) asm("func_001dc670");
 extern s32 D_00352b50 asm("D_00352b50");
 /*TARGET 001dfca8*/
 // sets the model tint from the light colour, optionally as greyscale
-void ryj__PAX__MANAGER__set_obj_color(u8* self, u8 grey) asm("ryj__PAX__MANAGER__set_obj_color");
+void ryj__PAX__MANAGER__set_obj_color(RyjPaxObj* self, u8 grey) asm("ryj__PAX__MANAGER__set_obj_color");
 // sets the model tint from the light colour, optionally as greyscale
-void ryj__PAX__MANAGER__set_obj_color(u8* self, u8 grey) {
+void ryj__PAX__MANAGER__set_obj_color(RyjPaxObj* self, u8 grey) {
     f32 g = 1.0f;
     f32 r = g;
     f32 b = g;
     if (D_00352b50 == 1) {
-        u8* c = func_001946f0(*(u32*)(self + 72));
+        u8* c = func_001946f0(self->bind);
         r = c[0] * 0.0078125f;
         g = c[1] * 0.0078125f;
         b = c[2] * 0.0078125f;
@@ -802,9 +804,9 @@ void ryj__PAX__MANAGER__set_obj_color(u8* self, u8 grey) {
         g = b;
         r = b;
     }
-    func_001dc670(*(u32*)(self + 64))->x.f = r;
-    func_001dc670(*(u32*)(self + 64))->y.f = g;
-    func_001dc670(*(u32*)(self + 64))->z.f = b;
+    func_001dc670(self->effect)->x.f = r;
+    func_001dc670(self->effect)->y.f = g;
+    func_001dc670(self->effect)->z.f = b;
 }
 }  // namespace n001dfca8
 
@@ -853,14 +855,14 @@ f32* func_001dc670(s32) asm("func_001dc670");
 void dk__Octree__getColorInfo(u8*, QVfe88*) asm("dk__Octree__getColorInfo");
 /*TARGET 001dfe88*/
 // Set an object's colour from a lookup (optionally converted to grey).
-void ryj__PAX__MANAGER__set_bg_color(u8* o, u8 flag) asm("ryj__PAX__MANAGER__set_bg_color");
+void ryj__PAX__MANAGER__set_bg_color(RyjPaxObj* o, u8 flag) asm("ryj__PAX__MANAGER__set_bg_color");
 // Set an object's colour from a lookup (optionally converted to grey).
-void ryj__PAX__MANAGER__set_bg_color(u8* o, u8 flag) {
+void ryj__PAX__MANAGER__set_bg_color(RyjPaxObj* o, u8 flag) {
     QVfe88 v;
-    v = *func_001dc5f8(*(s32*)(o + 0x40));
+    v = *func_001dc5f8(o->effect_s);
     v.y += 100000.0f;
     QVfe88 a;
-    QVfe88* src = func_001dc5f8(*(s32*)(o + 0x40));
+    QVfe88* src = func_001dc5f8(o->effect_s);
     QVfe88 b;
     QVfe88* pb = &b;
     a = *src;
@@ -875,9 +877,9 @@ void ryj__PAX__MANAGER__set_bg_color(u8* o, u8 flag) {
         g = bl;
         r = bl;
     }
-    func_001dc670(*(s32*)(o + 0x40))[0] = r;
-    func_001dc670(*(s32*)(o + 0x40))[1] = g;
-    func_001dc670(*(s32*)(o + 0x40))[2] = bl;
+    func_001dc670(o->effect_s)[0] = r;
+    func_001dc670(o->effect_s)[1] = g;
+    func_001dc670(o->effect_s)[2] = bl;
 }
 }  // namespace n001dfe88
 
@@ -888,12 +890,12 @@ namespace n001dffd8 {
 extern s32 D_00352b50 asm("D_00352b50");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 /*TARGET 001dffd8*/
-s32 ryj__PAX__MANAGER__bind_effect_off(u8* p) asm("ryj__PAX__MANAGER__bind_effect_off");
-s32 ryj__PAX__MANAGER__bind_effect_off(u8* p) {
+s32 ryj__PAX__MANAGER__bind_effect_off(RyjPaxObj* p) asm("ryj__PAX__MANAGER__bind_effect_off");
+s32 ryj__PAX__MANAGER__bind_effect_off(RyjPaxObj* p) {
     if (D_00352b50 != 1) return 0;
     s32 r = 0;
-    if (!YS__OBJ__is_exist(*(u8**)(p + 72)) || (*(u32*)(*(u8**)(p + 72) + 352) & 0x20000000) ||
-        (*(u32*)(*(u8**)(p + 72) + 268) & 0x400))
+    if (!YS__OBJ__is_exist(p->bind_p) || (YS_PARTY(p->bind_p)->flags_160 & 0x20000000) ||
+        (YS_PARTY(p->bind_p)->flags_10c & 0x400))
         r = 1;
     return r;
 }
@@ -904,12 +906,12 @@ namespace n001e0058 {
 // 0x001dced0: definition moved into src/anon/unit_001dbfd8.cpp
 
 void SOUND__destroySe(s32, s32) asm("SOUND__destroySe");
-void ryj__PAX__free_buffer(u8*) asm("ryj__PAX__free_buffer");
-void pax_heap_free(u8*) asm("pax_heap_free");
+void ryj__PAX__free_buffer(RyjPaxObj*) asm("ryj__PAX__free_buffer");
+void pax_heap_free(RyjPaxObj*) asm("pax_heap_free");
 /*TARGET 001e0058*/
-void ryj__PAX__watch(u8* p) asm("ryj__PAX__watch");
-void ryj__PAX__watch(u8* p) {
-    s32 h = *(s32*)(p + 84);
+void ryj__PAX__watch(RyjPaxObj* p) asm("ryj__PAX__watch");
+void ryj__PAX__watch(RyjPaxObj* p) {
+    s32 h = p->se;
     if (h >= 0) SOUND__destroySe(h, 120);
     if (p) {
         ryj__PAX__free_buffer(p);
@@ -928,16 +930,16 @@ s32 ryj__EFFECT__is_draw(u8* p) asm("ryj__EFFECT__is_draw");
 /*TARGET 001e00b0*/
 // 0x001dcc60: definition moved into src/anon/unit_001dbfd8.cpp
 
-void ryj__PAX__update_se_pos(u8* p) asm("ryj__PAX__update_se_pos");
+void ryj__PAX__update_se_pos(RyjPaxObj* p) asm("ryj__PAX__update_se_pos");
 // 0x001dcc60: definition moved into src/anon/unit_001dbfd8.cpp
 
-void ryj__PAX__update_se_pos(u8* p) {
-    if (*(s32*)(p + 84) < 0) return;
-    if (!func_001dc790(*(u32*)(p + 64)) && ryj__EFFECT__is_draw(*(u8**)(p + 64))) {
-        SOUND__setPosSe(*(u32*)(p + 84), func_001dc5f8(*(u32*)(p + 64)));
+void ryj__PAX__update_se_pos(RyjPaxObj* p) {
+    if (p->se < 0) return;
+    if (!func_001dc790(p->effect) && ryj__EFFECT__is_draw(p->effect_p)) {
+        SOUND__setPosSe(p->se, func_001dc5f8(p->effect));
         return;
     }
-    SOUND__setVolume0(*(u32*)(p + 84));
+    SOUND__setVolume0(p->se);
 }
 }  // namespace n001e00b0
 
@@ -958,16 +960,18 @@ void* pax_heap_alloc_2(void* a) {
 
 // 001e0158 (was src/anon/batch_w13.cpp)
 namespace n001e0158 {
-extern u8* D_01d9e340 asm("D_01d9e340");
+typedef void (*VFnP)(void*, void*);
+// Heap object whose first word is its vtable (slot 1 = free).
+struct VHeap { VFnP* vt; };
+extern VHeap* D_01d9e340 asm("D_01d9e340");
 extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 // 0x001dcfb0: definition moved into src/anon/unit_001dbfd8.cpp
 
-typedef void (*VFnP)(void*, void*);
 /*TARGET 001e0158*/
 void pax_heap_free_1(void* a) asm("pax_heap_free_1");
 void pax_heap_free_1(void* a) {
-    u8* o = D_01d9e340;
-    (*(VFnP*)(*(u8**)o + 4))(o, a);
+    VHeap* o = D_01d9e340;
+    o->vt[1](o, a);
 }
 }  // namespace n001e0158
 
@@ -1002,15 +1006,15 @@ void pax_heap_free_2(u32 a0) {
 namespace n001e01e8 {
 /*TARGET 001e01e8*/
 // Replaces value a with b on every list node not flagged 0x200.
-void ryj__PAX__MANAGER__replace_bind(u8* list, u32 a, u32 b) asm("ryj__PAX__MANAGER__replace_bind");
+void ryj__PAX__MANAGER__replace_bind(RyjPaxManager* list, u32 a, u32 b) asm("ryj__PAX__MANAGER__replace_bind");
 // Replaces value a with b on every list node not flagged 0x200.
-void ryj__PAX__MANAGER__replace_bind(u8* list, u32 a, u32 b) {
-    u8* p = *(u8**)(list + 12);
+void ryj__PAX__MANAGER__replace_bind(RyjPaxManager* list, u32 a, u32 b) {
+    RyjPaxObj* p = list->head;
     while (p) {
-        if (!(*(u32*)(*(u8**)(p + 68) + 16) & 0x200)) {
-            if (*(u32*)(p + 72) == a) *(u32*)(p + 72) = b;
+        if (!(p->def->flags & 0x200)) {
+            if (p->bind == a) p->bind = b;
         }
-        p = !p ? (u8*)*(u32*)(list + 12) : *(u8**)(p + 96);
+        p = !p ? (RyjPaxObj*)list->head_u : p->next;
     }
 }
 }  // namespace n001e01e8

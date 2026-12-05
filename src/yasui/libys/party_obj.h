@@ -118,13 +118,18 @@ struct YsPartyObj {
     u32 field_670;              // 0x670
     u8 pad_0x674[0x184];
     u32 flags_7f8;              // 0x7f8
-    u8 pad_0x7fc[0x64];
+    u8 pad_0x7fc[0x834 - 0x7fc];
+    u8 fade_834[4];             // 0x834 YS::FADE sub-object (YS__FADE__start; size unknown)
+    u8 pad_0x838[0x860 - 0x838];
     f32 field_860[4];           // 0x860 vector (jump direction source in YS::ACTION_LKDASH)
-    u8 pad_0x870[0x148];
+    u8 pad_0x870[0x9b8 - 0x870];
     u8* voice;                  // 0x9b8 points at voice_b08 or another voice handle
     u8 pad_0x9bc[0x38];
-    u32 field_9f4;              // 0x9f4 first word of a 20-byte record
-    u8 pad_0x9f8[0xec];
+    union {
+        u32 field_9f4;          // 0x9f4 first word of a 20-byte record
+        u32 rec_9f4[5];         // 0x9f4 the 20-byte record (script attack values; passed to func_00190128)
+    };
+    u8 pad_0xa08[0xae4 - 0xa08];
     s32 field_ae4;              // 0xae4
     f32 field_ae8;              // 0xae8
     u32 field_aec;              // 0xaec
@@ -159,6 +164,7 @@ YS_CHECK_OFFSET(YsPartyObj, field_860, 0x860);
 YS_CHECK_OFFSET(YsPartyObj, field_518, 0x518);
 YS_CHECK_OFFSET(YsPartyObj, field_670, 0x670);
 YS_CHECK_OFFSET(YsPartyObj, field_40, 0x40);
+YS_CHECK_OFFSET(YsPartyObj, fade_834, 0x834);
 YS_CHECK_OFFSET(YsPartyObj, flags_160, 0x160);
 YS_CHECK_OFFSET(YsPartyObj, flags_168, 0x168);
 YS_CHECK_OFFSET(YsPartyObj, field_23c, 0x23c);

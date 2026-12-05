@@ -9,8 +9,13 @@
 
 // One 64-byte member record of a unit group definition.
 struct UgDefEntry {
-    u32 obj;            // 0x00
-    u8 pad_0x04[0x18];
+    u32 obj;            // 0x00 object entry id (func_0016e920 / YS__OBJENTRY__Appear)
+    f32 x;              // 0x04 appear position
+    f32 y;              // 0x08
+    f32 z;              // 0x0c
+    f32 field_10;       // 0x10
+    f32 angle_14;       // 0x14 appear angle is pi minus this
+    f32 field_18;       // 0x18
     u8 kind;            // 0x1c
     u8 field_1d;
     u16 id;             // 0x1e
@@ -36,6 +41,27 @@ struct UgDef {
     u8 pad_0x25[0x07];
     UgDefEntry e[1];    // 0x2c
 };
+
+// Object linked into UnitGroup::list (vtable slot 1 deletes it, next at +0x60).
+struct UgListObj {
+    void (**vt)(void*); // 0x00
+    u8 pad_0x04[0x60 - 0x04];
+    UgListObj* next;    // 0x60
+};
+U199688_CHECK(UgListObj, next, 0x60);
+U199688_CHECK(UgDefEntry, angle_14, 0x14);
+U199688_CHECK(UgDefEntry, kind, 0x1c);
+
+// Path record (YS__UNIT_GROUP__get_path_by_id): 8-byte header, then count 12-byte points.
+struct UgPath {
+    u8 field_0;
+    u8 field_1;
+    u16 count;          // 0x02 number of 12-byte points after the header
+    u8 field_4;
+    u8 id;              // 0x05
+    u8 pad_0x06[2];
+};
+U199688_CHECK(UgPath, id, 0x5);
 
 struct UnitGroup {
     u32 field_0;

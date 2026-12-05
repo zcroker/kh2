@@ -157,7 +157,7 @@ u32 func_0027a990() {
     if (func_00139d78(s0) == 0) {
         return 0;
     }
-    return (u32)(*(u32*)(s0 + 388) == (u32)s1);
+    return (u32)((u32)((dk::SpriteLayout*)s0)->field_184 == (u32)s1);
 }
 }  // namespace n0027a990
 
@@ -229,13 +229,13 @@ void Tz__CmAbility__UpdateIndiAbilityList(void) {
     Tz__ScrollBar__SetPos(camp_menu_scroll_bar, func_0028b038(camp_menu_list_sel));
     s32 k = func_002570a0(16);
     func_00138c10(o, func_00257140(0));
-    *(s32*)(o + 408) = func_00192048(*(u16*)(cmability_get_item_entry(k) + 8));
+    ((dk::SpriteMessageLayout*)o)->field_198 = func_00192048(*(u16*)(cmability_get_item_entry(k) + 8));
     o = w + 2068;
-    *(s32*)(o + 408) = YS__MESSAGE__Sprintf(w + 0xb170, &D_00373de0, ((E27aaa0*)(cm_ability_work + 16))[k].b);
+    ((dk::SpriteMessageLayout*)o)->field_198 = YS__MESSAGE__Sprintf(w + 0xb170, &D_00373de0, ((Tz::CmAbilityData*)cm_ability_work)->entry[k].field_5);
     cmability_split_type_index(func_002570a0(15), &a, &b);
     s32 f = Tz__CmAbility__Cur2AbiltyType();
     s32 m = func_002570a0(16);
-    s8 t = ((E27aaa0*)(cm_ability_work + 16))[m].a;
+    s8 t = ((Tz::CmAbilityData*)cm_ability_work)->entry[m].field_4;
     s32 n;
     if (a != 0) goto two;
     n = 2;
@@ -496,8 +496,8 @@ void Tz__CmAbility__CreateGauge(void) {
         s32 id = D_0035f3d4;
         func_0028d980(w, id, D_0035ef68, D_0035ef64, camp_menu_lay, 272, 273, -1, 0);
         H1881* h = cm_ability_work;
-        s32 a2 = h->h4; s32 a3 = h->h2; *(s32*)(w + 408) = YS__MESSAGE__Sprintf(h->body, D_00373de8, a2, a3);
-        *(s32*)(w + 432) = 1;
+        s32 a2 = h->h4; s32 a3 = h->h2; ((dk::SpriteMessageLayout*)w)->field_198 = YS__MESSAGE__Sprintf(h->body, D_00373de8, a2, a3);
+        ((dk::SpriteMessageLayout*)w)->field_1b0 = 1;
         u8* w2 = base + 0xb504;
         func_0028d8c0(w2, id + 1, D_0035ef68, D_0035ef64, camp_menu_lay, 269, -1, 100);
         func_0028dcc0(w2, w);
@@ -538,15 +538,15 @@ void Tz__CmAbility__UpdateGauge(s32 arg0) {
     u8* w = func_00257770();
     u8* o = w + 0xb350;
     func_00139d78(o);
-    if (((s8*)cm_ability_work)[7] == 0) {
+    if (((Tz::CmAbilityData*)cm_ability_work)->field_7 == 0) {
         func_00139570(w + 0xb504);
         func_00139570(w + 0xb6b8);
         return;
     }
-    s32 cur = *(s16*)(cm_ability_work + 4);
-    s32 max = *(s16*)(cm_ability_work + 2);
+    s32 cur = ((Tz::CmAbilityData*)cm_ability_work)->cur;
+    s32 max = ((Tz::CmAbilityData*)cm_ability_work)->max;
     f32 fmax = max;
-    *(s32*)(o + 0x198) = YS__MESSAGE__Sprintf(cm_ability_work + 652, &D_00373de8, cur, max);
+    ((dk::SpriteMessageLayout*)o)->field_198 = YS__MESSAGE__Sprintf((u8*)((Tz::CmAbilityData*)cm_ability_work)->msg, &D_00373de8, cur, max);
     f32 r1 = (f32)cur / fmax;
     if (1.0f < r1) r1 = 1.0f;
     cmability_split_type_index(func_002570a0(15), &la, &lb);
@@ -626,13 +626,13 @@ void func_0027b548(u32 a0) {
 
     if (s0 != 0) {
         idx += 1;
-        if (!(idx < (s8)*(s8*)(cm_ability_work + 6))) {
+        if (!(idx < (s8)((Tz::CmAbilityData*)cm_ability_work)->count)) {
             idx = 0;
         }
     } else {
         idx -= 1;
         if (idx < 0) {
-            idx = (s8)*(s8*)(cm_ability_work + 6) - 1;
+            idx = (s8)((Tz::CmAbilityData*)cm_ability_work)->count - 1;
         }
     }
 
@@ -866,7 +866,7 @@ void func_0027b960(u32 a0, u32 a1, s32 a2, u32 a3, u8* o)
             if (cm_ability_work->e[v].kind < 0) return;
             if (cm_ability_work->e[v].on == 0) return;
             u8* seq = o + 24;
-            YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, b + k * 4 + 0xb110, *(u32*)(o + 424), 1);
+            YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, b + k * 4 + 0xb110, ((dk::SpriteMessageLayout*)o)->field_1a8, 1);
             dk__Sprite__getPosAddOffset(o, &x, &y);
             getSeqActiveXY(o, &w, &h);
             w += GetParamX(seq) + x;
@@ -887,7 +887,7 @@ void func_0027b960(u32 a0, u32 a1, s32 a2, u32 a3, u8* o)
             if (GetItemTbl(p16)) return;
             u8* t = Tz__CmCustom__GetFriendInfo(4, -1);
             u8* seq = o + 24;
-            u32 m = *(u32*)(o + 424);
+            u32 m = ((dk::SpriteMessageLayout*)o)->field_1a8;
             YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, func_00192048(*(u16*)(t + v * 8 - 8)), m, 1);
             dk__Sprite__getPosAddOffset(o, &x, &y);
             getSeqActiveXY(o, &w, &h);
@@ -1243,11 +1243,11 @@ s32 Tz__CmAbility__SelCheck(s32 id) {
     if (id == -6) return ability_entry_selectable(h);
     if ((u32)(id + 11) < 2) {
         s32 r = 0;
-        if (*(s8*)(cm_ability_work + 6) >= 2) r = 1;
+        if (((Tz::CmAbilityData*)cm_ability_work)->count >= 2) r = 1;
         return r;
     }
     if (id == -5) return 1;
-    if (*(s8*)(cm_ability_work + id * 8 + 17) != 0 && a == 0) return ability_entry_selectable(h);
+    if (((Tz::CmAbilityData*)cm_ability_work)->entry[id].field_5 != 0 && a == 0) return ability_entry_selectable(h);
     return 0;
 }
 }  // namespace n0027c3e0
