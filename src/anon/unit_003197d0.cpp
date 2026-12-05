@@ -1191,8 +1191,8 @@ namespace n0031a9d8 {
 
 /* 0031a9d8: out-of-line implicit operator= of a polymorphic 0xb0-byte class (vptr skipped).
    Levels up to 0x88 are copied by the inherited operator=; the last level copies a0/a8 first,
-   then the rest. The empty asm with "m" inputs keeps the last group's loads after the a0/a8
-   stores (no code emitted). */
+   then the rest. The rest is read through a word view of s: those loads are not field
+   accesses, so the scheduler keeps them after the a0/a8 stores. */
 struct P3 { s32 a, b, c; };
 struct P6 { s32 v[6]; };
 struct L1 { virtual void f(); s32 a04, a08, a0c; };
@@ -1207,8 +1207,9 @@ C0031a9d8* func_0031a9d8(C0031a9d8* d, C0031a9d8* s) asm("func_0031a9d8");
 C0031a9d8* func_0031a9d8(C0031a9d8* d, C0031a9d8* s) {
     *(M4_0*)d = *(M4_0*)s;
     s32 a0 = s->fa0, a8 = s->fa8; d->fa0 = a0; d->fa8 = a8;
-    C0031a9d8* q; asm("" : "=r"(q) : "0"(s), "m"(d->fa0), "m"(d->fa8));
-    s32 xac = q->fac, x90 = q->f90, x94 = q->f94, x98 = q->f98, x9c = q->f9c, xa4 = q->fa4, x8c = q->f8c;
+    const s32* w = (const s32*)s;
+    s32 xac = w[0xac / 4], x90 = w[0x90 / 4], x94 = w[0x94 / 4], x98 = w[0x98 / 4], x9c = w[0x9c / 4], xa4 = w[0xa4 / 4], x8c = w[0x8c / 4];
+
     d->f8c = x8c; d->f90 = x90; d->f94 = x94; d->f98 = x98; d->f9c = x9c; d->fa4 = xa4; d->fac = xac;
     return d; }
 }  // namespace n0031a9d8
