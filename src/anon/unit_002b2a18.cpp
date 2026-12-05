@@ -321,12 +321,10 @@ void Tz__JmPuzzle__DrawMess(s32 a0, s32 a1, s32 a2)
   {
     h = n;
   }
-  w = w * m;
   y = m;
-  a1 -= w;
+  a1 -= w * m;
   q = func_001aae68(3);
-  /* $14 (t6) pin: the original loads q+20 into t6 */
-  { register s32 t asm("$14") = ((JmMsgRect*)q)->field_14; y = (y - h) - t; }
+  y = (y - h) - ((JmMsgRect*)q)->field_14;
   y = (y < 0) ? 0 : y;
   YS__MESSAGEDRAW__MESSAGEDRAW(buf, 3, func_00192048(20298), h, 0);
   new_var = &a1;

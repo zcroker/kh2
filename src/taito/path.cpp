@@ -493,7 +493,7 @@ QW_w1517* Ti__Path__get_current_dir(QW_w1517* a0, u32 a1) {
 }
 }  // namespace n002cbf08
 
-// ---- 002cbf70 from src/anon/batch_w3731_nsa.cpp
+// ---- 002cbf70 from src/anon/batch_w3731_nsa.cpp (const parameters replace the $6 pin and empty asm)
 namespace n002cbf70 {
 struct V2cbf70 {
     f32 x, y, z, w;
@@ -547,13 +547,9 @@ void Ti__Path__reverse_way(Path2cbf70*, V2cbf70*) asm("Ti__Path__reverse_way");
 void Ti__Path__reset_current(Path2cbf70*, V2cbf70*, f32) asm("Ti__Path__reset_current");
 f32 fabsf(f32) asm("fabsf");
 s32 Ti__Path__get_next_pos(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist) asm("Ti__Path__get_next_pos");
-s32 Ti__Path__get_next_pos(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist)
+s32 Ti__Path__get_next_pos(Path2cbf70* const p, V2cbf70* const out, V2cbf70* const pos, const f32 dist)
 {
-    V2cbf70* pos; asm("" : "=r"(pos));
     __typeof__(p->mode) m = p->mode;
-    register V2cbf70* a asm("$6") = pos0;
-    asm volatile("" : : "r"(a), "r"(m), "r"(pos));
-    pos = a;
     if (m) {
         if (p->n < 2) return 0;
         if ((f32)get_sum_fields_minus1(p) - 1.0f < p->t) return 0;

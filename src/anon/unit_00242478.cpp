@@ -2357,6 +2357,11 @@ s32 func_00139d78(u32) asm("func_00139d78");
 void func_0023e9b0(VO*, s32, u32) asm("func_0023e9b0");
 void func_0023e690(VO*, s32, s32, s32) asm("func_0023e690");
 extern Hd* D_0035ed38 asm("D_0035ed38");
+static inline void SetXyz(VO* p, f32 a, f32 b, f32 c) {
+    func_0023e858(p, 0, a);
+    func_0023e8b8(p, 0, b);
+    func_0023e8d8(p, 0, c);
+}
 /*TARGET 00245968*/
 void Tz__HECO__CreateObj(void) asm("Tz__HECO__CreateObj");
 void Tz__HECO__CreateObj(void) {
@@ -2370,12 +2375,8 @@ void Tz__HECO__CreateObj(void) {
     VO* o = func_00287dc0();
     func_0023d808(o, 30008);
     ((VFn6)o->vt[6])(o, 0, id | 0x20000000, 134, 2, x, y);
-    func_0023e858(o, 0, f);
-    func_0023e8b8(o, 0, 0.0f);
-    func_0023e8d8(o, 0, 22.0f);
-    register s32 r4 asm("$4");
-    Hd* h;
-    asm("" : "=r"(h) : "0"(D_0035ed38), "r"(r4));
+    SetXyz(o, f, 0.0f, 22.0f);
+    Hd* h = D_0035ed38;
     func_00139d78(h->f8);
     u32 v = h->f8;
     func_0023e9b0(o, 0, v);

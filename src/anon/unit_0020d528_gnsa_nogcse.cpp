@@ -1,8 +1,10 @@
 // 0020d528 pppSnoMdlDttNormDrawPacket: GS packet builder around two hand-written VU0 blocks.
 // Flags: -G0 -g -fno-strict-aliasing -fno-gcse (file name suffix _gnsa_nogcse).
-// less-asm: the VU0 code is inline asm and hard-codes the packet pointer in $4, so pkt is pinned to $4.
-// Notes: pkt points at 224-byte packet halves, so "pkt++" is a single in-place addiu on the pinned register
+// less-asm: the VU0 code is inline asm. The packet pointer goes in as an operand; the allocator puts it in $4.
+// Notes: pkt points at 224-byte packet halves, so "pkt++" is a single in-place addiu
 //   (an assignment "pkt = pkt + 1" goes through a temporary and costs one more insn in the first block's schedule).
+//   In the loop, pkt itself takes p24 (no temporary), so it stays in $4 for the call.
+//   'fail' is "=&r": the asm writes it before it reads its last inputs, so it must not share an input register.
 //   'type' is a 1-byte struct so the loop-bottom reload keeps its own register.
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));
@@ -69,7 +71,7 @@ union U8 { u8 u; s8 s; };
 struct Pk { u64 d[28]; };
 void pppSnoMdlDttNormDrawPacket(Pm* pm, u8 flag)
 {
-    register Pk* pkt asm("$4");
+    Pk* pkt;
     PmHdr*  hdrs;
      s32 half;
     u8* h = pm->p28;
@@ -137,10 +139,9 @@ void pppSnoMdlDttNormDrawPacket(Pm* pm, u8 flag)
         hdrs = (PmHdr*)((u8*)t + n * 28);
         for (; n > 0; n--, t++) {
         void* x272 = (u8*)s + 272;
-            Pk* q0 = (Pk*)pm->p24;
-            if (!half) q0++;
+            pkt = (Pk*)pm->p24;
+            if (!half) pkt++;
             half ^= 1;
-            pkt = q0;
             S3* a;
             a = &p56[t->i12]; s->v96[0] = a->x; s->v96[1] = a->y; s->v96[2] = a->z;
             a = &p56[t->i14]; s->v112[0] = a->x; s->v112[1] = a->y; s->v112[2] = a->z;
@@ -197,7 +198,7 @@ void pppSnoMdlDttNormDrawPacket(Pm* pm, u8 flag)
                 "\tvminix.y $vf31, $vf14, $vf14x\n\tvminiy.z $vf31, $vf14, $vf31y\n\tvftoi4.wxyz $vf31, $vf31\n\tsqc2 $vf31, 240(%[s])\n"
                 "\tadd %[f], $0, $0\n"
                 "9:\n\t.set reorder"
-                : [f] "=r"(fail)
+                : [f] "=&r"(fail)
                 : [s] "r"(s), [q] "r"(pq), [a] "r"(i64), [b] "r"(i68), [c] "r"(i36), [x] "r"(x272)
                 : "$2", "memory");
 

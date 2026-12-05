@@ -4023,6 +4023,7 @@ u32 func_00217d80(Mdl* m_, u128* src) {
     register u8* nrm asm("$23");
     u8* vtx;
     register u8* nout asm("$22");
+    u8* o;
     register Prim* prim asm("$24");
     u32 flags;
     s32 i;
@@ -4282,7 +4283,7 @@ u32 func_00217d80(Mdl* m_, u128* src) {
         if (m->nnrm != 0) {
             if (!(flags & 0x20)) {
                 u128 mtx[4];
-                register u8* o asm("$17") = w->nrmOut;
+                o = w->nrmOut;
                 register s32 n asm("$19");
                 register u8* p asm("$15");
                 func_00224600(mtx, h->m40, h->m44);
@@ -4351,7 +4352,6 @@ u32 func_00217d80(Mdl* m_, u128* src) {
         vtx = w->vtxOut;
     } else {
         register u8* o1 asm("$18");
-        u8* o2;
         register s32 n asm("$16");
         void* pa;
         void* pb;
@@ -4363,7 +4363,7 @@ u32 func_00217d80(Mdl* m_, u128* src) {
         o1 = vtx;
         asm volatile("");
         n = m->nvtx;
-        o2 = nout;
+        o = nout;
         pb = h->mtx36;
         pc = h->m40;
         pd = h->m44;
@@ -4542,7 +4542,7 @@ u32 func_00217d80(Mdl* m_, u128* src) {
                 "bgtz %[r_s0],1b\n"
                 "nop\n"
                 ".set at\n.set reorder"
-                : [r_s3] "+r" (pos), [r_s7] "+r" (nrm), [r_s2] "+r" (o1), [r_s1] "+r" (o2), [r_s0] "+r" (n)
+                : [r_s3] "+r" (pos), [r_s7] "+r" (nrm), [r_s2] "+r" (o1), [r_s1] "+r" (o), [r_s0] "+r" (n)
                 :
                 : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "memory");
         }
