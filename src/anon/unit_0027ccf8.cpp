@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "../harata/libdk/sprite_obj.h"
 extern "C" {
 extern s32 D_0035f3d4;
 extern s32 D_0035ef68;
@@ -39,7 +40,7 @@ void Tz__CmConfig__CreateList(void) {
         func_00138c68(e, 0, i * h);
         func_00139620(e);
         func_00139688(e);
-        *(s32*)(e + 0x1b0) = 2;
+        ((DkSpriteMessage*)e)->align_type = 2;
     }
     const s16* tb = D_00373f08;
     const s16* tb2 = D_00373f08;
@@ -60,9 +61,9 @@ void Tz__CmConfig__CreateList(void) {
             func_00138c68(e, w * c, i * h);
             func_00139620(e);
             func_00139688(e);
-            *(s32*)(e + 0x19c) = hh;
-            *(s32*)(e + 0x1a0) = 0;
-            *(s32*)(e + 0x1b0) = 2;
+            ((DkSpriteMessage*)e)->field_19c = hh;
+            ((DkSpriteMessage*)e)->field_1a0 = 0;
+            ((DkSpriteMessage*)e)->align_type = 2;
         }
     }
     for (i = 0; i < 4; i++) arr[i] = D_0035ef6c;

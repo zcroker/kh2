@@ -15,6 +15,7 @@
 #include "../sasa/event.hpp"
 #include "../tozawa/menu_sound.hpp"
 #include "./unit_00232f08_structs.hpp"
+#include "../yasui/libys/obj_obj.h"
 
 // 00232f08 (was src/anon/match_00232f08_mam.cpp)
 namespace n00232f08 {
@@ -172,12 +173,13 @@ void sa__EVENT__motion_read_set(char* name, s32 type, s32 id, s32 d, s32 flag) {
 namespace sa { // method 00233280
 /*TARGET 00233280*/
 void EVENT::setActorParam(YS::OBJ* obj) {
-    u32 v0 = *(u32*)((u32)this + 264);
-    u32 v1 = *(u32*)((u32)this + 1896);
+    YsObj* o = (YsObj*)this;  // the flags written are YS::OBJ fields of this
+    u32 v0 = o->flags_108;
+    u32 v1 = o->flags_768;
     v0 |= 0x40000003u;
     v1 |= 0x6010u;
-    *(u32*)((u32)this + 264) = v0;
-    *(u32*)((u32)this + 1896) = v1;
+    o->flags_108 = v0;
+    o->flags_768 = v1;
     (void)obj;
 }
 }  // sa

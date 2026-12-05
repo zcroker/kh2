@@ -219,6 +219,15 @@ u32 func_0026ad68(u32 a0, u32 a1) {
 }  // namespace n0026ad68
 
 // 0026ae20 (was src/anon/auto80_199_queue.cpp)
+// Equipment slots of a party member record (CmPartyInfo27::field_244).
+struct CmEquipSlots26a {
+    u8 pad_0x0[0x14];
+    u16 armor[8];           // 0x14 cmequip_set_armor slots (item id, 0 = empty)
+    u16 accessory[1];       // 0x24 cmequip_set_accessory slots; count not known
+};
+typedef char check_CmEquipSlots26a_armor[(offsetof(CmEquipSlots26a, armor) == 0x14) ? 1 : -1];
+typedef char check_CmEquipSlots26a_accessory[(offsetof(CmEquipSlots26a, accessory) == 0x24) ? 1 : -1];
+
 namespace n0026ae20 {
 /*TARGET 0026ae20*/
 u32 cmequip_set_armor(u32 a0, u32 a1) asm("_Z17cmequip_set_armorjj");
@@ -230,10 +239,9 @@ u32 cmequip_set_armor(u32 a0, u32 a1) {
     u32 ptr = func_00281180(cm_top_party_info, t);
     u32 base = ((CmPartyInfo27*)ptr)->field_244;
 
-    s0 = s0 << 1;
-    s0 = s0 + base;
+    CmEquipSlots26a* m = (CmEquipSlots26a*)base;
 
-    u32 cur = *(u16*)(s0 + 20);
+    u32 cur = m->armor[s0];
     if (cur == s1) {
         return 0;
     }
@@ -242,7 +250,7 @@ u32 cmequip_set_armor(u32 a0, u32 a1) {
         YS__ITEM__Get(cur, 100, 0);
     }
 
-    *(u16*)(s0 + 20) = (u16)s1;
+    m->armor[s0] = (u16)s1;
     if (s1 != 0) {
         func_001a3458(s1, 100);
     }
@@ -263,10 +271,9 @@ u32 cmequip_set_accessory(u32 a0, u32 a1) {
     u32 ptr = func_00281180(cm_top_party_info, t);
     u32 base = ((CmPartyInfo27*)ptr)->field_244;
 
-    s0 = s0 << 1;
-    s0 = s0 + base;
+    CmEquipSlots26a* m = (CmEquipSlots26a*)base;
 
-    u32 cur = *(u16*)(s0 + 36);
+    u32 cur = m->accessory[s0];
     if (cur == s1) {
         return 0;
     }
@@ -275,7 +282,7 @@ u32 cmequip_set_accessory(u32 a0, u32 a1) {
         YS__ITEM__Get(cur, 100, 0);
     }
 
-    *(u16*)(s0 + 36) = (u16)s1;
+    m->accessory[s0] = (u16)s1;
     if (s1 != 0) {
         func_001a3458(s1, 100);
     }

@@ -2,6 +2,8 @@
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
+#include "./tiny_auto80_queue_objs.hpp"
+#include "./unit_0023f5b8_mcard.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
@@ -499,7 +501,7 @@ void Tz__Ending__Setup(void)
     n = func_00192b30(YS__MESSAGE__Sprintf(p, D_00374338, st[1]));
     func_00192c90(func_00192048(0xcc20), p + n);
     p = ending_work->buf[4];
-    n = func_00192b30(YS__MESSAGE__Sprintf(p, D_00374338, *(u16*)(func_001058e8() + 0x3db2)));
+    n = func_00192b30(YS__MESSAGE__Sprintf(p, D_00374338, ((McSaveBuf*)func_001058e8())->field_3db2));
     func_00192c90(func_00192048(0xcc20), p + n);
 
     best = -1;
@@ -602,7 +604,7 @@ s32 Tz__Ending__Control(void) {
     Tz__MenuBase__SaveMode();  // copy_globals_3words
     if (func_00287db0()) {
         if (D_0035f2d4 == 2 && Tz__Ending__isExistAll()) {
-            if ((*(s32*)(func_0014aba8() + 252) ^ 4) == 0) Tz__Ending__LeaveAll();
+            if ((((Obj_0014aba8*)func_0014aba8())->v252 ^ 4) == 0) Tz__Ending__LeaveAll();
             return 0;
         }
         if (Tz__Ending__isExistAll()) return 0;
@@ -633,8 +635,8 @@ void func_00287cc0(s32) asm("func_00287cc0");
 void func_00284fd8(void) asm("func_00284fd8");
 void func_00284fd8(void) {
     u8* v = func_00167f18(0);
-    if (*(s32*)(ending_work + 824) != 8) return;
-    u64 fl = *(u64*)(v + 8);
+    if (((DkSprite*)(ending_work + 436))->anim != 8) return;
+    u64 fl = ((Ta80Obj167f18*)v)->field_8;
     if (fl & 4) {
         func_00242618(8, 1);
         Tz__Ending__CreateWin(0xceca, 0);

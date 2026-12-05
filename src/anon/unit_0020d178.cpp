@@ -1,5 +1,6 @@
 // Linked unit 0x0020d178-0x0020d1d0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
+#include "unit_001e8ac8_ppp.h"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
 #include "../harata/libdk/ft4.hpp"
@@ -29,17 +30,22 @@ u32 pppSnoScaleAllCon(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0020d1a0 (was gap, written for the unit)
 namespace n0020d1a0 {
+// Work area (at PppPObj8ac8::work + program offset) cleared by these two programs.
+struct PppWork0d1a0 {
+    u64 field_0;  // 0x0
+    u32 field_8;  // 0x8
+};
 void func_0020d1a0(u8* self, u8* t) asm("func_0020d1a0");
 void func_0020d1a0(u8* self, u8* t) {
-    u8* b = self + **(s32**)(t + 12);
-    *(u64*)(b + 160) = 0;
-    *(u32*)(b + 168) = 0;
+    PppWork0d1a0* w = (PppWork0d1a0*)(((PppPObj8ac8*)self)->work + **(s32**)(t + 12));
+    w->field_0 = 0;
+    w->field_8 = 0;
 }
 void func_0020d1b8(u8* self, u8* t) asm("func_0020d1b8");
 void func_0020d1b8(u8* self, u8* t) {
-    u8* b = self + **(s32**)(t + 12);
-    *(u64*)(b + 160) = 0;
-    *(u32*)(b + 168) = 0;
+    PppWork0d1a0* w = (PppWork0d1a0*)(((PppPObj8ac8*)self)->work + **(s32**)(t + 12));
+    w->field_0 = 0;
+    w->field_8 = 0;
 }
 }  // namespace n0020d1a0
 

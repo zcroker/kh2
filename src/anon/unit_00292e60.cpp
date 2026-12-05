@@ -887,7 +887,7 @@ void JmInfo::Exit() {
     }
     if (D_0035f574 != 0) {
         u32 p = D_0035f574;
-        ((void (*)(u32))(*(u32*)(*(u32*)p + 4)))(p);
+        ((void (*)(u32))(((u32*)*(u32*)p)[1]))(p);  // vtable slot 1
         D_0035f574 = 0;
     }
     if (D_0035f578 != 0) {
@@ -1139,7 +1139,7 @@ u32 test_bit_global_array(u32 a0) asm("_Z21test_bit_global_arrayj");
 // 0x001aa6f0: definition moved into src/anon/unit_001a9130.cpp
 
 u32 test_bit_global_array(u32 a0) {  // test_bit_global_array
-    u32 bit = *(u16*)(a0 + 4);
+    u32 bit = ((Ta80BitIdx*)a0)->bit;
     return (D_0035f578[bit >> 5] & (1 << (bit & 31))) != 0;
 }
 }  // namespace n002943b0
@@ -1165,7 +1165,7 @@ s32 func_001a3570(u16) asm("func_001a3570");
 s32 Tz__JmInfo__isEnableDiagram(u16* p) asm("Tz__JmInfo__isEnableDiagram");
 s32 Tz__JmInfo__isEnableDiagram(u16* p) {
     s32 r = 0;
-    if (*(s8*)(p + 3) != 2) { if (func_00181500(p[0])) r = 1; }
+    if (((Tz::JmDiagramDataInfo*)p)->type != 2) { if (func_00181500(p[0])) r = 1; }
     else r = func_001a3570(p[0]) > 0;
     if (p[1] && func_00181500(p[1])) r = 0;
     return r;
@@ -1683,7 +1683,7 @@ void Tz__JmWorldSel__CreateGra(u8 flag) {
                 func_00139620(p);
                 a2 += 416;
                 o[0x452d] = 1;
-                *(u32*)(o + 0x4468) |= 8;
+                ((DkSprite*)(o + 0x4398))->seq.flags.w |= 8;
                 s32 cc = cnt++;
                 o += 408;
                 func_0028dcc0(p, func_002891b8(jiminy_list_sel, cc));

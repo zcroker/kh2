@@ -2,6 +2,7 @@
 #include "../common/types.h"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
+#include "./tiny_auto80_queue_objs.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
@@ -60,7 +61,7 @@ void Tz__MenuBasic__Init(void) {
     g334 = r;
     Alloc* a = (Alloc*)h->a;
     u8* p = (u8*)a->vt->alloc(a, 0x198, 0);
-    *(s32*)(p + 0xC) = 0;
+    ((DkSprite*)p)->flags = 0;
     *(void**)p = dk_sprite_vtable;
     func_00239700(p + 0x18);
     D_0035f338 = p;
@@ -71,7 +72,7 @@ void Tz__MenuBasic__Init(void) {
     YI__LAYOUT__LAYOUT(r);
     D_0035f340 = r;
     D_0035f328 = 0;
-    TASK_MANAGER__create_thread(*(s32*)(func_00103eb0() + 4), 0, 0x7CE, D_00288308, 0x1000);
+    TASK_MANAGER__create_thread(((Ta80Sys*)func_00103eb0())->task_mgr, 0, 0x7CE, D_00288308, 0x1000);
 }
 }  // namespace n002880b8
 
@@ -333,7 +334,7 @@ void Tz__MenuBasic__StartFade(void (*cb)()) {
     u8* img = GetImage(D_0035f33c, 0);
     img[400] = on;
     dk__Sprite__create(D_0035f338.c, 30036, seq, img, 5, 0);
-    *(s32*)(D_0035f338.c + 392) = on;
+    ((DkSprite*)D_0035f338.c)->sq_num = on;
     D_0035f338.o->sub.set(8);
     D_0035f338.c[405] = on;
     D_0035f344 = cb;
@@ -358,7 +359,7 @@ void MenuBasic::EndFade(void (*cb)()) {
 
     func_00139d78(D_0035f338);
     func_00138c10(D_0035f338, 4);
-    *(u32*)(D_0035f338 + 392) = 0xFFFFFFFFu;
+    ((DkSprite*)D_0035f338)->sq_num = 0xFFFFFFFFu;
     D_0035f344 = s1;
 }
 }  // Tz

@@ -61,6 +61,18 @@ extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s16 D_00373502 asm("D_00373502");
 extern u8 D_0035f0e8 asm("D_0035f0e8");
 struct Num { s16 n;  };
+// Tz::CmStat work (cm_stat_work) as seen by SetupHelp.
+struct CmStatWork264 {
+    u8 pad_0x0[0x18];
+    u32 field_18;           // 0x18 bit per entry (idx 0..19); set bits are counted as selectable
+    u8 pad_0x1c[4];
+    u8 field_20;            // 0x20 cleared by SetupHelp
+    u8 pad_0x21[0x524 - 0x21];
+    u8 field_524[20][32];   // 0x524 per-entry text buffers (cleared, given to the entry sprites)
+};
+typedef char check_CmStatWork264_field_18[(offsetof(CmStatWork264, field_18) == 0x18) ? 1 : -1];
+typedef char check_CmStatWork264_field_20[(offsetof(CmStatWork264, field_20) == 0x20) ? 1 : -1];
+typedef char check_CmStatWork264_field_524[(offsetof(CmStatWork264, field_524) == 0x524) ? 1 : -1];
 /*TARGET 00264be0*/
 void Tz__CmStat__SetupHelp(void) asm("Tz__CmStat__SetupHelp");
 void Tz__CmStat__SetupHelp(void) {
@@ -76,7 +88,7 @@ void Tz__CmStat__SetupHelp(void) {
     func_0028d8c0(base, top - 1, D_0035ef68, D_0035ef64, camp_menu_lay, 320, 321, 0);
     curId = top + 1;
     fadeId = top + 2;
-    *(u8*)(cm_stat_work + 0x20) = 0;
+    ((CmStatWork264*)cm_stat_work)->field_20 = 0;
     memset(cm_stat_work + 0x524, 0, 0x280);
     col = D_00373502;
     for (i = 0; i < 2; i++) {
@@ -96,19 +108,19 @@ void Tz__CmStat__SetupHelp(void) {
             s32 px = func_0023aa18(item + 0x18);
             s32 py = func_0023aa38(item + 0x18);
             func_00138c10(item, nums[0].n);
-            *(u32*)(item + 0x198) = 0;
+            ((DkSpriteMessage*)item)->text = 0;
             func_0028d980(cur, curId, D_0035ef68, D_0035ef64, camp_menu_lay, func_00257140(2), -1, -1, 0);
             func_0028dcc0(cur, item);
             func_00139620(cur);
             func_001395f8(cur);
-            *(u32*)(cur + 0x1B0) = 1;
+            ((DkSpriteMessage*)cur)->align_type = 1;
             func_00138c68(cur, px, py);
             *(void**)(cur + 0x198) = (void*)(cm_stat_work + idx * 32 + 0x524);
             u32 fade = base + idx * 0x198 + 0x87D0;
             func_0028d8c0(fade, fadeId, D_0035ef68, D_0035ef64, camp_menu_lay, D_0035ef6c, -1, 0);
             func_0028dcc0(fade, item);
             func_00138c68(fade, px, py);
-            if (*(u32*)(cm_stat_work + 0x18) & (1 << idx)) cnt++;
+            if (((CmStatWork264*)cm_stat_work)->field_18 & (1 << idx)) cnt++;
         }
         Tz__Select__SetSelectMax(sel, cnt);
     }

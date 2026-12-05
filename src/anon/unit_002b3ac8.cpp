@@ -121,6 +121,13 @@ s32 Tz__JmPuzzle__SelCheck(s32 a) {
 
 // 002b3c38 (was src/anon/batch_w78.cpp)
 namespace n002b3c38 {
+// One 4-byte piece slot of the puzzle save area (func_002a9d68); 48 slots per puzzle image.
+struct JmSlot3c38 { s8 c0; s8 c1; s8 c2; s8 c3; };
+struct JmSav3c38 {
+    u8 pad_0x0[0x1e8];
+    JmSlot3c38 slot[1];     // 0x1e8 [image * 48 + grid index]
+};
+typedef char check_JmSav3c38_slot[(offsetof(JmSav3c38, slot) == 0x1e8) ? 1 : -1];
 struct W78Vec {
     f32 x, y, z, w;
     W78Vec& operator=(const W78Vec& o) {
@@ -147,7 +154,7 @@ s32 Tz__JmPuzzle__GameSelCheck(u32 mask) {
     s32 k = (((JmPuzzleWork*)t)->flags >> 10) & 2;  // sel * 2
     u8* tk = (u8*)k + (u32)t;
     s32 v = jmpuzzle_grid_index(((JmPuzzleWork*)tk)->y[0], ((JmPuzzleWork*)tk)->x[0]);  // y[sel], x[sel]
-    s8 x = *(s8*)(b + (a[2] * 48 + v) * 4 + 488);
+    s8 x = ((JmSav3c38*)b)->slot[a[2] * 48 + v].c0;
     if ((mask & 0xc0004) && !(((JmPuzzleWork*)jm_puzzle_work)->flags & 0x800)) r = x >= 0;
     return r;
 }
@@ -362,6 +369,15 @@ void bd_laymsg_set_msg(BD_VALUE* bd) { Tz__LayMsg__setMsg_2(bd->i); }
 
 // 002b4388 (was src/anon/auto80_199_queue.cpp)
 namespace n002b4388 {
+// 36-byte select option entry (D_00372298, D_003720a0 ...).
+struct SelOpt4388 {
+    u8 pad_0x0[0x14];
+    u16 msg[3];             // 0x14 messages for the three LayMsg slots (0 = none)
+    u16 field_1a;           // 0x1a message for a0->p8 (0 = none)
+    u8 pad_0x1c[8];
+};
+typedef char check_SelOpt4388_msg[(offsetof(SelOpt4388, msg) == 0x14) ? 1 : -1];
+typedef char check_SelOpt4388_size[(sizeof(SelOpt4388) == 36) ? 1 : -1];
 /*TARGET 002b4388*/
 // 0x002b2380: definition moved into src/anon/unit_002b1db8.cpp
 
@@ -369,13 +385,13 @@ void func_002b4388(Obj4388* a0, u8* a1, u32 a2) asm("_Z13func_002b4388P7Obj4388P
 // 0x002b2380: definition moved into src/anon/unit_002b1db8.cpp
 
 void func_002b4388(Obj4388* a0, u8* a1, u32 a2) {
-    u8* s0 = a1 + 20;
+    u16* s0 = ((SelOpt4388*)a1)->msg;
     s32 s1 = 2;
     u32 s2 = 0;
 
     do {
-        u32 t7 = *(u16*)(s0 + 0);
-        s0 += 2;
+        u32 t7 = *s0;
+        s0++;
         if (t7 != 0) {
             Tz__LayMsg__setMsg_2((void*)(a0->p4 + s2), t7, a2);
         }
@@ -383,7 +399,7 @@ void func_002b4388(Obj4388* a0, u8* a1, u32 a2) {
         s2 += 76;
     } while (s1 >= 0);
 
-    u32 v = *(u16*)(a1 + 26);
+    u32 v = ((SelOpt4388*)a1)->field_1a;
     if (v != 0) {
         Tz__LayMsg__setMsg_2((void*)a0->p8, v, a2);
     }
@@ -833,8 +849,8 @@ void Tz__CmSLBase__SetupWarningWin(s32 code)
     }
     func_00139620(D_0035f654_2b4dd0.p);
     ((DkSpriteMessage*)D_0035f654_2b4dd0.p)->align_type = 2;
-    u8* sb = D_0035f654_2b4dd0.p + 24;
-    *(u32*)(sb + 184) |= 8;
+    YiSequence* sb = &((DkSprite*)D_0035f654_2b4dd0.p)->seq;
+    sb->flags.w |= 8;
     D_0035f6d0_2b4dd0.b = 1;
 }
 }  // namespace n002b4dd0

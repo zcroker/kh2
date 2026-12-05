@@ -468,7 +468,7 @@ void cana_leave_main_parts(void) {
     if (func_00139d78(D_0035ee80) != 0) {
         u32 p = D_0035ee80;
         u32 vt = *(u32*)p;
-        ((void(*)(u32))(*(u32*)(vt + 20)))(p);
+        ((void(*)(u32))(((u32*)vt)[5]))(p);  // vtable slot 5
     }
     if (func_0028acc8(cana_sel) != 0) {
         func_0028abe0(cana_sel);
@@ -1034,14 +1034,14 @@ void Tz__ALCA__Exit(void) {
     p = D_0035eea8;
     if (p != 0) {
         u32 vt = *(u32*)p;
-        ((void(*)(u32))(*(u32*)(vt + 16)))(p);
+        ((void(*)(u32))(((u32*)vt)[4]))(p);  // vtable slot 4
         D_0035eea8 = 0;
     }
 
     p = D_0035eea4;
     if (p != 0) {
         u32 vt = *(u32*)p;
-        ((void(*)(u32))(*(u32*)(vt + 16)))(p);
+        ((void(*)(u32))(((u32*)vt)[4]))(p);  // vtable slot 4
         D_0035eea4 = 0;
     }
 }
@@ -1348,7 +1348,7 @@ void func_00252f98() {
         if (func_00139d78(D_0035eea8) != 0) {
             u32 t7 = D_0035eea8;
             u32 t6 = *(u32*)t7;
-            u32 t5 = *(u32*)(t6 + 20);
+            u32 t5 = ((u32*)t6)[5];  // vtable slot 5
             ((void(*)(u32))t5)(t7);
         }
     }

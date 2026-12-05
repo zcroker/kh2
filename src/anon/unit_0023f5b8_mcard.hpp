@@ -119,7 +119,9 @@ struct McSaveBuf {
     u8 pad_0d[0x2440 - 0xd];
     u32 munny;              // 0x2440: Tz::Munny (capped at 999999)
     McBlk84 field_2444;     // 0x2444
-    u8 pad_2498[0x4198 - 0x2498];
+    u8 pad_2498[0x3db2 - 0x2498];
+    u16 field_3db2;         // 0x3db2: printed by Tz::Ending (ending info line 4)
+    u8 pad_3db4[0x4198 - 0x3db4];
     u32 field_4198;         // 0x4198
     union { u32 w; u8 b; } field_419c; // 0x419c: low byte from mcard_pick_random_available_entry, bit 8 from func_00241ed8
     McConfig config;        // 0x41a0: Tz::Config
@@ -136,6 +138,7 @@ typedef char check_McSaveBuf_field_2444[(offsetof(McSaveBuf, field_2444) == 0x24
 typedef char check_McSaveBuf_field_4a28[(offsetof(McSaveBuf, field_4a28) == 0x4a28) ? 1 : -1];
 typedef char check_McSaveBuf_field_4198[(offsetof(McSaveBuf, field_4198) == 0x4198) ? 1 : -1];
 typedef char check_McSaveBuf_field_419c[(offsetof(McSaveBuf, field_419c) == 0x419c) ? 1 : -1];
+typedef char check_McSaveBuf_field_3db2[(offsetof(McSaveBuf, field_3db2) == 0x3db2) ? 1 : -1];
 typedef char check_McSaveBuf_size[(sizeof(McSaveBuf) == 0x10fc0) ? 1 : -1];
 
 #endif

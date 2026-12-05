@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 
 // Ts::ACTION_SKATEBOARD and its states (skate, trick, jump, land, rail grind, path follow), 0x2eaf38-0x2ecd98.
 // Linked unit. The globals (0x363540.., 0x1e2c050..) stay retail data; the three angle constants
@@ -208,8 +209,8 @@ extern "C" void Ts__ACTION_SKATEBOARDEDGE__Jump(u8* p, u128* v, s32 n)
     YS__OBJ__prepare_jump(p, &tmp);
     p[1300] = 8;
     Ts__skateboard_motion_start(p, n, 0.0f);
-    *(s32*)(p + 256) = n + 1;
-    *(s32*)(p + 260) = n + 2;
+    ((YsObj*)p)->field_100 = n + 1;
+    ((YsObj*)p)->field_104 = n + 2;
 }
 }
 
@@ -246,11 +247,11 @@ void path_2ecac8(void* c, u8* o) {
 }
 
 void path_2ecae0(void* c, u8* o) {
-    *(u32*)(o + 264) |= 0x4000000;
+    ((YsObj*)o)->flags_108 |= 0x4000000;
 }
 
 void path_2ecaf8(void* c, u8* o) {
-    *(u32*)(o + 264) |= 0x8000000;
+    ((YsObj*)o)->flags_108 |= 0x8000000;
 }
 
 // ---- 2ecb10 (src/anon/batch_w58.cpp)

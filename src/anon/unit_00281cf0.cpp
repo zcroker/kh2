@@ -204,6 +204,20 @@ u32 item_info_clear_table(u32 a0, u32 a1, u32 a2, u32 a3) {
 }
 }  // namespace n00281f70
 
+// Tz::ItemInfo work as seen by its constructor and GetItemTypeMask (head: ItemInfoLayout).
+struct ItemInfoWork281 {
+    s32 info_max;           // 0x0000
+    u8 pad_0x4[0x1000];
+    u32 party_info;         // 0x1004 PartyInfo (SetPartyInfo), passed to find_halfword_index / func_002811b0
+    s32 field_1008;         // 0x1008 -1 on construction
+    s32 field_100c;         // 0x100c -1 on construction
+    u32 field_1010[5];      // 0x1010 cleared on construction
+    u8 field_1024[64];      // 0x1024 cleared on construction
+};
+typedef char check_ItemInfoWork281_party_info[(offsetof(ItemInfoWork281, party_info) == 0x1004) ? 1 : -1];
+typedef char check_ItemInfoWork281_field_1010[(offsetof(ItemInfoWork281, field_1010) == 0x1010) ? 1 : -1];
+typedef char check_ItemInfoWork281_field_1024[(offsetof(ItemInfoWork281, field_1024) == 0x1024) ? 1 : -1];
+
 // 00281f90 (was src/anon/batch_w31.cpp)
 namespace n00281f90 {
 // 0x002594b8: definition moved into src/anon/unit_002588e8.cpp
@@ -212,11 +226,12 @@ void* memset_(void*, int, u32) asm("memset");
 /*TARGET 00281f90*/
 void Tz__ItemInfo__ItemInfo(u8* p) asm("Tz__ItemInfo__ItemInfo");
 void Tz__ItemInfo__ItemInfo(u8* p) {
-    *(s32*)(p + 4104) = -1;
-    *(s32*)(p + 4108) = -1;
-    u32* q = (u32*)(p + 4112);
+    ItemInfoWork281* w = (ItemInfoWork281*)p;
+    w->field_1008 = -1;
+    w->field_100c = -1;
+    u32* q = w->field_1010;
     for (s32 i = 4; i >= 0; i--) *q++ = 0;
-    memset_(p + 4132, 0, 64);
+    memset_(w->field_1024, 0, 64);
 }
 }  // namespace n00281f90
 
@@ -235,8 +250,8 @@ u32 Tz__ItemInfo__GetItemTypeMask(u8* o, s32 a1, s32 m) {
         if (a1 == 0) {
             for (i = 0; D_003741b0[i].a >= 0; i++) r |= 1 << D_003741b0[i].b;
         } else {
-            s32 v = find_halfword_index(*(u32*)(o + 4100), a1 < 5 ? a1 - 1 : a1 - 5);  // find_halfword_index
-            v = func_002811b0(*(u32*)(o + 4100), v);
+            s32 v = find_halfword_index(((ItemInfoWork281*)o)->party_info, a1 < 5 ? a1 - 1 : a1 - 5);  // find_halfword_index
+            v = func_002811b0(((ItemInfoWork281*)o)->party_info, v);
             for (i = 0; D_003741b0[i].a >= 0; i++) {
                 if (D_003741b0[i].a == v) { r = 1 << D_003741b0[i].b; break; }
             }

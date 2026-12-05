@@ -11,6 +11,7 @@
 #include "../tozawa/help_gra.hpp"
 #include "../kn/fvector.hpp"
 #include "./tiny_auto80_queue_structs.hpp"
+#include "./tiny_auto80_queue_objs.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "../tozawa/campmenu.hpp"
@@ -181,7 +182,7 @@ static inline u8 isOff253410(Obj253410* o) { return !o->active; }
 /*TARGET 00253410*/
 void Tz__CampMenu__StartSelector(Obj253410* o, s32 a1) asm("Tz__CampMenu__StartSelector");
 void Tz__CampMenu__StartSelector(Obj253410* o, s32 a1) {
-    if (!isOff253410(o)) *(u32*)(func_0014aba8() + 252) = 0;
+    if (!isOff253410(o)) ((Obj_0014aba8*)func_0014aba8())->v252 = 0;
     func_00258b00(o, a1);
     Tz__MenuSound__SetPause(func_002535d0(8));
     Tz__CampMenu__Start(8, -1);
@@ -413,7 +414,7 @@ u32 func_002537c8(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_002537c8jjjj");
 
 // 00136b90: moved to src/harata/libdk/bgm.cpp
 
-u32 func_002537c8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 p=(u32)&D_0035eee0 + ((u32)a0 << 4); return *(u32*)((u32)p + (12)); }
+u32 func_002537c8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 p=(u32)&D_0035eee0 + ((u32)a0 << 4); return ((Ta80Ent16*)p)->field_c; }
 }  // namespace n002537c8
 
 // 002537e0 (was src/anon/tiny_auto80_queue.cpp)
@@ -425,9 +426,9 @@ void cmdata_release_slot(u32 a0) asm("_Z19cmdata_release_slotj");
 void cmdata_release_slot(u32 a0) {
     a0 <<= 4;
     u32 t7 = a0 + (u32)&D_0035eee0;
-    u32 t6 = *(u32*)(t7 + 12);
+    u32 t6 = ((Ta80Ent16*)t7)->field_c;
     if (t6 != 0) {
-        cmdata_release_from_index(*(u32*)(t7 + 0));
+        cmdata_release_from_index(((Ta80Ent16*)t7)->field_0);
     }
 }
 }  // namespace n002537e0
@@ -501,7 +502,7 @@ u32 entry16_get_flag_bit(u32 a0) {
     u32 base = (u32)&D_0035eee0;
     a0 <<= 4;
     a0 += base;
-    u32 v = *(u32 *)(a0 + 4);
+    u32 v = ((Ta80Ent16*)a0)->flags;
     return (v & 1) != 0;
 }
 }  // namespace n002538f8

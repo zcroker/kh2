@@ -30,6 +30,13 @@ struct JmCharaDataInfo {
     u8 pad_0xe[0x2];
     u16 flags;           // 0x10: bit 0x800 = has a defeat count
 };
+// Diagram record (Tz__JmInfo__isEnableDiagram).
+struct JmDiagramDataInfo {
+    u16 id;              // 0x00: checked with func_00181500 (or func_001a3570 when type == 2)
+    u16 block_id;        // 0x02: nonzero and func_00181500 true disables the entry
+    u8 pad_0x4[0x2];
+    s8 type;             // 0x06
+};
 struct JmLimitDataInfo {
     u16 id;              // 0x00: passed to GetLimitEntry
 };
@@ -47,6 +54,7 @@ JM_CHECK(JmWorldDataInfo, chgname_flag, 0xe);
 JM_CHECK(JmCharaDataInfo, chara, 0xc);
 JM_CHECK(JmCharaDataInfo, flags, 0x10);
 JM_CHECK(JmDataTable, count, 0x8);
+JM_CHECK(JmDiagramDataInfo, type, 0x6);
 typedef char check_JmWorldDataInfo_size[(sizeof(JmWorldDataInfo) == 16) ? 1 : -1];
 typedef char check_JmDataTable_size[(sizeof(JmDataTable) == 16) ? 1 : -1];
 
