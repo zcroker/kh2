@@ -1,6 +1,7 @@
 // Structs for src/anon/unit_00321728.cpp (raw offsets turned into fields; bytes unchanged).
 #ifndef UNIT_00321728_STRUCTS_HPP
 #define UNIT_00321728_STRUCTS_HPP
+#include "../common/sysroot.h"
 #include "../common/types.h"
 #include <stddef.h>
 #include "../harata/libdk/sprite_obj.h"
@@ -23,20 +24,6 @@ struct VObjVt321 {
 };
 CHECK_OFS_321(VObjVt321, dtor, 12);
 CHECK_OFS_321(VObjVt321, fn_14, 20);
-
-// Allocator object: slot 1 of its vtable frees a block (called as free(alloc, ptr)).
-struct AllocVt321 {
-    u32 fn_0;
-    u32 free;
-};
-CHECK_OFS_321(AllocVt321, free, 4);
-
-// Object behind the global dk_obj2d_heap: the allocator pointer is at +20.
-struct HeapRoot321 {
-    u8 pad_0x0[20];
-    u32 alloc;
-};
-CHECK_OFS_321(HeapRoot321, alloc, 20);
 
 // Object with vtable D_003503e0: a sub-object at +2492 (own vtable) and two 12-byte nodes at +2524.
 struct Node12_321 {

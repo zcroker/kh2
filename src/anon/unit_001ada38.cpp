@@ -800,16 +800,14 @@ u32 func_001aeb40(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001aeb80 from src/anon/batch_w45.cpp
 namespace n001aeb80 {
 u32 YS__DATABUFF__ReadBar(u32) asm("YS__DATABUFF__ReadBar");
-// BAR archive entry as bar_find_nth returns it.
-struct BarEntryView { u32 field_0; u32 field_4; u32 field_8; };
-BarEntryView* bar_find_nth(u32, u32, s32) asm("bar_find_nth");
+BarEntry* bar_find_nth(u32, u32, s32) asm("bar_find_nth");
 extern u32 D_00350de8 asm("D_00350de8");
 extern u32 D_01c94040[] asm("D_01c94040");
 void YS__LOCALSET__SysInit(void) asm("YS__LOCALSET__SysInit");
 void YS__LOCALSET__SysInit(void) {
     u32 v = YS__DATABUFF__ReadBar(D_00350de8);
     for (s32 i = 0; i < 19; i++) {
-        D_01c94040[i] = bar_find_nth(v, 2, i)->field_8;
+        D_01c94040[i] = bar_find_nth(v, 2, i)->data;
     }
 }
 }  // namespace n001aeb80
@@ -846,7 +844,7 @@ struct Word { s32 v; };
 struct Byte { u8 v; };
 #define CLEAR_WORD(base, off) (((Word*)((u8*)(base) + (off)))->v = 0)
 #define CLEAR_BYTE(base, off) (((Byte*)((u8*)(base) + (off)))->v = 0)
-typedef YsGameOverTask Tmr;
+typedef TASK Tmr;
 typedef YsGameOver Mgr;
 extern Mgr* D_00350df0 asm("D_00350df0");
 extern u32 ys_status_flags asm("ys_status_flags");
@@ -912,7 +910,7 @@ void func_001aec50(Mgr* m, s32 arg1, s32 mode) {
     }
     func_00138480(2);
     m->field_4c = func_00102c18(1, 15000, (void*)func_001af398);
-    m->field_4c->field_30 = (void*)func_001af3e0;
+    m->field_4c->finalizer_p = (void*)func_001af3e0;
 }
 
 void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) asm("YS__GAMEOVER__GAMEOVER");
@@ -960,7 +958,7 @@ void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) {
     }
     func_00138480(2);
     m->field_4c = func_00102c18(1, 15000, (void*)func_001af398);
-    m->field_4c->field_30 = (void*)func_001af3e0;
+    m->field_4c->finalizer_p = (void*)func_001af3e0;
 }
 }  // namespace n001aedf8
 

@@ -546,7 +546,7 @@ void YS__TARGET__search_by_kind(void*, s32, void*) asm("YS__TARGET__search_by_ki
 void YS__STDOBJ___OVR_initialize(void*) asm("YS__STDOBJ___OVR_initialize");
 void YS__ENEMYBASE___OVR_initialize(u8* p) asm("YS__ENEMYBASE___OVR_initialize");
 void YS__ENEMYBASE___OVR_initialize(u8* p) {
-    YS__TARGET__search_by_kind(((YsU1bObj*)p)->field_9f4, 2, p);
+    YS__TARGET__search_by_kind(((YsU1bObj*)p)->target, 2, p);
     YS__STDOBJ___OVR_initialize(p);
 }
 } // n001d7e00

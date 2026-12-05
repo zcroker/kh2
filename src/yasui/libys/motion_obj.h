@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../../common/types.h"
+#include "../../common/bar_entry.h"
 
 #define YS_MOTION_OFFSETOF(T, f) ((u32)&((T*)0)->f)
 #define YS_MOTION_CHECK(T, f, off) typedef char check_##T##_##f[(YS_MOTION_OFFSETOF(T, f) == (off)) ? 1 : -1]
@@ -20,14 +21,6 @@ struct YsMotionReq {
 };
 YS_MOTION_CHECK(YsMotionReq, flags, 0x10);
 
-// Entry of a BAR archive (returned by bar_find_nth / bar_find_named).
-struct YsBarEntry {
-    u32 field_0;     // 0x00
-    u32 field_4;     // 0x04
-    u32 data;        // 0x08 entry data
-    u32 field_c;     // 0x0c
-};
-YS_MOTION_CHECK(YsBarEntry, data, 0x8);
 
 struct YsMotion;
 

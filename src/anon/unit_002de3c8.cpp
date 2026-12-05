@@ -175,7 +175,7 @@ void Ti__MGJumpGimObj__freeze(u8* p) asm("Ti__MGJumpGimObj__freeze");
 void Ti__MGJumpGimObj__freeze(u8* p) {
     void* m = ti_mini_game_current;
     Ti__LFlag__set(((MgJumpGimObj*)p)->lflag, 8, 0);
-    ((MgJumpGimObj*)p)->freeze_time = ((MgJumpConfig*)func_002dc7c8(m))->freeze_time;
+    ((MgJumpGimObj*)p)->freeze_time = ((TiMgJumpConfig*)func_002dc7c8(m))->freeze_time;
 }
 }  // namespace n002de698
 
@@ -1324,7 +1324,7 @@ void func_002df3f0(O* o, P* p)
 {
     u8* g = ti_mini_game_current;
     u8* c = config(g);
-    set_float24_scaled(o, ((MgJumpConfig*)c)->tigger_start_a, ((MgJumpConfig*)config(g))->tigger_start_b);
+    set_float24_scaled(o, ((TiMgJumpConfig*)c)->tigger_start_a, ((TiMgJumpConfig*)config(g))->tigger_start_b);
     Ti__ACTION_PO_JUMP__start(o, p);
     ((Q*)o)->f52 = 1;
 }
@@ -1347,10 +1347,10 @@ void Ti__ACTION_PO_JUMP_TIGGER__on_land(u8* p, u32 b) {
     u32 g = ti_mini_game_current;
     u8* a1 = func_002dc7c8(g);
     u8* a2 = func_002dc7c8(g);
-    set_float24_scaled(p, ((MgJumpConfig*)a1)->tigger_start_a, ((MgJumpConfig*)a2)->tigger_start_b);  // set_float24_scaled
+    set_float24_scaled(p, ((TiMgJumpConfig*)a1)->tigger_start_a, ((TiMgJumpConfig*)a2)->tigger_start_b);  // set_float24_scaled
     u8* a3 = func_002dc7c8(g);
     u8* a4 = func_002dc7c8(g);
-    Ti__ACTION_PO_JUMP__decide_way(p, b, ((MgJumpConfig*)a3)->tigger_way_a, ((MgJumpConfig*)a4)->tigger_way_b);
+    Ti__ACTION_PO_JUMP__decide_way(p, b, ((TiMgJumpConfig*)a3)->tigger_way_a, ((TiMgJumpConfig*)a4)->tigger_way_b);
 }
 }  // namespace n002df470
 
@@ -1455,7 +1455,7 @@ void Ti__ACTION_PO_JUMP_TIGGER__on_jump(void *a0, W *p)
   if (!((u8) r))
   {
     new_var = new_var2;
-    Ti__play_voice_rand(((MgJumpConfig *) func_002dc7c8(g))->voice_param, p, 6, new_var);
+    Ti__play_voice_rand(((TiMgJumpConfig *) func_002dc7c8(g))->voice_param, p, 6, new_var);
   }
 }
 }  // namespace n002df6d8
@@ -1469,7 +1469,7 @@ void Ti__ACTION_PO_JUMP_ROO__start(u32 a0, u32 a1) {
     u32 s = func_002dc7c8(p);
     u32 t = func_002dc7c8(p);
 
-    set_float24_scaled(a0, ((MgJumpConfig*)s)->roo_start_a, ((MgJumpConfig*)t)->roo_start_b);  // set_float24_scaled
+    set_float24_scaled(a0, ((TiMgJumpConfig*)s)->roo_start_a, ((TiMgJumpConfig*)t)->roo_start_b);  // set_float24_scaled
     Ti__ACTION_PO_JUMP__start(a0, a1);
     ((ActPoJump*)a0)->dir = 0xffffffffu;
 }
@@ -1494,10 +1494,10 @@ void Ti__ACTION_PO_JUMP_ROO__on_land(u8* p, u32 b) {
     u32 s = ti_mini_game_current;
     u8* x1 = func_002dc7c8(s);
     u8* y1 = func_002dc7c8(s);
-    set_float24_scaled(p, ((MgJumpConfig*)x1)->roo_start_a, ((MgJumpConfig*)y1)->roo_start_b);  // set_float24_scaled
+    set_float24_scaled(p, ((TiMgJumpConfig*)x1)->roo_start_a, ((TiMgJumpConfig*)y1)->roo_start_b);  // set_float24_scaled
     u8* x2 = func_002dc7c8(s);
     u8* y2 = func_002dc7c8(s);
-    Ti__ACTION_PO_JUMP__decide_way(p, b, ((MgJumpConfig*)x2)->roo_way_a, ((MgJumpConfig*)y2)->roo_way_b);
+    Ti__ACTION_PO_JUMP__decide_way(p, b, ((TiMgJumpConfig*)x2)->roo_way_a, ((TiMgJumpConfig*)y2)->roo_way_b);
 }
 }  // namespace n002df7d8
 
@@ -1544,7 +1544,7 @@ void Ti__ACTION_PO_JUMP_ROO__control(u8* s, u8* o)
     u8* m = ti_mini_game_current;
     QWord t = *YS__OBJ__get_pos(o);  // obj_get_attach_or_alt
     QWord* d = (QWord*)((MgYsObj*)o)->field_10;
-    t.v[0] = t.v[0] + ((MgJumpConfig*)func_002dc7c8(m))->roo_step * (f32)((ActPoJump*)s)->dir;
+    t.v[0] = t.v[0] + ((TiMgJumpConfig*)func_002dc7c8(m))->roo_step * (f32)((ActPoJump*)s)->dir;
     f32 lo, hi;
     Ti__MGJump__get_move_range(m, &lo, &hi);
     hi *= 0.95f;
@@ -1559,7 +1559,7 @@ void Ti__ACTION_PO_JUMP_ROO__control(u8* s, u8* o)
     if (((ActPoJump*)s)->field_38 == 0) {
         QWord e = Sub(*YS__OBJ__get_pos(ys_player), t);  // obj_get_attach_or_alt
         f32 dist = Length(&e);
-        if (dist <= ((MgJumpConfig*)func_002dc7c8(m))->roo_near_dist) ((ActPoJump*)s)->field_38 = 1;
+        if (dist <= ((TiMgJumpConfig*)func_002dc7c8(m))->roo_near_dist) ((ActPoJump*)s)->field_38 = 1;
     }
 }
 }  // namespace n002df868
@@ -1855,7 +1855,7 @@ void Ti__ACTION_PO_JUMP_PLAYER__control(u8* a, u8* b)
     if (((ActPoJump*)a)->field_54) {
         if (p.f[1] < const_minus_field112(g)) r = 1;
     }
-    ((MgJumpObj*)g)->field_806c = r;
+    ((TiMgJump*)g)->field_806c = r;
     ((HmObj*)b)->flags_108 &= 0xfffeffff;
 }
 }  // namespace n002dfcb0
@@ -2195,7 +2195,7 @@ void Ti__ACTION_PO_JUMP_PLAYER__on_land(VT_002e0698** o, u8* p) {
     u32 t = (*o)->f(o);
     motion_start_or_capture(p + 320, t, 0.0f);
     u8* g = ti_mini_game_current;
-    if (((MgJumpObj*)g)->combo_count > 0 && ((MgJumpObj*)g)->field_80 == 2 && !func_00197920()) func_001d86a0(-1, 1);
+    if (((TiMgJump*)g)->combo_count > 0 && ((TiMgJump*)g)->field_80 == 2 && !func_00197920()) func_001d86a0(-1, 1);
     Ti__MGJump__reset_combo_count(g);
 }
 }  // namespace n002e0698
@@ -2258,15 +2258,15 @@ void func_002e0768(K* o, u8* p, s32 flag) {
     YS__MOTION__start_2(p + 320, v, 0.0f, 0.0f);
     u8* g = ti_mini_game_current;
     if (flag) {
-        ((MgJumpObj*)g)->field_8070 = 1;
-        o->f92 = ((MgJumpConfig*)config(g))->field_b8;
+        ((TiMgJump*)g)->field_8070 = 1;
+        o->f92 = ((TiMgJumpConfig*)config(g))->field_b8;
     } else {
-        ((MgJumpObj*)g)->field_8070 = 0;
-        o->f92 = ((MgJumpConfig*)config(g))->field_90;
+        ((TiMgJump*)g)->field_8070 = 0;
+        o->f92 = ((TiMgJumpConfig*)config(g))->field_90;
     }
     if (o->b84) return;
     void* s = YS__OBJ__SearchByEntry(1635);
-    if (s) Ti__play_voice_rand(s, 5, D_00362bf0, ((MgJumpConfig*)config(g))->voice_param);
+    if (s) Ti__play_voice_rand(s, 5, D_00362bf0, ((TiMgJumpConfig*)config(g))->voice_param);
 }
 }  // namespace n002e0768
 

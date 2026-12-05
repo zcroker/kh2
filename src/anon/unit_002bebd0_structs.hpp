@@ -2,6 +2,7 @@
 // Layouts seen through raw offsets in unit_002bebd0.cpp.
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
+#include "../yasui/libys/stdobj_obj.h"
 #include <stddef.h>
 
 #include "../yasui/libys/party_obj.h"
@@ -68,9 +69,9 @@ U2BEBD0_CHECK(WmActionShip, flags, 0x108);
 U2BEBD0_CHECK(WmActionShip, field_110, 0x110);
 U2BEBD0_CHECK(WmActionShip, field_140, 0x140);
 
-// worldmap::Symbol (YS::OBJ based)
-struct WmSymbol : YsObj {
-    u8 pad_0x9b4[0x130];
+// worldmap::Symbol (a YS::STDOBJ: its constructor calls YS__STDOBJ__STDOBJ_base)
+struct WmSymbol : YsStdObj {
+    u8 pad_0x9f4[0xf0];
     u8 field_ae4;           // 0xae4
     u8 pad_0xae5[0x2];
     u8 field_ae7;           // 0xae7

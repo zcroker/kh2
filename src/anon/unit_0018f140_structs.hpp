@@ -18,13 +18,7 @@ struct YsTrapRef {
 };
 U18F_CHECK(YsTrapRef, obj, 0x4);
 
-// YsBtlObj field past the named part of unit_00185d10_obj.h (inside its pad_0xae8).
-struct YsBtlObjAf4 : YsObj {
-    u8 pad_0x9b4[0x140];
-    f32 field_af4;           // 0xaf4 set by trap 0x18f410
-};
-U18F_CHECK(YsBtlObjAf4, field_af4, 0xaf4);
-#define U18F_AF4(o) (((YsBtlObjAf4*)(o))->field_af4)
+#define U18F_AF4(o) (((YsBtlObj*)(o))->field_af4)
 
 // Record at YsObj18f4a0.field_20.
 struct YsObj18f4a0Sub {

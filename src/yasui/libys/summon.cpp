@@ -46,7 +46,7 @@ void YS__SHEET__add_drive_time(u32, f32);
 u8 YS__SUMMON_TABLE__find_index(s32);
 void func_001c8d80(void*, s32);
 void func_001c8d98(void*, s32);
-YsSumTask* TASK_MANAGER__create_thread(u32, s32, s32, void*, s32);
+TASK* TASK_MANAGER__create_thread(u32, s32, s32, void*, s32);
 void YS__SACRIFICE__start_for_friends(f32);
 void YS__BATTLE_REPORT__IncrementSummonCount(u8);
 void func_0014c9d8(s32);
@@ -72,7 +72,7 @@ void YS__STDOBJ___OVR_voice(void*);
 u32 func_001a36e0(s32);
 s32 func_001a3570(u32);
 u64 __udivdi3(u64, u64);
-void to_1025f8(u32, YsSumTask*);
+void to_1025f8(u32, TASK*);
 YsSumEntry* YS__SUMMON_TABLE__Get(u8);
 YsSumObj* func_001d14a0(void);
 s32 YS__CACHE_BUFF__IsFlushing(void);
@@ -214,9 +214,9 @@ void summon_begin(YsSumObj* o, s32 id)
         save_data.field_3527 = YS__SUMMON__pick_random_genie_form();
     }
     *(u32*)&o->flags_108 |= 0x104;
-    YsSumTask* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)func_001c83f8, 0x2000);
+    TASK* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)func_001c83f8, 0x2000);
     D_00351e08 = (u8*)t;
-    *(u8**)&t->end_hook = (u8*)func_001c86e8;
+    *(u8**)&t->finalizer_p = (u8*)func_001c86e8;
     YS__SACRIFICE__start_for_friends(15.0f);
     YS__SUMMON__Start();
     YS__BATTLE_REPORT__IncrementSummonCount(v);
@@ -342,8 +342,8 @@ void YS__SUMMON__start_end_thread(u32, u32, u32, u32)
     if (SUMMON_GetMode()) {
         summon_mode = 3;
         save_data.summon_id = 0;
-        YsSumTask* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)YS__SUMMON__EndThread, 8192);
-        t->end_hook = (void*)func_001c8a70;
+        TASK* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)YS__SUMMON__EndThread, 8192);
+        t->finalizer_p = (void*)func_001c8a70;
     }
 }
 
@@ -468,7 +468,7 @@ void YS__SUMMON__set_tink_id(u32 v)
 
 void YS__SUMMON__Stop(void)
 {
-    YsSumTask* t = (YsSumTask*)D_00351e08;
+    TASK* t = (TASK*)D_00351e08;
     if (t) to_1025f8(D_00351214, t);
 }
 

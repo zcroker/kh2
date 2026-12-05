@@ -887,7 +887,7 @@ namespace n001b3b10 {
 u32 func_001b3b10(u32 a0) asm("_Z13func_001b3b10j");
 u32 func_001b3b10(u32 a0) {
     u32 s0 = a0;
-    YS__TARGET__search_by_kind((u32)U1B_OBJ(a0)->field_9f4, 3, s0);
+    YS__TARGET__search_by_kind((u32)U1B_OBJ(a0)->target, 3, s0);
     YS__STDOBJ___OVR_initialize(s0);
     u32 v0 = func_0016a070(s0);
 
@@ -1069,7 +1069,7 @@ void YS__STDOBJ__call_se(u8*, s32) asm("YS__STDOBJ__call_se");
 void YS__PIERROT__damage_se(u8* o, u8* e) asm("YS__PIERROT__damage_se");
 // check_div1000_500
 void YS__PIERROT__damage_se(u8* o, u8* e) {
-    u8* p = U1B_OBJ(o)->field_9b4;
+    u8* p = U1B_OBJ(o)->se_bank_p;
     s32 id = p ? ((YsU1bSeRef*)p)->se_id : -1;
     if (id >= 0) {
         s32 k = -1;
@@ -1240,7 +1240,7 @@ void YS__LIMIT__Init(void) asm("YS__LIMIT__Init");
 void YS__LIMIT__Init(void) {
     D_01d48cb0 = 0;
     u8* p = (u8*)func_00102c18(1, 0x5078, YS__LIMIT__ExecTask);
-    ((YsU1bTask*)p)->finalizer = (void (*)())YS__LIMIT__Finalizer;
+    ((TASK*)p)->finalizer_fn = (void (*)())YS__LIMIT__Finalizer;
 }
 }  // namespace n001b4300
 
@@ -1710,8 +1710,8 @@ void YS__LIMIT__set_image(u8* p, u32* out, s8* b) asm("YS__LIMIT__set_image");
 void YS__LIMIT__set_image(u8* p, u32* out, s8* b) {
     u8* x = func_00168b88_4c48(U1B_LIMIT(p)->field_4, 24, rd4_1b4c48(b), 0);
     u8* y = func_00168b88_4c48(U1B_LIMIT(p)->field_4, 25, rd4_1b4c48(b), 0);
-    u32 a = ((YsBarEntry*)x)->data;
-    u32 c = ((YsBarEntry*)y)->data;
+    u32 a = ((BarEntry*)x)->data;
+    u32 c = ((BarEntry*)y)->data;
     out[0] = a;
     out[1] = c;
 }
@@ -1929,7 +1929,7 @@ void YS__EVENT__EVENT(u8*, s32, u32) asm("YS__EVENT__EVENT");
 void YS__EVENT__set_camera_target(u8*, u32) asm("YS__EVENT__set_camera_target");
 void YS__EVENT__start(u8*) asm("YS__EVENT__start");
 #define ID4(s) ((s)[0] | ((s)[1] << 8) | ((s)[2] << 16) | ((s)[3] << 24))
-static inline bool Valid13(u8* r) { return r && ((YsBarEntry*)r)->data; }
+static inline bool Valid13(u8* r) { return r && ((BarEntry*)r)->data; }
 /*TARGET 001b50e0*/
 void YS__LIMIT__camera_start(u8* p, s8* id, u8 flag, f32 shake) asm("YS__LIMIT__camera_start");
 void YS__LIMIT__camera_start(u8* p, s8* id, u8 flag, f32 shake)
@@ -1939,7 +1939,7 @@ void YS__LIMIT__camera_start(u8* p, s8* id, u8 flag, f32 shake)
         v = YS__STDOBJ__get_camera_data((u32)U1B_LIMIT(p)->member[0], id);
     } else {
         u8* r = bar_find_named(U1B_LIMIT(p)->field_4, 22, ID4(id), 0);  // find_entry16_by_half_word
-        if (Valid13(r)) v = ((YsBarEntry*)r)->data;
+        if (Valid13(r)) v = ((BarEntry*)r)->data;
     }
     if (!v) return;
     func_00185278((u32)U1B_LIMIT(p)->owner, flag, 500.0f);
@@ -2653,8 +2653,8 @@ void func_001c8d80(u8*, u32) asm("func_001c8d80");
 void YS__CHANGEIN__Start(u8* p) asm("YS__CHANGEIN__Start");
 void YS__CHANGEIN__Start(u8* p) {
     u8* t = TASK_MANAGER__create_thread(D_00351214, 0, 2, YS__CHANGEIN__Thread, 8192);
-    ((YsU1bTask*)t)->arg = p;
-    ((YsU1bTask*)t)->finalizer = func_001b5fe0;
+    ((TASK*)t)->arg = p;
+    ((TASK*)t)->finalizer_fn = func_001b5fe0;
     D_00351180.p = t;
     func_001c8d80(D_00351ec0, 2);
     U1B_OBJ(p)->flags_108 |= 0x100;
@@ -2667,13 +2667,13 @@ namespace n001b5f68 {
 void YS__CHANGEIN__Thread(u32 a0) asm("_Z20YS__CHANGEIN__Threadj");
 void YS__CHANGEIN__Thread(u32 a0) {
     u32 s0 = a0;
-    u32 s1 = (u32)((YsU1bTask*)a0)->arg;
+    u32 s1 = (u32)((TASK*)a0)->arg;
     u32 stack_buf[4];
 
     u32 a3 = func_0017df70(3);
     YS__CHANGEIN__CHANGEIN(stack_buf, 0, s1, a3);
 
-    ((YsU1bTask*)s0)->field_8 = func_0016a070(s1);
+    ((TASK*)s0)->work = func_0016a070(s1);
 
     u32 v0 = YS__CHANGEIN__exec(stack_buf, s0);
     VirtCall fn = (*(VirtCall**)v0)[21];
@@ -2688,7 +2688,7 @@ void func_001b5fe0(u32 a0) asm("_Z13func_001b5fe0j");
 void func_001b5fe0(u32 a0) {
     u32 s0 = a0;
     u32 v0 = func_001a8bd0(-1);
-    party_move_member_to_last(v0, ((YsU1bTask*)s0)->field_8);
+    party_move_member_to_last(v0, ((TASK*)s0)->work);
     YS__VOICE__ReadEnd();
     func_001c8d98((u32)&D_00351ec0, 2);
     D_00351180 = 0;

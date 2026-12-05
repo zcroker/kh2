@@ -25,11 +25,11 @@ u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 s0 = a0;
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    ((KnFriendPersonality*)s0)->lockon = 0;
-    *(volatile u32*)&((KnFriendPersonality*)s0)->vt = (u32)&kn_chicken_little_vtable;
-    ((KnFriendPersonality*)s0)->flags = 0;
-    ((KnFriendPersonality*)s0)->field_c = 1;
-    *(volatile u32*)&((KnFriendPersonality*)s0)->vt2 = (u32)&D_00347880;
+    ((KnChickenLittle*)s0)->lockon = 0;
+    *(volatile u32*)&((KnChickenLittle*)s0)->vtbl = (u32)&kn_chicken_little_vtable;
+    ((KnChickenLittle*)s0)->flags = 0;
+    ((KnChickenLittle*)s0)->action_tbl_size = 1;
+    *(volatile u32*)&((KnChickenLittle*)s0)->action_tbl = (u32)&D_00347880;
     return r;
 }
 }  // namespace n0011a660
@@ -114,10 +114,10 @@ u32 func_0011a7a0(u32 a0) {
     u32 vt = (u32)&kn_chicken_little_vtable;
     ((u32*)(u32)a0)[0] = vt;
     u32 s0 = a0;
-    u32 t6 = (u32)((KnFriendPersonality*)a0)->lockon;
+    u32 t6 = (u32)((KnChickenLittle*)a0)->lockon;
     if (t6 != 0u) {
         dk__LockOn__end(t6);
-        ((KnFriendPersonality*)s0)->lockon = 0;
+        ((KnChickenLittle*)s0)->lockon = 0;
     }
     kn__FriendPersonality__dtor_base(s0);
     return func_00105110(s0);
@@ -130,7 +130,7 @@ u32 kn__ChickenLittle__execScriptAttack(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4
 u32 kn__ChickenLittle__execScriptAttack(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) {
     if ((a4 & 0xff) != 0) {
         *a3 = 0;
-        YsPartyObj* t5 = YS_PARTY(((KnFriendPersonality*)a0)->obj);
+        YsPartyObj* t5 = YS_PARTY(((KnChickenLittle*)a0)->obj);
         a2[0] = t5->rec_9f4[0];
         a2[1] = t5->rec_9f4[1];
         a2[2] = t5->rec_9f4[2];
@@ -139,7 +139,7 @@ u32 kn__ChickenLittle__execScriptAttack(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4
         return 1;
     }
 
-    u32 p = ((KnFriendPersonality*)a0)->obj;
+    u32 p = ((KnChickenLittle*)a0)->obj;
     func_00188170(p + 0x300, *(u32*)(a1 + 0x20));
     return 1;
 }
@@ -545,10 +545,10 @@ void YS__FADE__start(void*, f32, f32, f32) asm("YS__FADE__start");
 void func_00190128(void*) asm("func_00190128");
 void YS__LOCKON__release(void*) asm("YS__LOCKON__release");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
-void kn__ChickenLittle__end_limit(KnFriendPersonality* p) asm("kn__ChickenLittle__end_limit");
+void kn__ChickenLittle__end_limit(KnChickenLittle* p) asm("kn__ChickenLittle__end_limit");
 // Object at YsPartyObj+0x0c: vtable, then an id (0x3f checked here); slot 3 (+0x0c) is called.
 struct Ctl11b250 { void (**vt)(void*, void*, f32); s32 id; };
-void kn__ChickenLittle__end_limit(KnFriendPersonality* p) {
+void kn__ChickenLittle__end_limit(KnChickenLittle* p) {
     u8* c;
     func_00135aa0(func_0010c778((void*)p->obj));
     c = func_00111e38(0);

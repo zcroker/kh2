@@ -178,7 +178,7 @@ void dk__WM_TOTAL_INFO__dtor_delete(WmTotalInfo* p) {
     p->obj2d.vt = dk_obj2d_vtable;
     *(void**)p = dk_obj2d_vtable;
     {
-        Allocator00347f80* o = ((Sys00347f80*)dk_obj2d_heap)->alloc;
+        SysAllocator* o = ((SysRoot*)dk_obj2d_heap)->alloc;
         o->vt->free(o, p);
     }
 }
@@ -302,15 +302,15 @@ void func_002c16e8(WmTotalInfo* self) {
 // ---- 002c1750 from src/anon/tiny_auto80_queue.cpp
 namespace n002c1750 {
 extern u32 func_00361a90 asm("func_00361a90");
-extern Sys00347f80* dk_obj2d_heap asm("dk_obj2d_heap");
+extern SysRoot* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(...) asm("dk__WM_TOTAL_INFO__WM_TOTAL_INFO");
 void dk__WM_TOTAL_INFO__start() asm("_Z24dk__WM_TOTAL_INFO__startv");
 void dk__WM_TOTAL_INFO__start() {
     if (func_00361a90 != 0) {
         return;
     }
-    Allocator00347f80* a0 = dk_obj2d_heap->alloc;
-    u32 v0 = ((u32(*)(Allocator00347f80*, u32, u32))a0->vt->fn_0)(a0, sizeof(WmTotalInfo), 0);
+    SysAllocator* a0 = dk_obj2d_heap->alloc;
+    u32 v0 = ((u32(*)(SysAllocator*, u32, u32))a0->vt->fn_0)(a0, sizeof(WmTotalInfo), 0);
     dk__WM_TOTAL_INFO__WM_TOTAL_INFO(v0);
 }
 }  // namespace n002c1750

@@ -10987,7 +10987,7 @@ u32 duplicate_unplaced_002925c0() {
     u32 v0 = func_00103eb0();
     u32 a0 = ((Ta80Sys*)v0)->task_mgr;
     v0 = TASK_MANAGER__create_thread(a0, 0, 0x000222e0u, (u32)func_00292608, 4096u);
-    ((TASK*)v0)->exit_fn = (u32)D_00292620;
+    ((TASK*)v0)->finalizer = (u32)D_00292620;
     return v0;
 }
 
@@ -11923,7 +11923,7 @@ void duplicate_unplaced_0015b4c0(u32 a0) {
 
 void duplicate_unplaced_001618b8() {
     u8* p = (u8*)func_00102c18(1, 0x00016b48u, &D_001dda78);
-    ((TASK*)p)->exit_fn = (u32)&D_001ddb30;
+    ((TASK*)p)->finalizer = (u32)&D_001ddb30;
 }
 
 void dk__Camera__singleAfter2CameraTask(u32 a0);  // 0x00161c20: definition moved into src/anon/unit_001614e8.cpp

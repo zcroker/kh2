@@ -224,8 +224,8 @@ void sa__EVENT__set_seq_blend_motion(Sn18* p)
         h = event_motion_wk_find(p->kind);
     }
     u8* s = sa__EVENT__get_read_wk_by_name_sub(sa__EVENT__getSkeltonName(e->res), 1, p->arg);
-    *(s32*)&((EvTask*)func_00102c18(1, 0xa7ee, event_free_read_wk_task))->field_4 = p->kind;
-    if (!((EvReadWk*)s)->field_8) *(u8**)&((EvTask*)func_00102c18(1, 0xa7f3, sa__EVENT__setDeleteMarkTask))->field_4 = s;
+    *(s32*)&((TASK*)func_00102c18(1, 0xa7ee, event_free_read_wk_task))->arg_f = p->kind;
+    if (!((EvReadWk*)s)->field_8) *(u8**)&((TASK*)func_00102c18(1, 0xa7f3, sa__EVENT__setDeleteMarkTask))->arg_f = s;
     u8* o = e->obj;
     YS__OBJ__is_valid(o);  // list_contains_ptr
     func_0017f430(o + 320, ((EvReadWk*)s)->field_14, (f32)p->sx * 2.0f, (f32)p->sy * 2.0f);

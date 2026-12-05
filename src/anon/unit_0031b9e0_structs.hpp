@@ -2,6 +2,7 @@
 // Field layouts for objects used in unit_0031b9e0.cpp.
 // Only offsets seen in that file are named; names say how the code uses a field.
 
+#include "../common/sysroot.h"
 #include "../common/types.h"
 #include <stddef.h>
 
@@ -72,21 +73,6 @@ typedef char check_Obj0031e158_rgba[(offsetof(Obj0031e158, rgba) == 0xe8) ? 1 : 
 typedef char check_Obj0031e158_field_108[(offsetof(Obj0031e158, field_108) == 0x108) ? 1 : -1];
 typedef char check_Obj0031e158_field_118[(offsetof(Obj0031e158, field_118) == 0x118) ? 1 : -1];
 typedef char check_Obj0031e158_field_120[(offsetof(Obj0031e158, field_120) == 0x120) ? 1 : -1];
-
-// The object at dk_obj2d_heap + 0x14: deleting destructors hand freed memory to vtable slot 1.
-struct Allocator00347f80;
-struct Allocator00347f80Vt {
-    void* fn_0;
-    void (*free)(Allocator00347f80*, void*);  // 0x4
-};
-struct Allocator00347f80 {
-    Allocator00347f80Vt* vt;
-};
-struct Sys00347f80 {
-    u8 pad_0[0x14];
-    Allocator00347f80* alloc;  // 0x14
-};
-typedef char check_Sys00347f80_alloc[(offsetof(Sys00347f80, alloc) == 0x14) ? 1 : -1];
 
 // dk panel objects built by the constructors in this unit (0x31bc58, 0x31bcf8, 0x31bd98) are
 // DkCounter, DkMissionGauge, DkTimer, DkInfoNumber and DkInfoWindow (src/harata/libdk/info_obj.h).

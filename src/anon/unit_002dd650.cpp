@@ -121,7 +121,7 @@ namespace n002dd7d0 {
 typedef struct V4 { f32 x, y, z, w; } V4;
 void YS__PLAYER___OVR_exec(void*) asm("YS__PLAYER___OVR_exec");
 void YS__OBJ__set_movement(f32, void*, void*) asm("YS__OBJ__set_movement");
-MgJumpConfig* func_002dc7c8(s32) asm("func_002dc7c8");
+TiMgJumpConfig* func_002dc7c8(s32) asm("func_002dc7c8");
 f32 func_002dc808(s32) asm("func_002dc808");
 f32 fabsf(f32) asm("fabsf");
 extern s32 ti_mini_game_current asm("ti_mini_game_current");
@@ -141,7 +141,7 @@ void Ti__MGJumpPlayer___OVR_exec(u8* p) {
     if (((MgJumpPlayer*)p)->player.command->field_8 & 2) {
         ((MgJumpPlayer*)p)->player.flags_108 |= 0x10000;
     }
-    MgJumpConfig* prm = func_002dc7c8(id);
+    TiMgJumpConfig* prm = func_002dc7c8(id);
     f32* lo = &func_002dc7c8(id)->field_98;
     f32* hi = &func_002dc7c8(id)->field_9c;
     if (fabsf(((MgJumpPlayer*)p)->player.command->field_a30[1]) < 0.1f) {

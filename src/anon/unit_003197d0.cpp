@@ -1463,8 +1463,8 @@ void bar_collect_type25_entries(u32* p, u32 a)
     p[1] = n;
     for (s32 i = 0; i < (s32)p[1]; i++) {
         u32* e = p + i * 2;
-        e[3] = ((BarEntryView*)bar_find_nth(p[0], 25, i))->field_8;  // entry_array_find_nth
-        if (bar_find_nth(p[0], 24, 0)) e[2] = ((BarEntryView*)bar_find_nth(p[0], 24, i))->field_8;  // entry_array_find_nth
+        e[3] = ((BarEntry*)bar_find_nth(p[0], 25, i))->data;  // entry_array_find_nth
+        if (bar_find_nth(p[0], 24, 0)) e[2] = ((BarEntry*)bar_find_nth(p[0], 24, i))->data;  // entry_array_find_nth
         else e[2] = 0;
     }
 }

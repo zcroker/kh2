@@ -2,6 +2,7 @@
 #define UNIT_001B87A0_OBJ_H
 // Fields of a YS::OBJ (any object on the D_01d48da0 list) as used in unit_001b87a0.cpp.
 // Only the fields this unit touches are named; the rest is padding.
+#include "../global/task.h"
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
 #include "../yasui/libys/commandelem_obj.h"
@@ -35,12 +36,6 @@ struct U1b87a0ItemEntry {
 U1B87A0_CHECK(U1b87a0ItemEntry, message_id, 0x8);
 U1B87A0_CHECK(U1b87a0ItemEntry, command_id, 0x10);
 
-// Task made by func_00102c18.
-struct U1b87a0Task {
-    u8 pad_0x0[0x30];
-    u32 finalizer;            // 0x30 address of the finalizer function
-};
-U1B87A0_CHECK(U1b87a0Task, finalizer, 0x30);
 
 // Record read by func_001b8fd8 (s8 at 0x6; -1 and 4 give 0).
 struct U1b87a0Rec8fd8 {

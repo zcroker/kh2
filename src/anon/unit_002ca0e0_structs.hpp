@@ -1,5 +1,6 @@
 #pragma once
 // Layouts seen through raw offsets in unit_002ca0e0.cpp (dk::WM_GLANDING, world map gummi landing menu).
+#include "../common/sysroot.h"
 #include "../common/types.h"
 #include <stddef.h>
 #include "../harata/libdk/sprite_obj.h"
@@ -37,13 +38,3 @@ U2CA0E0_CHECK(WMGlanding, field_284, 0x284);
 U2CA0E0_CHECK(WMGlanding, field_288, 0x288);
 typedef char check_WMGlanding_size[(sizeof(WMGlanding) == 0x28c) ? 1 : -1];
 
-// Allocator reached through dk_obj2d_heap+0x14: vtbl[0] allocates, vtbl[1] frees.
-struct U2ca0e0Heap {
-    void** vtbl;                // 0x00
-};
-// Object dk_obj2d_heap points to (only the heap pointer is used here).
-struct U2ca0e0Root {
-    u8 pad_0x0[0x14];
-    U2ca0e0Heap* heap;          // 0x14
-};
-U2CA0E0_CHECK(U2ca0e0Root, heap, 0x14);

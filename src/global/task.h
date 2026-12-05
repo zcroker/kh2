@@ -17,14 +17,42 @@ struct TASK_CO {
     u8 stack[1];     // 0x100
 };
 
-// One task (72 bytes).
+struct EvVObj;
+
+// One task (72 bytes), as made by TASK_MANAGER__create_thread / func_00102c18.
+// The one shared definition: the views YsGameOverTask (unit_001ada38_structs.hpp), YsU1bTask
+// (unit_001b2780_obj.h), U1b87a0Task (unit_001b87a0_obj.h), EvObjTask (unit_0022d358_structs.hpp),
+// EvTask (sasa/event_layout.hpp), Task2edb38 (unit_002ecdb0_structs.hpp) and YsSumTask (summon_obj.h)
+// stopped at 0x34 (the finalizer); they were this task, not a separate thread block.
 struct TASK {
     u32 fn;          // 0x00: task function
-    u32 user[8];     // 0x04: words the creator fills in (thread arguments)
+    union {
+        u32 user[8]; // 0x04: words the creator fills in (thread arguments)
+        struct {
+            union {              // 0x04
+                u8* arg;         // argument object (YsU1bTask)
+                u32 obj;         // target actor (EvObjTask)
+                s32 arg_s;       // read-work index (event_free_read_wk_task, old EvObjTask::arg)
+                f32 arg_f;       // timer / argument word (old EvTask::field_4)
+            };
+            union {              // 0x08
+                u32 work;        // allocated work (EvObjTask; old YsU1bTask::field_8)
+                u8* work_p;      // old EvTask::work.p
+                f32 work_f;      // old EvTask::work.f
+                f32* work_fp;    // old EvTask::work.fp
+                EvVObj* work_obj; // old EvTask::work.obj
+            };
+            s32 which;           // 0x0c: scale axis selector (EvObjTask)
+        };
+    };
     u32 manager;     // 0x24: owning TASK_MANAGER
     u32 flags;       // 0x28: matched by (mask, value) in the kill/exec walks
     u32 priority;    // 0x2c: list sort key
-    u32 exit_fn;     // 0x30: exit hook, called by TASK__finish
+    union {          // 0x30: exit hook, called by TASK__finish (old TASK::exit_fn)
+        u32 finalizer;
+        void* finalizer_p;       // YsGameOverTask, EvTask, YsSumTask (old end_hook / field_30)
+        void (*finalizer_fn)();  // YsU1bTask
+    };
     u32 co;          // 0x34: TASK_CO block (0 for plain tasks)
     u32 next;        // 0x38
     u32 prev;        // 0x3c
@@ -57,7 +85,10 @@ TASK_CHECK(TASK, user, 0x04);
 TASK_CHECK(TASK, manager, 0x24);
 TASK_CHECK(TASK, flags, 0x28);
 TASK_CHECK(TASK, priority, 0x2c);
-TASK_CHECK(TASK, exit_fn, 0x30);
+TASK_CHECK(TASK, arg, 0x04);
+TASK_CHECK(TASK, work, 0x08);
+TASK_CHECK(TASK, which, 0x0c);
+TASK_CHECK(TASK, finalizer, 0x30);
 TASK_CHECK(TASK, co, 0x34);
 TASK_CHECK(TASK, next, 0x38);
 TASK_CHECK(TASK, field_44, 0x44);

@@ -3,7 +3,7 @@
 #include "../common/types.h"
 #include <stddef.h>
 #include "unit_0016c770_vm.hpp"         // YsVm
-#include "../sasa/event_layout.hpp"     // EvTask (func_00102c18 task)
+#include "../sasa/event_layout.hpp"     // TASK (func_00102c18 task, global/task.h)
 
 #define U195D00_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 

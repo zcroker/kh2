@@ -6,13 +6,15 @@
 #include "../yasui/libys/obj_obj.h"
 #include <stddef.h>
 #include "../yasui/libys/sheet_obj.h"
+#include "../yasui/libys/btlobj_obj.h"
 
-// Owner object of a sheet (YS::BTLOBJ-like). Only the fields seen in this unit.
-struct YsSheetOwner : YsObj {
-    u8 pad_0x9b4[0x19c];
+// Owner object of a sheet: a YS::BTLOBJ subclass (party level); field_b50 is past the BTLOBJ part.
+struct YsSheetOwner : YsBtlObj {
+    u8 pad_0xb44[0xc];
     s32 field_b50;          // 0xb50
 };
 typedef char check_YsSheetOwner_field_b50[(offsetof(YsSheetOwner, field_b50) == 0xb50) ? 1 : -1];
+typedef char check_YsSheetOwner_size[(sizeof(YsSheetOwner) == 0xb54) ? 1 : -1];
 
 // Global parameter block behind the ys_pref_player pointer (fields seen in this unit).
 struct YsParam {

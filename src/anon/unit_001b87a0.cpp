@@ -505,7 +505,7 @@ void func_001b9230() {
     D_00351210 = 0;
 
     u32 v0 = func_00102c18(1, 20000, (u32)&D_001b92d0);
-    ((U1b87a0Task*)v0)->finalizer = (u32)&D_001b92f8;
+    ((TASK*)v0)->finalizer = (u32)&D_001b92f8;
     v0 = func_001050c8();
     v0 = TASK_MANAGER__allocTask(v0);
 
@@ -514,7 +514,7 @@ void func_001b9230() {
     kn__Friend__Init();
 
     v0 = func_00102c18(1, 0x00016378, (u32)&D_001b9880);
-    ((U1b87a0Task*)v0)->finalizer = (u32)&D_001b99b0;
+    ((TASK*)v0)->finalizer = (u32)&D_001b99b0;
     YS__ACT__Init();
     return YS__OBJOCC__Init();
 }

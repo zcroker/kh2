@@ -633,7 +633,7 @@ void YS__UNITSCRIPT__Init(void) asm("YS__UNITSCRIPT__Init");
 void YS__UNITSCRIPT__Init(void) {
     for (s32 i = 0; i < 8; i++) D_00350338[i].b = 0;
     u8* t = (u8*)func_00102c18(1, 14002, (void*)YS__UNITSCRIPT__ExecTask);
-    ((EvTask*)t)->finalizer = (void*)YS__UNITSCRIPT__Finalizer;
+    ((TASK*)t)->finalizer_p = (void*)YS__UNITSCRIPT__Finalizer;
 }
 }  // namespace n00196a40
 

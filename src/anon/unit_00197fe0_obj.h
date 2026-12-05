@@ -3,9 +3,11 @@
 // YS::STDOBJ layout as seen through raw offsets in unit_00197fe0.cpp.
 // Only fields that unit_00197fe0.cpp touches are named; everything else is padding.
 #include "../common/types.h"
+#include "../common/bar_entry.h"
 #include "../yasui/libys/obj_obj.h"
 #include "../yasui/libys/objentry_obj.h"
 #include "../yasui/libys/voice_obj.h"
+#include "../yasui/libys/stdobj_obj.h"
 
 #define U197_OFFSETOF(T, f) ((u32)&((T*)0)->f)
 #define U197_CHECK(T, f, off) typedef char check_##T##_##f[(U197_OFFSETOF(T, f) == (off)) ? 1 : -1]
@@ -19,36 +21,17 @@ struct StdEvent {
 };
 U197_CHECK(StdEvent, field_8, 0x8);
 
-// Entry returned by bar_find_nth / bar_find_named.
-struct StdBarEntry {
-    u8 pad_0x0[8];
-    s32 data;                // 0x08 entry data (pointer or offset)
-};
-U197_CHECK(StdBarEntry, data, 0x8);
 
 
 
-// One of the two SINGLETON_SE objects at StdObj.se (0x9dc), 12 bytes each.
-struct StdObjSe {
-    u8 pad_0x0[8];
-    s32 id;                  // 0x08 se id (bank * 1000 + number)
-};
-
-struct StdObj : YsObj {
-    s16* se_bank;            // 0x9b4 se_bank[1] = se bank number
-    u32 voice;               // 0x9b8 YS::VOICE handle (&voice_obj or 0)
-    YsVoice voice_obj;    // 0x9bc pointed to by voice once a voice bar entry is found
-    StdObjSe se[2];          // 0x9dc
+// STDOBJ code (call_se, special commands) also reads two fields of the subclasses past the
+// 0x9f4-byte YS::STDOBJ (stdobj_obj.h): this view adds them.
+struct StdObj : YsStdObj {
     u8 pad_0x9f4[0xc8];
     u32 flags_abc;           // 0xabc bit 0x40 set with special command 11
     u8 pad_0xac0[0x38];
     u8* owner;               // 0xaf8 owner object used when flags_588 & 4
 };
-
-U197_CHECK(StdObj, se_bank, 0x9b4);
-U197_CHECK(StdObj, voice, 0x9b8);
-U197_CHECK(StdObj, voice_obj, 0x9bc);
-U197_CHECK(StdObj, se, 0x9dc);
 U197_CHECK(StdObj, flags_abc, 0xabc);
 U197_CHECK(StdObj, owner, 0xaf8);
 

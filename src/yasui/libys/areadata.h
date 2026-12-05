@@ -6,17 +6,7 @@
 
 // Layouts used by areadata.cpp (the ard area data file).
 
-// One 16-byte entry of a bar archive directory, as returned by bar_find_named / bar_find_nth
-// (searched by type and name).
-struct BarEntry {
-    u16 type;      // 0x0
-    u16 field_2;   // 0x2
-    u32 name;      // 0x4
-    u32 data;      // 0x8 address of the entry's data
-    u32 size;      // 0xc
-};
-typedef char check_BarEntry_data[(offsetof(BarEntry, data) == 0x8) ? 1 : -1];
-typedef char check_BarEntry_size[(sizeof(BarEntry) == 0x10) ? 1 : -1];
+#include "../../common/bar_entry.h"  // BarEntry
 
 // Chunk header in a map/btl/evt chunk list: an id (-1 ends the list) and the chunk size in bytes
 // (header included). The set codes follow the header.

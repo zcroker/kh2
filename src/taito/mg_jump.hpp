@@ -1,13 +1,9 @@
 #pragma once
 
 #include "../common/types.h"
+#include "mg_jump_obj.h"
 
 namespace Ti {
-
-struct MGJumpLayout {
-    char _pad0[112];
-    s32 configValue;
-};
 
     class MGJump {
     public:

@@ -838,7 +838,7 @@ void Ts__SKATEBOARDSCORE__Start(void) {
     u32 p = func_001050d8(4);
     Ts__SKATEBOARDSCORE__ctor(p);
     u32 q = func_00102c18(1, 20500, (u32)&D_002edb90);
-    ((Task2edb38*)q)->field_30 = (u32)&D_002edbb0;
+    ((TASK*)q)->finalizer = (u32)&D_002edbb0;
 }
 }  // namespace n002edb38
 

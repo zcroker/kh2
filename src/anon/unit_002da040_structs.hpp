@@ -2,6 +2,7 @@
 #define UNIT_002DA040_STRUCTS_HPP
 // Data layouts for the Hachimitsu (Pooh honey) minigame objects used by unit_002da040.cpp.
 // Offsets come from the matched code; field_<hex> names are fields whose use is not yet clear.
+#include "../taito/mg_jump_obj.h"
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
 
@@ -140,51 +141,5 @@ struct HmColl {
     s16 radius;          // 0x10
 };
 HM_CHECK(HmColl, radius, 0x10);
-
-// Ti::MGJump settings block returned by func_002dc7c8.
-struct MgJumpCfg {
-    f32 field_0;         // 0x00
-    u8 pad_0x04[0xc];
-    f32 field_10[12];    // 0x10, indexed table
-    f32 field_40[13];    // 0x40, indexed table
-    f32 field_74;        // 0x74
-    u8 pad_0x78[0x28];
-    f32 field_a0;        // 0xa0, divisor of MgJump::field_8068
-    f32 field_a4;        // 0xa4, camera angle end
-    f32 field_a8;        // 0xa8, camera angle start
-    u8 pad_0xac[0x8];
-    f32 field_b4;        // 0xb4, used instead of field_0 when MgJump::field_8070 is set
-};
-HM_CHECK(MgJumpCfg, field_10, 0x10);
-HM_CHECK(MgJumpCfg, field_40, 0x40);
-HM_CHECK(MgJumpCfg, field_74, 0x74);
-HM_CHECK(MgJumpCfg, field_a0, 0xa0);
-HM_CHECK(MgJumpCfg, field_a4, 0xa4);
-HM_CHECK(MgJumpCfg, field_a8, 0xa8);
-HM_CHECK(MgJumpCfg, field_b4, 0xb4);
-
-// Ti::MGJump (partial).
-struct MgJump {
-    u8 pad_0x00[0x64];
-    f32 fov;             // 0x64, passed to kn::Projection::setFOV
-    f32 field_68;        // 0x68, camera orbit radius
-    f32 field_6c;        // 0x6c, camera x scale
-    u8 pad_0x70[0x10];
-    s32 field_80;        // 0x80
-    u8 pad_0x84[0x8000 - 0x84];
-    u8 pad_0x8000[0x60];
-    u8 field_8060;       // 0x8060
-    u8 pad_0x8061[0x7];
-    f32 field_8068;      // 0x8068
-    u8 pad_0x806c[0x4];
-    u32 field_8070;      // 0x8070
-    s32 combo_count;     // 0x8074
-};
-HM_CHECK(MgJump, fov, 0x64);
-HM_CHECK(MgJump, field_80, 0x80);
-HM_CHECK(MgJump, field_8060, 0x8060);
-HM_CHECK(MgJump, field_8068, 0x8068);
-HM_CHECK(MgJump, field_8070, 0x8070);
-HM_CHECK(MgJump, combo_count, 0x8074);
 
 #endif

@@ -569,7 +569,7 @@ void func_002cab98(u32 a0) {
     func_0014f2d8();
 
     u32 t6 = dk_obj2d_heap;
-    u32 obj = (u32)((U2ca0e0Root*)t6)->heap;
+    u32 obj = (u32)((SysRoot*)t6)->alloc;
     u32* vt = *(u32**)obj;
     u32 s0 = ((FnAlloc)vt[0])(obj, 652, 0);
 

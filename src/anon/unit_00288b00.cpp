@@ -1729,10 +1729,10 @@ void func_0028b8e0(Obj_0028b8e0* self) {
     bar_count_type(self->field4, 37);
 
     u32 p0 = bar_find_nth(self->field4, 37, 0);  // entry_array_find_nth
-    self->field28 = ((BarEntry*)p0)->field_8;
+    self->field28 = ((BarEntry*)p0)->data;
 
     u32 p1 = bar_find_nth(self->field4, 37, 1);  // entry_array_find_nth
-    self->field32 = ((BarEntry*)p1)->field_8;
+    self->field32 = ((BarEntry*)p1)->data;
 }
 }  // namespace n0028b8e0
 

@@ -521,8 +521,8 @@ void func_00321d48(u32 self) {
     func_00239870(s16 + 24);
     ((VObj321*)s16)->vt = addr_D_00347f98();
     u32 t = dk_obj2d_heap;
-    u32 obj = ((HeapRoot321*)t)->alloc;
-    Fn_00322908 fn = (Fn_00322908) ((AllocVt321*)((VObj321*)obj)->vt)->free;
+    u32 obj = ((SysRoot*)t)->alloc_u;
+    Fn_00322908 fn = (Fn_00322908) ((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn(obj, s16);
 }
 }  // namespace n00321d48
@@ -595,8 +595,8 @@ void func_00321e60(u32 self) {
 
     ((VObj321*)s18)->vt = addr_D_00347f98();
     u32 t = dk_obj2d_heap;
-    u32 obj = ((HeapRoot321*)t)->alloc;
-    Fn_00321e60_mgr fn2 = (Fn_00321e60_mgr)((AllocVt321*)((VObj321*)obj)->vt)->free;
+    u32 obj = ((SysRoot*)t)->alloc_u;
+    Fn_00321e60_mgr fn2 = (Fn_00321e60_mgr)((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn2(obj, s18);
 }
 }  // namespace n00321e60
@@ -649,8 +649,8 @@ void sa__MUSICAL_GAUGE3__dtor_delete(u32 self) {
 
     ((VObj321*)s18)->vt = addr_D_00347f98();
     u32 t = dk_obj2d_heap;
-    u32 obj = ((HeapRoot321*)t)->alloc;
-    Fn_00321f70_mgr fn2 = (Fn_00321f70_mgr)((AllocVt321*)((VObj321*)obj)->vt)->free;
+    u32 obj = ((SysRoot*)t)->alloc_u;
+    Fn_00321f70_mgr fn2 = (Fn_00321f70_mgr)((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn2(obj, s18);
 }
 }  // namespace n00321f70
@@ -703,8 +703,8 @@ void sa__MUSICAL_SCORE1__dtor_delete(u32 self) {
 
     ((VObj321*)s18)->vt = addr_D_00347f98();
     u32 t = dk_obj2d_heap;
-    u32 obj = ((HeapRoot321*)t)->alloc;
-    Fn_00322080_mgr fn2 = (Fn_00322080_mgr)((AllocVt321*)((VObj321*)obj)->vt)->free;
+    u32 obj = ((SysRoot*)t)->alloc_u;
+    Fn_00322080_mgr fn2 = (Fn_00322080_mgr)((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn2(obj, s18);
 }
 }  // namespace n00322080
@@ -732,8 +732,8 @@ void sa__MUSICAL_SCORE__dtor_delete(u32 self) {
 
     ((VObj321*)s18)->vt = addr_D_00347f98();
     u32 t = dk_obj2d_heap;
-    u32 obj = ((HeapRoot321*)t)->alloc;
-    Fn_00322118_mgr fn2 = (Fn_00322118_mgr)((AllocVt321*)((VObj321*)obj)->vt)->free;
+    u32 obj = ((SysRoot*)t)->alloc_u;
+    Fn_00322118_mgr fn2 = (Fn_00322118_mgr)((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn2(obj, s18);
 }
 }  // namespace n00322118
@@ -1051,8 +1051,8 @@ d2:
     ((VObj321*)p)->vt = (u32)dk_sprite_vtable;
     func_00239870(p + 24);
     dk__Obj2D__dtor_base(p);
-    a = (u8*)((HeapRoot321*)dk_obj2d_heap)->alloc;
-    ((FreeFn)((AllocVt321*)((VObj321*)a)->vt)->free)(a, p);
+    a = (u8*)((SysRoot*)dk_obj2d_heap)->alloc_u;
+    ((FreeFn)((SysAllocatorVt*)((VObj321*)a)->vt)->free)(a, p);
 }
 }  // namespace n00322608
 
@@ -1197,8 +1197,8 @@ void sa__MUSICAL_TARGET__dtor_delete(u32 self) {
     func_00239870(s16 + 24);
     ((VObj321*)s16)->vt = addr_D_00347f98();
     u32 t = dk_obj2d_heap;
-    u32 obj = ((HeapRoot321*)t)->alloc;
-    Fn_00322908 fn = (Fn_00322908)((AllocVt321*)((VObj321*)obj)->vt)->free;
+    u32 obj = ((SysRoot*)t)->alloc_u;
+    Fn_00322908 fn = (Fn_00322908)((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn(obj, s16);
 }
 }  // namespace n00322908
@@ -1280,8 +1280,8 @@ void sa__COUNTDOWN__dtor_delete(u32 self) {
     ((VObj321*)s16)->vt = s17;
 
     u32 t = dk_obj2d_heap;
-    u32 obj = ((HeapRoot321*)t)->alloc;
-    Fn_00322a10 fn = (Fn_00322a10)((AllocVt321*)((VObj321*)obj)->vt)->free;
+    u32 obj = ((SysRoot*)t)->alloc_u;
+    Fn_00322a10 fn = (Fn_00322a10)((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn(obj, s16);
 }
 }  // namespace n00322a10
@@ -1334,8 +1334,8 @@ void sa__ROUND_NUMBER__dtor_delete(u32 self) {
 
     ((VObj321*)s18)->vt = addr_D_00347f98();
     u32 t = dk_obj2d_heap;
-    u32 obj = ((HeapRoot321*)t)->alloc;
-    Fn_00322b10_mgr fn2 = (Fn_00322b10_mgr)((AllocVt321*)((VObj321*)obj)->vt)->free;
+    u32 obj = ((SysRoot*)t)->alloc_u;
+    Fn_00322b10_mgr fn2 = (Fn_00322b10_mgr)((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn2(obj, s18);
 }
 }  // namespace n00322b10

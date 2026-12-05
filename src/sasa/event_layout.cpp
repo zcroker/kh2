@@ -169,12 +169,12 @@ void func_0022c7c0(u8* a0) {
 void sa__mu060Task(u8* p) {
     Seg s;
     f32 z = 0.0f;
-    f32 y = *(f32*)&((EvTask*)p)->work;
+    f32 y = *(f32*)&((TASK*)p)->work;
     func_00144490(&s, -18000.0f, z, y - 187.5f, 18000.0f, z, y + 187.5f);
     YS__CROWD_N_MU060__MakeBow(&s);
-    *(f32*)&((EvTask*)p)->work -= 375.0f;
-    *(f32*)&((EvTask*)p)->field_4 -= dk_vsync_func_frame_time;
-    if (*(f32*)&((EvTask*)p)->field_4 < z) TASK__kill(p);
+    *(f32*)&((TASK*)p)->work -= 375.0f;
+    *(f32*)&((TASK*)p)->arg_f -= dk_vsync_func_frame_time;
+    if (*(f32*)&((TASK*)p)->arg_f < z) TASK__kill(p);
 }
 
 void sa__EVENT__callTag(s32 a) {
@@ -182,9 +182,9 @@ void sa__EVENT__callTag(s32 a) {
     case 101: YS__SIGNAL__Call(135, 0); break;
     case 100: sa__MUSICAL__result(135); break;
     case 200: {
-        EvTask* o = (EvTask*)func_00102c18(1, sa__EVENT__getEventPriority(), (void*)sa__mu060Task);
-        o->field_4 = 64.0f;
-        o->work.f = -6850.0f;
+        TASK* o = (TASK*)func_00102c18(1, sa__EVENT__getEventPriority(), (void*)sa__mu060Task);
+        o->arg_f = 64.0f;
+        o->work_f = -6850.0f;
         break;
     }
     }
@@ -233,29 +233,29 @@ void sa__EVENT__set_bin_vib_data(u8* p) {
     EvCmdH* c = (EvCmdH*)p;
     if (sa__EVENT__checkStart(c->start)) return;
     if (sa__EVENT__isJumpMode(c->start)) return;
-    EvTask* o = (EvTask*)func_00102c18(1, sa__EVENT__getEventPriority(), (void*)sa__EVENT__vibTask);
-    o->finalizer = (void*)sa__EVENT__vibTaskFinalizer;
+    TASK* o = (TASK*)func_00102c18(1, sa__EVENT__getEventPriority(), (void*)sa__EVENT__vibTask);
+    o->finalizer_p = (void*)sa__EVENT__vibTaskFinalizer;
     u8* z = func_001063c0(4, func_001050c8());
     func_0023cd68(z);
-    o->work.p = z;
+    o->work_p = z;
     YI__VIBRATION__Create(c->data_8);
 }
 
 void sa__EVENT__vibTask(u8* a0) {
-    EvTask* t = (EvTask*)a0;
-    EvVObj* p = t->work.obj;
+    TASK* t = (TASK*)a0;
+    EvVObj* p = t->work_obj;
     if (YI__VIBRATION__IsBusy(a0) != 0) {
         return;
     }
     if (p != 0) {
         p->vtbl[1](p);
     }
-    t->work.p = 0;
+    t->work_p = 0;
     TASK__kill(a0);
 }
 
 void sa__EVENT__vibTaskFinalizer(u8* a0) {
-    EvVObj* p = ((EvTask*)a0)->work.obj;
+    EvVObj* p = ((TASK*)a0)->work_obj;
     if (p != 0) {
         p->vtbl[1](p);
     }
@@ -365,14 +365,14 @@ void sa__EVENT__set_bin_shake(s16* p) {
 }
 
 void sa__EVENT__blackFogTask(u8* a0) {
-    EvTask* t = (EvTask*)a0;
-    f32* s = t->work.fp;
+    TASK* t = (TASK*)a0;
+    f32* s = t->work_fp;
     if (value_approach_step_frame(s) != 0) {
         goto done;
     }
     dk__MapColor__setFogFar(*s);
     func_00106420(s);
-    t->work.p = 0;
+    t->work_p = 0;
     TASK__kill(a0);
     return;
 done:
@@ -380,7 +380,7 @@ done:
 }
 
 void sa__EVENT__blackFogTaskFinalizer(u8* a0) {
-    void* p = ((EvTask*)a0)->work.p;
+    void* p = ((TASK*)a0)->work_p;
     if (p == 0) {
         return;
     }
@@ -391,8 +391,8 @@ void sa__EVENT__set_bin_black_fog(P22d098* p) {
     if (sa__EVENT__checkStart(p->h4)) return;
     s32 id = sa__EVENT__getEventPriority();
     if (!sa__EVENT__isJumpMode(p->h4)) {
-        EvTask* s1 = (EvTask*)func_00102c18(1, id, (void*)sa__EVENT__blackFogTask);
-        s1->finalizer = (void*)sa__EVENT__blackFogTaskFinalizer;
+        TASK* s1 = (TASK*)func_00102c18(1, id, (void*)sa__EVENT__blackFogTask);
+        s1->finalizer_p = (void*)sa__EVENT__blackFogTaskFinalizer;
         f32* o = (f32*)func_001063c0(12, func_001050c8());
         ((UUd098*)o)[0].u = 0; ((UUd098*)o)[1].u = 0; o[2] = 1.0f;
         ((UUd098*)&s1->work)->p = o;

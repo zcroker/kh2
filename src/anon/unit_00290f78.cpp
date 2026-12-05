@@ -759,7 +759,7 @@ void Tz::LoadDataFlush() {
     using namespace n002925c0;
     u8* t = func_00103eb0();
     u8* r = TASK_MANAGER__create_thread(*(u32*)(t + 4), 0, 0x222e0, (void*)func_00292608, 4096);
-    ((TASK*)r)->exit_fn = (u32)func_00292620;
+    ((TASK*)r)->finalizer = (u32)func_00292620;
 }
 
 // 00292608 (from src/tozawa/load_data.cpp)

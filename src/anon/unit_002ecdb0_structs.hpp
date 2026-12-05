@@ -1,5 +1,6 @@
 #pragma once
 
+#include "../global/task.h"
 #include "../common/types.h"
 #include <stddef.h>
 
@@ -95,12 +96,6 @@ struct EffectSrc2ed508 {
 };
 U2ECDB0_CHECK(EffectSrc2ed508, field_9f4, 0x9f4);
 
-// task returned by func_00102c18 in Ts__SKATEBOARDSCORE__Start
-struct Task2edb38 {
-    u8 pad_0x0[0x30];
-    u32 field_30;             // 0x30
-};
-U2ECDB0_CHECK(Task2edb38, field_30, 0x30);
 
 // object walked by Ts__OBJATTACH__Replace (YS__OBJ__Each)
 struct Obj2edca0 {

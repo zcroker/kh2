@@ -105,12 +105,12 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
     *(s32*)&((StdObj*)p)->flags_588 |= 1;
     if (s2->bar != 0) {
         u8* v = (u8*)bar_find_nth(s2->bar, 0x12, 0);
-        if (v != 0 && ((StdBarEntry*)v)->data != 0) {
-            ryj__PAX__init(&((StdObj*)p)->pax, ((StdBarEntry*)v)->data);
+        if (v != 0 && ((BarEntry*)v)->data != 0) {
+            ryj__PAX__init(&((StdObj*)p)->pax, ((BarEntry*)v)->data);
         }
         v = (u8*)bar_find_nth(s2->bar, 0x22, 0);
         if (v != 0) {
-            s32 t = ((StdBarEntry*)v)->data;
+            s32 t = ((BarEntry*)v)->data;
             if (t != 0) {
                 *(s32*)&((YsVoice*)s0)->field_c = 0;
                 *(s32*)&((YsVoice*)s0)->field_8 = -1;
@@ -124,9 +124,9 @@ STDOBJ::STDOBJ(u32* a1, s32 a2, s32 a3) {
         }
         *(s32*)&((StdObj*)p)->se_bank = obj_get_payload(s2->bar);
         v = (u8*)bar_find_nth(s2->bar, 0x26, 0);
-        if (v != 0 && ((StdBarEntry*)v)->data != 0) {
+        if (v != 0 && ((BarEntry*)v)->data != 0) {
             YsObjOcc* q = &((StdObj*)p)->occ;
-            YS__OBJOCC__init(q, ((StdBarEntry*)v)->data, (u8)((((YsObjEntry*)a1)->flags16 >> 6) & 1));
+            YS__OBJOCC__init(q, ((BarEntry*)v)->data, (u8)((((YsObjEntry*)a1)->flags16 >> 6) & 1));
             ((StdObj*)p)->field_60c = q->field_c;
         }
     }
@@ -217,7 +217,7 @@ void YS__STDOBJ___OVR_post_exec(u8* a, u32, u32, u32) {
     Vec4 v;
     QCOPY(&v, YS__OBJ__get_pos(a));
     u8* p = (u8*)((StdObj*)a)->se;
-    for (s32 i = 0; i < 2; i++, p += sizeof(StdObjSe)) YS__SINGLETON_SE__exec(p, &v);
+    for (s32 i = 0; i < 2; i++, p += sizeof(YsSingletonSe)) YS__SINGLETON_SE__exec(p, &v);
     YS__OBJ___OVR_post_exec(a);
 }
 
@@ -234,7 +234,7 @@ Obj198* obj_each_active(Obj198* p) {
 s32 YS__STDOBJ__get_camera_data(u8* o, s8* b) {
     void* p = (void*)((StdObj*)o)->res.bar;
     u8* r;
-    if (p && (r = bar_find_named(p, 22, b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24), 0)) != 0) return ((StdBarEntry*)r)->data;
+    if (p && (r = bar_find_named(p, 22, b[0] | (b[1] << 8) | (b[2] << 16) | (b[3] << 24), 0)) != 0) return ((BarEntry*)r)->data;
     return 0;
 }
 }
@@ -263,7 +263,7 @@ public:
 
 void YS::STDOBJ::show_picture(int a) {
     u8* p = (u8*)this;
-    StdBarEntry* v = (StdBarEntry*)bar_find_nth(((StdObj*)p)->res.bar, 46, 0);
+    BarEntry* v = (BarEntry*)bar_find_nth(((StdObj*)p)->res.bar, 46, 0);
     dk__Layout__create(v->data, a);
 }
 
@@ -274,10 +274,10 @@ void YS::STDOBJ::set_special_command(int cmd)
     u8* self = (u8*)this;
     ((void (*)(u8*))YS__STDOBJ__reset_special_command)(self);
     YsObjRes* sub = &((StdObj*)self)->res;
-    StdBarEntry* r1 = (StdBarEntry*)bar_find_named((void*)sub->bar, 24, ID4(D_0036d0c8), 0);
+    BarEntry* r1 = (BarEntry*)bar_find_named((void*)sub->bar, 24, ID4(D_0036d0c8), 0);
     void* h = (void*)sub->bar;
     u32 a = r1->data;
-    StdBarEntry* r2 = (StdBarEntry*)bar_find_named(h, 25, ID4(D_0036d0c8), 0);
+    BarEntry* r2 = (BarEntry*)bar_find_named(h, 25, ID4(D_0036d0c8), 0);
     u8* o = ys_player->field_b44;
     YS__PLAYER_COMMAND__set_special_command(o, cmd, a, r2->data, self);
     recom_release_and_init(o + 2552);
@@ -299,11 +299,11 @@ void YS::STDOBJ::hook_command_image()
 {
     u8* p = (u8*)this;
     YsObjRes* q = &((StdObj*)p)->res;
-    StdBarEntry* r1 = (StdBarEntry*)bar_find_named((void*)q->bar, 24, Key4(D_0036d0c8), 0);
+    BarEntry* r1 = (BarEntry*)bar_find_named((void*)q->bar, 24, Key4(D_0036d0c8), 0);
     u32 k2 = Key4(D_0036d0c8);
     void* o = (void*)q->bar;
     u32 a = r1->data;
-    u32 b = ((StdBarEntry*)bar_find_named(o, 25, k2, 0))->data;
+    u32 b = ((BarEntry*)bar_find_named(o, 25, k2, 0))->data;
     dk__COMMAND_DRAW__setCommandImage(a, b);
 }
 
@@ -320,7 +320,7 @@ void YS__STDOBJ__set_se(u8* o, s32 i, s32 v, s32 id) {
     }
     val = id * 1000 + v;
     e = (u8*)&((StdObj*)o)->se[i];
-    ((StdObjSe*)e)->id = val;
+    ((YsSingletonSe*)e)->id = val;
 }
 
 typedef void (*Fn80)(u8*, u32, u32, u8*, u32);

@@ -1,6 +1,8 @@
 #pragma once
 // Object layouts seen through raw offsets in unit_001b2780.cpp (carpet actions, BTLNPC/PIERROT,
 // YS::LIMIT, CHANGEIN, CHANGEFORM). Only the fields this unit touches are named; the rest is padding.
+#include "../yasui/libys/btlobj_obj.h"
+#include "../global/task.h"
 #include <stddef.h>
 #include "../yasui/libys/obj_obj.h"
 #include "../yasui/libys/voice_obj.h"
@@ -10,40 +12,22 @@
 
 #define U1B_CHECK(T, f, off) typedef char check_u1b_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
-// YS::OBJ / BTLOBJ / PIERROT game object (same base as YsPartyObj in yasui/libys/party_obj.h).
-struct YsU1bObj : YsObj {
-    u8* field_9b4;           // 0x9b4 (s16 at +2 is a se id)
-    u8 pad_0x9b8[0x3c];
-    u8 field_9f4[0xc8];      // 0x9f4 sub-object passed to YS__TARGET__search_by_kind
-    u32 mask_abc[3];         // 0xabc on, set, off
-    u8 pad_0xac8[0x1c];
-    u32 attacker;            // 0xae4 set by YS__PIERROT__set_attacker
-    u32 field_ae8;           // 0xae8
-    u32 field_aec;           // 0xaec attacker when its field_3b0 == 1
-    u8 pad_0xaf0[0x54];
+// YS::BTLOBJ / PIERROT game object (same base as YsPartyObj in yasui/libys/party_obj.h). The fields up to
+// 0xb44 are YS::BTLOBJ (yasui/libys/btlobj_obj.h): old field_9b4 -> se_bank_p, field_9f4 -> target.
+struct YsU1bObj : YsBtlObj {
     void* field_b44;         // 0xb44 player command object
     u8 pad_0xb48[0x4];
     u8 field_b4c;            // 0xb4c
     u8 pad_0xb4d[0x3];
 };
-U1B_CHECK(YsU1bObj, field_9b4, 0x9b4);
-U1B_CHECK(YsU1bObj, field_9f4, 0x9f4);
 U1B_CHECK(YsU1bObj, mask_abc, 0xabc);
 U1B_CHECK(YsU1bObj, attacker, 0xae4);
 U1B_CHECK(YsU1bObj, field_aec, 0xaec);
 U1B_CHECK(YsU1bObj, field_b44, 0xb44);
 U1B_CHECK(YsU1bObj, field_b4c, 0xb4c);
+typedef char check_u1b_YsU1bObj_size[(sizeof(YsU1bObj) == 0xb50) ? 1 : -1];
 #define U1B_OBJ(p) ((YsU1bObj*)(p))
 
-// Task / thread block (TASK_MANAGER__create_thread, func_00102c18).
-struct YsU1bTask {
-    u32 field_0;
-    u8* arg;                 // 0x04
-    u32 field_8;             // 0x08
-    u8 pad_0xc[0x24];
-    void (*finalizer)();     // 0x30
-};
-U1B_CHECK(YsU1bTask, finalizer, 0x30);
 
 // YS::LIMIT data entry (first word of YS::LIMIT).
 struct YsLimitData {

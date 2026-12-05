@@ -4,6 +4,7 @@
 // Only the fields that unit_00185d10.cpp touches are named; everything else is padding.
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
+#include "../yasui/libys/btlobj_obj.h"
 #include "../yasui/libys/sheet_obj.h"
 
 #define YS_BTL_OFFSETOF(T, f) ((u32)&((T*)0)->f)
@@ -16,37 +17,7 @@ struct YsBtlCtl {
     u32 flags_8;           // 0x8
 };
 
-// YS::BTLOBJ (battle object: enemies and other fighters).
-struct YsBtlObj : YsObj {
-    u8 pad_0x9b4[0x40];
-    u8 target[0x14];       // 0x9f4 YS::TARGET
-    u8 attack[0x9c];       // 0xa08 YS::OBJ_ATTACK
-    s32 field_aa4;         // 0xaa4
-    s32 field_aa8;         // 0xaa8
-    s32 field_aac;         // 0xaac (reset_tornado)
-    u8 pad_0xab0[0x8];
-    u32 field_ab8;         // 0xab8
-    s32 field_abc[3];      // 0xabc
-    s32 field_ac8;         // 0xac8
-    s32 field_acc;         // 0xacc
-    f32 hitback[4];        // 0xad0 hitback vector; [3] is its speed
-    u8* hitmark;           // 0xae0 ryj::EFFECT (bind_hitmark)
-    u8* field_ae4;         // 0xae4 another object (checked with YS__OBJ__is_exist)
-    u8 pad_0xae8[0x8];
-    u32 field_af0;         // 0xaf0 id saved by the lock-on code (Lockon::objId)
-    u8 pad_0xaf4[0x4c];
-    u8* lockon;            // 0xb40 YS::LOCKON
-};
-YS_BTL_CHECK(YsBtlObj, target, 0x9f4);
-YS_BTL_CHECK(YsBtlObj, attack, 0xa08);
-YS_BTL_CHECK(YsBtlObj, field_aa4, 0xaa4);
-YS_BTL_CHECK(YsBtlObj, field_ab8, 0xab8);
-YS_BTL_CHECK(YsBtlObj, field_abc, 0xabc);
-YS_BTL_CHECK(YsBtlObj, field_af0, 0xaf0);
-YS_BTL_CHECK(YsBtlObj, hitback, 0xad0);
-YS_BTL_CHECK(YsBtlObj, hitmark, 0xae0);
-YS_BTL_CHECK(YsBtlObj, field_ae4, 0xae4);
-YS_BTL_CHECK(YsBtlObj, lockon, 0xb40);
+// YS::BTLOBJ: yasui/libys/btlobj_obj.h (YsBtlObj).
 
 #define YS_BTL(p) ((YsBtlObj*)(p))
 

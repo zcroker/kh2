@@ -3,6 +3,7 @@
 #ifndef UNIT_003197D0_STRUCTS_HPP
 #define UNIT_003197D0_STRUCTS_HPP
 #include "../common/types.h"
+#include "../common/bar_entry.h"
 #include <stddef.h>
 #include "../harata/libdk/sprite_obj.h"
 #include "../harata/libdk/command_draw_obj.h"
@@ -212,13 +213,6 @@ U3197D0_CHECK(DkVt592, vt_140, 0x140);
 // dk::LockOn: vt, sub-object at +24, member at 0x1c0 (vt, sub-object at +24).
 
 // dk::COMMAND_ONE: vt, sub-objects at +24 and +436.
-
-// BAR archive entry as bar_find_nth returns it.
-struct BarEntryView {
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-};
 
 // Object that holds another object at +4 and forwards calls to that object's vtable.
 struct DkFwdObj {

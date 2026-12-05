@@ -3,6 +3,7 @@
 // helpers). Field names follow their use in that file; unknown uses keep field_<hex offset>.
 
 #include "../common/types.h"
+#include "../common/bar_entry.h"
 #include <stddef.h>
 #include "../harata/libdk/sprite_obj.h"
 #include "../tozawa/layseq_obj.h"
@@ -67,12 +68,6 @@ struct LayFileData {
     u8 pad_0[0x1c];
     u32 field_1c;
     u32 field_20;
-};
-
-// Entry returned by bar_find_nth.
-struct BarEntry {
-    u8 pad_0[8];
-    u32 field_8;
 };
 
 // Any object whose first word is a vtable of function words.

@@ -2,6 +2,7 @@
 // used in unit_00199688.cpp. Names are by use where clear, otherwise by offset.
 #ifndef UNIT_00199688_STRUCTS_HPP
 #define UNIT_00199688_STRUCTS_HPP
+#include "../yasui/libys/btlobj_obj.h"
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
 #include <stddef.h>
@@ -79,11 +80,8 @@ struct UnitGroup {
     u32 rtn_param;      // 0x30
 };
 
-// Battle object fields reached from the unit group code.
-struct UgBtlObj : YsObj {
-    u8 pad_0x9b4[0xf4];
-    u32 group_id;       // 0xaa8
-};
+// Battle object reached from the unit group code: YS::BTLOBJ (yasui/libys/btlobj_obj.h).
+typedef YsBtlObj UgBtlObj;
 
 U199688_CHECK(UgDefEntry, kind, 0x1c);
 U199688_CHECK(UgDefEntry, id, 0x1e);

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "../../global/task.h"
 #include "../../common/types.h"
 #include "obj_obj.h"
 #include "party_obj.h"
@@ -39,12 +40,6 @@ struct YsSumEntry {
 YS_CHECK_OFFSET(YsSumEntry, model, 0x4);
 YS_CHECK_OFFSET(YsSumEntry, field_c, 0xc);
 
-// A task thread (TASK_MANAGER__create_thread).
-struct YsSumTask {
-    u8 pad_0x0[0x30];
-    void* end_hook;             // 0x30 called when the thread ends
-};
-YS_CHECK_OFFSET(YsSumTask, end_hook, 0x30);
 
 // The summon bytes of the global block save_data.
 struct YsSumGlobal {

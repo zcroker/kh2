@@ -114,7 +114,7 @@ u32 kn__Auron__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__Auron__dto
 u32 kn__Auron__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_auron_vtable;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -130,7 +130,7 @@ u32 kn__Auron__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15kn__Auron__dtorjjjj
 u32 kn__Auron__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_auron_vtable;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -214,7 +214,7 @@ u32 kn__Pin__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18kn__Pin__dtor_ba
 u32 kn__Pin__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_003467b8;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -230,7 +230,7 @@ u32 kn__Pin__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13kn__Pin__dtorjjjj");
 u32 kn__Pin__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_003467b8;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -267,10 +267,10 @@ u32 func_00114d00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 r15 = (u32)&D_003467f0;
     u32 r14 = (u32)&D_00340000;
-    *(volatile u32*)&((FriendPersonalityHead*)r16)->field_10 = r15;
+    *(volatile u32*)&((KnFriendPersonality*)r16)->action_tbl = r15;
     r14 = (u32)&kn_mulan_vtable;
     *(u32*)r16 = r14;
-    *(volatile u32*)&((FriendPersonalityHead*)r16)->field_c = 10;
+    *(volatile u32*)&((KnFriendPersonality*)r16)->action_tbl_size = 10;
     return r2;
 }
 }  // namespace g00114d00
@@ -302,7 +302,7 @@ u32 kn__Mulan__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__Mulan__dto
 u32 kn__Mulan__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_mulan_vtable;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -318,7 +318,7 @@ u32 kn__Mulan__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15kn__Mulan__dtorjjjj
 u32 kn__Mulan__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_mulan_vtable;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -417,7 +417,7 @@ u32 kn__Aladdin__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22kn__Aladdin_
 u32 kn__Aladdin__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_aladdin_vtable;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -433,7 +433,7 @@ u32 kn__Aladdin__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17kn__Aladdin__dtor
 u32 kn__Aladdin__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_aladdin_vtable;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -529,7 +529,7 @@ u32 kn__Sparrow__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22kn__Sparrow_
 u32 kn__Sparrow__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_sparrow_vtable;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -545,7 +545,7 @@ u32 kn__Sparrow__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17kn__Sparrow__dtor
 u32 kn__Sparrow__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_sparrow_vtable;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -625,9 +625,9 @@ void func_00115128(u32 param_1, u32 param_2) {
         if (a1 != 0) {
             if (((u16)((Arg115128Sub*)a1)->field_2 - 0x2dcu) < 2u) {
                 u32 s0 = (u32)&D_0036a698;
-                u32 a0 = ((FriendPersonalityHead*)param_1)->obj;
+                u32 a0 = ((KnFriendPersonality*)param_1)->obj;
                 if (func_001883d8(a0 + 0x300, s0) != 0) {
-                    func_00188170(((FriendPersonalityHead*)s1)->obj + 0x300, s0);
+                    func_00188170(((KnFriendPersonality*)s1)->obj + 0x300, s0);
                     return;
                 }
             }
@@ -681,7 +681,7 @@ u32 kn__Beast__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__Beast__dto
 u32 kn__Beast__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00346e80;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -697,7 +697,7 @@ u32 kn__Beast__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15kn__Beast__dtorjjjj
 u32 kn__Beast__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00346e80;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -793,7 +793,7 @@ u32 kn__Jack__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19kn__Jack__dtor_
 u32 kn__Jack__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00347050;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -809,7 +809,7 @@ u32 kn__Jack__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14kn__Jack__dtorjjjj")
 u32 kn__Jack__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00347050;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -919,7 +919,7 @@ u32 kn__Simba__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__Simba__dto
 u32 kn__Simba__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00347220;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -935,7 +935,7 @@ u32 kn__Simba__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15kn__Simba__dtorjjjj
 u32 kn__Simba__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00347220;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -1033,7 +1033,7 @@ u32 kn__Tron__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19kn__Tron__dtor_
 u32 kn__Tron__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_003473c8;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -1049,7 +1049,7 @@ u32 kn__Tron__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14kn__Tron__dtorjjjj")
 u32 kn__Tron__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_003473c8;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -1083,10 +1083,10 @@ u32 func_001156f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 r15 = (u32)&D_00347400;
     u32 r14 = (u32)&D_00340000;
-    *(volatile u32*)&((FriendPersonalityHead*)r16)->field_10 = r15;
+    *(volatile u32*)&((KnFriendPersonality*)r16)->action_tbl = r15;
     r14 = (u32)&D_00347550;
     *(u32*)r16 = r14;
-    *(volatile u32*)&((FriendPersonalityHead*)r16)->field_c = 9;
+    *(volatile u32*)&((KnFriendPersonality*)r16)->action_tbl_size = 9;
     return r2;
 }
 }  // namespace g001156f0
@@ -1118,7 +1118,7 @@ u32 kn__Riku__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19kn__Riku__dtor_
 u32 kn__Riku__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00347550;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;
@@ -1134,7 +1134,7 @@ u32 kn__Riku__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14kn__Riku__dtorjjjj")
 u32 kn__Riku__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_00347550;
-    ((FriendPersonalityHead*)r4)->vtbl = r15;
+    ((KnFriendPersonality*)r4)->vtbl = r15;
     u32 (*fp_call4_00113668)(u32, u32, u32, u32) = kn__FriendPersonality__dtor_base;
     r2 = fp_call4_00113668(r4, r5, r6, r7);
     return r2;

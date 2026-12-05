@@ -2070,7 +2070,7 @@ void Ti__MGJump__dtor_delete(u8* p) {
 // 002dc7c8 (was src/taito/mg_jump.cpp)
 namespace n002dc7c8 {
 s32 config(Ti::MGJump* self) asm("_ZN2Ti6MGJump6configEv");
-s32 config(Ti::MGJump* self) { return reinterpret_cast<Ti::MGJumpLayout*>(self)->configValue; }
+s32 config(Ti::MGJump* self) { return reinterpret_cast<TiMgJump*>(self)->config; }
 }  // namespace n002dc7c8
 
 // 002dc7d0 (was src/anon/tiny_wrappers_more.cpp)
@@ -2119,8 +2119,8 @@ u8* func_002dc7c8(void*) asm("func_002dc7c8");
 /*TARGET 002dc808*/
 f32 func_002dc808(u8* p) asm("func_002dc808");
 f32 func_002dc808(u8* p) {
-    if (((MgJump*)p)->field_8070) return ((MgJumpCfg*)func_002dc7c8(p))->field_b4;
-    return ((MgJumpCfg*)func_002dc7c8(p))->field_0;
+    if (((TiMgJump*)p)->field_8070) return ((TiMgJumpConfig*)func_002dc7c8(p))->field_b4;
+    return ((TiMgJumpConfig*)func_002dc7c8(p))->field_0;
 }
 }  // namespace n002dc808
 
@@ -2455,7 +2455,7 @@ u8* func_002dc7c8(u8*) asm("func_002dc7c8");
 f32 Ti__MGJump__get_clamped_ratio(u8* p) asm("Ti__MGJump__get_clamped_ratio");
 f32 Ti__MGJump__get_clamped_ratio(u8* p) {
     u8* q = p + 0x8000;
-    MgJumpCfg* r = (MgJumpCfg*)func_002dc7c8(p);
+    TiMgJumpConfig* r = (TiMgJumpConfig*)func_002dc7c8(p);
     f32 f = *(f32*)(q + 104) / r->field_a0;
     if (f > 1.0f) f = 1.0f;
     if (f < 0.0f) f = 0.0f;
@@ -2516,12 +2516,12 @@ void func_002dcf90_i(u8* self) {
     V3dcf90 ref;
     V3dcf90 pos;
     Ti__MGJump__update_ratio(self);
-    if (((MgJump*)self)->field_8060) return;
+    if (((TiMgJump*)self)->field_8060) return;
     if (!get_global_35e958(self)) return;
     V4dcf90 v;
     V4dcf90* dst = &v;
     s32 m = kn__getProjection(1);  // buffer_get_256
-    kn__Projection__setFOV(m, 1, ((MgJump*)self)->fov);
+    kn__Projection__setFOV(m, 1, ((TiMgJump*)self)->fov);
     kn__Projection__calcMatrix(m);
     s32 cam = kn__getCamera(1);  // buffer_get_by_index
     pos.z = 0.0f;
@@ -2534,11 +2534,11 @@ void func_002dcf90_i(u8* self) {
     u8* p1 = func_002dc7c8(self);
     u8* p0 = func_002dc7c8(self);
     f32 t = Ti__MGJump__get_clamped_ratio(self);
-    f32 lo = ((MgJumpCfg*)p0)->field_a8;
-    f32 ang = (((MgJumpCfg*)p1)->field_a4 - lo) * t + lo;
-    pos.y = y - sinf(ang) * ((MgJump*)self)->field_68;
-    pos.z = -cosf(ang) * ((MgJump*)self)->field_68;
-    ref.x = pos.x = v.x * ((MgJump*)self)->field_6c;
+    f32 lo = ((TiMgJumpConfig*)p0)->field_a8;
+    f32 ang = (((TiMgJumpConfig*)p1)->field_a4 - lo) * t + lo;
+    pos.y = y - sinf(ang) * ((TiMgJump*)self)->field_68;
+    pos.z = -cosf(ang) * ((TiMgJump*)self)->field_68;
+    ref.x = pos.x = v.x * ((TiMgJump*)self)->field_6c;
     ref.y -= 300.0f;
     pos.y -= 300.0f;
     func_00107340_c(cam, ref.x, ref.y, ref.z);
@@ -2680,7 +2680,7 @@ f32 Ti__MGJump__cfg_get_field10(u32 a0, u32 a1) {
     (void)a0;
     u32 s0 = a1;
     u32 p = func_002dc7c8();
-    return ((MgJumpCfg*)p)->field_10[s0];
+    return ((TiMgJumpConfig*)p)->field_10[s0];
 }
 }  // namespace n002dd250
 
@@ -2693,7 +2693,7 @@ f32 get_float_indexed(u32 a0, u32 a1) {
     (void)a0;
     u32 s0 = a1;
     u32 p = func_002dc7c8();
-    return ((MgJumpCfg*)p)->field_40[s0];
+    return ((TiMgJumpConfig*)p)->field_40[s0];
 }
 }  // namespace n002dd280
 
@@ -2704,7 +2704,7 @@ u32 func_002dc7c8(...) asm("func_002dc7c8");
 f32 Ti__MGJump__cfg_get_field74() asm("_Z27Ti__MGJump__cfg_get_field74v");
 f32 Ti__MGJump__cfg_get_field74() {
     u32 p = func_002dc7c8();
-    return ((MgJumpCfg*)p)->field_74;
+    return ((TiMgJumpConfig*)p)->field_74;
 }
 }  // namespace n002dd2b0
 
@@ -2831,7 +2831,7 @@ void Ti__MGJump__on_get_prize(u8* p, s32 mul, s32 idx) asm("Ti__MGJump__on_get_p
 void Ti__MGJump__on_get_prize(u8* p, s32 mul, s32 idx)
 {
     Score3 t = D_00375dc8;
-    if (((MgJump*)p)->field_80 == 2) mission_add_count(t.v[idx] * mul, 0);
+    if (((TiMgJump*)p)->field_80 == 2) mission_add_count(t.v[idx] * mul, 0);
 }
 }  // namespace n002dd448
 
@@ -2845,7 +2845,7 @@ void Ti__MGJump__add_combo_count(u32 a0, u32 a1) {
     u32 s1 = a1;
     YS__MISSION__AddComboCounter(s1, 0, 0.0f);
 
-    ((MgJump*)s0)->combo_count += s1;
+    ((TiMgJump*)s0)->combo_count += s1;
 }
 }  // namespace n002dd4a8
 
@@ -2863,7 +2863,7 @@ u32 Ti__MGJump__reset_combo_count(u32 a0, u32 a1, u32 a2, u32 a3) {
     r16 = r4;
     r4 = 0u;
     r2 = YS_MISSION_ResetComboCounter(r4, r5, r6, r7);
-    ((MgJump*)r16)->combo_count = 0;
+    ((TiMgJump*)r16)->combo_count = 0;
     return r2;
 }
 }  // namespace n002dd4f8

@@ -5,6 +5,7 @@
 
 #include <stddef.h>
 #include "../yasui/libys/obj_obj.h"
+#include "../yasui/libys/stdobj_obj.h"
 #include "../yasui/libys/target_obj.h"
 #include "../common/types.h"
 #include "../yasui/libys/playercommand_obj.h"
@@ -20,8 +21,7 @@ WM53_CHECK(WmExitTask, stage_no, 0x4);
 
 // World-map object built by 0x2c5508 on top of YS::STDOBJ (vtable 0x361ca0), 2560 bytes
 // (the size the factory 0x2c5710 allocates).
-struct WmObj : YsObj {
-    u8 pad_0x9b4[0x40];
+struct WmObj : YsStdObj {
     u32 field_9f4;          // 0x9f4: fifth ctor argument, returned by 0x2c55a8
     u32 effect;             // 0x9f8: ryj::EFFECT* from ryj__PAX__start, killed in destroy
     u8 pad_0x9fc[0x4];

@@ -1,6 +1,7 @@
 #pragma once
 // Records and task objects used by the sa::EVENT layout/vib/fog commands (event_layout.cpp).
 
+#include "../global/task.h"
 #include "../common/types.h"
 
 #define EVLAY_OFS(T, f) ((unsigned int)&((T*)0)->f)
@@ -64,19 +65,3 @@ struct EvVObj {
     void (**vtbl)(EvVObj*);
 };
 
-// Task object returned by func_00102c18 (task create).
-struct EvTask {
-    u8 unk_0[4];
-    f32 field_4;            // 0x4
-    union {
-        f32 f;
-        u8* p;
-        EvVObj* obj;
-        f32* fp;
-    } work;                 // 0x8
-    u8 unk_c[0x24];
-    void* finalizer;        // 0x30
-};
-EVLAY_CHECK(EvTask, field_4, 0x4);
-EVLAY_CHECK(EvTask, work, 0x8);
-EVLAY_CHECK(EvTask, finalizer, 0x30);

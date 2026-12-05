@@ -3,22 +3,10 @@
 #ifndef UNIT_00114A90_STRUCTS_HPP
 #define UNIT_00114A90_STRUCTS_HPP
 #include "../common/types.h"
+#include "../naka/libkn/friend_personality_obj.h"
 #include <stddef.h>
 
 #define U114A90_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
-
-// Head of a kn::FriendPersonality subclass object (Auron, Mulan, ...), as set by the
-// constructors and destructors.
-struct FriendPersonalityHead {
-    u32 vtbl;           // 0x00
-    u32 obj;            // 0x04, kn::Friend* (FriendPersonalityLayout::obj)
-    u8 pad_8[4];
-    u32 field_c;        // 0x0c, set to a small constant by each constructor
-    u32 field_10;       // 0x10, set to a per-class data table by each constructor
-};
-U114A90_CHECK(FriendPersonalityHead, obj, 0x4);
-U114A90_CHECK(FriendPersonalityHead, field_c, 0xc);
-U114A90_CHECK(FriendPersonalityHead, field_10, 0x10);
 
 // Second argument of func_00115128.
 struct Arg115128Sub {

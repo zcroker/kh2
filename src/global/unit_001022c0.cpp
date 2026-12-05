@@ -18,7 +18,7 @@ void func_00102298(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
     *(volatile u32*)&t->flags = a2;
     t->priority = a3;
     *(volatile u32*)&t->field_44 = 0u;
-    t->exit_fn = 0u;
+    t->finalizer = 0u;
     *(volatile u32*)&t->co = 0u;
     *(volatile u32*)&t->field_40 = 0u;
 }
@@ -31,14 +31,14 @@ void TASK__init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) 
     *(volatile u32*)&t->flags = a2;
     t->priority = a3;
     *(volatile u32*)&t->field_44 = 0u;
-    t->exit_fn = 0u;
+    t->finalizer = 0u;
     *(volatile u32*)&t->co = 0u;
     *(volatile u32*)&t->field_40 = 0u;
 }
 
 // 0x1022e8: TASK end: runs the exit hook, frees the coroutine block and the task.
 void TASK__finish(TASK* a0) {
-    Fn0 fn = (Fn0)a0->exit_fn;
+    Fn0 fn = (Fn0)a0->finalizer;
     if (fn != 0) {
         fn();
     }

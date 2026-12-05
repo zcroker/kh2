@@ -586,7 +586,7 @@ s32 YS__MOTION__is_change(u8* p) {
     void* v = YS__MOTION__start_id(p, YS__MOTION__id_to_num(p));
     if (v) {
         u8* q = bar_find_nth(v, 9, 0);  // entry_array_find_nth
-        if ((u32)YS_MOTION(p)->anim != ((YsBarEntry*)q)->data) return 1;
+        if ((u32)YS_MOTION(p)->anim != ((BarEntry*)q)->data) return 1;
     }
     return 0;
 }
@@ -1443,12 +1443,12 @@ void YS__MOTION___capture(u8* p, u32 res, s8* id, u32 a, u32 b, s32* ref, f32 s)
     s32 i;
     for (i = 0; i < 4; i++) {
         u8* e = bar_find_named(res, -1, id[0] | (id[1] << 8) | (id[2] << 16) | (id[3] << 24), i);  // find_entry16_by_half_word
-        if (e && ((YsBarEntry*)e)->data) {
+        if (e && ((BarEntry*)e)->data) {
             YS_MOTION(p)->field_f0 = a;
             YS_MOTION(p)->flags_24 |= 4;
             YS_MOTION(p)->field_fc = b;
             YS_MOTION(p)->field_100 = 0;
-            YS__MOTION__start_motion(p, ((YsBarEntry*)e)->data, s, 0.0f);
+            YS__MOTION__start_motion(p, ((BarEntry*)e)->data, s, 0.0f);
             func_00180800(p, i);
             if (ref) {
                 YS_MOTION(p)->ref = ref;

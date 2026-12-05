@@ -1,6 +1,7 @@
 // Structs for src/anon/unit_001ada38.cpp (YS game-over flow).
 #ifndef UNIT_001ADA38_STRUCTS_HPP
 #define UNIT_001ADA38_STRUCTS_HPP
+#include "../global/task.h"
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
 #include "../yasui/libys/voice_obj.h"
@@ -17,11 +18,6 @@ struct YsGameOverSub {
     void* g; // 0x18 (callback set by YS__GAMEOVER__setup)
 };
 
-// Object made by func_00102c18 (field_4c of YsGameOver); 0x30 gets a callback.
-struct YsGameOverTask {
-    u8 pad_0x00[0x30];
-    void* field_30;  // 0x30
-};
 
 // Game-over manager, 0x50 bytes (allocated by gameover_create), current one at D_00350df0.
 struct YsGameOver {
@@ -33,7 +29,7 @@ struct YsGameOver {
     s32 field_10;           // 0x10
     YsGameOverSub s1;       // 0x14
     YsGameOverSub s2;       // 0x30
-    YsGameOverTask* field_4c;  // 0x4c
+    TASK* field_4c;  // 0x4c
 };
 
 typedef char check_YsGameOverSub_size[(sizeof(YsGameOverSub) == 0x1c) ? 1 : -1];
@@ -43,7 +39,6 @@ typedef char check_YsGameOver_s1[(offsetof(YsGameOver, s1) == 0x14) ? 1 : -1];
 typedef char check_YsGameOver_s2[(offsetof(YsGameOver, s2) == 0x30) ? 1 : -1];
 typedef char check_YsGameOver_field_4c[(offsetof(YsGameOver, field_4c) == 0x4c) ? 1 : -1];
 typedef char check_YsGameOver_size[(sizeof(YsGameOver) == 0x50) ? 1 : -1];
-typedef char check_YsGameOverTask_field_30[(offsetof(YsGameOverTask, field_30) == 0x30) ? 1 : -1];
 
 // 16-byte IDX entry returned by idx_find_entry (lookup by key); sector is the CD LBN read with sceCdRead.
 struct U1ada38IdxEntry {

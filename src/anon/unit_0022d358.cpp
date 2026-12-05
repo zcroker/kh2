@@ -983,14 +983,14 @@ void func_00106420(f32*) asm("func_00106420");
 void TASK__kill(u8*) asm("TASK__kill");
 void func_0022e728(u8* t) asm("func_0022e728");
 void func_0022e728(u8* t) {
-    u32 obj = ((EvObjTask*)t)->obj;
+    u32 obj = ((TASK*)t)->obj;
     if (!YS__OBJ__is_valid(obj)) return;
-    f32* v = (f32*)((EvObjTask*)t)->work;
-    s32 which = ((EvObjTask*)t)->which;
+    f32* v = (f32*)((TASK*)t)->work;
+    s32 which = ((TASK*)t)->which;
     if (value_approach_step_frame(v) == 0) {
         sa__EVENT__setScale(which, obj, v[0]);
         func_00106420(v);
-        ((EvObjTask*)t)->work = 0;
+        ((TASK*)t)->work = 0;
         TASK__kill(t);
     } else {
         sa__EVENT__setScale(which, obj, v[0]);
@@ -1045,14 +1045,14 @@ void sa__EVENT__set_scale_seq(u8* s) {
     YS__OBJ__is_valid(((EvEntryWork*)b)->obj);  // list_contains_ptr
     if (!sa__EVENT__isJumpMode(((EvCmd*)s)->start_id)) {  // flag_query_by_index
         u8* t = field_create_task(1, a, func_0022e728);
-        ((EvObjTask*)t)->finalizer = (u32)sa__EVENT__objScaleTaskFinalizer;
-        ((EvObjTask*)t)->obj = ((EvEntryWork*)b)->obj;
+        ((TASK*)t)->finalizer = (u32)sa__EVENT__objScaleTaskFinalizer;
+        ((TASK*)t)->obj = ((EvEntryWork*)b)->obj;
         f32* v = tz_load_data_alloc(12, area_get_allocator());
         v[0] = 0.0f;
         v[1] = 0.0f;
         v[2] = 1.0f;
         ((W279P*)(t + 8))->p = v;
-        ((EvObjTask*)t)->which = ((EvCmdScale*)s)->which;
+        ((TASK*)t)->which = ((EvCmdScale*)s)->which;
         f32 h = ((EvCmdScale*)s)->field_10;
         f32 x = sa_get_float(s + 8);
         h = h * 2.0f;
@@ -1070,7 +1070,7 @@ namespace n0022e998 {
 void func_0022e998(u32 a0) asm("_Z13func_0022e998j");
 void func_0022e998(u32 a0) {
     u32 s17 = a0;
-    u32 s16v = ((EvObjTask*)a0)->work;
+    u32 s16v = ((TASK*)a0)->work;
 
     if (dk__Turn__exec(s16v) != 0) {
         return;
@@ -1233,13 +1233,13 @@ void func_00106420(f32*) asm("func_00106420");
 void TASK__kill(u8*) asm("TASK__kill");
 void func_0022ed70(u8* t) asm("func_0022ed70");
 void func_0022ed70(u8* t) {
-    u8* obj = (u8*)((EvObjTask*)t)->obj;
+    u8* obj = (u8*)((TASK*)t)->obj;
     if (!YS__OBJ__is_valid(obj)) return;
-    f32* v = (f32*)((EvObjTask*)t)->work;
+    f32* v = (f32*)((TASK*)t)->work;
     if (value_approach_step_frame(v) == 0) {
         ((EvActor*)obj)->field_9a8 = v[0];
         func_00106420(v);
-        ((EvObjTask*)t)->work = 0;
+        ((TASK*)t)->work = 0;
         TASK__kill(t);
     } else {
         ((EvActor*)obj)->field_9a8 = v[0];
@@ -1469,7 +1469,7 @@ void sa__EVENT__set_bin_seq_mem(HP* hp)
     (*(VFn*)(*(u8**)((EvEntryWork*)e)->obj + 40))((u8*)((EvEntryWork*)e)->obj);
     ((EvEntryWork*)e)->obj = 0;
     sa__EVENT__clearMotionCtrlWk(hp->h[3]);
-    ((EvObjTask*)func_00102c18(1, 0xa7ee, event_free_read_wk_task))->arg = hp->h[3];
+    ((TASK*)func_00102c18(1, 0xa7ee, event_free_read_wk_task))->arg_s = hp->h[3];
 }
 }  // namespace n0022f308
 

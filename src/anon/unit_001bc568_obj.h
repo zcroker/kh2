@@ -4,6 +4,7 @@
 #include "../yasui/libys/commandelem_obj.h"
 #include "../yasui/libys/obj_obj.h"
 #include "../yasui/libys/playercommand_obj.h"
+#include "../yasui/libys/prizebox_obj.h"
 
 // Memory layouts used by unit_001bc568.cpp (YS::COMMAND_MENU, YS::PLAYER_COMMAND and the objects
 // they point at). Only the fields that file touches are named; the rest is padding.
@@ -36,24 +37,7 @@ YSC_CHECK(YsCmdObj, field_b50, 0xb50);
 // YS::PLAYER_COMMAND (playercommand_obj.h).
 typedef YsPlayerCommand YsCmdPlayer;
 
-// YS::PRIZEBOX (a YS::OBJ, 0x9f0 bytes, allocated by YS__PRIZEBOX__Appear).
-struct YsPrizeBox : YsObj {
-    u32 item;                   // 0x9b4 item id
-    f32 scale_base;             // 0x9b8
-    f32 time;                   // 0x9bc fly-to-getter time left
-    f32 time_max;               // 0x9c0
-    u8 pad_0x9c4[0xc];
-    f32 dir[4];                 // 0x9d0 offset from the getter at pickup
-    u32 state;                  // 0x9e0 bits (1: landed, 4: taken)
-    s32 bounce;                 // 0x9e4 bounce count
-    YsCmdObj* getter;           // 0x9e8
-    u8 pad_0x9ec[0x4];
-};
-YSC_CHECK(YsPrizeBox, item, 0x9b4);
-YSC_CHECK(YsPrizeBox, time_max, 0x9c0);
-YSC_CHECK(YsPrizeBox, dir, 0x9d0);
-YSC_CHECK(YsPrizeBox, getter, 0x9e8);
-typedef char check_YsPrizeBox_size[(sizeof(YsPrizeBox) == 0x9f0) ? 1 : -1];
+// YS::PRIZEBOX is in yasui/libys/prizebox_obj.h.
 
 #define YS_PRIZE(p) ((YsPrizeBox*)(p))
 #define YS_CMDOBJ(p) ((YsCmdObj*)(p))

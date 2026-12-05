@@ -2,6 +2,7 @@
 // Names are by use where clear, otherwise by offset.
 #ifndef UNIT_0022D358_STRUCTS_HPP
 #define UNIT_0022D358_STRUCTS_HPP
+#include "../global/task.h"
 #include "../common/types.h"
 #include <stddef.h>
 
@@ -100,23 +101,6 @@ U22D358_CHECK(EvActor, flags_588, 0x588);
 U22D358_CHECK(EvActor, model, 0x670);
 U22D358_CHECK(EvActor, fade, 0x8c8);
 U22D358_CHECK(EvActor, field_9a8, 0x9a8);
-
-// Task made by the scale/turn handlers (func_00102c18 / field_create_task).
-struct EvObjTask {
-    u8 pad_0[4];
-    union {
-        u32 obj;        // 0x4, target actor
-        s32 arg;        // 0x4, read-work index (event_free_read_wk_task)
-    };
-    u32 work;           // 0x8, allocated lerp/turn work
-    s32 which;          // 0xc, scale axis selector
-    u8 pad_10[0x20];
-    u32 finalizer;      // 0x30
-};
-U22D358_CHECK(EvObjTask, obj, 0x4);
-U22D358_CHECK(EvObjTask, work, 0x8);
-U22D358_CHECK(EvObjTask, which, 0xc);
-U22D358_CHECK(EvObjTask, finalizer, 0x30);
 
 // Event effect (event_effect_is_alive): a PAX group handle and the group list it is searched in.
 struct EvEffect {

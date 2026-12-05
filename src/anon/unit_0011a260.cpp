@@ -28,10 +28,10 @@ u32 func_0011a260(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 r15 = (u32)&D_003477d8;
     u32 r14 = (u32)&D_00340000;
-    ((volatile KnFriendPersonality*)r16)->vt2 = r15;
+    ((volatile KnFriendPersonality*)r16)->action_tbl = r15;
     r14 = (u32)&kn_peterpan_vtable;
-    ((KnFriendPersonality*)r16)->vt = r14;
-    ((volatile KnFriendPersonality*)r16)->field_c = 1;
+    ((KnFriendPersonality*)r16)->vtbl = r14;
+    ((volatile KnFriendPersonality*)r16)->action_tbl_size = 1;
     return r2;
 }
 }  // namespace n0011a260
@@ -48,10 +48,10 @@ u32 kn__Peterpan__Peterpan(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
     u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 r15 = (u32)&D_003477d8;
     u32 r14 = (u32)&D_00340000;
-    ((volatile KnFriendPersonality*)r16)->vt2 = r15;
+    ((volatile KnFriendPersonality*)r16)->action_tbl = r15;
     r14 = (u32)&kn_peterpan_vtable;
-    ((KnFriendPersonality*)r16)->vt = r14;
-    ((volatile KnFriendPersonality*)r16)->field_c = 1;
+    ((KnFriendPersonality*)r16)->vtbl = r14;
+    ((volatile KnFriendPersonality*)r16)->action_tbl_size = 1;
     return r2;
 }
 }  // namespace n0011a2a8

@@ -2,7 +2,7 @@
 #pragma once
 #include "../common/types.h"
 #include <stddef.h>
-#include "../sasa/event_layout.hpp"   // EvCmdH, EvTask, EvVObj
+#include "../sasa/event_layout.hpp"   // EvCmdH, EvVObj (the task is TASK, global/task.h)
 
 #define U232F08_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
