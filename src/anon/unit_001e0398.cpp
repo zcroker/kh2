@@ -28,7 +28,7 @@ static inline f32 clampf(f32 x, f32 lo, f32 hi) {
 static inline f32 maxf(f32 x, f32 lo) { return x > lo ? x : lo; }
 
 extern "C" {
-void func_00166c80(s16, s16);
+void disp_set_offset(s16, s16);
 void fabsf(f32);
 f32 sinf(f32);
 extern f32 D_00349e10;  // frame time
@@ -74,7 +74,7 @@ extern "C" void ryj__SHAKE__Start(f32 t, f32 per1, f32 per2, f32 a1, f32 a2, f32
 void PadWave::update() {
     f32 p1, p2, a, b;
     if (t <= 0.0f) {
-        func_00166c80(0, 0);
+        disp_set_offset(0, 0);
         return;
     }
     p1 = per1;
@@ -100,7 +100,7 @@ void PadWave::update() {
     b = sinf(ph2 / per2 * 3.1415927f * 2.0f - 3.1415927f) * a2;
     fabsf(a);
     fabsf(b);
-    func_00166c80((s16)(s32)a, (s16)(s32)b);
+    disp_set_offset((s16)(s32)a, (s16)(s32)b);
     t -= D_00349e10;
     t = maxf(t, 0.0f);
 }
@@ -119,7 +119,7 @@ void ryj__SHAKE__Exec(void) {
 }
 
 void func_001e0690(void) {
-    func_00166c80(0, 0);
+    disp_set_offset(0, 0);
     D_00352b60.clear();
 }
 

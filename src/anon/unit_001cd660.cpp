@@ -368,7 +368,7 @@ s32 YS__OBJ__is_jump(CDE58A*) asm("YS__OBJ__is_jump");
 QV YS__OBJ__calc_land_movement(CDE58A*, QV) asm("YS__OBJ__calc_land_movement");
 s32 YS__OBJ__is_fall(CDE58A*, QV*) asm("YS__OBJ__is_fall");
 u32 find_slot_by_byte(CDE58Tab*, s32) asm("find_slot_by_byte");
-s32 func_001ce0a8(CDE58O*) asm("func_001ce0a8");
+s32 YS__CHOOSE_ATTACK__select_entry(CDE58O*) asm("YS__CHOOSE_ATTACK__select_entry");
 static inline __attribute__((always_inline)) bool cde58_chk(CDE58A* a) {
     bool r = false;
     if ((a->f0c->f8 & 2) || (a->f160 & 0x40)) r = true;
@@ -408,10 +408,10 @@ void YS__CHOOSE_ATTACK__get_attack(CDE58O* o) {
             cde58_set(o->bits, find_slot_by_byte(o->f44, 1));
         }
     }
-    if (!func_001ce0a8(o)) {
+    if (!YS__CHOOSE_ATTACK__select_entry(o)) {
         if (YS__OBJ__is_jump(o->f40)) cde58_set(o->bits, find_slot_by_byte(o->f44, 9));
         else cde58_set(o->bits, find_slot_by_byte(o->f44, 5));
-        func_001ce0a8(o);
+        YS__CHOOSE_ATTACK__select_entry(o);
     }
 }
 #undef QCOPY
@@ -424,8 +424,8 @@ struct T1ce0a8 { s32 n; E1ce0a8 e[1]; };
 s32 find_slot_by_byte(T1ce0a8*, s32) asm("find_slot_by_byte");
 static inline u32 Bit1ce0a8(u32* b, u32 i) { return b[i >> 5] & (1 << (i & 31)); }
 #define TAB1ce0a8 (*(T1ce0a8**)(p + 68))
-E1ce0a8* func_001ce0a8(u8* p) asm("func_001ce0a8");
-E1ce0a8* func_001ce0a8(u8* p) {
+E1ce0a8* YS__CHOOSE_ATTACK__select_entry(u8* p) asm("YS__CHOOSE_ATTACK__select_entry");
+E1ce0a8* YS__CHOOSE_ATTACK__select_entry(u8* p) {
     E1ce0a8* r = 0;
     for (s32 i = 0; i < TAB1ce0a8->n; i++) {
         if (Bit1ce0a8((u32*)(p + 96), i)) {
@@ -532,8 +532,8 @@ u32 YS__PREF__Party(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001ce350 {
 u32 offset_table_get_or_default(u32, u32, u32, u32) asm("_Z27offset_table_get_or_defaultjjjj");
 extern u8 D_01d60000 asm("D_01d60000");
-u32 func_001ce350(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001ce350jjjj");
-u32 func_001ce350(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PREF__Magic(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15YS__PREF__Magicjjjj");
+u32 YS__PREF__Magic(u32 a0, u32 a1, u32 a2, u32 a3) {
     return offset_table_get_or_default(((u32)(*(u32*)((u32)((u32)&D_01d60000) - 17956u))), a0, 0x00000000u, a3);
 }
 }  // namespace n001ce350

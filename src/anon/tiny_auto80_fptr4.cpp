@@ -31,7 +31,7 @@ u32 YS__COMMAND_ELEM__Get(u32, u32, u32, u32);
 u32 func_001c0cd8(u32, u32, u32, u32);
 u32 YS__PRIZEOBJ__PRIZEOBJ(u32, u32, u32, u32);
 u32 func_001c73e0(u32, u32, u32, u32);
-u32 func_001c7900(u32, u32, u32, u32);
+u32 YS__PRIZEEFFECT__call_owner_slot22(u32, u32, u32, u32);
 u32 YS__PRIZEEFFECT_PO__phase_get_po06_fall(u32, u32, u32, u32);
 u32 YS__PRIZEEFFECT_PO__phase_move_po06_rot(u32, u32, u32, u32);
 u32 func_001cb470(u32, u32, u32, u32);
@@ -414,11 +414,11 @@ u32 test_bit_by_halfword(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c3888: defini
 
 // 0x1c8cf8: moved to src/yasui/libys/summon.cpp
 
-u32 func_001ca6b8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ca6b8: definition moved into src/anon/unit_001ca638.cpp
+u32 YS__PRIZE_KIND7__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ca6b8: definition moved into src/anon/unit_001ca638.cpp
 
-u32 func_001ca6e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ca6e8: definition moved into src/anon/unit_001ca638.cpp
+u32 YS__PRIZE_KIND7__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ca6e8: definition moved into src/anon/unit_001ca638.cpp
 
-u32 func_001ca9c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ca9c0: definition moved into src/anon/unit_001ca8e0.cpp
+u32 minigame_current_call_slot32_thunk(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ca9c0: definition moved into src/anon/unit_001ca8e0.cpp
 
 u32 YS__PRIZEEFFECT_PO__PhaseGetPO06Fall(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001cb180: definition moved into src/anon/unit_001ca8e0.cpp
 
@@ -442,7 +442,7 @@ u32 YS__LIGHTCYCLE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ce8f0: d
 
 u32 YS__LIGHTCYCLE__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ce910: definition moved into src/anon/unit_001ce6e8.cpp
 
-u32 func_001d2020(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d2020: definition moved into src/anon/unit_001d14e0.cpp
+u32 YS__COMBOCOUNTER__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d2020: definition moved into src/anon/unit_001d14e0.cpp
 
 u32 YS__COMBOCOUNTER__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d2048: definition moved into src/anon/unit_001d14e0.cpp
 
@@ -462,9 +462,9 @@ u32 YS__PRIZE_COLOSSEUM__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d74c8: d
 
 u32 YS__MISSION__start_combo(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d9028: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_001da218(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001da218: definition moved into src/anon/unit_001d9d00.cpp
+u32 YS__PRIZE_KIND16__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001da218: definition moved into src/anon/unit_001d9d00.cpp
 
-u32 func_001da248(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001da248: definition moved into src/anon/unit_001d9d00.cpp
+u32 YS__PRIZE_KIND16__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001da248: definition moved into src/anon/unit_001d9d00.cpp
 
 void func_001dcc48(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001dcc48: definition moved into src/anon/unit_001dbfd8.cpp
 
@@ -478,7 +478,7 @@ u32 pppRyjDrawMatrixWorldDttCon(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00209dc0:
 
 u32 func_00225260(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00225260: definition moved into src/anon/unit_00224780.cpp
 
-u32 func_00232328(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00232328: definition moved into src/anon/unit_00231500.cpp
+u32 sa__EVENT__isSceneEventExec_thunk(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00232328: definition moved into src/anon/unit_00231500.cpp
 
 u32 YI__IMAGE_FREEZE__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002369c8: definition moved into src/anon/unit_00236180.cpp
 
@@ -512,12 +512,12 @@ u32 func_002421a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002421a0: definition mo
 
 u32 func_00242238(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242238: definition moved into src/anon/unit_00241fd0.cpp
 
-u32 func_002427d8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002427d8: definition moved into src/anon/unit_00242478.cpp
+u32 Tz__MenuSound__is_current_se(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002427d8: definition moved into src/anon/unit_00242478.cpp
 
-u32 func_00242810(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242810: definition moved into src/anon/unit_00242478.cpp
+u32 menusound_is_cur_se_id(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242810: definition moved into src/anon/unit_00242478.cpp
 
 
-u32 func_00252000(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00252000: definition moved into src/anon/unit_00250fb8.cpp
+u32 cana_msg_cursor_exists(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00252000: definition moved into src/anon/unit_00250fb8.cpp
 
 u32 func_002520f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002520f0: definition moved into src/anon/unit_00250fb8.cpp
 

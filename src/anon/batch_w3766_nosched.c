@@ -56,7 +56,7 @@ static inline __attribute__((always_inline)) void fill_0020e2e8(u32 addr0, u16 d
     DMA_TAG(c->cnt, 0x70000000);
 }
 /* Uploads up to 16 1 KB image blocks to GS memory: builds a DMA REF chain of LoadImage packets and kicks DMA channel 2. */
-void func_0020e2e8(u32 addr, s32 n, u16 dbp, s32 sync)
+void gs_upload_image_blocks(u32 addr, s32 n, u16 dbp, s32 sync)
 {
     Pkt* p;
     Tag* t;

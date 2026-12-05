@@ -106,7 +106,7 @@ void W1626_motion_set(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void W1626_motion_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 W1626Task* W1626_area_alloc(u32) asm("_ZN4AREA5AllocEj");
 u32 W1626_vm_start(void*, W1626VObj*) asm("_ZN2YS2VM5StartEPvPNS_3OBJE");
-u32 func_001ce350(s32);
+u32 YS__PREF__Magic(s32);
 void W1626_vm_call(u32, s32, u32*, s32) asm("_ZN2YS2VM4callEiP8BD_VALUEi");
 
 
@@ -336,7 +336,7 @@ W1626Task* YS__MAGIC__Cast(W1626VObj* obj, s32 id, u8 alt)
     args[0] = (u32)obj;
     args[1] = (u32)e->arg0c;
     args[2] = len;
-    args[3] = func_001ce350(len);
+    args[3] = YS__PREF__Magic(len);
     W1626_vm_call(t->vm, 20, args, 4);
     return t;
 }

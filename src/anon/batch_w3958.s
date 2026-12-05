@@ -2,7 +2,7 @@
 # Transcribed from the retail disassembly; calls and globals with a func_/D_ symbol are referenced
 # through it. Replace with C/C++ after 100%.
 #   drawShipoly: partMng trail/ribbon strip draw (GS packet setup on scratchpad 0x70000000/0x70002000,
-#     blend jump table, per-segment VU0 lerp of vertex pairs, func_001f4640 projection, z fade, u/v scroll).
+#     blend jump table, per-segment VU0 lerp of vertex pairs, ppp_project_point_on_screen projection, z fade, u/v scroll).
 #     Closest C: ~/re/kh2/tmp.w3958/best_001f1978.c (= best/001f1978_w3851_nsa.c, _nsa, ~235 lines off):
 #     step/ucur/fade values kept in stack slots via mfc1/sw (ours keeps them in FPRs), 2.0f hoisted, scheduling.
 #     No symbol, written as literal lui/addiu values: 0x00370158/0x0037015c/0x00370160 (float pool 1.0f, 2.0f,
@@ -538,7 +538,7 @@ drawShipoly:
 	move	$4,$20
 	addiu	$5,$29,64
 	move	$6,$18
-	jal	func_001f4640
+	jal	ppp_project_point_on_screen
 	swc1	$f24,60($29)
 	beqz	$2,.L001f234c
 	addiu	$15,$16,16
@@ -555,7 +555,7 @@ drawShipoly:
 	swc1	$f24,60($29)
 	move	$6,$18
 	move	$4,$20
-	jal	func_001f4640
+	jal	ppp_project_point_on_screen
 	addiu	$5,$29,80
 	beqz	$2,.L001f234c
 	lw	$14,72($29)

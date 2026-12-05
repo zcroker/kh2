@@ -296,7 +296,7 @@ namespace n001cf7d8 {
 struct Mat82 { f32 m[16]; } __attribute__((aligned(16)));
 void func_001bc778(u8*) asm("func_001bc778");
 u8* YS__COMMAND_MENU__add(u8*, s32, s32, s32) asm("YS__COMMAND_MENU__add");
-s32 func_001cf998(void) asm("func_001cf998");
+s32 nmplayer_mission_allows_action(void) asm("nmplayer_mission_allows_action");
 void YS__NMPLAYER__set_lamp(u8*, s32) asm("YS__NMPLAYER__set_lamp");
 s32 YS__MISSION__IsCountWarning(s32) asm("YS__MISSION__IsCountWarning");
 void func_00190128(void*) asm("func_00190128");
@@ -312,7 +312,7 @@ void YS__NMPLAYER___OVR_control(u8* a0)
     func_001bc778(s);
     v = YS__COMMAND_MENU__add(s, 411, 0, 1);
     v[6] = 1;
-    if (func_001cf998()) {
+    if (nmplayer_mission_allows_action()) {
         YS__NMPLAYER__set_lamp(a0, 0);
     } else {
         YS__NMPLAYER__set_lamp(a0, 1);
@@ -385,8 +385,8 @@ namespace n001cf998 {
 inline void* operator new(unsigned int, void* p) { return p; }
 s32 mission_is_exec(void) asm("_ZN2YS7MISSION6IsExecEv");
 s32 mission_get_count(s32) asm("_ZN2YS7MISSION8GetCountEi");
-s32 func_001cf998(void) asm("func_001cf998");
-s32 func_001cf998(void) {
+s32 nmplayer_mission_allows_action(void) asm("nmplayer_mission_allows_action");
+s32 nmplayer_mission_allows_action(void) {
     s32 r = 0;
     if (!mission_is_exec() || mission_get_count(1) > 0) r = 1;
     return r;
@@ -569,7 +569,7 @@ void YS__SACRIFICE__return_all(void) asm("YS__SACRIFICE__return_all");
 void func_001d2710(void*) asm("func_001d2710");
 void YS__VOICE_IOP__dtor(void*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 extern u8 D_00352360[] asm("D_00352360");
 extern u8 D_00351eb8[] asm("D_00351eb8");
@@ -589,7 +589,7 @@ void YS__MICKEY__dtor_base(u8* p) {
     YS__VOICE_IOP__dtor(U1CF_PL(p)->voice_b08);
     *(u8**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(U1CF_PL(p)->attack_a08);                      
-    func_001c0248(U1CF_PL(p)->field_a50);
+    YS__ATTACK_CHECK__dtor(U1CF_PL(p)->field_a50);
     big_obj_dtor(p);                 
 }
 }  // namespace n001cfe18
@@ -602,7 +602,7 @@ void YS__SACRIFICE__return_all(void) asm("YS__SACRIFICE__return_all");
 void func_001d2710(u8*) asm("func_001d2710");
 void YS__VOICE_IOP__dtor(u8*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(u8*) asm("YS__OBJ_ATTACK__clear");
-void func_001c0248(u8*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(u8*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(u8*) asm("big_obj_dtor");
 extern u8 D_00352360[] asm("D_00352360");
 extern u8 D_0034e8b8[] asm("D_0034e8b8");
@@ -621,7 +621,7 @@ void YS__MICKEY__dtor(u8* p) {
     YS__VOICE_IOP__dtor(U1CF_PL(p)->voice_b08);
     *(u32*)p = (u32)D_0034ee08;
     YS__OBJ_ATTACK__clear(U1CF_PL(p)->attack_a08);                      
-    func_001c0248(U1CF_PL(p)->field_a50);
+    YS__ATTACK_CHECK__dtor(U1CF_PL(p)->field_a50);
     big_obj_dtor(p);                 
 }
 }  // namespace n001cfeb0
@@ -638,7 +638,7 @@ void YS__SACRIFICE__return_all(void) asm("YS__SACRIFICE__return_all");
 void func_001d2710(u8*) asm("func_001d2710");
 void YS__VOICE_IOP__dtor(u8*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(u8*) asm("YS__OBJ_ATTACK__clear");
-void func_001c0248(u8*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(u8*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(u8*) asm("big_obj_dtor");
 void func_00105110(u8*) asm("func_00105110");
 void YS__OBJ__VTABLE_MICKEY___delete(u8* p) asm("YS__OBJ__VTABLE_MICKEY___delete");
@@ -652,7 +652,7 @@ void YS__OBJ__VTABLE_MICKEY___delete(u8* p) {
     YS__VOICE_IOP__dtor(U1CF_PL(p)->voice_b08);
     *(void**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(U1CF_PL(p)->attack_a08);                      
-    func_001c0248(U1CF_PL(p)->field_a50);
+    YS__ATTACK_CHECK__dtor(U1CF_PL(p)->field_a50);
     big_obj_dtor(p);                 
     func_00105110(p);
 }

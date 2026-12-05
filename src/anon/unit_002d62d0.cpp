@@ -380,7 +380,7 @@ struct CamP { f32 f0, f4, f8, f12, f16, f20, f24; };
 struct CamIn { u8 pad[12]; f32 f12; };
 extern void* D_00361f60 asm("D_00361f60");
 extern f32 D_00349e10 asm("D_00349e10");
-s32 func_002d5cc8(void*) asm("func_002d5cc8");
+s32 Ti__MGOarashiPlayer__is_attack_move_bit0(void*) asm("Ti__MGOarashiPlayer__is_attack_move_bit0");
 CamP* func_002d1878(void*) asm("func_002d1878");
 QV Ti__MGOarashiPlayer__get_attack_dir(void*) asm("Ti__MGOarashiPlayer__get_attack_dir");
 QV Ti__MGOarashi__obj_calc_inertia(void*, void*, f32, f32) asm("Ti__MGOarashi__obj_calc_inertia");
@@ -391,7 +391,7 @@ QV Ti__ACTION_PO_OARASHI__calc_movement(CamIn* in, u8* o) asm("Ti__ACTION_PO_OAR
 QV Ti__ACTION_PO_OARASHI__calc_movement(CamIn* in, u8* o) {
     void* w = D_00361f60;
     QV r;
-    if (func_002d5cc8(o)) {
+    if (Ti__MGOarashiPlayer__is_attack_move_bit0(o)) {
         CamP* a = func_002d1878(w);
         CamP* b = func_002d1878(w);
         CamP* c = func_002d1878(w);
@@ -477,8 +477,8 @@ void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 a0, u32 a1) {
 namespace n002d6dd0 {
 u32 func_002d1878(...) asm("func_002d1878");
 /*TARGET 002d6dd0*/
-void func_002d6dd0(u32 a0) asm("_Z13func_002d6dd0j");
-void func_002d6dd0(u32 a0) {
+void ti_oarashi_timed_action_start(u32 a0) asm("_Z29ti_oarashi_timed_action_startj");
+void ti_oarashi_timed_action_start(u32 a0) {
     u32 p = func_002d1878(D_00361f60_g);
     *(f32*)(a0 + 12) = *(f32*)(p + 176);
 }
@@ -491,8 +491,8 @@ namespace n002d6e08 {
 // Clear the vector at q+32, then scale p.xyzw by p.w and zero p.z.
 void vec4_clear(f32*, u8*) asm("vec4_clear");
 /*TARGET 002d6e08*/
-f32* func_002d6e08(f32* p, u32, u8* q) asm("func_002d6e08");
-f32* func_002d6e08(f32* p, u32, u8* q) {
+f32* ti_oarashi_timed_action_calc_movement(f32* p, u32, u8* q) asm("ti_oarashi_timed_action_calc_movement");
+f32* ti_oarashi_timed_action_calc_movement(f32* p, u32, u8* q) {
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(q + 32) : "memory");
     vec4_clear(p, q);
     asm volatile("lqc2 $vf1, 0(%0)\n\tmfc1 $8, %1\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
@@ -509,8 +509,8 @@ void Ti__MGOarashiPlayer__stop_tornado_attack(...) asm("Ti__MGOarashiPlayer__sto
 
 extern f32 D_00349e10 asm("D_00349e10");
 /*TARGET 002d6e60*/
-void func_002d6e60(u32 a0, u32 a1) asm("_Z13func_002d6e60jj");
-void func_002d6e60(u32 a0, u32 a1) {
+void ti_oarashi_timed_action_control(u32 a0, u32 a1) asm("_Z31ti_oarashi_timed_action_controljj");
+void ti_oarashi_timed_action_control(u32 a0, u32 a1) {
     f32 zero = 0.0f;
     f32 dec = D_00349e10;
     u32 self = a0;

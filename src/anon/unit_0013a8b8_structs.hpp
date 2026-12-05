@@ -123,7 +123,7 @@ struct CmdSpritePool {
 };
 typedef char check_CmdSpritePool_n[(offsetof(CmdSpritePool, n) == 0x3380) ? 1 : -1];
 
-// Three object slots plus a flag word per slot (func_0013dbe0 clears it,
+// Three object slots plus a flag word per slot (dk__GAUGE__clearObjs clears it,
 // dk::GAUGE::findObjIndex searches obj[]).
 struct GaugeSlots {
     u32 obj[3];

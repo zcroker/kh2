@@ -17,8 +17,8 @@ void func_002ea2b8(u32* p) {
 // 002ea2d8 (from src/anon/batch_w5.cpp)
 namespace n002ea2d8 {
 extern u32 D_00363410 asm("D_00363410");
-void func_002ea2d8(u32* p) asm("func_002ea2d8");
-void func_002ea2d8(u32* p) {
+void Ts__ACTION_TT_BALL_BLOW__ctor(u32* p) asm("Ts__ACTION_TT_BALL_BLOW__ctor");
+void Ts__ACTION_TT_BALL_BLOW__ctor(u32* p) {
     p[1] = 1;
     p[2] = 385;
     p[0] = (u32)&D_00363410;

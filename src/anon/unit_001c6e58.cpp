@@ -31,11 +31,11 @@ void YS__PRIZEOBJ__PRIZEOBJ_c1(void* o, u32 a, u32 b, u32 c) {
 // 001c6ee8 (from src/anon/batch_w13.cpp)
 namespace n001c6ee8 {
 void YS__OBJ___OVR_exec(void*) asm("YS__OBJ___OVR_exec");  // to_16a950
-void func_001c14e0(void*) asm("func_001c14e0");
+void YS__MASSEFFECT__MANAGER__exec_zsort(void*) asm("YS__MASSEFFECT__MANAGER__exec_zsort");
 void MANAGER_exec_zsort(u8*) asm("_ZN2YS10MASSEFFECT7MANAGER10exec_zsortEv");
 void MANAGER_exec_zsort(u8* self) {
     YS__OBJ___OVR_exec(self);  // to_16a950
-    func_001c14e0(*(void**)(self + 2548));
+    YS__MASSEFFECT__MANAGER__exec_zsort(*(void**)(self + 2548));
 }
 } // n001c6ee8
 

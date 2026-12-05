@@ -27,9 +27,9 @@ u32 func_001ca638(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001ca678 {
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 D_00351f78 asm("D_00351f78");
-u32 func_001ca678(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001ca678jjjj");
+u32 YS__PRIZE_KIND7__PRIZE_KIND7(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28YS__PRIZE_KIND7__PRIZE_KIND7jjjj");
 extern u32 D_00351f68 asm("D_00351f68");
-u32 func_001ca678(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_KIND7__PRIZE_KIND7(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (256));
     r7 = (u32)((s32)0u + (96));
@@ -46,9 +46,9 @@ u32 func_001ca678(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001ca6b8 {
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 D_00351f78 asm("D_00351f78");
-u32 func_001ca6b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001ca6b8jjjj");
+u32 YS__PRIZE_KIND7__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26YS__PRIZE_KIND7__dtor_basejjjj");
 extern u32 D_00351f68 asm("D_00351f68");
-u32 func_001ca6b8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_KIND7__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_00351f78;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
@@ -63,9 +63,9 @@ u32 func_001ca6b8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001ca6e8 {
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 D_00351f78 asm("D_00351f78");
-u32 func_001ca6e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001ca6e8jjjj");
+u32 YS__PRIZE_KIND7__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__PRIZE_KIND7__dtorjjjj");
 extern u32 D_00351f68 asm("D_00351f68");
-u32 func_001ca6e8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_KIND7__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_00351f78;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
@@ -82,8 +82,8 @@ void func_00105110(void*) asm("func_00105110");
 void func_001a4e30(void*) asm("func_001a4e30");
 extern u8 D_00351f78 asm("D_00351f78");
 extern void* D_00351f68 asm("D_00351f68");
-void func_001ca718(void** p) asm("func_001ca718");
-void func_001ca718(void** p) {
+void YS__PRIZE_KIND7__dtor_delete(void** p) asm("YS__PRIZE_KIND7__dtor_delete");
+void YS__PRIZE_KIND7__dtor_delete(void** p) {
     *p = &D_00351f78;
     D_00351f68 = 0;
     func_001a4e30(p);

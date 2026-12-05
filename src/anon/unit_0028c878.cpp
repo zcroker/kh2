@@ -615,8 +615,8 @@ u32 LightCur::isExist() {
 namespace n0028d708 {
 void func_00138d48(void*) asm("func_00138d48");
 void func_001395f8(void*) asm("func_001395f8");
-void func_0028d708(void* p) asm("func_0028d708");
-void func_0028d708(void* p) {
+void sprite_set_color_rate_reset_alpha(void* p) asm("sprite_set_color_rate_reset_alpha");
+void sprite_set_color_rate_reset_alpha(void* p) {
     func_00138d48(p);
     func_001395f8(p);
 }
@@ -626,10 +626,10 @@ void func_0028d708(void* p) {
 namespace n0028d730 {
 u32 func_002892f8(...) asm("func_002892f8");
 u32 func_002891b8(u32, u32) asm("func_002891b8");
-void func_0028d708(u32, f32, f32, f32, f32) asm("func_0028d708");
+void sprite_set_color_rate_reset_alpha(u32, f32, f32, f32, f32) asm("sprite_set_color_rate_reset_alpha");
 typedef s32 (*Cb_0028d730)(u32);
-void func_0028d730(u32 self, Cb_0028d730 cb, f32 a2, f32 a3, f32 a4, f32 a5) asm("func_0028d730");
-void func_0028d730(u32 self, Cb_0028d730 cb, f32 a2, f32 a3, f32 a4, f32 a5) {
+void select_set_items_color_rate_filtered(u32 self, Cb_0028d730 cb, f32 a2, f32 a3, f32 a4, f32 a5) asm("select_set_items_color_rate_filtered");
+void select_set_items_color_rate_filtered(u32 self, Cb_0028d730 cb, f32 a2, f32 a3, f32 a4, f32 a5) {
     s32 count = (s32)func_002892f8(self);
     s32 i = 0;
     if (count <= 0) {
@@ -638,7 +638,7 @@ void func_0028d730(u32 self, Cb_0028d730 cb, f32 a2, f32 a3, f32 a4, f32 a5) {
     do {
         if (cb((u32)i) == 0) {
             u32 obj = func_002891b8(self, (u32)i);
-            func_0028d708(obj, a2, a3, a4, a5);
+            sprite_set_color_rate_reset_alpha(obj, a2, a3, a4, a5);
         }
         i += 1;
     } while (i < count);
@@ -775,8 +775,8 @@ u32 Tz__MenuUtil__SprtIsLoop(u32 self) {
 namespace n0028dba0 {
 u32 func_0028acc8(...) asm("func_0028acc8");
 u32 func_0028ae28(...) asm("func_0028ae28");
-u32 func_0028dba0(u32 self) asm("func_0028dba0");
-u32 func_0028dba0(u32 self) {
+u32 select_is_created_and_seq_done(u32 self) asm("select_is_created_and_seq_done");
+u32 select_is_created_and_seq_done(u32 self) {
     u32 ret = 0;
     if (self != 0) {
         if (func_0028acc8(self) != 0) {
@@ -1052,7 +1052,7 @@ extern "C" const char D_00374470[8] __attribute__((aligned(4))) = "?";
 namespace n0028e190 {
 void Tz__MultiSeq__setParent(u8*, u32) asm("Tz__MultiSeq__setParent");
 void func_0028ebf0(u8*, u32) asm("func_0028ebf0");
-void func_0028e748(u8*, s32, u32) asm("func_0028e748");
+void multiseq_set_seq_field178(u8*, s32, u32) asm("multiseq_set_seq_field178");
 struct Ch_w96 {
     u8 pad[344];
     s32 a;
@@ -1088,7 +1088,7 @@ void multiseq_init(u8* self, s32 n) {
         arr->p[i].f = 0;
         arr->p[i].g = 1.0f;
         arr->p[i].h = 1.0f;
-        func_0028e748(self, i, 0);
+        multiseq_set_seq_field178(self, i, 0);
     }
 }
 }  // namespace n0028e190
@@ -1243,8 +1243,8 @@ void Tz__MultiSeq__setMultiNextNum(void* a, s16* l, s32 n) {
 // 0028e650 (from src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0028e650 {
 u32 func_00139d78(u32, u32, u32, u32) asm("func_00139d78");
-u32 func_0028e650(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0028e650");
-u32 func_0028e650(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 multiseq_get_field18(u32 a0, u32 a1, u32 a2, u32 a3) asm("multiseq_get_field18");
+u32 multiseq_get_field18(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
     r2 = func_00139d78(r4, r5, r6, r7);
@@ -1256,8 +1256,8 @@ u32 func_0028e650(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0028e678 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e678 {
 u32 func_00139d78(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00139d78");
-u32 func_0028e678(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0028e678");
-u32 func_0028e678(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 multiseq_get_seq_byte160(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("multiseq_get_seq_byte160");
+u32 multiseq_get_seq_byte160(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16, r17;
     r16 = r5;
     r17 = r4;
@@ -1297,8 +1297,8 @@ void Tz__MultiSeq__setParent(u32 p, u32 a) {
 // 0028e748 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e748 {
 u32 func_00139d78(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00139d78");
-u32 func_0028e748(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0028e748");
-u32 func_0028e748(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 multiseq_set_seq_field178(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("multiseq_set_seq_field178");
+u32 multiseq_set_seq_field178(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16, r17, r18;
     r16 = r5;
     r17 = r4;
@@ -1316,8 +1316,8 @@ u32 func_0028e748(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 0028e798 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e798 {
 u32 func_00139d78(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_00139d78");
-u32 func_0028e798(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0028e798");
-u32 func_0028e798(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 multiseq_get_seq(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("multiseq_get_seq");
+u32 multiseq_get_seq(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16, r17;
     r16 = r5;
     r17 = r4;
@@ -1349,8 +1349,8 @@ u32 multiseq_set_pos(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 // 0028e820 (from src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0028e820 {
 u32 func_00139d78(u32, u32, u32, u32) asm("func_00139d78");
-u32 func_0028e820(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0028e820");
-u32 func_0028e820(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 multiseq_get_base_pos(u32 a0, u32 a1, u32 a2, u32 a3) asm("multiseq_get_base_pos");
+u32 multiseq_get_base_pos(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u, r17 = 0u, r18 = 0u;
     r16 = r4;
     r17 = r5;
@@ -1404,8 +1404,8 @@ void multiseq_set_item_pair(Obj_0028e8b8* self, u32 idx, u32 v2, u32 v3) {
 // 0028e920 (from src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0028e920 {
 u32 func_00139d78(u32, u32, u32, u32) asm("func_00139d78");
-u32 func_0028e920(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0028e920");
-u32 func_0028e920(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Tz__MultiSeq__getOffsetPos(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__MultiSeq__getOffsetPos");
+u32 Tz__MultiSeq__getOffsetPos(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u, r17 = 0u, r18 = 0u;
     r16 = r4;
     r17 = r5;

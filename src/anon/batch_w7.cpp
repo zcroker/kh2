@@ -152,7 +152,7 @@ void Tz__MCard__AddDirInfoStat(s32 i, u32 bits);  // 0x00240fd8: definition move
 // Index of v in an 11-entry table, or 11.
 u32 submenu_find_index(u32 v);  // 0x00243190: definition moved into src/anon/unit_00242478.cpp
 
-void func_00258a88(void);  // 0x00258a88: definition moved into src/anon/unit_002588e8.cpp
+void pause_set_lead_mes(void);  // 0x00258a88: definition moved into src/anon/unit_002588e8.cpp
 
 void cmequip_setup_yes_no_confirm(void);  // 0x002691c8: definition moved into src/anon/unit_00268b30.cpp
 
@@ -160,7 +160,7 @@ void jiminy_set_lead_text(void);  // 0x00276410: definition moved into src/anon/
 
 u32 Tz__Jiminy__isExistHelp(void);  // 0x00276df8: definition moved into src/anon/unit_002748a0.cpp
 
-void func_00288610(void);  // 0x00288610: definition moved into src/anon/unit_002880b8.cpp
+void menubasic_set_lead_mes(void);  // 0x00288610: definition moved into src/anon/unit_002880b8.cpp
 
 void SOUND__setSe(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2);  // 0x002ba3b8: definition moved into src/anon/unit_002b9ab8.cpp
 

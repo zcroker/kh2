@@ -64,8 +64,8 @@ u32 func_002c5488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     ((WmObj*)r16)->vtbl = r15;
     return r2;
 }
-u32 func_002c54c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_002c54c8");
-u32 func_002c54c8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 dk__WM_EXIT__WM_EXIT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__WM_EXIT__WM_EXIT");
+u32 dk__WM_EXIT__WM_EXIT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r7 = r6;
     r6 = (u32)((s32)0u + (5));
@@ -96,8 +96,8 @@ u32 func_002c5508(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     ((WmObj*)s0)->effect = 0;
     return ret;
 }
-u32 func_002c5558(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_002c5558");
-u32 func_002c5558(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 dk__WM_OBJ__WM_OBJ(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__WM_OBJ__WM_OBJ");
+u32 dk__WM_OBJ__WM_OBJ(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 s0 = a0;
     u32 s1 = a4;
     u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__STDOBJ__STDOBJ_base)(a0, a1, a2, a3, a4, a5, a6, a7);
@@ -219,8 +219,8 @@ struct WObj1 {
     static void* operator new(unsigned int s) { return AREA_Alloc(s); }
     u8 pad[2560];
 };
-asm("_ZN9n002c57105WObj3C1EPhjf = func_002c54c8");
-asm("_ZN9n002c57105WObj1C1EPhjf = func_002cb3f8");
+asm("_ZN9n002c57105WObj3C1EPhjf = dk__WM_EXIT__WM_EXIT");
+asm("_ZN9n002c57105WObj1C1EPhjf = dk__WM_GUMI__WM_GUMI");
 u8* func_002c5710(u8* e, u32 a, f32 f) asm("func_002c5710");
 u8* func_002c5710(u8* e, u32 a, f32 f) {
     u8* r = 0;
@@ -302,7 +302,7 @@ void worldmap__Player___OVR_control(u8* p) {
 namespace n002c5980 {
 void YS__PLAYER___OVR_exec(u8*) asm("YS__PLAYER___OVR_exec");
 u8* YS__COMMAND_ELEM__Get(u32) asm("_Z21YS__COMMAND_ELEM__Getjjjj");
-void func_002c5a48(u8*, s32) asm("func_002c5a48");
+void worldmap__Player__update_landing_info(u8*, s32) asm("worldmap__Player__update_landing_info");
 void func_002c5980(u8* p) asm("func_002c5980");
 void func_002c5980(u8* p) {
     s32 id = 0;
@@ -313,7 +313,7 @@ void func_002c5980(u8* p) {
     u8* r = YS__COMMAND_ELEM__Get(s->field_26);
     u16 k = *(u16*)(r + 2);
     if (k == 159 || k == 518) id = *s->field_2c;
-    func_002c5a48(p, id);
+    worldmap__Player__update_landing_info(p, id);
 }
 }  // namespace n002c5980
 
@@ -342,8 +342,8 @@ void dk__WM_LANDING_INFO__start(s32) asm("dk__WM_LANDING_INFO__start");
 void func_002c8648() asm("func_002c8648");
 void dk__WM_GLANDING_INFO__start(s32) asm("dk__WM_GLANDING_INFO__start");
 void func_002ca0a8() asm("func_002ca0a8");
-void func_002c5a48(void* self, S5a48* o) asm("func_002c5a48");
-void func_002c5a48(void* self, S5a48* o) {
+void worldmap__Player__update_landing_info(void* self, S5a48* o) asm("worldmap__Player__update_landing_info");
+void worldmap__Player__update_landing_info(void* self, S5a48* o) {
     if (worldmap__Event__isActive() != 0) return;
     s32 s1 = -1;
     s32 s2 = -1;

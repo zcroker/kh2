@@ -717,7 +717,7 @@ extern u32 D_0035f024 asm("D_0035f024");
 s32 func_002891e8(u32) asm("func_002891e8");
 u32 func_00293bc0() asm("func_00293bc0");
 void YS__MEMBER__swap(u32, s32, s32) asm("YS__MEMBER__swap");
-void func_002810c8(u32, u32) asm("func_002810c8");
+void partyinfo_rebuild(u32, u32) asm("partyinfo_rebuild");
 u32 func_00287dc0() asm("func_00287dc0");
 void Tz__MenuObj__SwapObj(u32, s32, s32) asm("Tz__MenuObj__SwapObj");
 /*TARGET 0026d748*/
@@ -728,7 +728,7 @@ void cmparty_swap_members(void) {
     u32 o = func_00293bc0();
     u32 t;
     YS__MEMBER__swap(o, a, b);
-    func_002810c8(D_0035f010, o);
+    partyinfo_rebuild(D_0035f010, o);
     E436* pa = &D_0035f0f4.p->e[a];
     t = pa->x;
     E436* pb0 = &D_0035f0f4.p->e[b];
@@ -1253,7 +1253,7 @@ s32 Tz__MenuBase__PadSE(s32, s32, s32, s32, s32) asm("Tz__MenuBase__PadSE");
 void func_00258af0(s32) asm("func_00258af0");
 void YS__MISSION__Quit(s32) asm("YS__MISSION__Quit");
 void func_00242790(void) asm("func_00242790");
-s32 func_001bba88(void) asm("func_001bba88");
+s32 mission_show_help_if_exec(void) asm("mission_show_help_if_exec");
 void func_0026e840(void) asm("func_0026e840");
 void func_00225e28(void) asm("func_00225e28");
 void dk__BGSE__terminate(void) asm("dk__BGSE__terminate");
@@ -1295,7 +1295,7 @@ void Tz__Selector__CtrlSelector(s32 a0) {
             func_00258af0(4);
             break;
         case 12:
-            if (func_001bba88()) func_0026e840();
+            if (mission_show_help_if_exec()) func_0026e840();
             break;
         case 17:
             func_00258af0(1);

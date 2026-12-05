@@ -304,8 +304,8 @@ void func_00166c68() {
 namespace n00166c80 {
 extern s16 D_0034c874 asm("D_0034c874");
 extern s16 D_0034c876 asm("D_0034c876");
-void func_00166c80(s16 a, s16 b) asm("func_00166c80");
-void func_00166c80(s16 a, s16 b) {
+void disp_set_offset(s16 a, s16 b) asm("disp_set_offset");
+void disp_set_offset(s16 a, s16 b) {
     D_0034c874 = a;
     D_0034c876 = b;
 }

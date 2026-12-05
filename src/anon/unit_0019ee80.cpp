@@ -306,9 +306,9 @@ void YS__COLLISION_FLAG__enable(u32 a0, u32 a1) {
 
 // ---- 0019f4b8 from src/anon/auto200_999.cpp
 namespace n0019f4b8 {
-void func_0019f4b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
-                   u32 a7) asm("_Z13func_0019f4b8jjjjjjjj");
-void func_0019f4b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
+void bitset_set_bit_off4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
+                   u32 a7) asm("_Z19bitset_set_bit_off4jjjjjjjj");
+void bitset_set_bit_off4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
                    u32 a7) {
     u32 idx = a1 >> 5;
     a0 += 4;

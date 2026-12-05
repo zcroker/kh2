@@ -245,7 +245,7 @@ u32 YS__MOTION__is_in_loop(u8*) asm("_Z22YS__MOTION__is_in_loopjjjj");
 void AddDeadEffect(void*) asm("_ZN2YS6EFFECT13AddDeadEffectEPN3ryj6EFFECTE");
 void MissionFailed(void) asm("_ZN2YS7MISSION6FailedEv");
 s32 Select_isCreated(u8*) asm("_ZN2Tz6Select9isCreatedEz");
-s32 wtarget_002e3418(u32, u32, u32, u32) asm("_Z16wtarget_002e3418jjjj");
+s32 Ti__MGUnitSeq__find_pair_value(u32, u32, u32, u32) asm("_Z30Ti__MGUnitSeq__find_pair_valuejjjj");
 void TutorialWidgetCtor(u8*, s32) asm("_ZN4menu14TutorialWidgetC1Ei");
 const char* _setlocale_r(u32, u32, u32, u32) asm("_Z12_setlocale_rjjjj");
 
@@ -475,7 +475,7 @@ extern "C" const s32 D_0036c5b8[2][5] = { { 7, 6, 5, 4, -1 }, { 1, 0, -1, 0, 0 }
 namespace g53 {
 u32 kn__Vif1PacketBuffer__addRefPacket_2(u32, u32, u32, u32, u32) asm("_Z36kn__Vif1PacketBuffer__addRefPacket_2jjjj");
 u32 YS__MOTION__get_first_motion_data(u32, u32, u32, u32) asm("_Z33YS__MOTION__get_first_motion_datajjjj");
-u32 wtarget_001d9980(u32, u32, u32, u32) asm("_Z16wtarget_001d9980jjjj");
+u32 YS__BATTLE_REPORT__get_result_picture_kind(u32, u32, u32, u32) asm("_Z42YS__BATTLE_REPORT__get_result_picture_kindjjjj");
 void worldmap__CloseUpCamera__static_init_body(u32, u32, u32, u32) asm("_Z41worldmap__CloseUpCamera__static_init_bodyjjjj");
 void Ti__MG_ALEscape__exec(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 typedef s32 (*VFnI)(void*);

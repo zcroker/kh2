@@ -63,8 +63,8 @@ static inline void assert1e8bb8(const char* e, const char* f, s32 l) {
     asm volatile("break");
 }
 /*TARGET 001e8bb8*/
-void func_001e8bb8(u8* p) asm("func_001e8bb8");
-void func_001e8bb8(u8* p) {
+void ppp_mng_exec_and_draw(u8* p) asm("ppp_mng_exec_and_draw");
+void ppp_mng_exec_and_draw(u8* p) {
     NoTail g;
     if (!p) assert1e8bb8(D_0036efc8, D_0036ef88, 982);
     ppp_mng_run_pre_exec_handlers(p);
@@ -86,16 +86,16 @@ static inline void ryjAssert(const char* e, const char* f, s32 l) {
     asm volatile("break");
 }
 void func_001e8558(void*, s32) asm("func_001e8558");
-void func_001e78e0(void*) asm("func_001e78e0");
+void ppp_mng_run_handlers_slot24(void*) asm("ppp_mng_run_handlers_slot24");
 extern s32 D_01d9ea9c asm("D_01d9ea9c");
 extern PppMng8ac8* D_01d9e6e0 asm("D_01d9e6e0");
 /*TARGET 001e8c28*/
-s32 func_001e8c28(PppMng8ac8* p, void* b) asm("func_001e8c28");
-s32 func_001e8c28(PppMng8ac8* p, void* b) {
+s32 pppRunPart(PppMng8ac8* p, void* b) asm("pppRunPart");
+s32 pppRunPart(PppMng8ac8* p, void* b) {
     s32 v, nv;
     if (!p) ryjAssert(D_0036efc8, D_0036ef88, 1000);
     func_001e8558(p, (s32)b);
-    func_001e78e0(p);
+    ppp_mng_run_handlers_slot24(p);
     if (D_01d9ea9c != 0 || (D_01d9e6e0->flags & 0xff0000ff00ULL)) return 0;
     v = p->time;
     nv = v + 0x1000;
@@ -168,8 +168,8 @@ static inline s32 inL_w1893(Fn1893 f) {
     return r;
 }
 /*TARGET 001e8e28*/
-void func_001e8e28(void* a, O1893* o) asm("func_001e8e28");
-void func_001e8e28(void* a, O1893* o) {
+void ppp_pobj_run_handlers_and_tick(void* a, O1893* o) asm("ppp_pobj_run_handlers_and_tick");
+void ppp_pobj_run_handlers_and_tick(void* a, O1893* o) {
     Hd1893* hd = *o->x8;
     u8** s = (u8**)((u8*)o + hd->x20);
     D_01d9e6e8 = o;

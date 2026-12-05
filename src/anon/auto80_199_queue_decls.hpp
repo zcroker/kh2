@@ -770,7 +770,7 @@ u32 databuff_detach();
 
 u32 ys_trap_idset_groups_init();
 
-u32 func_001afa50();
+u32 sys_table_vtbl_reset_slots();
 
 u32 YS__WORLDWORK__Clear();
 
@@ -1216,7 +1216,7 @@ void unit_group_dec_count(u32 a0);
 
 u32 YS__SIGNAL__Call(...);
 
-u32 func_0019abe8();
+u32 unit_group_sum_remaining();
 
 u32 dk__Map__isOnGroup(...);
 
@@ -1421,7 +1421,7 @@ u32 cdvd_search_file_layer0(u32 a0, u32 a1);
 
 u32 sceCdGetError();
 
-void func_001ae690();
+void bd_gs_sync_v();
 
 void YS__ENEMY___OVR__dead(u32 a0);
 
@@ -1560,7 +1560,7 @@ void index_pool_init8(u32 a0);
 
 u32 table_entry_ptr_b(...);
 
-void func_001b6d88(u32 a0, u32 a1);
+void flag_entry_set_state(u32 a0, u32 a1);
 
 u8* func_001c2b58(...);
 
@@ -1637,7 +1637,7 @@ void Tz__CampMenu__StartSelector(u32 a0, u32 a1);
 
 void func_001bb468();
 
-void func_001bbc30();
+void mission_end_gameover();
 
 u32 func_001bc090(u32 a0);
 
@@ -1659,9 +1659,9 @@ u32 func_001bb4a0(u32 a0);
 
 u32 func_001bbcb0();
 
-void func_001d4e50(u32 a0, u32 a1);
+void YS__MISSION_SCORE__on_exec(u32 a0, u32 a1);
 
-void func_001d4ef0(u32 a0, u32 a1);
+void YS__MISSION_SCORE__on_attack(u32 a0, u32 a1);
 
 u32 YS__COMMAND_MENU__add(...);
 
@@ -1705,7 +1705,7 @@ u32 func_001d6d88(u32);
 
 u32 YS__SUMMON_TABLE__read(void*);
 
-u32 func_001d4078(u32);
+u32 YS__LIMIT_TABLE__ReadById(u32);
 
 u32 func_001c8d80(void*, u32);
 
@@ -1873,7 +1873,7 @@ u8 b;
 
 };
 
-void func_001d8070(u32 a0);
+void YS__MISSION__deactivate_2d(u32 a0);
 
 void YS__MISSION__activate_2d(u32 a0);
 
@@ -2076,7 +2076,7 @@ void ppp_part_mng_free_checked(u32 a0);
 
 void pppDeleteMng(u32 a0);
 
-u32 func_001dc488(u32 a0);
+u32 ryj__EFFECT__operator_new(u32 a0);
 
 void ryj__EFFECT__EFFECT(u32 a0, u32 a1, u32 a2);
 
@@ -2094,7 +2094,7 @@ void SOUND__destroySe(u32 a0, u32 a1);
 
 void ryj__PAX__free_buffer(u32 a0);
 
-void func_001de978(u32 a0);
+void pax_heap_free(u32 a0);
 
 void saveram_gumibattle_add_initial(u32 a0);
 
@@ -2143,9 +2143,9 @@ void sceVu0CopyVector(u32 a0, u32 a1);
 
 f32 vu0_rand01_a();
 
-u32 func_002061f8(u32 a0, u32 a1);
+u32 ppp_entry_table_attach_src(u32 a0, u32 a1);
 
-u32 func_002062c0(u32 a0, u32 a1);
+u32 ppp_entry_table_attach_src_b(u32 a0, u32 a1);
 
 u32 entry_megaplace_lamp(u32 a0, u32 a1);
 
@@ -2179,7 +2179,7 @@ void musical_end_flag_set();
 
 void sa__MUSICAL_2D__leave();
 
-void func_0022b948();
+void sa__MUSICAL_2D__free_layout();
 
 u32 musical_end_flag_get();
 
@@ -2241,7 +2241,7 @@ extern u32 D_0035db10;
 
 extern u8 D_0035de27;
 
-u32 func_00226d88();
+u32 sa__EVENT__padDisable();
 
 u32 sa__EVENT__audio_free();
 
@@ -2249,7 +2249,7 @@ u32 SOUND__destroyEventSe();
 
 extern "C" u32 func_00228378() asm("_ZN2sa5EVENT16isSceneEventExecEv");
 
-u32 func_0023d230(u32);
+u32 YI__VIBRATION__Stop(u32);
 
 u32 sa__EVENT__getEventPriority();
 
@@ -2277,7 +2277,7 @@ void SOUND__muteBgSeOn(u32);
 
 void dk__Camera__crossFadeInit();
 
-void func_00226ee8(u32);
+void sa__EVENT__reset_read_wait(u32);
 
 void zero_global_block();
 
@@ -2295,7 +2295,7 @@ u32 sa__EVENT_ALLOC__alloc(u32, u32, u32);
 
 u32 memset(...);
 
-u32 func_00227858(u32, u32, u32);
+u32 sa__READ_WK__set_buffer(u32, u32, u32);
 
 void sa__EVENT__ensureMessage();
 
@@ -2333,7 +2333,7 @@ extern u8 D_0035df98;
 
 u32 func_00239700(...);
 
-u32 func_00228490(u32, u32);
+u32 sa__MUSICAL_CLEAR__create(u32, u32);
 
 u32 func_002251c8(u32);
 
@@ -2366,7 +2366,7 @@ u32 sa__MUSICAL_INPUT__ctor(u32);
 
 u32 sa__MUSICAL_INPUT__create(u32, u32);
 
-u32 func_0022ab80(u32);
+u32 musical_score_is_type4(u32);
 
 void sa__MUSICAL_INPUT__createCircle(u32, u32, u32, u32, f32);
 
@@ -2397,7 +2397,7 @@ extern u8 D_00347e80;
 
 u32 func_002361a0(...);
 
-u32 func_0022b9b8();
+u32 sa__MUSICAL_2D__freeze_image();
 
 u32 dk__SpriteImage__create(u32, u32, u32, u32);
 
@@ -2772,7 +2772,7 @@ extern u32 D_0035ee88;
 
 void Tz__ALCA__PauseThread(void);
 
-u32 func_00252ad8(void);
+u32 alca_update_by_mode(void);
 
 void func_00252f98(void);
 
@@ -3833,7 +3833,7 @@ u8 field413;
 
 u32 func_002891b8(u32, u32);
 
-void func_0028d708(u32, f32, f32, f32, f32);
+void sprite_set_color_rate_reset_alpha(u32, f32, f32, f32, f32);
 
 typedef s32 (*Cb_0028d730)(u32);
 
@@ -4716,7 +4716,7 @@ static inline u32 addr_D_0034b250() {
 
 void YS__VOICE__dtor_base(u32);
 
-void func_001c0248(u32);
+void YS__ATTACK_CHECK__dtor(u32);
 
 void YS__SINGLETON_SE__dtor(u32);
 

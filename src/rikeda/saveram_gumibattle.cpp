@@ -66,7 +66,7 @@ void gumibattle_records_init_ids(GB_REC* p) {
 
 }
 
-void func_001e0998(void* self) {}
+void ryj__SAVERAM_GUMIBATTLE__new_game(void* self) {}
 
 namespace ryj {
 

@@ -97,13 +97,13 @@ u8 YS__SACRIFICE__CheckForm(s32 a, s32 b) {
 
 // ---- 001c99b0 from src/anon/batch_w97.cpp
 namespace n001c99b0 {
-f32 func_001bbfd0(s32) asm("func_001bbfd0");
+f32 mission_get_field_530(s32) asm("mission_get_field_530");
 u32 func_0017df58(s32) asm("func_0017df58");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 u32 func_0016a070(u32) asm("func_0016a070");
 s32 YS__SACRIFICE__CheckForm(s32, u32) asm("YS__SACRIFICE__CheckForm");
 s32 YS__FRIEND__can_sacrifice(u32) asm("YS__FRIEND__can_sacrifice");
-static inline bool tooFar(s32 mode) { return 1.0f < func_001bbfd0(mode); }
+static inline bool tooFar(s32 mode) { return 1.0f < mission_get_field_530(mode); }
 s32 YS__SACRIFICE__GetFormStatus(s32 mode) asm("YS__SACRIFICE__GetFormStatus");
 s32 YS__SACRIFICE__GetFormStatus(s32 mode) {
     s32 cnt = 0;

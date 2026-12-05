@@ -54,7 +54,7 @@ struct HeapDesc {
 U224780_CHECK(HeapDesc, base, 0x4);
 U224780_CHECK(HeapDesc, head, 0x8);
 
-// Command read by func_00227130: a size at 0x4 and a name at 0xa.
+// Command read by sa__EVENT__set_project_name: a size at 0x4 and a name at 0xa.
 struct EvCmdName {
     u8 pad_0[4];
     u32 size;       // 0x4

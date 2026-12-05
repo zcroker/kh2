@@ -51,8 +51,8 @@ u8 u_call4_00139d78(void*) asm("_Z16u_call4_00139d78jjjj");
 void jiminy_leave_list_rows(void) asm("jiminy_leave_list_rows");
 void jiminy_leave_list_rows2(void) asm("jiminy_leave_list_rows2");
 /*TARGET 002a73d0*/
-void func_002a73d0(void) asm("func_002a73d0");
-void func_002a73d0(void)
+void jmsynthe_leave_list(void) asm("jmsynthe_leave_list");
+void jmsynthe_leave_list(void)
 {
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 2; j++) {
@@ -253,7 +253,7 @@ void Tz__JmMiniGame__FadeOutAll(void* self) {}
 
 // 002a7760 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002a7760 {
-void func_002a8258(...) asm("func_002a8258");
+void jmminigame_leave_list(...) asm("jmminigame_leave_list");
 u32 func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 u32 func_00287bc0(...) asm("func_00287bc0");
 /*TARGET 002a7760*/
@@ -261,7 +261,7 @@ void Tz__JmMiniGame__LeaveAll() asm("_Z24Tz__JmMiniGame__LeaveAllv");
 void Tz__JmMiniGame__LeaveAll() {
     u32 v0 = func_00287bc0();
     if (v0 == 11 || v0 == 36) {
-        func_002a8258();
+        jmminigame_leave_list();
         func_00274ac8();
     }
 }
@@ -729,8 +729,8 @@ extern VObj436 (*D_0035f604)[2] asm("D_0035f604");
 void jiminy_leave_list_rows(void) asm("jiminy_leave_list_rows");
 void jiminy_leave_list_rows2(void) asm("jiminy_leave_list_rows2");
 /*TARGET 002a8258*/
-void func_002a8258(void) asm("func_002a8258");
-void func_002a8258(void) {
+void jmminigame_leave_list(void) asm("jmminigame_leave_list");
+void jmminigame_leave_list(void) {
     for (s32 i = 0; i < 10; i++) {
         for (s32 j = 0; j < 2; j++) {
             if (func_00139d78((u8*)&D_0035f604[i][j])) {

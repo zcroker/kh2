@@ -21,7 +21,7 @@ extern u8 D_01fc0000[];
 void DIntr(void);
 void EIntr(void);
 void func_003058a0(s32);         // FlushCache
-u32 func_001ae1e0(const char*);
+u32 idx_get_file_block(const char*);
 u32 idx_read_file(const char*, void*);
 u32 idx_read_sectors(const char*, void*, u32, u32);
 u32 func_001ae4b8(void);
@@ -33,7 +33,7 @@ void worker_wait_all(void);
 void func_00102788(ALLOC*, u32, u32, void (*)(TASK*));
 void idx_load(s32);
 void idx_load_gumi(void*);
-u32 func_001ae1b0(const char*);
+u32 idx_get_file_length(const char*);
 u32 func_002ff3fc(const char*);       // strlen
 void strcpy(char*, const char*);  // strcpy
 void* idx_stream_open(void);
@@ -86,7 +86,7 @@ REQ* file_queue_pick_nearest(void) {
     u32 bestv = -1;
     DIntr();
     while ((n = s_list.Next(n))) {
-        u32 v = func_001ae1e0(n->name);
+        u32 v = idx_get_file_block(n->name);
         if (n->state) continue;
         if (best == 0 || v < bestv) { bestv = v; best = n; }
     }
@@ -231,7 +231,7 @@ u32 FILE::IsReading(void) {
 }
 
 u32 FILE::GetSize(const char* name) {
-    return func_001ae1b0(name);
+    return idx_get_file_length(name);
 }
 
 }  // namespace YS

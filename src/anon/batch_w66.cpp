@@ -282,7 +282,7 @@ struct VObj436 { void** vt; u8 pad[432]; };
 extern VObj436 (*D_0035f604)[2];
 void jiminy_leave_list_rows(void);
 void jiminy_leave_list_rows2(void);
-void func_002a8258(void);  // 0x002a8258: definition moved into src/anon/unit_002a7308.cpp
+void jmminigame_leave_list(void);  // 0x002a8258: definition moved into src/anon/unit_002a7308.cpp
 // ---- 002a8870
 struct E2a8 { u16 h0; u16 h2; u16 h4; u16 h6; };
 struct T2a8 { u32 pad[2]; s32 n; u32 pad2; E2a8 e[1]; };
@@ -357,7 +357,7 @@ struct Obj322 : Base31 {
 };
 
 extern "C" {
-void func_001e2898(Obj1e2* p);  // 0x001e2898: definition moved into src/anon/unit_001e0cb8.cpp
+void ryj__LAST_XEMNUS_LASER__dtor(Obj1e2* p);  // 0x001e2898: definition moved into src/anon/unit_001e0cb8.cpp
 void dk__GAUGE_ENEMY__dtor(Obj31c* p);  // 0x0031cf88: definition moved into src/anon/unit_0031b9e0.cpp
 void Tz__MenuObj__dtor(Obj322* p);  // 0x00322be0: definition moved into src/anon/unit_00321728.cpp
 }

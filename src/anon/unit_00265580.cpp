@@ -308,7 +308,7 @@ s32 YS__MESSAGE__Sprintf(u8*, const char*, ...) asm("YS__MESSAGE__Sprintf");
 s32 YS__PARTRAM__get_next_exp(u32, u32) asm("YS__PARTRAM__get_next_exp");
 u8 cmstat_sum_sheet_item_field7(s32) asm("cmstat_sum_sheet_item_field7");
 u8* YS__SAVERAM_BATTLE__get_formram(u8*, u32) asm("YS__SAVERAM_BATTLE__get_formram");
-u8 func_001d5c70(u32, u8*) asm("func_001d5c70");
+u8 YS__FORM_LEVEL__get_total_exp(u32, u8*) asm("YS__FORM_LEVEL__get_total_exp");
 u8* form_level_get_entry(u32, u8*) asm("form_level_get_entry");
 u8 YS__FORM_LEVEL__GetSummonExp() asm("YS__FORM_LEVEL__GetSummonExp");
 u8* YS__FORM_LEVEL__GetSummonTable() asm("YS__FORM_LEVEL__GetSummonTable");
@@ -366,7 +366,7 @@ void Tz__CmStat__UpdateTopListNum(void) {
         u8* inf = YS__SAVERAM_BATTLE__get_formram(sv, v);
         d = 0;
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x524, D_00373370, lv = inf[2]);
-        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x544, D_00373370, func_001d5c70(v, inf));
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x544, D_00373370, YS__FORM_LEVEL__get_total_exp(v, inf));
         nx = form_level_get_entry(v, inf);
         if (nx) d = *(s32*)(nx + 4) - *(s32*)(inf + 4);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x564, D_00373370, d);

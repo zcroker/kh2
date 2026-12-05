@@ -179,8 +179,8 @@ void __fixunssfsi(f32) asm("__fixunssfsi");
 // Local with a non-trivial destructor: keeps the call a jal instead of a sibling call.
 struct NoTail { ~NoTail() {} };
 /*TARGET 00233ac0*/
-void func_00233ac0(u32 a) asm("func_00233ac0");
-void func_00233ac0(u32 a) {
+void frames_to_hours(u32 a) asm("frames_to_hours");
+void frames_to_hours(u32 a) {
     NoTail g;
     __fixunssfsi((f32)a / 216000.0f);
 }

@@ -59,7 +59,7 @@ void sa__MUSICAL_2D__init(void) {
 
 void sa__MUSICAL_2D__leave(BD_VALUE* bd) { dk__Obj2D__leaveGroup(11); }
 
-u32 func_0022b948(void) { return layfile_free_data(D_0035e2e8); }
+u32 sa__MUSICAL_2D__free_layout(void) { return layfile_free_data(D_0035e2e8); }
 
 void func_0022b968(void) {
     u8* p = D_0035e2e8;
@@ -72,6 +72,6 @@ void func_0022b968(void) {
     }
 }
 
-u32 func_0022b9b8(void) { return yi_image_freeze_entry_ptr(D_0035e2e8 + 120, 0); }
+u32 sa__MUSICAL_2D__freeze_image(void) { return yi_image_freeze_entry_ptr(D_0035e2e8 + 120, 0); }
 
 u32 func_0022b9e0(void) { return func_0023c4b8(D_0035e2e8 + 28, 0); }

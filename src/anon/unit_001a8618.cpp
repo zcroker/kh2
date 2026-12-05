@@ -459,8 +459,8 @@ void YS__MEMBER__swap(u32 a0, u32 a1, u32 a2) {
 
 // 001a9018 (from src/anon/auto80_199_queue.cpp)
 namespace n001a9018 {
-s32 func_001a9018(u32 a0, s32 a1) asm("func_001a9018");
-s32 func_001a9018(u32 a0, s32 a1) {
+s32 YS__MEMBER__find_index(u32 a0, s32 a1) asm("YS__MEMBER__find_index");
+s32 YS__MEMBER__find_index(u32 a0, s32 a1) {
     s32 i = 0;
     do {
         if (func_001a8c10(a0, i) == a1) {
@@ -474,10 +474,10 @@ s32 func_001a9018(u32 a0, s32 a1) {
 
 // 001a9080 (from src/yasui/libys/member.cpp, YS::MEMBER::is_exist)
 namespace n001a9080 {
-u32 func_001a9018(u32, u32) asm("func_001a9018");
+u32 YS__MEMBER__find_index(u32, u32) asm("YS__MEMBER__find_index");
 u32 MEMBER_is_exist(const void* self, s32 index) asm("_ZNK2YS6MEMBER8is_existEi");
 u32 MEMBER_is_exist(const void* self, s32 index) {
-    u32 r2 = func_001a9018((u32)self, (u32)index);
+    u32 r2 = YS__MEMBER__find_index((u32)self, (u32)index);
     r2 = (u32)(~(0u | r2));
     r2 = (u32)(r2 >> 31);
     return r2;
@@ -487,12 +487,12 @@ u32 MEMBER_is_exist(const void* self, s32 index) {
 // 001a90a8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001a90a8 {
 u32 YS__MEMBER__is_fix(...) asm("YS__MEMBER__is_fix");
-u32 func_001a9018(...) asm("func_001a9018");
+u32 YS__MEMBER__find_index(...) asm("YS__MEMBER__find_index");
 u32 func_001a90a8(u32 a0, u32 a1) asm("func_001a90a8");
 u32 func_001a90a8(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r15, r16;
     r16 = r4;
-    r2 = ((u32(*)(u32,u32))func_001a9018)(r4, r5);
+    r2 = ((u32(*)(u32,u32))YS__MEMBER__find_index)(r4, r5);
     r4 = r16;
     r5 = r2;
     r15 = 0u;

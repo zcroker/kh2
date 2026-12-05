@@ -202,7 +202,7 @@ void func_0022c998(u8* a0) {
     dk::TREASURE_INFO::openEventInfo(c->field_6);
 }
 
-void func_0022c9f0(u32 a0) { D_0035de50 = (Tbl*)a0; }
+void sa__EVENT__set_bin_light(u32 a0) { D_0035de50 = (Tbl*)a0; }
 
 void sa__EVENT__light_ctrl(void) {
     Tbl* t = D_0035de50;

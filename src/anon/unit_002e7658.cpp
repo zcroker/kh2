@@ -105,7 +105,7 @@ u8* Work2e7738::getY(s32 i) {
     return r;
 }
 
-extern "C" Work2e7738* func_002e7850(void) {
+extern "C" Work2e7738* Ts__EDITSAVE__Get(void) {
     return (Work2e7738*)(func_001058e8() + 21920);
 }
 

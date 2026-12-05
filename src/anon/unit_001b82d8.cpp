@@ -30,7 +30,7 @@ u32 func_001708f8(char*, s32);
 u8* bar_find_nth(u32, s32, s32);  // entry_array_find_nth
 void func_00170950(u32);
 u8* bsearch(u32, u8*, u32, u32, void (*)(void));  // bsearch
-u32 func_001db610(u32, s32 (*)(void*, LibrettoSlot*), LibrettoSlot*);
+u32 ys_code_list_each(u32, s32 (*)(void*, LibrettoSlot*), LibrettoSlot*);
 void TASK__sleep_2(f32, s32);
 s32 YS__SIGNAL__Call(s32, s32);
 s32 func_0014aba8(void);
@@ -104,7 +104,7 @@ u32 YS__LIBRETTO__exec(LibrettoSlot* p, s32 id) {
     if (!p->count) return 0;
     p->id = id;
     if (!p->cur) p->cur = YS__LIBRETTO__get_entry_data(p->key);
-    p->cur = func_001db610(p->cur, (s32 (*)(void*, LibrettoSlot*))YS__LIBRETTO__CodeParser, p);
+    p->cur = ys_code_list_each(p->cur, (s32 (*)(void*, LibrettoSlot*))YS__LIBRETTO__CodeParser, p);
     return p->cur != 0;
 }
 

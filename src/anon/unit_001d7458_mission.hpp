@@ -136,7 +136,7 @@ YS_CHECK_OFFSET(YsMissionParts, bar, 0x48);
 YS_CHECK_OFFSET(YsMissionParts, part2d, 0x2a4);
 YS_CHECK_OFFSET(YsMissionParts, part2d_count, 0x2c8);
 
-// Parameter block passed to the init functions (a1 of func_001d8248 and friends).
+// Parameter block passed to the init functions (a1 of YS__MISSION__start_timer and friends).
 struct YsMissionPartParam {
     u32 field_0;               // 0x00
     u32 field_4;               // 0x04 initial gauge value; first set_param argument

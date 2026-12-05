@@ -216,7 +216,7 @@ void Tz__Select__SetPageMode(void*, s32) asm("Tz__Select__SetPageMode");
 void set_field28_half(void*, s32) asm("set_field28_half");
 void memset(void*, s32, s32) asm("memset");
 W1650Def* func_0016e920(s32) asm("func_0016e920");
-W1650Tbl* func_001d23e0(s32) asm("func_001d23e0");
+W1650Tbl* rcct_find(s32) asm("rcct_find");
 W1650Item* YS__COMMAND_ELEM__Get(s32) asm("YS__COMMAND_ELEM__Get");
 s32 halfword_table_3948(W1650Item*) asm("halfword_table_3948");
 s32 func_00276c18(void) asm("func_00276c18");
@@ -336,7 +336,7 @@ void Tz__JmDic__CreateCharaInfo(void)
     memset(w->names, 0, sizeof(w->names));
 
     if (mode == 19 || mode == 22) {
-        W1650Tbl* t = func_001d23e0(func_0016e920(e->xc)->x4c);
+        W1650Tbl* t = rcct_find(func_0016e920(e->xc)->x4c);
         if (t != 0) {
             s32 n = 0;
             s32 i;
@@ -461,7 +461,7 @@ extern Gw29dba0 *D_0035f5b0 asm("D_0035f5b0");
 u8 *func_002766d0(void) asm("func_002766d0");
 s32 func_0028b040(void *a) asm("func_0028b040");
 void scis_set_rect(void *p, s16 x, s16 y, u16 w, u16 c) asm("scis_set_rect");
-void func_0014b9a8(void *p) asm("func_0014b9a8");
+void gif_send_2qw(void *p) asm("gif_send_2qw");
 s32 func_0023aa58(void *p) asm("func_0023aa58");
 s32 func_0023aa78(void *p) asm("func_0023aa78");
 Rc29dba0 *func_001aae68(s32 a) asm("func_001aae68");
@@ -483,7 +483,7 @@ void Tz__JmDic__DrawMess(s32 x, s32 y, s32 z)
   ent = func_002766d0() + 24;
   sc = func_0028b040(D_0035f200);
   scis_set_rect(D_0035f224 + 32, x, y, 512 - x, D_0035f5b0->col * 7);
-  func_0014b9a8(D_0035f224 + 32);
+  gif_send_2qw(D_0035f224 + 32);
   a = func_0023aa58(ent);
   b = func_0023aa78(ent);
   if (a)
@@ -504,7 +504,7 @@ void Tz__JmDic__DrawMess(s32 x, s32 y, s32 z)
   YS__MESSAGEDRAW__MESSAGEDRAW(buf, 3, func_00192048(D_0035f5b0->id), lo, 0);
   YS__MESSAGEDRAW__set_line_space(buf, b);
   YS__MESSAGEDRAW__draw(buf, x, *(new_var = &y), z);
-  func_0014b9a8(D_0035f224);
+  gif_send_2qw(D_0035f224);
 }
 }  // namespace n0029dba0
 
@@ -539,7 +539,7 @@ void jmdic_set_gra_fname(void) {
 namespace Tz { // method 0029dd60
 u32 func_00276638(u32) asm("func_00276638");
 u32 jmdic_info3_entry(u32) asm("jmdic_info3_entry");
-void func_00292b40(void*, u32) asm("func_00292b40");
+void unitload_add_ids(void*, u32) asm("unitload_add_ids");
 extern u32 D_0035f5ac asm("D_0035f5ac");
 /*TARGET 0029dd60*/
 void JmDic::RequestGraLoad() {
@@ -549,7 +549,7 @@ void JmDic::RequestGraLoad() {
     v0 = v0 + D_0035f5ac;
     v0 = jmdic_info3_entry((u32)(s16)*(u16*)(v0 + 8));
     tmp = *(s8*)(v0 + 1);
-    func_00292b40(&tmp, 1);
+    unitload_add_ids(&tmp, 1);
 }
 }  // Tz
 

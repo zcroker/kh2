@@ -76,8 +76,8 @@ void qwbuf_alloc(W1764Pkt*, s32) asm("qwbuf_alloc");
 void gif_packet_close(W1764Pkt*) asm("gif_packet_close");
 void cache_buff_handle_release(W1764Pkt*) asm("cache_buff_handle_release");
 /*TARGET 0014b9a8*/
-void func_0014b9a8(u128* src) asm("func_0014b9a8");
-void func_0014b9a8(u128* src) {
+void gif_send_2qw(u128* src) asm("gif_send_2qw");
+void gif_send_2qw(u128* src) {
     W1764Pkt pk;
     s32 i;
     pk.p = 0; pk.b = 0; pk.a = 0;

@@ -1107,7 +1107,7 @@ namespace n001bded8 {
 void YS__PLAYER_COMMAND__clear_menu(u8*) asm("YS__PLAYER_COMMAND__clear_menu");
 void func_001bc720(u8*) asm("func_001bc720");
 void player_command_clear_overrides(u8*) asm("player_command_clear_overrides");
-void func_001bdf68(u8*) asm("func_001bdf68");
+void YS__FIELD_COMMAND__collect_magic(u8*) asm("YS__FIELD_COMMAND__collect_magic");
 void YS__FIELD_COMMAND__InitShortcut(void) asm("YS__FIELD_COMMAND__InitShortcut");
 void YS__SUMMON_TABLE__MakeList(u8*) asm("YS__SUMMON_TABLE__MakeList");
 void YS__FIELD_COMMAND__init_area(u8* p) asm("YS__FIELD_COMMAND__init_area");
@@ -1117,7 +1117,7 @@ void YS__FIELD_COMMAND__init_area(u8* p) {
     func_001bc720((u8*)&YS_CMDPLAYER(p)->menu[6]);
     YS_CMDPLAYER(p)->obj = 0;
     player_command_clear_overrides(p);
-    func_001bdf68(p);
+    YS__FIELD_COMMAND__collect_magic(p);
     YS__FIELD_COMMAND__InitShortcut();
     YS__SUMMON_TABLE__MakeList(YS_CMDPLAYER(p)->field_a52);
     YS_CMDPLAYER(p)->field_aa8 = 0;
@@ -1138,8 +1138,8 @@ void YS__FIELD_COMMAND__initialize(u8* p) {
 
 // ---- 001bdf68 from src/anon/auto80_199_queue.cpp
 namespace n001bdf68 {
-void func_001bdf68(u32 a0) asm("_Z13func_001bdf68j");
-void func_001bdf68(u32 a0) {
+void YS__FIELD_COMMAND__collect_magic(u32 a0) asm("_Z32YS__FIELD_COMMAND__collect_magicj");
+void YS__FIELD_COMMAND__collect_magic(u32 a0) {
     u32 s0;
     u32 s1;
     u32 s2;
@@ -1166,8 +1166,8 @@ L001bdf94:
 
 // ---- 001bdfe0 from src/anon/tiny_more2.cpp
 namespace n001bdfe0 {
-u32 func_001bdfe0(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_001bdfe0jjjj");
-u32 func_001bdfe0(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return (YS_CMDPLAYER(a0)->field_a44[0] != 0); }
+u32 YS__FIELD_COMMAND__has_magic(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z28YS__FIELD_COMMAND__has_magicjjjj");
+u32 YS__FIELD_COMMAND__has_magic(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return (YS_CMDPLAYER(a0)->field_a44[0] != 0); }
 }  // namespace n001bdfe0
 
 // ---- 001bdff0 from src/anon/batch_w48.cpp
@@ -1411,7 +1411,7 @@ void YS__PLAYER_COMMAND__make_override_menu(Obj63*, u8*) asm("YS__PLAYER_COMMAND
 void func_001bc778(u8*) asm("func_001bc778");
 void command_menu_add_first_command(Obj63*, u8*) asm("command_menu_add_first_command");
 void YS__FIELD_COMMAND__rebuild_menu(Obj63*) asm("YS__FIELD_COMMAND__rebuild_menu");
-s32 func_001bdfe0(Obj63*) asm("func_001bdfe0");
+s32 YS__FIELD_COMMAND__has_magic(Obj63*) asm("YS__FIELD_COMMAND__has_magic");
 Snd63* YS__COMMAND_MENU__add(u8*, s32, s32, s32) asm("YS__COMMAND_MENU__add");
 s32 YS__PLAYER_COMMAND__is_disable_item(Obj63*) asm("YS__PLAYER_COMMAND__is_disable_item");
 s32 YS__PLAYER__is_changing(YsCmdObj*) asm("YS__PLAYER__is_changing");
@@ -1431,7 +1431,7 @@ void YS__FIELD_COMMAND__make_top_a(Obj63* o)
         YS__FIELD_COMMAND__rebuild_menu(o);
         YS__COMMAND_MENU__add(m, 707, 0, 1);
     } else {
-        YS__COMMAND_MENU__add(m, func_001bdfe0(o) ? 2 : 104, 0, 1);
+        YS__COMMAND_MENU__add(m, YS__FIELD_COMMAND__has_magic(o) ? 2 : 104, 0, 1);
     }
     if (YS__PLAYER_COMMAND__is_disable_item(o)) YS__COMMAND_MENU__add(m, 104, 0, 1);
     else YS__COMMAND_MENU__add(m, 3, 0, 1);

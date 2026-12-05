@@ -190,8 +190,8 @@ void clear_bytes19(u8* p) {
 
 // 001c0ab0 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001c0ab0 {
-void func_001c0ab0(u8* a0, u8* a1) asm("_Z13func_001c0ab0PhS_");
-void func_001c0ab0(u8* a0, u8* a1) {
+void add_bytes19(u8* a0, u8* a1) asm("_Z11add_bytes19PhS_");
+void add_bytes19(u8* a0, u8* a1) {
     s32 t3 = 0;
     while (1) {
         u8* t7 = a1 + t3;
@@ -300,14 +300,14 @@ struct Tbl { u32 f0; s32 n; E e[1]; };
 extern Tbl* D_01d49360 asm("D_01d49360");
 extern u32 D_0032f254[] asm("D_0032f254");
 void clear_bytes19(void*) asm("clear_bytes19");
-void func_001c0ab0(void*, void*) asm("func_001c0ab0");
+void add_bytes19(void*, void*) asm("add_bytes19");
 void bonus_stats_accumulate(void* o) asm("bonus_stats_accumulate");
 void bonus_stats_accumulate(void* o)
 {
     clear_bytes19(o);
     E* e = D_01d49360->e;
     for (s32 i = 0; i < D_01d49360->n; i++, e++) {
-        if (D_0032f254[e->id >> 5] & (1 << (e->id & 31))) func_001c0ab0(o, e->data);
+        if (D_0032f254[e->id >> 5] & (1 << (e->id & 31))) add_bytes19(o, e->data);
     }
 }
 }
@@ -397,8 +397,8 @@ typedef struct Tab
 } Tab;
 extern Tab *D_01d49360 asm("D_01d49360");
 extern u32 D_0032f254[] asm("D_0032f254");
-void func_001c0ba0(s32 key) asm("func_001c0ba0");
-void func_001c0ba0(s32 key)
+void flag_table_set_bits_by_key(s32 key) asm("flag_table_set_bits_by_key");
+void flag_table_set_bits_by_key(s32 key)
 {
   s32 i;
   Ent *e = D_01d49360->e;
@@ -695,8 +695,8 @@ void YS__OBJ__DetachAll(void) {
 // 001c10b8 (from src/anon/tiny.cpp)
 namespace n001c10b8 {
 extern u32 D_01d49508 asm("D_01d49508");
-void func_001c10b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c10b8jjjj");
-void func_001c10b8(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_slct(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_slctjjjj");
+void sys_table_set_slct(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_01d49508 = (u32)a0;
 }
 } // n001c10b8
@@ -924,8 +924,8 @@ void YS__MASSEFFECT__link_zsort_list(ONode*, LList*, u8*, QM*) asm("YS__MASSEFFE
 void YS__MASSEFFECT__ELEM__unlink_free(ONode*) asm("YS__MASSEFFECT__ELEM__unlink_free");
 void YS__MASSEFFECT__make_reference(s32, s32*) asm("YS__MASSEFFECT__make_reference");
 void masseffect_set_reference_pos(Mgr*, s32) asm("masseffect_set_reference_pos");
-void func_001c14e0(Mgr* g) asm("func_001c14e0");
-void func_001c14e0(Mgr* g) {
+void YS__MASSEFFECT__MANAGER__exec_zsort(Mgr* g) asm("YS__MASSEFFECT__MANAGER__exec_zsort");
+void YS__MASSEFFECT__MANAGER__exec_zsort(Mgr* g) {
     LList l;
     QM m;
     QM* pm = &m;
@@ -1704,12 +1704,12 @@ void* YS__CROWD_EVENT__Create(u8*) asm("YS__CROWD_EVENT__Create");
 void* YS__CROWD_N_MU060__Create(u8*) asm("YS__CROWD_N_MU060__Create");
 void YS__PRIZE_MU__PRIZE_MU(void*, u8*) asm("YS__PRIZE_MU__PRIZE_MU");
 void YS__PRIZE_CA__PRIZE_CA(void*, u8*) asm("YS__PRIZE_CA__PRIZE_CA");
-void func_001ca678(void*, u8*) asm("func_001ca678");
+void YS__PRIZE_KIND7__PRIZE_KIND7(void*, u8*) asm("YS__PRIZE_KIND7__PRIZE_KIND7");
 void YS__PRIZE_TT__PRIZE_TT(void*, u8*) asm("YS__PRIZE_TT__PRIZE_TT");
 void YS__PRIZE_PO__PRIZE_PO(void*, u8*) asm("YS__PRIZE_PO__PRIZE_PO");
 void YS__PRIZE_TR__PRIZE_TR(void*, u8*) asm("YS__PRIZE_TR__PRIZE_TR");
 void YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(void*, u8*) asm("YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM");
-void func_001da1d8(void*, u8*) asm("func_001da1d8");
+void YS__PRIZE_KIND16__PRIZE_KIND16(void*, u8*) asm("YS__PRIZE_KIND16__PRIZE_KIND16");
 void* YS__MASSOBJ__Create(u8* d) asm("YS__MASSOBJ__Create");
 void* YS__MASSOBJ__Create(u8* d) {
 
@@ -1718,14 +1718,14 @@ void* YS__MASSOBJ__Create(u8* d) {
     case 3: return YS__CROWD_M_EX760__Create(d);
     case 4: { void* p = func_001050d8_x9233(2560); YS__PRIZE_MU__PRIZE_MU(p, d); return p; }
     case 6: { void* p = func_001050d8_x9233(2560); YS__PRIZE_CA__PRIZE_CA(p, d); return p; }
-    case 7: { void* p = func_001050d8_x9233(2560); func_001ca678(p, d); return p; }
+    case 7: { void* p = func_001050d8_x9233(2560); YS__PRIZE_KIND7__PRIZE_KIND7(p, d); return p; }
     case 8: { void* p = func_001050d8_x9233(2560); YS__PRIZE_TT__PRIZE_TT(p, d); return p; }
     case 9: { void* p = func_001050d8_x9233(2560); YS__PRIZE_PO__PRIZE_PO(p, d); return p; }
     case 12: { void* p = func_001050d8_x9233(2560); YS__PRIZE_TR__PRIZE_TR(p, d); return p; }
     case 13: { void* p = func_001050d8_x9233(2560); YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(p, d); return p; }
     case 10: case 11: case 14: return YS__CROWD_EVENT__Create(d);
     case 15: return YS__CROWD_N_MU060__Create(d);
-    case 16: { void* p = func_001050d8_x9233(2560); func_001da1d8(p, d); return p; }
+    case 16: { void* p = func_001050d8_x9233(2560); YS__PRIZE_KIND16__PRIZE_KIND16(p, d); return p; }
     }
     return 0;
 }

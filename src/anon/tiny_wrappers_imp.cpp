@@ -17,13 +17,13 @@ u32 func_00170950(u32, u32, u32, u32);
 u32 YS__PLAYER___OVR_leave_req(u32, u32, u32, u32);
 extern "C" u32 func_0017fd30(u32, u32, u32, u32) asm("_ZN2YS6MOTION4syncEPS0_");
 u32 YS__OBJ__create_active_path(u32, u32, u32, u32);
-u32 func_001afa50(u32, u32, u32, u32);
+u32 sys_table_vtbl_reset_slots(u32, u32, u32, u32);
 u32 YS__PIERROT__set_attacker(u32, u32, u32, u32);
 u32 YS__FIELD_COMMAND__set_side(u32, u32, u32, u32);
 u32 YS__PLAYER_COMMAND__mask_ab0_set(u32, u32, u32, u32);
 u32 YS__SUMMON__get_tink_msg(u32, u32, u32, u32);
 u32 YS__LIGHTCYCLE__exec(u32, u32, u32, u32);
-u32 func_001d5a38(u32, u32, u32, u32);
+u32 YS__EVENT_SKIP__SetSkipFlag(u32, u32, u32, u32);
 u32 func_001d6ab0(u32, u32, u32, u32);
 u32 YS__SUMMON_TABLE__Get(u32, u32, u32, u32);
 u32 store_global_object(u32, u32, u32, u32);
@@ -42,7 +42,7 @@ u32 func_002ba2e8(u32, u32, u32, u32);
 u32 sound_se_fade_bank2(u32, u32, u32, u32);
 u32 worldmap__Libretto__exec(u32, u32, u32, u32);
 u32 worldmap__Libretto__parse(u32, u32, u32, u32);
-u32 func_002dc7e8(u32, u32, u32, u32);
+u32 Ti__MGJump__get_cord(u32, u32, u32, u32);
 u32 Ti__MGJump__clamp_to_move_range(u32, u32, u32, u32);
 u32 timer_countdown_signal151(u32, u32, u32, u32);
 u32 sceVu0ApplyMatrix(u32, u32, u32, u32);
@@ -115,9 +115,9 @@ u32 clear_and_call(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00226fa8: definition m
 
 u32 Tz__SubMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242fa0: definition moved into src/anon/unit_00242478.cpp
 
-u32 func_002519b0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002519b0: definition moved into src/anon/unit_00250fb8.cpp
+u32 cana_main_lay_fade_out(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002519b0: definition moved into src/anon/unit_00250fb8.cpp
 
-u32 func_00251fe0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00251fe0: definition moved into src/anon/unit_00250fb8.cpp
+u32 cana_msg_cursor_fade_out(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00251fe0: definition moved into src/anon/unit_00250fb8.cpp
 
 u32 Tz__CampMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002530c8: definition moved into src/anon/unit_002530c8.cpp
 
@@ -140,7 +140,7 @@ u32 worldmap__Libretto__execThread(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002be3
 
 u32 func_002be408(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002be408: definition moved into src/anon/unit_002be020.cpp
 
-u32 func_002df140(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002df140: definition moved into src/anon/unit_002de3c8.cpp
+u32 mgjump_current_get_cord(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002df140: definition moved into src/anon/unit_002de3c8.cpp
 
 u32 mgjump_clamp_to_move_range_global(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002df1a8: definition moved into src/anon/unit_002de3c8.cpp
 

@@ -22,7 +22,7 @@
 namespace n0031f2f8 {
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 u8 big_obj_dtor(void*) asm("big_obj_dtor");
 extern u8 D_0034ee08[] asm("D_0034ee08");
 /*TARGET 0031f2f8*/
@@ -38,7 +38,7 @@ u8 func_0031f2f8(u8* o) asm("func_0031f2f8");
 u8 func_0031f2f8(u8* o) {
     *(u8**)&((SeOwner*)o)->vt = D_0034ee08;
     YS__OBJ_ATTACK__clear(o + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(o + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(o + offsetof(SeOwner, field_a50));
     return big_obj_dtor(o);  // big_obj_dtor
 }
 }  // namespace n0031f2f8
@@ -51,14 +51,14 @@ void func_00105110(void*) asm("func_00105110");
 extern u32 D_0034ee08 asm("D_0034ee08");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 0031f340*/
 void YS__FIELDOBJ__dtor_delete(u8* p) asm("YS__FIELDOBJ__dtor_delete");
 void YS__FIELDOBJ__dtor_delete(u8* p) {
     *(void**)&((SeOwner*)p)->vt = &D_0034ee08;
     YS__OBJ_ATTACK__clear(p + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(p + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(p + offsetof(SeOwner, field_a50));
     big_obj_dtor(p);  // big_obj_dtor
     func_00105110(p);
 }
@@ -723,8 +723,8 @@ namespace n0031fd78 {
 
 void YS__WINDOW_BASE__page_end(void*) asm("YS__WINDOW_BASE__page_end");
 /*TARGET 0031fd78*/
-void func_0031fd78(void* p) asm("func_0031fd78");
-void func_0031fd78(void* p) {
+void YS__WINDOW_SYSTEM_TUTORIAL__page_end(void* p) asm("YS__WINDOW_SYSTEM_TUTORIAL__page_end");
+void YS__WINDOW_SYSTEM_TUTORIAL__page_end(void* p) {
     YS__WINDOW_BASE__page_end(p);
     (*(void (**)(void*))((*(u8**)p) + 32))(p);
 }
@@ -825,7 +825,7 @@ void func_0031fec0(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(s18 + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(s18 + offsetof(SeOwner, field_a50));
 
     ((SeOwner*)s18)->vt = addr_D_003503e0();
     if (s18 != (u32)-offsetof(SeOwner, se_nodes)) {
@@ -888,7 +888,7 @@ void func_0031ffc0(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(s18 + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(s18 + offsetof(SeOwner, field_a50));
 
     ((SeOwner*)s18)->vt = addr_D_003503e0();
     if (s18 != (u32)-offsetof(SeOwner, se_nodes)) {
@@ -995,7 +995,7 @@ void YS__ZAKO__dtor_delete(u8* p) {
 namespace n00320150 {
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 u8 big_obj_dtor(void*) asm("big_obj_dtor");
 extern u8 D_0034ee08[] asm("D_0034ee08");
 /*TARGET 00320150*/
@@ -1011,7 +1011,7 @@ u8 func_00320150(u8* o) asm("func_00320150");
 u8 func_00320150(u8* o) {
     *(u8**)&((SeOwner*)o)->vt = D_0034ee08;
     YS__OBJ_ATTACK__clear(o + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(o + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(o + offsetof(SeOwner, field_a50));
     return big_obj_dtor(o);  // big_obj_dtor
 }
 }  // namespace n00320150
@@ -1020,7 +1020,7 @@ u8 func_00320150(u8* o) {
 namespace n00320198 {
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 // big_obj_dtor
 void func_00105110(void*) asm("func_00105110");
@@ -1030,7 +1030,7 @@ void func_00320198(u8* p) asm("func_00320198");
 void func_00320198(u8* p) {
     *(void**)&((SeOwner*)p)->vt = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(p + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(p + offsetof(SeOwner, field_a50));
     big_obj_dtor(p);  // big_obj_dtor
     func_00105110(p);
 }
@@ -1088,7 +1088,7 @@ void list_unlink_off24(u32 a0, u32 a1) { UNLINK_BODY(24) }
 namespace n00320248 {
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 u8 big_obj_dtor(void*) asm("big_obj_dtor");
 extern u8 D_0034ee08[] asm("D_0034ee08");
 /*TARGET 00320248*/
@@ -1104,7 +1104,7 @@ u8 func_00320248(u8* o) asm("func_00320248");
 u8 func_00320248(u8* o) {
     *(u8**)&((SeOwner*)o)->vt = D_0034ee08;
     YS__OBJ_ATTACK__clear(o + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(o + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(o + offsetof(SeOwner, field_a50));
     return big_obj_dtor(o);  // big_obj_dtor
 }
 }  // namespace n00320248
@@ -1113,7 +1113,7 @@ u8 func_00320248(u8* o) {
 namespace n00320290 {
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 // big_obj_dtor
 void func_00105110(void*) asm("func_00105110");
@@ -1127,7 +1127,7 @@ void YS__BTLNPC__dtor_delete(u8* p) asm("YS__BTLNPC__dtor_delete");
 void YS__BTLNPC__dtor_delete(u8* p) {
     *(void**)&((SeOwner*)p)->vt = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(p + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(p + offsetof(SeOwner, field_a50));
     big_obj_dtor(p);  // big_obj_dtor
     func_00105110(p);
 }
@@ -1141,7 +1141,7 @@ void func_003202d8(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(s18 + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(s18 + offsetof(SeOwner, field_a50));
 
     ((SeOwner*)s18)->vt = addr_D_003503e0();
     if (s18 != (u32)-offsetof(SeOwner, se_nodes)) {
@@ -1171,7 +1171,7 @@ void func_00320368(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(s18 + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(s18 + offsetof(SeOwner, field_a50));
 
     ((SeOwner*)s18)->vt = addr_D_003503e0();
     if (s18 != (u32)-offsetof(SeOwner, se_nodes)) {

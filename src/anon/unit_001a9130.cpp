@@ -1068,10 +1068,10 @@ void font_packet_put_glyph(u8* p, u32 a1, u32 a2, u32 a3, u32 a4)
 
 // 001aa940 (from src/anon/batch_w16.cpp)
 namespace n001aa940 {
-u8 func_001ab598(u32, void*, u32, u32, u32, u32) asm("func_001ab598");
+u8 font_put_cell24(u32, void*, u32, u32, u32, u32) asm("font_put_cell24");
 u8 YS__MESSAGE__get_max_size(u8* p, u32 a, u32 b, u32 c, u32 d) asm("YS__MESSAGE__get_max_size");
 u8 YS__MESSAGE__get_max_size(u8* p, u32 a, u32 b, u32 c, u32 d) {
-    return func_001ab598(*(u32*)p, p + 64, a, b, c, d);
+    return font_put_cell24(*(u32*)p, p + 64, a, b, c, d);
 }
 } // n001aa940
 

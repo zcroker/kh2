@@ -121,7 +121,7 @@ void Tz__MenuBasic__Exit(void)
 
 // 00288308 (was gap, written for the unit)
 namespace n00288308 {
-void func_00288610(void) asm("func_00288610");
+void menubasic_set_lead_mes(void) asm("menubasic_set_lead_mes");
 void func_00102448(void*, s32) asm("func_00102448");
 void func_00288370(void) asm("_ZN2Tz9MenuBasic5SetupEv");
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
@@ -129,7 +129,7 @@ s32 func_00288400(void*) asm("func_00288400");
 void menubasic_leave_fade_obj(void*, s32) asm("menubasic_leave_fade_obj");
 void func_00288308(void* t) asm("func_00288308");
 void func_00288308(void* t) {
-    func_00288610();
+    menubasic_set_lead_mes();
     func_00102448(t, 1);
     func_00288370();
     for (;;) {
@@ -269,8 +269,8 @@ u32 func_002537c8(u32) asm("func_002537c8");
 void func_0023fa08(u32, u32) asm("func_0023fa08");
 extern u32 D_0035f334 asm("D_0035f334");
 /*TARGET 00288610*/
-void func_00288610(void) asm("func_00288610");
-void func_00288610(void) {
+void menubasic_set_lead_mes(void) asm("menubasic_set_lead_mes");
+void menubasic_set_lead_mes(void) {
     func_0023fa08(D_0035f334, func_002537c8(0));
 }
 }  // namespace n00288610
@@ -454,8 +454,8 @@ void func_0028b1b0(void*, s32) asm("func_0028b1b0");
 union S16Ptr { s16* p; s16 h; };
 struct Grid { s16 h0, h2, h4, pad6, pad8, pad10, pad12, h14, h16, h18, h20, h22, h24, h26, h28, pad30, pad32, pad34; u8 b36, b37, b38, b39; u32 pad40; S16Ptr f44; S16Ptr f48; };
 /*TARGET 002888f8*/
-void func_002888f8(Grid* g, s32 n, u8 kind) asm("func_002888f8");
-void func_002888f8(Grid* g, s32 n, u8 kind) {
+void select_init_fields(Grid* g, s32 n, u8 kind) asm("select_init_fields");
+void select_init_fields(Grid* g, s32 n, u8 kind) {
     g->h0 = 0;
     g->h16 = n;
     g->h2 = -1;

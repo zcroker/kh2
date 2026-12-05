@@ -54,7 +54,7 @@ void Tz__ScrollBar__ctor(void*) asm("Tz__ScrollBar__ctor");
 void func_0028d140(void*) asm("func_0028d140");
 void func_0031a838(void*) asm("func_0031a838");
 void sa__MUSICAL_SCORE2__init(void*) asm("sa__MUSICAL_SCORE2__init");
-void func_00285828(void) asm("func_00285828");
+void cmnewflg_create_work(void) asm("cmnewflg_create_work");
 void cmitem_bd_reset_category(void) asm("cmitem_bd_reset_category");
 void func_002675e8(void) asm("func_002675e8");
 void Tz__CmParty__Init(void) asm("Tz__CmParty__Init");
@@ -166,7 +166,7 @@ void func_00253ba8(void) {
     D_0035f050 = new Obj444;
     D_0035f034 = new Seq436;
     D_0035f038 = new (func_00103570()) Lay47212;
-    func_00285828();
+    cmnewflg_create_work();
     cmitem_bd_reset_category();
     func_002675e8();
     Tz__CmParty__Init();
@@ -548,7 +548,7 @@ s32 Tz__ChgMember__isInitInfo(void) asm("Tz__ChgMember__isInitInfo");
 s32 func_002938e0(void) asm("func_002938e0");
 s32 func_002938f0(void) asm("func_002938f0");
 u32 func_00293bc0(void) asm("func_00293bc0");
-void func_002810c8(u32, u32) asm("func_002810c8");
+void partyinfo_rebuild(u32, u32) asm("partyinfo_rebuild");
 void Tz__ChgMember__SetInitInfo(void) asm("Tz__ChgMember__SetInitInfo");
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
 // clear_64_entries_24
@@ -573,7 +573,7 @@ void Tz__CmTop__PauseThread(u32 a)
     func_00242618(11, 1);
     for (;;) {
         if (!Tz__ChgMember__isInitInfo() && func_002938e0() && func_002938f0()) {
-            func_002810c8(D_0035f010, func_00293bc0());
+            partyinfo_rebuild(D_0035f010, func_00293bc0());
             Tz__ChgMember__SetInitInfo();
         }
         YI__IMAGE_CACHE__Clear();  // clear_64_entries_24
@@ -854,10 +854,10 @@ namespace n00254f08 {
 /*TARGET 00254f08*/
 // 0x00253b30: definition moved into src/anon/unit_002530c8.cpp
 
-void func_00254f08(void) asm("_Z13func_00254f08v");
+void cmtop_leave_top_and_base_sprite(void) asm("_Z31cmtop_leave_top_and_base_spritev");
 // 0x00253b30: definition moved into src/anon/unit_002530c8.cpp
 
-void func_00254f08(void) {
+void cmtop_leave_top_and_base_sprite(void) {
     if (func_00139d78(D_0035f02c) != 0) {
         Obj00254f08* obj = (Obj00254f08*)D_0035f02c;
         obj->vtbl->fn20(obj);
@@ -889,7 +889,7 @@ extern u32 D_0035f048 asm("D_0035f048");
 s32 func_00139d78(void*) asm("func_00139d78");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 void func_0028abe0(u32) asm("func_0028abe0");
-void func_00254f08(void) asm("func_00254f08");
+void cmtop_leave_top_and_base_sprite(void) asm("cmtop_leave_top_and_base_sprite");
 void Tz__SelHist__LeaveAll(void) asm("Tz__SelHist__LeaveAll");
 void func_0028d620(u32) asm("func_0028d620");
 void func_00263d28(void) asm("func_00263d28");
@@ -901,7 +901,7 @@ void timedraw_leave_parts(u32) asm("timedraw_leave_parts");
 void global_zero_4dwords(void) asm("global_zero_4dwords");
 // global_zero_4dwords
 void func_0028ce38(void) asm("func_0028ce38");
-void func_00256aa0(void) asm("func_00256aa0");
+void cmtop_leave_menuobj_munny_time(void) asm("cmtop_leave_menuobj_munny_time");
 void func_0025f750(void) asm("func_0025f750");
 void func_00267768(void) asm("func_00267768");
 void func_0026bbf8(void) asm("func_0026bbf8");
@@ -920,7 +920,7 @@ void Tz__CmTop__LeaveAll(void)
     if (func_0028acc8(D_0035f020)) func_0028abe0(D_0035f020);
     if (func_0028acc8(D_0035f024)) func_0028abe0(D_0035f024);
     if (func_00139d78(D_0035f030)) D_0035f030->v5();
-    func_00254f08();
+    cmtop_leave_top_and_base_sprite();
     Tz__SelHist__LeaveAll();
     func_0028d620(D_0035f050);
     func_00263d28();
@@ -931,7 +931,7 @@ void Tz__CmTop__LeaveAll(void)
     timedraw_leave_parts(D_0035f048);
     global_zero_4dwords();  // global_zero_4dwords
     func_0028ce38();
-    func_00256aa0();
+    cmtop_leave_menuobj_munny_time();
     func_0025f750();
     func_00267768();
     func_0026bbf8();
@@ -1105,7 +1105,7 @@ s32 dk__Field2DD__isReadConfigCommand(void) asm("dk__Field2DD__isReadConfigComma
 s32 func_001688b8(void) asm("func_001688b8");
 W1580Word4* func_001a8bd0(s32) asm("func_001a8bd0");
 void Tz__CmTop__LeaveAll(void) asm("Tz__CmTop__LeaveAll");
-void func_00256aa0(void) asm("func_00256aa0");
+void cmtop_leave_menuobj_munny_time(void) asm("cmtop_leave_menuobj_munny_time");
 void cmtop_clear_select_items(void) asm("cmtop_clear_select_items");
 void Tz__MenuBase__SaveMode(void) asm("Tz__MenuBase__SaveMode");
 void* func_00287dc0(void) asm("func_00287dc0");
@@ -1166,7 +1166,7 @@ s32 Tz__CmTop__Control(void) {
         if (Tz__ChgWeapon__isExist()) return 0;
         if (func_00139d78(D_0035f03c)) return 0;
         if (dk__Field2DD__isReadConfigCommand()) dk__Field2DD__restartCommand();
-        func_00256aa0();
+        cmtop_leave_menuobj_munny_time();
         Tz__CmTop__LeaveAll();
         D_0035f060 = *func_001a8bd0(-1);
         MENU__pauseExit();
@@ -1684,8 +1684,8 @@ void Tz__CmTop__UpdateHelpMess() {
 // 00256aa0 (was src/anon/auto80_199_queue.cpp)
 namespace n00256aa0 {
 /*TARGET 00256aa0*/
-void func_00256aa0(void) asm("_Z13func_00256aa0v");
-void func_00256aa0(void) {
+void cmtop_leave_menuobj_munny_time(void) asm("_Z30cmtop_leave_menuobj_munny_timev");
+void cmtop_leave_menuobj_munny_time(void) {
     u32 s0 = func_00287dc0();
     if (func_00139d78(s0) != 0) {
         Tz__MenuObj__DestroyObj(s0);

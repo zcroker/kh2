@@ -9,7 +9,7 @@ extern void (*D_80074754)(void);
 extern void (*D_80074758)(void);
 
 /* 00366570: acknowledge INTC bit 2 (0x1000f000), wait for it to be raised again, ack it, then run the kernel hooks. */
-void func_00366570(void)
+void kernel_intc_ack_run_hooks(void)
 {
     *(volatile int *)0x1000f000 = 4;
     while (!(*(volatile int *)0x1000f000 & 4))

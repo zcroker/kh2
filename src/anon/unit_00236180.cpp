@@ -685,8 +685,8 @@ u32 yi_image_freeze_entry_ptr(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00236ce0 {
 void YI__IMAGE_CACHE__Reset(void*) asm("_Z22YI__IMAGE_CACHE__ResetPv");
 /*TARGET 00236ce0*/
-void func_00236ce0(BD_VALUE* bd) asm("_Z13func_00236ce0P8BD_VALUE");
-void func_00236ce0(BD_VALUE* bd) { YI__IMAGE_CACHE__Reset(bd); }
+void trap_yi_image_cache_reset(BD_VALUE* bd) asm("_Z25trap_yi_image_cache_resetP8BD_VALUE");
+void trap_yi_image_cache_reset(BD_VALUE* bd) { YI__IMAGE_CACHE__Reset(bd); }
 }  // namespace n00236ce0
 
 // 00236cf8 (was gap)

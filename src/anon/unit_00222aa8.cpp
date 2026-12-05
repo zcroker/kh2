@@ -497,13 +497,13 @@ extern PrtMtx D_01d9ea40 asm("D_01d9ea40");
 extern f32 D_00359a20[] asm("D_00359a20");
 extern PrtEnt* D_00354680 asm("D_00354680");
 extern s32 D_00354684 asm("D_00354684");
-void func_0021cda0(s32) asm("func_0021cda0");
+void vif1_kick_preset_list(s32) asm("vif1_kick_preset_list");
 PrtReq* ppp_spr_buffer_a(void) asm("ppp_spr_buffer_a");
 PrtReq* ppp_spr_buffer_b(void) asm("ppp_spr_buffer_b");
 PrtReq* ppp_spr_buffer_flip(void) asm("ppp_spr_buffer_flip");
 void shape_build_sprite_packet(u8*, PrtReq*) asm("shape_build_sprite_packet");
 void hw_regs_setup(void) asm("hw_regs_setup");
-void func_0020e0a0(void) asm("func_0020e0a0");
+void gs_resend_cached_ad_pairs(void) asm("gs_resend_cached_ad_pairs");
 /*TARGET 002236d0*/
 // Draws animation idx once per entry of the D_00354680 list: rotated about Z
 // and scaled by the entry's control bytes, then steps the entry's frame.
@@ -511,7 +511,7 @@ void megabirth_user_ctrl_draw_shapes(u32 idx, u8* rgba, u8 mode) asm("megabirth_
 // Draws animation idx once per entry of the D_00354680 list: rotated about Z
 // and scaled by the entry's control bytes, then steps the entry's frame.
 void megabirth_user_ctrl_draw_shapes(u32 idx, u8* rgba, u8 mode) {
-    func_0021cda0(mode);
+    vif1_kick_preset_list(mode);
     PrtReq* r0 = ppp_spr_buffer_a();
     PrtReq* r1 = ppp_spr_buffer_b();
     if (rgba[3] >= 255) r0->type = r1->type = 2;
@@ -595,7 +595,7 @@ void megabirth_user_ctrl_draw_shapes(u32 idx, u8* rgba, u8 mode) {
         }
     }
     hw_regs_setup();
-    func_0020e0a0();
+    gs_resend_cached_ad_pairs();
 }
 }  // namespace n002236d0
 
@@ -618,17 +618,17 @@ extern FMTX D_01d9e8c0 asm("D_01d9e8c0");
 struct PrtEnt64 { u8 pad0[48]; f32 pos[3]; f32 w; } __attribute__((aligned(16)));
 extern PrtEnt64* D_00354688 asm("D_00354688");
 extern s32 D_0035468c asm("D_0035468c");
-void func_0021cda0(s32) asm("func_0021cda0");
+void vif1_kick_preset_list(s32) asm("vif1_kick_preset_list");
 PrtReq* ppp_spr_buffer_a(void) asm("ppp_spr_buffer_a");
 PrtReq* ppp_spr_buffer_b(void) asm("ppp_spr_buffer_b");
 PrtReq* ppp_spr_buffer_flip(void) asm("ppp_spr_buffer_flip");
 void shape_build_sprite_packet(u8*, PrtReq*) asm("shape_build_sprite_packet");
 void hw_regs_setup(void) asm("hw_regs_setup");
-void func_0020e0a0(void) asm("func_0020e0a0");
+void gs_resend_cached_ad_pairs(void) asm("gs_resend_cached_ad_pairs");
 /*TARGET 00223af8*/
 void megabirth_user_ctrl2_draw_shapes(u32 idx, u8* rgba, u8 mode) asm("megabirth_user_ctrl2_draw_shapes");
 void megabirth_user_ctrl2_draw_shapes(u32 idx, u8* rgba, u8 mode) {
-    func_0021cda0(mode);
+    vif1_kick_preset_list(mode);
     PrtReq* r0 = ppp_spr_buffer_a();
     PrtReq* r1 = ppp_spr_buffer_b();
     if (rgba[3] >= 255) r0->type = r1->type = 2;
@@ -696,7 +696,7 @@ void megabirth_user_ctrl2_draw_shapes(u32 idx, u8* rgba, u8 mode) {
         }
     }
     hw_regs_setup();
-    func_0020e0a0();
+    gs_resend_cached_ad_pairs();
 }
 #undef anim
 }  // namespace n00223af8
@@ -721,13 +721,13 @@ extern FMTX D_01d9e730 asm("D_01d9e730");
 extern FMTX D_01d9e8c0 asm("D_01d9e8c0");
 extern PrtMtx* D_00354688 asm("D_00354688");
 extern s32 D_0035468c asm("D_0035468c");
-void func_0021cda0(s32) asm("func_0021cda0");
+void vif1_kick_preset_list(s32) asm("vif1_kick_preset_list");
 PrtReq* ppp_spr_buffer_a(void) asm("ppp_spr_buffer_a");
 PrtReq* ppp_spr_buffer_b(void) asm("ppp_spr_buffer_b");
 PrtReq* ppp_spr_buffer_flip(void) asm("ppp_spr_buffer_flip");
 void shape_build_sprite_packet(u8*, PrtReq*) asm("shape_build_sprite_packet");
 void hw_regs_setup(void) asm("hw_regs_setup");
-void func_0020e0a0(void) asm("func_0020e0a0");
+void gs_resend_cached_ad_pairs(void) asm("gs_resend_cached_ad_pairs");
 /*TARGET 00223e98*/
 // VU0 macro code below is hand-written (no memory clobber, as in the original).
 void megabirth_user_ctrl3_draw_shapes(u32 idx, u8* rgba, u8 mode, s32 unused, u32 n, f32 scale, f32 len) asm("megabirth_user_ctrl3_draw_shapes");
@@ -735,7 +735,7 @@ void megabirth_user_ctrl3_draw_shapes(u32 idx, u8* rgba, u8 mode, s32 unused, u3
 void megabirth_user_ctrl3_draw_shapes(u32 idx, u8* rgba, u8 mode, s32 unused, u32 n, f32 scale, f32 len) {
     PrtAnim* anim; PrtFrame* fr;
     f32 step = len / n;
-    func_0021cda0(mode);
+    vif1_kick_preset_list(mode);
     PrtReq* r0 = ppp_spr_buffer_a();
     PrtReq* r1 = ppp_spr_buffer_b();
     if (rgba[3] >= 255) r0->type = r1->type = 2;
@@ -799,7 +799,7 @@ u8* ctl = 0; f32 sc = 1.0f; f32 off = -(n * 0.5f * step); u32 frame = 0;
         }
     }
     hw_regs_setup();
-    func_0020e0a0();
+    gs_resend_cached_ad_pairs();
 }
 }  // namespace n00223e98
 

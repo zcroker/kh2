@@ -242,8 +242,8 @@ namespace n001b6d88 {
 
 struct B4 { u8 c0; u8 c1; u8 c2; u8 b0 : 1; u8 rest : 7; };
 /*TARGET 001b6d88*/
-void func_001b6d88(B4* p, s32 a1) asm("func_001b6d88");
-void func_001b6d88(B4* p, s32 a1) {
+void flag_entry_set_state(B4* p, s32 a1) asm("flag_entry_set_state");
+void flag_entry_set_state(B4* p, s32 a1) {
     if (a1 == 3 && p->c0 >= 3) {
         p->c0++;
         return;
@@ -1022,8 +1022,8 @@ s32 YS__OBJ__is_heavy(u8*) asm("YS__OBJ__is_heavy");
 u8* YS__OBJCLSN__check_collision(u8*, u32) asm("YS__OBJCLSN__check_collision");
 void body_pushout_if_round(u8*, u32, Vec4*) asm("body_pushout_if_round");
 /*TARGET 001b7df0*/
-void func_001b7df0(u8* p, u32 b) asm("func_001b7df0");
-void func_001b7df0(u8* p, u32 b) {
+void YS__OBJCLSN__push_out(u8* p, u32 b) asm("YS__OBJCLSN__push_out");
+void YS__OBJCLSN__push_out(u8* p, u32 b) {
     if (YS__OBJ__is_heavy(*(u8**)(p + 4))) return;
     u8* v = YS__OBJCLSN__check_collision(p, b);
     if (!v) return;
@@ -1276,19 +1276,19 @@ namespace n001b8290 {
 
 extern u32 D_003511b8 asm("D_003511b8");
 extern u32 D_01d48cb8 asm("D_01d48cb8");
-void w1b8290(u32, u32, u32, u32) asm("_Z16wtarget_001b8290jjjj");
+void w1b8290(u32, u32, u32, u32) asm("_Z35unit_001b6a50__static_init_destructjjjj");
 /*TARGET 001b8290*/
-void w1b8290(u32 a, u32 b, u32, u32) asm("_Z16wtarget_001b8290jjjj");
+void w1b8290(u32 a, u32 b, u32, u32) asm("_Z35unit_001b6a50__static_init_destructjjjj");
 void w1b8290(u32 a, u32 b, u32, u32) { if (b == 0xffff && a == 1) D_01d48cb8 = D_003511b8; }
 }  // namespace n001b8290
 
 // 001b82b8 (was src/anon/tiny_wrappers_more.cpp)
 namespace n001b82b8 {
-u32 func_001b8290(u32, u32, u32, u32) asm("_Z13func_001b8290jjjj");
+u32 unit_001b6a50__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001b6a50__static_init_destructjjjj");
 /*TARGET 001b82b8*/
 u32 unit_001b6a50__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_001b6a50__static_initjjjj");
 u32 unit_001b6a50__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001b8290(0x00000001u, 0x0000ffffu, a2, a3);
+    return unit_001b6a50__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001b82b8
 

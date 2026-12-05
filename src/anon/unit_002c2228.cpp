@@ -263,8 +263,8 @@ u32 landing_nth_entry_name(u32 a, s32 n) {
 namespace n002c2610 {
 void* landing_find_entry_by_kind(s32, void*) asm("landing_find_entry_by_kind");
 s32 u_tail4(u32) asm("_Z16u_tail4_00192048jjjj");
-s32 func_002c2610(s32 a0, s32 n) asm("func_002c2610");
-s32 func_002c2610(s32 a0, s32 n) {
+s32 dk__get_episode_content(s32 a0, s32 n) asm("dk__get_episode_content");
+s32 dk__get_episode_content(s32 a0, s32 n) {
     s32 i = 0;
     void* p = 0;
     while ((p = landing_find_entry_by_kind(a0, p)) != 0) {
@@ -686,8 +686,8 @@ void Tz__LayMsg__SetSeqNum__84943(WmLandingLyt*, Prm54*) asm("Tz__LayMsg__SetSeq
 s32 func_00139d78(void*) asm("func_00139d78");
 void func_00138c10__84943(u8*, s32) asm("func_00138c10");
 void func_002cb0e8(u8*, u8*, f32) asm("func_002cb0e8");
-void func_002c3368(WmLanding* o) asm("func_002c3368");
-void func_002c3368(WmLanding* o)
+void dk__WM_LANDING__set_mode2(WmLanding* o) asm("dk__WM_LANDING__set_mode2");
+void dk__WM_LANDING__set_mode2(WmLanding* o)
 {
     if (o->state != 2) o->state = 2;
     for (s32 i = 0; i < o->num_ent_a; i++) {
@@ -745,8 +745,8 @@ void Tz__LayMsg__SetSeqNum__99908(WmLandingLyt*, Prm80*) asm("Tz__LayMsg__SetSeq
 s32 func_00139d78(void*) asm("func_00139d78");
 void func_00138c10__99908(u8*, s32) asm("func_00138c10");
 void func_002cb0e8(u8*, u8*, f32) asm("func_002cb0e8");
-void func_002c34d0(WmLanding* o) asm("func_002c34d0");
-void func_002c34d0(WmLanding* o)
+void dk__WM_LANDING__set_mode3(WmLanding* o) asm("dk__WM_LANDING__set_mode3");
+void dk__WM_LANDING__set_mode3(WmLanding* o)
 {
     if (o->state != 3) o->state = 3;
     for (s32 i = 0; i < o->num_ent_a; i++) {

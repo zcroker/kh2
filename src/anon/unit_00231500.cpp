@@ -43,7 +43,7 @@ struct W1695Track { s32 id; s16 start; s16 end; };
 // One camera key: eye xyz, target xyz, roll, fov.
 struct W1695Key { f32 eye[3]; f32 target[3]; f32 roll; f32 fov; };
 s32 dk__Camera__isMultiCrossFade(void) asm("dk__Camera__isMultiCrossFade");
-s32 func_00232328(void) asm("func_00232328");
+s32 sa__EVENT__isSceneEventExec_thunk(void) asm("sa__EVENT__isSceneEventExec_thunk");
 void sa__EVENT__calcValue_enc(W1695Key* out, void* track, f32 t) asm("sa__EVENT__calcValue_enc");
 void sa__EVENT__calcValue_objDefault(W1695Key* out, void* ctl, f32 t) asm("sa__EVENT__calcValue_objDefault");
 void copy_floats_to_global(W1695Key* key) asm("copy_floats_to_global");
@@ -93,12 +93,12 @@ void sa__EVENT__camera_ctrl(void) {
         if (id == -1) continue;
         start = D_0035dce4[i].start;
         end = D_0035dce4[i].end;
-        if (func_00232328()) end--;
+        if (sa__EVENT__isSceneEventExec_thunk()) end--;
         if (D_0035de20 < start || end < D_0035de20) continue;
         f32 t = 0.0f;
-        if (func_00232328()) t = 0.5f;
+        if (sa__EVENT__isSceneEventExec_thunk()) t = 0.5f;
         t = D_0035de1c * 0.5f + t - start;
-        if (!func_00232328()) {
+        if (!sa__EVENT__isSceneEventExec_thunk()) {
             f32 len = end - start;
             if (len < t) t = len;
         }
@@ -454,8 +454,8 @@ void sa__EVENT__set_player_offset_camera(u8* p) {
 namespace n00232328 {
 u32 func_00228378(u32, u32, u32, u32) asm("_ZN2sa5EVENT16isSceneEventExecEv");
 /*TARGET 00232328*/
-u32 func_00232328(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00232328jjjj");
-u32 func_00232328(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 sa__EVENT__isSceneEventExec_thunk(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z33sa__EVENT__isSceneEventExec_thunkjjjj");
+u32 sa__EVENT__isSceneEventExec_thunk(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call4_00228378)(u32, u32, u32, u32) = func_00228378;
     r2 = fp_call4_00228378(r4, r5, r6, r7);

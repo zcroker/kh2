@@ -55,7 +55,7 @@ struct Ys1cfPlayer {
     u32 flags_588;           // 0x588
     u8 pad_0x58c[0xa08 - 0x58c];
     u8 attack_a08[0x48];     // 0xa08 YS::OBJ_ATTACK
-    u8 field_a50[0x6c];      // 0xa50 sub-object (func_001c0248 in the destructor)
+    u8 field_a50[0x6c];      // 0xa50 sub-object (YS__ATTACK_CHECK__dtor in the destructor)
     u32 flags_abc;           // 0xabc
     u8 pad_0xac0[0xaf4 - 0xac0];
     u8 field_af4;            // 0xaf4

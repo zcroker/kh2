@@ -2113,8 +2113,8 @@ void GAUGE_DRAW::checkAlertOff() {
 
 // 0013dbe0 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0013dbe0 {
-void func_0013dbe0(u32 a0) asm("func_0013dbe0");
-void func_0013dbe0(u32 a0) {
+void dk__GAUGE__clearObjs(u32 a0) asm("dk__GAUGE__clearObjs");
+void dk__GAUGE__clearObjs(u32 a0) {
     s32 t7 = 2;
     do {
         ((GaugeSlots*)a0)->obj[0] = 0u;
@@ -2237,10 +2237,10 @@ u32 dk__GAUGE__getObjAt(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0013dd28 (from src/harata/libdk/gauge.cpp)
 namespace n0013dd28 {
 extern u32 D_00348638 asm("D_00348638");
-u32 wtarget_0013dbe0(u32, u32, u32, u32) asm("_Z16wtarget_0013dbe0jjjj");
+u32 dk__GAUGE__clearObjs(u32, u32, u32, u32) asm("_Z20dk__GAUGE__clearObjsjjjj");
 u32 GAUGE_init_raw(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2dk5GAUGE4initEv");
 u32 GAUGE_init_raw(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return wtarget_0013dbe0((u32)&D_00348638, a1, a2, a3);
+    return dk__GAUGE__clearObjs((u32)&D_00348638, a1, a2, a3);
 }
 } // n0013dd28
 

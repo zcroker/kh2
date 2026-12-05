@@ -106,8 +106,8 @@ int YS__ACTION_LIGHTCYCLE__IsRun(u8* p) {
 
 // ---- 001ca498 from src/anon/tiny_more.cpp
 namespace n001ca498 {
-u32 func_001ca498(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_001ca498jjjj");
-u32 func_001ca498(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = (u32)((s32)(*(u32*)((u32)a0 + (340))) + (-31)); return (v < (u32)2); }
+u32 obj_action_is_31_or_32(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z22obj_action_is_31_or_32jjjj");
+u32 obj_action_is_31_or_32(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 v = (u32)((s32)(*(u32*)((u32)a0 + (340))) + (-31)); return (v < (u32)2); }
 }  // namespace n001ca498
 
 // ---- 001ca4a8 from src/anon/batch_w1568.cpp
@@ -132,7 +132,7 @@ struct E_w1568_ca { u8 pad[0x1c]; s32 x1c; u8 pad2[8]; f32 x28; u8 pad3[0x2d4]; 
 void YS__OBJ__get_dir(QV_w1568_ca*, E_w1568_ca*) asm("YS__OBJ__get_dir");
 s32 YS__ATTACK__Strike(s32, s32, E_w1568_ca*, QV_w1568_ca*, s32) asm("YS__ATTACK__Strike");
 void func_001880b0(void*, const char*) asm("func_001880b0");
-s32 func_001ca498(E_w1568_ca*) asm("func_001ca498");
+s32 obj_action_is_31_or_32(E_w1568_ca*) asm("obj_action_is_31_or_32");
 s32 YS__BTLOBJ__is_reflect_motion(E_w1568_ca*) asm("YS__BTLOBJ__is_reflect_motion");
 void func_00187818(E_w1568_ca*) asm("func_00187818");
 void YS__ACTION_LIGHTCYCLE__CheckCrash(E_w1568_ca* e) asm("YS__ACTION_LIGHTCYCLE__CheckCrash");
@@ -152,7 +152,7 @@ void YS__ACTION_LIGHTCYCLE__CheckCrash(E_w1568_ca* e)
         } else {
             func_001880b0(e->x300, "dead_crash");
         }
-    } else if (func_001ca498(e) || YS__BTLOBJ__is_reflect_motion(e)) {
+    } else if (obj_action_is_31_or_32(e) || YS__BTLOBJ__is_reflect_motion(e)) {
         if (e->flags & 0x80) {
             if (YS__ATTACK__Strike(0, 993, e, &v, 1)) e->x28 *= 0.5f;
         } else {

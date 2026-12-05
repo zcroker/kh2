@@ -83,7 +83,7 @@ bool signal_hook_exists(s32 a, s32 b) {
     return YS__SIGNAL_HOOK__Search(a, b) != 0;
 }
 
-s32 func_00198d20(s32 a) {
+s32 signal_hook_get_f14(s32 a) {
     EVENT88* e = YS__SIGNAL_HOOK__Search(a, -1);
     s32 r = -1;
     if (e) r = e->f14;

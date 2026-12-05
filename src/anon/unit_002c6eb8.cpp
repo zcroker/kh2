@@ -452,8 +452,8 @@ static inline void W1722SetParent(W1722Sprite* s, W1722Sprite* p) {
 }
 
 
-void func_002c77b8(W1722Menu* self, s32 kind) asm("func_002c77b8");
-void func_002c77b8(W1722Menu* self, s32 kind) {
+void dk__WM_LANDING_INFO__WM_LANDING_INFO(W1722Menu* self, s32 kind) asm("dk__WM_LANDING_INFO__WM_LANDING_INFO");
+void dk__WM_LANDING_INFO__WM_LANDING_INFO(W1722Menu* self, s32 kind) {
     W1722LayFile lf;
     s32 digA[4];
     s32 digB[4];

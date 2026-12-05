@@ -61,7 +61,7 @@ s32 dpcmp(double, double) asm("dpcmp");
 // double_compare
 s32 func_001688b8(void) asm("func_001688b8");
 s32 Tz__UnitLoad__isLoad(s16) asm("Tz__UnitLoad__isLoad");
-void func_00292b40(Snd281*, s32) asm("func_00292b40");
+void unitload_add_ids(Snd281*, s32) asm("unitload_add_ids");
 /*TARGET 00281d48*/
 void Tz__ItemPicDraw__ChkLoadEntry(void) asm("Tz__ItemPicDraw__ChkLoadEntry");
 void Tz__ItemPicDraw__ChkLoadEntry(void) {
@@ -70,7 +70,7 @@ void Tz__ItemPicDraw__ChkLoadEntry(void) {
     if (dpcmp(fptodp(D_0035f294), 0.0) < 0) D_0035f294 = 0.0f;
     if (dpcmp(fptodp(D_0035f294), 0.0) > 0) return;
     if (func_001688b8()) return;
-    if (!Tz__UnitLoad__isLoad(D_0035f280.id)) func_00292b40(&D_0035f280, 1);
+    if (!Tz__UnitLoad__isLoad(D_0035f280.id)) unitload_add_ids(&D_0035f280, 1);
     D_0035f298 = 1;
 }
 }  // namespace n00281d48

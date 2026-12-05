@@ -11,7 +11,7 @@ extern Cnt20e D_01da8cd0;
 void dma_pri_list_add_b(void*, s32, s32, s32);
 
 // 0x0020e8b0: definition moved into src/anon/unit_0020e8b0.c
-u8* func_0020e8b0(Pk20e* p, u32 rgba, u8 a, u8 b);
+u8* ppp_add_color_rect_packet(Pk20e* p, u32 rgba, u8 a, u8 b);
 typedef f32 FVEC208[4] __attribute__((aligned(16)));
 typedef f32 FMTX208[4][4] __attribute__((aligned(16)));
 typedef struct Obj208 { u8 pad0[0x26]; u8 mode; u8 pad27[0xde]; u8 useMatrix; } Obj208;

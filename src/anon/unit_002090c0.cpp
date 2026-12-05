@@ -57,7 +57,7 @@ extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
 extern f32 D_01d9e8c0[4][4] asm("D_01d9e8c0");
 s32 megabirth_model_can_update(EmD*, ParD*) asm("megabirth_model_can_update");
-void func_00208978(ObjD*, ParD*, EmD*) asm("func_00208978");
+void megabirth_model_reset_matrix(ObjD*, ParD*, EmD*) asm("megabirth_model_reset_matrix");
 void megabirth_model_set_matrix(ObjD*, f32 (*)[4], ParD*, PartD*, u8*, f32 (*)[4], u8) asm("megabirth_model_set_matrix");
 void sceVu0AddVector(f32*, f32*, VecD*) asm("sceVu0AddVector");
 void sceVu0MulMatrix(f32 (*)[4], f32 (*)[4], f32 (*)[4]) asm("sceVu0MulMatrix");
@@ -82,7 +82,7 @@ void func_00208cb0(u8* base, ParD* d, CtxD* c)
     s32 cr, cg, ca, cb;
     if (!megabirth_model_can_update(e, d)) return;
     if (d->id == 0xffff) return;
-    func_00208978(&o, d, e);
+    megabirth_model_reset_matrix(&o, d, e);
     ent = &D_01d9e6e4->ents[d->id];
     md = ent->model;
     if (d->b13) {

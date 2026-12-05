@@ -227,9 +227,9 @@ void MenuSound::AllStop() { SOUND_seVoicePcmStop(); }
 namespace n002427d8 {
 u32 func_00242708(u32, u32, u32, u32) asm("_Z13func_00242708jjjj");
 /*TARGET 002427d8*/
-u32 func_002427d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002427d8jjjj");
+u32 Tz__MenuSound__is_current_se(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Tz__MenuSound__is_current_sejjjj");
 extern s16 D_0035eccc asm("D_0035eccc");
-u32 func_002427d8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Tz__MenuSound__is_current_se(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r16;
     r16 = r4;
     r4 = (u32)(s32)D_0035eccc;
@@ -246,9 +246,9 @@ u32 func_002427d8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00242810 {
 u32 func_00242708(u32, u32, u32, u32) asm("_Z13func_00242708jjjj");
 /*TARGET 00242810*/
-u32 func_00242810(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00242810jjjj");
+u32 menusound_is_cur_se_id(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22menusound_is_cur_se_idjjjj");
 extern s16 D_0035ecce asm("D_0035ecce");
-u32 func_00242810(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 menusound_is_cur_se_id(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r16;
     r16 = r4;
     r4 = (u32)(s32)D_0035ecce;
@@ -757,8 +757,8 @@ u8* submenu_find_entry_by_id(u32) asm("submenu_find_entry_by_id");
 void menu_set_request_id(s16) asm("menu_set_request_id");
 void func_00253538(s16) asm("func_00253538");
 /*TARGET 00243020*/
-void func_00243020(u32 a0) asm("func_00243020");
-void func_00243020(u32 a0) {
+void submenu_request_menu_by_id(u32 a0) asm("submenu_request_menu_by_id");
+void submenu_request_menu_by_id(u32 a0) {
     if (!D_0032bad8) return;
     if (func_00103b38()) {
         if (MENU__isPauseMenu(func_00103550())) menu_set_request_id(*(s16*)(submenu_find_entry_by_id(a0) + 2));
@@ -772,7 +772,7 @@ void func_00243020(u32 a0) {
 namespace n002430b0 {
 extern s32 D_0035ece0 asm("D_0035ece0");
 u32 submenu_find_index(s32) asm("submenu_find_index");
-void func_00243020(u32 a0) asm("func_00243020");
+void submenu_request_menu_by_id(u32 a0) asm("submenu_request_menu_by_id");
 // 0x00293500: definition moved into src/anon/unit_00292e60.cpp
 
 void Tz_SubMenu_Start(s32 a) asm("_ZN2Tz7SubMenu5StartEi");
@@ -780,7 +780,7 @@ void Tz_SubMenu_Start(s32 a) asm("_ZN2Tz7SubMenu5StartEi");
 void Tz_SubMenu_Start(s32 a) asm("_ZN2Tz7SubMenu5StartEi");
 void Tz_SubMenu_Start(s32 a) {
     D_0035ece0 = a;
-    func_00243020(submenu_find_index(a));
+    submenu_request_menu_by_id(submenu_find_index(a));
 }
 }  // namespace n002430b0
 
@@ -1034,7 +1034,7 @@ extern void* D_0035ed10 asm("D_0035ed10");
 extern AO* D_0032ba14 asm("D_0032ba14");
 void func_00288b00(void*) asm("func_00288b00");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
-void func_002b3fb0(void*) asm("func_002b3fb0");
+void Tz__SmHelpMsg__dtor(void*) asm("Tz__SmHelpMsg__dtor");
 void func_00106450(void*) asm("func_00106450");
 void func_00243500(void) asm("func_00243500");
 void func_00243500(void) {
@@ -1044,7 +1044,7 @@ void func_00243500(void) {
     if (D_0035ecf0) { D_0035ecf0->vt->del(D_0035ecf0); D_0035ecf0 = 0; }
     if (D_0035ecf4) { D_0035ecf4->vt->del(D_0035ecf4); D_0035ecf4 = 0; }
     if (D_0035ecf8) { D_0035ecf8->vt->del(D_0035ecf8); D_0035ecf8 = 0; }
-    if ((p = D_0035ed08) != 0) { func_002b3fb0(p); D_0032ba14->vt->free(D_0032ba14, p); D_0035ed08 = 0; }
+    if ((p = D_0035ed08) != 0) { Tz__SmHelpMsg__dtor(p); D_0032ba14->vt->free(D_0032ba14, p); D_0035ed08 = 0; }
     if (D_0035ecfc) { D_0035ecfc->vt->del(D_0035ecfc); D_0035ecfc = 0; }
     if (D_0035ed00) { D_0035ed00->vt->del(D_0035ed00); D_0035ed00 = 0; }
     if (D_0035ed10) { func_00106450(D_0035ed10); D_0035ed10 = 0; }
@@ -1128,7 +1128,7 @@ s32 func_001a6d08(s32) asm("func_001a6d08");
 s32 heft_is_cleared(void) asm("heft_is_cleared");
 void func_0028af40(void *, s32) asm("func_0028af40");
 void func_0028d980(u8 *, s32, s32, s32, u8 *, s32, s32, s32, s32) asm("func_0028d980");
-void func_00244a60(void) asm("func_00244a60");
+void heft_create_score_cursor(void) asm("heft_create_score_cursor");
 VObj *func_00287dc0(void) asm("func_00287dc0");
 void func_0023d808(VObj *, s32) asm("func_0023d808");
 void func_0023e858(VObj *, s32, f32) asm("func_0023e858");
@@ -1250,7 +1250,7 @@ void Tz__HEFT__Setup(void)
       *((u32 *) (q + 184)) |= 8;
     }
   }
-  func_00244a60();
+  heft_create_score_cursor();
   p = func_00287dc0();
   func_0023d808(p, 30008);
   p->vt->f18(p, 0, 0x2000044d, 134, 2, 155, 221);
@@ -1811,8 +1811,8 @@ void memset(void*, s32, u32) asm("memset");
 void Tz__HEFT__UpdateScore(void) asm("Tz__HEFT__UpdateScore");
 static inline void U10_w80_cur_setflag(U10_CurSub* s, u32 f) { s->f184 |= f; }
 /*TARGET 00244a60*/
-void func_00244a60(void) asm("func_00244a60");
-void func_00244a60(void) {
+void heft_create_score_cursor(void) asm("heft_create_score_cursor");
+void heft_create_score_cursor(void) {
     if (!func_001a6d08(10)) return;
     func_0028d980(U10_D_0035ed00, 30011, 0, 0, D_0035ecf0, 39, 41, -1, 100);
     func_00139620(U10_D_0035ed00);
@@ -2113,7 +2113,7 @@ extern Big* D_0035ed40 asm("D_0035ed40");
 extern AO* D_0032ba14 asm("D_0032ba14");
 void func_00288b00(void*) asm("func_00288b00");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
-void func_002b3fb0(void*) asm("func_002b3fb0");
+void Tz__SmHelpMsg__dtor(void*) asm("Tz__SmHelpMsg__dtor");
 /*TARGET 002450c8*/
 // Frees the module's globals; the big object's destructor and the array delete are inlined.
 void Tz__HECO__Exit(void) asm("Tz__HECO__Exit");
@@ -2125,7 +2125,7 @@ void Tz__HECO__Exit(void) {
     if (D_0035ed28) { D_0035ed28->vt->del(D_0035ed28); D_0035ed28 = 0; }
     if (D_0035ed2c) { D_0035ed2c->vt->del(D_0035ed2c); D_0035ed2c = 0; }
     if (D_0035ed30) { D_0035ed30->vt->del(D_0035ed30); D_0035ed30 = 0; }
-    if ((p = D_0035ed38) != 0) { func_002b3fb0(p); D_0032ba14->vt->free(D_0032ba14, p); D_0035ed38 = 0; }
+    if ((p = D_0035ed38) != 0) { Tz__SmHelpMsg__dtor(p); D_0032ba14->vt->free(D_0032ba14, p); D_0035ed38 = 0; }
     if (D_0035ed40) {
         delete D_0035ed40;
         D_0035ed40 = 0;

@@ -28,7 +28,7 @@ void sceVu0UnitMatrix(f32 (*)[4]) asm("sceVu0UnitMatrix");
 void vec3_scale_by_f12(f32, f32*, f32*) asm("vec3_scale_by_f12");
 void sceVu0CopyVector(f32*, f32*) asm("sceVu0CopyVector");
 void sceVu0CopyMatrix(f32 (*)[4], f32 (*)[4]) asm("sceVu0CopyMatrix");
-s32 func_00203ae8(EmG*, u8*) asm("func_00203ae8");
+s32 megabirth_can_emit(EmG*, u8*) asm("megabirth_can_emit");
 void megabirth_update(u8*, EmG*, u8*, u8*) asm("megabirth_update");
 void func_00204dd8(u8* base, u8* d, CtxG* c) asm("func_00204dd8");
 void func_00204dd8(u8* base, u8* d, CtxG* c) {
@@ -52,7 +52,7 @@ void func_00204dd8(u8* base, u8* d, CtxG* c) {
         *(s32*)&e->v[3] = 0;
         sceVu0Normalize(e->v, e->v);
     }
-    if (func_00203ae8(e, d)) {
+    if (megabirth_can_emit(e, d)) {
         switch (d[38]) {
         case 1: case 3: case 5: case 7: case 9:
             sceVu0UnitMatrix(e->m);
@@ -76,8 +76,8 @@ void func_00204dd8(u8* base, u8* d, CtxG* c) {
 // 00204fe0 (was src/anon/auto80_199_queue.cpp)
 namespace n00204fe0 {
 /*TARGET 00204fe0*/
-void func_00204fe0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00204fe0jjjj");
-void func_00204fe0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void megabirth_mul_work_matrices(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27megabirth_mul_work_matricesjjjj");
+void megabirth_mul_work_matrices(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t6 = a2;
     u32 s0 = a1;
     if (*(u8*)(t6 + 204) != 0) {

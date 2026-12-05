@@ -58,8 +58,8 @@ static inline __attribute__((always_inline)) void Body2c7e68(u8* p) {
     *(void***)p = D_00347f98;
 }
 
-void func_002c7e68(u8* p) asm("func_002c7e68");
-void func_002c7e68(u8* p) {
+void dk__WM_LANDING_INFO__dtor_base(u8* p) asm("dk__WM_LANDING_INFO__dtor_base");
+void dk__WM_LANDING_INFO__dtor_base(u8* p) {
     Body2c7e68(p);
 }
 #undef DestroyArr2c7e68
@@ -164,8 +164,8 @@ inline W290Big::~W290Big() {
 }
 
 
-void func_002c81e8(W290Big* p) asm("func_002c81e8");
-void func_002c81e8(W290Big* p) {
+void dk__WM_LANDING_INFO__dtor_delete(W290Big* p) asm("dk__WM_LANDING_INFO__dtor_delete");
+void dk__WM_LANDING_INFO__dtor_delete(W290Big* p) {
     p->~W290Big();
     func_00105110(p);
 }
@@ -303,7 +303,7 @@ namespace n002c85c8 {
 s32 dk__WM_LANDING__is_jump(u32) asm("dk__WM_LANDING__is_jump");
 void dk__WM_LANDING_INFO__leave_req(u8*) asm("dk__WM_LANDING_INFO__leave_req");
 void* func_001050d8(u32) asm("func_001050d8");
-void func_002c77b8(void*, u32) asm("func_002c77b8");
+void dk__WM_LANDING_INFO__WM_LANDING_INFO(void*, u32) asm("dk__WM_LANDING_INFO__WM_LANDING_INFO");
 extern u8* D_00361dd8 asm("D_00361dd8");
 
 void dk__WM_LANDING_INFO__start(u32 a) asm("dk__WM_LANDING_INFO__start");
@@ -316,7 +316,7 @@ void dk__WM_LANDING_INFO__start(u32 a)
         dk__WM_LANDING_INFO__leave_req(p);
         D_00361dd8 = 0;
     }
-    func_002c77b8(func_001050d8(5944), a);
+    dk__WM_LANDING_INFO__WM_LANDING_INFO(func_001050d8(5944), a);
 }
 }  // namespace n002c85c8
 

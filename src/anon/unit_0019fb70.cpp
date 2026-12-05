@@ -334,15 +334,15 @@ void trap_mission_activate2d(BD_VALUE* bd) {
 
 // ---- 001a0060 gap traps (trap table 0x350550, 0x350558, 0x350588)
 namespace n001a0060 {
-void func_001d8010() asm("func_001d8010");
+void YS__MISSION__Reactivate2d() asm("YS__MISSION__Reactivate2d");
 void YS__MISSION__Deactivate2d() asm("YS__MISSION__Deactivate2d");
-s32 func_001d8158() asm("func_001d8158");
+s32 YS__MISSION__is_2d_active() asm("YS__MISSION__is_2d_active");
 void trap_001a0060(BD_VALUE* bd) asm("func_001a0060");
-void trap_001a0060(BD_VALUE* bd) { func_001d8010(); }
+void trap_001a0060(BD_VALUE* bd) { YS__MISSION__Reactivate2d(); }
 void trap_001a0078(BD_VALUE* bd) asm("func_001a0078");
 void trap_001a0078(BD_VALUE* bd) { YS__MISSION__Deactivate2d(); }
 void trap_001a0090(BD_VALUE* bd) asm("func_001a0090");
-void trap_001a0090(BD_VALUE* bd) { bd->i = func_001d8158(); }
+void trap_001a0090(BD_VALUE* bd) { bd->i = YS__MISSION__is_2d_active(); }
 }  // namespace n001a0060
 
 // ---- 001a00b8 from src/ys/traps.cpp
@@ -498,9 +498,9 @@ void trap_mission_add_count(BD_VALUE* bd) { YS_MISSION_AddCount(bd->i, bd[1].i);
 
 // ---- 001a0340 gap trap
 namespace n001a0340 {
-void func_001d8908(s32) asm("func_001d8908");
+void YS__MISSION__disable_count_part(s32) asm("YS__MISSION__disable_count_part");
 void trap_001a0340(BD_VALUE* bd) asm("func_001a0340");
-void trap_001a0340(BD_VALUE* bd) { func_001d8908(bd->i); }
+void trap_001a0340(BD_VALUE* bd) { YS__MISSION__disable_count_part(bd->i); }
 }  // namespace n001a0340
 
 // ---- 001a0358 from src/ys/traps.cpp
@@ -699,10 +699,10 @@ void trap_score_get(BD_VALUE* bd) { bd->i = YS_MINIGAME_GetScore(bd->i); }
 
 // ---- 001a06e0 from src/anon/batch_w9.cpp
 namespace n001a06e0 {
-u32 func_001d96c0(u32, u32) asm("func_001d96c0");
+u32 battle_report_counter_inc(u32, u32) asm("battle_report_counter_inc");
 void func_001a06e0(u32* p) asm("func_001a06e0");
 void func_001a06e0(u32* p) {
-    p[0] = func_001d96c0(p[0], p[1]);
+    p[0] = battle_report_counter_inc(p[0], p[1]);
 }
 }  // namespace n001a06e0
 

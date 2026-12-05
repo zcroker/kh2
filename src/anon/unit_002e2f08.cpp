@@ -82,7 +82,7 @@ static inline V2e2f08 Mul2e2f08(const f32* m, const V2e2f08& v)
 V2e2f08 func_00184540__2e2f08(u32, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 f32* Ti__MG_EHSidecar__camera_matrix__2e2f08(u32) asm("Ti__MG_EHSidecar__camera_matrix");
 extern u32 D_00361f60__2e2f08 asm("D_00361f60");
-extern "C" V2e2f08 func_002e2f08(u32 self, u32 a)
+extern "C" V2e2f08 Ti__ACTION_EH_SIDECAR__calc_movement(u32 self, u32 a)
 {
     V2e2f08 v = func_00184540__2e2f08(a, 0.8f, 0.8f);
     f32* m = Ti__MG_EHSidecar__camera_matrix__2e2f08(D_00361f60__2e2f08);
@@ -229,20 +229,20 @@ extern "C" s32 Ti__MGUnitSeq__find_unit(u8* p, u32* out, s32 max, u32 key, u32 c
 }
 
 // ---- 2e33d8
-s32 wtarget_002e3418(u8*, u32, u32, u32) asm("_Z16wtarget_002e3418jjjj");
+s32 Ti__MGUnitSeq__find_pair_value(u8*, u32, u32, u32) asm("_Z30Ti__MGUnitSeq__find_pair_valuejjjj");
 extern "C" s32 Ti__MGUnitSeq__find_loop_end(u8* p, u32 a, u32 b) {
-    return wtarget_002e3418(p, a, 1, b);
+    return Ti__MGUnitSeq__find_pair_value(p, a, 1, b);
 }
 extern "C" s32 Ti__MGUnitSeq__find_return_end(u8* p, u32 a, u32 b) {
-    return wtarget_002e3418(p, a, 2, b);
+    return Ti__MGUnitSeq__find_pair_value(p, a, 2, b);
 }
 
 // ---- 2e3418 (src/anon/batch_w55.cpp)
 namespace n2e3418 {
 struct PairW55 { u16 a; u16 x; u16 b; u16 v; };
 struct SecW55 { u8 k; u8 type; u16 cnt; PairW55 p[1]; };
-s32 wtarget_002e3418(u32, u32, u32, u32) asm("_Z16wtarget_002e3418jjjj");
-s32 wtarget_002e3418(u32 a, u32 b, u32 c, u32 d) {
+s32 Ti__MGUnitSeq__find_pair_value(u32, u32, u32, u32) asm("_Z30Ti__MGUnitSeq__find_pair_valuejjjj");
+s32 Ti__MGUnitSeq__find_pair_value(u32 a, u32 b, u32 c, u32 d) {
     u8* h = (u8*)a;
     s32 n = *(s32*)(h + 8);
     if (!n) return -1;
@@ -330,7 +330,7 @@ FV2e3 Ti__Path__get_current_dir(void*);
 void Ti__Path__reset_leave_way(void*, void*, void*);
 void Ti__Path__clear_active_path(void*);
 void Ti__Path__reset_active_path(void*, void*, s32);
-void func_002e2d50(void);
+void Ti__MG_EHSidecar__current_move_to_prev_point(void);
 void Ti__MG_EHSidecar__PlayPath(s32, s32);
 s32 Ti__MG_EHSidecar__IsPointMoving(void);
 }
@@ -570,7 +570,7 @@ void trap_eh22_path_move_before(BD_VALUE* bd) {
 }
 
 static void trap_2e3e68(BD_VALUE* bd) {
-    func_002e2d50();
+    Ti__MG_EHSidecar__current_move_to_prev_point();
 }
 
 static void trap_2e3e80(BD_VALUE* bd) {

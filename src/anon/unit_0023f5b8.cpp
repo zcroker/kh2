@@ -747,7 +747,7 @@ void Tz__MCard__CreateBuffer(void) {
 namespace n00240000 {
 void func_00106450(void*) asm("_Z13func_00106450Pv");
 void func_00106420(void*) asm("_Z13func_00106420Pv");
-void func_00242048(void*) asm("_Z13func_00242048Pv");
+void Tz__McSys__dtor(void*) asm("_Z15Tz__McSys__dtorPv");
 extern void* D_0035ec88 asm("D_0035ec88");
 extern void* D_0035ec8c asm("D_0035ec8c");
 extern void* D_0035ec90 asm("D_0035ec90");
@@ -769,7 +769,7 @@ void Tz__MCard__End(void) {
     D_0035ec9c = 0;
     void* p = D_0035eca4;
     if (p) {
-        func_00242048(p);
+        Tz__McSys__dtor(p);
         func_00106420(p);
         D_0035eca4 = 0;
     }

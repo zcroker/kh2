@@ -111,18 +111,18 @@ void YS__ENEMY__StopStartAll(u32 a0) {
 // ==== from src/anon/batch_w34.cpp
 namespace src5 {
 void* YS__ENEMY__Each(void*) asm("YS__ENEMY__Each");
-void func_001b7df0(u32, u32) asm("func_001b7df0");
+void YS__OBJCLSN__push_out(u32, u32) asm("YS__OBJCLSN__push_out");
 
 }
 
 // 185e78
 namespace src5 {
-void func_00185e78(u32 a) asm("func_00185e78");
-void func_00185e78(u32 a) {
+void YS__ENEMY__push_out_all(u32 a) asm("YS__ENEMY__push_out_all");
+void YS__ENEMY__push_out_all(u32 a) {
     u8* e = 0;
     while ((e = (u8*)YS__ENEMY__Each(e)) != 0) {
         u32 t = YS_BTL(e)->field_828;
-        if (t) func_001b7df0(t, a);
+        if (t) YS__OBJCLSN__push_out(t, a);
     }
 }
 }

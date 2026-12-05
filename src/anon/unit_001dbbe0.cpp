@@ -70,10 +70,10 @@ struct Obj1dbc58 {
     Obj1dbc58(u32 a1, const kn::FVector& p, u8* d);
 };
 
-extern "C" s32 func_001dbd38(Obj1dbc58*);
+extern "C" s32 YS__CROWDEFFECT__run_callback(Obj1dbc58*);
 
 Obj1dbc58::Obj1dbc58(u32 a1, const kn::FVector& p, u8* d) {
-    obj_init_from_src(this, a1, &p, (s32 (*)(void*))func_001dbd38);
+    obj_init_from_src(this, a1, &p, (s32 (*)(void*))YS__CROWDEFFECT__run_callback);
     kn::CopyVector(&pos, &p);
     f80 = 0;
     f92 = d;
@@ -91,7 +91,7 @@ void YS__CROWDEFFECT__PreExec(void) {
     D_00352ad0 -= D_00349e10;
 }
 
-s32 func_001dbd38(Obj1dbc58* o) {
+s32 YS__CROWDEFFECT__run_callback(Obj1dbc58* o) {
     if (o->f84) o->f84(o);
     return 1;
 }

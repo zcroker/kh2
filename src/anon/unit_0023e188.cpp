@@ -58,7 +58,7 @@ void func_00138c50(s32, s32*, s32*) asm("func_00138c50");
 void func_00138cb8(s32, s32*, s32*) asm("func_00138cb8");
 void rect_sprite_draw_packet_2(u8*) asm("rect_sprite_draw_packet_2");
 void kn__ModelObj__drawImmediate(s32, M*, M*, u8*, s32) asm("kn__ModelObj__drawImmediate");
-void func_001de590(u8*) asm("func_001de590");
+void ryj__PAX__MANAGER__update_all(u8*) asm("ryj__PAX__MANAGER__update_all");
 void ryj__EFFECT__set_color(s32, u8*) asm("ryj__EFFECT__set_color");
 void func_0014b1e0(u8*, s32, s32) asm("func_0014b1e0");
 void func_0014b200(u8*, u32) asm("func_0014b200");
@@ -82,7 +82,7 @@ static inline void mulmat(M* d, M* a, M* b) {
 inline void Obj::fx()
 {
     if (*(s32*)m192 == 0) return;
-    func_001de590(m192);
+    ryj__PAX__MANAGER__update_all(m192);
     for (s32 k = 15; k >= 0; k--) {
         if (w220[15 - k]) ryj__EFFECT__set_color(w220[15 - k], col);
     }
@@ -144,7 +144,7 @@ void func_0023e188(Mgr* m)
             }
         }
         u8* e = o->m192;
-        if (*(s32*)e) { func_001de590(e);
+        if (*(s32*)e) { ryj__PAX__MANAGER__update_all(e);
             for (s32 k = 0; k < 16; k++) { if (o->w220[k]) ryj__EFFECT__set_color(o->w220[k], o->col); } }
         asm("" :: "r"(idx));
         x += m->sx[idx];

@@ -56,7 +56,7 @@ extern u8 D_0031eec8;
 struct Prop4 { u32 f0, f4, val; };
 Prop4* bar_find_nth(void*, u32, u32);  // entry_array_find_nth
 void YS__FONT__SetImage(u32);
-s32 func_001d96e8(s32, s32);
+s32 battle_report_counter_get(s32, s32);
 char* func_00105ee8(void);
 s32 sprintf(char*, const char*, ...);
 extern s32 D_0033caf4;
@@ -122,7 +122,7 @@ void YS__MESSAGE__format_six_numbers(u8* msg) {
     s32 i, j, k = 0;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 2; j++) {
-            YS__MESSAGE__Sprintf(s_num[k], "%d", func_001d96e8(i, j));
+            YS__MESSAGE__Sprintf(s_num[k], "%d", battle_report_counter_get(i, j));
             k++;
         }
     }

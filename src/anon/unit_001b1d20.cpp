@@ -12,14 +12,14 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 
 // 001b1d20 (from src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n001b1d20 {
-u32 func_00185b00(u32, u32, u32, u32) asm("func_00185b00");
+u32 YS__ENEMY__ENEMY_base(u32, u32, u32, u32) asm("YS__ENEMY__ENEMY_base");
 u32 YS__ZAKO__ZAKO_base(u32, u32, u32, u32) asm("YS__ZAKO__ZAKO_base");
 extern u8 D_00350e98 asm("D_00350e98");
 u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ZAKO__ZAKO_base");
 u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_00185b00(r4, r5, r6, r7);
+    r2 = YS__ENEMY__ENEMY_base(r4, r5, r6, r7);
     r14 = *(u32*)((u32)r16 + (s32)(1416));
     r15 = (u32)&D_00350e98;
     r14 = (u32)(r14 | 0x0800u);
@@ -31,13 +31,13 @@ u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001b1d60 (from src/anon/tiny_jal_wrappers_reloc.cpp)
 namespace n001b1d60 {
-u32 func_00185b00(u32, u32, u32, u32) asm("func_00185b00");
+u32 YS__ENEMY__ENEMY_base(u32, u32, u32, u32) asm("YS__ENEMY__ENEMY_base");
 extern u8 D_00350e98 asm("D_00350e98");
 u32 YS__ZAKO__ZAKO(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ZAKO__ZAKO");
 u32 YS__ZAKO__ZAKO(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_00185b00(r4, r5, r6, r7);
+    r2 = YS__ENEMY__ENEMY_base(r4, r5, r6, r7);
     r14 = *(u32*)((u32)r16 + (s32)(1416));
     r15 = (u32)&D_00350e98;
     r14 = (u32)(r14 | 0x0800u);

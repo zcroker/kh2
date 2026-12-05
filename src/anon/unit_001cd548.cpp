@@ -14,7 +14,7 @@ void clear_18x64_entries(void*);
 void YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(void*);
 void init_18x4_entries(void*);
 void clear_19_words(void*);
-void func_002e7768(void*);
+void Ts__EDITSAVE__ctor_b(void*);
 void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*);
 void f_002e77a0(void*) asm("_Z13func_002e77a0Pv");
 void wt_001cd548(u32 init, u32 prio, u32, u32) asm("_Z35unit_001cd548__static_init_destructjjjj");
@@ -27,7 +27,7 @@ void wt_001cd548(u32 init, u32 prio, u32, u32)
         YS__SAVERAM_BATTLE__SAVERAM_BATTLE_C1(&g->b);
         init_18x4_entries(&g->c);
         clear_19_words(&g->d);
-        func_002e7768(&g->e);
+        Ts__EDITSAVE__ctor_b(&g->e);
         ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(&g->f);
         /* the two id structs' ctors fill a, b, c with 0xffff (prio); the store
            order (c, c, a, a, b, b) needs hand-written instructions */

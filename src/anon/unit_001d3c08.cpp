@@ -283,8 +283,8 @@ struct T1d4 { u32 f0; s32 n; E1d4 e[1]; };
 extern T1d4* D_01d5ba28 asm("D_01d5ba28");
 extern u32 D_00352738[4] asm("D_00352738");
 void YS__LIMIT_TABLE__SummonRead(E1d4*) asm("YS__LIMIT_TABLE__SummonRead");
-void func_001d4078(u32 id) asm("func_001d4078");
-void func_001d4078(u32 id) {
+void YS__LIMIT_TABLE__ReadById(u32 id) asm("YS__LIMIT_TABLE__ReadById");
+void YS__LIMIT_TABLE__ReadById(u32 id) {
     s32 i, j;
     if (id == 609) {
         for (i = 0; i < 4; i++) {
@@ -646,10 +646,10 @@ s32 YS__SPECIAL_COMMAND__make_skateboard_menu(u8* a, u8* b, u32 c)
 
 // 001d4bb8 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001d4bb8 {
-void func_001d4bb8(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_001d4bb8");
+void YS__SPECIAL_COMMAND__set_entry_488(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__SPECIAL_COMMAND__set_entry_488");
 extern u8 D_01d5ba58 asm("D_01d5ba58");
-void func_001d4bb8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001d4bb8");
-void func_001d4bb8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void YS__SPECIAL_COMMAND__set_entry_488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__SPECIAL_COMMAND__set_entry_488");
+void YS__SPECIAL_COMMAND__set_entry_488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
     r15 = (u32)&D_01d5ba58;
     r4 = (u32)(r4 << 2);    r14 = (u32)((s32)0u + (488));
@@ -721,8 +721,8 @@ void func_00320400(void*) asm("func_00320400");
 void YS__MISSION2D__init(void*, s32) asm("YS__MISSION2D__init");
 void func_001d19e8(void*, s32) asm("func_001d19e8");
 void func_001d16e8(void*, s32, s32) asm("func_001d16e8");
-void func_001d4d28(u32* p) asm("func_001d4d28");
-void func_001d4d28(u32* p) {
+void YS__MISSION_SCORE__MISSION_SCORE_base(u32* p) asm("YS__MISSION_SCORE__MISSION_SCORE_base");
+void YS__MISSION_SCORE__MISSION_SCORE_base(u32* p) {
     p[1] = 0;
     p[0] = (u32)D_003525c8;
     p[2] = 0;
@@ -796,8 +796,8 @@ struct K1d4e50
   u16 f2a;
 };
 void YS__MISSION_COUNT__add_decayed(M1d4e50 *, u16, u8) asm("YS__MISSION_COUNT__add_decayed");
-void func_001d4e50(M1d4e50 *m, K1d4e50 *k) asm("func_001d4e50");
-void func_001d4e50(M1d4e50 *m, K1d4e50 *k)
+void YS__MISSION_SCORE__on_exec(M1d4e50 *m, K1d4e50 *k) asm("YS__MISSION_SCORE__on_exec");
+void YS__MISSION_SCORE__on_exec(M1d4e50 *m, K1d4e50 *k)
 {
   u16 id;
   S1d4e50 *best;
@@ -845,8 +845,8 @@ void func_001d4e50(M1d4e50 *m, K1d4e50 *k)
 namespace n001d4ef0 {
 u8* table_find_or_add(void*, s32, u32) asm("table_find_or_add");
 void YS__MISSION_COUNT__add_decayed(void*, u32, u32) asm("YS__MISSION_COUNT__add_decayed");
-void func_001d4ef0(u8* p, u8* a) asm("func_001d4ef0");
-void func_001d4ef0(u8* p, u8* a) {
+void YS__MISSION_SCORE__on_attack(u8* p, u8* a) asm("YS__MISSION_SCORE__on_attack");
+void YS__MISSION_SCORE__on_attack(u8* p, u8* a) {
     u8* v = table_find_or_add(p + 56, 1, a[0]);
     u32 c = v[1];
     v[1] = c + 1;

@@ -362,7 +362,7 @@ struct VB { void (**vt)(VB*); };
 struct Res3 { VB* a; Elem76* arr; VB* c; };
 extern "C" {
 // Releases the three owned resources.
-void func_002b3ef0(Res3* r);  // 0x002b3ef0: definition moved into src/anon/unit_002b3ac8.cpp
+void Tz__SmHelpMsg__dtor_2(Res3* r);  // 0x002b3ef0: definition moved into src/anon/unit_002b3ac8.cpp
 }
 }
 
@@ -383,7 +383,7 @@ struct KEnt { u8 pad[12]; u32 loop : 1; u32 rest : 31; u8 pad2[12]; f32 t; };
 struct KHdr { u32 f0; s32 count; u8 pad[8]; KEnt e[1]; };
 extern "C" {
 // Finds the key segment containing t: index of the left key and the blend fraction.
-void func_002e66f0(KHdr* h, s32* idx, f32* frac, f32 t);  // 0x002e66f0: definition moved into src/anon/unit_002e5f70.cpp
+void Ti__Afp__Data__find_key(KHdr* h, s32* idx, f32* frac, f32 t);  // 0x002e66f0: definition moved into src/anon/unit_002e5f70.cpp
 }
 }
 

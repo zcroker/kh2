@@ -329,7 +329,7 @@ namespace n002891f0 {
 struct W2891f0 { u8 pad[392]; s32 f392; };
 struct O2891f0 { s16 cur; u8 p2[2]; s16 n; u8 p6[12]; s16 off; u8 p20[2]; s16 max; u8 p24[13]; u8 b37; u8 p38[2]; W2891f0** w; u8 p44[4]; s16 (*tab)[4]; };
 s32 test_bit_field32(O2891f0*) asm("test_bit_field32");
-void func_00289b30(O2891f0*, O2891f0*, s16*) asm("func_00289b30");
+void select_cursor_next_enabled(O2891f0*, O2891f0*, s16*) asm("select_cursor_next_enabled");
 void func_00138c10_2891f0(W2891f0*, s32) asm("func_00138c10");
 void func_002891f0_def(O2891f0* o, s32 v, u8 flag, s32 a, s32 b) asm("Tz__Select__SetCurrent");
 /*TARGET 002891f0*/
@@ -345,7 +345,7 @@ void func_002891f0_def(O2891f0* o, s32 v, u8 flag, s32 a, s32 b)
             o->off = v - o->n + 1;
         }
     }
-    if (o->b37 == 0 && test_bit_field32(o)) func_00289b30(o, o, &o->off);
+    if (o->b37 == 0 && test_bit_field32(o)) select_cursor_next_enabled(o, o, &o->off);
     if (!flag) return;
     W2891f0* w = o->w[o->cur];
     if (!w) return;
@@ -418,8 +418,8 @@ void* func_00167f18(s32) asm("func_00167f18");
 void obj_copy_48_bytes(W1717Pad*, void*) asm("obj_copy_48_bytes");
 s32 func_00288040(void) asm("func_00288040");
 W1717Pad* get_global_36f7d4(void) asm("get_global_36f7d4");
-s32 func_002899e0(W1717Obj*, W1717Pad*) asm("func_002899e0");
-s32 func_00289ef8(W1717Obj*, W1717Pad*) asm("func_00289ef8");
+s32 select_move_list(W1717Obj*, W1717Pad*) asm("select_move_list");
+s32 select_move_grid(W1717Obj*, W1717Pad*) asm("select_move_grid");
 s32 obj_test_flag_mask(W1717Obj*, s32) asm("obj_test_flag_mask");
 /*TARGET 00289380*/
 s16 select_update_input(W1717Obj* o) asm("select_update_input");
@@ -437,8 +437,8 @@ s16 select_update_input(W1717Obj* o) {
     }
     r = 0;
     if (o->m16 != 0 && o->m4 != 0) {
-        if (o->f25 != 0) r = func_00289ef8(o, &pad);
-        else r = func_002899e0(o, &pad);
+        if (o->f25 != 0) r = select_move_grid(o, &pad);
+        else r = select_move_list(o, &pad);
     }
     if (r) return -1;
     if (o->f25 == 0 && (pad.b & 0x40) && obj_test_flag_mask(o, 4)) return -12;
@@ -466,12 +466,12 @@ namespace n002899e0 {
 struct S2899 { u16 x; s16 pad2; s16 pad4; s16 m6; s16 m8; s16 pad[4]; u16 y; s16 p20; s16 h22; };
 struct M2899 { u64 a; u64 b; u64 c; u64 d; };
 s32 obj_test_flag_mask(S2899*, s32) asm("obj_test_flag_mask");
-s32 func_00289d28(S2899*, u16*, u16*) asm("func_00289d28");
-s32 func_00289b30(S2899*, u16*, u16*) asm("func_00289b30");
-s32 func_0028a5a8(S2899*, M2899*) asm("func_0028a5a8");
+s32 select_cursor_prev_enabled(S2899*, u16*, u16*) asm("select_cursor_prev_enabled");
+s32 select_cursor_next_enabled(S2899*, u16*, u16*) asm("select_cursor_next_enabled");
+s32 select_move_page(S2899*, M2899*) asm("select_move_page");
 /*TARGET 002899e0*/
-s32 func_002899e0(S2899* a0, M2899* a1) asm("func_002899e0");
-s32 func_002899e0(S2899* a0, M2899* a1)
+s32 select_move_list(S2899* a0, M2899* a1) asm("select_move_list");
+s32 select_move_list(S2899* a0, M2899* a1)
 {
     u16 l[2];
     s32 r = 0;
@@ -482,17 +482,17 @@ s32 func_002899e0(S2899* a0, M2899* a1)
     l[1] = y;
     if (a1->d & a0->m6) {
         if (obj_test_flag_mask(a0, 1)) {
-            if (v != 0 || (a1->b & a0->m6)) v = func_00289d28(a0, &l[0], &l[1]);
+            if (v != 0 || (a1->b & a0->m6)) v = select_cursor_prev_enabled(a0, &l[0], &l[1]);
             goto done;
         }
     }
     if (a1->d & a0->m8) {
         if (obj_test_flag_mask(a0, 2)) {
-            if (v < a0->h22 - 1 || (a1->b & a0->m8)) v = func_00289b30(a0, &l[0], &l[1]);
+            if (v < a0->h22 - 1 || (a1->b & a0->m8)) v = select_cursor_next_enabled(a0, &l[0], &l[1]);
             goto done;
         }
     }
-    r = func_0028a5a8(a0, a1);
+    r = select_move_page(a0, a1);
 done:
     if (r == 0) {
         if (v != (s16)a0->x + (s16)a0->y) {
@@ -520,8 +520,8 @@ struct ListCur {
 };
 s32 test_bit_field32(ListCur*, s32) asm("test_bit_field32");
 /*TARGET 00289b30*/
-s32 func_00289b30(ListCur* o, s16* cur, s16* top) asm("func_00289b30");
-s32 func_00289b30(ListCur* o, s16* cur, s16* top) {
+s32 select_cursor_next_enabled(ListCur* o, s16* cur, s16* top) asm("select_cursor_next_enabled");
+s32 select_cursor_next_enabled(ListCur* o, s16* cur, s16* top) {
     s32 n = o->count;
     s32 lim = n;
     if (o->rows < n) lim = o->rows;
@@ -570,10 +570,10 @@ s32 test_bit_field32(ListCur*, s32) asm("test_bit_field32");
 /*TARGET 00289d28*/
 // test_bit_field32
 // Moves the cursor up one entry (scrolling / wrapping), skipping entries the check accepts.
-s32 func_00289d28(ListCur* o, s16* cur, s16* top) asm("func_00289d28");
+s32 select_cursor_prev_enabled(ListCur* o, s16* cur, s16* top) asm("select_cursor_prev_enabled");
 // test_bit_field32
 // Moves the cursor up one entry (scrolling / wrapping), skipping entries the check accepts.
-s32 func_00289d28(ListCur* o, s16* cur, s16* top) {
+s32 select_cursor_prev_enabled(ListCur* o, s16* cur, s16* top) {
     s32 n = o->count;
     s32 lim = n;
     if (o->rows < n) lim = o->rows;
@@ -634,14 +634,14 @@ struct W1718Pad {
 s32 obj_test_flag_mask(W1718Select*, s32) asm("obj_test_flag_mask");
 void select_index_to_col_row(W1718Select*, s32*, s32*, s32) asm("select_index_to_col_row");
 u8 W1718_IsCenter(void*) asm("_Z18select_get_2d_modePv");
-s32 func_0028a5a8(W1718Select*, W1718Pad*) asm("func_0028a5a8");
+s32 select_move_page(W1718Select*, W1718Pad*) asm("select_move_page");
 /*TARGET 00289ef8*/
 // Tz::Select: move the cursor on a grid of items from the pad input.
 // Returns 1 if a direction key was handled, 0 if the move is blocked.
-s32 func_00289ef8(W1718Select* sel, W1718Pad* pad) asm("func_00289ef8");
+s32 select_move_grid(W1718Select* sel, W1718Pad* pad) asm("select_move_grid");
 // Tz::Select: move the cursor on a grid of items from the pad input.
 // Returns 1 if a direction key was handled, 0 if the move is blocked.
-s32 func_00289ef8(W1718Select* sel, W1718Pad* pad)
+s32 select_move_grid(W1718Select* sel, W1718Pad* pad)
 {
     s32 col, row;
     s32 w, prow;
@@ -749,7 +749,7 @@ s32 func_00289ef8(W1718Select* sel, W1718Pad* pad)
         else sel->cur = sel->cur - span + 1;
         goto end;
     }
-    ret = func_0028a5a8(sel, pad);
+    ret = select_move_page(sel, pad);
 end:
     return ret;
 }
@@ -765,8 +765,8 @@ struct W1610Pd { u8 p0[8]; u64 rep; u8 p16[8]; u64 trg; };
 s32 func_0028b040(W1610Lc*) asm("func_0028b040");
 s32 obj_test_flag_mask(W1610Lc*, s32) asm("obj_test_flag_mask");
 /*TARGET 0028a5a8*/
-s32 func_0028a5a8(W1610Lc* l, W1610Pd* p) asm("func_0028a5a8");
-s32 func_0028a5a8(W1610Lc* l, W1610Pd* p) {
+s32 select_move_page(W1610Lc* l, W1610Pd* p) asm("select_move_page");
+s32 select_move_page(W1610Lc* l, W1610Pd* p) {
     s32 ret = 0;
     s32 sm;
     s32 vis = l->vis < l->n ? l->vis : l->n;
@@ -1165,14 +1165,14 @@ s32 func_0028afb0(G1* o, s32 v) {
 namespace n0028afd0 {
 s32 test_bit_field32(void*, s32) asm("test_bit_field32");
 // test_bit_field32
-void func_00289b30(void*, void*, void*) asm("func_00289b30");
+void select_cursor_next_enabled(void*, void*, void*) asm("select_cursor_next_enabled");
 /*TARGET 0028afd0*/
 void Tz__Select__SetSelectTop(s16* p, s32 a) asm("Tz__Select__SetSelectTop");
 void Tz__Select__SetSelectTop(s16* p, s32 a) {  // obj_set_signed18
     p[9] = a;
     s32 v = (s16)a + p[0];
     if (((u8*)p)[37] == 0) {
-        if (test_bit_field32(p, v)) func_00289b30(p, p, p + 9);  // test_bit_field32
+        if (test_bit_field32(p, v)) select_cursor_next_enabled(p, p, p + 9);  // test_bit_field32
     }
 }
 }  // namespace n0028afd0
@@ -1604,13 +1604,13 @@ namespace n0028b750 {
 // --- 0028b750
 extern u32 D_0035f3a0 asm("D_0035f3a0");
 void layfile_construct(void*) asm("layfile_construct");
-void func_0028b870(void*) asm("func_0028b870");
+void Tz__SaveFile__Init(void*) asm("Tz__SaveFile__Init");
 /*TARGET 0028b750*/
-void func_0028b750(void** p) asm("func_0028b750");
-void func_0028b750(void** p) {
+void Tz__SaveFile__SaveFile(void** p) asm("Tz__SaveFile__SaveFile");
+void Tz__SaveFile__SaveFile(void** p) {
     layfile_construct(p);
     *p = &D_0035f3a0;
-    func_0028b870(p);
+    Tz__SaveFile__Init(p);
 }
 }  // namespace n0028b750
 
@@ -1619,32 +1619,32 @@ namespace n0028b788 {
 void LeadDataInit(void*) asm("_ZN2Tz12LeadDataInitEPv");
 extern u32 D_0035f3a0 asm("D_0035f3a0");
 void layfile_construct(void*) asm("layfile_construct");
-void func_0028b870(void*) asm("func_0028b870");
+void Tz__SaveFile__Init(void*) asm("Tz__SaveFile__Init");
 /*TARGET 0028b788*/
 void LeadDataInit(void* p) asm("_ZN2Tz12LeadDataInitEPv");
 void LeadDataInit(void* p) {
     layfile_construct(p);
     *(void**)p = &D_0035f3a0;
-    func_0028b870(p);
+    Tz__SaveFile__Init(p);
 }
 }  // namespace n0028b788
 
 // 0028b7c0 (was gap, written for the unit)
 namespace n0028b7c0 {
-void func_0028b8a0(void*) asm("func_0028b8a0");
+void Tz__SaveFile__free(void*) asm("Tz__SaveFile__free");
 u8 Tz__LayFile__dtor_base(void*) asm("Tz__LayFile__dtor_base");
 extern u8 D_0035f3a0 asm("D_0035f3a0");
 u8 func_0028b7c0(void** p) asm("func_0028b7c0");
 u8 func_0028b7c0(void** p) {
     *p = &D_0035f3a0;
-    func_0028b8a0(p);
+    Tz__SaveFile__free(p);
     return Tz__LayFile__dtor_base(p);
 }
 }  // namespace n0028b7c0
 
 // 0028b7f8 (was src/anon/batch_w13.cpp)
 namespace n0028b7f8 {
-void func_0028b8a0(void*) asm("func_0028b8a0");
+void Tz__SaveFile__free(void*) asm("Tz__SaveFile__free");
 u8 Tz__LayFile__dtor_base(void*) asm("Tz__LayFile__dtor_base");
 extern void (*D_0035e380[])(void) asm("D_0035e380");
 extern u8 D_0035f3a0 asm("D_0035f3a0");
@@ -1652,7 +1652,7 @@ extern u8 D_0035f3a0 asm("D_0035f3a0");
 u8 Tz__SaveFile__dtor(void** p) asm("Tz__SaveFile__dtor");
 u8 Tz__SaveFile__dtor(void** p) {
     *p = &D_0035f3a0;
-    func_0028b8a0(p);
+    Tz__SaveFile__free(p);
     return Tz__LayFile__dtor_base(p);
 }
 }  // namespace n0028b7f8
@@ -1661,14 +1661,14 @@ u8 Tz__SaveFile__dtor(void** p) {
 namespace n0028b830 {
 // set_vtbl_347b88
 void func_00106420(void*) asm("func_00106420");
-void func_0028b8a0(void*) asm("func_0028b8a0");
+void Tz__SaveFile__free(void*) asm("Tz__SaveFile__free");
 void Tz__LayFile__dtor_base(void*) asm("Tz__LayFile__dtor_base");
 extern u8 D_0035f3a0[] asm("D_0035f3a0");
 /*TARGET 0028b830*/
 void Tz__SaveFile__dtor_delete(u8* p) asm("Tz__SaveFile__dtor_delete");
 void Tz__SaveFile__dtor_delete(u8* p) {
     *(u8**)p = D_0035f3a0;
-    func_0028b8a0(p);
+    Tz__SaveFile__free(p);
     Tz__LayFile__dtor_base(p);
     func_00106420(p);
 }
@@ -1677,10 +1677,10 @@ void Tz__SaveFile__dtor_delete(u8* p) {
 // 0028b870 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0028b870 {
 u32 Tz__LayFile__Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z17Tz__LayFile__Initjjjjjjjj");
-u32 func_0028b870(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0028b870jjjjjjjj");
+u32 Tz__SaveFile__Init(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18Tz__SaveFile__Initjjjjjjjj");
 /*TARGET 0028b870*/
-u32 func_0028b870(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0028b870jjjjjjjj");
-u32 func_0028b870(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 Tz__SaveFile__Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18Tz__SaveFile__Initjjjjjjjj");
+u32 Tz__SaveFile__Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))Tz__LayFile__Init)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -1693,10 +1693,10 @@ u32 func_0028b870(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 0028b8a0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0028b8a0 {
 u32 func_0023f8c8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0023f8c8jjjjjjjj");
-u32 func_0028b8a0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0028b8a0jjjjjjjj");
+u32 Tz__SaveFile__free(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18Tz__SaveFile__freejjjjjjjj");
 /*TARGET 0028b8a0*/
-u32 func_0028b8a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0028b8a0jjjjjjjj");
-u32 func_0028b8a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 Tz__SaveFile__free(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18Tz__SaveFile__freejjjjjjjj");
+u32 Tz__SaveFile__free(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0023f8c8)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -1843,13 +1843,13 @@ struct Gauge {
 void func_0028be58(Gauge*) asm("func_0028be58");
 void multiseq_create_list(u8*, s32, s32, s32, u16*, s32, s32) asm("multiseq_create_list");
 void Tz__MultiSeq__setMultiNextNum(u8*, u16*, s32) asm("Tz__MultiSeq__setMultiNextNum");
-u8* func_0028e798(u8*, s32) asm("func_0028e798");
+u8* multiseq_get_seq(u8*, s32) asm("multiseq_get_seq");
 s32 func_0023aa58(u8*) asm("func_0023aa58");
 double fptodp(f32) asm("fptodp");
 // float_to_double
 s32 dpcmp(double, double) asm("dpcmp");
 // double_compare
-void func_0028e748(u8*, s32, u8*) asm("func_0028e748");
+void multiseq_set_seq_field178(u8*, s32, u8*) asm("multiseq_set_seq_field178");
 s32 func_0023aa18(u8*) asm("func_0023aa18");
 s32 func_0023aa38(u8*) asm("func_0023aa38");
 void Tz__MultiSeq__setParent(u8*, u8*) asm("Tz__MultiSeq__setParent");
@@ -1875,20 +1875,20 @@ void Tz__ScrollBar__Create(Gauge* g, s32 a, s32 b, s32 c, u16 (*src)[4], s32 tot
     g->cur = cur;
     g->maxv = total < cur ? cur : total;
     if (!link)
-        g->w0 = func_0023aa58(func_0028e798(g->lay, 0));
+        g->w0 = func_0023aa58(multiseq_get_seq(g->lay, 0));
     else
         g->w0 = func_0023aa58(link + 24);
-    s32 w1 = func_0023aa58(func_0028e798(g->lay, 2));
+    s32 w1 = func_0023aa58(multiseq_get_seq(g->lay, 2));
     g->w1 = w1;
     f32 r = (f32)cur / (f32)total;
     if (dpcmp(1.0, fptodp(r)) <= 0)
         r = 1.0f;
     f32 sc = (f32)g->w0 / (f32)w1 * r;
     if (g->link == 0) {
-        u8* p = func_0028e798(g->lay, 0);
-        func_0028e748(g->lay, 1, p);
-        func_0028e748(g->lay, 2, p);
-        func_0028e748(g->lay, 3, p);
+        u8* p = multiseq_get_seq(g->lay, 0);
+        multiseq_set_seq_field178(g->lay, 1, p);
+        multiseq_set_seq_field178(g->lay, 2, p);
+        multiseq_set_seq_field178(g->lay, 3, p);
     } else {
         s32 x = func_0023aa18(g->link + 24);
         s32 y = func_0023aa38(g->link + 24);

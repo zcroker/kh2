@@ -153,7 +153,7 @@ void sa__MUSICAL_GAUGE4__update(u8* self) {
     YI__SEQUENCE__SetScaleY(self + 0x1c8, v);
 }
 
-void func_002289c0(void** p) {
+void sa__MUSICAL_GAUGE4__call_slot7_and_update(void** p) {
     (*(void (**)(void*))(*(u8**)p + 28))(p);
     sa__MUSICAL_GAUGE4__update((u8*)p);
 }

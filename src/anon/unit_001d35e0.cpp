@@ -153,7 +153,7 @@ VEC* YS__VACUUM__sum_movement(VEC* out, u8* b) {
 
 }
 
-void func_001d3b60(void*) {}
+void vacuum_area_init_nop(void*) {}
 
 void u_call0_001d3b68(void) asm("_Z16u_call0_001d3b68v");
 void u_call0_001d3b68(void) {

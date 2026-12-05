@@ -888,8 +888,8 @@ extern u8 D_00347e60 asm("D_00347e60");
 u32 func_002361a0(...) asm("func_002361a0");
 u32 func_00290738(...) asm("func_00290738");
 extern u32 D_0035f490 asm("D_0035f490");
-void func_002905b8(u32 self) asm("func_002905b8");
-void func_002905b8(u32 self) {
+void Tz__HelpGra__HelpGra_2(u32 self) asm("Tz__HelpGra__HelpGra_2");
+void Tz__HelpGra__HelpGra_2(u32 self) {
     *(u32*)(self + 12) = 0;
     *(u32*)self = (u32)&D_00347e60;
     func_00239700(self + 24);

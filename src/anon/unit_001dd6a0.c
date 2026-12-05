@@ -19,7 +19,7 @@ typedef struct Alloc { AllocVt* vt; } Alloc;
 extern NodeList D_00352ae0;
 extern Alloc* D_01d5bb00;
 u8* kn__getCamera(s32);
-f32* func_001dc5f0(Node*);
+f32* ryj__EFFECT__get_data(Node*);
 Vec* func_001dc5f8(Node*);
 s32 func_001dc9d0(Node*);
 s32 pppIsDrawFirst(s32);
@@ -48,7 +48,7 @@ void ryj__EFFECT__SortEffect(void)
         s32 v;
         nodes[i] = n;
         if (n->type == 4) {
-            f32* q = func_001dc5f0(n);
+            f32* q = ryj__EFFECT__get_data(n);
             keys[i] = q[1];
         } else if (func_001dc9d0(n)) {
           if ((v = pppIsDrawFirst(n->id)) != 0) {

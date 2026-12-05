@@ -218,7 +218,7 @@ namespace o3 {
 typedef unsigned int u128  asm("u128")__attribute__((mode(TI)));
 u32 kn__Vif1PacketBuffer__addRefPacket_2(u32, u32, u32, u32, u32) asm("_Z36kn__Vif1PacketBuffer__addRefPacket_2jjjj");
 u32 YS__MOTION__get_first_motion_data(u32, u32, u32, u32) asm("_Z33YS__MOTION__get_first_motion_datajjjj");
-u32 wtarget_001d9980(u32, u32, u32, u32) asm("_Z16wtarget_001d9980jjjj");
+u32 YS__BATTLE_REPORT__get_result_picture_kind(u32, u32, u32, u32) asm("_Z42YS__BATTLE_REPORT__get_result_picture_kindjjjj");
 void worldmap__CloseUpCamera__static_init_body(u32, u32, u32, u32) asm("_Z41worldmap__CloseUpCamera__static_init_bodyjjjj");
 void Ti__MG_ALEscape__exec(u32, u32, u32, u32) asm("_Z21Ti__MG_ALEscape__execjjjj");
 typedef s32 (*VFnI)(void*);
@@ -467,13 +467,13 @@ s32 W1675_IsAttach(W1675Obj*) asm("_ZN2YS3OBJ9is_attachEv");
 s32 YS__OBJ__is_jump(W1675Obj*) asm("YS__OBJ__is_jump");
 void dk__Octree__collisionToMap(W1675Vec*) asm("dk__Octree__collisionToMap");
 s32 YS__OBJ__can_land(W1675Obj*) asm("YS__OBJ__can_land");
-void func_00184308(W1675Obj*) asm("func_00184308");
+void YS__OBJ__land(W1675Obj*) asm("YS__OBJ__land");
 void dk__Octree__getOnPolygonInfo(W1675Vec*, W1675Ground*) asm("dk__Octree__getOnPolygonInfo");
 void dk__Octree__getOnPolygonInfo_2(W1675Vec*, W1675Ground*) asm("dk__Octree__getOnPolygonInfo_2");
 void YS__OBJOCC__RIDE__check(s32*, s32) asm("YS__OBJOCC__RIDE__check");
-void func_001841f0(W1675Obj*) asm("func_001841f0");
+void YS__OBJ__fall(W1675Obj*) asm("YS__OBJ__fall");
 W1675Vec YS__OBJ__calc_land_movement(W1675Obj*, const W1675Vec&) asm("YS__OBJ__calc_land_movement");
-W1675Collider* func_001cecc8(void) asm("func_001cecc8");
+W1675Collider* YS__LIGHTCYCLE__get_request_arg(void) asm("YS__LIGHTCYCLE__get_request_arg");
 W1675Vec YS__OBJ__get_dir(W1675Obj*) asm("YS__OBJ__get_dir");
 f32 fabsf(f32) asm("fabsf");
 s32 YS__OBJ__is_straddle(W1675Obj*) asm("YS__OBJ__is_straddle");
@@ -502,7 +502,7 @@ void YS__OBJ__move_at_bg(W1675Obj* self, W1675Vec acc, W1675Vec a, W1675Vec b)
             self->flags600 &= ~1ULL;
             mv = YS__OBJ__calc_land_movement(self, acc + a);
             if (self->flags58C & 4) {
-                W1675Collider* c = func_001cecc8();
+                W1675Collider* c = YS__LIGHTCYCLE__get_request_arg();
                 if (c) {
                     if (!c->vt->hit(c, self->pos + mv)) {
                         W1675Vec n = YS__OBJ__get_dir(self);
@@ -532,7 +532,7 @@ void YS__OBJ__move_at_bg(W1675Obj* self, W1675Vec acc, W1675Vec a, W1675Vec b)
         self->pos = self->hitPos;
         self->pos.w = 1.0f;
         if (W1675_CtlHold(self) || W1675_Frozen(self) || W1675_CtlBusy(self)) {
-            if (0.0f <= mv.y && YS__OBJ__can_land(self) && !(self->flags600 & (1ULL << 32))) func_00184308(self);
+            if (0.0f <= mv.y && YS__OBJ__can_land(self) && !(self->flags600 & (1ULL << 32))) YS__OBJ__land(self);
         } else if ((self->flags600 & (1ULL << 32)) && !(self->flags160 & 0x800000)) {
             self->dir = acc;
             len = self->dir.normalize() / D_00349e10;
@@ -540,7 +540,7 @@ void YS__OBJ__move_at_bg(W1675Obj* self, W1675Vec acc, W1675Vec a, W1675Vec b)
             if (len < 8.0f) k = len; else k = 8.0f;
             self->dir *= k;
             self->dir.w = 1.0f;
-            func_001841f0(self);
+            YS__OBJ__fall(self);
         }
         dk__Octree__getOnPolygonInfo(&self->prevPos, &self->ground);
         self->x810 = 0;
@@ -648,7 +648,7 @@ struct Sub184vt { u8 pad[16]; void (*f16)(void*, Obj184*); };
 struct Sub184 { Sub184vt* vt; };
 struct Obj184 { Obj184vt* vt; u8 p4[8]; Sub184* f12; u8 p16[248]; u32 flags; u8 p268[500]; u8 f768[388]; void* f1156; };
 
-void func_001841f0(Obj184* o) {
+void YS__OBJ__fall(Obj184* o) {
     o->flags &= ~0x04000000;
     YS__ACT__callback(o->f768, 1, 0, 0);
     if (!(o->flags & 0x04000000) && o->f1156) func_0016cce8(o->f1156, 13, 0, 0, 0);
@@ -696,7 +696,7 @@ struct Obj { OFn* vt; u8 p4[8]; Ctl* ctl; u8 p16[248]; u32 f264; u8 p268[500]; u
 void YS__ACT__callback(void*, s32, s32, s32) asm("YS__ACT__callback");
 void func_0016cce8(void*, s32, s32, s32, s32) asm("func_0016cce8");
 
-void func_00184308(Obj* o)
+void YS__OBJ__land(Obj* o)
 {
     o->f264 &= ~0x08000000;
     YS__ACT__callback(o->sub768, 2, 0, 0);
@@ -838,7 +838,7 @@ u32 kn__MotionPrototype0__calcLimitValue(u32 out, u32 a1, f32 t, f32 s)
 namespace o15 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 u32 vram_block_table_fill(s32, s32, u32, u32) asm("_Z21vram_block_table_filljjjj");
-void wtarget_002e2e50(u32, u32, u32, u32) asm("_Z16wtarget_002e2e50jjjj");
+void Ti__MG_EHSidecar__static_init_body(u32, u32, u32, u32) asm("_Z34Ti__MG_EHSidecar__static_init_bodyjjjj");
 struct Obj;
 typedef void (*ObjFn)(Obj*, ...);
 struct Obj {

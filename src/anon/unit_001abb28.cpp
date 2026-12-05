@@ -635,7 +635,7 @@ L_state1:
 
 namespace w96 {
 void YS__WINDOW__WINDOW(u32, u32, u32, u32, u32, u32, u32) asm("YS__WINDOW__WINDOW");
-void func_002395b8(u32) asm("func_002395b8");
+void YI__SEQUENCE__SEQUENCE_base(u32) asm("YI__SEQUENCE__SEQUENCE_base");
 void YS__TURNPAGE__ctor(u32) asm("YS__TURNPAGE__ctor");
 void ys_window_tail_ctor(u32) asm("ys_window_tail_ctor");
 void func_00239700(u32) asm("func_00239700");
@@ -655,7 +655,7 @@ void YS__WINDOW_BASE__ctor_base(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5
     YsWindowBase* w = (YsWindowBase*)self;
     YS__WINDOW__WINDOW(self, a1, a2, a3, a4, a5, a6);
     w->win.vt = D_00350bb0;
-    func_002395b8((u32)&w->frame);
+    YI__SEQUENCE__SEQUENCE_base((u32)&w->frame);
     w->kind = kind;
     w->frame.vt = D_0034e8a8;
     YS__TURNPAGE__ctor((u32)&w->turnpage);
@@ -682,7 +682,7 @@ void YS__WINDOW_BASE__ctor_base(u32 self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5
 
 namespace w97 {
 void YS__WINDOW__WINDOW(u8*, u32, u32, u32, s32, u32, u32) asm("YS__WINDOW__WINDOW");
-void func_002395b8(u8*) asm("func_002395b8");
+void YI__SEQUENCE__SEQUENCE_base(u8*) asm("YI__SEQUENCE__SEQUENCE_base");
 void YS__TURNPAGE__ctor(u8*) asm("YS__TURNPAGE__ctor");
 void ys_window_tail_ctor(u8*) asm("ys_window_tail_ctor");
 void func_00239700(u8*) asm("func_00239700");
@@ -698,7 +698,7 @@ void YS__WINDOW_BASE__WINDOW_BASE(u8* p, u32 a1, u32 a2, u32 a3, s32 a4, u32 a5,
 void YS__WINDOW_BASE__WINDOW_BASE(YsWindowBase* p, u32 a1, u32 a2, u32 a3, s32 a4, u32 a5, u32 a6, u32 kind) {
     YS__WINDOW__WINDOW((u8*)p, a1, a2, a3, a4, a5, a6);
     p->win.vt = D_00350bb0;
-    func_002395b8((u8*)&p->frame);
+    YI__SEQUENCE__SEQUENCE_base((u8*)&p->frame);
     p->kind = kind;
     p->frame.vt = D_0034e8a8;
     YS__TURNPAGE__ctor((u8*)&p->turnpage);

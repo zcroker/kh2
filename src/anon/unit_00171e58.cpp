@@ -1295,9 +1295,9 @@ void func_00173710(BD_VALUE* bd) {
 void YS__COLLISION_FLAG__enable(u8*, s32) asm("YS__COLLISION_FLAG__enable");
 void func_00173740(BD_VALUE* bd) asm("func_00173740");
 void func_00173740(BD_VALUE* bd) { YS__COLLISION_FLAG__enable(((YsTrapRef*)bd[0].p)->obj->coll_flag_47c, bd[1].i); }
-void func_0019f4b8(u8*, s32) asm("func_0019f4b8");
+void bitset_set_bit_off4(u8*, s32) asm("bitset_set_bit_off4");
 void func_00173768(BD_VALUE* bd) asm("func_00173768");
-void func_00173768(BD_VALUE* bd) { func_0019f4b8(((YsTrapRef*)bd[0].p)->obj->coll_flag_47c, bd[1].i); }
+void func_00173768(BD_VALUE* bd) { bitset_set_bit_off4(((YsTrapRef*)bd[0].p)->obj->coll_flag_47c, bd[1].i); }
 void bitpair_clear(u8*, s32) asm("bitpair_clear");
 void func_00173790(BD_VALUE* bd) asm("func_00173790");
 void func_00173790(BD_VALUE* bd) { bitpair_clear(((YsTrapRef*)bd[0].p)->obj->coll_flag_47c, bd[1].i); }
@@ -1470,9 +1470,9 @@ u32 trap_obj_check_flag(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00173bc0 gap
 namespace g00173bc0 {
 static inline bool test(u32 v, u32 m) { return (v & m) != 0; }
-void func_0017ec80(u8*) asm("func_0017ec80");
+void YS__MOTION__clear_hook(u8*) asm("YS__MOTION__clear_hook");
 void func_00173bc0(BD_VALUE* bd) asm("func_00173bc0");
-void func_00173bc0(BD_VALUE* bd) { func_0017ec80((u8*)&((YsTrapRef*)bd[0].p)->obj->motion); }
+void func_00173bc0(BD_VALUE* bd) { YS__MOTION__clear_hook((u8*)&((YsTrapRef*)bd[0].p)->obj->motion); }
 void func_00173be0(BD_VALUE* bd) asm("func_00173be0");
 void func_00173be0(BD_VALUE* bd) { bd->i = ((YsTrapRef*)bd[0].p)->obj->motion.field_4 != 0; }
 void func_00173bf8(BD_VALUE* bd) asm("func_00173bf8");
@@ -2333,9 +2333,9 @@ void func_00174be8(u32 a0) {
 
 // ---- 00174c30 from src/ys/traps.cpp
 namespace n00174c30 {
-void func_00226e60(u32) asm("func_00226e60");
+void sa__EVENT__request_end(u32) asm("sa__EVENT__request_end");
 void trap_camera_apply_pos(BD_VALUE* bd) asm("_ZN2YS21trap_camera_apply_posEP8BD_VALUE");
-void trap_camera_apply_pos(BD_VALUE* bd) { func_00226e60((s32)(bd->i != 0)); }
+void trap_camera_apply_pos(BD_VALUE* bd) { sa__EVENT__request_end((s32)(bd->i != 0)); }
 }  // namespace n00174c30
 
 // ---- 00174c50 gap
@@ -2494,12 +2494,12 @@ void trap_unit_enable(BD_VALUE* bd) { YS_UNIT_GROUP_Enable(bd->i); }
 
 // ---- 00174f88 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n00174f88 {
-u32 func_0019abe8(u32, u32, u32, u32) asm("_Z13func_0019abe8jjjj");
+u32 unit_group_sum_remaining(u32, u32, u32, u32) asm("_Z24unit_group_sum_remainingjjjj");
 u32 func_00174f88(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00174f88jjjj");
 u32 func_00174f88(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r16 = r4;
-    r2 = func_0019abe8(r4, r5, r6, r7);
+    r2 = unit_group_sum_remaining(r4, r5, r6, r7);
     *(u32*)((u32)r16 + (s32)(0)) = r2;
     return r2;
 }
@@ -2689,11 +2689,11 @@ void YS__trap_prize_appear_num(BD_VALUE* bd) {
 
 // ---- 00175350 gap
 namespace g00175350 {
-void func_001da2b8(s32, s32) asm("func_001da2b8");
+void YS__PRIZE_KIND16__Appear(s32, s32) asm("YS__PRIZE_KIND16__Appear");
 void func_00175350(BD_VALUE* bd) asm("func_00175350");
 void func_00175350(BD_VALUE* bd) {
     s32 a = bd[0].i;
-    func_001da2b8(a, bd[1].i);
+    YS__PRIZE_KIND16__Appear(a, bd[1].i);
 }
 }  // namespace g00175350
 

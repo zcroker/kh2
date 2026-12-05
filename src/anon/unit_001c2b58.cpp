@@ -75,8 +75,8 @@ void YS__HITMARK__Add(void* x) {
 namespace n001c2c98 {
 void YS__ENEMYBASE__ENEMYBASE_base(void*) asm("YS__ENEMYBASE__ENEMYBASE_base");
 extern u8 D_00351468[] asm("D_00351468");
-void func_001c2c98(u8* p) asm("func_001c2c98");
-void func_001c2c98(u8* p) {
+void YS__OBJTYPE23__ctor_base(u8* p) asm("YS__OBJTYPE23__ctor_base");
+void YS__OBJTYPE23__ctor_base(u8* p) {
     YS__ENEMYBASE__ENEMYBASE_base(p);
     *(void**)p = D_00351468;
     *(u32*)(p + 0x588) |= 0x200000;
@@ -88,8 +88,8 @@ void func_001c2c98(u8* p) {
 namespace n001c2ce8 {
 void YS__ENEMYBASE__ENEMYBASE_base(void*) asm("YS__ENEMYBASE__ENEMYBASE_base");
 extern u8 D_00351468[] asm("D_00351468");
-void func_001c2ce8(u8* p) asm("func_001c2ce8");
-void func_001c2ce8(u8* p) {
+void YS__OBJTYPE23__ctor(u8* p) asm("YS__OBJTYPE23__ctor");
+void YS__OBJTYPE23__ctor(u8* p) {
     YS__ENEMYBASE__ENEMYBASE_base(p);
     *(void**)p = D_00351468;
     *(u32*)(p + 1416) |= 0x200000;
@@ -111,8 +111,8 @@ namespace n001c2d48 {
 void bsearch(u32, void*, u32, u32, void*) asm("bsearch");
 extern u32* D_01d49558 asm("D_01d49558");
 extern u8 D_00320c08 asm("D_00320c08");
-void func_001c2d48(u32 a) asm("func_001c2d48");
-void func_001c2d48(u32 a) {
+void sklt_find(u32 a) asm("sklt_find");
+void sklt_find(u32 a) {
     u32* p = D_01d49558;
     bsearch(a, p + 2, p[1], 8, &D_00320c08);
 }

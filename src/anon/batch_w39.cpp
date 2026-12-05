@@ -109,7 +109,7 @@ void YS__ACT__Init(void);
 extern u8 D_00350378;
 extern u8 D_00350379;
 extern u32 D_01c61b40;
-u32 func_00198d20(int);
+u32 signal_hook_get_f14(int);
 void YS__EVENT__Init(void);  // 0x00196b88: definition moved into src/anon/unit_00195d00.cpp
 
 // --- 00196e98
@@ -128,7 +128,7 @@ void func_00105110(void*);
 // --- 001aea00
 // Constructor: base ctor, vtable, flags and a sub-object's defaults.
 extern void* D_00350ce0[];
-void func_00185b00(u8*);
+void YS__ENEMY__ENEMY_base(u8*);
 void func_001aea00(u8* p);  // 0x001aea00: definition moved into src/anon/unit_001ada38.cpp
 
 // --- 001afe70

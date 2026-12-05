@@ -115,7 +115,7 @@ struct NoTail { ~NoTail() {} };
 void ppp_init_dma_subsystems(u32, u32, u32, u32);
 void pppCreateHeap(Obj6*, u32, u32);
 void sceVu0UnitMatrix(void*);  // vu_store_w_splat
-void func_001e2b50(u32, u32);
+void ppp_set_packet_buffer(u32, u32);
 void ppp_timer0_start(void);
 // Stores the draw parameters into the global state block, then resets and starts the pass.
 void pppInitPartRender(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, u32 t3, Arg4 s0, u32 s1, u32 s2, u64 c,
@@ -169,7 +169,7 @@ struct ListCur {
 extern "C" {
 s32 test_bit_field32(ListCur*, s32);  // test_bit_field32
 // Moves the cursor up one entry (scrolling / wrapping), skipping entries the check accepts.
-s32 func_00289d28(ListCur* o, s16* cur, s16* top);  // 0x00289d28: definition moved into src/anon/unit_00288b00.cpp
+s32 select_cursor_prev_enabled(ListCur* o, s16* cur, s16* top);  // 0x00289d28: definition moved into src/anon/unit_00288b00.cpp
 }
 
 struct JmSrc { u8 pad[18]; u16 f18; u16 f20; };
@@ -227,7 +227,7 @@ struct CamIn { u8 pad[12]; f32 f12; };
 extern "C" {
 extern void* D_00361f60;
 extern f32 D_00349e10;
-s32 func_002d5cc8(void*);
+s32 Ti__MGOarashiPlayer__is_attack_move_bit0(void*);
 CamP* func_002d1878(void*);
 QV Ti__MGOarashiPlayer__get_attack_dir(void*);
 QV Ti__MGOarashi__obj_calc_inertia(void*, void*, f32, f32);

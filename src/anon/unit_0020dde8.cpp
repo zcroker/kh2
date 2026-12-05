@@ -154,8 +154,8 @@ extern Pkt20 D_01da8c40 asm("D_01da8c40");
 extern u8 D_00359150[] asm("D_00359150");
 extern void* D_003591c8 asm("D_003591c8");
 /*TARGET 0020dff0*/
-void func_0020dff0(void*) asm("_Z13func_0020dff0Pv");
-void func_0020dff0(void*)
+void gs_send_fogcol(void*) asm("_Z14gs_send_fogcolPv");
+void gs_send_fogcol(void*)
 {
     u128 save = D_01da8c40.tag;
     D_01da8c40.tag = 0x70000008;
@@ -179,8 +179,8 @@ extern u64 D_01da8c40[] asm("D_01da8c40");
 // GIF packet: 128-bit tag, GIFtag (NLOOP=1, EOP, NREG=2, REGS=A+D,A+D), two A+D pairs.
 struct Pkt_w1772 { u128 tag; u64 a; u64 b; u64 c[4]; };
 /*TARGET 0020e0a0*/
-void func_0020e0a0(void) asm("func_0020e0a0");
-void func_0020e0a0(void) {
+void gs_resend_cached_ad_pairs(void) asm("gs_resend_cached_ad_pairs");
+void gs_resend_cached_ad_pairs(void) {
     Pkt_w1772 k;
     k.tag = 0x70000003;
     u64* p = &k.a;
@@ -238,8 +238,8 @@ void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 void func_003058a0(s32) asm("func_003058a0");
 void sceGsExecLoadImage(B1882*, u8*) asm("sceGsExecLoadImage");
 /*TARGET 0020e198*/
-void func_0020e198(O1882* o) asm("func_0020e198");
-void func_0020e198(O1882* o) {
+void gs_load_texture_image_and_clut(O1882* o) asm("gs_load_texture_image_and_clut");
+void gs_load_texture_image_and_clut(O1882* o) {
     T1882* t = &o->t;
     u8* p = 0;
     B1882 a, b;

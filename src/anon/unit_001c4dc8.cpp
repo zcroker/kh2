@@ -5,14 +5,14 @@
 // ---- 001c4dc8 gap: message handler (75 = hit)
 namespace n001c4dc8 {
 u32 get_global_byte_35d60c(void) asm("_Z22get_global_byte_35d60cjjjj");
-void func_001c42c0(void) asm("func_001c42c0");
+void YS__DEADREQUEST__process_next(void) asm("YS__DEADREQUEST__process_next");
 s32 global_pair_diff(void) asm("global_pair_diff");
 void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 extern s32 D_00351608 asm("D_00351608");
 void func_001c4dc8(void* o, s32 msg) asm("func_001c4dc8");
 void func_001c4dc8(void* o, s32 msg) {
     if (msg == 75 && get_global_byte_35d60c()) {
-        func_001c42c0();
+        YS__DEADREQUEST__process_next();
         D_00351608++;
         if (global_pair_diff() == 0) YS__SIGNAL__Call(157, 0);
     }

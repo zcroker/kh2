@@ -101,8 +101,8 @@ u32 Ts__ACTION_DICE__jump(u32, u32, u32, u32) asm("Ts__ACTION_DICE__jump");
 
 // 002e9988: _GLOBAL__I_ stub, now made by gcc in src/sugi/flare.cpp
 
-u32 func_002eab70(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002eab70");
-u32 func_002eab70(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ts__ACTION_DICE__jump_slot(u32 a0, u32 a1, u32 a2, u32 a3) asm("Ts__ACTION_DICE__jump_slot");
+u32 Ts__ACTION_DICE__jump_slot(u32 a0, u32 a1, u32 a2, u32 a3) {
     return Ts__ACTION_DICE__jump(a1, a2, a2, a3);
 }
 }  // namespace n002eab70
@@ -119,8 +119,8 @@ struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 extern f32 D_00363440 asm("D_00363440");
 // Returns (o+16) scaled by D_00363440 (VU0).
-Q16* func_002eaba8(Q16* ret, u32, u8* o) asm("func_002eaba8");
-Q16* func_002eaba8(Q16* ret, u32, u8* o) {
+Q16* Ts__ACTION_DICE__calc_movement(Q16* ret, u32, u8* o) asm("Ts__ACTION_DICE__calc_movement");
+Q16* Ts__ACTION_DICE__calc_movement(Q16* ret, u32, u8* o) {
     Q16 t;
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)\n\t.set reorder"
         : : "r"(&t), "r"(o + 16), "f"(D_00363440) : "$8", "memory");

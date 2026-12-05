@@ -123,7 +123,7 @@ void PrizeAppear(u8* obj, s32 n)
     }
 }
 
-s32 func_001cc310(O1cc220* p, void* target);
+s32 YS__PRIZE_CA__on_get(O1cc220* p, void* target);
 
 // Find the first object in range that can be targeted and hand it over.
 s32 YS__PRIZE_CA___OVR_check_get(void* self, void* target)
@@ -139,11 +139,11 @@ s32 YS__PRIZE_CA___OVR_check_get(void* self, void* target)
         if (c1cc220_00186ce8(p)) continue;
         if (YS__BTLOBJ__is_reflect_motion(p)) continue;
         if (!YS__PRIZEEFFECT__can_get(target, p, D_0036d4a8, 0.0f)) continue;
-        return func_001cc310(p, target);
+        return YS__PRIZE_CA__on_get(p, target);
     }
 }
 
-s32 func_001cc310(O1cc220* o, void* b)
+s32 YS__PRIZE_CA__on_get(O1cc220* o, void* b)
 {
     YS__PRIZEEFFECT__get(b, o, 0);
     (*(s32*)((u8*)o + 0xac8))++;

@@ -305,8 +305,8 @@ void func_001cec28() {
 
 // ---- 001cec70 from src/anon/auto80_199_queue.cpp
 namespace n001cec70 {
-void func_001cec70(u32 a0, u32 a1, u32 a2) asm("_Z13func_001cec70jjj");
-void func_001cec70(u32 a0, u32 a1, u32 a2) {
+void YS__LIGHTCYCLE__request(u32 a0, u32 a1, u32 a2) asm("_Z23YS__LIGHTCYCLE__requestjjj");
+void YS__LIGHTCYCLE__request(u32 a0, u32 a1, u32 a2) {
     u32 p = D_003521d0;
     if (p == 0) {
         return;
@@ -339,8 +339,8 @@ void func_001cec70(u32 a0, u32 a1, u32 a2) {
 // ---- 001cecc8 from src/anon/tiny_auto80_queue.cpp
 namespace n001cecc8 {
 extern u8  D_00350000 asm("D_00350000");
-u32 func_001cecc8() asm("_Z13func_001cecc8v");
-u32 func_001cecc8() {
+u32 YS__LIGHTCYCLE__get_request_arg() asm("_Z31YS__LIGHTCYCLE__get_request_argv");
+u32 YS__LIGHTCYCLE__get_request_arg() {
     LightCycle* v0 = *(LightCycle**)((u8*)&D_00350000 + 8656u);
     s32 t6;
     s32 t7;

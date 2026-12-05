@@ -1372,8 +1372,8 @@ struct Obj1e2 {
     ~Obj1e2() { ryj__LAST_XEMNUS_LASER__ExecTaskFinalizer(this); }
 };
 /*TARGET 001e2898*/
-void func_001e2898(Obj1e2* p) asm("func_001e2898");
-void func_001e2898(Obj1e2* p) { p->~Obj1e2(); }
+void ryj__LAST_XEMNUS_LASER__dtor(Obj1e2* p) asm("ryj__LAST_XEMNUS_LASER__dtor");
+void ryj__LAST_XEMNUS_LASER__dtor(Obj1e2* p) { p->~Obj1e2(); }
 }  // namespace n001e2898
 
 // 001e2938 (was src/anon/auto80_199_queue.cpp)
@@ -1393,7 +1393,7 @@ void ryj__LAST_XEMNUS_LASER__ExecTask(u32 a0) {
 // 001e2998 (was src/anon/batch_w31.cpp)
 namespace n001e2998 {
 extern void* D_00352bd0 asm("D_00352bd0");
-void func_001e2898(void*) asm("func_001e2898");
+void ryj__LAST_XEMNUS_LASER__dtor(void*) asm("ryj__LAST_XEMNUS_LASER__dtor");
 void func_00105110(void*) asm("func_00105110");
 /*TARGET 001e2998*/
 // 0x001dc018: definition moved into src/anon/unit_001dbfd8.cpp
@@ -1404,7 +1404,7 @@ void ryj__LAST_XEMNUS_LASER__destroy_instance(void) asm("ryj__LAST_XEMNUS_LASER_
 void ryj__LAST_XEMNUS_LASER__destroy_instance(void) {
     void* o = D_00352bd0;
     if (o) {
-        func_001e2898(o);
+        ryj__LAST_XEMNUS_LASER__dtor(o);
         func_00105110(o);
     }
     D_00352bd0 = 0;
@@ -1526,10 +1526,10 @@ extern u32 D_01d9eab0 asm("D_01d9eab0");
 /*TARGET 001e2b50*/
 // 0x001d56f0: definition moved into src/anon/unit_001d4f40.cpp
 
-void func_001e2b50(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_001e2b50jjjj");
+void ppp_set_packet_buffer(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z21ppp_set_packet_bufferjjjj");
 // 0x001d56f0: definition moved into src/anon/unit_001d4f40.cpp
 
-void func_001e2b50(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; D_01d9eaac = a0; D_01d9eab0 = a1; }
+void ppp_set_packet_buffer(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; D_01d9eaac = a0; D_01d9eab0 = a1; }
 }  // namespace n001e2b50
 
 // 001e2b68 (was src/anon/tiny.cpp)
@@ -2622,10 +2622,10 @@ u32 dpd_setup(u32, u32, u32, u32) asm("_Z9dpd_setupjjjj");
 /*TARGET 001e51f0*/
 // 0x001d7c00: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_001e51f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001e51f0jjjj");
+u32 dpd_setup_and_set_current(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25dpd_setup_and_set_currentjjjj");
 // 0x001d7c00: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_001e51f0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 dpd_setup_and_set_current(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
     r16 = r4;
     r2 = dpd_setup(r4, r5, r6, r7);
@@ -3227,8 +3227,8 @@ void ppp_dec_all_timers(void) asm("ppp_dec_all_timers");
 struct S354690 { u32 a; s32 b; };
 extern S354690 D_00354690 asm("D_00354690");
 /*TARGET 001e6250*/
-void func_001e6250(void) asm("func_001e6250");
-void func_001e6250(void) {
+void ppp_dec_timers_and_reset_current(void) asm("ppp_dec_timers_and_reset_current");
+void ppp_dec_timers_and_reset_current(void) {
     ppp_dec_all_timers();
     D_00354690.a = 0;
     D_00354690.b = -1;
@@ -3276,8 +3276,8 @@ extern char D_0036e9d0[] asm("D_0036e9d0");
 void printf(const char*, ...) asm("printf");
 void ppp_part_dec_timers(Part1e6280*) asm("ppp_part_dec_timers");
 void dpd_set_object_data(Part1e6280*) asm("dpd_set_object_data");
-void func_001e8bb8(Part1e6280*) asm("func_001e8bb8");
-s32 func_001e8c28(Part1e6280*, s32) asm("func_001e8c28");
+void ppp_mng_exec_and_draw(Part1e6280*) asm("ppp_mng_exec_and_draw");
+s32 pppRunPart(Part1e6280*, s32) asm("pppRunPart");
 void ppp_part_mng_free_all(Part1e6280*) asm("ppp_part_mng_free_all");
 static inline void timeEnd1e6280(PartTime1e6280* t)
 {
@@ -3323,8 +3323,8 @@ s32 pppPartCalc(Part1e6280* p, s32 force)
         p->stopB = 0;
         stop = 0;
         s32 z; while ((z = p->steps <= 0) < 1) {
-            func_001e8bb8(p);
-            if (func_001e8c28(p, 0)) {
+            ppp_mng_exec_and_draw(p);
+            if (pppRunPart(p, 0)) {
                 ppp_part_mng_free_all(p);
                 stop = 1;
                 ret = 0;
@@ -3334,8 +3334,8 @@ s32 pppPartCalc(Part1e6280* p, s32 force)
         }
         if (!stop) {
             for (p->acc -= 2.0f; 2.0f <= p->acc; p->acc -= 2.0f) {
-                func_001e8bb8(p);
-                if (func_001e8c28(p, 0)) {
+                ppp_mng_exec_and_draw(p);
+                if (pppRunPart(p, 0)) {
                     ppp_part_mng_free_all(p);
                     stop = 1;
                     ret = 0;
@@ -3343,10 +3343,10 @@ s32 pppPartCalc(Part1e6280* p, s32 force)
                 }
             }
         }
-        if (!stop) func_001e8bb8(p);
+        if (!stop) ppp_mng_exec_and_draw(p);
     } else {
         p->stopB = 1;
-        func_001e8bb8(p);
+        ppp_mng_exec_and_draw(p);
     }
     D_00354690.id = p->id;
     D_00354690.sub = p->sub;
@@ -3362,8 +3362,8 @@ done:
 // 001e65c8 (was src/anon/misc_1.cpp)
 namespace n001e65c8 {
 /*TARGET 001e65c8*/
-void func_001e65c8(void* self) asm("_Z13func_001e65c8Pv");
-void func_001e65c8(void* self) {}
+void ppp_part_calc_end_nop(void* self) asm("_Z21ppp_part_calc_end_nopPv");
+void ppp_part_calc_end_nop(void* self) {}
 }  // namespace n001e65c8
 
 // 001e65d0 (was src/anon/batch_w42.cpp)
@@ -3395,10 +3395,10 @@ void ppp_vram_restore(void)
 // 001e6630 (was src/anon/tiny.cpp)
 namespace n001e6630 {
 // alloc_aligned16
-void func_0020dff0(void*) asm("_Z13func_0020dff0Pv");
+void gs_send_fogcol(void*) asm("_Z14gs_send_fogcolPv");
 /*TARGET 001e6630*/
-void func_001e6630(BD_VALUE* bd) asm("_Z13func_001e6630P8BD_VALUE");
-void func_001e6630(BD_VALUE* bd) { func_0020dff0(bd); }
+void ppp_send_fogcol(BD_VALUE* bd) asm("_Z15ppp_send_fogcolP8BD_VALUE");
+void ppp_send_fogcol(BD_VALUE* bd) { gs_send_fogcol(bd); }
 }  // namespace n001e6630
 
 // 001e6648 (was src/anon/batch_w17.cpp)
@@ -3406,13 +3406,13 @@ namespace n001e6648 {
 extern u32 D_01d9e6b4 asm("D_01d9e6b4");
 extern u8 D_01d9e6b0 asm("D_01d9e6b0");
 void ppp_vram_restore(void) asm("ppp_vram_restore");
-void func_001e6630(void) asm("func_001e6630");
+void ppp_send_fogcol(void) asm("ppp_send_fogcol");
 void func_0021c9b0(void) asm("func_0021c9b0");
 /*TARGET 001e6648*/
 void pppInitDraw(void) asm("pppInitDraw");
 void pppInitDraw(void) {
     ppp_vram_restore();
-    func_001e6630();
+    ppp_send_fogcol();
     func_0021c9b0();
     D_01d9e6b4 = 0;
     D_01d9e6b0 = 0;
@@ -3487,7 +3487,7 @@ extern char D_0036e9c0[] asm("D_0036e9c0");
 extern char D_0036e9d0[] asm("D_0036e9d0");
 void printf(const char*, ...) asm("printf");
 void dpd_set_object_data(Part1e66e8*) asm("dpd_set_object_data");
-s32 func_001e8c28(Part1e66e8*, s32) asm("func_001e8c28");
+s32 pppRunPart(Part1e66e8*, s32) asm("pppRunPart");
 void ppp_part_mng_free_all(Part1e66e8*) asm("ppp_part_mng_free_all");
 void ppp_vcache_alloc_tex(u8*, Part1e66e8*) asm("ppp_vcache_alloc_tex");
 void ppp_vcache_alloc_clut(u8*, Part1e66e8*) asm("ppp_vcache_alloc_clut");
@@ -3544,7 +3544,7 @@ s32 pppPartDraw(Part1e66e8* p)
         s32 same = 0;
         if (D_00354690.id == p->id) same = D_00354690.sub == p->sub;
         if (!same) dpd_set_object_data(p);
-        if (func_001e8c28(p, 0)) {
+        if (pppRunPart(p, 0)) {
             ppp_part_mng_free_all(p);
             ret = 0;
         }
@@ -3576,7 +3576,7 @@ s32 pppPartDraw(Part1e66e8* p)
         timeStart1e66e8(t);
         D_01d9eaa8 = 0;
         D_01d9eaa4 = D_01d9eaac;
-        if (func_001e8c28(p, 1)) {
+        if (pppRunPart(p, 1)) {
             ppp_part_mng_free_all(p);
             ret = 0;
         }
@@ -3809,7 +3809,7 @@ void ppp_init_dma_subsystems(u32, u32, u32, u32) asm("ppp_init_dma_subsystems");
 void pppCreateHeap(Obj6*, u32, u32) asm("pppCreateHeap");
 void sceVu0UnitMatrix(void*) asm("sceVu0UnitMatrix");
 // vu_store_w_splat
-void func_001e2b50(u32, u32) asm("func_001e2b50");
+void ppp_set_packet_buffer(u32, u32) asm("ppp_set_packet_buffer");
 void ppp_timer0_start(void) asm("ppp_timer0_start");
 /*TARGET 001e6d38*/
 // Stores the draw parameters into the global state block, then resets and starts the pass.
@@ -3847,7 +3847,7 @@ void pppInitPartRender(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, u
     sceVu0UnitMatrix(D_01d9ea40);  // vu_store_w_splat
     D_01d9ea80.q = 0;
     D_01d9ea80.f[3] = 1.0f;
-    func_001e2b50(a2, a3);
+    ppp_set_packet_buffer(a2, a3);
     ppp_timer0_start();
 }
 }  // namespace n001e6d38
@@ -4303,8 +4303,8 @@ namespace n001e7810 {
 typedef void (*Fn1e7810)(u8*);
 struct O1e7810 { u8 pad[100]; s32 n; u8 pad2[16]; u8** tbl; };
 /*TARGET 001e7810*/
-void func_001e7810(O1e7810* p) asm("func_001e7810");
-void func_001e7810(O1e7810* p) {
+void ppp_mng_run_handlers_slot16(O1e7810* p) asm("ppp_mng_run_handlers_slot16");
+void ppp_mng_run_handlers_slot16(O1e7810* p) {
     for (s32 i = 0; i < p->n; i++) {
         u8* x = p->tbl[i];
         if (((PppHandler*)x)->fn) ((PppHandler*)x)->fn((u8*)p);
@@ -4337,8 +4337,8 @@ typedef void (*VFnP)(void*);
 struct Obj1e7 { u8 _0[24]; VFnP fn; };
 struct Mgr1e7 { u8 _0[100]; s32 n; u8 _68[16]; Obj1e7** objs; };
 /*TARGET 001e78e0*/
-void func_001e78e0(Mgr1e7* p) asm("func_001e78e0");
-void func_001e78e0(Mgr1e7* p) {
+void ppp_mng_run_handlers_slot24(Mgr1e7* p) asm("ppp_mng_run_handlers_slot24");
+void ppp_mng_run_handlers_slot24(Mgr1e7* p) {
     for (s32 i = 0; i < p->n; i++) {
         Obj1e7* o = p->objs[i];
         if (o->fn) o->fn(p);
@@ -4650,7 +4650,7 @@ struct Obj {
 extern Obj* D_01d9e6e0 asm("D_01d9e6e0");
 extern s32 D_01d9e6e4 asm("D_01d9e6e4");
 Ent* pppAlloc(s32, s32) asm("pppAlloc");
-void func_001e7810(Obj*) asm("func_001e7810");
+void ppp_mng_run_handlers_slot16(Obj*) asm("ppp_mng_run_handlers_slot16");
 /*TARGET 001e8048*/
 void pppStartPart(Obj* o, s32* d, s32 go) asm("pppStartPart");
 void pppStartPart(Obj* o, s32* d, s32 go) {
@@ -4684,7 +4684,7 @@ void pppStartPart(Obj* o, s32* d, s32 go) {
         e->h12 = 0;
         e++;
     }
-    if (go) func_001e7810(o);
+    if (go) ppp_mng_run_handlers_slot16(o);
     o->w98 = 0;
 }
 }  // namespace n001e8048
@@ -4843,7 +4843,7 @@ extern s32 D_01d9ea9c asm("D_01d9ea9c");
 extern s32 D_01d9eab4 asm("D_01d9eab4");
 void ppp_node_run_restart_handlers(Node*) asm("ppp_node_run_restart_handlers");
 void pppAllFreePObject(Node*) asm("pppAllFreePObject");
-void func_001e8e28(Self*, Node*) asm("func_001e8e28");
+void ppp_pobj_run_handlers_and_tick(Self*, Node*) asm("ppp_pobj_run_handlers_and_tick");
 static inline s32& GStop() { return D_01d9ea9c; }
 static inline Dev*& GDev() { return D_01d9e6e0; }
 static inline Node*& GCur() { return D_01d9e6e8; }
@@ -4979,13 +4979,13 @@ void func_001e8558(Self* self, s32 flag)
                 ppp_node_run_restart_handlers(cur);
                 if (hd->x18 == 0) {
                     D_01d9eab4 = 1;
-                    func_001e8e28(self, cur);
+                    ppp_pobj_run_handlers_and_tick(self, cur);
                     D_01d9eab4 = 0;
                     cur->b9e = 1;
                 } else {
                     D_01d9eab4 = 1;
                     while (cur->val < hd->x18)
-                        func_001e8e28(self, cur);
+                        ppp_pobj_run_handlers_and_tick(self, cur);
                     D_01d9eab4 = 0;
                 }
             } else {

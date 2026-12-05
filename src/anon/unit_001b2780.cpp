@@ -929,13 +929,13 @@ extern u8 D_00351100 asm("D_00351100");
 
 // 001d3328: moved to src/anon/unit_001d30b0.cpp
 
-u32 func_001b3bb8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
-                  u32 a7) asm("_Z13func_001b3bb8jjjjjjjj");
+u32 YS__PIERROT__PIERROT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
+                  u32 a7) asm("_Z20YS__PIERROT__PIERROTjjjjjjjj");
 // 0x001a98e8: definition moved into src/anon/unit_001a9130.cpp
 
 // 001d3328: moved to src/anon/unit_001d30b0.cpp
 
-u32 func_001b3bb8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
+u32 YS__PIERROT__PIERROT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
                   u32 a7) {
     u32 s0 = a0;
     u32 r = ((u32 (*)(u32, u32, u32, u32, u32, u32, u32, u32))YS__BTLOBJ__ctor_base)(
@@ -1278,7 +1278,7 @@ struct NoTail { ~NoTail() {} };
 struct Obj1b4 { u8 pad[64]; u32 flags; };
 extern Obj1b4* D_01d48cb0 asm("D_01d48cb0");
 void YS__LIMIT__destroy(Obj1b4*) asm("YS__LIMIT__destroy");
-void func_001b4f40(Obj1b4*) asm("func_001b4f40");
+void YS__LIMIT__dtor2(Obj1b4*) asm("YS__LIMIT__dtor2");
 void func_00105110(void*) asm("func_00105110");
 /*TARGET 001b43e0*/
 // Destroy and free the singleton at D_01d48cb0.
@@ -1290,7 +1290,7 @@ void YS__LIMIT__Finalizer(void) {
         Obj1b4* p = D_01d48cb0;
         if (p) {
             NoTail g; // keeps the free a plain call (no sibcall)
-            func_001b4f40(p);
+            YS__LIMIT__dtor2(p);
             func_00105110(p);
         }
     }
@@ -1372,7 +1372,7 @@ u8* func_0017e668(u32) asm("func_0017e668");
 void YS__LIMIT__dup_vm_func22(u8*, f32) asm("YS__LIMIT__dup_vm_func22");
 void YS__LIMIT__setup(u8*) asm("YS__LIMIT__setup");
 s32 YS__LIMIT__get_cost(u8*) asm("YS__LIMIT__get_cost");
-void func_001b4d10(u8*) asm("func_001b4d10");
+void YS__LIMIT__dup_member_vm_func22(u8*) asm("YS__LIMIT__dup_member_vm_func22");
 void func_001c8d80(void*, s32) asm("func_001c8d80");
 u8* func_001b1928(s32) asm("func_001b1928");
 struct Sub72 {
@@ -1456,7 +1456,7 @@ void func_001b45b0(u8* self, u8* data, u8* owner, f32 scale)
     } else {
         YS__LIMIT__setup(self);
         if (YS__LIMIT__get_cost(self)) {
-            func_001b4d10(self);
+            YS__LIMIT__dup_member_vm_func22(self);
         } else {
             func_001c8d80(&D_00351eb8, 0);
         }
@@ -1488,7 +1488,7 @@ u8* func_0017e668(u32) asm("func_0017e668");
 void YS__LIMIT__dup_vm_func22(u8*, f32) asm("YS__LIMIT__dup_vm_func22");
 void YS__LIMIT__setup(u8*) asm("YS__LIMIT__setup");
 s32 YS__LIMIT__get_cost(u8*) asm("YS__LIMIT__get_cost");
-void func_001b4d10(u8*) asm("func_001b4d10");
+void YS__LIMIT__dup_member_vm_func22(u8*) asm("YS__LIMIT__dup_member_vm_func22");
 void func_001c8d80(void*, s32) asm("func_001c8d80");
 u8* func_001b1928(s32) asm("func_001b1928");
 struct Sub72 {
@@ -1572,7 +1572,7 @@ void YS__LIMIT__LIMIT(u8* self, u8* data, u8* owner, f32 scale)
     } else {
         YS__LIMIT__setup(self);
         if (YS__LIMIT__get_cost(self)) {
-            func_001b4d10(self);
+            YS__LIMIT__dup_member_vm_func22(self);
         } else {
             func_001c8d80(&D_00351eb8, 0);
         }
@@ -1616,7 +1616,7 @@ s32 func_0016d080(s32, s32) asm("func_0016d080");
 s32 func_001708f8(s32, s32) asm("func_001708f8");
 void YS__LIMIT__set_image(Obj*, void*, void*) asm("YS__LIMIT__set_image");
 void YS__LIMIT__set_special_command(Obj*, s32) asm("YS__LIMIT__set_special_command");
-void func_001d1698(void*, s32, s32, s32) asm("func_001d1698");
+void YS__MISSION2D__set_param(void*, s32, s32, s32) asm("YS__MISSION2D__set_param");
 void func_001d16e8(void*, s32, s32) asm("func_001d16e8");
 void YS__MISSION_COUNT__set_param(void*, s32, s32, s32) asm("YS__MISSION_COUNT__set_param");
 void func_001d1d00(void*) asm("func_001d1d00");
@@ -1676,7 +1676,7 @@ void YS__LIMIT__setup(Obj* self, f32 f)
     func_001d16e8(self->sa8, 1, 12);
     {
         s32 i = (s32)f;
-        func_001d1698(self->sa8, i, i, 0);
+        YS__MISSION2D__set_param(self->sa8, i, i, 0);
     }
     YS__MISSION_GAUGE__set(self->sa8, f);
     func_001d1d00(self->sa8);
@@ -1719,8 +1719,8 @@ void YS__LIMIT__set_image(u8* p, u32* out, s8* b) {
 // 001b4d10 (was src/anon/auto80_199_queue.cpp)
 namespace n001b4d10 {
 /*TARGET 001b4d10*/
-void func_001b4d10(u32 a0) asm("_Z13func_001b4d10j");
-void func_001b4d10(u32 a0) {
+void YS__LIMIT__dup_member_vm_func22(u32 a0) asm("_Z31YS__LIMIT__dup_member_vm_func22j");
+void YS__LIMIT__dup_member_vm_func22(u32 a0) {
     u32 s1 = a0;
     u32 s0 = U1B_OBJ(U1B_LIMIT(a0)->member[0])->vm;
     if (s0 != 0) {
@@ -1844,8 +1844,8 @@ void YS__COMBOCOUNTER__dtor(void*) asm("YS__COMBOCOUNTER__dtor");
 void YS__VOICE__dtor_base(void*) asm("YS__VOICE__dtor_base");
 void func_001ddd88(void*) asm("func_001ddd88");
 /*TARGET 001b4f40*/
-void func_001b4f40(u8* p) asm("func_001b4f40");
-void func_001b4f40(u8* p) {
+void YS__LIMIT__dtor2(u8* p) asm("YS__LIMIT__dtor2");
+void YS__LIMIT__dtor2(u8* p) {
     NoTail nt;
     u32* q = (u32*)p;
     s32 i;
@@ -1922,7 +1922,7 @@ double fptodp(f32) asm("fptodp");
 s32 dpcmp(double, double) asm("dpcmp");
 // double_compare
 VB13* func_0016c028__52620(u32) asm("YS__OBJ__get_pos");
-void func_00185e78(Shk13*) asm("func_00185e78");
+void YS__ENEMY__push_out_all(Shk13*) asm("YS__ENEMY__push_out_all");
 u8* func_001050d8(s32) asm("func_001050d8");
 void YS__EVENT__EVENT(u8*, s32, u32) asm("YS__EVENT__EVENT");
 void YS__EVENT__set_camera_target(u8*, u32) asm("YS__EVENT__set_camera_target");
@@ -1953,7 +1953,7 @@ void YS__LIMIT__camera_start(u8* p, s8* id, u8 flag, f32 shake)
         s.c = shake;
         s.d = 0;
         s.pos = *q;
-        func_00185e78(&s);
+        YS__ENEMY__push_out_all(&s);
     }
     u8* o = func_001050d8(176);
     YS__EVENT__EVENT(o, 11, v);
@@ -1970,8 +1970,8 @@ struct W1886Obj {
     inline ~W1886Obj() __attribute__((always_inline));
     static void operator delete(void*) asm("func_00105110");
 };
-void func_001b4f40(W1886Obj*) asm("func_001b4f40");
-inline W1886Obj::~W1886Obj() { func_001b4f40(this); }
+void YS__LIMIT__dtor2(W1886Obj*) asm("YS__LIMIT__dtor2");
+inline W1886Obj::~W1886Obj() { YS__LIMIT__dtor2(this); }
 // 0x0018a670: definition moved into src/anon/unit_00189d38.cpp
 
 extern u32 D_0034f240 asm("D_0034f240");
@@ -2039,7 +2039,7 @@ struct NoTail { ~NoTail() {} };
 struct Obj1b4 { u8 pad[64]; u32 flags; };
 extern Obj1b4* D_01d48cb0 asm("D_01d48cb0");
 void YS__LIMIT__destroy(Obj1b4*) asm("YS__LIMIT__destroy");
-void func_001b4f40(Obj1b4*) asm("func_001b4f40");
+void YS__LIMIT__dtor2(Obj1b4*) asm("YS__LIMIT__dtor2");
 void func_00105110(void*) asm("func_00105110");
 void u_call0_001b5400(void) asm("_Z16u_call0_001b5400v");
 /*TARGET 001b5400*/
@@ -2052,7 +2052,7 @@ void u_call0_001b5400(void) {
         Obj1b4* p = D_01d48cb0;
         if (p) {
             NoTail g;
-            func_001b4f40(p);
+            YS__LIMIT__dtor2(p);
             func_00105110(p);
         }
     }
@@ -2772,8 +2772,8 @@ yes: r = true;
 no: return r;
 }
 /*TARGET 001b60e0*/
-void func_001b60e0(W8021T* t, W8021Owner* o, s32 id, s32 x) asm("func_001b60e0");
-void func_001b60e0(W8021T* t, W8021Owner* o, s32 id, s32 x) {
+void YS__CHANGEFORM__CHANGEFORM(W8021T* t, W8021Owner* o, s32 id, s32 x) asm("YS__CHANGEFORM__CHANGEFORM");
+void YS__CHANGEFORM__CHANGEFORM(W8021T* t, W8021Owner* o, s32 id, s32 x) {
     t->owner = o;
     t->id = id;
     t->x = x;
@@ -2879,8 +2879,8 @@ out:
 // 001b6450 (was src/anon/auto80_199_queue.cpp)
 namespace n001b6450 {
 /*TARGET 001b6450*/
-void func_001b6450(u32 a0) asm("_Z13func_001b6450j");
-void func_001b6450(u32 a0) {
+void YS__CHANGEFORM__release(u32 a0) asm("_Z23YS__CHANGEFORM__releasej");
+void YS__CHANGEFORM__release(u32 a0) {
     u32 s0 = a0;
     u32 p = ((YsChangeForm*)a0)->light;
     if (p != 0) {

@@ -78,13 +78,13 @@ void func_002582f8(void) {
 
 // 00258468 (was unwritten gap)
 namespace n00258468 {
-void func_00258a88(u32) asm("func_00258a88");
+void pause_set_lead_mes(u32) asm("pause_set_lead_mes");
 void func_00102448(u32, s32) asm("func_00102448");
 void Tz__Pause__PauseThread(void) asm("Tz__Pause__PauseThread");
 s32 func_00258630(void) asm("func_00258630");
 void func_00258468(u32 t) asm("func_00258468");
 void func_00258468(u32 t) {
-    func_00258a88(t);
+    pause_set_lead_mes(t);
     func_00102448(t, 1);
     Tz__Pause__PauseThread();
     for (;;) {
@@ -184,7 +184,7 @@ s32 TASK_MANAGER__hasTask(u32, u32) asm("TASK_MANAGER__hasTask");
 void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32) asm("TASK_MANAGER__create_thread");
 void MENU__pauseExit() asm("MENU__pauseExit");
 void Tz__CampMenu__InitPriority() asm("Tz__CampMenu__InitPriority");
-void func_00258a30() asm("func_00258a30");
+void pause_bg_exists() asm("pause_bg_exists");
 void reset_globals_chain() asm("reset_globals_chain");
 s32 func_00287db0() asm("func_00287db0");
 extern u8 D_002586e0[] asm("D_002586e0");
@@ -196,7 +196,7 @@ s32 func_00258630(void) {
     u32 key = (u32)D_002586e0;
     if (TASK_MANAGER__hasTask(list, key)) return 0;
     if (D_0035f06c < 0) {
-        func_00258a30();
+        pause_bg_exists();
         MENU__pauseExit();
         return 1;
     }
@@ -230,7 +230,7 @@ void func_00258ab0() asm("func_00258ab0");
 void pause_run_end_fade_callback() asm("_Z27pause_run_end_fade_callbackv");
 s32 func_0025f568() asm("func_0025f568");
 void func_00258b28(s32) asm("func_00258b28");
-void func_002589b0() asm("func_002589b0");
+void pause_leave_bg() asm("pause_leave_bg");
 
 /*TARGET 002586e0*/
 void func_002586e0(u32 key) asm("func_002586e0");
@@ -277,7 +277,7 @@ void func_002586e0(u32 key) {
         }
         break;
     }
-    if (D_0035f06e < 0) func_002589b0();
+    if (D_0035f06e < 0) pause_leave_bg();
     func_00102448(key, 1);
     campmenu_find_entry(D_0035f06c)->f8();
     D_0035f06c = D_0035f06e;

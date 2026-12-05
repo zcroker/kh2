@@ -6,7 +6,7 @@ u32 kn__Motion__ctor(u32, u32, u32, u32);  // obj_ctor_347b88
 u32 func_00138c10(u32, u32, u32, u32);
 u32 dk__Ft4Base__Ft4Base(u32, u32, u32, u32);
 u32 dk__RectBase__createPacket(u32, u32, u32, u32);
-u32 func_00185b00(u32, u32, u32, u32);
+u32 YS__ENEMY__ENEMY_base(u32, u32, u32, u32);
 u32 YS__SAVERAM_BATTLE__get_partram(u32, u32, u32, u32);
 u32 YS__SAVERAM_BATTLE__get_formram(u32, u32, u32, u32);
 u32 YS__ITEM__MakeMessage(u32, u32, u32, u32);
@@ -116,7 +116,7 @@ u32 YS__CROWD_M_EX760__CROWD_M_EX760(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c
 
 // 0x1c7bc8: moved to src/anon/unit_001c7bc8.cpp
 
-u32 func_001ca678(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ca678: definition moved into src/anon/unit_001ca638.cpp
+u32 YS__PRIZE_KIND7__PRIZE_KIND7(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001ca678: definition moved into src/anon/unit_001ca638.cpp
 
 u32 YS__PRIZE_PO__PRIZE_PO_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001cbb18: definition moved into src/anon/unit_001ca8e0.cpp
 
@@ -136,7 +136,7 @@ u32 YS__PRIZE_TR__PRIZE_TR(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d2850: defi
 
 u32 YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d7458: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_001da1d8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001da1d8: definition moved into src/anon/unit_001d9d00.cpp
+u32 YS__PRIZE_KIND16__PRIZE_KIND16(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001da1d8: definition moved into src/anon/unit_001d9d00.cpp
 
 u32 Tz__MultiSeq__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028e000: moved to src/anon/unit_0028c878.cpp
 

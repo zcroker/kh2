@@ -16,7 +16,7 @@ U31E268_SIZE(SeNode12, 12);
 
 // Object torn down by the big_obj_dtor family (copies of 0x00319fb0 and its derived destructors):
 // vtable at 0, a YS::VOICE member at 0x9bc, two SeNode12 at 0x9dc, the OBJ_ATTACK slots at 0xa08,
-// the member cleared by func_001c0248 at 0xa50 and a YS::VOICE_IOP member at 0xb08.
+// the member cleared by YS__ATTACK_CHECK__dtor at 0xa50 and a YS::VOICE_IOP member at 0xb08.
 struct SeOwner {
     u32 vt;
     u8 pad_4[0x9bc - 0x4];

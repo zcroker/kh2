@@ -59,7 +59,7 @@ namespace n0020e548 {
 void puts(const char*) asm("puts");
 void exit(s32)  asm("exit")__attribute__((noreturn));
 extern char D_00370748[] asm("D_00370748");
-void func_0020e2e8(u32, u8, u16, u32) asm("func_0020e2e8");
+void gs_upload_image_blocks(u32, u8, u16, u32) asm("gs_upload_image_blocks");
 /*TARGET 0020e548*/
 void op_oef2_clut_load(u8* p, u32 b) asm("op_oef2_clut_load");
 void op_oef2_clut_load(u8* p, u32 b) {
@@ -67,7 +67,7 @@ void op_oef2_clut_load(u8* p, u32 b) {
         puts(D_00370748);
         exit(1);
     }
-    func_0020e2e8(*(u32*)(p + 4), p[9], *(u16*)p, b);
+    gs_upload_image_blocks(*(u32*)(p + 4), p[9], *(u16*)p, b);
 }
 }  // namespace n0020e548
 

@@ -578,7 +578,7 @@ void Ti__MGObj__clear_fields(u8* o) {
 namespace n002cff98 {
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 u8 big_obj_dtor(void*) asm("big_obj_dtor");
 extern u8 D_0034ee08[] asm("D_0034ee08");
 /*TARGET 002cff98*/
@@ -590,7 +590,7 @@ u8 Ti__MGObj__dtor_2(u8* o) asm("Ti__MGObj__dtor_2");
 u8 Ti__MGObj__dtor_2(u8* o) {
     *(u8**)o = D_0034ee08;
     YS__OBJ_ATTACK__clear(o + 2568);  // array8_free_slots
-    func_001c0248(o + 2640);
+    YS__ATTACK_CHECK__dtor(o + 2640);
     return big_obj_dtor(o);  // big_obj_dtor
 }
 }  // namespace n002cff98
@@ -605,7 +605,7 @@ struct NoTail { ~NoTail() {} };
 extern u32 D_0034ee08 asm("D_0034ee08");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 002cffe0*/
 // big_obj_dtor
@@ -615,7 +615,7 @@ void Ti__MGObj__dtor(u8* p) {
     NoTail g;
     *(void**)p = &D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
-    func_001c0248(p + 2640);
+    YS__ATTACK_CHECK__dtor(p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
 }
 }  // namespace n002cffe0
@@ -626,7 +626,7 @@ namespace n002d0028 {
 extern u8 D_0034ee08[] asm("D_0034ee08");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 u8 big_obj_dtor(void*) asm("big_obj_dtor");
 // big_obj_dtor
 void func_00105110(void*) asm("func_00105110");
@@ -637,7 +637,7 @@ void Ti__MGObj__dtor_delete(u8* p) asm("Ti__MGObj__dtor_delete");
 void Ti__MGObj__dtor_delete(u8* p) {
     *(void**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
-    func_001c0248(p + 2640);
+    YS__ATTACK_CHECK__dtor(p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
     func_00105110(p);
 }
@@ -1212,7 +1212,7 @@ void YS__UNIT__SetPlayer(u32) asm("YS__UNIT__SetPlayer");
 void YS__VOICE_IOP__dtor(u8*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(u8*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(u8*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(u8*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(u8*) asm("big_obj_dtor");
 // big_obj_dtor
 extern void* D_00362060[] asm("D_00362060");
@@ -1236,7 +1236,7 @@ void u_call4_dtor(u32 a, u32, u32, u32) {
     YS__VOICE_IOP__dtor(p + 2824);
     *(void**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
-    func_001c0248(p + 2640);
+    YS__ATTACK_CHECK__dtor(p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
 }
 }  // namespace n002d0f38
@@ -1255,7 +1255,7 @@ void YS__UNIT__SetPlayer(u32) asm("YS__UNIT__SetPlayer");
 void YS__VOICE_IOP__dtor(u8*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(u8*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(u8*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(u8*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(u8*) asm("big_obj_dtor");
 /*TARGET 002d0fb0*/
 // big_obj_dtor
@@ -1270,7 +1270,7 @@ void Ti__MGPlayer__dtor(u8* p) {
     YS__VOICE_IOP__dtor(p + 2824);
     *(void**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
-    func_001c0248(p + 2640);
+    YS__ATTACK_CHECK__dtor(p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
 }
 }  // namespace n002d0fb0
@@ -1282,7 +1282,7 @@ void YS__UNIT__SetPlayer(s32) asm("YS__UNIT__SetPlayer");
 void YS__VOICE_IOP__dtor(void*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 // big_obj_dtor
 void func_00105110(void*) asm("func_00105110");
@@ -1301,7 +1301,7 @@ void YS__OBJ__VTABLE_MGPlayer___delete(u8* o) {
     YS__VOICE_IOP__dtor(o + 2824);
     *(void**)o = D_0034ee08;
     YS__OBJ_ATTACK__clear(o + 2568);  // array8_free_slots
-    func_001c0248(o + 2640);
+    YS__ATTACK_CHECK__dtor(o + 2640);
     big_obj_dtor(o);  // big_obj_dtor
     func_00105110(o);
 }

@@ -51,7 +51,7 @@ typedef struct { int status; void *func; void *stack; int size; void *gp; int pr
 extern TP D_01e331d8;
 extern char D_002f67a0[];
 extern int func_00305420(TP *);
-extern void func_00306760(int, int);
+extern void StartThread(int, int);
 extern void func_003054b0(int, int);
 int sceCdInitEeCB(int prio, void *stack, int size)
 {
@@ -65,7 +65,7 @@ int sceCdInitEeCB(int prio, void *stack, int size)
         D_01e331d8.option = "SceCdCallbackThread";
         D_01e331d8.gp = 0;
         D_00363d94 = func_00305420(&D_01e331d8);
-        func_00306760(D_00363d94, 0);
+        StartThread(D_00363d94, 0);
     } else {
         func_003054b0(D_00363d94, prio);
         r = 0;

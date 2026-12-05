@@ -269,8 +269,8 @@ extern R D_01d49570 asm("D_01d49570");
 Q* table_entry_ptr_b(s32) asm("table_entry_ptr_b");
 R func_00199718(u8 c, s32 id) asm("func_00199718");
 static inline void init3(S3* s, u32 a, u32 m) { s->x = a; s->y = m; s->z = m; }
-R* func_001c3f58(s32 id) asm("func_001c3f58");
-R* func_001c3f58(s32 id) {
+R* wlds_find(s32 id) asm("wlds_find");
+R* wlds_find(s32 id) {
     Q* q = table_entry_ptr_b(id);
     Ent* e = D_01d49568->e;
     for (s32 i = 0; i < D_01d49568->count; i++, e++) {

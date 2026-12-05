@@ -772,7 +772,7 @@ void func_002da8f0(W291R2d*, s32) asm("func_002da8f0");
 void Ti__MGHachimitsuPlayer__start_special_motion(s32) asm("Ti__MGHachimitsuPlayer__start_special_motion");
 void func_002d9218(W291O2d*) asm("func_002d9218");
 void Ti__Afp__calc_all_matrix(s32, f32) asm("Ti__Afp__calc_all_matrix");
-W291Mtx2d func_002e71a0(s32, u8, s32) asm("func_002e71a0");
+W291Mtx2d Ti__Afp__calc_node_world_matrix(s32, u8, s32) asm("Ti__Afp__calc_node_world_matrix");
 void Ti__MGHachimitsu__calc_player_center_matrix(W291O2d*) asm("Ti__MGHachimitsu__calc_player_center_matrix");
 void func_002d84a8_w(W291O2d* o) asm("_Z22Ti__MGHachimitsu__execi");
 /*TARGET 002d84a8*/
@@ -792,8 +792,8 @@ void func_002d84a8_w(W291O2d* o)
         func_002d9218(o);
     } else {
         Ti__Afp__calc_all_matrix(o->f160, o->f172);
-        o->m400 = func_002e71a0(o->f160, o->p184->b8, 1);
-        o->m208 = func_002e71a0(o->f160, o->p184->b8, 2);
+        o->m400 = Ti__Afp__calc_node_world_matrix(o->f160, o->p184->b8, 1);
+        o->m208 = Ti__Afp__calc_node_world_matrix(o->f160, o->p184->b8, 2);
         Ti__MGHachimitsu__calc_player_center_matrix(o);
         if (o->b464) {
             o->m336 = o->m272;
@@ -1302,8 +1302,8 @@ s32 Ti__MGHachimitsu__check_collision(void* self, Obj* obj, Mtx* m2, Mtx* m3)
 // 002d9208 (was src/anon/misc_2.cpp)
 namespace n002d9208 {
 /*TARGET 002d9208*/
-void func_002d9208(void* self, s32 v) asm("_Z13func_002d9208Pvi");
-void func_002d9208(void* self, s32 v) { *(s32*)((char*)self + 476) = v; }
+void Ti__MGHachimitsuGopher__set_field476(void* self, s32 v) asm("_Z36Ti__MGHachimitsuGopher__set_field476Pvi");
+void Ti__MGHachimitsuGopher__set_field476(void* self, s32 v) { *(s32*)((char*)self + 476) = v; }
 }  // namespace n002d9208
 
 // 002d9210 (was src/taito/mg_hachimitsu.cpp)

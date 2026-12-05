@@ -109,8 +109,8 @@ extern u8* D_01d9e6e8 asm("D_01d9e6e8");
 void func_002f4000_x8625(void*, u8*, u8*) asm("sceVu0UnitMatrix");
 void func_002f3d08_x8626(void*, u8*, u8*) asm("sceVu0MulMatrix");
 /*TARGET 00208978*/
-void func_00208978(void* a, u8* b, u8* c) asm("func_00208978");
-void func_00208978(void* a, u8* b, u8* c) {
+void megabirth_model_reset_matrix(void* a, u8* b, u8* c) asm("megabirth_model_reset_matrix");
+void megabirth_model_reset_matrix(void* a, u8* b, u8* c) {
     s32 n = *(s32*)(c + 20);
     func_002f4000_x8625(a, b, c);
     switch (b[38]) {

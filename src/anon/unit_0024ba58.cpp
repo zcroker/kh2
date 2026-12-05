@@ -708,7 +708,7 @@ extern El2* D_0035ede8 asm("D_0035ede8");
 extern AO* D_0032ba14 asm("D_0032ba14");
 void func_00288b00(void*) asm("func_00288b00");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
-void func_002b3fb0(void*) asm("func_002b3fb0");
+void Tz__SmHelpMsg__dtor(void*) asm("Tz__SmHelpMsg__dtor");
 void func_00106450(void*) asm("func_00106450");
 void func_0024cbd8(void) asm("func_0024cbd8");
 void func_0024cbd8(void) {
@@ -718,7 +718,7 @@ void func_0024cbd8(void) {
     if (D_0035edd4) { D_0035edd4->vt->del(D_0035edd4); D_0035edd4 = 0; }
     if (D_0035edd8) { D_0035edd8->vt->del(D_0035edd8); D_0035edd8 = 0; }
     if (D_0035eddc) { D_0035eddc->vt->del(D_0035eddc); D_0035eddc = 0; }
-    if ((p = D_0035edec) != 0) { func_002b3fb0(p); D_0032ba14->vt->free(D_0032ba14, p); D_0035edec = 0; }
+    if ((p = D_0035edec) != 0) { Tz__SmHelpMsg__dtor(p); D_0032ba14->vt->free(D_0032ba14, p); D_0035edec = 0; }
     if (D_0035ede0) { D_0035ede0->vt->del(D_0035ede0); D_0035ede0 = 0; }
     if (D_0035ede4) { D_0035ede4->vt->del(D_0035ede4); D_0035ede4 = 0; }
     if (D_0035edf8) { func_00106450(D_0035edf8); D_0035edf8 = 0; }

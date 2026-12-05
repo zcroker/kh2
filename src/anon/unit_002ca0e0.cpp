@@ -43,9 +43,9 @@ void func_002c5f48(void) asm("func_002c5f48");
 
 
 // Constructor; registers itself as the global instance.
-void func_002ca0e0(WMGlanding* p) asm("func_002ca0e0");
+void dk__WM_GLANDING__WM_GLANDING_2(WMGlanding* p) asm("dk__WM_GLANDING__WM_GLANDING_2");
 // Constructor; registers itself as the global instance.
-void func_002ca0e0(WMGlanding* p) {
+void dk__WM_GLANDING__WM_GLANDING_2(WMGlanding* p) {
     *(u32*)&p->layout.vtbl = (u32)D_00347f98;
     *(u32*)&p->vtbl = (u32)D_00361e38;
     p->field_c = 0;
@@ -180,11 +180,11 @@ void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
   // set_vtbl_36eac8_then_call
 
 // 002ca320: destructor
-void func_002ca320(WMGlanding* o) asm("func_002ca320");
+void dk__WM_GLANDING__dtor_delete(WMGlanding* o) asm("dk__WM_GLANDING__dtor_delete");
 // set_vtbl_36eac8_then_call
 
 // 002ca320: destructor
-void func_002ca320(WMGlanding* o)
+void dk__WM_GLANDING__dtor_delete(WMGlanding* o)
 {
     *(u8**)&o->vtbl = D_00361e38;
     D_00361e28 = D_00361e28 == (u8*)o ? 0 : D_00361e28;

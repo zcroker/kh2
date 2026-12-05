@@ -39,7 +39,7 @@ void func_00196608(u32) asm("func_00196608");
 void progress_table_set_wldf(u32) asm("progress_table_set_wldf");
 void progress_table_set_epsd(u32) asm("progress_table_set_epsd");
 void progress_table_set_wlds(u32) asm("progress_table_set_wlds");
-void func_001c8e80(u32) asm("func_001c8e80");
+void sys_table_set_darkness(u32) asm("sys_table_set_darkness");
 void progress_table_set_link(u32) asm("progress_table_set_link");
 void worldmap__Key__setTable(u32) asm("worldmap__Key__setTable");
 
@@ -59,7 +59,7 @@ void YS__PROGRESS__Read(void)
     progress_table_set_wldf(bar_find_named(h, 2, TAG(D_0036c608), 0)->data);
     progress_table_set_epsd(bar_find_named(h, 2, TAG(D_0036c610), 0)->data);
     progress_table_set_wlds(bar_find_named(h, 2, TAG(D_0036c618), 0)->data);
-    func_001c8e80(bar_find_nth(h, 44, 0)->data);
+    sys_table_set_darkness(bar_find_nth(h, 44, 0)->data);
     progress_table_set_link(bar_find_named(h, 2, TAG(D_0036c620), 0)->data);
     worldmap__Key__setTable(bar_find_named(h, 2, TAG(D_0036c628), 0)->data);
 }
@@ -107,7 +107,7 @@ void func_00181778(void) asm("func_00181778");
 void YS__LINK_FLAG__Check(void) asm("YS__LINK_FLAG__Check");
 void YS__CA_SHIP__ProgressCallback(s32) asm("YS__CA_SHIP__ProgressCallback");
 void YS__WORLDFLAG__ProgressCallback(s32) asm("YS__WORLDFLAG__ProgressCallback");
-void func_001c0ba0(s32) asm("func_001c0ba0");
+void flag_table_set_bits_by_key(s32) asm("flag_table_set_bits_by_key");
 void ys_area_flags_clear(void) asm("ys_area_flags_clear");
 void YS__WORLDPOINT__ProgressCallback(s32) asm("YS__WORLDPOINT__ProgressCallback");
 // Sets progress flag `flag` (world = flag >> 10) and runs the flag's script.
@@ -171,7 +171,7 @@ void W3721_SetFlag(s32 flag) {
     YS__LINK_FLAG__Check();
     YS__CA_SHIP__ProgressCallback(flag);
     YS__WORLDFLAG__ProgressCallback(flag);
-    func_001c0ba0(flag);
+    flag_table_set_bits_by_key(flag);
     W3721_ColosseumCheck();
     if (flag == 0x8d0) ys_area_flags_clear();
     YS__WORLDPOINT__ProgressCallback(flag);

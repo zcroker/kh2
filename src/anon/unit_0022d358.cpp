@@ -228,8 +228,8 @@ u32 sa__EVENT__checkStart(...) asm("sa__EVENT__checkStart");
 void sa__EVENT__set_bin_wide_mask() asm("_Z28sa__EVENT__set_bin_wide_maskv");
 void func_0022d6d8() asm("_ZN2sa5EVENT7wide_onEv");
 /*TARGET 0022d728*/
-void func_0022d728(u8* a0) asm("_Z13func_0022d728Ph");
-void func_0022d728(u8* a0) {
+void sa__EVENT__set_bin_wide(u8* a0) asm("_Z23sa__EVENT__set_bin_widePh");
+void sa__EVENT__set_bin_wide(u8* a0) {
     u8* s0 = a0;
     if (sa__EVENT__checkStart((u32)((EvCmd*)a0)->start_id) != 0) {
         return;

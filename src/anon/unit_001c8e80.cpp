@@ -6,9 +6,9 @@
 
 // ---- 001c8e80 from src/anon/tiny.cpp
 namespace n001c8e80 {
-void func_001c8e80(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c8e80jjjj");
+void sys_table_set_darkness(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22sys_table_set_darknessjjjj");
 extern u8 D_01d49978 asm("D_01d49978");
-void func_001c8e80(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_darkness(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)&D_01d49978) = (u32)a0;
 }
 }  // namespace n001c8e80

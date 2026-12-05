@@ -52,7 +52,7 @@ extern int D_00363d94;
 extern char D_002f67a0[];
 extern char D_00376b70[];
 extern int func_00305420(TP *);
-extern void func_00306760(int, int);
+extern void StartThread(int, int);
 extern void func_003054b0(int, int);
 int sceCdInitEeCB(int prio, void *stack, int size);  // 0x002f6870: definition moved into src/sdk/libcdvd_002f6870.c
 

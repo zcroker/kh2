@@ -98,8 +98,8 @@ void crowd_ex660_list_insert(u32 a, s32 idx, f32 f) {
 namespace n001c42a0 {
 extern u32 D_00351600 asm("D_00351600");
 extern u8 D_01d49658 asm("D_01d49658");
-void func_001c42a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001c42a0jjjjjjjj");
-void func_001c42a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void YS__DEADREQUEST__Clear(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22YS__DEADREQUEST__Clearjjjjjjjj");
+void YS__DEADREQUEST__Clear(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&D_01d49658;
     D_00351600 = 0u;    *(u32*)((u32)r15 + (s32)(8)) = 0u;
@@ -122,8 +122,8 @@ extern Q1882V4 D_00352a60 asm("D_00352a60");
 extern Q1882Ent D_01d49658[] asm("D_01d49658");
 s32 global_pair_diff(void) asm("global_pair_diff");
 void func_001c4ff0(void) asm("func_001c4ff0");
-void func_001c42c0(void) asm("func_001c42c0");
-void func_001c42c0(void) {
+void YS__DEADREQUEST__process_next(void) asm("YS__DEADREQUEST__process_next");
+void YS__DEADREQUEST__process_next(void) {
     s32 i;
     u32* fb = &D_01d49658[0].flags;
     for (i = 0; i < D_00351600; i++) {
@@ -328,7 +328,7 @@ extern s32 D_01d49650 asm("D_01d49650");
 extern FVec D_00352a60 asm("D_00352a60");
 extern u32 D_003638d0 asm("D_003638d0");
 s32 get_global_byte_35d60c(void) asm("get_global_byte_35d60c");
-void func_001c42a0(void) asm("func_001c42a0");
+void YS__DEADREQUEST__Clear(void) asm("YS__DEADREQUEST__Clear");
 s32 global_pair_diff(void) asm("global_pair_diff");
 f32 func_002f8960(f32) asm("func_002f8960");
 f32 func_002f87c0(f32) asm("func_002f87c0");
@@ -351,7 +351,7 @@ static inline f32 frange(f32 lo, f32 hi) {
 
 void YS__CROWD_M_EX660___OVR_exec(void* obj) asm("YS__CROWD_M_EX660___OVR_exec");
 void YS__CROWD_M_EX660___OVR_exec(void* obj) {
-    if (get_global_byte_35d60c()) func_001c42a0();
+    if (get_global_byte_35d60c()) YS__DEADREQUEST__Clear();
     for (s32 i = 0; i < 8; i++) { f32 s = func_002f8960(D_01d49590[i].ang); f32 b = func_002f8960(D_01d49590[i].ang) * 50.0f; f32 c = func_002f87c0(D_01d49590[i].ang); f32 amp = 100.0f; D_01d49590[i].a = sgnsq2(s) * amp; Wave* w = &D_01d49590[i]; w->b = b; w->c = sgnsq2(c) * amp; D_01d49590[i].ang = func_0017ce10(D_01d49590[i].ang + 0.10471976f); }
     u8* p = kn__getCamera(1);
     D_01d49610 = *(FMtx*)(p ? p + 16 : 0);

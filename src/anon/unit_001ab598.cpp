@@ -25,8 +25,8 @@ typedef union Pk598 { u64 d[2]; u32 w[4]; } Pk598;
 typedef struct Ctx598 { u32 a; u32 b; union { Pk598* p; u64 q; }; } Ctx598;
 extern volatile u64 D_0036d770 asm("D_0036d770");
 s32 YS__FONT__is_clip(u32, s32, s32, s32, s32) asm("YS__FONT__is_clip");
-s32 func_001ab598(u32 a0, Ctx598* c, s32 x, s32 y, u32 col, s32 idx) asm("func_001ab598");
-s32 func_001ab598(u32 a0, Ctx598* c, s32 x, s32 y, u32 col, s32 idx) {
+s32 font_put_cell24(u32 a0, Ctx598* c, s32 x, s32 y, u32 col, s32 idx) asm("font_put_cell24");
+s32 font_put_cell24(u32 a0, Ctx598* c, s32 x, s32 y, u32 col, s32 idx) {
     s32 r;
     u32 cc;
     if (YS__FONT__is_clip(a0, x, y, 384, 384) != 0) {

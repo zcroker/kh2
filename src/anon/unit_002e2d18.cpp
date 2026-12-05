@@ -22,7 +22,7 @@ void func_00105110(void*);
 void Ti__MiniGame__stop(void*);
 s32 Ti__MapPathOpt__get_course_count(void*);
 void Ti__MG_EHSidecar__play_path(u8*, s32, s32);
-void func_002e2660(u8*);
+void Ti__MG_EHSidecar__move_to_prev_point(u8*);
 void Ti__MG_EHSidecar__MoveToNextPoint(u8*);
 }
 void Ti__MG_EHSidecar__exec(void*) asm("_Z22Ti__MG_EHSidecar__execjjjj");
@@ -50,10 +50,10 @@ void MG_EHSidecar::MoveToBeforePoint() {
 }
 }
 
-extern "C" void func_002e2d50(void) {
+extern "C" void Ti__MG_EHSidecar__current_move_to_prev_point(void) {
     u8* m = D_00361f60;
     if (m) Ti::MiniGame::type();
-    func_002e2660(m);
+    Ti__MG_EHSidecar__move_to_prev_point(m);
 }
 
 void Ti__MG_EHSidecar__PlayPath(s32 a, u32 b) asm("_Z26Ti__MG_EHSidecar__PlayPathjjjj");

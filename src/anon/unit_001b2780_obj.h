@@ -188,7 +188,7 @@ struct YsChangeIn {
     u32 field_8;             // 0x08
 };
 
-// YS::CHANGEFORM (func_001b60e0 builds it).
+// YS::CHANGEFORM (YS__CHANGEFORM__CHANGEFORM builds it).
 struct YsChangeForm {
     u32 owner;               // 0x00
     s32 id;                  // 0x04

@@ -24,7 +24,7 @@ s32 select_update_input(void*) asm("select_update_input");
 s32 func_00289310(void*) asm("func_00289310");
 s32 func_002891e8(void*) asm("func_002891e8");
 void func_002cac40(s32) asm("func_002cac40");
-u8* func_001c3f58(s32) asm("func_001c3f58");
+u8* wlds_find(s32) asm("wlds_find");
 void func_002c3da0(u8*) asm("func_002c3da0");
 void func_002c8648(void) asm("func_002c8648");
 struct W254S10 { s16 h[5]; };
@@ -46,7 +46,7 @@ void dk__WM_LANDING__select(u8* a0) {
             func_002cac40(2);
             *(s32*)(a0 + 8240) = 1;
             *(u32*)(a0 + 24) |= 2;
-            *(W254S10*)(a0 + 13608) = *(W254S10*)func_001c3f58(*(s32*)(a0 + 8236));
+            *(W254S10*)(a0 + 13608) = *(W254S10*)wlds_find(*(s32*)(a0 + 8236));
             func_002c3da0(a0);
             func_002c8648();
         } else {
@@ -109,8 +109,8 @@ struct PoolI {
 typedef void (*VFn58)(void*);
 #define VCALL5_e58(o) ((VFn58)(*(void***)(o))[5])(o)
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
-void func_002c3368_3e58(u8*) asm("func_002c3368");
-void func_002c34d0_3e58(u8*) asm("func_002c34d0");
+void func_002c3368_3e58(u8*) asm("dk__WM_LANDING__set_mode2");
+void func_002c34d0_3e58(u8*) asm("dk__WM_LANDING__set_mode3");
 s32 func_00139d78_3e58(u8*) asm("func_00139d78");
 s32 func_00139538(u8*) asm("func_00139538");
 s32 func_0028acc8(u32) asm("func_0028acc8");
@@ -272,7 +272,7 @@ s32 func_0023aa58(void*) asm("func_0023aa58");
 s32 func_0023aa98(void*) asm("func_0023aa98");
 s32 func_0028b040(s32) asm("func_0028b040");
 s32 Tz__Select__GetPtr2Idx(s32, Obj2c1832*) asm("Tz__Select__GetPtr2Idx");
-s32 func_002c2610(s32, s32) asm("func_002c2610");
+s32 dk__get_episode_content(s32, s32) asm("dk__get_episode_content");
 extern s32 D_00361c0c asm("D_00361c0c");
 extern s32 D_01e2bd10 asm("D_01e2bd10");
 void dk__mitem_draw(s32 en, s32 a1, s32 a2, s32 a3, Obj2c1832* o) asm("dk__mitem_draw");
@@ -288,7 +288,7 @@ void dk__mitem_draw(s32 en, s32 a1, s32 a2, s32 a3, Obj2c1832* o) {
         m = func_0023aa58(sub);
         n = Tz__Select__GetPtr2Idx(D_00361c0c, o);
         n = n + func_0028b040(D_00361c0c);
-        YS__MESSAGEDRAW__Draw(0, func_002c2610(D_01e2bd10, n), qx, qy, a2, m, 0);
+        YS__MESSAGEDRAW__Draw(0, dk__get_episode_content(D_01e2bd10, n), qx, qy, a2, m, 0);
     }
 }
 }  // namespace n002c4390

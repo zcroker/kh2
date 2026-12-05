@@ -219,7 +219,7 @@ L0:
 namespace r10 {
 typedef void (*VFn)(void*);
 u32 dk__OctCollFile__getPolygon(u32, u32, u32, u32) asm("_Z27dk__OctCollFile__getPolygonjjjj");
-void ctarget_00185b00(u32, u32, u32, u32) asm("_Z16ctarget_00185b00jjjj");
+void YS__ENEMY__ENEMY_base(u32, u32, u32, u32) asm("_Z21YS__ENEMY__ENEMY_basejjjj");
 u32 YS__NPC__get_start_rtn_action(u32, u32, u32, u32) asm("_Z29YS__NPC__get_start_rtn_actionjjjj");
 extern s8 D_00457458 asm("D_00457458");
 extern u8 D_00457460[] asm("D_00457460");
@@ -231,7 +231,7 @@ extern u8 D_0034ed78[] asm("D_0034ed78");
 s32 get_byte74(u8*) asm("get_byte74");  // get_byte74
 u32 dk__OctCollFile__getPolygon(u32 a0, u32 a1, u32, u32) asm("dk__OctCollFile__getPolygon");
 
-void ctarget_00185b00(u32 a0, u32, u32, u32) {
+void YS__ENEMY__ENEMY_base(u32 a0, u32, u32, u32) {
     u8* p = (u8*)a0;
     YS__ENEMYBASE__ENEMYBASE_base(p);
     *(u32*)(p + 2800) = 0;

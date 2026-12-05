@@ -459,7 +459,7 @@ drawDistShipoly:
 	swc1	$f20,220($29)
 	move	$6,$23
 	addiu	$21,$16,4112
-	jal	func_001f4640
+	jal	ppp_project_point_on_screen
 	addiu	$19,$16,16
 	beqz	$2,.L001f2ee4
 	lq	$10,304($29)
@@ -475,7 +475,7 @@ drawDistShipoly:
 	addiu	$5,$29,240
 	swc1	$f20,220($29)
 	move	$6,$23
-	jal	func_001f4640
+	jal	ppp_project_point_on_screen
 	move	$4,$22
 	lq	$10,304($29)
 	beqz	$2,.L001f2ee4

@@ -35,7 +35,7 @@ void func_00103748__b1(void) asm("func_00103748");
 s32 MENU__IsMapJump__b1(void) asm("MENU__IsMapJump");
 void MENU__ExecMapJump__b1(void) asm("MENU__ExecMapJump");
 void func_00253180__b1(s32, s32) asm("Tz__CampMenu__Start");
-void func_00243020__b1(s32) asm("func_00243020");
+void submenu_request_menu_by_id__b1(s32) asm("submenu_request_menu_by_id");
 void func_0014c9f0__b1(s32) asm("func_0014c9f0");
 void pad_unlock_all__b1(void) asm("pad_unlock_all");
 void func_001384a0__b1(s32) asm("func_001384a0");
@@ -55,7 +55,7 @@ void GUMIBATTLE__ChangeGameModeFromPause__b1(void) asm("GUMIBATTLE__ChangeGameMo
 #define MENU__IsMapJump MENU__IsMapJump__b1
 #define MENU__ExecMapJump MENU__ExecMapJump__b1
 #define Tz__CampMenu__Start func_00253180__b1
-#define func_00243020 func_00243020__b1
+#define submenu_request_menu_by_id submenu_request_menu_by_id__b1
 #define func_0014c9f0 func_0014c9f0__b1
 #define pad_unlock_all pad_unlock_all__b1
 #define func_001384a0 func_001384a0__b1
@@ -95,7 +95,7 @@ void MENU__exec(void)
             if ((u32)(next - 100) >= 800) {
                 Tz__CampMenu__Start(v, -999);
             } else {
-                func_00243020(v);
+                submenu_request_menu_by_id(v);
             }
             return;
         }
@@ -141,7 +141,7 @@ void MENU__exec(void)
 #undef MENU__IsMapJump
 #undef MENU__ExecMapJump
 #undef Tz__CampMenu__Start
-#undef func_00243020
+#undef submenu_request_menu_by_id
 #undef func_0014c9f0
 #undef pad_unlock_all
 #undef func_001384a0

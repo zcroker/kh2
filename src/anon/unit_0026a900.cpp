@@ -37,8 +37,8 @@ extern u32 D_0035f0ec asm("D_0035f0ec");
 extern s32 D_00373730 asm("D_00373730");
 extern s32 D_00373734 asm("D_00373734");
 /*TARGET 0026a900*/
-void func_0026a900(void) asm("func_0026a900");
-void func_0026a900(void) {
+void cmequip_mark_cur_item_seen(void) asm("cmequip_mark_cur_item_seen");
+void cmequip_mark_cur_item_seen(void) {
     u16* e;
     s32 v;
     u8* p = func_00257770();

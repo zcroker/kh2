@@ -328,7 +328,7 @@ u32 YI__WIN_SEQ__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0031e690 (was src/anon/auto200_999.cpp)
 namespace n0031e690 {
 void YS__VOICE__dtor_base(u32) asm("_Z20YS__VOICE__dtor_basej");
-void func_001c0248(u32) asm("_Z13func_001c0248j");
+void YS__ATTACK_CHECK__dtor(u32) asm("_Z22YS__ATTACK_CHECK__dtorj");
 void YS__SINGLETON_SE__dtor(u32) asm("_Z22YS__SINGLETON_SE__dtorj");
 void func_0016a358(u32) asm("_Z13func_0016a358j");
 void YS__OBJ_ATTACK__clear(u32) asm("_Z21YS__OBJ_ATTACK__clearj");
@@ -354,7 +354,7 @@ void YS__PARTY__dtor(u32 self) {
 
     ((SeOwner*)s18)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(s18 + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(s18 + offsetof(SeOwner, field_a50));
 
     ((SeOwner*)s18)->vt = addr_D_003503e0();
     if (s18 != (u32)-offsetof(SeOwner, se_nodes)) {
@@ -391,7 +391,7 @@ void YS__PARTY__dtor_delete(u32 self) {
 
     ((SeOwner*)s18)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(s18 + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(s18 + offsetof(SeOwner, field_a50));
 
     ((SeOwner*)s18)->vt = addr_D_003503e0();
     if (s18 != (u32)-offsetof(SeOwner, se_nodes)) {
@@ -440,7 +440,7 @@ void YS__PLAYER__dtor(u32 self) {
     YS__VOICE_IOP__dtor(s16 + offsetof(SeOwner, voice_iop_vt));
     ((SeOwner*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(s16 + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(s16 + offsetof(SeOwner, field_a50));
     big_obj_dtor(s16);  // big_obj_dtor
     u32 t = s16;
     (void)t;
@@ -457,7 +457,7 @@ void YS__PLAYER__dtor_delete(u32 self) {
     YS__VOICE_IOP__dtor(s16 + offsetof(SeOwner, voice_iop_vt));
     ((SeOwner*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(s16 + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(s16 + offsetof(SeOwner, field_a50));
     big_obj_dtor(s16);  // big_obj_dtor
     u32 t = s16;
     (void)t;
@@ -609,7 +609,7 @@ void YS__FRIEND__dtor(u32 self) {
     YS__VOICE_IOP__dtor(s16 + offsetof(SeOwner, voice_iop_vt));
     ((SeOwner*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(s16 + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(s16 + offsetof(SeOwner, field_a50));
     big_obj_dtor(s16);  // big_obj_dtor
     u32 t = s16;
     (void)t;
@@ -626,7 +626,7 @@ void YS__FRIEND__dtor_delete(u32 self) {
     YS__VOICE_IOP__dtor(s16 + offsetof(SeOwner, voice_iop_vt));
     ((SeOwner*)s16)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s16 + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(s16 + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(s16 + offsetof(SeOwner, field_a50));
     big_obj_dtor(s16);  // big_obj_dtor
     u32 t = s16;
     (void)t;
@@ -744,14 +744,14 @@ namespace n0031eb68 {
 extern u8 D_0034ee08[] asm("D_0034ee08");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 u8 big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 0031eb68*/
 s32 YS__ENEMY__dtor(u8* p) asm("YS__ENEMY__dtor");
 s32 YS__ENEMY__dtor(u8* p) {
     *(void**)&((SeOwner*)p)->vt = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(p + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(p + offsetof(SeOwner, field_a50));
     return big_obj_dtor(p);  // big_obj_dtor
 }
 }  // namespace n0031eb68
@@ -761,7 +761,7 @@ namespace n0031ebb0 {
 void area_free(void*) asm("_ZN4AREA4FreeEPv");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 u8 big_obj_dtor(void*) asm("big_obj_dtor");
 extern u8 D_0034ee08[] asm("D_0034ee08");
 /*TARGET 0031ebb0*/
@@ -769,7 +769,7 @@ void YS__ENEMY__dtor_delete(u8* o) asm("YS__ENEMY__dtor_delete");
 void YS__ENEMY__dtor_delete(u8* o) {
     *(u8**)&((SeOwner*)o)->vt = D_0034ee08;
     YS__OBJ_ATTACK__clear(o + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(o + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(o + offsetof(SeOwner, field_a50));
     big_obj_dtor(o);  // big_obj_dtor
     area_free(o);
 }
@@ -783,7 +783,7 @@ void YS__BTLOBJ__dtor(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(s18 + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(s18 + offsetof(SeOwner, field_a50));
 
     ((SeOwner*)s18)->vt = addr_D_003503e0();
     if (s18 != (u32)-offsetof(SeOwner, se_nodes)) {
@@ -814,7 +814,7 @@ void YS__BTLOBJ__dtor_delete(u32 self) {
     u32 s18 = self;
     ((SeOwner*)s18)->vt = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s18 + offsetof(SeOwner, attack_slots));  // array8_free_slots
-    func_001c0248(s18 + offsetof(SeOwner, field_a50));
+    YS__ATTACK_CHECK__dtor(s18 + offsetof(SeOwner, field_a50));
 
     ((SeOwner*)s18)->vt = addr_D_003503e0();
     if (s18 != (u32)-offsetof(SeOwner, se_nodes)) {
@@ -1085,7 +1085,7 @@ extern void* D_00350388[] asm("D_00350388");
 
 // 002f0a68: moved to src/naka/libkn/trapfunctions.cpp
 
-void func_0031f008(void** p) asm("func_0031f008");
+void YS__OBJ__dtor_delete(void** p) asm("YS__OBJ__dtor_delete");
 // 0x002db8a8: definition moved into src/anon/unit_002da040.cpp
 
 // 002ef180: moved to src/anon/unit_002ee8a8.cpp
@@ -1094,7 +1094,7 @@ void func_0031f008(void** p) asm("func_0031f008");
 
 // 002f0a68: moved to src/naka/libkn/trapfunctions.cpp
 
-void func_0031f008(void** p) {
+void YS__OBJ__dtor_delete(void** p) {
     *p = D_00350388;
     func_0016a358(p);
     func_00105110(p);

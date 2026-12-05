@@ -12,7 +12,7 @@ void func_001ddd10(u8*);
 void func_00320400(u8*);
 void YS__MISSION2D__init(u8*, s32);
 void obj_ctor_3525c8(u8*);
-void func_001d4d28(u8*);
+void YS__MISSION_SCORE__MISSION_SCORE_base(u8*);
 void sprintf(u8*, const char*, u32, u32);
 void func_00170518(u8*, s32, s32);
 u32 YS__MISSION__OptionInit(u32);
@@ -149,7 +149,7 @@ extern "C" u32 func_001ba7e0(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a
     self->f2d0 = 0;
     self->f2d4 = 0;
     self->f2d8 = 0;
-    func_001d4d28(self->objF);
+    YS__MISSION_SCORE__MISSION_SCORE_base(self->objF);
     self->f528 = 0;
     self->f52c = 0;
     self->f530.f = 1.0f;
@@ -208,7 +208,7 @@ extern "C" u32 YS__MISSION__MISSION(u1baa58_ctor::CTarget* self, u32 arg, u32 a2
     self->f2d0 = 0;
     self->f2d4 = 0;
     self->f2d8 = 0;
-    func_001d4d28(self->objF);
+    YS__MISSION_SCORE__MISSION_SCORE_base(self->objF);
     self->f528 = 0;
     self->f52c = 0;
     self->f530.f = 1.0f;
@@ -228,7 +228,7 @@ union W93UM { W93Map* p; u32 u; };
 extern "C" {
 u32 func_001708f8(void*, s32);
 u1baa58_prep::W93Res* func_00168b38_prep(u32, s32, s32) asm("bar_find_nth");  // entry_array_find_nth
-void func_001d5458(u1baa58_prep::W93Map*);
+void mission_map_prepare_nop(u1baa58_prep::W93Map*);
 void func_00191990(void);
 extern u1baa58_prep::W93UM D_01d49324;
 extern u1baa58_prep::W93UM D_0034f240_prep asm("D_0034f240");
@@ -238,7 +238,7 @@ void YS__MISSION__prepare(u1baa58_prep::W93Fld* f)
     using namespace u1baa58_prep;
     f->f72 = func_001708f8(f->f40, -1);
     W93Map* m = func_00168b38_prep(f->f72, 2, 0)->map;
-    func_001d5458(m);
+    mission_map_prepare_nop(m);
     f->map = m;
     D_01d49324.p = m;
     if (f->map->flags & 1) func_00191990();
@@ -284,7 +284,7 @@ extern "C" {
 extern u1baa58_start::Lv838 D_0032bae0;
 void func_001bb220(void*);
 void YS__MISSION__CodeParser(void*);
-void func_001db610(void*, void (*)(void*), void*);
+void ys_code_list_each(void*, void (*)(void*), void*);
 u1baa58_start::Prm838* bar_find_nth(s32, s32, s32);
 s32 YS__UNITSCRIPT__Start(s32);
 void eff_1dddd0_1971(void*, s32) asm("_Z14ryj__PAX__initjjjj");
@@ -305,7 +305,7 @@ void YS__MISSION__ShowInformation(s32);
 void YS__MISSION__activate(u1baa58_start::Obj838* o)
 {
     using namespace u1baa58_start;
-    func_001db610(o->data->sub1c, YS__MISSION__CodeParser, o);
+    ys_code_list_each(o->data->sub1c, YS__MISSION__CodeParser, o);
     Prm838* p = bar_find_nth(o->x48, 3, 0);
     if (has838(p)) o->x2cc = YS__UNITSCRIPT__Start(p->x8);
     p = bar_find_nth(o->x48, 18, 0);

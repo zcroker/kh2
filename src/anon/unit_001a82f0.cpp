@@ -55,8 +55,8 @@ static RING s_ring;
 extern "C" {
 extern void* D_0034e948;
 extern u32 D_0032dedc[];
-void func_001d2298(void*);
-s32 func_001d22a8(u32);
+void sys_table_set_item_stat(void*);
+s32 item_stat_find(u32);
 u32 func_00192048(u32);
 u32 func_0016a070(void*);
 s32 YS__ITEM__WhereGet(u32, u32, u32);

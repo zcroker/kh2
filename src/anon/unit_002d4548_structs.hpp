@@ -31,7 +31,7 @@ struct MGOPlayer {
     u8 pad_0xbf4[0xc14 - 0xbf4];
     u8* field_c14;          // 0xc14 (object: target pos, collision)
     u8* field_c18;          // 0xc18 (object: its +0x140 gets a motion)
-    u32 field_c1c;          // 0xc1c (object handle; set by func_002d5950)
+    u32 field_c1c;          // 0xc1c (object handle; set by Ti__MGOarashiPiglet__set_field3100)
     f32 field_c20[4];       // 0xc20 (direction; [0] set to +-1, [3] flag)
     u32 field_c30;          // 0xc30 (effect handle)
     u32 field_c34;          // 0xc34 (effect handle)

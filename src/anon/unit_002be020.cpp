@@ -457,7 +457,7 @@ namespace n002be800 {
 u8* func_001050d8(u32) asm("func_001050d8");
 void func_002bf468(u8*, u8*, u32, f32) asm("func_002bf468");
 void worldmap__Gumi__ctor(u8*, u8*, u32, f32) asm("worldmap__Gumi__ctor");
-void func_002c54c8(u8*, u8*, u32, f32) asm("func_002c54c8");
+void dk__WM_EXIT__WM_EXIT(u8*, u8*, u32, f32) asm("dk__WM_EXIT__WM_EXIT");
 u8* func_002c5ed8(u8*, u32, f32) asm("func_002c5ed8");
 u8* worldmap__Obj__appear(u8* d, u32 a, f32 f) asm("worldmap__Obj__appear");
 u8* worldmap__Obj__appear(u8* d, u32 a, f32 f) {
@@ -479,7 +479,7 @@ u8* worldmap__Obj__appear(u8* d, u32 a, f32 f) {
     case 3:
         {
             u8* p = func_001050d8(2560);
-            func_002c54c8(p, d, a, f);
+            dk__WM_EXIT__WM_EXIT(p, d, a, f);
             return p;
         }
     }

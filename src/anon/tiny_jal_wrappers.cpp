@@ -27,12 +27,12 @@ u32 YS__UNIT_GROUP__Search(u32, u32, u32, u32);
 u32 YS__ITEM__WhereGet(u32, u32, u32, u32);
 u32 func_001a3570(u32, u32, u32, u32);
 u32 get_data_1c7cc10(u32, u32, u32, u32);  // get_data_1c7cc10
-u32 func_001a9018(u32, u32, u32, u32);
+u32 YS__MEMBER__find_index(u32, u32, u32, u32);
 u32 YS__LIBRETTO__init(u32, u32, u32, u32);  // to_2fd248_block8
 u32 func_001bd570(u32, u32, u32, u32);
 u32 entry12_by_index(u32, u32, u32, u32);
-u32 func_001d52c0(u32, u32, u32, u32);
-u32 func_001d7730(u32, u32, u32, u32);
+u32 YS__CA_SHIP__lookup_area(u32, u32, u32, u32);
+u32 prize_colosseum_phase_move(u32, u32, u32, u32);
 u32 func_002431c0(u32, u32, u32, u32);
 u32 func_00257770(u32, u32, u32, u32);
 u32 Tz__CmItem__isSoraOnly(u32, u32, u32, u32);
@@ -108,9 +108,9 @@ u32 entry12_by_index_cached(u32 a0, u32 a1, u32 a2, u32 a3);
 
 u32 func_001d01e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d01e0: definition moved into src/anon/unit_001cf0b0.cpp
 
-u32 func_001d52a0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d52a0: definition moved into src/anon/unit_001d4f40.cpp
+u32 YS__CA_SHIP__has_area(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d52a0: definition moved into src/anon/unit_001d4f40.cpp
 
-u32 func_001d76c8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d76c8: definition moved into src/anon/unit_001d7458.cpp
+u32 prize_colosseum_phase_move_step(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d76c8: definition moved into src/anon/unit_001d7458.cpp
 
 u32 gif_dma_chan_init(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0020de08: definition moved into src/anon/unit_0020dde8.cpp
 

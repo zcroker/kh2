@@ -141,7 +141,7 @@ extern List18d D_01c60cd8 asm("D_01c60cd8");
 extern u8 D_0034ef18[] asm("D_0034ef18");
 void YS__ATTACK__refresh(Node18d*) asm("YS__ATTACK__refresh");
 void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
-void func_001c0248(u8*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(u8*) asm("YS__ATTACK_CHECK__dtor");
 void YS__ATTACK__dtor_base(Node18d* o) asm("YS__ATTACK__dtor_base");
 void YS__ATTACK__dtor_base(Node18d* o) {
     NoTail81 nt;
@@ -167,7 +167,7 @@ void YS__ATTACK__dtor_base(Node18d* o) {
         YS__ATTACK__refresh(o);
         YS__ATTACK_CHECK__FreeAttackId(o->attack_id);
     }
-    func_001c0248(o->check);
+    YS__ATTACK_CHECK__dtor(o->check);
 }
 } // n0018d420
 
@@ -178,7 +178,7 @@ extern u8 D_01c60cd8 asm("D_01c60cd8");
 void list_unlink_off192(void*, void*) asm("list_unlink_off192");
 void YS__ATTACK__refresh(void*) asm("YS__ATTACK__refresh");
 void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
-void func_001c0248(u8*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(u8*) asm("YS__ATTACK_CHECK__dtor");
 void func_0018d500(YsAttack* p) asm("func_0018d500");
 struct NoTail { ~NoTail() {} };
 void func_0018d500(YsAttack* p) {
@@ -193,7 +193,7 @@ void func_0018d500(YsAttack* p) {
         YS__ATTACK__refresh(p);
         YS__ATTACK_CHECK__FreeAttackId(p->attack_id);
     }
-    func_001c0248(p->check);
+    YS__ATTACK_CHECK__dtor(p->check);
 }
 } // n0018d500
 
@@ -205,7 +205,7 @@ extern u8 D_01c60cd8[] asm("D_01c60cd8");
 void list_unlink_off192(void*, void*) asm("list_unlink_off192");
 void YS__ATTACK__refresh(void*) asm("YS__ATTACK__refresh");
 void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void YS__ATTACK__dtor(YsAttack* p) asm("YS__ATTACK__dtor");
 void YS__ATTACK__dtor(YsAttack* p) {
     p->vt = D_0034ef18;
@@ -216,7 +216,7 @@ void YS__ATTACK__dtor(YsAttack* p) {
         YS__ATTACK__refresh(p);
         YS__ATTACK_CHECK__FreeAttackId(p->attack_id);
     }
-    func_001c0248(p->check);
+    YS__ATTACK_CHECK__dtor(p->check);
     func_00105110(p);
 }
 } // n0018d590

@@ -89,12 +89,12 @@ void gap_002e7bb0(f32* v) { Ts__ACTION_CARD__SetSpec(v[0], v[1], v[2], v[3], v[4
 
 // 002e7be0 (was src/anon/batch_w3.cpp)
 namespace n002e7be0 {
-void func_002e9a00(s32, s32) asm("func_002e9a00");
+void Ts__TARGET_SEARCHER__init(s32, s32) asm("Ts__TARGET_SEARCHER__init");
 /*TARGET 002e7be0*/
 void Ts__trap_target_searcher_init(BD_VALUE* bd) asm("Ts__trap_target_searcher_init");
 void Ts__trap_target_searcher_init(BD_VALUE* bd) {
     BD_VALUE a = bd[0];
-    func_002e9a00(a.i, bd[1].i);
+    Ts__TARGET_SEARCHER__init(a.i, bd[1].i);
 }
 }  // namespace n002e7be0
 
@@ -684,11 +684,11 @@ void Ts__trap_obj_hop_direct(Obj2e8* o) {
 
 // 002e83e8 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002e83e8 {
-u32 func_001d4bb8(u32, u32, u32, u32) asm("_Z13func_001d4bb8jjjj");
+u32 YS__SPECIAL_COMMAND__set_entry_488(u32, u32, u32, u32) asm("_Z34YS__SPECIAL_COMMAND__set_entry_488jjjj");
 /*TARGET 002e83e8*/
 u32 func_002e83e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002e83e8jjjj");
 u32 func_002e83e8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001d4bb8(((u32)(*(u32*)((u32)(a0) + 0u))), a1, a2, a3);
+    return YS__SPECIAL_COMMAND__set_entry_488(((u32)(*(u32*)((u32)(a0) + 0u))), a1, a2, a3);
 }
 }  // namespace n002e83e8
 
@@ -1037,25 +1037,25 @@ u32 func_002e8ae8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002e8b08 (was src/anon/batch_w1665.cpp)
 namespace n002e8b08 {
 // 002e3ef0: moved to src/anon/unit_002e2f08.cpp
-void wt_2e8b08(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002e8b08jjjj");
+void wt_2e8b08(u32 a, u32 b, u32 c, u32 d) asm("_Z20Ts__static_init_bodyjjjj");
 /*TARGET 002e8b08*/
-void wt_2e8b08(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002e8b08jjjj");
+void wt_2e8b08(u32 a, u32 b, u32 c, u32 d) asm("_Z20Ts__static_init_bodyjjjj");
 void wt_2e8b08(u32 a, u32 b, u32 c, u32 d) {}
 }  // namespace n002e8b08
 
 // 002e8b10 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002e8b10 {
-u32 func_002e8b08(u32, u32, u32, u32) asm("_Z13func_002e8b08jjjj");
+u32 Ts__static_init_body(u32, u32, u32, u32) asm("_Z20Ts__static_init_bodyjjjj");
 /*TARGET 002e8b10*/
 u32 Ts__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15Ts__static_initjjjj");
 u32 Ts__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002e8b08(0x00000001u, 0x0000ffffu, a2, a3);
+    return Ts__static_init_body(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n002e8b10
 
 // 002e8b30 (was an unwritten gap)
 namespace g002e8b30 {
-void func_002e8b08_g(u32, u32) asm("func_002e8b08");
+void func_002e8b08_g(u32, u32) asm("Ts__static_init_body");
 void gap_002e8b30(u32* v) asm("gap_002e8b30");
 void gap_002e8b30(u32* v) { func_002e8b08_g(0, 0xffff); }
 }  // namespace g002e8b30

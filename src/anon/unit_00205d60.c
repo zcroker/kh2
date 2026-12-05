@@ -26,7 +26,7 @@ extern Cur205d60* D_01d9e6e0;
 extern s32 D_01d9ea9c;
 extern M205d60 D_01d9e730;
 extern M205d60 D_01d9e8c0;
-void func_0021cda0(s32);
+void vif1_kick_preset_list(s32);
 Pk205d60* ppp_spr_buffer_a(void);
 Pk205d60* ppp_spr_buffer_b(void);
 Pk205d60* ppp_spr_buffer_flip(void);
@@ -34,7 +34,7 @@ void shape_build_sprite_packet(u8*, Pk205d60*);
 void func_002f4000(M205d60*);
 void func_002f3f40(V205d60*, V205d60*, f32);
 void hw_regs_setup(void);
-void func_0020e0a0(void);
+void gs_resend_cached_ad_pairs(void);
 void pppRyjMegaBirthPrizeDraw(void* unused, Emit205d60* e)
 {
     M205d60 m[10];
@@ -46,7 +46,7 @@ void pppRyjMegaBirthPrizeDraw(void* unused, Emit205d60* e)
     Ent205d60* ents = e->ent;
     if (!D_00354680) return;
     if (D_00354684 <= 0) return;
-    func_0021cda0(0);
+    vif1_kick_preset_list(0);
     pk = ppp_spr_buffer_a();
     b = ppp_spr_buffer_b();
     b->w0 = 0;
@@ -137,5 +137,5 @@ void pppRyjMegaBirthPrizeDraw(void* unused, Emit205d60* e)
         }
     }
     hw_regs_setup();
-    func_0020e0a0();
+    gs_resend_cached_ad_pairs();
 }

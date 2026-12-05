@@ -72,8 +72,8 @@ void func_00242008(Q* q) {
 namespace n00242048 {
 u32 func_00106450(...) asm("func_00106450");
 /*TARGET 00242048*/
-void func_00242048(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00242048jjjjjjjj");
-void func_00242048(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void Tz__McSys__dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z15Tz__McSys__dtorjjjjjjjj");
+void Tz__McSys__dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
     r16 = r4;
     r15 = *(u32*)((u32)r4 + (s32)(4));

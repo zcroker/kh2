@@ -987,8 +987,8 @@ struct Self1253c0 { u8 pad0[20]; Skel1253c0* skel; u8 pad1[16]; M1253c0* local; 
 extern M1253c0 D_003a99f0[] asm("D_003a99f0");
 s32 kn__Model__getParentSkipFlagged(Skel1253c0*, s32) asm("kn__Model__getParentSkipFlagged");
 /*TARGET 001253c0*/
-void func_001253c0(Self1253c0* s, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 idx, f32 f) asm("func_001253c0");
-void func_001253c0(Self1253c0* s, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 idx, f32 f)
+void model_calc_bone_world_tree(Self1253c0* s, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 idx, f32 f) asm("model_calc_bone_world_tree");
+void model_calc_bone_world_tree(Self1253c0* s, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 idx, f32 f)
 {
     Bone1253c0* bones = s->skel->bones();
     M1253c0* mats = D_003a99f0;
@@ -1008,7 +1008,7 @@ void func_001253c0(Self1253c0* s, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 id
         s->world[idx] = mats[idx];
         s->world[idx].scale(scales[idx]);
         s->world[idx].r[3] = t;
-        if (bones[idx].child >= 0) func_001253c0(s, a1, a2, a3, a4, a5, bones[idx].child, f);
+        if (bones[idx].child >= 0) model_calc_bone_world_tree(s, a1, a2, a3, a4, a5, bones[idx].child, f);
         idx = bones[idx].sibling;
     }
 }

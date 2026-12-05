@@ -509,7 +509,7 @@ namespace n00196768 {
 struct W1545T32 { u16 a; u16 b; };
 struct W1545S32 { u8 pad[0x1ef8]; W1545T32 arr[1]; };
 s32 find_record_by_pair() asm("find_record_by_pair");
-s32 func_001d52a0(s32, s32) asm("func_001d52a0");
+s32 YS__CA_SHIP__has_area(s32, s32) asm("YS__CA_SHIP__has_area");
 extern W1545S32 D_0032bb30 asm("D_0032bb30");
 s32 func_00196768(s32 a, s32 b) asm("func_00196768");
 s32 func_00196768(s32 a, s32 b) {
@@ -518,7 +518,7 @@ s32 func_00196768(s32 a, s32 b) {
     if (idx >= 0) {
         s32 t = D_0032bb30.arr[idx].a;
         if (t != 0 && t != -1) t = -2;
-        if (t == 0) { if (func_001d52a0(a, b)) t = -2; }
+        if (t == 0) { if (YS__CA_SHIP__has_area(a, b)) t = -2; }
         r = t;
     }
     return r;
@@ -530,14 +530,14 @@ namespace n001967f0 {
 struct S1967 { u8 pad[7928]; u16 t[1]; };
 extern u8 D_0032bb30[] asm("D_0032bb30");
 s32 find_record_by_pair(u32, u32, s32) asm("find_record_by_pair");
-u32 func_001d52c0(u32, u32) asm("func_001d52c0");
+u32 YS__CA_SHIP__lookup_area(u32, u32) asm("YS__CA_SHIP__lookup_area");
 s32 func_00192048(u32) asm("func_00192048");
 s32 func_001967f0(u32 a, u32 b, s32 c) asm("func_001967f0");
 s32 func_001967f0(u32 a, u32 b, s32 c) {
     s32 i = find_record_by_pair(a, b, c);
     if (i < 0) return 0;
     u32 v = ((S1967*)D_0032bb30)->t[i * 2 + c];
-    if (!v) v = func_001d52c0(a, b);
+    if (!v) v = YS__CA_SHIP__lookup_area(a, b);
     return func_00192048(v);
 }
 }  // namespace n001967f0
@@ -682,10 +682,10 @@ namespace n00196b88 {
 extern u8 D_00350378 asm("D_00350378");
 extern u8 D_00350379 asm("D_00350379");
 extern u32 D_01c61b40 asm("D_01c61b40");
-u32 func_00198d20(int) asm("func_00198d20");
+u32 signal_hook_get_f14(int) asm("signal_hook_get_f14");
 void YS__EVENT__Init(void) asm("YS__EVENT__Init");
 void YS__EVENT__Init(void) {
-    u32 v = func_00198d20(0);
+    u32 v = signal_hook_get_f14(0);
     D_00350379 = 0;
     if ((v & 0x3f) - 2 < 2) {
         D_00350378 = 1;

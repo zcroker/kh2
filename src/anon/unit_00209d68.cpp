@@ -161,8 +161,8 @@ s32 megabirth_filter_rand_spread_s8(u32 a0) {
 // 0020a060 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0020a060 {
 /*TARGET 0020a060*/
-s32 func_0020a060(u8* a0, u8* a1) asm("_Z13func_0020a060PhS_");
-s32 func_0020a060(u8* a0, u8* a1) {
+s32 megabirth_filter_can_emit(u8* a0, u8* a1) asm("_Z25megabirth_filter_can_emitPhS_");
+s32 megabirth_filter_can_emit(u8* a0, u8* a1) {
     if (*(u32*)(a0 + 0) == 0) {
         return 0;
     }

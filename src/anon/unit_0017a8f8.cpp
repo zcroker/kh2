@@ -76,7 +76,7 @@ u32 YS__MOTION__is_in_loop(u8*) asm("_Z22YS__MOTION__is_in_loopjjjj");
 void AddDeadEffect(void*) asm("_ZN2YS6EFFECT13AddDeadEffectEPN3ryj6EFFECTE");
 void MissionFailed(void) asm("_ZN2YS7MISSION6FailedEv");
 s32 Select_isCreated(u8*) asm("_ZN2Tz6Select9isCreatedEz");
-s32 wtarget_002e3418(u32, u32, u32, u32) asm("_Z16wtarget_002e3418jjjj");
+s32 Ti__MGUnitSeq__find_pair_value(u32, u32, u32, u32) asm("_Z30Ti__MGUnitSeq__find_pair_valuejjjj");
 void TutorialWidgetCtor(u8*, s32) asm("_ZN4menu14TutorialWidgetC1Ei");
 const char* _setlocale_r(u32, u32, u32, u32) asm("_Z12_setlocale_rjjjj");
 void kn__Friend__disableInertia(u32 a, u32, u32, u32) asm("kn__Friend__disableInertia");
@@ -143,7 +143,7 @@ struct NoTail { ~NoTail() {} };
 extern "C" {
 void store_zero_u32(Flags*);
 void Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER_2(Big*);
-void func_002ea2d8(Big*);
+void Ts__ACTION_TT_BALL_BLOW__ctor(Big*);
 void obj_init_with_floats(Big*, f32, f32);
 void set_vtbl_362d20(Big*);
 extern void* D_0034eb00[];
@@ -436,7 +436,7 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         obj_init_with_floats(&D_01c60300, -100.0f, 0.0f);
         D_01c60300.vt = D_00362c70;
     }
-    if (prio == 0xffff && init == 1) func_002ea2d8(&D_01c60340);
+    if (prio == 0xffff && init == 1) Ts__ACTION_TT_BALL_BLOW__ctor(&D_01c60340);
     if (prio == 0xffff && init == 1) cmd_set(&D_01c60350, D_00362548, 37, 0x102);
     if (prio == 0xffff && init == 1) cmd_set(&D_01c60360, D_003624b8, 38, 0x102);
     if (prio == 0xffff && init == 1) {

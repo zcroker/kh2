@@ -83,8 +83,8 @@ void gameover_create_mode2(W93Pl*) asm("gameover_create_mode2");
 void gameover_create_mode3(W93Pl*) asm("gameover_create_mode3");
 void gameover_create(W93Pl*) asm("gameover_create");
 static inline bool W93Dead(W93Pl* p) { return p->state == 12; }
-void func_001d0d60(W93Pl* p) asm("func_001d0d60");
-void func_001d0d60(W93Pl* p)
+void YS__SORA___OVR__dead(W93Pl* p) asm("YS__SORA___OVR__dead");
+void YS__SORA___OVR__dead(W93Pl* p)
 {
     if (D_0034f240.u & 0x20000) {
         if (func_001bb7f8()) {
@@ -200,8 +200,8 @@ s32 YS__COMMAND_SLOT__GetStatus(void*, u8*, s32) asm("YS__COMMAND_SLOT__GetStatu
 void func_00190128(B1d1*) asm("func_00190128");
 void YS__PLAYER_COMMAND__override(u32, s32, u16, B1d1*, s32, s32) asm("YS__PLAYER_COMMAND__override");
 extern u16 D_0036e390[] asm("D_0036e390");
-s32 func_001d1070(u8* self) asm("func_001d1070");
-s32 func_001d1070(u8* self) {
+s32 YS__SORA__try_item_command_override(u8* self) asm("YS__SORA__try_item_command_override");
+s32 YS__SORA__try_item_command_override(u8* self) {
     if (YS__PLAYER__is_changing(self) || !count_div4_compare(*(u32*)(self + 1164))) return 0;
     u32* bits = func_00177860(self);
     u16* ids = D_0036e390;

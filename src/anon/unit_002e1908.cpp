@@ -22,7 +22,7 @@ void Ti__MiniGame__stop(void*);
 s32 Ti__MapPathOpt__get_course_count(void*);
 void Ti__MG_EHSidecar__play_path(u8*, s32, s32);
 void func_002ceb08(void*);
-void func_002e2660(u8*);
+void Ti__MG_EHSidecar__move_to_prev_point(u8*);
 void Ti__MG_EHSidecar__MoveToNextPoint(u8*);
 }
 void Ti__MG_EHSidecar__exec(void*) asm("_Z22Ti__MG_EHSidecar__execjjjj");
@@ -37,12 +37,12 @@ static inline void vcopy(void* d, void* s) {
 }
 extern u32 D_00361f60 asm("D_00361f60");
 void kn__MotionPrototype0__calcLimitValue(V16*, u32, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
-void func_002e10d0(V16*, u32) asm("func_002e10d0");
-extern "C" V16* func_002e1908(V16* out, u32 a1, u32 a2) {
+void Ti__MG_ALEscape__calc_afp_matrix_1(V16*, u32) asm("Ti__MG_ALEscape__calc_afp_matrix_1");
+extern "C" V16* Ti__ACTION_AL_ESCAPE__calc_movement_slot(V16* out, u32 a1, u32 a2) {
     V16 m[4];
     V16 t;
     kn__MotionPrototype0__calcLimitValue(out, a2, 0.800000012f, 0.800000012f);
-    func_002e10d0(m, D_00361f60);
+    Ti__MG_ALEscape__calc_afp_matrix_1(m, D_00361f60);
     ((u32*)out)[3] = 0;
     asm volatile("lqc2 $vf5, 0(%1)\n\tlqc2 $vf1, 0(%2)\n\tlqc2 $vf2, 16(%2)\n\tlqc2 $vf3, 32(%2)\n\tlqc2 $vf4, 48(%2)\n\t"
                  "vmulax.xyzw ACC, $vf1, $vf5x\n\tvmadday.xyzw ACC, $vf2, $vf5y\n\tvmaddaz.xyzw ACC, $vf3, $vf5z\n\tvmaddw.xyzw $vf5, $vf4, $vf5w\n\t"
@@ -118,9 +118,9 @@ extern s32 D_00361f60 asm("D_00361f60");
 extern f32 D_00362d88 asm("D_00362d88");
 s32 func_002ceb28(void) asm("func_002ceb28");
 s32 func_002e0fe8(s32) asm("func_002e0fe8");
-Cam1998Mtx func_002e10d0(s32) asm("func_002e10d0");
+Cam1998Mtx Ti__MG_ALEscape__calc_afp_matrix_1(s32) asm("Ti__MG_ALEscape__calc_afp_matrix_1");
 Cam1998Mtx* Ti__MG_ALEscape__pre_camera_matrix(s32) asm("Ti__MG_ALEscape__pre_camera_matrix");
-Cam1998Mtx34 func_002e1108(s32) asm("func_002e1108");
+Cam1998Mtx34 Ti__MG_ALEscape__calc_afp_matrix_2(s32) asm("Ti__MG_ALEscape__calc_afp_matrix_2");
 Cam1998Vec* YS__OBJ__get_pos(Cam1998Act*) asm("YS__OBJ__get_pos");
 void func_0016ace0(Cam1998Act*, const Cam1998Vec&) asm("func_0016ace0");
 void YS__OBJ__set_xyzrot(Cam1998Act*, Cam1998Vec*) asm("YS__OBJ__set_xyzrot");
@@ -133,7 +133,7 @@ extern "C" void Ti__ACTION_AL_ESCAPE__control(void*, Cam1998Act* o)
     if (func_002ceb28() == 0) return;
     Cam1998Vec pos(0.0f, 0.0f, 0.0f, 1.0f);
     if (func_002e0fe8(cam) != 0) {
-        Cam1998Mtx view = func_002e10d0(cam);
+        Cam1998Mtx view = Ti__MG_ALEscape__calc_afp_matrix_1(cam);
         Cam1998Mtx inv = Ti__MG_ALEscape__pre_camera_matrix(cam)->inverse();
         {
             Cam1998Vec p = inv * *YS__OBJ__get_pos(o);
@@ -151,7 +151,7 @@ extern "C" void Ti__ACTION_AL_ESCAPE__control(void*, Cam1998Act* o)
         matrix_to_euler(&pos, inv);
         YS__OBJ__set_xyzrot(o, &pos);
     } else {
-        const Cam1998Mtx34 m = func_002e1108(cam);
+        const Cam1998Mtx34 m = Ti__MG_ALEscape__calc_afp_matrix_2(cam);
         matrix_to_euler(&pos, *(const Cam1998Mtx*)&m);
         YS__OBJ__set_xyzrot(o, &pos);
         const Cam1998Vec t;
@@ -203,8 +203,8 @@ void W2024b_obj_set_rot(W2024b_Obj*, const W2024b_Vec*) asm("_Z19YS__OBJ__set_xy
 extern W2024b_Cam* D_00361f60 asm("D_00361f60");
 extern void* D_0034e948 asm("D_0034e948");
 W2024b_Vec* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
-void func_002e10d0(W2024b_Mtx*, W2024b_Cam*) asm("func_002e10d0");
-void func_002e1140(W2024b_Mtx*, W2024b_Cam*) asm("func_002e1140");
+void Ti__MG_ALEscape__calc_afp_matrix_1(W2024b_Mtx*, W2024b_Cam*) asm("Ti__MG_ALEscape__calc_afp_matrix_1");
+void Ti__MG_ALEscape__calc_afp_matrix_3(W2024b_Mtx*, W2024b_Cam*) asm("Ti__MG_ALEscape__calc_afp_matrix_3");
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
 void matrix_to_euler(W2024b_Vec*, const W2024b_Mtx*) asm("matrix_to_euler");
 extern "C" void Ti__ACTION_AL_ESCAPE_CARPET__control(void* self, W2024b_Obj* o) {
@@ -216,8 +216,8 @@ extern "C" void Ti__ACTION_AL_ESCAPE_CARPET__control(void* self, W2024b_Obj* o) 
     if (!W2024b_mg_be_ready(self)) return;
     if (W2024b_cam_matrix(c)) {
         W2024b_obj_set_pos_trans(o, YS__OBJ__get_pos(D_0034e948));
-        func_002e10d0(&a, c);
-        func_002e1140(&b, c);
+        Ti__MG_ALEscape__calc_afp_matrix_1(&a, c);
+        Ti__MG_ALEscape__calc_afp_matrix_3(&b, c);
         fmatrix_set_identity(&m);
         m.m[1] = a.m[1];
         W2024b_vouter(m.m[0], m.m[1], b.m[2], &q);
@@ -231,7 +231,7 @@ extern "C" void Ti__ACTION_AL_ESCAPE_CARPET__control(void* self, W2024b_Obj* o) 
         matrix_to_euler(&q, &m);
         W2024b_obj_set_rot(o, &q);
     } else {
-        func_002e1140(&b2, c);
+        Ti__MG_ALEscape__calc_afp_matrix_3(&b2, c);
         matrix_to_euler(&q2, &b2);
         W2024b_obj_set_rot(o, &q2);
         W2024b_obj_set_pos(o, &b2.m[3]);
@@ -543,11 +543,11 @@ struct Mq {
 };
 extern struct { u8 v; } D_01d48d94;
 void Ti__Afp__calc_all_matrix(u32, f32) asm("Ti__Afp__calc_all_matrix");
-Mq func_002e71a0(u32, u32, s32) asm("func_002e71a0");
+Mq Ti__Afp__calc_node_world_matrix(u32, u32, s32) asm("Ti__Afp__calc_node_world_matrix");
 extern "C" void Ti__MG_EHSidecar__update_path_matrix(u8* p) {
     Mq* d = (Mq*)(p + 176);
     Ti__Afp__calc_all_matrix(*(u32*)(p + 108), *(f32*)(p + 260));
-    *d = func_002e71a0(*(u32*)(p + 108), *(u8*)(*(u32*)(p + 100) + 8), 1);
+    *d = Ti__Afp__calc_node_world_matrix(*(u32*)(p + 108), *(u8*)(*(u32*)(p + 100) + 8), 1);
     asm volatile("lqc2 $vf1, 48(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 48(%0)" : : "r"(d), "r"(p + 240) : "memory");
 }
 }
@@ -588,7 +588,7 @@ void Ti__MG_EHSidecar__post_exec(u8* o, u32, u32, u32) {
 }
 
 // ---- 2e2660
-extern "C" void func_002e2660(u8* p) {
+extern "C" void Ti__MG_EHSidecar__move_to_prev_point(u8* p) {
     if (*(s32*)(p + 272)) return;
     s32 n = *(s32*)(p + 264) - 1;
     if (n < 0) n = Ti__MapPathOpt__get_course_count(p + 104) - 1;
@@ -668,7 +668,7 @@ s32 kn__getProjection(s32) asm("kn__getProjection");
 void kn__Projection__setFOV(f32, s32, s32) asm("kn__Projection__setFOV");
 void kn__Projection__calcMatrix(s32) asm("kn__Projection__calcMatrix");
 u8* kn__getCamera(s32) asm("kn__getCamera");
-NM1567 func_002e71a0(s32, u8, s32) asm("func_002e71a0");
+NM1567 Ti__Afp__calc_node_world_matrix(s32, u8, s32) asm("Ti__Afp__calc_node_world_matrix");
 void kn__Camera__lookAt_2(u8*, u8*, QV1567*) asm("kn__Camera__lookAt_2");
 void wt1567(u8* a0, u32, u32, u32) {
     if (func_00197920() == 0) {
@@ -676,7 +676,7 @@ void wt1567(u8* a0, u32, u32, u32) {
         kn__Projection__setFOV(D_00362e60 * 0.017453292f, b, 1);
         kn__Projection__calcMatrix(b);
         u8* cam = kn__getCamera(1);
-        NM1567 m = func_002e71a0(*(s32*)(a0 + 0x6c), (*(u8**)(a0 + 0x64))[8], 1);
+        NM1567 m = Ti__Afp__calc_node_world_matrix(*(s32*)(a0 + 0x6c), (*(u8**)(a0 + 0x64))[8], 1);
         asm volatile("lqc2 $vf1, 48(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.xyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 48(%0)" : : "r"(&m), "r"(a0 + 0xf0) : "memory");
         NM1567* d = (NM1567*)(cam + 0x10);
         *d = m;

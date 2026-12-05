@@ -43,7 +43,7 @@ s32 func_0023aa98(void*);
 void func_00138c68(void*, s32, s32);
 void dk__SpriteImage__create(void*, s32, s32, s32);
 s32 yi_sequence_is_empty(void*, s32);
-void func_00226e60(s32);
+void sa__EVENT__request_end(s32);
 void TASK__kill(u32);
 void func_00102c18(s32, s32, void*);
 void dk__Sprite__update(void*);
@@ -80,14 +80,14 @@ void func_0022bda0(u8* self, s32 mode, u32 flag) {
     }
 }
 
-void func_0022be28(u32 a) {
-    func_00226e60(0);
+void sa__COUNTDOWN__end_event_task(u32 a) {
+    sa__EVENT__request_end(0);
     TASK__kill(a);
 }
 
 void func_0022be58(u8* self) {
     if (self[864] == 1) {
-        func_00102c18(1, 24989, (void*)func_0022be28);
+        func_00102c18(1, 24989, (void*)sa__COUNTDOWN__end_event_task);
     }
     if (self != 0) {
         (*(void (**)(u8*))(*(u8**)self + 16))(self);
@@ -242,7 +242,7 @@ void sa__ROUND_NUMBER__destroy(u8* p) {
     }
 }
 
-void func_0022c440(u8* self) {
+void sa__ROUND_NUMBER__update(u8* self) {
     if (func_00139d78(*(u8**)(self + 24)) != 0) {
         return;
     }

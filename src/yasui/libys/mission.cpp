@@ -22,11 +22,11 @@ u32 YS__MISSION__MISSION(YsMission*, s32, const char*);
 void YS__MISSION__activate(YsMission*);
 void func_001bb020(YsMission*);
 void func_001d5470_x8493(YsMissionSub*, s32, C1bb2c8*) asm("YS__MISSION_CAMERA__set");
-void func_001d8248(YsMission*, C1bb2c8*);
+void YS__MISSION__start_timer(YsMission*, C1bb2c8*);
 void mission_init_count_part(YsMission*, C1bb2c8*);
 void func_001d8b68(YsMission*, C1bb2c8*);
 void YS__MISSION__start_combo(YsMission*, C1bb2c8*);
-void func_001d93f0(YsMission*, C1bb2c8*);
+void YS__MISSION__start_watch(YsMission*, C1bb2c8*);
 void func_001d5370_x8499(u32*, s32, s32) asm("YS__IMAGE_DATA__set_by_bar");
 void YS__MISSION_SCORE__open(u32*, s32, s32, s32);
 void func_0019ba60_x8501(YsPartyObj*) asm("YS__OBJ__is_exist");
@@ -47,7 +47,7 @@ s32 type_is_2_or_25(void);
 u32 request_pool_block64(s32);
 void Tz__CampMenu__StartSelector(u32, s32);
 s32 YS__SIGNAL__Call(u32, u32);
-void func_001bbc30(void);
+void mission_end_gameover(void);
 u32 func_001bc090(u32);
 u32 YS__SIGNAL_HOOK__Search(s32, u32);
 s32 func_00181500(u32);
@@ -74,8 +74,8 @@ void YS__SIGNAL_HOOK__GetJumper(u8*, s32);
 void YS__JUMPER__exec(u8*, u32);
 void gameover_create_mode3(s32);
 void gameover_create_mode1(void);
-void func_001d4e50(u8*, u32);
-void func_001d4ef0(u8*, u32);
+void YS__MISSION_SCORE__on_exec(u8*, u32);
+void YS__MISSION_SCORE__on_attack(u8*, u32);
 void YS__MISSION_COUNT__set_steps(u8*, u32);
 void SOUND__createSe(void);
 u32 func_001bb4a0(void);
@@ -109,7 +109,7 @@ s32 YS__MISSION__CodeParser(C1bb2c8* c, YsMission* x) {
         func_001d5470_x8493(&x->field_a0, x->bar, c);
         break;
     case 4:
-        func_001d8248(x, c);
+        YS__MISSION__start_timer(x, c);
         break;
     case 5:
         mission_init_count_part(x, c);
@@ -127,7 +127,7 @@ s32 YS__MISSION__CodeParser(C1bb2c8* c, YsMission* x) {
         break;
     }
     case 9:
-        func_001d93f0(x, c);
+        YS__MISSION__start_watch(x, c);
         break;
     case 10:
         x->count_warning_se = c->a.i;
@@ -217,7 +217,7 @@ L001bb684:
         return func_001bb468();
     }
     if (s0 == 8) {
-        return func_001bbc30();
+        return mission_end_gameover();
     }
     (void)s1;
 }
@@ -256,7 +256,7 @@ void func_001bb768(void) {
         mission_set_state_4(MISSION_W);
         return;
     }
-    func_001bbc30();
+    mission_end_gameover();
 }
 
 s32 func_001bb7f8(void) {
@@ -329,7 +329,7 @@ s32 YS__MISSION__ShowHelp(YsMission* o) {
     return 1;
 }
 
-u8 func_001bba88(void) {
+u8 mission_show_help_if_exec(void) {
     if (func_001bb4a0()) return func_001bba30_u8(D_01d49320);
     return 0;
 }
@@ -384,7 +384,7 @@ void YS__MISSION__Quit(s32 m) {
     YS__JUMPER__exec(buf, 0x40000000);
 }
 
-void func_001bbc30(void) {
+void mission_end_gameover(void) {
     u8 k = D_01d49320->info->type;
     func_001bb468();
     switch (k) {
@@ -403,7 +403,7 @@ YsMission* func_001bbcb0(void) {
     return D_01d49320;
 }
 
-s32 func_001bbcc0(void) {
+s32 mission_get_info_field_e(void) {
     if (func_001bb4a0()) return func_001bbcb0()->info->field_e;
     return 1;
 }
@@ -420,7 +420,7 @@ void YS__MISSION__score_on_exec(u32 a0) {
     }
 
     v0 = func_001bbcb0();
-    return func_001d4e50((u8*)&v0->score, s0);
+    return YS__MISSION_SCORE__on_exec((u8*)&v0->score, s0);
 }
 
 void YS__MISSION__score_on_attack(u32 a0) {
@@ -435,7 +435,7 @@ void YS__MISSION__score_on_attack(u32 a0) {
     }
 
     v0 = func_001bbcb0();
-    return func_001d4ef0((u8*)&v0->score, s0);
+    return YS__MISSION_SCORE__on_attack((u8*)&v0->score, s0);
 }
 
 s32 YS__MISSION__score_add_steps(u32 a0) {
@@ -511,7 +511,7 @@ u32 YS__MISSION__SetCountWarningSe(u32 a0) {
     return s0;
 }
 
-f32 func_001bbfd0(void) {
+f32 mission_get_field_530(void) {
     if (func_001bb4a0()) return func_001bbcb0()->field_530;
     return 1.0f;
 }
@@ -522,7 +522,7 @@ u32 YS__MISSION__info_flag_bit13(void) {
     return r;
 }
 
-bool func_001bc050(void) {
+bool mission_info_flag_bit14(void) {
     if (!func_001bb4a0()) return 0;
     return ((Flags1bc*)&func_001bbcb0()->info->flags)->b;
 }

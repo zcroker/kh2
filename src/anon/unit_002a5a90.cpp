@@ -351,7 +351,7 @@ extern Gw2a63a0 *D_0035f5ec asm("D_0035f5ec");
 u8 *func_002766d0(void) asm("func_002766d0");
 s32 func_0028b040(void *a) asm("func_0028b040");
 void scis_set_rect(void *p, s16 x, s16 y, u16 w, u16 c) asm("scis_set_rect");
-void func_0014b9a8(void *p) asm("func_0014b9a8");
+void gif_send_2qw(void *p) asm("gif_send_2qw");
 s32 func_0023aa58(void *p) asm("func_0023aa58");
 s32 func_0023aa78(void *p) asm("func_0023aa78");
 Rc2a63a0 *func_001aae68(s32 a) asm("func_001aae68");
@@ -373,7 +373,7 @@ void Tz__JmBattle__DrawMess(s32 x, s32 y, s32 z)
   ent = func_002766d0() + 24;
   sc = func_0028b040(D_0035f200);
   scis_set_rect(D_0035f224 + 32, x, y, 512 - x, D_0035f5ec->col * 9);
-  func_0014b9a8(D_0035f224 + 32);
+  gif_send_2qw(D_0035f224 + 32);
   a = func_0023aa58(ent);
   b = func_0023aa78(ent);
   if (a)
@@ -394,7 +394,7 @@ void Tz__JmBattle__DrawMess(s32 x, s32 y, s32 z)
   YS__MESSAGEDRAW__MESSAGEDRAW(buf, 3, func_00192048(D_0035f5ec->id), lo, 0);
   YS__MESSAGEDRAW__set_line_space(buf, b);
   YS__MESSAGEDRAW__draw(buf, x, *(new_var = &y), z);
-  func_0014b9a8(D_0035f224);
+  gif_send_2qw(D_0035f224);
 }
 }  // namespace n002a63a0
 
@@ -628,14 +628,14 @@ void Tz__JmSynthe__FadeOutAll(void* self) {}
 
 // 002a6a18 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002a6a18 {
-void func_002a73d0(...) asm("func_002a73d0");
+void jmsynthe_leave_list(...) asm("jmsynthe_leave_list");
 u32 func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 u32 func_00287bc0(...) asm("func_00287bc0");
 /*TARGET 002a6a18*/
 void Tz__JmSynthe__LeaveAll() asm("_Z22Tz__JmSynthe__LeaveAllv");
 void Tz__JmSynthe__LeaveAll() {
     if (func_00287bc0() == 39) {
-        func_002a73d0();
+        jmsynthe_leave_list();
         func_00274ac8();
     }
 }

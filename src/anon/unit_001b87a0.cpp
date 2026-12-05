@@ -117,13 +117,13 @@ u32 WORLDFLAG_Check(s32 a0) {
 namespace n001b8988 {
 extern struct { u8 v; } D_01d48d94 asm("D_01d48d94");
 extern u8* D_01d48d90 asm("D_01d48d90");
-void func_001b89d0(void) asm("func_001b89d0");
-void func_001db610(void*, void (*)(void), s32) asm("func_001db610");
+void YS__WORLDFLAG__exec_cmd(void) asm("YS__WORLDFLAG__exec_cmd");
+void ys_code_list_each(void*, void (*)(void), s32) asm("ys_code_list_each");
 void YS__WORLDFLAG__exec(u8* p, u8 v) asm("YS__WORLDFLAG__exec");
 void YS__WORLDFLAG__exec(u8* p, u8 v) {
     D_01d48d94.v = v;
     s32 o = ((U1b87a0WorldFlag*)p)->code_ofs;
-    if (o) func_001db610(D_01d48d90 + o, func_001b89d0, 0);
+    if (o) ys_code_list_each(D_01d48d90 + o, YS__WORLDFLAG__exec_cmd, 0);
 }
 }  // namespace n001b8988
 
@@ -133,8 +133,8 @@ struct Ent_b { u16 id; u16 pad; };
 struct Cmd_b { u16 op; u16 n; Ent_b e[1]; };
 struct Obj_b { u8 b0, b1, b2, b3; };
 Obj_b* table_entry_ptr_b(u16) asm("table_entry_ptr_b");
-void func_001b6d88(Obj_b*, s32) asm("func_001b6d88");
-void func_001b8bf8(Cmd_b*, s32) asm("func_001b8bf8");
+void flag_entry_set_state(Obj_b*, s32) asm("flag_entry_set_state");
+void YS__WORLDFLAG__set_state_list(Cmd_b*, s32) asm("YS__WORLDFLAG__set_state_list");
 void YS__WORLDFLAG__CodeParser(Cmd_b*, s32) asm("YS__WORLDFLAG__CodeParser");
 void landing_flag_set_both(u16) asm("landing_flag_set_both");
 void landing_flag_clear_second(u16) asm("landing_flag_clear_second");
@@ -143,21 +143,21 @@ extern u8 D_0032fcc9 asm("D_0032fcc9");
 extern u8 D_01d48d94 asm("D_01d48d94");
 // 002e2a30: moved to src/anon/unit_002e1908.cpp
 
-s32 func_001b89d0(Cmd_b* p) asm("func_001b89d0");
+s32 YS__WORLDFLAG__exec_cmd(Cmd_b* p) asm("YS__WORLDFLAG__exec_cmd");
 // 002e2a30: moved to src/anon/unit_002e1908.cpp
 
-s32 func_001b89d0(Cmd_b* p)
+s32 YS__WORLDFLAG__exec_cmd(Cmd_b* p)
 {
     s32 i;
     Obj_b* o;
     switch (p->op) {
-    case 1: func_001b8bf8(p, 0); break;
-    case 2: func_001b8bf8(p, 1); break;
-    case 3: func_001b8bf8(p, 2); break;
+    case 1: YS__WORLDFLAG__set_state_list(p, 0); break;
+    case 2: YS__WORLDFLAG__set_state_list(p, 1); break;
+    case 3: YS__WORLDFLAG__set_state_list(p, 2); break;
     case 4:
         for (i = 0; i < p->n; i++) {
             o = table_entry_ptr_b(p->e[i].id);
-            func_001b6d88(o, 2);
+            flag_entry_set_state(o, 2);
             o->b3 &= ~2;
         }
         break;
@@ -173,7 +173,7 @@ s32 func_001b89d0(Cmd_b* p)
             o->b3 |= 1;
         }
         break;
-    case 7: func_001b8bf8(p, 3); break;
+    case 7: YS__WORLDFLAG__set_state_list(p, 3); break;
     case 8: YS__WORLDFLAG__CodeParser(p, 0); break;
     case 9: YS__WORLDFLAG__CodeParser(p, 1); break;
     case 10: YS__WORLDFLAG__CodeParser(p, 2); break;
@@ -204,14 +204,14 @@ namespace n001b8bf8 {
 
 // 001b8718: static initialiser, now made by gcc in src/anon/unit_001b82d8.cpp
 
-void func_001b8bf8(u32 a0, u32 a1) asm("_Z13func_001b8bf8jj");
+void YS__WORLDFLAG__set_state_list(u32 a0, u32 a1) asm("_Z29YS__WORLDFLAG__set_state_listjj");
 // 001b8348 YS::LIBRETTO::Init: moved to src/anon/unit_001b82d8.cpp
 
 // 001b8450: moved to src/anon/unit_001b82d8.cpp
 
 // 001b8718: static initialiser, now made by gcc in src/anon/unit_001b82d8.cpp
 
-void func_001b8bf8(u32 a0, u32 a1) {
+void YS__WORLDFLAG__set_state_list(u32 a0, u32 a1) {
     u32 s1 = 0;
     u32 s2 = a0;
     u32 s3 = a1;
@@ -221,7 +221,7 @@ void func_001b8bf8(u32 a0, u32 a1) {
             u32 v0 = table_entry_ptr_b(((n001b89d0::Ent_b*)s0)->id);  // table_entry_ptr_b
             s1 = s1 + 1;
             s0 = s0 + 4;
-            func_001b6d88(v0, s3);
+            flag_entry_set_state(v0, s3);
         } while ((s32)s1 < (s32)((n001b89d0::Cmd_b*)s2)->n);
     }
 }

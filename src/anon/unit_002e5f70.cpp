@@ -240,10 +240,10 @@ namespace n002e64e8 {
 /*TARGET 002e64e8*/
 // 0x002deac0: definition moved into src/anon/unit_002de3c8.cpp
 
-s32 func_002e64e8(u32 a0, u32 a1, u8* a2) asm("func_002e64e8");
+s32 Ti__Afp__find_data_index(u32 a0, u32 a1, u8* a2) asm("Ti__Afp__find_data_index");
 // 0x002deac0: definition moved into src/anon/unit_002de3c8.cpp
 
-s32 func_002e64e8(u32 a0, u32 a1, u8* a2) {
+s32 Ti__Afp__find_data_index(u32 a0, u32 a1, u8* a2) {
     s32 n = *(s32*)(a2 + 12);
     a0 &= 0xff; a1 &= 0xff;
     s32 i = 0;
@@ -314,9 +314,9 @@ struct KEnt { u8 pad[12]; u32 loop : 1; u32 rest : 31; u8 pad2[12]; f32 t; };
 struct KHdr { u32 f0; s32 count; u8 pad[8]; KEnt e[1]; };
 /*TARGET 002e66f0*/
 // Finds the key segment containing t: index of the left key and the blend fraction.
-void func_002e66f0(KHdr* h, s32* idx, f32* frac, f32 t) asm("func_002e66f0");
+void Ti__Afp__Data__find_key(KHdr* h, s32* idx, f32* frac, f32 t) asm("Ti__Afp__Data__find_key");
 // Finds the key segment containing t: index of the left key and the blend fraction.
-void func_002e66f0(KHdr* h, s32* idx, f32* frac, f32 t) {
+void Ti__Afp__Data__find_key(KHdr* h, s32* idx, f32* frac, f32 t) {
     s32 n = h->count;
     if (h->e[0].t >= t) { *idx = 0; goto zero; }
     if (h->e[n - 1].t <= t) { *idx = n - 1; goto zero; }
@@ -514,7 +514,7 @@ struct KV { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct PathKey { KV pos; KV rot; };
 struct Path { u8 pad0[3]; u8 flags; s32 count; f32 start; u32 padc; PathKey key[1]; };
 static inline QV conv(const KV& p) { return QV(p.x, -p.y, -p.z, 0.0f); }
-void path_seek(Path* p, s32* idx, f32* frac, f32 t) asm("func_002e66f0");
+void path_seek(Path* p, s32* idx, f32* frac, f32 t) asm("Ti__Afp__Data__find_key");
 /*TARGET 002e6ab0*/
 void Ti__Afp__Data__calc_matrix(Path* p, Mtx* m, f32 t) asm("Ti__Afp__Data__calc_matrix");
 void Ti__Afp__Data__calc_matrix(Path* p, Mtx* m, f32 t)
@@ -651,7 +651,7 @@ u8* gap_002e7190(List64* l, s32 i) { return l->arr + i * 64; }
 
 // 002e71a0 (was src/anon/batch_w94.cpp)
 namespace n002e71a0 {
-u32 func_002e64e8(u8, u8, u32) asm("func_002e64e8");
+u32 Ti__Afp__find_data_index(u8, u8, u32) asm("Ti__Afp__find_data_index");
 u8* Ti__Afp__getData(u32, u32) asm("Ti__Afp__getData");
 struct Skel2e7 {
     u32 id;
@@ -674,12 +674,12 @@ static inline void mmul(void* d, void* a, void* b) {
 }
 /*TARGET 002e71a0*/
 // Builds a bone's model matrix by walking up its parent chain.
-f32* ctarget_002e71a0(u32 out_, u32 skel_, u32 a, u32 b) asm("_Z16ctarget_002e71a0jjjj");
+f32* Ti__Afp__calc_node_world_matrix(u32 out_, u32 skel_, u32 a, u32 b) asm("_Z31Ti__Afp__calc_node_world_matrixjjjj");
 // Builds a bone's model matrix by walking up its parent chain.
-f32* ctarget_002e71a0(u32 out_, u32 skel_, u32 a, u32 b) {
+f32* Ti__Afp__calc_node_world_matrix(u32 out_, u32 skel_, u32 a, u32 b) {
     f32* out = (f32*)out_;
     Skel2e7* sk = (Skel2e7*)skel_;
-    u32 i = func_002e64e8(a, b, sk->id);
+    u32 i = Ti__Afp__find_data_index(a, b, sk->id);
     u8* bone = Ti__Afp__getData(i, sk->id);  // list_advance_count
     mcopy4(out, sk->mats + i * 64);
     u32 p;
@@ -702,8 +702,8 @@ void gap_002e7300(void* self) {}
 // 002e7308 (was src/anon/misc_2.cpp)
 namespace n002e7308 {
 /*TARGET 002e7308*/
-void func_002e7308(void* self) asm("_Z13func_002e7308Pv");
-void func_002e7308(void* self) {}
+void Ti__IntervalVoice__IntervalVoice(void* self) asm("_Z32Ti__IntervalVoice__IntervalVoicePv");
+void Ti__IntervalVoice__IntervalVoice(void* self) {}
 }  // namespace n002e7308
 
 // 002e7310 (was src/anon/tiny.cpp)
@@ -841,9 +841,9 @@ struct Nd_002e7518 { Nd_002e7518* next; };
 extern Nd_002e7518* D_01e2bf00 asm("D_01e2bf00");
 void timer_decrement(Nd_002e7518*) asm("timer_decrement");
 static inline Nd_002e7518* Next_002e7518(Nd_002e7518* n) { if (!n) return D_01e2bf00; return n->next; }
-void wt_002e7518() asm("_Z16wtarget_002e7518jjjj");
+void wt_002e7518() asm("_Z29Ti__IntervalVoice__update_alljjjj");
 /*TARGET 002e7518*/
-void wt_002e7518() asm("_Z16wtarget_002e7518jjjj");
+void wt_002e7518() asm("_Z29Ti__IntervalVoice__update_alljjjj");
 void wt_002e7518() {
     Nd_002e7518* n = 0;
     while ((n = Next_002e7518(n))) timer_decrement(n);

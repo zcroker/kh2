@@ -292,8 +292,8 @@ static inline W1825QV w1825_hermite(const W1825QV& p0, const W1825QV& m0, const 
     f32 h11 = s3 - s2;
     return p0 * h00 + p1 * h01 + m0 * h10 + m1 * h11;
 }
-W1825QV func_002cb938(f32 t, W1825Hermite* c) asm("func_002cb938");
-W1825QV func_002cb938(f32 t, W1825Hermite* c)
+W1825QV Ti__Path__hermite_pos(f32 t, W1825Hermite* c) asm("Ti__Path__hermite_pos");
+W1825QV Ti__Path__hermite_pos(f32 t, W1825Hermite* c)
 {
     W1825QV r = w1825_hermite(c->p0, c->m0, c->p1, c->m1, t - c->m0.w);
     r.w = 1.0f;
@@ -305,8 +305,8 @@ W1825QV func_002cb938(f32 t, W1825Hermite* c)
 namespace n002cba50 {
 struct S5 { u8 pad[36]; f32 f; };
 void Ti__Path__get_dir(void*, S5*, void*, void*, f32, f32) asm("Ti__Path__get_dir");
-void* func_002cba50(void* a0, S5* a1, void* a2, void* a3) asm("func_002cba50");
-void* func_002cba50(void* a0, S5* a1, void* a2, void* a3) {
+void* Ti__Path__get_dir_default(void* a0, S5* a1, void* a2, void* a3) asm("Ti__Path__get_dir_default");
+void* Ti__Path__get_dir_default(void* a0, S5* a1, void* a2, void* a3) {
     Ti__Path__get_dir(a0, a1, a2, a3, a1->f, 1.0f);
     return a0;
 }
@@ -540,7 +540,7 @@ struct Path2cbf70 {
 s32 Ti__Path__get_head(Path2cbf70*) asm("Ti__Path__get_head");
 s32 get_sum_fields_minus1(Path2cbf70*) asm("get_sum_fields_minus1");
 V2cbf70* Ti__Path__calc_curve_pos(Path2cbf70*, s32) asm("Ti__Path__calc_curve_pos");
-V2cbf70 func_002cb938(Path2cbf70*, f32) asm("func_002cb938");
+V2cbf70 Ti__Path__hermite_pos(Path2cbf70*, f32) asm("Ti__Path__hermite_pos");
 V2cbf70 split_float_call(Path2cbf70*, f32) asm("split_float_call");
 f32 Ti__Path__calc_current_condition(Path2cbf70*, V2cbf70*) asm("Ti__Path__calc_current_condition");
 void Ti__Path__reverse_way(Path2cbf70*, V2cbf70*) asm("Ti__Path__reverse_way");
@@ -598,7 +598,7 @@ s32 Ti__Path__get_next_pos(Path2cbf70* p, V2cbf70* out, V2cbf70* pos0, f32 dist)
     do {
         done = 1;
         for (s32 k = 0; k < 20; k++) {
-            V2cbf70 e = func_002cb938(p, p->t);
+            V2cbf70 e = Ti__Path__hermite_pos(p, p->t);
             {
                 V2cbf70 d = e - *pos;
                 d.y = 0.0f;
@@ -1525,8 +1525,8 @@ struct V165ad8 {
         return *this;
     }
 } __attribute__((aligned(16)));
-f32 func_002cdcd8(Path2cdcd8* p, s32* idx, f32* t, V2cdcd8* pos, f32 maxDist) asm("func_002cdcd8");
-f32 func_002cdcd8(Path2cdcd8* p, s32* idx, f32* t, V2cdcd8* pos, f32 maxDist)
+f32 Ti__Path__find_nearest_on_curve(Path2cdcd8* p, s32* idx, f32* t, V2cdcd8* pos, f32 maxDist) asm("Ti__Path__find_nearest_on_curve");
+f32 Ti__Path__find_nearest_on_curve(Path2cdcd8* p, s32* idx, f32* t, V2cdcd8* pos, f32 maxDist)
 {
     V2cdcd8* v;
     s32 last;
@@ -1590,7 +1590,7 @@ typedef struct V2cdfb0 { f32 x, y, z, w; } __attribute__((aligned(16))) V2cdfb0;
 typedef struct Path2cdfb0 { u8 pad0[8]; s32 count; u8 pad1[4]; u8 loop; u8 pad1b[7]; f32 pos; u8 pad2[132 - 28]; u8 forward; } Path2cdfb0;
 V2cdfb0* Ti__Path__calc_curve_pos(Path2cdfb0*, s32) asm("Ti__Path__calc_curve_pos");
 f32 ti_path_bisect_nearest_t(Path2cdfb0*, f32*, V2cdfb0*, V2cdfb0*, V2cdfb0*, f32, f32) asm("ti_path_bisect_nearest_t");
-f32 func_002cdcd8(Path2cdfb0*, s32*, f32*, V2cdfb0*, f32) asm("func_002cdcd8");
+f32 Ti__Path__find_nearest_on_curve(Path2cdfb0*, s32*, f32*, V2cdfb0*, f32) asm("Ti__Path__find_nearest_on_curve");
 f32 Ti__Path__search_near_point_from_pre_point(Path2cdfb0* p, s32* idx, f32* t, V2cdfb0* pos, f32 maxDist) asm("Ti__Path__search_near_point_from_pre_point");
 f32 Ti__Path__search_near_point_from_pre_point(Path2cdfb0* p, s32* idx, f32* t, V2cdfb0* pos, f32 maxDist)
 {
@@ -1601,7 +1601,7 @@ f32 Ti__Path__search_near_point_from_pre_point(Path2cdfb0* p, s32* idx, f32* t, 
     V2cdfb0* b;
     V2cdfb0* c;
     V2cdfb0* e;
-    if (!p->loop) return func_002cdcd8(p, idx, t, pos, maxDist);
+    if (!p->loop) return Ti__Path__find_nearest_on_curve(p, idx, t, pos, maxDist);
     *idx = (s32)p->pos;
     *t = p->pos - (f32)*idx;
     if (p->forward && 0.9999f < *t) {

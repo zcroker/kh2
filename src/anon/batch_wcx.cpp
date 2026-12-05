@@ -410,8 +410,8 @@ void YS__VACUUM__add_movement(u8*, V4*, u32);
 struct E8 { u16 id; u8 v[3]; u8 pad; u16 res; };
 extern E8 D_0036e568[4];
 s32 func_00181500(u16);
-u32 ctarget_001d52c0(u32, u32, u32, u32) asm("_Z16ctarget_001d52c0jjjj");
-u32 ctarget_001d52c0(u32 a, u32 b, u32, u32);  // 0x001d52c0: definition moved into src/anon/unit_001d4f40.cpp
+u32 YS__CA_SHIP__lookup_area(u32, u32, u32, u32) asm("_Z24YS__CA_SHIP__lookup_areajjjj");
+u32 YS__CA_SHIP__lookup_area(u32 a, u32 b, u32, u32);  // 0x001d52c0: definition moved into src/anon/unit_001d4f40.cpp
 
 u8* bar_find_nth(u32, s32, u8);  // entry_array_find_nth
 void YS__IMAGE_DATA__set_by_bar(u32*, u32, s32);
@@ -1242,7 +1242,7 @@ f32 fabsf(f32);  // fabsf
 s32 kn__Stitch__isNearTarget(u8* p);  // 0x00116d08: definition moved into src/anon/unit_00114a90.cpp
 void kn__EffectObserver__removeEntry(u8*, u32);
 void kn__EffectObserver__update(u8*);
-u32 func_001dc5f0(u32);
+u32 ryj__EFFECT__get_data(u32);
 // 00136158: moved to src/naka/libkn/effect_observer.cpp
 extern u8 D_003495c0[];
 extern u8 D_003496d0[];
@@ -1793,7 +1793,7 @@ void jiminy_leave_list_rows(void);
 void jiminy_leave_list_rows2(void);
 struct E436 { u8 d[436]; };
 extern E436 (*D_0035f5f4b)[2] asm("D_0035f5f4");
-void func_002a73d0(void);  // 0x002a73d0: definition moved into src/anon/unit_002a7308.cpp
+void jmsynthe_leave_list(void);  // 0x002a73d0: definition moved into src/anon/unit_002a7308.cpp
 }
 extern "C" {
 extern E436 (*D_0035f604b)[2] asm("D_0035f604");

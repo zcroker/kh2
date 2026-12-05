@@ -19,7 +19,7 @@ u32 kn__Vif1PacketBuffer__restoreTop(u32, u32, u32, u32);
 u32 kn__Vif1PacketBuffer__addGsDirectPacket(u32, u32, u32, u32);
 u32 forward_sub24_to_133848(u32, u32, u32, u32);  // forward_sub24_to_133848
 u32 kn__Vif1__addGsDirectPacket(u32, u32, u32, u32);
-u32 func_0013dbe0(u32, u32, u32, u32);
+u32 dk__GAUGE__clearObjs(u32, u32, u32, u32);
 u32 dk__GAUGE__setObj(u32, u32, u32, u32);
 u32 dk__GAUGE__clearObj(u32, u32, u32, u32);
 u32 dk__GAUGE__resetFlag(u32, u32, u32, u32);
@@ -43,7 +43,7 @@ u32 offset_table_get_or_default(u32, u32, u32, u32);
 u32 YS__INDICATION__init_field(u32, u32, u32, u32);
 u32 YS__INDICATION__init_area(u32, u32, u32, u32);
 u32 counter_inc_cap99(u32, u32, u32, u32);
-u32 func_001d9a18(u32, u32, u32, u32);
+u32 area_lottery_reset(u32, u32, u32, u32);
 u32 shake_wave_set(u32, u32, u32, u32);
 u32 shake_wave_update(u32, u32, u32, u32);
 u32 Tz__LayFile__Init(u32, u32, u32, u32);
@@ -209,7 +209,7 @@ u32 func_001913b8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001913b8: definition mo
 
 // 001bb740: moved to src/yasui/libys/mission.cpp
 
-u32 func_001c0248(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c0248: definition moved into src/anon/unit_001bff88.cpp
+u32 YS__ATTACK_CHECK__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001c0248: definition moved into src/anon/unit_001bff88.cpp
 
 // 001ce2d8: moved to src/anon/unit_001cd660.cpp
 u32 YS__PREF__Player(u32 a0, u32 a1, u32 a2, u32 a3);
@@ -221,11 +221,11 @@ u32 to_1ce2a0_index_minus1(u32 a0, u32 a1, u32 a2, u32 a3);
 u32 YS__PREF__Party(u32 a0, u32 a1, u32 a2, u32 a3);
 
 // 001ce350: moved to src/anon/unit_001cd660.cpp
-u32 func_001ce350(u32 a0, u32 a1, u32 a2, u32 a3);
+u32 YS__PREF__Magic(u32 a0, u32 a1, u32 a2, u32 a3);
 
-u32 func_001d96c0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d96c0: definition moved into src/anon/unit_001d7458.cpp
+u32 battle_report_counter_inc(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d96c0: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_001d9ad8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d9ad8: definition moved into src/anon/unit_001d7458.cpp
+u32 area_lottery_reset_global(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d9ad8: definition moved into src/anon/unit_001d7458.cpp
 
 // 001e0428: moved to src/anon/unit_001e0398.cpp
 

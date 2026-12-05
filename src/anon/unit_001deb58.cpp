@@ -69,8 +69,8 @@ struct O1deb58
 };
 N1deb58 *pax_heap_alloc_3(s32) asm("pax_heap_alloc_3");
 /*TARGET 001deb58*/
-void func_001deb58(O1deb58 *o, u32 a, u32 b, f32 f, D1deb58 *d) asm("func_001deb58");
-void func_001deb58(O1deb58 *o, u32 a, u32 b, f32 f, D1deb58 *d)
+void ryj__PAX__MANAGER__MANAGER_2_base(O1deb58 *o, u32 a, u32 b, f32 f, D1deb58 *d) asm("ryj__PAX__MANAGER__MANAGER_2_base");
+void ryj__PAX__MANAGER__MANAGER_2_base(O1deb58 *o, u32 a, u32 b, f32 f, D1deb58 *d)
 {
   N1deb58 *n;
   o->f64 = a;
@@ -905,7 +905,7 @@ namespace n001e0058 {
 
 void SOUND__destroySe(s32, s32) asm("SOUND__destroySe");
 void ryj__PAX__free_buffer(u8*) asm("ryj__PAX__free_buffer");
-void func_001de978(u8*) asm("func_001de978");
+void pax_heap_free(u8*) asm("pax_heap_free");
 /*TARGET 001e0058*/
 void ryj__PAX__watch(u8* p) asm("ryj__PAX__watch");
 void ryj__PAX__watch(u8* p) {
@@ -913,7 +913,7 @@ void ryj__PAX__watch(u8* p) {
     if (h >= 0) SOUND__destroySe(h, 120);
     if (p) {
         ryj__PAX__free_buffer(p);
-        func_001de978(p);
+        pax_heap_free(p);
     }
 }
 }  // namespace n001e0058
@@ -1136,10 +1136,10 @@ namespace n001e0370 {
 /*TARGET 001e0370*/
 // 0x001dc5f0: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001e0370(void* self) asm("_Z13func_001e0370Pv");
+void pax_ref_pos_init_nop(void* self) asm("_Z20pax_ref_pos_init_nopPv");
 // 0x001dc5f0: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001e0370(void* self) {}
+void pax_ref_pos_init_nop(void* self) {}
 }  // namespace n001e0370
 
 // 001e0378 (was src/anon/tiny_wrappers_more.cpp)

@@ -546,7 +546,7 @@ struct W1645Ctx {
     u8 bf8;                 
 };
 void YS__COLLISION_FLAG__enable(void*, u16) asm("YS__COLLISION_FLAG__enable");
-void func_0019f4b8(void*, u16) asm("func_0019f4b8");
+void bitset_set_bit_off4(void*, u16) asm("bitset_set_bit_off4");
 void pair_flag_table_set_on(void*, u16, u16) asm("pair_flag_table_set_on");
 void W1645_Ctarget(void*, u32, u32) asm("_Z23pair_flag_table_set_offjjjj");
 void YS__STDOBJ__motion_attack_on(W1645Obj*, u16, u16, u16) asm("YS__STDOBJ__motion_attack_on");
@@ -567,7 +567,7 @@ void YS__ANMATR__CheckRangeCallback(W1645Cmd* cmd, W1645Ctx* ctx)
     case 2: ctx->f20 |= 0x10; break;
     case 3: ctx->f20 |= 0x20; break;
     case 4: YS__COLLISION_FLAG__enable(obj->sub474, cmd->a); break;
-    case 5: func_0019f4b8(obj->sub474, cmd->a); break;
+    case 5: bitset_set_bit_off4(obj->sub474, cmd->a); break;
     case 6: pair_flag_table_set_on(obj->sub3b4, cmd->a, cmd->b); break;
     case 7: W1645_Ctarget(obj->sub3b4, cmd->a, cmd->b); break;
     case 9: ctx->f20 |= 0x200; break;

@@ -14,7 +14,7 @@ void dma_pri_list_add_b(void*, s32, s32, s32);
 // sends it and bumps the packet counters. Returns the end of the packet.
 // Partial asm: sq $0 (zero qword), pextlb/pextlh (MMI) and the sq of their result; keeping that sq inside the
 // asm block lets sched2 issue li a1,6 right after it like the original.
-u8* func_0020e8b0(Pk20e* p, u32 rgba, u8 a, u8 b)
+u8* ppp_add_color_rect_packet(Pk20e* p, u32 rgba, u8 a, u8 b)
 {
     u128 c;
     p->tag = D_00370780;

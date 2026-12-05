@@ -18,7 +18,7 @@ void YS__MISSION__prepare(u32);
 void YS__STOP__start(u32);
 void to_1025f8(u32, u32);  // to_1025f8
 u32 func_00102788(u32, u32, u32, u32);
-void func_001c0248(u32);
+void YS__ATTACK_CHECK__dtor(u32);
 void YS__ATTACK_CHECK__unhit(u32, u32);
 void YS__MASSEFFECT__MANAGER__clear(u32);
 void YS__SINGLETON_SE__dtor(u32);  // list_free_nodes
@@ -278,7 +278,7 @@ void crowd_particle_hide(u32 a0);  // 0x001c6c60: definition moved into src/anon
 
 void clear_entry_field60(u32 a0);  // 0x001e0dc8: definition moved into src/anon/unit_001e0cb8.cpp
 
-void func_002e9a00(u32 a0, u32 a1);  // 002e9a00: moved to src/anon/unit_002e9a00.cpp
+void Ts__TARGET_SEARCHER__init(u32 a0, u32 a1);  // 002e9a00: moved to src/anon/unit_002e9a00.cpp
 
 u32 yi_sequence_is_empty(u32 a0);  // 0x00239cf0: definition moved into src/anon/unit_00239988.cpp
 
@@ -309,14 +309,14 @@ class RectBase {
 // 0014b5e8: moved to src/harata/libdk/rect.cpp
 } // namespace dk
 
-void func_0019f4b8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
+void bitset_set_bit_off4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
                    u32 a7);  // 0x0019f4b8: definition moved into src/anon/unit_0019ee80.cpp
 
 void YS__MESSAGEDRAW__MESSAGEDRAW(u32 *a0, u32 a1, u32 a2, u32 a3, u32 a4);  // 0x001a98e8: definition moved into src/anon/unit_001a9130.cpp
 
 // 001d3328: moved to src/anon/unit_001d30b0.cpp
 
-u32 func_001b3bb8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
+u32 YS__PIERROT__PIERROT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
                   u32 a7);  // 0x001b3bb8: definition moved into src/anon/unit_001b2780.cpp
 
 namespace YS {

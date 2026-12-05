@@ -171,7 +171,7 @@ extern int func_003054b0(int, int);
 extern int func_00305510(void);
 extern int func_00305620(struct SemaParam *);
 extern int func_00305630(int);
-extern int func_00306760(int, void *);
+extern int StartThread(int, void *);
 extern void func_00306320_v(void *) asm("top_thread");
 extern int D_003660d0;
 extern char D_0037a800[];
@@ -203,7 +203,7 @@ int InitThread(void)
     }
     D_01e34e88[0] = 0;
     D_01e34e88[1] = 0;
-    func_00306760(D_003660d0, D_01e34e88);
+    StartThread(D_003660d0, D_01e34e88);
     func_003054b0(func_00305510(), 1);
     return D_003660d0;
 }

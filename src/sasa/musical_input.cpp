@@ -469,10 +469,10 @@ void sa__MUSICAL_INPUT__create(W1636Score* s, s32 type)
     s->base.alpha = 1.0f;
 }
 
-s32 func_0022ab80(W1636Score* a0) { return a0->type == 4; }
+s32 musical_score_is_type4(W1636Score* a0) { return a0->type == 4; }
 
 void sa__MUSICAL_INPUT__initFace(W1636Score* a0) {
-    s32 v = func_0022ab80(a0);
+    s32 v = musical_score_is_type4(a0);
     if (v != 0) {
         func_00138c10(&a0->face, 98);
     }
@@ -480,7 +480,7 @@ void sa__MUSICAL_INPUT__initFace(W1636Score* a0) {
 
 void sa__MUSICAL_INPUT__setFace(u8* p, u32 a1) {
     W1636Score* a0 = (W1636Score*)p;
-    if (func_0022ab80(a0) == 0) {
+    if (musical_score_is_type4(a0) == 0) {
         return;
     }
     if (a1 != 0) {

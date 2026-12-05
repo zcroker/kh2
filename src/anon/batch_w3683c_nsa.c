@@ -30,24 +30,24 @@ extern u8 D_01d9e730[];
 extern u8 D_01d9e8c0[];
 extern u8 D_00354be0[];
 extern char D_003704d0[], D_003704e8[];
-s32 func_00203ae8(PS*);
+s32 megabirth_can_emit(PS*);
 s32* pppAlloc(PD*, u32);
 void pppFree(PD*, void*);
 void qsort_desc_f32_idx(s32*, f32*, s32, s32);
-void func_0021cda0(u8);
+void vif1_kick_preset_list(u8);
 PW* ppp_spr_buffer_a(void);
 PW* ppp_spr_buffer_b(void);
 PO* spr_alloc(s32);
 void spr_free(s32);
 void u4_f3f98(void*, void*) asm("_Z16sceVu0CopyMatrixjjjj");
 void sceVu0CopyVector(void*, void*);
-void func_00204fe0(u8*, PO*, PEnt*, PS*);
+void megabirth_mul_work_matrices(u8*, PO*, PEnt*, PS*);
 PW* ppp_spr_buffer_flip(void);
 void func_00205798(u8*, PO*, void*, PEnt*, PS*, P96*, M64*);
 void ppp_assert_fail(char*, char*, s32);
 void shape_build_sprite_packet(PT*, PW*);
 void hw_regs_setup(void);
-void func_0020e0a0(void);
+void gs_resend_cached_ad_pairs(void);
 
 /* Built with -fno-strict-aliasing (_nsa file). The unused bp = &base keeps base in its stack home
    (sw a0,0(sp)) and blocks the sibcall at the end. */
@@ -67,7 +67,7 @@ void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
     u32 i;
     u8** bp = &base;
 
-    if (func_00203ae8(s) == 0) return;
+    if (megabirth_can_emit(s) == 0) return;
     if (ent->id == 0xffff) return;
     if (!ent->x0f) {
         f32* keys;
@@ -80,7 +80,7 @@ void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
         qsort_desc_f32_idx(order, keys, 0, s->n - 1);
         pppFree(D_01d9e6e4, keys);
     }
-    func_0021cda0(ent->x0c);
+    vif1_kick_preset_list(ent->x0c);
     r = ppp_spr_buffer_a();
     r2 = ppp_spr_buffer_b();
     o = spr_alloc(480);
@@ -89,7 +89,7 @@ void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
     u4_f3f98(o->mc0, D_01d9e8c0);
     u4_f3f98(o->m100, D_01d9e6e8 + 16);
     sceVu0CopyVector(o->v1b0, D_00354be0);
-    func_00204fe0(base, o, ent, s);
+    megabirth_mul_work_matrices(base, o, ent, s);
     te = &D_01d9e6e4->tbl[ent->id * 2];
     {
         s32 v = ent->xcd;
@@ -162,6 +162,6 @@ void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
     }
     spr_free(480);
     hw_regs_setup();
-    if (ent->xcd == 1) func_0020e0a0();
+    if (ent->xcd == 1) gs_resend_cached_ad_pairs();
     if (order) pppFree(D_01d9e6e4, order);
 }

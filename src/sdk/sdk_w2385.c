@@ -14,7 +14,7 @@ extern int func_00075158(unsigned int hi, unsigned int *mask, unsigned int *lo0,
 
 /* Maps the 4 KB-aligned page pair at addr into a wired TLB entry (EntryHi 0x70004000), reusing the
  * entry func_00075158 finds or taking a new wired slot; addr 0 removes the entry and unwires it. */
-int func_003672e8(unsigned int addr)
+int kernel_set_wired_tlb_page(unsigned int addr)
 {
     unsigned int hi;
     unsigned int wired;

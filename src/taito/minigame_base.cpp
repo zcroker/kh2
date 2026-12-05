@@ -95,7 +95,7 @@ void fmatrix_set_identity(void*);
 void func_0011b720(void*, f32);
 void dk__Aabbox__mulMatrix(void*, void*);
 void func_001444c8(void*, void*, void*);
-u32 func_002e7518(void*);
+u32 Ti__IntervalVoice__update_all(void*);
 }
 
 extern u8 D_00361f70[];
@@ -307,4 +307,4 @@ s32 Ti__MiniGame__check_obj_collision_ok(u8* a, u8* b) {
     return 1;
 }
 
-u32 Ti::MiniGame::exec() { return func_002e7518(this); }
+u32 Ti::MiniGame::exec() { return Ti__IntervalVoice__update_all(this); }

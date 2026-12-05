@@ -56,8 +56,8 @@ static inline bool Has_001ddd30(Nd_001ddd30* x) {
 }
 void func_001dde40_dd30(Nd_001ddd30*) asm("ryj__PAX__ensure");
 /*TARGET 001ddd30*/
-void func_001ddd30(Nd_001ddd30* a0) asm("func_001ddd30");
-void func_001ddd30(Nd_001ddd30* a0) {
+void ryj__PAX__dtor_base(Nd_001ddd30* a0) asm("ryj__PAX__dtor_base");
+void ryj__PAX__dtor_base(Nd_001ddd30* a0) {
     if (Has_001ddd30(a0)) func_001dde40_dd30(a0);
 }
 }  // namespace n001ddd30
@@ -511,8 +511,8 @@ extern u8* D_00352b58 asm("D_00352b58");
 s32 func_001dc9e0(u8*) asm("func_001dc9e0");
 void f1de590_update(u8*) asm("ryj__PAX__MANAGER__exec");
 /*TARGET 001de590*/
-void func_001de590(u8* p) asm("func_001de590");
-void func_001de590(u8* p) {
+void ryj__PAX__MANAGER__update_all(u8* p) asm("ryj__PAX__MANAGER__update_all");
+void ryj__PAX__MANAGER__update_all(u8* p) {
     u8* o = *(u8**)(p + 12);
     while (o) {
         u8* nx = *(u8**)(o + 96);
@@ -562,14 +562,14 @@ void effect_group_prune_finished(u8* t) {
 // 001de690 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001de690 {
 extern u32 D_01d9e348 asm("D_01d9e348");
-void func_001de590(...) asm("func_001de590");
+void ryj__PAX__MANAGER__update_all(...) asm("ryj__PAX__MANAGER__update_all");
 /*TARGET 001de690*/
 void ryj__PAX__ExecTask(void) asm("_Z18ryj__PAX__ExecTaskv");
 void ryj__PAX__ExecTask(void) {
     u32 s0 = D_01d9e348;
     while (s0 != 0u) {
         u32 next = *(u32*)(u32)(s0 + 20);
-        func_001de590(s0);
+        ryj__PAX__MANAGER__update_all(s0);
         s0 = next;
     }
 }
@@ -764,10 +764,10 @@ extern void* D_01d9e340 asm("D_01d9e340");
 /*TARGET 001de978*/
 // 0x001dc648: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001de978(u32 a) asm("func_001de978");
+void pax_heap_free(u32 a) asm("pax_heap_free");
 // 0x001dc648: definition moved into src/anon/unit_001dbfd8.cpp
 
-void func_001de978(u32 a) {
+void pax_heap_free(u32 a) {
     void* o = D_01d9e340;
     (*(void (**)(void*, u32))(*(u8**)o + 4))(o, a);
 }

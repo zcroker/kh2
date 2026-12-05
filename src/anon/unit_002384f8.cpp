@@ -661,9 +661,9 @@ u32 rgba_modulate(u32, s32) asm("rgba_modulate");
 u32 rgba_scale_alpha(f32, u32) asm("rgba_scale_alpha");
 /*TARGET 00239250*/
 // Builds a GIF packet of textured sprites for a 2D object (one quad per sprite).
-void func_00239250(W3728Obj* obj, s32 x, s32 y, s32 ox, s32 oy) asm("func_00239250");
+void YI__SPRITE__draw_offset(W3728Obj* obj, s32 x, s32 y, s32 ox, s32 oy) asm("YI__SPRITE__draw_offset");
 // Builds a GIF packet of textured sprites for a 2D object (one quad per sprite).
-void func_00239250(W3728Obj* obj, s32 x, s32 y, s32 ox, s32 oy)
+void YI__SPRITE__draw_offset(W3728Obj* obj, s32 x, s32 y, s32 ox, s32 oy)
 {
     s32 bx = (x << 4) + 0x7000;
     s32 by = (y << 4) + 0x7300;
@@ -774,9 +774,9 @@ struct Obj20 {
 };
 /*TARGET 002395b8*/
 // 002395b8: constructor (base init, then clear all state)
-void func_002395b8(Obj20* p) asm("func_002395b8");
+void YI__SEQUENCE__SEQUENCE_base(Obj20* p) asm("YI__SEQUENCE__SEQUENCE_base");
 // 002395b8: constructor (base init, then clear all state)
-void func_002395b8(Obj20* p)
+void YI__SEQUENCE__SEQUENCE_base(Obj20* p)
 {
     YI__SPRITE__Init(p);
     p->f176 = 0;

@@ -47,7 +47,7 @@ u32 func_001050c8(void);
 void* func_001063c0(s32, u32);
 void Ti__Afp__Afp(void*, u32);
 void func_00102c80(void);
-void func_002e1020(void*);
+void Ti__MG_ALEscape__init_control_params(void*);
 void Ti__MiniGame__create_task(s32, char*);
 void func_0016bd60(u8*, s32);
 u8* YS__OBJ__SearchByEntry(s32);
@@ -59,7 +59,7 @@ struct S2e0 {
   u32 f108;
   void* f112;
 };
-void func_002e0be0(S2e0* p, u32 a1);  // 0x002e0be0: definition moved into src/anon/unit_002de3c8.cpp
+void Ti__MG_ALEscape__MG_ALEscape_2(S2e0* p, u32 a1);  // 0x002e0be0: definition moved into src/anon/unit_002de3c8.cpp
 f32* quat_to_matrix(f32* m, f32* q);  // 0x002e4588: definition moved into src/anon/unit_002e3f58.cpp
 #define QCOPY267(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 struct QV267 {

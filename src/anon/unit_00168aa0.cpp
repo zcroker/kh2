@@ -300,7 +300,7 @@ namespace n00168fd8 {
 void func_00168fd8(u32 a0) asm("_Z13func_00168fd8j");
 void func_00168fd8(u32 a0) {
     ys_trap_idset_groups_init();
-    func_001afa50();
+    sys_table_vtbl_reset_slots();
     YS__WORLDWORK__Clear();  // to_2fd310_block
 
     s32 t5 = 13;
@@ -333,7 +333,7 @@ void YS__SELECTOR__AreaInit(void) asm("YS__SELECTOR__AreaInit");
 void YS__STATUS__Reset(void) asm("YS__STATUS__Reset");
 void YS__MISSION__Init(void) asm("YS__MISSION__Init");
 void signal_hook_pool_init(void) asm("signal_hook_pool_init");
-void func_001aebf0(Area169*) asm("func_001aebf0");
+void YS__LOCALSET__select(Area169*) asm("YS__LOCALSET__select");
 void func_001947a0(void) asm("func_001947a0");
 void YS__AREADATA__InitSet(void*) asm("YS__AREADATA__InitSet");
 void YS__MEMBER__TABLE__InitArea_2(void) asm("YS__MEMBER__TABLE__InitArea_2");
@@ -359,7 +359,7 @@ void YS__AreaInit(u32 a) {
     YS__STATUS__Reset();
     YS__MISSION__Init();
     signal_hook_pool_init();
-    func_001aebf0(ar);
+    YS__LOCALSET__select(ar);
     func_001947a0();
     YS__AREADATA__InitSet(ar->f4);
     YS__MEMBER__TABLE__InitArea_2();
@@ -449,7 +449,7 @@ void YS__BLUR__Init(void) asm("YS__BLUR__Init");
 void YS__LIMIT__Init(void) asm("YS__LIMIT__Init");
 void YS__PLAYER__AreaInit(void) asm("YS__PLAYER__AreaInit");
 void YS__SUMMON__Init(void) asm("YS__SUMMON__Init");
-void func_001d3b60(void) asm("func_001d3b60");
+void vacuum_area_init_nop(void) asm("vacuum_area_init_nop");
 void YS__EVENT_SKIP__ResetSkipFlag(void) asm("YS__EVENT_SKIP__ResetSkipFlag");
 void YS__EFFECT__Init(void) asm("YS__EFFECT__Init");
 void YS__ITEM_EFFECT__Init(void) asm("YS__ITEM_EFFECT__Init");
@@ -487,7 +487,7 @@ void YS__AreaStart(void) {
     YS__LIMIT__Init();
     YS__PLAYER__AreaInit();
     YS__SUMMON__Init();
-    func_001d3b60();
+    vacuum_area_init_nop();
     YS__EVENT_SKIP__ResetSkipFlag();
     YS__EFFECT__Init();
     YS__ITEM_EFFECT__Init();

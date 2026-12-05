@@ -36,7 +36,7 @@ extern void (*D_8007476c)(void);
 extern char *(*D_80074770)(char *, char *);
 extern char *D_80074778;
 extern void func_000743c8(void);
-int func_00366640(int entry, int gp, int argc, char **argv)
+int kernel_ExecPS2(int entry, int gp, int argc, char **argv)
 {
     int i;
     int tid = *D_80074728;

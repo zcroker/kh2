@@ -480,7 +480,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
@@ -552,7 +552,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
@@ -600,7 +600,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
@@ -729,7 +729,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
@@ -750,7 +750,7 @@ void func_002dad78(u8* p) {
         v.w = 0.0f;
         YS__OBJ__set_xyzrot(p, &v);
     }
-    if (D_00361f60) func_002d9208(D_00361f60, p);
+    if (D_00361f60) Ti__MGHachimitsuGopher__set_field476(D_00361f60, p);
     Ti__play_voice_rand(p, 4, D_00362690, 1.0f);
 }
 }  // namespace n002dad78
@@ -899,7 +899,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
@@ -914,7 +914,7 @@ void func_002db188(u8* p) {
         u8* o = g->balloon;
         (*(void (**)(u8*))(*(u8**)o + 32))(o);
     }
-    if (D_00361f60) func_002d9208(D_00361f60, 0);
+    if (D_00361f60) Ti__MGHachimitsuGopher__set_field476(D_00361f60, 0);
     Ti__MGObj___OVR_leave_req(p);
 }
 }  // namespace n002db188
@@ -1003,7 +1003,7 @@ s32 kn__vrand(s32) asm("kn__vrand");
 Cfg2db210* o2db210_002d73f0(void*) asm("func_002d73f0");
 f32 cosf(f32) asm("cosf");
 f32 sinf(f32) asm("sinf");
-void o2db210_002d9208(void*, s32) asm("_Z13func_002d9208Pvi");
+void o2db210_002d9208(void*, s32) asm("_Z36Ti__MGHachimitsuGopher__set_field476Pvi");
 /*TARGET 002db210*/
 void Ti__MGHachimitsuGopher__separate(O2db210* o) asm("Ti__MGHachimitsuGopher__separate");
 void Ti__MGHachimitsuGopher__separate(O2db210* o)
@@ -1139,7 +1139,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
@@ -1276,7 +1276,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
@@ -1317,7 +1317,7 @@ struct NoTail { ~NoTail() {} };
 extern u8 D_00362908[] asm("D_00362908");
 void obj_init_field1416_bit800(u8*, u32, u32, u32) asm("obj_init_field1416_bit800");
 // obj_init_field1416_bit800
-void func_002e7308(u8*) asm("func_002e7308");
+void Ti__IntervalVoice__IntervalVoice(u8*) asm("Ti__IntervalVoice__IntervalVoice");
 /*TARGET 002db808*/
 // 0x002d48b8: definition moved into src/anon/unit_002d4548.cpp
 
@@ -1329,7 +1329,7 @@ void Ti__MGHachimitsuPo__MGHachimitsuPo_2(u8* p, u32 a, u32 b) {
     obj_init_field1416_bit800(p, a, 3, b);  // obj_init_field1416_bit800
     ((HmPo*)p)->run_effect_id = -1;
     *(u8**)p = D_00362908;
-    func_002e7308(((HmPo*)p)->field_ba0);
+    Ti__IntervalVoice__IntervalVoice(((HmPo*)p)->field_ba0);
 }
 }  // namespace n002db808
 
@@ -1339,7 +1339,7 @@ namespace n002db858 {
 
 void obj_init_field1416_bit800(u8*, u32, s32, u32) asm("obj_init_field1416_bit800");
 // obj_init_field1416_bit800
-u8 func_002e7308(u8*) asm("func_002e7308");
+u8 Ti__IntervalVoice__IntervalVoice(u8*) asm("Ti__IntervalVoice__IntervalVoice");
 extern void* D_00362908[] asm("D_00362908");
 /*TARGET 002db858*/
 s32 Ti__MGHachimitsuPo__MGHachimitsuPo(u8* p, u32 a, u32 b) asm("Ti__MGHachimitsuPo__MGHachimitsuPo");
@@ -1347,7 +1347,7 @@ s32 Ti__MGHachimitsuPo__MGHachimitsuPo(u8* p, u32 a, u32 b) {
     obj_init_field1416_bit800(p, a, 3, b);  // obj_init_field1416_bit800
     ((HmPo*)p)->run_effect_id = -1;
     *(void**)p = D_00362908;
-    return func_002e7308(((HmPo*)p)->field_ba0);
+    return Ti__IntervalVoice__IntervalVoice(((HmPo*)p)->field_ba0);
 }
 }  // namespace n002db858
 
@@ -1657,7 +1657,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
@@ -1876,8 +1876,8 @@ extern u8 D_00362990[] asm("D_00362990");
 extern u8 D_003629e8[] asm("D_003629e8");
 extern char D_00375d48[] asm("D_00375d48");
 /*TARGET 002dc2b8*/
-void func_002dc2b8(W2040Obj* self, s32 x, s32 y) asm("func_002dc2b8");
-void func_002dc2b8(W2040Obj* self, s32 x, s32 y) {
+void Ti__MGJump__MGJump_2(W2040Obj* self, s32 x, s32 y) asm("Ti__MGJump__MGJump_2");
+void Ti__MGJump__MGJump_2(W2040Obj* self, s32 x, s32 y) {
     char buf[64];
     s32 i;
     s32 h;
@@ -2086,8 +2086,8 @@ u32 Ti__MGJump__stop(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002dc7e8 (was src/anon/tiny.cpp)
 namespace n002dc7e8 {
 /*TARGET 002dc7e8*/
-u32 func_002dc7e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002dc7e8jjjj");
-u32 func_002dc7e8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGJump__get_cord(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20Ti__MGJump__get_cordjjjj");
+u32 Ti__MGJump__get_cord(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
@@ -2142,7 +2142,7 @@ struct HoneyGame2386 {
     f32 fd4;
     f32 fd8;
     u8 paddc[0x100 - 0xdc];
-    u8 rope[0x8068 - 0x100];  // passed to func_002e4af8
+    u8 rope[0x8068 - 0x100];  // passed to Ti__Cord__reset_nodes
     f32 f8068;
     u8 f806c;
     s32 f8070;
@@ -2152,7 +2152,7 @@ struct HoneyGame2386 {
 };
 void Aabbox_2386(Box2386*, const V4_2386*, const V4_2386*) asm("_ZN2dk6AabboxC1ERKN2kn7FVectorES4_");
 void setHideGroup_2386(u32 g) asm("_ZN2dk3Map12setHideGroupEj");
-void func_002e4af8(void*) asm("func_002e4af8");
+void Ti__Cord__reset_nodes(void*) asm("Ti__Cord__reset_nodes");
 /*TARGET 002dc850*/
 // 002dc850: reset the honey minigame state: rebuild the area box, hide map group 2, clear the counters.
 void Ti__MGJump__reset(HoneyGame2386* p) asm("Ti__MGJump__reset");
@@ -2184,7 +2184,7 @@ void Ti__MGJump__reset(HoneyGame2386* p)
     p->f806c = 0;
     p->f8074 = 0;
     p->f8070 = 0;
-    func_002e4af8(p->rope);
+    Ti__Cord__reset_nodes(p->rope);
 }
 }  // namespace n002dc850
 
@@ -2313,7 +2313,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
@@ -2340,7 +2340,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
@@ -2440,9 +2440,9 @@ void Ti__MGJump__task_exec(u32 a, u32, u32, u32) { Ti__Cord__step((u8*)a + 256, 
 // 002dcea8 (was src/anon/batch_w1665.cpp)
 namespace n002dcea8 {
 // 002cebc0: moved to src/taito/minigame_base.cpp (linked unit)
-void wt_2dcea8(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002dcea8jjjj");
+void wt_2dcea8(u32 a, u32 b, u32 c, u32 d) asm("_Z27Ti__MGJump__empty_task_bodyjjjj");
 /*TARGET 002dcea8*/
-void wt_2dcea8(u32 a, u32 b, u32 c, u32 d) asm("_Z16wtarget_002dcea8jjjj");
+void wt_2dcea8(u32 a, u32 b, u32 c, u32 d) asm("_Z27Ti__MGJump__empty_task_bodyjjjj");
 void wt_2dcea8(u32 a, u32 b, u32 c, u32 d) {}
 }  // namespace n002dcea8
 
@@ -2472,8 +2472,8 @@ extern f32 D_00349e10 asm("D_00349e10");
 typedef struct JS { u8 pad[0x68]; f32 v; u8 flag; } JS;
 /*TARGET 002dcf18*/
 /* Ramp a value up toward the jump config's maximum, or back down to 0, by 1.0 per call. */
-void func_002dcf18(u8* a0) asm("func_002dcf18");
-void func_002dcf18(u8* a0) {
+void Ti__MGJump__update_ratio(u8* a0) asm("Ti__MGJump__update_ratio");
+void Ti__MGJump__update_ratio(u8* a0) {
     JS* s = (JS*)(a0 + 0x8000);
     if (s->flag) {
         if (s->v < MGJump_config(a0)->max) s->v = s->v + D_00349e10;
@@ -2491,7 +2491,7 @@ namespace n002dcf90 {
 struct V4dcf90 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct V3dcf90 { f32 x, y, z; };
 void func_002dcf90_i(u8* self) asm("_Z25Ti__MGJump__update_camerai");
-void func_002dcf18(u8*) asm("func_002dcf18");
+void Ti__MGJump__update_ratio(u8*) asm("Ti__MGJump__update_ratio");
 s32 get_global_35e958(u8*) asm("get_global_35e958");
 // get_global_35e958
 s32 kn__getProjection(s32) asm("kn__getProjection");
@@ -2515,7 +2515,7 @@ void func_002dcf90_i(u8* self) asm("_Z25Ti__MGJump__update_camerai");
 void func_002dcf90_i(u8* self) {
     V3dcf90 ref;
     V3dcf90 pos;
-    func_002dcf18(self);
+    Ti__MGJump__update_ratio(self);
     if (((MgJump*)self)->field_8060) return;
     if (!get_global_35e958(self)) return;
     V4dcf90 v;
@@ -2575,8 +2575,8 @@ void Ti__MGJump__task_pre_exec(BD_VALUE* bd) { Ti__MGJump__pre_exec(bd[1].i); }
 namespace n002dd1b0 {
 u32 Ti__MGJump__task_exec(u32, u32, u32, u32) asm("_Z21Ti__MGJump__task_execjjjj");
 /*TARGET 002dd1b0*/
-u32 func_002dd1b0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002dd1b0jjjj");
-u32 func_002dd1b0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 Ti__MGJump__task_exec_thunk(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27Ti__MGJump__task_exec_thunkjjjj");
+u32 Ti__MGJump__task_exec_thunk(u32 a0, u32 a1, u32 a2, u32 a3) {
     return Ti__MGJump__task_exec(((u32)(*(u32*)((u32)(a0) + 4u))), a1, a2, a3);
 }
 }  // namespace n002dd1b0
@@ -2596,7 +2596,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
@@ -2610,11 +2610,11 @@ void func_002dd1c8(void) {}
 
 // 002dd1d0 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002dd1d0 {
-u32 func_002dcea8(u32, u32, u32, u32) asm("_Z13func_002dcea8jjjj");
+u32 Ti__MGJump__empty_task_body(u32, u32, u32, u32) asm("_Z27Ti__MGJump__empty_task_bodyjjjj");
 /*TARGET 002dd1d0*/
-u32 func_002dd1d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002dd1d0jjjj");
-u32 func_002dd1d0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_002dcea8(((u32)(*(u32*)((u32)(a0) + 4u))), a1, a2, a3);
+u32 Ti__MGJump__task_empty(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Ti__MGJump__task_emptyjjjj");
+u32 Ti__MGJump__task_empty(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return Ti__MGJump__empty_task_body(((u32)(*(u32*)((u32)(a0) + 4u))), a1, a2, a3);
 }
 }  // namespace n002dd1d0
 
@@ -2659,7 +2659,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
@@ -2723,7 +2723,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
@@ -2784,7 +2784,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
@@ -2908,7 +2908,7 @@ void func_002cf2b0(u8*, s32) asm("func_002cf2b0");
 void YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 void Ti__MGObj___OVR_leave_req(u8*) asm("Ti__MGObj___OVR_leave_req");
 void YS__OBJ__fly(u8*, V*, f32) asm("YS__OBJ__fly");
-void func_002d9208(u8*, u8*) asm("func_002d9208");
+void Ti__MGHachimitsuGopher__set_field476(u8*, u8*) asm("Ti__MGHachimitsuGopher__set_field476");
 void Ti__play_voice_rand(u8*, s32, u8*, f32) asm("Ti__play_voice_rand");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");

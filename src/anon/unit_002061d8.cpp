@@ -41,8 +41,8 @@ struct W8003Ent { f32 x, y, z, w; W8003Src* src; s32 f14; s32 pad[2]; };
 struct W8003Tbl { u32 n; s32 f4, f8; W8003Ent* e; };
 s32 func_002061f0(s32) asm("_Z13func_002061f0xxxx");
 /*TARGET 002061f8*/
-s32 func_002061f8(W8003Tbl* t, W8003Src* s) asm("func_002061f8");
-s32 func_002061f8(W8003Tbl* t, W8003Src* s) {
+s32 ppp_entry_table_attach_src(W8003Tbl* t, W8003Src* s) asm("ppp_entry_table_attach_src");
+s32 ppp_entry_table_attach_src(W8003Tbl* t, W8003Src* s) {
     if (t->e == 0) return 0;
     for (u32 i = 0; i < t->n; i++) {
         W8003Ent* e = &t->e[i];
@@ -67,8 +67,8 @@ struct W8003Ent2 { f32 x, y, z, w; W8003Src2* src; s32 h; s32 pad[2]; };
 struct W8003Mgr { s32 pad0; u32 num; s32 pad[2]; W8003Ent2* ents; };
 s32 func_002061f0(s32) asm("_Z13func_002061f0xxxx");
 /*TARGET 002062c0*/
-s32 func_002062c0(W8003Mgr* m, W8003Src2* s) asm("func_002062c0");
-s32 func_002062c0(W8003Mgr* m, W8003Src2* s) {
+s32 ppp_entry_table_attach_src_b(W8003Mgr* m, W8003Src2* s) asm("ppp_entry_table_attach_src_b");
+s32 ppp_entry_table_attach_src_b(W8003Mgr* m, W8003Src2* s) {
     if (m->ents == 0) return 0;
     for (u32 i = 0; i < m->num; i++) {
         W8003Ent2* e = &m->ents[i];

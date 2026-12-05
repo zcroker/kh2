@@ -124,16 +124,16 @@ void obj_bounce_on_ground(W1972Ent* o, f32 k) {
 // 001c73e0 (from src/anon/batch_wlit.cpp)
 namespace n001c73e0 {
 u8 obj_bounce_on_ground(u32 p, f32 f) asm("obj_bounce_on_ground");
-u8 func_001c7440(u32 p, u32 z) asm("func_001c7440");
+u8 YS__PRIZEEFFECT__phase_move(u32 p, u32 z) asm("YS__PRIZEEFFECT__phase_move");
 u32 u_call4_001c73e0(u32 p, u32, u32, u32) asm("_Z16u_call4_001c73e0jjjj");
-u32 u_call4_001c73e0(u32 p, u32, u32, u32) { obj_bounce_on_ground(p, -0.8f); return func_001c7440(p, 0); }
+u32 u_call4_001c73e0(u32 p, u32, u32, u32) { obj_bounce_on_ground(p, -0.8f); return YS__PRIZEEFFECT__phase_move(p, 0); }
 } // n001c73e0
 
 // 001c7420 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001c7420 {
 u32 func_001c73e0(u32, u32, u32, u32) asm("_Z16u_call4_001c73e0jjjj");
-u32 func_001c7420(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001c7420");
-u32 func_001c7420(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZEEFFECT__PhaseMove_thunk(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZEEFFECT__PhaseMove_thunk");
+u32 YS__PRIZEEFFECT__PhaseMove_thunk(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call4_001c73e0)(u32, u32, u32, u32) = func_001c73e0;
     r2 = fp_call4_001c73e0(r4, r5, r6, r7);
@@ -147,10 +147,10 @@ namespace n001c7440 {
 struct VObj { void** vt; };
 void collision_to_map_from_obj(void*) asm("collision_to_map_from_obj");
 void YS__PRIZEEFFECT__tick_timer(void*) asm("YS__PRIZEEFFECT__tick_timer");
-void func_001c7420(void) asm("func_001c7420");
+void YS__PRIZEEFFECT__PhaseMove_thunk(void) asm("YS__PRIZEEFFECT__PhaseMove_thunk");
 extern u64 D_01d49940 asm("D_01d49940");
-void func_001c7440(u8* self, u8 flag) asm("func_001c7440");
-void func_001c7440(u8* self, u8 flag)
+void YS__PRIZEEFFECT__phase_move(u8* self, u8 flag) asm("YS__PRIZEEFFECT__phase_move");
+void YS__PRIZEEFFECT__phase_move(u8* self, u8 flag)
 {
     NoTail g;
     f32 lim = 12.0f;
@@ -161,7 +161,7 @@ void func_001c7440(u8* self, u8 flag)
         if (flag) {
             if (--self[69] == 0) {
                 collision_to_map_from_obj(self);
-                if (D_01d49940 & (1ULL << 32)) *(u32*)(self + 16) = (u32)func_001c7420;
+                if (D_01d49940 & (1ULL << 32)) *(u32*)(self + 16) = (u32)YS__PRIZEEFFECT__PhaseMove_thunk;
                 self[69] = 30;
             }
         }
@@ -172,13 +172,13 @@ void func_001c7440(u8* self, u8 flag)
 }
 } // n001c7440
 
-// 001c7520 (gap, never written before): step callback, func_001c7440(self, 1).
+// 001c7520 (gap, never written before): step callback, YS__PRIZEEFFECT__phase_move(self, 1).
 namespace n001c7520 {
-void func_001c7440(u8* self, u8 flag) asm("func_001c7440");
+void YS__PRIZEEFFECT__phase_move(u8* self, u8 flag) asm("YS__PRIZEEFFECT__phase_move");
 void func_001c7520(u8* self) asm("func_001c7520");
 void func_001c7520(u8* self) {
     NoTail g;
-    func_001c7440(self, 1);
+    YS__PRIZEEFFECT__phase_move(self, 1);
 }
 } // n001c7520
 
@@ -344,8 +344,8 @@ u32 func_001c78e0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001c7900 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001c7900 {
-u32 func_001c7900(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001c7900");
-u32 func_001c7900(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YS__PRIZEEFFECT__call_owner_slot22(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__PRIZEEFFECT__call_owner_slot22");
+u32 YS__PRIZEEFFECT__call_owner_slot22(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 obj = *(u32*)(a0 + 80);
     void (**vt)() = *(void (***)())obj;
     ((void (*)(u32, u32, u32, u32, u32, u32, u32, u32))vt[22])(obj, a0, a2, a3, a4, a5, a6, a7);
@@ -355,11 +355,11 @@ u32 func_001c7900(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 001c7930 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001c7930 {
-u32 func_001c7900(u32, u32, u32, u32) asm("func_001c7900");
-u32 func_001c7930(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001c7930");
-u32 func_001c7930(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZEEFFECT__call_owner_slot22(u32, u32, u32, u32) asm("YS__PRIZEEFFECT__call_owner_slot22");
+u32 YS__PRIZEEFFECT__call_owner_slot22_thunk(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZEEFFECT__call_owner_slot22_thunk");
+u32 YS__PRIZEEFFECT__call_owner_slot22_thunk(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call4_001c7900)(u32, u32, u32, u32) = func_001c7900;
+    u32 (*fp_call4_001c7900)(u32, u32, u32, u32) = YS__PRIZEEFFECT__call_owner_slot22;
     r2 = fp_call4_001c7900(r4, r5, r6, r7);
     return r2;
 }

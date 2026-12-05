@@ -1288,7 +1288,7 @@ struct Cfg {
 extern Cfg* D_00352130 asm("D_00352130");
 s32 YS__SHEET__is_mpdrive(void*) asm("YS__SHEET__is_mpdrive");
 Cfg* func_00177860(void*) asm("func_00177860");
-f32 func_001bbfd0(void) asm("func_001bbfd0");
+f32 mission_get_field_530(void) asm("mission_get_field_530");
 void YS__SHEET__add_drive(void*, s32) asm("YS__SHEET__add_drive");  // ring_buffer_index
 void YS__SHEET__add_drive_time(void*, f32) asm("YS__SHEET__add_drive_time");
 static inline bool Is12(u8* p) { return YS_PLAYER(p)->kind == 12; }
@@ -1305,7 +1305,7 @@ void YS__PLAYER__add_drive(u8* p, f32 f) {
         if (YS__SHEET__is_mpdrive(q)) {
             f *= D_00352130->f120 * func_00177860(p)->f60;
         }
-        f *= func_001bbfd0();
+        f *= mission_get_field_530();
         YS__SHEET__add_drive(YS_PLAYER(p)->sheet, (s32)f);  // ring_buffer_index
         break;
     }

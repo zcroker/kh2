@@ -1200,7 +1200,7 @@ using n0023ade0::sceDmaSend;
 using n0023ade0::YI__SPRITE__SetGroup;
 using n0023ade0::YI__SPRITE__SetScale;
 using n0023ade0::D_0035e3c0;
-void func_00239250(SprAnim*, s32, s32, s32, s32) asm("func_00239250");
+void YI__SPRITE__draw_offset(SprAnim*, s32, s32, s32, s32) asm("YI__SPRITE__draw_offset");
 void func_0023b8a8(SprAnim* o) asm("func_0023b8a8");
 void func_0023b8a8(SprAnim* o)
 {
@@ -1254,7 +1254,7 @@ void func_0023b8a8(SprAnim* o)
         s32 v = ILERP(k->v[0], k->v[1], t);
         s32 u = ILERP(k->u[0], k->u[1], t);
         s32 x = o->px + ILERP(k->x[0], k->x[1], t);
-        func_00239250(o, x, y, u, v);
+        YI__SPRITE__draw_offset(o, x, y, u, v);
     }
 }
 }  // namespace n0023b8a8

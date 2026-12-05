@@ -255,7 +255,7 @@ s32 W1639_CheckFlag(s32) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 void W1639_SetFlag(s32) asm("_ZN2YS8PROGRESS7SetFlagEi");
 void W1639_ParseIndex(void*, s32*, W1639Code*) asm("_ZNK2YS8AREADATA8SETINDEX5parseEPKNS0_4CODEES4_");
 void YS__RECOV__Exec(s32) asm("YS__RECOV__Exec");
-s32 func_001d9b40(u8*) asm("func_001d9b40");
+s32 area_lottery_visit(u8*) asm("area_lottery_visit");
 
 s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code) asm("YS__AREADATA__SETINDEX__parse_code");
 s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
@@ -377,7 +377,7 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
         D_01c60558 = code->arg[0];
         break;
     case 31:
-        if (func_001d9b40(D_0032bae0)) {
+        if (area_lottery_visit(D_0032bae0)) {
             YS__UNIT__Entry(code->arg[0], 0);
             return 0;
         }

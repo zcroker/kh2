@@ -98,11 +98,11 @@ void func_002854b0(void) {
 
 // 002854c0 (was src/anon/tiny_wrappers_more.cpp)
 namespace n002854c0 {
-u32 func_001d9980(u32, u32, u32, u32) asm("_Z13func_001d9980jjjj");
+u32 YS__BATTLE_REPORT__get_result_picture_kind(u32, u32, u32, u32) asm("_Z42YS__BATTLE_REPORT__get_result_picture_kindjjjj");
 /*TARGET 002854c0*/
 u32 func_002854c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002854c0jjjj");
 u32 func_002854c0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001d9980(a0, a1, a2, a3);
+    return YS__BATTLE_REPORT__get_result_picture_kind(a0, a1, a2, a3);
 }
 }  // namespace n002854c0
 
@@ -235,8 +235,8 @@ void zero_20_words(void*) asm("zero_20_words");
 void memset(void*, s32, s32) asm("memset");
 void Tz__CmNewFlg__Init() asm("Tz__CmNewFlg__Init");
 /*TARGET 00285828*/
-void func_00285828() asm("func_00285828");
-void func_00285828() {
+void cmnewflg_create_work() asm("cmnewflg_create_work");
+void cmnewflg_create_work() {
     s32* p; s32 n;
     O285828* o = func_001063c0(0x11c, func_00103570());
     p = o->a; n = 19; do { *p = 0; n--; p++; } while (n >= 0);

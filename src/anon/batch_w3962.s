@@ -3,7 +3,7 @@
 # through it. Replace with C/C++ after 100%.
 #   kn__Motion__calc: motion blend (1732 insns, 928-byte frame, 7 args incl. f12 blend weight): bone-flag init
 #     on both motions (skeleton_calc_matrices), function-local static (guard byte + atexit func_002fd188), per-bone
-#     parent lookup / matrix + quat lerp (matrix_lerp_orthonormal, matrix_lerp_orthonormal_best_axis), world-matrix update (func_001253c0).
+#     parent lookup / matrix + quat lerp (matrix_lerp_orthonormal, matrix_lerp_orthonormal_best_axis), world-matrix update (model_calc_bone_world_tree).
 #     Closest C: none; never drafted (best/00125f78.cpp holds structure notes only).
 #     No symbol, written as literal lui/addiu values: 0x0036a9d4, 0x0036a9d8 (float pool words),
 #     0x00127e80 (atexit destructor
@@ -1353,7 +1353,7 @@ kn__Motion__calc:
 	lw	$6,644($29)
 	move	$4,$20
 	lw	$7,648($29)
-	jal	func_001253c0
+	jal	model_calc_bone_world_tree
 	lw	$9,656($29)
 .L00127380:
 	lw	$8,660($29)

@@ -450,7 +450,7 @@ func_00268460:
 	move	$4,$0
 	jal	Tz__CmEquip__UpdateEquipList
 	nop
-	jal	func_0026a900
+	jal	cmequip_mark_cur_item_seen
 	nop
 	ld	$16,80($29)
 	ld	$17,88($29)

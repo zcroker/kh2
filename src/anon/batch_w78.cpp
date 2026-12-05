@@ -330,7 +330,7 @@ void sa__EVENT__set_se_seq(W78Snd2* o);  // 0x00232c88: definition moved into sr
 
 void func_00106450(void*);
 void func_00106420(void*);
-void func_00242048(void*);
+void Tz__McSys__dtor(void*);
 extern void* D_0035ec88;
 extern void* D_0035ec8c;
 extern void* D_0035ec90;

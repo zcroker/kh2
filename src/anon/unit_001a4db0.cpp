@@ -229,13 +229,13 @@ void YS__PRIZE__AladdinDrain(u32 a, u32 b, u32 c) {
 namespace n001a5420 {
 extern u32 D_003638d0 asm("D_003638d0");
 u8* YS__PRIZEOBJ__appear(u32, u32, u32, void*) asm("YS__PRIZEOBJ__appear");
-void func_001c7420(void) asm("func_001c7420");
+void YS__PRIZEEFFECT__PhaseMove_thunk(void) asm("YS__PRIZEEFFECT__PhaseMove_thunk");
 struct V4 { f32 x, y, z, w; };
 static inline f32 frnd() { D_003638d0 = D_003638d0 * 0x10dcd; return (f32)D_003638d0 * 2.3283064e-10f; }
 static inline f32 add8(f32 lo, f32 r) { return lo + r; }
 u8* prize_appear_scattered(u32 a, u32 b, u32 c) asm("prize_appear_scattered");
 u8* prize_appear_scattered(u32 a, u32 b, u32 c) {
-    u8* v = YS__PRIZEOBJ__appear(a, b, c, (void*)func_001c7420);
+    u8* v = YS__PRIZEOBJ__appear(a, b, c, (void*)YS__PRIZEEFFECT__PhaseMove_thunk);
     if (v != 0) {
         V4* p = (V4*)(v + 0x30);
         f32 x = add8(-20.0f, frnd() * 40.0f);

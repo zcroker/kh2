@@ -251,7 +251,7 @@ void YS__SUMMON__SUMMON(void*, W1634CharaData*, void*, f32) asm("YS__SUMMON__SUM
 void YS__SHOPPOINT__SHOPPOINT(void*, W1634CharaData*, void*, f32) asm("YS__SHOPPOINT__SHOPPOINT");
 void YS__LARGEZAKO__LARGEZAKO(void*, W1634CharaData*, void*, f32) asm("YS__LARGEZAKO__LARGEZAKO");
 void* YS__MASSOBJ__Create(W1634CharaData*, void*, f32) asm("YS__MASSOBJ__Create");
-void func_001c2ce8(void*, W1634CharaData*, void*, f32) asm("func_001c2ce8");
+void YS__OBJTYPE23__ctor(void*, W1634CharaData*, void*, f32) asm("YS__OBJTYPE23__ctor");
 void YS__JIGSAWPIECE__JIGSAWPIECE(void*, W1634CharaData*, void*, f32) asm("YS__JIGSAWPIECE__JIGSAWPIECE");
 typedef void (*W1634Ctor)(void*, W1634CharaData*, void*, f32);
 template <W1634Ctor F, u32 SZ>
@@ -299,7 +299,7 @@ static inline __attribute__((always_inline)) void* W1634Create(W1634CharaData* c
     case 22:
         return (void*)YS__MASSOBJ__Create(cd, pos, rot);
     case 23:
-        return (void*)W1634New<func_001c2ce8, 0xaf0>(cd, pos, rot);
+        return (void*)W1634New<YS__OBJTYPE23__ctor, 0xaf0>(cd, pos, rot);
     case 24:
         return (void*)W1634New<YS__JIGSAWPIECE__JIGSAWPIECE, 0xa00>(cd, pos, rot);
     case 14:                                                                                     

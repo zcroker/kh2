@@ -26,7 +26,7 @@ s32 iSignalSema(s32);
 s32 WaitSema(s32);
 s32 ReferSemaStatus(s32, SemaParam*);
 s32 iReferSemaStatus(s32, SemaParam*);
-s32 func_00306760(s32, s32);  // StartThread
+s32 StartThread(s32, s32);  // StartThread
 extern u8 D_0037a800;          // _gp
 }
 
@@ -120,7 +120,7 @@ void worker_start(void* stack, s32 size, void (*func)(void*), void* arg) {
             e->tp.stackSize = size;
             e->tp.initPriority = i + 40;
             e->tid = CreateThread(&e->tp);
-            func_00306760(e->tid, i);
+            StartThread(e->tid, i);
             return;
         }
     }

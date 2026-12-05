@@ -61,7 +61,7 @@ extern VG D_00354bc0 asm("D_00354bc0");
 u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void memset(u8*, s32, s32) asm("_Z6memsetjjjj");
 void sceVu0SubVector(VG*, VG*, VG*) asm("sceVu0SubVector");
-s32 func_0020a060(EmG*, u8*) asm("_Z13func_0020b4b8PhS_");
+s32 megabirth_filter_can_emit(EmG*, u8*) asm("_Z31megabirth_model_filter_can_emitPhS_");
 void megabirth_model_filter_update(EmG*, u8*, u8*) asm("megabirth_model_filter_update");
 void func_0020c6c0(u8* base, u8* d, CtxG* c) asm("func_0020c6c0");
 void func_0020c6c0(u8* base, u8* d, CtxG* c) {
@@ -77,7 +77,7 @@ void func_0020c6c0(u8* base, u8* d, CtxG* c) {
                 memset(e->work, 0, e->count << 5);
         }
     }
-    if (!func_0020a060(e, d)) return;
+    if (!megabirth_filter_can_emit(e, d)) return;
     if (d[240]) {
         VG v;
         f32 len;
@@ -106,8 +106,8 @@ void func_0020c6c0(u8* base, u8* d, CtxG* c) {
 // 0020c858 (was src/anon/misc_2.cpp)
 namespace n0020c858 {
 /*TARGET 0020c858*/
-void func_0020c858(void* self) asm("_Z13func_0020c858Pv");
-void func_0020c858(void* self) {}
+void megabirth_model_filter_nop(void* self) asm("_Z26megabirth_model_filter_nopPv");
+void megabirth_model_filter_nop(void* self) {}
 }  // namespace n0020c858
 
 // 0020c860 (was src/anon/batch_wcx2.cpp)
@@ -227,8 +227,8 @@ extern Tbl20c9d0* D_01d9e6e4 asm("D_01d9e6e4");
 extern Ctx20c9d0* D_01d9e6e8 asm("D_01d9e6e8");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 extern u8 D_01d9eac0[] asm("D_01d9eac0");
-s32 func_0020b4b8(Grp20c9d0*, Par20c9d0*) asm("func_0020b4b8");
-void func_0020c858(Obj20c9d0*, Par20c9d0*, Grp20c9d0*) asm("func_0020c858");
+s32 megabirth_model_filter_can_emit(Grp20c9d0*, Par20c9d0*) asm("megabirth_model_filter_can_emit");
+void megabirth_model_filter_nop(Obj20c9d0*, Par20c9d0*, Grp20c9d0*) asm("megabirth_model_filter_nop");
 f32 megabirth_model_filter_set_matrix(Obj20c9d0*, f32*, Par20c9d0*, Grp20c9d0*, Elem20c9d0*) asm("megabirth_model_filter_set_matrix");
 s32 ppp_model_make_packet(u16*, Param20c9d0*, s32) asm("ppp_model_make_packet");
 /*TARGET 0020c9d0*/
@@ -240,14 +240,14 @@ void pppRyjDrawMegaBirthModelFilter(u8* base, Par20c9d0* par, Arg20c9d0* arg)
     Col20c9d0* col = g->cols;
     Base20c9d0* bc = (Base20c9d0*)(base + arg->h->off4 + 160);
     s32 n = g->n;
-    if (!func_0020b4b8(g, par)) return;
+    if (!megabirth_model_filter_can_emit(g, par)) return;
     if (!g->f12) return;
     s32 idx = par->idx;
     if (idx == 0xffff) return;
     Obj20c9d0 o;
     f32 m[16];
     Param20c9d0 p;
-    func_0020c858(&o, par, g);
+    megabirth_model_filter_nop(&o, par, g);
     Ent20c9d0* ent = &D_01d9e6e4->ents[idx];
     u16* d = ent->data;
     p.f44 = 0;

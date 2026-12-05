@@ -972,10 +972,10 @@ namespace n002d5950 {
 /*TARGET 002d5950*/
 // 0x002d00d8: definition moved into src/anon/unit_002cf260.cpp
 
-void func_002d5950(void* self, s32 v) asm("_Z13func_002d5950Pvi");
+void Ti__MGOarashiPiglet__set_field3100(void* self, s32 v) asm("_Z34Ti__MGOarashiPiglet__set_field3100Pvi");
 // 0x002d00d8: definition moved into src/anon/unit_002cf260.cpp
 
-void func_002d5950(void* self, s32 v) { ((MGOPlayer*)self)->field_c1c = v; }
+void Ti__MGOarashiPiglet__set_field3100(void* self, s32 v) { ((MGOPlayer*)self)->field_c1c = v; }
 }  // namespace n002d5950
 
 // 002d5958 (was src/anon/batch_w112.cpp)
@@ -1163,8 +1163,8 @@ u32 func_002d5c98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n002d5cc8 {
 u32 Ti__MGOarashiPlayer__is_attack_move(...) asm("Ti__MGOarashiPlayer__is_attack_move");
 /*TARGET 002d5cc8*/
-u32 func_002d5cc8(u32 a0) asm("_Z13func_002d5cc8j");
-u32 func_002d5cc8(u32 a0) {
+u32 Ti__MGOarashiPlayer__is_attack_move_bit0(u32 a0) asm("_Z40Ti__MGOarashiPlayer__is_attack_move_bit0j");
+u32 Ti__MGOarashiPlayer__is_attack_move_bit0(u32 a0) {
     u32 s1 = 0;
 
     if (Ti__MGOarashiPlayer__is_attack_move(a0) != 0) {  // is_field340_eq151
@@ -1184,13 +1184,13 @@ namespace n002d5d10 {
 extern u32 D_00362428 asm("D_00362428");
 void obj_init_field1416_bit800(void*, u32, u32, u32) asm("obj_init_field1416_bit800");
 // obj_init_field1416_bit800
-void func_002e7308(void*) asm("func_002e7308");
+void Ti__IntervalVoice__IntervalVoice(void*) asm("Ti__IntervalVoice__IntervalVoice");
 /*TARGET 002d5d10*/
 void Ti__MGOarashiPo__ctor(u8* p, u32 a, u32 b) asm("Ti__MGOarashiPo__ctor");
 void Ti__MGOarashiPo__ctor(u8* p, u32 a, u32 b) {
     obj_init_field1416_bit800(p, a, 1, b);  // obj_init_field1416_bit800
     *(void**)p = &D_00362428;
-    func_002e7308(((MGOPo*)p)->voice);
+    Ti__IntervalVoice__IntervalVoice(((MGOPo*)p)->voice);
 }
 }  // namespace n002d5d10
 
@@ -1201,13 +1201,13 @@ namespace n002d5d50 {
 extern u32 D_00362428 asm("D_00362428");
 void obj_init_field1416_bit800(void*, u32, u32, u32) asm("obj_init_field1416_bit800");
 // obj_init_field1416_bit800
-void func_002e7308(void*) asm("func_002e7308");
+void Ti__IntervalVoice__IntervalVoice(void*) asm("Ti__IntervalVoice__IntervalVoice");
 /*TARGET 002d5d50*/
 void Ti__MGOarashiPo__ctor_2(u8* p, u32 a, u32 b) asm("Ti__MGOarashiPo__ctor_2");
 void Ti__MGOarashiPo__ctor_2(u8* p, u32 a, u32 b) {
     obj_init_field1416_bit800(p, a, 1, b);  // obj_init_field1416_bit800
     *(void**)p = &D_00362428;
-    func_002e7308(((MGOPo*)p)->voice);
+    Ti__IntervalVoice__IntervalVoice(((MGOPo*)p)->voice);
 }
 }  // namespace n002d5d50
 

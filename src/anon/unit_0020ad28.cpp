@@ -24,7 +24,7 @@ extern VG D_00354bc0 asm("D_00354bc0");
 u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void memset(u8*, s32, s32) asm("_Z6memsetjjjj");
 void sceVu0SubVector(VG*, VG*, VG*) asm("sceVu0SubVector");
-s32 func_0020a060(EmG*, u8*) asm("_Z13func_0020a060PhS_");
+s32 megabirth_filter_can_emit(EmG*, u8*) asm("_Z25megabirth_filter_can_emitPhS_");
 void megabirth_filter_update(EmG*, u8*, u8*) asm("megabirth_filter_update");
 void func_0020ad28(u8* base, u8* d, CtxG* c) asm("func_0020ad28");
 void func_0020ad28(u8* base, u8* d, CtxG* c) {
@@ -40,7 +40,7 @@ void func_0020ad28(u8* base, u8* d, CtxG* c) {
                 memset(e->work, 0, e->count << 5);
         }
     }
-    if (!func_0020a060(e, d)) return;
+    if (!megabirth_filter_can_emit(e, d)) return;
     if (d[180]) {
         VG v;
         f32 len;
@@ -69,8 +69,8 @@ void func_0020ad28(u8* base, u8* d, CtxG* c) {
 // 0020aec0 (was src/anon/misc_2.cpp)
 namespace n0020aec0 {
 /*TARGET 0020aec0*/
-void func_0020aec0(void* self) asm("_Z13func_0020aec0Pv");
-void func_0020aec0(void* self) {}
+void megabirth_filter_nop(void* self) asm("_Z20megabirth_filter_nopPv");
+void megabirth_filter_nop(void* self) {}
 }  // namespace n0020aec0
 
 // 0020aec8 (was src/anon/batch_wcx2.cpp)
@@ -120,8 +120,8 @@ typedef struct W2418O { u8 p0[0x14]; W2418E* f14; } W2418O;
 extern W2418O* D_01d9e6e4 asm("D_01d9e6e4");
 extern s32 D_01d9eaa4 asm("D_01d9eaa4");
 s32 func_0021d048(u8*, W2418Pk*, s32) asm("func_0021d048");
-s32 func_0020a060(W2418Q*, W2418A1*) asm("func_0020a060");
-void func_0020aec0(void*, W2418A1*, W2418Q*) asm("func_0020aec0");
+s32 megabirth_filter_can_emit(W2418Q*, W2418A1*) asm("megabirth_filter_can_emit");
+void megabirth_filter_nop(void*, W2418A1*, W2418Q*) asm("megabirth_filter_nop");
 f32 megabirth_filter_set_matrix(void*, f32 (*)[4], W2418A1*, W2418Q*, W2418It*) asm("megabirth_filter_set_matrix");
 /*TARGET 0020aff8*/
 void pppRyjDrawMegaBirth(u8* a0, W2418A1* a1, W2418A2* a2) asm("pppRyjDrawMegaBirth");
@@ -131,7 +131,7 @@ void pppRyjDrawMegaBirth(u8* a0, W2418A1* a1, W2418A2* a2) {
     W2418Vc* v = q->v;
     u8* col = a0 + a2->fc->b + 0xa0;
     s32 n = q->n;
-    if (func_0020a060(q, a1) && q->f12) {
+    if (megabirth_filter_can_emit(q, a1) && q->f12) {
         s32 id = a1->f4;
         if (__builtin_expect(id != 0xffff, 1)) {
             u8 bufA[64];
@@ -141,7 +141,7 @@ void pppRyjDrawMegaBirth(u8* a0, W2418A1* a1, W2418A2* a2) {
             s32 cr, cg, cb, ca;
             u8* data;
             s32 i;
-            func_0020aec0(bufA, a1, q);
+            megabirth_filter_nop(bufA, a1, q);
             e = &D_01d9e6e4->f14[id];
             p.flags = 16;
             if (a1->fc) p.flags = 0x810;
@@ -306,8 +306,8 @@ s32 megabirth_model_filter_rand_spread_s8(u32 a0) {
 // 0020b4b8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0020b4b8 {
 /*TARGET 0020b4b8*/
-s32 func_0020b4b8(u8* a0, u8* a1) asm("_Z13func_0020b4b8PhS_");
-s32 func_0020b4b8(u8* a0, u8* a1) {
+s32 megabirth_model_filter_can_emit(u8* a0, u8* a1) asm("_Z31megabirth_model_filter_can_emitPhS_");
+s32 megabirth_model_filter_can_emit(u8* a0, u8* a1) {
     if (*(u32*)(a0 + 0) == 0) {
         return 0;
     }

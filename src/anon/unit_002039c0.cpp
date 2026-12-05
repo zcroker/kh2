@@ -102,11 +102,11 @@ namespace n00203ae8 {
 // 0x001ef1a0: definition moved into src/anon/unit_001ec098.cpp
 
 // 00203ae8
-s32 func_00203ae8(u8* a, u8* b) asm("func_00203ae8");
+s32 megabirth_can_emit(u8* a, u8* b) asm("megabirth_can_emit");
 // 0x001ef1a0: definition moved into src/anon/unit_001ec098.cpp
 
 // 00203ae8
-s32 func_00203ae8(u8* a, u8* b)
+s32 megabirth_can_emit(u8* a, u8* b)
 {
     if (!*(u32*)(a + 80)) return 0;
     u8 t = b[204];

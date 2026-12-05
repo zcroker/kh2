@@ -62,9 +62,9 @@ s32 ryj__EFFECT__is_draw(W2045_Obj*) asm("ryj__EFFECT__is_draw");
 s32 ryj__EFFECT__is_visible(W2045_Obj*, u8) asm("ryj__EFFECT__is_visible");
 void pppStopParticle(s32, s32) asm("pppStopParticle");
 void pppSetUp(s32) asm("pppSetUp");
-void func_001e6250(void) asm("func_001e6250");
+void ppp_dec_timers_and_reset_current(void) asm("ppp_dec_timers_and_reset_current");
 s32 pppPartCalc(s32, s32) asm("pppPartCalc");
-void func_001e65c8(void) asm("func_001e65c8");
+void ppp_part_calc_end_nop(void) asm("ppp_part_calc_end_nop");
 void pppDeleteMng(s32) asm("pppDeleteMng");
 void pppSetPartMatrix(W2045_M44*, s32, W2045_V4*, W2045_V4*) asm("pppSetPartMatrix");
 void pppSetFrameTime(f32) asm("pppSetFrameTime");
@@ -96,7 +96,7 @@ void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2) {
     if (a2) func_00143f78(D_00352b00, &v0);
     pppSetFrameTime(D_00349e10);
     func_001b81e8();
-    func_001e6250();
+    ppp_dec_timers_and_reset_current();
     W2045_Obj* next;
     for (W2045_Obj* o = D_00352ae0; o; o = next) {
         next = o->next;
@@ -114,7 +114,7 @@ void ryj__EFFECT__Calc(s32 a0, W2045_Arg1* a1, u8 a2) {
             if (func_001dc9e0(o) && !state_gate_flags(o)) ryj__EFFECT__fade(o);
         }
     }
-    func_001e65c8();
+    ppp_part_calc_end_nop();
     zero_global_byte_f();
 }
 }  // namespace n001dd320

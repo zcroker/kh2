@@ -25,7 +25,7 @@ void worldmap__Obj__dtor(u32 self) {
     u32 s2 = self;
     *(u32*)s2 = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s2 + 2568);  // array8_free_slots
-    func_001c0248(s2 + 2640);
+    YS__ATTACK_CHECK__dtor(s2 + 2640);
     *(u32*)s2 = addr_D_003503e0();
 
     if (s2 != (u32)-2524) {
@@ -55,7 +55,7 @@ u32 worldmap__Obj__dtor_delete(u32 self) {
     u32 s2 = self;
     *(u32*)s2 = addr_D_0034ee08();
     YS__OBJ_ATTACK__clear(s2 + 2568);  // array8_free_slots
-    func_001c0248(s2 + 2640);
+    YS__ATTACK_CHECK__dtor(s2 + 2640);
     *(u32*)s2 = addr_D_003503e0();
 
     if (s2 != (u32)-2524) {
@@ -94,14 +94,14 @@ namespace n00324938 {
 extern u8 D_0034ee08[] asm("D_0034ee08");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 u8 big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 00324938*/
 s32 worldmap__Symbol__dtor(void** p) asm("worldmap__Symbol__dtor");
 s32 worldmap__Symbol__dtor(void** p) {
     p[0] = D_0034ee08;
     YS__OBJ_ATTACK__clear((u8*)p + 0xa08);  // array8_free_slots
-    func_001c0248((u8*)p + 0xa50);
+    YS__ATTACK_CHECK__dtor((u8*)p + 0xa50);
     return big_obj_dtor(p);  // big_obj_dtor
 }
 }  // namespace n00324938
@@ -112,7 +112,7 @@ void func_00105110(void*) asm("func_00105110");
 extern void* D_0034ee08[] asm("D_0034ee08");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 00324980*/
 // big_obj_dtor
@@ -121,7 +121,7 @@ void worldmap__Symbol__dtor_delete(u8* p) asm("worldmap__Symbol__dtor_delete");
 void worldmap__Symbol__dtor_delete(u8* p) {
     *(void**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);  // array8_free_slots
-    func_001c0248(p + 2640);
+    YS__ATTACK_CHECK__dtor(p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
     func_00105110(p);
 }
@@ -162,11 +162,11 @@ struct O324a30 : B324a30 {
 // 0x002cb678: definition moved into src/taito/path.cpp
 
 // Deleting destructor.
-void func_00324a30(O324a30* p) asm("func_00324a30");
+void worldmap__EventCamera__dtor_delete(O324a30* p) asm("worldmap__EventCamera__dtor_delete");
 // 0x002cb678: definition moved into src/taito/path.cpp
 
 // Deleting destructor.
-void func_00324a30(O324a30* p) {
+void worldmap__EventCamera__dtor_delete(O324a30* p) {
     p->~O324a30();
     func_00105110(p);
 }
@@ -176,7 +176,7 @@ void func_00324a30(O324a30* p) {
 namespace n00324ac0 {
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 u8 big_obj_dtor(void*) asm("big_obj_dtor");
 extern u8 D_0034ee08[] asm("D_0034ee08");
 /*TARGET 00324ac0*/
@@ -192,7 +192,7 @@ u8 func_00324ac0(u8* o) asm("func_00324ac0");
 u8 func_00324ac0(u8* o) {
     *(u8**)o = D_0034ee08;
     YS__OBJ_ATTACK__clear(o + 2568);  // array8_free_slots
-    func_001c0248(o + 2640);
+    YS__ATTACK_CHECK__dtor(o + 2640);
     return big_obj_dtor(o);  // big_obj_dtor
 }
 }  // namespace n00324ac0
@@ -201,7 +201,7 @@ u8 func_00324ac0(u8* o) {
 namespace n00324b08 {
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 // big_obj_dtor
 void func_00105110(void*) asm("func_00105110");
@@ -211,7 +211,7 @@ void worldmap__Gumi__dtor_delete(void** p) asm("worldmap__Gumi__dtor_delete");
 void worldmap__Gumi__dtor_delete(void** p) {
     *p = D_0034ee08;
     YS__OBJ_ATTACK__clear((u8*)p + 2568);  // array8_free_slots
-    func_001c0248((u8*)p + 2640);
+    YS__ATTACK_CHECK__dtor((u8*)p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
     func_00105110(p);
 }
@@ -461,8 +461,8 @@ void YI__SPRITE__copy_ctor(Obj *d, const Obj *s)
 // 00324eb8 (was src/anon/auto80_199_queue.cpp)
 namespace n00324eb8 {
 /*TARGET 00324eb8*/
-void func_00324eb8(u32 self) asm("_Z13func_00324eb8j");
-void func_00324eb8(u32 self) {
+void dk__WM_EXIT__dtor(u32 self) asm("_Z17dk__WM_EXIT__dtorj");
+void dk__WM_EXIT__dtor(u32 self) {
     u32 s2 = self;
     *(u32*)s2 = addr_D_003503e0();
 
@@ -489,8 +489,8 @@ void func_00324eb8(u32 self) {
 // 00324f38 (was src/anon/auto80_199_queue.cpp)
 namespace n00324f38 {
 /*TARGET 00324f38*/
-u32 func_00324f38(u32 self) asm("_Z13func_00324f38j");
-u32 func_00324f38(u32 self) {
+u32 dk__WM_EXIT__dtor_delete(u32 self) asm("_Z24dk__WM_EXIT__dtor_deletej");
+u32 dk__WM_EXIT__dtor_delete(u32 self) {
     u32 s2 = self;
     *(u32*)s2 = addr_D_003503e0();
 
@@ -551,8 +551,8 @@ void func_00324fc0(u32 self) {  // big_obj_dtor
 // 00325040 (was src/anon/auto80_199_queue.cpp)
 namespace n00325040 {
 /*TARGET 00325040*/
-u32 func_00325040(u32 self) asm("_Z13func_00325040j");
-u32 func_00325040(u32 self) {
+u32 dk__WM_OBJ__dtor_delete(u32 self) asm("_Z23dk__WM_OBJ__dtor_deletej");
+u32 dk__WM_OBJ__dtor_delete(u32 self) {
     u32 s2 = self;
     *(u32*)s2 = addr_D_003503e0();
 
@@ -584,7 +584,7 @@ extern u32 D_0034e8b8 asm("D_0034e8b8");
 extern u32 D_0034ee08 asm("D_0034ee08");
 void YS__VOICE_IOP__dtor(void*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 003250c8*/
 // Destructor (0x325158 is the deleting one).
@@ -596,7 +596,7 @@ void func_003250c8(u8* p) {
     YS__VOICE_IOP__dtor(p + 0xb08);
     *(u32**)p = &D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 0xa08);
-    func_001c0248(p + 0xa50);
+    YS__ATTACK_CHECK__dtor(p + 0xa50);
     big_obj_dtor(p);
     u32 t = (u32)p;
     (void)t;
@@ -614,7 +614,7 @@ extern u32 D_0034e8b8 asm("D_0034e8b8");
 extern u32 D_0034ee08 asm("D_0034ee08");
 void YS__VOICE_IOP__dtor(void*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 void AREA_Free_25158(void*) asm("_ZN4AREA4FreeEPv");
 /*TARGET 00325158*/
@@ -626,7 +626,7 @@ void worldmap__Player__dtor_delete(u8* p) {
     YS__VOICE_IOP__dtor(p + 0xb08);
     *(u32**)p = &D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 0xa08);
-    func_001c0248(p + 0xa50);
+    YS__ATTACK_CHECK__dtor(p + 0xa50);
     big_obj_dtor(p);
     AREA_Free_25158(p);
 }
@@ -665,8 +665,8 @@ u32 worldmap__Camera__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00325218 (was src/anon/auto80_199_queue.cpp)
 namespace n00325218 {
 /*TARGET 00325218*/
-void func_00325218(u32 self) asm("_Z13func_00325218j");
-void func_00325218(u32 self) {
+void dk__WM_GUMI__dtor(u32 self) asm("_Z17dk__WM_GUMI__dtorj");
+void dk__WM_GUMI__dtor(u32 self) {
     u32 s2 = self;
     *(u32*)s2 = addr_D_003503e0();
 
@@ -693,8 +693,8 @@ void func_00325218(u32 self) {
 // 00325298 (was src/anon/auto80_199_queue.cpp)
 namespace n00325298 {
 /*TARGET 00325298*/
-u32 func_00325298(u32 self) asm("_Z13func_00325298j");
-u32 func_00325298(u32 self) {
+u32 dk__WM_GUMI__dtor_delete(u32 self) asm("_Z24dk__WM_GUMI__dtor_deletej");
+u32 dk__WM_GUMI__dtor_delete(u32 self) {
     u32 s2 = self;
     *(u32*)s2 = addr_D_003503e0();
 

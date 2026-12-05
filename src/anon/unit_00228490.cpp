@@ -17,7 +17,7 @@ extern u8 D_00347e60[];
 extern u8 D_00347f98[];
 extern u8 D_0035df98[];
 
-void func_00228490(u8* p, u32 a) {
+void sa__MUSICAL_CLEAR__create(u8* p, u32 a) {
     u32 sqd = func_0022b9e0();
     dk__Sprite__create(p, 3000, sqd, func_0022b720(), a, 11);
 }
@@ -35,7 +35,7 @@ void sa__MUSICAL_CLEAR__startClear(void) {
     *(u8**)o = D_00347e60;
     func_00239700(o + 24);
     *(u8**)o = D_0035df98;
-    func_00228490(o, 143);
+    sa__MUSICAL_CLEAR__create(o, 143);
     func_002251c8(12020);
 }
 
@@ -47,6 +47,6 @@ void sa__MUSICAL_CLEAR__startFailed(void) {
     *(u8**)o = D_00347e60;
     func_00239700(o + 24);
     *(u8**)o = D_0035df98;
-    func_00228490(o, 144);
+    sa__MUSICAL_CLEAR__create(o, 144);
     func_002251c8(12021);
 }

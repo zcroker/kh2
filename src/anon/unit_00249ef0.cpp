@@ -841,7 +841,7 @@ extern Alloc0024b3a0* D_0032ba14_x15326 asm("D_0032ba14");
 extern Heap0024b3a0* D_00347f80_x15327 asm("D_00347f80");
 void func_00288b00(void* w) asm("func_00288b00");
 void Tz__Select__Free(void* w) asm("Tz__Select__Free");
-void func_002b3fb0(void* o) asm("func_002b3fb0");
+void Tz__SmHelpMsg__dtor(void* o) asm("Tz__SmHelpMsg__dtor");
 /*TARGET 0024b3a0*/
 void Tz__HBTE__Exit(void) asm("Tz__HBTE__Exit");
 void Tz__HBTE__Exit(void)
@@ -852,7 +852,7 @@ void Tz__HBTE__Exit(void)
     if (D_0035edb0_x15321) { D_0035edb0_x15321->vt->del(D_0035edb0_x15321); D_0035edb0_x15321 = 0; }
     if (D_0035edb4) { D_0035edb4->vt->del(D_0035edb4); D_0035edb4 = 0; }
     if (D_0035edb8) { D_0035edb8->vt->del(D_0035edb8); D_0035edb8 = 0; }
-    if ((w = D_0035edc0) != 0) { func_002b3fb0(w); D_0032ba14_x15326->vt->free(D_0032ba14_x15326, w); D_0035edc0 = 0; }
+    if ((w = D_0035edc0) != 0) { Tz__SmHelpMsg__dtor(w); D_0032ba14_x15326->vt->free(D_0032ba14_x15326, w); D_0035edc0 = 0; }
     if (D_0035edbc_x15325) {
         Panel0024b3a0* e = D_0035edbc_x15325 + ((s32*)D_0035edbc_x15325)[-1];
         Panel0024b3a0* q;

@@ -100,8 +100,8 @@ void YS__MISSION2D__init(s32* p, s32 a1) {
 
 // ---- 001d1698 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1698 {
-void func_001d1698(u8* a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d1698Phjjj");
-void func_001d1698(u8* a0, u32 a1, u32 a2, u32 a3) {
+void YS__MISSION2D__set_param(u8* a0, u32 a1, u32 a2, u32 a3) asm("_Z24YS__MISSION2D__set_paramPhjjj");
+void YS__MISSION2D__set_param(u8* a0, u32 a1, u32 a2, u32 a3) {
     Mission2D* m = (Mission2D*)a0;
     m->field_14 = a1;
     m->field_1c = a3;
@@ -355,13 +355,13 @@ u32 func_001d19e8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // ---- 001d1a18 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001d1a18 {
-u32 func_001d1698(u32, u32, u32, u32) asm("_Z13func_001d1698jjjj");
+u32 YS__MISSION2D__set_param(u32, u32, u32, u32) asm("_Z24YS__MISSION2D__set_paramjjjj");
 u32 YS__MISSION_COUNT__set_param(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28YS__MISSION_COUNT__set_paramjjjj");
 u32 YS__MISSION_COUNT__set_param(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u, r17 = 0u;
     r16 = r5;
     r17 = r4;
-    r2 = func_001d1698(r4, r5, r6, r7);
+    r2 = YS__MISSION2D__set_param(r4, r5, r6, r7);
     *(u32*)((u32)r17 + (s32)(44)) = r16;
     return r2;
 }
@@ -726,8 +726,8 @@ void obj_ctor_3525c8(u8* p) {
 namespace n001d2020 {
 u32 func_001d2210(u32, u32, u32, u32) asm("_Z13func_001d2210jjjj");
 extern u8 D_003525e8 asm("D_003525e8");
-u32 func_001d2020(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d2020jjjj");
-u32 func_001d2020(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__COMBOCOUNTER__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YS__COMBOCOUNTER__dtor_basejjjj");
+u32 YS__COMBOCOUNTER__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&D_003525e8;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -903,8 +903,8 @@ void YS__MISSION2D__update_peak(M2D* o, s32 v)
 // ---- 001d2298 from src/anon/tiny.cpp
 namespace n001d2298 {
 extern u32 D_01d5ba00 asm("D_01d5ba00");
-void func_001d2298(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d2298jjjj");
-void func_001d2298(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_item_stat(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23sys_table_set_item_statjjjj");
+void sys_table_set_item_stat(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_01d5ba00 = (u32)a0;
 }
 }  // namespace n001d2298
@@ -914,8 +914,8 @@ namespace n001d22a8 {
 u8 bsearch(u32, void*, u32, u32, void*) asm("bsearch");
 extern u8* D_01d5ba00 asm("D_01d5ba00");
 extern u8 D_00321688 asm("D_00321688");
-u8 func_001d22a8(u32 a) asm("func_001d22a8");
-u8 func_001d22a8(u32 a) {
+u8 item_stat_find(u32 a) asm("item_stat_find");
+u8 item_stat_find(u32 a) {
     SearchTable* t = (SearchTable*)D_01d5ba00;
     return bsearch(a, t->entries, t->count, 16, &D_00321688);
 }
@@ -973,8 +973,8 @@ namespace n001d23e0 {
 u8 bsearch(u32, void*, u32, u32, void*) asm("bsearch");
 extern u32* D_01d5ba04 asm("D_01d5ba04");
 extern u8 D_00321698 asm("D_00321698");
-u8 func_001d23e0(u32 a) asm("func_001d23e0");
-u8 func_001d23e0(u32 a) {
+u8 rcct_find(u32 a) asm("rcct_find");
+u8 rcct_find(u32 a) {
     u32* p = D_01d5ba04;
     return bsearch(a, p + 2, p[1], 12, &D_00321698);
 }

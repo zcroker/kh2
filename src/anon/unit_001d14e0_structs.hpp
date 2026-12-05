@@ -88,7 +88,7 @@ struct InfoWinUser {
 };
 typedef char check_InfoWinUser_20[(offsetof(InfoWinUser, field_20) == 0x20) ? 1 : -1];
 
-// Table at D_01d5ba00 searched by func_001d22a8: a count, then 16-byte entries.
+// Table at D_01d5ba00 searched by item_stat_find: a count, then 16-byte entries.
 struct SearchTable {
     u32 field_0;                // 0x0
     u32 count;                  // 0x4

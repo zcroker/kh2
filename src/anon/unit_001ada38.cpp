@@ -336,8 +336,8 @@ u32 idx_read_sectors(u32 a0, u32 a1, u32 a2, u16 a3)
 // ---- 001ae1b0 from src/anon/tiny_auto80_queue.cpp
 namespace n001ae1b0 {
 u32 idx_find_entry(...) asm("idx_find_entry");
-u32 func_001ae1b0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001ae1b0jjjjjjjj");
-u32 func_001ae1b0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 idx_get_file_length(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z19idx_get_file_lengthjjjjjjjj");
+u32 idx_get_file_length(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r2 = ((u32(*)())idx_find_entry)();
     r15 = 0u;
@@ -352,8 +352,8 @@ u32 func_001ae1b0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // ---- 001ae1e0 from src/anon/tiny_auto80_queue.cpp
 namespace n001ae1e0 {
 u32 idx_find_entry(...) asm("idx_find_entry");
-u32 func_001ae1e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001ae1e0jjjjjjjj");
-u32 func_001ae1e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 idx_get_file_block(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18idx_get_file_blockjjjjjjjj");
+u32 idx_get_file_block(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r2 = ((u32(*)())idx_find_entry)();
     r15 = 0u;
@@ -529,7 +529,7 @@ void cd_search_file_retry(u32 a0, u32 a1) {
             }
             D_00350c88 = sceCdGetError();
         }
-        func_001ae690();
+        bd_gs_sync_v();
     }
 }
 }  // namespace n001ae590
@@ -567,8 +567,8 @@ void to_306698_arg10(BD_VALUE* bd) { DelayThread(10); }
 // ---- 001ae690 from src/anon/tiny.cpp
 namespace n001ae690 {
 void sceGsSyncV(s32) asm("_Z10sceGsSyncVi");
-void func_001ae690(BD_VALUE* bd) asm("_Z13func_001ae690P8BD_VALUE");
-void func_001ae690(BD_VALUE* bd) { sceGsSyncV(0); }
+void bd_gs_sync_v(BD_VALUE* bd) asm("_Z12bd_gs_sync_vP8BD_VALUE");
+void bd_gs_sync_v(BD_VALUE* bd) { sceGsSyncV(0); }
 }  // namespace n001ae690
 
 // ---- 001ae6a8 from src/anon/batch_w1805_nsa.cpp
@@ -689,11 +689,11 @@ u32 cd_get_last_error(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001ae9a0 from src/anon/batch_w218.cpp
 namespace n001ae9a0 {
-void func_00185b00(void*) asm("func_00185b00");
+void YS__ENEMY__ENEMY_base(void*) asm("YS__ENEMY__ENEMY_base");
 extern u8 D_00350ce0[] asm("D_00350ce0");
 void ctarget_001ae9a0(U1ada38Obj* p) asm("_Z16ctarget_001ae9a0jjjj");
 void ctarget_001ae9a0(U1ada38Obj* p) {
-    func_00185b00(p);
+    YS__ENEMY__ENEMY_base(p);
     p->vt = (u32)D_00350ce0;
     p->flags_588 |= 0x400;
     U1ada38ObjSub670* q = &p->field_670;
@@ -706,10 +706,10 @@ void ctarget_001ae9a0(U1ada38Obj* p) {
 // ---- 001aea00 from src/anon/batch_w39.cpp
 namespace n001aea00 {
 extern void* D_00350ce0[] asm("D_00350ce0");
-void func_00185b00(U1ada38Obj*) asm("func_00185b00");
+void YS__ENEMY__ENEMY_base(U1ada38Obj*) asm("YS__ENEMY__ENEMY_base");
 void func_001aea00(U1ada38Obj* p) asm("func_001aea00");
 void func_001aea00(U1ada38Obj* p) {
-    func_00185b00(p);
+    YS__ENEMY__ENEMY_base(p);
     p->vt = (u32)D_00350ce0;
     p->flags_588 |= 0x400;
     U1ada38ObjSub670* m = &p->field_670;
@@ -813,8 +813,8 @@ void YS__LOCALSET__SysInit(void) {
 namespace n001aebf0 {
 extern s32* D_01c94040[] asm("D_01c94040");
 extern void* D_01c9408c asm("D_01c9408c");
-void func_001aebf0(u8* a) asm("func_001aebf0");
-void func_001aebf0(u8* a) {
+void YS__LOCALSET__select(u8* a) asm("YS__LOCALSET__select");
+void YS__LOCALSET__select(u8* a) {
     s32* t = D_01c94040[a[0]];
     if (a[1] >= *t) D_01c9408c = 0;
     else D_01c9408c = (u8*)t + a[1] * 24 + 4;
@@ -1441,12 +1441,12 @@ void YS__GAMEOVER__Abort() {
 // ---- 001afa30 from src/anon/tiny_wrappers_imp.cpp
 namespace n001afa30 {
 extern u32 D_01c940b4 asm("D_01c940b4");
-u32 func_001afa50(u32, u32, u32, u32) asm("_Z13func_001afa50jjjj");
+u32 sys_table_vtbl_reset_slots(u32, u32, u32, u32) asm("_Z26sys_table_vtbl_reset_slotsjjjj");
 u32 sys_table_set_vtbl(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_vtbljjjj");
 u32 sys_table_set_vtbl(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     D_01c940b4 = r4;
-    return func_001afa50(r4, r5, r6, r7);
+    return sys_table_vtbl_reset_slots(r4, r5, r6, r7);
 }
 }  // namespace n001afa30
 
@@ -1454,8 +1454,8 @@ u32 sys_table_set_vtbl(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001afa50 {
 struct Trio { s32 a, b, c; };
 extern Trio D_01c94090[3] asm("D_01c94090");
-void wtarget_001afa50(u32, u32, u32, u32) asm("_Z16wtarget_001afa50jjjj");
-void wtarget_001afa50(u32, u32, u32, u32) {
+void sys_table_vtbl_reset_slots(u32, u32, u32, u32) asm("_Z26sys_table_vtbl_reset_slotsjjjj");
+void sys_table_vtbl_reset_slots(u32, u32, u32, u32) {
     Trio* p;
     for (p = D_01c94090; (s32)p < (s32)(D_01c94090 + 3); p++) {
         p->a = 0;

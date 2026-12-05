@@ -137,7 +137,7 @@ extern E16b D_0036e600[] asm("D_0036e600");
 extern u32 D_0036e620[] asm("D_0036e620");
 extern u32 D_003527e4 asm("D_003527e4");
 u8* prize_appear_scattered(u32, void*, u32) asm("prize_appear_scattered");
-void func_001d76c8(void) asm("func_001d76c8");
+void prize_colosseum_phase_move_step(void) asm("prize_colosseum_phase_move_step");
 void YS__MISSION__AddCountForce(u32, s32) asm("YS__MISSION__AddCountForce");
 u8* func_001ba158(void) asm("func_001ba158");
 void colosseum_prize_appear(u32 a0, s32 i) asm("colosseum_prize_appear");
@@ -145,7 +145,7 @@ void colosseum_prize_appear(u32 a0, s32 i) {
     u8* r = prize_appear_scattered(D_003527e4, &D_0036e600[i], a0);
     if (!r) return;
     u32 v = D_0036e620[i];
-    *(void**)(r + 16) = (void*)func_001d76c8;
+    *(void**)(r + 16) = (void*)prize_colosseum_phase_move_step;
     if (!func_001bb4a0()) return;
     YS__MISSION__AddCountForce(v, 0);
     ((YsColosseumRecord*)func_001ba158())->field_4 += v;
@@ -154,11 +154,11 @@ void colosseum_prize_appear(u32 a0, s32 i) {
 
 // 001d76c8 (from src/anon/tiny_jal_wrappers.cpp)
 namespace n001d76c8 {
-u32 func_001d7730(u32, u32, u32, u32) asm("func_001d7730");
-u32 func_001d76c8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d76c8");
-u32 func_001d76c8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 prize_colosseum_phase_move(u32, u32, u32, u32) asm("prize_colosseum_phase_move");
+u32 prize_colosseum_phase_move_step(u32 a0, u32 a1, u32 a2, u32 a3) asm("prize_colosseum_phase_move_step");
+u32 prize_colosseum_phase_move_step(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
-    r2 = func_001d7730(r4, r5, r6, r7);
+    r2 = prize_colosseum_phase_move(r4, r5, r6, r7);
     r2 = (u32)((s32)0u + (1));
     return r2;
 }
@@ -187,8 +187,8 @@ struct VT208 { void* f[22]; void (*fn)(void*, void*); };
 struct Obj208 { VT208* vt; };
 struct O80_208 { char pad[80]; Obj208* o; };
 u8 obj_bounce_on_ground(u32 p, f32 f) asm("obj_bounce_on_ground");
-void ctarget_001d7730(u32, u32, u32, u32) asm("_Z16ctarget_001d7730jjjj");
-void ctarget_001d7730(u32 a, u32, u32, u32) {
+void prize_colosseum_phase_move(u32, u32, u32, u32) asm("_Z26prize_colosseum_phase_movejjjj");
+void prize_colosseum_phase_move(u32 a, u32, u32, u32) {
     O80_208* s = (O80_208*)a;
     obj_bounce_on_ground(a, -0.8f);
     Obj208* o = s->o;
@@ -287,8 +287,8 @@ void YS__HE_COLOSSEUM__Start(void) {
 // 001d7970 (from src/anon/tiny.cpp)
 namespace n001d7970 {
 extern u32 D_01d5ba9c asm("D_01d5ba9c");
-void func_001d7970(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d7970");
-void func_001d7970(u32 a0, u32 a1, u32 a2, u32 a3) {
+void sys_table_set_stop(u32 a0, u32 a1, u32 a2, u32 a3) asm("sys_table_set_stop");
+void sys_table_set_stop(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_01d5ba9c = (u32)a0;
 }
 } // n001d7970
@@ -450,13 +450,13 @@ u32 YS__MISSION_WATCH__init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 
 // 001d7c00 (from src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n001d7c00 {
-u32 func_001d1698(u32, u32, u32, u32) asm("func_001d1698");
+u32 YS__MISSION2D__set_param(u32, u32, u32, u32) asm("YS__MISSION2D__set_param");
 u32 YS__MISSION_WATCH__set_param(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__MISSION_WATCH__set_param");
 u32 YS__MISSION_WATCH__set_param(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u, r17 = 0u;
     r16 = r5;
     r17 = r4;
-    r2 = func_001d1698(r4, r5, r6, r7);
+    r2 = YS__MISSION2D__set_param(r4, r5, r6, r7);
     ((YsMissionWatch*)r17)->param = r16;
     return r2;
 }
@@ -642,8 +642,8 @@ void YS__MISSION__activate_2d(u8* p) {
 
 // 001d8010 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8010 {
-void func_001d8010(u32 a0) asm("func_001d8010");
-void func_001d8010(u32 a0) {
+void YS__MISSION__Reactivate2d(u32 a0) asm("YS__MISSION__Reactivate2d");
+void YS__MISSION__Reactivate2d(u32 a0) {
     u32 v0 = func_001bb4a0(a0);
     if (v0 == 0) {
         return;
@@ -654,7 +654,7 @@ void func_001d8010(u32 a0) {
     t7 = t7 & 1u;
     if (t7 != 0) {
         v0 = func_001bbcb0();
-        func_001d8070(v0);
+        YS__MISSION__deactivate_2d(v0);
     }
 
     v0 = func_001bbcb0();
@@ -664,8 +664,8 @@ void func_001d8010(u32 a0) {
 
 // 001d8070 (from src/anon/batch_w57.cpp)
 namespace n001d8070 {
-void func_001d8070(u8* t) asm("func_001d8070");
-void func_001d8070(u8* t) {
+void YS__MISSION__deactivate_2d(u8* t) asm("YS__MISSION__deactivate_2d");
+void YS__MISSION__deactivate_2d(u8* t) {
     for (s32 i = 0; i < ((YsMissionParts*)t)->part2d_count; i++) {
         void** o = (void**)((YsMissionParts*)t)->part2d[i];
         (*(void (**)(void*))(*(u8**)o + 8))(o);
@@ -688,7 +688,7 @@ void YS__MISSION__Deactivate2d(u32 a0) {
     t7 = t7 & 1u;
     if (t7 != 0) {
         v0 = func_001bbcb0();
-        func_001d8070(v0);
+        YS__MISSION__deactivate_2d(v0);
         return;
     }
 
@@ -703,8 +703,8 @@ void YS__MISSION__Deactivate2d(u32 a0) {
 namespace n001d8158 {
 u32 func_001bb4a0(...) asm("func_001bb4a0");
 u32 func_001bbcb0(...) asm("func_001bbcb0");
-u32 func_001d8158(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001d8158");
-u32 func_001d8158(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YS__MISSION__is_2d_active(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__MISSION__is_2d_active");
+u32 YS__MISSION__is_2d_active(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r2 = ((u32(*)())func_001bb4a0)();
     r15 = 0u;
@@ -745,8 +745,8 @@ void YS__MISSION__init_mission2d(u32 a, u32 b, u32 c, u32)
 // 001d8248 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001d8248 {
 u32 YS__MISSION__init_mission2d(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__MISSION__init_mission2d");
-u32 func_001d8248(u32 a0, u32 a1) asm("func_001d8248");
-u32 func_001d8248(u32 a0, u32 a1) {
+u32 YS__MISSION__start_timer(u32 a0, u32 a1) asm("YS__MISSION__start_timer");
+u32 YS__MISSION__start_timer(u32 a0, u32 a1) {
     u32 a2 = a0 + ((YsMissionPartParam*)a1)->slot * 44 + 188;
     return ((u32(*)(u32, u32, u32))YS__MISSION__init_mission2d)(a0, a1, a2);
 }
@@ -1099,8 +1099,8 @@ u32 YS__MISSION__IsCountWarning(s32 i) {
 
 // 001d8908 (from src/anon/auto80_199_queue.cpp)
 namespace n001d8908 {
-void func_001d8908(u32 a0) asm("func_001d8908");
-void func_001d8908(u32 a0) {
+void YS__MISSION__disable_count_part(u32 a0) asm("YS__MISSION__disable_count_part");
+void YS__MISSION__disable_count_part(u32 a0) {
     u32 s16 = a0;
 
     if (func_001bb4a0(s16) == 0) {
@@ -1632,8 +1632,8 @@ void func_001d9388(u32 a0, u32 a1) {
 // 001d93f0 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001d93f0 {
 u32 YS__MISSION__init_mission2d(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__MISSION__init_mission2d");
-u32 func_001d93f0(u32 a0, u32 a1) asm("func_001d93f0");
-u32 func_001d93f0(u32 a0, u32 a1) {
+u32 YS__MISSION__start_watch(u32 a0, u32 a1) asm("YS__MISSION__start_watch");
+u32 YS__MISSION__start_watch(u32 a0, u32 a1) {
     u32 a2 = a0 + ((YsMissionPartParam*)a1)->slot * 52 + 556;
     return ((u32(*)(u32, u32, u32))YS__MISSION__init_mission2d)(a0, a1, a2);
 }
@@ -1755,17 +1755,17 @@ u8 counter_inc_cap99(R3* a, u32 b, u32 c, u32) {
 namespace n001d96c0 {
 u32 counter_inc_cap99(u32, u32, u32, u32) asm("counter_inc_cap99");
 extern u8 D_00370000 asm("D_00370000");
-u32 func_001d96c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d96c0");
-u32 func_001d96c0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 battle_report_counter_inc(u32 a0, u32 a1, u32 a2, u32 a3) asm("battle_report_counter_inc");
+u32 battle_report_counter_inc(u32 a0, u32 a1, u32 a2, u32 a3) {
     return counter_inc_cap99(((u32)(*(u32*)((u32)((u32)&D_00370000) - 6592u))), a0, a1, a3);
 }
 } // n001d96c0
 
 // 001d96e8 (from src/anon/tiny_leaf.cpp)
 namespace n001d96e8 {
-u32 func_001d96e8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d96e8");
+u32 battle_report_counter_get(u32 a0, u32 a1, u32 a2, u32 a3) asm("battle_report_counter_get");
 extern u32 D_0036e640 asm("D_0036e640");
-u32 func_001d96e8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 battle_report_counter_get(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
     r15 = (u32)(r4 << 1);
     r13 = D_0036e640;
@@ -1888,11 +1888,11 @@ bool IsFMSecretMovie(void)
 
 // 001d9980 (from src/anon/batch_w51.cpp)
 namespace n001d9980 {
-u32 wtarget_001d9980(u32, u32, u32, u32) asm("_Z16wtarget_001d9980jjjj");
+u32 YS__BATTLE_REPORT__get_result_picture_kind(u32, u32, u32, u32) asm("_Z42YS__BATTLE_REPORT__get_result_picture_kindjjjj");
 s32 func_00105868(void*) asm("func_00105868");
 s32 func_00276fd0(void) asm("func_00276fd0");
 extern u8 D_0032bb30[] asm("D_0032bb30");
-u32 wtarget_001d9980(u32, u32, u32, u32) {
+u32 YS__BATTLE_REPORT__get_result_picture_kind(u32, u32, u32, u32) {
     s32 v = func_00105868(D_0032bb30);
     switch (v) {
     case 0:
@@ -1913,8 +1913,8 @@ namespace n001d9a18 {
 u64 __udivdi3(u64, u64) asm("__udivdi3");
 extern u32 D_003638d0 asm("D_003638d0");
 static inline u32 Rand() { return D_003638d0 = D_003638d0 * 69069; }
-void wtarget_001d9a18(u32 a0, u32 a1, u32, u32) asm("func_001d9a18");
-void wtarget_001d9a18(u32 a0, u32 a1, u32, u32) {
+void area_lottery_reset(u32 a0, u32 a1, u32, u32) asm("area_lottery_reset");
+void area_lottery_reset(u32 a0, u32 a1, u32, u32) {
     u8* p = (u8*)a0;
     s32 n = a1;
     for (s32 i = 0; i < 5; i++) p[i] = 0;
@@ -1931,19 +1931,19 @@ void wtarget_001d9a18(u32 a0, u32 a1, u32, u32) {
 
 // 001d9ad8 (from src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n001d9ad8 {
-u32 func_001d9a18(u32, u32, u32, u32) asm("func_001d9a18");
+u32 area_lottery_reset(u32, u32, u32, u32) asm("area_lottery_reset");
 extern u8 D_01d5baa0 asm("D_01d5baa0");
-u32 func_001d9ad8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d9ad8");
-u32 func_001d9ad8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001d9a18((u32)&D_01d5baa0, a0, a2, a3);
+u32 area_lottery_reset_global(u32 a0, u32 a1, u32 a2, u32 a3) asm("area_lottery_reset_global");
+u32 area_lottery_reset_global(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return area_lottery_reset((u32)&D_01d5baa0, a0, a2, a3);
 }
 } // n001d9ad8
 
 // 001d9af8 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d9af8 {
 extern u8 D_0036e648 asm("D_0036e648");
-u32 func_001d9af8(u8* a0) asm("func_001d9af8");
-u32 func_001d9af8(u8* a0) {
+u32 area_lottery_find_current(u8* a0) asm("area_lottery_find_current");
+u32 area_lottery_find_current(u8* a0) {
     u32 t11 = a0[0];
     u8* t12 = &D_0036e648;
     s32 t13 = 0;
@@ -1971,14 +1971,14 @@ u32 func_001d9af8(u8* a0) {
 namespace n001d9b40 {
 extern u8 D_01d5baa0[5] asm("D_01d5baa0");
 extern u32 D_003638d0 asm("D_003638d0");
-s32 func_001d9af8(void) asm("func_001d9af8");
+s32 area_lottery_find_current(void) asm("area_lottery_find_current");
 u64 __udivdi3(u64, u64) asm("__udivdi3");
 s32 all5_equal_one(u8*) asm("all5_equal_one");
-void func_001d9ad8(s32) asm("func_001d9ad8");
-bool func_001d9b40(void) asm("func_001d9b40");
-bool func_001d9b40(void)
+void area_lottery_reset_global(s32) asm("area_lottery_reset_global");
+bool area_lottery_visit(void) asm("area_lottery_visit");
+bool area_lottery_visit(void)
 {
-    s32 k = func_001d9af8();
+    s32 k = area_lottery_find_current();
     bool r = D_01d5baa0[k] == 2;
     D_01d5baa0[k] = 1;
     u8 buf[5];
@@ -1991,7 +1991,7 @@ bool func_001d9b40(void)
         u64 step = __udivdi3((u32)(n - 1) + 0x100000000ULL, (u32)n);
         D_01d5baa0[(s8)buf[(s32)__udivdi3(seed, step)]] = 2;
     }
-    if (all5_equal_one(D_01d5baa0)) func_001d9ad8(k);
+    if (all5_equal_one(D_01d5baa0)) area_lottery_reset_global(k);
     return r;
 }
 } // n001d9b40
@@ -2011,11 +2011,11 @@ s32 all5_equal_one(u8* p) {
 // 001d9ca0 (from src/anon/batch_w16.cpp)
 namespace n001d9ca0 {
 void unit_001d7458__static_init_destruct(u32, u32, u32, u32);
-void func_001d9a18(void*, s32) asm("func_001d9a18");
+void area_lottery_reset(void*, s32) asm("area_lottery_reset");
 extern u8 D_01d5baa0 asm("D_01d5baa0");
 void unit_001d7458__static_init_destruct(u32 a0, u32 a1, u32, u32) asm("unit_001d7458__static_init_destruct");
 void unit_001d7458__static_init_destruct(u32 a0, u32 a1, u32, u32) {
-    if (a1 == 0xffff && a0 == 1) func_001d9a18(&D_01d5baa0, -1);
+    if (a1 == 0xffff && a0 == 1) area_lottery_reset(&D_01d5baa0, -1);
 }
 } // n001d9ca0
 

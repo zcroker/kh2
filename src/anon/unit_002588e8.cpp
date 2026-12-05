@@ -54,8 +54,8 @@ s32 func_00139d78(W1590Obj*) asm("func_00139d78");
 extern W1590Obj* D_0035f078 asm("D_0035f078");
 extern W1590Obj* D_0035f07c asm("D_0035f07c");
 /*TARGET 002589b0*/
-void func_002589b0(void) asm("func_002589b0");
-void func_002589b0(void) {
+void pause_leave_bg(void) asm("pause_leave_bg");
+void pause_leave_bg(void) {
     if (D_0035f07c && func_00139d78(D_0035f07c)) {
         D_0035f07c->vt->fn(D_0035f07c);
     }
@@ -71,8 +71,8 @@ u32 func_00139d78(u32) asm("func_00139d78");
 extern u32 D_0035f07c asm("D_0035f07c");
 extern u32 D_0035f078 asm("D_0035f078");
 /*TARGET 00258a30*/
-u32 func_00258a30(void) asm("func_00258a30");
-u32 func_00258a30(void) {
+u32 pause_bg_exists(void) asm("pause_bg_exists");
+u32 pause_bg_exists(void) {
     u32 r = 0;
     if (D_0035f07c) r = func_00139d78(D_0035f07c) != 0;
     if (!r && D_0035f078) r = func_00139d78(D_0035f078) != 0;
@@ -86,8 +86,8 @@ u32 func_002537c8(u32) asm("func_002537c8");
 void func_0023fa08(u32, u32) asm("func_0023fa08");
 extern u32 D_0035f074 asm("D_0035f074");
 /*TARGET 00258a88*/
-void func_00258a88(void) asm("func_00258a88");
-void func_00258a88(void) {
+void pause_set_lead_mes(void) asm("pause_set_lead_mes");
+void pause_set_lead_mes(void) {
     func_0023fa08(D_0035f074, func_002537c8(0));
 }
 }  // namespace n00258a88
@@ -149,8 +149,8 @@ namespace n00258ac0 {
 extern u8 D_0035f078 asm("D_0035f078");
 u32 func_00139d78(u32, u32, u32, u32) asm("_Z13func_00139d78jjjj");
 /*TARGET 00258ac0*/
-u32 func_00258ac0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00258ac0jjjj");
-u32 func_00258ac0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 pause_get_bg_layout(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19pause_get_bg_layoutjjjj");
+u32 pause_get_bg_layout(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r4 = *(u32*)((u32)&D_0035f078);
     r2 = func_00139d78(r4, r5, r6, r7);

@@ -181,7 +181,7 @@ void func_0028af40(void*, s32) asm("func_0028af40");
 u32 func_0028af88(void*) asm("func_0028af88");
 void func_0028af18(void*, u32) asm("func_0028af18");
 void func_002713c8(void) asm("func_002713c8");
-void func_00272ae0(void) asm("func_00272ae0");
+void cmcustom_mark_cur_magic_seen(void) asm("cmcustom_mark_cur_magic_seen");
 void Tz__CmCustom__UpdateCustomList(void) asm("Tz__CmCustom__UpdateCustomList");
 s32 Tz__CmTutorial__isDrawType(s32) asm("Tz__CmTutorial__isDrawType");
 void Tz__CmTop__CreatePadHelp(s32, s32, s32) asm("Tz__CmTop__CreatePadHelp");
@@ -284,7 +284,7 @@ u8* ra0; asm volatile("move %0,%1" : "=r"(ra0) : "r"(box));
     h = -1;
     { register u32 f asm("$2") = func_0028af88(D_0035f01c) | 0xc000; asm("" : "+r"(f)); func_0028af18(D_0035f01c, f); }
     func_002713c8();
-    func_00272ae0();
+    cmcustom_mark_cur_magic_seen();
     Tz__CmCustom__UpdateCustomList();
     if ((k == 2 && Tz__CmTutorial__isDrawType(0)) || (k == 1 && Tz__CmTutorial__isDrawType(1))) {
         h = 0xcbdd;

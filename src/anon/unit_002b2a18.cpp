@@ -288,7 +288,7 @@ extern s32 D_0035f200 asm("D_0035f200");
 extern u8 *D_0035f224 asm("D_0035f224");
 extern u8 *D_0035f638 asm("D_0035f638");
 void scis_set_rect(u8 *, s16, s16, u16, u16) asm("scis_set_rect");
-void func_0014b9a8(u8 *) asm("func_0014b9a8");
+void gif_send_2qw(u8 *) asm("gif_send_2qw");
 s32 func_0023aa58(u8 *) asm("func_0023aa58");
 s32 func_0023aa78(u8 *) asm("func_0023aa78");
 u8 *func_001aae68(s32) asm("func_001aae68");
@@ -311,7 +311,7 @@ void Tz__JmPuzzle__DrawMess(s32 a0, s32 a1, s32 a2)
   s32 y;
   u8 *q;
   scis_set_rect(D_0035f224 + 32, a0, a1, x2, (*((s16 *) (D_0035f638 + 40))) * 9);
-  func_0014b9a8(D_0035f224 + 32);
+  gif_send_2qw(D_0035f224 + 32);
   n = func_0023aa58(p);
   m = func_0023aa78(p);
   if (n)
@@ -329,7 +329,7 @@ void Tz__JmPuzzle__DrawMess(s32 a0, s32 a1, s32 a2)
   new_var = &a1;
   YS__MESSAGEDRAW__set_line_space(buf, y);
   YS__MESSAGEDRAW__draw(buf, a0, *new_var, a2);
-  func_0014b9a8(D_0035f224);
+  gif_send_2qw(D_0035f224);
 }
 }  // namespace n002b31c0
 

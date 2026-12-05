@@ -1277,22 +1277,22 @@ void Tz__GumiGameOver__Draw(void) {
 
 // 00280e98 (was gap, written for the unit)
 namespace n00280e98 {
-u32 func_00280ef8(u32*, u32, u32, u32) asm("func_00280ef8");
+u32 partyinfo_setup(u32*, u32, u32, u32) asm("partyinfo_setup");
 u32 func_00280e98(u32* a0, u32 a1, u32 a2, u32 a3) asm("func_00280e98");
 u32 func_00280e98(u32* a0, u32 a1, u32 a2, u32 a3) {
     *a0 = 0;
-    return func_00280ef8(a0, a1, a2, a3);
+    return partyinfo_setup(a0, a1, a2, a3);
 }
 }  // namespace n00280e98
 
 // 00280eb0 (was src/anon/tiny_wrappers_more.cpp)
 namespace n00280eb0 {
-u32 func_00280ef8(u32, u32, u32, u32) asm("_Z13func_00280ef8jjjj");
+u32 partyinfo_setup(u32, u32, u32, u32) asm("_Z15partyinfo_setupjjjj");
 /*TARGET 00280eb0*/
 u32 func_00280eb0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00280eb0jjjj");
 u32 func_00280eb0(u32 a0, u32 a1, u32 a2, u32 a3) {
     *(u32*)((u32)(a0) + 0u) = (u32)(0x00000000u);
-    return func_00280ef8(a0, a1, a2, a3);
+    return partyinfo_setup(a0, a1, a2, a3);
 }
 }  // namespace n00280eb0
 
@@ -1325,10 +1325,10 @@ s32 partyinfo_get_chara_data(W1597Obj*, s32) asm("partyinfo_get_chara_data");
 s32 func_001b77a8(s32) asm("func_001b77a8");
 s32 YS__SHEET__AllocPart(s32, s32) asm("YS__SHEET__AllocPart");
 s32 get_bits5_at(s32, s32) asm("get_bits5_at");
-void wtarget_00280ef8(W1597Obj* o, s32 key) asm("_Z16wtarget_00280ef8jjjj");
+void partyinfo_setup(W1597Obj* o, s32 key) asm("_Z15partyinfo_setupjjjj");
 /*TARGET 00280ef8*/
-void wtarget_00280ef8(W1597Obj* o, s32 key) asm("_Z16wtarget_00280ef8jjjj");
-void wtarget_00280ef8(W1597Obj* o, s32 key)
+void partyinfo_setup(W1597Obj* o, s32 key) asm("_Z15partyinfo_setupjjjj");
+void partyinfo_setup(W1597Obj* o, s32 key)
 {
     s32 n = 0;
     s32 i = 0;
@@ -1402,12 +1402,12 @@ void Tz__PartyInfo__Reload(u32 a0, s32 a1) {
 // 002810c8 (was src/anon/batch_w11.cpp)
 namespace n002810c8 {
 void Tz__PartyInfo__dtor(void*, void*) asm("Tz__PartyInfo__dtor");
-void func_00280ef8(void*, void*) asm("func_00280ef8");
+void partyinfo_setup(void*, void*) asm("partyinfo_setup");
 /*TARGET 002810c8*/
-void func_002810c8(void* a, void* b) asm("func_002810c8");
-void func_002810c8(void* a, void* b) {
+void partyinfo_rebuild(void* a, void* b) asm("partyinfo_rebuild");
+void partyinfo_rebuild(void* a, void* b) {
     Tz__PartyInfo__dtor(a, b);
-    func_00280ef8(a, b);
+    partyinfo_setup(a, b);
 }
 }  // namespace n002810c8
 

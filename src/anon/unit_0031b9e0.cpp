@@ -528,7 +528,7 @@ u32 dk__ScisSpriteMessage__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0031c068 (was src/anon/batch_w12.cpp)
 namespace n0031c068 {
 void dk__Sprite__draw(void*) asm("dk__Sprite__draw");
-void func_0014b9a8(void*) asm("func_0014b9a8");
+void gif_send_2qw(void*) asm("gif_send_2qw");
 void dk__SpriteMessage__drawMessage(void*) asm("dk__SpriteMessage__drawMessage");
 void ScisSpriteMessage_draw(u8*) asm("_ZN2dk17ScisSpriteMessage4drawEv");
 /*TARGET 0031c068*/
@@ -539,9 +539,9 @@ void ScisSpriteMessage_draw(u8* self) asm("_ZN2dk17ScisSpriteMessage4drawEv");
 
 void ScisSpriteMessage_draw(u8* self) {
     dk__Sprite__draw(self);
-    func_0014b9a8(self + 448);
+    gif_send_2qw(self + 448);
     dk__SpriteMessage__drawMessage(self);
-    func_0014b9a8(self + 480);
+    gif_send_2qw(self + 480);
 }
 }  // namespace n0031c068
 

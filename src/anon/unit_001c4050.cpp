@@ -2,12 +2,12 @@
 
 // ---- 001c4050 gap (calls 001c3f58, then publishes the record pointer)
 namespace n001c4050 {
-void func_001c3f58(void) asm("func_001c3f58");
+void wlds_find(void) asm("wlds_find");
 extern u8 D_01d49570[] asm("D_01d49570");
 extern u8* D_0032b994 asm("D_0032b994");
 void func_001c4050(void) asm("func_001c4050");
 void func_001c4050(void) {
-    func_001c3f58();
+    wlds_find();
     D_0032b994 = D_01d49570;
 }
 }  // namespace n001c4050

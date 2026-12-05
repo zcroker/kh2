@@ -19,7 +19,7 @@ namespace g1 {
 void motion_release(u32) asm("motion_release");
 u8 YS__MOTION__dtor(u32) asm("YS__MOTION__dtor");
 
-u32 func_0017eb68(u32 a0) {
+u32 YS__MOTION__release_dtor(u32 a0) {
     motion_release(a0);
     return YS__MOTION__dtor(a0);
 }
@@ -33,7 +33,7 @@ typedef u32 (*VR3)(void*, u32, u32);
 void motion_release(void*) asm("motion_release");
 u8 YS__MOTION__dtor(void*) asm("YS__MOTION__dtor");
 
-u32 func_0017eb98(void* p) {
+u32 YS__MOTION__release_dtor2(void* p) {
     motion_release(p);
     return YS__MOTION__dtor(p);
 }
@@ -88,8 +88,8 @@ void YS__MOTION__free_mset(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 // 0017ec28 (src/anon/batch_w1664.cpp)
 namespace g6 {
 
-void wtarget_0017ec28(u32, u32, u32, u32) asm("_Z16wtarget_0017ec28jjjj");
-void wtarget_0017ec28(u32 a0, u32 a1, u32, u32) { YS_MOTION(a0)->field_4 = (u8*)a1; }
+void YS__MOTION__set_hook(u32, u32, u32, u32) asm("_Z20YS__MOTION__set_hookjjjj");
+void YS__MOTION__set_hook(u32 a0, u32 a1, u32, u32) { YS_MOTION(a0)->field_4 = (u8*)a1; }
 }  // namespace g6
 
 // 0017ec30 (src/anon/tiny_auto80_queue.cpp)
@@ -107,7 +107,7 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 extern "C" u32 bar_find_nth(...) asm("bar_find_nth");  // entry_array_find_nth
 extern "C" u32 YS__MOTION__id_to_num(...) asm("YS__MOTION__id_to_num");
-extern "C" u32 func_0017ec28(...) asm("func_0017ec28");
+extern "C" u32 YS__MOTION__set_hook(...) asm("YS__MOTION__set_hook");
 extern "C" u32 func_001a97b8(...) asm("func_001a97b8");
 
 void YS__MOTION__hook(u32 a0) {
@@ -116,7 +116,7 @@ void YS__MOTION__hook(u32 a0) {
     v0 = func_001a97b8((u32)YS_MOTION(s0)->mset, v0);
     a0 = s0;
     if (v0 != 0u) {
-        func_0017ec28(a0, v0);
+        YS__MOTION__set_hook(a0, v0);
         return;
     }
 }
@@ -124,10 +124,10 @@ void YS__MOTION__hook(u32 a0) {
 
 // 0017ec80 (src/anon/tiny_wrappers_more.cpp)
 namespace g8 {
-u32 func_0017ec28(u32, u32, u32, u32) asm("func_0017ec28");
+u32 YS__MOTION__set_hook(u32, u32, u32, u32) asm("YS__MOTION__set_hook");
 
-u32 func_0017ec80(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_0017ec28(a0, 0x00000000u, a2, a3);
+u32 YS__MOTION__clear_hook(u32 a0, u32 a1, u32 a2, u32 a3) {
+    return YS__MOTION__set_hook(a0, 0x00000000u, a2, a3);
 }
 }  // namespace g8
 

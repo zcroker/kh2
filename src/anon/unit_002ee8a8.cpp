@@ -125,14 +125,14 @@ void menu__ObjWidget__dtor_delete(u8* p) {
 }
 
 void menu__Motion__start(Seq2ee8a8* s, u32 id, f32 len);
-void func_002eefc8(Seq2ee8a8* s, u32 id, f32 len);
+void menu__Motion__push_or_queue(Seq2ee8a8* s, u32 id, f32 len);
 
 void menu__ObjWidget__startMotion(u8* p, u32 id, f32 len) {
     menu__Motion__start((Seq2ee8a8*)(p + 456), id, len);
 }
 
 void menu__ObjWidget__pushMotion(u8* p, u32 id, f32 len) {
-    func_002eefc8((Seq2ee8a8*)(p + 456), id, len);
+    menu__Motion__push_or_queue((Seq2ee8a8*)(p + 456), id, len);
 }
 
 s32 menu__ObjWidget__update(u8* p) {
@@ -188,7 +188,7 @@ void menu__Motion__start(Seq2ee8a8* s, u32 id, f32 len) {
     menu__Motion__push(s, id, len);
 }
 
-void func_002eefc8(Seq2ee8a8* s, u32 id, f32 len) {
+void menu__Motion__push_or_queue(Seq2ee8a8* s, u32 id, f32 len) {
     SeqQ2ee8a8* q = &s->queue;
     if (!s->src) {
         menu__Motion__push(s, id, len);

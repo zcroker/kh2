@@ -109,7 +109,7 @@ void dk__Area__initMap(u64);
 void YS__AreaStart(void);
 void kn_friend_reset_globals_thunk(void);
 void dk__Area__start(void);
-void func_00226a78(void);
+void sa__EVENT__clear_area_state(void);
 void dk__BGM__areaStart(void);
 void dk__JumpEffect__inByType(void);
 void YS__MISSION__Activate(void);
@@ -197,7 +197,7 @@ void AREA::start() {
     YS__AreaStart();
     kn_friend_reset_globals_thunk();
     dk__Area__start();
-    func_00226a78();
+    sa__EVENT__clear_area_state();
     dk__BGM__areaStart();
     dk__JumpEffect__inByType();
     YS__MISSION__Activate();

@@ -84,8 +84,8 @@ extern E12w1672 D_00361e70[9] asm("D_00361e70");
 extern u8 D_00361ee8 asm("D_00361ee8");
 void wp_ctor_w1672(u8*, u32, u32, u32, u32) asm("_ZN2YS10WORLDPOINT16GetDisableReasonEi");
 s32 get_part_num_w1672(u8*) asm("_ZN2YS3OBJ12get_part_numEv");
-void func_002cb3f8(u8* p, u32 a1, u32 a2) asm("func_002cb3f8");
-void func_002cb3f8(u8* p, u32 a1, u32 a2) {
+void dk__WM_GUMI__WM_GUMI(u8* p, u32 a1, u32 a2) asm("dk__WM_GUMI__WM_GUMI");
+void dk__WM_GUMI__WM_GUMI(u8* p, u32 a1, u32 a2) {
     wp_ctor_w1672(p, a1, 5, a2, 1);
     *(u32*)(p + 0x9fc) = 0;
     *(u32*)p = (u32)&D_00361ee8;

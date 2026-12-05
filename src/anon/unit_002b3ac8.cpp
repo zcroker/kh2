@@ -170,8 +170,8 @@ static inline T* NewT(void* p)
     return t;
 }
 /*TARGET 002b3d00*/
-void func_002b3d00(Obj* o) asm("func_002b3d00");
-void func_002b3d00(Obj* o)
+void Tz__SmHelpMsg__SmHelpMsg_2(Obj* o) asm("Tz__SmHelpMsg__SmHelpMsg_2");
+void Tz__SmHelpMsg__SmHelpMsg_2(Obj* o)
 {
     o->a = 0;
     o->b = 0;
@@ -244,9 +244,9 @@ struct VB { void (**vt)(VB*); };
 struct Res3 { VB* a; Elem76* arr; VB* c; };
 /*TARGET 002b3ef0*/
 // Releases the three owned resources.
-void func_002b3ef0(Res3* r) asm("func_002b3ef0");
+void Tz__SmHelpMsg__dtor_2(Res3* r) asm("Tz__SmHelpMsg__dtor_2");
 // Releases the three owned resources.
-void func_002b3ef0(Res3* r) {
+void Tz__SmHelpMsg__dtor_2(Res3* r) {
     if (r->a) { r->a->vt[4](r->a); r->a = 0; }
     if (r->arr) {
         delete[] r->arr;
@@ -284,8 +284,8 @@ public:
 };
 struct W90Owner { W90Res* a; W90Part* parts; W90Res* c; };
 /*TARGET 002b3fb0*/
-void func_002b3fb0(W90Owner* self) asm("func_002b3fb0");
-void func_002b3fb0(W90Owner* self)
+void Tz__SmHelpMsg__dtor(W90Owner* self) asm("Tz__SmHelpMsg__dtor");
+void Tz__SmHelpMsg__dtor(W90Owner* self)
 {
     if (self->a) { delete self->a; self->a = 0; }
     if (self->parts) { delete[] self->parts; self->parts = 0; }

@@ -217,7 +217,7 @@ struct PppPdtNode {
 };
 RYJ_CHECK(PppPdtNode, count, 0x26);
 
-// Handler in the table walked by func_001e7810.
+// Handler in the table walked by ppp_mng_run_handlers_slot16.
 struct PppHandler {
     u8 pad_0x0[0x10];
     void (*fn)(u8*);       // 0x10 optional callback

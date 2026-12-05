@@ -8,7 +8,7 @@ struct AREA {
 };
 class EFFECT;
 extern "C" s32 get_bit20_of_field8(EFFECT*);
-u32 func_001dc5f0(void*);
+u32 ryj__EFFECT__get_data(void*);
 
 namespace kn {
 
@@ -90,7 +90,7 @@ void EffectObserver::update() {
     for (i = 0; i < entryNum; i++) {
         EFFECT* o = array[i].obj;
         u32 id = array[i].id;
-        if (o && !get_bit20_of_field8(o) && func_001dc5f0(o) == id) {
+        if (o && !get_bit20_of_field8(o) && ryj__EFFECT__get_data(o) == id) {
             tmp[n] = array[i];
             n++;
         }
@@ -113,13 +113,13 @@ void EffectObserver::addEntry(EFFECT* e) {
     }
     array[entryNum].obj = e;
     s32 i = entryNum;
-    array[i].id = func_001dc5f0(e);
+    array[i].id = ryj__EFFECT__get_data(e);
     entryNum++;
 }
 
 void EffectObserver::removeEntry(EFFECT* e) {
     for (s32 i = 0; i < entryNum; i++) {
-        if (array[i].obj == e && array[i].id == func_001dc5f0(e)) {
+        if (array[i].obj == e && array[i].id == ryj__EFFECT__get_data(e)) {
             array[i].obj = 0;
             array[i].id = 0;
             break;
@@ -133,7 +133,7 @@ s32 EffectObserver::getEntryNum() { return entryNum; }
 s32 EffectObserver::getIndex(EFFECT* e) {
     s32 i;
     for (i = 0; i < entryNum; i++) {
-        if (array[i].obj == e && array[i].id == func_001dc5f0(e)) return i;
+        if (array[i].obj == e && array[i].id == ryj__EFFECT__get_data(e)) return i;
     }
     return -1;
 }

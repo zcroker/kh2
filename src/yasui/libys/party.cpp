@@ -689,13 +689,13 @@ s32 YS__PARTY__have_weapon(u8* o) {
 namespace p13 {
 u32 func_0016a080(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_0016a080");
 u32 func_001762c0(u32, u32) asm("func_001762c0");
-u32 func_001c2d48(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_001c2d48");
+u32 sklt_find(u32, u32, u32, u32, u32, u32, u32, u32) asm("sklt_find");
 
 u32 func_001762c0(u32 a0, u32 a1) {
     u32 s0 = a1;
     u32 v0 = ((u32(*)(u32))func_0016a080)(a0);
     s0 <<= 1;
-    v0 = ((u32(*)(u32))func_001c2d48)(v0);
+    v0 = ((u32(*)(u32))sklt_find)(v0);
     return (u32)(s32)*(s16*)(s0 + v0 + 4);
 }
 }  // namespace p13

@@ -46,8 +46,8 @@ void YS__PRIZEEFFECT_PO__play_se(u8* a0) {
 // ---- 001ca950 from src/anon/batch_w14.cpp
 namespace n001ca950 {
 void YS__PRIZEEFFECT__PRIZEEFFECT(void*, void*, void*, void*, void*) asm("YS__PRIZEEFFECT__PRIZEEFFECT");
-void func_001ca950(u8* p, void* a, void* b, void* c, void* d, u32 e) asm("func_001ca950");
-void func_001ca950(u8* p, void* a, void* b, void* c, void* d, u32 e) {
+void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO_base(u8* p, void* a, void* b, void* c, void* d, u32 e) asm("YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO_base");
+void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO_base(u8* p, void* a, void* b, void* c, void* d, u32 e) {
     YS__PRIZEEFFECT__PRIZEEFFECT(p, a, b, c, d);
     *(u32*)(p + 84) = e;
     *(u32*)(p + 88) = 0;
@@ -68,8 +68,8 @@ void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u
 // ---- 001ca9c0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001ca9c0 {
 u32 func_002cf1b8(u32, u32, u32, u32) asm("_Z13func_002cf1b8jjjj");
-u32 func_001ca9c0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001ca9c0jjjj");
-u32 func_001ca9c0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 minigame_current_call_slot32_thunk(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z34minigame_current_call_slot32_thunkjjjj");
+u32 minigame_current_call_slot32_thunk(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call4_002cf1b8)(u32, u32, u32, u32) = func_002cf1b8;
     r2 = fp_call4_002cf1b8(r4, r5, r6, r7);
@@ -117,7 +117,7 @@ extern void* D_00361f60 asm("D_00361f60");
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get() asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 s32 kn__vrand(s32) asm("kn__vrand");
 void** func_002d1260() asm("func_002d1260");
-bool func_001ca9c0(Obj1832*) asm("func_001ca9c0");
+bool minigame_current_call_slot32_thunk(Obj1832*) asm("minigame_current_call_slot32_thunk");
 void YS__PRIZEEFFECT_PO__play_se(Obj1832*) asm("YS__PRIZEEFFECT_PO__play_se");
 bool YS__PRIZEEFFECT_PO__phase_stop(Obj1832* self) asm("YS__PRIZEEFFECT_PO__phase_stop");
 bool YS__PRIZEEFFECT_PO__phase_stop(Obj1832* self) {
@@ -135,7 +135,7 @@ bool YS__PRIZEEFFECT_PO__phase_stop(Obj1832* self) {
         YS__PRIZEEFFECT_PO__play_se(self);
         return 1;
     }
-    return !func_001ca9c0(self);
+    return !minigame_current_call_slot32_thunk(self);
 }
 }  // namespace n001ca9e0
 
@@ -425,13 +425,13 @@ extern f32 D_00349e10 asm("D_00349e10");
 f32* Ti__MGOarashi__pre_camera_movement(B1a0Mgr*) asm("Ti__MGOarashi__pre_camera_movement");
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(B1a0Obj*) asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 void YS__PRIZEEFFECT_PO__play_se(B1a0Obj*) asm("YS__PRIZEEFFECT_PO__play_se");
-bool func_001ca9c0(B1a0Obj*) asm("func_001ca9c0");
+bool minigame_current_call_slot32_thunk(B1a0Obj*) asm("minigame_current_call_slot32_thunk");
 void YS__PRIZEEFFECT_PO__PhaseGetPO06Fall(void) asm("YS__PRIZEEFFECT_PO__PhaseGetPO06Fall");
 static inline __attribute__((always_inline)) void vadd(f32* d, f32* s) {
     asm volatile("lqc2 $vf1, 0(%0)\n\tlqc2 $vf2, 0(%1)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(s) : "memory");
 }
-bool func_001cb1a0(B1a0Obj* self) asm("func_001cb1a0");
-bool func_001cb1a0(B1a0Obj* self) {
+bool YS__PRIZEEFFECT_PO__phase_move(B1a0Obj* self) asm("YS__PRIZEEFFECT_PO__phase_move");
+bool YS__PRIZEEFFECT_PO__phase_move(B1a0Obj* self) {
     if (D_00361f60) {
         vadd(self->pos, Ti__MGOarashi__pre_camera_movement(D_00361f60));
     }
@@ -444,7 +444,7 @@ bool func_001cb1a0(B1a0Obj* self) {
         }
     }
     self->timer -= D_00349e10;
-    return !func_001ca9c0(self);
+    return !minigame_current_call_slot32_thunk(self);
 }
 }  // namespace n001cb1a0
 
@@ -498,7 +498,7 @@ f32 sinf(f32) asm("sinf");
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(W1985Self*) asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 W1985Pl* func_002d1260(void) asm("func_002d1260");
 void YS__PRIZEEFFECT_PO__play_se(W1985Self*) asm("YS__PRIZEEFFECT_PO__play_se");
-bool func_001ca9c0(W1985Self*) asm("func_001ca9c0");
+bool minigame_current_call_slot32_thunk(W1985Self*) asm("minigame_current_call_slot32_thunk");
 void func_001caee0(void*) asm("func_001caee0");
 u32 YS__PRIZEEFFECT_PO__phase_move_po06_rot(W1985Self* self, u32, u32, u32) asm("_Z39YS__PRIZEEFFECT_PO__phase_move_po06_rotjjjj");
 u32 YS__PRIZEEFFECT_PO__phase_move_po06_rot(W1985Self* self, u32, u32, u32)
@@ -527,7 +527,7 @@ u32 YS__PRIZEEFFECT_PO__phase_move_po06_rot(W1985Self* self, u32, u32, u32)
     }
     self->time += D_00349e10;
     if (self->time < self->t64) return 1;
-    return !func_001ca9c0(self);
+    return !minigame_current_call_slot32_thunk(self);
 }
 }  // namespace n001cb278
 
@@ -585,7 +585,7 @@ extern f32 D_00349e10 asm("D_00349e10");
 extern f32 D_00351fd8 asm("D_00351fd8");
 void func_001cb088(void) asm("func_001cb088");
 void YS__PRIZEEFFECT_PO__play_se(CB470*) asm("YS__PRIZEEFFECT_PO__play_se");
-bool func_001ca9c0(CB470*) asm("func_001ca9c0");
+bool minigame_current_call_slot32_thunk(CB470*) asm("minigame_current_call_slot32_thunk");
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(CB470*) asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 void* func_002d1260(void) asm("func_002d1260");
 QV* Ti__MGOarashi__pre_camera_movement(void*) asm("Ti__MGOarashi__pre_camera_movement");
@@ -621,17 +621,17 @@ s32 u_call4_001cb470(CB470* o) {
     }
     o->t += D_00349e10;
     if (o->t < o->f64) return 1;
-    return !func_001ca9c0(o);
+    return !minigame_current_call_slot32_thunk(o);
 }
 }  // namespace n001cb470
 
 // ---- 001cb6c0 gap: calls 001cb1a0 and returns its result
 namespace n001cb6c0 {
-s32 func_001cb1a0(void*) asm("func_001cb1a0");
+s32 YS__PRIZEEFFECT_PO__phase_move(void*) asm("YS__PRIZEEFFECT_PO__phase_move");
 s32 func_001cb6c0(void* p) asm("func_001cb6c0");
 s32 func_001cb6c0(void* p) {
     struct NoTail { ~NoTail() {} } n;
-    return func_001cb1a0(p);
+    return YS__PRIZEEFFECT_PO__phase_move(p);
 }
 }  // namespace n001cb6c0
 
@@ -761,7 +761,7 @@ extern f32 D_00351fd8 asm("D_00351fd8");
 extern ObjB* D_00361f60 asm("D_00361f60");
 void func_001cb8a0() asm("func_001cb8a0");
 void YS__PRIZEEFFECT_PO__play_se(S*) asm("YS__PRIZEEFFECT_PO__play_se");
-s32 func_001ca9c0(S*) asm("func_001ca9c0");
+s32 minigame_current_call_slot32_thunk(S*) asm("minigame_current_call_slot32_thunk");
 s32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(S*) asm("YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get");
 f32 float_bucket_index_c(f32) asm("float_bucket_index_c");
 ObjA* func_002d1260() asm("func_002d1260");
@@ -818,7 +818,7 @@ s32 YS__PRIZEEFFECT_PO__phase_move_po08(S* o) {
     }
     o->t += D_00349e10;
     if (o->t < o->f64) return 1;
-    return (u8)(func_001ca9c0(o) ^ 1);
+    return (u8)(minigame_current_call_slot32_thunk(o) ^ 1);
 }
 }  // namespace n001cb8c0
 

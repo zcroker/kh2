@@ -73,8 +73,8 @@ void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 #define ARR(b, e) if (p + (b)) { E284* q = (E284*)(p + (e)); top##b: if ((E284*)(p + (b)) == q) goto out##b; q--; q->vt[3](q); goto top##b; } out##b:
 
 
-void func_002c9b38(u8* p) asm("func_002c9b38");
-void func_002c9b38(u8* p) {
+void dk__WM_GLANDING_INFO__dtor_2(u8* p) asm("dk__WM_GLANDING_INFO__dtor_2");
+void dk__WM_GLANDING_INFO__dtor_2(u8* p) {
     *(void**)p = D_00361e10;
     u32 x = *(u32*)(p + 9604);
     func_00170950(x);
@@ -116,8 +116,8 @@ void YI__LAYOUT__dtor(u8*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(u8*) asm("YI__IMAGE_FREEZE__dtor");
 static inline void Free(void* p) { Alloc* al = ((Holder*)D_00347f80)->al; al->vt[1](al, p); }
 
-void func_002c9cd8(u8* self) asm("func_002c9cd8");
-void func_002c9cd8(u8* self) {
+void dk__WM_GLANDING_INFO__dtor_delete(u8* self) asm("dk__WM_GLANDING_INFO__dtor_delete");
+void dk__WM_GLANDING_INFO__dtor_delete(u8* self) {
     *(void**)self = &D_00361e10;
     func_00170950(*(s32*)(self + 0x2584));
     D_00361e00 = (D_00361e00 == self) ? 0 : D_00361e00;

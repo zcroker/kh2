@@ -11,10 +11,10 @@ extern u8 D_003598e0[] asm("D_003598e0");
 /*TARGET 0020f118*/
 // 0x001ddc08: definition moved into src/anon/unit_001dd920.cpp
 
-s32 func_0020f118(void) asm("func_0020f118");
+s32 gs_send_test1_alpha_greater(void) asm("gs_send_test1_alpha_greater");
 // 0x001ddc08: definition moved into src/anon/unit_001dd920.cpp
 
-s32 func_0020f118(void) {
+s32 gs_send_test1_alpha_greater(void) {
     sceGsSyncPath(0, 0);
     return sceDmaSend(D_003591c8, D_003598e0);
 }
@@ -29,8 +29,8 @@ u8 sceDmaSend(u32, void*) asm("sceDmaSend");
 extern u32 D_003591c8 asm("D_003591c8");
 extern u8 D_00359910 asm("D_00359910");
 /*TARGET 0020f150*/
-u8 func_0020f150(void) asm("func_0020f150");
-u8 func_0020f150(void) {
+u8 gs_send_test1_zbuffer_only(void) asm("gs_send_test1_zbuffer_only");
+u8 gs_send_test1_zbuffer_only(void) {
     sceGsSyncPath(0, 0);
     return sceDmaSend(D_003591c8, &D_00359910);
 }
@@ -44,8 +44,8 @@ extern u32 D_003591c8 asm("D_003591c8");
 void sceGsSyncPath(u32, u32) asm("sceGsSyncPath");
 u8 sceDmaSend(u32, void*) asm("sceDmaSend");
 /*TARGET 0020f188*/
-s32 func_0020f188(void) asm("func_0020f188");
-s32 func_0020f188(void) {
+s32 gs_resend_cached_ad_pair(void) asm("gs_resend_cached_ad_pair");
+s32 gs_resend_cached_ad_pair(void) {
     D_00359940[4] = D_01da8bb0[8];
     D_00359940[5] = D_01da8bb0[9];
     sceGsSyncPath(0, 0);
@@ -71,9 +71,9 @@ extern s32 D_01d9eaa8 asm("D_01d9eaa8");
 /* bytes used */
 extern s32 D_01d9eab0 asm("D_01d9eab0");
 /* packet limit */
-void func_0020f118(void) asm("func_0020f118");
-void func_0020f150(void) asm("func_0020f150");
-void func_0020f188(void) asm("func_0020f188");
+void gs_send_test1_alpha_greater(void) asm("gs_send_test1_alpha_greater");
+void gs_send_test1_zbuffer_only(void) asm("gs_send_test1_zbuffer_only");
+void gs_resend_cached_ad_pair(void) asm("gs_resend_cached_ad_pair");
 void printf(const char*, ...) asm("printf");
 s32 func_0021aee8(s32, Part20f1e0*) asm("func_0021aee8");
 s32 func_00217d80(s32, Part20f1e0*) asm("func_00217d80");
@@ -87,11 +87,11 @@ s32 ppp_model_make_packet(s32 h, Part20f1e0* p, s32 n)
 {
     s32 r;
     if (p->flags & 4) {
-        if (p->u.c.b != 0) func_0020f118();
-        else if (p->u.c.a != 0) func_0020f150();
+        if (p->u.c.b != 0) gs_send_test1_alpha_greater();
+        else if (p->u.c.a != 0) gs_send_test1_zbuffer_only();
         if (p->flags & 0x300) r = func_0021aee8(h, p);
         else r = func_00217d80(h, p);
-        if (p->u.h != 0) func_0020f188();
+        if (p->u.h != 0) gs_resend_cached_ad_pair();
         return r;
     }
     if (D_01d9eaa8 + n >= D_01d9eab0) {

@@ -124,11 +124,11 @@ u8** registry96_find_slot(Registry* r, u8* v) {
 }
 
 void func_001d3380(void*) {}
-void func_001d3388(void*) {}
+void registry96_on_add_nop(void*) {}
 
 u8* registry96_add(u8* a) {
     u8** r = registry96_find_slot(&D_01d5ba10, 0);
-    func_001d3388(a);
+    registry96_on_add_nop(a);
     *r = a;
     return a;
 }

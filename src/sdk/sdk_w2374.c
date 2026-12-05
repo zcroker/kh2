@@ -13,7 +13,7 @@ typedef struct {
 extern KCfg D_80074700;
 /* 00366390: copy the 38-byte block the IOP publishes at 0xbc0003c0 (+15) into the kernel config,
  * then clear fields 40/42/44 when field 6 is zero. */
-void func_00366390(void)
+void kernel_load_osd_config(void)
 {
     unsigned char *dst;
     int i;

@@ -87,8 +87,8 @@ namespace n0028c170 {
 void func_00139d78(void*) asm("func_00139d78");
 void func_00139510(void*) asm("func_00139510");
 /*TARGET 0028c170*/
-void func_0028c170(void* p) asm("func_0028c170");
-void func_0028c170(void* p) {
+void obj2d_leave_checked(void* p) asm("obj2d_leave_checked");
+void obj2d_leave_checked(void* p) {
     func_00139d78(p);
     func_00139510(p);
 }

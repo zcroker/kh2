@@ -352,7 +352,7 @@ void occ_list_destroy(void*) asm("occ_list_destroy");
 void func_001a9350(void*) asm("func_001a9350");
 void YS__SYSRC__dtor(void*) asm("YS__SYSRC__dtor");
 void func_00187b90(void*) asm("func_00187b90");
-void func_0017eb98(void*) asm("func_0017eb98");
+void YS__MOTION__release_dtor2(void*) asm("YS__MOTION__release_dtor2");
 void func_001ddd88(void*) asm("func_001ddd88");
 // 0017a9e8: moved to src/anon/unit_0017a8f8.cpp
 
@@ -383,7 +383,7 @@ void u_call4_0016a358(u32 a0, u32, u32, u32)
     func_001a9350(o + 1952);
     YS__SYSRC__dtor(o + 1280);
     func_00187b90(o + 768);
-    func_0017eb98(o + 320);
+    YS__MOTION__release_dtor2(o + 320);
     func_001ddd88(o + 156);
     func_001ddd88(o + 128);
 }
@@ -403,7 +403,7 @@ void occ_list_destroy(void*) asm("occ_list_destroy");
 void func_001a9350(void*) asm("func_001a9350");
 void YS__SYSRC__dtor(void*) asm("YS__SYSRC__dtor");
 void func_00187b90(void*) asm("func_00187b90");
-void func_0017eb98(void*) asm("func_0017eb98");
+void YS__MOTION__release_dtor2(void*) asm("YS__MOTION__release_dtor2");
 void func_001ddd88(void*) asm("func_001ddd88");
 /*TARGET 0016a420*/
 // Destructor body: reset vtable, release owned objects and members.
@@ -424,7 +424,7 @@ void YS__OBJ__dtor(u8* p) {
     func_001a9350(p + 1952);
     YS__SYSRC__dtor(p + 1280);
     func_00187b90(p + 768);
-    func_0017eb98(p + 320);
+    YS__MOTION__release_dtor2(p + 320);
     func_001ddd88(p + 156);
     func_001ddd88(p + 128);
 }
@@ -445,7 +445,7 @@ void occ_list_destroy(u8*) asm("occ_list_destroy");
 void func_001a9350(u8*) asm("func_001a9350");
 void YS__SYSRC__dtor(u8*) asm("YS__SYSRC__dtor");
 void func_00187b90(u8*) asm("func_00187b90");
-void func_0017eb98(u8*) asm("func_0017eb98");
+void YS__MOTION__release_dtor2(u8*) asm("YS__MOTION__release_dtor2");
 void func_001ddd88(u8*) asm("func_001ddd88");
 /*TARGET 0016a4e8*/
 void YS__OBJ__deleting_dtor(u8* o) asm("YS__OBJ__deleting_dtor");
@@ -460,7 +460,7 @@ void YS__OBJ__deleting_dtor(u8* o) {
     func_001a9350(o + 1952);
     YS__SYSRC__dtor(o + 1280);
     func_00187b90(o + 768);
-    func_0017eb98(o + 320);
+    YS__MOTION__release_dtor2(o + 320);
     func_001ddd88(o + 156);
     func_001ddd88(o + 128);
     func_00105110((u32)o);

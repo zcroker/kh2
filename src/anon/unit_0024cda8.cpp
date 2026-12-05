@@ -73,7 +73,7 @@ Ent36* ttpt_get_pos_table(void) asm("ttpt_get_pos_table");
 void ttpt_pop_cursor_pos(void) asm("ttpt_pop_cursor_pos");
 s16* ttpt_get_item_info(s32) asm("ttpt_get_item_info");
 s32 ttpt_any_minigame_cleared(void) asm("ttpt_any_minigame_cleared");
-void func_0024e158(void) asm("func_0024e158");
+void ttpt_create_score_cursor(void) asm("ttpt_create_score_cursor");
 void Tz__TTPT__LoopAll(void) asm("Tz__TTPT__LoopAll");
 void func_0024d6b8(void) asm("func_0024d6b8");
 extern u8 D_00347f98[] asm("D_00347f98");
@@ -172,7 +172,7 @@ void Tz__TTPT__Setup(void) {
         *(u8*)(D_0035ede0 + 405) = 1;
         { u8* a = D_0035ede0 + 24; *(u32*)(a + 184) |= 8; }
     }
-    func_0024e158();
+    ttpt_create_score_cursor();
     func_00287bd0(0, 0);
     n = 0;
     func_00287cc0(n);
@@ -769,8 +769,8 @@ extern u32 D_0035ede4 asm("D_0035ede4");
 extern u32 D_0035edf8 asm("D_0035edf8");
 static inline void Or8(u8* o) { *(u32*)(o + 184) |= 8; }
 /*TARGET 0024e158*/
-void func_0024e158(void) asm("func_0024e158");
-void func_0024e158(void) {
+void ttpt_create_score_cursor(void) asm("ttpt_create_score_cursor");
+void ttpt_create_score_cursor(void) {
     if (!func_001a6d08(7)) return;
     func_0028d980(D_0035ede4, 30011, 0, 0, D_0035edd4, 39, 41, -1, 0);
     func_00139620(D_0035ede4);

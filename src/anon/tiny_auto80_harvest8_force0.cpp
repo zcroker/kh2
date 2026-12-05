@@ -36,13 +36,13 @@ u32 YI__SPRITE__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 
 u32 YI__VIBRATION__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x0023cd98: definition moved into src/anon/unit_0023c968.cpp
 
-u32 func_00252110(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00252110: definition moved into src/anon/unit_00250fb8.cpp
+u32 cana_sel_to_item_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00252110: definition moved into src/anon/unit_00250fb8.cpp
 
-u32 func_00252148(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00252148: definition moved into src/anon/unit_00250fb8.cpp
+u32 cana_item_to_sel_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00252148: definition moved into src/anon/unit_00250fb8.cpp
 
 void func_00288f48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00288f48: definition moved into src/anon/unit_00288b00.cpp
 
-u32 func_002deaa0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002deaa0: definition moved into src/anon/unit_002de3c8.cpp
+u32 Ti__ACTION_PO_JUMP__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x002deaa0: definition moved into src/anon/unit_002de3c8.cpp
 
 u32 std__type_info__deleting_dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00315608: definition moved into src/libsupc++/tinfo.cpp
 

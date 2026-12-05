@@ -557,7 +557,7 @@ s32 func_001917b0(void) asm("func_001917b0");
 s32 func_00196768(u8, u8) asm("func_00196768");
 void unit_group_map_jump(Obj_w1568_9a*, Key_w1568*, s32) asm("unit_group_map_jump");
 s32 YS__UNIT_GROUP__jump_area(Obj_w1568_9a*, Key_w1568*, Sub_w1568*, s32, s32) asm("YS__UNIT_GROUP__jump_area");
-s32 func_001db198(Ctx_w1568*, u8) asm("func_001db198");
+s32 YS__ZONE__check_jump_kind(Ctx_w1568*, u8) asm("YS__ZONE__check_jump_kind");
 s32 YS__UNIT_GROUP__check_area_jump(Obj_w1568_9a* p, Ctx_w1568* c) asm("YS__UNIT_GROUP__check_area_jump");
 s32 YS__UNIT_GROUP__check_area_jump(Obj_w1568_9a* p, Ctx_w1568* c)
 {
@@ -578,7 +578,7 @@ s32 YS__UNIT_GROUP__check_area_jump(Obj_w1568_9a* p, Ctx_w1568* c)
     switch (c->sub->type) {
     case 0: {
         u8 bb = p->b0;
-        if (!bb && r == 0 && func_001db198(c, p->info->id)) {
+        if (!bb && r == 0 && YS__ZONE__check_jump_kind(c, p->info->id)) {
             unit_group_map_jump(p, &k, 0);
             p->flags |= 1;
         }
@@ -798,7 +798,7 @@ void unit_group_dec_count(u32 a0) {
         YS__SIGNAL__Call(3, ((UnitGroup*)a0)->def->id);
     }
 
-    if (func_0019abe8() != 0) {
+    if (unit_group_sum_remaining() != 0) {
         return;
     }
 
@@ -810,8 +810,8 @@ void unit_group_dec_count(u32 a0) {
 namespace n0019abe8 {
 extern u8 D_00350440 asm("D_00350440");
 extern u8 D_01c62198 asm("D_01c62198");
-u32 func_0019abe8(void) asm("func_0019abe8");
-u32 func_0019abe8(void) {
+u32 unit_group_sum_remaining(void) asm("unit_group_sum_remaining");
+u32 unit_group_sum_remaining(void) {
     u32 t7 = *(u32*)((u32)&D_00350440 + (s32)(0));
     u32 v0 = 0u;
     if ((s32)t7 > 0) {
@@ -1163,10 +1163,10 @@ void func_0019b478(void) {
 
 // 0019b4d0 (from src/anon/tiny_wrappers_more.cpp)
 namespace n0019b4d0 {
-u32 func_001cec70(u32, u32, u32, u32) asm("func_001cec70");
+u32 YS__LIGHTCYCLE__request(u32, u32, u32, u32) asm("YS__LIGHTCYCLE__request");
 u32 func_0019b4d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0019b4d0");
 u32 func_0019b4d0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001cec70(a1, ((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 8u)))) + 28u))), ((u32)(((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a1) + 108u)))) + 40u)))) & 0x1u), a3);
+    return YS__LIGHTCYCLE__request(a1, ((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 8u)))) + 28u))), ((u32)(((u32)(*(u32*)((u32)(((u32)(*(u32*)((u32)(a1) + 108u)))) + 40u)))) & 0x1u), a3);
 }
 } // n0019b4d0
 

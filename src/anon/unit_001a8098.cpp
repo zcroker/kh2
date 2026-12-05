@@ -62,8 +62,8 @@ TBOX_FILE* D_01c6cb98 __attribute__((aligned(8)));
 extern "C" {
 extern void* D_0034e948;
 extern u32 D_0032dedc[];
-void func_001d2298(void*);
-s32 func_001d22a8(u32);
+void sys_table_set_item_stat(void*);
+s32 item_stat_find(u32);
 u32 func_00192048(u32);
 u32 func_0016a070(void*);
 s32 YS__ITEM__WhereGet(u32, u32, u32);
@@ -73,7 +73,7 @@ void dk__TREASURE_INFO__openBoxInfo(u32, u32);
 
 void sys_table_set_item(ITEM_FILE* f) {
     s_item = f;
-    func_001d2298(&f->e[f->n]);
+    sys_table_set_item_stat(&f->e[f->n]);
 }
 
 YS::ITEM_TABLE* YS__ITEM_TABLE__Get(u32 id) {
@@ -104,8 +104,8 @@ s32 func_001a8168(YS::ITEM_TABLE* p) {
 
 s32 YS__ITEM_TABLE__get_param(u8* p) {
     switch (p[2]) {
-    case 2 ... 13: return func_001d22a8(*(u16*)(p + 6));
-    case 14 ... 15: return func_001d22a8(*(u16*)(p + 4));
+    case 2 ... 13: return item_stat_find(*(u16*)(p + 6));
+    case 14 ... 15: return item_stat_find(*(u16*)(p + 4));
     }
     return 0;
 }

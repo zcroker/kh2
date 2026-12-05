@@ -134,7 +134,7 @@ extern "C" void func_002e8c90(BD_VALUE* bd) {
     *(void**)((u8*)bd[0].p + 48) = ((OBJ*)bd[1].p)->f4;
 }
 
-extern "C" void func_002e8ca8(BD_VALUE* bd) {
+extern "C" void Ts__trap_flare_get_pos(BD_VALUE* bd) {
     VEC t(*(VEC*)bd[0].p);
     D_01e2bf90 = t;
     bd[0].p = &D_01e2bf90;

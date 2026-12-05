@@ -123,7 +123,7 @@ namespace n003218c8 {
 extern void* D_0034ee08[] asm("D_0034ee08");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 // 0x002dc808: definition moved into src/anon/unit_002da040.cpp
 
@@ -135,7 +135,7 @@ void YS__ENEMYBASE__dtor(void** p) {
     NoTail g;
     *p = D_0034ee08;
     YS__OBJ_ATTACK__clear((u8*)p + 2568);  // array8_free_slots
-    func_001c0248((u8*)p + 2640);
+    YS__ATTACK_CHECK__dtor((u8*)p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
 }
 }  // namespace n003218c8
@@ -146,14 +146,14 @@ void func_00105110(void*) asm("func_00105110");
 extern void* D_0034ee08[] asm("D_0034ee08");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 /*TARGET 00321910*/
 void YS__ENEMYBASE__dtor_delete(void** p) asm("YS__ENEMYBASE__dtor_delete");
 void YS__ENEMYBASE__dtor_delete(void** p) {
     *p = D_0034ee08;
     YS__OBJ_ATTACK__clear((u8*)p + 2568);  // array8_free_slots
-    func_001c0248((u8*)p + 2640);
+    YS__ATTACK_CHECK__dtor((u8*)p + 2640);
     big_obj_dtor(p);  // big_obj_dtor
     func_00105110(p);
 }

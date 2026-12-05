@@ -1795,8 +1795,8 @@ done:
 namespace n0021c810 {
 typedef union { u128 q; u64 d[2]; u32 w[4]; f32 f[4]; } Q128;
 /*TARGET 0021c810*/
-Q128* func_0021c810(Q128* p, s32 a, s32 b) asm("func_0021c810");
-Q128* func_0021c810(Q128* p, s32 a, s32 b) {
+Q128* gif_init_sprite_templates(Q128* p, s32 a, s32 b) asm("gif_init_sprite_templates");
+Q128* gif_init_sprite_templates(Q128* p, s32 a, s32 b) {
     s32 i;
     p->q = 0;
     if (a == 0) p->w[3] = 0x6c40004f; else p->w[3] = 0x6c40023f;
@@ -1826,8 +1826,8 @@ namespace n0021c8c8 {
 // ---- 0021c8c8: DMA header + 8 GIF packets (tag, TEX0, A+D, 4 x ST/RGBAQ/XYZ)
 union W1807Q { w1807_u128 q; struct { f32 x, y, z; u32 w; } f; u32 w[4]; u64 d[2]; };
 /*TARGET 0021c8c8*/
-W1807Q* func_0021c8c8(W1807Q* p, s32 a1, s32 a2) asm("func_0021c8c8");
-W1807Q* func_0021c8c8(W1807Q* p, s32 a1, s32 a2) {
+W1807Q* gif_init_quad_templates(W1807Q* p, s32 a1, s32 a2) asm("gif_init_quad_templates");
+W1807Q* gif_init_quad_templates(W1807Q* p, s32 a1, s32 a2) {
     p->q = 0;
     if (!a1) p->w[3] = 0x6c78008f;
     else p->w[3] = 0x6c78027f;
@@ -1880,8 +1880,8 @@ extern f32 D_00359110[4] asm("D_00359110");
 extern s32 D_00352bf4 asm("D_00352bf4");
 extern u64 D_01da9010[] asm("D_01da9010");
 extern u64 D_01daa930[] asm("D_01daa930");
-Q128* func_0021c810(Q128* p, s32 a, s32 b) asm("func_0021c810");
-Q128* func_0021c8c8(Q128* p, s32 a, s32 b) asm("func_0021c8c8");
+Q128* gif_init_sprite_templates(Q128* p, s32 a, s32 b) asm("gif_init_sprite_templates");
+Q128* gif_init_quad_templates(Q128* p, s32 a, s32 b) asm("gif_init_quad_templates");
 void func_003058a0(s32) asm("func_003058a0");
 /*TARGET 0021c9b0*/
 void func_0021c9b0(void) asm("func_0021c9b0");
@@ -1936,10 +1936,10 @@ void func_0021c9b0(void) {
     p[2] = 5;
     p[3] = 8;
     p += 4;
-    q = func_0021c810((Q128*)p, 0, 0);
-    q = func_0021c810(q, 1, 0);
-    q = func_0021c8c8(q, 0, 0);
-    q = func_0021c8c8(q, 1, 0);
+    q = gif_init_sprite_templates((Q128*)p, 0, 0);
+    q = gif_init_sprite_templates(q, 1, 0);
+    q = gif_init_quad_templates(q, 0, 0);
+    q = gif_init_quad_templates(q, 1, 0);
 
     p = D_0032b7c0;
     p[0] = 0x703b400000000001ULL;
@@ -1987,10 +1987,10 @@ void func_0021c9b0(void) {
     p[2] = 5;
     p[3] = 8;
     p += 4;
-    q = func_0021c810((Q128*)p, 0, 1);
-    q = func_0021c810(q, 1, 1);
-    q = func_0021c8c8(q, 0, 1);
-    q = func_0021c8c8(q, 1, 1);
+    q = gif_init_sprite_templates((Q128*)p, 0, 1);
+    q = gif_init_sprite_templates(q, 1, 1);
+    q = gif_init_quad_templates(q, 0, 1);
+    q = gif_init_quad_templates(q, 1, 1);
     func_003058a0(0);
 }
 }  // namespace n0021c9b0
@@ -2001,8 +2001,8 @@ void vif1_dma_kick_if_new(void*) asm("vif1_dma_kick_if_new");
 extern u8 D_0032b100[] asm("D_0032b100");
 extern u8 D_0032a980[] asm("D_0032a980");
 /*TARGET 0021cda0*/
-void func_0021cda0(s32 a) asm("func_0021cda0");
-void func_0021cda0(s32 a) {
+void vif1_kick_preset_list(s32 a) asm("vif1_kick_preset_list");
+void vif1_kick_preset_list(s32 a) {
     if (a == 0) vif1_dma_kick_if_new(D_0032a980);
     else vif1_dma_kick_if_new(D_0032b100);
 }

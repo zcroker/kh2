@@ -515,7 +515,7 @@ struct W1694Key {
     f32 slopeIn;
     f32 slopeOut;
 };
-s32 func_00232328(void) asm("func_00232328");
+s32 sa__EVENT__isSceneEventExec_thunk(void) asm("sa__EVENT__isSceneEventExec_thunk");
 f32 sa__EVENT__calcValue(f32, s32, W1694Key*, s32) asm("sa__EVENT__calcValue");
 /*TARGET 00230f10*/
 f32 sa__EVENT__calcValue_2(f32 time, W1694Key* keys, s32 n, s32 arg) asm("sa__EVENT__calcValue_2");
@@ -529,7 +529,7 @@ f32 sa__EVENT__calcValue_2(f32 time, W1694Key* keys, s32 n, s32 arg) {
             result = keys[0].value;
         } else {
             s32 frame;
-            if (func_00232328() != 0) {
+            if (sa__EVENT__isSceneEventExec_thunk() != 0) {
                 frame = (s32)(t * 512.0f + 0.5f);
             } else {
                 frame = (s32)(t * 512.0f);

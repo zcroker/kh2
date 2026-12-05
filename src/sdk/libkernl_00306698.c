@@ -41,7 +41,7 @@ typedef struct { int status; int f4; char *stack; int stackSize; int pad[8]; } T
 extern int ee_intr_disabled(void);
 extern int func_00305520(int, ThreadStat *);
 extern int func_00305440(int, int);
-int func_00306760(int tid, int arg)
+int StartThread(int tid, int arg)
 {
     ThreadStat st;
     int r;

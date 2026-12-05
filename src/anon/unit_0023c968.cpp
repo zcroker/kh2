@@ -475,9 +475,9 @@ void func_0023d210(void) { if (D_0035eb28 != 0) D_0035eb28 = 2; }
 // 0023d230 (was src/anon/tiny.cpp)
 namespace n0023d230 {
 /*TARGET 0023d230*/
-void func_0023d230(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023d230jjjj");
+void YI__VIBRATION__Stop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YI__VIBRATION__Stopjjjj");
 extern u32 D_0035eb28 asm("D_0035eb28");
-void func_0023d230(u32 a0, u32 a1, u32 a2, u32 a3) {
+void YI__VIBRATION__Stop(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_0035eb28 = 0;
 }
 }  // namespace n0023d230

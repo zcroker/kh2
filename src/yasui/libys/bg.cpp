@@ -113,7 +113,7 @@ s32 func_001a7610_v(const V7b&, V7b*, s32, f32, f32) asm("YS__BG__GetGroundPos")
 s32 func_001a75d8_o(O7b*, V7b*, s32) asm("func_001a75d8");
 s32 func_001a75d8_s(S1a7da8*, V1a7da8*, s32) asm("func_001a75d8");
 V7b YS__BG__RANDOM_POS__search(O7b* o);
-V1a7da8 func_001a7da8(S1a7da8* s, f32 lo, f32 hi);
+V1a7da8 bg_search_visible_pos(S1a7da8* s, f32 lo, f32 hi);
 }
 
 static inline void W1835Copy(W1835Vec* d, const W1835Vec* s)
@@ -224,7 +224,7 @@ V7b func_001a7888(W1835Vec* v, f32 lo, f32 hi, s32 n) {
 
 V1a7da8 YS__BG__RandomPosAir(W1835Vec* v, f32 lo, f32 hi, s32 n, f32 z, f32 w) {
     SEARCH s(v, lo, hi, n);
-    return func_001a7da8((S1a7da8*)&s, z, w);
+    return bg_search_visible_pos((S1a7da8*)&s, z, w);
 }
 
 }  // extern "C"
@@ -264,7 +264,7 @@ V7b YS__BG__RANDOM_POS__search(O7b* o) {
     return ret;
 }
 
-V1a7da8 func_001a7da8(S1a7da8* s, f32 lo, f32 hi)
+V1a7da8 bg_search_visible_pos(S1a7da8* s, f32 lo, f32 hi)
 {
     V1a7da8 v;
     V1a7da8 p;

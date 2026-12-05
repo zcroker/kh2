@@ -543,8 +543,8 @@ u16* func_00273140(s32) asm("func_00273140");
 s32 Tz__CmNewFlg__isMagicNew(u32) asm("Tz__CmNewFlg__isMagicNew");
 void Tz__CmNewFlg__SetMagicFlg(u32) asm("Tz__CmNewFlg__SetMagicFlg");
 /*TARGET 00272ae0*/
-void func_00272ae0(void) asm("func_00272ae0");
-void func_00272ae0(void) {
+void cmcustom_mark_cur_magic_seen(void) asm("cmcustom_mark_cur_magic_seen");
+void cmcustom_mark_cur_magic_seen(void) {
     func_00287bc0();
     s32 v = func_0028b040(D_0035f01c);
     if (Tz__CmCustom__CurPos2CustomType(v) < 2) {
@@ -808,7 +808,7 @@ u8* Tz__CmCustom__GetFriendInfo(s32 k, s32 id)
 // 00273228 (was src/anon/batch_w8003.cpp)
 namespace n00273228 {
 void Tz__CmCustom__UpdateTopList(void) asm("Tz__CmCustom__UpdateTopList");
-void func_00272ae0(void) asm("func_00272ae0");
+void cmcustom_mark_cur_magic_seen(void) asm("cmcustom_mark_cur_magic_seen");
 void Tz__CmCustom__UpdateCustomList(void) asm("Tz__CmCustom__UpdateCustomList");
 void Tz__CmCustom__UpdateIndiCustomList(void) asm("Tz__CmCustom__UpdateIndiCustomList");
 void Tz__CmCustom__UpdateHelpMess(s32) asm("Tz__CmCustom__UpdateHelpMess");
@@ -833,7 +833,7 @@ void Tz__CmCustom__DrawUpdate(s32 a0, s32 a1)
         Tz__CmCustom__UpdateTopList();
         Tz__CmCustom__UpdateHelpMess(1);
     } else if (a1 == 26 || a1 == 27) {
-        func_00272ae0();
+        cmcustom_mark_cur_magic_seen();
         Tz__CmCustom__UpdateCustomList();
         Tz__CmCustom__UpdateHelpMess(1);
     } else {

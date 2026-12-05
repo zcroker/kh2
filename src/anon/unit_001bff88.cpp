@@ -179,8 +179,8 @@ void func_001c01e0(u8* p) {
 namespace n001c0248 {
 u32 list_unlink_off80(u32, u32, u32, u32) asm("_Z17list_unlink_off80jjjj");
 extern u8 D_01d49350 asm("D_01d49350");
-u32 func_001c0248(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c0248jjjj");
-u32 func_001c0248(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__ATTACK_CHECK__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__ATTACK_CHECK__dtorjjjj");
+u32 YS__ATTACK_CHECK__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     return list_unlink_off80((u32)&D_01d49350, a0, a2, a3);
 }
 }  // namespace n001c0248

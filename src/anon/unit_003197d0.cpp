@@ -379,14 +379,14 @@ struct E16 { u8 d[16]; ~E16() {} };
 void YS__VOICE_IOP__dtor(void*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 // array8_free_slots
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 // big_obj_dtor
 extern u8 D_00345c08 asm("D_00345c08");
 extern u8 D_0034e8b8 asm("D_0034e8b8");
 extern u8 D_0034ee08 asm("D_0034ee08");
 struct G0 { u8* t; ~G0() { big_obj_dtor(t); } };
-struct G1 { u8* t; ~G1() { *(void**)t = &D_0034ee08; YS__OBJ_ATTACK__clear(t + 2568); func_001c0248(t + 2640); } };
+struct G1 { u8* t; ~G1() { *(void**)t = &D_0034ee08; YS__OBJ_ATTACK__clear(t + 2568); YS__ATTACK_CHECK__dtor(t + 2640); } };
 struct G2 { u8* t; ~G2() { *(void**)t = &D_0034e8b8; YS__VOICE_IOP__dtor(t + 2824); } };
 struct B319 {
     void* vt;
@@ -414,7 +414,7 @@ extern u8 D_0034e8b8[] asm("D_0034e8b8");
 extern u8 D_0034ee08[] asm("D_0034ee08");
 void YS__VOICE_IOP__dtor(void*) asm("YS__VOICE_IOP__dtor");
 void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
-void func_001c0248(void*) asm("func_001c0248");
+void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 void func_00105110(void*) asm("func_00105110");
 /*TARGET 00319df8*/
@@ -435,7 +435,7 @@ void kn__Friend__dtor_delete(u8* p) {
     YS__VOICE_IOP__dtor(p + 2824);
     *(void**)p = D_0034ee08;
     YS__OBJ_ATTACK__clear(p + 2568);
-    func_001c0248(p + 2640);
+    YS__ATTACK_CHECK__dtor(p + 2640);
     big_obj_dtor(p);
     func_00105110(p);
 }
@@ -576,10 +576,10 @@ u32 YS__OBJ_ATTACK__create_attack_obj(u32, u32, u32, u32) asm("_Z33YS__OBJ_ATTAC
 /*TARGET 0031a030*/
 // 0x002f8b18: definition moved into src/newlib/libm/wf_log.c
 
-u32 func_0031a030(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031a030jjjj");
+u32 YS__PARTY__create_attack_obj(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28YS__PARTY__create_attack_objjjjj");
 // 0x002f8b18: definition moved into src/newlib/libm/wf_log.c
 
-u32 func_0031a030(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PARTY__create_attack_obj(u32 a0, u32 a1, u32 a2, u32 a3) {
     return YS__OBJ_ATTACK__create_attack_obj(((u32)(a0) + 2568u), a1, a2, a3);
 }
 }  // namespace n0031a030

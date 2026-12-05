@@ -227,7 +227,7 @@ void pppRyjMegaPlaceShape(u32 a0, u32 a1, u32 a2) {
     }
     u32 t4 = *(u32*)(t6 + 0);
     u32 a0p = t5 + t4;
-    u32 v0 = func_002061f8(a0p + 160, a1);
+    u32 v0 = ppp_entry_table_attach_src(a0p + 160, a1);
     if (v0 == 0) {
         return;
     }
@@ -262,7 +262,7 @@ void pppRyjMegaPlaceModel(u32 a0, u32 a1, u32 a2) {
     }
     u32 t4 = *(u32*)(t6 + 0);
     u32 a0p = t5 + t4;
-    u32 v0 = func_002062c0(a0p + 160, a1);
+    u32 v0 = ppp_entry_table_attach_src_b(a0p + 160, a1);
     if (v0 == 0) {
         return;
     }

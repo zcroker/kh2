@@ -297,10 +297,10 @@ extern u8 D_00352970 asm("D_00352970");
 /*TARGET 001da1d8*/
 // 0x001d7458: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_001da1d8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001da1d8jjjj");
+u32 YS__PRIZE_KIND16__PRIZE_KIND16(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30YS__PRIZE_KIND16__PRIZE_KIND16jjjj");
 // 0x001d7458: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_001da1d8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_KIND16__PRIZE_KIND16(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (256));
     r7 = (u32)((s32)0u + (96));
@@ -321,10 +321,10 @@ extern u8 D_00352970 asm("D_00352970");
 /*TARGET 001da218*/
 // 0x001d9028: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_001da218(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001da218jjjj");
+u32 YS__PRIZE_KIND16__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YS__PRIZE_KIND16__dtor_basejjjj");
 // 0x001d9028: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_001da218(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_KIND16__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_00352970;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
@@ -341,8 +341,8 @@ extern u8 D_00352960 asm("D_00352960");
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 D_00352970 asm("D_00352970");
 /*TARGET 001da248*/
-u32 func_001da248(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001da248jjjj");
-u32 func_001da248(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 YS__PRIZE_KIND16__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__PRIZE_KIND16__dtorjjjj");
+u32 YS__PRIZE_KIND16__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&D_00352970;
     *(u32*)((u32)r4 + (s32)(0)) = r14;
@@ -362,8 +362,8 @@ extern u32 D_00352970 asm("D_00352970");
 extern void* D_00352960 asm("D_00352960");
 void func_001a4e30(void*) asm("func_001a4e30");
 /*TARGET 001da278*/
-void func_001da278(void** p) asm("func_001da278");
-void func_001da278(void** p) {
+void YS__PRIZE_KIND16__dtor_delete(void** p) asm("YS__PRIZE_KIND16__dtor_delete");
+void YS__PRIZE_KIND16__dtor_delete(void** p) {
     *p = &D_00352970;
     D_00352960 = 0;
     func_001a4e30(p);
@@ -379,8 +379,8 @@ extern u32 D_00352960 asm("D_00352960");
 extern u8 D_0036e680 asm("D_0036e680");
 u8* prize_appear_scattered(u32, u8*, u32) asm("prize_appear_scattered");
 /*TARGET 001da2b8*/
-void func_001da2b8(u32 a, s32 n) asm("func_001da2b8");
-void func_001da2b8(u32 a, s32 n) {
+void YS__PRIZE_KIND16__Appear(u32 a, s32 n) asm("YS__PRIZE_KIND16__Appear");
+void YS__PRIZE_KIND16__Appear(u32 a, s32 n) {
     if (D_00352960 != 0) {
         for (s32 i = 0; i < n; i++) {
             *(f32*)(prize_appear_scattered(D_00352960, &D_0036e680, a) + 0x40) = 120.0f;
@@ -845,8 +845,8 @@ namespace n001db198 {
 s32 player_exists_and_can_control(void*, s32) asm("player_exists_and_can_control");
 s32 YS__ZONE__is_jump(void*) asm("YS__ZONE__is_jump");
 /*TARGET 001db198*/
-s32 func_001db198(void* p, s32 n) asm("func_001db198");
-s32 func_001db198(void* p, s32 n) {
+s32 YS__ZONE__check_jump_kind(void* p, s32 n) asm("YS__ZONE__check_jump_kind");
+s32 YS__ZONE__check_jump_kind(void* p, s32 n) {
     switch (n) {
     case 0:
         return 1;
@@ -1094,8 +1094,8 @@ void YS__ENEMYPARAM__Get(int id) {
 // 001db610 (was src/anon/auto80_199_queue.cpp)
 namespace n001db610 {
 /*TARGET 001db610*/
-u32 func_001db610(u32 a0, Func_001db610_cb a1, u32 a2) asm("_Z13func_001db610jPFjjjEj");
-u32 func_001db610(u32 a0, Func_001db610_cb a1, u32 a2) {
+u32 ys_code_list_each(u32 a0, Func_001db610_cb a1, u32 a2) asm("_Z17ys_code_list_eachjPFjjjEj");
+u32 ys_code_list_each(u32 a0, Func_001db610_cb a1, u32 a2) {
     u32 s0 = a0;
     u32 s1 = a2;
     Func_001db610_cb s2 = a1;
@@ -1430,28 +1430,28 @@ void YS__CROWDOBJ__LeaveSomebody(void) {
 // 001dbb98 (was src/anon/batch_w1664.cpp)
 namespace n001dbb98 {
 // 0x001ae4b8: definition moved into src/anon/unit_001ada38.cpp
-void wtarget_001dbb98(u32, u32, u32, u32) asm("_Z16wtarget_001dbb98jjjj");
+void unit_001d9d00__static_init_and_destroy(u32, u32, u32, u32) asm("_Z38unit_001d9d00__static_init_and_destroyjjjj");
 /*TARGET 001dbb98*/
-void wtarget_001dbb98(u32, u32, u32, u32) asm("_Z16wtarget_001dbb98jjjj");
-void wtarget_001dbb98(u32, u32, u32, u32) {}
+void unit_001d9d00__static_init_and_destroy(u32, u32, u32, u32) asm("_Z38unit_001d9d00__static_init_and_destroyjjjj");
+void unit_001d9d00__static_init_and_destroy(u32, u32, u32, u32) {}
 }  // namespace n001dbb98
 
 // 001dbba0 (was src/anon/tiny_wrappers_more.cpp)
 namespace n001dbba0 {
-u32 func_001dbb98(u32, u32, u32, u32) asm("_Z13func_001dbb98jjjj");
+u32 unit_001d9d00__static_init_and_destroy(u32, u32, u32, u32) asm("_Z38unit_001d9d00__static_init_and_destroyjjjj");
 /*TARGET 001dbba0*/
 u32 unit_001d9d00__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26unit_001d9d00__static_initjjjj");
 u32 unit_001d9d00__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001dbb98(0x00000001u, 0x0000ffffu, a2, a3);
+    return unit_001d9d00__static_init_and_destroy(0x00000001u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001dbba0
 
 // 001dbbc0 (was gap)
 namespace n001dbbc0 {
-u32 func_001dbb98(u32, u32, u32, u32) asm("_Z13func_001dbb98jjjj");
+u32 unit_001d9d00__static_init_and_destroy(u32, u32, u32, u32) asm("_Z38unit_001d9d00__static_init_and_destroyjjjj");
 u32 gap_001dbbc0(u32 a0, u32 a1, u32 a2, u32 a3) asm("gap_001dbbc0");
 u32 gap_001dbbc0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001dbb98(0x00000000u, 0x0000ffffu, a2, a3);
+    return unit_001d9d00__static_init_and_destroy(0x00000000u, 0x0000ffffu, a2, a3);
 }
 }  // namespace n001dbbc0
 

@@ -522,8 +522,8 @@ struct W2044Seg { f32 a; s32 b; f32 len; };
 struct W2044Rope { f32 len; u8 pad[12]; W2044Node n[41]; W2044Seg s[40]; f32 tbl[11]; };
 f32 to_2f97c8(f32) asm("to_2f97c8");
 /*TARGET 002e4af8*/
-void func_002e4af8(W2044Rope* r) asm("func_002e4af8");
-void func_002e4af8(W2044Rope* r) {
+void Ti__Cord__reset_nodes(W2044Rope* r) asm("Ti__Cord__reset_nodes");
+void Ti__Cord__reset_nodes(W2044Rope* r) {
   f32 h = r->len * 0.5f;
   s32 i;
   for (i = 0; i < 41; i++) {

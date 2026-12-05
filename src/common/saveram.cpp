@@ -13,12 +13,12 @@ void init_18x4_entries(void*) asm("init_18x4_entries");  // init_18x4_entries
 void clear_20words_blocks(void*) asm("clear_20words_blocks");
 void clear_fields_and_blocks(void*) asm("clear_fields_and_blocks");
 void clear_fixed_blocks(void*) asm("clear_fixed_blocks");  // clear_fixed_blocks
-void func_002e7768(void*) asm("func_002e7768");
+void Ts__EDITSAVE__ctor_b(void*) asm("Ts__EDITSAVE__ctor_b");
 void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*) asm("ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE");
 u32 saveram_get_save_magic(void) asm("saveram_get_save_magic");
 void YS__SAVERAM_BATTLE__new_game(void*) asm("YS__SAVERAM_BATTLE__new_game");
 void func_002be760(void*) asm("func_002be760");
-void func_001e0998(void*) asm("func_001e0998");
+void ryj__SAVERAM_GUMIBATTLE__new_game(void*) asm("ryj__SAVERAM_GUMIBATTLE__new_game");
 void dk__Clock__newGame(void) asm("dk__Clock__newGame");
 void SAVERAM__SetGameLevel(void*, s32) asm("SAVERAM__SetGameLevel");
 void YS__VMCOMMON__NewGame(void) asm("YS__VMCOMMON__NewGame");
@@ -42,14 +42,14 @@ void SAVERAM__Init(u8* p) {
     q->b = 0;
     clear_fields_and_blocks(d + 2136);
     clear_fixed_blocks(d + 2716);
-    func_002e7768(p + 21920);
+    Ts__EDITSAVE__ctor_b(p + 21920);
     u8* c = p + 0x100e0;
     ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(c);
     *(u32*)(p + 0) = saveram_get_save_magic();
     *(u32*)(p + 4) = 58;
     YS__SAVERAM_BATTLE__new_game(a);
     func_002be760(b);
-    func_001e0998(c);
+    ryj__SAVERAM_GUMIBATTLE__new_game(c);
     dk__Clock__newGame();
     SAVERAM__SetGameLevel(p, 1);
     YS__VMCOMMON__NewGame();
@@ -121,7 +121,7 @@ void zero_4_words(void*) asm("zero_4_words");
 void store_zero_byte(void*) asm("store_zero_byte");  // store_zero_byte
 void clear_fields_and_blocks(void*) asm("clear_fields_and_blocks");
 void clear_fixed_blocks(void*) asm("clear_fixed_blocks");
-void func_002e7768(void*) asm("func_002e7768");
+void Ts__EDITSAVE__ctor_b(void*) asm("Ts__EDITSAVE__ctor_b");
 void ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(void*) asm("ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE");
 void func_002e77a0(void*) asm("_Z13func_002e77a0Pv");
 struct SaveBlock {
@@ -137,7 +137,7 @@ struct SaveBlock {
         store_zero_byte(b + 18928);
         clear_fields_and_blocks(b + 18932);
         clear_fixed_blocks(b + 19512);
-        func_002e7768(b + 21920);
+        Ts__EDITSAVE__ctor_b(b + 21920);
         ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(b + 0x100e0);
     }
     ~SaveBlock()

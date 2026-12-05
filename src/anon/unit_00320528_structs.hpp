@@ -72,7 +72,7 @@ struct MissionObj320 {
     u32 field_2d0;
     u32 field_2d4;
     u8 pad_0x2d8[0xc];
-    u8 sub_2e4[4];              // built by func_001d4d28 (size unknown)
+    u8 sub_2e4[4];              // built by YS__MISSION_SCORE__MISSION_SCORE_base (size unknown)
 };
 CHECK_OFS_320(MissionObj320, field_4, 0x4);
 CHECK_OFS_320(MissionObj320, sub_c, 0xc);

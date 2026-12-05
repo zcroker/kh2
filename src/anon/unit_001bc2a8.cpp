@@ -51,7 +51,7 @@ s32 YS__COMMAND_ELEM__is_invalid(BtlCmd*, BtlObj*) asm("YS__COMMAND_ELEM__is_inv
 s32 func_001b91d0(BtlCmd*, s32) asm("func_001b91d0");
 s32 func_001bb4a0(void) asm("func_001bb4a0");
 s32 YS__MISSION__info_flag_bit11(void) asm("YS__MISSION__info_flag_bit11");
-s32 func_001bc050(void) asm("func_001bc050");
+s32 mission_info_flag_bit14(void) asm("mission_info_flag_bit14");
 s32 YS__COMMAND_SLOT__CanDrive(BtlCmd*, BtlObj*) asm("YS__COMMAND_SLOT__CanDrive");
 s32 YS__PLAYER_COMMAND__mask_ab0_test(s32, u8) asm("YS__PLAYER_COMMAND__mask_ab0_test");
 s32 func_001c8ab0(void) asm("func_001c8ab0");
@@ -91,7 +91,7 @@ s32 YS__COMMAND_SLOT__GetStatus(BtlCmd* cmd, BtlObj* obj) {
         if (YS__MUTEX__is_lock(&D_00351ec0, 0)) r = 5;
         break;
     case 0x48:
-        r = func_001bc050() ? 5 : 0;
+        r = mission_info_flag_bit14() ? 5 : 0;
     case 4:
         if (!YS__COMMAND_SLOT__CanDrive(cmd, pl)) r = 5;
         break;

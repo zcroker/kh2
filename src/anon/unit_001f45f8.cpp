@@ -100,9 +100,9 @@ static inline int inr_001f4640(s32 v, s32 lo, s32 hi)
 }
 /*TARGET 001f4640*/
 /* VU0 project + screen clip test. */
-s32 func_001f4640(f32* v, s32* o, f32* m) asm("func_001f4640");
+s32 ppp_project_point_on_screen(f32* v, s32* o, f32* m) asm("ppp_project_point_on_screen");
 /* VU0 project + screen clip test. */
-s32 func_001f4640(f32* v, s32* o, f32* m)
+s32 ppp_project_point_on_screen(f32* v, s32* o, f32* m)
 {
     s32 cx = D_00352bec;
     s32 cy = D_00352bf0;

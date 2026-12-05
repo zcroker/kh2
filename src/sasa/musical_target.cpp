@@ -4,7 +4,7 @@
 
 extern "C" {
 u32 func_0022b9e0(void);  // sa::MUSICAL_2D::getSqd (musical_2d.cpp)
-u32 func_0022b9b8(void);  // sa::MUSICAL_2D::getImd (musical_2d.cpp)
+u32 sa__MUSICAL_2D__freeze_image(void);  // sa::MUSICAL_2D::getImd (musical_2d.cpp)
 }
 
 void dk__Sprite__create(u8*, u32, u32, u32, u32, u32) asm("dk__Sprite__create");
@@ -74,7 +74,7 @@ u32 MUSICAL_TARGET::init() {
     *(u8**)o = D_00347e80;
     func_002361a0(o + 32);
     D_0035e298 = o;
-    u32 imd = func_0022b9b8();
+    u32 imd = sa__MUSICAL_2D__freeze_image();
     return dk__SpriteImage__create(D_0035e298, 2000, imd, 11);
 }
 

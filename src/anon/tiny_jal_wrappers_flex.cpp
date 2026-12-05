@@ -42,7 +42,7 @@ extern "C" u32 YS_MESSAGE_copy(u32, u32, u32, u32) asm("_ZNK2YS7MESSAGE4copyEPc"
 u32 func_00192c90(u32, u32, u32, u32);
 u32 YS__OBJ__show_shadow(u32, u32, u32, u32);
 extern "C" u32 YS_STDOBJ_show_picture(u32, u32, u32, u32) asm("_ZN2YS6STDOBJ12show_pictureEi");
-u32 func_0019abe8(u32, u32, u32, u32);
+u32 unit_group_sum_remaining(u32, u32, u32, u32);
 u32 YS__OBJ__is_exist(u32, u32, u32, u32);
 u32 YS__OBJ__is_hit_attack(u32, u32, u32, u32);
 extern "C" u32 YS_OBJ_is_xyzrot(u32, u32, u32, u32) asm("_ZN2YS3OBJ9is_xyzrotEv");
@@ -67,7 +67,7 @@ u32 YS__ACTION_TORNADO__CalcMovement(u32, u32, u32, u32);
 u32 YS__SUMMON__start_end_thread(u32, u32, u32, u32);
 u32 YS__PRIZE_CA__Vacuum(u32, u32, u32, u32);
 u32 YS__MISSION2D__init(u32, u32, u32, u32);  // obj_init_28bytes
-u32 func_001d1698(u32, u32, u32, u32);
+u32 YS__MISSION2D__set_param(u32, u32, u32, u32);
 u32 obj_set_clamped_index(u32, u32, u32, u32);
 extern "C" u32 YS_MISSION_ResetComboCounter(u32, u32, u32, u32) asm("_ZN2YS7MISSION17ResetComboCounterEi");
 u32 YS__MISSION__GetMaxComboCounter(u32, u32, u32, u32);
@@ -79,7 +79,7 @@ extern "C" u32 YI_SEQUENCE_GetActiveXY(u32, u32, u32, u32) asm("_ZN2YI8SEQUENCE1
 extern "C" u32 Tz_Layout_setNum(u32, u32, u32, u32) asm("_ZN2Tz6Layout6setNumEii");
 u32 se3d_node_stop(u32, u32, u32, u32);
 u32 Ti__MGHachimitsu__calc_player_matrix_2(u32, u32, u32, u32);
-u32 func_002e71a0(u32, u32, u32, u32);
+u32 Ti__Afp__calc_node_world_matrix(u32, u32, u32, u32);
 u32 Ts__SUMMON_ENEMY__Get(u32, u32, u32, u32);
 u32 Ts__XEMNAS__Get(u32, u32, u32, u32);
 u32 _Balloc(u32, u32, u32, u32);
@@ -195,7 +195,7 @@ u32 YS__COMBOCOUNTER__reset(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d2180: def
 
 u32 YS__MISSION_WATCH__set_param(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001d7c00: definition moved into src/anon/unit_001d7458.cpp
 
-u32 func_001e51f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e51f0: definition moved into src/anon/unit_001e0cb8.cpp
+u32 dpd_setup_and_set_current(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x001e51f0: definition moved into src/anon/unit_001e0cb8.cpp
 
 u32 func_00239c38(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00239c38: definition moved into src/anon/unit_00239988.cpp
 
@@ -211,15 +211,15 @@ u32 laybase_get_field40(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0023f660: definit
 
 u32 Tz__Munny__Set(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242478: definition moved into src/anon/unit_00242478.cpp
 
-u32 func_00258ac0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00258ac0: definition moved into src/anon/unit_002588e8.cpp
+u32 pause_get_bg_layout(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00258ac0: definition moved into src/anon/unit_002588e8.cpp
 
 u32 func_002595e8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002595e8: definition moved into src/anon/unit_002588e8.cpp
 
-u32 func_0028e650(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028e650: moved to src/anon/unit_0028c878.cpp
+u32 multiseq_get_field18(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028e650: moved to src/anon/unit_0028c878.cpp
 
-u32 func_0028e820(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028e820: moved to src/anon/unit_0028c878.cpp
+u32 multiseq_get_base_pos(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028e820: moved to src/anon/unit_0028c878.cpp
 
-u32 func_0028e920(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028e920: moved to src/anon/unit_0028c878.cpp
+u32 Tz__MultiSeq__getOffsetPos(u32 a0, u32 a1, u32 a2, u32 a3);  // 0028e920: moved to src/anon/unit_0028c878.cpp
 
 u32 se3d_node_destroy(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bbf68: definition moved into src/anon/unit_002bb8b0.cpp
 
@@ -227,11 +227,11 @@ u32 Ti__MGHachimitsu__calc_player_matrix(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x
 
 u32 Ti__MGJump__reset_combo_count(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002dd4f8: definition moved into src/anon/unit_002da040.cpp
 
-u32 func_002e10d0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e10d0: definition moved into src/anon/unit_002de3c8.cpp
+u32 Ti__MG_ALEscape__calc_afp_matrix_1(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e10d0: definition moved into src/anon/unit_002de3c8.cpp
 
-u32 func_002e1108(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e1108: definition moved into src/anon/unit_002de3c8.cpp
+u32 Ti__MG_ALEscape__calc_afp_matrix_2(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e1108: definition moved into src/anon/unit_002de3c8.cpp
 
-u32 func_002e1140(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e1140: definition moved into src/anon/unit_002de3c8.cpp
+u32 Ti__MG_ALEscape__calc_afp_matrix_3(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002e1140: definition moved into src/anon/unit_002de3c8.cpp
 
 // 002e3510: moved to src/anon/unit_002e2f08.cpp
 

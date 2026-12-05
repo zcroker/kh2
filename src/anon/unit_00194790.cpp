@@ -271,7 +271,7 @@ void sys_table_set_limt__194a30(void*) asm("sys_table_set_limt");
 void sys_table_set_vbrt__194a30(void*) asm("sys_table_set_vbrt");
 void sys_table_set_fmlv__194a30(void*) asm("sys_table_set_fmlv");
 void sys_table_set_sumn__194a30(void*) asm("sys_table_set_sumn");
-void func_001d7970__194a30(void*) asm("func_001d7970");
+void sys_table_set_stop__194a30(void*) asm("sys_table_set_stop");
 void sys_table_set_ptya__194a30(void*) asm("sys_table_set_ptya");
 void sys_table_set_enmp__194a30(void*) asm("sys_table_set_enmp");
 extern char D_0036cf28[] asm("D_0036cf28");
@@ -343,7 +343,7 @@ void YS__BATTLE__SysInit(void)
     YS__MAGIC__SysInit__194a30(bar_find_named__194a30(b, 2, Tag194a30(D_0036cff8), 0)->data);
     sys_table_set_vbrt__194a30(bar_find_named__194a30(b, 1, Tag194a30(D_0036d000), 0)->data);
     sys_table_set_fmlv__194a30(bar_find_named__194a30(b, 2, Tag194a30(D_0036d008), 0)->data);
-    func_001d7970__194a30(bar_find_named__194a30(b, 2, Tag194a30(D_0036d010), 0)->data);
+    sys_table_set_stop__194a30(bar_find_named__194a30(b, 2, Tag194a30(D_0036d010), 0)->data);
 }
 }  // namespace n00194a30
 

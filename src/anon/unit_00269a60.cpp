@@ -386,7 +386,7 @@ void func_00281b30(u32) asm("func_00281b30");
 s32 func_00289358(u32) asm("func_00289358");
 void Tz__CmEquip__UpdateTopList(void) asm("Tz__CmEquip__UpdateTopList");
 void Tz__CmEquip__UpdateEquipList(void) asm("Tz__CmEquip__UpdateEquipList");
-void func_0026a900(void) asm("func_0026a900");
+void cmequip_mark_cur_item_seen(void) asm("cmequip_mark_cur_item_seen");
 void Tz__CmEquip__UpdateHelpMess(void) asm("Tz__CmEquip__UpdateHelpMess");
 u32 func_0028b040(u32) asm("func_0028b040");
 s32 func_00269508(u32) asm("func_00269508");
@@ -406,10 +406,10 @@ void Tz__CmEquip__DrawUpdate(u32 p, s32 k)
             Tz__CmEquip__UpdateTopList();
         } else if ((u32)(k - 5) < 5) {
             Tz__CmEquip__UpdateEquipList();
-            func_0026a900();
+            cmequip_mark_cur_item_seen();
         }
     } else if ((u32)(k - 5) < 5) {
-        func_0026a900();
+        cmequip_mark_cur_item_seen();
     }
     Tz__CmEquip__UpdateHelpMess();
     if (k != 2) return;

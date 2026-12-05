@@ -4,7 +4,7 @@
 // target filters, the nearest/farthest search and the nearest-hit-sphere search. Each function keeps
 // the declarations of the source it was matched in (namespace nADDR); every symbol is bound by asm label.
 
-// 002e99c8 (gap): twin of func_002e9a00 below
+// 002e99c8 (gap): twin of Ts__TARGET_SEARCHER__init below
 namespace n002e99c8 {
 struct T { u32 a; u32 b; u32 c; u32 d; u32 e; f32 r; f32 ang; };
 extern "C" void func_002e99c8(T* p, u32 a1) {
@@ -21,8 +21,8 @@ extern "C" void func_002e99c8(T* p, u32 a1) {
 // 002e9a00 (from src/anon/auto200_999.cpp)
 namespace n002e9a00 {
 struct T { u32 a; u32 b; u32 c; u32 d; u32 e; f32 r; f32 ang; };
-void func_002e9a00(T* p, u32 a1) asm("func_002e9a00");
-void func_002e9a00(T* p, u32 a1) {
+void Ts__TARGET_SEARCHER__init(T* p, u32 a1) asm("Ts__TARGET_SEARCHER__init");
+void Ts__TARGET_SEARCHER__init(T* p, u32 a1) {
     p->a = a1;
     p->b = 0;
     p->c = 0;
@@ -133,8 +133,8 @@ void Ts__TARGET_SEARCHER__add(u32 a0, u32 o, u32 k, u32) {
 // 002e9c58 (from src/anon/batch_w15.cpp)
 namespace n002e9c58 {
 u8 YS__OBJ__can_lockon(void*) asm("YS__OBJ__can_lockon");
-u8 func_002e9c58(u8* a, u8* b) asm("func_002e9c58");
-u8 func_002e9c58(u8* a, u8* b) {
+u8 Ts__TARGET_SEARCHER__check_target(u8* a, u8* b) asm("Ts__TARGET_SEARCHER__check_target");
+u8 Ts__TARGET_SEARCHER__check_target(u8* a, u8* b) {
     if (*(u32*)(a + 12) != 2 && !(*(u32*)(b + 1416) & 4)) return YS__OBJ__can_lockon(b);
     return 1;
 }
@@ -229,7 +229,7 @@ void func_00190128_2e9d08(u32*) asm("func_00190128");
 void func_00190878_2e9d08(u32*, u8*, u8) asm("func_00190878");
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 s32 scan_records_by_pair(S2e9d08*, u8*, u8) asm("scan_records_by_pair");
-s32 func_002e9c58(S2e9d08*, u8*) asm("func_002e9c58");
+s32 Ts__TARGET_SEARCHER__check_target(S2e9d08*, u8*) asm("Ts__TARGET_SEARCHER__check_target");
 void Ts__TARGET_SEARCHER__add_2(S2e9d08*, u32*) asm("Ts__TARGET_SEARCHER__add_2");
 f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 f32 func_0017ce10(f32) asm("func_0017ce10");
@@ -246,7 +246,7 @@ void Ts__TARGET_SEARCHER__operator_call(S2e9d08* s, u32* res, V2e9d08* origin, V
     while ((o = YS__OBJ__Each(o)) != 0) {
         if (!Ts__TARGET_SEARCHER__is_type(s, o, s->fc)) continue;
         if ((s->flags & 0x10000) && (*(u32*)(o + 0x108) & 0x8000)) continue;
-        if (!func_002e9c58(s, o)) continue;
+        if (!Ts__TARGET_SEARCHER__check_target(s, o)) continue;
         u8* e = 0;
         f32 k = 3.1415925f;
         while ((e = func_0016bba8(o, 3, e)) != 0) {

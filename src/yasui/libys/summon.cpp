@@ -58,7 +58,7 @@ void YS__OBJ__StopEndAll(s32);
 s32 Tz__Config__GetSummonEffect(u32);
 YsSumEntry* func_001d6d88(void);
 void YS__SUMMON_TABLE__read(YsSumEntry*);
-void func_001d4078(u16);
+void YS__LIMIT_TABLE__ReadById(u16);
 u8* func_001050d8(s32);
 u32 func_0016e920(u32);
 void func_00188120(u8*, const char*);
@@ -316,7 +316,7 @@ void SUMMON_Read(bool lock)
     YsSumEntry* s = func_001d6d88();
     if (s != 0) {
         YS__SUMMON_TABLE__read(s);
-        func_001d4078(s->field_c);
+        YS__LIMIT_TABLE__ReadById(s->field_c);
         if (lock) func_001c8d80(&D_00351eb8, 0);
     }
 }

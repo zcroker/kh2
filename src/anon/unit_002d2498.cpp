@@ -1221,20 +1221,20 @@ QVW2037a Ti__MGOarashiGimObj__vacuum_movement(ObjW2037a* a, ObjW2037a* b) {
 namespace n002d41c0 {
 extern u8 D_003621a0[] asm("D_003621a0");
 void func_002d2948(u8*, u32, u32, void*, f32) asm("_ZN2Ti15MGOarashiGimObjC1EPKN2YS8OBJENTRYEjRKN2kn7FVectorEf");
-void func_002e7308(u8*) asm("func_002e7308");
+void Ti__IntervalVoice__IntervalVoice(u8*) asm("Ti__IntervalVoice__IntervalVoice");
 void func_002d41c0(u8* o, u32 e, void* pos, f32 r) asm("func_002d41c0");
 void func_002d41c0(u8* o, u32 e, void* pos, f32 r)
 {
     func_002d2948(o, e, 1, pos, r);
     *(u8**)o = D_003621a0;
-    func_002e7308(o + 3208);
+    Ti__IntervalVoice__IntervalVoice(o + 3208);
 }
 }  // namespace n002d41c0
 
 // 002d4200 (was src/anon/batch_w14.cpp)
 namespace n002d4200 {
 void func_002d2948(void*, void*, s32, void*) asm("func_002d2948");
-void func_002e7308(void*) asm("func_002e7308");
+void Ti__IntervalVoice__IntervalVoice(void*) asm("Ti__IntervalVoice__IntervalVoice");
 extern u8 D_003621a0[] asm("D_003621a0");
 /*TARGET 002d4200*/
 // 0x002bf618: definition moved into src/anon/unit_002bebd0.cpp
@@ -1245,7 +1245,7 @@ void Ti__MGOarashiPiglet__MGOarashiPiglet(u8* p, void* a, void* b) asm("Ti__MGOa
 void Ti__MGOarashiPiglet__MGOarashiPiglet(u8* p, void* a, void* b) {
     func_002d2948(p, a, 1, b);
     *(u8**)p = D_003621a0;
-    func_002e7308(p + 3208);
+    Ti__IntervalVoice__IntervalVoice(p + 3208);
 }
 }  // namespace n002d4200
 
@@ -1253,13 +1253,13 @@ void Ti__MGOarashiPiglet__MGOarashiPiglet(u8* p, void* a, void* b) {
 namespace n002d4240 {
 void Ti__MGOarashiGimObj___OVR_initialize(u8*) asm("Ti__MGOarashiGimObj___OVR_initialize");
 u8* cur(void) asm("_ZN2Ti8MGPlayer7currentEv");
-void func_002d5950(u8*, u8*) asm("func_002d5950");
+void Ti__MGOarashiPiglet__set_field3100(u8*, u8*) asm("Ti__MGOarashiPiglet__set_field3100");
 void func_002d4240(u8* o) asm("func_002d4240");
 void func_002d4240(u8* o)
 {
     Ti__MGOarashiGimObj___OVR_initialize(o);
     u8* p = cur();
-    if (p) func_002d5950(p, o);
+    if (p) Ti__MGOarashiPiglet__set_field3100(p, o);
     o[3204] = 0;
     *(u32*)(o + 944) = 1;
 }
@@ -1270,14 +1270,14 @@ namespace n002d4290 {
 void Ti__MGObj___OVR__destroy(...) asm("Ti__MGObj___OVR__destroy");
 u32 func_002d1260(...) asm("func_002d1260");
 // is_field340_eq151
-extern "C" void func_002d5950(...) asm("func_002d5950");
+extern "C" void Ti__MGOarashiPiglet__set_field3100(...) asm("Ti__MGOarashiPiglet__set_field3100");
 /*TARGET 002d4290*/
 void YS__OBJ__VTABLE_MGOarashiPiglet___destroy(u32 a0) asm("_Z41YS__OBJ__VTABLE_MGOarashiPiglet___destroyj");
 void YS__OBJ__VTABLE_MGOarashiPiglet___destroy(u32 a0) {
     u32 s0 = a0;
     u32 p = func_002d1260(a0);
     if (p != 0) {
-        func_002d5950(p, 0);
+        Ti__MGOarashiPiglet__set_field3100(p, 0);
     }
     Ti__MGObj___OVR__destroy(s0);
 }

@@ -109,8 +109,8 @@ static inline f32 VNormalize(V4* d, V4* s)
                  : "=f"(r) : "r"(d), "r"(s) : "$8", "memory");
     return r;
 }
-V4* func_002c6610(V4* out, u32, V4* a, V4* b, f32 k, f32 lim) asm("func_002c6610");
-V4* func_002c6610(V4* out, u32, V4* a, V4* b, f32 k, f32 lim)
+V4* vec3_toward_clamped_speed(V4* out, u32, V4* a, V4* b, f32 k, f32 lim) asm("vec3_toward_clamped_speed");
+V4* vec3_toward_clamped_speed(V4* out, u32, V4* a, V4* b, f32 k, f32 lim)
 {
     V4 t, d;
     VSub(&d, b, a);
