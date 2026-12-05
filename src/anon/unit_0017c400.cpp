@@ -653,13 +653,11 @@ u32 func_0017d0e8(u32 a0) {
 }
 }  // namespace x24
 
-extern "C" const f32 D_0036c554 = 0.40816324949264526f;  // read by 0x17d130 through its address
 
 // 0017d130 (src/anon/auto200_999.cpp)
 namespace x25 {
 typedef void (*Fn_00322908)(u32, u32);
 extern u8 D_01c60d50 asm("D_01c60d50");
-extern f32 D_0036c554 asm("D_0036c554");
 extern u8 D_004f3700 asm("D_004f3700");
 void dk_MapColor_getOnColorTable(u32, u32) asm(
     "_ZN2dk8MapColor15getOnColorTableEPhi");
@@ -667,14 +665,8 @@ void dk_RectParamBase_setColor(u32, u32, u32, u32,
                                u32) asm("_ZN2dk13RectParamBase8setColorEhhhh");
 void YS_TARGET_free(u32 a0) asm("_ZN2YS6TARGET4freeEv");
 
-f32 YS__MATH__JumpHeightToUpTime(f32 a0) {  // sqrt_scaled_double
-    f32 v = a0 + a0;
-    asm volatile("" : "+f"(v));
-    u32 p = (u32)&D_0036c554;
-    asm volatile("" : "+r"(p));
-    f32 d = *(f32 *)p;
-    v = v / d;
-    return __builtin_sqrtf(v);
+f32 YS__MATH__JumpHeightToUpTime(f32 a0) {
+    return __builtin_sqrtf((a0 + a0) / 0.40816324949264526f);
 }
 }  // namespace x25
 

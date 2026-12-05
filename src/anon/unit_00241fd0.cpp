@@ -31,14 +31,12 @@ typedef char check_TzMcSysKH2_sys_data[((u32)&((TzMcSysKH2*)0)->sys_data == 4) ?
 namespace n00241f98 {
 struct W1587_S { u32 a; u8* b; };
 void Tz__McSys__randomize_buffer(void*) asm("Tz__McSys__randomize_buffer");
-u8* func_001063f0_n(u32) asm("func_001063f0");
+u8* func_001063f0_n(u32 size, u32 heap) asm("func_001063f0");
 void func_00241f98(W1587_S* p, u32 a1) asm("func_00241f98");
 void func_00241f98(W1587_S* p, u32 a1) {
-    W1587_S* s;
-    asm("" : "=r"(s) : "0"(p));  /* keeps p in its own pseudo, as the original stores via s0 */
-    s->a = a1;
-    s->b = func_001063f0_n(0x400);
-    Tz__McSys__randomize_buffer(s);
+    p->a = a1;
+    p->b = func_001063f0_n(0x400, a1);  /* a1 is also the heap for the buffer */
+    Tz__McSys__randomize_buffer(p);
 }
 }  // namespace n00241f98
 
@@ -48,15 +46,13 @@ namespace n00241fd0 {
 
 struct W1587_S { u32 a; u8* b; };
 void Tz__McSys__randomize_buffer(void*) asm("Tz__McSys__randomize_buffer");
-u8* func_001063f0_n(u32) asm("func_001063f0");
+u8* func_001063f0_n(u32 size, u32 heap) asm("func_001063f0");
 /*TARGET 00241fd0*/
 void Tz__McSys__McSys(W1587_S* p, u32 a1) asm("Tz__McSys__McSys");
 void Tz__McSys__McSys(W1587_S* p, u32 a1) {
-    W1587_S* s;
-    asm("" : "=r"(s) : "0"(p));  /* keeps p in its own pseudo, as the original stores via s0 */
-    s->a = a1;
-    s->b = func_001063f0_n(0x400);
-    Tz__McSys__randomize_buffer(s);
+    p->a = a1;
+    p->b = func_001063f0_n(0x400, a1);  /* a1 is also the heap for the buffer */
+    Tz__McSys__randomize_buffer(p);
 }
 }  // namespace n00241fd0
 

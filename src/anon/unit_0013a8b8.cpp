@@ -1470,8 +1470,9 @@ void dk__COMMAND_DRAW__shortCut(u8* self, W317H* h, u8 a2) {
     if (h->kind == 10) c0 = 8;
     dk__COMMAND_DRAW__open(self, 0, c0, 0, a2, 28, 388 - h->count * 22, 0, 1.0f, 0x80b4b4b4, 2);
     s32 y = 410 - h->count * 22;
+    s32 more = h->count > 0;
     s32 i = 0;
-    if (h->count > 0) {
+    if (more) {
         W317E* e = h->e;
         W317H* p = h;
         do {
@@ -1488,7 +1489,6 @@ void dk__COMMAND_DRAW__shortCut(u8* self, W317H* h, u8 a2) {
     }
     ((DkCommandDraw*)self)->field_dc[0] = h->count;
     for (s32 j = h->count; j < 7; j++) dk__COMMAND_DRAW__openHidden(self, 0);
-    __asm__("" : "+r"(self));
     dk__COMMAND_DRAW__recom(self, h->count);
 }
 } // n0013cbb8
