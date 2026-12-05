@@ -137,14 +137,13 @@ MJ_CHECK(ActPoJump, gim_obj, 0x48);
 MJ_CHECK(ActPoJump, field_54, 0x54);
 
 // Ti::MGJumpGimObj (partial view): common Ti::MG* object prefix plus the freeze timer.
-struct MgJumpGimObj {
+struct MgJumpGimObj : YsObj {
     HM_OBJ_FIELDS
     s32 field_b14;          // 0xb14, 0..3 chosen from the entry id (1636..1639) by the constructor
     f32 field_b18;          // 0xb18, 300.0 after construction
     u8 pad_0xb1c[0xd8];
     f32 freeze_time;        // 0xbf4, set from MgJumpConfig::freeze_time by MGJumpGimObj::freeze
 };
-MJ_CHECK(MgJumpGimObj, flags, 0x108);
 MJ_CHECK(MgJumpGimObj, lflag, 0xaf0);
 MJ_CHECK(MgJumpGimObj, field_b14, 0xb14);
 MJ_CHECK(MgJumpGimObj, field_b18, 0xb18);

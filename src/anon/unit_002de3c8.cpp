@@ -345,7 +345,7 @@ void func_002de848(u8* p) asm("func_002de848");
 void func_002de848(u8* p) {
     func_002d00a0(p);
     func_0016bd60(p, 3);
-    ((HmObj*)p)->flags |= 1;
+    ((HmObj*)p)->flags_108 |= 1;
 }
 }  // namespace n002de848
 
@@ -1856,7 +1856,7 @@ void Ti__ACTION_PO_JUMP_PLAYER__control(u8* a, u8* b)
         if (p.f[1] < const_minus_field112(g)) r = 1;
     }
     ((MgJumpObj*)g)->field_806c = r;
-    ((HmObj*)b)->flags &= 0xfffeffff;
+    ((HmObj*)b)->flags_108 &= 0xfffeffff;
 }
 }  // namespace n002dfcb0
 
@@ -2127,7 +2127,7 @@ void Ti__MGObj___OVR__destroy(u8*) asm("Ti__MGObj___OVR__destroy");
 void func_002e05a8(J* o, u8* p, f32 x, f32 y, f32 z) asm("func_002e05a8");
 void func_002e05a8(J* o, u8* p, f32 x, f32 y, f32 z) {
     if (o->f68 <= x) {
-        if (((HmObj*)p)->flags & 0x10000) o->b49 = 1;
+        if (((HmObj*)p)->flags_108 & 0x10000) o->b49 = 1;
         else func_002e0858((u8*)o);
     }
     if (!o->b49 && x < o->f64) Ti__Cord__add_vertical_force(mgjump_current_get_cord((u8*)o), y, -z);
@@ -2470,10 +2470,10 @@ void Ti__MG_ALEscape__MG_ALEscape_2(S2e0* p, u32 a1) {
   Ti__MiniGame__create_task(3, D_00362d90);
   o = ys_player;
   func_0016bd60(o, 24);
-  ((HmObj*)o)->flags |= 1;
+  ((HmObj*)o)->flags_108 |= 1;
   o = YS__OBJ__SearchByEntry(1514);
   func_0016bd60(o, 25);
-  ((HmObj*)o)->flags |= 1;
+  ((HmObj*)o)->flags_108 |= 1;
   p->f88 = 1;
 }
 }  // namespace n002e0be0
@@ -2531,10 +2531,10 @@ void Ti__MG_ALEscape__MG_ALEscape(u8* p, u32 a)
     Ti__MiniGame__create_task(3, D_00362d90);
     u8* o = ys_player;
     func_0016bd60(o, 24);
-    ((HmObj*)o)->flags |= 1;
+    ((HmObj*)o)->flags_108 |= 1;
     o = YS__OBJ__SearchByEntry(1514);
     func_0016bd60(o, 25);
-    ((HmObj*)o)->flags |= 1;
+    ((HmObj*)o)->flags_108 |= 1;
     ((MgALEscape*)p)->field_58 = 1;
 }
 }  // namespace n002e0d28

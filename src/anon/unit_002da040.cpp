@@ -564,7 +564,7 @@ void func_002dab68(u8* p) asm("func_002dab68");
 void func_002dab68(u8* p) {
     func_002d00a0(p);
     func_0016bd60(p, 3);
-    HmEntry* t = ((HmObj*)p)->entry;
+    HmEntry* t = ((HmObj*)p)->mg_entry;
     if (t) {
         f32 a = t->rot[0], b = t->rot[1], c = t->rot[2];
         V v;
@@ -743,7 +743,7 @@ void func_002dad78(u8* p) {
     V v;
     v.w = v.z = v.y = v.x = 0.0f;
     YS__OBJ__fly(p, &v, v.x);
-    HmEntry* t = ((HmObj*)p)->entry;
+    HmEntry* t = ((HmObj*)p)->mg_entry;
     if (t) {
         f32 a = t->rot[0], b = t->rot[1], c = t->rot[2];
         v.x = a; v.y = -b; v.z = -c;
@@ -1153,7 +1153,7 @@ void func_002db5b8(u8* p) {
     V v;
     v.w = v.z = v.y = v.x = 0.0f;
     YS__OBJ__fly(p, &v, v.x);
-    ((HmObj*)p)->flags |= 3;
+    ((HmObj*)p)->flags_108 |= 3;
 }
 }  // namespace n002db5b8
 
@@ -1289,8 +1289,8 @@ void func_002db768(u8* p) {
     func_002d00a0(p);
     func_0016bd60(p, 3);
     HmObj* ob = (HmObj*)p;
-    ob->flags |= 3;
-    HmEntry* t = ob->entry;
+    ob->flags_108 |= 3;
+    HmEntry* t = ob->mg_entry;
     if (t) YS__MOTION__start_2(ob->motion, t->field_20 + 151, 0.0f, 0.0f);
 }
 }  // namespace n002db768

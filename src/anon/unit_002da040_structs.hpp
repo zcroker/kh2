@@ -3,6 +3,7 @@
 // Data layouts for the Hachimitsu (Pooh honey) minigame objects used by unit_002da040.cpp.
 // Offsets come from the matched code; field_<hex> names are fields whose use is not yet clear.
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 
 #define HM_CHECK(T, f, off) typedef char check_##T##_##f[((unsigned)&((T*)0)->f == (off)) ? 1 : -1]
 
@@ -16,38 +17,30 @@ struct HmEntry {
 HM_CHECK(HmEntry, rot, 0x10);
 HM_CHECK(HmEntry, field_20, 0x20);
 
-// Common prefix shared by all Ti::MG* objects (YS::OBJ based), 0x000..0xb14.
+// Common prefix shared by all Ti::MG* objects: the YS::OBJ base (YsObj, 0x000..0x9b3; base fields
+// used here: vtbl, flags_108, motion at 0x140, mg_entry at 0x81c) and 0x9b4..0xb14.
 #define HM_OBJ_FIELDS \
-    void** vtbl;         /* 0x000 */ \
-    u8 pad_0x004[0x104]; \
-    u32 flags;           /* 0x108 */ \
-    u8 pad_0x10c[0x34]; \
-    u8 motion[0x6dc];    /* 0x140, YS::MOTION (size unknown) */ \
-    HmEntry* entry;      /* 0x81c */ \
-    u8 pad_0x820[0x2d0]; \
+    u8 pad_0x9b4[0x13c]; \
     u8 lflag[0x1c];      /* 0xaf0, Ti::LFlag (size unknown) */ \
     u32 run_effect;      /* 0xb0c, handle from YS__OBJ__start_pax */ \
     u8 pad_0xb10[0x4];
 
-struct HmObj {
+struct HmObj : YsObj {
     HM_OBJ_FIELDS
 };
-HM_CHECK(HmObj, flags, 0x108);
-HM_CHECK(HmObj, motion, 0x140);
-HM_CHECK(HmObj, entry, 0x81c);
 HM_CHECK(HmObj, lflag, 0xaf0);
 HM_CHECK(HmObj, run_effect, 0xb0c);
 typedef char check_HmObj_size[(sizeof(HmObj) == 0xb14) ? 1 : -1];
 
 // Ti::MGHachimitsuPod
-struct HmPod {
+struct HmPod : YsObj {
     HM_OBJ_FIELDS
     s32 run_effect_id;   // 0xb14
 };
 HM_CHECK(HmPod, run_effect_id, 0xb14);
 
 // Ti::MGHachimitsuPo
-struct HmPo {
+struct HmPo : YsObj {
     HM_OBJ_FIELDS
     s32 run_effect_id;   // 0xb14
     f32 horizontal_pos;  // 0xb18
@@ -78,7 +71,7 @@ HM_CHECK(HmPo, field_be4, 0xbe4);
 HM_CHECK(HmPo, field_bf0, 0xbf0);
 
 // Ti::MGHachimitsuGopher
-struct HmGopher {
+struct HmGopher : YsObj {
     HM_OBJ_FIELDS
     u8* balloon;         // 0xb14, Ti::MGObj*
     u8 active;           // 0xb18
@@ -98,7 +91,7 @@ HM_CHECK(HmGopher, base, 0xb40);
 HM_CHECK(HmGopher, rot, 0xb50);
 
 // Ti::MGHachimitsuPlayer
-struct HmPlayer {
+struct HmPlayer : YsObj {
     HM_OBJ_FIELDS
     u8 pad_0xb14[0xdc];
     HmPo* po;            // 0xbf0
