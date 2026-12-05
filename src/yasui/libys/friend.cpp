@@ -44,7 +44,7 @@ void YS__FRIEND__ctor_base(u8* p, u32 a, u32 b) {
     friend_table[i] = (u32)p;
     YS_FRIEND(p)->flags_588 |= 0x4000;
     u8* r = func_001a1540(func_0016a070(p));
-    YS_FRIEND(p)->sheet = r;
+    YS_FRIEND(p)->sheet_p = r;
     if (r) ((YsSheet*)r)->owner = p;
     f32 w = D_01c60520;
     YS_FRIEND(p)->follow_angle = (w + w) * i - w;
@@ -83,7 +83,7 @@ void YS__FRIEND__FRIEND(u8* p, u32 a, u32 b)
     friend_table[i] = (u32)p;
     YS_FRIEND(p)->flags_588 |= 0x4000;
     u8* r = func_001a1540(func_0016a070(p));
-    YS_FRIEND(p)->sheet = r;
+    YS_FRIEND(p)->sheet_p = r;
     if (r) ((YsSheet*)r)->owner = p;
     f32 c = D_01c60520;
     YS_FRIEND(p)->follow_angle = (c + c) * (f32)i - c;
@@ -200,7 +200,7 @@ s32 YS__OBJ__search_collision(u8*, s32, s32) asm("YS__OBJ__search_collision");
 V287* func_001dc5f8(s32) asm("func_001dc5f8");
 void func_001dc818(s32) asm("func_001dc818");
 static inline bool l287_idle(u8* o) asm("l287_idle");
-static inline bool l287_flag(u8* o) { return (YS_FRIEND(o)->field_c->flags_8 & 2) || (YS_FRIEND(o)->flags_160 & 0x40); }
+static inline bool l287_flag(u8* o) { return (YS_FRIEND(o)->ctl_friend->flags_8 & 2) || (YS_FRIEND(o)->flags_160 & 0x40); }
 static inline bool l287_idle(u8* o) {
     bool b = false;
     if (YS__OBJ__is_jump(o) || l287_flag(o)) b = true;
@@ -222,7 +222,7 @@ void YS__FRIEND__exec_stun(u8* o) {
             goto out;
         }
     }
-    if (YS_FRIEND(o)->motion.field_14 != 54 && YS_FRIEND(o)->pax) {
+    if (YS_FRIEND(o)->motion_id != 54 && YS_FRIEND(o)->pax) {
         func_001dc818(YS_FRIEND(o)->pax);
         YS_FRIEND(o)->pax = 0;
     }
@@ -549,7 +549,7 @@ void func_0017e0b0(u32 a0) {
 
     YS__PARTY___OVR__dead(s1);
 
-    u32 s0 = (u32)YS_FRIEND(s1)->field_12c;
+    u32 s0 = (u32)YS_FRIEND(s1)->param_friend;
     v0 = func_00177860(s1);
 
     f32 f0 = ((YsFriendRec*)s0)->field_18;
@@ -570,7 +570,7 @@ extern YsFriendCfg* ys_pref_player asm("ys_pref_player");
 s32 YS__FRIEND__stun_recov(u8* self, s32 n)
 {
     YS_FRIEND(self)->flags_7f8 &= ~4;
-    YsFriendMotion* m = &YS_FRIEND(self)->motion;
+    YsFriendMotion* m = (YsFriendMotion*)&YS_FRIEND(self)->motion;
     if (m->field_14 == 54) {
         YS__MOTION__start_2(m, 55, 8.0f, 0.0f);
         func_0017f5e0(m, 0, 0, 0.0f, 0.0f);
@@ -684,7 +684,7 @@ s32 YS__FRIEND__can_sacrifice_leave(u8* a0) {
     if (!YS__OBJ__is_exist(a0) || (YS_FRIEND(a0)->flags_160 & 0x4000) || YS__OBJ__is_stop(a0)) return 0;
     u8* n = 0;
     while ((n = YS__OBJ__Each(n))) {
-        if (!(YS_FRIEND(n)->flags_588 & 0x40) && YS_FRIEND(n)->field_570 == a0) return 0;
+        if (!(YS_FRIEND(n)->flags_588 & 0x40) && YS_FRIEND(n)->parent == a0) return 0;
     }
     return 1;
 }

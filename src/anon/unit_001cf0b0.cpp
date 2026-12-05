@@ -227,7 +227,7 @@ s32 YS__ACTION_LIGHTCYCLE__IsRun(void*) asm("YS__ACTION_LIGHTCYCLE__IsRun");
 s32 lightcycle_player_is_running(u8* o) asm("lightcycle_player_is_running");
 s32 lightcycle_player_is_running(u8* o) {
     s32 r = 0;
-    if (YS__ACTION_LIGHTCYCLE__IsRun(o) || U1CF_PL(o)->motion.field_14 == 44) r = 1;
+    if (YS__ACTION_LIGHTCYCLE__IsRun(o) || U1CF_PL(o)->motion_id == 44) r = 1;
     return r;
 }
 }  // namespace n001cf560
@@ -331,7 +331,7 @@ void YS__NMPLAYER___OVR_control(u8* a0)
 namespace g001cf8a8 {
 struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory"); return *this; } } __attribute__((aligned(16)));
 void func_001cf8a8(u8* p) asm("func_001cf8a8");
-void func_001cf8a8(u8* p) { *(Vq*)U1CF_PL(p)->pos = *(Vq*)U1CF_PL(p)->command->field_a30; }
+void func_001cf8a8(u8* p) { *(Vq*)U1CF_PL(p)->movement = *(Vq*)U1CF_PL(p)->command->field_a30; }
 }  // namespace g001cf8a8
 
 // ---- 001cf8d0 from src/anon/batch_wcx2.cpp

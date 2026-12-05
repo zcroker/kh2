@@ -2,6 +2,7 @@
 // Object layouts seen through raw offsets in unit_001cf0b0.cpp (YS::NMPLAYER, YS::MICKEY, YS::SORA
 // and the player base they share). Only the fields this unit touches are named; the rest is padding.
 #include <stddef.h>
+#include "../yasui/libys/obj_obj.h"
 #include "../common/types.h"
 #include "../yasui/libys/sheet_obj.h"
 
@@ -27,41 +28,23 @@ U1CF_CHECK(Ys1cfMotion, field_14, 0x14);
 U1CF_CHECK(Ys1cfMotion, callback_194, 0x194);
 
 // Player object base (YS::PLAYER), 0xb68 bytes.
-struct Ys1cfPlayer {
-    u32 vt;                  // 0x000
-    u8 pad_0x4[0xc];
-    f32 pos[4] __attribute__((aligned(16))); // 0x010
-    u8 pad_0x20[0x108 - 0x20];
-    u32 flags_108;           // 0x108
-    u32 flags_10c;           // 0x10c
-    u8 pad_0x110[0x140 - 0x110];
-    Ys1cfMotion motion;      // 0x140
-    u8 pad_0x2d8[0x48c - 0x2d8];
-    YsSheet* sheet;       // 0x48c
-    u8 pad_0x490[0x588 - 0x490];
-    u32 flags_588;           // 0x588
-    u8 pad_0x58c[0xa08 - 0x58c];
+struct Ys1cfPlayer : YsObj {
+    u8 pad_0x9b4[0x54];
     u8 attack_a08[0x48];     // 0xa08 YS::OBJ_ATTACK
     u8 field_a50[0x6c];      // 0xa50 sub-object (YS__ATTACK_CHECK__dtor in the destructor)
     u32 flags_abc;           // 0xabc
-    u8 pad_0xac0[0xaf4 - 0xac0];
+    u8 pad_0xac0[0x34];
     u8 field_af4;            // 0xaf4
-    u8 pad_0xaf5[0xb08 - 0xaf5];
+    u8 pad_0xaf5[0x13];
     u8 voice_b08[0x30];      // 0xb08 YS::VOICE_IOP
     u32 field_b38;           // 0xb38
     u32 field_b3c;           // 0xb3c
     void* lockon;            // 0xb40 YS::LOCKON
     Ys1cfCommand* command;   // 0xb44
-    u8 pad_0xb48[0xb50 - 0xb48];
+    u8 pad_0xb48[0x8];
     s32 field_b50;           // 0xb50
-    u8 pad_0xb54[0xb68 - 0xb54];
+    u8 pad_0xb54[0x1c];
 };
-U1CF_CHECK(Ys1cfPlayer, pos, 0x10);
-U1CF_CHECK(Ys1cfPlayer, flags_108, 0x108);
-U1CF_CHECK(Ys1cfPlayer, flags_10c, 0x10c);
-U1CF_CHECK(Ys1cfPlayer, motion, 0x140);
-U1CF_CHECK(Ys1cfPlayer, sheet, 0x48c);
-U1CF_CHECK(Ys1cfPlayer, flags_588, 0x588);
 U1CF_CHECK(Ys1cfPlayer, attack_a08, 0xa08);
 U1CF_CHECK(Ys1cfPlayer, field_a50, 0xa50);
 U1CF_CHECK(Ys1cfPlayer, flags_abc, 0xabc);

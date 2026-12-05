@@ -696,7 +696,7 @@ void ctarget_001ae9a0(U1ada38Obj* p) {
     YS__ENEMY__ENEMY_base(p);
     p->vt = (u32)D_00350ce0;
     p->flags_588 |= 0x400;
-    U1ada38ObjSub670* q = &p->field_670;
+    U1ada38ObjSub670* q = (U1ada38ObjSub670*)&p->attach_node;
     q->field_108 = 0;
     q->field_104 = 2000.0f;
     p->flags_abc |= 0x8404;
@@ -712,7 +712,7 @@ void func_001aea00(U1ada38Obj* p) {
     YS__ENEMY__ENEMY_base(p);
     p->vt = (u32)D_00350ce0;
     p->flags_588 |= 0x400;
-    U1ada38ObjSub670* m = &p->field_670;
+    U1ada38ObjSub670* m = (U1ada38ObjSub670*)&p->attach_node;
     m->field_108 = 0;
     m->field_104 = 2000.0f;
     p->flags_abc |= 0x8404;

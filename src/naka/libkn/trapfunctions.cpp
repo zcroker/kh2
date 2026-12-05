@@ -217,7 +217,7 @@ void kn__trap_friend_follow_enemy(BD_VALUE* bd) {
 namespace kn {
 
 static void trap_2f0bd0(BD_VALUE* bd) {
-    YsFriendSub* t = YS_FRIEND(bd[0].p)->field_c;
+    YsFriendSub* t = YS_FRIEND(bd[0].p)->ctl_friend;
     s32 r = 0;
     if (t) r = test(t->flags_8, 0x40);
     bd[0].i = r;
@@ -255,7 +255,7 @@ static void trap_2f0d20(BD_VALUE* bd) {
 
 static void trap_2f0d50(BD_VALUE* bd) {
     u8* o = (u8*)bd[0].p;
-    YsFriendSub* t = YS_FRIEND(o)->field_c;
+    YsFriendSub* t = YS_FRIEND(o)->ctl_friend;
     s32 r = 0;
     if (t && (t->flags_8 & 0x40))
         r = test(YS_FRIEND(o)->flags_10c, 0x20000);
@@ -324,7 +324,7 @@ static void trap_2f0fe8(BD_VALUE* bd) {
 }
 
 static void trap_2f1000(BD_VALUE* bd) {
-    YsFriendSub* t = YS_FRIEND(OBJ(bd))->field_c;
+    YsFriendSub* t = YS_FRIEND(OBJ(bd))->ctl_friend;
     bd[0].i = test(t->flags_8, 0x10);
 }
 

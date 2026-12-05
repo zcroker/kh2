@@ -2,6 +2,7 @@
 #ifndef UNIT_001ADA38_STRUCTS_HPP
 #define UNIT_001ADA38_STRUCTS_HPP
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 #include <stddef.h>
 
 // 28-byte sub-record of YsGameOver (two copies, at 0x14 and 0x30).
@@ -89,15 +90,10 @@ struct U1ada38ObjSub670 {
 };
 
 // YS::OBJ fields seen in this unit (enemy set up by func_001aea00, player tested by YS__GAMEOVER__setup).
-struct U1ada38Obj {
-    u32 vt;                       // 0x000 vtable
-    u8 pad_0x004[0x588 - 0x4];
-    u32 flags_588;                // 0x588
-    u8 pad_0x58c[0x670 - 0x58c];
-    U1ada38ObjSub670 field_670;   // 0x670
-    u8 pad_0x77c[0xabc - 0x77c];
+struct U1ada38Obj : YsObj {
+    u8 pad_0x9b4[0x108];
     u32 flags_abc;                // 0xabc
-    u8 pad_0xac0[0xb50 - 0xac0];
+    u8 pad_0xac0[0x90];
     s32 field_b50;                // 0xb50
 };
 
@@ -110,8 +106,6 @@ typedef char check_U1ada38Param_field_d8[(offsetof(U1ada38Param, field_d8) == 0x
 typedef char check_U1ada38Param_field_dc[(offsetof(U1ada38Param, field_dc) == 0xdc) ? 1 : -1];
 typedef char check_U1ada38ObjSub670_field_104[(offsetof(U1ada38ObjSub670, field_104) == 0x104) ? 1 : -1];
 typedef char check_U1ada38ObjSub670_field_108[(offsetof(U1ada38ObjSub670, field_108) == 0x108) ? 1 : -1];
-typedef char check_U1ada38Obj_flags_588[(offsetof(U1ada38Obj, flags_588) == 0x588) ? 1 : -1];
-typedef char check_U1ada38Obj_field_670[(offsetof(U1ada38Obj, field_670) == 0x670) ? 1 : -1];
 typedef char check_U1ada38Obj_flags_abc[(offsetof(U1ada38Obj, flags_abc) == 0xabc) ? 1 : -1];
 typedef char check_U1ada38Obj_field_b50[(offsetof(U1ada38Obj, field_b50) == 0xb50) ? 1 : -1];
 
