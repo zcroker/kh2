@@ -138,7 +138,7 @@ void Ti__MGJumpPlayer___OVR_exec(u8* p) {
     v.w = v.z = v.y = 0.0f;
     v.x = dir->x;
     YS__OBJ__set_movement(s, p, &v);
-    if (((MgJumpPlayer*)p)->player.command->flags_8 & 2) {
+    if (((MgJumpPlayer*)p)->player.command->field_8 & 2) {
         ((MgJumpPlayer*)p)->player.flags_108 |= 0x10000;
     }
     MgJumpConfig* prm = func_002dc7c8(id);

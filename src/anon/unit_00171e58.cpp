@@ -1900,7 +1900,7 @@ void func_00174388(u32 a0) {
 namespace g001743e0 {
 extern u8* ys_player asm("ys_player");
 void func_001743e0(BD_VALUE* bd) asm("func_001743e0");
-void func_001743e0(BD_VALUE* bd) { ((YsTrapObj*)ys_player)->command->flags_20 &= ~0x10; }
+void func_001743e0(BD_VALUE* bd) { ((YsTrapObj*)ys_player)->command->flags &= ~0x10; }
 }  // namespace g001743e0
 
 // ---- 00174400 from src/anon/tiny_wrappers_imp.cpp

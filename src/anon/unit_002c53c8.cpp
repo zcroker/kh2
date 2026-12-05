@@ -288,7 +288,7 @@ u8* YS__COMMAND_MENU__add(u8*, s32, s32, s32) asm("YS__COMMAND_MENU__add");
 void func_00178888(u8*) asm("_ZN2YS6PLAYER12_OVR_controlEv");
 void worldmap__Player___OVR_control(u8* p) asm("worldmap__Player___OVR_control");
 void worldmap__Player___OVR_control(u8* p) {
-    u8* s = ((WmPlayer*)p)->field_cmd->menu;
+    u8* s = (u8*)&((WmPlayer*)p)->field_cmd->menu[10];
     func_001bc778(s);
     u8* r;
     if (func_00190140(((WmPlayer*)p)->field_b40 + 4)) r = YS__COMMAND_MENU__add(s, 582, 0, 1);
@@ -390,10 +390,10 @@ void worldmap__Player___OVR_exec_command_player(u8* o, Msg2c5* m) asm("worldmap_
 void worldmap__Player___OVR_exec_command_player(u8* o, Msg2c5* m) {
     switch (m->id) {
     case 518:
-        worldmap__Player__landingGumi(o, ((WmPlayer*)o)->field_cmd->field_c);
+        worldmap__Player__landingGumi(o, (u8*)&((WmPlayer*)o)->field_cmd->field_c);
         break;
     case 159:
-        worldmap__Player__landingWorld(o, ((WmPlayer*)o)->field_cmd->field_c);
+        worldmap__Player__landingWorld(o, (u8*)&((WmPlayer*)o)->field_cmd->field_c);
         break;
     case 582: {
         Rec2c5* sr = &((Src2c5*)((WmPlayer*)o)->field_b40)->r;

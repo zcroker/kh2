@@ -3,28 +3,13 @@
 #include <stddef.h>
 #include "../common/types.h"
 #include "../harata/libdk/sprite_obj.h"
+#include "../yasui/libys/playercommand_obj.h"
 
 // Field layouts used by src/anon/unit_0013a8b8.cpp (dk::COMMAND_DRAW and the
 // objects it reaches). Names are by observed use only; unknowns are field_<hex>.
 
 // The PLAYER_COMMAND object that COMMAND_DRAW keeps at +0x29c.
-struct CmdDrawPlayerCmd {
-    u8 pad_0[0x20];
-    u32 flags;                 // 0x20: bit 3 tested by COMMAND_DRAW::update
-    u8 pad_24[0x8c0 - 0x24];
-    u32** cur;                 // 0x8c0: points into menus[]
-    u8 pad_8c4[0x9e8 - 0x8c4];
-    u32* menus[4];             // 0x9e8: menu stack (first word = menu type)
-    u8 pad_9f8[0xa1e - 0x9f8];
-    u16 field_a1e;
-    u8 pad_a20[4];
-    u32* field_a24;
-};
-typedef char check_CmdDrawPlayerCmd_flags[(offsetof(CmdDrawPlayerCmd, flags) == 0x20) ? 1 : -1];
-typedef char check_CmdDrawPlayerCmd_cur[(offsetof(CmdDrawPlayerCmd, cur) == 0x8c0) ? 1 : -1];
-typedef char check_CmdDrawPlayerCmd_menus[(offsetof(CmdDrawPlayerCmd, menus) == 0x9e8) ? 1 : -1];
-typedef char check_CmdDrawPlayerCmd_a1e[(offsetof(CmdDrawPlayerCmd, field_a1e) == 0xa1e) ? 1 : -1];
-typedef char check_CmdDrawPlayerCmd_a24[(offsetof(CmdDrawPlayerCmd, field_a24) == 0xa24) ? 1 : -1];
+typedef YsPlayerCommand CmdDrawPlayerCmd;  // YS::PLAYER_COMMAND (playercommand_obj.h)
 
 // dk::COMMAND_DRAW data (0x2b8 bytes, allocated in func_0013b348, global dk_command_draw_instance).
 struct CmdDrawData {

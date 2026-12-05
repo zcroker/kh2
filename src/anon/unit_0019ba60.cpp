@@ -1685,7 +1685,7 @@ void YS__RC_SEARCHER__exec(u8* self)
     if (dd_is_exist(self + 4)) return;
     if (!(YS_OBJ(ob)->flags_588 & 0x80)) return;
     if (YS_OBJ(ob)->flags_160 & 0x4000) return;
-    if (!dd_is_pinch((u32)YS_OBJ(ob)->command->field_9e8)) return;
+    if (!dd_is_pinch((u32)YS_OBJ(ob)->command->stack_u8)) return;
     if (YS__RC_SEARCHER__check_auto_summon(self, ob)) return;
     if (func_0019e6e8(self, ob)) return;
     YS__RC_SEARCHER__set_limit_auto_command(self, ob);
@@ -2040,7 +2040,7 @@ s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t) asm("YS__RC_SEARCHER__check
 s32 YS__RC_SEARCHER__check_auto_summon(u8* o, u8* t)
 {
     if ((u32)YS_OBJ(t)->sheet_p != 0 && (func_00177860_19e758(t)[1] & 0x1000000)) {
-        s32* p = (s32*)YS_OBJ(t)->command->field_9e8;
+        s32* p = (s32*)YS_OBJ(t)->command->stack_u8;
         if (p == 0 || *p != 6) return 0;
         s32 found = 0;
         for (s32 i = 0; i < 2; i++) {

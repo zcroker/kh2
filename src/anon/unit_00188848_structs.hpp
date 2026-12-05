@@ -1,6 +1,7 @@
 #pragma once
 // YS::PARTRAM, YS::SAVERAM_BATTLE and the object fields YS::ANMATR touches (unit_00188848.cpp).
 #include "../common/types.h"
+#include "../yasui/libys/playercommand_obj.h"
 
 #define U188848_CHECK(T, f, off) typedef char check_##T##_##f[((u32)&((T*)0)->f == (off)) ? 1 : -1]
 
@@ -34,7 +35,7 @@ U188848_CHECK(YsPartRam, ability, 0x54);
 U188848_CHECK(YsPartRam, friend_saveram, 0xf4);
 typedef char check_YsPartRam_size[(sizeof(YsPartRam) == 0x114) ? 1 : -1];
 
-// Small object reached from the ANMATR object (+0x00c and +0xb44): only its flag word is read.
+// Small object reached from the ANMATR object (+0x00c): only its flag word is read.
 struct YsAnmFlags {
     u8 pad_0[0x8];
     u32 flags_8;              // 0x8
@@ -79,7 +80,7 @@ struct YsAnmObj {
     u8 pad_af8[0x30];
     u32 field_b28;            // 0xb28 magic handle (YS__MAGIC__shot)
     u8 pad_b2c[0x18];
-    YsAnmFlags* command;      // 0xb44 YS::PLAYER_COMMAND
+    YsPlayerCommand* command; // 0xb44 YS::PLAYER_COMMAND (playercommand_obj.h)
 };
 U188848_CHECK(YsAnmObj, vt, 0x0);
 U188848_CHECK(YsAnmObj, field_c, 0xc);

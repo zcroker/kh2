@@ -5,6 +5,7 @@
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
 #include "../yasui/libys/objentry_obj.h"
+#include "../yasui/libys/playercommand_obj.h"
 
 #define YS_OBJ_OFFSETOF(T, f) ((u32)&((T*)0)->f)
 #define YS_OBJ_CHECK(T, f, off) typedef char check_##T##_##f[(YS_OBJ_OFFSETOF(T, f) == (off)) ? 1 : -1]
@@ -21,14 +22,7 @@ struct YsObjCtl {
 YS_OBJ_CHECK(YsObjCtl, flags_8, 0x8);
 
 // YS::PLAYER_COMMAND at YsObj19ba60.command (0xb44).
-struct YsObjCommand {
-    u8 pad_0x0[0x9e0];
-    YsObj19ba60* owner;          // 0x9e0
-    u8 pad_0x9e4[4];
-    u8* field_9e8;         // 0x9e8 passed to YS::SHEET::is_pinch
-};
-YS_OBJ_CHECK(YsObjCommand, owner, 0x9e0);
-YS_OBJ_CHECK(YsObjCommand, field_9e8, 0x9e8);
+typedef YsPlayerCommand YsObjCommand;  // YS::PLAYER_COMMAND (playercommand_obj.h)
 
 // Object at YsObj19ba60.field_130 (LOCKON::auto_lock reads a float from it).
 struct YsObjSub130 {

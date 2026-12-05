@@ -1330,7 +1330,7 @@ u32 COMMAND_DRAW::isInsertSkipCommand() {
     if (t7 == 0u) {
         t6 = 0u;
     } else {
-        u32 s0 = (u32)((CmdDrawPlayerCmd*)t7)->menus[0];
+        u32 s0 = (u32)((CmdDrawPlayerCmd*)t7)->stack_u32[0];
         if (dk_command_draw_top_menu_is_14() != 0u) {
             t6 = 0u;
         } else {
@@ -1380,8 +1380,8 @@ void dk__COMMAND_DRAW__update(P* p)
     t = w8019_GetMode();
     for (j = 0; j < 4; j++) D_004573c0[j] = 0;
     q = p->player_cmd;
-    e = q->menus[0];
-    if (q->cur) n = (q->cur - q->menus) + 1;
+    e = q->stack_u32[0];
+    if (q->sp_u32) n = (q->sp_u32 - q->stack_u32) + 1;
     else n = 0;
     if (q->flags & 8) {
         dk__COMMAND_DRAW__recom(p, *e == 10 ? 0 : 4);
@@ -1392,13 +1392,13 @@ void dk__COMMAND_DRAW__update(P* p)
     } else {
         m = dk__COMMAND_DRAW__isModeChanged(p, t);
         for (i = 0; i < n; i++) {
-            e = p->player_cmd->menus[i];
+            e = p->player_cmd->stack_u32[i];
             dk__COMMAND_DRAW__releaseRowsIfCountChanged(p, i, e, n);
             dk__COMMAND_DRAW__drawCommandPage(p, e, i, t, m);
         }
         for (k = n; k < 4; k++) p->field_cc[k] = -1;
     }
-    p->menu_type = *p->player_cmd->menus[0];
+    p->menu_type = *p->player_cmd->stack_u32[0];
     dk__COMMAND_DRAW__releaseSlotsFromStart(p);
     p->last_mode = t;
 }
@@ -1410,7 +1410,7 @@ u32 dk_command_draw_top_menu_is_14(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk_comma
 u32 dk_command_draw_top_menu_is_14(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 t6 = (u32)((CmdDrawData*)a0)->player_cmd;
     if (t6 == 0) return 0;
-    u32 t7 = *((CmdDrawPlayerCmd*)t6)->menus[0];
+    u32 t7 = *((CmdDrawPlayerCmd*)t6)->stack_u32[0];
     return (u32)((t7 ^ 0xeu) < 1u);
 }
 } // n0013cb08

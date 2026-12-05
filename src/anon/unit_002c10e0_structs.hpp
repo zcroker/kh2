@@ -5,6 +5,7 @@
 #include "../common/types.h"
 #include <stddef.h>
 #include "../harata/libdk/sprite_obj.h"
+#include "../yasui/libys/playercommand_obj.h"
 
 #define U2C10E0_CHECK(T, f, off) typedef char check_u2c10e0_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
@@ -49,11 +50,7 @@ struct WmActParam {
 U2C10E0_CHECK(WmActParam, field_24, 0x24);
 
 // Object reached through worldmap::Player +0xb44 (bit 0 of the word at 0x8 tested).
-struct WmActCmd {
-    u8 pad_0x0[0x8];
-    u32 flags_8;                // 0x8
-};
-U2C10E0_CHECK(WmActCmd, flags_8, 0x8);
+typedef YsPlayerCommand WmActCmd;  // YS::FIELD_COMMAND (playercommand_obj.h)
 
 // worldmap::Warp at worldmap::Player +0xb70 (run by worldmap__Warp__exec).
 struct WmActWarp {

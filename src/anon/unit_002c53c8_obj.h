@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include "../yasui/libys/obj_obj.h"
 #include "../common/types.h"
+#include "../yasui/libys/playercommand_obj.h"
 
 #define WM53_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
@@ -33,26 +34,10 @@ struct WmQuad { u32 v[4]; };
 struct WmTarget { u32 a; WmQuad b; };
 struct WmTargetSrc { u32 f0; WmTarget r; };
 
-// Sub-object at WmFieldCommand +0x9f8.
-struct WmCmdSlot {
-    u8 pad_0x0[0x26];
-    u16 field_26;                   // 0x26: command elem id for YS__COMMAND_ELEM__Get
-    u8 pad_0x28[0x4];
-    s32* field_2c;                  // 0x2c
-};
-WM53_CHECK(WmCmdSlot, field_26, 0x26);
-WM53_CHECK(WmCmdSlot, field_2c, 0x2c);
+// WmCmdSlot (YS::RECOM at WmFieldCommand +0x9f8) is defined in playercommand_obj.h.
 
 // Object reached through Player +0xb44 (passed to YS__FIELD_COMMAND__set_minigame).
-struct WmFieldCommand {
-    u8 pad_0x0[0xc];
-    u8 field_c[0x4ac - 0xc];        // 0xc: passed to landingGumi / landingWorld
-    u8 menu[0x9f8 - 0x4ac];         // 0x4ac: YS::COMMAND_MENU
-    WmCmdSlot slot;                 // 0x9f8
-};
-WM53_CHECK(WmFieldCommand, field_c, 0xc);
-WM53_CHECK(WmFieldCommand, menu, 0x4ac);
-WM53_CHECK(WmFieldCommand, slot, 0x9f8);
+typedef YsPlayerCommand WmFieldCommand;  // YS::FIELD_COMMAND (playercommand_obj.h)
 
 // worldmap::Player (vtable 0x361d00), built on YS::PLAYER by 0x2c5850.
 struct WmPlayer : YsObj {

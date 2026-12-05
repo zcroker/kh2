@@ -4,6 +4,7 @@
 #include "obj_obj.h"
 #include "party_obj.h"
 #include "sheet_obj.h"
+#include "playercommand_obj.h"
 
 // Memory layout of a YS::PLAYER object (Sora), as seen from player.cpp. The first 0xb38 bytes are
 // the YS::PARTY part (see party_obj.h, same names where both files touch a field); the player's own
@@ -13,21 +14,7 @@
 
 // YsPlayerC (object at player+0x00c) is defined in party_obj.h.
 
-// YS::PLAYER_COMMAND at player+0xb44 (close_submenu); the constructor points it at D_01c5f530.
-struct YsPlayerCommand {
-    u8 pad_0x0[4];
-    u16 field_4;     // 0x004
-    u16 field_6;     // 0x006
-    u32 flags_8;     // 0x008
-    u32 field_c;     // 0x00c start of a target record (func_00190140)
-    u8 pad_0x10[0x9d0];
-    u8* owner;       // 0x9e0 set to the player by func_00179f10
-    u8 pad_0x9e4[0x4c];
-    f32 field_a30[4];  // 0xa30 vector
-};
-YS_CHECK_OFFSET(YsPlayerCommand, field_c, 0xc);
-YS_CHECK_OFFSET(YsPlayerCommand, owner, 0x9e0);
-YS_CHECK_OFFSET(YsPlayerCommand, field_a30, 0xa30);
+// YS::PLAYER_COMMAND at player+0xb44 is defined in playercommand_obj.h.
 
 struct YsPlayerObj : YsObj {
     u8 pad_0x9b4[0x40];

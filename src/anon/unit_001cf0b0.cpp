@@ -307,7 +307,7 @@ void YS__NMPLAYER___OVR_control(u8* a0) asm("YS__NMPLAYER___OVR_control");
 void YS__NMPLAYER___OVR_control(u8* a0)
 {
     u8 tmp[32] __attribute__((aligned(16)));
-    u8* s = U1CF_PL(a0)->command->menu_67c;
+    u8* s = (u8*)&U1CF_PL(a0)->command->menu[14];
     u8* v;
     func_001bc778(s);
     v = YS__COMMAND_MENU__add(s, 411, 0, 1);

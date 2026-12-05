@@ -5,6 +5,7 @@
 // Only fields that unit_00171e58.cpp touches are named; everything else is padding.
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
+#include "../yasui/libys/playercommand_obj.h"
 
 #define YS_TRAP_OFFSETOF(T, f) ((u32)&((T*)0)->f)
 #define YS_TRAP_CHECK(T, f, off) typedef char check_##T##_##f[(YS_TRAP_OFFSETOF(T, f) == (off)) ? 1 : -1]
@@ -28,12 +29,7 @@ struct YsTrapSub818 {
 };
 
 // Object at YsTrapObj.command (0xb44), passed to YS__PLAYER_COMMAND__override.
-struct YsTrapCommand {
-    u8 pad_0x0[0x20];
-    u32 flags_20;          // 0x20
-    u8 pad_0x24[0xa1e - 0x24];
-    u16 field_a1e;         // 0xa1e
-};
+typedef YsPlayerCommand YsTrapCommand;  // YS::PLAYER_COMMAND (playercommand_obj.h)
 
 struct YsTrapObj : YsObj {
     u8 pad_0x9b4[0x114];
@@ -55,8 +51,6 @@ YS_TRAP_CHECK(YsTrapObj, field_ac8, 0xac8);
 YS_TRAP_CHECK(YsTrapObj, field_af8, 0xaf8);
 YS_TRAP_CHECK(YsTrapObj, field_b3c, 0xb3c);
 YS_TRAP_CHECK(YsTrapObj, command, 0xb44);
-YS_TRAP_CHECK(YsTrapCommand, flags_20, 0x20);
-YS_TRAP_CHECK(YsTrapCommand, field_a1e, 0xa1e);
 YS_TRAP_CHECK(YsTrapSub818, field_8, 0x8);
 YS_TRAP_CHECK(YsTrapRef, obj, 0x4);
 // Object behind the first argument of the setters at 0x174b48-0x174b78 (type not known).

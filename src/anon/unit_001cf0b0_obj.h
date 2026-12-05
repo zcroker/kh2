@@ -5,17 +5,12 @@
 #include "../yasui/libys/obj_obj.h"
 #include "../common/types.h"
 #include "../yasui/libys/sheet_obj.h"
+#include "../yasui/libys/playercommand_obj.h"
 
 #define U1CF_CHECK(T, f, off) typedef char check_u1cf_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
 // Object at player +0xb44 (player command object).
-struct Ys1cfCommand {
-    u8 pad_0x0[0x67c];
-    u8 menu_67c[0xa30 - 0x67c]; // 0x67c YS::COMMAND_MENU
-    f32 field_a30[4] __attribute__((aligned(16))); // 0xa30 vector; [0] compared against 0
-};
-U1CF_CHECK(Ys1cfCommand, menu_67c, 0x67c);
-U1CF_CHECK(Ys1cfCommand, field_a30, 0xa30);
+typedef YsPlayerCommand Ys1cfCommand;  // YS::PLAYER_COMMAND (playercommand_obj.h)
 
 // Player object base (YS::PLAYER), 0xb68 bytes.
 struct Ys1cfPlayer : YsObj {
