@@ -47,9 +47,9 @@ void Tz__JmPuzzle__CreateCursor(void) {
     s32 w;
     func_00139d78(base);
     s32 t = D_0035f3d4;
-    u32 h; asm("lui %0,0x37" : "=r"(h) : "r"(t));
+    u32 h; asm("lui %0,%%hi(D_00374cd8)" : "=r"(h) : "r"(t));
     id = t + 3;
-    s16* tbl = (s16*)(h + 19672);
+    s16* tbl; asm("addiu %0,%1,%%lo(D_00374cd8)" : "=r"(tbl) : "r"(h));
     register u8 one asm("$23") = 1;
     do {
         if (i != 0) {

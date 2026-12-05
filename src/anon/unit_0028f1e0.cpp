@@ -312,7 +312,7 @@ s32 func_0028f9d8(s32 idx) {
         if (!f_139d78(D_0035f480 + off)) continue;
         u8* e = f_28f690(i);
         u8* o = D_0035f480 + off;
-        if (((SelHistEntry*)o)->spr.obj.field_184 != *(s16*)(e + 4)) { r = 0; break; }
+        if (((SelHistEntry*)o)->spr.obj.field_184 != ((TzSelType*)e)->ids[2]) { r = 0; break; }
         f_28d6e8(((SelHistEntry*)o)->light_cur);
     }
     return r;
@@ -335,7 +335,7 @@ void func_0028fa98(s32 which) {
         if (which < 0 || which == (s32)i) {
             if (func_00139d78(D_0035f480 + off) != 0) {
                 u32 p = record884_type_index(i);  // record884_type_index
-                func_0028da70(D_0035f480 + off, (u32)*(s16*)(p + 4));
+                func_0028da70(D_0035f480 + off, (u32)((TzSelType*)p)->ids[2]);
             }
         }
         i += 1;
@@ -382,19 +382,20 @@ void Tz__MultiSeq__MultiSeq(u8*) asm("Tz__MultiSeq__MultiSeq");
 void set_short_pair(u32, u32) asm("set_short_pair");
 void munnydraw_construct_parts(u8** o, u32 a, u32 b, u16* c) asm("munnydraw_construct_parts");
 void munnydraw_construct_parts(u8** o, u32 a, u32 b, u16* c) {
-    VObjP81* al = *(VObjP81**)(D_00347f80 + 20);
+    VObjP81* al = (VObjP81*)((TzHeapHolder*)D_00347f80)->heap;
     u8* p = al->vt[0](al, 408, 0);
     ((Obj2DData*)p)->field_c = 0;
     ((Obj2DData*)p)->vtbl = (u32)D_00347e60;
     func_00239700(((Obj2DData*)p)->seq);
     o[0] = p;
-    al = *(VObjP81**)(D_00347f80 + 20);
+    al = (VObjP81*)((TzHeapHolder*)D_00347f80)->heap;
     u8* q = al->vt[0](al, 60, 0);
     Tz__MultiSeq__MultiSeq(q);  // obj_ctor_36f440
     o[1] = q;
     s32 i;
-    for (i = 0; i < 3; i++) ((u16*)(o + 2))[i] = c[i];
-    o[4] = (u8*)a;
+    TzDrawParts* d = (TzDrawParts*)o;
+    for (i = 0; i < 3; i++) d->ids[i] = c[i];
+    d->field_10 = a;
     set_short_pair(a, b);
 }
 }  // namespace n0028fb88
@@ -421,8 +422,8 @@ void Tz__MunnyDraw__MunnyDraw(Mgr0014** a0, u32 a1, u32 a2, u16* a3)
     o = (u8*)Alloc82(60);
     Tz__MultiSeq__MultiSeq(o);  // obj_ctor_36f440
     a0[1] = (Mgr0014*)o;
-    for (i = 0; i < 3; i++) ((u16*)(a0 + 2))[i] = a3[i];
-    *(u32*)(a0 + 4) = a1;
+    for (i = 0; i < 3; i++) ((TzDrawParts*)a0)->ids[i] = a3[i];
+    ((TzDrawParts*)a0)->field_10 = a1;
     set_short_pair(a1, a2);
 }
 }  // namespace n0028fc78
@@ -502,12 +503,13 @@ union UH28f { u16 h; s32 i; };
 void func_0028fe38_fe38(u8* p, u32 a1, u32 a2, u32 a3) asm("Tz__MunnyDraw__Create");
 void func_0028fe38_fe38(u8* p, u32 a1, u32 a2, u32 a3) {
     munnydraw_is_exist(p, a1, a2, a3);
-    func_001386e0_fe38(*(u32*)p, a1, a2, a3, *(s16*)(p + 8), 0);
-    (*(Obj2DData**)p)->field_188 = *(s16*)(p + 12);
+    TzDrawParts* m = (TzDrawParts*)p;
+    func_001386e0_fe38((u32)m->obj2d, a1, a2, a3, m->ids[0], 0);
+    ((Obj2DData*)m->obj2d)->field_188 = m->ids[2];
     u16 buf[6];
     u16* d = buf;
-    for (s32 i = 5; i >= 0; i--) *d++ = ((UH28f*)(p + 16))->h;
-    func_00259020(*(u32*)(p + 4), *(u32*)p, a1, a2, a3, buf, 6, 0);
+    for (s32 i = 5; i >= 0; i--) *d++ = ((UH28f*)&m->field_10)->h;
+    func_00259020((u32)m->multiseq, (u32)m->obj2d, a1, a2, a3, buf, 6, 0);
     func_0028ff00(p);
 }
 }  // namespace n0028fe38
@@ -606,10 +608,10 @@ extern "C" u32 func_00139d78(...) asm("func_00139d78");
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
 u32 munnydraw_is_exist(void* a0) asm("munnydraw_is_exist");
 u32 munnydraw_is_exist(void* a0) {
-    u8* s0 = (u8*)a0;
-    u32 v0 = func_00139d78(*(void**)s0);
+    TzDrawParts* s0 = (TzDrawParts*)a0;
+    u32 v0 = func_00139d78(s0->obj2d);
     if (v0 == 0u) {
-        v0 = func_00139d78(*(void**)(s0 + 4));
+        v0 = func_00139d78(s0->multiseq);
     }
     return v0;
 }
@@ -626,7 +628,7 @@ void func_00239700(void*) asm("func_00239700");
 void Tz__MultiSeq__MultiSeq(void*) asm("Tz__MultiSeq__MultiSeq");
 void timedraw_set_values(u32, u32, u32) asm("timedraw_set_values");
 typedef u8* (*AllocFn)(void*, u32, u32);
-static inline u8* HeapAlloc(u32 n) { VObj* al = *(VObj**)(D_00347f80.p + 20); return ((AllocFn)al->vt[0])(al, n, 0); }
+static inline u8* HeapAlloc(u32 n) { VObj* al = (VObj*)((TzHeapHolder*)D_00347f80.p)->heap; return ((AllocFn)al->vt[0])(al, n, 0); }
 struct Pair290 { u8* a; u8* b; u16 v[3]; u16 pad; u32 x; };
 void timedraw_construct_parts(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src) asm("timedraw_construct_parts");
 void timedraw_construct_parts(Pair290* self, u32 a1, u32 a2, u32 a3, u16* src)
@@ -655,18 +657,19 @@ void timedraw_set_values(u32, u32, u32) asm("timedraw_set_values");
 typedef u8* (*AllocFn91)(u8*, u32, u32);
 void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) asm("Tz__TimeDraw__TimeDraw");
 void Tz__TimeDraw__TimeDraw(u8* self, u32 a, u32 b, u32 c, u16* arr) {
-    u8* h = *(u8**)(D_00347f80 + 20);
+    TzDrawParts* d = (TzDrawParts*)self;
+    u8* h = ((TzHeapHolder*)D_00347f80)->heap;
     u8* o = (**(AllocFn91**)h)(h, 408, 0);
     ((Obj2DData*)o)->field_c = 0;
     *(u8**)o = D_00347e60;
     func_00239700(((Obj2DData*)o)->seq);
-    *(u8**)self = o;
-    u8* h2 = *(u8**)(D_00347f80 + 20);
+    d->obj2d = o;
+    u8* h2 = ((TzHeapHolder*)D_00347f80)->heap;
     u8* o2 = (**(AllocFn91**)h2)(h2, 60, 0);
     Tz__MultiSeq__MultiSeq(o2);  // obj_ctor_36f440
-    *(u8**)(self + 4) = o2;
-    for (s32 i = 0; i < 3; i++) ((u16*)(self + 8))[i] = arr[i];
-    *(u32*)(self + 16) = a;
+    d->multiseq = o2;
+    for (s32 i = 0; i < 3; i++) d->ids[i] = arr[i];
+    d->field_10 = a;
     timedraw_set_values(a, b, c);
 }
 }  // namespace n00290198
@@ -794,7 +797,7 @@ void timedraw_restore_seq(u8* p) asm("timedraw_restore_seq");
 void timedraw_restore_seq(u8* p) {
     timedraw_is_exist(p);
     u8* o = *(u8**)p;
-    s16 k = *(s16*)(p + 12);
+    s16 k = ((TzDrawParts*)p)->ids[2];
     if (((Obj2DData*)o)->field_184 != k) {
         func_00138c10(o, k);
         (*(Obj2DData**)p)->field_188 = -1;
@@ -872,10 +875,10 @@ extern "C" u32 func_00139d78(...) asm("func_00139d78");
 extern "C" u32 func_00139d78(...) asm("func_00139d78");
 u32 timedraw_is_exist(void* a0) asm("timedraw_is_exist");
 u32 timedraw_is_exist(void* a0) {
-    u8* s0 = (u8*)a0;
-    u32 v0 = func_00139d78(*(void**)s0);
+    TzDrawParts* s0 = (TzDrawParts*)a0;
+    u32 v0 = func_00139d78(s0->obj2d);
     if (v0 == 0u) {
-        v0 = func_00139d78(*(void**)(s0 + 4));
+        v0 = func_00139d78(s0->multiseq);
     }
     return v0;
 }
@@ -890,11 +893,12 @@ u32 func_00290738(...) asm("func_00290738");
 extern u32 D_0035f490 asm("D_0035f490");
 void Tz__HelpGra__HelpGra_2(u32 self) asm("Tz__HelpGra__HelpGra_2");
 void Tz__HelpGra__HelpGra_2(u32 self) {
-    *(u32*)(self + 12) = 0;
-    *(u32*)self = (u32)&D_00347e60;
-    func_00239700(self + 24);
-    *(u32*)self = (u32)&D_0035f490;
-    func_002361a0(self + 416);
+    TzHelpGraData* h = (TzHelpGraData*)self;
+    h->obj.field_c = 0;
+    h->obj.vtbl = (u32)&D_00347e60;
+    func_00239700(h->obj.seq);
+    h->obj.vtbl = (u32)&D_0035f490;
+    func_002361a0(h->image);
     func_00290738(self, 30022);
 }
 }  // namespace n002905b8
@@ -908,11 +912,12 @@ extern u8 D_00347e60 asm("D_00347e60");
 extern u32 D_0035f490 asm("D_0035f490");
 void Tz__HelpGra__HelpGra(u32 self) asm("Tz__HelpGra__HelpGra");
 void Tz__HelpGra__HelpGra(u32 self) {
-    *(u32 *)(self + 12) = 0;
-    *(u32 *)self = (u32)&D_00347e60;
-    func_00239700(self + 24);
-    *(u32 *)self = (u32)&D_0035f490;
-    func_002361a0(self + 416);
+    TzHelpGraData* h = (TzHelpGraData*)self;
+    h->obj.field_c = 0;
+    h->obj.vtbl = (u32)&D_00347e60;
+    func_00239700(h->obj.seq);
+    h->obj.vtbl = (u32)&D_0035f490;
+    func_002361a0(h->image);
     func_00290738(self, 30022);
 }
 }  // namespace n00290610
@@ -928,11 +933,11 @@ void dk__Sprite__create(u8*, u32, u32, u8*, u32, u32) asm("dk__Sprite__create");
 void Selector_CreateHelpGra(u8* t, u32 a1, u32 a2, u32 a3) asm("_ZN2Tz8Selector13CreateHelpGraEz");
 void Selector_CreateHelpGra(u8* t, u32 a1, u32 a2, u32 a3) {
     func_00290740(t);
-    u8* s0 = t + 416;
+    u8* s0 = ((TzHelpGraData*)t)->image;
     YI__IMAGE__Init(s0, a2);
     YI__IMAGE__InitLoadImage(s0);  // obj_dispatch_bitfield64
-    dk__Sprite__create(t, *(u32*)(t + 408), a1, s0, a3, 0);
-    u32* q = (u32*)(t + 24);
+    dk__Sprite__create(t, ((TzHelpGraData*)t)->field_198, a1, s0, a3, 0);
+    u32* q = (u32*)((TzHelpGraData*)t)->obj.seq;
     q[46] |= 8;
     t[405] = 1;
 }
@@ -984,8 +989,8 @@ void wordarray_construct(u32 self, u32 base, u32 count) {
     if (base == 0) {
         base = func_00103570();
     }
-    *(u32*)(self + 12) = count;
-    *(u32*)(self + 20) = func_001063f0(count << 2, base);
+    ((TzMenuFile*)self)->capacity = count;
+    ((TzMenuFile*)self)->words = (u32*)func_001063f0(count << 2, base);
     wordarray_clear(self);
 }
 }  // namespace n00290760
@@ -1002,8 +1007,8 @@ void func_002907c0(u32 self, u32 base, u32 count) {
     if (base == 0) {
         base = func_00103570();
     }
-    *(u32*)(self + 12) = count;
-    *(u32*)(self + 20) = func_001063f0(count << 2, base);
+    ((TzMenuFile*)self)->capacity = count;
+    ((TzMenuFile*)self)->words = (u32*)func_001063f0(count << 2, base);
     wordarray_clear(self);
 }
 }  // namespace n002907c0
@@ -1073,11 +1078,12 @@ void func_00106450(void*) asm("func_00106450");
 void u_call4_002908f0(u32 a, u32, u32, u32) asm("_Z16u_call4_002908f0jjjj");
 void u_call4_002908f0(u32 a, u32, u32, u32) {
     u8* p = (u8*)a;
-    if (p[16]) func_00290a60(p);
-    *(u32*)(p + 4) = 0;
-    if (*(void**)(p + 20)) {
-        func_00106450(*(void**)(p + 20));
-        *(void**)(p + 20) = 0;
+    TzMenuFile* m = (TzMenuFile*)p;
+    if (m->loaded) func_00290a60(p);
+    m->data = 0;
+    if (m->words) {
+        func_00106450(m->words);
+        m->words = 0;
     }
 }
 }  // namespace n002908f0
@@ -1096,7 +1102,7 @@ namespace n00290948 {
 u32 func_00290948(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00290948");
 u32 func_00290948(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
-    r15 = *(u32*)((u32)r4 + (s32)(20));
+    r15 = (u32)((TzMenuFile*)r4)->words;
     r5 = (u32)(r5 << 2);
     r5 = (u32)(r5 + r15);
     r2 = *(u32*)((u32)r5 + (s32)(0));
@@ -1111,10 +1117,11 @@ u8* bar_find_nth(u32, u32, s32) asm("bar_find_nth");
 // entry_array_find_nth
 void Tz__MenuFile__buildData(u8* p, u32 a, u32 b) asm("Tz__MenuFile__buildData");
 void Tz__MenuFile__buildData(u8* p, u32 a, u32 b) {
-    *(u32*)(p + 4) = a;
-    *(s32*)(p + 8) = bar_count_type(a, b);
-    for (s32 i = 0; i < *(s32*)(p + 8); i++)
-        (*(u32**)(p + 20))[i] = *(u32*)(bar_find_nth(*(u32*)(p + 4), b, i) + 8);  // entry_array_find_nth
+    TzMenuFile* m = (TzMenuFile*)p;
+    m->data = a;
+    m->count = bar_count_type(a, b);
+    for (s32 i = 0; i < m->count; i++)
+        m->words[i] = ((u32*)bar_find_nth(m->data, b, i))[2];  // entry_array_find_nth
 }
 }  // namespace n00290960
 
@@ -1136,7 +1143,7 @@ void Tz__MenuFile__buildData(u8*, u32, u32) asm("Tz__MenuFile__buildData");
 void Tz__MenuFile__alloc(u8* p, u32 a, u32 b) asm("Tz__MenuFile__alloc");
 void Tz__MenuFile__alloc(u8* p, u32 a, u32 b) {
     Tz__MenuFile__buildData(p, func_001708f8(a, -1), b);
-    p[16] = 1;
+    ((TzMenuFile*)p)->loaded = 1;
 }
 }  // namespace n00290a10
 
@@ -1147,9 +1154,10 @@ void jm_unload(u8* j) asm("_ZN2Tz6JmInfo6UnloadEz");
 // 0028d708: moved to src/anon/unit_0028c878.cpp
 
 void jm_unload(u8* j) {
-    func_00170950(*(u32*)(j + 4));
-    *(u32*)(j + 4) = 0;
-    j[16] = 0;
+    TzMenuFile* m = (TzMenuFile*)j;
+    func_00170950(m->data);
+    m->data = 0;
+    m->loaded = 0;
 }
 }  // namespace n00290a60
 

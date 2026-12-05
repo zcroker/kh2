@@ -345,6 +345,58 @@ It is `func_001f3ab8` now (a global label in the .s, no byte change) and both wo
 - Next for step 10: make `pack_elf.py` the final step of `make` (`normalize` becomes the check
   against SLPM only), once `func_0013f9e0` is fixed.
 
+## Last hardcoded addresses (2026-12-05)
+
+**Code.** Three real hardcoded addresses were left after step 8. One is fixed, two are not:
+- `unit_002b2a18.cpp` (`Tz__JmPuzzle__CreateCursor`): the inline `lui %0,0x37` plus `h + 19672` is
+  now `lui %0,%%hi(D_00374cd8)` and `addiu %0,%1,%%lo(D_00374cd8)` (two asm lines, same count of asm
+  as before). Both halves are relocations. Plain C (`s16* tbl = D_00374cd8;`) does not match: gcc then
+  rebuilds the address inside the loop instead of keeping it in `$s8`.
+- `unit_002793b0.cpp` +0x18c (lui to 0x35f230, `D_0035f230`): not fixed. The same split into
+  `%hi`/`%lo` asm lines gets within 4 instructions (one register swap), but no version matched
+  (about 25 tried: asm load with `"m"` inputs, pinned registers, a second name for the symbol).
+- `unit_001b87a0.cpp` +0x12b0 (lui to the `.bss` list `D_01d48db0`): not fixed. The original keeps
+  the high half as a constant that gcc hoists into a branch delay slot at the top of the function;
+  an asm `lui` is not a constant, so gcc does not hoist it (8 bytes longer, about 15 tried).
+- Checked and left alone because they are numbers: `unit_00128480.cpp` 0x200000 (a flag bit),
+  `unit_001a2a50.cpp` `.rodata` 0x1a0000 (a `u16` table: 0, 0x1a), the word 0x00252000 at 0x372c48
+  (a table of `u16` flag + `u16` id pairs), `unit_0019ba60.cpp` 0x1000000 and `libdma.o` 0xffffff
+  (masks), and the UTF-16 digit pairs in `unit_00242478.cpp` (0x00340033, 0x00310030).
+
+**Data words that look like `.bss` addresses.** Since 2026-12-05 the game data is not in the
+repository; the build copies it from your own `SLPM_666.75`. So the data only shows in a shift test
+when you make the data files locally first:
+
+    python3 tools/gen_data.py 325bd0-366390 367418-37a4b4 --add   # local only, never commit
+    make -j8 && make shift-test SHIFT_GROW=0x100228:128 SHIFT_TAG=x
+    # then put data_units.tsv back (git checkout data_units.tsv) and move src/data/data_*.s away
+
+Without the data files the test cannot see references into the data (the data labels are fixed
+numbers then), so it shows fewer rows (for example the 0x35f230 row above is missing).
+
+Result of the check (with local data files, grow of 128 at 0x100228, which also moves `.kh2bss`):
+of the about 1,380 data words with a value in the `.bss` range, 67 are real pointers (a table of 65
+pointers to `D_01c60030`... at 0x34e9f8, `D_01c5c440`, and `D_01fc0000`, a fixed address above the
+game's memory image) and `gen_data.py` already writes them as relocations. The other 1,314 are numbers:
+VU microcode (about 900 words in the first three files, 0x325bd0-0x32b000), byte patterns
+(0x01010101, 0x00535310), UTF-16 pairs, MIPS code bytes kept as data (0x00621825), masks. None
+points into a named `.bss` object (only 4 are within 0x1000 bytes of one, and those are text and
+short pairs).
+
+`tools/gen_data.py` fixes (no byte changes; the build stays MATCHED):
+- A pointer word is never cut into bytes. Before, a zero run (`.space`) took the first byte of a
+  pointer like 0x001f5100, or a label at an odd address inside the word (made from a string that
+  looks like an address, 0x0036343a = ":46", or a code constant, 0x347835) split it, so the word lost
+  its relocation. Now pointer words are stops like labels, and a label at an odd address inside a
+  pointer word is dropped. This fixed 6 data->code words (0x347834, 0x34d9c8, 0x354e4c, 0x3552cc,
+  0x3554c4, 0x363438), and 13 of the 15 `maybe` rows went away (their targets were dropped labels).
+- A `.bss` target must be 4-aligned, so the mask 0x00ffffff is a number again, not `.word D_00ffffff`.
+
+shift-test, grow 128 at 0x100228, with local data files: 21 hardcoded before, 11 after (0
+reloc-broken, 0 off phase). The 11: the two code rows above, and 9 numbers (the list above). The 2
+`maybe` rows left are text (" 16" and "666"). Without local data files (the normal tree): 6 hardcoded
+(the 001b87a0 row and 5 numbers), and 2,608 reloc-broken, because the data is not part of that link.
+
 ## Plan
 
 Rule for every step: `make` still prints `MATCHED!` and `cmp kh2.elf SLPM_666.75` is silent.

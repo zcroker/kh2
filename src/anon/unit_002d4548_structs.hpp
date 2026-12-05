@@ -90,7 +90,9 @@ struct MGOConfig {
     u8 pad_0x8[0x1c - 0x8];
     f32 field_1c;           // 0x01c
     f32 field_20;           // 0x020
-    u8 pad_0x24[0x9c - 0x24];
+    u8 pad_0x24[0x50 - 0x24];
+    f32 field_50;           // 0x050 (prize fall interval, see reserve_fall_prize)
+    u8 pad_0x54[0x9c - 0x54];
     f32 field_9c;           // 0x09c
     f32 field_a0;           // 0x0a0
     f32 field_a4;           // 0x0a4
@@ -104,6 +106,7 @@ struct MGOConfig {
 U2D4548_CHECK(MGOConfig, field_4, 0x4);
 U2D4548_CHECK(MGOConfig, field_1c, 0x1c);
 U2D4548_CHECK(MGOConfig, field_20, 0x20);
+U2D4548_CHECK(MGOConfig, field_50, 0x50);
 U2D4548_CHECK(MGOConfig, field_9c, 0x9c);
 U2D4548_CHECK(MGOConfig, field_a8, 0xa8);
 U2D4548_CHECK(MGOConfig, field_cc, 0xcc);
@@ -112,10 +115,114 @@ U2D4548_CHECK(MGOConfig, field_104, 0x104);
 
 // Any object walked by YS::OBJ::Each in func_002d5958. Only the fields used in this unit.
 struct MGOAnyObj {
-    u8 pad_0x0[0x588];
+    u8 pad_0x0[0x8];
+    s32* entry;             // 0x008 (first word = object id, e.g. 1565)
+    u8 pad_0xc[0x588 - 0xc];
     u32 field_588;          // 0x588 (bit 0x8000000 tested)
     u8 pad_0x58c[0xaf0 - 0x58c];
     u8 field_af0[4];        // 0xaf0 (passed to func_002cf270)
 };
+U2D4548_CHECK(MGOAnyObj, entry, 0x8);
 U2D4548_CHECK(MGOAnyObj, field_588, 0x588);
 U2D4548_CHECK(MGOAnyObj, field_af0, 0xaf0);
+
+// Ti::MGOarashi (the minigame manager, D_00361f60). Only the fields used in unit_002d2498.cpp.
+struct MGOArashi {
+    u8 pad_0x0[0x58];
+    u8 field_58;            // 0x058 (clamp to view when set)
+    u8 pad_0x59[0x140 - 0x59];
+    u32 slot_140[3];        // 0x140 ([1] and [2]: current tornado for ids 2031 and 2032)
+};
+U2D4548_CHECK(MGOArashi, field_58, 0x58);
+U2D4548_CHECK(MGOArashi, slot_140, 0x140);
+
+// Collision record returned by YS::OBJ::search_collision. Only the field used here.
+struct MGOCollision {
+    u8 pad_0x0[0x10];
+    s16 radius;             // 0x10 (compared with a distance)
+};
+U2D4548_CHECK(MGOCollision, radius, 0x10);
+
+// Prize object returned by YS::PRIZE_PO::AppearForPO06. Only the fields set in unit_002d2498.cpp.
+struct MGOPrize {
+    u8 pad_0x0[0x40];
+    f32 field_40;           // 0x040
+    u8 pad_0x44[0x60 - 0x44];
+    f32 field_60;           // 0x060
+    f32 field_64;           // 0x064
+    f32 field_68;           // 0x068
+    u8 pad_0x6c[0x70 - 0x6c];
+    u8 pos[16];             // 0x070 (quadword)
+    u8 pad_0x80[0xa0 - 0x80];
+    f32 field_a0;           // 0x0a0
+    u8 pad_0xa4[0xa8 - 0xa4];
+    f32 field_a8;           // 0x0a8
+    f32 field_ac;           // 0x0ac
+    u8 pad_0xb0[0xb4 - 0xb0];
+    f32 field_b4;           // 0x0b4
+};
+U2D4548_CHECK(MGOPrize, field_40, 0x40);
+U2D4548_CHECK(MGOPrize, field_60, 0x60);
+U2D4548_CHECK(MGOPrize, pos, 0x70);
+U2D4548_CHECK(MGOPrize, field_a0, 0xa0);
+U2D4548_CHECK(MGOPrize, field_a8, 0xa8);
+U2D4548_CHECK(MGOPrize, field_b4, 0xb4);
+
+// Ti::MGOarashiGimObj and its subclass Ti::MGOarashiPiglet, as seen in unit_002d2498.cpp.
+// field_c84 and voice are only set up by the Piglet constructors (same offsets as MGOPiglet).
+struct MGOGimObj {
+    u8* vtable;             // 0x000
+    u8 pad_0x4[0x8 - 0x4];
+    s32* entry;             // 0x008 (first word = object id)
+    u8 pad_0xc[0x108 - 0xc];
+    u32 flags_108;          // 0x108 (ctor sets bit 0x1)
+    u32 flags_10c;          // 0x10c (ctor sets bit 0x8000)
+    u8 pad_0x110[0x3b0 - 0x110];
+    u32 field_3b0;          // 0x3b0
+    u8 pad_0x3b4[0x510 - 0x3b4];
+    void* clsn;             // 0x510 (passed to YS::OBJCLSN::calc_bounding_box)
+    u8 pad_0x514[0x540 - 0x514];
+    f32 pos[4];             // 0x540
+    u8 pad_0x550[0x588 - 0x550];
+    u32 flags_588;          // 0x588
+    u8 pad_0x58c[0xaf0 - 0x58c];
+    u8 lflag[8];            // 0xaf0 Ti::LFlag
+    u32 field_af8;          // 0xaf8 (exec returns early when zero)
+    u8 pad_0xafc[0xb24 - 0xafc];
+    f32 field_b24;          // 0xb24 (ctor clears it)
+    u8 pad_0xb28[0xb30 - 0xb28];
+    f32 dir[3];             // 0xb30 (Piglet reads 0xb30-0xb3f as one vector, w = speed)
+    u32 field_b3c;          // 0xb3c (cleared by start_tornado_attack)
+    f32 field_b40[4];       // 0xb40
+    f32 angle;              // 0xb50 (wrapped to -pi..pi, fed to cos/sin)
+    f32 field_b54;          // 0xb54 (scales the cos/sin offset)
+    f32 field_b58;          // 0xb58 (added to angle each frame)
+    u8 pad_0xb5c[0xb6c - 0xb5c];
+    s32 field_b6c;          // 0xb6c
+    u8 pad_0xb70[0xb7c - 0xb70];
+    f32 timer;              // 0xb7c (counted down in post_exec; vtable slot 8 called at zero)
+    f32 field_b80[65];      // 0xb80 (prize fall times, see reserve_fall_prize)
+    u8 field_c84;           // 0xc84 (Piglet)
+    u8 pad_0xc85[0xc88 - 0xc85];
+    u8 voice[4];            // 0xc88 Ti::IntervalVoice (Piglet, size unknown)
+};
+U2D4548_CHECK(MGOGimObj, entry, 0x8);
+U2D4548_CHECK(MGOGimObj, flags_108, 0x108);
+U2D4548_CHECK(MGOGimObj, flags_10c, 0x10c);
+U2D4548_CHECK(MGOGimObj, field_3b0, 0x3b0);
+U2D4548_CHECK(MGOGimObj, clsn, 0x510);
+U2D4548_CHECK(MGOGimObj, pos, 0x540);
+U2D4548_CHECK(MGOGimObj, flags_588, 0x588);
+U2D4548_CHECK(MGOGimObj, lflag, 0xaf0);
+U2D4548_CHECK(MGOGimObj, field_af8, 0xaf8);
+U2D4548_CHECK(MGOGimObj, field_b24, 0xb24);
+U2D4548_CHECK(MGOGimObj, dir, 0xb30);
+U2D4548_CHECK(MGOGimObj, field_b3c, 0xb3c);
+U2D4548_CHECK(MGOGimObj, field_b40, 0xb40);
+U2D4548_CHECK(MGOGimObj, angle, 0xb50);
+U2D4548_CHECK(MGOGimObj, field_b58, 0xb58);
+U2D4548_CHECK(MGOGimObj, field_b6c, 0xb6c);
+U2D4548_CHECK(MGOGimObj, timer, 0xb7c);
+U2D4548_CHECK(MGOGimObj, field_b80, 0xb80);
+U2D4548_CHECK(MGOGimObj, field_c84, 0xc84);
+U2D4548_CHECK(MGOGimObj, voice, 0xc88);

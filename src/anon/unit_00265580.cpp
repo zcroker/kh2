@@ -6,6 +6,7 @@
 #include "../harata/libdk/sprite.hpp"
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
+#include "unit_00265580_structs.hpp"
 #include "../tozawa/help_gra.hpp"
 #include <stdarg.h>
 #include "../kn/fvector.hpp"
@@ -61,8 +62,9 @@ void Tz__CmStat__LeaveTopList(void)
     if (func_00139d78(base)) func_00139510(base);
     for (i = 0; i < 20; i++) {
         u8* e = base + i * 436;
-        if (func_00139d78(e + 13840)) VCall5_82((VObj82*)(e + 13840));
-        if (func_00139d78(e + 24304)) VCall5_82((VObj82*)(e + 24304));
+        TzCmStatMenu* m = (TzCmStatMenu*)e;
+        if (func_00139d78((u8*)m->list_a)) VCall5_82((VObj82*)m->list_a);
+        if (func_00139d78((u8*)m->list_b)) VCall5_82((VObj82*)m->list_b);
     }
     if (func_0028acc8(D_0035f01c)) func_0028abe0(D_0035f01c);
 }
@@ -85,8 +87,8 @@ void Tz__CmStat__isExistTopList(void)
     u8* p = func_00257770();
     if (u_call4_00139d78(p)) return;
     for (s32 i = 0; i < 20; i++) {
-        if (u_call4_00139d78(p + 13840)) return;
-        if (u_call4_00139d78(p + 24304)) return;
+        if (u_call4_00139d78(((TzCmStatMenu*)p)->list_a)) return;
+        if (u_call4_00139d78(((TzCmStatMenu*)p)->list_b)) return;
         p += 436;
     }
     func_0028acc8(D_0035f01c);
@@ -106,7 +108,7 @@ s32 cmstat_is_top_list_seq_141(void) asm("cmstat_is_top_list_seq_141");
 s32 cmstat_is_top_list_seq_141(void) {
     u32 p = func_00257770();
     func_00139d78(p);
-    return *(s32*)(p + 0x184) == 0x8D;
+    return ((Obj2DData*)p)->field_184 == 0x8D;
 }
 }  // namespace n00265740
 
@@ -238,7 +240,7 @@ void cmstat_leave_list_all(void)
     if (func_00139d78(w)) func_00139510(w);
     u8* p = w;
     for (s32 i = 19; i >= 0; i--) {
-        StopIfActive((VObj*)(p + 24304));
+        StopIfActive((VObj*)((TzCmStatMenu*)p)->list_b);
         p += 436;
     }
     if (func_0028acc8(D_0035f01c)) func_0028abe0(D_0035f01c);
@@ -281,7 +283,7 @@ s32 cmstat_is_list_seq_321(void) asm("cmstat_is_list_seq_321");
 s32 cmstat_is_list_seq_321(void) {
     u32 p = func_00257770();
     func_00139d78(p);
-    return *(s32*)(p + 0x184) == 0x141;
+    return ((Obj2DData*)p)->field_184 == 0x141;
 }
 }  // namespace n00265c10
 
@@ -336,28 +338,29 @@ void Tz__CmStat__UpdateTopListNum(void) {
         u8* o;
         if (v) o = func_00281180(D_0035f010, k);
         else o = *(u8**)D_0035f0e4;
-        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x524, D_00373370, *(u8*)(*(u32*)(o + 0x244) + 0xF));
-        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x544, D_00373370, *(s32*)(sv + 0x11F0));
-        u32 y = *(u32*)(o + 0x254);
-        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x564, D_00373370, YS__PARTRAM__get_next_exp(*(u32*)(o + 0x244), y));
-        { s32 b = *(s32*)(o + 4); YS__MESSAGE__Sprintf(D_0035f0e4 + 0x584, D_00373378, *(s32*)(o + 0), b); }
-        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x5A4, D_00373378, *(s32*)(o + 0x180), *(s32*)(o + 0x184));
-        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x5C4, D_00373378, cmstat_sum_sheet_item_field7(k), *(u16*)(o + 0x18E));
-        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x664, D_00373370, *(u16*)(o + 0x188));
-        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x684, D_00373370, *(u16*)(o + 0x18A));
-        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x6A4, D_00373370, *(u16*)(o + 0x18C));
+        YsSheet* sh = (YsSheet*)o;
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x524, D_00373370, sh->partram[0xF]);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x544, D_00373370, ((YsSaveBattle*)sv)->field_11f0);
+        u32 y = sh->part_id;
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x564, D_00373370, YS__PARTRAM__get_next_exp((u32)sh->partram, y));
+        { s32 b = sh->max_hp; YS__MESSAGE__Sprintf(D_0035f0e4 + 0x584, D_00373378, sh->hp, b); }
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x5A4, D_00373378, sh->mp, sh->max_mp);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x5C4, D_00373378, cmstat_sum_sheet_item_field7(k), sh->ap);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x664, D_00373370, sh->attack);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x684, D_00373370, sh->wisdom);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x6A4, D_00373370, sh->defence);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x6C4, D_00373380, 100 - o[0x1A9]);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x6E4, D_00373380, 100 - o[0x1AA]);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x704, D_00373380, 100 - o[0x1AB]);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x724, D_00373380, 100 - o[0x1AC]);
         if (v == 0) {
-            if (*(u32*)(D_0035f0e4 + 0x18) & 0x40) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x5E4, D_00373378, o[0x1B1], o[0x1B2]);
-            if (*(u32*)(D_0035f0e4 + 0x18) & 0x80) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x604, D_00373370, sv[0x1210]);
-            if (*(u32*)(D_0035f0e4 + 0x18) & 0x20000) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x744, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 1)[2]);
-            if (*(u32*)(D_0035f0e4 + 0x18) & 0x100) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x624, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 2)[2]);
-            if (*(u32*)(D_0035f0e4 + 0x18) & 0x40000) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x764, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 3)[2]);
-            if (*(u32*)(D_0035f0e4 + 0x18) & 0x200) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x644, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 4)[2]);
-            if (*(u32*)(D_0035f0e4 + 0x18) & 0x80000) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x784, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 5)[2]);
+            if (((TzCmStatWork*)D_0035f0e4)->mask & 0x40) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x5E4, D_00373378, sh->drive_count, sh->drive_count_max);
+            if (((TzCmStatWork*)D_0035f0e4)->mask & 0x80) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x604, D_00373370, ((YsSaveBattle*)sv)->field_1210);
+            if (((TzCmStatWork*)D_0035f0e4)->mask & 0x20000) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x744, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 1)[2]);
+            if (((TzCmStatWork*)D_0035f0e4)->mask & 0x100) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x624, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 2)[2]);
+            if (((TzCmStatWork*)D_0035f0e4)->mask & 0x40000) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x764, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 3)[2]);
+            if (((TzCmStatWork*)D_0035f0e4)->mask & 0x200) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x644, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 4)[2]);
+            if (((TzCmStatWork*)D_0035f0e4)->mask & 0x80000) YS__MESSAGE__Sprintf(D_0035f0e4 + 0x784, D_00373370, YS__SAVERAM_BATTLE__get_formram(sv, 5)[2]);
         }
         break;
     }
@@ -368,12 +371,12 @@ void Tz__CmStat__UpdateTopListNum(void) {
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x524, D_00373370, lv = inf[2]);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x544, D_00373370, YS__FORM_LEVEL__get_total_exp(v, inf));
         nx = form_level_get_entry(v, inf);
-        if (nx) d = *(s32*)(nx + 4) - *(s32*)(inf + 4);
+        if (nx) d = ((YsFormLevelEntry*)nx)->exp - ((YsFormRam*)inf)->exp;
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x564, D_00373370, d);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x584, D_00373370, lv + 2);
-        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x664, D_00373370, *(u16*)(o + 0x188));
-        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x684, D_00373370, *(u16*)(o + 0x18A));
-        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x6A4, D_00373370, *(u16*)(o + 0x18C));
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x664, D_00373370, ((YsSheet*)o)->attack);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x684, D_00373370, ((YsSheet*)o)->wisdom);
+        YS__MESSAGE__Sprintf(D_0035f0e4 + 0x6A4, D_00373370, ((YsSheet*)o)->defence);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x6C4, D_00373380, 100 - o[0x1A9]);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x6E4, D_00373380, 100 - o[0x1AA]);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x704, D_00373380, 100 - o[0x1AB]);
@@ -383,11 +386,11 @@ void Tz__CmStat__UpdateTopListNum(void) {
     case 6: {
         d = 0;
         func_00281180(D_0035f010, 0);
-        lv = sv[0x1036];
+        lv = ((YsSaveBattle*)sv)->field_1036;
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x524, D_00373370, lv);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x544, D_00373370, YS__FORM_LEVEL__GetSummonExp());
         nx = YS__FORM_LEVEL__GetSummonTable();
-        if (nx) d = *(s32*)(nx + 4) - *(s32*)(sv + 0x11F4);
+        if (nx) d = ((YsFormLevelEntry*)nx)->exp - ((YsSaveBattle*)sv)->field_11f4;
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x564, D_00373370, d);
         YS__MESSAGE__Sprintf(D_0035f0e4 + 0x584, D_00373370, lv + 2);
         break;
@@ -456,10 +459,10 @@ void Tz__CmStat__UpdateHelpList(void) {
         s32 j;
         for (j = 0; j < 10; j++) {
             s32 idx = i * 10 + j;
-            if (*(u32*)(D_0035f0e4 + 0x18) & (1 << idx)) {
+            if (((TzCmStatWork*)D_0035f0e4)->mask & (1 << idx)) {
                 u32 t;   // one scratch variable: first the item's sub-object, later the stat slot
                 u32 item = func_002891b8(sel, n);
-                ((Tex*)(item + 0x198))->v = func_00192048(((Item6*)*pt)[j].id);
+                ((Tex*)&((SpriteMsgData*)item)->field_198)->v = func_00192048(((Item6*)*pt)[j].id);
                 s32 k;
                 for (k = 0; k < 4; k++) cols[k] = D_00373500[((Item6*)*pt)[j].c].v;
                 anim_copy4(sel, n, cols, cols);
@@ -488,14 +491,14 @@ void Tz__CmStat__UpdateHelpList(void) {
         for (j = n; j < 10; j++) {
             u32 item = func_002891b8(sel, j);
             func_00138c10(item, D_0035ef6c);
-            *(u32*)(item + 0x198) = 0;
+            ((SpriteMsgData*)item)->field_198 = 0;
         }
         for (j = 0; j < 10; j++) {
-            if (!(*(u32*)(D_0035f0e4 + 0x18) & (1 << (i * 10 + j)))) {
+            if (!(((TzCmStatWork*)D_0035f0e4)->mask & (1 << (i * 10 + j)))) {
                 u32 p1 = base + (i * 10 + j) * 0x1B4 + 0x5EF0;
                 u32 p2 = base + (i * 10 + j) * 0x198 + 0x87D0;
                 func_00138c10(p1, D_0035ef6c);
-                *(u32*)(p1 + 0x198) = 0;
+                ((SpriteMsgData*)p1)->field_198 = 0;
                 u32 item = func_002891b8(sel, j);
                 func_0028dcc0(p1, item);
                 func_0028dcc0(p2, item);
@@ -990,7 +993,7 @@ s32 cmstat_sum_sheet_item_field7(u32 a) asm("cmstat_sum_sheet_item_field7");
 // Sums byte 7 of every enabled entry's record over the 80-entry list.
 s32 cmstat_sum_sheet_item_field7(u32 a) {
     u8* o = func_00281180(D_0035f010, a);
-    Ent267* p = (Ent267*)(*(u8**)(o + 580) + 84);
+    Ent267* p = (Ent267*)(((YsSheet*)o)->partram + 84);
     s32 sum = 0;
     for (s32 i = 79; i >= 0; i--) {
         u16 id = p->id;
@@ -1010,8 +1013,8 @@ s32 find_free_bit_index(s32 n) {  // find_free_bit_index
     s32 r = -1;
     s32 cnt = 0;
     u8* g = D_0035f0e4;
-    s32 base = *(s8*)(g + 32) * 10;
-    u32 bits = *(u32*)(g + 24);
+    s32 base = ((TzCmStatWork*)g)->page * 10;
+    u32 bits = ((TzCmStatWork*)g)->mask;
     for (s32 i = 0; i < 10; i++) {
         s32 b = base + i;
         if (bits & (1 << b)) {
@@ -1448,7 +1451,7 @@ void Tz__CmEquip__SetupTop(void) {
         Tz__Select__SetExOffset(D_0035f01c, i, 0, func_0023aa78(func_002891b8(D_0035f01c, i) + 24));
         func_00139620(func_002891b8(D_0035f01c, i));
         func_00138c10(func_002891b8(D_0035f01c, i), D_0035ef6c);
-        *(s32*)(func_002891b8(D_0035f01c, i) + 392) = -1;
+        *(s32*)&((Obj2DData*)func_002891b8(D_0035f01c, i))->field_188 = -1;  // s32 lvalue keeps the store order
         func_0028dcc0(func_002891b8(D_0035f01c, i), m);
         func_0028d980(q, v, D_0035ef68, D_0035ef64, D_0035f03c, func_00257140(0), -1, -1, 0);
         func_0028dcc0(q, func_002891b8(D_0035f01c, i));
@@ -1462,10 +1465,10 @@ void Tz__CmEquip__SetupTop(void) {
         func_00138c10(OBJ(m + 3376, i), D_0035ef6c);
         func_001395f8(OBJ(m + 3376, i));
         func_0028dcc0(OBJ(m + 3376, i), m);
-        *(s32*)(OBJ(m + 3376, i) + 432) = 2;
+        ((SpriteMsgData*)OBJ(m + 3376, i))->field_1b0 = 2;
     }
     lay = func_0023c4b8(func_0023f1b0(D_0035f03c), D_0035ef68);
-    img = func_00236ca8(*(s32*)(func_0023f1b0(D_0035f03c) + 40), D_0035ef64);
+    img = func_00236ca8(((TzLayoutHead*)func_0023f1b0(D_0035f03c))->field_28, D_0035ef64);
     v = func_00281f18(func_00257130());
     i = 9;
     if (v < 10) i = v;

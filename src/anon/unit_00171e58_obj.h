@@ -163,4 +163,18 @@ struct YsTrapBeltTask {
 };
 YS_TRAP_CHECK(YsTrapBeltTask, field_10, 0x10);
 
+// Entry returned by obj_list_insert (func_00173c70 sets the word at 0x24).
+struct YsTrapListEntry {
+    u8 pad_0x0[0x24];
+    u32 field_24;          // 0x24
+};
+YS_TRAP_CHECK(YsTrapListEntry, field_24, 0x24);
+
+// Record returned by signal_hook_get_or_add (func_001740b8 sets the byte at 0x30).
+struct YsTrapSignalHook {
+    u8 pad_0x0[0x30];
+    u8 field_30;           // 0x30
+};
+YS_TRAP_CHECK(YsTrapSignalHook, field_30, 0x30);
+
 #endif
