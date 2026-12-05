@@ -1,4 +1,5 @@
 #include "../../common/types.h"
+#include "../../anon/unit_0013fca8_structs.hpp"
 
 // dk::CannonCamera (0x1585e8-0x158708): the camera used while riding a cannon. It follows the
 // target with the normal object-camera radius code and has no data of its own.
@@ -27,7 +28,7 @@ void dk__CannonCamera__control(u8* p) {
     u8* pad = func_00167f18(0);
     f32 t = dk_vsync_func_frame_time;
     f32 r;
-    if (*(u64*)(pad + 8) & 0x20000) {
+    if (((ObjCamInput*)pad)->trig & 0x20000) {
         r = t;
         func_0013fd78(r, p, pad);
     } else {
@@ -35,12 +36,12 @@ void dk__CannonCamera__control(u8* p) {
     }
     r = dk__ObjCamera__getTargetYaw(p);
     f32 v = r;
-    *(f32*)(p + 0x50) = v;
-    *(f32*)(p + 0x4c) = v;
+    ((ObjCamData*)p)->field_50 = v;
+    ((ObjCamData*)p)->field_4c = v;
 }
 
 void dk__CannonCamera__update(u8* p) {
-    CcTarget* t = *(CcTarget**)(p + 68);
+    CcTarget* t = (CcTarget*)((ObjCamData*)p)->target;
     if (t->vt->IsValid(t)) dk__CannonCamera__control(p);
     dk__ObjCamera__setTargetFromObj(p);
     dk__ObjCamera__calcEyeTarget(p, p + 128, 0);
@@ -59,7 +60,7 @@ public:
 
 void CannonCamera::create(YS::OBJ*) {
     u8* cam = func_00140df0();
-    *(u32*)(cam + 64) = 8;
+    ((ObjCamData*)cam)->mode = 8;
     dk__ObjCamera__loadPreset(cam, 3);
 }
 

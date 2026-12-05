@@ -554,13 +554,10 @@ void kn_friend_push_action_history(u32 a0, u32 a1) asm("_Z29kn_friend_push_actio
 // 0010a800: moved to src/anon/unit_00109c30.cpp
 
 void kn_friend_push_action_history(u32 a0, u32 a1) {
-    // Left in raw form: the field form compiles 4 bytes shorter. History words at 0xc54/0xc58/0xc5c
-    // (FriendObj10b978::action_history, newest first).
-    u32 p = a0 + 8;
-    *(u32 *)(p + 3156) = *(u32 *)(p + 3152);
-    p = a0 + 4;
-    *(u32 *)(p + 3156) = *(u32 *)(p + 3152);
-    *(u32 *)(a0 + 3156) = a1;
+    // Shifts the action history (newest first) down one slot; the loop form keeps the retail code.
+    FriendObj10b978* f = (FriendObj10b978*)a0;
+    for (s32 i = 2; i > 0; i--) f->action_history[i] = f->action_history[i - 1];
+    f->action_history[0] = a1;
 }
 }  // namespace n0010ef28
 

@@ -88,9 +88,9 @@ void func_00198dc0(W1530_C* p) {
 }
 }  // namespace n00198d50
 
-void event_slot_set_se(void* self, s32 v) { *(s32*)((char*)self + 8) = v; }
+void event_slot_set_se(void* self, s32 v) { ((EVENT88*)self)->se = v; }
 
-void event_slot_set_bgm(void* self, s32 v) { *(s32*)((char*)self + 12) = v; }
+void event_slot_set_bgm(void* self, s32 v) { ((EVENT88*)self)->bgm = v; }
 
 EVENT88* YS__SIGNAL_HOOK__Search(s32 a, s32 b) asm("_Z23YS__SIGNAL_HOOK__Searchjjjj");
 
@@ -143,14 +143,13 @@ void YS__SIGNAL_HOOK__exec(EVENT88* o) {
 }
 
 s32 YS__SIGNAL_HOOK__SignalCall(EVENT88* e) {
-    u8* p = (u8*)e;
-    if (p[48]) return 1;
-    if (*(u32*)(p + 16)) {
-        YS__EVENT__Start(*(u32*)(p + 16), *(u32*)(p + 20), p + 52);
+    if (e->f30) return 1;
+    if (e->f10) {
+        YS__EVENT__Start(e->f10, e->f14, e->jmp.w);
         return 1;
     }
-    YS__JUMPER__exec(p + 52, 0);
-    return func_0019f060(p + 52);
+    YS__JUMPER__exec(e->jmp.w, 0);
+    return func_0019f060(e->jmp.w);
 }
 
 S36 YS__SIGNAL_HOOK__GetJumper(u32 a1) {

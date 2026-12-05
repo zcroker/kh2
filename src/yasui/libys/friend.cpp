@@ -1,6 +1,16 @@
 #include "../../common/types.h"
 #include "friend_obj.h"
 
+// YS::FRIEND vtable slots called from this file, by byte offset.
+struct YsFriendVt {
+    u8 pad_0x0[0x28];
+    u32 slot_28;  // 0x28 called by force_destroy
+    u8 pad_0x2c[0x28];
+    u32 slot_54;  // 0x54 called with (9, 0) by exec_damage
+};
+YS_FRIEND_CHECK(YsFriendVt, slot_28, 0x28);
+YS_FRIEND_CHECK(YsFriendVt, slot_54, 0x54);
+
 // YS::FRIEND (0x17d968-0x17e858): the party friends (Donald, Goofy, guests): construction, the two
 // friend slots, the per-frame AI hooks of the FRIEND vtable (retail data at 0x34ebc8) and the file's
 // static initialiser (the follow angle, 20 degrees). Incl. the never-written vtable entries 0x17dc38 and
@@ -456,7 +466,7 @@ void YS__FRIEND___OVR_exec_damage(u32 a0, u32 a1) {
         u32 v0 = count_div4_compare((u32)YS_FRIEND(s2)->sheet);  // count_div4_compare
         if (v0 != 0) {
             u32 t7 = YS_FRIEND(s2)->vt;
-            u32 fn = *(u32*)(t7 + 84);
+            u32 fn = ((YsFriendVt*)t7)->slot_54;
             ((void(*)(u32, u32, u32))fn)(s2, 9, 0);
         }
     }
@@ -667,7 +677,7 @@ void YS__FRIEND___OVR_force_destroy(u32 a0) {
     } while (s1 >= 0);
 
     u32 t6 = YS_FRIEND(s2)->vt;
-    u32 fn = *(u32*)(t6 + 40);
+    u32 fn = ((YsFriendVt*)t6)->slot_28;
     ((void(*)(u32))fn)(s2);
 
     YS__OBJ__destroy(s2);

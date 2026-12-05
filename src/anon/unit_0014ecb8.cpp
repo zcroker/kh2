@@ -718,17 +718,17 @@ u32 dk__INFORMATION__openHiTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) asm("_Z
 
 // 0014ddb0: moved to src/anon/unit_0014d680.cpp
 
+extern U250Root* dk_obj2d_heap asm("dk_obj2d_heap");
 u32 dk__INFORMATION__openHiTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
-    u32 b34 = 0x00340000;
     u32 s1 = a4;
     u32 s2 = a1;
     u32 s3 = a2;
     u32 s4 = a3;
     u32 s5 = a0;
 
-    u32 t = *(u32*)(b34 + 32640);
-    u32 obj = (u32)((U250Root*)t)->alloc;
-    u32 fn = *(u32*)(*(u32*)obj + 0);
+    U250Root* t = dk_obj2d_heap;
+    u32 obj = (u32)t->alloc;
+    u32 fn = **(u32**)obj;
     u32 s0 = ((u32 (*)(u32, u32, u32))fn)(obj, 6576, 0);
     dk__TIMER__ctor(s0);
     dk_timer_create_with_param(s0, s5, s2, s3, s4, s1);
@@ -2910,7 +2910,7 @@ void levelup_info_draw_entry_no_sub(u32 a0) {
 namespace n00152b50 {
 // 0x001cbe30: definition moved into src/anon/unit_001ca8e0.cpp
 
-/* 00152b50: three sub-inits; fields keep the store order, the c rmw goes through a cast */
+/* 00152b50: three sub-inits; fields keep the store order, the c rmw goes through a non-volatile cast */
 s32 func_001391c8(void*, s32, s32) asm("func_001391c8");
 typedef struct W2433_S { u32 a; volatile u32 b; volatile u32 c; volatile u32 d; volatile u32 e; } W2433_S;
 typedef struct W2433_B {
@@ -2919,9 +2919,9 @@ typedef struct W2433_B {
 /*TARGET 00152b50*/
 void dk__LEVELUP_INFO__create(W2433_B* p) asm("dk__LEVELUP_INFO__create");
 void dk__LEVELUP_INFO__create(W2433_B* p) {
-    { W2433_S* s1 = &p->s1; p->s1.a = 0; s1->b = 0; p->s1.c = 0; *(u32*)((u8*)s1 + 8) |= 1; s1->d = 0; p->s1.e = 0; }
-    { W2433_S* s2 = &p->s2; p->s2.a = 0; s2->b = 0; p->s2.c = 0; *(u32*)((u8*)s2 + 8) |= 1; s2->d = 0; p->s2.e = 0; }
-    { W2433_S* s3 = &p->s3; p->s3.a = 0; s3->b = 0; p->s3.c = 0; *(u32*)((u8*)s3 + 8) |= 1; s3->d = 0; p->s3.e = 0; }
+    { W2433_S* s1 = &p->s1; p->s1.a = 0; s1->b = 0; p->s1.c = 0; *(u32*)&s1->c |= 1; s1->d = 0; p->s1.e = 0; }
+    { W2433_S* s2 = &p->s2; p->s2.a = 0; s2->b = 0; p->s2.c = 0; *(u32*)&s2->c |= 1; s2->d = 0; p->s2.e = 0; }
+    { W2433_S* s3 = &p->s3; p->s3.a = 0; s3->b = 0; p->s3.c = 0; *(u32*)&s3->c |= 1; s3->d = 0; p->s3.e = 0; }
     func_001391c8(p, 9000, 0);
 }
 }  // namespace n00152b50

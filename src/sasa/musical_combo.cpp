@@ -147,8 +147,11 @@ struct W2023Self {
     u8 pad[864];
     W2023Ent e[2];
     u8 pad2[2968 - 864 - 2 * 848];
-    s32 b98;
+    s32 b98;    // 0xb98 set by func_00229e08
+    s32 gauge;  // 0xb9c b98 minus the func_00229e10 argument (not below 0), drawn by updateGauge
 };
+typedef char check_W2023Self_b98[(((u32)&((W2023Self*)0)->b98) == 0xb98) ? 1 : -1];
+typedef char check_W2023Self_gauge[(((u32)&((W2023Self*)0)->gauge) == 0xb9c) ? 1 : -1];
 
 void sa__MUSICAL_COMBO__createCircle(W2023Self* s, s32 i, u32 z1, u32 z2, f32 x)
 {
@@ -180,7 +183,7 @@ void sa__MUSICAL_COMBO__createCircle(W2023Self* s, s32 i, u32 z1, u32 z2, f32 x)
 }
 
 void sa__MUSICAL_COMBO__updateGauge(u8* a0) {
-    sa__MUSICAL_COMBO__createCircle((W2023Self*)a0, 1, 200, 0, (f32)*(s32*)(a0 + 2972));
+    sa__MUSICAL_COMBO__createCircle((W2023Self*)a0, 1, 200, 0, (f32)((W2023Self*)a0)->gauge);
 }
 
 void sa__MUSICAL_COMBO__update(void* p) {
@@ -205,12 +208,12 @@ void sa__MUSICAL_COMBO__close(u8* a0) {
     dk_Obj2D_leave(a0 + 2560);
 }
 
-void func_00229e08(u8* a0, s32 v) { *(s32*)(a0 + 2968) = v; }
+void func_00229e08(u8* a0, s32 v) { ((W2023Self*)a0)->b98 = v; }
 
 void func_00229e10(u8* a0, s32 v) {
-    s32 d = *(s32*)(a0 + 2968) - v;
+    s32 d = ((W2023Self*)a0)->b98 - v;
     if (d < 0) d = 0;
-    *(s32*)(a0 + 2972) = d;
+    ((W2023Self*)a0)->gauge = d;
 }
 
 }  // extern "C"

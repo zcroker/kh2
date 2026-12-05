@@ -23,9 +23,12 @@ struct Q10fb10 { u8 pad[8]; s32 n; };
 struct Ent10fb10;
 struct Who10fb10 { s32 dummy; };
 typedef s32 (Who10fb10::*Pick10fb10)(Ent10fb10*, Tgt10fb10*, s32*, s32);
+// The pointer-to-member as two words: the function (or vtable byte offset) and the this-delta,
+// doubled, with bit 0 set for a virtual function.
+struct PickRaw10fb10 { u32 fn; s32 delta; };
 struct Ent10fb10 {
     u32 flags;
-    Pick10fb10 pick;
+    union { Pick10fb10 pick; PickRaw10fb10 pick_raw; };
     u8 pad[4];
     Q10fb10* q;
     u8 pad2[16];
@@ -104,12 +107,12 @@ extern "C" s32 kn__Friend__emergencyAction(Cam10fb10* c)
             func_00190128(&t);
             s32 r;
             {
-                s32 d = *(s32*)((u8*)e + 8);
+                s32 d = e->pick_raw.delta;
                 u8* w;
                 PF10fb10 fn;
-                if (d & 1) { w = (u8*)c->who; u32 ix = *(u32*)((u8*)e + 4) >> 2; PF10fb10* vt = *(PF10fb10**)(w + (d >> 1)); fn = vt[ix]; }
+                if (d & 1) { w = (u8*)c->who; u32 ix = e->pick_raw.fn >> 2; PF10fb10* vt = *(PF10fb10**)(w + (d >> 1)); fn = vt[ix]; }
                 else { fn = *(PF10fb10*)((u8*)e + 4); w = (u8*)c->who; }
-                r = fn(w + (*(s32*)((u8*)e + 8) >> 1), e, &t, &score, 1);
+                r = fn(w + (e->pick_raw.delta >> 1), e, &t, &score, 1);
             }
             if (r && cnt < cap) {
                 { Cand10fb10* p = (Cand10fb10*)elem10fb10(tab, cnt, sizeof(Cand10fb10)); p->e = e; *(Tgt10fb10*)((u8*)&D_003a9298[0].t + off) = t; p->score = score; } cnt++; off += 28;
@@ -121,10 +124,10 @@ extern "C" s32 kn__Friend__emergencyAction(Cam10fb10* c)
             Tgt10fb10* tp = (Tgt10fb10*)elem10fb10(&T->t, k, sizeof(Cand10fb10));
             s32* ps = &D_003a9298[k].score;
             {
-                s32 d = *(s32*)((u8*)e + 8);
+                s32 d = e->pick_raw.delta;
                 u8* w;
                 PF10fb10 fn;
-                if (d & 1) { w = (u8*)c->who; u32 ix = *(u32*)((u8*)e + 4) >> 2; PF10fb10* vt = *(PF10fb10**)(w + (d >> 1)); fn = vt[ix]; }
+                if (d & 1) { w = (u8*)c->who; u32 ix = e->pick_raw.fn >> 2; PF10fb10* vt = *(PF10fb10**)(w + (d >> 1)); fn = vt[ix]; }
                 else { fn = *(PF10fb10*)((u8*)e + 4); w = (u8*)c->who; }
                 fn(w + (d >> 1), e, tp, ps, 0);
             }

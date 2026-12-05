@@ -1,5 +1,7 @@
 #include "../common/types.h"
 #include "unit_00180408_structs.hpp"
+#include "../yasui/libys/obj_obj.h"
+#include "../yasui/libys/areadata.h"
 
 // YS::MOTION, second part (0x180378-0x180f28): the rest of src/yasui/libys/motion.cpp from the capture
 // helper 0x180378 (this part needs strict aliasing, the first part does not). Effects
@@ -40,8 +42,8 @@ extern void (*yi_mcard_command_table[])(void);
 typedef s32 (*VFn2)(void*, s32);
 
 u32 ys_motion_get_motion_data(void* a0, void* a1) {
-    u8* v;
-    if (a1 && (v = (u8*)bar_find_nth(a1, 9, 0)) != 0) return *(u32*)(v + 8);  // entry_array_find_nth
+    BarEntry* v;
+    if (a1 && (v = (BarEntry*)bar_find_nth(a1, 9, 0)) != 0) return v->data;  // entry_array_find_nth
     return 0;
 }
 }  // namespace g41
@@ -514,19 +516,19 @@ void kn__IKAdjust__terminate(Slot180*) asm("kn__IKAdjust__terminate");
 
 // Fills buf with one slot per type-10 then type-11 child of the body, then terminates the list.
 void YS__MOTION__make_ik_adjust(Obj180* o, Slot180* buf) {
-    if (!o->active || (*(u32*)(o->body + 264) & 0x40000000)
-        || (!YS__OBJ__is_hit_bg(o->body) && !(*(u32*)(o->body + 1416) & 0x20))) {
+    if (!o->active || (((YsObj*)o->body)->flags_108 & 0x40000000)
+        || (!YS__OBJ__is_hit_bg(o->body) && !(((YsObj*)o->body)->flags_588 & 0x20))) {
         kn__IKAdjust__terminate(buf);
         return;
     }
     s32 n = 0;
     Ent180* e = 0;
     while ((e = func_0016bba8(o->body, 10, e)) != 0) {
-        kn__IKAdjust__set(&buf[n], *(u32*)(o->body + 2224), e->id, 0, 1, e->val);
+        kn__IKAdjust__set(&buf[n], ((YsObj*)o->body)->field_8b0, e->id, 0, 1, e->val);
         n++;
     }
     while ((e = func_0016bba8(o->body, 11, e)) != 0) {
-        kn__IKAdjust__set(&buf[n], *(u32*)(o->body + 2224), e->id, 1, 1, e->val);
+        kn__IKAdjust__set(&buf[n], ((YsObj*)o->body)->field_8b0, e->id, 1, 1, e->val);
         n++;
     }
     kn__IKAdjust__terminate(&buf[n]);

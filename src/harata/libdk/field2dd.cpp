@@ -1,4 +1,5 @@
 #include "field2dd.hpp"
+#include "../../yasui/libys/areadata.h"
 
 // dk::Field2DD (0x13a368-0x13a8b8): loads the field's 2D-demo files (field2d/<room>/...2dd)
 // and keeps their image/sequence tables.
@@ -61,9 +62,9 @@ void dk__Field2DD__restartCommand(void) {
     dk_field2dd_command_files.res = (u32)D_004193c0;
     dk_field2dd_command_files.count = bar_count_type(D_004193c0, 25);
     for (i = 0; i < dk_field2dd_command_files.count; i++) {
-        dk_field2dd_command_files.e[i].sqd = *(u32*)(bar_find_nth((void*)dk_field2dd_command_files.res, 25, i) + 8);
+        dk_field2dd_command_files.e[i].sqd = ((BarEntry*)bar_find_nth((void*)dk_field2dd_command_files.res, 25, i))->data;
         if (bar_find_nth((void*)dk_field2dd_command_files.res, 24, 0))
-            dk_field2dd_command_files.e[i].imd = *(u32*)(bar_find_nth((void*)dk_field2dd_command_files.res, 24, i) + 8);
+            dk_field2dd_command_files.e[i].imd = ((BarEntry*)bar_find_nth((void*)dk_field2dd_command_files.res, 24, i))->data;
         else
             dk_field2dd_command_files.e[i].imd = 0;
     }
@@ -153,9 +154,9 @@ void dk__Field2DD__initArea(void) {
     dk_field2dd_files.res = (u32)D_003b8bc0;
     dk_field2dd_files.count = bar_count_type(D_003b8bc0, 25);
     for (s32 i = 0; i < dk_field2dd_files.count; i++) {
-        dk_field2dd_files.e[i].sqd = *(u32*)(bar_find_nth((void*)dk_field2dd_files.res, 25, i) + 8);
+        dk_field2dd_files.e[i].sqd = ((BarEntry*)bar_find_nth((void*)dk_field2dd_files.res, 25, i))->data;
         if (bar_find_nth((void*)dk_field2dd_files.res, 24, 0))
-            dk_field2dd_files.e[i].imd = *(u32*)(bar_find_nth((void*)dk_field2dd_files.res, 24, i) + 8);
+            dk_field2dd_files.e[i].imd = ((BarEntry*)bar_find_nth((void*)dk_field2dd_files.res, 24, i))->data;
         else
             dk_field2dd_files.e[i].imd = 0;
     }

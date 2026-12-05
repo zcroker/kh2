@@ -81,14 +81,18 @@ U13FCA8_SIZE(ObjCamData, 0xe4);
 
 // Pad/stick input block passed to the camera controls.
 struct ObjCamInput {
-    u8 pad_0x0[0x2c];
+    u8 pad_0x0[0x8];
+    u64 trig;                   // 0x08 buttons pressed this frame (bit 0x20000 holds the radius)
+    u8 pad_0x10[0x1c];
     f32 field_2c;               // 0x2c stick/time scale
     f32 field_30;               // 0x30 stick axis
     f32 field_34;               // 0x34 stick axis
     u8 pad_0x38[4];
     f32 field_3c;               // 0x3c
 };
+U13FCA8_CHECK(ObjCamInput, trig, 0x8);
 U13FCA8_CHECK(ObjCamInput, field_2c, 0x2c);
+U13FCA8_SIZE(ObjCamInput, 0x40);
 U13FCA8_CHECK(ObjCamInput, field_3c, 0x3c);
 
 #endif

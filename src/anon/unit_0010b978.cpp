@@ -365,6 +365,8 @@ namespace n0010c850 {
 void kn__Friend___OVR__destroy(u8* a0) asm("_Z25kn__Friend___OVR__destroyPh");
 // 0010a580: moved to src/anon/unit_00109c30.cpp
 
+// The observers' vtables: slot 1 (+4) is called on destroy.
+struct ObsVt10b978 { u32 slot_0; u32 slot_4; };
 void kn__Friend___OVR__destroy(u8* a0) {
     u8* s0 = a0;
     FriendObj10b978* f = (FriendObj10b978*)s0;
@@ -372,7 +374,7 @@ void kn__Friend___OVR__destroy(u8* a0) {
     u32 p = (u32)f->obj_observer;
     if (p != 0) {
         u32 vtbl = *(u32*)p;
-        u32 fn = *(u32*)(vtbl + 4);
+        u32 fn = ((ObsVt10b978*)vtbl)->slot_4;
         ((void (*)(u32))fn)(p);
         f->obj_observer = 0;
     }
@@ -380,7 +382,7 @@ void kn__Friend___OVR__destroy(u8* a0) {
     p = (u32)f->effect_observer;
     if (p != 0) {
         u32 vtbl = *(u32*)p;
-        u32 fn = *(u32*)(vtbl + 4);
+        u32 fn = ((ObsVt10b978*)vtbl)->slot_4;
         ((void (*)(u32))fn)(p);
         f->effect_observer = 0;
     }
@@ -388,7 +390,7 @@ void kn__Friend___OVR__destroy(u8* a0) {
     p = (u32)f->field_b60;
     if (p != 0) {
         u32 vtbl = *(u32*)p;
-        u32 fn = *(u32*)(vtbl + 4);
+        u32 fn = ((ObsVt10b978*)vtbl)->slot_4;
         ((void (*)(u32))fn)(p);
         f->field_b60 = 0;
     }
@@ -431,7 +433,9 @@ struct Vec4 {
 } __attribute__((aligned(16)));
 void YS__OBJ__prepare_jump(void*, Vec4) asm("YS__OBJ__prepare_jump");
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
-static inline bool stateIsOne(u8* c) { return *(s32*)(c + 4) == 1; }
+// The friend's personality controller (ctl): the word at +4 is its state.
+struct Ctl10b978 { u32 field_0; s32 state; };
+static inline bool stateIsOne(u8* c) { return ((Ctl10b978*)c)->state == 1; }
 /*TARGET 0010c940*/
 // 0010c940
 void kn__Friend__jump(u8* p, s32 n, f32 t) asm("kn__Friend__jump");
@@ -505,13 +509,15 @@ namespace n0010cae8 {
 struct W2031_V5 { s32 v[5]; };
 /*TARGET 0010cae8*/
 void kn__Friend__setCommandAttack(u8* a0, u8* a1) asm("kn__Friend__setCommandAttack");
+// Command attack data: the word at +8 is tested, then its low byte is kept.
+struct CmdAtk10b978 { u32 field_0; u32 field_4; union { s32 field_8; u8 field_8_b; }; };
 void kn__Friend__setCommandAttack(u8* a0, u8* a1) {
     FriendObj10b978* f = (FriendObj10b978*)a0;
     f->field_c30 = 1;
     f->cmd_target = f->target;
     f->field_b78 = 0;
     f->field_c68 = a1;
-    if (f->sheet_s != 0 && *(s32*)(a1 + 8) != 0) f->field_c35 = a1[8];
+    if (f->sheet_s != 0 && ((CmdAtk10b978*)a1)->field_8 != 0) f->field_c35 = ((CmdAtk10b978*)a1)->field_8_b;
     else f->field_c35 = 0;
 }
 }  // namespace n0010cae8
