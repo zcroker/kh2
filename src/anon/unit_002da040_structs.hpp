@@ -109,6 +109,38 @@ HM_CHECK(HmPlayer, field_bfc, 0xbfc);
 HM_CHECK(HmPlayer, field_c05, 0xc05);
 HM_CHECK(HmPlayer, pos_hist, 0xca0);
 
+// Ti::MGHachimitsu settings block returned by func_002d73f0.
+struct HmCfg {
+    u8 pad_0x00[0xc];
+    f32 near;            // 0x0c, reach radius without a target
+    f32 far;             // 0x10, reach radius with a target
+    u8 pad_0x14[0x14];
+    f32 field_28;        // 0x28
+    f32 field_2c;        // 0x2c, angle
+    f32 field_30;        // 0x30, horizontal speed of the po
+    f32 field_34;        // 0x34, copied to HmPo::field_bf0 on a hit
+    u8 pad_0x38[0x8];
+    f32 field_40;        // 0x40
+};
+HM_CHECK(HmCfg, near, 0xc);
+HM_CHECK(HmCfg, field_28, 0x28);
+HM_CHECK(HmCfg, field_34, 0x34);
+HM_CHECK(HmCfg, field_40, 0x40);
+
+// Ti::MGHachimitsu (the current minigame, ti_mini_game_current; partial).
+struct HmGame {
+    u8 pad_0x00[0x98];
+    s32 field_98;        // 0x98, 1: func_001d86a0 is called after a hit
+};
+HM_CHECK(HmGame, field_98, 0x98);
+
+// Collision record returned by YS__OBJ__search_collision.
+struct HmColl {
+    u8 pad_0x00[0x10];
+    s16 radius;          // 0x10
+};
+HM_CHECK(HmColl, radius, 0x10);
+
 // Ti::MGJump settings block returned by func_002dc7c8.
 struct MgJumpCfg {
     f32 field_0;         // 0x00

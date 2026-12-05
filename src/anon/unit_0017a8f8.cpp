@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 
 // 0x17a8f8-0x17bf40: the small file after YS::PLAYER: base-class methods used by the vtables at 0x34eb58/
 // 0x34eb88 (0x17a8f8, 0x17a938) and helpers with a function-local static (guard 0x1c60500, object
@@ -96,15 +97,21 @@ Q16* YS__ACTION__calc_movement(Q16* out) {
 
 // 0017a9e8 (src/anon/batch_w82.cpp)
 namespace b3 {
-extern u8* ys_pref_player asm("ys_pref_player");
+// ys_pref_player tuning record (only the field read here).
+struct PrefPlayer17 { u8 pad_0x0[0x44]; f32 field_44; };
+typedef char check_PrefPlayer17_44[(offsetof(PrefPlayer17, field_44) == 0x44) ? 1 : -1];
+// Hit record passed to YS__ACTION__blow.
+struct BlowHit { u8 pad_0x0[8]; u32 flags; };
+typedef char check_BlowHit_flags[(offsetof(BlowHit, flags) == 0x8) ? 1 : -1];
+extern PrefPlayer17* ys_pref_player asm("ys_pref_player");
 union FU82 { f32 f; u32 u; };
-void func_0016bd60(u8*, s32) asm("func_0016bd60");
-static inline bool Reacts0017(u8* a1) { return (*(u32*)(*(u8**)(a1 + 12) + 8) & 2) || (*(u32*)(a1 + 352) & 0x40); }
+void func_0016bd60(YsObj*, s32) asm("func_0016bd60");
+static inline bool Reacts0017(YsObj* a1) { return (((BlowHit*)a1->ctl)->flags & 2) || (a1->flags_160 & 0x40); }
 
 // Picks the reaction motion for the hit described by a0.
-void YS__ACTION__blow(u8* a0, u8* a1)
+void YS__ACTION__blow(BlowHit* a0, YsObj* a1)
 {
-    u32 f = *(u32*)(a0 + 8);
+    u32 f = a0->flags;
     if (f & 0x20) {
         func_0016bd60(a1, 21);
     } else if (f & 0x1000) {
@@ -112,14 +119,14 @@ void YS__ACTION__blow(u8* a0, u8* a1)
     } else {
         bool x = Reacts0017(a1);
         if (x) {
-            ((FU82*)(a1 + 36))->f *= *(f32*)(ys_pref_player + 68);
-            if (*(u32*)(a0 + 8) & 0x400) func_0016bd60(a1, 33);
+            ((FU82*)&a1->vel[1])->f *= ys_pref_player->field_44;
+            if (a0->flags & 0x400) func_0016bd60(a1, 33);
             else func_0016bd60(a1, 8);
         } else {
             func_0016bd60(a1, 4);
         }
     }
-    *(u32*)(a1 + 252) = *(u32*)(a1 + 340);
+    a1->field_fc = a1->motion_id;
 }
 }  // namespace b3
 

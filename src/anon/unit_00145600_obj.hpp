@@ -12,7 +12,7 @@ struct OdfNode {
     OdfNode* next;        // 0x110 next node in the same slot
     u8 pad_0x114[0x118 - 0x114];
     u16 slot;             // 0x118 index into OctDrawFile::slots
-    u8 pad_0x11a[0x11c - 0x11a];
+    u16 field_11a;        // 0x11a
     u16 draw_index;       // 0x11c position in OctDrawFile::draw_list
 };
 typedef char check_odfn_flags[(offsetof(OdfNode, flags) == 0xf8) ? 1 : -1];

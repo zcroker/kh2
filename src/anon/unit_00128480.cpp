@@ -2,6 +2,7 @@
 // In the expression evaluator (0x129060) case 15/43 sits right after case 14, as the retail literal
 // order shows (60.0f is pooled before 1.0f).
 #include "../common/types.h"
+#include <stddef.h>
 #include <stdarg.h>
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
@@ -235,9 +236,9 @@ void kn__MotionPrototype0__setFcurveValue(Obj128b38* o, Out128b38* out, f32 t) {
     for (s32 i = 0; i < n; i++, k++) {
         f32 v = kn__MotionPrototype0__calcFcurveValue(o, k, s0, s1, t);
         switch (k->ch) {
-        case 0: case 1: case 2: { u8* q = (u8*)m + k->idx * 64; s32 j = (k->ch) * 4; *(f32*)(q + j + 16) = v; } break;
-        case 3: case 4: case 5: { u8* q = (u8*)m + k->idx * 64; s32 j = k->ch - 3; s32 j4 = j * 4; *(f32*)(q + j4 + 32) = v; } break;
-        case 6: case 7: case 8: { u8* q = (u8*)m + k->idx * 64; s32 j = k->ch - 6; s32 j4 = j * 4; *(f32*)(q + j4 + 48) = v; } break;
+        case 0: case 1: case 2: { u8* q = (u8*)m[k->idx].m[1]; s32 j = (k->ch) * 4; *(f32*)(q + j) = v; } break;
+        case 3: case 4: case 5: { u8* q = (u8*)m[k->idx].m[2]; s32 j = k->ch - 3; s32 j4 = j * 4; *(f32*)(q + j4) = v; } break;
+        case 6: case 7: case 8: { u8* q = (u8*)m[k->idx].m[3]; s32 j = k->ch - 6; s32 j4 = j * 4; *(f32*)(q + j4) = v; } break;
         }
     }
 }
@@ -346,9 +347,17 @@ void kn__MotionPrototype0__getCnsPos(W1888eC* ctx, W1888eP* pose, s32 i, s32 j, 
 
 // 00129008 (was src/anon/auto80_199_queue.cpp)
 namespace n00129008 {
+// Constraint record read by getCnsPos_2.
+struct CnsRec {
+    u8 type;        // 0x0 5: field_6 is passed on
+    u8 pad_0x1[3];
+    u16 field_4;    // 0x4
+    u16 field_6;    // 0x6
+};
+typedef char check_CnsRec_field_6[(offsetof(CnsRec, field_6) == 0x6) ? 1 : -1];
 /*TARGET 00129008*/
-u32 kn__MotionPrototype0__getCnsPos_2(u32 a0, u32 a1, u8* a2, u32 a3, u32 a4, u32 a5) asm("_Z33kn__MotionPrototype0__getCnsPos_2jjPhjjj");
-u32 kn__MotionPrototype0__getCnsPos_2(u32 a0, u32 a1, u8* a2, u32 a3, u32 a4, u32 a5) {
+u32 kn__MotionPrototype0__getCnsPos_2(u32 a0, u32 a1, CnsRec* a2, u32 a3, u32 a4, u32 a5) asm("_Z33kn__MotionPrototype0__getCnsPos_2jjPhjjj");
+u32 kn__MotionPrototype0__getCnsPos_2(u32 a0, u32 a1, CnsRec* a2, u32 a3, u32 a4, u32 a5) {
     u32 t3 = a3;
     u32 t5 = a4;
     u32 t4 = a5;
@@ -358,13 +367,13 @@ u32 kn__MotionPrototype0__getCnsPos_2(u32 a0, u32 a1, u8* a2, u32 a3, u32 a4, u3
     u32 out_a5 = t5;
     u32 out_a6 = t4;
 
-    if (*(u8*)(a2 + 0) == 5) {
-        out_a3 = *(u16*)(a2 + 6);
-        a2 = (u8*)(u32)(*(u16*)(a2 + 4));
+    if (a2->type == 5) {
+        out_a3 = a2->field_6;
+        a2 = (CnsRec*)(u32)a2->field_4;
         return kn__MotionPrototype0__getCnsPos(a0, a1, (u32)a2, out_a3, out_a4, out_a5, out_a6);
     }
 
-    a2 = (u8*)(u32)(*(u16*)(a2 + 4));
+    a2 = (CnsRec*)(u32)a2->field_4;
     return kn__MotionPrototype0__getCnsPos(a0, a1, (u32)a2, out_a3, out_a4, out_a5, out_a6);
 }
 }  // namespace n00129008

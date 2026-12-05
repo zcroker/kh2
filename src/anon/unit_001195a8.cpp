@@ -6,43 +6,54 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
+#include "../yasui/libys/party_obj.h"
+
+// kn::Stitch personality (fields read by kn__Stitch__end_limit).
+struct KnStitch {
+    u8 pad_0x0[4];
+    u32 owner;              // 0x004
+    u8 pad_0x8[0x778];
+    u8 shadow_shown[3];     // 0x780 player, then the two child objects: shadow was shown before the limit
+};
+typedef char check_KnStitch_owner[(offsetof(KnStitch, owner) == 0x4) ? 1 : -1];
+typedef char check_KnStitch_shadow_shown[(offsetof(KnStitch, shadow_shown) == 0x780) ? 1 : -1];
 
 // 001195a8 (was src/anon/batch_w100.cpp)
 namespace n001195a8 {
 void* func_0010c778(u32) asm("func_0010c778");
 void func_00135aa0(void*) asm("func_00135aa0");
-u8* func_00111e38(u32) asm("func_00111e38");
-void YS__OBJ__detach_camera(u8*) asm("YS__OBJ__detach_camera");
-void YS__OBJ__show_shadow(u8*) asm("YS__OBJ__show_shadow");
-void func_001c0e60(u8*) asm("func_001c0e60");
-u32 func_001762c0(u8*, s32) asm("func_001762c0");
-void YS__OBJ__attach(u8*, u8*, u32, u32) asm("YS__OBJ__attach");
-void func_0016bd60(u8*, u32) asm("func_0016bd60");
+YsPartyObj* func_00111e38(u32) asm("func_00111e38");
+void YS__OBJ__detach_camera(YsObj*) asm("YS__OBJ__detach_camera");
+void YS__OBJ__show_shadow(YsObj*) asm("YS__OBJ__show_shadow");
+void func_001c0e60(YsObj*) asm("func_001c0e60");
+u32 func_001762c0(YsObj*, s32) asm("func_001762c0");
+void YS__OBJ__attach(YsObj*, YsObj*, u32, u32) asm("YS__OBJ__attach");
+void func_0016bd60(YsObj*, u32) asm("func_0016bd60");
 void YS__STDOBJ__reset_special_command(u32) asm("YS__STDOBJ__reset_special_command");
 void func_00112778(u32, u32) asm("func_00112778");
 /*TARGET 001195a8*/
-void kn__Stitch__end_limit(u8* w) asm("kn__Stitch__end_limit");
-void kn__Stitch__end_limit(u8* w) {
-    u8* pl;
+void kn__Stitch__end_limit(KnStitch* w) asm("kn__Stitch__end_limit");
+void kn__Stitch__end_limit(KnStitch* w) {
+    YsPartyObj* pl;
     s32 i;
-    func_00135aa0(func_0010c778(*(u32*)(w + 4)));
+    func_00135aa0(func_0010c778(w->owner));
     pl = func_00111e38(0);
-    *(u32*)(pl + 1688) = 0;
-    *(f32*)(pl + 60) = 1.0f;
+    pl->field_698 = 0;
+    pl->scale = 1.0f;
     YS__OBJ__detach_camera(pl);
-    if (w[1920]) YS__OBJ__show_shadow(pl);
+    if (w->shadow_shown[0]) YS__OBJ__show_shadow(pl);
     for (i = 0; i < 2; i++) {
-        u8* m = ((u8**)(pl + 2808))[i];
+        YsObj* m = (YsObj*)pl->field_af8[i];
         if (!m) continue;
         YS__OBJ__detach_camera(m);
         func_001c0e60(m);
         YS__OBJ__attach(m, pl, func_001762c0(pl, i), 0);
-        *(u32*)(m + 1688) = 0;
-        if (*(u8*)(i + (u32)w + 1921)) YS__OBJ__show_shadow(m);
+        m->field_698 = 0;
+        if (w->shadow_shown[1 + i]) YS__OBJ__show_shadow(m);
     }
     func_0016bd60(pl, 0);
-    YS__STDOBJ__reset_special_command(*(u32*)(w + 4));
-    func_00112778(*(u32*)(w + 4), 0);
+    YS__STDOBJ__reset_special_command(w->owner);
+    func_00112778(w->owner, 0);
 }
 }  // namespace n001195a8
 

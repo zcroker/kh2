@@ -66,14 +66,12 @@ static inline void ViewInit(u8* p, u32 a, u32 b) {
     u32 s = func_001a9420(p + 44);
     kn__ModelObj__setChunkList(w->model, s);
     w->draw.field_24 = s;
-    // w->draw.color[0..3], w->draw.field_20 and w->draw.flags; written through p because the
-    // field form schedules these stores differently.
-    *(u8*)(p + 408) = 0x80;
-    *(u8*)(p + 409) = 0x80;
-    *(u8*)(p + 410) = 0x80;
-    *(f32*)(p + 432) = 80000.0f;
-    *(u32*)(p + 400) |= 2;
-    *(u8*)(p + 411) = 0xff;
+    w->draw.fog_color[0] = 0x80;
+    w->draw.fog_color[1] = 0x80;
+    w->draw.fog_color[2] = 0x80;
+    *(f32*)&w->draw.field_20 = 80000.0f;
+    w->draw.flags |= 2;
+    w->draw.field_b = 0xff;
     kn__Projection__set(p + 80, 512.0f, 0.799999952f, 0.866666615f, 2048.0f, 2048.0f, 1.0f, 16770000.0f, 1.0f, 4000000.0f, 256.0f, 208.0f);
     kn__Projection__calcMatrix(p + 80);
     fmatrix_set_identity(p + 336);

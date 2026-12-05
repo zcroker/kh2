@@ -174,7 +174,7 @@ static inline f32 vlen(const Vec4* v) {
 extern void* ti_mini_game_current asm("ti_mini_game_current");
 void* func_002d9210(void*) asm("func_002d9210");
 s32 func_001c0cd8(void*) asm("func_001c0cd8");
-u8* func_0016bc20c(void*, s32, s32) asm("YS__OBJ__search_collision");
+HmColl* func_0016bc20c(void*, s32, s32) asm("YS__OBJ__search_collision");
 Vec4* func_0016c028b(void*) asm("YS__OBJ__get_pos");
 /*TARGET 002da308*/
 // Is p within the target's radius?
@@ -185,7 +185,7 @@ bool Ti__MGHachimitsuPlayer__is_gopher_ready(u8* p) {
     if (!v) return false;
     if (func_001c0cd8(v)) return false;
     u8* pos = p + 1344;
-    f32 r = *(s16*)(func_0016bc20c(v, 5, -1) + 16);
+    f32 r = func_0016bc20c(v, 5, -1)->radius;
     Vec4* q = func_0016c028b(v);
     Vec4 d;
     vsub(&d, pos, q);
@@ -1524,7 +1524,7 @@ s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__OBJ__set_xyzrot(u8*, f32*) asm("YS__OBJ__set_xyzrot");
 void func_0016ace0(u8*, f32*) asm("func_0016ace0");
 s32 Ti__MGHachimitsu__check_collision(u8*, u8*, u8*, u8*) asm("Ti__MGHachimitsu__check_collision");
-u8* func_002d73f0(u8*) asm("func_002d73f0");
+HmCfg* func_002d73f0(u8*) asm("func_002d73f0");
 void func_001d86a0(s32, s32) asm("func_001d86a0");
 union UF { f32 f; s32 i; u8 c; };
 /*TARGET 002dbb88*/
@@ -1548,8 +1548,8 @@ void Ti__MGHachimitsuPo___OVR_post_exec(u8* a0) {
     if (!s) return;
     if (Ti__MGHachimitsu__check_collision(s, a0, (u8*)po->field_b20, (u8*)po->field_b60) <= 0) return;
     po->field_b1c = po->horizontal_pos < 0.0f;
-    ((UF*)&po->field_bf0)->f = *(f32*)(func_002d73f0(s) + 0x34);
-    if (*(s32*)(s + 0x98) == 1) func_001d86a0(-1, 0);
+    ((UF*)&po->field_bf0)->f = func_002d73f0(s)->field_34;
+    if (((HmGame*)s)->field_98 == 1) func_001d86a0(-1, 0);
 }
 }  // namespace n002dbb88
 
@@ -1702,7 +1702,7 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 func_001c0cd8(void) asm("func_001c0cd8");
 V287* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
-u8* func_002d73f0(u8*) asm("func_002d73f0");
+HmCfg* func_002d73f0(u8*) asm("func_002d73f0");
 /*TARGET 002dbf50*/
 f32 Ti__MGHachimitsuPo__get_horizontal_pos(u8* a0) asm("Ti__MGHachimitsuPo__get_horizontal_pos");
 f32 Ti__MGHachimitsuPo__get_horizontal_pos(u8* a0) {
@@ -1723,7 +1723,7 @@ f32 Ti__MGHachimitsuPo__get_horizontal_pos(u8* a0) {
     if (po->separate_blow) {
         po->horizontal_pos = r.x + po->field_bd0 * dk_vsync_func_frame_time;
     } else if (po->field_bf0 > r.y) {
-        f32 s = *(f32*)(func_002d73f0(cam) + 48);
+        f32 s = func_002d73f0(cam)->field_30;
         f32 dt = dk_vsync_func_frame_time;
         po->horizontal_pos = r.x + (po->field_b1c ? s : -s) * dt;
         po->field_bf0 -= dk_vsync_func_frame_time;
@@ -2878,16 +2878,16 @@ void Ti__LFlag__set(void *, s32, s32) asm("Ti__LFlag__set");
 /*TARGET 002dd530*/
 void Ti__MGJump__start_special_mode(W1794_S0 *arg0, s32 arg1) asm("Ti__MGJump__start_special_mode");
 void Ti__MGJump__start_special_mode(W1794_S0 *arg0, s32 arg1) {
-    u8 *p;
+    HmObj *p;
     arg0->a = arg1;
     arg0->b = 0;
     arg0->c = 0;
     arg0->e = 1;
     p = 0;
     arg0->d = -1.0f;
-    while ((p = (u8*)YS__OBJ__Each(p)) != 0) {
-        if ((*(s32*)(p + 0x588) & 0x08000000) && func_0019c768(p) == 0 && func_0016a060(p) == 0x16) {
-            Ti__LFlag__set(p + 0xAF0, 4, 0);
+    while ((p = (HmObj*)YS__OBJ__Each(p)) != 0) {
+        if ((p->flags_588 & 0x08000000) && func_0019c768(p) == 0 && func_0016a060(p) == 0x16) {
+            Ti__LFlag__set(p->lflag, 4, 0);
         }
     }
 }

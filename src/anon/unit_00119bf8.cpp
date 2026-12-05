@@ -13,6 +13,19 @@
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
 #include "../kn/fmatrix.hpp"
+#include <stddef.h>
+
+// kn::Genie (a kn::FriendPersonality with its own vtables).
+struct KnGenie {
+    u32 vt;          // 0x00 kn_genie_vtable
+    u32 owner;       // 0x04 object handed to func_00194108 / func_001940f0
+    u32 field_8;     // 0x08
+    u32 field_c;     // 0x0c set to 2 by the constructor
+    u32 vt2;         // 0x10 D_00347728
+    s32 form;        // 0x14 current form (kn__Genie__changeForm)
+};
+typedef char check_KnGenie_vt2[(offsetof(KnGenie, vt2) == 0x10) ? 1 : -1];
+typedef char check_KnGenie_form[(offsetof(KnGenie, form) == 0x14) ? 1 : -1];
 
 // ---- 00119bf8 gap: C2 copy of the ctor after it
 namespace n00119bf8 {
@@ -26,10 +39,10 @@ u32 func_00119bf8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     u32 r15 = (u32)&D_00347728;
     u32 r14 = (u32)&D_00340000;
-    *(volatile u32*)(r16 + 16) = r15;
+    ((volatile KnGenie*)r16)->vt2 = r15;
     r14 = (u32)&kn_genie_vtable;
     *(u32*)r16 = r14;
-    *(volatile u32*)(r16 + 12) = 2;
+    ((volatile KnGenie*)r16)->field_c = 2;
     return r2;
 }
 }  // namespace n00119bf8
@@ -155,14 +168,14 @@ extern E6 D_00347770[6] asm("D_00347770");
 void func_00194108(u32, s16) asm("func_00194108");
 void func_001940f0(u32, s16) asm("func_001940f0");
 void YS__SUMMON__set_tink_id(s32) asm("YS__SUMMON__set_tink_id");
-void kn__Genie__changeForm(u8* p, s32 v) asm("kn__Genie__changeForm");
-void kn__Genie__changeForm(u8* p, s32 v)
+void kn__Genie__changeForm(KnGenie* p, s32 v) asm("kn__Genie__changeForm");
+void kn__Genie__changeForm(KnGenie* p, s32 v)
 {
-    *(s32*)(p + 20) = v;
+    p->form = v;
     s32 i;
-    for (i = 0; i < 6; i++) func_00194108(*(u32*)(p + 4), D_00347770[i].c);
+    for (i = 0; i < 6; i++) func_00194108(p->owner, D_00347770[i].c);
     for (i = 0; i < 6; i++)
-        if (*(s32*)(p + 20) == D_00347770[i].a) { func_001940f0(*(u32*)(p + 4), D_00347770[i].c); break; }
+        if (p->form == D_00347770[i].a) { func_001940f0(p->owner, D_00347770[i].c); break; }
     YS__SUMMON__set_tink_id(i + 1);
 }
 }  // namespace n00119e60
@@ -171,11 +184,11 @@ void kn__Genie__changeForm(u8* p, s32 v)
 namespace n00119f08 {
 struct E6_347770 { s16 key; s16 val; s16 pad; };
 extern E6_347770 D_00347770[6] asm("D_00347770");
-s32 kn__Genie__getLimitCommand(u8* p) asm("kn__Genie__getLimitCommand");
-s32 kn__Genie__getLimitCommand(u8* p) {
+s32 kn__Genie__getLimitCommand(KnGenie* p) asm("kn__Genie__getLimitCommand");
+s32 kn__Genie__getLimitCommand(KnGenie* p) {
     E6_347770* e = D_00347770;
     do {
-        if (*(s32*)(p + 0x14) == e->key) return e->val;
+        if (p->form == e->key) return e->val;
         e++;
     } while ((s32)e < (s32)(D_00347770 + 6));
     return 0;

@@ -3,6 +3,22 @@
 
 #include "../../common/types.h"
 #include "../../anon/auto80_199_queue_decls.hpp"
+#include "obj_obj.h"
+
+// Command record passed to YS__SACRIFICE__GetCommandStatus.
+struct YsSacCmd {
+    u16 field_0;     // 0x0
+    u16 kind;        // 0x2 4: form, 72: summon
+    s16 arg;         // 0x4 form number when kind is 4
+};
+YS_OBJ_CHECK(YsSacCmd, arg, 0x4);
+
+// Record returned by get_data_1c7cc10.
+struct YsSacData {
+    u8 pad_0x0[0x10];
+    u16 friend_id[0];   // 0x10 indexed by the member number (passed to YS__FRIEND__AppearNearPlayer)
+};
+YS_OBJ_CHECK(YsSacData, friend_id, 0x10);
 
 // Globals reached by address (symbols for the shiftable build).
 extern u32 SR_00351f30 asm("D_00351f30");
@@ -37,12 +53,12 @@ extern s32 D_00351f30 asm("D_00351f30");
 extern u32 D_01d49980[] asm("D_01d49980");
 void YS__SACRIFICE__StartPart(void* a, f32 f) asm("_Z24YS__SACRIFICE__StartPartPvf");
 void YS__SACRIFICE__StartPart(void* a, f32 f) {
-    u8* s0 = (u8*)func_0017e668();
+    YsObj* s0 = (YsObj*)func_0017e668();
     if (YS__OBJ__is_exist(s0)) {
-        if (!(*(volatile u32*)(s0 + 2040) & 0x10)) {
-            YS__FADE__start((u32)(s0 + 2092), 1.0f, 0.0f, f);
+        if (!(*(volatile u32*)&s0->flags_7f8 & 0x10)) {
+            YS__FADE__start((u32)s0->fade_82c_bytes, 1.0f, 0.0f, f);
         }
-        *(u32*)(s0 + 2040) |= 0x10;
+        s0->flags_7f8 |= 0x10;
     }
     D_01d49980[D_00351f30++] = (u32)YS__MEMBER__PartToMemberPart(a);                  
 }
@@ -147,12 +163,12 @@ s32 YS__SACRIFICE__CanSummon(void) {
 namespace n001c9b38 {
 int YS__SACRIFICE__CanSummon(void*) asm("YS__SACRIFICE__CanSummon");
 int YS__SACRIFICE__GetFormStatus(int) asm("YS__SACRIFICE__GetFormStatus");
-int YS__SACRIFICE__GetCommandStatus(u8* p) asm("YS__SACRIFICE__GetCommandStatus");
-int YS__SACRIFICE__GetCommandStatus(u8* p) {
+int YS__SACRIFICE__GetCommandStatus(YsSacCmd* p) asm("YS__SACRIFICE__GetCommandStatus");
+int YS__SACRIFICE__GetCommandStatus(YsSacCmd* p) {
     int r;
-    switch (*(u16*)(p + 2)) {
+    switch (p->kind) {
     case 4:
-        return YS__SACRIFICE__GetFormStatus(*(s16*)(p + 4));
+        return YS__SACRIFICE__GetFormStatus(p->arg);
     case 72:
         r = 2;
         if (!YS__SACRIFICE__CanSummon(p)) goto out;
@@ -199,26 +215,26 @@ extern s32 ys_player asm("ys_player");
 s32 YS__OBJ__is_exist(s32) asm("YS__OBJ__is_exist");
 void* func_001a8bd0(s32) asm("func_001a8bd0");
 s32 get_bits5_at(void*, s32) asm("get_bits5_at");
-u8* get_data_1c7cc10(void) asm("get_data_1c7cc10");
-u8* YS__FRIEND__AppearNearPlayer(u16, s32, f32, f32, f32) asm("YS__FRIEND__AppearNearPlayer");
+YsSacData* get_data_1c7cc10(void) asm("get_data_1c7cc10");
+YsObj* YS__FRIEND__AppearNearPlayer(u16, s32, f32, f32, f32) asm("YS__FRIEND__AppearNearPlayer");
 void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
-u8* YS__SACRIFICE__Return(s32 a0) asm("YS__SACRIFICE__Return");
-u8* YS__SACRIFICE__Return(s32 a0) {
+YsObj* YS__SACRIFICE__Return(s32 a0) asm("YS__SACRIFICE__Return");
+YsObj* YS__SACRIFICE__Return(s32 a0) {
     void* m;
     s32 i;
-    u8* r;
+    YsObj* r;
     if (YS__OBJ__is_exist(ys_player) == 0) return 0;
     m = func_001a8bd0(-1);
     for (i = 1; i < 3; i++) {
         if (get_bits5_at(m, i) == a0) break;
     }
     if (i >= 3) return 0;
-    r = YS__FRIEND__AppearNearPlayer(*(u16*)(get_data_1c7cc10() + a0 * 2 + 16), 0, 100.0f, 200.0f, 300.0f);
+    r = YS__FRIEND__AppearNearPlayer(get_data_1c7cc10()->friend_id[a0], 0, 100.0f, 200.0f, 300.0f);
     if (r != 0) {
-        if (!(*(u32*)(r + 2040) & 0x10)) {
+        if (!(r->flags_7f8 & 0x10)) {
             f32 c = 15.0f;
             f32 b = 1.0f;
-            YS__FADE__start(r + 2092, 0.0f, b, c);
+            YS__FADE__start(r->fade_82c_bytes, 0.0f, b, c);
         }
     }
     return r;

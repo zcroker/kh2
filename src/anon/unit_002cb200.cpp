@@ -12,6 +12,17 @@
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
 #include "../taito/path.hpp"
+#include "../yasui/libys/obj_obj.h"
+
+// dk::WM_GUMI (a YS::WORLDPOINT object on the world map).
+struct WmGumi : YsObj {
+    u8 pad_0x9b4[0x48];
+    s32 field_9fc;          // 0x9fc value from D_00361e70 for the object's part number
+};
+YS_OBJ_CHECK(WmGumi, field_9fc, 0x9fc);
+
+// D_00361e70 rows (9 of 12 bytes).
+struct WmGumiRow { s32 key; s32 entry; s32 val; };
 
 // ---- 002cb200 from src/anon/batch_w1938_nsa.cpp
 namespace n002cb200 {
@@ -60,38 +71,36 @@ s32 dk__WM_LANDING_LIST__createLandingList(W1938Mgr* m, s32 type, s32* out) {
 
 // ---- 002cb378 gap: C2 copy of the 0x2cb3f8 ctor
 namespace n002cb378 {
-struct E12w1672 { s32 key; s32 pad; s32 val; };
-extern E12w1672 D_00361e70[9] asm("D_00361e70");
+extern WmGumiRow D_00361e70[9] asm("D_00361e70");
 extern u8 D_00361ee8 asm("D_00361ee8");
 void wp_ctor_w1672(u8*, u32, u32, u32, u32) asm("_ZN2YS10WORLDPOINT16GetDisableReasonEi");
 s32 get_part_num_w1672(u8*) asm("_ZN2YS3OBJ12get_part_numEv");
 void func_002cb378(u8* p, u32 a1, u32 a2) asm("func_002cb378");
 void func_002cb378(u8* p, u32 a1, u32 a2) {
     wp_ctor_w1672(p, a1, 5, a2, 1);
-    *(u32*)(p + 0x9fc) = 0;
+    ((WmGumi*)p)->field_9fc = 0;
     *(u32*)p = (u32)&D_00361ee8;
     s32 n = get_part_num_w1672(p);
     for (s32 i = 0; i < 9; i++) {
-        if (n == D_00361e70[i].key) { *(s32*)(p + 0x9fc) = D_00361e70[i].val; break; }
+        if (n == D_00361e70[i].key) { ((WmGumi*)p)->field_9fc = D_00361e70[i].val; break; }
     }
 }
 }  // namespace n002cb378
 
 // ---- 002cb3f8 from src/anon/batch_w1672.cpp
 namespace n002cb3f8 {
-struct E12w1672 { s32 key; s32 pad; s32 val; };
-extern E12w1672 D_00361e70[9] asm("D_00361e70");
+extern WmGumiRow D_00361e70[9] asm("D_00361e70");
 extern u8 D_00361ee8 asm("D_00361ee8");
 void wp_ctor_w1672(u8*, u32, u32, u32, u32) asm("_ZN2YS10WORLDPOINT16GetDisableReasonEi");
 s32 get_part_num_w1672(u8*) asm("_ZN2YS3OBJ12get_part_numEv");
 void dk__WM_GUMI__WM_GUMI(u8* p, u32 a1, u32 a2) asm("dk__WM_GUMI__WM_GUMI");
 void dk__WM_GUMI__WM_GUMI(u8* p, u32 a1, u32 a2) {
     wp_ctor_w1672(p, a1, 5, a2, 1);
-    *(u32*)(p + 0x9fc) = 0;
+    ((WmGumi*)p)->field_9fc = 0;
     *(u32*)p = (u32)&D_00361ee8;
     s32 n = get_part_num_w1672(p);
     for (s32 i = 0; i < 9; i++) {
-        if (n == D_00361e70[i].key) { *(s32*)(p + 0x9fc) = D_00361e70[i].val; break; }
+        if (n == D_00361e70[i].key) { ((WmGumi*)p)->field_9fc = D_00361e70[i].val; break; }
     }
 }
 }  // namespace n002cb3f8
@@ -120,7 +129,7 @@ void dk__WM_GUMI__showCheck(u32 a0) {
     while (1) {
         u32 t7 = *(u32*)p;
         if (v0 == t7) {
-            u8* obj = table_entry_ptr_b(*(u32*)(p + 4));                      
+            u8* obj = table_entry_ptr_b(((WmGumiRow*)p)->entry);                      
             if (*(u8*)obj < 2) {
                 dk__WM_OBJ__hide_obj(s0);
                 return;
@@ -140,9 +149,9 @@ void dk__WM_GUMI__showCheck(u32 a0) {
 
 // ---- 002cb528 gap: getter
 namespace n002cb528 {
-s32 func_002cb528(u8* p) asm("func_002cb528");
-s32 func_002cb528(u8* p) {
-    return *(s32*)(p + 0x9fc);
+s32 func_002cb528(WmGumi* p) asm("func_002cb528");
+s32 func_002cb528(WmGumi* p) {
+    return p->field_9fc;
 }
 }  // namespace n002cb528
 

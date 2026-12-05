@@ -1121,13 +1121,23 @@ s32 func_0016a020(u32) asm("func_0016a020");
 void Tz__CampMenu__Start(s32, s32) asm("Tz__CampMenu__Start");
 void func_002fd188(void (*)(void)) asm("func_002fd188");  // pool_alloc_block
 
+// save_data fields written by the save menu entry.
+struct SaveDataQ30 {
+    u8 pad_0x0[0xe];
+    u8 field_e;              // 0x000e
+    u8 pad_0xf[0x248d];
+    u32 flags_249c;          // 0x249c bit 0: opened from a save point of kind 14
+};
+YS_CHECK_OFFSET(SaveDataQ30, field_e, 0xe);
+YS_CHECK_OFFSET(SaveDataQ30, flags_249c, 0x249c);
+
 void YS__PLAYER__savemenu(u32 a, u32 b) {
     YS__RECOV__Exec(7);
     func_00177710();
-    u8* s = save_data;
-    s[14] = func_0016c008(b, 1);
-    if (func_0016a070(a) == 14) *(u32*)(s + 9372) |= 1;
-    else *(u32*)(s + 9372) &= ~1;
+    SaveDataQ30* s = (SaveDataQ30*)save_data;
+    s->field_e = func_0016c008(b, 1);
+    if (func_0016a070(a) == 14) s->flags_249c |= 1;
+    else s->flags_249c &= ~1;
     Tz__CampMenu__Start(1, func_0016a020(b) == 0x239 ? 0 : 2);
 }
 }  // namespace q30
@@ -1214,13 +1224,26 @@ void YS__PLAYER__exec_barrier_effect(u8* o) {
 
 // 00179898 (never written before; PLAYER vtable entry)
 namespace q_9898 {
-void YS__PARTY___OVR_exec_reflect(u8*, u8*, u8**) asm("YS__PARTY___OVR_exec_reflect");
-void func_00179898(u8* a, u8* b, u8** c) asm("func_00179898");
-void func_00179898(u8* a, u8* b, u8** c) {
+// Records reached through the reflect argument (only the fields read here).
+struct ReflTarget { u8 pad_0x0[0xaa4]; u32 field_aa4; };
+struct ReflSrc { u8 pad_0x0[0x20]; u16 field_20; };
+struct ReflHit {
+    u8 pad_0x0[0xc];
+    ReflTarget* target;      // 0x0c
+    u8 pad_0x10[0x18];
+    ReflSrc* src;            // 0x28
+};
+YS_CHECK_OFFSET(ReflTarget, field_aa4, 0xaa4);
+YS_CHECK_OFFSET(ReflSrc, field_20, 0x20);
+YS_CHECK_OFFSET(ReflHit, target, 0xc);
+YS_CHECK_OFFSET(ReflHit, src, 0x28);
+void YS__PARTY___OVR_exec_reflect(u8*, u8*, ReflHit**) asm("YS__PARTY___OVR_exec_reflect");
+void func_00179898(u8* a, u8* b, ReflHit** c) asm("func_00179898");
+void func_00179898(u8* a, u8* b, ReflHit** c) {
     YS__PARTY___OVR_exec_reflect(a, b, c);
     if (c) {
-        u8* x = *c;
-        *(u32*)(*(u8**)(x + 12) + 2724) = *(u16*)(*(u8**)(x + 40) + 32);
+        ReflHit* x = *c;
+        x->target->field_aa4 = x->src->field_20;
     }
 }
 }  // namespace q_9898
@@ -1314,12 +1337,14 @@ void YS__PLAYER__add_drive(u8* p, f32 f) {
 
 // 00179b68 (src/anon/batch_w49.cpp)
 namespace q35 {
-u8* YS__TEAMWORK__Alloc(u32, u32) asm("YS__TEAMWORK__Alloc");
+// Record returned by YS__TEAMWORK__Alloc.
+struct TeamworkQ35 { u32 field_0; u32 field_4; };
+TeamworkQ35* YS__TEAMWORK__Alloc(u32, u32) asm("YS__TEAMWORK__Alloc");
 s32 YS__PARTY___OVR_is_star(u32) asm("YS__PARTY___OVR_is_star");
 
 s32 YS__PLAYER___OVR_is_star(u32 a) {
     s32 r = 0;
-    if (*(u32*)(YS__TEAMWORK__Alloc(0x10002, 12) + 4) || YS__PARTY___OVR_is_star(a)) r = 1;
+    if (YS__TEAMWORK__Alloc(0x10002, 12)->field_4 || YS__PARTY___OVR_is_star(a)) r = 1;
     return r;
 }
 }  // namespace q35
@@ -1960,8 +1985,7 @@ void YS__PLAYER__check_command_start(u32 a0) {
         return;
     }
 
-    u32 t7 = (u32)YS_PLAYER(a0)->vt_bytes;
-    u32 fn = *(u32*)(t7 + 64);
+    u32 fn = (u32)YS_PLAYER(a0)->vtbl[16];
 
     if (((u32(*)(u32))fn)(a0) != 0 || func_001ad938() != 0) {
         return YS__PLAYER__set_command_phase(s0, 1);

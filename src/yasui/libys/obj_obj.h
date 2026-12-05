@@ -169,7 +169,7 @@ struct YsObj {
     };
     f32 field_f4;                   // 0x0f4
     f32 field_f8;                   // 0x0f8
-    u8 pad_0xfc[4];
+    u32 field_fc;                   // 0x0fc
     union {
         s32 field_100;              // 0x100
         u32 field_100_u;
@@ -332,7 +332,9 @@ struct YsObj {
             u32 model;              // 0x670
             u8 pad_0x674[4];
             u32 flags_678;          // 0x678
-            u8 pad_0x67c[0x34];
+            u8 pad_0x67c[0x1c];
+            u32 field_698;          // 0x698
+            u8 pad_0x69c[0x14];
             f32 mtx_6b0[16];        // 0x6b0 draw matrix (YS__OBJ__make_draw_matrix)
             u8 pad_0x6f0[0x40];
             f32 field_730[4];       // 0x730 copy of row 3 of mtx_40
