@@ -294,7 +294,7 @@ s32 YS__OBJ__check_step(void*, s32, f32, f32, f32) asm("YS__OBJ__check_step");
 s32 kn_friend_check_step_3_heights(u8* p, s32 a, f32 x, f32 y, f32 z) asm("kn_friend_check_step_3_heights");
 s32 kn_friend_check_step_3_heights(u8* p, s32 a, f32 x, f32 y, f32 z) {
     FriendObj10b978* f = (FriendObj10b978*)p;
-    if (f->field_810 != 0) return 0;
+    if (f->field_810_s != 0) return 0;
     s32 r0 = YS__OBJ__check_step(p, a, f->field_5b0 + x, y * 0.1f, z);
     if (r0 == YS__OBJ__check_step(p, a, f->field_5b0 + x, y * 0.9f, z)) return r0;
     return YS__OBJ__check_step(p, a, f->field_5b0 + x, y * 0.5f, z);

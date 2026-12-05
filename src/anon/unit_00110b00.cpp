@@ -104,7 +104,7 @@ s32 kn__Friend__canWarp(u8* o, Vec4* pos, u32 a2) {
     }
     {
         RayQ ray;
-        func_00319e90(&ray, ((YsPartyObj*)o)->field_590);
+        func_00319e90(&ray, ((YsPartyObj*)o)->field_590_bytes);
         QvCopy(&ray.a, pos);
         asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(&ray.b) : "memory");
         ray.on = 0;
@@ -356,9 +356,9 @@ void kn_friend_roll_magic_flag(u8* p) asm("kn_friend_roll_magic_flag");
 void kn_friend_roll_magic_flag(u8* p)
 {
     ((kn::FriendLayout*)p)->flags_b7c &= ~0x20;
-    if (((YsPartyObj*)p)->sheet) {
+    if (((YsPartyObj*)p)->sheet_p) {
         f32 a = kn__FriendPersonality__getMagicRatio(((kn::FriendLayout*)p)->personality);
-        YsSheet* q = (YsSheet*)((YsPartyObj*)p)->sheet;
+        YsSheet* q = (YsSheet*)((YsPartyObj*)p)->sheet_p;
         a *= (f32)q->mp / (f32)q->max_mp * 0.75f + 0.25f;
         if (kn__Friend__getFRand() <= a) ((kn::FriendLayout*)p)->flags_b7c |= 0x20;
     }

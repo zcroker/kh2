@@ -114,12 +114,12 @@ s32 YS__PRIZE__CanGet(u8* o, Vq_w96* p, f32 r, f32 h) asm("YS__PRIZE__CanGet");
 s32 YS__PRIZE__CanGet(u8* o, Vq_w96* p, f32 r, f32 h) {
     Vq_w96 d;
     if (YS_PARTY(o)->flags_7f8 & 4) return 0;
-    if (((YsPlayerC*)YS_PARTY(o)->field_c)->flags_8 & 0x40000) return 1;
+    if (((YsPlayerC*)YS_PARTY(o)->ctl)->flags_8 & 0x40000) return 1;
     if (r <= 0.0f) {
         r = 120.0f;
         if (YS_PARTY(o)->flags_588 & 4) r = *(f32*)(func_00177860() + 52) + r;
     }
-    if (YS_PARTY(o)->sheet) r = r + ((YsSheet*)YS_PARTY(o)->sheet)->field_1c4;
+    if (YS_PARTY(o)->sheet_p) r = r + ((YsSheet*)YS_PARTY(o)->sheet_p)->field_1c4;
     if (h <= 0.0f) h = 30.0f;
     d = vsubn_w96(*p, *(Vq_w96*)YS__OBJ__get_pos(o));  // obj_get_attach_or_alt
     if (h < fabsf(d.y)) return 0;

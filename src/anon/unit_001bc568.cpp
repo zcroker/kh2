@@ -1061,7 +1061,7 @@ void YS__PLAYER_COMMAND__check_alpha(u8* self)
     YsCmdObj* t = YS_CMDPLAYER(self)->obj;
     f32 step = 0.125f;
     f32 v = YS_CMDPLAYER(self)->field_a40 + step;
-    if (t->field_c->flags & 0x10000) {
+    if (t->ctl_cmd->flags & 0x10000) {
         f32 a[4];
         f32 b[4];
         YS__OBJ__get_target_pos(b, t);
@@ -1294,7 +1294,7 @@ void func_001be358(u8* p) {
         YS__COMMAND_MENU__make_by_table(q, t, YS_CMDPLAYER(p)->field_aac, 0);
         return;
     }
-    if (YS_CMDPLAYER(p)->obj->sheet == 0) return;
+    if (YS_CMDPLAYER(p)->obj->sheet_p == 0) return;
     YS__FIELD_COMMAND__make(p);
     YS__FIELD_COMMAND__make_changein(p);
     YS__FIELD_COMMAND__rebuild_sub_menu(p);
@@ -1672,7 +1672,7 @@ void YS__FIELD_COMMAND__make_form(Obj64* o)
     func_001bc778(m);
     if (YS__MUTEX__is_lock(D_00351ec0, 1)) return;
     if (YS__MUTEX__is_lock(D_00351eb8, 0)) return;
-    if (o->pl->field_c->flags & 0x20) return;
+    if (o->pl->ctl_cmd->flags & 0x20) return;
     if (YS__MISSION__info_flag_bit1()) return;
     o->fl |= 0x20;
     for (s32 i = 1; i < 7; i++) {
@@ -1706,7 +1706,7 @@ void YS__FIELD_COMMAND__make(u8* p)
         YsCmdObj* e = func_00176b20(i);
         if (!YS__OBJ__is_exist(e)) continue;
         if (e->flags_588 & 0x400000) continue;
-        if (!e->sheet) continue;
+        if (!e->sheet_p) continue;
         YS_CMDPLAYER(p)->target[q->count] = (u32)e;
         YS__COMMAND_MENU__add(q, YS__OBJPART__GetTargetCommand(func_0016a070(e)), 0, 1);
     }

@@ -3,17 +3,15 @@
 #pragma once
 
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 #include <stddef.h>
 #include "../yasui/libys/sheet_obj.h"
 
 // Owner object of a sheet (YS::BTLOBJ-like). Only the fields seen in this unit.
-struct YsSheetOwner {
-    u8 pad_0x0[0x588];
-    u32 flags;              // 0x588
-    u8 pad_0x58c[0xb50 - 0x58c];
+struct YsSheetOwner : YsObj {
+    u8 pad_0x9b4[0x19c];
     s32 field_b50;          // 0xb50
 };
-typedef char check_YsSheetOwner_flags[(offsetof(YsSheetOwner, flags) == 0x588) ? 1 : -1];
 typedef char check_YsSheetOwner_field_b50[(offsetof(YsSheetOwner, field_b50) == 0xb50) ? 1 : -1];
 
 // Global parameter block behind the ys_pref_player pointer (fields seen in this unit).

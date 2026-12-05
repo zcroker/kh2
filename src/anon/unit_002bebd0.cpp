@@ -37,7 +37,7 @@ namespace n002bec38 {
 void kn__MotionPrototype0__calcLimitValue(void*, void*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
 void* func_002bec38(void* a, void*, u8* c) asm("func_002bec38");
 void* func_002bec38(void* a, void*, u8* c) {
-    WmMotionLimitParam* t = (WmMotionLimitParam*)((YsPartyObj*)c)->field_12c;
+    WmMotionLimitParam* t = (WmMotionLimitParam*)((YsPartyObj*)c)->param;
     kn__MotionPrototype0__calcLimitValue(a, c, t->limit_min, t->limit_max);
     return a;
 }

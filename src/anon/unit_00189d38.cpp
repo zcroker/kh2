@@ -35,12 +35,12 @@ void YS__ANMATR__TriggerEffect(Obj189d38* self, Arg189d38* arg) {
         if (*self->list != 0) r = ryj__PAX__start(self->list, arg->id, 1, 1, 0, owner);
         else r = 0;
         u8* t = self->alt ?: owner;
-        if (YS__LIMIT__AnmatrEffect(self->list, owner, arg->id, r) == 0 && (s32)YS_PARTY(t)->field_484 != 0) {
+        if (YS__LIMIT__AnmatrEffect(self->list, owner, arg->id, r) == 0 && (s32)YS_PARTY(t)->vm != 0) {
             Msg189d38 m;
             m.a = (s32)owner;
             m.b = arg->id;
             m.c = r;
-            func_0016cce8((s32)YS_PARTY(t)->field_484, 16, &m, 3, 0);
+            func_0016cce8((s32)YS_PARTY(t)->vm, 16, &m, 3, 0);
         }
     }
 }

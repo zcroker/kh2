@@ -583,7 +583,7 @@ void YS__LOOKAT__Replace(s32 from, s32 to) asm("YS__LOOKAT__Replace");
 void YS__LOOKAT__Replace(s32 from, s32 to) {
     u8* o = 0;
     while ((o = YS__OBJ__Each(o))) {
-        if (((YsLookAt*)YS_PARTY(o)->field_4a0)->mode == 2 && (s32)((YsLookAt*)YS_PARTY(o)->field_4a0)->target_30 == from) ((YsLookAt*)YS_PARTY(o)->field_4a0)->target_30 = to;
+        if (((YsLookAt*)YS_PARTY(o)->lookat)->mode == 2 && (s32)((YsLookAt*)YS_PARTY(o)->lookat)->target_30 == from) ((YsLookAt*)YS_PARTY(o)->lookat)->target_30 = to;
     }
 }
 }

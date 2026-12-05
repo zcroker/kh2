@@ -28,7 +28,7 @@ void func_001855e0(u8* o) {
     u8* m = o + 320;
     if (*(u32*)m && _ZN2YS3OBJ9is_attachEv(o)) {
         _ZN2YS3OBJ6detachEv(o);
-        YS__MOTION__unsync(((YsWeapon*)o)->owner->motion_140, m);
+        YS__MOTION__unsync(((YsWeapon*)o)->owner->motion, m);
     }
     ((YsWeapon*)o)->owner->field_af8[((YsWeapon*)o)->slot] = 0;
     YS__OBJ___OVR_leave(o);

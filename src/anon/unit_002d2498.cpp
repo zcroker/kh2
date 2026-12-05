@@ -46,10 +46,10 @@ void func_002d2330(u8* self, u8* o, const V& off, V& out) asm("func_002d2330");
 void func_002d2330(u8* self, u8* o, const V& off, V& out)
 {
     if (!((MGOArashi*)self)->field_58) return;
-    if (!(((MGOAnyObj*)o)->field_588 & 0x80) && *((MGOAnyObj*)o)->entry != 1565) return;
+    if (!(((MGOAnyObj*)o)->flags_588 & 0x80) && *((MGOAnyObj*)o)->entry_words != 1565) return;
     V u = (*YS__OBJ__get_pos(o) + off) + out;
     V t = u;
-    if (((MGOAnyObj*)o)->field_588 & 0x80) {
+    if (((MGOAnyObj*)o)->flags_588 & 0x80) {
         Ti__MGOarashi__clamp_to_view_default(self, &t);
     } else {
         V a(50.0f, 30.0f, 0.0f, 0.0f);
@@ -130,7 +130,7 @@ void Ti__MGOarashi__task_pre_exec(void* a) asm("Ti__MGOarashi__task_pre_exec");
 void Ti__MGOarashi__task_pre_exec(void* a) {
     u8* v = 0;
     while ((v = YS__OBJ__Each(v)) != 0) {
-        if (((MGOAnyObj*)v)->field_588 & 0x08000000) Ti__MGOarashi__set_current_tornado(a, v);
+        if (((MGOAnyObj*)v)->flags_588 & 0x08000000) Ti__MGOarashi__set_current_tornado(a, v);
     }
 }
 }  // namespace n002d25f0

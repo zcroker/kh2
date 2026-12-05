@@ -477,7 +477,7 @@ void func_002d4e30(u8* o)
     YS__PLAYER___OVR_exec(o);
     if (Ti__MGOarashiPlayer__is_attack_move(o)) {
         u8* m = s->motion;
-        if ((s->field_160 & 0x10) && 0.0f < s->field_1c) YS__MOTION__start_2(m, 0, 8.0f, 0.0f);
+        if ((s->flags_160 & 0x10) && 0.0f < s->movement[3]) YS__MOTION__start_2(m, 0, 8.0f, 0.0f);
     }
     if (s->field_c34) {
         if (func_001dc9d0(s->field_c34)) {
@@ -766,9 +766,9 @@ void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
 void Ti__MGOarashiPlayer___OVR_attack(u8* o) asm("Ti__MGOarashiPlayer___OVR_attack");
 void Ti__MGOarashiPlayer___OVR_attack(u8* o) {
     MGOPlayer* s = (MGOPlayer*)o;
-    if (!Ti__MGOarashiPlayer__is_attack_move(o) || (s->field_160 & 0x10)) {  // is_field340_eq151
+    if (!Ti__MGOarashiPlayer__is_attack_move(o) || (s->flags_160 & 0x10)) {  // is_field340_eq151
         if (s->field_c20[3] == 0.0f) {
-            if (0.0f <= s->field_550) s->field_c20[0] = 1.0f;
+            if (0.0f <= s->xyzrot[0]) s->field_c20[0] = 1.0f;
             else s->field_c20[0] = -1.0f;
         }
         TAIL
@@ -1012,7 +1012,7 @@ u8* func_002d5958(u32 id) {
     YS__OBJ__get_bone_matrix(id, 67, &info);
     qcopy(&pos, &info.pos);
     while ((a = YS__OBJ__Each(a))) {
-        if (!(((MGOAnyObj*)a)->field_588 & 0x8000000)) continue;
+        if (!(((MGOAnyObj*)a)->flags_588 & 0x8000000)) continue;
         if (func_0016a060(a) != 20) continue;
         if (func_002cf270(((MGOAnyObj*)a)->field_af0, 128)) continue;
         if (!Ti__MiniGame__obj_is_visible_2(area, a)) continue;
@@ -1079,7 +1079,7 @@ u32 func_002d5ba8(u8* o) asm("func_002d5ba8");
 u32 func_002d5ba8(u8* o)
 {
     u32 r = 0;
-    bool is = (u32)((MGOPlayer*)o)->info->kind == 0x38;
+    bool is = (u32)((MGOPlayer*)o)->ctl_mgo->kind == 0x38;
     if (!is) r = YS__PLAYER___OVR_is_control(o);
     return r;
 }
@@ -1126,7 +1126,7 @@ u32 Ti__MGOarashiPlayer__get_current_attack_type(u32 a0) {
     if (Ti__MGOarashiPlayer__is_attack_move(a0) != 0) {  // is_field340_eq151
         t4 = 1;
     } else {
-        u32 t6 = ((MGOPlayer*)s0)->info->kind;
+        u32 t6 = ((MGOPlayer*)s0)->ctl_mgo->kind;
         t4 = 2;
         if ((t6 ^ 0x37) != 0) {
             u32 a0v = t6 ^ 0x38;
@@ -1168,7 +1168,7 @@ u32 Ti__MGOarashiPlayer__is_attack_move_bit0(u32 a0) {
     u32 s1 = 0;
 
     if (Ti__MGOarashiPlayer__is_attack_move(a0) != 0) {  // is_field340_eq151
-        u32 t7 = ((MGOPlayer*)a0)->field_238;
+        u32 t7 = ((MGOPlayer*)a0)->flags_238;
         t7 &= 1u;
         s1 = (0u < t7) ? 1u : 0u;
     }
@@ -1286,7 +1286,7 @@ void Ti__MGOarashiPo___OVR_initialize(u8* self)
     D_00362380[1] = 21 - z;
     YS__OBJ__attach(self, func_002d1260(), 67, 0);
     MGOPo* s = (MGOPo*)self;
-    s->field_108 |= 2;
+    s->flags_108 |= 2;
     asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(s->field_b20) : "memory");
     s->field_b30 = 0;
     *(u32*)&s->field_b34 = 0;
@@ -1359,7 +1359,7 @@ void Ti__MGOarashiPo___OVR_pre_exec(u8* self) {
         QV1337 v(*(QV1337*)((MGOPo*)self)->field_b20);
         YS__OBJ__set_wish_dir(self, &v);
     } else {
-        ((MGOPo*)self)->field_108 |= 2;
+        ((MGOPo*)self)->flags_108 |= 2;
     }
 }
 }  // namespace n002d5f48
@@ -1424,7 +1424,7 @@ void func_002d61c0(u8* o) asm("func_002d61c0");
 void func_002d61c0(u8* o)
 {
     MGOPo* s = (MGOPo*)o;
-    V* d = (V*)s->field_10;
+    V* d = (V*)s->movement;
     YS__OBJ___OVR_exec(o);
     d->Zero();
     if (func_001c0cd8(o)) {
@@ -1436,7 +1436,7 @@ void func_002d61c0(u8* o)
         Ti__Path__search_near_point_from_pre_point_nocycle(o);
         *d = *(V*)s->field_b20;
         d->normalize();
-        s->field_10[3] = Ti__MGOarashiPo__get_separate_speed(o);
+        s->movement[3] = Ti__MGOarashiPo__get_separate_speed(o);
         s->field_b34 += dk_vsync_func_frame_time;
     }
 }

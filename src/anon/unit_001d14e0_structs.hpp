@@ -1,6 +1,7 @@
 #ifndef UNIT_001D14E0_STRUCTS_HPP
 #define UNIT_001D14E0_STRUCTS_HPP
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 #include <stddef.h>
 
 // YS::MISSION2D and its subclasses (MISSION_TIMER, MISSION_COUNT, MISSION_GAUGE, COMBOCOUNTER)
@@ -43,16 +44,10 @@ M2D_CHECK(timer, 0x3c);
 struct LmPlayerW5 { u32 w[5]; };
 
 // YS::LMPLAYER (a YS::PLAYER subclass); only the fields touched in unit_001d14e0.cpp.
-struct LmPlayer {
-    void* vtable;               // 0x000
-    u8 pad_4[0x140 - 0x4];
-    u8 motion[0x514 - 0x140];   // 0x140 YS::MOTION (start of)
-    u8 field_514;               // 0x514
-    u8 pad_515[0x588 - 0x515];
-    u32 flags_588;              // 0x588
-    u8 pad_58c[0x9f4 - 0x58c];
+struct LmPlayer : YsObj {
+    u8 pad_0x9b4[0x40];
     LmPlayerW5 field_9f4;       // 0x9f4
-    u8 pad_a08[0xb40 - 0xa08];
+    u8 pad_0xa08[0x138];
     u8* field_b40;              // 0xb40
     void* field_b44;            // 0xb44 YS::FIELD_COMMAND
 };

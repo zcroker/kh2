@@ -188,7 +188,7 @@ namespace n00194070 {
 u32 kn__ModelObj__setDefaultTexanm(u32, u32, u32, u32) asm("_Z30kn__ModelObj__setDefaultTexanmjjjj");
 u32 func_00194070(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00194070jjjj");
 u32 func_00194070(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return kn__ModelObj__setDefaultTexanm(((u32)YS_PARTY(a0)->field_670), a1, a2, a3);
+    return kn__ModelObj__setDefaultTexanm(((u32)YS_PARTY(a0)->model), a1, a2, a3);
 }
 }  // namespace n00194070
 
@@ -197,7 +197,7 @@ namespace n00194088 {
 u32 kn__ModelObj__resetDefaultTexanm(u32, u32, u32, u32) asm("_Z32kn__ModelObj__resetDefaultTexanmjjjj");
 u32 func_00194088(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00194088jjjj");
 u32 func_00194088(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return kn__ModelObj__resetDefaultTexanm(((u32)YS_PARTY(a0)->field_670), a1, a2, a3);
+    return kn__ModelObj__resetDefaultTexanm(((u32)YS_PARTY(a0)->model), a1, a2, a3);
 }
 }  // namespace n00194088
 
@@ -206,7 +206,7 @@ namespace n001940a0 {
 u32 kn__ModelObj__setTexanm(u32, u32, u32, u32) asm("_Z23kn__ModelObj__setTexanmjjjj");
 u32 YS__OBJ__texanm_set(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YS__OBJ__texanm_setjjjj");
 u32 YS__OBJ__texanm_set(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return kn__ModelObj__setTexanm(((u32)YS_PARTY(a0)->field_670), a1, a2, a3);
+    return kn__ModelObj__setTexanm(((u32)YS_PARTY(a0)->model), a1, a2, a3);
 }
 }  // namespace n001940a0
 
@@ -227,7 +227,7 @@ namespace n001940f0 {
 u32 kn__ModelObj__showPart(u32, u32, u32, u32) asm("_Z22kn__ModelObj__showPartjjjj");
 u32 func_001940f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001940f0jjjj");
 u32 func_001940f0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return kn__ModelObj__showPart(((u32)YS_PARTY(a0)->field_670), a1, a2, a3);
+    return kn__ModelObj__showPart(((u32)YS_PARTY(a0)->model), a1, a2, a3);
 }
 }  // namespace n001940f0
 
@@ -236,7 +236,7 @@ namespace n00194108 {
 u32 kn__ModelObj__hidePart(u32, u32, u32, u32) asm("_Z22kn__ModelObj__hidePartjjjj");
 u32 func_00194108(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00194108jjjj");
 u32 func_00194108(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return kn__ModelObj__hidePart(((u32)YS_PARTY(a0)->field_670), a1, a2, a3);
+    return kn__ModelObj__hidePart(((u32)YS_PARTY(a0)->model), a1, a2, a3);
 }
 }  // namespace n00194108
 
@@ -247,7 +247,7 @@ void YS__OBJ__exec_fade(u8* o, f32 v) asm("YS__OBJ__exec_fade");
 void YS__OBJ__exec_fade(u8* o, f32 v) {
     f32 c = v < 0.0f ? 0.0f : (1.0f < v ? 1.0f : v);
     o[1696] = (s32)(c * 255.0f);
-    u16 type = *(u16*)(YS_PARTY(o)->field_8 + 76);
+    u16 type = *(u16*)(YS_PARTY(o)->entry_bytes + 76);
     if (type != 5000) {
         if (type == 5002) {
             YS__OBJ__set_tex_fade(o, 0, 1.0f - c);

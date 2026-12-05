@@ -14,9 +14,9 @@ void YS__ACTION_LKDASH__start(void* unused, u8* p) asm("YS__ACTION_LKDASH__start
 void YS__ACTION_LKDASH__start(void* unused, u8* p) {
     f32 tmp[4] __attribute__((aligned(16)));
     YsPartyObj* po = (YsPartyObj*)p;
-    f32* dst = po->field_20;
-    f32 s = ((U1c91c8Param*)po->field_12c)->field_24;
-    asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(tmp), "r"(po->field_10), "f"(s) : "$8", "memory");
+    f32* dst = po->vel;
+    f32 s = ((U1c91c8Param*)po->param)->field_24;
+    asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)" : : "r"(tmp), "r"(po->movement), "f"(s) : "$8", "memory");
     if (dst != tmp)
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(dst), "r"(tmp) : "$8", "memory");
     po->flags_10c = (po->flags_10c | 0x10) & ~0x20;
@@ -128,14 +128,14 @@ V94c8 func_001c94c8(void* self, u8* o) {
     YsPartyObj* po = (YsPartyObj*)o;
     u32 fl = po->flags_10c;
     if (fl & 0x10) {
-        U1c91c8Param* t = (U1c91c8Param*)po->field_12c;
-        po->field_10[3] = t->field_24;
+        U1c91c8Param* t = (U1c91c8Param*)po->param;
+        po->movement[3] = t->field_24;
         v = t->field_28;
     } else if (fl & 0x20) {
-        po->field_10[3] = 0.0f;
+        po->movement[3] = 0.0f;
         v = ((U1c91c8Cfg*)ys_pref_player)->field_c8;
     } else {
-        if (0.0f < po->field_10[3]) po->field_10[3] = ((U1c91c8Cfg*)ys_pref_player)->field_cc;
+        if (0.0f < po->movement[3]) po->movement[3] = ((U1c91c8Cfg*)ys_pref_player)->field_cc;
         f32 t = po->field_f0 - dk_vsync_func_frame_time;
         po->field_f0 = t;
         if (t <= 0.0f) {
@@ -216,7 +216,7 @@ void YS__ACTION_LKDASH__party_jump(void* a, u8* o, u8 f)
     Vec4 v = YS__ACTION_IDLE__Jump(o, &x, f);
     YsPartyObj* po = (YsPartyObj*)o;
     if (po->flags_10c & 0x10) {
-        v.w = ((U1c91c8Param*)po->field_12c)->field_24;
+        v.w = ((U1c91c8Param*)po->param)->field_24;
         YS__OBJ__prepare_jump(o, v);
         o[1300] = 5;
     } else {

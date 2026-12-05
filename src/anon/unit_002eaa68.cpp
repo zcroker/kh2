@@ -75,7 +75,7 @@ void func_002eab20(void*, u8* o) {
 }
 void func_002eab40(void*, u8* o) asm("func_002eab40");
 void func_002eab40(void*, u8* o) {
-    TsDiceParam* t = (TsDiceParam*)YS_PARTY(o)->field_12c;
+    TsDiceParam* t = (TsDiceParam*)YS_PARTY(o)->param;
     YS_PARTY(o)->field_11c = t->field_c;
     YS_PARTY(o)->field_118 = t->field_8;
 }

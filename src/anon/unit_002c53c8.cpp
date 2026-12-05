@@ -61,7 +61,7 @@ u32 func_002c5488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_002c5508)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = (u32)&D_00361c40;
-    ((WmObj*)r16)->vtbl = r15;
+    ((WmObj*)r16)->vt = r15;
     return r2;
 }
 u32 dk__WM_EXIT__WM_EXIT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__WM_EXIT__WM_EXIT");
@@ -73,7 +73,7 @@ u32 dk__WM_EXIT__WM_EXIT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_002c5508)(r4, r5, r6, r7, r8, r9, r10, r11);
     r15 = (u32)&D_00361c40;
-    ((WmObj*)r16)->vtbl = r15;
+    ((WmObj*)r16)->vt = r15;
     return r2;
 }
 }  // namespace n002c54c8
@@ -91,7 +91,7 @@ u32 func_002c5508(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     u32 vt = (u32)&D_00361ca0;
     ((WmObj*)s0)->field_9f4 = s1;
     flags |= 0x200;
-    ((WmObj*)s0)->vtbl = vt;
+    ((WmObj*)s0)->vt = vt;
     ((WmObj*)s0)->flags_10c = flags;
     ((WmObj*)s0)->effect = 0;
     return ret;
@@ -105,7 +105,7 @@ u32 dk__WM_OBJ__WM_OBJ(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
     u32 vt = (u32)&D_00361ca0;
     ((WmObj*)s0)->field_9f4 = s1;
     flags |= 0x200;
-    ((WmObj*)s0)->vtbl = vt;
+    ((WmObj*)s0)->vt = vt;
     ((WmObj*)s0)->flags_10c = flags;
     ((WmObj*)s0)->effect = 0;
     return ret;
@@ -243,7 +243,7 @@ void func_002c57d8(u8* p, u32 a, u32 b, u32 c) asm("func_002c57d8");
 void func_002c57d8(u8* p, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(p, a, 11, b, c);
     WmPlayer* q = (WmPlayer*)p;
-    q->vt = D_00361d00;
+    q->vtbl = D_00361d00;
     q->flags_588 |= 0x20000000;
     q->field_bc4 = 0;
     q->dash_effect = 0;
@@ -256,7 +256,7 @@ void worldmap__Player__ctor(u8* p, u32 a, u32 b, u32 c) asm("worldmap__Player__c
 void worldmap__Player__ctor(u8* p, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(p, a, 11, b, c);
     WmPlayer* q = (WmPlayer*)p;
-    q->vt = D_00361d00;
+    q->vtbl = D_00361d00;
     q->flags_588 |= 0x20000000;
     q->field_bc4 = 0;
     q->dash_effect = 0;
@@ -612,7 +612,7 @@ void YS__BTLOBJ__set_hitback(void*, void*, f32) asm("YS__BTLOBJ__set_hitback");
 void worldmap__Player___OVR_touch_barrier(u8* p, u32 a) asm("worldmap__Player___OVR_touch_barrier");
 void worldmap__Player___OVR_touch_barrier(u8* p, u32 a) {
     f32 tmp[4] __attribute__((aligned(16)));
-    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(((WmPlayer*)p)->field_20) : "memory");
+    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(((WmPlayer*)p)->vel) : "memory");
     func_00143e50(tmp, a, 0);
     YS__BTLOBJ__set_hitback(p, tmp, 1000.0f);
 }

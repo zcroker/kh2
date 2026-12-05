@@ -85,7 +85,7 @@ void func_0017f540(u8*, u32, f32, f32) asm("func_0017f540");
 void YS__ACTION_GLIDEHOVER___control(u8*, u8*) asm("YS__ACTION_GLIDEHOVER___control");
 void YS__ACTION_GLIDEHOVER__control(u8* a, u8* b) asm("YS__ACTION_GLIDEHOVER__control");
 void YS__ACTION_GLIDEHOVER__control(u8* a, u8* b) {
-    if (0.0f < YS_PLAYER(b)->field_10[3]) {
+    if (0.0f < YS_PLAYER(b)->movement[3]) {
         func_0016bd60(b, 18);
         return;
     }
@@ -160,7 +160,7 @@ namespace n001c3cd8 {
 void YS__ACTION_JUMP__end(u8*, u8*) asm("YS__ACTION_JUMP__end");
 void YS__ACTION_GLIDE__end(u8* a, u8* b) asm("YS__ACTION_GLIDE__end");
 void YS__ACTION_GLIDE__end(u8* a, u8* b) {
-    YS_PLAYER(b)->field_11c = ((YsPlayerParamRec*)YS_PLAYER(b)->field_12c)->field_c;
+    YS_PLAYER(b)->field_11c = ((YsPlayerParamRec*)YS_PLAYER(b)->param)->field_c;
     YS__ACTION_JUMP__end(a, b);
 }
 }  // namespace n001c3cd8

@@ -439,18 +439,18 @@ void kn__Friend__jump(u8* p, s32 n, f32 t) asm("kn__Friend__jump");
 void kn__Friend__jump(u8* p, s32 n, f32 t)
 {
     FriendObj10b978* f = (FriendObj10b978*)p;
-    u8* c = f->field_c;
+    u8* c = f->ctl;
     if (c && stateIsOne(c)) return;
     f32 m = f->field_118;
     if (m < t) t = m;
     Vec4 v;
-    v = *(Vec4*)f->field_10;
+    v = *(Vec4*)f->movement;
     v.y = t;
     YS__OBJ__prepare_jump(p, v);
     YS__MOTION__start_2(f->motion, n, 0.0f, 0.0f);
     f->field_100 = n + 1;
     f->field_104 = n + 2;
-    f->field_108 |= 0x10000;
+    f->flags_108 |= 0x10000;
 }
 }  // namespace n0010c940
 
@@ -511,7 +511,7 @@ void kn__Friend__setCommandAttack(u8* a0, u8* a1) {
     f->cmd_target = f->target;
     f->field_b78 = 0;
     f->field_c68 = a1;
-    if (f->field_48c != 0 && *(s32*)(a1 + 8) != 0) f->field_c35 = a1[8];
+    if (f->sheet_s != 0 && *(s32*)(a1 + 8) != 0) f->field_c35 = a1[8];
     else f->field_c35 = 0;
 }
 }  // namespace n0010cae8

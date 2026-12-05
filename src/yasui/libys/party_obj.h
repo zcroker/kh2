@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../../common/types.h"
+#include "obj_obj.h"
 #include "sheet_obj.h"
 
 // Memory layout of a YS::PARTY object (player and friends), as seen from party.cpp.
@@ -38,102 +39,26 @@ YS_CHECK_OFFSET(YsPartyParam, field_58, 0x58);
 
 YS_CHECK_OFFSET(YsPartyAbility, flags_14, 0x14);
 
-struct YsPartyObj {
-    u32 vt;                     // 0x000 vtable (D_0034e8b8)
-    u8 pad_0x4[4];
-    u8* field_8;                // 0x008
-    u8* field_c;                // 0x00c
-    f32 field_10[4];            // 0x010 vector (w: speed, set by YS::ACTION_LKDASH)
-    f32 field_20[4];            // 0x020
-    u8 pad_0x30[0x10];
-    union {
-        f32 field_40[4];        // 0x040 (passed by address to kn__ModelObj__calcWithMatrix)
-        f32 mtx_40[16];         // 0x040 4x4 matrix (YS__OBJ__make_draw_matrix; row 3 copied too)
-    };
-    u8 pad_0x80[0x70];
-    f32 field_f0;               // 0x0f0 timer (YS::ACTION_LKDASH counts it down)
-    u8 pad_0xf4[4];
-    f32 field_f8;               // 0x0f8
-    u8 pad_0xfc[4];
-    s32 field_100;              // 0x100
-    s32 field_104;              // 0x104
-    u32 flags_108;              // 0x108
-    u32 flags_10c;              // 0x10c
-    u8 pad_0x110[8];
-    f32 field_118;              // 0x118
-    f32 field_11c;              // 0x11c
-    u8 pad_0x120[0xc];
-    u8* field_12c;              // 0x12c parameter record (f32 at 0x24 and 0x28)
-    u8* field_130;              // 0x130
-    u8 pad_0x134[0xc];
-    u8 motion_140[0x14];        // 0x140 start of the motion sub-object (YS__MOTION / func_00180800 calls)
-    s32 field_154;              // 0x154
-    s32 field_158;              // 0x158
-    u8 pad_0x15c[4];
-    u32 flags_160;              // 0x160
-    u8 pad_0x164[4];
-    u32 flags_168;              // 0x168
-    u8 pad_0x16c[0xd0];
-    u8* field_23c;              // 0x23c another object (checked with YS__OBJ__is_exist)
-    u32 field_240;              // 0x240
-    u8 pad_0x244[0x16c];
-    s32 field_3b0;              // 0x3b0
-    u8 pad_0x3b4[0xd0];
-    u32 field_484;              // 0x484
-    u8 pad_0x488[4];
-    u8* sheet;                  // 0x48c YS::SHEET (save, is_mpdrive)
-    u32 field_490;              // 0x490
-    u8 pad_0x494[0xc];
-    u8 field_4a0[0x78];         // 0x4a0 passed to YS__LOOKAT__make_to_face
-    u8 field_518[0x70];         // 0x518 passed to YS__STOP__end_all
-    u32 flags_588;              // 0x588
-    u8 pad_0x58c[4];
-    u8 field_590[0x70];         // 0x590 passed to func_00319e90 (size unknown)
-    u32 flags_600;              // 0x600
-    u8 pad_0x604[0x60];
-    u32 field_664[2];           // 0x664 two collision words (YS__COLLISION__set)
-    u8 pad_0x66c[4];
-    u32 field_670;              // 0x670
-    u8 pad_0x674[4];
-    u32 flags_678;              // 0x678
-    u8 pad_0x67c[0x6b0 - 0x67c];
-    f32 mtx_6b0[16];            // 0x6b0 draw matrix (YS__OBJ__make_draw_matrix)
-    u8 pad_0x6f0[0x40];
-    f32 field_730[4];           // 0x730 copy of row 3 of mtx_40
-    u8 pad_0x740[0x28];
-    u32 flags_768;              // 0x768 bit 0x1000 set while a camera is attached
-    u8 pad_0x76c[0x24];
-    u32 camera_790;             // 0x790 kn::FMatrix* (YS::OBJ::attach_camera)
-    u8 pad_0x794[0x24];
-    u32 effect_7b8[16];         // 0x7b8 effect handles (ryj__EFFECT__set_color)
-    u32 flags_7f8;              // 0x7f8
-    u8 pad_0x7fc[0x82c - 0x7fc];
-    f32 fade_82c[2];            // 0x82c YS::FADE (word 0 is the value)
-    u8 fade_834[4];             // 0x834 YS::FADE sub-object (YS__FADE__start; size unknown)
-    u8 pad_0x838[0x860 - 0x838];
-    f32 field_860[4];           // 0x860 vector (jump direction source in YS::ACTION_LKDASH)
-    u8 pad_0x870[0x8c0 - 0x870];
-    f32 fade_8c0[2];            // 0x8c0 YS::FADE fog (word 0 is the value)
-    f32 fade_8c8[2];            // 0x8c8 YS::FADE (word 0 passed to YS__OBJ__exec_fade)
-    u8 pad_0x8d0[0x9b8 - 0x8d0];
+struct YsPartyObj : YsObj {
+    u8 pad_0x9b4[0x4];
     u8* voice;                  // 0x9b8 points at voice_b08 or another voice handle
     u8 pad_0x9bc[0x38];
     union {
         u32 field_9f4;          // 0x9f4 first word of a 20-byte record
         u32 rec_9f4[5];         // 0x9f4 the 20-byte record (script attack values; passed to func_00190128)
     };
-    u8 pad_0xa08[0xae4 - 0xa08];
+    u8 pad_0xa08[0xdc];
     s32 field_ae4;              // 0xae4
     f32 field_ae8;              // 0xae8
     u32 field_aec;              // 0xaec
     u32 field_af0;              // 0xaf0
     u8 field_af4;               // 0xaf4
-    u8 pad_0xaf5[3];
+    u8 pad_0xaf5[0x3];
     u8* field_af8[2];           // 0xaf8 two optional child objects with vtables
     f32 field_b00;              // 0xb00
     u8 field_b04;               // 0xb04
     u8 field_b05;               // 0xb05
-    u8 pad_0xb06[2];
+    u8 pad_0xb06[0x2];
     YsPartyVoice voice_b08;     // 0xb08
     s32 field_b28;              // 0xb28
     u16 item_b2c;               // 0xb2c item id given to YS::ITEM_EFFECT::Cast
@@ -142,48 +67,6 @@ struct YsPartyObj {
     u8 pad_0xb34[0xc];
     u32 field_b40;              // 0xb40
 };
-YS_CHECK_OFFSET(YsPartyObj, field_8, 0x8);
-YS_CHECK_OFFSET(YsPartyObj, mtx_40, 0x40);
-YS_CHECK_OFFSET(YsPartyObj, field_664, 0x664);
-YS_CHECK_OFFSET(YsPartyObj, flags_678, 0x678);
-YS_CHECK_OFFSET(YsPartyObj, mtx_6b0, 0x6b0);
-YS_CHECK_OFFSET(YsPartyObj, field_730, 0x730);
-YS_CHECK_OFFSET(YsPartyObj, flags_768, 0x768);
-YS_CHECK_OFFSET(YsPartyObj, camera_790, 0x790);
-YS_CHECK_OFFSET(YsPartyObj, effect_7b8, 0x7b8);
-YS_CHECK_OFFSET(YsPartyObj, fade_82c, 0x82c);
-YS_CHECK_OFFSET(YsPartyObj, fade_8c0, 0x8c0);
-YS_CHECK_OFFSET(YsPartyObj, fade_8c8, 0x8c8);
-YS_CHECK_OFFSET(YsPartyObj, field_20, 0x20);
-YS_CHECK_OFFSET(YsPartyObj, field_f8, 0xf8);
-YS_CHECK_OFFSET(YsPartyObj, field_104, 0x104);
-YS_CHECK_OFFSET(YsPartyObj, field_130, 0x130);
-YS_CHECK_OFFSET(YsPartyObj, motion_140, 0x140);
-YS_CHECK_OFFSET(YsPartyObj, field_154, 0x154);
-YS_CHECK_OFFSET(YsPartyObj, field_158, 0x158);
-YS_CHECK_OFFSET(YsPartyObj, field_240, 0x240);
-YS_CHECK_OFFSET(YsPartyObj, field_4a0, 0x4a0);
-YS_CHECK_OFFSET(YsPartyObj, field_10, 0x10);
-YS_CHECK_OFFSET(YsPartyObj, field_f0, 0xf0);
-YS_CHECK_OFFSET(YsPartyObj, field_100, 0x100);
-YS_CHECK_OFFSET(YsPartyObj, field_118, 0x118);
-YS_CHECK_OFFSET(YsPartyObj, field_11c, 0x11c);
-YS_CHECK_OFFSET(YsPartyObj, field_12c, 0x12c);
-YS_CHECK_OFFSET(YsPartyObj, field_860, 0x860);
-YS_CHECK_OFFSET(YsPartyObj, field_518, 0x518);
-YS_CHECK_OFFSET(YsPartyObj, field_670, 0x670);
-YS_CHECK_OFFSET(YsPartyObj, field_40, 0x40);
-YS_CHECK_OFFSET(YsPartyObj, fade_834, 0x834);
-YS_CHECK_OFFSET(YsPartyObj, flags_160, 0x160);
-YS_CHECK_OFFSET(YsPartyObj, flags_168, 0x168);
-YS_CHECK_OFFSET(YsPartyObj, field_23c, 0x23c);
-YS_CHECK_OFFSET(YsPartyObj, field_3b0, 0x3b0);
-YS_CHECK_OFFSET(YsPartyObj, field_484, 0x484);
-YS_CHECK_OFFSET(YsPartyObj, sheet, 0x48c);
-YS_CHECK_OFFSET(YsPartyObj, field_590, 0x590);
-YS_CHECK_OFFSET(YsPartyObj, flags_588, 0x588);
-YS_CHECK_OFFSET(YsPartyObj, flags_600, 0x600);
-YS_CHECK_OFFSET(YsPartyObj, flags_7f8, 0x7f8);
 YS_CHECK_OFFSET(YsPartyObj, voice, 0x9b8);
 YS_CHECK_OFFSET(YsPartyObj, field_9f4, 0x9f4);
 YS_CHECK_OFFSET(YsPartyObj, field_ae4, 0xae4);

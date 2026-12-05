@@ -30,7 +30,7 @@ void YS__PLAYER__ctor_b(u8* p, u32 res, s32 kind, u32 a3, u32 t0)
 {
     YS__PARTY__ctor_b(p, res, 0, t0);
     YS_PLAYER(p)->field_b38 = (u64*)a3;
-    YS_PLAYER(p)->vt = D_0034e958;
+    YS_PLAYER(p)->vt_bytes = D_0034e958;
     YS_PLAYER(p)->kind = kind;
     YS_PLAYER(p)->command = (YsPlayerCommand*)D_01c5f530;
     YS_PLAYER(p)->field_b4c = -1;
@@ -86,7 +86,7 @@ void YS__PLAYER__PLAYER(u8* p, u32 res, s32 kind, u32 a3, u32 t0)
 {
     YS__PARTY__ctor_b(p, res, 0, t0);
     YS_PLAYER(p)->field_b38 = (u64*)a3;
-    YS_PLAYER(p)->vt = D_0034e958;
+    YS_PLAYER(p)->vt_bytes = D_0034e958;
     YS_PLAYER(p)->kind = kind;
     YS_PLAYER(p)->command = (YsPlayerCommand*)D_01c5f530;
     YS_PLAYER(p)->field_b4c = -1;
@@ -292,7 +292,7 @@ typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
 void YS__PLAYER__make_movement_dispatch(u32 a0) {
-    u32 t6 = (u32)YS_PLAYER(a0)->field_c;
+    u32 t6 = (u32)YS_PLAYER(a0)->ctl_player;
     u32 t7 = ((YsPlayerC*)t6)->flags_8;
 
     if ((t7 & 8) != 0) {
@@ -423,7 +423,7 @@ void func_00178570(char* a) {
     // VU0: zero vector store
     asm volatile("vsub.xyzw $vf1,$vf0,$vf0\n sqc2 $vf1,0(%0)" :: "r"(a + 16) : "memory");
     YsPlayerCommand* t = YS_PLAYER(a)->command;
-    if (0.0f < t->field_a30[3] && t->field_a30[1] < 0.0f) YS_PLAYER(a)->field_10[1] = -1.0f;
+    if (0.0f < t->field_a30[3] && t->field_a30[1] < 0.0f) YS_PLAYER(a)->movement[1] = -1.0f;
 }
 }  // namespace q11
 
@@ -511,7 +511,7 @@ void YS__PLAYER___OVR_pre_exec(u8* p)
 {
     func_00175af8(p);
     YS__PLAYER__exec_barrier_effect(p);
-    if ((*(s32 (**)(u8*))(YS_PLAYER(p)->vt + 64))(p) && (u8*)YS_PLAYER(p)->sheet && !func_00197920()
+    if ((*(s32 (**)(u8*))(YS_PLAYER(p)->vt_bytes + 64))(p) && (u8*)YS_PLAYER(p)->sheet && !func_00197920()
         && (u32)(YS_PLAYER(p)->sheet->drive_form - 2) < 2) {
         f32 s = dk_vsync_func_frame_time;
         if (!func_001917c0()) s *= ((YsPrefPlayer*)ys_pref_player)->field_6c;
@@ -710,15 +710,15 @@ void YS__PLAYER__exec_reaction_command(u8* a0, u8* a1)
     case 0:
         break;
     case 1:
-        if (YS_PLAYER(a0)->field_c->field_4) func_0016bd60(a0, 0);
+        if (YS_PLAYER(a0)->ctl_player->field_4) func_0016bd60(a0, 0);
         VZero82(YS_PLAYER(a0)->field_ad0);
         break;
     case 2: {
         V82z tmp;
-        VZero82(YS_PLAYER(a0)->field_20);
+        VZero82(YS_PLAYER(a0)->vel);
         VZero82(&tmp);
         {
-            YsPlayerC* o = YS_PLAYER(a0)->field_c;
+            YsPlayerC* o = YS_PLAYER(a0)->ctl_player;
             (*(void (**)(YsPlayerC*, u8*, V82z*))(o->vt + 8))(o, a0, &tmp);
         }
         VZero82(YS_PLAYER(a0)->field_ad0);
@@ -742,7 +742,7 @@ void func_001afaf0(void*) asm("func_001afaf0");
 
 // Zero three VU0 vectors.
 void YS__PLAYER__move_stop(u8* p) {  // clear_vecs_three
-    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(YS_PLAYER(p)->field_20) : "memory");
+    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(YS_PLAYER(p)->vel) : "memory");
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(YS_PLAYER(p)->command->field_a30) : "memory");
     asm volatile(".set noreorder\n\tvsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(p + 16) : "memory");
 }
@@ -764,13 +764,13 @@ extern u8* D_00351068 asm("D_00351068");
 
 // Picks or builds the effect entry for this object, then applies it.
 void YS__PLAYER___OVR_attack(u8* p) {
-    u8* m = YS_PLAYER(p)->motion_140;
+    u8* m = YS_PLAYER(p)->motion;
     u8* e = 0;
     if (YS_MOTION(m)->cur == 42) {
         e = func_00176fb0(p, 39);
         if (e && !YS__PARTYATTACK__is_active(e, p)) e = 0;
     }
-    u32 k = YS_PLAYER(p)->field_c->field_4;
+    u32 k = YS_PLAYER(p)->ctl_player->field_4;
     if ((k ^ 0x16) == 0 || (k ^ 0x1a) == 0) {
         e = func_00176fb0(p, 41);
         if (e && !YS__PARTYATTACK__is_active(e, p)) e = 0;
@@ -781,12 +781,12 @@ void YS__PLAYER___OVR_attack(u8* p) {
         e = YS__CHOOSE_ATTACK__get_attack(&t);
     }
     YS__PARTY__partyattack(p, e, (u32)YS_PLAYER(p)->field_b40 + 4);
-    if (YS_PLAYER(p)->field_c->flags_8 & 0x20) {
+    if (YS_PLAYER(p)->ctl_player->flags_8 & 0x20) {
         u16 id = ((YsAttackEntry*)e)->id;
         if (id > 210) {
         YS__MOTION__start_2(D_00351068 + 320, id, 0.0f, 0.0f);
         func_0017f5e0(D_00351068 + 320, 0, 0, 0.0f, 0.0f);
-        YS_PLAYER(m - 320)->field_2d4 = (void*)func_00178e80;
+        YS_PLAYER(m - 320)->motion_callback = (void*)func_00178e80;
         }
     }
     YS__MISSION__score_on_attack(e);
@@ -817,11 +817,11 @@ void func_00178e80(void) {
 // 00178eb0: the player's command decision chain
 s32 func_00178eb0(u8* o) asm("func_00178eb0");
 s32 func_00178eb0(u8* o) {
-    if (YS_PLAYER(o)->field_c->flags_8 & 0x800) return 0;
+    if (YS_PLAYER(o)->ctl_player->flags_8 & 0x800) return 0;
     if (Moving(o)) YS__PARTY__reset_combo(o);
     s32 r = 0;
     if (YS__PLAYER__ability_lkdash(o) || YS__PLAYER__ability_glide(o) || YS__PLAYER__ability_attack(o, 37) || YS__PLAYER__ability_attack(o, 12) ||
-        YS__PLAYER__ability_attack(o, 38) || (YS_PLAYER(o)->field_10[3] == 0.0f && YS__PLAYER___OVR_ability_2(o)) || YS__PLAYER__ability_dodgeroll(o) ||
+        YS__PLAYER__ability_attack(o, 38) || (YS_PLAYER(o)->movement[3] == 0.0f && YS__PLAYER___OVR_ability_2(o)) || YS__PLAYER__ability_dodgeroll(o) ||
         YS__PLAYER__ability_airslide(o) || YS__PLAYER___OVR_ability_2(o))
         r = 1;
     return r;
@@ -945,7 +945,7 @@ s32 YS__PLAYER__ability_airslide_sub(u8* o, V1791* v)
     s32 n = YS__ABILITY__get_level(func_00177860(o), 1);
     if (n > 0) {
     D1791* d = to_1ce2a0_index_minus1(n);  // to_1ce2a0_index_minus1
-    *(V1791*)YS_PLAYER(o)->field_20 = *v * d->scale;
+    *(V1791*)YS_PLAYER(o)->vel = *v * d->scale;
     YS_PLAYER(o)->field_f0 = d->f20;
     YS_PLAYER(o)->field_f4 = d->f12;
     YS_PLAYER(o)->field_f8 = d->f24;
@@ -974,7 +974,7 @@ u8* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 static inline u8 busy(u8* p) {
     u8 r = 0;
-    if ((YS_PLAYER(p)->field_c->flags_8 & 2) || (YS_PLAYER(p)->flags_160 & 0x40)) r = 1;
+    if ((YS_PLAYER(p)->ctl_player->flags_8 & 2) || (YS_PLAYER(p)->flags_160 & 0x40)) r = 1;
     return r;
 }
 
@@ -986,7 +986,7 @@ s32 YS__PLAYER__ability_glide(u8* p) {
                     ? func_00184a90(p) - ((f32*)YS__OBJ__get_pos(p))[1] : 0.0f;
         if (((YsAbilityLevel*)e)->field_34 < d) {
             YS_PLAYER(p)->field_f0_ptr = e;
-            if (YS_PLAYER(p)->field_10[3] == 0.0f) func_0016bd60(p, 17);
+            if (YS_PLAYER(p)->movement[3] == 0.0f) func_0016bd60(p, 17);
             else func_0016bd60(p, 18);
             YS_PLAYER(p)->flags_10c |= 4;
             return 1;
@@ -1086,7 +1086,7 @@ u8* to_1ce2a0_index_minus1(s32) asm("to_1ce2a0_index_minus1");  // to_1ce2a0_ind
 void func_00176a60(u8*, f32) asm("func_00176a60");
 static inline bool IsLocked(u8* o) {
     bool r = false;
-    if ((YS_PLAYER(o)->field_c->flags_8 & 2) || (YS_PLAYER(o)->flags_160 & 0x40)) r = true;
+    if ((YS_PLAYER(o)->ctl_player->flags_8 & 2) || (YS_PLAYER(o)->flags_160 & 0x40)) r = true;
     return r;
 }
 static inline bool IsBusy(u8* o) {
@@ -1198,7 +1198,7 @@ void YS__PLAYER__exec_barrier_effect(u8* o) {
             }
             s32 v = YS_PLAYER(o)->field_5f2;
             YS_PLAYER(o)->field_b58 = v;
-            ((W279VFn1*)YS_PLAYER(o)->vt)[37](o, v);
+            ((W279VFn1*)YS_PLAYER(o)->vt_bytes)[37](o, v);
         }
         YS_PLAYER(o)->field_b5c = 30.0f;
     } else {
@@ -1244,11 +1244,11 @@ void YS__PLAYER___OVR_attack_callback(u8* o, u8* t, u32 v, Arg37* a)
         u8* e = func_0017df58(i);
         if (!e) continue;
         if (!YS__OBJ__is_exist(e)) continue;
-        if (!YS_PARTY(e)->field_484) continue;
+        if (!YS_PARTY(e)->vm) continue;
         u32 m[2];
         m[0] = (u32)t;
         m[1] = v;
-        func_0016cce8__67414(YS_PARTY(e)->field_484, 15, m, 2, 0);
+        func_0016cce8__67414(YS_PARTY(e)->vm, 15, m, 2, 0);
     }
     if (a->k && (YS_PARTY(t)->flags_588 & 0x10)) {
         u32 fl = YS_PARTY(t)->flags_588;
@@ -1397,7 +1397,7 @@ typedef s32 (*VFn2)(void*, s32);
 s32 func_00179c80(u8* p) {
     s32 r = 0;
     if (YS_PLAYER(p)->kind == 7) {
-        s32 x = YS_PLAYER(p)->field_154;
+        s32 x = YS_PLAYER(p)->motion_id;
         if (x == 203) goto yes;
         if (x == 204) goto yes;
         goto no;
@@ -1707,7 +1707,7 @@ int func_00179f80(u8* p) {
     func_00179f10(p);
     func_001d6ab0(YS_PLAYER(p)->indication);
     u32 a = YS_PLAYER(p)->sheet->max_hp;
-    return (*(VFn4*)(YS_PLAYER(p)->vt + 120))(p, a, 0, 0);
+    return (*(VFn4*)(YS_PLAYER(p)->vt_bytes + 120))(p, a, 0, 0);
 }
 }  // namespace q48
 
@@ -1960,7 +1960,7 @@ void YS__PLAYER__check_command_start(u32 a0) {
         return;
     }
 
-    u32 t7 = (u32)YS_PLAYER(a0)->vt;
+    u32 t7 = (u32)YS_PLAYER(a0)->vt_bytes;
     u32 fn = *(u32*)(t7 + 64);
 
     if (((u32(*)(u32))fn)(a0) != 0 || func_001ad938() != 0) {

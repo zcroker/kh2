@@ -246,7 +246,7 @@ void kn__Motion__destroyMotionContext(u32, void*, u32) asm("kn__Motion__destroyM
 
 void YS__MOTION__dtor(u8* t) {
     YsMotion* m = YS_MOTION(t);
-    u32 s = YS_PARTY(m->obj)->field_670;
+    u32 s = YS_PARTY(m->obj)->model;
     if (m->context_d0) {
         kn__Motion__destroyMotionContext(s, func_001050c8(), m->context_d0);
         m->context_d0 = 0;
@@ -329,7 +329,7 @@ void YS__MOTION__exec(O6*) asm("YS__MOTION__exec");
 void func_001807a0(O6*, f32, f32) asm("func_001807a0");
 
 s32 YS__MOTION__start_motion(O6* o, void* r, f32 a, f32 b) {
-    if (YS__OBJ__is_stop(o->p8)) YS__STOP__end_all(YS_PARTY(o->p8)->field_518);
+    if (YS__OBJ__is_stop(o->p8)) YS__STOP__end_all(YS_PARTY(o->p8)->stop);
     if (o->ref) {
         (*o->ref)--;
         o->ref = 0;
@@ -972,7 +972,7 @@ void motion_update_se(W1638Motion*) asm("motion_update_se");
 void YS__MOTION__exec_effect(W1638Motion*) asm("YS__MOTION__exec_effect");
 
 void YS__MOTION__exec(W1638Motion* m) {
-    u32 model = YS_PARTY(m->obj)->field_670;
+    u32 model = YS_PARTY(m->obj)->model;
     if (m->fstop) {
         YS__MOTION__dtor(m);
         if (m->has_hold()) {
@@ -988,7 +988,7 @@ void YS__MOTION__exec(W1638Motion* m) {
                 skeleton_matrices_mul(m->fd0, &mtx);
             }
             YS__MOTION__make_ik_adjust(m, nodes);
-            kn__ModelObj__calcWithMatrix(model, (u8*)YS_PARTY(m->obj)->field_40, m->anim, YS__LOOKAT__make_to_face(YS_PARTY(m->obj)->field_4a0), nodes, 0, m->loop_start);
+            kn__ModelObj__calcWithMatrix(model, (u8*)YS_PARTY(m->obj)->field_40, m->anim, YS__LOOKAT__make_to_face(YS_PARTY(m->obj)->lookat), nodes, 0, m->loop_start);
             m->fd4 = W1638_copy_pose(model, W1638_get_allocator());
             if (!(m->f104 & 2)) m->fd0 = W1638_copy_pose(model, W1638_get_allocator());
             W1638_matrix_swap(model);
@@ -1470,14 +1470,14 @@ s32 YS__MOTION___Capture(u32 a, u32 b, u32 c, u8* o, u32 d, f32 k) {
     u8** m;
     s32 i;
     sprintf(name, D_0036c5b0, func_0016a080(o));
-    YS__MOTION___capture(YS_PARTY(o)->motion_140, b, name, c, a, d, k);
+    YS__MOTION___capture(YS_PARTY(o)->motion, b, name, c, a, d, k);
     if (YS_PARTY(o)->flags_588 & 4) {
         m = YS_PARTY(o)->field_af8;
         for (i = 1; i >= 0; i--) {
             u8* p;
             name[3]++;
             p = *m++;
-            if (p) YS__MOTION___capture(YS_PARTY(p)->motion_140, b, name, c, a, d, k);
+            if (p) YS__MOTION___capture(YS_PARTY(p)->motion, b, name, c, a, d, k);
         }
     }
     if (--D_0034ec60 >= 0) D_0034ec60 = -1;
@@ -1563,12 +1563,12 @@ void func_001802d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, f32 a6) {
     u32 s3 = a4;
     u32 s5 = a5;
 
-    YS__MOTION__clear_queue((u32)YS_PARTY(s0)->motion_140);  // obj_walk_children
+    YS__MOTION__clear_queue((u32)YS_PARTY(s0)->motion);  // obj_walk_children
     u32 v0 = func_001a97b8(s2, s3);
 
     YS__MOTION___Capture(s4, v0, s1, s0, s5, f20);
 
     YS_PARTY(s0)->field_240 = s2;
-    YS_PARTY(s0)->field_154 = s3;
+    YS_PARTY(s0)->motion_id = s3;
 }
 }  // namespace g39

@@ -1,6 +1,7 @@
 // Layouts seen through raw offsets in unit_00113628.cpp (kn::FriendPersonality and what it points at).
 #pragma once
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 #include <stddef.h>
 
 // Parameter block a FriendPersonality points at (+8).
@@ -20,8 +21,8 @@ typedef char check_FpParam_a8[(offsetof(FpParam, hop_param_num) == 0xa8) ? 1 : -
 typedef char check_FpParam_ac[(offsetof(FpParam, hop_param_off) == 0xac) ? 1 : -1];
 
 // The Friend object (only the fields used here).
-struct FpFriend {
-    u8 pad_0x0[0x9f4];
+struct FpFriend : YsObj {
+    u8 pad_0x9b4[0x40];
     u32 field_9f4[5];
 };
 typedef char check_FpFriend_9f4[(offsetof(FpFriend, field_9f4) == 0x9f4) ? 1 : -1];

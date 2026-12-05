@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../../common/types.h"
+#include "obj_obj.h"
 #include "party_obj.h"
 #include "sheet_obj.h"
 
@@ -28,49 +29,8 @@ YS_CHECK_OFFSET(YsPlayerCommand, field_c, 0xc);
 YS_CHECK_OFFSET(YsPlayerCommand, owner, 0x9e0);
 YS_CHECK_OFFSET(YsPlayerCommand, field_a30, 0xa30);
 
-struct YsPlayerObj {
-    u8* vt;                     // 0x000 vtable (D_0034e958)
-    u8 pad_0x4[8];
-    YsPlayerC* field_c;         // 0x00c
-    f32 field_10[4];            // 0x010 vector
-    f32 field_20[4];            // 0x020 vector
-    u8 pad_0x30[0xc0];
-    union {
-        f32 field_f0;           // 0x0f0
-        u8* field_f0_ptr;       // 0x0f0 (ability_glide stores a table entry here)
-    };
-    f32 field_f4;               // 0x0f4
-    f32 field_f8;               // 0x0f8
-    u8 pad_0xfc[0xc];
-    u32 flags_108;              // 0x108
-    u32 flags_10c;              // 0x10c
-    u8 pad_0x110[0xc];
-    f32 field_11c;              // 0x11c (glide start/end set it from a table entry or param record)
-    u8 pad_0x120[0xc];
-    u8* field_12c;              // 0x12c parameter record
-    u8 pad_0x130[0x10];
-    u8 motion_140[0x14];        // 0x140 start of the motion sub-object (YsMotion)
-    s32 field_154;              // 0x154 current motion number (motion_140 + 0x14)
-    u8 pad_0x158[8];
-    u32 flags_160;              // 0x160
-    u8 pad_0x164[0x170];
-    void* field_2d4;            // 0x2d4 callback (motion_140 + 0x194)
-    u8 pad_0x2d8[0x1b4];
-    YsSheet* sheet;       // 0x48c YS::SHEET
-    u8 pad_0x490[0xb0];
-    f32 field_540[4];           // 0x540 vector
-    u8 pad_0x550[0x38];
-    u32 flags_588;              // 0x588
-    u8 pad_0x58c[0x44];
-    f32 field_5d0[4];           // 0x5d0 vector (barrier effect position)
-    u8 pad_0x5e0[0x12];
-    u16 field_5f2;              // 0x5f2 0xffff = none (exec_barrier_effect)
-    u16 field_5f4;              // 0x5f4 0xffff = none (check_message_wall)
-    u8 pad_0x5f6[0x172];
-    u32 flags_768;              // 0x768
-    u8 pad_0x76c[0x8c];
-    u32 flags_7f8;              // 0x7f8
-    u8 pad_0x7fc[0x1f8];
+struct YsPlayerObj : YsObj {
+    u8 pad_0x9b4[0x40];
     u8 field_9f4[0xdc];         // 0x9f4 target record (lockon_magic)
     f32 field_ad0[4];           // 0xad0 vector
     u8 pad_0xae0[0x48];
@@ -88,27 +48,8 @@ struct YsPlayerObj {
     f32 field_b5c;              // 0xb5c timer
     u32 lkdash_effect;          // 0xb60 effect made by exec_lkdash_effect
     u8 command_phase;           // 0xb64 set_command_phase
+    u8 pad_0xb65[0x3];
 };
-YS_CHECK_OFFSET(YsPlayerObj, field_c, 0xc);
-YS_CHECK_OFFSET(YsPlayerObj, field_20, 0x20);
-YS_CHECK_OFFSET(YsPlayerObj, field_f0, 0xf0);
-YS_CHECK_OFFSET(YsPlayerObj, field_f8, 0xf8);
-YS_CHECK_OFFSET(YsPlayerObj, flags_108, 0x108);
-YS_CHECK_OFFSET(YsPlayerObj, field_11c, 0x11c);
-YS_CHECK_OFFSET(YsPlayerObj, field_12c, 0x12c);
-YS_CHECK_OFFSET(YsPlayerObj, flags_10c, 0x10c);
-YS_CHECK_OFFSET(YsPlayerObj, field_540, 0x540);
-YS_CHECK_OFFSET(YsPlayerObj, motion_140, 0x140);
-YS_CHECK_OFFSET(YsPlayerObj, field_154, 0x154);
-YS_CHECK_OFFSET(YsPlayerObj, flags_160, 0x160);
-YS_CHECK_OFFSET(YsPlayerObj, field_2d4, 0x2d4);
-YS_CHECK_OFFSET(YsPlayerObj, sheet, 0x48c);
-YS_CHECK_OFFSET(YsPlayerObj, flags_588, 0x588);
-YS_CHECK_OFFSET(YsPlayerObj, field_5d0, 0x5d0);
-YS_CHECK_OFFSET(YsPlayerObj, field_5f2, 0x5f2);
-YS_CHECK_OFFSET(YsPlayerObj, field_5f4, 0x5f4);
-YS_CHECK_OFFSET(YsPlayerObj, flags_768, 0x768);
-YS_CHECK_OFFSET(YsPlayerObj, flags_7f8, 0x7f8);
 YS_CHECK_OFFSET(YsPlayerObj, field_9f4, 0x9f4);
 YS_CHECK_OFFSET(YsPlayerObj, field_ad0, 0xad0);
 YS_CHECK_OFFSET(YsPlayerObj, field_b28, 0xb28);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 
 // Memory layouts used by unit_001bc568.cpp (YS::COMMAND_MENU, YS::PLAYER_COMMAND and the objects
 // they point at). Only the fields that file touches are named; the rest is padding.
@@ -17,24 +18,14 @@ struct YsCmdObjSub {
 };
 
 // YS::OBJ (the player object a PLAYER_COMMAND belongs to, prize targets).
-struct YsCmdObj {
-    void** vtbl;                // 0x0
-    u8 pad_4[8];
-    YsCmdObjSub* field_c;       // 0xc
-    u8 pad_10[0x48c - 0x10];
-    u8* sheet;                  // 0x48c YS::SHEET
-    u8 pad_490[0x588 - 0x490];
-    u32 flags_588;              // 0x588
-    u8 pad_58c[0xacc - 0x58c];
+struct YsCmdObj : YsObj {
+    u8 pad_0x9b4[0x118];
     s32 field_acc;              // 0xacc prize counter
-    u8 pad_ad0[0xb40 - 0xad0];
+    u8 pad_0xad0[0x70];
     u8* field_b40;              // 0xb40
-    u8 pad_b44[0xb50 - 0xb44];
+    u8 pad_0xb44[0xc];
     s32 field_b50;              // 0xb50 mode
 };
-YSC_CHECK(YsCmdObj, field_c, 0xc);
-YSC_CHECK(YsCmdObj, sheet, 0x48c);
-YSC_CHECK(YsCmdObj, flags_588, 0x588);
 YSC_CHECK(YsCmdObj, field_acc, 0xacc);
 YSC_CHECK(YsCmdObj, field_b40, 0xb40);
 YSC_CHECK(YsCmdObj, field_b50, 0xb50);
@@ -140,32 +131,18 @@ YSC_CHECK(YsCmdPlayer, field_aa4, 0xaa4);
 YSC_CHECK(YsCmdPlayer, field_ab0, 0xab0);
 
 // YS::PRIZEBOX (a YS::OBJ, 0x9f0 bytes, allocated by YS__PRIZEBOX__Appear).
-struct YsPrizeBox {
-    void** vtbl;                // 0x0
-    u8 pad_4[0x20 - 0x4];
-    f32 vel[4];                 // 0x20 velocity (x, y, z)
-    u8 pad_30[0x3c - 0x30];
-    f32 scale;                  // 0x3c
-    u8 pad_40[0x108 - 0x40];
-    u32 flags_108;              // 0x108
-    u8 pad_10c[0x588 - 0x10c];
-    u32 flags_588;              // 0x588 (0x40000: prize box)
-    u8 pad_58c[0x9b4 - 0x58c];
+struct YsPrizeBox : YsObj {
     u32 item;                   // 0x9b4 item id
     f32 scale_base;             // 0x9b8
     f32 time;                   // 0x9bc fly-to-getter time left
     f32 time_max;               // 0x9c0
-    u8 pad_9c4[0x9d0 - 0x9c4];
+    u8 pad_0x9c4[0xc];
     f32 dir[4];                 // 0x9d0 offset from the getter at pickup
     u32 state;                  // 0x9e0 bits (1: landed, 4: taken)
     s32 bounce;                 // 0x9e4 bounce count
     YsCmdObj* getter;           // 0x9e8
-    u8 pad_9ec[4];
+    u8 pad_0x9ec[0x4];
 };
-YSC_CHECK(YsPrizeBox, vel, 0x20);
-YSC_CHECK(YsPrizeBox, scale, 0x3c);
-YSC_CHECK(YsPrizeBox, flags_108, 0x108);
-YSC_CHECK(YsPrizeBox, flags_588, 0x588);
 YSC_CHECK(YsPrizeBox, item, 0x9b4);
 YSC_CHECK(YsPrizeBox, time_max, 0x9c0);
 YSC_CHECK(YsPrizeBox, dir, 0x9d0);

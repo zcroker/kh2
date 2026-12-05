@@ -93,7 +93,7 @@ void Ti__MGJumpPlayer___OVR_initialize(u8* p) asm("Ti__MGJumpPlayer___OVR_initia
 void Ti__MGJumpPlayer___OVR_initialize(u8* p) {
     func_001780d8(p);
     func_00198860(p, 8);
-    *(Vq*)((MgJumpPlayer*)p)->field_bf0 = *(Vq*)((MgJumpPlayer*)p)->player.field_540;
+    *(Vq*)((MgJumpPlayer*)p)->field_bf0 = *(Vq*)((MgJumpPlayer*)p)->player.pos;
     func_0017a7d8(p);
     ((MgJumpPlayer*)p)->field_c00 = 1.0f;
 }
@@ -109,7 +109,7 @@ void YS__OBJ__VTABLE_MGJumpPlayer__pre_exec(u8* p) asm("YS__OBJ__VTABLE_MGJumpPl
 void YS__OBJ__VTABLE_MGJumpPlayer__pre_exec(u8* p) {
     Ti__MGPlayer___OVR_pre_exec(p);
     u8* d = (u8*)((MgJumpPlayer*)p)->field_bf0;
-    u8* s = (u8*)((MgJumpPlayer*)p)->player.field_540;
+    u8* s = (u8*)((MgJumpPlayer*)p)->player.pos;
     if (d != s) {
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
     }

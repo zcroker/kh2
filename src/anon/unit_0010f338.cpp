@@ -166,7 +166,7 @@ s32 kn_friend_can_attack_now(u8* p) asm("kn_friend_can_attack_now");
 // 00103500: moved to src/common/unit_001031b0.cpp
 
 s32 kn_friend_can_attack_now(u8* p) {
-    FrKind* q = ((FrObj*)p)->kind;
+    FrKind* q = ((FrObj*)p)->ctl_fr;
     if (q == 0) return 0;
     if (q->kind != 0) return 0;
     if (!(((FrObj*)p)->flags_160 & 4)) return 0;
@@ -241,7 +241,7 @@ s32 YS__ITEM__GetNum(u32, u8*) asm("YS__ITEM__GetNum");
 /*TARGET 0010f748*/
 s32 kn__Friend__canItemAction(u8* p, u32 b) asm("kn__Friend__canItemAction");
 s32 kn__Friend__canItemAction(u8* p, u32 b) {
-    FrKind* q = ((FrObj*)p)->kind;
+    FrKind* q = ((FrObj*)p)->ctl_fr;
     if (!q) return 0;
     s32 t = q->kind;
     if (t != 0 && t != 31) return 0;
@@ -393,7 +393,7 @@ void kn__Friend__disableInertia(u32 a, u32, u32, u32) asm("_Z26kn__Friend__disab
 // Clears bit 14 of the flags word unless the target kind is 32.
 void kn__Friend__disableInertia(u32 a, u32, u32, u32) {
     u8* p = (u8*)a;
-    if (((FrObj*)p)->kind->kind == 32) {
+    if (((FrObj*)p)->ctl_fr->kind == 32) {
         func_0016bd60(a, 31);
         return;
     }
@@ -411,7 +411,7 @@ void kn__Friend__enableInertia(u8* p) asm("kn__Friend__enableInertia");
 // 001045b8: moved to src/common/gumimenu.cpp
 
 void kn__Friend__enableInertia(u8* p) {
-    if (((FrObj*)p)->kind->kind == 31) {
+    if (((FrObj*)p)->ctl_fr->kind == 31) {
         func_0016bd60(p, 32);
         return;
     }

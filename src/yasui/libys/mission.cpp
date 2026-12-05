@@ -138,7 +138,7 @@ s32 YS__MISSION__CodeParser(C1bb2c8* c, YsMission* x) {
     case 12: {
         YsPartyObj* o = ys_player;
         func_0019ba60_x8501(o);
-        if (o->sheet[431] == 1) YS__SHEET__add_drive(o->sheet, c->a.i);
+        if (o->sheet_p[431] == 1) YS__SHEET__add_drive(o->sheet_p, c->a.i);
         break;
     }
     case 13:

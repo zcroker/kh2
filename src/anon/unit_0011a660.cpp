@@ -568,9 +568,9 @@ void kn__ChickenLittle__end_limit(KnFriendPersonality* p) {
     p->flags &= ~1;
     func_00190128(YS_PARTY(p->obj)->rec_9f4);
     if ((void*)YS_PARTY(c)->field_b40) YS__LOCKON__release((void*)YS_PARTY(c)->field_b40);
-    if ((((Ctl11b250*)YS_PARTY(c)->field_c)->id ^ 0x3f) == 0) {
+    if ((((Ctl11b250*)YS_PARTY(c)->ctl)->id ^ 0x3f) == 0) {
         func_0016bd60(c, 0);
-        Ctl11b250* o = (Ctl11b250*)YS_PARTY(c)->field_c;
+        Ctl11b250* o = (Ctl11b250*)YS_PARTY(c)->ctl;
         o->vt[3](o, c, 0.0f);
     } else func_0016bd60(c, 0);
 }

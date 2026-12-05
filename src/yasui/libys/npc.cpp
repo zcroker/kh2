@@ -32,8 +32,8 @@ void func_0018aac0(YsNpc* p) {
     npc_trap_rtn_action_clear(&p->rtn_action);
     npc_trap_rtn_action_clear(&p->field_aa0);
     p->field_b00 = 0.0f;
-    p->field_588 |= 8;
-    p->field_600 = (p->field_600 & ~0x78) | 0x18;
+    p->flags_588 |= 8;
+    p->flags_600 = (p->flags_600 & ~0x78) | 0x18;
     p->field_b08 = 0;
     p->option_flags[0] = 0;
     p->field_b0c = 0;
@@ -63,8 +63,8 @@ void YS__NPC__NPC(YsNpc* p) {
     npc_trap_rtn_action_clear(&p->rtn_action);
     npc_trap_rtn_action_clear(&p->field_aa0);
     p->field_b00 = 0.0f;
-    p->field_588 |= 8;
-    p->field_600 = (p->field_600 & ~0x78) | 0x18;
+    p->flags_588 |= 8;
+    p->flags_600 = (p->flags_600 & ~0x78) | 0x18;
     p->field_b08 = 0;
     p->option_flags[0] = 0;
     p->field_b0c = 0;
@@ -182,24 +182,24 @@ void YS__OBJ___OVR_pre_exec(void*) asm("YS__OBJ___OVR_pre_exec");
 static inline u8 nz(f32 v) { return v != 0.0f; }
 void func_0018ae30(YsNpc* p) asm("func_0018ae30");
 void func_0018ae30(YsNpc* p) {
-    if ((p->option_flags[0] & 1) == 1) p->field_108 |= 4;
+    if ((p->option_flags[0] & 1) == 1) p->flags_108 |= 4;
     else YS__NPC__check_run_action(p);
     npc_exec_turn_fade(p);
-    u8* t = p->field_81c;
+    u8* t = p->unit_arg_p;
     if (t && t[28] == 2) {
-        YsFade* s = &p->field_82c;
-        if (!nz(s->field_4) && !YS__STATUS__IsDisableZone() && !(*(u32*)(p->field_818 + 4) & 8)) {
+        YsFade* s = &p->fade;
+        if (!nz(s->field_4) && !YS__STATUS__IsDisableZone() && !(*(u32*)(p->unit_group + 4) & 8)) {
             if (++p->field_b0c >= 5) {
-                if (!(p->field_7f8 & 0x10)) {
+                if (!(p->flags_7f8 & 0x10)) {
                     f32 c = 10.0f;
                     YS__FADE__start(s, 1.0f, 0.0f, c);
                 }
-                p->field_7f8 |= 0x10;
+                p->flags_7f8 |= 0x10;
             }
         } else p->field_b0c = 0;
     }
-    if (p->field_b0c || nz(p->field_82c.field_4)) p->field_108 |= 0x40;
-    else p->field_108 &= ~0x40;
+    if (p->field_b0c || nz(p->fade.field_4)) p->flags_108 |= 0x40;
+    else p->flags_108 &= ~0x40;
     YS__OBJ___OVR_pre_exec(p);
 }
 }  // namespace n0018ae30
@@ -215,9 +215,9 @@ void func_0018af98(u8* p) { YS__STDOBJ___OVR_post_exec(p); }
 namespace n0018afb0 {
 void func_0018afb0(YsNpc* p) asm("func_0018afb0");
 void func_0018afb0(YsNpc* p) {
-    YsNpcVObj* o = p->field_c;
+    YsNpcVObj* o = p->ctl_npc;
     ((void (*)(YsNpcVObj*, YsNpc*, f32))o->vt[3])(o, p, 0.0f);
-    p->field_108 |= 0x4000000;
+    p->flags_108 |= 0x4000000;
     p->field_100 = -1;
     p->field_104 = -1;
 }
@@ -289,7 +289,7 @@ void npc_exec_turn_fade(YsNpc* p) {
     func_0016aeb8(p, p->field_a04 + p->field_a08 * p->field_a20.field_0);
     if (npc_is_turn_fading(p)) return;
     if (p->field_a00) {
-        YS__LOOKAT__start(p->field_4a0, p->field_a10, 0, 20.0f);
+        YS__LOOKAT__start(p->lookat, p->field_a10, 0, 20.0f);
         p->field_a00 = 0;
     }
 }
@@ -345,8 +345,8 @@ s32 func_001883d8(u8*, void*) asm("func_001883d8");
 void func_001880b0(u8*, void*) asm("func_001880b0");
 void YS__NPC__before_check(YsNpc* p) asm("YS__NPC__before_check");
 void YS__NPC__before_check(YsNpc* p) {
-    u8* s = p->field_300;
-    if (p->field_8[4] == 15) {
+    u8* s = p->act_bytes;
+    if (p->entry_bytes[4] == 15) {
         if (func_001883d8(s, (u8*)"before_check")) func_001880b0(s, (u8*)"before_check");
     }
 }
@@ -376,7 +376,7 @@ void YS__NPC__before_talk(YsNpc* p, V4* v, f32 x)
         asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&d), "r"(v), "r"(YS__OBJ__get_pos(p)) : "memory");                          
         func_0016aef0(p, &d);
     }
-    if (p->field_8[4] != 15) return;
+    if (p->entry_bytes[4] != 15) return;
     u8* o = p->field_b08;
     if (o && YS__OBJ__is_exist(o)) YS__MOTION__start_2(p->field_b08 + 320, 50, x, 0.0f);
 }
@@ -544,7 +544,7 @@ void YS__NPC__check_in_zone(YsNpc* p) {
     void* t;
     s32 id;
     ((f32*)&pos)[1] -= 10.0f;
-    t = p->field_818;
+    t = p->unit_group;
     if (t == 0) return;
     id = YS__UNIT_GROUP__get_in_rtn_appeal_zone(t, &pos);
     if (id == p->field_a30) return;
@@ -554,7 +554,7 @@ void YS__NPC__check_in_zone(YsNpc* p) {
             npc_rtn_action_reset(q);
             if (id != 0) {
                 Q16* v = YS__OBJ__get_pos(p);                          
-                void* tt = p->field_818;
+                void* tt = p->unit_group;
                 u32 k = *(u16*)(*(u8**)((u8*)tt + 8) + 10);
                 YS__NPC__RTN_ACTION__lot(q, v, k, func_0019b308(tt), id, p->time_param[6], p->time_param[7]);
             }
@@ -596,7 +596,7 @@ void npc_check_give_way(u32 a0) {
 
     u32 s2 = npc_find_obj_ahead(a0, 0);
     if (s2 == 0) return;
-    if ((((YsNpc*)s2)->field_588 & 8) == 0) return;
+    if ((((YsNpc*)s2)->flags_588 & 8) == 0) return;
 
     u32 s0 = YS__NPC__check_friendship(s1, s2);
     u32 v0 = YS__NPC__check_friendship(s2, s1);
@@ -615,7 +615,7 @@ void npc_start_give_way(YsNpc* a, YsNpc* b)
 {
     YsNpc* hi = a;
     YsNpc* lo = b;
-    if (!(a->field_1c > b->field_1c)) {
+    if (!(a->movement[3] > b->movement[3])) {
         hi = b;
         lo = a;
     }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../../common/types.h"
+#include "obj_obj.h"
 #include "party_obj.h"
 #include "sheet_obj.h"
 
@@ -8,36 +9,11 @@
 
 // A party / friend object: the summon objects (D_01d49960, 0xd00 bytes) and the player
 // (func_001d14a0, ys_player) share this layout.
-struct YsSumObj {
-    u32 vt;                     // 0x000 vtable (D_00351e18 for a summon object)
-    u8 pad_0x4[0x7c];
-    u8 field_80[0x18];          // 0x080 sub-object copied from the first summon (func_001e02a0)
-    s32 field_98;               // 0x098
-    u8 pad_0x9c[0x6c];
-    u32 flags_108;              // 0x108
-    u8 pad_0x10c[0x34];
-    u8 motion_140[0x1c0];       // 0x140 motion sub-object (YS__MOTION__start_2, func_0017f5e0)
-    u8 field_300[0x18c];        // 0x300 sub-object that takes the "appear" / "leave" names
-    u8* sheet;                  // 0x48c YS::SHEET
-    u8 pad_0x490[0xf8];
-    u32 flags_588;              // 0x588
-    u8 pad_0x58c[0x1dc];
-    u32 flags_768;              // 0x768
-    u8 pad_0x76c[0xa4];
-    u32 field_810;              // 0x810 non-zero: no summon event
-    u8 pad_0x814[0x354];
+struct YsSumObj : YsObj {
+    u8 pad_0x9b4[0x1b4];
     u32 field_b68;              // 0xb68 handle passed to func_001dc920 / func_001dc840, then cleared
     u8 pad_0xb6c[0x194];
 };
-YS_CHECK_OFFSET(YsSumObj, field_80, 0x80);
-YS_CHECK_OFFSET(YsSumObj, field_98, 0x98);
-YS_CHECK_OFFSET(YsSumObj, flags_108, 0x108);
-YS_CHECK_OFFSET(YsSumObj, motion_140, 0x140);
-YS_CHECK_OFFSET(YsSumObj, field_300, 0x300);
-YS_CHECK_OFFSET(YsSumObj, sheet, 0x48c);
-YS_CHECK_OFFSET(YsSumObj, flags_588, 0x588);
-YS_CHECK_OFFSET(YsSumObj, flags_768, 0x768);
-YS_CHECK_OFFSET(YsSumObj, field_810, 0x810);
 YS_CHECK_OFFSET(YsSumObj, field_b68, 0xb68);
 typedef char check_YsSumObj_size[(sizeof(YsSumObj) == 0xd00) ? 1 : -1];
 

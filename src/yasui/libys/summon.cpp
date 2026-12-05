@@ -119,7 +119,7 @@ void summon_obj_ctor(YsSumObj* o, u32 model, void* pos, f32 ang)
     for (i = 0; i < 2; i++) {
         if (!D_01d49960[i]) { D_01d49960[i] = o; break; }
     }
-    if (i > 0) func_001e02a0(o->field_80, D_01d49960[0]->field_80);
+    if (i > 0) func_001e02a0(o->pax_80, D_01d49960[0]->pax_80);
     o->field_98 = 1;
     kn__Friend___OVR_initialize(o);
 }
@@ -134,7 +134,7 @@ void YS__SUMMON__SUMMON(YsSumObj* o, u32 model, void* pos, f32 ang)
     for (i = 0; i < 2; i++) {
         if (!D_01d49960[i]) { D_01d49960[i] = o; break; }
     }
-    if (i > 0) func_001e02a0(o->field_80, D_01d49960[0]->field_80);
+    if (i > 0) func_001e02a0(o->pax_80, D_01d49960[0]->pax_80);
     o->field_98 = 1;
     kn__Friend___OVR_initialize(o);
 }
@@ -191,14 +191,14 @@ u32 YS__BTLOBJ__VTABLE_SUMMON__add_hp(u8* a0, s32 a1)
 {
     if (a1 < 0) {
         f32 f1 = (f32)a1;
-        YsSheet* obj = (YsSheet*)((YsSumObj*)a0)->sheet;
+        YsSheet* obj = (YsSheet*)((YsSumObj*)a0)->sheet_p;
         f32 f12 = ys_pref_player->field_68;
         f32 f0 = (f32)obj->max_hp;
         f12 = f12 * f1;
         f12 = f12 / f0;
-        YS__SHEET__add_drive_time((u32)ys_player->sheet, f12);
+        YS__SHEET__add_drive_time((u32)ys_player->sheet_p, f12);
     }
-    return ((YsSheet*)((YsSumObj*)a0)->sheet)->max_hp;
+    return ((YsSheet*)((YsSumObj*)a0)->sheet_p)->max_hp;
 }
 
 // 0x1c8300: start a summon (id), runs the appear thread 0x1c83f8.
@@ -244,14 +244,14 @@ void func_001c83f8(u32 th)
         func_00102448(th, 0);
     }
     *(u32*)&pl->flags_108 |= 1;
-    func_001a1c90(pl->sheet, 3, save_data.field_3526);
+    func_001a1c90(pl->sheet_p, 3, save_data.field_3526);
     Vq pos = *YS__OBJ__get_pos(ys_player);
     YsSumObj* o = (YsSumObj*)func_001050d8(3328);
     YS__SUMMON__SUMMON(o, func_0016e920(e->model), &pos, 0.0f);
     if (first) {
         func_001dc920(pl->field_b68);
         pl->field_b68 = 0;
-        func_00188120(o->field_300, "appear");
+        func_00188120(o->act_bytes, "appear");
         summon_mode = 1;
         dk__LAYER_MISSION__off();
         while (func_00197920()) func_00102448(th, 0);
@@ -259,11 +259,11 @@ void func_001c83f8(u32 th)
     } else {
         func_001dc840(pl->field_b68);
         pl->field_b68 = 0;
-        YS__MOTION__start_2(pl->motion_140, 130, 0.0f, 0.0f);
-        func_0017f5e0(pl->motion_140, 0, 0, 0.0f, 0.0f);
+        YS__MOTION__start_2(pl->motion, 130, 0.0f, 0.0f);
+        func_0017f5e0(pl->motion, 0, 0, 0.0f, 0.0f);
         pos = func_001a7888(&pos, 0x10000, 200.0f, 300.0f);
         func_0016ace0(o, &pos);
-        func_00188120(o->field_300, "appear_skip");
+        func_00188120(o->act_bytes, "appear_skip");
     }
     summon_mode = 2;
     *(u32*)&pl->flags_108 &= ~1;
@@ -330,7 +330,7 @@ YsSumObj* YS__SUMMON__Appear(V4* pos, f32 ang)
     summon_mode = 2;
     YsSumObj* o = (YsSumObj*)func_001050d8(3328);
     YS__SUMMON__SUMMON(o, func_0016e920(e->model), pos, ang);
-    func_00188120(o->field_300, "appear_area_start");
+    func_00188120(o->act_bytes, "appear_area_start");
     return o;
 }
 
@@ -354,7 +354,7 @@ void YS__SUMMON__EndThread(u32 t)
 {
     if (YS__OBJ__is_exist(D_01d49960[0])) {
         s32 i;
-        func_001880b0(D_01d49960[0]->field_300, "leave");
+        func_001880b0(D_01d49960[0]->act_bytes, "leave");
         for (i = 0; i < 2; i++) {
             while (D_01d49960[i]) func_00102448(t, 0);
         }

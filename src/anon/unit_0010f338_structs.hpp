@@ -3,6 +3,7 @@
 #ifndef UNIT_0010F338_STRUCTS_HPP
 #define UNIT_0010F338_STRUCTS_HPP
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 #include <stddef.h>
 #include "../yasui/libys/sheet_obj.h"
 
@@ -41,39 +42,24 @@ struct FrRelPos {
 };
 U10F338_CHECK(FrRelPos, field_2c, 0x2c);
 
-struct FrObj {
-    u8 pad_0[0xc];
-    FrKind* kind;                 // +0x00c
-    u8 pad_10[0x160 - 0x10];
-    u32 flags_160;                // +0x160
-    u8 pad_164[0x390 - 0x164];
-    u32 field_390;                // +0x390
-    u8 pad_394[0x48c - 0x394];
-    YsSheet* sheet;               // +0x48c
-    u8 pad_490[0x7f8 - 0x490];
-    u32 flags_7f8;                // +0x7f8
-    u8 pad_7fc[0xb7c - 0x7fc];
+struct FrObj : YsObj {
+    u8 pad_0x9b4[0x1c8];
     u32 flags;                    // +0xb7c  (0x80 movement, 0x400 system wish dir, 0x4000 inertia)
-    u8 pad_b80[0xbf0 - 0xb80];
+    u8 pad_0xb80[0x70];
     f32 field_bf0;                // +0xbf0
-    u8 pad_bf4[0xc00 - 0xbf4];
+    u8 pad_0xbf4[0xc];
     u32 movement[4];              // +0xc00
-    u8 pad_c10[0xc20 - 0xc10];
+    u8 pad_0xc10[0x10];
     u32 inertia[4];               // +0xc20
-    u8 pad_c30[0xc60 - 0xc30];
+    u8 pad_0xc30[0x30];
     u32* action;                  // +0xc60
-    u8 pad_c64[0xcd4 - 0xc64];
+    u8 pad_0xc64[0x70];
     f32 action_timer;             // +0xcd4
-    u8 pad_cd8[0xce4 - 0xcd8];
+    u8 pad_0xcd8[0xc];
     u32 emergency_target;         // +0xce4
-    u8 pad_ce8[0xcf0 - 0xce8];
+    u8 pad_0xce8[0x8];
     u32 field_cf0;                // +0xcf0
 };
-U10F338_CHECK(FrObj, kind, 0xc);
-U10F338_CHECK(FrObj, flags_160, 0x160);
-U10F338_CHECK(FrObj, field_390, 0x390);
-U10F338_CHECK(FrObj, sheet, 0x48c);
-U10F338_CHECK(FrObj, flags_7f8, 0x7f8);
 U10F338_CHECK(FrObj, flags, 0xb7c);
 U10F338_CHECK(FrObj, field_bf0, 0xbf0);
 U10F338_CHECK(FrObj, movement, 0xc00);

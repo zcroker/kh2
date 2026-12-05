@@ -430,7 +430,7 @@ E1ce0a8* YS__CHOOSE_ATTACK__select_entry(u8* p) {
     E1ce0a8* r = 0;
     for (s32 i = 0; i < TAB1ce0a8->n; i++) {
         if (Bit1ce0a8(((YsChooseAttack*)p)->enabled, i)) {
-            if (TAB1ce0a8->e[i].link == TAB1ce0a8->e[i].a || TAB1ce0a8->e[i].id != (u32)YS_PARTY(((YsChooseAttack*)p)->obj)->field_154) return &TAB1ce0a8->e[i];
+            if (TAB1ce0a8->e[i].link == TAB1ce0a8->e[i].a || TAB1ce0a8->e[i].id != (u32)YS_PARTY(((YsChooseAttack*)p)->obj)->motion_id) return &TAB1ce0a8->e[i];
             if (!r && TAB1ce0a8->e[i].link >= 0) r = &TAB1ce0a8->e[find_slot_by_byte(TAB1ce0a8, TAB1ce0a8->e[i].link)];
         }
     }

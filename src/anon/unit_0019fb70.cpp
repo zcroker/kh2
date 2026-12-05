@@ -1835,9 +1835,9 @@ s32 YS__SHEET__adjust_game_level(u8* a, s32 v, u8* b) {
         case 3: m1 = 200; m2 = 125; break;
         default: return v;
         }
-        if (((YsSheet*)a)->owner_obj->flags & 4) {
+        if (((YsSheet*)a)->owner_obj->flags_588 & 4) {
             v = (v * m1 + 99) / 100;
-        } else if (YS__OBJ__is_exist((u32)b) && (((YsSheetOwner*)b)->flags & 4)) {
+        } else if (YS__OBJ__is_exist((u32)b) && (((YsSheetOwner*)b)->flags_588 & 4)) {
             v = (v * m2 + 99) / 100;
         }
     }
@@ -1857,7 +1857,7 @@ s32 YS__SHEET__adjust_lose_count(u8* p, s32 n)
     if (!(ys_status_flags & 0x20000)) return n;
     s32 c = *(s32*)(func_001ba158() + 8) + 1;
     if (c < 2) return n;
-    if (YS__OBJ__is_exist((u8*)((YsSheet*)p)->owner) && (((YsSheet*)p)->owner_obj->flags & 0x80)) {
+    if (YS__OBJ__is_exist((u8*)((YsSheet*)p)->owner) && (((YsSheet*)p)->owner_obj->flags_588 & 0x80)) {
         n /= c;
         if (n <= 0) n = 1;
     } else {
