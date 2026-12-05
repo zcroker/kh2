@@ -11,6 +11,7 @@
 #include "../harata/libdk/sprite.hpp"
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_001855e0_obj.h"
 
 // ---- 001c2b58 from src/anon/tiny_auto80_fptr4.cpp
 namespace n001c2b58 {
@@ -79,8 +80,8 @@ void YS__OBJTYPE23__ctor_base(u8* p) asm("YS__OBJTYPE23__ctor_base");
 void YS__OBJTYPE23__ctor_base(u8* p) {
     YS__ENEMYBASE__ENEMYBASE_base(p);
     *(void**)p = D_00351468;
-    *(u32*)(p + 0x588) |= 0x200000;
-    *(u32*)(p + 0xabc) |= 4;
+    ((YsEnemy*)p)->flags_588 |= 0x200000;
+    ((YsEnemy*)p)->flags_abc |= 4;
 }
 }  // namespace n001c2c98
 
@@ -92,8 +93,8 @@ void YS__OBJTYPE23__ctor(u8* p) asm("YS__OBJTYPE23__ctor");
 void YS__OBJTYPE23__ctor(u8* p) {
     YS__ENEMYBASE__ENEMYBASE_base(p);
     *(void**)p = D_00351468;
-    *(u32*)(p + 1416) |= 0x200000;
-    *(u32*)(p + 2748) |= 4;
+    ((YsEnemy*)p)->flags_588 |= 0x200000;
+    ((YsEnemy*)p)->flags_abc |= 4;
 }
 }  // namespace n001c2ce8
 
@@ -380,6 +381,12 @@ void YS__ABILITY__set_item(Stat1c3* s, s32 id) {
 // ---- 001c35a0 from src/anon/batch_w42.cpp
 namespace n001c35a0 {
 extern u8 D_0036dde8[5][5] asm("D_0036dde8");
+// Ability bit set (256 bits) followed by the five ability levels.
+struct YsAbilityBits {
+    u32 bits[8];      // 0x00
+    u8 level[5];      // 0x20
+};
+typedef char check_YsAbilityBits_level[((u32)&((YsAbilityBits*)0)->level == 0x20) ? 1 : -1];
 void YS__ABILITY__set_level(u32* bits) asm("YS__ABILITY__set_level");
 void YS__ABILITY__set_level(u32* bits)
 {
@@ -387,7 +394,7 @@ void YS__ABILITY__set_level(u32* bits)
         for (s32 j = 4; j >= 0; j--) {
             u8 id = D_0036dde8[i][j];
             if (bits[id >> 5] & (1 << (id & 31))) {
-                *(u8*)(i + (u32)bits + 32) = j + 1;
+                ((YsAbilityBits*)bits)->level[i] = j + 1;
                 break;
             }
         }

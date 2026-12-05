@@ -15,6 +15,7 @@
 #include "unit_00199688_structs.hpp"
 #include "../yasui/libys/areadata.h"
 #include "unit_0016e8f8_structs.hpp"
+#include "../yasui/libys/player_obj.h"
 
 // Globals reached by address (symbols for the shiftable build).
 extern u32 SR_00350440 asm("D_00350440");
@@ -44,6 +45,14 @@ namespace n00199718 {
 extern u8 area_current asm("area_current");
 extern u8* D_01c62148[] asm("D_01c62148");
 extern u8 D_0031f148[] asm("D_0031f148");
+// Per-area table D_01c62148[area]: a count at 0x4 and 4-byte entries searched by key from 0x8.
+struct AreaKeyEnt { u16 key; u16 value; };
+struct AreaKeyTbl {
+    u32 field_0;          // 0x0
+    u32 count;            // 0x4
+    AreaKeyEnt ent[1];    // 0x8
+};
+typedef char check_AreaKeyTbl_ent[((u32)&((AreaKeyTbl*)0)->ent == 8) ? 1 : -1];
 u8* bsearch(u32, u8*, u32, s32, u8*) asm("bsearch");
 struct Sub199b { u16 a, b, c; };
 struct S199b { u8 b0, b1, b2, b3; Sub199b s; };
@@ -52,8 +61,8 @@ S199b* func_00199718(S199b* p, u32 a, s32 k) asm("func_00199718");
 S199b* func_00199718(S199b* p, u32 a, s32 k) {
     if (k < 0) k = area_current;
     u8* t = D_01c62148[k];
-    u8* v = bsearch(a, t + 8, *(u32*)(t + 4), 4, D_0031f148);
-    u16 h = *(u16*)(v + 2);
+    u8* v = bsearch(a, (u8*)((AreaKeyTbl*)t)->ent, ((AreaKeyTbl*)t)->count, 4, D_0031f148);
+    u16 h = ((AreaKeyEnt*)v)->value;
     p->b0 = k;
     p->b1 = h;
     p->b2 = 0;
@@ -405,7 +414,8 @@ void unit_group_appear_obj(char* t, char* s) {
 
 // 0019a048 (from src/anon/batch_w100.cpp)
 namespace n0019a048 {
-struct Sub15 { void** vt; u8 pad[92]; Sub15* next; u8 pad2[8]; u8* info; };
+struct Info15 { u8 pad_0x0[0x2c]; u16 field_2c; };
+struct Sub15 { void** vt; u8 pad[92]; Sub15* next; u8 pad2[8]; Info15* info; };
 struct Obj15 { u32 f0; u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 rest : 27; u8* type; Sub15* head; u32 pad; f32 timer; };
 static inline bool Off15(Obj15* o) { return o->b0; }
 static inline Sub15* Next15(Obj15* o, Sub15* p) {
@@ -430,7 +440,7 @@ void YS__UNIT_GROUP__exec(Obj15* o, u32 arg) {
     if (o->timer > 0.0f) o->timer -= dk_vsync_func_frame_time;
     p = 0;
     while ((p = Next15(o, p)) != 0) {
-        if (*o->type == 6 && *(u16*)(p->info + 44) != 1) continue;
+        if (*o->type == 6 && p->info->field_2c != 1) continue;
         if (((s32 (*)(Sub15*, u32))p->vt[2])(p, arg)) {
             o->b3 = 1;
             if (YS__UNIT_GROUP__run_signal_action(o, p)) return;
@@ -450,7 +460,7 @@ void func_0019b4d0() asm("func_0019b4d0");
 void YS__UNIT_GROUP__appear_npc() asm("YS__UNIT_GROUP__appear_npc");
 void YS__UNIT_GROUP__activate() asm("YS__UNIT_GROUP__activate");
 void Ti__ACTION_PO_JUMP__exec_jump() asm("Ti__ACTION_PO_JUMP__exec_jump");
-extern u8* ys_player asm("ys_player");
+extern YsPlayerObj* ys_player asm("ys_player");
 s32 YS__UNIT_GROUP__run_signal_action(W1809O19a1* o, s32 a1) asm("YS__UNIT_GROUP__run_signal_action");
 s32 YS__UNIT_GROUP__run_signal_action(W1809O19a1* o, s32 a1) {
     W1809S19a1* p = o->p;
@@ -469,7 +479,7 @@ s32 YS__UNIT_GROUP__run_signal_action(W1809O19a1* o, s32 a1) {
         YS__UNIT_GROUP__activate();
         break;
     case 9: Ti__ACTION_PO_JUMP__exec_jump(); break;
-    case 10: *(s32*)(ys_player + 0xb4c) = p->h2; break;
+    case 10: ys_player->field_b4c = p->h2; break;
     }
     return 1;
 }
@@ -903,7 +913,7 @@ s32 func_0019ad58(u8* p) {
         default:
             continue;
         }
-        if (!func_0019ac30(p, TAB19ad58->e[i].id)) sum += *(u8*)(func_0016e920(TAB19ad58->e[i].obj) + 84);
+        if (!func_0019ac30(p, TAB19ad58->e[i].id)) sum += ((YsObjEntry*)func_0016e920(TAB19ad58->e[i].obj))->field_54;
     }
     return sum;
 }

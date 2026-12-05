@@ -69,7 +69,7 @@ void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c)
         if (!h1) r.flags |= 8;
     }
     if (!(m->flags & 2)) r.flags |= 16;
-    *(u16*)((u8*)&r + 8) = m->tex;
+    *(u16*)((u8*)&r + 8) = m->tex;  // only the raw form matches here (r.tex / *(u16*)&r.tex reschedule the stores)
     g = ppp_cur_pobj;
     r.b10 = 0;
     r.w28 = 0;
@@ -247,7 +247,7 @@ void func_001fd948(u8* base, Arg1* a, Arg2* b) {
     }
     if (a->b12) prm.w68 = base + b->off[2] + 0xa0; else prm.w68 = 0;
     Sys2* g;
-    *(u16*)((u8*)&prm + 8) = ((u16*)h)[0x16 / 2];
+    *(u16*)((u8*)&prm + 8) = ((u16*)h)[0x16 / 2];  // only the raw form matches here
     g = ppp_cur_pobj;
     prm.w28 = 0;
     prm.b10 = 0;
@@ -454,7 +454,7 @@ void pppDrawMdlTs3Draw(u8* base, Ent1fded0* e, Ctx1fded0* c)
     }
     if (e->b36) r.p68 = base + c->off[3] + 160;
     else r.p68 = 0;
-    *(u16*)((u8*)&r + 8) = m->tex;
+    *(u16*)&r.tex = m->tex;
     g = ppp_cur_pobj;
     r.w28 = 0;
     r.b10 = 0;

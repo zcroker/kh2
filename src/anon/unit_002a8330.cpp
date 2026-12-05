@@ -9,6 +9,14 @@ struct LEnt { s16 a; s16 b; };
 struct LList { s32 n; LEnt e[1]; };
 struct It { u16 h0; u16 name; u16 h4; u16 id; };
 struct Dat { u8 kind; u8 pad[3]; u32 v; };
+// One 872-byte row of the list layout at D_0035f604 (set up by func_00138c10).
+struct JmRow {
+    u8 pad_0x0[0x198];
+    s32 field_198;    // 0x198 message string of the row
+    u8 pad_0x19c[0x368 - 0x19c];
+};
+typedef char check_JmRow_field_198[((u32)&((JmRow*)0)->field_198 == 0x198) ? 1 : -1];
+typedef char check_JmRow_size[(sizeof(JmRow) == 872) ? 1 : -1];
 extern u32 jiminy_list_sel;
 extern u32 jiminy_scroll_bar;
 extern u8* D_0035f604;
@@ -53,7 +61,7 @@ void Tz__JmMiniGame__UpdateList(void)
     for (i = 0; i < 10; i++) {
         u8* p = D_0035f604 + i * 872;
         func_00138c10(p, 2);
-        *(u32*)(p + 408) = 0;
+        ((JmRow*)p)->field_198 = 0;
         func_00138c10(base + i * 408 + 0xa998, 2);
     }
     s32 n = jm_mini_game_work->n;
@@ -68,16 +76,16 @@ void Tz__JmMiniGame__UpdateList(void)
         if (b < 0) {
             func_00138c10(o, 102);
             t = Tz__JmWorldSel__GetId2WorldName(a, 1);
-            if (func_002954e0(a)) *(s32*)(o + 408) = func_00192048(t);
-            else *(s32*)(o + 408) = Tz__MenuUtil__MakeQuestionStr(t, buf, 64);
+            if (func_002954e0(a)) ((JmRow*)o)->field_198 = func_00192048(t);
+            else ((JmRow*)o)->field_198 = Tz__MenuUtil__MakeQuestionStr(t, buf, 64);
             continue;
         }
         a = (s32)jmminigame_get_entry(b);
         Dat* d = func_001d56c8(it->id);
         func_00138c10(o, 108);
         t = it->name;
-        if (!Tz__JmMiniGame__isPlay(it->id)) *(s32*)(o + 408) = Tz__MenuUtil__MakeQuestionStr(t, buf, 64);
-        else *(s32*)(o + 408) = func_00192048(t);
+        if (!Tz__JmMiniGame__isPlay(it->id)) ((JmRow*)o)->field_198 = Tz__MenuUtil__MakeQuestionStr(t, buf, 64);
+        else ((JmRow*)o)->field_198 = func_00192048(t);
         buf = D_0035f604 + i * 32 + 8720;
         if (d->kind < 2) {
             func_00192c90(func_00192048(19313), buf);

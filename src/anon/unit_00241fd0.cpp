@@ -20,6 +20,13 @@
 #include "../tozawa/smenu_he.hpp"
 #include "../tozawa/smenu_heco.hpp"
 
+// Tz::McSys head: the word at +4 is the SysDataKH2 save data handle passed to SysDataKH2__* / save_header_kh2s_*.
+struct TzMcSysKH2 {
+    u32 field_0;      // 0x0
+    u32 sys_data;     // 0x4 SysDataKH2 handle
+};
+typedef char check_TzMcSysKH2_sys_data[((u32)&((TzMcSysKH2*)0)->sys_data == 4) ? 1 : -1];
+
 // 00241f98 (was unwritten gap: C2 twin of 0x241fd0)
 namespace n00241f98 {
 struct W1587_S { u32 a; u8* b; };
@@ -108,7 +115,7 @@ void Tz__McSys__randomize_buffer(u8* p) {
 namespace n002420d0 {
 /*TARGET 002420d0*/
 s32 Tz__McSys__InitKH2(void* self) asm("_Z18Tz__McSys__InitKH2Pv");
-s32 Tz__McSys__InitKH2(void* self) { return (s32)(*(s32*)((char*)self + 4)); }
+s32 Tz__McSys__InitKH2(void* self) { return (s32)((TzMcSysKH2*)self)->sys_data; }
 }  // namespace n002420d0
 
 // 002420d8 (was src/anon/tiny_auto80_queue.cpp)
@@ -137,7 +144,7 @@ namespace n00242110 {
 void Tz__McSys__Update(u32 a0) asm("_Z17Tz__McSys__Updatej");
 void Tz__McSys__Update(u32 a0) {
     u32 s18 = Tz__McSys__isGameClearKH2(a0);
-    u32 s17 = *(u32*)(a0 + 4);
+    u32 s17 = ((TzMcSysKH2*)a0)->sys_data;
     save_header_kh2s_update(s17);
     Tz__McSys__randomize_tail(a0);
     if (s18 != 0) {
@@ -181,7 +188,7 @@ void SysDataKH2__Init(u32) asm("SysDataKH2__Init");
 /*TARGET 002421c0*/
 void Tz__McSys__InitKH2_2(u8* p) asm("Tz__McSys__InitKH2_2");
 void Tz__McSys__InitKH2_2(u8* p) {
-    u32 s = *(u32*)(p + 4);
+    u32 s = ((TzMcSysKH2*)p)->sys_data;
     Tz__McSys__randomize_buffer(p);
     SysDataKH2__Init(s);
 }
@@ -195,7 +202,7 @@ extern volatile u32 D_0035ecb8 asm("D_0035ecb8");
 s32 Tz__McSys__isGameClearKH2(u8* p) asm("Tz__McSys__isGameClearKH2");
 s32 Tz__McSys__isGameClearKH2(u8* p) {
     s32 r = 0;
-    if (SysDataKH2__isGameClear(*(u32*)(p + 4)) || (u8)(D_0035ecb8 & 1)) r = 1;
+    if (SysDataKH2__isGameClear(((TzMcSysKH2*)p)->sys_data) || (u8)(D_0035ecb8 & 1)) r = 1;
     return r;
 }
 }  // namespace n002421e8
@@ -221,7 +228,7 @@ u32 kn__vrand(...) asm("kn__vrand");
 void Tz__McSys__randomize_tail(u32 a0) asm("_Z25Tz__McSys__randomize_tailj");
 void Tz__McSys__randomize_tail(u32 a0) {
     s32 s1 = 98;
-    u32 t7 = *(u32*)(a0 + 4);
+    u32 t7 = ((TzMcSysKH2*)a0)->sys_data;
     u32 s0 = t7 + 628;
     do {
         *(u32*)s0 = kn__vrand((u32)-1);

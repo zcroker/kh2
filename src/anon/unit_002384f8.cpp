@@ -13,6 +13,7 @@
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
+#include "unit_00237068_structs.hpp"
 
 // 00237d38 (was unwritten gap: YI::SPRITE redraw at the stored position, twin of 0x238570)
 namespace n00237d38 {
@@ -620,7 +621,7 @@ namespace n00239230 {
 extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 /*TARGET 00239230*/
 void yi_sprite_advance_time(u8* p) asm("yi_sprite_advance_time");
-void yi_sprite_advance_time(u8* p) { *(f32*)(p + 0x48) += dk_vsync_frame_time * *(f32*)(p + 0x44); }
+void yi_sprite_advance_time(u8* p) { ((YiSprite*)p)->time += dk_vsync_frame_time * ((YiSprite*)p)->speed; }
 }  // namespace n00239230
 
 // 00239250 (was src/anon/batch_w3728_nsa.cpp)
@@ -730,6 +731,13 @@ void YI__SPRITE__draw_offset(W3728Obj* obj, s32 x, s32 y, s32 ox, s32 oy)
 
 // 00239558 (was src/anon/batch_w51.cpp)
 namespace n00239558 {
+// YI::SPRITE with the direct UV words that follow the 0xa0-byte head.
+struct YiSpriteDirectUV : YiSprite {
+    u16 direct_u[4];  // 0xa0
+    u16 direct_v[4];  // 0xa8
+};
+U237068_CHECK(YiSpriteDirectUV, direct_u, 0xa0);
+U237068_CHECK(YiSpriteDirectUV, direct_v, 0xa8);
 /*TARGET 00239558*/
 // 0x00233410: definition moved into src/anon/unit_00232f08.cpp
 
@@ -737,12 +745,11 @@ void YI__SPRITE__SetDirextUV(u8* p, u16* a, u16* b) asm("YI__SPRITE__SetDirextUV
 // 0x00233410: definition moved into src/anon/unit_00232f08.cpp
 
 void YI__SPRITE__SetDirextUV(u8* p, u16* a, u16* b) {  // copy_4halfwords_and_set_flag
-    *(u32*)(p + 16) |= 0x40;
-    u8* q = p;
+    YiSpriteDirectUV* s = (YiSpriteDirectUV*)p;
+    s->flags |= 0x40;
     for (s32 i = 0; i < 4; i++) {
-        *(u16*)(q + 160) = a[i];
-        *(u16*)(q + 168) = b[i];
-        q += 2;
+        s->direct_u[i] = a[i];
+        s->direct_v[i] = b[i];
     }
 }
 }  // namespace n00239558

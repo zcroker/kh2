@@ -50,6 +50,12 @@ void YS__LEVELUP__ShowEffect(s32) asm("YS__LEVELUP__ShowEffect");
 void func_001b7658(void*, s32, s32) asm("func_001b7658");
 struct Sub1c0 { u8 pad[16]; u8 f16; u8 f17; u8 f18; };
 struct Obj1c0 { u8 pad0[4]; s32 f4; u8 pad8[388-8]; s32 f388; u8 pad392[434-392]; u8 f434; u8 pad435[580-435]; Sub1c0* f580; u8 pad584[596-584]; s32 f596; u8 pad600[4]; s32 f604; };
+// YS::BONUSLEVEL record (first argument): bytes 1..7 read as p[i], two item ids at 0x8.
+struct BonusLvRec {
+    u8 field_0[8];    // 0x0
+    u16 item[2];      // 0x8 items given (0 = none)
+};
+typedef char check_BonusLvRec_item[((u32)&((BonusLvRec*)0)->item == 8) ? 1 : -1];
 void YS__BONUSLEVEL__up(u8* p, Obj1c0* o) asm("YS__BONUSLEVEL__up");
 void YS__BONUSLEVEL__up(u8* p, Obj1c0* o) {
     u8 buf[80];
@@ -85,9 +91,9 @@ void YS__BONUSLEVEL__up(u8* p, Obj1c0* o) {
     u8* q = p;
     s32 i = 1;
     do {
-        if (*(u16*)(q+8)) {
-            YS__ITEM__Get(*(u16*)(q+8), o->f596, 0);
-            func_001b7538(buf, *(u16*)(q+8));
+        if (((BonusLvRec*)q)->item[0]) {
+            YS__ITEM__Get(((BonusLvRec*)q)->item[0], o->f596, 0);
+            func_001b7538(buf, ((BonusLvRec*)q)->item[0]);
         }
         i--;
         q += 2;
@@ -452,23 +458,32 @@ s32 systable_bsearch(void* a) {
 
 // 001c0c70 (from src/anon/tiny.cpp)
 namespace n001c0c70 {
-extern u8 D_01d4937c asm("D_01d4937c");
+// Word pair at D_01d4937c; +4 holds the lvpm table (12-byte entries, 1-based).
+struct SysTableLvpmRef {
+    u32 field_0;      // 0x0
+    u32 lvpm;         // 0x4
+};
+extern SysTableLvpmRef D_01d4937c asm("D_01d4937c");
 void sys_table_set_lvpm(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_lvpmjjjj");
 void sys_table_set_lvpm(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u8*)&D_01d4937c + 4) = (u32)a0;
+    D_01d4937c.lvpm = (u32)a0;
 }
 } // n001c0c70
 
 // 001c0c80 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001c0c80 {
-extern u8 D_01d4937c asm("D_01d4937c");
+struct SysTableLvpmRef {
+    u32 field_0;      // 0x0
+    u32 lvpm;         // 0x4
+};
+extern SysTableLvpmRef D_01d4937c asm("D_01d4937c");
 u32 entry12_by_index(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z16entry12_by_indexjjjjjjjj");
 u32 entry12_by_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16entry12_by_indexjjjjjjjj");
 u32 entry12_by_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r15 = (u32)((s32)0u + (12));
     r4 = (u32)(r4 * r15);
-    r2 = *(u32*)((u8*)&D_01d4937c + 4);
+    r2 = D_01d4937c.lvpm;
     r2 = (u32)(r2 + r4);
     r2 = (u32)((s32)r2 + (-12));
     return r2;

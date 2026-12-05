@@ -1,5 +1,6 @@
 // Linked unit 0x001f69c0-0x001f6eb8 (ppp programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
+#include "unit_001fb350_obj.h"
 // gcc 3.2 soft-float double helpers in this toolchain: bind them to the retail libgcc copies.
 
 // 001f69c0 (gap, written for the unit): s16 direction -> transformed point -> two atan2 angles in 0x8000 units.
@@ -48,23 +49,39 @@ namespace n001f6b68 {
 
 extern u32 ppp_stop asm("ppp_stop");
 extern u32 D_01d9eab4 asm("D_01d9eab4");
-extern u8* ppp_part_mng asm("ppp_part_mng");
+extern PppState* ppp_part_mng asm("ppp_part_mng");
 void func_001f69c0(void) asm("func_001f69c0");
 void KeBornRnd2(u8*, u8*, void*, u8*, s16, u8, u8) asm("KeBornRnd2");
+// pppKeBornRnd6 program input record.
+struct KeBornRnd6In {
+    u8 pad_0x0[4];
+    s16 field_4;       // 0x04 KeBornRnd2 arg 5
+    u8 field_6;        // 0x06 KeBornRnd2 arg 7
+    u8 period;         // 0x07 reload value of the work countdown
+    u8 field_8;        // 0x08 KeBornRnd2 arg 6
+    u8 pad_0x9[3];
+    s32 field_c;       // 0x0c -1 = disabled
+    u8 pad_0x10[4];
+    s32 field_14;      // 0x14 -1 = disabled
+};
+PPP1FB_CHECK(KeBornRnd6In, field_4, 0x4);
+PPP1FB_CHECK(KeBornRnd6In, field_8, 0x8);
+PPP1FB_CHECK(KeBornRnd6In, field_c, 0xc);
+PPP1FB_CHECK(KeBornRnd6In, field_14, 0x14);
 /*TARGET 001f6b68*/
 void pppKeBornRnd6(u8* base, u8* in, u8* desc) asm("pppKeBornRnd6");
 void pppKeBornRnd6(u8* base, u8* in, u8* desc)
 {
     if (D_01d9eab4) return;
     if (ppp_stop) return;
-    if (*(u64*)(ppp_part_mng + 168) & 0xff0000ff00ULL) return;
+    if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
     if (in[7] == 0) return;
     u8* q = base + **(u32**)(desc + 12) + 160;
     if (q[2] == 0) {
         q[2] = in[7];
-        if (*(s32*)(in + 12) == -1) return;
-        if (*(s32*)(in + 20) == -1) return;
-        KeBornRnd2(base, in, (void*)func_001f69c0, q, *(s16*)(in + 4), in[8], in[6]);
+        if (((KeBornRnd6In*)in)->field_c == -1) return;
+        if (((KeBornRnd6In*)in)->field_14 == -1) return;
+        KeBornRnd2(base, in, (void*)func_001f69c0, q, ((KeBornRnd6In*)in)->field_4, in[8], in[6]);
     }
     q[2]--;
 }
@@ -151,7 +168,7 @@ void func_001f6e38(u8* o, In* in, u8* c) {
 namespace n001f6ea0 {
 void func_001f6ea0(u8* self, u8* t) asm("func_001f6ea0");
 void func_001f6ea0(u8* self, u8* t) {
-    *(u32*)(self + **(s32**)(t + 12) + 0xa0) = 0;
+    *(u32*)(((PppObj*)self)->work + ((PppCmd*)t)->offs[0]) = 0;
 }
 }  // namespace n001f6ea0
 

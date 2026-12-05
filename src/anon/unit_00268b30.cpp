@@ -25,6 +25,18 @@ void func_00138c68(u8*, u32, u32) asm("func_00138c68");
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 camp_menu_lay asm("camp_menu_lay");
+// Layout item at w + 2504 (set up by func_0028d980).
+struct CmTitleItem {
+    u8 pad_0x0[0x198];
+    u32 field_198;    // 0x198 message string
+    u8 pad_0x19c[0xc];
+    u32 field_1a8;    // 0x1a8
+    u8 pad_0x1ac[4];
+    u32 field_1b0;    // 0x1b0
+};
+typedef char check_CmTitleItem_field_198[((u32)&((CmTitleItem*)0)->field_198 == 0x198) ? 1 : -1];
+typedef char check_CmTitleItem_field_1a8[((u32)&((CmTitleItem*)0)->field_1a8 == 0x1a8) ? 1 : -1];
+typedef char check_CmTitleItem_field_1b0[((u32)&((CmTitleItem*)0)->field_1b0 == 0x1b0) ? 1 : -1];
 /*TARGET 00268b30*/
 void Tz__CmEquip__SetupTitleAbility(s32 idx) asm("Tz__CmEquip__SetupTitleAbility");
 void Tz__CmEquip__SetupTitleAbility(s32 idx) {
@@ -37,7 +49,7 @@ void Tz__CmEquip__SetupTitleAbility(s32 idx) {
     id = YS__ITEM_TABLE__Get(id)[4];
     u8* m = w + 1656;
     func_0028d980(o, idx + 1, D_0035ef68, D_0035ef64, camp_menu_lay, func_00257140(2), -1, -1, 0);
-    *(u32*)(o + 408) = func_00192048(id);
+    ((CmTitleItem*)o)->field_198 = func_00192048(id);
     func_0028dcc0(o, w + 1632);
     func_00139620(o);
     func_001395f8(o);
@@ -45,8 +57,8 @@ void Tz__CmEquip__SetupTitleAbility(s32 idx) {
     u32 b = func_0023aa38(m);
     u32 c = func_0023aa98(m);
     func_00138c68(o, a, b);
-    *(u32*)(o + 424) = c;
-    *(u32*)(o + 432) = 1;
+    ((CmTitleItem*)o)->field_1a8 = c;
+    ((CmTitleItem*)o)->field_1b0 = 1;
 }
 }  // namespace n00268b30
 
@@ -139,7 +151,13 @@ void func_00287c30(void) asm("func_00287c30");
 void func_0028f7e8(s32 a) asm("func_0028f7e8");
 void Tz__CmEquip__CheckAutoReplenishment(void) asm("Tz__CmEquip__CheckAutoReplenishment");
 s32 func_00257070(s32 a) asm("func_00257070");
-u8* func_00281180(void* p, s32 i) asm("func_00281180");
+// Record returned by func_00281180; only the word passed to YS__PARTRAM__recharge is known.
+struct CmMemberRec {
+    u8 pad_0x0[0x244];
+    u32 field_244;    // 0x244 YS::PARTRAM handle
+};
+typedef char check_CmMemberRec_field_244[((u32)&((CmMemberRec*)0)->field_244 == 0x244) ? 1 : -1];
+CmMemberRec* func_00281180(void* p, s32 i) asm("func_00281180");
 void YS__PARTRAM__recharge(u32 a) asm("YS__PARTRAM__recharge");
 void Tz__CmEquip__SetupTop(void) asm("Tz__CmEquip__SetupTop");
 s32 Tz__CmEquip__isBaseLoop(void) asm("Tz__CmEquip__isBaseLoop");
@@ -197,7 +215,7 @@ void Tz__CmEquip__CtrlEquip(void) {
         func_00287c30();
         func_0028f7e8(2);
         Tz__CmEquip__CheckAutoReplenishment();
-        YS__PARTRAM__recharge(*(u32*)(func_00281180(D_0035f010_8db8, func_00257070(1)) + 580));
+        YS__PARTRAM__recharge(func_00281180(D_0035f010_8db8, func_00257070(1))->field_244);
         Tz__CmEquip__SetupTop();
         return;
     }
@@ -218,7 +236,7 @@ void Tz__CmEquip__CtrlEquip(void) {
             cmequip_pack_and_sort();
             statwin_stop_all_parts(D_0035f018_8db8);
             Tz__CmEquip__CheckAutoReplenishment();
-            YS__PARTRAM__recharge(*(u32*)(func_00281180(D_0035f010_8db8, func_00257070(1)) + 580));
+            YS__PARTRAM__recharge(func_00281180(D_0035f010_8db8, func_00257070(1))->field_244);
             func_00287da0();
             break;
         case -7:

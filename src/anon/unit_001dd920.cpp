@@ -14,6 +14,7 @@
 #include "../harata/libdk/sprite.hpp"
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_001dbfd8_obj.h"
 
 // ---- 001dd920 from src/anon/batch_w93.cpp
 namespace n001dd920 {
@@ -79,25 +80,25 @@ void ryj__EFFECT__DrawTask(void)
 
 // ---- 001dda78 from src/anon/batch_wcx.cpp
 namespace n001dda78 {
-typedef void (*VFn)(u8*);
-extern u8* ryj_effect_list asm("ryj_effect_list");
-s32 func_001dc9d0(u8*) asm("func_001dc9d0");
-s32 state_gate_flags(u8*) asm("state_gate_flags");
+typedef void (*VFn)(RyjEffectObj*);
+extern RyjEffectObj* ryj_effect_list asm("ryj_effect_list");
+s32 func_001dc9d0(RyjEffectObj*) asm("func_001dc9d0");
+s32 state_gate_flags(RyjEffectObj*) asm("state_gate_flags");
 void ryj__EFFECT__DestroyTask(void) asm("ryj__EFFECT__DestroyTask");
 void ryj__EFFECT__DestroyTask(void)
 {
-    u8* n = ryj_effect_list;
+    RyjEffectObj* n = ryj_effect_list;
     if (!n) return;
     do {
-        u8* nx = *(u8**)(n + 40);
+        RyjEffectObj* nx = n->next;
         if (func_001dc9d0(n)) goto next;
-        if ((u8)((*(s32*)(n + 8) >> 26) & 1)) goto next;
-        if (!state_gate_flags(n)) {                     
-            u32 f = *(u32*)(n + 8);
+        if ((u8)(((s32)n->flags >> 26) & 1)) goto next;
+        if (!state_gate_flags(n)) {
+            u32 f = n->flags;
             if (f & 0x100000) {
-                if (n) (*(VFn*)(*(u8**)n + 4))(n);
+                if (n) (*(VFn*)(n->vt + 4))(n);
             } else if ((u8)(f & 1)) {
-                *(u32*)(n + 8) = f | 0x100000;
+                n->flags = f | 0x100000;
             }
         }
     next:
@@ -155,23 +156,23 @@ u8* ryj__EFFECT__create_tasks(void* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
 
 // ---- 001ddc08 from src/anon/batch_w14.cpp
 namespace n001ddc08 {
-extern u8* ryj_effect_list asm("ryj_effect_list");
+extern RyjEffectObj* ryj_effect_list asm("ryj_effect_list");
 void ryj__EFFECT__set_all_flag_4000000(void) asm("ryj__EFFECT__set_all_flag_4000000");
 void ryj__EFFECT__set_all_flag_4000000(void) {
-    u8* p;
-    for (p = ryj_effect_list; p; p = *(u8**)(p + 40)) {
-        *(u32*)(p + 8) |= 0x4000000;
+    RyjEffectObj* p;
+    for (p = ryj_effect_list; p; p = p->next) {
+        p->flags |= 0x4000000;
     }
 }
 }  // namespace n001ddc08
 
 // ---- 001ddc48 from src/anon/batch_w20.cpp
 namespace n001ddc48 {
-extern u8* ryj_effect_list asm("ryj_effect_list");
+extern RyjEffectObj* ryj_effect_list asm("ryj_effect_list");
 void ryj__EFFECT__clear_all_flag_4000000(void) asm("ryj__EFFECT__clear_all_flag_4000000");
 void ryj__EFFECT__clear_all_flag_4000000(void) {
-    for (u8* n = ryj_effect_list; n; n = *(u8**)(n + 40))
-        *(u32*)(n + 8) &= ~0x4000000;
+    for (RyjEffectObj* n = ryj_effect_list; n; n = n->next)
+        n->flags &= ~0x4000000;
 }
 }  // namespace n001ddc48
 

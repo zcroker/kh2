@@ -569,6 +569,12 @@ u32 save_stack_free(void) {
 
 // 0023fc40 (was src/anon/auto80_199_queue.cpp)
 namespace n0023fc40 {
+// One 8-byte entry of the save stack table at D_0035ebf0 (D_0035ebec entries used, data copied to D_0035ebe8).
+struct SaveStackEnt {
+    u32 ptr;          // 0x0 copy destination
+    u32 size;         // 0x4 bytes copied
+};
+typedef char check_SaveStackEnt_size[(sizeof(SaveStackEnt) == 8) ? 1 : -1];
 /*TARGET 0023fc40*/
 u32 save_stack_push(u32 a0, u32 a1) asm("_Z15save_stack_pushjj");
 u32 save_stack_push(u32 a0, u32 a1) {
@@ -580,12 +586,12 @@ u32 save_stack_push(u32 a0, u32 a1) {
     u32 t6 = D_0035ebec;
     u32 t7a = D_0035ebf0;
     t6 = t6 << 3;
-    *(u32*)(t6 + t7a) = t5;
+    ((SaveStackEnt*)(t6 + t7a))->ptr = t5;
 
     u32 t7b = D_0035ebec;
     u32 t6a = D_0035ebf0;
     t7b = t7b << 3;
-    *(u32*)(t7b + t6a + 4) = s1;
+    ((SaveStackEnt*)(t7b + t6a))->size = s1;
 
     u32 t6b = D_0035ebe8;
     u32 t7c = D_0035ebec;
@@ -1584,9 +1590,9 @@ u32 YI__MCARD__EntryChangedir(...) asm("YI__MCARD__EntryChangedir");
 /*TARGET 00241450*/
 u32 MCard::ChgDir(s32 doSync) {
     u32 t5 = D_0035ec8c;
-    *(u8*)(t5 + 0) = 47;
+    ((char*)t5)[0] = '/';
     u32 t6 = D_0035ec8c;
-    *(u8*)(t6 + 1) = 0;
+    ((char*)t6)[1] = 0;
     if (doSync == 0) {
         strlen(D_0035ec88);  // strlen
         strcat(D_0035ec8c, D_0035ec88);
@@ -1609,9 +1615,9 @@ u32 func_00234650(...) asm("func_00234650");
 u32 MCard::MakeDir() {
     strlen(D_0035ec88);  // strlen
     u32 t5 = D_0035ec8c;
-    *(u8*)(t5 + 0) = 47;
+    ((char*)t5)[0] = '/';
     u32 t6 = D_0035ec8c;
-    *(u8*)(t6 + 1) = 0;
+    ((char*)t6)[1] = 0;
     strcat(D_0035ec8c, D_0035ec88);
     McWork* p = m_card_info;
     return func_00234650((s32)p->slot, D_0035ec8c, 0);
