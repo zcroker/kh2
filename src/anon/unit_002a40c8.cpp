@@ -12,6 +12,8 @@
 #include "../harata/libdk/treasure_info.hpp"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/help_gra.hpp"
+#include "unit_002a99c8_structs.hpp"
+#include "unit_002a40c8_structs.hpp"
 
 // 002a3ba8: builds the 9-row list objects under jm_treasure_list, the optional header and the 9 x 8 icon grid
 // (was whole asm in src/anon/asm_002a3ba8.s)
@@ -35,8 +37,7 @@ void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 s32 func_00192048(s32) asm("func_00192048");
 s32 YS__MESSAGE__Sprintf(u8*, const void*, ...) asm("YS__MESSAGE__Sprintf");
 struct Obj { u8 pad[408]; u8* x198; u8 pad2[8]; u32 x1a4; u8 pad3[4]; s32 x1ac; s32 x1b0; };
-struct Info2a3b { u8 p[0x1078]; s32 a; s32 b; };
-extern Info2a3b* jm_treasure_work asm("jm_treasure_work");
+extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
 extern u8* jm_treasure_list asm("jm_treasure_list");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern s32 D_0035f148 asm("D_0035f148");
@@ -127,7 +128,7 @@ void Tz__JmTreasure__CreateList(void)
         ((Obj*)o)->x1b0 = 1;
         ((Obj*)o)->x198 = jm_treasure_list + 0x981c;
         memset(jm_treasure_list + 0x981c, 0, 16);
-        YS__MESSAGE__Sprintf(jm_treasure_list + 0x981c, &D_00374b90, jm_treasure_work->b, jm_treasure_work->a);
+        YS__MESSAGE__Sprintf(jm_treasure_list + 0x981c, &D_00374b90, jm_treasure_work->field_107c, jm_treasure_work->field_1078);
     }
     for (i = 0; i < 9; i++) {
         s32 o2 = i * 0xcc0;
@@ -273,7 +274,7 @@ u32 func_001a3570(...) asm("func_001a3570");
 // Tz::JmTreasure::isEnableNavi (static), plain function bound by asm label
 u32 JmTreasure_isEnableNavi(const void* entry) asm("_ZN2Tz10JmTreasure12isEnableNaviEPKN2YS8TREASURE5TABLEE");
 u32 JmTreasure_isEnableNavi(const void* entry) {
-    u32 r4 = (u32)(*(u16*)((u32)entry + (s32)(2)));
+    u32 r4 = (u32)(((const TreasureEnt*)entry)->item);
     u32 r2 = func_001a3570(r4);
     r2 = ((s32)0u < (s32)r2);
     return r2;
@@ -334,7 +335,7 @@ void Tz__Jiminy__CreateCursor(s32, u8*) asm("Tz__Jiminy__CreateCursor");
 void func_002759e8(u8*) asm("func_002759e8");
 s32 Tz__JmTreasure__Cur2WorldId(s32) asm("Tz__JmTreasure__Cur2WorldId");
 void func_00138c10(u8*, u32) asm("func_00138c10");
-extern u8* jm_treasure_work asm("jm_treasure_work");
+extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
 extern u8* jm_treasure_list asm("jm_treasure_list");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern u32 D_0035f148 asm("D_0035f148");
@@ -344,7 +345,7 @@ extern u32 jiminy_layout asm("jiminy_layout");
 void Tz__JmTreasure__CreateCursor(void) asm("Tz__JmTreasure__CreateCursor");
 void Tz__JmTreasure__CreateCursor(void) {
     u8* x = func_002766d0();
-    s32 n = *(s32*)(jm_treasure_work + 4232);
+    s32 n = jm_treasure_work->cursor;
     s32 r = n % 8;
     u8* o = jm_treasure_list + (n / 8) * 3264 + r * 408;
     u32 t0, t1;
@@ -356,8 +357,8 @@ void Tz__JmTreasure__CreateCursor(void) {
     func_00138c68(o, t0, t1);
     Tz__Jiminy__CreateCursor(0, o);
     func_002759e8(o);
-    u8* g = jm_treasure_work;
-    if (!g[Tz__JmTreasure__Cur2WorldId(-1) * 8 + 4096]) func_00138c10(o, 66);
+    TzJmTreasureWork* g = jm_treasure_work;
+    if (!g->world[Tz__JmTreasure__Cur2WorldId(-1)].flags) func_00138c10(o, 66);
 }
 }  // namespace n002a4470
 
@@ -395,15 +396,15 @@ void func_00242618(s32, s32) asm("func_00242618");
 void Tz__JmTreasure__UpdateNewMark(void) asm("Tz__JmTreasure__UpdateNewMark");
 s32 Tz__JmTreasure__Cur2WorldId(s32) asm("Tz__JmTreasure__Cur2WorldId");
 s32 Tz__JmTreasure__GetCurXMax(s32) asm("Tz__JmTreasure__GetCurXMax");
-extern u8* jm_treasure_work asm("jm_treasure_work");
+extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
 extern u8* jm_treasure_list asm("jm_treasure_list");
 struct Pad2a { u8 p0[8]; u64 trig; u8 p1[8]; u64 rep; };
 /*TARGET 002a4620*/
 void Tz__JmTreasure__MoveCurcor(Pad2a* pad) asm("Tz__JmTreasure__MoveCurcor");
 void Tz__JmTreasure__MoveCurcor(Pad2a* pad) {
-    s32 sel = *(s32*)(jm_treasure_work + 4232);
-    s32 top = *(s32*)(jm_treasure_work + 4228);
-    s32 total = *(s32*)(jm_treasure_work + 4224);
+    s32 sel = jm_treasure_work->cursor;
+    s32 top = jm_treasure_work->top_row;
+    s32 total = jm_treasure_work->total_rows;
     s32 vis = total;
     s32 col = sel % 8;
     s32 row = sel / 8;
@@ -451,7 +452,7 @@ void Tz__JmTreasure__MoveCurcor(Pad2a* pad) {
     if (pad->rep & 0x40) col = col == 0 ? n - 1 : col - 1;
     else if (pad->rep & 0x80) col = col < n - 1 ? col + 1 : 0;
     sel = row * 8 + col;
-    if (top != *(s32*)(jm_treasure_work + 4228) || sel != *(s32*)(jm_treasure_work + 4232)) {
+    if (top != jm_treasure_work->top_row || sel != jm_treasure_work->cursor) {
         func_00242618(1, 1);
         u8* o = jm_treasure_list + row * 3264 + col * 408;
         u32 t0, t1;
@@ -459,10 +460,10 @@ void Tz__JmTreasure__MoveCurcor(Pad2a* pad) {
         o = jm_treasure_list + 29376;
         func_00138c68(o, t0, t1);
         s32 k = Tz__JmTreasure__Cur2WorldId(idx);
-        if (!jm_treasure_work[k * 8 + 4096] && *(s32*)(o + 388) != 66) func_00138c10(o, 66);
-        else if (jm_treasure_work[k * 8 + 4096] && *(s32*)(o + 388) == 66) func_00138c10(o, 65);
-        *(s32*)(jm_treasure_work + 4228) = top;
-        *(s32*)(jm_treasure_work + 4232) = sel;
+        if (!jm_treasure_work->world[k].flags && ((dk::SpriteLayout*)o)->field_184 != 66) func_00138c10(o, 66);
+        else if (jm_treasure_work->world[k].flags && ((dk::SpriteLayout*)o)->field_184 == 66) func_00138c10(o, 65);
+        jm_treasure_work->top_row = top;
+        jm_treasure_work->cursor = sel;
         Tz__JmTreasure__UpdateNewMark();
     }
 }
@@ -470,7 +471,7 @@ void Tz__JmTreasure__MoveCurcor(Pad2a* pad) {
 
 // 002a4990 (was src/anon/batch_w45.cpp)
 namespace n002a4990 {
-extern u8* jm_treasure_work asm("jm_treasure_work");
+extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
 /*TARGET 002a4990*/
 // 00292a90: moved to src/anon/unit_00292998.cpp
 
@@ -478,11 +479,11 @@ s32 Tz__JmTreasure__Cur2WorldId(s32 a0) asm("Tz__JmTreasure__Cur2WorldId");
 // 00292a90: moved to src/anon/unit_00292998.cpp
 
 s32 Tz__JmTreasure__Cur2WorldId(s32 a0) {
-    if (a0 < 0) a0 = *(s32*)(jm_treasure_work + 4228) + *(s32*)(jm_treasure_work + 4232) / 8;
+    if (a0 < 0) a0 = jm_treasure_work->top_row + jm_treasure_work->cursor / 8;
     s32 sum = 0;
     s32 i;
     for (i = 0; i < 15; i++) {
-        u8 c = jm_treasure_work[4097 + i * 8];
+        u8 c = jm_treasure_work->world[i].rows;
         if (c) {
             sum += c;
             if (a0 < sum) break;
@@ -494,22 +495,19 @@ s32 Tz__JmTreasure__Cur2WorldId(s32 a0) {
 
 // 002a4a00 (was src/anon/batch_w89.cpp)
 namespace n002a4a00 {
-struct Slot8 { u8 b0, b1; u8 pad[6]; };
-struct A4 { u8 pad[4096]; Slot8 s[1]; };
-struct A4h { u8 pad[4228]; s32 base; s32 bits; };
-extern u8* jm_treasure_work asm("jm_treasure_work");
+extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
 s32 Tz__JmTreasure__Cur2WorldId(s32) asm("Tz__JmTreasure__Cur2WorldId");
 /*TARGET 002a4a00*/
 s32 Tz__JmTreasure__GetCurXMax(s32 i) asm("Tz__JmTreasure__GetCurXMax");
 s32 Tz__JmTreasure__GetCurXMax(s32 i) {
-    if (i < 0) i = ((A4h*)jm_treasure_work)->base + ((A4h*)jm_treasure_work)->bits / 8;
+    if (i < 0) i = jm_treasure_work->top_row + jm_treasure_work->cursor / 8;
     s32 n = Tz__JmTreasure__Cur2WorldId(i);
     s32 sum = 0;
-    for (s32 j = 0; j < n; j++) sum += ((A4*)jm_treasure_work)->s[j].b1;
-    Slot8* e = (Slot8*)((u32)n * 8 + (u32)jm_treasure_work + 4096);
+    for (s32 j = 0; j < n; j++) sum += jm_treasure_work->world[j].rows;
+    TzJmTreasureWorld* e = (TzJmTreasureWorld*)((u32)n * 8 + (u32)jm_treasure_work + 4096);
     s32 r = 8;
-    if (!(i - sum < e->b1 - 1)) {
-        u8 b = e->b0;
+    if (!(i - sum < e->rows - 1)) {
+        u8 b = e->flags;
         r = b & 7;
         if (!r) r = b ? 8 : 1;
     }
@@ -519,17 +517,17 @@ s32 Tz__JmTreasure__GetCurXMax(s32 i) {
 
 // 002a4ad8 (was src/anon/batch_wcx.cpp)
 namespace n002a4ad8 {
-extern u8* jm_treasure_work asm("jm_treasure_work");
+extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
 s32 Tz__JmTreasure__Cur2WorldId(u8*) asm("Tz__JmTreasure__Cur2WorldId");
 /*TARGET 002a4ad8*/
 s32 func_002a4ad8(s32 a) asm("func_002a4ad8");
 s32 func_002a4ad8(s32 a)
 {
-    if (a < 0) a = *(s32*)(jm_treasure_work + 4232);
-    s32 n = Tz__JmTreasure__Cur2WorldId(*(u8**)(jm_treasure_work + 4228) + a / 8);
+    if (a < 0) a = jm_treasure_work->cursor;
+    s32 n = Tz__JmTreasure__Cur2WorldId((u8*)jm_treasure_work->top_row + a / 8);
     s32 sum = 0;
     if (n > 0) {
-        u8* q = jm_treasure_work + 4097;
+        u8* q = &jm_treasure_work->world[0].rows;
         do {
             sum += *q;
             n--;
@@ -538,7 +536,7 @@ s32 func_002a4ad8(s32 a)
             q += 8;
         } while (n);
     }
-    return a - (sum - *(s32*)(jm_treasure_work + 4228)) * 8;
+    return a - (sum - jm_treasure_work->top_row) * 8;
 }
 }  // namespace n002a4ad8
 
@@ -546,7 +544,7 @@ s32 func_002a4ad8(s32 a)
 namespace n002a4b78 {
 s32 func_00287bc0(void) asm("func_00287bc0");
 // 0x00296da8: definition moved into src/anon/unit_00295d28.cpp
-union GP { u8* p; s32 i; };
+union GP { TzJmTreasureWork* p; s32 i; };
 extern GP jm_treasure_work asm("jm_treasure_work");
 s8* func_00276568(void) asm("func_00276568");
 /*TARGET 002a4b78*/
@@ -555,22 +553,22 @@ void Tz__JmTreasure__AdjustCurPos(void)
 {
     s32 m = func_00287bc0();
     if (m == 26 || m == 34 || m == 33) {
-        *(s32*)(jm_treasure_work.p + 4228) = 0;
-        *(s32*)(jm_treasure_work.p + 4232) = 0;
+        jm_treasure_work.p->top_row = 0;
+        jm_treasure_work.p->cursor = 0;
         return;
     }
-    s32 lim = *(s32*)(jm_treasure_work.p + 4224);
+    s32 lim = jm_treasure_work.p->total_rows;
     if (lim >= 10) lim = 9;
     s32 n = *func_00276568();
     s32 sum = 0;
-    for (s32 i = 0; i < n; i++) sum += *(jm_treasure_work.p + 4097 + i * 8);
-    s32 d = *(s32*)(jm_treasure_work.p + 4224) - lim;
+    for (s32 i = 0; i < n; i++) sum += jm_treasure_work.p->world[i].rows;
+    s32 d = jm_treasure_work.p->total_rows - lim;
     if (d >= sum) {
-        *(s32*)(jm_treasure_work.p + 4228) = sum;
-        *(s32*)(jm_treasure_work.p + 4232) = 0;
+        jm_treasure_work.p->top_row = sum;
+        jm_treasure_work.p->cursor = 0;
     } else {
-        *(s32*)(jm_treasure_work.p + 4228) = d;
-        *(s32*)(jm_treasure_work.p + 4232) = (sum - *(s32*)(jm_treasure_work.p + 4228)) * 8;
+        jm_treasure_work.p->top_row = d;
+        jm_treasure_work.p->cursor = (sum - jm_treasure_work.p->top_row) * 8;
     }
 }
 }  // namespace n002a4b78

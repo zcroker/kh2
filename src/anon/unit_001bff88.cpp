@@ -1,5 +1,6 @@
 #include "../common/types.h"
 #include "../yasui/libys/commandmenu.hpp"
+#include "unit_0018d050_structs.hpp"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
 #include "../harata/libdk/ft4.hpp"
@@ -83,25 +84,25 @@ s32 new_combo_group(void) {
 
 // ---- 001c00c0 gap
 namespace n001c00c0 {
-struct L_001c00c0 { u8* head; u8* tail; };
+struct L_001c00c0 { YsAttackCheck* head; YsAttackCheck* tail; };
 extern L_001c00c0 D_01d49350 asm("D_01d49350");
-void func_001c00c0(u8* p, u32 a1) asm("func_001c00c0");
-void func_001c00c0(u8* p, u32 a1) {
-    *(u32*)p = a1;
-    for (s32 i = 0; i < 8; i++) ((u32*)(p + 4))[i] = 0;
-    *(u32*)(p + 36) = 0;
-    *(u32*)(p + 40) = 0;
-    *(u32*)(p + 44) = 0;
-    u8* q = p + 48;
-    for (s32 n = 3; n != -1; n--) { *(u32*)q = 0; q += 8; }
+void func_001c00c0(YsAttackCheck* p, u32 a1) asm("func_001c00c0");
+void func_001c00c0(YsAttackCheck* p, u32 a1) {
+    p->owner = (YsAtkBtlObj*)a1;
+    for (s32 i = 0; i < 8; i++) p->hit_bits[i] = 0;
+    p->combo_group = 0;
+    p->combo_count = 0;
+    p->combo_timer_bits = 0;
+    YsAttackCheckTimer* q = p->timers;
+    for (s32 n = 3; n != -1; n--) { q->attack_id = 0; q++; }
     L_001c00c0* l = &D_01d49350;
     if (!l->tail) {
         l->tail = p;
         l->head = p;
-        *(u8**)(p + 80) = 0;
+        p->next = 0;
     } else {
-        *(u8**)(l->tail + 80) = p;
-        *(u8**)(p + 80) = 0;
+        l->tail->next = p;
+        p->next = 0;
         l->tail = p;
     }
 }
@@ -129,25 +130,25 @@ struct PoolI {
     PoolI() { LIGHTSET__init(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
-struct L_001c0150 { u8* head; u8* tail; };
+struct L_001c0150 { YsAttackCheck* head; YsAttackCheck* tail; };
 extern L_001c0150 D_01d49350 asm("D_01d49350");
-void YS__ATTACK_CHECK__ATTACK_CHECK(u8* p, u32 a1) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
-void YS__ATTACK_CHECK__ATTACK_CHECK(u8* p, u32 a1) {
-    *(u32*)p = a1;
-    for (s32 i = 0; i < 8; i++) ((u32*)(p + 4))[i] = 0;
-    *(u32*)(p + 36) = 0;
-    *(u32*)(p + 40) = 0;
-    *(u32*)(p + 44) = 0;
-    u8* q = p + 48;
-    for (s32 n = 3; n != -1; n--) { *(u32*)q = 0; q += 8; }
+void YS__ATTACK_CHECK__ATTACK_CHECK(YsAttackCheck* p, u32 a1) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
+void YS__ATTACK_CHECK__ATTACK_CHECK(YsAttackCheck* p, u32 a1) {
+    p->owner = (YsAtkBtlObj*)a1;
+    for (s32 i = 0; i < 8; i++) p->hit_bits[i] = 0;
+    p->combo_group = 0;
+    p->combo_count = 0;
+    p->combo_timer_bits = 0;
+    YsAttackCheckTimer* q = p->timers;
+    for (s32 n = 3; n != -1; n--) { q->attack_id = 0; q++; }
     L_001c0150* l = &D_01d49350;
     if (!l->tail) {
         l->tail = p;
         l->head = p;
-        *(u8**)(p + 80) = 0;
+        p->next = 0;
     } else {
-        *(u8**)(l->tail + 80) = p;
-        *(u8**)(p + 80) = 0;
+        l->tail->next = p;
+        p->next = 0;
         l->tail = p;
     }
 }
@@ -155,12 +156,12 @@ void YS__ATTACK_CHECK__ATTACK_CHECK(u8* p, u32 a1) {
 
 // ---- 001c01e0 gap
 namespace n001c01e0 {
-struct L_001c01e0 { u8* head; u8* tail; };
+struct L_001c01e0 { YsAttackCheck* head; YsAttackCheck* tail; };
 extern L_001c01e0 D_01d49350 asm("D_01d49350");
-#define NX(o) (*(u8**)((o) + 80))
-void func_001c01e0(u8* p) asm("func_001c01e0");
-void func_001c01e0(u8* p) {
-    u8* prev;
+#define NX(o) ((o)->next)
+void func_001c01e0(YsAttackCheck* p) asm("func_001c01e0");
+void func_001c01e0(YsAttackCheck* p) {
+    YsAttackCheck* prev;
     if (p == D_01d49350.head) {
         D_01d49350.head = NX(p);
         prev = 0;
@@ -187,9 +188,9 @@ u32 YS__ATTACK_CHECK__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001c0268 from src/anon/batch_w8.cpp
 namespace n001c0268 {
-u32 YS__ATTACK_CHECK__is_strike(u32* bits, u8* o) asm("YS__ATTACK_CHECK__is_strike");
-u32 YS__ATTACK_CHECK__is_strike(u32* bits, u8* o) {
-    u32 b = *(u32*)(o + 28);
+u32 YS__ATTACK_CHECK__is_strike(u32* bits, YsAttack* o) asm("YS__ATTACK_CHECK__is_strike");
+u32 YS__ATTACK_CHECK__is_strike(u32* bits, YsAttack* o) {
+    u32 b = o->attack_id;
     bits += b >> 5;
     return (bits[1] & (1 << (b & 31))) == 0;
 }
@@ -198,45 +199,45 @@ u32 YS__ATTACK_CHECK__is_strike(u32* bits, u8* o) {
 // ---- 001c0298 from src/anon/batch_w56.cpp
 namespace n001c0298 {
 inline bool is_kind_5_or_6(u8 v) { return (u8)(v - 5) < 2; }
-s32 YS__ATTACK_CHECK__is_hit(u8* a, u8* b) asm("YS__ATTACK_CHECK__is_hit");
-s32 YS__ATTACK_CHECK__is_hit(u8* a, u8* b)
+s32 YS__ATTACK_CHECK__is_hit(YsAttackCheck* a, YsAttack* b) asm("YS__ATTACK_CHECK__is_hit");
+s32 YS__ATTACK_CHECK__is_hit(YsAttackCheck* a, YsAttack* b)
 {
-    if (is_kind_5_or_6(*(*(u8**)(b + 40) + 4))) return 1;
-    u32 k = *(u32*)(b + 28);
-    u32* bits = (u32*)(a + 4);
+    if (is_kind_5_or_6(b->info->kind)) return 1;
+    u32 k = b->attack_id;
+    u32* bits = a->hit_bits;
     if (bits[k >> 5] & (1 << (k & 31))) return 0;
-    s32 c = *(s32*)(b + 32);
-    if (c == *(s32*)(a + 36) || c == 255) return 1;
-    if (0.0f < *(f32*)(a + 44)) return 0;
+    s32 c = b->field_20;
+    if (c == a->combo_group || c == 255) return 1;
+    if (0.0f < a->combo_timer) return 0;
     return 1;
 }
 }  // namespace n001c0298
 
 // ---- 001c0320 from src/anon/batch_w84.cpp
 namespace n001c0320 {
-u8 YS__ATTACK_CHECK__is_hit(u8*, u8*, u8*) asm("YS__ATTACK_CHECK__is_hit");
-u8* YS__ATTACKPARAM__get_combo_param(u32, u32) asm("YS__ATTACKPARAM__get_combo_param");
-void YS__ATTACK_CHECK__hit_interval_attack(u8*, u8*, u8*) asm("YS__ATTACK_CHECK__hit_interval_attack");
+u8 YS__ATTACK_CHECK__is_hit(YsAttackCheck*, YsAttack*, u8*) asm("YS__ATTACK_CHECK__is_hit");
+YsComboParam* YS__ATTACKPARAM__get_combo_param(YsAtkInfo*, u32) asm("YS__ATTACKPARAM__get_combo_param");
+void YS__ATTACK_CHECK__hit_interval_attack(YsAttackCheck*, YsAttack*, YsComboParam*) asm("YS__ATTACK_CHECK__hit_interval_attack");
 static inline void SetBit(u32* bits, u32 k) {
     u32* w = bits + (k >> 5);
     *w |= 1 << (k & 31);
 }
-u8* YS__ATTACK_CHECK__hit(u8* a, u8* b, u8* out) asm("YS__ATTACK_CHECK__hit");
-u8* YS__ATTACK_CHECK__hit(u8* a, u8* b, u8* out) {
+YsComboParam* YS__ATTACK_CHECK__hit(YsAttackCheck* a, YsAttack* b, u8* out) asm("YS__ATTACK_CHECK__hit");
+YsComboParam* YS__ATTACK_CHECK__hit(YsAttackCheck* a, YsAttack* b, u8* out) {
     u8 r = YS__ATTACK_CHECK__is_hit(a, b, out);
     *out = r;
     if (r) {
-        if (*(u32*)(b + 32) != *(u32*)(a + 36)) {
-            *(u32*)(a + 36) = *(u32*)(b + 32);
-            *(u32*)(a + 40) = 0;
+        if ((u32)b->field_20 != (u32)a->combo_group) {
+            a->combo_group = b->field_20;
+            a->combo_count = 0;
         } else {
-            (*(u32*)(a + 40))++;
+            a->combo_count++;
         }
-        if (*(u8**)a && (*(u32*)(*(u8**)a + 1416) & 4)) *(f32*)(a + 44) = 30.0f;
+        if (a->owner && (a->owner->flags_588 & 4)) a->combo_timer = 30.0f;
     }
-    u8* v = YS__ATTACKPARAM__get_combo_param(*(u32*)(b + 40), *(u32*)(a + 40));
-    if (*(u16*)(v + 38)) YS__ATTACK_CHECK__hit_interval_attack(a, b, v);
-    SetBit((u32*)(a + 4), *(u32*)(b + 28));
+    YsComboParam* v = YS__ATTACKPARAM__get_combo_param(b->info, a->combo_count);
+    if (v->interval) YS__ATTACK_CHECK__hit_interval_attack(a, b, v);
+    SetBit(a->hit_bits, b->attack_id);
     return v;
 }
 }  // namespace n001c0320
@@ -261,10 +262,10 @@ void YS__ATTACK_CHECK__hit_interval_attack(w1736_S0* a, w1736_S1* b, w1736_S2* c
 
 // ---- 001c0458 from src/anon/batch_w22.cpp
 namespace n001c0458 {
-void YS__ATTACK_CHECK__unhit(u8* bits, u8* o) asm("YS__ATTACK_CHECK__unhit");
-void YS__ATTACK_CHECK__unhit(u8* bits, u8* o) {
-    u32 i = *(u32*)(o + 28);
-    u32* w = (u32*)(bits + 4);
+void YS__ATTACK_CHECK__unhit(YsAttackCheck* bits, YsAttack* o) asm("YS__ATTACK_CHECK__unhit");
+void YS__ATTACK_CHECK__unhit(YsAttackCheck* bits, YsAttack* o) {
+    u32 i = o->attack_id;
+    u32* w = bits->hit_bits;
     w += i >> 5;
     *w &= ~(1 << (i & 31));
 }

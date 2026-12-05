@@ -9,13 +9,7 @@
 
 #define YS_PLAYER(p) ((YsPlayerObj*)(p))
 
-// Object at player+0x00c (has a vtable; slot 8 is called by exec_reaction_command).
-struct YsPlayerC {
-    u8* vt;          // 0x00
-    u32 field_4;     // 0x04 compared with 0x2, 0x16, 0x18, 0x1a, 0x35
-    u32 flags_8;     // 0x08
-};
-YS_CHECK_OFFSET(YsPlayerC, flags_8, 0x8);
+// YsPlayerC (object at player+0x00c) is defined in party_obj.h.
 
 // YS::SHEET at player+0x48c (add_drive_time, add_drive, is_mpdrive).
 struct YsPlayerSheet {

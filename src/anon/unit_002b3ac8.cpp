@@ -12,6 +12,7 @@
 #include "./tiny_auto80_queue_structs.hpp"
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
+#include "unit_002b3ac8_structs.hpp"
 
 // 002b3ac8 (was src/tozawa/jm_puzzle.cpp)
 namespace n002b3ac8 {
@@ -822,15 +823,15 @@ void Tz__CmSLBase__SetupWarningWin(s32 code)
     } else {
         u8* o = D_0035f654_2b4dd0.p;
         T2b4dd0* t = D_0035f6cc_2b4dd0->t;
-        if (*(s32*)(o + 388) == t->h2) {
+        if (((dk::SpriteLayout*)o)->field_184 == t->h2) {
             func_00138c10((Obj3*)o, t->h0);
-            *(s32*)(D_0035f654_2b4dd0.p + 392) = D_0035f6cc_2b4dd0->t->h4;
+            ((dk::SpriteLayout*)D_0035f654_2b4dd0.p)->field_188 = D_0035f6cc_2b4dd0->t->h4;
         }
         u8* p = D_0035f654_2b4dd0.p;
-        *(s32*)(p + 408) = func_00192048(code);
+        ((dk::SpriteMessageLayout*)p)->field_198 = func_00192048(code);
     }
     func_00139620(D_0035f654_2b4dd0.p);
-    *(s32*)(D_0035f654_2b4dd0.p + 432) = 2;
+    ((dk::SpriteMessageLayout*)D_0035f654_2b4dd0.p)->field_1b0 = 2;
     u8* sb = D_0035f654_2b4dd0.p + 24;
     *(u32*)(sb + 184) |= 8;
     D_0035f6d0_2b4dd0.b = 1;
@@ -865,8 +866,8 @@ void func_0028dac8(u8*, s32) asm("func_0028dac8");
 void CmSLBase_FadeOutWarningWin() asm("_ZN2Tz8CmSLBase17FadeOutWarningWinEv");
 void CmSLBase_FadeOutWarningWin() {
     u8* t5 = cm_sl_seq_num_tbl;
-    u8* t6 = *(u8**)(t5 + 20);
-    func_0028dac8(cm_sl_warning_win, (s32)*(s16*)(t6 + 2));
+    TzSLAnimSet* t6 = ((TzSLWork*)t5)->warn_anim;
+    func_0028dac8(cm_sl_warning_win, (s32)t6->field_2);
 
     if (func_0028acc8(cm_sl_confirm_sel) != 0) {
         if (func_0028acb8(cm_sl_confirm_sel) == 0) {
@@ -892,7 +893,7 @@ typedef void (*Fn2b4f50)(u8*);
 /*TARGET 002b4f50*/
 void Tz__CmSLBase__LeaveWarningWin(void) asm("Tz__CmSLBase__LeaveWarningWin");
 void Tz__CmSLBase__LeaveWarningWin(void) {
-    if (func_00139d78(cm_sl_warning_win)) (*(Fn2b4f50*)(*(u8**)cm_sl_warning_win + 20))(cm_sl_warning_win);
+    if (func_00139d78(cm_sl_warning_win)) (*(Fn2b4f50**)cm_sl_warning_win)[5](cm_sl_warning_win);
     if (func_0028acc8(cm_sl_confirm_sel)) func_0028abe0(cm_sl_confirm_sel);
     cm_sl_warning_win_wait = 0;
 }
@@ -934,9 +935,9 @@ u32 CmSLBase_isLoopWarningWin() {
 
     u8* t3 = cm_sl_warning_win;
     u8* t5 = cm_sl_seq_num_tbl;
-    u32 t6 = *(u32*)(t3 + 388);
-    u8* t4 = *(u8**)(t5 + 20);
-    s32 t7 = (s32)*(s16*)(t4 + 4);
+    u32 t6 = ((dk::SpriteLayout*)t3)->field_184;
+    TzSLAnimSet* t4 = ((TzSLWork*)t5)->warn_anim;
+    s32 t7 = (s32)t4->field_4;
 
     u32 s0 = ((t6 ^ (u32)t7) < 1u);
     if (func_0028acc8(cm_sl_confirm_sel) != 0) {
@@ -964,7 +965,7 @@ void func_0028ab20(u32) asm("func_0028ab20");
 void Tz__CmSLBase__LoopWarningWin(void) asm("Tz__CmSLBase__LoopWarningWin");
 void Tz__CmSLBase__LoopWarningWin(void) {
     func_00139d78(cm_sl_warning_win);
-    func_0028da70((u32)cm_sl_warning_win, *(s16*)(*(u8**)(cm_sl_seq_num_tbl + 20) + 4));
+    func_0028da70((u32)cm_sl_warning_win, ((TzSLWork*)cm_sl_seq_num_tbl)->warn_anim->field_4);
     if (func_0028acc8(cm_sl_confirm_sel)) func_0028ab20(cm_sl_confirm_sel);
 }
 }  // namespace n002b5078
@@ -1116,10 +1117,10 @@ u32 CmSLBase_isLoopList() {
         t7 = D_0035f658;
     }
 
-    u32 t4 = *(u32*)(t7 + 388);
+    u32 t4 = ((dk::SpriteLayout*)t7)->field_184;
     u8* t6 = cm_sl_seq_num_tbl;
-    u8* t5 = *(u8**)(t6 + 24);
-    s32 t7i = (s32)*(s16*)(t5 + 4);
+    TzSLAnimSet* t5 = ((TzSLWork*)t6)->list_anim;
+    s32 t7i = (s32)t5->field_4;
 
     u32 v0 = ((t4 ^ (u32)t7i) < 1u);
     if (v0 != 0) {
@@ -1148,8 +1149,8 @@ void CmSLBase_LoopList() {
     }
 
     u8* t6 = cm_sl_seq_num_tbl;
-    u8* t5 = *(u8**)(t6 + 24);
-    func_00138c10((void*)D_0035f658, (s32)*(s16*)(t5 + 4));
+    TzSLAnimSet* t5 = ((TzSLWork*)t6)->list_anim;
+    func_00138c10((void*)D_0035f658, (s32)t5->field_4);
 
     func_0028ab20(cm_sl_list_sel);
     func_0028bd60(D_0035f678);
@@ -1172,8 +1173,8 @@ void func_0028bdb8(u32) asm("func_0028bdb8");
 void CmSLBase_FadeOutList() asm("_ZN2Tz8CmSLBase11FadeOutListEv");
 void CmSLBase_FadeOutList() {
     u8* t5 = cm_sl_seq_num_tbl;
-    u8* t6 = *(u8**)(t5 + 24);
-    func_0028dac8(D_0035f658, (s32)*(s16*)(t6 + 2));
+    TzSLAnimSet* t6 = ((TzSLWork*)t5)->list_anim;
+    func_0028dac8(D_0035f658, (s32)t6->field_2);
 
     if (func_0028acc8(cm_sl_list_sel) != 0) {
         if (func_0028acb8(cm_sl_list_sel) == 0) {
@@ -1464,7 +1465,7 @@ void CmSLBase_GetCurrentListItem(void)
         u8** p = D_0035f690[i];
         for (s32 j = 3; j >= 0; j--, p++) {
             if (*p) {
-                if (u_call4_00139d78(*p)) (*(VFn*)(*(u8**)*p + 20))(*p);
+                if (u_call4_00139d78(*p)) (*(VFn**)*p)[5](*p);
                 *p = 0;
             }
         }
@@ -1590,7 +1591,7 @@ void Tz__CmSLBase__UpdateListMess(s32 arg0)
         s32 idx = (start + i) % cnt;
         Line* ln = &D_0035f65c[i];
         u8* ent = func_002891b8(cm_sl_list_sel, i);
-        *(s32*)(ent + 408) = Print(ln->f0, D_00374cf0, idx + 1);
+        ((dk::SpriteMessageLayout*)ent)->field_198 = Print(ln->f0, D_00374cf0, idx + 1);
         Rec* r = &recs[idx];
         s32 n = r->info.flags;
         Info* info = &r->info;

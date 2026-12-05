@@ -102,6 +102,29 @@ struct YsAttack {
     YsAttack* next;             // 0xc0
 };
 
+// One hit-interval timer slot of YS::ATTACK_CHECK.
+struct YsAttackCheckTimer {
+    s32 attack_id;              // 0x00 0 = free slot
+    f32 time;                   // 0x04 counts down by D_00349e10
+};
+
+// YS::ATTACK_CHECK (size 0x54, list D_01d49350 linked through next).
+struct YsAttackCheck {
+    YsAtkBtlObj* owner;         // 0x00
+    u32 hit_bits[8];            // 0x04 one bit per attack id
+    s32 combo_group;            // 0x24 last combo group hit
+    s32 combo_count;            // 0x28 hits in the same combo group
+    union { f32 combo_timer; u32 combo_timer_bits; }; // 0x2c set to 30.0f, counts down
+    YsAttackCheckTimer timers[4]; // 0x30
+    YsAttackCheck* next;        // 0x50
+};
+
+// Row returned by YS__ATTACKPARAM__get_combo_param.
+struct YsComboParam {
+    u8 pad_0x0[0x26];
+    u16 interval;               // 0x26 0 = no hit interval
+};
+
 #define YSATK_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 YSATK_CHECK(YsAtkBtlObj, effect_list, 0x80);
 YSATK_CHECK(YsAtkBtlObj, flags_108, 0x108);
@@ -140,6 +163,13 @@ YSATK_CHECK(YsAttack, field_a4, 0xa4);
 YSATK_CHECK(YsAttack, next, 0xc0);
 YSATK_CHECK(YsAtkHit, field_c, 0xc);
 YSATK_CHECK(YsAtkHitData, field_2, 0x2);
+YSATK_CHECK(YsAttackCheck, hit_bits, 0x4);
+YSATK_CHECK(YsAttackCheck, combo_group, 0x24);
+YSATK_CHECK(YsAttackCheck, combo_timer, 0x2c);
+YSATK_CHECK(YsAttackCheck, timers, 0x30);
+YSATK_CHECK(YsAttackCheck, next, 0x50);
+YSATK_CHECK(YsComboParam, interval, 0x26);
+typedef char check_YsAttackCheck_size[(sizeof(YsAttackCheck) == 0x54) ? 1 : -1];
 typedef char check_YsAttack_size[(sizeof(YsAttack) == 0xc4) ? 1 : -1];
 #undef YSATK_CHECK
 

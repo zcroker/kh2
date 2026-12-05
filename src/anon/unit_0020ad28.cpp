@@ -12,6 +12,7 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include <stdarg.h>
+#include "unit_0020ad28_structs.hpp"
 
 // 0020ad28 (was gap, written for the unit)
 namespace n0020ad28 {
@@ -24,24 +25,24 @@ extern VG D_00354bc0 asm("D_00354bc0");
 u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void memset(u8*, s32, s32) asm("_Z6memsetjjjj");
 void sceVu0SubVector(VG*, VG*, VG*) asm("sceVu0SubVector");
-s32 megabirth_filter_can_emit(EmG*, u8*) asm("_Z25megabirth_filter_can_emitPhS_");
-void megabirth_filter_update(EmG*, u8*, u8*) asm("megabirth_filter_update");
-void func_0020ad28(u8* base, u8* d, CtxG* c) asm("func_0020ad28");
-void func_0020ad28(u8* base, u8* d, CtxG* c) {
+s32 megabirth_filter_can_emit(EmG*, PppMbBirthDef*) asm("_Z25megabirth_filter_can_emitPhS_");
+void megabirth_filter_update(EmG*, PppMbBirthDef*, u8*) asm("megabirth_filter_update");
+void func_0020ad28(u8* base, PppMbBirthDef* d, CtxG* c) asm("func_0020ad28");
+void func_0020ad28(u8* base, PppMbBirthDef* d, CtxG* c) {
     u8* b = base + c->off[2];
     u8* w = base + c->off[1] + 160;
     EmG* e = (EmG*)(b + 160);
-    if (*(u8**)(b + 160) == 0) {
-        e->count = *(u16*)(d + 14);
-        if ((*(u8**)(b + 160) = pppAlloc(ppp_data_header, e->count * 96)) != 0)
-            memset(*(u8**)(b + 160), 0, e->count * 96);
-        if (d[182]) {
+    if (e->parts == 0) {
+        e->count = d->count;
+        if ((e->parts = pppAlloc(ppp_data_header, e->count * 96)) != 0)
+            memset(e->parts, 0, e->count * 96);
+        if (d->use_work) {
             if ((e->work = pppAlloc(ppp_data_header, e->count << 5)) != 0)
                 memset(e->work, 0, e->count << 5);
         }
     }
     if (!megabirth_filter_can_emit(e, d)) return;
-    if (d[180]) {
+    if (d->dist_check) {
         VG v;
         f32 len;
         sceVu0SubVector(&v, &D_01d9e7f0, &D_00354bc0);
@@ -54,11 +55,11 @@ void func_0020ad28(u8* base, u8* d, CtxG* c) {
             "vwaitq\n"
             "vaddq.x $vf10,$vf0,Q\n"
             "qmfc2 %0,$vf10\n" : "=r"(len) : "r"(&v));
-        if (*(f32*)(d + 172) < len) {
+        if (d->range < len) {
             e->on = 0;
         } else {
             e->on = 1;
-            if (*(f32*)(d + 172) - len < *(f32*)(d + 176)) e->f12 = (*(f32*)(d + 172) - len) / *(f32*)(d + 176);
+            if (d->range - len < d->fade) e->f12 = (d->range - len) / d->fade;
             else e->f12 = 1.0f;
         }
     }
@@ -88,19 +89,19 @@ void sceVu0CopyVector(f32*, u8*) asm("sceVu0CopyVector");
 void sceVu0ApplyMatrix(f32*, u8*, f32*) asm("sceVu0ApplyMatrix");
 void sceVu0MulMatrix(f32 (*)[4], u8*, f32 (*)[4]) asm("sceVu0MulMatrix");
 /*TARGET 0020aec8*/
-f32 megabirth_filter_set_matrix(u32 a0, f32 (*m)[4], u8* a2, u32 a3, u8* s) asm("megabirth_filter_set_matrix");
-f32 megabirth_filter_set_matrix(u32 a0, f32 (*m)[4], u8* a2, u32 a3, u8* s)
+f32 megabirth_filter_set_matrix(u32 a0, f32 (*m)[4], PppMbBirthDef* a2, u32 a3, PppMbPart* s) asm("megabirth_filter_set_matrix");
+f32 megabirth_filter_set_matrix(u32 a0, f32 (*m)[4], PppMbBirthDef* a2, u32 a3, PppMbPart* s)
 {
     sceVu0UnitMatrix(m);  // vu_store_w_splat
-    m[0][0] = *(f32*)(s + 56) * D_00354be0[0];
-    m[1][1] = *(f32*)(s + 60) * D_00354be0[1];
-    m[2][2] = *(f32*)(s + 56) * D_00354be0[0];
-    if (*(f32*)(s + 44) != 0.0f) sceVu0RotMatrixZ(m, m, *(f32*)(s + 44) * 3.14159274f / 180.0f);
-    sceVu0CopyVector(m[3], s);  // memcpy16
+    m[0][0] = s->scale_x * D_00354be0[0];
+    m[1][1] = s->scale_y * D_00354be0[1];
+    m[2][2] = s->scale_x * D_00354be0[0];
+    if (s->rot_z != 0.0f) sceVu0RotMatrixZ(m, m, s->rot_z * 3.14159274f / 180.0f);
+    sceVu0CopyVector(m[3], (u8*)s);  // memcpy16
     sceVu0ApplyMatrix(m[3], D_01d9e730, m[3]);
     f32 z = m[3][2];
-    m[3][1] *= *(f32*)(a2 + 164);
-    m[3][1] += *(f32*)(a2 + 168);
+    m[3][1] *= a2->field_a4;
+    m[3][1] += a2->field_a8;
     sceVu0MulMatrix(m, ppp_proj_matrix, m);
     return z;
 }
@@ -237,21 +238,21 @@ namespace n0020b3a0 {
 /*TARGET 0020b3a0*/
 void pppRyjMegaBirthFilterDes(u32 a0, u32 a1) asm("_Z24pppRyjMegaBirthFilterDesjj");
 void pppRyjMegaBirthFilterDes(u32 a0, u32 a1) {
-    u32 t7 = *(u32*)(a1 + 12);
-    u32 t6 = *(u32*)(t7 + 8);
+    u32 t7 = (u32)((PppCmd*)a1)->offs;
+    u32 t6 = ((u32*)t7)[2];
     u32 s0 = a0 + t6;
     u32 s1 = s0 + 160;
 
-    u32 p0 = *(u32*)(s0 + 160);
+    u32 p0 = (u32)((PppMbEmit*)s1)->parts;
     if (p0 != 0) {
         pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p0);
-        *(u32*)(s0 + 160) = 0;
+        ((PppMbEmit*)s1)->parts = 0;
     }
 
-    u32 p1 = *(u32*)(s1 + 4);
+    u32 p1 = (u32)((PppMbEmit*)s1)->work;
     if (p1 != 0) {
         pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p1);
-        *(u32*)(s1 + 4) = 0;
+        ((PppMbEmit*)s1)->work = 0;
     }
 }
 }  // namespace n0020b3a0
@@ -306,12 +307,12 @@ s32 megabirth_model_filter_rand_spread_s8(u32 a0) {
 // 0020b4b8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0020b4b8 {
 /*TARGET 0020b4b8*/
-s32 megabirth_model_filter_can_emit(u8* a0, u8* a1) asm("_Z31megabirth_model_filter_can_emitPhS_");
-s32 megabirth_model_filter_can_emit(u8* a0, u8* a1) {
-    if (*(u32*)(a0 + 0) == 0) {
+s32 megabirth_model_filter_can_emit(PppMbEmit* a0, PppMbFilterDef* a1) asm("_Z31megabirth_model_filter_can_emitPhS_");
+s32 megabirth_model_filter_can_emit(PppMbEmit* a0, PppMbFilterDef* a1) {
+    if (a0->parts == 0) {
         return 0;
     }
-    if (*(u8*)(a1 + 242) == 0 || *(u32*)(a0 + 4) != 0) {
+    if (a1->use_work == 0 || a0->work != 0) {
         return 1;
     }
     return 0;

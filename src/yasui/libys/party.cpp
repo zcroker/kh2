@@ -189,7 +189,7 @@ u32 func_001758b0(u32 a0) {
     }
 
     u32 t6 = YS_PARTY(s0)->vt;
-    u32 fn = *(u32*)(t6 + 140);
+    u32 fn = ((u32*)t6)[35];
     ((void(*)(u32))fn)(s0);
 
     u32 v0 = func_0016a020(s0);
@@ -522,7 +522,7 @@ W1621Ent* YS__PARTY__exec_command(u8* p, W1621Msg* m)
     if (YS_PARTY(p)->flags_588 & 0x80) YS__PLAYER__exec_command_camera(p, r);
     switch (r->kind) {
     case 1: {
-        u8 x = (YS_PARTY(p)->flags_108 & 0x2000000) || (*(u32*)(p175c88_get_ability(p) + 0x14) & 0x2000);
+        u8 x = (YS_PARTY(p)->flags_108 & 0x2000000) || (((YsPartyAbility*)p175c88_get_ability(p))->flags_14 & 0x2000);
         if (YS__PARTY__check_combo_continue(p, x)) { ((W1621VFn)((W1621Obj*)p)->vt[31])(p); break; }
         return 0;
     }
@@ -896,14 +896,14 @@ void YS__PARTY__partyattack(u8*, u8*, u32) asm("YS__PARTY__partyattack");
 
 s32 YS__PARTY__check_blow_recov(u8* p, u8* a1)
 {
-    u32 f = *(u32*)(YS_PARTY(p)->field_c + 8);
+    u32 f = ((YsPlayerC*)YS_PARTY(p)->field_c)->flags_8;
     u8* t = YS_PARTY(p)->field_130;
     if (f & 0x40) {
         if (f & 0x800) return 0;
         if (YS_PARTY(p)->field_f8 < *(f32*)(t + 88)) return 0;
         if (YS_PARTY(p)->flags_7f8 & 4) return 0;
         if (*(u32*)(a1 + 4) & 2) {
-            if (*(u32*)func_00177860(p) & 0x100000) {
+            if (((YsPartyParam*)func_00177860(p))->flags_0 & 0x100000) {
                 YS__PARTY__blow_recov(p);
                 return 1;
             }
@@ -976,7 +976,7 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 
 void func_00176a60(u32 a0, u32 a1, u32 a2, f32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    *(f32*)((u32)a0 + (s32)(2816)) = a3;
+    YS_PARTY(a0)->field_b00 = a3;
 }
 }  // namespace p22
 
@@ -996,11 +996,11 @@ typedef void (*Fn_002f07c8)(u32);
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 
 void YS__PARTY__update_star(u32 a0) {
-    f32 f1 = *(f32*)((u32)a0 + (s32)(2816));
+    f32 f1 = YS_PARTY(a0)->field_b00;
     if (0.0f < f1) {
-        f32 f0 = *(f32*)((u32)&dk_vsync_func_frame_time + (s32)(0));
+        f32 f0 = dk_vsync_func_frame_time;
         f0 = (f32)(f1 - f0);
-        *(f32*)((u32)a0 + (s32)(2816)) = f0;
+        YS_PARTY(a0)->field_b00 = f0;
     }
 }
 }  // namespace p23
@@ -1135,11 +1135,9 @@ namespace p31 {
 u32 func_0016b558(u32, u32, u32, u32) asm("func_0016b558");
 
 u32 func_00176db0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15;
-    r15 = (u32)(r5 << 2);
-    r15 = (u32)(r15 + r4);
+    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
+    r4 = (u32)YS_PARTY(r4)->field_af8[r5];
     r5 = r6;
-    r4 = *(u32*)((u32)r15 + (s32)(2808));
     return func_0016b558(r4, r5, r6, r7);
 }
 }  // namespace p31
@@ -1171,7 +1169,7 @@ extern "C" u32 func_001a3458(...) asm("func_001a3458");
 
 u32 func_00176e78(u32 a0, u32 a1, u32 a2) {
     u32 v0 = 1u;
-    u32 t6 = *(u32*)((u32)a0 + (s32)(1416));
+    u32 t6 = YS_PARTY(a0)->flags_588;
     t6 = (u32)(t6 & 0x00400000u);
     if (t6 == 0u) {
         u32 s0 = a1;
@@ -1211,7 +1209,7 @@ void YS__PARTY__exec_mpdrive(u8* p) {
     if ((YS_PARTY(p)->flags_588 & 0x80) && func_001b58a8()) return;
     f32 k = -dk_vsync_func_frame_time;
     u8* r = func_00177860(p);
-    sheet_add_mpdrive_time((u32)YS_PARTY(p)->sheet, k * *(f32*)(r + 56));
+    sheet_add_mpdrive_time((u32)YS_PARTY(p)->sheet, k * ((YsPartyParam*)r)->field_38);
 }
 }  // namespace p_6f00
 
@@ -1324,7 +1322,7 @@ s32 YS__OBJ__is_jump(u8*) asm("YS__OBJ__is_jump");
 
 static inline bool W1621Valid(W1621Rec20* r) { return func_00190140(r) && r->w[0]; }
 static inline bool W1621Bit1(W1621Act* e) { return e->fl.b1; }
-static inline u32 W1621Busy(u8* p) { return *(u32*)(YS_PARTY(p)->field_c + 8) & 2; }
+static inline u32 W1621Busy(u8* p) { return ((YsPlayerC*)YS_PARTY(p)->field_c)->flags_8 & 2; }
 static inline u32 W1621Hold(u8* p) { return YS_PARTY(p)->flags_160 & 0x40; }
 static inline bool W1621Any2(u8* p) { return W1621Busy(p) || W1621Hold(p); }
 void YS__PARTY__partyattack(u8* p, W1621Act* e, W1621Rec20* r) asm("YS__PARTY__partyattack");
@@ -1446,13 +1444,13 @@ extern "C" u32 YS__VM__dtor(...) asm("YS__VM__dtor");
 void func_00177498(u32 a0) {
     u32 r4 = a0, r16, r17;
     r17 = r4;
-    r16 = *(u32*)((u32)r4 + (s32)(2796));
+    r16 = YS_PARTY(r4)->field_aec;
     r4 = r16;
     if (r16 != 0u) {
         ((void(*)(u32))YS__VM__dtor)(r4);
         r4 = r16;
         ((void(*)(u32))func_0016c7d8)(r4);
-        *(u32*)((u32)r17 + (s32)(2796)) = 0u;
+        YS_PARTY(r17)->field_aec = 0u;
     }
 }
 }  // namespace p40
@@ -1556,7 +1554,7 @@ void YS__PARTY__leave_weapon(u8* o) {
     void** p = (void**)YS_PARTY(o)->field_af8;
     for (s32 i = 0; i < 2; i++) {
         void* e = *p++;
-        if (e) (*(VFn*)(*(u8**)e + 72))(e);
+        if (e) (*(VFn**)e)[18](e);
     }
     YS__PARTY__hide_hilt(o);
 }
@@ -1656,8 +1654,8 @@ void YS__PARTY__MenuOut(void) {
         u32 v0 = func_00176b20(s0);
         s0 = (u32)(s0 + 1u);
         if (v0 != 0u) {
-            u32 t7 = *(u32*)((u32)v0 + (s32)(0));
-            u32 t6 = *(u32*)((u32)t7 + (s32)(140));
+            u32 t7 = YS_PARTY(v0)->vt;
+            u32 t6 = ((u32*)t7)[35];
             ((void(*)(u32))(u32)t6)(v0);
         }
     } while ((s32)s0 < 3);
@@ -1669,7 +1667,7 @@ namespace p48 {
 u32 YS__SHEET__save(u32, u32, u32, u32) asm("YS__SHEET__save");
 
 u32 YS__PARTY___OVR_menu_in(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__SHEET__save(((u32)(*(u32*)((u32)(a0) + 1164u))), a1, a2, a3);
+    return YS__SHEET__save((u32)YS_PARTY(a0)->sheet, a1, a2, a3);
 }
 }  // namespace p48
 
@@ -1696,8 +1694,8 @@ void func_00177710(void) {
         u32 v0 = func_00176b20(s0);
         s0 = (u32)(s0 + 1u);
         if (v0 != 0u) {
-            u32 t7 = *(u32*)((u32)v0 + (s32)(0));
-            u32 t6 = *(u32*)((u32)t7 + (s32)(136));
+            u32 t7 = YS_PARTY(v0)->vt;
+            u32 t6 = ((u32*)t7)[34];
             ((void(*)(u32))(u32)t6)(v0);
         }
     } while ((s32)s0 < 3);
@@ -1722,8 +1720,8 @@ void YS__PARTY___OVR_attack_callback(u8* o, u32 a, u32 b, u32 c)
         func_001b59c0(o, a, b, c);
     } else if (YS_PARTY(o)->flags_160 & 0x4000) {
         u8* t = *(u8**)(sub + 252);
-        if (YS__OBJ__is_exist(t) && (*(u32*)(t + 1416) & 2))
-            (*(VFn4*)(*(u8**)t + 116))(t, a, b, c);
+        if (YS__OBJ__is_exist(t) && (YS_PARTY(t)->flags_588 & 2))
+            (*(VFn4**)t)[29](t, a, b, c);
     }
     if (YS_PARTY(o)->field_484) {
         u32 buf[2];
@@ -1739,13 +1737,13 @@ namespace p_party {
 u32 PARTY_get_partram(u8* self) asm("_ZN2YS5PARTY11get_partramEv");
 u32 PARTY_get_partram(u8* self) {
     u32 p = (u32)YS_PARTY(self)->sheet;
-    return *(u32*)((u32)p + 580);
+    return (u32)((YsPartySheet*)p)->partram;
 }
 
 u32 PARTY_get_ability(u8* self) asm("_ZN2YS5PARTY11get_abilityEv");
 u32 PARTY_get_ability(u8* self) {
     u32 v = (u32)YS_PARTY(self)->sheet;
-    return (u32)((s32)v + 460);
+    return (u32)&((YsPartySheet*)v)->ability;
 }
 }  // namespace p_party
 
@@ -1758,10 +1756,10 @@ extern "C" u32 YS__SHEET__is_mpdrive(...) asm("YS__SHEET__is_mpdrive");
 u32 func_00177870(u32 a0) {
     u32 s0 = a0;
     u32 s1 = 0u;
-    u32 t7 = *(u32*)((u32)func_00177860() + (s32)(12));
+    u32 t7 = ((YsPartyParam*)func_00177860())->field_c;
     t7 = (u32)(t7 & 0x0800u);
     if (t7 != 0u) {
-        s1 = (u32)(0u < YS__SHEET__is_mpdrive(*(u32*)((u32)s0 + (s32)(1164))));
+        s1 = (u32)(0u < YS__SHEET__is_mpdrive((u32)YS_PARTY(s0)->sheet));
     }
     return s1;
 }
@@ -1812,14 +1810,14 @@ u32 func_001778c0(u32 a0, u32 a1) {
         u32 s16 = YS_PARTY(s17)->field_b04;
         u32 v0 = func_00177860(s17);
         s16 += s18;
-        s8 t7 = *(s8*)(v0 + 45);
+        s8 t7 = ((YsPartyParam*)v0)->field_2d;
         return (u32)(((s32)s16 < (s32)t7) ^ 1);
     }
 
     u32 s16 = YS_PARTY(s17)->field_b04;
     u32 v0 = func_00177860(s17);
     s16 += s18;
-    s8 t7 = *(s8*)(v0 + 44);
+    s8 t7 = ((YsPartyParam*)v0)->field_2c;
     return (u32)(((s32)s16 < (s32)t7) ^ 1);
 }
 }  // namespace p52
@@ -1833,7 +1831,7 @@ u32 func_00177958(u32 a0) {
     u32 s0 = a0;
     u32 r = 0u;
     if (func_001778c0(a0, 0u) != 0u) {
-        u32 t7 = *(u8*)((u32)s0 + (s32)(2821));
+        u32 t7 = YS_PARTY(s0)->field_b05;
         t7 = (u32)(t7 < 2u);
         r = (u32)(t7 < 1u);
     }
@@ -1849,10 +1847,10 @@ u32 func_00177998(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
     r6 = 0u;
     r16 = r4;
-    r5 = (u32)(*(u8*)((u32)r4 + (s32)(2804)));
+    r5 = (u32)YS_PARTY(r4)->field_af4;
     r5 = (u32)(0u - r5);
     r2 = YS__BTLOBJ__add_mp(r4, r5, r6, r7);
-    *(u8*)((u32)r16 + (s32)(2804)) = (u8)0u;
+    YS_PARTY(r16)->field_af4 = (u8)0u;
     return r2;
 }
 }  // namespace p54
@@ -1905,8 +1903,8 @@ namespace p56 {
 void YS__PARTY__reset_combo(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_bytes_2820_2821
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15;
     r15 = (u32)((s32)0u + (1));
-    *(u8*)((u32)r4 + (s32)(2820)) = (u8)r15;
-    *(u8*)((u32)r4 + (s32)(2821)) = (u8)r15;
+    YS_PARTY(r4)->field_b04 = (u8)r15;
+    YS_PARTY(r4)->field_b05 = (u8)r15;
 }
 }  // namespace p56
 
@@ -2011,8 +2009,8 @@ void YS__BTLOBJ___OVR_add_hp(void*, s32, u32, u8) asm("YS__BTLOBJ___OVR_add_hp")
 void YS__PARTY___OVR_add_hp(u8* o, s32 dmg, u32 c, u8 flag) {
     u32 st = (u32)YS_PARTY(o)->sheet;
     if (st && !YS__SHEET__is_mpdrive(st) && dmg < 0) {
-        f32 r = (f32)(-dmg) / (f32)*(s32*)(YS_PARTY(o)->sheet + 4);
-        r *= *(f32*)(func_00177860(o) + 88);
+        f32 r = (f32)(-dmg) / (f32)((YsPartySheet*)YS_PARTY(o)->sheet)->field_4;
+        r *= ((YsPartyParam*)func_00177860(o))->field_58;
         s32 n = (s32)r;
         if (n > 0) YS__BTLOBJ__add_mp(o, n, 0);
     }
@@ -2054,13 +2052,13 @@ u32 YS__PARTY___OVR_is_withstand(u32 a0, u32 a1) {
     u32 s1 = a1;
     u32 v0 = func_00177860(s0);
     u32 t6;
-    s32 t7 = *(s32*)(v0 + 12);
+    s32 t7 = ((YsPartyParam*)v0)->field_c;
 
     if (t7 < 0) {
         u32 t14 = (u32)YS_PARTY(s0)->sheet;
-        t7 = *(u32*)(t14 + 8);
+        t7 = ((YsPartySheet*)t14)->field_8;
         if (t7 == 0) {
-            t7 = *(u32*)(t14 + 0);
+            t7 = ((YsPartySheet*)t14)->field_0;
             t7 = (u32)((s32)t7 < 2);
             if (t7 == 0) {
                 t6 = 1;
@@ -2069,7 +2067,7 @@ u32 YS__PARTY___OVR_is_withstand(u32 a0, u32 a1) {
         }
     }
 
-    t7 = *(u32*)(v0 + 16);
+    t7 = ((YsPartyParam*)v0)->flags_10;
     t7 = t7 & 1;
     t7 = (u8)t7;
     if (t7 != 0) {
