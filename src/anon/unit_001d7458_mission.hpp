@@ -7,14 +7,7 @@
 // unit_001d7458.cpp: the timer, count, gauge and combo objects at 0xbc..0x2a0. YsMission
 // keeps these as byte arrays; YsMissionParts is an overlay of the same memory.
 
-// Word 0xc of every part: bit 0 = part in use.
-union YsMissionPartFlags {
-    u32 word;
-    struct {
-        u32 on : 1;
-        u32 rest : 31;
-    } bits;
-};
+// YsMissionPartFlags, YsMission2D and YsMissionGauge live in mission_obj.h.
 
 // YS::MISSION_TIMER (44 bytes, 0xbc).
 struct YsMissionTimer {
@@ -48,25 +41,6 @@ YS_CHECK_OFFSET(YsMissionCount, field_28, 0x28);
 YS_CHECK_OFFSET(YsMissionCount, count, 0x2c);
 YS_CHECK_OFFSET(YsMissionCount, field_30, 0x30);
 typedef char check_YsMissionCount_size[(sizeof(YsMissionCount) == 0x38) ? 1 : -1];
-
-// YS::MISSION_GAUGE (52 bytes, three at 0x190).
-struct YsMissionGauge {
-    u32 vtbl;                  // 0x00
-    u8 pad_0x4[8];
-    YsMissionPartFlags flags;  // 0x0c (bit 3 = warning)
-    u8 pad_0x10[8];
-    s32 max;                   // 0x18 divisor of the gauge ratios
-    s32 field_1c;              // 0x1c
-    u8 pad_0x20[0xc];
-    f32 value;                 // 0x2c current value (SetGauge adds to it)
-    u32 field_30;              // 0x30 cleared by the YS::MISSION constructor
-};
-YS_CHECK_OFFSET(YsMissionGauge, flags, 0xc);
-YS_CHECK_OFFSET(YsMissionGauge, max, 0x18);
-YS_CHECK_OFFSET(YsMissionGauge, field_1c, 0x1c);
-YS_CHECK_OFFSET(YsMissionGauge, value, 0x2c);
-YS_CHECK_OFFSET(YsMissionGauge, field_30, 0x30);
-typedef char check_YsMissionGauge_size[(sizeof(YsMissionGauge) == 0x34) ? 1 : -1];
 
 // YS::MISSION_WATCH (52 bytes, one at 0x22c): a MISSION2D plus a hi-timer handle and a param.
 struct YsMissionWatch {
@@ -106,14 +80,6 @@ YS_CHECK_OFFSET(YsMissionCombo, counter, 0x2c);
 YS_CHECK_OFFSET(YsMissionCombo, max_counter, 0x38);
 typedef char check_YsMissionCombo_size[(sizeof(YsMissionCombo) == 0x40) ? 1 : -1];
 
-// Common head of every MISSION2D part (the objects listed in YsMissionParts::part2d).
-struct YsMission2dHead {
-    u32 vtbl;                  // 0x00
-    u8 pad_0x4[8];
-    YsMissionPartFlags flags;  // 0x0c (bit 4 = do not activate)
-};
-YS_CHECK_OFFSET(YsMission2dHead, flags, 0xc);
-
 struct YsMissionParts {
     u32 id;                    // 0x000
     u32 flags;                 // 0x004 bit 0 = 2d parts active, bit 1 = deactivate pending
@@ -126,7 +92,7 @@ struct YsMissionParts {
     YsMissionWatch watch[1];   // 0x22c
     YsMissionCombo combo[1];   // 0x260
     u8 pad_0x2a0[4];
-    YsMission2dHead* part2d[9]; // 0x2a4 parts set up by init_mission2d
+    YsMission2D* part2d[9]; // 0x2a4 parts set up by init_mission2d
     s32 part2d_count;          // 0x2c8
 };
 YS_CHECK_OFFSET(YsMissionParts, timer, 0xbc);

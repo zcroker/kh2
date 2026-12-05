@@ -4,6 +4,7 @@
 #define UNIT_0031E268_STRUCTS_HPP
 #include "../common/types.h"
 #include <stddef.h>
+#include "../yasui/libys/window_obj.h"
 
 #define U31E268_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 #define U31E268_SIZE(T, n) typedef char check_size_##T[(sizeof(T) == (n)) ? 1 : -1]
@@ -74,24 +75,7 @@ struct Word_a00Obj {
 };
 U31E268_CHECK(Word_a00Obj, field_a00, 0xa00);
 
-// Object torn down by big_obj_dtor_b: vtable at 0, sub-objects at 0x1e4/0x350/0x4b0 (func_00239870),
-// a YI::SEQUENCE member at 0x84 and an array of 344-byte objects with vtables from 0x608 to 0xb68.
-struct Win590 {
-    u32 vt;
-    u8 pad_4[0x84 - 0x4];
-    u32 seq_vt;                // vtable word of the YI::SEQUENCE member at 0x84
-    u8 pad_88[0x1e4 - 0x88];
-    u8 m1e4[0x350 - 0x1e4];
-    u8 m350[0x4b0 - 0x350];
-    u8 m4b0[0x608 - 0x4b0];
-    u8 items[4][344];
-};
-U31E268_CHECK(Win590, seq_vt, 0x84);
-U31E268_CHECK(Win590, m1e4, 0x1e4);
-U31E268_CHECK(Win590, m350, 0x350);
-U31E268_CHECK(Win590, m4b0, 0x4b0);
-U31E268_CHECK(Win590, items, 0x608);
-U31E268_SIZE(Win590, 0xb68);
+// YS::WINDOW_BASE is YsWindowBase (src/yasui/libys/window_obj.h; old view Win590, 0xb68 without anime_count).
 
 // Objects seen only through their first word.
 struct VtWord {
@@ -112,24 +96,15 @@ struct TutorialWidgetObj {
 };
 U31E268_CHECK(TutorialWidgetObj, m24, 0x24);
 
-// Win590 extended with a second array of 344-byte objects (torn down by YS__TUTORIAL_PAUSE__dtor_delete).
-struct Win398Inner {
-    Win590 base;
-    u8 pad_b68[0xb78 - 0xb68];
-    u8 mb78[0xcd0 - 0xb78];    // released with func_00239870
-    u8 items2[4][344];
-};
-U31E268_CHECK(Win398Inner, mb78, 0xb78);
-U31E268_CHECK(Win398Inner, items2, 0xcd0);
-U31E268_SIZE(Win398Inner, 0x1230);
+// YS::WINDOW_TUTORIAL is YsWindowTutorial (window_obj.h; old view Win398Inner).
 
-// Object deleted by YS__TUTORIAL_PAUSE__dtor_delete: vtables at 0 and 0x24, a Win398Inner at 0x50.
+// Object deleted by YS__TUTORIAL_PAUSE__dtor_delete: vtables at 0 and 0x24, a YsWindowTutorial at 0x50.
 struct Obj398 {
     u32 vt;
     u8 pad_4[0x24 - 0x4];
     u32 vt_24;
     u8 pad_28[0x50 - 0x28];
-    Win398Inner inner;
+    YsWindowTutorial inner;
 };
 U31E268_CHECK(Obj398, vt_24, 0x24);
 U31E268_CHECK(Obj398, inner, 0x50);

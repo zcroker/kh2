@@ -2,33 +2,17 @@
 #ifndef UNIT_00320528_STRUCTS_HPP
 #define UNIT_00320528_STRUCTS_HPP
 #include "../common/types.h"
+#include "../yasui/libys/mission_obj.h"
 #include <stddef.h>
 
 #define CHECK_OFS_320(T, f, o) typedef char check320_##T##_##f[(offsetof(T, f) == (o)) ? 1 : -1]
 #define CHECK_SIZE_320(T, s) typedef char check320_size_##T[(sizeof(T) == (s)) ? 1 : -1]
 
-// 0x2c-byte YS::MISSION2D-style sub-object built by YS__MISSION2D__init (vtable word, two words, a
-// sub-object at +0xc built by func_00320400).
-struct Mission2D320 {
-    union {
-        void* vt;
-        u32 vt_word;            // same slot, stored as a plain word in one place
-    };
-    union {
-        u32 field_4;
-        void* field_4p;         // same slot, stored as a pointer in one place
-    };
-    u32 field_8;
-    u8 sub_c[0x20];
-};
-CHECK_OFS_320(Mission2D320, field_4, 4);
-CHECK_OFS_320(Mission2D320, field_8, 8);
-CHECK_OFS_320(Mission2D320, sub_c, 0xc);
-CHECK_SIZE_320(Mission2D320, 0x2c);
+// YS::MISSION2D is YsMission2D and YS::MISSION_GAUGE is YsMissionGauge (src/yasui/libys/mission_obj.h).
 
 // 0x38-byte element (final vtable D_00352588) with a word at +0x30.
 struct Mission38_320 {
-    Mission2D320 base;
+    YsMission2D base;
     u8 pad_0x2c[4];
     u32 field_30;
     u8 pad_0x34[4];
@@ -36,14 +20,6 @@ struct Mission38_320 {
 CHECK_OFS_320(Mission38_320, field_30, 0x30);
 CHECK_SIZE_320(Mission38_320, 0x38);
 
-// 0x34-byte element (final vtable ys_mission_gauge_vtable) with a word at +0x30.
-struct Mission34_320 {
-    Mission2D320 base;
-    u8 pad_0x2c[4];
-    u32 field_30;
-};
-CHECK_OFS_320(Mission34_320, field_30, 0x30);
-CHECK_SIZE_320(Mission34_320, 0x34);
 
 // Static object constructed by __sti___11_mission_cpp_fcee223a.
 struct MissionObj320 {
@@ -63,10 +39,10 @@ struct MissionObj320 {
     u32 field_ac;
     void* field_b0;
     u8 pad_0xb4[8];
-    Mission2D320 sub_bc;        // final vtable D_003525a8
+    YsMission2D sub_bc;        // final vtable D_003525a8
     Mission38_320 m_e8[3];
-    Mission34_320 m_190[3];
-    Mission2D320 sub_22c;       // final vtable D_00352858
+    YsMissionGauge m_190[3];
+    YsMission2D sub_22c;       // final vtable D_00352858
     u8 pad_0x258[8];
     u8 sub_260[0x70];           // built by obj_ctor_3525c8
     u32 field_2d0;

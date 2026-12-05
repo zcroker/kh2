@@ -702,7 +702,7 @@ void YS__MISSION_SCORE__MISSION_SCORE(u8* p) {
     m->field_4 = 0;
     *(u32*)p = (u32)ys_mission2d_vtable;
     m->field_8 = 0;
-    m->flags = 0;
+    m->flags_w = 0;
     YS__MISSION2D__init(p, -1);
     m->field_30 = 0;
     *(u32*)p = (u32)D_00352750;

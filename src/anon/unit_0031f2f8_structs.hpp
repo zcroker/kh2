@@ -8,15 +8,9 @@
 
 #define U31F2F8_CHECK(T, f, off) typedef char check_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
-// YS::WINDOW_OBJ2D: vtable at 0 and an owned object at 0x18 (drawn and destroyed through its vtable).
-struct WinObj2d {
-    u32 vt;
-    u8 pad_4[0x18 - 0x4];
-    u32 child;
-};
-U31F2F8_CHECK(WinObj2d, child, 0x18);
+// YS::WINDOW_OBJ2D is YsWindowObj2d (src/yasui/libys/window_obj.h; old view WinObj2d).
 
-// Vtable of the WinObj2d child: slot 0x8 is called by the window dtors, slot 0x10 by draw.
+// Vtable of the YsWindowObj2d child: slot 0x8 is called by the window dtors, slot 0x10 by draw.
 struct WinChildVt {
     u32 fn_0;
     u32 fn_4;
@@ -37,17 +31,7 @@ struct Word70Obj {
 };
 U31F2F8_CHECK(Word70Obj, field_70, 0x70);
 
-// YS::WINDOW_BASE members passed by address: the select member at 0x33c, the tail member at 0x4ac
-// and the member at 0xb6c used by ys_window_set_tutorial_part.
-struct WinBaseMembers {
-    u8 pad_0[0x33c];
-    u8 select[0x4ac - 0x33c];
-    u8 tail[0xb6c - 0x4ac];
-    u8 field_b6c[4];
-};
-U31F2F8_CHECK(WinBaseMembers, select, 0x33c);
-U31F2F8_CHECK(WinBaseMembers, tail, 0x4ac);
-U31F2F8_CHECK(WinBaseMembers, field_b6c, 0xb6c);
+// YS::WINDOW_BASE members passed by address are named in YsWindowBase / YsWindowTutorial (old view WinBaseMembers).
 
 // LIST<T> head used by the UNLINK_BODY list removers (the link word sits at a per-type offset in T).
 struct YsList2 {

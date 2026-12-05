@@ -2,22 +2,14 @@
 #define UNIT_001D14E0_STRUCTS_HPP
 #include "../common/types.h"
 #include "../yasui/libys/obj_obj.h"
+#include "../yasui/libys/mission_obj.h"
 #include <stddef.h>
 
 // YS::MISSION2D and its subclasses (MISSION_TIMER, MISSION_COUNT, MISSION_GAUGE, COMBOCOUNTER)
 // as seen from the functions in unit_001d14e0.cpp. Only the fields used there are named.
-struct Mission2D {
-    void* vtable;       // 0x00
-    u32 field_4;        // 0x04 nonzero: the on-screen part exists
-    u32 field_8;        // 0x08
-    u32 flags;          // 0x0c 4: shown, 8: warning, 0x10: disabled
-    s32 field_10;       // 0x10 -1 = none
-    s32 field_14;       // 0x14
-    s32 max;            // 0x18 upper clamp of the value
-    s32 field_1c;       // 0x1c
-    u32 field_20;       // 0x20
-    u32 field_24;       // 0x24
-    void* field_28;     // 0x28
+// View of the YS::MISSION2D subclasses (MISSION_COUNT, MISSION_GAUGE, COMBOCOUNTER) as seen from
+// unit_001d14e0: the YS::MISSION2D base (mission_obj.h) plus the subclass words this unit touches.
+struct Mission2D : YsMission2D {
     union {             // 0x2c current value
         s32 count;      //   MISSION_COUNT, COMBOCOUNTER
         f32 value;      //   MISSION_GAUGE
@@ -29,7 +21,7 @@ struct Mission2D {
 };
 
 #define M2D_CHECK(f, o) typedef char check_Mission2D_##f[(offsetof(Mission2D, f) == (o)) ? 1 : -1]
-M2D_CHECK(flags, 0x0c);
+M2D_CHECK(flags_w, 0x0c);
 M2D_CHECK(field_10, 0x10);
 M2D_CHECK(max, 0x18);
 M2D_CHECK(field_28, 0x28);

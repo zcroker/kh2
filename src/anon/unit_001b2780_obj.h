@@ -6,6 +6,7 @@
 #include "../yasui/libys/voice_obj.h"
 #include "../common/types.h"
 #include "../yasui/libys/sheet_obj.h"
+#include "../yasui/libys/mission_obj.h"
 
 #define U1B_CHECK(T, f, off) typedef char check_u1b_##T##_##f[(offsetof(T, f) == (off)) ? 1 : -1]
 
@@ -78,15 +79,6 @@ struct YsLimitCount {
     u8 pad_0x3c[4];
 };
 
-// YS::MISSION_GAUGE at YS::LIMIT+0xa8.
-struct YsLimitGauge {
-    void* vt;                // 0x00
-    u32 image[2];            // 0x04 set_image output
-    u32 field_c;             // 0x0c sub-object start (func_00320400); bit 2 = open
-    u8 pad_0x10[0x1c];
-    f32 field_2c;            // 0x2c
-};
-
 // YS::LIMIT (task object of the limit command).
 struct YsLimit {
     YsLimitData* data;       // 0x00
@@ -102,7 +94,7 @@ struct YsLimit {
     u32 field_44;            // 0x44 points at voice
     YsVoice voice;      // 0x48 YS::VOICE
     YsLimitCount count;      // 0x68
-    YsLimitGauge gauge;      // 0xa8
+    YsMissionGauge gauge;    // 0xa8 YS::MISSION_GAUGE (mission_obj.h)
 };
 U1B_CHECK(YsLimit, owner, 0xc);
 U1B_CHECK(YsLimit, member, 0x10);

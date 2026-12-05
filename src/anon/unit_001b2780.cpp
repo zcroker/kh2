@@ -1420,10 +1420,10 @@ void func_001b45b0(u8* self, u8* data, u8* owner, f32 scale)
         *(u32*)&q->vt = (u32)ys_voice_ee_vtable;
     }
     obj_ctor_3525c8((u8*)&U1B_LIMIT(self)->count);  // obj_ctor_3525c8
-    U1B_LIMIT(self)->gauge.image[0] = 0;
-    U1B_LIMIT(self)->gauge.image[1] = 0;
+    U1B_LIMIT(self)->gauge.field_4 = 0;
+    U1B_LIMIT(self)->gauge.field_8 = 0;
     U1B_LIMIT(self)->gauge.vt = ys_mission2d_vtable;
-    func_00320400((u8*)&U1B_LIMIT(self)->gauge.field_c);
+    func_00320400((u8*)&U1B_LIMIT(self)->gauge.flags_w);
     {
         Sub168* sub = (Sub168*)&U1B_LIMIT(self)->gauge;
         YS__MISSION2D__init((u8*)sub, -1);  // obj_init_28bytes
@@ -1536,10 +1536,10 @@ void YS__LIMIT__LIMIT(u8* self, u8* data, u8* owner, f32 scale)
         *(u32*)&q->vt = (u32)ys_voice_ee_vtable;
     }
     obj_ctor_3525c8((u8*)&U1B_LIMIT(self)->count);  // obj_ctor_3525c8
-    U1B_LIMIT(self)->gauge.image[0] = 0;
-    U1B_LIMIT(self)->gauge.image[1] = 0;
+    U1B_LIMIT(self)->gauge.field_4 = 0;
+    U1B_LIMIT(self)->gauge.field_8 = 0;
     U1B_LIMIT(self)->gauge.vt = ys_mission2d_vtable;
-    func_00320400((u8*)&U1B_LIMIT(self)->gauge.field_c);
+    func_00320400((u8*)&U1B_LIMIT(self)->gauge.flags_w);
     {
         Sub168* sub = (Sub168*)&U1B_LIMIT(self)->gauge;
         YS__MISSION2D__init((u8*)sub, -1);  // obj_init_28bytes
@@ -2028,7 +2028,7 @@ void limit_gauge_drain(u8* o, f32 x) asm("limit_gauge_drain");
 
 void limit_gauge_drain(u8* o, f32 x) {
     u8* p = (u8*)&U1B_LIMIT(o)->gauge;
-    YS__MISSION_GAUGE__set(((YsLimitGauge*)p)->field_2c + -x * ((YsU1bAbility*)ys_party_get_ability_w1670((u32)U1B_LIMIT(o)->owner))->field_60, p);
+    YS__MISSION_GAUGE__set(((YsMissionGauge*)p)->value + -x * ((YsU1bAbility*)ys_party_get_ability_w1670((u32)U1B_LIMIT(o)->owner))->field_60, p);
 }
 }  // namespace n001b53b0
 
@@ -2245,7 +2245,7 @@ extern void YS__MISSION_GAUGE__deactivate(u8*) asm("YS__MISSION_GAUGE__deactivat
 void YS_LIMIT_close_gauge(u8* a) asm("_ZN2YS5LIMIT11close_gaugeEv");
 /*TARGET 001b5878*/
 void YS_LIMIT_close_gauge(u8* a) asm("_ZN2YS5LIMIT11close_gaugeEv");
-void YS_LIMIT_close_gauge(u8* a) { u32 f = U1B_LIMIT(a)->gauge.field_c & 4; u8* p = (u8*)&U1B_LIMIT(a)->gauge; if (f) YS__MISSION_GAUGE__deactivate(p); }
+void YS_LIMIT_close_gauge(u8* a) { u32 f = U1B_LIMIT(a)->gauge.flags_w & 4; u8* p = (u8*)&U1B_LIMIT(a)->gauge; if (f) YS__MISSION_GAUGE__deactivate(p); }
 }  // namespace n001b5878
 
 // 001b58a8 (was src/anon/tiny.cpp)

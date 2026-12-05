@@ -1,7 +1,72 @@
 #pragma once
 
 #include "../../common/types.h"
-#include "party_obj.h"
+
+#ifndef YS_CHECK_OFFSET
+#define YS_OFFSETOF(T, f) ((u32)&((T*)0)->f)
+#define YS_CHECK_OFFSET(T, f, off) typedef char check_##T##_##f[(YS_OFFSETOF(T, f) == (off)) ? 1 : -1]
+#endif
+
+// Word 0xc of every mission 2d part: bit 0 = part in use.
+union YsMissionPartFlags {
+    u32 word;
+    struct {
+        u32 on : 1;
+        u32 rest : 31;
+    } bits;
+};
+
+// YS::MISSION2D (0x2c bytes, vtable ys_mission2d_vtable): base of the on-screen mission parts
+// (MISSION_TIMER, MISSION_COUNT, MISSION_GAUGE, MISSION_WATCH, COMBOCOUNTER, YS::LIMIT gauge).
+// Old views: Mission2D (unit_001d14e0, now a subclass view), Mission2D320 (unit_00320528),
+// YsMission2dHead (unit_001d7458). Members that views typed differently are unions.
+struct YsMission2D {
+    union {                             // 0x00
+        void* vt;
+        u32 vtbl;                       // stored as a plain word (old Mission2D320::vt_word, YsMission2dHead::vtbl)
+    };
+    union {                             // 0x04 nonzero: the on-screen part exists; set_image output
+        u32 field_4;                    //   (old YsLimitGauge::image[0])
+        void* field_4p;                 //   stored as a pointer in one place (unit_00320528)
+    };
+    u32 field_8;                        // 0x08 (old YsLimitGauge::image[1]); outside a union: unit_00320528's
+                                        //   store order needs its own alias set
+    union {
+        u8 sub_c[0x20];                 // 0x0c sub-object built by func_00320400
+        struct {
+            union {                     // 0x0c 1: in use, 4: shown, 8: warning, 0x10: disabled / do not activate
+                YsMissionPartFlags flags;
+                u32 flags_w;            // plain word (old Mission2D::flags, YsLimitGauge::field_c)
+            };
+            s32 field_10;               // 0x10 -1 = none
+            s32 field_14;               // 0x14
+            s32 max;                    // 0x18 upper clamp of the value, divisor of the gauge ratios
+            s32 field_1c;               // 0x1c
+            u32 field_20;               // 0x20
+            u32 field_24;               // 0x24
+            void* field_28;             // 0x28
+        };
+    };
+};
+YS_CHECK_OFFSET(YsMission2D, field_4, 0x4);
+YS_CHECK_OFFSET(YsMission2D, field_8, 0x8);
+YS_CHECK_OFFSET(YsMission2D, sub_c, 0xc);
+YS_CHECK_OFFSET(YsMission2D, flags, 0xc);
+YS_CHECK_OFFSET(YsMission2D, field_10, 0x10);
+YS_CHECK_OFFSET(YsMission2D, max, 0x18);
+YS_CHECK_OFFSET(YsMission2D, field_28, 0x28);
+typedef char check_YsMission2D_size[(sizeof(YsMission2D) == 0x2c) ? 1 : -1];
+
+// YS::MISSION_GAUGE (0x34 bytes, vtable ys_mission_gauge_vtable): three at YS::MISSION+0x190,
+// one in YS::LIMIT at 0xa8. Old views: YsMissionGauge (unit_001d7458_mission.hpp), YsLimitGauge
+// (unit_001b2780_obj.h, 0x30: it did not cover field_30).
+struct YsMissionGauge : YsMission2D {
+    f32 value;                          // 0x2c current value (SetGauge adds to it)
+    u32 field_30;                       // 0x30 cleared by the YS::MISSION constructor
+};
+YS_CHECK_OFFSET(YsMissionGauge, value, 0x2c);
+YS_CHECK_OFFSET(YsMissionGauge, field_30, 0x30);
+typedef char check_YsMissionGauge_size[(sizeof(YsMissionGauge) == 0x34) ? 1 : -1];
 
 // Memory layout of a YS::MISSION object (the one at D_01d48de8) and of the mission table entry it
 // points at, as seen from mission.cpp. Only the fields mission.cpp touches are named.

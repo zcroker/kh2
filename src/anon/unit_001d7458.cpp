@@ -644,7 +644,7 @@ void YS__MISSION__activate_2d(u8* p) asm("YS__MISSION__activate_2d");
 void YS__MISSION__activate_2d(u8* p) {
     for (s32 i = 0; i < ((YsMissionParts*)p)->part2d_count; i++) {
         u8* o = (u8*)((YsMissionParts*)p)->part2d[i];
-        if (!(((YsMission2dHead*)o)->flags.word & 0x10)) (*(VFn**)o)[1](o);
+        if (!(((YsMission2D*)o)->flags.word & 0x10)) (*(VFn**)o)[1](o);
     }
     ((YsMissionParts*)p)->flags |= 1;
 }
@@ -748,7 +748,7 @@ void YS__MISSION__init_mission2d(u32 a, u32 b, u32 c, u32)
             func_001d16e8(o, d->field_12, p->part2d_count + 3);
         }
     }
-    p->part2d[p->part2d_count++] = (YsMission2dHead*)o;
+    p->part2d[p->part2d_count++] = (YsMission2D*)o;
 }
 } // n001d8190
 

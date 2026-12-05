@@ -1,4 +1,5 @@
 #include "../../common/types.h"
+#include "party_obj.h"
 #include "mission_obj.h"
 
 // YS::MISSION accessors (0x1bb270-0x1bc188): queries and signals on the current mission.

@@ -31,7 +31,7 @@ typedef char check_DkRadarMap_ringB[(offsetof(DkRadarMap, ringB) == 0x770) ? 1 :
 typedef char check_DkRadarMap_yoff[(offsetof(DkRadarMap, yoff) == 0xb74) ? 1 : -1];
 
 struct DkRadar {
-    DkInfoBaseLayout base;  /* 0x000 */
+    DkInfoBase base;  /* 0x000 */
     DkRadarMap map;         /* 0x030 */
     u8 padba8[8];
     f32 scale;              /* 0xbb0 */

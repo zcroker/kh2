@@ -162,17 +162,17 @@ void YS__TUTORIAL_PAUSE__dtor_delete(u8* p) {
     u8* o = p + offsetof(Obj398, inner);
     *(void**)&((Obj398*)p)->vt = D_0034e888;
     *q36 = menu_tutorial_widget_vtable;
-    *(void**)&((Win590*)o)->vt = ys_window_tutorial_vtable;
-    if (o + offsetof(Win398Inner, items2)) {
-        u8* e = o + sizeof(Win398Inner);
-        u8* b = o + offsetof(Win398Inner, items2);
+    *(void**)&((YsWindowBase*)o)->win.vt = ys_window_tutorial_vtable;
+    if (o + offsetof(YsWindowTutorial, items)) {
+        u8* e = o + sizeof(YsWindowTutorial);
+        u8* b = o + offsetof(YsWindowTutorial, items);
         for (;;) {
             if (b == e) break;
-            e -= sizeof(((Win398Inner*)0)->items2[0]);
+            e -= sizeof(((YsWindowTutorial*)0)->items[0]);
             (**(VFn**)e)(e);
         }
     }
-    func_00239870(o + offsetof(Win398Inner, mb78));
+    func_00239870(o + offsetof(YsWindowTutorial, part.seq));
     big_obj_dtor_b(o);
     *q36 = D_003637e0;
     menu__Window__dtor(p);
@@ -198,17 +198,17 @@ void func_0031e460(u8* p) {
     u8* o = p + offsetof(Obj398, inner);
     *(void**)&((Obj398*)p)->vt = D_0034e888;
     *q36 = menu_tutorial_widget_vtable;
-    *(void**)&((Win590*)o)->vt = ys_window_tutorial_vtable;
-    if (o + offsetof(Win398Inner, items2)) {
-        u8* e = o + sizeof(Win398Inner);
-        u8* b = o + offsetof(Win398Inner, items2);
+    *(void**)&((YsWindowBase*)o)->win.vt = ys_window_tutorial_vtable;
+    if (o + offsetof(YsWindowTutorial, items)) {
+        u8* e = o + sizeof(YsWindowTutorial);
+        u8* b = o + offsetof(YsWindowTutorial, items);
         for (;;) {
             if (b == e) break;
-            e -= sizeof(((Win398Inner*)0)->items2[0]);
+            e -= sizeof(((YsWindowTutorial*)0)->items[0]);
             (**(VFn**)e)(e);
         }
     }
-    func_00239870(o + offsetof(Win398Inner, mb78));
+    func_00239870(o + offsetof(YsWindowTutorial, part.seq));
     big_obj_dtor_b(o);
     *q36 = D_003637e0;
     menu__Window__dtor(p);
@@ -254,22 +254,22 @@ void big_obj_dtor_b(u8* p) asm("big_obj_dtor_b");
 void big_obj_dtor_b(u8* p)
 {
     NoTail g;
-    *(void**)&((Win590*)p)->vt = ys_window_base_vtable;
-    if (p != (u8*)-offsetof(Win590, items)) {
-        u8* q = p + sizeof(Win590);
-        u8* a = p + offsetof(Win590, items);
+    *(void**)&((YsWindowBase*)p)->win.vt = ys_window_base_vtable;
+    if (p != (u8*)-offsetof(YsWindowBase, anime)) {
+        u8* q = p + offsetof(YsWindowBase, anime_count);
+        u8* a = p + offsetof(YsWindowBase, anime);
     loop:
         if (a == q) goto done;
-        q -= sizeof(((Win590*)0)->items[0]);
+        q -= sizeof(((YsWindowBase*)0)->anime[0]);
         (**(VFn**)q)(q);
         goto loop;
     }
 done:
-    func_00239870(p + offsetof(Win590, m4b0));
-    func_00239870(p + offsetof(Win590, m350));
-    func_00239870(p + offsetof(Win590, m1e4));
-    *(void**)&((Win590*)p)->seq_vt = D_0034e8a8;
-    YI__SEQUENCE__dtor_base(p + offsetof(Win590, seq_vt));  // set_vtbl_36eb28_then_call
+    func_00239870(p + offsetof(YsWindowBase, tail.seq));
+    func_00239870(p + offsetof(YsWindowBase, turnpage.cursor.seq));
+    func_00239870(p + offsetof(YsWindowBase, turnpage.seq));
+    *(void**)&((YsWindowBase*)p)->frame.vt = D_0034e8a8;
+    YI__SEQUENCE__dtor_base(p + offsetof(YsWindowBase, frame));  // set_vtbl_36eb28_then_call
     YS__WINDOW__dtor_base(p);
 }
 }  // namespace n0031e590

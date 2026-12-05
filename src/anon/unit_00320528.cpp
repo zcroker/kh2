@@ -31,7 +31,7 @@ extern u8 D_003525a8[] asm("D_003525a8");
 extern u8 D_00352588[] asm("D_00352588");
 extern u8 ys_mission_gauge_vtable[] asm("ys_mission_gauge_vtable");
 extern u8 D_00352858[] asm("D_00352858");
-static inline void c320528_B(Mission2D320* p) { p->field_4 = 0; p->field_8 = 0; p->vt = ys_mission2d_vtable; func_00320400(p->sub_c); YS__MISSION2D__init(p, -1); }
+static inline void c320528_B(YsMission2D* p) { p->field_4 = 0; p->field_8 = 0; p->vt = ys_mission2d_vtable; func_00320400(p->sub_c); YS__MISSION2D__init(p, -1); }
 /*TARGET 00320528*/
 // Constructor: zeroes fields, builds the embedded sub-objects at +0xbc, +0xe8 (x3), +0x190 (x3), +0x22c and +0x260.
 // The +0x5c/+0x78/+0x94/+0xb0 and +0x22c members are pointer-typed (their alias set fixes the store order).
@@ -48,14 +48,14 @@ void __sti___11_mission_cpp_fcee223a(MissionObj320* p) {
     p->field_5c = 0;
     *(u32*)(q + 4) = 0;
     p->field_78 = 0;
-    p->sub_bc.vt_word = (u32)ys_mission2d_vtable;
+    p->sub_bc.vtbl = (u32)ys_mission2d_vtable;
     p->field_94 = 0;
     p->field_b0 = 0;
     p->sub_bc.field_8 = 0;
     func_00320400(p->sub_bc.sub_c); YS__MISSION2D__init(q, -1); }
     p->sub_bc.vt = D_003525a8;
     { Mission38_320* q = p->m_e8; s32 i = 2; do { c320528_B(&q->base); q->base.vt = D_00352588; q->field_30 = 0; i--; q++; } while (i != -1); }
-    { Mission34_320* q = p->m_190; s32 i = 2; do { c320528_B(&q->base); q->base.vt = ys_mission_gauge_vtable; q->field_30 = 0; i--; q++; } while (i != -1); }
+    { YsMissionGauge* q = p->m_190; s32 i = 2; do { c320528_B(q); q->vt = ys_mission_gauge_vtable; q->field_30 = 0; i--; q++; } while (i != -1); }
     u8* q;
     q = (u8*)&p->sub_22c;
     p->sub_22c.field_8 = 0; *(void**)(q + 4) = 0; p->sub_22c.vt = ys_mission2d_vtable; func_00320400(p->sub_22c.sub_c); YS__MISSION2D__init(q, -1); p->sub_22c.vt = D_00352858;

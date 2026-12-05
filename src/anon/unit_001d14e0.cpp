@@ -91,7 +91,7 @@ void YS__MISSION2D__init(s32* p, s32 a1) asm("YS__MISSION2D__init");
 void YS__MISSION2D__init(s32* p, s32 a1) {
     Mission2D* m = (Mission2D*)p;
     m->field_10 = a1;
-    m->flags = 1;
+    m->flags_w = 1;
     m->field_4 = 0;
     m->max = 0;
     m->field_28 = 0;
@@ -115,15 +115,15 @@ void YS__MISSION2D__set_param(u8* a0, u32 a1, u32 a2, u32 a3) {
     m->max = t6;
 
     if (t7 != 0) {
-        u32 v = m->flags;
+        u32 v = m->flags_w;
         v |= 2;
-        m->flags = v;
+        m->flags_w = v;
         return;
     }
 
-    u32 v = m->flags;
+    u32 v = m->flags_w;
     v &= 0xFFFFFFFD;
-    m->flags = v;
+    m->flags_w = v;
 }
 }  // namespace n001d1698
 
@@ -143,9 +143,9 @@ namespace n001d16f8 {
 void func_001d16f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001d16f8jjjj");
 void func_001d16f8(u32 a0, u32 a1, u32 a2, u32 a3) {
     Mission2D* m = (Mission2D*)a0;
-    u32 t = m->flags;
+    u32 t = m->flags_w;
     t |= 0x0004u;
-    m->flags = t;
+    m->flags_w = t;
 }
 }  // namespace n001d16f8
 
@@ -157,9 +157,9 @@ void YS__MISSION2D__clear_flag4(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    u32 v = m->flags;
+    u32 v = m->flags_w;
     v &= (u32)((s32)-5);
-    m->flags = v;
+    m->flags_w = v;
 }
 }  // namespace n001d1708
 
@@ -175,7 +175,7 @@ void YS__MISSION2D__send_signal(u8* a0, u32 a1) {
         return;
     }
 
-    u32 t7 = m->flags;
+    u32 t7 = m->flags_w;
     t7 = t7 & 4;
     if (t7 == 0) {
         return;
@@ -214,7 +214,7 @@ void func_001d17b0(u32 a0) {
     }
 
     if (YS__MISSION_GAUGE__is_past_warning() != 0) {
-        if ((m->flags & 8u) != 0) {
+        if ((m->flags_w & 8u) != 0) {
             return;
         }
         u32* vt = *(u32**)s0;
@@ -222,7 +222,7 @@ void func_001d17b0(u32 a0) {
         return;
     }
 
-    if ((m->flags & 8u) == 0) {
+    if ((m->flags_w & 8u) == 0) {
         return;
     }
 
@@ -237,15 +237,15 @@ void SOUND__createSe(void*) asm("SOUND__createSe");
 void YS__MISSION2D__set_warning(u8* a0) asm("YS__MISSION2D__set_warning");
 void YS__MISSION2D__set_warning(u8* a0) {
     Mission2D* m = (Mission2D*)a0;
-    u32 f = m->flags;
+    u32 f = m->flags_w;
     if (!(f & 4)) goto set;
     if (f & 8) goto set;
     {
         void* q = m->field_28;
-        if (q) { SOUND__createSe(q); f = m->flags; }
+        if (q) { SOUND__createSe(q); f = m->flags_w; }
     }
 set:
-    m->flags = f | 8;
+    m->flags_w = f | 8;
 }
 }  // namespace n001d1820
 
@@ -384,7 +384,7 @@ void func_001d1a50(u32 a0) {
         m->figure = YS__MATH__GetFigure(m->max);
     }
 
-    u32 f = m->flags;
+    u32 f = m->flags_w;
     u32 arg3 = f & 2u;
     arg3 = (0u < arg3);
 
@@ -400,7 +400,7 @@ void func_001d1a50(u32 a0) {
 
     m->field_30 = v;
 
-    if ((m->flags & 8u) != 0) {
+    if ((m->flags_w & 8u) != 0) {
         func_00150610(v);
     }
 }
@@ -494,10 +494,10 @@ void YS__MISSION_COUNT__reset_warning(u8* a0) {
     if (t7 != 0) {
         dk__COUNTER__releaseAlert(t7);
     }
-    u32 t7v = ((Mission2D*)s0)->flags;
+    u32 t7v = ((Mission2D*)s0)->flags_w;
     u32 t6 = 0xFFFFFFF7;
     t7v = t7v & t6;
-    ((Mission2D*)s0)->flags = t7v;
+    ((Mission2D*)s0)->flags_w = t7v;
 }
 }  // namespace n001d1c28
 
@@ -634,10 +634,10 @@ void YS__MISSION_GAUGE__reset_warning(u8* a0) {
     if (t7 != 0) {
         dk__MISSION_GAUGE__releaseAlert(t7);
     }
-    u32 t7v = ((Mission2D*)s0)->flags;
+    u32 t7v = ((Mission2D*)s0)->flags_w;
     u32 t6 = 0xFFFFFFF7;
     t7v = t7v & t6;
-    ((Mission2D*)s0)->flags = t7v;
+    ((Mission2D*)s0)->flags_w = t7v;
 }
 }  // namespace n001d1e88
 
@@ -879,7 +879,7 @@ namespace n001d2210 {
 void u_call4_001d2210(u32, u32, u32, u32) asm("_Z16u_call4_001d2210jjjj");
 void u_call4_001d2210(u32 a0, u32, u32, u32) {
     u8* p = (u8*)a0;
-    if (((Mission2D*)p)->flags & 4) {
+    if (((Mission2D*)p)->flags_w & 4) {
         (*(void (**)(void*))(*(u8**)p + 8))(p);
     }
 }

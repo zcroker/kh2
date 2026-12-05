@@ -889,7 +889,7 @@ void YS__trap_limit_effect_start_bind(u32* p) {
 namespace n0018ff28 {
 void func_0018ff28(BD_VALUE* bd) asm("func_0018ff28");
 void func_0018ff28(BD_VALUE* bd) {
-    bd[0].f = ((YsLimit*)bd[0].p)->gauge.field_2c;
+    bd[0].f = ((YsLimit*)bd[0].p)->gauge.value;
 }
 }  // namespace n0018ff28
 
