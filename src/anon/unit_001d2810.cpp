@@ -310,12 +310,12 @@ void YS__ACTION_LM_DOLPHIN__control(void* a0, Obj1d2* o) {
 
 // ---- 001d2e28 from src/anon/tiny_auto80_queue.cpp
 namespace n001d2e28 {
-extern u8  D_00350000 asm("D_00350000");
+extern u8 ys_pref_player asm("ys_pref_player");
 void kn__MotionPrototype0__calcLimitValue(u32, u32, f32, f32) asm("_Z36kn__MotionPrototype0__calcLimitValuejjff");
 void* YS__ACTION_LM_DOLPHIN__calc_movement(void* a0, u32 a1, u32 a2) asm("_Z36YS__ACTION_LM_DOLPHIN__calc_movementPvjj");
 void* YS__ACTION_LM_DOLPHIN__calc_movement(void* a0, u32 a1, u32 a2) {
     (void)a1;
-    u8* t6 = *(u8**)((u8*)&D_00350000 + 8496u);
+    u8* t6 = *(u8**)&ys_pref_player;
     f32 f12 = *(f32*)(t6 + 236);
     kn__MotionPrototype0__calcLimitValue(a0, a2, f12, f12);
     return a0;

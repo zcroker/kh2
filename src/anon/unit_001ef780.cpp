@@ -628,9 +628,9 @@ void pppScaleLoop(PObj* obj, PAddArg* arg, PAddDesc* desc)
 
 // 001f0400 (was src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n001f0400 {
+extern u8 ppp_cur_pobj asm("ppp_cur_pobj");
 u32 sceVu0MulMatrix(u32, u32, u32, u32) asm("_Z15sceVu0MulMatrixjjjj");
 extern u8 D_01d9e900 asm("D_01d9e900");
-extern u8 D_01da0000 asm("D_01da0000");
 /*TARGET 001f0400*/
 // 0x001eb2a0: definition moved into src/anon/unit_001e8ac8.cpp
 
@@ -638,7 +638,7 @@ u32 pppDrawMatrixLoop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17pppDrawMatrixLoop
 // 0x001eb2a0: definition moved into src/anon/unit_001e8ac8.cpp
 
 u32 pppDrawMatrixLoop(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return sceVu0MulMatrix(((u32)(((u32)(*(u32*)((u32)((u32)&D_01da0000) - 6424u)))) + 80u), (u32)&D_01d9e900, ((u32)(((u32)(*(u32*)((u32)((u32)&D_01da0000) - 6424u)))) + 16u), a3);
+    return sceVu0MulMatrix(((u32)(((u32)(*(u32*)&ppp_cur_pobj))) + 80u), (u32)&D_01d9e900, ((u32)(((u32)(*(u32*)&ppp_cur_pobj))) + 16u), a3);
 }
 }  // namespace n001f0400
 

@@ -368,6 +368,7 @@ void func_0020cda8(u8* base, u8* c) {
 
 // 0020cdf0 (was src/anon/auto80_199_queue.cpp)
 namespace n0020cdf0 {
+extern u8 ppp_data_header asm("ppp_data_header");
 /*TARGET 0020cdf0*/
 void pppRyjMegaBirthModelFilterDes(u32 a0, u32 a1) asm("_Z29pppRyjMegaBirthModelFilterDesjj");
 void pppRyjMegaBirthModelFilterDes(u32 a0, u32 a1) {
@@ -378,13 +379,13 @@ void pppRyjMegaBirthModelFilterDes(u32 a0, u32 a1) {
 
     u32 p0 = *(u32*)((PppObj*)s0)->work;
     if (p0 != 0) {
-        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p0);
+        pppFree(*(u32*)&ppp_data_header, p0);
         *(u32*)((PppObj*)s0)->work = 0;
     }
 
     u32 p1 = (u32)((PppMbEmit*)s1)->work;
     if (p1 != 0) {
-        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p1);
+        pppFree(*(u32*)&ppp_data_header, p1);
         ((PppMbEmit*)s1)->work = 0;
     }
 }
@@ -392,16 +393,17 @@ void pppRyjMegaBirthModelFilterDes(u32 a0, u32 a1) {
 
 // 0020ce60 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0020ce60 {
-extern u8  D_00350000 asm("D_00350000");
+extern u8 D_00354680 asm("D_00354680");
+extern u8 D_00354684 asm("D_00354684");
 // vec3_length
 extern "C" void megabirth_user_ctrl_draw_shapes(...) asm("megabirth_user_ctrl_draw_shapes");
 /*TARGET 0020ce60*/
 void pppRyjDrawMegaBirthUserCtrl(u32 a0, u8* a1) asm("_Z27pppRyjDrawMegaBirthUserCtrljPh");
 void pppRyjDrawMegaBirthUserCtrl(u32 a0, u8* a1) {
     (void)a0;
-    if (*(s32*)((u8*)&D_00350000 + 18048u) != 0) {
+    if (*(s32*)&D_00354680 != 0) {
         u8* t5 = a1;
-        if (*(s32*)((u8*)&D_00350000 + 18052u) > 0) {
+        if (*(s32*)&D_00354684 > 0) {
             megabirth_user_ctrl_draw_shapes(((PppMbUserCtrlIn*)t5)->field_4, (u32)((PppMbUserCtrlIn*)a1)->field_8, ((PppMbUserCtrlIn*)a1)->field_10, ((PppMbUserCtrlIn*)t5)->field_11);
         }
     }
@@ -420,13 +422,15 @@ void func_0020ceb0(void) {
 
 // 0020ced0 (was src/anon/auto80_199_queue.cpp)
 namespace n0020ced0 {
+extern u8 D_00354688 asm("D_00354688");
+extern u8 D_0035468c asm("D_0035468c");
 /*TARGET 0020ced0*/
 void pppRyjDrawMegaBirthUserCtrl2(u32 a0, u32 a1) asm("_Z28pppRyjDrawMegaBirthUserCtrl2jj");
 void pppRyjDrawMegaBirthUserCtrl2(u32 a0, u32 a1) {
     (void)a0;
     u32 s0 = a1;
-    if (*(s32*)(D_00350000 + 18056) != 0) {
-        if (*(s32*)(D_00350000 + 18060) > 0) {
+    if (*(s32*)&D_00354688 != 0) {
+        if (*(s32*)&D_0035468c > 0) {
             u32 a2 = ((PppMbUserCtrl2In*)s0)->field_18;
             u32 a3 = ((PppMbUserCtrl2In*)s0)->field_19;
             megabirth_user_ctrl2_draw_models(((PppMbUserCtrl2In*)s0)->field_10, (u32)((PppMbUserCtrl2In*)s0)->field_14, a2, a3);

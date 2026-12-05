@@ -34,6 +34,26 @@ namespace worldmap { namespace Gumi { u32 getCourse(); } }
 extern u8 D_0032d7c0;
 extern u8 D_001b8520;
 namespace YS {
+extern u8 D_0035dadc;
+extern u8 D_0035dae0;
+extern u8 D_0035dae4;
+extern u8 D_0035db10;
+extern u8 D_0035de27;
+extern u8 D_0035de30;
+extern u8 D_0035de34;
+extern u8 D_0035de38;
+extern u8 D_0035de3c;
+extern u8 D_0035de5c;
+extern u8 D_0035de54;
+extern u8 D_003710d0;
+extern u8 D_0035de2c;
+extern u8 D_0035e370;
+extern u8 yi_mcard_command_table;
+extern u8 D_00351604;
+extern u8 D_00351608;
+extern u8 D_00351ec0;
+extern u8 D_00351eb8;
+extern u8 D_00351ec8;
     namespace SELECTOR { void ResetPauseMode(s32); }
     namespace EVENT { void ControlOn(); void ControlOff(); }
 }
@@ -110,7 +130,6 @@ extern u8  D_002c53c8;
 extern u8  D_001384d0;
 extern u8  D_001dda78;
 extern u8  D_001ddb30;
-extern u8  D_00220000;
 extern u8  D_00263db0;
 extern u8  D_0026dd40;
 extern u8  D_0032f064;
@@ -118,7 +137,6 @@ extern u32 D_0032fae4[];
 extern u8  D_0032fcc9;
 extern u32 D_0033caf0;
 extern u32 D_0033caf4;
-extern u32 D_00340000;
 extern f32 D_00340ebc;
 extern f32 D_00340ec0;
 extern f32 D_00340ec8[];
@@ -150,7 +168,6 @@ extern u8  D_0034c770;
 extern u8  D_0034c771;
 extern u32 D_0034c774;
 extern u32 D_0034c778;
-extern u8  D_00350000;
 extern u32 D_00350470;
 extern u32 D_00350748;
 extern u32 D_00350790;
@@ -240,7 +257,6 @@ extern u16 D_0035f32a;
 extern void* D_0035f338;
 extern void* D_0035f34c;
 extern void* menu_cursor_sel;
-extern u8  D_00360000;
 extern u8  D_00361899;
 extern u32 D_00361a50;
 extern u32 D_00361fb0;
@@ -254,7 +270,6 @@ extern u8 D_01c6053c;
 extern u8 D_01c60540;
 extern u8  D_0036e448;
 extern u8 D_0036e648;
-extern u32 D_00370000;
 extern u8  D_003717e8;
 extern u8  D_00371ad8;
 extern u8  D_00371af0;
@@ -285,7 +300,6 @@ extern u32 D_01d5ba68;
 extern u8* sys_sumn;
 extern u32 D_01d9e348;
 extern u32 ppp_data_header;
-extern u8  D_01da0000;
 extern u8* D_01dad938;
 extern u8* D_01dad960;
 extern u32 D_01dae680;
@@ -10108,8 +10122,8 @@ void sa__MUSICAL__setSuccess();  // 0x00224828: definition moved into src/anon/u
 s32 musical_update_max_combo();  // 0x00224890: definition moved into src/anon/unit_00224780.cpp
 
 void duplicate_unplaced_00224950(u32 a0) {
-    *(u8*)((u8*)&D_00360000 - 9508u) = 1;
-    *(u32*)((u8*)&D_00360000 - 9504u) = a0;
+    *(u8*)&D_0035dadc = 1;
+    *(u32*)&D_0035dae0 = a0;
 }
 
 void func_00224b88(u32 a0);  // 0x00224b88: definition moved into src/anon/unit_00224780.cpp
@@ -10126,14 +10140,14 @@ u32 duplicate_unplaced_00225640(u32 a0, u32 a1, u32 a2) {
     u32 s16 = a2;
     u32 s17 = a1;
     u32 v = func_00227818(a0);
-    u32 r = sa__EVENT_ALLOC__alloc(*(u32*)((u8*)&D_00360000 - 9500u), v, s16);
+    u32 r = sa__EVENT_ALLOC__alloc(*(u32*)&D_0035dae4, v, s16);
     return sa__READ_WK__set_buffer(r, s17, s16);
 }
 
 extern "C" void read_wk_clear(...);
 extern "C" u32 func_00225a30(...);
 void duplicate_unplaced_00225690(u8* a0) {
-    event_heap_free(*(u32*)((u8*)&D_00360000 - 9500u), ((Ta80ReadWk*)a0)->buffer);
+    event_heap_free(*(u32*)&D_0035dae4, ((Ta80ReadWk*)a0)->buffer);
     read_wk_clear((u32)a0);
 }
 
@@ -10142,17 +10156,17 @@ s32 sa__EVENT__is_waiting_cache_flush();  // 0x00225a68: definition moved into s
 void read_wk_loaded_cb(u32 a0, u32 a1, u8* a2);  // 0x00226030: definition moved into src/anon/unit_00224780.cpp
 
 void duplicate_unplaced_00226a78() {
-    *(u32*)((u8*)&D_00360000 - 9456u) = 0;
-    *(u8*)((u8*)&D_00360000 - 8665u) = 0;
-    *(u32*)((u8*)&D_00360000 - 8656u) = 0;
-    *(u32*)((u8*)&D_00360000 - 8652u) = 0;
-    *(u32*)((u8*)&D_00360000 - 8648u) = 0;
-    *(u32*)((u8*)&D_00360000 - 8644u) = 0;
+    *(u32*)&D_0035db10 = 0;
+    *(u8*)&D_0035de27 = 0;
+    *(u32*)&D_0035de30 = 0;
+    *(u32*)&D_0035de34 = 0;
+    *(u32*)&D_0035de38 = 0;
+    *(u32*)&D_0035de3c = 0;
 }
 
 void duplicate_unplaced_00226f78(u32 a0) {
-    *(u32*)((u8*)&D_00360000 - 8612u) = a0;
-    *(u8*)((u8*)&D_00360000 - 8620u) = 1;
+    *(u32*)&D_0035de5c = a0;
+    *(u8*)&D_0035de54 = 1;
 }
 
 u8* find_loaded_read_wk(u32 a0, u32 a1);  // 0x00227bd8: definition moved into src/anon/unit_00224780.cpp
@@ -10193,7 +10207,7 @@ void sa__MUSICAL_TARGET__update(u8* a0);  // 0022b5f0: moved to src/sasa/musical
 
 u32 duplicate_unplaced_0022b7f0() {
     u32 s0 = (u32)D_01dad938;
-    sprintf(s0, (u32)(D_00370000 + 4408), *(u32*)(D_00340000 - 13580));
+    sprintf(s0, (u32)(((u8*)&D_003710d0 + 104)), *(u32*)&D_0033caf4);
     strlen(s0);  // strlen
     return s0;
 }
@@ -10204,7 +10218,7 @@ void func_0022beb0(u8* a0);  // 0022beb0: moved to src/sasa/event_countdown.cpp 
 
 u32 duplicate_unplaced_0022c4b8(u32 a0) {
     u32 s0 = (u32)D_01dad960;
-    sprintf(s0, (u32)(D_00370000 + 4496), *(u32*)(D_00340000 - 13580), a0);
+    sprintf(s0, (u32)(((u8*)&D_003710d0 + 192)), *(u32*)&D_0033caf4, a0);
     strlen(s0);  // strlen
     return s0;
 }
@@ -10265,9 +10279,9 @@ f32 vec4_dot(f32* a0, f32* a1);  // 0x0022f8f0: definition moved into src/anon/u
 void event_voice_play(u32* a0);  // 0x002326d0: definition moved into src/anon/unit_00231500.cpp
 
 void duplicate_unplaced_00232718() {
-    s32 t6 = *(s32*)((u8*)&D_00360000 - 8660u) - 1;
+    s32 t6 = *(s32*)&D_0035de2c - 1;
     t6 = (t6 < 0) ? 0 : t6;
-    *(s32*)((u8*)&D_00360000 - 8660u) = t6;
+    *(s32*)&D_0035de2c = t6;
 }
 
 void sa__EVENT__set_bin_seq_bgse(u8* a0);  // 0x00232d60: definition moved into src/anon/unit_00231500.cpp
@@ -10275,8 +10289,8 @@ void sa__EVENT__set_bin_seq_bgse(u8* a0);  // 0x00232d60: definition moved into 
 u32 event_motion_wk_find(u32 a0);  // 0x00232e18: definition moved into src/anon/unit_00231500.cpp
 
 void duplicate_unplaced_00236148() {
-    u32 idx = *(u32*)((u8*)&D_00360000 - 7312u);
-    void (*fn)() = *(void (**)())((u8*)&D_00360000 - 7296u + (idx << 2));
+    u32 idx = *(u32*)&D_0035e370;
+    void (*fn)() = *(void (**)())(((u8*)&yi_mcard_command_table) + (idx << 2));
     fn();
 }
 
@@ -12207,7 +12221,7 @@ void duplicate_unplaced_001b3bb8(u8* a0) {
     u8* s0 = a0;
     YS__BTLOBJ__ctor_base((u32)s0);
     u32 v = ((Ta80YsObj*)s0)->flags_58c;
-    u32 p = (u32)((u8*)&D_00350000 + 4352u);
+    u32 p = (u32)((u8*)&D_00351100);
     ((Ta80YsObj*)s0)->field_aec = 0;
     v |= 2;
     ((Ta80YsObj*)s0)->vtbl = p;
@@ -12341,8 +12355,8 @@ u32 func_001c16f0(u32* a0, u32* a1);
 void YS__ACTION_GLIDE__start(void* a0, u8* a1);  // 0x001c3ca8: definition moved into src/anon/unit_001c2b58.cpp
 
 u32 duplicate_unplaced_001c4170() {
-    u32 a = *(u32*)((u8*)&D_00350000 + 5636u);
-    u32 b = *(u32*)((u8*)&D_00350000 + 5640u);
+    u32 a = *(u32*)&D_00351604;
+    u32 b = *(u32*)&D_00351608;
     return a - b;
 }
 
@@ -12356,14 +12370,14 @@ void duplicate_unplaced_001c6c60(u8* a0) {
 // 0x1c7ea8: moved to src/anon/unit_001c7bc8.cpp
 
 void duplicate_unplaced_001c8710() {
-    func_001c8d80((u8*)&D_00350000 + 7872u, 3);
+    func_001c8d80(((u8*)&D_00351ec0), 3);
     func_0014c9d8(16);
     YS__MISSION__set_flags528(1);
     YS__OBJ__StopAllByType(2, 0xFFF7FFDC);
 }
 
 void duplicate_unplaced_001c8750() {
-    func_001c8d98((u8*)&D_00350000 + 7872u, 3);
+    func_001c8d98(((u8*)&D_00351ec0), 3);
     func_0014c9f0(16);
     YS__MISSION__clear_flags528(1);
     YS__OBJ__StopEndAll(2);
@@ -12374,9 +12388,9 @@ void duplicate_unplaced_001c8750() {
 // 001c8db8 YS::MUTEX::is_lock: moved to src/yasui/libys/mutex.cpp (linked unit).
 
 void duplicate_unplaced_001c8de0() {
-    *(u32*)((u8*)&D_00350000 + 7864u) = 0;
-    *(u32*)((u8*)&D_00350000 + 7872u) = 0;
-    *(u32*)((u8*)&D_00350000 + 7880u) = 0;
+    *(u32*)&D_00351eb8 = 0;
+    *(u32*)&D_00351ec0 = 0;
+    *(u32*)&D_00351ec8 = 0;
 }
 
 void YS__DARKNESS__Init();  // 0x001c8e90: definition moved into src/anon/unit_001c8e80.cpp

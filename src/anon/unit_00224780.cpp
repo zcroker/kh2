@@ -100,7 +100,6 @@ void sa__MUSICAL__setSuccessNg(void) {
 
 // 00224828 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00224828 {
-extern u8  D_00360000 asm("D_00360000");
 /*TARGET 00224828*/
 void sa__MUSICAL__setSuccess() asm("_Z23sa__MUSICAL__setSuccessv");
 void sa__MUSICAL__setSuccess() {
@@ -163,7 +162,6 @@ u32 musical_max_combo_ptr(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00224890 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00224890 {
-extern u8  D_00360000 asm("D_00360000");
 /*TARGET 00224890*/
 s32 musical_update_max_combo() asm("_Z24musical_update_max_combov");
 s32 musical_update_max_combo() {
@@ -189,7 +187,6 @@ void sa__MUSICAL__clearCombo(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002248d0 (was src/anon/tiny_wrappers_more80_relaxed.cpp)
 namespace n002248d0 {
 u32 musical_update_max_combo(u32, u32, u32, u32) asm("_Z24musical_update_max_combojjjj");
-extern u8 D_00360000 asm("D_00360000");
 /*TARGET 002248d0*/
 // 001ac7c8: moved to src/anon/unit_001abb28.cpp
 
@@ -496,7 +493,7 @@ void func_00224b88(u32 a0) {
 
 // 00224bd0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00224bd0 {
-extern u8  D_00220000 asm("D_00220000");
+void func_00224b88(u32 a0) asm("_Z13func_00224b88j");
 u32 musical_end_flag_get(...) asm("musical_end_flag_get");
 u32 func_00224e90(...) asm("func_00224e90");
 // 001a7530: static initialiser, now made by gcc in src/anon/unit_001a6a10.cpp
@@ -509,7 +506,7 @@ void func_00224bd0() {
         return;
     }
     if (musical_end_flag_get() != 0) {  // get_global_byte_36dad5
-        func_00102c18(1, 14990, (u32)((u8*)&D_00220000 + 19336u));
+        func_00102c18(1, 14990, (u32)&func_00224b88);
     }
 }
 }  // namespace n00224bd0
@@ -774,7 +771,7 @@ void func_002251c8(u32 a0) {
 
 // 00225208 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00225208 {
-extern u8  D_00220000 asm("D_00220000");
+void sa__VIEWER__hideAllTask(BD_VALUE* bd) asm("_Z23sa__VIEWER__hideAllTaskP8BD_VALUE");
 // 001a7530: static initialiser, now made by gcc in src/anon/unit_001a6a10.cpp
 
 extern "C" u32 func_00102c18(...) asm("func_00102c18");
@@ -785,7 +782,7 @@ void func_00225208() {
     if (func_00242ea8() != 0) {
         u32 a0 = 1;
         u32 a1 = 0x00017318;
-        u32 a2 = (u32)((u8*)&D_00220000 + 21064u);
+        u32 a2 = (u32)&sa__VIEWER__hideAllTask;
         func_00102c18(a0, a1, a2);
     }
 }
@@ -990,7 +987,6 @@ void sa__EVENT__initBgmMemory() {
 
 // 002255f0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002255f0 {
-extern u8  D_00360000 asm("D_00360000");
 u32 func_00170c00(...) asm("func_00170c00");
 u32 func_00106420(...) asm("func_00106420");
 /*TARGET 002255f0*/
@@ -1211,7 +1207,6 @@ u32 func_00225a30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 
 // 00225a68 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00225a68 {
-extern u8  D_00360000 asm("D_00360000");
 u32 func_00225a30(...) asm("func_00225a30");
 /*TARGET 00225a68*/
 s32 sa__EVENT__is_waiting_cache_flush() asm("_Z33sa__EVENT__is_waiting_cache_flushv");
@@ -1517,7 +1512,6 @@ void event_heap_free(void* a0, void* p) {
 
 // 00226030 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00226030 {
-extern u8  D_00360000 asm("D_00360000");
 /*TARGET 00226030*/
 void read_wk_loaded_cb(u32 a0, u32 a1, u8* a2) asm("_Z17read_wk_loaded_cbjjPh");
 void read_wk_loaded_cb(u32 a0, u32 a1, u8* a2) {
@@ -2265,7 +2259,6 @@ void sa__EVENT__request_end(u8 v) {
 // 00226ea0 (was src/anon/tiny_wrappers_more80_relaxed.cpp)
 namespace n00226ea0 {
 u32 sa__EVENT__event_end_sub(u32, u32, u32, u32) asm("_Z24sa__EVENT__event_end_subjjjj");
-extern u8 D_00360000 asm("D_00360000");
 /*TARGET 00226ea0*/
 u32 event_end_now(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13event_end_nowjjjj");
 u32 event_end_now(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2881,7 +2874,6 @@ Ent* sa__EVENT__get_read_wk_by_name_sub(const char* name, u32 type, const char* 
 
 // 00227bd8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00227bd8 {
-extern u8  D_00360000 asm("D_00360000");
 /*TARGET 00227bd8*/
 u8* find_loaded_read_wk(u32 a0, u32 a1) asm("_Z19find_loaded_read_wkjj");
 u8* find_loaded_read_wk(u32 a0, u32 a1) {
@@ -2982,7 +2974,6 @@ E40* event_idx_find_by_id(s32 id) {
 
 // 00227d10 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00227d10 {
-extern u8  D_00360000 asm("D_00360000");
 u32 func_00227d10(...) asm("func_00227d10");
 /*TARGET 00227d10*/
 u8* func_00227d10(u32 a0) asm("_Z13func_00227d10j");
@@ -3004,7 +2995,6 @@ u8* func_00227d10(u32 a0) {
 
 // 00227d58 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00227d58 {
-extern u8  D_00360000 asm("D_00360000");
 /*TARGET 00227d58*/
 u8* event_idx_find_data(u32 a0) asm("_Z19event_idx_find_dataj");
 u8* event_idx_find_data(u32 a0) {
@@ -3327,7 +3317,6 @@ u32 sa__EVENT__isTT(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a0; (void)a1; (void)a2;
 
 // 002283f8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002283f8 {
-extern u8  D_00360000 asm("D_00360000");
 /*TARGET 002283f8*/
 s32 sa__EVENT__getRestFrame() asm("_Z23sa__EVENT__getRestFramev");
 s32 sa__EVENT__getRestFrame() {

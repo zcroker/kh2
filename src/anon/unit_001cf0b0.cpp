@@ -998,12 +998,12 @@ void INDICATION_disable(u8* p) {
 
 // ---- 001d0820 from src/anon/tiny_auto80_queue.cpp
 namespace n001d0820 {
-extern u8  D_00350000 asm("D_00350000");
+extern u8 ys_player asm("ys_player");
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 u32 YS__MICKEY__IsExist() asm("_Z19YS__MICKEY__IsExistv");
 u32 YS__MICKEY__IsExist() {
     u32 s1 = 0;
-    u8* s0 = *(u8**)((u8*)&D_00350000 - 5816u);
+    u8* s0 = *(u8**)&ys_player;
     if (YS__OBJ__is_exist(s0) != 0) {
         u32 t6 = U1CF_PL(s0)->flags_588;
         u32 t7 = 0x02000000;

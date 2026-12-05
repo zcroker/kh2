@@ -1510,9 +1510,9 @@ void pppChrXSclXYZMatrix(u32 a0, f32* a1) {
 
 // 001eb2a0 (was src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n001eb2a0 {
+extern u8 ppp_cur_pobj asm("ppp_cur_pobj");
 u32 sceVu0MulMatrix(u32, u32, u32, u32) asm("_Z15sceVu0MulMatrixjjjj");
 extern u8 D_01d9e900 asm("D_01d9e900");
-extern u8 D_01da0000 asm("D_01da0000");
 /*TARGET 001eb2a0*/
 // 0x001d9ad8: definition moved into src/anon/unit_001d7458.cpp
 
@@ -1528,7 +1528,7 @@ u32 pppDrawMatrix(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13pppDrawMatrixjjjj");
 // 001e0670: moved to src/anon/unit_001e0398.cpp
 
 u32 pppDrawMatrix(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return sceVu0MulMatrix(((u32)(((u32)(*(u32*)((u32)((u32)&D_01da0000) - 6424u)))) + 80u), (u32)&D_01d9e900, ((u32)(((u32)(*(u32*)((u32)((u32)&D_01da0000) - 6424u)))) + 16u), a3);
+    return sceVu0MulMatrix(((u32)(((u32)(*(u32*)&ppp_cur_pobj))) + 80u), (u32)&D_01d9e900, ((u32)(((u32)(*(u32*)&ppp_cur_pobj))) + 16u), a3);
 }
 }  // namespace n001eb2a0
 

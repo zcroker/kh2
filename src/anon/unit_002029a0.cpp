@@ -24,7 +24,7 @@ void func_00202978(u8* base, u8* c) {
 
 // 002029a0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002029a0 {
-extern u8  D_01da0000 asm("D_01da0000");
+extern u8 ppp_data_header asm("ppp_data_header");
 // alloc_aligned16
 extern "C" void pppFree(...) asm("pppFree");
 /*TARGET 002029a0*/
@@ -33,7 +33,7 @@ void pppRyjDrawShipolyDes(u32 a0, u8* a1) {
     n00202978::StG* s0 = (n00202978::StG*)(a0 + ((PppPrgCtx*)a1)->off[2] + 160);
     u32 v = (u32)s0->key;
     if (v != 0) {
-        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), v);
+        pppFree(*(u32*)&ppp_data_header, v);
         s0->key = 0;
     }
 }

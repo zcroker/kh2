@@ -338,10 +338,10 @@ void YS__LIGHTCYCLE__request(u32 a0, u32 a1, u32 a2) {
 
 // ---- 001cecc8 from src/anon/tiny_auto80_queue.cpp
 namespace n001cecc8 {
-extern u8  D_00350000 asm("D_00350000");
+extern u8 D_003521d0 asm("D_003521d0");
 u32 YS__LIGHTCYCLE__get_request_arg() asm("_Z31YS__LIGHTCYCLE__get_request_argv");
 u32 YS__LIGHTCYCLE__get_request_arg() {
-    LightCycle* v0 = *(LightCycle**)((u8*)&D_00350000 + 8656u);
+    LightCycle* v0 = *(LightCycle**)&D_003521d0;
     s32 t6;
     s32 t7;
 

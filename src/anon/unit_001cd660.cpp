@@ -501,41 +501,41 @@ u32 offset_table_get_or_default(u32 a0, u32 a1, u32 a2, u32) {
 
 // ---- 0x1ce2d8
 namespace n001ce2d8 {
+extern u8 D_01d5b9d0 asm("D_01d5b9d0");
 u32 offset_table_get_or_default(u32, u32, u32, u32) asm("_Z27offset_table_get_or_defaultjjjj");
-extern u8 D_01d60000 asm("D_01d60000");
 u32 YS__PREF__Player(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16YS__PREF__Playerjjjj");
 u32 YS__PREF__Player(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return offset_table_get_or_default(((u32)(*(u32*)((u32)((u32)&D_01d60000) - 17968u))), a0, 0x00000001u, a3);
+    return offset_table_get_or_default(((u32)(*(u32*)&D_01d5b9d0)), a0, 0x00000001u, a3);
 }
 }  // namespace n001ce2d8
 
 // ---- 0x1ce300
 namespace n001ce300 {
+extern u8 D_01d5b9d4 asm("D_01d5b9d4");
 u32 offset_table_get_or_default(u32, u32, u32, u32) asm("_Z27offset_table_get_or_defaultjjjj");
-extern u8 D_01d60000 asm("D_01d60000");
 u32 to_1ce2a0_index_minus1(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22to_1ce2a0_index_minus1jjjj");
 u32 to_1ce2a0_index_minus1(u32 a0, u32 a1, u32 a2, u32 a3) {                           
-    return offset_table_get_or_default(((u32)(*(u32*)((u32)((u32)&D_01d60000) - 17964u))), ((u32)(a0) - 1u), 0x00000000u, a3);
+    return offset_table_get_or_default(((u32)(*(u32*)&D_01d5b9d4)), ((u32)(a0) - 1u), 0x00000000u, a3);
 }
 }  // namespace n001ce300
 
 // ---- 0x1ce328
 namespace n001ce328 {
+extern u8 D_01d5b9d8 asm("D_01d5b9d8");
 u32 offset_table_get_or_default(u32, u32, u32, u32) asm("_Z27offset_table_get_or_defaultjjjj");
-extern u8 D_01d60000 asm("D_01d60000");
 u32 YS__PREF__Party(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15YS__PREF__Partyjjjj");
 u32 YS__PREF__Party(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return offset_table_get_or_default(((u32)(*(u32*)((u32)((u32)&D_01d60000) - 17960u))), a0, 0x00000001u, a3);
+    return offset_table_get_or_default(((u32)(*(u32*)&D_01d5b9d8)), a0, 0x00000001u, a3);
 }
 }  // namespace n001ce328
 
 // ---- 0x1ce350
 namespace n001ce350 {
+extern u8 D_01d5b9dc asm("D_01d5b9dc");
 u32 offset_table_get_or_default(u32, u32, u32, u32) asm("_Z27offset_table_get_or_defaultjjjj");
-extern u8 D_01d60000 asm("D_01d60000");
 u32 YS__PREF__Magic(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z15YS__PREF__Magicjjjj");
 u32 YS__PREF__Magic(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return offset_table_get_or_default(((u32)(*(u32*)((u32)((u32)&D_01d60000) - 17956u))), a0, 0x00000000u, a3);
+    return offset_table_get_or_default(((u32)(*(u32*)&D_01d5b9dc)), a0, 0x00000000u, a3);
 }
 }  // namespace n001ce350
 

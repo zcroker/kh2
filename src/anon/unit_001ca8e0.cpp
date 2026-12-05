@@ -21,24 +21,25 @@ f32 func_001ca8e0(u32 a0) {
 
 // ---- 001ca8f8 from src/anon/tiny_auto80_queue.cpp
 namespace n001ca8f8 {
-extern u8  D_00350000 asm("D_00350000");
+extern u8 D_00351fd8 asm("D_00351fd8");
+extern u8 D_00351fe0 asm("D_00351fe0");
 void YS__PRIZEEFFECT_PO__set_get_param(f32 a0, f32 a1) asm("_Z33YS__PRIZEEFFECT_PO__set_get_paramff");
 void YS__PRIZEEFFECT_PO__set_get_param(f32 a0, f32 a1) {
-    *(f32*)((u8*)&D_00350000 + 8152u) = a0;
-    *(f32*)((u8*)&D_00350000 + 8160u) = a1;
+    *(f32*)&D_00351fd8 = a0;
+    *(f32*)&D_00351fe0 = a1;
 }
 }  // namespace n001ca8f8
 
 // ---- 001ca910 from src/anon/tiny_auto80_queue.cpp
 namespace n001ca910 {
-extern u8  D_00350000 asm("D_00350000");
+extern u8 ys_player asm("ys_player");
 void YS__OBJ__get_center_pos(...) asm("YS__OBJ__get_center_pos");
 void sound_create_se_at_pos(...) asm("sound_create_se_at_pos");
 void YS__PRIZEEFFECT_PO__play_se(u8* a0) asm("_Z27YS__PRIZEEFFECT_PO__play_sePh");
 void YS__PRIZEEFFECT_PO__play_se(u8* a0) {
     u8 tmp[16];
     u8* s0 = a0;
-    YS__OBJ__get_center_pos(tmp, *(u32*)((u8*)&D_00350000 - 5816u));
+    YS__OBJ__get_center_pos(tmp, *(u32*)&ys_player);
     f32* t7 = ((YsPrizeEffect*)s0)->field_4c;
     sound_create_se_at_pos(*(u32*)&t7[3], tmp);
 }

@@ -168,6 +168,7 @@ void func_002090c0(u8* base, u8* c) {
 
 // 002090f8 (was src/anon/auto80_199_queue.cpp)
 namespace n002090f8 {
+extern u8 ppp_data_header asm("ppp_data_header");
 /*TARGET 002090f8*/
 void pppRyjMegaBirthModelDes(u32 a0, u32 a1) asm("_Z23pppRyjMegaBirthModelDesjj");
 void pppRyjMegaBirthModelDes(u32 a0, u32 a1) {
@@ -176,19 +177,19 @@ void pppRyjMegaBirthModelDes(u32 a0, u32 a1) {
 
     u8* p0 = s0->parts;
     if (p0 != 0) {
-        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), (u32)p0);
+        pppFree(*(u32*)&ppp_data_header, (u32)p0);
         s0->parts = 0;
     }
 
     u8* p1 = s0->p20;
     if (p1 != 0) {
-        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), (u32)p1);
+        pppFree(*(u32*)&ppp_data_header, (u32)p1);
         s0->p20 = 0;
     }
 
     u8* p2 = s0->p24;
     if (p2 != 0) {
-        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), (u32)p2);
+        pppFree(*(u32*)&ppp_data_header, (u32)p2);
         s0->p24 = 0;
     }
 }

@@ -62,10 +62,8 @@ u32 list_unlink_off80(u32, u32, u32, u32);
 extern u8 D_0032ba38;
 extern u8 area_current;
 extern u8 saveram_battle;
-extern u8 D_00330000;
 extern u8 D_0033cc18;
 extern u8 D_0033cc50;
-extern u8 D_00340000;
 extern u8 D_00340f30;
 extern u8 kn_friend_personality_vtable;
 extern u8 kn_model_vtable;
@@ -80,20 +78,18 @@ extern u8 D_00348d68;
 extern u8 D_00349270;
 extern u8 dk_fade_3d;
 extern u8 dk_fade_wide_mask_before;
-extern u8 D_00350000;
 extern u8 D_00352a20;
 extern u8 D_00352b60;
 extern u8 yi_image_vtable;
 extern u8 yi_sprite_vtable;
 extern u8 yi_vibration_vtable;
 extern u8 tz_lay_file_vtable;
-extern u8 D_00360000;
+extern u8 D_00363c20;
 extern u8 worldmap_camera_vtable;
 extern u8 ti_action_po_jump_vtable;
 extern u8 D_00363410;
 extern u8 D_003637e0;
 extern u8 D_00367878;
-extern u8 D_00370000;
 extern u8 D_003740c8;
 extern u8 D_00375958;
 extern u8 D_0039ea50;
@@ -104,11 +100,8 @@ extern u8 D_01c5f530;
 extern u8 D_01c60d10;
 extern u8 D_01d48dc0;
 extern u8 D_01d49350;
-extern u8 D_01d50000;
 extern u8 D_01d5baa0;
-extern u8 D_01d60000;
 extern u8 D_01d9e900;
-extern u8 D_01da0000;
 extern u8 se_bank_table;
 
 // 00102c18: FIELD::CreateTask, moved to src/common/unit_00102a70.cpp
@@ -251,7 +244,7 @@ u32 sound_stream_fade(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bd760: definitio
 u32 func_002ceae8(u32 a0, u32 a1, u32 a2, u32 a3);  // 002ceae8: moved to src/taito/minigame_base.cpp (linked unit)
 
 u32 YS__LANDING__ReadRequest(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_00170518(((u32)(*(u32*)((u32)((u32)&D_00360000) + 15392u))), 0x000003b6u, 0x00000000u, a3);
+    return func_00170518(((u32)(*(u32*)&D_00363c20)), 0x000003b6u, 0x00000000u, a3);
 }
 
 u32 signal(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002fed30: definition moved into src/newlib/libc/signal.c

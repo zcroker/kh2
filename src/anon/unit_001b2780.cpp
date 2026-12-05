@@ -2697,8 +2697,9 @@ void func_001b5fe0(u32 a0) {
 
 // 001b6038 (was src/anon/auto200_999.cpp)
 namespace n001b6038 {
+extern u8 D_00351180 asm("D_00351180");
+extern u8 D_00351214 asm("D_00351214");
 void to_1025f8(u32, u32) asm("_Z9to_1025f8jj");
-extern u8 D_00350000 asm("D_00350000");
 /*TARGET 001b6038*/
 // 0x001d5698: definition moved into src/anon/unit_001d4f40.cpp
 
@@ -2706,11 +2707,11 @@ void YS__CHANGEIN__Stop() asm("_Z18YS__CHANGEIN__Stopv");
 // 0x001d5698: definition moved into src/anon/unit_001d4f40.cpp
 
 void YS__CHANGEIN__Stop() {
-    u32 t6 = *(u32 *)((u8 *)&D_00350000 + 4480u);
+    u32 t6 = *(u32 *)&D_00351180;
     if (t6 == 0) {
         return;
     }
-    to_1025f8(*(u32 *)((u8 *)&D_00350000 + 4628u), t6);  // to_1025f8
+    to_1025f8(*(u32 *)&D_00351214, t6);  // to_1025f8
 }
 }  // namespace n001b6038
 

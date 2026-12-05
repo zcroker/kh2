@@ -235,6 +235,7 @@ void func_0020b358(u8* base, u8* c) {
 
 // 0020b3a0 (was src/anon/auto80_199_queue.cpp)
 namespace n0020b3a0 {
+extern u8 ppp_data_header asm("ppp_data_header");
 /*TARGET 0020b3a0*/
 void pppRyjMegaBirthFilterDes(u32 a0, u32 a1) asm("_Z24pppRyjMegaBirthFilterDesjj");
 void pppRyjMegaBirthFilterDes(u32 a0, u32 a1) {
@@ -245,13 +246,13 @@ void pppRyjMegaBirthFilterDes(u32 a0, u32 a1) {
 
     u32 p0 = (u32)((PppMbEmit*)s1)->parts;
     if (p0 != 0) {
-        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p0);
+        pppFree(*(u32*)&ppp_data_header, p0);
         ((PppMbEmit*)s1)->parts = 0;
     }
 
     u32 p1 = (u32)((PppMbEmit*)s1)->work;
     if (p1 != 0) {
-        pppFree(*(u32*)((u32)&D_01da0000 - 6428u), p1);
+        pppFree(*(u32*)&ppp_data_header, p1);
         ((PppMbEmit*)s1)->work = 0;
     }
 }
