@@ -1981,18 +1981,13 @@ void YS__ACT__exec(Obj187 *p)
 namespace src36 {
 u32 func_00187e20(u32 a0) asm("func_00187e20");
 u32 func_00187e20(u32 a0) {
-    register u32 v asm("$15") = YS_ACT(a0)->flags_9c;
-    v &= 1;
-    v &= 0xff;
-
+    u32 t7 = YS_ACT(a0)->flags_9c;
+    t7 = (u32)((u8)(t7 & 1u));
     u32 ret = 0;
-    if (v == 0) {
-        register u32 p asm("$14") = (u32)YS_ACT(a0)->owner;
-        u32 q = (u32)((YsActOwner*)p)->obj;
-        v = YS_BTL(q)->flags_160;
+    if (t7 == 0u) {
+        u32 q = (u32)((YsActOwner*)YS_ACT(a0)->owner)->obj;
         u32 mask = 0x40000;
-        v &= mask;
-        ret = v != 0;
+        ret = (YS_BTL(q)->flags_160 & mask) != 0;
     }
     return ret;
 }

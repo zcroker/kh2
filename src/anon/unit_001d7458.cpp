@@ -609,16 +609,9 @@ struct SysPtyaTable {
 typedef char check_SysPtyaTable_count[(offsetof(SysPtyaTable, count) == 4) ? 1 : -1];
 typedef char check_SysPtyaTable_entry[(offsetof(SysPtyaTable, entry) == 8) ? 1 : -1];
 u32 offset_table_has_entry(u32 a0) {
-    u32 off = a0 << 2;
-    register u32 base asm("$13") = sys_ptya;
+    SysPtyaTable* t = (SysPtyaTable*)sys_ptya;
     u32 ret = 0;
-    u32 count = ((SysPtyaTable*)base)->count;
-    u32 ok = (s32)a0 < (s32)count;
-    off += base;
-    if (ok != 0) {
-        u32 v = *(u32 *)(off + offsetof(SysPtyaTable, entry));
-        ret = v != 0;
-    }
+    if ((s32)a0 < (s32)t->count) ret = t->entry[a0] != 0;
     return ret;
 }
 } // n001d7f10

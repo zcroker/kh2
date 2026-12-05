@@ -333,21 +333,17 @@ void YS__SAVERAM_BATTLE__set_partram(void* a, void* b, void* c, void* d) {
 namespace n00189068 {
 u32 YS__SAVERAM_BATTLE__get_kill_count_pt(u32 a0, u32 a1) asm("_Z37YS__SAVERAM_BATTLE__get_kill_count_ptjj");
 u32 YS__SAVERAM_BATTLE__get_kill_count_pt(u32 a0, u32 a1) {
-    u32 t5 = (u32)((s32)a1 + (-3000));
-    a1 = (u32)((s32)a1 + (-1000));
-    register u32 t6 asm("$14") = (u32)((u32)t5 < 12u);
-    register u32 t7 asm("$15") = (u32)(a1 << 2);
-    t7 = (u32)(a0 + t7);
-    a1 = (u32)((u32)a1 < 72u);
-    if (a1 != 0u) goto Lret1;
-    if (t6 == 0u) goto Lret0;
-    t7 = (u32)(t5 << 2);
-    t7 = (u32)(a0 + t7);
-    return (u32)((s32)t7 + (5080));
-Lret0:
-    return 0u;
-Lret1:
-    return (u32)((s32)t7 + (4696));
+    // ids 1000..1071 count at +4696, ids 3000..3011 at +5080 (word arrays)
+    u32 j = a1 - 3000;
+    s32 t = j < 12;
+    a1 -= 1000;
+    u32 p = a0 + (a1 << 2);
+    if (a1 < 72) return p + 4696;
+    if (t) {
+        t = j;
+        return a0 + (t << 2) + 5080;
+    }
+    return 0;
 }
 }  // namespace n00189068
 
@@ -377,25 +373,17 @@ u32 func_00189108(u32 a0, u32 a1, u32 a2, u32 a3) {
 }  // namespace n00189108
 
 // ---- 00189128 gap: C2 copy of 0x189170 (never written before)
+struct FormRamHdr { u16 a; u8 b; u8 c; u32 d; u16 e[24]; };
 namespace n00189128 {
 void func_00189128(u32 a0) asm("func_00189128");
 void func_00189128(u32 a0) {
-    u32 t7 = (u32)1;
-    *(u16*)((u32)a0 + (s32)(0)) = (u16)0u;
-    *(volatile u8*)((u32)a0 + (s32)(3)) = (u8)t7;
-    register u32 t6 asm("$14") = (u32)((s32)a0 + (8));
-    *(u8*)((u32)a0 + (s32)(2)) = (u8)t7;
-    register u32 t5 asm("$13") = (u32)23;
-    *(volatile u32*)((u32)a0 + (s32)(4)) = 0u;
-    t7 = (u32)-1;
-    do {
-        *(u16*)((u32)t6 + (s32)(0)) = (u16)0u;
-        t5 = (u32)((s32)t5 + (-1));
-        if (t5 == t7) {
-            break;
-        }
-        t6 = (u32)((s32)t6 + (2));
-    } while (1);
+    FormRamHdr* p = (FormRamHdr*)a0;
+    p->a = 0;
+    p->b = 1;
+    p->c = 1;
+    p->d = 0;
+    u16* q = p->e;
+    for (s32 i = 23; i != -1; i--) *q++ = 0;
 }
 }  // namespace n00189128
 
@@ -403,22 +391,13 @@ void func_00189128(u32 a0) {
 namespace n00189170 {
 void YS__FORMRAM__FORMRAM(u32 a0) asm("_Z20YS__FORMRAM__FORMRAMj");
 void YS__FORMRAM__FORMRAM(u32 a0) {
-    u32 t7 = (u32)1;
-    *(u16*)((u32)a0 + (s32)(0)) = (u16)0u;
-    *(volatile u8*)((u32)a0 + (s32)(3)) = (u8)t7;
-    register u32 t6 asm("$14") = (u32)((s32)a0 + (8));
-    *(u8*)((u32)a0 + (s32)(2)) = (u8)t7;
-    register u32 t5 asm("$13") = (u32)23;
-    *(volatile u32*)((u32)a0 + (s32)(4)) = 0u;
-    t7 = (u32)-1;
-    do {
-        *(u16*)((u32)t6 + (s32)(0)) = (u16)0u;
-        t5 = (u32)((s32)t5 + (-1));
-        if (t5 == t7) {
-            break;
-        }
-        t6 = (u32)((s32)t6 + (2));
-    } while (1);
+    FormRamHdr* p = (FormRamHdr*)a0;
+    p->a = 0;
+    p->b = 1;
+    p->c = 1;
+    p->d = 0;
+    u16* q = p->e;
+    for (s32 i = 23; i != -1; i--) *q++ = 0;
 }
 }  // namespace n00189170
 
