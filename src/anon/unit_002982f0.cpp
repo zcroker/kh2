@@ -357,13 +357,13 @@ void Tz__JmAlbum__PhotoSetup(void) {
     func_0028d980(c, i, D_0035f14c, D_0035f148, jiminy_layout, 88, -1, -1, 0);
     func_00139620(c);
     func_0028dcc0(c, a);
-    ((DkSpriteMessage*)c)->field_1ac = 3;
+    ((DkSpriteMessage*)c)->font_type = 3;
     ((DkSpriteMessage*)c)->color = L.attr;
     func_001395f8(c);
     Tz__Select__SetItem(jiminy_list_sel, 0, D_0035f14c, D_0035f148, jiminy_layout, -1, L.arr[0], L.arr[1]);
     func_00139620(func_002891b8(jiminy_list_sel, 0));
     func_0028dcc0(func_002891b8(jiminy_list_sel, 0), b);
-    ((DkSpriteMessage*)func_002891b8(jiminy_list_sel, 0))->field_1ac = 3;
+    ((DkSpriteMessage*)func_002891b8(jiminy_list_sel, 0))->font_type = 3;
     ((DkSpriteMessage*)func_002891b8(jiminy_list_sel, 0))->color = L.attr;
     func_001395f8(func_002891b8(jiminy_list_sel, 0));
     for (i = 0; ({ register s32 n asm("$15") = D_0035f598->n; i < n; }); i++) func_00294348(func_002983d8(D_0035f598->id[i]));

@@ -424,7 +424,7 @@ void func_00178570(char* a) {
     // VU0: zero vector store
     asm volatile("vsub.xyzw $vf1,$vf0,$vf0\n sqc2 $vf1,0(%0)" :: "r"(a + 16) : "memory");
     YsPlayerCommand* t = YS_PLAYER(a)->command;
-    if (0.0f < t->field_a30[3] && t->field_a30[1] < 0.0f) YS_PLAYER(a)->movement[1] = -1.0f;
+    if (0.0f < t->move_vec[3] && t->move_vec[1] < 0.0f) YS_PLAYER(a)->movement[1] = -1.0f;
 }
 }  // namespace q11
 
@@ -744,7 +744,7 @@ void func_001afaf0(void*) asm("func_001afaf0");
 // Zero three VU0 vectors.
 void YS__PLAYER__move_stop(u8* p) {  // clear_vecs_three
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(YS_PLAYER(p)->vel) : "memory");
-    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(YS_PLAYER(p)->command->field_a30) : "memory");
+    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(YS_PLAYER(p)->command->move_vec) : "memory");
     asm volatile(".set noreorder\n\tvsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(p + 16) : "memory");
 }
 }  // namespace q21
@@ -1194,7 +1194,7 @@ void YS__PLAYER__exec_barrier_effect(u8* o) {
             YS_PLAYER(o)->barrier_effect = 0;
         }
     }
-    u32 id = YS_PLAYER(o)->field_5f2;
+    u32 id = YS_PLAYER(o)->barrier_id;
     if (id != 0xffff) {
         if (YS_PLAYER(o)->barrier_effect == 0 && id != YS_PLAYER(o)->field_b58) {
             s32 k = pax_search_id(map_get_pax(), 1);
@@ -1203,11 +1203,11 @@ void YS__PLAYER__exec_barrier_effect(u8* o) {
                 YS_PLAYER(o)->barrier_effect = h;
                 if (h) {
                     W279Vq n = octree_get_normal(id, 0);
-                    *effect_pos(YS_PLAYER(o)->barrier_effect) = *(W279Vq*)YS_PLAYER(o)->field_5d0;
+                    *effect_pos(YS_PLAYER(o)->barrier_effect) = *(W279Vq*)YS_PLAYER(o)->barrier_pos;
                     *effect_angle(YS_PLAYER(o)->barrier_effect) = YS__MATH__VectorToAngle(n);
                 }
             }
-            s32 v = YS_PLAYER(o)->field_5f2;
+            s32 v = YS_PLAYER(o)->barrier_id;
             YS_PLAYER(o)->field_b58 = v;
             ((W279VFn1*)YS_PLAYER(o)->vt_bytes)[37](o, v);
         }
@@ -1899,7 +1899,7 @@ u32 func_00192048(u32) asm("func_00192048");
 void billboard_show_disable_reason(u32, f32) asm("billboard_show_disable_reason");
 
 void YS__PLAYER__check_message_wall(u8* o) {
-    u32 id = YS_PLAYER(o)->field_5f4;
+    u32 id = YS_PLAYER(o)->message_wall_id;
     if (id == 0xffff) return;
     if (!D_0034ece4) return;
     Vq81 v;

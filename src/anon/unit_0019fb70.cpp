@@ -1388,7 +1388,7 @@ void YS__SHEET__save(u8* p, u32, u32, u32) {
         r[4152] = sh->drive_gauge;
         r[4153] = sh->drive_count;
         r[4154] = sh->drive_count_max;
-        r[4155] = sh->field_1b3;
+        r[4155] = sh->drive_bars;
         ((UF91*)(r + 4156))->f = ((UF91*)&sh->drive_time)->f;
         ((UF91*)(r + 4160))->f = ((UF91*)&sh->drive_time_max)->f;
         D_01c6cabc = ((UF91*)&sh->field_8)->u;
@@ -1584,7 +1584,7 @@ extern u32 ys_pref_player asm("ys_pref_player");
 void SHEET::start_drive(s32 a1, s32 a2) {
     a2 += 3;
     ((YsSheet*)this)->drive_form = (u8)a1;
-    ((YsSheet*)this)->field_1b3 = (u8)a2;
+    ((YsSheet*)this)->drive_bars = (u8)a2;
     f32 v = ((YsParam*)ys_pref_player)->field_68 * (f32)a2;
     ((YsSheet*)this)->drive_time_max = v;
     ((YsSheet*)this)->drive_time = v;

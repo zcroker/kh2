@@ -12,20 +12,20 @@
 struct YsPartyParam {
     u32 flags_0;                // 0x00 bit 0x100000 checked by check_blow_recov
     u8 pad_0x4[8];
-    s32 field_c;                // 0x0c bit 0x800 gates is_mpdrive; < 0 checked by is_withstand
+    s32 flags_c;                  // 0x0c bit 0x800 gates is_mpdrive; < 0 checked by is_withstand
     u32 flags_10;               // 0x10 bit 0 read by is_withstand
     u8 pad_0x14[0x18];
-    s8 field_2c;                // 0x2c combo limit on the ground
-    s8 field_2d;                // 0x2d combo limit in the air
+    s8 combo_max_ground;      // 0x2c combo limit on the ground
+    s8 combo_max_air;         // 0x2d combo limit in the air
     u8 pad_0x2e[0xa];
-    f32 field_38;               // 0x38 scales the mp drive time step
+    f32 mpdrive_time_rate;        // 0x38 scales the mp drive time step
     u8 pad_0x3c[0x1c];
-    f32 field_58;               // 0x58 scales the damage in add_hp
+    f32 damage_mp_rate;           // 0x58 PARTY::add_hp: mp gained = damage / max_hp * this
 };
-typedef char check_YsPartyParam_field_c[(offsetof(YsPartyParam, field_c) == 0xc) ? 1 : -1];
-typedef char check_YsPartyParam_field_2c[(offsetof(YsPartyParam, field_2c) == 0x2c) ? 1 : -1];
-typedef char check_YsPartyParam_field_38[(offsetof(YsPartyParam, field_38) == 0x38) ? 1 : -1];
-typedef char check_YsPartyParam_field_58[(offsetof(YsPartyParam, field_58) == 0x58) ? 1 : -1];
+typedef char check_YsPartyParam_flags_c[(offsetof(YsPartyParam, flags_c) == 0xc) ? 1 : -1];
+typedef char check_YsPartyParam_combo_max_ground[(offsetof(YsPartyParam, combo_max_ground) == 0x2c) ? 1 : -1];
+typedef char check_YsPartyParam_mpdrive_time_rate[(offsetof(YsPartyParam, mpdrive_time_rate) == 0x38) ? 1 : -1];
+typedef char check_YsPartyParam_damage_mp_rate[(offsetof(YsPartyParam, damage_mp_rate) == 0x58) ? 1 : -1];
 
 // Ability block inside the sheet (YS::PARTY::get_ability returns sheet + 0x1cc).
 struct YsPartyAbility {
@@ -69,13 +69,13 @@ struct YsSheet {
     u8 drive_gauge;             // 0x1b0 add_drive, 0..100 (passed to dk__GAUGE_PLAYER__createDriveCircle)
     u8 drive_count;             // 0x1b1
     u8 drive_count_max;         // 0x1b2 drive is full when drive_count >= drive_count_max
-    u8 field_1b3;               // 0x1b3 start_drive arg 2 + 3; divisor of drive_time_max in the gauge
+    u8 drive_bars;               // 0x1b3 start_drive arg 2 + 3; gauge bar count (gauge_player_calc_drive_bar_fill: drive_time_max / n per bar)
     f32 drive_time;             // 0x1b4
     f32 drive_time_max;         // 0x1b8
     f32 mpdrive_time;           // 0x1bc
     f32 mpdrive_time_max;       // 0x1c0 is_mpdrive: > 0
-    f32 field_1c4;              // 0x1c4 added to the prize pick-up radius
-    f32 field_1c8;              // 0x1c8 added to the hitback strength (unit_00185d10)
+    f32 prize_radius_add;        // 0x1c4 added to the prize pick-up radius
+    f32 hitback_add;             // 0x1c8 added to the hitback strength (BTLOBJ::set_hitback)
     YsPartyAbility ability;     // 0x1cc
     u8 pad_0x1e4[0x244 - 0x1e4];
     union {
@@ -99,7 +99,7 @@ typedef char check_YsSheet_mp[(offsetof(YsSheet, mp) == 0x180) ? 1 : -1];
 typedef char check_YsSheet_attack[(offsetof(YsSheet, attack) == 0x188) ? 1 : -1];
 typedef char check_YsSheet_drive_form[(offsetof(YsSheet, drive_form) == 0x1af) ? 1 : -1];
 typedef char check_YsSheet_drive_time[(offsetof(YsSheet, drive_time) == 0x1b4) ? 1 : -1];
-typedef char check_YsSheet_field_1c4[(offsetof(YsSheet, field_1c4) == 0x1c4) ? 1 : -1];
+typedef char check_YsSheet_prize_radius_add[(offsetof(YsSheet, prize_radius_add) == 0x1c4) ? 1 : -1];
 typedef char check_YsSheet_ability[(offsetof(YsSheet, ability) == 0x1cc) ? 1 : -1];
 typedef char check_YsSheet_partram[(offsetof(YsSheet, partram) == 0x244) ? 1 : -1];
 typedef char check_YsSheet_flags[(offsetof(YsSheet, flags) == 0x250) ? 1 : -1];

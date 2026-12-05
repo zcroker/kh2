@@ -1202,7 +1202,7 @@ u32 obj_has_sub(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) 
     r14 = (u32)((DkCommandDraw*)r4)->player_cmd;
     r2 = 0u;
     if (r14 != 0u) {
-        r15 = (u32)((CmdDrawPlayerCmd*)r14)->field_a1e;
+        r15 = (u32)((CmdDrawPlayerCmd*)r14)->cmd_elem_id;
         r2 = ((u32)0u < (u32)r15);
     }
     return r2;

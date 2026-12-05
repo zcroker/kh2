@@ -38,7 +38,7 @@ void Tz__HBTE__SetupSel(void) {
         Tz__Select__SetExOffset(hbte_sel, i, func_0023aa78(v + 24), 0);
         u32 s = func_0023aa98(v + 24);
         ((DkSpriteMessage*)v)->align_type = Tz__MenuUtil__GetAlignType(s);
-        ((DkSpriteMessage*)v)->field_1ac = func_0028ddd8(s);
+        ((DkSpriteMessage*)v)->font_type = func_0028ddd8(s);
         func_001395f8(v);
     }
     Tz__Select__SetCurrent(hbte_sel, sel, 1, 0, 2);

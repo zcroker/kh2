@@ -1732,7 +1732,7 @@ namespace src33 {
 u8 gauge_player_calc_drive_bar_fill(u8* o, s32* outA, s32* outB) asm("gauge_player_calc_drive_bar_fill");
 u8 gauge_player_calc_drive_bar_fill(u8* o, s32* outA, s32* outB) {
     YsSheet* x = DKG_SHEET(((DkGaugePlayer*)o)->owner);
-    u8 n = x->field_1b3;
+    u8 n = x->drive_bars;
     s32 per = (s32)(x->drive_time_max / n);
     s32 cur = (s32)x->drive_time;
     *outB = per;

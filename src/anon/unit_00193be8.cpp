@@ -98,7 +98,7 @@ void YS__OBJ__make_matrix_lk(u8* p, u32 a1)
     VecD out[2];
     VA14 dir;
     b.d = 0;
-    u32* q = YS_PARTY(p)->field_664;
+    u32* q = YS_PARTY(p)->clsn_ids;
     for (s32 i = 0; i < 2; i++) {
         YS__COLLISION__set(&b, p, *q++);
         YS__BG__GetGroundPos(&b.pos, &out[i], ((s32)(*(s64*)&YS_PARTY(p)->flags_600 << 29 >> 32)) & 0xf, 0.0f, b.c);

@@ -57,7 +57,7 @@ void Tz__JmQuest__CreateList(void) {
         func_00138c68(p, 0, h * i);
         func_0028dcc0(p, g);
         ((DkSpriteMessage*)p)->color = 0x60000008;
-        ((DkSpriteMessage*)p)->field_1ac = 3;
+        ((DkSpriteMessage*)p)->font_type = 3;
         func_00138c10(p, 2);
         func_0028d8c0(q, id + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
         func_0028dcc0(q, p);

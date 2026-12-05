@@ -884,7 +884,7 @@ void Tz__JmSynthe__CreateList(void)
             func_00139620(o);
             func_00138c68(o, 0, cr * row);
             func_0028dcc0(o, seq);
-            ((DkSpriteMessage*)o)->field_1ac = 3;
+            ((DkSpriteMessage*)o)->font_type = 3;
             ((DkSpriteMessage*)o)->color = 0x60000008;
             if (en) {
                 if (i == 0) {
@@ -901,7 +901,7 @@ void Tz__JmSynthe__CreateList(void)
                 func_00138c68(o, x, y);
                 func_0028dcc0(o, D_0035f5f4 + off);
                 ((DkSpriteMessage*)o)->align_type = 1;
-                ((DkSpriteMessage*)o)->field_1ac = 3;
+                ((DkSpriteMessage*)o)->font_type = 3;
                 ((DkSpriteMessage*)o)->color = 0x60000008;
                 if (i == 0) {
                     ((DkSpriteMessage*)o)->text = func_00192048(D_00374c00[sv[576]]);

@@ -63,7 +63,7 @@ struct YsPlayerCommand {
     u16 field_4;                // 0x4 YS::COMMAND
     u16 field_6;                // 0x6
     union {
-        u32 field_8;            // 0x8 request bits (bit 2 tested by unit_001c8e80; was flags_8)
+        u32 req_flags;          // 0x8 request bits (bit 2 tested by unit_001c8e80; was flags_8)
         struct {
             u8 field_8b;        // 0x8
             u8 field_9;         // 0x9 set from YsCmdElem::field_1c by decide_command
@@ -96,24 +96,24 @@ struct YsPlayerCommand {
             u8 field_9f8[0xa18 - 0x9f8];
             s32 field_a18;      // 0xa18
             u8 pad_a1c[2];
-            u16 field_a1e;      // 0xa1e command elem id (WmCmdSlot::field_26)
+            u16 cmd_elem_id;    // 0xa1e command elem id (WmCmdSlot::field_26)
             u8 pad_a20[4];
             u32* field_a24;     // 0xa24 (WmCmdSlot::field_2c)
         };
     };
     u8 pad_a28[0xa30 - 0xa28];
-    f32 field_a30[4];           // 0xa30 vector; [0] compared against 0
+    f32 move_vec[4];         // 0xa30 vector copied into the obj movement (unit_001cf0b0); [0] compared against 0
     f32 field_a40;              // 0xa40
-    u16 field_a44[7];           // 0xa44
-    u8 field_a52[0xa5c - 0xa52];// 0xa52 summon list
+    u16 magic_list[7];         // 0xa44 magic list (FIELD_COMMAND::has_magic, COMMAND_MENU::make for menu[1])
+    u8 summon_list[0xa5c - 0xa52]; // 0xa52 summon list (SUMMON_TABLE::MakeList)
     u32 target[3];              // 0xa5c target object per slot of menu[4]
     u8 changein_tgt[3][20];     // 0xa68 YS::TARGET per slot of menu[8]
-    s32 field_aa4;              // 0xaa4 menu number
+    s32 menu_no;            // 0xaa4 menu number (PLAYER_COMMAND::open)
     u32 field_aa8;              // 0xaa8
     u32 field_aac;              // 0xaac
-    u32 field_ab0;              // 0xab0 bit mask
+    u32 cmd_mask;           // 0xab0 bit n = command n (mask_ab0_set; Ta80YsObj::cmd_mask)
 };
-YPC_CHECK(YsPlayerCommand, field_8, 0x8);
+YPC_CHECK(YsPlayerCommand, req_flags, 0x8);
 YPC_CHECK(YsPlayerCommand, field_c, 0xc);
 YPC_CHECK(YsPlayerCommand, flags, 0x20);
 YPC_CHECK(YsPlayerCommand, menu, 0x24);
@@ -125,10 +125,10 @@ YPC_CHECK(YsPlayerCommand, pad, 0x9e4);
 YPC_CHECK(YsPlayerCommand, stack, 0x9e8);
 YPC_CHECK(YsPlayerCommand, slot, 0x9f8);
 YPC_CHECK(YsPlayerCommand, field_a18, 0xa18);
-YPC_CHECK(YsPlayerCommand, field_a1e, 0xa1e);
+YPC_CHECK(YsPlayerCommand, cmd_elem_id, 0xa1e);
 YPC_CHECK(YsPlayerCommand, field_a24, 0xa24);
-YPC_CHECK(YsPlayerCommand, field_a30, 0xa30);
+YPC_CHECK(YsPlayerCommand, move_vec, 0xa30);
 YPC_CHECK(YsPlayerCommand, field_a40, 0xa40);
 YPC_CHECK(YsPlayerCommand, target, 0xa5c);
-YPC_CHECK(YsPlayerCommand, field_ab0, 0xab0);
+YPC_CHECK(YsPlayerCommand, cmd_mask, 0xab0);
 typedef char check_ypc_YsPlayerCommand_size[(sizeof(YsPlayerCommand) == 0xab4) ? 1 : -1];

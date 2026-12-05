@@ -51,7 +51,7 @@ struct DkSpriteMessage {
     s32 field_1a0;      // 0x1a0
     u32 color;          // 0x1a4 0x80E5E5E5 on create
     u32 field_1a8;      // 0x1a8 passed to YS::MESSAGEDRAW by Tz::CmCustom
-    s32 field_1ac;      // 0x1ac func_0028ddd8 of the item's sequence
+    s32 font_type;      // 0x1ac Tz::MenuUtil::GetFontType (func_0028ddd8) of the item sequence
     s32 align_type;     // 0x1b0 Tz__MenuUtil__GetAlignType of the item's sequence
 };
 typedef char check_DkSpriteMessage_text[(offsetof(DkSpriteMessage, text) == 0x198) ? 1 : -1];

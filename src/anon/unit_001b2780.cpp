@@ -1086,8 +1086,8 @@ void YS__PIERROT__damage_se(u8* o, u8* e) {
             }
         }
         if (k >= 0) {
-            YS__STDOBJ__call_se(o, id * 1000 + k + (U1B_OBJ(o)->field_7fc & 1));  // check_div1000_500
-            U1B_OBJ(o)->field_7fc++;
+            YS__STDOBJ__call_se(o, id * 1000 + k + (U1B_OBJ(o)->se_count & 1));  // check_div1000_500
+            U1B_OBJ(o)->se_count++;
         }
     }
 }

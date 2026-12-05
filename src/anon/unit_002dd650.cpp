@@ -134,23 +134,23 @@ void Ti__MGJumpPlayer___OVR_exec(u8* p) {
     s32 id = ti_mini_game_current;
     V4 v;
     f32 s = func_002dc808(id) * 10.0f;
-    V4* dir = (V4*)((MgJumpPlayer*)p)->player.command->field_a30;
+    V4* dir = (V4*)((MgJumpPlayer*)p)->player.command->move_vec;
     v.w = v.z = v.y = 0.0f;
     v.x = dir->x;
     YS__OBJ__set_movement(s, p, &v);
-    if (((MgJumpPlayer*)p)->player.command->field_8 & 2) {
+    if (((MgJumpPlayer*)p)->player.command->req_flags & 2) {
         ((MgJumpPlayer*)p)->player.flags_108 |= 0x10000;
     }
     TiMgJumpConfig* prm = func_002dc7c8(id);
     f32* lo = &func_002dc7c8(id)->field_98;
     f32* hi = &func_002dc7c8(id)->field_9c;
-    if (fabsf(((MgJumpPlayer*)p)->player.command->field_a30[1]) < 0.1f) {
+    if (fabsf(((MgJumpPlayer*)p)->player.command->move_vec[1]) < 0.1f) {
         f32 d = 1.0f - ((MgJumpPlayer*)p)->field_c00;
         f32 m = (fabsf(d) < prm->field_94) ? fabsf(d) : prm->field_94;
         if (d < 0.0f) ((MgJumpPlayer*)p)->field_c00 = ((MgJumpPlayer*)p)->field_c00 - m;
         else ((MgJumpPlayer*)p)->field_c00 = ((MgJumpPlayer*)p)->field_c00 + m;
     } else {
-        ((MgJumpPlayer*)p)->field_c00 = ((MgJumpPlayer*)p)->field_c00 + ((MgJumpPlayer*)p)->player.command->field_a30[1] * prm->field_94;
+        ((MgJumpPlayer*)p)->field_c00 = ((MgJumpPlayer*)p)->field_c00 + ((MgJumpPlayer*)p)->player.command->move_vec[1] * prm->field_94;
     }
     f32 c = ((MgJumpPlayer*)p)->field_c00;
     if (c < *lo) ((MgJumpPlayer*)p)->field_c00 = *lo;

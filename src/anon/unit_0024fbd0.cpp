@@ -49,7 +49,7 @@ void Tz__LMMU__SetupSel(void)
         Tz__Select__SetExOffset(lmmu_sel, i, func_0023aa78(o + 24), 0);
         u32 x = func_0023aa98(o + 24);
         ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType(x);
-        ((DkSpriteMessage*)o)->field_1ac = func_0028ddd8(x);
+        ((DkSpriteMessage*)o)->font_type = func_0028ddd8(x);
         func_001395f8(o);
     }
     Tz__Select__SetCurrent(lmmu_sel, sel, 1, 0, 2);

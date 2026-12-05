@@ -421,7 +421,7 @@ void func_002c19b0(u32, WmActor* o) asm("func_002c19b0");
 void func_002c19b0(u32, WmActor* o) {
     o->field_10[3] = o->param->field_24;
     if (!YS__MOTION__is_in_loop(o->motion)) return;
-    u32 t = o->field_b44->field_8 & 1;
+    u32 t = o->field_b44->req_flags & 1;
     if (t) return;
     change_action((u8*)o, 47);
 }

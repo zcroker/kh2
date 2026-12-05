@@ -787,7 +787,7 @@ void Tz__LMMU__Setup(void) {
             o = func_002891b8(lmmu_top_sel, i);
             s32 p = func_0023aa98(o + 24);
             ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType(p);
-            ((DkSpriteMessage*)o)->field_1ac = func_0028ddd8(p);
+            ((DkSpriteMessage*)o)->font_type = func_0028ddd8(p);
             func_001395f8(o);
         }
         if (!(D_00372490[i].flag&1)) func_00139570(o);

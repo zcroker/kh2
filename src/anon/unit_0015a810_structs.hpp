@@ -30,5 +30,5 @@ struct DkBillboardDisableReason {
     DkSpriteMessage msg;  // 0x000 (field_1ac set to 1 on create)
     f32 timer;                    // 0x1b4 20000.0f means stopped
 };
-typedef char check_DkBillboardDisableReason_1ac[(U15A810_OFF(DkBillboardDisableReason, msg.field_1ac) == 0x1ac) ? 1 : -1];
+typedef char check_DkBillboardDisableReason_1ac[(U15A810_OFF(DkBillboardDisableReason, msg.font_type) == 0x1ac) ? 1 : -1];
 U15A810_CHECK(DkBillboardDisableReason, timer, 0x1b4);

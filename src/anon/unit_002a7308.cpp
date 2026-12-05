@@ -675,7 +675,7 @@ void Tz__JmMiniGame__CreateList(void) {
         func_00139620(a);
         func_00138c68(a, 0, x * i);
         func_0028dcc0(a, w);
-        ((DkSpriteMessage*)a)->field_1ac = 3;
+        ((DkSpriteMessage*)a)->font_type = 3;
         u32 f = flags | 8; /* loop-invariant: hoisted after base+1/base+2 like the original */
         ((DkSpriteMessage*)a)->color = f;
         func_00138c10(a, 2);
@@ -685,7 +685,7 @@ void Tz__JmMiniGame__CreateList(void) {
         func_00138c68(a, y, z);
         func_0028dcc0(a, D_0035f604 + off);
         off += 872;
-        ((DkSpriteMessage*)a)->field_1ac = 3;
+        ((DkSpriteMessage*)a)->font_type = 3;
         ((DkSpriteMessage*)a)->color = f;
         ((DkSpriteMessage*)a)->align_type = 1;
         ((DkSpriteMessage*)a)->text = (u32)(D_0035f604 + i * 32 + 8720);

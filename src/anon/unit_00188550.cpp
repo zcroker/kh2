@@ -41,10 +41,10 @@ void YS__ACT__ExecTask(void) {
                 continue;
             }
             u32 a = e->a, b = e->b;
-            *(u32*)&((YsObj*)p)->field_3a0 = a;
-            *(u32*)&((YsObj*)p)->field_3a4 = b;
+            *(u32*)&((YsObj*)p)->listen_a = a;
+            *(u32*)&((YsObj*)p)->listen_b = b;
             rand_state *= 0x10dcd;
-            ((YsObj*)p)->field_3a8 = (f32)rand_state * 2.3283064365386963e-10f * e->t;
+            ((YsObj*)p)->listen_delay = (f32)rand_state * 2.3283064365386963e-10f * e->t;
         }
         e->a = 0;
     }

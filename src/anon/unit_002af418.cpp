@@ -66,7 +66,7 @@ void Tz__JmPuzzle__SetupSel(void) {
         func_00138c68(r, 0, off);
         off += sz;
         w = 0x60000008;
-        ((DkSpriteMessage*)r)->field_1ac = 3;
+        ((DkSpriteMessage*)r)->font_type = 3;
         ((DkSpriteMessage*)r)->color = w;
         func_001395f8(r);
         s32 d = c + 0xa998;

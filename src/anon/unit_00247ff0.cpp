@@ -141,7 +141,7 @@ void Tz__MUMI__Setup(void) {
             o = func_002891b8(mumi_top_sel, i);
             p = (VObj*)func_0023aa98(o + 24);
             ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType((s32)p);
-            ((DkSpriteMessage*)o)->field_1ac = func_0028ddd8((s32)p);
+            ((DkSpriteMessage*)o)->font_type = func_0028ddd8((s32)p);
             func_001395f8(o);
         }
     }
@@ -219,7 +219,7 @@ void Tz__MUMI__SetupSel(void) {
         Tz__Select__SetExOffset(mumi_sel, i, func_0023aa78(w + 24), 0);
         u32 x = func_0023aa98(w + 24);
         ((DkSpriteMessage*)w)->align_type = Tz__MenuUtil__GetAlignType(x);
-        ((DkSpriteMessage*)w)->field_1ac = func_0028ddd8(x);
+        ((DkSpriteMessage*)w)->font_type = func_0028ddd8(x);
         func_001395f8(w);
     }
     Tz__Select__SetCurrent(mumi_sel, sel, 1, 0, 2);
@@ -1081,7 +1081,7 @@ void Tz__TRTE__Setup(void) {
             o = func_002891b8(trte_top_sel, i);
             p = func_0023aa98(o + 24);
             ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType(p);
-            ((DkSpriteMessage*)o)->field_1ac = func_0028ddd8(p);
+            ((DkSpriteMessage*)o)->font_type = func_0028ddd8(p);
             func_001395f8(o);
         }
     }

@@ -1209,7 +1209,7 @@ void YS__PARTY__exec_mpdrive(u8* p) {
     if ((YS_PARTY(p)->flags_588 & 0x80) && func_001b58a8()) return;
     f32 k = -dk_vsync_func_frame_time;
     u8* r = func_00177860(p);
-    sheet_add_mpdrive_time((u32)YS_PARTY(p)->sheet_p, k * ((YsPartyParam*)r)->field_38);
+    sheet_add_mpdrive_time((u32)YS_PARTY(p)->sheet_p, k * ((YsPartyParam*)r)->mpdrive_time_rate);
 }
 }  // namespace p_6f00
 
@@ -1756,7 +1756,7 @@ extern "C" u32 YS__SHEET__is_mpdrive(...) asm("YS__SHEET__is_mpdrive");
 u32 func_00177870(u32 a0) {
     u32 s0 = a0;
     u32 s1 = 0u;
-    u32 t7 = ((YsPartyParam*)func_00177860())->field_c;
+    u32 t7 = ((YsPartyParam*)func_00177860())->flags_c;
     t7 = (u32)(t7 & 0x0800u);
     if (t7 != 0u) {
         s1 = (u32)(0u < YS__SHEET__is_mpdrive((u32)YS_PARTY(s0)->sheet_p));
@@ -1810,14 +1810,14 @@ u32 func_001778c0(u32 a0, u32 a1) {
         u32 s16 = YS_PARTY(s17)->field_b04;
         u32 v0 = func_00177860(s17);
         s16 += s18;
-        s8 t7 = ((YsPartyParam*)v0)->field_2d;
+        s8 t7 = ((YsPartyParam*)v0)->combo_max_air;
         return (u32)(((s32)s16 < (s32)t7) ^ 1);
     }
 
     u32 s16 = YS_PARTY(s17)->field_b04;
     u32 v0 = func_00177860(s17);
     s16 += s18;
-    s8 t7 = ((YsPartyParam*)v0)->field_2c;
+    s8 t7 = ((YsPartyParam*)v0)->combo_max_ground;
     return (u32)(((s32)s16 < (s32)t7) ^ 1);
 }
 }  // namespace p52
@@ -2010,7 +2010,7 @@ void YS__PARTY___OVR_add_hp(u8* o, s32 dmg, u32 c, u8 flag) {
     u32 st = (u32)YS_PARTY(o)->sheet_p;
     if (st && !YS__SHEET__is_mpdrive(st) && dmg < 0) {
         f32 r = (f32)(-dmg) / (f32)((YsSheet*)YS_PARTY(o)->sheet_p)->max_hp;
-        r *= ((YsPartyParam*)func_00177860(o))->field_58;
+        r *= ((YsPartyParam*)func_00177860(o))->damage_mp_rate;
         s32 n = (s32)r;
         if (n > 0) YS__BTLOBJ__add_mp(o, n, 0);
     }
@@ -2052,7 +2052,7 @@ u32 YS__PARTY___OVR_is_withstand(u32 a0, u32 a1) {
     u32 s1 = a1;
     u32 v0 = func_00177860(s0);
     u32 t6;
-    s32 t7 = ((YsPartyParam*)v0)->field_c;
+    s32 t7 = ((YsPartyParam*)v0)->flags_c;
 
     if (t7 < 0) {
         u32 t14 = (u32)YS_PARTY(s0)->sheet_p;

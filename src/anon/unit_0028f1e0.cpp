@@ -188,7 +188,7 @@ void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) {
     ((SelHistEntry*)e)->spr.sprite.sq_num = t[2];
     dk_setOffsetPos(e, yi_GetParamEx((u8*)&((SelHistEntry*)e)->spr.sprite.seq) * idx, 0);
     dk_getSeqPraramXYOff(e);
-    ((SelHistEntry*)e)->spr.field_1ac = 1;
+    ((SelHistEntry*)e)->spr.font_type = 1;
     if (msg >= 0) tz_SetMsgId(idx, msg);
     s32 off = idx * 884;
     *(u32*)&((SelHistEntry*)e)->spr.text = ((SelHistEntry*)D_0035f480)[idx].msg;

@@ -235,7 +235,7 @@ s32 YS__COMMAND_MENU__exec(YsCmdMenu* p) {
         YS__PLAYER_COMMAND__decide(p->owner);
     } else if (f & 8) {
         if (func_001bcf18(*p->owner->sp)) {
-            p->owner->field_8 |= 2;
+            p->owner->req_flags |= 2;
         } else {
             YS__PLAYER_COMMAND__close(p->owner, 1);
             if (w2045_entry_busy(*p->owner->sp)) func_001bc720(*p->owner->sp);
@@ -243,7 +243,7 @@ s32 YS__COMMAND_MENU__exec(YsCmdMenu* p) {
     } else if (func_001818e8()) {
         f = s1->trig;
         if (f & 0x200) {
-            p->owner->field_8 |= 8;
+            p->owner->req_flags |= 8;
         } else if (f & 0x4000) {
             s32 i = p->cursor;
             if (i > 0) YS__COMMAND_MENU__set_cursor(p, i - 1);
@@ -284,14 +284,14 @@ void YS__COMMAND_MENU__exec_shortcut(YsCmdMenu* p) {
         YsCommandSlot* e = p->slot;
         u16 v = e[idx].id;
         if (v != 0) {
-            if (v == 454) { t1->field_8 |= 2; return; }
+            if (v == 454) { t1->req_flags |= 2; return; }
             YS__PLAYER_COMMAND__decide(p->owner);
             return;
         }
     }
     u64 fl = a3->trig;
-    if (fl & 0x100) t1->field_8 |= 2;
-    else if (fl & 0x200) t1->field_8 |= 8;
+    if (fl & 0x100) t1->req_flags |= 2;
+    else if (fl & 0x200) t1->req_flags |= 8;
 }
 }  // namespace n001bcc28
 
@@ -1098,7 +1098,7 @@ void YS__FIELD_COMMAND__init_field(u8* a0) {
         s1 = s1 - 1;
         s0 = s0 + 116;
     } while (s1 >= 0);
-    YS_CMDPLAYER(s2)->field_aa4 = 0;
+    YS_CMDPLAYER(s2)->menu_no = 0;
 }
 }  // namespace n001bde88
 
@@ -1119,9 +1119,9 @@ void YS__FIELD_COMMAND__init_area(u8* p) {
     player_command_clear_overrides(p);
     YS__FIELD_COMMAND__collect_magic(p);
     YS__FIELD_COMMAND__InitShortcut();
-    YS__SUMMON_TABLE__MakeList(YS_CMDPLAYER(p)->field_a52);
+    YS__SUMMON_TABLE__MakeList(YS_CMDPLAYER(p)->summon_list);
     YS_CMDPLAYER(p)->field_aa8 = 0;
-    YS_CMDPLAYER(p)->field_ab0 = 0;
+    YS_CMDPLAYER(p)->cmd_mask = 0;
 }
 }  // namespace n001bded8
 
@@ -1132,7 +1132,7 @@ void YS__PLAYER_COMMAND__open(void*, u32, u32) asm("YS__PLAYER_COMMAND__open");
 void YS__FIELD_COMMAND__initialize(u8* p) asm("YS__FIELD_COMMAND__initialize");
 void YS__FIELD_COMMAND__initialize(u8* p) {
     func_001bd2d0(p);
-    YS__PLAYER_COMMAND__open(p, YS_CMDPLAYER(p)->field_aa4, 0);
+    YS__PLAYER_COMMAND__open(p, YS_CMDPLAYER(p)->menu_no, 0);
 }
 }  // namespace n001bdf38
 
@@ -1160,14 +1160,14 @@ L001bdf94:
     if ((s32)s0 < 6) {
         goto L001bdf94;
     }
-    YS_CMDPLAYER(s3)->field_a44[s2] = 0;
+    YS_CMDPLAYER(s3)->magic_list[s2] = 0;
 }
 }  // namespace n001bdf68
 
 // ---- 001bdfe0 from src/anon/tiny_more2.cpp
 namespace n001bdfe0 {
 u32 YS__FIELD_COMMAND__has_magic(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z28YS__FIELD_COMMAND__has_magicjjjj");
-u32 YS__FIELD_COMMAND__has_magic(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return (YS_CMDPLAYER(a0)->field_a44[0] != 0); }
+u32 YS__FIELD_COMMAND__has_magic(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return (YS_CMDPLAYER(a0)->magic_list[0] != 0); }
 }  // namespace n001bdfe0
 
 // ---- 001bdff0 from src/anon/batch_w48.cpp
@@ -1320,7 +1320,7 @@ void YS__FIELD_COMMAND__check_shortcut(u8* o)
     if (!func_001818e8(o)) return;
     if ((YS_CMDPLAYER(o)->pad->field_0 & 0x800000) && !func_001bd590(o)) {
         if (func_001bdb10(o, 5)) YS_CMDPLAYER(o)->flags |= 2;
-    } else if (func_001bdb10(o, YS_CMDPLAYER(o)->field_aa4)) {
+    } else if (func_001bdb10(o, YS_CMDPLAYER(o)->menu_no)) {
         func_001bc720((u32)*YS_CMDPLAYER(o)->sp);
         YS_CMDPLAYER(o)->flags &= ~2;
     }
@@ -1333,7 +1333,7 @@ void YS__FIELD_COMMAND__set_side(u8*, u32) asm("YS__FIELD_COMMAND__set_side");
 void func_002ba2e8(u32, u32) asm("func_002ba2e8");
 void YS__FIELD_COMMAND__reset_side(u8* p) asm("YS__FIELD_COMMAND__reset_side");
 void YS__FIELD_COMMAND__reset_side(u8* p) {
-    YS__FIELD_COMMAND__set_side(p, YS_CMDPLAYER(p)->field_aa4 ? 0 : 6);
+    YS__FIELD_COMMAND__set_side(p, YS_CMDPLAYER(p)->menu_no ? 0 : 6);
     func_002ba2e8(20, 0);
 }
 }  // namespace n001be4b0
@@ -1507,7 +1507,7 @@ void YS__COMMAND_MENU__make(void*, void*) asm("YS__COMMAND_MENU__make");
 void YS__FIELD_COMMAND__rebuild_sub_menu(u8* p) asm("YS__FIELD_COMMAND__rebuild_sub_menu");
 void YS__FIELD_COMMAND__rebuild_sub_menu(u8* p) {
     func_001bc778(&YS_CMDPLAYER(p)->menu[1]);
-    YS__COMMAND_MENU__make(&YS_CMDPLAYER(p)->menu[1], YS_CMDPLAYER(p)->field_a44);
+    YS__COMMAND_MENU__make(&YS_CMDPLAYER(p)->menu[1], YS_CMDPLAYER(p)->magic_list);
 }
 }  // namespace n001be900
 
@@ -1520,9 +1520,9 @@ void YS__COMMAND_MENU__make(void*, void*) asm("YS__COMMAND_MENU__make");
 void YS__FIELD_COMMAND__rebuild_summon_menu(u8* p) asm("YS__FIELD_COMMAND__rebuild_summon_menu");
 void YS__FIELD_COMMAND__rebuild_summon_menu(u8* p)
 {
-    if (YS__OBJ__can_control((u32)YS_CMDPLAYER(p)->obj)) YS__SUMMON_TABLE__MakeList(YS_CMDPLAYER(p)->field_a52);
+    if (YS__OBJ__can_control((u32)YS_CMDPLAYER(p)->obj)) YS__SUMMON_TABLE__MakeList(YS_CMDPLAYER(p)->summon_list);
     command_menu_clear(&YS_CMDPLAYER(p)->menu[7]);
-    YS__COMMAND_MENU__make(&YS_CMDPLAYER(p)->menu[7], YS_CMDPLAYER(p)->field_a52);
+    YS__COMMAND_MENU__make(&YS_CMDPLAYER(p)->menu[7], YS_CMDPLAYER(p)->summon_list);
 }
 }  // namespace n001be940
 
@@ -1810,7 +1810,7 @@ void YS__PLAYER_COMMAND__open(void*, u32, s32) asm("YS__PLAYER_COMMAND__open");
 void YS__FIELD_COMMAND__reset_special_command(u8* p) asm("YS__FIELD_COMMAND__reset_special_command");
 void YS__FIELD_COMMAND__reset_special_command(u8* p) {
     func_001bdc18(p);
-    YS__PLAYER_COMMAND__open(p, YS_CMDPLAYER(p)->field_aa4, 0);
+    YS__PLAYER_COMMAND__open(p, YS_CMDPLAYER(p)->menu_no, 0);
 }
 }  // namespace n001befa8
 
@@ -1867,15 +1867,15 @@ void YS__FIELD_COMMAND__rebuild_menu(u8* p) {
 // ---- 001bf100 from src/anon/tiny_more2.cpp
 namespace n001bf100 {
 void YS__PLAYER_COMMAND__mask_ab0_set(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z32YS__PLAYER_COMMAND__mask_ab0_setjjjj");
-void YS__PLAYER_COMMAND__mask_ab0_set(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 v=YS_CMDPLAYER(a0)->field_ab0; u32 bit=1u<<a1; v|=bit; YS_CMDPLAYER(a0)->field_ab0 = v; }
+void YS__PLAYER_COMMAND__mask_ab0_set(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; u32 v=YS_CMDPLAYER(a0)->cmd_mask; u32 bit=1u<<a1; v|=bit; YS_CMDPLAYER(a0)->cmd_mask = v; }
 }  // namespace n001bf100
 
 // ---- 001bf118 from src/anon/batch_w1668.cpp
 namespace n001bf118 {
 void YS__PLAYER_COMMAND__mask_ab0_clear(u8* p, s32 b) asm("YS__PLAYER_COMMAND__mask_ab0_clear");
 void YS__PLAYER_COMMAND__mask_ab0_clear(u8* p, s32 b) {
-    if (b == 0) { YS_CMDPLAYER(p)->field_ab0 = 0; return; }
-    YS_CMDPLAYER(p)->field_ab0 &= ~(1 << b);
+    if (b == 0) { YS_CMDPLAYER(p)->cmd_mask = 0; return; }
+    YS_CMDPLAYER(p)->cmd_mask &= ~(1 << b);
 }
 }  // namespace n001bf118
 
@@ -1885,7 +1885,7 @@ u32 YS__PLAYER_COMMAND__mask_ab0_test(u32 a0, u32 a1) asm("_Z33YS__PLAYER_COMMAN
 u32 YS__PLAYER_COMMAND__mask_ab0_test(u32 a0, u32 a1) {
     u32 ret = 0;
     if (a1 != 0) {
-        u32 v = YS_CMDPLAYER(a0)->field_ab0;
+        u32 v = YS_CMDPLAYER(a0)->cmd_mask;
         u32 mask = 1u << a1;
         v &= mask;
         ret = v != 0;

@@ -90,7 +90,7 @@ void YS__MOTION__free_mset(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 namespace g6 {
 
 void YS__MOTION__set_hook(u32, u32, u32, u32) asm("_Z20YS__MOTION__set_hookjjjj");
-void YS__MOTION__set_hook(u32 a0, u32 a1, u32, u32) { YS_MOTION(a0)->field_4 = (u8*)a1; }
+void YS__MOTION__set_hook(u32 a0, u32 a1, u32, u32) { YS_MOTION(a0)->hook = (u8*)a1; }
 }  // namespace g6
 
 // 0017ec30 (src/anon/tiny_auto80_queue.cpp)
@@ -1444,10 +1444,10 @@ void YS__MOTION___capture(u8* p, u32 res, s8* id, u32 a, u32 b, s32* ref, f32 s)
     for (i = 0; i < 4; i++) {
         u8* e = bar_find_named(res, -1, id[0] | (id[1] << 8) | (id[2] << 16) | (id[3] << 24), i);  // find_entry16_by_half_word
         if (e && ((BarEntry*)e)->data) {
-            YS_MOTION(p)->field_f0 = a;
+            YS_MOTION(p)->capture_a = a;
             YS_MOTION(p)->flags_24 |= 4;
-            YS_MOTION(p)->field_fc = b;
-            YS_MOTION(p)->field_100 = 0;
+            YS_MOTION(p)->capture_b = b;
+            YS_MOTION(p)->capture_mset = 0;
             YS__MOTION__start_motion(p, ((BarEntry*)e)->data, s, 0.0f);
             func_00180800(p, i);
             if (ref) {

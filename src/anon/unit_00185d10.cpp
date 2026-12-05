@@ -925,7 +925,7 @@ void YS__BTLOBJ__set_hitback(Ent* p, QWord* v, f32 k)
     } else {
         p->dir = *v;
     }
-    if (p->tgt) k += p->tgt->field_1c8;
+    if (p->tgt) k += p->tgt->hitback_add;
     Normalize(&p->dir);
     YS_BTL(p)->hitback[3] = k * 0.1f;
 }

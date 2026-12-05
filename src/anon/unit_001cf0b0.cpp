@@ -49,7 +49,7 @@ u32 float2608_negative(u8* a0) asm("_Z18float2608_negativePh");
 u32 float2608_negative(u8* a0) {
     Ys1cfCommand* t7 = U1CF_PL(a0)->command;
     f32 f0 = 0.0f;
-    f32 f1 = t7->field_a30[0];
+    f32 f1 = t7->move_vec[0];
     if (f1 < f0) {
         return 1;
     }
@@ -331,7 +331,7 @@ void YS__NMPLAYER___OVR_control(u8* a0)
 namespace g001cf8a8 {
 struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory"); return *this; } } __attribute__((aligned(16)));
 void func_001cf8a8(u8* p) asm("func_001cf8a8");
-void func_001cf8a8(u8* p) { *(Vq*)U1CF_PL(p)->movement = *(Vq*)U1CF_PL(p)->command->field_a30; }
+void func_001cf8a8(u8* p) { *(Vq*)U1CF_PL(p)->movement = *(Vq*)U1CF_PL(p)->command->move_vec; }
 }  // namespace g001cf8a8
 
 // ---- 001cf8d0 from src/anon/batch_wcx2.cpp

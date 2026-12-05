@@ -507,7 +507,7 @@ void func_00138d60(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
     ((DkSpriteMessage*)a0)->align_type = 0;
 
     s32 v0 = func_0023aa58(a0 + 24);
-    ((DkSpriteMessage*)a0)->field_1ac = 0;
+    ((DkSpriteMessage*)a0)->font_type = 0;
 
     u32 v1 = 15;
     if (0 < v0) {

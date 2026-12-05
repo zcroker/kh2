@@ -39,7 +39,7 @@ void Tz__TRTE__SetupSel(void)
         Tz__Select__SetExOffset(trte_sel, i, func_0023aa78(o + 24), 0);
         u32 x = func_0023aa98(o + 24);
         ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType(x);
-        ((DkSpriteMessage*)o)->field_1ac = func_0028ddd8(x);
+        ((DkSpriteMessage*)o)->font_type = func_0028ddd8(x);
         func_001395f8(o);
     }
     Tz__Select__SetCurrent(trte_sel, sel, 1, 0, 2);
@@ -985,7 +985,7 @@ void Tz__HBTE__Setup(void) {
             o = func_002891b8(hbte_top_sel, i);
             s32 p = func_0023aa98(o + 24);
             ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType(p);
-            ((DkSpriteMessage*)o)->field_1ac = func_0028ddd8(p);
+            ((DkSpriteMessage*)o)->font_type = func_0028ddd8(p);
             func_001395f8(o);
         }
         if (!(D_00372030[i].flag&1)) func_00139570(o);

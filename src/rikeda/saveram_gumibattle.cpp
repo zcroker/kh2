@@ -111,7 +111,7 @@ void trap_obj_set_xyzrot(BD_VALUE* bd) {
 
 static void trap_1e0b40(BD_VALUE* bd) {
     YsPlayerCommand* o = ((YsPlayerObj*)YS_BD_OBJ(bd[0]))->command;
-    bd[0].i = (o->field_8 >> 2) & 1;
+    bd[0].i = (o->req_flags >> 2) & 1;
 }
 
 void trap_player_push_ability_button(BD_VALUE* bd) {

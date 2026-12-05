@@ -207,7 +207,7 @@ struct YsObj {
         YsMotion motion_obj;        // 0x140 the same bytes as a typed YS::MOTION
         struct {
             u32 motion_mset;        // 0x140 (YsMotion.mset)
-            u32 motion_4;           // 0x144 (YsMotion.field_4)
+            u32 motion_4;           // 0x144 (YsMotion.hook)
             u8 pad_0x148[0xc];
             s32 motion_id;          // 0x154 current motion number (YsMotion.cur)
             s32 field_158;          // 0x158
@@ -241,9 +241,9 @@ struct YsObj {
             u32 field_390;          // 0x390 (YsAct.desc)
         };
     };
-    u32 field_3a0;                  // 0x3a0 set from the YS__ACT__ExecTask queue entry (word 0)
-    u32 field_3a4;                  // 0x3a4 set from the YS__ACT__ExecTask queue entry (word 1)
-    f32 field_3a8;                  // 0x3a8 random delay (queue entry time * rand)
+    u32 listen_a;                   // 0x3a0 set from the YS__ACT__ExecTask queue entry (word 0)
+    u32 listen_b;                   // 0x3a4 set from the YS__ACT__ExecTask queue entry (word 1)
+    f32 listen_delay;               // 0x3a8 random delay (queue entry time * rand) before the deferred ACT::listen
     u8 pad_0x3ac[3];
     u8 field_3af;                   // 0x3af
     union {
@@ -311,10 +311,10 @@ struct YsObj {
     f32 field_5b0;                  // 0x5b0
     u8 pad_0x5b4[0xc];
     f32 field_5c0[4];               // 0x5c0
-    f32 field_5d0[4];               // 0x5d0
+    f32 barrier_pos[4];            // 0x5d0 barrier effect position (PLAYER::exec_barrier_effect)
     u8 pad_0x5e0[0x12];
-    u16 field_5f2;                  // 0x5f2
-    u16 field_5f4;                  // 0x5f4
+    u16 barrier_id;                 // 0x5f2 barrier collision id, 0xffff = none (exec_barrier_effect)
+    u16 message_wall_id;            // 0x5f4 0xffff = none (PLAYER::check_message_wall)
     u8 pad_0x5f6[6];
     f32 field_5fc;                  // 0x5fc
     u32 flags_600;                  // 0x600 bit-field word (two views read it as 64 bits)
@@ -329,7 +329,7 @@ struct YsObj {
     u8 pad_0x640[8];
     u32 field_648;                  // 0x648
     u8 pad_0x64c[0x18];
-    u32 field_664[2];               // 0x664 two collision words (YS__COLLISION__set)
+    u32 clsn_ids[2];               // 0x664 two collision words (YS__COLLISION__set)
     f32 wish_dir;                   // 0x66c
     union {                         // 0x670 attach node
         YsObjNode attach_node;
@@ -366,7 +366,7 @@ struct YsObj {
     };
     u32 effect_7b8[16];             // 0x7b8 effect handles (ryj__EFFECT__set_color)
     u32 flags_7f8;                  // 0x7f8
-    u8 field_7fc;                   // 0x7fc
+    u8 se_count;                   // 0x7fc bit 0 alternates the call_se id; ++ per call (unit_001b2780)
     u8 pad_0x7fd[3];
     union {                         // 0x800 YS::OBJOCC
         YsObjOcc occ;
@@ -457,8 +457,8 @@ YS_OBJ_CHECK(YsObj, field_23c, 0x23c);
 YS_OBJ_CHECK(YsObj, motion_callback, 0x2d4);
 YS_OBJ_CHECK(YsObj, act, 0x300);
 YS_OBJ_CHECK(YsObj, field_390, 0x390);
-YS_OBJ_CHECK(YsObj, field_3a0, 0x3a0);
-YS_OBJ_CHECK(YsObj, field_3a8, 0x3a8);
+YS_OBJ_CHECK(YsObj, listen_a, 0x3a0);
+YS_OBJ_CHECK(YsObj, listen_delay, 0x3a8);
 YS_OBJ_CHECK(YsObj, field_3af, 0x3af);
 YS_OBJ_CHECK(YsObj, field_414, 0x414);
 YS_OBJ_CHECK(YsObj, attack_bits, 0x47c);
@@ -472,7 +472,7 @@ YS_OBJ_CHECK(YsObj, field_55c, 0x55c);
 YS_OBJ_CHECK(YsObj, parent, 0x570);
 YS_OBJ_CHECK(YsObj, flags_588, 0x588);
 YS_OBJ_CHECK(YsObj, field_5b0, 0x5b0);
-YS_OBJ_CHECK(YsObj, field_5f2, 0x5f2);
+YS_OBJ_CHECK(YsObj, barrier_id, 0x5f2);
 YS_OBJ_CHECK(YsObj, field_5fc, 0x5fc);
 YS_OBJ_CHECK(YsObj, flags_600, 0x600);
 YS_OBJ_CHECK(YsObj, field_610, 0x610);

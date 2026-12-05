@@ -762,7 +762,7 @@ void func_00189740(Cmd* cmd, Ctx* ctx)
     case 29: if (ANM(obj)->flags_588 & 4) func_001775a8(obj); break;
     case 30: { u16 b = 0; if (cmd->argc >= 2) b = cmd->b; YS__LIMIT__PlayVoice(cmd->a, b, obj); break; }
     case 31: vibration_create_by_key(cmd->a); break;
-    case 34: if (ANM(obj)->command->field_8 & 4) YS__PLAYER__ability_airslide_sub(obj, ANM(obj)->field_550); break;
+    case 34: if (ANM(obj)->command->req_flags & 4) YS__PLAYER__ability_airslide_sub(obj, ANM(obj)->field_550); break;
     case 35: {
         if (ShouldTurn(obj)) YS__MOTION__start_2(ANM(obj)->motion_140, 4, 16.0f, 0.0f);
         break;

@@ -230,7 +230,7 @@ void dk__BILLBOARD__DrawDisableReason(u32 a0, u32 a1, f32 a2) {
     v0 = func_0013d7e0();
     ((DkBillboardDisableReason*)s1)->timer = f20;
     func_00138d60(s1, 10000, s0, v0, 47, s2, 0);
-    ((DkBillboardDisableReason*)s1)->msg.field_1ac = 1;
+    ((DkBillboardDisableReason*)s1)->msg.font_type = 1;
 }
 }  // namespace n0015ad80
 

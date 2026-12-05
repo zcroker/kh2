@@ -29,9 +29,9 @@ void YS__MOTION__capture(u8* p, u8* a1, u32 a2, f32 x) {
     YsMotion* m = (YsMotion*)p;
     YsObj* w = (YsObj*)a1;
     u32 o = (u32)m->obj;
-    YS__MOTION___Capture(o, r, m->field_f0, a1, o + 1160, x);
+    YS__MOTION___Capture(o, r, m->capture_a, a1, o + 1160, x);
     w->motion_obj.cur = a2;
-    w->motion_obj.field_100 = (u32)m->mset;
+    w->motion_obj.capture_mset = (u32)m->mset;
 }
 }  // namespace g40
 
@@ -699,9 +699,9 @@ void func_001802d8(u32, u32, u32, u32, u32, u32) asm("func_001802d8");
 
 void motion_start_or_capture(u8* p, u32 a, f32 x) {
     YsMotion* m = (YsMotion*)p;
-    u32 t = m->field_100;
+    u32 t = m->capture_mset;
     if (!t) f17f488((s32)p, a, x, 0.0f);
-    else func_001802d8(m->field_fc, t, m->field_f0, (u32)m->obj, a, 0);
+    else func_001802d8(m->capture_b, t, m->capture_a, (u32)m->obj, a, 0);
 }
 }  // namespace g59
 

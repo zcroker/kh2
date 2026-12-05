@@ -38,7 +38,7 @@ struct YsMotionList {
 
 struct YsMotion {
     u8* mset;                   // 0x000 YS::MOTIONSET (free_mset, is_raw)
-    u8* field_4;                // 0x004 set from func_001a97b8(mset, id_to_num())
+    u8* hook;                   // 0x004 YS__MOTION__set_hook; set from func_001a97b8(mset, id_to_num())
     u8* obj;                    // 0x008 owning object
     u8* anim;                   // 0x00c animation object with a vtable, 0 = no motion
     u32 anmatr;                 // 0x010
@@ -59,10 +59,10 @@ struct YsMotion {
     u32 context_d0;             // 0x0d0 kn::Motion context (destroyMotionContext)
     u32 context_d4;             // 0x0d4 kn::Motion context (destroyMotionContext)
     u8 field_d8[0x18];          // 0x0d8 passed to func_001447e0
-    u32 field_f0;               // 0x0f0
+    u32 capture_a;              // 0x0f0 MOTION::_capture arg a (passed on by capture / start_or_capture)
     u8 pad_0xf4[8];
-    u32 field_fc;               // 0x0fc
-    u32 field_100;              // 0x100
+    u32 capture_b;              // 0x0fc MOTION::_capture arg b
+    u32 capture_mset;           // 0x100 mset of the capturing motion, 0 = not captured (motion_start_or_capture)
     u8 pad_0x104[4];
     YsMotionSe se[8];           // 0x108 play_se table
     s32* ref;                   // 0x148 counter incremented by _capture, dropped by motion_release
@@ -71,7 +71,7 @@ struct YsMotion {
     u8* effect_tail;            // 0x190
     void (*on_end)(void*);      // 0x194 called with obj by motion_release, then cleared
 };
-YS_MOTION_CHECK(YsMotion, field_4, 0x4);
+YS_MOTION_CHECK(YsMotion, hook, 0x4);
 YS_MOTION_CHECK(YsMotion, obj, 0x8);
 YS_MOTION_CHECK(YsMotion, cur, 0x14);
 YS_MOTION_CHECK(YsMotion, anmatr_20, 0x20);
@@ -84,9 +84,9 @@ YS_MOTION_CHECK(YsMotion, sync_next, 0x9c);
 YS_MOTION_CHECK(YsMotion, field_a0, 0xa0);
 YS_MOTION_CHECK(YsMotion, context_d0, 0xd0);
 YS_MOTION_CHECK(YsMotion, field_d8, 0xd8);
-YS_MOTION_CHECK(YsMotion, field_f0, 0xf0);
-YS_MOTION_CHECK(YsMotion, field_fc, 0xfc);
-YS_MOTION_CHECK(YsMotion, field_100, 0x100);
+YS_MOTION_CHECK(YsMotion, capture_a, 0xf0);
+YS_MOTION_CHECK(YsMotion, capture_b, 0xfc);
+YS_MOTION_CHECK(YsMotion, capture_mset, 0x100);
 YS_MOTION_CHECK(YsMotion, se, 0x108);
 YS_MOTION_CHECK(YsMotion, ref, 0x148);
 YS_MOTION_CHECK(YsMotion, disable_effect, 0x14c);

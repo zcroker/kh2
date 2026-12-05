@@ -1830,7 +1830,7 @@ void trap_player_set_exec_rc(BD_VALUE* bd) {
 // ---- 00174278 gap
 namespace g00174278 {
 void func_00174278(BD_VALUE* bd) asm("func_00174278");
-void func_00174278(BD_VALUE* bd) { bd->i = ((YsTrapRef*)bd[0].p)->obj->command->field_a1e; }
+void func_00174278(BD_VALUE* bd) { bd->i = ((YsTrapRef*)bd[0].p)->obj->command->cmd_elem_id; }
 }  // namespace g00174278
 
 // ---- 00174290 from src/anon/batch_w43.cpp

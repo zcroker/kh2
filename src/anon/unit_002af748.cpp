@@ -213,7 +213,7 @@ void Tz__JmPuzzle__SetupGame(void) {
     func_0028d980(r, n1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, -1, 0);
     func_00139620(r);
     func_0028dcc0(r, b);
-    ((DkSpriteMessage*)r)->field_1ac = 3;
+    ((DkSpriteMessage*)r)->font_type = 3;
     ((DkSpriteMessage*)r)->color = attr;
     func_001395f8(r);
     ((DkSpriteMessage*)r)->text = (s32)o->sub;
@@ -222,7 +222,7 @@ void Tz__JmPuzzle__SetupGame(void) {
     func_00139620(r);
     func_0028dcc0(r, b);
     func_00138c68(r, 0, func_0023aa98(b + 24));
-    ((DkSpriteMessage*)r)->field_1ac = 3;
+    ((DkSpriteMessage*)r)->font_type = 3;
     ((DkSpriteMessage*)r)->color = attr;
     func_001395f8(r);
     ((DkSpriteMessage*)r)->text = func_00192048(jmpuzzle_get_image_help_msg());

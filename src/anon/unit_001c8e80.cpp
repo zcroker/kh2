@@ -163,7 +163,7 @@ u32 YS__ACTION_LKDASH__check_cancel(u32 a0, u32 a1) {
 
     if (is_field340_eq195(s17, s16) != 0) {
         u32 t = (u32)((YsPlayerObj*)s16)->command;
-        if ((((YsPlayerCommand*)t)->field_8 & 4) == 0) {
+        if ((((YsPlayerCommand*)t)->req_flags & 4) == 0) {
             return func_0016bd60(s16, 0);
         }
     }

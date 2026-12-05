@@ -20,10 +20,10 @@ struct YsPlayerC {
 };
 YS_CHECK_OFFSET(YsPlayerC, flags_8, 0x8);
 
-YS_CHECK_OFFSET(YsPartyParam, field_c, 0xc);
-YS_CHECK_OFFSET(YsPartyParam, field_2c, 0x2c);
-YS_CHECK_OFFSET(YsPartyParam, field_38, 0x38);
-YS_CHECK_OFFSET(YsPartyParam, field_58, 0x58);
+YS_CHECK_OFFSET(YsPartyParam, flags_c, 0xc);
+YS_CHECK_OFFSET(YsPartyParam, combo_max_ground, 0x2c);
+YS_CHECK_OFFSET(YsPartyParam, mpdrive_time_rate, 0x38);
+YS_CHECK_OFFSET(YsPartyParam, damage_mp_rate, 0x58);
 
 YS_CHECK_OFFSET(YsPartyAbility, flags_14, 0x14);
 
