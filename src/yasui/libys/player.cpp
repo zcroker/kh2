@@ -514,13 +514,13 @@ void YS__PLAYER___OVR_pre_exec(u8* p)
     if ((*(s32 (**)(u8*))(YS_PLAYER(p)->vt + 64))(p) && (u8*)YS_PLAYER(p)->sheet && !func_00197920()
         && (u32)(YS_PLAYER(p)->sheet->field_1af - 2) < 2) {
         f32 s = dk_vsync_func_frame_time;
-        if (!func_001917c0()) s *= *(f32*)(ys_pref_player + 108);
+        if (!func_001917c0()) s *= ((YsPrefPlayer*)ys_pref_player)->field_6c;
         switch (YS_PLAYER(p)->sheet->field_1af) {
         case 2:
-            s *= *(f32*)(func_00177860(p) + 64);
+            s *= ((YsAbility*)func_00177860(p))->field_40;
             break;
         case 3:
-            s *= *(f32*)(func_00177860(p) + 108);
+            s *= ((YsAbility*)func_00177860(p))->field_6c;
             break;
         }
         YS__SHEET__add_drive_time((u8*)YS_PLAYER(p)->sheet, -s);
@@ -702,8 +702,8 @@ void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__PLAYER__exec_reaction_command(u8* a0, u8* a1)
 {
     YsPlayerCommand* t;
-    if (*(u16*)(a1 + 38) && func_00181a70(a0))
-        YS__SAVERAM_BATTLE__inc_rccount(saveram_battle, *(u16*)(a1 + 38));
+    if (((YsReactionCmd*)a1)->rc_id && func_00181a70(a0))
+        YS__SAVERAM_BATTLE__inc_rccount(saveram_battle, ((YsReactionCmd*)a1)->rc_id);
     if (!YS__OBJ__is_valid(YS_PLAYER(a0)->command->field_c)) return;
     YS__PARTY__reset_combo(a0);  // set_bytes_2820_2821
     switch (a1[37]) {
@@ -782,7 +782,7 @@ void YS__PLAYER___OVR_attack(u8* p) {
     }
     YS__PARTY__partyattack(p, e, (u32)YS_PLAYER(p)->field_b40 + 4);
     if (YS_PLAYER(p)->field_c->flags_8 & 0x20) {
-        u16 id = *(u16*)(e + 8);
+        u16 id = ((YsAttackEntry*)e)->id;
         if (id > 210) {
         YS__MOTION__start_2(D_00351068 + 320, id, 0.0f, 0.0f);
         func_0017f5e0(D_00351068 + 320, 0, 0, 0.0f, 0.0f);
@@ -982,9 +982,9 @@ s32 YS__PLAYER__ability_glide(u8* p) {
     s32 r = YS__ABILITY__get_level(func_00177860(p), 3);
     if (r > 0 && !busy(p) && YS__OBJ__is_jump(p) && YS__OBJ__can_control(p)) {  // obj_is_enabled
         u8* e = to_1ce2a0_index_minus1(r);  // to_1ce2a0_index_minus1
-        f32 d = func_00184a90(p) - *(f32*)(YS__OBJ__get_pos(p) + 4) > 0.0f
-                    ? func_00184a90(p) - *(f32*)(YS__OBJ__get_pos(p) + 4) : 0.0f;
-        if (*(f32*)(e + 52) < d) {
+        f32 d = func_00184a90(p) - ((f32*)YS__OBJ__get_pos(p))[1] > 0.0f
+                    ? func_00184a90(p) - ((f32*)YS__OBJ__get_pos(p))[1] : 0.0f;
+        if (((YsAbilityLevel*)e)->field_34 < d) {
             YS_PLAYER(p)->field_f0_ptr = e;
             if (YS_PLAYER(p)->field_10[3] == 0.0f) func_0016bd60(p, 17);
             else func_0016bd60(p, 18);
@@ -1102,7 +1102,7 @@ s32 YS__PLAYER__ability_dodgeroll(u8* o) {
         func_0016aef0(o, o + 16);
         YS__MOTION__start_2(o + 320, 209, 0.0f, 0.0f);
         func_0017f5e0(o + 320, 0, 0, 0.0f, 0.0f);
-        func_00176a60(o, *(f32*)(to_1ce2a0_index_minus1(n) + 64));
+        func_00176a60(o, ((YsAbilityLevel*)to_1ce2a0_index_minus1(n))->field_40);
         return 1;
     }
     return 0;
@@ -1250,8 +1250,8 @@ void YS__PLAYER___OVR_attack_callback(u8* o, u8* t, u32 v, Arg37* a)
         m[1] = v;
         func_0016cce8__67414(YS_PARTY(e)->field_484, 15, m, 2, 0);
     }
-    if (a->k && (*(u32*)(t + 1416) & 0x10)) {
-        u32 fl = *(u32*)(t + 1416);
+    if (a->k && (YS_PARTY(t)->flags_588 & 0x10)) {
+        u32 fl = YS_PARTY(t)->flags_588;
         f32 f = a->k;
         Sub37* s = (Sub37*)YS_PLAYER(o)->sheet;
         switch (s->st) {
@@ -2070,7 +2070,7 @@ void YS__PLAYER___OVR_add_hp(u32 a0, u32 a1, u32 a2, u32 a3) {
                 f20 = f20 / f0;
 
                 u32 v0 = func_00177860(s0);
-                f0 = *(f32*)(v0 + 84);
+                f0 = ((YsAbility*)v0)->field_54;
                 f20 = f20 * f0;
                 YS__PLAYER__add_drive(s0, f20);
             }
@@ -2280,10 +2280,10 @@ extern "C" u32 YS__PLAYER__CheckCrown(...) asm("YS__PLAYER__CheckCrown");
 extern u8 ys_player asm("ys_player");
 
 void player_check_crown() {
-    if (YS__OBJ__is_exist(*(u32*)((u32)&ys_player + (s32)(0))) == 0u) {
+    if (YS__OBJ__is_exist(*(u32*)&ys_player) == 0u) {
         return;
     }
-    YS__PLAYER__CheckCrown(*(u32*)((u32)&ys_player + (s32)(0)));
+    YS__PLAYER__CheckCrown(*(u32*)&ys_player);
 }
 }  // namespace q63
 

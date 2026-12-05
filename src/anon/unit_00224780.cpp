@@ -102,13 +102,13 @@ extern u8  D_00360000 asm("D_00360000");
 /*TARGET 00224828*/
 void sa__MUSICAL__setSuccess() asm("_Z23sa__MUSICAL__setSuccessv");
 void sa__MUSICAL__setSuccess() {
-    u32 v = *(u32*)((u8*)&D_00360000 - 8672u);
-    u32 cur = *(u32*)((u8*)&D_00360000 - 9512u);
+    u32 v = sa_frame;
+    u32 cur = sa_success_frame;
     if (cur != v) {
-        s32 n = *(s32*)((u8*)&D_00360000 - 9516u);
+        s32 n = sa_success_rest;
         if (n > 0) {
-            *(s32*)((u8*)&D_00360000 - 9516u) = n - 1;
-            *(u32*)((u8*)&D_00360000 - 9512u) = v;
+            sa_success_rest = n - 1;
+            sa_success_frame = v;
         }
     }
 }
@@ -165,10 +165,10 @@ extern u8  D_00360000 asm("D_00360000");
 /*TARGET 00224890*/
 s32 musical_update_max_combo() asm("_Z24musical_update_max_combov");
 s32 musical_update_max_combo() {
-    s32 a = *(s32*)((u8*)&D_00360000 - 9524u);
-    s32 b = *(s32*)((u8*)&D_00360000 - 9528u);
+    s32 a = sa_combo;
+    s32 b = sa_max_combo;
     if (b < a) {
-        *(s32*)((u8*)&D_00360000 - 9528u) = a;
+        sa_max_combo = a;
         return 1;
     }
     return 0;
@@ -195,7 +195,7 @@ u32 musical_add_combo(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17musical_add_combo
 // 001ac7c8: moved to src/anon/unit_001abb28.cpp
 
 u32 musical_add_combo(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)((u32)&D_00360000) - 9524u) = (u32)(((u32)(((u32)(*(u32*)((u32)((u32)&D_00360000) - 9524u)))) + 1u));
+    sa_combo = (u32)(((u32)(((u32)(sa_combo))) + 1u));
     return musical_update_max_combo(a0, a1, a2, a3);
 }
 }  // namespace n002248d0
@@ -287,7 +287,7 @@ u32 musical_combo_pending_value(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)(*(u32*)((u32)&D_0035dade + 2));
+    return (u32)(sa_combo_pending);
 }
 }  // namespace n00224978
 
@@ -327,7 +327,7 @@ namespace n002249a8 {
 /*TARGET 002249a8*/
 void musical_set_stage(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17musical_set_stagejjjj");
 void musical_set_stage(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)&D_0035da80 + 64) = (u32)a0;
+    sa_stage = (u32)a0;
 }
 }  // namespace n002249a8
 
@@ -340,7 +340,7 @@ u32 sa__MUSICAL__getStage(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36dac
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)(*(u32*)((u32)&D_0035da80 + 64));
+    return (u32)(sa_stage);
 }
 }  // namespace n002249b8
 
@@ -656,7 +656,7 @@ u32 func_00105110(...) asm("func_00105110");
 /*TARGET 00224f08*/
 void sa__printTaskFinalizer(u8* a0) asm("_Z22sa__printTaskFinalizerPh");
 void sa__printTaskFinalizer(u8* a0) {
-    u32 v = *(u32*)(a0 + 4);
+    u32 v = ((SaTask*)a0)->work;
     if (v != 0) {
         func_00105110(v);
     }
@@ -994,11 +994,11 @@ u32 func_00106420(...) asm("func_00106420");
 /*TARGET 002255f0*/
 void func_002255f0() asm("_Z13func_002255f0v");
 void func_002255f0() {
-    if (*(u32*)((u8*)&D_00360000 - 9500u) != 0) {
-        func_00170c00(*(u32*)((u8*)&D_00360000 - 9496u));
-        *(u32*)((u8*)&D_00360000 - 9496u) = 0;
-        func_00106420(*(u32*)((u8*)&D_00360000 - 9500u));
-        *(u32*)((u8*)&D_00360000 - 9500u) = 0;
+    if (sa_g_dae4 != 0) {
+        func_00170c00(sa_g_dae8);
+        sa_g_dae8 = 0;
+        func_00106420(sa_g_dae4);
+        sa_g_dae4 = 0;
     }
 }
 }  // namespace n002255f0
@@ -1120,21 +1120,21 @@ void sa__EVENT__set_bgm_send(u8* p) asm("sa__EVENT__set_bgm_send");
 void sa__EVENT__set_bgm_send(u8* p) {
     if (sa__EVENT__checkStart(((EvCmdU*)p)->start_id)) return;
     if (ssl_bgm_play_pending_count(1)) SOUND__bgmStop(1);
-    u8* a = sa__EVENT__get_read_wk_by_name(SOUND__getBgmFileName(*(s16*)(p + 8)), 6);
+    u8* a = sa__EVENT__get_read_wk_by_name(SOUND__getBgmFileName(((EvCmdS*)p)->arg_8), 6);
     u32 id = 0;
     u32 q = sound_get_bgm_wave_filename_from_header(((ReadWk*)a)->buf, &id);
-    store_global_pair_bool(id, *(s16*)(p + 8));
+    store_global_pair_bool(id, ((EvCmdS*)p)->arg_8);
     u8* b = sa__EVENT__get_read_wk_by_name(q, 5);
     s32 m = ((EvCmd*)p)->arg_6;
     if (m == 2) {
         m = 0;
-        bgm_slot_set_id(0, *(s16*)(p + 8));  // entry16_set_word0
-        bgm_slot_set_id(1, *(s16*)(p + 8));  // entry16_set_word0
-        bgm_slot_set_cur(0, *(s16*)(p + 8));
-        bgm_slot_set_cur(1, *(s16*)(p + 8));
+        bgm_slot_set_id(0, ((EvCmdS*)p)->arg_8);  // entry16_set_word0
+        bgm_slot_set_id(1, ((EvCmdS*)p)->arg_8);  // entry16_set_word0
+        bgm_slot_set_cur(0, ((EvCmdS*)p)->arg_8);
+        bgm_slot_set_cur(1, ((EvCmdS*)p)->arg_8);
     } else {
-        bgm_slot_set_id(m, *(s16*)(p + 8));  // entry16_set_word0
-        bgm_slot_set_cur(m, *(s16*)(p + 8));
+        bgm_slot_set_id(m, ((EvCmdS*)p)->arg_8);  // entry16_set_word0
+        bgm_slot_set_cur(m, ((EvCmdS*)p)->arg_8);
     }
     bgm_slot_set_volume(m, 0);  // entry16_set_field8
     transfer_request(m, 2, ((ReadWk*)a)->buf, ((ReadWk*)a)->size, func_00225738, a);
@@ -1218,8 +1218,8 @@ s32 sa__EVENT__is_waiting_cache_flush() {
     if (ok == 0) {
         return 0;
     }
-    s32 a = *(s32*)((u8*)&D_00360000 - 9488u);
-    s32 b = *(s32*)((u8*)&D_00360000 - 8672u);
+    s32 a = sa_g_daf0;
+    s32 b = sa_frame;
     u32 x = (u32)(b < a);
     return x < 1;
 }
@@ -1321,7 +1321,7 @@ namespace n00225cd8 {
 /*TARGET 00225cd8*/
 void func_00225cd8() asm("_Z13func_00225cd8v");
 void func_00225cd8() {
-    if (*(u8*)((u32)&D_00360000 - 8696) != 1) {
+    if (sa_g_de08 != 1) {
         return;
     }
 
@@ -1521,7 +1521,7 @@ void read_wk_loaded_cb(u32 a0, u32 a1, u8* a2) asm("_Z17read_wk_loaded_cbjjPh");
 void read_wk_loaded_cb(u32 a0, u32 a1, u8* a2) {
     (void)a0;
     (void)a1;
-    if (*(u32*)((u8*)&D_00360000 - 8976u) != 0) {
+    if (sa_read_wk != 0) {
         ((ReadWk*)a2)->state = 3;
     }
 }
@@ -1757,19 +1757,19 @@ u32 sa__EVENT__next_jump_point(u32 a0, u32 a1) {
         goto STORE_FAIL;
     }
 
-    *(u32*)(a0 + 0) = (u32)t5;
+    *(u32*)a0 = (u32)t5;
 
     p = D_0035dd08[D_0035de60];
 
     n = ((n00226090::W1966Hdr*)p)->end;
     n = n - 1;
-    *(u32*)(a1 + 0) = (u32)n;
+    *(u32*)a1 = (u32)n;
 
     D_0035de60 = D_0035de60 + 1;
     return 1;
 
 STORE_FAIL:
-    *(u32*)(a0 + 0) = t7;
+    *(u32*)a0 = t7;
 FAIL:
     return 0;
 }
@@ -2267,8 +2267,8 @@ extern u8 D_00360000 asm("D_00360000");
 /*TARGET 00226ea0*/
 u32 event_end_now(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13event_end_nowjjjj");
 u32 event_end_now(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u8*)((u32)((u32)&D_00360000) - 8665u) = (u8)(0x00000000u);
-    *(u32*)((u32)((u32)&D_00360000) - 9456u) = (u32)(0x00000004u);
+    sa_g_de27 = (u8)(0x00000000u);
+    sa_g_db10 = (u32)(0x00000004u);
     return sa__EVENT__event_end_sub(0x00000000u, a1, a2, a3);
 }
 }  // namespace n00226ea0
@@ -2434,7 +2434,7 @@ namespace n00227108 {
 /*TARGET 00227108*/
 void func_00227108(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00227108jjjj");
 void func_00227108(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)&D_0035db00 + 12) = (u32)a0;
+    sa_g_db0c = (u32)a0;
 }
 }  // namespace n00227108
 
@@ -2734,8 +2734,8 @@ u32 sa__READ_WK__set_buffer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23sa__READ_WK
 u32 sa__READ_WK__set_buffer(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     r15 = (u32)((s32)0u + (2));
-    *(u32*)((u32)r5 + (s32)(24)) = r4;
-    *(u32*)((u32)r5 + (s32)(4)) = r15;
+    ((ReadWk*)r5)->id = r4;
+    ((ReadWk*)r5)->state = r15;
     r2 = r4;
     return r2;
 }
@@ -2801,7 +2801,7 @@ void TASK__kill(void*) asm("TASK__kill");
 /*TARGET 00227950*/
 void event_free_read_wk_task(u8* p) asm("event_free_read_wk_task");
 void event_free_read_wk_task(u8* p) {
-    s32 key = *(s32*)(p + 4);
+    s32 key = ((SaTask*)p)->work;
     s32 i;
     for (i = 0; i < 128; i++) {
         E11* e = (E11*)(i * sizeof(E11) + (u32)D_0035dcf0);
@@ -2817,7 +2817,7 @@ u32 TASK__kill(u32, u32, u32, u32) asm("_Z10TASK__killjjjj");
 /*TARGET 00227a08*/
 u32 sa__EVENT__setDeleteMarkTask(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28sa__EVENT__setDeleteMarkTaskjjjj");
 u32 sa__EVENT__setDeleteMarkTask(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)((u32)(((u32)(*(u32*)((u32)(a0) + 4u)))) + 4u) = (u32)(0x00000004u);
+    ((ReadWk*)((SaTask*)a0)->work)->state = (u32)(0x00000004u);
     return TASK__kill(a0, a1, a2, a3);
 }
 }  // namespace n00227a08
@@ -2884,7 +2884,7 @@ extern u8  D_00360000 asm("D_00360000");
 u8* find_loaded_read_wk(u32 a0, u32 a1) asm("_Z19find_loaded_read_wkjj");
 u8* find_loaded_read_wk(u32 a0, u32 a1) {
     s32 i = 0;
-    u8* p = *(u8**)((u8*)&D_00360000 - 8976u);
+    u8* p = sa_read_wk;
     while (1) {
         u8* out = p;
         if ((u32)((ReadWk*)p)->kind != a1) {
@@ -2986,7 +2986,7 @@ u32 func_00227d10(...) asm("func_00227d10");
 u8* func_00227d10(u32 a0) asm("_Z13func_00227d10j");
 u8* func_00227d10(u32 a0) {
     s32 i = 0;
-    u8* p = *(u8**)((u8*)&D_00360000 - 8964u);
+    u8* p = sa_idx_tbl;
     while (i < 96) {
         if (((IdxEntry*)p)->kind != -1) {
             if (((IdxEntry*)p)->key == a0) {
@@ -3007,8 +3007,8 @@ extern u8  D_00360000 asm("D_00360000");
 u8* event_idx_find_data(u32 a0) asm("_Z19event_idx_find_dataj");
 u8* event_idx_find_data(u32 a0) {
     s32 i = 0;
-    u8* p_data = *(u8**)((u8*)&D_00360000 - 8960u);
-    u8* p_idx = *(u8**)((u8*)&D_00360000 - 8964u);
+    u8* p_data = sa_idx_data;
+    u8* p_idx = sa_idx_tbl;
     while (i < 96) {
         if (((IdxEntry*)p_idx)->kind != -1) {
             if (((IdxEntry*)p_idx)->key == a0) {
@@ -3209,7 +3209,7 @@ void sa__EVENT__event_task_create(u32 a) {
     if (!D_0035de38) {
         u8* v = func_00102788(D_0035de3c, a, w, (void*)func_00228058);
         D_0035de38 = v;
-        *(u8**)(v + 48) = (u8*)func_002280f8;
+        ((SaTask*)v)->exec = (void*)func_002280f8;
         D_0035de27 = 0;
     }
 }
@@ -3329,11 +3329,11 @@ extern u8  D_00360000 asm("D_00360000");
 /*TARGET 002283f8*/
 s32 sa__EVENT__getRestFrame() asm("_Z23sa__EVENT__getRestFramev");
 s32 sa__EVENT__getRestFrame() {
-    s32 a = *(s32*)((u8*)&D_00360000 - 8664u);
+    s32 a = sa_end_frame;
     if (a == -1) {
         return 0;
     }
-    s32 b = *(s32*)((u8*)&D_00360000 - 8672u);
+    s32 b = sa_frame;
     return a - b;
 }
 }  // namespace n002283f8

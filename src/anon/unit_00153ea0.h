@@ -12,11 +12,14 @@
 struct DkGaugeSheet {
     u32 field_0;                // 0x000 copied into the gauge on cure/reload
     u32 field_4;                // 0x004 divisor of DkGaugeParty.field_24 in gauge_friend_update_hp_rings
-    u8 pad_0x8[0x1a7];
+    u8 pad_0x8[0x180 - 0x8];
+    u32 field_180;              // 0x180 bar scale 10 (dk__GAUGE_PLAYER__updateMP)
+    u32 field_184;              // 0x184 bar scale 9 (dk__GAUGE_PLAYER__updateMP)
+    u8 pad_0x188[0x1af - 0x188];
     u8 field_1af;               // 0x1af state code (0..4)
-    u8 pad_0x1b0;
+    u8 field_1b0;               // 0x1b0 passed to dk__GAUGE_PLAYER__createDriveCircle
     u8 field_1b1;               // 0x1b1
-    u8 pad_0x1b2;
+    u8 field_1b2;               // 0x1b2 drive is full when field_1b1 >= field_1b2
     u8 field_1b3;               // 0x1b3 divisor of field_1b8
     f32 field_1b4;              // 0x1b4
     f32 field_1b8;              // 0x1b8
@@ -24,7 +27,11 @@ struct DkGaugeSheet {
     u32 flags_250;              // 0x250
 };
 DKG_CHECK(DkGaugeSheet, field_4, 0x4);
+DKG_CHECK(DkGaugeSheet, field_180, 0x180);
+DKG_CHECK(DkGaugeSheet, field_184, 0x184);
 DKG_CHECK(DkGaugeSheet, field_1af, 0x1af);
+DKG_CHECK(DkGaugeSheet, field_1b0, 0x1b0);
+DKG_CHECK(DkGaugeSheet, field_1b2, 0x1b2);
 DKG_CHECK(DkGaugeSheet, field_1b1, 0x1b1);
 DKG_CHECK(DkGaugeSheet, field_1b3, 0x1b3);
 DKG_CHECK(DkGaugeSheet, field_1b4, 0x1b4);
@@ -53,8 +60,10 @@ struct DkSprite {
     void* parent;               // 0x18c
     s32 field_190;              // 0x190
     u8 field_194;               // 0x194
-    u8 pad_0x195[3];
+    u8 field_195;               // 0x195 set to 1 by Tz::Pause::StartFade
+    u8 pad_0x196[2];
 };
+DKG_CHECK(DkSprite, field_195, 0x195);
 DKG_CHECK(DkSprite, field_184, 0x184);
 DKG_CHECK(DkSprite, sq_num, 0x188);
 DKG_CHECK(DkSprite, parent, 0x18c);

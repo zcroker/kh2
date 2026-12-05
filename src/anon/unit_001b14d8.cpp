@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_001b14d8_obj.h"  // YsLight
 
 // Light/fog effects (0x1b14d8-0x1b1c38): a pool of 16 effects (40 bytes each) with a free-index
 // stack and an active list. Each frame the active effects are faded and folded into the map's
@@ -143,10 +144,10 @@ u8* ys_light_create(s32 t) {
         D_01d44100_c.tail = l;
         D_01d44100_c.head = l;
     } else {
-        *(u8**)(D_01d44100_c.tail + 4) = l;
+        ((YsLight*)D_01d44100_c.tail)->next = (YsLight*)l;
         D_01d44100_c.tail = l;
     }
-    *(u8**)(l + 4) = 0;
+    ((YsLight*)l)->next = 0;
     return l;
 }
 
@@ -155,10 +156,10 @@ struct C4_001b1a30 { u8 r, g, b, a; };
 f32* func_0015cc70();
 void func_001b19a8(u8* p, s32 a1) {
     *(s32*)p = a1;
-    *(u32*)(p + 12) = 0;
+    ((YsLight*)p)->fade_step_u = 0;
     s32 m = 128;
-    *(u32*)(p + 16) = 0;
-    *(f32*)(p + 8) = 1.0f;
+    ((YsLight*)p)->flags = 0;
+    ((YsLight*)p)->fade = 1.0f;
     C4_001b1a30* c = (C4_001b1a30*)(p + 20);
     c->r = m;
     c->g = m;
@@ -166,19 +167,19 @@ void func_001b19a8(u8* p, s32 a1) {
     c->a = m;
     if (*(s32*)p == 1) {
         f32* v = func_0015cc70();
-        *(f32*)(p + 24) = v[1];
-        *(f32*)(p + 28) = v[2];
-        *(f32*)(p + 32) = v[3];
-        *(f32*)(p + 36) = v[4];
+        ((YsLight*)p)->near = v[1];
+        ((YsLight*)p)->far = v[2];
+        ((YsLight*)p)->min = v[3];
+        ((YsLight*)p)->max = v[4];
     }
 }
 
 void YS__LIGHT__Create(u8* p, s32 a1) {
     *(s32*)p = a1;
-    *(u32*)(p + 12) = 0;
+    ((YsLight*)p)->fade_step_u = 0;
     s32 m = 128;
-    *(u32*)(p + 16) = 0;
-    *(f32*)(p + 8) = 1.0f;
+    ((YsLight*)p)->flags = 0;
+    ((YsLight*)p)->fade = 1.0f;
     C4_001b1a30* c = (C4_001b1a30*)(p + 20);
     c->r = m;
     c->g = m;
@@ -186,10 +187,10 @@ void YS__LIGHT__Create(u8* p, s32 a1) {
     c->a = m;
     if (*(s32*)p == 1) {
         f32* v = func_0015cc70();
-        *(f32*)(p + 24) = v[1];
-        *(f32*)(p + 28) = v[2];
-        *(f32*)(p + 32) = v[3];
-        *(f32*)(p + 36) = v[4];
+        ((YsLight*)p)->near = v[1];
+        ((YsLight*)p)->far = v[2];
+        ((YsLight*)p)->min = v[3];
+        ((YsLight*)p)->max = v[4];
     }
 }
 
@@ -215,7 +216,7 @@ void YS__FADE__exec(...);  // float_accumulate_clamped
 u32 fade_exec_is_active(u8* a0) {
     u8* s0 = a0;
     YS__FADE__exec(s0 + 8);
-    if (*(f32*)(s0 + 8) == 0.0f) {
+    if (((YsLight*)s0)->fade == 0.0f) {
         return 0;
     }
     return 1;
@@ -223,7 +224,7 @@ u32 fade_exec_is_active(u8* a0) {
 
 // 0x1b1b98 (not in the layout): is the fade still moving?
 u8 func_001b1b98(u8* p) {
-    s32 r = *(f32*)(p + 12) != 0.0f;
+    s32 r = ((YsLight*)p)->fade_step != 0.0f;
     return r;
 }
 
@@ -248,7 +249,7 @@ void func_001b1be0_f(u8* p, f32 x) {
 // 0x1b1c10: fades the effect out over a1.
 void func_001ad990_u(u32, f32, f32, f32) asm("YS__FADE__start");
 void fade_to_zero(u8* a0, f32 a1) {
-    func_001ad990_u((u32)(a0 + 8), *(f32*)(a0 + 8), 0.0f, a1);
+    func_001ad990_u((u32)&((YsLight*)a0)->fade, ((YsLight*)a0)->fade, 0.0f, a1);
 }
 }
 
@@ -268,7 +269,7 @@ void YS__LIGHT__static_init_destruct(u32 a, u32 b)
     if (b == 0xffff && a == 1) {
         u8* p = D_01d44108;
         for (s32 i = 15; i != -1; i--) {
-            *(f32*)(p + 12) = *(f32*)(p + 8) = 0.0f;
+            ((YsLight*)p)->fade_step = ((YsLight*)p)->fade = 0.0f;
             zero_one_word(p + 16);
             p += 40;
         }

@@ -128,3 +128,49 @@ YS_CHECK_OFFSET(YsPlayerObj, kind, 0xb50);
 YS_CHECK_OFFSET(YsPlayerObj, field_b5c, 0xb5c);
 YS_CHECK_OFFSET(YsPlayerObj, lkdash_effect, 0xb60);
 YS_CHECK_OFFSET(YsPlayerObj, command_phase, 0xb64);
+
+// YS::ABILITY record returned by YS::PARTY::get_ability (func_00177860); only the floats player.cpp reads.
+struct YsAbility {
+    u8 pad_0x0[0x40];
+    f32 field_40;    // 0x040 speed scale (state 2 of the sheet)
+    u8 pad_0x44[0x10];
+    f32 field_54;    // 0x054
+    u8 pad_0x58[0x14];
+    f32 field_6c;    // 0x06c speed scale (state 3 of the sheet)
+};
+YS_CHECK_OFFSET(YsAbility, field_40, 0x40);
+YS_CHECK_OFFSET(YsAbility, field_54, 0x54);
+YS_CHECK_OFFSET(YsAbility, field_6c, 0x6c);
+
+// ys_pref_player tuning record; only the field read through a byte pointer here.
+struct YsPrefPlayer {
+    u8 pad_0x0[0x6c];
+    f32 field_6c;    // 0x06c frame time scale
+};
+YS_CHECK_OFFSET(YsPrefPlayer, field_6c, 0x6c);
+
+// Row returned by to_1ce2a0_index_minus1 (one per ability level).
+struct YsAbilityLevel {
+    u8 pad_0x0[0x34];
+    f32 field_34;    // 0x034 glide: minimum height above the ground
+    u8 pad_0x38[8];
+    f32 field_40;    // 0x040 passed to func_00176a60
+};
+YS_CHECK_OFFSET(YsAbilityLevel, field_34, 0x34);
+YS_CHECK_OFFSET(YsAbilityLevel, field_40, 0x40);
+
+// Reaction command record (second argument of YS__PLAYER__exec_reaction_command).
+struct YsReactionCmd {
+    u8 pad_0x0[0x25];
+    u8 kind;         // 0x025 switched on
+    u16 rc_id;       // 0x026 counted with YS__SAVERAM_BATTLE__inc_rccount when non-zero
+};
+YS_CHECK_OFFSET(YsReactionCmd, kind, 0x25);
+YS_CHECK_OFFSET(YsReactionCmd, rc_id, 0x26);
+
+// Attack entry from YS__CHOOSE_ATTACK__get_attack.
+struct YsAttackEntry {
+    u8 pad_0x0[8];
+    u16 id;          // 0x008
+};
+YS_CHECK_OFFSET(YsAttackEntry, id, 0x8);

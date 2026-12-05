@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "unit_001855e0_obj.h"  // YsWeapon, YsEnemy
 
 // 0x1855e0-0x185d10: YS::OBJ, between src/anon/unit_00183088.cpp and src/anon/unit_00185d10.cpp: OBJ vtable
 // entries (incl. the never-written 0x1855e0, 0x185658, 0x185688 and 0x185cb8) and helpers. Each function
@@ -27,9 +28,9 @@ void func_001855e0(u8* o) {
     u8* m = o + 320;
     if (*(u32*)m && _ZN2YS3OBJ9is_attachEv(o)) {
         _ZN2YS3OBJ6detachEv(o);
-        YS__MOTION__unsync(*(u8**)(o + 2548) + 320, m);
+        YS__MOTION__unsync(((YsWeapon*)o)->owner->motion_140, m);
     }
-    ((u32*)(*(u8**)(o + 2548) + 2808))[*(s32*)(o + 2556)] = 0;
+    ((YsWeapon*)o)->owner->field_af8[((YsWeapon*)o)->slot] = 0;
     YS__OBJ___OVR_leave(o);
 }
 
@@ -44,9 +45,9 @@ void func_00185688(u8* o) {
     if (motion_is_no_motion(o + 320)) {
         YS__OBJ__set_fog(o, 255, 255, 255, 1.0f, 0.0f);
         ((void (*)(u8*))(*(void***)o)[17])(o);
-        if (B7(*(u8**)(o + 8) + 72)) YS__PARTY__show_hilt(*(u8**)(o + 2548));
+        if (B7((u8*)&((YsWeapon*)o)->info->bits)) YS__PARTY__show_hilt((u8*)((YsWeapon*)o)->owner);
     } else if (_ZN2YS3OBJ9is_attachEv(o)) {
-        s32 t = *(s32*)(*(u8**)(o + 1392) + 348);
+        s32 t = ((YsWeapon*)o)->field_570->field_15c;
         if (t == 0 || t == 3) {
             if (_ZN2YS3OBJ7is_hideEv(o)) YS__WEAPON__appear(o);
         }
@@ -152,17 +153,17 @@ void _ZN3ryj6EFFECT8loop_endEv(u32) asm("_ZN3ryj6EFFECT8loop_endEv");
 
 void YS__WEAPON__locus(u8* p)
 {
-    u32 h = *(u32*)(p + 2552);
+    u32 h = ((YsWeapon*)p)->locus;
     if (!h) {
         if (_ZN2YS3OBJ7is_hideEv(p)) return;
-        if (*(u32*)(p + 352) & 0x800) *(u32*)(p + 2552) = YS__OBJ__start_pax(p, 10, 1, 0, 0);
+        if (((YsWeapon*)p)->flags_160 & 0x800) ((YsWeapon*)p)->locus = YS__OBJ__start_pax(p, 10, 1, 0, 0);
         return;
     }
     if (_ZN3ryj6EFFECT9is_activeEv(h)) {
-        if (!_ZN2YS3OBJ7is_hideEv(p) && (*(u32*)(p + 352) & 0x800)) return;
-        _ZN3ryj6EFFECT8loop_endEv(*(u32*)(p + 2552));
+        if (!_ZN2YS3OBJ7is_hideEv(p) && (((YsWeapon*)p)->flags_160 & 0x800)) return;
+        _ZN3ryj6EFFECT8loop_endEv(((YsWeapon*)p)->locus);
     }
-    *(u32*)(p + 2552) = 0;
+    ((YsWeapon*)p)->locus = 0;
 }
 }  // namespace r5
 
@@ -184,7 +185,7 @@ namespace r7 {
 typedef void (*VFn4)(void*, u32, u32, void*);
 
 void func_00185a68(u8* p, u32 a, u32 b) {
-    void* o = *(void**)(p + 2548);
+    void* o = ((YsWeapon*)p)->owner;
     (*(VFn4*)((*(u8**)o) + 80))(o, a, b, p);
 }
 }  // namespace r7
@@ -194,7 +195,7 @@ namespace r8 {
 
 // Virtual call: (*(p+0x9f4))->vfunc[19]().
 void func_00185a98(u8* p) {
-    void** o = *(void***)(p + 2548);
+    void** o = (void**)((YsWeapon*)p)->owner;
     ((void (*)(void*))((void**)*o)[19])(o);
 }
 }  // namespace r8
@@ -206,7 +207,7 @@ extern "C" u32 _ZN2YS3OBJ9is_attachEv(...) asm("_ZN2YS3OBJ9is_attachEv");
 
 u32 YS__WEAPON__is_equip(u32 a0) {
     s32 s0 = (u32)0u;
-    if (*(u32*)((u32)a0 + (s32)(320)) == 0u) goto L1;
+    if (*(u32*)((YsWeapon*)a0)->motion == 0u) goto L1;
     if (_ZN2YS3OBJ9is_attachEv() == 0u) goto L0;
 L1:
     s0 = 1u;
@@ -234,11 +235,11 @@ u32 dk__OctCollFile__getPolygon(u32 a0, u32 a1, u32, u32) asm("dk__OctCollFile__
 void YS__ENEMY__ENEMY_base(u32 a0, u32, u32, u32) {
     u8* p = (u8*)a0;
     YS__ENEMYBASE__ENEMYBASE_base(p);
-    *(u32*)(p + 2800) = 0;
+    ((YsEnemy*)p)->timer_u = 0;
     *(void**)p = D_0034ed78;
-    *(u32*)(p + 1416) |= 0x10;
-    *(f32*)(p + 2804) = 100.0f;
-    if (get_byte74(p) == 2) *(u32*)(p + 2748) |= 0x8000;
+    ((YsEnemy*)p)->flags_588 |= 0x10;
+    ((YsEnemy*)p)->field_af4 = 100.0f;
+    if (get_byte74(p) == 2) ((YsEnemy*)p)->flags_abc |= 0x8000;
 }
 }  // namespace r10
 
@@ -253,11 +254,11 @@ extern u8 D_0034ed78[] asm("D_0034ed78");
 
 void YS__ENEMY__ENEMY(u8* p) {
     YS__ENEMYBASE__ENEMYBASE_base(p);
-    *(u32*)(p + 2800) = 0;
+    ((YsEnemy*)p)->timer_u = 0;
     *(void**)p = D_0034ed78;
-    *(u32*)(p + 1416) |= 0x10;
-    *(f32*)(p + 2804) = 100.0f;
-    if (get_byte74(p) == 2) *(u32*)(p + 2748) |= 0x8000;
+    ((YsEnemy*)p)->flags_588 |= 0x10;
+    ((YsEnemy*)p)->field_af4 = 100.0f;
+    if (get_byte74(p) == 2) ((YsEnemy*)p)->flags_abc |= 0x8000;
 }
 }  // namespace r11
 
@@ -364,8 +365,8 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 
 void YS__ENEMY___OVR_pre_exec(u8* p)
 {
-    if (YS__ACT__can_control(p + 768) && !(*(u32*)(p + 924) & 4)) {
-        f32* t = (f32*)(p + 2800);
+    if (YS__ACT__can_control(((YsEnemy*)p)->act) && !(((YsEnemy*)p)->act_flags & 4)) {
+        f32* t = &((YsEnemy*)p)->timer;
         if (0.0f < *t) {
             *t -= dk_vsync_func_frame_time;
             if (*t < 0.0f) *t = 0.0f;
@@ -381,7 +382,7 @@ void YS__FORM_LEVEL__CheckBrave(u8*, u8*) asm("YS__FORM_LEVEL__CheckBrave");
 void YS__PIERROT___OVR_exec_damage(u8*, u8*) asm("YS__PIERROT___OVR_exec_damage");
 void func_00185cb8(u8* o, u8* b) asm("func_00185cb8");
 void func_00185cb8(u8* o, u8* b) {
-    *(f32*)(o + 2800) += (f32)*(u8*)(*(u8**)(b + 32) + 42);
+    ((YsEnemy*)o)->timer += (f32)*(u8*)(*(u8**)(b + 32) + 42);
     YS__FORM_LEVEL__CheckBrave(o, b);
     YS__PIERROT___OVR_exec_damage(o, b);
 }

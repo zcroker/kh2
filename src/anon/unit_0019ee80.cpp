@@ -22,6 +22,7 @@
 #include "../yasui/libys/battlereport.hpp"
 #include "../yasui/libys/obj.hpp"
 #include "../yasui/libys/sheet.hpp"
+#include "unit_0019ee80_structs.hpp"
 
 // ---- 0019ee80 from src/anon/tiny_auto80_solver.cpp (rewritten without volatile: under -g gcc fills the delay slot itself)
 namespace n0019ee80 {
@@ -78,12 +79,11 @@ void YS__JUMPER__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 0019ef70 from src/yasui/libys/jumper.cpp
 namespace YS {
 void JUMPER::clear() {
-    char* p = reinterpret_cast<char*>(this);
-    *(u32*)(p + 0) = 0;
-    *(u32*)(p + 20) = (u32)-1;
-    *(u32*)(p + 24) = 0;
-    *(u32*)(p + 28) = 0;
-    *(u32*)(p + 32) = 0;
+    field_00 = 0;
+    field_14 = (u32)-1;
+    field_18 = 0;
+    field_1c = 0;
+    field_20 = 0;
 }
 }  // namespace YS (0019ef70)
 
@@ -112,6 +112,7 @@ struct PoolI {
 struct S19ef90 { u8 a; u8 b; u8 c; u8 pad; s16 x; s16 y; s16 z; };
 struct T19ef90 { s32 type; S19ef90 s; s32 w; };
 union U19ef90 { s16 h; u16 uh; s32 i; };
+struct Src19ef90 { s16 type; s16 field_2; s16 field_4; s16 field_6; s16 field_8; s16 field_a; };  // 12-byte jump record
 S19ef90 func_00199718(s32, s32) asm("func_00199718");
 void func_0019ef90(T19ef90* d, u8* s) asm("func_0019ef90");
 void func_0019ef90(T19ef90* d, u8* s) {
@@ -130,7 +131,7 @@ void func_0019ef90(T19ef90* d, u8* s) {
         d->s.x = -1;
         break;
     case 2:
-        d->s = func_00199718(*(s16*)(s + 8), *(s16*)(s + 2));
+        d->s = func_00199718(((Src19ef90*)s)->field_8, ((Src19ef90*)s)->field_2);
         d->s.c = s[6];
         break;
     case 0: case 6:
@@ -141,7 +142,7 @@ void func_0019ef90(T19ef90* d, u8* s) {
 
 // ---- 0019f060 from src/yasui/libys/jumper.cpp
 namespace YS {
-u32 JUMPER::is_jump() { return (*(u32*)((u32)this + 0) != 0); }
+u32 JUMPER::is_jump() { return (field_00 != 0); }
 }  // namespace YS (0019f060)
 
 // ---- 0019f070 from src/anon/batch_w2351_nsa.cpp
@@ -364,7 +365,7 @@ void RECOM_FLAG::clear() {
     u32 a0 = (u32)this;
     u32 t6 = (u32)((s32)a0 + 96);
     do {
-        *(u32*)((u32)a0 + (s32)(0)) = 0u;
+        ((RECOM_FLAG_ENTRY*)a0)->key0 = 0u;
         a0 = (u32)((s32)a0 + (12));
     } while ((s32)a0 < (s32)t6);
 }
@@ -414,9 +415,9 @@ void pair_flag_table_set_on(u32 a0, u32 a1, u32 a2) {
     if (v0 == 0) {
         v0 = find_empty_entry12(s0);
     }
-    *(u32 *)(v0 + 0) = s1;
-    *(u32 *)(v0 + 4) = s2;
-    *(u8 *)(v0 + 8) = 1;
+    ((YS::RECOM_FLAG_ENTRY*)v0)->key0 = s1;
+    ((YS::RECOM_FLAG_ENTRY*)v0)->key1 = s2;
+    ((YS::RECOM_FLAG_ENTRY*)v0)->on = 1;
 }
 }  // namespace n0019f610
 
@@ -433,9 +434,9 @@ void pair_flag_table_set_off(u32 a0, u32 a1, u32 a2) {
     if (v0 == 0) {
         v0 = find_empty_entry12(s0);
     }
-    *(u32 *)(v0 + 0) = s1;
-    *(u32 *)(v0 + 4) = s2;
-    *(u8 *)(v0 + 8) = 0;
+    ((YS::RECOM_FLAG_ENTRY*)v0)->key0 = s1;
+    ((YS::RECOM_FLAG_ENTRY*)v0)->key1 = s2;
+    ((YS::RECOM_FLAG_ENTRY*)v0)->on = 0;
 }
 }  // namespace n0019f670
 
@@ -554,10 +555,11 @@ u32 func_0019f880() {
 namespace n0019f8c0 {
 u8* YS__PLACE__GetElem(void) asm("YS__PLACE__GetElem");
 u8* YS__PLACE__get_elem_data(void) asm("YS__PLACE__get_elem_data");
+struct PlaceElemHead { u16 field_0; u16 data_ofs; };  // data_ofs: offset of the element data from the element
 u8* YS__PLACE__get_elem_data(void) {
     u8* v = YS__PLACE__GetElem();
     if (v) {
-        u16 t = *(u16*)(v + 2);
+        u16 t = ((PlaceElemHead*)v)->data_ofs;
         if (t) return v + t;
     }
     return 0;
@@ -601,13 +603,13 @@ void YS__OBJ_ATTACK__clear(u8* o) asm("YS__OBJ_ATTACK__clear");
 void YS__OBJ_ATTACK__clear(u8* o) {
     u8* p = o;
     for (s32 i = 7; i >= 0; i--) {
-        if (*(void**)(p + 12)) {
-            func_0018f028(*(void**)(p + 12));
-            *(u32*)(p + 12) = 0;
+        if (((ObjAttack*)p)->slot[0].obj) {
+            func_0018f028(((ObjAttack*)p)->slot[0].obj);
+            ((ObjAttack*)p)->slot[0].obj = 0;
         }
         p += 8;
     }
-    *(u32*)o = 0;
+    ((ObjAttack*)o)->field_00 = 0;
 }
 }  // namespace n0019f9a8
 
@@ -619,18 +621,18 @@ u32 func_0019fa08(u8* a0, u32 a1, u32 a2) {
     s32 d = 0;
     u32 e;
 loop:
-    e = *(u32*)(a0 + 12);
+    e = (u32)((ObjAttack*)a0)->slot[0].obj;
     if (e == 0) {
-        c = (u32)(a0 + 8);
+        c = (u32)&((ObjAttack*)a0)->slot[0];
         d = d + 1;
         goto check;
     }
-    if (*(u32*)(e + 196) != a1) {
+    if (((ObjAttackTarget*)e)->field_c4 != a1) {
         d = d + 1;
         goto check;
     }
-    if (*(u32*)(e + 16) == a2) {
-        return (u32)(a0 + 8);
+    if (((ObjAttackTarget*)e)->field_10 == a2) {
+        return (u32)&((ObjAttack*)a0)->slot[0];
     }
     d = d + 1;
 check:

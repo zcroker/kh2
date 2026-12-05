@@ -30,12 +30,15 @@ typedef char check_Obj2DData_size[(sizeof(Obj2DData) == 408) ? 1 : -1];
 struct SpriteMsgData {
     Obj2DData obj;        // 0x000
     u32 field_198;        // 0x198 (message set by Tz::CmCustom)
-    u8 pad_0x19c[0x1a8 - 0x19c];
+    s32 field_19c;        // 0x19c (y offset, set by the pause menu select setup)
+    s32 field_1a0;        // 0x1a0
+    u32 field_1a4;        // 0x1a4
     u32 field_1a8;        // 0x1a8 (passed to YS::MESSAGEDRAW by Tz::CmCustom)
     s32 field_1ac;        // 0x1ac
     s32 field_1b0;        // 0x1b0
 };
 typedef char check_SpriteMsgData_198[(offsetof(SpriteMsgData, field_198) == 0x198) ? 1 : -1];
+typedef char check_SpriteMsgData_19c[(offsetof(SpriteMsgData, field_19c) == 0x19c) ? 1 : -1];
 typedef char check_SpriteMsgData_1a8[(offsetof(SpriteMsgData, field_1a8) == 0x1a8) ? 1 : -1];
 typedef char check_SpriteMsgData_1ac[(offsetof(SpriteMsgData, field_1ac) == 0x1ac) ? 1 : -1];
 typedef char check_SpriteMsgData_size[(sizeof(SpriteMsgData) == 436) ? 1 : -1];

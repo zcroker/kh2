@@ -14,6 +14,8 @@
 #include "../tozawa/menu_sound.hpp"
 #include "tiny_auto80_solver_structs.hpp"
 #include "../yasui/libys/target.hpp"
+#include "../yasui/libys/party_obj.h"
+#include "unit_001900d0_structs.hpp"
 
 // YS::TARGET (0x1900d0-0x191758): target pool, target queries and lock-on search. Linked unit;
 // .rodata at 0x36cd18. The pool objects at 0x1c60d10 stay extern; the static init (0x191658) and its
@@ -52,7 +54,7 @@ u32 target_is_exist(const u8* t) asm("_ZNK2YS6TARGET8is_existEv");
 u32 func_00190208(const u8*, u32) asm("func_00190208");
 u32 target_is_exist(const u8* t) {
     u32 r = 0;
-    if (*(u32*)(t + 8) != 0 || func_00190208(t, 0)) r = 1;
+    if (((const YS::TARGET*)t)->m_8 != 0 || func_00190208(t, 0)) r = 1;
     return r;
 }
 }  // namespace n00190140
@@ -95,7 +97,7 @@ u32 func_00190208(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s1;
     u32 s2;
-    if (*(u32*)(s0 + 8) != 0) {
+    if (((YS::TARGET*)s0)->m_8 != 0) {
         s2 = 0;
         goto out;
     }
@@ -108,12 +110,12 @@ u32 func_00190208(u32 a0, u32 a1) {
 
     u32 a2v;
     if (s1 != 0) {
-        a2v = *(u32*)(s0 + 4);
+        a2v = ((YS::TARGET*)s0)->m_4;
     } else {
-        if (YS__OBJ__is_enable_collision(*(u32*)s0, *(u32*)(s0 + 4)) == 0) {
+        if (YS__OBJ__is_enable_collision(((YS::TARGET*)s0)->m_obj, ((YS::TARGET*)s0)->m_4) == 0) {
             goto out;
         }
-        a2v = *(u32*)(s0 + 4);
+        a2v = ((YS::TARGET*)s0)->m_4;
     }
 
     s2 = YS__OBJ__search_collision(*(u32*)s0, 3, a2v);
@@ -146,14 +148,14 @@ Vec82* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 void YS__TARGET__make_collision(u8* a0, u8* a1) asm("YS__TARGET__make_collision");
 void YS__TARGET__make_collision(u8* a0, u8* a1)
 {
-    u8* o = *(u8**)(a0 + 8);
+    u8* o = (u8*)((YS::TARGET*)a0)->m_8;
     if (o) {
-        func_0018a958(a1, 0, *(f32*)(o + 256), *(f32*)(o + 260));
-        *(Vec82*)(a1 + 16) = *(Vec82*)(*(u8**)(a0 + 8) + 224);
+        func_0018a958(a1, 0, ((YsTargetPoint*)o)->field_100, ((YsTargetPoint*)o)->field_104);
+        *(Vec82*)((YsCollisionPos*)a1)->pos = *(Vec82*)((YsTargetPoint*)((YS::TARGET*)a0)->m_8)->pos;
     } else if (YS__OBJ__is_exist(*(u32*)a0)) {
         u32 v = func_00190208(a0, 1);
         if (v) YS__COLLISION__set(a1, *(u32*)a0, v);
-        else *(Vec82*)(a1 + 16) = *YS__OBJ__get_pos(*(u32*)a0);
+        else *(Vec82*)((YsCollisionPos*)a1)->pos = *YS__OBJ__get_pos(*(u32*)a0);
     } else {
 
         asm volatile("sqc2 $vf0, 0(%0)" : : "r"(a1 + 16) : "memory");
@@ -163,7 +165,7 @@ void YS__TARGET__make_collision(u8* a0, u8* a1)
 
         const f32* k;
         asm("" : "=r"(k) : "0"(&D_0036cd18));
-        *(f32*)(a1 + 28) = *k;
+        ((YsCollisionPos*)a1)->pos[3] = *k;
     }
 }
 }  // namespace n001902a8
@@ -218,8 +220,8 @@ void YS__TARGET__make_camera_collision(void** p, u8* out) asm("YS__TARGET__make_
 void YS__TARGET__make_camera_collision(void** p, u8* out) {
     u8* o = (u8*)p[2];
     if (o) {
-        func_0018a958(out, 0, *(f32*)(o + 256), *(f32*)(o + 260));
-        *(QWord*)(out + 16) = *(QWord*)((u8*)p[2] + 224);
+        func_0018a958(out, 0, ((YsTargetPoint*)o)->field_100, ((YsTargetPoint*)o)->field_104);
+        *(QWord*)((YsCollisionPos*)out)->pos = *(QWord*)((YsTargetPoint*)p[2])->pos;
     } else if (YS__OBJ__is_exist(p[0])) {
         void* v = func_0016bc20b(p[0], 7, p[1]);
         if (v) func_0018a818b(out, p[0], v);
@@ -228,7 +230,7 @@ void YS__TARGET__make_camera_collision(void** p, u8* out) {
 
         asm volatile("sqc2 $vf0, 0(%0)" : : "r"(out + 16) : "memory");
     }
-    *(f32*)(out + 28) = 1.0f;
+    ((YsCollisionPos*)out)->pos[3] = 1.0f;
 }
 }  // namespace n001903d0
 
@@ -270,7 +272,7 @@ void YS__TARGET__make_talk_camera_collision(u32* a, u8* b) {
     } else {
         YS__TARGET__make_collision(a, b);
     }
-    *(f32*)(b + 28) = 1.0f;
+    ((YsCollisionPos*)b)->pos[3] = 1.0f;
 }
 }  // namespace n001904f0
 
@@ -301,7 +303,7 @@ void YS__TARGET__Replace(s32 a0, s32 a1) {
     u8* p = 0;
     W254PE* e;
     while ((p = YS__BTLOBJ__Each(p)) != 0) {
-        if (*(s32*)(p + 2548) == a0) *(s32*)(p + 2548) = a1;
+        if ((s32)((YsPartyObj*)p)->field_9f4 == a0) ((YsPartyObj*)p)->field_9f4 = a1;
     }
     for (e = 0; (e = w254_next(e)) != 0; ) {
         if (e->key == a0) e->key = a1;
@@ -452,7 +454,7 @@ namespace n00190908 {
 u32 func_001908c0(u32, u32, u32, u32) asm("_Z13func_001908c0jjjj");
 u32 func_00190908(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00190908jjjj");
 u32 func_00190908(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return func_001908c0(a0, a1, ((u32)(*(u32*)((u32)(a1) + 12u))), a3);
+    return func_001908c0(a0, a1, ((u32)((YS::TARGET*)a1)->m_id), a3);
 }
 }  // namespace n00190908
 
@@ -476,14 +478,14 @@ void YS__TARGET__search_by_kind(u8* self, u32 kind, u8* obj, u32 a3) {
     case 4: YS__TARGET__search_lockon(self, obj); break;
     case 5: YS__TARGET__search_btlnpc(self, obj, 10000.0f); break;
     case 6: {
-        u8* t = *(u8**)(obj + 304);
+        u8* t = ((YsPartyObj*)obj)->field_130;
         if (t) {
-            YS__TARGET__search_auto_lockon(self, obj, *(f32*)(t + 92) * w920_lockon(self));
+            YS__TARGET__search_auto_lockon(self, obj, ((YsObjParam130*)t)->field_5c * w920_lockon(self));
         }
         break;
     }
     }
-    *(u32*)(self + 12) = kind;
+    ((YS::TARGET*)self)->m_id = kind;
 }
 }  // namespace n00190920
 
@@ -496,7 +498,7 @@ extern void* ys_player asm("ys_player");
 void YS__TARGET__SetBeforePlayer(void* t, u8* o) asm("YS__TARGET__SetBeforePlayer");
 void YS__TARGET__SetBeforePlayer(void* t, u8* o) {
     void* v = 0;
-    if (!(*(u32*)(o + 264) & 0x800)) v = YS__PRIORITYTARGET__set(D_01c60d10);
+    if (!(((YsPartyObj*)o)->flags_108 & 0x800)) v = YS__PRIORITYTARGET__set(D_01c60d10);
     if (!v) v = ys_player;
     target_set_obj(t, v, 0);
 }
@@ -824,7 +826,7 @@ void YS__TARGET__search_btlnpc(Out38* out, u32 cam, f32 range)
             d = Sub38(h.pos, *func_0016c028__68827(cam));
             f32 dist = Len38(d);
             f32 r = dist;
-            if (*(u32*)(e + 1416) & 0x400) r = dist - range;
+            if (((YsPartyObj*)e)->flags_588 & 0x400) r = dist - range;
             if (!func_00190140(out) || r < best) {
                 out->e = e;
                 best = r;

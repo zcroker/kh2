@@ -1,5 +1,6 @@
 // Linked unit 0x001f0a38-0x001f1978 (model render request, ppp matrix and spline programs; one namespace per old matched source, gap functions written for the unit).
 #include "../common/types.h"
+#include "unit_001e8ac8_ppp.h"  // PppPObj8ac8, PppCmd
 typedef unsigned int u128 __attribute__((mode(TI)));
 
 // 001f0a38 (was whole asm, src/anon/batch_w3899.s): model render request (twin of 0x1f0600 with an optional
@@ -82,7 +83,7 @@ void pppDrawMdlLoopZDraw(u8* base, Ent1f0a38* e, Ctx1f0a38* c)
     if (e->t.texlo == 255) r.tex = m->tex;
     else r.tex = e->t.tex;
     r.b10 = 0;
-    *(s32*)((u8*)&r + 12) = 0;
+    r.w12 = 0;
     r.y = (s32)(pos[1] * 65536.0f);
     r.x = (s32)(pos[4] * 65536.0f);
     if (e->b38) r.w68 = (s32)(base + c->off[3] + 160);
@@ -122,7 +123,7 @@ static inline void ScaleRow247(u8* row, f32 k)
 void func_001f0cd8(u8* base, u32 unused, u8* desc) asm("func_001f0cd8");
 void func_001f0cd8(u8* base, u32 unused, u8* desc)
 {
-    u32* d = *(u32**)(desc + 12);
+    u32* d = (u32*)((PppCmd*)desc)->offs;
     u8* p0 = base + d[0];
     u8* p1 = base + d[1];
     u8* p2 = base + d[2];
@@ -132,9 +133,9 @@ void func_001f0cd8(u8* base, u32 unused, u8* desc)
     ScaleRow247(ppp_cur_pobj.p + 16, s[0]);
     ScaleRow247(ppp_cur_pobj.p + 32, s[1]);
     ScaleRow247(ppp_cur_pobj.p + 48, s[2]);
-    *(f32*)(ppp_cur_pobj.p + 64) = t[0];
-    *(f32*)(ppp_cur_pobj.p + 68) = t[1];
-    *(f32*)(ppp_cur_pobj.p + 72) = t[2];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][0] = t[0];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][1] = t[1];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][2] = t[2];
 }
 }  // namespace n001f0cd8
 
@@ -151,7 +152,7 @@ static inline void W248Scale(void* row, f32 s) {
 void pppMatrixLoopXZY(u8* o, u32 a1, u8* x) asm("pppMatrixLoopXZY");
 // 0x001eab40: definition moved into src/anon/unit_001e8ac8.cpp
 void pppMatrixLoopXZY(u8* o, u32 a1, u8* x) {
-    s32* off = *(s32**)(x + 12);
+    s32* off = ((PppCmd*)x)->offs;
     f32* pos = (f32*)(o + off[0] + 160);
     f32* rot = (f32*)(o + off[1] + 160);
     f32* scl = (f32*)(o + off[2] + 160);
@@ -159,9 +160,9 @@ void pppMatrixLoopXZY(u8* o, u32 a1, u8* x) {
     W248Scale(ppp_cur_pobj.p + 16, scl[0]);
     W248Scale(ppp_cur_pobj.p + 32, scl[1]);
     W248Scale(ppp_cur_pobj.p + 48, scl[2]);
-    *(f32*)(ppp_cur_pobj.p + 64) = pos[0];
-    *(f32*)(ppp_cur_pobj.p + 68) = pos[1];
-    *(f32*)(ppp_cur_pobj.p + 72) = pos[2];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][0] = pos[0];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][1] = pos[1];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][2] = pos[2];
 }
 }  // namespace n001f0dc0
 
@@ -176,7 +177,7 @@ static inline void W248Scale(void* row, f32 s) {
 /*TARGET 001f0ea8*/
 void pppMatrixLoopYXZ(u8* o, u32 a1, u8* x) asm("pppMatrixLoopYXZ");
 void pppMatrixLoopYXZ(u8* o, u32 a1, u8* x) {
-    s32* off = *(s32**)(x + 12);
+    s32* off = ((PppCmd*)x)->offs;
     f32* pos = (f32*)(o + off[0] + 160);
     f32* rot = (f32*)(o + off[1] + 160);
     f32* scl = (f32*)(o + off[2] + 160);
@@ -184,9 +185,9 @@ void pppMatrixLoopYXZ(u8* o, u32 a1, u8* x) {
     W248Scale(ppp_cur_pobj.p + 16, scl[0]);
     W248Scale(ppp_cur_pobj.p + 32, scl[1]);
     W248Scale(ppp_cur_pobj.p + 48, scl[2]);
-    *(f32*)(ppp_cur_pobj.p + 64) = pos[0];
-    *(f32*)(ppp_cur_pobj.p + 68) = pos[1];
-    *(f32*)(ppp_cur_pobj.p + 72) = pos[2];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][0] = pos[0];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][1] = pos[1];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][2] = pos[2];
 }
 }  // namespace n001f0ea8
 
@@ -209,7 +210,7 @@ static inline void ScaleRow247(u8* row, f32 k)
 void pppMatrixLoopYZX(u8* base, u32 unused, u8* desc) asm("pppMatrixLoopYZX");
 void pppMatrixLoopYZX(u8* base, u32 unused, u8* desc)
 {
-    u32* d = *(u32**)(desc + 12);
+    u32* d = (u32*)((PppCmd*)desc)->offs;
     u8* p0 = base + d[0];
     u8* p1 = base + d[1];
     u8* p2 = base + d[2];
@@ -219,9 +220,9 @@ void pppMatrixLoopYZX(u8* base, u32 unused, u8* desc)
     ScaleRow247(ppp_cur_pobj.p + 16, s[0]);
     ScaleRow247(ppp_cur_pobj.p + 32, s[1]);
     ScaleRow247(ppp_cur_pobj.p + 48, s[2]);
-    *(f32*)(ppp_cur_pobj.p + 64) = t[0];
-    *(f32*)(ppp_cur_pobj.p + 68) = t[1];
-    *(f32*)(ppp_cur_pobj.p + 72) = t[2];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][0] = t[0];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][1] = t[1];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][2] = t[2];
 }
 }  // namespace n001f0f90
 
@@ -244,7 +245,7 @@ static inline void ScaleRow247(u8* row, f32 k)
 void pppMatrixLoopZXY(u8* base, u32 unused, u8* desc) asm("pppMatrixLoopZXY");
 void pppMatrixLoopZXY(u8* base, u32 unused, u8* desc)
 {
-    u32* d = *(u32**)(desc + 12);
+    u32* d = (u32*)((PppCmd*)desc)->offs;
     u8* p0 = base + d[0];
     u8* p1 = base + d[1];
     u8* p2 = base + d[2];
@@ -254,9 +255,9 @@ void pppMatrixLoopZXY(u8* base, u32 unused, u8* desc)
     ScaleRow247(ppp_cur_pobj.p + 16, s[0]);
     ScaleRow247(ppp_cur_pobj.p + 32, s[1]);
     ScaleRow247(ppp_cur_pobj.p + 48, s[2]);
-    *(f32*)(ppp_cur_pobj.p + 64) = t[0];
-    *(f32*)(ppp_cur_pobj.p + 68) = t[1];
-    *(f32*)(ppp_cur_pobj.p + 72) = t[2];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][0] = t[0];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][1] = t[1];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][2] = t[2];
 }
 }  // namespace n001f1078
 
@@ -279,7 +280,7 @@ static inline void ScaleRow247(u8* row, f32 k)
 void pppMatrixLoopZYX(u8* base, u32 unused, u8* desc) asm("pppMatrixLoopZYX");
 void pppMatrixLoopZYX(u8* base, u32 unused, u8* desc)
 {
-    u32* d = *(u32**)(desc + 12);
+    u32* d = (u32*)((PppCmd*)desc)->offs;
     u8* p0 = base + d[0];
     u8* p1 = base + d[1];
     u8* p2 = base + d[2];
@@ -289,9 +290,9 @@ void pppMatrixLoopZYX(u8* base, u32 unused, u8* desc)
     ScaleRow247(ppp_cur_pobj.p + 16, s[0]);
     ScaleRow247(ppp_cur_pobj.p + 32, s[1]);
     ScaleRow247(ppp_cur_pobj.p + 48, s[2]);
-    *(f32*)(ppp_cur_pobj.p + 64) = t[0];
-    *(f32*)(ppp_cur_pobj.p + 68) = t[1];
-    *(f32*)(ppp_cur_pobj.p + 72) = t[2];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][0] = t[0];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][1] = t[1];
+    ((PppPObj8ac8*)ppp_cur_pobj.p)->mtx[3][2] = t[2];
 }
 }  // namespace n001f1160
 

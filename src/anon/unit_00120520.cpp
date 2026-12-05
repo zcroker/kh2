@@ -14,6 +14,7 @@
 #include "../yasui/libys/areadata.hpp"
 #include "../yasui/libys/progress.hpp"
 #include "tiny_auto80_solver_structs.hpp"
+#include "unit_00120520_structs.hpp"
 
 // 00120520 (gap function, not written before)
 namespace g00120520 {
@@ -104,11 +105,11 @@ void kn__ModelSKL__ctor_base(u8* self) asm("kn__ModelSKL__ctor_base");
 // Constructor: base ctor, vtable, then collect flag bits from the entry list.
 void kn__ModelSKL__ctor_base(u8* self) {
     kn__Model__ctor(self);  // obj_ctor_347940
-    Hdr20648* h = *(Hdr20648**)(self + 4);
+    Hdr20648* h = (Hdr20648*)((KnModelSKL*)self)->data;
     *(u32*)self = (u32)kn_model_skl_vtable;
     for (s32 i = 0; i < h->n; i++) {
-        if (h->e[i].b0) *(u32*)(self + 12) |= 1;
-        if (h->e[i].b29) *(u32*)(self + 12) |= 2;
+        if (h->e[i].b0) ((KnModelSKL*)self)->flags |= 1;
+        if (h->e[i].b29) ((KnModelSKL*)self)->flags |= 2;
     }
 }
 }  // namespace n00120648
@@ -195,8 +196,8 @@ u32 kn__ModelSKL__getShadowData(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27kn__Mod
 
 u32 kn__ModelSKL__getShadowData(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_get_sub_ptr_by12
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
-    r2 = *(u32*)((u32)r4 + (s32)(4));
-    r15 = *(u32*)((u32)r2 + (s32)(12));
+    r2 = (u32)((KnModelSKL*)r4)->data;
+    r15 = ((KnSklData*)r2)->shadow_ofs;
     r2 = (u32)(r2 + r15);
     if (r15 == 0u) r2 = 0u;
     return r2;
@@ -210,11 +211,12 @@ struct V {
     V& operator=(const V& s) { if (this != &s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(this), "r"(&s) : "$8", "memory"); return *this; }
 } __attribute__((aligned(16)));
 struct Ext { u8 pad[16]; V a; V b; };
-struct H { u8 pad[24]; u32 ext; };
+typedef KnSklData H;
 struct O { void* vt; H* h; };
-static inline u8* Ext(O* o) { return (u8*)o->h + o->h->ext; }
+static inline u8* Ext(O* o) { return (u8*)o->h + o->h->ext_ofs; }
 f32 func_00120818(O* o) asm("func_00120818");
-f32 func_00120818(O* o) { return *(f32*)(Ext(o) + 272); }
+struct ExtF { u8 pad_00[0x110]; f32 field_110; };
+f32 func_00120818(O* o) { return ((ExtF*)Ext(o))->field_110; }
 void func_00120830(O* o, V* a, V* b) asm("func_00120830");
 void func_00120830(O* o, V* a, V* b) {
     V* s = (V*)Ext(o);
@@ -223,11 +225,11 @@ void func_00120830(O* o, V* a, V* b) {
     if (b != s) *b = *s;
 }
 f32 func_00120868(O* o, s32 i) asm("func_00120868");
-f32 func_00120868(O* o, s32 i) { H* h = o->h; f32* f = (f32*)((u8*)h + h->ext + 32); return f[i]; }
+f32 func_00120868(O* o, s32 i) { H* h = o->h; f32* f = (f32*)((u8*)h + h->ext_ofs + 32); return f[i]; }
 u32 func_00120888(O* o, s32 i) asm("func_00120888");
 u32 func_00120888(O* o, s32 i) { return ((u32*)(Ext(o) + 48))[i]; }
 u32 func_001208a8(O* o) asm("func_001208a8");
-u32 func_001208a8(O* o) { return *(u16*)((u8*)o->h + 16); }
+u32 func_001208a8(O* o) { return o->h->field_10; }
 }  // namespace g00120818
 
 // 001208b8 (was src/anon/tiny_auto80_queue.cpp)
@@ -237,11 +239,11 @@ u32 kn__ModelSKL__getHrc(u8* a0) asm("_Z20kn__ModelSKL__getHrcPh");
 u32 kn__ModelSKL__getHrc(u8* a0) {
     u32 t6 = *(u32*)a0;
     u32 (*fn)(u8*) = *(u32 (**)(u8*))(t6 + 0x1c);
-    u32 s0 = *(u32*)(a0 + 4);
+    u32 s0 = (u32)((KnModelSKL*)a0)->data;
     u32 v0 = fn(a0);
     u32 t7 = 0;
     if (v0 != 0) {
-        u32 t8 = *(u32*)(s0 + 20);
+        u32 t8 = ((KnSklData*)s0)->hrc_ofs;
         t7 = s0;
         t7 += t8;
     }
@@ -255,11 +257,11 @@ s32 kn__ModelSKL__getShadowData(void*) asm("kn__ModelSKL__getShadowData");
 // Size of one packed table: header count at +0x1c, 32-byte entries from +0x34,
 // each pointing at a list whose negative entries take two slots.
 static inline __attribute__((always_inline)) s32 tableSize(u8* p) {
-    s32 n = *(s32*)(p + 0x1c);
+    s32 n = ((KnSklData*)p)->n;
     s32 c = 0;
     s32 i;
     for (i = 0; i < n; i++) {
-        s32* q = (s32*)(p + *(s32*)(p + 0x34 + i * 32));
+        s32* q = (s32*)(p + ((KnSklData*)p)->e[i].list_ofs);
         s32 m = *q;
         c++;
         if (m > 0) {
@@ -281,7 +283,7 @@ static inline __attribute__((always_inline)) s32 tableSize(u8* p) {
 s32 kn__ModelSKL__getDMATagBufferSize(void* a0) asm("kn__ModelSKL__getDMATagBufferSize");
 // Total size of the object's main table plus its optional second table.
 s32 kn__ModelSKL__getDMATagBufferSize(void* a0) {
-    u8* s = *(u8**)((u8*)a0 + 4);
+    u8* s = (u8*)((KnModelSKL*)a0)->data;
     s32 o = kn__ModelSKL__getShadowData(a0);
     s32 r = tableSize(s);
     if (o) r += tableSize((u8*)o);
@@ -625,7 +627,7 @@ void kn__ModelSKL__showPart(u8* p, F1213c0* fl, s32 kind) asm("kn__ModelSKL__sho
 // obj_get_sub_ptr_by12
 // Mark every entry of the given kind (-1 = all) in both tables as state 1.
 void kn__ModelSKL__showPart(u8* p, F1213c0* fl, s32 kind) {
-    TA1213c0* t = *(TA1213c0**)(p + 4);
+    TA1213c0* t = (TA1213c0*)((KnModelSKL*)p)->data;
     TB1213c0* b = kn__ModelSKL__getShadowData(p);  // obj_get_sub_ptr_by12
     for (s32 i = 0; i < t->n; i++) {
         if (kind == -1 || t->e[i].kind == kind) fl[i].st = 1;
@@ -676,15 +678,15 @@ u8* kn__ModelSKL__getShadowData(u8*) asm("kn__ModelSKL__getShadowData");
 void kn__ModelSKL__setStealth(u8* p, u8* flags, s32 id) asm("kn__ModelSKL__setStealth");
 // obj_get_sub_ptr_by12
 void kn__ModelSKL__setStealth(u8* p, u8* flags, s32 id) {
-    u8* q = *(u8**)(p + 4);
-    u8* r = kn__ModelSKL__getShadowData(p);  // obj_get_sub_ptr_by12
+    KnSklData* q = ((KnModelSKL*)p)->data;
+    KnSklData* r = (KnSklData*)kn__ModelSKL__getShadowData(p);  // obj_get_sub_ptr_by12
     s32 i;
-    for (i = 0; i < *(s32*)(q + 28); i++) {
-        if (id == -1 || ((*(u32*)(q + 32 + i * 32) >> 6) & 0x1f) == id) flags[i] |= 4;
+    for (i = 0; i < q->n; i++) {
+        if (id == -1 || ((q->e[i].bits >> 6) & 0x1f) == id) flags[i] |= 4;
     }
     if (r) {
-        for (i = 0; i < *(s32*)(r + 28); i++) {
-            if (id == -1 || (*(u32*)(r + 32 + i * 32) & 0x1f) == id) flags[*(s32*)(q + 28) + i] |= 4;
+        for (i = 0; i < r->n; i++) {
+            if (id == -1 || (r->e[i].bits & 0x1f) == id) flags[q->n + i] |= 4;
         }
     }
 }
@@ -797,7 +799,7 @@ void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32
     kn__ModelSKL__setTexture(p, a1, a2, a4, a6);
     kn__Vif1__openGsRegisterPacket();
     kn__Vif1__setGsRegisterPacket(76, 0x40140);
-    kn__Vif1__setGsRegisterPacket(78, *(u64*)(q + 24) | (1ull << 32));
+    kn__Vif1__setGsRegisterPacket(78, ((KnTexfadeParam*)q)->field_18 | (1ull << 32));
     kn__Vif1__setGsRegisterPacket(71, 0x30003);
     kn__Vif1__setGsRegisterPacket(8, 5);
     kn__Vif1__setGsRegisterPacket(24, (15ull << 43) | 0x7800);
@@ -815,7 +817,7 @@ void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32
     kn__Vif1__setGsRegisterPacket(76, 0xff00000000040140ull);
     kn__Vif1__setGsRegisterPacket(8, 5);
     kn__Vif1__setGsRegisterPacket(0, 86);
-    kn__Vif1__setGsRegisterPacket(1, ((u64)((q[40] >> 1) & 0xff) << 24) | 0x3f80000000808080ull);
+    kn__Vif1__setGsRegisterPacket(1, ((u64)((((KnTexfadeParam*)q)->field_28 >> 1) & 0xff) << 24) | 0x3f80000000808080ull);
     kn__Vif1__setGsRegisterPacket(2, 0);
     kn__Vif1__setGsRegisterPacket(5, 0x78007800);
     kn__Vif1__setGsRegisterPacket(2, 0x3f8000003f800000ull);
@@ -825,13 +827,13 @@ void kn__ModelSKL__setTexfade(u8* p, u32 a1, u32 a2, u8* q, u32 a4, u8 flag, u32
     kn__Vif1__setGsRegisterPacket(6, 0x2000000620012800ull);
     kn__Vif1__closeGsRegisterPacket(1);
     if (!flag) {
-        u32 x = gs_alpha_for_blend_mode(7, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
-        u32 y = gs_test_for_blend_mode(7, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
-        kn__VU1DrawContext__setPacketForce(kn__VU1Draw__getContext(), 15, *(u64*)(q + 16), *(u64*)(q + 24) & ~(1ull << 32), y, x, 0, 0);
+        u32 x = gs_alpha_for_blend_mode(7, ((KnModelSKL*)p)->data->field_04, ((KnTexfadeParam*)q)->field_07);
+        u32 y = gs_test_for_blend_mode(7, ((KnModelSKL*)p)->data->field_04, ((KnTexfadeParam*)q)->field_07);
+        kn__VU1DrawContext__setPacketForce(kn__VU1Draw__getContext(), 15, ((KnTexfadeParam*)q)->field_10, ((KnTexfadeParam*)q)->field_18 & ~(1ull << 32), y, x, 0, 0);
     } else {
-        u32 x = gs_alpha_for_blend_mode(11, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
-        u32 y = gs_test_for_blend_mode(11, *(u32*)(*(u8**)(p + 4) + 4), q[7]);
-        kn__VU1DrawContext__setPacketForce(kn__VU1Draw__getContext(), 15, *(u64*)(q + 16) | (0xffull << 56), *(u64*)(q + 24) | (1ull << 32), y, x, 0, 0);
+        u32 x = gs_alpha_for_blend_mode(11, ((KnModelSKL*)p)->data->field_04, ((KnTexfadeParam*)q)->field_07);
+        u32 y = gs_test_for_blend_mode(11, ((KnModelSKL*)p)->data->field_04, ((KnTexfadeParam*)q)->field_07);
+        kn__VU1DrawContext__setPacketForce(kn__VU1Draw__getContext(), 15, ((KnTexfadeParam*)q)->field_10 | (0xffull << 56), ((KnTexfadeParam*)q)->field_18 | (1ull << 32), y, x, 0, 0);
     }
     vram_block_reserve_default();
 }

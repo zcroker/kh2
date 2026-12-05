@@ -73,4 +73,42 @@ struct IdxEntry {
 U224780_CHECK(IdxEntry, key, 0x4);
 U224780_SIZE(IdxEntry, 0x28);
 
+// Musical / event globals (0x35dac0-0x35de2c). Named by address so each access keeps its own
+// lui/lo pair, as the original code did (a struct base would be shared in a register).
+extern u32 sa_stage asm("D_0035dac0");  // musical stage
+extern s32 sa_max_combo asm("D_0035dac8");
+extern s32 sa_combo asm("D_0035dacc");
+extern s32 sa_success_rest asm("D_0035dad4");  // decremented by sa__MUSICAL__setSuccess
+extern u32 sa_success_frame asm("D_0035dad8");  // frame of the last success
+extern u32 sa_combo_pending asm("D_0035dae0");
+extern u32 sa_g_dae4 asm("D_0035dae4");  // freed with func_00106420
+extern u32 sa_g_dae8 asm("D_0035dae8");  // freed with func_00170c00
+extern s32 sa_g_daf0 asm("D_0035daf0");
+extern u32 sa_g_db0c asm("D_0035db0c");
+extern u32 sa_g_db10 asm("D_0035db10");
+extern u8* sa_read_wk asm("D_0035dcf0");  // ReadWk table
+extern u8* sa_idx_tbl asm("D_0035dcfc");  // IdxEntry table
+extern u8* sa_idx_data asm("D_0035dd00");  // data for the index entries
+extern u8 sa_g_de08 asm("D_0035de08");
+extern s32 sa_frame asm("D_0035de20");  // current event frame
+extern u8 sa_g_de27 asm("D_0035de27");
+extern s32 sa_end_frame asm("D_0035de28");  // -1 when none
+
+// Task object fields used here (TASK__kill / func_00102788 results).
+struct SaTask {
+    u32 field_0;
+    u32 work;                // 0x4, task work (a ReadWk* or a key)
+    u8 pad_8[0x28];
+    void* exec;              // 0x30, function pointer
+};
+U224780_CHECK(SaTask, work, 0x4);
+U224780_CHECK(SaTask, exec, 0x30);
+
+// Event command read with a signed halfword argument at 0x8 (sa__EVENT__set_bgm_send).
+struct EvCmdS {
+    u8 pad_0[8];
+    s16 arg_8;      // 0x8, BGM id
+};
+U224780_CHECK(EvCmdS, arg_8, 0x8);
+
 #endif

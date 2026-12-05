@@ -15,6 +15,7 @@
 #include "../tozawa/help_gra.hpp"
 #include "../worldmap/menu.hpp"
 #include "../worldmap/wm_landing_info.hpp"
+#include "unit_002c2228_structs.hpp"
 
 namespace Tz { class Select { public: u32 isCursorMove(); u32 isSelectTopMove(); }; }
 
@@ -30,28 +31,28 @@ void func_002c8648(void) asm("func_002c8648");
 struct W254S10 { s16 h[5]; };
 void dk__WM_LANDING__select(u8* a0) asm("dk__WM_LANDING__select");
 void dk__WM_LANDING__select(u8* a0) {
-    s32 r = select_update_input(*(void**)(a0 + 872));
-    if (func_00289310(*(void**)(a0 + 872))) func_002cac40(1);
+    s32 r = select_update_input((void*)((WmLanding*)a0)->select);
+    if (func_00289310((void*)((WmLanding*)a0)->select)) func_002cac40(1);
     switch (r) {
     case -2:
         func_002cac40(4);
-        *(s32*)(a0 + 8240) = 0;
+        ((WmLanding*)a0)->exit_kind = 0;
         func_002c3da0(a0);
         return;
     case -1:
     case -4:
         break;
     default:
-        if (func_002891e8(*(void**)(a0 + 872)) == 0) {
+        if (func_002891e8((void*)((WmLanding*)a0)->select) == 0) {
             func_002cac40(2);
-            *(s32*)(a0 + 8240) = 1;
-            *(u32*)(a0 + 24) |= 2;
-            *(W254S10*)(a0 + 13608) = *(W254S10*)wlds_find(*(s32*)(a0 + 8236));
+            ((WmLanding*)a0)->exit_kind = 1;
+            ((WmLanding*)a0)->field_18 |= 2;
+            *(W254S10*)((WmLanding*)a0)->exit_obj = *(W254S10*)wlds_find(((WmLanding*)a0)->field_202c);
             func_002c3da0(a0);
             func_002c8648();
         } else {
             func_002cac40(2);
-            *(s32*)(a0 + 8240) = 0;
+            ((WmLanding*)a0)->exit_kind = 0;
             func_002c3da0(a0);
         }
         break;
@@ -67,7 +68,7 @@ void func_002c3da0(u8* self) {
     u32 v0 = func_002c3240((u32)self, 1);
     u8* s0 = self + 876;
     func_0023f070(self + 28, v0, -1);
-    func_0028aa40(*(u32*)(self + 872));
+    func_0028aa40(((WmLanding*)self)->select);
     func_0028ce38();
     if (func_0028d6e8(s0) != 0) {
         func_00139510(s0);
@@ -126,32 +127,32 @@ void dk__WM_LANDING__update(u8* p) asm("dk__WM_LANDING__update");
 void dk__WM_LANDING__update(u8* p)
 {
     YI__IMAGE_CACHE__Clear();                        
-    switch (*(s32*)(p + 8260)) {
+    switch ((s32)((WmLanding*)p)->field_2044) {
     case 1:
         func_002c3368_3e58(p);
-        *(s32*)(p + 8260) = 0;
+        ((WmLanding*)p)->field_2044 = 0;
         break;
     case 2:
         func_002c34d0_3e58(p);
-        *(s32*)(p + 8260) = 0;
+        ((WmLanding*)p)->field_2044 = 0;
         break;
     case 0:
         break;
     }
     u8* lay = p + 28;
     if (func_00139d78_3e58(lay) && func_00139538(lay)) {
-        if (func_0028acc8(*(u32*)(p + 872))) func_0028abe0(*(u32*)(p + 872));
+        if (func_0028acc8(((WmLanding*)p)->select)) func_0028abe0(((WmLanding*)p)->select);
         if (func_002c5120(p)) {
             for (s32 i = 0; i < 9; i++) VCALL5_e58(p + 188 + i * 76);
-            for (s32 i = 0; i < *(s32*)(p + 8252); i++) {
+            for (s32 i = 0; i < ((WmLanding*)p)->num_ent_a; i++) {
                 u8* o = p + 1320 + i * 432;
                 if (func_00139d78_3e58(o)) VCALL5_e58(o);
             }
-            for (s32 i = 0; i < *(s32*)(p + 8256); i++) {
+            for (s32 i = 0; i < ((WmLanding*)p)->num_ent_b; i++) {
                 u8* o = p + 4776 + i * 432;
                 if (func_00139d78_3e58(o)) VCALL5_e58(o);
             }
-            if (*(s32*)(p + 12368) && func_0028acc8(*(u32*)(p + 12360))) func_0028abe0(*(u32*)(p + 12360));
+            if (((WmLanding*)p)->field_3050 && func_0028acc8(((WmLanding*)p)->select2)) func_0028abe0(((WmLanding*)p)->select2);
             if (func_00139d78_3e58(p + 13648)) func_00139510(p + 13648);
         }
     }
@@ -159,7 +160,7 @@ void dk__WM_LANDING__update(u8* p)
         VCALL5_e58(p);
         return;
     }
-    dk__WM_LANDING_INFO__start(*(u32*)(p + 8236));
+    dk__WM_LANDING_INFO__start(((WmLanding*)p)->field_202c);
     if (func_0023f0c0_3e58(lay) != func_002c3240(p, 2)) return;
     if (func_002c5120(p)) dk__WM_LANDING__selectList(p);
     else dk__WM_LANDING__select(p);
@@ -226,7 +227,7 @@ namespace n002c4240 {
 void func_002c4240(u8* self) asm("_Z13func_002c4240Ph");
 void func_002c4240(u8* self) {
     u8* s2 = self + 876;
-    u32 s1 = *(u32*)(self + 872);
+    u32 s1 = ((WmLanding*)self)->select;
     if (((Tz::Select*)s1)->isCursorMove() == 0) {
         return;
     }
