@@ -289,7 +289,7 @@ namespace n00222898 {
 u32 mat4_transform_vec(void* out, void* m, void* v) asm("mat4_transform_vec");
 // Transform v by matrix m, project, store to out; returns screen clip flags (hand-written VU0 asm).
 u32 mat4_transform_vec(void* out, void* m, void* v) {  // mat4_transform_vec
-    register u32 r asm("$2");
+    u32 r;
     asm volatile(
         ".set noreorder\n\t"
         "lqc2 $vf1, 0(%2)\n\t"
@@ -302,11 +302,11 @@ u32 mat4_transform_vec(void* out, void* m, void* v) {  // mat4_transform_vec
         "vmaddaz.wxyz ACC, $vf3, $vf5z\n\t"
         "vmaddw.wxyz $vf5, $vf4, $vf5w\n\t"
         "vdiv Q, $vf0w, $vf5w\n\t"
-        "lui $2, 0x4580\n\t"
-        "dsll $2, $2, 16\n\t"
-        "ori $2, $2, 0x4580\n\t"
-        "dsll $2, $2, 16\n\t"
-        "qmtc2 $2, $vf29\n\t"
+        "lui %0, 0x4580\n\t"
+        "dsll %0, %0, 16\n\t"
+        "ori %0, %0, 0x4580\n\t"
+        "dsll %0, %0, 16\n\t"
+        "qmtc2 %0, $vf29\n\t"
         "vwaitq\n\t"
         "vmulq.xyz $vf5, $vf5, Q\n\t"
         "vnop\n\t"
@@ -319,11 +319,11 @@ u32 mat4_transform_vec(void* out, void* m, void* v) {  // mat4_transform_vec
         "vnop\n\t"
         "vnop\n\t"
         "vnop\n\t"
-        "cfc2.ni $2, $vi16\n\t"
-        "andi $2, $2, 0xc0\n\t"
+        "cfc2.ni %0, $vi16\n\t"
+        "andi %0, %0, 0xc0\n\t"
         "sqc2 $vf5, 0(%1)\n\t"
         ".set reorder"
-        : "=r"(r) : "r"(out), "r"(m), "r"(v) : "memory");
+        : "=&r"(r) : "r"(out), "r"(m), "r"(v) : "memory");
     return r;
 }
 }  // namespace n00222898
