@@ -127,14 +127,12 @@ void pppRyjMegaBirthDraw(u8* base, PEnt* ent, PCtx* ctx)
         if (!ent->x0f) p->key = r->x68;
         t = (PT*)(tbl + ((PE*)(16 + (p->x36 << 3) + tbl))->off);
         if (t->x2 >= 9) {
-            // The original keeps the two %hi halves in t6/t7 (probably HIGHs hoisted by loop.c and
-            // rematerialised by reload; -fmove-all-movables shows it); gcc ties them to a0/a1 here, so the argument setup is asm.
-            char* e;
-            char* f;
-            s32 l;
-            asm("lui $14,%%hi(D_003704d0)\n\tlui $15,%%hi(D_003704e8)\n\taddiu %0,$14,%%lo(D_003704d0)\n\taddiu %1,$15,%%lo(D_003704e8)\n\tli %2,1710"
-                : "=r"(e), "=r"(f), "=r"(l) : : "$14", "$15");
-            ppp_assert_fail(e, f, l);
+            char* e = D_003704d0;
+            char* f = D_003704e8;
+            {
+                s32 l = 1710;
+                ppp_assert_fail(e, f, l);
+            }
         }
         {
             s32 c0, c1, c2, c3;
