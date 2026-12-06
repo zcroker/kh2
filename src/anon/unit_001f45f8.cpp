@@ -230,12 +230,6 @@ void sceVu0Normalize(f32*, f32*) asm("sceVu0Normalize");
 void sceVu0CopyVector(f32*, f32*) asm("sceVu0CopyVector");
 void KeThCp_AddBp(E46*, u8*, f32*, f32*) asm("KeThCp_AddBp");
 void KeThCp_Update(A46*) asm("KeThCp_Update");
-static inline f32 fdiv46(f32 a, f32 b)
-{
-    f32 r;
-    asm(".set noreorder\n\tnop\n\tnop\n\tdiv.s %0,%1,%2\n\t.set reorder" : "=f"(r) : "f"(a), "f"(b));
-    return r;
-}
 /*TARGET 001f46f8*/
 void pppKeTh(O46* owner, P46* prm, X46* ctx) asm("pppKeTh");
 void pppKeTh(O46* owner, P46* prm, X46* ctx)
@@ -307,10 +301,10 @@ void pppKeTh(O46* owner, P46* prm, X46* ctx)
         s->f28 = (f32)(prm->angle * 3.141592654 * 0.017453292522222223);
         s->b40 = prm->b52;
         s->b41 = prm->b53;
-        s->f1c = fdiv46(-(sz - sz * prm->f34), (f32)s->n);
+        s->f1c = (-(sz - sz * prm->f34)) / ((f32)s->n);
     }
-    s->f20 = fdiv46(e->f68, (f32)s->n);
-    s->f34 = fdiv46(e->f6c, s->f20);
+    s->f20 = (e->f68) / ((f32)s->n);
+    s->f34 = (e->f6c) / (s->f20);
     s->c0[0] = (s16)e->col[0].r >> 7;
     s->c0[1] = (s16)e->col[0].g >> 7;
     s->c0[2] = (s16)e->col[0].b >> 7;
