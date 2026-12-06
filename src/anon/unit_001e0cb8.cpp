@@ -2195,7 +2195,9 @@ struct E1e3c18 { u8 pad[0x88]; void* x88; u8* x8c; u8 pad2[0xc]; s16 x9c; s16 x9
 struct NoTail1e3c18 { ~NoTail1e3c18() {} };
 // 001cd548: static init of the prize work object, moved to src/anon/unit_001cd548.cpp
 
-void* ppp_counted_list_items(void*) asm("ppp_counted_list_items");
+/* const: ppp_counted_list_items (001e3650, returns p + 4) reads no memory; gcc 3.2 marked it const on its own
+   (mark_constant_function) because the original file defined it above. That lets the x9e load sit after the a0 setup. */
+void* ppp_counted_list_items(void*) asm("ppp_counted_list_items") __attribute__((const));
 void* f_001e3660(void*, s32) asm("_Z21ppp_counted_list_skipji");
 void* dpd_set_shape_tex(void*, void*, s32, s32) asm("dpd_set_shape_tex");
 void* dpd_set_rsd_tex(void*, void*, s32, s32) asm("dpd_set_rsd_tex");
@@ -2203,18 +2205,15 @@ void* dpd_set_rsd_tex(void*, void*, s32, s32) asm("dpd_set_rsd_tex");
 void dpd_set_object_tex(E1e3c18* p) asm("dpd_set_object_tex");
 void dpd_set_object_tex(E1e3c18* p) {
     NoTail1e3c18 nt;
-    s32 a;
-    s32 b;
-    void* v;
-    /* hand-written loads: x9e must be read last, through the saved copy of p in s0 */
-    asm("lh %0,156(%1)" : "=r"(a) : "r"(p));
-    v = p->x88;
-    asm("lh %0,158($16)" : "=r"(b) : "r"(p), "r"(v));
+    s32 a = p->x9c;
+    s32 b = p->x9e;
+    void* v = p->x88;
     v = ppp_counted_list_items(v);
     v = f_001e3660(v, 2);
     v = dpd_set_shape_tex(v, p->x8c + 0xc0, a, b);
     dpd_set_rsd_tex(v, p->x8c + 0xd0, a, b);
 }
+
 }  // namespace n001e3c18
 
 // 001e3c98 (was src/anon/batch_w325.c)
