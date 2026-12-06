@@ -138,50 +138,31 @@ u32 YS__FONT__get_space_width(u32 a0) {
 }
 } // n001ab820
 
-// 001ab890 (from src/anon/batch_w3782.cpp)
-namespace n001ab890 {
-void obj_init_from_6args(void*, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32) asm("obj_init_from_6args");
-void image_ctor_001ab890(void*) asm("_ZN2YI5IMAGEC1Ev");
-void func_002361d0(void*) asm("func_002361d0");
-extern u8 D_01c6cc60[] asm("D_01c6cc60");
-extern u8 D_01c6cd20[] asm("D_01c6cd20");
-void YS__FONT__static_init_destruct(u32 init, u32 prio, u32 a2, u32 a3) asm("_Z30YS__FONT__static_init_destructjjjj");
-void YS__FONT__static_init_destruct(u32 init, u32 prio, u32 a2, u32 a3)
-{
-    if (prio == 0xffff && init == 1) {
-        obj_init_from_6args(D_01c6cc60, 0, 0, 9, 8, 18, 18, 18, 18, 6, 6);
-        obj_init_from_6args(D_01c6cc60 + 32, 1, 0, 9, 8, 18, 18, 18, 18, 6, 12);
-        obj_init_from_6args(D_01c6cc60 + 64, 2, 0, 9, 8, 18, 18, 18, 18, 6, 30);
-        s32 k = 2;
-        asm("" : "+r"(k));
-        obj_init_from_6args(D_01c6cc60 + 96, 3, 2048, 9, 9, 24, 24, 24, 24, k, 6);
-        obj_init_from_6args(D_01c6cc60 + 128, 4, 2048, 9, 9, 24, 24, 24, 24, 2, 10);
-        obj_init_from_6args(D_01c6cc60 + 160, 5, 0, 9, 8, 18, 18, 18, 18, 6, 6);
-        asm("" :: "r"(D_01c6cc60));
-    }
-    if (prio == 0xffff && init == 1) {
-        image_ctor_001ab890(D_01c6cd20);
-    }
-    if (prio == 0xffff && init == 0) {
-        func_002361d0(D_01c6cd20);
-    }
+// 001ab890: static init/destruct of the font table and the font image
+namespace YS {
+class FONT {
+public:
+    FONT(u32 id, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 j, u32 i);
+    u32 a_, b_, c_, d_;
+    u8 e_, f_, g_, h_;
+    u32 j_, i_;
+    u8* widths;
+};
 }
-} // n001ab890
-
-// 001aba98 (from src/anon/tiny_wrappers_more.cpp)
-namespace n001aba98 {
-u32 YS__FONT__static_init_destruct(u32, u32, u32, u32) asm("YS__FONT__static_init_destruct");
-u32 YS__FONT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__FONT__static_init");
-u32 YS__FONT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__FONT__static_init_destruct(0x00000001u, 0x0000ffffu, a2, a3);
+namespace YI {
+class IMAGE {
+public:
+    IMAGE();
+    ~IMAGE();
+    u8 data[0x1a0];
+};
 }
-} // n001aba98
-
-// 001abab8 (gap: _GLOBAL__D_ stub)
-namespace n001abab8 {
-u32 YS__FONT__static_init_destruct(u32, u32, u32, u32) asm("YS__FONT__static_init_destruct");
-u32 func_001abab8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001abab8");
-u32 func_001abab8(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__FONT__static_init_destruct(0, 0x0000ffffu, a2, a3);
-}
-} // n001abab8
+YS::FONT D_01c6cc60[6] = {
+    YS::FONT(0, 0, 9, 8, 18, 18, 18, 18, 6, 6),
+    YS::FONT(1, 0, 9, 8, 18, 18, 18, 18, 6, 12),
+    YS::FONT(2, 0, 9, 8, 18, 18, 18, 18, 6, 30),
+    YS::FONT(3, 2048, 9, 9, 24, 24, 24, 24, 2, 6),
+    YS::FONT(4, 2048, 9, 9, 24, 24, 24, 24, 2, 10),
+    YS::FONT(5, 0, 9, 8, 18, 18, 18, 18, 6, 6),
+};
+YI::IMAGE D_01c6cd20;

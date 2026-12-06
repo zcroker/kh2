@@ -6864,7 +6864,7 @@ pad_pop_button_map	00168008
 YS__trap_obj_hover	00172368
 YS__trap_bg_set_uvscroll_speed	00173518
 YS__MESSAGE__each	00192388
-obj_init_from_6args	001aae28
+_ZN2YS4FONTC1Ejjjjjjjjjj	001aae28
 YS__CHANGEFORM__End	001b6d00
 qwbuf_use_ram	001b8228
 YS__LIBRETTO__Free	001b86e0

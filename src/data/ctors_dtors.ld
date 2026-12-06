@@ -101,7 +101,7 @@
     KEEP(out/build/src/anon/unit_001a6a10.o(.ctors))  /* _GLOBAL__I_func_001a6a10 */
     KEEP(out/build/src/yasui/libys/bg.o(.ctors))  /* _GLOBAL__I_D_00350990 */
     KEEP(out/build/src/anon/unit_001a82f0.o(.ctors))  /* _GLOBAL__I__Z25YS__TREASURE__TABLE___getjjjj */
-    LONG(ABSOLUTE(YS__FONT__static_init))  /* src/anon/unit_001ab598.cpp */
+    KEEP(out/build/src/anon/unit_001ab598.o(.ctors))  /* _GLOBAL__I_D_01c6cc60 */
     KEEP(out/build/src/anon/unit_001abb28.o(.ctors))  /* _GLOBAL__I_func_001abad8 */
     LONG(ABSOLUTE(_Z26unit_001ada38__static_initjjjj))  /* src/anon/unit_001ada38.cpp */
     LONG(ABSOLUTE(YS__LIGHT__static_init))  /* src/anon/unit_001b14d8.cpp */
@@ -209,7 +209,7 @@
     LONG(ABSOLUTE(func_001a3e50))  /* src/anon/unit_001a3d70.cpp */
     KEEP(out/build/src/yasui/libys/magic.o(.dtors))  /* _GLOBAL__D_D_00350800 */
     KEEP(out/build/src/yasui/libys/bg.o(.dtors))  /* _GLOBAL__D_D_00350990 */
-    LONG(ABSOLUTE(func_001abab8))  /* src/anon/unit_001ab598.cpp */
+    KEEP(out/build/src/anon/unit_001ab598.o(.dtors))  /* _GLOBAL__D_D_01c6cc60 */
     KEEP(out/build/src/anon/unit_001b87a0.o(.dtors))  /* _GLOBAL__D__Z23progress_table_set_wldfjjjj */
     LONG(ABSOLUTE(func_001bc288))  /* src/yasui/libys/mission.cpp */
     LONG(ABSOLUTE(func_001c2b38))  /* src/anon/unit_001c0638.cpp */
