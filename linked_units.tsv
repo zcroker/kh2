@@ -70,7 +70,7 @@ src/anon/unit_00209328.c	00209328	00209d68	.rodata@00370688	-G0 -fno-strict-alia
 src/anon/unit_0020d528_gnsa_nogcse.cpp	0020d528	0020dde8	-	-G0
 src/anon/batch_w3905.s	00212338	00213ea8	-	-
 src/anon/batch_w3961.s	0021d048	0021e988	-	-
-src/anon/batch_w3956.s	00221348	00221e28	-	-
+src/anon/unit_00221348.c	00221348	00221e28	.rodata@00370ba4	-G0 -fno-strict-aliasing -falign-jumps=1
 src/anon/unit_00228490.cpp	00228490	00228618	-	-G0
 src/anon/unit_00228618.cpp	00228618	00228f18	.data@0035dfb0,.rodata@0037109c	-G0
 src/sasa/musical_score.cpp	00228f18	00229840	.data@0035e070	-G0
