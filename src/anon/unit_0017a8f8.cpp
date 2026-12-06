@@ -137,13 +137,15 @@ extern u32 D_0034e9f8 asm("D_0034e9f8");
 u32 table_word_get(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; return *(u32*)((u32)&D_0034e9f8 + ((u32)a0 << 2) + (0)); }
 }  // namespace b4
 
-// 0017aad0 (src/anon/batch_w3737.cpp): static init/destruct of the battle command objects. Partial asm: register
-// pins plus empty asm in cmd_def and an empty asm input in cmd_set_t only steer scheduling (see asm_review.tsv).
+// 0017aad0 (src/anon/batch_w3737.cpp): static init/destruct of the battle command objects. The id field is an
+// enum: its own alias set lets the id store schedule apart from the vtable store, while the flags store stays
+// ordered after it (w4072).
 namespace b5 {
 
 // Static construction/destruction of the battle command table objects at 0x01c60030.
 struct Flags { u32 v; };
-struct Cmd { void* vt; u32 id; Flags f; u32 pad; };
+enum CmdId { CMD_ID_MAX = 0x7fffffff };
+struct Cmd { void* vt; CmdId id; Flags f; u32 pad; };
 struct Big { void* vt; };
 struct NoTail { ~NoTail() {} };
 
@@ -283,17 +285,16 @@ extern Cmd D_01c604d0;
 extern Cmd D_01c604e0;
 extern Cmd D_01c604f0;
 
-static inline void cmd_set(Cmd* o, void** vt, u32 id, u32 fl) { *(u32*)&o->vt = (u32)vt; o->id = id; o->f.v = fl; }
-#define cmd_def(O, VT, ID) do { register Cmd* o asm("$12") = (O); register u32 v asm("$15") = (u32)(VT); register u32 r asm("$14") = 0x100; o->f.v = r; r = (ID); asm volatile(""); *(u32*)&o->vt = v; o->id = r; } while (0)
-static inline void cmd_set_t(Cmd* o, void** vt, u32 id, u32 fl) { *(u32*)&o->vt = (u32)vt; o->f.v = fl; o->id = id; asm("" : : "r"(fl)); }
-static inline void cmd_base(Cmd* o, u32 id) { o->vt = D_0034eb00; o->id = id; store_zero_u32(&o->f); }
+static inline void cmd_set(Cmd* o, void** vt, u32 id, u32 fl) { *(u32*)&o->vt = (u32)vt; o->id = (CmdId)id; o->f.v = fl; }
+static inline void cmd_def(Cmd* o, void** vt, u32 id) { o->id = (CmdId)id; o->f.v = 0x100; *(u32*)&o->vt = (u32)vt; }
+static inline void cmd_base(Cmd* o, u32 id) { o->vt = D_0034eb00; o->id = (CmdId)id; store_zero_u32(&o->f); }
 
 void wt17aad0(u32 init, u32 prio, u32, u32) asm("_Z32YS__ACTION__static_init_destructjjjj");
 void wt17aad0(u32 init, u32 prio, u32, u32)
 {
     NoTail keep;
-    if (prio == 0xffff && init == 1) cmd_set_t(&D_01c60030, D_0034eb60, 0, 0x180);
-    if (prio == 0xffff && init == 1) cmd_set_t(&D_01c60040, D_0034eb90, 1, 0x181);
+    if (prio == 0xffff && init == 1) cmd_set(&D_01c60030, D_0034eb60, 0, 0x180);
+    if (prio == 0xffff && init == 1) cmd_set(&D_01c60040, D_0034eb90, 1, 0x181);
     if (prio == 0xffff && init == 1) cmd_set(&D_01c60050, D_003502a8, 2, 0x105);
     if (prio == 0xffff && init == 1) cmd_def(&D_01c60060, D_0034eb30, 3);
     if (prio == 0xffff && init == 1) {

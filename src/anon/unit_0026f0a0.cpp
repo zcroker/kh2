@@ -1001,7 +1001,7 @@ struct W1712Rec {
     u8 kind;
 };
 void cmcustom_get_type_table(s32, s8**, s32*) asm("cmcustom_get_type_table");
-s16 Tz__CmCustom__Command2Item(u16) asm("Tz__CmCustom__Command2Item");
+u32 Tz__CmCustom__Command2Item(u32) asm("Tz__CmCustom__Command2Item");
 s32 YS__ITEM__MagicToItem(s32) asm("YS__ITEM__MagicToItem");
 W1712Rec* YS__ITEM_TABLE__Get(s32) asm("YS__ITEM_TABLE__Get");
 s32 kn__FriendSaveRam__item2index(s16, s32) asm("kn__FriendSaveRam__item2index");
@@ -1030,6 +1030,7 @@ void W1712_func(s32 arg0)
     s32 cnt;
     u32 id;
     s32 x;
+    s32 m;
 
     cmcustom_get_type_table(arg0, &list, &num);
     W1712_memset(cm_custom_work, 0, sizeof(W1712List));
@@ -1038,8 +1039,8 @@ void W1712_func(s32 arg0)
         switch (list[k]) {
         case 0:
             for (i = 0; i < 4; i++) {
-                u16 v = ((u16*)(W1712_getSaveRam() + 0x36f8))[i];
-                cm_custom_work->e[n++].id = Tz__CmCustom__Command2Item(v);
+                x = ((u16*)(W1712_getSaveRam() + 0x36f8))[i];
+                cm_custom_work->e[n++].id = Tz__CmCustom__Command2Item(x);
             }
             break;
         case 1: {
@@ -1112,14 +1113,14 @@ void W1712_func(s32 arg0)
             s32 idx;
             cnt = 0;
             W1712_memset(buf, 0, sizeof(buf));
-            for (i = 0; i < 80; i++) {
-                id = sheet->a54[i].id;
-                if (id != 0 && sheet->a54[i].on && YS__ITEM_TABLE__Get(id)->kind == 2) {
+            for (m = 0; m < 80; m++) {
+                id = sheet->a54[m].id;
+                if (id != 0 && sheet->a54[m].on && YS__ITEM_TABLE__Get(id)->kind == 2) {
                     buf[cnt++] = id;
                 }
             }
-            for (i = 0; i < cnt; i++) {
-                cm_custom_work->e[n].id = buf[i];
+            for (m = 0; m < cnt; m++) {
+                cm_custom_work->e[n].id = buf[m];
                 cm_custom_work->e[n].flag = 1;
                 if (arg0 != 0) {
                     u8 lv = sheet->xf5[kn__FriendSaveRam__item2index(cm_custom_work->e[n].id, arg0)];
@@ -1134,22 +1135,22 @@ void W1712_func(s32 arg0)
                 item = W1712_ItemEach(item);
                 if (item == 0) break;
                 if (item->type == 0x13) {
-                    for (i = 0; i < cnt; i++) {
-                        if (cm_custom_work->e[i].id == item->id) {
-                            buf[i] = idx;
+                    for (m = 0; m < cnt; m++) {
+                        if (cm_custom_work->e[m].id == item->id) {
+                            buf[m] = idx;
                         }
                     }
                 }
                 idx++;
             }
-            for (i = 0; i < cnt; i++) {
-                for (j = i + 1; j < cnt; j++) {
-                    if (buf[i] > buf[j]) {
-                        W1712Entry t = cm_custom_work->e[i];
-                        cm_custom_work->e[i] = cm_custom_work->e[j];
+            for (m = 0; m < cnt; m++) {
+                for (j = m + 1; j < cnt; j++) {
+                    if (buf[m] > buf[j]) {
+                        W1712Entry t = cm_custom_work->e[m];
+                        cm_custom_work->e[m] = cm_custom_work->e[j];
                         cm_custom_work->e[j] = t;
-                        register s32 x asm("$4") = buf[i]; // pin: orig keeps the swap temp in a0
-                        buf[i] = buf[j];
+                        x = buf[m];
+                        buf[m] = buf[j];
                         buf[j] = x;
                     }
                 }

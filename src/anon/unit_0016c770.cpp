@@ -245,10 +245,12 @@ extern s32 D_0034d8a4 asm("D_0034d8a4");
 extern s32 D_0034d8a0 asm("D_0034d8a0");
 void YS__VM__ctor(S64*, u32, u32, u32) asm("YS__VM__ctor");
 void stream_init_fields(S64*, s32, s32, s32) asm("stream_init_fields");
-void YS__VM__exec(S64*, u32*) asm("YS__VM__exec");
+s32 YS__VM__exec(S64*, u32*) asm("YS__VM__exec");
 void YS__VM__dtor(S64*) asm("YS__VM__dtor");
 
-void YS__VM__syscallback(u32* p, s32 n, s32 b, s32 c, u32* q) {
+// p is const: a const parameter's pseudo is RTX_UNCHANGING, so regmove does not rewrite the q ? q : p
+// result into p's call-crossing pseudo, and sched1 keeps the select after stream_init_fields.
+void YS__VM__syscallback(u32* const p, s32 n, s32 b, s32 c, u32* q) {
     S64 s;
     YS__VM__ctor(&s, p[0], p[13], p[14]);
     s32 s0 = D_0034d8a4;
@@ -256,10 +258,7 @@ void YS__VM__syscallback(u32* p, s32 n, s32 b, s32 c, u32* q) {
     s.f |= 1;
     if (n > 0) {
         stream_init_fields(&s, n, b, c);
-        // Pin: original selects directly into a1 after the call; an unpinned pseudo gets hoisted by sched1.
-        register u32* r asm("$5");
-        if (!q) r = p; else r = q;
-        YS__VM__exec(&s, r);
+        YS__VM__exec(&s, q ? q : p);
     }
     D_0034d8a4 = s0;
     D_0034d8a0 = s1;

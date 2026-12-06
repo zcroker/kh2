@@ -475,11 +475,15 @@ struct W1df2c0Mtx {
     }
 } __attribute__((aligned(16)));
 struct Src1df2c0 { u8 pad[28]; f32 a[3], b[3], c[3]; };
-struct Cam1df2c0 { s32 v; u8 pad[12]; };
 struct O1df2c0 { u8 pad[64]; void* h; Src1df2c0* src; };
-void GAME_MODE__getExecMode(Cam1df2c0*) asm("GAME_MODE__getExecMode");
-s32 func_00104190(void) asm("func_00104190");
-u8* kn__getCamera(s32) asm("kn__getCamera");
+s32 GAME_MODE__getExecMode(void**) asm("GAME_MODE__getExecMode");
+void* func_00104190(void) asm("func_00104190");
+// kn__getCamera returns a camera whose view matrix sits in a base class at offset 16;
+// the derived-to-base conversion gives the null check (p ? p + 16 : 0).
+struct CamPad2c0 { u8 pad[16]; };
+struct CamView2c0 { W1df2c0Mtx view; };
+struct Camera2c0 : CamPad2c0, CamView2c0 {};
+Camera2c0* kn__getCamera(u8) asm("kn__getCamera");
 void fmatrix_set_identity(W1df2c0Mtx*) asm("fmatrix_set_identity");
 void func_0011b7b0(W1df2c0Mtx*, W1df2c0Vec*) asm("func_0011b7b0");
 W1df2c0Vec* func_001dc5f8(void*) asm("func_001dc5f8");
@@ -493,7 +497,7 @@ void ryj__PAX__MANAGER__bind_camera(O1df2c0* oo) asm("ryj__PAX__MANAGER__bind_ca
 // View-relative transform: inverse camera view times local transform; writes position, normalised rotation axes and scale slots.
 void ryj__PAX__MANAGER__bind_camera(O1df2c0* oo)
 {
-    register O1df2c0* o asm("$18") = oo; // pin: keeps o in s2 (global-alloc priority otherwise swaps it with mp)
+    O1df2c0* o = oo;
     Src1df2c0* s = o->src;
     W1df2c0Vec pos, rot, scale;
     pos.x = s->a[0];
@@ -510,12 +514,12 @@ void ryj__PAX__MANAGER__bind_camera(O1df2c0* oo)
     pos.w = 1.0f;
     rot.w = 0.0f;
     scale.w = 0.0f;
-    Cam1df2c0 cam;
-    GAME_MODE__getExecMode(&cam);
-    u8* p;
-    if (cam.v == func_00104190()) p = kn__getCamera(0);
-    else p = kn__getCamera(1);
-    *vp = *(W1df2c0Mtx*)(p ? p + 16 : 0);
+    void* list[4];
+    GAME_MODE__getExecMode(list);
+    CamView2c0* cv;
+    if (list[0] == func_00104190()) cv = kn__getCamera(0);
+    else cv = kn__getCamera(1);
+    *vp = cv->view;
     W1df2c0Vec* r0 = &r.r0; W1df2c0Vec* r1 = &r.r1; W1df2c0Vec* r2 = &r.r2; W1df2c0Vec* r3 = &r.r3; W1df2c0Mtx* mp = &m; W1df2c0Vec* m3 = &m.r3;
     vp->invOrtho();
     fmatrix_set_identity(mp);

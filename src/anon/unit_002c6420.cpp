@@ -232,13 +232,15 @@ static inline W1636V4 operator+(const W1636V4& a, const W1636V4& b) {
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(&r), "r"(&a), "r"(&b) : "memory");
     return r;
 }
-static inline void W1636LerpTo(W1636V4* r, const W1636V4& a, const W1636V4& b, f32 t) {
-    asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tmfc1 $8, %3\n\tqmtc2 $8, $vf3\n\tvaddw.x $vf4, $vf0, $vf0w\n\tvsub.x $vf4, $vf4, $vf3\n\tvmulax.wxyz ACC, $vf2, $vf3x\n\tvmaddx.wxyz $vf1, $vf1, $vf4x\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(r), "r"(&a), "r"(&b), "f"(t) : "$8", "memory");
-}
 static inline f32 W1636Clamp(f32 v, f32 lo, f32 hi) {
     if (v < lo) return lo;
     if (hi < v) return hi;
     return v;
+}
+static inline W1636V4 W1636LerpV(const W1636V4& a, const W1636V4& b, f32 t) {
+    W1636V4 r;
+    asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tmfc1 $8, %3\n\tqmtc2 $8, $vf3\n\tvaddw.x $vf4, $vf0, $vf0w\n\tvsub.x $vf4, $vf4, $vf3\n\tvmulax.wxyz ACC, $vf2, $vf3x\n\tvmaddx.wxyz $vf1, $vf1, $vf4x\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(&r), "r"(&a), "r"(&b), "f"(t) : "$8", "memory");
+    return r;
 }
 struct W1636Cam {
     u8 pad[16];
@@ -269,13 +271,13 @@ f32 sinf(f32) asm("sinf");
 s32 worldmap__Camera__update(W1636Cam*) asm("worldmap__Camera__update");
 
 // Worldmap camera target update (blends the a/b offsets by distance to object 1110 and by depth).
-// Register pins: p in s1, an unused s0 kept live (the original saves s0 but never uses it),
-// the VU0 length result in $f2 and the clamp floor in $f0.
+// The second lerp takes sinf() in its argument list: the inlined parameter b (= &a) is set before
+// the call, gets s0 in local-alloc and is later rewritten to the frame address, so s0 is saved but
+// unused as in the original. Register pin left: the clamp floor in $f0.
 s32 worldmap__ObjCamera__update(W1636Cam* pp) asm("worldmap__ObjCamera__update");
 s32 worldmap__ObjCamera__update(W1636Cam* pp)
 {
-    register W1636Cam* p asm("$17") = pp;
-    register s32 ph asm("$16");
+    W1636Cam* p = pp;
     if (!YS__OBJ__is_exist(pp->obj)) return 0;
 
     W1636V4 pos = *YS__OBJ__get_pos(p->obj);
@@ -298,16 +300,12 @@ s32 worldmap__ObjCamera__update(W1636Cam* pp)
     }
     if (pos.z < -8000.0f) {
         f32 t = W1636Clamp((pos.z - -14000.0f) / 6000.0f, 0.0f, 1.0f);
-        f32 s = sinf(t * 3.1415927f * 0.5f);
-        W1636V4 e;
-        W1636LerpTo(&e, D_01e2be00, a, s);
-        a = e;
+        a = W1636LerpV(D_01e2be00, a, sinf(t * 3.1415927f * 0.5f));
     }
     p->a1 = pos + a;
     p->b1 = pos + b;
     p->f80 = p->f144 * 0.017453292f;
     worldmap__Camera__update(p);
-    asm("" : : "r"(ph));
     return 1;
 }
 }

@@ -99,26 +99,18 @@ u32 get_indexed_word(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_indexed_word
 
 // 002827f0 (was src/anon/batch_w3735.cpp)
 namespace n002827f0 {
-void item_info_clear_table(u8*, s32, s32) asm("item_info_clear_table");
+void item_info_clear_table(u8*) asm("item_info_clear_table");
 void Tz__ItemInfo__MakeStockMsg(u8*, s32, s32) asm("Tz__ItemInfo__MakeStockMsg");
-void Tz__ItemInfo__MakeEquipMsg(u8*, s32, s32) asm("Tz__ItemInfo__MakeEquipMsg");
+void Tz__ItemInfo__MakeEquipMsg(u8*) asm("Tz__ItemInfo__MakeEquipMsg");
 /*TARGET 002827f0*/
-// Runs 00281f70, then one of two handlers depending on the flag at +4104.
-// Register pins only (no asm): this in s2 and the call arguments set up before the branch,
-// as the original does.
+// Clears the message table (00281f70), then builds the stock or the equip list depending on the flag at +4104.
+// MakeEquipMsg takes only the object (00282b00 never reads a1/a2), so b and c die in the first block
+// and local-alloc gives them s0/s1 before a gets s2, as the original does.
 void Tz__ItemInfo__MakeMsgTbl(u8* a, s32 b, s32 c) asm("Tz__ItemInfo__MakeMsgTbl");
-// Runs 00281f70, then one of two handlers depending on the flag at +4104.
-// Register pins only (no asm): this in s2 and the call arguments set up before the branch,
-// as the original does.
 void Tz__ItemInfo__MakeMsgTbl(u8* a, s32 b, s32 c) {
-    item_info_clear_table(a, b, c);
-    u8* p = a;
-    s32 t = ((TzItemInfo283*)p)->field_1008;
-    u8* r4 = p;
-    register s32 r5 asm("$5") = b;
-    register s32 r6 asm("$6") = c;
-    if (t == 0) { Tz__ItemInfo__MakeStockMsg(r4, r5, r6); return; }
-    Tz__ItemInfo__MakeEquipMsg(r4, r5, r6);
+    item_info_clear_table(a);
+    if (((TzItemInfo283*)a)->field_1008 == 0) Tz__ItemInfo__MakeStockMsg(a, b, c);
+    else Tz__ItemInfo__MakeEquipMsg(a);
 }
 }  // namespace n002827f0
 

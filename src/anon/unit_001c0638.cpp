@@ -650,9 +650,9 @@ void YS::OBJ::detach() {
         O->flags_7f8 &= ~8;
         func_0016aeb8(o, func_002f8ad0(-O->field_60, -O->field_68));
     }
-    if (YS__OBJ__is_hit_bg(o)) {
-        QV* pos = (QV*)O->mtx_pos;
-        asm volatile("");
+    s32 hit = YS__OBJ__is_hit_bg(o);
+    QV* pos = (QV*)O->mtx_pos;
+    if (hit) {
         *(QV*)O->field_590 = p;
         QV* dst = (QV*)O->field_5a0;
         QV t;
@@ -664,7 +664,7 @@ void YS::OBJ::detach() {
         dk__Octree__collisionToMap((QV*)O->field_590, pos);
         func_0016ace0(o, (QV*)O->field_5c0);
     } else {
-        func_0016ace0(o, (QV*)O->mtx_pos);
+        func_0016ace0(o, pos);
     }
     if (O->field_57c) {
         s32 t = O->field_584;

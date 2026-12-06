@@ -1,7 +1,8 @@
 /* 00205798: builds the object's world matrix: zeroed scale matrix (scale from p->x34/x38, optional VU0 fade scale),
    optional Z rotation from the sine table, translation add, then one of four hand-written VU0 matrix products chosen by
    ent->mode. Compiled as C with -fno-strict-aliasing. Partial asm: the VU0 macro blocks (hand-written in the original),
-   and one 'por' into $14 for the zero quadword so it stays live across the four sq stores (plain '= 0' rematerialised it). */
+   and one 'por' for the zero quadword so it stays live across the four sq stores (plain '= 0' rematerialised it). The
+   zero shares its variable with the mfc1 temp of the fade block, which keeps it out of the pointer's register. */
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));
 #define VU_CASE0(R0,R1,R2) asm volatile( \
@@ -680,13 +681,14 @@ void func_00205798(u8* base, PO* o, Mtx* mtx, PEnt* ent, Mtx* s, P96* p, Mtx* m)
 {
     u128* q = (u128*)mtx;
     f32 z, c;
-    { register u128 zr asm("$14"); asm("por %0,$0,$0" : "=r"(zr));
-    q[2] = zr; q[1] = zr; q[0] = zr; q[3] = zr; }
+    u128 t;
+    asm("por %0,$0,$0" : "=r"(t)); q[2] = t; q[1] = t; q[0] = t; q[3] = t;
     o->scl.x = p->x34 * o->sx;
     o->scl.z = p->x38 * o->sz;
     if (p->x58 < 1.0f) {
         Vec4* v = &o->scl;
-        asm volatile("mfc1 $14, %1\n\tqmtc2 $14, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(v), "f"(p->x58) : "$14", "memory");
+        asm volatile("mfc1 %0, %1" : "=r"(t) : "f"(p->x58));
+        asm volatile("qmtc2 %0, $vf9\n\tlqc2 $vf10, 0(%1)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%1)" : : "r"(t), "r"(v) : "memory");
     }
     mtx->m[3][3] = 1.0f;
     mtx->m[0][0] = o->scl.x;

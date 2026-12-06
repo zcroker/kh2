@@ -4,9 +4,9 @@
 // Moved here as is from src/anon/batch_w3796b_nsa.c.
 // C, not C++ (C++ adds an extra andi 0xff on the flags & 1 test), built with
 // -fno-strict-aliasing (_nsa rule).
-// Partial inline asm: two empty non-asm ties (no code) that keep the
-// row offset live past the add, so local-alloc does not put the multiply in a2.
-// No register pins, no hand-written instructions.
+// One function-scope yy for both row offsets: it is not local to a block, so
+// local-alloc does not tie the multiply to the add result (no empty asm needed).
+// No register pins, no inline asm.
 extern s32 D_0035f3d4;
 extern void* D_00361c0c;
 extern s32 D_01e2bd10;
@@ -117,6 +117,7 @@ void dk__WM_LANDING__createSelect(P44b8* p)
     s32 row;
     u8* lay;
     s32 hh;
+    s32 yy;
     D_0035f3d4 = 30020;
     s32 idx = 0;
     g = Tz__Select__Alloc(56);
@@ -154,12 +155,8 @@ void dk__WM_LANDING__createSelect(P44b8* p)
                 s32 x = col * func_0023aa98(box);
                 x += func_0023aa18(tex);
                 s32 y = func_0023aa38(tex);
-                {
-                    s32 off = row * hh;
-                    s32 yy = off + y;
-                    asm("" : "+r"(yy) : "r"(off));
-                    func_00138c68((u8*)&p->items[p->n1], x, yy);
-                }
+                yy = row * hh + y;
+                func_00138c68((u8*)&p->items[p->n1], x, yy);
                 p->n1++;
                 Ent44b8* e2 = &p->ents[idx];
                 if (e2->flags & 1) {
@@ -173,12 +170,8 @@ void dk__WM_LANDING__createSelect(P44b8* p)
                     s32 x2 = col * func_0023aa98(box2);
                     x2 += func_0023aa18(tex2);
                     s32 y2 = func_0023aa38(tex2);
-                    {
-                        s32 off2 = row * hh;
-                        s32 yy2 = off2 + y2;
-                        asm("" : "+r"(yy2) : "r"(off2));
-                        func_00138c68((u8*)&p->items2[p->n2], x2, yy2);
-                    }
+                    yy = row * hh + y2;
+                    func_00138c68((u8*)&p->items2[p->n2], x2, yy);
                     p->n2++;
                 }
                 u8* o = e2->obj;

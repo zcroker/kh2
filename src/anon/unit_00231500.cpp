@@ -671,6 +671,7 @@ typedef struct Ent_w { Obj_w* obj; s16 time; s8 state; u8 pad[0x19]; } Ent_w;
 typedef struct Hdr_w { s32 a; s16 n; s16 b; Ent_w e[1]; } Hdr_w;
 extern Hdr_w* D_0035de4c asm("D_0035de4c");
 extern s32 D_0035de20 asm("D_0035de20");
+extern s32 D_0035de2c asm("D_0035de2c");
 /*TARGET 00232738*/
 void sa__EVENT__audio_ctrl(void) asm("sa__EVENT__audio_ctrl");
 void sa__EVENT__audio_ctrl(void)
@@ -684,12 +685,13 @@ void sa__EVENT__audio_ctrl(void)
         switch (e->state) {
         case 0:
             if (now >= e->time) {
+                s32 three = 3;
                 Obj_w* o = e->obj;
-                if (o->type == 3) {
+                if (o->type == three) {
                     e->state = 1;
                     if (func_00225e48() == 0 && func_00225b50(e->time) == 0 && sa__EVENT__isJumpMode(e->time) == 0) {
                         event_voice_play(o);
-                        { s32 a; register s32 b asm("$14"); asm volatile("lui %1,%%hi(D_0035de2c)\n\tlw %0,%%lo(D_0035de2c)(%1)\n\taddiu %0,%0,1\n\tsw %0,%%lo(D_0035de2c)(%1)" : "=&r"(a), "=&r"(b)); }
+                        D_0035de2c++;
                     }
                 }
             }
@@ -698,16 +700,18 @@ void sa__EVENT__audio_ctrl(void)
             Obj_w* o = e->obj;
             if (func_00225e48() != 0) {
                 if (func_002baa20(o->h) == 1) {
+                    s8 t1 = 2;
                     func_002baa48(o->h);
                     decrement_global_clamped();
                     event_read_wk_free(o);
-                    e->state = 2;
+                    e->state = t1;
                 }
             } else {
                 if (func_002baa20(o->h) == 0) {
+                    s8 t2 = 2;
                     decrement_global_clamped();
                     event_read_wk_free(o);
-                    e->state = 2;
+                    e->state = t2;
                 }
             }
             break;

@@ -735,6 +735,7 @@ struct L1b9880 { O1b9880* head; O1b9880* tail; };
 extern L1b9880 D_01d48da0 asm("D_01d48da0");
 extern L1b9880 D_01d48da8 asm("D_01d48da8");
 void YS__OBJ__destroy(O1b9880*) asm("YS__OBJ__destroy");
+static inline O1b9880* Next1b9880(O1b9880* o) { if (!o) return D_01d48da0.head; return o->next; }
 void YS__OBJ__DestroyTask() asm("YS__OBJ__DestroyTask");
 void YS__OBJ__DestroyTask() {
     O1b9880* p = D_01d48da8.head;
@@ -746,10 +747,9 @@ void YS__OBJ__DestroyTask() {
     }
     D_01d48da8.head = 0;
     D_01d48da8.tail = 0;
-    for (p = D_01d48da0.head; p; ) {
-        O1b9880* n = p->next;
+    for (p = Next1b9880(0); p; ) {
+        O1b9880* n = Next1b9880(p);
         if (p->flags & 0x80000) {
-            asm volatile("" ::: "memory");
             O1b9880* prev;
             if (p == D_01d48da0.head) {
                 prev = 0;

@@ -1132,7 +1132,7 @@ void dk__COMMAND_DRAW__drawCommandPage(W1639Cmd* self, W1639Menu* m, s32 slot, s
     u8 flag;
     s32 v;
     s32 extra;
-    s32 i = 0;
+    s32 i;
     u8* item;
     s32 selX;
     s32 selY;
@@ -1142,8 +1142,8 @@ void dk__COMMAND_DRAW__drawCommandPage(W1639Cmd* self, W1639Menu* m, s32 slot, s
     dk__COMMAND_DRAW__openTitle(self, m, slot, col, force, sx, type);
     s32 y;
     selY = -64;
-    asm("" : "+m"(m->count) : "g"(selY));
     selX = 0;
+    i = 0;
     y = 410 - m->count * 22;
     if (i < m->count) {
     u16* pid = &m->ent[0].id;
@@ -1159,6 +1159,7 @@ void dk__COMMAND_DRAW__drawCommandPage(W1639Cmd* self, W1639Menu* m, s32 slot, s
             selY = y;
             selX = sx + 28;
         } else {
+            s32 c = -1;
             if (i == m->count - 1) v = D_00348060[type * 12 + col + 9];
             else v = D_00348060[type * 12 + col + 6];
             register s32 k asm("$18");
@@ -1169,8 +1170,6 @@ void dk__COMMAND_DRAW__drawCommandPage(W1639Cmd* self, W1639Menu* m, s32 slot, s
             s32 r = func_00192048((s32)((YsCommandElem*)item)->field_8);
             s32 q = table_by_arg_flags(self, m, k, i, 0, 0);
             W1639Sprite* p = dk__COMMAND_DRAW__open(1.0f, self, slot, v, e, flag, sx + 28, y, r, q, 2);
-            s32 c = -1;
-            asm("" : "+r"(c) : "r"(p));
             if (extra != c) p->on188 = extra;
         }
         y += 22; pid += 6; i++;

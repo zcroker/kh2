@@ -797,42 +797,38 @@ void func_00170178(void) asm("func_00170178");
 s16 SOUND__setSe(s16, s32, s32, s32, s32, void (*)(void), CObj*) asm("SOUND__setSe");
 void YS__CACHE_BUFF__HEADER__transfer(CObj* o) asm("YS__CACHE_BUFF__HEADER__transfer");
 void YS__CACHE_BUFF__HEADER__transfer(CObj* o) {
+    CArr* a;
+    CEnt* e;
     switch (o->state) {
     case 0:
         break;
     case 1: {
         if (o->u.s.id < 0) break;
         if (ge10k(o->x28)) break;
-        register CArr* a asm("$21") = o->arr;
-        register CEnt* e1 asm("$17") = bar_find_nth(a, 32, 0);
-        if (e1 == 0 || e1->x8 == 0) break;
+        a = o->arr;
+        e = bar_find_nth(a, 32, 0);
+        if (e == 0 || e->x8 == 0) break;
         CEnt* e2 = bar_find_nth(a, 31, 0);
         if (e2 == 0 || e2->x8 == 0) break;
         o->next = 2;
-        o->u.s.res = SOUND__setSe(o->u.s.id, e2->x8, e2->xc, e1->x8, e1->xc, func_00170178, o);
+        o->u.s.res = SOUND__setSe(o->u.s.id, e2->x8, e2->xc, e->x8, e->xc, func_00170178, o);
         return;
     }
     case 2: {
-        register CArr* a asm("$21") = o->arr;
+        a = o->arr;
         s32 n = a->n;
-        register u32* p asm("$18") = o->u.ids;
+        u32* p = o->u.ids;
         s32 i;
         for (i = 0; i < n; i++) {
-            void* t = cbh_find_00170240(*p, -1);
-            if (t) YS__CACHE_BUFF__remove_header(t, 0);
-            CEnt* e = bar_find_nth(a, -1, i);
+            CHdr* h = (CHdr*)cbh_find_00170240(*p, -1);
+            if (h) YS__CACHE_BUFF__remove_header(h, 0);
+            e = bar_find_nth(a, -1, i);
             u32 sz = (e->xc + 0x7ff) & ~0x7ff;
             sz = (sz + 0x7f) & ~0x7f;
-            CHdr* nh = YS__CACHE_BUFF__heap_alloc(0x40);
+            CHdr* x = YS__CACHE_BUFF__heap_alloc(0x40);
             u32 q = *p++;
-            register u32 a3 asm("$7") = sz;
-            CHdr* h;
-            asm("move %0, %1" : "=r"(h) : "r"(nh), "r"(a3));
-            CHdr* a0r;
-            asm("move %0, %1" : "=r"(a0r) : "r"(nh), "r"(h));
-            s32 a2r;
-            asm("li %0, 5300" : "=r"(a2r) : "r"(a0r));
-            cbh_ctor_0016fba0(a0r, q, a2r, a3);
+            cbh_ctor_0016fba0(x, q, 5300, sz);
+            h = x;
             s32 v = e->x8;
             h->x28 = 10000;
             h->x30 = h->x34 = v;

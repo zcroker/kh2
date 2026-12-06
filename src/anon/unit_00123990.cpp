@@ -769,8 +769,8 @@ u32 kn__Motion__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 namespace n00124c48 {
 /* 00124c48: walk a table of variable-length entries (id, count, then count 16-byte items)
    ending at id -1; return the entry whose id matches, or 0.
-   Partial asm: register pins (h/nx in t6, cur in t4, it in t5) reproduce the original's
-   allocation (cur kept apart from the reloaded id, copied with move t4,t6). */
+   The loop pointer e is a copy of the first-entry pointer p. p conflicts with cur, has a
+   lower global-alloc priority and prefers t5/t6, so cur skips t5 in pass 0 and gets t4. */
 typedef struct Hdr00124c48 { u32 x0; u32 x4; s32 off; s32 cnt; } Hdr00124c48;
 typedef struct Item00124c48 { u32 a, b, c, d; } Item00124c48;
 typedef struct Ent00124c48 { s32 id; s32 n; u32 x8, xc; } Ent00124c48;
@@ -778,14 +778,15 @@ typedef struct Obj00124c48 { u32 x0; Hdr00124c48* h; } Obj00124c48;
 /*TARGET 00124c48*/
 Ent00124c48* motion_find_entry_by_id(Obj00124c48* o, s32 id) asm("motion_find_entry_by_id");
 Ent00124c48* motion_find_entry_by_id(Obj00124c48* o, s32 id) {
-    register Hdr00124c48* h asm("$14") = o->h;
-    Ent00124c48* e = h->cnt ? (Ent00124c48*)((u8*)h + h->off) : 0;
-    if (e) {
-        s32 cur = e->id;
+    Hdr00124c48* h = o->h;
+    Ent00124c48* p = h->cnt ? (Ent00124c48*)((u8*)h + h->off) : 0;
+    if (p) {
+        s32 cur = p->id;
         if (cur != -1) {
+            Ent00124c48* e = p;
             for (;;) {
-                register Item00124c48* it asm("$13") = (Item00124c48*)(e + 1);
                 if (cur == id) return e;
+                Item00124c48* it = (Item00124c48*)(e + 1);
                 e = (Ent00124c48*)(it + e->n);
                 s32 nx = e->id;
                 if (nx == -1) break;

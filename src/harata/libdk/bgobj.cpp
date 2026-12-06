@@ -737,32 +737,36 @@ void dk__BgObj__reapStopped() {
     }
     D_004f3b48.head = 0;
     D_004f3b48.tail = 0;
-    for (p = D_004f3b38.head; p; ) {
-        O160bd8* n = p->next;
-        if (p->flags) {
-            asm volatile("" ::: "memory");
-            O160bd8* prev;
-            if (p == D_004f3b38.head) {
-                prev = 0;
-                D_004f3b38.head = p->next;
-            } else {
-                prev = D_004f3b38.head;
-                while (prev->next != p) prev = prev->next;
-                prev->next = p->next;
-            }
-            if (p == D_004f3b38.tail) D_004f3b38.tail = prev;
-            p->next = 0;
-            if (!D_004f3b48.tail) {
-                D_004f3b48.tail = p;
-                D_004f3b48.head = p;
+    p = D_004f3b38.head;
+    if (p) {
+        O160bd8* c;
+        do {
+            c = p;
+            c = c->next;
+            if (p->flags) {
+                O160bd8* prev;
+                if (p == D_004f3b38.head) {
+                    prev = 0;
+                    D_004f3b38.head = p->next;
+                } else {
+                    prev = D_004f3b38.head;
+                    while (prev->next != p) prev = prev->next;
+                    prev->next = p->next;
+                }
+                if (p == D_004f3b38.tail) D_004f3b38.tail = prev;
                 p->next = 0;
-            } else {
-                D_004f3b48.tail->next = p;
-                p->next = 0;
-                D_004f3b48.tail = p;
+                if (!D_004f3b48.tail) {
+                    D_004f3b48.tail = p;
+                    D_004f3b48.head = p;
+                    p->next = 0;
+                } else {
+                    D_004f3b48.tail->next = p;
+                    p->next = 0;
+                    D_004f3b48.tail = p;
+                }
             }
-        }
-        p = n;
+            p = c;
+        } while (c);
     }
 }
 // Destroy task finalizer: run it twice (the second pass deletes what the first one moved).

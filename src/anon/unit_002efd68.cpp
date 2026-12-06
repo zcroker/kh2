@@ -169,6 +169,7 @@ void kn__ACTION_FRIEND_FLY__control(void* self, W1634MotObj* obj) {
     s32 next;
     f32 blend = 0.0f;
     u32 flags;
+    s32 stop;
 
     switch (func_0016a070(obj)) {
     case 202: tbl = D_003638d8[1]; break;
@@ -226,7 +227,6 @@ void kn__ACTION_FRIEND_FLY__control(void* self, W1634MotObj* obj) {
             }
         }
     } else {
-        register s32 stop asm("$14");
         if (!W1634InTable(cur, tbl) || (stop = tbl[2]) < 0) next = 0;
         else next = stop;
     }
@@ -234,7 +234,8 @@ void kn__ACTION_FRIEND_FLY__control(void* self, W1634MotObj* obj) {
     if (cur != next) {
         flags = obj->motFlags;
         if ((flags & 4) || ((flags & 0x10) && next != 0)) {
-            if (W1634NeedBlend(cur, next, tbl[0], tbl[2]) || !(flags & 2)) {
+            stop = tbl[2];
+            if (W1634NeedBlend(cur, next, tbl[0], stop) || !(flags & 2)) {
                 YS__MOTION__start_2(mot, next, 16.0f, blend);
             } else {
                 YS__MOTION__start_2(mot, next, 0.0f, 0.0f);

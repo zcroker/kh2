@@ -69,13 +69,12 @@ void func_00287cc0(s32) asm("func_00287cc0");
 /*TARGET 002772c8*/
 // 002772c8: sets up the list in camp_menu_list_sel (first entry, up to three more entries chosen by
 // func_00281180, then one row per entry), then sets its flags. Built with -fmove-all-movables.
-// Partial asm (no code emitted): p is pinned to s2 with empty "+r" ties so the call result is
-// used straight from v0 like the original; w doubles as the first product term so it gets s1.
 void Tz__CmAbility__SetupTop(s32 arg) asm("Tz__CmAbility__SetupTop");
 // 002772c8: sets up the list in camp_menu_list_sel (first entry, up to three more entries chosen by
 // func_00281180, then one row per entry), then sets its flags. Built with -fmove-all-movables.
-// Partial asm (no code emitted): p is pinned to s2 with empty "+r" ties so the call result is
-// used straight from v0 like the original; w doubles as the first product term so it gets s1.
+// One pointer variable p serves the entries and the row walk (base + 0x87d0): its live range in the
+// row loop conflicts with s0, so global-alloc gives it s2 as in the original. w doubles as the first
+// product term so it gets s1.
 void Tz__CmAbility__SetupTop(s32 arg)
 {
     s32 flag;
@@ -91,10 +90,8 @@ void Tz__CmAbility__SetupTop(s32 arg)
     s32 b = func_00257100(1);
     Tz__Select__SetItem(camp_menu_list_sel, 0, D_0035ef68, D_0035ef64, camp_menu_lay, -1, a, b);
     Tz__Select__SetExOffset(camp_menu_list_sel, 0, 0, -1);
-    u8* t = func_002891b8(camp_menu_list_sel, 0);
-    register u8* p asm("$18") = t;
-    asm("" : "+r"(p));
-    func_00139620(t);
+    u8* p = func_002891b8(camp_menu_list_sel, 0);
+    func_00139620(p);
     ((DkSpriteMessage*)p)->text = func_00281140(cm_top_party_info, 0);
     func_001395f8(p);
     s32 x = func_0023aa98(p + 0x18);
@@ -108,10 +105,8 @@ void Tz__CmAbility__SetupTop(s32 arg)
             m = func_00257100(0);
             s32 b2 = func_00257100(1);
             Tz__Select__SetItem(camp_menu_list_sel, n, D_0035ef68, D_0035ef64, camp_menu_lay, -1, m, b2);
-            t = func_002891b8(camp_menu_list_sel, n++);
-            p = t;
-            asm("" : "+r"(p));
-            w = func_0023aa98(t + 0x18);
+            p = func_002891b8(camp_menu_list_sel, n++);
+            w = func_0023aa98(p + 0x18);
             func_00138c68(p, 0, x);
             x += w;
             func_00139620(p);
@@ -136,7 +131,7 @@ void Tz__CmAbility__SetupTop(s32 arg)
     i = 0;
     s32 cnt = func_0028afa8(camp_menu_list_sel);
     if (cnt > 0) {
-        u8* q = base + 0x87d0;
+        p = base + 0x87d0;
         do {
             cmability_split_type_index(i, &flag, &id);
             s32 c = D_0035ef6c;
@@ -150,13 +145,13 @@ void Tz__CmAbility__SetupTop(s32 arg)
             }
             c = r ? D_00373e00 : D_00373dfc;
         skip:
-            func_0028d8c0(q, 0x7541, D_0035ef68, D_0035ef64, camp_menu_lay, c, -1, 0);
+            func_0028d8c0(p, 0x7541, D_0035ef68, D_0035ef64, camp_menu_lay, c, -1, 0);
             u8* p3 = func_002891b8(camp_menu_list_sel, i++);
-            func_0028dcc0(q, p3);
+            func_0028dcc0(p, p3);
             u8* f = p3 + 0x18;
             s32 g = func_0023aa18(f);
-            func_00138c68(q, g, func_0023aa38(f));
-            q += 0x198;
+            func_00138c68(p, g, func_0023aa38(f));
+            p += 0x198;
         } while (i < cnt);
     }
     Tz__CmAbility__CreateTopList();

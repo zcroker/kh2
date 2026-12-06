@@ -83,32 +83,29 @@ void sa__MUSICAL_COMBO__create(W1635Combo* c, s32 mode) {
         ringNo = 95;
         gaugeNo = 135;
     }
-    W1635ComboPart* p0 = &c->part[0];
-    sa__CIRCLE_MASK_INPUT__create(p0, 2500, 0, 11);
-    W1635ComboPart* p1 = &c->part[1];
-    register W1635Sel* ring asm("$16") = &c->ring;
-    sa__CIRCLE_MASK_INPUT__create(p1, 2500, 1, 11);
-    asm("" : "+r"(ring));
-    dk__GAUGE_ONE__create(ring, 2500, sqd, img, ringNo, 100, 11);
-    W1635Sel* gauge = &c->gauge;
-    dk__Sprite__create(gauge, 2500, sqd, img, gaugeNo, 11);
+    sa__CIRCLE_MASK_INPUT__create(&c->part[0], 2500, 0, 11);
+    sa__CIRCLE_MASK_INPUT__create(&c->part[1], 2500, 1, 11);
+    dk__GAUGE_ONE__create(&c->ring, 2500, sqd, img, ringNo, 100, 11);
+    dk__Sprite__create(&c->gauge, 2500, sqd, img, gaugeNo, 11);
     dk__Sprite__create(&c->face, 2499, sqd, img, faceNo, 11);
-    W1635_hide(gauge);
-    W1635_call139d78(p0);
+    W1635_hide(&c->gauge);
+    W1635_call139d78(&c->part[0]);
     W1635_setZ(c->part[0].rect0, 0);
     W1635_setZ(c->part[0].rect1, 0);
     W1635_setZ(c->part[0].rect2, 0);
-    W1635_call139d78(p1);
+    W1635_call139d78(&c->part[1]);
     W1635_setZ(c->part[1].rect0, 200);
     W1635_setZ(c->part[1].rect1, 200);
     W1635_setZ(c->part[1].rect2, 200);
-    SETPARENT(ring, c);
+    W1635Sel* s = &c->ring;
+    W1635_setParent(s, c);
     for (s32 i = 0; i < 2; i++) {
         W1635ComboPart* p = &c->part[i];
         W1635_call139d78(p);
         p->owner = c;
     }
-    W1635_setParent(gauge, c);
+    s = &c->gauge;
+    W1635_setParent(s, c);
     W1635_setParent(&c->face, 0);
 }
 

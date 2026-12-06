@@ -35,7 +35,8 @@ void Tz__JmDic__UpdateWorldSel(void) {
     cnt = func_0028afa8(jiminy_list_sel);
     if (cnt >= 11) cnt = 10;
     i = 0;
-    if (k < cnt) {
+    v = k < cnt;
+    if (v) {
       Spr9cd* sp = b->spr;
       for (; i < 19 && k < cnt; i++) {
         if (i < n) continue;
@@ -49,7 +50,6 @@ void Tz__JmDic__UpdateWorldSel(void) {
             if (v && Tz__JmNewInfo__isWorldCharaNew(id)) {
                 s32 r = Tz__JmNewInfo__isWorldCharaHist(id);
                 func_00138c10(sp, r ? D_00374ad4 : D_00374ad0);
-                asm("" :: "r"(v)); /* no code: one more use of v so it outranks n for a saved register (v s7, n s8) */
             }
             k++;
             sp++;

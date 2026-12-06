@@ -687,10 +687,10 @@ void YI__SPRITE__draw_offset(W3728Obj* obj, s32 x, s32 y, s32 ox, s32 oy)
     for (s32 i = obj->num; i > 0; i--) {
         f32 one = 1.0f;
         s32 adc = 0x8000;
-        // pins reproduce the original's loop-head registers (t6 = tex offset, t7 = flags, t5 = texs)
-        register u32 off asm("$14") = s->tex * 44;
-        register u32 fl asm("$15") = obj->flags;
-        register W3728Tex* tb asm("$13") = obj->texs;
+        u32 sz = 44;  // named local: loop.c hoists it and reload rematerializes the li in the loop
+        u32 off = s->tex * sz;
+        u32 fl = obj->flags;
+        W3728Tex* tb = obj->texs;
         W3728Tex* t = (W3728Tex*)((u8*)tb + off);
         if (((fl >> 5) & 1) == 0) {
             if (obj->alpha == one) {

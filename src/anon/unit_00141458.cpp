@@ -410,11 +410,10 @@ void dk_octcollfile_test_polygon(FColl* c, u16 idx, FRes* r, FV* p) {
         }
     } else {
         f32 z = 0.0f;
-        asm("" : "+f"(z));
 
         FV q = r->base;
         f32 d = r->x14;
-        if (z < d) q.y += d;
+        if (z < d) { z = q.y + d; q.y = z; }
         if (q.y + (r->x6c - r->x24) + r->x80 - 1.0f < p->y) {
             r->fl.hit = 1;
         } else {
