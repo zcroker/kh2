@@ -52,6 +52,7 @@ void dk__Obj2D__draw(void) {}
 
 // ---- 00139200 from src/anon/auto80_199_queue.cpp
 namespace n00139200 {
+struct Vtbl { u32 f_0; u32 f_4; };
 void func_00139200(u32 a0) asm("_Z13func_00139200j");
 void func_00139200(u32 a0) {
     u32 s0 = ((Obj2DTask*)a0)->obj;
@@ -59,7 +60,7 @@ void func_00139200(u32 a0) {
 
     s1->cur = s0;
     if ((((Obj2DData*)s0)->flags & 0x20) == 0) {
-        ((void (*)(u32))(*(u32*)(*(u32*)s0 + 4)))(s0);
+        ((void (*)(u32))(((Vtbl*)*(u32*)s0)->f_4))(s0);
     }
 
     s1->cur = 0;

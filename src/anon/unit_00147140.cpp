@@ -1156,6 +1156,7 @@ void dk_octdrawfile_draw_object_shadow(s32 u, s32* p) {
 
 // 00148bc8 (was src/anon/auto80_199_queue.cpp)
 namespace n00148bc8 {
+struct ShadowArg { u8 pad_0[0x2c]; u32 f_2c; };
 u32 dk__Aabbox__intersectInBox(f32* a0, f32* a1) asm("dk__Aabbox__intersectInBox");
 /*TARGET 00148bc8*/
 void dk_octdrawfile_draw_shadows_in_box(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z34dk_octdrawfile_draw_shadows_in_boxjjjjjjjj");
@@ -1165,7 +1166,7 @@ void dk_octdrawfile_draw_shadows_in_box(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, 
     (void)a6;
     (void)a7;
 
-    u32 cur = *(u32*)(a1 + 44);
+    u32 cur = ((ShadowArg*)a1)->f_2c;
     if (*(u32*)a2 == cur) {
         return;
     }

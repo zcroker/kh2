@@ -136,7 +136,7 @@ void YI__LAYOUT__Control(W283_WT* p, u32, u32, u32) asm("_Z19YI__LAYOUT__Control
 /*TARGET 0023ca80*/
 void YI__LAYOUT__Control(W283_WT* p, u32, u32, u32) asm("_Z19YI__LAYOUT__Controljjjj");
 void YI__LAYOUT__Control(W283_WT* p, u32, u32, u32) {
-    *(f32*)((u8*)p + 60) += dk_vsync_frame_time * p->speed;
+    { f32* t = &p->t0; *t += dk_vsync_frame_time * p->speed; }
     switch (p->state) {
     case 1:
         p->state = 2;

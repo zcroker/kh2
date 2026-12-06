@@ -79,12 +79,13 @@ void dk__OctDrawFile__selectShadowGroup(Tree83* t, s32 node, void* q, s32* cnt, 
 
 // 00148e40 (was src/anon/batch_wcx.cpp)
 namespace n00148e40 {
+struct ShadowObjV { u8 pad_0[0xf8]; u32 f_f8; };
 static inline u8* NextK(u8* n, u8* c) { if (!c) return *(u8**)(n + 240); return *(u8**)(c + 236); }
 /*TARGET 00148e40*/
 void dk__OctDrawFile__drawShadowObject(u32 ctx, u8* n, u8** out, s32* cnt) asm("dk__OctDrawFile__drawShadowObject");
 void dk__OctDrawFile__drawShadowObject(u32 ctx, u8* n, u8** out, s32* cnt)
 {
-    u32 f = *(u32*)(n + 248);
+    u32 f = ((ShadowObjV*)n)->f_f8;
     u32 a = f & 8;
     if (a || (f & 0x40)) out[(*cnt)++] = n;
     u8* c = 0;

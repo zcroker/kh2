@@ -24,10 +24,11 @@ u32 ppp_data_relocate_inplace(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0020f008 (was gap)
 namespace n0020f008 {
 u32 ppp_data_relocate(u32, u32, u32, u32) asm("_Z17ppp_data_relocatejjjj");
+struct PppDataHdrV { u8 p0[60]; u32 f_3c; };
 u32 func_0020f008(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0020f008");
 u32 func_0020f008(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 b = a0 + 16;
-    return ppp_data_relocate(b, b + *(u32*)(b + 60), a2, a3);
+    return ppp_data_relocate(b, b + ((PppDataHdrV*)b)->f_3c, a2, a3);
 }
 }  // namespace n0020f008
 

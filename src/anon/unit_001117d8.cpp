@@ -447,7 +447,8 @@ struct Vec4 {
     }
 } __attribute__((aligned(16)));
 void func_00102788(u32, s32, s32, void (*)(void)) asm("func_00102788");
-u8* func_00102c80(void) asm("func_00102c80");
+struct TaskRoot { u32 f_0; u32 f_4; };
+TaskRoot* func_00102c80(void) asm("func_00102c80");
 void kn__Friend__pre_friend_proc(void) asm("kn__Friend__pre_friend_proc");
 void func_001122a0(void) asm("func_001122a0");
 void kn__Friend__effect_observer_proc(void) asm("kn__Friend__effect_observer_proc");
@@ -468,7 +469,7 @@ void kn__Friend__Init(void) {
     s32 i;
     func_00102788(D_00351214, 0, 4, kn__Friend__pre_friend_proc);
     func_00102788(D_00351214, 0, 6, func_001122a0);
-    func_00102788(*(u32*)(func_00102c80() + 4), 1, 20500, kn__Friend__effect_observer_proc);
+    func_00102788(func_00102c80()->f_4, 1, 20500, kn__Friend__effect_observer_proc);
     for (i = 0; i < 3; i++) {
         kn_friend_party_chara[i] = 0;
         asm volatile("sqc2 $vf0, 0(%0)" : : "r"(&D_00341720[i]) : "memory");
@@ -1156,6 +1157,7 @@ s32 kn__Friend__strike(V2040* pos, Ent2040** pe, Ctx2040* ctx, s32 id) {
 
 // 001132d8 (was src/anon/auto80_199_queue.cpp)
 namespace n001132d8 {
+struct Vtbl { u32 f_0; u32 f_4; u32 f_8; };
 /*TARGET 001132d8*/
 void kn__Friend__strikeTarget(u32 a0, u32 a1, u32 a2) asm("_Z24kn__Friend__strikeTargetjjj");
 void kn__Friend__strikeTarget(u32 a0, u32 a1, u32 a2) {
@@ -1165,7 +1167,7 @@ void kn__Friend__strikeTarget(u32 a0, u32 a1, u32 a2) {
     u8 tmp[16];
 
     u32 vtbl = *(u32*)s0;
-    u32 fn = *(u32*)(vtbl + 8);
+    u32 fn = ((Vtbl*)vtbl)->f_8;
     ((void (*)(void*))fn)(tmp);
     kn__Friend__strike(tmp, s1, s0, s2);
 }

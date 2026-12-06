@@ -378,13 +378,14 @@ void func_0018f028(u8*) asm("func_0018f028");
 extern u8* D_00352bd0 asm("D_00352bd0");
 // Unused 16-byte local with trivial ctor/dtor: reserves the frame slot and blocks the tail call.
 struct NT16 { u32 x[4]; NT16() {} ~NT16() {} };
+struct AttackF28V { u8 pad_0[0x28]; u32 f_28; };
 /*TARGET 001e1070*/
 void ryj__LASER__strike(u32, u8* a) asm("ryj__LASER__strike");
 void ryj__LASER__strike(u32, u8* a) {
     NT16 nt;
     u8* o = func_001050d8(208);
     YS__ATTACK__ATTACK_2(o, (u32)((RyjXLaserMng*)D_00352bd0)->obj, 0, 1143, 0, -1, -1);
-    UF91* m = YS__ATTACK__force_strike(o, a, *(u32*)(o + 40), 0);
+    UF91* m = YS__ATTACK__force_strike(o, a, ((AttackF28V*)o)->f_28, 0);
     if (m) {
         m[3].f = m[2].f = m[0].f = 0.0f;
         m[1].f = 1.0f;
@@ -3164,6 +3165,7 @@ extern char D_01d9e4b0[] asm("D_01d9e4b0");
 /* Empty asm ties keep the two lo_sum addresses of the buffer apart and place the second one before the load. */
 char* ppp_format_performance(u8* p) asm("ppp_format_performance");
 /* Empty asm ties keep the two lo_sum addresses of the buffer apart and place the second one before the load. */
+struct PppPerfV { u8 pad_0[0xf0]; s32 f_f0; };
 char* ppp_format_performance(u8* p) {
     char* a = D_01d9e4b0; asm("" : "+r"(a));
     char* r = D_01d9e4b0;
@@ -3174,7 +3176,7 @@ char* ppp_format_performance(u8* p) {
         m->field_114 + m->field_104,
         m->field_118 + m->field_108,
         m->field_c4, m->field_d4, m->field_e4, m->field_f4,
-        m->field_144, *(s32*)(q + 0xf0) / 1024);
+        m->field_144, ((PppPerfV*)q)->f_f0 / 1024);
     return r;
 }
 }  // namespace n001e6100

@@ -108,8 +108,9 @@ void layout_seq_player_init(SeqPlayer2ef370* s, u32* a) {
     YI__SEQUENCE__Init(s->seq, s->f40, s->image);
 }
 
+struct LayoutV { u8 p0[40]; u32 f_28; };
 void layout_seq_player_init_from_layout(SeqPlayer2ef370* s, u8* layout, u32 img, u32 unit) {
-    s->cur = func_00236ca8(*(u32*)(layout + 40), img);
+    s->cur = func_00236ca8(((LayoutV*)layout)->f_28, img);
     YI__SEQUENCE__Init(s->seq, func_0023c4b8(layout, unit), s->cur);
 }
 

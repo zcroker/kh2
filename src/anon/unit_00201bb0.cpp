@@ -7,12 +7,13 @@ namespace n00201bb0 {
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 extern u8 D_01d9e6f0 asm("D_01d9e6f0");
 void sceVu0ApplyMatrix(f32*, void*, f32*) asm("sceVu0ApplyMatrix");
+struct ShiPolyV { u8 p0[16]; f32 f_10; };
 /*TARGET 00201bb0*/
 void ryj_shipoly_line_ends(u8* p, f32* v1, f32* v2) asm("ryj_shipoly_line_ends");
 void ryj_shipoly_line_ends(u8* p, f32* v1, f32* v2)
 {
     f32 t[4];
-    f32 a = *(f32*)(p + 16);
+    f32 a = ((ShiPolyV*)p)->f_10;
     f32 k = 0.5f;
     t[0] = 0;
     t[1] = a * k;

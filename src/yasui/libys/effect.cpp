@@ -30,6 +30,7 @@ const char* D_00350748 = "00effect.bar";
 void func_00170518(const char*, s32, s32);
 s32 func_001708f8(const char*, s32);
 u8* bar_find_nth(s32, s32, s32);
+struct EffBarEntry { u32 f_0; u32 f_4; u32 f_8; u32 f_c; };  // BAR entry (16 bytes)
 void ryj__PAX__init(ryj::PAX*, u32);
 void ryj__PAX__kill_all(ryj::PAX*);
 void ryj__PAX__ensure(ryj::PAX*);
@@ -57,7 +58,7 @@ ryj::PAX* EFFECT::GetSystemPax(void) {
 
 void EFFECT::Init(void) {
     s_cache = func_001708f8(D_00350748, -1);
-    ryj__PAX__init(&s_pax, *(u32*)(bar_find_nth(s_cache, 18, 0) + 8));
+    ryj__PAX__init(&s_pax, ((EffBarEntry*)bar_find_nth(s_cache, 18, 0))->f_8);
     s_dead.Clear();
 }
 

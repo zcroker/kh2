@@ -116,6 +116,7 @@ typedef struct W2418Q { W2418It* it; W2418Vc* v; s32 n; f32 scale; u8 p10[2]; u8
 typedef struct W2418T { s32 a; s32 b; s32 c; } W2418T;
 typedef struct W2418A2 { u8 p0[0xc]; W2418T* fc; } W2418A2;
 typedef struct W2418A1 { u32 p0; s32 f4; u8 p8[4]; u8 fc; u8 p0d[0x94 - 0xd]; f32 f94; f32 f98; } W2418A1;
+typedef struct W2418D { u8 p0[16]; s16 f_10; } W2418D;
 typedef struct W2418E { u8* data; s32 x; } W2418E;
 typedef struct W2418O { u8 p0[0x14]; W2418E* f14; } W2418O;
 extern W2418O* ppp_data_header asm("ppp_data_header");
@@ -167,7 +168,7 @@ void pppRyjDrawMegaBirth(u8* a0, W2418A1* a1, W2418A2* a2) {
                     } else if (d < nr) {
                         it->f54 *= 1.0f - (nr - d) / w;
                     }
-                    { s32 o = it->f24 * 8; a = data + *(s16*)(data + o + 16); }
+                    { s32 o = it->f24 * 8; a = data + ((W2418D*)(data + o))->f_10; }
                     r = cr + it->c[0];
                     g = cg + it->c[1];
                     b = cb + it->c[2];

@@ -1,4 +1,5 @@
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 
 // Last part of the PRIZE file before its static init (0x1cd078-0x1cd548): the HP-orb drop on hit,
 // and the snapshot/restore of the game-state blocks around a retry. The static init at 0x1cd548
@@ -19,7 +20,7 @@ void YS__PRIZE_TT__ExecDamage(u8* p) {
     s32 n, a, b;
     if (D_003520c0 == 0) return;
     n = 0;
-    if (*(u32*)(*(u8**)(p + 20) + 1416) & 0x80) {
+    if (((YsObj*)*(u8**)(p + 20))->flags_588 & 0x80) {
         a = 0;
         b = 0;
     } else {
@@ -108,11 +109,12 @@ s32 YS__MISSION__info_flag_bit12(void);
 s32 func_001bb4a0(void);
 extern u8 D_00350378;
 extern u8 D_0032bae0b asm("area_current");
+struct AreaCurV { u16 f_0; u16 f_2; u16 f_4; };
 s32 continue_can_save(void) {
     s32 r;
     u8* g = &D_0032bae0b;
     if (YS__MISSION__info_flag_bit12()) r = 1;
-    else if (*(u16*)(g + 4) < 51 && !D_00350378 && !func_001bb4a0()) r = 1;
+    else if (((AreaCurV*)g)->f_4 < 51 && !D_00350378 && !func_001bb4a0()) r = 1;
     else r = 0;
     return r;
 }

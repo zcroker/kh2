@@ -125,10 +125,11 @@ u32 YS__BTLOBJ___turn_to_target_range(u8* o, u32* tgt, f32 f) asm("_Z33YS__BTLOB
 }
 
 extern "C" {
+struct W78Range { u16 start; u16 end; };  // AnmatrRange in unit_00189d38_structs.hpp
 static inline bool inRange(u8* p, f32 t) {
     bool r = false;
-    if ((f32)*(u16*)p <= t) {
-        if (*(u16*)(p + 2) != 0xffff) { if (t < (f32)*(u16*)(p + 2)) r = true; }
+    if ((f32)((W78Range*)p)->start <= t) {
+        if (((W78Range*)p)->end != 0xffff) { if (t < (f32)((W78Range*)p)->end) r = true; }
         else r = true;
     }
     return r;

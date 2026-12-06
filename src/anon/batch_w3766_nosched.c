@@ -33,7 +33,7 @@ void sceGsSyncPath(s32, s32);
 #define DMA_TAG(T, id) do { u32 _k; asm volatile("sq $0, %0\n\tli %2, %3\n\tsw %2, %1" : "=m"((T).q), "=m"((T).w[0]), "=r"(_k) : "i"(id)); } while (0)
 #define DMA_TAG2(T, id, a) do { register u32 _k asm("$15"); asm volatile("sq $0, %0\n\tli %3, %4\n\tsw %3, %1\n\tsw %5, %2" : "=m"((T).q), "=m"((T).w[0]), "=m"((T).w[1]), "=r"(_k) : "i"(id), "r"(a)); } while (0)
 
-/* Partial asm (w3766): register pins for the chunk pointer (t6), the countdown (t5) and the dbp+4 temp (t7),
+/* Partial asm (w3766): register pins for the chunk pointer (t6) and the countdown (t5),
  * plus a one-instruction addiu for the first chunk so it stays in the blez delay slot. */
 static inline __attribute__((always_inline)) void fill_0020e2e8(u32 addr0, u16 dbp0, LoadImage* li, s32 n)
 {
@@ -49,8 +49,8 @@ static inline __attribute__((always_inline)) void fill_0020e2e8(u32 addr0, u16 d
         c->bitblt.f.dbp = dbp;
         c->giftag = li->giftag1;
         DMA_TAG2(c->ref, 0x30000040, addr);
-        { register u32 d4 asm("$15") = dbp + 4; dbp = d4; }
         addr += 1024;
+        dbp += 4;
         c++;
     } while (--k != 0); }
     DMA_TAG(c->cnt, 0x70000000);
@@ -65,10 +65,13 @@ void gs_upload_image_blocks(u32 addr, s32 n, u16 dbp, s32 sync)
     sceGsSetDefLoadImage(p, (s16)dbp, 1, 0, 0, 0, 16, 16);
     t = (Tag*)&p->tag;
     asm("" : "+r"(t));
-    t->w[0] = 0x30000005;
-    asm volatile("");
-    t->w[1] = (u32)&p->li + 0x80000000;
-    asm volatile("");
+    {
+        u32 v = 0x30000005;
+        t->w[0] = v;
+        v = (u32)&p->li + 0x80000000;
+        t->w[1] = v;
+        asm volatile("");
+    }
     fill_0020e2e8(addr, dbp, &p->li, n);
     while (*(volatile u32*)0x1000a000 & 0x100);
     asm volatile("lui $2, 0x1000\n\tori $2, $2, 0x8000\n\tli $3, 4\n\tli $4, 0x105\n\tsw $0, 0x2020($2)\n\tsw %0, 0x2030($2)\n\tsw $4, 0x2000($2)" : : "r"((u32)&p->tag + 0x80000000) : "$2", "$3", "$4", "memory");

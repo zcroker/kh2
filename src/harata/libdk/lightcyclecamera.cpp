@@ -35,7 +35,7 @@ void dk__ReactionCamera__update(O159070* o) {
 
 void dk__ReactionCamera__create(YS::TARGET* a) {
     dk__ObjCamera__cancelSubjective(30.0f);
-    *(u32*)((u8*)dk::ObjCamera::getInstance() + 64) = 3;
+    ((dk::ObjCameraLayout*)dk::ObjCamera::getInstance())->field_40 = 3;
     D_0034a9f0 = *a;
 }
 }

@@ -24,8 +24,9 @@ void gumi_advice_load(void) {
     YS__FILE__ReadBack(D_00363c28, D_01e2c100, func_002f1a68, 0);
 }
 
+typedef struct GumiAdviceHdrV { u32 f_0; u32 count; } GumiAdviceHdrV;
 u32 gumi_advice_count(void) {
-    return *(u32*)(D_00363c2c + 4);
+    return ((GumiAdviceHdrV*)D_00363c2c)->count;
 }
 
 u8* entry_ptr(u32 n) {

@@ -51,12 +51,13 @@ s32 dk__ObjOcc__intersectLine(QWord* a0, QWord* out, u16* outId, s32 a3, s32 t0,
 
 // 00165ef0 (from src/anon/batch_w13.cpp)
 namespace n00165ef0 {
+struct ObjOccV { u32 f_0; u32 f_4; u32 f_8; };
 extern u8* D_004f41c0 asm("D_004f41c0");
 u8* dk__ObjOcc__each(u8* p) asm("dk__ObjOcc__each");
 u8* dk__ObjOcc__each(u8* p) {
     do {
         p = p ? *(u8**)(p + 12) : D_004f41c0;
-    } while (p && (*(u32*)(p + 8) & 2));
+    } while (p && (((ObjOccV*)p)->f_8 & 2));
     return p;
 }
 } // n00165ef0

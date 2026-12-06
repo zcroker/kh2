@@ -182,12 +182,13 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     dk__Motion__Motion(o->sub, o);
     o->state = 0;
     {
-        // Pinned to t6 so cse2 cannot share this 128 with the light alpha below (the original keeps two SImode li 128).
-        register u32 c asm("$14") = 128;
+        // One local holds the colour, then the group: cse cannot tie this 128 to the light alpha below.
+        u32 v = 128;
         Obj::Col& k = o->color;
-        k.r = c; k.g = c; k.b = c; k.a = c;
+        k.r = v; k.g = v; k.b = v; k.a = v;
+        v = a9;
+        o->group = v;
     }
-    o->group = a9;
     o->field_1ac = a10;
     o->field_1b0 = 0;
     obj_init_large(&o->gfx);
@@ -271,11 +272,13 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     dk__Motion__Motion(o->sub, o);
     o->state = 0;
     {
-        register u32 c asm("$14") = 128;
+        // One local holds the colour, then the group: cse cannot tie this 128 to the light alpha below.
+        u32 v = 128;
         Obj::Col& k = o->color;
-        k.r = c; k.g = c; k.b = c; k.a = c;
+        k.r = v; k.g = v; k.b = v; k.a = v;
+        v = a9;
+        o->group = v;
     }
-    o->group = a9;
     o->field_1ac = a10;
     o->field_1b0 = 0;
     obj_init_large(&o->gfx);

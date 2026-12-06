@@ -7,7 +7,10 @@ namespace YS {
 // One item table entry (24 bytes).
 struct ITEM_TABLE {
     u16 id;       // 0
-    u8 pad2[6];
+    u8 f_2;       // 2
+    u8 f_3;
+    u16 f_4;      // 4
+    u16 f_6;      // 6
     u16 a;        // 8
     u16 b;        // 10
     u8 pad12[8];
@@ -104,8 +107,8 @@ s32 func_001a8168(YS::ITEM_TABLE* p) {
 
 s32 YS__ITEM_TABLE__get_param(u8* p) {
     switch (p[2]) {
-    case 2 ... 13: return item_stat_find(*(u16*)(p + 6));
-    case 14 ... 15: return item_stat_find(*(u16*)(p + 4));
+    case 2 ... 13: return item_stat_find(((YS::ITEM_TABLE*)p)->f_6);
+    case 14 ... 15: return item_stat_find(((YS::ITEM_TABLE*)p)->f_4);
     }
     return 0;
 }

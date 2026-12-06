@@ -240,10 +240,10 @@ void Ts__FLARE__Free(FLARE_OBJ* e) {
     FLARE_POOL* p = D_01e2bfa0;
     D_01e2bfa4--;
     s32 n = p->count;
-    u8* s = (u8*)(n * 4) + (u32)p;
+    s32* s = (s32*)((u8*)(n * 4) + (u32)p->free);
     n++;
     p->count = n;
-    *(s32*)(s + 1920) = e - p->item;
+    *s = e - p->item;
 }
 
 }  // extern "C"

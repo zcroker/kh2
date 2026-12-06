@@ -46,6 +46,7 @@ void Tz__CmTutorial__Setup(void) {
 // 00283fb0 (was src/anon/auto80_199_queue.cpp)
 namespace n00283fb0 {
 u32 func_00253b30(u32 a0, u32 a1) asm("_Z13func_00253b30jj");
+struct TutImageV { u8 p0[400]; u8 f_190; };
 /*TARGET 00283fb0*/
 void func_00283fb0(void) asm("_Z13func_00283fb0v");
 void func_00283fb0(void) {
@@ -59,7 +60,7 @@ void func_00283fb0(void) {
     Tz__MenuFile__alloc(D_0035f2b0, (u32)work0, 24);
     YI__IMAGE__Init(D_0035f2b8, func_00290948(D_0035f2b0, 0));
 
-    *(u8*)(D_0035f2b8 + 400) = 1;
+    ((TutImageV*)D_0035f2b8)->f_190 = 1;
 }
 }  // namespace n00283fb0
 

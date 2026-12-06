@@ -379,6 +379,7 @@ void func_00154408(u32 a0, u32 a1) {
 
 // 154450
 namespace src0 {
+struct GaugeVtbl { u32 f_0; u32 f_4; };
 u32 dk__GAUGE_ENEMY__setHP(u32 a0, u32 a1, u32 a2) asm("dk__GAUGE_ENEMY__setHP");
 u32 dk__GAUGE_ENEMY__setHP(u32 a0, u32 a1, u32 a2) {
     ((DkGaugeEnemy*)a0)->max_hp = a2;
@@ -393,7 +394,7 @@ u32 dk__GAUGE_ENEMY__setHP(u32 a0, u32 a1, u32 a2) {
     dk__GAUGE_ENEMY__cure(s0, s1);
 
     u32 vtbl = *(u32*)s0;
-    u32 fn = *(u32*)(vtbl + 4);
+    u32 fn = ((GaugeVtbl*)vtbl)->f_4;
     ((void (*)(u32))fn)(s0);
 
     return s0;

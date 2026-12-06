@@ -107,6 +107,7 @@ extern "C" u32 get_data_1c7cc10();  // get_data_1c7cc10
 extern "C" u32 func_001a8bd0(s32);
 extern "C" u32 get_bits5_at(u32, u32);  // get_bits5_at
 
+struct SoraData { u8 pad_0x0[0x10]; u16 field_10[3]; u16 field_16[1]; };
 u32 SORA_GetEntryId(s32 a0) asm("_ZN2YS4SORA10GetEntryIdEi");
 u32 SORA_GetEntryId(s32 a0) {
     u32 s1 = get_data_1c7cc10();  // get_data_1c7cc10
@@ -116,9 +117,9 @@ u32 SORA_GetEntryId(s32 a0) {
         u32 v = func_001a8bd0(-1);
         u32 idx = get_bits5_at(v, 0);  // get_bits5_at
         u32 q = (idx << 1) + s1;
-        return *(u16*)(q + 16);
+        return ((SoraData*)q)->field_10[0];
     }
-    return *(u16*)(p + 22);
+    return ((SoraData*)p)->field_16[0];
 }
 
 // ---- 001d14a0 from src/yasui/libys/sora.cpp

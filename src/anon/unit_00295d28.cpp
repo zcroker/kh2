@@ -170,6 +170,7 @@ extern u16 D_00374758[] asm("D_00374758");
 s32 select_update_input(s32) asm("select_update_input");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00287bc0() asm("func_00287bc0");
+s32 func_0028af18(s32, s32) asm("func_0028af18");
 s32 Tz__Jiminy__isExistParent() asm("Tz__Jiminy__isExistParent");
 s32 func_0028acc8(s32) asm("func_0028acc8");
 s32 Tz__Jiminy__isExistSeqTbl() asm("Tz__Jiminy__isExistSeqTbl");
@@ -229,17 +230,8 @@ void Tz__JmReport__Control(void) {
         if (func_00292630() != 0) return;
         jmreport_leave_on_mode1_2();
         func_00287c30();
-        {
-            /* sched2 tie: gcc puts li a1 in the jal delay slot; the original keeps m's copy there. */
-            register s32 t asm("$2") = func_00287bc0();
-            s32 g = jiminy_list_sel;
-            register s32 a0 asm("$4") = g;
-            register s32 a1 asm("$5") = 0x73;
-            asm volatile(".set noreorder\n\tjal func_0028af18\n\tmove %0,%1\n\t.set reorder"
-                         : "=r"(m) : "r"(t), "r"(a0), "r"(a1)
-                         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13",
-                           "$14", "$15", "$24", "$25", "$31", "hi", "lo", "memory");
-        }
+        m = func_00287bc0();
+        func_0028af18(jiminy_list_sel, 0x73);
         Tz__Jiminy__LoadData(m);
         func_002925c0();
         Tz__Jiminy__SetParentSeqNum(func_00276358(), 0);

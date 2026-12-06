@@ -64,28 +64,14 @@ void init_param(void* unused, Src20a658* s, Dst20a658* d, void* unused2, Cf20a65
     sceVu0SubVector(&v, &d->pos, &D_01d9e7f0);
     sceVu0Normalize(&n, &v);
     n.w = 1.0f;
-    {
-        union { s32 i; f32 f; } r;
-        /* hand-written VU0 vector length */
-        asm volatile("lqc2 $vf10, 0(%1)\n\tvmul.xyz $vf10, $vf10, $vf10\n\tvaddx.y $vf10, $vf10, $vf10x\n\tvaddy.z $vf10, $vf10, $vf10y\n\tvsqrt Q, $vf10z\n\tvwaitq\n\tvaddq.x $vf10, $vf0, Q\n\tqmfc2 %0, $vf10"
-                     : "=r"(r.i) : "r"(&v) : "memory");
-        dist = r.f;
-    }
+    /* hand-written VU0 vector length */
+    asm volatile("lqc2 $vf10, 0(%1)\n\tvmul.xyz $vf10, $vf10, $vf10\n\tvaddx.y $vf10, $vf10, $vf10x\n\tvaddy.z $vf10, $vf10, $vf10y\n\tvsqrt Q, $vf10z\n\tvwaitq\n\tvaddq.x $vf10, $vf0, Q\n\tqmfc2 %0, $vf10"
+                 : "=r"(dist) : "r"(&v) : "memory");
     if (s->life && s->life != 0xffff) d->h38--;
     if (d->f.all & 0x200) {
         if (d->f.cnt) {
-            {
-f32 a, b, one;
-a = (f32)d->f.cnt;
-b = (f32)s->fadeIn;
-d->f.cnt--;
-/* empty asm: keeps the 1.0 literal load (reload reg) after fadeIn dies */
-asm volatile("");
-one = 1.0f;
-/* empty asm: keeps the decremented counter live across the literal load */
-asm volatile("" : : "r"(d->f.cnt), "f"(one));
-                d->f84 = one - a / b;
-            }
+            d->f84 = 1.0f - (f32)d->f.cnt / (f32)s->fadeIn;
+            d->f.cnt--;
         } else {
             d->f84 = 1.0f;
             d->f.all &= ~0x200;

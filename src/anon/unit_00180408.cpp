@@ -612,7 +612,8 @@ void YS__MOTION__play_se(u8* t, u32 key) {
 // 00180b98 (src/anon/batch_w3688.cpp)
 
 // 00180b98: walks 8 attached slots, dropping dead ones and updating live ones with the owner's position.
-// a1 (the vector) is pinned so it is set before the branch like the original.
+// The is_stop test is a while loop so that gcc rotates it below the setPosSe call: sched1 then
+// hoists the setPosSe arm's a1 = &v into the branch block, as in the original.
 namespace n00180b98 {
 struct Vec {
     f32 x, y, z, w;
@@ -635,22 +636,20 @@ s32 SOUND__isPlaySe(void*);
 void motion_update_se(Obj6* o) {
     Vec v;
     v = *YS__OBJ__get_pos(o->id);
-    Grp* g = &o->g;
-    for (s32 i = 0; i < 8; i++) {
-        Slot* s = &g->slots[i];
-        if (s->p != 0) {
-            if (SOUND__isPlaySe(s->p)) {
-                s32 c = YS__OBJ__is_stop(o->id);
-                register Vec* pv asm("$5") = &v;
-                if (c) {
-                    SOUND__setVolume0(s->p, pv);
-                } else {
-                    SOUND__setPosSe(s->p, pv);
+    Slot* s = (Slot*)&o->g;
+    for (s32 i = 7; i >= 0; i--, s++) {
+        if (s[1].p != 0) {
+            if (SOUND__isPlaySe(s[1].p)) {
+                while (!YS__OBJ__is_stop(o->id)) {
+                    SOUND__setPosSe(s[1].p, &v);
+                    goto next;
                 }
+                SOUND__setVolume0(s[1].p, &v);
             } else {
-                s->p = 0;
+                s[1].p = 0;
             }
         }
+    next:;
     }
 }
 }

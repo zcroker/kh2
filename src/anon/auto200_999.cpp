@@ -353,36 +353,6 @@ void list_unlink_off40_b(u32 a0, u32 a1);  // 0x0031e2c8: definition moved into 
 
 void list_unlink_off60(u32 a0, u32 a1);  // 0x0031e328: definition moved into src/anon/unit_0031e268.cpp
 
-#define UNLINK_BODY(link_offset)                                               \
-    u32 t7 = *(u32 *)a0;                                                       \
-    u32 t5;                                                                    \
-    if (a1 == t7) {                                                            \
-        u32 t7n = *(u32 *)(a1 + (link_offset));                                \
-        t5 = 0;                                                                \
-        *(u32 *)a0 = t7n;                                                      \
-    } else {                                                                   \
-        u32 t6 = *(u32 *)(t7 + (link_offset));                                 \
-        if (t6 != a1) {                                                        \
-            do {                                                               \
-                u32 t7x = *(u32 *)(t6 + (link_offset));                        \
-                t5 = t6;                                                       \
-                if (t7x == a1) {                                               \
-                    break;                                                     \
-                }                                                              \
-                t6 = t7x;                                                      \
-            } while (1);                                                       \
-        } else {                                                               \
-            t5 = t7;                                                           \
-        }                                                                      \
-        u32 t7n = *(u32 *)(a1 + (link_offset));                                \
-        *(u32 *)(t5 + (link_offset)) = t7n;                                    \
-    }                                                                          \
-    u32 t7c = *(u32 *)(a0 + 4);                                                \
-    if (a1 == t7c) {                                                           \
-        *(u32 *)(a0 + 4) = t5;                                                 \
-    }                                                                          \
-    *(u32 *)(a1 + (link_offset)) = 0;
-
 void list_unlink_off192(u32 a0, u32 a1);  // 0x0031ee68: definition moved into src/anon/unit_0031e268.cpp
 // 0031f298: LIST<YS::MAGIC>::Remove, now made by gcc in src/yasui/libys/magiclist.cpp
 void list_unlink_off124(u32 a0, u32 a1);  // 0x0031fe00: definition moved into src/anon/unit_0031f2f8.cpp
@@ -394,8 +364,6 @@ void list_unlink_off36(u32 a0, u32 a1);  // 0x003208a8: definition moved into sr
 // 003216c8: LIST<ATTRACT>::Remove, now made by gcc in src/anon/attractlist.cpp
 void list_unlink_off40(u32 a0, u32 a1);  // 0x00321c50: definition moved into src/anon/unit_00321728.cpp
 void list_unlink_node(u32 a0, u32 a1);  // 0x00321ce8: definition moved into src/anon/unit_00321728.cpp
-
-#undef UNLINK_BODY
 
 void cmcustom_leave_top_list();  // 0x00271e80: definition moved into src/anon/unit_00271e08.cpp
 

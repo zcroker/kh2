@@ -661,16 +661,18 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// View of YsFriendObj from 0xaf0: weapon[i] is at +8 from (0xaf0 + 4 * i).
+struct YsFriendWeaponSlot { u8 pad_0x0[8]; u32 weapon; };
 void YS__FRIEND___OVR_force_destroy(u32 a0) {
     u32 s0 = a0 + 2800;
     s32 s1 = 1;
     u32 s2 = a0;
 
     do {
-        u32 t7 = *(u32*)(s0 + 8);
+        u32 t7 = ((YsFriendWeaponSlot*)s0)->weapon;
         if (t7 != 0) {
             YS__WEAPON__force_destroy(t7);
-            *(u32*)(s0 + 8) = 0;
+            ((YsFriendWeaponSlot*)s0)->weapon = 0;
         }
         s1 -= 1;
         s0 += 4;

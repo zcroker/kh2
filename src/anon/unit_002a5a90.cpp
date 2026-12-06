@@ -551,6 +551,7 @@ extern u32 jiminy_list_sel asm("jiminy_list_sel");
 extern u8* jm_battle_work asm("jm_battle_work");
 u32 jmbattle_get_entry(s32) asm("jmbattle_get_entry");
 s32 func_002944d0(u32) asm("func_002944d0");
+struct JmBattleWorkV { u8 p0[6]; s8 f_6; };
 /*TARGET 002a6878*/
 s32 Tz__JmBattle__SelCheck(s32 a0) asm("Tz__JmBattle__SelCheck");
 s32 Tz__JmBattle__SelCheck(s32 a0) {
@@ -558,7 +559,7 @@ s32 Tz__JmBattle__SelCheck(s32 a0) {
     s32 r = func_00287bc0(a0);
     s32 ok;
     switch (r) {
-    case 37: ok = func_002944d0(jmbattle_get_entry(*(s8*)(jm_battle_work + func_0028b040(jiminy_list_sel) + 6))) != 0; break;
+    case 37: ok = func_002944d0(jmbattle_get_entry(((JmBattleWorkV*)(jm_battle_work + func_0028b040(jiminy_list_sel)))->f_6)) != 0; break;
     case 38: ok = 1; break;
     default: ok = 0; break;
     }

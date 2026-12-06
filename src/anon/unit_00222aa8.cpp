@@ -77,6 +77,7 @@ namespace n00222d40 {
 struct Ent24 { u8 pad[0x1c]; u32* data; s32 f20; };
 struct Tbl { u8 pad[0x10]; Ent24* ents; };
 struct Ctx { u8 pad[0x10]; u8 a[0x40]; u8 b[0x40]; s32 f90; s32 f94; };
+struct ParamStoreV { u8 p0[8]; u16 f_8; u8 p0a[0x12]; s32 f_1c; };
 struct Param {
     u32 flags;      /* 00 */
     void* p04;      /* 04 */
@@ -140,9 +141,9 @@ void ppp_draw_model_with_flags(s32 idx, u16* col, s32 z, s32 x, s32 y, u8 fl, s3
         sceVu0MulMatrix(buf, ppp_view_matrix, ppp_cur_pobj->a);
     }
     p.f44 = (fl & 0x20) ? extra : 0;
-    /* These two go through casts: as field stores gcc lets the global loads below move above them. */
-    *(u16*)((u8*)&p + 8) = ((u16*)d)[0x16 / 2];
-    *(s32*)((u8*)&p + 0x1c) = 0;
+    /* These two go through a second view (ParamStoreV): as Param field stores gcc lets the global loads below move above them. */
+    ((ParamStoreV*)&p)->f_8 = ((u16*)d)[0x16 / 2];
+    ((ParamStoreV*)&p)->f_1c = 0;
     p.f38 = ppp_cur_pobj->f90;
     p.f3c = ppp_cur_pobj->f94;
     p.h0e = z;
@@ -805,6 +806,7 @@ u8* ctl = 0; f32 sc = 1.0f; f32 off = -(n * 0.5f * step); u32 frame = 0;
 
 // 00224358 (was src/anon/batch_w3681_nsa.cpp)
 namespace n00224358 {
+struct Prm224358StoreV { u8 p0[8]; u16 f_8; };
 struct Prm224358 {
     s32 flags; void* p4; u16 h8; u8 b10; u8 pad11; s32 w12; s64 d16;
     u8 c24, c25, c26, c27; s32 w28; void* p32; void* p36; void* p40; void* p44; s32 w48; s32 w52; s32 w56; s32 w60; s32 w64; s32 w68; s32 w72; s32 w76; s32 pad80[4];
@@ -848,7 +850,7 @@ void megabirth_user_ctrl2_draw_models(u32 idx, u8* rgba, u8 b2, u8 b3) {
     if (!h->b1) prm.flags |= 0x10;
     if (b2) prm.flags |= 0x200;
     if (b3) prm.flags |= 0x100;
-    *(u16*)((u8*)&prm + 8) = h->h22;
+    ((Prm224358StoreV*)&prm)->f_8 = h->h22;
     prm.c24 = rgba[0];
     prm.c25 = rgba[1];
     prm.c26 = rgba[2];

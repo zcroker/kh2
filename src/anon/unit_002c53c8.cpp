@@ -303,6 +303,7 @@ namespace n002c5980 {
 void YS__PLAYER___OVR_exec(u8*) asm("YS__PLAYER___OVR_exec");
 u8* YS__COMMAND_ELEM__Get(u32) asm("_Z21YS__COMMAND_ELEM__Getjjjj");
 void worldmap__Player__update_landing_info(u8*, s32) asm("worldmap__Player__update_landing_info");
+struct CmdElemV { u16 field_0; u16 kind; };
 void func_002c5980(u8* p) asm("func_002c5980");
 void func_002c5980(u8* p) {
     s32 id = 0;
@@ -311,7 +312,7 @@ void func_002c5980(u8* p) {
     if (t[0] == 2) id = t[1];
     WmCmdSlot* s = &((WmPlayer*)p)->field_cmd->slot;
     u8* r = YS__COMMAND_ELEM__Get(s->field_26);
-    u16 k = *(u16*)(r + 2);
+    u16 k = ((CmdElemV*)r)->kind;
     if (k == 159 || k == 518) id = *s->field_2c;
     worldmap__Player__update_landing_info(p, id);
 }

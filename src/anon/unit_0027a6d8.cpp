@@ -188,12 +188,13 @@ void cmability_set_list_sequence(void) {
 
 // 0027aa78 (was src/tozawa/cmenu_ability.cpp)
 namespace Tz { // method 0027aa78
+struct SaveRamV { u8 p0[12]; u8 f_c; };
 u32 getSaveRam() asm("_Z10getSaveRamv");
 /*TARGET 0027aa78*/
 u32 CmAbility_isWorldLK() asm("_Z13func_0027aa78v");
 u32 CmAbility_isWorldLK() {
     u32 r2 = getSaveRam();
-    r2 = (u32)(*(u8*)((u32)r2 + 12));
+    r2 = (u32)(((SaveRamV*)r2)->f_c);
     r2 = (u32)(r2 ^ 0x000au);
     r2 = ((u32)r2 < 0x00000001u);
     return r2;

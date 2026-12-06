@@ -32,6 +32,7 @@ extern s32 D_0035ef68;
 extern s32 D_0035f3d4;
 extern s32 D_003739ec;
 extern s32 D_003739f0;
+struct PartyItemV { u8 p0[0x198]; s32 f_198; };
 void Tz__CmCustom__SetupTop(void) asm("Tz__CmCustom__SetupTop");
 }
 void Tz__CmCustom__SetupTop(void)
@@ -52,7 +53,7 @@ void Tz__CmCustom__SetupTop(void)
             func_00288e08(camp_menu_list_sel, n, 0, -1);
             n++;
             func_00139620(o);
-            *(s32*)(o + 0x198) = func_00281140(cm_top_party_info, i);
+            ((PartyItemV*)o)->f_198 = func_00281140(cm_top_party_info, i);
             func_001395f8(o);
             if (i == 0) {
                 s32 id = D_0035f3d4 + 1;

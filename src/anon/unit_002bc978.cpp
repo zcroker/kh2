@@ -918,6 +918,7 @@ void sound_stream_read_done() {
 
 // ---- 002bd870 from src/anon/batch_w50.cpp
 namespace n002bd870 {
+struct VoiceStreamV { u8 p0[0x4802c]; u32 f_4802c; };
 s32 voice_stream_check_refill(u8*) asm("voice_stream_check_refill");
 extern u8* D_003617ec asm("D_003617ec");
 extern u8* D_003617f0 asm("D_003617f0");
@@ -930,7 +931,7 @@ void sound_stream_task(void) {
     if (D_003617f8) return;
     u8* p = D_003617f0;
     if (!p) return;
-    YS__FILE__ReadBack_2(p, D_003617ec, *(u32*)(D_003617ec + 0x4802c), 16, (void*)sound_stream_read_done, 0);
+    YS__FILE__ReadBack_2(p, D_003617ec, ((VoiceStreamV*)D_003617ec)->f_4802c, 16, (void*)sound_stream_read_done, 0);
     D_003617f8 = 1;
 }
 }  // namespace n002bd870

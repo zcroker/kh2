@@ -11,14 +11,19 @@ u32 D_0033cc08_def asm("D_0033cc08") = 0;
 namespace n001060b8 {
 extern u8 D_0033cc18[] asm("D_0033cc18");
 void kn__MemoryAllocator__reset(void*) asm("kn__MemoryAllocator__reset");
+// The first three members, as const members set by a constructor. The retail stores are
+// unchanging memory (like the ra save slot), so the scheduler keeps them after `sd ra`.
+struct Init {
+    kn::MemoryAllocatorVtbl* const vt;
+    u8* const start;
+    u8* const end;
+    Init(u8* a1, u8* a2) : vt((kn::MemoryAllocatorVtbl*)D_0033cc18), start(a1), end(a2) {}
+    static void* operator new(unsigned int, void* where) { return where; }
+};
 typedef kn::MemoryAllocator S;
-void kn__MemoryAllocator__MemoryAllocator_base(S* q, u32 a1, u32 a2) asm("kn__MemoryAllocator__MemoryAllocator_base");
-void kn__MemoryAllocator__MemoryAllocator_base(S* q, u32 a1, u32 a2) {
-    register S* p asm("$4") = q;
-    asm("" : "+r"(p));
-    p->vt = (kn::MemoryAllocatorVtbl*)D_0033cc18;
-    p->end = (u8*)a2;
-    p->start = (u8*)a1;
+void kn__MemoryAllocator__MemoryAllocator_base(S* p, u32 a1, u32 a2) asm("kn__MemoryAllocator__MemoryAllocator_base");
+void kn__MemoryAllocator__MemoryAllocator_base(S* p, u32 a1, u32 a2) {
+    new (p) Init((u8*)a1, (u8*)a2);
     kn__MemoryAllocator__reset(p);
 }
 }  // namespace n001060b8
@@ -28,14 +33,19 @@ void kn__MemoryAllocator__MemoryAllocator_base(S* q, u32 a1, u32 a2) {
 namespace n001060e0 {
 extern u8 D_0033cc18[] asm("D_0033cc18");
 void kn__MemoryAllocator__reset(void*) asm("kn__MemoryAllocator__reset");
+// The first three members, as const members set by a constructor. The retail stores are
+// unchanging memory (like the ra save slot), so the scheduler keeps them after `sd ra`.
+struct Init {
+    kn::MemoryAllocatorVtbl* const vt;
+    u8* const start;
+    u8* const end;
+    Init(u8* a1, u8* a2) : vt((kn::MemoryAllocatorVtbl*)D_0033cc18), start(a1), end(a2) {}
+    static void* operator new(unsigned int, void* where) { return where; }
+};
 typedef kn::MemoryAllocator S;
-void kn__MemoryAllocator__MemoryAllocator(S* q, u32 a1, u32 a2) asm("kn__MemoryAllocator__MemoryAllocator");
-void kn__MemoryAllocator__MemoryAllocator(S* q, u32 a1, u32 a2) {
-    register S* p asm("$4") = q;
-    asm("" : "+r"(p));
-    p->vt = (kn::MemoryAllocatorVtbl*)D_0033cc18;
-    p->end = (u8*)a2;
-    p->start = (u8*)a1;
+void kn__MemoryAllocator__MemoryAllocator(S* p, u32 a1, u32 a2) asm("kn__MemoryAllocator__MemoryAllocator");
+void kn__MemoryAllocator__MemoryAllocator(S* p, u32 a1, u32 a2) {
+    new (p) Init((u8*)a1, (u8*)a2);
     kn__MemoryAllocator__reset(p);
 }
 }  // namespace n001060e0

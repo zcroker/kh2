@@ -450,13 +450,14 @@ u32 func_001d4550(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d4570 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d4570 {
+struct LimitScoreV { u8 pad_0[8]; u16 f_8; };
 extern u8 save_data asm("save_data");
 void YS__LIMIT_TABLE__update_score(u8* a0, u32 a1) asm("YS__LIMIT_TABLE__update_score");
 void YS__LIMIT_TABLE__update_score(u8* a0, u32 a1) {
     u8* t6 = (u8*)((u32)&save_data + (a0[0] << 1));
     t6 += 15680;
-    if ((s32)*(u16*)(t6 + 8) < (s32)a1) {
-        *(u16*)(t6 + 8) = (u16)a1;
+    if ((s32)((LimitScoreV*)t6)->f_8 < (s32)a1) {
+        ((LimitScoreV*)t6)->f_8 = (u16)a1;
     }
 }
 } // n001d4570

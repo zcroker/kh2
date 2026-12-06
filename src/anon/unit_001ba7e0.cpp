@@ -357,7 +357,7 @@ void YS_MISSION_end(u32 a0) {
 
     if (((YsMission*)s0)->bar != 0) {
         u32 p = s0 + 12;
-        if (*(u32*)(s0 + 12) != 0) {
+        if (*(u32*)((YsMission*)s0)->field_c != 0) {
             ryj__PAX__ensure(p);
         }
         func_00170950(((YsMission*)s0)->bar);

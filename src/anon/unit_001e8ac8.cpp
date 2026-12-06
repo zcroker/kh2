@@ -1873,6 +1873,8 @@ void func_001eba40(u8* o, M* m, PDesc* d)
 
 // 001ebb30 (was src/anon/batch_w1815_nsa.cpp)
 namespace n001ebb30 {
+struct PppQ4V { u32 f_0; u16 f_4; };
+struct PppDataOffV { u8 pad_0[0x10]; s16 f_10; };
 extern PppPObj* ppp_cur_pobj asm("ppp_cur_pobj");
 struct Peb { u16 a0; u16 flags; u8 c[4]; u64 f8; u8* f10; s32 f14; u8 f18; u32 f1c; u8 pad[16]; };
 struct Teb { s32 a; s32 b; };
@@ -1899,9 +1901,9 @@ void pppDrawShapeDraw(u8* a0, A1eb* a1, A2eb* a2) {
         if (a1->bd == 1) p.flags |= 0x10;
         s32 old = D_01d9eaa4;
         p.c[0] = t[8]; p.c[1] = t[9]; p.c[2] = t[10]; p.c[3] = t[11];
-        s32 o = *(u16*)(q + 4) * 8;
+        s32 o = ((PppQ4V*)q)->f_4 * 8;
         u8* d = e->data;
-        u8* a = d + *(s16*)(d + o + 16);
+        u8* a = d + ((PppDataOffV*)(d + o))->f_10;
         p.f14 = old;
         s32 x = e->x;
         D_01d9eaa4 = func_0021d048(a, &p, x);

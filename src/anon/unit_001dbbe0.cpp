@@ -107,12 +107,13 @@ static inline u32 Rand() { rand_state *= 0x10dcd; return rand_state; }
 static inline f32 Rand1() { return (f32)Rand() * 2.3283064365386963e-10f; }
 static inline f32 RandR(f32 lo, f32 w) { return lo + Rand1() * w; }
 
+struct CrowdEntryV { u32 f_0; u32 f_4; f32 f_8; };
 u8* YS__CROWDEFFECT__appear_obj(Obj1dbc58* o, kn::FVector* dir) {
     kn::FVector t;
     t = *(kn::FVector*)o;
-    t.y += *(f32*)(o->f92 + 8);
+    t.y += ((CrowdEntryV*)o->f92)->f_8;
     f32 h = func_002f8ad0(dir->x, dir->z);
-    u8* r = YS__OBJENTRY__Appear(*(u32*)(o->f92 + 4), &t, h);
+    u8* r = YS__OBJENTRY__Appear(((CrowdEntryV*)o->f92)->f_4, &t, h);
     if (r) {
         func_0016c018(r, 1, o->f88);
         D_00352ad0 = RandR(8.0f, 22.0f);

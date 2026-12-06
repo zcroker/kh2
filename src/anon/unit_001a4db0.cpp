@@ -109,6 +109,7 @@ static inline f32 vlen_w96(const Vq_w96& a) {
     return r;
 }
 u8* func_00177860(void) asm("_ZN2YS5PARTY11get_abilityEv");
+struct AbilityV { u8 pad_0[0x34]; f32 f_34; };
 f32 fabsf(f32) asm("fabsf");
 s32 YS__PRIZE__CanGet(u8* o, Vq_w96* p, f32 r, f32 h) asm("YS__PRIZE__CanGet");
 s32 YS__PRIZE__CanGet(u8* o, Vq_w96* p, f32 r, f32 h) {
@@ -117,7 +118,7 @@ s32 YS__PRIZE__CanGet(u8* o, Vq_w96* p, f32 r, f32 h) {
     if (((YsPlayerC*)YS_PARTY(o)->ctl)->flags_8 & 0x40000) return 1;
     if (r <= 0.0f) {
         r = 120.0f;
-        if (YS_PARTY(o)->flags_588 & 4) r = *(f32*)(func_00177860() + 52) + r;
+        if (YS_PARTY(o)->flags_588 & 4) r = ((AbilityV*)func_00177860())->f_34 + r;
     }
     if (YS_PARTY(o)->sheet_p) r = r + ((YsSheet*)YS_PARTY(o)->sheet_p)->prize_radius_add;
     if (h <= 0.0f) h = 30.0f;

@@ -28,10 +28,11 @@ void sa__MUSICAL_CLEAR__destroy(u8* p) {
     }
 }
 
+struct MusClearV { u8 p0[12]; u32 f_c; };
 void sa__MUSICAL_CLEAR__startClear(void) {
     u8* h = *(u8**)(*(u8**)(D_00340000 + 32640) + 20);
     u8* o = (**(AllocFn**)h)(h, 408, 0);
-    *(u32*)(o + 12) = 0;
+    ((MusClearV*)o)->f_c = 0;
     *(u8**)o = dk_sprite_vtable;
     func_00239700(o + 24);
     *(u8**)o = sa_musical_clear_vtable;

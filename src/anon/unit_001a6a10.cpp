@@ -2,6 +2,8 @@
 #include "../yasui/libys/target.hpp"
 #include "../global/task.h"
 #include "unit_00185d10_obj.h"
+// View of YS::LOCKON (YsLockon in unit_0019ba60_obj.h).
+struct LockonV { u8 pad_0x0[0x2c]; u32 field_2c; };
 
 // 0x1a6a10-0x1a7588: a small buffer cache (8 entries keyed by id), field object
 // helpers, menu flag bits, and two window "job" tasks that hold a target object while
@@ -278,7 +280,7 @@ void func_001a7108(JobTask* t) {
     V4 dir;
     s32 i;
     u8* m;
-    *(u32*)(((YsBtlObj*)s_job_obj)->lockon + 44) |= 1;
+    *&((LockonV*)((YsBtlObj*)s_job_obj)->lockon)->field_2c |= 1;
     ys_status_flags |= 0x100;
     *&((YsBtlObj*)s_job_tgt.m_obj)->flags_108 |= 4;
     pos = f_tgt_pos(&((Job*)&s_job_obj)->tgt);
@@ -309,7 +311,7 @@ void func_001a7108(JobTask* t) {
             if (m && !(((YsBtlObj*)m)->flags_7f8 & 0x10)) f_member_face(((YsBtlObj*)m)->fade_82c_bytes, 0.0f, 1.0f, 10.0f);
         }
         f_unlock(0);
-        *(u32*)(((YsBtlObj*)s_job_obj)->lockon + 44) &= ~1;
+        *&((LockonV*)((YsBtlObj*)s_job_obj)->lockon)->field_2c &= ~1;
         ys_status_flags &= ~0x100;
         *&((YsBtlObj*)s_job_tgt.m_obj)->flags_108 &= ~4;
         f_rec_restore(12);

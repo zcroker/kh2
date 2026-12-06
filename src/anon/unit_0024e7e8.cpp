@@ -156,9 +156,9 @@ void Tz__TTMY__CloseHelpWin(void) {
     for (i = 0; i < 5; i++) {
         if (D_0035ee18[i]) {
             if (func_00139d78(D_0035ee18[i])) {
-                if (*(s32*)(D_0035ee18[i] + 388) != 2) {
+                if (((DkSprite*)D_0035ee18[i])->anim != 2) {
                     func_00138c10(D_0035ee18[i], 2);
-                    *(s32*)(D_0035ee18[i] + 392) = -1;
+                    ((DkSprite*)D_0035ee18[i])->sq_num = -1;
                 }
             } else {
                 D_0035ee18[i] = 0;

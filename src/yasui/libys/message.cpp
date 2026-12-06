@@ -71,8 +71,9 @@ u32 __fixunssfsi(f32);
 void* memcpy(void*, const void*, u32);
 s32 vsprintf(char*, const char*, va_list);
 
+struct StopTableHdr { u32 f_0; u32 count; };  // then count 8-byte entries
 u8* YS__STOP_TABLE__Get(u8* p, u32 key) {
-    u32* r = (u32*)bsearch(key & 0xffff7fff, p + 8, *(u32*)(p + 4), 8, &D_0031eec8);
+    u32* r = (u32*)bsearch(key & 0xffff7fff, p + 8, ((StopTableHdr*)p)->count, 8, &D_0031eec8);
     if (r == 0) return 0;
     return p + r[1];
 }

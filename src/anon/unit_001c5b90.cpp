@@ -161,12 +161,13 @@ struct E1c5 { u8 pad[16]; Sub1c5 sub; };
 extern E1c5 D_00351680[] asm("D_00351680");
 void func_001c5e18(void) asm("func_001c5e18");
 static inline void dec1c5(Sub1c5* s) { s->cnt--; }
+struct CrowdFnV { u8 pad_0[0x54]; u32 fn; };
 void YS__CROWD_M_EX760__ActionLeave(u8* p) asm("YS__CROWD_M_EX760__ActionLeave");
 void YS__CROWD_M_EX760__ActionLeave(u8* p) {
     s32 v = YS__CROWDEFFECT__is_culling(p);
     if (v) {
         p[21] = 0;
-        *(u32*)(p + 84) = 0;
+        ((CrowdFnV*)p)->fn = 0;
     } else {
         p[21] = 0x80;
         p[80] = 10;
@@ -406,6 +407,7 @@ namespace n001c6400 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 void crowd_particle_update_linear(void) asm("crowd_particle_update_linear");
+struct CrowdVelV { u8 pad_0[0x4c]; f32 f_4c; };
 void crowd_particle_launch(u8* p, Q16* v) asm("crowd_particle_launch");
 void crowd_particle_launch(u8* p, Q16* v) {
     Q16 t;
@@ -414,7 +416,7 @@ void crowd_particle_launch(u8* p, Q16* v) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
         : : "r"(&t), "r"(v), "f"(s) : "$8", "memory");
     if (d != &t) QCOPY(d, &t);
-    *(f32*)(p + 76) = 12.0f;
+    ((CrowdVelV*)p)->f_4c = 12.0f;
     *(void**)(p + 84) = (void*)crowd_particle_update_linear;
 }
 }  // namespace n001c6400

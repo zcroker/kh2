@@ -122,7 +122,8 @@ s32 dk__Shake__calc(void* ov, f32 s)
     QM m;
     QV c;
     f32 k = 2147483520.0f;
-    f32 x = (f32)func_002fea18() / k * o->sx - o->sx / 2.0f;
+    f32 x = (f32)func_002fea18() / k * o->sx;
+    x -= o->sx / 2.0f;
     x = x * s;
     f32 y = (f32)func_002fea18() / k * o->sy - o->sy / 2.0f;
     y = y * s;
@@ -131,7 +132,6 @@ s32 dk__Shake__calc(void* ov, f32 s)
     s32 cam = kn__getCamera(1);
     kn__Camera__getPosition(cam, &c);
     f32 a = func_001074b8(cam);
-    asm("" : "+r"(o) : "f"(x), "f"(y));
     v.x = x;
     v.y = y;
     v.z = z;

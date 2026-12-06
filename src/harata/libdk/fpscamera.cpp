@@ -73,7 +73,9 @@ struct Pad14e8b8 { u8 pad0[8]; u64 flags; u8 pad1[36 - 16]; f32 stick; u8 pad2[4
 struct Cam14e8b8 {
     V14e8b8 eye;
     V14e8b8 at;
-    u8 pad32[76 - 32];
+    u8 pad32[64 - 32];
+    s32 field_40;  // 0x40 camera mode (ObjCameraLayout::field_40)
+    u8 pad68[76 - 68];
     f32 f76;
     f32 f80;
     u8 pad84[96 - 84];
@@ -261,7 +263,7 @@ void dk__FPSCamera__update(Cam14e8b8* c)
 void dk__FPSCamera__create(u32 target, W290Q* from, f32 height) {
     dk__ObjCamera__cancelSubjective(30.0f);
     Cam14e8b8* c = func_00140df0();
-    *(s32*)((u8*)c + 64) = 9;
+    c->field_40 = 9;
     D_0034a3f0 = target;
     D_0034a3f4 = from;
     D_0034a3f8 = height;

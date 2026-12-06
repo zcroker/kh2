@@ -1,4 +1,5 @@
 #include "../../common/types.h"
+#include "objcamera.hpp"
 
 // dk::ScopeCamera, first part (0x158708-0x158900): the scope (first-person aim) camera. It looks
 // from the target's head toward a point and blends the eye position. The rest of the file
@@ -63,7 +64,7 @@ void dk__ScopeCamera__update(C8708* o) {
 
 void dk__ScopeCamera__start(u8* obj, f32 f) {
     dk__ObjCamera__cancelSubjective(30.0f);
-    *(u32*)(func_00140df0() + 64) = 7;
+    ((dk::ObjCameraLayout*)func_00140df0())->field_40 = 7;
     D_0034a990 = obj;
     D_0034a994 = f;
     dk_light_fadeout = 0.5f;

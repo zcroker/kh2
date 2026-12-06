@@ -32,10 +32,11 @@ extern u8 ppp_view_matrix[] asm("ppp_view_matrix");
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0MulMatrix(u8*, u8*, u8*) asm("sceVu0MulMatrix");
 void sceVu0CopyMatrix(u8*, u8*) asm("sceVu0CopyMatrix");
+struct PppPrgOffV { u32 f_0; u32 f_4; };
 /*TARGET 001fcb18*/
 void pppKeDMat(u8* p, u32, u8* const q) asm("pppKeDMat");
 void pppKeDMat(u8* p, u32, u8* const q) {
-    u8* s = p + *(u32*)(*(u8**)(q + 12) + 4) + 160;
+    u8* s = p + ((PppPrgOffV*)*(u8**)(q + 12))->f_4 + 160;
     sceVu0MulMatrix(ppp_cur_pobj + 80, ppp_view_matrix, ppp_cur_pobj + 16);
     sceVu0CopyMatrix(s, ppp_cur_pobj + 80);
     sceVu0MulMatrix(ppp_cur_pobj + 80, ppp_proj_matrix, ppp_cur_pobj + 80);
@@ -53,11 +54,12 @@ void sceVu0ScaleVector(u8*, u8*, f32) asm("sceVu0ScaleVector");
 void sceVu0ApplyMatrix(u8*, u8*, u8*) asm("sceVu0ApplyMatrix");
 void sceVu0CopyMatrix(u8*, u8*) asm("sceVu0CopyMatrix");
 void sceVu0MulMatrix(u8*, u8*, u8*) asm("sceVu0MulMatrix");
+struct PppPrgOffV { u32 f_0; u32 f_4; };
 /*TARGET 001fcb90*/
 void pppKeDMatFr(u8* a0, u32, u8* a2) asm("pppKeDMatFr");
 void pppKeDMatFr(u8* a0, u32, u8* a2)
 {
-    u8* p = a0 + *(u32*)(*(u8**)(a2 + 12) + 4) + 160;
+    u8* p = a0 + ((PppPrgOffV*)*(u8**)(a2 + 12))->f_4 + 160;
     sceVu0ScaleVector(ppp_cur_pobj + 80, ppp_cur_pobj + 16, D_00354be0[0]);  // vec_scale_by_f12
     sceVu0ScaleVector(ppp_cur_pobj + 96, ppp_cur_pobj + 32, D_00354be0[1]);  // vec_scale_by_f12
     sceVu0ScaleVector(ppp_cur_pobj + 112, ppp_cur_pobj + 48, D_00354be0[2]);  // vec_scale_by_f12

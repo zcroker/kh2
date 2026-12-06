@@ -15,7 +15,8 @@ typedef struct { int fd; int busy; int x8; int xc; } FdEnt_0a3f8;
 typedef struct { int a; void *b; } Pair_0a3f8; /* b is a pointer: its store must not alias the int store of a */
 typedef struct { void *a; void *b; } PPair_0a3f8;
 extern FdEnt_0a3f8 D_01e38780_0a3f8[] asm("D_01e38780");
-extern char D_01e38980_0a3f8[] asm("D_01e38980");
+typedef struct { int rpcd[4]; unsigned int command; void *buff; void *cbuff; void *end_function; void *end_param; void *serve; } SifClient_0a3f8;
+extern SifClient_0a3f8 D_01e38980_0a3f8 asm("D_01e38980");
 extern char D_01e37ec0_0a3f8[] asm("D_01e37ec0");
 extern Pair_0a3f8 D_01e38a00_0a3f8 asm("D_01e38a00");
 extern char D_01e389c0_0a3f8[] asm("D_01e389c0");
@@ -51,9 +52,9 @@ int fileio_init(void)
     if (s)
         EIntr_0a3f8();
     while (1) {
-        if (sceSifBindRpc_0a3f8(D_01e38980_0a3f8, 0x80000001, 0) < 0)
+        if (sceSifBindRpc_0a3f8(&D_01e38980_0a3f8, 0x80000001, 0) < 0)
             return -22;
-        if (*(int *)(D_01e38980_0a3f8 + 36) != 0)
+        if (D_01e38980_0a3f8.serve != 0)
             break;
         i = 0x100000;
         while (i-- != 0)
@@ -66,7 +67,7 @@ int fileio_init(void)
     func_00305640_0a3f8(D_00366170_0a3f8);
     D_01e37240_0a3f8.a = D_01e37f00_0a3f8;
     D_01e37240_0a3f8.b = D_01e37f00_0a3f8 + 1088;
-    if (func_00309d60_0a3f8(D_01e38980_0a3f8, 255, 0, &D_01e37240_0a3f8, 8, D_01e37ec0_0a3f8, 8, 0, 0, 0) < 0)
+    if (func_00309d60_0a3f8(&D_01e38980_0a3f8, 255, 0, &D_01e37240_0a3f8, 8, D_01e37ec0_0a3f8, 8, 0, 0, 0) < 0)
         return 0xfffeffff;
     __builtin_memcpy(&D_01e389a8_0a3f8, (char *)((unsigned int)D_01e37ec0_0a3f8 | 0x20000000), 4);
     __builtin_memcpy(&t, (char *)((unsigned int)(D_01e37ec0_0a3f8 + 4) | 0x20000000), 4);

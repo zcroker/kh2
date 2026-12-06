@@ -4,11 +4,12 @@
 
 // ---- 001c6c60 from src/anon/auto200_999.cpp
 namespace n001c6c60 {
+struct CrowdV { u8 pad_0[0x15]; u8 alpha; u8 pad_16[0x3e]; u32 fn; };
 void func_001c6a28() asm("func_001c6a28");
 void crowd_particle_hide(u32 a0) asm("_Z19crowd_particle_hidej");
 void crowd_particle_hide(u32 a0) {
-    *(u8 *)(a0 + 21) = 0;
-    *(u32 *)(a0 + 84) = (u32)func_001c6a28;
+    ((CrowdV*)a0)->alpha = 0;
+    ((CrowdV*)a0)->fn = (u32)func_001c6a28;
 }
 }  // namespace n001c6c60
 

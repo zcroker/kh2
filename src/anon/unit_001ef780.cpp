@@ -713,7 +713,7 @@ void pppDrawMdlLoop(u8* self, u8* ent, u8* desc) {
 }
 }  // namespace n001f04a8
 
-// 001f0600 (was whole asm, src/anon/batch_w3883.s): model render request. Cast stores for w12/w28 keep
+// 001f0600 (was whole asm, src/anon/batch_w3883.s): model render request. *& stores for w12/w28 keep
 // the ppp_cur_pobj/D_01d9eaa4 loads after them (a field store lets sched1 hoist the loads).
 namespace n001f0600 {
 typedef struct { f32 m[4][4]; } __attribute__((aligned(16))) M1f0600;
@@ -791,13 +791,13 @@ void pppDrawMdlLoopDraw(u8* base, Ent1f0600* e, Ctx1f0600* c)
     r.p4 = D_01d9eac0;
     if (e->t.texlo == 255) r.tex = m->tex;
     else r.tex = e->t.tex;
-    *(s32*)((u8*)&r + 12) = 0;
+    *&r.w12 = 0;
     r.b10 = 0;
     r.y = (s32)(pos[1] * 65536.0f);
     r.x = (s32)(pos[4] * 65536.0f);
     r.p36 = D_01d9e9c0;
     r.p40 = D_01d9e980;
-    *(s32*)((u8*)&r + 28) = 0;
+    *&r.w28 = 0;
     r.w68 = 0;
     g = ppp_cur_pobj;
     r.p32 = g->m80;

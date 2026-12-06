@@ -126,14 +126,15 @@ u32 YS__FONT__GetSequence(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001ab820 (from src/anon/auto80_199_queue.cpp)
 namespace n001ab820 {
+struct FontV { u8 pad_0[0x10]; u8 f_10; };
 u32 YS__FONT__get_space_width(u32 a0) asm("YS__FONT__get_space_width");
 u32 YS__FONT__get_space_width(u32 a0) {
     s32 v0 = func_00105c30();
     if ((v0 == 1) || (v0 == 8)) {
-        s32 t = (s32)(((u32)*(u8*)(a0 + 0x10)) << 1);
+        s32 t = (s32)(((u32)((FontV*)a0)->f_10) << 1);
         return (u32)(t / 3);
     }
-    return ((u32)*(u8*)(a0 + 0x10)) / 3;
+    return ((u32)((FontV*)a0)->f_10) / 3;
 }
 } // n001ab820
 

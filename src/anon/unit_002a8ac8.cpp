@@ -51,6 +51,7 @@ extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern s32* D_0035f608 asm("D_0035f608");
+struct LayoutV { u8 p0[40]; s32 f_28; };
 /*TARGET 002a8ac8*/
 void Tz__JmQuest__Setup(void) asm("Tz__JmQuest__Setup");
 void Tz__JmQuest__Setup(void) {
@@ -84,7 +85,7 @@ void Tz__JmQuest__Setup(void) {
     if (cnt > 0) cnt = lim - 9; else cnt = 1;
     r1 = func_0023c4b8(func_0023f1b0(jiminy_layout), D_0035f14c);
     { void* o = func_0023f1b0(jiminy_layout); s32 k = D_0035f148;
-    r2 = func_00236ca8(*(s32*)((u8*)o + 0x28), k); }
+    r2 = func_00236ca8(((LayoutV*)o)->f_28, k); }
     Tz__ScrollBar__Create(jiminy_scroll_bar, n, r1, r2, func_00276678(), v, 10, c, 0);
     Tz__Select__SetSelectMax(jiminy_list_sel, cnt);
     Tz__Select__SetCurrent(jiminy_list_sel, 0, 0, -1, -1);

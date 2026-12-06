@@ -93,10 +93,11 @@ void YS__PRIZEOBJ__VTABLE_PRIZE_MU__check_get(void* self, u8* o)
     YS__PRIZE__CheckGetGauge(o, 0, D_0036e030[o[20]]);
 }
 
+struct PrizeMuV { u8 pad_0[0x9f4]; u32 f_9f4; };
 void YS__PRIZE_MU__ClearAll(void)
 {
     u8* p = (u8*)D_00351d98;
-    if (p) YS__MASSEFFECT__MANAGER__clear(*(u32*)(p + 2548));
+    if (p) YS__MASSEFFECT__MANAGER__clear(((PrizeMuV*)p)->f_9f4);
 }
 
 }  // extern "C"

@@ -88,7 +88,7 @@ void pppDrawMdlLoopZDraw(u8* base, Ent1f0a38* e, Ctx1f0a38* c)
     r.x = (s32)(pos[4] * 65536.0f);
     if (e->b38) r.w68 = (s32)(base + c->off[3] + 160);
     else r.w68 = 0;
-    *(s32*)((u8*)&r + 28) = 0;
+    *&r.w28 = 0;
     Ovr1f0a38* ov = ppp_cur_pobj;
     r.p32 = ov->m80;
     r.p36 = D_01d9e9c0;

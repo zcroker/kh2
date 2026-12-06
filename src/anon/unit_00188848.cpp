@@ -430,12 +430,13 @@ u32 YS__SAVERAM_BATTLE__get_formram(u32 a0, u32 a1, u32, u32) {
 
 // ---- 00189228 from src/anon/batch_w8.cpp
 namespace n00189228 {
+struct RcCountV { u8 pad_0[8]; u16 f_8; };
 void YS__SAVERAM_BATTLE__inc_rccount(u8* p, u32 i) asm("YS__SAVERAM_BATTLE__inc_rccount");
 void YS__SAVERAM_BATTLE__inc_rccount(u8* p, u32 i) {
     // Obj18::rccount[i] (0x1458); a field access folds the two adds and no longer matches.
     u8* q = (u8*)(i * 2) + (u32)p;
     q += 0x1450;
-    if (*(u16*)(q + 8) < 999) *(u16*)(q + 8) += 1;
+    if (((RcCountV*)q)->f_8 < 999) ((RcCountV*)q)->f_8 += 1;
 }
 }  // namespace n00189228
 

@@ -169,6 +169,7 @@ void dk__ObjOcc__destroy(U0_Link* n) {
 
 // 00165830 (from src/anon/batch_w16.cpp)
 namespace n00165830 {
+struct ObjOccV { u32 f_0; u32 f_4; };
 void dk__OctCollFile__setMatrix(u32, void*) asm("dk__OctCollFile__setMatrix");
 void dk__ObjOcc__setMatrix(u8* p, void* m) asm("dk__ObjOcc__setMatrix");
 void dk__ObjOcc__setMatrix(u8* p, void* m) {
@@ -176,7 +177,7 @@ void dk__ObjOcc__setMatrix(u8* p, void* m) {
     asm volatile("lq $8, 0(%1)\n\tlq $9, 16(%1)\n\tlq $10, 32(%1)\n\tlq $11, 48(%1)\n\t"
                  "sq $8, 0(%0)\n\tsq $9, 16(%0)\n\tsq $10, 32(%0)\n\tsq $11, 48(%0)"
                  : : "r"(tmp), "r"(m) : "$8", "$9", "$10", "$11", "memory");
-    dk__OctCollFile__setMatrix(*(u32*)(p + 4), tmp);
+    dk__OctCollFile__setMatrix(((ObjOccV*)p)->f_4, tmp);
 }
 } // n00165830
 

@@ -56,10 +56,12 @@ void func_00102448(u8*, u32) asm("func_00102448");
 u8* func_00103070(void) asm("func_00103070");
 
 // 0014a0a0: dk::Field::execTitle_task
-static inline bool ready_14a0a0() { return *(u32*)(func_0014aba8() + 252) == 4; }
+struct FieldV { u8 pad_0[0xfc]; u32 f_fc; };
+struct TitleTaskV { u32 f_0; u8 f_4; };
+static inline bool ready_14a0a0() { return ((FieldV*)func_0014aba8())->f_fc == 4; }
 void dk__Field__execTitle_task(u8* p) asm("dk__Field__execTitle_task");
 void dk__Field__execTitle_task(u8* p) {
-    if (*(u8*)(p + 4) == 0) {
+    if (((TitleTaskV*)p)->f_4 == 0) {
         func_0014df88();
         func_0014e0d8();
         func_0014aa58(func_0014aba8(), 15, 0);

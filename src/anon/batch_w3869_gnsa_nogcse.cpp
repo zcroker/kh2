@@ -9,6 +9,7 @@ typedef struct { u8 pad0[56]; f32 f56; } Blk20d1d0;
 typedef struct { u8 pad0[24]; s32 w24; u32* p28; u8 pad32[4]; } Tab20d1d0;
 typedef struct { u8 pad0[16]; Tab20d1d0* tab; } Bank20d1d0;
 typedef struct { u8 pad0[144]; s32 w144; } View20d1d0;
+typedef struct { u8 pad0[12]; s32 f_c; } PObj20d1d0;
 typedef struct {
     u64 q0;
     u64 q8;
@@ -56,7 +57,7 @@ void pppSnoMdlDttNormDraw(u8* base, Ent20d1d0* e, Ctx20d1d0* c)
         f32 x = pos[0] + vx;
         pos[1] = vx;
         pos[0] = x;
-        if (*(s32*)(base + 12) == e->key) {
+        if (((PObj20d1d0*)base)->f_c == e->key) {
             pos[0] = x + e->v[0];
             pos[1] = vx + e->v[1];
             pos[2] = ax + e->v[2];

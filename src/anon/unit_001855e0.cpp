@@ -103,12 +103,13 @@ namespace r2 {
 extern u32* ys_weapon_entry_table asm("ys_weapon_entry_table");
 u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");  // table24_find_by_id
 
+struct ItemEntV { u32 f_0; u16 f_4; };
 u32 YS__WEAPON_ENTRY__Get(s32 a, u32 b) {
     if (a == 0 || b == 0 || ys_weapon_entry_table[a] == 0) return 0;
     u8* v = YS__ITEM_TABLE__Get(b);  // table24_find_by_id
     u32* t = ys_weapon_entry_table;
     u32* q = &t[t[a]];
-    return q[*(u16*)(v + 4)];
+    return q[((ItemEntV*)v)->f_4];
 }
 }  // namespace r2
 
@@ -381,8 +382,9 @@ namespace r_cb8 {
 void YS__FORM_LEVEL__CheckBrave(u8*, u8*) asm("YS__FORM_LEVEL__CheckBrave");
 void YS__PIERROT___OVR_exec_damage(u8*, u8*) asm("YS__PIERROT___OVR_exec_damage");
 void func_00185cb8(u8* o, u8* b) asm("func_00185cb8");
+struct AtkDataV { u8 pad_0[0x2a]; u8 f_2a; };
 void func_00185cb8(u8* o, u8* b) {
-    ((YsEnemy*)o)->timer += (f32)*(u8*)(*(u8**)(b + 32) + 42);
+    ((YsEnemy*)o)->timer += (f32)((AtkDataV*)*(u8**)(b + 32))->f_2a;
     YS__FORM_LEVEL__CheckBrave(o, b);
     YS__PIERROT___OVR_exec_damage(o, b);
 }

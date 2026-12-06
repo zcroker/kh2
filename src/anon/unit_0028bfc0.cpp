@@ -110,6 +110,7 @@ extern C28c198 D_0035f3cc asm("D_0035f3cc");
 u32 func_0023c4b8_28c198(u8*, u32) asm("func_0023c4b8");
 u8* func_00236ca8_28c198(u32, u32) asm("func_00236ca8");
 void Tz__MenuItem__start_2(W28c198*, u32, u32, u8*, u32, u32) asm("Tz__MenuItem__start_2");
+struct LayoutV { u8 p0[40]; u32 f_28; };
 /*TARGET 0028c198*/
 W28c198* Tz__MenuItem__start(u32 id, u32 a, u32 b, u32 bank, u32 c, u32 d) asm("Tz__MenuItem__start");
 W28c198* Tz__MenuItem__start(u32 id, u32 a, u32 b, u32 bank, u32 c, u32 d)
@@ -118,7 +119,7 @@ W28c198* Tz__MenuItem__start(u32 id, u32 a, u32 b, u32 bank, u32 c, u32 d)
     p->n--;
     W28c198* w = (W28c198*)((u8*)p + p->free[p->n] * 440);
     u32 h = func_0023c4b8_28c198(func_0023f1b0(bank), a);
-    u8* z = func_00236ca8_28c198(*(u32*)(func_0023f1b0(bank) + 40), b);
+    u8* z = func_00236ca8_28c198(((LayoutV*)func_0023f1b0(bank))->f_28, b);
     Tz__MenuItem__start_2(w, id, h, z, c, d);
     if (z[400]) w->sub.Set();
     else w->sub.Clr();

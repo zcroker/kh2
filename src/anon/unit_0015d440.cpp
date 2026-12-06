@@ -58,9 +58,11 @@ void func_0013f048(void);
 s32 dk__KeyHoleJumpEffect__jumpEffectOut_task();
 void func_0015d4e8(u32 task);
 
+struct FieldModeV { u32 f_0; s32 f_4; };
+struct FieldV { u8 pad_0[0xfc]; s32 f_fc; };
 void dk__KeyHoleJumpEffect__out(void) {
     dk__JumpEffect__outInit();
-    TASK_MANAGER__create_thread(*(s32*)((u8*)c8006_getFieldMode() + 4), 0, 0x1d4c0, (void (*)())func_0015d4e8, 0x1000);
+    TASK_MANAGER__create_thread(((FieldModeV*)c8006_getFieldMode())->f_4, 0, 0x1d4c0, (void (*)())func_0015d4e8, 0x1000);
     YI__IMAGE__Init(&D_0034af40, c8006_getImd(2));
     YI__SEQUENCE__Init(&D_0034b0e0, c8006_getSqd(2), &D_0034af40);
     c8006_239bf8(&D_0034b0e0, 1);
@@ -70,7 +72,7 @@ void dk__KeyHoleJumpEffect__jumpEffectIn_task(u32 a0) {
     if (!dk__JumpEffect__outIsExist(a0)) { TASK__kill(a0); func_0013f048(); }
     to_236830(&D_0034af40);
     if (!(u8)func_00239d30(&D_0034b0e0, D_0034b0e0.loop) && !func_00239d10(&D_0034b0e0)
-        && !*(s32*)(func_0014aba8() + 252)) { TASK__kill(a0); func_0013f048(); }
+        && !((FieldV*)func_0014aba8())->f_fc) { TASK__kill(a0); func_0013f048(); }
     YI__SEQUENCE__Control(&D_0034b0e0);
     D_0034b0e0.f148 = 0;
     D_0034b0e0.f14c = 0;

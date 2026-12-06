@@ -21,6 +21,7 @@ extern s32 camp_menu_lay;
 extern s32 cm_stat_work;
 extern s16 D_00373500;
 
+typedef struct CampStatEntV { u8 p0[24712]; s32 f_6088; u8 p608c[20]; s32 f_60a0; } CampStatEntV;
 void Tz__CmStat__CreateTopList(void) {
     u8* base = w1967_GetListBuffer();
     s32 i;
@@ -46,9 +47,9 @@ void Tz__CmStat__CreateTopList(void) {
         w1967_Attach(p + 24304, p + 13840);
         w1967_getSeqXYOff(p + 24304);
         w1967_resetSeqAlpha(p + 24304);
-        *(s32*)(p + 24736) = 1;
+        ((CampStatEntV*)p)->f_60a0 = 1;
         w1967_setOffsetPos(p + 24304, x, y);
-        *(s32*)(p + 24712) = cm_stat_work + i * 32 + 1316;
+        ((CampStatEntV*)p)->f_6088 = cm_stat_work + i * 32 + 1316;
     }
 }
 

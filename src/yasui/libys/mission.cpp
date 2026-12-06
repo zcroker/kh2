@@ -223,6 +223,7 @@ L001bb684:
     (void)s1;
 }
 
+struct MissionSignalHook { u8 pad_0x0[8]; u32 f_8; };  // record returned by YS__SIGNAL_HOOK__Search
 void func_001bb6d0(u32 a0) {
     u32 s0 = a0;
     u32 a1_live = s0;
@@ -230,7 +231,7 @@ void func_001bb6d0(u32 a0) {
     if (v0 != 0) {
         v0 = YS__SIGNAL_HOOK__Search(7, a1_live);
         if (v0 != 0) {
-            u32 t6 = *(u32*)(v0 + 8);
+            u32 t6 = ((MissionSignalHook*)v0)->f_8;
             if (t6 != 0xffff) {
                 if (func_00181500(t6) != 0) {
                     return YS__MISSION__complete(D_01d49320, 156, s0);

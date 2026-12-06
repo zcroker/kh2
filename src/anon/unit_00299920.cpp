@@ -608,6 +608,7 @@ extern s32 D_0035f5b8 asm("D_0035f5b8");
 extern s32 D_0035f5bc asm("D_0035f5bc");
 extern s32 D_0035f5c0 asm("D_0035f5c0");
 extern s8 D_0035f5c4 asm("D_0035f5c4");
+struct Obj2dHeapV { u8 p0[20]; u32 f_14; };
 /*TARGET 0029a820*/
 // Allocates two work buffers, then asks the manager object (dk_obj2d_heap + 20) for entry 0x14f0.
 void func_0029a820(void) asm("func_0029a820");
@@ -623,7 +624,7 @@ void func_0029a820(void) {
     jm_dic_chara_info = p;
     s32 z; asm volatile("move %0,$0" : "=r"(z));
     register u32 g asm("$13"); asm volatile("lw %0,%%lo(dk_obj2d_heap)(%1)" : "=r"(g) : "r"(h));
-    u32 obj = *(u32*)(g + 20);
+    u32 obj = ((Obj2dHeapV*)g)->f_14;
     s32 q = ((VFn)**(u32**)obj)(obj, 0x14f0, z);
     menubase_construct_work(q, 1);
     s32 m = -1;

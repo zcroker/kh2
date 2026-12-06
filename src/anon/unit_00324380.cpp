@@ -146,7 +146,8 @@ void sa__MUSICAL_SCORE5__init(u8* t)
 namespace n00324710 {
 /*TARGET 00324710*/
 void zero_one_word_c(void* self) asm("_Z15zero_one_word_cPv");
-void zero_one_word_c(void* self) { *(s32*)((char*)self + 0) = 0; }
+struct Word324710 { s32 f_0; };
+void zero_one_word_c(void* self) { ((Word324710*)self)->f_0 = 0; }
 }  // namespace n00324710
 
 // 00324718 (was src/anon/batch_w20.cpp)

@@ -22,7 +22,7 @@ void func_001fa1b8(u8* self, PppPrgCtx* t) {
     s->h = 0;
     s->w = 0;
     s->r = func_002fea18();
-    *(u64*)(b + 160) = 0;
+    *&s->a = 0;
     s->b = 0;
     s->c = 0;
     s->d = 0;
@@ -38,7 +38,7 @@ void func_001fa218(u8* self, PppPrgCtx* t) asm("func_001fa218");
 void func_001fa218(u8* self, PppPrgCtx* t) {
     u8* b = self + *t->off;
     S* s = (S*)(b + 0xa0);
-    *(u64*)(b + 160) = 0;
+    *&s->a = 0;
     s->b = 0;
     s->c = 0;
     s->d = 0;

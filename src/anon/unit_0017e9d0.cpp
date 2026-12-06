@@ -14,7 +14,7 @@ struct P7e9d0 { s32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24, f28; u8 p2
 /*TARGET 0017e9d0*/
 void func_0017e858(P7e9d0* p, s32 a1) asm("func_0017e858");
 void func_0017e858(P7e9d0* p, s32 a1) {
-    p->f00 = 0; p->f08 = a1; *(s32*)((u8*)p + 0x04) = 0; p->f0c = 0; p->f10 = 0; p->f14 = -1; p->f18 = -1; p->f1c = -1; p->f20 = 0; p->f24 = 0; p->f28 = 0;
+    p->f00 = 0; p->f08 = a1; *&p->f04 = 0; p->f0c = 0; p->f10 = 0; p->f14 = -1; p->f18 = -1; p->f1c = -1; p->f20 = 0; p->f24 = 0; p->f28 = 0;
     s32* q = p->f3c;
     {
         E7e9d0* e = p->e44;
@@ -62,7 +62,7 @@ struct P7e9d0 { s32 f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24, f28; u8 p2
 /*TARGET 0017e9d0*/
 void YS__MOTION__MOTION_C1(P7e9d0* p, s32 a1) asm("YS__MOTION__MOTION_C1");
 void YS__MOTION__MOTION_C1(P7e9d0* p, s32 a1) {
-    p->f00 = 0; p->f08 = a1; *(s32*)((u8*)p + 0x04) = 0; p->f0c = 0; p->f10 = 0; p->f14 = -1; p->f18 = -1; p->f1c = -1; p->f20 = 0; p->f24 = 0; p->f28 = 0;
+    p->f00 = 0; p->f08 = a1; *&p->f04 = 0; p->f0c = 0; p->f10 = 0; p->f14 = -1; p->f18 = -1; p->f1c = -1; p->f20 = 0; p->f24 = 0; p->f28 = 0;
     s32* q = p->f3c;
     {
         E7e9d0* e = p->e44;

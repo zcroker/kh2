@@ -541,7 +541,8 @@ u32 global_heap_alloc_caller(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z24gl
 u32 save_stack_alloc(void) asm("_Z16save_stack_allocv");
 extern u8 D_0035ebf0 asm("D_0035ebf0");
 extern u8 D_0035ebe8 asm("D_0035ebe8");
-extern u8 D_0035ebe0 asm("D_0035ebe0");
+struct SaveStackV { u32 f_0; u32 f_4; };
+extern SaveStackV D_0035ebe0 asm("D_0035ebe0");
 /*TARGET 0023fbc8*/
 u32 save_stack_alloc(void) asm("_Z16save_stack_allocv");
 u32 save_stack_alloc(void) {
@@ -549,7 +550,7 @@ u32 save_stack_alloc(void) {
     *(u32*)((u8*)&D_0035ebf0) = v0;
     v0 = ((u32(*)(u32))global_heap_alloc_caller)(256);
     *(u32*)((u8*)&D_0035ebe8) = v0;
-    *(u32*)((u8*)&D_0035ebe0 + 4) = v0;
+    D_0035ebe0.f_4 = v0;
     return v0;
 }
 }  // namespace n0023fbc8
@@ -559,13 +560,14 @@ namespace n0023fc08 {
 void global_heap_free_if_set(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23global_heap_free_if_setjjjjjjjj");
 u32 save_stack_free(void) asm("_Z15save_stack_freev");
 extern u8 D_0035ebf0 asm("D_0035ebf0");
-extern u8 D_0035ebe0 asm("D_0035ebe0");
+struct SaveStackV { u32 f_0; u32 f_4; };
+extern SaveStackV D_0035ebe0 asm("D_0035ebe0");
 extern u8 D_0035ebe8 asm("D_0035ebe8");
 /*TARGET 0023fc08*/
 u32 save_stack_free(void) asm("_Z15save_stack_freev");
 u32 save_stack_free(void) {
     ((u32(*)(u32))global_heap_free_if_set)(*(u32*)((u8*)&D_0035ebf0));
-    u32 v0 = ((u32(*)(u32))global_heap_free_if_set)(*(u32*)((u8*)&D_0035ebe0 + 4));
+    u32 v0 = ((u32(*)(u32))global_heap_free_if_set)(D_0035ebe0.f_4);
     *(u32*)((u8*)&D_0035ebe8) = 0;
     return v0;
 }

@@ -126,6 +126,7 @@ u32 func_0011a7a0(u32 a0) {
 
 // ---- 0011a7f0 from src/anon/auto80_199_queue.cpp
 namespace n0011a7f0 {
+struct ScriptArg { u8 pad_0[0x20]; u32 f_20; };
 u32 kn__ChickenLittle__execScriptAttack(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) asm("_Z35kn__ChickenLittle__execScriptAttackPhS_PjS0_j");
 u32 kn__ChickenLittle__execScriptAttack(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) {
     if ((a4 & 0xff) != 0) {
@@ -140,7 +141,7 @@ u32 kn__ChickenLittle__execScriptAttack(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4
     }
 
     u32 p = ((KnChickenLittle*)a0)->obj;
-    func_00188170(p + 0x300, *(u32*)(a1 + 0x20));
+    func_00188170(p + 0x300, ((ScriptArg*)a1)->f_20);
     return 1;
 }
 }  // namespace n0011a7f0

@@ -2452,11 +2452,12 @@ namespace n002dceb0 {
 
 u8* func_002dc7c8(u8*) asm("func_002dc7c8");
 /*TARGET 002dceb0*/
+struct MgJumpRatioV { u8 p0[0x68]; f32 f_68; };
 f32 Ti__MGJump__get_clamped_ratio(u8* p) asm("Ti__MGJump__get_clamped_ratio");
 f32 Ti__MGJump__get_clamped_ratio(u8* p) {
     u8* q = p + 0x8000;
     TiMgJumpConfig* r = (TiMgJumpConfig*)func_002dc7c8(p);
-    f32 f = *(f32*)(q + 104) / r->field_a0;
+    f32 f = ((MgJumpRatioV*)q)->f_68 / r->field_a0;
     if (f > 1.0f) f = 1.0f;
     if (f < 0.0f) f = 0.0f;
     return f;

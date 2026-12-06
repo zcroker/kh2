@@ -1178,6 +1178,7 @@ E32* func_00241f10() asm("func_00241f10");
 void func_002598b8(u32) asm("func_002598b8");
 void func_0025d7f8(u32) asm("func_0025d7f8");
 
+struct SlEntV { u32 f_0, f_4, f_8; };
 s32 func_0025f610() asm("func_0025f610");
 s32 func_0025f610() {
     s32 r = 1;
@@ -1187,7 +1188,7 @@ s32 func_0025f610() {
             func_0028b040(cm_sl_list_sel);
             u8* t = (u8*)func_00241f10();
             t += func_0028b040(cm_sl_list_sel) << 5;
-            if (!(*(u32*)(t + 8) & 0x10)) r = 0;
+            if (!(((SlEntV*)t)->f_8 & 0x10)) r = 0;
         } else r = 0;
     }
     return r;

@@ -942,6 +942,7 @@ void dk__Camera__createMultiCameraTask(void)
 
 // 001623b0 (was src/anon/batch_w4.cpp)
 namespace n001623b0 {
+struct TaskRoot { u32 f_0; u32 f_4; };
 void* func_00102c80(void) asm("func_00102c80");
 void TASK_MANAGER__killTasks(u32, u32, u32) asm("TASK_MANAGER__killTasks");
 /*TARGET 001623b0*/
@@ -955,7 +956,7 @@ void task_kill_group5(void) asm("task_kill_group5");
 // 0015cea0: moved to src/anon/unit_0015cdb0.cpp
 
 void task_kill_group5(void) {
-    TASK_MANAGER__killTasks(*(u32*)((u8*)func_00102c80() + 4), 5, 5);
+    TASK_MANAGER__killTasks(((TaskRoot*)func_00102c80())->f_4, 5, 5);
 }
 }  // namespace n001623b0
 

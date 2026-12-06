@@ -449,6 +449,7 @@ u32 dk__Obj2D__DoubleSuicideOn(...) asm("dk__Obj2D__DoubleSuicideOn");
 struct W319C { void f(s32, s32) asm("select_init_with_tables"); };
 
 void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) asm("dk__WM_GLANDING__createSelectDeparture");
+struct LayoutV { u8 p0[40]; u32 f_28; };
 void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) {
     u8 buf[352];
     s32 i;
@@ -460,7 +461,7 @@ void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) {
     ((W319C*)s2)->f(2, 1);
     p->select = s2;
     s7 = func_0023c4b8(func_0023f1b0(&p->layout), 1);
-    s6 = func_00236ca8(*(u32*)(func_0023f1b0(&p->layout) + 40), 1);
+    s6 = func_00236ca8(((LayoutV*)func_0023f1b0(&p->layout))->f_28, 1);
     for (i = 0; i < 2; i++) {
         DkSpriteMessage* v;
         u8* o;

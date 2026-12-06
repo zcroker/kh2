@@ -200,14 +200,16 @@ void gs_resend_cached_ad_pairs(void) {
 
 // 0020e138 (was src/anon/batch_w6.cpp)
 namespace n0020e138 {
-u32 func_002fea18(void) asm("func_002fea18");
+s32 func_002fea18(void) asm("func_002fea18");
 /*TARGET 0020e138*/
 // Seed the VU0 random generator.
 void vu0_rand_seed(void) asm("vu0_rand_seed");
-// Seed the VU0 random generator.
+// Seed the VU0 random generator. qmtc2 moves a full quadword: the seed
+// goes in the low doubleword of a 128-bit value.
 void vu0_rand_seed(void) {
-    register u32 s asm("$15") = func_002fea18();
-    asm volatile("qmtc2 %0, $vf31\n\tvrxor R, $vf31x" : : "r"(s));
+    u128 q;
+    *(s64*)&q = func_002fea18();
+    asm volatile("qmtc2 %0, $vf31\n\tvrxor R, $vf31x" : : "r"(q));
 }
 }  // namespace n0020e138
 

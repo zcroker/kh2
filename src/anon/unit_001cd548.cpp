@@ -31,20 +31,18 @@ void wt_001cd548(u32 init, u32 prio, u32, u32)
         ryj__SAVERAM_GUMIBATTLE__SAVERAM_GUMIBATTLE(&g->f);
         /* the two id structs' ctors fill a, b, c with 0xffff (prio); the store
            order (c, c, a, a, b, b) needs hand-written instructions */
-        u32 t4;
-        u32 t5;
-        register u32 t6 asm("$14");
-        u32 t7;
-        asm volatile("lui %0,%%hi(D_01d5a970)" : "=r"(t6));
-        asm volatile("lui %0,%%hi(D_01d5a974)" : "=r"(t7));
-        asm volatile("addiu %0,%1,%%lo(D_01d5a970)" : "=r"(t5) : "r"(t6));
-        asm volatile("addiu %0,%1,%%lo(D_01d5a974)" : "=r"(t4) : "r"(t7));
-        asm volatile("sb %0,2(%1)" : : "r"(prio), "r"(t5) : "memory");
-        asm volatile("sh %0,4(%1)" : : "r"(prio), "r"(t4) : "memory");
-        asm volatile("sh %0,%%lo(D_01d5a974)(%1)" : : "r"(prio), "r"(t7) : "memory");
-        asm volatile("sb %0,%%lo(D_01d5a970)(%1)" : : "r"(prio), "r"(t6) : "memory");
-        asm volatile("sb %0,1(%1)" : : "r"(prio), "r"(t5) : "memory");
-        asm volatile("sh %0,2(%1)" : : "r"(prio), "r"(t4) : "memory");
+        u32 t4, t5, t6, t7;
+        asm volatile("lui %2,%%hi(D_01d5a970)\n\t"
+                     "lui %3,%%hi(D_01d5a974)\n\t"
+                     "addiu %1,%2,%%lo(D_01d5a970)\n\t"
+                     "addiu %0,%3,%%lo(D_01d5a974)\n\t"
+                     "sb %4,2(%1)\n\t"
+                     "sh %4,4(%0)\n\t"
+                     "sh %4,%%lo(D_01d5a974)(%3)\n\t"
+                     "sb %4,%%lo(D_01d5a970)(%2)\n\t"
+                     "sb %4,1(%1)\n\t"
+                     "sh %4,2(%0)"
+                     : "=&r"(t4), "=&r"(t5), "=&r"(t6), "=&r"(t7) : "r"(prio) : "memory");
     }
     struct NoTail { ~NoTail() {} } nt;
     if (prio == 0xffff && init == 0) {

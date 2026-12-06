@@ -1014,8 +1014,9 @@ void func_001731e0(u32* a0) {
 
 // ---- 00173258 gap
 namespace g00173258 {
+struct BdObjV { u8 pad_0[0x70]; s32 f_70; };
 void func_00173258(BD_VALUE* bd) asm("func_00173258");
-void func_00173258(BD_VALUE* bd) { bd->i = *(s32*)((u8*)bd[0].p + 112) == 3; }
+void func_00173258(BD_VALUE* bd) { bd->i = ((BdObjV*)bd[0].p)->f_70 == 3; }
 }  // namespace g00173258
 
 // ---- 00173270 from src/anon/batch_w2.cpp
@@ -2063,7 +2064,8 @@ void func_001746a0(BD_VALUE* bd) {}
 void func_001746a8(BD_VALUE* bd) asm("func_001746a8");
 void func_001746a8(BD_VALUE* bd) {}
 void func_001746b0(BD_VALUE* bd) asm("func_001746b0");
-void func_001746b0(BD_VALUE* bd) { bd->i = *(s32*)((u8*)bd[0].p + 8); }
+struct BdObj8V { u32 f_0; u32 f_4; s32 f_8; };
+void func_001746b0(BD_VALUE* bd) { bd->i = ((BdObj8V*)bd[0].p)->f_8; }
 void func_001746c0(BD_VALUE* bd) asm("func_001746c0");
 void func_001746c0(BD_VALUE* bd) {}
 }  // namespace g001746a0

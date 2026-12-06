@@ -790,7 +790,8 @@ struct QV {
     }
 } __attribute__((aligned(16)));
 void gap_002e85c0(u32* v) asm("gap_002e85c0");
-void gap_002e85c0(u32* v) { v[0] = ~*(u32*)(v[0] + 20) != 0; }
+struct Gap2e85c0V { u8 p0[20]; u32 f_14; };
+void gap_002e85c0(u32* v) { v[0] = ~((Gap2e85c0V*)v[0])->f_14 != 0; }
 extern QV D_01e2bf80 asm("D_01e2bf80");
 void gap_002e85d8(u32* v) asm("gap_002e85d8");
 void gap_002e85d8(u32* v) {

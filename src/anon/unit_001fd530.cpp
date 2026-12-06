@@ -69,7 +69,7 @@ void pppDrawMdlTs2Draw(u8* base, Ent1fd368* e, Ctx1fd368* c)
         if (!h1) r.flags |= 8;
     }
     if (!(m->flags & 2)) r.flags |= 16;
-    *(u16*)((u8*)&r + 8) = m->tex;  // only the raw form matches here (r.tex / *(u16*)&r.tex reschedule the stores)
+    *&r.tex = m->tex;  // *& store: a plain r.tex store (or *(u16*)&r.tex) reschedules the stores
     g = ppp_cur_pobj;
     r.b10 = 0;
     r.w28 = 0;
@@ -247,7 +247,7 @@ void func_001fd948(u8* base, Arg1* a, Arg2* b) {
     }
     if (a->b12) prm.w68 = base + b->off[2] + 0xa0; else prm.w68 = 0;
     Sys2* g;
-    *(u16*)((u8*)&prm + 8) = ((u16*)h)[0x16 / 2];  // only the raw form matches here
+    *&prm.h8 = ((u16*)h)[0x16 / 2];  // *& store: a plain prm.h8 store reschedules
     g = ppp_cur_pobj;
     prm.w28 = 0;
     prm.b10 = 0;
@@ -315,9 +315,9 @@ void func_001fdb90(u8* base, Arg1* a, Arg2* b) {
         sceVu0MulMatrix(&m, ppp_view_matrix, ppp_cur_pobj->a16);
     }
     if (a->b14) prm.w68 = base + b->off[2] + 0xa0; else prm.w68 = 0;
-    // w28 through a cast (no field info, like the h8 store) and first: retail stores it before h8.
-    *(s32*)((u8*)&prm + 28) = 0;
-    *(u16*)((u8*)&prm + 8) = a->h8;
+    // w28 through *& (no field info, like the h8 store) and first: retail stores it before h8.
+    *&prm.w28 = 0;
+    *&prm.h8 = a->h8;
     g = ppp_cur_pobj;
     prm.b10 = 0;
     prm.w56 = g->w144;

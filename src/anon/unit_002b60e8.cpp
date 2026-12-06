@@ -6,6 +6,7 @@
 // 002b60e8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n002b60e8 {
 extern u32 D_0035f660 asm("D_0035f660");
+struct Slot8V { u32 f_0; u32 f_4; };
 /*TARGET 002b60e8*/
 void slot8_store_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16slot8_store_pairjjjjjjjj");
 void slot8_store_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // slot8_store_pair
@@ -13,7 +14,7 @@ void slot8_store_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
     u32 base = *(u32*)&D_0035f660;
     *(u32*)(off + base) = a2;
     u32 base2 = *(u32*)&D_0035f660;
-    *(u32*)(off + base2 + 4) = a3;
+    ((Slot8V*)(off + base2))->f_4 = a3;
 }
 }  // namespace n002b60e8
 

@@ -60,10 +60,11 @@ struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 static inline void cpq(void* d, const void* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
+struct SphereV { f32 x, y, z, w; f32 radius; };
 static inline void sphere_box(f32* box, const u8* s) {
     Vec4 v;
     if ((void*)&v != s) cpq(&v, s);
-    f32 r = *(f32*)(s + 16);
+    f32 r = ((const SphereV*)s)->radius;
     box[0] = v.x - r;
     box[1] = v.y - r;
     box[2] = v.z - r;

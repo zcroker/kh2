@@ -332,11 +332,12 @@ void dk__LockOn__init(void) {
 
 // ---- 0013e808 from src/anon/auto80_199_queue.cpp
 namespace n0013e808 {
+struct Vtbl { u32 f_0; u32 f_4; u32 f_8; u32 f_c; u32 f_10; };
 void dk__LockOn__exit(void) asm("_Z16dk__LockOn__exitv");
 void dk__LockOn__exit(void) {
     u32 p = D_003486a0;
     if (p != 0) {
-        ((void (*)(u32))(*(u32*)(*(u32*)p + 16)))(p);
+        ((void (*)(u32))(((Vtbl*)*(u32*)p)->f_10))(p);
         D_003486a0 = 0;
     }
 
@@ -346,7 +347,7 @@ void dk__LockOn__exit(void) {
 L0013e84c:
         if (s1 != s0) {
             s0 = s0 - 896;
-            ((void (*)(u32))(*(u32*)(*(u32*)s0 + 12)))(s0);
+            ((void (*)(u32))(((Vtbl*)*(u32*)s0)->f_c))(s0);
             goto L0013e84c;
         }
 

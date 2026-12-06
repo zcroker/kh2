@@ -160,11 +160,12 @@ extern u8* D_00352668 asm("D_00352668");
 u8* func_001c16f0(void*, void*) asm("func_001c16f0");
 void YS__PRIZEEFFECT__get(void*, void*, s32) asm("YS__PRIZEEFFECT__get");
 void PrizeTrGetAll(void* o) asm("_ZN2YS8PRIZE_TR6GetAllEPNS_6BTLOBJE");
+struct PrizeNodeV { u8 pad_0[0x48]; s32 f_48; };
 void PrizeTrGetAll(void* o) {
     if (!D_00352668) return;
     u8* n = 0;
     while ((n = func_001c16f0(*(void**)(D_00352668 + 2548), n))) {
-        if (*(s32*)(n + 72) == 0) YS__PRIZEEFFECT__get(n, o, 0);
+        if (((PrizeNodeV*)n)->f_48 == 0) YS__PRIZEEFFECT__get(n, o, 0);
     }
 }
 }  // namespace n001d29c8
@@ -310,13 +311,14 @@ void YS__ACTION_LM_DOLPHIN__control(void* a0, Obj1d2* o) {
 
 // ---- 001d2e28 from src/anon/tiny_auto80_queue.cpp
 namespace n001d2e28 {
+struct PrefPlayerV { u8 pad_0[0xec]; f32 f_ec; };
 extern u8 ys_pref_player asm("ys_pref_player");
 void kn__MotionPrototype0__calcLimitValue(u32, u32, f32, f32) asm("_Z36kn__MotionPrototype0__calcLimitValuejjff");
 void* YS__ACTION_LM_DOLPHIN__calc_movement(void* a0, u32 a1, u32 a2) asm("_Z36YS__ACTION_LM_DOLPHIN__calc_movementPvjj");
 void* YS__ACTION_LM_DOLPHIN__calc_movement(void* a0, u32 a1, u32 a2) {
     (void)a1;
     u8* t6 = *(u8**)&ys_pref_player;
-    f32 f12 = *(f32*)(t6 + 236);
+    f32 f12 = ((PrefPlayerV*)t6)->f_ec;
     kn__MotionPrototype0__calcLimitValue(a0, a2, f12, f12);
     return a0;
 }

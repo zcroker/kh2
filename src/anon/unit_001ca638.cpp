@@ -109,6 +109,7 @@ void prize_drop_by_counts(u32 a0, u8* cnt)
 
 // ---- 001ca830 from src/anon/auto80_199_queue.cpp
 namespace n001ca830 {
+struct PrizeV { u8 pad_0[0x14]; u8 f_14; u8 pad_15[0x13]; u32 f_28; };
 void prize_try_collect(u32, u8* a1) asm("_Z17prize_try_collectjPh");
 extern u32 ys_player asm("ys_player");
 void prize_try_collect(u32, u8* a1) {
@@ -116,14 +117,14 @@ void prize_try_collect(u32, u8* a1) {
     if (YS__OBJ__is_exist(s0) == 0) {
         return;
     }
-    if ((*(u32*)(a1 + 40) & 1u) == 0) {
+    if ((((PrizeV*)a1)->f_28 & 1u) == 0) {
         return;
     }
     if (((u32(*)(u32, u32, f32, f32))YS__PRIZEEFFECT__can_get)((u32)a1, s0, 0.0f, 0.0f) == 0) {
         return;
     }
     YS__PRIZEEFFECT__get(a1, s0, 0);
-    func_001d86a0(D_0036e128[(u32)*(u8*)(a1 + 20)], 0);
+    func_001d86a0(D_0036e128[(u32)((PrizeV*)a1)->f_14], 0);
 }
 }  // namespace n001ca830
 

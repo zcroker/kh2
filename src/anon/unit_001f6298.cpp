@@ -227,9 +227,10 @@ void pppKeBornRnd4(void *owner, W2426Prm *prm, W2426Ctx *c)
 
 // 001f6630 (gap, written for the unit)
 namespace n001f6630 {
+struct PppWorkV { u8 pad_0[0xa0]; s16 f_a0; };
 void func_001f6630(u8* self, u8* t) asm("func_001f6630");
 void func_001f6630(u8* self, u8* t) {
-    *(s16*)(self + **(s32**)(t + 12) + 0xa0) = 0;
+    ((PppWorkV*)(self + **(s32**)(t + 12)))->f_a0 = 0;
 }
 }  // namespace n001f6630
 
@@ -291,7 +292,7 @@ void pppKeBornRnd5(u8* base, A1f* a1, u8* a2) asm("pppKeBornRnd5");
 void pppKeBornRnd5(u8* base, A1f* a1, u8* a2) {
     if (D_01d9eab4) return;
     if (ppp_stop) return;
-    if (*(u64*)(ppp_part_mng + 168) & 0x000000ff0000ff00ULL) return;
+    if (((n001f6298::W2426Mgr*)ppp_part_mng)->flags & 0x000000ff0000ff00ULL) return;
     if (!a1->b13) return;
     S1f* s = (S1f*)(base + **(u32**)(a2 + 12) + 160);
     if (s->cnt == 0) {

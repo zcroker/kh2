@@ -871,6 +871,7 @@ static inline f32 vlen(const Vq& a) {
 // ---- 002d56a0
 u8* func_0016bc20p(u32, s32, s32) asm("YS__OBJ__search_collision");
 Vq* func_0016c028v(u32) asm("YS__OBJ__get_pos");
+struct CollV { u8 p0[16]; s16 f_10; };
 /*TARGET 002d56a0*/
 s32 Ti__MGOarashiPlayer__is_contact_piglet_ready(u8* p) asm("Ti__MGOarashiPlayer__is_contact_piglet_ready");
 s32 Ti__MGOarashiPlayer__is_contact_piglet_ready(u8* p) {
@@ -878,7 +879,7 @@ s32 Ti__MGOarashiPlayer__is_contact_piglet_ready(u8* p) {
     Vq* pos = (Vq*)s->pos;
     if (!s->field_c1c) return 0;
     u8* v = func_0016bc20p(s->field_c1c, 5, -1);
-    f32 rad = *(s16*)(v + 16);
+    f32 rad = ((CollV*)v)->f_10;
     Vq* q = func_0016c028v(s->field_c1c);
     f32 l = vlen(vsub(*pos, *q));
     return l < rad ? 1 : 0;

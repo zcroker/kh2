@@ -161,6 +161,7 @@ void cmability_split_type_index(s32, s32*, s32*) asm("cmability_split_type_index
 u8* func_00281180(s32, s32) asm("func_00281180");
 u8* YS__ITEM_TABLE__Get(u16) asm("YS__ITEM_TABLE__Get");
 s32 kn__FriendSaveRam__item2index(u16) asm("kn__FriendSaveRam__item2index");
+struct FriendSaveV { u8 p0[0xf5]; u8 f_f5; };
 /*TARGET 00279860*/
 void Tz__CmAbility__GetFriendAbilityAI(void) asm("Tz__CmAbility__GetFriendAbilityAI");
 void Tz__CmAbility__GetFriendAbilityAI(void) {
@@ -185,7 +186,7 @@ void Tz__CmAbility__GetFriendAbilityAI(void) {
         for (i = 0; i < (s8)cm_ability_work[7]; i++) {
             if (YS__ITEM_TABLE__Get(((n002793b0::Tbl*)cm_ability_work)->e[i].id)[6] == 2) {
                 v = kn__FriendSaveRam__item2index(((n002793b0::Tbl*)cm_ability_work)->e[i].id);
-                ((n002793b0::Tbl*)cm_ability_work)->e[i].x12 = *(u8*)(v + base + 0xf5);
+                ((n002793b0::Tbl*)cm_ability_work)->e[i].x12 = ((FriendSaveV*)(v + base))->f_f5;
             }
         }
     }

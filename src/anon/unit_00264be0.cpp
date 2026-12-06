@@ -152,7 +152,7 @@ s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00287bc0() asm("func_00287bc0");
 void menu_pad_mask_add(s32) asm("menu_pad_mask_add");
 void func_00287c30() asm("func_00287c30");
-void func_0028af18(s32, s32) asm("func_0028af18");
+s32 func_0028af18(s32, s32) asm("func_0028af18");
 s32 func_00289310(s32) asm("func_00289310");
 void func_00287c90(s32) asm("func_00287c90");
 s32 Tz__MenuBase__PadSE(s32, s32, s32, void*, s32) asm("Tz__MenuBase__PadSE");
@@ -211,18 +211,8 @@ void Tz__CmStat__CtrlHelp(void) {
         } else {
             cmstat_leave_list_all();
             func_00287c30();
-            register s32 t asm("$2") = func_00287bc0();
-            s32 n;
-            {
-                /* sched2 tie: gcc puts li a1 in the jal delay slot; the original keeps n's copy there. */
-                u32 g = camp_menu_list_sel;
-                register u32 a0 asm("$4") = g;
-                register u32 a1 asm("$5") = 0x73;
-                asm volatile(".set noreorder\n\tjal func_0028af18\n\tmove %0,%1\n\t.set reorder"
-                             : "=r"(n) : "r"(t), "r"(a0), "r"(a1)
-                             : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13",
-                               "$14", "$15", "$24", "$25", "$31", "hi", "lo", "memory");
-            }
+            s32 n = func_00287bc0();
+            func_0028af18(camp_menu_list_sel, 0x73);
             func_0028af18(camp_menu_sub_sel, 0x73);
             func_0028f7e8(1);
             if (n == 23) Tz__CmStat__SetupTop(0);

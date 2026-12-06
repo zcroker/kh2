@@ -353,6 +353,7 @@ u32 clock_get_saved_play_time(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace dk { // method 0014cbe0
 u32 func_001058e8(...) asm("func_001058e8");
 u32 dk__Clock__vCountToHMSMS(...) asm("dk__Clock__vCountToHMSMS");
+struct ClockSysV { u8 pad_0[0x2444]; u32 f_2444; };
 /*TARGET 0014cbe0*/
 u32 Clock::getPlayTimeToHMSMS(u32& a0, u32& a1, u32& a2, u32& a3) {
     u32 s0 = (u32)&a0;
@@ -360,7 +361,7 @@ u32 Clock::getPlayTimeToHMSMS(u32& a0, u32& a1, u32& a2, u32& a3) {
     u32 s2 = (u32)&a2;
     u32 s3 = (u32)&a3;
     u32 v0 = func_001058e8();
-    return dk__Clock__vCountToHMSMS(*(u32*)(v0 + 9284), s0, s1, s2, s3);
+    return dk__Clock__vCountToHMSMS(((ClockSysV*)v0)->f_2444, s0, s1, s2, s3);
 }
 }  // dk
 

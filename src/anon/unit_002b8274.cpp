@@ -237,11 +237,12 @@ u32 voice_stream_fade(u32 a, u32 b, u32 c) {
 // 002b8a70 (was src/anon/batch_w55_O0.cpp)
 namespace n002b8a70 {
 void ssl_voice_stop(u8*) asm("ssl_voice_stop");
+struct VoiceStrmV { u32 f_0; };
 /*TARGET 002b8a70*/
 void voice_stream_stop(u8* p) asm("voice_stream_stop");
 void voice_stream_stop(u8* p) {
     ssl_voice_stop(p + 0x8000);
-    *(u32*)(p + 0x48000) = 0;
+    ((VoiceStrmV*)(p + 0x48000))->f_0 = 0;
 }
 }  // namespace n002b8a70
 

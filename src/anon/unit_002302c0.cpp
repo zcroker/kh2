@@ -246,14 +246,15 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 struct E230878 { u8* a; u8* b; };
 union U230878 { E230878* p; s32 i; };
 extern U230878 D_0035dce8_878 asm("D_0035dce8");
+struct SplPtV { u8 p0[4]; s16 f_4; };
 /*TARGET 00230878*/
 void sa__EVENT__set_spline_point_data_set(u8* q) asm("sa__EVENT__set_spline_point_data_set");
 void sa__EVENT__set_spline_point_data_set(u8* q) {
     s32 i;
-    s16 id = *(s16*)(q + 4);
+    s16 id = ((SplPtV*)q)->f_4;
     for (i = 0; i < 64; i++) {
         E230878* e = (E230878*)((i << 3) + (u32)D_0035dce8_878.p);
-        if (e->a && *(s16*)(e->a + 4) == id) {
+        if (e->a && ((SplPtV*)e->a)->f_4 == id) {
             e->b = q;
             return;
         }

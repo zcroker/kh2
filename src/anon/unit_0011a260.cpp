@@ -101,6 +101,7 @@ void kn__Peterpan__deletingDtor(void** p) {
 
 // ---- 0011a378 gap: script callback (table 0x3477d8), same body as 0x11a7f0
 namespace n0011a378 {
+struct ScriptArg { u8 pad_0[0x20]; u32 f_20; };
 void func_00188170(u32, u32) asm("func_00188170");
 u32 func_0011a378(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) asm("func_0011a378");
 u32 func_0011a378(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) {
@@ -116,7 +117,7 @@ u32 func_0011a378(u8* a0, u8* a1, u32* a2, u32* a3, u32 a4) {
     }
 
     u32 p = ((KnFriendPersonality*)a0)->obj;
-    func_00188170(p + 0x300, *(u32*)(a1 + 0x20));
+    func_00188170(p + 0x300, ((ScriptArg*)a1)->f_20);
     return 1;
 }
 }  // namespace n0011a378

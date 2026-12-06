@@ -472,7 +472,9 @@ void dk__OctCollFile__selectPolygon(Tree* t, s32 n, void* box, u16* cnt, s32 arg
     TItem* it = &t->items[i];
     if (it->on && cmp_halfword_triples(it, box)) {
       s32 end = it->hi;
-      for (s32 j = it->lo; j < end; j++) {
+      s32 j = it->lo;
+      if (j < end)
+      for (; j < end; j++) {
         TLeaf* lf = &t->leafs[j];
         s32* f = &t->flags[lf->idx];
         if (okf(t, f)) {
@@ -487,7 +489,6 @@ void dk__OctCollFile__selectPolygon(Tree* t, s32 n, void* box, u16* cnt, s32 arg
       }
     }
   }
-  asm("" : : "r"(nd));
   s16* c = nd->child;
   s32 m;
   for (m = 0; m < 8; m++) {
@@ -495,7 +496,6 @@ void dk__OctCollFile__selectPolygon(Tree* t, s32 n, void* box, u16* cnt, s32 arg
     if (k == -1) return;
     dk__OctCollFile__selectPolygon(t, k, box, cnt, arg);
   }
-    asm("" : : "r"(ne));
 }
 }  // namespace n00141c38
 

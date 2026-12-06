@@ -7,6 +7,8 @@
 
 // ---- 001c9ea0 gap: vtable 0x351f40 slot 0
 namespace n001c9ea0 {
+struct PrefPartyV { u32 f_0; f32 f_4; };
+struct ObjF28V { u8 pad_0[0x28]; f32 f_28; };
 extern u8* D_00351f34 asm("D_00351f34");
 u8* YS__PREF__Party(s32) asm("YS__PREF__Party");
 void func_001c9ea0(void* self, u8* o) asm("func_001c9ea0");
@@ -16,7 +18,7 @@ void func_001c9ea0(void* self, u8* o) {
         p = YS__PREF__Party(54);
         D_00351f34 = p;
     }
-    *(f32*)(o + 40) = *(f32*)(p + 4);
+    ((ObjF28V*)o)->f_28 = ((PrefPartyV*)p)->f_4;
 }
 }  // namespace n001c9ea0
 

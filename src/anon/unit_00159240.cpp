@@ -101,8 +101,9 @@ void camera_probe_vertical(Q16* out, Q16* in) {
     if (!dk__Octree__intersectLineCamera(&seg, out, &x, &y)) *out = *in;
 }
 
+struct PadStateV { u8 pad_0[8]; u64 f_8; };
 void lightcyclecamera_toggle_view(u8* p) {
-    if (*(u64*)(p + 8) & 0x400000) {
+    if (((PadStateV*)p)->f_8 & 0x400000) {
         if (!dk__Camera__isCrossFade()) {
             D_0034aa08 ^= 1;
             to_161f48_arg1(12.0f);
@@ -154,9 +155,10 @@ void dk__LightCycleCamera__update(Cam159368* c)
 
 
 
+struct CameraCtlV { u8 pad_0[0x40]; u32 f_40; };
 void func_00159700(void) {
     D_0034aa08 = 0;
-    *(u32*)((u8*)func_00140df0() + 64) = 5;
+    ((CameraCtlV*)func_00140df0())->f_40 = 5;
 }
 
 }

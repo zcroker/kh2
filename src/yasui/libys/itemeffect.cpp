@@ -32,6 +32,7 @@ s32 YS__OBJ__is_exist(void*);
 u32 YS__PARTY__GetByPart(u32);
 void YS__MICKEY__recov_elixir(OBJ*);
 u8* func_00177860(void*);
+struct ItemFriendInfo { u8 pad_0x0[0x50]; u16 f_50; };  // record returned by func_00177860 (YsFriendInfo)
 s32 YS__ITEM__Use(u32, u32, s32, s32);
 void YS__BATTLE_REPORT__IncrementFriendRecov(void);
 s32 func_00176e78(OBJ*, u32, u32);
@@ -109,7 +110,7 @@ void ITEM_EFFECT::end(void) {
     if (kind == 4) { YS__MICKEY__recov_elixir(obj); id = 0; return; }
     s32 pri = 100;
     void* o = (void*)YS__PARTY__GetByPart(kind);
-    if (YS__OBJ__is_exist(o)) pri = *(u16*)(func_00177860(o) + 80) + 100;
+    if (YS__OBJ__is_exist(o)) pri = ((ItemFriendInfo*)func_00177860(o))->f_50 + 100;
     if (YS__ITEM__Use(id, target, kind, pri) && kind == 1) YS__BATTLE_REPORT__IncrementFriendRecov();
     id = 0;
 }

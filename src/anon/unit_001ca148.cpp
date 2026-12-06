@@ -2,6 +2,7 @@
 // .rodata at 0x36e0d0. Built with -fno-strict-aliasing (old copy from a _nsa file).
 
 #include "../common/types.h"
+#include "../yasui/libys/obj_obj.h"
 
 // ---- 001ca148 from src/anon/batch_w1719_nsa.cpp
 namespace n001ca148 {
@@ -90,12 +91,12 @@ W1719Vec YS__OBJ__get_lightcycle_movement(f32 width, W1719Obj* a, W1719Obj* b) {
 namespace n001ca448 {
 int YS__ACTION_LIGHTCYCLE__IsRun(u8* p) asm("YS__ACTION_LIGHTCYCLE__IsRun");
 int YS__ACTION_LIGHTCYCLE__IsRun(u8* p) {                      
-    switch (*(s32*)(p + 340)) {
+    switch (((YsObj*)p)->motion_id) {
     case 16:
     case 44:
         return 0;
     case 161: {
-        u32 m = *(u32*)(p + 1416) & 0x80;
+        u32 m = ((YsObj*)p)->flags_588 & 0x80;
         return m == 0;
     }
     default:

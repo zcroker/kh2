@@ -36,6 +36,7 @@ void func_001395f8(u8*) asm("func_001395f8");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c10(u8*, s32) asm("func_00138c10");
+struct Ent271900V { u8 p0[3808]; s32 f_ee0; };
 /*TARGET 00271900*/
 // Builds the 18 menu tiles: a base sprite plus two overlays per tile, laid out
 // two per row.
@@ -76,7 +77,7 @@ void Tz__CmCustom__CreateTopList(void) {
         func_00138c68(r, x, y);
         func_00139620(r);
         func_001395f8(r);
-        *(s32*)(e + 3808) = 1;
+        ((Ent271900V*)e)->f_ee0 = 1;
         e += 436;
     } while (i < 18);
 }

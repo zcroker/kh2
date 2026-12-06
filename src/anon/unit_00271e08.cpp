@@ -1245,6 +1245,7 @@ s32 Tz__CmCustom__isTakeOff(void)
 
 // 00273c40 (was src/anon/auto80_199_queue.cpp)
 namespace n00273c40 {
+struct CmCustomWorkV { u8 p0[3]; u8 f_3; };
 /*TARGET 00273c40*/
 /*NOSYM*/
 void func_00273c40(s32 a0);
@@ -1265,7 +1266,7 @@ void func_00273c40(s32 a0) {
         b[244] = (u8)a0;
     }
 
-    *(u8*)(cm_custom_work + 3) = b[244];
+    ((CmCustomWorkV*)cm_custom_work)->f_3 = b[244];
 }
 }  // namespace n00273c40
 

@@ -25,7 +25,7 @@ void pppKeShpTail3X(u8* obj, PPrm* prm, PWork* wk)
     if (ppp_stop != 0) return;
     if (ppp_part_mng->flags & 0xff0000ff00ULL) return;
     t = (Trail*)(obj + *wk->ofs + 160);
-    if (*(s32*)(obj + 12) == 0 && obj[157] == 0) {
+    if (((PObj*)obj)->frame == 0 && obj[157] == 0) {
         if (prm->local) { sceVu0ApplyMatrix(&tmp, D_01d9e6f0, (Vq*)(ppp_cur_pobj + 64)); tmp.w = 1.0f; }
         else { sceVu0CopyVector(&tmp, (Vq*)(ppp_cur_pobj + 64)); tmp.w = 1.0f; }
         { Vq* p = t->q; for (i = 28; i > 0; i--) { sceVu0CopyVector(p, &tmp); p++; } }
@@ -42,7 +42,7 @@ void pppKeShpTail3X(u8* obj, PPrm* prm, PWork* wk)
     t->r[4].y += t->r[5].y; t->r[1].y += t->r[4].y;
     t->r[4].z += t->r[5].z; t->r[1].z += t->r[4].z;
     t->r[4].w += t->r[5].w; t->r[1].w += t->r[4].w;
-    if (*(s32*)(obj + 12) != prm->frame) return;
+    if (((PObj*)obj)->frame != prm->frame) return;
     t->r[0].x += prm->d[0].x;
     t->r[0].y += prm->d[0].y;
     t->r[0].z += prm->d[0].z;

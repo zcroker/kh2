@@ -132,6 +132,7 @@ void Tz__JmAlbum__Init(void) {
 
 // 00297d78 (was src/anon/auto80_199_queue.cpp)
 namespace n00297d78 {
+struct VtblV { u32 f_0; u32 f_4; };
 /*TARGET 00297d78*/
 void Tz__JmAlbum__Exit(void) asm("_Z17Tz__JmAlbum__Exitv");
 void Tz__JmAlbum__Exit(void) {
@@ -141,7 +142,7 @@ void Tz__JmAlbum__Exit(void) {
     }
     if (D_0035f59c != 0) {
         u32 p = D_0035f59c;
-        ((void (*)(u32))(*(u32*)(*(u32*)p + 4)))(p);
+        ((void (*)(u32))(((VtblV*)*(u32*)p)->f_4))(p);
         D_0035f59c = 0;
     }
     D_0035f5a0 = -1;

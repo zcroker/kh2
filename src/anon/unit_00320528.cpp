@@ -31,11 +31,14 @@ extern u8 D_003525a8[] asm("D_003525a8");
 extern u8 D_00352588[] asm("D_00352588");
 extern u8 ys_mission_gauge_vtable[] asm("ys_mission_gauge_vtable");
 extern u8 D_00352858[] asm("D_00352858");
+struct Word4_320 { u32 w0; u32 w4; };          // first two words of a YsMission2D, field_4 outside a union
+struct PtrWord4_320 { void* p0; void* p4; };   // the same, stored as pointers
 static inline void c320528_B(YsMission2D* p) { p->field_4 = 0; p->field_8 = 0; p->vt = ys_mission2d_vtable; func_00320400(p->sub_c); YS__MISSION2D__init(p, -1); }
 /*TARGET 00320528*/
 // Constructor: zeroes fields, builds the embedded sub-objects at +0xbc, +0xe8 (x3), +0x190 (x3), +0x22c and +0x260.
 // The +0x5c/+0x78/+0x94/+0xb0 and +0x22c members are pointer-typed (their alias set fixes the store order).
-// The +0xbc/+0x22c word stores through q stay raw: as struct fields they change the store order.
+// The +0xbc/+0x22c word stores at q + 4 go through plain two-word views (Word4_320, PtrWord4_320):
+// the union member YsMission2D::field_4 has another alias set and changes the store order.
 void __sti___11_mission_cpp_fcee223a(MissionObj320* p) asm("__sti___11_mission_cpp_fcee223a");
 void __sti___11_mission_cpp_fcee223a(MissionObj320* p) {
     p->field_4 = 0;
@@ -46,7 +49,7 @@ void __sti___11_mission_cpp_fcee223a(MissionObj320* p) {
     p->field_ac = 0;
     { u8* q = (u8*)&p->sub_bc;
     p->field_5c = 0;
-    *(u32*)(q + 4) = 0;
+    ((Word4_320*)q)->w4 = 0;
     p->field_78 = 0;
     p->sub_bc.vtbl = (u32)ys_mission2d_vtable;
     p->field_94 = 0;
@@ -58,7 +61,7 @@ void __sti___11_mission_cpp_fcee223a(MissionObj320* p) {
     { YsMissionGauge* q = p->m_190; s32 i = 2; do { c320528_B(q); q->vt = ys_mission_gauge_vtable; q->field_30 = 0; i--; q++; } while (i != -1); }
     u8* q;
     q = (u8*)&p->sub_22c;
-    p->sub_22c.field_8 = 0; *(void**)(q + 4) = 0; p->sub_22c.vt = ys_mission2d_vtable; func_00320400(p->sub_22c.sub_c); YS__MISSION2D__init(q, -1); p->sub_22c.vt = D_00352858;
+    p->sub_22c.field_8 = 0; ((PtrWord4_320*)q)->p4 = 0; p->sub_22c.vt = ys_mission2d_vtable; func_00320400(p->sub_22c.sub_c); YS__MISSION2D__init(q, -1); p->sub_22c.vt = D_00352858;
     q = p->sub_260;
     obj_ctor_3525c8(q);
     p->field_2d0 = 0;
