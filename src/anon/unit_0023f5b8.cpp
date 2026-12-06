@@ -1019,7 +1019,7 @@ struct W3800_Item {
 };
 void W3800_memset(void*, s32, u32) asm("_Z6memsetjjjj");
 s32 strlen(const char*) asm("strlen");
-void memcpy(void*, const void*, u32) asm("memcpy");
+void* memcpy(void*, const void*, u32) asm("memcpy");
 s32 Tz__MCard__GetSystemMode(void) asm("Tz__MCard__GetSystemMode");
 s32 W3800_GetGameLevel(W3800_SaveRam*) asm("_ZN7SAVERAM12GetGameLevelEPv");
 W3800_SaveRam* W3800_getSaveRam(void) asm("_Z10getSaveRamv");
@@ -1039,18 +1039,8 @@ void Tz__MCard__MakeTitle(char* buf, s32 slot)
 {
     W3800_SaveRam* save = &save_data;
     W3800_memset(buf, 0, 0x40);
-    s32 r = strlen(D_0035ec0c);
-    s32 len;
-    {
-        // Partial asm: argument pins plus a hand-written copy of the length so the
-        // copy into its saved fills the call's delay slot like the original.
-        register char* a0
- = buf;
-        s32 a2 = r;
-        asm("" : "+r"(a2) : "r"(a0));
-        asm("move %0,$2" : "=r"(len) : "r"(a0), "r"(a2));
-        memcpy(a0, D_0035ec0c, a2);
-    }
+    s32 len = strlen(D_0035ec0c);
+    memcpy(buf, D_0035ec0c, len);
     if (Tz__MCard__GetSystemMode() == 0) {
         memcpy(buf + len - 4, D_0035ec18[W3800_GetGameLevel(save)], 2);
         if (W3800_isGameComplete(W3800_getSaveRam())) {
