@@ -1302,21 +1302,14 @@ void sceVu0UnitMatrix(void*) asm("sceVu0UnitMatrix");
 extern U2_1eaee0 ppp_cur_pobj asm("ppp_cur_pobj");
 /*TARGET 001eaee0*/
 // Copies the owner's 3-float vector at +0xa0 into the global object's x/y/z (after sceVu0UnitMatrix on it).
-// Partial asm: the pointer to the vector is formed by one asm addiu pinned to t5 with a "memory"
-// clobber, so the float load comes first and the next global reload waits for it (closest C: 6 diffs,
-// t6/t7 swapped and ld s0/ra order).
 void pppMatrixLoc(s32 a0, s32 a1, u32** a2) asm("pppMatrixLoc");
 // Copies the owner's 3-float vector at +0xa0 into the global object's x/y/z (after sceVu0UnitMatrix on it).
-// Partial asm: the pointer to the vector is formed by one asm addiu pinned to t5 with a "memory"
-// clobber, so the float load comes first and the next global reload waits for it (closest C: 6 diffs,
-// t6/t7 swapped and ld s0/ra order).
+// The vector pointer is formed before the call, so it stays a separate register (t5) after it.
 void pppMatrixLoc(s32 a0, s32 a1, u32** a2) {
     u8* p = (u8*)(a0 + *((PppCmd*)a2)->offs);
+    f32* v = (f32*)(p + 160);
     sceVu0UnitMatrix((u8*)ppp_cur_pobj.p + 0x10);
-    f32 f = *(f32*)((PppPObj*)p)->work;
-    register f32* v asm("$13");
-    asm("addiu %0,%1,160" : "=r"(v) : "r"(p) : "memory");
-    ppp_cur_pobj.p->x = f;
+    ppp_cur_pobj.p->x = v[0];
     ppp_cur_pobj.p->y = v[1];
     ppp_cur_pobj.p->z = v[2];
 }
