@@ -48,6 +48,7 @@ void drawbuf_build_packets(Spr14d*) asm("_Z21drawbuf_build_packetsj");
 void drawbuf_send(Spr14d*) asm("_Z12drawbuf_sendj");
 
 static inline __attribute__((always_inline)) void gsInit14d() {
+    s32 timeout = 0;
     u64 pk[44];
     GsPkHdr14d hdr;
     pk[0] = 0x1000000000008015ULL;
@@ -75,8 +76,7 @@ static inline __attribute__((always_inline)) void gsInit14d() {
     hdr.flag = 0;
     hdr.data = pk;
     gif_dma_send_sync(&hdr);
-    register s32 a1 asm("$5") = 0; // pinned: the original sets a1 before a0
-    sceGsSyncPath(0, a1);
+    sceGsSyncPath(0, timeout);
 }
 // GS init packet, then two sprite objects drawn with a path sync after each.
 void dbuf_clear_both_frames(void) {
