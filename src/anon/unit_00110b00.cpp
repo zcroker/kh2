@@ -128,10 +128,14 @@ struct V110c90 {
         if (this != &o) asm volatile(".set noreorder\n\tlq $8, 0(%1)\n\tsq $8, 0(%0)\n\t.set reorder" : : "r"(this), "r"(&o) : "$8", "memory");
         return *this;
     }
+    static void sub(V110c90& r, const V110c90& a, const V110c90& b)
+    {
+        asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(&r), "r"(&a), "r"(&b) : "memory");
+    }
     V110c90 operator-(const V110c90& b) const
     {
         V110c90 r;
-        asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(&r), "r"(this), "r"(&b) : "memory");
+        sub(r, *this, b);
         return r;
     }
     f32 lengthSq() const
@@ -182,11 +186,14 @@ s32 kn__Friend__searchWarpPoint(O110c90* o)
     register Box110c90* pb asm("$23") = &b;
     s32 best = -1;
     V110c90 d;
+    V110c90* pd;
     if (o->flags & 0x8000) {
         V110c90 q = *f110c90_attach(kn_friend_party_chara);
         f32 bestDist = 0.0f;
-        for (s32 i = 0; i < 32; i++) {
-            d = w->pts[i] - p;
+        s32 i = 0;
+        pd = &d;
+        for (; i < 32; i++) {
+            *pd = w->pts[i] - p;
             b = box;
             b.lx += d.x;
             b.ly += d.y;
@@ -213,11 +220,14 @@ s32 kn__Friend__searchWarpPoint(O110c90* o)
         asm("" : "+r"(idx) : "r"(n), "r"(pts), "r"(four));
         idx += 28;
         idx += f110c90_rand(four);
-        // barrier keeps the sp+96 setup after the call; two asms delay the &31 after the &d setup
-        asm volatile(""); asm("" : "+r"(idx)); asm("" : "+r"(idx));
+        // barrier keeps the sp+96 setup after the call
+        asm volatile("");
+        V110c90 t; V110c90* pt = &t;
+        pd = &d;
         idx &= 31;
         for (; n < 11; n++) {
-            d = *(V110c90*)((idx << 4) + (u32)pts) - p;
+            V110c90::sub(*pt, *(V110c90*)((idx << 4) + (u32)pts), p);
+            *pd = *pt;
             b = box;
             b.lx += d.x;
             b.ly += d.y;
