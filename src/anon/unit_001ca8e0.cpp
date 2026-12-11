@@ -737,7 +737,7 @@ s32 func_001cb8a0(void* p) {
 }
 }  // namespace n001cb8a0
 
-// ---- 001cb8c0 from src/anon/batch_w3764_nsa.cpp
+// ---- 001cb8c0 from src/anon/batch_w3764_nsa.cpp (w4134: plain C, no pin/barrier)
 namespace n001cb8c0 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct VtA { u8 pad[0xa0]; V4* (*get)(void*); };
@@ -789,9 +789,6 @@ static inline __attribute__((always_inline)) f32 nrm(V4* v) {
 }
 s32 YS__PRIZEEFFECT_PO__phase_move_po08(S* o) asm("YS__PRIZEEFFECT_PO__phase_move_po08");
 s32 YS__PRIZEEFFECT_PO__phase_move_po08(S* o) {
-                                                                           
-                                                                   
-    register s32 d asm("$16");
     if (o->t >= o->f60) {
         o->fa0 += o->fa8 * dk_vsync_func_frame_time;
         o->fac += o->fb4 * dk_vsync_func_frame_time;
@@ -800,16 +797,13 @@ s32 YS__PRIZEEFFECT_PO__phase_move_po08(S* o) {
     o->v.x = cosf(a);
     o->v.y = sinf(a);
     *(s32*)&o->v.z = 0;
-    asm ("" : "=r"(d));
     scl(&o->v, o->fac);
-    asm ("" : : "r"(d));
     V4* q = &o->v70;
     add(&o->v, q);
     if (o->f68 < o->t) {
         if (YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(o)) {
             ObjA* c = func_002d1260();
-            V4* p = (V4*)((YsObjMatrix*)c->vt->get(c))->trans;
-            sub(q, p);
+            sub(q, (V4*)((YsObjMatrix*)c->vt->get(c))->trans);
             o->v70.w = nrm(q);
             o->t = D_00351fd8;
             o->state = (void*)func_001cb8a0;
