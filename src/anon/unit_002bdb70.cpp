@@ -103,11 +103,11 @@ static inline void Area_set(Area* a, u32 w, u32 ar, u32 e, u32 v)
     a->event = v;
     a->btl = v;
 }
-u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd, u32 a2, u32 a3) asm("_Z25worldmap__Libretto__parsejjjj");
-u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
+u32 worldmap__Libretto__parse(u32 self, LibCmd* cmd, u32 a2, u32 a3) asm("_Z25worldmap__Libretto__parsejjjj");
+u32 worldmap__Libretto__parse(u32 self, LibCmd* cmd, u32 a2, u32 a3)
 {
-    register LibCmd* cmd asm("$17") = cmd_;                                             
-    u32 task = self->owner->task;
+    // self is a u32 (mangled jjjj); case 0x100 reuses it as the loop index
+    u32 task = ((Libretto*)self)->owner->task;
     union {
         Vec4 v[2];
         Area area;
@@ -116,38 +116,36 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
     switch (cmd->id) {
     case 1: {
         MsgWidget* w = func_001050d8(44);
-        worldmap__MessageWidget__MessageWidget(w, self->flag, cmd->args[0]);
-        func_002edfa8(self->widgets, w);
+        worldmap__MessageWidget__MessageWidget(w, ((Libretto*)self)->flag, cmd->args[0]);
+        func_002edfa8(((Libretto*)self)->widgets, w);
         while (!func_002befa8(w)) {
             func_00102448(task, 0);
         }
-        menu__Widget__unlink(self->widgets, w);
+        menu__Widget__unlink(((Libretto*)self)->widgets, w);
         if (w) {
             ((void (*)(MsgWidget*))w->vt[1])(w);
         }
         break;
     }
-    case 0x100: {
-        s32 i;
+    case 0x100:
         if (cmd->count) {
-            i = 0;
+            self = 0;
             do {
-                i++;
-                YS__OBJENTRY__ReadRequest(((u32*)cmd)[i] | 0x40000000, -200, 30);
-            } while (i < cmd->count);
+                self++;
+                YS__OBJENTRY__ReadRequest(((u32*)cmd)[self] | 0x40000000, -200, 30);
+            } while ((s32)self < cmd->count);
         }
         break;
-    }
     case 0x101:
-        worldmap__Libretto__flush(self);
+        worldmap__Libretto__flush(((Libretto*)self));
         break;
     case 0x102: {
         u32 a = cmd->args[0];
-        func_002be020(self, a, cmd->args[1]);
+        func_002be020(((Libretto*)self), a, cmd->args[1]);
         break;
     }
     case 0x103:
-        worldmap__Libretto__startMotion(self, cmd->args[0], &cmd->args[1], cmd->count - 1);
+        worldmap__Libretto__startMotion(((Libretto*)self), cmd->args[0], &cmd->args[1], cmd->count - 1);
         break;
     case 0x104: {
         f32 t = cmd->f[6];
@@ -165,20 +163,20 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
         break;
     }
     case 0x105:
-        worldmap__Obj__checkStateAll(self);
+        worldmap__Obj__checkStateAll(((Libretto*)self));
         TASK__sleep_2(240.0f, task);
         worldmap__Obj__applyStateAll();
         SOUND__createSe(16008);
         TASK__sleep_2(90.0f, task);
         break;
     case 0x106:
-        func_002be520(self);
+        func_002be520(((Libretto*)self));
         break;
     case 0x107:
-        self->flag = 1;
+        ((Libretto*)self)->flag = 1;
         break;
     case 0x108:
-        worldmap__Libretto__playVoice(self, cmd->args[0]);
+        worldmap__Libretto__playVoice(((Libretto*)self), cmd->args[0]);
         break;
     case 0x109: {
         u32 id;
@@ -187,7 +185,7 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
         u.v[0].z = cmd->f[3];
         id = cmd->args[0];
         *(u32*)&u.v[0].w = 0;
-        entry_set_vec3(self, id, &u.v[0]);
+        entry_set_vec3(((Libretto*)self), id, &u.v[0]);
         break;
     }
     case 0x10a: {
@@ -197,7 +195,7 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
         u.v[0].z = cmd->f[3];
         id = cmd->args[0];
         *(u32*)&u.v[0].w = 0;
-        entry_set_vec4(self, id, &u.v[0]);
+        entry_set_vec4(((Libretto*)self), id, &u.v[0]);
         break;
     }
     case 0x10b: {
@@ -211,7 +209,7 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
         break;
     }
     case 0x10d:
-        worldmap__Libretto__leaveObj(self, cmd->args[0]);
+        worldmap__Libretto__leaveObj(((Libretto*)self), cmd->args[0]);
         break;
     case 0x10e: {
         Area_set(&u.area, cmd->args[0], cmd->args[1], 0, 0xffff);
@@ -224,13 +222,13 @@ u32 worldmap__Libretto__parse(Libretto* self, LibCmd* cmd_, u32 a2, u32 a3)
         break;
     }
     case 0x110:
-        worldmap__Libretto__gotoHb(self);
+        worldmap__Libretto__gotoHb(((Libretto*)self));
         break;
     case 0x111:
-        worldmap__Libretto__pushMotion(self, cmd->args[0], &cmd->args[1], cmd->count - 1);
+        worldmap__Libretto__pushMotion(((Libretto*)self), cmd->args[0], &cmd->args[1], cmd->count - 1);
         break;
     case 0x112:
-        func_002be148(self);
+        func_002be148(((Libretto*)self));
         break;
     case 0x113:
         worldmap__Obj__applyStateAll();
