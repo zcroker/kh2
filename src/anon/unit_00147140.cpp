@@ -638,62 +638,43 @@ inline W3701Mtx::W3701Mtx(const W3701Mtx& o) {
                      : : "r"(this), "r"(&o) : "$8", "$9", "$10", "$11", "memory");
     }
 extern "C" void memcpy64(void*, const void*);   // sceVu0CopyMatrix
-struct W3701F2 { f32 v[2]; };
-struct W3701I3 { s32 v[3]; };
-struct W3701DI { u64 d; s32 i; };
-struct W3701I5 { s32 v[5]; };
-struct W3701U64 { u64 v; };
-struct W3701S32 { s32 v; };
 struct W3701Mtx2 {
     f32 m[4][4];
 } __attribute__((aligned(16)));
+// 12-byte block at 88 (ld + lw); a union, so the two halves may alias each other.
+union W3701DU { u64 d; s32 w[3]; } __attribute__((packed));
 void W3701_projDtor(void*) asm("_ZN2kn10ProjectionD1Ev");
 struct W3701Proj {
     W3701Mtx view;
     f32 f64;
-    f32 fov[2];
+    s32 fov[2];
     s32 i76[3];
-    u64 d88;
-    s32 i96;
+    W3701DU du __attribute__((aligned(8)));
     f32 f100, f104, f108, f112, f116, f120;
     W3701Mtx2 m128;
     W3701Mtx2 m192;
-    inline W3701Proj(const W3701Proj& o, void* mgr) __attribute__((always_inline));
+    inline W3701Proj(const W3701Proj& o) __attribute__((always_inline));
     ~W3701Proj() { W3701_projDtor(this); }
 };
 
-inline W3701Proj::W3701Proj(const W3701Proj& o, void* mgr) : view(o.view) {
-        // Scalar part of the copy, loads in the original's order.
-        register s32 b76 asm("$14"), b80 asm("$13"), b84 asm("$12");
-        register u32 a68 asm("$8"), a72 asm("$9");
-        register u64 d asm("$11");
-        register s32 i asm("$10");
-        register f32 c120 asm("$f6"), a64 asm("$f5");
-        register f32 c100 asm("$f0"), c104 asm("$f1"), c108 asm("$f2"), c112 asm("$f3"), c116 asm("$f4");
-        void* q1;
-        void* q0;
-        const W3701Proj* op = &o;
-        asm volatile("lw %0, 76(%1)" : "=r"(b76) : "r"(op));
-        asm volatile("addiu %0, %1, 160" : "=r"(q1) : "r"(mgr));
-        asm volatile("lw %0, 80(%1)" : "=r"(b80) : "r"(op));
-        asm volatile("addiu %0, $sp, 256" : "=r"(q0));
-        asm volatile("lw %0, 84(%1)" : "=r"(b84) : "r"(op));
-        asm volatile("lw %0, 68(%1)" : "=r"(a68) : "r"(op));
-        asm volatile("lw %0, 72(%1)" : "=r"(a72) : "r"(op));
-        asm volatile("ld %0, 88(%1)" : "=r"(d) : "r"(op));
-        asm volatile("lw %0, 96(%1)" : "=r"(i) : "r"(op));
-        asm volatile("lwc1 %0, 120(%1)" : "=f"(c120) : "r"(op));
-        asm volatile("lwc1 %0, 64(%1)" : "=f"(a64) : "r"(op));
-        asm volatile("lwc1 %0, 100(%1)" : "=f"(c100) : "r"(op));
-        asm volatile("lwc1 %0, 104(%1)" : "=f"(c104) : "r"(op));
-        asm volatile("lwc1 %0, 108(%1)" : "=f"(c108) : "r"(op));
-        asm volatile("lwc1 %0, 112(%1)" : "=f"(c112) : "r"(op));
-        asm volatile("lwc1 %0, 116(%1)" : "=f"(c116) : "r"(op));
-        f64 = a64; ((u32*)fov)[0] = a68; ((u32*)fov)[1] = a72; i76[0] = b76; i76[1] = b80; i76[2] = b84;
-        d88 = d; i96 = i; f100 = c100; f104 = c104; f108 = c108; f112 = c112; f116 = c116; f120 = c120;
-        memcpy64(q0, q1);
-        memcpy64(m192.m, o.m192.m);
-    }
+inline W3701Proj::W3701Proj(const W3701Proj& o) : view(o.view) {
+    f64 = o.f64;
+    fov[0] = o.fov[0];
+    fov[1] = o.fov[1];
+    i76[0] = o.i76[0];
+    i76[1] = o.i76[1];
+    i76[2] = o.i76[2];
+    du.d = o.du.d;
+    du.w[2] = o.du.w[2];
+    f100 = o.f100;
+    f104 = o.f104;
+    f108 = o.f108;
+    f112 = o.f112;
+    f116 = o.f116;
+    f120 = o.f120;
+    memcpy64(m128.m, o.m128.m);
+    memcpy64(m192.m, o.m192.m);
+}
 struct W3701Box { f32 x0, y0, z0, x1, y1, z1; };
 struct W3701Ob {
     s32 id;             // 0
@@ -769,7 +750,7 @@ void dk__OctDrawFile__drawModelBase(W3701Mgr* m, W3701Ob* o)
             M.r[0].w = 0.0f;
             M.r[1].w = 0.0f;
             M.r[2].w = 0.0f;
-            W3701Proj cam(m->proj, m);
+            W3701Proj cam(m->proj);
             kn__Projection__setScreenZ(&cam, s);
             kn__Projection__calcMatrix(&cam);
             *pp = *pt;
