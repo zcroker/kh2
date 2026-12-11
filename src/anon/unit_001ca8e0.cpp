@@ -963,7 +963,7 @@ struct QWord {
 } __attribute__((aligned(16)));
 struct Mtx { QWord r[4]; };
 struct Obj { u8 pad[16]; void* fn; u8 pad2[20]; s32 flags; };
-static inline void MulMV(QWord* r, const Mtx* m, const QWord* v)
+static inline void MulMV(const Mtx* m, const QWord* v, QWord* r)
 {
     asm volatile("lqc2 $vf5, 0(%2)\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 16(%1)\n\tlqc2 $vf3, 32(%1)\n\tlqc2 $vf4, 48(%1)\n\t"
         "vmulax.wxyz ACC, $vf1, $vf5x\n\tvmadday.wxyz ACC, $vf2, $vf5y\n\tvmaddaz.wxyz ACC, $vf3, $vf5z\n\tvmaddw.wxyz $vf5, $vf4, $vf5w\n\tsqc2 $vf5, 0(%0)"
@@ -974,9 +974,10 @@ static inline void VAdd(QWord* r, const QWord* a, const QWord* b)
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"
         : : "r"(r), "r"(a), "r"(b) : "memory");
 }
-static inline void SetV(QWord* d, f32 x, f32 y, f32 z, f32 w)
+static inline QWord* SetV(QWord* d, f32 x, f32 y, f32 z, f32 w)
 {
     d->x = x; d->y = y; d->z = z; d->w = w;
+    return d;
 }
 extern s32 D_00351fe4 asm("D_00351fe4");
 extern s32 ti_mini_game_current asm("ti_mini_game_current");
@@ -992,23 +993,16 @@ Obj* YS__PRIZE_PO__Appear(QWord* p, void* rot, s32 i) {
     Obj* r = 0;
     if (D_00351fe4) {
         Mtx m;
-                                                                       
-        register s32 k asm("$17");
-        asm("" : "=r"(k));
         fmatrix_set_identity(&m);
         func_0011b7b0(&m, rot);
         QWord t;
         QWord v;
-        SetV(&v, 0.0f, -func_001ca8e0(i), 0.0f, 0.0f);
-        MulMV(&t, &m, &v);
+        MulMV(&m, SetV(&v, 0.0f, -func_001ca8e0(i), 0.0f, 0.0f), &t);
         VAdd(&v, p, &t);
         Obj* o = YS__PRIZE_PO__appear(D_00351fe4, &D_0036e180[i], &v, 0);
         o->fn = (void*)D_001cab08;
         o->flags |= 1;
-        if (ti_mini_game_current && func_002ceb08() == 2) {
-            asm("" : : "r"(k));
-            o->flags |= 2;
-        }
+        if (ti_mini_game_current && func_002ceb08() == 2) o->flags |= 2;
         r = o;
     }
     return r;
