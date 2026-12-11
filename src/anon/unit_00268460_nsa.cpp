@@ -2,6 +2,9 @@
 // "nine" holds the 9 of both cnt < 9 and mode == 9 (permuter find, team w4038); with it the cmove n = cnt lands after func_00257130 like retail.
 #include "../common/types.h"
 extern "C" {
+// Layout/sprite object view (built by func_0028d980): fields touched in this unit.
+struct Lay268460 { u8 pad0[0x198]; s32 field_198; u8 pad19c[0x14]; s32 field_1b0; void* field_1b4; };
+struct Res268460 { u8 pad0[0x28]; s32 field_28; };
 extern s32 D_0035f010;
 extern s32 D_0035f0ec;
 extern s32 D_0035f3d4;
@@ -124,7 +127,7 @@ void func_00268460(void) {
     six += (s32)ep;
 #define ent ((u8*)six)
     func_0028d980(info, id + 1, D_0035ef68, D_0035ef64, D_0035f03c, func_00257140(func_00257158(*(u16*)ent, ent[2], ent[3] != 0)), -1, -1, 0);
-    *(s32*)(info + 408) = tab + slot * 80 + 16;
+    ((Lay268460*)info)->field_198 = tab + slot * 80 + 16;
     func_0028dcc0(info, title);
     func_00139620(info);
     func_001395f8(info);
@@ -139,7 +142,7 @@ void func_00268460(void) {
         s32 r0 = func_0023aa38(q);
         func_00288e08(D_0035f01c, i, 0, h);
         func_00139620(o);
-        *(void**)(o + 436) = (void*)func_0026a9f8;
+        ((Lay268460*)o)->field_1b4 = (void*)func_0026a9f8;
         func_0028dcc0(func_002891b8(D_0035f01c, i), base);
         func_0028d8c0(row, id + 2, D_0035ef68, D_0035ef64, D_0035f03c, D_0035ef6c, -1, 0);
         func_0028dcc0(row, o);
@@ -157,7 +160,7 @@ void func_00268460(void) {
             func_00139620(w);
             func_0028dcc0(w, base);
             func_001395f8(w);
-            *(s32*)(p + 0xee0) = 2;
+            ((Lay268460*)w)->field_1b0 = 2;
         }
     }
     n = 8;
@@ -165,7 +168,7 @@ void func_00268460(void) {
     if (lt9) n = cnt;
     u8* t = func_0023f1b0(D_0035f03c);
     s32 y = D_0035ef64;
-    s32 b = func_00236ca8(*(s32*)(t + 0x28), y);
+    s32 b = func_00236ca8(((Res268460*)t)->field_28, y);
     func_0028bae0(D_0035f04c, id, a, b, func_002570f0(), cnt, n, base, 0);
     id = D_0035f3d4;
     u8* help = base + 0xb350;

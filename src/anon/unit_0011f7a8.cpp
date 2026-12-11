@@ -48,6 +48,12 @@ struct Obj11f7a8 { u8 pad0[4]; Mdl11f7a8* mdl; u8 pad8[4]; u32 flags; };
 struct Draw11f7a8 { u32 flags; u8 pad4[3]; u8 b7; u8 pad8[28]; u8* tex; };
 struct Gif11f7a8 { u64 nloop : 15; u64 eop : 1; u64 : 30; u64 pre : 1; u64 prim : 11; u64 flg : 2; u64 nreg : 4; };
 struct Pkt11f7a8 { union { Gif11f7a8 tag; u32 lo; }; u8 pad[72]; M11f7a8 m; };
+// Texture container view (tx): counts and offsets of its sub-tables.
+struct TexHdr11f7a8 { u8 pad0[0xc]; s32 nImg; s32 mapOfs; s32 imgOfs; s32 grpOfs; };
+// 0x90-byte image packet (BITBLTBUF at 0x20) and 0xA0-byte group packet (TEX0 at 0x70, CLAMP at 0x80).
+struct Img11f7a8 { u8 pad0[0x20]; u64 bitbltbuf; };
+struct TGrp11f7a8 { u8 pad0[0x70]; u64 tex0; u8 pad78[8]; u64 clamp; };
+#define TXH(t) ((TexHdr11f7a8*)(t))
 struct Grp11f7a8 { s32 n; s32 off; };
 extern Grp11f7a8 D_003a99f0[] asm("D_003a99f0");
 s32 func_0010ae90(void) asm("kn__VU1Draw__getContext");
@@ -128,14 +134,14 @@ s32 func_0011f7a8(Obj11f7a8* obj, M11f7a8* mtx, Draw11f7a8* d, u8* pflags, s32 a
         q->r[3] = sm->r[2];
     }
     if (tx) {
-        tb = tx + *(s32*)(tx + 0x14);
+        tb = tx + TXH(tx)->imgOfs;
         if (func_00109788(dc, tb)) func_00109708(dc);
         i = 0;
         func_00133078(a5, D_003a99f0, 0xF000, m->nGrp, func_00132018(tx));
-        for (; i < *(s32*)(tx + 0xc); i++) {
+        for (; i < TXH(tx)->nImg; i++) {
             s32 isz = 0x90;
             s32 n = D_003a99f0[i].n;
-            { s32 k = (tx + *(s32*)(tx + 0x10))[i] * isz; k += 0x90; tb = tx + (*(s32*)(tx + 0x14) + k); }
+            { s32 k = (tx + TXH(tx)->mapOfs)[i] * isz; k += 0x90; tb = tx + (TXH(tx)->imgOfs + k); }
             s32* e = n ? (s32*)((u8*)D_003a99f0 + D_003a99f0[i].off) : 0;
             if (e && n > 0) {
                 s32 o = i * 0xA0;
@@ -144,14 +150,14 @@ s32 func_0011f7a8(Obj11f7a8* obj, M11f7a8* mtx, Draw11f7a8* d, u8* pflags, s32 a
                 do {
                     s32 h = *e;
                     if (func_00132d90(h, 0)) {
-                        u8* r = tx + (*(s32*)(tx + 0x18) + o);
+                        u8* r = tx + (TXH(tx)->grpOfs + o);
                         u8* r0 = func_00132c98(h);
                         s32 r1 = func_00132cd0(h);
                         s32 r2 = func_00132d00(h);
                         s32 r3 = func_00132d30(h);
                         s32 r4 = func_00132d60(h);
                         s32 r5 = func_00132d90(h, 0);
-                        func_001097e8(r0, (s32)((*(u64*)(tb + 0x20) & 0x3fffULL << 32) >> 32), (s32)((*(u64*)(r + 0x70) & 0xfc000ULL) >> 14), r1, r2, r3, r4, (s32)((*(u64*)(r + 0x70) & mpsm) >> 20), r5);
+                        func_001097e8(r0, (s32)((((Img11f7a8*)tb)->bitbltbuf & 0x3fffULL << 32) >> 32), (s32)((((TGrp11f7a8*)r)->tex0 & 0xfc000ULL) >> 14), r1, r2, r3, r4, (s32)((((TGrp11f7a8*)r)->tex0 & mpsm) >> 20), r5);
                     } else {
                         gp->n--;
                         if (n >= 2) {
@@ -189,12 +195,12 @@ s32 func_0011f7a8(Obj11f7a8* obj, M11f7a8* mtx, Draw11f7a8* d, u8* pflags, s32 a
             u8 sub = p->sub;
             s32 sc;
             if (sub && tx && (sc = func_00132390(a5, 0, 2, -1, sub - 1))) {
-                u8* r = tx + (*(s32*)(tx + 0x18) + p->grp * 0xA0);
-                u64 cm = *(u64*)(r + 0x80) & 3;
+                u8* r = tx + (TXH(tx)->grpOfs + p->grp * 0xA0);
+                u64 cm = ((TGrp11f7a8*)r)->clamp & 3;
                 if (cm == 0 || cm == 3) {
                     st.flags |= 2;
-                    st.w8 = func_001333f8(sc, (s32)((*(u64*)(r + 0x80) >> 4) & 0x3FF) + 1, func_0010aed8((s32)((*(u64*)(r + 0x70) >> 26) & 0xF)));
-                    st.wc = func_001334a8(sc, (s32)((*(u64*)(r + 0x80) >> 24) & 0x3FF) + 1, func_0010aed8((s32)((*(u64*)(r + 0x70) >> 30) & 0xF)));
+                    st.w8 = func_001333f8(sc, (s32)((((TGrp11f7a8*)r)->clamp >> 4) & 0x3FF) + 1, func_0010aed8((s32)((((TGrp11f7a8*)r)->tex0 >> 26) & 0xF)));
+                    st.wc = func_001334a8(sc, (s32)((((TGrp11f7a8*)r)->clamp >> 24) & 0x3FF) + 1, func_0010aed8((s32)((((TGrp11f7a8*)r)->tex0 >> 30) & 0xF)));
                 }
             }
         }
@@ -204,10 +210,10 @@ s32 func_0011f7a8(Obj11f7a8* obj, M11f7a8* mtx, Draw11f7a8* d, u8* pflags, s32 a
         if (changed.c || ((st.flags & 0x20) && tx && m->part[i].grp != lastGrp)) {
             func_001093c8(dc, st.flags, 0, st.w4, st.w8, st.wc);
             if ((st.flags & 0x20) && tx) {
-                u8* r = tx + (*(s32*)(tx + 0x18) + m->part[i].grp * 0xA0);
-                u32 tw = func_0010aed8((s32)((*(u64*)(r + 0x70) >> 26) & 0xF));
-                u32 th = func_0010aed8((s32)((*(u64*)(r + 0x70) >> 30) & 0xF));
-                u64 cl = *(u64*)(r + 0x80);
+                u8* r = tx + (TXH(tx)->grpOfs + m->part[i].grp * 0xA0);
+                u32 tw = func_0010aed8((s32)((((TGrp11f7a8*)r)->tex0 >> 26) & 0xF));
+                u32 th = func_0010aed8((s32)((((TGrp11f7a8*)r)->tex0 >> 30) & 0xF));
+                u64 cl = ((TGrp11f7a8*)r)->clamp;
                 u32 x0, y0, x1, y1;
                 if ((cl & 3) == 0 || (cl & 3) == 3) {
                     x1 = (s32)((cl >> 4) & 0x3FF);
@@ -232,7 +238,7 @@ s32 func_0011f7a8(Obj11f7a8* obj, M11f7a8* mtx, Draw11f7a8* d, u8* pflags, s32 a
         }
         if (tx) {
             Part11f7a8* p = &((Part11f7a8*)(i * sizeof(Part11f7a8) + (u32)m))[2];
-            u8* tb2; { s32 k = ((tx + *(s32*)(tx + 0x10))[p->grp] + 1) * 0x90; tb2 = tx + (*(s32*)(tx + 0x14) + k); }
+            u8* tb2; { s32 k = ((tx + TXH(tx)->mapOfs)[p->grp] + 1) * 0x90; tb2 = tx + (TXH(tx)->imgOfs + k); }
             s64 c0 = func_00109788(dc, tb2) != 0; s32 chg = c0;
             Grp11f7a8* g = &D_003a99f0[p->grp];
             s32 n = g->n;
@@ -247,7 +253,7 @@ s32 func_0011f7a8(Obj11f7a8* obj, M11f7a8* mtx, Draw11f7a8* d, u8* pflags, s32 a
             }
             Part11f7a8* p2 = &((Part11f7a8*)(i * sizeof(Part11f7a8) + (u32)m))[2];
             if (p2->grp != lastGrp) {
-                func_00133c60(dc, tx + (*(s32*)(tx + 0x18) + p2->grp * 0xA0), 0, 0, 0);
+                func_00133c60(dc, tx + (TXH(tx)->grpOfs + p2->grp * 0xA0), 0, 0, 0);
                 lastGrp = p2->grp;
             } else if (chg) {
                 func_00109690(dc);
