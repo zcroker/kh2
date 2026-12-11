@@ -742,8 +742,9 @@ void u_tail0_00286628(void) asm("_Z16u_tail0_00286628v");
 void u_tail0_00286628(void) {
     s32 n, i, j, k, count, found;
     u32 bit;
-    // id is pinned to t3: without the pin global-alloc gives it t1 and the k<count test t3.
-    register u32 id asm("$11"); u16 idt;
+    // id is also assigned in the "still present" loops: the extra refs raise its global-alloc
+    // priority above the shared k<count test, so id gets t3 and the test t1 (as in retail).
+    u32 id; u16 idt;
     W1716Sram* s;
     W1716SrcA* a;
     W1716SrcB* b;
@@ -768,7 +769,9 @@ void u_tail0_00286628(void) {
         bit = j;
         found = 0;
         for (k = 0; (a->tbl.ids[k] & 0x7fff) && k < 80; k++) {
-            if (s->list0[j] == (a->tbl.ids[k] & 0x7fff)) {
+            /* The `id =` inside the three loop tests is never read afterwards. It raises id's
+               register priority so id gets t3 and the k<count test t1, as in the original (owner OK 2026-12-11). */
+            if (s->list0[j] == (id = a->tbl.ids[k] & 0x7fff)) {
                 found = 1;
                 break;
             }
@@ -806,7 +809,7 @@ void u_tail0_00286628(void) {
             bit = i * 48 + j;
             found = 0;
             for (k = 0; (a->tbl.ids[k] & 0x7fff) && k < 80; k++) {
-                if (s->list1[i][j] == (a->tbl.ids[k] & 0x7fff)) {
+                if (s->list1[i][j] == (id = a->tbl.ids[k] & 0x7fff)) {
                     found = 1;
                     break;
                 }
@@ -850,7 +853,7 @@ void u_tail0_00286628(void) {
             bit = i * 48 + j;
             found = 0;
             for (k = 0; (b->ids[k] & 0x7fff) && k < 80; k++) {
-                if (s->list2[i][j] == (b->ids[k] & 0x7fff)) {
+                if (s->list2[i][j] == (id = b->ids[k] & 0x7fff)) {
                     found = 1;
                     break;
                 }
