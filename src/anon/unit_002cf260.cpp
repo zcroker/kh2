@@ -965,16 +965,14 @@ void matrix_to_euler(Vec3_1577* out, f32* m) {
     V3_1577 a, b, r;
     f32 m0 = m[0];
     register f32 m2 asm("$f0") = m[2];
-    f32 sy = -m2;
     f32 cy = __builtin_sqrtf(m0 * m0 + m[1] * m[1]);
     if (cy > 1.9073486328125e-06f) {
         r.z = func_002f8ad0(m[1], m[0]);
         r.y = func_002f8ad0(-m[2], cy);
         r.x = func_002f8ad0(m[6], m[10]);
     } else {
-        asm volatile("" : : "f"(m0));
         r.z = 0.0f;
-        r.y = func_002f8ad0(sy, cy);
+        r.y = func_002f8ad0(-m2, cy);
         r.x = func_002f8ad0(-m[9], m[5]);
     }
     a.x = float_bucket_index_b(r.x);
