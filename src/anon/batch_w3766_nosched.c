@@ -33,14 +33,12 @@ void sceGsSyncPath(s32, s32);
 #define DMA_TAG(T, id) do { u32 _k; asm volatile("sq $0, %0\n\tli %2, %3\n\tsw %2, %1" : "=m"((T).q), "=m"((T).w[0]), "=r"(_k) : "i"(id)); } while (0)
 #define DMA_TAG2(T, id, a) do { register u32 _k asm("$15"); asm volatile("sq $0, %0\n\tli %3, %4\n\tsw %3, %1\n\tsw %5, %2" : "=m"((T).q), "=m"((T).w[0]), "=m"((T).w[1]), "=r"(_k) : "i"(id), "r"(a)); } while (0)
 
-/* Partial asm (w3766): register pins for the chunk pointer (t6) and the countdown (t5),
- * plus a one-instruction addiu for the first chunk so it stays in the blez delay slot. */
+/* Partial asm (w3766, w4180): register pins for the chunk pointer (t6) and the countdown (t5). */
 static inline __attribute__((always_inline)) void fill_0020e2e8(u32 addr0, u16 dbp0, LoadImage* li, s32 n)
 {
     u16 dbp = dbp0;
     u32 addr = addr0;
-    register Chunk* c asm("$14");
-    asm("addiu %0, %1, 272" : "=r"(c) : "r"(li), "r"(addr));
+    register Chunk* c asm("$14") = (Chunk*)((u8*)li + 272);
     if (n > 0) { register s32 k asm("$13") = n; do {
         DMA_TAG(c->cnt, 0x10000003);
         c->tag[0] = (1UL << 60) | 0x8001;
