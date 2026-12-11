@@ -182,7 +182,7 @@ s32 func_0028b040(void*) asm("func_0028b040");
 s32 Tz__CmCustom__CurPos2CustomType(s32) asm("Tz__CmCustom__CurPos2CustomType");
 void func_0028af40(void*, s32) asm("func_0028af40");
 u32 func_0028af88(void*) asm("func_0028af88");
-void func_0028af18(void*, u32) asm("func_0028af18");
+s32 func_0028af18(void*, u32) asm("func_0028af18");
 void func_002713c8(void) asm("func_002713c8");
 void cmcustom_mark_cur_magic_seen(void) asm("cmcustom_mark_cur_magic_seen");
 void Tz__CmCustom__UpdateCustomList(void) asm("Tz__CmCustom__UpdateCustomList");
@@ -231,11 +231,8 @@ void Tz__CmCustom__SetupCustomList(void) {
         func_0028dcc0(lab, n);
         func_00139620(lab);
         func_001395f8(lab);
+        func_0028d8c0(box, id2, D_0035ef68, D_0035ef64, camp_menu_lay, D_0035ef6c, -1, 0);
         lab += 436;
-        { u32 c3c = camp_menu_lay; u32 c64 = D_0035ef64; asm volatile(""); u32 c6c = D_0035ef6c;
-u8* ra0; asm volatile("move %0,%1" : "=r"(ra0) : "r"(box));
-        func_0028d8c0(ra0, id2, D_0035ef68, c64, c3c, c6c, -1, 0);
-        }
         func_0028dcc0(box, n);
         func_00138c68(box, x, y);
         box += 408;
@@ -285,13 +282,13 @@ u8* ra0; asm volatile("move %0,%1" : "=r"(ra0) : "r"(box));
     s32 k = Tz__CmCustom__CurPos2CustomType(func_0028b040(camp_menu_list_sel));
     if (k) func_0028af40(camp_menu_list_sel, 512);
     h = -1;
-    { register u32 f asm("$2") = func_0028af88(camp_menu_list_sel) | 0xc000; asm("" : "+r"(f)); func_0028af18(camp_menu_list_sel, f); }
+    u32 f = func_0028af88(camp_menu_list_sel); f |= 0xc000; func_0028af18(camp_menu_list_sel, f);
     func_002713c8();
     cmcustom_mark_cur_magic_seen();
     Tz__CmCustom__UpdateCustomList();
     if ((k == 2 && Tz__CmTutorial__isDrawType(0)) || (k == 1 && Tz__CmTutorial__isDrawType(1))) {
         h = 0xcbdd;
-        { register u32 f asm("$2") = func_0028af88(camp_menu_list_sel) | 0x400; asm("" : "+r"(f)); func_0028af18(camp_menu_list_sel, f); }
+        f = func_0028af88(camp_menu_list_sel); f |= 0x400; func_0028af18(camp_menu_list_sel, f);
     }
     Tz__CmTop__CreatePadHelp(0xb61a, h, -1);
     func_00287cc0(0);
