@@ -127,7 +127,8 @@ void YS__MESSAGE__format_six_numbers(u8* msg) {
             k++;
         }
     }
-    message_format(msg, s_text, 256, s_num[0], s_num[1], s_num[2], s_num[3], s_num[4], s_num[5]);
+    char (*p)[8] = s_num;
+    message_format(msg, s_text, 256, p[0], p[1], p[2], p[3], p[4], p[5]);
 }
 
 static char s_path[40];
@@ -140,9 +141,9 @@ static inline const char* nm(s32 a) {
     }
     return func_00105ee8();
 }
+static inline void mk(const char* s, char* out) { sprintf(out, "msg/%s/%s.bar", D_0033caf4, s); }
 char* YS__MESSAGE__GetFilename(s32 a) {
-    register const char* s asm("$7") = nm(a);
-    sprintf(s_path, "msg/%s/%s.bar", D_0033caf4, s);
+    mk(nm(a), s_path);
     return s_path;
 }
 }

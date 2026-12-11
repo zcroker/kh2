@@ -493,7 +493,7 @@ src/yasui/libys/damage.cpp	0018c8b8	0018d050	.bss@01c60bf0,.rodata@0036cc28	-G0 
 src/anon/unit_0018d050.cpp	0018d050	0018f140	.rodata@0036ccc0	-G0 -g -fno-strict-aliasing
 src/anon/unit_0018f140.cpp	0018f140	001900d0	.data@0034ef30	-G0
 src/anon/unit_001900d0.cpp	001900d0	00191758	.rodata@0036cd18	-G0
-src/yasui/libys/message.cpp	00191f20	00193038	.bss@01c61970,.rodata@0036cd70	-G0
+src/yasui/libys/message.cpp	00191f20	00193038	.bss@01c61970,.rodata@0036cd70	-G0 -fno-expensive-optimizations
 src/anon/unit_00193038.cpp	00193038	00193608	.rodata@0036cec0	-G0 -g -fno-strict-aliasing
 src/anon/unit_00193be8.cpp	00193be8	00194790	.rodata@0036ced4	-G0
 src/anon/unit_00194790.cpp	00194790	00195c80	.rodata@0036d020	-G0 -fno-strict-aliasing
