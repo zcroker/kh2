@@ -19,7 +19,7 @@ src/sdk/sdk_asm_001002a0.s	001002a0	001002b0	-	-
 src/anon/unit_001002b0.cpp	001002b0	001003c8	-	-G0
 src/anon/unit_001056e8.cpp	001056e8	00105748	.data@0032bb28,.bss@003a7b60	-G0
 src/common/saveram.cpp	00105748	00105a10	.data@0032bb30	-G0
-src/anon/asm_0011f7a8.s	0011f7a8	00120520	-	-
+src/anon/unit_0011f7a8.cpp	0011f7a8	00120520	.rodata@0036a950	-G0 -fno-strict-aliasing
 src/anon/batch_w3960.s	00121cc8	00123138	-	-
 src/anon/batch_w3962.s	00125f78	00127a88	-	-
 src/anon/unit_00128040.cpp	00128040	00128480	.rodata@0036a9ec	-G0 -fno-strict-aliasing -fno-rerun-loop-opt
