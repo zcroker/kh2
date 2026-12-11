@@ -980,7 +980,11 @@ void Tz__HEFT__Init(void) {
     D_0035ed10 = v;
     memset(v, 0, 0x20);
     {
-        register Holder* hh asm("$15") = dk_obj2d_heap;
+        // Destination address taken before the allocation (as `D_0035ed04 = new (...) T[2]` does):
+        // its lui/addiu fill sched1 slots after memset, so the a2 load lands between the al and vt
+        // loads (t7 reused, no local-alloc fake-lifetime clash) and the two tail stores get t7/t6.
+        u8** dst = &D_0035ed04;
+        Holder* hh = dk_obj2d_heap;
         Alloc* al = hh->al;
         s32* p = (s32*)(*al->vt)(al, 820, 0);
         u8* base = (u8*)(p + 1);
@@ -996,12 +1000,9 @@ void Tz__HEFT__Init(void) {
             func_00239700(&((DkSprite*)q)->seq);
             q += 0x198;
         } while (i != m1);
-        D_0035ed04 = base;
+        *dst = base;
         D_0035ed14 = 0;
-        // Same call in both arms: the arms merge after reload, but until then the argument
-        // loads sit in their own blocks, so the two stores stay next to each other in the
-        // first scheduling pass and their address halves get two registers (t7, t6).
-        if (base) Tz__MenuCursor__SetPri(30026, -1); else Tz__MenuCursor__SetPri(30026, -1);
+        Tz__MenuCursor__SetPri(30026, -1);
     }
     TASK_MANAGER__create_thread(func_00103eb0()[1], 0, 2000, (void*)PauseThread_243, 0x1000);
 }
