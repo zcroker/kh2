@@ -1370,12 +1370,8 @@ s32 Tz__MCard__UpdateDirInfo(void) {
             if (len == 18 && strcmp(ent->fname + 0xf, D_003716d8) == 0) {
                 m_card_info->hasSystem = 1;
             } else if (len == 17) {
-                // The empty asm hides that c is a zero-extended byte, so the
-                // (u8) conversion for num2 keeps the original's andi 0xff.
-                s32 c = ((u8*)ent->fname)[0xf];
-                asm("" : "+r"(c));
-                if ((u32)(c - '0') < 10) {
-                    s32 idx = num2(c, ent->fname[0x10]);
+                if ((u8)(ent->fname[0xf] - '0') < 10) {
+                    s32 idx = num2(ent->fname[0xf], ent->fname[0x10]);
                     m_card_info->slot[idx].used.v = 1;
                     m_card_info->slot[idx].name = ent->name;
                 }
