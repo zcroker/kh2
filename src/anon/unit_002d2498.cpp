@@ -965,6 +965,8 @@ void YS__OBJ__start_pax(Act2d3*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 f32 fabsf(f32) asm("fabsf");
 /*TARGET 002d39c8*/
 void Ti__MGOarashiGimObj__exec_damage_self(Act2d3* a, Hit2d3* h) asm("Ti__MGOarashiGimObj__exec_damage_self");
+// get_target_pos wrapper that hands back its output pointer: the returned copies keep &pa in s0, &pb in s1
+static inline QW2d3* TP2d3(QW2d3* p, Act2d3* o) { YS__OBJ__get_target_pos(p, o); return p; }
 void Ti__MGOarashiGimObj__exec_damage_self(Act2d3* a, Hit2d3* h) {
     QW2d3 d, pa, pb;
     Act2d3* b = h->other;
@@ -977,14 +979,11 @@ void Ti__MGOarashiGimObj__exec_damage_self(Act2d3* a, Hit2d3* h) {
     if (hb == 0) return;
     if (hb < ha) return;
     if (!(a->f7f8 & 0x10)) YS__FADE__start(a->snd, 1.0f, 0.0f, 0.0f);
-    // s0 for &pa: local-alloc priority gives it to &pb otherwise (partial asm, see asm_review.tsv)
-    register QW2d3* ppa asm("$16");
-        ppa = &pa;
     YS__OBJ__start_pax(a, 0, 1, 0, 0);
     a->bb80 = 1;
-    YS__OBJ__get_target_pos(ppa, a);
-    YS__OBJ__get_target_pos(&pb, h->other);
-    asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&d), "r"(ppa), "r"(&pb) : "memory");
+    QW2d3* ra = TP2d3(&pa, a);
+    QW2d3* rb = TP2d3(&pb, h->other);
+    asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&d), "r"(ra), "r"(rb) : "memory");
     d.z = 0.0f;
     {
         f32 r;
