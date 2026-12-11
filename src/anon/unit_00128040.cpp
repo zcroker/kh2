@@ -1,7 +1,7 @@
 // Joint limit clamp 0x128040 (own unit: it needs -fno-rerun-loop-opt, which its neighbours do not take).
 // With a signed loop counter the soft-edge loop counts up as in retail only when loop.c does not run its
 // second pass (the second pass reverses it: li s0,2 / bgez). VU0 vector helpers are inline asm as in
-// the other kn vector code; the soft path pins base in $f2 and the two hoisted 0.0f in $f21/$f22.
+// the other kn vector code. One float local (len) is both the sphere length and the soft-box edge base.
 #include "../common/types.h"
 
 struct LVec {
@@ -65,6 +65,7 @@ f32 to_2f97c8(f32);
 extern "C" bool kn_motion_apply_joint_limit(void* ctx, Limit* lim, LVec* org, LVec* io) {
     bool hit = false;
     s32 i;
+    f32 len;
     LVec c;
     if (lim->kind != 0 && !lim->noOrigin) c = *org;
     else c.zero();
@@ -72,7 +73,7 @@ extern "C" bool kn_motion_apply_joint_limit(void* ctx, Limit* lim, LVec* org, LV
     d = *io - c;
     if (lim->kind == 1) {
         f32 r = lim->lo.x;
-        f32 len = d.length();
+        len = d.length();
         f32 nl = len; if (lim->soft == 0.0f) { if (r < len) { apply: d.normalize(); d.scale(nl); *io = c + d; hit = true; } } else { f32 over = len - (r - lim->margin); if (0.0f < over) { f32 e = to_2f97c8((lim->soft - 1.0f) * (over / lim->margin)); f32 t = lim->margin * (1.0f - e); nl = (r - lim->margin) + t; goto apply; } }
     } else {
         u8 en[6];
@@ -89,23 +90,23 @@ extern "C" bool kn_motion_apply_joint_limit(void* ctx, Limit* lim, LVec* org, LV
                 }
             }
         } else {
-register f32 z1 asm("$f21") = 0.0f; f32 z2 = z1; { f32* pc; f32* pio; i = 0; pio=&io->x; pc=&c.x;
+f32 z1 = 0.0f; f32 z2; { f32* pc; f32* pio; i = 0; z2 = z1; pio=&io->x; pc=&c.x;
 for (; i < 3; pio++, pc++, i++) {
-                register f32 base asm("$f2"); f32 k, m, ov, x;
+                f32 k, m, ov, x;
                 if (en[i * 2] && (m = lim->margin, x = d[i], z1 < (ov = lim->lo[i] + m - x))) { ov = ov / m; m = lim->soft; m = m - 1.0f; m = m * ov;
                     f32 e = to_2f97c8(m);
                     hit = true;
-                    base = lim->lo[i];
-                    base += lim->margin;
+                    len = lim->lo[i];
+                    len += lim->margin;
                     k = 1.0f - e;
                  } else if (en[i * 2 + 1] && (m = lim->margin, z2 < (ov = d[i] - (lim->hi[i] - m)))) { ov = ov / m; m = lim->soft; m = m - 1.0f; m = m * ov;
                     f32 e = to_2f97c8(m);
                     hit = true;
-                    base = lim->hi[i];
-                    base -= lim->margin;
+                    len = lim->hi[i];
+                    len -= lim->margin;
                     k = 1.0f - e;
                 } else  continue;
-                { f32 t = lim->margin * k; x = *pc; x += base; x += t; *pio = x; }
+                { f32 t = lim->margin * k; x = *pc; x += len; x += t; *pio = x; }
             }
         }
 }
