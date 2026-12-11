@@ -40,40 +40,27 @@ extern G1 D_0035f5dc asm("D_0035f5dc");
 extern u8 D_0035f5e0 asm("D_0035f5e0");
 extern S2a1d38 D_00374b60[] asm("D_00374b60");
 /*TARGET 002a1d38*/
-// Per-entry setup loop. Partial asm (step 4): the in-loop lui of jm_diagram_work is hand-written (pinned to t7,
-// ordered after p) so loop/cse2 do not hoist it and give it a register; the empty asm around the pre-loop
-// load keeps t6 busy so its high half lands in t7. No code is emitted by the empty asm statements.
 void Tz__JmDiagram__UpdateGra(void) asm("Tz__JmDiagram__UpdateGra");
-// Per-entry setup loop. Partial asm (step 4): the in-loop lui of jm_diagram_work is hand-written (pinned to t7,
-// ordered after p) so loop/cse2 do not hoist it and give it a register; the empty asm around the pre-loop
-// load keeps t6 busy so its high half lands in t7. No code is emitted by the empty asm statements.
+// Per-entry setup loop: plain for loop with indexed p/q (loop strength reduction builds the pointers).
 void Tz__JmDiagram__UpdateGra(void) {
     u8* w = func_002766d0();
     if (D_0035f5e0 == 0) return;
     if (func_00139d78(w + 0x4398)) return;
-    s32 i = 0;
     s32 k = D_0035f3d4 + 3;
     s32 m = func_0023c4b8(func_0023f1b0(jiminy_layout), 0);
-    s32 ph; asm("" : "=r"(ph));
-    T2a1d38* t = jm_diagram_work;
-    asm("" : : "r"(ph), "r"(t));
-    s32 idx = t->kind == 0x10;
-    if (t->n > 0) {
-        u8* p = w;
-        u8* q = w + 0xdca0;
-        do {
-            u8* o = p + 0x4398;
-            YI__IMAGE__Init(q, func_0023f988(D_0035f5dc.dc, jmdiagram_info3_entry(t->e[i++].id)[1]));
-            bool on = 1; *(bool*)(q + 400) = on;
-            dk__Sprite__create(o, k, m, q, D_00374b60[idx].a, 0);
-            q += 0x1a0;
-            ((DkSprite*)(p + 0x4398))->sq_num = D_00374b60[idx].c;
-            func_00139620(o);
-            ((DkSprite*)(p + 0x4398))->field_195 = 1;
-            ((DkSprite*)(p + 0x4398))->seq.flags.w |= 8;
-            func_0028dcc0(o, p + 0x1098);
-            u32 hi; asm("lui %0,%%hi(jm_diagram_work)" : "=r"(hi) : "r"(p)); t = *(T2a1d38**)(hi - 2604); p += 0x198;
-        } while (i < t->n);
+    s32 idx = jm_diagram_work->kind == 0x10;
+    for (s32 i = 0; i < jm_diagram_work->n; i++) {
+        u8* p = w + i * 0x198;
+        u8* q = w + 0xdca0 + i * 0x1a0;
+        u8* o = p + 0x4398;
+        YI__IMAGE__Init(q, func_0023f988(D_0035f5dc.dc, jmdiagram_info3_entry(jm_diagram_work->e[i].id)[1]));
+        bool on = 1; *(bool*)(q + 400) = on;
+        dk__Sprite__create(o, k, m, q, D_00374b60[idx].a, 0);
+        ((DkSprite*)(p + 0x4398))->sq_num = D_00374b60[idx].c;
+        func_00139620(o);
+        ((DkSprite*)(p + 0x4398))->field_195 = 1;
+        ((DkSprite*)(p + 0x4398))->seq.flags.w |= 8;
+        func_0028dcc0(o, p + 0x1098);
     }
 }
 }  // namespace n002a1d38
