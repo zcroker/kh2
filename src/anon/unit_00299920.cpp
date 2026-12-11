@@ -462,29 +462,30 @@ extern u32 D_003748f8 asm("D_003748f8");
 extern u32 D_003748fc asm("D_003748fc");
 extern u32 D_00374900 asm("D_00374900");
 extern u32 D_00374904 asm("D_00374904");
+static inline u32 rd(const u32* p) { return *p; }
 /*TARGET 0029a3e0*/
-// Partial asm: register pins (k1/c1 t7, one t6, spr0 s7), empty asm barriers keeping the original's serial
-// lui/lw order, and one hand-written lui so t6 holds the high half across the movz. See asm_review.tsv.
+// Partial: one register pin left (one t6). rd() reads make loop.c hoist the high halves (life 2), which
+// reload then rematerializes as the original's lui t6 before each load. See asm_review.tsv.
 void Tz__JmCollection__CreateGra(u8 flag) asm("Tz__JmCollection__CreateGra");
-// Partial asm: register pins (k1/c1 t7, one t6, spr0 s7), empty asm barriers keeping the original's serial
-// lui/lw order, and one hand-written lui so t6 holds the high half across the movz. See asm_review.tsv.
+// Partial: one register pin left (one t6). rd() reads make loop.c hoist the high halves (life 2), which
+// reload then rematerializes as the original's lui t6 before each load. See asm_review.tsv.
 void Tz__JmCollection__CreateGra(u8 flag) {
     Big3e0* b = func_002766d0();
     if (D_0035f5a8 && !D_0035f5a9) {
     s32 i;
     u8* base = D_0035f3d4 + 4;
     s32 x = func_0023aa18((u8*)b + 24);
-    s32 y = func_0023aa38((u8*)b + 24); register Spr3e0* s0 asm("$23")=b->spr;
+    s32 y = func_0023aa38((u8*)b + 24);
     Obj3e0* o = b->obj;
     for (i = 0; i < 2; i++, o++) {
-        register u32 k1 asm("$15") = D_003748f4; asm volatile(""); u32 k = D_003748f0;  register u32 hi asm("$14"); asm volatile("lui $14,%%hi(jiminy_layout)" : "=r"(hi)); if (i == 0) k = k1; asm volatile(""); u32 g = *(u32*)(hi - 3568);
+        u32 k1 = rd(&D_003748f4); u32 k0 = rd(&D_003748f0); if (i != 0) k1 = k0; u32 g = rd(&jiminy_layout); u32 k = k1;
         s32 sh = func_0023c4b8(func_0023f1b0(g), k);
         YI__IMAGE__Init(o, func_0023f988(D_0035f5a4, i));
         {register u8 one asm("$14") = 1; o->b400 = one;}
         u32 col;
         s32 c2;
         if (flag) {
-            register u32 c1 asm("$15") = D_00374900; asm volatile(""); u32 c0 = D_003748f8; col = i != 0 ? c0 : c1;
+            u32 c1 = rd(&D_00374900); u32 c0 = rd(&D_003748f8); col = i != 0 ? c0 : c1;
             if (i == 0) c2 = D_00374904; else c2 = D_003748fc;
         } else {
             if (i == 0) col = D_00374904; else col = D_003748fc;
@@ -498,8 +499,8 @@ void Tz__JmCollection__CreateGra(u8 flag) {
         sub->f184 |= 8;
         s->b405 = 1;
         if (i == 0) {
-            func_0028dcc0(s0, b);
-            func_00138c68(s0, x, y);
+            func_0028dcc0(b->spr, b);
+            func_00138c68(b->spr, x, y);
         } else {
             func_0028dcc0(s, (u8*)b + 816);
         }
