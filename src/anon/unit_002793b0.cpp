@@ -49,6 +49,7 @@ void Tz__CmAbility__GetFormAbilityInfo(void) {
     s32 idx = sel - 1;
     if (sel != 7) idx = sel;
     s32 row = idx - 1;
+    u8* rb = (u8*)(row * 96 + (u32)base);
     c = cm_ability_work->n;
     for (i = 0; i < 24; i++) {
         if (((u16*)(p + 8))[i] & 0x7FFF) {
@@ -61,16 +62,12 @@ void Tz__CmAbility__GetFormAbilityInfo(void) {
             case 3: cm_ability_work->e[c].col = 1; break;
             }
             cm_ability_work->e[c].x11 = 0;
-            // less-asm: %hi/%lo of cm_ability_work as asm so that the address is relocated; plain C
-            // reloads it with a different schedule (69-71 diffs). "memory" keeps the lw after the store.
-            Tbl* q = cm_ability_work; register u32 h asm("$14"); asm("lui %0,%%hi(cm_ability_work)" : "=r"(h) : "r"(q));
-            q->e[c].x12 = -1;
-            register Tbl* t asm("$15"); asm("lw %0,%%lo(cm_ability_work)(%1)" : "=r"(t) : "r"(h) : "memory");
+            cm_ability_work->e[c].x12 = -1;
             s32 k;
             for (k = 0; k < 48; k++) {
-                if (((Rows*)base)->r[row][k] == t->e[c].id) break;
+                if (((Rows*)rb)->r[0][k] == cm_ability_work->e[c].id) break;
             }
-            {s32 m; t->e[c].kind = k < 48 ? (m = -128, m = k | m, m) : -1;}
+            {s32 m; cm_ability_work->e[c].kind = k < 48 ? (m = -128, m = k | m, m) : -1;}
             c++;
         }
     }
