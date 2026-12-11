@@ -135,9 +135,9 @@ void Tz__CmAbility__GetAbilityInfo(void) {
     s32 sp0, sp4;
     u8* base = func_002859a0();
     s32 v;
-    s32 who;
     u16* src;
     s32 i, n, k;
+    s32 who;
     if (func_00287bc0() == 15) v = func_0028b040(camp_menu_list_sel);
     else v = func_002570a0(15);
     cmability_split_type_index(v, &sp0, &sp4);
@@ -156,7 +156,6 @@ void Tz__CmAbility__GetAbilityInfo(void) {
         if (sp0 != 0) {
             if (info[6] != 0) continue;
             if (!(src[2] >> 15)) continue;
-            asm("" ::: "memory");
         }
         cm_ability_work->e[n].id = src[2] & 0x7fff;
         cm_ability_work->e[n].hi = src[2] >> 15;
