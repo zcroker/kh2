@@ -1794,16 +1794,16 @@ void copy_2quads_and_ratio(f32* o, void* a, void* b, s32 n) {  // copy_2quads_an
 
 // 001c28f8 (from src/anon/batch_w3736_nsa.cpp)
 namespace n001c28f8 {
-struct G { f32 x, y, z, pad0; f32 ox, ry, oz, pad1; f32 sx, pad2, sz, pad3; s32 nx, ny, ix, iy; };
 struct V4 { f32 x, y, z, w; };
+struct G { V4 p; f32 ox, ry, oz, pad1; f32 sx, pad2, sz, pad3; s32 nx, ny, ix, iy; };
 extern u32 rand_state asm("rand_state");
 static inline f32 frand(f32 max) { rand_state = rand_state * 0x10dcd; return (f32)rand_state * 2.3283064e-10f * max; }
 s32 YS__MASSOBJ__APPEAR_ITER__exec(G* g, V4* o, u8 jit) asm("YS__MASSOBJ__APPEAR_ITER__exec");
 s32 YS__MASSOBJ__APPEAR_ITER__exec(G* g, V4* o, u8 jit) {
     if (g->iy >= g->ny) return 0;
-    f32 half = 0.5f; register f32 fiy asm("$f7") = (f32)g->iy; register f32 sz asm("$f4") = g->sz; f32 oz = g->oz;
-    f32 dx = g->sx * (f32)g->ix - g->ox * half; register f32 dz asm("$f2") = sz * fiy - oz * half; register f32 y asm("$f3") = g->y; f32 x=g->x+dx, z=g->z+dz;
-    o->w = 0; asm("" : "+f"(y) : "m"(o->w)); o->y = y; o->x = x; o->z = z;
+    f32 half = 0.5f; f32 fiy = (f32)g->iy; f32 sz = g->sz; f32 oz = g->oz;
+    f32 dx = g->sx * (f32)g->ix - g->ox * half; f32 dz = sz * fiy - oz * half; f32 y = g->p.y; f32 x=g->p.x+dx, z=g->p.z+dz;
+    o->w = 0; o->y = y; o->x = x; o->z = z;
     if (jit) {
         f32 r = frand(g->sx); f32 ry = g->ry; o->x += r;
         f32 r2 = frand(ry); f32 sz = g->sz; o->y -= r2;
