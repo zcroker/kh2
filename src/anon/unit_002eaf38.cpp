@@ -203,25 +203,18 @@ static inline __attribute__((always_inline)) f32 vlen(const V3* v) {
 V3* func_002cbed8r(V3*, void*) asm("func_002cbed8");
 V3* func_002eaf48r(V3*, u8*, s32) asm("Ts__ACTION_SKATEBOARDEDGE__Start");
 extern "C" void Ts__CheckEdge(u8* self) {
-
     if (skateboard_is_action_3d_or_33(self)) return;
     void* t = YS__UNIT_GROUP__Search(((TsSkateObj*)self)->field_b4c);
     if (!t) return;
     if (!YS__OBJ__set_path(self, -1, t)) return;
-    register void* m asm("$17") = ((TsSkateObj*)self)->path_vp;
+    void* m = ((TsSkateObj*)self)->path_vp;
     V3 d, B, A;
-    register V3* ta asm("$20") = &A; asm("" : "+r"(ta));
-    register V3* tb asm("$19") = &B;
     func_002cbec0(m, YS__OBJ__get_pos(self));
-    { void* mm = m;  func_002cbed8r(ta, mm); }
-    asm volatile("" : "+r"(tb));
-    vsub(ta, YS__OBJ__get_pos(self), tb);
-    d = *tb;
+    d = (func_002cbed8r(&A, m), vsub(&A, YS__OBJ__get_pos(self), &B), B);
     f32 len = vlen(&d);
-    asm("" : "+r"(ta));
-    func_002eaf48r(ta, self, 0);
-    vsub(ta, YS__OBJ__get_pos(self), tb);
-    d = *tb;
+    func_002eaf48r(&A, self, 0);
+    vsub(&A, YS__OBJ__get_pos(self), &B);
+    d = B;
     if (dpcmp(fptodp(len), 300.0) >= 0) return;
     if (!(300.0f < vlen(&d))) return;
     {
@@ -232,7 +225,6 @@ extern "C" void Ts__CheckEdge(u8* self) {
     func_00190128((B3*)tc);
     func_00190878((B3*)tc, e, 0);
     YS__PLAYER_COMMAND__override(o, 1, 523, (B3*)tc, 1, 100);
-    register int ph asm("$21"); asm volatile("" : "=r"(ph));
     }
 }
 }
