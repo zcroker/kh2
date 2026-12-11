@@ -30,8 +30,8 @@ It builds the current executable:
 | Measure | Progress |
 |---|---|
 | Functions that compile to the original bytes | **11,509 / 11,509 (100%)** |
-| Game code built from C/C++ source | **97.1%** |
-| Game code still kept as hand-copied assembly (`.s` files) | 2.9% (127 files) |
+| Game code built from C/C++ source | **97.2%** |
+| Game code still kept as hand-copied assembly (`.s` files) | 2.8% (126 files) |
 | Game data (tables, strings, constants) | taken from your own copy at build time (not in this repository) |
 | Functions with a real name | about 11,300 of 11,500 (about 95%) |
 

@@ -110,7 +110,7 @@ src/anon/unit_002c3638.cpp	002c3638	002c3c90	.rodata@00375564	-G0 -fno-strict-al
 src/taito/minigame_ctor.cpp	002ce958	002cea28	-	-G0 -fno-strict-aliasing
 src/anon/unit_002e2f08.cpp	002e2ed0	002e3f38	.data@00362f48,.bss@01e2be20,.rodata@00375f60	-G0
 src/anon/unit_002e3f58.cpp	002e3f38	002e5518	.rodata@00375f70	-G0 -fno-strict-aliasing
-src/anon/batch_w3957.s	002e5518	002e5f28	-	-
+src/anon/unit_002e5518.cpp	002e5518	002e5f28	.rodata@00376020	-G0 -fno-strict-aliasing -falign-jumps=1
 src/anon/unit_002e5f70.cpp	002e5f28	002e7658	.rodata@00376040	-G0 -g -fno-strict-aliasing
 src/anon/unit_002e1908.cpp	002e1908	002e2d18	.rodata@00375f08	-G0 -fno-strict-aliasing
 src/anon/unit_002e2d18.cpp	002e2d18	002e2ed0	.data@00362e70,.rodata@00375f50	-G0
