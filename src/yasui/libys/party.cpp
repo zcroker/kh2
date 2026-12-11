@@ -1391,11 +1391,13 @@ void YS__COLLISION__set(P*, u32, s32) asm("YS__COLLISION__set");
 f32 YS__PARTY__collision_offset_to_target(u32 a0, u32 a1, Vec* out) asm("YS__PARTY__collision_offset_to_target");
 f32 YS__PARTY__collision_offset_to_target(u32 a0, u32 a1, Vec* out) {
     P p[2];
-    Vec* b1 = &p[0].b;
-    Vec* b2 = &p[1].b;
     p[0].k = 0;
     YS__TARGET__make_collision(a1, &p[0]);
-    s32 c = YS__OBJ__search_collision(a0, 3, -1); P* q = &p[1]; asm("" : "+r"(q)); YS__COLLISION__set(q, a0, c);
+    P* q = &p[1];
+    s32 c = YS__OBJ__search_collision(a0, 3, -1);
+    Vec* b1 = &p[0].b;
+    Vec* b2 = &p[1].b;
+    YS__COLLISION__set(q, a0, c);
     *out = vsub(*b1, *b2);
     return p[0].y + p[1].y;
 }
