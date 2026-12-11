@@ -610,9 +610,15 @@ void memset(u32, s32, s32) asm("memset");
 void Tz__MenuCursor__SetPri(s32, s32) asm("Tz__MenuCursor__SetPri");
 u8* func_00103eb0(void) asm("func_00103eb0");
 void TASK_MANAGER__create_thread(u32, s32, s32, u32*, s32) asm("TASK_MANAGER__create_thread");
+extern u8* D_0035edec asm("D_0035edec");
+extern u8 D_0035edf0 asm("D_0035edf0");
+extern u8* D_0035ede8 asm("D_0035ede8");
+extern u8 D_0035edfc asm("D_0035edfc");
 /*TARGET 0024c950*/
 void Tz__TTPT__Init(void) asm("Tz__TTPT__Init");
 void Tz__TTPT__Init(void) {
+    u8** fe = &D_0035edec;
+    u8** fa = &D_0035ede8;
     D_0035edf4 = D_0032bae1 != 6;
     s32 n = ttpt_get_item_count();
         func_00287b18(n, 3);
@@ -628,13 +634,10 @@ void Tz__TTPT__Init(void) {
     D_0035eddc = 0;
     u8* c = menu_allocator->vt->alloc(menu_allocator, 12, __builtin_return_address(0));
     Tz__SmHelpMsg__SmHelpMsg(c);
-    u8* f7; u8* f0;
-    asm("lui %0,%%hi(D_0035edec)\n\tlui %1,%%hi(D_0035edf0)" : "=r"(f7), "=r"(f0));
-    asm("sw %1,%%lo(D_0035edec)(%2)" : "=m"(*(u8**)f7) : "r"(c), "r"(f7));
-    s32 a1;
-    asm("li %1,436\n\tsb $0,%%lo(D_0035edf0)(%2)" : "=m"(*f0), "=r"(a1) : "r"(f0));
+    *fe = c;
+    D_0035edf0 = 0;
     Alloc* h = dk_obj2d_heap->heap;
-    u8* p = h->vt->alloc(h, a1, 0);
+    u8* p = h->vt->alloc(h, 436, 0);
     ((DkSprite*)p)->flags = 0;
     *(u32**)p = &dk_sprite_vtable;
     func_00239700(p + 0x18);
@@ -668,15 +671,9 @@ void Tz__TTPT__Init(void) {
             e += 408;
         } while (i != -1);
     }
-    u8* t7;
-    asm volatile("lui %0,%%hi(D_0035ede8)" : "=r"(t7));
-    u8* fc;
-    asm volatile("lui %0,%%hi(D_0035edfc)" : "=r"(fc));
-    {register u8* ar asm("$19") = arr; asm volatile("sw %0,%%lo(D_0035ede8)(%1)" : : "r"(ar), "r"(t7));}
-    s32 a0;
-    asm volatile("li %0,30026" : "=r"(a0));
-    asm volatile("sb $0,%%lo(D_0035edfc)(%0)" : : "r"(fc));
-    Tz__MenuCursor__SetPri(a0, -1);
+    *fa = arr;
+    D_0035edfc = 0;
+    Tz__MenuCursor__SetPri(30026, -1);
     TASK_MANAGER__create_thread(((U250TaskInfo*)func_00103eb0())->field_4, 0, 2000, &D_0024cda8, 4096);
 }
 }  // namespace n0024c950
