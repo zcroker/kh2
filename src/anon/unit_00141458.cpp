@@ -393,7 +393,7 @@ void dk_octcollfile_test_polygon(FColl* c, u16 idx, FRes* r, FV* p) {
 
 
         FTri* tb = c->tris;
-        register u32 off asm("$15") = (u32)idx << 4;
+        u32 off = (u32)idx << 4;
         FTri* t = (FTri*)((u8*)tb + off);
 
         FV* pl = &c->planes[t->plane];
@@ -401,7 +401,8 @@ void dk_octcollfile_test_polygon(FColl* c, u16 idx, FRes* r, FV* p) {
         dk__OctCollFile__createPolygon(c, t, &poly);
         FV v = r->pos;
         if (!c->noMtx) v = c->mtx * v;
-        if (plane_side_test(&v, poly.v[0], pl)) {
+        FV* v0 = poly.v[0];
+        if (plane_side_test(&v, v0, pl)) {
             r->fl.hit = 1;
         } else {
             if ((*(u32*)((u8*)c->mats + (t->mat << 2)) & 0xf) == 2) r->fl.hit = 1;
