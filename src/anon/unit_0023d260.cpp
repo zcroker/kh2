@@ -500,8 +500,9 @@ void YS__OBJDATA__start_model_effect(void*, Obj23da00*, void*, s32*) asm("YS__OB
 void Tz__MenuObj__CreateObj(Mgr23da00* m, s32 idx, s32 a2, s32 a3, s32 t0, s32 t1, s32 t2) asm("Tz__MenuObj__CreateObj");
 void Tz__MenuObj__CreateObj(Mgr23da00* m, s32 idx, s32 a2, s32 a3, s32 t0, s32 t1, s32 t2)
 {
-    u8* cam = (u8*)m + idx * 400 + 288;
-    s32 sl = m->slot[idx] * 320; asm("" : "+r"(sl) : "r"(a3));
+    u8* cam = (u8*)m + idx * 400;
+    cam += 288;
+    s32 sl = m->slot[idx] * 320;
     Obj23da00* o = (Obj23da00*)((u8*)m + sl + 1632);
     store_byte_2912(m, idx, 16);
     Tz__MenuObj__SetProjectionPos(m, idx, t1, t2);
