@@ -298,6 +298,7 @@ void AREA__set(AREA* d, AREA* s) {
     area_ids_merge(&d->id.layout, &s->id.layout);
 }
 
+// Sets the current area and starts the area main thread.
 void area_start_thread(AREA* a) {
     area_jump_in_thread = 0;
     AREA__setCurrent(a);
@@ -410,6 +411,7 @@ void AREA::Free(void* p) {
     area_allocator->vt->free(area_allocator, p);
 }
 
+// Builds the area name (world code plus two digit area number, like "tt02") into a buffer.
 char* AREA::get_area_name(char* buf) const {
     static char s_name[8];
     if (buf == 0) buf = s_name;
@@ -452,12 +454,14 @@ bool AREA::IsMapJumpExec() {
 
 extern "C" {
 
+// Returns 1 if the area is skipped (Gummi Ship skip or event skip).
 s32 area_is_skip_area(AREA* a, Jumper* j) {
     s32 r = 0;
     if (YS__CA_SHIP__IsSkipArea(a, j) || YS__EVENT_SKIP__IsSkip(a, j)) r = 1;
     return r;
 }
 
+// Creates the area memory allocator and its draw buffers.
 void AREA__CreateAllocator(u32 size, u32 drawBufSize) {
     void* h = func_00106178(YS__CACHE_BUFF__FixAlloc(size), size);
     area_allocator = (Allocator*)h;

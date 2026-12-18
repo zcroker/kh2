@@ -451,6 +451,7 @@ void dk__Motion__addTime(void*, f32) asm("dk__Motion__addTime");
 void kn__ModelObj__playAnimation(f32, u32) asm("kn__ModelObj__playAnimation");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 
+// Background object step: updates and plays its motion.
 void dk__BgObj__updateAnimation(BgObjData* p) asm("dk__BgObj__updateAnimation");
 void dk__BgObj__updateAnimation(BgObjData* p) {
     dk__Motion__calc(p->motion);
@@ -710,6 +711,7 @@ extern void* dk_bgobj_task_manager asm("dk_bgobj_task_manager");
 // The task made by func_00102788: the object at +4, the finalizer at +0x30.
 struct TaskData { u8 pad_0x0[4]; u32 obj; u8 pad_0x8[40]; void* fin; };
 typedef char check_TaskData_fin[((u32)&((TaskData*)0)->fin == 0x30) ? 1 : -1];
+// Starts the task that runs a background object.
 void dk__BgObj__startTask(u32 bgobj, u32 task_prio) asm("dk__BgObj__startTask");
 void dk__BgObj__startTask(u32 bgobj, u32 task_prio) {
     TaskData* task = (TaskData*)func_00102788(dk_bgobj_task_manager, 0, task_prio, (void*)func_001609e0);

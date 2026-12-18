@@ -295,6 +295,7 @@ u32 kn__Friend__equipedAbility(u32 a, u32 b, s32 id, u32 d)
 // 0010f880 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0010f880 {
 f32 kn__vrandf_range(u32,u32,u32,u32,u32,u32,u32,u32) asm("_Z16kn__vrandf_rangejjjjjjjj");
+// Sets the party member's action timer to a random time in a range.
 /*TARGET 0010f880*/
 void kn__Friend__setActionTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26kn__Friend__setActionTimerjjjjjjjj");
 void kn__Friend__setActionTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

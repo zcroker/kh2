@@ -111,6 +111,7 @@ void func_00105110(void*) asm("func_00105110");
 extern void* ys_prize_tr_vtable asm("ys_prize_tr_vtable");
 extern void* ys_prize_tr_instance asm("ys_prize_tr_instance");
 void func_001a4e30(void*) asm("func_001a4e30");
+// Treasure prize destructor: clears its global instance and frees the prize.
 void YS__PRIZE_TR__dtor_delete(void** p) asm("YS__PRIZE_TR__dtor_delete");
 void YS__PRIZE_TR__dtor_delete(void** p) {
     *p = &ys_prize_tr_vtable;
@@ -125,6 +126,7 @@ namespace n001d2930 {
 extern void* ys_prize_tr_instance asm("ys_prize_tr_instance");
 extern const f32 D_0036e3d0_x asm("D_0036e3d0");
 void prize_appear_scattered(void*, const void*, void*) asm("prize_appear_scattered");
+// Scatters treasure prizes around a point.
 void YS__PRIZE_TR__Scatter(void* a, s32 n) asm("YS__PRIZE_TR__Scatter");
 void YS__PRIZE_TR__Scatter(void* a, s32 n) {
     if (ys_prize_tr_instance) {

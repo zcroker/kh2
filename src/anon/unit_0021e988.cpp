@@ -474,6 +474,7 @@ namespace n0021f5d8 {
 
 void sceVu0UnitMatrix(void*) asm("sceVu0UnitMatrix");
 extern u8* ppp_part_mng asm("ppp_part_mng");
+// Particle part setup: sets the part mode and a unit matrix and full scale.
 /*TARGET 0021f5d8*/
 void KeLnsLp_Init(KeLnsObj* p) asm("KeLnsLp_Init");
 void KeLnsLp_Init(KeLnsObj* p) {

@@ -46,6 +46,7 @@ u32 YS__VM__alloc(u32 a) {
 namespace v2 {
 
 extern u8 ys_vm_allocator asm("ys_vm_allocator");
+// Allocates memory from the script VM allocator.
 u32 func_0016c7d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 obj = *(u32*)((u32)&ys_vm_allocator);
     void (**vt)() = *(void (***)())obj;
@@ -244,6 +245,7 @@ namespace v8 {
 extern "C" void stream_init_fields(void*, u32) asm("stream_init_fields");  // stream_init_fields
 extern "C" void func_0016ce90(void*, u32) asm("func_0016ce90");
 
+// Script VM: starts running code at a position (positive) or calls a built-in (negative).
 void YS__VM__call_pc(u32 a0, u32 a1, u32 a2, u32 a3) {
     ((YsVm*)a0)->flags = 0;
     if ((s32)a1 > 0) stream_init_fields((void*)a0, a1);  // stream_init_fields

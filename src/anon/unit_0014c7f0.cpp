@@ -160,6 +160,7 @@ void dk__Timer__setCountUp(u32 a0) {
 // 0014c9a0 (was src/harata/libdk/timer.cpp)
 namespace dk { // method 0014c9a0
 extern u32 dk_timer_is_down asm("dk_timer_is_down");
+// Returns 1 if the timer is counting down.
 /*TARGET 0014c9a0*/
 u32 Timer::isDown() {
     u32 v = *(u8*)&dk_timer_is_down;

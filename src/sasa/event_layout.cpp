@@ -101,6 +101,7 @@ extern f32 dk_vsync_func_frame_time;
 
 static char sa_event_layout_file_name[48] asm("sa_event_layout_file_name");
 
+// Builds the path of an event layout file (.2ld) for the game's language.
 char* sa__EVENT__getLayoutFileName(char* name) {
     sprintf(sa_event_layout_file_name, "event/layout/%s/%s.2ld", region_data_language, name);
     func_002ff3fc(sa_event_layout_file_name);
@@ -448,6 +449,7 @@ void sa__EVENT__set_bin_black_fog(P22d098* p) {
     }
 }
 
+// Event command: sets the map fog color and range at the command's start time.
 void sa__EVENT__set_bin_fog(u8* p) {
     EvCmdB* c = (EvCmdB*)p;
     if (sa__EVENT__checkStart(c->start)) return;

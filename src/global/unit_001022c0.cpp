@@ -102,6 +102,7 @@ void TASK__exec(T102350* t)
 
 // 0x102448: Tz::TaskYield: waits a1 frames, then yields back to the manager.
 u32 func_00105620_u(u32, u32, u32, u32) asm("swap_context_qregs");
+// Makes a task wait some frames and gives control back to the task manager.
 u32 func_00102448(u32 task_addr, u32 wait_frames, u32 a2, u32 a3) {
     TASK* t = (TASK*)task_addr;
     *(u32*)&((TASK_CO*)t->co)->wait = wait_frames;

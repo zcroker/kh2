@@ -43,10 +43,10 @@ struct ObjCamData {
     f32 yaw;               // 0x4c angle (radians)
     f32 target_yaw;               // 0x50 angle (radians)
     u8 pad_0x54[0xc];
-    f32 field_60[4];            // 0x60 quadword
-    f32 field_70[4];            // 0x70 quadword, previous field_60 (dk__ObjCamera__savePrevious)
-    f32 field_80[4];            // 0x80 quadword
-    f32 field_90[4];            // 0x90 quadword, previous field_80 (dk__ObjCamera__savePrevious)
+    f32 eye_target[4];            // 0x60 quadword
+    f32 prev_eye_target[4];            // 0x70 quadword, previous eye_target (dk__ObjCamera__savePrevious)
+    f32 at_target[4];            // 0x80 quadword
+    f32 prev_at_target[4];            // 0x90 quadword, previous at_target (dk__ObjCamera__savePrevious)
     f32 field_a0[4];            // 0xa0 quadword
     f32 field_b0[4];            // 0xb0 quadword, previous field_a0
     f32 subj_yaw;               // 0xc0 subjective yaw
@@ -55,7 +55,7 @@ struct ObjCamData {
     f32 defaultLockRadius;      // 0xcc
     f32 min_radius;             // 0xd0 radius is clamped up to this
     f32 max_radius;             // 0xd4 radius is clamped down to this
-    f32 field_d8;               // 0xd8
+    f32 height_coef;               // 0xd8
     f32 preset_fov;               // 0xdc
     f32 preset_roll;               // 0xe0
 };
@@ -73,10 +73,10 @@ U13FCA8_CHECK(ObjCamData, target, 0x44);
 U13FCA8_CHECK(ObjCamData, radius, 0x48);
 U13FCA8_CHECK(ObjCamData, yaw, 0x4c);
 U13FCA8_CHECK(ObjCamData, target_yaw, 0x50);
-U13FCA8_CHECK(ObjCamData, field_60, 0x60);
-U13FCA8_CHECK(ObjCamData, field_70, 0x70);
-U13FCA8_CHECK(ObjCamData, field_80, 0x80);
-U13FCA8_CHECK(ObjCamData, field_90, 0x90);
+U13FCA8_CHECK(ObjCamData, eye_target, 0x60);
+U13FCA8_CHECK(ObjCamData, prev_eye_target, 0x70);
+U13FCA8_CHECK(ObjCamData, at_target, 0x80);
+U13FCA8_CHECK(ObjCamData, prev_at_target, 0x90);
 U13FCA8_CHECK(ObjCamData, field_b0, 0xb0);
 U13FCA8_CHECK(ObjCamData, subj_yaw, 0xc0);
 U13FCA8_CHECK(ObjCamData, defaultRadius, 0xc8);

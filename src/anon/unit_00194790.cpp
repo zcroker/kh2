@@ -67,6 +67,7 @@ u32 _Z17ctarget0_00194980v() asm("_Z13func_00194980v");
 u32 YS__AREAINFO__SetBgm() asm("_Z20YS__AREAINFO__SetBgmv");
 u32 _ZN2YS8AREAINFO4InitEv(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001947a0jjjj");
 extern u8 D_01c61af5 asm("D_01c61af5");
+// Area info init: clears a flag, sets up the area targets and starts the area music.
 u32 _ZN2YS8AREAINFO4InitEv(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
     *(u8*)((u32)&D_01c61af5) = (u8)0u;
@@ -431,6 +432,7 @@ extern s32 D_01c61afc asm("D_01c61afc");
 extern s8 D_0036d018[] asm("D_0036d018");
 static inline s32 tag_195360(const s8* s) { return s[0] | (s[1] << 8) | (s[2] << 16) | (s[3] << 24); }
 static inline Rec_195360* find_195360(s32 g, s32 id) { return bar_find_named(g, id, tag_195360(D_0036d018), 0); }
+// Reads two area info values (records 0x18 and 0x19) into a pair.
 void func_00195360(Pair_195360* out) asm("func_00195360");
 void func_00195360(Pair_195360* out) {
     Rec_195360* a = find_195360(D_01c61afc, 0x18);
@@ -521,6 +523,7 @@ u32 idset256_contains(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00195558 from src/anon/batch_w52.cpp
 namespace n00195558 {
 void _Z13idset256_initjjjj(u8*) asm("_Z13idset256_initjjjj");
+// Clears the four id sets of the group and its count.
 void idset_group_init(u8* p) asm("idset_group_init");
 void idset_group_init(u8* p) {
     u8* q;

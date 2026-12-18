@@ -809,6 +809,7 @@ struct W1757Obj {
 void YS__OBJ__is_valid(void*) asm("YS__OBJ__is_valid");
 void YS__OBJ__make_matrix(void*) asm("YS__OBJ__make_matrix");
 void W1757_set_pos(W1757Obj* self, const W1757Vec& v) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
+// Moves an object to a new position and rebuilds its matrix.
 /*TARGET 0016ace0*/
 void W1757_set_pos(W1757Obj* self, const W1757Vec& v) asm("_ZN2YS3OBJ7set_posERKN2kn7FVectorE");
 void W1757_set_pos(W1757Obj* self, const W1757Vec& v) {
@@ -2115,7 +2116,7 @@ Q16* YS__OBJ__get_subjective_camera_pos(Q16* out, u8* o) asm("YS__OBJ__get_subje
 Q16* YS__OBJ__get_subjective_camera_pos(Q16* out, u8* o) {
     QCOPY(out, YS__OBJ__get_pos((u32)o));  // obj_get_attach_or_alt
     u8* f = YS__PREF__Party(((U169Obj*)o)->entry->field_4e);
-    ((f32*)out)[1] -= ((U169PrefParty*)f)->field_30;
+    ((f32*)out)[1] -= ((U169PrefParty*)f)->eye_height;
     return out;
 }
 }  // namespace n0016c508
@@ -2228,6 +2229,7 @@ struct Pair {
 };
 extern u32 ys_vm_allocator asm("ys_vm_allocator");
 extern Pair D_004f6290 asm("D_004f6290");
+// Sets the script VM allocator and clears the VM list.
 /*TARGET 0016c750*/
 void YS__VM__Init(u32 a) asm("YS__VM__Init");
 void YS__VM__Init(u32 a) {  // list_init_global

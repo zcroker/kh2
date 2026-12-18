@@ -196,6 +196,7 @@ typedef void (*VFn)(void*);
 typedef void (*VFn1)(void*, void*);
 void YS__OBJ__destroy(void*) asm("YS__OBJ__destroy");
 
+// Destroys a weapon right away: runs its end methods, then destroys the object.
 void YS__WEAPON__force_destroy(void* p) {
     (*(VFn*)(*(u8**)p + 68))(p);
     (*(VFn*)(*(u8**)p + 40))(p);
@@ -355,6 +356,7 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Creates an enemy object in area memory.
 u32 enemy_new(u32 a0, u32 a1, float a2) {
     u32 result = _ZN4AREA5AllocEj(2816);
     YS__ENEMY__ENEMY(result, a0, a1, a2);
@@ -410,6 +412,7 @@ void YS__FORM_LEVEL__CheckBrave(u8*, u8*) asm("YS__FORM_LEVEL__CheckBrave");
 void YS__PIERROT___OVR_exec_damage(u8*, u8*) asm("YS__PIERROT___OVR_exec_damage");
 void func_00185cb8(u8* o, u8* b) asm("func_00185cb8");
 struct AtkDataV { u8 pad_0[0x2a]; u8 f_2a; };
+// Enemy damage: adds to its timer, checks the Brave Form drive gain and runs the base damage.
 void func_00185cb8(u8* o, u8* b) {
     ((YsEnemy*)o)->timer += (f32)((AtkDataV*)*(u8**)(b + 32))->f_2a;
     YS__FORM_LEVEL__CheckBrave(o, b);

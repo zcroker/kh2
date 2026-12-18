@@ -28,6 +28,7 @@
 // 00209d68 (was gap, written for the unit)
 namespace n00209d68 {
 typedef unsigned int u128g __attribute__((mode(TI)));
+// Particle program setup: clears eight work vectors.
 void func_00209d68(u8* base, u8* c) asm("func_00209d68");
 void func_00209d68(u8* base, u8* c) {
     u128g* p = (u128g*)(base + (*(s32**)(c + 12))[2] + 160);
@@ -96,6 +97,7 @@ void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
 // memcpy16
 extern u32 D_00354bc0 asm("D_00354bc0");
 extern u32 ppp_part_scale asm("ppp_part_scale");
+// Particle draw program: copies the world matrix and part scale into the particle's work area.
 /*TARGET 00209e80*/
 void pppRyjDrawMatrixWorldDttFrCon(u8* a, PppCmd* b) asm("pppRyjDrawMatrixWorldDttFrCon");
 void pppRyjDrawMatrixWorldDttFrCon(u8* a, PppCmd* b) {

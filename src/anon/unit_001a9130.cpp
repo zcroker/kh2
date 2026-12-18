@@ -216,6 +216,7 @@ void func_001a9350(u32* a0) {
 namespace n001a93b0 {
 void func_001a9350(void*) asm("func_001a9350");
 void YS__OBJDATA___set(void*) asm("YS__OBJDATA___set");
+// Resets object data to a new value.
 void YS__OBJDATA__reset(u32* p, u32 v) asm("YS__OBJDATA__reset");
 void YS__OBJDATA__reset(u32* p, u32 v) {
     func_001a9350(p);
@@ -1031,6 +1032,7 @@ u32 YS__MESSAGEDRAW__AlignDrawPos(u32 a0, u32 a1) {
 namespace n001aa728 {
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, u32, u32, u32, u32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 void YS__MESSAGEDRAW__draw(void*, u32, u32, u32) asm("YS__MESSAGEDRAW__draw");
+// Draws a text message once with a temporary message drawer.
 void YS__MESSAGEDRAW__Draw(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) asm("YS__MESSAGEDRAW__Draw");
 void YS__MESSAGEDRAW__Draw(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) {
     u8 t[96];

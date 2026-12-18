@@ -794,6 +794,7 @@ namespace n001c1130 {
 struct Blk64 { u32 w[16]; };
 u8* request_pool_block64(void) asm("request_pool_block64");
 extern Blk64 D_01d49388[] asm("D_01d49388");
+// Copies a pooled 64-byte request block into its slot in the table.
 Blk64* YS__SELECTOR__SetPauseMode(void) asm("YS__SELECTOR__SetPauseMode");
 Blk64* YS__SELECTOR__SetPauseMode(void) {  // copy_record_block_to_table
     u8* p = request_pool_block64();  // request_pool_block64
@@ -914,6 +915,7 @@ void func_00105110(void*) asm("func_00105110");
 void func_001dc920(u32) asm("func_001dc920");
 void YS__SIZEBLOCK__dtor(void*) asm("YS__SIZEBLOCK__dtor");
 struct Member20Dtor { u32* self; ~Member20Dtor() { YS__SIZEBLOCK__dtor(self + 5); } };
+// Mass effect manager destructor: frees its effect and buffer.
 void func_001c13a8(u32* p) asm("func_001c13a8");
 void func_001c13a8(u32* p) {
     Member20Dtor g = { p };
@@ -927,6 +929,7 @@ namespace n001c13e8 {
 void func_00105110(void*) asm("func_00105110");
 void func_001dc920(u32) asm("func_001dc920");
 u8 YS__SIZEBLOCK__dtor(void*) asm("YS__SIZEBLOCK__dtor");
+// Mass effect manager destructor: frees its effect and buffer.
 u32 YS__MASSEFFECT__MANAGER__dtor(u32* p) asm("YS__MASSEFFECT__MANAGER__dtor");
 u32 YS__MASSEFFECT__MANAGER__dtor(u32* p) {
     func_001dc920(p[0]);

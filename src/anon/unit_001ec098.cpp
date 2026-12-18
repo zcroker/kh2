@@ -1485,6 +1485,7 @@ static inline f32 rnd01(void) {
                  : "=r"(r) : : "$8");
     return r;
 }
+// Returns a random number from 0 to 1, or the average of two if asked.
 /*TARGET 001eed88*/
 f32 ppp_srand_up_cv_vrand2(u8 a) asm("ppp_srand_up_cv_vrand2");
 f32 ppp_srand_up_cv_vrand2(u8 a) {

@@ -263,7 +263,7 @@ struct YsObj {
         u32 field_3b0_u;
     };
     u8 pad_0x3b4[0x60];
-    u8 field_414[0x60];             // 0x414
+    u8 pair_flags[0x60];             // 0x414
     u8 collision_flag[8];           // 0x474 YS::COLLISION_FLAG (passed to YS__COLLISION_FLAG__enable)
     u8 attack_bits[8];              // 0x47c (12 bytes in YS::STDOBJ)
     union {
@@ -472,7 +472,7 @@ YS_OBJ_CHECK(YsObj, field_390, 0x390);
 YS_OBJ_CHECK(YsObj, listen_a, 0x3a0);
 YS_OBJ_CHECK(YsObj, listen_delay, 0x3a8);
 YS_OBJ_CHECK(YsObj, field_3af, 0x3af);
-YS_OBJ_CHECK(YsObj, field_414, 0x414);
+YS_OBJ_CHECK(YsObj, pair_flags, 0x414);
 YS_OBJ_CHECK(YsObj, attack_bits, 0x47c);
 YS_OBJ_CHECK(YsObj, sheet, 0x48c);
 YS_OBJ_CHECK(YsObj, lookat, 0x4a0);

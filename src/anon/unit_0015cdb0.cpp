@@ -102,6 +102,8 @@ FVec eventcamera_get_saved_reference(void) { return dk_event_camera_saved_target
 f32 eventcamera_get_saved_fov(void) { return D_004f3810; }
 f32 eventcamera_get_saved_roll(void) { return D_004f3814; }
 
+// Starts the event camera's smoothing from the current game camera: position, target and angle all begin at rest
+// there.
 void eventcamera_init_interpolation(void) {
     FVec* v = func_00140df0();
     dk_event_camera_pos_vel = dk_event_camera_pos_goal = dk_event_camera_pos = v[0];
@@ -109,6 +111,7 @@ void eventcamera_init_interpolation(void) {
     dk_event_camera_angle_vel = dk_event_camera_angle_goal = dk_event_camera_angles = v[2];
 }
 
+// Event camera: makes the smoothing catch up to the goals.
 void eventcamera_sync_interpolation(void) {
     dk_event_camera_pos_vel = dk_event_camera_pos_goal;
     dk_event_camera_target_vel = dk_event_camera_target_goal;

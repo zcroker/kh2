@@ -143,6 +143,7 @@ void worker_wait_all(void) {
     for (i = 0; i < 2; i++) worker_pool[i].sema.wait();
 }
 
+// Wakes both worker threads.
 void worker_signal_all(void) {
     s32 i;
     D_00349e28.wait();

@@ -54,6 +54,7 @@ void* bar_find_nth(void*, s32, s32) asm("bar_find_nth");  // entry_array_find_nt
 extern void (*yi_mcard_command_table[])(void);
 typedef s32 (*VFn2)(void*, s32);
 
+// Returns the motion data (entry type 9) from a .bar file, or 0 if it has none.
 u32 ys_motion_get_motion_data(void* a0, void* a1) {
     BarEntry* v;
     if (a1 && (v = (BarEntry*)bar_find_nth(a1, 9, 0)) != 0) return v->data;  // entry_array_find_nth

@@ -102,6 +102,7 @@ void func_0022ba88(u32 task) {
 
 s32 func_0022bb38(void) { return func_002ef7a0(5, 0) == 5; }
 
+// Ends an event movie: if the movie player is running, restores the screen and stops the movie.
 void sa__EVENT__movie_end(void* p) {
     if (p && func_002ef7b8()) {
         func_0014aa58(func_0014abd8(), 0, 0);

@@ -103,6 +103,7 @@ void kn__Motion__dtor_base(void*) asm("kn__Motion__dtor_base");
 // set_vtbl_347b88
 void func_00106420(void*) asm("func_00106420");
 extern u8 kn_motion_prototype0_vtable[] asm("kn_motion_prototype0_vtable");
+// Motion prototype destructor.
 /*TARGET 00128008*/
 void kn__MotionPrototype0__dtor_delete(u8* p) asm("kn__MotionPrototype0__dtor_delete");
 void kn__MotionPrototype0__dtor_delete(u8* p) {

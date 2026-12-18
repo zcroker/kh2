@@ -53,12 +53,14 @@ u8* DATABUFF::Alloc(const char* name, int) {
 
 extern "C" {
 
+// Takes a data buffer block for a file and reads the file into it.
 u8* YS__DATABUFF__Read(const char* name, int x) {
     u8* p = YS::DATABUFF::Alloc(name, x);
     if (p) YS__FILE__Read(name, p);
     return p;
 }
 
+// Takes a data buffer block for a .bar file and reads and relocates it.
 u8* YS__DATABUFF__ReadBar(const char* name, int x) {
     u8* p = YS::DATABUFF::Alloc(name, x);
     if (p) YS::FILE::ReadBar(name, p);

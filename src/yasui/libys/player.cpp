@@ -150,6 +150,7 @@ u32 func_001758b0(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_001758b0");
 u32 func_001780d8(u32) asm("func_001780d8");
 u32 YS__PLAYER__CheckCrown(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__PLAYER__CheckCrown");
 
+// Runs a player step, then checks the crown pickup.
 u32 func_001780d8(u32 player) {
     u32 savedPlayer = player;
     ((u32(*)(u32))func_001758b0)(player);
@@ -221,6 +222,7 @@ extern S10 D_0032bb10 asm("D_0032bb10");
 void set_bit_in_table(s32, s32) asm("set_bit_in_table");
 void YS__CA_SHIP__ArriveArea(S10*) asm("YS__CA_SHIP__ArriveArea");
 
+// Marks the current area as visited, remembers it and tells the Gummi Ship code.
 void player_arrive_area(void) {
     set_bit_in_table(area_current.a, area_current.b);
     D_0032bb10 = area_current;
@@ -1046,7 +1048,7 @@ s32 YS__PLAYER__ability_glide(u8* p) {
         u8* e = to_1ce2a0_index_minus1(glideLevel);  // to_1ce2a0_index_minus1
         f32 d = func_00184a90(p) - ((f32*)YS__OBJ__get_pos(p))[1] > 0.0f
                     ? func_00184a90(p) - ((f32*)YS__OBJ__get_pos(p))[1] : 0.0f;
-        if (((YsAbilityLevel*)e)->field_34 < d) {
+        if (((YsAbilityLevel*)e)->glide_min_height < d) {
             YS_PLAYER(p)->field_f0_ptr = e;
             if (YS_PLAYER(p)->movement[3] == 0.0f) func_0016bd60(p, 17);
             else func_0016bd60(p, 18);
@@ -1418,6 +1420,7 @@ struct TeamworkQ35 { u32 field_0; u32 field_4; };
 TeamworkQ35* YS__TEAMWORK__Alloc(u32, u32) asm("YS__TEAMWORK__Alloc");
 s32 YS__PARTY___OVR_is_star(u32) asm("YS__PARTY___OVR_is_star");
 
+// Returns 1 if Sora is invincible (teamwork attack or party invincibility).
 s32 YS__PLAYER___OVR_is_star(u32 a) {
     s32 result = 0;
     if (YS__TEAMWORK__Alloc(0x10002, 12)->field_4 || YS__PARTY___OVR_is_star(a)) result = 1;
@@ -1580,6 +1583,7 @@ namespace q42 {
 void YS__INDICATION__release_lockon(u32) asm("YS__INDICATION__release_lockon");
 void YS__PARTY___OVR__dead(u32) asm("YS__PARTY___OVR__dead");
 
+// Sora death: releases his lock-on, clears a field and runs the party death handler.
 void YS__PLAYER___OVR__dead(u8* player) {
     YS__INDICATION__release_lockon(YS_PLAYER(player)->indication);
     YS_PLAYER(player)->field_b48 = 0;
@@ -1775,6 +1779,8 @@ void func_00179f10(void*) asm("func_00179f10");
 void func_001d6ab0(u32) asm("func_001d6ab0");
 typedef int (*VFn4)(void*, u32, int, int);
 
+// Revive with full HP (probably the Second Chance / Once More style reraise): clears status, then heals to max
+// HP.
 int YS__PLAYER__reraise_full_hp(u8* p) {
     func_00179f10(p);
     func_001d6ab0(YS_PLAYER(p)->indication);
@@ -1843,6 +1849,7 @@ u32 func_0017a1b8(u8* o) { return YS_PLAYER(o)->kind == 0; }
 namespace q_a1c8 {
 void YS__PARTY___OVR_exec_damage(void*) asm("YS__PARTY___OVR_exec_damage");
 void kn__Friend__notify_player(u32, void*) asm("kn__Friend__notify_player");
+// Sora damage: clears a flag, runs the party damage handler and tells the allies.
 void BTLOBJ_exec_damage(u8*, void*) asm("_ZN2YS6BTLOBJ6VTABLEINS_6PLAYEREE11exec_damageEPS0_PNS_6DAMAGEE");
 void BTLOBJ_exec_damage(u8* o, void* dmg) {
     YS_PLAYER(o)->flags_10c &= ~2;
@@ -1878,6 +1885,7 @@ void YS__PLAYER___OVR_menu_in(u8* p) {
 namespace q_a260 {
 void func_001a11b0(u8*, u32) asm("func_001a11b0");
 void YS__PARTY___OVR_menu_out(u8*) asm("YS__PARTY___OVR_menu_out");
+// Leaving the menu: applies the sheet changes and runs the party menu-out handler.
 void func_0017a260(u8* o) asm("func_0017a260");
 void func_0017a260(u8* o) {
     u8* p = (u8*)YS_PLAYER(o)->sheet;
@@ -2142,6 +2150,7 @@ static inline s32 inRange(s32 v) {
     return 0;
 }
 
+// Returns whether the player is changing form (probably a Drive or a Limit form in progress).
 s32 YS__PLAYER__is_changing(u8* p) {
     s32 result = 0;
     if (func_0016a070(p) == 1) result = inRange(YS_PLAYER(p)->kind);
@@ -2323,6 +2332,7 @@ extern "C" u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 extern "C" u32 YS__PLAYER__CheckCrown(...) asm("YS__PLAYER__CheckCrown");
 extern u8 ys_player asm("ys_player");
 
+// Checks the crown pickup for Sora, if Sora exists.
 void player_check_crown() {
     if (YS__OBJ__is_exist(*(u32*)&ys_player) == 0u) {
         return;

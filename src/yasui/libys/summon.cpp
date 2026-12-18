@@ -197,6 +197,7 @@ void summon_obj_dtor(SumObj* p)
     p->~SumObj();
 }
 
+// Summon object destructor.
 void summon_obj_delete(SumObj* p)
 {
     p->~SumObj();
@@ -210,7 +211,7 @@ u32 YS__BTLOBJ__VTABLE_SUMMON__add_hp(u8* summon, s32 hp_delta)
     if (hp_delta < 0) {
         f32 hp_delta_f = (f32)hp_delta;
         YsSheet* obj = (YsSheet*)((YsSumObj*)summon)->sheet_p;
-        f32 drive_delta = ys_pref_player->field_68;
+        f32 drive_delta = ys_pref_player->drive_per_damage;
         f32 max_hp = (f32)obj->max_hp;
         drive_delta = drive_delta * hp_delta_f;
         drive_delta = drive_delta / max_hp;
@@ -396,6 +397,7 @@ void func_001c8a70(void)
     func_001c8d98(&D_00351eb8, 0);
 }
 
+// Clears both summon slots and the summon mode.
 void YS__SUMMON__Init(void)
 {
     ys_summon_objs[0] = 0;
@@ -496,6 +498,7 @@ void YS__SUMMON__set_tink_id(u32 form)
     save_data.summon_form = form;
 }
 
+// Stops the summon task if it is running.
 void YS__SUMMON__Stop(void)
 {
     TASK* t = (TASK*)D_00351e08;

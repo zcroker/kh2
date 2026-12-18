@@ -184,6 +184,7 @@ void func_001f87f0(u8* o, Prm* p, Ctx* c)
         }
     }
 }
+// Trail program setup: clears the position ring (31 entries).
 void func_001f8da0(u8* o, Ctx* c) asm("func_001f8da0");
 void func_001f8da0(u8* o, Ctx* c)
 {

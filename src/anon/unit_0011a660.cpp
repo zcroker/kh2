@@ -217,6 +217,7 @@ V11a858 kn__ChickenLittle__calc_center(void) {
 
 // ---- 0011a900 from src/anon/batch_w5.cpp
 namespace n0011a900 {
+// Copies the point Chicken Little aims his shot at.
 void* kn__ChickenLittle__get_shoot_target(void* dst, u8* src) asm("kn__ChickenLittle__get_shoot_target");
 void* kn__ChickenLittle__get_shoot_target(void* dst, u8* src) {
     src += 0x40;

@@ -69,6 +69,7 @@ namespace n001c8f68 {
 s32 YS__OBJ__is_jump(u8*) asm("YS__OBJ__is_jump");
 u8* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 void YS__ACTION_BLOW__start(void*, u8*) asm("YS__ACTION_BLOW__start");
+// Starts a blow-back on an object that is not already jumping, remembering its height when it starts.
 void func_001c8f68(void* self, u8* o) asm("func_001c8f68");
 void func_001c8f68(void* self, u8* o) {
     if (YS__OBJ__is_jump(o) == 0) {
@@ -123,6 +124,7 @@ namespace n001c9080 {
 struct Q128 { u32 w[4]; };
 void YS__OBJ__prepare_jump(void*, void*) asm("YS__OBJ__prepare_jump");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
+// Magic carpet blow-back: makes the object jump with the given speed and sets its jump state.
 void YS__ACTION_CARPETBLOW__jump(void* a0, void* a1, Q128* a2) asm("YS__ACTION_CARPETBLOW__jump");
 void YS__ACTION_CARPETBLOW__jump(void* a0, void* a1, Q128* a2) {
     Q128 t;

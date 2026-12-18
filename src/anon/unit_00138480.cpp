@@ -92,7 +92,7 @@ void dk__Pause__pause_thread(u32 a)
 {
     for (;;) {
         if (!dk__Pause__isDisable() && area_running && !func_00103b38()
-            && func_0014aba8()->field_fc == 0 && !func_002ee530()
+            && func_0014aba8()->pause_lock == 0 && !func_002ee530()
             && (func_00167f18(0)->field_8 & 2)) {
             u32 v = func_001c1218();
             if (!v) { if (!func_001688b8()) Tz__CampMenu__Start(0, -1); }
@@ -159,6 +159,7 @@ namespace n00138650 {
 void func_001391c8(u8*, u32, u32) asm("func_001391c8");
 void YI__IMAGE__Init(u8*, u32) asm("YI__IMAGE__Init");
 void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
+// Creates a sprite image: registers the 2D object, sets up the image and sends it to GS memory.
 void dk__SpriteImage__create(u8* p, u32 a, u32 b, u32 c) asm("dk__SpriteImage__create");
 void dk__SpriteImage__create(u8* p, u32 a, u32 b, u32 c) {
     func_001391c8(p, a, c);
@@ -171,6 +172,7 @@ void dk__SpriteImage__create(u8* p, u32 a, u32 b, u32 c) {
 namespace n00138698 {
 void YI__IMAGE__Init(void*, void*) asm("YI__IMAGE__Init");
 void YI__IMAGE__InitLoadImage(void*) asm("YI__IMAGE__InitLoadImage");
+// Changes the image of a sprite image and sends it to GS memory.
 void SpriteImage_change(void*, void*) asm("_ZN2dk11SpriteImage6changeEPv");
 void SpriteImage_change(void* self, void* data) {
     u8* img = (u8*)self + 32;
@@ -191,6 +193,7 @@ namespace n001386e0 {
 void func_001391c8(u32, u32, u32) asm("func_001391c8");
 void dk__Sprite__initWork(u32) asm("dk__Sprite__initWork");
 void dk__Sprite__initSqd(u32, u32, u32, u32) asm("dk__Sprite__initSqd");
+// Creates a sprite: registers the 2D object, then sets up its work and sprite data.
 void dk__Sprite__create(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1) asm("dk__Sprite__create");
 void dk__Sprite__create(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1) {
     func_001391c8(a0, a1, t1);
@@ -237,6 +240,7 @@ void dk__Sprite__initWork(u8* p)
 namespace n001387f8 {
 void YI__SEQUENCE__Init(u8*) asm("YI__SEQUENCE__Init");
 void func_00138c10(u8*, u32) asm("func_00138c10");
+// Sets up the sprite's animated sequence and starts the given animation.
 void dk__Sprite__initSqd(u8* p, u32 a1, u32 a2, u32 a3) asm("dk__Sprite__initSqd");
 void dk__Sprite__initSqd(u8* p, u32 a1, u32 a2, u32 a3) {
     YI__SEQUENCE__Init(p + 24);

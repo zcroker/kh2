@@ -22,6 +22,7 @@
 extern u32 D_00351fe4_g asm("ys_prize_po_instance");
 namespace n001ca8e0 {
 extern u8* D_0036e180 asm("D_0036e180");
+// Returns a value from the 100 Acre Wood prize table.
 f32 YS__PRIZE_PO__table_field4(u32 a0) asm("_Z26YS__PRIZE_PO__table_field4j");
 f32 YS__PRIZE_PO__table_field4(u32 a0) {
     a0 = a0 << 4;
@@ -60,6 +61,7 @@ void YS__PRIZEEFFECT_PO__play_se(u8* prizeEffectArg) {
 // ---- 001ca950 from src/anon/batch_w14.cpp
 namespace n001ca950 {
 void YS__PRIZEEFFECT__PRIZEEFFECT(void*, void*, void*, void*, void*) asm("YS__PRIZEEFFECT__PRIZEEFFECT");
+// Builds a 100 Acre Wood prize effect with an extra value.
 void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO_base(u8* p, void* a, void* b, void* c, void* d, u32 e) asm("YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO_base");
 void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO_base(u8* p, void* a, void* b, void* c, void* d, u32 e) {
     YS__PRIZEEFFECT__PRIZEEFFECT(p, a, b, c, d);
@@ -71,6 +73,7 @@ void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO_base(u8* p, void* a, void* b, void* c, v
 // ---- 001ca988 from src/anon/batch_w15.cpp
 namespace n001ca988 {
 void YS__PRIZEEFFECT__PRIZEEFFECT(u8*, u32, u32, u32, u32) asm("YS__PRIZEEFFECT__PRIZEEFFECT");
+// Builds a 100 Acre Wood prize effect with an extra value.
 void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 x) asm("YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO");
 void YS__PRIZEEFFECT_PO__PRIZEEFFECT_PO(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 x) {
     YS__PRIZEEFFECT__PRIZEEFFECT(p, a1, a2, a3, a4);
@@ -969,6 +972,7 @@ void func_00105110(void*) asm("func_00105110");
 void func_001a4e30(void*) asm("func_001a4e30");
 extern void* ys_prize_po_vtable[] asm("ys_prize_po_vtable");
 extern void* ys_prize_po_instance asm("ys_prize_po_instance");
+// 100 Acre Wood prize destructor: clears its global instance and frees the prize.
 void YS__PRIZE_PO__dtor_delete(u8* p) asm("YS__PRIZE_PO__dtor_delete");
 void YS__PRIZE_PO__dtor_delete(u8* p) {
     *(void**)p = ys_prize_po_vtable;

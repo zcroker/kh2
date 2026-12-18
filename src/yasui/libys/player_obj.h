@@ -78,11 +78,11 @@ YS_CHECK_OFFSET(YsPrefPlayer, time_scale, 0x6c);
 // Row returned by to_1ce2a0_index_minus1 (one per ability level).
 struct YsAbilityLevel {
     u8 pad_0x0[0x34];
-    f32 field_34;    // 0x034 glide: minimum height above the ground
+    f32 glide_min_height;    // 0x034 glide: minimum height above the ground
     u8 pad_0x38[8];
     f32 field_40;    // 0x040 passed to func_00176a60
 };
-YS_CHECK_OFFSET(YsAbilityLevel, field_34, 0x34);
+YS_CHECK_OFFSET(YsAbilityLevel, glide_min_height, 0x34);
 YS_CHECK_OFFSET(YsAbilityLevel, field_40, 0x40);
 
 // Reaction command record (second argument of YS__PLAYER__exec_reaction_command).

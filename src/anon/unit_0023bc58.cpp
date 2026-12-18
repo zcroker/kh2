@@ -452,6 +452,7 @@ namespace n0023c6b8 {
 extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 // find_entry_in_group
 extern "C" u32 YI__LAYOUT__GetAllFrame(...) asm("YI__LAYOUT__GetAllFrame");
+// Returns the layout's total length in seconds (scaled).
 /*TARGET 0023c6b8*/
 f32 layout_get_all_frame_scaled(u32 a0) asm("_Z27layout_get_all_frame_scaledj");
 f32 layout_get_all_frame_scaled(u32 a0) {
@@ -467,6 +468,7 @@ namespace n0023c6f8 {
 
 void YI__LAYOUT__ChangeNumber(u32*) asm("YI__LAYOUT__ChangeNumber");
 void func_0023c598(u32*) asm("func_0023c598");
+// Changes a layout number, marks it changed and refreshes it.
 /*TARGET 0023c6f8*/
 void YI__LAYOUT__SetNumber(u32* p) asm("YI__LAYOUT__SetNumber");
 void YI__LAYOUT__SetNumber(u32* p) {

@@ -361,6 +361,7 @@ s32 YS__COMMAND_MENU__check_close(YsCmdMenu* p) {
 namespace n001bcde0 {
 u8 func_001bcde0(u8* p, s32 i) asm("func_001bcde0");
 struct E12 { u8 b[12]; };
+// Returns 1 if a command entry's level byte is below 4.
 u8 func_001bcde0(u8* p, s32 i) {
     E12* e = (E12*)(p + 12) + i;
     s32 r = e->b[5] < 4;
@@ -394,6 +395,7 @@ namespace n001bce90 {
 struct Ent4 { u16 id; u8 b; u8 pad; };
 void func_001bc778(u32) asm("func_001bc778");
 u8* YS__COMMAND_MENU__add(u32, u32, u32, s32) asm("YS__COMMAND_MENU__add");
+// Builds a command menu from a table of command ids.
 void YS__COMMAND_MENU__make_by_table(u32 a, Ent4* e, u32 n, u32 c) asm("YS__COMMAND_MENU__make_by_table");
 void YS__COMMAND_MENU__make_by_table(u32 a, Ent4* e, u32 n, u32 c) {
     u32 i;
@@ -711,6 +713,7 @@ W78Slot* YS__PLAYER_COMMAND__force_override(u8* o, s32 idx, u32 key, W78Five* sr
 namespace n001bd4e8 {
 void YS__PLAYER_COMMAND__close_submenu(void*) asm("YS__PLAYER_COMMAND__close_submenu");
 void YS__PLAYER_COMMAND__override(void*, s32, u32, u32, s32, s32) asm("YS__PLAYER_COMMAND__override");
+// Overrides the four top commands of Sora's menu and closes any submenu.
 void YS__PLAYER_COMMAND__override_top(u8* o, u32* v, u32 c) asm("YS__PLAYER_COMMAND__override_top");
 void YS__PLAYER_COMMAND__override_top(u8* o, u32* v, u32 c) {
     if (YS_CMDPLAYER(o)->obj->flags_588 & 0x2000000) return;
@@ -911,6 +914,7 @@ namespace n001bd8c8 {
 struct NoTail { ~NoTail() {} };
 u32 YS__COMMAND_ELEM__Get(u16) asm("YS__COMMAND_ELEM__Get");
 void YS__PLAYER_COMMAND__decide_command(u8*, u32, s32) asm("YS__PLAYER_COMMAND__decide_command");
+// Command menu: runs the command under the cursor.
 void YS__PLAYER_COMMAND___decide(u8* p) asm("YS__PLAYER_COMMAND___decide");
 void YS__PLAYER_COMMAND___decide(u8* p) {
     NoTail g;
@@ -1094,6 +1098,7 @@ void YS__PLAYER_COMMAND__hide(u8* p) {
 namespace n001bdcd0 {
 u32 func_001819c0(u32) asm("func_001819c0");
 u32 func_001bd590(u32) asm("func_001bd590");
+// Returns 1 if a command is not allowed or is blocked.
 u32 func_001bdcd0(u32 a) asm("func_001bdcd0");
 u32 func_001bdcd0(u32 a) {
     u32 r = 0;
@@ -2162,6 +2167,7 @@ void* YS__PRIZEBOX__Appear(u32 a, u32 b) {
 namespace n001bf6a8 {
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 typedef void (*Fn1bf6a8)(u8*);
+// Removes every prize box flagged for collection.
 void YS__PRIZEBOX__ClearAll(void) asm("YS__PRIZEBOX__ClearAll");
 void YS__PRIZEBOX__ClearAll(void) {
     u8* n = 0;
@@ -2182,6 +2188,7 @@ static inline f32 rrange(f32 lo, f32 hi) {
     return lo + frand() * (hi - lo);
 }
 void YS__ACTION_JUMP__start(u8*, u8*) asm("YS__ACTION_JUMP__start");
+// Starts a prize jump: pops the prize up with a random sideways speed.
 void func_001bf710(u8* a, u8* o) asm("func_001bf710");
 void func_001bf710(u8* a, u8* o) {
     YS__ACTION_JUMP__start(a, o);
@@ -2353,6 +2360,7 @@ void ys_prizebox_get_all(void) asm("_Z19ys_prizebox_get_allv");
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 extern u32 ys_player asm("ys_player");
 void YS__PRIZEBOX__get(u8*, u32) asm("YS__PRIZEBOX__get");
+// Collects every prize box that is flagged for collection, giving it to Sora.
 void ys_prizebox_get_all(void) {
     u32 v = ys_player;
     u8* n = 0;

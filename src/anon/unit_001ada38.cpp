@@ -104,6 +104,7 @@ namespace n001adb80 {
 struct S1adb80 { s32 a; s32 b; };
 u8 ys_max_mp_1adb80(void*, bool) asm("_ZN2YS5SHEET6max_mpEb");
 u8 func_001a1910_u8(void*, s32, s32) asm("YS__SHEET___add_hp");
+// Probably the game over MP refill: gives back MP and HP when the player is revived.
 u8 func_001adb80(void* a0, S1adb80* a1) asm("func_001adb80");
 u8 func_001adb80(void* a0, S1adb80* a1) {
     ys_max_mp_1adb80(a1, 0);
@@ -593,6 +594,7 @@ namespace n001ae650 {
 void sceCdBreak(void) asm("sceCdBreak");
 void sceCdSync(u32) asm("sceCdSync");
 void sceCdDiskReady(u32) asm("sceCdDiskReady");
+// Stops any disc read and waits for the drive to be ready.
 void cd_break_and_sync(void) asm("cd_break_and_sync");
 void cd_break_and_sync(void) {
     sceCdBreak();
@@ -807,6 +809,7 @@ namespace n001aeae0 {
 extern u32 D_00350cc8 asm("D_00350cc8");
 extern u32 D_00350cd0 asm("D_00350cd0");
 extern u32 D_00350ccc asm("D_00350ccc");
+// Clears the enemy death effect globals.
 void enemy_dead_pax_globals_clear() asm("enemy_dead_pax_globals_clear");
 void enemy_dead_pax_globals_clear() {
     D_00350cc8 = 0;
@@ -874,6 +877,7 @@ void YS__LOCALSET__SysInit(void) {
 namespace n001aebf0 {
 extern s32* D_01c94040[] asm("D_01c94040");
 extern void* D_01c9408c asm("D_01c9408c");
+// Selects a local set entry, or none if the index is too large.
 void YS__LOCALSET__select(u8* a) asm("YS__LOCALSET__select");
 void YS__LOCALSET__select(u8* a) {
     s32* t = D_01c94040[a[0]];
@@ -927,7 +931,7 @@ void func_001aec50(Mgr* m, s32 arg1, s32 mode) asm("func_001aec50");
 void func_001aec50(Mgr* m, s32 arg1, s32 mode) {
     m->mode = mode;
     m->field_04 = 0;
-    m->field_08 = 0;
+    m->state = 0;
     m->field_0c = 0;
     {
         Sub* p = &m->s1;
@@ -978,7 +982,7 @@ void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) asm("YS__GAMEOVER__GAMEO
 void YS__GAMEOVER__GAMEOVER(Mgr* m, s32 arg1, s32 mode) {
     m->mode = mode;
     m->field_04 = 0;
-    m->field_08 = 0;
+    m->state = 0;
     m->field_0c = 0;
     {
         Sub* p = &m->s1;
@@ -1359,7 +1363,7 @@ void func_001af638(s32 ev, s32 arg) {
     switch (ev) {
     case 9:
         func_00170888(arg);
-        ys_gameover_instance->field_08 = 7;
+        ys_gameover_instance->state = 7;
         break;
     case 8:
         func_0014aa58(func_0014ac08(), 0, 0);
@@ -1368,7 +1372,7 @@ void func_001af638(s32 ev, s32 arg) {
         func_00170888(arg);
         func_001af778(ys_gameover_instance);
         func_00253480(ys_gameover_instance->field_10, &ys_gameover_instance->s2);
-        ys_gameover_instance->field_08 = ev;
+        ys_gameover_instance->state = ev;
         break;
     }
 }
@@ -1530,6 +1534,7 @@ void YS__GAMEOVER__Abort() {
 namespace n001afa30 {
 extern u32 sys_vtbl asm("sys_vtbl");
 u32 sys_table_vtbl_reset_slots(u32, u32, u32, u32) asm("_Z26sys_table_vtbl_reset_slotsjjjj");
+// Sets the vibration table and resets its slots.
 u32 sys_table_set_vtbl(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_vtbljjjj");
 u32 sys_table_set_vtbl(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
@@ -1864,6 +1869,7 @@ namespace n001b01d8 {
 extern u32 ys_voice_vtable asm("ys_voice_vtable");
 void YS__VOICE__stop(void*) asm("YS__VOICE__stop");
 void func_00106420(void*) asm("func_00106420");
+// Voice destructor: stops the voice and frees itself.
 void YS__VOICE__deletingDtor(void** p) asm("YS__VOICE__deletingDtor");
 void YS__VOICE__deletingDtor(void** p) {
     *p = &ys_voice_vtable;

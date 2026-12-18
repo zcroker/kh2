@@ -91,6 +91,7 @@ extern "C" u32 YS__BGHIT__get_kind(u8* a0) {
 inline void* ATTRACT::operator new(u32 n) { return func_001050d8(n); }
 inline void ATTRACT::operator delete(void* p) { func_00105110(p); }
 
+// Creates an attract point (pulls things like prizes toward it) and adds it to the list.
 ATTRACT::ATTRACT(const VEC& p, f32 pw) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&pos), "r"(&p) : "$8", "memory");
     mask = 0; range = 0; power = pw; min = pw; max = pw; swirl = 0; center = 100.0f; falloff = 0.01f;

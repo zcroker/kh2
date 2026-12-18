@@ -1278,6 +1278,7 @@ namespace n00225aa8 {
 extern u8 D_0035daec asm("D_0035daec");
 extern u8 D_0035daed asm("D_0035daed");
 s32 sa__EVENT__is_waiting_cache_flush(void) asm("sa__EVENT__is_waiting_cache_flush");
+// Returns 1 if the event is waiting for sound, a message or the cache.
 /*TARGET 00225aa8*/
 s32 event_is_waiting(void) asm("event_is_waiting");
 s32 event_is_waiting(void) {
@@ -2275,6 +2276,7 @@ void sa__EVENT__padDisable(void) {
 namespace n00226da8 {
 u32 dk__SoftReset__enable(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z21dk__SoftReset__enablejjjjjjjj");
 void func_001384a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001384a0jjjjjjjj");
+// Probably the soft reset script call: clears a pause setting, then turns soft reset back on.
 /*TARGET 00226da8*/
 u32 func_00226da8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00226da8jjjjjjjj");
 u32 func_00226da8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -2342,6 +2344,7 @@ void sa__EVENT__request_end(u8 v) {
 // 00226ea0 (was src/anon/tiny_wrappers_more80_relaxed.cpp)
 namespace n00226ea0 {
 u32 sa__EVENT__event_end_sub(u32, u32, u32, u32) asm("_Z24sa__EVENT__event_end_subjjjj");
+// Ends the event now.
 /*TARGET 00226ea0*/
 u32 event_end_now(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13event_end_nowjjjj");
 u32 event_end_now(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2353,6 +2356,7 @@ u32 event_end_now(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00226ed0 (was src/sasa/event.cpp)
 namespace sa { // method 00226ed0
+// Sets the event read wait time to its default (0x4c4b40).
 /*TARGET 00226ed0*/
 void EVENT_readWaitInit() asm("_ZN2sa5EVENT12readWaitInitEv");
 void EVENT_readWaitInit() {
@@ -2389,6 +2393,7 @@ extern s32 D_0035de5c asm("D_0035de5c");
 extern u8 D_0035de54 asm("D_0035de54");
 extern f32 D_0035de1c asm("D_0035de1c");
 extern s32 sa_event_frame asm("sa_event_frame");
+// Sets the event frame to jump to (0 to clear).
 /*TARGET 00226f20*/
 void event_set_target_frame(s32 a0) asm("event_set_target_frame");
 void event_set_target_frame(s32 a0) {
@@ -2418,6 +2423,7 @@ void sa__EVENT__setJumpMode(u32 a0) {
 namespace n00226f90 {
 struct Tri { u32 a, b, c; };
 extern Tri sa_event_command_stream asm("sa_event_command_stream");
+// Clears the event command stream state.
 /*TARGET 00226f90*/
 void zero_global_block(void) asm("zero_global_block");
 void zero_global_block(void) {
@@ -2856,6 +2862,7 @@ extern s32 sa_event_read_wk asm("sa_event_read_wk");
 extern u8 D_0035db00[] asm("D_0035db00");
 void event_heap_free(u8*, u32) asm("event_heap_free");
 void read_wk_clear(u8*) asm("read_wk_clear");
+// Frees an event read work entry and its heap memory.
 /*TARGET 002278e0*/
 void event_read_wk_free(u8* p) asm("event_read_wk_free");
 void event_read_wk_free(u8* p) {
@@ -3409,6 +3416,7 @@ u32 EVENT_isSceneEventExec() {
 // 002283b0 (was src/sasa/event.cpp)
 namespace sa { // method 002283b0
 extern u32 area_current asm("area_current");
+// Returns 1 if the current world is Atlantica (world 11).
 /*TARGET 002283b0*/
 u32 EVENT_isLM() asm("_ZN2sa5EVENT4isLMEv");
 u32 EVENT_isLM() {
@@ -3421,6 +3429,7 @@ u32 EVENT_isLM() {
 // 002283c8 (was src/sasa/event.cpp)
 namespace sa { // method 002283c8
 extern u32 area_current asm("area_current");
+// Returns 1 if the current world is the Pride Lands (world 10).
 /*TARGET 002283c8*/
 u32 EVENT_isLK() asm("_ZN2sa5EVENT4isLKEv");
 u32 EVENT_isLK() {

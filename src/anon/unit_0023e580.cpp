@@ -26,6 +26,7 @@ struct Mgr {
     u8 slot[4];
 };
 void* YS__OBJDATA__get_kna(void*, s32, s32) asm("YS__OBJDATA__get_kna");
+// Model viewer: changes the motion of the model in one slot and loads that motion.
 void func_0023e580(Mgr* m, s32 idx, s32 a) asm("func_0023e580");
 void func_0023e580(Mgr* m, s32 idx, s32 a)
 {

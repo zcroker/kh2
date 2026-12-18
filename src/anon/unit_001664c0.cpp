@@ -157,6 +157,7 @@ void func_00166710(GsRect166* a0, u32 psm, u32 fbp, u32 a3, u32 a4, u32 a5, u32 
 // ---- 00166730 from src/anon/batch_w51.cpp
 namespace n00166730 {
 u32 ceil_log2(u16) asm("ceil_log2");
+// Builds the GS TEX0 register for a texture.
 u64 gs_make_tex0(GsRect166* t) asm("gs_make_tex0");
 u64 gs_make_tex0(GsRect166* t) {
     u32 lg = ceil_log2(t->w);
@@ -185,6 +186,7 @@ u32 ceil_log2(u32 a0) {
 // ---- 00166808 from src/anon/batch_w38.cpp
 namespace n00166808 {
 void obj_store_masked(u8*, u16, u32, u16, u16) asm("obj_store_masked");
+// Sets up a draw frame with a position offset and a mode byte.
 void frame_set_with_offset(u8* p, u8 k, u16 a, u32 b, u16 c, u16 d, s16 x, s16 y) asm("frame_set_with_offset");
 void frame_set_with_offset(u8* p, u8 k, u16 a, u32 b, u16 c, u16 d, s16 x, s16 y) {
     obj_store_masked(p, a, b, c, d);
@@ -197,6 +199,7 @@ void frame_set_with_offset(u8* p, u8 k, u16 a, u32 b, u16 c, u16 d, s16 x, s16 y
 // ---- 00166880 from src/anon/batch_w39.cpp
 namespace n00166880 {
 void obj_store_masked(u8*, u16, u32, u16, u16) asm("obj_store_masked");
+// Sets up a draw frame with a position offset and a mode byte.
 void frame_set_with_offset_2(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16 y) asm("frame_set_with_offset_2");
 void frame_set_with_offset_2(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16 y) {
     obj_store_masked(p, a, b, d, e);
@@ -209,6 +212,7 @@ void frame_set_with_offset_2(u8* p, u8 c, u16 a, u32 b, u16 d, u16 e, s16 x, s16
 // ---- 001668f8 from src/anon/batch_w14.cpp
 namespace n001668f8 {
 void zero_fields_0_4_6_8(void*) asm("zero_fields_0_4_6_8");
+// Sets up a draw frame with zero position and direct mode on.
 void gsrect_init_direct(u8* p) asm("gsrect_init_direct");
 void gsrect_init_direct(u8* p) {
     zero_fields_0_4_6_8(p);

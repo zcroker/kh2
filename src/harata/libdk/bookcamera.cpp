@@ -156,6 +156,7 @@ u8* BookCamera::create(u8* book) {
 
 extern "C" {
 
+// Book camera: saves its radius, offset and vectors.
 void dk__BookCamera__saveState(BcCam* c) {
     VAssign((V4*)&dk_book_camera_saved_v144, &c->v144);
     VAssign((V4*)&dk_book_camera_saved_v112, &c->v112);
@@ -163,6 +164,7 @@ void dk__BookCamera__saveState(BcCam* c) {
     dk_book_camera_saved_out = c->out;
 }
 
+// Book camera: restores the saved radius, offset and vectors.
 void dk__BookCamera__restoreState(BcCam* c) {
     c->radius = dk_book_camera_saved_radius;
     c->out = dk_book_camera_saved_out;

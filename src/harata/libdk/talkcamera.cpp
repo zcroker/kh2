@@ -172,6 +172,7 @@ extern "C" void dk__TalkCamera__create(YS::TARGET* t, u8 mode) {
 
 namespace dk {
 
+// Talk camera end task: warps the camera back to its normal mode and kills itself.
 void TalkCamera::ensureTask(TASK* task) {
     ObjCamera::getInstance()->setWarp();
     ObjCamera::getInstance()->returnMode();

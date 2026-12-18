@@ -68,12 +68,14 @@ ryj::PAX* EFFECT::GetSystemPax(void) {
     return &s_pax;
 }
 
+// Loads the shared effect file, starts its PAX effects and clears the dead effect list.
 void EFFECT::Init(void) {
     s_cache = func_001708f8(D_00350748, -1);
     ryj__PAX__init(&s_pax, ((EffBarEntry*)bar_find_nth(s_cache, 18, 0))->f_8);
     s_dead.Clear();
 }
 
+// Kills all shared effects and reloads them.
 void EFFECT::Ensure(void) {
     ryj__PAX__kill_all(&s_pax);
     ryj__PAX__ensure(&s_pax);
@@ -100,6 +102,7 @@ u8* YS__EFFECT__CategoryStart(u32 pax, u32 effect_no, V4* pos, u32 c, u32 d, u32
     return effect;
 }
 
+// Starts a PAX effect by number, or returns null if the effect is missing.
 u8* effect_start_pax_lookup(u32 pax, u32 effect_no, u32 e, u32 c, u32 d, u32 f) {
     s32 effect_id = func_001de2e0(pax, effect_no);
     if (effect_id < 0) return 0;

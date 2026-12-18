@@ -197,6 +197,7 @@ void YS__TURNPAGE__set(YsTurnPage* p, s32 t) {
 
 namespace taq2 {
 void YI__SEQUENCE__SetNumber(u32, u32) asm("YI__SEQUENCE__SetNumber");
+// Page turn mark: sets its animation when in mode 1.
 void func_001abe48(YsTurnPage* a0) asm("_Z16ctarget_001abe48jjjj");
 void func_001abe48(YsTurnPage* a0) {
     if ((u32)a0->mode == 1u) {
@@ -527,12 +528,14 @@ extern u32 ys_window_vtable asm("ys_window_vtable");
 extern u8 ys_window_list asm("ys_window_list");
 void list_unlink_off124(void*, void*) asm("list_unlink_off124");
 void func_00105110(void*) asm("_ZN4AREA4FreeEPv");
+// Window destructor: removes it from the window list.
 void func_001ac630(void** p) asm("func_001ac630");
 void func_001ac630(void** p) {
     NoTail keep_frame;
     *p = &ys_window_vtable;
     list_unlink_off124(&ys_window_list, p);
 }
+// Window destructor: removes it from the window list and frees it.
 void YS__WINDOW__dtor(void** p) asm("YS__WINDOW__dtor");
 void YS__WINDOW__dtor(void** p) {
     *p = &ys_window_vtable;
@@ -543,6 +546,7 @@ void YS__WINDOW__dtor(void** p) {
 
 namespace ta80 {
 typedef void (*VF)(u32, u32, u32, u32);
+// Destroys a window through its delete method, if it exists.
 void YS__WINDOW__destroy(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__WINDOW__destroy");
 void YS__WINDOW__destroy(u32 a0, u32 a1, u32 a2, u32 a3) {
     if (a0 != 0u) {
@@ -618,6 +622,7 @@ struct W;
 struct WVt { void* f[5]; void (*step)(W*); };
 struct W { WVt* vt; u8 pad[108]; s32 state; };
 struct O { WVt* vt; u8 pad[20]; W* win; };
+// Window step: runs the inner window, then this window's step once it is done (state 7).
 void func_001ac800(O* o) asm("func_001ac800");
 void func_001ac800(O* o) {
     o->win->vt->step(o->win);
@@ -630,6 +635,7 @@ namespace w34 {
 void YS__WINDOW__WINDOW(u8*, u32, u32, u32, u32, u32, u32) asm("YS__WINDOW__WINDOW");
 void YS__MESSAGEDRAW__set_window(u8*, u8*) asm("YS__MESSAGEDRAW__set_window");
 extern u8 ys_window_credit_vtable[] asm("ys_window_credit_vtable");
+// Sets up the credits window and links its message drawer to it.
 void YS__WINDOW_CREDIT__ctor_base(YsWindow* p, u32 a) asm("YS__WINDOW_CREDIT__ctor_base");
 void YS__WINDOW_CREDIT__ctor_base(YsWindow* p, u32 a) {
     YS__WINDOW__WINDOW((u8*)p, 4, 3, a, 0, 256, 365);
@@ -966,12 +972,14 @@ void YS__WINDOW_BASE__draw_anime(YsWindowBase* p, s32 x, s32 y, s32 a3)
 namespace w217 {
 extern u32 ys_window_balloon_vtable asm("ys_window_balloon_vtable");
 void YS__WINDOW_BASE__ctor_base(u32*, u32, u32, u32, u32, u32, u32, u32) asm("YS__WINDOW_BASE__ctor_base");
+// Sets up a speech balloon window.
 void YS__WINDOW_BALLOON__WINDOW_BALLOON(YsWindow* t, u32 a1, u32 a2) asm("YS__WINDOW_BALLOON__WINDOW_BALLOON");
 void YS__WINDOW_BALLOON__WINDOW_BALLOON(YsWindow* t, u32 a1, u32 a2) {
     YS__WINDOW_BASE__ctor_base((u32*)t, 3, 5, a1, a2, 128, 104, 0);
     t->vt = &ys_window_balloon_vtable;
     t->field_68.f = 1.0f;
 }
+// Sets up a speech balloon window.
 void YS__WINDOW_BALLOON__ctor_dup(YsWindow* t, u32 a1, u32 a2) asm("YS__WINDOW_BALLOON__ctor_dup");
 void YS__WINDOW_BALLOON__ctor_dup(YsWindow* t, u32 a1, u32 a2) {
     YS__WINDOW_BASE__ctor_base((u32*)t, 3, 5, a1, a2, 128, 104, 0);
@@ -997,6 +1005,7 @@ void YS__WINDOW_BALLOON__open_window(YsWindowBase* a0, s32 a1, s32 a2, s32 a3) {
 namespace w54 {
 void YS__WINDOW_BASE__ctor_base(void*, s32, s32, s32, s32, s32, s32, s32) asm("YS__WINDOW_BASE__ctor_base");
 extern u8 ys_window_check_vtable[] asm("ys_window_check_vtable");
+// Sets up a check window (a small text window used to confirm something).
 void YS__WINDOW_CHECK__ctor_base(YsWindow* p, s32 a1) asm("YS__WINDOW_CHECK__ctor_base");
 void YS__WINDOW_CHECK__ctor_base(YsWindow* p, s32 a1) {
     YS__WINDOW_BASE__ctor_base(p, 3, 4, a1, 0, 256, 32, 3);
@@ -1009,6 +1018,7 @@ void YS__WINDOW_CHECK__ctor_base(YsWindow* p, s32 a1) {
 namespace w55 {
 void YS__WINDOW_BASE__ctor_base(u8*, u32, u32, u32, u32, u32, u32, u32) asm("YS__WINDOW_BASE__ctor_base");
 extern u8 ys_window_check_vtable[] asm("ys_window_check_vtable");
+// Sets up a check window (a small text window used to confirm something).
 void YS__WINDOW_CHECK__WINDOW_CHECK(YsWindow* p, u32 b) asm("YS__WINDOW_CHECK__WINDOW_CHECK");
 void YS__WINDOW_CHECK__WINDOW_CHECK(YsWindow* p, u32 b) {
     YS__WINDOW_BASE__ctor_base((u8*)p, 3, 4, b, 0, 256, 32, 3);

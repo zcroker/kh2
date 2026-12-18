@@ -195,6 +195,7 @@ void sa__MUSICAL_SCORE_BASE__updateInit(void* obj) {
     dk__Obj2D__update(obj);
 }
 
+// Destroys an Atlantica display object through its delete method.
 void func_00229498(u8* p) {
     if (p != 0) {
         (*(void (**)(u8*))(*(u8**)p + 16))(p);
@@ -260,6 +261,7 @@ void MUSICAL_SCORE::setBaseParent(dk::Sprite* parent, int base) {
 }
 }  // namespace sa
 
+// Destroys the Atlantica score display through its delete method.
 void sa__MUSICAL_SCORE__destroy(u8* p) {
     if (p != 0) {
         (*(void (**)(u8*))(*(u8**)p + 16))(p);

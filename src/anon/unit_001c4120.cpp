@@ -181,6 +181,7 @@ namespace n001c4410 {
 void YS__CROWDOBJ__CROWDOBJ_base(void*, u32, s32, s32) asm("YS__CROWDOBJ__CROWDOBJ_base");
 extern u8 ys_crowd_m_ex660_vtable[] asm("ys_crowd_m_ex660_vtable");
 extern E16f D_01d49590[] asm("D_01d49590");
+// Builds a crowd object with 8 members spaced evenly in a circle.
 void func_001c4410(u8* p, u32 a1) asm("func_001c4410");
 void func_001c4410(u8* p, u32 a1) {
     YS__CROWDOBJ__CROWDOBJ_base(p, a1, 0, 1500);
@@ -194,6 +195,7 @@ namespace n001c4498 {
 void YS__CROWDOBJ__CROWDOBJ_base(void*, u32, s32, s32) asm("YS__CROWDOBJ__CROWDOBJ_base");
 extern u8 ys_crowd_m_ex660_vtable[] asm("ys_crowd_m_ex660_vtable");
 extern E16f D_01d49590[] asm("D_01d49590");
+// Builds a crowd object with 8 members spaced evenly in a circle.
 void YS__CROWD_M_EX660__CROWD_M_EX660(u8* p, u32 a1) asm("YS__CROWD_M_EX660__CROWD_M_EX660");
 void YS__CROWD_M_EX660__CROWD_M_EX660(u8* p, u32 a1) {
     YS__CROWDOBJ__CROWDOBJ_base(p, a1, 0, 1500);
@@ -280,6 +282,7 @@ void YS__OBJ___OVR_set_unit_data(void*) asm("YS__OBJ___OVR_set_unit_data");
 s32 func_0016c008(void*, s32) asm("func_0016c008");
 extern s32 D_01d49650 asm("D_01d49650");
 extern u8 D_0035160c asm("D_0035160c");
+// Reads unit data and sets two globals from its arguments.
 void func_001c48a8(void* p) asm("func_001c48a8");
 void func_001c48a8(void* p) {
     YS__OBJ___OVR_set_unit_data(p);

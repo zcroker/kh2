@@ -101,6 +101,7 @@ YS::ITEM_TABLE* YS__ITEM_TABLE__Get(u32 id) {
 }
 }
 
+// Steps through the item table: returns the first entry for null, else the next one or null at the end.
 const YS::ITEM_TABLE* YS::ITEM_TABLE::Each(const ITEM_TABLE* p) {
     if (!p) return s_item->e;
     p++;

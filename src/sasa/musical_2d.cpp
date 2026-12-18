@@ -33,6 +33,7 @@ static char sa_musical_2d_file_name[40] asm("sa_musical_2d_file_name");
 extern u32 region_data_language;
 u8* sa_musical_2d_work;
 
+// Builds the path of the Atlantica song 2D file for the game's language.
 char* musical_2d_file_name(void) {
     sprintf(sa_musical_2d_file_name, "file/%s/mg_lm_mu.2ld", region_data_language);
     func_002ff3fc(sa_musical_2d_file_name);

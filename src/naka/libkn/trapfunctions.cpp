@@ -104,6 +104,7 @@ void trap_empty_func(BD_VALUE* bd) {
     kn__Stitch__set_screen_position(Friend_getPersonality(OBJ(bd)), bd[1].i);
 }
 
+// Script call: returns Stitch's position.
 static void trap_2f0740(BD_VALUE* bd) {
     FVector t;
     kn__Stitch__getPosition(&t, Friend_getPersonality(OBJ(bd)));
@@ -125,6 +126,7 @@ void kn__trap_personality_vslot11(BD_VALUE* bd) {
     (*(void (**)(void*))(*(u8**)p + 44))(p);
 }
 
+// Script call: returns the point Chicken Little aims his shot at.
 void kn__trap_chickenlittle_get_shoot_target(BD_VALUE* bd) {
     kn::FVector t;
     kn__ChickenLittle__get_shoot_target(&t, Friend_getPersonality(OBJ(bd)));
@@ -166,6 +168,7 @@ extern "C" void kn__trap_obj_set_stop_timer(BD_VALUE* bd) {
 
 namespace kn {
 
+// Script call: starts one of Stitch's effects.
 void trap_stitch_effect_start(BD_VALUE* bd) {
     void* p = Friend_getPersonality(OBJ(bd));
     bd[0].i = kn__Stitch__startEffect(p, bd[1].i, bd[2].p ? ((KnTrapRef*)bd[2].p)->obj : 0, bd[3].i, bd[4].i,
@@ -209,6 +212,7 @@ static void trap_2f0ad0(BD_VALUE* bd) {
 
 extern "C" {
 
+// Script call: makes the party member follow Sora and stores its movement and inertia.
 void kn__trap_friend_follow_player(BD_VALUE* bd) {
     u8* o = OBJ(bd);
     kn__Friend__followPlayer(o);
@@ -216,6 +220,7 @@ void kn__trap_friend_follow_player(BD_VALUE* bd) {
     *(kn::FVector*)(o + 32) = *kn__Friend__getInertia(o);
 }
 
+// Script call: makes the party member follow its enemy and stores its movement and inertia.
 void kn__trap_friend_follow_enemy(BD_VALUE* bd) {
     u8* o = OBJ(bd);
     Friend_followEnemy(o);
@@ -227,6 +232,7 @@ void kn__trap_friend_follow_enemy(BD_VALUE* bd) {
 
 namespace kn {
 
+// Script call: returns whether the party member's control flag 0x40 is set.
 static void trap_2f0bd0(BD_VALUE* bd) {
     YsFriendSub* t = YS_FRIEND(bd[0].p)->ctl_friend;
     s32 result = 0;
@@ -246,6 +252,7 @@ void trap_peterpan_receive_notify_player_target(BD_VALUE* bd) {
     bd[0].i = Peterpan_receiveNotifyPlayerTarget(Friend_getPersonality(OBJ(bd)));
 }
 
+// Script call: lets Peter Pan accept Sora's target when he is told about it.
 void trap_peterpan_accept_notify_player_target(BD_VALUE* bd) {
     void* p = Friend_getPersonality(OBJ(bd));
     if (Peterpan_receiveNotifyPlayerTarget(p))

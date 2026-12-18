@@ -41,6 +41,7 @@ void CameraManager::clear() {
     } while (i >= 0);
 }
 
+// Removes all three world map cameras.
 void CameraManager::removeAll() {
     for (s32 i = 0; i < 3; i++) {
         remove(i);
@@ -95,6 +96,7 @@ s32 CameraManager::update() {
     return found;
 }
 
+// World map camera task: kills itself when the camera update ends.
 static void exec(TASK* t) {
     if (!s_instance.update()) {
         TASK__kill(t);

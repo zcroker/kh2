@@ -42,6 +42,7 @@ typedef char check_PppMdlLoopPrm_1c[(offsetof(PppMdlLoopPrm, field_1c) == 0x1c) 
 // 001ef780 (gap, written for the unit)
 namespace n001ef780 {
 struct S { u8 pad[12]; union { s32 i; f32 f; } a; s32 b; u8 p2[4]; f32 c; f32 e; f32 d; };
+// Particle program setup: clears the work counter and copies one value into three fields.
 void func_001ef780(PppPObj* o, PppCmd* t) asm("func_001ef780");
 void func_001ef780(PppPObj* o, PppCmd* t) {
     S* s = (S*)(o->work + t->offs[0]);
@@ -306,6 +307,7 @@ void pppSclMoveLoopCon(u32, u32, u32, u32) asm("_Z17pppSclMoveLoopConjjjj");
 struct Vec3 {
     f32 x, y, z;
 };
+// Particle loop setup: clears the scale movement.
 /*TARGET 001efd38*/
 void pppSclMoveLoopCon(u32 a0, u32 pppCmd, u32, u32) asm("_Z17pppSclMoveLoopConjjjj");
 void pppSclMoveLoopCon(u32 a0, u32 pppCmd, u32, u32) {
@@ -415,6 +417,7 @@ void func_001eff48(u8* o, u8* t) { ((PppLoopWork*)(((PppPObj*)o)->work + ((PppCm
 namespace n001eff60 {
 struct T { s32 id; V v; };
 struct S { V v; T* t; };
+// Particle step: makes the position relative to its target (float values).
 void func_001eff60(PppPObj* o, u8* t) asm("func_001eff60");
 void func_001eff60(PppPObj* o, u8* t) {
     S* s = (S*)(o->work + ((PppCmd*)t)->offs[0]);
@@ -482,6 +485,7 @@ namespace n001f00b0 {
 struct V { s32 x, y, z; };
 struct T { s32 id; V v; };
 struct S { V v; T* t; };
+// Particle step: makes the position relative to its target (integer values).
 void func_001f00b0(PppPObj* o, u8* t) asm("func_001f00b0");
 void func_001f00b0(PppPObj* o, u8* t) {
     S* s = (S*)(o->work + ((PppCmd*)t)->offs[0]);
@@ -602,6 +606,7 @@ void func_001f02c8(u8* o, u8* t) { ((PppLoopWork*)(((PppPObj*)o)->work + ((PppCm
 namespace n001f02e0 {
 struct T { s32 id; V v; };
 struct S { V v; T* t; };
+// Particle step: makes the position relative to its target (float values).
 void func_001f02e0(PppPObj* o, u8* t) asm("func_001f02e0");
 void func_001f02e0(PppPObj* o, u8* t) {
     S* s = (S*)(o->work + ((PppCmd*)t)->offs[0]);

@@ -437,6 +437,7 @@ void printf(const char*, ...) asm("printf");
 extern char str_ppp_assertion_failed_fmt[] asm("str_ppp_assertion_failed_fmt");
 extern char str_ppp_assert_file_line_fmt[] asm("str_ppp_assert_file_line_fmt");
 extern char D_00370c10[] asm("D_00370c10");
+// Particle error: prints the assertion message with its file and line, then stops the game.
 /*TARGET 00223448*/
 void ppp_assert_fail_msg(u32 a, u32 b, u32 c, u32 d) asm("ppp_assert_fail_msg");
 void ppp_assert_fail_msg(u32 a, u32 b, u32 c, u32 d) {

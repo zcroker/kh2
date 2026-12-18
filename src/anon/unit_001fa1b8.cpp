@@ -286,6 +286,7 @@ struct Spr { u8* p; u8 c[4]; void* tex; f32 f; u16 h0, h1; void* uv; };
 
 namespace n001fa750 {
 void KeLnsLp_Init(S*) asm("KeLnsLp_Init");
+// Particle program setup: starts the lens loop work and clears two fields.
 void func_001fa750(u8* self, PppPrgCtx* t) asm("func_001fa750");
 void func_001fa750(u8* self, PppPrgCtx* t) {
     S* s = (S*)(self + *t->off + 0xa0);
@@ -479,6 +480,7 @@ void func_001faa18(u8* o, Prm* prm, PppPrgCtx* c) {
 // 001fab08 (was src/anon/batch_w19.cpp)
 namespace n001fab08 {
 void KeLnsClm_Init(void*) asm("KeLnsClm_Init");
+// Particle program setup: starts the lens column work in mode 4.
 /*TARGET 001fab08*/
 void pppKeLnsClmCon(u8* p, PppPrgCtx* q) asm("pppKeLnsClmCon");
 void pppKeLnsClmCon(u8* p, PppPrgCtx* q) {

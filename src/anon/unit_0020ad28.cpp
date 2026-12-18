@@ -227,6 +227,7 @@ extern VG ppp_camera_ref asm("ppp_camera_ref");
 extern VG D_01da8b90 asm("D_01da8b90");
 void sceVu0SubVector(VG*, VG*, VG*) asm("sceVu0SubVector");
 void sceVu0Normalize(VG*, VG*) asm("sceVu0Normalize");
+// Particle: computes the camera view direction.
 void func_0020b300(void) asm("func_0020b300");
 void func_0020b300(void) {
     sceVu0SubVector(&D_01da8b90, &ppp_camera_ref, &ppp_camera_pos);

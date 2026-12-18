@@ -286,6 +286,7 @@ void YS__MAGIC__Init(void)
 }
 
 
+// Reloads the six spell slots and resets the shortcuts.
 void YS__MAGIC__Reset(void)
 {
     for (s32 i = 0; i < 6; i++) ys_magic_entries[i].data = (W1626ScriptData*)YS__MAGIC__GetTable(i);
@@ -373,6 +374,7 @@ void YS__MAGIC__shot(MAGIC* p) {
     func_0016cbc8(p->vm, 21, 0, 0);
 }
 
+// Sets a spell's MP cost (if above 0) and adds it to the area load cost.
 void magic_set_cost(f32 cost, MAGIC* p) {
     if (!(0.0f < cost)) return;
     p->cost = cost;
@@ -402,6 +404,7 @@ void MAGIC::MpDriveDisable(s32 a) {
     magic_mp_drive_bits[(u32)a >> 5] |= 1 << (a & 31);
 }
 
+// Returns whether a spell can be cast in MP Charge: 2 if it is always allowed, else 1 if its bit is not blocked.
 u8 MAGIC::GetMpDriveStatus(s32 a) {
     u8* p = YS__COMMAND_ELEM__Get(func_001a67b0(a));
     u32 mask = 1u << (a & 0x1f);
@@ -443,6 +446,7 @@ W261En* YS__MAGIC__GetTable(s32 id) {
     return best;
 }
 
+// Returns a spell's unit length, or 0.
 u8 func_001a6780(s32 i) {
     W1626ScriptData* d = ys_magic_entries[i].data;
     if (!d) return 0;
@@ -453,6 +457,7 @@ u8 func_001a6780(s32 i) {
 
 namespace YS {
 
+// Returns the command id of a spell slot, or 0.
 u16 MAGIC::GetCommand(s32 i) {
     W1626ScriptData* d = ys_magic_entries[i].data;
     if (!d) return 0;

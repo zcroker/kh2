@@ -88,6 +88,7 @@ void YS__HITMARK__Add(void* x) {
 namespace n001c2c98 {
 void YS__ENEMYBASE__ENEMYBASE_base(void*) asm("YS__ENEMYBASE__ENEMYBASE_base");
 extern u8 D_00351468[] asm("D_00351468");
+// Builds an enemy of object type 23 and sets its type flags.
 void YS__OBJTYPE23__ctor_base(u8* p) asm("YS__OBJTYPE23__ctor_base");
 void YS__OBJTYPE23__ctor_base(u8* p) {
     YS__ENEMYBASE__ENEMYBASE_base(p);

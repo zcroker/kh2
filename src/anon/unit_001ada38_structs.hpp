@@ -29,7 +29,7 @@ struct YsGameOverSub {
 struct YsGameOver {
     s32 mode;               // 0x00 (0..3, set by YS__GAMEOVER__GAMEOVER)
     s32 field_04;           // 0x04
-    s32 field_08;           // 0x08 (state; set to 7/8 by the event callback)
+    s32 state;           // 0x08 (state; set to 7/8 by the event callback)
     u8 field_0c;            // 0x0c
     u8 pad_0x0d[3];
     s32 field_10;           // 0x10
@@ -39,7 +39,7 @@ struct YsGameOver {
 };
 
 typedef char check_YsGameOverSub_size[(sizeof(YsGameOverSub) == 0x1c) ? 1 : -1];
-typedef char check_YsGameOver_field_08[(offsetof(YsGameOver, field_08) == 0x8) ? 1 : -1];
+typedef char check_YsGameOver_field_08[(offsetof(YsGameOver, state) == 0x8) ? 1 : -1];
 typedef char check_YsGameOver_field_10[(offsetof(YsGameOver, field_10) == 0x10) ? 1 : -1];
 typedef char check_YsGameOver_s1[(offsetof(YsGameOver, s1) == 0x14) ? 1 : -1];
 typedef char check_YsGameOver_s2[(offsetof(YsGameOver, s2) == 0x30) ? 1 : -1];

@@ -34,6 +34,7 @@
 // ---- 00170f58 gap
 namespace g00170f58 {
 u32 YS__OBJ__is_exist(s32) asm("YS__OBJ__is_exist");
+// Script call: returns 1 if an object exists.
 void func_00170f58(BD_VALUE* bd) asm("func_00170f58");
 void func_00170f58(BD_VALUE* bd) {
     s32 r = 0;
@@ -197,6 +198,7 @@ struct O171 { char p[0x7f8]; u32 fl; char q[0x30]; };
 namespace n00171268 {
 struct A171 { O171* o; f32 f; };
 void YS__FADE__start(void* a, f32 b, f32 c, f32 d) asm("_Z15YS__FADE__startjfff");
+// Script call: fades a system object out.
 void YS__trap_sysobj_fadeout(A171* a) asm("YS__trap_sysobj_fadeout");
 void YS__trap_sysobj_fadeout(A171* a) {
     O171* o = a->o;
@@ -209,6 +211,7 @@ void YS__trap_sysobj_fadeout(A171* a) {
 namespace n001712b0 {
 struct A171 { O171* o; f32 f; };
 void YS__FADE__start(void* a, f32 b, f32 c, f32 d) asm("_Z15YS__FADE__startjfff");
+// Script call: fades a system object in.
 void YS__trap_sysobj_fadein(A171* a) asm("YS__trap_sysobj_fadein");
 void YS__trap_sysobj_fadein(A171* a) {
     O171* o = a->o;
@@ -288,6 +291,7 @@ void func_001713d8(BD_VALUE* bd) { bd->i = U170(bd[0].p)->ref_obj->field_aa8; }
 // ---- 001713f0 from src/anon/batch_w1.cpp
 namespace n001713f0 {
 void YS__BTLOBJ__set_hitback(void*, s32, f32) asm("YS__BTLOBJ__set_hitback");
+// Script call: sets an object's hit-back.
 void trap_obj_set_hitback(BD_VALUE* bd) asm("trap_obj_set_hitback");
 void trap_obj_set_hitback(BD_VALUE* bd) {
     void* o = U170(bd[0].p)->ref_obj;
@@ -302,6 +306,7 @@ struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 Q16* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 extern Q16 D_01c5f480 asm("D_01c5f480");
+// Script call: returns an object's position.
 void trap_obj_get_pos(u8** p) asm("trap_obj_get_pos");
 void trap_obj_get_pos(u8** p) {
     Q16* v = YS__OBJ__get_pos((u32)U170(*p)->ref_obj);                          
@@ -322,6 +327,7 @@ void trap_obj_set_pos(BD_VALUE* bd) {
 // ---- 00171480 from src/anon/batch_w10.cpp
 namespace n00171480 {
 void YS__OBJ__reset_pos(void*, void*) asm("YS__OBJ__reset_pos");
+// Script call: moves an object to a new position.
 void YS__trap_obj_reset_pos(u8* p) asm("YS__trap_obj_reset_pos");
 void YS__trap_obj_reset_pos(u8* p) {
     u32 tmp[4] __attribute__((aligned(16)));
@@ -542,6 +548,7 @@ namespace n00171848 {
 inline void* operator new(unsigned int, void* p) { return p; }
 void YS__OBJ__is_exist(void*) asm("_Z17YS__OBJ__is_existjjjj");
 void party_use_mp(void*) asm("_ZN2YS5PARTY6use_mpEv");
+// Script call: uses MP for a party member.
 void YS__trap_obj_use_mp(void** p) asm("YS__trap_obj_use_mp");
 void YS__trap_obj_use_mp(void** p) {
     if (*p) YS__OBJ__is_exist(((void**)*p)[1]);
@@ -601,6 +608,7 @@ void trap_obj_set_rot(BdObjFloat* a) {
 namespace n00171930 {
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 void YS__OBJ__set_wish_dir(void*, Vec4*) asm("YS__OBJ__set_wish_dir");
+// Script call: sets the direction an object wants to face.
 void trap_obj_set_wish_dir(u8** p) asm("trap_obj_set_wish_dir");
 void trap_obj_set_wish_dir(u8** p) {
     Vec4 v;
@@ -675,6 +683,7 @@ void YS__trap_obj_set_cannon_param(S1a40* p) {
 // ---- 00171a70 from src/anon/batch_w29.cpp
 namespace n00171a70 {
 u32* party_get_ability(u32 p) asm("_ZN2YS5PARTY11get_abilityEv");
+// Script call: returns whether an object has an ability.
 void trap_obj_has_ability(u32* v) asm("trap_obj_has_ability");
 void trap_obj_has_ability(u32* v) {
     u32* bits = party_get_ability((u32)U170(v[0])->ref_obj);
@@ -867,6 +876,7 @@ u32 trap_obj_act_start_pri(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace g00171e00 {
 struct O171 { char p[0x7f8]; volatile u32 fl; char q[0x30]; };
 void YS__FADE__start(void* a, f32 b, f32 c, f32 d) asm("_Z15YS__FADE__startjfff");
+// Script call: fades a gimmick object out right away (once).
 void func_00171e00(BD_VALUE* bd) asm("func_00171e00");
 void func_00171e00(BD_VALUE* bd) {
     O171* o = (O171*)U170(bd[0].p)->ref_obj;

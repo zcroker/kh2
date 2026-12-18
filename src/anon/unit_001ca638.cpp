@@ -99,6 +99,7 @@ void func_00105110(void*) asm("func_00105110");
 void func_001a4e30(void*) asm("func_001a4e30");
 extern u8 ys_prize_kind7_vtable asm("ys_prize_kind7_vtable");
 extern void* ys_prize_kind7_instance asm("ys_prize_kind7_instance");
+// Prize type 7 destructor: clears its global instance and frees the prize.
 void YS__PRIZE_KIND7__dtor_delete(void** p) asm("YS__PRIZE_KIND7__dtor_delete");
 void YS__PRIZE_KIND7__dtor_delete(void** p) {
     *p = &ys_prize_kind7_vtable;

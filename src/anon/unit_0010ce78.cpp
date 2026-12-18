@@ -86,6 +86,7 @@ static inline u8 h0_0010ce78(void) {
     if (TARGET_is_exist_00190140(&friend_leader_target)) r = friend_leader_target != 0;
     return r;
 }
+// Party member AI: returns 0 if its target is still the leader's target, else 1 (target is lost).
 /*TARGET 0010ce78*/
 s32 kn__Friend__checkLostTarget_together(S0_0010ce78* p) asm("kn__Friend__checkLostTarget_together");
 s32 kn__Friend__checkLostTarget_together(S0_0010ce78* p) {

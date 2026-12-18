@@ -101,6 +101,7 @@ public:
 }
 
 extern "C" {
+// Clears the music state flags.
 void dk__BGM__resetFlags() {
     D_00347d50 = 0;
     D_00347d54 = 0;

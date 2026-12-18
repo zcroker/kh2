@@ -129,12 +129,14 @@ void event_slot_set_resources(EVENT88* e, s32 n, u32* res) {
     e->res = res;
 }
 
+// Adds an entry of type 0 to an event slot.
 void event_slot_add_entry0(EVENT88* e, u32 id) {
     Ent198* x = &e->ents[e->nents++];
     x->type = 0;
     x->id = id;
 }
 
+// Adds an entry of type 1 to an event slot.
 void event_slot_add_entry1(EVENT88* e, u32 id) {
     Ent198* x = &e->ents[e->nents++];
     x->type = 1;
@@ -168,6 +170,7 @@ s32 YS__SIGNAL_HOOK__SignalCall(EVENT88* e) {
     return func_0019f060(e->jmp.w);
 }
 
+// Finds a signal hook, runs it and returns its jump target.
 S36 YS__SIGNAL_HOOK__GetJumper(u32 a1) {
     EVENT88* v = YS__SIGNAL_HOOK__Search(a1, -1);
     YS__SIGNAL_HOOK__exec(v);

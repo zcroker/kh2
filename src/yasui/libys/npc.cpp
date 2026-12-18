@@ -376,6 +376,7 @@ L2:
 namespace n0018b200 {
 s32 func_001883d8(u8*, void*) asm("func_001883d8");
 void func_001880b0(u8*, void*) asm("func_001880b0");
+// NPC routine step: runs the NPC's "before_check" script function if the script has one.
 void YS__NPC__before_check(YsNpc* p) asm("YS__NPC__before_check");
 void YS__NPC__before_check(YsNpc* p) {
     u8* s = p->act_bytes;

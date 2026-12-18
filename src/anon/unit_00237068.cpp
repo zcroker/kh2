@@ -203,6 +203,7 @@ void YI__SPRITE__SetNormalMode(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002373b0 {
 u32 func_002373b0(YiSprite* p) asm("func_002373b0");
 u32 func_002373b0(YiSprite* p) { return (u32)(p->fade_state - 2) < 2; }
+// Starts a sprite fade (state 2) with a length and a wait.
 void func_002373c0(YiSprite* p, s32 a, s32 b) asm("func_002373c0");
 void func_002373c0(YiSprite* p, s32 a, s32 b) {
     p->fade_state = 2;
@@ -211,6 +212,7 @@ void func_002373c0(YiSprite* p, s32 a, s32 b) {
 }
 u32 func_002373d8(YiSprite* p) asm("func_002373d8");
 u32 func_002373d8(YiSprite* p) { return (u32)(p->fade_state - 4) < 2; }
+// Starts a sprite fade (state 4) with a length and a wait.
 void func_002373e8(YiSprite* p, s32 a, s32 b) asm("func_002373e8");
 void func_002373e8(YiSprite* p, s32 a, s32 b) {
     p->fade_state = 4;
@@ -219,6 +221,7 @@ void func_002373e8(YiSprite* p, s32 a, s32 b) {
 }
 u32 func_00237400(YiSprite* p) asm("func_00237400");
 u32 func_00237400(YiSprite* p) { return (u32)(p->fade_state - 6) < 2; }
+// Starts a sprite fade (state 6) with a length and a wait.
 void func_00237410(YiSprite* p, s32 a, s32 b) asm("func_00237410");
 void func_00237410(YiSprite* p, s32 a, s32 b) {
     p->fade_state = 6;
@@ -234,6 +237,7 @@ s32 func_00237428(T237* t, s32 i, s32 j) {
 
 // 00237458 (was src/anon/batch_w14.cpp)
 namespace n00237458 {
+// Moves one part of a sprite group to a new X position.
 /*TARGET 00237458*/
 void YI__SPRITE__SetGroupX(YiSprite* p, u32 i, s32 j, s32 v) asm("YI__SPRITE__SetGroupX");
 void YI__SPRITE__SetGroupX(YiSprite* p, u32 i, s32 j, s32 v) {  // entry20_accumulate
@@ -258,6 +262,7 @@ namespace n002374c8 {
 
 struct Ent20 { u32 _0; u32 b; u32 _8; u32 c; u32 _10; };
 struct Tbl { u32 _0; u32 _4; Ent20* ents; u32* idx; };
+// Moves one part of a sprite group to a new Y position.
 /*TARGET 002374c8*/
 void YI__SPRITE__SetGroupY(Tbl* t, int i, int j, u32 v) asm("YI__SPRITE__SetGroupY");
 void YI__SPRITE__SetGroupY(Tbl* t, int i, int j, u32 v) {  // entry20_accumulate_b
@@ -351,6 +356,7 @@ struct IdxEnt {
     u16 base;
     u16 pad;
 };
+// Sets the width and height of one part of a sprite group.
 /*TARGET 00237640*/
 void YI__SPRITE__SetGroupWH(YiSprite* p, s32 i, s32 j, s32 dx, s32 dy) asm("YI__SPRITE__SetGroupWH");
 void YI__SPRITE__SetGroupWH(YiSprite* p, s32 i, s32 j, s32 dx, s32 dy) {
@@ -552,6 +558,7 @@ void YI__SPRITE__SetScale(YiSprite* a0, f32 a1, f32 scale_y, f32 scale_z) {  // 
 
 // 00237a88 (was gap)
 namespace n00237a88 {
+// Sets the sprite's X scale and its combined scales.
 void func_00237a88(YiSprite* p, f32 x) asm("func_00237a88");
 void func_00237a88(YiSprite* p, f32 x) {
     p->scale_x = x;

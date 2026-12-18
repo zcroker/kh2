@@ -120,6 +120,7 @@ namespace n0023e738 {
 // 0x002345c0: definition moved into src/anon/unit_002335e8.cpp
 
 struct P23 { s16 a; s16 pad[3]; s16 b; };
+// Sets the X and Y position adjust of a menu model slot.
 /*TARGET 0023e738*/
 void Tz__MenuObj__SetAdjustPos(u8* p, u32 i, s16 a, s16 b) asm("Tz__MenuObj__SetAdjustPos");
 void Tz__MenuObj__SetAdjustPos(u8* p, u32 i, s16 a, s16 b) {  // store_2halfwords_2928
@@ -132,6 +133,7 @@ void Tz__MenuObj__SetAdjustPos(u8* p, u32 i, s16 a, s16 b) {  // store_2halfword
 // 0023e760 (was gap)
 namespace n0023e760 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
+// Model viewer: copies the position of the model in one slot.
 u8* func_0023e760(u8* d, Tz::MenuObjLayout* p, s32 i) asm("func_0023e760");
 u8* func_0023e760(u8* d, Tz::MenuObjLayout* p, s32 i) {
     Tz::MenuObjLayout* o = p;
@@ -161,6 +163,7 @@ u8* Tz__MenuObj__GetRot(u8* d, u8* p, s32 i) {
 // 0023e7b0 (was gap)
 namespace n0023e7b0 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
+// Model viewer: copies the scale of the model in one slot.
 u8* func_0023e7b0(u8* d, Tz::MenuObjLayout* p, s32 i) asm("func_0023e7b0");
 u8* func_0023e7b0(u8* d, Tz::MenuObjLayout* p, s32 i) {
     Tz::MenuObjLayout* o = p;
@@ -184,12 +187,14 @@ void func_0023e7d8(Tz::MenuObjLayout* p, s32 i, f32 x, f32 y, f32 z) {
     v.x = x; v.y = y; v.z = z; v.w = 0;
     *d = v;
 }
+// Sets the X position of a menu model slot.
 void func_0023e818(u8* p, s32 a1, f32 a2) asm("func_0023e818");
 void func_0023e818(u8* p, s32 a1, f32 a2) {
     Tz::MenuObjLayout* a0 = (Tz::MenuObjLayout*)p;
     Tz::MenuObjLayout* o = a0;
     o->slots[o->slot_idx[a1]].trans[0] = a2;
 }
+// Sets the Y position of a menu model slot.
 void func_0023e838(u8* p, s32 a1, f32 a2) asm("func_0023e838");
 void func_0023e838(u8* p, s32 a1, f32 a2) {
     Tz::MenuObjLayout* a0 = (Tz::MenuObjLayout*)p;
@@ -200,6 +205,7 @@ void func_0023e838(u8* p, s32 a1, f32 a2) {
 
 // 0023e858 (was src/tozawa/menu_obj.cpp)
 namespace Tz { // method 0023e858
+// Sets the Z position of a menu model slot.
 /*TARGET 0023e858*/
 void MenuObj::SetTransZ(s32 a1, f32 a2) {
     Tz::MenuObjLayout* a0 = (Tz::MenuObjLayout*)this;
@@ -230,6 +236,7 @@ void func_0023e878(Tz::MenuObjLayout* p, s32 i, f32 x, f32 y, f32 z) {
 
 // 0023e8b8 (was src/tozawa/menu_obj.cpp)
 namespace Tz { // method 0023e8b8
+// Sets the X rotation of a menu model slot.
 /*TARGET 0023e8b8*/
 void MenuObj::SetRotX(s32 a1, f32 a2) {
     Tz::MenuObjLayout* a0 = (Tz::MenuObjLayout*)this;
@@ -240,6 +247,7 @@ void MenuObj::SetRotX(s32 a1, f32 a2) {
 
 // 0023e8d8 (was src/tozawa/menu_obj.cpp)
 namespace Tz { // method 0023e8d8
+// Sets the Y rotation of a menu model slot.
 /*TARGET 0023e8d8*/
 void MenuObj::SetRotY(s32 a1, f32 a2) {
     Tz::MenuObjLayout* a0 = (Tz::MenuObjLayout*)this;
@@ -250,6 +258,7 @@ void MenuObj::SetRotY(s32 a1, f32 a2) {
 
 // 0023e8f8 (was gap)
 namespace n0023e8f8 {
+// Sets the Z rotation of a menu model slot.
 void func_0023e8f8(u8* p, s32 a1, f32 a2) asm("func_0023e8f8");
 void func_0023e8f8(u8* p, s32 a1, f32 a2) {
     Tz::MenuObjLayout* a0 = (Tz::MenuObjLayout*)p;
@@ -312,6 +321,7 @@ void menuobj_set_slot_alpha(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 
 // 0023e9b0 (was src/tozawa/menu_obj.cpp)
 namespace Tz { // method 0023e9b0
+// Links a menu model slot to a layout message.
 /*TARGET 0023e9b0*/
 void MenuObj::SetSyncLayMsg(s32 a1, LayMsg* a2) {
     MenuObjLayout* o = (MenuObjLayout*)this;
@@ -322,6 +332,7 @@ void MenuObj::SetSyncLayMsg(s32 a1, LayMsg* a2) {
 
 // 0023e9c8 (was src/tozawa/menu_obj.cpp)
 namespace Tz { // method 0023e9c8
+// Links a menu model slot to a sprite.
 /*TARGET 0023e9c8*/
 void MenuObj::SetSyncSprite(s32 a1, dk::Sprite* a2) {
     MenuObjLayout* o = (MenuObjLayout*)this;

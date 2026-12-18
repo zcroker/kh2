@@ -27,6 +27,7 @@ extern "C" {
 void sceGsResetGraph(s32, s32, s32, s32);
 void dbuf_clear_both_frames();
 }
+// Resets the GS at boot and clears both frame buffers.
 void dk_boot_reset_gs(void) asm("_Z16dk_boot_reset_gsv");
 void dk_boot_reset_gs(void) {
     sceGsResetPath();
@@ -129,6 +130,7 @@ extern void* D_00349ef8;
 void func_003058a0(u32);
 void sceGsSyncPath(u32, u32);
 void sceDmaSend(void*, void*);
+// Waits for the GIF path to be idle, then sends a packet by DMA.
 void gif_dma_send_sync(void* p) {
     func_003058a0(0);
     sceGsSyncPath(0, 0);
@@ -260,6 +262,7 @@ void drawbuf_build_clear_packet(S14da40* s) {
 namespace n0014db78 {
 extern "C" {
 void vec3_set_shorts(u8*, u16, u32, u16, u16);
+// Sets up a draw buffer's frame and Z buffer settings.
 void drawbuf_set(u8* p, u16 a, u32 b, u16 c, u16 d, u16 e, u32 f) {
     vec3_set_shorts(p, a, b, c, d);
     ((DrawBuf*)p)->zpsm = e;
@@ -368,6 +371,7 @@ void drawbuf_build_packets(u32 a0) {
 // --- 0014dd60
 namespace n0014dd60 {
 typedef DrawBuf S;
+// Sets the screen clear color.
 void store_3bytes_470(S* p, u8 r, u8 g, u8 b) asm("_Z16store_3bytes_470jjjj");
 void store_3bytes_470(S* p, u8 r, u8 g, u8 b) {
     p->clear_r = r;
@@ -379,6 +383,7 @@ void store_3bytes_470(S* p, u8 r, u8 g, u8 b) {
 // --- 0014dd80
 namespace n0014dd80 {
 extern "C" {
+// Returns the screen clear color.
 void drawbuf_get_clear_color(u8* p, u8* a, u8* b, u8* c) {
     *a = ((DrawBuf*)p)->clear_r;
     *b = ((DrawBuf*)p)->clear_g;
@@ -543,6 +548,7 @@ extern u8 dk_dbuf_instance asm("dk_dbuf_instance");
 u32 dbuf_load_frame_fields(u32, u32, u32, u32, u32, u32, u32, u32) asm("dbuf_load_frame_fields");
 u32 gs_store_image_sync(u32, u32, u32, u32, u32, u32, u32, u32) asm("gs_store_image_sync");
 u32 ptr_add752(u32, u32, u32, u32, u32, u32, u32, u32) asm("ptr_add752");  // ptr_add752
+// Loads the frame settings for the second display buffer.
 u32 func_0014e098(u32 a0) asm("_Z13func_0014e098j");
 u32 func_0014e098(u32 a0) {
     u32 s0 = a0;

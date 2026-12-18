@@ -102,6 +102,7 @@ void YS__trap_enemy_exec_damage_blow(Args18* p) {
 // ---- 0018f280 (gap trap, written)
 namespace n0018f280 {
 void YS__BTLOBJ__exec_damage_large(void*, s32, f32) asm("YS__BTLOBJ__exec_damage_large");
+// Script call: plays a large damage reaction on an object.
 void func_0018f280(BD_VALUE* bd) asm("func_0018f280");
 void func_0018f280(BD_VALUE* bd) {
     void* o = ((YsTrapRef*)bd[0].p)->obj;
@@ -114,6 +115,7 @@ void func_0018f280(BD_VALUE* bd) {
 namespace n0018f2a8 {
 struct Obj18f { u32 pad; s32 id; };
 void YS__BTLOBJ__exec_damage_small(s32, s32, f32) asm("YS__BTLOBJ__exec_damage_small");
+// Script call: plays a small damage reaction on an enemy.
 void YS__trap_enemy_exec_damage_small(BD_VALUE* bd) asm("YS__trap_enemy_exec_damage_small");
 void YS__trap_enemy_exec_damage_small(BD_VALUE* bd) {
     Obj18f* o = (Obj18f*)bd[0].p;
@@ -126,6 +128,7 @@ void YS__trap_enemy_exec_damage_small(BD_VALUE* bd) {
 // ---- 0018f2d0 from src/anon/batch_w1.cpp
 namespace n0018f2d0 {
 void ys_btlobj_set_hitback_mark(void*, s32, f32) asm("ys_btlobj_set_hitback_mark");
+// Script call: sets an object's hit-back mark.
 void ys_trap_set_hitback(BD_VALUE* bd) asm("ys_trap_set_hitback");
 void ys_trap_set_hitback(BD_VALUE* bd) {
     void* o = ((YsTrapRef*)bd[0].p)->obj;
@@ -826,6 +829,7 @@ void YS__trap_teamwork_alloc(u32* p) {
 // ---- 0018fd40 from src/anon/batch_w6.cpp
 namespace n0018fd40 {
 void YS__BTLOBJ__exec_reflect_default(u32, u32, u32, u32, f32) asm("YS__BTLOBJ__exec_reflect_default");
+// Script call: makes an enemy reflect an attack (default reflect handling).
 void YS__trap_enemy_exec_reflect(u32* p) asm("YS__trap_enemy_exec_reflect");
 void YS__trap_enemy_exec_reflect(u32* p) {
     u32 c = p[2];
@@ -972,6 +976,7 @@ void trap_summon_is_tink_exist(BD_VALUE* bd) { bd->i = YS_SUMMON_IsTinkExist(); 
 namespace n0018ffb8 {
 u32 func_001050d8(...) asm("func_001050d8");
 u32 YS__VACUUM__VACUUM(...) asm("YS__VACUUM__VACUUM");
+// Script call: creates a vacuum (pull-in) effect object and stores it back in the argument slot.
 void func_0018ffb8(u32 a0) asm("_Z13func_0018ffb8j");
 void func_0018ffb8(u32 a0) {
     u32 s0 = a0;

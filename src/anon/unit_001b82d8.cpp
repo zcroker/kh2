@@ -71,6 +71,7 @@ void YS__LIBRETTO__make_filename(char* buf) {
     sprintf(buf, ys_libretto_filename_fmt_ptr, func_00105ee8(area_current));
 }
 
+// Reads the libretto file for the current area.
 void YS__LIBRETTO__Read(void) {
     char buf[48];
     YS__LIBRETTO__make_filename(buf);
@@ -180,6 +181,7 @@ LibrettoSlot* libretto_slot_alloc(u32 key, s32 (*fn)(void*, LibrettoSlot*)) {
     return s;
 }
 
+// Gives a libretto slot back to the free list.
 void YS__LIBRETTO__Free(LibrettoSlot* e) {
     s32 n = D_01d48cc8.nfree;
     D_01d48cc8.nfree = n + 1;

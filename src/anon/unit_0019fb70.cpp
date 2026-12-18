@@ -238,6 +238,7 @@ void YS__OBJ__fly(u8* self, W1545V4* v, f32 s) {
 // ---- 0019fe48 from src/anon/tiny_auto80_queue.cpp
 namespace n0019fe48 {
 void kn__MotionPrototype0__calcLimitValue(u32, u32, f32, f32) asm("_Z36kn__MotionPrototype0__calcLimitValuejjff");
+// Limits the object's movement to its flying speed.
 u32 YS__ACTION__calc_movement_obj_limit(u32 a0, u32, u32 a2) asm("_Z35YS__ACTION__calc_movement_obj_limitjjj");
 u32 YS__ACTION__calc_movement_obj_limit(u32 a0, u32, u32 a2) {
     f32 v = ((YsObj19fb70*)a2)->fly_speed;
@@ -792,6 +793,7 @@ void YS__OBJ__hover(u8* self, W1545V4* v, f32 s) {
 
 // ---- 001a0798 from src/yasui/libys/obj.cpp
 namespace YS {
+// Returns 1 if the object's action is the hover action (kind 6).
 u32 OBJ::is_hover() {
     u32 v = ((YsObj19fb70*)this)->action->kind;
     v ^= 0x6u;
@@ -803,6 +805,7 @@ u32 OBJ::is_hover() {
 namespace n001a07b0 {
 void** table_word_get(int) asm("table_word_get");
 typedef void (*VFn3)(void*, void*, u32);
+// Runs a table object's method on a value and returns the value.
 void* func_001a07b0(void* p, u32 a, u32 b) asm("func_001a07b0");
 void* func_001a07b0(void* p, u32 a, u32 b) {
     void** o = table_word_get(5);
@@ -1071,6 +1074,7 @@ inline void* operator new(unsigned int, void* p) { return p; }
 void* sheet_ctor(void*) asm("YS__SHEET__alloc");
 void* YS__ENEMYPARAM__Get(void*) asm("YS__ENEMYPARAM__Get");
 void YS__SHEET__set(void*, void*) asm("YS__SHEET__set");
+// Creates an enemy stat sheet and fills it from the enemy parameter table.
 void* YS__SHEET__AllocEnemy(void* a) asm("YS__SHEET__AllocEnemy");
 void* YS__SHEET__AllocEnemy(void* a) {
     void* s = sheet_ctor(a);
@@ -1412,6 +1416,7 @@ void YS__SHEET__save(u8* p, u32, u32, u32) {
 // ---- 001a1910 from src/anon/batch_w12.cpp
 namespace n001a1910 {
 struct Range { s32 cur, max, min; };
+// Adds HP to one value of the sheet, kept between its minimum and maximum.
 s32 YS__SHEET___add_hp(Range* r, s32 d, s32 i) asm("YS__SHEET___add_hp");
 s32 YS__SHEET___add_hp(Range* r, s32 d, s32 i) {                        
     Range* e = &r[i];
@@ -1425,6 +1430,7 @@ namespace n001a1950 {
 typedef struct VT_1a1950 { void* f[30]; s32 (*m)(void*, s32, s32, u8); } VT_1a1950;
 typedef struct Obj_1a1950 { VT_1a1950* vt; } Obj_1a1950;
 s32 YS__SHEET___add_hp(void*, s32, s32) asm("YS__SHEET___add_hp");
+// Adds HP through the sheet owner's handler if it has one, else adds it directly.
 s32 YS__SHEET__add_hp(void* a0, s32 a1, s32 a2, u8 a3) asm("YS__SHEET__add_hp");
 s32 YS__SHEET__add_hp(void* sheet, s32 a1, s32 a2, u8 a3) {
     Obj_1a1950* o = (Obj_1a1950*)((YsSheet*)sheet)->owner;
@@ -1637,6 +1643,7 @@ u32 func_001a1cc0(u32 sheetArg, u32 a1, u32 a2) {
 
 // ---- 001a1d40 from src/anon/auto200_999.cpp
 namespace n001a1d40 {
+// Starts MP Charge: empties MP and sets the charge time.
 void YS__SHEET__set_mpdrive_time(u32 a0, f32 f12) asm("_Z27YS__SHEET__set_mpdrive_timejf");
 void YS__SHEET__set_mpdrive_time(u32 sheet, f32 f12) {
     *(u32 *)&((YsSheet*)sheet)->mp = 0;
@@ -1683,6 +1690,7 @@ u32 YS__SHEET__is_mpdrive(u32 sheet, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001a1e00 from src/anon/tiny_auto80_queue.cpp
 namespace n001a1e00 {
+// Returns how much MP Charge time is left (time over maximum).
 f32 YS__SHEET__mpdrive_ratio(u32 a0) asm("_Z24YS__SHEET__mpdrive_ratioj");
 f32 YS__SHEET__mpdrive_ratio(u32 a0) {
     f32 f1 = *(volatile f32*)((u32)a0 + (s32)(448));
@@ -2026,6 +2034,7 @@ void func_001a26b8(u32 sheet) {
 namespace n001a2710 {
 struct Flag250 { u8 pad[592]; u32 on:1; u32 rest:31; };
 void dk__GAUGE_DRAW__drawEnd(void*) asm("dk__GAUGE_DRAW__drawEnd");
+// Hides the sheet gauge if it is on: ends its gauge drawing and marks it off.
 void YS__SHEET__hide(Flag250* p) asm("YS__SHEET__hide");
 void YS__SHEET__hide(Flag250* p) {
     if (p->on) {

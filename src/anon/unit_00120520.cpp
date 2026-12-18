@@ -196,6 +196,7 @@ void kn__Model__dtor_base(void*) asm("kn__Model__dtor_base");
 void func_00106420(void*) asm("func_00106420");
 extern u8 kn_model_skl_vtable asm("kn_model_skl_vtable");
 extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
+// Skeleton model destructor.
 /*TARGET 001207c8*/
 void kn__ModelSKL__dtor_delete(void** p) asm("kn__ModelSKL__dtor_delete");
 void kn__ModelSKL__dtor_delete(void** p) {
@@ -236,6 +237,7 @@ static inline u8* Ext(O* o) { return (u8*)o->h + o->h->ext_ofs; }
 f32 func_00120818(O* o) asm("func_00120818");
 struct ExtF { u8 pad_00[0x110]; f32 field_110; };
 f32 func_00120818(O* o) { return ((ExtF*)Ext(o))->field_110; }
+// Copies the model's two stored vectors (probably its bounding box) out.
 void func_00120830(O* o, V* a, V* b) asm("func_00120830");
 void func_00120830(O* o, V* a, V* b) {
     V* s = (V*)Ext(o);
@@ -631,6 +633,7 @@ namespace g00121380 {
 struct SE { u32 w; u8 pad[28]; };
 struct Sub { u8 pad[28]; s32 n; SE e[1]; };
 struct O { void* vt; Sub* sub; };
+// Returns a bit mask of the groups used by all the model's parts.
 u32 func_00121380(O* o) asm("func_00121380");
 u32 func_00121380(O* o) {
     Sub* s = o->sub;

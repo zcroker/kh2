@@ -92,6 +92,7 @@ void kn__IKAdjust__set(O11c148* o, u32 a, u32 id, u8 x, u8 y, f32 k)
 
 // 0011c210 (was src/anon/auto200_999.cpp)
 namespace n0011c210 {
+// Marks the IK adjust as finished.
 /*TARGET 0011c210*/
 void kn__IKAdjust__terminate(KnIKAdjust* ikAdjust) asm("_Z23kn__IKAdjust__terminatej");
 void kn__IKAdjust__terminate(KnIKAdjust* ikAdjust) {
@@ -301,6 +302,7 @@ namespace n0011c4b0 {
 // 0x0011a340: definition moved into src/anon/unit_0011a260.cpp
 
 void func_0011d440(void*) asm("func_0011d440");
+// Model step: updates the model object and calls its model's calc method.
 /*TARGET 0011c4b0*/
 void kn__ModelObj__calc(KnModelObj* p) asm("kn__ModelObj__calc");
 void kn__ModelObj__calc(KnModelObj* p) {
@@ -1408,6 +1410,7 @@ u32 kn__ModelObj__replaceAnimationList(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0011e400 (gap function, not written before)
 namespace g0011e400 {
+// Takes the model's animation list away and returns it.
 u32 func_0011e400(KnModelObj* p) asm("func_0011e400");
 u32 func_0011e400(KnModelObj* p) {
     u32 r = p->anim_list;
@@ -1420,6 +1423,7 @@ u32 func_0011e400(KnModelObj* p) {
 namespace n0011e410 {
 void kn__ModelObj__destroyAnimationList(void*, u32) asm("kn__ModelObj__destroyAnimationList");
 void kn__ModelObj__addAnimation(void*, u32) asm("kn__ModelObj__addAnimation");
+// Replaces the model's animations with one new animation.
 /*TARGET 0011e410*/
 void kn__ModelObj__setAnimation(KnModelObj* p, u32 a) asm("kn__ModelObj__setAnimation");
 void kn__ModelObj__setAnimation(KnModelObj* p, u32 a) {

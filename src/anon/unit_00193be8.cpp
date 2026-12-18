@@ -398,6 +398,7 @@ void YS__OBJ__set_parts_color(u8* a, f32 f, s32 b, u32 c) {
 namespace n00194610 {
 void YS__FADE__start(u32, f32, f32, f32) asm("_Z15YS__FADE__startjfff");
 u32 YS__PARTS_COLOR__get_work(...) asm("YS__PARTS_COLOR__get_work");
+// Starts a color fade on a part of the object.
 void func_00194610(u32 a0, f32 a1) asm("_Z13func_00194610jf");
 void func_00194610(u32 a0, f32 a1) {
     f32 f20 = a1;

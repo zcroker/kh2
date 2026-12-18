@@ -142,6 +142,7 @@ void dk__BGSE__areaRead(u32 a) {
 u32 se_make_id(s32 a, s32 b) { return a * 1000 + b; }
 }
 
+// Gets the size of a sound bank file and takes a fixed cache buffer big enough for it.
 u32 dk::BGSE::alloc(char* name, u32& size) {
     u32 n = YS_FILE_GetSize(name);
     size = n;
@@ -209,6 +210,7 @@ void dk__BGSE__fieldInit(void) {
     dk_bgse_loaded_info.r[0] = -1;
 }
 
+// Shuts down the area sound effects: stops them and clears the bank ids.
 void dk__BGSE__terminate(void) {
     dk_bgse_stop_current();
     dk__BGSE__resetBankIds();

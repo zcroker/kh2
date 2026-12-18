@@ -187,6 +187,7 @@ void func_002cb7c0(u8* p, u32, s32 v) {
 namespace n002cb7c8 {
 struct Q128 { u32 w[4]; };
 Q128* Ti__Path__calc_curve_pos(void*, void*) asm("Ti__Path__calc_curve_pos");
+// Copies the curve position for a point into a vector.
 Q128* copy_vec4_result(Q128* out, void* a, void* b) asm("copy_vec4_result");
 Q128* copy_vec4_result(Q128* out, void* a, void* b) {                     
     Q128* s = Ti__Path__calc_curve_pos(a, b);                    
@@ -233,6 +234,7 @@ Ent2cb828* Ti__Path__calc_curve_speed(Ring2cb828* r, Q128* src) {
 
 // ---- 002cb890 from src/anon/tiny_auto80_queue.cpp
 namespace n002cb890 {
+// Returns the curve point for an index (wrapped around the point buffer).
 u32 Ti__Path__calc_curve_pos(Ti::Path* path, s32 index) asm("_Z24Ti__Path__calc_curve_posji");
 u32 Ti__Path__calc_curve_pos(Ti::Path* path, s32 index) {
     s32 capacity = path->capacity;
@@ -399,6 +401,7 @@ W2023Q Ti__Path__get_dir(void* a, const W2023Q& from, const W2023Q& other, f32 t
 // ---- 002cbca0 from src/anon/batch_w50.cpp
 namespace n002cbca0 {
 f32* Ti__Path__get_dir(f32*, u8*, f32, f32) asm("Ti__Path__get_dir");
+// Returns the next movement along a path with its speed.
 f32* Ti__Path__get_next_movement(f32* out, Ti::Path* p) asm("Ti__Path__get_next_movement");
 f32* Ti__Path__get_next_movement(f32* out, Ti::Path* p) {
     Ti__Path__get_dir(out, (u8*)p, p->tension, 1.0f);
@@ -504,6 +507,7 @@ static inline f32 Normalize_w1517(QW_w1517* v)
     return r;
 }
 void Ti__Path__calc_curve_pos_at(QW_w1517*, f32) asm("Ti__Path__calc_curve_pos_at");
+// Returns the direction the path is going at its current point.
 QW_w1517* Ti__Path__get_current_dir(QW_w1517* out, u32 path) asm("Ti__Path__get_current_dir");
 QW_w1517* Ti__Path__get_current_dir(QW_w1517* out, u32 path) {
     Ti__Path__calc_curve_pos_at(out, ((Ti::Path*)path)->field_18);
@@ -919,6 +923,7 @@ void func_002ccf98(u32 path) {
 
 // ---- 002cd008 from src/taito/path.cpp
 namespace Ti {
+// Returns 1 if the path uses the given path data.
 u32 Path::check_data(const YS::UNIT_DATA_PATH* data) {
     u32 v = (u32)this->data;
     v ^= (u32)data;
@@ -1431,6 +1436,7 @@ u32 ti_path_curve_lerp(u32 a0, u32 a1, s32 a2, f32 a3) {
 // ---- 002cd910 from src/anon/batch_w13.cpp
 namespace n002cd910 {
 void ti_path_curve_lerp(void*, u32, s32, f32) asm("ti_path_curve_lerp");
+// Returns a point on a path curve for a fractional position.
 void* func_002cd910_f(void*, u32, f32) asm("_Z16split_float_callf");
 void* func_002cd910_f(void* r, u32 a1, f32 f) {
     s32 i = (s32)f;

@@ -353,6 +353,7 @@ namespace n0010c7f0 {
 // --- 0010c7f0
 void YS__FRIEND___OVR_initialize(void*) asm("YS__FRIEND___OVR_initialize");
 typedef void (*VFn)(void*);
+// Party member start-up: runs the base start-up, then starts its personality.
 /*TARGET 0010c7f0*/
 void kn__Friend___OVR_initialize(u8* p) asm("kn__Friend___OVR_initialize");
 void kn__Friend___OVR_initialize(u8* p) {

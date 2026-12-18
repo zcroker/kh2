@@ -44,7 +44,7 @@ void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer(HachiPlayer* o) {
     o->vtbl = ti_mg_hachimitsu_player_vtable;
     o->pot = 0;
     o->pooh = 0;
-    o->field_bfc = 1;
+    o->skip_hit_check = 1;
     o->field_c00 = 0;
     o->field_c04 = 1;
     o->effect_target = 0;
@@ -68,7 +68,7 @@ void Ti__MGHachimitsuPlayer__MGHachimitsuPlayer_2(HachiPlayer* p) {
     p->vtbl = &ti_mg_hachimitsu_player_vtable;
     p->pot = 0;
     p->pooh = 0;
-    p->field_bfc = 1;
+    p->skip_hit_check = 1;
     p->field_c00 = 0;
     p->field_c04 = 1;
     p->effect_target = 0;
@@ -418,12 +418,12 @@ void func_002d9e00(HachiPlayer* o)
     }
     o->field_bf8 += o->move_x;
     Ti__MGHachimitsuPlayer__decide_pos_with_pooh(o);
-    if (!o->field_bfc) {
+    if (!o->skip_hit_check) {
         if (Ti__MGHachimitsu__check_collision(g, o, o->field_c50, o->field_c10) > 0 && !is_field340_eq14(o) &&
             !((s32 (*)(HachiPlayer*))((void**)o->vtbl)[24])(o))
             Ti__MGHachimitsuPlayer__damage(o);
     }
-    if (o->field_bfc) o->field_bfc = 0;
+    if (o->skip_hit_check) o->skip_hit_check = 0;
 }
 }  // namespace n002d9e00
 

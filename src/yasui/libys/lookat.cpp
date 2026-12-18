@@ -49,6 +49,7 @@ struct Ref0498 { u8* o; u32 x; bool f; };
 
 // 1b0498
 namespace src1 {
+// Returns whether the look-at is active (object exists and its look flag is set).
 bool YS__LOOKAT__is_exec(Ref0498* p) asm("YS__LOOKAT__is_exec");
 bool YS__LOOKAT__is_exec(Ref0498* p) {  // obj_check_ready_flags
     u8* o = p->o;
@@ -324,6 +325,7 @@ void func_001b08c8(u8* p, const Q16* v) {
 
 // 1b08e8
 namespace src8 {
+// Sets the look-at direction (normalized).
 void lookat_set_dir(u8* p, const Q16* v) asm("lookat_set_dir");
 void lookat_set_dir(u8* p, const Q16* v) {
     Q16* d = (Q16*)(p + 32);
@@ -591,6 +593,7 @@ void YS__OBJ__can_look(u32, u32, u32, u32) asm("_Z17YS__OBJ__can_lookjjjj");
 
 // 1b1328
 namespace src11 {
+// Checks whether an object can look at another object's aim point.
 void YS__OBJ__can_look(u32 a, u32 b, u32 c, u32 d) {
     u8 buf[16];
     ys_obj_get_aim_pos(buf);

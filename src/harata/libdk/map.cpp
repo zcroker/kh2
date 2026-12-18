@@ -144,6 +144,7 @@ u32 dk__Map__getModelObj(u32 type) { return dk_octree_get_model_obj(type); }
 }
 
 namespace dk {
+// Sets the animation speed of the map and of all background objects.
 void Map::setAnimationSpeedRatio(kn::AnimationWork::TYPE type, f32 r)
 {
     kn__ModelObj__setAnimationSpeedRatio(dk_octree_get_model_obj(type), type, 0, 0, r);

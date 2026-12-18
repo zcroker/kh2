@@ -18,6 +18,7 @@ void PRIZETABLE::Init(void* t) {
     s_table = (PRIZE_FILE*)t;
 }
 
+// Finds the prize table entry for an id, using entry 72 if it is missing.
 void* PRIZETABLE::Get(s32 id) {
     void* entry = bsearch(id, s_table->e, s_table->n, 24, D_0031f288);
     if (!entry) entry = bsearch(72, s_table->e, s_table->n, 24, D_0031f288);

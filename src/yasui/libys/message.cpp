@@ -85,6 +85,7 @@ void* memcpy(void*, const void*, u32);
 s32 vsprintf(char*, const char*, va_list);
 
 struct StopTableHdr { u32 f_0; u32 count; };  // then count 8-byte entries
+// Finds a stop table entry for a key, or null.
 u8* YS__STOP_TABLE__Get(u8* p, u32 key) {
     u32* entry = (u32*)bsearch(key & 0xffff7fff, p + 8, ((StopTableHdr*)p)->count, 8, &D_0031eec8);
     if (entry == 0) return 0;
@@ -103,6 +104,7 @@ void YS__MESSAGE__Set(s32 idx, void* obj) {
     if (has4(p)) YS__FONT__SetImage(p->val);
 }
 
+// Clears one message file slot.
 void message_file_clear(s32 idx) {
     MSGFILE* s = &s_files[idx];
     s->file = 0;
@@ -187,6 +189,7 @@ void YS__MESSAGE__Exit(s32 i) {
     }
 }
 
+// Clears the three message slots and loads the system message file (sys.bar) for the game's language.
 void YS__MESSAGE__SysInit(void) {
     char buf[48];
     for (s32 i = 0; i < 3; i++) s_files[i].file = 0;
@@ -451,12 +454,14 @@ s32 YS__MESSAGE__count_lines(u8* n) {
 }
 
 namespace YS {
+// Copies the message into a buffer and returns its size.
 int MESSAGE::copy(char* out) const {
     int n = get_size();
     memcpy(out, this, n);
     return n;
 }
 
+// Copies the message into a buffer with a closing zero; returns the size with the zero.
 int MESSAGE::dup(char* out) const {
     int n = copy(out);
     out[n] = 0;

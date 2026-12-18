@@ -107,6 +107,7 @@ void YS__PRIZEOBJ__VTABLE_PRIZE_MU__check_get(void* self, u8* o)
 }
 
 struct PrizeMuV { u8 pad_0[0x9f4]; u32 f_9f4; };
+// Clears all Atlantica prize effects, if the prize object exists.
 void YS__PRIZE_MU__ClearAll(void)
 {
     u8* p = (u8*)ys_prize_mu_instance;

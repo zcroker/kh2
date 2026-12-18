@@ -201,6 +201,7 @@ u32 YI__IMAGE__SetTexBP(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_set4_then_call
 // 00236428 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n00236428 {
 u32 tex_upload_build_packet() asm("_Z23tex_upload_build_packetv");
+// Sets the image's palette address and rebuilds its upload packet.
 /*TARGET 00236428*/
 u32 YI__IMAGE__SetClutBP(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YI__IMAGE__SetClutBPjjjj");
 u32 YI__IMAGE__SetClutBP(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_set32_then_call
@@ -237,6 +238,7 @@ void func_00236460(u8* p, s32 v) {
 // 00236478 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n00236478 {
 u32 tex_upload_build_packet() asm("_Z23tex_upload_build_packetv");
+// Sets the image's palette format and rebuilds its upload packet.
 /*TARGET 00236478*/
 u32 yi_image_set_clut_psm(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21yi_image_set_clut_psmjjjj");
 u32 yi_image_set_clut_psm(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -409,6 +411,7 @@ namespace n002367c8 {
 // 0x001e8bb8: definition moved into src/anon/unit_001e8ac8.cpp
 
 void sceGsExecLoadImage(u8*, u32) asm("sceGsExecLoadImage");
+// Sends the image's texture and palette to GS memory unless each is marked as already sent.
 /*TARGET 002367c8*/
 void YI__IMAGE__InitLoadImage(u8* p) asm("YI__IMAGE__InitLoadImage");
 void YI__IMAGE__InitLoadImage(u8* p) {  // obj_dispatch_bitfield64
@@ -563,6 +566,7 @@ namespace n00236a18 {
 void YI__IMAGE_FREEZE__free_images(void*) asm("YI__IMAGE_FREEZE__free_images");
 void func_00106420(void*) asm("func_00106420");
 extern void* yi_image_freeze_vtable[] asm("yi_image_freeze_vtable");
+// Freeze image destructor: frees its images and itself.
 /*TARGET 00236a18*/
 void YI__IMAGE_FREEZE__dtor_delete(void** p) asm("YI__IMAGE_FREEZE__dtor_delete");
 void YI__IMAGE_FREEZE__dtor_delete(void** p) {

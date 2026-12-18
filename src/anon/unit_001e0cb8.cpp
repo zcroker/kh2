@@ -332,6 +332,7 @@ extern u32 ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 u32 entry64_by_field32(void*) asm("entry64_by_field32");
 // entry64_by_field32
 void ryj_xlaser_parts_add(u32, u32) asm("ryj_xlaser_parts_add");
+// Adds a part to Xemnas' laser and moves it to state 5.
 /*TARGET 001e0f90*/
 void ryj_laser_add_part_set_state5(u8* p) asm("ryj_laser_add_part_set_state5");
 void ryj_laser_add_part_set_state5(u8* p) {
@@ -1980,6 +1981,7 @@ namespace n001e3468 {
 extern u8 D_01d9e370[] asm("D_01d9e370");
 extern u8 ppp_part_matrix[] asm("ppp_part_matrix");
 void sceVu0ApplyMatrix(void*, void*, void*) asm("sceVu0ApplyMatrix");
+// Transforms the 8 corners of the effect's box by the part matrix.
 /*TARGET 001e3468*/
 u8* ppp_transform_box_corners(u8* o) asm("ppp_transform_box_corners");
 u8* ppp_transform_box_corners(u8* o) {
@@ -3342,6 +3344,7 @@ namespace n001e6250 {
 void ppp_dec_all_timers(void) asm("ppp_dec_all_timers");
 struct S354690 { u32 a; s32 b; };
 extern S354690 D_00354690 asm("D_00354690");
+// Counts down the particle timers and clears the current entry.
 /*TARGET 001e6250*/
 void ppp_dec_timers_and_reset_current(void) asm("ppp_dec_timers_and_reset_current");
 void ppp_dec_timers_and_reset_current(void) {

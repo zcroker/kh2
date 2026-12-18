@@ -123,6 +123,7 @@ namespace n00119d08 {
 extern u32 kn_genie_vtable asm("kn_genie_vtable");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
+// Genie personality destructor.
 void kn__Genie__deletingDtor(void** p) asm("kn__Genie__deletingDtor");
 void kn__Genie__deletingDtor(void** p) {
     *p = &kn_genie_vtable;

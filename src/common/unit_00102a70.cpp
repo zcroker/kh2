@@ -115,6 +115,7 @@ extern "C" {
 extern W2039Hooks D_0032b968_h asm("field_mode");
 extern W2039Flag D_0032b994_f asm("field_keep_word");
 
+// Field start-up: sets up the field state.
 void FIELD__Init(void) {
     D_0032b968_h.Set();
     D_0032b994_f.Clear();

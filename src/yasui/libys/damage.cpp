@@ -129,6 +129,7 @@ extern u32 rand_state;  // random seed
 DmgVec* YS__OBJ__get_pos(u32);  // obj_get_attach_or_alt
 u32 YS__SHEET__calc_damage(u32, DmgSrc*, u8*, u8);
 
+// Takes a free damage record from the damage pool and clears its flags.
 DamageRec* damage_pool_alloc(void) {
     DamagePool* p = &D_01c60bf0;
     DamageRec* d = &p->e[p->list.free[--p->list.n]];
@@ -138,6 +139,7 @@ DamageRec* damage_pool_alloc(void) {
 
 void YS__DAMAGE__set(DamageRec* d, DmgSrc* src, u8* prm, u32 target, u32 attr);
 
+// Takes a damage record from the pool and fills it in.
 DamageRec* YS__DAMAGE__Alloc(DmgSrc* src, u8* prm, u32 target, u32 attr) {
     DamageRec* d = damage_pool_alloc();
     YS__DAMAGE__set(d, src, prm, target, attr);
@@ -174,6 +176,7 @@ void YS__DAMAGE__set(DamageRec* d, DmgSrc* src, u8* prm, u32 target, u32 attr) {
     }
 }
 
+// Gives a damage record back to the damage pool.
 void YS__DAMAGE__Free(DamageRec* d) {
     s32 n = D_01c60bf0.list.n;
     D_01c60bf0.list.n = n + 1;

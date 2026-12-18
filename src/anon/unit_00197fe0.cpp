@@ -66,6 +66,7 @@ s32 bitset_test(u8*, u32);  // test_bit_by_index
 s32 bitset_test_after_count(u8*, u32);  // test_bit_addressable
 void YS__COLLISION_FLAG__enable(u8*, u32);
 
+// Builds a standard actor object.
 void YS__OBJENTRY__actor_obj_ctor(u8* o, u32* a, u32 b, u32 c) {
     YS__OBJ__OBJ(o, *a | 0x40000000, a, b, c);
     *(void**)o = &D_00350388;
@@ -227,6 +228,7 @@ void YS__STDOBJ___OVR_voice(u8* self, u32 a1, u32 a2) {
     }
 }
 
+// Runs the object's voice handler if it has one (plays its voice lines).
 void to_1b0250_field(u8* stdObj, u32 a1, u32 a2, u32 a3) {
     u32 voice = ((StdObj*)stdObj)->voice;
     if (voice != 0) {
@@ -250,6 +252,7 @@ void YS__STDOBJ___OVR_post_exec(u8* a, u32, u32, u32) {
 extern "C" {
 struct Obj198 { u8 pad[1416]; u32 active : 1; };
 Obj198* YS__OBJ__Each(Obj198*);
+// Returns the next active object after the given one.
 Obj198* obj_each_active(Obj198* p) {
     do {
         p = YS__OBJ__Each(p);
@@ -289,6 +292,7 @@ public:
 };
 }
 
+// Shows a picture layout from a standard object's files.
 void YS::STDOBJ::show_picture(int a) {
     StdObj* p = (StdObj*)((u8*)this);
     BarEntry* v = (BarEntry*)bar_find_nth(p->res.bar, 46, 0);

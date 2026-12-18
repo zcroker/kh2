@@ -186,6 +186,7 @@ s32 dk__POLYGONSE__calc(s32 id, Vq14* out, u8* direct)
 
 // 0014f030 (was src/anon/batch_w204.cpp)
 namespace n0014f030 {
+// Sets a value to move from a start to an end over a number of steps (1 if zero).
 /*TARGET 0014f030*/
 void obj_set_lerp_params(float* p, float a, float b, float c) asm("obj_set_lerp_params");
 void obj_set_lerp_params(float* p, float a, float b, float c) {  // obj_set_lerp_params
@@ -292,6 +293,7 @@ void dk__TREASURE_INFO__exit(void) asm("_Z23dk__TREASURE_INFO__exitv");
 u32 dk__LockOn__exit(...) asm("dk__LockOn__exit");
 u32 dk__LEVELUP_INFO__exit(...) asm("dk__LEVELUP_INFO__exit");
 u32 func_0015b778(...) asm("func_0015b778");
+// Shuts down the extra 2D layers: level-up info, treasure info, lock-on and one more layer.
 /*TARGET 0014f148*/
 void dk__LAYER_ETC__finalizer() asm("_Z24dk__LAYER_ETC__finalizerv");
 void dk__LAYER_ETC__finalizer() {
@@ -729,6 +731,7 @@ namespace n0014f748 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 dk__TIMER__forceLeave(...) asm("dk__TIMER__forceLeave");
 extern u8 dk_information_timer asm("dk_information_timer");
+// Removes the information timer from the screen if it is shown.
 /*TARGET 0014f748*/
 void dk__INFORMATION__forceLeaveTimer() asm("_Z32dk__INFORMATION__forceLeaveTimerv");
 void dk__INFORMATION__forceLeaveTimer() {
@@ -805,6 +808,7 @@ u32 dk__INFORMATION__isOpenHiTimer(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0014f890 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 dk__TIMER__forceLeave(...) asm("dk__TIMER__forceLeave");
+// Removes the given high-score timer from the screen if it is shown.
 /*TARGET 0014f890*/
 void dk__INFORMATION__forceLeaveHiTimer(u32 a0) asm("_Z34dk__INFORMATION__forceLeaveHiTimerj");
 void dk__INFORMATION__forceLeaveHiTimer(u32 a0) {
@@ -939,6 +943,7 @@ void force_leave_mission_gauge(void* g) {
 // 0014fba0 (was src/anon/batch_w63.cpp)
 namespace n0014fba0 {
 extern s16 dk_info_obj_height_table[19][3] asm("dk_info_obj_height_table");
+// Clears the information slot height table.
 /*TARGET 0014fba0*/
 void dk__INFORMATION__clearSlots(void) asm("dk__INFORMATION__clearSlots");
 void dk__INFORMATION__clearSlots(void) {
@@ -2134,6 +2139,7 @@ void dk__TIMER__forceLeave(u8* p) {
 
 // 00151690 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00151690 {
+// Returns how full a mission gauge is (current over maximum).
 /*TARGET 00151690*/
 f32 scale_ratio_2888_2880(u32 a0) asm("_Z21scale_ratio_2888_2880j");
 f32 scale_ratio_2888_2880(u32 missionGauge) {  // scale_ratio_2888_2880
@@ -2578,6 +2584,7 @@ void func_00151fe0(u8* p) {
 namespace n001520c0 {
 void func_00138c10(void*, u32) asm("func_00138c10");
 void dk__GET_MUNNY__initNumber(void*) asm("dk__GET_MUNNY__initNumber");
+// Adds munny to the shown count and plays the count animation.
 /*TARGET 001520c0*/
 void dk__GET_MUNNY__addMunny(u8* p, s32 a) asm("dk__GET_MUNNY__addMunny");
 void dk__GET_MUNNY__addMunny(u8* p, s32 a) {

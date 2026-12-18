@@ -538,6 +538,7 @@ void f10e810_followMove(Fr10e810* o, const VecSet10e810* vs)
 
 // 0010eed8 (was src/anon/tiny.cpp)
 namespace n0010eed8 {
+// Stores two values in the party member's work (probably a target pair).
 /*TARGET 0010eed8*/
 void func_0010eed8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0010eed8jjjj");
 void func_0010eed8(u32 a0, u32 a1, u32 a2, u32 a3) {

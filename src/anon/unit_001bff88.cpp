@@ -205,6 +205,7 @@ u32 YS__ATTACK_CHECK__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001c0268 from src/anon/batch_w8.cpp
 namespace n001c0268 {
+// Returns 1 if an attack has not already hit (its bit is clear).
 u32 YS__ATTACK_CHECK__is_strike(u32* bits, YsAttack* o) asm("YS__ATTACK_CHECK__is_strike");
 u32 YS__ATTACK_CHECK__is_strike(u32* bits, YsAttack* o) {
     u32 b = o->attack_id;

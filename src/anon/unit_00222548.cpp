@@ -405,6 +405,7 @@ f32 vec2_length(void* v) {
 namespace n00222a00 {
 void vec3_length(...) asm("vec3_length");
 void sceVu0SubVector(...) asm("sceVu0SubVector");
+// Returns the distance between two vectors.
 /*TARGET 00222a00*/
 void vec4_sub_length(u32 a0, u32 a1) asm("_Z15vec4_sub_lengthjj");
 void vec4_sub_length(u32 a0, u32 a1) {
@@ -420,6 +421,7 @@ namespace n00222a30 {
 struct IdxList { u16* tab; u16 n; u16 head; };
 u16 func_00222a30(IdxList* l) asm("func_00222a30");
 u16 func_00222a30(IdxList* l) { u16 h = l->head; if (h == 0xffff) return 0xffff; l->head = l->tab[h]; return h; }
+// Builds a free index list.
 void func_00222a60(IdxList* l, u16* tab, u16 n) asm("func_00222a60");
 void func_00222a60(IdxList* l, u16* tab, u16 n) {
     l->n = n; l->head = 0; l->tab = tab;

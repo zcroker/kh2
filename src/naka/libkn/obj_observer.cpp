@@ -51,12 +51,14 @@ void ObjObserver::Replace(u32 a, u32 b) {
     for (ObjObserver* p = top; p; p = p->next) p->replaceEntry(a, b);
 }
 
+// Creates an object observer and stores it in the given pointer.
 void ObjObserver::Create(ObjObserver** p) {
     ObjObserver* o = new ObjObserver;
     o->owner = p;
     *p = o;
 }
 
+// Creates an object observer and adds it to the front of the observer list.
 ObjObserver::ObjObserver() {
     clear();
     next = top;
@@ -115,6 +117,7 @@ void ObjObserver::removeEntry(u32 obj) {
 
 s32 ObjObserver::getEntryNum() { return entryNum; }
 
+// Returns the slot of an object in the observer list, or -1 if it is not there.
 s32 ObjObserver::getIndex(u32 obj) {
     for (s32 i = 0; i < entryNum; i++) {
         if (array[i] == obj) return i;
@@ -122,6 +125,7 @@ s32 ObjObserver::getIndex(u32 obj) {
     return -1;
 }
 
+// Changes the first matching object in the observer list to a new object.
 void ObjObserver::replaceEntry(u32 a, u32 b) {
     for (s32 i = 0; i < entryNum; i++) {
         if (array[i] == a) { array[i] = b; return; }

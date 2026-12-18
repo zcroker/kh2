@@ -56,6 +56,7 @@ f32 func_00233618(const V3* a, const V3* b) {
 
 // 00233660 (was gap)
 namespace n00233660 {
+// Wraps an angle into the range -pi to pi.
 f32 func_00233660(f32 x) asm("func_00233660");
 f32 func_00233660(f32 x) {
     if (x >= 3.1415927f) x -= (f32)((s32)(x / 6.2831855f) + 1) * 3.1415927f * 2.0f;
@@ -1200,6 +1201,7 @@ extern u32 yi_mcard_cmd_type asm("yi_mcard_cmd_type");
 extern u32 yi_mcard_poll[3] asm("yi_mcard_poll");
 extern void (*yi_mcard_cmd_callback)(u32) asm("yi_mcard_cmd_callback");
 extern u32 yi_mcard_cmd_id asm("yi_mcard_cmd_id");
+// Memory card command done: clears the command, copies the poll state and runs the callback.
 /*TARGET 002349e8*/
 void YI__MCARD__command_finish(void) asm("YI__MCARD__command_finish");
 void YI__MCARD__command_finish(void) {

@@ -183,6 +183,7 @@ u32 YS__BG__GetCrossPos(void* p, u32 hit_mask, Q16* out) {
     return tmp[5];
 }
 
+// Returns 1 if a line does not hit the background.
 u32 func_001a75d8(void* line_start, u32 line_end, u32 hit_mask) {
     u8 tmp[32];
     u32 hit = (u32)func_001d35e0_4(tmp, (u32)line_start, line_end, hit_mask);

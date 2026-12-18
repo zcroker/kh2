@@ -46,6 +46,7 @@ u64 font_make_tex0(W1811Tex* t, s32 n) {
 
 // 001aaf98 (from src/anon/batch_w57.cpp)
 namespace n001aaf98 {
+// Returns 1 if a text box is fully off screen.
 u32 YS__FONT__is_clip(u32 z, s32 a, s32 b, s32 c, s32 d) asm("YS__FONT__is_clip");
 u32 YS__FONT__is_clip(u32 z, s32 a, s32 b, s32 c, s32 d) {                        
     u32 r = 0;

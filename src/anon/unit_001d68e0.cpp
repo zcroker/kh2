@@ -111,6 +111,7 @@ namespace n001d6a80 {
 u32 YS__LOCKON__release(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__LOCKON__release");
 u32 func_001d6a28(u32, u32, u32, u32, u32, u32, u32, u32) asm("func_001d6a28");
 u32 YS__INDICATION__release_lockon(u32) asm("YS__INDICATION__release_lockon");
+// Releases the indication's lock-on, then resets the indication.
 u32 YS__INDICATION__release_lockon(u32 indication) asm("YS__INDICATION__release_lockon");
 u32 YS__INDICATION__release_lockon(u32 indication) {
     u32 s0 = indication;
@@ -308,6 +309,7 @@ namespace n001d6d88 {
 u32 YS__SUMMON_TABLE__Get(u32, u32, u32, u32) asm("YS__SUMMON_TABLE__Get");
 u32 func_001d6d88(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d6d88");
 extern u8 D_0032f055 asm("D_0032f055");
+// Returns the summon table entry for the current summon.
 u32 func_001d6d88(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
     r4 = (u32)D_0032f055;
@@ -347,6 +349,7 @@ void YS__SUMMON_TABLE__read(u8* p) {
 namespace n001d6e60 {
 extern YsSummonTable* sys_sumn asm("sys_sumn");
 void YS__SUMMON_TABLE__MakeList(u16*) asm("YS__SUMMON_TABLE__MakeList");
+// Returns whether any summon can be chosen.
 int YS__SUMMON_TABLE__has_any(void) asm("YS__SUMMON_TABLE__has_any");
 int YS__SUMMON_TABLE__has_any(void) {
     u16 buf[(u32)sys_sumn->count + 1];

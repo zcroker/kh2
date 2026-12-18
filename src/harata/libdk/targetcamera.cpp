@@ -202,6 +202,7 @@ u32 targetcamera_adjust_pitch_on_clip(TcCam* c, u32 clip) {
     return 1;
 }
 
+// Target camera: sets a 20 degree yaw offset to the left or right when the view is blocked on that side.
 s32 targetcamera_set_yaw_offset_from_clip(TcCam*, u32 clip) {
     dk_target_camera_yaw_offset = 0.0f;
     if (clip & 4) dk_target_camera_yaw_offset = 0.34906584f;        // 20 degrees
@@ -323,6 +324,7 @@ set_eye:
 
 namespace dk {
 
+// Target camera: keeps the camera out of walls.
 void TargetCamera::updateCollision(ObjCamera* o) {
     TcVec p;
     dk__TargetCamera__getTargetPos((TcCam*)o, &p);

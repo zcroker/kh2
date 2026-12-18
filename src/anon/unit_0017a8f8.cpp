@@ -42,6 +42,7 @@ void trap_saveram_set_form_ability(u32*) asm("_ZN2YS29trap_saveram_set_form_abil
 void YS__OBJ__prepare_jump(void*, Q16*) asm("YS__OBJ__prepare_jump");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
 
+// Default jump: makes the object jump with the given speed.
 void f17a8f8(void*, void*, Q16*) asm("_Z16YS__ACTION__jumpPv");
 void f17a8f8(void*, void* o, Q16* q) {
     Q16 t;

@@ -497,6 +497,7 @@ void sa__MUSICAL_INPUT__create(W1636Score* s, s32 type)
 
 s32 musical_score_is_type4(W1636Score* score) { return score->type == 4; }
 
+// Atlantica song: sets up the button face sprite for score type 4.
 void sa__MUSICAL_INPUT__initFace(W1636Score* score) {
     s32 is_type4 = musical_score_is_type4(score);
     if (is_type4 != 0) {
@@ -522,6 +523,7 @@ void sa__MUSICAL_INPUT__setFace(u8* p, u32 show) {
 void func_0022ac30(u8* score, s32 v) { ((W1636Score*)score)->face.gauge_max = v; }
 void func_0022ac38(u8* score, s32 v) { ((W1636Score*)score)->gauge_value_2 = v; }
 void func_0022ac40(u8* score, s32 v) { ((W1636Score*)score)->gauge_value_1 = v; }
+// Atlantica song: sets the counter to the gauge maximum minus a value (not below 0).
 void func_0022ac48(u8* p, s32 v) {
     W1636Score* score = (W1636Score*)p;
     s32 d = score->face.gauge_max - v;
@@ -529,6 +531,7 @@ void func_0022ac48(u8* p, s32 v) {
     score->count = d;
 }
 
+// Atlantica song: rebuilds the gauge circles from the current counts.
 void sa__MUSICAL_INPUT__updateGauge(W1636Score* score) {
     sa__MUSICAL_INPUT__createCircle(score, 3, 200, 0, (f32)score->count);
     sa__MUSICAL_INPUT__createCircle(score, 2, 600, 0, (f32)score->gauge_value_2);

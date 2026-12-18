@@ -959,6 +959,7 @@ struct W1784QM {
 f32 func_0017ce10(void) asm("func_0017ce10");
 W1784QM ys_math_axis_angle_matrix(f32, void*) asm("ys_math_axis_angle_matrix");
 
+// Rotates a vector around an axis.
 W1784QV YS__MATH__VectorRot(const W1784QV& v, void* p) {
     W1784QM m;
     m = ys_math_axis_angle_matrix(func_0017ce10(), p);

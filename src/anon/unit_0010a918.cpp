@@ -180,6 +180,7 @@ u32 get_and_set_global_34ed4(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; 
 // 0010abc8 (from src/anon/batch_w3.cpp)
 namespace n0010abc8 {
 extern u32 D_00340ea8 asm("D_00340ea8");
+// Takes a block of draw memory from the bump allocator (rounded up to 4 bytes).
 u32 draw_bump_alloc(u32 size) asm("draw_bump_alloc");
 u32 draw_bump_alloc(u32 size) {  // bump_alloc
     u32 p = D_00340ea8;
@@ -291,6 +292,7 @@ u32 kn__VU1Draw__getContext(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_table_34ed
 }  // namespace n0010ae90
 
 namespace n0010aea0 {
+// Returns how many times 1 must be doubled to reach n (rounded-up log2).
 s32 func_0010aea0(u32 n) asm("func_0010aea0");
 s32 func_0010aea0(u32 n) {  // never written before: number of doublings of 1 below n
     s32 r = 0;

@@ -676,6 +676,7 @@ void YS__UNITSCRIPT__ExecTask(void) asm("YS__UNITSCRIPT__ExecTask");
 void YS__UNITSCRIPT__Finalizer(void) asm("YS__UNITSCRIPT__Finalizer");
 struct Pair { u32 a, b; };
 extern Pair ys_unitscript_slots[8] asm("ys_unitscript_slots");
+// Clears the eight unit script slots and starts their task.
 void YS__UNITSCRIPT__Init(void) asm("YS__UNITSCRIPT__Init");
 void YS__UNITSCRIPT__Init(void) {
     for (s32 i = 0; i < 8; i++) ys_unitscript_slots[i].b = 0;
@@ -719,6 +720,7 @@ void unitscript_signal_callback(u32 a0, u32 a1) {
 // ---- 00196b58 from src/anon/tiny_auto80_queue.cpp
 namespace n00196b58 {
 u32 YS__UNITSCRIPT__DamageCallback(...) asm("YS__UNITSCRIPT__DamageCallback");
+// Sends script damage event 6 with two values to the unit scripts.
 void YS__UNITSCRIPT__damage_event6(u32 a0, u32 a1) asm("_Z29YS__UNITSCRIPT__damage_event6jj");
 void YS__UNITSCRIPT__damage_event6(u32 a0, u32 a1) {
     u32 sp[2];

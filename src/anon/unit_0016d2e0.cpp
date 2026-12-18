@@ -45,6 +45,7 @@ void trap_abs(BD_VALUE* bd) { bd->i = YS_abs_int(bd->i); }
 // 0016d310 (from anon/tiny_auto80_queue.cpp)
 namespace n0016d310 {
 f32 fabsf(f32) asm("fabsf");
+// Script call: returns the absolute value of a number.
 void func_0016d310(u32 a0) asm("_ZN2YS9trap_absfEP8BD_VALUE");
 void func_0016d310(u32 a0) {
     f32 f12 = ((BD_VALUE*)a0)[0].f;
@@ -200,6 +201,7 @@ static inline f32 VNormalize(V4* d, V4* s)
                  : "=f"(r) : "r"(d), "r"(s) : "$8", "memory");
     return r;
 }
+// Script call: normalizes a vector and returns its old length.
 void func_0016d588(BD_VALUE* bd) asm("func_0016d588");
 void func_0016d588(BD_VALUE* bd) {
     V4* v = (V4*)bd->p;
@@ -280,6 +282,7 @@ static inline void VScale(V4* d, V4* s, f32 k)
 {
     asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.wxyz $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(d), "r"(s), "f"(k) : "$8", "memory");
 }
+// Script call: scales a vector.
 void func_0016d700(BD_VALUE* bd) asm("func_0016d700");
 void func_0016d700(BD_VALUE* bd) {
     f32 k = bd[1].f;
@@ -291,6 +294,7 @@ void func_0016d700(BD_VALUE* bd) {
 // 0016d728 (from anon/tiny_auto80_queue.cpp)
 namespace n0016d728 {
 f32 func_002f8ad0(f32, f32) asm("f_atan2f");
+// Script call: returns the angle of a vector on the ground plane.
 void func_0016d728(u32 bdValue) asm("_ZN2YS19method_vector_scaleEP8BD_VALUE");
 void func_0016d728(u32 bdValue) {
     BdVec3f* vec = (BdVec3f*)((BD_VALUE*)bdValue)[0].u;
@@ -349,6 +353,7 @@ struct V209 {
 } __attribute__((aligned(16)));
 struct VP209 { V209* p; u32 x; f32 y; };
 extern V209 ys_math_rotation_between(V209* self, u32 x, f32 y) asm("ys_math_rotation_between");
+// Script call: returns the rotation between two directions.
 void ys_trap_rotation_between(VP209* a) asm("ys_trap_rotation_between");
 void ys_trap_rotation_between(VP209* a) {
     V209* self = a->p;
@@ -412,6 +417,7 @@ static inline void vcopy(void* d, void* s) {
 }
 void YS__MATH__VectorRot(V16*, u32, u32, f32) asm("YS__MATH__VectorRot");
 extern V16 D_004f62a0 asm("D_004f62a0");
+// Script call: rotates a vector by an angle and returns the result.
 void YS__trap_vector_rot(u32* p) asm("YS__trap_vector_rot");
 void YS__trap_vector_rot(u32* p) {
     V16 tmp;
@@ -621,6 +627,7 @@ void trap_progress_is_fm_secret_movie(BD_VALUE* bd) {
 // 0016dd28 (from anon/batch_w51.cpp)
 namespace n0016dd28 {
 extern u32 D_0034d8a8 asm("D_0034d8a8");
+// Script call: steps the random seed and returns a random number below the given value.
 void trap_random_int(u32* p) asm("trap_random_int");
 void trap_random_int(u32* p) {
     u32 seed = D_0034d8a8 * 0x10dcd;
@@ -633,12 +640,14 @@ void trap_random_int(u32* p) {
 // 0016dda8 .. 0016de78 (never written before: random float traps, and a wrapper)
 namespace g0016dda8 {
 extern u32 D_0034d8a8 asm("D_0034d8a8");
+// Script call: returns a random number from 0 up to a value.
 void func_0016dda8(f32* p) asm("func_0016dda8");
 void func_0016dda8(f32* p) {
     u32 seed = D_0034d8a8 * 0x10dcd;
     D_0034d8a8 = seed;
     *p = (f32)seed * 2.3283064365386963e-10f * *p;
 }
+// Script call: returns a random number between two values.
 void func_0016de08(f32* p) asm("func_0016de08");
 void func_0016de08(f32* p) {
     u32 seed = D_0034d8a8 * 0x10dcd;
@@ -727,6 +736,7 @@ void func_0016dfd8(f32* p) { to_161f48_arg1(*p * 0.5f); }
 namespace n0016e000 {
 void* func_0014aba8(void) asm("_ZN2dk10getAllFadeEv");
 void func_0014aa58(void*, s32, s32) asm("_ZN2dk4Fade7fadeOutEjb");
+// Script call: fades the screen out over a time.
 void YS__trap_screen_fadeout(f32* a) asm("YS__trap_screen_fadeout");
 void YS__trap_screen_fadeout(f32* a)
 {
@@ -739,6 +749,7 @@ void YS__trap_screen_fadeout(f32* a)
 namespace n0016e048 {
 s32 func_0014aba8(void) asm("_ZN2dk10getAllFadeEv");
 void dk__Fade__fadeIn(u32, u32, u32) asm("dk__Fade__fadeIn");
+// Script call: fades the screen in over a time.
 void YS__trap_screen_fadein(f32* p) asm("YS__trap_screen_fadein");
 void YS__trap_screen_fadein(f32* p) {
     s32 n = (s32)(p[0] * 0.5f);
@@ -1167,6 +1178,7 @@ void trap_menuflag_check(BD_VALUE* bd) { bd->i = YS_MENUFLAG_Check(bd->i); }
 // 0016e800 (from anon/tiny_auto80_solver.cpp)
 namespace n0016e800 {
 u32 YS__ITEM__Get(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__ITEM__Get");
+// Script call: returns an item from the item table.
 u32 func_0016e800(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_ZN2YS13trap_item_getEP8BD_VALUE");
 u32 func_0016e800(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     BD_VALUE* values = (BD_VALUE*)a0;

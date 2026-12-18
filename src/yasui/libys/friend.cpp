@@ -285,6 +285,7 @@ extern "C" void func_001c9770(void) asm("func_001c9770");
 extern u32 friend_table[2] asm("friend_table");
 class FRIEND { public: static void Init() asm("_ZN2YS6FRIEND4InitEv"); };
 
+// Clears both ally slots and resets the ally state.
 void FRIEND::Init() {
     friend_table[0] = 0;
     friend_table[1] = 0;

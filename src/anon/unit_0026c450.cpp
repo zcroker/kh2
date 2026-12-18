@@ -1415,7 +1415,7 @@ void Tz_Selector_Control(TASK*) {
         }
         return;
     }
-    u64 f = inputState->field_8;
+    u64 f = inputState->buttons;
     if ((f & 0xC) == 0) {
         return;
     }

@@ -51,7 +51,7 @@ void func_00204dd8(u8* base, PppMbMtxDef* d, CtxG* c) {
             if ((e->p84 = pppAlloc(ppp_data_header, e->count << 6)) != 0)
                 fill_words(e->p84, 0, e->count << 4);
         }
-        if (d->field_c9) {
+        if (d->has_particle_array) {
             if ((e->p88 = pppAlloc(ppp_data_header, e->count << 5)) != 0)
                 fill_words(e->p88, 0, e->count << 3);
         }

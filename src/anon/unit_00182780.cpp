@@ -104,6 +104,7 @@ YS::UNIT::~UNIT() {
     YS__UNIT_GROUP__operator_delete(p);
 }
 
+// Unit update: asks the unit's group to read its files if the unit is not disabled.
 void YS::UNIT::update() {
     u32 f = flags & 1;
     if (f != 0) return;
@@ -119,6 +120,7 @@ void YS::UNIT::activate() {
     else YS__UNIT_GROUP__init_appear(obj);
 }
 
+// Unit draw: runs the unit's group if the unit is not disabled.
 void YS::UNIT::draw(UnitQ*) {
     u32 f = flags & 1;
     if (f != 0) return;
@@ -159,6 +161,7 @@ void YS__UNIT__ActivateAll(void) {
     }
 }
 
+// Activates every unit with the given 4 letter key.
 void YS__UNIT__Activate(s8* k) {
     u32 key = k[0] | k[1] << 8 | k[2] << 16 | k[3] << 24;
     for (s32 i = 0; i < ys_unit_count; i++)

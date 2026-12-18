@@ -459,7 +459,7 @@ u32 func_002d1878(...) asm("func_002d1878");
 void Ti__ACTION_PO_OARASHI_TORNADO_S__start(u32 a0) asm("_Z38Ti__ACTION_PO_OARASHI_TORNADO_S__startj");
 void Ti__ACTION_PO_OARASHI_TORNADO_S__start(u32 a0) {
     MGOConfig* p = (MGOConfig*)func_002d1878(D_00361f60_g);
-    ((U2D62D0_Action*)a0)->timer = p->field_ac;
+    ((U2D62D0_Action*)a0)->timer = p->tornado_start_time;
 }
 }  // namespace n002d6cd8
 
@@ -513,7 +513,7 @@ u32 func_002d1878(...) asm("func_002d1878");
 void ti_oarashi_timed_action_start(u32 action) asm("_Z29ti_oarashi_timed_action_startj");
 void ti_oarashi_timed_action_start(u32 action) {
     MGOConfig* p = (MGOConfig*)func_002d1878(D_00361f60_g);
-    ((U2D62D0_Action*)action)->timer = p->field_b0;
+    ((U2D62D0_Action*)action)->timer = p->timed_action_time;
 }
 }  // namespace n002d6dd0
 

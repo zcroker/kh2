@@ -292,6 +292,7 @@ struct W2365_Obj {
     W2365_Obj() { YS__LIGHTCYCLE__LIGHTCYCLE(this); }
 };
 extern W2365_Obj* ys_lightcycle_instance asm("ys_lightcycle_instance");
+// Creates the light cycle (Space Paranoids) object and starts its task.
 void YS__LIGHTCYCLE__Init(void) asm("YS__LIGHTCYCLE__Init");
 void YS__LIGHTCYCLE__Init(void)
 {

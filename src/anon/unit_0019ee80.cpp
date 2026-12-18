@@ -39,6 +39,7 @@
 // ---- 0019ee80 from src/anon/tiny_auto80_solver.cpp (rewritten without volatile: under -g gcc fills the delay slot itself)
 namespace n0019ee80 {
 extern u8 D_0032de28[] asm("D_0032de28");
+// Sets one bit in a bit table row.
 void set_bit_in_table(s32 a, u32 b) asm("_Z16set_bit_in_tablejjjjjjjj");
 void set_bit_in_table(s32 a, u32 b) {
     u8* p = D_0032de28 + a * 8;
@@ -535,6 +536,7 @@ extern u32 D_00350470 asm("D_00350470");
 extern u32 D_01c62fb0 asm("D_01c62fb0");
 u32 YS__DATABUFF__ReadBar(...) asm("YS__DATABUFF__ReadBar");
 u32 sprintf(...) asm("sprintf");
+// Loads a message file (.bar) for the game's language.
 void func_0019f790() asm("_Z13func_0019f790v");
 void func_0019f790() {
     u8 sp[48];
@@ -616,6 +618,7 @@ struct W1753S1 { u32 x0; u32 x4; W1753Pair arr[8]; W1753Sub sub; };
 
 namespace n0019f8f8 {
 void YS__ATTACK_CHECK__ATTACK_CHECK(W1753Sub*, u32) asm("YS__ATTACK_CHECK__ATTACK_CHECK");
+// Sets up an object attack record: owner, attack check and empty hit slots.
 void YS__OBJ_ATTACK__OBJ_ATTACK_C2(W1753S1* p, u32 v) asm("YS__OBJ_ATTACK__OBJ_ATTACK_C2");
 void YS__OBJ_ATTACK__OBJ_ATTACK_C2(W1753S1* p, u32 v) {
     p->x0 = v;

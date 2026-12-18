@@ -96,6 +96,7 @@ u8 kn__PositionBuffer__entry(u32 a0, u32 a1, u32, u32) {
 // 0010b550 (was src/anon/probe.cpp)
 namespace n0010b550 {
 struct Pair8 { u8 a; u8 b; u8 pad[2]; s32 c; };
+// Resets a position buffer to empty.
 /*TARGET 0010b550*/
 void kn_position_buffer_reset(Pair8* p) asm("kn_position_buffer_reset");
 void kn_position_buffer_reset(Pair8* p) {

@@ -1158,6 +1158,7 @@ namespace n001e0348 {
 void wtarget_impl(u32, u32, u32, u32) asm("_Z35unit_001deb58__static_init_destructjjjj");
 struct W2 { u32 a; u32 b; };
 extern W2 ryj_pax_list asm("ryj_pax_list");
+// Clears the effect target list when it is called with the "all" key.
 /*TARGET 001e0348*/
 void wtarget_impl(u32 a, u32 b, u32, u32) asm("_Z35unit_001deb58__static_init_destructjjjj");
 void wtarget_impl(u32 a, u32 b, u32, u32) {

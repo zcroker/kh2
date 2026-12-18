@@ -59,6 +59,7 @@ public:
     static void destroy();
 };
 
+// Cannon camera start: sets the object camera to mode 8 with preset 3.
 void CannonCamera::create(YS::OBJ*) {
     u8* cam = func_00140df0();
     ((ObjCamData*)cam)->mode = 8;

@@ -76,6 +76,7 @@ void YS__ACT__ExecTask(void) asm("YS__ACT__ExecTask");
 
 // 188670
 namespace src1 {
+// Clears the act shout list and starts the act task.
 void YS__ACT__Init(void) asm("YS__ACT__Init");
 void YS__ACT__Init(void) {
     for (int i = 0; i < 64; i++) ys_act_shout_list[i].a = 0;
@@ -114,6 +115,7 @@ u32 YS__VM__list_delete_all() asm("YS__VM__list_delete_all");
 
 // 188738
 namespace src3 {
+// Ends all acts and deletes all script VMs.
 u32 YS__ACT__end(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ACT__end");
 u32 YS__ACT__end(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;

@@ -261,6 +261,7 @@ u32 yi_sequence_is_empty(u32 sequence) {
 
 // 00239d10 (was src/ishi/sequence.cpp)
 namespace YI { // method 00239d10
+// Returns 1 if the sequence play mode is 1 or 2.
 /*TARGET 00239d10*/
 u32 SEQUENCE::GetPlayMode() {
     u32 v = ((YiSequence*)this)->play_mode;
@@ -427,6 +428,7 @@ void YI__SEQUENCE__SetScaleX(YiSequence* p, f32 v) {
 
 // 00239f18 (was src/anon/batch_w40.cpp)
 namespace n00239f18 {
+// Sets the sequence's Y scale and marks it as scaled if any scale is not 1.
 /*TARGET 00239f18*/
 void YI__SEQUENCE__SetScaleY(u8* p, f32 f) asm("YI__SEQUENCE__SetScaleY");
 void YI__SEQUENCE__SetScaleY(u8* p, f32 f) {  // obj_set_float312_and_flags
@@ -759,6 +761,7 @@ void SEQ_GetActiveXY(u8* p, s32* x, s32* y) asm("_ZN2YI8SEQUENCE11GetActiveXYEPi
 // 0x00227da8: definition moved into src/anon/unit_00224780.cpp
 
 void YI__SEQUENCE__UpdateActive(void*) asm("YI__SEQUENCE__UpdateActive");
+// Returns the active point of the sequence, updating it if needed.
 /*TARGET 0023a9c0*/
 void SEQ_GetActiveXY(u8* p, s32* x, s32* y) asm("_ZN2YI8SEQUENCE11GetActiveXYEPiS1_");
 void SEQ_GetActiveXY(u8* p, s32* x, s32* y) {
@@ -771,6 +774,7 @@ void SEQ_GetActiveXY(u8* p, s32* x, s32* y) {
 // 0023aa18 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023aa18 {
 u32 func_0023aa18(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0023aa18jjjjjjjj");
+// Returns field 0x10 of the sequence's current range.
 /*TARGET 0023aa18*/
 u32 func_0023aa18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023aa18jjjjjjjj");
 u32 func_0023aa18(u32 sequence, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -783,6 +787,7 @@ u32 func_0023aa18(u32 sequence, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, 
 // 0023aa38 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023aa38 {
 u32 func_0023aa38(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0023aa38jjjjjjjj");
+// Returns field 0x14 of the sequence's current range.
 /*TARGET 0023aa38*/
 u32 func_0023aa38(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023aa38jjjjjjjj");
 u32 func_0023aa38(u32 sequence, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -794,6 +799,7 @@ u32 func_0023aa38(u32 sequence, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, 
 
 // 0023aa58 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023aa58 {
+// Returns field 0x18 of the sequence's current range.
 /*TARGET 0023aa58*/
 u32 func_0023aa58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023aa58jjjjjjjj");
 u32 func_0023aa58(u32 sequence, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -805,6 +811,7 @@ u32 func_0023aa58(u32 sequence, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, 
 
 // 0023aa78 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023aa78 {
+// Returns field 0x1c of the sequence's current range.
 /*TARGET 0023aa78*/
 u32 func_0023aa78(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023aa78jjjjjjjj");
 u32 func_0023aa78(u32 sequence, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -817,6 +824,7 @@ u32 func_0023aa78(u32 sequence, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, 
 // 0023aa98 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023aa98 {
 u32 func_0023aa98(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_0023aa98jjjjjjjj");
+// Returns field 0x20 of the sequence's current range.
 /*TARGET 0023aa98*/
 u32 func_0023aa98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023aa98jjjjjjjj");
 u32 func_0023aa98(u32 sequence, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

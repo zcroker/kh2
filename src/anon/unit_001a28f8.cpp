@@ -87,6 +87,7 @@ static inline void vu_scale_to(V4* d, const void* s, f32 k) {
                  : : "r"(d), "r"(s), "f"(k) : "$8", "memory");
 }
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");  // frame time
+// Returns the object's speed scaled to one frame.
 V4 func_001a29f0(u32, u8* o) asm("func_001a29f0");
 V4 func_001a29f0(u32, u8* o) {
     V4 r;

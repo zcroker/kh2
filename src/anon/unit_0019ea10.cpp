@@ -78,6 +78,7 @@ namespace n0019eb60 {
 void Activate46(char*) asm("_ZN2YS4UNIT8ActivateEPc");
 extern u64 D_0034ecc8 asm("D_0034ecc8");
 void func_0015ee90(s32) asm("func_0015ee90");
+// Starts every map effect whose bit is set.
 void Activate46(char*) {
     for (s32 i = 0; i < 64; i++) {
         if ((u8)((D_0034ecc8 >> i) & 1)) func_0015ee90(i);
@@ -102,6 +103,7 @@ void YS__BLUR__stop(void*) asm("YS__BLUR__stop");
 void func_0019ec68(void) asm("func_0019ec68");
 void func_00102c18(u32, u32, void (*)(void)) asm("func_00102c18");
 extern u8 D_00350448[] asm("D_00350448");
+// Sets up and stops the screen blur, then starts its task.
 void YS__BLUR__Init(void) asm("YS__BLUR__Init");
 void YS__BLUR__Init(void) {
     func_0019ec88(D_00350448);

@@ -157,6 +157,7 @@ namespace n0013e378 {
 struct Elem { u8 d[896]; };
 struct Pool { Elem e[9]; s32 free[9]; s32 n; };
 extern Pool* D_003486a4 asm("D_003486a4");
+// Gives an element back to its pool.
 void func_0013e378(Elem* p) asm("func_0013e378");
 void func_0013e378(Elem* p) {
     Pool* pool = D_003486a4;
@@ -187,6 +188,7 @@ void dk__LockOn__setPos(u8* o, Vq* v) {
 
 // ---- 0013e410 gap
 namespace n0013e410 {
+// Sets the lock-on mark size from the target's distance, kept between 0.5 and 1.0.
 void func_0013e410(DkLockOn* o) asm("func_0013e410");
 void func_0013e410(DkLockOn* o) {
     f32 v = (f32)o->field_1b0 * 1e-05f + 0.4f;
@@ -218,6 +220,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 struct S13e { u8 pad[388]; s32 f388; u8 pad2[56]; u8 sub[16]; };
 void func_00138c10(void*, s32) asm("func_00138c10");
 void func_00139510(void*) asm("func_00139510");
+// Ends the lock-on mark: plays its closing animation and hides its child sprite.
 void dk__LockOn__end(S13e* p) asm("dk__LockOn__end");
 void dk__LockOn__end(S13e* p) {
     if (!dk_obj2d_is_registered(p)) return;
@@ -256,6 +259,7 @@ void func_00139510(void*) asm("func_00139510");
 void lockon_pool_start(u32) asm("lockon_pool_start");
 struct O13e { void (**vt)(O13e*); u8 pad[432]; u32 f1b4; u32 pad2[2]; u8 sub[16]; };
 static inline void upd13e(u8* s) { if (dk_obj2d_is_registered(s)) func_00139510(s); }
+// Changes the lock-on target: updates the mark and starts its effect.
 void dk__LockOn__change(O13e* p) asm("dk__LockOn__change");
 void dk__LockOn__change(O13e* p) {
     if (dk_obj2d_is_registered(p)) p->vt[5](p);
@@ -568,6 +572,7 @@ void dk__Ft4Base__calcXYZ(W1624Ft4* p)
 
 // ---- 0013ed78 gap (Ft4 UV from size)
 namespace n0013ed78 {
+// Sets the texture coordinates of a sprite quad from its width and height.
 void func_0013ed78(dk::Ft4Base* p, u16 w, u16 h) asm("func_0013ed78");
 void func_0013ed78(dk::Ft4Base* p, u16 w, u16 h) {
     s32 u = (w << 4) + 8;

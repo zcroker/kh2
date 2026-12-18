@@ -951,6 +951,7 @@ u16 dk__OctCollFile__selectDownAllPolygon(u8* o, u8* p)
 namespace n00142900 {
 int vtable_get12(void*, u32) asm("vtable_get12");
 void aabbox_dequantize(void*, int, u32) asm("aabbox_dequantize");
+// Gets the bounding box of a collision group.
 void dk__OctCollFile__getBoundingBox(u8* p, u32 a, u32 b) asm("dk__OctCollFile__getBoundingBox");
 void dk__OctCollFile__getBoundingBox(u8* p, u32 a, u32 b) {
     u8* q = (u8*)((OctCollObj*)p)->field_4;

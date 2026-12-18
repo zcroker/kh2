@@ -91,6 +91,7 @@ void pppKeLnsLpTCon(char* a0, s32** a1) {
 
 // 001fb4e0 (was gap)
 namespace n001fb4e0 {
+// Particle program setup: clears two fields.
 void func_001fb4e0(u8* a0, PppCmd* t) asm("func_001fb4e0");
 void func_001fb4e0(u8* a0, PppCmd* t) {
     KeLnsLpWork* q = (KeLnsLpWork*)(a0 + *t->offs + 160);
@@ -807,6 +808,7 @@ void pppKeHitChkPxB(u8* self, W317P* p, W317Q* q) {
 
 // 001fc530 (was gap)
 namespace n001fc530 {
+// Particle program setup: clears a field and sets the scale to 1.
 void func_001fc530(u8* a0, u8* t) asm("func_001fc530");
 void func_001fc530(u8* a0, u8* t) {
     Work_fc530* q = (Work_fc530*)(a0 + ((PppCmd*)t)->offs[2] + 160);

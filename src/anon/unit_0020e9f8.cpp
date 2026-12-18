@@ -72,6 +72,7 @@ void ppp_fog_set_range(f32 a, f32 b) {
 // 0020ea48 (was src/anon/batch_w5.cpp)
 namespace n0020ea48 {
 extern u8 D_00359150[3] asm("D_00359150");
+// Sets the particle fog color.
 /*TARGET 0020ea48*/
 void ppp_fog_set_color(u8 a, u8 b, u8 c) asm("ppp_fog_set_color");
 void ppp_fog_set_color(u8 a, u8 b, u8 c) {

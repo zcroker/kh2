@@ -278,6 +278,7 @@ namespace n0023f870 {
 void layfile_release(void*) asm("layfile_release");
 void func_00106420(void*) asm("func_00106420");
 extern u32 tz_lay_file_vtable asm("tz_lay_file_vtable");
+// Layout file destructor: releases the file and frees itself.
 /*TARGET 0023f870*/
 void Tz__LayFile__dtor_delete(void** p) asm("Tz__LayFile__dtor_delete");
 void Tz__LayFile__dtor_delete(void** p) {
@@ -521,6 +522,7 @@ namespace n0023fb28 {
 void save_stack_free(void) asm("save_stack_free");
 extern u32 D_0035ebe0 asm("D_0035ebe0");
 extern u32 save_stack_count asm("save_stack_count");
+// Closes the save stack: frees it and clears its count.
 /*TARGET 0023fb28*/
 void save_stack_close(void) asm("save_stack_close");
 void save_stack_close(void) {
@@ -741,6 +743,7 @@ namespace n0023fe28 {
 
 typedef void (*VFn2)(void*, void*);
 extern void* mcard_allocator asm("mcard_allocator");
+// Frees a memory card buffer through the card allocator if it is set.
 /*TARGET 0023fe28*/
 void tz_mcard_free_if_set(void* a) asm("tz_mcard_free_if_set");
 void tz_mcard_free_if_set(void* a) {
@@ -1871,6 +1874,7 @@ void memset(void*, s32, s32) asm("memset");
 struct B8 { u8 b[8]; };
 extern u8* mcard_dir_entries asm("mcard_dir_entries");
 extern McWork* m_card_info asm("m_card_info");
+// Sets or clears the save time of a memory card file slot.
 /*TARGET 00241850*/
 void Tz__MCard__SetSaveTime(s32 i, s32 clear) asm("Tz__MCard__SetSaveTime");
 void Tz__MCard__SetSaveTime(s32 i, s32 clear) {
@@ -1997,6 +2001,7 @@ u32 Tz__MCard__isEnableData(void) {
 // 00241a48 (was src/tozawa/mcard.cpp)
 namespace Tz { // method 00241a48
 extern McWork* m_card_info asm("m_card_info");
+// Returns 1 if a memory card system file was found.
 /*TARGET 00241a48*/
 bool MCard::isFindSystem() {
     McWork* p = m_card_info;

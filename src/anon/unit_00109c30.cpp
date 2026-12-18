@@ -58,6 +58,7 @@ namespace n00109cc0 {
 struct Obj109 { u8 pad[16]; u32 f16; };
 extern Obj109* D_0033cc90[] asm("D_0033cc90");
 extern u32 D_0033cc78[] asm("D_0033cc78");
+// Adds a draw packet to the end of one VU1 draw queue.
 void kn__VU1Draw__linkDrawQueue(s32 i, u32 v) asm("kn__VU1Draw__linkDrawQueue");
 void kn__VU1Draw__linkDrawQueue(s32 i, u32 v) {
     if (!D_0033cc90[i]) D_0033cc78[i] = v;

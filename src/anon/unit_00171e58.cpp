@@ -220,6 +220,7 @@ void func_001720f8(BD_VALUE* bd) {
     s32 v = bd[1].i;
     kn__ModelObj__resetStealth(((YsTrapRef*)bd[0].p)->obj->model, v);
 }
+// Script call: runs a method of the object's trap controller with a value.
 void func_00172120(BD_VALUE* bd) asm("func_00172120");
 void func_00172120(BD_VALUE* bd) {
     YsTrapObj* o = ((YsTrapRef*)bd[0].p)->obj;
@@ -265,6 +266,7 @@ void YS__method_obj_jump(u32* p) {
 namespace n001721d8 {
 void YS_trap_obj_jump_direct(BD_VALUE*) asm("_ZN2YS20trap_obj_jump_directEP8BD_VALUE");
 typedef void (*JumpFn)(void*, void*, s32);
+// Script call: makes an object jump straight through its trap controller.
 void YS_trap_obj_jump_direct(BD_VALUE* bd) {
     YsTrapObj* w = ((YsTrapRef*)bd[0].p)->obj;
     YsTrapCtl* o = w->ctl_trap;
@@ -274,6 +276,7 @@ void YS_trap_obj_jump_direct(BD_VALUE* bd) {
 
 // ---- 00172210 gap
 namespace g00172210 {
+// Script call: sets an object's jump fall and land motions from one base motion number.
 void func_00172210(BD_VALUE* bd) asm("func_00172210");
 void func_00172210(BD_VALUE* bd) {
     s32 v = bd[1].i;
@@ -346,6 +349,7 @@ void YS__trap_obj_flyjump(S172* s) {
 // ---- 00172368 from src/anon/batch_w22.cpp
 namespace n00172368 {
 void YS__OBJ__hover(u32, void*, f32) asm("YS__OBJ__hover");
+// Script call: makes an object hover at a point.
 void YS__trap_obj_hover(u32** p) asm("YS__trap_obj_hover");
 void YS__trap_obj_hover(u32** p) {
     u32 v[4] __attribute__((aligned(16)));
@@ -431,6 +435,7 @@ u32 func_001724f8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace g00172528 {
 static inline bool test(u32 v, u32 m) { return (v & m) != 0; }
 void YS__MOTION__unsync(YsMotion*, YsMotion*) asm("YS__MOTION__unsync");
+// Script call: stops one object's motion following another's.
 void func_00172528(BD_VALUE* bd) asm("func_00172528");
 void func_00172528(BD_VALUE* bd) {
     YsTrapObj* b = ((YsTrapRef*)bd[1].p)->obj;
@@ -470,6 +475,7 @@ void func_00172608(BD_VALUE* bd) { bd->i = func_0016abf8(((YsTrapRef*)bd[0].p)->
 // ---- 00172648 from src/anon/tiny_auto80_solver.cpp
 namespace n00172648 {
 u32 YS__OBJ__start_effect_at(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z24YS__OBJ__start_effect_atjjjjjjjj");
+// Script call: starts an effect at an object and returns its handle.
 u32 func_00172648(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00172648jjjjjjjj");
 u32 func_00172648(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     BD_VALUE* bd = (BD_VALUE*)a0;
@@ -482,6 +488,7 @@ u32 func_00172648(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // ---- 00172688 from src/anon/tiny_auto80_solver.cpp
 namespace n00172688 {
 u32 YS__OBJ__start_pax(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18YS__OBJ__start_paxjjjjjjjj");
+// Script call: starts a PAX effect on an object and returns its handle.
 u32 func_00172688(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00172688jjjjjjjj");
 u32 func_00172688(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     BD_VALUE* bd = (BD_VALUE*)a0;
@@ -609,6 +616,7 @@ namespace n00172890 {
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 void YS__OBJ__get_path_movement(Q16*, u32) asm("YS__OBJ__get_path_movement");
 extern Q16 D_01c5f480 asm("D_01c5f480");
+// Script call: returns the object's movement along its path.
 void YS__trap_obj_get_path_movement(u8** p) asm("YS__trap_obj_get_path_movement");
 void YS__trap_obj_get_path_movement(u8** p) {
     Q16 t;
@@ -788,6 +796,7 @@ void trap_obj_search_by_serial(u32* p) {
 // ---- 00172c08 from src/anon/batch_w9.cpp
 namespace n00172c08 {
 u32 YS__OBJ__SearchByPart(u32) asm("YS__OBJ__SearchByPart");
+// Script call: finds an object by part and stores it in a reference.
 void trap_obj_search_by_part(u32* v) asm("_ZN2YS23trap_obj_search_by_partEP8BD_VALUE");
 void trap_obj_search_by_part(u32* v) {
     u8* out = (u8*)v[0];
@@ -835,6 +844,7 @@ void func_00172ca0(BD_VALUE* bd) {
     ((YsTrapRef*)d)->obj = (YsTrapObj*)YS__OBJ__SearchByCamera(bd[1].i, &D_01c5f4c0, 0);
 }
 u32 func_0016b8b8_2(s32, s32, s32) asm("YS__OBJ__SearchByCamera");
+// Script call: finds an object by id and stores it in a reference.
 void func_00172d40(BD_VALUE* bd) asm("func_00172d40");
 void func_00172d40(BD_VALUE* bd) {
     u8* d = (u8*)bd[0].p;
@@ -978,6 +988,7 @@ struct Pad10 {
 Pad10 func_00199718(u32, s32) asm("func_00199718");
 void AREA__MapJump(Pad10*, u32, u32, u32, u32) asm("AREA__MapJump");
 union U32x { u32 u; u16 h; u8 b; };
+// Script call: sets up a map jump to another area.
 void YS__trap_area_setjump(U32x* p) asm("YS__trap_area_setjump");
 void YS__trap_area_setjump(U32x* p) {
     Pad10 s;
@@ -990,6 +1001,7 @@ void YS__trap_area_setjump(U32x* p) {
 namespace g00173088 {
 struct S { u8 pad[12]; u8 a, b, c; };
 extern S save_data asm("save_data");
+// Script call: stores three values in the save data.
 void func_00173088(BD_VALUE* bd) asm("func_00173088");
 void func_00173088(BD_VALUE* bd) {
     save_data.a = bd[0].i;
@@ -1022,6 +1034,7 @@ void func_001730e0(BD_VALUE* bd) {
 // ---- 00173120 from src/anon/tiny_auto80_queue.cpp
 namespace n00173120 {
 f32 YS__AREADATA__GetCostRatio(u32,u32,u32,u32,u32,u32,u32,u32) asm("_Z26YS__AREADATA__GetCostRatiojjjjjjjj");
+// Script call: returns the area load cost ratio.
 void func_00173120(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00173120jjjjjjjj");
 void func_00173120(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 s0 = a0;
@@ -1102,6 +1115,7 @@ void trap_bg_show(BD_VALUE* bd) { dk_Map_setVisibleGroup(bd->i); }
 // ---- 001732c8 from src/anon/batch_w13.cpp
 namespace n001732c8 {
 u32 YS__BG__GetCrossPos(u32, u32, u32, u32) asm("YS__BG__GetCrossPos");
+// Script call: returns where a line crosses the background.
 void trap_bg_cross_pos(u32*) asm("_ZN2YS17trap_bg_cross_posEP8BD_VALUE");
 void trap_bg_cross_pos(u32* v) {
     u32 c = v[2];
@@ -1261,6 +1275,7 @@ namespace n00173518 {
 void YS__trap_bg_set_uvscroll_speed_task(void) asm("YS__trap_bg_set_uvscroll_speed_task");
 u8* func_00102c18(u32, u32, void (*)(void)) asm("func_00102c18");
 struct T173 { u32 pad; f32 a; f32 b; };
+// Script call: starts a task that changes the background UV scroll speed.
 void YS__trap_bg_set_uvscroll_speed(f32* p) asm("YS__trap_bg_set_uvscroll_speed");
 void YS__trap_bg_set_uvscroll_speed(f32* p) {
     T173* t = (T173*)func_00102c18(1, 14002, YS__trap_bg_set_uvscroll_speed_task);
@@ -1339,19 +1354,19 @@ void func_00173698(BD_VALUE* bd) { ys_area_apply_hide_groups(); }
 void pair_flag_table_set_on(u8*, s32, s32) asm("pair_flag_table_set_on");
 void func_001736b0(BD_VALUE* bd) asm("func_001736b0");
 void func_001736b0(BD_VALUE* bd) {
-    u8* o = ((YsTrapRef*)bd[0].p)->obj->field_414;
+    u8* o = ((YsTrapRef*)bd[0].p)->obj->pair_flags;
     pair_flag_table_set_on(o, bd[1].i, bd[2].i);
 }
 void pair_flag_table_set_off(u8*, s32, s32) asm("pair_flag_table_set_off");
 void func_001736e0(BD_VALUE* bd) asm("func_001736e0");
 void func_001736e0(BD_VALUE* bd) {
-    u8* o = ((YsTrapRef*)bd[0].p)->obj->field_414;
+    u8* o = ((YsTrapRef*)bd[0].p)->obj->pair_flags;
     pair_flag_table_set_off(o, bd[1].i, bd[2].i);
 }
 void pair_flag_table_remove(u8*, s32, s32) asm("pair_flag_table_remove");
 void func_00173710(BD_VALUE* bd) asm("func_00173710");
 void func_00173710(BD_VALUE* bd) {
-    u8* o = ((YsTrapRef*)bd[0].p)->obj->field_414;
+    u8* o = ((YsTrapRef*)bd[0].p)->obj->pair_flags;
     pair_flag_table_remove(o, bd[1].i, bd[2].i);
 }
 void YS__COLLISION_FLAG__enable(u8*, s32) asm("YS__COLLISION_FLAG__enable");
@@ -1374,6 +1389,7 @@ void func_001737e8(BD_VALUE* bd) { bd->i = ((YsTrapRef*)bd[0].p)->obj->ctl_trap-
 namespace n00173808 {
 struct P173 { u8** a; Q16* q; f32 f; };
 void YS__OBJ__fly(u8*, Q16*, f32) asm("YS__OBJ__fly");
+// Script call: makes an object fly to a point.
 void YS__trap_obj_fly(P173* p) asm("YS__trap_obj_fly");
 void YS__trap_obj_fly(P173* p) {
     Q16 t;
@@ -1399,6 +1415,7 @@ void YS__OBJ__is_exist(W1775Obj*) asm("YS__OBJ__is_exist");
 s32 YS__OBJ__is_jump(W1775Obj*) asm("YS__OBJ__is_jump");
 static inline bool W1775_CtlBusy(W1775Obj* o) { return (o->ctl->flags & 2) || (o->flags160 & 0x40); }
 static inline bool W1775_Busy(W1775Obj* o) { bool r = false; if (YS__OBJ__is_jump(o) || W1775_CtlBusy(o)) r = true; return r; }
+// Script call: returns whether an object is in the air.
 void YS__trap_obj_is_air(W1775Self* s) asm("YS__trap_obj_is_air");
 void YS__trap_obj_is_air(W1775Self* s) {
     if (s->h) YS__OBJ__is_exist(s->h->obj);
@@ -1652,6 +1669,7 @@ void trap_obj_get_target_pos(u32* v) {
 // ---- 00173e10 from src/anon/batch_w3.cpp
 namespace n00173e10 {
 void YS__OBJ__move_request(u32, s32, f32) asm("YS__OBJ__move_request");
+// Script call: asks an object to move with a given mode and speed.
 void YS__trap_obj_move_request(BD_VALUE* bd) asm("YS__trap_obj_move_request");
 void YS__trap_obj_move_request(BD_VALUE* bd) {
     BD_VALUE a = bd[0];
@@ -1736,6 +1754,7 @@ void YS__trap_obj_float_height(u8* p) {
 // ---- 00173ff8 from src/anon/tiny_auto80_queue.cpp
 namespace n00173ff8 {
 f32 YS__MATH__JumpHeightToUpTime(f32) asm("_Z28YS__MATH__JumpHeightToUpTimef");
+// Script call: turns a jump height into the time it takes to rise to it.
 void func_00173ff8(u32 a0) asm("_Z13func_00173ff8j");
 void func_00173ff8(u32 a0) {
     f32 f12 = *(f32*)((u32)a0 + (s32)(0));
@@ -1757,6 +1776,7 @@ void func_00174040(BD_VALUE* bd) { ((YsTrapRef*)bd[0].p)->obj->flags_768 &= ~0x4
 namespace n00174060 {
 void event_watch_add_hp_ratio(u32, u32, f32, u32) asm("event_watch_add_hp_ratio");
 struct S174060 { u32* obj; f32 f; u32 a; u32 b; };
+// Script call: adds an event watch for when an object's HP falls under a ratio.
 void YS__trap_signal_reserve_hp(S174060* p) asm("YS__trap_signal_reserve_hp");
 void YS__trap_signal_reserve_hp(S174060* p) {
     u32 b = p->b;
@@ -1778,6 +1798,7 @@ void func_00174090(BD_VALUE* bd) {
 // ---- 001740b8 from src/anon/tiny_auto80.cpp
 namespace n001740b8 {
 u32 signal_hook_get_or_add(u32, u32, u32, u32) asm("_Z22signal_hook_get_or_addjjjj");
+// Script call: gets or adds a signal hook and marks it active.
 u32 func_001740b8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001740b8jjjj");
 u32 func_001740b8(u32 a0, u32 a1, u32 a2, u32 a3) {
     BD_VALUE* bd = (BD_VALUE*)a0;
@@ -1840,6 +1861,7 @@ struct Args00174168 {
     u32 a;
     f32 f;
 };
+// Script call: sets an object's movement with a speed value.
 void YS__trap_obj_set_movement(Args00174168* p) asm("YS__trap_obj_set_movement");
 void YS__trap_obj_set_movement(Args00174168* p) {
     Obj00174168* o = p->o;
@@ -1944,6 +1966,7 @@ extern u8* ys_player asm("ys_player");
 void func_00190128(void*) asm("func_00190128");
 void func_00190878(void*, u32, u32) asm("func_00190878");
 s32 YS__PLAYER_COMMAND__override(u32, s32, s32, void*, s32, s32) asm("YS__PLAYER_COMMAND__override");
+// Script call: makes a command target the given object and overrides one of Sora's commands with it.
 void func_00174328(BD_VALUE* bd) asm("func_00174328");
 void func_00174328(BD_VALUE* bd) {
     u8 t[32];
@@ -1983,6 +2006,7 @@ void func_001743e0(BD_VALUE* bd) { ((YsTrapObj*)ys_player)->command->flags &= ~0
 namespace n00174400 {
 extern u32 ys_player asm("ys_player");
 u32 func_001d6ab0(u32, u32, u32, u32) asm("_Z13func_001d6ab0jjjj");
+// Probably clears the status shown on Sora's indicator (calls the indicator reset on Sora's object).
 u32 func_00174400(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00174400jjjj");
 u32 func_00174400(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
@@ -2176,6 +2200,7 @@ void func_001746f8(BD_VALUE* bd) { bd->i = YS__OBJ__is_entry_fly(((YsTrapRef*)bd
 // ---- 00174728 from src/anon/batch_w10.cpp
 namespace n00174728 {
 void YS__FADE__start(void*, f32, f32, f32) asm("YS__FADE__start");
+// Script call: starts a texture fade on an object.
 void YS__trap_obj_tex_fade_start(BD_VALUE* bd) asm("YS__trap_obj_tex_fade_start");
 void YS__trap_obj_tex_fade_start(BD_VALUE* bd) {
     u8* o = (u8*)bd[0].p;
@@ -2514,6 +2539,7 @@ void trap_camera_set_scope_closeup_distance(BD_VALUE* bd) { YS_LIGHT_fadein(bd->
 // ---- 00174e10 from src/anon/batch_w5.cpp
 namespace n00174e10 {
 void dk__ScopeCamera__setTargetPos(Q16*) asm("dk__ScopeCamera__setTargetPos");
+// Script call: sets the scope camera's target position.
 void YS__trap_camera_set_scope_target_pos(Q16** pp) asm("YS__trap_camera_set_scope_target_pos");
 void YS__trap_camera_set_scope_target_pos(Q16** pp) {
     Q16 tmp;
@@ -2597,6 +2623,7 @@ void func_00174fd0(BD_VALUE* bd) asm("func_00174fd0");
 void func_00174fd0(BD_VALUE* bd) { bd->i = ((E*)bd[0].p)[bd[1].i].max; }
 void func_00174ff0(BD_VALUE* bd) asm("func_00174ff0");
 void func_00174ff0(BD_VALUE* bd) { bd->i = ((E*)bd[0].p)[bd[1].i].min; }
+// Script call: returns the ratio of a value to its maximum.
 void func_00175010(BD_VALUE* bd) asm("func_00175010");
 void func_00175010(BD_VALUE* bd) {
     E* t = (E*)bd[0].p;
@@ -2660,6 +2687,7 @@ void func_00175160(BD_VALUE* bd) { ((YsTrapUnk175130*)bd[0].p)->field_24c = bd[1
 // ---- 00175170 from src/ys/traps.cpp
 namespace n00175170 {
 u32 YS__SHEET__get_level(u32, u32, u32, u32) asm("YS__SHEET__get_level");
+// Script call: returns an object's attack level from its sheet.
 u32 trap_sheet_attack_level(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YS23trap_sheet_attack_levelEP8BD_VALUE");
 u32 trap_sheet_attack_level(u32 a0, u32 a1, u32 a2, u32 a3) {
     BD_VALUE* bd = (BD_VALUE*)a0;
@@ -2721,6 +2749,7 @@ void trap_prize_get_all_tr(BD_VALUE* bd) { YS_PRIZE_TR_GetAll(((YsTrapRef*)bd->p
 // ---- 00175260 gap
 namespace g00175260 {
 s32 YS__PRIZE_CA__Return(YsTrapObj*, YsTrapObj*, s32) asm("YS__PRIZE_CA__Return");
+// Script call: returns a prize to an object.
 void func_00175260(BD_VALUE* bd) asm("func_00175260");
 void func_00175260(BD_VALUE* bd) {
     YsTrapObj* b = ((YsTrapRef*)bd[1].p)->obj;

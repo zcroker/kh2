@@ -164,6 +164,7 @@ void YS__VOICE__stop(u32) asm("YS__VOICE__stop");
 void* func_001050d8(u32) asm("func_001050d8");
 void YS__CHANGEFORM__begin(void*, u8*, u32, u32) asm("YS__CHANGEFORM__begin");
 extern u8 D_0032f054 asm("D_0032f054");
+// Drive form ends on death: stops the voice and starts changing back.
 /*TARGET 001b6c60*/
 void YS__CHANGEFORM__Dead(u8* p) asm("YS__CHANGEFORM__Dead");
 void YS__CHANGEFORM__Dead(u8* p) {
@@ -628,6 +629,7 @@ u32 func_001b74c8(u32 a0, u32 a1) {
 // 001b7508 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001b7508 {
 u32 func_001b74c8(u32 a0, u32 a1) asm("_Z13func_001b74c8jj");
+// Adds a level up message only when the value gained is above 0.
 /*TARGET 001b7508*/
 void YS__LEVELUP__INFO__add_message_if_positive(u32 a0, s32 a1, u32 a2) asm("_Z42YS__LEVELUP__INFO__add_message_if_positivejij");
 void YS__LEVELUP__INFO__add_message_if_positive(u32 a0, s32 a1, u32 a2) {

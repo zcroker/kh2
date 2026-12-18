@@ -35,6 +35,7 @@ extern "C" float fabsf(float);
 // 001117d8 (was gap, never written)
 namespace n001117d8 {
 s32 YS__PARTY___OVR_is_wish_dir(u8*) asm("YS__PARTY___OVR_is_wish_dir");
+// Returns the party member's wish direction check unless it is turned off.
 s32 func_001117d8(u8* p) asm("func_001117d8");
 s32 func_001117d8(u8* p) {
     struct NoTail { ~NoTail() {} } nt;
@@ -205,6 +206,7 @@ void func_00111d18(u8* p) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&t), "r"(&D_00341720[(u32)((FdObj*)p)->party_slot]) : "$8", "memory");
     YS__OBJ__reset_pos(p, &t);
 }
+// Counts the party members other than Sora.
 s32 func_00111d60() asm("func_00111d60");
 s32 func_00111d60() {
     s32 n = 0;
@@ -804,6 +806,7 @@ namespace n001129d8 {
 void friend_obj_list_remove(u32, s32) asm("friend_obj_list_remove");
 extern s32 friend_obj_list_count asm("friend_obj_list_count");
 extern u32 friend_obj_list[] asm("friend_obj_list");
+// Adds an object to the party member's object list (max 8, oldest removed).
 /*TARGET 001129d8*/
 void friend_obj_list_push(u32 a) asm("friend_obj_list_push");
 void friend_obj_list_push(u32 a) {

@@ -583,6 +583,7 @@ void gauge_enemy_show_bars(u8* p, s32 n) {
 
 // 154910
 namespace src6 {
+// Returns the enemy HP bar row for the real HP (200 HP per bar).
 u32 dk__GAUGE_ENEMY__getBarIndex(u32 a0) asm("dk__GAUGE_ENEMY__getBarIndex");
 u32 dk__GAUGE_ENEMY__getBarIndex(u32 gaugeEnemy) {
     u32 v0 = ((DkGaugeEnemy*)gaugeEnemy)->hp;
@@ -593,6 +594,7 @@ u32 dk__GAUGE_ENEMY__getBarIndex(u32 gaugeEnemy) {
 
 // 154930
 namespace src6 {
+// Returns the enemy HP bar row being shown (200 HP per bar).
 u32 dk__GAUGE_ENEMY__getDispBarIndex(u32 a0) asm("dk__GAUGE_ENEMY__getDispBarIndex");
 u32 dk__GAUGE_ENEMY__getDispBarIndex(u32 gaugeEnemy) {
     u32 v0 = ((DkGaugeEnemy*)gaugeEnemy)->disp_hp;
@@ -695,6 +697,7 @@ void dk__Obj2D__resetLocalPauseGroup(s32) asm("dk__Obj2D__resetLocalPauseGroup")
 
 // 154af0
 namespace src11 {
+// Shows the enemy HP gauge and unpauses its 2D objects.
 void dk__GAUGE_ENEMY__start(u8* p) asm("dk__GAUGE_ENEMY__start");
 void dk__GAUGE_ENEMY__start(u8* p) {
     ((DkGaugeEnemy*)p)->started = 1;
@@ -712,6 +715,7 @@ void dk__Obj2D__setLocalPauseGroup(s32) asm("dk__Obj2D__setLocalPauseGroup");
 
 // 154b18
 namespace src12 {
+// Hides the enemy HP gauge and pauses its 2D objects.
 void dk__GAUGE_ENEMY__end(u8* p) asm("dk__GAUGE_ENEMY__end");
 void dk__GAUGE_ENEMY__end(u8* p) {
     p[0x3ce0] = 0;
@@ -1237,18 +1241,18 @@ namespace src0 {
 void gauge_friend_wait_appear(u32 a0) asm("gauge_friend_wait_appear");
 void gauge_friend_wait_appear(u32 gaugeFriendArg) {
     u32 gaugeFriend = gaugeFriendArg;
-    if (((DkGaugeFriend*)gaugeFriend)->field_20 != 0) {
+    if (((DkGaugeFriend*)gaugeFriend)->ready != 0) {
         return;
     }
 
     if (dk__COMMAND_DRAW__isCommandSkip() != 0) {
         func_00138c10(gaugeFriend + 916, dk__GAUGE_FRIEND__getBaseSqNum(gaugeFriend));
-        ((DkGaugeFriend*)gaugeFriend)->field_20 = 1;
+        ((DkGaugeFriend*)gaugeFriend)->ready = 1;
         return;
     }
 
     if (((DkGaugeFriend*)gaugeFriend)->spr_394.field_194 != 0) {
-        ((DkGaugeFriend*)gaugeFriend)->field_20 = 1;
+        ((DkGaugeFriend*)gaugeFriend)->ready = 1;
     }
 }
 }

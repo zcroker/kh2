@@ -194,6 +194,7 @@ struct V;
 struct V { f32 x, vx, ax, y, vy, ay; };
 
 namespace n001fd260 {
+// Particle program setup: clears the position, speed and acceleration.
 void func_001fd260(u8* a0, u8* t) asm("func_001fd260");
 void func_001fd260(u8* a0, u8* t) {
     V* v = (V*)(a0 + (*(s32**)(t + 12))[2] + 160);

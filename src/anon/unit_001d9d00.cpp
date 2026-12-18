@@ -304,6 +304,7 @@ namespace n001da198 {
 void YS__PRIZE__PRIZE(void*, u32, s32, s32) asm("YS__PRIZE__PRIZE");
 extern void* ys_prize_kind16_instance asm("ys_prize_kind16_instance");
 extern u8 ys_prize_kind16_vtable[] asm("ys_prize_kind16_vtable");
+// Builds the type 16 prize object and stores its global instance.
 void gap_001da198(void* p, u32 a1) asm("gap_001da198");
 void gap_001da198(void* p, u32 a1) {
     YS__PRIZE__PRIZE(p, a1, 256, 96);
@@ -386,6 +387,7 @@ void func_00105110(void*) asm("func_00105110");
 extern u32 ys_prize_kind16_vtable asm("ys_prize_kind16_vtable");
 extern void* ys_prize_kind16_instance asm("ys_prize_kind16_instance");
 void func_001a4e30(void*) asm("func_001a4e30");
+// Prize type 16 destructor: clears its global instance and frees the prize.
 /*TARGET 001da278*/
 void YS__PRIZE_KIND16__dtor_delete(void** p) asm("YS__PRIZE_KIND16__dtor_delete");
 void YS__PRIZE_KIND16__dtor_delete(void** p) {
@@ -1117,6 +1119,7 @@ struct S1db { u32 a; u32 n; u8 data[1]; };
 extern S1db* sys_enmp asm("sys_enmp");
 extern char D_00321b28[] asm("D_00321b28");
 int bsearch(int, void*, u32, int, const char*) asm("bsearch");
+// Finds the enemy parameters for an id, using entry 69 if it is missing.
 /*TARGET 001db5a8*/
 void YS__ENEMYPARAM__Get(int id) asm("YS__ENEMYPARAM__Get");
 void YS__ENEMYPARAM__Get(int id) {
@@ -1241,6 +1244,7 @@ void gap_001db798(S1db7d0* s) {
 // 001db7d0 (was src/anon/batch_w1733_nsa.cpp)
 namespace n001db7d0 {
 extern void* ys_sizeblock_vtable asm("ys_sizeblock_vtable");
+// Size block destructor: frees its child data through the owner.
 /*TARGET 001db7d0*/
 void YS__SIZEBLOCK__dtor(S1db7d0* s) asm("YS__SIZEBLOCK__dtor");
 void YS__SIZEBLOCK__dtor(S1db7d0* s) {
@@ -1257,6 +1261,7 @@ struct B1db808 { void* vt; Obj1db808* o; u32 p8; s32 c; };
 typedef void (*Fn1db808)(Obj1db808*, s32);
 void func_00106420(void*) asm("func_00106420");
 extern void* ys_sizeblock_vtable asm("ys_sizeblock_vtable");
+// Size block destructor: frees its child data through the owner, then frees itself.
 /*TARGET 001db808*/
 void YS__SIZEBLOCK__dtor_delete(B1db808* b) asm("YS__SIZEBLOCK__dtor_delete");
 void YS__SIZEBLOCK__dtor_delete(B1db808* b) {
@@ -1370,6 +1375,7 @@ static inline u32 w41Create(u32 a, u32 b, u32 c) {
     YS__CROWDOBJ__CROWDOBJ(p, a, b, c);
     return p;
 }
+// Returns the crowd object that matches, creating it if it does not exist.
 /*TARGET 001db9a8*/
 u32 YS__CROWDOBJ__Create(u32 a, u32 b, u32 c) asm("YS__CROWDOBJ__Create");
 u32 YS__CROWDOBJ__Create(u32 a, u32 b, u32 c) {

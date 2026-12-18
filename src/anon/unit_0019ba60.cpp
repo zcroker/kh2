@@ -78,6 +78,7 @@ struct Obj {
     u32 rest7f8 : 31;
 };
 s32 w1735_Obj_is_attach(Obj*) asm("_ZN2YS3OBJ9is_attachEv");
+// Returns whether the object should hit the background (collision on and not attached).
 s32 YS__OBJ__is_hit_bg(Obj* o) asm("YS__OBJ__is_hit_bg");
 s32 YS__OBJ__is_hit_bg(Obj* o) {
     if (!o->flag7f8) return 0;
@@ -346,6 +347,7 @@ struct T10_1762 {
                                                                                             
     bool A() { bool b = false; if (r5 || ((RB1762*)&p3[0x160 - 0x10c])->r24) b = true; return b; }
 };
+// Returns 1 if the object is in the air (jumping or falling).
 s32 YS__OBJ__is_jump(T10_1762* a0) asm("YS__OBJ__is_jump");
 s32 YS__OBJ__is_jump(T10_1762* a0) {
     s32 r = 0;
@@ -459,6 +461,7 @@ s32 YS__OBJ__can_decide(A19* a, B19* b) {
 namespace n0019c3a8 {
 static inline bool g0019c3a8_bit(u32 v, u32 m) { return (v & m) != 0; }
 static inline bool g0019c3a8_low(u32 f) { return g0019c3a8_bit(f, 4) || g0019c3a8_bit(f, 8) || g0019c3a8_bit(f, 0x10); }
+// Returns 1 if the object can probably not be locked on (one of its lock flags is set).
 u32 func_0019c3a8(u8* o) asm("func_0019c3a8");
 u32 func_0019c3a8(u8* o) {
     u32 f = YS_OBJ(o)->flags_160;
@@ -1371,6 +1374,7 @@ u32 func_0019d4a8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // ---- 0019d4f8 from src/anon/batch_w1725.cpp
 namespace n0019d4f8 {
 void recom_clear(void* p) asm("recom_clear");
+// Clears the recommend (probably the lock-on recommend) state.
 void YS__RECOM__init(u8* p) asm("YS__RECOM__init");
 void YS__RECOM__init(u8* p) {
     YS_RECOM(p)->field_4 = 0;
@@ -1417,6 +1421,7 @@ struct W41S19 { u32 f0; s32 id; u32 res; };
 void recom_end_effect(W41S19*) asm("recom_end_effect");
 u32 lockon_pool_start(u32) asm("lockon_pool_start");
 extern u32 D_0036d3b8[] asm("D_0036d3b8");
+// Sets the lock-on recommend id, ending the old effect and starting the new one.
 void recom_set_id(W41S19* p, s32 id) asm("recom_set_id");
 void recom_set_id(W41S19* p, s32 id) {
     if (id != p->id) recom_end_effect(p);
@@ -2109,6 +2114,7 @@ namespace n0019e6e8 {
 s32 count_div4_compare(void*) asm("count_div4_compare");
 u8 YS__RC_SEARCHER__check_auto(void*, void*, void*, u32) asm("YS__RC_SEARCHER__check_auto");
 extern u8 D_0036d3f0[] asm("D_0036d3f0");
+// Lock-on: checks if an object can be auto locked (it has a sheet and HP).
 u8 func_0019e6e8(void* a, u8* b) asm("func_0019e6e8");
 u8 func_0019e6e8(void* a, u8* b) {
     void* t = YS_OBJ(b)->sheet_p;

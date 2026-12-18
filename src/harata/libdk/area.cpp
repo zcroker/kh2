@@ -78,6 +78,7 @@ void Area::readData(void) {
     s_mapFile.readRequest();
 }
 
+// Sets up the map: object entries and the map model.
 void Area::initMap(u32 a) {
     s_mapFile.init();
     dk__ObjEntry__setup(s_mapFile.getBopAddress());

@@ -252,6 +252,7 @@ s32 func_00305350(s32, s32);
 extern s32 D_00347cb0 asm("D_00347cb0");
 extern u8 D_00347cb4 asm("D_00347cb4");
 s32 func_001341f8(s32) asm("func_001341f8");
+// Sets up the VIF1 DMA channel and installs its interrupt handler.
 void func_00134150(void) asm("func_00134150");
 void func_00134150(void) {
     func_003061d0(1);
@@ -259,6 +260,7 @@ void func_00134150(void) {
     D_00347cb0 = func_00305330(1, func_001341f8, -1);
     func_00306238(1);
 }
+// Removes the VIF1 interrupt handler.
 void func_001341a0(void) asm("func_001341a0");
 void func_001341a0(void) {
     func_003061d0(1);
@@ -315,6 +317,7 @@ u32 kn__Vif1__getCurrent(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00134278 {
 s32 kn__Vif1__getCurrent(void) asm("kn__Vif1__getCurrent");
 void kn__Vif1__saveCurrent(void) asm("kn__Vif1__saveCurrent");
+// Returns the current VIF1 buffer and saves it.
 /*TARGET 00134278*/
 s32 kn__Vif1__getCurrentAndSave(void) asm("kn__Vif1__getCurrentAndSave");
 s32 kn__Vif1__getCurrentAndSave(void) {
@@ -328,6 +331,7 @@ s32 kn__Vif1__getCurrentAndSave(void) {
 namespace n001342a8 {
 u32 kn_vif1_add_end_packet() asm("_Z22kn_vif1_add_end_packetv");
 u32 kn__Vif1__restoreCurrent() asm("_Z24kn__Vif1__restoreCurrentv");
+// Closes the immediate VIF1 packet and goes back to the saved buffer.
 /*TARGET 001342a8*/
 u32 kn__Vif1__closeImmediatePacket(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30kn__Vif1__closeImmediatePacketjjjj");
 u32 kn__Vif1__closeImmediatePacket(u32 a0, u32 a1, u32 a2, u32 a3) {

@@ -297,6 +297,7 @@ s32 YS__ACTION_JUMP__is_change_fall_motion(void*, u8*) asm("YS__ACTION_JUMP__is_
 u8 YS__ACTION_JUMP__change_fall_motion(void*, u8*) asm("YS__ACTION_JUMP__change_fall_motion");
 void func_001b2108(void* s, u8* o) asm("func_001b2108");
 struct NoTail { ~NoTail() {} };
+// Jump step: switches to the falling motion once the object starts falling.
 void func_001b2108(void* s, u8* o) {
     NoTail nt;
     if (YS__ACTION_JUMP__is_change_fall_motion(s, o)) {

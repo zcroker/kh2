@@ -274,6 +274,7 @@ u32 YS__PRIZE_TT__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
+// Twilight Town prize destructor: clears its global effect and frees the prize.
 void YS__PRIZE_TT__dtor_delete(void* p) {
     *(void**)p = &ys_prize_tt_vtable;
     ys_prize_tt_effect = 0;

@@ -131,6 +131,7 @@ extern "C" menu::Mode* menu__Mode__get(void);
 
 namespace menu {
 
+// Tutorial mode start: remembers its task, starts the process and stores the current menu mode.
 void Mode::start() {
     task = GAME_MODE__getCurrent(this);
     PROC__start(this);

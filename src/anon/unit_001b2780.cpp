@@ -346,6 +346,7 @@ namespace n001b2bd8 {
 #define QCOPY_G(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 void YS__OBJ__prepare_jump(void*, Q16*) asm("YS__OBJ__prepare_jump");
 void func_0016bd60(void*, s32) asm("func_0016bd60");
+// Magic carpet jump: makes the object jump with the given speed and sets its jump state.
 void func_001b2bd8(void* a0, void* obj, Q16* jumpVec) asm("func_001b2bd8");
 void func_001b2bd8(void* a0, void* obj, Q16* jumpVec) {
     Q16 t;
@@ -616,6 +617,7 @@ struct OTab_001b3208 { u32 x; s32 n; OEnt_001b3208 e[1]; };
 union OFl_001b3208 { u32 f; OTab_001b3208* t; };
 struct OObj_001b3208 { u8 pad[128]; OFl_001b3208* p; u8 pad2[12]; };
 struct OBJOCC { OTab_001b3208* tab; OObj_001b3208* objs; void disable(int); };
+// Turns off the object occlusion entry with the given id.
 /*TARGET 001b3208*/
 void OBJOCC::disable(int id) {
     for (s32 i = 0; i < tab->n; i++) {
@@ -654,6 +656,7 @@ struct OTab { u32 x; s32 n; OEnt e[1]; };
 union OFl { u32 f; OTab* t; };
 struct OObj { u8 pad[128]; OFl* p; u8 pad2[12]; };
 struct OCC { OTab* tab; OObj* objs; };
+// Turns on the object occlusion entry with the given id.
 void func_001b32c8(OCC* o, int id) asm("func_001b32c8");
 void func_001b32c8(OCC* o, int id) {
     for (s32 i = 0; i < o->tab->n; i++) {
@@ -673,6 +676,7 @@ struct OccS { u8 pad[128]; OccE* e; u8 pad2[12]; };
 struct OccH { u32 x; s32 n; };
 struct OccSet { OccH* h; OccS* s; };
 void occ_enable_all(OccSet* self) asm("_ZN2YS6OBJOCC10enable_allEv");
+// Turns on all object occlusion entries.
 /*TARGET 001b3330*/
 void occ_enable_all(OccSet* self) asm("_ZN2YS6OBJOCC10enable_allEv");
 void occ_enable_all(OccSet* self)
@@ -2498,6 +2502,7 @@ void YS__LIMIT__PlayVoice(u32 a0, u32 a1, u32 a2) {
 namespace n001b5ab0 {
 u32 func_001b58a8(...) asm("func_001b58a8");
 void mission2d_add_count(...) asm("mission2d_add_count");
+// Counts a combo hit of the limit for the mission gauge when a limit is running.
 /*TARGET 001b5ab0*/
 void YS__LIMIT__ComboHit() asm("_Z19YS__LIMIT__ComboHitv");
 void YS__LIMIT__ComboHit() {
@@ -2618,6 +2623,7 @@ u32 func_001b5cb8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001b5cd8 (was gap, never written) (C2 copy of 0x1b5ce8)
 namespace n001b5cd8 {
+// Fills a change-in record with an object and two values.
 void func_001b5cd8(YsChangeIn* a0, u32 a1, u32 a2, u32 a3) asm("func_001b5cd8");
 void func_001b5cd8(YsChangeIn* changeIn, u32 a1, u32 obj, u32 a3) {
     changeIn->field_0 = a1;

@@ -572,6 +572,7 @@ u32 func_00182690(f32 f12) {
 namespace g10 {
 extern f32 ys_areadata_cost asm("ys_areadata_cost");
 
+// Adds to the area load cost.
 void func_001826c8(f32 f12) asm("_ZN2YS8AREADATA7AddCostEf");
 void func_001826c8(f32 f12) {
     f32 f0 = ys_areadata_cost;

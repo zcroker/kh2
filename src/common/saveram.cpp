@@ -110,6 +110,7 @@ u32 saveram_get_save_magic() {
 
 // 001058d8: SAVERAM::isGameComplete
 namespace n001058d8 {
+// Returns whether flag 0x100 is set in the save data.
 u32 func_001058d8(u32 save, u32 a1, u32 a2, u32 a3) asm("_Z13func_001058d8jjjj");
 u32 func_001058d8(u32 save, u32 a1, u32 a2, u32 a3) {
     u32 flags = *(u32*)((u32)save + (7896));

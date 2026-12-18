@@ -82,8 +82,8 @@ U169_CHECK(U169Sub818, rec, 0x8);
 // Party tuning record returned by YS__PREF__Party.
 struct U169PrefParty {
     u8 pad_0x0[0x30];
-    f32 field_30;            // 0x30 subtracted from the y of the subjective camera position
+    f32 eye_height;            // 0x30 subtracted from the y of the subjective camera position
 };
-U169_CHECK(U169PrefParty, field_30, 0x30);
+U169_CHECK(U169PrefParty, eye_height, 0x30);
 
 #endif

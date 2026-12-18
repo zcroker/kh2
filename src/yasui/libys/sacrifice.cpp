@@ -48,6 +48,7 @@ void func_001c9770(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c9780 {
 void YS__SACRIFICE__StartPart(void*, f32) asm("_Z24YS__SACRIFICE__StartPartPvf");
 void* func_0016a070(f32) asm("func_0016a070");
+// Starts the leave effect on a party member when Sora starts a Drive or Summon.
 void func_001c9780(f32 fade_time) asm("_Z13func_001c9780f");
 void func_001c9780(f32 fade_time) {
     f32 saved_time = fade_time;

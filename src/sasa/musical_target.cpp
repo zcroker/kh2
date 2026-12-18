@@ -29,6 +29,7 @@ void sa__MUSICAL_TARGET__start(u8* p, u32 a, u32 b) {
     ((SaMusicalTarget*)p)->s3d.sprite.scale = 1.0f;
 }
 
+// Destroys an Atlantica target through its delete method.
 void sa__MUSICAL_TARGET__destroy(u8* p) {
     if (p != 0) {
         (*(void (**)(u8*))(*(u8**)p + 16))(p);
@@ -46,6 +47,7 @@ void sa__MUSICAL_TARGET__update(u8* p) {
     dk__Sprite__update(p);
 }
 
+// Plays an animation on an Atlantica target if it is shown.
 void func_0022b638(u8* p, u32 a) {
     if (dk_obj2d_is_registered(p, a) != 0) {
         func_00138c10(p, a);

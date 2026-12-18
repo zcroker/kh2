@@ -36,6 +36,7 @@ extern u8 ys_lmplayer_vtable asm("ys_lmplayer_vtable");
 extern u8 D_0036e3a8 asm("D_0036e3a8");
 void YS__PLAYER__ctor_b(u8*, u32, u32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__FIELD_COMMAND__set_minigame(u32, void*, u32) asm("YS__FIELD_COMMAND__set_minigame");
+// Builds the Lion Sora / minigame player (probably the Pride Lands one) and gives it its minigame command set.
 void YS__LMPLAYER__LMPLAYER_base(u8* o, u32 a, u32 b, u32 c) asm("YS__LMPLAYER__LMPLAYER_base");
 void YS__LMPLAYER__LMPLAYER_base(u8* o, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(o, a, 8, b, c);
@@ -315,6 +316,7 @@ namespace g001d1910 {
 void dk__INFORMATION__closeTimer() asm("dk__INFORMATION__closeTimer");
 void func_0014c9d8(s32) asm("func_0014c9d8");
 void YS__MISSION2D__clear_flag4(u8*) asm("YS__MISSION2D__clear_flag4");
+// Ends a mission timer display: closes the timer and clears its flag.
 void func_001d1910(u8* p) asm("func_001d1910");
 void func_001d1910(u8* p) {
     if (((Mission2D*)p)->field_4) dk__INFORMATION__closeTimer();
@@ -515,6 +517,7 @@ void YS__MISSION_COUNT__set(u32 mission, s32 newCount) {
 namespace g001d1bf0 {
 void dk__COUNTER__alert(u8*) asm("dk__COUNTER__alert");
 void YS__MISSION2D__set_warning(u8*) asm("YS__MISSION2D__set_warning");
+// Mission counter warning: makes the counter flash and marks the warning.
 void func_001d1bf0(u8* p) asm("func_001d1bf0");
 void func_001d1bf0(u8* p) {
     u8* t = ((u8*)((Mission2D*)p)->dk_counter);
@@ -665,6 +668,7 @@ void YS__MISSION_GAUGE__set(u8* p, f32 x)
 namespace g001d1e50 {
 void dk__MISSION_GAUGE__alert(u8*) asm("dk__MISSION_GAUGE__alert");
 void YS__MISSION2D__set_warning(u8*) asm("YS__MISSION2D__set_warning");
+// Mission gauge warning: makes the gauge flash and marks the warning.
 void func_001d1e50(u8* p) asm("func_001d1e50");
 void func_001d1e50(u8* p) {
     u8* t = ((u8*)((Mission2D*)p)->dk_counter);
@@ -815,6 +819,7 @@ namespace n001d2070 {
 void func_00106420(void*) asm("func_00106420");
 void func_001d2210(void*) asm("func_001d2210");
 extern u8 ys_combocounter_vtable asm("ys_combocounter_vtable");
+// Combo counter destructor: removes its display and frees itself.
 void YS__COMBOCOUNTER__dtor_delete(void** p) asm("YS__COMBOCOUNTER__dtor_delete");
 void YS__COMBOCOUNTER__dtor_delete(void** p) {
     *p = &ys_combocounter_vtable;
@@ -942,6 +947,7 @@ s32 YS__COMBOCOUNTER__tick_timer(u8* p) {
 
 // ---- 001d2210 from src/anon/batch_w14.cpp
 namespace n001d2210 {
+// Calls the mission display's update method if its active flag is set.
 void u_call4_001d2210(u32, u32, u32, u32) asm("_Z16u_call4_001d2210jjjj");
 void u_call4_001d2210(u32 mission, u32, u32, u32) {
     u8* p = (u8*)mission;

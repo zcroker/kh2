@@ -409,6 +409,8 @@ struct Dmg1108f0 {
     u32 attacker;       // 0x10, object checked with kn__Friend__is_active_enemy_obj
 };
 typedef char check_Dmg1108f0_field_10[(offsetof(Dmg1108f0, attacker) == 0x10) ? 1 : -1];
+// Party member damage handler: tells the personality, runs the default damage, then probably reacts if an active
+// enemy hit it.
 void func_001108f0(u8* p, u8* m) asm("func_001108f0");
 void func_001108f0(u8* p, u8* m) {
     C* c = (C*)((FdObj*)p)->personality;

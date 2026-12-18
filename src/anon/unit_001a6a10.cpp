@@ -186,6 +186,7 @@ void YS__SYSRC__dtor(u32 jobBuf) {
     if (p != 0u) f_pool_free(p);
 }
 
+// Test thread for the libretto: frees its job buffer once the job is done.
 void YS__TEST_LIBRETTO__ExecThread(u32 jobBuf, u32 a1, u32 a2, u32 a3) {
     if (f_pool_alive(((JobBuf*)jobBuf)->buf, a1, a2, a3) == 0u) {
         f_pool_free(((JobBuf*)jobBuf)->buf);
@@ -205,6 +206,7 @@ void job_start_with_buffer(u32* p, u32 b, S20* src, u32 d, u32 e) {
 
 void func_001a6ef0(JobTask* t) asm("func_001a6ef0");
 s32 YS__TEST_LIBRETTO__Callback(WinMsg* m, WinTask* t) asm("YS__TEST_LIBRETTO__Callback");
+// Starts a test check job.
 void YS__SYSRC__check(u32 a0, u32 a1, u32 a2) asm("YS__SYSRC__check");
 void YS__SYSRC__check(u32 a0, u32 a1, u32 a2) {
     f_rec_copy(12);
@@ -273,6 +275,7 @@ s32 YS__TEST_LIBRETTO__Callback(WinMsg* m, WinTask* t) {
 void func_001a7108(JobTask* t) asm("func_001a7108");
 s32 func_001a7440(WinMsg* m, WinTask* t) asm("func_001a7440");
 
+// Starts a test talk job.
 void YS__SYSRC__talk(u32 a0, u32 a1, u32 a2) asm("YS__SYSRC__talk");
 void YS__SYSRC__talk(u32 a0, u32 a1, u32 a2) {
     f_rec_copy(12);
@@ -356,6 +359,7 @@ s32 func_001a7440(WinMsg* m, WinTask* t) {
     return 1;
 }
 
+// Waits for a window job to finish.
 u8 win_wait_job_obj(void) asm("win_wait_job_obj");
 u8 win_wait_job_obj(void) {
     u32 v = f_win_busy();

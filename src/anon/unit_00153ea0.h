@@ -83,7 +83,7 @@ struct DkGaugeParty {
     u8 pad_0x10[8];
     s32 face_type;               // 0x018 face type
     u8 pad_0x1c[4];
-    u8 field_20;                // 0x020
+    u8 ready;                // 0x020
     u8 pad_0x21[3];
     u32 disp_hp;               // 0x024
     u32 last_hp;               // 0x028
@@ -95,7 +95,7 @@ struct DkGaugeParty {
 };
 DKG_CHECK(DkGaugeParty, flags, 0xc);
 DKG_CHECK(DkGaugeParty, face_type, 0x18);
-DKG_CHECK(DkGaugeParty, field_20, 0x20);
+DKG_CHECK(DkGaugeParty, ready, 0x20);
 DKG_CHECK(DkGaugeParty, disp_hp, 0x24);
 DKG_CHECK(DkGaugeParty, last_hp, 0x28);
 DKG_CHECK(DkGaugeParty, field_30, 0x30);

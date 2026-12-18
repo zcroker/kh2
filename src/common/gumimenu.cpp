@@ -100,6 +100,7 @@ void func_00104358(s32 i, u8 flag) {
     gumimenu_buf_flags[i] = flag;
 }
 
+// Returns the first Gummi menu buffer if it is ready, else null.
 u8* gumimenu_get_buf0(void) {
     u8 ok = gumimenu_get_flag(0);
     u8* buf = 0;

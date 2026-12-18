@@ -54,7 +54,7 @@ void saveram_gumibattle_add_initial(u8* p) {
     s32 i;
     for (i = 0; t[i].off; i++) {
         s32 a = t[i].add;
-        u8* b = ((SAVERAM_GUMIBATTLE_DATA*)p)->field_d80;
+        u8* b = ((SAVERAM_GUMIBATTLE_DATA*)p)->block_counts;
         b[t[i].off] += a;
     }
 }

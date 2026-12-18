@@ -230,6 +230,8 @@ void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 extern u32 ys_status_flags asm("ys_status_flags");
 void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void gameover_create(u8*, s32) asm("gameover_create");
+// Mickey death handler: runs the normal death, plays the fall motion, and starts game over unless a flag is set
+// (then signals instead).
 void func_001cf4f8(u8* p) asm("func_001cf4f8");
 void func_001cf4f8(u8* p) {
     YS__PLAYER___OVR__dead(p);
@@ -243,6 +245,7 @@ void func_001cf4f8(u8* p) {
 namespace n001cf560 {
 inline void* operator new(unsigned int, void* p) { return p; }
 s32 YS__ACTION_LIGHTCYCLE__IsRun(void*) asm("YS__ACTION_LIGHTCYCLE__IsRun");
+// Returns 1 if the light cycle is running (run action or motion 44).
 s32 lightcycle_player_is_running(u8* o) asm("lightcycle_player_is_running");
 s32 lightcycle_player_is_running(u8* o) {
     s32 r = 0;
@@ -418,6 +421,7 @@ namespace n001cf998 {
 inline void* operator new(unsigned int, void* p) { return p; }
 s32 mission_is_exec(void) asm("_ZN2YS7MISSION6IsExecEv");
 s32 mission_get_count(s32) asm("_ZN2YS7MISSION8GetCountEi");
+// Returns 1 if no mission is running or its count is above 0.
 s32 nmplayer_mission_allows_action(void) asm("nmplayer_mission_allows_action");
 s32 nmplayer_mission_allows_action(void) {
     s32 r = 0;
@@ -721,6 +725,7 @@ namespace n001d0068 {
 void* W1578_YS_TABLE_Get(void) asm("_ZN2YS6MEMBER5TABLE3GetEv");
 void* W1578_YS_CACHE_BUFF_Clear(s32) asm("_ZN2YS10CACHE_BUFF5ClearEi");
 void W1578_wtarget_0016ed50(void*, u32, u32) asm("_Z25YS__OBJENTRY__ReadRequestjjjj");
+// Mickey file reads: clears the cache and asks for his files.
 void YS__MICKEY__ReadRequest(void) asm("YS__MICKEY__ReadRequest");
 void YS__MICKEY__ReadRequest(void) {
     void* t = W1578_YS_TABLE_Get();
@@ -1044,6 +1049,7 @@ void YS__MICKEY___OVR_exec_command_player(u8* p, u8* msg) {
 namespace n001d07e0 {
 void YS__LOCKON__release(void*) asm("YS__LOCKON__release");
 void func_001d2710(void*) asm("func_001d2710");
+// Turns off Mickey's indication: stops its timer, releases the lock-on and sets a flag.
 void INDICATION_disable(u8*) asm("_ZN2YS10INDICATION7disableEv");
 void INDICATION_disable(u8* p) {
     func_001d2710(U1CF_MK(p)->interval_b74);

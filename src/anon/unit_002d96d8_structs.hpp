@@ -36,7 +36,7 @@ struct HachiPlayer {
     u8* pot;             // 0xbf0, Ti::MGHachimitsuPo (entry 1630)
     u8* pooh;            // 0xbf4, entry 1633
     f32 field_bf8;       // 0xbf8
-    u8 field_bfc;        // 0xbfc
+    u8 skip_hit_check;        // 0xbfc
     u8 pad_0xbfd[0x3];
     u32 field_c00;       // 0xc00
     u8 field_c04;        // 0xc04
@@ -54,7 +54,7 @@ U2D96D8_CHECK(HachiPlayer, field_b44, 0xb44);
 U2D96D8_CHECK(HachiPlayer, pot, 0xbf0);
 U2D96D8_CHECK(HachiPlayer, pooh, 0xbf4);
 U2D96D8_CHECK(HachiPlayer, field_bf8, 0xbf8);
-U2D96D8_CHECK(HachiPlayer, field_bfc, 0xbfc);
+U2D96D8_CHECK(HachiPlayer, skip_hit_check, 0xbfc);
 U2D96D8_CHECK(HachiPlayer, field_c00, 0xc00);
 U2D96D8_CHECK(HachiPlayer, field_c04, 0xc04);
 U2D96D8_CHECK(HachiPlayer, field_c10, 0xc10);

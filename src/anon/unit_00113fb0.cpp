@@ -665,6 +665,7 @@ namespace n00114850 {
 extern u32 kn_donald_vtable asm("kn_donald_vtable");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
+// Donald personality destructor.
 /*TARGET 00114850*/
 void kn__Donald__deletingDtor(void** p) asm("kn__Donald__deletingDtor");
 void kn__Donald__deletingDtor(void** p) {
@@ -756,6 +757,7 @@ namespace n00114968 {
 extern u32 kn_goofy_vtable asm("kn_goofy_vtable");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
+// Goofy personality destructor.
 /*TARGET 00114968*/
 void kn__Goofy__deletingDtor(void** p) asm("kn__Goofy__deletingDtor");
 void kn__Goofy__deletingDtor(void** p) {

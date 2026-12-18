@@ -51,6 +51,7 @@ void YS__TARGET__Init(void) {
 
 // ---- 00190128 YS::TARGET::TARGET() (one copy in retail: written as a plain function)
 namespace n00190128 {
+// Sets a target to empty (no object, id -1).
 void target_ctor(YS::TARGET* t) asm("_ZN2YS6TARGETC1Ev");
 void target_ctor(YS::TARGET* t) {
     t->m_4 = 0;
@@ -64,6 +65,7 @@ void target_ctor(YS::TARGET* t) {
 namespace n00190140 {
 u32 target_is_exist(const u8* t) asm("_ZNK2YS6TARGET8is_existEv");
 u32 func_00190208(const u8*, u32) asm("func_00190208");
+// Returns 1 if a target is set.
 u32 target_is_exist(const u8* t) {
     u32 r = 0;
     if (((const YS::TARGET*)t)->m_8 != 0 || func_00190208(t, 0)) r = 1;
@@ -418,6 +420,7 @@ namespace n001907e0 {
 struct TGT { u32 w[5]; };
 struct TPool { TGT items[128]; s32 freel[128]; s32 count; };
 extern TPool ys_target_pool asm("ys_target_pool");
+// Takes a free target from the target pool and copies this target into it.
 TGT* tgt_dup(TGT*) asm("_ZN2YS6TARGET3dupEv");
 TGT* tgt_dup(TGT* self) {
     s32 n = --ys_target_pool.count;
@@ -432,6 +435,7 @@ namespace n00190840 {
 struct TGT { u32 w[5]; };
 struct TPool { TGT items[128]; s32 freel[128]; s32 count; };
 extern TPool ys_target_pool asm("ys_target_pool");
+// Gives a target back to the target pool.
 void YS_TARGET_free(TGT* t) asm("_ZN2YS6TARGET4freeEv");
 void YS_TARGET_free(TGT* t) {
     s32 i = t - ys_target_pool.items;

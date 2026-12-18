@@ -26,13 +26,13 @@ struct YsEvent {
     u8* pax;          // 0x08 ryj::PAX (see StdEvent in unit_00197fe0_obj.h)
     u32 start_arg[9];     // 0x0c copied from the YS::EVENT::Start argument
     u8 pad_0x30[4];
-    u32 field_34;         // 0x34 set to 1 while the event waits (cache flush, fade)
+    u32 waiting;         // 0x34 set to 1 while the event waits (cache flush, fade)
     u8 pad_0x38[4];
     YsEventInfo* info;    // 0x3c
     u8 camera_target[0x70]; // 0x40 store_pair target (size unknown)
 };
 YS_CHECK_OFFSET(YsEvent, start_arg, 0xc);
-YS_CHECK_OFFSET(YsEvent, field_34, 0x34);
+YS_CHECK_OFFSET(YsEvent, waiting, 0x34);
 YS_CHECK_OFFSET(YsEvent, info, 0x3c);
 YS_CHECK_OFFSET(YsEvent, camera_target, 0x40);
 typedef char check_YsEvent_size[(sizeof(YsEvent) == 176) ? 1 : -1];

@@ -182,12 +182,14 @@ void event_watch_add_gauge_full(u32 obj, s32 event, s32 arg) {
     s_list.push_front(e);
 }
 
+// Resets the event watch pool and list and starts the watch task.
 void YS__SIGNAL__Init(void) {
     s_pool.reset();
     s_list.clear();
     func_00102c18(1, 14500, (void*)func_00199280);
 }
 
+// Changes every pending event watch on one object so it watches a new object instead.
 void YS__SIGNAL__Replace(u32 a, u32 b) {
     WATCH* e = 0;
     while ((e = s_list.next(e)) != 0) {

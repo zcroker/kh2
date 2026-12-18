@@ -345,6 +345,7 @@ void YS__ATTACK__Exit(void) {
 namespace n0018d808 {
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 Vec4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
+// Returns the position of the object an attack belongs to.
 Vec4 YS__ATTACK__get_pos(u8* b) asm("YS__ATTACK__get_pos");
 Vec4 YS__ATTACK__get_pos(u8* b) {
     Vec4 r;
@@ -1248,6 +1249,7 @@ void ys_trap_ref_syscallback(u8* p, void* a, void* b) {
 // 0018ef98 (from src/anon/batch_w32.cpp)
 namespace n0018ef98 {
 void* YS__ATTACK__Each(void*) asm("YS__ATTACK__Each");
+// Changes every attack that uses one key so it uses a new key instead.
 void YS__ATTACK__Replace(s32 key, s32 val) asm("YS__ATTACK__Replace");
 void YS__ATTACK__Replace(s32 key, s32 val) {
     s32* it = 0;

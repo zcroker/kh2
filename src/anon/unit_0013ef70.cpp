@@ -179,6 +179,7 @@ void func_0013f030(void) asm("func_0013f030");
 void func_0013f048(void) asm("func_0013f048");
 void* func_0014aba8(void) asm("func_0014aba8");
 void dk__Fade__fadeIn(void*, s32, s32) asm("dk__Fade__fadeIn");
+// Jump effect: clears its state and fades the screen in.
 void jumpeffect_outclear(void) asm("_ZN2dk10JumpEffect8outClearEv");
 void jumpeffect_outclear(void) {
     func_0013f030();
@@ -376,6 +377,7 @@ void func_0013f030(void) asm("func_0013f030");
 void* func_00102c80(void) asm("func_00102c80");
 void TASK_MANAGER__create_thread(u32, s32, u32, void*, s32) asm("TASK_MANAGER__create_thread");
 void func_0013f450(void) asm("func_0013f450");
+// Starts the stop jump effect thread.
 void dk__StopJumpEffect__in(void) asm("dk__StopJumpEffect__in");
 void dk__StopJumpEffect__in(void) {
     func_0013f030();
@@ -654,7 +656,7 @@ void dk__ObjCamera__calcEyeTarget(u8* p, V4* pos, u8 mode) asm("dk__ObjCamera__c
 void dk__ObjCamera__calcEyeTarget(u8* p, V4* pos, u8 mode) {
     ObjCamData* c = (ObjCamData*)p;
     f32 d = c->radius - c->min_radius;
-    f32 h = c->field_d8 * (d * d);
+    f32 h = c->height_coef * (d * d);
     if (mode == 1) c->yaw = c->target_yaw;
     else {
         f32 dt = dk_vsync_func_frame_time;
@@ -667,8 +669,8 @@ void dk__ObjCamera__calcEyeTarget(u8* p, V4* pos, u8 mode) {
     fmatrix_set_identity(&m);
     func_0011b720(&m, c->yaw);
     ApplyTo(&v, &m, &v);
-    VAddTo((V4*)c->field_60, pos, &v);
-    c->field_60[1] = pos->y - -150.0f - h;
+    VAddTo((V4*)c->eye_target, pos, &v);
+    c->eye_target[1] = pos->y - -150.0f - h;
     if (mode == 1) dk__ObjCamera__resetVectors(p);
 }
 }  // namespace n0013f888

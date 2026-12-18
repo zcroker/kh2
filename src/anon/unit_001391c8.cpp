@@ -245,6 +245,7 @@ int obj_is_exist_00139768(void*) asm("_Z13func_00139768jjjjjjjj");
 void dk__Obj2D__DestroyTask(void*) asm("dk__Obj2D__DestroyTask");
 void TASK_MANAGER__destroy(u32) asm("TASK_MANAGER__destroy");
 extern u32* dk_obj2d_heap asm("dk_obj2d_heap");
+// Destroys a 2D object, its task and the task heap.
 void dk__Obj2D__destroyWithTask(void* p) asm("dk__Obj2D__destroyWithTask");
 void dk__Obj2D__destroyWithTask(void* p) {
     obj_is_exist_00139768(p);
@@ -593,6 +594,7 @@ static inline Node139858* next139858(Node139858* o) {
     if (!o) return l->head;
     return o->next;
 }
+// Shows every 2D object in a group.
 void Obj2D_showGroup(int group) {
     Node139858* o = 0;
     while ((o = next139858(o)) != 0)
@@ -611,6 +613,7 @@ static inline Node139* nextNode(Node139* o) {
     return o->next;
 }
 void hide139(Node139*) asm("_ZN2dk5Obj2D4hideEv");
+// Hides every 2D object in a group.
 void func_001398d0_i(s32 id) asm("_Z20dk__Obj2D__hideGroupi");
 void func_001398d0_i(s32 id) {
     Node139* o = 0;
@@ -630,6 +633,7 @@ static inline Node139* nextNode(Node139* o) {
     return o->next;
 }
 void lshow139(Node139*) asm("_ZN2dk5Obj2D9localShowEv");
+// Shows every 2D object in a group.
 void dk__Obj2D__localShowGroup(s32 id) asm("dk__Obj2D__localShowGroup");
 void dk__Obj2D__localShowGroup(s32 id) {
     Node139* o = 0;
@@ -649,6 +653,7 @@ static inline Node1399c0* nextNode(Node1399c0* o) {
     if (!o) return l->head;
     return o->next;
 }
+// Hides every 2D object that belongs to an owner.
 void dk__Obj2D__localHideByOwner(void* owner) asm("dk__Obj2D__localHideByOwner");
 void dk__Obj2D__localHideByOwner(void* owner) {
     Node1399c0* o = 0;
@@ -668,6 +673,7 @@ static inline Node139* nextNode(Node139* o) {
     return o->next;
 }
 void dk__Obj2D__setPause(Node139*) asm("dk__Obj2D__setPause");
+// Pauses every 2D object in a group.
 void dk__Obj2D__setPauseGroup(s32 id) asm("dk__Obj2D__setPauseGroup");
 void dk__Obj2D__setPauseGroup(s32 id) {
     Node139* o = 0;
@@ -687,6 +693,7 @@ static inline Node139* nextNode(Node139* o) {
     return o->next;
 }
 void dk__Obj2D__resetPause(Node139*) asm("dk__Obj2D__resetPause");
+// Unpauses every 2D object in a group.
 void dk__Obj2D__resetPauseGroup(s32 id) asm("dk__Obj2D__resetPauseGroup");
 void dk__Obj2D__resetPauseGroup(s32 id) {                     
     Node139* o = 0;
@@ -723,6 +730,7 @@ static inline Node139* nextNode(Node139* o) {
     return o->next;
 }
 void dk__Obj2D__resetLocalPause(Node139*) asm("dk__Obj2D__resetLocalPause");
+// Removes the local pause from every 2D object in a group.
 void dk__Obj2D__resetLocalPauseGroup(s32 id) asm("dk__Obj2D__resetLocalPauseGroup");
 void dk__Obj2D__resetLocalPauseGroup(s32 id) {
     Node139* o = 0;

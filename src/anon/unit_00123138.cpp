@@ -28,6 +28,7 @@ struct O;
 typedef u32 (*Fn)(O*, u32, u32, u32, u32, u32, u8, u32);
 struct O { Fn* vt; };
 u32 kn__ModelSKL__drawNormal(O*, u32, u32, u32, u32, u32, u8, u32) asm("kn__ModelSKL__drawNormal");
+// Draws a skeleton model and, if asked, its extra pass.
 u32 func_00123138(O* o, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u8 a6, u32 a7) asm("func_00123138");
 u32 func_00123138(O* o, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u8 a6, u32 a7) {
     u32 r = kn__ModelSKL__drawNormal(o, a1, a2, a3, a4, a5, a6, a7);

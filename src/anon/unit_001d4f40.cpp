@@ -34,6 +34,7 @@ namespace n001d4f40 {
 typedef struct T8 { u8 pad[0x2c]; s32 w2c; } T8;
 f32 f_powf(f32, f32) asm("f_powf");
 void _Z22YS__MISSION_COUNT__setjjjj(T8*, s32) asm("_Z22YS__MISSION_COUNT__setjjjj");
+// Adds a mission count that is halved for each step of a level (at least 1).
 void YS__MISSION_COUNT__add_decayed(T8* a0, s32 a1, s32 a2) asm("YS__MISSION_COUNT__add_decayed");
 void YS__MISSION_COUNT__add_decayed(T8* a0, s32 a1, s32 a2) {
     a1 = (s32)(a1 * f_powf(0.5f, a2));
@@ -105,6 +106,7 @@ extern u32 sys_vbrt asm("sys_vbrt");
 u8* bsearch(u32, u8*, u32, u32, void*) asm("bsearch");
 u8* bar_find_nth(u32, u32, u8) asm("bar_find_nth");
 void YI__VIBRATION__Create(u32) asm("YI__VIBRATION__Create");
+// Starts the pad vibration with the given key.
 void vibration_create_by_key(u32 key) asm("vibration_create_by_key");
 void vibration_create_by_key(u32 key) {
     U1d4f40Table* t = (U1d4f40Table*)sys_vbrt_table;
@@ -232,6 +234,7 @@ extern const char D_0036e598[] asm("D_0036e598");
 extern u32 D_0035276c asm("D_0035276c");
 u8* bar_find_named(u32, s32, u32, s32) asm("bar_find_named");
 void sys_table_set_slct(u32) asm("sys_table_set_slct");
+// Loads the mission table file and selects the table for the current world.
 void YS__MISSION_TABLE__Init(void) asm("YS__MISSION_TABLE__Init");
 void YS__MISSION_TABLE__Init(void) {
     u32 v = YS__DATABUFF__ReadBar((const char*)D_0035276c);

@@ -108,6 +108,7 @@ void func_0022be58(u8* self) {
     }
 }
 
+// Countdown sprite step: updates the sprite and the number sprite inside it when it is shown.
 void func_0022beb0(u8* self) {
     dk__Sprite__update(self);
     if (func_00139538(self) != 0) {
@@ -255,6 +256,7 @@ void sa__ROUND_NUMBER__create(Obj* self, void* a1, u8* parent_obj) {
 }
 
 
+// Destroys the round number display through its delete method.
 void sa__ROUND_NUMBER__destroy(u8* p) {
     if (p != 0) {
         (*(void (**)(u8*))(*(u8**)p + 16))(p);

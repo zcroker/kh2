@@ -168,6 +168,7 @@ u32 registry96_bsearch(u32 key) {
     return 0;
 }
 
+// Steps through a table of 96-byte entries.
 u8* table96_next(u8* p, u8* cur) {
     if (!cur) return p + 8;
     if (cur == p + 8 + (((Tbl1d30b0*)p)->count - 1) * 96) return 0;

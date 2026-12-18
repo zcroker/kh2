@@ -182,6 +182,7 @@ void dk__Radar__draw(W1646Hud* o) {
 // ---- 0x0015c068 (src/anon/batch_w56.cpp)
 namespace n0015c068 {
 s32 dk__Tim2__getWidthHeight(void*, f32*, f32*, f32*, f32*, f32*, f32*) asm("dk__Tim2__getWidthHeight");
+// Sets the radar image size and its scale.
 void dk__Radar__setImageSize(u8* p, void* a) asm("dk__Radar__setImageSize");
 void dk__Radar__setImageSize(u8* p, void* a)
 {

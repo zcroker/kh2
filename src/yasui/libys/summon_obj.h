@@ -28,12 +28,12 @@ typedef char check_YsSumObj_size[(sizeof(YsSumObj) == 0xd00) ? 1 : -1];
 // Float parameter block at *ys_pref_player.
 struct YsSumParam {
     u8 pad_0x0[0x68];
-    f32 field_68;               // 0x68 drive time per point of damage
+    f32 drive_per_damage;               // 0x68 drive time per point of damage
     u8 pad_0x6c[0x18];
     f32 wait_event;             // 0x84 appear wait when the summon event plays
     f32 wait_skip;              // 0x88 appear wait when it is skipped
 };
-YS_CHECK_OFFSET(YsSumParam, field_68, 0x68);
+YS_CHECK_OFFSET(YsSumParam, drive_per_damage, 0x68);
 YS_CHECK_OFFSET(YsSumParam, wait_event, 0x84);
 YS_CHECK_OFFSET(YsSumParam, wait_skip, 0x88);
 

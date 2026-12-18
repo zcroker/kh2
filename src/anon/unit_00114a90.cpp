@@ -270,6 +270,7 @@ void func_00105110(void*) asm("func_00105110");
 
 extern u8 kn_pin_vtable asm("kn_pin_vtable");
 extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
+// Ping (Mulan in disguise) personality destructor.
 /*TARGET 00114cc8*/
 void kn__Pin__deletingDtor(void** p) asm("kn__Pin__deletingDtor");
 void kn__Pin__deletingDtor(void** p) {
@@ -481,6 +482,7 @@ namespace n00114f38 {
 extern u8 kn_aladdin_vtable asm("kn_aladdin_vtable");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
+// Aladdin personality destructor.
 /*TARGET 00114f38*/
 void kn__Aladdin__deletingDtor(void** self) asm("kn__Aladdin__deletingDtor");
 void kn__Aladdin__deletingDtor(void** self) {
@@ -756,6 +758,7 @@ namespace n00115290 {
 extern u32 kn_beast_vtable asm("kn_beast_vtable");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
+// Beast personality destructor.
 /*TARGET 00115290*/
 void kn__Beast__deletingDtor(void** p) asm("kn__Beast__deletingDtor");
 void kn__Beast__deletingDtor(void** p) {
@@ -873,6 +876,7 @@ namespace n001153e8 {
 extern u32 kn_jack_vtable asm("kn_jack_vtable");
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
+// Jack Skellington personality destructor.
 /*TARGET 001153e8*/
 void kn__Jack__deletingDtor(void** p) asm("kn__Jack__deletingDtor");
 void kn__Jack__deletingDtor(void** p) {
@@ -1119,6 +1123,7 @@ namespace n001156b8 {
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
 extern void* kn_tron_vtable[] asm("kn_tron_vtable");
+// Tron personality destructor.
 /*TARGET 001156b8*/
 void kn__Tron__deletingDtor(void** p) asm("kn__Tron__deletingDtor");
 void kn__Tron__deletingDtor(void** p) {

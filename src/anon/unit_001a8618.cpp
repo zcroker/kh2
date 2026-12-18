@@ -303,6 +303,7 @@ u32 func_001a8b68(u32 a0) {
 
 // 001a8ba0 (gap: twin of 0x001a8bb8)
 namespace n001a8ba0 {
+// Sets a small color/setting record to default values (0 then 18, 18, 18).
 void func_001a8ba0(u8* p) asm("func_001a8ba0");
 void func_001a8ba0(u8* p) {
     p[0] = 0;
@@ -328,6 +329,7 @@ void YS__MEMBER__MEMBER(u8* p) {
 namespace n001a8bd0 {
 extern u8 area_current asm("area_current");
 extern u8 D_0032f064 asm("D_0032f064");
+// Returns the party member table entry for an index (the current area's entry if the index is negative).
 u32 MEMBER_Get(s32 index) asm("_ZN2YS6MEMBER3GetEi");
 u32 MEMBER_Get(s32 index) {
     if (index < 0) {
@@ -528,6 +530,7 @@ s32 YS__MEMBER__find_index(u32 a0, s32 a1) {
 // 001a9080 (from src/yasui/libys/member.cpp, YS::MEMBER::is_exist)
 namespace n001a9080 {
 u32 YS__MEMBER__find_index(u32, u32) asm("YS__MEMBER__find_index");
+// Returns 1 if a party member with this index exists.
 u32 MEMBER_is_exist(const void* self, s32 index) asm("_ZNK2YS6MEMBER8is_existEi");
 u32 MEMBER_is_exist(const void* self, s32 index) {
     u32 result = YS__MEMBER__find_index((u32)self, (u32)index);

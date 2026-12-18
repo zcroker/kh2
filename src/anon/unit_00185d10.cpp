@@ -1763,6 +1763,7 @@ void YS__BTLOBJ__reset_tornado(u32 a0, u32, u32, u32);
 
 // 1878e8
 namespace src36 {
+// Removes the hit record of the tornado the object is caught in, if any.
 void YS__BTLOBJ__reset_tornado(u32 a0, u32, u32, u32) asm("_Z25YS__BTLOBJ__reset_tornadojjjj");
 void YS__BTLOBJ__reset_tornado(u32 a0, u32, u32, u32) {
     u32 v = (u32)YS_BTL(a0)->tornado_obj;
@@ -2407,6 +2408,7 @@ u32 _ZN2YS3ACT8is_existEPKc(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 1883f8
 namespace src3 {
+// Sends a damage callback to an act with its owner and a value.
 void YS__ACT__damage(u8* p, u32 a) asm("YS__ACT__damage");
 void YS__ACT__damage(u8* p, u32 a) {
     D_01c60bc8[0] = (u32)YS_ACT(p)->owner;

@@ -107,6 +107,7 @@ namespace n0011a340 {
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
 extern u32 kn_peterpan_vtable asm("kn_peterpan_vtable");
+// Peter Pan personality destructor.
 void kn__Peterpan__deletingDtor(void** p) asm("kn__Peterpan__deletingDtor");
 void kn__Peterpan__deletingDtor(void** p) {
     *p = &kn_peterpan_vtable;
@@ -246,6 +247,7 @@ namespace n0011a510 {
 void kn__FriendPersonality__dtor_base(void*) asm("kn__FriendPersonality__dtor_base");
 void func_00105110(void*) asm("func_00105110");
 extern u32 kn_tink_vtable asm("kn_tink_vtable");
+// Tinker Bell personality destructor.
 void kn__Tink__deletingDtor(void** p) asm("kn__Tink__deletingDtor");
 void kn__Tink__deletingDtor(void** p) {
     *p = &kn_tink_vtable;

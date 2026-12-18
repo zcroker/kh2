@@ -1609,7 +1609,7 @@ void ys_weapon_obj_ctor(u8* p, u32 a1, u8* owner, u32 a3, u32 a4, u32 a5) {
     o->flags_108 |= 2;
     o->field_3b0_u = 1;
     o->owner = owner;
-    o->field_9f8 = 0;
+    o->weapon_effect = 0;
     o->weapon_slot = a4;
     o->field_a00 = a5;
     YS__OBJDATA__reset(o->objdata, a5);
@@ -1647,7 +1647,7 @@ void YS__WEAPON__WEAPON(u8* p, u32 a1, u8* owner, u32 a3, u32 t0, u32 t1) {
     o->flags_108 |= 2;
     o->field_3b0_u = 1;
     o->owner = owner;
-    o->field_9f8 = 0;
+    o->weapon_effect = 0;
     o->weapon_slot = t0;
     o->field_a00 = t1;
     YS__OBJDATA__reset(o->objdata, t1);
@@ -1671,11 +1671,11 @@ extern "C" u32 YS__OBJ___OVR_leave_req(...) asm("YS__OBJ___OVR_leave_req");
 u32 YS__OBJ__VTABLE_WEAPON__leave_req(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
     r16 = r4;
-    r15 = ((YsMoveObj*)r4)->field_9f8;
+    r15 = ((YsMoveObj*)r4)->weapon_effect;
     r4 = r15;
     if (r15 != 0u) {
         r2 = ((u32(*)(u32))func_001dc920)(r4);
-        ((YsMoveObj*)r16)->field_9f8 = 0u;
+        ((YsMoveObj*)r16)->weapon_effect = 0u;
     }
     r4 = r16;
     return ((u32(*)(u32))YS__OBJ___OVR_leave_req)(r4);

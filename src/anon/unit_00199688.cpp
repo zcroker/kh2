@@ -1035,6 +1035,7 @@ void YS__UNIT_GROUP__check_levelup(Own* p, s32 lv)
 // 0019af98 (from src/anon/batch_w19.cpp)
 namespace n0019af98 {
 void YS__SIGNAL__Call(u32, u32) asm("YS__SIGNAL__Call");
+// Unit group end: sends its end signal and marks it ended.
 void unit_group_signal_end(UnitGroup* p) asm("unit_group_signal_end");
 void unit_group_signal_end(UnitGroup* p) {
     UgDef* t = p->def;

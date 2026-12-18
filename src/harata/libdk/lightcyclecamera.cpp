@@ -35,6 +35,7 @@ void dk__ReactionCamera__update(O159070* o) {
     }
 }
 
+// Starts the reaction camera aimed at a target.
 void dk__ReactionCamera__create(YS::TARGET* a) {
     dk__ObjCamera__cancelSubjective(30.0f);
     ((dk::ObjCameraLayout*)dk::ObjCamera::getInstance())->cam_mode = 3;

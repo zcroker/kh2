@@ -400,6 +400,7 @@ void ys_area_read(void* task) asm("_ZN2YS8AreaReadEP4TASK");
 void func_00170888(void*) asm("func_00170888");
 void func_001badd8(void) asm("func_001badd8");
 void func_001afaf0(void*) asm("func_001afaf0");
+// Area read task: reads the area cache, mission data and area data.
 /*TARGET 00169148*/
 void ys_area_read(void* task) asm("_ZN2YS8AreaReadEP4TASK");
 void ys_area_read(void* task) {

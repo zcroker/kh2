@@ -185,6 +185,7 @@ void pad_init_logical(void) asm("pad_init_logical");
 void pad_alarm_update(void) asm("pad_alarm_update");
 extern u32 D_0032b91c asm("D_0032b91c");
 void func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
+// Pad start-up: sets key repeat timing, sets up the ports and logical pads, then starts the pad update alarm.
 void pad_system_init(void) {
     pad_set_repeat_timing(60.0f, 30.0f, 4.0f);
     pad_init_ports();
@@ -209,6 +210,7 @@ namespace p6 {
 extern f32 D_004f5268 asm("D_004f5268");
 extern f32 D_004f526c asm("D_004f526c");
 extern f32 D_004f5270 asm("D_004f5270");
+// Sets the pad key repeat timing.
 void pad_set_repeat_timing(f32 x, f32 y, f32 z) {
     D_004f5268 = x;
     D_004f526c = y;
@@ -615,6 +617,7 @@ extern S384 pad_ports[] asm("pad_ports");
 void sceDbcInit(void) asm("sceDbcInit");
 void slots_reset(u32) asm("slots_reset");
 void pad_port_init(S384*, s32) asm("pad_port_init");
+// Starts the DualShock library, resets the pad slots and sets up both controller ports.
 void pad_init_ports(void) {
     s32 i;
     sceDbcInit();
@@ -656,6 +659,7 @@ extern S167b pad_ports[] asm("pad_ports");
 extern s32 D_004f5250 asm("D_004f5250");
 extern u32 D_0034d780 asm("D_0034d780");
 void pad_set_button_map(int) asm("pad_set_button_map");
+// Links each logical pad to its real port, resets the pad state and loads the default button map.
 void pad_init_logical(void) {
     for (int i = 0; i < 2; i++) pad_ports_logical[i].p = &pad_ports[i];
     D_004f5250 = -1;
@@ -748,6 +752,7 @@ u32 pad_lock(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace p23 {
 void YS__PAD__clear(void*, int) asm("YS__PAD__clear");
 u64 pad_remap_port(void*) asm("pad_remap_port");
+// Unlocks a pad: clears its lock flag and inputs and maps it back to its port.
 void pad_unlock(u8* p) {
     ((PadLogical*)p)->flags &= ~1;
     YS__PAD__clear(p, 0);

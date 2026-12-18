@@ -111,6 +111,7 @@ u32 YS__PRIZE_CA__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
+// Prize destructor: clears its global instance and frees the prize.
 void YS__PRIZE_CA__dtor_delete(void** self) {
     *self = &ys_prize_ca_vtable;
     ys_prize_ca_instance = 0;
@@ -165,6 +166,7 @@ s32 YS__PRIZE_CA___OVR_check_get(void* self, void* target)
     }
 }
 
+// Prize pickup handler: gives the prize, counts it and sends signal 0x11.
 s32 YS__PRIZE_CA__on_get(O1cc220* o, void* b)
 {
     YS__PRIZEEFFECT__get(b, o, 0);

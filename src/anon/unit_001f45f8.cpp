@@ -494,6 +494,7 @@ void func_001f4f98(PppPObj* self, PppCmd* t) {
 // 001f4fb8 (gap, written for the unit)
 namespace n001f4fb8 {
 struct S { u8 pad[12]; f32 a; u8 p2[12]; s32 b; };
+// Particle program setup: clears a field and sets the scale to 1.
 void func_001f4fb8(PppPObj* self, PppCmd* t) asm("func_001f4fb8");
 void func_001f4fb8(PppPObj* self, PppCmd* t) {
     S* s = (S*)(self->work + t->offs[0]);

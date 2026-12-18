@@ -52,12 +52,14 @@ void EffectObserver::Update() {
     for (EffectObserver* p = top; p; p = p->next) p->update();
 }
 
+// Creates an effect observer and stores it in the given pointer.
 void EffectObserver::Create(EffectObserver** p) {
     EffectObserver* o = new EffectObserver;
     o->owner = p;
     *p = o;
 }
 
+// Creates an effect observer and adds it to the front of the observer list.
 EffectObserver::EffectObserver() {
     clear();
     next = top;

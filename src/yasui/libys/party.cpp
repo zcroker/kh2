@@ -816,6 +816,7 @@ namespace p16 {
 void YS__PARTY__dec_combo(u32*) asm("YS__PARTY__dec_combo");
 void YS__BTLOBJ__exec_reflect_default(u32*, u32, f32, u32, u32) asm("YS__BTLOBJ__exec_reflect_default");
 
+// Party member bounces off a wall: sets a flag, drops the combo and reflects.
 void YS__PARTY___OVR_exec_reflect_bg(u32* a, u32 b) {
     a[66] |= 0x2000000;
     YS__PARTY__dec_combo(a);
@@ -1043,6 +1044,7 @@ s32 YS__EVENT__IsScene(void) asm("YS__EVENT__IsScene");
 void TASK_MANAGER__create_thread(u32, s32, u32, void (*)(), s32) asm("TASK_MANAGER__create_thread");
 u8* func_00102788(u32, s32, u32, void (*)()) asm("func_00102788");
 
+// Returns 1 if the party member is invincible (flag or timer).
 s32 YS__PARTY___OVR_is_star(u8* p) {
     s32 result = 0;
     if (YS__BTLOBJ___OVR_is_star(p) || (YS_PARTY(p)->flags_10c & 0x10000) || 0.0f < YS_PARTY(p)->star_time || (ys_status_flags & 2) || YS__EVENT__IsScene()) result = 1;
@@ -1168,6 +1170,7 @@ void voice_part(void* self, int n) {
 namespace p31 {
 u32 YS__OBJ__get_collision15_bone_matrix(u32, u32, u32, u32) asm("YS__OBJ__get_collision15_bone_matrix");
 
+// Gets the bone matrix of one of the party member's weapons.
 u32 YS__PARTY__get_bone_matrix_weapon(u32 party, u32 weaponIdx, u32 a2, u32 a3) {
     u32 callArg0 = party, callArg1 = weaponIdx, callArg2 = a2, callArg3 = a3;
     callArg0 = (u32)YS_PARTY(callArg0)->field_af8[callArg1];
@@ -1388,7 +1391,7 @@ void YS__PARTY__partyattack(u8* p, W1621Act* e, W1621Rec20* r)
     } else if (W1621Any2(p)) {
         if (W1621Valid(r)) {
             f32 base = YS__PARTY__collision_offset_to_target(p, r, &v);
-            f32 d = (W1621Norm(&v) - base + e->f3c) * ys_pref_player->field_a8;
+            f32 d = (W1621Norm(&v) - base + e->f3c) * ys_pref_player->move_dist_scale;
             *(W1621V4*)YS_PARTY(p)->vel = v * W1621CLAMP(d, e->lo, e->hi);
         }
     }
@@ -1613,6 +1616,7 @@ void func_001775a8(u32 party) {
 namespace p44 {
 void func_001940f0(void*, s32) asm("func_001940f0");
 
+// Shows the three hilt parts of the party member's model.
 void YS__PARTY__show_hilt(void* p) {
     func_001940f0(p, 2);
     func_001940f0(p, 12);
@@ -1624,6 +1628,7 @@ void YS__PARTY__show_hilt(void* p) {
 namespace p45 {
 void func_00194108(void*, u32) asm("func_00194108");
 
+// Hides the three hilt parts of the party member's model.
 void YS__PARTY__hide_hilt(void* p) {
     func_00194108(p, 2);
     func_00194108(p, 12);

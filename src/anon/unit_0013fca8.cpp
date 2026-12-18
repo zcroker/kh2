@@ -78,6 +78,7 @@ struct Vq {
 } __attribute__((aligned(16)));
 Vq YS__OBJ__get_dir(u32) asm("YS__OBJ__get_dir");
 void func_0013fcd8(void*, Vq) asm("func_0013fcd8");
+// Game camera: turns to the direction the target is facing.
 void dk__ObjCamera__getTargetYaw(u8* o) asm("dk__ObjCamera__getTargetYaw");
 void dk__ObjCamera__getTargetYaw(u8* o) {
     Vq v;
@@ -174,7 +175,7 @@ void dk__ObjCamera__resetToHome(u8* p) {
     c->target_yaw = dk__ObjCamera__getTargetYaw(p);
     func_0013fd78(p);
     u8* d = (u8*)c->at;
-    u8* s = (u8*)c->field_60;
+    u8* s = (u8*)c->eye_target;
     if (d != s) {
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
     }
@@ -379,7 +380,7 @@ void dk__ObjCamera__updateObjective(u8* self)
     r = dk__ObjCamera__checkHomeRequest(self, r);
     if (!r && ((ObjCamData*)self)->auto_camera == 1) dk__ObjCamera__auto_camera(self, g, dt);
     dk__ObjCamera__setTargetFromObj(self);
-    dk__ObjCamera__calcEyeTarget(self, ((ObjCamData*)self)->field_80, r);
+    dk__ObjCamera__calcEyeTarget(self, ((ObjCamData*)self)->at_target, r);
     func_0013fca8(self);
 }
 }  // namespace n001403b0
@@ -461,7 +462,7 @@ void dk__ObjCamera__calcSubjective(ObjCamData* p) {
     func_0011b6d8(m, p->subj_pitch);
     func_0011b720(m, p->subj_yaw);
     mulv(&d, m, &d);
-    addv((V4*)p->field_80, (V4*)p->field_60, &d);
+    addv((V4*)p->at_target, (V4*)p->eye_target, &d);
 }
 }  // namespace n00140500
 
@@ -496,12 +497,12 @@ void dk__ObjCamera__subjective_control(ObjCamData* c, In140* in) {
         dk__ObjCamera__cancelSubjective(30.0f);
         c->yaw = c->target_yaw = dk__ObjCamera__getTargetYaw(p);
         dk__ObjCamera__setTargetFromObj(p);
-        dk__ObjCamera__calcEyeTarget(p, (u8*)c->field_80, 0);
+        dk__ObjCamera__calcEyeTarget(p, (u8*)c->at_target, 0);
         return;
     }
     if (in->f8 & 0x20000) dk_objcamera_clear_c4(p);
     f32 k = dk_vsync_func_frame_time;
-    *(V140*)c->field_60 = YS__OBJ__get_subjective_camera_pos(c->target);
+    *(V140*)c->eye_target = YS__OBJ__get_subjective_camera_pos(c->target);
     f32 x = dk__ObjCamera__getTargetYaw(p);
     c->target_yaw = x;
     c->yaw = x;
@@ -567,10 +568,11 @@ static inline void qcopy(void* d, const void* s) {
     }
 }
 inline void* operator new(unsigned int, void* p) { return p; }
+// Game camera: saves the current position, target and angle as the previous ones.
 void dk__ObjCamera__savePrevious(ObjCamData* p) asm("dk__ObjCamera__savePrevious");
 void dk__ObjCamera__savePrevious(ObjCamData* p) {
-    qcopy(p->field_90, p->field_80);
-    qcopy(p->field_70, p->field_60);
+    qcopy(p->prev_at_target, p->at_target);
+    qcopy(p->prev_eye_target, p->eye_target);
     qcopy(p->field_b0, p->field_a0);
 }
 }  // namespace n00140850
@@ -737,6 +739,7 @@ struct GameMode { u32 field_0; u32 field_4; };
 GameMode* func_00102c80(void) asm("func_00102c80");
 void func_00102788(u32, u32, u32, void*) asm("func_00102788");
 extern u8 dk_obj_camera_instance[] asm("dk_obj_camera_instance");
+// Starts the game camera task: resets the event blend, selects camera 0 and resets the object camera.
 void createTask(void) {
     dk__EventCamera__resetEventInterpolation();                       
     kn__pushCameraNumber(0);                     
@@ -847,7 +850,7 @@ void dk__ObjCamera__loadPreset(u32 a, u32 b, u32 c, u32 d)
     p->defaultLockRadius = Get(i + 2);
     p->min_radius = Get(i + 3);
     p->max_radius = Get(i + 4);
-    p->field_d8 = Get(i + 5);
+    p->height_coef = Get(i + 5);
     func_0013fd78(p);
 }
 }  // namespace n00140e30

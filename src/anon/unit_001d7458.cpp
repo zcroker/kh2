@@ -121,6 +121,7 @@ void func_00105110(void*) asm("func_00105110");
 void func_001a4e30(void*) asm("func_001a4e30");
 extern u32 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
 extern void* ys_prize_colosseum_instance asm("ys_prize_colosseum_instance");
+// Coliseum prize destructor: clears its global instance and frees the prize.
 void YS__PRIZE_COLOSSEUM__dtor_delete(void** p) asm("YS__PRIZE_COLOSSEUM__dtor_delete");
 void YS__PRIZE_COLOSSEUM__dtor_delete(void** p) {
     *p = &ys_prize_colosseum_vtable;
@@ -385,6 +386,7 @@ namespace n001d7a50 {
 struct Ent1d7 { u32 a; u32 b; };
 struct Obj1d7 { u32 hdr; Ent1d7 e[4]; };
 void YS__STOP__update_flags(u32, u32, u32, u32) asm("YS__STOP__update_flags");
+// Ends all four stop effects and updates the stop flags.
 void YS__STOP__end_all(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17YS__STOP__end_alljjjj");
 void YS__STOP__end_all(u32 a0, u32 a1, u32 a2, u32 a3) {
     Obj1d7* o = (Obj1d7*)a0;
@@ -468,6 +470,7 @@ u32 STOP::is_star() {
 
 // 001d7bb8 (never written before)
 namespace n001d7bb8 {
+// Returns 1 if bit 3 of the value is clear.
 u32 func_001d7bb8(u16* p) asm("func_001d7bb8");
 u32 func_001d7bb8(u16* p) {
     u32 v = *p;
@@ -606,6 +609,7 @@ void YS__ENEMYBASE___OVR_initialize(u8* p) {
 namespace n001d7e38 {
 void YS__UNIT_GROUP__leave_enemy(u32, u8*) asm("YS__UNIT_GROUP__leave_enemy");
 void YS__OBJ___OVR_leave(u8*) asm("YS__OBJ___OVR_leave");
+// Enemy leaves: tells its group, then runs the base leave.
 void func_001d7e38(u8* p) asm("func_001d7e38");
 void func_001d7e38(u8* p) {
     u32 o = ((YsEnemyBaseGroup*)p)->unit_group;
@@ -618,6 +622,7 @@ void func_001d7e38(u8* p) {
 namespace n001d7e78 {
 void YS__UNIT_GROUP__dead_enemy(u32, void*) asm("YS__UNIT_GROUP__dead_enemy");
 void YS__PIERROT___OVR__dead(void*) asm("YS__PIERROT___OVR__dead");
+// Enemy death: tells its group the enemy is dead, then runs the base death.
 void YS__ENEMYBASE___OVR__dead(u8* p) asm("YS__ENEMYBASE___OVR__dead");
 void YS__ENEMYBASE___OVR__dead(u8* p) {
     u32 o = ((YsEnemyBaseGroup*)p)->unit_group;
@@ -639,6 +644,7 @@ void sys_table_set_ptya(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d7ec8 {
 s32 offset_table_has_entry(s32) asm("offset_table_has_entry");
 extern u8* sys_ptya asm("sys_ptya");
+// Returns an entry from the party offset table, or null if it has none.
 u8* offset_table_get_entry(s32 i) asm("offset_table_get_entry");
 u8* offset_table_get_entry(s32 i) {
     if (!offset_table_has_entry(i)) return 0;
@@ -1120,6 +1126,7 @@ static inline bool mission_entry_on(s32 i) {
     u32 off = i * 56;
     return ((YsMissionCount*)(b + off + 232))->flags.bits.on;
 }
+// Returns the stored count for one mission entry if a mission is running and the entry is on, else 0.
 s32 mission_get_count(s32 i) asm("_ZN2YS7MISSION8GetCountEi");
 s32 mission_get_count(s32 i) {
     if (func_001bb4a0()) {

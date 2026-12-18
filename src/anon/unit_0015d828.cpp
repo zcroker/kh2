@@ -202,6 +202,7 @@ void glow_destroy_panel(void) {
     dk_glow_panel_second = 0;
 }
 
+// Destroys the glow panel.
 void dk__Glow__destroy(void) {
     Panel* o = (Panel*)dk_glow_panel_first;
     if (o) o->vt->d0(o);
@@ -218,6 +219,7 @@ void dk__Glow__off(void) {
     if (o) o->active = 0;
 }
 
+// Returns whether the glow panel is active.
 u8 func_0015e050(void) {
     Panel* o = (Panel*)dk_glow_panel_first;
     if (o) return o->active;

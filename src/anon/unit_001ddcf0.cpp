@@ -743,6 +743,7 @@ u8* func_00102788(u32, u32, u32, void*) asm("func_00102788");
 void ryj__PAX__ExecTask(void) asm("ryj__PAX__ExecTask");
 void effect_groups_prune_all(void) asm("effect_groups_prune_all");
 void ryj__PAX__WatchTaskFinalizer(void) asm("ryj__PAX__WatchTaskFinalizer");
+// Starts the PAX effect tasks: the run task and the prune task with its finalizer.
 /*TARGET 001de8a8*/
 void ryj__PAX__create_tasks(u32 a0, u32 a1, u32 a2, u32 a3) asm("ryj__PAX__create_tasks");
 void ryj__PAX__create_tasks(u32 a0, u32 a1, u32 a2, u32 a3) {

@@ -336,6 +336,7 @@ struct RadarS { u8 pad[2928]; void* data; s32 n; };
 void dk__RadarRect__createRect(void*) asm("dk__RadarRect__createRect");
 void dk__RadarRect__updateRect(void*) asm("dk__RadarRect__updateRect");
 void Radar_create(RadarS*, void*) asm("_ZN2dk5Radar6createEPv");
+// Creates the minimap radar with 16 rectangles and draws them once.
 void Radar_create(RadarS* self, void* data) asm("_ZN2dk5Radar6createEPv");
 void Radar_create(RadarS* self, void* data) {
     self->data = data;

@@ -134,6 +134,7 @@ extern struct { u8 v; } D_01d48d94 asm("D_01d48d94");
 extern u8* progress_wldf asm("progress_wldf");
 void YS__WORLDFLAG__exec_cmd(void) asm("YS__WORLDFLAG__exec_cmd");
 void ys_code_list_each(void*, void (*)(void), s32) asm("ys_code_list_each");
+// Runs a world flag's code list with the given value.
 void YS__WORLDFLAG__exec(u8* p, u8 v) asm("YS__WORLDFLAG__exec");
 void YS__WORLDFLAG__exec(u8* p, u8 v) {
     D_01d48d94.v = v;
@@ -437,6 +438,7 @@ struct W1786Flags { u8 pad[0xc]; s32 fl;
 s32 YS__OBJ__is_jump(s32) asm("YS__OBJ__is_jump");
 s32 W1786_IsBattleMode() asm("_ZN2YS6STATUS12IsBattleModeEv");
 extern s32 ys_status_flags asm("ys_status_flags");
+// Returns 1 if a command can not be used now (for example not in the air or not in battle).
 s32 YS__COMMAND_ELEM__is_invalid(W1786Flags* o, s32 a1) asm("YS__COMMAND_ELEM__is_invalid");
 s32 YS__COMMAND_ELEM__is_invalid(W1786Flags* o, s32 a1) {
     s32 r = 0;

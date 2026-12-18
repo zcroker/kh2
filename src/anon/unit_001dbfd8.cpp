@@ -409,6 +409,7 @@ void set_flag_bit21(u8* ryjEffectObj, u32 a1) {
 
 // ---- 001dc6d0 manual (gap: toggle bit 0x200000)
 namespace n001dc6d0 {
+// Toggles the effect's hidden flag.
 void func_001dc6d0(RyjEffectObj* o) asm("func_001dc6d0");
 void func_001dc6d0(RyjEffectObj* o) {
     u32 v = o->flags;
@@ -448,6 +449,7 @@ bool state_gate_flags(RyjEffectObj* p) {
 // ---- 001dc790 from src/anon/batch_w33.cpp
 namespace n001dc790 {
 s32 state_gate_flags(void*) asm("state_gate_flags");
+// Returns 1 if the effect is blocked or flagged hidden.
 s32 func_001dc790(RyjEffectObj* p) asm("func_001dc790");
 s32 func_001dc790(RyjEffectObj* p) {
     s32 r = 0;
@@ -471,6 +473,7 @@ bool EFFECT_is_loop(void* e) {
 namespace n001dc818 {
 u32 func_001dc9e0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001dc9e0jjjjjjjj");
 u32 pppLoopEnd(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z10pppLoopEndjjjjjjjj");
+// Stops an effect and ends its particle loop.
 u32 func_001dc818(u32 a0) asm("_Z13func_001dc818j");
 u32 func_001dc818(u32 a0) {
     RyjEffectObj* ryjEffectObj = (RyjEffectObj*)a0;
@@ -572,6 +575,7 @@ void func_001dc978(u32 ryjEffectObj, f32 a1) {
 
 // ---- 001dc9d0 manual
 namespace ryj {
+// Returns 1 if the effect is still alive (its dead bit is not set).
 u32 EFFECT::is_alive() {
     u32 flags_hi = (u32)(s32)(((RyjEffectObj*)this)->flags_hi);
     flags_hi = (u32)(flags_hi ^ 0x0001u);
@@ -822,6 +826,7 @@ void ryj__EFFECT__TexCommonLoaded(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001dcd68 {
 u32 dpd_setup_and_set_current() asm("_Z25dpd_setup_and_set_currentv");
 u32 ryj__EFFECT__TexCommonLoaded() asm("_Z28ryj__EFFECT__TexCommonLoadedv");
+// Common effect texture loaded: sets it up and marks it loaded.
 u32 ryj__EFFECT__texcommon_read_callback(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z36ryj__EFFECT__texcommon_read_callbackjjjj");
 u32 ryj__EFFECT__texcommon_read_callback(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;

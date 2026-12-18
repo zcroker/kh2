@@ -182,6 +182,7 @@ void Ti__MiniGame__dtor_base(MG* p) {
     p->active = 0;
 }
 
+// Minigame destructor: frees the minigame's work memory and clears the current minigame.
 void Ti__MiniGame__dtor(MG* p) {
     p->vt = (MGVt*)ti_mini_game_vtable;
     Ti__MGObj__release_work(p);
@@ -210,6 +211,7 @@ s32 Ti::MiniGame::type() {
     return game_type;
 }
 
+// Returns whether the current minigame is ready.
 u8 Ti::MiniGame::be_ready() {
     MG* g = ti_mini_game_current;
     if (g == 0) return 0;

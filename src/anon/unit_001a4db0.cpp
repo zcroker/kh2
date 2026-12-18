@@ -400,6 +400,7 @@ void* W1578_AREA_Alloc(u32) asm("_ZN4AREA5AllocEj");
 void YS__PRIZEEFFECT__Init(void) asm("YS__PRIZEEFFECT__Init");
 void* W1578_JmInfo_GetCharaData(u32) asm("_ZN2Tz6JmInfo12GetCharaDataEj");
 void YS__PRIZE__ctor(void*, void*, s32, s32) asm("YS__PRIZE__ctor");
+// Sets up prizes: prize effects and the prize manager.
 void YS__PRIZE__Init(void) asm("YS__PRIZE__Init");
 void YS__PRIZE__Init(void) {
     YS__PRIZEEFFECT__Init();

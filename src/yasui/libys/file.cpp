@@ -109,12 +109,14 @@ REQ* file_queue_pick_nearest(void) {
     return best;
 }
 
+// Reads a whole file into a buffer and returns its size.
 u32 YS__FILE__Read(const char* name, void* buf) {
     u32 read_size = idx_read_file(name, buf);
     func_003058a0(0);
     return read_size;
 }
 
+// Reads part of a file into a buffer and returns its size.
 u32 YS__FILE__ReadPart(const char* name, void* buf, u32 ofs, u16 n) {
     u32 read_size = idx_read_sectors(name, buf, ofs, n);
     func_003058a0(0);
@@ -125,6 +127,7 @@ u32 YS__FILE__ReadPart(const char* name, void* buf, u32 ofs, u16 n) {
 
 namespace YS {
 
+// Reads a .bar file into a buffer and relocates it.
 u32 FILE::ReadBar(const char* name, void* buf) {
     u32 read_size = YS__FILE__Read(name, buf);
     if (read_size) bar_relocate(buf);
@@ -165,6 +168,8 @@ void YS__FILE__ReadBarBack(const char* name, void* buf, REQ_CB cb, u32 arg) {
     req->arg = arg;
 }
 
+// Queues a read of the named file into the reserved back buffer (cleared first), with a callback run when it is
+// done.
 void YS__FILE__ReadBackReserved(const char* name, REQ_CB cb, u32 arg) {
     memset(D_01f18000, 0, D_01fc0000 - D_01f18000);
     REQ* req = new (__builtin_return_address(0)) REQ(2, name);

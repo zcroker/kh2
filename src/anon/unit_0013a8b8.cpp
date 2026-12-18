@@ -37,6 +37,7 @@ namespace n0013a8b8 {
 u32 color_tree_to_gray(...) asm("color_tree_to_gray");
 extern u8 dk_monochrome_mode asm("dk_monochrome_mode");
 extern u8 D_00347ffc asm("D_00347ffc");
+// Turns the screen colors gray when monochrome mode is on.
 void dk_monochrome_apply(void) asm("dk_monochrome_apply");
 void dk_monochrome_apply(void) {
     if (D_00347ffc == (u8)0u) return;
@@ -75,6 +76,7 @@ void destroyAll(void) asm("_ZN2YS10CACHE_BUFF10DestroyAllEv");
 extern s32 dk_monochrome_mode asm("dk_monochrome_mode");
 extern u8 D_00347ffc asm("D_00347ffc");
 static inline s32 conv2(s32 v) { if (v == 0xffff) v = -1; return v; }
+// Leaves monochrome mode if the new area is not monochrome.
 void dk__Monochrome__exit(u8* p) asm("dk__Monochrome__exit");
 void dk__Monochrome__exit(u8* p) {
     bool ok = YS__AREAINFO__IsMonochrome(conv2(p[1]), conv2(p[0]));
@@ -529,6 +531,7 @@ void dk_command_draw_set_player_cmd(void*) asm("dk_command_draw_set_player_cmd")
 void dk__COMMAND_DRAW__create(void*) asm("dk__COMMAND_DRAW__create");
 void dk__COMMAND_DRAW__createBGSprite(void*) asm("dk__COMMAND_DRAW__createBGSprite");
 void dk__COMMAND_DRAW__createObj(void*) asm("dk__COMMAND_DRAW__createObj");
+// Builds the battle command menu: sets Sora's commands, creates the menu, its background sprite and its objects.
 void dk__COMMAND_DRAW__setup(void* p) asm("dk__COMMAND_DRAW__setup");
 void dk__COMMAND_DRAW__setup(void* p) {
     dk_command_draw_set_player_cmd(p);
@@ -749,6 +752,7 @@ void obj2d_push_manager0_if_menu(void) {
 namespace n0013b5a8 {
 u32 func_00103b38(...) asm("func_00103b38");
 u32 dk__Obj2D__popManager(...) asm("dk__Obj2D__popManager");
+// Pops the 2D object manager when a menu is open.
 void obj2d_pop_manager_if_menu(void) asm("obj2d_pop_manager_if_menu");
 void obj2d_pop_manager_if_menu(void) {
     if (func_00103b38() != 0u) {
@@ -1522,6 +1526,7 @@ u32 get_global_358050(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0013cb90
 namespace dk {
+// Returns 1 if the battle menu shortcut screen is shown (top menu type 14).
 u32 COMMAND_DRAW::getShortCutType() {
     u32 r4 = *(u32*)&dk_command_draw_instance;
     u32 result = dk_command_draw_top_menu_is_14(r4);
@@ -2217,6 +2222,7 @@ u32 dk__GAUGE_DRAW__off(void) {
 namespace dk {
 extern u8 D_003485ec asm("D_003485ec");
 extern "C" void func_00157880(u32);
+// Turns the HP gauge alert off if an alert is running.
 void GAUGE_DRAW::checkAlertOff() {
     u32 t6 = *(u32*)&D_003485ec;
     if (t6 != 0u) {

@@ -15,11 +15,11 @@ struct GB_REC {
 // Data layout of ryj::SAVERAM_GUMIBATTLE (the class itself declares no members).
 struct SAVERAM_GUMIBATTLE_DATA {
     GB_REC rec[54];       // 0x000 9 worlds x 3 missions, twice
-    u8 field_d80[0x100];  // 0xd80 byte counters (saveram_gumibattle_add_initial)
+    u8 block_counts[0x100];  // 0xd80 byte counters (saveram_gumibattle_add_initial)
     u32 field_e80[20];    // 0xe80 cleared by the constructor
     u32 field_ed0[4];     // 0xed0 cleared by the constructor
 };
-typedef char check_SAVERAM_GUMIBATTLE_DATA_d80[((u32)&((SAVERAM_GUMIBATTLE_DATA*)0)->field_d80 == 0xd80) ? 1 : -1];
+typedef char check_SAVERAM_GUMIBATTLE_DATA_d80[((u32)&((SAVERAM_GUMIBATTLE_DATA*)0)->block_counts == 0xd80) ? 1 : -1];
 typedef char check_SAVERAM_GUMIBATTLE_DATA_e80[((u32)&((SAVERAM_GUMIBATTLE_DATA*)0)->field_e80 == 0xe80) ? 1 : -1];
 typedef char check_SAVERAM_GUMIBATTLE_DATA_ed0[((u32)&((SAVERAM_GUMIBATTLE_DATA*)0)->field_ed0 == 0xed0) ? 1 : -1];
 

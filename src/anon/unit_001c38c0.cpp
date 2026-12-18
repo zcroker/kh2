@@ -150,6 +150,7 @@ f32* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 struct RangeParam { u8 pad[36]; f32 k; f32 off; f32 max; };
 struct RangeObj { u8 pad[240]; RangeParam* p; };
 static inline f32 Above(RangeObj* o) { f32 t = MAX(HEIGHT(o), 0.0f); return t - o->p->off; }
+// Glide hover: returns the upward speed from the height above the ground, with a maximum.
 f32 YS__ACTION_GLIDEHOVER__calc_movement_y(u32 unused, RangeObj* o) asm("YS__ACTION_GLIDEHOVER__calc_movement_y");
 f32 YS__ACTION_GLIDEHOVER__calc_movement_y(u32 unused, RangeObj* o)
 {
@@ -161,6 +162,7 @@ f32 YS__ACTION_GLIDEHOVER__calc_movement_y(u32 unused, RangeObj* o)
 // ---- 001c3ca8 from src/anon/tiny_auto80_queue.cpp
 namespace n001c3ca8 {
 void YS__ACTION_JUMP__start(...) asm("YS__ACTION_JUMP__start");
+// Starts gliding: does the jump start, then takes turn speed and other settings from the glide table.
 void YS__ACTION_GLIDE__start(void* a0, u8* a1) asm("_Z23YS__ACTION_GLIDE__startPvPh");
 void YS__ACTION_GLIDE__start(void* a0, u8* a1) {
     u8* s0 = a1;

@@ -166,18 +166,21 @@ void STATUS::CageOn() { YS__STATUS__Init(2); }
 
 extern "C" {
 
+// Resets the battle status mode and updates whether Sora is in battle.
 void YS__STATUS__ResetMode(void) {
     YS__STATUS__Init(0);
     ys_status_mode_switch_delay = 0;
     YS__STATUS__update_battle_mode();
 }
 
+// Returns 1 if prize drain (prizes pulled to Sora) is on and Sora exists.
 u32 YS__STATUS__IsPrizeDrain(void) {
     u32 v = 0;
     if (ys_status_flags.bits & 0x0008) v = 0 < (u32)ys_player;
     return v;
 }
 
+// Returns 1 if prize drain is on for the Peter Pan scene and Sora exists.
 u32 YS__STATUS__IsPeterpanPrizeDrain(void) {
     u32 v = 0;
     if (ys_status_flags.bits & 0x0800) v = 0 < (u32)ys_player;
@@ -264,6 +267,7 @@ f32 STATUS::GetLockOutRange() { return ys_status_lock_out_range; }
 
 extern "C" {
 
+// Returns 1 if abilities cost nothing here (one special area or a status flag).
 u32 YS__STATUS__IsFreeAbility(void) {
     u32 r = 0;
     if (area_current == 5906 || (ys_status_flags.bits & 0x2000)) r = 1;

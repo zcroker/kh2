@@ -29,6 +29,7 @@ void sa__MUSICAL_CLEAR__create(u8* p, u32 a) {
     dk__Sprite__create(p, 3000, sqd, func_0022b720(), a, 11);
 }
 
+// Destroys the Atlantica clear display through its delete method.
 void sa__MUSICAL_CLEAR__destroy(u8* p) {
     if (p != 0) {
         (*(void (**)(u8*))(*(u8**)p + 16))(p);

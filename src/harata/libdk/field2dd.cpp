@@ -156,6 +156,7 @@ void dk_field2dd_reset_command_ids(void) {
     dk_field2d_loaded_chapter = -1;
 }
 
+// Resets the field 2D state: no language loaded, no command ids.
 void dk__Field2DD__initField(void) {
     dk_field2d_loaded_lang = (u32)-1;
     dk_field2dd_reset_command_ids();

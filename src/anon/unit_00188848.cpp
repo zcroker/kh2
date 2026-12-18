@@ -193,6 +193,7 @@ void partram_add_ability(u8* self, s32 id, u8 on) {
 namespace n00188bb0 {
 u32* YS__LEVELUP__Get(u32, u32) asm("YS__LEVELUP__Get");
 extern u32 D_0032f210 asm("D_0032f210");
+// Returns the EXP still needed for the party member's next level (0 at level 99).
 s32 YS__PARTRAM__get_next_exp(u8* p, u32 a) asm("YS__PARTRAM__get_next_exp");
 s32 YS__PARTRAM__get_next_exp(u8* p, u32 a) {
     u8 n = ((YsPartRam*)p)->level;
@@ -342,6 +343,7 @@ u32 YS__SAVERAM_BATTLE__new_game(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00188fe0 {
 u32 YS__SAVERAM_BATTLE__get_partram(u32, u32, u32, u32) asm("_Z31YS__SAVERAM_BATTLE__get_partramjjjj");
 u32 func_001b7818(u32) asm("func_001b7818");
+// Returns the saved battle data of a party member, or 0 if it has none.
 u32 YS__SAVERAM_BATTLE__get_partram(u32 a0, u32 a1, u32, u32) {
     u32 v = func_001b7818(a1);
     if (v) return a0 + v * 276 - 276;

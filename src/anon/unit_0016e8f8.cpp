@@ -392,6 +392,7 @@ namespace n0016f470 {
 void sprintf(char*, const char*, void*) asm("sprintf");
 extern char D_004f63b0[] asm("D_004f63b0");
 extern const char str_obj_mdlx_fmt[] asm("str_obj_mdlx_fmt");
+// Builds the model (.mdlx) file path of an object entry.
 char* YS__OBJENTRY__make_mdlx_path(u8* e, char* buf) asm("YS__OBJENTRY__make_mdlx_path");
 char* YS__OBJENTRY__make_mdlx_path(u8* e, char* buf) {
     if (!buf) buf = D_004f63b0;
@@ -481,6 +482,7 @@ u16 ys_obj_get_party_ram_value(YsObjEntry* o, s32 a1) {
 namespace n0016f6a0 {
 void* ys_obj_get_party_ram_value(const void*, s32) asm("ys_obj_get_party_ram_value");
 void* YS__WEAPON_ENTRY__Get(u32, void*) asm("YS__WEAPON_ENTRY__Get");
+// Returns the weapon entry for a party member slot, or null.
 void* get_weapon_entry(const void* self, s32 i) asm("_ZNK2YS8OBJENTRY16get_weapon_entryEi");
 void* get_weapon_entry(const void* self, s32 i) {
     void* e = ys_obj_get_party_ram_value(self, i);
@@ -544,6 +546,7 @@ u32 get_bit28(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0016f7b0 {
 extern u32 D_004f63a8[2] asm("D_004f63a8");
 extern u32 D_004f63a0 asm("D_004f63a0");
+// Clears the object entry request ids.
 void YS__OBJENTRY__reset_request_ids(void) asm("YS__OBJENTRY__reset_request_ids");
 void YS__OBJENTRY__reset_request_ids(void) {
     D_004f63a8[0] = 0;
@@ -1053,6 +1056,7 @@ namespace n00170320 {
 void YS__CACHE_BUFF__HEADER__clear(void*) asm("YS__CACHE_BUFF__HEADER__clear");
 extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
 static inline YsCacheHeader* CacheNext(YsCacheHeader* n) { if (!n) return ys_cache_buff_list; return n->next; }
+// Clears all cache buffers whose priority is at or above (or at or below for negative values) the limit.
 void CacheBuffClear(s32 n) asm("_ZN2YS10CACHE_BUFF5ClearEi");
 void CacheBuffClear(s32 n) {
     YsCacheHeader* cur = 0;
@@ -1316,6 +1320,7 @@ u32 cache_buff_alloc(const char*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 YsCacheHeader* YS__CACHE_BUFF__SearchByName(const char*, s32) asm("YS__CACHE_BUFF__SearchByName");
 void func_00170e58(void) asm("func_00170e58");
 static inline bool cache_header_full(YsCacheHeader* h) { return h->priority >= 10000; }
+// Takes a buffer for a cached file, adding a reference to it; probably stops the game if the cache is full.
 u32 cache_buff_alloc(const char* name, s32 n) {
     YsCacheHeader* h = YS__CACHE_BUFF__SearchByName(name, n);
     if (h == 0 || cache_header_full(h)) func_00170e58();

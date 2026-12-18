@@ -365,6 +365,7 @@ namespace g9 {
 extern E1817 progress_id_flag_table[14] asm("progress_id_flag_table");
 void set_bit_in_table(s32, s32) asm("set_bit_in_table");
 
+// Sets every progress flag that belongs to one id.
 void progress_set_flags_for_id(s32 id) asm("progress_set_flags_for_id");
 void progress_set_flags_for_id(s32 id) {
     for (E1817* e = progress_id_flag_table; (s32)e < (s32)(progress_id_flag_table + 14); e++) {
@@ -450,6 +451,7 @@ L0:
 namespace g11 {
 s32 func_00181500(s32) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 
+// Returns whether a story check passes, from several progress flags.
 s32 func_001819c0(void) asm("func_001819c0");
 s32 func_001819c0(void) {
     s32 allowed = 0;

@@ -188,6 +188,7 @@ extern u8 kn_motion_raw_vtable asm("kn_motion_raw_vtable");
 void kn__Motion__dtor_base(void*) asm("kn__Motion__dtor_base");
 // set_vtbl_347b88
 void func_00106420(void*) asm("func_00106420");
+// Raw motion destructor.
 /*TARGET 00131770*/
 void kn__MotionRAW__dtor_delete(void** self) asm("kn__MotionRAW__dtor_delete");
 void kn__MotionRAW__dtor_delete(void** self) {
@@ -961,6 +962,7 @@ namespace n00132590 {
 u8 func_00106420(void*) asm("func_00106420");
 void kn__AnimationWork__dtor_base(void*) asm("kn__AnimationWork__dtor_base");
 extern u8 kn_tex_anm_work_vtable asm("kn_tex_anm_work_vtable");
+// Texture animation destructor.
 /*TARGET 00132590*/
 void kn__TEXAnmWork__dtor_delete(void* p) asm("kn__TEXAnmWork__dtor_delete");
 void kn__TEXAnmWork__dtor_delete(void* p) {
@@ -1012,6 +1014,7 @@ struct O { u8 pad[628]; u8* cur; };
 void kn__AnimationWork__setData(O*, s32) asm("_Z26kn__AnimationWork__setDataPvi");
 H* kn__TEXAnmWork__getChunkData(O*) asm("kn__TEXAnmWork__getChunkData");
 s32 kn__TEXAnmWork__getSequenceNo(O*, u32, u32) asm("kn__TEXAnmWork__getSequenceNo");
+// Sets the texture animation data and jumps to the start of its first sequence.
 void func_00132678(O* o, s32 v) asm("func_00132678");
 void func_00132678(O* o, s32 v) {
     kn__AnimationWork__setData(o, v);
@@ -1019,6 +1022,7 @@ void func_00132678(O* o, s32 v) {
     s32 i = kn__TEXAnmWork__getSequenceNo(o, 0, h->id);
     if (i >= 0) o->cur = (u8*)h + ((s32*)((u8*)h + h->tab))[i];
 }
+// Returns 1 if a texture animation has the given sequence.
 s32 func_001326e0(O* o, s32 k, u32 m, u32 id) asm("func_001326e0");
 s32 func_001326e0(O* o, s32 k, u32 m, u32 id) {
     s32 r = 0;
@@ -1596,6 +1600,7 @@ extern u32 kn_uv_scroll_work_vtable asm("kn_uv_scroll_work_vtable");
 void kn__AnimationWork__dtor_base(void*) asm("kn__AnimationWork__dtor_base");
 // set_vtbl_347c00
 void func_00106420(void*) asm("func_00106420");
+// UV scroll animation destructor.
 /*TARGET 00133228*/
 void kn__UVScrollWork__dtor_delete(void** p) asm("kn__UVScrollWork__dtor_delete");
 void kn__UVScrollWork__dtor_delete(void** p) {
@@ -1669,6 +1674,7 @@ namespace n00133398 {
 struct O { u8 pad[16]; u32 p; u32 flags; };
 void func_00133398(O* o) asm("func_00133398");
 void func_00133398(O* o) { o->flags |= 2; }
+// Returns 1 if the animation has data and is not stopped.
 s32 func_001333a8(O* o) asm("func_001333a8");
 s32 func_001333a8(O* o) {
     if (o->p == 0) return 0;
@@ -1699,6 +1705,7 @@ u32 kn__UVScrollWork__getChunkData(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a
 namespace n001333f8 {
 // 0x00124338: definition moved into src/anon/unit_00123990.cpp
 u32 __fixunssfsi(f32) asm("__fixunssfsi");
+// Returns the UV scroll offset for a time (first axis).
 /*TARGET 001333f8*/
 u32 int_to_float_pair(u8* p, u32 a, u32 b) asm("int_to_float_pair");
 u32 int_to_float_pair(u8* p, u32 a, u32 b)
@@ -1712,6 +1719,7 @@ u32 int_to_float_pair(u8* p, u32 a, u32 b)
 namespace n001334a8 {
 // 0x001243f8: definition moved into src/anon/unit_00123990.cpp
 u32 __fixunssfsi(f32) asm("__fixunssfsi");
+// Returns the UV scroll offset for a time (second axis).
 /*TARGET 001334a8*/
 u32 kn__UVScrollWork__calcOffset(u8* p, u32 a, u32 b) asm("kn__UVScrollWork__calcOffset");
 u32 kn__UVScrollWork__calcOffset(u8* p, u32 a, u32 b)
@@ -1873,6 +1881,7 @@ void kn__Vif1PacketBuffer__restoreCurrent(u32 vif1PacketBufferArg, u32 a1, u32 a
 
 // 001336f8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001336f8 {
+// Returns the VIF1 packet buffer that is in use now.
 /*TARGET 001336f8*/
 u32 vif1_packet_buffer_get_current(u32 a0) asm("_Z30vif1_packet_buffer_get_currentj");
 u32 vif1_packet_buffer_get_current(u32 vif1PacketBuffer) {

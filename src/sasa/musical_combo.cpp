@@ -224,6 +224,7 @@ void sa__MUSICAL_COMBO__close(u8* combo) {
 
 void func_00229e08(u8* combo, s32 base) { ((W2023Self*)combo)->b98 = base; }
 
+// Atlantica combo: sets the gauge to the maximum minus an amount (not below 0).
 void func_00229e10(u8* combo, s32 amount) {
     s32 d = ((W2023Self*)combo)->b98 - amount;
     if (d < 0) d = 0;

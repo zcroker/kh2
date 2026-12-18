@@ -565,6 +565,7 @@ void func_00124818(Obj00124810* p) { p->field_18 = 0; p->mats_done = 0; }
 
 // 00124828 (was src/anon/tiny_auto80.cpp)
 namespace n00124828 {
+// Marks the skeleton bone matrices as needing to be rebuilt.
 /*TARGET 00124828*/
 void skeleton_matrices_invalidate(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28skeleton_matrices_invalidatejjjj");
 void skeleton_matrices_invalidate(u32 a0, u32 a1, u32 a2, u32 a3) {

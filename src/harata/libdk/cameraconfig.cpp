@@ -32,6 +32,7 @@ s32 cameraconfig_is_yaw_inc(u64* p) {
 
 }  // extern "C"
 
+// Returns whether the camera is in manual mode from the pad and the auto camera setting.
 u32 isManual(u64* pad) asm("_ZN2dk12CameraConfig8isManualEPN2YS3PADE");
 u32 isManual(u64* pad) {
     u32 manual = 1;

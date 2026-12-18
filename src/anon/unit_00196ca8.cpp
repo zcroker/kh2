@@ -191,6 +191,7 @@ void YS__EVENT__dtor(O196* a)
 // ---- 00196e88 from src/anon/tiny_auto80_queue.cpp
 namespace n00196e88 {
 void YS__EVENT__set_phase(u32, u32, u32, f32) asm("_Z20YS__EVENT__set_phasejjjf");
+// Sets the event phase with two values and a time.
 void YS__EVENT__set_phase(u32 a0, u32 a1, u32 a2, f32 a3) asm("_Z20YS__EVENT__set_phasejjjf");
 void YS__EVENT__set_phase(u32 a0, u32 a1, u32 a2, f32 a3) {
     *(u32*)((u32)a0 + (s32)(48)) = a1;
@@ -203,6 +204,7 @@ void YS__EVENT__set_phase(u32 a0, u32 a1, u32 a2, f32 a3) {
 namespace n00196e98 {
 int func_00227118(u32) asm("func_00227118");
 void store_pair(u8*, int, int) asm("store_pair");
+// Sets the event camera target, using a different slot for one event type.
 void YS__EVENT__set_camera_target(u8* p, int x) asm("YS__EVENT__set_camera_target");
 void YS__EVENT__set_camera_target(u8* p, int x) {
     if (!x) return;
@@ -367,14 +369,14 @@ void func_00197280(u32 a0) asm("_Z13func_00197280j");
 void func_00197280(u32 a0) {
     u32 event = a0;
     if (YS__CACHE_BUFF__IsFlushing(a0) != 0) {
-        ((YsEvent*)event)->field_34 = 1;
+        ((YsEvent*)event)->waiting = 1;
         return;
     }
     YsEventInfo* t = (YsEventInfo*)((YsEvent*)event)->info;
     u32 f = (u32)t->bits;
     if ((u8)((f >> 1) & 1) == 0) {
         if (YS__EVENT__phase_wait_fade(event) != 0) {
-            ((YsEvent*)event)->field_34 = 1;
+            ((YsEvent*)event)->waiting = 1;
             return;
         }
     }
@@ -511,6 +513,7 @@ void YS__EVENT__phase_fadein(Obj15* p)
 namespace n00197568 {
 void YS__EVENT__set_phase(u32, u32, u32, f32) asm("_Z20YS__EVENT__set_phasejjjf");
 extern "C" u32 func_002bc788(...) asm("_ZN5SOUND11SE3DDisableEv");
+// Event phase after fade in: starts the event, then moves to phase 8.
 void YS__EVENT__phase_after_fadein(u32 a0) asm("_Z29YS__EVENT__phase_after_fadeinj");
 void YS__EVENT__phase_after_fadein(u32 a0) {
     u32 s0 = a0;
@@ -580,6 +583,7 @@ void ys_prepare_scene(void) asm("_ZN2YS5EVENT12PrepareSceneEv");
 void YS__OBJ__LeaveAll(u32) asm("YS__OBJ__LeaveAll");
 void func_00197c90(void) asm("func_00197c90");
 void YS__RECOV__Exec(u32) asm("YS__RECOV__Exec");
+// Prepares a scene: removes most objects and restores HP/MP (recovery 11).
 void ys_prepare_scene(void) {
     YS__OBJ__LeaveAll(2000);
     func_00197c90();
@@ -796,6 +800,7 @@ namespace n00197ac0 {
 void YS__EVENT_CAMERA__make_matrix(void*) asm("YS__EVENT_CAMERA__make_matrix");
 void TASK__kill(void*) asm("TASK__kill");
 extern u8* ys_event_current asm("ys_event_current");
+// Event camera task: builds the event camera matrix, or kills itself when no event runs.
 void YS__EVENT__ExecCameraTask(void* a) asm("YS__EVENT__ExecCameraTask");
 void YS__EVENT__ExecCameraTask(void* a) {
     u8* p = ys_event_current;
@@ -1085,6 +1090,7 @@ u32 YS__EVENT__static_init(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00197f80 {
 extern u8 D_00350388 asm("D_00350388");
 void YS__OBJ__OBJ(void*, u32, u32*, s32, s32) asm("YS__OBJ__OBJ");
+// Builds a standard actor object.
 void func_00197f80(u8* o, u32* a, u32 b, u32 c) asm("func_00197f80");
 void func_00197f80(u8* o, u32* a, u32 b, u32 c) {
     YS__OBJ__OBJ(o, *a | 0x40000000, a, b, c);

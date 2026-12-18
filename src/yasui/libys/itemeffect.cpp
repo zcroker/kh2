@@ -115,6 +115,7 @@ s32 ITEM_EFFECT::exec(void) {
     return 1;
 }
 
+// Item hit effect: plays the item's effect on the party member that was hit.
 void ITEM_EFFECT::hit(u32 item, u32 tgt) {
     u32 o = YS__PARTY__GetByPart(tgt);
     if (o == 0) return;
@@ -134,6 +135,7 @@ void ITEM_EFFECT::end(void) {
 }
 
 
+// Uses the party member's chosen item if allowed, creating the item effect.
 void ITEM_EFFECT::Cast(OBJ* o) {
     u8* p = (u8*)o;
     if (!func_00176e78(o, YS_PARTY(p)->item_b2c, YS_PARTY(p)->field_b2e)) return;

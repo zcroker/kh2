@@ -333,6 +333,7 @@ u32 dk__Octree__hideSky(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00143228 {
 extern u8 D_0034881d[] asm("D_0034881d");
 u32 dk__Octree__hideSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__Octree__hideSkyjjjj");
+// Forces the sky to stay hidden (sets the force flag) and then hides the sky.
 u32 dk__Octree__forceHideSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24dk__Octree__forceHideSkyjjjj");
 u32 dk__Octree__forceHideSky(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
@@ -346,6 +347,7 @@ u32 dk__Octree__forceHideSky(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00143248 {
 extern u8 D_0034881d[] asm("D_0034881d");
 u32 dk__Octree__showSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__Octree__showSkyjjjj");
+// Lets the sky show again and shows it.
 u32 dk__Octree__releaseHideSky(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26dk__Octree__releaseHideSkyjjjj");
 u32 dk__Octree__releaseHideSky(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
@@ -816,6 +818,7 @@ namespace n00143a48 {
 extern u32 dk_octree_coll_file asm("dk_octree_coll_file");
 void func_00141c18(u32, u32, u32, u32, u32) asm("func_00141c18");
 void dk__OctCollFile__intersectLine(u32, u32, u32, void*, u32) asm("dk__OctCollFile__intersectLine");
+// Tests the ground under a point (footprint line test).
 void dk__Octree__intersectFootPrint(u32 a, u32 b, u32 c) asm("dk__Octree__intersectFootPrint");
 void dk__Octree__intersectFootPrint(u32 a, u32 b, u32 c) {
     u8 buf[16];
@@ -852,6 +855,7 @@ void dk__Octree__intersectLineMap_2(u32 a, u32 b, u32 c, u32 d)
 // ---- 00143b60 from src/anon/batch_w1.cpp
 namespace n00143b60 {
 void dk__Octree__intersectLine(u32, u32, u32*, u32*, u32) asm("dk__Octree__intersectLine");
+// Tests a line against the map, ignoring the hit details.
 void dk__Octree__intersectLine_2(u32 a0, u32 a1, u32 a2) asm("dk__Octree__intersectLine_2");
 void dk__Octree__intersectLine_2(u32 a0, u32 a1, u32 a2) {
     u32 x;
@@ -930,6 +934,7 @@ namespace n00143dd0 {
 extern u32 dk_octree_coll_file asm("dk_octree_coll_file");
 void func_00141c18(u32, u32, u32, u32, u32) asm("func_00141c18");
 u32 dk__OctCollFile__intersectLine(u32, u32, u32, u32, u32) asm("dk__OctCollFile__intersectLine");
+// Tests a line against map polygons of one kind.
 void dk__Octree__intersectLineMapKind(u32 a, u32 b, u32 c, u32 d, u32 e) asm("dk__Octree__intersectLineMapKind");
 void dk__Octree__intersectLineMapKind(u32 a, u32 b, u32 c, u32 d, u32 e) {
     NoTail g;

@@ -108,6 +108,7 @@ void YS__MISSION__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_01d49324 = 0;
 }
 
+// Builds the mission work and makes it the current mission.
 u32 func_001bb288(s32 id, const char* name) {
     u32 r = YS__MISSION__MISSION(&ys_mission_work, id, name);
     ys_mission_current = &ys_mission_work;
@@ -186,6 +187,7 @@ u32 func_001bb4a0(void) {
     return ys_mission_current != 0;
 }
 
+// Returns 1 if a mission is running and its flag 4 is clear.
 u32 YS__MISSION__is_exec_flag4_clear(void) {
     u32 r = 0;
     if (func_001bb4a0()) { u32 m = ys_mission_current->flags & 4; r = m == 0; }
@@ -289,12 +291,14 @@ void func_001bb768(void) {
     mission_end_gameover();
 }
 
+// Returns 1 if a mission is running and its end signal is waiting (or a field is set).
 s32 func_001bb7f8(void) {
     s32 r = 0;
     if (func_001bb4a0() && (signal_hook_exists(8, -1) || ys_mission_current->field_a0.field_c)) r = 1;
     return r;
 }
 
+// Mission end: runs the after-end step and sends signal 15.
 void func_001bb858(s32 a) {
     YS__MISSION__PostEnd();
     func_001bb468();
@@ -347,6 +351,7 @@ s32 YS__MISSION__info_flag_bit4(void) {
     return r;
 }
 
+// Returns mission info flag bit 9 if a mission is running.
 u8 mission_info_flag_bit9(void) {
     u8 r = 0;
     if (func_001bb4a0()) r = ((Flags16*)&ys_mission_current->info->flags)->bit9;
@@ -371,6 +376,7 @@ u8 mission_show_help_if_exec(void) {
     return 0;
 }
 
+// If a mission is running, applies the action for its mission type.
 void func_001bbac0(void) {
     if (func_001bb4a0()) {
         u8 c = ys_mission_current->info->type;
@@ -378,6 +384,7 @@ void func_001bbac0(void) {
     }
 }
 
+// Returns the id of the current mission, or 0.
 u32 YS__MISSION__GetCurrentId(void) {
     YsMission* p = ys_mission_current;
     if (p == 0) return 0;
@@ -496,6 +503,7 @@ s32 YS__MISSION__score_add_steps(u32 steps) {
     return 0;
 }
 
+// Plays a mission sound effect if one is given.
 void YS__MISSION__play_se_if(void* se) {
     if (se != 0) {
         SOUND__createSe();
@@ -535,6 +543,7 @@ u32 YS__MISSION__info_flag_bit11(void) {
     return r;
 }
 
+// Returns mission info flag bit 12 if a mission is running.
 u32 YS__MISSION__info_flag_bit12(void) {
     if (!func_001bb4a0()) return 0;
     u32 v = func_001bbcb0()->info->flags;
@@ -569,6 +578,7 @@ f32 mission_get_field_530(void) {
     return 1.0f;
 }
 
+// Returns mission info flag bit 13 if a mission is running.
 u32 YS__MISSION__info_flag_bit13(void) {
     u32 r = 0;
     if (func_001bb4a0()) { u32 h = func_001bbcb0()->info->flags; r = (h >> 13) & 1; }
@@ -580,6 +590,7 @@ bool mission_info_flag_bit14(void) {
     return ((Flags1bc*)&func_001bbcb0()->info->flags)->b;
 }
 
+// Returns 1 if a mission is running and its type is 30.
 u32 func_001bc090(u32) {
     u32 r = 0;
     if (func_001bb4a0()) r = 0 < (u32)is_byte8_eq30((u32)func_001bbcb0()->info);
@@ -588,6 +599,7 @@ u32 func_001bc090(u32) {
 
 void mission_set_state_4(YsMission* m) { m->state = 4; }
 
+// Returns 1 if the player may move (no mission, or the mission does not block control).
 s32 YS__MISSION__allows_control(void) {
     s32 r = 0;
     if (!func_001bb4a0() || !(func_001bbcb0()->flags & 0x10)) r = 1;

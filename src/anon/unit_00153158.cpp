@@ -298,6 +298,7 @@ namespace n001535f0 {
 extern u32 D_0034a780 asm("D_0034a780");
 extern u32 D_0034a784 asm("D_0034a784");
 extern u32 D_0034a788 asm("D_0034a788");
+// Sets the point light falloff.
 /*TARGET 001535f0*/
 void pointlight_set_attenuation(f32 a0, f32 a1, f32 a2) asm("_Z26pointlight_set_attenuationfff");
 void pointlight_set_attenuation(f32 a0, f32 a1, f32 a2) {
