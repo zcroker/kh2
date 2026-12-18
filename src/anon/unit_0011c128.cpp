@@ -2083,12 +2083,12 @@ void func_0011f118(void) {}
 // 0011f11f (gap function, not written before)
 namespace g0036a938 {
 // u64 nibble mask in .rodata, read by 0x11f120 as an extern (no code loads it as a literal).
-extern "C" const u64 D_0036a938_def asm("D_0036a938") = 0x0f0f0f0f0f0f0f0fULL;
+extern "C" const u64 D_0036a938_def asm("kn_model_display_flag_mask") = 0x0f0f0f0f0f0f0f0fULL;
 }  // namespace g0036a938
 
 // 0011f120 (was src/anon/batch_w55.cpp)
 namespace n0011f120 {
-extern u64 D_0036a938 asm("D_0036a938");
+extern u64 kn_model_display_flag_mask asm("kn_model_display_flag_mask");
 /*TARGET 0011f120*/
 // Shifts packed nibbles up: whole 64-bit words, then the leftover bytes.
 void kn__Model__pushDisplayFlag(void* o, u8* p) asm("kn__Model__pushDisplayFlag");
@@ -2097,7 +2097,7 @@ void kn__Model__pushDisplayFlag(void* o, u8* p) {
     s32 n = (*(s32 (**)(void*))(*(u8**)o + 48))(o);
     s32 rem = n & 7;
     n >>= 3;
-    u64 m = D_0036a938;
+    u64 m = kn_model_display_flag_mask;
     s32 i;
     u64* q = (u64*)p;
     for (i = 0; i < n; i++) {

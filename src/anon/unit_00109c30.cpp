@@ -30,18 +30,18 @@
 namespace n00109c30 {
 struct Slot88 { u32 f0; u32 key; u32 pad8[2]; u32 f16; u8 pad20[60]; u32 f80; u32 f84; };
 extern u32 D_0033cc60 asm("D_0033cc60");
-extern u32 D_0033cc68 asm("D_0033cc68");
-extern Slot88* D_0033cc6c asm("D_0033cc6c");
+extern u32 kn_vu1draw_shadow_queue_count asm("kn_vu1draw_shadow_queue_count");
+extern Slot88* kn_vu1draw_draw_queue_slots asm("kn_vu1draw_draw_queue_slots");
 // Find the first free slot whose key matches the current key and clear it.
 Slot88* kn__VU1Draw__getDrawQueue(void) asm("kn__VU1Draw__getDrawQueue");
 Slot88* kn__VU1Draw__getDrawQueue(void) {
     u32 i;
     Slot88* r = 0;
-    for (i = 0; i < D_0033cc68; i++) {
-        if (D_0033cc6c[i].f0 == 0 && D_0033cc6c[i].key == D_0033cc60) break;
+    for (i = 0; i < kn_vu1draw_shadow_queue_count; i++) {
+        if (kn_vu1draw_draw_queue_slots[i].f0 == 0 && kn_vu1draw_draw_queue_slots[i].key == D_0033cc60) break;
     }
-    if (i < D_0033cc68) {
-        r = &D_0033cc6c[i];
+    if (i < kn_vu1draw_shadow_queue_count) {
+        r = &kn_vu1draw_draw_queue_slots[i];
         r->f0 = 0;
         r->key = 0;
         r->f16 = 0;
@@ -328,14 +328,14 @@ namespace n0010a4d0 {
 // 00105c68: moved to src/common/shop.cpp
 // ---- 0010a4d0
 struct E10a { u32 f0; u32 f4; u32 f8; u32 pad; u8 v16[64]; u8 v80[64]; u8 v144[64]; u8 v208[64]; u32 f272; u32 pad2[3]; };
-extern u32 D_0033cc68 asm("D_0033cc68");
-extern E10a* D_0033cc70 asm("D_0033cc70");
+extern u32 kn_vu1draw_shadow_queue_count asm("kn_vu1draw_shadow_queue_count");
+extern E10a* kn_vu1draw_shadow_queue asm("kn_vu1draw_shadow_queue");
 void vu1draw_model_shadow(u32, void*, void*, u32, void*, void*, u32, u32) asm("vu1draw_model_shadow");
 // Draws every queued model shadow and empties the shadow queue.
 void vu1draw_flush_shadow_queue(void) asm("vu1draw_flush_shadow_queue");
 void vu1draw_flush_shadow_queue(void) {
-    for (u32 i = 0; i < D_0033cc68; i++) {
-        E10a* e = &D_0033cc70[i];
+    for (u32 i = 0; i < kn_vu1draw_shadow_queue_count; i++) {
+        E10a* e = &kn_vu1draw_shadow_queue[i];
         if (e->f4) {
             vu1draw_model_shadow(e->f4, e->v80, e->v16, e->f8, e->v144, e->v208, e->f0, e->f272);
             e->f4 = 0;
@@ -349,7 +349,7 @@ void vu1draw_flush_shadow_queue(void) {
 // 0010a580 (from src/anon/auto80_199_queue.cpp)
 namespace n0010a580 {
 void kn__Vif1__addFlushTag() asm("kn__Vif1__addFlushTag");
-extern u8 D_0033cc84 asm("D_0033cc84");
+extern u8 kn_vu1draw_callback_list asm("kn_vu1draw_callback_list");
 u32 fn(...) asm("fn");
 // Draw list node (same layout as N7 in vu1draw_draw_model_list).
 struct DrawNode { u8 pad_0x0[16]; u8* next; u8 pad_0x14[0x3c]; u32 cb80; u32 cb84; };
@@ -359,7 +359,7 @@ typedef char check_DrawNode_cb80[((u32)&((DrawNode*)0)->cb80 == 80) ? 1 : -1];
 void vu1draw_run_list_callbacks(u32 arg) asm("vu1draw_run_list_callbacks");
 void vu1draw_run_list_callbacks(u32 arg) {
     u32 argByte = arg & 0xff;
-    u8* node = *(u8**)&D_0033cc84;
+    u8* node = *(u8**)&kn_vu1draw_callback_list;
 
     while (node != 0) {
         u32 fn = ((DrawNode*)node)->cb80;

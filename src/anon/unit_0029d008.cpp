@@ -542,8 +542,8 @@ void strcpy(char*, const char*) asm("strcpy");
 // 0x0027ae78: definition moved into src/anon/unit_0027a6d8.cpp
 
 extern s8* jm_dic_work asm("jm_dic_work");
-extern char* D_0035f5c8 asm("D_0035f5c8");
-extern char* D_0035f5cc asm("D_0035f5cc");
+extern char* jm_dic_gra_ext_from asm("jm_dic_gra_ext_from");
+extern char* jm_dic_gra_ext_to asm("jm_dic_gra_ext_to");
 u32 func_00293de8(s32) asm("func_00293de8");
 void Tz__JMData__MakeFname(char*, s32, u32) asm("Tz__JMData__MakeFname");
 char* strstr(char*, const char*) asm("strstr");
@@ -554,8 +554,8 @@ void jmdic_set_gra_fname(void) asm("jmdic_set_gra_fname");
 void jmdic_set_gra_fname(void) {
     char buf[128];
     Tz__JMData__MakeFname(buf, 4, func_00293de8(jm_dic_work[4]));
-    char* r = strstr(buf, D_0035f5c8);
-    if (r) strcpy(r, D_0035f5cc);
+    char* r = strstr(buf, jm_dic_gra_ext_from);
+    if (r) strcpy(r, jm_dic_gra_ext_to);
     Tz__UnitLoad__SetFname(buf);
 }
 }  // namespace n0029dd00
@@ -1118,8 +1118,8 @@ void glow_menu_create(void) {
     D_0035f5c0 = v0;
     u32 v1 = func_00103580();
 
-    u32 t = D_0034b278;
-    D_0034b278 = v1;
+    u32 t = dk_glow_panel_allocator;
+    dk_glow_panel_allocator = v1;
     D_0034b27c = t;
 
     Panel_createSecondActive();
@@ -1129,7 +1129,7 @@ void glow_menu_create(void) {
 // 0029e9d0 (was src/harata/libdk/glow.cpp)
 namespace dk { // method 0029e9d0
 extern u32 D_0035f5c0 asm("D_0035f5c0");
-extern u32 D_0034b278 asm("D_0034b278");
+extern u32 dk_glow_panel_allocator asm("dk_glow_panel_allocator");
 extern u32 D_0034b27c asm("D_0034b27c");
 u32 func_00103eb0() asm("func_00103eb0");
 void to_1025f8(u32, u32) asm("to_1025f8");
@@ -1147,7 +1147,7 @@ void Glow::menuDestroy() {
     glow_destroy_panel();
 
     D_0035f5c0 = 0;
-    D_0034b278 = D_0034b27c;
+    dk_glow_panel_allocator = D_0034b27c;
 }
 }  // dk
 

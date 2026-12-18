@@ -925,10 +925,10 @@ void Tz__MCard__GetFullPathFname(char* dst, u32 a, u32 b) {
 
 // 002402e0 (was src/anon/batch_w53.cpp)
 namespace n002402e0 {
-extern u32 D_01dae6a0 asm("D_01dae6a0");
-extern u32 D_0035ecac asm("D_0035ecac");
-extern u32 D_0035ecb0 asm("D_0035ecb0");
-extern u32 D_0035ecb4 asm("D_0035ecb4");
+extern u32 mcard_region_fname asm("mcard_region_fname");
+extern u32 mcard_region_prefix_bi asm("mcard_region_prefix_bi");
+extern u32 mcard_region_prefix_ba asm("mcard_region_prefix_ba");
+extern u32 mcard_region_prefix_be asm("mcard_region_prefix_be");
 s32 func_00105c30(void) asm("func_00105c30");
 /*TARGET 002402e0*/
 // 0x002368e8: definition moved into src/anon/unit_00236180.cpp
@@ -940,16 +940,16 @@ u32 mcard_get_region_fname(void) {
     switch (func_00105c30()) {
     case 1:
     case 8:
-        D_01dae6a0 = D_0035ecac;
+        mcard_region_fname = mcard_region_prefix_bi;
         break;
     case 2:
-        D_01dae6a0 = D_0035ecb0;
+        mcard_region_fname = mcard_region_prefix_ba;
         break;
     default:
-        D_01dae6a0 = D_0035ecb4;
+        mcard_region_fname = mcard_region_prefix_be;
         break;
     }
-    return D_01dae6a0;
+    return mcard_region_fname;
 }
 }  // namespace n002402e0
 

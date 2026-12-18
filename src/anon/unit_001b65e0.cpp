@@ -3,7 +3,7 @@
  * What it does in the game: runs a Drive form change: plays the change effect and light, swaps the
  *   player model and motion to the new form, and releases the party members used up by the change.
  * Connections: YS::SACRIFICE (IsExec, src/yasui/libys/sacrifice.cpp), YS::OBJ, and Sora's command
- *   handler (unit_001d12e8.cpp) which starts it. Globals: D_00351eb8, D_00350448.
+ *   handler (unit_001d12e8.cpp) which starts it. Globals: D_00351eb8, ys_blur_work.
  * Notes: the comments list the declaration details that were needed for a byte match.
  */
 // Linked unit 0x001b65e0-0x001b6a50 (drive form change task; was whole asm in src/anon/asm_001b65e0.s).
@@ -39,7 +39,7 @@ typedef struct W1624Eff { u8 _00[0x10]; u32 flags; } W1624Eff;
 typedef struct W1624Change { W1624Obj* obj; s32 form; s32 id; u32 flags; W1624Eff* eff; u8 _14[8]; u8 restore; } W1624Change;
 typedef struct W1624Fade { u8 _00[0x0c]; s32 f0c; s32 f10; } W1624Fade;
 extern u8 D_00351eb8[];
-extern W1624Fade D_00350448;
+extern W1624Fade ys_blur_work;
 bool YS__MUTEX__is_lock(void*, s32);
 void func_001c8d80(void*, s32);
 W1624Eff* func_001b1928(s32);
@@ -103,10 +103,10 @@ void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y)
         two = 2;
         YS__LIGHT__set_color(c->eff, 48, 48, 48, 128, 12.0f);
         TASK__sleep_2(task, 30.0f);
-        func_0019ec88(&D_00350448);
-        D_00350448.f0c = two;
-        D_00350448.f10 = two;
-        func_0019ecb0(&D_00350448, zero);
+        func_0019ec88(&ys_blur_work);
+        ys_blur_work.f0c = two;
+        ys_blur_work.f10 = two;
+        func_0019ecb0(&ys_blur_work, zero);
         YS__CACHE_BUFF__WaitFlush(task);
         func_00170320(5000);
         func_0016ef28(c->form);
@@ -118,7 +118,7 @@ void YS__CHANGEFORM__exec(W1624Change* c, void* task, u32 x, u32 y)
         func_00102448(task, 2);
         fade_to_zero(c->eff, 15.0f);
         c->eff = 0;
-        func_0019ed78(&D_00350448, 20.0f);
+        func_0019ed78(&ys_blur_work, 20.0f);
     }
     if (!YS__OBJ__is_exist(c->obj)) return;
 

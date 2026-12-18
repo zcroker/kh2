@@ -1049,14 +1049,14 @@ static inline QW_w271 Cross_w271(const QW_w271& a, const QW_w271& b)
     return r;
 }
 struct Poly_w271 { QW_w271* v[4]; s32 n; };
-extern s32 D_0034c780[] asm("D_0034c780");
-extern s32 D_0034c790[] asm("D_0034c790");
+extern s32 polygon_tri_edge_indices[] asm("polygon_tri_edge_indices");
+extern s32 polygon_quad_edge_indices[] asm("polygon_quad_edge_indices");
 // Returns 1 if a point is inside a polygon when seen from above (XZ plane), else 0.
 /*TARGET 00162408*/
 s32 polygon_contains_point_xz(Poly_w271* o, QW_w271* pt) asm("polygon_contains_point_xz");
 s32 polygon_contains_point_xz(Poly_w271* o, QW_w271* pt) {
     s32 n = o->n;
-    s32* idx = (n == 3) ? D_0034c780 : D_0034c790;
+    s32* idx = (n == 3) ? polygon_tri_edge_indices : polygon_quad_edge_indices;
     QW_w271 e[2];
     QW_w271 c;
     for (s32 i = 0; i < n; i++) {
@@ -1099,15 +1099,15 @@ struct Poly1941 { V1941* v[4]; s32 n; };
 // 0x00153678: definition moved into src/anon/unit_00153678.cpp
 
 // --- 00162560: is the point inside the polygon (every edge cross product faces away from the normal)
-extern s32 D_0034c780[] asm("D_0034c780");
-extern s32 D_0034c790[] asm("D_0034c790");
+extern s32 polygon_tri_edge_indices[] asm("polygon_tri_edge_indices");
+extern s32 polygon_quad_edge_indices[] asm("polygon_quad_edge_indices");
 // Returns 1 if a point on a polygon's plane is inside the polygon (3 or 4 sides), else
 // 0.
 /*TARGET 00162560*/
 s32 polygon_contains_point(Poly1941* o, V1941* p, V1941* nrm) asm("polygon_contains_point");
 s32 polygon_contains_point(Poly1941* o, V1941* p, V1941* nrm) {
     s32 n = o->n;
-    s32* tbl = (n == 3) ? D_0034c780 : D_0034c790;
+    s32* tbl = (n == 3) ? polygon_tri_edge_indices : polygon_quad_edge_indices;
     V1941 e[2];
     V1941 c;
     for (s32 i = 0; i < n; i++) {
@@ -1439,8 +1439,8 @@ struct W3846Sphere { W3846V c; f32 r; };
 struct W3846Poly { W3846V* v[4]; s32 n; };
 extern s8 D_004f4180 asm("D_004f4180");
 extern W3846V D_004f4190 asm("D_004f4190");
-extern const s32 D_0034c780[] asm("D_0034c780");
-extern const s32 D_0034c790[] asm("D_0034c790");
+extern const s32 polygon_tri_edge_indices[] asm("polygon_tri_edge_indices");
+extern const s32 polygon_quad_edge_indices[] asm("polygon_quad_edge_indices");
 void func_00163520(void) asm("func_00163520");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 static inline __attribute__((always_inline)) bool W3846InBox(const W3846V& p, const W3846V& lo, const W3846V& hi) {
@@ -1467,7 +1467,7 @@ s32 sphere_polygon_collide(W3846Sphere* s, W3846Poly* p, W3846V* out) {
     s32 cnt = 0;
     W3846V buf[4];
     s32 n = p->n;
-    const s32* next = n == 3 ? D_0034c780 : D_0034c790;
+    const s32* next = n == 3 ? polygon_tri_edge_indices : polygon_quad_edge_indices;
     s32 i;
     for (i = 0; i < n; i++) {
         W3846V* pa = p->v[i];

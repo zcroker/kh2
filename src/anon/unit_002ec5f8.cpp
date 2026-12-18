@@ -55,7 +55,7 @@ void h_002ebac0(void*, void*) asm("skateboard_set_speed_motion_254");
 extern s32 D_00363540 asm("D_00363540");
 extern u32 D_00363560 asm("D_00363560");
 extern u8 D_00363548 asm("D_00363548");
-extern void* D_003637d0 asm("D_003637d0");
+extern void* ts_skateboard_score_instance asm("ts_skateboard_score_instance");
 extern HV D_01e2c050 asm("D_01e2c050");
 
 void skateboard_nop(void* p);
@@ -126,7 +126,7 @@ u64 fptodp(f32) asm("fptodp") __attribute__((const));
 s32 dpcmp(u64, u64) asm("dpcmp") __attribute__((const));
 extern u8 D_01e2c064 asm("D_01e2c064");
 extern f32 D_0036354c asm("D_0036354c");
-extern s32 D_003637d0 asm("D_003637d0");
+extern s32 ts_skateboard_score_instance asm("ts_skateboard_score_instance");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern EV D_01e2c050 asm("D_01e2c050");
 extern "C" void Ts__ACTION_SKATEBOARDEDGE__control(EObj* self, EActor* a) {
@@ -141,7 +141,7 @@ extern "C" void Ts__ACTION_SKATEBOARDEDGE__control(EObj* self, EActor* a) {
     e_set_dir(a, a->dir);
     if (D_01e2c064) {
         if (D_0036354c < 0.0f && a->x154 == 269) {
-            Ts__SKATEBOARDSCORE__add_count(60.0f, D_003637d0, 1);
+            Ts__SKATEBOARDSCORE__add_count(60.0f, ts_skateboard_score_instance, 1);
             D_0036354c = 12.0f;
         } else {
             D_0036354c -= dk_vsync_func_frame_time;

@@ -35,7 +35,7 @@ void func_00105110(void*);
 extern f32 dk_vsync_func_frame_time;
 }
 
-static LIST<ATTRACT> D_01d5ba20;
+static LIST<ATTRACT> ys_attract_list;
 
 extern "C" {
 
@@ -93,11 +93,11 @@ inline void ATTRACT::operator delete(void* p) { func_00105110(p); }
 ATTRACT::ATTRACT(const VEC& p, f32 pw) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&pos), "r"(&p) : "$8", "memory");
     mask = 0; range = 0; power = pw; min = pw; max = pw; swirl = 0; center = 100.0f; falloff = 0.01f;
-    D_01d5ba20.Append(this);
+    ys_attract_list.Append(this);
 }
 
 ATTRACT::~ATTRACT() {
-    D_01d5ba20.Remove(this);
+    ys_attract_list.Remove(this);
 }
 
 static inline void VSub(VEC* d, const VEC* a, const VEC* b) {
@@ -147,7 +147,7 @@ void YS__VACUUM__add_movement(ATTRACT* f, VEC* vel, u8* t) {
     VAdd(vel, vel, &b);
 }
 
-static inline ATTRACT* NextAttract(ATTRACT* n) { if (!n) return D_01d5ba20.head; return n->next; }
+static inline ATTRACT* NextAttract(ATTRACT* n) { if (!n) return ys_attract_list.head; return n->next; }
 
 // The sum of every field's pull on object b, per frame.
 VEC* YS__VACUUM__sum_movement(VEC* out, u8* b) {
@@ -165,7 +165,7 @@ void vacuum_area_init_nop(void*) {}
 
 void ATTRACT_delete_all(void) asm("_Z18ATTRACT_delete_allv");
 void ATTRACT_delete_all(void) {
-    ATTRACT* n = D_01d5ba20.head;
+    ATTRACT* n = ys_attract_list.head;
     while (n != 0) {
         ATTRACT* next = n->next;
         delete n;

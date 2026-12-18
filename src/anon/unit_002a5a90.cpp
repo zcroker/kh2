@@ -41,7 +41,7 @@ extern s32 D_0035f200_2a5 asm("jiminy_list_sel");
 s32 func_00289380_x10095(s32) asm("select_update_input");
 s32 func_00287cd0() asm("func_00287cd0");
 s32 func_00287bc0() asm("func_00287bc0");
-s32 func_002a6718() asm("func_002a6718");
+s32 jiminy_battle_records_is_exist_stub() asm("jiminy_battle_records_is_exist_stub");
 void func_002a67a8() asm("func_002a67a8");
 void func_002a4df8() asm("func_002a4df8");
 void Tz__JmBattle__SetupTop() asm("Tz__JmBattle__SetupTop");
@@ -81,7 +81,7 @@ void Tz__JmBattle__CtrlInfo() {
     s32 a = func_00287cd0();
     func_00287bc0();
     if (a == 2) {
-        if (func_002a6718()) {
+        if (jiminy_battle_records_is_exist_stub()) {
             if (r != -1) {
                 menu_pad_mask_add(0);
                 func_002a67a8();
@@ -519,8 +519,8 @@ extern u8* D_0035f5f0 asm("D_0035f5f0");
 // Journal battle records: leftover "is exist" check with no result: it only calls the existence
 // checks of its parts and returns nothing.
 /*TARGET 002a6718*/
-void func_002a6718(void) asm("func_002a6718");
-void func_002a6718(void) {
+void jiminy_battle_records_is_exist_stub(void) asm("jiminy_battle_records_is_exist_stub");
+void jiminy_battle_records_is_exist_stub(void) {
     if (Tz__Jiminy__isExistParent()) return;
     if (func_0028acc8(jiminy_list_sel)) return;
     if (Tz__Jiminy__isExistSeqTbl()) return;

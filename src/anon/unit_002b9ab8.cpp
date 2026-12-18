@@ -38,7 +38,7 @@ void SslSetReverbDepth(BD_VALUE* bd) { ssl_set_reverb_depth(bd); }
 namespace n002b9ad0 {
 // 0x002b2428: definition moved into src/anon/unit_002b1db8.cpp
 extern u8 se_bank_table[] asm("se_bank_table");
-extern u32 D_003616e0 asm("D_003616e0");
+extern u32 sound_state_stack_depth asm("sound_state_stack_depth");
 extern u32 sound_state_stack[3] asm("sound_state_stack");
 void ssl_cmd50(s32) asm("ssl_cmd50");
 void ssl_set_output_mode(s32) asm("ssl_set_output_mode");
@@ -66,7 +66,7 @@ void SOUND__resetState(void)
     SE_BANK__clearField(se_bank_table);
     se_bank_reset_slots_2_3();
     sound_global_pair_clear();
-    D_003616e0 = 0;
+    sound_state_stack_depth = 0;
     u32* w = sound_state_stack;
     s32 i = 2;
     do {
@@ -887,7 +887,7 @@ u32 ssl_cmd10(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z9ssl_cmd10jjjjjjjj"
 extern u8 sound_state_stack asm("sound_state_stack");
 /*TARGET 002ba978*/
 u32 SOUND__pushState10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18SOUND__pushState10jjjjjjjj");
-extern u32 D_003616e0_z asm("D_003616e0");
+extern u32 D_003616e0_z asm("sound_state_stack_depth");
 // Sends sound command 10 and pushes its argument on the sound state stack.
 u32 SOUND__pushState10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
 
@@ -907,7 +907,7 @@ u32 SOUND__pushState10(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 // 002ba9c0 (was src/anon/batch_w1588.cpp)
 namespace n002ba9c0 {
 u32 ssl_cmd10(u32) asm("ssl_cmd10");
-extern s32 D_003616e0 asm("D_003616e0");
+extern s32 sound_state_stack_depth asm("sound_state_stack_depth");
 extern u32 sound_state_stack[] asm("sound_state_stack");
 // 0x00285d18: definition moved into src/anon/unit_002853b8.cpp
 
@@ -915,11 +915,11 @@ u32 ResetVoiceState() asm("SOUND__popState10");
 /*TARGET 002ba9c0*/
 u32 ResetVoiceState() asm("SOUND__popState10");
 u32 ResetVoiceState() {
-    s32 t = D_003616e0;
+    s32 t = sound_state_stack_depth;
     u32 a = 0;
     if (t) {
         s32 n = t - 1;
-        D_003616e0 = n;
+        sound_state_stack_depth = n;
         if (n > 0) {
             u32 k = t - 2;
             a = sound_state_stack[k];

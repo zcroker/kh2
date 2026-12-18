@@ -2731,7 +2731,7 @@ namespace n001b5ef0 {
 // 0x00197318: definition moved into src/anon/unit_00195d00.cpp
 
 // ---- 001b5ef0
-extern u32 D_00351214 asm("D_00351214");
+extern u32 ys_task_manager asm("ys_task_manager");
 union UDf_001b5ef0 { u8* p; void (*f)(); u32 i; };
 extern UDf_001b5ef0 ys_changein_thread asm("ys_changein_thread");
 extern u8 ys_mutex_1[] asm("ys_mutex_1");
@@ -2743,7 +2743,7 @@ void func_001c8d80(u8*, u32) asm("func_001c8d80");
 /*TARGET 001b5ef0*/
 void YS__CHANGEIN__Start(u8* p) asm("YS__CHANGEIN__Start");
 void YS__CHANGEIN__Start(u8* p) {
-    u8* t = TASK_MANAGER__create_thread(D_00351214, 0, 2, YS__CHANGEIN__Thread, 8192);
+    u8* t = TASK_MANAGER__create_thread(ys_task_manager, 0, 2, YS__CHANGEIN__Thread, 8192);
     ((TASK*)t)->arg = p;
     ((TASK*)t)->finalizer_fn = func_001b5fe0;
     ys_changein_thread.p = t;
@@ -2793,7 +2793,7 @@ void func_001b5fe0(u32 taskArg) {
 // 001b6038 (was src/anon/auto200_999.cpp)
 namespace n001b6038 {
 extern u8 ys_changein_thread asm("ys_changein_thread");
-extern u8 D_00351214 asm("D_00351214");
+extern u8 ys_task_manager asm("ys_task_manager");
 void to_1025f8(u32, u32) asm("_Z9to_1025f8jj");
 /*TARGET 001b6038*/
 // 0x001d5698: definition moved into src/anon/unit_001d4f40.cpp
@@ -2806,7 +2806,7 @@ void YS__CHANGEIN__Stop() {
     if (handle == 0) {
         return;
     }
-    to_1025f8(*(u32 *)&D_00351214, handle);  // to_1025f8
+    to_1025f8(*(u32 *)&ys_task_manager, handle);  // to_1025f8
 }
 }  // namespace n001b6038
 
@@ -2834,7 +2834,7 @@ s32 YS__CHANGEIN__CanExec(void) {
 // 001b60e0 (was src/anon/batch_w8021_nsa.cpp)
 namespace n001b60e0 {
 extern W8021T* ys_changeform_instance asm("ys_changeform_instance");
-extern u32 D_00351214 asm("D_00351214");
+extern u32 ys_task_manager asm("ys_task_manager");
 extern u8 ys_mutex_1[] asm("ys_mutex_1");
 void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
 s32 YS__SHEET__AllocPart(s32, s32) asm("YS__SHEET__AllocPart");
@@ -2891,17 +2891,17 @@ void YS__CHANGEFORM__CHANGEFORM(W8021T* t, W8021Owner* o, s32 id, s32 x) {
     }
 out:
     func_001c8d80(ys_mutex_1, 1);
-    t->f18 = TASK_MANAGER__create_thread(D_00351214, 0, 1, (void*)func_001b6ca8, 0x2000);
+    t->f18 = TASK_MANAGER__create_thread(ys_task_manager, 0, 1, (void*)func_001b6ca8, 0x2000);
     t->f18->back = t;
     t->f18->cb = (void*)func_001b6cc8;
-    if (t->f14) func_00102788(D_00351214, 0, 1, (void*)func_001b6a50);
+    if (t->f14) func_00102788(ys_task_manager, 0, 1, (void*)func_001b6a50);
 }
 }  // namespace n001b60e0
 
 // 001b6298 (was src/anon/batch_w8021_nsa.cpp)
 namespace n001b6298 {
 extern W8021T* ys_changeform_instance asm("ys_changeform_instance");
-extern u32 D_00351214 asm("D_00351214");
+extern u32 ys_task_manager asm("ys_task_manager");
 extern u8 ys_mutex_1[] asm("ys_mutex_1");
 void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
 s32 YS__SHEET__AllocPart(s32, s32) asm("YS__SHEET__AllocPart");
@@ -2959,10 +2959,10 @@ void YS__CHANGEFORM__begin(W8021T* t, W8021Owner* o, s32 id, s32 x) {
     }
 out:
     func_001c8d80(ys_mutex_1, 1);
-    t->f18 = TASK_MANAGER__create_thread(D_00351214, 0, 1, (void*)func_001b6ca8, 0x2000);
+    t->f18 = TASK_MANAGER__create_thread(ys_task_manager, 0, 1, (void*)func_001b6ca8, 0x2000);
     t->f18->back = t;
     t->f18->cb = (void*)func_001b6cc8;
-    if (t->f14) func_00102788(D_00351214, 0, 1, (void*)func_001b6a50);
+    if (t->f14) func_00102788(ys_task_manager, 0, 1, (void*)func_001b6a50);
 }
 }  // namespace n001b6298
 
@@ -2980,7 +2980,7 @@ void YS__CHANGEFORM__release(u32 changeForm) {
         ((YsChangeForm*)self)->light = 0;
     }
 
-    YS__BLUR__stop((u32)&D_00350448);
+    YS__BLUR__stop((u32)&ys_blur_work);
     YS__CHANGEFORM__dtor(self);
 
     if (((YsChangeForm*)self)->field_1c != 0) {
@@ -3018,7 +3018,7 @@ void YS__CHANGEFORM__cleanup(u32 changeForm) {
         ((YsChangeForm*)s0)->light = 0;
     }
 
-    YS__BLUR__stop((u32)&D_00350448);
+    YS__BLUR__stop((u32)&ys_blur_work);
     YS__CHANGEFORM__dtor(s0);
 
     if (((YsChangeForm*)s0)->field_1c != 0) {

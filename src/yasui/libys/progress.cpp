@@ -451,16 +451,16 @@ namespace g11 {
 s32 func_00181500(s32) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 
 // Returns 1 unless story flag 2071 is set while flags 5163 and 8193 are both clear.
-s32 func_001819c0(void) asm("func_001819c0");
-s32 func_001819c0(void) {
+s32 progress_flags_allow_2071_8193(void) asm("progress_flags_allow_2071_8193");
+s32 progress_flags_allow_2071_8193(void) {
     s32 allowed = 0;
     if (func_00181500(2071) == 0 || func_00181500(5163) != 0 || func_00181500(8193) != 0) allowed = 1;
     return allowed;
 }
 
 // 181a18
-s32 func_00181a18(void) asm("func_00181a18");
-s32 func_00181a18(void) {
+s32 progress_flags_allow_2071_8216(void) asm("progress_flags_allow_2071_8216");
+s32 progress_flags_allow_2071_8216(void) {
     s32 allowed = 0;
     if (!func_00181500(2071) || func_00181500(5163) || func_00181500(8216)) allowed = 1;
     return allowed;

@@ -267,7 +267,7 @@ extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 dk_command_one_vtable[] asm("dk_command_one_vtable");
 extern u8 dk_reaction_decide_sprite_vtable[] asm("dk_reaction_decide_sprite_vtable");
 extern void* dk_command_special_image asm("dk_command_special_image");
-extern void* D_00348054 asm("D_00348054");
+extern void* dk_command_draw_sprite_pool asm("dk_command_draw_sprite_pool");
 extern void* dk_command_one_pool asm("dk_command_one_pool");
 u32 func_001050c8(void) asm("func_001050c8");
 u8* func_001063c0(u32, u32) asm("func_001063c0");
@@ -312,7 +312,7 @@ void dk__COMMAND_ONE__init(void) {
     s32* r = (s32*)(m2 + 0x3300);
     do { *r++ = j; j++; } while (j < 32);
     ((CmdSpritePool*)m2)->n = 32;
-    D_00348054 = m2;
+    dk_command_draw_sprite_pool = m2;
     Alloc* al = ((Heap*)*(u32*)&dk_obj2d_heap)->a;
     u32* o = (u32*)al->vt->alloc(al, 0x1c0, 0);
     o[3] = 0;
@@ -327,7 +327,7 @@ namespace n0013aed8 {
 typedef void (*VFn)(void*);
 extern void* dk_command_special_image asm("dk_command_special_image");
 extern u8* dk_command_one_pool asm("dk_command_one_pool");
-extern u8* D_00348054 asm("D_00348054");
+extern u8* dk_command_draw_sprite_pool asm("dk_command_draw_sprite_pool");
 void func_00106420(void*) asm("func_00106420");
 // Frees the command menu display: releases the special command image and destroys the
 // two arrays of command entry sprites.
@@ -346,13 +346,13 @@ void dk__COMMAND_ONE__exit(void)
         func_00106420(p);
         dk_command_one_pool = 0;
     }
-    p = D_00348054;
+    p = dk_command_draw_sprite_pool;
     if (p) {
         u8* q = p + 13056;
     l2: if (p == q) goto d2; q -= 408; (*(VFn*)(*(u8**)q + 12))(q); goto l2;
     d2:
         func_00106420(p);
-        D_00348054 = 0;
+        dk_command_draw_sprite_pool = 0;
     }
 }
 } // n0013aed8
@@ -364,10 +364,10 @@ void func_0013afa0() asm("func_0013afa0");
 void func_0013afa0() { D_0034805c = 1; }
 struct E520 { u8 d[408]; };
 struct Pool { E520 e[32]; s32 free[32]; s32 n; };
-extern Pool* D_00348054 asm("D_00348054");
+extern Pool* dk_command_draw_sprite_pool asm("dk_command_draw_sprite_pool");
 void func_0013afb0(E520* r) asm("func_0013afb0");
 void func_0013afb0(E520* r) {
-    Pool* p = D_00348054;
+    Pool* p = dk_command_draw_sprite_pool;
     p->free[p->n++] = r - p->e;
 }
 } // n0013afa0
@@ -1639,7 +1639,7 @@ struct W1640Pool {
 extern s32 D_00348548[][6] asm("D_00348548");
 extern s32 D_003484f8[] asm("D_003484f8");
 extern const f32 D_0036ad70[] asm("D_0036ad70");
-extern W1640Pool* D_00348054 asm("D_00348054");
+extern W1640Pool* dk_command_draw_sprite_pool asm("dk_command_draw_sprite_pool");
 s32 func_0013cb90(void) asm("func_0013cb90");
 s32 get_global_358050(void) asm("get_global_358050");
 s32 func_0013cb30(void) asm("func_0013cb30");
@@ -1657,7 +1657,7 @@ f32 command_draw_global_get_f2b0(void) asm("command_draw_global_get_f2b0");
 void func_00138d48(f32, f32, f32, f32, W1640Spr*) asm("func_00138d48");
 static inline __attribute__((always_inline)) W1640Spr* W1640_Alloc(void)
 {
-    W1640Pool* o = D_00348054;
+    W1640Pool* o = dk_command_draw_sprite_pool;
     o->nFree--;
     return (W1640Spr*)((u8*)o + o->freeIdx[o->nFree] * 0x198);
 }

@@ -100,7 +100,7 @@ static inline f32 Normalize(QWord* v)
     return r;
 }
 extern u32 D_0035169c[] asm("D_0035169c");
-extern QWord D_00352a60 asm("D_00352a60");
+extern QWord ys_crowdobj_player_pos asm("ys_crowdobj_player_pos");
 extern u32 ys_player asm("ys_player");
 QWord YS__OBJ__get_dir(u32) asm("YS__OBJ__get_dir");
 void YS__CROWD_M_EX760___Blow(u8*, QWord*) asm("YS__CROWD_M_EX760___Blow");
@@ -110,7 +110,7 @@ void YS__CROWD_M_EX760___Blow(u8*, QWord*) asm("YS__CROWD_M_EX760___Blow");
 s32 YS__CROWD_M_EX760__CheckAttack(u8* o) asm("YS__CROWD_M_EX760__CheckAttack");
 s32 YS__CROWD_M_EX760__CheckAttack(u8* o) {
     if (D_0035169c[o[82] * 8] & 2) {
-    QWord d = Sub(*(QWord*)o, D_00352a60);
+    QWord d = Sub(*(QWord*)o, ys_crowdobj_player_pos);
     d.f[1] = 0.0f;
     QWord dir = YS__OBJ__get_dir(ys_player);
     f32 t = Dot(dir, d);
@@ -123,7 +123,7 @@ s32 YS__CROWD_M_EX760__CheckAttack(u8* o) {
     QWord c = Cross(up, dir);
     d.f[0] = Dot(c, d);
     if (40000.0f < d.f[0] * d.f[0] + d.f[1] * d.f[1]) return 0;
-    d = Sub(*(QWord*)o, D_00352a60);
+    d = Sub(*(QWord*)o, ys_crowdobj_player_pos);
     Normalize(&d);
     YS__CROWD_M_EX760___Blow(o, &d);
     return 1;
@@ -254,7 +254,7 @@ static inline void ScaleTo(QWord* d, const QWord* a, f32 s)
                  : : "r"(d), "r"(a), "f"(s) : "$8", "memory");
 }
 extern s32 D_01d498b0 asm("D_01d498b0");
-extern QWord D_00352a60 asm("D_00352a60");
+extern QWord ys_crowdobj_player_pos asm("ys_crowdobj_player_pos");
 extern QWord D_01d49870 asm("D_01d49870");
 void YS__CROWDOBJ__LeaveSomebody(void) asm("YS__CROWDOBJ__LeaveSomebody");
 s32 func_00197920(void) asm("func_00197920");
@@ -282,7 +282,7 @@ s32 YS__CROWD_M_EX760__AppearObj(Ob* o) {
         YS__CROWDOBJ__LeaveSomebody();
     }
     if (func_00197920()) {
-        v = Sub(D_00352a60, o->pos);
+        v = Sub(ys_crowdobj_player_pos, o->pos);
         if (400.0f < Normalize(&v)) ret = (void*)YS__CROWDEFFECT__appear_obj(o, &v);
     } else {
         ScaleTo(&v, &D_01d49870, -1.0f);
@@ -344,7 +344,7 @@ void crowd_set_action_appear(N*) asm("crowd_set_action_appear");
 void crowd_particle_launch(N*, const V*) asm("crowd_particle_launch");
 void YS__CROWDOBJ__LeaveSomebody(void) asm("YS__CROWDOBJ__LeaveSomebody");
 extern u32 D_0035169c[] asm("D_0035169c");
-extern V D_00352a60 asm("D_00352a60");
+extern V ys_crowdobj_player_pos asm("ys_crowdobj_player_pos");
 extern M D_01d497f0 asm("D_01d497f0");
 extern f32 D_01d498a0 asm("D_01d498a0");
 // Crowd node state: checks for leave requests and attacks, culls far particles and makes
@@ -357,7 +357,7 @@ void func_001c6108(N* o) {
     if ((D_0035169c[o->slot * 8] & 1) == 1) {
         V v, p;
         {
-            V d = D_00352a60 - o->pos;
+            V d = ys_crowdobj_player_pos - o->pos;
             v = d;
         }
         v.y = 0.0f;
@@ -533,7 +533,7 @@ struct N1c6460 {
     f32 timer;
     u8 cool;
 };
-extern V1c6460 D_00352a60 asm("D_00352a60");
+extern V1c6460 ys_crowdobj_player_pos asm("ys_crowdobj_player_pos");
 extern M1c6460 D_01d497f0 asm("D_01d497f0");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 s32 YS__CROWD_M_EX760__leave_if_requested(N1c6460*) asm("YS__CROWD_M_EX760__leave_if_requested");
@@ -551,7 +551,7 @@ void YS__CROWD_M_EX760__ActionAppear(N1c6460* n)
     if (YS__CROWD_M_EX760__leave_if_requested(n)) return;
     if (crowd_particle_try_cull(n)) return;
     V1c6460 d, p;
-    d = n->pos - D_00352a60;
+    d = n->pos - ys_crowdobj_player_pos;
     d.y = 0.0f;
     f32 dist = d.normalize();
     if (n->cool) {

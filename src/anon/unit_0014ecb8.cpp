@@ -2447,7 +2447,7 @@ namespace n00151d48 {
 s32 dk__Exp__getSeqNumber(void*, u32, s32*) asm("dk__Exp__getSeqNumber");
 void func_00239c38(void*, s32) asm("func_00239c38");
 s32 func_0023aa98(void*) asm("func_0023aa98");
-extern u8 D_0034a5e8[] asm("D_0034a5e8");
+extern u8 dk_get_munny_digit_seqs[] asm("dk_get_munny_digit_seqs");
 struct E344 { u8 d[344]; };
 struct S151 { u8 pad[456]; E344 e[7]; s32 arr[7]; u32 key; s32 n; };
 /*TARGET 00151d48*/
@@ -2458,7 +2458,7 @@ void dk__GET_MUNNY__initNumber(S151* p)
 {
     s32 buf[8];
     s32 sum = 0;
-    p->n = dk__Exp__getSeqNumber(D_0034a5e8, p->key, buf);
+    p->n = dk__Exp__getSeqNumber(dk_get_munny_digit_seqs, p->key, buf);
     for (s32 i = 0; i < p->n; i++) {
         func_00239c38(&p->e[i], buf[i]);
         sum += func_0023aa98(&p->e[i]);
@@ -2614,7 +2614,7 @@ namespace n00152120 {
 s32 dk__Exp__getSeqNumber(void*, u32, s32*) asm("dk__Exp__getSeqNumber");
 void func_00239c38(void*, s32) asm("func_00239c38");
 s32 func_0023aa98(void*) asm("func_0023aa98");
-extern u8 D_0034a630[] asm("D_0034a630");
+extern u8 dk_next_exp_digit_seqs[] asm("dk_next_exp_digit_seqs");
 struct E344 { u8 d[344]; };
 struct S151 { u8 pad[456]; E344 e[7]; s32 arr[7]; u32 key; s32 n; };
 // Sets up the digits of the "next EXP" display and the running width of each digit.
@@ -2624,7 +2624,7 @@ void dk__NEXT_EXP__initNumber(S151* p)
 {
     s32 buf[8];
     s32 sum = 0;
-    p->n = dk__Exp__getSeqNumber(D_0034a630, p->key, buf);
+    p->n = dk__Exp__getSeqNumber(dk_next_exp_digit_seqs, p->key, buf);
     for (s32 i = 0; i < p->n; i++) {
         func_00239c38(&p->e[i], buf[i]);
         sum += func_0023aa98(&p->e[i]);

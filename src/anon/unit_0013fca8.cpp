@@ -426,8 +426,8 @@ f32 func_0017ce10(f32) asm("func_0017ce10");
 void fmatrix_set_identity(f32*) asm("fmatrix_set_identity");
 void func_0011b6d8(f32*, f32) asm("func_0011b6d8");
 void func_0011b720(f32*, f32) asm("func_0011b720");
-extern f32 D_004573f0 asm("D_004573f0");
-extern f32 D_004573f4 asm("D_004573f4");
+extern f32 dk_objcamera_subj_pitch_min asm("dk_objcamera_subj_pitch_min");
+extern f32 dk_objcamera_subj_pitch_max asm("dk_objcamera_subj_pitch_max");
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 static inline void qcopy(V4* d, V4* s) {
     if (d != s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
@@ -453,8 +453,8 @@ void dk__ObjCamera__calcSubjective(ObjCamData* p) {
     f32 v = func_0017ce10(p->subj_pitch);
     f32* pv = &p->subj_pitch;
     *pv = v;
-    if (D_004573f4 < v) *pv = D_004573f4;
-    else if (v < D_004573f0) *pv = D_004573f0;
+    if (dk_objcamera_subj_pitch_max < v) *pv = dk_objcamera_subj_pitch_max;
+    else if (v < dk_objcamera_subj_pitch_min) *pv = dk_objcamera_subj_pitch_min;
     V4 d;
     f32 m[16] __attribute__((aligned(16)));
     d.w = d.y = d.x = 0.0f;

@@ -125,13 +125,13 @@ u32 func_001ab800(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001ab810 (from src/anon/tiny.cpp)
 namespace n001ab810 {
 u32 YS__FONT__GetSequence(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__FONT__GetSequence");
-extern u8 D_01c6cec0 asm("D_01c6cec0");
+extern u8 ys_font_sequence asm("ys_font_sequence");
 u32 YS__FONT__GetSequence(u32 a0, u32 a1, u32 a2, u32 a3) {                       
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    return (u32)(*(u32*)((u32)&D_01c6cec0));
+    return (u32)(*(u32*)((u32)&ys_font_sequence));
 }
 } // n001ab810
 

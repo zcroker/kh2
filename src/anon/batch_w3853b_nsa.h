@@ -37,7 +37,7 @@ typedef struct {
     u8 samples;         /* 0x0e sample count (clamped to 4..32) */
     u8 padf[5];
     u8 fade;            /* 0x14 fade the strip along its length */
-    u8 relative;        /* 0x15 key points are relative to D_00354bc0 */
+    u8 relative;        /* 0x15 key points are relative to ppp_part_pos */
 } ShipolyPrm;
 W3853B_CHECK(ShipolyPrm, set_id, 0x4);
 W3853B_CHECK(ShipolyPrm, hold, 0xd);

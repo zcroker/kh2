@@ -153,7 +153,7 @@ void YS__UNIT_GROUP__leave_enemy(u8* o, u8* e);  // 0x0019aa60: definition moved
 namespace n001ac108 {
 struct W108 { u8 on; u8 b1; u8 mode : 8; };
 extern "C" {
-extern f32 D_00350a58[4];
+extern f32 ys_window_tail_x_ratios[4];
 void YI__SEQUENCE__Control(u8*);
 void YI__SEQUENCE__Draw(u8*);
 // Positions a child widget relative to (x, y) using the alignment mode.
@@ -198,7 +198,7 @@ s32 func_001a6d08(u32);
 void YS__MENUFLAG__Set(u32);  // set_bit_in_array_b
 s32 func_00181500(u16);
 u8* YS__SAVERAM_BATTLE__get_formram(u8*, s32);
-extern u16 D_0036e628[];
+extern u16 ys_he_colosseum_unlock104_ids[];
 extern u8 saveram_battle;
 extern u8 D_0032f056;
 void YS__HE_COLOSSEUM__check_unlock_104(void) asm("_Z34YS__HE_COLOSSEUM__check_unlock_104v");
@@ -455,7 +455,7 @@ namespace n0031dc78 {
 struct E256 { void (**vt)(E256*); u8 pad[252]; };
 extern "C" {
 extern u8 dk_radar_vtable[];
-extern u8 D_00349b40[];
+extern u8 dk_rect_base_vtable[];
 extern u8 dk_obj2d_vtable[];
 void set_vtbl_348c08_b(u8*);  // set_vtbl_348c08_b
 void dk__Ft4__dtor(u8*);  // set_vtbl_3486a8_d
@@ -491,7 +491,7 @@ void YS__LIGHTCYCLE__check_turn(Cea* o, u8* e, u64* pad);  // 0x001cea48: defini
 namespace n00244e28 {
 extern "C" {
 extern u32 heft_top_sel;
-extern s8 D_0035ed14;
+extern s8 heft_new_mark_bits;
 extern u8* heft_new_marks;
 s32 func_002891e8(u32);
 s32 func_00244ee8(s32);

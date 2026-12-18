@@ -119,7 +119,7 @@ namespace n00297cf8 {
 u32 func_00103570(void) asm("func_00103570");
 void* func_001063c0(s32, u32) asm("func_001063c0");
 void func_0023f800(void*) asm("func_0023f800");
-extern void* D_0035f598 asm("D_0035f598");
+extern void* jm_album_id_list asm("jm_album_id_list");
 extern void* jm_album_layfile asm("jm_album_layfile");
 extern s8 D_0035f5a0 asm("D_0035f5a0");
 extern s8 jm_album_load_index asm("jm_album_load_index");
@@ -131,7 +131,7 @@ extern s8 jm_album_gra_load_requested asm("jm_album_gra_load_requested");
 void Tz__JmAlbum__Init(void) asm("Tz__JmAlbum__Init");
 void Tz__JmAlbum__Init(void) {
     void* p;
-    D_0035f598 = func_001063c0(0x14, func_00103570());
+    jm_album_id_list = func_001063c0(0x14, func_00103570());
     p = func_001063c0(0x1c, func_00103570());
     func_0023f800(p);
     jm_album_layfile = p;
@@ -149,9 +149,9 @@ struct VtblV { u32 f_0; u32 f_4; };
 /*TARGET 00297d78*/
 void Tz__JmAlbum__Exit(void) asm("_Z17Tz__JmAlbum__Exitv");
 void Tz__JmAlbum__Exit(void) {
-    if (D_0035f598 != 0) {
-        func_00106420(D_0035f598);
-        D_0035f598 = 0;
+    if (jm_album_id_list != 0) {
+        func_00106420(jm_album_id_list);
+        jm_album_id_list = 0;
     }
     if (jm_album_layfile != 0) {
         u32 p = jm_album_layfile;

@@ -106,7 +106,7 @@ static inline u8* NewLayout(void) {
     return o;
 }
 extern "C" u8 D_0035ed68;
-extern "C" u8 D_0035ed69;
+extern "C" u8 mumi_new_mark_bits;
 extern u8* mumi_layout asm("mumi_layout");
 extern u8* D_0035ed58 asm("D_0035ed58");
 extern u8* mumi_item_info_layout asm("mumi_item_info_layout");
@@ -148,7 +148,7 @@ void Tz__MUMI__Setup(void) {
             if (!func_001a6d08(t)) { ok = 0; break; }
         }
         if (ok) {
-            if (Tz__SubMenu__isSetNew(5, i) == 0) D_0035ed69 |= 1 << i;
+            if (Tz__SubMenu__isSetNew(5, i) == 0) mumi_new_mark_bits |= 1 << i;
             if (D_00371d90[i].f10) sel = i;
             nm = (u8*)&D_00371d90[i];
             nm2 = D_00371d90[i].name;
@@ -211,7 +211,7 @@ u8* func_002891b8(u8*, s32) asm("func_002891b8");
 // 0x002633a8: definition moved into src/anon/unit_002632d0.cpp
 
 struct E248 { u8 pad[8]; u8 name[8]; s8 on; u8 pad2; u16 id; u8 pad3[16]; };
-extern E248 D_00371e00[] asm("D_00371e00");
+extern E248 mumi_sel_options[] asm("mumi_sel_options");
 extern u8* mumi_sel asm("mumi_sel");
 extern u32 mumi_layout asm("mumi_layout");
 extern u32 mumi_help_msg asm("mumi_help_msg");
@@ -232,8 +232,8 @@ void Tz__MUMI__SetupSel(void) asm("Tz__MUMI__SetupSel");
 void Tz__MUMI__SetupSel(void) {
     s32 sel = 0;
     for (s32 i = 0; i < 2; i++) {
-        if (D_00371e00[i].on) sel = i;
-        Tz__Select__SetItem(mumi_sel, i, 0, 0, mumi_layout, D_00371e00[i].id, &D_00371e00[i], D_00371e00[i].name);
+        if (mumi_sel_options[i].on) sel = i;
+        Tz__Select__SetItem(mumi_sel, i, 0, 0, mumi_layout, mumi_sel_options[i].id, &mumi_sel_options[i], mumi_sel_options[i].name);
         u8* w = func_002891b8(mumi_sel, i);
         Tz__Select__SetExOffset(mumi_sel, i, func_0023aa78(w + 24), 0);
         u32 x = func_0023aa98(w + 24);
@@ -242,7 +242,7 @@ void Tz__MUMI__SetupSel(void) {
         func_001395f8(w);
     }
     Tz__Select__SetCurrent(mumi_sel, sel, 1, 0, 2);
-    func_002b4388(mumi_help_msg, &D_00371e00[sel], 0);
+    func_002b4388(mumi_help_msg, &mumi_sel_options[sel], 0);
 }
 }  // namespace n002485c8
 
@@ -605,7 +605,7 @@ struct S6_248 { s16 a, b, c; };
 struct S36_248 { u8 b[36]; };
 extern S6_248 D_00371d40[] asm("D_00371d40");
 extern S36_248 D_00371d90[] asm("D_00371d90");
-extern S36_248 D_00371e00[] asm("D_00371e00");
+extern S36_248 mumi_sel_options[] asm("mumi_sel_options");
 extern u32 mumi_item_info_layout asm("mumi_item_info_layout");
 extern u32 mumi_help_msg asm("mumi_help_msg");
 s32 func_00287cd0(void) asm("func_00287cd0");
@@ -636,7 +636,7 @@ void Tz__MUMI__DrawSelector(u32 obj, s32 mode, u32 w)
         mumi_mark_current_seen();
     }
     if (Tz__MenuCursor__isExist(w)) Tz__MenuCursor__SetParent(w, func_002891d0(obj));
-    func_002b4388(mumi_help_msg, !mode ? &D_00371d90[k] : &D_00371e00[k], 0);
+    func_002b4388(mumi_help_msg, !mode ? &D_00371d90[k] : &mumi_sel_options[k], 0);
 }
 }  // namespace n00248f50
 
@@ -718,7 +718,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 // 00177f50: moved to src/yasui/libys/player.cpp
 
-extern s8 D_0035ed69 asm("D_0035ed69");
+extern s8 mumi_new_mark_bits asm("mumi_new_mark_bits");
 extern u8* mumi_new_marks asm("mumi_new_marks");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 mumi_top_sel asm("mumi_top_sel");
@@ -740,14 +740,14 @@ void mumi_mark_current_seen(void) asm("mumi_mark_current_seen");
 void Tz__MUMI__CreateNewMark(void) asm("Tz__MUMI__CreateNewMark");
 void Tz__MUMI__CreateNewMark(void)
 {
-    if (!D_0035ed69) return;
+    if (!mumi_new_mark_bits) return;
     if (dk_obj2d_is_registered(mumi_new_marks)) return;
     s32 id = tz_menu_priority + 1;
     s32 n = func_0028afa8(mumi_top_sel);
     for (s32 i = 0; i < n; i++) {
         u8* o = func_002891b8(mumi_top_sel, i);
         u8* a = o + 24;
-        if ((u8)((D_0035ed69 >> i) & 1)) {
+        if ((u8)((mumi_new_mark_bits >> i) & 1)) {
             func_0028d8c0__58307(mumi_new_marks + i * 408, id, 0, 0, mumi_layout, 38, -1, 0);
             func_0028dcc0__58307(mumi_new_marks + i * 408, o);
             func_00139648(mumi_new_marks + i * 408);
@@ -779,7 +779,7 @@ namespace n002493c8 {
 // 0x001d1da0: definition moved into src/anon/unit_001d14e0.cpp
 
 extern u8* mumi_top_sel asm("mumi_top_sel");
-extern s8 D_0035ed69 asm("D_0035ed69");
+extern s8 mumi_new_mark_bits asm("mumi_new_mark_bits");
 extern u8* mumi_new_marks asm("mumi_new_marks");
 s32 func_002891e8(u8*) asm("func_002891e8");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
@@ -792,7 +792,7 @@ void mumi_mark_current_seen(void) asm("mumi_mark_current_seen");
 void mumi_mark_current_seen(void)
 {
     s32 i = func_002891e8(mumi_top_sel);
-    if (!((D_0035ed69 >> i) & 1)) return;
+    if (!((mumi_new_mark_bits >> i) & 1)) return;
     if (dk_obj2d_is_registered(mumi_new_marks + i * 408)) {
         u8* o = mumi_new_marks + i * 408;
         if (((DkSprite*)o)->anim != 37) func_00138c10(o, 37);
@@ -842,7 +842,7 @@ extern void* D_0035ed84 asm("D_0035ed84");
 extern void* trte_score_msg asm("trte_score_msg");
 extern s32 D_0035ed98 asm("D_0035ed98");
 extern u8* trte_new_marks asm("trte_new_marks");
-extern s8 D_0035ed9c asm("D_0035ed9c");
+extern s8 trte_new_mark_bits asm("trte_new_mark_bits");
 void func_00287b18(s32, s32) asm("func_00287b18");
 s32 Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
 void select_init_with_tables(s32, s32, s32) asm("select_init_with_tables");
@@ -933,7 +933,7 @@ void func_00249508(void) {
             q += 0x198;
         } while (i != m1);
         trte_new_marks = base;
-        D_0035ed9c = 0;
+        trte_new_mark_bits = 0;
         // Same call in both arms: the arms merge after reload, but until then the argument
         // loads sit in their own blocks, so the two stores stay next to each other in the
         // first scheduling pass and their address halves get two registers (t7, t6).
@@ -1069,7 +1069,7 @@ void func_002b4388(u8*, Ent36*, s32) asm("func_002b4388");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8 D_0035ed94 asm("D_0035ed94");
-extern u8 D_0035ed9c asm("D_0035ed9c");
+extern u8 trte_new_mark_bits asm("trte_new_mark_bits");
 extern u8* trte_layout asm("trte_layout");
 extern u8* D_0035ed7c asm("D_0035ed7c");
 extern u8* trte_item_info_layout asm("trte_item_info_layout");
@@ -1119,7 +1119,7 @@ void Tz__TRTE__Setup(void) {
             if (!func_001a6d08(t)) { ok = 0; break; }
         }
         if (ok) {
-            if (Tz__SubMenu__isSetNew(2, i) == 0) D_0035ed9c |= 1 << i;
+            if (Tz__SubMenu__isSetNew(2, i) == 0) trte_new_mark_bits |= 1 << i;
             e = GetEnt(i);
             if (e->f10) sel = i;
             Tz__Select__SetItem(trte_top_sel, i, 0, 0, trte_layout, e->f12, e, e->name);

@@ -34,7 +34,7 @@ struct W279S6 { s16 a; s16 b; s16 c; };
 extern W279S6 D_00371968[];
 struct W279S36 { u8 x[36]; };
 extern W279S36 D_003719a0[];
-extern W279S36 D_003719e8[];
+extern W279S36 heft_sel_options[];
 void Tz__HEFT__DrawSelector(void* a0, s32 a1, void* a2);  // 0x00244708: definition moved into src/anon/unit_00242478.cpp
 
 // ---- Tz__CmEquip__isApFull

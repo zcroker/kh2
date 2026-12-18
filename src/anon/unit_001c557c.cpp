@@ -75,7 +75,7 @@ static inline u32& player() { return ys_player; }
 extern Ent D_00351680[] asm("D_00351680");
 #define FLG (&D_00351680[0].flags)
 extern s32 D_00351cc0 asm("D_00351cc0");
-extern V D_00352a60 asm("D_00352a60");
+extern V ys_crowdobj_player_pos asm("ys_crowdobj_player_pos");
 extern M D_01d497f0 asm("D_01d497f0");
 extern V D_01d497c0 asm("D_01d497c0");
 extern M D_01d49830 asm("D_01d49830");
@@ -104,7 +104,7 @@ void func_001c5580(Obj* o) {
     f32 maxd = 0.0f;
     s32 flag = 0;
     Node* q = 0;
-    if (YS__OBJ__is_exist(player())) D_00352a60 = *YS__OBJ__get_pos(player());
+    if (YS__OBJ__is_exist(player())) ys_crowdobj_player_pos = *YS__OBJ__get_pos(player());
     {
         Node* p = 0;
         while ((p = YS__ATTACK__Each(p)) != 0) {
@@ -117,14 +117,14 @@ void func_001c5580(Obj* o) {
     D_01d49830.invert();
     v.set(-1.0f, 0.0f, 0.0f, 0.0f); D_01d49880 = D_01d49830 * v;
     v.set(1.0f, 0.0f, 0.0f, 0.0f); D_01d49890 = D_01d49830 * v;
-    D_01d49870 = D_01d497f0 * D_00352a60;
+    D_01d49870 = D_01d497f0 * ys_crowdobj_player_pos;
     D_01d498a0 = D_01d49870.lengthSq();
     D_01d49870.y = 0.0f;
     D_01d49870.w = D_01d49870.normalize();
     D_01d498ac = -1.0f;
     for (i = 0; i < D_00351cc0; i++) {
         if (!(FLG[i * 8] & 4)) {
-            v = D_00351680[i].pos - D_00352a60;
+            v = D_00351680[i].pos - ys_crowdobj_player_pos;
             v.y = 0.0f;
             f32 dist = v.lengthSq();
             D_00351680[i].dist = dist;

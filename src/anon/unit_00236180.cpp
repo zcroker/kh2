@@ -109,12 +109,12 @@ namespace n00236200 {
 extern u64 yi_image_upload_header0[6] asm("yi_image_upload_header0");
 extern u64 yi_image_upload_header1[10] asm("yi_image_upload_header1");
 void func_003058a0(s32) asm("func_003058a0");
-void u_call0_00236200() asm("_Z16u_call0_00236200v");
+void yi_image_upload_headers_init() asm("_Z28yi_image_upload_headers_initv");
 // Fills in the two fixed GIF/VIF packet headers used for texture uploads (yi_image_upload_header0 and
 // yi_image_upload_header1), then calls func_003058a0(0).
 /*TARGET 00236200*/
-void u_call0_00236200() asm("_Z16u_call0_00236200v");
-void u_call0_00236200() {
+void yi_image_upload_headers_init() asm("_Z28yi_image_upload_headers_initv");
+void yi_image_upload_headers_init() {
     yi_image_upload_header0[0] = 0x70000002;
     yi_image_upload_header0[2] = (1ULL << 60) | 0x8001;
     yi_image_upload_header0[3] = 0xe;
@@ -735,7 +735,7 @@ namespace n00236d10 {
 
 struct Slot236 { u8 used; u8 pad[3]; s32 a; s32 b; s32 pad2; s32 x; s32 y; };
 extern Slot236 yi_image_cache_slots[] asm("yi_image_cache_slots");
-extern s32 D_0035ea40 asm("D_0035ea40");
+extern s32 yi_image_cache_inited asm("yi_image_cache_inited");
 void init_00236d10(void*) asm("_Z22YI__IMAGE_CACHE__ResetPv");
 // Inits the 64 image cache slots with their VRAM positions.
 /*TARGET 00236d10*/
@@ -753,7 +753,7 @@ void init_00236d10(void*) {
         s->b = 0;
         s++;
     }
-    D_0035ea40 = 1;
+    yi_image_cache_inited = 1;
 }
 }  // namespace n00236d10
 

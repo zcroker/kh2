@@ -79,15 +79,15 @@ namespace n002bb100 {
 struct Nd28 { u8 pad[20]; s32 id; u8 pad2[4]; Nd28* next; u8 pad3[4]; s32 f36; u16 h40 : 16; u8 pad4[2]; u16 h44 : 16; u8 pad5[2]; u8 b48; u8 b49; };
 struct L28 { Nd28* head; Nd28* tail; };
 extern L28 sound_node_list asm("sound_node_list");
-extern s32 D_003616e8 asm("D_003616e8");
+extern s32 se3d_next_node_id asm("se3d_next_node_id");
 // Gives a sound node a new id and default volume/pan values and adds it to the end of
 // the sound node list.
 void next_global_id(Nd28* n, s32 a1, s32 a2) asm("next_global_id");
 void next_global_id(Nd28* n, s32 a1, s32 a2) {
-    s32 id = D_003616e8;
+    s32 id = se3d_next_node_id;
     n->id = id;
-    D_003616e8 = ++id;
-    if (id == 0) D_003616e8 = 1;
+    se3d_next_node_id = ++id;
+    if (id == 0) se3d_next_node_id = 1;
     n->b49 = a2;
     n->f36 = 0;
     n->b48 = 1;

@@ -19,7 +19,7 @@
 extern "C" {
 extern u8 area_current;     // the current area (AREA; first byte is the world)
 extern u8 area_last_arrived;     // the previous area
-extern u32 D_0034b278;
+extern u32 dk_glow_panel_allocator;
 void dk__Field2DD__read(void);
 void dk__Field2DD__readCommand(void);
 void dk__ObjEntry__setup(u32);
@@ -95,7 +95,7 @@ void Area::start(void) {
     dk__Field2DD__initArea();
     func_00103bb0(-1);
     dk__Obj2D__init(func_001050c8());
-    D_0034b278 = func_001050c8();
+    dk_glow_panel_allocator = func_001050c8();
     func_00153c60();
     dk__Pause__init();
     kn__VU1Draw__close();
@@ -118,7 +118,7 @@ void Area::start(void) {
 
 void Area::exit(void) {
     dk__Glow__destroy();
-    D_0034b278 = 0;
+    dk_glow_panel_allocator = 0;
 }
 
 // Frees area-specific resource caches (by priority) when leaving an area and

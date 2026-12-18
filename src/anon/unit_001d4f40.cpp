@@ -163,14 +163,14 @@ namespace n001d5218 {
 u32* func_001ba158(void) asm("func_001ba158");
 void worldpoint_set_flag(u32) asm("worldpoint_set_flag");
 struct Pair { s32 id; u32 val; };
-extern Pair D_0036e548[4] asm("D_0036e548");
+extern Pair ys_ca_ship_progress_table[4] asm("ys_ca_ship_progress_table");
 // Gummi ship progress callback: stores the value for the story flag and sets world point
 // 13 for one flag.
 void YS__CA_SHIP__ProgressCallback(s32 id) asm("YS__CA_SHIP__ProgressCallback");
 void YS__CA_SHIP__ProgressCallback(s32 id) {
     for (u32 i = 0; i < 4; i++) {
-        if (D_0036e548[i].id == id) {
-            *func_001ba158() = D_0036e548[i].val;
+        if (ys_ca_ship_progress_table[i].id == id) {
+            *func_001ba158() = ys_ca_ship_progress_table[i].val;
             break;
         }
     }
@@ -194,7 +194,7 @@ u32 YS__CA_SHIP__has_area(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001d52c0 (from src/anon/batch_wcx.cpp)
 namespace n001d52c0 {
 struct E8 { u16 id; u8 v[3]; u8 pad; u16 res; };
-extern E8 D_0036e568[4] asm("D_0036e568");
+extern E8 ys_ca_ship_area_table[4] asm("ys_ca_ship_area_table");
 s32 func_00181500(u16) asm("func_00181500");
 // Looks up a result value for area 16 (probably the Gummi ship area) from a table keyed
 // by story flag and value `b`; returns 0 if none.
@@ -203,9 +203,9 @@ u32 YS__CA_SHIP__lookup_area(u32 a, u32 b, u32, u32)
 {
     if (a != 16) return 0;
     for (u32 i = 0; i < 4; i++) {
-        if (func_00181500(D_0036e568[i].id))
+        if (func_00181500(ys_ca_ship_area_table[i].id))
             for (s32 j = 0; j < 3; j++)
-                if (D_0036e568[i].v[j] == b) return D_0036e568[i].res;
+                if (ys_ca_ship_area_table[i].v[j] == b) return ys_ca_ship_area_table[i].res;
     }
     return 0;
 }
@@ -328,12 +328,12 @@ void YS__MISSION_CAMERA__start(W93Spec* s, u32 a, u8 flag)
 
 // 001d5668 (from src/anon/auto200_999.cpp)
 namespace n001d5668 {
-extern u8 D_0032fae4 asm("D_0032fae4");
+extern u8 ys_mission_flag_bits asm("ys_mission_flag_bits");
 // Tests one mission flag bit.
 u32 mission_flag_test(u32 a0) asm("mission_flag_test");
 u32 mission_flag_test(u32 a0) {
     u32 idx = a0 >> 5;
-    u32 *p = (u32 *)((u8 *)&D_0032fae4 + (idx << 2));
+    u32 *p = (u32 *)((u8 *)&ys_mission_flag_bits + (idx << 2));
     u32 bit = a0 & 31;
     u32 val = *p;
     u32 mask = 1u << bit;
@@ -343,12 +343,12 @@ u32 mission_flag_test(u32 a0) {
 
 // 001d5698 (from src/anon/auto200_999.cpp)
 namespace n001d5698 {
-extern u8 D_0032fae4 asm("D_0032fae4");
+extern u8 ys_mission_flag_bits asm("ys_mission_flag_bits");
 // Sets mission flag bit `a0`.
 void mission_flag_set(u32 a0) asm("mission_flag_set");
 void mission_flag_set(u32 a0) {
     u32 idx = a0 >> 5;
-    u32 *p = (u32 *)((u8 *)&D_0032fae4 + (idx << 2));
+    u32 *p = (u32 *)((u8 *)&ys_mission_flag_bits + (idx << 2));
     u32 bit = a0 & 31;
     u32 val = *p;
     u32 mask = 1u << bit;

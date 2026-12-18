@@ -290,8 +290,8 @@ func_00212338:
 	lbu	$14,9($22)
 .L0021275c:
 	sw	$14,308($25)
-	lui	$15,%hi(D_01da8c40)
-	addiu	$15,$15,%lo(D_01da8c40)
+	lui	$15,%hi(ppp_gs_fogcol_packet)
+	addiu	$15,$15,%lo(ppp_gs_fogcol_packet)
 	li	$14,66
 	sd	$14,312($25)
 	lq	$14,64($15)

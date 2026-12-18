@@ -39,7 +39,7 @@ extern u8 D_0035f06a_b asm("D_0035f06a");
 extern s8 D_0035f06b asm("D_0035f06b");
 extern s16 D_0035f06c asm("D_0035f06c");
 extern s16 tz_pause_next_menu_id asm("tz_pause_next_menu_id");
-extern VO* D_0035f074 asm("D_0035f074");
+extern VO* pause_layfile asm("pause_layfile");
 extern VO* pause_layout asm("pause_layout");
 extern VO* pause_bg_sprite asm("pause_bg_sprite");
 extern u32 D_0035f080 asm("D_0035f080");
@@ -62,7 +62,7 @@ void func_002582f8(void) asm("func_002582f8");
 void func_002582f8(void) {
     if (D_0035f06a_b) campmenu_find_entry(D_0035f06c)->fn();
     if (pause_fade_sprite) { pause_fade_sprite->vt[4](pause_fade_sprite); pause_fade_sprite = 0; }
-    if (D_0035f074) { D_0035f074->vt[1](D_0035f074); D_0035f074 = 0; }
+    if (pause_layfile) { pause_layfile->vt[1](pause_layfile); pause_layfile = 0; }
     if (pause_layout) { pause_layout->vt[4](pause_layout); pause_layout = 0; }
     if (pause_bg_sprite) { pause_bg_sprite->vt[4](pause_bg_sprite); pause_bg_sprite = 0; }
     pause_fade_end_cb = 0;
@@ -113,7 +113,7 @@ namespace n002584c8 {
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8* pause_layout asm("pause_layout");
-extern u32 D_0035f074 asm("D_0035f074");
+extern u32 pause_layfile asm("pause_layfile");
 extern u32 D_0035f080 asm("D_0035f080");
 extern u32 D_0035f084 asm("D_0035f084");
 u8* menu_alloc_caller(u32) asm("menu_alloc_caller");
@@ -140,8 +140,8 @@ void Tz__Pause__PauseThread(void) {
     YI__IMAGE_FREEZE__IMAGE_FREEZE(p + 24);  // obj_ctor_36eac8
     YI__LAYOUT__LAYOUT(p + 48);  // obj_ctor_36eae8
     pause_layout = p;
-    u32 a = func_0023f948(D_0035f074, 0);
-    Tz__Layout__create(pause_layout, 30000, a, func_0023f908(D_0035f074, 0), 0, 0);
+    u32 a = func_0023f948(pause_layfile, 0);
+    Tz__Layout__create(pause_layout, 30000, a, func_0023f908(pause_layfile, 0), 0, 0);
     Tz__Layout__setNextNum(pause_layout, -1);
     Tz__Layout__SetImageCache(pause_layout);
     Tz__Selector__SetSelectorData(D_0035f080, D_0035f084, -1);  // store_session_globals

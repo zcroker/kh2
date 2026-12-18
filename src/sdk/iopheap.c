@@ -67,14 +67,14 @@ int sceSifAllocSysMemory(int a, int b, int c)
     return D_01e38ac0_0d918;
 }
 
-/* 0030d998 u_call4_0030d998 (was src/sdk/sdk_w1055.c) */
+/* 0030d998 iopheap_rpc_free_sys_memory (was src/sdk/sdk_w1055.c) */
 extern int sceSifCallRpc_0d998(void *cd, unsigned int fno, unsigned int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp) asm("sceSifCallRpc");
 extern int D_0036617c_0d998 asm("iopheap_state");
 extern char D_01e38a80_0d998[] asm("iopheap_rpc_client");
 extern int D_01e38ac0_0d998[] asm("iopheap_rpc_recv_buf");
 extern int D_01e38b00_0d998[] asm("iopheap_rpc_send_buf");
-int u_call4_0030d998(int a) asm("_Z16u_call4_0030d998jjjj");
-int u_call4_0030d998(int a)
+int iopheap_rpc_free_sys_memory(int a) asm("_Z27iopheap_rpc_free_sys_memoryjjjj");
+int iopheap_rpc_free_sys_memory(int a)
 {
     if (D_0036617c_0d998 < 0)
         return 0;
@@ -85,7 +85,7 @@ int u_call4_0030d998(int a)
 }
 
 /* 0030da10 sceSifFreeSysMemory (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
-extern int u_call4_0030d998_0da10(int a) asm("_Z16u_call4_0030d998jjjj");
+extern int u_call4_0030d998_0da10(int a) asm("_Z27iopheap_rpc_free_sys_memoryjjjj");
 int sceSifFreeSysMemory(int a)
 {
     return u_call4_0030d998_0da10(a);

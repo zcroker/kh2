@@ -33,7 +33,7 @@
 #include "unit_00250fb8_structs.hpp"
 
 // 00250fb8 (was src/anon/batch_w256.cpp)
-extern u32 D_0035ee80_g asm("D_0035ee80");
+extern u32 D_0035ee80_g asm("cana_main_parts");
 extern u32 D_0035ee68_g asm("cana_msg_cursor");
 namespace n00250fb8 {
 struct NoTail_w256 { ~NoTail_w256() {} };
@@ -45,7 +45,7 @@ extern "C" u32 cana_msg_cursor;
 extern "C" u32 D_0035ee6c;
 extern "C" u32 D_0035ee7c;
 extern "C" u32 D_0035ee78;
-extern "C" u32 D_0035ee80;
+extern "C" u32 cana_main_parts;
 extern "C" u32 cana_new_marks;
 extern "C" u32 D_0035ee74;
 extern "C" u32 cana_top_sel;
@@ -63,7 +63,7 @@ void Tz__CANA__isExistAll(void) {
   if (call4_w256(D_0035ee6c)) return;
   if (call4_w256(D_0035ee7c)) return;
   if (call4_w256(D_0035ee78)) return;
-  if (call4_w256(D_0035ee80)) return;
+  if (call4_w256(cana_main_parts)) return;
   for (s32 i = 0; i < 4; i++) {
     if (call4_w256(cana_new_marks + i * 432)) return;
     if (call4_w256(D_0035ee74 + i * 432)) return;
@@ -134,7 +134,7 @@ void YI__LAYOUT__LAYOUT(u8*) asm("YI__LAYOUT__LAYOUT");
 // obj_ctor_36eae8
 void Tz__MenuUtil__CreateLay(u8*, s32, s32, s32, s32, s32, s32, s32, s32) asm("Tz__MenuUtil__CreateLay");
 void Tz__Layout__SetImageCache(u8*) asm("Tz__Layout__SetImageCache");
-s32 func_00252098(s32) asm("func_00252098");
+s32 cana_entry_is_open(s32) asm("cana_entry_is_open");
 void Tz__Select__Set(u32, s32, s32, s32, s32) asm("Tz__Select__Set");
 void Tz__LayMsg__create(u8*, s32, u8*, void*, void*, s32, s32, s32) asm("Tz__LayMsg__create");
 void laybase_set_field48(u8*, s32) asm("laybase_set_field48");
@@ -171,7 +171,7 @@ void Tz__CANA__Setup(void)
     Tz__Layout__SetImageCache(cana_layout);
     n = 0;
     for (i = 0; i < 4; i++) {
-        if (func_00252098(i)) {
+        if (cana_entry_is_open(i)) {
             Tz__Select__Set(cana_top_sel, 0, n, 0, 0);
             n++;
         }
@@ -323,7 +323,7 @@ void Tz__CANA__ControlMenu() {
 namespace n002515a0 {
 struct Sub { u8 pad[184]; u32 f184; void set8() { f184 |= 8; } };
 struct Sc { u8 pad[24]; Sub sub; u8 pad2[405-24-188]; u8 f405; };
-extern Sc* D_0035ee80 asm("D_0035ee80");
+extern Sc* cana_main_parts asm("cana_main_parts");
 extern s32 cana_layout asm("cana_layout");
 extern void* cana_sel asm("cana_sel");
 struct W { s32 v; };
@@ -352,9 +352,9 @@ void Tz__CANA__SetupSel(void) {
             else a[i][j] = 10;
         }
     }
-    func_0028d8c0(D_0035ee80, 30013, 2, 2, cana_layout, 7, 8, 0);
-    D_0035ee80->f405 = 1;
-    D_0035ee80->sub.set8();
+    func_0028d8c0(cana_main_parts, 30013, 2, 2, cana_layout, 7, 8, 0);
+    cana_main_parts->f405 = 1;
+    cana_main_parts->sub.set8();
     s32 save = tz_menu_priority.v;
     tz_menu_priority.v = 30014;
     for (i = 0; i < 2; i++) {
@@ -363,7 +363,7 @@ void Tz__CANA__SetupSel(void) {
         Tz__Select__SetExOffset(cana_sel, i, 0, func_0023aa78(o + 24));
         func_00139620(o);
         ((DkSpriteMessage*)o)->align_type = 2;
-        func_0028dcc0(o, D_0035ee80);
+        func_0028dcc0(o, cana_main_parts);
     }
     tz_menu_priority.v = save;
     Tz__Select__SetCurrent(cana_sel, 1, 1, 0, 2);
@@ -471,7 +471,7 @@ u32 cana_main_lay_fade_out(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002519d0 (was src/anon/batch_w15.cpp)
 namespace n002519d0 {
-extern u32 D_0035ee80 asm("D_0035ee80");
+extern u32 cana_main_parts asm("cana_main_parts");
 extern u32 cana_sel asm("cana_sel");
 u8 func_00139d78_u8(u32) asm("dk_obj2d_is_registered");
 u8 func_0028acc8(u32) asm("func_0028acc8");
@@ -479,7 +479,7 @@ u8 func_0028acc8(u32) asm("func_0028acc8");
 /*TARGET 002519d0*/
 int cana_main_parts_exist(void) asm("cana_main_parts_exist");
 int cana_main_parts_exist(void) {
-    int r = func_00139d78_u8(D_0035ee80);
+    int r = func_00139d78_u8(cana_main_parts);
     if (!r) r = func_0028acc8(cana_sel);
     return r;
 }
@@ -491,8 +491,8 @@ namespace n00251a08 {
 /*TARGET 00251a08*/
 void cana_leave_main_parts(void) asm("_Z21cana_leave_main_partsv");
 void cana_leave_main_parts(void) {
-    if (dk_obj2d_is_registered(D_0035ee80) != 0) {
-        u32 p = D_0035ee80;
+    if (dk_obj2d_is_registered(cana_main_parts) != 0) {
+        u32 p = cana_main_parts;
         u32 vt = *(u32*)p;
         ((void(*)(u32))(((u32*)vt)[5]))(p);  // vtable slot 5
     }
@@ -756,8 +756,8 @@ namespace n00252098 {
 // Returns whether small menu entry `a0` is open (from its condition flag; entry 1 is
 // inverted).
 /*TARGET 00252098*/
-u32 func_00252098(u32 a0) asm("_Z13func_00252098j");
-u32 func_00252098(u32 a0) {
+u32 cana_entry_is_open(u32 a0) asm("_Z18cana_entry_is_openj");
+u32 cana_entry_is_open(u32 a0) {
     u32 s0 = a0;
     u32 result = 1;
     u32 t = D_003725d0[a0];
@@ -773,13 +773,13 @@ u32 func_00252098(u32 a0) {
 
 // 002520f0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002520f0 {
-u32 func_00252098(u32, u32, u32, u32) asm("_Z13func_00252098jjjj");
+u32 cana_entry_is_open(u32, u32, u32, u32) asm("_Z18cana_entry_is_openjjjj");
 /*TARGET 002520f0*/
-u32 func_002520f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002520f0jjjj");
-u32 func_002520f0(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 cana_entry1_is_open(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19cana_entry1_is_openjjjj");
+u32 cana_entry1_is_open(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)0u + (1));
-    u32 (*fp_call4_00252098)(u32, u32, u32, u32) = func_00252098;
+    u32 (*fp_call4_00252098)(u32, u32, u32, u32) = cana_entry_is_open;
     r2 = fp_call4_00252098(r4, r5, r6, r7);
     return r2;
 }
@@ -787,16 +787,16 @@ u32 func_002520f0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00252110 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n00252110 {
-u32 func_002520f0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002520f0jjjjjjjj");
+u32 cana_entry1_is_open(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z19cana_entry1_is_openjjjjjjjj");
 // Converts a cursor position on the pirate map menu to an item index: positions above 0 move up by
-// one when func_002520f0() returns 0 (probably a locked entry).
+// one when cana_entry1_is_open() returns 0 (probably a locked entry).
 /*TARGET 00252110*/
 u32 cana_sel_to_item_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22cana_sel_to_item_indexjjjjjjjj");
 u32 cana_sel_to_item_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r16 = r4;
     if ((s32)r4 > 0) {
-        r2 = ((u32(*)())func_002520f0)();
+        r2 = ((u32(*)())cana_entry1_is_open)();
         r15 = (u32)((s32)r16 + (1));
         if (r2 == 0u) r16 = r15;
     }
@@ -807,16 +807,16 @@ u32 cana_sel_to_item_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 
 // 00252148 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n00252148 {
-u32 func_002520f0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002520f0jjjjjjjj");
+u32 cana_entry1_is_open(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z19cana_entry1_is_openjjjjjjjj");
 // Converts an item index on the pirate map menu back to a cursor position: indexes above 0 move
-// down by one when func_002520f0() returns 0 (probably a locked entry).
+// down by one when cana_entry1_is_open() returns 0 (probably a locked entry).
 /*TARGET 00252148*/
 u32 cana_item_to_sel_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22cana_item_to_sel_indexjjjjjjjj");
 u32 cana_item_to_sel_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r16 = r4;
     if ((s32)r4 > 0) {
-        r2 = ((u32(*)())func_002520f0)();
+        r2 = ((u32(*)())cana_entry1_is_open)();
         r15 = (u32)((s32)r16 + (-1));
         if (r2 == 0u) r16 = r15;
     }
@@ -827,13 +827,13 @@ u32 cana_item_to_sel_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 
 // 00252180 (was src/anon/auto80_199_queue.cpp)
 namespace n00252180 {
-u32 func_00252098(u32 a0) asm("_Z13func_00252098j");
+u32 cana_entry_is_open(u32 a0) asm("_Z18cana_entry_is_openj");
 // CANA menu: creates a layout sequence part when a check passes.
 /*TARGET 00252180*/
 void cana_create_seq_30003(void) asm("_Z21cana_create_seq_30003v");
 void cana_create_seq_30003(void) {
     dk_obj2d_is_registered(D_0035ee6c);
-    if (func_00252098(1) != 0) {
+    if (cana_entry_is_open(1) != 0) {
         Tz__LaySeq__create(D_0035ee6c, 30003, 1, 1, cana_layout, (u32)&D_00372608, (u32)&D_00372618, 26, 0);
         ((DkSprite*)D_0035ee6c)->field_195 = 1;
         YiSequence* a = (YiSequence*)(D_0035ee6c + 24);
@@ -855,7 +855,7 @@ extern u32 cana_layout asm("cana_layout");
 extern u8 D_00372608[] asm("D_00372608");
 extern u8 D_00372610[][8] asm("D_00372610");
 u8* func_001058e8(void) asm("func_001058e8");
-s32 func_00252098(s32) asm("func_00252098");
+s32 cana_entry_is_open(s32) asm("cana_entry_is_open");
 void Tz__LaySeq__create(Obj30*, s32, s32, s32, u32, u8*, u8*, s32, s32) asm("Tz__LaySeq__create");
 // Creates the "new" marks on the entries that are open and not yet seen.
 /*TARGET 00252208*/
@@ -864,7 +864,7 @@ void Tz__CANA__CreateNewMark(void)
 {
     u32* bits = (u32*)(func_001058e8() + 18904);
     for (s32 i = 0; i < 4; i++) {
-        if (!func_00252098(i)) continue;
+        if (!cana_entry_is_open(i)) continue;
         u32 b = i + 8;
         if (bits[b >> 5] & (1 << (b & 31))) continue;
         Tz__LaySeq__create(&cana_new_marks[i], 30012, 2, 2, cana_layout, D_00372608, D_00372610[i], 23, 0);

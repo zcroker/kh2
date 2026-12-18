@@ -325,11 +325,11 @@ void Ts__trap_obj_near_parts(Find30* f)
 
 // 002e7e28 (was an unwritten gap)
 namespace g002e7e28 {
-extern QV D_01e2bf80 asm("D_01e2bf80");
+extern QV ts_trap_result_vec asm("ts_trap_result_vec");
 void gap_002e7e28(u32* v) asm("gap_002e7e28");
 void gap_002e7e28(u32* v) {
-    D_01e2bf80 = *(QV*)((TsTrapRef*)v[0])->obj->field_8a0;
-    v[0] = (u32)&D_01e2bf80;
+    ts_trap_result_vec = *(QV*)((TsTrapRef*)v[0])->obj->field_8a0;
+    v[0] = (u32)&ts_trap_result_vec;
 }
 }  // namespace g002e7e28
 
@@ -611,12 +611,12 @@ namespace n002e8290 {
 // 0x002bb070: definition moved into src/anon/unit_002bb070.cpp
 
 void Ts__SKATEBOARDSCORE__add_count(u32, u32, f32) asm("Ts__SKATEBOARDSCORE__add_count");
-extern u32 D_003637d0 asm("D_003637d0");
+extern u32 ts_skateboard_score_instance asm("ts_skateboard_score_instance");
 struct S2e8290 { u32 a; f32 f; };
 /*TARGET 002e8290*/
 void Ts__trap_skateboardscore_add_count(S2e8290* p) asm("Ts__trap_skateboardscore_add_count");
 void Ts__trap_skateboardscore_add_count(S2e8290* p) {
-    u32 g = D_003637d0;
+    u32 g = ts_skateboard_score_instance;
     Ts__SKATEBOARDSCORE__add_count(g, p->a, p->f);
 }
 }  // namespace n002e8290
@@ -775,14 +775,14 @@ void gap_002e8508(u32* v) {
 // 002e8578 (was src/anon/batch_w31.cpp)
 namespace n002e8578 {
 void func_001d3698(void*, u32) asm("func_001d3698");
-extern u8 D_01e2bf80[] asm("D_01e2bf80");
+extern u8 ts_trap_result_vec[] asm("ts_trap_result_vec");
 // Script built-in: gets the normal of the last map hit.
 /*TARGET 002e8578*/
 void Ts__trap_bghit_get_normal(u8* p) asm("Ts__trap_bghit_get_normal");
 void Ts__trap_bghit_get_normal(u8* p) {
     u32 tmp[4] __attribute__((aligned(16)));
     func_001d3698(tmp, *(u32*)p);
-    u8* d = D_01e2bf80;
+    u8* d = ts_trap_result_vec;
     if ((u8*)tmp != d) {
         asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(tmp) : "$8", "memory");
     }
@@ -795,11 +795,11 @@ namespace g002e85c0 {
 void gap_002e85c0(u32* v) asm("gap_002e85c0");
 struct Gap2e85c0V { u8 p0[20]; u32 f_14; };
 void gap_002e85c0(u32* v) { v[0] = ~((Gap2e85c0V*)v[0])->f_14 != 0; }
-extern QV D_01e2bf80 asm("D_01e2bf80");
+extern QV ts_trap_result_vec asm("ts_trap_result_vec");
 void gap_002e85d8(u32* v) asm("gap_002e85d8");
 void gap_002e85d8(u32* v) {
-    D_01e2bf80 = *(QV*)v[0];
-    v[0] = (u32)&D_01e2bf80;
+    ts_trap_result_vec = *(QV*)v[0];
+    v[0] = (u32)&ts_trap_result_vec;
 }
 }  // namespace g002e85c0
 
@@ -972,7 +972,7 @@ static inline f32 Normalize2e87e0(V2e87e0* v)
 }
 struct M2e87e0 { V2e87e0 r[4]; V2e87e0 t; };
 struct A2e87e0 { V2e87e0* dir; V2e87e0* up; };
-extern V2e87e0 D_01e2bf80 asm("D_01e2bf80");
+extern V2e87e0 ts_trap_result_vec asm("ts_trap_result_vec");
 void func_0011b6a8_2e87e0(M2e87e0*) asm("fmatrix_set_identity");
 void fmatrix_to_euler_nearest(M2e87e0*, V2e87e0*) asm("fmatrix_to_euler_nearest");
 // Script trap helper: builds an orientation from a direction and up vector and turns it
@@ -1005,9 +1005,9 @@ void func_002e87e0(A2e87e0* a)
     r1 = Cross2e87e0(r2, m.r[0]);
     Normalize2e87e0(&r1);
     r1.w = 0.0f;
-    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(&D_01e2bf80) : "memory");
-    fmatrix_to_euler_nearest(&m, &D_01e2bf80);
-    a->dir = &D_01e2bf80;
+    asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(&ts_trap_result_vec) : "memory");
+    fmatrix_to_euler_nearest(&m, &ts_trap_result_vec);
+    a->dir = &ts_trap_result_vec;
 }
 }  // namespace n002e87e0
 

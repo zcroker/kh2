@@ -103,7 +103,7 @@ static inline void ryjAssert(const char* e, const char* f, s32 l) {
     printf(str_ppp_part_file_line_fmt, f, l);  // device_vprintf_va
     asm volatile("break");
 }
-void func_001e8558(void*, s32) asm("func_001e8558");
+void ppp_manager_run_frame(void*, s32) asm("ppp_manager_run_frame");
 void ppp_mng_run_handlers_slot24(void*) asm("ppp_mng_run_handlers_slot24");
 extern s32 ppp_stop asm("ppp_stop");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
@@ -115,7 +115,7 @@ s32 pppRunPart(PppMng* p, void* b) asm("pppRunPart");
 s32 pppRunPart(PppMng* p, void* b) {
     s32 v, nv;
     if (!p) ryjAssert(str_assert_mng_nonnull, str_ppppart_c, 1000);
-    func_001e8558(p, (s32)b);
+    ppp_manager_run_frame(p, (s32)b);
     ppp_mng_run_handlers_slot24(p);
     if (ppp_stop != 0 || (ppp_part_mng->flags & 0xff0000ff00ULL)) return 0;
     v = p->time;

@@ -36,8 +36,8 @@ extern f32 D_004573e0 asm("D_004573e0");
 extern f32 D_004573e4 asm("D_004573e4");
 extern f32 D_004573e8 asm("D_004573e8");
 extern f32 D_004573ec asm("D_004573ec");
-extern f32 D_004573f0 asm("D_004573f0");
-extern f32 D_004573f4 asm("D_004573f4");
+extern f32 dk_objcamera_subj_pitch_min asm("dk_objcamera_subj_pitch_min");
+extern f32 dk_objcamera_subj_pitch_max asm("dk_objcamera_subj_pitch_max");
 extern f32 D_004573f8[4][6] asm("D_004573f8");
 extern u8 dk_obj_camera_instance[] asm("dk_obj_camera_instance");
 void dk__ObjCamera__clearState(u8*) asm("dk__ObjCamera__clearState");
@@ -56,8 +56,8 @@ void func_00141100_ii(s32 kind, s32 id)
     W1625_INIT(D_004573e4, 0.00017453290638513863f);
     W1625_INIT(D_004573e8, 0.05235987529158592f);
     W1625_INIT(D_004573ec, 0.05235987529158592f);
-    W1625_INIT(D_004573f0, -1.221730351448059f);
-    W1625_INIT(D_004573f4, 1.221730351448059f);
+    W1625_INIT(dk_objcamera_subj_pitch_min, -1.221730351448059f);
+    W1625_INIT(dk_objcamera_subj_pitch_max, 1.221730351448059f);
     if (id == 0xffff && kind == 1) {
         D_004573f8[0][0] = 1.5f;
         D_004573f8[0][1] = 420.0f;

@@ -34,7 +34,7 @@ namespace n001aaa08 {
 struct W1963Res { u32 f0; u32 f4; u32 data; };
 struct W1963Ent { u8 pad[0x13]; u8 b13; u8 pad2[8]; u32 d1c; };
 extern W1963Ent D_01c6cc60[6] asm("D_01c6cc60");
-extern u32 D_01c6cec0 asm("D_01c6cec0");
+extern u32 ys_font_sequence asm("ys_font_sequence");
 extern u32 D_01c6cec4 asm("D_01c6cec4");
 extern s32 D_00350a30 asm("D_00350a30");
 extern char* D_00350a28 asm("D_00350a28");
@@ -69,7 +69,7 @@ void YS__FONT__Init(void)
     e[4].d1c = v;
     e[3].d1c = v;
     D_01c6cec4 = bar_find_named(h, 2, TAG(D_0036d750), 0)->data;
-    D_01c6cec0 = bar_find_nth(h, 25, 0)->data;
+    ys_font_sequence = bar_find_nth(h, 25, 0)->data;
     if (func_00105c30() == 1 || func_00105c30() == 8) f = 1;
     if ((u8)f == 0) {
         D_01c6cc60[5].b13 = 24;
@@ -91,7 +91,7 @@ void func_00168328(char*, u32) asm("func_00168328");
 u8* bar_find_nth(u32, u32, u32) asm("bar_find_nth");
 void gs_load_image_sync(u32, u32, u32, u32, u32, u32) asm("gs_load_image_sync");
 void func_00170c00(u32) asm("func_00170c00");
-extern const char* D_00350a2c asm("D_00350a2c");
+extern const char* ys_font_texture_path_fmt asm("ys_font_texture_path_fmt");
 extern u32 region_data_language asm("region_data_language");
 // Loads the font texture file for the current language and uploads its three images to
 // fixed spots in GS memory, then frees the load buffer.
@@ -100,7 +100,7 @@ void YS__FONT__InitTexture(void) {
     char path[48];
     u32 h;
     u32 p;
-    sprintf(path, D_00350a2c, region_data_language);
+    sprintf(path, ys_font_texture_path_fmt, region_data_language);
     h = YS__CACHE_BUFF__FixAlloc(0x80000);                   
     func_00168328(path, h);
     p = ((BarEntry*)bar_find_nth(h, 36, 0))->data;                         

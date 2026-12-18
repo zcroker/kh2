@@ -53,7 +53,7 @@ struct W1786A1fb { u8 pad[0xc]; s32* p; };
 void pppKeLnsLpDraw(u8*, s32, void*) asm("pppKeLnsLpDraw");
 void W1786_wtarget(W1786Vn*, void*, W1786Vn*) asm("_Z17sceVu0ApplyMatrixjjjj");
 void sceVu0ScaleVector(void*, W1786Vn*, f32) asm("sceVu0ScaleVector");
-void func_001faea8(void*, s32, s32) asm("func_001faea8");
+void fullscreen_sprite_effect_draw(void*, s32, s32) asm("fullscreen_sprite_effect_draw");
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
 // Draws the looping lens flare effect part, then places its glow at the part's projected
 // screen position.
@@ -69,7 +69,7 @@ void pppKeLnsLpTDraw(u8* a0, s32 a1, W1786A1fb* a2) {
     v.x = 0; v.y = 0; v.z = 0; v.w = one;
     W1786_wtarget(&v, ppp_cur_pobj + 0x50, &v);
     sceVu0ScaleVector(pb, &v, one / v.w);
-    func_001faea8(pa, 0, 0);
+    fullscreen_sprite_effect_draw(pa, 0, 0);
 }
 }  // namespace n001fb3c8
 

@@ -666,7 +666,7 @@ void Jiminy::DrawSelector(Select*, s32, s32) {
 
 // 00296ed0 (was src/tozawa/jm_report.cpp)
 namespace Tz { // method 00296ed0
-extern u16 D_00374770[] asm("D_00374770");
+extern u16 jm_report_help_msg_ids[] asm("jm_report_help_msg_ids");
 extern u32 jiminy_list_sel asm("jiminy_list_sel");
 // Journal report page: draws the help message for the selected list entry, or message
 // 18751 in mode 1.
@@ -680,7 +680,7 @@ void JmReport::DrawUpdate(Select*, s32, s32) {
     v0 = GetData(jiminy_list_sel);
     v0 = GetIndex(v0);
     v0 <<= 1;
-    v0 = (u32)(((u8*)D_00374770) + v0);
+    v0 = (u32)(((u8*)jm_report_help_msg_ids) + v0);
     a0 = *(u16*)v0;
     goto call;
 special:

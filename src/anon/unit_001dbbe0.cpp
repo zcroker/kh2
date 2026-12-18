@@ -54,7 +54,7 @@ extern u32 ys_player;
 extern f32 dk_vsync_func_frame_time;  // frame time
 extern u32 rand_state;  // random seed
 
-static kn::FVector D_01d5bab0;
+static kn::FVector ys_crowdeffect_player_pos;
 f32 D_00352ad0 = 0.0f;
 
 struct Owner1dbc58 {
@@ -97,7 +97,7 @@ Obj1dbc58::Obj1dbc58(u32 a1, const kn::FVector& p, u8* d) {
 extern "C" {
 
 void YS__CROWDEFFECT__PreExec(void) {
-    if (YS__OBJ__is_exist(ys_player)) D_01d5bab0 = *YS__OBJ__get_pos(ys_player);
+    if (YS__OBJ__is_exist(ys_player)) ys_crowdeffect_player_pos = *YS__OBJ__get_pos(ys_player);
     D_00352ad0 -= dk_vsync_func_frame_time;
 }
 

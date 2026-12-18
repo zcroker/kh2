@@ -322,7 +322,7 @@ void func_0015aef0(u32 a0) {
 
 // ---- 0x0015af30 (gap, written here)
 namespace n0015af30 {
-extern s32 D_0034aa98 asm("D_0034aa98");
-extern "C" void func_0015af30(void) { D_0034aa98--; }
+extern s32 dk_billboard_disable_reason_count asm("dk_billboard_disable_reason_count");
+extern "C" void func_0015af30(void) { dk_billboard_disable_reason_count--; }
 }
 

@@ -241,7 +241,7 @@ s32 func_00269508(s32) asm("func_00269508");
 void func_0028dac8(u32, s32) asm("func_0028dac8");
 s32 func_0028be58(u32) asm("func_0028be58");
 void func_0028bdb8(u32) asm("func_0028bdb8");
-extern E6 D_00373798[] asm("D_00373798");
+extern E6 cm_equip_type_table[] asm("cm_equip_type_table");
 extern E6 D_003737c8[] asm("D_003737c8");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 // Fades out the two equipment list columns, using the entry numbers for the current
@@ -254,7 +254,7 @@ void Tz__CmEquip__FadeOutList(void) {
     u32 t = m - 5;
     if (t < 5) {
         s32 i = func_00269508(func_002570a0(2));
-        func_0028dac8(p, D_00373798[i].b);
+        func_0028dac8(p, cm_equip_type_table[i].b);
         func_0028dac8(p + 0xb350, D_003737c8[i].b);
     } else {
         func_0028dac8(p, 0xe5);
@@ -309,7 +309,7 @@ s32 Tz__CmEquip__isExistList(void) {
 namespace n00269fc0 {
 struct E6 { s16 a, b, c; };
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
-extern E6 D_00373798[] asm("D_00373798");
+extern E6 cm_equip_type_table[] asm("cm_equip_type_table");
 u8* func_00257770(void) asm("func_00257770");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 func_002570a0(s32) asm("func_002570a0");
@@ -325,7 +325,7 @@ s32 Tz__CmEquip__isBaseLoop(void)
     s32 k = func_00287bc0();
     if (o && dk_obj2d_is_registered(o)) {
         s32 v = 228;
-        if (k != 2) v = D_00373798[func_00269508(func_002570a0(2))].c;
+        if (k != 2) v = cm_equip_type_table[func_00269508(func_002570a0(2))].c;
         r = ((DkSprite*)o)->anim == v;
     }
     return r;
@@ -342,7 +342,7 @@ s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 s32 func_0028be58(u32) asm("func_0028be58");
 void func_0028bd60(u32) asm("func_0028bd60");
-extern E6 D_00373798[] asm("D_00373798");
+extern E6 cm_equip_type_table[] asm("cm_equip_type_table");
 extern E6 D_003737c8[] asm("D_003737c8");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 static inline void set_0026a060(u8* q, s32 v) {
@@ -360,7 +360,7 @@ void Tz__CmEquip__SetLoopList(void) {
         a = 0xe4; b = 0x120;
     } else {
         s32 i = func_00269508(func_002570a0(2));
-        a = D_00373798[i].c;
+        a = cm_equip_type_table[i].c;
         b = D_003737c8[i].c;
     }
     if (p) set_0026a060(p, a);

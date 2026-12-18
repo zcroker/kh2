@@ -37,28 +37,28 @@ struct Target : SeqTask { s32 f408; u8 pad[28]; Target(u8* tv) : SeqTask(tv) { f
 struct Sub416 { u8 b[416]; Sub416() { func_002361a0(this); } };
 struct TargetB : SeqTask { u8 pad408[8]; u8 sub[416]; TargetB(u8* tv) : SeqTask(tv) { vt = dk_billboard_place_vtable; func_002361a0(sub); } };
 struct TargetS : Task { u8 pad[12]; TargetS(u8* tv) : Task(tv) { vt = dk_billboard_place_m_vtable; } };
-extern u32 D_0034aaac asm("D_0034aaac");
-extern s32 D_0034aa98 asm("D_0034aa98");
+extern u32 dk_billboard_mapfile asm("dk_billboard_mapfile");
+extern s32 dk_billboard_disable_reason_count asm("dk_billboard_disable_reason_count");
 extern List* D_0034aaa0 asm("D_0034aaa0");
-extern Target* D_0034aa9c asm("D_0034aa9c");
-extern TargetB* D_0034aaa4 asm("D_0034aaa4");
+extern Target* dk_billboard_disable_reason asm("dk_billboard_disable_reason");
+extern TargetB* dk_billboard_place asm("dk_billboard_place");
 extern TargetS* D_0034aaa8 asm("D_0034aaa8");
 // Billboard (target marker) system init: allocates the list and target objects, choosing
 // the big target sprite when the map file has the needed data.
 void dk__BILLBOARD__init(u32 a0, u32, u32, u32) asm("dk__BILLBOARD__init");
 void dk__BILLBOARD__init(u32 a0, u32, u32, u32) {
-    D_0034aaac = a0;
-    D_0034aa98 = 0;
+    dk_billboard_mapfile = a0;
+    dk_billboard_disable_reason_count = 0;
     D_0034aaa0 = new List;
     u8* tv = dk_obj2d_vtable;
     u8* tv2;
     Target* t9 = new Target(tv2 = tv);
-    D_0034aa9c = t9;
+    dk_billboard_disable_reason = t9;
     s32 i; for (i = 0; i != 1; i++) {
         s32 a = mapfile_get_bar24_data(a0);
         s32 b = mapfile_get_bar25_data(a0);
         if (!a || !b) D_0034aaa8 = new TargetS(tv2);
-        else { TargetB* t = new TargetB(tv2); D_0034aaa4 = t; }
+        else { TargetB* t = new TargetB(tv2); dk_billboard_place = t; }
     }
 }
 }

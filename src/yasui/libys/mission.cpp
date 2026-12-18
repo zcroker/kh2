@@ -67,7 +67,7 @@ void mission_end_gameover(void);
 u32 func_001bc090(u32);
 u32 YS__SIGNAL_HOOK__Search(s32, u32);
 s32 func_00181500(u32);
-s32 func_001bb7f8(void);
+s32 mission_end_signal_waiting(void);
 void dk__Timer__end(void);
 void func_001d6c58(void);
 void func_001c11a8(s32);
@@ -282,7 +282,7 @@ void func_001bb768(void) {
     *(u32*)&MISSION_W->field_a0.field_14 = 2;
     YS__MISSION_CAMERA__start(&MISSION_W->field_a0, MISSION_W->field_c, 0);
     YS__MISSION__PostEnd();
-    if (func_001bb7f8()) {
+    if (mission_end_signal_waiting()) {
         *(u32*)&MISSION_W->complete_id = 8;
         *(u32*)&MISSION_W->complete_arg = -1;
         mission_set_state_4(MISSION_W);
@@ -292,7 +292,7 @@ void func_001bb768(void) {
 }
 
 // Returns 1 if a mission is running and its end signal is waiting (or a field is set).
-s32 func_001bb7f8(void) {
+s32 mission_end_signal_waiting(void) {
     s32 r = 0;
     if (func_001bb4a0() && (signal_hook_exists(8, -1) || ys_mission_current->field_a0.field_c)) r = 1;
     return r;

@@ -419,7 +419,7 @@ struct Elem7cf0 {
 };
 extern Elem7cf0* mumi_new_marks asm("mumi_new_marks");
 extern u8 D_0035ed68 asm("D_0035ed68");
-extern u8 D_0035ed69 asm("D_0035ed69");
+extern u8 mumi_new_mark_bits asm("mumi_new_mark_bits");
 void func_00287b18(s32, s32) asm("func_00287b18");
 s32 Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
 void select_init_with_tables(s32, s32, s32) asm("select_init_with_tables");
@@ -452,7 +452,7 @@ void Tz__MUMI__Init(void) {
     mumi_help_msg = p;
     D_0035ed68 = 0;
     mumi_new_marks = new (dk_obj2d_heap->al) Elem7cf0[3];
-    D_0035ed69 = 0;
+    mumi_new_mark_bits = 0;
     Tz__MenuCursor__SetPri(30026, -1);
     TASK_MANAGER__create_thread(func_00103eb0()->f4, 0, 2000, func_00247ff0, 4096);
 }

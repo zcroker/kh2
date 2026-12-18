@@ -981,16 +981,16 @@ void dk__Obj2D__init(G139f38* arg) {
 // ---- 0013a178 from src/anon/batch_w47.cpp
 namespace n0013a178 {
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
-extern s32 D_003b8b40[4] asm("D_003b8b40");
+extern s32 dk_obj2d_get2dpos_result[4] asm("dk_obj2d_get2dpos_result");
 // Projects a 3D point with the matrix to integer 2D screen coordinates.
 s32* dk__Obj2D__get2DPos(Vec4* v, Vec4* m) asm("dk__Obj2D__get2DPos");
 s32* dk__Obj2D__get2DPos(Vec4* v, Vec4* m) {             
-    s32* d = D_003b8b40;
+    s32* d = dk_obj2d_get2dpos_result;
     asm volatile("lqc2 $vf4,0(%1)\n\tlqc2 $vf5,16(%1)\n\tlqc2 $vf6,32(%1)\n\tlqc2 $vf7,48(%1)\n\tlqc2 $vf8,0(%2)\n\t"
         "vmulax.wxyz ACC,$vf4,$vf8x\n\tvmadday.wxyz ACC,$vf5,$vf8y\n\tvmaddaz.wxyz ACC,$vf6,$vf8z\n\tvmaddw.wxyz $vf12,$vf7,$vf8w\n\t"
         "vdiv Q,$vf0w,$vf12w\n\tvwaitq\n\tvmulq.wxyz $vf12,$vf12,Q\n\tvftoi0.wxyz $vf13,$vf12\n\tsqc2 $vf13,0(%0)"
         : : "r"(d), "r"(m), "r"(v) : "memory");
-    D_003b8b40[0] -= 1792;
+    dk_obj2d_get2dpos_result[0] -= 1792;
     d[1] -= 1840;
     return d;
 }

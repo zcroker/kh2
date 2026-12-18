@@ -60,7 +60,7 @@ extern u32 ys_status_flags asm("ys_status_flags");
 void func_001c9770() asm("func_001c9770");
 void sheet_apply_max_drive() asm("sheet_apply_max_drive");
 s32 func_001a1658_x8414(s32, s32) asm("YS__SHEET__AllocPart");
-void func_001adb80(s32, s32) asm("func_001adb80");
+void sheet_max_mp_and_add_hp(s32, s32) asm("sheet_max_mp_and_add_hp");
 void func_001a17c8_x8416(s32) asm("YS__SHEET__Free");
 // Recovery of kind `n` (probably save points and events): depending on `n` calls func_001c9770
 // (probably the HP/MP refill) and/or fills the drive gauge, some kinds only when a flag in
@@ -95,7 +95,7 @@ void YS__RECOV__Exec(s32 n) {
     }
     for (i = 1; i < 16; i++) {
         s32 o = func_001a1658_x8414(i, -1);
-        func_001adb80(n, o);
+        sheet_max_mp_and_add_hp(n, o);
         func_001a17c8_x8416(o);
     }
 }
@@ -108,8 +108,8 @@ u8 ys_max_mp_1adb80(void*, bool) asm("_ZN2YS5SHEET6max_mpEb");
 u8 func_001a1910_u8(void*, s32, s32) asm("YS__SHEET___add_hp");
 // Calls ys_max_mp_1adb80 on the sheet, then func_001a1910 with its field b (probably refills MP
 // and then HP).
-u8 func_001adb80(void* a0, S1adb80* a1) asm("func_001adb80");
-u8 func_001adb80(void* a0, S1adb80* a1) {
+u8 sheet_max_mp_and_add_hp(void* a0, S1adb80* a1) asm("sheet_max_mp_and_add_hp");
+u8 sheet_max_mp_and_add_hp(void* a0, S1adb80* a1) {
     ys_max_mp_1adb80(a1, 0);
     s32 b = a1->b;
     return func_001a1910_u8(a1, b, 0);
@@ -210,10 +210,10 @@ extern s32 kh2_img_path asm("kh2_img_path");
 extern s32 ovl_idx_path asm("ovl_idx_path");
 extern s32 ovl_img_path asm("ovl_img_path");
 extern char str_idx_name_fmt[] asm("str_idx_name_fmt");
-extern Ent1ad D_01c6cf00[4] asm("D_01c6cf00");
+extern Ent1ad ys_idx_stream_slots[4] asm("ys_idx_stream_slots");
 extern s32* D_01c6cfb0 asm("D_01c6cfb0");
 extern s32* D_01c6cfb4 asm("D_01c6cfb4");
-extern u32 D_01c6cfb8 asm("D_01c6cfb8");
+extern u32 ys_gumi_idx_table asm("ys_gumi_idx_table");
 extern s32 D_01c6cfc0[] asm("D_01c6cfc0");
 extern u8 D_01c94000[] asm("D_01c94000");
 // Loads the disc file index (IDX): finds and reads the index file from the disc with
@@ -239,12 +239,12 @@ void idx_load(s32 arg0) {
         sz = u.info.size;
         cd_search_file_retry((Info1ad*)D_01c94000, kh2_img_path);
         add_offset_to_entries(D_01c6cfb4, sz, D_01c94000);
-        for (s32 i = 0; i < 4; i++) D_01c6cf00[i].v = 0;
-        D_01c6cfb8 = 0;
+        for (s32 i = 0; i < 4; i++) ys_idx_stream_slots[i].v = 0;
+        ys_gumi_idx_table = 0;
     } else {
         sprintf(u.buf, str_idx_name_fmt, func_00105ee8(arg0));
-        D_01c6cfb8 = ((u32)D_01c6cfb4 + *D_01c6cfb4 * 16 + 0x43) & ~0x3f;
-        YS__FILE__ReadBack(u.buf, D_01c6cfb8, add_offset_to_entries, D_01c94000);
+        ys_gumi_idx_table = ((u32)D_01c6cfb4 + *D_01c6cfb4 * 16 + 0x43) & ~0x3f;
+        YS__FILE__ReadBack(u.buf, ys_gumi_idx_table, add_offset_to_entries, D_01c94000);
     }
 }
 }  // namespace n001adcf8
@@ -252,14 +252,14 @@ void idx_load(s32 arg0) {
 // ---- 001adea8 from src/anon/auto80_199_queue.cpp
 namespace n001adea8 {
 extern u32* D_01c6cfb4 asm("D_01c6cfb4");
-extern u32 D_01c6cfb8 asm("D_01c6cfb8");
+extern u32 ys_gumi_idx_table asm("ys_gumi_idx_table");
 // Loads the group index file (000gumi.idx) into memory after the main index.
 void idx_load_gumi() asm("_Z13idx_load_gumiv");
 void idx_load_gumi() {
     u32* p = D_01c6cfb4;
     u32 n = p[0];
     u32 v = ((u32)p + (n << 4) + 67) & (u32)-64;
-    D_01c6cfb8 = v;
+    ys_gumi_idx_table = v;
     return YS__FILE__ReadBack((u32)str_000gumi_idx, v, (u32)D_001adc08, (u32)D_01c94000);
 }
 }  // namespace n001adea8
@@ -267,7 +267,7 @@ void idx_load_gumi() {
 // ---- 001adf00 from src/anon/batch_w100.cpp
 namespace n001adf00 {
 struct Ent17 { u32 f0; union { u32 flags; struct { u16 lo; u16 h6; }; }; u32 id; u32 dst; };
-extern u8 D_00350ca0[] asm("D_00350ca0");
+extern u8 ys_idx_cd_read_mode[] asm("ys_idx_cd_read_mode");
 extern u32 idx_cd_error asm("idx_cd_error");
 Ent17* idx_find_entry(u32) asm("idx_find_entry");
 s32 sceCdDiskReady(s32) asm("sceCdDiskReady");
@@ -286,7 +286,7 @@ u32 idx_read_file(u32 key, u32 buf) {
     Ent17* e = idx_find_entry(key);
     if (!e) return 0;
     for (;;) {
-        if (sceCdDiskReady(1) != 2 || sceCdRead(e->id, (e->h6 & 0x3fff) + 1, buf, D_00350ca0) != 1) {
+        if (sceCdDiskReady(1) != 2 || sceCdRead(e->id, (e->h6 & 0x3fff) + 1, buf, ys_idx_cd_read_mode) != 1) {
             to_306698_arg10();
             continue;
         }
@@ -338,8 +338,8 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-extern u8 D_00350ca8[] asm("D_00350ca8");
-extern u8 D_00350ca0[] asm("D_00350ca0");
+extern u8 ys_idx_cd_stream_read_mode[] asm("ys_idx_cd_stream_read_mode");
+extern u8 ys_idx_cd_read_mode[] asm("ys_idx_cd_read_mode");
 extern s32 idx_cd_error asm("idx_cd_error");
 U1ada38IdxEntry* idx_find_entry(u32) asm("idx_find_entry");
 s32 filename_is_stream(u32) asm("filename_is_stream");
@@ -357,7 +357,7 @@ u32 idx_read_sectors(u32 fileId, u32 buf, u32 sectorOfs, u16 sectorCount)
 {
     U1ada38IdxEntry* h = idx_find_entry(fileId);
     if (!h) return 0;
-    u8* tbl = filename_is_stream(fileId) ? D_00350ca8 : D_00350ca0;
+    u8* tbl = filename_is_stream(fileId) ? ys_idx_cd_stream_read_mode : ys_idx_cd_read_mode;
     for (;;) {
         if (sceCdDiskReady(1) != 2 || sceCdRead(h->sector + sectorOfs, sectorCount, buf, tbl) != 1) {
             to_306698_arg10();
@@ -510,7 +510,7 @@ Ent13* idx_table_find(Tbl13* t, u32 name)
 namespace n001ae460 {
 extern u32 D_01c6cfb0 asm("D_01c6cfb0");
 extern u32 D_01c6cfb4 asm("D_01c6cfb4");
-extern u32 D_01c6cfb8 asm("D_01c6cfb8");
+extern u32 ys_gumi_idx_table asm("ys_gumi_idx_table");
 // Finds a file entry by id in the three file index tables (first match wins).
 u32 idx_find_entry(u32 fileIdArg) asm("_Z14idx_find_entryj");
 u32 idx_find_entry(u32 fileIdArg) {
@@ -519,7 +519,7 @@ u32 idx_find_entry(u32 fileIdArg) {
     if (result == 0) {
         result = idx_table_find(D_01c6cfb4, fileId);
         if (result == 0) {
-            result = idx_table_find(D_01c6cfb8, fileId);
+            result = idx_table_find(ys_gumi_idx_table, fileId);
         }
     }
     return result;
@@ -541,13 +541,13 @@ void to_306698_arg10(void) asm("to_306698_arg10");
 void cd_sync_wait(void) asm("cd_sync_wait");
 s32 sceCdGetError(void) asm("sceCdGetError");
 void cd_break_and_sync(void) asm("cd_break_and_sync");
-extern u8 D_00350ca0[] asm("D_00350ca0");
+extern u8 ys_idx_cd_read_mode[] asm("ys_idx_cd_read_mode");
 extern s32 idx_cd_error asm("idx_cd_error");
 // Reads sectors from the disc, retrying on every error until the read succeeds.
 void cd_read_retry(u32 a, u32 b, void* c) asm("cd_read_retry");
 void cd_read_retry(u32 a, u32 b, void* c) {
     for (;;) {
-        if (sceCdDiskReady(1) != 2 || sceCdRead(a, b, c, D_00350ca0) != 1) {
+        if (sceCdDiskReady(1) != 2 || sceCdRead(a, b, c, ys_idx_cd_read_mode) != 1) {
             to_306698_arg10();
             continue;
         }
@@ -629,7 +629,7 @@ struct B { A* a; s32 p; s32 q; s32 r; u8 pad[28]; };
 struct R { u8 pad[8]; s32 m8; s32 m12; };
 }
 extern w1805_a::A D_0034d800[] asm("D_0034d800");
-extern w1805_a::B D_01c6cf00[] asm("D_01c6cf00");
+extern w1805_a::B ys_idx_stream_slots[] asm("ys_idx_stream_slots");
 w1805_a::R* idx_find_entry() asm("idx_find_entry");
 // Opens an IDX stream: takes a free stream slot and a free buffer slot, links them, and
 // sets their size and start sector from the file's IDX entry. Returns the stream.
@@ -639,10 +639,10 @@ w1805_a::A* idx_stream_open() {
     int i;
     for (i = 0; i < 4; i++) if (!D_0034d800[i].b) break;
     int j;
-    for (j = 0; j < 4; j++) if (!D_01c6cf00[j].a) break;
+    for (j = 0; j < 4; j++) if (!ys_idx_stream_slots[j].a) break;
     R* r = idx_find_entry();
     A* a = &D_0034d800[i];
-    B* b = &D_01c6cf00[j];
+    B* b = &ys_idx_stream_slots[j];
     a->x = 0;
     a->y = b->r = r->m12;
     a->b = b;
@@ -656,15 +656,15 @@ w1805_a::A* idx_stream_open() {
 // ---- 001ae788 from src/anon/batch_w1670.cpp
 namespace n001ae788 {
 struct E2c_1c6cf00 { s32 a; u8 pad[0x28]; };
-extern E2c_1c6cf00 D_01c6cf00[4] asm("D_01c6cf00");
+extern E2c_1c6cf00 ys_idx_stream_slots[4] asm("ys_idx_stream_slots");
 // Closes a file stream and frees its slot.
 void idx_stream_close(U1ada38CdFile* p) asm("idx_stream_close");
 void idx_stream_close(U1ada38CdFile* p) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        if (D_01c6cf00[i].a == (s32)p) break;
+        if (ys_idx_stream_slots[i].a == (s32)p) break;
     }
-    D_01c6cf00[i].a = 0;
+    ys_idx_stream_slots[i].a = 0;
     p->entry = 0;
 }
 }  // namespace n001ae788
@@ -679,7 +679,7 @@ void to_306698_arg10(void) asm("to_306698_arg10");
 void cd_sync_wait(void) asm("cd_sync_wait");
 s32 sceCdGetError(void) asm("sceCdGetError");
 void cd_break_and_sync(void) asm("cd_break_and_sync");
-extern u8 D_00350ca8 asm("D_00350ca8");
+extern u8 ys_idx_cd_stream_read_mode asm("ys_idx_cd_stream_read_mode");
 extern s32 idx_cd_error asm("idx_cd_error");
 // Reads `size` bytes from an IDX stream into `buf` with a blocking CD read (retrying on
 // errors) and advances the stream's sector and position. Returns `size`.
@@ -688,7 +688,7 @@ u32 idx_read_sync(S1ae* s, u8* buf, u32 size) {
     u32 n = (size + 2047) >> 11;
     u32* sec = &s->entry->sector;
     for (;;) {
-        if (sceCdDiskReady(1) != 2 || sceCdRead(*sec, n, buf, &D_00350ca8) != 1) {
+        if (sceCdDiskReady(1) != 2 || sceCdRead(*sec, n, buf, &ys_idx_cd_stream_read_mode) != 1) {
             to_306698_arg10();
             continue;
         }
@@ -707,7 +707,7 @@ u32 idx_read_sync(S1ae* s, u8* buf, u32 size) {
 namespace n001ae8d8 {
 struct Rd { u32 a; u32 obj; u32 buf; u32 size; u32 e; };
 extern Rd cd_idx_read_req asm("cd_idx_read_req");
-extern u8 D_00350ca8[] asm("D_00350ca8");
+extern u8 ys_idx_cd_stream_read_mode[] asm("ys_idx_cd_stream_read_mode");
 s32 sceCdDiskReady(s32) asm("sceCdDiskReady");
 s32 sceCdRead(u32, u32, u32, u8*) asm("sceCdRead");
 void to_306698_arg10(void) asm("to_306698_arg10");
@@ -724,7 +724,7 @@ void idx_read_async(U1ada38CdFile* p, u32 buf, u32 size, u32 a, u32 e)
     cd_idx_read_req.e = e;
     u32 n = (size + 2047) >> 11;
     for (;;) {
-        if (sceCdDiskReady(1) == 2 && sceCdRead(*f, n, buf, D_00350ca8) == 1) break;
+        if (sceCdDiskReady(1) == 2 && sceCdRead(*f, n, buf, ys_idx_cd_stream_read_mode) == 1) break;
         to_306698_arg10();
     }
 }
@@ -1281,7 +1281,7 @@ void func_00170888(s32) asm("func_00170888");
 s32 YS__SACRIFICE__IsExec(void) asm("YS__SACRIFICE__IsExec");
 s32 request_pool_block64(s32) asm("request_pool_block64");
 void Tz__CampMenu__StartSelector(s32, void*) asm("Tz__CampMenu__StartSelector");
-void func_001af778(W2024d_St*) asm("func_001af778");
+void gameover_load_motion(W2024d_St*) asm("gameover_load_motion");
 void dk__BGM__Continue(void) asm("dk__BGM__Continue");
 void YS__MICKEY__Start(void) asm("YS__MICKEY__Start");
 // Per-frame game over sequence: keeps the player on the ground, checks for revival
@@ -1334,7 +1334,7 @@ s32 YS__GAMEOVER__exec(W2024d_St* self) {
             Tz__CampMenu__StartSelector(request_pool_block64(10), self->f14);
         } else {
             if (YS__CACHE_BUFF__IsFlushing() != 0) break;
-            func_001af778(self);
+            gameover_load_motion(self);
             Tz__CampMenu__StartSelector(self->f10, self->f30);
         }
         self->step++;
@@ -1358,7 +1358,7 @@ void func_0014aa58(void*, s32, s32) asm("func_0014aa58");
 void dbuf_clear_image_buffer(void) asm("dbuf_clear_image_buffer");
 void func_001af8d8(YsGameOver*) asm("func_001af8d8");
 void func_00170888(s32) asm("func_00170888");
-void func_001af778(YsGameOver*) asm("func_001af778");
+void gameover_load_motion(YsGameOver*) asm("gameover_load_motion");
 void func_00253480(s32, YsGameOverSub*) asm("func_00253480");
 // Game over load callback: event 9 waits for the file and sets state 7; event 8 resets
 // volume and image buffer, sets up the menu and starts its layout, then stores the event
@@ -1375,7 +1375,7 @@ void func_001af638(s32 ev, s32 arg) {
         dbuf_clear_image_buffer();
         func_001af8d8(ys_gameover_instance);
         func_00170888(arg);
-        func_001af778(ys_gameover_instance);
+        gameover_load_motion(ys_gameover_instance);
         func_00253480(ys_gameover_instance->pool_block, &ys_gameover_instance->s2);
         ys_gameover_instance->state = ev;
         break;
@@ -1415,8 +1415,8 @@ extern void* D_00350dec asm("D_00350dec");
 void* func_001708f8(void*, s32) asm("func_001708f8");
 void* YS__GAMEOVER__get_motion(void*, void*) asm("YS__GAMEOVER__get_motion");
 struct Obj1af { u8 pad[4]; void* a; u8 pad2[40]; void* b; void* c; };
-void func_001af778(Obj1af* o) asm("func_001af778");
-void func_001af778(Obj1af* o) {
+void gameover_load_motion(Obj1af* o) asm("gameover_load_motion");
+void gameover_load_motion(Obj1af* o) {
     o->a = func_001708f8(D_00350dec, -1);
     o->c = YS__GAMEOVER__get_motion(o, o->b);
 }

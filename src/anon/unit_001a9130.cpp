@@ -583,7 +583,7 @@ u32 YS__MESSAGEDRAW__AlignDrawPos(S1a9*, u32) asm("YS__MESSAGEDRAW__AlignDrawPos
 u32 YS__MESSAGE__get_line_length(u8*) asm("YS__MESSAGE__get_line_length");
 void font_packet_alloc(T1a9*, u32) asm("font_packet_alloc");
 u8* YS__MESSAGEDRAW__draw_line(S1a9*, T1a9*, u8*) asm("YS__MESSAGEDRAW__draw_line");
-void func_001aa980(T1a9*) asm("func_001aa980");
+void gif_packet_write_tag_and_close(T1a9*) asm("gif_packet_write_tag_and_close");
 void cache_buff_handle_release(void*) asm("cache_buff_handle_release");
 // Draws a message text at (`x`, `y`): sets up the draw environment and alignment,
 // allocates the font packet and draws each line.
@@ -611,7 +611,7 @@ void wt_001a9ae8(S1a9* self, s32 x, s32 y, u32 z) {
     do {
         font_packet_alloc(&t, YS__MESSAGE__get_line_length(it));
         it = YS__MESSAGEDRAW__draw_line(self, &t, it);
-        func_001aa980(&t);
+        gif_packet_write_tag_and_close(&t);
     } while (it);
     cache_buff_handle_release(t.sub);
 }

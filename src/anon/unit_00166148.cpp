@@ -10,7 +10,7 @@
 extern "C" {
 struct LoadImage166148 { u8 data[96]; };
 struct Hdr166148 { u8 pad0[8]; u32 size; u16 off; u8 pad1[4]; u8 clutFmt; u8 format; u16 w; u16 h; };
-extern LoadImage166148 D_0034c7b0[2];
+extern LoadImage166148 gs_load_image_packets[2];
 s32 ceil_log2(u16);
 s32 sceGsSetDefLoadImage(LoadImage166148*, s16, s16, s16, s16, s16, s16, s16);
 void func_003058a0(s32);
@@ -74,16 +74,16 @@ u64 dk__Tim2__loadImage(u8* img, s32 tbp, s32 cbp)
         break;
     }
     if (h->size > 32767) {
-        sceGsSetDefLoadImage(&D_0034c7b0[1], tbp, xbw, xpsm, 0, 0, xw, xh >> 1);
+        sceGsSetDefLoadImage(&gs_load_image_packets[1], tbp, xbw, xpsm, 0, 0, xw, xh >> 1);
         func_003058a0(0);
-        sceGsExecLoadImage(&D_0034c7b0[1], data);
-        sceGsSetDefLoadImage(&D_0034c7b0[0], tbp, xbw, xpsm, 0, xh >> 1, xw, xh >> 1);
+        sceGsExecLoadImage(&gs_load_image_packets[1], data);
+        sceGsSetDefLoadImage(&gs_load_image_packets[0], tbp, xbw, xpsm, 0, xh >> 1, xw, xh >> 1);
         func_003058a0(0);
-        sceGsExecLoadImage(&D_0034c7b0[0], data + (h->size >> 1));
+        sceGsExecLoadImage(&gs_load_image_packets[0], data + (h->size >> 1));
     } else {
-        sceGsSetDefLoadImage(&D_0034c7b0[0], tbp, xbw, xpsm, 0, 0, xw, xh);
+        sceGsSetDefLoadImage(&gs_load_image_packets[0], tbp, xbw, xpsm, 0, 0, xw, xh);
         func_003058a0(0);
-        sceGsExecLoadImage(&D_0034c7b0[0], data);
+        sceGsExecLoadImage(&gs_load_image_packets[0], data);
     }
     if ((u32)(psm - 19) < 2) {
         s32 cw, ch;
@@ -93,9 +93,9 @@ case 1: break;
 case 0x20: break;
         }
         if (psm == 20) { cw = 8; ch = 2; } else { cw = 16; ch = 16; }
-        sceGsSetDefLoadImage(&D_0034c7b0[1], cbp, 0, 0, 0, 0, cw, ch);
+        sceGsSetDefLoadImage(&gs_load_image_packets[1], cbp, 0, 0, 0, 0, cw, ch);
         func_003058a0(0);
-        sceGsExecLoadImage(&D_0034c7b0[1], pix);
+        sceGsExecLoadImage(&gs_load_image_packets[1], pix);
     }
     return (u64)tbp | ((u64)tbw << 14) | ((u64)psm << 20) | ((u64)tw << 26) | ((u64)th << 30) |
            ((u64)tcc << 34) | ((u64)0 << 35) | ((u64)cbp << 37) | ((u64)cpsm << 51) | ((u64)0 << 55) | ((u64)0 << 56) | ((u64)1 << 61);

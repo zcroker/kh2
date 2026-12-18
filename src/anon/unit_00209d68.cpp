@@ -94,7 +94,7 @@ void pppRyjDrawDrawMatrixWorldDtt(u8* p, u32 a1, PppCmd* r) {
 namespace n00209e80 {
 void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
 // memcpy16
-extern u32 D_00354bc0 asm("D_00354bc0");
+extern u32 ppp_part_pos asm("ppp_part_pos");
 extern u32 ppp_part_scale asm("ppp_part_scale");
 // Particle draw program: copies the world matrix and part scale into the particle's work area.
 /*TARGET 00209e80*/
@@ -102,7 +102,7 @@ void pppRyjDrawMatrixWorldDttFrCon(u8* a, PppCmd* b) asm("pppRyjDrawMatrixWorldD
 void pppRyjDrawMatrixWorldDttFrCon(u8* a, PppCmd* b) {
     NoTail g;
     u8* s = a + b->offs[1];
-    sceVu0CopyVector(s + 224, &D_00354bc0);  // memcpy16
+    sceVu0CopyVector(s + 224, &ppp_part_pos);  // memcpy16
     sceVu0CopyVector(s + 240, &ppp_part_scale);  // memcpy16
 }
 }  // namespace n00209e80

@@ -68,7 +68,7 @@ namespace n0013ef90 {
 u32 func_0013ef90(u32 a0) asm("_Z13func_0013ef90j");
 u32 func_0013ef90(u32 a0) {
     func_0014df88(a0);
-    if ((D_00348704 & 0x40000000) == 0) {
+    if ((dk_jump_effect_type & 0x40000000) == 0) {
         func_0014e0d8(216);
     } else {
         func_0014e098();
@@ -116,7 +116,7 @@ void DbgSMenu::SignalCall() {}
 
 // ---- 0013f050 from src/anon/batch_w53.cpp
 namespace n0013f050 {
-extern s32 D_00348704 asm("D_00348704");
+extern s32 dk_jump_effect_type asm("dk_jump_effect_type");
 void dk__JumpEffect__out(void) asm("dk__JumpEffect__out");
 void dk__KeyHoleJumpEffect__out(void) asm("dk__KeyHoleJumpEffect__out");
 void dk__FadeBlackJumpEffect__out(void) asm("dk__FadeBlackJumpEffect__out");
@@ -126,10 +126,10 @@ void dk__StopJumpEffect__out(void) asm("dk__StopJumpEffect__out");
 void dk__JumpEffect__outByType(s32 a) asm("dk__JumpEffect__outByType");
 void dk__JumpEffect__outByType(s32 a) {
     if (a < 0) {
-        D_00348704 = a & 0x7fffffff;
+        dk_jump_effect_type = a & 0x7fffffff;
         return;
     }
-    D_00348704 = a;
+    dk_jump_effect_type = a;
     a &= 0x3fffffff;
     if (a == 1) goto L1;
     if (a == 0) goto L0;
@@ -153,7 +153,7 @@ namespace n0013f0d0 {
 s32 YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void func_0013f030(void) asm("func_0013f030");
 void func_0013f048(void) asm("func_0013f048");
-extern u32 D_00348704 asm("D_00348704");
+extern u32 dk_jump_effect_type asm("dk_jump_effect_type");
 void dk__JumpEffect__in(void) asm("dk__JumpEffect__in");
 void dk__KeyHoleJumpEffect__in(void) asm("dk__KeyHoleJumpEffect__in");
 void dk__FadeBlackJumpEffect__in(void) asm("dk__FadeBlackJumpEffect__in");
@@ -167,7 +167,7 @@ void dk__JumpEffect__inByType(void) {
         func_0013f048();
         return;
     }
-    switch (D_00348704 & 0x3fffffff) {
+    switch (dk_jump_effect_type & 0x3fffffff) {
     case 1: dk__JumpEffect__in(); break;
     case 0: dk__KeyHoleJumpEffect__in(); break;
     case 2: dk__FadeBlackJumpEffect__in(); break;

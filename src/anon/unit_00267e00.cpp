@@ -81,7 +81,7 @@ s32 func_00269508(s32) asm("func_00269508");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void cmtutorial_start(s32, s32) asm("cmtutorial_start");
-s32 func_0026b200(void) asm("func_0026b200");
+s32 cmequip_count_equippable(void) asm("cmequip_count_equippable");
 void cmequip_setup_yes_no_confirm(void) asm("cmequip_setup_yes_no_confirm");
 void Tz__CmEquip__CtrlAutoConfirm(void) asm("Tz__CmEquip__CtrlAutoConfirm");
 void Tz__CmEquip__UpdateTopList(void) asm("Tz__CmEquip__UpdateTopList");
@@ -194,7 +194,7 @@ void Tz__CmEquip__SetupEquip(void)
             break;
         }
         case -6:
-            if (func_0026b200()) {
+            if (cmequip_count_equippable()) {
                 cmequip_setup_yes_no_confirm();
                 func_00287bd0(3, 0);
             } else {

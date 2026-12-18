@@ -29,7 +29,7 @@
 // ---- 0011a260 gap: C2 copy of the ctor after it
 namespace n0011a260 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_003477d8 asm("D_003477d8");
+extern u8 kn_peterpan_action_table asm("kn_peterpan_action_table");
 extern u8 kn_peterpan_vtable asm("kn_peterpan_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Peter Pan party AI constructor (second copy): builds the base friend personality and
@@ -38,7 +38,7 @@ u32 func_0011a260(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 u32 func_0011a260(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 friendPersonality = a0;
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 action_tbl = (u32)&D_003477d8;
+    u32 action_tbl = (u32)&kn_peterpan_action_table;
     u32 r14 = (u32)&D_00340000;
     ((volatile KnFriendPersonality*)friendPersonality)->action_tbl = action_tbl;
     r14 = (u32)&kn_peterpan_vtable;
@@ -51,7 +51,7 @@ u32 func_0011a260(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // ---- 0011a2a8 from src/anon/tiny_auto80_solver.cpp
 namespace n0011a2a8 {
 extern u8 D_00340000 asm("D_00340000");
-extern u8 D_003477d8 asm("D_003477d8");
+extern u8 kn_peterpan_action_table asm("kn_peterpan_action_table");
 extern u8 kn_peterpan_vtable asm("kn_peterpan_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Peter Pan party AI constructor: builds the base friend personality and sets Peter
@@ -60,7 +60,7 @@ u32 kn__Peterpan__Peterpan(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 u32 kn__Peterpan__Peterpan(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 friendPersonality = a0;
     u32 result = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 action_tbl = (u32)&D_003477d8;
+    u32 action_tbl = (u32)&kn_peterpan_action_table;
     u32 r14 = (u32)&D_00340000;
     ((volatile KnFriendPersonality*)friendPersonality)->action_tbl = action_tbl;
     r14 = (u32)&kn_peterpan_vtable;

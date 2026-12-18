@@ -280,8 +280,8 @@ struct W3868Line { W3868V o, d; };
 struct W3868Poly { W3868V* v[4]; s32 n; };
 extern s8 D_004f41a0 asm("D_004f41a0");
 extern W3868V D_004f41b0 asm("D_004f41b0");
-extern const s32 D_0034c780[] asm("D_0034c780");
-extern const s32 D_0034c790[] asm("D_0034c790");
+extern const s32 polygon_tri_edge_indices[] asm("polygon_tri_edge_indices");
+extern const s32 polygon_quad_edge_indices[] asm("polygon_quad_edge_indices");
 void func_001656b8(void) asm("func_001656b8");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 static inline __attribute__((always_inline)) bool W3868InBox(const W3868V& p, const W3868V& lo, const W3868V& hi) {
@@ -307,7 +307,7 @@ s32 poly_closest_edge_point(void* self, W3868Poly* p, W3868V* c, W3868V* out, W3
     W3868V bufB[4];
     s32 cnt = 0;
     s32 n = p->n;
-    const s32* next = n == 3 ? D_0034c780 : D_0034c790;
+    const s32* next = n == 3 ? polygon_tri_edge_indices : polygon_quad_edge_indices;
     s32 i;
     for (i = 0; i < n; i++) {
         W3868V* pa = p->v[i];

@@ -10,12 +10,12 @@
 
 /* ---- 0x308730 */
 typedef struct { int a, b, c; } E;
-extern E *D_01e357e4;
-extern E *D_01e357ec;
+extern E *sif_sys_cmd_handlers;
+extern E *sif_usr_cmd_handlers;
 void sceSifRemoveCmdHandler(int x)
 {
-    if (x < 0) D_01e357e4[x & 0x7fffffff].a = 0;
-    else D_01e357ec[x].a = 0;
+    if (x < 0) sif_sys_cmd_handlers[x & 0x7fffffff].a = 0;
+    else sif_usr_cmd_handlers[x].a = 0;
 }
 
 /* ---- 0x308780 */

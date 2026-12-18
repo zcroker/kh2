@@ -58,14 +58,14 @@ extern u32 ys_mission_current;
 extern u8 D_0032da20;
 extern u32 D_0032b91c;
 extern u8 saveflag_bits;
-extern u8 D_0032fae4;
+extern u8 ys_mission_flag_bits;
 extern u8 ys_worldflag_bits;
 extern u8 kn_vu1draw_fog_color;
 extern u32 dk_obj2d_heap;
 extern u8 D_00347d18;
 extern u32 D_00347e08;
 extern u8 kn_model_vtable;
-extern u8 D_003486f0;
+extern u8 dk_ft4_base_vtable;
 extern u8 dk_sprite_vtable;
 extern u8 dk_obj2d_vtable;
 extern u32 ys_cache_buff_list;
@@ -198,7 +198,7 @@ void YS__OBJ__stop(u32 a0);  // 0x0016c568: definition moved into src/anon/unit_
 // 001878e8: moved to src/anon/unit_00185d10.cpp
 
 // 00187e20: moved to src/anon/unit_00185d10.cpp
-u32 func_00187e20(u32 a0);
+u32 act_owner_has_battle_flag_40000(u32 a0);
 
 // 0018c8b8: moved to src/yasui/libys/damage.cpp
 

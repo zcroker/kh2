@@ -1097,13 +1097,13 @@ void YS__PLAYER_COMMAND__hide(u8* p) {
 
 // ---- 001bdcd0 from src/anon/batch_w59.cpp
 namespace n001bdcd0 {
-u32 func_001819c0(u32) asm("func_001819c0");
+u32 progress_flags_allow_2071_8193(u32) asm("progress_flags_allow_2071_8193");
 u32 func_001bd590(u32) asm("func_001bd590");
 // Returns 1 if a command is not allowed or is blocked.
 u32 field_command_is_blocked(u32 a) asm("field_command_is_blocked");
 u32 field_command_is_blocked(u32 a) {
     u32 r = 0;
-    if (!func_001819c0(a) || func_001bd590(a)) r = 1;
+    if (!progress_flags_allow_2071_8193(a) || func_001bd590(a)) r = 1;
     return r;
 }
 }  // namespace n001bdcd0
@@ -1554,8 +1554,8 @@ s32 PC_is_override_top(W22PC*) asm("_ZN2YS14PLAYER_COMMAND15is_override_topEv");
 void Menu_clear(W22Menu*) asm("_ZN2YS12COMMAND_MENU5clearEv");
 s32 Summon_GetMode() asm("_ZN2YS6SUMMON7GetModeEv");
 s32 Summon_GetCurrent() asm("_ZN2YS6SUMMON10GetCurrentEv");
-s32 func_001819c0() asm("func_001819c0");
-s32 func_00181a18() asm("func_00181a18");
+s32 progress_flags_allow_2071_8193() asm("progress_flags_allow_2071_8193");
+s32 progress_flags_allow_2071_8216() asm("progress_flags_allow_2071_8216");
 void YS__PLAYER_COMMAND__make_override_menu(W22PC*, W22Menu*) asm("YS__PLAYER_COMMAND__make_override_menu");
 void YS__FIELD_COMMAND__make_genie_form(W22PC*) asm("YS__FIELD_COMMAND__make_genie_form");
 void command_menu_add_first_command(W22PC*, W22Menu*) asm("command_menu_add_first_command");
@@ -1578,9 +1578,9 @@ void YS__FIELD_COMMAND__make_top_b(W22PC* p)
         YS__FIELD_COMMAND__make_genie_form(p);
         YS__COMMAND_MENU__add(m, 0x25d, 0, 1);
     } else {
-        YS__COMMAND_MENU__add(m, func_001819c0() ? 0x49 : 0x68, 0, 1);
+        YS__COMMAND_MENU__add(m, progress_flags_allow_2071_8193() ? 0x49 : 0x68, 0, 1);
     }
-    YS__COMMAND_MENU__add(m, func_00181a18() ? 0x51 : 0x68, 0, 1);
+    YS__COMMAND_MENU__add(m, progress_flags_allow_2071_8216() ? 0x51 : 0x68, 0, 1);
 }
 }  // namespace n001be778
 

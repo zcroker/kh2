@@ -483,8 +483,8 @@ u32 target_record_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 // ---- 00190908 from src/anon/tiny_wrappers_more.cpp
 namespace n00190908 {
 u32 target_record_set(u32, u32, u32, u32) asm("_Z17target_record_setjjjj");
-u32 func_00190908(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00190908jjjj");
-u32 func_00190908(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 target_record_set_from_target(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29target_record_set_from_targetjjjj");
+u32 target_record_set_from_target(u32 a0, u32 a1, u32 a2, u32 a3) {
     return target_record_set(a0, a1, ((u32)((YS::TARGET*)a1)->m_id), a3);
 }
 }  // namespace n00190908

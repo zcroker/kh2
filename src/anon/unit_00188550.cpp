@@ -71,7 +71,7 @@ void func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
 struct S188 { u32 a; u32 b; u32 c; };
 extern S188 ys_act_shout_list[] asm("ys_act_shout_list");
 extern u32 D_01c60bc0 asm("D_01c60bc0");
-extern u32 D_00351214 asm("D_00351214");
+extern u32 ys_task_manager asm("ys_task_manager");
 void YS__ACT__ExecTask(void) asm("YS__ACT__ExecTask");
 
 }
@@ -83,7 +83,7 @@ void YS__ACT__Init(void) asm("YS__ACT__Init");
 void YS__ACT__Init(void) {
     for (int i = 0; i < 64; i++) ys_act_shout_list[i].a = 0;
     D_01c60bc0 = 0;
-    func_00102788(D_00351214, 0, 0, YS__ACT__ExecTask);
+    func_00102788(ys_task_manager, 0, 0, YS__ACT__ExecTask);
 }
 }
 
@@ -132,7 +132,7 @@ namespace src4 {
 
 
 struct B156 { u8 p[140]; u32 table; u8 pad_0x90[8]; s32 field_98; u32 bit:1; };  // YS::ACT (YsAct) with flags_9c bit 0
-u32 func_00187e20(void) asm("func_00187e20");
+u32 act_owner_has_battle_flag_40000(void) asm("act_owner_has_battle_flag_40000");
 u32 YS__ACT__is_damage_motion(void*) asm("YS__ACT__is_damage_motion");
 
 }
@@ -147,7 +147,7 @@ u32 YS__ACT__can_control(B156* t) {
     if (t->table) {
         u8 b = t->bit;
         if (!b) {
-            if (!func_00187e20()) {
+            if (!act_owner_has_battle_flag_40000()) {
                 if (t->field_98 >= 300 || !YS__ACT__is_damage_motion(t)) r = 1;
             }
         }

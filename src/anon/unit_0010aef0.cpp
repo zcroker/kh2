@@ -57,12 +57,12 @@ void unit_0010aef0__static_init_and_destroy(int a0, int a1) {
         // initializer expanded by store_constructor).
         asm volatile(
             "lui $15, %%hi(D_003a8e90)\n\t"
-            "lui $13, %%hi(D_003a8ea0)\n\t"
+            "lui $13, %%hi(kn_vu1draw_texture_packets)\n\t"
             "lw $14, %%lo(D_003a8e90)($15)\n\t"
-            "sd $0, %%lo(D_003a8ea0)($13)\n\t"
+            "sd $0, %%lo(kn_vu1draw_texture_packets)($13)\n\t"
             "lui $15, %%hi(D_003a8e94)\n\t"
             "lw $12, %%lo(D_003a8e94)($15)\n\t"
-            "addiu $13, $13, %%lo(D_003a8ea0)\n\t"
+            "addiu $13, $13, %%lo(kn_vu1draw_texture_packets)\n\t"
             "sw $14, 12($13)\n\t"
             "lui $15, %%hi(D_003a8e98)\n\t"
             "sw $12, 20($13)\n\t"

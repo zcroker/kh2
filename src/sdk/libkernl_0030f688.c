@@ -201,12 +201,12 @@ void timer_alarm_insert(N *n)
 
 /* ---- 0x30fc28 */
 typedef struct Lnk { struct Lnk *next; struct Lnk *prev; } Lnk;
-extern Lnk *D_00367130;
+extern Lnk *timer_alarm_list_head;
 Lnk* timer_alarm_unlink(Lnk *n)
 {
     Lnk *nx = n->next;
     if (n->prev) n->prev->next = nx;
-    else D_00367130 = nx;
+    else timer_alarm_list_head = nx;
     if (nx) nx->prev = n->prev;
     n->prev = 0;
     return nx;

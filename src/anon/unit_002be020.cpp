@@ -668,7 +668,7 @@ u32 worldmap__Manager__read(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 
 // ---- 002bea88 from src/anon/batch_w230.cpp
 namespace n002bea88 {
-extern u8 D_00361898 asm("D_00361898");
+extern u8 worldmap_manager_active asm("worldmap_manager_active");
 struct W230Z { char p[0x4c]; f32 f; };
 extern W230Z* ys_pref_player asm("ys_pref_player");
 void func_002be6f0(void) asm("func_002be6f0");
@@ -686,7 +686,7 @@ void worldmap__Event__create(int) asm("worldmap__Event__create");
 // and the world map event.
 void worldmap__Manager__initialize(void) asm("worldmap__Manager__initialize");
 void worldmap__Manager__initialize(void) {
-  D_00361898 = 1;
+  worldmap_manager_active = 1;
   f32 k = 4.0f;
   func_002be6f0();
   YS__DARKNESS__Init();
@@ -714,16 +714,16 @@ void worldmap__Manager__exit() {
         fn(v0);
     }
     dk__WM_COMMON__exit();
-    D_00361898 = 0;
+    worldmap_manager_active = 0;
 }
 }  // namespace n002beb28
 
 // ---- 002beb80 gap
 namespace n002beb80 {
-extern u8 D_00361898 asm("D_00361898");
+extern u8 worldmap_manager_active asm("worldmap_manager_active");
 u8 func_002beb80(void) asm("func_002beb80");
 u8 func_002beb80(void) {
-    return D_00361898;
+    return worldmap_manager_active;
 }
 }  // namespace n002beb80
 

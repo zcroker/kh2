@@ -207,7 +207,7 @@ namespace n001b6d00 {
 
 // --- 001b6d00
 extern YsChangeForm* ys_changeform_instance asm("ys_changeform_instance");
-extern u32 D_00351214 asm("D_00351214");
+extern u32 ys_task_manager asm("ys_task_manager");
 void to_1025f8(u32, u32) asm("to_1025f8");
 /*TARGET 001b6d00*/
 // to_1025f8
@@ -215,7 +215,7 @@ void YS__CHANGEFORM__End(void) asm("YS__CHANGEFORM__End");
 // to_1025f8
 void YS__CHANGEFORM__End(void) {
     if (ys_changeform_instance) {
-        to_1025f8(D_00351214, ys_changeform_instance->task);  // to_1025f8
+        to_1025f8(ys_task_manager, ys_changeform_instance->task);  // to_1025f8
         ys_changeform_instance = 0;
     }
 }
@@ -1155,7 +1155,7 @@ namespace n001b7f88 {
 // 001b1928: YS::LIGHT::Create, moved to src/anon/unit_001b14d8.cpp
 
 // ---------------------------------------------------------------------------
-extern u8 D_003511c0 asm("D_003511c0");
+extern u8 qwbuf_sync_pending asm("qwbuf_sync_pending");
 extern u32 qwbuf_base asm("qwbuf_base");
 extern u32 qwbuf_cur asm("qwbuf_cur");
 void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
@@ -1163,11 +1163,11 @@ void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 /*TARGET 001b7f88*/
 void qwbuf_sync_reset(void) asm("qwbuf_sync_reset");
 void qwbuf_sync_reset(void) {
-    if (D_003511c0) {
+    if (qwbuf_sync_pending) {
         sceGsSyncPath(0, 0);
         qwbuf_cur = qwbuf_base;
     }
-    D_003511c0 = 0;
+    qwbuf_sync_pending = 0;
 }
 }  // namespace n001b7f88
 
@@ -1229,7 +1229,7 @@ namespace n001b80d8 {
 // 0x001ae308: definition moved into src/anon/unit_001ada38.cpp
 
 extern u8 qwbuf_on_spr asm("qwbuf_on_spr");
-extern u8 D_003511c0 asm("D_003511c0");
+extern u8 qwbuf_sync_pending asm("qwbuf_sync_pending");
 struct Pkt15 { u64* start; u32 pad; u8* cur; };
 s32 check_two_globals(Pkt15*) asm("check_two_globals");
 u32 sceDmaGetChan(s32) asm("sceDmaGetChan");
@@ -1258,7 +1258,7 @@ void gif_packet_close(Pkt15* p)
     }
     if (check_two_globals(p)) {
         sceDmaSend(sceDmaGetChan(2), p->start);
-        D_003511c0 = 1;
+        qwbuf_sync_pending = 1;
     } else {
         func_003058a0(0);
         sceDmaSend(sceDmaGetChan(2), p->start);

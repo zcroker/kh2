@@ -5,7 +5,7 @@
 extern "C" {
 const char* region_language;                        // language
 const char* region_data_language;                        // voice language
-const char* D_0033caf8 = "\\SYSTEM.CNF;1";
+const char* region_system_cnf_path = "\\SYSTEM.CNF;1";
 s32 region_mode;                                // region (1-8)
 const char* region_language_codes[8] = { "jp", "us", "uk", "it", "sp", "gr", "fr", "fm" };
 const char* region_product_codes[8][3] = {
@@ -44,7 +44,7 @@ void Detect(void) {
     u32 info[12];
     u8 buf[2048];
     s32 i;
-    cd_search_file_retry(info, D_0033caf8);
+    cd_search_file_retry(info, region_system_cnf_path);
     cd_read_retry(info[0], (info[1] + 2047) >> 11, buf);
     for (i = 1; i < 9; i++) {
         if (strncmp(buf + 16, GetProductCode(i)[0], 4) == 0 &&

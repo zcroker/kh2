@@ -120,19 +120,19 @@ void kn__Vif1__setGsRegisterPacket(u32, u64);
 
 u32 kn__Vif1__releasePacketBuffer(...);
 
-extern u32 D_0033cc64;
+extern u32 kn_vu1draw_packet_buffer;
 
-extern u32 D_0033cc6c;
+extern u32 kn_vu1draw_draw_queue_slots;
 
-extern u32 D_0033cc70;
+extern u32 kn_vu1draw_shadow_queue;
 
-extern u32 D_0033cc68;
+extern u32 kn_vu1draw_shadow_queue_count;
 
-extern u32 D_00340ea8;
+extern u32 kn_draw_bump_alloc_ptr;
 
 void kn__Vif1__addFlushTag();
 
-extern u8 D_0033cc84;
+extern u8 kn_vu1draw_callback_list;
 
 void YS__FRIEND___OVR__destroy(void*);
 
@@ -276,9 +276,9 @@ void sceDmaSend(u32 a0, u32 a1);
 
 void poll_timer_status(void);
 
-extern u32 D_0032a780;
+extern u32 kn_vif1_reset_packet;
 
-extern u32 D_00347cac;
+extern u32 kn_vif1_dma_chan;
 
 extern u8 kn_vif1_busy;
 
@@ -444,9 +444,9 @@ void dk__Obj2D__setLocalPause(u32 a0);
 
 extern u32 D_003486a0;
 
-extern u32 D_003486a4;
+extern u32 dk_lockon_pool;
 
-extern u32 D_00348704;
+extern u32 dk_jump_effect_type;
 
 u32 func_0014df88(u32);
 
@@ -878,7 +878,7 @@ u32 ys_cache_all_priority_high();
 
 void YS__CACHE_BUFF__FlushCompaction();
 
-extern u8 D_0034dcac;
+extern u8 ys_cache_buff_flush_request;
 
 u32 YS__CACHE_BUFF__SearchByName(...);
 
@@ -1505,7 +1505,7 @@ void YS__CHANGEFORM__dtor(u32 a0);
 
 void YS__SACRIFICE__return_all();
 
-extern u32 D_00350448;
+extern u32 ys_blur_work;
 
 extern u8 D_00351eb8;
 
@@ -1588,7 +1588,7 @@ extern u32 D_00351210;
 
 extern u32 ys_control_off_bits;
 
-extern u32 D_00351214;
+extern u32 ys_task_manager;
 
 extern u8 D_001b92d0;
 
@@ -2660,7 +2660,7 @@ extern u8 D_00371c98;
 
 extern u8 D_00371ca0;
 
-void func_00199718(void* a0, u32 a1, s32 a2);
+void area_jump_target_build(void* a0, u32 a1, s32 a2);
 
 void AREA__MapJump(void* a0, u32 a1, u32 a2, u32 a3, u32 a4);
 
@@ -2728,7 +2728,7 @@ void Tz__LMMU__Draw(void);
 
 extern u32 lmmu_top_sel;
 
-extern u8 D_00372438[];
+extern u8 lmmu_item_menu_flags[];
 
 u32 func_002891e8(...);
 
@@ -2740,7 +2740,7 @@ u32 Tz__CANA__Control(void);
 
 void Tz__CANA__Draw(void);
 
-extern u32 D_0035ee80;
+extern u32 cana_main_parts;
 
 extern u32 cana_sel;
 
@@ -2762,7 +2762,7 @@ extern u32 D_00372608;
 
 extern u32 D_00372618;
 
-u32 func_00252098(u32 a0);
+u32 cana_entry_is_open(u32 a0);
 
 void Tz__LaySeq__create(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7, u32 a8);
 
@@ -3270,9 +3270,9 @@ void Tz__LaySeqMess__SetLayNum(u32 a0, u32 a1);
 
 void Tz__LaySeqMess__SetSeqNum(u32 a0, u32 a1);
 
-extern u16 D_0035f0c8[3];
+extern u16 cmenu_help_lay_seq_a[3];
 
-extern u16 D_0035f0d0[5];
+extern u16 cmenu_help_lay_seq_b[5];
 
 
 void func_00263ea0(u32 a0);
@@ -3412,13 +3412,13 @@ struct ObjE340 {
 
 };
 
-extern ObjE340* D_0035f108;
+extern ObjE340* selector_menu_obj;
 
 static inline void call_f5(ObjE340* obj) {
     obj->vtbl->f5(obj);
 }
 
-extern u32 D_0035f124;
+extern u32 selector_help_gra;
 
 u32 Tz__CmGra__GetData(u32 a0, u32 a1);
 
@@ -3448,7 +3448,7 @@ extern u32 jiminy_scroll_bar;
 
 void Tz__Jiminy__LeaveSeqTbl();
 
-extern u32 D_0035f140;
+extern u32 jiminy_wm_flags;
 
 void jiminy_message_init_once();
 
@@ -3500,7 +3500,7 @@ void cmtop_leave_list_objs();
 
 void cmability_leave_list_sub_win();
 
-extern s16 D_00373e30[];
+extern s16 cm_ability_type_table[];
 
 u32 Tz__CmAbility__Cur2AbiltyType();
 
@@ -3512,7 +3512,7 @@ u32 cmtop_any_obj_exists(void);
 
 extern s8* cm_config_work;
 
-extern u8 D_00373f10;
+extern u8 cm_config_option_table;
 
 u32 func_0028af88(u32);
 
@@ -3553,7 +3553,7 @@ void Tz__Layout__SetImageCache(u32);
 
 void Tz__GumiPause__GetAdviceInfo(void);
 
-void func_0027f4a8(void);
+void gumi_game_over_build_menu(void);
 
 void MENU__pauseExit(void);
 
@@ -3601,7 +3601,7 @@ void Tz__GumiGameOver__Draw(void);
 
 extern u32 party_info_entry_ids;
 
-u32 func_00281340(u32);
+u32 party_member_has_item_stock(u32);
 
 u32 func_00281388(u32);
 
@@ -3617,7 +3617,7 @@ extern u8 D_0035f299;
 
 extern u32 D_0035f274;
 
-extern u32 D_0035f28c;
+extern u32 cm_item_help_sprite;
 
 extern s16 D_0035f2a2;
 
@@ -3646,7 +3646,7 @@ extern S00282ec0 D_00374230[];
 
 extern u32 cm_tutorial_work;
 
-extern u32 D_0035f2b4;
+extern u32 cm_tutorial_state;
 
 u32 cmtutorial_make_gra_name(u32, s32);
 
@@ -3718,7 +3718,7 @@ void clear_global_flag_return_m1(void);
 
 void Tz__MenuBase__SavePadExit(void);
 
-extern u32 D_0035f334;
+extern u32 menu_basic_layfile;
 
 extern u32 menu_basic_image_freeze;
 
@@ -4107,7 +4107,7 @@ void func_00290a60(u32);
 
 extern u32 jm_info_init;
 
-extern u32 D_0035f574;
+extern u32 jm_info_data_file;
 
 extern u32 D_0035f578;
 
@@ -4127,9 +4127,9 @@ u32 func_00296da8(u32);
 
 void func_00276c50(u32, u32);
 
-extern u16 D_00374770[];
+extern u16 jm_report_help_msg_ids[];
 
-extern u32 D_0035f598;
+extern u32 jm_album_id_list;
 
 extern u32 jm_album_layfile;
 
@@ -4170,7 +4170,7 @@ void Panel_createSecondActive(void);
 
 extern u32 D_0035f5c0;
 
-extern u32 D_0034b278;
+extern u32 dk_glow_panel_allocator;
 
 extern u32 D_0034b27c;
 
@@ -4380,7 +4380,7 @@ u32 func_002bf2f8();
 
 void dk__WM_COMMON__exit();
 
-extern u8 D_00361898;
+extern u8 worldmap_manager_active;
 
 void YI__LAYOUT__dtor(void*);
 
@@ -4422,7 +4422,7 @@ void Tz__MenuCursor__Init(u32, u32);
 
 extern "C" void func_00274ee8(u32) asm("_ZN2Tz6Jiminy6WMInitEP9ALLOCATOR");
 
-extern u32 D_00361c08;
+extern u32 menu_allocator_buffer;
 
 u32 func_002c3240(u32, u32);
 
@@ -4506,7 +4506,7 @@ void dk__WM_OBJ__hide_obj(u32);
 
 void dk__WM_OBJ__show_obj(u32);
 
-extern u8 D_00361e70;
+extern u8 dk_wm_gumi_part_table;
 
 void Ti__Path__dtor_delete(u32);
 
@@ -4622,7 +4622,7 @@ u32 skateboard_nop(u32 a0);
 
 void Ts__skateboard_motion_change(u32 a0, u32 a1, u32 a2, f32 a3);
 
-extern u32 D_003637d0;
+extern u32 ts_skateboard_score_instance;
 
 void Ts__ACTION_SKATEBOARD__TrickMotionPush(u32 a0, u32 a1, f32 a2);
 

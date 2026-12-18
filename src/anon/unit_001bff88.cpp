@@ -30,7 +30,7 @@
 namespace n001bff88 {
 struct W212P { u32 a, b; void clr() { this->a = 0; this->b = 0; } };
 extern u32 ys_attack_check_slot_bits[8] asm("ys_attack_check_slot_bits");
-extern u32 D_01d49348 asm("D_01d49348");
+extern u32 ys_attack_check_last_id asm("ys_attack_check_last_id");
 extern u32 ys_attack_check_combo_group asm("ys_attack_check_combo_group");
 extern W212P ys_attack_check_list asm("ys_attack_check_list");
 // Attack check init: clears the slots and resets the attack id counter and list.
@@ -38,7 +38,7 @@ void YS__ATTACK_CHECK__Init() asm("YS__ATTACK_CHECK__Init");
 void YS__ATTACK_CHECK__Init() {
     for (s32 i = 7; i >= 0; i--) ys_attack_check_slot_bits[7 - i] = 0;
     ys_attack_check_combo_group = 256;
-    D_01d49348 = 0;
+    ys_attack_check_last_id = 0;
     ys_attack_check_list.clr();
 }
 }  // namespace n001bff88
@@ -46,14 +46,14 @@ void YS__ATTACK_CHECK__Init() {
 // ---- 001bffd8 from src/anon/batch_w53.cpp
 namespace n001bffd8 {
 extern u32 ys_attack_check_slot_bits[] asm("ys_attack_check_slot_bits");
-extern s32 D_01d49348 asm("D_01d49348");
+extern s32 ys_attack_check_last_id asm("ys_attack_check_last_id");
 // Hands out a new attack id: steps a round-robin counter until it finds an id not marked
 // in the 256-bit in-use table, marks it and returns it (0 when all are taken).
 u32 YS__ATTACK_CHECK__NewAttackId(void) asm("YS__ATTACK_CHECK__NewAttackId");
 u32 YS__ATTACK_CHECK__NewAttackId(void) {
     for (s32 i = 0; i < 256; i++) {
-        s32 c = (D_01d49348 + 1) % 255;
-        D_01d49348 = c;
+        s32 c = (ys_attack_check_last_id + 1) % 255;
+        ys_attack_check_last_id = c;
         u32 id = c + 1;
         u32* w = &ys_attack_check_slot_bits[id >> 5];
         u32 m = 1 << (id & 31);

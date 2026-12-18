@@ -205,7 +205,7 @@ extern SObj14 dk_fade_wide_bar_bottom_1 asm("dk_fade_wide_bar_bottom_1");
 extern SObj14 dk_fade_wide_bar_top_2 asm("dk_fade_wide_bar_top_2");
 extern SObj14 dk_fade_wide_bar_bottom_2 asm("dk_fade_wide_bar_bottom_2");
 extern SObj14 dk_fade_wide_mask_before asm("dk_fade_wide_mask_before");
-extern void* D_00349b40[] asm("D_00349b40");
+extern void* dk_rect_base_vtable[] asm("dk_rect_base_vtable");
 void dk__Fade__Fade(SObj14*) asm("dk__Fade__Fade");
 void set_vtbl_3486a8(SObj14*) asm("set_vtbl_3486a8");  // set_vtbl_3486a8
 void dk__Fade__static_init_and_destroy(int init, int prio) asm("_Z33dk__Fade__static_init_and_destroyii");

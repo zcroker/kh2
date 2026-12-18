@@ -38,7 +38,7 @@ void func_00105a18(void) {
 // Game mode step that loads and starts BGM and handles a jump from the field to
 // the world map (gummi ship): starts the sound stream, cleans up globals and
 // sets up caches. Probably the world-map transition handler.
-void func_00105a20(void) {
+void field_to_world_map_bgm_step(void) {
     u8 pad[64];
 
     SOUND__getBgmFileName(0);

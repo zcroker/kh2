@@ -94,7 +94,7 @@ extern u8 ppp_fog_params[] asm("ppp_fog_params");
 extern u8 D_00359180[] asm("D_00359180");
 extern u8 D_00359970[] asm("D_00359970");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
-extern u128 D_01da8c40[] asm("D_01da8c40");
+extern u128 ppp_gs_fogcol_packet[] asm("ppp_gs_fogcol_packet");
 extern A32 ppp_perf_counters[] asm("ppp_perf_counters");
 /*TARGET 0021aee8*/
 u32 func_0021aee8(MdlHdr* obj, u128* param) asm("func_0021aee8");
@@ -328,7 +328,7 @@ u32 func_0021aee8(MdlHdr* obj, u128* param)
     cmd = c0;
     spr->tag138.v = 66;
     {
-    u128* qt = (h->flags & 8) ? D_01da8c40 : D_01da8bb0;
+    u128* qt = (h->flags & 8) ? ppp_gs_fogcol_packet : D_01da8bb0;
     asm volatile("lq $14,48(%0)\n\tsq $14,320(%1)" : : "r"(qt), "r"(spr) : "$14", "memory");
     }
     if (obj->flags & 4) spr->tag150.v = 0;
@@ -2014,13 +2014,13 @@ void shape_init_giftag_templates(void) {
 // 0021cda0 (was src/anon/batch_w9.cpp)
 namespace n0021cda0 {
 void vif1_dma_kick_if_new(void*) asm("vif1_dma_kick_if_new");
-extern u8 D_0032b100[] asm("D_0032b100");
-extern u8 D_0032a980[] asm("D_0032a980");
+extern u8 ppp_vif1_preset_packet1[] asm("ppp_vif1_preset_packet1");
+extern u8 ppp_vif1_preset_packet0[] asm("ppp_vif1_preset_packet0");
 /*TARGET 0021cda0*/
 void vif1_kick_preset_list(s32 a) asm("vif1_kick_preset_list");
 void vif1_kick_preset_list(s32 a) {
-    if (a == 0) vif1_dma_kick_if_new(D_0032a980);
-    else vif1_dma_kick_if_new(D_0032b100);
+    if (a == 0) vif1_dma_kick_if_new(ppp_vif1_preset_packet0);
+    else vif1_dma_kick_if_new(ppp_vif1_preset_packet1);
 }
 }  // namespace n0021cda0
 

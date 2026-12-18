@@ -607,7 +607,7 @@ void func_00170888(u32) asm("func_00170888");
 void YS__PARTY__set_weapon(W1986Tg*, s32, u32) asm("YS__PARTY__set_weapon");
 s32 func_00103b38(void) asm("func_00103b38");
 void func_001617d8(void) asm("func_001617d8");
-void* func_001a90f0(u32) asm("func_001a90f0");
+void* sysdata_get_member_part_entry(u32) asm("sysdata_get_member_part_entry");
 s32 objentry_find_friend_priority(void*) asm("objentry_find_friend_priority");
 static inline s32 W1986_hid(W1986Ob* o) { return o->p9b4 ? *o->p9b4 : -1; }
 
@@ -634,7 +634,7 @@ void YS__PARTY__ChangeWeapon(u32 a, u32 b, u32 c, u32 d)
             id = func_0016e920(func_001d1438(0))->id;
         }
     } else {
-        q = (s32)func_001a90f0(b);
+        q = (s32)sysdata_get_member_part_entry(b);
         priority = objentry_find_friend_priority((void*)q);
         switch (priority) {
         case 2410:

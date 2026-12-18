@@ -137,7 +137,7 @@ struct Q1882V4 {
 struct Q1882Obj { Q1882V4 pos; u8 pad[48]; Q1882V4 vel; u8 b80; u8 pad2[3]; void* fn; };
 struct Q1882Ent { Q1882Obj* p; u32 flags; u32 pad; };
 extern s32 ys_deadrequest_count asm("ys_deadrequest_count");
-extern Q1882V4 D_00352a60 asm("D_00352a60");
+extern Q1882V4 ys_crowdobj_player_pos asm("ys_crowdobj_player_pos");
 extern Q1882Ent ys_deadrequest_list[] asm("ys_deadrequest_list");
 s32 global_pair_diff(void) asm("global_pair_diff");
 void func_001c4ff0(void) asm("func_001c4ff0");
@@ -161,7 +161,7 @@ void YS__DEADREQUEST__process_next(void) {
             o->b80 = 10;
             Q1882V4* d = &o->vel;
             Q1882V4 t;
-            asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&t), "r"(&D_00352a60), "r"(&o->pos) : "memory");
+            asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&t), "r"(&ys_crowdobj_player_pos), "r"(&o->pos) : "memory");
             *d = t;
             o->vel.y += -1000.0f;
             f32 len;
@@ -354,7 +354,7 @@ struct Wave { f32 a; f32 b; f32 c; f32 ang; };
 extern Wave D_01d49590[8] asm("D_01d49590");
 extern FMtx D_01d49610 asm("D_01d49610");
 extern s32 D_01d49650 asm("D_01d49650");
-extern FVec D_00352a60 asm("D_00352a60");
+extern FVec ys_crowdobj_player_pos asm("ys_crowdobj_player_pos");
 extern u32 rand_state asm("rand_state");
 s32 get_global_byte_35d60c(void) asm("get_global_byte_35d60c");
 void YS__DEADREQUEST__Clear(void) asm("YS__DEADREQUEST__Clear");
@@ -395,9 +395,9 @@ void YS__CROWD_M_EX660___OVR_exec(void* obj) {
             FMtx m;
             m = D_01d49610;
             m.invOrtho();
-            FVec at = m * v + D_00352a60;
+            FVec at = m * v + ys_crowdobj_player_pos;
             if (YS__BG__GetGroundPos(&at, &v, 2, 2000.0f, 0.0f)) {
-                base = D_00352a60;
+                base = ys_crowdobj_player_pos;
                 base.y -= 100.0f;
                 if (YS__BG__GetCrossPos(&base, &v, &hit, 2) < 0) {
                     if (global_pair_diff() < 50) v.y += -1000.0f;

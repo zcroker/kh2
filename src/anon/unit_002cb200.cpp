@@ -4,7 +4,7 @@
  *   its value from a table by part number; showCheck shows or hides the Gummi Ship symbol from its
  *   table entry; dk::WM_LANDING_LIST builds the list of reachable landing points of a type and
  *   returns the count.
- * Globals: D_00361e70 (the landing point table). Connections: the landing menu (unit_002c3638.cpp).
+ * Globals: dk_wm_gumi_part_table (the landing point table). Connections: the landing menu (unit_002c3638.cpp).
  */
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"
@@ -25,11 +25,11 @@
 // dk::WM_GUMI (a YS::WORLDPOINT object on the world map).
 struct WmGumi : YsObj {
     u8 pad_0x9b4[0x48];
-    s32 field_9fc;          // 0x9fc value from D_00361e70 for the object's part number
+    s32 field_9fc;          // 0x9fc value from dk_wm_gumi_part_table for the object's part number
 };
 YS_OBJ_CHECK(WmGumi, field_9fc, 0x9fc);
 
-// D_00361e70 rows (9 of 12 bytes).
+// dk_wm_gumi_part_table rows (9 of 12 bytes).
 struct WmGumiRow { s32 key; s32 entry; s32 val; };
 
 // ---- 002cb200 from src/anon/batch_w1938_nsa.cpp
@@ -81,7 +81,7 @@ s32 dk__WM_LANDING_LIST__createLandingList(W1938Mgr* m, s32 type, s32* out) {
 
 // ---- 002cb378 gap: C2 copy of the 0x2cb3f8 ctor
 namespace n002cb378 {
-extern WmGumiRow D_00361e70[9] asm("D_00361e70");
+extern WmGumiRow dk_wm_gumi_part_table[9] asm("dk_wm_gumi_part_table");
 extern u8 dk_wm_gumi_vtable asm("dk_wm_gumi_vtable");
 void wp_ctor_w1672(u8*, u32, u32, u32, u32) asm("dk__WM_OBJ__WM_OBJ_base");
 s32 get_part_num_w1672(u8*) asm("_ZN2YS3OBJ12get_part_numEv");
@@ -94,14 +94,14 @@ void func_002cb378(u8* p, u32 a1, u32 a2) {
     *(u32*)p = (u32)&dk_wm_gumi_vtable;
     s32 n = get_part_num_w1672(p);
     for (s32 i = 0; i < 9; i++) {
-        if (n == D_00361e70[i].key) { ((WmGumi*)p)->field_9fc = D_00361e70[i].val; break; }
+        if (n == dk_wm_gumi_part_table[i].key) { ((WmGumi*)p)->field_9fc = dk_wm_gumi_part_table[i].val; break; }
     }
 }
 }  // namespace n002cb378
 
 // ---- 002cb3f8 from src/anon/batch_w1672.cpp
 namespace n002cb3f8 {
-extern WmGumiRow D_00361e70[9] asm("D_00361e70");
+extern WmGumiRow dk_wm_gumi_part_table[9] asm("dk_wm_gumi_part_table");
 extern u8 dk_wm_gumi_vtable asm("dk_wm_gumi_vtable");
 void wp_ctor_w1672(u8*, u32, u32, u32, u32) asm("dk__WM_OBJ__WM_OBJ_base");
 s32 get_part_num_w1672(u8*) asm("_ZN2YS3OBJ12get_part_numEv");
@@ -114,7 +114,7 @@ void dk__WM_GUMI__WM_GUMI(u8* p, u32 a1, u32 a2) {
     *(u32*)p = (u32)&dk_wm_gumi_vtable;
     s32 n = get_part_num_w1672(p);
     for (s32 i = 0; i < 9; i++) {
-        if (n == D_00361e70[i].key) { ((WmGumi*)p)->field_9fc = D_00361e70[i].val; break; }
+        if (n == dk_wm_gumi_part_table[i].key) { ((WmGumi*)p)->field_9fc = dk_wm_gumi_part_table[i].val; break; }
     }
 }
 }  // namespace n002cb3f8
@@ -139,7 +139,7 @@ void dk__WM_GUMI__showCheck(u32 a0) {
     u32 s0 = a0;
     u32 v0 = func_0016a070(a0);
 
-    u8* p = &D_00361e70;
+    u8* p = &dk_wm_gumi_part_table;
     u8* end = p + 108;
 
     while (1) {

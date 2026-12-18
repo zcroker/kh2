@@ -55,16 +55,16 @@ void* LoadData_CacheAlloc(const char* path) {
 
 // 002926c0 (from src/anon/batch_w85.cpp)
 namespace n002926c0 {
-extern s32 D_0035f4c4 asm("D_0035f4c4");
+extern s32 unit_load_type asm("unit_load_type");
 extern s32 unit_load_cache_count asm("unit_load_cache_count");
-extern s32 D_0035f4c0 asm("D_0035f4c0");
-extern s32 D_0035f4c8 asm("D_0035f4c8");
-extern s32 D_0035f4cc asm("D_0035f4cc");
+extern s32 unit_load_slot_size asm("unit_load_slot_size");
+extern s32 unit_load_buffer asm("unit_load_buffer");
+extern s32 unit_load_buffer_size asm("unit_load_buffer_size");
 extern s32 unit_load_queue_max asm("unit_load_queue_max");
 extern void* unit_load_cache asm("unit_load_cache");
 extern void* unit_load_queue asm("unit_load_queue");
 extern void* unit_load_fname asm("unit_load_fname");
-extern "C" s8 D_00374590[][2];
+extern "C" s8 unit_load_config_table[][2];
 u32 func_00103570(void) asm("func_00103570");
 void* func_001063f0(s32, u32) asm("func_001063f0");
 void memset(void*, s32, s32) asm("memset");
@@ -72,11 +72,11 @@ void memset(void*, s32, s32) asm("memset");
 // table entry `idx`.
 void Tz__UnitLoad__Init(s32 idx) asm("Tz__UnitLoad__Init");
 void Tz__UnitLoad__Init(s32 idx) {
-    D_0035f4c4 = idx;
-    unit_load_cache_count = D_00374590[idx][0];
-    D_0035f4c0 = D_00374590[idx][1] << 11;
-    D_0035f4c8 = 0;
-    D_0035f4cc = 0;
+    unit_load_type = idx;
+    unit_load_cache_count = unit_load_config_table[idx][0];
+    unit_load_slot_size = unit_load_config_table[idx][1] << 11;
+    unit_load_buffer = 0;
+    unit_load_buffer_size = 0;
     unit_load_queue_max = 0;
     unit_load_cache = func_001063f0(unit_load_cache_count * 16, func_00103570());
     memset(unit_load_cache, 0, unit_load_cache_count * 16);
@@ -89,7 +89,7 @@ void Tz__UnitLoad__Init(s32 idx) {
 
 // 002927b8 (from src/anon/batch_wcx.cpp)
 namespace n002927b8 {
-extern u32 unit_load_cache_count asm("unit_load_cache_count"); extern u32 D_0035f4c0 asm("D_0035f4c0"); extern u32 D_0035f4c4 asm("D_0035f4c4"); extern u32 D_0035f4c8 asm("D_0035f4c8"); extern u32 D_0035f4cc asm("D_0035f4cc"); extern u32 unit_load_queue_max asm("unit_load_queue_max");
+extern u32 unit_load_cache_count asm("unit_load_cache_count"); extern u32 unit_load_slot_size asm("unit_load_slot_size"); extern u32 unit_load_type asm("unit_load_type"); extern u32 unit_load_buffer asm("unit_load_buffer"); extern u32 unit_load_buffer_size asm("unit_load_buffer_size"); extern u32 unit_load_queue_max asm("unit_load_queue_max");
 extern u16 unit_load_cur_slot asm("unit_load_cur_slot"); extern u16 unit_load_queue_count asm("unit_load_queue_count");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
 extern void* unit_load_cache asm("unit_load_cache");
@@ -102,13 +102,13 @@ void Tz__UnitLoad__Exit(void) asm("Tz__UnitLoad__Exit");
 void Tz__UnitLoad__Exit(void)
 {
     unit_load_cache_count = 0;
-    D_0035f4c0 = 0;
-    D_0035f4c4 = 0;
+    unit_load_slot_size = 0;
+    unit_load_type = 0;
     unit_load_cur_slot = 0;
     unit_load_queue_count = 0;
     unit_load_queue_max = 0;
-    D_0035f4c8 = 0;
-    D_0035f4cc = 0;
+    unit_load_buffer = 0;
+    unit_load_buffer_size = 0;
     D_0035f4e2 = 0;
     if (unit_load_cache) { func_00106450(unit_load_cache); unit_load_cache = 0; }
     if (unit_load_queue) { func_00106450(unit_load_queue); unit_load_queue = 0; }
@@ -121,9 +121,9 @@ namespace n00292870 {
 s32 get_global_ptr_1dae6c0(void) asm("get_global_ptr_1dae6c0");
 s32 Tz__CMData__GetFreeSize(void) asm("Tz__CMData__GetFreeSize");
 void unitload_clear_table(void) asm("unitload_clear_table");
-extern s32 D_0035f4c8 asm("D_0035f4c8");
-extern s32 D_0035f4cc asm("D_0035f4cc");
-extern s32 D_0035f4c0 asm("D_0035f4c0");
+extern s32 unit_load_buffer asm("unit_load_buffer");
+extern s32 unit_load_buffer_size asm("unit_load_buffer_size");
+extern s32 unit_load_slot_size asm("unit_load_slot_size");
 extern s32 unit_load_cache_count asm("unit_load_cache_count");
 extern s16 unit_load_queue_count asm("unit_load_queue_count");
 extern s16 unit_load_cur_slot asm("unit_load_cur_slot");
@@ -133,11 +133,11 @@ extern s32 unit_load_queue_max asm("unit_load_queue_max");
 // slot pointers.
 void unitload_init_buffers(void) asm("unitload_init_buffers");
 void unitload_init_buffers(void) {
-    D_0035f4c8 = get_global_ptr_1dae6c0();  // get_global_ptr_1dae6c0
-    D_0035f4cc = Tz__CMData__GetFreeSize();
-    unit_load_queue_max = D_0035f4cc / D_0035f4c0;
+    unit_load_buffer = get_global_ptr_1dae6c0();  // get_global_ptr_1dae6c0
+    unit_load_buffer_size = Tz__CMData__GetFreeSize();
+    unit_load_queue_max = unit_load_buffer_size / unit_load_slot_size;
     if (unit_load_queue_max > unit_load_cache_count) unit_load_queue_max = unit_load_cache_count;
-    D_0035f4cc = 0;
+    unit_load_buffer_size = 0;
     unit_load_cur_slot = 0;
     unit_load_queue_count = 0;
     D_0035f4e2 = 0;

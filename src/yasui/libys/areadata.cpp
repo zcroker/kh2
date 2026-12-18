@@ -508,7 +508,7 @@ void YS__UNIT__ClearPlayer(void) asm("YS__UNIT__ClearPlayer");
 BarEntry* bar_find_named(u32, s32, u32, s32) asm("bar_find_named");  // find_entry16_by_half_word
 void chunk_find(u32, u16) asm("chunk_find");
 void YS__HISTORY__next(void*, s32) asm("YS__HISTORY__next");
-void func_001c0a00(s32) asm("func_001c0a00");
+void bonus_level_set(s32) asm("bonus_level_set");
 #define FCC_3d0(s) ((s)[0] | ((s)[1] << 8) | ((s)[2] << 16) | ((s)[3] << 24))
 // Initialises the area "set" data on area entry: clears the player unit, finds
 // the area data chunks and applies the set ids in `set_ids`, advancing history.
@@ -547,7 +547,7 @@ void YS__AREADATA__InitSet(u16* set_ids)
     }
     YS__HISTORY__next(ys_unit_group_table, D_0034ecd8);
     YS__HISTORY__next(fieldobj_mark_history, D_0034ecdc);
-    func_001c0a00(ys_areadata_light);
+    bonus_level_set(ys_areadata_light);
     D_0034ecc0 = (D_0034ecc0 | ys_areadata_flags_on) & ~ys_areadata_flags_off;
 }
 #undef FCC_3d0

@@ -2018,7 +2018,7 @@ struct H31db80 { u8 pad[20]; AO31db80* al; };
 union HU31db80 { H31db80* h; u32 u; };
 extern HU31db80 D_00347f80_31db80 asm("dk_obj2d_heap");
 extern u8 D_0034af08_31db80[] asm("dk_radar_vtable");
-extern u8 D_00349b40_31db80[] asm("D_00349b40");
+extern u8 D_00349b40_31db80[] asm("dk_rect_base_vtable");
 extern u8 D_00347f98_31db80[] asm("dk_obj2d_vtable");
 struct E31db80;
 struct EVt31db80 { void (*dtor)(E31db80*); };
@@ -2061,7 +2061,7 @@ void dk__Radar__dtor_delete(O31db80* o)
 namespace n0031dc78 {
 struct E256 { void (**vt)(E256*); u8 pad[252]; };
 extern u8 dk_radar_vtable[] asm("dk_radar_vtable");
-extern u8 D_00349b40[] asm("D_00349b40");
+extern u8 dk_rect_base_vtable[] asm("dk_rect_base_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 void set_vtbl_348c08_b(u8*) asm("set_vtbl_348c08_b");
 // set_vtbl_348c08_b
@@ -2091,7 +2091,7 @@ void dk__Radar__dtor(u8* o) {
     }
     set_vtbl_348c08_b(m + 624);  // set_vtbl_348c08_b
     dk__Ft4__dtor(m + 336);  // set_vtbl_3486a8_d
-    *(u32*)m = (u32)D_00349b40;
+    *(u32*)m = (u32)dk_rect_base_vtable;
     set_vtbl_3486a8(m);  // set_vtbl_3486a8
     *(u32*)o = (u32)dk_obj2d_vtable;
 }
@@ -2173,7 +2173,7 @@ namespace n0031dee8 {
 extern u32 dk_glow_panel_vtable asm("dk_glow_panel_vtable");
 extern u32 dk_rect_param_base_vtable asm("dk_rect_param_base_vtable");
 extern u32 D_0034b268 asm("D_0034b268");
-extern u32 D_0034b278 asm("D_0034b278");
+extern u32 dk_glow_panel_allocator asm("dk_glow_panel_allocator");
 struct VObj { void (**vt)(...); };
 typedef void (*DtorFn)(u8*);
 // Deleting destructor of a HUD panel: restores the vtables and frees the object.
@@ -2200,7 +2200,7 @@ void Panel_dtor_delete(u8* self) {
     }
     ((DkObj0034b250*)self)->packet_10_vt = (u32)&dk_rect_param_base_vtable;
     *(u32*)self = (u32)&D_0034b268;
-    VObj* o = (VObj*)D_0034b278;
+    VObj* o = (VObj*)dk_glow_panel_allocator;
     ((void (*)(VObj*, u8*))o->vt[1])(o, self);
 }
 }  // namespace n0031dee8
@@ -2221,7 +2221,7 @@ void func_0031dff8(u32 self, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_d
 // 0031e008 (was src/anon/batch_w14.cpp)
 namespace n0031e008 {
 extern u8 D_0034b268[] asm("D_0034b268");
-extern void** D_0034b278 asm("D_0034b278");
+extern void** dk_glow_panel_allocator asm("dk_glow_panel_allocator");
 /*TARGET 0031e008*/
 // 0x00314b00: definition moved into src/libsupc++/eh_personality.cpp
 
@@ -2230,7 +2230,7 @@ void func_0031e008(u8* p) asm("func_0031e008");
 
 void func_0031e008(u8* p) {
     *(u8**)p = D_0034b268;
-    void** o = D_0034b278;
+    void** o = dk_glow_panel_allocator;
     (*(void (**)(void*, void*))(*(u8**)o + 4))(o, p);
 }
 }  // namespace n0031e008

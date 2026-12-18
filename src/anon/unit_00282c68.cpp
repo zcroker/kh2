@@ -176,7 +176,7 @@ extern short dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern unsigned short dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 *D_0035f2b0 asm("D_0035f2b0");
-extern u8 *D_0035f2b4 asm("D_0035f2b4");
+extern u8 *cm_tutorial_state asm("cm_tutorial_state");
 extern u8 *cm_tutorial_work asm("cm_tutorial_work");
 // Initializes the camp menu tutorial screen: allocates its work memory, clears it and
 // sets up the layout, sequences and help message.
@@ -190,7 +190,7 @@ void Tz__CmTutorial__Init(void)
   func_002907c0(a, heap, 10);
   D_0035f2b0 = a;
   u8 *b = func_001063c0(0x20, func_00103570());
-  D_0035f2b4 = b;
+  cm_tutorial_state = b;
   memset(b, 0, 0x20);
   u32 spriteVtbl = (u32) dk_sprite_vtable;
   u8 *p = func_001063c0(0x840, func_00103570());
@@ -231,7 +231,7 @@ void dk__Obj2D__dtor_base(u8*) asm("dk__Obj2D__dtor_base");
 void func_002361d0(u8*) asm("func_002361d0");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8* D_0035f2b0 asm("D_0035f2b0");
-extern u8* D_0035f2b4 asm("D_0035f2b4");
+extern u8* cm_tutorial_state asm("cm_tutorial_state");
 extern u8* cm_tutorial_work asm("cm_tutorial_work");
 typedef void (*VF2830b8)(u8*);
 // Closes the camp menu tutorial screen: releases its two handles and destroys its
@@ -243,9 +243,9 @@ void cm_tutorial_destroy(void) {
         (*(VF2830b8*)(*(u8**)D_0035f2b0 + 4))(D_0035f2b0);
         D_0035f2b0 = 0;
     }
-    if (D_0035f2b4) {
-        func_00106420(D_0035f2b4);
-        D_0035f2b4 = 0;
+    if (cm_tutorial_state) {
+        func_00106420(cm_tutorial_state);
+        cm_tutorial_state = 0;
     }
     u8* s = cm_tutorial_work;
     u8* sub = s + 416;
@@ -296,7 +296,7 @@ namespace n002831e0 {
 // 0x002670f8: definition moved into src/anon/unit_00265580.cpp
 
 void func_00257708(s32) asm("func_00257708");
-extern s32* D_0035f2b4 asm("D_0035f2b4");
+extern s32* cm_tutorial_state asm("cm_tutorial_state");
 void Tz__CmTutorial__GetDrawList(void*) asm("Tz__CmTutorial__GetDrawList");
 void Tz__CmTutorial__Setup(void) asm("Tz__CmTutorial__Setup");
 void Tz__CmTutorial__CreateList(void) asm("Tz__CmTutorial__CreateList");
@@ -305,7 +305,7 @@ void Tz__CmTutorial__CreateList(void) asm("Tz__CmTutorial__CreateList");
 void cmtutorial_start(void* a, s32 b) asm("cmtutorial_start");
 void cmtutorial_start(void* a, s32 b) {
     func_00257708(1);
-    *D_0035f2b4 = b;
+    *cm_tutorial_state = b;
     Tz__CmTutorial__GetDrawList(a);
     Tz__CmTutorial__Setup();
     Tz__CmTutorial__CreateList();
@@ -319,7 +319,7 @@ struct W291T28 { u8 pad[6]; u8 f6; u8 pad7; };
 struct W291Q28 { u8 pad[8]; u64 flags; };
 // 0x0025b050: definition moved into src/anon/unit_002588e8.cpp
 
-extern W291P28* D_0035f2b4 asm("D_0035f2b4");
+extern W291P28* cm_tutorial_state asm("cm_tutorial_state");
 extern W291T28 cm_tutorial_table[] asm("cm_tutorial_table");
 W291Q28* func_00167f18(s32) asm("func_00167f18");
 s32 func_00287cd0() asm("func_00287cd0");
@@ -348,7 +348,7 @@ void Tz__CmTutorial__Ctrl()
     W291Q28* q = func_00167f18(0);
     s32 st = func_00287cd0();
     if (st == 2) {
-        W291P28* p = D_0035f2b4;
+        W291P28* p = cm_tutorial_state;
         s32 i = p->b14;
         s32 r;
         if (i + 1 >= p->b13)
@@ -357,12 +357,12 @@ void Tz__CmTutorial__Ctrl()
             r = entry416_by_masked_index(cm_tutorial_table[p->a[i]].f6 != cm_tutorial_table[p->a[i + 1]].f6);  // entry416_by_masked_index
         if (r) return;
         func_00284048();
-        D_0035f2b4->b14++;
-        if (D_0035f2b4->b14 >= D_0035f2b4->b13) {
+        cm_tutorial_state->b14++;
+        if (cm_tutorial_state->b14 >= cm_tutorial_state->b13) {
             func_00257708(0);
             Tz__CmTutorial__UpdateSram();
-            func_00287bd0(D_0035f2b4->x0, 0);
-            if (D_0035f2b4->x0 == 0) {
+            func_00287bd0(cm_tutorial_state->x0, 0);
+            if (cm_tutorial_state->x0 == 0) {
                 chgmember_start_load_thread(1);
                 return;
             }
@@ -402,7 +402,7 @@ u32 u_tail4_00192048_283(u32) asm("_Z16YS__MESSAGE__Getjjjj");
 s32 msgcopy_283(u32, s8*) asm("_ZNK2YS7MESSAGE4copyEPc");
 void YS__MESSAGE__Sprintf(s8*, const char*, s32, s32) asm("YS__MESSAGE__Sprintf");
 extern u8* cm_tutorial_work asm("cm_tutorial_work");
-extern s8* D_0035f2b4 asm("D_0035f2b4");
+extern s8* cm_tutorial_state asm("cm_tutorial_state");
 extern s32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
 extern s32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
 extern s32 camp_menu_lay asm("camp_menu_lay");
@@ -416,14 +416,14 @@ void Tz__CmTutorial__CreateList(void) asm("Tz__CmTutorial__CreateList");
 void Tz__CmTutorial__CreateList(void) {
     if (!u_call4_00139d78_283(cm_tutorial_work + 852)) {
         func_0028d980(cm_tutorial_work + 852, 30022, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 18, 19, -1, 0);
-        ((CmTutorialWork*)cm_tutorial_work)->list.text = (u32)(D_0035f2b4 + 15);
+        ((CmTutorialWork*)cm_tutorial_work)->list.text = (u32)(cm_tutorial_state + 15);
         getXY_283(cm_tutorial_work + 852);
         resetA_283(cm_tutorial_work + 852);
         ((CmTutorialWork*)cm_tutorial_work)->list.align_type = 2;
     }
-    s8* s = D_0035f2b4 + 15;
+    s8* s = cm_tutorial_state + 15;
     s += msgcopy_283(u_tail4_00192048_283(0xcbd8), s);
-    YS__MESSAGE__Sprintf(s, D_00374250, D_0035f2b4[14] + 1, D_0035f2b4[13]);
+    YS__MESSAGE__Sprintf(s, D_00374250, cm_tutorial_state[14] + 1, cm_tutorial_state[13]);
     if (!u_call4_00139d78_283(cm_tutorial_work + 416)) {
         func_0028d980(cm_tutorial_work + 416, 30022, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, 15, 16, -1, 0);
         getXY_283(cm_tutorial_work + 416);
@@ -431,7 +431,7 @@ void Tz__CmTutorial__CreateList(void) {
         ((CmTutorialWork*)cm_tutorial_work)->page.align_type = 2;
     }
     DkSpriteMessage* o = (DkSpriteMessage*)(cm_tutorial_work + 416);
-    o->text = u_tail4_00192048_283(D_00374318[cm_tutorial_table[D_0035f2b4[D_0035f2b4[14] + 4]].idx]);
+    o->text = u_tail4_00192048_283(D_00374318[cm_tutorial_table[cm_tutorial_state[cm_tutorial_state[14] + 4]].idx]);
 }
 }  // namespace n002833f8
 
@@ -530,7 +530,7 @@ struct Obj283790 { u8 pad[24]; Sub283790 sub; u8 pad2[392 - 24 - 188]; s32 mode;
 struct Ent283790 { u8 pad[6]; u8 g; u8 pad7; };
 struct St283790 { u8 pad[4]; s8 list[9]; s8 n; s8 cur; };
 extern u8* cm_tutorial_work asm("cm_tutorial_work");
-extern St283790* D_0035f2b4 asm("D_0035f2b4");
+extern St283790* cm_tutorial_state asm("cm_tutorial_state");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 extern Ent283790 cm_tutorial_table[] asm("cm_tutorial_table");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
@@ -555,7 +555,7 @@ void Tz__CmTutorial__CreateGra(void)
         o->on = 1;
         SetFlag283790(b + 1312);
     }
-    St283790* s = D_0035f2b4;
+    St283790* s = cm_tutorial_state;
     if (s->cur + 1 < s->n) same = cm_tutorial_table[s->list[s->cur]].g == cm_tutorial_table[s->list[s->cur + 1]].g;
     if (!dk_obj2d_is_registered(cm_tutorial_work + 1696) && same) {
         u32 v = func_0023c4b8(func_0023f1b0(camp_menu_lay), 0);
@@ -744,7 +744,7 @@ struct T446
   u8 pad;
 };
 extern T446 cm_tutorial_table[] asm("cm_tutorial_table");
-extern u8 *D_0035f2b4 asm("D_0035f2b4");
+extern u8 *cm_tutorial_state asm("cm_tutorial_state");
 u8* func_00258048(void) asm("func_00258048");
 void memset(void *, s32, s32) asm("memset");
 s32 func_00181500_c(u16) asm("func_00181500");
@@ -760,7 +760,7 @@ void Tz__CmTutorial__GetDrawList(s32 kind)
   u32 i = 0;
   s32 n = 0;
   u8 *save = func_00258048();
-  memset(D_0035f2b4 + 4, 0, 9);
+  memset(cm_tutorial_state + 4, 0, 9);
   for (; (&cm_tutorial_table[i])->id != 0; i++)
   {
     if ((kind != (-1)) && (cm_tutorial_table[i].kind != kind))
@@ -775,12 +775,12 @@ void Tz__CmTutorial__GetDrawList(s32 kind)
     {
       continue;
     }
-    D_0035f2b4[n + 4] = i;
+    cm_tutorial_state[n + 4] = i;
     n++;
   }
 
-  D_0035f2b4[13] = n;
-  D_0035f2b4[14] = 0;
+  cm_tutorial_state[13] = n;
+  cm_tutorial_state[14] = 0;
 }
 }  // namespace n00283d00
 
@@ -788,14 +788,14 @@ void Tz__CmTutorial__GetDrawList(s32 kind)
 namespace n00283e48 {
 struct E283 { u8 _0[6]; u8 kind; u8 _7; };
 extern E283 cm_tutorial_table[] asm("cm_tutorial_table");
-extern s8* D_0035f2b4 asm("D_0035f2b4");
+extern s8* cm_tutorial_state asm("cm_tutorial_state");
 void cmtutorial_fade_out_list(void) asm("cmtutorial_fade_out_list");
 void cmtutorial_fade_out_page(u32) asm("cmtutorial_fade_out_page");
 // Tutorial menu: goes to the next page, or closes the list after the last one.
 /*TARGET 00283e48*/
 void cmtutorial_next_page(void) asm("cmtutorial_next_page");
 void cmtutorial_next_page(void) {
-    s8* p = D_0035f2b4;
+    s8* p = cm_tutorial_state;
     s32 i = p[14];
     if (i + 1 >= p[13]) {
         cmtutorial_fade_out_list();

@@ -81,8 +81,8 @@ func_00311740:
 	sync.p
 	eret
 .L00311840:
-	lui	$1,%hi(D_00367470)
-	lw	$1,%lo(D_00367470)($1)
+	lui	$1,%hi(tlb_refill_handler)
+	lw	$1,%lo(tlb_refill_handler)($1)
 	lui	$29,%hi(D_01e3bc40+0x900)
 	jalr	$1
 	addiu	$29,$29,%lo(D_01e3bc40+0x900)

@@ -234,14 +234,14 @@ extern "C" void dk__createFieldFadeTask(void) {
 // initialiser 0x14aed0 (C1 ctor 0x14a950 for each) and its I/D stubs; the inline dtor puts back the
 // RectBase vtable and calls the out-of-line base dtor 0x31bb08.
 namespace fade_objs {
-extern u8 D_00349b40[] asm("D_00349b40");  // RectBase vtable
+extern u8 dk_rect_base_vtable[] asm("dk_rect_base_vtable");  // RectBase vtable
 void RectBase_dtor(void*) asm("set_vtbl_3486a8");
 struct FadeObj {
     u8 b[0x110];
     FadeObj() { dk__Fade__Fade((void**)this); }
     ~FadeObj()
     {
-        *(u8**)this = D_00349b40;
+        *(u8**)this = dk_rect_base_vtable;
         void (*d)(void*) = RectBase_dtor;  // called, not tail-jumped, as in retail
         d(this);
     }

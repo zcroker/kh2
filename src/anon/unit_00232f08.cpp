@@ -313,11 +313,11 @@ void sa__EVENT__set_seq_mob(u8* p) {
 // 00233580 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n00233580 {
 u32 memcard_system_init() asm("_Z19memcard_system_initv");
-u32 func_00236200() asm("_Z13func_00236200v");
+u32 yi_image_upload_headers_init() asm("_Z28yi_image_upload_headers_initv");
 u32 YI__IMAGE_FREEZE__Reset() asm("_Z23YI__IMAGE_FREEZE__Resetv");
 u32 YI__IMAGE_CACHE__Reset() asm("_Z22YI__IMAGE_CACHE__Resetv");
 u32 yi_sprite_reset() asm("_Z15yi_sprite_resetv");
-u32 func_002398d0() asm("_Z13func_002398d0v");
+u32 sprite_gs_reg_packets_init() asm("_Z26sprite_gs_reg_packets_initv");
 u32 YI__LAYOUT__Reset() asm("_Z17YI__LAYOUT__Resetv");
 u32 YI__VIBRATION__Reset() asm("_Z20YI__VIBRATION__Resetv");
 /*TARGET 00233580*/
@@ -330,7 +330,7 @@ u32 yi_reset_all(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     u32 (*fp_call0_00233c98)() = memcard_system_init;
     r2 = fp_call0_00233c98();
-    u32 (*fp_call0_00236200)() = func_00236200;
+    u32 (*fp_call0_00236200)() = yi_image_upload_headers_init;
     r2 = fp_call0_00236200();
     u32 (*fp_call0_00236a50)() = YI__IMAGE_FREEZE__Reset;
     r2 = fp_call0_00236a50();
@@ -338,7 +338,7 @@ u32 yi_reset_all(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call0_00236d10();
     u32 (*fp_call0_00237278)() = yi_sprite_reset;
     r2 = fp_call0_00237278();
-    u32 (*fp_call0_002398d0)() = func_002398d0;
+    u32 (*fp_call0_002398d0)() = sprite_gs_reg_packets_init;
     r2 = fp_call0_002398d0();
     u32 (*fp_call0_0023c0f8)() = YI__LAYOUT__Reset;
     r2 = fp_call0_0023c0f8();

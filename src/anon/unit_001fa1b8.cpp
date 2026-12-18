@@ -4,7 +4,7 @@
  * What it does in the game: the effect system runs small per-part programs; this file holds the
  *   base lens flare parts (loop, around, column, corner, flash) with their shape updates from the
  *   shape table and their draws (colour scaled by the global colour scale), the DTT shape draw, and a
- *   full-screen sprite effect draw (func_001faea8: scissor, offsets and alpha).
+ *   full-screen sprite effect draw (fullscreen_sprite_effect_draw: scissor, offsets and alpha).
  * Main functions: pppKeShpDttDraw, pppKeLnsLp/pppKeLnsLpDraw, ke_lns_arnd_update_shape,
  *   pppKeLnsClm, ke_lns_fls_update_shape, plus unnamed init and draw programs.
  * Globals: ppp_part_mng, ppp_proj_matrix, ppp_model_packet_last, ppp_part_scale, ppp_stop.
@@ -723,8 +723,8 @@ int func_002f2d60(void*, u8*) asm("func_002f2d60");
 int func_002f25a0(s32, s32) asm("func_002f25a0");
 // Draws a full-screen sprite effect for `frame`: sets scissor, offsets and
 // alpha, draws the sprite, then frees it.
-void func_001faea8(Obj4ea8* o, s32 unused, s32 frame) asm("func_001faea8");
-void func_001faea8(Obj4ea8* o, s32 unused, s32 frame)
+void fullscreen_sprite_effect_draw(Obj4ea8* o, s32 unused, s32 frame) asm("fullscreen_sprite_effect_draw");
+void fullscreen_sprite_effect_draw(Obj4ea8* o, s32 unused, s32 frame)
 {
     Env4ea8* e;
     Pt4ea8 scr;

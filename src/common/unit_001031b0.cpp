@@ -22,7 +22,7 @@ u32 func_001031b0(u32 a0, u32 a1, u32 a2, u32 a3) {
 extern "C" {
 extern s32 D_003a6a50__b1 asm("menu_current_id");
 extern u8 D_0032ba30__b1 asm("D_0032ba30");
-extern u8 D_0032ba28__b1 asm("D_0032ba28");
+extern u8 D_0032ba28__b1 asm("menu_pause_task_running");
 extern s32 D_0032b984__b1 asm("D_0032b984");
 extern s32 D_0032ba20__b1 asm("menu_next_id");
 extern u8 D_0032ba1c__b1 asm("D_0032ba1c");
@@ -42,7 +42,7 @@ void func_001384a0__b1(s32) asm("func_001384a0");
 void GUMIBATTLE__ChangeGameModeFromPause__b1(void) asm("GUMIBATTLE__ChangeGameModeFromPause");
 #define menu_current_id D_003a6a50__b1
 #define D_0032ba30 D_0032ba30__b1
-#define D_0032ba28 D_0032ba28__b1
+#define menu_pause_task_running D_0032ba28__b1
 #define D_0032b984 D_0032b984__b1
 #define menu_next_id D_0032ba20__b1
 #define D_0032ba1c D_0032ba1c__b1
@@ -79,7 +79,7 @@ void MENU__exec(void)
         func_00103748();
     }
     flag = 0;
-    D_0032ba28 = 0;
+    menu_pause_task_running = 0;
     if (MENU__IsMapJump()) {  // get_hook_ptr
         MENU__ExecMapJump();
         flag = 1;
@@ -128,7 +128,7 @@ void MENU__exec(void)
 }
 #undef menu_current_id
 #undef D_0032ba30
-#undef D_0032ba28
+#undef menu_pause_task_running
 #undef D_0032b984
 #undef menu_next_id
 #undef D_0032ba1c
@@ -184,14 +184,14 @@ s32 lookup_001033d8(void* key) {
 #undef D_00369da8
 
 extern "C" {
-extern s16 D_00369d98__b5[] asm("D_00369d98");
-#define D_00369d98 D_00369d98__b5
+extern s16 D_00369d98__b5[] asm("menu_pause_menu_ids");
+#define menu_pause_menu_ids D_00369d98__b5
 // 0x103428: is `id` in the -1-terminated id table?
 s32 MENU__isPauseMenu(s32 id) {
     s32 i;
     s32 is_pause = 0;
-    for (i = 0; D_00369d98[i] >= 0; i++) {
-        if (id == D_00369d98[i]) {
+    for (i = 0; menu_pause_menu_ids[i] >= 0; i++) {
+        if (id == menu_pause_menu_ids[i]) {
             is_pause = 1;
             break;
         }
@@ -199,7 +199,7 @@ s32 MENU__isPauseMenu(s32 id) {
     return is_pause;
 }
 }
-#undef D_00369d98
+#undef menu_pause_menu_ids
 
 extern "C" {
 void MENU__SetPauseExitCallBack__b6(s32) asm("MENU__SetPauseExitCallBack");
@@ -212,7 +212,7 @@ void MENU__exec__b6(void) asm("MENU__exec");
 void func_00103100__b6(void) asm("func_00103100");
 struct S32b9e8 { u8 pad[0x20]; void* f20; void* f24; };
 extern S32b9e8 D_0032b9e8__b6 asm("menu_mode");
-extern u8 D_0032ba28__b6 asm("D_0032ba28");
+extern u8 D_0032ba28__b6 asm("menu_pause_task_running");
 extern s32 D_0032ba20__b6 asm("menu_next_id");
 extern u8 D_0032ba1c__b6 asm("D_0032ba1c");
 #define MENU__SetPauseExitCallBack MENU__SetPauseExitCallBack__b6
@@ -224,12 +224,12 @@ extern u8 D_0032ba1c__b6 asm("D_0032ba1c");
 #define MENU__exec MENU__exec__b6
 #define func_00103100 func_00103100__b6
 #define menu_mode D_0032b9e8__b6
-#define D_0032ba28 D_0032ba28__b6
+#define menu_pause_task_running D_0032ba28__b6
 #define menu_next_id D_0032ba20__b6
 #define D_0032ba1c D_0032ba1c__b6
 // 0x103480: menu mode init: installs the set-up and step hooks.
 void MENU__initialize(void) {
-    D_0032ba28 = 0;
+    menu_pause_task_running = 0;
     MENU__SetPauseExitCallBack(0);  // set_hook_ptr
     menu_mode.f20 = (void*)func_00103100;
     menu_mode.f24 = (void*)MENU__exec;
@@ -250,7 +250,7 @@ void MENU__initialize(void) {
 #undef MENU__exec
 #undef func_00103100
 #undef menu_mode
-#undef D_0032ba28
+#undef menu_pause_task_running
 #undef menu_next_id
 #undef D_0032ba1c
 
@@ -280,7 +280,7 @@ void menu_set_request_id(s32 id) {
 extern u32 SR_0032ba14 asm("menu_allocator");
 extern u32 SR_0032ba18 asm("D_0032ba18");
 extern u32 SR_0032ba20 asm("menu_next_id");
-extern u8 SR_0032ba28 asm("D_0032ba28");
+extern u8 SR_0032ba28 asm("menu_pause_task_running");
 extern u32 SR_0032ba2c asm("D_0032ba2c");
 extern u32 SR_0032ba34 asm("menu_pause_exit_callback");
 
@@ -456,21 +456,21 @@ done:
 
 extern "C" {
 extern u32 D_0032b91c__b12 asm("D_0032b91c");
-extern u8 D_0032ba28__b12 asm("D_0032ba28");
+extern u8 D_0032ba28__b12 asm("menu_pause_task_running");
 void func_00102788__b12(u32, u32, u32, void*) asm("func_00102788");
 void func_001037f8__b12(void) asm("MENU__pauseExecTask");
 #define D_0032b91c D_0032b91c__b12
-#define D_0032ba28 D_0032ba28__b12
+#define menu_pause_task_running D_0032ba28__b12
 #define func_00102788 func_00102788__b12
 #define MENU__pauseExecTask func_001037f8__b12
 // 0x1037b8: starts the menu exit task.
 void MENU__startPauseTask(void) {
     func_00102788(D_0032b91c, 0, 0x50910, (void*)MENU__pauseExecTask);
-    D_0032ba28 = 1;
+    menu_pause_task_running = 1;
 }
 }
 #undef D_0032b91c
-#undef D_0032ba28
+#undef menu_pause_task_running
 #undef func_00102788
 #undef MENU__pauseExecTask
 
@@ -818,7 +818,7 @@ s32 func_0014aba8__b20(void) asm("func_0014aba8");
 void func_0014aa58__b20(s32, s32, s32) asm("func_0014aa58");
 void func_0014a138__b20(s32) asm("func_0014a138");
 Loc103ca0 copy_map_jump_info__b20(void) asm("copy_map_jump_info");
-Loc103ca0 func_00199718__b20(u8, s32) asm("func_00199718");
+Loc103ca0 area_jump_target_build__b20(u8, s32) asm("area_jump_target_build");
 void func_00104f58__b20(Loc103ca0*, s32, s32, s32, s32) asm("AREA__MapJump");
 #define D_0032ba2c D_0032ba2c__b20
 #define menu_game_mode D_0032ba24__b20
@@ -830,7 +830,7 @@ void func_00104f58__b20(Loc103ca0*, s32, s32, s32, s32) asm("AREA__MapJump");
 #define func_0014aa58 func_0014aa58__b20
 #define func_0014a138 func_0014a138__b20
 #define copy_map_jump_info copy_map_jump_info__b20
-#define func_00199718 func_00199718__b20
+#define area_jump_target_build area_jump_target_build__b20
 #define AREA__MapJump func_00104f58__b20
 // 0x103ca0: the menu hook step: per-mode handling, then the warp to the pending location.
 void MENU__ExecMapJump(void)
@@ -858,7 +858,7 @@ void MENU__ExecMapJump(void)
                     l.c = D_0032ba38.c;
                     l.ids = D_0032ba38.ids;
                 } else {
-                    l = func_00199718(D_0032ba38.f10, -1);
+                    l = area_jump_target_build(D_0032ba38.f10, -1);
                     l.c = D_0032ba38.c;
                 }
                 AREA__MapJump(&l, 1, 0, 0, 0);
@@ -897,7 +897,7 @@ void func_00103e58(s32 f10, s32 c) {
 #undef func_0014aa58
 #undef func_0014a138
 #undef copy_map_jump_info
-#undef func_00199718
+#undef area_jump_target_build
 #undef AREA__MapJump
 
 u32 memset__b21(u32, u32, u32, u32) asm("memset");

@@ -475,10 +475,10 @@ void list_unlink_off40(u32 a0, u32 a1) { UNLINK_BODY(40) }
 // 00321cb0 (was src/anon/batch_w18.cpp)
 namespace n00321cb0 {
 struct Node321 { u8 pad[20]; Node321* next; };
-u32 u_call4_00321cb0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16u_call4_00321cb0jjjj");
+u32 list20_contains_node(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20list20_contains_nodejjjj");
 /*TARGET 00321cb0*/
-u32 u_call4_00321cb0(u32 list, u32 target, u32 a2, u32 a3) asm("_Z16u_call4_00321cb0jjjj");
-u32 u_call4_00321cb0(u32 list, u32 target, u32 a2, u32 a3) {
+u32 list20_contains_node(u32 list, u32 target, u32 a2, u32 a3) asm("_Z20list20_contains_nodejjjj");
+u32 list20_contains_node(u32 list, u32 target, u32 a2, u32 a3) {
     Node321* n = 0;
     while ((n = !n ? *(Node321**)list : n->next) != 0) {
         if (n == (Node321*)target) return 1;

@@ -74,8 +74,8 @@ struct S199b { u8 b0, b1, b2, b3; Sub199b s; };
 static inline void init199(Sub199b* s, u32 a, u32 m) { s->a = a; s->b = m; s->c = m; }
 // Builds a map jump target for area key `a` in world `k` (current world when negative)
 // by looking up the area table.
-S199b* func_00199718(S199b* p, u32 a, s32 k) asm("func_00199718");
-S199b* func_00199718(S199b* p, u32 a, s32 k) {
+S199b* area_jump_target_build(S199b* p, u32 a, s32 k) asm("area_jump_target_build");
+S199b* area_jump_target_build(S199b* p, u32 a, s32 k) {
     if (k < 0) k = area_current;
     AreaKeyTbl* t = (AreaKeyTbl*)D_01c62148[k];
     u8* v = bsearch(a, (u8*)t->ent, t->count, 4, D_0031f148);
@@ -661,7 +661,7 @@ s32 YS__UNIT_GROUP__check_area_jump(Obj_w1568_9a* p, Ctx_w1568* c)
 // 0019a610 (from src/anon/batch_w68.cpp)
 namespace n0019a610 {
 struct Rec5 { s16 h[5]; };
-extern Rec5 D_0032bb00 asm("D_0032bb00");
+extern Rec5 unit_group_map_jump_dest asm("unit_group_map_jump_dest");
 extern u8 area_current asm("area_current");
 s32 YS__SIGNAL__Call(u32, u32) asm("YS__SIGNAL__Call");
 void AREA__MapJump(void*, u32, u32, u32, u32) asm("AREA__MapJump");
@@ -669,11 +669,11 @@ union Obj5b { struct { u32 f0, f4; u16* info; } s; s16 h[6]; };
 // Unit group: jumps to another map when its signal is not handled.
 void unit_group_map_jump(Obj5b* o, Rec5* src) asm("unit_group_map_jump");
 void unit_group_map_jump(Obj5b* o, Rec5* src) {
-    D_0032bb00 = *src;
+    unit_group_map_jump_dest = *src;
     if (YS__SIGNAL__Call(1, o->s.info[1]) == 0) {
         u32 a = 0, b = 0;
         if (area_current != *(u8*)src) { a = 1; b = 1; }
-        AREA__MapJump(&D_0032bb00, a, 0, 0, b);
+        AREA__MapJump(&unit_group_map_jump_dest, a, 0, 0, b);
     }
     o->s.f4 |= 1;
 }

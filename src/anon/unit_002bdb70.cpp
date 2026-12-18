@@ -84,7 +84,7 @@ void worldmap_set_view_eye(Vec4*) asm("worldmap_set_view_eye");
 void entry_set_vec4(Libretto*, u32, Vec4*) asm("entry_set_vec4");
 void entry_set_vec3(Libretto*, u32, Vec4*) asm("entry_set_vec3");
 void worldmap__Libretto__gotoHb(Libretto*) asm("worldmap__Libretto__gotoHb");
-void func_00199718(Area*, u32, u32) asm("func_00199718");
+void area_jump_target_build(Area*, u32, u32) asm("area_jump_target_build");
 void AREA__MapJump(Area*, u32, s32, s32, s32) asm("AREA__MapJump");
 void func_002be148(Libretto*) asm("func_002be148");
 static inline void Vec4_set(Vec4* v, f32 x, f32 y, f32 z, f32 w)
@@ -226,7 +226,7 @@ u32 worldmap__Libretto__parse(u32 self, LibCmd* cmd, u32 a2, u32 a3)
         break;
     }
     case 0x10f: {
-        func_00199718(&u.area, cmd->args[1], cmd->args[0]);
+        area_jump_target_build(&u.area, cmd->args[1], cmd->args[0]);
         AREA__MapJump(&u.area, 0x80000001, 0, 0, 0);
         break;
     }

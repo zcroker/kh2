@@ -649,7 +649,7 @@ void Tz__CmCustom__UpdateIndiCustomList(void) asm("Tz__CmCustom__UpdateIndiCusto
 extern u8 D_0035f128 asm("D_0035f128");
 extern u16 D_00373a60[] asm("D_00373a60");
 extern u16 D_01e21ec0[2][4] asm("D_01e21ec0");
-extern s16 D_00373a30[][3] asm("D_00373a30");
+extern s16 cm_custom_type_table[][3] asm("cm_custom_type_table");
 extern s16 D_00373a50[] asm("D_00373a50");
 extern u8* cm_custom_work asm("cm_custom_work");
 extern s32 D_0035f014 asm("D_0035f014");
@@ -704,7 +704,7 @@ void Tz__CmCustom__SetupCustom(void) {
     b = m + 24304;
     n = 8;
     id = tz_menu_priority;
-    func_0028d8c0(m, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, D_00373a30[t][0], D_00373a30[t][2], 0);
+    func_0028d8c0(m, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, cm_custom_type_table[t][0], cm_custom_type_table[t][2], 0);
     id++;
     id1 = id + 1;
     func_0028d980(a, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, D_00373a50[t], -1, -1, 0);

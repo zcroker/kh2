@@ -187,8 +187,8 @@ extern u8 area_current asm("area_current");
 // Sets the bonus level: with `a` 0 it adds up the bonus stats and takes the entry for
 // the current area, otherwise uses `a` directly (at least 1), then caches that level
 // table entry.
-void func_001c0a00(s32 a) asm("func_001c0a00");
-void func_001c0a00(s32 a) {
+void bonus_level_set(s32 a) asm("bonus_level_set");
+void bonus_level_set(s32 a) {
     if (a == 0) {
         bonus_stats_accumulate(D_01d49368);
         D_00351338 = D_01d49368;

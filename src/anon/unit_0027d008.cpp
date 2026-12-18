@@ -15,7 +15,7 @@ extern s32 camp_menu_list_sel;
 extern s32 camp_menu_scroll_bar;
 extern s32 D_0035ef6c;
 extern s8* cm_config_work;
-extern const W1610Rc D_00373f10[];
+extern const W1610Rc cm_config_option_table[];
 extern const W1610Pr D_00373ef8;
 extern const W1610Pr D_00373f00;
 extern const W1610Pr D_00373f08;
@@ -32,7 +32,7 @@ void* func_0027d488(s32, s32);
 void* func_002891b8(s32, s32);
 void func_0028dcc0(void*, void*);
 void Tz__CmConfig__UpdateActive(void);
-static inline s16 getN(s32 r) { return D_00373f10[r].n; }
+static inline s16 getN(s32 r) { return cm_config_option_table[r].n; }
 // Refreshes the camp menu Config list: for each option sets its text and current value
 // and marks the selected one.
 void Tz__CmConfig__UpdateList(void) {
@@ -54,12 +54,12 @@ void Tz__CmConfig__UpdateList(void) {
         }
     }
     for (j = 0; j < count; j++) {
-        b->lb[j].v = YS__MESSAGE__Get(D_00373f10[idx + j].id);
+        b->lb[j].v = YS__MESSAGE__Get(cm_config_option_table[idx + j].id);
     }
     for (j = 0; j < count; j++) {
         s32 r = idx + j;
-        if (D_00373f10[r].n == 1) pr = &D_00373ef8;
-        else if (D_00373f10[r].n == 2) pr = &D_00373f00;
+        if (cm_config_option_table[r].n == 1) pr = &D_00373ef8;
+        else if (cm_config_option_table[r].n == 2) pr = &D_00373f00;
         else pr = &D_00373f08;
         for (k = 0; k < getN(r); k++) {
             c = &b->cl[j * 4 + k];
@@ -70,7 +70,7 @@ void Tz__CmConfig__UpdateList(void) {
             func_00138c78(c, &x, &y);
             func_00138c68(c, w * k, y);
             u16 id;
-            if (r != count) id = D_00373f10[r].ids[k]; else id = D_00373f10[r].ids[cm_config_work[r]];
+            if (r != count) id = cm_config_option_table[r].ids[k]; else id = cm_config_option_table[r].ids[cm_config_work[r]];
             c->txt = YS__MESSAGE__Get(id);
             c->h = h;
             c->z = 0;

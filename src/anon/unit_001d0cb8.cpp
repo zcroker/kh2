@@ -80,7 +80,7 @@ struct W93Map { u8 pad[4]; u16 flags; };
 union W93UM { W93Map* p; u32 u; };
 extern W93UM ys_status_flags asm("ys_status_flags");
 struct W93Pl { u8 pad[2896]; s32 state; };
-s32 func_001bb7f8(void) asm("func_001bb7f8");
+s32 mission_end_signal_waiting(void) asm("mission_end_signal_waiting");
 void YS__PLAYER___OVR__dead(W93Pl*) asm("YS__PLAYER___OVR__dead");
 s32 YS__PLAYER__is_changing(W93Pl*) asm("YS__PLAYER__is_changing");
 void YS__SORA__set_dead_action(W93Pl*) asm("YS__SORA__set_dead_action");
@@ -98,7 +98,7 @@ void YS__SORA___OVR__dead(W93Pl* p) asm("YS__SORA___OVR__dead");
 void YS__SORA___OVR__dead(W93Pl* p)
 {
     if (ys_status_flags.u & 0x20000) {
-        if (func_001bb7f8()) {
+        if (mission_end_signal_waiting()) {
             YS__SIGNAL__Call(90, 0);
             return;
         }

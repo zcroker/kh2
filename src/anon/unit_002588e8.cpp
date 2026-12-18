@@ -108,11 +108,11 @@ u32 pause_bg_exists(void) {
 namespace n00258a88 {
 u32 func_002537c8(u32) asm("func_002537c8");
 void func_0023fa08(u32, u32) asm("func_0023fa08");
-extern u32 D_0035f074 asm("D_0035f074");
+extern u32 pause_layfile asm("pause_layfile");
 /*TARGET 00258a88*/
 void pause_set_lead_mes(void) asm("pause_set_lead_mes");
 void pause_set_lead_mes(void) {
-    func_0023fa08(D_0035f074, func_002537c8(0));
+    func_0023fa08(pause_layfile, func_002537c8(0));
 }
 }  // namespace n00258a88
 
@@ -323,19 +323,19 @@ bool Pause::isPause() {
 // 00258ce8 (was src/anon/batch_w30.cpp)
 namespace n00258ce8 {
 // int_to_float_scaled
-extern u16 D_0035f0a8[3] asm("D_0035f0a8");
+extern u16 cm_comm_confirm_msg_ids[3] asm("cm_comm_confirm_msg_ids");
 // Sets the three confirmation message ids for the save/load screen (defaults when `a` is
 // null).
 /*TARGET 00258ce8*/
 void Tz__CmComm__InitConfirmMess(u16* a) asm("Tz__CmComm__InitConfirmMess");
 void Tz__CmComm__InitConfirmMess(u16* a) {
     if (!a) {
-        D_0035f0a8[0] = 0x9fcf;
-        D_0035f0a8[1] = 0x9fd0;
-        D_0035f0a8[2] = 0x9fd1;
+        cm_comm_confirm_msg_ids[0] = 0x9fcf;
+        cm_comm_confirm_msg_ids[1] = 0x9fd0;
+        cm_comm_confirm_msg_ids[2] = 0x9fd1;
         return;
     }
-    u16* d = D_0035f0a8;
+    u16* d = cm_comm_confirm_msg_ids;
     s32 i;
     for (i = 2; i >= 0; i--) {
         *d++ = *a++;
@@ -528,7 +528,7 @@ void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u16 D_0035f098[2][4] asm("D_0035f098");
-extern u16 D_0035f0a8[] asm("D_0035f0a8");
+extern u16 cm_comm_confirm_msg_ids[] asm("cm_comm_confirm_msg_ids");
 // Creates a yes/no style confirm selector: sets its items from `src`, alignment and
 // offsets, the current entry and the entry count.
 /*TARGET 00259108*/
@@ -545,12 +545,12 @@ void Tz__CmComm__CreateConfirmSelector(s32 o, s32 id, s32 a2, s32 a3, s32 a4, s3
     s32 i;
     if (two == 0) {
         n = 1;
-        vals[0] = D_0035f0a8[0];
+        vals[0] = cm_comm_confirm_msg_ids[0];
         kind = 67;
     } else {
         n = 2;
-        vals[0] = D_0035f0a8[2];
-        vals[1] = D_0035f0a8[1];
+        vals[0] = cm_comm_confirm_msg_ids[2];
+        vals[1] = cm_comm_confirm_msg_ids[1];
     }
     for (i = 0; i < 2; i++) {
         s32 k;
@@ -623,7 +623,7 @@ out:
 // 00259460 (was src/anon/batch_w1756.cpp)
 namespace n00259460 {
 struct E6_w1756 { s16 id; s16 a; s16 b; };
-extern E6_w1756 D_00372b50[] asm("D_00372b50");
+extern E6_w1756 cm_comm_item_icon_table[] asm("cm_comm_item_icon_table");
 // Returns the icon number for item kind `id` (second icon when `f` is set), default 11.
 /*TARGET 00259460*/
 s32 Tz__CmComm__GetItemIcon(s32 id, u8 f) asm("Tz__CmComm__GetItemIcon");
@@ -631,9 +631,9 @@ s32 Tz__CmComm__GetItemIcon(s32 id, u8 f)
 {
     s32 r = 11;
     s32 i;
-    for (i = 0; D_00372b50[i].id >= 0; i++) {
-        if (D_00372b50[i].id == id) {
-            if (f) r = D_00372b50[i].b; else r = D_00372b50[i].a;
+    for (i = 0; cm_comm_item_icon_table[i].id >= 0; i++) {
+        if (cm_comm_item_icon_table[i].id == id) {
+            if (f) r = cm_comm_item_icon_table[i].b; else r = cm_comm_item_icon_table[i].a;
             break;
         }
     }
@@ -1250,7 +1250,7 @@ namespace n00259e90 {
 struct E259 { u8 p0[8]; u8 f8[10]; u16 h18; u8 p1[16]; };
 // 0x001cfbd8: definition moved into src/anon/unit_001cf0b0.cpp
 
-extern E259 D_00372ed8[] asm("D_00372ed8");
+extern E259 cm_sl_slot_items[] asm("cm_sl_slot_items");
 extern void* cm_sl_list_sel asm("cm_sl_list_sel");
 extern u32 cm_sl_layout asm("cm_sl_layout");
 s32 Tz__CampMenu__GetWorldMapType(void) asm("Tz__CampMenu__GetWorldMapType");
@@ -1268,7 +1268,7 @@ void Tz__CmSLBase__SetupSlot(void) asm("Tz__CmSLBase__SetupSlot");
 void Tz__CmSLBase__SetupSlot(void) {
     for (s32 i = 0; i < 2; i++) {
         if (i == 1 && Tz__CampMenu__GetWorldMapType() == 2) break;
-        Tz__Select__SetItem(cm_sl_list_sel, i, 0, 0, cm_sl_layout, D_00372ed8[i].h18, &D_00372ed8[i], D_00372ed8[i].f8);
+        Tz__Select__SetItem(cm_sl_list_sel, i, 0, 0, cm_sl_layout, cm_sl_slot_items[i].h18, &cm_sl_slot_items[i], cm_sl_slot_items[i].f8);
         Tz__Select__SetExOffset(cm_sl_list_sel, i, 0, -1);
         func_00139620(func_002891b8(cm_sl_list_sel, i));
         func_001395f8(func_002891b8(cm_sl_list_sel, i));

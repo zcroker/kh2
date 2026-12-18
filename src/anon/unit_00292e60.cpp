@@ -38,7 +38,7 @@
 // Globals reached by address (symbols for the shiftable build).
 extern u32 SR_0035f4f4 asm("chg_member_member");
 extern u32 SR_0035f570 asm("jm_info_init");
-extern u32 SR_0035f574 asm("D_0035f574");
+extern u32 SR_0035f574 asm("jm_info_data_file");
 extern u8 SR_0035f4e2 asm("D_0035f4e2");
 extern u8 SR_0035f4f0 asm("chg_weapon_pause");
 extern u8 SR_0035f4f8 asm("chg_party_request_flag");
@@ -81,7 +81,7 @@ namespace n00292eb0 {
 
 s32 func_00293200(void) asm("func_00293200");
 extern s16 unit_load_queue_count asm("unit_load_queue_count");
-extern s32 D_0035f4c4 asm("D_0035f4c4");
+extern s32 unit_load_type asm("unit_load_type");
 u8 Tz__UnitLoad__BackReadItem(void) asm("Tz__UnitLoad__BackReadItem");
 u8 Tz__UnitLoad__BackReadFace(void) asm("Tz__UnitLoad__BackReadFace");
 // Background load step: returns -1 while busy, else reads the next queued item or face picture.
@@ -90,7 +90,7 @@ s32 Tz__UnitLoad__ReadCallback(void) asm("Tz__UnitLoad__ReadCallback");
 s32 Tz__UnitLoad__ReadCallback(void) {
     if (func_00293200()) return -1;
     if (!unit_load_queue_count) return 0;
-    if (!D_0035f4c4) return Tz__UnitLoad__BackReadItem();
+    if (!unit_load_type) return Tz__UnitLoad__BackReadItem();
     return Tz__UnitLoad__BackReadFace();
 }
 }  // namespace n00292eb0
@@ -106,8 +106,8 @@ union GU91 { u32 v; u8 c; };
 union GS91 { s32 v; u8 c; };
 extern u32* unit_load_queue asm("unit_load_queue");
 extern GE91 unit_load_cache asm("unit_load_cache");
-extern GU91 D_0035f4c8 asm("D_0035f4c8");
-extern GS91 D_0035f4c0 asm("D_0035f4c0");
+extern GU91 unit_load_buffer asm("unit_load_buffer");
+extern GS91 unit_load_slot_size asm("unit_load_slot_size");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
 extern char str_itempic_item_imd_fmt[] asm("str_itempic_item_imd_fmt");
 extern u8 D_00292e60[] asm("D_00292e60");
@@ -124,7 +124,7 @@ u32 Tz__UnitLoad__BackReadItem(void) {
     sprintf(buf, str_itempic_item_imd_fmt, lo);
     unit_load_cache.p[hi].a = lo;
     unit_load_cache.p[hi].b = 2;
-    unit_load_cache.p[hi].d = D_0035f4c8.v + hi * D_0035f4c0.v;
+    unit_load_cache.p[hi].d = unit_load_buffer.v + hi * unit_load_slot_size.v;
     unit_load_cache.p[hi].c = 0;
     YS__FILE__ReadBack(buf, unit_load_cache.p[hi].d, D_00292e60, &unit_load_cache.p[hi]);
     D_0035f4e2 = 1;
@@ -140,8 +140,8 @@ union G292p { Ent292* p; s32* q; void* v; s32 i; u8 c; };
 extern G292p unit_load_fname asm("unit_load_fname");
 extern G292p unit_load_queue asm("unit_load_queue");
 extern G292p unit_load_cache asm("unit_load_cache");
-extern G292p D_0035f4c0 asm("D_0035f4c0");
-extern G292p D_0035f4c8 asm("D_0035f4c8");
+extern G292p unit_load_slot_size asm("unit_load_slot_size");
+extern G292p unit_load_buffer asm("unit_load_buffer");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
 void strlen(void*) asm("strlen");
 // strlen
@@ -158,9 +158,9 @@ s32 Tz__UnitLoad__BackReadFace(void) {
     s32 lo = v & 0xffff;
     unit_load_cache.p[hi].a = lo;
     unit_load_cache.p[hi].b = 2;
-    unit_load_cache.p[hi].d = D_0035f4c8.i + hi * D_0035f4c0.i;
+    unit_load_cache.p[hi].d = unit_load_buffer.i + hi * unit_load_slot_size.i;
     unit_load_cache.p[hi].c = 0;
-    YS__FILE__ReadBack_2(unit_load_fname.v, unit_load_cache.p[hi].d, lo * D_0035f4c0.i / 2048, D_0035f4c0.i / 2048, (void*)func_00292e60, &unit_load_cache.p[hi]);
+    YS__FILE__ReadBack_2(unit_load_fname.v, unit_load_cache.p[hi].d, lo * unit_load_slot_size.i / 2048, unit_load_slot_size.i / 2048, (void*)func_00292e60, &unit_load_cache.p[hi]);
     D_0035f4e2 = 1;
     return 0;
 }
@@ -899,7 +899,7 @@ namespace n00293e00 {
 void* func_001063c0(s32, s32) asm("func_001063c0");
 void func_002907c0(void*, s32, s32) asm("func_002907c0");
 extern s32 jm_info_init asm("jm_info_init");
-extern void* D_0035f574 asm("D_0035f574");
+extern void* jm_info_data_file asm("jm_info_data_file");
 extern u32* D_0035f578 asm("D_0035f578");
 // Sets up the Journal info data: a 10-entry list and a cleared 16-word table.
 /*TARGET 00293e00*/
@@ -908,7 +908,7 @@ void Tz__JmInfo__Init(s32 a) {
     jm_info_init = a;
     void* p = func_001063c0(24, jm_info_init);
     func_002907c0(p, jm_info_init, 10);
-    D_0035f574 = p;
+    jm_info_data_file = p;
     u32* q = (u32*)func_001063c0(64, jm_info_init);
     u32* t = q;
     for (s32 i = 15; i >= 0; i--) *t++ = 0;
@@ -922,22 +922,22 @@ void Tz__JmInfo__Init(s32 a) {
 // 00293eb0 (was src/tozawa/jm_info.cpp)
 namespace Tz { // method 00293eb0
 extern u32 jm_info_init asm("jm_info_init");
-extern u32 D_0035f574 asm("D_0035f574");
+extern u32 jm_info_data_file asm("jm_info_data_file");
 extern u32 D_0035f578 asm("D_0035f578");
 void LoadDataFree(...) asm("_ZdlPv");
 /*TARGET 00293eb0*/
 // 00290940: moved to src/anon/unit_0028f1e0.cpp
 
 void JmInfo::Exit() {
-    if (D_0035f574 != 0) {
-        if (IsLoaded(D_0035f574) != 0) {
-            Unload(D_0035f574);
+    if (jm_info_data_file != 0) {
+        if (IsLoaded(jm_info_data_file) != 0) {
+            Unload(jm_info_data_file);
         }
     }
-    if (D_0035f574 != 0) {
-        u32 p = D_0035f574;
+    if (jm_info_data_file != 0) {
+        u32 p = jm_info_data_file;
         ((void (*)(u32))(((u32*)*(u32*)p)[1]))(p);  // vtable slot 1
-        D_0035f574 = 0;
+        jm_info_data_file = 0;
     }
     if (D_0035f578 != 0) {
         LoadDataFree(D_0035f578);
@@ -987,15 +987,15 @@ u32 JmInfo::isInit() { return (jm_info_init != 0); }
 namespace n00293fc0 {
 // 0x0026ec70: definition moved into src/anon/unit_0026c450.cpp
 
-extern void* D_0035f574 asm("D_0035f574");
+extern void* jm_info_data_file asm("jm_info_data_file");
 void func_00290940(void*) asm("func_00290940");
 u32 func_00293db8(u32, u32) asm("func_00293db8");
 void Tz__MenuFile__buildData(void*, u32, u32) asm("Tz__MenuFile__buildData");
 /*TARGET 00293fc0*/
 void Tz__JmInfo__SetLeadData(void) asm("Tz__JmInfo__SetLeadData");
 void Tz__JmInfo__SetLeadData(void) {
-    func_00290940(D_0035f574);
-    Tz__MenuFile__buildData(D_0035f574, func_00293db8(0, 0), 43);
+    func_00290940(jm_info_data_file);
+    Tz__MenuFile__buildData(jm_info_data_file, func_00293db8(0, 0), 43);
 }
 }  // namespace n00293fc0
 

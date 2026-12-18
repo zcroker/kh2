@@ -319,7 +319,7 @@ u32 CmNewFlg::GetSram() {
 
 // 002859c0 (was src/anon/tiny_auto80_fptr0.cpp)
 namespace n002859c0 {
-u32 func_002859f0() asm("_Z13func_002859f0v");
+u32 cm_new_flg_mark_new_equipment() asm("_Z29cm_new_flg_mark_new_equipmentv");
 u32 func_00285fa0() asm("_Z13func_00285fa0v");
 u32 func_00286298() asm("_Z13func_00286298v");
 u32 func_00286628() asm("_Z13func_00286628v");
@@ -328,7 +328,7 @@ u32 func_00286628() asm("_Z13func_00286628v");
 u32 Tz__CmNewFlg__Init(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18Tz__CmNewFlg__Initjjjj");
 u32 Tz__CmNewFlg__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
-    u32 (*fp_call0_002859f0)() = func_002859f0;
+    u32 (*fp_call0_002859f0)() = cm_new_flg_mark_new_equipment;
     r2 = fp_call0_002859f0();
     u32 (*fp_call0_00285fa0)() = func_00285fa0;
     r2 = fp_call0_00285fa0();
@@ -357,7 +357,7 @@ u32 func_002814b0(s32 i) asm("func_002814b0");
 u16* func_001a8110(u16* it) asm("func_001a8110");
 s32 byte_list_contains(u8 a) asm("byte_list_contains");
 s32 func_001a3570_59f0(u16 id) asm("func_001a3570");
-void ucall_2859f0(void) asm("_Z16u_call0_002859f0v");
+void ucall_2859f0(void) asm("_Z29cm_new_flg_mark_new_equipmentv");
 static inline void MarkFresh(u32* have, u32 id) {
     if (id && !(have[id >> 5] & (1 << (id & 31)))) {
         u32* f = cm_new_flg_bits.p->fresh;
@@ -374,7 +374,7 @@ static inline void MarkSeen(u32* have, u32 id) {
 }
 /*TARGET 002859f0*/
 // Flag equipment/items the player now holds that were not owned before.
-void ucall_2859f0(void) asm("_Z16u_call0_002859f0v");
+void ucall_2859f0(void) asm("_Z29cm_new_flg_mark_new_equipmentv");
 // Flag equipment/items the player now holds that were not owned before.
 void ucall_2859f0(void) {
     s32 i;

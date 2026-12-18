@@ -88,7 +88,7 @@ struct Allocator {
 u8 area_running;                // 1 while an area runs
 AREA area_current;              // current area
 AREA area_next;              // next area
-AREA D_0032bb00;
+AREA unit_group_map_jump_dest;
 AREA area_last_arrived;
 Allocator* area_allocator;        // area heap
 MAPJUMP_TASK* volatile area_map_jump_exec;

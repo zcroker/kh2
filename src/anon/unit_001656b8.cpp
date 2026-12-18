@@ -134,7 +134,7 @@ namespace n001656d0 {
 struct Nd12 { u32 f0; void* f4; u32 f8; Nd12* next; };
 struct L12 { Nd12* head; Nd12* tail; };
 extern L12 dk_obj_occ_list asm("dk_obj_occ_list");
-extern union { u32 v; u8 c; } D_0034c7a4 asm("D_0034c7a4");
+extern union { u32 v; u8 c; } dk_obj_occ_allocator asm("dk_obj_occ_allocator");
 void clear_3words(Nd12*) asm("clear_3words");
 void* func_001063c0(u32, u32) asm("func_001063c0");
 void dk__OctCollFile__setup(void*, u32, s32) asm("dk__OctCollFile__setup");
@@ -144,7 +144,7 @@ void dk__ObjOcc__setup(Nd12* n, u32 a1, u32 a2) asm("dk__ObjOcc__setup");
 void dk__ObjOcc__setup(Nd12* n, u32 a1, u32 a2) {
     clear_3words(n);
     n->f0 = a2;
-    void* o = func_001063c0(224, D_0034c7a4.v);
+    void* o = func_001063c0(224, dk_obj_occ_allocator.v);
     dk__OctCollFile__setup(o, a1, -1);
     n->f4 = o;
 
@@ -228,14 +228,14 @@ struct Pair_165898 { s32 a, b; };
 void* tz_alloc_165898(u32, u32) asm("_ZN2Tz13LoadDataAllocEjj");
 void lst_165898(void*) asm("_Z13zero_one_wordPv");
 extern Pair_165898 dk_obj_occ_list asm("dk_obj_occ_list");
-extern s32 D_0034c7a4 asm("D_0034c7a4");
+extern s32 dk_obj_occ_allocator asm("dk_obj_occ_allocator");
 extern Pool_165898* dk_objocc_pool asm("dk_objocc_pool");
 // Sets up the occlusion object pool: allocates 64 nodes, clears them and fills the free
 // index list.
 void dk__ObjOcc__init(u32 arg) asm("dk__ObjOcc__init");
 void dk__ObjOcc__init(u32 arg) {
     dk_obj_occ_list.b = 0;
-    D_0034c7a4 = arg;
+    dk_obj_occ_allocator = arg;
     dk_obj_occ_list.a = 0;
     Pool_165898* p = (Pool_165898*)tz_alloc_165898(sizeof(Pool_165898), arg);
     Node_165898* n = p->n;

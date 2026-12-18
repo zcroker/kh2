@@ -1415,11 +1415,11 @@ void YS__MOTION___capture(u8* p, u32 res, s8* id, u32 a, u32 b, s32* ref, f32 s)
 }
 }  // namespace g37
 
-extern "C" const char D_0036c5b0[] = "%03d0";
+extern "C" const char ys_motion_capture_name_fmt[] = "%03d0";
 
 // 001801b0 (src/anon/batch_w100.cpp)
 namespace g38 {
-extern char D_0036c5b0[] asm("D_0036c5b0");
+extern char ys_motion_capture_name_fmt[] asm("ys_motion_capture_name_fmt");
 extern s32 D_0034ec60 asm("D_0034ec60");
 u32 func_0016a080(u8*) asm("func_0016a080");
 s32 sprintf(char*, const char*, ...) asm("sprintf");
@@ -1431,7 +1431,7 @@ s32 YS__MOTION___Capture(u32 a, u32 b, u32 c, u8* o, u32 d, f32 k) {
     char name[16];
     u8** m;
     s32 i;
-    sprintf(name, D_0036c5b0, func_0016a080(o));
+    sprintf(name, ys_motion_capture_name_fmt, func_0016a080(o));
     YS__MOTION___capture(YS_PARTY(o)->motion, b, name, c, a, d, k);
     if (YS_PARTY(o)->flags_588 & 4) {
         m = YS_PARTY(o)->field_af8;

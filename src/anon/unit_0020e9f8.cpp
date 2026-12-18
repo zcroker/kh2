@@ -30,8 +30,8 @@ extern u8 ppp_fog_color[3] asm("ppp_fog_color");
 /*TARGET 0020e960*/
 // Resets the fog table and the fog colour (grey 0x80). The colour is one chained assignment at the end
 // (it stores [2] first and [0] last) and f5 is written before f4: both orders show in the retail schedule.
-void u_call0_0020e960(void) asm("_Z16u_call0_0020e960v");
-void u_call0_0020e960(void) {
+void ppp_fog_reset(void) asm("_Z13ppp_fog_resetv");
+void ppp_fog_reset(void) {
     f32 z = 0.0f;
     ppp_fog_params.f0 = z;
     ppp_fog_params.f1 = z;

@@ -1415,20 +1415,20 @@ void recom_end_effect(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 }  // namespace n0019d548
 
 // .rodata table at 0x36d3b8 (read by 0x19d588 through its extern; no code loads it directly)
-extern "C" const s32 D_0036d3b8[9] = { 50, 52, 54, 56, 58, 60, 62, 64, 66 };
+extern "C" const s32 recom_lockon_types[9] = { 50, 52, 54, 56, 58, 60, 62, 64, 66 };
 
 // ---- 0019d588 from src/anon/batch_w41.cpp
 namespace n0019d588 {
 struct W41S19 { u32 f0; s32 id; u32 res; };
 void recom_end_effect(W41S19*) asm("recom_end_effect");
 u32 lockon_pool_start(u32) asm("lockon_pool_start");
-extern u32 D_0036d3b8[] asm("D_0036d3b8");
+extern u32 recom_lockon_types[] asm("recom_lockon_types");
 // Reaction command: sets its id, ending the old effect when the id changes and starting the effect
 // for a nonzero id when none is running.
 void recom_set_id(W41S19* p, s32 id) asm("recom_set_id");
 void recom_set_id(W41S19* p, s32 id) {
     if (id != p->id) recom_end_effect(p);
-    if (id != 0 && p->res == 0) p->res = lockon_pool_start(D_0036d3b8[id - 1]);
+    if (id != 0 && p->res == 0) p->res = lockon_pool_start(recom_lockon_types[id - 1]);
     p->id = id;
 }
 }  // namespace n0019d588

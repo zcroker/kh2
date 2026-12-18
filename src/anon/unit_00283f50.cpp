@@ -41,7 +41,7 @@ void Tz__CmTutorial__Setup(void) asm("_Z21Tz__CmTutorial__Setupv");
 void Tz__CmTutorial__Setup(void) {
     u8 work0[128];
     u8 work1[32];
-    u8* p = (u8*)D_0035f2b4;
+    u8* p = (u8*)cm_tutorial_state;
     p += (s32)(s8)p[14];
 
     cmtutorial_make_gra_name((u32)work1, (s32)(s8)p[4]);
@@ -61,7 +61,7 @@ void func_00283fb0(void) asm("_Z13func_00283fb0v");
 void func_00283fb0(void) {
     u8 work0[128];
     u8 work1[32];
-    u8* p = (u8*)D_0035f2b4;
+    u8* p = (u8*)cm_tutorial_state;
 
     cmtutorial_make_gra_name((u32)work1, (s32)(s8)p[(s32)(s8)p[14] + 4]);
     func_00253b30((u32)work0, (u32)work1);

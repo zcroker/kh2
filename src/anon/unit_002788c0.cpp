@@ -49,7 +49,7 @@ void func_0027b960(void) asm("func_0027b960");
 extern u16 D_01e21ee0[2][4] asm("D_01e21ee0");
 extern const u16 D_00373e50[] asm("D_00373e50");
 extern const s16 D_00373e48[] asm("D_00373e48");
-extern const s16 D_00373e30[][3] asm("D_00373e30");
+extern const s16 cm_ability_type_table[][3] asm("cm_ability_type_table");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
 extern s32 camp_menu_lay_unit_seq asm("camp_menu_lay_unit_seq");
@@ -80,7 +80,7 @@ void Tz__CmAbility__SetupAbility(void) {
         for (j = 0; j < 4; j++) D_01e21ee0[i][j] = D_00373e50[v];
     }
     id = tz_menu_priority;
-    func_0028d8c0(m, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, D_00373e30[v][0], D_00373e30[v][2], 0);
+    func_0028d8c0(m, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, camp_menu_lay, cm_ability_type_table[v][0], cm_ability_type_table[v][2], 0);
     id++;
     cmability_split_type_index(func_002570a0(15), &a, &b);
     k = func_002570a0(16);

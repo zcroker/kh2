@@ -715,7 +715,7 @@ static inline Vq operator*(const Vq& a, f32 s) {
 u32 Ts__SUMMON_ENEMY__Get(u32, u32, u32, u32) asm("_Z21Ts__SUMMON_ENEMY__Getjjjj");
 // 002cec88: moved to src/taito/minigame_base.cpp (linked unit)
 
-extern u32 D_003637b0[8] asm("D_003637b0");
+extern u32 ts_summon_enemy_candidates[8] asm("ts_summon_enemy_candidates");
 extern u32 rand_state asm("rand_state");
 u8 YS__OBJENTRY__GetCacheBuffStatus(u32, u32) asm("YS__OBJENTRY__GetCacheBuffStatus");
 u8* func_0016e920(u32) asm("func_0016e920");
@@ -730,7 +730,7 @@ u32 Ts__SUMMON_ENEMY__Get(u32 a, u32, u32, u32) {
     u32 cand[12];
     u32* out = cand;
     s32 n = 0;
-    u32* src = D_003637b0;
+    u32* src = ts_summon_enemy_candidates;
     for (s32 i = 7; i >= 0; i--, src++) {
         if (YS__OBJENTRY__GetCacheBuffStatus(*src, 0) & 1) continue;
         if (func_00182690(func_0016e920(*src)[84])) {
@@ -750,11 +750,11 @@ u32 Ts__SUMMON_ENEMY__Get(u32 a, u32, u32, u32) {
 // 002eda00 (was gap)
 namespace n002eda00 {
 // twin of 0x2eda10
-extern u32* D_003637d0 asm("D_003637d0");
+extern u32* ts_skateboard_score_instance asm("ts_skateboard_score_instance");
 void gap_002eda00(u32* p) asm("gap_002eda00");
 void gap_002eda00(u32* p) {
     *p = 0;
-    D_003637d0 = p;
+    ts_skateboard_score_instance = p;
 }
 }  // namespace n002eda00
 
@@ -766,7 +766,7 @@ namespace n002eda10 {
 void Ts__SKATEBOARDSCORE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Ts__SKATEBOARDSCORE__ctorjjjj");
 // 0x002d8898: definition moved into src/anon/unit_002d6f70.cpp
 
-extern u32 D_003637d0_a asm("D_003637d0");
+extern u32 D_003637d0_a asm("ts_skateboard_score_instance");
 // Skateboard score constructor: clears its value and stores it as the current one.
 void Ts__SKATEBOARDSCORE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
@@ -778,10 +778,10 @@ void Ts__SKATEBOARDSCORE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002eda20 (was gap)
 namespace n002eda20 {
 // twin of 0x2eda30
-extern u32* D_003637d0 asm("D_003637d0");
+extern u32* ts_skateboard_score_instance asm("ts_skateboard_score_instance");
 void gap_002eda20() asm("gap_002eda20");
 void gap_002eda20() {
-    D_003637d0 = 0;
+    ts_skateboard_score_instance = 0;
 }
 }  // namespace n002eda20
 
@@ -793,7 +793,7 @@ namespace n002eda30 {
 void Ts__SKATEBOARDSCORE__clear_instance(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z35Ts__SKATEBOARDSCORE__clear_instancejjjj");
 // 0x002dc7f8: definition moved into src/anon/unit_002da040.cpp
 
-extern u32 D_003637d0_b asm("D_003637d0");
+extern u32 D_003637d0_b asm("ts_skateboard_score_instance");
 void Ts__SKATEBOARDSCORE__clear_instance(u32 a0, u32 a1, u32 a2, u32 a3) {
     D_003637d0_b = 0;
 }
@@ -865,7 +865,7 @@ void Ts__SKATEBOARDSCORE__Start(void) asm("_Z26Ts__SKATEBOARDSCORE__Startv");
 // 002ec1d0: moved to src/anon/unit_002eaf38.cpp
 
 void Ts__SKATEBOARDSCORE__Start(void) {
-    if (D_003637d0 != 0) {
+    if (ts_skateboard_score_instance != 0) {
         return;
     }
 
@@ -881,7 +881,7 @@ namespace n002edb90 {
 u32 timer_countdown_signal151(u32, u32, u32, u32) asm("_Z25timer_countdown_signal151jjjj");
 /*TARGET 002edb90*/
 u32 Ts__SKATEBOARDSCORE__ExecTask(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29Ts__SKATEBOARDSCORE__ExecTaskjjjj");
-extern u32 D_003637d0_c asm("D_003637d0");
+extern u32 D_003637d0_c asm("ts_skateboard_score_instance");
 u32 Ts__SKATEBOARDSCORE__ExecTask(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
     r5 = r4;
@@ -896,7 +896,7 @@ void Ts__SKATEBOARDSCORE__clear_instance(...) asm("Ts__SKATEBOARDSCORE__clear_in
 u32 func_00106420(...) asm("func_00106420");
 /*TARGET 002edbb0*/
 void Ts__SKATEBOARDSCORE__ExecFinalize() asm("_Z33Ts__SKATEBOARDSCORE__ExecFinalizev");
-extern u32 D_003637d0_d asm("D_003637d0");
+extern u32 D_003637d0_d asm("ts_skateboard_score_instance");
 // Frees the skateboard score display.
 void Ts__SKATEBOARDSCORE__ExecFinalize() {
     u32 s0 = D_003637d0_d;

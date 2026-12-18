@@ -94,7 +94,7 @@ extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8 D_0035edf0 asm("D_0035edf0");
 extern s32 D_0035edf4 asm("D_0035edf4");
-extern u8 D_0035edfc asm("D_0035edfc");
+extern u8 ttpt_new_mark_bits asm("ttpt_new_mark_bits");
 extern u8* ttpt_layout asm("ttpt_layout");
 extern u8* D_0035edd8 asm("D_0035edd8");
 extern u8* ttpt_item_info_layout asm("ttpt_item_info_layout");
@@ -148,7 +148,7 @@ void Tz__TTPT__Setup(void) {
             if (!func_001a6d08(t)) { ok = 0; break; }
         }
         if (ok) {
-            n = i; if (D_0035edf4) n = i + 3; if (Tz__SubMenu__isSetNew(0, n) == 0) D_0035edfc |= 1 << i;
+            n = i; if (D_0035edf4) n = i + 3; if (Tz__SubMenu__isSetNew(0, n) == 0) ttpt_new_mark_bits |= 1 << i;
             if (e->f10) sel = i;
             Tz__Select__SetItem(ttpt_top_sel, i, 0, 0, ttpt_layout, e->f12, e, e->name);
             o = func_002891b8(ttpt_top_sel, i);
@@ -203,7 +203,7 @@ void Tz__TTPT__Setup(void) {
 // 0024d348 (was src/anon/batch_wcx2.cpp)
 namespace n0024d348 {
 struct Opt28 { u8 pad[8]; u8 text[8]; s8 def; u8 pad2; u16 id; u8 pad3[16]; };
-extern Opt28 D_00372298[] asm("D_00372298");
+extern Opt28 ttpt_sel_options[] asm("ttpt_sel_options");
 extern u32 ttpt_sel asm("ttpt_sel");
 extern u32 ttpt_layout asm("ttpt_layout");
 extern u32 ttpt_help_msg asm("ttpt_help_msg");
@@ -227,9 +227,9 @@ void Tz__TTPT__SetupSel(void)
 {
     s32 sel = 0;
     for (s32 i = 0; i < 2; i++) {
-        Opt28* e = (Opt28*)((u8*)(i * 36) + (u32)D_00372298);
+        Opt28* e = (Opt28*)((u8*)(i * 36) + (u32)ttpt_sel_options);
         if (e->def) sel = i;
-        Tz__Select__SetItem(ttpt_sel, i, 0, 0, ttpt_layout, e->id, e, (u8*)(i * 36) + (u32)D_00372298[0].text);
+        Tz__Select__SetItem(ttpt_sel, i, 0, 0, ttpt_layout, e->id, e, (u8*)(i * 36) + (u32)ttpt_sel_options[0].text);
         u8* o = func_002891b8(ttpt_sel, i);
         Tz__Select__SetExOffset(ttpt_sel, i, func_0023aa78(o + 24), 0);
         u32 x = func_0023aa98(o + 24);
@@ -238,7 +238,7 @@ void Tz__TTPT__SetupSel(void)
         func_001395f8(o);
     }
     Tz__Select__SetCurrent(ttpt_sel, sel, 1, 0, 2);
-    func_002b4388(ttpt_help_msg, &D_00372298[sel], 0);
+    func_002b4388(ttpt_help_msg, &ttpt_sel_options[sel], 0);
 }
 }  // namespace n0024d348
 
@@ -597,7 +597,7 @@ void Tz__TTPT__Draw(void) {
 namespace n0024dd68 {
 extern s32 ttpt_item_info_layout asm("ttpt_item_info_layout");
 extern s32 ttpt_help_msg asm("ttpt_help_msg");
-extern u8 D_00372298[] asm("D_00372298");
+extern u8 ttpt_sel_options[] asm("ttpt_sel_options");
 s32 func_00287cd0_a(s32) asm("func_00287cd0");
 s32 func_00289310_a(s32) asm("func_00289310");
 s32 func_002891e8_a(s32) asm("func_002891e8");
@@ -634,7 +634,7 @@ void Tz__TTPT__DrawSelector(s32 a0, s32 a1, s32 a2)
     {
       Tz__MenuCursor__SetParent(a2, func_002891d0(a0));
     }
-    p = D_00372298;
+    p = ttpt_sel_options;
     if (a1 == 0)
     {
       if (a0 || p)
@@ -907,7 +907,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 // 0x002491d0: definition moved into src/anon/unit_00247ff0.cpp
 
-extern s8 D_0035edfc asm("D_0035edfc");
+extern s8 ttpt_new_mark_bits asm("ttpt_new_mark_bits");
 extern u8* ttpt_new_marks asm("ttpt_new_marks");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 ttpt_top_sel asm("ttpt_top_sel");
@@ -929,14 +929,14 @@ void ttpt_mark_current_seen(void) asm("ttpt_mark_current_seen");
 void Tz__TTPT__CreateNewMark(void) asm("Tz__TTPT__CreateNewMark");
 void Tz__TTPT__CreateNewMark(void)
 {
-    if (!D_0035edfc) return;
+    if (!ttpt_new_mark_bits) return;
     if (dk_obj2d_is_registered(ttpt_new_marks)) return;
     s32 id = tz_menu_priority + 1;
     s32 n = func_0028afa8(ttpt_top_sel);
     for (s32 i = 0; i < n; i++) {
         u8* o = func_002891b8(ttpt_top_sel, i);
         u8* a = o + 24;
-        if ((u8)((D_0035edfc >> i) & 1)) {
+        if ((u8)((ttpt_new_mark_bits >> i) & 1)) {
             func_0028d8c0__59439(ttpt_new_marks + i * 408, id, 0, 0, ttpt_layout, 38, -1, 0);
             func_0028dcc0__59439(ttpt_new_marks + i * 408, o);
             func_00139648(ttpt_new_marks + i * 408);
@@ -991,7 +991,7 @@ void ttpt_mark_current_seen(void) asm("ttpt_mark_current_seen");
 // 0028fe38: moved to src/anon/unit_0028f1e0.cpp
 // ---- 0024e5b0
 extern u32 ttpt_top_sel asm("ttpt_top_sel");
-extern s8 D_0035edfc asm("D_0035edfc");
+extern s8 ttpt_new_mark_bits asm("ttpt_new_mark_bits");
 extern u8* ttpt_new_marks asm("ttpt_new_marks");
 extern s32 D_0035edf4 asm("D_0035edf4");
 s32 func_002891e8(u32) asm("func_002891e8");
@@ -1004,7 +1004,7 @@ void Tz__SubMenu__SetNew(u32, s32) asm("Tz__SubMenu__SetNew");
 void ttpt_mark_current_seen() asm("ttpt_mark_current_seen");
 void ttpt_mark_current_seen() {
     s32 i = func_002891e8(ttpt_top_sel);
-    if (!((D_0035edfc >> i) & 1)) return;
+    if (!((ttpt_new_mark_bits >> i) & 1)) return;
     if (func_00139d78_e5b0(ttpt_new_marks + i * 408)) {
         u8* a = ttpt_new_marks + i * 408;
         if (((DkSprite*)a)->anim != 37) func_00138c10_e5b0(a, 37);

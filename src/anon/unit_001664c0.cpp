@@ -70,14 +70,14 @@ u32 dk__Tim2__getWidthHeight(u32 a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 *a5
 
 // ---- 00166618 from src/anon/batch_w65.cpp
 namespace n00166618 {
-extern u8 D_0034c7b0[] asm("D_0034c7b0");
+extern u8 gs_load_image_packets[] asm("gs_load_image_packets");
 void sceGsSetDefLoadImage(void*, s32, s32, s32, s32, s32, s32, s32) asm("sceGsSetDefLoadImage");
 void FlushCache(s32) asm("FlushCache");
 void sceGsExecLoadImage(void*, u32) asm("sceGsExecLoadImage");
 // Uploads an image to GS video memory.
 void gs_load_image(u32 a, s16 b, s16 c, s16 d, s16 e, s16 f, s32 i) asm("gs_load_image");
 void gs_load_image(u32 a, s16 b, s16 c, s16 d, s16 e, s16 f, s32 i) {
-    u8* s = D_0034c7b0 + i * 96;
+    u8* s = gs_load_image_packets + i * 96;
     sceGsSetDefLoadImage(s, c, d >> 6, b, 0, f, d, e);
     FlushCache(0);
     sceGsExecLoadImage(s, a);
@@ -264,8 +264,8 @@ typedef struct { sceGsPmode pmode; sceGsSmode2 smode2; sceGsDispfb dispfb; sceGs
 typedef struct { u32 fbp; s16 w, h, psm, x, y; u8 direct; } Screen1669e0;
 extern u16 D_0034c870 asm("D_0034c870");
 extern u16 D_0034c872 asm("D_0034c872");
-extern u16 D_0034c874 asm("D_0034c874");
-extern u16 D_0034c876 asm("D_0034c876");
+extern u16 disp_offset_x asm("disp_offset_x");
+extern u16 disp_offset_y asm("disp_offset_y");
 void config_get_screen_offset(s32*, s32*) asm("config_get_screen_offset");
 void sceGsSetDefDispEnv(sceGsDispEnv*, s16, s16, s16, s16, s16) asm("sceGsSetDefDispEnv");
 void sceGsPutDispEnv(sceGsDispEnv*) asm("sceGsPutDispEnv");
@@ -283,7 +283,7 @@ void screen_set_display_env(Screen1669e0* s)
     D_0034c870 = dx;
     D_0034c872 = dy;
     *(u64*)0x120000d0 = 0;
-    sceGsSetDefDispEnv(&env, s->psm, s->w, s->h, D_0034c874 + (s->x + dx), D_0034c876 + (s->y + dy));
+    sceGsSetDefDispEnv(&env, s->psm, s->w, s->h, disp_offset_x + (s->x + dx), disp_offset_y + (s->y + dy));
     env.dispfb.FBP = s->fbp;
     sceGsPutDispEnv(&env);
     if (s->direct) {
@@ -306,34 +306,34 @@ void func_00166c58(GsRect166* p, u8 v) {
 
 // ---- 00166c68 gap: clear the display offset
 namespace n00166c68 {
-extern s16 D_0034c874 asm("D_0034c874");
-extern s16 D_0034c876 asm("D_0034c876");
+extern s16 disp_offset_x asm("disp_offset_x");
+extern s16 disp_offset_y asm("disp_offset_y");
 void func_00166c68() asm("func_00166c68");
 void func_00166c68() {
-    D_0034c874 = 0;
-    D_0034c876 = 0;
+    disp_offset_x = 0;
+    disp_offset_y = 0;
 }
 }  // namespace n00166c68
 
 // ---- 00166c80 from src/anon/batch_w3.cpp
 namespace n00166c80 {
-extern s16 D_0034c874 asm("D_0034c874");
-extern s16 D_0034c876 asm("D_0034c876");
+extern s16 disp_offset_x asm("disp_offset_x");
+extern s16 disp_offset_y asm("disp_offset_y");
 void disp_set_offset(s16 a, s16 b) asm("disp_set_offset");
 void disp_set_offset(s16 a, s16 b) {
-    D_0034c874 = a;
-    D_0034c876 = b;
+    disp_offset_x = a;
+    disp_offset_y = b;
 }
 }  // namespace n00166c80
 
 // ---- 00166ca8 gap: read the display offset
 namespace n00166ca8 {
-extern u16 D_0034c874 asm("D_0034c874");
-extern u16 D_0034c876 asm("D_0034c876");
+extern u16 disp_offset_x asm("disp_offset_x");
+extern u16 disp_offset_y asm("disp_offset_y");
 void func_00166ca8(u16* x, u16* y) asm("func_00166ca8");
 void func_00166ca8(u16* x, u16* y) {
-    *x = D_0034c874;
-    *y = D_0034c876;
+    *x = disp_offset_x;
+    *y = disp_offset_y;
 }
 }  // namespace n00166ca8
 

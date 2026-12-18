@@ -985,14 +985,14 @@ struct Pad10 {
     u16 d, e, f;
     Pad10() { u16 m = 0xffff; a = m; b = m; c = m; d = m; e = m; f = m; }
 };
-Pad10 func_00199718(u32, s32) asm("func_00199718");
+Pad10 area_jump_target_build(u32, s32) asm("area_jump_target_build");
 void AREA__MapJump(Pad10*, u32, u32, u32, u32) asm("AREA__MapJump");
 union U32x { u32 u; u16 h; u8 b; };
 // Script call: sets up a map jump to another area.
 void YS__trap_area_setjump(U32x* p) asm("YS__trap_area_setjump");
 void YS__trap_area_setjump(U32x* p) {
     Pad10 s;
-    s = func_00199718(p[0].u, -1);
+    s = area_jump_target_build(p[0].u, -1);
     AREA__MapJump(&s, p[1].u, 0, 0, 0);
 }
 }  // namespace n00173008
@@ -1023,11 +1023,11 @@ void func_001730b0(u32 a0) {
 // ---- 001730e0 gap
 namespace g001730e0 {
 extern Key area_current asm("area_current");
-extern Key D_0032bb00 asm("D_0032bb00");
+extern Key unit_group_map_jump_dest asm("unit_group_map_jump_dest");
 void func_001730e0(BD_VALUE* bd) asm("func_001730e0");
 void func_001730e0(BD_VALUE* bd) {
-    D_0032bb00 = area_current;
-    D_0032bb00.c++;
+    unit_group_map_jump_dest = area_current;
+    unit_group_map_jump_dest.c++;
 }
 }  // namespace g001730e0
 
@@ -1045,7 +1045,7 @@ void func_00173120(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // ---- 00173148 gap
 namespace g00173148 {
-extern Key D_0032bb00 asm("D_0032bb00");
+extern Key unit_group_map_jump_dest asm("unit_group_map_jump_dest");
 extern Key area_last_arrived asm("area_last_arrived");
 extern u16 D_0032bb14 asm("D_0032bb14");
 // Script built-in: sets up a map jump to the stored destination, with fixed entrances
@@ -1055,10 +1055,10 @@ void func_00173148(BD_VALUE* bd) {
     u32 x = D_0032bb14;
     bool b = x > 50;
     if (b) return;
-    D_0032bb00 = area_last_arrived;
-    if (D_0032bb00.a != 17) return;
-    D_0032bb00.c = 50;
-    if ((D_0032bb00.b == 5 && D_0032bb00.g == 21) || (D_0032bb00.b == 8 && D_0032bb00.g == 22)) D_0032bb00.c = 55;
+    unit_group_map_jump_dest = area_last_arrived;
+    if (unit_group_map_jump_dest.a != 17) return;
+    unit_group_map_jump_dest.c = 50;
+    if ((unit_group_map_jump_dest.b == 5 && unit_group_map_jump_dest.g == 21) || (unit_group_map_jump_dest.b == 8 && unit_group_map_jump_dest.g == 22)) unit_group_map_jump_dest.c = 55;
 }
 }  // namespace g00173148
 
@@ -1428,22 +1428,22 @@ void YS__trap_obj_is_air(W1775Self* s) {
 // ---- 00173918 from src/anon/batch_w41.cpp
 namespace n00173918 {
 typedef unsigned int u128 __attribute__((mode(TI)));
-extern s8 D_01c5f4f0 asm("D_01c5f4f0");
-extern u128 D_01c5f500 asm("D_01c5f500");
+extern s8 ys_trap_obj_moved_guard asm("ys_trap_obj_moved_guard");
+extern u128 ys_trap_obj_moved asm("ys_trap_obj_moved");
 void func_00175540(void) asm("func_00175540");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 // Script call: returns how far the object moved this frame in a static vector.
 void YS__trap_obj_get_moved(u8** p) asm("YS__trap_obj_get_moved");
 void YS__trap_obj_get_moved(u8** p) {
 
-    if (!D_01c5f4f0) {
-        D_01c5f4f0 = 1;
+    if (!ys_trap_obj_moved_guard) {
+        ys_trap_obj_moved_guard = 1;
         func_002fd188(func_00175540);
     }
     u8* s = ((YsTrapRef*)p[0])->obj->field_860_bytes;
-    if ((u128*)s != &D_01c5f500)
-        asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&D_01c5f500), "r"(s) : "$8", "memory");
-    *p = (u8*)&D_01c5f500;
+    if ((u128*)s != &ys_trap_obj_moved)
+        asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&ys_trap_obj_moved), "r"(s) : "$8", "memory");
+    *p = (u8*)&ys_trap_obj_moved;
 }
 }  // namespace n00173918
 
@@ -1468,20 +1468,20 @@ u32 func_00173980(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001739b8 from src/anon/batch_w42.cpp
 namespace n001739b8 {
 typedef unsigned int u128 __attribute__((mode(TI)));
-extern s8 D_01c5f510 asm("D_01c5f510");
-extern u128 D_01c5f520 asm("D_01c5f520");
+extern s8 ys_trap_obj_wish_movement_guard asm("ys_trap_obj_wish_movement_guard");
+extern u128 ys_trap_obj_wish_movement asm("ys_trap_obj_wish_movement");
 extern u8 D_00175548[] asm("D_00175548");
 void func_002fd188(void*) asm("func_002fd188");
 // Script call: returns the object's wished movement vector in a static vector.
 void YS__trap_obj_get_wish_movement(u128** out) asm("YS__trap_obj_get_wish_movement");
 void YS__trap_obj_get_wish_movement(u128** out)
 {
-    if (!D_01c5f510) {
-        D_01c5f510 = 1;
+    if (!ys_trap_obj_wish_movement_guard) {
+        ys_trap_obj_wish_movement_guard = 1;
         func_002fd188(D_00175548);
     }
     u128* src = (u128*)((YsTrapRef*)*out)->obj->field_850;
-    u128* dst = &D_01c5f520;
+    u128* dst = &ys_trap_obj_wish_movement;
     if (src != dst) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(dst), "r"(src) : "$8", "memory");
     *out = dst;
 }

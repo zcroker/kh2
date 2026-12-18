@@ -1445,15 +1445,15 @@ u8* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 void YS__CROWDEFFECT__PreExec(void) asm("YS__CROWDEFFECT__PreExec");
 void func_001c2578(u32) asm("func_001c2578");
 extern u32 ys_player asm("ys_player");
-extern u8 D_00352a60[] asm("D_00352a60");
+extern u8 ys_crowdobj_player_pos[] asm("ys_crowdobj_player_pos");
 // Crowd object per frame: stores the player position and runs the crowd effects.
 /*TARGET 001dbad0*/
 void YS__CROWDOBJ___OVR_exec(u32 a) asm("YS__CROWDOBJ___OVR_exec");
 void YS__CROWDOBJ___OVR_exec(u32 a) {
     if (YS__OBJ__is_exist(ys_player)) {
         u8* v = YS__OBJ__get_pos(ys_player);  // obj_get_attach_or_alt
-        if (v != D_00352a60)
-            asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(D_00352a60), "r"(v) : "$8", "memory");
+        if (v != ys_crowdobj_player_pos)
+            asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(ys_crowdobj_player_pos), "r"(v) : "$8", "memory");
     }
     YS__CROWDEFFECT__PreExec();
     func_001c2578(a);

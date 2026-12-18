@@ -78,7 +78,7 @@ void ryj__PAX__dtor_base(Nd_001ddd30* a0) {
 
 // 001ddd88 (was src/anon/batch_w28.cpp)
 namespace n001ddd88 {
-u32 func_00321cb0(void*, void*) asm("func_00321cb0");
+u32 list20_contains_node(void*, void*) asm("list20_contains_node");
 void ryj__PAX__ensure(void*) asm("ryj__PAX__ensure");
 extern u8 ryj_pax_list[] asm("ryj_pax_list");
 // 0x001d9148: definition moved into src/anon/unit_001d7458.cpp
@@ -88,7 +88,7 @@ void func_001ddd88(void* p) asm("_ZN3ryj3PAXD1Ev");
 /*TARGET 001ddd88*/
 void func_001ddd88(void* p) asm("_ZN3ryj3PAXD1Ev");
 void func_001ddd88(void* p) {
-    if (func_00321cb0(ryj_pax_list, p)) ryj__PAX__ensure(p);
+    if (list20_contains_node(ryj_pax_list, p)) ryj__PAX__ensure(p);
 }
 }  // namespace n001ddd88
 
@@ -142,7 +142,7 @@ namespace n001dde40 {
 struct LNode { u32 used; u32 pad[4]; LNode* next; };
 struct LList { LNode* head; LNode* tail; };
 extern LList ryj_pax_list asm("ryj_pax_list");
-s32 func_00321cb0(void*, void*) asm("func_00321cb0");
+s32 list20_contains_node(void*, void*) asm("list20_contains_node");
 void ryj__PAX__kill_all(void*) asm("ryj__PAX__kill_all");
 // Removes particle effect node `n` from the active list after killing all of its parts,
 // and marks it unused.
@@ -150,7 +150,7 @@ void ryj__PAX__kill_all(void*) asm("ryj__PAX__kill_all");
 void ryj__PAX__ensure(LNode* n) asm("ryj__PAX__ensure");
 void ryj__PAX__ensure(LNode* n) {
     LNode* prev;
-    if (!func_00321cb0(&ryj_pax_list, n)) return;
+    if (!list20_contains_node(&ryj_pax_list, n)) return;
     ryj__PAX__kill_all(n);
     if (n == ryj_pax_list.head) {
         ryj_pax_list.head = n->next;
@@ -512,7 +512,7 @@ void PAX_unbind(u8* pax, void* e) {
 
 // 001de568 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n001de568 {
-u32 func_00321cb0(u32, u32, u32, u32) asm("_Z13func_00321cb0jjjj");
+u32 list20_contains_node(u32, u32, u32, u32) asm("_Z20list20_contains_nodejjjj");
 extern u8 ryj_pax_list asm("ryj_pax_list");
 /*TARGET 001de568*/
 // 0x001dcc48: definition moved into src/anon/unit_001dbfd8.cpp
@@ -524,7 +524,7 @@ u32 func_001de568(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r5 = r4;
     r4 = (u32)&ryj_pax_list;
-    u32 (*fp_call4_00321cb0)(u32, u32, u32, u32) = func_00321cb0;
+    u32 (*fp_call4_00321cb0)(u32, u32, u32, u32) = list20_contains_node;
     r2 = fp_call4_00321cb0(r4, r5, r6, r7);
     return r2;
 }

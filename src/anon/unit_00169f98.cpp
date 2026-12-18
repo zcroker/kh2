@@ -359,7 +359,7 @@ void YS__OBJ___OVR__destroy(u32 obj) {
 namespace n0016a358 {
 // Disables sibling-call optimisation where the original keeps jal + epilogue.
 struct NoTail82 { ~NoTail82() {} };
-extern u8 D_0034d850[] asm("D_0034d850");
+extern u8 ys_obj_vtable[] asm("ys_obj_vtable");
 void YS__SHEET__Free(u32) asm("YS__SHEET__Free");
 void YS__OBJCLSN__free(u32) asm("YS__OBJCLSN__free");
 // to_105110
@@ -387,7 +387,7 @@ void YS__OBJ__dtor_base(u32 objAddr, u32, u32, u32)
     NoTail82 nt;
     u8* o = (u8*)objAddr;
     u32 p;
-    ((U169Obj*)o)->vt = (u32)D_0034d850;
+    ((U169Obj*)o)->vt = (u32)ys_obj_vtable;
     if (((U169Obj*)o)->sheet_u) YS__SHEET__Free(((U169Obj*)o)->sheet_u);
     if (((U169Obj*)o)->clsn_828) YS__OBJCLSN__free(((U169Obj*)o)->clsn_828);  // to_105110
     if (((U169Obj*)o)->clsn_510) YS__OBJCLSN__free(((U169Obj*)o)->clsn_510);  // to_105110
@@ -410,7 +410,7 @@ void YS__OBJ__dtor_base(u32 objAddr, u32, u32, u32)
 namespace n0016a420 {
 // Local with a non-trivial destructor: keeps the final call a jal.
 struct NoTail { ~NoTail() {} };
-extern u32 D_0034d850[] asm("D_0034d850");
+extern u32 ys_obj_vtable[] asm("ys_obj_vtable");
 void YS__SHEET__Free(void*) asm("YS__SHEET__Free");
 void YS__OBJCLSN__free(void*) asm("YS__OBJCLSN__free");
 // to_105110
@@ -428,7 +428,7 @@ void YS__OBJ__dtor(u8* p) asm("YS__OBJ__dtor");
 // Destructor body: reset vtable, release owned objects and members.
 void YS__OBJ__dtor(u8* p) {
     NoTail nt;
-    *(u32*)p = (u32)D_0034d850;
+    *(u32*)p = (u32)ys_obj_vtable;
     if (((U169Obj*)p)->sheet_u) YS__SHEET__Free((void*)((U169Obj*)p)->sheet_u);
     if (((U169Obj*)p)->clsn_828) YS__OBJCLSN__free((void*)((U169Obj*)p)->clsn_828);  // to_105110
     if (((U169Obj*)p)->clsn_510) YS__OBJCLSN__free((void*)((U169Obj*)p)->clsn_510);  // to_105110
@@ -452,7 +452,7 @@ namespace n0016a4e8 {
 // 0x00165a10: definition moved into src/anon/unit_001656b8.cpp
 
 // --- 0016a4e8: deleting destructor
-extern u8 D_0034d850[] asm("D_0034d850");
+extern u8 ys_obj_vtable[] asm("ys_obj_vtable");
 void YS__SHEET__Free(u32) asm("YS__SHEET__Free");
 void YS__OBJCLSN__free(u32) asm("YS__OBJCLSN__free");
 // to_105110
@@ -469,7 +469,7 @@ void func_001ddd88(u8*) asm("func_001ddd88");
 /*TARGET 0016a4e8*/
 void YS__OBJ__deleting_dtor(u8* o) asm("YS__OBJ__deleting_dtor");
 void YS__OBJ__deleting_dtor(u8* o) {
-    ((U169Obj*)o)->vt = (u32)D_0034d850;
+    ((U169Obj*)o)->vt = (u32)ys_obj_vtable;
     if (((U169Obj*)o)->sheet_u) YS__SHEET__Free(((U169Obj*)o)->sheet_u);
     if (((U169Obj*)o)->clsn_828) YS__OBJCLSN__free(((U169Obj*)o)->clsn_828);  // to_105110
     if (((U169Obj*)o)->clsn_510) YS__OBJCLSN__free(((U169Obj*)o)->clsn_510);  // to_105110

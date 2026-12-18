@@ -71,7 +71,7 @@ struct GsPkt1877 {
     u64 fogcol, fogcolAddr;
 };
 extern GsPkt1877 D_01da8bb0 asm("D_01da8bb0");
-extern GsPkt1877 D_01da8c40 asm("D_01da8c40");
+extern GsPkt1877 ppp_gs_fogcol_packet asm("ppp_gs_fogcol_packet");
 extern u64 D_00352c00 asm("D_00352c00");
 extern u32 D_00352bf4 asm("D_00352bf4");
 // Transform the 8 box corners in place and compute their min/max.
@@ -98,7 +98,7 @@ void u_call0_0020de30() {
     p->texaAddr = 0x3b;
     p->fogcol = 0x808080;
     p->fogcolAddr = 0x3d;
-    p = &D_01da8c40;
+    p = &ppp_gs_fogcol_packet;
     p->tag0 = (7ULL << 60) | 0x8001;
     p->tag1 = 0xeeeeeee;
     p->frame = D_00352c00;
@@ -122,15 +122,15 @@ void u_call0_0020de30() {
 namespace n0020df70 {
 struct W3728_Tag { union { w3728_u128 q; struct { u32 x0; W3728_Tag* x4; W3728_Tag* x8; u32 xc; } w; }; };
 extern W3728_Tag dma_pri_list16[289] asm("dma_pri_list16");
-extern u8 D_01da8c40[] asm("D_01da8c40");
+extern u8 ppp_gs_fogcol_packet[] asm("ppp_gs_fogcol_packet");
 struct W3728_NoTail { ~W3728_NoTail() {} };
 void dma_pri_list_add(void*, s32, s32, s32) asm("dma_pri_list_add");
 void dma_pri_list_add_b(void*, s32, s32, s32) asm("dma_pri_list_add_b");
 // Builds a chain of 289 DMA tag quadwords (each linked to the next), ends it, and adds
 // the two DMA lists to the priority list 9.
 /*TARGET 0020df70*/
-void u_call0_0020df70() asm("_Z16u_call0_0020df70v");
-void u_call0_0020df70() {
+void dma_pri_list16_build_chain() asm("_Z26dma_pri_list16_build_chainv");
+void dma_pri_list16_build_chain() {
     W3728_NoTail nt;
     w3728_u128 v = 0x20000000;   // t5: the tag quadword
     W3728_Tag* p = dma_pri_list16;
@@ -149,7 +149,7 @@ void u_call0_0020df70() {
     p->w.x0 = 0x70000000;
     asm volatile("addiu %0,%0,%%lo(D_01da8bb0)" : "+r"(a));
     dma_pri_list_add(a, 9, 0, 0);
-    dma_pri_list_add_b(D_01da8c40, 9, 15, 0);
+    dma_pri_list_add_b(ppp_gs_fogcol_packet, 9, 15, 0);
 }
 }  // namespace n0020df70
 
@@ -161,7 +161,7 @@ void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 void func_003058a0(s32) asm("func_003058a0");
 void sceDmaSend(void*, void*) asm("sceDmaSend");
 struct Pkt20 { u128 tag; u8 pad[112]; u64 rgb; u64 reg; };
-extern Pkt20 D_01da8c40 asm("D_01da8c40");
+extern Pkt20 ppp_gs_fogcol_packet asm("ppp_gs_fogcol_packet");
 extern u8 ppp_fog_color[] asm("ppp_fog_color");
 extern void* ppp_gif_dma_chan asm("ppp_gif_dma_chan");
 // Sends the fog color register to the GS with a one-off DMA packet.
@@ -169,15 +169,15 @@ extern void* ppp_gif_dma_chan asm("ppp_gif_dma_chan");
 void gs_send_fogcol(void*) asm("_Z14gs_send_fogcolPv");
 void gs_send_fogcol(void*)
 {
-    u128 save = D_01da8c40.tag;
-    D_01da8c40.tag = 0x70000008;
-    D_01da8c40.rgb = ppp_fog_color[0] | ((u64)ppp_fog_color[1] << 8) | ((u64)ppp_fog_color[2] << 16);
-    D_01da8c40.reg = 61;
+    u128 save = ppp_gs_fogcol_packet.tag;
+    ppp_gs_fogcol_packet.tag = 0x70000008;
+    ppp_gs_fogcol_packet.rgb = ppp_fog_color[0] | ((u64)ppp_fog_color[1] << 8) | ((u64)ppp_fog_color[2] << 16);
+    ppp_gs_fogcol_packet.reg = 61;
     sceGsSyncPath(0, 0);
     func_003058a0(0);
-    sceDmaSend(ppp_gif_dma_chan, &D_01da8c40);
+    sceDmaSend(ppp_gif_dma_chan, &ppp_gs_fogcol_packet);
     sceGsSyncPath(0, 0);
-    D_01da8c40.tag = save;
+    ppp_gs_fogcol_packet.tag = save;
 }
 }  // namespace n0020dff0
 
@@ -187,10 +187,10 @@ void sceGsSyncPath(s32, s32) asm("sceGsSyncPath");
 void FlushCache(s32) asm("FlushCache");
 void sceDmaSend(s32, void*) asm("sceDmaSend");
 extern s32 ppp_gif_dma_chan asm("ppp_gif_dma_chan");
-extern u64 D_01da8c40[] asm("D_01da8c40");
+extern u64 ppp_gs_fogcol_packet[] asm("ppp_gs_fogcol_packet");
 // GIF packet: 128-bit tag, GIFtag (NLOOP=1, EOP, NREG=2, REGS=A+D,A+D), two A+D pairs.
 struct Pkt_w1772 { u128 tag; u64 a; u64 b; u64 c[4]; };
-// Resends the cached GS register pairs from D_01da8c40 as a small direct packet over
+// Resends the cached GS register pairs from ppp_gs_fogcol_packet as a small direct packet over
 // DMA, syncing the GS path before and after.
 /*TARGET 0020e0a0*/
 void gs_resend_cached_ad_pairs(void) asm("gs_resend_cached_ad_pairs");
@@ -198,7 +198,7 @@ void gs_resend_cached_ad_pairs(void) {
     Pkt_w1772 k;
     k.tag = 0x70000003;
     u64* p = &k.a;
-    u64* s = D_01da8c40;
+    u64* s = ppp_gs_fogcol_packet;
     p[0] = 0x2000000000008001ULL;
     p[1] = 0xee;
     p[2] = s[8];

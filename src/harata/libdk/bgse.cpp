@@ -43,7 +43,7 @@ extern "C" {
 extern u8 area_current;
 s32 dk_bgse_loaded_area = -1;
 s32 dk_bgse_back_ground_se_handle = -1;
-u8 D_00347d28;
+u8 dk_bgse_clear_request;
 static SeInfo dk_bgse_loaded_info;
 static s32 dk_bgse_back_ground_se_bank;
 }
@@ -217,13 +217,13 @@ void dk__BGSE__terminate(void) {
     dk__BGSE__clearOn();
 }
 
-void dk__BGSE__clearOn(void) { D_00347d28 = 1; }
+void dk__BGSE__clearOn(void) { dk_bgse_clear_request = 1; }
 }
 
-void dk::BGSE::clearOff() { D_00347d28 = 0; }
+void dk::BGSE::clearOff() { dk_bgse_clear_request = 0; }
 
 extern "C" void dk__BGSE__clearIfRequested(void) {
-    if (D_00347d28 != 1) return;
+    if (dk_bgse_clear_request != 1) return;
     SOUND__bgSeClear();
     dk::BGSE::clearOff();
 }

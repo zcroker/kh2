@@ -103,7 +103,7 @@ void pppRyjDrawMatrixWorld(u8* a, u32 unused, PppCmd* c) {
 namespace n002006b0 {
 // 0x001de168: definition moved into src/anon/unit_001ddcf0.cpp
 
-extern u8 D_00354bc0 asm("D_00354bc0");
+extern u8 ppp_part_pos asm("ppp_part_pos");
 extern u8 ppp_part_scale asm("ppp_part_scale");
 u8 sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
 /*TARGET 002006b0*/
@@ -112,7 +112,7 @@ s32 pppRyjDrawMatrixWorldFrontCon(u8* a, PppCmd* b) asm("pppRyjDrawMatrixWorldFr
 // memcpy16
 s32 pppRyjDrawMatrixWorldFrontCon(u8* a, PppCmd* b) {
     PppWorkXf200* s = (PppWorkXf200*)(((PppPObj*)a)->work + b->offs[1]);
-    sceVu0CopyVector(s->pos, &D_00354bc0);  // memcpy16
+    sceVu0CopyVector(s->pos, &ppp_part_pos);  // memcpy16
     return sceVu0CopyVector(s->scale, &ppp_part_scale);  // memcpy16
 }
 }  // namespace n002006b0
@@ -159,7 +159,7 @@ void pppRyjDrawDrawMatrixWorldFront(u8* o, u32 a1, PppCmd* a2) {
 // 002007e0 (was src/anon/batch_w26.cpp)
 namespace n002007e0 {
 u8 sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
-extern u8 D_00354bc0[] asm("D_00354bc0");
+extern u8 ppp_part_pos[] asm("ppp_part_pos");
 extern u8 ppp_part_scale[] asm("ppp_part_scale");
 /*TARGET 002007e0*/
 // 0x001de4b0: definition moved into src/anon/unit_001ddcf0.cpp
@@ -169,7 +169,7 @@ u8 pppRyjDrawMatrixWorldNoRotCon(u8* p, PppCmd* q) asm("pppRyjDrawMatrixWorldNoR
 
 u8 pppRyjDrawMatrixWorldNoRotCon(u8* p, PppCmd* q) {
     PppWorkXf200* b = (PppWorkXf200*)(((PppPObj*)p)->work + q->offs[1]);
-    sceVu0CopyVector(b->pos, D_00354bc0);  // memcpy16
+    sceVu0CopyVector(b->pos, ppp_part_pos);  // memcpy16
     return sceVu0CopyVector(b->scale, ppp_part_scale);  // memcpy16
 }
 }  // namespace n002007e0
@@ -230,7 +230,7 @@ void sceVu0Normalize(W260Q*, W260Q*) asm("sceVu0Normalize");
 void sceVu0OuterProduct(W260Q*, W260Q*, W260Q*) asm("sceVu0OuterProduct");
 // vec3_cross
 void w260_mtx(void*, void*, void*) asm("_Z15sceVu0MulMatrixjjjj");
-extern u8 D_00354bc0[] asm("D_00354bc0");
+extern u8 ppp_part_pos[] asm("ppp_part_pos");
 extern u8 ppp_part_scale[] asm("ppp_part_scale");
 extern W260Cam ppp_view_matrix asm("ppp_view_matrix");
 extern W260Q D_01d9e870 asm("D_01d9e870");
@@ -248,7 +248,7 @@ void pppRyjDrawMatrixWorldWoodCon(u8* p, PppCmd* q)
 {
     W260Q a, b, c;
     PppWorkXf200* s = (PppWorkXf200*)(((PppPObj*)p)->work + q->offs[1]);
-    sceVu0CopyVector(s->pos, D_00354bc0);  // memcpy16
+    sceVu0CopyVector(s->pos, ppp_part_pos);  // memcpy16
     sceVu0CopyVector(s->scale, ppp_part_scale);  // memcpy16
     b.x = ppp_view_matrix.x; b.w = 0; b.y = ppp_view_matrix.y; b.z = ppp_view_matrix.z;
     sceVu0Normalize(&b, &b);  // vec4_normalize
@@ -307,7 +307,7 @@ namespace n00200b78 {
 struct U5_PartTbl { u32 f0; u32 f4; u32 f8; u32 f12; };
 struct U5_PartRef { u8 pad[12]; U5_PartTbl* tbl; };
 extern f32 ppp_part_rot[3] asm("ppp_part_rot");
-extern f32 D_00354bc0[3] asm("D_00354bc0");
+extern f32 ppp_part_pos[3] asm("ppp_part_pos");
 struct U5_Rot { u8 pad[48]; f32 f48, f52, f56; };
 void pppGetRotMatrixXYZ(U5_Rot*, s32*) asm("pppGetRotMatrixXYZ");
 // Particle matrix: converts the part's world X/Y/Z rotation to fixed point angles and
@@ -322,9 +322,9 @@ void pppRyjMatrixWorldXYZCon(u8* base, U5_PartRef* r) {
     v[1] = (s32)(ppp_part_rot[1] * 32768.0f / 3.1415927f);
     v[2] = (s32)(ppp_part_rot[2] * 32768.0f / 3.1415927f);
     pppGetRotMatrixXYZ(o, v);
-    o->f48 = D_00354bc0[0];
-    o->f52 = D_00354bc0[1];
-    o->f56 = D_00354bc0[2];
+    o->f48 = ppp_part_pos[0];
+    o->f52 = ppp_part_pos[1];
+    o->f56 = ppp_part_pos[2];
 }
 }  // namespace n00200b78
 
@@ -337,7 +337,7 @@ struct Cam200 { u8 pad[16]; M200 mat; };
 union CamP200 { Cam200* p; f32 f; u32 u; };
 extern CamP200 ppp_cur_pobj asm("ppp_cur_pobj");
 extern u8 ppp_part_rot[] asm("ppp_part_rot");
-extern f32 D_00354bc0[4] asm("D_00354bc0");
+extern f32 ppp_part_pos[4] asm("ppp_part_pos");
 void pppGetRotMatrixXYZ(void*, void*) asm("pppGetRotMatrixXYZ");
 void sceVu0InversMatrix(M200*, M200*) asm("sceVu0InversMatrix");
 // convert_vectors_to_scalar
@@ -361,9 +361,9 @@ void pppRyjMatrixWorldXYZ(u8* base, u8*, u8* c) {
     ppp_cur_pobj.p->mat.m[3][1] = pos[1];
     ppp_cur_pobj.p->mat.m[3][2] = pos[2];
     pppGetRotMatrixXYZ(&m, ppp_part_rot);
-    m.m[3][0] = D_00354bc0[0];
-    m.m[3][1] = D_00354bc0[1];
-    m.m[3][2] = D_00354bc0[2];
+    m.m[3][0] = ppp_part_pos[0];
+    m.m[3][1] = ppp_part_pos[1];
+    m.m[3][2] = ppp_part_pos[2];
     sceVu0InversMatrix(&m, &m);  // convert_vectors_to_scalar
     sceVu0MulMatrix(&ppp_cur_pobj.p->mat, &ppp_cur_pobj.p->mat, sc);
     sceVu0MulMatrix(&ppp_cur_pobj.p->mat, &m, &ppp_cur_pobj.p->mat);
@@ -381,7 +381,7 @@ namespace n00200da8 {
 struct Tbl200 { u8 pad[12]; s32* offs; };
 struct V3_81 { f32 x, y, z; };
 extern V3_81 ppp_part_rot asm("ppp_part_rot");
-extern V3_81 D_00354bc0 asm("D_00354bc0");
+extern V3_81 ppp_part_pos asm("ppp_part_pos");
 void ppp_rot_matrix_xzy(u8*, s32*) asm("ppp_rot_matrix_xzy");
 // Particle matrix: converts the part's world rotation to fixed point angles and builds
 // its matrix in X-Z-Y order.
@@ -394,9 +394,9 @@ void pppRyjMatrixWorldXZYCon(u8* o, Tbl200* t) {
     v[1] = (s32)(ppp_part_rot.y * 32768.0f / 3.1415927f);
     v[2] = (s32)(ppp_part_rot.z * 32768.0f / 3.1415927f);
     ppp_rot_matrix_xzy(p, v);
-    ((PppWorkMtx200*)p)->m[3][0] = D_00354bc0.x;
-    ((PppWorkMtx200*)p)->m[3][1] = D_00354bc0.y;
-    ((PppWorkMtx200*)p)->m[3][2] = D_00354bc0.z;
+    ((PppWorkMtx200*)p)->m[3][0] = ppp_part_pos.x;
+    ((PppWorkMtx200*)p)->m[3][1] = ppp_part_pos.y;
+    ((PppWorkMtx200*)p)->m[3][2] = ppp_part_pos.z;
 }
 }  // namespace n00200da8
 
@@ -407,7 +407,7 @@ struct G200e { u8 pad[16]; M200e mtx; };
 union U200e { G200e* p; f32 f; };
 extern U200e ppp_cur_pobj asm("ppp_cur_pobj");
 extern M200e ppp_part_rot asm("ppp_part_rot");
-extern f32 D_00354bc0[3] asm("D_00354bc0");
+extern f32 ppp_part_pos[3] asm("ppp_part_pos");
 void ppp_rot_matrix_xzy(M200e*, void*) asm("ppp_rot_matrix_xzy");
 void sceVu0InversMatrix(M200e*, M200e*) asm("sceVu0InversMatrix");
 // convert_vectors_to_scalar
@@ -434,9 +434,9 @@ void pppRyjMatrixWorldXZY(u8* p, u32, u8* pppCmd)
     ppp_cur_pobj.p->mtx.m[13] = pos[1];
     ppp_cur_pobj.p->mtx.m[14] = pos[2];
     ppp_rot_matrix_xzy(&t, &ppp_part_rot);
-    t.m[12] = D_00354bc0[0];
-    t.m[13] = D_00354bc0[1];
-    t.m[14] = D_00354bc0[2];
+    t.m[12] = ppp_part_pos[0];
+    t.m[13] = ppp_part_pos[1];
+    t.m[14] = ppp_part_pos[2];
     sceVu0InversMatrix(&t, &t);  // convert_vectors_to_scalar
     sceVu0MulMatrix(&ppp_cur_pobj.p->mtx, &ppp_cur_pobj.p->mtx, m);
     sceVu0MulMatrix(&ppp_cur_pobj.p->mtx, &t, &ppp_cur_pobj.p->mtx);
@@ -449,7 +449,7 @@ void pppRyjMatrixWorldXZY(u8* p, u32, u8* pppCmd)
 // 00200fd8 (was src/anon/batch_w82.cpp)
 namespace n00200fd8 {
 extern f32 ppp_part_rot[3] asm("ppp_part_rot");
-extern f32 D_00354bc0[3] asm("D_00354bc0");
+extern f32 ppp_part_pos[3] asm("ppp_part_pos");
 void ppp_rot_matrix_yxz(u8*, s32*) asm("ppp_rot_matrix_yxz");
 /*TARGET 00200fd8*/
 // 0x001fcb90: definition moved into src/anon/unit_001fcaf8.cpp
@@ -468,9 +468,9 @@ void pppRyjMatrixWorldYXZCon(u8* pppPObj, u8* pppCmd)
     v[1] = (s32)(ppp_part_rot[1] * 32768.0f / 3.14159274f);
     v[2] = (s32)(ppp_part_rot[2] * 32768.0f / 3.14159274f);
     ppp_rot_matrix_yxz(p, v);
-    ((PppWorkMtx200*)p)->m[3][0] = D_00354bc0[0];
-    ((PppWorkMtx200*)p)->m[3][1] = D_00354bc0[1];
-    ((PppWorkMtx200*)p)->m[3][2] = D_00354bc0[2];
+    ((PppWorkMtx200*)p)->m[3][0] = ppp_part_pos[0];
+    ((PppWorkMtx200*)p)->m[3][1] = ppp_part_pos[1];
+    ((PppWorkMtx200*)p)->m[3][2] = ppp_part_pos[2];
 }
 }  // namespace n00200fd8
 
@@ -480,7 +480,7 @@ struct M22 { f32 m[12]; f32 t[4]; } __attribute__((aligned(16)));
 union Cam22 { PppPObj* p; f32 f; };
 extern Cam22 ppp_cur_pobj asm("ppp_cur_pobj");
 extern u8 ppp_part_rot[] asm("ppp_part_rot");
-extern f32 D_00354bc0[3] asm("D_00354bc0");
+extern f32 ppp_part_pos[3] asm("ppp_part_pos");
 void ppp_rot_matrix_yxz(void*, void*) asm("ppp_rot_matrix_yxz");
 void sceVu0InversMatrix(M22*, M22*) asm("sceVu0InversMatrix");
 // convert_vectors_to_scalar
@@ -503,9 +503,9 @@ void pppRyjMatrixWorldYXZ(u8* o, u32 a1, u8* x) {
     ppp_cur_pobj.p->mtx[3][1] = pos[1];
     ppp_cur_pobj.p->mtx[3][2] = pos[2];
     ppp_rot_matrix_yxz(&m, ppp_part_rot);
-    m.t[0] = D_00354bc0[0];
-    m.t[1] = D_00354bc0[1];
-    m.t[2] = D_00354bc0[2];
+    m.t[0] = ppp_part_pos[0];
+    m.t[1] = ppp_part_pos[1];
+    m.t[2] = ppp_part_pos[2];
     sceVu0InversMatrix(&m, &m);  // convert_vectors_to_scalar
     sceVu0MulMatrix(ppp_cur_pobj.p->mtx, ppp_cur_pobj.p->mtx, mtx);
     sceVu0MulMatrix(ppp_cur_pobj.p->mtx, &m, ppp_cur_pobj.p->mtx);
@@ -520,7 +520,7 @@ namespace n00201208 {
 // 0x001f6030: definition moved into src/anon/unit_001f5978.cpp
 
 extern f32 ppp_part_rot[3] asm("ppp_part_rot");
-extern f32 D_00354bc0[3] asm("D_00354bc0");
+extern f32 ppp_part_pos[3] asm("ppp_part_pos");
 void ppp_rot_matrix_yzx(void*, s32*) asm("ppp_rot_matrix_yzx");
 /*TARGET 00201208*/
 // Radians -> 16-bit angle units (32768 per pi).
@@ -533,9 +533,9 @@ void pppRyjMatrixWorldYZXCon(u8* p, u8* c) {
     a[1] = (s32)(ppp_part_rot[1] * 32768.0f / 3.1415927f);
     a[2] = (s32)(ppp_part_rot[2] * 32768.0f / 3.1415927f);
     ppp_rot_matrix_yzx(s, a);
-    ((PppWorkMtx200*)s)->m[3][0] = D_00354bc0[0];
-    ((PppWorkMtx200*)s)->m[3][1] = D_00354bc0[1];
-    ((PppWorkMtx200*)s)->m[3][2] = D_00354bc0[2];
+    ((PppWorkMtx200*)s)->m[3][0] = ppp_part_pos[0];
+    ((PppWorkMtx200*)s)->m[3][1] = ppp_part_pos[1];
+    ((PppWorkMtx200*)s)->m[3][2] = ppp_part_pos[2];
 }
 }  // namespace n00201208
 
@@ -548,7 +548,7 @@ namespace n002012e0 {
 union Cam_w271 { PppPObj* p; f32 f; };
 extern Cam_w271 ppp_cur_pobj asm("ppp_cur_pobj");
 extern u8 ppp_part_rot[] asm("ppp_part_rot");
-extern f32 D_00354bc0[3] asm("D_00354bc0");
+extern f32 ppp_part_pos[3] asm("ppp_part_pos");
 void ppp_rot_matrix_yzx(void*, void*) asm("ppp_rot_matrix_yzx");
 void sceVu0InversMatrix(M_w271*, M_w271*) asm("sceVu0InversMatrix");
 // convert_vectors_to_scalar
@@ -567,9 +567,9 @@ static inline void ScaleRow_w271(void* row, f32 s) {
     ppp_cur_pobj.p->mtx[3][1] = pos[1]; \
     ppp_cur_pobj.p->mtx[3][2] = pos[2]; \
     ROT(&m, ppp_part_rot); \
-    m.t[0] = D_00354bc0[0]; \
-    m.t[1] = D_00354bc0[1]; \
-    m.t[2] = D_00354bc0[2]; \
+    m.t[0] = ppp_part_pos[0]; \
+    m.t[1] = ppp_part_pos[1]; \
+    m.t[2] = ppp_part_pos[2]; \
     sceVu0InversMatrix(&m, &m); \
     sceVu0MulMatrix(ppp_cur_pobj.p->mtx, ppp_cur_pobj.p->mtx, mtx); \
     sceVu0MulMatrix(ppp_cur_pobj.p->mtx, &m, ppp_cur_pobj.p->mtx); \
@@ -586,10 +586,10 @@ namespace n00201438 {
 // Converts a radian rotation to fixed angles and applies it.
 struct V3 { f32 x, y, z; };
 extern V3 ppp_part_rot asm("ppp_part_rot");
-extern V3 D_00354bc0 asm("D_00354bc0");
+extern V3 ppp_part_pos asm("ppp_part_pos");
 void ppp_rot_matrix_yzx(void*, s32*) asm("ppp_rot_matrix_yzx");
 // Particle matrix: converts the part's world rotation to fixed point angles, builds the rotation
-// matrix with ppp_rot_matrix_yzx and sets the translation from D_00354bc0.
+// matrix with ppp_rot_matrix_yzx and sets the translation from ppp_part_pos.
 /*TARGET 00201438*/
 void pppRyjMatrixWorldZXYCon(u8* a, u8* c) asm("pppRyjMatrixWorldZXYCon");
 void pppRyjMatrixWorldZXYCon(u8* a, u8* c) {
@@ -599,9 +599,9 @@ void pppRyjMatrixWorldZXYCon(u8* a, u8* c) {
     r[1] = (s32)(ppp_part_rot.y * 32768.0f / 3.1415927f);
     r[2] = (s32)(ppp_part_rot.z * 32768.0f / 3.1415927f);
     ppp_rot_matrix_yzx(s, r);
-    ((PppWorkMtx200*)s)->m[3][0] = D_00354bc0.x;
-    ((PppWorkMtx200*)s)->m[3][1] = D_00354bc0.y;
-    ((PppWorkMtx200*)s)->m[3][2] = D_00354bc0.z;
+    ((PppWorkMtx200*)s)->m[3][0] = ppp_part_pos.x;
+    ((PppWorkMtx200*)s)->m[3][1] = ppp_part_pos.y;
+    ((PppWorkMtx200*)s)->m[3][2] = ppp_part_pos.z;
 }
 }  // namespace n00201438
 
@@ -612,7 +612,7 @@ struct G1885 { u8 pad[16]; M1885 mtx; };
 union U1885 { G1885* p; f32 f; };
 extern U1885 ppp_cur_pobj asm("ppp_cur_pobj");
 extern M1885 ppp_part_rot asm("ppp_part_rot");
-extern f32 D_00354bc0[3] asm("D_00354bc0");
+extern f32 ppp_part_pos[3] asm("ppp_part_pos");
 void ppp_rot_matrix_zxy(M1885*, void*) asm("ppp_rot_matrix_zxy");
 void sceVu0InversMatrix(M1885*, M1885*) asm("sceVu0InversMatrix");
 void sceVu0MulMatrix(M1885*, M1885*, void*) asm("sceVu0MulMatrix");
@@ -638,9 +638,9 @@ void pppRyjMatrixWorldZXY(u8* p, u32, u8* pppCmd)
     ppp_cur_pobj.p->mtx.m[13] = pos[1];
     ppp_cur_pobj.p->mtx.m[14] = pos[2];
     ppp_rot_matrix_zxy(&t, &ppp_part_rot);
-    t.m[12] = D_00354bc0[0];
-    t.m[13] = D_00354bc0[1];
-    t.m[14] = D_00354bc0[2];
+    t.m[12] = ppp_part_pos[0];
+    t.m[13] = ppp_part_pos[1];
+    t.m[14] = ppp_part_pos[2];
     sceVu0InversMatrix(&t, &t);
     sceVu0MulMatrix(&ppp_cur_pobj.p->mtx, &ppp_cur_pobj.p->mtx, m);
     sceVu0MulMatrix(&ppp_cur_pobj.p->mtx, &t, &ppp_cur_pobj.p->mtx);
@@ -658,7 +658,7 @@ namespace n00201668 {
 
 struct V3f { f32 x, y, z; };
 extern V3f ppp_part_rot asm("ppp_part_rot");
-extern V3f D_00354bc0 asm("D_00354bc0");
+extern V3f ppp_part_pos asm("ppp_part_pos");
 void ppp_rot_matrix_yzx(void*, s32*) asm("ppp_rot_matrix_yzx");
 /*TARGET 00201668*/
 // converts the current rotation (radians) to fixed-point angles and applies it
@@ -675,9 +675,9 @@ void pppRyjMatrixWorldZYXCon(u8* o, u8* pppCmd) {
     r[2] = (s32)z;
     r[1] = (s32)y;
     ppp_rot_matrix_yzx(t, r);
-    ((PppWorkMtx200*)t)->m[3][0] = D_00354bc0.x;
-    ((PppWorkMtx200*)t)->m[3][1] = D_00354bc0.y;
-    ((PppWorkMtx200*)t)->m[3][2] = D_00354bc0.z;
+    ((PppWorkMtx200*)t)->m[3][0] = ppp_part_pos.x;
+    ((PppWorkMtx200*)t)->m[3][1] = ppp_part_pos.y;
+    ((PppWorkMtx200*)t)->m[3][2] = ppp_part_pos.z;
 }
 }  // namespace n00201668
 
@@ -686,7 +686,7 @@ namespace n00201740 {
 union Cam_w271 { PppPObj* p; f32 f; };
 extern Cam_w271 ppp_cur_pobj asm("ppp_cur_pobj");
 extern u8 ppp_part_rot[] asm("ppp_part_rot");
-extern f32 D_00354bc0[3] asm("D_00354bc0");
+extern f32 ppp_part_pos[3] asm("ppp_part_pos");
 void ppp_rot_matrix_zyx(void*, void*) asm("ppp_rot_matrix_zyx");
 void sceVu0InversMatrix(M_w271*, M_w271*) asm("sceVu0InversMatrix");
 // convert_vectors_to_scalar
@@ -705,9 +705,9 @@ static inline void ScaleRow_w271(void* row, f32 s) {
     ppp_cur_pobj.p->mtx[3][1] = pos[1]; \
     ppp_cur_pobj.p->mtx[3][2] = pos[2]; \
     ROT(&m, ppp_part_rot); \
-    m.t[0] = D_00354bc0[0]; \
-    m.t[1] = D_00354bc0[1]; \
-    m.t[2] = D_00354bc0[2]; \
+    m.t[0] = ppp_part_pos[0]; \
+    m.t[1] = ppp_part_pos[1]; \
+    m.t[2] = ppp_part_pos[2]; \
     sceVu0InversMatrix(&m, &m); \
     sceVu0MulMatrix(ppp_cur_pobj.p->mtx, ppp_cur_pobj.p->mtx, mtx); \
     sceVu0MulMatrix(ppp_cur_pobj.p->mtx, &m, ppp_cur_pobj.p->mtx); \

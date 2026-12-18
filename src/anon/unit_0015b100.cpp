@@ -25,8 +25,8 @@
 // ---- 0x0015b100 (src/anon/batch_wcx.cpp)
 namespace n0015b100 {
 extern void* D_0034aaa8 asm("D_0034aaa8");
-extern void* D_0034aaa4 asm("D_0034aaa4");
-extern void* D_0034aa9c asm("D_0034aa9c");
+extern void* dk_billboard_place asm("dk_billboard_place");
+extern void* dk_billboard_disable_reason asm("dk_billboard_disable_reason");
 extern void* D_0034aaa0 asm("D_0034aaa0");
 typedef void (*VFn)(void*);
 #define VDEL(o) if (o) { ((*(VFn**)o)[4])(o); o = 0; }
@@ -36,8 +36,8 @@ void dk__BILLBOARD__exit(void*) asm("dk__BILLBOARD__exit");
 void dk__BILLBOARD__exit(void*)
 {
     VDEL(D_0034aaa8);
-    VDEL(D_0034aaa4);
-    VDEL(D_0034aa9c);
+    VDEL(dk_billboard_place);
+    VDEL(dk_billboard_disable_reason);
     VDEL(D_0034aaa0);
 }
 }  // namespace n0015b100
@@ -73,28 +73,28 @@ void dk__BILLBOARD__DrawGuide(void* a, void* b, u8 c) {
 namespace n0015b268 {
 struct S15b { u8 pad[436]; f32 f; };
 union U15b { S15b* p; f32 f; };
-extern s32 D_0034aa98 asm("D_0034aa98");
-extern U15b D_0034aa9c asm("D_0034aa9c");
+extern s32 dk_billboard_disable_reason_count asm("dk_billboard_disable_reason_count");
+extern U15b dk_billboard_disable_reason asm("dk_billboard_disable_reason");
 void dk__BILLBOARD__DrawDisableReason(S15b*, u32) asm("dk__BILLBOARD__DrawDisableReason");
 void dk_billboard_disable_reason_set(S15b*, u32) asm("dk_billboard_disable_reason_set");
 // Billboard: shows why an action is disabled, creating the message the first time.
 void billboard_show_disable_reason(u32 a, f32 f) asm("billboard_show_disable_reason");
 void billboard_show_disable_reason(u32 a, f32 f) {
-    if (D_0034aa98 == 0) {
-        dk__BILLBOARD__DrawDisableReason(D_0034aa9c.p, a);
-        D_0034aa98++;
+    if (dk_billboard_disable_reason_count == 0) {
+        dk__BILLBOARD__DrawDisableReason(dk_billboard_disable_reason.p, a);
+        dk_billboard_disable_reason_count++;
     } else {
-        D_0034aa9c.p->f = f;
-        dk_billboard_disable_reason_set(D_0034aa9c.p, a);
+        dk_billboard_disable_reason.p->f = f;
+        dk_billboard_disable_reason_set(dk_billboard_disable_reason.p, a);
     }
 }
 }  // namespace n0015b268
 
 // ---- 0x0015b2d0 (src/anon/batch_w57.cpp)
 namespace n0015b2d0 {
-extern u32  D_0034aaac asm("D_0034aaac");
+extern u32  dk_billboard_mapfile asm("dk_billboard_mapfile");
 extern u32 D_0034aaa8 asm("D_0034aaa8");
-extern u32 D_0034aaa4 asm("D_0034aaa4");
+extern u32 dk_billboard_place asm("dk_billboard_place");
 u32 mapfile_get_bar24_data(u32) asm("mapfile_get_bar24_data");
 u32 mapfile_get_bar25_data(u32) asm("mapfile_get_bar25_data");
 u32 func_0019f880(s32, s32) asm("func_0019f880");
@@ -103,12 +103,12 @@ void dk__BILLBOARD__DrawPlace(u32, u32, u32) asm("dk__BILLBOARD__DrawPlace");
 // Billboard: draws the place name from the map data, or a default billboard.
 void billboard_draw_place_from_map(void) asm("billboard_draw_place_from_map");
 void billboard_draw_place_from_map(void) {
-    u32 a = mapfile_get_bar24_data(D_0034aaac);
-    u32 b = mapfile_get_bar25_data(D_0034aaac);
+    u32 a = mapfile_get_bar24_data(dk_billboard_mapfile);
+    u32 b = mapfile_get_bar25_data(dk_billboard_mapfile);
     if (!a || !b) {
         dk__BILLBOARD_BASE__create(D_0034aaa8, func_0019f880(-1, -1), 20, 120.0f);
     } else {
-        dk__BILLBOARD__DrawPlace(D_0034aaa4, a, b);
+        dk__BILLBOARD__DrawPlace(dk_billboard_place, a, b);
     }
 }
 }  // namespace n0015b2d0
@@ -165,13 +165,13 @@ void area_allocator_free(void* p) {
 // ---- 0x0015b4f8 (src/anon/batch_w63.cpp)
 namespace n0015b4f8 {
 void sprintf(char*, const char*, ...) asm("sprintf");
-extern char D_0036b3c0[] asm("D_0036b3c0");
+extern char dk_exp_seq_number_fmt[] asm("dk_exp_seq_number_fmt");
 // Converts number `v` to its digits and maps each to an animation number from `tbl`;
 // returns the digit count.
 s32 dk__Exp__getSeqNumber(s32* tbl, s32 v, s32* out) asm("dk__Exp__getSeqNumber");
 s32 dk__Exp__getSeqNumber(s32* tbl, s32 v, s32* out) {
     char buf[16];
-    sprintf(buf, D_0036b3c0, v);
+    sprintf(buf, dk_exp_seq_number_fmt, v);
     s32 n = 0;
     for (s32 i = 0; i < 16; i++) {
         if (!buf[i]) break;

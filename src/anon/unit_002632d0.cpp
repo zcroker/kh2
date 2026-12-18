@@ -455,9 +455,9 @@ extern u32 tz_menu_priority asm("tz_menu_priority");
 extern u32 cmenu_help_seq asm("cmenu_help_seq");
 extern u32 cmenu_help_image asm("cmenu_help_image");
 extern u32 cmenu_help_layout asm("cmenu_help_layout");
-extern S8 D_0035f0c8 asm("D_0035f0c8");
-extern US8 D_0035f0d0_ asm("D_0035f0d0");
-#define D_0035f0d0 D_0035f0d0_.s
+extern S8 cmenu_help_lay_seq_a asm("cmenu_help_lay_seq_a");
+extern US8 D_0035f0d0_ asm("cmenu_help_lay_seq_b");
+#define cmenu_help_lay_seq_b D_0035f0d0_.s
 union UP { u8* p; u32 u; };
 extern UP cmenu_help_mess asm("cmenu_help_mess");
 #define G cmenu_help_mess.p
@@ -469,7 +469,7 @@ void Tz__CMenuHelp__Create_2(u32 text, u8 a1) asm("Tz__CMenuHelp__Create_2");
 void Tz__CMenuHelp__Create_2(u32 text, u8 a1) {
     if (Tz__CMenuHelp__isExist() == 0) {
         u32 p1 = tz_menu_priority;
-        Tz__LaySeqMess__create(G, p1, cmenu_help_seq, cmenu_help_image, cmenu_help_layout, &D_0035f0c8, &D_0035f0d0, D_0035f0d0.d, -1, 0);
+        Tz__LaySeqMess__create(G, p1, cmenu_help_seq, cmenu_help_image, cmenu_help_layout, &cmenu_help_lay_seq_a, &cmenu_help_lay_seq_b, cmenu_help_lay_seq_b.d, -1, 0);
         ((DkSpriteMessage*)G)->text = text;
         if (a1) {
             u32 h = ((DkSpriteMessage*)G)->sprite.parent_seq;
@@ -480,12 +480,12 @@ void Tz__CMenuHelp__Create_2(u32 text, u8 a1) {
         return;
     }
     ((DkSpriteMessage*)G)->text = text;
-    if (((DkSpriteMessage*)G)->sprite.anim != D_0035f0d0.d) {
-        func_00138c10(G, D_0035f0d0.d);
+    if (((DkSpriteMessage*)G)->sprite.anim != cmenu_help_lay_seq_b.d) {
+        func_00138c10(G, cmenu_help_lay_seq_b.d);
         ((DkSpriteMessage*)G)->sprite.sq_num = -1;
     }
 }
-#undef D_0035f0d0
+#undef cmenu_help_lay_seq_b
 }  // namespace n00263a90
 
 // 00263bb0 (was src/anon/auto80_199_queue.cpp)
@@ -496,19 +496,19 @@ namespace n00263bb0 {
 void Tz__CMenuHelp__SetLaySeqNum(u16* a0, u16* a1) asm("_Z27Tz__CMenuHelp__SetLaySeqNumPtS_");
 void Tz__CMenuHelp__SetLaySeqNum(u16* a0, u16* a1) {
     for (s32 i = 0; i < 3; i += 1) {
-        D_0035f0c8[i] = a0[i];
+        cmenu_help_lay_seq_a[i] = a0[i];
     }
 
     for (s32 i = 0; i < 5; i += 1) {
-        D_0035f0d0[i] = a1[i];
+        cmenu_help_lay_seq_b[i] = a1[i];
     }
 
     if (Tz__CMenuHelp__isExist() == 0) {
         return;
     }
 
-    Tz__LaySeqMess__SetLayNum(cmenu_help_mess, (u32)D_0035f0c8);
-    Tz__LaySeqMess__SetSeqNum(cmenu_help_mess, (u32)D_0035f0d0);
+    Tz__LaySeqMess__SetLayNum(cmenu_help_mess, (u32)cmenu_help_lay_seq_a);
+    Tz__LaySeqMess__SetSeqNum(cmenu_help_mess, (u32)cmenu_help_lay_seq_b);
 }
 }  // namespace n00263bb0
 

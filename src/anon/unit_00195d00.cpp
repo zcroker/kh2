@@ -461,10 +461,10 @@ void YS__WORLDPOINT__ProgressCallback(s32 id) {
 
 // ---- 00196608 from src/anon/tiny.cpp
 namespace n00196608 {
-extern u32 D_01c61b08 asm("D_01c61b08");
+extern u32 ys_worldpoint_table asm("ys_worldpoint_table");
 void worldpoint_set_table(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20worldpoint_set_tablejjjj");
 void worldpoint_set_table(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01c61b08 = (u32)a0;
+    ys_worldpoint_table = (u32)a0;
 }
 }  // namespace n00196608
 
@@ -472,12 +472,12 @@ void worldpoint_set_table(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00196618 {
 struct Pair196618 { u8 a, b; };
 struct Tbl196618 { u16 count; Pair196618 e[1]; };
-extern Tbl196618* D_01c61b08 asm("D_01c61b08");
+extern Tbl196618* ys_worldpoint_table asm("ys_worldpoint_table");
 // Returns the record index with the pair (a, b), or -1.
 s32 find_record_by_pair(s32 a, s32 b) asm("find_record_by_pair");
 s32 find_record_by_pair(s32 a, s32 b) {
-    for (s32 i = 0; i < D_01c61b08->count; i++) {
-        if (D_01c61b08->e[i].a == a && D_01c61b08->e[i].b == b) return i;
+    for (s32 i = 0; i < ys_worldpoint_table->count; i++) {
+        if (ys_worldpoint_table->e[i].a == a && ys_worldpoint_table->e[i].b == b) return i;
     }
     return -1;
 }
@@ -517,14 +517,14 @@ namespace n001966b0 {
 struct S16x2 { s16 a, b; };
 struct Tbl7928 { u8 pad[7928]; S16x2 arr[1]; };
 extern Tbl7928 save_data asm("save_data");
-extern u8* D_01c61b08 asm("D_01c61b08");
+extern u8* ys_worldpoint_table asm("ys_worldpoint_table");
 s32 YS__WORLDPOINT__AreaToNum(u32, u32) asm("YS__WORLDPOINT__AreaToNum");
 void worldpoint_clear_flag(s32) asm("worldpoint_clear_flag");
 // Marks a world point entry as unset in the save data and updates its area.
 void worldpoint_entry_mark_unset(s32 i) asm("worldpoint_entry_mark_unset");
 void worldpoint_entry_mark_unset(s32 i) {
     save_data.arr[i].a = -1;
-    u8* e = (u8*)(i * 2 + (u32)D_01c61b08);
+    u8* e = (u8*)(i * 2 + (u32)ys_worldpoint_table);
     s32 r = YS__WORLDPOINT__AreaToNum(e[2], e[3]);
     if (r >= 0) worldpoint_clear_flag(r);
 }
@@ -535,12 +535,12 @@ namespace n00196710 {
 void clear_table_entry_u16(u32) asm("clear_table_entry_u16");
 s32 YS__WORLDPOINT__AreaToNum(u8, u8) asm("YS__WORLDPOINT__AreaToNum");
 void worldpoint_clear_flag(s32) asm("worldpoint_clear_flag");
-extern u8* D_01c61b08 asm("D_01c61b08");
+extern u8* ys_worldpoint_table asm("ys_worldpoint_table");
 // Clears a world point entry in the save data and updates its area.
 void worldpoint_entry_clear(u32 i) asm("worldpoint_entry_clear");
 void worldpoint_entry_clear(u32 i) {
     clear_table_entry_u16(i);
-    u8* e = (u8*)(i * 2) + (u32)D_01c61b08;
+    u8* e = (u8*)(i * 2) + (u32)ys_worldpoint_table;
     s32 r = YS__WORLDPOINT__AreaToNum(e[2], e[3]);
     if (r >= 0) worldpoint_clear_flag(r);
 }

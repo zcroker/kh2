@@ -978,7 +978,7 @@ void set_vtbl_3486a8_c(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031d6b0: definiti
 extern u32 field_flag;
 extern u32 D_0032f8e4;
 extern u32 D_0032fb1c;
-extern u32 D_00340eac;
+extern u32 kn_vu1draw_bound_texture;
 extern u32 D_003417c8;
 extern u32 D_003417cc;
 extern u32 dk_bgse_bgm_slots;

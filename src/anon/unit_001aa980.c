@@ -13,7 +13,7 @@ typedef union UPv { u64* p; u32 u; u8 c; } UPv;
 typedef struct Pu { u32* p0; u32 n; u8 pad[0x40 - 8]; u8 sub[12]; UPv pk; } Pu;
 // Writes the GIF tag at the start of a packet (two forms depending on a mode), probably
 // to close it.
-void func_001aa980(Pu* a) {
+void gif_packet_write_tag_and_close(Pu* a) {
  if ((*a->p0 ^ 4) == 0) {
   u64 *p = a->pk.p;
   u64 t = a->n; t |= 0x8000; t |= 0xa0aa400000000000ULL;

@@ -569,7 +569,7 @@ u32 func_001a90a8(u32 a0, u32 a1) {
 namespace n001a90f0 {
 u32 YS__MEMBER__PartToMemberPart() asm("YS__MEMBER__PartToMemberPart");
 void sysdata_get_u16_entry(u32) asm("sysdata_get_u16_entry");
-void func_001a90f0() asm("func_001a90f0");
-void func_001a90f0() { sysdata_get_u16_entry(YS__MEMBER__PartToMemberPart()); }
+void sysdata_get_member_part_entry() asm("sysdata_get_member_part_entry");
+void sysdata_get_member_part_entry() { sysdata_get_u16_entry(YS__MEMBER__PartToMemberPart()); }
 } // n001a90f0
 

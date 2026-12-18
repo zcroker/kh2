@@ -66,8 +66,8 @@ extern ZeroPair ryj_pax_list;
 extern char yi_image_upload_header1[];
 extern u8* m_card_info;
 extern u32 submenu_id_table[11];
-extern u32 D_0035f074;
-extern u32 D_0035f334;
+extern u32 pause_layfile;
+extern u32 menu_basic_layfile;
 extern char lead_data_layfile[];
 extern u32 jiminy_seq_tbl;
 

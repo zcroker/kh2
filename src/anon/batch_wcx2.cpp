@@ -149,8 +149,8 @@ void recom_release_and_init(u8*);
 void set_special_command(u8* self, s32 cmd) asm("_ZN2YS6STDOBJ19set_special_commandEi");
 // command: moved to src/anon/unit_00197fe0.cpp
 
-extern u8 D_00350ca8[];
-extern u8 D_00350ca0[];
+extern u8 ys_idx_cd_stream_read_mode[];
+extern u8 ys_idx_cd_read_mode[];
 extern s32 idx_cd_error;
 u8* idx_find_entry(u32);
 s32 filename_is_stream(u32);
@@ -175,7 +175,7 @@ void func_00237ae8_x421(u8*) asm("YI__SPRITE__Control");
 void YI__SEQUENCE__Control(u8* p);  // 0x0023acd8: definition moved into src/anon/unit_00239988.cpp
 
 struct Opt28 { u8 pad[8]; u8 text[8]; s8 def; u8 pad2; u16 id; u8 pad3[16]; };
-extern Opt28 D_00372298[];
+extern Opt28 ttpt_sel_options[];
 extern u32 ttpt_sel;
 extern u32 ttpt_layout;
 extern u32 ttpt_help_msg;
@@ -198,7 +198,7 @@ extern u32 cana_layout;
 extern u8 D_00372608[];
 extern u8 D_00372610[][8];
 u8* func_001058e8(void);
-s32 func_00252098(s32);
+s32 cana_entry_is_open(s32);
 void Tz__LaySeq__create(Obj30*, s32, s32, s32, u32, u8*, u8*, s32, s32);
 void Tz__CANA__CreateNewMark(void);  // 0x00252208: definition moved into src/anon/unit_00250fb8.cpp
 
@@ -327,7 +327,7 @@ u16 idx_name_crc16(u32);
 Ent13* idx_table_find(Tbl13* t, u32 name);  // 0x001ae308: definition moved into src/anon/unit_001ada38.cpp
 
 extern u8 qwbuf_on_spr;
-extern u8 D_003511c0;
+extern u8 qwbuf_sync_pending;
 struct Pkt15 { u64* start; u32 pad; u8* cur; };
 s32 check_two_globals(Pkt15*);
 u32 sceDmaGetChan(s32);
@@ -433,7 +433,7 @@ void func_00139610(Snd23*);
 void func_00139638(Snd23*);
 void Tz__LayMsg__create(Snd23* p, u32 a1, u32 bank, u32 a3, u32 t0, u32 t1, u32 t2, u32 t3);  // 0x0023f1e0: definition moved into src/anon/unit_0023e5d0.cpp
 
-extern Opt28 D_00372548[];
+extern Opt28 lmmu_sel_options[];
 extern u32 lmmu_sel;
 extern u32 lmmu_layout;
 extern u32 lmmu_help_msg;
@@ -525,7 +525,7 @@ u32 func_0016a070(u8*);
 struct Task2 { s32 state; u8 pad[36]; u32 flags; u8 pad2[12]; Task2* next; };
 struct Mgr2 { u8 pad[8]; Task2* head; u8 pad2[4]; Task2* cur; u8 pad3[252]; Task2* it; };
 union UT2 { Task2* p; u8 c; };
-extern UT2 D_0032b940;
+extern UT2 task_manager_current_task;
 void func_00102350_x1325(Task2*) asm("TASK__exec");
 void TASK_MANAGER__removeTask(Mgr2*, Task2*);
 static inline Task2* Next2(Mgr2* m, Task2* t, u32 mask, u32 val)
@@ -741,7 +741,7 @@ void sa__EVENT__set_seq_blend_motion(Sn18* p);  // 0x002332a8: definition moved 
 
 // 00177f50: moved to src/yasui/libys/player.cpp
 
-extern s8 D_0035ed69;
+extern s8 mumi_new_mark_bits;
 extern u8* mumi_new_marks;
 extern s32 tz_menu_priority;
 extern u32 mumi_top_sel;
@@ -758,7 +758,7 @@ void func_00138c68(u8*, u32, u32);
 void mumi_mark_current_seen(void);
 void Tz__MUMI__CreateNewMark(void);  // 0x002491d0: definition moved into src/anon/unit_00247ff0.cpp
 
-extern s8 D_0035edfc;
+extern s8 ttpt_new_mark_bits;
 extern u8* ttpt_new_marks;
 extern s32 tz_menu_priority;
 extern u32 ttpt_top_sel;
@@ -1224,7 +1224,7 @@ void Ti__MG_ALEscape__init(s32);
 void Ti__MG_EHSidecar__init(s32);
 void YS__MISSION__OptionStart(s32 k);  // 0x001d7218: definition moved into src/anon/unit_001d68e0.cpp
 
-extern s8 D_0035ed9c;
+extern s8 trte_new_mark_bits;
 extern u8* trte_new_marks;
 extern s32 tz_menu_priority;
 extern u32 trte_top_sel;
@@ -1262,7 +1262,7 @@ s32 func_00192b30(char*);
 void func_00192c90(u32, char*);
 void Tz__TTPT__UpdateScore(void);  // 0x0024e228: definition moved into src/anon/unit_0024cda8.cpp
 
-extern s8 D_0035ee51;
+extern s8 lmmu_new_mark_bits;
 extern u8* lmmu_new_marks;
 extern s32 tz_menu_priority;
 extern u32 lmmu_top_sel;
@@ -1461,7 +1461,7 @@ u8* pppCreatePObject(Gs100*, u8*);
 void KeVu0CopyVecXYZ(u8*, u8*);  // vec3_copy
 void pppKeHitBorn(u8* o, Req100* r, Ctx100* c);  // 0x001fc1a0: definition moved into src/anon/unit_001fb350.cpp
 
-extern s8 D_0035ed14;
+extern s8 heft_new_mark_bits;
 extern u8* heft_new_marks;
 extern s32 tz_menu_priority;
 extern u32 heft_top_sel;
@@ -1478,7 +1478,7 @@ void func_00138c68(u8*, u32, u32);
 void Tz__HEFT__UpdateNewMark(void);
 void Tz__HEFT__CreateNewMark(void);  // 0x00244c30: definition moved into src/anon/unit_00242478.cpp
 
-extern s8 D_0035edc5;
+extern s8 hbte_new_mark_bits;
 extern u8* hbte_new_marks;
 extern s32 tz_menu_priority;
 extern u32 hbte_top_sel;
@@ -2172,7 +2172,7 @@ u32 func_002814b0(s32 i);
 u16* func_001a8110(u16* it);
 s32 byte_list_contains(u8 a);
 s32 func_001a3570_59f0(u16 id) asm("func_001a3570");
-void ucall_2859f0(void) asm("_Z16u_call0_002859f0v");
+void ucall_2859f0(void) asm("_Z29cm_new_flg_mark_new_equipmentv");
 
 static inline void MarkFresh(u32* have, u32 id) {
     if (id && !(have[id >> 5] & (1 << (id & 31)))) {
@@ -2584,7 +2584,7 @@ void YS__UNIT__ClearPlayer(void);
 u8* bar_find_named(u32, s32, u32, s32);  // find_entry16_by_half_word
 void chunk_find(u32, u16);
 void YS__HISTORY__next(void*, s32);
-void func_001c0a00(s32);
+void bonus_level_set(s32);
 #define FCC_3d0(s) ((s)[0] | ((s)[1] << 8) | ((s)[2] << 16) | ((s)[3] << 24))
 // 001823d0: moved to src/yasui/libys/areadata.cpp
 #undef FCC_3d0
@@ -2907,7 +2907,7 @@ union UH_00197318 { u16 h; u32 i; };
 void YS__EVENT__phase_clear_cache(u32* p);  // 0x00197318: definition moved into src/anon/unit_00195d00.cpp
 
 // ---- 001b5ef0
-extern u32 D_00351214;
+extern u32 ys_task_manager;
 union UDf_001b5ef0 { u8* p; void (*f)(); u32 i; };
 extern UDf_001b5ef0 ys_changein_thread;
 extern u8 ys_mutex_1[];
@@ -3073,10 +3073,10 @@ f32 scalbnf(f32 x, s32 n);  // 0x002fb850: definition moved into src/newlib/libm
 struct AlVt_001091c8 { void* (*alloc)(void*, u32, void*); };
 struct Al_001091c8 { AlVt_001091c8* vt; };
 union UG_001091c8 { s32 i; void* p; };
-extern UG_001091c8 D_0033cc68;
-extern UG_001091c8 D_0033cc64;
-extern UG_001091c8 D_0033cc6c;
-extern UG_001091c8 D_0033cc70;
+extern UG_001091c8 kn_vu1draw_shadow_queue_count;
+extern UG_001091c8 kn_vu1draw_packet_buffer;
+extern UG_001091c8 kn_vu1draw_draw_queue_slots;
+extern UG_001091c8 kn_vu1draw_shadow_queue;
 void kn__Vif1__setPacketBuffer(void*, u32);
 void draw_buffers_reset();
 void draw_buffers_alloc(Al_001091c8* o, s32 n, u32 sz);  // 001091c8: moved to src/anon/unit_001085a8.cpp
@@ -3165,7 +3165,7 @@ void func_0028fe38_fe38(u8* p, u32 a1, u32 a2, u32 a3) asm("Tz__MunnyDraw__Creat
 // 0028fe38: moved to src/anon/unit_0028f1e0.cpp
 // ---- 0024e5b0
 extern u32 ttpt_top_sel;
-extern s8 D_0035edfc;
+extern s8 ttpt_new_mark_bits;
 extern u8* ttpt_new_marks;
 extern s32 D_0035edf4;
 s32 func_002891e8(u32);
@@ -3326,7 +3326,7 @@ s32 signal_hook_call(s32, s32);
 struct S19ef90 { u8 a; u8 b; u8 c; u8 pad; s16 x; s16 y; s16 z; };
 struct T19ef90 { s32 type; S19ef90 s; s32 w; };
 union U19ef90 { s16 h; u16 uh; s32 i; };
-S19ef90 func_00199718(s32, s32);
+S19ef90 area_jump_target_build(s32, s32);
 void script_place_desc_fill(T19ef90* d, u8* s);  // 0x0019ef90: definition moved into src/anon/unit_0019ee80.cpp
 
 // --------------------
@@ -3336,7 +3336,7 @@ extern u32 ys_status_flags;
 void func_001c9770();
 void sheet_apply_max_drive();
 s32 func_001a1658_x8414(s32, s32) asm("YS__SHEET__AllocPart");
-void func_001adb80(s32, s32);
+void sheet_max_mp_and_add_hp(s32, s32);
 void func_001a17c8_x8416(s32) asm("YS__SHEET__Free");
 void YS__RECOV__Exec(s32 n);  // 0x001ada38: definition moved into src/anon/unit_001ada38.cpp
 
@@ -3521,7 +3521,7 @@ union U266c90 { T266c90* p; u32 i; u16 h; u8 b; };
 extern U266c90 cm_stat_work;
 extern s32 D_0035f010_x8910 asm("cm_top_party_info");
 s32 func_00281100_x8911(s32) asm("func_00281100");
-s32 func_00281340(s32);
+s32 party_member_has_item_stock(s32);
 s8 cmstat_ansem_report_mask();
 void Tz__CmStat__GetTopSelector();  // 0x00266c90: definition moved into src/anon/unit_00265580.cpp
 
@@ -3979,7 +3979,7 @@ extern s32 D_0035f200_2a5 asm("jiminy_list_sel");
 s32 func_00289380_x10095(s32) asm("select_update_input");
 s32 func_00287cd0();
 s32 func_00287bc0();
-s32 func_002a6718();
+s32 jiminy_battle_records_is_exist_stub();
 void func_002a67a8();
 void func_002a4df8();
 void Tz__JmBattle__SetupTop();
@@ -5455,15 +5455,15 @@ struct Ent10abf0 {
     u32 f272;
     u8 pad276[12];
 };
-extern u32 D_0033cc68_x13907 asm("D_0033cc68");
-extern Ent10abf0* D_0033cc70_x13908 asm("D_0033cc70");
+extern u32 D_0033cc68_x13907 asm("kn_vu1draw_shadow_queue_count");
+extern Ent10abf0* D_0033cc70_x13908 asm("kn_vu1draw_shadow_queue");
 void* draw_bump_alloc(u32 size);
 void model_draw_add_block(void* key, Mtx10abf0* m1, BlkU10abf0* blk, Id10abf0* ids, Mtx10abf0* m2, Mtx10abf0* m3, u32* list, u32 v);  // 0010abf0: moved to src/anon/unit_0010a918.cpp
 
 // --------------------
 // Quantise six floats to s16 with the per-mode bias/scale tables.
-extern f32 D_00348d30[];
-extern f32 D_00348d40[];
+extern f32 aabbox_quantize_bias[];
+extern f32 aabbox_quantize_scale[];
 #define Q144e50(f) do { \
     if (!(-32768.0f < (f))) { \
         (f) = ((f) < -32767.0f) ? -32767.0f : ((32767.0f < (f)) ? 32767.0f : (f)); \
@@ -6180,7 +6180,7 @@ static inline f32 Normalize2e87e0(V2e87e0* v)
 }
 struct M2e87e0 { V2e87e0 r[4]; V2e87e0 t; };
 struct A2e87e0 { V2e87e0* dir; V2e87e0* up; };
-extern V2e87e0 D_01e2bf80;
+extern V2e87e0 ts_trap_result_vec;
 void func_0011b6a8_2e87e0(M2e87e0*) asm("fmatrix_set_identity");
 void fmatrix_to_euler_nearest(M2e87e0*, V2e87e0*);
 void func_002e87e0(A2e87e0* a);  // 0x002e87e0: definition moved into src/anon/unit_002e7b10.cpp
@@ -6689,7 +6689,7 @@ struct H31db80 { u8 pad[20]; AO31db80* al; };
 union HU31db80 { H31db80* h; u32 u; };
 extern HU31db80 D_00347f80_31db80 asm("dk_obj2d_heap");
 extern u8 D_0034af08_31db80[] asm("dk_radar_vtable");
-extern u8 D_00349b40_31db80[] asm("D_00349b40");
+extern u8 D_00349b40_31db80[] asm("dk_rect_base_vtable");
 extern u8 D_00347f98_31db80[] asm("dk_obj2d_vtable");
 struct E31db80;
 struct EVt31db80 { void (*dtor)(E31db80*); };
@@ -7150,7 +7150,7 @@ struct Fr1112a8 {
 };
 extern Fr1112a8* g1112a8_leader asm("kn_friend_party_chara");
 void f1112a8_setState(Fr1112a8*, s32) asm("func_0016bd60");
-s32 func_00111278(Fr1112a8*);
+s32 kn__FriendLayout__is_state_16_12_15(Fr1112a8*);
 s32 is_field912_set(Fr1112a8*);
 void kn__Friend__updateTarget(Fr1112a8*, s32);
 f32 fabsf(f32);

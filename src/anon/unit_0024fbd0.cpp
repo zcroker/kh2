@@ -33,7 +33,7 @@
 // 0024fbd0 (was src/anon/batch_wcx2.cpp)
 namespace n0024fbd0 {
 struct Opt28 { u8 pad[8]; u8 text[8]; s8 def; u8 pad2; u16 id; u8 pad3[16]; };
-extern Opt28 D_00372548[] asm("D_00372548");
+extern Opt28 lmmu_sel_options[] asm("lmmu_sel_options");
 extern u32 lmmu_sel asm("lmmu_sel");
 extern u32 lmmu_layout asm("lmmu_layout");
 extern u32 lmmu_help_msg asm("lmmu_help_msg");
@@ -57,9 +57,9 @@ void Tz__LMMU__SetupSel(void)
 {
     s32 sel = 0;
     for (s32 i = 0; i < 2; i++) {
-        Opt28* e = (Opt28*)((u8*)(i * 36) + (u32)D_00372548);
+        Opt28* e = (Opt28*)((u8*)(i * 36) + (u32)lmmu_sel_options);
         if (e->def) sel = i;
-        Tz__Select__SetItem(lmmu_sel, i, 0, 0, lmmu_layout, e->id, e, (u8*)(i * 36) + (u32)D_00372548[0].text);
+        Tz__Select__SetItem(lmmu_sel, i, 0, 0, lmmu_layout, e->id, e, (u8*)(i * 36) + (u32)lmmu_sel_options[0].text);
         u8* o = func_002891b8(lmmu_sel, i);
         Tz__Select__SetExOffset(lmmu_sel, i, func_0023aa78(o + 24), 0);
         u32 x = func_0023aa98(o + 24);
@@ -68,7 +68,7 @@ void Tz__LMMU__SetupSel(void)
         func_001395f8(o);
     }
     Tz__Select__SetCurrent(lmmu_sel, sel, 1, 0, 2);
-    func_002b4388(lmmu_help_msg, &D_00372548[sel], 0);
+    func_002b4388(lmmu_help_msg, &lmmu_sel_options[sel], 0);
 }
 }  // namespace n0024fbd0
 
@@ -426,7 +426,7 @@ extern W268E6 D_00372448[] asm("D_00372448");
 extern void* lmmu_item_info_layout asm("lmmu_item_info_layout");
 extern void* lmmu_help_msg asm("lmmu_help_msg");
 extern W268E36 D_00372490[] asm("D_00372490");
-extern W268E36 D_00372548[] asm("D_00372548");
+extern W268E36 lmmu_sel_options[] asm("lmmu_sel_options");
 /*TARGET 00250550*/
 // 0x0024c420: definition moved into src/anon/unit_0024ba58.cpp
 
@@ -446,7 +446,7 @@ void Tz__LMMU__DrawSelector(void* a0, s32 a1, s32 a2)
         lmmu_mark_current_seen();
     }
     if (Tz__MenuCursor__isExist(a2)) Tz__MenuCursor__SetParent(a2, func_002891d0(a0));
-    func_002b4388(lmmu_help_msg, a1 == 0 ? &D_00372490[cur] : &D_00372548[cur], 0);
+    func_002b4388(lmmu_help_msg, a1 == 0 ? &D_00372490[cur] : &lmmu_sel_options[cur], 0);
 }
 }  // namespace n00250550
 
@@ -482,7 +482,7 @@ s32 menuflag_check(s32) asm("_ZN2YS8MENUFLAG5CheckEi");
 void YS__MENUFLAG__Set(s32) asm("YS__MENUFLAG__Set");
 void ctrl_sel(void) asm("_ZN2Tz4LMMU7CtrlSelEv");
 extern void* lmmu_top_sel asm("lmmu_top_sel");
-extern u8 D_00372438[] asm("D_00372438");
+extern u8 lmmu_item_menu_flags[] asm("lmmu_item_menu_flags");
 /*TARGET 00250748*/
 // 0x0024ad50: definition moved into src/anon/unit_00249ef0.cpp
 
@@ -490,7 +490,7 @@ void ctrl_sel(void) asm("_ZN2Tz4LMMU7CtrlSelEv");
 // 0x0024ad50: definition moved into src/anon/unit_00249ef0.cpp
 
 void ctrl_sel(void) {
-    s32 f = D_00372438[select_get_current(lmmu_top_sel)];
+    s32 f = lmmu_item_menu_flags[select_get_current(lmmu_top_sel)];
     if (!menuflag_check(f)) YS__MENUFLAG__Set(f);  // set_bit_in_array_b
 }
 }  // namespace n00250748
@@ -509,7 +509,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-extern s8 D_0035ee51 asm("D_0035ee51");
+extern s8 lmmu_new_mark_bits asm("lmmu_new_mark_bits");
 extern u8* lmmu_new_marks asm("lmmu_new_marks");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 lmmu_top_sel asm("lmmu_top_sel");
@@ -531,14 +531,14 @@ void lmmu_mark_current_seen(void) asm("lmmu_mark_current_seen");
 void Tz__LMMU__CreateNewMark(void) asm("Tz__LMMU__CreateNewMark");
 void Tz__LMMU__CreateNewMark(void)
 {
-    if (!D_0035ee51) return;
+    if (!lmmu_new_mark_bits) return;
     if (dk_obj2d_is_registered(lmmu_new_marks)) return;
     s32 id = tz_menu_priority + 1;
     s32 n = func_002892f8(lmmu_top_sel);
     for (s32 i = 0; i < n; i++) {
         u8* o = func_002891b8(lmmu_top_sel, i);
         u8* a = o + 24;
-        if ((u8)((D_0035ee51 >> i) & 1)) {
+        if ((u8)((lmmu_new_mark_bits >> i) & 1)) {
             func_0028d8c0__96362(lmmu_new_marks + i * 408, id, 0, 0, lmmu_layout, 35, -1, 0);
             func_0028dcc0__96362(lmmu_new_marks + i * 408, o);
             func_00139648(lmmu_new_marks + i * 408);
@@ -572,7 +572,7 @@ void lmmu_leave_new_marks(void) {
 // 00250998 (was src/anon/batch_wcx.cpp)
 namespace n00250998 {
 extern u8* lmmu_top_sel asm("lmmu_top_sel");
-extern s8 D_0035ee51 asm("D_0035ee51");
+extern s8 lmmu_new_mark_bits asm("lmmu_new_mark_bits");
 extern u8* lmmu_new_marks asm("lmmu_new_marks");
 s32 func_002891e8(u8*) asm("func_002891e8");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
@@ -585,7 +585,7 @@ void lmmu_mark_current_seen(void) asm("lmmu_mark_current_seen");
 void lmmu_mark_current_seen(void)
 {
     s32 i = func_002891e8(lmmu_top_sel);
-    if (!((D_0035ee51 >> i) & 1)) return;
+    if (!((lmmu_new_mark_bits >> i) & 1)) return;
     if (dk_obj2d_is_registered(lmmu_new_marks + i * 408)) {
         u8* o = lmmu_new_marks + i * 408;
         if (((DkSprite*)o)->anim != 34) func_00138c10(o, 34);
@@ -634,7 +634,7 @@ extern Y* cana_new_marks asm("cana_new_marks");
 extern Y* D_0035ee74 asm("D_0035ee74");
 extern Y* D_0035ee78 asm("D_0035ee78");
 extern Z* D_0035ee7c asm("D_0035ee7c");
-extern Z* D_0035ee80 asm("D_0035ee80");
+extern Z* cana_main_parts asm("cana_main_parts");
 struct R { u8 pad[4]; s32 f4; };
 void func_00287b18(s32, s32) asm("func_00287b18");
 void* Tz__Select__Alloc(s32) asm("Tz__Select__Alloc");
@@ -667,7 +667,7 @@ void Tz__CANA__Init(void) {
     D_0035ee74 = new Y[4];
     D_0035ee78 = new Y;
     D_0035ee7c = new Z;
-    D_0035ee80 = new Z;
+    cana_main_parts = new Z;
     TASK_MANAGER__create_thread(func_00103eb0()->f4, 0, 2000, (void*)func_002510d0, 4096);
 }
 }  // namespace n00250a50
@@ -697,7 +697,7 @@ extern El3* cana_new_marks asm("cana_new_marks");
 extern El3* D_0035ee74 asm("D_0035ee74");
 extern DO* D_0035ee78 asm("D_0035ee78");
 extern DO* D_0035ee7c asm("D_0035ee7c");
-extern DO* D_0035ee80 asm("D_0035ee80");
+extern DO* cana_main_parts asm("cana_main_parts");
 void func_00288b00(void*) asm("func_00288b00");
 void Tz__Select__Free(void*) asm("Tz__Select__Free");
 // Frees the CANA pause menu: its select lists, layouts, messages and new-mark arrays.
@@ -719,7 +719,7 @@ void func_00250da8(void) {
     }
     if (D_0035ee78) { D_0035ee78->vt->del(D_0035ee78); D_0035ee78 = 0; }
     if (D_0035ee7c) { D_0035ee7c->vt->del(D_0035ee7c); D_0035ee7c = 0; }
-    if (D_0035ee80) { D_0035ee80->vt->del(D_0035ee80); D_0035ee80 = 0; }
+    if (cana_main_parts) { cana_main_parts->vt->del(cana_main_parts); cana_main_parts = 0; }
 }
 }  // namespace n00250da8
 

@@ -218,8 +218,8 @@ void dk__FACE__createSummon(u8* p, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1)
 
 // ==== from src/anon/batch_w84.cpp
 namespace src3 {
-extern s32 D_0034a7d8[] asm("D_0034a7d8");
-extern s32 D_0034a7e8[] asm("D_0034a7e8");
+extern s32 dk_face_tex_size_table[] asm("dk_face_tex_size_table");
+extern s32 dk_face_clut_size_table[] asm("dk_face_clut_size_table");
 u32 func_0013d7e0(void*) asm("func_0013d7e0");
 s32 YI__IMAGE__GetTexSize(u32) asm("YI__IMAGE__GetTexSize");
 s32 YI__IMAGE__GetClutSize(u32) asm("YI__IMAGE__GetClutSize");
@@ -235,8 +235,8 @@ void dk_face_calc_image_buffer_addrs(u8* p, s32* a, s32* b) {
     *a = 0;
     *b = 0;
     for (s32 i = 0; i < ((DkFace*)p)->image_count; i++) {
-        *a += D_0034a7d8[i];
-        *b += D_0034a7e8[i];
+        *a += dk_face_tex_size_table[i];
+        *b += dk_face_clut_size_table[i];
     }
     u32 o = func_0013d7e0(p);
     *a += YI__IMAGE__GetTexSize(o) + 13568;
@@ -1527,8 +1527,8 @@ void gauge_player_set_bar_scale_f(u8* p, s32 idx, f32 f) {
 
 // ==== from src/anon/batch_w1792.cpp
 namespace src30 {
-extern s8 D_004f3590 asm("D_004f3590");
-extern f32 D_004f3598 asm("D_004f3598");
+extern s8 dk_gauge_drive_circle_scale_guard asm("dk_gauge_drive_circle_scale_guard");
+extern f32 dk_gauge_drive_circle_scale asm("dk_gauge_drive_circle_scale");
 f32 func_0017ce10(f32) asm("func_0017ce10");
 
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");void func_0013edd0(u8*, f32) asm("func_0013edd0");
@@ -1546,13 +1546,13 @@ namespace src30 {
 void dk__GAUGE_PLAYER__createDriveCircle(u8* p, s32 a) asm("dk__GAUGE_PLAYER__createDriveCircle");
 void dk__GAUGE_PLAYER__createDriveCircle(u8* p, s32 a)
 {
-    if (D_004f3590 == 0) {
-        D_004f3590 = 1;
-        D_004f3598 = 0.00401425688f;
+    if (dk_gauge_drive_circle_scale_guard == 0) {
+        dk_gauge_drive_circle_scale_guard = 1;
+        dk_gauge_drive_circle_scale = 0.00401425688f;
     }
     f32 x;
-    if (a == 100) x = 200.0f * D_004f3598;
-    else x = (f32)a * D_004f3598;
+    if (a == 100) x = 200.0f * dk_gauge_drive_circle_scale;
+    else x = (f32)a * dk_gauge_drive_circle_scale;
     x = func_0017ce10(x);
     dk_obj2d_is_registered(p + 12896);
     func_0013edd0(p + 12928, x);

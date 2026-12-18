@@ -140,7 +140,7 @@ extern u8  D_001ddb30;
 extern u8  D_00263db0;
 extern u8  D_0026dd40;
 extern u8  D_0032f064;
-extern u32 D_0032fae4[];
+extern u32 ys_mission_flag_bits[];
 extern u8  D_0032fcc9;
 extern u32 region_language;
 extern u32 region_data_language;
@@ -192,9 +192,9 @@ extern u8  D_0035eb50;
 extern u32 D_0035eb54;
 extern u8  menu_pad_map_pushed;
 extern u8  D_0035eb81;
-extern u8  D_0035eb84;
+extern u8  tz_layout_nest_count;
 extern u32 tz_menu_allocator;
-extern u32 D_0035eb8c;
+extern u32 tz_layout_saved_allocator;
 extern u32 save_stack_heap;
 extern u32 save_stack_count;
 extern u32 mcard_allocator;
@@ -235,7 +235,7 @@ extern u32 D_0035f118;
 extern u32 selector_data;
 extern u8  D_0035f120;
 extern u32 cm_custom_work;
-extern u32 D_0035f140;
+extern u32 jiminy_wm_flags;
 extern u32 jiminy_menu_info;
 extern u32 jiminy_seq_tbl;
 extern u32 cm_ability_work;
@@ -244,11 +244,11 @@ extern u32 D_0035f240;
 extern u32 gumi_pause_work;
 extern u32 D_0035f274;
 extern u16 help_mess_current_id;
-extern u32 D_0035f28c;
+extern u32 cm_item_help_sprite;
 extern u8  D_0035f298;
 extern u8  D_0035f299;
 extern u32 D_0035f2b0;
-extern u32 D_0035f2b4;
+extern u32 cm_tutorial_state;
 extern u32 D_0035f2bc;
 extern u32 ending_sound_buffer;
 extern u32 ending_win_msg;
@@ -295,7 +295,7 @@ extern u8  D_00373d58;
 extern u8  D_00373ef8;
 extern u8  D_00373f00;
 extern u8  D_00373f08;
-extern u8  D_00373f10;
+extern u8  cm_config_option_table;
 extern s32 D_00378ae4;
 extern u32 D_01c62fb0;
 extern u32 D_01c6cb20;
@@ -639,7 +639,7 @@ extern "C" u32 vfprintf(...);  // fprintf_stream_va
 extern "C" u32 _vfprintf_r(...);
 extern "C" s32 glue_close(...);
 extern "C" s32 sbrk(...);
-extern "C" void func_0030df38(...);
+extern "C" void sceSifStartModule(...);
 extern "C" void udivmoddi4_for_umoddi3(...);
 extern "C" void __make_dp(...);
 extern "C" void __unpack_f(...);
@@ -1553,7 +1553,7 @@ extern "C" u32 SOUND__destroySe(...);
 
 void ryj__LAST_XEMNUS_LASER__stop_se(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001e21f8: definition moved into src/anon/unit_001e0cb8.cpp
 
-extern "C" u32 func_0020df70(...);
+extern "C" u32 dma_pri_list16_build_chain(...);
 extern "C" u32 dma_pri_list_send(...);
 
 void ppp_send_pri_lists_if_any(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x001e2b90: definition moved into src/anon/unit_001e0cb8.cpp
@@ -1998,7 +1998,7 @@ extern "C" u32 func_001a3570(...);
 extern "C" u32 func_001a36e0(...);
 extern "C" u32 Tz__PartyInfo__isIllegalWorld(...);
 
-u32 func_00281340(u32 a0);  // 0x00281340: definition moved into src/anon/unit_0027f2b0.cpp
+u32 party_member_has_item_stock(u32 a0);  // 0x00281340: definition moved into src/anon/unit_0027f2b0.cpp
 
 extern "C" u32 func_00170320(...);
 extern "C" u32 func_0023f900(...);
@@ -4988,7 +4988,7 @@ u32 duplicate_unplaced_00119d08(u32 a0) {
     return ((u32(*)(u32))func_00105110)(r4);
 }
 
-extern u8 D_003477d8;
+extern u8 kn_peterpan_action_table;
 extern u8 kn_peterpan_vtable;
 
 
@@ -5058,7 +5058,7 @@ extern "C" u32 func_00111e38(...);
 
 u32 kn_stitch_cond_mp_ratio(u32 a0);  // 0x00118958: definition moved into src/anon/unit_00118958.cpp
 
-extern u8 D_00347880;
+extern u8 kn_chicken_little_action_table;
 extern u8 kn_chicken_little_vtable;
 
 
@@ -5391,7 +5391,7 @@ extern u8 dk_bgse_back_ground_se_handle;
 
 extern "C" u32 func_00136a50(...);
 extern "C" u32 SOUND__bgSeClear(...);
-extern u8 D_00347d28;
+extern u8 dk_bgse_clear_request;
 
 // 00136a60: moved to src/harata/libdk/bgse.cpp
 
@@ -5603,13 +5603,13 @@ u32 duplicate_unplaced_0013d750(u32 a0) {
 
 extern "C" u32 dk__Ft4Base__createPacket(...);
 extern "C" u32 obj_init_fields_14b150(...);  // obj_init_fields_14b150
-extern u8 D_003486f0;
+extern u8 dk_ft4_base_vtable;
 
 u32 duplicate_unplaced_0013e900(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
     r16 = r4;
     r2 = ((u32(*)(u32))obj_init_fields_14b150)(r4);
-    r15 = (u32)&D_003486f0;
+    r15 = (u32)&dk_ft4_base_vtable;
     ((u32*)(u32)r16)[68] = 0u;
     ((u32*)(u32)r16)[69] = 0u;
     ((u32*)(u32)r16)[0] = r15;
@@ -7233,7 +7233,7 @@ u32 duplicate_unplaced_001e0f90(u32 a0, u32 a1) {
 
 extern "C" u32 sceGsSyncPath(...);
 extern "C" u32 sceDmaSend(...);
-extern u8 D_003598e0;
+extern u8 ppp_gs_test1_alpha_greater_packet;
 
 u32 duplicate_unplaced_0020f118(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r15;
@@ -7242,7 +7242,7 @@ u32 duplicate_unplaced_0020f118(u32 a0, u32 a1) {
     u32 (*fp_call4_002f25a0)(u32, u32) = (u32(*)(u32,u32))sceGsSyncPath;
     r2 = fp_call4_002f25a0(r4, r5);
     r15 = (u32)(0x0036u << 16);
-    r5 = (u32)&D_003598e0;
+    r5 = (u32)&ppp_gs_test1_alpha_greater_packet;
     r4 = *(volatile u32*)((u32)r15 + (s32)(-28216));
     u32 (*fp_call4_002f3918)(u32, u32) = (u32(*)(u32,u32))sceDmaSend;
     r2 = fp_call4_002f3918(r4, r5);
@@ -7251,7 +7251,7 @@ u32 duplicate_unplaced_0020f118(u32 a0, u32 a1) {
 
 extern "C" u32 sceGsSyncPath(...);
 extern "C" u32 sceDmaSend(...);
-extern u8 D_00359910;
+extern u8 ppp_gs_test1_zbuffer_only_packet;
 
 u32 duplicate_unplaced_0020f150(u32 a0, u32 a1) {
     u32 r4 = a0, r5 = a1, r2, r15;
@@ -7260,7 +7260,7 @@ u32 duplicate_unplaced_0020f150(u32 a0, u32 a1) {
     u32 (*fp_call4_002f25a0)(u32, u32) = (u32(*)(u32,u32))sceGsSyncPath;
     r2 = fp_call4_002f25a0(r4, r5);
     r15 = (u32)(0x0036u << 16);
-    r5 = (u32)&D_00359910;
+    r5 = (u32)&ppp_gs_test1_zbuffer_only_packet;
     r4 = *(volatile u32*)((u32)r15 + (s32)(-28216));
     u32 (*fp_call4_002f3918)(u32, u32) = (u32(*)(u32,u32))sceDmaSend;
     r2 = fp_call4_002f3918(r4, r5);
@@ -9733,10 +9733,10 @@ extern "C" u32 func_00102c18(...);
 extern "C" u32 func_0019ec88(...);
 extern "C" u32 YS__BLUR__stop(...);
 extern u8 D_0019ec68;
-extern u8 D_00350448;
+extern u8 ys_blur_work;
 
 void duplicate_unplaced_0019ec20(void) {
-    u32 s0 = (u32)&D_00350448;
+    u32 s0 = (u32)&ys_blur_work;
     func_0019ec88(s0);
     YS__BLUR__stop(s0);
     func_00102c18(1u, 0xa410u, (u32)&D_0019ec68);
@@ -9848,12 +9848,12 @@ extern u8 D_01d5ba10;
 // 001d3588: static initialiser, now made by gcc in src/anon/unit_001d30b0.cpp
 
 extern "C" u32 YS__INDICATION__release_lockon(...);
-extern u8 D_003527e0;
+extern u8 ys_indication_instance;
 
 void func_001d6c58(void);  // 0x001d6c58: definition moved into src/anon/unit_001d68e0.cpp
 
 extern "C" u32 func_001d6ab0(...);
-extern u8 D_003527e0;
+extern u8 ys_indication_instance;
 
 void func_001d6c88(void);  // 0x001d6c88: definition moved into src/anon/unit_001d68e0.cpp
 
@@ -10770,7 +10770,7 @@ extern "C" void func_0026ee30() asm("_ZN2Tz8CmCustom8LeaveAllEv");
 
 u32 cmcustom_any_obj_or_scroll_busy();  // 0x00272428: definition moved into src/anon/unit_00271e08.cpp
 
-void func_00274db8();  // 0x00274db8: definition moved into src/anon/unit_002748a0.cpp
+void journal_msg_load_once();  // 0x00274db8: definition moved into src/anon/unit_002748a0.cpp
 
 void jiminy_message_init_once();  // 0x00274e08: definition moved into src/anon/unit_002748a0.cpp
 
@@ -10816,7 +10816,7 @@ u32 cmitem_is_exist_help();  // 0x00281be0: definition moved into src/anon/unit_
 void func_00281e20();  // 0x00281e20: definition moved into src/anon/unit_00281cf0.cpp
 
 void duplicate_unplaced_00281e70(u32 a0) {
-    *(u32*)(u32)&D_0035f28c = a0;
+    *(u32*)(u32)&cm_item_help_sprite = a0;
     *(u8*)(u32)&D_0035f299 = 0u;
 }
 
@@ -10850,7 +10850,7 @@ u32 duplicate_unplaced_002831e0(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s1 = a1;
     func_00257708(1u);
-    *(u32*)(*(u32*)(u32)&D_0035f2b4) = s1;
+    *(u32*)(*(u32*)(u32)&cm_tutorial_state) = s1;
     Tz__CmTutorial__GetDrawList(s0);
     Tz__CmTutorial__Setup();
     return Tz__CmTutorial__CreateList();
@@ -12475,7 +12475,7 @@ void duplicate_unplaced_001d5030(u32 a0) {
 }
 
 u32 duplicate_unplaced_001d5668(u32 a0) {
-    u32 v = D_0032fae4[a0 >> 5];
+    u32 v = ys_mission_flag_bits[a0 >> 5];
     u32 m = 1u << (a0 & 31);
     return (v & m) != 0;
 }
@@ -12483,7 +12483,7 @@ u32 duplicate_unplaced_001d5668(u32 a0) {
 void duplicate_unplaced_001d5698(u32 a0) {
     u32 i = a0 >> 5;
     u32 m = 1u << (a0 & 31);
-    D_0032fae4[i] |= m;
+    ys_mission_flag_bits[i] |= m;
 }
 
 void func_001d6110(u32 a0, u8* a1);  // 0x001d6110: definition moved into src/anon/unit_001d4f40.cpp

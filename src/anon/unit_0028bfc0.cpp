@@ -196,9 +196,9 @@ void func_0028c380(MI* w) {
 // 0028c3f0 (was src/anon/batch_w252.cpp)
 namespace n0028c3f0 {
 extern void* tz_menu_item_pool asm("tz_menu_item_pool");
-extern void* D_0035f3c8 asm("D_0035f3c8");
+extern void* tz_menu_item_pending_pool asm("tz_menu_item_pending_pool");
 extern s32 tz_menu_item_count asm("tz_menu_item_count");
-extern s32 D_0035f3d0 asm("D_0035f3d0");
+extern s32 tz_menu_item_pending_count asm("tz_menu_item_pending_count");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 D_0035f3e0[] asm("D_0035f3e0");
 void* func_001063c0(u32, s32) asm("func_001063c0");
@@ -228,8 +228,8 @@ inline W252Pool::W252Pool() { for (s32 i = 0; i < 32; i++) ids[i] = i; count = 3
 void Tz__MenuItem__init(s32 h) asm("Tz__MenuItem__init");
 void Tz__MenuItem__init(s32 h) {
     if (tz_menu_item_pool) {
-        D_0035f3c8 = tz_menu_item_pool;
-        D_0035f3d0 = tz_menu_item_count;
+        tz_menu_item_pending_pool = tz_menu_item_pool;
+        tz_menu_item_pending_count = tz_menu_item_count;
     }
     tz_menu_item_count = 0;
     *(s32*)&tz_menu_item_pool = (s32)new (h) W252Pool;
@@ -242,9 +242,9 @@ struct Elem;
 typedef void (*EFn)(Elem*);
 struct Elem { EFn* vt; u8 p4[436]; };
 extern Elem* tz_menu_item_pool asm("tz_menu_item_pool");
-extern Elem* D_0035f3c8 asm("D_0035f3c8");
+extern Elem* tz_menu_item_pending_pool asm("tz_menu_item_pending_pool");
 extern s32 tz_menu_item_count asm("tz_menu_item_count");
-extern s32 D_0035f3d0 asm("D_0035f3d0");
+extern s32 tz_menu_item_pending_count asm("tz_menu_item_pending_count");
 void func_00106420(void*) asm("func_00106420");
 void menuitem_update(void) asm("_ZN2Tz8MenuItem6updateEv");
 static inline void Release()
@@ -267,12 +267,12 @@ static inline void Release()
 void menuitem_update(void) asm("_ZN2Tz8MenuItem6updateEv");
 void menuitem_update(void)
 {
-    if (D_0035f3c8) {
+    if (tz_menu_item_pending_pool) {
         Release();
-        tz_menu_item_pool = D_0035f3c8;
-        tz_menu_item_count = D_0035f3d0;
-        D_0035f3c8 = 0;
-        D_0035f3d0 = 0;
+        tz_menu_item_pool = tz_menu_item_pending_pool;
+        tz_menu_item_count = tz_menu_item_pending_count;
+        tz_menu_item_pending_pool = 0;
+        tz_menu_item_pending_count = 0;
     } else {
         Release();
         tz_menu_item_pool = 0;

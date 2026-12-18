@@ -404,7 +404,7 @@ u8 Tz__Mg2DTron__dtor(u8* p) {
 namespace n002877a0 {
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00138c10(u8*, u32) asm("func_00138c10");
-extern s16 D_00374410[][5] asm("D_00374410");
+extern s16 mg2dtron_seq_table[][5] asm("mg2dtron_seq_table");
 u32 func_0023f9c8(u8*, s32) asm("func_0023f9c8");
 void dk__Sprite__create(u32, s32, u32, u32, s32, s32) asm("dk__Sprite__create");
 // Tron minigame 2D screen: creates or changes the sequence sprite for slot `a1`.
@@ -414,10 +414,10 @@ void Tz__Mg2DTron__CreateSeq(u8* a0, s32 a1, s32 a2)
 {
     u32* slot = (u32*)(a1 * 4 + (u32)a0);
     if (dk_obj2d_is_registered((void*)slot[1])) {
-        func_00138c10((u8*)slot[1], D_00374410[a1][a2]);
+        func_00138c10((u8*)slot[1], mg2dtron_seq_table[a1][a2]);
         return;
     }
-    dk__Sprite__create(slot[1], 26006, func_0023f9c8(a0 + 12, 0), *(u32*)a0 + 32, D_00374410[a1][a2], 0);
+    dk__Sprite__create(slot[1], 26006, func_0023f9c8(a0 + 12, 0), *(u32*)a0 + 32, mg2dtron_seq_table[a1][a2], 0);
 }
 }  // namespace n002877a0
 

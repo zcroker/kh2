@@ -964,8 +964,8 @@ extern u64 D_01dae5f0[3][6] asm("D_01dae5f0");  // ALPHA_1 by blend mode: normal
 // Builds the five register packets the sprite draw sends (TEX1 filter x2, ALPHA blend x3).
 // The filter packets are written as fields of the global, the blend packets through a plain u64 pointer:
 // that mix (typed stores next to untyped ones) is what fixes retail's instruction order after reload.
-void u_call0_002398d0(void) asm("_Z16u_call0_002398d0v");
-void u_call0_002398d0(void) {
+void sprite_gs_reg_packets_init(void) asm("_Z26sprite_gs_reg_packets_initv");
+void sprite_gs_reg_packets_init(void) {
     u64* q;
     D_01dae590[0].tag = 0x70000002;
     D_01dae590[0].gif = 0x1000000000008001ULL;

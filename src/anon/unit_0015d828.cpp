@@ -32,7 +32,7 @@ void** dk_glow_panel_first = 0;
 void** dk_glow_panel_second = 0;
 }
 
-extern void** D_0034b278 asm("D_0034b278");
+extern void** dk_glow_panel_allocator asm("dk_glow_panel_allocator");
 
 void rb_setGsZbuf(u8*, u64) asm("_ZN2dk8RectBase9setGsZbufEy");
 void rb_setGsFrame(u8*, u64) asm("_ZN2dk8RectBase10setGsFrameEy");
@@ -160,9 +160,9 @@ void dk__Glow__draw(void) {
 
 // 0x15de98 / 0x15def8: create a panel.
 void dk__Glow__create(void) {
-    void** heap = D_0034b278;
+    void** heap = dk_glow_panel_allocator;
     void** new_var3;
-    void** o = (void**)((void* (*)(void*, u32, void*))(*((void***)D_0034b278))[0])(heap, 4928, __builtin_return_address(0));
+    void** o = (void**)((void* (*)(void*, u32, void*))(*((void***)dk_glow_panel_allocator))[0])(heap, 4928, __builtin_return_address(0));
     void** new_var;
     void** new_var2;
     Panel_ctor((Panel*)o);
@@ -176,7 +176,7 @@ void dk__Glow__create(void) {
 
 // Creates the second active panel.
 void Panel_createSecondActive(void) {
-    void** heap = D_0034b278;
+    void** heap = dk_glow_panel_allocator;
     void** o = (void**)((void* (*)(void*, u32, void*))(*(void***)heap)[0])(heap, 4928, __builtin_return_address(0));
     Panel_ctor((Panel*)o);
     dk_glow_panel_second = o;

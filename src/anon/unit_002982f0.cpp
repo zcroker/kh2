@@ -83,7 +83,7 @@ struct Name { u8 b[64]; };
 struct Seq { u8 pad[0x110a0]; Name names[10]; };
 struct Album { u8 pad[8]; u16 msg; u8 pad2[2]; };
 struct List { s32 count; s16 ids[1]; };
-extern List* D_0035f598 asm("D_0035f598");
+extern List* jm_album_id_list asm("jm_album_id_list");
 void msg_dup2(void*, void*) asm("_ZNK2YS7MESSAGE3dupEPc");
 extern s32 D_003747c0 asm("D_003747c0");
 extern s32 D_bc asm("D_003747bc");
@@ -128,7 +128,7 @@ void Tz__JmAlbum__Setup(void) {
     }
     jmalbum_build_id_list();
     memset(seq->names, 0, sizeof(seq->names));
-    s32 cnt = D_0035f598->count;
+    s32 cnt = jm_album_id_list->count;
     if (cnt == 0) {
         pg = 1;
         jm_hide(1);
@@ -137,9 +137,9 @@ void Tz__JmAlbum__Setup(void) {
         pg = cnt;
         Album* al = (Album*)(jmi_data(2) + 16);
         for (i = 0; i < cnt; i++) {
-            s32 id = func_002983d8(D_0035f598->ids[i]);
+            s32 id = func_002983d8(jm_album_id_list->ids[i]);
             s32 en = jmi_album((void*)id);
-            id = D_0035f598->ids[i];
+            id = jm_album_id_list->ids[i];
             s32 m = al[id].msg;
             if (en == 0) Tz__MenuUtil__MakeQuestionStr(m, &seq->names[i], 64);
             else msg_dup2(YS__MESSAGE__Get(m), &seq->names[i]);
@@ -153,7 +153,7 @@ void Tz__JmAlbum__Setup(void) {
     Tz__Select__SetSelectMax(jiminy_list_sel, pg);
     Tz__Select__SetCurrent(jiminy_list_sel, jm_curpos(mb_mode()), 0, -1, -1);
     jm_savecur(mb_mode(), 0, 0);
-    if (D_0035f598->count == 0) sel_dis(jiminy_list_sel, 16);
+    if (jm_album_id_list->count == 0) sel_dis(jiminy_list_sel, 16);
     select_id_by_state_c();
     Tz__JmAlbum__UpdateNewMark();
     jm_hidel(1);
@@ -166,7 +166,7 @@ namespace n002982f0 {
 struct Ent12 { s8 id; s8 pad[11]; };
 struct Tbl { s32 a; s32 b; s32 count; s32 c; Ent12 e[1]; };
 struct IdList { s32 count; s16 ids[1]; };
-extern IdList* D_0035f598 asm("D_0035f598");
+extern IdList* jm_album_id_list asm("jm_album_id_list");
 void memset(void*, s32, s32) asm("memset");
 Tbl* func_00294000(s32) asm("func_00294000");
 s8* func_00276568() asm("func_00276568");
@@ -178,15 +178,15 @@ void jmalbum_build_id_list() asm("jmalbum_build_id_list");
 void jmalbum_build_id_list() {
     s32 i;
     s32 n = 0;
-    memset(D_0035f598, 0, 0x14);
+    memset(jm_album_id_list, 0, 0x14);
     Tbl* t = func_00294000(2);
     s32 id = *func_00276568();
     Ent12* b = t->e;
     i = 0;
     if (t->count > 0) do {
-        if (id == b[i].id) { if (func_00294348(&b[i]) || func_00276c18()) D_0035f598->ids[n++] = i; }
+        if (id == b[i].id) { if (func_00294348(&b[i]) || func_00276c18()) jm_album_id_list->ids[n++] = i; }
     } while (++i < t->count);
-    D_0035f598->count = n;
+    jm_album_id_list->count = n;
 }
 }  // namespace n002982f0
 
@@ -347,7 +347,7 @@ extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s8 D_0035f5a0 asm("D_0035f5a0");
-extern Cnt* D_0035f598 asm("D_0035f598");
+extern Cnt* jm_album_id_list asm("jm_album_id_list");
 // Sets up the zoomed photo view of the Journal Album: clears the list, loads the photo
 // file and builds the cover, picture and text.
 /*TARGET 002986e0*/
@@ -384,7 +384,7 @@ void Tz__JmAlbum__PhotoSetup(void) {
     ((DkSpriteMessage*)func_002891b8(jiminy_list_sel, 0))->font_type = 3;
     ((DkSpriteMessage*)func_002891b8(jiminy_list_sel, 0))->color = L.attr;
     func_001395f8(func_002891b8(jiminy_list_sel, 0));
-    for (i = 0; ({ register s32 n asm("$15") = D_0035f598->n; i < n; }); i++) func_00294348(func_002983d8(D_0035f598->id[i]));
+    for (i = 0; ({ register s32 n asm("$15") = jm_album_id_list->n; i < n; }); i++) func_00294348(func_002983d8(jm_album_id_list->id[i]));
     func_0028af18(jiminy_list_sel, func_0028af88(jiminy_list_sel) | 0xc000);
     func_0028af28(jiminy_list_sel, 16);
     Tz__JmAlbum__UpdateMess();
@@ -519,11 +519,11 @@ namespace n00298c60 {
 // ---- 00298c60
 struct List12 { s32 count; s16 items[1]; };
 extern s8 D_0035f5a0 asm("D_0035f5a0");
-extern List12* D_0035f598 asm("D_0035f598");
+extern List12* jm_album_id_list asm("jm_album_id_list");
 u32 func_002983d8(s32) asm("func_002983d8");
 s32 func_00294348(u32) asm("func_00294348");
 void Tz__JmAlbum__UpdateNewMark(void) asm("Tz__JmAlbum__UpdateNewMark");
-static inline s32 usable12(s32 i) { return func_00294348(func_002983d8(D_0035f598->items[i])); }
+static inline s32 usable12(s32 i) { return func_00294348(func_002983d8(jm_album_id_list->items[i])); }
 void Tz__JmAlbum__MovePage(s32 dir) asm("Tz__JmAlbum__MovePage");
 // Moves the Journal Album page by `dir` pages, skipping unusable pages, then refreshes
 // the new marks.
@@ -533,7 +533,7 @@ void Tz__JmAlbum__MovePage(s32 dir) {
     s32 cur = D_0035f5a0;
     s32 i;
     if (dir == -10) {
-        for (i = cur + 1; i < D_0035f598->count; i++) {
+        for (i = cur + 1; i < jm_album_id_list->count; i++) {
             if (usable12(i)) break;
         }
         if (i >= 8) {
@@ -542,17 +542,17 @@ void Tz__JmAlbum__MovePage(s32 dir) {
             }
         }
         cur = i;
-        if (i >= D_0035f598->count) cur = 0;
+        if (i >= jm_album_id_list->count) cur = 0;
     } else {
         for (i = cur - 1; i >= 0; i--) {
             if (usable12(i)) break;
         }
         if (i < 0) {
-            for (i = D_0035f598->count - 1; cur < i; i--) {
+            for (i = jm_album_id_list->count - 1; cur < i; i--) {
                 if (usable12(i)) break;
             }
         }
-        cur = i >= 0 ? i : D_0035f598->count - 1;
+        cur = i >= 0 ? i : jm_album_id_list->count - 1;
     }
     D_0035f5a0 = cur;
     Tz__JmAlbum__UpdateNewMark();
@@ -577,7 +577,7 @@ u8* func_002983d8(s32) asm("func_002983d8");
 u8* func_002891b8(u32, s32) asm("func_002891b8");
 u32 YS__MESSAGE__Get(s32) asm("YS__MESSAGE__Get");
 extern s8 D_0035f5a0 asm("D_0035f5a0");
-extern s16* D_0035f598 asm("D_0035f598");
+extern s16* jm_album_id_list asm("jm_album_id_list");
 extern u32 jiminy_list_sel asm("jiminy_list_sel");
 /*TARGET 00298e48*/
 // 0028e560: moved to src/anon/unit_0028c878.cpp
@@ -589,7 +589,7 @@ void Tz__JmAlbum__UpdateMess(void) {
     if (func_00287bc0() != 5) return;
     u8* v;
     DkSpriteMessage* s = (DkSpriteMessage*)(func_002766d0() + 3376);
-    v = func_002983d8(D_0035f598[D_0035f5a0 + 2]);
+    v = func_002983d8(jm_album_id_list[D_0035f5a0 + 2]);
     s->text = YS__MESSAGE__Get(((JmAlbumEntry*)v)->msg_id);
     DkSpriteMessage* spriteMessage = (DkSpriteMessage*)func_002891b8(jiminy_list_sel, 0);
     spriteMessage->text = YS__MESSAGE__Get(((JmAlbumEntry*)v)->row_msg_id);
@@ -600,7 +600,7 @@ void Tz__JmAlbum__UpdateMess(void) {
 namespace n00298ee0 {
 // 0x00295710: definition moved into src/anon/unit_00292e60.cpp
 extern u32 jm_album_layfile asm("jm_album_layfile");
-extern s16* D_0035f598 asm("D_0035f598");
+extern s16* jm_album_id_list asm("jm_album_id_list");
 extern s8 jm_album_load_index asm("jm_album_load_index");
 extern u8 jm_album_file_requested asm("jm_album_file_requested");
 void func_0023f900(u32) asm("func_0023f900");
@@ -620,7 +620,7 @@ void Tz__JmAlbum__FileAlloc(void)
     char buf[32];
     func_0023f900(jm_album_layfile);
     if (func_00292630()) return;
-    s8* s = func_002983d8(D_0035f598[jm_album_load_index + 2]);
+    s8* s = func_002983d8(jm_album_id_list[jm_album_load_index + 2]);
     strcpy(buf, func_00293de8(s[0]));
     strcat(buf, (char*)s + 1);
     func_0023fa08(jm_album_layfile, func_00293db8(3, buf));
@@ -652,7 +652,7 @@ void LayFileReset(void) {
 
 // 00298fe8 (was src/tozawa/jm_album.cpp)
 namespace Tz { // method 00298fe8
-extern u32 D_0035f598 asm("D_0035f598");
+extern u32 jm_album_id_list asm("jm_album_id_list");
 extern s8 jm_album_load_index asm("jm_album_load_index");
 extern u8 jm_album_gra_load_requested asm("jm_album_gra_load_requested");
 u32 LoadDataIsFlushing() asm("_ZN2Tz18LoadDataIsFlushingEv");
@@ -668,7 +668,7 @@ void JmAlbum::RequestGraLoad(s32 albumIndex) {
     s32 idx = (s8)albumIndex;
     u32 off = (u32)idx;
     off <<= 1;
-    off += D_0035f598;
+    off += jm_album_id_list;
     jm_album_load_index = (s8)albumIndex;
     u32 albumData = (u32)GetAlbumData(((s16*)off)[2]);
     if (LoadDataIsFlushing() != 0) {
@@ -821,7 +821,7 @@ void select_id_by_state_c(void) {
 // 00299290 (was src/anon/batch_w1584_g.cpp)
 namespace n00299290 {
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
-extern s16* D_0035f598 asm("D_0035f598");
+extern s16* jm_album_id_list asm("jm_album_id_list");
 extern s8 D_0035f5a0 asm("D_0035f5a0");
 void func_00138c10(s32, s32) asm("func_00138c10");
 s32 dk_obj2d_is_registered(s32) asm("dk_obj2d_is_registered");
@@ -842,7 +842,7 @@ void Tz__JmAlbum__UpdateNewMark(void) asm("Tz__JmAlbum__UpdateNewMark");
 void Tz__JmAlbum__UpdateNewMark(void) {
     s32 s2 = func_002a9d68();
     s32 s3 = func_002766d0();
-    if (*(s32*)D_0035f598 == 0) return;
+    if (*(s32*)jm_album_id_list == 0) return;
     s32 mode = func_00287bc0();
     s32 idx;
     if (mode == 4) {
@@ -850,7 +850,7 @@ void Tz__JmAlbum__UpdateNewMark(void) {
     } else {
         idx = D_0035f5a0;
     }
-    s32 id = D_0035f598[idx + 2];
+    s32 id = jm_album_id_list[idx + 2];
     if (func_00294348(func_002983d8(id)) == 0) return;
     s32 c = *func_00276568();
     u32 bit = Tz__JmNewInfo__GetAlbumWorldIdx(c, id);
@@ -873,7 +873,7 @@ void Tz__JmAlbum__UpdateNewMark(void) {
 // 00299408 (gap: album select-check callback)
 namespace g00299408 {
 struct Ids { s32 n; s16 e[8]; };
-extern Ids* D_0035f598 asm("D_0035f598");
+extern Ids* jm_album_id_list asm("jm_album_id_list");
 s32 func_00287bc0(void) asm("func_00287bc0");
 void* func_002983d8(s32) asm("func_002983d8");
 s32 func_00294348(void*) asm("func_00294348");
@@ -895,8 +895,8 @@ c5:
     if ((u32)(a0 + 11) >= 2) goto dflt;
     {
         s32 i, c = 0;
-        for (i = 0; i < D_0035f598->n; i++) {
-            if (func_00294348(func_002983d8(D_0035f598->e[i]))) c++;
+        for (i = 0; i < jm_album_id_list->n; i++) {
+            if (func_00294348(func_002983d8(jm_album_id_list->e[i]))) c++;
         }
         i = c >= 2;
         result = i;
@@ -904,7 +904,7 @@ c5:
     goto done;
 c4:
     result = 1;
-    if (a0 >= 0) result = func_00294348(func_002983d8(D_0035f598->e[a0])) != 0;
+    if (a0 >= 0) result = func_00294348(func_002983d8(jm_album_id_list->e[a0])) != 0;
     Tz__JmAlbum__UpdateNewMark();
     goto done;
 }

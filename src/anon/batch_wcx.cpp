@@ -77,14 +77,14 @@ void dk__ObjCamera__stepRadiusHalfToDefault(u8* p, f32 x);  // 0x00140150: defin
 s32 dk__Exp__getSeqNumber(void*, u32, s32*);
 void func_00239c38(void*, s32);
 s32 func_0023aa98(void*);
-extern u8 D_0034a5e8[];
+extern u8 dk_get_munny_digit_seqs[];
 
 // 00151d48: load up to 7 entries and keep a running total of their sizes
 void dk__GET_MUNNY__initNumber(S151* p);  // 0x00151d48: definition moved into src/anon/unit_0014ecb8.cpp
 
 extern void* D_0034aaa8;
-extern void* D_0034aaa4;
-extern void* D_0034aa9c;
+extern void* dk_billboard_place;
+extern void* dk_billboard_disable_reason;
 extern void* D_0034aaa0;
 typedef void (*VFn)(void*);
 #define VDEL(o) if (o) { (*(VFn*)(*(u8**)o + 16))(o); o = 0; }
@@ -127,7 +127,7 @@ s32 YS__SHEET__adjust_lose_count(u8* p, s32 n);  // 0x001a2200: definition moved
 
 struct Rd { u32 a; u32 obj; u32 buf; u32 size; u32 e; };
 extern Rd cd_idx_read_req;
-extern u8 D_00350ca8[];
+extern u8 ys_idx_cd_stream_read_mode[];
 s32 sceCdDiskReady(s32);
 s32 sceCdRead(u32, u32, u32, u8*);
 void to_306698_arg10(void);  // to_306698_arg10
@@ -165,7 +165,7 @@ void func_001d17b0(u8*, s32);
 void YS__MISSION_GAUGE__set(u8* p, f32 x);  // 0x001d1da0: definition moved into src/anon/unit_001d14e0.cpp
 
 extern u8* mumi_top_sel;
-extern s8 D_0035ed69;
+extern s8 mumi_new_mark_bits;
 extern u8* mumi_new_marks;
 s32 func_002891e8(u8*);
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
@@ -309,7 +309,7 @@ void gif_dma_send_sync(u8*);
 s32 dk__Exp__getSeqNumber(void*, u32, s32*);
 void func_00239c38(void*, s32);
 s32 func_0023aa98(void*);
-extern u8 D_0034a630[];
+extern u8 dk_next_exp_digit_seqs[];
 void dk__NEXT_EXP__initNumber(S151* p);  // 0x00152120: definition moved into src/anon/unit_0014ecb8.cpp
 }
 
@@ -423,14 +423,14 @@ static inline u8* NextB(u8* n) { if (!n) return ys_obj_list; return *(u8**)(n + 
 typedef s32 (*Fn60)(u8*);
 void YS__OBJ__Show(s32 lv);  // 0x001b9f80: definition moved into src/anon/unit_001b9880.cpp
 
-extern u8* D_01d5ba20;
+extern u8* ys_attract_list;
 extern f32 dk_vsync_func_frame_time;
-static inline u8* NextC(u8* n) { if (!n) return D_01d5ba20; return *(u8**)(n + 48); }
+static inline u8* NextC(u8* n) { if (!n) return ys_attract_list; return *(u8**)(n + 48); }
 void YS__VACUUM__add_movement(u8*, V4*, u32);
 // 001d3ac0: moved to src/anon/unit_001d35e0.cpp
 
 struct E8 { u16 id; u8 v[3]; u8 pad; u16 res; };
-extern E8 D_0036e568[4];
+extern E8 ys_ca_ship_area_table[4];
 s32 func_00181500(u16);
 u32 YS__CA_SHIP__lookup_area(u32, u32, u32, u32) asm("_Z24YS__CA_SHIP__lookup_areajjjj");
 u32 YS__CA_SHIP__lookup_area(u32 a, u32 b, u32, u32);  // 0x001d52c0: definition moved into src/anon/unit_001d4f40.cpp
@@ -486,7 +486,7 @@ void sa__EVENT__clearMotionCtrlWk(u32);
 typedef void (*VFn)(u8*);
 
 extern u8* trte_top_sel;
-extern s8 D_0035ed9c;
+extern s8 trte_new_mark_bits;
 extern u8* trte_new_marks;
 s32 func_002891e8(u8*);
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
@@ -663,7 +663,7 @@ u8* YS__OBJ__Each(u8*);
 u32 func_0016bba8(u8*, s32, u32);
 void YS__COLLISION__set(B32*, u8*, u32);
 extern u8* ys_cache_buff_list;
-extern u32 D_0034dcb0;
+extern u32 ys_cache_buff_flush_limit;
 void YS__CACHE_BUFF__remove_header(u8*, s32);
 void YS__CACHE_BUFF__HEADER__flush(u8*);
 void YS__CACHE_BUFF__flush_all(void);  // 0x001707d8: definition moved into src/anon/unit_0016e8f8.cpp
@@ -737,7 +737,7 @@ void func_0023f108(u8*);
 typedef void (*VFn)(u8*);
 void layout_full_control(u8* p);  // 0x0023efb8: definition moved into src/anon/unit_0023e5d0.cpp
 extern u8* hbte_top_sel;
-extern s8 D_0035edc5;
+extern s8 hbte_new_mark_bits;
 extern u8* hbte_new_marks;
 s32 func_002891e8(u8*);
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
@@ -758,7 +758,7 @@ void Tz__GumiPause__CreateAdviceGra(void);  // 0x002805d0: definition moved into
 // Tz::CmItem::FadeOutHelp
 extern u8 D_0035f299;
 extern u32 D_0035f274;
-extern u8* D_0035f28c;
+extern u8* cm_item_help_sprite;
 extern u8* item_pic_draw_sprite;
 extern s16 D_0035f2a2;
 extern s16 D_0035f2aa;
@@ -802,7 +802,7 @@ void func_001d14b0(u8*, s32);
 u8 func_002cd008(u8*, u32);
 extern u32 D_00363560;
 extern u8 D_01e2c064;
-extern u32 D_003637d0;
+extern u32 ts_skateboard_score_instance;
 extern f32 D_0036354c;
 void Ts__SKATEBOARDSCORE__add_count(u32, s32, f32);
 void func_002edaf8(u32, s32, f32);
@@ -849,8 +849,8 @@ void func_001391c8(u8*, u32);
 void dk__Sprite__initWork(u8*);
 // 00153fa0: moved to src/anon/unit_00153ea0.cpp
 void dk__FACE__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e);
-extern s8 D_004f3590;
-extern f32 D_004f3598;
+extern s8 dk_gauge_drive_circle_scale_guard;
+extern f32 dk_gauge_drive_circle_scale;
 f32 func_0017ce10(f32);
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_0013edd0(u8*, f32);
@@ -920,7 +920,7 @@ void strcpy(char*, const char*);
 s32 strlen(const char*);  // strlen
 void Tz__MCard__GetFname(char*, u32, u32);
 extern u8* lmmu_top_sel;
-extern s8 D_0035ee51;
+extern s8 lmmu_new_mark_bits;
 extern u8* lmmu_new_marks;
 s32 func_002891e8(u8*);
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
@@ -1129,7 +1129,7 @@ extern u8* ppp_cur_pobj;
 void pppKeLnsLpDraw(u8*, u32, u8*);
 void sceVu0ApplyMatrix(V4*, u8*, V4*);
 void sceVu0ScaleVector(u8*, V4*, f32);  // vec_scale_by_f12
-void func_001faea8(u8*, s32, s32);
+void fullscreen_sprite_effect_draw(u8*, s32, s32);
 }
 
 }
@@ -1204,7 +1204,7 @@ void func_00293bd0(s32, u8*, s32);
 void func_002925c0(void);
 void Tz__JmPuzzle__RequestGraLoad(u32 v);  // 0x002b2428: definition moved into src/anon/unit_002b1db8.cpp
 extern u8 se_bank_table[];
-extern u32 D_003616e0;
+extern u32 sound_state_stack_depth;
 extern u32 sound_state_stack[3];
 void ssl_cmd50(s32);
 void ssl_set_output_mode(s32);
@@ -1398,13 +1398,13 @@ u8* func_00256b68(s32);
 u32 func_00287dc0(void);
 void Tz__MenuObj__DestroyObj(u32);
 void cmtop_fade_out_top_part(void);  // 0x00254e60: definition moved into src/anon/unit_00254020.cpp
-extern E6 D_00373798[];
+extern E6 cm_equip_type_table[];
 u8* func_00257770(void);
 s32 func_00287bc0(void);
 s32 func_002570a0(s32);
 s32 func_00269508(s32);
 s32 Tz__CmEquip__isBaseLoop(void);  // 0x00269fc0: definition moved into src/anon/unit_00269a60.cpp
-extern u32 unit_load_cache_count, D_0035f4c0, D_0035f4c4, D_0035f4c8, D_0035f4cc, unit_load_queue_max;
+extern u32 unit_load_cache_count, unit_load_slot_size, unit_load_type, unit_load_buffer, unit_load_buffer_size, unit_load_queue_max;
 extern u16 unit_load_cur_slot, unit_load_queue_count;
 extern u8 D_0035f4e2;
 extern void* unit_load_cache;
@@ -1413,7 +1413,7 @@ extern void* unit_load_fname;
 void func_00106450(void*);
 void Tz__UnitLoad__Exit(void);  // 002927b8: moved to src/anon/unit_00292620.cpp
 extern u32 jm_info_init;
-extern u8* D_0035f574;
+extern u8* jm_info_data_file;
 extern u32* D_0035f578;
 u8* func_001063c0(s32, u32);
 void func_002907c0(u8*, u32, s32);
@@ -1422,7 +1422,7 @@ s32 func_00276568(void);
 s32 func_002956c0(s32);
 s32 jiminy_entry_is_selectable(s32 a);  // 0x00295710: definition moved into src/anon/unit_00292e60.cpp
 extern u32 jm_album_layfile;
-extern s16* D_0035f598;
+extern s16* jm_album_id_list;
 extern s8 jm_album_load_index;
 extern u8 jm_album_file_requested;
 void func_0023f900(u32);
@@ -1519,7 +1519,7 @@ u8* YS__OBJ__Each(u8*);
 u32 func_0016bba8(u8*, s32, u32);
 void YS__COLLISION__set(B32*, u8*, u32);
 extern u8* ys_cache_buff_list;
-extern u32 D_0034dcb0;
+extern u32 ys_cache_buff_flush_limit;
 void YS__CACHE_BUFF__remove_header(u8*, s32);
 void YS__CACHE_BUFF__HEADER__flush(u8*);
 s32 strcmp(u8*, u32);  // strcmp
@@ -1550,10 +1550,10 @@ void YS__MESSAGEDRAW__set_font_size(u8*, s32);
 namespace w75_h1 {
 extern "C" {
 typedef void* (*AllocFn)(u8*, u32, void*);
-extern s32 D_0033cc68;
-extern void* D_0033cc64;
-extern void* D_0033cc6c;
-extern void* D_0033cc70;
+extern s32 kn_vu1draw_shadow_queue_count;
+extern void* kn_vu1draw_packet_buffer;
+extern void* kn_vu1draw_draw_queue_slots;
+extern void* kn_vu1draw_shadow_queue;
 void kn__Vif1__setPacketBuffer(void*, u32);
 void draw_buffers_reset(void);
 extern E6 kn_genie_limit_command_table[6];
@@ -1669,7 +1669,7 @@ f32 ppp_srand_up_fv_vrand2(u8 two);  // 0x001ee7a8: definition moved into src/an
 f32 ppp_srand_down_fv_vrand2(u8 two);  // 0x001ee988: definition moved into src/anon/unit_001ec098.cpp
 extern u8 D_0035de24, D_0035de25, D_0035de56;
 extern s32 sa_event_end_frame, D_0035dd04;
-extern u32 D_0035de4c, sa_event_light_table, D_0035de2c;
+extern u32 sa_event_audio_list, sa_event_light_table, D_0035de2c;
 extern u32 sa_event_jump_list[64];
 extern V4 D_0035de70;
 void sa__EVENT__initWide(void);

@@ -1,14 +1,14 @@
 /*
- * System overview: the constructor of a game object class (vtable D_0034d850), probably the base YS
+ * System overview: the constructor of a game object class (vtable ys_obj_vtable), probably the base YS
  *   object, in its two compiled copies.
  * What it does in the game: builds the object's parts (spec, motion, object data, state vectors and
  *   model chunks) and clears its small tables when an object is created.
  * Main functions: the base-object and complete-object constructor copies.
- * Globals: ys_status_flags, D_0034d850 (the vtable).
+ * Globals: ys_status_flags, ys_obj_vtable (the vtable).
  * Connections: YS::SPEC, YS::MOTION, YS::OBJDATA and kn::ModelObj. The two copies differ only in
  *   where gcc inlines a template Clear() call.
  */
-// 00169398 / 00169990: object constructor (vtable D_0034d850), base-object (C2) and complete-object (C1) clones
+// 00169398 / 00169990: object constructor (vtable ys_obj_vtable), base-object (C2) and complete-object (C1) clones
 // from one source. The clones differ only in the two one-word table Clear() calls (see W1637TabA/B below).
 #include "../common/types.h"
 
@@ -19,7 +19,7 @@ typedef s32 (*W1637VFn)(W1637Mdl*, s32);
 struct W1637Mdl { W1637VFn* vt; };
 
 extern "C" {
-extern u8 D_0034d850[];
+extern u8 ys_obj_vtable[];
 extern u32 ys_status_flags;
 void func_001ddd10(void*);
 void YS__SPEC__SPEC(void*);
@@ -188,7 +188,7 @@ void YS__OBJDATA__start_model_effect(void*, W1637Obj*, void*, void*);
 W1637_AI inline void W1637S7a0::Attach(void* own, void* p, void* q) { YS__OBJDATA__start_model_effect(this, (W1637Obj*)own, p, q); }
 
 W1637Obj::W1637Obj(u32 id, W1637Param* prm, s32 a3, const W1637V& pos, f32 rot)
-    : vt(D_0034d850), self(this), param(prm),
+    : vt(ys_obj_vtable), self(this), param(prm),
       v010(0.0f, 0.0f, 0.0f, 0.0f), v020(0.0f, 0.0f, 0.0f, 0.0f), v030(1.0f, 1.0f, 1.0f, 1.0f),
       f100(-1), f104(5), f108(0), f10c(0), o140(this), col3ac(0x80), f3b0(0), f474(0), f47c(0), f484(0), f488(0), f48c(0),
       d57c(0), e588(0), f58c(0),

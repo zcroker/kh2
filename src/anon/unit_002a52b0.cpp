@@ -48,7 +48,7 @@ void func_002765e8(s32, s32, s32) asm("func_002765e8");
 // 0x0026c470: definition moved into src/anon/unit_0026c450.cpp
 
 
-s32 func_002a6718(void) asm("func_002a6718");
+s32 jiminy_battle_records_is_exist_stub(void) asm("jiminy_battle_records_is_exist_stub");
 void func_002a67a8(void) asm("func_002a67a8");
 void func_002a4df8(void) asm("func_002a4df8");
 void func_002766b0(s32) asm("func_002766b0");
@@ -65,7 +65,7 @@ void Tz__JmBattle__CtrlTop(void)
     s32 st = func_00287cd0();
     func_00287bc0();
     if (st == 2) {
-        if (func_002a6718()) {
+        if (jiminy_battle_records_is_exist_stub()) {
             if (sel != -1) {
                 menu_pad_mask_add(0);
                 func_002a67a8();

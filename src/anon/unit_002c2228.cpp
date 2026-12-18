@@ -172,7 +172,7 @@ void func_00288b18(u32 a0) asm("_Z13func_00288b18j");
 void menu_alloc_and_init() asm("_Z19menu_alloc_and_initv");
 void menu_alloc_and_init() {
     u32 v0 = YS__CACHE_BUFF__FixAlloc(0x00100000u);
-    D_00361c08 = v0;
+    menu_allocator_buffer = v0;
     MENU__CreateAllocator_2(v0, 0x00100000u);
     u32 s0 = func_00103570();
     func_00288b18(s0);

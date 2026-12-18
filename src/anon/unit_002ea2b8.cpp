@@ -79,8 +79,8 @@ f32 func_002f8ad0(f32, f32) asm("func_002f8ad0");
 f32 func_0017ce10(f32) asm("func_0017ce10");
 Vec4 func_0017d0e8(f32) asm("func_0017d0e8");
 // Turn cur's heading toward tgt by at most lim.
-Vec4 func_002ea360(f32 lim, f32* cur, f32* tgt) asm("func_002ea360");
-Vec4 func_002ea360(f32 lim, f32* cur, f32* tgt) {
+Vec4 turn_heading_toward_limited(f32 lim, f32* cur, f32* tgt) asm("turn_heading_toward_limited");
+Vec4 turn_heading_toward_limited(f32 lim, f32* cur, f32* tgt) {
     Vec4 r;
     f32 m = lim * dk_vsync_func_frame_time;
     f32 d = func_002f8ad0(tgt[0], tgt[2]);
@@ -177,7 +177,7 @@ s32 coll_ray(V*, V*, V*, s32) asm("YS__BG__GetCrossPos");
 u32* oc_attr(u32, u32) asm("_Z19dk__Octree__getAttrjjjj");
 V oc_get_normal(u16, bool) asm("_ZN2dk6Octree9getNormalEtb");
 void* get_player() asm("_ZN2YS3OBJ9GetPlayerEv");
-V turn_toward(f32, V, V) asm("func_002ea360");
+V turn_toward(f32, V, V) asm("turn_heading_toward_limited");
 
 // Movement step: scales the horizontal speed (at least 1), adds gravity with a speed cap and moves
 // the object through map collision for one frame. On hitting a type-2 wall it reflects the

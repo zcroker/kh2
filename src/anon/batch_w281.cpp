@@ -21,7 +21,7 @@ void* func_0023f1b0(void*); void* YI__LAYOUT__SearchSequence(void*, s32, s32);
 s32 dk_obj2d_is_registered(void*); void func_0028dd28(void*, void*);
 s32 func_002892f8(void*); void* func_002891b8(void*, s32);
 void Tz__Selector__AdjustSeqPos(void); void func_0028af28(void*, s32); void func_00287cc0(s32);
-extern u8* selector_layout; extern u8* D_0035f104; extern void* selector_sel; extern u8* D_0035f118;
+extern u8* selector_layout; extern u8* selector_sprites; extern void* selector_sel; extern u8* D_0035f118;
 extern u8 dk_obj2d_vtable[]; extern u8 tz_layout_vtable[];
 void PauseTaskBegin_impl(void) asm("_ZN2Tz14PauseTaskBeginEv");
 void PauseTaskBegin_impl(void);  // 0x0026dda0: definition moved into src/anon/unit_0026c450.cpp

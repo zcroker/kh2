@@ -437,8 +437,8 @@ namespace n00144e50 {
 
 // --------------------
 // Quantise six floats to s16 with the per-mode bias/scale tables.
-extern f32 D_00348d30[] asm("D_00348d30");
-extern f32 D_00348d40[] asm("D_00348d40");
+extern f32 aabbox_quantize_bias[] asm("aabbox_quantize_bias");
+extern f32 aabbox_quantize_scale[] asm("aabbox_quantize_scale");
 #define Q144e50(f) do { \
     if (!(-32768.0f < (f))) { \
         (f) = ((f) < -32767.0f) ? -32767.0f : ((32767.0f < (f)) ? 32767.0f : (f)); \
@@ -456,8 +456,8 @@ union O144e50 { s16 v; u8 c; };
 void aabbox_quantize(O144e50* out, f32* in, s32 mode) asm("aabbox_quantize");
 void aabbox_quantize(O144e50* out, f32* in, s32 mode)
 {
-    f32 b = D_00348d30[mode];
-    f32 s = D_00348d40[mode];
+    f32 b = aabbox_quantize_bias[mode];
+    f32 s = aabbox_quantize_scale[mode];
     f32 f;
     f = in[0] - b; if (mode) f *= s; Q144e50(f); out[0].v = (s32)f;
     f = in[1] - b; if (mode) f *= s; Q144e50(f); out[1].v = (s32)f;
@@ -472,7 +472,7 @@ void aabbox_quantize(O144e50* out, f32* in, s32 mode)
 namespace n001450e8 {
 // 0x0013aed8: definition moved into src/anon/unit_0013a8b8.cpp
 
-extern f32 D_00348d30[] asm("D_00348d30");
+extern f32 aabbox_quantize_bias[] asm("aabbox_quantize_bias");
 union HalfOrFloat6 { s16 h[6]; f32 f[6]; };
 /*TARGET 001450e8*/
 /* six s16 values to floats, optionally scaled by a table entry */
@@ -488,7 +488,7 @@ void aabbox_dequantize(HalfOrFloat6* src, s32 idx, HalfOrFloat6* out)
         out->f[4] = src->h[4];
         out->f[5] = src->h[5];
     } else {
-        f32 s = D_00348d30[idx];
+        f32 s = aabbox_quantize_bias[idx];
         out->f[0] = src->h[0] * s;
         out->f[1] = src->h[1] * s;
         out->f[2] = src->h[2] * s;

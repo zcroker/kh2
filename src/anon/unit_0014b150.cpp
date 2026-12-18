@@ -127,19 +127,19 @@ u8 func_0014b288(u32 a0) { return ((k0::Obj_0014b150*)a0)->b19; }
 namespace k2 {
 void obj_init_fields_14b150(void*) asm("obj_init_fields_14b150");
 void rectbase_init_packet(void*) asm("rectbase_init_packet");
-extern u8 D_00349b40[] asm("D_00349b40");
+extern u8 dk_rect_base_vtable[] asm("dk_rect_base_vtable");
 // Creates a rectangle draw object and builds its GS packet.
 void dk__RectBase__createPacket(u32* self, u32, u32, u32) asm("_Z26dk__RectBase__createPacketjjjj");
 void dk__RectBase__createPacket(u32* self, u32, u32, u32) {
     obj_init_fields_14b150(self);
-    *self = (u32)D_00349b40;
+    *self = (u32)dk_rect_base_vtable;
     rectbase_init_packet(self);
 }
 // Builds a rectangle draw object with its GS packet.
 void rectbase_ctor_default(u32* self) asm("rectbase_ctor_default");
 void rectbase_ctor_default(u32* self) {
     obj_init_fields_14b150(self);
-    *self = (u32)D_00349b40;
+    *self = (u32)dk_rect_base_vtable;
     rectbase_init_packet(self);
 }
 }  // namespace k2

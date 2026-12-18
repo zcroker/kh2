@@ -122,7 +122,7 @@ namespace n0014ba20 {
 // --- 0014ba20
 // Constructor: base ctor, vtable, then two GS register packets.
 extern u64 D_0036b0d8 asm("D_0036b0d8");
-extern void* D_00349da8[] asm("D_00349da8");
+extern void* dk_rect_scis_vtable[] asm("dk_rect_scis_vtable");
 void dk__RectBase__createPacket(u8*) asm("dk__RectBase__createPacket");
 // Scissor rectangle constructor: creates the base packet and fills the two SCISSOR
 // register entries.
@@ -131,7 +131,7 @@ void rectscis_create_packet(u8* p) asm("rectscis_create_packet");
 void rectscis_create_packet(u8* p) {
     dk__RectBase__createPacket(p);
     u64 d = D_0036b0d8;
-    *(void**)p = D_00349da8;
+    *(void**)p = dk_rect_scis_vtable;
     DkRectScisHead* r = (DkRectScisHead*)p;
     r->scis_120.tag_lo = 0x1000000000008001ULL;
     r->scis_120.tag_hi = 14;
@@ -149,7 +149,7 @@ namespace n0014ba90 {
 // 00103480: moved to src/common/unit_001031b0.cpp
 
 void dk__RectBase__createPacket(u8*) asm("dk__RectBase__createPacket");
-extern void* D_00349da8[] asm("D_00349da8");
+extern void* dk_rect_scis_vtable[] asm("dk_rect_scis_vtable");
 extern u64 D_0036b0e0 asm("D_0036b0e0");
 /*TARGET 0014ba90*/
 // Constructor: two GIF-tag style 4-qword blocks at +0x100.
@@ -158,7 +158,7 @@ void dk__RectScis__RectScis(u8* p) asm("dk__RectScis__RectScis");
 void dk__RectScis__RectScis(u8* p) {
     dk__RectBase__createPacket(p);
     u64 d = D_0036b0e0;
-    *(void**)p = D_00349da8;
+    *(void**)p = dk_rect_scis_vtable;
     DkRectScisHead* r = (DkRectScisHead*)p;
     r->scis_120.tag_lo = 0x1000000000008001ULL;
     r->scis_120.tag_hi = 14;

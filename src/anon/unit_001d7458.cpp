@@ -287,7 +287,7 @@ s32 func_001a6d08(u32) asm("func_001a6d08");
 void YS__MENUFLAG__Set(u32) asm("YS__MENUFLAG__Set");
 s32 func_00181500(u16) asm("func_00181500");
 u8* YS__SAVERAM_BATTLE__get_formram(u8*, s32) asm("YS__SAVERAM_BATTLE__get_formram");
-extern u16 D_0036e628[] asm("D_0036e628");
+extern u16 ys_he_colosseum_unlock104_ids[] asm("ys_he_colosseum_unlock104_ids");
 extern u8 saveram_battle asm("saveram_battle");
 extern u8 D_0032f056 asm("D_0032f056");
 // Olympus Coliseum: unlocks menu flag 104 once all 11 needed story flags are set and all
@@ -295,7 +295,7 @@ extern u8 D_0032f056 asm("D_0032f056");
 void YS__HE_COLOSSEUM__check_unlock_104(void) asm("_Z34YS__HE_COLOSSEUM__check_unlock_104v");
 void YS__HE_COLOSSEUM__check_unlock_104(void) {
     if (func_001a6d08(104)) return;
-    u16* p = D_0036e628;
+    u16* p = ys_he_colosseum_unlock104_ids;
     for (u32 i = 0; i < 11; i++)
         if (!func_00181500(*p++)) return;
     for (s32 j = 1; j < 6; j++)

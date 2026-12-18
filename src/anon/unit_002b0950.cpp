@@ -564,7 +564,7 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 
 /* ---- 002b1a00 ---- */
 struct E19 { u16 a; s16 b; };
-extern E19 D_00374c68[] asm("D_00374c68");
+extern E19 jm_puzzle_help_msg_table[] asm("jm_puzzle_help_msg_table");
 u32* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 // list_entry_by_index_checked
 void func_00276c50(s32, u32) asm("func_00276c50");
@@ -576,8 +576,8 @@ void Tz__JmPuzzle__UpdateHelpMess(void) {
     s32 r = -1;
     s32 cur = func_00287bc0();
     s32 i;
-    for (i = 0; D_00374c68[i].a != 0; i++) {
-        if (cur == D_00374c68[i].b) { r = D_00374c68[i].a; break; }
+    for (i = 0; jm_puzzle_help_msg_table[i].a != 0; i++) {
+        if (cur == jm_puzzle_help_msg_table[i].b) { r = jm_puzzle_help_msg_table[i].a; break; }
     }
     if (r == 20297) {
         if (*Tz__JmPuzzle__GetImageInfo(-1) & 0x4000000) r = 20696;

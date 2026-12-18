@@ -404,7 +404,7 @@ char* YS__OBJENTRY__make_mdlx_path(u8* e, char* buf) {
 
 // 0016f4b8 (from src/anon/batch_w41.cpp)
 namespace n0016f4b8 {
-extern char D_004f63d8[] asm("D_004f63d8");
+extern char ys_objentry_apdx_path_buf[] asm("ys_objentry_apdx_path_buf");
 extern char str_obj_a_ext_fmt[] asm("str_obj_a_ext_fmt");
 extern u32 region_language asm("region_language");
 void sprintf(char*, const char*, ...) asm("sprintf");
@@ -413,7 +413,7 @@ char* YS__OBJENTRY__make_apdx_path(YsObjEntry* p, char* buf) asm("YS__OBJENTRY__
 char* YS__OBJENTRY__make_apdx_path(YsObjEntry* p, char* buf) {
     s32 notSet = !(p->flags & 1);
     if (notSet) {
-        if (!buf) buf = D_004f63d8;
+        if (!buf) buf = ys_objentry_apdx_path_buf;
         sprintf(buf, str_obj_a_ext_fmt, p->name, region_language);
         return buf;
     }
@@ -423,7 +423,7 @@ char* YS__OBJENTRY__make_apdx_path(YsObjEntry* p, char* buf) {
 
 // 0016f520 (from src/anon/batch_w80.cpp)
 namespace n0016f520 {
-extern char D_004f6400[] asm("D_004f6400");
+extern char ys_objentry_mset_path_buf[] asm("ys_objentry_mset_path_buf");
 extern char str_obj_path_fmt[] asm("str_obj_path_fmt");
 extern char str_memo_mset_suffix[] asm("str_memo_mset_suffix");
 extern char str_obj_memo_mset_fmt[] asm("str_obj_memo_mset_fmt");
@@ -438,7 +438,7 @@ void strcpy(char*, const char*) asm("strcpy");
 // entries.
 char* YS__OBJENTRY__make_mset_path(YsObjEntry* r, u32 key, char* buf) asm("YS__OBJENTRY__make_mset_path");
 char* YS__OBJENTRY__make_mset_path(YsObjEntry* r, u32 key, char* buf) {
-    if (!buf) buf = D_004f6400;
+    if (!buf) buf = ys_objentry_mset_path_buf;
     if (YS__OBJENTRY__is_exist_mset()) {
         sprintf(buf, str_obj_path_fmt, r->mset_name);
         if (get_bit28(key) || (YS__OBJENTRY__AllocFriendPriority(key) && r->type && func_00170978(buf) < 2)) {              
@@ -636,18 +636,18 @@ namespace n0016f9e8 {
 void func_003058a0(s32) asm("func_003058a0");
 void YS__CACHE_BUFF__flush_all(void) asm("YS__CACHE_BUFF__flush_all");
 void worker_wait_all(void) asm("worker_wait_all");
-extern volatile u8 D_0034dcac asm("D_0034dcac");
+extern volatile u8 ys_cache_buff_flush_request asm("ys_cache_buff_flush_request");
 // Cache buffer worker thread: loops forever, flushing all cache buffers whenever a flush
 // is requested.
 void YS__CACHE_BUFF__thread(void) asm("YS__CACHE_BUFF__thread");
 void YS__CACHE_BUFF__thread(void) {
     for (;;) {
         func_003058a0(0);
-        if (D_0034dcac == 1) {
+        if (ys_cache_buff_flush_request == 1) {
             do {
                 YS__CACHE_BUFF__flush_all();
-                D_0034dcac = 0;
-            } while (D_0034dcac == 1);
+                ys_cache_buff_flush_request = 0;
+            } while (ys_cache_buff_flush_request == 1);
         }
         worker_wait_all();
     }
@@ -1218,7 +1218,7 @@ void YS__CACHE_BUFF__clearLink(void)
 namespace n00170670 {
 extern u32 D_0034dc9c asm("D_0034dc9c");
 extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
-extern u32 D_0034dcb0 asm("D_0034dcb0");
+extern u32 ys_cache_buff_flush_limit asm("ys_cache_buff_flush_limit");
 extern u32 D_01c5f460[] asm("D_01c5f460");
 extern u8 D_004fa440[] asm("D_004fa440");
 void YS__CACHE_BUFF__clearLink(void) asm("YS__CACHE_BUFF__clearLink");
@@ -1260,14 +1260,14 @@ void YS__CACHE_BUFF__FlushCompaction(void) {
     p = nx;
     n++;
   }
-  D_0034dcb0 = lim;
+  ys_cache_buff_flush_limit = lim;
 }
 } // n00170670
 
 // 001707d8 (from src/anon/batch_wcx.cpp)
 namespace n001707d8 {
 extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
-extern u32 D_0034dcb0 asm("D_0034dcb0");
+extern u32 ys_cache_buff_flush_limit asm("ys_cache_buff_flush_limit");
 void YS__CACHE_BUFF__remove_header(YsCacheHeader*, s32) asm("YS__CACHE_BUFF__remove_header");
 void YS__CACHE_BUFF__HEADER__flush(YsCacheHeader*) asm("YS__CACHE_BUFF__HEADER__flush");
 // Flushes the whole cache buffer: removes entries above the limit and flushes the rest,
@@ -1275,7 +1275,7 @@ void YS__CACHE_BUFF__HEADER__flush(YsCacheHeader*) asm("YS__CACHE_BUFF__HEADER__
 void YS__CACHE_BUFF__flush_all(void) asm("YS__CACHE_BUFF__flush_all");
 void YS__CACHE_BUFF__flush_all(void)
 {
-    u32 lim = D_0034dcb0;
+    u32 lim = ys_cache_buff_flush_limit;
     YsCacheHeader* n = ys_cache_buff_list;
     while (n) {
         YsCacheHeader* nx = n->next;
@@ -1310,7 +1310,7 @@ void func_00170888(u32 a0) {
     }
 
     YS__CACHE_BUFF__FlushCompaction();
-    D_0034dcac = 1;
+    ys_cache_buff_flush_request = 1;
 
     if (s0 != 0) {
         YS__CACHE_BUFF__WaitFlush(s0);
@@ -1502,7 +1502,7 @@ void func_00170c00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 // 00170c38 (from src/anon/tiny_auto80.cpp)
 namespace n00170c38 {
 u32 func_00170c38(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00170c38");
-extern volatile u8 D_0034dcac_g asm("D_0034dcac");
+extern volatile u8 D_0034dcac_g asm("ys_cache_buff_flush_request");
 // Returns 1 if a cache global is not 1.
 u32 func_00170c38(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;

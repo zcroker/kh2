@@ -210,7 +210,7 @@ void YS__BATTLE_REPORT__IncrementSummonCount(u8);
 extern u8 D_00351eb8;
 extern u8 save_data[];
 extern s32 summon_mode;
-extern u32 D_00351214;
+extern u32 ys_task_manager;
 extern u8* ys_summon_appear_task;
 // 0x1c8300: moved to src/yasui/libys/summon.cpp
 
@@ -373,7 +373,7 @@ void func_0028aa40(u32);
 extern u32 camp_menu_scroll_bar;
 extern u32 camp_menu_list_sel;
 struct W78E6 { s16 a, b, c; };
-extern W78E6 D_00373e30[];
+extern W78E6 cm_ability_type_table[];
 }
 
 // ---- c7

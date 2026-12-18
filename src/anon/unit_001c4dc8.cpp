@@ -73,7 +73,7 @@ struct W290Fx { W290V pos; u8 p16[5]; s8 f21; u8 p22[26]; W290V v48; u8 p64[16];
 struct W290Q { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern W290V D_01d49590[] asm("D_01d49590");
 extern W290M D_01d49610 asm("D_01d49610");
-extern W290V D_00352a60 asm("D_00352a60");
+extern W290V ys_crowdobj_player_pos asm("ys_crowdobj_player_pos");
 s32 get_global_byte_35d60c(W290Fx*) asm("get_global_byte_35d60c");
 void YS__DEADREQUEST__Add(W290Fx*, f32) asm("YS__DEADREQUEST__Add");
 // Crowd member idle step: sits at its anchor plus a per-index offset and queues a dead request by
@@ -84,10 +84,10 @@ void YS__CROWD_M_EX660__ActionIdle(W290Fx* o) {
     W290V l;
     o->pos = o->v48 + D_01d49590[o->idx];
     l = D_01d49610 * o->v48;
-    if (get_global_byte_35d60c(o)) YS__DEADREQUEST__Add(o, (o->pos - D_00352a60).LengthSq());                           
+    if (get_global_byte_35d60c(o)) YS__DEADREQUEST__Add(o, (o->pos - ys_crowdobj_player_pos).LengthSq());                           
     if (o->cnt) { o->cnt--; return; }
     if (l.z < 300.0f) { o->f21 = 0; return; }
-    l = o->pos - D_00352a60;
+    l = o->pos - ys_crowdobj_player_pos;
     o->f21 = -128;
     f32 len = l.Normalize();
     if (len < 1200.0f) o->pos.y -= (1200.0f - len) * 0.5f;

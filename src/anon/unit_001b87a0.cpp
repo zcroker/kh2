@@ -335,14 +335,14 @@ namespace n001b8e00 {
 s32 func_00181550(s32) asm("func_00181550");
 s32 func_001b8958(s32) asm("func_001b8958");
 void YS__WORLDFLAG__Set(s32) asm("YS__WORLDFLAG__Set");
-extern s16 D_0036dbb0[][2] asm("D_0036dbb0");
+extern s16 ys_worldflag_gumi_stage_flags[][2] asm("ys_worldflag_gumi_stage_flags");
 // Marks a Gummi stage as cleared: sets its world flag (the alternate one when func_00181550(i) is
 // set) if it is not set yet.
 void YS__WORLDFLAG__ClearGumiStage(s32 i) asm("YS__WORLDFLAG__ClearGumiStage");
 void YS__WORLDFLAG__ClearGumiStage(s32 i) {
     s32 v;
-    if (func_00181550(i)) v = D_0036dbb0[i][1];
-    else v = D_0036dbb0[i][0];
+    if (func_00181550(i)) v = ys_worldflag_gumi_stage_flags[i][1];
+    else v = ys_worldflag_gumi_stage_flags[i][0];
     if (v < 0) return;
     if (func_001b8958(v)) return;
     YS__WORLDFLAG__Set(v);
@@ -546,7 +546,7 @@ void func_001b9230() {
     v0 = func_001050c8();
     v0 = TASK_MANAGER__allocTask(v0);
 
-    D_00351214 = v0;
+    ys_task_manager = v0;
     func_00102788(v0, 0, 5, (u32)&D_001b9670);
     kn__Friend__Init();
 
@@ -561,11 +561,11 @@ void func_001b9230() {
 namespace n001b92d0 {
 void YS__EFFECT__Exec(void) asm("YS__EFFECT__Exec");
 u8 TASK_MANAGER__execAllTasks(u32) asm("TASK_MANAGER__execAllTasks");
-extern u32 D_00351214 asm("D_00351214");
+extern u32 ys_task_manager asm("ys_task_manager");
 u32 YS__OBJ__ExecAllTask(void) asm("YS__OBJ__ExecAllTask");
 u32 YS__OBJ__ExecAllTask(void) {
     YS__EFFECT__Exec();
-    return TASK_MANAGER__execAllTasks(D_00351214);
+    return TASK_MANAGER__execAllTasks(ys_task_manager);
 }
 }  // namespace n001b92d0
 
@@ -576,7 +576,7 @@ void YS__OBJ__DetachAll(void) asm("YS__OBJ__DetachAll");
 void YS__LIMIT__DestroyGlobal(void) asm("YS__LIMIT__DestroyGlobal");
 void TASK_MANAGER__destroy(u32) asm("TASK_MANAGER__destroy");
 extern u8* ys_obj_list asm("ys_obj_list");
-extern u32 D_00351214 asm("D_00351214");
+extern u32 ys_task_manager asm("ys_task_manager");
 static inline U1b87a0Obj* b9next(U1b87a0Obj* n) {
     if (!n) return (U1b87a0Obj*)ys_obj_list;
     return n->next;
@@ -591,7 +591,7 @@ void YS__OBJ__ExecAllTaskFinalizer(void) {
     while ((n = b9next(n))) {
         if (!(n->flags_108 & 0x80000)) (*(VFn*)(n->vt_bytes + 40))(n);
     }
-    TASK_MANAGER__destroy(D_00351214);
+    TASK_MANAGER__destroy(ys_task_manager);
 }
 }  // namespace n001b92f8
 

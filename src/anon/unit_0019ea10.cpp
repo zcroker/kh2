@@ -106,22 +106,22 @@ void func_0019ec88(void*) asm("func_0019ec88");
 void YS__BLUR__stop(void*) asm("YS__BLUR__stop");
 void func_0019ec68(void) asm("func_0019ec68");
 void func_00102c18(u32, u32, void (*)(void)) asm("func_00102c18");
-extern u8 D_00350448[] asm("D_00350448");
+extern u8 ys_blur_work[] asm("ys_blur_work");
 // Sets up and stops the screen blur, then starts its task.
 void YS__BLUR__Init(void) asm("YS__BLUR__Init");
 void YS__BLUR__Init(void) {
-    func_0019ec88(D_00350448);
-    YS__BLUR__stop(D_00350448);
+    func_0019ec88(ys_blur_work);
+    YS__BLUR__stop(ys_blur_work);
     func_00102c18(1, 0xa410, func_0019ec68);
 }
 }  // namespace n0019ec20
 
 // ---- 0019ec68 gap function (unwritten; runs 0x19eda0 on the object at 0x350448)
 namespace n0019ec68 {
-extern u8 D_00350448[] asm("D_00350448");
+extern u8 ys_blur_work[] asm("ys_blur_work");
 void YS__BLUR__exec(u8*) asm("_Z14YS__BLUR__execj");
 void func_0019ec68() asm("func_0019ec68");
-void func_0019ec68() { YS__BLUR__exec(D_00350448); }
+void func_0019ec68() { YS__BLUR__exec(ys_blur_work); }
 }  // namespace n0019ec68
 
 // ---- 0019ec88 from src/anon/tiny_auto80_solver.cpp
@@ -235,14 +235,14 @@ void YS__BLUR__exec(u32 blurArg) {
 // ---- 0019ee28 from src/anon/batch_w3702.cpp
 namespace n0019ee28 {
 union Cell00350448 { s32 i; f32 f; };
-extern Cell00350448 D_00350448[9] asm("D_00350448");
+extern Cell00350448 ys_blur_work[9] asm("ys_blur_work");
 extern f32 D_00350464 asm("D_00350464");
 // Clears the blur effect settings at startup.
 void YS__BLUR__static_init_destruct(u32, u32, u32, u32) asm("_Z30YS__BLUR__static_init_destructjjjj");
 void YS__BLUR__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         // union cells: the +0x20 float store and the +0 int store can alias, which keeps their order in sched2
-        Cell00350448* p = D_00350448;
+        Cell00350448* p = ys_blur_work;
         f32 z = 0.0f;
         p[0].i = 0;
         D_00350464 = z;

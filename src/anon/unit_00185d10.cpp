@@ -491,7 +491,7 @@ s32 func_00186110(u8*, u8*) asm("func_00186110");
 s32 YS__MOTION__is_change(u8*, u16) asm("YS__MOTION__is_change");
 void YS__MOTION__start_2(u8*, u16, f32, f32) asm("YS__MOTION__start_2");
 void _ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE(u8*, u32, s32, f32, f32) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
-extern u16 D_0034edf8[] asm("D_0034edf8");
+extern u16 ys_btlobj_damage_small_motions[] asm("ys_btlobj_damage_small_motions");
 
 }
 
@@ -504,8 +504,8 @@ void YS__BTLOBJ__exec_damage_small_spot(u8* a, u8* b) {
     s32 i;
     if (btlobj_dir_opposes(a, b)) i = 0; else i = 2;
     if (!func_00186110(a, b)) i++;
-    if (!YS__MOTION__is_change(a + 320, D_0034edf8[i])) i ^= 1;
-    YS__MOTION__start_2(a + 320, D_0034edf8[i], 0.0f, 0.0f);
+    if (!YS__MOTION__is_change(a + 320, ys_btlobj_damage_small_motions[i])) i ^= 1;
+    YS__MOTION__start_2(a + 320, ys_btlobj_damage_small_motions[i], 0.0f, 0.0f);
     _ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE(a + 320, 0, 0, 0.0f, 0.0f);
     ((YsDamageMsg*)b)->flags |= 1;
 }
@@ -1983,7 +1983,7 @@ s32 YS__VM__exec(s32, s32) asm("YS__VM__exec");
 
 void _Z23YS__VM__list_delete_allv(void) asm("_Z23YS__VM__list_delete_allv");
 void _Z17ctarget0_00187b90v(Obj187 *) asm("_Z17ctarget0_00187b90v");s32 YS__ACT__check_start(Obj187 *) asm("YS__ACT__check_start");
-s32 func_00187e20(Obj187 *) asm("func_00187e20");
+s32 act_owner_has_battle_flag_40000(Obj187 *) asm("act_owner_has_battle_flag_40000");
 s32 YS__ACT__is_damage_motion(Obj187 *) asm("YS__ACT__is_damage_motion");
 void YS__ACT__listen(Obj187 *, s32 *) asm("YS__ACT__listen");
 s32 func_001886d0(Obj187 *) asm("func_001886d0");
@@ -2019,7 +2019,7 @@ void YS__ACT__exec(Obj187 *p)
   }
   for (;;)
   {
-    if (func_00187e20(p))
+    if (act_owner_has_battle_flag_40000(p))
     {
       break;
     }
@@ -2081,8 +2081,8 @@ void YS__ACT__exec(Obj187 *p)
 namespace src36 {
 // Returns 1 when the action's owner object has the 0x40000 battle flag set (and the
 // action is not locked).
-u32 func_00187e20(u32 a0) asm("func_00187e20");
-u32 func_00187e20(u32 a0) {
+u32 act_owner_has_battle_flag_40000(u32 a0) asm("act_owner_has_battle_flag_40000");
+u32 act_owner_has_battle_flag_40000(u32 a0) {
     u32 t7 = YS_ACT(a0)->flags_9c;
     t7 = (u32)((u8)(t7 & 1u));
     u32 ret = 0;

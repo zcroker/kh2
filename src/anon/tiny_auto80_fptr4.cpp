@@ -36,7 +36,7 @@ u32 YS__VOICE__stop(u32, u32, u32, u32);
 u32 YS__COMMAND_ELEM__Get(u32, u32, u32, u32);
 u32 func_001c0cd8(u32, u32, u32, u32);
 u32 YS__PRIZEOBJ__PRIZEOBJ(u32, u32, u32, u32);
-u32 func_001c73e0(u32, u32, u32, u32);
+u32 prize_effect_bounce_move(u32, u32, u32, u32);
 u32 YS__PRIZEEFFECT__call_owner_slot22(u32, u32, u32, u32);
 u32 YS__PRIZEEFFECT_PO__phase_get_po06_fall(u32, u32, u32, u32);
 u32 YS__PRIZEEFFECT_PO__phase_move_po06_rot(u32, u32, u32, u32);
@@ -57,10 +57,10 @@ u32 YI__LAYOUT__free_sequences(u32, u32, u32, u32);
 u32 layfile_release(u32, u32, u32, u32);
 u32 func_00242708(u32, u32, u32, u32);
 u32 func_00242ea8(u32, u32, u32, u32);
-u32 func_00252098(u32, u32, u32, u32);
+u32 cana_entry_is_open(u32, u32, u32, u32);
 u32 cmtop_any_obj_exists(u32, u32, u32, u32);
 u32 cmtop_any_list_obj_exists(u32, u32, u32, u32);
-u32 func_00281340(u32, u32, u32, u32);
+u32 party_member_has_item_stock(u32, u32, u32, u32);
 u32 Tz__Mg2DTron__dtor(u32, u32, u32, u32);
 u32 Tz__MenuFile__free(u32, u32, u32, u32);
 u32 transfer_is_busy(u32, u32, u32, u32);
@@ -75,13 +75,13 @@ u32 func_002ed830(u32, u32, u32, u32);
 u32 func_002eec58(u32, u32, u32, u32);
 u32 SysDataKH2__isValidHeader(u32, u32, u32, u32);
 u32 SysDataCOM__isValidHeader(u32, u32, u32, u32);
-u32 func_002efc70(u32, u32, u32, u32);
+u32 sysdata_com_header_flags_set(u32, u32, u32, u32);
 u32 sceVu0CopyMatrix(u32, u32, u32, u32);
 u32 sceCdSearchFile(u32, u32, u32, u32);
-u32 func_0030b9e0(u32, u32, u32, u32);
-u32 func_0030d998(u32, u32, u32, u32);
-u32 func_0030df38(u32, u32, u32, u32);
-u32 func_0030e7b0(u32, u32, u32, u32);
+u32 fileio_rpc_name_cmd(u32, u32, u32, u32);
+u32 iopheap_rpc_free_sys_memory(u32, u32, u32, u32);
+u32 sceSifStartModule(u32, u32, u32, u32);
+u32 loadfile_load_elf(u32, u32, u32, u32);
 u32 std__type_info__base_dtor(u32, u32, u32, u32);  // set_vtbl_367878
 u32 __class_type_info__base_dtor(u32, u32, u32, u32);
 u32 std__exception__base_dtor(u32, u32, u32, u32);  // set_vtbl_367910
@@ -90,7 +90,7 @@ u32 dk__Sprite__dtor_3(u32, u32, u32, u32);
 u32 func_0031fec0(u32, u32, u32, u32);
 u32 func_0031ffc0(u32, u32, u32, u32);
 u32 func_003216c8(u32, u32, u32, u32);
-u32 func_00321cb0(u32, u32, u32, u32);
+u32 list20_contains_node(u32, u32, u32, u32);
 u32 friend_obj_list_remove(u32, u32, u32, u32);
 u32 dk__Blur__setEnable(u32, u32, u32, u32);
 u32 YS__OBJ__get_collision15_bone_matrix(u32, u32, u32, u32);
@@ -187,7 +187,7 @@ extern u8 worldmap_gumi_course_name_msg_ids;
 extern u8 worldmap_total_info_base_num_table;
 extern u8 D_00375818;
 extern u8 friend_table;
-extern u8 D_01d5ba20;
+extern u8 ys_attract_list;
 extern u8 ryj_pax_list;
 extern u8 ppp_part_matrix;
 
@@ -525,7 +525,7 @@ u32 menusound_is_cur_se_id(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00242810: defi
 
 u32 cana_msg_cursor_exists(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00252000: definition moved into src/anon/unit_00250fb8.cpp
 
-u32 func_002520f0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002520f0: definition moved into src/anon/unit_00250fb8.cpp
+u32 cana_entry1_is_open(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002520f0: definition moved into src/anon/unit_00250fb8.cpp
 
 u32 Tz__CMData__GetFreeSize(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00253b18: definition moved into src/anon/unit_002530c8.cpp
 

@@ -486,7 +486,7 @@ void friend_obj_list_clear(void) asm("friend_obj_list_clear");
 void func_00190128(void*) asm("func_00190128");
 void kn__ObjObserver__Init(void) asm("kn__ObjObserver__Init");
 void kn__EffectObserver__Init(void) asm("kn__EffectObserver__Init");
-extern u32 D_00351214 asm("D_00351214");
+extern u32 ys_task_manager asm("ys_task_manager");
 extern u32 kn_friend_party_chara[3] asm("kn_friend_party_chara");
 extern Vec4 D_00341720[3] asm("D_00341720");
 extern Vec4 D_00341750[3] asm("D_00341750");
@@ -500,8 +500,8 @@ extern u8 friend_leader_target[] asm("friend_leader_target");
 void kn__Friend__Init(void) asm("kn__Friend__Init");
 void kn__Friend__Init(void) {
     s32 i;
-    func_00102788(D_00351214, 0, 4, kn__Friend__pre_friend_proc);
-    func_00102788(D_00351214, 0, 6, func_001122a0);
+    func_00102788(ys_task_manager, 0, 4, kn__Friend__pre_friend_proc);
+    func_00102788(ys_task_manager, 0, 6, func_001122a0);
     func_00102788(func_00102c80()->f_4, 1, 20500, kn__Friend__effect_observer_proc);
     for (i = 0; i < 3; i++) {
         kn_friend_party_chara[i] = 0;

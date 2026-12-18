@@ -401,11 +401,11 @@ namespace n00111278 {
 // 00102ed8: moved to src/common/title.cpp
 
 // True when the state at +0xb6c is 16, 12 or 15.
-u32 func_00111278(u8* p) asm("func_00111278");
+u32 kn__FriendLayout__is_state_16_12_15(u8* p) asm("kn__FriendLayout__is_state_16_12_15");
 // 00102ed8: moved to src/common/title.cpp
 
 // True when the state at +0xb6c is 16, 12 or 15.
-u32 func_00111278(u8* p) {
+u32 kn__FriendLayout__is_state_16_12_15(u8* p) {
     s32 v = ((kn::FriendLayout*)p)->state;
     if (v == 16 || v == 12 || v == 15) return 1;
     return 0;
@@ -456,7 +456,7 @@ struct Fr1112a8 {
 };
 extern Fr1112a8* g1112a8_leader asm("kn_friend_party_chara");
 void f1112a8_setState(Fr1112a8*, s32) asm("func_0016bd60");
-s32 func_00111278(Fr1112a8*) asm("func_00111278");
+s32 kn__FriendLayout__is_state_16_12_15(Fr1112a8*) asm("kn__FriendLayout__is_state_16_12_15");
 s32 is_field912_set(Fr1112a8*) asm("is_field912_set");
 void kn__Friend__updateTarget(Fr1112a8*, s32) asm("kn__Friend__updateTarget");
 f32 fabsf(f32) asm("fabsf");
@@ -477,7 +477,7 @@ void kn__Friend__normal_exec(Fr1112a8* o)
     if ((o->f2040 & 4) && o->f2924 == 12 && o->st->state - 31 < 2) f1112a8_setState(o, 0);
     if (!o->busy() && !(o->f352 & 0x40000000)) return;
     if (o->busy() && !(o->flags & 0x80000000)) o->flags |= 0x80000000;
-    if (func_00111278(o)) {
+    if (kn__FriendLayout__is_state_16_12_15(o)) {
         if (!is_field912_set(o) && o->st->state == 32) f1112a8_setState(o, 31);
         if (!(o->f2040 & 4) && !(o->st->state - 31 < 3)) f1112a8_setState(o, 31);
     }

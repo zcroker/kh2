@@ -55,7 +55,7 @@ u32 YS__INDICATION__init_area(u32 a0) {
 
 // 001d6938 (from src/anon/batch_w50.cpp)
 namespace n001d6938 {
-extern void* D_003527e0 asm("D_003527e0");
+extern void* ys_indication_instance asm("ys_indication_instance");
 void func_0019c9e0(void*) asm("func_0019c9e0");
 void dk__GAUGE__create(s32, void*) asm("dk__GAUGE__create");
 void YS__FIELD_COMMAND__initialize(void*, void*, u32) asm("YS__FIELD_COMMAND__initialize");
@@ -64,7 +64,7 @@ void func_001d6ab0(void*) asm("func_001d6ab0");
 // player.
 void YS__INDICATION__start(YsIndication* o, YsIndPlayer* p) asm("YS__INDICATION__start");
 void YS__INDICATION__start(YsIndication* o, YsIndPlayer* p) {
-    D_003527e0 = o;
+    ys_indication_instance = o;
     func_0019c9e0(o->lockon);
     if (p->sheet) dk__GAUGE__create(0, p);
     if (!o->player) YS__FIELD_COMMAND__initialize(o, p, p->field_b38);
@@ -80,7 +80,7 @@ void func_001d6a28(u8*) asm("func_001d6a28");
 void func_0019ca20(u8*) asm("func_0019ca20");
 void gauge_global_clear_obj(s32) asm("gauge_global_clear_obj");
 void YS__FIELD_COMMAND__reset_special_command(u8*) asm("YS__FIELD_COMMAND__reset_special_command");
-extern u32 D_003527e0 asm("D_003527e0");
+extern u32 ys_indication_instance asm("ys_indication_instance");
 // Ends the on-screen indication: frees it, removes the lock-on, clears the gauge and
 // resets the special command.
 void YS__INDICATION__end(YsIndication* p) asm("YS__INDICATION__end");
@@ -90,7 +90,7 @@ void YS__INDICATION__end(YsIndication* p) {
     if (p->player->sheet) gauge_global_clear_obj(0);
     YS__FIELD_COMMAND__reset_special_command((u8*)p);
     *(u32*)&p->player = 0;
-    D_003527e0 = 0;
+    ys_indication_instance = 0;
 }
 } // n001d69d0
 
@@ -212,19 +212,19 @@ void YS__INDICATION__exec(YsIndication* p)
 
 // 001d6c48 (never written before)
 namespace n001d6c48 {
-extern u32 D_003527e0 asm("D_003527e0");
+extern u32 ys_indication_instance asm("ys_indication_instance");
 u32 func_001d6c48() asm("func_001d6c48");
-u32 func_001d6c48() { return D_003527e0; }
+u32 func_001d6c48() { return ys_indication_instance; }
 } // n001d6c48
 
 // 001d6c58 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d6c58 {
 u32 YS__INDICATION__release_lockon(...) asm("YS__INDICATION__release_lockon");
-extern YsIndication* D_003527e0 asm("D_003527e0");
+extern YsIndication* ys_indication_instance asm("ys_indication_instance");
 // Releases the command hint lock-on, if any.
 void func_001d6c58(void) asm("func_001d6c58");
 void func_001d6c58(void) {
-    YsIndication* t6 = D_003527e0;
+    YsIndication* t6 = ys_indication_instance;
     if (t6 != 0u) {
         YS__INDICATION__release_lockon(t6);
     }
@@ -234,11 +234,11 @@ void func_001d6c58(void) {
 // 001d6c88 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d6c88 {
 u32 func_001d6ab0(...) asm("func_001d6ab0");
-extern YsIndication* D_003527e0 asm("D_003527e0");
+extern YsIndication* ys_indication_instance asm("ys_indication_instance");
 // Hides the command hint, if any (probably).
 void func_001d6c88(void) asm("func_001d6c88");
 void func_001d6c88(void) {
-    YsIndication* t6 = D_003527e0;
+    YsIndication* t6 = ys_indication_instance;
     if (t6 != 0u) {
         func_001d6ab0(t6);
     }

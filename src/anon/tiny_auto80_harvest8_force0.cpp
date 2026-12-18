@@ -7,7 +7,7 @@
 #include "../common/types.h"
 
 u32 func_00106420(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 func_002520f0(u32, u32, u32, u32, u32, u32, u32, u32);
+u32 cana_entry1_is_open(u32, u32, u32, u32, u32, u32, u32, u32);
 
 extern u8 kn_memory_allocator_vtable;
 extern u8 kn_camera_vtable;

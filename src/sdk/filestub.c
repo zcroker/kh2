@@ -751,7 +751,7 @@ int sceIoctl2(int fd, int req, void *arg, unsigned int arglen, void *buf, unsign
     return res;
 }
 
-/* 0030b9e0 u_call4_0030b9e0 (was src/sdk/sdk_w1333.c) */
+/* 0030b9e0 fileio_rpc_name_cmd (was src/sdk/sdk_w1333.c) */
 typedef struct { int count, max_count, init_count, wait_threads; unsigned int attr; unsigned int option; } SemaParam_0b9e0;
 typedef struct { int sema; int *res; int rsize; int pad; int mode; char name[1024]; } OpenPk_0b9e0;
 extern OpenPk_0b9e0 D_01e37280_0b9e0 asm("fileio_rpc_send_buf");
@@ -766,8 +766,8 @@ extern int func_00305630_0b9e0(int) asm("func_00305630");
 extern int func_00305660_0b9e0(int) asm("func_00305660");
 extern int func_00309d60_0b9e0(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry) asm("fileio_call_rpc_retry");
 typedef struct { int sema; int *res; int rsize; char name[1024]; } NamePk_0b9e0;
-int u_call4_0030b9e0(const char *name, int fno) asm("_Z16u_call4_0030b9e0jjjj");
-int u_call4_0030b9e0(const char *name, int fno)
+int fileio_rpc_name_cmd(const char *name, int fno) asm("_Z19fileio_rpc_name_cmdjjjj");
+int fileio_rpc_name_cmd(const char *name, int fno)
 {
     NamePk_0b9e0 *p = (NamePk_0b9e0 *)&D_01e37280_0b9e0;
     SemaParam_0b9e0 sp;
@@ -807,7 +807,7 @@ int u_call4_0030b9e0(const char *name, int fno)
 }
 
 /* 0030bb90 sceRemove (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
-extern int u_call4_0030b9e0_0bb90(const char *name, int fno) asm("_Z16u_call4_0030b9e0jjjj");
+extern int u_call4_0030b9e0_0bb90(const char *name, int fno) asm("_Z19fileio_rpc_name_cmdjjjj");
 int sceRemove(const char *name)
 {
     return u_call4_0030b9e0_0bb90(name, 6);
@@ -869,7 +869,7 @@ int sceMkdir(const char *name, int mode)
 }
 
 /* 0030bd68 sceRmdir (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
-extern int u_call4_0030b9e0_0bd68(const char *name, int fno) asm("_Z16u_call4_0030b9e0jjjj");
+extern int u_call4_0030b9e0_0bd68(const char *name, int fno) asm("_Z19fileio_rpc_name_cmdjjjj");
 int sceRmdir(const char *name)
 {
     return u_call4_0030b9e0_0bd68(name, 8);
@@ -996,7 +996,7 @@ int sceAddDrv(int arg)
 }
 
 /* 0030c138 sceDelDrv (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
-extern int u_call4_0030b9e0_0c138(const char *name, int fno) asm("_Z16u_call4_0030b9e0jjjj");
+extern int u_call4_0030b9e0_0c138(const char *name, int fno) asm("_Z19fileio_rpc_name_cmdjjjj");
 int sceDelDrv(const char *name)
 {
     return u_call4_0030b9e0_0c138(name, 16);
@@ -1011,7 +1011,7 @@ extern int func_0030a2d0_0c158(int) asm("fileio_lock");
 extern void func_0030a3f8_0c158(void) asm("fileio_init");
 extern void func_0030a300_0c158(void) asm("fileio_unlock");
 extern E_0c158 *func_00309cd8_0c158(void) asm("iob_alloc");
-extern int func_0030b9e0_0c158(int, int) asm("func_0030b9e0");
+extern int func_0030b9e0_0c158(int, int) asm("fileio_rpc_name_cmd");
 extern int func_00305660_0c158(int) asm("func_00305660");
 extern int func_00305640_0c158(int) asm("func_00305640");
 int sceDopen(int a)
@@ -1320,7 +1320,7 @@ int sceRename(const char *a, const char *b)
 }
 
 /* 0030caf0 sceChdir (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
-extern int u_call4_0030b9e0_0caf0(const char *name, int fno) asm("_Z16u_call4_0030b9e0jjjj");
+extern int u_call4_0030b9e0_0caf0(const char *name, int fno) asm("_Z19fileio_rpc_name_cmdjjjj");
 int sceChdir(const char *name)
 {
     return u_call4_0030b9e0_0caf0(name, 18);
@@ -1448,7 +1448,7 @@ int sceMount(const char *name, const char *name2, int flag, const char *arg, int
 }
 
 /* 0030cf40 sceUmount (was src/anon/tiny_auto80_fptr4.cpp, gcc 3.2 copy; now C) */
-extern int u_call4_0030b9e0_0cf40(const char *name, int fno) asm("_Z16u_call4_0030b9e0jjjj");
+extern int u_call4_0030b9e0_0cf40(const char *name, int fno) asm("_Z19fileio_rpc_name_cmdjjjj");
 int sceUmount(const char *name)
 {
     return u_call4_0030b9e0_0cf40(name, 21);

@@ -1022,7 +1022,7 @@ extern u8 D_00340000;
 extern u8 kn_chicken_little_vtable;
 extern u8 kn_motion_vtable;
 extern u8 dk_rect_param_base_vtable;
-extern u8 D_003486f0;
+extern u8 dk_ft4_base_vtable;
 extern u8 dk_timer_frames;
 extern u8 dk_timer_pause_flags;
 extern u8 dk_timer_count;
@@ -1069,7 +1069,7 @@ extern u8 saveflag_bits;
 extern u8 saveram_battle;
 extern u8 ys_bonuslevel_flag_bits;
 extern u8 magic_mp_drive_bits;
-extern u8 D_0032fae4;
+extern u8 ys_mission_flag_bits;
 extern u8 ys_worldflag_bits;
 extern u8 gumibattle_advice_flag_bits;
 extern u8 region_product_codes;
@@ -1102,10 +1102,10 @@ extern u8 kn_riku_action_table;
 extern u8 kn_riku_vtable;
 extern u8 D_00347728;
 extern u8 kn_genie_vtable;
-extern u8 D_003477d8;
+extern u8 kn_peterpan_action_table;
 extern u8 kn_peterpan_vtable;
 extern u8 kn_tink_vtable;
-extern u8 D_00347880;
+extern u8 kn_chicken_little_action_table;
 extern u8 kn_model_bg_vtable;
 extern u8 kn_model_skl_vtable;
 extern u8 kn_motion_prototype0_vtable;
@@ -1140,7 +1140,7 @@ extern u8 ys_btlobj_vtable;
 extern u8 ys_unit_group_table;
 extern u8 fieldobj_mark_history;
 extern u8 D_00350388;
-extern u8 D_00350448;
+extern u8 ys_blur_work;
 extern u8 ys_attack_magic_vtable;
 extern u8 D_003507a0;
 extern u8 ys_window_credit_vtable;
@@ -1166,7 +1166,7 @@ extern u8 ys_enemybase_vtable;
 extern u8 ys_prize_kind16_vtable;
 extern u8 D_00352a20;
 extern u8 ys_sizeblock_vtable;
-extern u8 D_00354bc0;
+extern u8 ppp_part_pos;
 extern u8 yi_image_freeze_vtable;
 extern u8 yi_sequence_vtable;
 extern u8 yi_layout_vtable;
@@ -6258,7 +6258,7 @@ u32 duplicate_unplaced_0019da20(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_0019ec20(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
-    r16 = (u32)&D_00350448;
+    r16 = (u32)&ys_blur_work;
     r4 = r16;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))func_0019ec88)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
@@ -8403,7 +8403,7 @@ u32 duplicate_unplaced_001d5068(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 u32 duplicate_unplaced_001d5668(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r14 = (u32)(r4 >> 5);
-    r15 = (u32)&D_0032fae4;
+    r15 = (u32)&ys_mission_flag_bits;
     r14 = (u32)(r14 << 2);
     r14 = (u32)(r14 + r15);
     r4 = (u32)(r4 & 0x001fu);
@@ -8418,7 +8418,7 @@ u32 duplicate_unplaced_001d5668(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 void duplicate_unplaced_001d5698(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r13, r14, r15;
     r13 = (u32)(r4 >> 5);
-    r15 = (u32)&D_0032fae4;
+    r15 = (u32)&ys_mission_flag_bits;
     r13 = (u32)(r13 << 2);
     r13 = (u32)(r13 + r15);
     r4 = (u32)(r4 & 0x001fu);
@@ -9166,7 +9166,7 @@ u32 duplicate_unplaced_002006b0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16;
     r15 = *(volatile u32*)((u32)r5 + (s32)(12));
     r14 = *(volatile u32*)((u32)r15 + (s32)(4));
-    r5 = (u32)&D_00354bc0;
+    r5 = (u32)&ppp_part_pos;
     r16 = (u32)(r4 + r14);
     r4 = (u32)((s32)r16 + (160));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))sceVu0CopyVector)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -9182,7 +9182,7 @@ u32 duplicate_unplaced_002007e0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16;
     r15 = *(volatile u32*)((u32)r5 + (s32)(12));
     r14 = *(volatile u32*)((u32)r15 + (s32)(4));
-    r5 = (u32)&D_00354bc0;
+    r5 = (u32)&ppp_part_pos;
     r16 = (u32)(r4 + r14);
     r4 = (u32)((s32)r16 + (160));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))sceVu0CopyVector)(r4, r5, r6, r7, r8, r9, r10, r11);
@@ -9198,7 +9198,7 @@ u32 duplicate_unplaced_00209e80(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16;
     r15 = *(volatile u32*)((u32)r5 + (s32)(12));
     r14 = *(volatile u32*)((u32)r15 + (s32)(4));
-    r5 = (u32)&D_00354bc0;
+    r5 = (u32)&ppp_part_pos;
     r16 = (u32)(r4 + r14);
     r4 = (u32)((s32)r16 + (224));
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))sceVu0CopyVector)(r4, r5, r6, r7, r8, r9, r10, r11);

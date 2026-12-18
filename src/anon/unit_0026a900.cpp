@@ -480,8 +480,8 @@ struct S26b200 { u8 pad[18]; u8 n; u8 pad2[33]; u16 a[8]; u16 b[8]; };
 // Returns how many items of the current equip category the selected party member can
 // equip (counts entries that pass the checks).
 /*TARGET 0026b200*/
-s32 func_0026b200(void) asm("func_0026b200");
-s32 func_0026b200(void) {
+s32 cmequip_count_equippable(void) asm("cmequip_count_equippable");
+s32 cmequip_count_equippable(void) {
     s32 idx = func_0028b040(camp_menu_list_sel);
     u32 b = (u32)func_00281f20(func_00257130());
     E26b200* e = (E26b200*)(idx * sizeof(E26b200) + b);
@@ -1113,7 +1113,7 @@ extern const u32 R_00373730[1] asm("D_00373730") __attribute__((aligned(4))) = {
 extern const u32 R_00373734[13] asm("D_00373734") __attribute__((aligned(4))) = { 0x31, 0x10a0109, 0xf800fc, 0x106, 0x0, 0x10affff, 0xffffffff, 0x10c010b, 0xffff, 0x11c011b, 0x1140116, 0x118, 0x0 };
 extern const u32 R_00373768[8] asm("D_00373768") __attribute__((aligned(4))) = { 0x845d845b, 0x84658463, 0x8467, 0x0, 0x11cffff, 0xffffffff, 0x11e011d, 0xffff };
 extern const u32 R_00373788[4] asm("D_00373788") __attribute__((aligned(4))) = { 0x845d0000, 0xce9fb353, 0x8461845f, 0x0 };
-extern const u32 R_00373798[12] asm("D_00373798") __attribute__((aligned(4))) = { 0xd100cf, 0xd900d0, 0xda00db, 0xad00ab, 0x9900ac, 0x9a009b, 0xb600b4, 0xb5, 0xe200d8, 0xa100b3, 0xbc, 0x0 };
+extern const u32 R_00373798[12] asm("cm_equip_type_table") __attribute__((aligned(4))) = { 0xd100cf, 0xd900d0, 0xda00db, 0xad00ab, 0x9900ac, 0x9a009b, 0xb600b4, 0xb5, 0xe200d8, 0xa100b3, 0xbc, 0x0 };
 extern const u32 R_003737c8[8] asm("D_003737c8") __attribute__((aligned(4))) = { 0xd700d5, 0xdf00d6, 0xe000e1, 0xb200b0, 0x9e00b1, 0x9f00a0, 0xbb00b9, 0xba };
 extern const u32 R_003737e8[10] asm("D_003737e8") __attribute__((aligned(4))) = { 0xdd00d3, 0x9d00af, 0xd200b8, 0xae00dc, 0xb7009c, 0x0, 0xde00d4, 0xffffffff, 0xffff, 0x0 };
 

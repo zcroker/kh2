@@ -55,15 +55,15 @@ extern u8 menu_basic_thread_running asm("menu_basic_thread_running");
 extern void* menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 extern s32 menu_basic_image_freeze asm("menu_basic_image_freeze");
 extern s32 menu_basic_layout asm("menu_basic_layout");
-extern s32 D_0035f334 asm("D_0035f334");
+extern s32 menu_basic_layfile asm("menu_basic_layfile");
 /*TARGET 002880b8*/
-// Startup: creates the managers kept in D_0035f334..menu_basic_layout and starts a thread.
+// Startup: creates the managers kept in menu_basic_layfile..menu_basic_layout and starts a thread.
 void Tz__MenuBasic__Init(void) asm("Tz__MenuBasic__Init");
-// Startup: creates the managers kept in D_0035f334..menu_basic_layout and starts a thread.
+// Startup: creates the managers kept in menu_basic_layfile..menu_basic_layout and starts a thread.
 void Tz__MenuBasic__Init(void) {
     // Taking the reference first creates the store's high half early, so the store is ready
     // before the dk_obj2d_heap field load (retail order).
-    s32& g334 = D_0035f334;
+    s32& g334 = menu_basic_layfile;
     menu_basic_next_menu = -1;
     menu_basic_next_menu2 = -1;
     s32 r = func_001063c0(0x1C, func_00103570());
@@ -95,7 +95,7 @@ extern u8 menu_basic_thread_running asm("menu_basic_thread_running");
 extern s16 menu_basic_menu_id asm("menu_basic_menu_id");
 extern s16 menu_basic_next_menu asm("menu_basic_next_menu");
 extern s16 menu_basic_next_menu2 asm("menu_basic_next_menu2");
-extern W268VObj* D_0035f334 asm("D_0035f334");
+extern W268VObj* menu_basic_layfile asm("menu_basic_layfile");
 extern W268VObj* menu_basic_fade_sprite asm("menu_basic_fade_sprite");
 extern W268VObj* menu_basic_image_freeze asm("menu_basic_image_freeze");
 extern W268VObj* menu_basic_layout asm("menu_basic_layout");
@@ -122,7 +122,7 @@ void Tz__MenuBasic__Exit(void)
             layfile_free_data(lead_data_layfile);
         }
     }
-    if (D_0035f334) { D_0035f334->vt[1](D_0035f334); D_0035f334 = 0; }
+    if (menu_basic_layfile) { menu_basic_layfile->vt[1](menu_basic_layfile); menu_basic_layfile = 0; }
     if (menu_basic_fade_sprite) { menu_basic_fade_sprite->vt[4](menu_basic_fade_sprite); menu_basic_fade_sprite = 0; }
     if (menu_basic_image_freeze) { menu_basic_image_freeze->vt[1](menu_basic_image_freeze); menu_basic_image_freeze = 0; }
     if (menu_basic_layout) { menu_basic_layout->vt[1](menu_basic_layout); menu_basic_layout = 0; }
@@ -159,7 +159,7 @@ void func_00288308(void* t) {
 
 // 00288370 (was src/tozawa/cmenu_slbase.cpp)
 namespace Tz { // method 00288370
-extern u32 D_0035f334 asm("D_0035f334");
+extern u32 menu_basic_layfile asm("menu_basic_layfile");
 extern u32 menu_basic_image_freeze asm("menu_basic_image_freeze");
 extern u32 menu_basic_layout asm("menu_basic_layout");
 u32 func_0023f948(...) asm("func_0023f948");
@@ -170,8 +170,8 @@ void func_0023c100(...) asm("func_0023c100");
 // Menu basic setup: loads the image freeze and layout of the basic menu screen.
 /*TARGET 00288370*/
 void MenuBasic::Setup() {
-    u32 s2 = func_0023f948(D_0035f334, 0);
-    u32 s0 = func_0023f908(D_0035f334, 0);
+    u32 s2 = func_0023f948(menu_basic_layfile, 0);
+    u32 s0 = func_0023f908(menu_basic_layfile, 0);
     u32 t = func_00103570();
 
     func_00236a58(menu_basic_image_freeze, s0, t);
@@ -291,11 +291,11 @@ void menubasic_leave_fade_obj() {
 namespace n00288610 {
 u32 func_002537c8(u32) asm("func_002537c8");
 void func_0023fa08(u32, u32) asm("func_0023fa08");
-extern u32 D_0035f334 asm("D_0035f334");
+extern u32 menu_basic_layfile asm("menu_basic_layfile");
 /*TARGET 00288610*/
 void menubasic_set_lead_mes(void) asm("menubasic_set_lead_mes");
 void menubasic_set_lead_mes(void) {
-    func_0023fa08(D_0035f334, func_002537c8(0));
+    func_0023fa08(menu_basic_layfile, func_002537c8(0));
 }
 }  // namespace n00288610
 

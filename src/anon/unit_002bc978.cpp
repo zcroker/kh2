@@ -53,8 +53,8 @@ s16 se_bank_data_get_id(void* self) { return (s16)(((SeBankData*)self)->id); }
 // ---- 002bc990 from src/anon/tiny_wrappers_more.cpp
 namespace n002bc990 {
 u32 offset_table_get_u16(u32, u32, u32, u32) asm("_Z20offset_table_get_u16jjjj");
-u32 func_002bc990(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002bc990jjjj");
-u32 func_002bc990(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 offset_table_get_u16_any(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24offset_table_get_u16_anyjjjj");
+u32 offset_table_get_u16_any(u32 a0, u32 a1, u32 a2, u32 a3) {
     return offset_table_get_u16(a0, 0xffffffffu, a2, a3);
 }
 }  // namespace n002bc990

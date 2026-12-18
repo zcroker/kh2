@@ -627,26 +627,26 @@ union P288 { Rec288* p; u32 u; u16 h; };
 union I32 { s32 v; u32 u; u16 h; };
 extern u32 kn_vu1draw_queue_head[5] asm("kn_vu1draw_queue_head");
 extern u32 kn_vu1draw_queue_tail[5] asm("kn_vu1draw_queue_tail");
-extern I32 D_0033cc68 asm("D_0033cc68");
-extern P88 D_0033cc6c asm("D_0033cc6c");
-extern P288 D_0033cc70 asm("D_0033cc70");
+extern I32 kn_vu1draw_shadow_queue_count asm("kn_vu1draw_shadow_queue_count");
+extern P88 kn_vu1draw_draw_queue_slots asm("kn_vu1draw_draw_queue_slots");
+extern P288 kn_vu1draw_shadow_queue asm("kn_vu1draw_shadow_queue");
 extern I32 D_0033cc60 asm("D_0033cc60");
 extern u8 D_0033cca8 asm("D_0033cca8");
-extern void* D_00340ea8 asm("D_00340ea8");
+extern void* kn_draw_bump_alloc_ptr asm("kn_draw_bump_alloc_ptr");
 extern u32 D_0033cca4 asm("D_0033cca4");
 // Clears the draw buffer lists and resets the draw buffer pointer.
 void draw_buffers_reset(void) asm("draw_buffers_reset");
 void draw_buffers_reset(void) {
     s32 i;
     for (i = 0; i < 5; i++) kn_vu1draw_queue_head[i] = kn_vu1draw_queue_tail[i] = 0;
-    for (i = 0; i < D_0033cc68.v; i++) {
-        D_0033cc6c.p[i].a = 0;
-        D_0033cc6c.p[i].b = D_0033cc60.u;
-        D_0033cc70.p[i].b = 0;
-        D_0033cc70.p[i].a = 0;
-        D_0033cc70.p[i].c = 0;
+    for (i = 0; i < kn_vu1draw_shadow_queue_count.v; i++) {
+        kn_vu1draw_draw_queue_slots.p[i].a = 0;
+        kn_vu1draw_draw_queue_slots.p[i].b = D_0033cc60.u;
+        kn_vu1draw_shadow_queue.p[i].b = 0;
+        kn_vu1draw_shadow_queue.p[i].a = 0;
+        kn_vu1draw_shadow_queue.p[i].c = 0;
     }
-    D_00340ea8 = &D_0033cca8;
+    kn_draw_bump_alloc_ptr = &D_0033cca8;
     D_0033cca4 = 0;
 }
 }  // namespace n00109070
@@ -697,21 +697,21 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 struct AlVt_001091c8 { void* (*alloc)(void*, u32, void*); };
 struct Al_001091c8 { AlVt_001091c8* vt; };
 union UG_001091c8 { s32 i; void* p; };
-extern UG_001091c8 D_0033cc68 asm("D_0033cc68");
-extern UG_001091c8 D_0033cc64 asm("D_0033cc64");
-extern UG_001091c8 D_0033cc6c asm("D_0033cc6c");
-extern UG_001091c8 D_0033cc70 asm("D_0033cc70");
+extern UG_001091c8 kn_vu1draw_shadow_queue_count asm("kn_vu1draw_shadow_queue_count");
+extern UG_001091c8 kn_vu1draw_packet_buffer asm("kn_vu1draw_packet_buffer");
+extern UG_001091c8 kn_vu1draw_draw_queue_slots asm("kn_vu1draw_draw_queue_slots");
+extern UG_001091c8 kn_vu1draw_shadow_queue asm("kn_vu1draw_shadow_queue");
 void kn__Vif1__setPacketBuffer(void*, u32) asm("kn__Vif1__setPacketBuffer");
 void draw_buffers_reset() asm("draw_buffers_reset");
 // Allocates the draw buffers (packet buffer and per-model work) from the allocator.
 void draw_buffers_alloc(Al_001091c8* o, s32 n, u32 sz) asm("draw_buffers_alloc");
 void draw_buffers_alloc(Al_001091c8* o, s32 n, u32 sz) {
-    D_0033cc68.i = n;
+    kn_vu1draw_shadow_queue_count.i = n;
     void* m = o->vt->alloc(o, sz, __builtin_return_address(0));
-    D_0033cc64.p = m;
+    kn_vu1draw_packet_buffer.p = m;
     kn__Vif1__setPacketBuffer(m, sz);
-    D_0033cc6c.p = o->vt->alloc(o, D_0033cc68.i * 88, __builtin_return_address(0));
-    D_0033cc70.p = o->vt->alloc(o, D_0033cc68.i * 288, __builtin_return_address(0));
+    kn_vu1draw_draw_queue_slots.p = o->vt->alloc(o, kn_vu1draw_shadow_queue_count.i * 88, __builtin_return_address(0));
+    kn_vu1draw_shadow_queue.p = o->vt->alloc(o, kn_vu1draw_shadow_queue_count.i * 288, __builtin_return_address(0));
     draw_buffers_reset();
 }
 }  // namespace n001091c8
@@ -719,11 +719,11 @@ void draw_buffers_alloc(Al_001091c8* o, s32 n, u32 sz) {
 // 00109280 (from src/anon/auto80_199_queue.cpp)
 namespace n00109280 {
 u32 kn__Vif1__releasePacketBuffer(...) asm("kn__Vif1__releasePacketBuffer");
-extern u32 D_0033cc64 asm("D_0033cc64");
-extern u32 D_0033cc6c asm("D_0033cc6c");
-extern u32 D_0033cc70 asm("D_0033cc70");
-extern u32 D_0033cc68 asm("D_0033cc68");
-extern u32 D_00340ea8 asm("D_00340ea8");
+extern u32 kn_vu1draw_packet_buffer asm("kn_vu1draw_packet_buffer");
+extern u32 kn_vu1draw_draw_queue_slots asm("kn_vu1draw_draw_queue_slots");
+extern u32 kn_vu1draw_shadow_queue asm("kn_vu1draw_shadow_queue");
+extern u32 kn_vu1draw_shadow_queue_count asm("kn_vu1draw_shadow_queue_count");
+extern u32 kn_draw_bump_alloc_ptr asm("kn_draw_bump_alloc_ptr");
 u32 fn(...) asm("fn");
 // Frees the VIF1 packet buffers of a draw context.
 void draw_buffers_free(void* a0) asm("draw_buffers_free");
@@ -731,45 +731,45 @@ void draw_buffers_free(void* a0) {
     void* s0 = a0;
     kn__Vif1__releasePacketBuffer(s0);
 
-    u32 v = D_0033cc64;
+    u32 v = kn_vu1draw_packet_buffer;
     if (v != 0) {
         u32 vtbl = *(u32*)s0;
         u32 fn = ((KnBufOwnerVtbl*)vtbl)->fn_4;
         ((void (*)(void*, u32))fn)(s0, v);
-        D_0033cc64 = 0;
+        kn_vu1draw_packet_buffer = 0;
     }
 
-    v = D_0033cc6c;
+    v = kn_vu1draw_draw_queue_slots;
     if (v != 0) {
         u32 vtbl = *(u32*)s0;
         u32 fn = ((KnBufOwnerVtbl*)vtbl)->fn_4;
         ((void (*)(void*, u32))fn)(s0, v);
-        D_0033cc6c = 0;
+        kn_vu1draw_draw_queue_slots = 0;
     }
 
-    v = D_0033cc70;
+    v = kn_vu1draw_shadow_queue;
     if (v != 0) {
         u32 vtbl = *(u32*)s0;
         u32 fn = ((KnBufOwnerVtbl*)vtbl)->fn_4;
         ((void (*)(void*, u32))fn)(s0, v);
-        D_0033cc70 = 0;
+        kn_vu1draw_shadow_queue = 0;
     }
 
-    D_0033cc68 = 0;
-    D_00340ea8 = 0;
+    kn_vu1draw_shadow_queue_count = 0;
+    kn_draw_bump_alloc_ptr = 0;
 }
 }  // namespace n00109280
 
 // 00109330 (from src/anon/tiny.cpp)
 namespace n00109330 {
-extern u32 D_00340eac asm("D_00340eac");
+extern u32 kn_vu1draw_bound_texture asm("kn_vu1draw_bound_texture");
 void draw_reset_bound_texture(u32 a0, u32 a1, u32 a2, u32 a3) asm("draw_reset_bound_texture");
 void draw_reset_bound_texture(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_global_3756_return
     (void)a0;
     (void)a1;
     (void)a2;
     (void)a3;
-    D_00340eac = (u32)((s32)-1);
+    kn_vu1draw_bound_texture = (u32)((s32)-1);
 }
 }  // namespace n00109330
 
@@ -788,18 +788,18 @@ namespace n00109360 {
 
 // 00109360: switch to entry `id`, issuing its command pair if both are set
 struct Pair109 { u32 a; u32 b; };
-extern s32 D_00340eac asm("D_00340eac");
-extern Pair109 D_003a8ea0[] asm("D_003a8ea0");
+extern s32 kn_vu1draw_bound_texture asm("kn_vu1draw_bound_texture");
+extern Pair109 kn_vu1draw_texture_packets[] asm("kn_vu1draw_texture_packets");
 void kn__Vif1PacketBuffer__addRefPacket(u32, u32, u32, u32, u32) asm("kn__Vif1PacketBuffer__addRefPacket");
 // Binds a texture for model drawing by adding its packet, unless it is already the bound
 // one.
 void draw_bind_texture(u32 a0, s32 id) asm("draw_bind_texture");
 void draw_bind_texture(u32 a0, s32 id)
 {
-    if (D_00340eac != id) {
-        Pair109* e = &D_003a8ea0[id];
+    if (kn_vu1draw_bound_texture != id) {
+        Pair109* e = &kn_vu1draw_texture_packets[id];
         if (e->a && e->b) kn__Vif1PacketBuffer__addRefPacket(a0, e->a, e->b, 0, 0);
-        D_00340eac = id;
+        kn_vu1draw_bound_texture = id;
     }
 }
 }  // namespace n00109360
@@ -831,18 +831,18 @@ u32 kn__VU1Draw__setModePacket(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5) {
 // 00109450 (from src/anon/batch_w52.cpp)
 namespace n00109450 {
 u32 vram_block_table_fill(s32, s32, u32, u32) asm("_Z21vram_block_table_filljjjj");
-extern u32 D_003a84d0[512] asm("D_003a84d0");
+extern u32 kn_vram_block_table[512] asm("kn_vram_block_table");
 // Fills a run of the 512-entry table with val (val 0 clears it all); 1 if nothing changed.
 u32 vram_block_table_fill(s32 start, s32 count, u32 val, u32) asm("_Z21vram_block_table_filljjjj");
 u32 vram_block_table_fill(s32 start, s32 count, u32 val, u32) {
     u32 r = 1;
     if (val == 0) {
-        for (start = 0; start < 512; start++) D_003a84d0[start] = 0;
+        for (start = 0; start < 512; start++) kn_vram_block_table[start] = 0;
     } else {
         s32 end = start + count;
         for (; start < end && start < 512; start++) {
-            if (D_003a84d0[start] != val) {
-                D_003a84d0[start] = val;
+            if (kn_vram_block_table[start] != val) {
+                kn_vram_block_table[start] = val;
                 r = 0;
             }
         }

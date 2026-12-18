@@ -108,12 +108,12 @@ void func_00281e20() {
 
 // 00281e70 (was src/anon/batch_w3.cpp)
 namespace n00281e70 {
-extern u32 D_0035f28c asm("D_0035f28c");
+extern u32 cm_item_help_sprite asm("cm_item_help_sprite");
 extern u8 D_0035f299 asm("D_0035f299");
 /*TARGET 00281e70*/
 void store_global_and_clear_flag(u32 a) asm("store_global_and_clear_flag");
 void store_global_and_clear_flag(u32 a) {  // store_global_and_clear_flag
-    D_0035f28c = a;
+    cm_item_help_sprite = a;
     D_0035f299 = 0;
 }
 }  // namespace n00281e70

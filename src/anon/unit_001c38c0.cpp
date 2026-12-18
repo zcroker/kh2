@@ -287,7 +287,7 @@ struct Q { u8 x; u8 kind; };
 extern Tbl* progress_wlds asm("progress_wlds");
 extern R wlds_find_result asm("wlds_find_result");
 Q* table_entry_ptr_b(s32) asm("table_entry_ptr_b");
-R func_00199718(u8 c, s32 id) asm("func_00199718");
+R area_jump_target_build(u8 c, s32 id) asm("area_jump_target_build");
 static inline void init3(S3* s, u32 a, u32 m) { s->x = a; s->y = m; s->z = m; }
 // Finds the world progress entry for script id `id` and builds its place result (direct
 // ids, or a looked-up place for codes 51 and above). Returns the shared result buffer.
@@ -305,7 +305,7 @@ R* wlds_find(s32 id) {
                 wlds_find_result.c = d;
                 init3(&wlds_find_result.s, 0xffff, 0xffff);
             } else {
-                wlds_find_result = func_00199718(c, id);
+                wlds_find_result = area_jump_target_build(c, id);
             }
             return &wlds_find_result;
         }

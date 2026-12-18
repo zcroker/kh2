@@ -15,15 +15,15 @@ extern void memset(void *, int, int);
 
 /* ---- 0x310990 */
 typedef struct E { struct E *next; int a, b, c; } E;
-extern E D_01e3af00[64];
+extern E timer_alarm_pool[64];
 extern E *D_01e3b300_e asm("D_01e3b300");
 int timer_alarm_init(void)
 {
     int i;
-    D_01e3b300_e = D_01e3af00;
+    D_01e3b300_e = timer_alarm_pool;
     for (i = 0; i < 64; i++)
-        D_01e3af00[i].next = &D_01e3af00[i + 1];
-    D_01e3af00[63].next = 0;
+        timer_alarm_pool[i].next = &timer_alarm_pool[i + 1];
+    timer_alarm_pool[63].next = 0;
     return 0;
 }
 

@@ -3,7 +3,7 @@
  *   data.
  * What it does in the game: returns the region code (Japan, US or Europe) and checks that a "COM"
  *   header has the right magic, region and version 1, and whether its two flag bits are set.
- * Main functions: save_region_code, SysDataCOM::isValidHeader, func_002efc70 (flag check).
+ * Main functions: save_region_code, SysDataCOM::isValidHeader, sysdata_com_header_flags_set (flag check).
  * Connections: the "KH2S" header code in unit_002ef938.cpp and the save/load screens.
  */
 #include "../common/types.h"
@@ -42,7 +42,7 @@ s32 SysDataCOM__isValidHeader(SaveHeader2efbb8* h) {
 }
 
 // Returns 1 when a "COM" save header is valid and both flag bits 0 and 1 are set.
-s32 func_002efc70(SaveHeader2efbb8* h) {
+s32 sysdata_com_header_flags_set(SaveHeader2efbb8* h) {
     s32 r = 0;
     if (SysDataCOM__isValidHeader(h))
         r = (h->flags & 3) == 3;

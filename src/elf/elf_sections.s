@@ -97,7 +97,7 @@ ovly_name_4_1:	.asciz	".DVP.overlay..unknvma.4015768367.308.1"
 	.byte	0
 ovly_name_5_0:	.asciz	".DVP.overlay..0x0.2065756426.27.0"
 	.section .DVP.ovlytab
-	.word	ovly_name_5_0 - ovlystrtab, D_0032a780 + 0x78, 0x0
+	.word	ovly_name_5_0 - ovlystrtab, kn_vif1_reset_packet + 0x78, 0x0
 	.section ".DVP.overlay..0x0.2065756426.27.0", "wx", @progbits
 	.space	0x40
 
@@ -106,7 +106,7 @@ ovly_name_5_0:	.asciz	".DVP.overlay..0x0.2065756426.27.0"
 	.byte	0
 ovly_name_6_0:	.asciz	".DVP.overlay..0x0.3867744864.35.0"
 	.section .DVP.ovlytab
-	.word	ovly_name_6_0 - ovlystrtab, D_0032a980 + 0x28, 0x0
+	.word	ovly_name_6_0 - ovlystrtab, ppp_vif1_preset_packet0 + 0x28, 0x0
 	.section ".DVP.overlay..0x0.3867744864.35.0", "wx", @progbits
 	.space	0x5c8
 
@@ -115,6 +115,6 @@ ovly_name_6_0:	.asciz	".DVP.overlay..0x0.3867744864.35.0"
 	.byte	0
 ovly_name_7_0:	.asciz	".DVP.overlay..0x0.633986788.36.0"
 	.section .DVP.ovlytab
-	.word	ovly_name_7_0 - ovlystrtab, D_0032b100 + 0x28, 0x0
+	.word	ovly_name_7_0 - ovlystrtab, ppp_vif1_preset_packet1 + 0x28, 0x0
 	.section ".DVP.overlay..0x0.633986788.36.0", "wx", @progbits
 	.space	0x648

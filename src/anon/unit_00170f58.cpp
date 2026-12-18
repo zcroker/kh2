@@ -46,8 +46,8 @@ void func_00170f58(BD_VALUE* bd) {
 // ---- 00170f98 from src/anon/batch_w62.cpp
 namespace n00170f98 {
 struct V4 { f32 x, y, z, w; };
-extern s8 D_01c5f490 asm("D_01c5f490");
-extern V4 D_01c5f4a0 asm("D_01c5f4a0");
+extern s8 ys_trap_sysobj_appear_guard asm("ys_trap_sysobj_appear_guard");
+extern V4 ys_trap_sysobj_appear_vec asm("ys_trap_sysobj_appear_vec");
 void func_00175528(void) asm("func_00175528");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 u32 YS__OBJENTRY__Appear(u32, V4*, f32) asm("YS__OBJENTRY__Appear");
@@ -55,16 +55,16 @@ u32 YS__OBJENTRY__Appear(u32, V4*, f32) asm("YS__OBJENTRY__Appear");
 // in the slot.
 void YS__trap_sysobj_appear(u32* p) asm("YS__trap_sysobj_appear");
 void YS__trap_sysobj_appear(u32* p) {
-    if (D_01c5f490 == 0) {
+    if (ys_trap_sysobj_appear_guard == 0) {
         f32 z = 0.0f;
-        D_01c5f4a0.x = z;
-        D_01c5f4a0.y = z;
-        D_01c5f4a0.z = z;
-        D_01c5f4a0.w = 1.0f;
-        D_01c5f490 = 1;
+        ys_trap_sysobj_appear_vec.x = z;
+        ys_trap_sysobj_appear_vec.y = z;
+        ys_trap_sysobj_appear_vec.z = z;
+        ys_trap_sysobj_appear_vec.w = 1.0f;
+        ys_trap_sysobj_appear_guard = 1;
         func_002fd188(func_00175528);                     
     }
-    *p = YS__OBJENTRY__Appear(*p, &D_01c5f4a0, 3.14159274f);
+    *p = YS__OBJENTRY__Appear(*p, &ys_trap_sysobj_appear_vec, 3.14159274f);
 }
 }  // namespace n00170f98
 

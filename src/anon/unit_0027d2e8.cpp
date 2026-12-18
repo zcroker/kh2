@@ -153,13 +153,13 @@ namespace n0027d4f0 {
 extern u8  D_00373ef8 asm("D_00373ef8");
 extern u8  D_00373f00 asm("D_00373f00");
 extern u8  D_00373f08 asm("D_00373f08");
-extern u8  D_00373f10 asm("D_00373f10");
+extern u8  cm_config_option_table asm("cm_config_option_table");
 // Config menu: returns one of three value tables for an option, picked by the option's kind (1, 2
 // or anything else).
 /*TARGET 0027d4f0*/
 u32 cmconfig_get_option_table(u32 option) asm("_Z25cmconfig_get_option_tablej");
 u32 cmconfig_get_option_table(u32 option) {
-    s16 v = *(s16*)((u32)&D_00373f10 + option * 20u);
+    s16 v = *(s16*)((u32)&cm_config_option_table + option * 20u);
     if (v == 1) {
         return (u32)&D_00373ef8;
     }
@@ -181,7 +181,7 @@ void cmconfig_update_help_mess(void) {
     s32 t = (s32)(i * 10u);
     s32 n = (s32)cm_config_work[i];
     t += n;
-    CfgHelpV* p = (CfgHelpV*)((u32)&D_00373f10 + ((u32)t << 1));
+    CfgHelpV* p = (CfgHelpV*)((u32)&cm_config_option_table + ((u32)t << 1));
     func_00263a58(p->f_c, 1);
 }
 }  // namespace n0027d540
@@ -292,7 +292,7 @@ namespace n0027d868 {
 struct ITbl278 { s16 max; u8 pad[18]; };
 extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s8* cm_config_work asm("cm_config_work");
-extern ITbl278 D_00373f10[] asm("D_00373f10");
+extern ITbl278 cm_config_option_table[] asm("cm_config_option_table");
 s32 func_0028b040(s32) asm("func_0028b040");
 void YI__VIBRATION__Enable() asm("YI__VIBRATION__Enable");
 // set_global_word1
@@ -308,10 +308,10 @@ void Tz__CmConfig__ChgConfig(u8 dir) {
     s32 v = cm_config_work[k];
     if (dir) {
         v--;
-        if (v < 0) v = D_00373f10[k].max - 1;
+        if (v < 0) v = cm_config_option_table[k].max - 1;
     } else {
         v++;
-        if (!(v < D_00373f10[k].max)) v = 0;
+        if (!(v < cm_config_option_table[k].max)) v = 0;
     }
     cm_config_work[k] = v;
     if (k == 6) {

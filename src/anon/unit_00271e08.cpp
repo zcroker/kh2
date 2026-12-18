@@ -273,7 +273,7 @@ void func_0028dac8(void*, s32) asm("func_0028dac8");
 s32 func_0028be58(u32) asm("func_0028be58");
 void func_0028bdb8(u32) asm("func_0028bdb8");
 struct Entry373 { s16 a; s16 b; s16 c; };
-extern Entry373 D_00373a30[] asm("D_00373a30");
+extern Entry373 cm_custom_type_table[] asm("cm_custom_type_table");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 /*TARGET 00272340*/
 // 00272340
@@ -286,7 +286,7 @@ void Tz__CmCustom__FadeOutAll(void)
     if (m < 8) {
         s32 v;
         if (m < 2) v = 229;
-        else v = D_00373a30[Tz__CmCustom__CurPos2CustomType(func_002570a0(26))].b;
+        else v = cm_custom_type_table[Tz__CmCustom__CurPos2CustomType(func_002570a0(26))].b;
         func_0028dac8(s, v);
         if (func_0028be58(camp_menu_scroll_bar)) func_0028bdb8(camp_menu_scroll_bar);
     }
@@ -342,7 +342,7 @@ u8* cmtop_list_buffer2(void) asm("_ZN2Tz5CmTop13GetListBufferEv");
 u32 cmtop_select_pos(s32) asm("_ZN2Tz5CmTop12GetSelectPosEi");
 s32 Tz__CmCustom__CurPos2CustomType(u32) asm("Tz__CmCustom__CurPos2CustomType");
 struct T6 { u16 a, b; s16 c; };
-extern T6 D_00373a30[] asm("D_00373a30");
+extern T6 cm_custom_type_table[] asm("cm_custom_type_table");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 u32 func_0028be58(u32) asm("func_0028be58");
 void func_0028bd60(u32) asm("func_0028bd60");
@@ -354,7 +354,7 @@ void Tz__CmCustom__SetLoopList(void) {
     s32 v = 228;
     s32 m = func_00287bc0();
     u8* b = cmtop_list_buffer2();
-    if (!(m == 26 || m == 27)) v = D_00373a30[Tz__CmCustom__CurPos2CustomType(cmtop_select_pos(26))].c;
+    if (!(m == 26 || m == 27)) v = cm_custom_type_table[Tz__CmCustom__CurPos2CustomType(cmtop_select_pos(26))].c;
     if (b && dk_obj2d_is_registered(b) && ((DkSprite*)b)->anim != v) func_00138c10(b, v);
     if (func_0028be58(camp_menu_scroll_bar)) func_0028bd60(camp_menu_scroll_bar);
 }
@@ -364,7 +364,7 @@ void Tz__CmCustom__SetLoopList(void) {
 namespace n00272538 {
 /* ---- 00272538 ---- */
 struct E13 { s16 a, b, v; };
-extern E13 D_00373a30[] asm("D_00373a30");
+extern E13 cm_custom_type_table[] asm("cm_custom_type_table");
 u8* func_00257770(void) asm("func_00257770");
 s32 func_00287bc0(void) asm("func_00287bc0");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
@@ -380,7 +380,7 @@ s32 cmcustom_sel_anim_matches(void) {
     s32 id = func_00287bc0();
     if (p && dk_obj2d_is_registered(p)) {
         s32 v = 228;
-        if (id != 26 && id != 27) v = D_00373a30[Tz__CmCustom__CurPos2CustomType(func_002570a0(26))].v;
+        if (id != 26 && id != 27) v = cm_custom_type_table[Tz__CmCustom__CurPos2CustomType(func_002570a0(26))].v;
         r = ((DkSprite*)p)->anim == v;
     }
     return r;
@@ -485,7 +485,7 @@ u8* func_00257770() asm("func_00257770");
 s32 func_00257140(s32) asm("func_00257140");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
-extern u16 D_00373a78[] asm("D_00373a78");
+extern u16 cm_custom_indi_msg_ids[] asm("cm_custom_indi_msg_ids");
 // Customize menu: fills the two fixed indicator sprites with their sequence and message
 // text.
 /*TARGET 002728c8*/
@@ -493,7 +493,7 @@ void cmcustom_fill_indi_fixed() asm("cmcustom_fill_indi_fixed");
 void cmcustom_fill_indi_fixed()
 {
     u8* p = func_00257770() + 24740;
-    u16* id = D_00373a78;
+    u16* id = cm_custom_indi_msg_ids;
     for (s32 i = 0; i < 2; i++) {
         func_00138c10(p, func_00257140(0));
         ((DkSpriteMessage*)p)->text = YS__MESSAGE__Get(*id++);
@@ -510,7 +510,7 @@ u8* func_00257770(void) asm("func_00257770");
 u32 func_00257140(s32) asm("func_00257140");
 u32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 s32 func_00257070(s32) asm("func_00257070");
-extern u16 D_00373a88[] asm("D_00373a88");
+extern u16 cm_custom_item_list_msg_ids[] asm("cm_custom_item_list_msg_ids");
 // Customize page: fills the two item rows (and two more for the second list when a
 // member is selected) with their fixed messages.
 /*TARGET 00272938*/
@@ -523,14 +523,14 @@ void Tz__CmCustom__UpdateItemList(void) {
     s = b + 24740;
     for (i = 0; i < 2; i++) {
         func_00138c10(s, func_00257140(0));
-        ((DkSpriteMessage*)s)->text = YS__MESSAGE__Get(D_00373a88[i]);
+        ((DkSpriteMessage*)s)->text = YS__MESSAGE__Get(cm_custom_item_list_msg_ids[i]);
         s += 436;
     }
     if (func_00257070(25)) {
         s = b + 25612;
         for (i = 0; i < 2; i++) {
             func_00138c10(s, func_00257140(0));
-            ((DkSpriteMessage*)s)->text = YS__MESSAGE__Get(D_00373a88[i]);
+            ((DkSpriteMessage*)s)->text = YS__MESSAGE__Get(cm_custom_item_list_msg_ids[i]);
             s += 436;
         }
     }
@@ -1402,12 +1402,12 @@ extern const u32 R_003739f8[4] asm("D_003739f8") __attribute__((aligned(4))) = {
 extern const u32 R_00373a08[4] asm("D_00373a08") __attribute__((aligned(4))) = { 0x119011a, 0x1150118, 0x114, 0x0 };
 extern const u32 R_00373a18[4] asm("D_00373a18") __attribute__((aligned(4))) = { 0x8481847d, 0x84838482, 0x8484, 0x0 };
 extern const u32 R_00373a28[2] asm("D_00373a28") __attribute__((aligned(4))) = { 0x847e847d, 0x8480847f };
-extern const u32 R_00373a30[8] asm("D_00373a30") __attribute__((aligned(4))) = { 0xc800c6, 0xbd00c7, 0xbe00bf, 0xb600b4, 0xa200b5, 0xa300a4, 0x9b0099, 0x9a };
+extern const u32 R_00373a30[8] asm("cm_custom_type_table") __attribute__((aligned(4))) = { 0xc800c6, 0xbd00c7, 0xbe00bf, 0xb600b4, 0xa200b5, 0xa300a4, 0x9b0099, 0x9a };
 extern const u32 R_00373a50[4] asm("D_00373a50") __attribute__((aligned(4))) = { 0xc500ce, 0xaa00bc, 0xa1, 0x0 };
 extern const u32 R_00373a60[6] asm("D_00373a60") __attribute__((aligned(4))) = { 0xc100ca, 0xa600b8, 0xc9009d, 0xb700c0, 0x9c00a5, 0x0 };
-extern const u32 R_00373a78[2] asm("D_00373a78") __attribute__((aligned(4))) = { 0x9df89df9, 0x0 };
+extern const u32 R_00373a78[2] asm("cm_custom_indi_msg_ids") __attribute__((aligned(4))) = { 0x9df89df9, 0x0 };
 extern const u32 R_00373a80[2] asm("D_00373a80") __attribute__((aligned(4))) = { 0x9dfa9dfb, 0x0 };
-extern const u32 R_00373a88[2] asm("D_00373a88") __attribute__((aligned(4))) = { 0x9dfc9dfd, 0x0 };
+extern const u32 R_00373a88[2] asm("cm_custom_item_list_msg_ids") __attribute__((aligned(4))) = { 0x9dfc9dfd, 0x0 };
 extern const u32 R_00373a90[2] asm("D_00373a90") __attribute__((aligned(4))) = { 0x9dfe9dff, 0x0 };
 extern const u32 R_00373a98[2] asm("D_00373a98") __attribute__((aligned(4))) = { 0x20100, 0x0 };
 extern const u32 R_00373aa0[2] asm("D_00373aa0") __attribute__((aligned(4))) = { 0x20403, 0x0 };
@@ -1472,7 +1472,7 @@ struct Sys { u8 pad[20]; Hp* heap; };
 struct Mm { u32 a; u32 b; };
 extern u32 jiminy_world_no asm("jiminy_world_no");
 extern s32 D_0035f13c asm("D_0035f13c");
-extern u32 D_0035f140 asm("D_0035f140");
+extern u32 jiminy_wm_flags asm("jiminy_wm_flags");
 extern s32 jiminy_parent_anim_mode asm("jiminy_parent_anim_mode");
 extern u32 jiminy_item_image asm("jiminy_item_image");
 extern u32 jiminy_item_seq asm("jiminy_item_seq");
@@ -1597,7 +1597,7 @@ void func_00273fa0(void) {
     Tz__MenuCursor__SetPri(30065, -1);
     jiminy_scroll_bar = 0;
     jiminy_light_cur = 0;
-    if (!(D_0035f140 & 4)) D_0035f140 = 0;
+    if (!(jiminy_wm_flags & 4)) jiminy_wm_flags = 0;
     jiminy_item_seq = 5;
     jiminy_parent_anim_mode = -1;
     jiminy_item_image = 0;
@@ -1632,7 +1632,7 @@ void func_00273fa0(void) {
     case 2: mode = 1; jiminy_menu_info[0] = 19; break;
     case 3: mode = 11; break;
     }
-    if (!(D_0035f140 & 4)) {
+    if (!(jiminy_wm_flags & 4)) {
         Tz__JmInfo__Init((void*)LoadDataGetSystem());
         D_0035f222 = 0;
     } else {

@@ -2454,7 +2454,7 @@ namespace n00226fc8 {
 struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" u8 D_0035de24, D_0035de25, D_0035de56;
 extern "C" s32 sa_event_end_frame, D_0035dd04;
-extern "C" u32 D_0035de4c, sa_event_light_table, D_0035de2c;
+extern "C" u32 sa_event_audio_list, sa_event_light_table, D_0035de2c;
 extern u32 sa_event_jump_list[64] asm("sa_event_jump_list");
 extern V4 D_0035de70 asm("D_0035de70");
 void sa__EVENT__initWide(void) asm("sa__EVENT__initWide");
@@ -2474,7 +2474,7 @@ void sa__EVENT__Init(void)
     sa__EVENT__initWide();
     sa__EVENT__waitSoundOff();  // zero_global_byte_e
     sa__EVENT__waitMessageOff();
-    D_0035de4c = 0;
+    sa_event_audio_list = 0;
     sa_event_light_table = 0;
     D_0035de2c = 0;
     D_0035de56 = 0;

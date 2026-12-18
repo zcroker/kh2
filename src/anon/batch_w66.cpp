@@ -66,8 +66,8 @@ void func_01f18014(s32, void*);
 // 00105c68: moved to src/common/shop.cpp
 // ---- 0010a4d0
 struct E10a { u32 f0; u32 f4; u32 f8; u32 pad; u8 v16[64]; u8 v80[64]; u8 v144[64]; u8 v208[64]; u32 f272; u32 pad2[3]; };
-extern u32 D_0033cc68;
-extern E10a* D_0033cc70;
+extern u32 kn_vu1draw_shadow_queue_count;
+extern E10a* kn_vu1draw_shadow_queue;
 void vu1draw_model_shadow(u32, void*, void*, u32, void*, void*, u32, u32);
 void vu1draw_flush_shadow_queue(void);  // 0010a4d0: moved to src/anon/unit_00109c30.cpp
 // ---- 0010b568
@@ -153,7 +153,7 @@ u8* bsearch(u32, u8*, u32, s32, u8*);
 struct Sub199b { u16 a, b, c; };
 struct S199b { u8 b0, b1, b2, b3; Sub199b s; };
 static inline void init199(Sub199b* s, u32 a, u32 m) { s->a = a; s->b = m; s->c = m; }
-S199b* func_00199718(S199b* p, u32 a, s32 k);  // 0x00199718: definition moved into src/anon/unit_00199688.cpp
+S199b* area_jump_target_build(S199b* p, u32 a, s32 k);  // 0x00199718: definition moved into src/anon/unit_00199688.cpp
 // ---- 001b1ab8
 struct N1b { u32 f0; N1b* next; u8 pad[32]; };
 struct Pool1b { N1b items[16]; s32 freeIdx[16]; s32 nfree; };
@@ -244,7 +244,7 @@ extern u32 cm_sl_list_sel;
 extern u32 cm_sl_confirm_sel;
 void Tz__CmSLBase__DeleteSelectorItem(void);  // 0x002b6418: definition moved into src/anon/unit_002b60e8.cpp
 // ---- 0026e140
-extern u8* D_0035f104;
+extern u8* selector_sprites;
 extern u32 tz_menu_priority;
 extern u32 selector_layout;
 void func_0028d980(u8*, u32, s32, s32, u32, u32, s32, s32, s32);

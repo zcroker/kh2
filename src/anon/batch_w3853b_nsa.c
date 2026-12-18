@@ -24,7 +24,7 @@ void ryj_shipoly_spline_eval(Vq* o, Vq* a, Vq* b, f32 t);
 void sceVu0InterVector(Vq* d, Vq* a, Vq* b, f32 t);
 void ryj_shipoly_uv_rect(u8* prm, s32* x, s32* w, s32* y, s32* h);
 s32 puts(const char*);
-extern Vq D_00354bc0;
+extern Vq ppp_part_pos;
 extern char D_003702e0[];
 
 
@@ -49,7 +49,7 @@ void ryj_shipoly_build(TrObj* obj, u8* prm, TrSt* st)
             s32 idx = cur - i;
             if (idx < 0) idx += cnt;
             sceVu0CopyVector(&tmp[i], &(*key)[idx * 2 + k]);
-            if (((ShipolyPrm*)prm)->relative) sceVu0SubVector(&tmp[i], &tmp[i], &D_00354bc0);
+            if (((ShipolyPrm*)prm)->relative) sceVu0SubVector(&tmp[i], &tmp[i], &ppp_part_pos);
         }
         i = cnt;
         ryj_shipoly_spline_solve(tmp, i, coef);
@@ -318,7 +318,7 @@ void func_00202708(u8* base, Par* d, Ctx* c)
     p.tex = D_01d9eac0;
     if (d->b21) {
         sceVu0UnitMatrix(((PppPObjC*)ppp_cur_pobj)->mtx_50);
-        vec3_copy(((PppPObjC*)ppp_cur_pobj)->mtx_50[3], &D_00354bc0.x);
+        vec3_copy(((PppPObjC*)ppp_cur_pobj)->mtx_50[3], &ppp_part_pos.x);
         sceVu0MulMatrix(((PppPObjC*)ppp_cur_pobj)->mtx_50, ppp_proj_camera_matrix, ((PppPObjC*)ppp_cur_pobj)->mtx_50);
         p.mtx = ((PppPObjC*)ppp_cur_pobj)->mtx_50;
     } else {

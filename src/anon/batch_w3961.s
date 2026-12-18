@@ -616,8 +616,8 @@ func_0021d048:
 	lhu	$15,2($16)
 	andi	$15,$15,0x100
 	beqz	$15,.L0021d918
-	lui	$14,%hi(D_01da8c40+0x30)
-	lq	$15,%lo(D_01da8c40+0x30)($14)
+	lui	$14,%hi(ppp_gs_fogcol_packet+0x30)
+	lq	$15,%lo(ppp_gs_fogcol_packet+0x30)($14)
 .L0021d910:
 	b	.L0021d754
 	sq	$15,48($17)

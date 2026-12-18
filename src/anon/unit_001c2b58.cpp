@@ -91,12 +91,12 @@ void YS__HITMARK__Add(void* x) {
 // ---- 001c2c98 from src/anon/batch_w28.cpp
 namespace n001c2c98 {
 void YS__ENEMYBASE__ENEMYBASE_base(void*) asm("YS__ENEMYBASE__ENEMYBASE_base");
-extern u8 D_00351468[] asm("D_00351468");
+extern u8 ys_objtype23_vtable[] asm("ys_objtype23_vtable");
 // Builds an enemy of object type 23 and sets its type flags.
 void YS__OBJTYPE23__ctor_base(u8* p) asm("YS__OBJTYPE23__ctor_base");
 void YS__OBJTYPE23__ctor_base(u8* p) {
     YS__ENEMYBASE__ENEMYBASE_base(p);
-    *(void**)p = D_00351468;
+    *(void**)p = ys_objtype23_vtable;
     ((YsEnemy*)p)->flags_588 |= 0x200000;
     ((YsEnemy*)p)->flags_abc |= 4;
 }
@@ -105,12 +105,12 @@ void YS__OBJTYPE23__ctor_base(u8* p) {
 // ---- 001c2ce8 from src/anon/batch_w29.cpp
 namespace n001c2ce8 {
 void YS__ENEMYBASE__ENEMYBASE_base(void*) asm("YS__ENEMYBASE__ENEMYBASE_base");
-extern u8 D_00351468[] asm("D_00351468");
+extern u8 ys_objtype23_vtable[] asm("ys_objtype23_vtable");
 // Enemy type 23 constructor: builds the enemy base, sets its vtable and its flags.
 void YS__OBJTYPE23__ctor(u8* p) asm("YS__OBJTYPE23__ctor");
 void YS__OBJTYPE23__ctor(u8* p) {
     YS__ENEMYBASE__ENEMYBASE_base(p);
-    *(void**)p = D_00351468;
+    *(void**)p = ys_objtype23_vtable;
     ((YsEnemy*)p)->flags_588 |= 0x200000;
     ((YsEnemy*)p)->flags_abc |= 4;
 }
@@ -409,7 +409,7 @@ void YS__ABILITY__set_item(Stat1c3* s, s32 id) {
 
 // ---- 001c35a0 from src/anon/batch_w42.cpp
 namespace n001c35a0 {
-extern u8 D_0036dde8[5][5] asm("D_0036dde8");
+extern u8 ys_ability_level_ids[5][5] asm("ys_ability_level_ids");
 // Ability bit set (256 bits) followed by the five ability levels.
 struct YsAbilityBits {
     u32 bits[8];      // 0x00
@@ -423,7 +423,7 @@ void YS__ABILITY__set_level(u32* bits)
 {
     for (s32 i = 0; i < 5; i++) {
         for (s32 j = 4; j >= 0; j--) {
-            u8 id = D_0036dde8[i][j];
+            u8 id = ys_ability_level_ids[i][j];
             if (bits[id >> 5] & (1 << (id & 31))) {
                 ((YsAbilityBits*)bits)->level[i] = j + 1;
                 break;

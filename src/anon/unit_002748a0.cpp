@@ -43,7 +43,7 @@ struct HpVt { void* a; void (*free)(Hp*, void*); };
 struct Hp { HpVt* vt; };
 extern s32 jiminy_world_no asm("jiminy_world_no");
 extern s32 D_0035f13c asm("D_0035f13c");
-extern u32 D_0035f140 asm("D_0035f140");
+extern u32 jiminy_wm_flags asm("jiminy_wm_flags");
 extern s32 jiminy_parent_anim_mode asm("jiminy_parent_anim_mode");
 extern s8* jiminy_menu_info asm("jiminy_menu_info");
 extern void* jiminy_list_sel asm("jiminy_list_sel");
@@ -96,7 +96,7 @@ void func_00274460(void) asm("func_00274460");
 void func_00274460(void) {
     if (D_0035f228 >= 0) dk__Monochrome__setType(D_0035f228);
     D_0035f228 = -1;
-    if (!(D_0035f140 & 4)) JmInfoExit();
+    if (!(jiminy_wm_flags & 4)) JmInfoExit();
     Tz__JmTreasure__Exit();
     Tz__JmWorldSel__Exit();
     Tz__JmReport__Exit();
@@ -361,12 +361,12 @@ void Tz_Jiminy_JmCommonLeave() {
 
 // 00274b40 (was src/anon/batch_w287.cpp)
 namespace n00274b40 {
-extern u32 D_0035f140 asm("D_0035f140");
+extern u32 jiminy_wm_flags asm("jiminy_wm_flags");
 extern u8 D_0035f222 asm("D_0035f222");
 void Tz__CmComm__DataLoadWait(s32, s32) asm("Tz__CmComm__DataLoadWait");
 void jiminy_set_lead_text(void) asm("jiminy_set_lead_text");
 void func_00293bd0(s32, s32, s32) asm("func_00293bd0");
-void func_00274db8(void) asm("func_00274db8");
+void journal_msg_load_once(void) asm("journal_msg_load_once");
 void Tz__JmSynthe__ReadMixData(void) asm("Tz__JmSynthe__ReadMixData");
 void func_002925c0(void) asm("func_002925c0");
 void func_00102448(s32, s32) asm("func_00102448");
@@ -398,13 +398,13 @@ void Tz__Jiminy__PauseThread(s32 a0) {
     Tz__CmComm__DataLoadWait(3, a0);
     jiminy_set_lead_text();
     func_00293bd0(0, 0, 0);
-    func_00274db8();
+    journal_msg_load_once();
     Tz__JmSynthe__ReadMixData();
     func_002925c0();
     func_00102448(a0, 1);
     YS__CACHE_BUFF__WaitFlush(a0);
     jiminy_message_init_once();
-    if (!(D_0035f140 & 4)) {
+    if (!(jiminy_wm_flags & 4)) {
         Tz__JmInfo__SetLeadData();
         jm_diagram_get_enabled_bits(0);
     }
@@ -474,14 +474,14 @@ void Tz__Jiminy__LoadData(s32 m)
 // 00274db8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00274db8 {
 void func_00192260(u32, u32) asm("_Z13func_00192260jj");
-extern u32 D_0035f140 asm("D_0035f140");
+extern u32 jiminy_wm_flags asm("jiminy_wm_flags");
 // Loads the Journal message data once (load slot 5100), guarded by flag bit 0.
 /*TARGET 00274db8*/
-void func_00274db8() asm("_Z13func_00274db8v");
-void func_00274db8() {
-    if ((((*(u8*)(u32)&D_0035f140) ^ 1u) & 1u & 0xffu) != 0u) {
+void journal_msg_load_once() asm("_Z21journal_msg_load_oncev");
+void journal_msg_load_once() {
+    if ((((*(u8*)(u32)&jiminy_wm_flags) ^ 1u) & 1u & 0xffu) != 0u) {
         func_00192260(101u, 5100u);
-        *(u32*)(u32)&D_0035f140 |= 1u;
+        *(u32*)(u32)&jiminy_wm_flags |= 1u;
     }
 }
 }  // namespace n00274db8
@@ -489,61 +489,61 @@ void func_00274db8() {
 // 00274e08 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00274e08 {
 void func_00192290(u32, u32) asm("_Z13func_00192290jj");
-extern u32 D_0035f140 asm("D_0035f140");
+extern u32 jiminy_wm_flags asm("jiminy_wm_flags");
 // Opens the Journal message system once, guarded by a flag bit.
 /*TARGET 00274e08*/
 void jiminy_message_init_once() asm("_Z24jiminy_message_init_oncev");
 void jiminy_message_init_once() {
-    if ((*(u32*)(u32)&D_0035f140 & 2u) != 0u) {
+    if ((*(u32*)(u32)&jiminy_wm_flags & 2u) != 0u) {
         return;
     }
     func_00192290(101u, 0u);
-    *(u32*)(u32)&D_0035f140 |= 2u;
+    *(u32*)(u32)&jiminy_wm_flags |= 2u;
 }
 }  // namespace n00274e08
 
 // 00274e50 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00274e50 {
-extern u32 D_0035f140 asm("D_0035f140");
+extern u32 jiminy_wm_flags asm("jiminy_wm_flags");
 u32 YS__MESSAGE__Exit(...) asm("YS__MESSAGE__Exit");
 // Closes the Journal's message window if it is open, unless closing is blocked.
 /*TARGET 00274e50*/
 void jiminy_message_exit() asm("_Z19jiminy_message_exitv");
 void jiminy_message_exit() {
-    u32 t6 = *(u32*)(u32)&D_0035f140;
+    u32 t6 = *(u32*)(u32)&jiminy_wm_flags;
     if ((t6 & 4u) != 0u) {
         return;
     }
     s32 t7 = -4;
     if ((t6 & 2u) != 0u) {
         YS__MESSAGE__Exit(0u);
-        t6 = *(u32*)(u32)&D_0035f140;
+        t6 = *(u32*)(u32)&jiminy_wm_flags;
         t7 = -4;
     }
-    *(u32*)(u32)&D_0035f140 = (u32)(t6 & (u32)t7);
+    *(u32*)(u32)&jiminy_wm_flags = (u32)(t6 & (u32)t7);
 }
 }  // namespace n00274e50
 
 // 00274ea0 (was src/tozawa/cmenu_jiminy.cpp)
 namespace Tz { // method 00274ea0
-extern u32 D_0035f140 asm("D_0035f140");
+extern u32 jiminy_wm_flags asm("jiminy_wm_flags");
 void func_00293bd0(u32, u32, u32) asm("func_00293bd0");
-u32 func_00274db8() asm("func_00274db8");
+u32 journal_msg_load_once() asm("journal_msg_load_once");
 // Reads the Journal data from the world map and marks it as read (flag bit 2).
 /*TARGET 00274ea0*/
 u32 Tz_Jiminy_WMRead() asm("_ZN2Tz6Jiminy6WMReadEv");
 u32 Tz_Jiminy_WMRead() {
-    D_0035f140 = 0;
+    jiminy_wm_flags = 0;
     func_00293bd0(0, 0, 1);
-    u32 result = func_00274db8();
-    D_0035f140 |= 4u;
+    u32 result = journal_msg_load_once();
+    jiminy_wm_flags |= 4u;
     return result;
 }
 }  // Tz
 
 // 00274ee8 (was src/tozawa/cmenu_jiminy.cpp)
 namespace Tz { // method 00274ee8
-extern u32 D_0035f140 asm("D_0035f140");
+extern u32 jiminy_wm_flags asm("jiminy_wm_flags");
 void jiminy_message_init_once() asm("jiminy_message_init_once");
 void Tz__JmInfo__Init(u32) asm("Tz__JmInfo__Init");
 void Tz__JmInfo__SetLeadData() asm("Tz__JmInfo__SetLeadData");
@@ -552,13 +552,13 @@ void jm_diagram_get_enabled_bits(u32) asm("jm_diagram_get_enabled_bits");
 /*TARGET 00274ee8*/
 void Tz_Jiminy_WMInit(ALLOCATOR* a0) asm("_ZN2Tz6Jiminy6WMInitEP9ALLOCATOR");
 void Tz_Jiminy_WMInit(ALLOCATOR* a0) {
-    if ((D_0035f140 & 8) == 0) {
+    if ((jiminy_wm_flags & 8) == 0) {
         u32 s0 = (u32)a0;
         jiminy_message_init_once();
         Tz__JmInfo__Init(s0);
         Tz__JmInfo__SetLeadData();
         jm_diagram_get_enabled_bits(0);
-        D_0035f140 |= 8;
+        jiminy_wm_flags |= 8;
     }
 }
 }  // Tz
@@ -573,11 +573,11 @@ u32 func_00293d80(...) asm("func_00293d80");
 /*TARGET 00274f50*/
 u32 Tz_Jiminy_WMExit() asm("_ZN2Tz6Jiminy6WMExitEv");
 u32 Tz_Jiminy_WMExit() {
-    *(u32*)((u8*)&D_0035f140) &= (u32)-13;
+    *(u32*)((u8*)&jiminy_wm_flags) &= (u32)-13;
     ((u32(*)())jiminy_message_exit)();
     func_00293eb0();
     u32 result = ((u32(*)(u32))func_00293d80)(0);
-    *(u32*)((u8*)&D_0035f140) = 0;
+    *(u32*)((u8*)&jiminy_wm_flags) = 0;
     return result;
 }
 }  // Tz
@@ -710,7 +710,7 @@ s32 Tz__MenuBase__isPressAnyKey(void) asm("Tz__MenuBase__isPressAnyKey");
 void func_0023f070(u32, s32, s32) asm("func_0023f070");
 u32 func_00287bc0(void) asm("func_00287bc0");
 extern u32 jiminy_layout asm("jiminy_layout");
-extern u32 D_0035f140 asm("D_0035f140");
+extern u32 jiminy_wm_flags asm("jiminy_wm_flags");
 extern u8 D_0035f222 asm("D_0035f222");
 // Per-frame control of Jiminy's Journal: when closing, waits for its parts to go, leaves all pages
 // and exits the pause menu, returning 1 once done; otherwise runs the open page and returns 0.
@@ -724,7 +724,7 @@ s32 Tz__Jiminy__Control(void) {
         if (dk_obj2d_is_registered(func_00287dc0())) return 0;
         if (dk_obj2d_is_registered(jiminy_layout)) goto out;
         Tz__Jiminy__LeaveAll();
-        if (D_0035f140 & 4) {
+        if (jiminy_wm_flags & 4) {
             if (D_0035f222) return 0;
             if (func_002887c8()) {
                 D_0035f222 = 1;
@@ -1328,8 +1328,8 @@ void Tz__Jiminy__GetMainFrameLRMode(u32 a, s32* out0, s32* out1)
 
 // 00276220 (was src/anon/batch_w85.cpp)
 namespace n00276220 {
-extern s16 D_00373d60[] asm("D_00373d60");
-extern s16 D_00373d68[] asm("D_00373d68");
+extern s16 jiminy_parent_seq_table0[] asm("jiminy_parent_seq_table0");
+extern s16 jiminy_parent_seq_table1[] asm("jiminy_parent_seq_table1");
 extern u8* jiminy_parent asm("jiminy_parent");
 extern u32 jiminy_item_seq asm("jiminy_item_seq");
 extern u32 jiminy_item_image asm("jiminy_item_image");
@@ -1344,7 +1344,7 @@ void Tz__Jiminy__SetParentSeqNum(s32 mode, s32 idx) asm("Tz__Jiminy__SetParentSe
 // plays the selected entry's cue (mode picks the table)
 void Tz__Jiminy__SetParentSeqNum(s32 mode, s32 idx) {
     s16* t;
-    if (!mode) t = D_00373d60; else t = D_00373d68;
+    if (!mode) t = jiminy_parent_seq_table0; else t = jiminy_parent_seq_table1;
     if (!Tz__Jiminy__isExistParent())
         func_0028d8c0(jiminy_parent, 30041, jiminy_item_seq, jiminy_item_image, jiminy_layout, t[idx], -1, 0);
     else
@@ -2255,8 +2255,8 @@ extern const u32 R_00373d3c[1] asm("D_00373d3c") __attribute__((aligned(4))) = {
 extern const u32 R_00373d40[4] asm("D_00373d40") __attribute__((aligned(4))) = { 0x200001, 0x1f001e, 0x1d, 0x0 };
 extern const u32 R_00373d50[2] asm("D_00373d50") __attribute__((aligned(4))) = { 0x20000, 0x1 };
 extern const u32 R_00373d58[2] asm("D_00373d58") __attribute__((aligned(4))) = { 0x50003, 0x4 };
-extern const u32 R_00373d60[2] asm("D_00373d60") __attribute__((aligned(4))) = { 0x970099, 0x98 };
-extern const u32 R_00373d68[2] asm("D_00373d68") __attribute__((aligned(4))) = { 0x9a0096, 0x98 };
+extern const u32 R_00373d60[2] asm("jiminy_parent_seq_table0") __attribute__((aligned(4))) = { 0x970099, 0x98 };
+extern const u32 R_00373d68[2] asm("jiminy_parent_seq_table1") __attribute__((aligned(4))) = { 0x9a0096, 0x98 };
 extern const u32 R_00373d70[2] asm("D_00373d70") __attribute__((aligned(4))) = { 0x2f622f60, 0x2f61 };
 extern const u32 R_00373d78[2] asm("D_00373d78") __attribute__((aligned(4))) = { 0x890087, 0x88 };
 extern const u32 R_00373d80[2] asm("D_00373d80") __attribute__((aligned(4))) = { 0x250023, 0x24 };

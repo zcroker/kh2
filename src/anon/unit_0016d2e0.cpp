@@ -61,8 +61,8 @@ struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 static inline void cpq(void* d, const void* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
-extern s8 D_004f62b0 asm("D_004f62b0");
-extern Vec4 D_004f62c0 asm("D_004f62c0");
+extern s8 ys_trap_vector_add_guard asm("ys_trap_vector_add_guard");
+extern Vec4 ys_trap_vector_add_result asm("ys_trap_vector_add_result");
 void func_002fd188(void (*)(void)) asm("atexit");
 void func_0016e878(void) asm("func_0016e878");
 // Trap call: adds two vectors into a static result vector and returns it.
@@ -70,15 +70,15 @@ void trap_vector_add(Vec4** p) asm("trap_vector_add");
 void trap_vector_add(Vec4** p) {
     Vec4* a = p[0];
     Vec4* b = p[1];
-    if (!D_004f62b0) {
-        D_004f62b0 = 1;
+    if (!ys_trap_vector_add_guard) {
+        ys_trap_vector_add_guard = 1;
         func_002fd188(func_0016e878);  // pool_alloc_block
     }
     Vec4 t;
     asm volatile("lqc2 $vf1,0(%1)\n\tlqc2 $vf2,0(%2)\n\tvadd.xyzw $vf1,$vf1,$vf2\n\tsqc2 $vf1,0(%0)"
         : : "r"(&t), "r"(a), "r"(b) : "memory");
-    if (&t != &D_004f62c0) cpq(&D_004f62c0, &t);
-    p[0] = &D_004f62c0;
+    if (&t != &ys_trap_vector_add_result) cpq(&ys_trap_vector_add_result, &t);
+    p[0] = &ys_trap_vector_add_result;
 }
 }  // namespace n0016d340
 
@@ -92,8 +92,8 @@ struct Vec4 {
         return *this;
     }
 } __attribute__((aligned(16)));
-extern s8 D_004f62d0 asm("D_004f62d0");
-extern Vec4 D_004f62e0 asm("D_004f62e0");
+extern s8 ys_trap_vector_sub_guard asm("ys_trap_vector_sub_guard");
+extern Vec4 ys_trap_vector_sub_result asm("ys_trap_vector_sub_result");
 void func_002fd188(void (*)(void)) asm("atexit");
 void func_0016e880(void) asm("func_0016e880");
 // Script call: subtracts two vectors and returns the result in a static vector.
@@ -101,14 +101,14 @@ void trap_vector_sub(Vec4** p) asm("trap_vector_sub");
 void trap_vector_sub(Vec4** p) {
     Vec4* a = p[0];
     Vec4* b = p[1];
-    if (!D_004f62d0) {
-        D_004f62d0 = 1;
+    if (!ys_trap_vector_sub_guard) {
+        ys_trap_vector_sub_guard = 1;
         func_002fd188(func_0016e880);  // pool_alloc_block
     }
     Vec4 t;
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, %0" : "=m"(t) : "r"(a), "r"(b));
-    D_004f62e0 = t;
-    p[0] = &D_004f62e0;
+    ys_trap_vector_sub_result = t;
+    p[0] = &ys_trap_vector_sub_result;
 }
 }  // namespace n0016d3c8
 
@@ -125,8 +125,8 @@ struct Vec4 {
     }
 } __attribute__((aligned(16)));
 struct Scaled { Vec4* v; f32 s; };
-extern s8 D_004f62f0 asm("D_004f62f0");
-extern Vec4 D_004f6300 asm("D_004f6300");
+extern s8 ys_trap_vector_mul_scalar_guard asm("ys_trap_vector_mul_scalar_guard");
+extern Vec4 ys_trap_vector_mul_scalar_result asm("ys_trap_vector_mul_scalar_result");
 void func_0016e888(void) asm("func_0016e888");
 void func_002fd188(void*) asm("atexit");
 // Script call: multiplies a vector by a scalar and returns the result in a static
@@ -134,15 +134,15 @@ void func_002fd188(void*) asm("atexit");
 void trap_vector_mul_scalar(Scaled* o) asm("trap_vector_mul_scalar");
 void trap_vector_mul_scalar(Scaled* o) {
     Vec4* v = o->v;
-    if (!D_004f62f0) {
-        D_004f62f0 = 1;
+    if (!ys_trap_vector_mul_scalar_guard) {
+        ys_trap_vector_mul_scalar_guard = 1;
         func_002fd188((void*)func_0016e888);  // pool_alloc_block
     }
     Vec4 t;
     asm("lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
         : : "r"(&t), "r"(v), "f"(o->s) : "$8", "memory");
-    D_004f6300 = t;
-    o->v = &D_004f6300;
+    ys_trap_vector_mul_scalar_result = t;
+    o->v = &ys_trap_vector_mul_scalar_result;
 }
 }  // namespace n0016d450
 
@@ -158,8 +158,8 @@ struct W1769Vec {
     }
 } __attribute__((aligned(16)));
 struct W1769Obj { W1769Vec* v; f32 s; };
-extern s8 D_004f6310 asm("D_004f6310");
-extern W1769Vec D_004f6320 asm("D_004f6320");
+extern s8 ys_trap_vector_div_scalar_guard asm("ys_trap_vector_div_scalar_guard");
+extern W1769Vec ys_trap_vector_div_scalar_result asm("ys_trap_vector_div_scalar_result");
 void func_0016e890(void) asm("func_0016e890");
 void func_002fd188(void (*)(void)) asm("atexit");
 static inline W1769Vec w1769_div(const W1769Vec* v, f32 s) {
@@ -173,12 +173,12 @@ static inline W1769Vec w1769_div(const W1769Vec* v, f32 s) {
 void trap_vector_div_scalar(W1769Obj* o) asm("trap_vector_div_scalar");
 void trap_vector_div_scalar(W1769Obj* o) {
     W1769Vec* v = o->v;
-    if (!D_004f6310) {
-        D_004f6310 = 1;
+    if (!ys_trap_vector_div_scalar_guard) {
+        ys_trap_vector_div_scalar_guard = 1;
         func_002fd188(func_0016e890);
     }
-    D_004f6320 = w1769_div(v, o->s);
-    o->v = &D_004f6320;
+    ys_trap_vector_div_scalar_result = w1769_div(v, o->s);
+    o->v = &ys_trap_vector_div_scalar_result;
 }
 }  // namespace n0016d4d0
 

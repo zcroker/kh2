@@ -398,7 +398,7 @@ void bd_laymsg_set_msg(BD_VALUE* bd) { Tz__LayMsg__setMsg_2(bd->i); }
 
 // 002b4388 (was src/anon/auto80_199_queue.cpp)
 namespace n002b4388 {
-// 36-byte select option entry (D_00372298, D_003720a0 ...).
+// 36-byte select option entry (ttpt_sel_options, hbte_sel_options ...).
 struct SelOpt4388 {
     u8 pad_0x0[0x14];
     u16 msg[3];             // 0x14 messages for the three LayMsg slots (0 = none)

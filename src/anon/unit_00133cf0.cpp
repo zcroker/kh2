@@ -87,9 +87,9 @@ void kn__Vif1__reset(void) {
     kn__Vif1__releasePacketBuffer();
 
     u32 v0 = vif1_dma_hw_reset();
-    D_00347cac = v0;
+    kn_vif1_dma_chan = v0;
 
-    sceDmaSend(v0, (u32)&D_0032a780);
+    sceDmaSend(v0, (u32)&kn_vif1_reset_packet);
     poll_timer_status();  // poll_timer_status
 
     kn_vif1_busy = 0;
@@ -167,7 +167,7 @@ void func_003058a0(s32) asm("func_003058a0");
 s32 kn__Vif1__getUsedSize(void) asm("kn__Vif1__getUsedSize");
 u32 vif1_packet_buffer_get_current(void*) asm("vif1_packet_buffer_get_current");
 void sceDmaSend(s32, u32) asm("sceDmaSend");
-extern s32 D_00347cac asm("D_00347cac");
+extern s32 kn_vif1_dma_chan asm("kn_vif1_dma_chan");
 extern volatile u8 kn_vif1_busy asm("kn_vif1_busy");
 extern u8 kn_vif1_packet_buffer[] asm("kn_vif1_packet_buffer");
 /*TARGET 00133f80*/
@@ -176,14 +176,14 @@ s32 kn__Vif1__kick(void) asm("kn__Vif1__kick");
 /* sync.p is the EE pipeline barrier; gcc has no C form for it. */
 s32 kn__Vif1__kick(void) {
     sceGsSyncPath(0, 0);
-    D_00347cac = vif1_dma_hw_reset();
+    kn_vif1_dma_chan = vif1_dma_hw_reset();
     *(u32*)0x10003010 = 1;
     asm volatile("sync.p");
     func_003058a0(0);
     kn_vif1_busy = 1;
     s32 r = kn__Vif1__getUsedSize();
     asm volatile("sync.p");
-    sceDmaSend(D_00347cac, vif1_packet_buffer_get_current(kn_vif1_packet_buffer) & 0xcfffffff);
+    sceDmaSend(kn_vif1_dma_chan, vif1_packet_buffer_get_current(kn_vif1_packet_buffer) & 0xcfffffff);
     asm volatile("sync.p");
     return r;
 }

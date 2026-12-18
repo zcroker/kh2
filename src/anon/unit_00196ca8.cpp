@@ -244,7 +244,7 @@ void SINGLETON_TASK__start(void*, u32) asm("SINGLETON_TASK__start");
 void YS__EVENT__set_phase(P196*, s32, s32, f32) asm("YS__EVENT__set_phase");
 extern P196* ys_event_current asm("ys_event_current");
 extern G196 field_mode asm("field_mode");
-extern u8 D_01c61b10 asm("D_01c61b10");
+extern u8 ys_event_task asm("ys_event_task");
 extern u8 D_01c61b20 asm("D_01c61b20");
 // Starts event `p`: runs it, deletes the previous current event, makes `p` current,
 // pauses the game (mode 12), optionally stops sounds and effects, starts the event and
@@ -262,7 +262,7 @@ void YS__EVENT__start(P196* p) {
     func_0014c9d8(4);
     if (!bit3_196(p->f60)) func_00197760();
     if (!bit2_196(p->f60)) func_00197c90();
-    SINGLETON_TASK__start(&D_01c61b10, field_mode.f4);
+    SINGLETON_TASK__start(&ys_event_task, field_mode.f4);
     SINGLETON_TASK__start(&D_01c61b20, field_mode.f4);
     if (!bit0_196(p->f60)) p->f0 |= 2;
     YS__EVENT__set_phase(p, 0, 0, 0.0f);
@@ -1048,7 +1048,7 @@ void EVENT_ContinueControlOff() {
 // ---- 00197ea8 gap: static initialiser of the three event tasks (plain function, as the I stub)
 namespace n00197ea8 {
 struct TASK { s32 on; s32 prio; void (*fn)(u8*); s32 next; };
-extern TASK D_01c61b10 asm("D_01c61b10");
+extern TASK ys_event_task asm("ys_event_task");
 extern TASK D_01c61b20 asm("D_01c61b20");
 extern TASK D_01c61b30 asm("D_01c61b30");
 void YS__EVENT__ExecTask(u8*) asm("YS__EVENT__ExecTask");
@@ -1059,10 +1059,10 @@ void func_00197af8(u8*) asm("func_00197af8");
 void YS__EVENT__static_init_destruct(s32 init, s32 prio) asm("_Z31YS__EVENT__static_init_destructjjjj");
 void YS__EVENT__static_init_destruct(s32 init, s32 prio) {
     if (prio == 0xffff && init == 1) {
-        D_01c61b10.on = init;
-        D_01c61b10.prio = 16000;
-        D_01c61b10.fn = YS__EVENT__ExecTask;
-        D_01c61b10.next = 0;
+        ys_event_task.on = init;
+        ys_event_task.prio = 16000;
+        ys_event_task.fn = YS__EVENT__ExecTask;
+        ys_event_task.next = 0;
     }
     if (prio == 0xffff && init == 1) {
         D_01c61b20.on = init;

@@ -251,7 +251,7 @@ L2b* se3d_find_node(s32 key) {
 namespace n002bbde0 {
 struct SeList2363 { s32 head; s32 tail; };
 extern s32 D_003616f4 asm("D_003616f4");
-extern s32 D_003616e8 asm("D_003616e8");
+extern s32 se3d_next_node_id asm("se3d_next_node_id");
 extern SeList2363 sound_node_list asm("sound_node_list");
 extern SeList2363 D_01e2aa88 asm("D_01e2aa88");
 void se3d_set_distance_scale(s32) asm("se3d_set_distance_scale");
@@ -262,7 +262,7 @@ void SE3D__init() asm("SE3D__init");
 void SE3D__init()
 {
     D_003616f4 = 0;
-    D_003616e8 = 1;
+    se3d_next_node_id = 1;
     se3d_set_distance_scale(100);
     SeList2363* a = &sound_node_list;
     SeList2363* b = &D_01e2aa88;

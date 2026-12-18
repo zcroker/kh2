@@ -128,7 +128,7 @@ namespace n0024e9c0 {
 // ---- 0x24e9c0 ----
 s32 func_001a6d08(s32) asm("func_001a6d08");
 union UP { u8* p; s32 i; };
-extern s32 D_00372308[] asm("D_00372308");
+extern s32 ttmy_cmark_flag_ids[] asm("ttmy_cmark_flag_ids");
 extern UP ttmy_cmark_items[] asm("ttmy_cmark_items");
 extern s32 ttmy_layout asm("ttmy_layout");
 u8* Tz__MenuItem__start(s32, s32, s32, s32, s32, s32) asm("Tz__MenuItem__start");
@@ -142,7 +142,7 @@ void func_0031ac78(void*, s32) asm("func_0031ac78");
 void Tz__TTMY__SetupCMark(void) asm("Tz__TTMY__SetupCMark");
 void Tz__TTMY__SetupCMark(void) {
     for (s32 i = 0; i < 5; i++) {
-        s32 id = D_00372308[i];
+        s32 id = ttmy_cmark_flag_ids[i];
         if (id == 0 || func_001a6d08(id)) {
             ttmy_cmark_items[i].p = Tz__MenuItem__start(0, 2, 2, ttmy_layout, -1, 0);
             ((DkSprite*)ttmy_cmark_items[i].p)->sq_num = 1;
@@ -618,7 +618,7 @@ extern "C" s32 lmmu_item_info_layout;
 extern W8022_T* lmmu_new_marks asm("lmmu_new_marks");
 extern void* lmmu_help_msg asm("lmmu_help_msg");
 extern "C" u8 D_0035ee50;
-extern "C" u8 D_0035ee51;
+extern "C" u8 lmmu_new_mark_bits;
 // Opens the LMMU small menu: creates its two selections (5 top entries), help message
 // and 5 "new" marks, sets the cursor priority and starts its thread.
 /*TARGET 0024f398*/
@@ -641,7 +641,7 @@ void Tz__LMMU__Init(void) {
     lmmu_help_msg = o;
     D_0035ee50 = 0;
     lmmu_new_marks = new ((W8022_Al*)((U250Root*)dk_obj2d_heap)->alloc) W8022_T[5];
-    D_0035ee51 = 0;
+    lmmu_new_mark_bits = 0;
     Tz__MenuCursor__SetPri(30026, -1);
     TASK_MANAGER__create_thread(((U250TaskInfo*)func_00103eb0())->heap, 0, 2000, (void*)func_0024f698, 4096);
 }
@@ -783,7 +783,7 @@ static inline u8* NewLayout(void) {
     return o;
 }
 extern "C" u8 D_0035ee50;
-extern "C" u8 D_0035ee51;
+extern "C" u8 lmmu_new_mark_bits;
 extern u8* lmmu_layout asm("lmmu_layout");
 extern u8* D_0035ee40 asm("D_0035ee40");
 extern u8* lmmu_item_info_layout asm("lmmu_item_info_layout");
@@ -819,7 +819,7 @@ void Tz__LMMU__Setup(void) {
             if (!func_001a6d08(t)) { ok = 0; break; }
         }
         if (ok) {
-            if (Tz__SubMenu__isSetNew(6, i) == 0) D_0035ee51 |= 1 << i;
+            if (Tz__SubMenu__isSetNew(6, i) == 0) lmmu_new_mark_bits |= 1 << i;
             if (D_00372490[i].f10) sel = i;
             Tz__Select__SetItem(lmmu_top_sel, i, 0, 0, lmmu_layout, D_00372490[i].f12, (u8*)&D_00372490[i], D_00372490[i].name);
             o = func_002891b8(lmmu_top_sel, i);

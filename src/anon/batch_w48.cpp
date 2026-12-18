@@ -107,7 +107,7 @@ void YI__SEQUENCE__Draw(u8*);
 s32 func_00181550(s32);
 s32 func_001b8958(s32);
 void YS__WORLDFLAG__Set(s32);
-extern s16 D_0036dbb0[][2];
+extern s16 ys_worldflag_gumi_stage_flags[][2];
 void YS__WORLDFLAG__ClearGumiStage(s32 i);  // 0x001b8e00: definition moved into src/anon/unit_001b87a0.cpp
 
 void func_002ba2e8(s32, s32);

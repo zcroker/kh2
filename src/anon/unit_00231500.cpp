@@ -525,7 +525,7 @@ struct W1816O { s32 a; s32 b; s32 c; s32 d; s32 e; u8 pad[28]; char name[16]; };
 // o->v = (object matrix) * (0,0,1,0), through a function-local static.
 // 0016e3e0: moved to src/anon/unit_0016d2e0.cpp
 
-extern W1816M* D_0035de4c asm("D_0035de4c");
+extern W1816M* sa_event_audio_list asm("sa_event_audio_list");
 void sa__EVENT__set_audio_data(void) asm("sa__EVENT__set_audio_data");
 W1816O* sa__EVENT__get_free_read_wk(void) asm("sa__EVENT__get_free_read_wk");
 void strcat(char*, const char*) asm("strcat");
@@ -536,7 +536,7 @@ void event_audio_list_request(W1816M* m) asm("event_audio_list_request");
 void event_audio_list_request(W1816M* m) {
     s32 i;
     sa__EVENT__set_audio_data();
-    D_0035de4c = m;
+    sa_event_audio_list = m;
     for (i = 0; i < m->count; i++) { m->e[i].p = 0; m->e[i].flag = 0; }
     for (i = 0; i < m->count; i++) {
         W1816O* o = sa__EVENT__get_free_read_wk();
@@ -702,7 +702,7 @@ void func_002baa48(s32) asm("func_002baa48");
 typedef struct Obj_w { s32 a; s32 type; u8 pad[0xc]; s32 h; } Obj_w;
 typedef struct Ent_w { Obj_w* obj; s16 time; s8 state; u8 pad[0x19]; } Ent_w;
 typedef struct Hdr_w { s32 a; s16 n; s16 b; Ent_w e[1]; } Hdr_w;
-extern Hdr_w* D_0035de4c asm("D_0035de4c");
+extern Hdr_w* sa_event_audio_list asm("sa_event_audio_list");
 extern s32 sa_event_frame asm("sa_event_frame");
 extern s32 D_0035de2c asm("D_0035de2c");
 // Per-frame audio control for an event (cutscene): plays the voice clips due at the
@@ -712,7 +712,7 @@ extern s32 D_0035de2c asm("D_0035de2c");
 void sa__EVENT__audio_ctrl(void) asm("sa__EVENT__audio_ctrl");
 void sa__EVENT__audio_ctrl(void)
 {
-    Hdr_w* h = D_0035de4c;
+    Hdr_w* h = sa_event_audio_list;
     if (h == 0) return;
     s32 now = sa_event_frame;
     Ent_w* e = h->e;
@@ -765,7 +765,7 @@ struct U7_SeEnt { u8* obj; u8 pad[2]; s8 state; u8 pad2[25]; };
 struct U7_SeTbl { u8 pad[4]; s16 n; u8 pad2[2]; U7_SeEnt e[1]; };
 struct U7_SeObj { u8 pad[20]; u32 h; };
 struct U7_SeReq { u8 pad[4]; s16 id; s16 fade; };
-extern U7_SeTbl* D_0035de4c asm("D_0035de4c");
+extern U7_SeTbl* sa_event_audio_list asm("sa_event_audio_list");
 s32 sa__EVENT__checkStart(s32) asm("sa__EVENT__checkStart");
 s32 func_002baa20(u32) asm("func_002baa20");
 void ssl_voice_fade(u32, u32, s32) asm("ssl_voice_fade");
@@ -778,7 +778,7 @@ void sa__EVENT__set_bin_voice_all_fadeout(U7_SeReq* r) {
     U7_SeEnt* e;
     if (sa__EVENT__checkStart(r->id)) return;
     sh = r->fade << 3;
-    t = D_0035de4c;
+    t = sa_event_audio_list;
     if (!t) return;
     e = t->e;
     s32 n = t->n;
@@ -799,7 +799,7 @@ namespace n00232988 {
 struct Obj { s32 type; u8 p4[16]; s32 f20; };
 struct Ent { Obj* obj; s16 f4; s8 kind; u8 p7[25]; };
 struct Tbl { u32 f0; s16 n; s16 f6; Ent e[1]; };
-extern Tbl* D_0035de4c asm("D_0035de4c");
+extern Tbl* sa_event_audio_list asm("sa_event_audio_list");
 s32 func_002baa20(s32) asm("func_002baa20");
 void func_002baa48(s32) asm("func_002baa48");
 void decrement_global_clamped(void) asm("decrement_global_clamped");
@@ -810,7 +810,7 @@ void event_read_wk_free(Obj*) asm("event_read_wk_free");
 void sa__EVENT__audio_free(void) asm("sa__EVENT__audio_free");
 void sa__EVENT__audio_free(void)
 {
-    Tbl* t = D_0035de4c;
+    Tbl* t = sa_event_audio_list;
     if (!t) return;
     Ent* e = t->e;
     s32 n = t->n;

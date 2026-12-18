@@ -69,7 +69,7 @@ int sceSifLoadFileReset(void)
     return 0;
 }
 
-/* 0030df38 _Z16u_call4_0030df38jjjj (was src/sdk/sdk_w1334.c) */
+/* 0030df38 _Z17sceSifStartModulejjjj (was src/sdk/sdk_w1334.c) */
 typedef struct { char b[252]; } B252_0df38;
 typedef struct { int v; int len; char pad[252]; char data[252]; } MP_0df38;
 extern MP_0df38 D_01e38c40_0df38 asm("loadfile_rpc_buf");
@@ -79,8 +79,8 @@ extern int func_0030de70_0df38(void) asm("loadfile_check_version");
 extern int sceSifCallRpc_0df38(void *, int, int, void *, int, void *, int, void *, void *) asm("sceSifCallRpc");
 extern void *memcpy_0df38(void *, const void *, int) asm("memcpy");
 
-int u_call4_0030df38(int a, int len, void *data, int *out) asm("_Z16u_call4_0030df38jjjj");
-int u_call4_0030df38(int a, int len, void *data, int *out)
+int sceSifStartModule(int a, int len, void *data, int *out) asm("_Z17sceSifStartModulejjjj");
+int sceSifStartModule(int a, int len, void *data, int *out)
 {
     if (func_0030dd70_0df38() < 0) return 0xffff0000;
     if (func_0030de70_0df38()) return 0xfffefffc;
@@ -185,7 +185,7 @@ int sceSifSearchModuleByAddress(int a)
 }
 
 /* 0030e508 sceSifLoadModuleBuffer (was src/anon/tiny_auto80_queue.cpp) */
-extern int u_call4_0030df38_0e508(const char *, int, const char *, int *) asm("_Z16u_call4_0030df38jjjj");
+extern int u_call4_0030df38_0e508(const char *, int, const char *, int *) asm("_Z17sceSifStartModulejjjj");
 int sceSifLoadModuleBuffer(const char *path, int args, const char *argp)
 {
     int result;
@@ -193,7 +193,7 @@ int sceSifLoadModuleBuffer(const char *path, int args, const char *argp)
 }
 
 /* 0030e528 sceSifLoadStartModuleBuffer (was src/anon/tiny_auto80_fptr4.cpp) */
-extern int u_call4_0030df38_0e528(const char *, int, const char *, int *) asm("_Z16u_call4_0030df38jjjj");
+extern int u_call4_0030df38_0e528(const char *, int, const char *, int *) asm("_Z17sceSifStartModulejjjj");
 int sceSifLoadStartModuleBuffer(const char *path, int args, const char *argp, int *result)
 {
     return u_call4_0030df38_0e528(path, args, argp, result);
@@ -251,7 +251,7 @@ int sceSifLoadStartModule(const char *path, int args, const char *argp, int *res
     return func_0030e548_0e790(path, args, argp, result, 0);
 }
 
-/* 0030e7b0 _Z16u_call4_0030e7b0jjjj (was src/sdk/sdk_w1329.c) */
+/* 0030e7b0 _Z17loadfile_load_elfjjjj (was src/sdk/sdk_w1329.c) */
 extern int func_0030dd70_0e7b0(void) asm("loadfile_bind");
 extern int sceSifCallRpc_0e7b0(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp) asm("sceSifCallRpc");
 extern char D_01e38e40_0e7b0[] asm("loadfile_rpc_client");
@@ -260,8 +260,8 @@ extern char *strncpy_0e7b0(char *d, const char *s, int n) asm("strncpy");
 struct FB_0e7b0 { int r0; int r1; char a[252]; char b[252]; };
 extern struct FB_0e7b0 D_01e38c40_fb_0e7b0 asm("loadfile_rpc_buf");
 extern char D_01e38e40_0e7b0[] asm("loadfile_rpc_client");
-int u_call4_0030e7b0(const char *s1, const char *s2, int *out, int fno) asm("_Z16u_call4_0030e7b0jjjj");
-int u_call4_0030e7b0(const char *s1, const char *s2, int *out, int fno)
+int loadfile_load_elf(const char *s1, const char *s2, int *out, int fno) asm("_Z17loadfile_load_elfjjjj");
+int loadfile_load_elf(const char *s1, const char *s2, int *out, int fno)
 {
     if (func_0030dd70_0e7b0() < 0)
         return 0xffff0000;
@@ -281,14 +281,14 @@ int u_call4_0030e7b0(const char *s1, const char *s2, int *out, int fno)
 }
 
 /* 0030e8b8 sceSifLoadElfPart (was src/anon/tiny_auto80_fptr4.cpp) */
-extern int u_call4_0030e7b0_0e8b8(const char *, const char *, int *, int) asm("_Z16u_call4_0030e7b0jjjj");
+extern int u_call4_0030e7b0_0e8b8(const char *, const char *, int *, int) asm("_Z17loadfile_load_elfjjjj");
 int sceSifLoadElfPart(const char *name, const char *section, int *data)
 {
     return u_call4_0030e7b0_0e8b8(name, section, data, 1);
 }
 
 /* 0030e8d8 gap function (not in layout.tsv): load a whole ELF ("all" sections) */
-extern int u_call4_0030e7b0_0e8d8(const char *, const char *, int *, int) asm("_Z16u_call4_0030e7b0jjjj");
+extern int u_call4_0030e7b0_0e8d8(const char *, const char *, int *, int) asm("_Z17loadfile_load_elfjjjj");
 int func_0030e8d8(const char *name, int *data)
 {
     return u_call4_0030e7b0_0e8d8(name, "all", data, 1);

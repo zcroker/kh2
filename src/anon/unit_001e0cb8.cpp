@@ -1619,7 +1619,7 @@ void ppp_alloc_bd(BD_VALUE* bd) { pppAlloc(bd); }
 // 001e2b90 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001e2b90 {
 extern u32 D_01d9eaa8 asm("D_01d9eaa8");
-u32 func_0020df70(...) asm("func_0020df70");
+u32 dma_pri_list16_build_chain(...) asm("dma_pri_list16_build_chain");
 u32 dma_pri_list_send(...) asm("dma_pri_list_send");
 // Particle system: sends the queued priority draw lists if there are any.
 /*TARGET 001e2b90*/
@@ -1630,7 +1630,7 @@ void ppp_send_pri_lists_if_any(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u
     if (r14 != 0u) {
     u32 (*fp_call0_0020e758)() = (u32(*)())dma_pri_list_send;
         ((void(*)())fp_call0_0020e758)();
-    u32 (*fp_call0_0020df70)() = (u32(*)())func_0020df70;
+    u32 (*fp_call0_0020df70)() = (u32(*)())dma_pri_list16_build_chain;
         ((void(*)())fp_call0_0020df70)();
     }
 }
@@ -1640,8 +1640,8 @@ void ppp_send_pri_lists_if_any(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u
 namespace n001e2bc8 {
 u32 ppp_gif_spr_init() asm("_Z16ppp_gif_spr_initv");
 u32 func_0020de30() asm("_Z13func_0020de30v");
-u32 func_0020df70() asm("_Z13func_0020df70v");
-u32 func_0020e960() asm("_Z13func_0020e960v");
+u32 dma_pri_list16_build_chain() asm("_Z26dma_pri_list16_build_chainv");
+u32 ppp_fog_reset() asm("_Z13ppp_fog_resetv");
 /*TARGET 001e2bc8*/
 // 0x001d7778: definition moved into src/anon/unit_001d7458.cpp
 
@@ -1654,9 +1654,9 @@ u32 ppp_init_dma_subsystems(u32 a0, u32 a1, u32 a2, u32 a3) {
     r2 = fp_call0_0020dde8();
     u32 (*fp_call0_0020de30)() = func_0020de30;
     r2 = fp_call0_0020de30();
-    u32 (*fp_call0_0020df70)() = func_0020df70;
+    u32 (*fp_call0_0020df70)() = dma_pri_list16_build_chain;
     r2 = fp_call0_0020df70();
-    u32 (*fp_call0_0020e960)() = func_0020e960;
+    u32 (*fp_call0_0020e960)() = ppp_fog_reset;
     r2 = fp_call0_0020e960();
     return r2;
 }
@@ -3275,8 +3275,8 @@ void ppp_dec_all_timers(void) {
 // 001e6100 (was src/anon/batch_w3743.cpp)
 namespace n001e6100 {
 void sprintf(char*, char*, s32, s32, s32, s32, s32, s32, s32, s32) asm("sprintf");
-extern char D_0036eeb0[] asm("D_0036eeb0");
-extern char D_01d9e4b0[] asm("D_01d9e4b0");
+extern char ppp_performance_fmt[] asm("ppp_performance_fmt");
+extern char ppp_performance_text_buf[] asm("ppp_performance_text_buf");
 /*TARGET 001e6100*/
 /* Empty asm ties keep the two lo_sum addresses of the buffer apart and place the second one before the load. */
 char* ppp_format_performance(u8* p) asm("ppp_format_performance");
@@ -3284,12 +3284,12 @@ char* ppp_format_performance(u8* p) asm("ppp_format_performance");
 struct PppPerfV { u8 pad_0[0xf0]; s32 f_f0; };
 // Formats the effect manager's performance numbers (parts, memory) into a debug string.
 char* ppp_format_performance(u8* p) {
-    char* a = D_01d9e4b0; asm("" : "+r"(a));
-    char* r = D_01d9e4b0;
+    char* a = ppp_performance_text_buf; asm("" : "+r"(a));
+    char* r = ppp_performance_text_buf;
     PppMng* m = (PppMng*)p;
     u8* q = m->field_8c;
     asm("" : "+r"(r) : "r"(p));
-    sprintf(a, D_0036eeb0,
+    sprintf(a, ppp_performance_fmt,
         m->field_114 + m->field_104,
         m->field_118 + m->field_108,
         m->field_c4, m->field_d4, m->field_e4, m->field_f4,
@@ -3311,7 +3311,7 @@ extern const u32 R_0036ee38[8] asm("str_assert_nparid_range") __attribute__((ali
 extern const u32 R_0036ee58[10] asm("str_assert_vcache_block_lt_block_max") __attribute__((aligned(4))) = { 0x63567028, 0x65686361, 0x68633e2d, 0x636f6c42, 0x6174536b, 0x6a2b7472, 0x203c2029, 0x434f4c42, 0x414d5f4b, 0x58 };
 extern const u32 R_0036ee80[6] asm("str_not_find_vramcache") __attribute__((aligned(4))) = { 0x20746f4e, 0x646e6966, 0x41525620, 0x4341434d, 0x214548, 0x0 };
 extern const u32 R_0036ee98[6] asm("str_assert_nstartblock_nonneg") __attribute__((aligned(4))) = { 0x3d3c2030, 0x74536e20, 0x42747261, 0x6b636f6c, 0x0, 0x0 };
-extern const u32 R_0036eeb0[16] asm("D_0036eeb0") __attribute__((aligned(4))) = { 0x30252e41, 0x252f6432, 0x20643230, 0x30252e54, 0x43206432, 0x3230252e, 0x2e442064, 0x64323025, 0x252e4f20, 0x20643230, 0x30252e50, 0x206b6432, 0x30252e4d, 0xa6b6433, 0x0, 0x0 };
+extern const u32 R_0036eeb0[16] asm("ppp_performance_fmt") __attribute__((aligned(4))) = { 0x30252e41, 0x252f6432, 0x20643230, 0x30252e54, 0x43206432, 0x3230252e, 0x2e442064, 0x64323025, 0x252e4f20, 0x20643230, 0x30252e50, 0x206b6432, 0x30252e4d, 0xa6b6433, 0x0, 0x0 };
 extern const u32 R_0036eef0[11] asm("str_ppp_work_stats_fmt") __attribute__((aligned(4))) = { 0x253a3450, 0x64252f64, 0x33502020, 0x2f64253a, 0x20206425, 0x3a504853, 0x252f6425, 0x57202064, 0x3a4b524f, 0x66322e25, 0xa2525 };
 
 // 001e6188 (was src/anon/batch_w325.c)
@@ -4711,7 +4711,7 @@ extern M1e7da8 ppp_part_matrix asm("ppp_part_matrix");
 extern const V1e7da8 ppp_camera_pos asm("ppp_camera_pos");
 extern f32 ppp_part_scale[3] asm("ppp_part_scale");
 extern f32 ppp_part_rot[3] asm("ppp_part_rot");
-extern u8 D_00354bc0[] asm("D_00354bc0");
+extern u8 ppp_part_pos[] asm("ppp_part_pos");
 extern u8 D_01d9e720[] asm("D_01d9e720");
 void sceVu0UnitMatrix(M1e7da8*) asm("sceVu0UnitMatrix");
 void sceVu0RotMatrixX(M1e7da8*, M1e7da8*, f32) asm("sceVu0RotMatrixX");
@@ -4775,7 +4775,7 @@ void pppSetMatrix(Part1e7da8* p)
     ang[1] = to_2f9268(-o.r[2].z);
     ang[2] = func_002f8ad0(o.r[2].y, o.r[2].x);
     for (i = 0; i < 3; i++) ppp_part_rot[i] = ang[i];
-    sceVu0CopyVector(D_00354bc0, D_01d9e720);
+    sceVu0CopyVector(ppp_part_pos, D_01d9e720);
 }
 }  // namespace n001e7da8
 
@@ -5002,8 +5002,8 @@ static inline void Restart(Node* n, s32 v, u8 f) { n->val = v; n->b9d = f; ppp_n
 // Runs the particle manager for one frame (or stops it when `flag` asks):
 // walks the effect slots, runs each part's handlers, restarts or frees them.
 /*TARGET 001e8558*/
-void func_001e8558(Self* self, s32 flag) asm("func_001e8558");
-void func_001e8558(Self* self, s32 flag)
+void ppp_manager_run_frame(Self* self, s32 flag) asm("ppp_manager_run_frame");
+void ppp_manager_run_frame(Self* self, s32 flag)
 {
     s32 i;
     Ent* e;

@@ -177,12 +177,12 @@ u32 get_and_set_global_34ed4(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; 
 
 // 0010abc8 (from src/anon/batch_w3.cpp)
 namespace n0010abc8 {
-extern u32 D_00340ea8 asm("D_00340ea8");
+extern u32 kn_draw_bump_alloc_ptr asm("kn_draw_bump_alloc_ptr");
 // Takes a block of draw memory from the bump allocator (rounded up to 4 bytes).
 u32 draw_bump_alloc(u32 size) asm("draw_bump_alloc");
 u32 draw_bump_alloc(u32 size) {  // bump_alloc
-    u32 p = D_00340ea8;
-    D_00340ea8 = p + ((size + 3) & ~3);
+    u32 p = kn_draw_bump_alloc_ptr;
+    kn_draw_bump_alloc_ptr = p + ((size + 3) & ~3);
     return p;
 }
 }  // namespace n0010abc8
@@ -233,8 +233,8 @@ struct Ent10abf0 {
     u32 f272;
     u8 pad276[12];
 };
-extern u32 D_0033cc68_x13907 asm("D_0033cc68");
-extern Ent10abf0* D_0033cc70_x13908 asm("D_0033cc70");
+extern u32 D_0033cc68_x13907 asm("kn_vu1draw_shadow_queue_count");
+extern Ent10abf0* D_0033cc70_x13908 asm("kn_vu1draw_shadow_queue");
 void* draw_bump_alloc(u32 size) asm("draw_bump_alloc");
 // Adds a draw block for model drawing: allocates it from the draw bump allocator and
 // fills in the matrices, ids and key.

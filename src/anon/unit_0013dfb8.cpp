@@ -160,11 +160,11 @@ void dk__LockOn__start(u8* p, u32 a, u32 b) {
 namespace n0013e378 {
 struct Elem { u8 d[896]; };
 struct Pool { Elem e[9]; s32 free[9]; s32 n; };
-extern Pool* D_003486a4 asm("D_003486a4");
+extern Pool* dk_lockon_pool asm("dk_lockon_pool");
 // Gives an element back to its pool.
 void func_0013e378(Elem* p) asm("func_0013e378");
 void func_0013e378(Elem* p) {
-    Pool* pool = D_003486a4;
+    Pool* pool = dk_lockon_pool;
     s32 i = p - pool->e;
     pool->free[pool->n++] = i;
 }
@@ -277,13 +277,13 @@ void dk__LockOn__change(O13e* p) {
 namespace n0013e610 {
 struct Pool13e { u8 pad[8064]; s32 free[9]; s32 n; };
 struct G13e { u32 v; };
-extern u8* D_003486a4 asm("D_003486a4");
+extern u8* dk_lockon_pool asm("dk_lockon_pool");
 extern G13e D_003486a0 asm("D_003486a0");
 void dk__LockOn__start(u8*, u32, u32) asm("dk__LockOn__start");
 // Takes a lock-on marker from the free pool and starts it on a target.
 u8* lockon_pool_start(u32 a) asm("lockon_pool_start");
 u8* lockon_pool_start(u32 a) {
-    Pool13e* p = (Pool13e*)D_003486a4;
+    Pool13e* p = (Pool13e*)dk_lockon_pool;
     s32 n = p->n - 1;
     p->n = n;
     u8* r = (u8*)p + p->free[n] * 896;
@@ -321,7 +321,7 @@ extern u32 dk_sprite3d_vtable[] asm("dk_sprite3d_vtable");
 extern u32 dk_lock_on_vtable[] asm("dk_lock_on_vtable");
 extern u32 dk_sprite_image_vtable[] asm("dk_sprite_image_vtable");
 extern u8* D_003486a0 asm("D_003486a0");
-extern u8* D_003486a4 asm("D_003486a4");
+extern u8* dk_lockon_pool asm("dk_lockon_pool");
 extern Sys* dk_obj2d_heap asm("dk_obj2d_heap");
 // Initializes the lock-on cursor display: allocates its heap and creates the lock-on
 // sprite images.
@@ -352,7 +352,7 @@ void dk__LockOn__init(void) {
     Sys** ap = &dk_obj2d_heap;
     for (s32 j = 0; j < 9; j++) ((s32*)(p + 8064))[j] = j;
     ((LockOnPoolFields*)p)->free_count = 9;
-    D_003486a4 = p;
+    dk_lockon_pool = p;
     Heap* hp = (*ap)->heap;
     u8* o = (u8*)hp->vt->alloc(hp, 448, 0);
     ((LockOnImageFields*)o)->field_c = 0;
@@ -377,7 +377,7 @@ void dk__LockOn__exit(void) {
         D_003486a0 = 0;
     }
 
-    u32 s1 = D_003486a4;
+    u32 s1 = dk_lockon_pool;
     if (s1 != 0) {
         u32 s0 = s1 + 8064;
 L0013e84c:
@@ -388,7 +388,7 @@ L0013e84c:
         }
 
         func_00106420(s1);
-        D_003486a4 = 0;
+        dk_lockon_pool = 0;
     }
 }
 }  // namespace n0013e808
@@ -411,7 +411,7 @@ namespace n0013e8c0 {
 u32 dk__Ft4Base__Ft4Base(u32) asm("_Z20dk__Ft4Base__Ft4Basej");
 u32 dk__Ft4Base__createPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z25dk__Ft4Base__createPacketjjjjjjjj");
 void obj_init_fields_14b150(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22obj_init_fields_14b150jjjjjjjj");
-extern u8 D_003486f0 asm("D_003486f0");
+extern u8 dk_ft4_base_vtable asm("dk_ft4_base_vtable");
 // Four-point sprite base constructor: clears its rotation and centre and builds its draw
 // packet.
 u32 dk__Ft4Base__Ft4Base(u32 a0) asm("_Z20dk__Ft4Base__Ft4Basej");
@@ -420,7 +420,7 @@ u32 dk__Ft4Base__Ft4Base(u32 a0) {
     ((u32(*)(u32))obj_init_fields_14b150)(a0);
     ((Ft4Fields*)s0)->rot = 0;
     ((Ft4Fields*)s0)->center_x = 0;
-    ((Ft4Fields*)s0)->vtbl = &D_003486f0;
+    ((Ft4Fields*)s0)->vtbl = &dk_ft4_base_vtable;
     ((Ft4Fields*)s0)->center_y = 0;
     return ((u32(*)(u32))dk__Ft4Base__createPacket)(s0);
 }
@@ -430,7 +430,7 @@ u32 dk__Ft4Base__Ft4Base(u32 a0) {
 namespace n0013e900 {
 u32 dk__Ft4Base__createPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z25dk__Ft4Base__createPacketjjjjjjjj");
 void obj_init_fields_14b150(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22obj_init_fields_14b150jjjjjjjj");
-extern u8 D_003486f0 asm("D_003486f0");
+extern u8 dk_ft4_base_vtable asm("dk_ft4_base_vtable");
 // Flat sprite (Ft4) constructor: sets up the base fields, clears the rotation and
 // center, sets the vtable and builds the draw packet.
 u32 dk__Ft4Base__Ft4Base_2(u32 a0) asm("_Z22dk__Ft4Base__Ft4Base_2j");
@@ -439,7 +439,7 @@ u32 dk__Ft4Base__Ft4Base_2(u32 a0) {
     ((u32 (*)(u32))obj_init_fields_14b150)(a0);
     ((Ft4Fields*)ft4Fields)->rot = 0;
     ((Ft4Fields*)ft4Fields)->center_x = 0;
-    ((Ft4Fields*)ft4Fields)->vtbl = &D_003486f0;
+    ((Ft4Fields*)ft4Fields)->vtbl = &dk_ft4_base_vtable;
     ((Ft4Fields*)ft4Fields)->center_y = 0;
     return ((u32 (*)(u32))dk__Ft4Base__createPacket)(ft4Fields);
 }

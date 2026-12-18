@@ -77,7 +77,7 @@ namespace n0020c6c0 {
 struct CtxG { u8 pad0[12]; s32* off; };
 extern u8* ppp_data_header asm("ppp_data_header");
 extern VG ppp_camera_pos asm("ppp_camera_pos");
-extern VG D_00354bc0 asm("D_00354bc0");
+extern VG ppp_part_pos asm("ppp_part_pos");
 u8* pppAlloc(u8*, s32) asm("pppAlloc");
 void memset(u8*, s32, s32) asm("_Z6memsetjjjj");
 void sceVu0SubVector(VG*, VG*, VG*) asm("sceVu0SubVector");
@@ -104,7 +104,7 @@ void func_0020c6c0(u8* base, u8* d, CtxG* c) {
     if (((PppMbFilterDef*)d)->dist_check) {
         VG v;
         f32 len;
-        sceVu0SubVector(&v, &ppp_camera_pos, &D_00354bc0);
+        sceVu0SubVector(&v, &ppp_camera_pos, &ppp_part_pos);
         asm volatile(
             "lqc2 $vf10,0(%1)\n"
             "vmul.xyz $vf10,$vf10,$vf10\n"

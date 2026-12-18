@@ -15,7 +15,7 @@ extern s32 D_0035ef6c;
 extern s32 D_0035f01c;
 extern s32 D_0035f04c;
 extern const s16 D_003736f8[];
-extern const s16 D_00373798[][3];
+extern const s16 cm_equip_type_table[][3];
 extern const s16 D_003737b8[];
 extern const s16 D_003737c8[][3];
 extern const s16 D_00373800[];
@@ -112,7 +112,7 @@ void func_00268460(void) {
     six = 6;
     n = 8;
     id = tz_menu_priority;
-    func_0028d8c0(base, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, D_0035f03c, D_00373798[idx][0], D_00373798[idx][2], 0);
+    func_0028d8c0(base, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, D_0035f03c, cm_equip_type_table[idx][0], cm_equip_type_table[idx][2], 0);
     u8* title = base + 0x660;
     id++;
     func_0028d980(title, id, camp_menu_lay_unit_image, camp_menu_lay_unit_seq, D_0035f03c, D_003737b8[idx], -1, -1, 0);

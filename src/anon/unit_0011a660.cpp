@@ -31,7 +31,7 @@
 // ---- 0011a660 gap: C2 copy of the ctor after it
 namespace n0011a660 {
 extern u8 kn_chicken_little_vtable asm("kn_chicken_little_vtable");
-extern u8 D_00347880 asm("D_00347880");
+extern u8 kn_chicken_little_action_table asm("kn_chicken_little_action_table");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Chicken Little ally constructor copy: runs the friend base constructor and sets his
 // vtable and settings.
@@ -43,7 +43,7 @@ u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     *(volatile u32*)&chickenLittle->vtbl = (u32)&kn_chicken_little_vtable;
     chickenLittle->flags = 0;
     chickenLittle->action_tbl_size = 1;
-    *(volatile u32*)&chickenLittle->action_tbl = (u32)&D_00347880;
+    *(volatile u32*)&chickenLittle->action_tbl = (u32)&kn_chicken_little_action_table;
     return r;
 }
 }  // namespace n0011a660
@@ -51,7 +51,7 @@ u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // ---- 0011a6b0 from src/anon/tiny_auto80_solver.cpp
 namespace n0011a6b0 {
 extern u8 kn_chicken_little_vtable asm("kn_chicken_little_vtable");
-extern u8 D_00347880 asm("D_00347880");
+extern u8 kn_chicken_little_action_table asm("kn_chicken_little_action_table");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 // Chicken Little ally constructor: runs the friend base constructor and sets his vtable
 // and settings.
@@ -61,7 +61,7 @@ u32 kn__ChickenLittle__ChickenLittle(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32
     u32 r = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))kn__FriendPersonality__FriendPersonality_base)(a0, a1, a2, a3, a4, a5, a6, a7);
     p[0] = (u32)&kn_chicken_little_vtable;
     p[3] = 1;
-    p[4] = (u32)&D_00347880;
+    p[4] = (u32)&kn_chicken_little_action_table;
     p[8] = 0;
     p[12] = 0;
     return r;

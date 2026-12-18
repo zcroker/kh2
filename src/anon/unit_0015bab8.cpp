@@ -276,34 +276,34 @@ void dk_radar_disable(void) {
 
 // ---- 0x0015c228 (src/anon/batch_w1749_nsa.cpp)
 namespace n0015c228 {
-extern s32 D_0034af20 asm("D_0034af20");
-extern u32 D_0034af24 asm("D_0034af24");
-extern u64 D_0034af30 asm("D_0034af30");
+extern s32 dk_objentry_table asm("dk_objentry_table");
+extern u32 dk_objentry_count asm("dk_objentry_count");
+extern u64 dk_objentry_created_bits asm("dk_objentry_created_bits");
 // Sets up the object entry table from loaded data (104-byte entries), or clears it.
 void dk__ObjEntry__setup(s32* p) asm("dk__ObjEntry__setup");
 void dk__ObjEntry__setup(s32* p)
 {
     if (p == 0) {
-        D_0034af24 = 0;
-        D_0034af20 = 0;
+        dk_objentry_count = 0;
+        dk_objentry_table = 0;
         return;
     }
-    D_0034af20 = (s32)p + p[0];
-    D_0034af24 = (u32)p[1] / 104;
-    D_0034af30 = 0;
+    dk_objentry_table = (s32)p + p[0];
+    dk_objentry_count = (u32)p[1] / 104;
+    dk_objentry_created_bits = 0;
 }
 }  // namespace n0015c228
 
 // ---- 0x0015c280 (gap, written here)
 namespace n0015c280 {
-extern u32 D_0034af24 asm("D_0034af24");
-extern "C" u32 func_0015c280(void) { return D_0034af24; }
+extern u32 dk_objentry_count asm("dk_objentry_count");
+extern "C" u32 func_0015c280(void) { return dk_objentry_count; }
 }
 
 // ---- 0x0015c290 (gap, written here)
 namespace n0015c290 {
-extern u32 D_0034af20 asm("D_0034af20");
-extern "C" u32 func_0015c290(void) { return D_0034af20; }
+extern u32 dk_objentry_table asm("dk_objentry_table");
+extern "C" u32 func_0015c290(void) { return dk_objentry_table; }
 }
 
 // ---- 0x0015c2a0 (src/anon/batch_w1574.cpp)
@@ -315,11 +315,11 @@ struct V4w1574 {
 } __attribute__((aligned(16)));
 struct E15c { f32 m[9]; s32 off; s32 bit; s32 a2c; s32 a30; s32 a34; u8 pad[104-56]; };
 struct Alloc15c { union { void* (**vt)(Alloc15c*, s32, void*); f32 f; }; };
-extern s32 D_0034af28 asm("D_0034af28");
-extern E15c* D_0034af20 asm("D_0034af20");
-extern s32 D_0034af24 asm("D_0034af24");
+extern s32 dk_objentry_base asm("dk_objentry_base");
+extern E15c* dk_objentry_table asm("dk_objentry_table");
+extern s32 dk_objentry_count asm("dk_objentry_count");
 union U15c { u64 v; f32 f; };
-extern U15c D_0034af30 asm("D_0034af30");
+extern U15c dk_objentry_created_bits asm("dk_objentry_created_bits");
 extern Alloc15c* dk_bgobj_allocator asm("dk_bgobj_allocator");
 void dk__BgObj__ctor_b(void*, E15c*, s32, V4w1574, V4w1574, V4w1574, s32, s32, s32, s32, s32) asm("dk__BgObj__ctor_b");
 // Creates the map's background objects whose bit is set in `mask`: for each entry builds
@@ -328,15 +328,15 @@ void dk__BgObj__ctor_b(void*, E15c*, s32, V4w1574, V4w1574, V4w1574, s32, s32, s
 void dk__ObjEntry__create(s32 base, u64 mask) asm("dk__ObjEntry__create");
 void dk__ObjEntry__create(s32 base, u64 mask) {
     V4w1574 a, b, c;
-    D_0034af28 = base;
-    E15c* e = D_0034af20;
+    dk_objentry_base = base;
+    E15c* e = dk_objentry_table;
     c.w = 1.0f; b.w = 1.0f; a.w = 1.0f;
-    s32 n = D_0034af24;
+    s32 n = dk_objentry_count;
     s32 i = 0;
     if (n > 0) do {
         u64 bit = (u64)1 << e->bit;
         if (bit & mask) {
-            D_0034af30.v |= bit;
+            dk_objentry_created_bits.v |= bit;
             a.x = e->m[0]; a.y = e->m[1]; a.z = e->m[2];
             b.x = e->m[3]; b.y = e->m[4]; b.z = e->m[5];
             c.x = e->m[6]; c.y = e->m[7]; c.z = e->m[8];
@@ -352,12 +352,12 @@ void dk__ObjEntry__create(s32 base, u64 mask) {
 namespace n0015c450 {
 void dk__BgObj__showGroup(u32) asm("dk__BgObj__showGroup");
 void dk__ObjEntry__create(u32, u64) asm("dk__ObjEntry__create");
-extern u64 D_0034af30 asm("D_0034af30");
-extern u32 D_0034af28 asm("D_0034af28");
+extern u64 dk_objentry_created_bits asm("dk_objentry_created_bits");
+extern u32 dk_objentry_base asm("dk_objentry_base");
 void dk__ObjEntry__show(u32 n) asm("dk__ObjEntry__show");
 void dk__ObjEntry__show(u32 n) {  // flag_test_global
-    if ((u8)((D_0034af30 >> n) & 1)) dk__BgObj__showGroup(n);
-    else dk__ObjEntry__create(D_0034af28, 1ull << n);
+    if ((u8)((dk_objentry_created_bits >> n) & 1)) dk__BgObj__showGroup(n);
+    else dk__ObjEntry__create(dk_objentry_base, 1ull << n);
 }
 }  // namespace n0015c450
 

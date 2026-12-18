@@ -13,7 +13,7 @@ namespace n00236d98 {
 struct Slot236 { u8 used; u8 pad[3]; s32 id; s32 count; s32 pad2; s32 x; s32 y; };
 struct Obj236 { u8 pad[0x194]; s32 slotId; };
 extern Slot236 yi_image_cache_slots[64] asm("yi_image_cache_slots");
-extern s32 D_0035ea40 asm("D_0035ea40");
+extern s32 yi_image_cache_inited asm("yi_image_cache_inited");
 s32 YI__IMAGE__GetTexSize(Obj236*) asm("YI__IMAGE__GetTexSize");
 void yi_image_set_vram(Obj236*, s32, s32) asm("yi_image_set_vram");
 void yi_image_exec_load(Obj236*) asm("yi_image_exec_load");
@@ -60,9 +60,9 @@ void YI__IMAGE_CACHE__Load(Obj236* obj) {
                     yi_image_cache_slots[i + j].id = -1;
                     yi_image_cache_slots[i + j].count = n;
                 }
-                k1 = D_0035ea40;
+                k1 = yi_image_cache_inited;
                 yi_image_cache_slots[i].id = k1;
-                D_0035ea40 = k1 + 1;
+                yi_image_cache_inited = k1 + 1;
                 obj->slotId = k1;
                 yi_image_set_vram(obj, yi_image_cache_slots[i].x, yi_image_cache_slots[i].y);
                 yi_image_exec_load(obj);
@@ -96,9 +96,9 @@ void YI__IMAGE_CACHE__Load(Obj236* obj) {
         yi_image_cache_slots[g].id = -1;
         yi_image_cache_slots[g].count = n;
     }
-    k2 = D_0035ea40;
+    k2 = yi_image_cache_inited;
     yi_image_cache_slots[0].id = k2;
-    D_0035ea40 = k2 + 1;
+    yi_image_cache_inited = k2 + 1;
     obj->slotId = k2;
     yi_image_set_vram(obj, yi_image_cache_slots[0].x, yi_image_cache_slots[0].y);
     yi_image_exec_load(obj);

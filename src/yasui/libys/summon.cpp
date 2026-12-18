@@ -42,7 +42,7 @@ extern YsSumObj* ys_summon_objs[2];
 extern s32 summon_mode;
 extern u32 ys_summon_seen_flags[];
 extern YsSumGlobal save_data;
-extern u32 D_00351214;
+extern u32 ys_task_manager;
 extern u8* ys_summon_appear_task;
 extern YsSumParam* ys_pref_player;
 extern YsSumObj* ys_player;
@@ -233,7 +233,7 @@ void summon_begin(YsSumObj* o, s32 id)
         save_data.summon_form = YS__SUMMON__pick_random_genie_form();
     }
     *(u32*)&o->flags_108 |= 0x104;
-    TASK* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)func_001c83f8, 0x2000);
+    TASK* t = TASK_MANAGER__create_thread(ys_task_manager, 0, 3, (void*)func_001c83f8, 0x2000);
     ys_summon_appear_task = (u8*)t;
     *(u8**)&t->finalizer_p = (u8*)func_001c86e8;
     YS__SACRIFICE__start_for_friends(15.0f);
@@ -369,7 +369,7 @@ void YS__SUMMON__start_end_thread(u32, u32, u32, u32)
     if (SUMMON_GetMode()) {
         summon_mode = 3;
         save_data.summon_id = 0;
-        TASK* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)YS__SUMMON__EndThread, 8192);
+        TASK* t = TASK_MANAGER__create_thread(ys_task_manager, 0, 3, (void*)YS__SUMMON__EndThread, 8192);
         t->finalizer_p = (void*)func_001c8a70;
     }
 }
@@ -503,7 +503,7 @@ void YS__SUMMON__set_tink_id(u32 form)
 void YS__SUMMON__Stop(void)
 {
     TASK* t = (TASK*)ys_summon_appear_task;
-    if (t) to_1025f8(D_00351214, t);
+    if (t) to_1025f8(ys_task_manager, t);
 }
 
 }  // extern "C"

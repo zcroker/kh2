@@ -95,7 +95,7 @@ extern A32 D_00352c38 asm("D_00352c38");
 extern u8 D_00359180[] asm("D_00359180");
 extern u8 D_00359970[] asm("D_00359970");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
-extern u128 D_01da8c40[] asm("D_01da8c40");
+extern u128 ppp_gs_fogcol_packet[] asm("ppp_gs_fogcol_packet");
 extern A32 ppp_perf_counters[] asm("ppp_perf_counters");
 extern u8 dma_pri_list256[] asm("dma_pri_list256");
 void func_00224600(void* out, const void* m, const void* v) asm("func_00224600");
@@ -526,7 +526,7 @@ u32 func_00213ea8(MdlHdr* mdl, u128* param)
     spr->tag118.v = 0xeeeee;
     register u8* s5v asm("$21") = spr->vtxEnd.p;
     spr->tag128.v = 6;
-    u128* tbl = D_01da8c40;
+    u128* tbl = ppp_gs_fogcol_packet;
     u128* tbl2 = D_01da8bb0;
     register u32 t1 asm("$14");
     if (h->tx.texSet != 0) {
@@ -2095,7 +2095,7 @@ extern u8 ppp_fog_params[] asm("ppp_fog_params");
 extern u8 D_00359180[] asm("D_00359180");
 extern u8 D_00359970[] asm("D_00359970");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
-extern u128 D_01da8c40[] asm("D_01da8c40");
+extern u128 ppp_gs_fogcol_packet[] asm("ppp_gs_fogcol_packet");
 extern A32 ppp_perf_counters[] asm("ppp_perf_counters");
 extern u8 dma_pri_list256[] asm("dma_pri_list256");
 // Builds the GIF packet for a model (`mdl`) from its command list: texture and
@@ -2326,7 +2326,7 @@ u32 func_00215f28(MdlHdr* mdl, u128* param)
     spr->tag118.v = 0xeeeee;
     spr->tag128.v = 6;
     {
-    u128* tbl1 = D_01da8c40;
+    u128* tbl1 = ppp_gs_fogcol_packet;
     u128* tbl2 = D_01da8bb0;
     if (h->tx.texSet != 0) {
         spr->tex0.v = h->tx.t.tex0;
@@ -4024,7 +4024,7 @@ extern s32 D_00352c38 asm("D_00352c38");
 extern u32 D_00359180[] asm("D_00359180");
 extern u128 D_00359970[] asm("D_00359970");
 extern MdlCounters ppp_perf_counters asm("ppp_perf_counters");
-extern u128 D_01da8c40[] asm("D_01da8c40");
+extern u128 ppp_gs_fogcol_packet[] asm("ppp_gs_fogcol_packet");
 extern u128 D_01da8bb0[] asm("D_01da8bb0");
 void func_00224600(void*, void*, void*) asm("func_00224600");
 #define QCOPY(d, s) asm volatile("lq $2,0(%1)\n\tsq $2,0(%0)" : : "r"(d), "r"(s) : "$2", "memory")
@@ -4580,7 +4580,7 @@ u32 func_00217d80(Mdl* m_, u128* src) {
     }
     w->r312 = 66;
     {
-        u128* tp = (h->flags & 8) ? D_01da8c40 : D_01da8bb0;
+        u128* tp = (h->flags & 8) ? ppp_gs_fogcol_packet : D_01da8bb0;
         register u128 q asm("$14") = tp[3];
 
         w->q320 = q;

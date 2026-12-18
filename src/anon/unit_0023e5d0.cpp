@@ -583,8 +583,8 @@ namespace n0023edb0 {
 // 0x002374c8: definition moved into src/anon/unit_00237068.cpp
 
 extern u32 tz_menu_allocator asm("tz_menu_allocator");
-extern u32 D_0035eb8c asm("D_0035eb8c");
-extern u8 D_0035eb84 asm("D_0035eb84");
+extern u32 tz_layout_saved_allocator asm("tz_layout_saved_allocator");
+extern u8 tz_layout_nest_count asm("tz_layout_nest_count");
 // Menu: switches the menu allocator, remembering the old one (or counts nested calls
 // with the same one).
 /*TARGET 0023edb0*/
@@ -592,39 +592,39 @@ void menu_set_allocator(u32 x) asm("menu_set_allocator");
 void menu_set_allocator(u32 x) {
     u32 cur = tz_menu_allocator;
     if (cur != x) {
-        if (cur) D_0035eb8c = cur;
+        if (cur) tz_layout_saved_allocator = cur;
         tz_menu_allocator = x;
         return;
     }
-    D_0035eb84++;
+    tz_layout_nest_count++;
 }
 }  // namespace n0023edb0
 
 // 0023ede8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023ede8 {
-extern u8  D_0035eb84 asm("D_0035eb84");
+extern u8  tz_layout_nest_count asm("tz_layout_nest_count");
 extern u32 tz_menu_allocator asm("tz_menu_allocator");
-extern u32 D_0035eb8c asm("D_0035eb8c");
+extern u32 tz_layout_saved_allocator asm("tz_layout_saved_allocator");
 // Ends a layout block: lowers the nesting count, and at the outermost level restores the
 // saved menu allocator.
 /*TARGET 0023ede8*/
 void Tz__Layout__End() asm("_Z15Tz__Layout__Endv");
 void Tz__Layout__End() {
-    u32 t7 = D_0035eb84;
+    u32 t7 = tz_layout_nest_count;
     u32 t6 = t7 - 1;
     t7 = (u32)((s32)(t7 << 24) >> 24);
     if (t7 != 0) {
-        D_0035eb84 = (u8)t6;
+        tz_layout_nest_count = (u8)t6;
         return;
     }
 
-    u32 v = D_0035eb8c;
+    u32 v = tz_layout_saved_allocator;
     if (v != 0) {
         tz_menu_allocator = v;
     } else {
         tz_menu_allocator = 0;
     }
-    D_0035eb8c = 0;
+    tz_layout_saved_allocator = 0;
 }
 }  // namespace n0023ede8
 

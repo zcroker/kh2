@@ -286,7 +286,7 @@ u8* TASK_MANAGER__create_thread(void** heap, u32 flags, u32 priority, u32 fn, u3
 struct Task2 { s32 state; u8 pad[36]; u32 flags; u8 pad2[12]; Task2* next; };
 struct Mgr2 { u8 pad[8]; Task2* head; u8 pad2[4]; Task2* cur; u8 pad3[252]; Task2* it; };
 union UT2 { Task2* p; u8 c; };
-extern UT2 D_0032b940;
+extern UT2 task_manager_current_task;
 void func_00102350_x1325(Task2*) asm("TASK__exec");
 void func_001025f8_m(Mgr2*, Task2*) asm("TASK_MANAGER__removeTask");
 static inline Task2* Next2(Mgr2* m, Task2* t, u32 mask, u32 val)
@@ -304,11 +304,11 @@ void TASK_MANAGER__execTasks(Mgr2* m, u32 mask, u32 val)
     Task2* t = Next2(m, 0, mask, val);
     while (t) {
         m->it = Next2(m, t, mask, val);
-        Task2* saved = D_0032b940.p;
-        D_0032b940.p = t;
+        Task2* saved = task_manager_current_task.p;
+        task_manager_current_task.p = t;
         m->cur = t;
         func_00102350_x1325(t);
-        D_0032b940.p = saved;
+        task_manager_current_task.p = saved;
         m->cur = 0;
         if (!t->state) func_001025f8_m(m, t);
         Task2* n = m->it;

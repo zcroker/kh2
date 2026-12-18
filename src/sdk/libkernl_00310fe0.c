@@ -98,14 +98,14 @@ int kputs(int a)
 }
 
 /* ---- 0x311218 */
-extern int D_00367470;
+extern int tlb_refill_handler;
 extern void func_003052d0(int, void *);
 extern void func_003052e0(int, void *);
 extern void func_00311740(void);
 extern void func_00311980(void);
 int tlb_refill_handler_install(int a)
 {
-    D_00367470 = a;
+    tlb_refill_handler = a;
     func_003052d0(1, func_00311740);
     func_003052d0(2, func_00311740);
     func_003052d0(3, func_00311740);

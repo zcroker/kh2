@@ -128,7 +128,7 @@ struct S19ef90 { u8 a; u8 b; u8 c; u8 pad; s16 x; s16 y; s16 z; };
 struct T19ef90 { s32 type; S19ef90 s; s32 w; };
 union U19ef90 { s16 h; u16 uh; s32 i; };
 struct Src19ef90 { s16 type; s16 field_2; s16 field_4; s16 field_6; s16 field_8; s16 field_a; };  // 12-byte jump record
-S19ef90 func_00199718(s32, s32) asm("func_00199718");
+S19ef90 area_jump_target_build(s32, s32) asm("area_jump_target_build");
 // Fills a script place/target description `d` from raw data `s` by its kind: kind 4
 // takes one id, kind 1 three ids, kind 2 looks up the place, kinds 0 and 6 take nothing.
 void script_place_desc_fill(T19ef90* d, u8* s) asm("script_place_desc_fill");
@@ -148,7 +148,7 @@ void script_place_desc_fill(T19ef90* d, u8* s) {
         d->s.x = -1;
         break;
     case 2:
-        d->s = func_00199718(((Src19ef90*)s)->field_8, ((Src19ef90*)s)->field_2);
+        d->s = area_jump_target_build(((Src19ef90*)s)->field_8, ((Src19ef90*)s)->field_2);
         d->s.c = s[6];
         break;
     case 0: case 6:
@@ -256,9 +256,9 @@ struct W1965dV3 { u16 x, y, z; };
 struct W1965dItem { u8 a, b, c; W1965dV3 v; };
 struct W1965dSrc { s32 type; W1965dItem it; };
 static inline void W1965dv3set(W1965dV3* p, s32 v) { p->x = v; p->y = v; p->z = v; }
-extern W1965dItem D_0032bb00 asm("D_0032bb00");
+extern W1965dItem unit_group_map_jump_dest asm("unit_group_map_jump_dest");
 s32 func_00181500(s32) asm("func_00181500");
-W1965dItem func_00199718(s32, s32) asm("func_00199718");
+W1965dItem area_jump_target_build(s32, s32) asm("area_jump_target_build");
 // Finds the jump area (where a jump action leads) for the given source: checks the jump
 // type ids and fills `out` with the target position. Returns nonzero if one is found.
 s32 YS__JUMPER__get_jump_area(W1965dSrc* s, W1965dItem* out) asm("YS__JUMPER__get_jump_area");
@@ -270,7 +270,7 @@ s32 YS__JUMPER__get_jump_area(W1965dSrc* s, W1965dItem* out)
         *out = s->it;
         break;
     case 3:
-        *out = D_0032bb00;
+        *out = unit_group_map_jump_dest;
         break;
     case 4:
         if (func_00181500(0x1071) && !func_00181500(0x1072)
@@ -283,7 +283,7 @@ s32 YS__JUMPER__get_jump_area(W1965dSrc* s, W1965dItem* out)
         }
         if (func_00181500(0x8cd)) goto fail;
         if (func_00181500(0x3834) || func_00181500(0x1c1c)) {
-            *out = func_00199718(64, 18);
+            *out = area_jump_target_build(64, 18);
             break;
         }
         goto fail;
@@ -294,7 +294,7 @@ s32 YS__JUMPER__get_jump_area(W1965dSrc* s, W1965dItem* out)
     if (!func_00181500(0x86e)) goto done;
     if (!func_00181500(0x86f)) goto done;
     if (!func_00181500(0x870)) goto done;
-    if (func_00181500(0x871)) *out = func_00199718(122, 2);
+    if (func_00181500(0x871)) *out = area_jump_target_build(122, 2);
 done:
     return 1;
 fail:

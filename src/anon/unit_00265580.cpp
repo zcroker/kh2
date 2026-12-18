@@ -856,7 +856,7 @@ u32 cmstat_ansem_report_mask(void) {
 
 // 00266c70 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00266c70 {
-u32 func_00281340(u32, u32, u32, u32) asm("_Z13func_00281340jjjj");
+u32 party_member_has_item_stock(u32, u32, u32, u32) asm("_Z27party_member_has_item_stockjjjj");
 /*TARGET 00266c70*/
 // 0x002631d8: definition moved into src/anon/unit_0025f6b8.cpp
 
@@ -866,7 +866,7 @@ u32 func_00266c70(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00266c70jjjj");
 u32 func_00266c70(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r4 = (u32)((s32)0u + (1));
-    u32 (*fp_call4_00281340)(u32, u32, u32, u32) = func_00281340;
+    u32 (*fp_call4_00281340)(u32, u32, u32, u32) = party_member_has_item_stock;
     r2 = fp_call4_00281340(r4, r5, r6, r7);
     return r2;
 }
@@ -880,7 +880,7 @@ union U266c90 { T266c90* p; u32 i; u16 h; u8 b; };
 extern U266c90 cm_stat_work asm("cm_stat_work");
 extern s32 D_0035f010_x8910 asm("cm_top_party_info");
 s32 func_00281100_x8911(s32) asm("func_00281100");
-s32 func_00281340(s32) asm("func_00281340");
+s32 party_member_has_item_stock(s32) asm("party_member_has_item_stock");
 s8 cmstat_ansem_report_mask() asm("cmstat_ansem_report_mask");
 // Builds the camp menu Status page top selector entries from the available pages (Ansem
 // reports and others).
@@ -895,7 +895,7 @@ void Tz__CmStat__GetTopSelector() {
     for (i = 1; i < n; i++) cm_stat_work.p->flags |= 1 << (i + 6);
     for (i = 0; i < 7; i++) {
         if (i == 0 || i == 6) continue;
-        if (!func_00281340(i)) continue;
+        if (!party_member_has_item_stock(i)) continue;
         n = -1;
         switch (i) {
         case 1: n = 1; break;

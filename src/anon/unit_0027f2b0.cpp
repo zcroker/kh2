@@ -267,7 +267,7 @@ void Tz__MenuUtil__CreateLay(u32, u32, u32, u32, u32, s32, u32, u32, u32) asm("T
 void Tz__Layout__SetImageCache(u32) asm("Tz__Layout__SetImageCache");
 void Tz__GumiPause__GetAdviceInfo() asm("Tz__GumiPause__GetAdviceInfo");
 void func_00287bd0(u32, u32) asm("func_00287bd0");
-void func_0027f4a8() asm("func_0027f4a8");
+void gumi_game_over_build_menu() asm("gumi_game_over_build_menu");
 // Sets up the Gummi Ship pause top page: creates its layout, caches its images and gets the advice text.
 /*TARGET 0027f370*/
 void GumiPause::SetupTop() {
@@ -275,7 +275,7 @@ void GumiPause::SetupTop() {
     Tz__Layout__SetImageCache(gumi_game_over_layout);
     Tz__GumiPause__GetAdviceInfo();
     func_00287bd0(0, 0);
-    func_0027f4a8();
+    gumi_game_over_build_menu();
 }
 }  // Tz
 
@@ -353,9 +353,9 @@ void Tz__Select__SetCurrent(void*, s32, s32, s32, s32) asm("Tz__Select__SetCurre
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 /*TARGET 0027f4a8*/
 // Builds the menu window and its 9 rows, then the per-row sub-items.
-void func_0027f4a8(void) asm("func_0027f4a8");
+void gumi_game_over_build_menu(void) asm("gumi_game_over_build_menu");
 // Builds the menu window and its 9 rows, then the per-row sub-items.
-void func_0027f4a8(void) {
+void gumi_game_over_build_menu(void) {
     u16 a[2][4];
     s32 i, j;
     func_0028d8c0(D_0035f258, 30003, 1, 0, gumi_game_over_layout, 1, -1, 0);
@@ -1653,8 +1653,8 @@ u32 Tz__PartyInfo__isIllegalWorld(...) asm("Tz__PartyInfo__isIllegalWorld");
 // Returns 1 if the party member has the item from func_001a36e0 in stock (always 0 in
 // restricted worlds).
 /*TARGET 00281340*/
-u32 func_00281340(u32 a0) asm("_Z13func_00281340j");
-u32 func_00281340(u32 a0) {
+u32 party_member_has_item_stock(u32 a0) asm("_Z27party_member_has_item_stockj");
+u32 party_member_has_item_stock(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
     r16 = r4;
     r2 = ((u32(*)(u32))Tz__PartyInfo__isIllegalWorld)(r4);
@@ -1686,14 +1686,14 @@ u32 PartyInfo::isDoubleWeaponForm(s32 index) {
 
 // 002813b8 (was src/tz/ui_accessors.cpp)
 namespace Tz { // method 002813b8
-u32 func_00281340(...) asm("func_00281340");
+u32 party_member_has_item_stock(...) asm("party_member_has_item_stock");
 // Returns a bit mask of the drive forms the player owns (forms 1 to 6).
 /*TARGET 002813b8*/
 u32 PartyInfo::GetAllHaveForm() {
     u32 mask = 0;
     for (s32 i = 0; i < 7; i++) {
         if (i != 0) {
-            if (func_00281340((u32)i) != 0) {
+            if (party_member_has_item_stock((u32)i) != 0) {
                 mask |= (1u << (u32)i);
             }
         }
@@ -1817,7 +1817,7 @@ extern u8* dk_obj2d_heap asm("dk_obj2d_heap");
 #define SYS ((W1825Sys*)dk_obj2d_heap)
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8* D_0035f288 asm("D_0035f288");
-extern u8* D_0035f28c asm("D_0035f28c");
+extern u8* cm_item_help_sprite asm("cm_item_help_sprite");
 extern u8* item_pic_draw_sprite asm("item_pic_draw_sprite");
 extern u8* item_pic_draw_image asm("item_pic_draw_image");
 extern s16 help_mess_current_id asm("help_mess_current_id");
@@ -1847,7 +1847,7 @@ void Tz__ItemPicDraw__Init(void)
 {
     u8* a; u8* c;
     D_0035f288 = w1825_mk();
-    D_0035f28c = D_0035f288;
+    cm_item_help_sprite = D_0035f288;
     item_pic_draw_sprite = w1825_mk();
     c = func_001063c0(416, func_00103570());
     func_002361a0(c);
@@ -1924,7 +1924,7 @@ extern s32 D_0035f278 asm("D_0035f278");
 extern s32 D_0035f27c asm("D_0035f27c");
 extern s32 D_0035f284 asm("D_0035f284");
 extern s32 D_0035f288 asm("D_0035f288");
-extern s32 D_0035f28c asm("D_0035f28c");
+extern s32 cm_item_help_sprite asm("cm_item_help_sprite");
 extern u8 D_0035f299 asm("D_0035f299");
 extern u16 D_0035f2a0[3] asm("D_0035f2a0");
 extern u16 D_0035f2a8[2] asm("D_0035f2a8");
@@ -1941,10 +1941,10 @@ void Tz__ItemPicDraw__SetData(s32 a, s32 b, s32 c, s32 d, s32 e, u16* f, u16* g)
     D_0035f284 = d;
     D_0035f274 = e;
     if (f) {
-        D_0035f28c = D_0035f288;
+        cm_item_help_sprite = D_0035f288;
         D_0035f299 = 1;
     } else {
-        D_0035f28c = 0;
+        cm_item_help_sprite = 0;
         D_0035f299 = 0;
     }
     for (s32 i = 0; i < 3; i++) D_0035f2a0[i] = f ? f[i] : 0xffff;
@@ -1977,7 +1977,7 @@ extern s32 D_0035f274 asm("D_0035f274");
 extern s32 D_0035f278 asm("D_0035f278");
 extern s32 D_0035f27c asm("D_0035f27c");
 extern s32 D_0035f284 asm("D_0035f284");
-extern s32 D_0035f28c asm("D_0035f28c");
+extern s32 cm_item_help_sprite asm("cm_item_help_sprite");
 extern u8* item_pic_draw_sprite asm("item_pic_draw_sprite");
 extern u8* item_pic_draw_image asm("item_pic_draw_image");
 extern s16 D_0035f2a0[3] asm("D_0035f2a0");
@@ -1993,17 +1993,17 @@ void Tz__ItemPicDraw__Create(s32 arg0) {
         (*(VFn_w2050b*)(*(u8**)item_pic_draw_sprite + 0x14))(item_pic_draw_sprite);
         return;
     }
-    if (D_0035f274 == 0 && dk_obj2d_is_registered(D_0035f28c) == 0) {
-        func_0028d8c0(D_0035f28c, D_0035f270, D_0035f278, D_0035f27c, D_0035f284, D_0035f2a0[0], D_0035f2a0[2], 0);
+    if (D_0035f274 == 0 && dk_obj2d_is_registered(cm_item_help_sprite) == 0) {
+        func_0028d8c0(cm_item_help_sprite, D_0035f270, D_0035f278, D_0035f27c, D_0035f284, D_0035f2a0[0], D_0035f2a0[2], 0);
     }
     s32 r = func_001b1e70();
     YI__IMAGE__Init(item_pic_draw_image, Tz__UnitLoad__GetAddr(arg0));
     item_pic_draw_image[0x190] = 1;
     dk__Sprite__create(item_pic_draw_sprite, D_0035f270, r, item_pic_draw_image, D_0035f2a8[0], 0);
     if (D_0035f274 == 0) {
-        n = func_0023aa98(D_0035f28c + 0x18);
+        n = func_0023aa98(cm_item_help_sprite + 0x18);
         u8* p = item_pic_draw_sprite;
-        ((DkSprite*)p)->parent = D_0035f28c;
+        ((DkSprite*)p)->parent = cm_item_help_sprite;
         dk__Obj2D__DoubleSuicideOn(p);
         if (((DkSprite*)p)->parent != 0) {
             ((DkSprite*)p)->parent_seq = 0;
@@ -2038,7 +2038,7 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 // Tz::CmItem::FadeOutHelp
 extern u8 D_0035f299 asm("D_0035f299");
 extern u32 D_0035f274 asm("D_0035f274");
-extern u8* D_0035f28c asm("D_0035f28c");
+extern u8* cm_item_help_sprite asm("cm_item_help_sprite");
 extern u8* item_pic_draw_sprite asm("item_pic_draw_sprite");
 extern s16 D_0035f2a2 asm("D_0035f2a2");
 extern s16 D_0035f2aa asm("D_0035f2aa");
@@ -2051,8 +2051,8 @@ void CmItem_FadeOutHelp(void) asm("_ZN2Tz6CmItem11FadeOutHelpEv");
 void CmItem_FadeOutHelp(void) asm("_ZN2Tz6CmItem11FadeOutHelpEv");
 void CmItem_FadeOutHelp(void)
 {
-    if (D_0035f299 && !D_0035f274 && dk_obj2d_is_registered(D_0035f28c) && ((DkSprite*)D_0035f28c)->anim != D_0035f2a2) {
-        func_0028dac8(D_0035f28c, D_0035f2a2);
+    if (D_0035f299 && !D_0035f274 && dk_obj2d_is_registered(cm_item_help_sprite) && ((DkSprite*)cm_item_help_sprite)->anim != D_0035f2a2) {
+        func_0028dac8(cm_item_help_sprite, D_0035f2a2);
         help_mess_current_id = -1;
     }
     if (func_00281c30() && ((DkSprite*)item_pic_draw_sprite)->anim != D_0035f2aa) {
@@ -2065,7 +2065,7 @@ void CmItem_FadeOutHelp(void)
 // 00281be0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00281be0 {
 extern u32 D_0035f274 asm("D_0035f274");
-extern u32 D_0035f28c asm("D_0035f28c");
+extern u32 cm_item_help_sprite asm("cm_item_help_sprite");
 extern u8  D_0035f299 asm("D_0035f299");
 u32 func_00281c30(...) asm("func_00281c30");
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
@@ -2076,7 +2076,7 @@ u32 cmitem_is_exist_help() {
     u32 result = 0u;
     if (*(u32*)(u32)&D_0035f274 == 0u) {
         if (*(u8*)(u32)&D_0035f299 != 0u) {
-            result = dk_obj2d_is_registered((void*)(*(u32*)(u32)&D_0035f28c));
+            result = dk_obj2d_is_registered((void*)(*(u32*)(u32)&cm_item_help_sprite));
         }
     }
     if (result == 0u) {
@@ -2107,7 +2107,7 @@ typedef void (*VFn)(void*);
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 extern u32 D_0035f274 asm("D_0035f274");
 extern u8 D_0035f299 asm("D_0035f299");
-extern void* D_0035f28c asm("D_0035f28c");
+extern void* cm_item_help_sprite asm("cm_item_help_sprite");
 extern void* item_pic_draw_sprite asm("item_pic_draw_sprite");
 extern s16 help_mess_current_id asm("help_mess_current_id");
 extern u32 itempicdraw_load_wait asm("itempicdraw_load_wait");
@@ -2119,7 +2119,7 @@ void cmItemLeavePopup(void) asm("_ZN2Tz6CmItem10LeavePopupEv");
 void cmItemLeavePopup(void)
 {
     if (!D_0035f274 && D_0035f299) {
-        if (dk_obj2d_is_registered(D_0035f28c)) (*(VFn*)(*(u8**)D_0035f28c + 20))(D_0035f28c);
+        if (dk_obj2d_is_registered(cm_item_help_sprite)) (*(VFn*)(*(u8**)cm_item_help_sprite + 20))(cm_item_help_sprite);
     }
     if (dk_obj2d_is_registered(item_pic_draw_sprite)) (*(VFn*)(*(u8**)item_pic_draw_sprite + 20))(item_pic_draw_sprite);
     help_mess_current_id = -1;

@@ -328,7 +328,7 @@ void ys_window_tail_next_frame(u8* winTail) {
 
 namespace w89 {
 struct W108 { u8 on; u8 b1; u8 mode : 8; };
-extern f32 D_00350a58[4] asm("D_00350a58");
+extern f32 ys_window_tail_x_ratios[4] asm("ys_window_tail_x_ratios");
 void YI__SEQUENCE__Control(u8*) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Draw(u8*) asm("YI__SEQUENCE__Draw");
 // Positions a child widget relative to (x, y) using the alignment mode.
@@ -337,7 +337,7 @@ void ys_window_tail_draw(W108* o, s32 x, s32 y, s32 w, s32 h) {
     if (!o->on) return;
     if (o->mode < 4) y -= h / 2;
     else y += h / 2;
-    x += (s32)(w * D_00350a58[o->mode & 3]);
+    x += (s32)(w * ys_window_tail_x_ratios[o->mode & 3]);
     YiSequence* p = &((YsWinTail*)o)->seq;
     YI__SEQUENCE__Control((u8*)p);
     p->x = x;

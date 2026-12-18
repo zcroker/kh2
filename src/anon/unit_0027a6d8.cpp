@@ -170,7 +170,7 @@ u32 cmability_sel_anim_matches() {
     u32 mode = func_00287bc0();
     if (mode != 16) {
         u32 i = Tz__CmAbility__Cur2AbiltyType();  // check_state16_then_loop
-        s1 = D_00373e30[i * 3 + 2];
+        s1 = cm_ability_type_table[i * 3 + 2];
     }
 
     if (dk_obj2d_is_registered(sprite) == 0) {
@@ -188,7 +188,7 @@ s32 Tz_MenuBase_GetMode(void) asm("_ZN2Tz8MenuBase7GetModeEv");
 s32 Tz__CmAbility__Cur2AbiltyType(void) asm("Tz__CmAbility__Cur2AbiltyType");
 void Tz_Select_SetSequence(u8*, s32) asm("_ZN2Tz6Select11SetSequenceEz");
 typedef struct SeqEntry3687 { s16 a, b, seq; } SeqEntry3687;
-extern SeqEntry3687 D_00373e30[] asm("D_00373e30");
+extern SeqEntry3687 cm_ability_type_table[] asm("cm_ability_type_table");
 /*TARGET 0027aa10*/
 void cmability_set_list_sequence(void) asm("cmability_set_list_sequence");
 /* Refreshes the menu list buffer and starts its selection sequence (231 in mode 16, else
@@ -199,7 +199,7 @@ void cmability_set_list_sequence(void) {
     s32 n;
     dk_obj2d_is_registered(p);
     if (Tz_MenuBase_GetMode() == 16) n = 231;
-    else n = D_00373e30[Tz__CmAbility__Cur2AbiltyType()].seq;
+    else n = cm_ability_type_table[Tz__CmAbility__Cur2AbiltyType()].seq;
     Tz_Select_SetSequence(p, n);
 }
 }  // namespace n0027aa10
@@ -291,14 +291,14 @@ void func_0028dac8(s32, s32) asm("func_0028dac8");
 extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 struct E6 { s16 a; s16 b; s16 c; };
-extern E6 D_00373e30[] asm("D_00373e30");
+extern E6 cm_ability_type_table[] asm("cm_ability_type_table");
 // Ability menu: fades out the ability list, its scroll bar and list cursor.
 /*TARGET 0027ac38*/
 void Tz__CmAbility__FadeOutAbilityList(void) asm("Tz__CmAbility__FadeOutAbilityList");
 void Tz__CmAbility__FadeOutAbilityList(void) {
     s32 p = func_00257770();
     if ((u32)(func_00287bc0() - 0x11) >= 3) return;
-    func_0028dac8(p, D_00373e30[Tz__CmAbility__Cur2AbiltyType()].b);
+    func_0028dac8(p, cm_ability_type_table[Tz__CmAbility__Cur2AbiltyType()].b);
     if (func_0028be58(camp_menu_scroll_bar)) func_0028bdb8(camp_menu_scroll_bar);
     if (!func_0028acc8(camp_menu_list_sel)) return;
     if (func_0028acb8(camp_menu_list_sel)) return;
@@ -1441,7 +1441,7 @@ extern const u32 R_00373dfc[1] asm("D_00373dfc") __attribute__((aligned(4))) = {
 extern const u32 R_00373e00[1] asm("D_00373e00") __attribute__((aligned(4))) = { 0x31 };
 extern const u32 R_00373e04[9] asm("D_00373e04") __attribute__((aligned(4))) = { 0xbb8b, 0xbb8c, 0x0, 0x8b0089, 0x96008f, 0xfc00f8, 0x1090106, 0x1160114, 0x11b0118 };
 extern const u32 R_00373e28[2] asm("D_00373e28") __attribute__((aligned(4))) = { 0xb2efb2ee, 0xb2edb2f0 };
-extern const u32 R_00373e30[8] asm("D_00373e30") __attribute__((aligned(4))) = { 0x9b0099, 0xab009a, 0xac00ad, 0xb600b4, 0xcf00b5, 0xd000d1, 0xb300a1, 0xd800bc };
+extern const u32 R_00373e30[8] asm("cm_ability_type_table") __attribute__((aligned(4))) = { 0x9b0099, 0xab009a, 0xac00ad, 0xb600b4, 0xcf00b5, 0xd000d1, 0xb300a1, 0xd800bc };
 extern const u32 R_00373e50[4] asm("D_00373e50") __attribute__((aligned(4))) = { 0xaf009d, 0xd300b8, 0xae009c, 0xd200b7 };
 extern const u32 R_00373e60[2] asm("D_00373e60") __attribute__((aligned(4))) = { 0xb627b629, 0x0 };
 extern const u32 R_00373e68[2] asm("D_00373e68") __attribute__((aligned(4))) = { 0xb628b62a, 0x0 };

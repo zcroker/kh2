@@ -27,7 +27,7 @@ struct E_w271 { u8 a[8]; u8 b[8]; s8 c; u8 pad; u16 h; u8 rest[16]; };
 extern void* hbte_sel asm("hbte_sel");
 extern u32 hbte_layout asm("hbte_layout");
 extern void* hbte_help_msg asm("hbte_help_msg");
-extern E_w271 D_003720a0[] asm("D_003720a0");
+extern E_w271 hbte_sel_options[] asm("hbte_sel_options");
 void Tz__Select__SetItem(void*, s32, s32, s32, u32, u32, E_w271*, void*) asm("Tz__Select__SetItem");
 u8* func_002891b8(void*, s32) asm("func_002891b8");
 u32 func_0023aa78(void*) asm("func_0023aa78");
@@ -48,8 +48,8 @@ void Tz__HBTE__SetupSel(void) {
     s32 sel = 0;
     s32 i;
     for (i = 0; i < 2; i++) {
-        if (D_003720a0[i].c) sel = i;
-        Tz__Select__SetItem(hbte_sel, i, 0, 0, hbte_layout, D_003720a0[i].h, &D_003720a0[i], D_003720a0[i].b);
+        if (hbte_sel_options[i].c) sel = i;
+        Tz__Select__SetItem(hbte_sel, i, 0, 0, hbte_layout, hbte_sel_options[i].h, &hbte_sel_options[i], hbte_sel_options[i].b);
         u8* v = func_002891b8(hbte_sel, i);
         Tz__Select__SetExOffset(hbte_sel, i, func_0023aa78(v + 24), 0);
         u32 s = func_0023aa98(v + 24);
@@ -58,7 +58,7 @@ void Tz__HBTE__SetupSel(void) {
         func_001395f8(v);
     }
     Tz__Select__SetCurrent(hbte_sel, sel, 1, 0, 2);
-    func_002b4388(hbte_help_msg, &D_003720a0[sel], 0);
+    func_002b4388(hbte_help_msg, &hbte_sel_options[sel], 0);
 }
 }  // namespace n0024ba58
 
@@ -426,7 +426,7 @@ extern W268E6 D_00371ff0[] asm("D_00371ff0");
 extern void* hbte_item_info_layout asm("hbte_item_info_layout");
 extern void* hbte_help_msg asm("hbte_help_msg");
 extern W268E36 D_00372030[] asm("D_00372030");
-extern W268E36 D_003720a0[] asm("D_003720a0");
+extern W268E36 hbte_sel_options[] asm("hbte_sel_options");
 // HBTE menu selector draw: when the cursor moves, redraws the highlight, updates the
 // item info and seen mark, moves the cursor and shows the help text.
 /*TARGET 0024c420*/
@@ -444,7 +444,7 @@ void Tz__HBTE__DrawSelector(void* a0, s32 a1, s32 a2)
         hbte_mark_current_seen();
     }
     if (Tz__MenuCursor__isExist(a2)) Tz__MenuCursor__SetParent(a2, func_002891d0(a0));
-    func_002b4388(hbte_help_msg, a1 == 0 ? &D_00372030[cur] : &D_003720a0[cur], 0);
+    func_002b4388(hbte_help_msg, a1 == 0 ? &D_00372030[cur] : &hbte_sel_options[cur], 0);
 }
 }  // namespace n0024c420
 
@@ -522,7 +522,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 // 0x00244c30: definition moved into src/anon/unit_00242478.cpp
 
-extern s8 D_0035edc5 asm("D_0035edc5");
+extern s8 hbte_new_mark_bits asm("hbte_new_mark_bits");
 extern u8* hbte_new_marks asm("hbte_new_marks");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 hbte_top_sel asm("hbte_top_sel");
@@ -544,14 +544,14 @@ void hbte_mark_current_seen(void) asm("hbte_mark_current_seen");
 void Tz__HBTE__CreateNewMark(void) asm("Tz__HBTE__CreateNewMark");
 void Tz__HBTE__CreateNewMark(void)
 {
-    if (!D_0035edc5) return;
+    if (!hbte_new_mark_bits) return;
     if (dk_obj2d_is_registered(hbte_new_marks)) return;
     s32 id = tz_menu_priority + 1;
     s32 n = func_0028afa8(hbte_top_sel);
     for (s32 i = 0; i < n; i++) {
         u8* o = func_002891b8(hbte_top_sel, i);
         u8* a = o + 24;
-        if ((u8)((D_0035edc5 >> i) & 1)) {
+        if ((u8)((hbte_new_mark_bits >> i) & 1)) {
             func_0028d8c0_111552(hbte_new_marks + i * 408, id, 0, 0, hbte_layout, 38, -1, 0);
             func_0028dcc0_111552(hbte_new_marks + i * 408, o);
             func_00139648(hbte_new_marks + i * 408);
@@ -589,7 +589,7 @@ void hbte_leave_new_marks(void) {
 // 0024c898 (was src/anon/batch_wcx.cpp)
 namespace n0024c898 {
 extern u8* hbte_top_sel asm("hbte_top_sel");
-extern s8 D_0035edc5 asm("D_0035edc5");
+extern s8 hbte_new_mark_bits asm("hbte_new_mark_bits");
 extern u8* hbte_new_marks asm("hbte_new_marks");
 s32 func_002891e8(u8*) asm("func_002891e8");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
@@ -602,7 +602,7 @@ void hbte_mark_current_seen(void) asm("hbte_mark_current_seen");
 void hbte_mark_current_seen(void)
 {
     s32 i = func_002891e8(hbte_top_sel);
-    if (!((D_0035edc5 >> i) & 1)) return;
+    if (!((hbte_new_mark_bits >> i) & 1)) return;
     if (dk_obj2d_is_registered(hbte_new_marks + i * 408)) {
         u8* o = hbte_new_marks + i * 408;
         if (((DkSprite*)o)->anim != 37) func_00138c10(o, 37);
@@ -650,7 +650,7 @@ void TASK_MANAGER__create_thread(u32, s32, s32, u32*, s32) asm("TASK_MANAGER__cr
 extern u8* ttpt_help_msg asm("ttpt_help_msg");
 extern u8 D_0035edf0 asm("D_0035edf0");
 extern u8* ttpt_new_marks asm("ttpt_new_marks");
-extern u8 D_0035edfc asm("D_0035edfc");
+extern u8 ttpt_new_mark_bits asm("ttpt_new_mark_bits");
 // Initialises the TTPT menu: counts its items, allocates the selection list and help
 // text object, creates the task and clears the work area.
 /*TARGET 0024c950*/
@@ -711,7 +711,7 @@ void Tz__TTPT__Init(void) {
         } while (i != -1);
     }
     *fa = arr;
-    D_0035edfc = 0;
+    ttpt_new_mark_bits = 0;
     Tz__MenuCursor__SetPri(30026, -1);
     TASK_MANAGER__create_thread(((U250TaskInfo*)func_00103eb0())->heap, 0, 2000, &D_0024cda8, 4096);
 }

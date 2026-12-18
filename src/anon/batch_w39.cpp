@@ -47,7 +47,7 @@ void kn__VU1Draw__shadowTextureSoft(int n);  // 0010ab08: moved to src/anon/unit
 // --- 0014ba20
 // Constructor: base ctor, vtable, then two GS register packets.
 extern u64 D_0036b0d8;
-extern void* D_00349da8[];
+extern void* dk_rect_scis_vtable[];
 void dk__RectBase__createPacket(u8*);
 void rectscis_create_packet(u8* p);  // 0x0014ba20: definition moved into src/anon/unit_0014b838.cpp
 
@@ -107,7 +107,7 @@ void YS__trap_bg_get_normal(void* p);  // 0x00173348: definition moved into src/
 struct S188 { u32 a; u32 b; u32 c; };
 extern S188 ys_act_shout_list[];
 extern u32 D_01c60bc0;
-extern u32 D_00351214;
+extern u32 ys_task_manager;
 void YS__ACT__ExecTask(void);
 // 00188670: moved to src/anon/unit_00188550.cpp
 void YS__ACT__Init(void);

@@ -153,8 +153,8 @@ extern u8 D_0035f05c asm("D_0035f05c");
 // state, sets the cursor priority and creates the party info, item and new-flag work
 // objects.
 /*TARGET 00253ba8*/
-void func_00253ba8(void) asm("func_00253ba8");
-void func_00253ba8(void) {
+void camp_menu_top_open(void) asm("camp_menu_top_open");
+void camp_menu_top_open(void) {
     func_00177710();
     func_001a3710();
     func_00287b18(38, 3);
@@ -474,14 +474,14 @@ void ExitPartyImpl_4020(void) {
 // 00254508 (was unwritten gap)
 namespace n00254508 {
 extern u8 D_0035f05b asm("D_0035f05b");
-void func_00253ba8(void) asm("func_00253ba8");
+void camp_menu_top_open(void) asm("camp_menu_top_open");
 s32 func_0026d818(void) asm("func_0026d818");
 void func_00287bd0(s32, s32) asm("func_00287bd0");
 void func_00287cc0(s32) asm("func_00287cc0");
 // Opens the pause top menu in mode 20 or 21, depending on a menu check.
 void func_00254508(void) asm("func_00254508");
 void func_00254508(void) {
-    func_00253ba8();
+    camp_menu_top_open();
     func_00287bd0(func_0026d818() ? 21 : 20, 0);
     func_00287cc0(0);
     D_0035f05b = 0;
@@ -2917,7 +2917,7 @@ extern u8 D_0035f06a asm("D_0035f06a");
 extern s8 D_0035f06b asm("D_0035f06b");
 extern s16 D_0035f06c asm("D_0035f06c");
 extern s16 tz_pause_next_menu_id asm("tz_pause_next_menu_id");
-extern void* D_0035f074 asm("D_0035f074");
+extern void* pause_layfile asm("pause_layfile");
 extern void* pause_layout asm("pause_layout");
 extern void* pause_bg_sprite asm("pause_bg_sprite");
 extern void* pause_fade_sprite asm("pause_fade_sprite");
@@ -2937,7 +2937,7 @@ void func_002581b0(void) asm("func_002581b0");
 void func_002581b0(void) {
     pause_menu_active = 1;
     movie_sound_pause_request(1);
-    D_0035f074 = new (func_00103570()) Tz::LayFile;
+    pause_layfile = new (func_00103570()) Tz::LayFile;
     pause_layout = 0;
     pause_bg_sprite = mk();
     D_0035f06c = 9;

@@ -576,7 +576,7 @@ u32 YS__NPC__static_init(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0018c898: defini
 
 u32 func_0018f1e0(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0018f1e0: definition moved into src/anon/unit_0018f140.cpp
 
-u32 func_00190908(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00190908: definition moved into src/anon/unit_001900d0.cpp
+u32 target_record_set_from_target(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00190908: definition moved into src/anon/unit_001900d0.cpp
 
 u32 YS__TARGET__static_init(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00191738: definition moved into src/anon/unit_001900d0.cpp
 
@@ -864,7 +864,7 @@ u32 func_002bc458(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bc458: definition mo
 
 u32 se_cpp_global_ctor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bc938: definition moved into src/anon/unit_002bb8b0.cpp
 
-u32 func_002bc990(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bc990: definition moved into src/anon/unit_002bc978.cpp
+u32 offset_table_get_u16_any(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bc990: definition moved into src/anon/unit_002bc978.cpp
 
 u32 sound_get_bgm_wave_filename_from_header(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x002bd2f0: definition moved into src/anon/unit_002bc978.cpp
 
