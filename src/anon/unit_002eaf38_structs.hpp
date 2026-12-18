@@ -1,8 +1,7 @@
 /*
- * System overview (header): YS::OBJ (the player riding the skateboard) as seen through raw offsets
- *   in unit_002eaf38.cpp. Only fields this unit touches are named; everything else is padding.
- * Used by: src/anon/unit_002eaf38.cpp.
- * Types: TsSkateAction, TsSkateObj.
+ * Sora riding the skateboard (Ts::ACTION_SKATEBOARD). TsSkateObj is the player YS::OBJ as seen
+ * here, with its current action object and unit group id; the action object has an id compared on
+ * action changes and is called through its vtable. Used by unit_002eaf38.cpp.
  */
 #ifndef UNIT_002EAF38_STRUCTS_HPP
 #define UNIT_002EAF38_STRUCTS_HPP

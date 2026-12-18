@@ -1,8 +1,7 @@
 /*
- * System overview (header): Field layouts used by src/anon/unit_002c53c8.cpp (worldmap objects and
- *   worldmap::Player). Only the fields that file touches are named; the rest is padding.
- * Used by: src/anon/unit_002c53c8.cpp.
- * Types: WmExitTask, WmObj, WmTargetSrc, WmPlayer.
+ * World map objects and exits (dk::WM_OBJ, dk::WM_EXIT). The world map object is built on
+ * YS::STDOBJ; the task block of dk__WM_EXIT__jumpGumiMenu carries the Gummi battle stage number.
+ * Used by unit_002c53c8.cpp.
  */
 // Field layouts used by src/anon/unit_002c53c8.cpp (worldmap objects and worldmap::Player).
 // Only the fields that file touches are named; the rest is padding.

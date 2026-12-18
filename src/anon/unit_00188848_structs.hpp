@@ -1,8 +1,7 @@
 /*
- * System overview (header): YS::PARTRAM, YS::SAVERAM_BATTLE and the object fields YS::ANMATR
- *   touches (unit_00188848.cpp).
- * Used by: src/anon/unit_00188848.cpp.
- * Types: YsPartRam, YsAnmFlags, YsAnmObj, YsAnmatr, E18a, E18b, E18c, E18d, Obj18.
+ * Battle save data. YS::PARTRAM (0x114 bytes, 13 of them at the start of YS::SAVERAM_BATTLE) is
+ * one party member's saved battle state: level, item slots and recharge tables. Also the object
+ * fields that YS::ANMATR touches. Used by unit_00188848.cpp.
  */
 #pragma once
 // YS::PARTRAM, YS::SAVERAM_BATTLE and the object fields YS::ANMATR touches (unit_00188848.cpp).

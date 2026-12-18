@@ -1,7 +1,7 @@
 /*
- * System overview (header): Struct views used by unit_002982f0.cpp (Tz::JmAlbum).
- * Used by: src/anon/unit_002982f0.cpp.
- * Types: JmAlbumEntry, JmNewInfoWork.
+ * The Album page of Jiminy's Journal (Tz::JmAlbum). An album entry has the message ids of the
+ * screen text and the first list row; the Tz::JmNewInfo work holds the album "seen" bits per
+ * world. Used by unit_002982f0.cpp.
  */
 #ifndef UNIT_002982F0_STRUCTS_HPP
 #define UNIT_002982F0_STRUCTS_HPP

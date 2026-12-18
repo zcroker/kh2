@@ -1,9 +1,7 @@
 /*
- * System overview (header): worldmap::Camera / worldmap::ObjCamera (vtables worldmap_camera_vtable,
- *   worldmap_obj_camera_vtable), as written by worldmap__Camera__initialize and worldmap__ObjCamera__ctor. Same
- *   layout as C6490 / W1636Cam.
- * Used by: src/anon/unit_002c6420.cpp.
- * Types: WmCameraWord, WmCamera.
+ * The world map cameras (worldmap::Camera and the object-following worldmap::ObjCamera), which
+ * share one layout: vtable, position and reference (look-at) vectors, a projection value and an
+ * easing time word. Used by unit_002c6420.cpp.
  */
 #pragma once
 #include "../common/types.h"

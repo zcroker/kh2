@@ -1,8 +1,6 @@
 /*
- * System overview (header): dk::Exp (0xb40 bytes): a dk::Sprite3D with up to 7 YI::SEQUENCE digits,
- *   as used by unit_0015b100.cpp.
- * Used by: src/anon/unit_0015b100.cpp.
- * Types: DkExpLayout.
+ * The EXP number display (dk::Exp, 0xb40 bytes): a dk::Sprite3D with up to seven YI::SEQUENCE
+ * digits, shown at a 3D position when enemies give experience. Used by unit_0015b100.cpp.
  */
 #pragma once
 // dk::Exp (0xb40 bytes): a dk::Sprite3D with up to 7 YI::SEQUENCE digits, as used by unit_0015b100.cpp.

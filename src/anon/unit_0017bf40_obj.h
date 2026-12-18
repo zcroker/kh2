@@ -1,8 +1,6 @@
 /*
- * System overview (header): Struct views used by unit_0017bf40.cpp (YS::COMMAND, YS::COMMAND_ELEM,
- *   YS::OBJ).
- * Used by: src/anon/unit_0017bf40.cpp.
- * Types: YsCommand17b, YsCommandElem17b, YsVec17b, YsObj17b.
+ * Commands (YS::COMMAND) and command elements (YS::COMMAND_ELEM). A command has an id, a kind
+ * copied from its element, a flag word and a 20-byte target queue. Used by unit_0017bf40.cpp.
  */
 #ifndef UNIT_0017BF40_OBJ_H
 #define UNIT_0017BF40_OBJ_H

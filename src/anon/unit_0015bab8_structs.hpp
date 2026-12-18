@@ -1,7 +1,7 @@
 /*
- * System overview (header): dk::Radar (0xbe0 bytes allocated) as used by unit_0015bab8.cpp.
- * Used by: src/anon/unit_0015bab8.cpp.
- * Types: DkRadarSprVt, DkRadarSpr, DkRadarMap, DkRadar.
+ * The radar (minimap) in the HUD. DkRadar is the dk::Radar object (0xbe0 bytes): the minimap
+ * image, its sprites (DkRadarSpr with vtable DkRadarSprVt, probably the rings and the player
+ * arrow) and the map record DkRadarMap. Used by unit_0015bab8.cpp.
  */
 #pragma once
 // dk::Radar (0xbe0 bytes allocated) as used by unit_0015bab8.cpp.

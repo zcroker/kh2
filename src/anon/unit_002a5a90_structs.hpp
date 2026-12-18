@@ -1,7 +1,7 @@
 /*
- * System overview (header): Struct views used by unit_002a5a90.cpp (Tz::JmBattle / Tz::JmSynthe).
- * Used by: src/anon/unit_002a5a90.cpp.
- * Types: JmEntryTable, JmVtbl, JmVObj.
+ * The battle report and synthesis pages of Jiminy's Journal (Tz::JmBattle, Tz::JmSynthe): the
+ * table of 8-byte battle record entries and the vtable of the objects freed when the synthesis
+ * page exits. Used by unit_002a5a90.cpp.
  */
 #ifndef UNIT_002A5A90_STRUCTS_HPP
 #define UNIT_002A5A90_STRUCTS_HPP

@@ -1,8 +1,6 @@
 /*
- * System overview (header): Ti::Tim2 as seen from its constructors in unit_002e5f70 (two quad
- *   blocks, then four words and a u64).
- * Used by: src/anon/unit_002e5f70.cpp.
- * Types: TiTim2, TiIntervalVoice.
+ * Ti::Tim2 (texture object with two quad blocks) and Ti::IntervalVoice, a queued node that plays a
+ * random voice from a table through its object's vtable. Used by unit_002e5f70.cpp.
  */
 #pragma once
 

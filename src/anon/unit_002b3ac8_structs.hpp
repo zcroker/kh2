@@ -1,7 +1,7 @@
 /*
- * System overview (header): Three sprite animation ids of one Tz::CmSLBase window.
- * Used by: src/anon/unit_002b3ac8.cpp.
- * Types: TzSLAnimSet, TzSLWork.
+ * The selector/list menu base of the camp menu (Tz::CmSLBase). Each window has three animation ids
+ * (open, close and loop); the work block (pointer at cm_sl_seq_num_tbl) points to the sets for the
+ * warning and list windows. Used by unit_002b3ac8.cpp.
  */
 #ifndef UNIT_002B3AC8_STRUCTS_HPP
 #define UNIT_002B3AC8_STRUCTS_HPP

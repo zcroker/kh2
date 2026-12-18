@@ -1,8 +1,8 @@
 /*
- * System overview (header): YS OBJ (game object; player, TRPLAYER). Only the fields used in
- *   unit_001ce6e8.cpp.
- * Used by: src/anon/unit_001ce6e8.cpp.
- * Types: YsObjParam, YsObj1ce6e8, LightCycle.
+ * The Light Cycle minigame in Space Paranoids. YsObj1ce6e8 is the light cycle player
+ * (YS::TRPLAYER), with the bike object it is attached to, the turn state and a sound sub-object;
+ * YsObjParam is its parameter block. LightCycle is the 60-byte YS::LIGHTCYCLE state at
+ * ys_lightcycle_instance. Used by unit_001ce6e8.cpp.
  */
 #ifndef UNIT_001CE6E8_STRUCTS_HPP
 #define UNIT_001CE6E8_STRUCTS_HPP

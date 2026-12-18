@@ -1,10 +1,7 @@
 /*
- * System overview (header): Memory layouts of the dk gauge objects (FACE, GAUGE_ENEMY,
- *   GAUGE_FRIEND, GAUGE_PLAYER) as unit_00153ea0.cpp sees them. Only the fields that file touches
- *   are named; the rest is padding.
- * Used by: src/anon/unit_00153ea0.cpp.
- * Types: DkGaugeOwner, DkFace, DkGaugeEnemy, DkGaugeParty, DkGaugeFriend, DkGaugePlayer,
- *   DkGaugeTask.
+ * The battle HUD gauges and face icons (dk::FACE, GAUGE_ENEMY, GAUGE_FRIEND, GAUGE_PLAYER): the
+ * owner object of a party gauge with its stats sheet, and the gauge objects themselves. Used by
+ * unit_00153ea0.cpp, unit_00157688.cpp and unit_002588e8.cpp.
  */
 #pragma once
 

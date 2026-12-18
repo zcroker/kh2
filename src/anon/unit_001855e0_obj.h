@@ -1,8 +1,7 @@
 /*
- * System overview (header): YS::WEAPON and YS::ENEMY fields used by unit_001855e0.cpp (offsets from
- *   the code; unknown parts are padding).
- * Used by: src/anon/unit_001855e0.cpp.
- * Types: YsWeaponInfo, YsWeapon570, YsWeapon, YsEnemy.
+ * Weapons (YS::WEAPON) and the enemy base class (YS::ENEMY). A weapon has a motion, a flag that
+ * turns on its trail (locus) effect and the party member that holds it; the object info record and
+ * an attached object are also viewed. Used by unit_001855e0.cpp and unit_001c2b58.cpp.
  */
 // YS::WEAPON and YS::ENEMY fields used by unit_001855e0.cpp (offsets from the code; unknown parts are padding).
 #ifndef UNIT_001855E0_OBJ_H

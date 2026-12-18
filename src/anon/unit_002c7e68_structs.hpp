@@ -1,9 +1,8 @@
 /*
- * System overview (header): dk::WM_LANDING_INFO (vtable dk_wm_landing_info_vtable, 0x1738 bytes:
- *   func_001050d8(5944) in start). Sprites (0x198 bytes each) sit at 0xc4, 0x740 and 0x8d8; see
- *   dk__WM_LANDING_INFO__dtor_base.
- * Used by: src/anon/unit_002c7e68.cpp.
- * Types: WmLandingInfo.
+ * The landing info window of the world map (dk::WM_LANDING_INFO, 0x1738 bytes): the window that
+ * describes a world before landing. The main struct has the vtable, a load-finished flag, an
+ * embedded layout object, the loaded file buffer, the world id passed to start, and three
+ * 0x198-byte sprites. Used by unit_002c7e68.cpp.
  */
 #pragma once
 #include "../common/types.h"

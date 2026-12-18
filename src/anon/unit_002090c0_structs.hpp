@@ -1,8 +1,7 @@
 /*
- * System overview (header): Data layouts used by src/anon/unit_002090c0.cpp (pppRyjMegaBirthModel
- *   work area).
- * Used by: src/anon/unit_002090c0.cpp.
- * Types: EmH.
+ * Work area of the pppRyjMegaBirthModel particle program (a model particle emitter in the effect
+ * scripts). EmH holds a cleared quadword and the particle buffers that the destructor frees with
+ * pppFree. Used by unit_002090c0.cpp.
  */
 #pragma once
 // Data layouts used by src/anon/unit_002090c0.cpp (pppRyjMegaBirthModel work area).

@@ -1,8 +1,6 @@
 /*
- * System overview (header): YS::PRIZEEFFECT object as seen by unit_001c7148.cpp (W1972Obj in that
- *   file is another view).
- * Used by: src/anon/unit_001c7148.cpp.
- * Types: YsPrizeEffect.
+ * The prize effect object (YS::PRIZEEFFECT), the flying orb or munny piece. Used by
+ * unit_001c7148.cpp and unit_001d7458.cpp.
  */
 #pragma once
 // YS::PRIZEEFFECT object as seen by unit_001c7148.cpp (W1972Obj in that file is another view).

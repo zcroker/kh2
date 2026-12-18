@@ -1,9 +1,7 @@
 /*
- * System overview (header): Layouts of the YS::UNIT_GROUP object, its definition record and the
- *   battle object fields used in unit_00199688.cpp. Names are by use where clear, otherwise by
- *   offset.
- * Used by: src/anon/unit_00199688.cpp.
- * Types: UgDefEntry, UgDef, UgListObj, UgPath, UnitGroup.
+ * Unit groups (YS::UNIT_GROUP), the groups of enemies or NPCs that appear in an area. A group
+ * definition holds 64-byte member records with the object entry id and appear position; the battle
+ * object views are what the group code reads back. Used by unit_00199688.cpp.
  */
 // Layouts of the YS::UNIT_GROUP object, its definition record and the battle object fields
 // used in unit_00199688.cpp. Names are by use where clear, otherwise by offset.

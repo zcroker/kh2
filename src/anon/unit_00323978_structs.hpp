@@ -1,7 +1,7 @@
 /*
- * System overview (header): Struct layouts used by src/anon/unit_00323978.cpp.
- * Used by: src/anon/unit_00323978.cpp.
- * Types: U323978_AllocHolder, U323978_AllocVt, U323978_VObj.
+ * Small 2D object views for the linkonce copies in unit_00323978.cpp: the object behind
+ * dk_obj2d_heap, whose allocator frees deleted objects through vtable slot +4, and a generic
+ * vtable-only object.
  */
 // Struct layouts used by src/anon/unit_00323978.cpp.
 #ifndef UNIT_00323978_STRUCTS_HPP

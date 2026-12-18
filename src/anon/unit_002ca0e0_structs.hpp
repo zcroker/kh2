@@ -1,8 +1,6 @@
 /*
- * System overview (header): Layouts seen through raw offsets in unit_002ca0e0.cpp (dk::WM_GLANDING,
- *   world map gummi landing menu).
- * Used by: src/anon/unit_002ca0e0.cpp.
- * Types: WMGlanding.
+ * The Gummi route landing menu on the world map (dk::WM_GLANDING, 0x28c bytes): a jump flag, a
+ * Tz::Layout, the Tz::Select list and a light cursor. Used by unit_002ca0e0.cpp.
  */
 #pragma once
 // Layouts seen through raw offsets in unit_002ca0e0.cpp (dk::WM_GLANDING, world map gummi landing menu).

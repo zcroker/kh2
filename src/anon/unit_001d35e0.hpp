@@ -1,6 +1,8 @@
 /*
- * System overview (header): struct layouts used by src/anon/unit_001d35e0.cpp.
- * Types: ATTRACT_VEC, ATTRACT, BGHIT_OBJ.
+ * Background hits and attract fields. An attract field pulls or pushes objects towards its centre,
+ * with a mask of object kinds it ignores and a range (0 = unlimited); the background hit object
+ * points to the map collision file (dk::OctCollFile). Used by unit_001d35e0.cpp and
+ * attractlist.cpp.
  */
 #pragma once
 

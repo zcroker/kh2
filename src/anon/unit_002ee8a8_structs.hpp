@@ -1,9 +1,7 @@
 /*
- * System overview (header): Struct layouts used by src/anon/unit_002ee8a8.cpp (menu::ObjWidget and
- *   its menu::Motion sequencer).
- * Used by: src/anon/unit_002ee8a8.cpp.
- * Types: VObjVt, VObj, QEnt2ee8a8, SeqQ2ee8a8, Seq2ee8a8, MenuObjWidget, AnmatrRangeEv,
- *   AnmatrTriggerEv.
+ * The menu model view widget (menu::ObjWidget, 0x208 bytes): a menu::Widget that shows a 3D model
+ * with a projection and a menu::Motion. menu::Motion (0x40 bytes) has a busy flag and a small
+ * queue of up to four motion entries with write and read indexes. Used by unit_002ee8a8.cpp.
  */
 // Struct layouts used by src/anon/unit_002ee8a8.cpp (menu::ObjWidget and its menu::Motion sequencer).
 #ifndef UNIT_002EE8A8_STRUCTS_HPP

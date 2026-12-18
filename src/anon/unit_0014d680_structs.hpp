@@ -1,8 +1,7 @@
 /*
- * System overview (header): Draw buffer object used by the drawbuf_* functions in unit_0014d680.cpp
- *   (480 bytes). Names are by use where clear, otherwise by offset.
- * Used by: src/anon/unit_0014d680.cpp.
- * Types: DrawBuf.
+ * The draw buffer object used at boot to set up the GS draw environment and frame buffers (480
+ * bytes): frame buffer base, width, height, pixel format and the draw environment packet sent to
+ * the GS. Used by unit_0014d680.cpp.
  */
 // Draw buffer object used by the drawbuf_* functions in unit_0014d680.cpp (480 bytes).
 // Names are by use where clear, otherwise by offset.

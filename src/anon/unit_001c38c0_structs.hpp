@@ -1,8 +1,7 @@
 /*
- * System overview (header): Small struct views used by unit_001c38c0 (YS::ACTION_AIRSLIDE / GLIDE /
- *   GLIDEHOVER).
- * Used by: src/anon/unit_001c38c0.cpp.
- * Types: YsGlideEntry, YsPlayerParamRec.
+ * Small views for the player's glide, glide hover and air slide actions: the glide table entry and
+ * the parameter record that give the turn speed copied into the player (YsPlayerObj, from
+ * yasui/libys/player_obj.h). Used by unit_001c38c0.cpp.
  */
 // Small struct views used by unit_001c38c0 (YS::ACTION_AIRSLIDE / GLIDE / GLIDEHOVER).
 #pragma once

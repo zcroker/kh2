@@ -1,9 +1,7 @@
 /*
- * System overview (header): Field layouts for the dk gauge parts in unit_00158050.cpp
- *   (dk::GAUGE_ONE, dk::GAUGE_PARTY). Only offsets seen in that file are named; names say how the
- *   code uses a field.
- * Used by: src/anon/unit_00158050.cpp.
- * Types: DkGaugeOneLayout, DkGaugePartyLayout.
+ * The party member gauges in the battle HUD. dk::GAUGE_ONE is a dk::Sprite with a draw Z;
+ * dk::GAUGE_PARTY keeps the HP status (normal, alert, dead) and the previous status, so it can
+ * react when it changes. Used by unit_00158050.cpp.
  */
 #pragma once
 // Field layouts for the dk gauge parts in unit_00158050.cpp (dk::GAUGE_ONE, dk::GAUGE_PARTY).

@@ -1,7 +1,7 @@
 /*
- * System overview (header): Struct views used by unit_00120520 (kn::Model / kn::ModelSKL).
- * Used by: src/anon/unit_00120520.cpp.
- * Types: KnSklEntry, KnSklData, KnModelSKL, KnTexfadeParam.
+ * Skinned models in libkn (kn::ModelSKL). The model data has the blend mode and a table of 32-byte
+ * part entries, each with a kind (main or shadow table) and the offset of its list. Used by
+ * unit_00120520.cpp.
  */
 // Struct views used by unit_00120520 (kn::Model / kn::ModelSKL).
 #pragma once

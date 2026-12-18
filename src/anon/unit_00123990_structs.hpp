@@ -1,8 +1,8 @@
 /*
- * System overview (header): Structs for src/anon/unit_00123990.cpp (kn::ModelMulti, kn::Motion and
- *   a matrix-holding object).
- * Used by: src/anon/unit_00123990.cpp.
- * Types: KnModelMultiData, KnSubModel, KnModelMulti, KnMotion, Obj00124810.
+ * Multi-part models (kn::ModelMulti, 0x2c bytes): a character or object model made of several
+ * model groups that share one skeleton. The model points at a data blob with a zero-terminated
+ * table of offsets to its sub models and keeps their count; the sub models are only reached
+ * through their vtables. Used by unit_00123990.cpp.
  */
 // Structs for src/anon/unit_00123990.cpp (kn::ModelMulti, kn::Motion and a matrix-holding object).
 #pragma once

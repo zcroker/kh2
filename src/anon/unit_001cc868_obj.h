@@ -1,8 +1,8 @@
 /*
- * System overview (header): Struct views used by unit_001cc868.cpp (YS::PRIZE_CA / YS::PRIZEEFFECT
- *   / YS::BTLOBJ).
- * Used by: src/anon/unit_001cc868.cpp.
- * Types: YsVtHead, YsPrizeList, YsPrizeHolder, YsPrizeEffect.
+ * Prize holder objects as seen by the prize code. YsPrizeHolder is a YS::OBJ-based object that
+ * keeps prizes (YS::PRIZE_CA, the prize vacuum, and objects like it), with its flags word and a
+ * YsPrizeList at +0x9f4; YsPrizeList counts the prizes that appear. YsPrizeEffect is the prize
+ * effect object. Used by unit_001cc868.cpp and unit_001d9d00.cpp.
  */
 #ifndef UNIT_001CC868_OBJ_H
 #define UNIT_001CC868_OBJ_H

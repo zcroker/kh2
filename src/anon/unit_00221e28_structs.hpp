@@ -1,7 +1,6 @@
 /*
- * System overview (header): Views of the KeTh* bullet-pool records used by unit_00221e28.cpp.
- * Used by: src/anon/unit_00221e28.cpp.
- * Types: KeThBpNode, KeThResHd, KeThCp.
+ * Bullet-pool records of the branching bolt effects (KeThBP and KeThCp, probably thunder magic):
+ * an effect copy owns a list of bolt parts. Used by unit_00221e28.cpp.
  */
 #pragma once
 // Views of the KeTh* bullet-pool records used by unit_00221e28.cpp.

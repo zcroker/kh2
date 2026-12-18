@@ -1,9 +1,8 @@
 /*
- * System overview (header): Layout of the dk octree collision object (dk::OctCollFile instance)
- *   used in unit_00141458.cpp. Offsets taken from the constructor at 0x1415e8 and the query
- *   functions; field_* names are unknown use.
- * Used by: src/anon/unit_00141458.cpp.
- * Types: OctCollPoly, OctCollGroup, OctCollObj.
+ * The map collision file (dk::OctCollFile), which answers collision queries against the map such
+ * as which polygon is under a point. OctCollObj holds the vertex, normal and attribute arrays and
+ * a list of 16-byte polygon records (four vertex indexes, a normal index and an attribute index),
+ * plus the octree nodes. Used by unit_00141458.cpp.
  */
 #pragma once
 // Layout of the dk octree collision object (dk::OctCollFile instance) used in unit_00141458.cpp.

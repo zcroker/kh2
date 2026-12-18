@@ -1,8 +1,7 @@
 /*
- * System overview (header): Struct views used by src/anon/unit_00282c68.cpp (Tz::ItemInfo,
- *   Tz::CmTutorial).
- * Used by: src/anon/unit_00282c68.cpp.
- * Types: TzItemInfo283, CmTutorialWork.
+ * The menu item info window and the camp menu tutorial page. The Tz::ItemInfo work holds the party
+ * info and a flag that picks stock or equip messages; the Tz::CmTutorial work block holds its
+ * sprites. Used by unit_00282c68.cpp and unit_00282620.cpp.
  */
 // Struct views used by src/anon/unit_00282c68.cpp (Tz::ItemInfo, Tz::CmTutorial).
 #pragma once

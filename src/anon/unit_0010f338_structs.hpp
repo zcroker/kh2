@@ -1,9 +1,8 @@
 /*
- * System overview (header): Layout of the kn::Friend object (and helpers) used by the functions in
- *   unit_0010f338.cpp. Names come from the kn__Friend__* getter/setter that uses each field;
- *   unclear fields are named by offset.
- * Used by: src/anon/unit_0010f338.cpp.
- * Types: FrKind, FrActRange, FrRelPos, FrObj.
+ * The ally object (kn::Friend) and its helpers as used by the action checks: an attached object
+ * whose kind marks special cases, and the range entry whose flag bits pick which range tests run
+ * for an action. Names come from the kn::Friend getters and setters. Used by unit_0010f338.cpp and
+ * unit_001664c0.cpp.
  */
 // Layout of the kn::Friend object (and helpers) used by the functions in unit_0010f338.cpp.
 // Names come from the kn__Friend__* getter/setter that uses each field; unclear fields are named by offset.

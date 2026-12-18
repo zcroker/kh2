@@ -1,8 +1,7 @@
 /*
- * System overview (header): Small struct views used by unit_0027a6d8 (Tz::CmAbility camp menu
- *   page).
- * Used by: src/anon/unit_0027a6d8.cpp.
- * Types: CmItemEntry27, CmPartyInfo27.
+ * The Abilities page of the camp menu (Tz::CmAbility): the item table record with the ability's
+ * message id and the party member info with its maximum AP. Used by unit_0027a6d8.cpp,
+ * unit_002793b0.cpp, unit_0026a900.cpp and one more.
  */
 // Small struct views used by unit_0027a6d8 (Tz::CmAbility camp menu page).
 #pragma once

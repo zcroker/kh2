@@ -1,8 +1,7 @@
 /*
- * System overview (header): Structs for src/anon/unit_001ada38.cpp (YS game-over flow).
- * Used by: src/anon/unit_001ada38.cpp.
- * Types: YsGameOverSub, YsGameOver, U1ada38IdxEntry, U1ada38CdFile, U1ada38VoiceWait, U1ada38Param,
- *   U1ada38ObjSub670, U1ada38Obj.
+ * The game over flow and the disc file index. YsGameOver is the 0x50-byte game over manager (mode,
+ * state and two 28-byte sub-records with callbacks); the IDX entry is a 16-byte record of the disc
+ * file index, found by key, with the file's sector. Used by unit_001ada38.cpp.
  */
 // Structs for src/anon/unit_001ada38.cpp (YS game-over flow).
 #ifndef UNIT_001ADA38_STRUCTS_HPP

@@ -1,8 +1,6 @@
 /*
- * System overview (header): Small records reached through BD_VALUE script arguments in
- *   unit_0016d2e0.cpp.
- * Used by: src/anon/unit_0016d2e0.cpp.
- * Types: BdVec3f, GmThreadNode.
+ * Small records reached through BD_VALUE arguments of the script trap functions (the built-in
+ * calls that object and event scripts make into the game). Used by unit_0016d2e0.cpp.
  */
 #pragma once
 // Small records reached through BD_VALUE script arguments in unit_0016d2e0.cpp.

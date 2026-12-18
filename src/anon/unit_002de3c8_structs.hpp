@@ -1,8 +1,7 @@
 /*
- * System overview (header): Data layouts for the Ti::MGJump (Pooh jump minigame) code in
- *   unit_002de3c8.cpp.
- * Used by: src/anon/unit_002de3c8.cpp.
- * Types: MgALEscape, ActPoJump, MgJumpGimObj, MgYsObj, MgBarEnt.
+ * Objects of the 100 Acre Wood jumping game and the carpet escape minigame. The main view is
+ * Ti::MG_ALEscape (probably the Agrabah carpet escape, file "al_14"), with its course info from
+ * Ti::MapPathOpt; Ti::MGJump itself is in ../taito/mg_jump_obj.h. Used by unit_002de3c8.cpp.
  */
 #ifndef UNIT_002DE3C8_STRUCTS_HPP
 #define UNIT_002DE3C8_STRUCTS_HPP

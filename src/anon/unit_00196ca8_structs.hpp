@@ -1,7 +1,7 @@
 /*
- * System overview (header): Data layouts used by src/anon/unit_00196ca8.cpp (YS::EVENT).
- * Used by: src/anon/unit_00196ca8.cpp.
- * Types: YsEventInfo, YsEvent.
+ * Event (cutscene) control on the game side (YS::EVENT, 176 bytes). The event description record
+ * says the event type, the fade kind (dk::Fade or a jump effect) and which start phases run. Used
+ * by unit_00196ca8.cpp.
  */
 #pragma once
 // Data layouts used by src/anon/unit_00196ca8.cpp (YS::EVENT).

@@ -1,9 +1,7 @@
 /*
- * System overview (header): Object layout as seen through raw offsets in unit_00170f58.cpp (YS
- *   script object traps). The trap argument bd[0] is either the object itself (sysobj traps) or a
- *   record whose word at +4 is the object (obj traps).
- * Used by: src/anon/unit_00170f58.cpp.
- * Types: U170Obj.
+ * Script trap calls for gimmick and system objects (YS::trap_obj_*, YS::trap_sysobj_*). U170Obj is
+ * the YS::OBJ they act on, with a flag word and its lock-on object; the trap argument is either
+ * the object itself or a record that points to it. Used by unit_00170f58.cpp.
  */
 #ifndef UNIT_00170F58_OBJ_H
 #define UNIT_00170F58_OBJ_H

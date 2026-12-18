@@ -1,8 +1,7 @@
 /*
- * System overview (header): Struct layouts used by src/anon/unit_0016e8f8.cpp (YS::CACHE_BUFF
- *   header list).
- * Used by: src/anon/unit_0016e8f8.cpp.
- * Types: YsCacheHeader.
+ * The cache buffer (YS::CACHE_BUFF), which loads model and motion files before objects appear.
+ * Each entry of its linked list (head ys_cache_buff_list) has the request type, state, a reference
+ * count, the file name and a priority. Used by unit_0016e8f8.cpp and unit_00199688.cpp.
  */
 // Struct layouts used by src/anon/unit_0016e8f8.cpp (YS::CACHE_BUFF header list).
 #ifndef UNIT_0016E8F8_STRUCTS_HPP

@@ -1,10 +1,7 @@
 /*
- * System overview (header): Object layouts seen through raw offsets in unit_001b2780.cpp (carpet
- *   actions, BTLNPC/PIERROT, YS::LIMIT, CHANGEIN, CHANGEFORM). Only the fields this unit touches
- *   are named; the rest is padding.
- * Used by: src/anon/unit_001b2780.cpp.
- * Types: YsU1bObj, YsLimitData, YsLimitPax, YsLimitCount, YsLimit, YsChangeIn, YsChangeForm,
- *   YsOccEntry, YsOccHdr, YsU1bSeRef, YsU1bObjData, YsU1bExpData and 6 more.
+ * Carpet actions, Limit attacks and form change (YS::LIMIT, CHANGEIN, CHANGEFORM). The battle
+ * object view shares the YsPartyObj base (with the player command object at 0xb44); YsLimitData is
+ * a Limit data entry. Used by unit_001b2780.cpp and unit_001d7458.cpp.
  */
 #pragma once
 // Object layouts seen through raw offsets in unit_001b2780.cpp (carpet actions, BTLNPC/PIERROT,

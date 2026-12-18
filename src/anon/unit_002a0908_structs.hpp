@@ -1,8 +1,7 @@
 /*
- * System overview (header): jm_diagram_work / jm_diagram_layout records (Jiminy journal character
- *   diagram), unit_002a0908.cpp.
- * Used by: src/anon/unit_002a0908.cpp.
- * Types: JmDiagramItem, JmDiagramWork, JmDiagramLayout, JmInfo3Entry.
+ * The character diagram page of Jiminy's Journal (Tz::JmDiagram): the records of jm_diagram_work
+ * and jm_diagram_layout (diagram files, cursor and the characters it moves between). Used by
+ * unit_002a0908.cpp.
  */
 #pragma once
 // jm_diagram_work / jm_diagram_layout records (Jiminy journal character diagram), unit_002a0908.cpp.

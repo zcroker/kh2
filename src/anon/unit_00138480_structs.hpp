@@ -1,8 +1,7 @@
 /*
- * System overview (header): Objects returned by two getters used by dk__Pause__pause_thread
- *   (unit_00138480.cpp).
- * Used by: src/anon/unit_00138480.cpp.
- * Types: U138480Obj14aba8, U138480Obj167f18.
+ * Two objects read by the pause thread (dk::Pause): one with a pause lock word (pause is allowed
+ * only while it is 0) and the pad state, where bit 2 of the word at 0x08 opens the camp menu. Used
+ * by unit_00138480.cpp.
  */
 #ifndef UNIT_00138480_STRUCTS_HPP
 #define UNIT_00138480_STRUCTS_HPP

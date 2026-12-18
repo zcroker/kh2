@@ -1,8 +1,6 @@
 /*
- * System overview (header): Small struct views used by unit_0024cda8 (Tz::TTPT minigame select
- *   menu).
- * Used by: src/anon/unit_0024cda8.cpp.
- * Types: TtptItemInfo.
+ * The TTPT world-specific pause screen (Tz::TTPT, probably a Twilight Town minigame select menu):
+ * the item info record with the animation id of the preview layout. Used by unit_0024cda8.cpp.
  */
 // Small struct views used by unit_0024cda8 (Tz::TTPT minigame select menu).
 #pragma once

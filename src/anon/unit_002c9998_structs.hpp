@@ -1,8 +1,7 @@
 /*
- * System overview (header): Struct views used by unit_002c9998 (dk::WM_GLANDING_INFO, 0x2590
- *   bytes). Only the fields this unit touches are named; the rest is padding.
- * Used by: src/anon/unit_002c9998.cpp.
- * Types: DkWmGlandingInfo, DkObj2dHeap.
+ * The Gummi route landing info window of the world map (dk::WM_GLANDING_INFO, 0x2590 bytes):
+ * vtable, a set-up done flag and the Tz layout and dk sprite sub-objects. Used by
+ * unit_002c9998.cpp and unit_002c4ca8.cpp.
  */
 #pragma once
 // Struct views used by unit_002c9998 (dk::WM_GLANDING_INFO, 0x2590 bytes).

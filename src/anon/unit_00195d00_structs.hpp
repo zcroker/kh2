@@ -1,7 +1,6 @@
 /*
- * System overview (header): Small struct views used by unit_00195d00 (YS::SAVEPOINT and helpers).
- * Used by: src/anon/unit_00195d00.cpp.
- * Types: YsSavePoint.
+ * Save points (YS::SAVEPOINT, a YS::STDOBJ) and helpers: the controller object, the motion and the
+ * effect handle of the save point. Also uses YsVm and TASK. Used by unit_00195d00.cpp.
  */
 // Small struct views used by unit_00195d00 (YS::SAVEPOINT and helpers).
 #pragma once

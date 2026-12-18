@@ -1,7 +1,6 @@
 /*
- * System overview (header): Struct views used by src/anon/unit_002a7308.cpp (Tz::JmSynthe).
- * Used by: src/anon/unit_002a7308.cpp.
- * Types: JmMixEntry, JmMixTable.
+ * The synthesis page of Jiminy's Journal (Tz::JmSynthe): the table of 32-byte synthesis entries
+ * (count first), where a flag makes an entry count twice. Used by unit_002a7308.cpp.
  */
 // Struct views used by src/anon/unit_002a7308.cpp (Tz::JmSynthe).
 #pragma once

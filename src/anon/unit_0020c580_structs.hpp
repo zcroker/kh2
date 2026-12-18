@@ -1,9 +1,8 @@
 /*
- * System overview (header): ppp MegaBirth records used by unit_0020c580.cpp
- *   (pppRyjMegaBirthModelFilter, pppRyjDrawMegaBirthUserCtrl*). The ppp object, command and global
- *   state come from unit_001fb350_obj.h.
- * Used by: src/anon/unit_0020c580.cpp.
- * Types: PppMbFilterDef, PppMbEmit, PppMbUserCtrlIn, PppMbUserCtrl2In, PppMbUserCtrl3In.
+ * Records of the "MegaBirth" model particle emitter of the ryj particle programs. PppMbFilterDef
+ * is the program input (particle count, how many are emitted per update and the emit interval);
+ * PppMbEmit is the emitter state and PppMbUserCtrlIn the user control input. The ppp object types
+ * come from unit_001fb350_obj.h. Used by unit_0020c580.cpp.
  */
 #ifndef UNIT_0020C580_STRUCTS_HPP
 #define UNIT_0020C580_STRUCTS_HPP

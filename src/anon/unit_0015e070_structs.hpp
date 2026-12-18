@@ -1,8 +1,7 @@
 /*
- * System overview (header): Struct views used by src/anon/unit_0015e070.cpp (dk::SpotBlend,
- *   dk::ModelSprite constructors).
- * Used by: src/anon/unit_0015e070.cpp.
- * Types: DkSpotBlend, DkModelSprite.
+ * Overlays that draw 3D models into 2D. dk::SpotBlend has its vtable, a rect sprite and its GS
+ * packet; dk::ModelSprite renders queued models. dk::SpotBlend is also built by
+ * gm::SPRITEFROM3D::draw_common. Used by unit_0015e070.cpp.
  */
 // Struct views used by src/anon/unit_0015e070.cpp (dk::SpotBlend, dk::ModelSprite constructors).
 #pragma once

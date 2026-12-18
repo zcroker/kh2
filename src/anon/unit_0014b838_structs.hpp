@@ -1,8 +1,6 @@
 /*
- * System overview (header): Struct views used by unit_0014b838 (dk::RectScis GS packets). Only the
- *   fields this unit touches are named; the rest is padding.
- * Used by: src/anon/unit_0014b838.cpp.
- * Types: DkGsRegPkt, DkRectScisHead, DkRectPrim.
+ * GS packets for rectangle sprites and scissor areas (dk::RectScis): each register write is a GIF
+ * tag followed by the value and the register address (64 = SCISSOR_1). Used by unit_0014b838.cpp.
  */
 #pragma once
 // Struct views used by unit_0014b838 (dk::RectScis GS packets).

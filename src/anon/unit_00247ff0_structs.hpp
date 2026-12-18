@@ -1,8 +1,7 @@
 /*
- * System overview (header): Struct layouts used by src/anon/unit_00247ff0.cpp (Tz MUMI / TRTE
- *   sub-menus). dk::Sprite and dk::SpriteMessage are in src/harata/libdk/sprite.hpp.
- * Used by: src/anon/unit_00247ff0.cpp.
- * Types: U247FF0_Seq, U247FF0_Ed60.
+ * The MUMI and TRTE world-specific pause screens (small Tz menus run in their own pause thread).
+ * Views of the YI::SEQUENCE flag word inside a dk::Sprite and of the help message object at
+ * mumi_help_msg. Used by unit_00247ff0.cpp.
  */
 // Struct layouts used by src/anon/unit_00247ff0.cpp (Tz MUMI / TRTE sub-menus).
 // dk::Sprite and dk::SpriteMessage are in src/harata/libdk/sprite.hpp.

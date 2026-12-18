@@ -1,8 +1,7 @@
 /*
- * System overview (header): Struct views used by src/anon/unit_001a2a50.cpp (YS::ITEM, YS::SHEET
- *   helpers).
- * Used by: src/anon/unit_001a2a50.cpp.
- * Types: YsItemEntry24.
+ * The 24-byte item table entry (YS::ITEM_TABLE::Get) as read by item use: item type (command item
+ * and others), flags and a command id source. Same record as U1b87a0ItemEntry and JmItemEntry.
+ * Used by unit_001a2a50.cpp and unit_0025f6b8.cpp (the camp menu Items page).
  */
 // Struct views used by src/anon/unit_001a2a50.cpp (YS::ITEM, YS::SHEET helpers).
 #pragma once

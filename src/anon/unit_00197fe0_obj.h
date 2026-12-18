@@ -1,8 +1,7 @@
 /*
- * System overview (header): YS::STDOBJ layout as seen through raw offsets in unit_00197fe0.cpp.
- *   Only fields that unit_00197fe0.cpp touches are named; everything else is padding.
- * Used by: src/anon/unit_00197fe0.cpp.
- * Types: StdEvent, StdObj, StdGlobal34e948.
+ * The standard game object (YS::STDOBJ, 0x9f4 bytes), the base of most placed objects and
+ * characters, with its ryj::PAX effects; also the YS::EVENT made by start_camera and two subclass
+ * fields that the STDOBJ code reads. Used by unit_00197fe0.cpp and unit_00324808_structs.hpp.
  */
 #ifndef UNIT_00197FE0_OBJ_H
 #define UNIT_00197FE0_OBJ_H

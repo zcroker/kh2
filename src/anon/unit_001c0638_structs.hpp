@@ -1,8 +1,7 @@
 /*
- * System overview (header): Layout of the YS::OBJ fields that src/anon/unit_001c0638.cpp touches.
- *   Only fields seen in that file are named; the rest is padding.
- * Used by: src/anon/unit_001c0638.cpp.
- * Types: YsObjU1c0Info, YsMassEffectElemU1c0, YsMassEffectU1c0, YsObjU1c0, SysTableU1c0.
+ * Objects for bonus levels, attaching objects and mass effects. YsObjU1c0 is the YS::OBJ as seen
+ * here; the effect element of a YS::MASSEFFECT::MANAGER (a linked list) holds a position and bytes
+ * copied out by make_reference. Used by unit_001c0638.cpp.
  */
 #pragma once
 // Layout of the YS::OBJ fields that src/anon/unit_001c0638.cpp touches.

@@ -1,9 +1,7 @@
 /*
- * System overview (header): Object layouts seen through raw offsets in unit_001cf0b0.cpp
- *   (YS::NMPLAYER, YS::MICKEY, YS::SORA and the player base they share). Only the fields this unit
- *   touches are named; the rest is padding.
- * Used by: src/anon/unit_001cf0b0.cpp.
- * Types: Ys1cfPlayer, Ys1cfNmPlayer, Ys1cfWord, Ys1cfMickey, Ys1cfSora, Ys1cfMsg, Ys1cfPause.
+ * Special playable characters: Mickey as a temporary player and YS::NMPLAYER, which share the
+ * YS::PLAYER base (0xb68 bytes) with its attack members and the player command object at +0xb44.
+ * Used by unit_001cf0b0.cpp.
  */
 #pragma once
 // Object layouts seen through raw offsets in unit_001cf0b0.cpp (YS::NMPLAYER, YS::MICKEY, YS::SORA

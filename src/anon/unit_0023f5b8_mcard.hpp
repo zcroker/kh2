@@ -1,9 +1,7 @@
 /*
- * System overview (header): Memory card work area pointed to by m_card_info (allocated with 0xc68
- *   bytes in Tz::MCard init).
- * Used by: src/anon/unit_0023f5b8.cpp.
- * Types: McFileRec, McWork, LayFileObj, LayBaseObj, McLocalRec, McLocalList, McIconSys, McBlk84,
- *   McConfig, McSaveBuf.
+ * The memory card work area (pointer m_card_info, 0xc68 bytes): the card slot, current file index
+ * and free size, then 99 file records of 32 bytes (in-use and broken flags, name). Used by
+ * unit_0023f5b8.cpp, unit_00242478.cpp, unit_002a7308.cpp and one more.
  */
 // Memory card work area pointed to by m_card_info (allocated with 0xc68 bytes in Tz::MCard init).
 #ifndef UNIT_0023F5B8_MCARD_HPP

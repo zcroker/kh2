@@ -1,8 +1,8 @@
 /*
- * System overview (header): Struct layouts used by src/anon/unit_0023c968.cpp (YI::LAYOUT,
- *   YI::VIBRATION).
- * Used by: src/anon/unit_0023c968.cpp.
- * Types: U23C968_SeqRec, U23C968_AnimRec, U23C968_Layout, U23C968_VObj.
+ * 2D menu layouts (YI::LAYOUT) and pad vibration (YI::VIBRATION). U23C968_Layout is the layout
+ * with its table of placed sequences; each U23C968_SeqRec says which sequence, its start time and
+ * its screen position. U23C968_AnimRec is an animation group record and U23C968_VObj the vibration
+ * object. Used by unit_0023c968.cpp and unit_0023bc58.cpp.
  */
 // Struct layouts used by src/anon/unit_0023c968.cpp (YI::LAYOUT, YI::VIBRATION).
 #ifndef UNIT_0023C968_STRUCTS_HPP

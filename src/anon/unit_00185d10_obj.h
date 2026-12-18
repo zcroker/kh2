@@ -1,9 +1,8 @@
 /*
- * System overview (header): YS::BTLOBJ and YS::ACT layouts as seen through raw offsets in
- *   unit_00185d10.cpp. Only the fields that unit_00185d10.cpp touches are named; everything else is
- *   padding.
- * Used by: src/anon/unit_00185d10.cpp.
- * Types: YsBtlCtl, YsSheetMpdrive, YsActOwner, YsActDesc, YsActTableEnt, YsDamageMsg, YsPrefPlayer.
+ * Battle objects (YS::BTLOBJ) and actions (YS::ACT) as seen by the battle object code, with the
+ * controller object they call through. YsSheet (the stats sheet, YS::SHEET) is included from
+ * yasui/libys/sheet_obj.h. Used by unit_00185d10.cpp, unit_00182780.cpp, unit_001b1d20.cpp,
+ * unit_001a6a10.cpp and more.
  */
 #ifndef UNIT_00185D10_OBJ_H
 #define UNIT_00185D10_OBJ_H

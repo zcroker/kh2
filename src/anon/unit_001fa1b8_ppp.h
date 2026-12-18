@@ -1,9 +1,7 @@
 /*
- * System overview (header): Structs for the ppp programs in unit_001fa1b8.cpp (KeShpDtt, KeLnsLp,
- *   KeLnsArnd, KeLnsClm, KeLnsCrn, KeLnsFls).
- * Used by: src/anon/unit_001fa1b8.cpp.
- * Types: PppPrgCtx, PppWork1fa5f8, PppPrmHdr, PppPrmLnsLp, PppWorkLnsLp, PppPrmLnsShp,
- *   PppWorkLnsShp, PppWorkLnsShp2, PppShpHdr, PppDataHdr, PppMtxBlk.
+ * Records of the lens flare and shape particle programs (KeShpDtt, KeLnsLp and related, the "ppp"
+ * effect scripts). The program context gives the work area offsets of a part (relative to obj +
+ * 0xa0); the other structs are those work areas. Used by unit_001fa1b8.cpp and unit_002029a0.cpp.
  */
 // Structs for the ppp programs in unit_001fa1b8.cpp (KeShpDtt, KeLnsLp, KeLnsArnd, KeLnsClm, KeLnsCrn, KeLnsFls).
 // Every ppp program function gets (obj, prm, ctx): ctx->off[i] is the offset of the program's i-th work area,

@@ -1,9 +1,7 @@
 /*
- * System overview (header): Tz::CmCustom work area (pointer at cm_custom_work): an 8-byte header
- *   followed by 8-byte entries. Code that indexes it by "slot" (slot 0 = header, slot n = e[n - 1])
- *   reads slot bytes 2/3 as the entry's a/b bytes.
- * Used by: src/anon/unit_002713c8.cpp, src/anon/unit_0026f0a0.cpp.
- * Types: CmCustomEnt, CmCustomWork.
+ * The Customize page work area of the camp menu (Tz::CmCustom, pointer cm_custom_work): an 8-byte
+ * header with the entry count, then 8-byte CmCustomEnt slots, each with an item id. Used by
+ * unit_002713c8.cpp and unit_0026f0a0.cpp.
  */
 #ifndef CM_CUSTOM_WORK_HPP
 #define CM_CUSTOM_WORK_HPP

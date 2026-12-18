@@ -1,9 +1,8 @@
 /*
- * System overview (header): Struct layouts used by src/anon/unit_001ddcf0.cpp (ryj::PAX effect
- *   sets, users and managers).
- * Used by: src/anon/unit_001ddcf0.cpp.
- * Types: U1DDCF0_PaxData, U1DDCF0_PaxHeader, U1DDCF0_PaxEntry, U1DDCF0_PaxSet, U1DDCF0_Effect,
- *   U1DDCF0_PaxUser, U1DDCF0_PaxManager.
+ * The PAX particle effect sets (ryj::PAX), the effects attached to objects such as hits, magic and
+ * auras. A PAX data block points to its effect data; the PAX header counts 80-byte entries, each
+ * with an id looked up by start and a group number used to start or kill effects together. Used by
+ * unit_001ddcf0.cpp.
  */
 // Struct layouts used by src/anon/unit_001ddcf0.cpp (ryj::PAX effect sets, users and managers).
 #ifndef UNIT_001DDCF0_STRUCTS_HPP

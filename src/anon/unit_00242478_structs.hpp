@@ -1,9 +1,7 @@
 /*
- * System overview (header): Field layouts for the Tz sub-menus in unit_00242478.cpp (SubMenu table,
- *   HEFT / HECO select items). Only offsets seen in that file are named; names say how the code
- *   uses a field.
- * Used by: src/anon/unit_00242478.cpp.
- * Types: TzSubMenuEntry, TzSmHelpMsg, TzRec1d56c8, TzHecoPos, TzHecoWork.
+ * Camp menu sub-menus (Tz::SubMenu and the Config screen). Each 12-byte entry of submenu_table has
+ * an id (the table ends with a negative id), a request id and the init function of the sub-menu.
+ * Used by unit_00242478.cpp and unit_0025f6b8.cpp.
  */
 #pragma once
 // Field layouts for the Tz sub-menus in unit_00242478.cpp (SubMenu table, HEFT / HECO select items).

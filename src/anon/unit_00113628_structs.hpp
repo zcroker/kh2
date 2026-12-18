@@ -1,8 +1,6 @@
 /*
- * System overview (header): Layouts seen through raw offsets in unit_00113628.cpp.
- *   kn::FriendPersonality and its parameter block are in naka/libkn/friend_personality_obj.h.
- * Used by: src/anon/unit_00113628.cpp.
- * Types: FpFriend.
+ * The ally AI personality base class (kn::FriendPersonality): the Friend object as seen here, with
+ * its target. Used by unit_00113628.cpp and unit_0011a260.cpp.
  */
 // Layouts seen through raw offsets in unit_00113628.cpp. kn::FriendPersonality and its parameter block
 // are in naka/libkn/friend_personality_obj.h.

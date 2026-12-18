@@ -1,8 +1,9 @@
 /*
- * System overview (header): pppPart layouts as seen through raw offsets in unit_001e8ac8.cpp. Only
- *   fields that the unit touches are named; everything else is padding.
- * Used by: src/anon/unit_001e8ac8.cpp.
- * Types: PppPrmCreate8ac8, PppPrmHdr8ac8, PppWorkVtMime8ac8, PppPrmVtx8ac8, PppSet8ac8.
+ * Records of the particle ("ppp") effect programs that create objects and draw models.
+ * PppPrmCreate8ac8 is the parameter of the programs that make one particle object from an emitter
+ * entry; the other types are parameter headers, vertex records and a mime vtable. The part manager
+ * and particle object come from unit_001fb350_obj.h. Used by unit_001e8ac8.cpp and about nine
+ * other ppp units.
  */
 #pragma once
 // pppPart layouts as seen through raw offsets in unit_001e8ac8.cpp.

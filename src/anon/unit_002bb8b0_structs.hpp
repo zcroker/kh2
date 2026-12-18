@@ -1,8 +1,8 @@
 /*
- * System overview (header): Data layouts used by unit_002bb8b0.cpp (SE3D / SOUND sound-effect
- *   nodes).
- * Used by: src/anon/unit_002bb8b0.cpp.
- * Types: Se3dNode.
+ * Positioned 3D sound nodes (SE3D and SOUND lists; a pool of 64 nodes of 0x40 bytes). A node has
+ * the sound or voice number inside its bank, the handle returned by the SOUND create functions and
+ * the bank. Replaces several older views of the same node. Used by unit_002bb8b0.cpp and
+ * unit_002bb070.cpp.
  */
 #ifndef UNIT_002BB8B0_STRUCTS_HPP
 #define UNIT_002BB8B0_STRUCTS_HPP

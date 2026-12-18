@@ -1,8 +1,7 @@
 /*
- * System overview (header): ryj::EFFECT and ryj::EFFECT_DATA layouts as seen through raw offsets in
- *   unit_001dbfd8.cpp. Only fields that the unit touches are named; everything else is padding.
- * Used by: src/anon/unit_001dbfd8.cpp.
- * Types: RyjEffectObj, RyjEffectDataEntry, RyjEffectDataHdr.
+ * The effect handle layer (ryj::EFFECT, 56 bytes, and ryj::EFFECT_DATA). Live effects form the
+ * singly linked list ryj_effect_list; an effect has a vtable and a type. Used by unit_001dbfd8.cpp
+ * and unit_001dd920.cpp.
  */
 #pragma once
 // ryj::EFFECT and ryj::EFFECT_DATA layouts as seen through raw offsets in unit_001dbfd8.cpp.

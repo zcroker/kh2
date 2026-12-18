@@ -1,8 +1,7 @@
 /*
- * System overview (header): Field layout of Ti::MGObj (minigame object, 0xb20 bytes = AllocR(2848))
- *   as used in unit_002cf260.cpp.
- * Used by: src/anon/unit_002cf260.cpp.
- * Types: MGObjFields, MGOClampCam, MGOCamTask, MGOCamSrc, MGZoneObj, MGZoneEntry.
+ * The minigame object (Ti::MGObj, 0xb20 bytes) of the 100 Acre Wood style minigames: minigame
+ * flags, the time it has been invisible and a released handle; plus the camera block used to clamp
+ * objects to the view (field of view in degrees). Used by unit_002cf260.cpp.
  */
 #pragma once
 // Field layout of Ti::MGObj (minigame object, 0xb20 bytes = AllocR(2848)) as used in unit_002cf260.cpp.

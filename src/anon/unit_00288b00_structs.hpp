@@ -1,9 +1,7 @@
 /*
- * System overview (header): Data layouts used by src/anon/unit_00288b00.cpp (Tz::Select,
- *   Tz::LaySeq, Tz::LaySeqMess and helpers). Field names follow their use in that file; unknown
- *   uses keep field_<hex offset>.
- * Used by: src/anon/unit_00288b00.cpp.
- * Types: SelectSeqEntry, SelectData, LaySeqMessData, LayoutData4c, LayFileData, VCallObj.
+ * The generic menu selection list (Tz::Select) and layout sequence helpers: the full data of
+ * Tz::Select (current index, item count and two per-item tables of 8-byte entries). Used by
+ * unit_00288b00.cpp.
  */
 #pragma once
 // Data layouts used by src/anon/unit_00288b00.cpp (Tz::Select, Tz::LaySeq, Tz::LaySeqMess and

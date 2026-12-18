@@ -1,10 +1,9 @@
 /*
- * System overview (header): Data layout of dk::WM_LANDING (vtable 0x361c20), as built by the
- *   constructors 002c26f8/002c29d8 and torn down by 002c2cb8/002c2e88/002c3058. Member objects
- *   whose classes are not known yet are byte arrays at their offsets.
- * Used by: src/anon/unit_002c2228.cpp.
- * Types: WmLandingLyt, WmLandingImg, WmLandingLytView, WmLandingImgView, WmLandingEntryRec,
- *   WmKeyTable, WmLanding, WmKeyPair, WmKey.
+ * The world map landing menu (dk::WM_LANDING): the list of places to land in a world and the
+ * departure list. The main struct lays out the menu as built by its constructors; member objects
+ * whose classes are not known yet stay byte arrays, with field views for the layout and image
+ * members. Also the 16-byte world map key record. Used by unit_002c2228.cpp, unit_002c3c90.cpp and
+ * unit_002c4ca8.cpp.
  */
 #pragma once
 // Data layout of dk::WM_LANDING (vtable 0x361c20), as built by the constructors 002c26f8/002c29d8

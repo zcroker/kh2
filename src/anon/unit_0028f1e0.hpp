@@ -1,9 +1,8 @@
 /*
- * System overview (header): Raw data layouts seen through unit_0028f1e0.cpp. Field names are
- *   offsets unless the use is clear from the code.
- * Used by: src/anon/unit_0028f1e0.cpp.
- * Types: SelHistEntry, ItemStatData, TzHeapHolder, TzDrawParts, TzHelpGraData, TzMenuFile,
- *   TzSelType.
+ * Shared camp menu widgets. The Tz::SelHist entry (884 bytes, four of them at sel_hist_entries) is
+ * one selection history slot with a light cursor and a message; Tz::ItemStat holds the item status
+ * window with its layout. Unclear fields are named by offset. Used by unit_0028f1e0.cpp,
+ * unit_002588e8.cpp and unit_0027d2e8.cpp.
  */
 #pragma once
 

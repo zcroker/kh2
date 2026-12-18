@@ -1,10 +1,7 @@
 /*
- * System overview (header): Field layouts used by src/anon/unit_0011c128.cpp (kn::ModelObj,
- *   kn::Model, kn::IKAdjust). Only the fields seen in that file are named; the rest is padding.
- *   Sizes are the known minimum.
- * Used by: src/anon/unit_0011c128.cpp.
- * Types: KnModelObj, KnDataNode, KnModel, KnIKAdjust, KnHrcBone, KnModelPart, KnModelHeader,
- *   KnDrawArg.
+ * Engine model objects (kn::ModelObj, kn::Model, kn::ModelBG). A model object is linked into the
+ * live list kn_model_obj_list and into its model's own list, with flags such as the stealth state
+ * and its allocator. Used by unit_0011c128.cpp, unit_00109c30.cpp and unit_00127a88.cpp.
  */
 // Field layouts used by src/anon/unit_0011c128.cpp (kn::ModelObj, kn::Model, kn::IKAdjust).
 // Only the fields seen in that file are named; the rest is padding. Sizes are the known minimum.

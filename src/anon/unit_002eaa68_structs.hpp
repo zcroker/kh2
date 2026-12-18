@@ -1,7 +1,6 @@
 /*
- * System overview (header): Data layouts used by src/anon/unit_002eaa68.cpp (Ts::ACTION_DICE).
- * Used by: src/anon/unit_002eaa68.cpp.
- * Types: TsDiceParam.
+ * The dice actions (Ts::ACTION_DICE, DICEJUMP, DICEBLOW): the parameter record of the acting
+ * object, which gives the turn speed. Used by unit_002eaa68.cpp.
  */
 #pragma once
 // Data layouts used by src/anon/unit_002eaa68.cpp (Ts::ACTION_DICE).

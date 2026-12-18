@@ -1,8 +1,6 @@
 /*
- * System overview (header): YS::OBJ as seen by the Ts__trap_* script functions in unit_002e7b10
- *   (any object kind). Only the fields this unit touches are named; the rest is padding.
- * Used by: src/anon/unit_002e7b10.cpp.
- * Types: TsTrapObj, TsTrapRef.
+ * YS::OBJ as seen by the Ts script trap functions: a vector field, the YS::ACT member and a sub-
+ * record that scripts set. Used by unit_002e7b10.cpp.
  */
 #ifndef UNIT_002E7B10_STRUCTS_HPP
 #define UNIT_002E7B10_STRUCTS_HPP

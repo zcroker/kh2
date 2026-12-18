@@ -1,8 +1,8 @@
 /*
- * System overview (header): Data layouts used by unit_00250fb8.cpp (Tz camp-menu parts: cana / ALCA
- *   screens). Sprites use DkSprite / DkSpriteMessage from ../harata/libdk/sprite.hpp.
- * Used by: src/anon/unit_00250fb8.cpp.
- * Types: U250Root, U250TaskInfo, U250Pad, U250AlcaEntry.
+ * Shared views for the small world-specific pause menus of the camp menu code (Tz menus such as
+ * TTPT, HBTE, LMMU and TTMY): the global 2D object heap and its allocator, the thread record used
+ * to start a menu thread, and the pad state. Sprites come from ../harata/libdk/sprite.hpp. Used by
+ * unit_00250fb8.cpp and about six other menu units.
  */
 #ifndef UNIT_00250FB8_STRUCTS_HPP
 #define UNIT_00250FB8_STRUCTS_HPP

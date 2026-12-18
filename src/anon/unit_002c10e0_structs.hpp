@@ -1,9 +1,8 @@
 /*
- * System overview (header): Field layouts used by src/anon/unit_002c10e0.cpp (dk::WM_TOTAL_INFO,
- *   the worldmap::Player view seen by the ActionWarp / ActionDash handlers, and worldmap::Gumi).
- *   Only offsets seen in that file are named.
- * Used by: src/anon/unit_002c10e0.cpp.
- * Types: WmTiObj2D, WmTotalInfo, WmActParam, WmActWarp, WmActor, WmGumi.
+ * The world map total info panel (dk::WM_TOTAL_INFO) and the Gummi Ship route objects
+ * (worldmap::Gumi, worldmap::Course). The panel has a dk::Obj2D part with an image freeze and a
+ * YI::LAYOUT; the other views are the objects that the warp and dash actions read. Used by
+ * unit_002c10e0.cpp.
  */
 #pragma once
 // Field layouts used by src/anon/unit_002c10e0.cpp (dk::WM_TOTAL_INFO, the worldmap::Player view

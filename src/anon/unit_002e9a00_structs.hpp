@@ -1,8 +1,6 @@
 /*
- * System overview (header): Ts::TARGET_SEARCHER and the YS::OBJ fields it reads
- *   (unit_002e9a00.cpp).
- * Used by: src/anon/unit_002e9a00.cpp.
- * Types: TsTargetRec, TsTargetSearcher, TsObj.
+ * The target searcher (Ts::TARGET_SEARCHER): a ring of remembered targets (object and collision
+ * key) with its size and position, plus the search limits. Used by unit_002e9a00.cpp.
  */
 #pragma once
 // Ts::TARGET_SEARCHER and the YS::OBJ fields it reads (unit_002e9a00.cpp).

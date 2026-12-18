@@ -1,10 +1,7 @@
 /*
- * System overview (header): YS::OBJ, YS::LOCKON and YS::RC_SEARCHER layouts as seen through raw
- *   offsets in unit_0019ba60.cpp. Only the fields that unit_0019ba60.cpp touches are named;
- *   everything else is padding.
- * Used by: src/anon/unit_0019ba60.cpp.
- * Types: YsObjCtl, YsObjSub130, YsObj19ba60, YsLockon, YsRcOwner, YsRcSearcher, YsRecom,
- *   YsCommandRec, YsCommandOverride.
+ * Lock-on and reaction command search (YS::LOCKON, YS::RC_SEARCHER) and the YS::OBJ fields they
+ * read: the controller object, the player command object and the lock-on record. Used by
+ * unit_0019ba60.cpp, unit_001a6a10.cpp, unit_001d7458.cpp and one more.
  */
 #ifndef UNIT_0019BA60_OBJ_H
 #define UNIT_0019BA60_OBJ_H

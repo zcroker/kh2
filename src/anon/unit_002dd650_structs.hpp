@@ -1,8 +1,7 @@
 /*
- * System overview (header): Ti::MGJumpPlayer as seen by unit_002dd650.cpp: a YS::PLAYER followed by
- *   Ti::MG* player fields.
- * Used by: src/anon/unit_002dd650.cpp.
- * Types: MgJumpPlayer.
+ * The jump minigame player in the 100 Acre Wood (Ti::MGJumpPlayer, Pooh): a YS::PLAYER followed by
+ * the minigame fields, such as the last position and the stick scale that grows with stick input.
+ * Used by unit_002dd650.cpp.
  */
 #ifndef UNIT_002DD650_STRUCTS_HPP
 #define UNIT_002DD650_STRUCTS_HPP

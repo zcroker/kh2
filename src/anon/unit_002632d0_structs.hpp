@@ -1,8 +1,6 @@
 /*
- * System overview (header): Data layouts used by src/anon/unit_002632d0.cpp that no shared header
- *   covers.
- * Used by: src/anon/unit_002632d0.cpp.
- * Types: IShopInfoHeader.
+ * The header of a shop data file (Tz::IShopInfo: magic 'TZSH', version 7). Used by
+ * unit_002632d0.cpp (camp menu Items page, help window and shop data checks).
  */
 #pragma once
 // Data layouts used by src/anon/unit_002632d0.cpp that no shared header covers.

@@ -1,9 +1,8 @@
 /*
- * System overview (header): Structs for src/anon/unit_002e1908.cpp (Ti::MG_EHSidecar, the side-car
- *   shooting minigame). Only the fields this unit touches are named; unclear fields keep field_<hex
- *   offset>.
- * Used by: src/anon/unit_002e1908.cpp.
- * Types: TiCourseInfo, TiEHSidecar.
+ * The side-car shooting minigame (Ti::MG_EHSidecar, a Ti::MiniGame), probably a ride shooting
+ * section in world EH. The course record from Ti::MapPathOpt gives the start and end of the path
+ * position and the node used for the path matrix; the minigame struct keeps the player's place on
+ * the path. Used by unit_002e1908.cpp and unit_002e2d18.cpp.
  */
 // Structs for src/anon/unit_002e1908.cpp (Ti::MG_EHSidecar, the side-car shooting minigame).
 // Only the fields this unit touches are named; unclear fields keep field_<hex offset>.

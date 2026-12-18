@@ -1,9 +1,7 @@
 /*
- * System overview (header): Layouts seen through raw offsets in unit_001664c0.cpp. Unclear fields
- *   are named by offset. The status object at +0x48c (hp/max_hp/mp/max_mp) and its flags at +0x7f8
- *   reuse FrObj/YsSheet from unit_0010f338_structs.hpp.
- * Used by: src/anon/unit_001664c0.cpp.
- * Types: GsRect166, ImgHdr166, ImgFile166, Fade4240, Once167228.
+ * Views used by unit_001664c0.cpp, including the 16-byte GS frame and texture rect (frame buffer
+ * base, width, height, pixel format) used to build TEX0. The status object of an ally (HP and MP)
+ * is reused from unit_0010f338_structs.hpp; unclear fields are named by offset.
  */
 // Layouts seen through raw offsets in unit_001664c0.cpp. Unclear fields are named by offset.
 // The status object at +0x48c (hp/max_hp/mp/max_mp) and its flags at +0x7f8 reuse FrObj/YsSheet

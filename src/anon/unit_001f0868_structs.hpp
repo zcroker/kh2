@@ -1,8 +1,7 @@
 /*
- * System overview (header): pppDrawMdlLoopZ: work area (at the particle object's work + offs[2])
- *   and its parameter record.
- * Used by: src/anon/unit_001f0868.cpp.
- * Types: PppLoopZWork, PppLoopZParam.
+ * The pppDrawMdlLoopZ particle program (an oscillator for model effects): its work area and its
+ * parameter record with the two start positions and the values added to speed and acceleration.
+ * Used by unit_001f0868.cpp.
  */
 #pragma once
 #include "../common/types.h"

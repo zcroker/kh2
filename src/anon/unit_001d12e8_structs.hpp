@@ -1,8 +1,6 @@
 /*
- * System overview (header): Struct views used by src/anon/unit_001d12e8.cpp (YS::SORA command and
- *   voice handlers).
- * Used by: src/anon/unit_001d12e8.cpp.
- * Types: YsSoraObj1d1.
+ * Sora (YS::SORA): a YS::PLAYER plus his own fields, such as the summon effect started on summon.
+ * Used by unit_001d12e8.cpp (Sora's command message handler).
  */
 // Struct views used by src/anon/unit_001d12e8.cpp (YS::SORA command and voice handlers).
 #pragma once

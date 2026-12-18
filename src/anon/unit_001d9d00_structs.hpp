@@ -1,9 +1,7 @@
 /*
- * System overview (header): Structs for src/anon/unit_001d9d00.cpp (YS::JIGSAWPIECE, YS::CROWDOBJ
- *   and helpers).
- * Used by: src/anon/unit_001d9d00.cpp.
- * Types: YsJigsawPiece1d9, YsCrowdObj1d9, IndexPool1d9, YsZoneCylinder1d9, YsJigsawEntry1d9,
- *   YsJigsawTable1d9, YsZoneRot1d9, YsZone1d9.
+ * Jigsaw puzzle pieces and crowd objects. YS::JIGSAWPIECE (a YS::STDOBJ) has its effect handle and
+ * jigsaw table entry; YS::CROWDOBJ (0xa00 bytes) spawns and tracks a group of child objects. Used
+ * by unit_001d9d00.cpp.
  */
 // Structs for src/anon/unit_001d9d00.cpp (YS::JIGSAWPIECE, YS::CROWDOBJ and helpers).
 #ifndef UNIT_001D9D00_STRUCTS_HPP

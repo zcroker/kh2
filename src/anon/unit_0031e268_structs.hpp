@@ -1,7 +1,8 @@
 /*
- * System overview (header): struct layouts used by src/anon/unit_0031e268.cpp.
- * Types: SeNode12, SeOwner, ListHead, LinkNode28, LinkNode3c, LinkNodeC0, Flags10cObj, Word_a00Obj,
- *   VtWord, S32Word, U32Word, TutorialWidgetObj and 1 more.
+ * Objects torn down by the linkonce destructors in unit_0031e268.cpp, named by offset. SeNode12 is
+ * a 12-byte sound node freed by the YS::SINGLETON_SE destructor; the big object is a large YS::OBJ
+ * subclass with a voice member, two sound nodes and attack members. Also used by
+ * unit_0031f2f8_structs.hpp.
  */
 // Layouts seen by the linkonce copies in unit_0031e268.cpp. Names are by offset or by clear use only;
 // vtable words are written as u32 like the original code.

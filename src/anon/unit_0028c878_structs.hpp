@@ -1,8 +1,7 @@
 /*
- * System overview (header): Struct layouts used by src/anon/unit_0028c878.cpp (Tz menu sprites,
- *   LightCur, MultiSeq).
- * Used by: src/anon/unit_0028c878.cpp.
- * Types: Seq878, MultiSeq878, SprInfo878.
+ * Menu sprite helpers: Tz::MultiSeq, an array of 380-byte YI::SEQUENCE slots with their current
+ * number and loop mode. Tz::LightCur (the glowing menu cursor) is in ../tozawa/light_cur_obj.h.
+ * Used by unit_0028c878.cpp, unit_0023e5d0.cpp and unit_0025f6b8.cpp.
  */
 // Struct layouts used by src/anon/unit_0028c878.cpp (Tz menu sprites, LightCur, MultiSeq).
 #ifndef UNIT_0028C878_STRUCTS_HPP

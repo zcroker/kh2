@@ -1,7 +1,6 @@
 /*
- * System overview (header): Struct views used by unit_0026c450.cpp (Tz camp menu: party, selector).
- * Used by: src/anon/unit_0026c450.cpp.
- * Types: TzInputState.
+ * The Party page of the camp menu and the selector base: the input state from the menu cursor,
+ * whose button bits drive Tz::Selector::Control. Used by unit_0026c450.cpp.
  */
 #ifndef UNIT_0026C450_STRUCTS_HPP
 #define UNIT_0026C450_STRUCTS_HPP

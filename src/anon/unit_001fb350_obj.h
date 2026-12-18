@@ -1,9 +1,7 @@
 /*
- * System overview (header): ppp particle program layouts as seen through raw offsets in
- *   unit_001fb350.cpp. Only fields that the unit touches are named; everything else is padding.
- * Used by: src/anon/unit_001fb350.cpp.
- * Types: PppCmd, PppIn, KeLnsWork, KeLnsClmWork, KeLnsLpWork, Work_fbd60, Work_fbf70, Work_fc158,
- *   Work_fc530, Work_fc598, Work_fc658.
+ * The common particle program ("ppp") types: the particle object passed to each program, the
+ * program command (offsets of the work areas) and the head of the program input record. Used by
+ * unit_001fb350.cpp, unit_001f5978.cpp, unit_001f6b68.cpp and about five more.
  */
 #pragma once
 // ppp particle program layouts as seen through raw offsets in unit_001fb350.cpp.

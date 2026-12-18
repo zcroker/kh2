@@ -1,8 +1,8 @@
 /*
- * System overview (header): Data layout behind dk::Obj2D (the class in harata/libdk/obj2d.hpp has
- *   no fields).
- * Used by: src/anon/unit_001391c8.cpp.
- * Types: Obj2DData, Obj2DList, Obj2DManager, Obj2DTask.
+ * The data behind dk::Obj2D, the base of 2D HUD and menu objects. Each object is a node in its
+ * manager's two lists, with flags (leave, hide, pause), a group value and the task made by link().
+ * The two managers at dk_obj2d_managers (stride 0x70) hold the lists. Used by unit_001391c8.cpp,
+ * unit_001374c8.cpp, unit_002b3ac8.cpp, unit_002c2228.cpp and more.
  */
 #pragma once
 

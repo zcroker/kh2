@@ -1,8 +1,7 @@
 /*
- * System overview (header): One world row of the Jiminy treasure list (8 bytes, 15 of them at
- *   0x1000).
- * Used by: src/anon/unit_002a40c8.cpp.
- * Types: TzJmTreasureWorld, TzJmTreasureWork.
+ * The treasure page of Jiminy's Journal (Tz::JmTreasure). Each world row (8 bytes, 15 of them) has
+ * a "has entries" flag and its number of list rows; the work block (pointer at jm_treasure_work)
+ * has the header counts and the total row count. Used by unit_002a40c8.cpp.
  */
 #ifndef UNIT_002A40C8_STRUCTS_HPP
 #define UNIT_002A40C8_STRUCTS_HPP

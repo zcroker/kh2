@@ -1,7 +1,7 @@
 /*
- * System overview (header): YS::PRIZEEFFECT_PO / YS::PRIZE_PO layouts as seen by unit_001ca8e0.cpp.
- * Used by: src/anon/unit_001ca8e0.cpp.
- * Types: YsPrizeEffectPo, YsPrizePoBlock, YsPrizePoPool, YsPrizePo, YsPoTableEntry, YsObjMatrix.
+ * "PO" prizes and prize effects for the 100 Acre Wood minigames. YS::PRIZEEFFECT_PO is a
+ * YS::PRIZEEFFECT (0x54 bytes) with extra fields such as a fall vector; YS::PRIZE_PO reaches a
+ * size block through its list. Used by unit_001ca8e0.cpp.
  */
 #pragma once
 // YS::PRIZEEFFECT_PO / YS::PRIZE_PO layouts as seen by unit_001ca8e0.cpp.

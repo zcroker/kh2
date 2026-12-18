@@ -1,9 +1,7 @@
 /*
- * System overview (header): Struct layouts used by src/anon/unit_002be020.cpp (worldmap::Libretto,
- *   worldmap::Obj). worldmap::Libretto itself is in src/worldmap/libretto.hpp.
- * Used by: src/anon/unit_002be020.cpp.
- * Types: U2BE020_LibrettoSlot, U2BE020_BarEntry, U2BE020_ObjWidget, U2BE020_Flag1ac, U2BE020_Obj,
- *   U2BE020_VObj.
+ * World map objects and story scenes (worldmap::Libretto, in src/worldmap/libretto.hpp). Views of
+ * a libretto slot, the 16-byte BAR archive entry with its motion or voice id, and
+ * worldmap::ObjWidget (560 bytes, a model widget on the map). Used by unit_002be020.cpp.
  */
 // Struct layouts used by src/anon/unit_002be020.cpp (worldmap::Libretto, worldmap::Obj).
 // worldmap::Libretto itself is in src/worldmap/libretto.hpp.

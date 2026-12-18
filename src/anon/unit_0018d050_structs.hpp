@@ -1,8 +1,7 @@
 /*
- * System overview (header): Battle object as seen by YS::ATTACK (attack owner / attack target).
- * Used by: src/anon/unit_0018d050.cpp.
- * Types: YsAtkBtlObj, YsAtkInfo, YsAtkDamage, YsAtkHitData, YsAtkHit, YsAttack, YsAttackCheckTimer,
- *   YsAttackCheck, YsComboParam.
+ * A battle object as seen by the attack code (YS::ATTACK as owner or target): effect list, state
+ * flags that skip hit effects, team, a bit set of attack ids already hit and a reference count of
+ * attacks that hold it. Used by unit_0018d050.cpp and unit_001bff88.cpp.
  */
 #ifndef UNIT_0018D050_STRUCTS_HPP
 #define UNIT_0018D050_STRUCTS_HPP

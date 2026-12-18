@@ -1,9 +1,7 @@
 /*
- * System overview (header): Memory layouts used by unit_001bc568.cpp (YS::COMMAND_MENU,
- *   YS::PLAYER_COMMAND and the objects they point at). Only the fields that file touches are named;
- *   the rest is padding.
- * Used by: src/anon/unit_001bc568.cpp.
- * Types: YsCmdObjSub, YsCmdObj.
+ * The command menu logic (YS::COMMAND_MENU, YS::PLAYER_COMMAND): the player object a command menu
+ * belongs to, with its prize counter and mode. Command elements are YsCommandElem from
+ * commandelem_obj.h. Used by unit_001bc568.cpp.
  */
 #pragma once
 

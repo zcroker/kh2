@@ -1,9 +1,7 @@
 /*
- * System overview (header): menu widget tree node (menu__Widget__*): children in a singly linked
- *   list (children.head .. children.tail through next), each child points back to its parent.
- * Used by: src/anon/unit_002ecdb0.cpp.
- * Types: MenuWidgetList, MenuWidget, ActObj2ecdb0, Effect2ed508, MenuMode, EffectSrc2ed508,
- *   Obj2edca0, Obj2eda10.
+ * The menu widget tree (menu::Widget): each widget has hide flags, a list of child widgets (head
+ * and tail), and an x and y offset added up from its parent when the tree is drawn. Used by
+ * unit_002ecdb0.cpp.
  */
 #pragma once
 

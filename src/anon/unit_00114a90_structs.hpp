@@ -1,9 +1,6 @@
 /*
- * System overview (header): Layouts used through raw offsets in unit_00114a90.cpp
- *   (kn::FriendPersonality subclasses, kn::Stitch). Names are by use where clear, otherwise by
- *   offset.
- * Used by: src/anon/unit_00114a90.cpp.
- * Types: Arg115128Sub, Arg115128, KnStitchView.
+ * Guest ally personalities (kn::FriendPersonality subclasses) and Stitch. The kn::Stitch view has
+ * the movement and turn limits used to face and reach the target. Used by unit_00114a90.cpp.
  */
 // Layouts used through raw offsets in unit_00114a90.cpp (kn::FriendPersonality subclasses, kn::Stitch).
 // Names are by use where clear, otherwise by offset.

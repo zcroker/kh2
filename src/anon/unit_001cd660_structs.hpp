@@ -1,8 +1,7 @@
 /*
- * System overview (header): Data layouts used by src/anon/unit_001cd660.cpp (YS::CHOOSE_ATTACK,
- *   YS::CROWD_EVENT).
- * Used by: src/anon/unit_001cd660.cpp.
- * Types: YsChooseAttack, YsCrowdEvent, YsCrowdObj.
+ * The attack chooser and crowd events. YS::CHOOSE_ATTACK holds the owner object, an attack table
+ * (count plus 0x48-byte entries) and a bit set of enabled entries; YS::CROWD_EVENT is a YS::STDOBJ
+ * that points to its parent crowd object. Used by unit_001cd660.cpp.
  */
 #pragma once
 // Data layouts used by src/anon/unit_001cd660.cpp (YS::CHOOSE_ATTACK, YS::CROWD_EVENT).

@@ -1,8 +1,7 @@
 /*
- * System overview (header): Data layouts used by src/anon/unit_0029d008.cpp (Tz::JmDic, Jiminy
- *   dictionary pages).
- * Used by: src/anon/unit_0029d008.cpp.
- * Types: JmDicWork, JmInfo3Entry.
+ * The Characters pages of Jiminy's Journal (Tz::JmDic) and the Ansem reports. The global
+ * jm_dic_work holds the world id and the list of entry ids shown; the info record names the unit
+ * to load for the character model. Used by unit_0029d008.cpp.
  */
 #pragma once
 // Data layouts used by src/anon/unit_0029d008.cpp (Tz::JmDic, Jiminy dictionary pages).

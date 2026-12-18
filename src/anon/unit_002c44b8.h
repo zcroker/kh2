@@ -1,9 +1,8 @@
 /*
- * System overview (header): C views of the dk sprite objects used by dk::WM_LANDING::createSelect
- *   (unit_002c44b8.c). C++ code should use src/harata/libdk/sprite.hpp (DkSprite /
- *   DkSpriteMessage); these match those layouts at the offsets named here.
- * Used by: src/anon/unit_002c44b8.c.
- * Types: DkSprite44b8, DkSpriteMsg44b8, DkMenuItem44b8, YiImage44b8.
+ * C views of the dk sprites used by the list page builder of the world map landing menu
+ * (dk::WM_LANDING::createSelect), which is in C: dk::Sprite (0x198 bytes, with its YI::SEQUENCE,
+ * sequence number and parent sprite) and the message sprite. C++ code uses
+ * src/harata/libdk/sprite.hpp instead. Used by unit_002c44b8.c.
  */
 #ifndef UNIT_002C44B8_H
 #define UNIT_002C44B8_H

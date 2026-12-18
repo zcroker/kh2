@@ -1,6 +1,8 @@
 /*
- * System overview (header): struct layouts used by src/anon/unit_0031f2f8.cpp.
- * Types: WinChildVt, WinChild, Word70Obj, YsList2.
+ * Window objects reached by the linkonce copies in unit_0031f2f8.cpp. WinChild and its vtable
+ * WinChildVt are the YS::WINDOW_OBJ2D child of a window (slot 0x8 is the destructor); Word70Obj
+ * and YsList2 are small helper objects named by offset. Reuses the window layouts of
+ * unit_0031e268_structs.hpp.
  */
 // Layouts seen by the linkonce copies in unit_0031f2f8.cpp. Reuses the window and SE owner layouts
 // from unit_0031e268_structs.hpp (Win590, Win398Inner, SeOwner); names are by offset or clear use only.

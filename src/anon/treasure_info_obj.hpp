@@ -1,6 +1,8 @@
 /*
- * System overview (header): struct layouts used by src/anon/unit_001374c8.cpp.
- * Types: TreasureSubImage, TreasureObj, TreasurePrizeEntry, TreasureInfoMgr.
+ * The treasure and prize info windows (dk::TREASURE_INFO). TreasureObj is one window: two sprites,
+ * a countdown timer, the item id (-1 = none), its item picture and the message id. TreasureInfoMgr
+ * (pointer in dk_treasure_info_manager) owns the windows and a 16-entry ring of TreasurePrizeEntry
+ * records for prizes waiting to be shown. Used by unit_001374c8.cpp.
  */
 #pragma once
 

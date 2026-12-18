@@ -1,8 +1,7 @@
 /*
- * System overview (header): ppp MegaBirth (matrix head) program input record used by
- *   unit_00204dd8.cpp.
- * Used by: src/anon/unit_00204dd8.cpp.
- * Types: PppMbMtxDef.
+ * Input record of the MegaBirth particle emitter with a matrix head (ppp effect scripts): particle
+ * count, birth type (how the start matrix is built), a direction and flags that ask for extra per-
+ * particle arrays. Used by unit_00204dd8.cpp.
  */
 #ifndef UNIT_00204DD8_STRUCTS_HPP
 #define UNIT_00204DD8_STRUCTS_HPP

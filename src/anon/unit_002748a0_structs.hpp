@@ -1,8 +1,8 @@
 /*
- * System overview (header): Field layouts for the Jiminy menu objects in unit_002748a0.cpp
- *   (Tz::Jiminy). Only offsets seen in that file are named; names say how the code uses a field.
- * Used by: src/anon/unit_002748a0.cpp.
- * Types: TzJmFrame, TzJmMenu, TzJmMenuInfo, TzJmCurPos, TzJmSelPt.
+ * The main screen of Jiminy's Journal (Tz::Jiminy). TzJmFrame is the main frame block: the L, R
+ * and main frame sprites and the text built for the page switch labels. TzJmMenu and TzJmMenuInfo
+ * hold the menu state and the sequence table, TzJmCurPos and TzJmSelPt the cursor and selection
+ * points. Used by unit_002748a0.cpp.
  */
 #pragma once
 // Field layouts for the Jiminy menu objects in unit_002748a0.cpp (Tz::Jiminy).

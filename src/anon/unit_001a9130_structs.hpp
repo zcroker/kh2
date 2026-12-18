@@ -1,10 +1,6 @@
 /*
- * System overview (header): Struct views used by unit_001a9130 (YS::OBJDATA, BAR files,
- *   YS::MESSAGEDRAW, YS::FONT packets). Only the fields this unit touches are named; the rest is
- *   padding.
- * Used by: src/anon/unit_001a9130.cpp.
- * Types: U1a9BarHdr, U1a9BarEntry, U1a9Model, U1a9ObjData, U1a9Ftst, U1a9Font, U1a9FontPacket,
- *   U1a9Measure, U1a9MessageDraw.
+ * Message text drawing (YS::MESSAGEDRAW) and object data: the BAR archive header (magic and flags)
+ * and the BAR entry with its data. Used by unit_001a9130.cpp.
  */
 #pragma once
 // Struct views used by unit_001a9130 (YS::OBJDATA, BAR files, YS::MESSAGEDRAW, YS::FONT packets).

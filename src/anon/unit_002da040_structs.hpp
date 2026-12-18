@@ -1,8 +1,7 @@
 /*
- * System overview (header): Data layouts for the Hachimitsu (Pooh honey) minigame objects used by
- *   unit_002da040.cpp.
- * Used by: src/anon/unit_002da040.cpp.
- * Types: HmEntry, HmObj, HmPod, HmPo, HmGopher, HmPlayer, HmCfg, HmGame, HmColl.
+ * Objects of the Pooh honey hunt minigame (Hachimitsu). All Ti::MG* objects start with the YS::OBJ
+ * base and a minigame entry; the entry data gives the rotation and the base motion id offset. Used
+ * by unit_002da040.cpp.
  */
 #ifndef UNIT_002DA040_STRUCTS_HPP
 #define UNIT_002DA040_STRUCTS_HPP

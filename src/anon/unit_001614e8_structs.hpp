@@ -1,8 +1,8 @@
 /*
- * System overview (header): Field layouts seen from src/anon/unit_001614e8.cpp (dk::Motion methods
- *   and small vector helpers). Only offsets touched in that file are named.
- * Used by: src/anon/unit_001614e8.cpp.
- * Types: DkMotion1614, DkMotionOwner1614, Vec3Pair1614, Vec4Pair1614, Sphere1614.
+ * Motion and camera helpers of the dk library. DkMotion1614 is the dk::Motion data: a matrix, the
+ * motion table index, the owner object and the current motion. DkMotionOwner1614 is the object
+ * that owns it; Vec3Pair1614, Vec4Pair1614 and Sphere1614 are small vector and bounding records.
+ * Used by unit_001614e8.cpp.
  */
 #pragma once
 // Field layouts seen from src/anon/unit_001614e8.cpp (dk::Motion methods and small vector helpers).

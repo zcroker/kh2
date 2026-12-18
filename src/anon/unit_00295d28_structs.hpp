@@ -1,7 +1,7 @@
 /*
- * System overview (header): Struct views used by unit_00295d28.cpp (Tz::JmReport / Tz::JmStory).
- * Used by: src/anon/unit_00295d28.cpp.
- * Types: JmSpriteSeq, JmLayoutHead.
+ * The Story and Report pages of Jiminy's Journal (Tz::JmStory, Tz::JmReport): views of the
+ * YI::SEQUENCE flag word inside a dk::Sprite and of the layout object with its image freeze. Used
+ * by unit_00295d28.cpp and unit_0026f0a0.cpp.
  */
 #ifndef UNIT_00295D28_STRUCTS_HPP
 #define UNIT_00295D28_STRUCTS_HPP

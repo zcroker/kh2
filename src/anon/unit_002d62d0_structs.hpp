@@ -1,8 +1,7 @@
 /*
- * System overview (header): Struct layouts used by src/anon/unit_002d62d0.cpp (Ti::MGOarashi
- *   actions and objects).
- * Used by: src/anon/unit_002d62d0.cpp.
- * Types: U2D62D0_Action, U2D62D0_Obj, U2D62D0_VObj, U2D62D0_Matrix, U2D62D0_Vec4.
+ * Objects of the Pooh "Oarashi" (windstorm) minigame (Ti::MGOarashiPo, the balloon and the tornado
+ * actions). The action struct has a timer that counts down by the frame time; the other types are
+ * small vector, matrix and vtable views. Used by unit_002d62d0.cpp.
  */
 // Struct layouts used by src/anon/unit_002d62d0.cpp (Ti::MGOarashi actions and objects).
 #ifndef UNIT_002D62D0_STRUCTS_HPP

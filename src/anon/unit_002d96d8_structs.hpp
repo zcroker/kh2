@@ -1,8 +1,7 @@
 /*
- * System overview (header): Data layouts used by unit_002d96d8.cpp (Ti::MGHachimitsuPlayer, Pooh
- *   honey minigame).
- * Used by: src/anon/unit_002d96d8.cpp.
- * Types: HachiGame, HachiPlayer.
+ * The Pooh honey hunt minigame in the 100 Acre Wood ("hachimitsu" is honey). The minigame object
+ * (global ti_mini_game_current) has an "over" flag that stops everything; Ti::MGHachimitsuPlayer
+ * is the special player with its move vector and motion. Used by unit_002d96d8.cpp.
  */
 #ifndef UNIT_002D96D8_STRUCTS_HPP
 #define UNIT_002D96D8_STRUCTS_HPP

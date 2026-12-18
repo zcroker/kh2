@@ -1,8 +1,7 @@
 /*
- * System overview (header): Structs for src/anon/unit_00320528.cpp (raw offsets turned into fields;
- *   bytes unchanged).
- * Used by: src/anon/unit_00320528.cpp.
- * Types: Mission38_320, MissionObj320, Obj34e8b8_320, Ent8_320, Table8_320, Half320, VObjP320.
+ * Mission display objects built by the linkonce copies in unit_00320528.cpp: a 0x38-byte mission
+ * counter element and the static mission object made by the mission.cpp static constructor, which
+ * holds several YS::MISSION2D parts.
  */
 // Structs for src/anon/unit_00320528.cpp (raw offsets turned into fields; bytes unchanged).
 #ifndef UNIT_00320528_STRUCTS_HPP

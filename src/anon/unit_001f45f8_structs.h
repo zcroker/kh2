@@ -1,8 +1,8 @@
 /*
- * System overview (header): Work area layouts for unit_001f45f8 (ppp programs). Only touched fields
- *   are named.
- * Used by: src/anon/unit_001f45f8.cpp.
- * Types: WorkShipolyDes, PppTblEnt.
+ * Work areas of particle ("ppp") programs for thunder effects and part transforms. WorkShipolyDes
+ * is the pppEiDrawShipolyDes work area (a buffer freed with pppFree); PppTblEnt is a 16-byte entry
+ * of the part manager table, pointing to the object base of the work areas. Used by
+ * unit_001f45f8.cpp.
  */
 #pragma once
 // Work area layouts for unit_001f45f8 (ppp programs). Only touched fields are named.

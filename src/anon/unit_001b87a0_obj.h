@@ -1,8 +1,8 @@
 /*
- * System overview (header): Fields of a YS::OBJ (any object on the ys_obj_list list) as used in
- *   unit_001b87a0.cpp. Only the fields this unit touches are named; the rest is padding.
- * Used by: src/anon/unit_001b87a0.cpp.
- * Types: U1b87a0Obj, U1b87a0WorldFlag, U1b87a0ItemEntry, U1b87a0Rec8fd8, U1b87a0Rec90a8.
+ * Game objects and records used by the world flag and object task code. U1b87a0Obj is a YS::OBJ on
+ * ys_obj_list (only the touched fields, such as the Drive form id); U1b87a0WorldFlag is a
+ * YS::WORLDFLAG record with the offset of its code; U1b87a0ItemEntry is an item table entry with
+ * its message id. Used by unit_001b87a0.cpp, unit_001b6a50.cpp and unit_001d4f40.cpp.
  */
 #ifndef UNIT_001B87A0_OBJ_H
 #define UNIT_001B87A0_OBJ_H

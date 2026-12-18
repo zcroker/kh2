@@ -1,7 +1,7 @@
 /*
- * System overview (header): Struct views used by unit_002b0950.cpp (Tz::JmPuzzle).
- * Used by: src/anon/unit_002b0950.cpp.
- * Types: JmItemEntry.
+ * Item table entry as read by the Journal puzzle page (Tz::JmPuzzle): the message id of the item
+ * name and the help message id. See also U1b87a0ItemEntry in unit_001b87a0_obj.h. Used by
+ * unit_002b0950.cpp.
  */
 #ifndef UNIT_002B0950_STRUCTS_HPP
 #define UNIT_002B0950_STRUCTS_HPP

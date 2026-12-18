@@ -1,9 +1,7 @@
 /*
- * System overview (header): Field layouts for src/anon/unit_0027f2b0.cpp (gumi pause / game over
- *   menus, advice window, Tz::PartyInfo accessors, item picture draw). Only offsets seen in that
- *   file are named; names say how the code uses a field.
- * Used by: src/anon/unit_0027f2b0.cpp.
- * Types: GpBase, GpAdvice, PartyEntry, PartyInfoData, GpWork.
+ * The Gummi Ship pause menu and game over screen. Views of the dk::Obj2D base shared by the menu
+ * objects (also cast onto Tz::Layout here) and of the advice window work at
+ * gumi_pause_advice_work. Used by unit_0027f2b0.cpp.
  */
 #pragma once
 // Field layouts for src/anon/unit_0027f2b0.cpp (gumi pause / game over menus, advice window,

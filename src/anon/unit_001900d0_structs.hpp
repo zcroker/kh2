@@ -1,7 +1,7 @@
 /*
- * System overview (header): Struct views used by unit_001900d0 (YS::TARGET helpers).
- * Used by: src/anon/unit_001900d0.cpp.
- * Types: YsTargetPoint, YsCollisionPos, YsObjParam130.
+ * Targets (YS::TARGET). Views of a fixed target point object, of YS::COLLISION as the target code
+ * fills it, and of the object record whose value scales the auto lock-on range. Used by
+ * unit_001900d0.cpp.
  */
 // Struct views used by unit_001900d0 (YS::TARGET helpers).
 #pragma once

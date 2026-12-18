@@ -1,8 +1,7 @@
 /*
- * System overview (header): Layouts used by the sa::EVENT bin-command handlers in
- *   unit_0022d358.cpp. Names are by use where clear, otherwise by offset.
- * Used by: src/anon/unit_0022d358.cpp.
- * Types: EvCmd, EvCmdU, EvCmdB, EvCmdPosi, EvCmdScale, EvEntryWork, EvActor, EvEffect.
+ * Event (cutscene) bin commands (sa::EVENT). A command has the event frame it fires on and its
+ * arguments, often an actor entry index; signed and unsigned views exist. Used by
+ * unit_0022d358.cpp and unit_00224780_structs.hpp.
  */
 // Layouts used by the sa::EVENT bin-command handlers in unit_0022d358.cpp.
 // Names are by use where clear, otherwise by offset.

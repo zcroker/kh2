@@ -1,8 +1,7 @@
 /*
- * System overview (header): Field layouts for Tz::MenuObj and Tz::Layout as used in
- *   src/anon/unit_0023e5d0.cpp.
- * Used by: src/anon/unit_0023e5d0.cpp.
- * Types: MenuObjSlot, MenuObjLayout.
+ * 3D model objects in menus (Tz::MenuObj) and layout playback (Tz::Layout). A MenuObj has four
+ * 0x140-byte model slots with rotation, translation, scale, the kn::ModelObj and its object data.
+ * Used by unit_0023e5d0.cpp, unit_0023d260.cpp and unit_002588e8.cpp.
  */
 #pragma once
 // Field layouts for Tz::MenuObj and Tz::Layout as used in src/anon/unit_0023e5d0.cpp.

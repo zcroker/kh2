@@ -1,7 +1,7 @@
 /*
- * System overview (header): struct layouts used by src/anon/unit_002c4ca8.cpp,
- *   src/anon/unit_0011a660.cpp, src/anon/unit_002588e8.cpp.
- * Types: Auto80_199QueueCopy.
+ * A 20-byte record (Auto80_199QueueCopy) copied as five words by functions in the auto80_199_queue
+ * collection. Included by unit_002c4ca8.cpp, unit_0011a660.cpp, unit_002588e8.cpp and many other
+ * units.
  */
 #pragma once
 

@@ -1,7 +1,7 @@
 /*
- * System overview (header): Data layouts used by src/anon/unit_00189d38.cpp.
- * Used by: src/anon/unit_00189d38.cpp.
- * Types: AnmatrRange, BodyCylinder.
+ * Animation attributes and collision shapes: the frame window of an attribute entry (YS::ANMATR,
+ * start and end frame, 0xffff = open ended) and the body cylinder (radius and height) used for
+ * overlap tests. Used by unit_00189d38.cpp.
  */
 #pragma once
 // Data layouts used by src/anon/unit_00189d38.cpp.

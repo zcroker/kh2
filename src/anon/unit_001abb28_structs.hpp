@@ -1,7 +1,8 @@
 /*
- * System overview (header): Structs for src/anon/unit_001abb28.cpp (YS windows and their parts).
- * Used by: src/anon/unit_001abb28.cpp.
- * Types: YsPadState.
+ * Pad state passed to the message window parts (YS::TURNPAGE::exec, YS::CURSOR::exec): YsPadState
+ * holds the newly pressed buttons at +0x08; its other fields are not named yet. The window classes
+ * themselves are in src/yasui/libys/window_obj.h. Used by unit_001abb28.cpp and
+ * menu/tutorial_widget.cpp.
  */
 // Structs for src/anon/unit_001abb28.cpp (YS windows and their parts).
 #ifndef UNIT_001ABB28_STRUCTS_HPP

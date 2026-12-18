@@ -1,10 +1,7 @@
 /*
- * System overview (header): YS::OBJ layout as seen through raw offsets in unit_00171e58.cpp (script
- *   trap functions). Trap arguments carry an object reference (YsTrapRef) whose second word is the
- *   object. Only fields that unit_00171e58.cpp touches are named.
- * Used by: src/anon/unit_00171e58.cpp.
- * Types: YsTrapCtl, YsTrapSub818Rec, YsTrapSub818, YsTrapObj, YsTrapRef, YsTrapUnk174b48,
- *   YsTrapUnk175130, YsTrapBeltTask, YsTrapListEntry, YsTrapSignalHook.
+ * Script trap calls, part 2 (native functions called by object scripts). YsTrapObj is the YS::OBJ
+ * they act on, with its controller object and a busy flag; YsTrapRef is the object reference
+ * carried by trap arguments. Used by unit_00171e58.cpp.
  */
 #ifndef UNIT_00171E58_OBJ_H
 #define UNIT_00171E58_OBJ_H

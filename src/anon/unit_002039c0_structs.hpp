@@ -1,7 +1,7 @@
 /*
- * System overview (header): ppp work areas used by unit_002039c0.cpp.
- * Used by: src/anon/unit_002039c0.cpp.
- * Types: PppShipolyWork, PppMbEmitMtx.
+ * Work areas of small particle ("ppp") helpers: the pppRyjShipolyBone work area (an init flag and
+ * a buffer freed by its destroy step) and a MegaBirth emitter with a matrix head, whose pointers
+ * are needed by some birth types. Used by unit_002039c0.cpp.
  */
 #ifndef UNIT_002039C0_STRUCTS_HPP
 #define UNIT_002039C0_STRUCTS_HPP

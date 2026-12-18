@@ -1,8 +1,7 @@
 /*
- * System overview (header): Field layouts used by src/anon/unit_0013a8b8.cpp (dk::COMMAND_DRAW and
- *   the objects it reaches). Names are by observed use only; unknowns are field_<hex>.
- * Used by: src/anon/unit_0013a8b8.cpp.
- * Types: CmdOnePool, CmdSpritePool, GaugeSlots, CmdMenuEntry, CmdMenu.
+ * The battle command menu display (dk::COMMAND_DRAW) and the objects it reaches, such as the
+ * player command object it keeps. DkCommandDraw and DkCommandOne themselves are in
+ * ../harata/libdk. Used by unit_0013a8b8.cpp.
  */
 #pragma once
 

@@ -1,8 +1,7 @@
 /*
- * System overview (header): Data layouts used by unit_00324808.cpp (linkonce copies: destructors
- *   and intrusive lists). YS::STDOBJ fields come from unit_00197fe0_obj.h (StdObj).
- * Used by: src/anon/unit_00324808.cpp.
- * Types: U324808VtObj, U324808List, U324808Node94, U324808Node20, U324808Obj325500.
+ * Objects seen by the linkonce destructors in unit_00324808.cpp: a generic polymorphic object
+ * (vtable at 0), an intrusive singly linked list owner with head and tail, and the node type it
+ * unlinks (link word at 0x94). YS::STDOBJ fields come from unit_00197fe0_obj.h.
  */
 #ifndef UNIT_00324808_STRUCTS_HPP
 #define UNIT_00324808_STRUCTS_HPP

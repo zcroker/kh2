@@ -1,8 +1,7 @@
 /*
- * System overview (header): Tz::SimpleStat table at simple_stat_table (6-byte entries, indexed by
- *   simple_stat_index).
- * Used by: src/anon/unit_0027e920.cpp, src/anon/unit_0027e6e0.cpp.
- * Types: SimpleStatEnt.
+ * Table of the simple status window in the menus (Tz::SimpleStat): 6-byte entries at
+ * simple_stat_table with the sequences used for the fade-out and compared with the sprite's
+ * animation. Used by unit_0027e920.cpp and unit_0027e6e0.cpp.
  */
 #pragma once
 // Tz::SimpleStat table at simple_stat_table (6-byte entries, indexed by simple_stat_index).

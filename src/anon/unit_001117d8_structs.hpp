@@ -1,9 +1,8 @@
 /*
- * System overview (header): Layout of the kn::Friend object (a YS object) used by the functions in
- *   unit_001117d8.cpp. Same object as FrObj in unit_0010f338_structs.hpp and FriendLayout in
- *   naka/libkn/friend.hpp; this view holds the fields this unit touches.
- * Used by: src/anon/unit_001117d8.cpp.
- * Types: FdObj.
+ * The ally object (kn::Friend, a YS object) as seen by the party member helpers: target choice and
+ * the "is this enemy still active" checks, which read the shared YS::OBJ flag words. Same object
+ * as FrObj in unit_0010f338_structs.hpp; unclear fields are named by offset. Used by
+ * unit_001117d8.cpp and unit_0010fea0.cpp.
  */
 // Layout of the kn::Friend object (a YS object) used by the functions in unit_001117d8.cpp.
 // Same object as FrObj in unit_0010f338_structs.hpp and FriendLayout in naka/libkn/friend.hpp;

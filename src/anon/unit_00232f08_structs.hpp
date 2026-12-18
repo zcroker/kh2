@@ -1,7 +1,7 @@
 /*
- * System overview (header): Small struct views used by unit_00232f08 (sa::EVENT sequence commands).
- * Used by: src/anon/unit_00232f08.cpp.
- * Types: EvObjEnt, EvReadWk.
+ * Event (cutscene) script commands for actors and motions (sa::EVENT). The event object entry has
+ * the object's resource id and the object once it has appeared; the read work is a partial view of
+ * the event file reader. Used by unit_00232f08.cpp.
  */
 // Small struct views used by unit_00232f08 (sa::EVENT sequence commands).
 #pragma once

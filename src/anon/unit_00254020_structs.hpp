@@ -1,7 +1,7 @@
 /*
- * System overview (header): Struct views used by unit_00254020 (Tz::CmTop camp menu).
- * Used by: src/anon/unit_00254020.cpp.
- * Types: CmTopCurPos, CmItemEnt.
+ * The top page of the camp (pause) menu (Tz::CmTop): the saved cursor positions (cm_top_cur_pos,
+ * cursor and top row for each list) and the item table entry read for the item font colour. Used
+ * by unit_00254020.cpp.
  */
 #ifndef UNIT_00254020_STRUCTS_HPP
 #define UNIT_00254020_STRUCTS_HPP

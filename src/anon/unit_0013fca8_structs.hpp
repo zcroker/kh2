@@ -1,8 +1,9 @@
 /*
- * System overview (header): Struct layouts used by src/anon/unit_0013fca8.cpp (dk::ObjCamera work
- *   data at dk_obj_camera_instance).
- * Used by: src/anon/unit_0013fca8.cpp.
- * Types: ObjCamTarget, ObjCamData, ObjCamInput.
+ * The field camera (dk::ObjCamera) as seen by its implementation. ObjCamData is the work data of
+ * the global instance dk_obj_camera_instance: eye and target vectors, radius values and the auto-
+ * camera turn speed scale. ObjCamTarget is the object the camera follows; ObjCamInput probably
+ * holds the stick input. Used by unit_0013fca8.cpp, unit_0013ef70.cpp and
+ * harata/libdk/cannoncamera.cpp.
  */
 // Struct layouts used by src/anon/unit_0013fca8.cpp (dk::ObjCamera work data at dk_obj_camera_instance).
 #ifndef UNIT_0013FCA8_STRUCTS_HPP

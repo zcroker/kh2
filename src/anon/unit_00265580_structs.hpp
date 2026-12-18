@@ -1,8 +1,7 @@
 /*
- * System overview (header): Structs for src/anon/unit_00265580.cpp (Tz::CmStat / Tz::CmEquip status
- *   menu). Only the fields this unit touches are named; unclear fields keep field_<hex offset>.
- * Used by: src/anon/unit_00265580.cpp.
- * Types: TzCmStatWork, TzCmStatMenu, YsSaveBattle, YsFormRam, YsFormLevelEntry, TzLayoutHead.
+ * The Status and Equipment pages of the camp menu (Tz::CmStat, Tz::CmEquip). The work block behind
+ * cm_stat_work holds the stats sheets of Sora and his Drive forms and the page sprites. Used by
+ * unit_00265580.cpp, unit_00254020.cpp and unit_00271e08.cpp.
  */
 // Structs for src/anon/unit_00265580.cpp (Tz::CmStat / Tz::CmEquip status menu).
 // Only the fields this unit touches are named; unclear fields keep field_<hex offset>.

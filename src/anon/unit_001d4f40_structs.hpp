@@ -1,9 +1,7 @@
 /*
- * System overview (header): Layouts used by unit_001d4f40.cpp. Only the fields this unit touches
- *   are named.
- * Used by: src/anon/unit_001d4f40.cpp.
- * Types: U1d4f40CountObj, U1d4f40Score, U1d4f40FormEntry, U1d4f40Table, U1d4f40SingletonSe,
- *   U1d4f40Params, U1d4f40Link, U1d4f40BraveArg, U1d4f40LinkSet, U1d4f40Status, U1d4f40Kind.
+ * Drive form levels and Anti form. The mission counter record (current count and steps) is the
+ * first argument of the count and level-up helpers; also uses U1b87a0Obj and BarEntry. Used by
+ * unit_001d4f40.cpp.
  */
 #ifndef UNIT_001D4F40_STRUCTS_HPP
 #define UNIT_001D4F40_STRUCTS_HPP

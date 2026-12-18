@@ -1,7 +1,7 @@
 /*
- * System overview (header): Struct views used by unit_0019ee80 (YS::OBJ_ATTACK helpers).
- * Used by: src/anon/unit_0019ee80.cpp.
- * Types: ObjAttackTarget, ObjAttackSlot, ObjAttack.
+ * Per-object attack slots (YS::OBJ_ATTACK). ObjAttack holds a list of 8-byte ObjAttackSlot
+ * entries; each slot points to an ObjAttackTarget (0 = free slot), the attack object whose two key
+ * fields are compared when a slot is looked up. Used by unit_0019ee80.cpp.
  */
 // Struct views used by unit_0019ee80 (YS::OBJ_ATTACK helpers).
 #pragma once

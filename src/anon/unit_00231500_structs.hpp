@@ -1,8 +1,6 @@
 /*
- * System overview (header): Layouts used by the sa::EVENT handlers in unit_00231500.cpp. Names are
- *   by use where clear, otherwise by offset.
- * Used by: src/anon/unit_00231500.cpp.
- * Types: EvCmdBU, EvCmdVoice, EvMotionWk.
+ * Event (cutscene) audio, voice and camera commands (sa::EVENT): the background sound command and
+ * the voice command with its two play arguments and event name. Used by unit_00231500.cpp.
  */
 // Layouts used by the sa::EVENT handlers in unit_00231500.cpp.
 // Names are by use where clear, otherwise by offset.

@@ -1,8 +1,7 @@
 /*
- * System overview (header): Layouts seen through raw offsets in unit_00113fb0.cpp.
- *   kn::FriendPersonality and its parameter block come from naka/libkn/friend_personality_obj.h.
- * Used by: src/anon/unit_00113fb0.cpp.
- * Types: AbilityItemEntry, FrSaveRam.
+ * Ally AI data for Donald and Goofy (kn::FriendPersonality). The ability table rows (29 of 16
+ * bytes) map abilities to items and item indexes; kn::FriendSaveRam is the ally's 32-byte saved
+ * settings. Used by unit_00113fb0.cpp.
  */
 // Layouts seen through raw offsets in unit_00113fb0.cpp.
 // kn::FriendPersonality and its parameter block come from naka/libkn/friend_personality_obj.h.

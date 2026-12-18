@@ -1,7 +1,6 @@
 /*
- * System overview (header): Screen description read by dk__set_screen_offset.
- * Used by: src/anon/unit_00147140.cpp.
- * Types: DkScreenOffset.
+ * The screen description read by dk__set_screen_offset (x and y offsets subtracted from the GS
+ * screen centre). Used by unit_00147140.cpp, the map drawing code.
  */
 #pragma once
 

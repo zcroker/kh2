@@ -1,9 +1,7 @@
 /*
- * System overview (header): Layout of the YI::SPRITE object used by the functions in
- *   unit_00237068.cpp. Names come from the setter/getter that uses each field; unclear fields are
- *   named by offset.
- * Used by: src/anon/unit_00237068.cpp.
- * Types: YiSprGroupEnt, YiSprGroupIdx, YiSprite.
+ * The menu sprite object (YI::SPRITE): a 2D picture from sprite data with groups, rotation and
+ * fades. Each 20-byte group rectangle entry has the left, top, right and bottom edges. Names come
+ * from the setters and getters. Used by unit_00237068.cpp and unit_002384f8.cpp.
  */
 // Layout of the YI::SPRITE object used by the functions in unit_00237068.cpp.
 // Names come from the setter/getter that uses each field; unclear fields are named by offset.

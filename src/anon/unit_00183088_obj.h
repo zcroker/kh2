@@ -1,9 +1,6 @@
 /*
- * System overview (header): YS::OBJ layout as seen through raw offsets in unit_00183088.cpp
- *   (movement, ground and path helpers, YS::WEAPON constructor). Only the fields that
- *   unit_00183088.cpp touches are named; the rest is padding.
- * Used by: src/anon/unit_00183088.cpp.
- * Types: YsMoveCtl, YsMoveObj.
+ * YS::OBJ as seen by the object movement code (and the YS::WEAPON constructor): the controller
+ * object called through its vtable, flags and the weapon owner. Used by unit_00183088.cpp.
  */
 #ifndef UNIT_00183088_OBJ_H
 #define UNIT_00183088_OBJ_H

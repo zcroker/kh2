@@ -1,9 +1,7 @@
 /*
- * System overview (header): YS::OBJ layout as seen through raw offsets in unit_00169f98.cpp. Only
- *   fields that unit_00169f98.cpp touches are named; everything else is padding.
- * Used by: src/anon/unit_00169f98.cpp.
- * Types: U169UnitData, U169ObjCtl, U169Obj, U169BarEntry, U169Collision, U169Sub818Rec, U169Sub818,
- *   U169PrefParty.
+ * YS::OBJ, the base class of every game object, as seen by its own code. The unit data record set
+ * by _OVR_set_unit_data holds the appear way, serial number and arguments; the controller object
+ * is called through its vtable. Used by unit_00169f98.cpp.
  */
 #ifndef UNIT_00169F98_OBJ_H
 #define UNIT_00169F98_OBJ_H

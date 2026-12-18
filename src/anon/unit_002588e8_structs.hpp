@@ -1,7 +1,7 @@
 /*
- * System overview (header): Small struct views used by unit_002588e8 (Tz pause / save-load menus).
- * Used by: src/anon/unit_002588e8.cpp.
- * Types: TzObj2DHead, YiLayout259, McFileEntry.
+ * Shared views for the pause and save/load menus: the head of the dk::Obj2D-based menu objects,
+ * the layout object from func_0023f1b0 and the 32-byte memory card file entry. Used by
+ * unit_002588e8.cpp, unit_00254020.cpp, unit_002c4ca8.cpp and about six more.
  */
 // Small struct views used by unit_002588e8 (Tz pause / save-load menus).
 #pragma once

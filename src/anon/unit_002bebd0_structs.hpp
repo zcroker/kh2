@@ -1,8 +1,7 @@
 /*
- * System overview (header): Layouts seen through raw offsets in unit_002bebd0.cpp.
- * Used by: src/anon/unit_002bebd0.cpp.
- * Types: WmMsgBox, WmMessageWidget, WmRootWindow, WmActionShip, WmSymbol, WmLayerObj, WmSys,
- *   WmMotionLimitParam.
+ * World map windows. worldmap::MessageWidget (a menu::Widget) owns a balloon message box and
+ * show/hide flags; worldmap::RootWindow is the root widget of the screen. Used by
+ * unit_002bebd0.cpp.
  */
 #pragma once
 // Layouts seen through raw offsets in unit_002bebd0.cpp.

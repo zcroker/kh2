@@ -1,8 +1,7 @@
 /*
- * System overview (header): Full field view of dk::Ft4Base (see ../harata/libdk/ft4.hpp for the
- *   class).
- * Used by: src/anon/unit_0013dfb8.cpp.
- * Types: Ft4Fields, CircleMaskFields, LockOnPoolFields, LockOnImageFields.
+ * The full field view of dk::Ft4Base, a flat textured quad drawn from a GS packet: the GS register
+ * values in the packet, such as TEX0, TEX1 and TEST. Used by unit_0013dfb8.cpp (HUD helper sprites
+ * and the lock-on mark).
  */
 #pragma once
 

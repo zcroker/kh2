@@ -1,9 +1,8 @@
 /*
- * System overview (header): Tz::JmPuzzle work area (jm_puzzle_work, 0x98 bytes, cleared by
- *   JmPuzzle::InitInfo). Also viewed as S638 (unit_002af748.cpp), GG (unit_002b2a18.cpp, bit-fields
- *   of flags) and G1615 (unit_002b0950.cpp).
- * Used by: src/anon/unit_002aeb28.cpp, src/anon/unit_002af748.cpp, src/anon/unit_002b1db8.cpp.
- * Types: JmPuzzleWork.
+ * Work area of the puzzle page of Jiminy's Journal (Tz::JmPuzzle, jm_puzzle_work, 0x98 bytes):
+ * cursor column and row, state flags and the selected entry. The one shared layout of what other
+ * units saw as S638, GG and similar views. Used by unit_002aeb28.cpp, unit_002af748.cpp,
+ * unit_002b1db8.cpp and one more.
  */
 #ifndef JM_PUZZLE_WORK_HPP
 #define JM_PUZZLE_WORK_HPP

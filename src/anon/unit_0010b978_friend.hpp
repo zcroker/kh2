@@ -1,8 +1,7 @@
 /*
- * System overview (header): kn::Friend object fields used by unit 0x0010b978 (accessors
- *   kn__Friend__*).
- * Used by: src/anon/unit_0010b978.cpp.
- * Types: FriendObj10b978.
+ * The party member base class (kn::Friend) as seen by its accessors: its magic object, area
+ * buffer, object and effect observers and the enemy vector used for enemy search. Used by
+ * unit_0010b978.cpp and unit_0010dee8.cpp.
  */
 #ifndef UNIT_0010B978_FRIEND_HPP
 #define UNIT_0010B978_FRIEND_HPP

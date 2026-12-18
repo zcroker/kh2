@@ -1,9 +1,9 @@
 /*
- * System overview (header): Layouts seen through raw offsets in unit_002d4548.cpp (Ti::MGOarashi
- *   minigame objects).
- * Used by: src/anon/unit_002d4548.cpp.
- * Types: MGOPlayerInfo, MGOPlayer, MGOPiglet, MGOPo, MGOConfig, MGOAnyObj, MGOArashi, MGOCollision,
- *   MGOPrize, MGOGimObj.
+ * Objects of the Oarashi minigame (Ti::MGOarashi, probably the windstorm game in the 100 Acre
+ * Wood). MGOPlayer is the minigame player (a YS::PLAYER with a target object and motion links);
+ * MGOPiglet and MGOPo are the Piglet and "Po" objects, MGOArashi the game state, MGOGimObj and
+ * MGOPrize the breakable gimmicks and their prizes. Used by unit_002d4548.cpp and
+ * unit_002d2498.cpp.
  */
 #pragma once
 // Layouts seen through raw offsets in unit_002d4548.cpp (Ti::MGOarashi minigame objects).

@@ -1,7 +1,8 @@
 /*
- * System overview (header): dk::BILLBOARD objects used by unit_0015a810.cpp.
- * Used by: src/anon/unit_0015a810.cpp.
- * Types: DkBillboardBase, DkBillboardPlace, DkBillboardDisableReason.
+ * On-screen billboards (dk::BILLBOARD_*), short messages shown in the field. The base is a
+ * dk::Obj2D with a message and a countdown timer; the place billboard is a dk::Sprite with an
+ * image; the "disable reason" billboard is a dk::SpriteMessage with a timer. Used by
+ * unit_0015a810.cpp.
  */
 #pragma once
 // dk::BILLBOARD objects used by unit_0015a810.cpp.

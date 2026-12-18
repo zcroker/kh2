@@ -1,8 +1,7 @@
 /*
- * System overview (header): Data layouts used by unit_001c91c8.cpp (YS::ACTION_LKDASH). The acting
- *   object is a YS::OBJ seen through YsPartyObj (yasui/libys/party_obj.h).
- * Used by: src/anon/unit_001c91c8.cpp.
- * Types: U1c91c8Param, U1c91c8Cfg.
+ * The lock-on dash action (YS::ACTION_LKDASH): the record with the dash speed and limit and the
+ * global settings block ys_pref_player. The acting object is a YsPartyObj. Used by
+ * unit_001c91c8.cpp.
  */
 #ifndef UNIT_001C91C8_STRUCTS_HPP
 #define UNIT_001C91C8_STRUCTS_HPP

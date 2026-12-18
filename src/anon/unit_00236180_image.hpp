@@ -1,8 +1,7 @@
 /*
- * System overview (header): Raw layouts of YI::IMAGE (0x1a0 bytes) and YI::IMAGE_FREEZE (0x18
- *   bytes) as used by src/anon/unit_00236180.cpp. Field names follow their use in that file only.
- * Used by: src/anon/unit_00236180.cpp.
- * Types: YiImageRaw, YiImageFreezeRaw.
+ * 2D images for menus. YI::IMAGE (0x1a0 bytes) is a texture and CLUT upload descriptor (texture
+ * and CLUT buffer pointers and pixel formats); YI::IMAGE_FREEZE (0x18 bytes) is a frozen image
+ * set. Used by unit_00236180.cpp.
  */
 #pragma once
 // Raw layouts of YI::IMAGE (0x1a0 bytes) and YI::IMAGE_FREEZE (0x18 bytes) as used by

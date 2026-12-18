@@ -1,7 +1,8 @@
 /*
- * System overview (header): Player object as seen from YS::INDICATION (only the fields used here).
- * Used by: src/anon/unit_001d68e0.cpp.
- * Types: YsIndPlayer, YsIndication, YsSummonEnt, YsSummonTable, YsSummonLevelEnt, YsSaveData.
+ * The command indication (YS::INDICATION, a kind of YS::FIELD_COMMAND) and the player object it
+ * reads. YsIndication holds the show/hide flag and a pointer to the player once set up;
+ * YsIndPlayer is the player as seen here (vtable, its YS::SHEET and the field command data). Used
+ * by unit_001d68e0.cpp.
  */
 #ifndef UNIT_001D68E0_OBJ_H
 #define UNIT_001D68E0_OBJ_H

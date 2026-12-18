@@ -1,9 +1,7 @@
 /*
- * System overview (header): Field layouts for the YS attack objects in unit_001a3e70.cpp: the track
- *   attack (vtable 0x350758) and YS::ATTACK_MAGIC (vtable 0x350778, 0x140 bytes). Both start with
- *   YS::ATTACK (YsAttack, 0xc4).
- * Used by: src/anon/unit_001a3e70.cpp.
- * Types: YsAttackTrack, YsAtkReaction, YsAttackMagic, YsColElem.
+ * Attack objects that follow points and magic attacks (YS::ATTACK_MAGIC, 0x140 bytes); both start
+ * with YS::ATTACK. The track attack keeps one collision per tracked point, with the collision
+ * element id and the number of points this frame. Used by unit_001a3e70.cpp.
  */
 #pragma once
 // Field layouts for the YS attack objects in unit_001a3e70.cpp: the track attack (vtable 0x350758)

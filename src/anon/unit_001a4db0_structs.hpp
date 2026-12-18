@@ -1,7 +1,8 @@
 /*
- * System overview (header): Data layouts used by src/anon/unit_001a4db0.cpp (YS::PRIZE helpers).
- * Used by: src/anon/unit_001a4db0.cpp.
- * Types: YsPrizeEffect, YsMassEffectMgr, YsPrizeMgr.
+ * The prize manager (YS::PRIZE, global ys_prize_instance), which drops and collects HP orbs, MP
+ * orbs, munny, Drive orbs and items. It walks a YS::MASSEFFECT::MANAGER of prizes; the
+ * YS::PRIZEEFFECT record is one prize being picked up, with flags for the mission gauge and drain.
+ * Used by unit_001a4db0.cpp.
  */
 #pragma once
 // Data layouts used by src/anon/unit_001a4db0.cpp (YS::PRIZE helpers).

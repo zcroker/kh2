@@ -1,8 +1,7 @@
 /*
- * System overview (header): Data layout of kn::Stitch (a kn::FriendPersonality subclass) as used in
- *   unit_001178b8.cpp. ../naka/libkn/stitch.hpp declares the class without data members.
- * Used by: src/anon/unit_001178b8.cpp.
- * Types: KnStitch.
+ * Stitch, the summon ally (kn::Stitch, a kn::FriendPersonality): vtable, the special parameter
+ * block and 24 slots of 64 bytes (probably effect positions and directions). Used by
+ * unit_001178b8.cpp.
  */
 #pragma once
 // Data layout of kn::Stitch (a kn::FriendPersonality subclass) as used in unit_001178b8.cpp.

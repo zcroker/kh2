@@ -1,9 +1,7 @@
 /*
- * System overview (header): ryj::LAST_XEMNUS_LASER layouts as seen through raw offsets in
- *   unit_001e0cb8.cpp. Only fields that the unit touches are named; everything else is padding.
- * Used by: src/anon/unit_001e0cb8.cpp.
- * Types: RyjLaserSlot, RyjLaser, RyjXLaserPart, RyjXLaserMng, PppHeapBlk, PppHeap, PppDecTimer,
- *   PppImageHdr, PppRec3e48, PppRecHdr, PppRec4028, PppPdtHdr and 4 more.
+ * The laser attacks of the final Xemnas battle (ryj::LAST_XEMNUS_LASER) and the particle manager
+ * they use. RyjXLaserMng holds 64-byte slots, one per ryj::LASER (48 bytes, which knows its slot).
+ * Used by unit_001e0cb8.cpp.
  */
 #pragma once
 // ryj::LAST_XEMNUS_LASER layouts as seen through raw offsets in unit_001e0cb8.cpp.

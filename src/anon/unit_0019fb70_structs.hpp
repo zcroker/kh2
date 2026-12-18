@@ -1,9 +1,7 @@
 /*
- * System overview (header): Structs for src/anon/unit_0019fb70.cpp (YS::SHEET helpers). Field names
- *   follow the YS__SHEET__* functions that use them; unclear fields keep field_<hex offset>.
- * Used by: src/anon/unit_0019fb70.cpp.
- * Types: YsSheetOwner, YsParam, YsObjAction, YsObj19fb70, YsAttackParam, YsAttackTable,
- *   YsSheetPool, YsSysTables, YsWorldWork, YsItemParam, YsCountLimit, YsComboArg and 1 more.
+ * The stats sheet (YS::SHEET: HP, MP and Drive) and its owner, a YS::BTLOBJ subclass; also the
+ * global player parameter block ys_pref_player, with the drive time per Drive level. Used by
+ * unit_0019fb70.cpp and unit_00290f78.cpp.
  */
 // Structs for src/anon/unit_0019fb70.cpp (YS::SHEET helpers). Field names follow the
 // YS__SHEET__* functions that use them; unclear fields keep field_<hex offset>.
