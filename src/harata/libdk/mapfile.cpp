@@ -1,3 +1,14 @@
+/*
+ * System overview: the area map file.
+ * What it does in the game: builds the map file name for the current area, reads the file
+ * through the cache buffer, and hands out its parts: map model and textures, background object
+ * models/motions/textures, collision (occ/och/ocl/ocd), lights, effects (pax), radar, monsters.
+ * Main class: dk::MapFile (init, exit, clear, buildMapFileName, setAreaName, setMapFile,
+ * readRequest, and the getXxxAddress accessors such as getMapModelAddress, getBgObjModelAddress,
+ * getOccAddress, getPointLightAddress, getRadarAddress, getPaxAddress).
+ * Connections: YS::CACHE_BUFF (alloc, free, read request), bar_find_named/bar_find_nth,
+ * area_current. Used by dk::Area (area.cpp), dk::Map (map.cpp) and dk::BgObj (bgobj.cpp).
+ */
 #include "mapfile.hpp"
 
 // dk::MapFile (0x1491a8-0x149be8): builds the map file name for an area, reads the file through

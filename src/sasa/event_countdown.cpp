@@ -1,3 +1,15 @@
+/*
+ * System overview: event countdown and round number displays.
+ * What it does in the game: shows the countdown that event scripts can start (a timer on screen,
+ * probably for timed events and minigames) and the round number display, and ends the event
+ * task when the countdown is over.
+ * Main classes: sa::COUNTDOWN (end_event_task), sa::ROUND_NUMBER (create, update, destroy).
+ * Key functions: sa__EVENT__set_bin_countdown, sa__EVENT__last_countdown, sa__EVENT__request_end,
+ * sa__EVENT__checkStart, sa__EVENT__isJumpMode.
+ * Globals: sa_countdown_vtable, sa_event_countdown_pending.
+ * Connections: sa::EVENT (event scripts, event_layout.cpp), dk::Sprite, dk::SpriteImage,
+ * dk::Obj2D, the task manager.
+ */
 // sa::COUNTDOWN: the countdown display of event scripts. Linked unit 0x22bda0-0x22c4b8.
 #include "../common/types.h"
 

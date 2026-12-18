@@ -1,3 +1,14 @@
+/*
+ * System overview: the Gummi Ship menu mode (loader).
+ * What it does in the game: loads the Gummi Ship menu overlay (ovl_gumimenu.x), gives it three
+ * work buffers, sets the pad button map and holds the mode object that the task manager runs.
+ * The overlay's own code (gm::GUMI_MENU) is not in this file.
+ * Key functions: GUMIMENU__Init, GUMIMENU__CreateTask, gumimenu_create_thread,
+ * gumimenu_get_allocator, gumimenu_get_buf/gumimenu_get_buf0, gumimenu_get_flag, getGumiMenuMode.
+ * Globals: the gumi menu mode object (0x32ba90, a TASK).
+ * Connections: YS::FILE (LoadGumiIndex, ReadBackReserved), YS::CACHE_BUFF, the task manager.
+ * See gumibattle.cpp (Gummi Ship flight) and title.cpp (same loader pattern).
+ */
 #include "./types.h"
 
 // Gumi menu mode (0x104318-0x104910): loads the ovl_gumimenu.x overlay, gives it three work

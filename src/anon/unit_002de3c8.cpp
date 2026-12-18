@@ -1,3 +1,15 @@
+/*
+ * System overview: Hundred Acre Wood minigames, the jumping game and the escape game.
+ * What it does in the game: Pooh minigames where Pooh bounces from friend to friend (Tigger, Roo)
+ * and on balloons along a course, hitting gimmick objects that burst and give prizes, and an
+ * escape minigame (MG_ALEscape) with its own movement and camera control.
+ * Main classes: Ti::ACTION_PO_JUMP and its variants ACTION_PO_JUMP_PLAYER/_TIGGER/_ROO (jump,
+ * land, fall, balloon), Ti::MGJumpPooh, Ti::MGJumpGimObj (burst, freeze, prize),
+ * Ti::MG_ALEscape (init, exec, movement, collision, matrices), Ti::MapPathOpt (course info),
+ * Ti::Afp (node matrices), Ti::MGJump, Ti::MGObj, Ti::MiniGame, Ti::Cord.
+ * Connections: YS::OBJ and YS::MOTION, AREA::MapJump (leaving the minigame, common/area.cpp),
+ * Ti::play_voice_rand, the minigame base in src/taito. See also unit_002da040.cpp.
+ */
 // Linked unit 0x002de3c8-0x002e18f8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

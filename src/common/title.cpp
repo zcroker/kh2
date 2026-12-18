@@ -1,3 +1,14 @@
+/*
+ * System overview: the title screen mode.
+ * What it does in the game: loads the title screen overlay (ovl_title.x), gives it its memory,
+ * creates the title task and thread, and keeps the title flags (for example whether a cleared
+ * game save was found, TITLE__SetFindClearKH2).
+ * Key functions: TITLE__BootInit, Init, CreateTask, CreateThread, Alloc, Free, GetAllocator,
+ * SetFindClearKH2, getTitleMode, title_get_flag_bit0/title_clear_flag_bit0.
+ * Globals: the title mode object (0x32b9a0, a TASK).
+ * Connections: YS::FILE (ReadBackReserved) and YS::CACHE_BUFF for the overlay, the task manager,
+ * the pad lock, the draw buffer clear colour. Its siblings are gumimenu.cpp and gumibattle.cpp.
+ */
 #include "./types.h"
 
 // Title mode (0x102d10-0x103100): loads the ovl_title.x overlay and keeps the title flags.

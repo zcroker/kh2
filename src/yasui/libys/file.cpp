@@ -1,3 +1,18 @@
+/*
+ * System overview: the disc file loader.
+ * What it does in the game: every file the game reads (areas, models, messages, overlays) goes
+ * through here. Requests (read, read part, read .bar, read into a reserved buffer, load the gumi
+ * index) go on one list; a worker thread reads them from the disc one at a time, picking the
+ * request nearest to the drive head, and a task calls each request's callback when it is done.
+ * Main class: YS::FILE (GetSize, IsReading, ReadBar). Key functions: YS__FILE__Init, Read,
+ * ReadPart, ReadBack/ReadBack_2/ReadBackReserved, ReadBarBack, LoadGumiIndex, Write,
+ * ReadThread, walk_requests, file_queue_pick_nearest, bar_relocate.
+ * Globals: D_0032b91c (the allocator object: slot 0 allocates, slot 1 frees), D_01f18000 and
+ * D_01fc0000 (fixed load buffers, probably overlay areas).
+ * Connections: the IDX archive layer (idx_load, idx_read_async/sync, idx_stream_open/close),
+ * interrupt enable/disable (DIntr/EIntr). Used by almost every system, e.g. YS::DATABUFF,
+ * dk::MapFile, dk::BGSE, title/gumi mode loaders.
+ */
 #include "file.hpp"
 
 // YS::FILE (0x168218-0x168aa0): the file loader. Requests (read, read part, read bar, load overlay)

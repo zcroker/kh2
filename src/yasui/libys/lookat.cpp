@@ -1,3 +1,15 @@
+/*
+ * System overview: look-at (characters turning their head and eyes toward something).
+ * What it does in the game: makes a character's head/eyes aim at a target object, a position or a
+ * direction, within yaw/pitch limits, and tests whether a target is inside the facing cone (so
+ * a character only looks at things it could plausibly see).
+ * Main entry points: YS__LOOKAT__start/start_2/start_dir (begin looking), set_bone (which bone
+ * turns), make_to_face (build a "face this" request), set_pos_limit_can_look, is_exec, Replace
+ * (move a look-at from one object to another), YS__OBJ__can_look/can_look_2 (cone tests).
+ * Globals: D_01c940c0/D_01c940d0 (the shared "face this" request built by make_to_face).
+ * Connections: YS::OBJ (positions, aim position, direction, collision search), YS::MATH
+ * (VectorAngle), VU0 vector code. Probably used by NPC talk (npc.cpp) and party objects.
+ */
 #include "../../common/types.h"
 #include "lookat.h"
 #include "party_obj.h"

@@ -1,3 +1,15 @@
+/*
+ * System overview: area sound effects and background (ambient) sound.
+ * What it does in the game: when an area loads, reads the sound-effect banks and wave data it
+ * needs and starts its looping background sound (wind, water, crowds and so on); a bank is only
+ * reloaded when the new area names a different one. Clears and stops it all on field exit.
+ * Main class: dk::BGSE. Key functions: dk__BGSE__init/terminate, fieldInit/fieldExit, areaRead,
+ * loadAreaSe, loadWave, readFileThread, playBackGroundSe, getBackGroundSeBank, clearOn/clearOff,
+ * clearIfRequested, resetBankIds.
+ * Globals: the area's sound record (get_global_1c9408c) and the last loaded record.
+ * Connections: SOUND (setSe, createBgLoopSe, reverb, bgSeClear), YS::FILE and YS::CACHE_BUFF for
+ * loading, area_current. Started by the area change in src/common/area.cpp; music is in bgm.cpp.
+ */
 // dk::BGSE (0x1363a0-0x136a98): the map's sound-effect banks and its background sound.
 // The map's sound record (get_global_1c9408c) names the banks; the last loaded record is kept so that
 // a bank is only reloaded when it changed.

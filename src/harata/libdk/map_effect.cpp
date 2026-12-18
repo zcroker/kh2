@@ -1,3 +1,13 @@
+/*
+ * System overview: map effects, sky and group visibility (last part of dk::Map).
+ * What it does in the game: runs the map's own effect set (a ryj::PAX loaded with the map) and
+ * shows, hides or recolours parts of the map by group, including hiding and showing the sky.
+ * Key functions: dk__Map__drawAll/noDrawAll/hideAll, showSky/hideSky, isOnGroup,
+ * changeColorEnable/changeColorDisable/isChangeColorDisable, clearFlag140.
+ * Globals: dk_map_pax, dk_map_pax_exist, dk_map_group_mask.
+ * Connections: dk::Octree (sky and visibility flags), dk::BgObj (show/hide group),
+ * dk::ObjEntry, ryj::PAX and ryj::EFFECT. The first part of dk::Map is map.cpp.
+ */
 #include "../../common/types.h"
 
 // dk::Map, last part (0x15f268-0x15f7f0): the map's effect set (a ryj::PAX built by the static

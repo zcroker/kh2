@@ -33,3 +33,35 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | taito | `src/taito/path.cpp` | Spline paths that objects and minigame pieces follow |
 | tz (anon unit) | `src/anon/unit_002530c8.cpp` | Camp (pause) menu entry points and menu data loading |
 | worldmap | `src/worldmap/cameramanager.cpp` | World map camera list |
+| yasui/libys | `src/yasui/libys/lookat.cpp` | Head/eye look-at toward targets, facing cone tests |
+| yasui/libys | `src/yasui/libys/message.cpp` | Message files (.bar): text lookup, control codes, measuring |
+| yasui/libys | `src/yasui/libys/summon.cpp` | Summons: summon object, start/appear/leave threads |
+| yasui/libys | `src/yasui/libys/bg.cpp` | Ground, line-of-sight and free-spot queries on field collision |
+| yasui/libys | `src/yasui/libys/sacrifice.cpp` | Allies leaving and returning for Drive Forms and Summons |
+| yasui/libys | `src/yasui/libys/file.cpp` | Disc file loader: request queue and reader thread |
+| yasui/libys | `src/yasui/libys/itemeffect.cpp` | Using items: effect, hit and recovery |
+| yasui/libys | `src/yasui/libys/effect.cpp` | System effect file (effect.bar) and effect spawning |
+| yasui/libys | `src/yasui/libys/light.cpp` | Field light fade in/out values |
+| yasui/libys | `src/yasui/libys/databuff.cpp` | 704 KB bump heap for loaded data files |
+| harata/libdk | `src/harata/libdk/fpscamera.cpp` | First-person look-around camera |
+| harata/libdk | `src/harata/libdk/bookcamera.cpp` | Book screen orbit camera and dangle camera |
+| harata/libdk | `src/harata/libdk/bgse.cpp` | Area sound-effect banks and ambient background sound |
+| harata/libdk | `src/harata/libdk/talkcamera.cpp` | Camera used while talking |
+| harata/libdk | `src/harata/libdk/field2dd.cpp` | Field 2D files (.2dd): image and sequence tables |
+| harata/libdk | `src/harata/libdk/mapfile.cpp` | Area map file name, loading and part accessors |
+| harata/libdk | `src/harata/libdk/area.cpp` | Starts and ends an area's display systems |
+| harata/libdk | `src/harata/libdk/map_effect.cpp` | Map effects, sky and group show/hide/recolour |
+| harata/libdk | `src/harata/libdk/scopecamera.cpp` | First-person scope (aim) camera |
+| sasa | `src/sasa/musical_score.cpp` | Atlantica musical minigame: score counters |
+| sasa | `src/sasa/musical_combo.cpp` | Atlantica musical minigame: combo counter and gauge |
+| sasa | `src/sasa/event_countdown.cpp` | Event countdown and round number displays |
+| sasa | `src/sasa/event_movie.cpp` | Movie playback from event scripts |
+| menu | `src/menu/tutorial_widget.cpp` | Tutorial window and the menu mode base |
+| common | `src/common/title.cpp` | Title screen mode: overlay loading and flags |
+| common | `src/common/gumimenu.cpp` | Gummi Ship menu mode: overlay loading and buffers |
+| common | `src/common/gumibattle.cpp` | Gummi Ship battle mode: overlay, stage number, pause |
+| sugi | `src/sugi/flare.cpp` | Pool of 30 flare objects pushed apart by collision |
+| tz (anon unit) | `src/anon/unit_002588e8.cpp` | Save/Load menus, memory card, pause fades |
+| tz (anon unit) | `src/anon/unit_00242478.cpp` | Config menu and other camp menu screens |
+| ti (anon unit) | `src/anon/unit_002da040.cpp` | 100 Acre Wood honey hunt minigame |
+| ti (anon unit) | `src/anon/unit_002de3c8.cpp` | 100 Acre Wood jumping and escape minigames |

@@ -1,3 +1,16 @@
+/*
+ * System overview: in-game text (message files, lookup and layout).
+ * What it does in the game: holds the three loaded message files (.bar) that contain every line
+ * of dialogue and menu text, finds a message by id, walks the text with its control codes
+ * (page breaks, colours, numbers), measures pages and lines in the game font, and formats text
+ * (sprintf-style, number substitution).
+ * Main class: YS::MESSAGE (Read, Init, copy, dup, get_size), with MSGFILE, MsgFont, MsgStyle and
+ * MsgSize helpers. Key functions: YS__MESSAGE__SysInit/Exit/Set/GetFilename, each/next page,
+ * is_control_code, get_short, count_lines, measure_line/_get_page_size, Sprintf,
+ * format_six_numbers, YS__MESSAGE__STYLE__reset/get_h_scale, YS__STOP_TABLE__Get.
+ * Connections: YS::DATABUFF (ReadBar loads the files), YS::FONT (glyph and space widths),
+ * bsearch over the message table. Used by windows, menus and event text (probably YS::WINDOW).
+ */
 // YS::MESSAGE (0x191f20-0x193038): the 3 loaded message files (.bar), message lookup by id,
 // walking the message text (control codes), text measuring, formatting with the game font
 // codes, and the text style.

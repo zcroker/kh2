@@ -1,3 +1,15 @@
+/*
+ * System overview: Config menu and other camp menu screens.
+ * What it does in the game: the Config screen of the camp menu (camera auto/invert, right stick
+ * camera, vibration, summon effect, command menu style, navigation mode) and the HECO and HEFT
+ * menu screens (probably the record/score screens; they draw selectors, scores and "new" marks).
+ * Main classes: Tz::Config (Init, SetCameraAuto, SetCameraHRev/VRev, SetRightStickCamera,
+ * SetVibration, SetSummonEffect/GetSummonEffect, SetCommandKH2, SetNaviMode), Tz::HECO and
+ * Tz::HEFT (Init, Setup, Control, CtrlTop, CtrlSel, Draw, UpdateScore, Exit), Tz::MenuSound
+ * (menu sound effects and pause), Tz::SmHelpMsg, Tz::SubMenu.
+ * Connections: Tz menu helpers (Select, MenuCursor, MenuUtil, Layout, Munny), YI::VIBRATION,
+ * YI::LAYOUT, YI::IMAGE_CACHE. The Config values are read by summon.cpp and field2dd.cpp.
+ */
 // Linked unit 0x00242478-0x00246f80 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "unit_0023f5b8_mcard.hpp"

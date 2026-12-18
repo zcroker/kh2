@@ -1,3 +1,14 @@
+/*
+ * System overview: flares (a pool of small objects that push each other apart).
+ * What it does in the game: keeps a pool of 30 flare objects with collision; a task pushes them
+ * apart from each other and out of the field's collision shapes every frame. Probably the light
+ * orbs or drops that float around in some battles.
+ * Main class: Ts::FLARE (Init, IsEmpty, Alloc, Free, next, set_pos, set_radius,
+ * resolve_collision). Key functions: Ts__ExecAllFlare and its finalizer, CreateTask,
+ * CollisionMake.
+ * Connections: YS::COLLISION (make, set), YS::OBJ, ryj::EFFECT (is_active), AREA::GetAllocator
+ * (the area heap, src/common/area.cpp), FIELD::CreateTask, ys_player.
+ */
 #include "flare.hpp"
 
 // Ts::FLARE (0x2e9248-0x2e99c8): a pool of 30 flare objects with collision. A task pushes them

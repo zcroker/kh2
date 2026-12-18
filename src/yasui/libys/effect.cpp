@@ -1,3 +1,15 @@
+/*
+ * System overview: the system effect file and effect spawning.
+ * What it does in the game: loads effect.bar (the shared effects used everywhere: hits, sparks,
+ * pickups), keeps its PAX (particle/effect set), starts effects by category, and keeps a ring of
+ * the last four finished effects so they are released only when replaced.
+ * Main class: YS::EFFECT (Init, Read, Ensure, Exec, GetSystemPax, AddDeadEffect).
+ * Key functions: YS__EFFECT__CategoryStart, effect_start_pax_lookup.
+ * Globals: the system PAX object and the four-entry dead-effect ring (built by the static
+ * initialiser 0x1a3d70).
+ * Connections: ryj::PAX (init, ensure, start, kill_all; the effect engine), bar_find_nth for the
+ * .bar entries. Used by itemeffect.cpp and other YS objects.
+ */
 #include "effect.hpp"
 
 // YS::EFFECT (0x1a3a50-0x1a3d70): the system effect file (effect.bar, its PAX), effect spawning,

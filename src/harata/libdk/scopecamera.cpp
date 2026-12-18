@@ -1,3 +1,13 @@
+/*
+ * System overview: the scope camera (first part).
+ * What it does in the game: a first-person aiming camera that looks from the target's head
+ * toward a point and blends the eye position into place (probably for aiming or looking through
+ * something in a minigame or event).
+ * Key functions: dk__ScopeCamera__start, dk__ScopeCamera__update.
+ * Globals: dk_light_fadein / dk_light_fadeout share this file's data.
+ * Connections: dk::ObjCamera (getInstance, cancelSubjective), YS::OBJ positions. The rest of the
+ * file (ScopeCamera::destroy and the light fade values) is src/yasui/libys/light.cpp.
+ */
 #include "../../common/types.h"
 #include "objcamera.hpp"
 

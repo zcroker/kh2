@@ -1,3 +1,14 @@
+/*
+ * System overview: Atlantica musical minigame, combo counter.
+ * What it does in the game: the combo counter and its gauge in the Atlantica rhythm minigame,
+ * including the character face it shows and the circle shown around the input mark.
+ * Main class: sa::MUSICAL_COMBO (create, start, update, updateGauge, close, createCircle,
+ * showFace, hideFace).
+ * Globals: its vtable (0x35e1b8).
+ * Connections: dk::GAUGE_ONE (the gauge), dk::Sprite/Sprite3D and dk::Obj2D,
+ * sa::CIRCLE_MASK_INPUT and sa::MUSICAL_INPUT (musical_input.cpp), sa::MUSICAL_2D (images,
+ * musical_2d.cpp), sa::MUSICAL_TARGET (musical_target.cpp).
+ */
 // sa::MUSICAL_COMBO: the combo counter of the musical (Atlantica) minigame (vtable 0x35e1b8).
 // Linked unit 0x229840-0x229e58.
 #include "../common/types.h"

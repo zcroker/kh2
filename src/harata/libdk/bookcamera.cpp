@@ -1,3 +1,14 @@
+/*
+ * System overview: the book camera and the dangle camera.
+ * What it does in the game: a camera that orbits a point with a pad-controlled angle and keeps
+ * its last state between uses (saveState/restoreState), used for the book screens (probably the
+ * Hundred Acre Wood storybook). The same file has the dangle camera, a camera that hangs behind
+ * the target and avoids walls.
+ * Main classes: dk::BookCamera (create, update, saveState, restoreState), dk::DangleCamera
+ * (create, control, update, calcEyeTarget, destroy).
+ * Connections: dk::ObjCamera (target yaw, up/down, collision), dk::Octree
+ * (intersectLineCamera for wall checks), camera config yaw options, YS::OBJ and YS::MATH.
+ */
 #include "../../common/types.h"
 
 // dk::BookCamera (0x1589d0-0x159070): camera for the book (world map) screens. It orbits a

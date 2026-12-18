@@ -1,3 +1,19 @@
+/*
+ * System overview: Save/Load menus and the memory card (plus pause fades).
+ * What it does in the game: the save and load screens (slot list, "save over this file?",
+ * not enough space, card errors) and the memory card work behind them: checking the card and
+ * its system data, free space, making the save file and icon, reading and writing the data.
+ * It also has the pause fade helpers.
+ * Main classes: Tz::CmSave (Init, Setup, Control, Draw, Exit and the Ctrl* states such as
+ * CtrlSlot, CtrlDataSave, CtrlChkFreeSize, CtrlErrorConfirm), Tz::CmLoad, Tz::CmSLBase (the
+ * shared save/load list base), Tz::CmComm (confirm windows, item and pad icons, munny and time),
+ * Tz::MCard and Tz::McSys (save file names, directory info, icon.sys, save RAM copy),
+ * YI::MCARD (the card driver: format, make dir/file, read, write, delete results),
+ * Pause (StartFade, EndFade, isPause, isExistFade, isLoopFade, SetNextMenu).
+ * Connections: Tz menu helpers (Select, MenuCursor, CMenuHelp, TimeDraw, MunnyDraw, Layout),
+ * YI::LAYOUT and YI::IMAGE_CACHE, YS::CACHE_BUFF, the save RAM (src/common/saveram.cpp),
+ * MENU__pauseExit, the camp menu (GetWorldMapType).
+ */
 // Linked unit 0x002588e8-0x0025da20 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/cmenu_pause.hpp"

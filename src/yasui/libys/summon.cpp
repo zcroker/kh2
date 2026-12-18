@@ -1,3 +1,17 @@
+/*
+ * System overview: Summons (calling a summon charm ally into battle).
+ * What it does in the game: creates the summon object, runs the start / appear / leave threads
+ * (the party members step out, the summon appears, then everyone returns), counts summons for
+ * the battle report and adds Drive time, and handles the Tinker Bell and Genie special cases.
+ * Main class: the summon object (YS__SUMMON__SUMMON ctor, summon_obj_dtor/delete; vtable D_00351e18
+ * in .data), YS__BTLOBJ__VTABLE_SUMMON__add_hp. Key functions: summon_begin, YS__SUMMON__Start/
+ * Appear/Stop/EndThread/Init/IsPlayEvent, SUMMON_Read, SUMMON::IsTinkExist/LeaveTink/
+ * MakeGenieFormList, YS__SUMMON__get_tink_msg/pick_rand.
+ * Globals: ys_summon_objs (the two summon objects), summon_mode, D_01d49970 (seen flags).
+ * Connections: YS::SACRIFICE (allies leave and return, sacrifice.cpp), YS::SUMMON_TABLE and
+ * YS::LIMIT_TABLE (data), YS::MISSION flags, YS::SHEET (Drive time), YS::BATTLE_REPORT,
+ * Tz::Config (summon effect option), YS::MOTION, the task manager for the threads.
+ */
 #include "summon.hpp"
 #include "summon_obj.h"
 

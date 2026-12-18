@@ -1,3 +1,16 @@
+/*
+ * System overview: Hundred Acre Wood minigame, the honey hunt (Hachimitsu).
+ * What it does in the game: a Pooh minigame where Sora and Pooh move along a cord/path,
+ * combine and separate, collect honey pots and deal with gophers and snowballs; it counts a
+ * combo and gives prizes.
+ * Main classes: Ti::MGHachimitsu (player matrix, collision, range), Ti::MGHachimitsuPlayer,
+ * Ti::MGHachimitsuPo (Pooh), Ti::MGHachimitsuGopher, Ti::MGHachimitsuPod, Ti::MGHachimitsuYukidama
+ * (snowball), Ti::MGHachimitsuGimObj; the shared jump-game base Ti::MGJump (combo, move range,
+ * prizes), Ti::MGObj, Ti::MiniGame, Ti::Cord (the rope/path curve), Ti::Afp, Ti::Tim2,
+ * Ti::MGUnitSeq, Ti::IntervalVoice, Ti::LFlag.
+ * Connections: YS::OBJ and YS::MOTION for the actors, Ti::play_voice_rand for voices, the
+ * minigame base in src/taito. Its sibling minigames are in unit_002de3c8.cpp.
+ */
 // Linked unit 0x002da040-0x002dd650 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

@@ -1,3 +1,15 @@
+/*
+ * System overview: Atlantica musical minigame, score display.
+ * What it does in the game: draws the score counters of the Atlantica rhythm minigame (the
+ * current score, combo and maximum combo numbers) as 2D sprites.
+ * Main classes: sa::MUSICAL_SCORE (create, destroy, update, setBaseParent), sa::MUSICAL_SCORE_BASE
+ * (create, updateInit), sa::MUSICAL_SCORE1 (init, update).
+ * Key functions: musical_score_create_counters, musical_score1_new, musical_combo_ptr,
+ * musical_max_combo_ptr, sa__MUSICAL__getSuccessNg (hit/miss result).
+ * Globals: sa_musical_score_vtable, dk_obj2d_heap.
+ * Connections: dk::Obj2D and dk::Sprite (2D objects), the other musical files in this folder
+ * (musical_combo.cpp, musical_input.cpp, musical_target.cpp, musical_2d.cpp).
+ */
 // sa::MUSICAL_SCORE: the score counters of the musical (Atlantica) minigame (vtables 0x35e168, 0x35e190).
 // Linked unit 0x228f18-0x229840.
 #include "../common/types.h"

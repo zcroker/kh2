@@ -1,3 +1,12 @@
+/*
+ * System overview: field light fades.
+ * What it does in the game: holds the rates and colour used to fade the field lighting in and
+ * out (LIGHT::fadein / LIGHT::fadeout), probably for darkening the scene in events or attacks.
+ * Main class: YS::LIGHT. ScopeCamera::destroy is also compiled in this file because it shares
+ * the file's data (see harata/libdk/scopecamera.cpp).
+ * Globals: dk_light_fadein / dk_light_fadeout (the fade values, also read by the scope camera).
+ * Connections: dk::ScopeCamera (setTargetPos).
+ */
 #include "light.hpp"
 #include "../../harata/libdk/scopecamera.hpp"
 

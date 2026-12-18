@@ -1,3 +1,15 @@
+/*
+ * System overview: field 2D-demo files.
+ * What it does in the game: loads the field's 2D files (field2d/<room>/...2dd) that hold the
+ * on-screen 2D images and sequences of the field (probably the command menu graphics and other
+ * field HUD parts), and keeps their image (imd) and sequence (sqd) tables.
+ * Main class: dk::Field2DD (getImd, getSqd, getSqdCommand, readConfigCommand, ensureMonochrome).
+ * Key functions: dk__Field2DD__initField/initArea, read, readCommand, restartCommand,
+ * isReadConfigCommand.
+ * Connections: YS::FILE (ReadBarBack), dk::COMMAND_DRAW (the command menu drawing),
+ * Tz::Config::isCommandKH2 (command menu style option), area_current. Called by dk::Area
+ * (area.cpp).
+ */
 #include "field2dd.hpp"
 #include "../../yasui/libys/areadata.h"
 

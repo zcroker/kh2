@@ -1,3 +1,14 @@
+/*
+ * System overview: the Gummi Ship battle mode (loader).
+ * What it does in the game: loads the Gummi Ship flight/battle overlay (ovl_gumibattle.x), keeps
+ * the stage number, its pause parameters and state flags, and switches back to the world map or
+ * to another game mode from the pause menu.
+ * Key functions: GUMIBATTLE__Init, GUMIBATTLE__ChangeGameModeFromPause, GetPauseParam,
+ * getGumiBattleStageNo/setGumiBattleStageNo, gumibattle_get_allocator, getGumiBattleMode.
+ * Globals: the gumi battle mode object (0x32ba48, a TASK).
+ * Connections: YS::FILE (LoadGumiIndex, ReadBackReserved), YS::CACHE_BUFF,
+ * WORLDMAP__gumiToWorldMap (src/worldmap), the pad button map. See gumimenu.cpp.
+ */
 #include "./types.h"
 
 // Gumi battle mode (0x103f68-0x104318): loads the ovl_gumibattle.x overlay and keeps its

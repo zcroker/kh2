@@ -1,3 +1,13 @@
+/*
+ * System overview: the data buffer (a simple heap for loaded files).
+ * What it does in the game: one 704 KB buffer from which loaded data files take blocks one after
+ * another (a bump allocator); sizes are rounded up to 64 bytes. Read/ReadBar load a file straight
+ * into a fresh block.
+ * Main class: YS::DATABUFF (Alloc). Key functions: YS__DATABUFF__Read, YS__DATABUFF__ReadBar,
+ * databuff_attach/databuff_detach.
+ * Connections: YS::FILE (YS__FILE__Read does the loading, file.cpp). Used by YS::MESSAGE to load
+ * the message .bar files (message.cpp).
+ */
 #include "databuff.hpp"
 
 // YS::DATABUFF (0x1b13d8-0x1b14d8): a bump allocator over one 704 KB buffer for loaded files.

@@ -1,3 +1,16 @@
+/*
+ * System overview: party members leaving the field for Drive Forms and Summons.
+ * What it does in the game: when Sora starts a Drive Form or a Summon, the allies on the field
+ * are taken off ("sacrificed") and come back afterwards. This file checks whether that is allowed
+ * (command and form status), starts it for a form or for one party slot, waits until the party is
+ * stable, and returns everyone.
+ * Key functions: YS__SACRIFICE__StartForm, StartPart, start_for_friends, CheckForm, CanSummon,
+ * GetCommandStatus, GetFormStatus, IsExec, IsSacrifice, Return, return_all, can_end_all,
+ * WaitStable.
+ * Connections: YS::FRIEND (can_sacrifice, AppearNearPlayer, friend.cpp), YS::MEMBER (part to member
+ * slot), YS::PLAYER (motion capture check), YS::MISSION info flags, YS::FADE. Called by
+ * summon.cpp and probably by the Drive Form code in player.cpp.
+ */
 // YS::SACRIFICE, linked unit 0x1c9770-0x1c9ea0. .rodata at 0x36e0a4. The method names are in
 // sacrifice.hpp; the bodies below are the matched code, one namespace per function.
 

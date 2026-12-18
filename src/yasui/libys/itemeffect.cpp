@@ -1,3 +1,14 @@
+/*
+ * System overview: using items (Potion, Ether, Elixir and similar) and their effect.
+ * What it does in the game: when an item is used from the command menu or by an ally, it looks
+ * up the item, spawns its effect on the target, applies the recovery when the effect hits, and
+ * cleans up.
+ * Main class: YS::ITEM_EFFECT (Init, Cast, use, exec/Exec, hit, end, ClearAll).
+ * Connections: YS::ITEM_TABLE (item data), YS__ITEM__Use, YS::PARTY (target by party slot),
+ * YS::OBJ (position, existence, collision search), YS::COLLISION, ryj::PAX (the effect),
+ * YS__MICKEY__recov_elixir (a special case for Mickey), YS::BATTLE_REPORT (ally recovery
+ * count). The item list itself is in itemeffectlist.cpp.
+ */
 #include "itemeffect.hpp"
 #include "itemeffect_obj.h"
 

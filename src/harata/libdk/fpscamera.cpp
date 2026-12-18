@@ -1,3 +1,14 @@
+/*
+ * System overview: the first-person camera.
+ * What it does in the game: lets the player look around in first person with the pad, clamped to
+ * a field of view around the target, then returns to the normal camera. It also builds the GS copy
+ * packet used while this view is active (probably to keep a copy of the frame).
+ * Main class: dk::FPSCamera (create, update, clamp, adjust, destroy).
+ * Key functions: fpscamera_calc_look_angles, dbuf_build_copy_packet/dbuf_send_copy_packet.
+ * Connections: dk::ObjCamera (cancelSubjective, default fov/roll), the camera config options
+ * (yaw/pitch invert, cameraconfig.cpp), YS::OBJ positions, kn projection, the draw buffer and
+ * GIF DMA. Its sibling cameras are scopecamera.cpp, talkcamera.cpp and bookcamera.cpp.
+ */
 #include "fpscamera.hpp"
 
 // dk::FPSCamera (0x14e2c0-0x14ecb8): the first-person camera (look around with the pad, clamped to

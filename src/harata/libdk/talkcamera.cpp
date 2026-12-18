@@ -1,3 +1,13 @@
+/*
+ * System overview: the talk camera.
+ * What it does in the game: the camera used while Sora talks to someone. It follows a YS::TARGET
+ * and either orbits the target (mode 1) or sits behind it, with collision so it does not go
+ * through walls.
+ * Main class: dk::TalkCamera (create, destroy, ensureTask, update, calcCamera).
+ * Connections: a field task (FIELD_CreateTask / TASK__kill), YS::TARGET (talk camera collision),
+ * dk::ObjCamera (cancelSubjective, resetVectors), YS::OBJ positions. Probably started by the NPC
+ * talk code (yasui/libys/npc.cpp).
+ */
 #include "talkcamera.hpp"
 
 // dk::TalkCamera (0x159790-0x159ce0): the camera used while talking. It follows a YS::TARGET,

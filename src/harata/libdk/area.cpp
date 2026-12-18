@@ -1,3 +1,15 @@
+/*
+ * System overview: starting and ending an area's display systems.
+ * What it does in the game: when a room is entered, reads its map file and starts everything the
+ * room shows: the map, background objects, cameras, 2D layers, glow, pause, collision; on exit
+ * it shuts them down again in order.
+ * Main class: dk::Area (init, start, exit, finalizer, initMap, readData, setMapFile,
+ * cacheBuffDestroy).
+ * Connections: dk::MapFile (mapfile.cpp), dk::Map (map.cpp), dk::Field2DD (field2dd.cpp),
+ * dk::Camera tasks, dk::Glow, dk::LAYER_* finalizers, dk::Layout, dk::Obj2D, dk::ObjEntry,
+ * dk::ObjOcc, dk::BlindCollision, dk::COMMAND_DRAW, dk::Pause, YS::CACHE_BUFF, YS::MISSION
+ * (2D missions). Called from the game-side area change (src/common/area.cpp).
+ */
 #include "area.hpp"
 #include "mapfile.hpp"
 

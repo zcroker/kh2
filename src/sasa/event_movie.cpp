@@ -1,3 +1,14 @@
+/*
+ * System overview: movie playback from event scripts.
+ * What it does in the game: plays the pre-rendered movies that events call for (and the secret
+ * movie), loading the movie overlay, choosing the file by region and language, silencing the
+ * background sound and stopping effects while it plays, then fading back in.
+ * Key functions: sa__EVENT__set_bin_seq_movie, sa__EVENT__movie_end, sa__EVENT__initSecretMovie,
+ * sa__EVENT__isSecretMovie, movie_overlay_load, MOVIE__init/MOVIE__ensure.
+ * Globals: region_language, sa_event_frame.
+ * Connections: sa::EVENT (event scripts), SOUND (silentBgSeOn), dk::Fade, dk::LoopDemo,
+ * dk::Octree (skip drawing), ryj::EFFECT tasks, GIF DMA.
+ */
 // sa::EVENT movie playback (event_movie). Linked unit 0x22ba08-0x22bda0.
 #include "../common/types.h"
 

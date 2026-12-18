@@ -1,3 +1,15 @@
+/*
+ * System overview: background (field collision) queries for game objects.
+ * What it does in the game: answers "where is the ground under this point", "does this line hit
+ * a wall", "where does this footprint land", "is this point culled off-screen", and finds a free
+ * random spot near a position (used for spawning things, probably enemies and drops).
+ * Key functions: YS__BG__GetGroundPos, GetCrossPos, GetFootPrintPos, IsCulling, RandomPosAir,
+ * YS__BG__RANDOM_POS__search (spiral random search), bg_search_visible_pos,
+ * YS__BGHIT__check_line.
+ * Globals: rand_state (the shared random seed).
+ * Connections: dk::Octree (intersectFootPrint, the map collision tree in harata/libdk),
+ * kn camera and projection for culling, VU0 vector math.
+ */
 #include "bg.hpp"
 
 // YS::BG (0x1a7588-0x1a8098): ground and line-of-sight queries against the field collision, and

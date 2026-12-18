@@ -1,3 +1,14 @@
+/*
+ * System overview: the tutorial window and the menu mode base.
+ * What it does in the game: shows a tutorial window (the help screens that explain a new
+ * system) inside the menu framework, and the base menu::Mode that starts, initialises and
+ * finalises a menu mode.
+ * Main classes: menu::TutorialWidget (draw, update, isClose), menu::Mode (initialize, start,
+ * finalize, get).
+ * Globals: menu_tutorial_widget_vtable (0x363820) and the Mode vtable (0x363840).
+ * Connections: YS::WINDOW_TUTORIAL and YS::WINDOW_BASE (the window drawing), menu::Widget,
+ * GAME_MODE (current mode), PROC__start.
+ */
 #include "../common/types.h"
 #include "../anon/unit_001abb28_structs.hpp"
 
