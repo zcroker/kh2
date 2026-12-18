@@ -1,3 +1,15 @@
+/*
+ * System overview: YS::OBJ movement (how objects move through the level).
+ * What it does in the game: moves game objects every frame: applies the movement that comes from
+ * the current motion, moves toward a wished direction, checks collisions with all other objects
+ * and with the ground and walls, falls and lands, climbs steps and turns to face a direction.
+ * Main functions: YS::OBJ::move, add_rot, calc_motion_movement, set_movement,
+ * set_move_dir_towards, check_collisions_with_all, move_at_bg, calc_land_movement,
+ * fall/_OVR_fall, land/_OVR_land, is_moved_xz/is_moved_xyz, move_request, check_step,
+ * turn_to_dir; the YS::WEAPON constructor; kn::MotionPrototype0::calcLimitValue.
+ * Connections: YS::BG for ground queries (src/yasui/libys/bg.cpp), YS::MOTION; the rest of
+ * YS::OBJ is in unit_00169f98.cpp.
+ */
 #include "../common/types.h"
 #include "unit_00183088_obj.h"
 

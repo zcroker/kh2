@@ -1,3 +1,16 @@
+/*
+ * System overview: ally "personality" classes for guest party members, and Stitch.
+ * What it does in the game: each world's guest ally has its own personality class derived from
+ * kn::FriendPersonality, with special script actions (for example Mulan's flametongue). Stitch
+ * (the summon) has helpers that convert between Stitch, player and world space and pick his move
+ * target.
+ * Main classes: kn::Auron, kn::Pin, kn::Mulan (actFlametongue), kn::Aladdin, kn::Sparrow,
+ * kn::Beast, kn::Jack, kn::Simba, kn::Tron and kn::Riku, each with constructors, destructors and
+ * some with scriptAction_b/c; kn::Stitch (stitch2world, player2world, clamp_position,
+ * calc_move_target, isNearTarget, pre_exec).
+ * Connections: kn::FriendPersonality (execScriptAction), kn::Friend (getFRand, isContinueA),
+ * kn::getCamera, YS::OBJ (bone matrices), YS::MATH::TurnRadian.
+ */
 // Linked unit 0x001149a0-0x00117588 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "unit_00114a90_structs.hpp"

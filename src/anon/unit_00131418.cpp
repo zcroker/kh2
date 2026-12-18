@@ -1,3 +1,17 @@
+/*
+ * System overview: raw motions, chunk data, animation work and texture animation.
+ * What it does in the game: plays "raw" (baked per-frame) motions, walks the chunk structure of
+ * model/motion files, keeps the per-model list of running animations with their blend ratio, and
+ * runs texture animations (changing texture sequences, for example on faces or screens).
+ * Main classes: kn::MotionRAW (getFrameIndex/calc/getPosition);
+ * kn::MotionPrototype0::getPosition; kn::Chunk
+ * (getTag/getSize/getNext/getData/searchChunkData/isChunkData); kn::AnimationWork
+ * (getType/setRatio/findMatch, linked list next pointers); kn::TEXAnmWork (getSequenceNo/
+ * setCurrentSequence and more); kn::getTextureData; colour helpers (color_to_gray,
+ * CApply/CClamp).
+ * Connections: kn::Motion, kn::Vif1PacketBuffer, kn::MotionPrototype0 (unit_00128480.cpp); used
+ * by kn::ModelObj (unit_0011c128.cpp).
+ */
 // Linked unit 0x00131418-0x00133c90 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));

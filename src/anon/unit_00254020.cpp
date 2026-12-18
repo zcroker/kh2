@@ -1,3 +1,16 @@
+/*
+ * System overview: the camp (pause) menu's top page.
+ * What it does in the game: builds and runs the top page of the pause menu: the list of menu
+ * entries, the party panel, munny and play time, the help message line, shortcut info, pad help
+ * and warning windows; it also initialises the menu system's sub-pages.
+ * Main class: Tz::CmTop (Setup, SetupTop, SetupPartyObj, Control, CtrlTop, Draw, DrawSelector,
+ * UpdateHelpMess, SetupWarningWin/SetupWarningConfirm, CreatePadHelp, LeaveAll, PauseThread,
+ * GetCurPos/GetCurTopPos, GetItemFontColor).
+ * Globals: menu work data around 0x35ef60-0x35f064; warning-window positions 0x372a00/0x372a08.
+ * Connections: Tz::MenuCursor, Tz::LightCur, Tz::Select, Tz::ScrollBar, Tz::CmParty, Tz::CmStat,
+ * Tz::CmConfig, Tz::CmTutorial, Tz::ChgMember, Tz::ChgWeapon, Tz::CMData; dk::Sprite and
+ * dk::Obj2D for drawing; YI::SEQUENCE; entry points are in unit_002530c8.cpp.
+ */
 // Linked unit 0x00253ba8-0x002582f8 (0x253ba8 and 0x2581b0 were whole asm).
 #include "../common/types.h"
 #include "../tozawa/cmenu_selector.hpp"

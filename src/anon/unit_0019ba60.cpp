@@ -24,13 +24,13 @@ u32 func_0019baa8(...) asm("func_0019baa8");
 u32 YS__OBJ__is_exist(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17YS__OBJ__is_existjjjj");
 u32 YS__OBJ__is_exist(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s0 = a0;
-    u32 s1 = 0;
+    u32 result = 0;
     u32 r = YS__OBJ__is_valid(s0);                      
     if (r != 0) {
         u32 r2 = func_0019baa8(s0);
-        s1 = (r2 == 0) ? 1u : 0u;
+        result = (r2 == 0) ? 1u : 0u;
     }
-    return s1;
+    return result;
 }
 }  // namespace n0019ba60
 
@@ -40,15 +40,15 @@ u32 OBJ::is_leave() {
     u32 t6 = YS_OBJ(this)->flags_108;
     u32 t7 = (u32)(0x0008u << 16);
     t7 = (u32)(t6 & t7);
-    u32 v0 = 0u;
+    u32 result = 0u;
     if (t7 != 0u) goto L1;
     t7 = (u32)(0x1000u << 16);
     t7 = (u32)(t6 & t7);
     if (t7 == 0u) goto L0;
 L1:
-    v0 = 1u;
+    result = 1u;
 L0:
-    return v0;
+    return result;
 }
 }  // namespace YS (0019baa8)
 
@@ -75,24 +75,24 @@ s32 YS__OBJ__is_hit_bg(Obj* o) {
 namespace n0019bb18 {
 u32 obj_is_blocked(u32 a0) asm("_Z14obj_is_blockedj");
 u32 obj_is_blocked(u32 a0) {                   
-    u32 v0 = 0u;
+    u32 result = 0u;
     u32 t7 = YS_OBJ(a0)->flags_108;
     t7 = (u32)(t7 & 0x0002u);
     if (t7 != 0u) {
-        return v0;
+        return result;
     }
     t7 = YS_OBJ(a0)->flags_7f8;
     t7 = (u32)(t7 & 0x1000u);
     if (t7 != 0u) {
-        return v0;
+        return result;
     }
     a0 = (u32)YS_OBJ(a0)->clsn_828_p;
     if (a0 == 0u) {
-        return v0;
+        return result;
     }
     t7 = *(u32*)a0;
-    v0 = (u32)((s32)t7 > 0);
-    return v0;
+    result = (u32)((s32)t7 > 0);
+    return result;
 }
 }  // namespace n0019bb18
 
@@ -100,24 +100,24 @@ u32 obj_is_blocked(u32 a0) {
 namespace n0019bb58 {
 u32 YS__OBJ__is_hit_attack(u32 a0) asm("_Z22YS__OBJ__is_hit_attackj");
 u32 YS__OBJ__is_hit_attack(u32 a0) {
-    u32 v0 = 0u;
+    u32 result = 0u;
     u32 t7 = YS_OBJ(a0)->flags_7f8;
     t7 = (u32)(t7 & 0x0004u);
     if (t7 != 0u) {
-        return v0;
+        return result;
     }
     t7 = YS_OBJ(a0)->flags_108;
     t7 = (u32)(t7 & 0x0008u);
     if (t7 != 0u) {
-        return v0;
+        return result;
     }
     a0 = (u32)YS_OBJ(a0)->clsn_510_p;
     if (a0 == 0u) {
-        return v0;
+        return result;
     }
     t7 = *(u32*)a0;
-    v0 = (u32)((s32)t7 > 0);
-    return v0;
+    result = (u32)((s32)t7 > 0);
+    return result;
 }
 }  // namespace n0019bb58
 
@@ -447,14 +447,14 @@ u32 OBJ::is_xyzrot() {
 namespace YS {  // n0019c410
 u32 YS__BG__IsCulling(...) asm("YS__BG__IsCulling");
 u32 OBJ::is_culling() {
-    u32 r2 = 0u;
+    u32 result = 0u;
     u32 r15 = YS_OBJ(this)->flags_7f8;
     r15 = (u32)(r15 & 0x0400u);
     u32 r4 = (u32)((s32)(u32)this + (1856));
     if (r15 != 0u) {
-        r2 = ((u32(*)(u32))YS__BG__IsCulling)(r4);
+        result = ((u32(*)(u32))YS__BG__IsCulling)(r4);
     }
-    return r2;
+    return result;
 }
 }  // namespace YS (0019c410)
 
@@ -710,8 +710,8 @@ u32 OBJ::IsKinoko(int v) {
     u32 r4 = (u32)v;
     r4 = (u32)((s32)r4 + (-1047));
     r4 = ((u32)r4 < 0x0000000du);
-    u32 r2 = r4;
-    return r2;
+    u32 result = r4;
+    return result;
 }
 }  // namespace YS (0019c898)
 
@@ -782,9 +782,9 @@ void LOCKON_dtor(void* l) {
 // ---- 0019c9e0 from src/anon/tiny_auto80_queue.cpp
 namespace n0019c9e0 {
 u32 dk__TargetCamera__create(...) asm("dk__TargetCamera__create");
-void func_0019c9e0(u32 a0, u32 a1) asm("_Z13func_0019c9e0jj");
-void func_0019c9e0(u32 a0, u32 a1) {
-    *(u32*)&YS_LOCKON(a0)->player = a1;
+void func_0019c9e0(u32 a0, u32 player) asm("_Z13func_0019c9e0jj");
+void func_0019c9e0(u32 a0, u32 player) {
+    *(u32*)&YS_LOCKON(a0)->player = player;
     u32 s0 = a0;
     if ((u32)YS_LOCKON(s0)->mode == 2u) {
         dk__TargetCamera__create((u32)((s32)a0 + (4)));
@@ -923,7 +923,7 @@ void YS__LOCKON__retarget(u32 a0, u32 a1) {
     u32 s1 = a0;
     u32 s2 = a1;
     u32 v0;
-    u32 t7;
+    u32 mark;
 
     if (func_00190680(s0) != 0) {
         return;
@@ -936,9 +936,9 @@ void YS__LOCKON__retarget(u32 a0, u32 a1) {
         goto LAB_TAIL;
     }
     lockon_set_target(s1, s2, s2);
-    t7 = YS_LOCKON(s1)->mark;
-    if (t7 != 0) {
-        YS_LOCKON(s1)->mark = dk__LockOn__change(t7);
+    mark = YS_LOCKON(s1)->mark;
+    if (mark != 0) {
+        YS_LOCKON(s1)->mark = dk__LockOn__change(mark);
     }
 LAB_TAIL:
     YS__LOCKON__libra(s1);
@@ -1540,23 +1540,23 @@ static inline __attribute__((always_inline)) QV vsub_w1883(const QV& p, const QV
 void YS__COMMAND_SLOT__set(u8*, u8*, u8*, u8*, s32) asm("YS__COMMAND_SLOT__set");
 QV YS__TARGET__get_pos(u8*) asm("YS__TARGET__get_pos");
 QV* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
-void YS__RC_SEARCHER__set(u8* a0, u8* a1, u8* a2, s32 a3, s32 a4) asm("YS__RC_SEARCHER__set");
-void YS__RC_SEARCHER__set(u8* a0, u8* a1, u8* a2, s32 a3, s32 a4) {
+void YS__RC_SEARCHER__set(u8* a0, u8* commandRec, u8* a2, s32 a3, s32 a4) asm("YS__RC_SEARCHER__set");
+void YS__RC_SEARCHER__set(u8* a0, u8* commandRec, u8* a2, s32 a3, s32 a4) {
     u8* o = (u8*)YS_RCS(a0)->owner->command->owner;
     *(S20*)YS_RCS(a0)->target = *(S20*)a2;
-    YS__COMMAND_SLOT__set((u8*)&YS_RCS(a0)->slot, a1, o, (u8*)YS_RCS(a0)->target, 1);
+    YS__COMMAND_SLOT__set((u8*)&YS_RCS(a0)->slot, commandRec, o, (u8*)YS_RCS(a0)->target, 1);
     YS_RCS(a0)->field_24 = a4;
     YS_RCS(a0)->field_50 = a3;
     if (a3 != 0xc9 && ((s32)YS_OBJ(o)->flags_588 & 0x80)) {
         YS_OBJ(o)->field_b48 = 0;
     }
-    if (((YsCommandRec*)a1)->field_28 != 0 && YS_RCS(a0)->field_24 <= 0x3fffffff) {
+    if (((YsCommandRec*)commandRec)->field_28 != 0 && YS_RCS(a0)->field_24 <= 0x3fffffff) {
         QV d = vsub_w1883(YS__TARGET__get_pos(a2), YS__OBJ__get_pos(o));
         f32 len;
         d.y = 0;
                                                                       
         asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tvsqrt Q, $vf1x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tmtc1 $8, %0" : "=f"(len) : "r"(&d) : "$8", "memory");
-        if ((f32)((YsCommandRec*)a1)->field_28 < len) {
+        if ((f32)((YsCommandRec*)commandRec)->field_28 < len) {
             YS_RCS(a0)->field_24 |= 0x40000000;
         }
     }
@@ -1965,29 +1965,29 @@ FindEnt* YS__RC_SEARCHER__get_command_elem(FindCtx* c, s32 id) {
 
 // ---- 0019e698 from src/anon/tiny_auto80_queue.cpp
 namespace n0019e698 {
-u32 func_0019e698(u32 a0, u32 a1) asm("_Z13func_0019e698jj");
-u32 func_0019e698(u32 a0, u32 a1) {
-    u32 v0 = (u32)(*(u8*)((u32)a1 + (s32)(30)));
-    if ((s32)v0 < 202) {
+u32 func_0019e698(u32 owner, u32 a1) asm("_Z13func_0019e698jj");
+u32 func_0019e698(u32 owner, u32 a1) {
+    u32 result = (u32)(*(u8*)((u32)a1 + (s32)(30)));
+    if ((s32)result < 202) {
         a1 = (u32)(*(u16*)((u32)a1 + (s32)(34)));
         if (a1 != 0u) {
-            u32 t7 = (u32)YS_RCS(a0)->owner;
+            u32 t7 = (u32)YS_RCS(owner)->owner;
             u32 t6 = (u32)((YsRcOwner*)t7)->command;
-            a0 = (u32)((YsObjCommand*)t6)->owner;
-            t7 = YS_OBJ(a0)->flags_160;
+            owner = (u32)((YsObjCommand*)t6)->owner;
+            t7 = YS_OBJ(owner)->flags_160;
             t6 = (u32)(0x0020u << 16);
             t7 = (u32)(t7 & t6);
             if (t7 != 0u) {
                 t6 = 202u;
-                t7 = (u32)YS_OBJ(a0)->field_50c;
+                t7 = (u32)YS_OBJ(owner)->field_50c;
                 t7 = (u32)(t7 ^ a1);
                 if (t7 == 0u) {
-                    v0 = t6;
+                    result = t6;
                 }
             }
     }
         }
-    return v0;
+    return result;
 }
 }  // namespace n0019e698
 

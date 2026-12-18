@@ -1,3 +1,18 @@
+/*
+ * System overview: script "traps" (native functions called by object scripts), part 2.
+ * What it does in the game: the second half of the trap file (part 1 is unit_00170f58.cpp).
+ * Object scripts call these to move and jump objects, play motions, scatter prizes and medals,
+ * jump to another area, set lights, move the camera and scope, scroll ground textures (belt
+ * conveyors), show tutorials and pictures, and give treasure.
+ * Main functions: trap_obj_* (hop/flyjump/hover/fly, motion_capture, scatter_prize, add_hp,
+ * search_by_*, levelup_unit, lightcycle), YS::trap_area_jump/area_setjump, trap_bg_* (cross pos,
+ * normal, random pos, belt conveyor and UV scroll tasks),
+ * YS::trap_light_set_color/fadein/fadeout, trap_camera_* (warp, scope, at, projection pos),
+ * trap_prize_*, trap_tutorial_pause, trap_picture_*, trap_treasure_get, YS::trap_act_table_add.
+ * Connections: YS::OBJ, YS::MOTION, YS::BG, YS::PRIZE_TR, YS::FADE, YS::CHANGEFORM,
+ * AREA::MapJump, kn::getCamera, ryj::PAX; ends with the file's static init and
+ * _GLOBAL__I_/_GLOBAL__D_ stubs.
+ */
 // YS script traps, second part of the file 0x170f58-0x175590 (see unit_00170f58.cpp): object,
 // camera, bg, flag and table traps, then the file's empty static init, the five empty atexit
 // destructors of its function-local static vectors, and the _GLOBAL__I_/_GLOBAL__D_ stubs.

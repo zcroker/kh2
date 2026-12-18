@@ -65,3 +65,43 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | tz (anon unit) | `src/anon/unit_00242478.cpp` | Config menu and other camp menu screens |
 | ti (anon unit) | `src/anon/unit_002da040.cpp` | 100 Acre Wood honey hunt minigame |
 | ti (anon unit) | `src/anon/unit_002de3c8.cpp` | 100 Acre Wood jumping and escape minigames |
+| naka/libkn (anon unit) | `src/anon/unit_00114a90.cpp` | Ally personalities per guest character (Auron, Mulan, Beast, ...) and Stitch |
+| naka/libkn (anon unit) | `src/anon/unit_0011c128.cpp` | Model objects: calc, draw, shadow, animation lists, part show/hide |
+| naka/libkn (anon unit) | `src/anon/unit_00128480.cpp` | Motion evaluation: f-curves, constraints, expressions, IK, joints |
+| naka/libkn (anon unit) | `src/anon/unit_00131418.cpp` | Raw motions, chunk files, animation work and texture animation |
+| harata/libdk (anon unit) | `src/anon/unit_0013a8b8.cpp` | Monochrome effect, battle command menu drawing, gauge objects |
+| harata/libdk (anon unit) | `src/anon/unit_0014ecb8.cpp` | Polygon sound sources, 2D layers and on-screen information windows |
+| harata/libdk (anon unit) | `src/anon/unit_00153ea0.cpp` | HUD gauges: player HP/MP/Drive, ally gauges, enemy HP bars, faces |
+| harata/libdk (anon unit) | `src/anon/unit_001614e8.cpp` | dk::Motion, camera tasks: cross-fades, multi-camera and screen blends |
+| yasui/libys (anon unit) | `src/anon/unit_00169f98.cpp` | YS::OBJ base game object: init, exec, VM, bones, search, leave |
+| yasui/libys (anon unit) | `src/anon/unit_0016e8f8.cpp` | Object entries (model/motion file loading) and the cache buffer heap |
+| yasui/libys (anon unit) | `src/anon/unit_00171e58.cpp` | Script traps, part 2: object, camera, bg, light, prize and table traps |
+| yasui/libys (anon unit) | `src/anon/unit_00183088.cpp` | Object movement: motion movement, collisions, falling, landing, turning |
+| yasui/libys (anon unit) | `src/anon/unit_00185d10.cpp` | Enemies and battle objects: damage reactions, hit-back, action queue |
+| yasui/libys (anon unit) | `src/anon/unit_0019fb70.cpp` | Blow-back action, mission traps, party attack checks and SHEET (battle stats) |
+| yasui/libys (anon unit) | `src/anon/unit_001ada38.cpp` | Game over flow, voice loading/playback, IDX file table, recovery |
+| yasui/libys (anon unit) | `src/anon/unit_001b2780.cpp` | Magic carpet actions, ride collision, Pierrot enemy, Limits, Drive change-in |
+| yasui/libys (anon unit) | `src/anon/unit_001bc568.cpp` | Command menu logic: field/battle commands, shortcuts, overrides, prize boxes |
+| yasui/libys (anon unit) | `src/anon/unit_001c0638.cpp` | Bonus levels, object attach, selector, mass effects/objects, tornado actions |
+| yasui/libys (anon unit) | `src/anon/unit_001d7458.cpp` | Colosseum prizes, Stop effect, mission watch and mission 2D (timers, counters) |
+| ppp (anon unit) | `src/anon/unit_001e0cb8.cpp` | Particle manager (partMng.c/pppPart.c) and the laser attacks built on it |
+| ppp (anon unit) | `src/anon/unit_001e8ac8.cpp` | Particle programs (pppPart.c): run/draw, vertex emitters, matrices, model draws |
+| ppp (anon unit) | `src/anon/unit_001ec098.cpp` | Particle programs (pppPart.c), part 2: random values and colours |
+| draw (anon unit) | `src/anon/unit_0020f118.cpp` | Shape packet builders (draw/shape.c), part 2: model parts and GS tests |
+| draw (anon unit) | `src/anon/unit_00213ea8.cpp` | Shape packet builders (draw/shape.c), part 3: model draw packets |
+| draw (anon unit) | `src/anon/unit_0021aee8.cpp` | Shape packet builders (draw/shape.c), part 1: sprites and textured quads |
+| sasa (anon unit) | `src/anon/unit_00224780.cpp` | Event (cutscene) core: start/end, event files, read buffers; Atlantica musical state |
+| sasa (anon unit) | `src/anon/unit_0022d358.cpp` | Event commands: bg groups, widescreen mask, wall clip, messages, effects, splines |
+| tz (anon unit) | `src/anon/unit_0023f5b8.cpp` | Layout messages and files, memory card save file info (Tz::MCard) |
+| tz (anon unit) | `src/anon/unit_00254020.cpp` | Camp menu top page (Tz::CmTop): menu list, party, warnings, pad help |
+| tz (anon unit) | `src/anon/unit_0025f6b8.cpp` | Camp menu Items page: stock list, use on party, discard, equip lists |
+| tz (anon unit) | `src/anon/unit_0026c450.cpp` | Camp menu Party page (swap members), selector base, boot memory card check |
+| tz (anon unit) | `src/anon/unit_00271e08.cpp` | Camp menu Customize page: ally AI and party settings |
+| tz (anon unit) | `src/anon/unit_002748a0.cpp` | Jiminy's Journal screen frame: setup, main frame, L/R pages, help, world map read |
+| tz (anon unit) | `src/anon/unit_0027a6d8.cpp` | Camp menu Abilities page (with AP gauge) and Config page control |
+| tz (anon unit) | `src/anon/unit_0027f2b0.cpp` | Gummi Ship pause menu and game over screen, party info, item pictures |
+| tz (anon unit) | `src/anon/unit_00288b00.cpp` | Menu selection lists (Tz::Select), layout sequences, save file object |
+| tz (anon unit) | `src/anon/unit_0028c878.cpp` | Menu cursor, light cursor, menu layout helpers, multi-digit sequences |
+| tz (anon unit) | `src/anon/unit_00292e60.cpp` | Menu background loading, weapon/party member change, Journal data and world select |
+| tz (anon unit) | `src/anon/unit_002b3ac8.cpp` | Selector list base (CmSLBase) with warnings; puzzle checks; small help messages |
+| ti (anon unit) | `src/anon/unit_002cf260.cpp` | Minigame object queue, minigame player and the Oarashi ("po_06") minigame camera |

@@ -1,3 +1,16 @@
+/*
+ * System overview: Jiminy's Journal (the in-game encyclopedia) main screen.
+ * What it does in the game: opens and runs the Journal from the camp menu: loads its data and
+ * messages, builds the main frame with the L/R page switch and its titles, the cursors, help line
+ * and parent sequences, and reads the world map data the Journal pages use. Also starts the
+ * abilities page from the current equipment.
+ * Main classes/functions: Tz::Jiminy (LoadData, Setup, Control, Draw, PauseThread, FadeOutAll/
+ * LeaveAll, CreateCursor, SetupMainFrame/SetLoopMainFrame/FadeOutMainFrame/LeaveMainFrame,
+ * SetupMainFrameLR/SetMainFrameLRMess/GetMainFrameLRMode, SetParentSeqNum, CreateHelp,
+ * AreaWorld2JmWorld), Tz_Jiminy_WMRead/WMInit/WMExit; Tz::CmAbility (Init/Exit/SetupFromEquip).
+ * Connections: Tz::JmInfo and Tz::JmWorldSel (unit_00292e60.cpp), Tz::JmTreasure and the other Jm
+ * pages, Tz::MenuCursor/Tz::LightCur, Tz::CmComm (pad icons), dk::Monochrome, YS::CACHE_BUFF.
+ */
 // Linked unit 0x00274460-0x002772c8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "unit_002748a0_structs.hpp"

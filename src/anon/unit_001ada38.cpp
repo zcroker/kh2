@@ -1,3 +1,16 @@
+/*
+ * System overview: game over, character voices and the disc file index (IDX).
+ * What it does in the game: runs the game over sequence (including the Mickey rescue check and
+ * Reraise/continue), loads and plays character voice banks through the IOP, finds files in the
+ * disc's IDX file tables (by CRC of the name, with a separate Gummi table) and reads them, and
+ * runs HP/MP recovery and local settings.
+ * Main classes/functions: YS::GAMEOVER (setup/exec/check_mickey/get_motion/Reraise/IsExec/Abort);
+ * YS::VOICE (request/exec/is_play/stop/ReadEntryId/GetBank/GetPartyNum); YS::VOICE_IOP::play;
+ * idx_load/idx_load_gumi/idx_read_file/idx_table_find/idx_name_crc32/idx_name_crc16/
+ * idx_get_file_length; YS::RECOV::Exec; YS::LOCALSET (SysInit/select).
+ * Connections: YS::FILE (src/yasui/libys/file.cpp) for reads, YS::SHEET (max drive); ends with
+ * the file's static initialiser and _GLOBAL__I_ stub.
+ */
 // Linked unit 0x1ada38-0x1b0448 (YS game-over flow, voice loading, gumi/IDX helpers, static init + I stub).
 // Gap functions written here: 0x1aec50 (C2 copy of 0x1aedf8), 0x1af190 (D2 copy of 0x1af210), 0x1af398,
 // 0x1af638, 0x1af6f0, 0x1afdd0, 0x1b0390. .rodata 0x36d7a8-0x36d960 including strings read through .data tables.

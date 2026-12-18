@@ -1,3 +1,18 @@
+/*
+ * System overview: the event (cutscene) player core, and the Atlantica musical state.
+ * What it does in the game: starts and ends events, loads event files into read buffers, keeps
+ * the event index, decides event priority, disables the pad during events and handles event music
+ * volume. It also stores the musical minigame's score, combo, stage and result flags.
+ * Main functions: sa::EVENT::Init/BootInit/event_init/event_ctrl/event_run/request_end,
+ * event_file/event_task_create, get_read_wk_by_name/get_free_read_wk, getEventPriority,
+ * checkStart, getRestFrame, setJumpMode, set_bgm_volume_continue/set_bgm_seq,
+ * checkMusicalMemory/musical_2d_init/set_bin_musical_scene; sa::MUSICAL::getScore/setScore/
+ * clearCombo/getStage/result/setSuccess.
+ * Globals: the event state block and read work areas around 0x35da80-0x35dce0.
+ * Connections: TASK/TASK_MANAGER for event tasks, dk::Fade, SOUND (BGM play and file names),
+ * YS::SIGNAL, YS::SELECTOR; sa::MUSICAL_CLEAR for the result screens; see also
+ * src/sasa/event_layout.cpp and src/sasa/musical_*.cpp.
+ */
 // Linked unit 0x00224780-0x00228490.
 #include "../common/types.h"
 #include "../harata/libdk/fade_obj.h"  // DkFade

@@ -1065,37 +1065,37 @@ void menu__Widget__Widget_2(O2ed* o) {
 // 002edfa8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002edfa8 {
 /*TARGET 002edfa8*/
-void func_002edfa8(u32* a0, u32 a1) asm("_Z13func_002edfa8Pjj");
-void func_002edfa8(u32* a0, u32 a1) {
-    MenuWidgetList* t7 = &((MenuWidget*)a0)->children;
-    u32 t6 = (u32)t7->tail;
+void func_002edfa8(u32* menuWidget, u32 a1) asm("_Z13func_002edfa8Pjj");
+void func_002edfa8(u32* menuWidget, u32 a1) {
+    MenuWidgetList* children = &((MenuWidget*)menuWidget)->children;
+    u32 t6 = (u32)children->tail;
     if (t6 == 0) {
-        t7->tail = (MenuWidget*)a1;
-        t7->head = (MenuWidget*)a1;
+        children->tail = (MenuWidget*)a1;
+        children->head = (MenuWidget*)a1;
         ((MenuWidget*)a1)->next = 0;
         goto L_c4;
     }
     ((MenuWidget*)t6)->next = (MenuWidget*)a1;
     ((MenuWidget*)a1)->next = 0;
-    t7->tail = (MenuWidget*)a1;
+    children->tail = (MenuWidget*)a1;
 L_c4:
-    ((MenuWidget*)a1)->parent = (MenuWidget*)a0;
+    ((MenuWidget*)a1)->parent = (MenuWidget*)menuWidget;
 }
 }  // namespace n002edfa8
 
 // 002edfd8 (was src/anon/auto80_199_queue.cpp)
 namespace n002edfd8 {
 /*TARGET 002edfd8*/
-void menu__Widget__unlink(u32 a0, u32 a1) asm("_Z20menu__Widget__unlinkjj");
-void menu__Widget__unlink(u32 a0, u32 a1) {  // list_unlink_and_clear
-    u32 t7 = (u32)((MenuWidget*)a0)->children.head;
+void menu__Widget__unlink(u32 menuWidget, u32 a1) asm("_Z20menu__Widget__unlinkjj");
+void menu__Widget__unlink(u32 menuWidget, u32 a1) {  // list_unlink_and_clear
+    u32 t7 = (u32)((MenuWidget*)menuWidget)->children.head;
     u32 t5;
-    MenuWidgetList* t4 = &((MenuWidget*)a0)->children;
+    MenuWidgetList* children = &((MenuWidget*)menuWidget)->children;
 
     if (a1 == t7) {
         t7 = (u32)((MenuWidget*)a1)->next;
         t5 = 0;
-        ((MenuWidget*)a0)->children.head = (MenuWidget*)t7;
+        ((MenuWidget*)menuWidget)->children.head = (MenuWidget*)t7;
     } else {
         u32 t6 = (u32)((MenuWidget*)t7)->next;
         t5 = t7;
@@ -1108,9 +1108,9 @@ void menu__Widget__unlink(u32 a0, u32 a1) {  // list_unlink_and_clear
         ((MenuWidget*)t5)->next = (MenuWidget*)t7;
     }
 
-    t7 = (u32)t4->tail;
+    t7 = (u32)children->tail;
     if (a1 == t7) {
-        t4->tail = (MenuWidget*)t5;
+        children->tail = (MenuWidget*)t5;
     }
     ((MenuWidget*)a1)->next = 0;
     ((MenuWidget*)a1)->parent = 0;

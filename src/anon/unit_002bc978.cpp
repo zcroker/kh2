@@ -50,16 +50,16 @@ u32 func_002bc990(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 002bc9a8 from src/anon/tiny_auto80_queue.cpp
 namespace n002bc9a8 {
-void find_entry12_set_field(s32 a0, u32 a1, u32 a2) asm("_Z22find_entry12_set_fieldijj");
-void find_entry12_set_field(s32 a0, u32 a1, u32 a2) {
-    s32 end = a0 + 324;
+void find_entry12_set_field(s32 seBankEntry, u32 a1, u32 data_id) asm("_Z22find_entry12_set_fieldijj");
+void find_entry12_set_field(s32 seBankEntry, u32 a1, u32 data_id) {
+    s32 end = seBankEntry + 324;
     while (1) {
-        if ((u32)((SeBankEntry*)a0)->slot == a1) {
-            ((SeBankEntry*)a0)->data_id = a2;
+        if ((u32)((SeBankEntry*)seBankEntry)->slot == a1) {
+            ((SeBankEntry*)seBankEntry)->data_id = data_id;
             return;
         }
-        a0 += 12;
-        if (a0 < end) {
+        seBankEntry += 12;
+        if (seBankEntry < end) {
             continue;
         }
         return;
@@ -97,16 +97,16 @@ s32 table_find_two_words(E2bc* t, s32 a, s32 b) {
 
 // ---- 002bca48 from src/anon/tiny_auto80_queue.cpp
 namespace n002bca48 {
-s32 table_find_word(s32 a0, u32 a1) asm("_Z15table_find_wordij");
-s32 table_find_word(s32 a0, u32 a1) {
-    s32 end = a0 + 324;
+s32 table_find_word(s32 seBankEntry, u32 a1) asm("_Z15table_find_wordij");
+s32 table_find_word(s32 seBankEntry, u32 a1) {
+    s32 end = seBankEntry + 324;
 
     while (1) {
-        if ((u32)((SeBankEntry*)a0)->data_id == a1) {
-            return ((SeBankEntry*)a0)->slot;
+        if ((u32)((SeBankEntry*)seBankEntry)->data_id == a1) {
+            return ((SeBankEntry*)seBankEntry)->slot;
         }
-        a0 += 12;
-        if (a0 < end) {
+        seBankEntry += 12;
+        if (seBankEntry < end) {
             continue;
         }
         return -1;
@@ -248,21 +248,21 @@ u32 se_bank_assign_slot(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, 
 
 // ---- 002bcd60 from src/anon/tiny_auto80_queue.cpp
 namespace n002bcd60 {
-s32 se_bank_lookup_loaded(s32 a0, u32 a1) asm("_Z21se_bank_lookup_loadedij");
-s32 se_bank_lookup_loaded(s32 a0, u32 a1) {
-    s32 end = a0 + 324;
+s32 se_bank_lookup_loaded(s32 seBankEntry, u32 a1) asm("_Z21se_bank_lookup_loadedij");
+s32 se_bank_lookup_loaded(s32 seBankEntry, u32 a1) {
+    s32 end = seBankEntry + 324;
 
     while (1) {
-        if ((u32)((SeBankEntry*)a0)->data_id == a1) {
-            u32 t = (((SeBankEntry*)a0)->loaded) ^ 1u;
+        if ((u32)((SeBankEntry*)seBankEntry)->data_id == a1) {
+            u32 t = (((SeBankEntry*)seBankEntry)->loaded) ^ 1u;
             if (t != 0) {
                 return -1;
             }
-            return ((SeBankEntry*)a0)->slot;
+            return ((SeBankEntry*)seBankEntry)->slot;
         }
 
-        a0 += 12;
-        if (a0 < end) {
+        seBankEntry += 12;
+        if (seBankEntry < end) {
             continue;
         }
         return -1;
@@ -272,21 +272,21 @@ s32 se_bank_lookup_loaded(s32 a0, u32 a1) {
 
 // ---- 002bcda8 from src/anon/tiny_auto80_queue.cpp
 namespace n002bcda8 {
-void se_bank_reset_entry(s32 a0, u32 a1) asm("_Z19se_bank_reset_entryij");
-void se_bank_reset_entry(s32 a0, u32 a1) {
+void se_bank_reset_entry(s32 seBankEntry, u32 a1) asm("_Z19se_bank_reset_entryij");
+void se_bank_reset_entry(s32 seBankEntry, u32 a1) {
     s32 i = 0;
 
     while (1) {
-        if ((u32)((SeBankEntry*)a0)->slot == a1) {
-            ((SeBankEntry*)a0)->slot = i;
-            ((SeBankEntry*)a0)->data_id = -1;
-            ((SeBankEntry*)a0)->loaded = 0;
+        if ((u32)((SeBankEntry*)seBankEntry)->slot == a1) {
+            ((SeBankEntry*)seBankEntry)->slot = i;
+            ((SeBankEntry*)seBankEntry)->data_id = -1;
+            ((SeBankEntry*)seBankEntry)->loaded = 0;
             return;
         }
 
         i += 1;
         if (i < 27) {
-            a0 += 12;
+            seBankEntry += 12;
             continue;
         }
         return;
@@ -650,10 +650,10 @@ extern u8 D_00374fc0 asm("D_00374fc0");
 extern u8 D_01e2bbe0 asm("D_01e2bbe0");
 u32 sound_get_bgm_wave_filename(u32 a0) asm("_Z27sound_get_bgm_wave_filenamej");
 u32 sound_get_bgm_wave_filename(u32 a0) {
-    u32 s0 = (u32)&D_01e2bbe0;
-    ((u32(*)(u32, u32, u32))sprintf)(s0, (u32)&D_00374fc0, a0);
-    ((u32(*)(u32))strlen)(s0);
-    return s0;
+    u32 result = (u32)&D_01e2bbe0;
+    ((u32(*)(u32, u32, u32))sprintf)(result, (u32)&D_00374fc0, a0);
+    ((u32(*)(u32))strlen)(result);
+    return result;
 }
 }  // namespace n002bd2a8
 
@@ -664,9 +664,9 @@ namespace n002bd2f0 {
 u32 sound_get_bgm_wave_filename(u32, u32, u32, u32) asm("_Z27sound_get_bgm_wave_filenamejjjj");
 u32 sound_get_bgm_wave_filename_from_header(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z39sound_get_bgm_wave_filename_from_headerjjjj");
 struct BgmHeader { u8 pad_0[6]; u16 wave_id; };  // wave_id at 0x6
-u32 sound_get_bgm_wave_filename_from_header(u32 a0, u32 a1, u32 a2, u32 a3) {
-    *(u32*)a1 = (u32)((BgmHeader*)a0)->wave_id;
-    return sound_get_bgm_wave_filename((u32)((BgmHeader*)a0)->wave_id, a1, a2, a3);
+u32 sound_get_bgm_wave_filename_from_header(u32 bgmHeader, u32 wave_id, u32 a2, u32 a3) {
+    *(u32*)wave_id = (u32)((BgmHeader*)bgmHeader)->wave_id;
+    return sound_get_bgm_wave_filename((u32)((BgmHeader*)bgmHeader)->wave_id, wave_id, a2, a3);
 }
 }  // namespace n002bd2f0
 

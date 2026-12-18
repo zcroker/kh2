@@ -1,3 +1,17 @@
+/*
+ * System overview: the monochrome screen effect, the command menu display and gauge objects.
+ * What it does in the game: draws the battle command menu in the bottom-left corner (title,
+ * pages, current entry and icon, hidden and skipped commands, shortcut menu swapping), shows the
+ * single-command pop-up (COMMAND_ONE, probably the triangle reaction prompt), turns the whole
+ * screen grey (monochrome) on request, and keeps the list of HP gauge objects with their damage
+ * and cure animations.
+ * Main classes/functions: dk::Monochrome (init/exit/setType/setEffectCommonRead,
+ * dk_monochrome_apply); dk::COMMAND_ONE (init/start/update/draw); dk::COMMAND_DRAW (create/setup/
+ * on/off/open/openTitle/drawCurrent/drawCommandPage/drawCurrentIcon/releaseRows/isCommandSkip);
+ * dk::GAUGE_DRAW; dk::GAUGE (setObj/clearObj/damageSmall/damageMiddle/damageLarge/cure).
+ * Connections: YS::COMMAND_ELEM and YS::COMMAND_MENU (the command data, unit_001bc568.cpp),
+ * dk::Sprite/dk::Obj2D, dk::field2dd (command images), YI::IMAGE, ryj::EFFECT::Monochrome.
+ */
 #include "../harata/libdk/monochrome.hpp"
 #include "../harata/libdk/command_one.hpp"
 #include "../harata/libdk/command_draw.hpp"

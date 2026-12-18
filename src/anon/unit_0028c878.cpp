@@ -1,3 +1,14 @@
+/*
+ * System overview: menu cursors and small menu helpers.
+ * What it does in the game: the hand/frame cursor used in menus and its glowing "light" cursor,
+ * the menu heap, helpers to create layouts and build question strings, and MultiSeq, which draws
+ * numbers made of several digit sequences (counts, prices).
+ * Main classes: Tz::MenuCursor (Init/Create/SetType/SetParent/SetParentSeq/SetPri/GetPri/
+ * GetSprite/isExist/DeleteAll); Tz::LightCur (Create/update/draw/setParent/FadeOut/Leave);
+ * Tz::MenuUtil (CreateLay/SprtIsLoop/GetLaySeq/GetAlignType/MakeQuestionStr); Tz::MultiSeq
+ * (create/setNum/setMultiNum/setParent/setOffsetPos/update).
+ * Connections: used by most Tz menu screens (camp menu, Journal, shops).
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_selector.hpp"
 #include "../tozawa/cmenu_slbase.hpp"

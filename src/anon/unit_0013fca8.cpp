@@ -99,14 +99,14 @@ namespace n0013fda0 {
 u32 obj_clamp_min(u32 a0) asm("_Z13obj_clamp_minj");
 u32 obj_clamp_min(u32 a0) {                  
     ObjCamData* c = (ObjCamData*)a0;
-    f32 f0 = c->radius;
-    f32 f1 = c->min_radius;
-    u32 r2 = 0u;
-    if (f0 <= f1) {
-        c->radius = f1;
-        r2 = 1u;
+    f32 radius = c->radius;
+    f32 min_radius = c->min_radius;
+    u32 result = 0u;
+    if (radius <= min_radius) {
+        c->radius = min_radius;
+        result = 1u;
     }
-    return r2;
+    return result;
 }
 }  // namespace n0013fda0
 
@@ -115,14 +115,14 @@ namespace n0013fdc8 {
 u32 obj_clamp_max(u32 a0) asm("_Z13obj_clamp_maxj");
 u32 obj_clamp_max(u32 a0) {                  
     ObjCamData* c = (ObjCamData*)a0;
-    f32 f0 = c->radius;
-    f32 f1 = c->max_radius;
-    u32 r2 = 0u;
-    if (f1 <= f0) {
-        c->radius = f1;
-        r2 = 1u;
+    f32 radius = c->radius;
+    f32 max_radius = c->max_radius;
+    u32 result = 0u;
+    if (max_radius <= radius) {
+        c->radius = max_radius;
+        result = 1u;
     }
-    return r2;
+    return result;
 }
 }  // namespace n0013fdc8
 
@@ -700,16 +700,16 @@ void createTask(void) {
 
 // ---- 00140d38 from src/anon/auto80_199_queue.cpp
 namespace n00140d38 {
-void func_00140d38(u32 a0, u32 a1) asm("_Z13func_00140d38jj");
-void func_00140d38(u32 a0, u32 a1) {
+void func_00140d38(u32 target, u32 preset) asm("_Z13func_00140d38jj");
+void func_00140d38(u32 target, u32 preset) {
     ObjCamData* s0 = (ObjCamData*)dk_obj_camera_instance;
-    s0->target = a0;
+    s0->target = target;
 
     if (func_00140dc0() == 7) {
         return;
     }
 
-    s0->preset = a1;
+    s0->preset = preset;
     s0->mode = 0;
     dk__ObjCamera__reloadPreset((u32)s0);
 
@@ -802,33 +802,33 @@ void dk__ObjCamera__loadPreset(u32 a, u32 b, u32 c, u32 d)
 // ---- 00140ef8 from src/anon/tiny_wrappers_more.cpp
 namespace n00140ef8 {
 u32 dk__ObjCamera__loadPreset(u32, u32, u32, u32) asm("_Z25dk__ObjCamera__loadPresetjjjj");
-u32 dk__ObjCamera__reloadPreset(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27dk__ObjCamera__reloadPresetjjjj");
-u32 dk__ObjCamera__reloadPreset(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return dk__ObjCamera__loadPreset(a0, ((ObjCamData*)a0)->preset, a2, a3);
+u32 dk__ObjCamera__reloadPreset(u32 objCamData, u32 a1, u32 a2, u32 a3) asm("_Z27dk__ObjCamera__reloadPresetjjjj");
+u32 dk__ObjCamera__reloadPreset(u32 objCamData, u32 a1, u32 a2, u32 a3) {
+    return dk__ObjCamera__loadPreset(objCamData, ((ObjCamData*)objCamData)->preset, a2, a3);
 }
 }  // namespace n00140ef8
 
 // ---- 00140f10 from src/anon/tiny.cpp
 namespace n00140f10 {
-void func_00140f10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00140f10jjjj");
-void func_00140f10(u32 a0, u32 a1, u32 a2, u32 a3) {
+void func_00140f10(u32 objCamData, u32 a1, u32 a2, u32 a3) asm("_Z13func_00140f10jjjj");
+void func_00140f10(u32 objCamData, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    ((ObjCamData*)a0)->field_38 = (u8)v;
+    ((ObjCamData*)objCamData)->field_38 = (u8)v;
 }
 }  // namespace n00140f10
 
 // ---- 00140f20 from src/anon/tiny.cpp
 namespace n00140f20 {
-void dk__ObjCamera__setHome(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22dk__ObjCamera__setHomejjjj");
-void dk__ObjCamera__setHome(u32 a0, u32 a1, u32 a2, u32 a3) {
+void dk__ObjCamera__setHome(u32 objCamData, u32 a1, u32 a2, u32 a3) asm("_Z22dk__ObjCamera__setHomejjjj");
+void dk__ObjCamera__setHome(u32 objCamData, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
     u32 v = (u32)((s32)1);
-    ((ObjCamData*)a0)->home_request = (u8)v;
+    ((ObjCamData*)objCamData)->home_request = (u8)v;
 }
 }  // namespace n00140f20
 
@@ -836,14 +836,14 @@ void dk__ObjCamera__setHome(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00140f30 {
 u32 dk__ObjCamera__setDefaultFovRoll(...) asm("dk__ObjCamera__setDefaultFovRoll");
 u32 dk__ObjCamera__resetVectors(...) asm("dk__ObjCamera__resetVectors");
-void func_00140f30(u32 a0) asm("_Z13func_00140f30j");
-void func_00140f30(u32 a0) {
-    if (((ObjCamData*)a0)->field_38 == (u8)0u) {
+void func_00140f30(u32 objCamData) asm("_Z13func_00140f30j");
+void func_00140f30(u32 objCamData) {
+    if (((ObjCamData*)objCamData)->field_38 == (u8)0u) {
         return;
     }
-    u32 s0 = a0;
-    ((ObjCamData*)a0)->field_38 = (u8)0u;
-    dk__ObjCamera__setDefaultFovRoll(a0);                         
+    u32 s0 = objCamData;
+    ((ObjCamData*)objCamData)->field_38 = (u8)0u;
+    dk__ObjCamera__setDefaultFovRoll(objCamData);                         
     dk__ObjCamera__resetVectors(s0);
 }
 }  // namespace n00140f30

@@ -1,3 +1,15 @@
+/*
+ * System overview: bonus levels, attaching objects, mass effects and other game tables.
+ * What it does in the game: applies bonus-level rewards and level tables (stats gained per
+ * level), attaches objects to a parent (for example to the player) and detaches them, keeps the
+ * area selector's state, runs the mass effect manager (many small effects sorted by depth), mass
+ * objects that appear in groups, tornado actions, shop points and pattern conversion.
+ * Main classes/functions: YS::BONUSLEVEL (find_entry/up/is_flag_set), sys_table_set_bons/btlv/
+ * lvpm/slct; YS::OBJ::attach/detach/DetachAll; YS::SELECTOR (AreaInit/SetPauseMode/GetCurrent);
+ * YS::MASSEFFECT::MANAGER (exec/exec_zsort/clear); YS::MASSOBJ (Create, APPEAR_ITER::exec);
+ * YS::BTLOBJ::tornado, YS::ACTION_FLYTORNADO, YS::ACTION_TORNADO; YS::SHOPPOINT; YS::PATTERN.
+ * Connections: the system tables (sys_table_*), YS::OBJ.
+ */
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"
 #include "../tozawa/menu_sound.hpp"
@@ -477,9 +489,9 @@ struct VObj { void** vt; };
 
 namespace n001c0c70 {
 extern SysTableLvpmRef D_01d4937c asm("D_01d4937c");
-void sys_table_set_lvpm(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_lvpmjjjj");
-void sys_table_set_lvpm(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_01d4937c.lvpm = (u32)a0;
+void sys_table_set_lvpm(u32 lvpm, u32 a1, u32 a2, u32 a3) asm("_Z18sys_table_set_lvpmjjjj");
+void sys_table_set_lvpm(u32 lvpm, u32 a1, u32 a2, u32 a3) {
+    D_01d4937c.lvpm = (u32)lvpm;
 }
 } // n001c0c70
 
@@ -802,13 +814,13 @@ u32 YS__SELECTOR__GetCurrent(...) asm("YS__SELECTOR__GetCurrent");
 u32 request_pool_block64(...) asm("request_pool_block64");
 u32 func_001c1218() asm("_Z13func_001c1218v");
 u32 func_001c1218() {
-    u32 s0 = YS__SELECTOR__GetCurrent();
-    if (s0 == 0) {
+    u32 result = YS__SELECTOR__GetCurrent();
+    if (result == 0) {
         if (YS__STATUS__IsDisableCampMenu() != 0) {
-            s0 = request_pool_block64(6);  // request_pool_block64
+            result = request_pool_block64(6);  // request_pool_block64
         }
     }
-    return s0;
+    return result;
 }
 } // n001c1218
 

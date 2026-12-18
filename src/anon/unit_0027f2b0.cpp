@@ -1,3 +1,15 @@
+/*
+ * System overview: the Gummi Ship pause menu and game over screen.
+ * What it does in the game: runs the pause menu shown during Gummi Ship stages (top page and the
+ * advice pages with their pictures) and the Gummi Ship game over screen; also reloads party info
+ * (names, illegal worlds for a member) and draws item pictures for menus.
+ * Main classes: Tz::GumiPause (Control, CtrlTop, SetupTop, PauseThread, SetupAdvice/CtrlAdvice,
+ * CreateAdvice/FadeOutAdvice/LeaveAdvice, UpdateAdvice/UpdateAdviceGra/CreateAdviceGra,
+ * GetAdviceInfo, ChkLoadRequest, Draw); Tz::GumiGameOver (Init/Setup/Control/Draw); Tz::PartyInfo
+ * (Reload/GetNameId/isIllegalWorld); Tz::ItemPicDraw (Init/Exit/SetData/Create).
+ * Connections: Tz::CmConfig (DrawUpdate), the camp menu parts; the Gummi modes are in
+ * src/common/gumibattle.cpp and src/common/gumimenu.cpp.
+ */
 // Linked unit 0x0027ee48-0x00281cf0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/gumi_pause.hpp"

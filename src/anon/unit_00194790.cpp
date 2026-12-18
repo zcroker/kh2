@@ -789,9 +789,9 @@ void func_00195c08(u8*, u8* o) {
 // ---- 00195c58 from src/anon/batch_w1727.cpp
 namespace n00195c58 {
 void dk__DangleCamera__destroy(void*) asm("dk__DangleCamera__destroy");
-void YS__ACTION_HANG__end(void* a0, u8* a1) asm("YS__ACTION_HANG__end");
-void YS__ACTION_HANG__end(void* a0, u8* a1) {
-    if (((YsObj*)a1)->flags_588 & 0x80) dk__DangleCamera__destroy(a0);
+void YS__ACTION_HANG__end(void* a0, u8* obj) asm("YS__ACTION_HANG__end");
+void YS__ACTION_HANG__end(void* a0, u8* obj) {
+    if (((YsObj*)obj)->flags_588 & 0x80) dk__DangleCamera__destroy(a0);
 }
 }  // namespace n00195c58
 

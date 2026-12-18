@@ -1,3 +1,18 @@
+/*
+ * System overview: minigame objects and the MGOarashi minigame base.
+ * What it does in the game: manages the objects of a 100 Acre Wood style minigame: appearing them
+ * from zones, hibernating far ones, prize counters and matrices; a minigame player object; and
+ * the MGOarashi minigame (code name "po_06", probably the windstorm/tornado game) with its
+ * camera, screen clamping and exit map jump.
+ * Main classes: Ti::LFlag; Ti::MGObj (create/appear/append_member(_from_zone)/exec_prepare/
+ * exec_appear/hibernate/awake_from_hibernation/leave_gimobj_all/set_matrix); Ti::MGPlayer
+ * (pre_exec/post_exec); Ti::MGOarashi (init/stop/camera_matrix/get_camera_movement/clamp_to_view/
+ * to_screen_ratio_pos/task_update_camera).
+ * Globals: the minigame object queue at 0x361fa0.
+ * Connections: Ti::MiniGame (create_task), Ti::Afp (path data), YS::OBJ/YS::OBJENTRY/YS::UNIT,
+ * YS::PRIZEEFFECT_PO, kn::pushCameraNumber; the objects themselves are in unit_002d2498.cpp and
+ * unit_002d4548.cpp.
+ */
 // Linked unit 0x002cf260-0x002d2330: Ti::LFlag, the minigame object queue (0x361fa0) and Ti::MGOarashi
 // (minigame "po_06"). Built from the old per-function sources; gap functions marked "never written before".
 #include "../taito/minigame.hpp"

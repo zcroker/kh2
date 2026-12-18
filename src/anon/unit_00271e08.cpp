@@ -1,3 +1,15 @@
+/*
+ * System overview: the camp menu's Customize page.
+ * What it does in the game: shows the list of party members and their customize options (probably
+ * the ally battle style and item use settings; items show an AI level), changes a member's
+ * settings and the MP or Drive related options, and updates the help text.
+ * Main class: Tz::CmCustom (UpdateTopList, UpdateCustomList, UpdateIndiCustomList,
+ * UpdateItemList, CurPos2CustomType, ChangeCustomInfo, ChageMpDrive, DrawItemAILv, GetFriendInfo,
+ * UpdateTopSelActive, UpdateHelpMess, DrawUpdate, SetLoopList, FadeOutAll); Init/Exit are in
+ * unit_0026c450.cpp.
+ * Connections: Tz::Select, Tz::ScrollBar and the other camp menu parts; the save data for ally
+ * settings (src/common/saveram.cpp).
+ */
 // Linked unit 0x00271b78-0x00274460 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../tozawa/menu_sound.hpp"

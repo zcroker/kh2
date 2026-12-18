@@ -373,20 +373,20 @@ typedef void (*Fn_002f07c8)(u32);
 
 void func_0016ce90(u32 a0) {
     YsVm* vm = (YsVm*)a0;
-    u32 t6 = vm->flags;
-    u32 t7 = (u32)(t6 & 2u);
+    u32 flags = vm->flags;
+    u32 t7 = (u32)(flags & 2u);
     if (t7 != 0u) {
         return;
     }
-    u32 t5 = vm->owner;
-    if (t5 == 0u) {
-        t7 = (u32)(t6 | 2u);
+    u32 vmOwner = vm->owner;
+    if (vmOwner == 0u) {
+        t7 = (u32)(flags | 2u);
     } else {
-        t7 = ((YsVmOwner*)t5)->refs;
+        t7 = ((YsVmOwner*)vmOwner)->refs;
         t7 = (u32)((s32)t7 + (-1));
-        ((YsVmOwner*)t5)->refs = t7;
-        t6 = vm->flags;
-        t7 = (u32)(t6 | 2u);
+        ((YsVmOwner*)vmOwner)->refs = t7;
+        flags = vm->flags;
+        t7 = (u32)(flags | 2u);
     }
     vm->flags = t7;
 }
@@ -471,21 +471,21 @@ typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
 u32 func_0016cf00(u8* a0, u32 a1, u32 a2, u32 a3, u32 a4) {
-    u32 s1 = (u32)a0;
+    u32 parent = (u32)a0;
     u32 s2 = a2;
     u32 s3 = a3;
-    u32 s4 = a1;
+    u32 tag = a1;
     u32 s5 = a4;
 
-    u32 s0 = YS__VM__alloc(64);
-    YS__VM__ctor(s0, ((YsVm*)s1)->info, ((YsVm*)s1)->ref_34, ((YsVm*)s1)->owner);
+    u32 result = YS__VM__alloc(64);
+    YS__VM__ctor(result, ((YsVm*)parent)->info, ((YsVm*)parent)->ref_34, ((YsVm*)parent)->owner);
 
-    u32 t7 = ((YsVm*)s0)->flags;
-    ((YsVm*)s0)->field_20 = s4;
-    ((YsVm*)s0)->flags = t7 | 1;
+    u32 flags = ((YsVm*)result)->flags;
+    ((YsVm*)result)->field_20 = tag;
+    ((YsVm*)result)->flags = flags | 1;
 
-    stream_init_fields(s0, s2, s3, s5);  // stream_init_fields
-    return s0;
+    stream_init_fields(result, s2, s3, s5);  // stream_init_fields
+    return result;
 }
 }  // namespace v15
 
@@ -507,18 +507,18 @@ extern "C" u32 func_0016cf00(...) asm("func_0016cf00");
 void obj_list_insert(u32 a0) {  // obj_list_insert
     u32 s0 = a0;
     u32 v0 = func_0016cf00(a0);
-    YsVmList* t7 = (YsVmList*)&((YsVm*)s0)->kids_head;
-    u32 t6 = t7->tail;
+    YsVmList* kids_head = (YsVmList*)&((YsVm*)s0)->kids_head;
+    u32 t6 = kids_head->tail;
     if (t6 != 0u) {
         ((YsVm*)t6)->next = v0;
     } else {
-        t7->tail = v0;
+        kids_head->tail = v0;
         ((YsVm*)s0)->kids_head = v0;
         ((YsVm*)v0)->next = 0u;
         return;
     }
     ((YsVm*)v0)->next = 0u;
-    t7->tail = v0;
+    kids_head->tail = v0;
 }
 }  // namespace v16
 
@@ -578,21 +578,21 @@ typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
 void func_0016cff0(u8* a0, u32 a1, u32 a2) {
-    u32 s2 = a2;
-    u32 s3 = a1;
-    u8* s4 = a0;
-    u32 s0 = ((YsVm*)a0)->kids_head;
+    u32 value = a2;
+    u32 mask = a1;
+    u8* vm = a0;
+    u32 kid = ((YsVm*)a0)->kids_head;
 
-    while (s0 != 0) {
-        u32 s1 = ((YsVm*)s0)->next;
-        if ((((YsVm*)s0)->field_20 & s3) == s2) {
-            list_unlink_off40_b((u32)&((YsVm*)s4)->kids_head, s0);
-            if (s0 != 0) {
-                YS__VM__dtor(s0);
-                func_0016c7d8(s0);
+    while (kid != 0) {
+        u32 next = ((YsVm*)kid)->next;
+        if ((((YsVm*)kid)->field_20 & mask) == value) {
+            list_unlink_off40_b((u32)&((YsVm*)vm)->kids_head, kid);
+            if (kid != 0) {
+                YS__VM__dtor(kid);
+                func_0016c7d8(kid);
             }
         }
-        s0 = s1;
+        kid = next;
     }
 }
 }  // namespace v17
@@ -654,9 +654,9 @@ typedef void (*FnMgr)(u32, u32);
 u32 func_0016d080(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 s2 = a1;
-    u32 s1 = YS__VM__alloc(64);
-    YS__VM__ctor(s1, s0, 0, s2);
-    return s1;
+    u32 result = YS__VM__alloc(64);
+    YS__VM__ctor(result, s0, 0, s2);
+    return result;
 }
 }  // namespace v18
 
@@ -725,13 +725,13 @@ typedef void (*Fn_002f07c8)(u32);
 extern u8 D_004f6288 asm("D_004f6288");
 
 void vm_refcount_alloc(u32 a0) {
-    u32 a1 = a0;
-    u32 a2 = (u32)__builtin_return_address(0);
-    u32 a0x = *(u32*)&D_004f6288;
-    u32 t7 = (u32)((YsHeap*)a0x)->vt;
-    u32 v0 = ((YsHeapVt*)t7)->alloc;
-    u32 r = ((u32(*)(u32,u32,u32))v0)(a0x, (u32)((s32)a1 + (16)), a2);
-    ((YsRefBlock*)r)->refs = 0u;
+    u32 size = a0;
+    u32 caller = (u32)__builtin_return_address(0);
+    u32 heap = *(u32*)&D_004f6288;
+    u32 heapVt = (u32)((YsHeap*)heap)->vt;
+    u32 alloc = ((YsHeapVt*)heapVt)->alloc;
+    u32 block = ((u32(*)(u32,u32,u32))alloc)(heap, (u32)((s32)size + (16)), caller);
+    ((YsRefBlock*)block)->refs = 0u;
 }
 }  // namespace v22
 

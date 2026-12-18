@@ -1,3 +1,14 @@
+/*
+ * System overview: particle programs (pppPart.c), part 2: random values and colours.
+ * What it does in the game: particle program steps that add random variation to a particle's
+ * float vectors, integer vectors and colours, so each particle of an effect looks a little
+ * different. Each comes in plain, "up" (only up), "down" (only down) and seeded (S) forms.
+ * Main functions: pppRandFV/pppRandUpFV/pppRandDownFV, pppRandIV/pppRandUpIV/pppRandDownIV,
+ * pppRandCV/pppRandUpCV/pppRandDownCV, pppRandHCV/pppRandUpHCV/pppRandDownHCV, the pppSRand*
+ * versions, vu0Rand.
+ * Connections: run by the particle manager (unit_001e0cb8.cpp); part 1 of the programs is
+ * unit_001e8ac8.cpp.
+ */
 // Linked unit 0x001ec098-0x001ef780 (pppPart.c: random and colour programs; one namespace per old matched source,
 // gap functions written for the unit). Built as C++ with -G0 -g.
 #include "../common/types.h"
@@ -644,9 +655,9 @@ namespace n001ed638 {
 s32 ppp_rand_iv_scale(s32 a0, f32 a1) asm("_Z17ppp_rand_iv_scaleif");
 s32 ppp_rand_iv_scale(s32 a0, f32 a1) {  // int_float_mul_sub
     f32 f0 = (f32)a0;
-    f32 f12 = (f32)(f0 * a1);
-    f12 = (f32)(f12 - f0);
-    return (s32)f12;
+    f32 result = (f32)(f0 * a1);
+    result = (f32)(result - f0);
+    return (s32)result;
 }
 }  // namespace n001ed638
 
@@ -791,8 +802,8 @@ s8 ppp_rand_cv_scale(s8 a0, f32 a1) {  // fix8_mul_e
     f32 f0 = (f32)a0;
     f32 f12 = (f32)(f0 * a1);
     f12 = (f32)(f12 - f0);
-    s32 v0 = (s32)f12;
-    return (s8)v0;
+    s32 result = (s32)f12;
+    return (s8)result;
 }
 }  // namespace n001edb18
 

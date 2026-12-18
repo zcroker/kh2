@@ -1,3 +1,15 @@
+/*
+ * System overview: motion (skeleton animation) evaluation.
+ * What it does in the game: works out each bone's pose for the current animation frame: reads
+ * f-curve keys with hermite interpolation, applies constraints and expressions, does two-bone IK,
+ * and builds local and world bone matrices.
+ * Main class: kn::MotionPrototype0 (setConstantValue, getTimeIndex, calcFcurveValue,
+ * setFcurveValue, getCnsPos, evalExpression, setConstraintActivation); helpers motRest/motRot/
+ * motScale/motLocal/motWorld/motBone/motTrans/motIK1/motIK2/motLerp,
+ * kn_motion_prototype0_eval_joints.
+ * Connections: called from model calculation (kn::ModelObj::calcMotion in unit_0011c128.cpp);
+ * dk::Octree::intersectLineIk for foot IK against the ground.
+ */
 // Linked unit 0x00128480-0x00130d18: motion/skeleton evaluation (one namespace per old matched source).
 // In the expression evaluator (0x129060) case 15/43 sits right after case 14, as the retail literal
 // order shows (60.0f is pooled before 1.0f).

@@ -1,3 +1,16 @@
+/*
+ * System overview: the battle HUD gauges and face icons.
+ * What it does in the game: draws the HP/MP circle and bars and the Drive gauge for Sora (bottom
+ * right), the smaller HP/MP rings for allies, the enemy and boss HP bars with their stacked bar
+ * colours, and the character face icons (including the summon face).
+ * Main classes: dk::GAUGE_PLAYER (create, createCircle/createBar/createHP/createMP, createDrive/
+ * createDriveCircle/createDriveTimeCircle, setDamage/setCure, summonStart, returnNormal, reload);
+ * dk::GAUGE_FRIEND (create, setDamage, cure, damageSmall/Middle/Large, upDown, update);
+ * dk::GAUGE_ENEMY (create, start/end, setHP/updateHP, initBars, getBarIndex, damage/cure);
+ * dk::FACE (create/createSummon/reload/update/draw/setFaceType).
+ * Connections: dk::GAUGE_ONE and dk::CIRCLE_MASK for the parts, dk::Sprite/dk::Obj2D, YI::IMAGE
+ * and YI::SEQUENCE, YS::OBJ::get_face; the gauge list is in unit_0013a8b8.cpp.
+ */
 #include "../common/types.h"
 #include "unit_00153ea0.h"
 

@@ -1,3 +1,16 @@
+/*
+ * System overview: object entries and the cache buffer (loading model and motion files).
+ * What it does in the game: before an object can appear, its files must be loaded: the model
+ * (.mdlx), the effects (.apdx) and the motion set (.mset). This code builds those file paths,
+ * requests them, tracks which are loaded, and keeps them in the cache buffer heap with its own
+ * loader thread and header flush/transfer steps; allies get load priorities.
+ * Main classes: YS::OBJENTRY (Load, ReadRequest, Appear, make_mdlx_path/make_apdx_path/
+ * make_mset_path, is_exist_mset, AllocFriendPriority, GetCacheBuffStatus); YS::CACHE_BUFF
+ * (init_heap, thread/start_thread, heap_alloc/heap_free, SetPlayerBlockSize, HEADER::flush/
+ * transfer/clear, SearchByName/SearchByAddr, ReadRequestSub/ReadRequestApdx/ReadRequestPack).
+ * Connections: YS::FILE (src/yasui/libys/file.cpp), YS::OBJ creation (unit_00169f98.cpp), the
+ * weapon entries for party members.
+ */
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"
 #include "auto80_199_queue_structs.hpp"
@@ -207,9 +220,9 @@ void func_0016ef58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
         return;
     }
 
-    u32 v0 = YS__WEAPON_MSET__GetFilename(s1, s2, 0);
-    if (v0 != 0) {
-        func_00170518(v0, s3, 0);
+    u32 filename = YS__WEAPON_MSET__GetFilename(s1, s2, 0);
+    if (filename != 0) {
+        func_00170518(filename, s3, 0);
     }
 }
 } // n0016ef58
@@ -672,13 +685,13 @@ void YS__CACHE_BUFF__heap_free(u32 a) {
 
 // 0016fb30 (from src/anon/auto80_199_queue.cpp)
 namespace n0016fb30 {
-void YS__CACHE_BUFF__HEADER__ctor_base(YsCacheHeader* a0, u32 a1, u32 a2, u32 a3) asm("YS__CACHE_BUFF__HEADER__ctor_base");
-void YS__CACHE_BUFF__HEADER__ctor_base(YsCacheHeader* a0, u32 a1, u32 a2, u32 a3) {
+void YS__CACHE_BUFF__HEADER__ctor_base(YsCacheHeader* a0, u32 a1, u32 a2, u32 size) asm("YS__CACHE_BUFF__HEADER__ctor_base");
+void YS__CACHE_BUFF__HEADER__ctor_base(YsCacheHeader* a0, u32 a1, u32 a2, u32 size) {
     YsCacheHeader* s0 = a0;
     u32 s1 = a2;
     u32 s2 = a1;
 
-    s0->size = a3;
+    s0->size = size;
     s0->priority = s1;
     s0->type = 0;
     s0->state = 0;
@@ -696,13 +709,13 @@ void YS__CACHE_BUFF__HEADER__ctor_base(YsCacheHeader* a0, u32 a1, u32 a2, u32 a3
 
 // 0016fba0 (from src/anon/auto80_199_queue.cpp)
 namespace n0016fba0 {
-void func_0016fba0(YsCacheHeader* a0, u32 a1, u32 a2, u32 a3) asm("func_0016fba0");
-void func_0016fba0(YsCacheHeader* a0, u32 a1, u32 a2, u32 a3) {
+void func_0016fba0(YsCacheHeader* a0, u32 a1, u32 a2, u32 size) asm("func_0016fba0");
+void func_0016fba0(YsCacheHeader* a0, u32 a1, u32 a2, u32 size) {
     YsCacheHeader* s0 = a0;
     u32 s1 = a2;
     u32 s2 = a1;
 
-    s0->size = a3;
+    s0->size = size;
     s0->priority = s1;
     s0->type = 0;
     s0->state = 0;
@@ -1272,26 +1285,26 @@ namespace n00170978 {
 u32 func_00170978(u32 a0) asm("func_00170978");
 u32 func_00170978(u32 a0) {
     YsCacheHeader* v0 = (YsCacheHeader*)YS__CACHE_BUFF__SearchByName(a0, (u32)-1);
-    u32 t6 = 0;
+    u32 result = 0;
 
     if (v0 != 0) {
         u32 t7 = (u32)(v0->priority < 10000);
         t7 ^= 1;
         if (t7 == 0) {
-            u32 t5 = v0->state;
-            if (t5 != 3) {
+            u32 state = v0->state;
+            if (state != 3) {
                 return 1;
             }
 
             u16 t7h = v0->ref_count;
-            t6 = 2;
+            result = 2;
             if (t7h != 0) {
-                t6 = t5;
+                result = state;
             }
         }
     }
 
-    return t6;
+    return result;
 }
 } // n00170978
 
@@ -1337,9 +1350,9 @@ void func_00170a50(void) asm("func_00170a50");
 void func_00170a50(void) {
     u32 a0 = (u32)ys_cache_buff_list;
     while (a0 != 0u) {
-        u32 s0 = (u32)((YsCacheHeader*)a0)->next;
+        u32 next = (u32)((YsCacheHeader*)a0)->next;
         YS__CACHE_BUFF__remove_header(a0, 1u);
-        a0 = s0;
+        a0 = next;
     }
 }
 } // n00170a50

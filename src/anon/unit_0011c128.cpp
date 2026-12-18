@@ -1,3 +1,16 @@
+/*
+ * System overview: engine model objects (kn::ModelObj, kn::Model, kn::ModelBG).
+ * What it does in the game: every visible 3D model goes through this code: computing bone
+ * matrices from motion, drawing (normal, immediate, with display flags), drawing the shadow,
+ * hiding or showing parts, stealth (see-through) mode, texture animations and the list of
+ * animations attached to a model.
+ * Main classes/functions: kn::IKAdjust; kn::ModelObj (calc/calcWithMatrix/calcMotion, draw/
+ * drawImmediate/drawShadow, showPart/hidePart, setStealth/resetStealth, getGMatrix/getBoneTip/
+ * getPartMatrix, set/add/find/start/play/synchronizeAnimation, setTexanm, partName2matrixNo);
+ * kn::Model, kn::ModelMulti, kn::ModelBG; kn::modelSetup/modelDestroy/modelShift.
+ * Connections: kn::Vif1 (GS register packets), kn::Chunk (chunk data search), LIGHT,
+ * vu1draw_model_shadow; motion evaluation is in unit_00128480.cpp.
+ */
 // Linked unit 0x0011c128-0x0011f7a8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

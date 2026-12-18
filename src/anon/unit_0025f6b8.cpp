@@ -1,3 +1,17 @@
+/*
+ * System overview: the camp (pause) menu's Items page.
+ * What it does in the game: shows the item categories and the stock list, lets the player use an
+ * item on a party member (with warnings when it cannot be used), confirm throwing an item away,
+ * and builds the equipment lists; updates list and help messages.
+ * Main class: Tz::CmItem (CtrlTop, SetupStock/CtrlStock, SetupItemUse/CtrlItemUse,
+ * SetupItemUseParty/CtrlItemUseParty, SetupItemUseWarning/CtrlItemUseWarning,
+ * SetupItemDumpConfirm/CtrlItemDumpConfirm, CreateEquipList/GetEquipList/UpdateEquipList,
+ * UpdateStockList, CreateCategory, UpdateListMess, UpdateHelpMess, DrawUpdate,
+ * FadeOutAll/LeaveAll).
+ * Connections: Tz::Select and Tz::SelHist (lists), Tz::ScrollBar, Tz::CmNewFlg (new item marks),
+ * Tz::ItemInfo (messages), Tz::CMenuHelp, Tz::MenuBase (pad sounds), Tz::CmTop
+ * (unit_00254020.cpp).
+ */
 // Linked unit 0x0025f6b8-0x002632d0 (one namespace per old matched source; class methods in their own namespace).
 #include "../tozawa/cmenu_item.hpp"
 #include "../tozawa/cmenu_slbase.hpp"

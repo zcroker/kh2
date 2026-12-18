@@ -1,3 +1,16 @@
+/*
+ * System overview: carpet actions, ride collision, Limit attacks and form change.
+ * What it does in the game: controls the magic carpet (movement, jumps, blow-back, landing), lets
+ * objects stand on moving collision (OBJOCC ride), runs a battle NPC/enemy class (PIERROT) with
+ * its damage and EXP, runs Limit attacks (motion, camera, voice, combo hits, command status), and
+ * starts the change-in sequence and form objects for Drive Forms.
+ * Main classes/functions: YS::ACTION_CARPET (control/calc_movement/jump), ACTION_CARPETJUMP,
+ * ACTION_CARPETBLOW, ACTION_CARPETOBJ; YS::OBJOCC (Init/set_matrix/enable/disable,
+ * RIDE::check/get_movement); YS::BTLNPC, YS::PIERROT; YS::LIMIT (Init/Start/ExecTask/setup/
+ * motion_start/camera_start/PlayVoice/ComboHit/GetExecCommand); YS::CHANGEIN (Start/Thread/
+ * Stop/CanExec); YS::CHANGEFORM (constructor/release/cleanup).
+ * Connections: YS::OBJ, YS::LIMIT_TABLE, YS::MUTEX, YS::VM, YS::MISSION_GAUGE, TASK_MANAGER.
+ */
 // Linked unit 0x001b2780-0x001b65e0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

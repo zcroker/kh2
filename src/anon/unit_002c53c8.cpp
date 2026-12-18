@@ -84,30 +84,30 @@ extern u8 dk_wm_obj_vtable asm("dk_wm_obj_vtable");
 u32 YS__STDOBJ__STDOBJ_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__STDOBJ__STDOBJ_base");
 u32 dk__WM_OBJ__WM_OBJ_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__WM_OBJ__WM_OBJ_base");
 u32 dk__WM_OBJ__WM_OBJ_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 s0 = a0;
+    u32 wmObj = a0;
     u32 s1 = a4;
     u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__STDOBJ__STDOBJ_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 flags = ((WmObj*)s0)->flags_10c;
+    u32 flags = ((WmObj*)wmObj)->flags_10c;
     u32 vt = (u32)&dk_wm_obj_vtable;
-    ((WmObj*)s0)->field_9f4 = s1;
+    ((WmObj*)wmObj)->field_9f4 = s1;
     flags |= 0x200;
-    ((WmObj*)s0)->vt = vt;
-    ((WmObj*)s0)->flags_10c = flags;
-    ((WmObj*)s0)->effect = 0;
+    ((WmObj*)wmObj)->vt = vt;
+    ((WmObj*)wmObj)->flags_10c = flags;
+    ((WmObj*)wmObj)->effect = 0;
     return ret;
 }
 u32 dk__WM_OBJ__WM_OBJ(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__WM_OBJ__WM_OBJ");
 u32 dk__WM_OBJ__WM_OBJ(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 s0 = a0;
+    u32 wmObj = a0;
     u32 s1 = a4;
     u32 ret = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))YS__STDOBJ__STDOBJ_base)(a0, a1, a2, a3, a4, a5, a6, a7);
-    u32 flags = ((WmObj*)s0)->flags_10c;
+    u32 flags = ((WmObj*)wmObj)->flags_10c;
     u32 vt = (u32)&dk_wm_obj_vtable;
-    ((WmObj*)s0)->field_9f4 = s1;
+    ((WmObj*)wmObj)->field_9f4 = s1;
     flags |= 0x200;
-    ((WmObj*)s0)->vt = vt;
-    ((WmObj*)s0)->flags_10c = flags;
-    ((WmObj*)s0)->effect = 0;
+    ((WmObj*)wmObj)->vt = vt;
+    ((WmObj*)wmObj)->flags_10c = flags;
+    ((WmObj*)wmObj)->effect = 0;
     return ret;
 }
 }  // namespace n002c5508
@@ -124,15 +124,15 @@ u32 func_002c55a8(u8* p) {
 namespace n002c55b0 {
 u32 func_001dc9e0(...) asm("_ZN3ryj6EFFECT9is_activeEv");
 u32 YS__OBJ___OVR_pre_exec(...) asm("YS__OBJ___OVR_pre_exec");
-void dk__WM_OBJ___OVR_pre_exec(u32 a0) asm("dk__WM_OBJ___OVR_pre_exec");
-void dk__WM_OBJ___OVR_pre_exec(u32 a0) {
-    u32 v = ((WmObj*)a0)->effect;
+void dk__WM_OBJ___OVR_pre_exec(u32 wmObj) asm("dk__WM_OBJ___OVR_pre_exec");
+void dk__WM_OBJ___OVR_pre_exec(u32 wmObj) {
+    u32 v = ((WmObj*)wmObj)->effect;
     if (v != 0) {
         if (func_001dc9e0(v) == 0) {
-            ((WmObj*)a0)->effect = 0;
+            ((WmObj*)wmObj)->effect = 0;
         }
     }
-    YS__OBJ___OVR_pre_exec(a0);
+    YS__OBJ___OVR_pre_exec(wmObj);
 }
 }  // namespace n002c55b0
 
@@ -161,15 +161,15 @@ void dk__WM_OBJ__hide_obj(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002c5628 (from src/anon/auto200_999.cpp)
 namespace n002c5628 {
-void dk__WM_OBJ__show_obj(u32 a0) asm("dk__WM_OBJ__show_obj");
-void dk__WM_OBJ__show_obj(u32 a0) {
-    u32 v1 = ((WmObj*)a0)->flags_108;
-    u32 v2 = ((WmObj*)a0)->flags_10c;
+void dk__WM_OBJ__show_obj(u32 wmObj) asm("dk__WM_OBJ__show_obj");
+void dk__WM_OBJ__show_obj(u32 wmObj) {
+    u32 v1 = ((WmObj*)wmObj)->flags_108;
+    u32 v2 = ((WmObj*)wmObj)->flags_10c;
     v1 &= 0xfffffffdu;
     v1 &= 0xffffffbfu;
     v2 &= 0xfffffeffu;
-    ((WmObj*)a0)->flags_108 = v1;
-    ((WmObj*)a0)->flags_10c = v2;
+    ((WmObj*)wmObj)->flags_108 = v1;
+    ((WmObj*)wmObj)->flags_10c = v2;
 }
 }  // namespace n002c5628
 
@@ -563,10 +563,10 @@ u32 func_002c5ed8(u32 a0, u32 a1, f32 a2) {
     u32 s1 = a0;
     u32 s2 = a1;
     f32 f20 = a2;
-    u32 s0 = func_001050d8(3040);
+    u32 result = func_001050d8(3040);
     u32 v0 = func_00167f18(0);
-    worldmap__Player__ctor(f20, s0, s1, v0, s2);
-    return s0;
+    worldmap__Player__ctor(f20, result, s1, v0, s2);
+    return result;
 }
 }  // namespace n002c5ed8
 
@@ -584,14 +584,14 @@ u32 func_002c5f60(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002c5f60");
 u32 func_002c5f60(u32 a0, u32 a1, u32 a2, u32 a3) {
     return YS_OBJ_ControlOn(0x00000000u, a1, a2, a3);
 }
-u32 func_002c5f78(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002c5f78");
-u32 func_002c5f78(u32 a0, u32 a1, u32 a2, u32 a3) {
-    ((WmPlayer*)a0)->dash_effect = (u32)(0x00000000u);
-    return YS__SINGLETON_EFFECT__start_bind((u32)&((WmPlayer*)a0)->dash_effect, 0x00000002u, a0, a3);
+u32 func_002c5f78(u32 wmPlayer, u32 a1, u32 a2, u32 a3) asm("func_002c5f78");
+u32 func_002c5f78(u32 wmPlayer, u32 a1, u32 a2, u32 a3) {
+    ((WmPlayer*)wmPlayer)->dash_effect = (u32)(0x00000000u);
+    return YS__SINGLETON_EFFECT__start_bind((u32)&((WmPlayer*)wmPlayer)->dash_effect, 0x00000002u, wmPlayer, a3);
 }
-u32 worldmap__Player__endDash(u32 a0, u32 a1, u32 a2, u32 a3) asm("worldmap__Player__endDash");
-u32 worldmap__Player__endDash(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__SINGLETON_EFFECT__loop_end((u32)&((WmPlayer*)a0)->dash_effect, a1, a2, a3);
+u32 worldmap__Player__endDash(u32 wmPlayer, u32 a1, u32 a2, u32 a3) asm("worldmap__Player__endDash");
+u32 worldmap__Player__endDash(u32 wmPlayer, u32 a1, u32 a2, u32 a3) {
+    return YS__SINGLETON_EFFECT__loop_end((u32)&((WmPlayer*)wmPlayer)->dash_effect, a1, a2, a3);
 }
 }  // namespace n002c5f48
 

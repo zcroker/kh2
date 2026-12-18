@@ -1,3 +1,15 @@
+/*
+ * System overview: the selector/list menu base and Jiminy puzzle checks.
+ * What it does in the game: the shared base for list screens opened from the camp menu (lists,
+ * list pictures and messages, slot checks, warning and confirm windows), small help message
+ * objects, the Journal puzzle checks (number of pieces, whether a puzzle can be selected), and a
+ * shop confirm window.
+ * Main classes: Tz::CmSLBase (Init, InitSeqNumTbl, SetupSlotCheck, SetupWarningConfirm/
+ * SetupWarningWin/LeaveWarningWin/LoopWarningWin, SetWarningMess, SetupList/SetupListGra,
+ * SetListMess); Tz::SmHelpMsg (Create); Tz::JmPuzzle (isEnable/SelCheck/GameSelCheck,
+ * JmPuzzle_CalcMaxPiece); OvlShop::ItemShop::SetupConfirm; Tz::CmSave.
+ * Connections: the camp menu entry points (unit_002530c8.cpp), Tz::Select.
+ */
 // Linked unit (see linked_units.tsv); one namespace per old matched source.
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

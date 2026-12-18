@@ -1,3 +1,17 @@
+/*
+ * System overview: polygon sound sources, 2D layers and the information windows.
+ * What it does in the game: plays sound effects that come from an area polygon (the nearest point
+ * to the camera), switches 2D drawing layers on and off, and runs the small on-screen info
+ * windows: next-level EXP, munny gained, mission timers and hi-timers, counters, level-up info.
+ * Main functions: dk::POLYGONSE::init/createSe/calc/destroy; dk::LAYER_ETC/LAYER_MAP/
+ * LAYER_COMMON on/off/finalizer; dk::INFORMATION::init/exit/on/off,
+ * openInformationWindow/closeInformationWindow, openNextExp, openGetMunny, openTimer/closeTimer/
+ * alertTimer, openHiTimer/closeHiTimer, openCounter/closeCounter; dk::INFO_BASE, dk::TIMER,
+ * levelup_info_* helpers.
+ * Globals: window data and sequence tables around 0x34a400-0x34a760.
+ * Connections: SOUND (createPolygonSe/destroySe), dk::Sprite/dk::Obj2D, YI::SEQUENCE and
+ * YI::IMAGE for 2D parts, YS::MESSAGEDRAW for text, dk::Clock for time display.
+ */
 // Linked unit 0x0014ecb8-0x00153158 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

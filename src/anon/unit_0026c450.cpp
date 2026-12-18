@@ -1,3 +1,14 @@
+/*
+ * System overview: the camp menu's Party page and the selector base.
+ * What it does in the game: shows the party, lets the player swap members in and out (with a
+ * confirm window and warnings) and shows member info; the selector creates and places its
+ * sequences and objects; it also draws the boot-time memory card check selection.
+ * Main classes: Tz::CmParty (Ctrl, Setup2ndSel/Ctrl2ndSel, CtrlInfo, MakeInOutMemberName,
+ * UpdateTopSelActive, cmparty_swap_members); Tz::Selector (Init/SelInit/CreateSeq/CreateObj/
+ * AdjustSeqPos/LeaveAll); Title::BootMcChk::SelDraw; Tz::CmCustom::Init/Exit.
+ * Connections: Tz::ChgMember for loading the new member (unit_00292e60.cpp), the camp menu top
+ * (unit_00254020.cpp).
+ */
 // Linked unit 0x0026c450-0x0026ee78 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

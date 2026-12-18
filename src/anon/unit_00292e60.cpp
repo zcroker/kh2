@@ -1,3 +1,16 @@
+/*
+ * System overview: menu background loading, party/weapon changes and Journal data.
+ * What it does in the game: loads item and face images in the background for the menus, loads new
+ * weapon models and party member data when they are changed in the menu, and holds the Journal's
+ * data files, story log, diagram flags, world select page and report page.
+ * Main classes: Tz::UnitLoad (ReadCallback/BackReadItem/BackReadFace/GetAddr/SetFname/isReading);
+ * Tz::ChgWeapon (Init/Exit/LoadWeaponThread/Set/Update/isPause); Tz::ChgMember (Init/Exit/
+ * ChkChangeMember/isLoadExec/isLoadFinish); Tz::JMData (MakeFname/LoadObjRequest/CacheAlloc);
+ * Tz::JmInfo (Init/SetLeadData/GetStoryLog/isWorldOpen/isEnableDiagram); Tz::JmWorldSel (Setup/
+ * Control/UpdateWorldName/GetId2Info/GetId2WorldName); Tz::JmReport (Init/Exit/Setup).
+ * Connections: TASK_MANAGER for load threads, YS::OBJENTRY::ReadRequest, YS::PROGRESS::CheckFlag,
+ * Tz::Jiminy (unit_002748a0.cpp), Tz::Select.
+ */
 // Linked unit 0x00292e60-0x002958b0 (Tz unit load, ChgMember, JmData, JmInfo, JmWorldSel).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"
@@ -211,11 +224,11 @@ namespace Tz { // method 00293200
 u32 func_001688b8() asm("func_001688b8");
 /*TARGET 00293200*/
 u32 UnitLoad::isReading() {
-    u32 t5;
+    u32 result;
     if (func_001688b8() != 0) {
         goto set1;
     }
-    t5 = 0;
+    result = 0;
     {
         u32 t6 = SR_0035f4e2;
         if (t6 == 0) {
@@ -223,9 +236,9 @@ u32 UnitLoad::isReading() {
         }
     }
 set1:
-    t5 = 1;
+    result = 1;
 out:
-    return t5;
+    return result;
 }
 }  // Tz
 
@@ -1006,14 +1019,14 @@ void func_00294020(u32* bits)
 namespace Tz { // method 002941a8
 /*TARGET 002941a8*/
 u32 JmInfo::isWorldOpen(JmWorldDataInfo const* info) {
-    u32 r15 = (u32)(s32)info->world;
-    r15 = ((s32)r15 < (16));
-    u32 r2 = 1u;
-    if (r15 != 0u) {
+    u32 world = (u32)(s32)info->world;
+    world = ((s32)world < (16));
+    u32 result = 1u;
+    if (world != 0u) {
         u32 r4 = (u32)info->progress_flag;
-        r2 = YS::PROGRESS::CheckFlag((s32)r4);
+        result = YS::PROGRESS::CheckFlag((s32)r4);
     }
-    return r2;
+    return result;
 }
 }  // Tz
 
@@ -1021,13 +1034,13 @@ u32 JmInfo::isWorldOpen(JmWorldDataInfo const* info) {
 namespace Tz { // method 002941d8
 /*TARGET 002941d8*/
 u32 JmInfo::isWorldChgName(JmWorldDataInfo const* info) {
-    u32 r2 = 0u;
-    u32 r15 = (u32)info->chgname_flag;
-    u32 r4 = r15;
-    if (r15 != 0u) {
-        r2 = YS::PROGRESS::CheckFlag((s32)r4);
+    u32 result = 0u;
+    u32 chgname_flag = (u32)info->chgname_flag;
+    u32 r4 = chgname_flag;
+    if (chgname_flag != 0u) {
+        result = YS::PROGRESS::CheckFlag((s32)r4);
     }
-    return r2;
+    return result;
 }
 }  // Tz
 
@@ -1055,9 +1068,9 @@ namespace Tz { // method 00294268
 /*TARGET 00294268*/
 u32 JmInfo::isEnableStory(JmStoryDataInfo const* info) {
     u32 r4 = (u32)info->progress_flag;
-    u32 r2 = YS::PROGRESS::CheckFlag((s32)r4);
-    r2 = ((u32)0u < (u32)r2);
-    return r2;
+    u32 result = YS::PROGRESS::CheckFlag((s32)r4);
+    result = ((u32)0u < (u32)result);
+    return result;
 }
 }  // Tz
 
@@ -1107,9 +1120,9 @@ namespace Tz { // method 00294348
 /*TARGET 00294348*/
 u32 JmInfo::isEnableAlbum(JmAlbumDataInfo const* info) {
     u32 r4 = (u32)info->progress_flag;
-    u32 r2 = YS::PROGRESS::CheckFlag((s32)r4);
-    r2 = ((u32)0u < (u32)r2);
-    return r2;
+    u32 result = YS::PROGRESS::CheckFlag((s32)r4);
+    result = ((u32)0u < (u32)result);
+    return result;
 }
 }  // Tz
 
@@ -1117,18 +1130,18 @@ u32 JmInfo::isEnableAlbum(JmAlbumDataInfo const* info) {
 namespace Tz { // method 00294368
 /*TARGET 00294368*/
 u32 JmInfo::GetDefeatCnt(JmCharaDataInfo const* info) {
-    u32 r15 = (u32)info->flags;
-    r15 = (u32)(r15 & 0x0800u);
-    u32 r2 = 0u;
-    if (r15 != 0u) {
+    u32 flags = (u32)info->flags;
+    flags = (u32)(flags & 0x0800u);
+    u32 result = 0u;
+    if (flags != 0u) {
         u32 r4 = (u32)info->chara;
-        r2 = GetCharaData(r4);
-        u32 r16 = (u32)(*(u16*)((u32)r2 + (s32)(76)));
-        r2 = JiminyGetBase();
-        r4 = (u32)((s32)r2 + (9456));
-        r2 = FindDefeatCount(r4, r16);
+        result = GetCharaData(r4);
+        u32 r16 = (u32)(*(u16*)((u32)result + (s32)(76)));
+        result = JiminyGetBase();
+        r4 = (u32)((s32)result + (9456));
+        result = FindDefeatCount(r4, r16);
     }
-    return r2;
+    return result;
 }
 }  // Tz
 
@@ -1152,9 +1165,9 @@ namespace Tz { // method 002943e8
 /*TARGET 002943e8*/
 u32 JmInfo::isHaveAnsem(JmAnsemDataInfo const* info) {
     u32 r4 = (u32)info->id;
-    u32 r2 = HasAnsemEntry(r4);
-    r2 = ((u32)0u < (u32)r2);
-    return r2;
+    u32 result = HasAnsemEntry(r4);
+    result = ((u32)0u < (u32)result);
+    return result;
 }
 }  // Tz
 
@@ -1199,11 +1212,11 @@ namespace Tz { // method 002944d0
 /*TARGET 002944d0*/
 u32 JmInfo::isEnableLimit(JmLimitDataInfo const* info) {
     u32 r4 = (u32)info->id;
-    u32 r2 = GetLimitEntry(r4);
-    r4 = r2;
-    r2 = IsLimitEnabled(r4);
-    r2 = ((s32)0u < (s32)r2);
-    return r2;
+    u32 result = GetLimitEntry(r4);
+    r4 = result;
+    result = IsLimitEnabled(r4);
+    result = ((s32)0u < (s32)result);
+    return result;
 }
 }  // Tz
 

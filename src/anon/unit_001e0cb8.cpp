@@ -1,3 +1,19 @@
+/*
+ * System overview: the particle manager ("ppp") and the laser attacks that use it.
+ * What it does in the game: runs and draws particle effects: allocating effect parts, running
+ * their programs each frame, loading their textures and CLUTs into VRAM, and timing them. The
+ * first part holds the laser attack objects, including the final Xemnas laser barrage.
+ * Main classes/functions: ryj::LASER (attack/strike/move/exec_state, laser state machine),
+ * ryj::LAST_XEMNUS_LASER (setup/start/exec_attack/stop_se); pppAlloc/pppFree, pppSetUp,
+ * pppStartPartMng/pppDeleteMng, pppPartCalc, pppInitDraw/pppPartDraw/pppPartDrawEnd,
+ * pppSetPartMatrix/pppSetFrameTime/pppSetFogParam, pppPrintPerformance; the dpd_set_* and
+ * ppp_dpd_load_textures/cluts helpers that relocate and upload effect data (.dpd).
+ * Globals: the part manager lists and the VRAM cache (ppp_vcache_*); .rodata 0x36e8b8 holds the
+ * source files' assert strings.
+ * Connections: YS::OBJ and YS::ATTACK for laser hits, SOUND for laser sound effects, the
+ * sceGs/sceDma libraries for uploads; particle programs are in unit_001e8ac8.cpp and
+ * unit_001ec098.cpp, model packets in unit_0020f118.cpp.
+ */
 // Linked unit 0x001e0cb8-0x001e8ac8 (particle manager: partMng.c, pppPart.c; one namespace per old matched source).
 // Built as C++ with -G0 -g -fno-strict-aliasing. The .rodata (0x36e8b8-0x36efb4) holds the files' assert strings in place.
 #include "../common/types.h"

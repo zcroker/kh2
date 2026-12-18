@@ -1,3 +1,16 @@
+/*
+ * System overview: event (cutscene) commands, second group.
+ * What it does in the game: the event script commands that show or hide background groups, turn
+ * the widescreen mask on, set wall clipping, show timed or wait-for-button message boxes, and
+ * start, sequence and delete effects (.pax files) during a cutscene; spline helpers move things
+ * along hermite and B-spline curves.
+ * Main functions: sa::EVENT::set_bin_bg_grupe, set_bin_wide_mask/set_bin_wide/initWide/isWide,
+ * set_bin_wall_clip, initMessage/ensureMessage, set_bin_seq_mes/set_bin_seq_wait_message,
+ * set_bin_effect_delete/set_effect_seq/effectCallback/effect_read_set/leaveAllEffect,
+ * getPaxFileName; event_hermite_eval/event_bspline_eval/event_spline_eval_segment.
+ * Connections: the event core (unit_00224780.cpp) and src/sasa/event_layout.cpp; probably uses
+ * ryj::PAX for the effects (getPaxFileName).
+ */
 // Linked unit 0x0022d358-0x002302c0 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "../kn/fvector.hpp"

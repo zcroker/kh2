@@ -1,3 +1,20 @@
+/*
+ * System overview: knock-back movement, mission traps and the SHEET (HP/MP/Drive stats) class.
+ * What it does in the game: moves objects that are blown back and lands them, gives scripts
+ * mission functions (fail, pause timer, warning gauge, combo counter, score), and keeps every
+ * fighter's stat sheet: HP, MP, Drive gauge and time, damage calculation with element rates,
+ * level and combo adjustments, and item and stat-up effects.
+ * Main classes/functions: YS::ACTION_BLOW (start/end/calc_movement/land), YS::ACTION_DUSKJUMP,
+ * YS::OBJ::fly/hover, YS::ATTACKPARAM (get_combo_param/get_reflect_act), YS::PARTYATTACK;
+ * trap_mission_* and YS::trap_score_update; YS::SHEET
+ * (alloc/AllocEnemy/AllocParty/load/save/Free,
+ * add_hp/add_mp/add_drive/max_drive/set_mpdrive_time, calc_damage, adjust_game_level,
+ * set_element_rate, apply_item, add_attack/add_wisdom).
+ * Globals: the trap table at .data 0x3504f0; the sheet pool (sheet_pool_init) and the 0x1c62fb8
+ * array set up by the static initialiser.
+ * Connections: YS::MISSION (counters, warnings), YS::ENEMYPARAM, YS::SAVERAM_BATTLE, YS::ABILITY,
+ * YS::MOTION, kn::MotionPrototype0::calcLimitValue.
+ */
 // Linked unit 0x19fb70-0x1a28b8 (YS: the vtable 0x350478 class, YS mission traps (trap table .data 0x3504f0, 23 gap
 // functions from it and the vtables), SHEET, the 0x1c62fb8 array static init + _GLOBAL__I_ stub as plain functions).
 // .rodata starts 0x36d440. Built -G0 -g -fno-strict-aliasing. 0x1a28b8 after the I stub is the next file's.

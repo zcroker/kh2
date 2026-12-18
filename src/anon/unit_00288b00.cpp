@@ -1,3 +1,15 @@
+/*
+ * System overview: the menu selection list and layout sequence helpers.
+ * What it does in the game: the generic list/grid cursor used by many menu screens: items,
+ * current entry, wrap and page moves, skipping disabled entries, 2D (grid) mode, page mode and
+ * "press any key"; plus small layout sequence objects and the save file object.
+ * Main classes: Tz::Select (Alloc/Free/Set/SetItem/SetSelectMax/SetSelectTop/Set2DMode/
+ * SetPageMode/PressAnyKey/GetLast/isCursorMove; select_update_input, select_move_list/grid/
+ * page); Tz::LaySeq and Tz::LaySeqMess (create/update/SetLayNum/SetSeqNum); Tz::SaveFile;
+ * Tz::ScrollBar::Create.
+ * Connections: used by the camp menu pages (for example unit_0025f6b8.cpp and unit_00254020.cpp)
+ * and the save/load menus.
+ */
 // Linked unit 0x00288b00-0x0028be78 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

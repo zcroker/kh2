@@ -51,9 +51,9 @@ void func_002361a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 namespace n002361c0 {
 extern u32 yi_image_vtable asm("yi_image_vtable");
 // YI::IMAGE::~IMAGE (D2 copy)
-void func_002361c0(u32 a0) asm("func_002361c0");
-void func_002361c0(u32 a0) {
-    ((YiImageRaw*)a0)->vtbl = (u32)&yi_image_vtable;
+void func_002361c0(u32 imageRaw) asm("func_002361c0");
+void func_002361c0(u32 imageRaw) {
+    ((YiImageRaw*)imageRaw)->vtbl = (u32)&yi_image_vtable;
 }
 }  // namespace n002361c0
 
@@ -67,11 +67,11 @@ void func_002361d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YI5IMAGED1Ev");
 // YI::IMAGE::~IMAGE
 void func_002361d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_ZN2YI5IMAGED1Ev");
 // YI::IMAGE::~IMAGE
-void func_002361d0(u32 a0, u32 a1, u32 a2, u32 a3) {
+void func_002361d0(u32 imageRaw, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    ((YiImageRaw*)a0)->vtbl = (u32)&yi_image_vtable;
+    ((YiImageRaw*)imageRaw)->vtbl = (u32)&yi_image_vtable;
 }
 }  // namespace n002361d0
 
@@ -238,21 +238,21 @@ namespace n00236490 {
 u32 YI__IMAGE__GetTexSize(void* a0) asm("_Z21YI__IMAGE__GetTexSizePv");
 // 0x00233a18: definition moved into src/anon/unit_002335e8.cpp
 
-u32 YI__IMAGE__GetTexSize(void* a0) {
+u32 YI__IMAGE__GetTexSize(void* imageRaw) {
     s32 key;
     s32 i;
     DivEntry* p;
 
-    key = ((YiImageRaw*)a0)->tex_psm;
+    key = ((YiImageRaw*)imageRaw)->tex_psm;
     i = 0;
     p = &D_0035ea48[0];
 
     while (i < 14) {
         if (p->key == key) {
-            s32 t6 = ((YiImageRaw*)a0)->tex_h;
-            s32 t7 = ((YiImageRaw*)a0)->tex_w;
+            s32 tex_h = ((YiImageRaw*)imageRaw)->tex_h;
+            s32 tex_w = ((YiImageRaw*)imageRaw)->tex_w;
             s32 d = p->div;
-            s32 n = t7 * t6;
+            s32 n = tex_w * tex_h;
             if (n < 0) {
                 n += 15;
             }
@@ -270,22 +270,22 @@ u32 YI__IMAGE__GetTexSize(void* a0) {
 // 002364f8 (was src/anon/auto80_199_queue.cpp)
 namespace n002364f8 {
 /*TARGET 002364f8*/
-u32 YI__IMAGE__GetClutSize(void* a0) asm("_Z22YI__IMAGE__GetClutSizePv");
-u32 YI__IMAGE__GetClutSize(void* a0) {
+u32 YI__IMAGE__GetClutSize(void* imageRaw) asm("_Z22YI__IMAGE__GetClutSizePv");
+u32 YI__IMAGE__GetClutSize(void* imageRaw) {
     s32 key;
     s32 i;
     DivEntry* p;
 
-    key = (s32)((YiImageRaw*)a0)->u30.w.clut_psm;
+    key = (s32)((YiImageRaw*)imageRaw)->u30.w.clut_psm;
     i = 0;
     p = &D_0035ea48[0];
 
     while (i < 14) {
         if (p->key == key) {
-            s32 t6 = ((YiImageRaw*)a0)->clut_h;
-            s32 t7 = ((YiImageRaw*)a0)->clut_w;
+            s32 clut_h = ((YiImageRaw*)imageRaw)->clut_h;
+            s32 clut_w = ((YiImageRaw*)imageRaw)->clut_w;
             s32 d = p->div;
-            s32 n = t7 * t6;
+            s32 n = clut_w * clut_h;
             if (n < 0) {
                 n += 15;
             }
@@ -402,26 +402,26 @@ void YI__IMAGE__InitLoadImage(u8* p) {  // obj_dispatch_bitfield64
 // 00236830 (was src/anon/auto80_199_queue.cpp)
 namespace n00236830 {
 /*TARGET 00236830*/
-void func_00236830(void* a0) asm("_Z13func_00236830Pv");
-void func_00236830(void* a0) {
+void func_00236830(void* imageRaw) asm("_Z13func_00236830Pv");
+void func_00236830(void* imageRaw) {
     u64 t6;
     s32 t7;
 
-    if (((YiImageRaw*)a0)->use_cache != 0) {
-        YI__IMAGE_CACHE__Load(a0);
+    if (((YiImageRaw*)imageRaw)->use_cache != 0) {
+        YI__IMAGE_CACHE__Load(imageRaw);
         return;
     }
 
-    t6 = ((YiImageRaw*)a0)->u30.q;
+    t6 = ((YiImageRaw*)imageRaw)->u30.q;
     t7 = ((s32)(t6 >> 32)) & 1;
     if (t7 != 0) {
-        sceGsExecLoadImage(((YiImageRaw*)a0)->tex_xfer, ((YiImageRaw*)a0)->tex_data);
-        t6 = ((YiImageRaw*)a0)->u30.q;
+        sceGsExecLoadImage(((YiImageRaw*)imageRaw)->tex_xfer, ((YiImageRaw*)imageRaw)->tex_data);
+        t6 = ((YiImageRaw*)imageRaw)->u30.q;
     }
 
     t7 = ((s32)(t6 >> 33)) & 1;
     if (t7 != 0) {
-        sceGsExecLoadImage(((YiImageRaw*)a0)->clut_xfer, ((YiImageRaw*)a0)->clut_data);
+        sceGsExecLoadImage(((YiImageRaw*)imageRaw)->clut_xfer, ((YiImageRaw*)imageRaw)->clut_data);
     }
 }
 }  // namespace n00236830
@@ -616,12 +616,12 @@ void yi_image_freeze_clut_gray_all(u8* p, f32 f) {
 // 00236c38 (was src/anon/auto80_199_queue.cpp)
 namespace n00236c38 {
 /*TARGET 00236c38*/
-void func_00236c38(void* a0) asm("_Z13func_00236c38Pv");
-void func_00236c38(void* a0) {
+void func_00236c38(void* imageFreezeRaw) asm("_Z13func_00236c38Pv");
+void func_00236c38(void* imageFreezeRaw) {
     u8* base;
     u8* end;
 
-    base = (u8*)((YiImageFreezeRaw*)a0)->images;
+    base = (u8*)((YiImageFreezeRaw*)imageFreezeRaw)->images;
     if (base == 0) {
         return;
     }
@@ -633,11 +633,11 @@ void func_00236c38(void* a0) {
         }
         end -= 0x1a0;
         ((void(**)(void*))(*(u32*)end))[0]((void*)end);
-        base = (u8*)((YiImageFreezeRaw*)a0)->images;
+        base = (u8*)((YiImageFreezeRaw*)imageFreezeRaw)->images;
     }
 
     func_00106450((void*)(base - 0x10));
-    ((YiImageFreezeRaw*)a0)->images = 0;
+    ((YiImageFreezeRaw*)imageFreezeRaw)->images = 0;
 }
 }  // namespace n00236c38
 

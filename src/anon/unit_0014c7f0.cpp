@@ -360,8 +360,8 @@ u32 Clock::getPlayTimeToHMSMS(u32& a0, u32& a1, u32& a2, u32& a3) {
     u32 s1 = (u32)&a1;
     u32 s2 = (u32)&a2;
     u32 s3 = (u32)&a3;
-    u32 v0 = func_001058e8();
-    return dk__Clock__vCountToHMSMS(((ClockSysV*)v0)->f_2444, s0, s1, s2, s3);
+    u32 clockSysV = func_001058e8();
+    return dk__Clock__vCountToHMSMS(((ClockSysV*)clockSysV)->f_2444, s0, s1, s2, s3);
 }
 }  // dk
 

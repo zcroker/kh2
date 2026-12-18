@@ -1,3 +1,18 @@
+/*
+ * System overview: particle programs (pppPart.c), part 1.
+ * What it does in the game: the small programs that make up a particle effect: running each part
+ * and its child particle objects, emitting particles from model vertices or points, building
+ * rotation/scale/location matrices in every axis order, and drawing particles as models,
+ * semi-transparent models, shapes or matrix-aligned sprites.
+ * Main functions: pppRunPart/pppRunPartExec, ppp_mng_exec_and_draw, pppVertexAp/pppVertexApLc/
+ * pppVertexApAt/pppVertexAttend, pppPointAp/pppPointRAp, pppMatrixXYZ (and the other five
+ * orders), pppMatrixLoc/pppMatrixScl/pppParMatrix, pppChr*SclMatrix,
+ * pppDrawMatrix/pppDrawMatrixNoRot/ pppDrawMatrixWood,
+ * pppDrawMdlDraw/pppDrawMdlSemiDraw/pppDrawMdlTsDraw, pppDrawShapeDraw, pppDrawVtMime.
+ * Connections: the particle manager (unit_001e0cb8.cpp: pppAlloc/pppFree/pppCreatePObject),
+ * ppp_model_make_packet (unit_0020f118.cpp), sceVu0 matrix maths; more programs in
+ * unit_001ec098.cpp.
+ */
 // Linked unit 0x001e8ac8-0x001ec098 (pppPart.c: particle programs; one namespace per old matched source, gap
 // functions written for the unit). Built as C++ with -G0 -g -fno-strict-aliasing.
 #include "../common/types.h"

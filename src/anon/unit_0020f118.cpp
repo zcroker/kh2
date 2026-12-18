@@ -1,3 +1,15 @@
+/*
+ * System overview: shape packet builders, part 2 (draw/shape.c).
+ * What it does in the game: builds the GPU packets that draw a model part, with and without
+ * clipping, and sends small GS register changes (alpha test, z-buffer only) through DMA.
+ * Main functions: func_0020f1e0 (draw one model part into the packet buffer; path 4 draws
+ * directly), func_0020f338 (model draw), ppp_model_make_packet, gs_send_test1_alpha_greater,
+ * gs_send_test1_zbuffer_only, gs_resend_cached_ad_pair.
+ * Main data: the packet write pointer, bytes used and packet limit; the 0x50-byte model header
+ * copied into the work area; the 0x2800-byte work block of the clipping variant.
+ * Connections: sceDmaSend/sceGsSyncPath; part 1 is unit_0021aee8.cpp, part 3 is
+ * unit_00213ea8.cpp; ppp_model_make_packet links it to the particle system (unit_001e0cb8.cpp).
+ */
 // Linked unit 0x0020f118-0x00212338: draw/shape.c shape packet builders before whole-asm 0x212338 (.rodata 0x3707f0).
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));

@@ -1,3 +1,16 @@
+/*
+ * System overview: YS::OBJ, the base class of every game object.
+ * What it does in the game: the common part of every object in a level (player, allies, enemies,
+ * NPCs, gimmicks): creating it from its object entry, running its script VM and its pre/exec/post
+ * steps every frame, bone positions and matrices, facing and wished direction, starting effects,
+ * leaving and destroying, and searching objects by entry, serial or part.
+ * Main class: YS::OBJ (_OVR_initialize, start_vm/exec_vm, _OVR_pre_exec/_OVR_exec/_OVR_post_exec,
+ * get_model_data/get_texture_data/get_weight, set_clsn, start_pax/start_effect_at, reset_pos,
+ * get_dir/set_wish_dir, get_bone_matrix/get_bone_pos/get_bone_matrix_weapon, _OVR_leave_req/
+ * _OVR_leave, SearchByEntry/SearchBySerial/SearchByPart, scatter_prize); YS::VM::Init.
+ * Connections: YS::COLLISION/YS::OBJCLSN, YS::MOTION, YS::SHEET, YS::ACT, ryj::PAX (effects),
+ * kn::getCamera, Ti::Path.
+ */
 // Linked unit 0x00169f98-0x0016c770.
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));

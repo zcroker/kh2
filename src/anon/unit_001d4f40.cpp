@@ -33,23 +33,23 @@ void YS__MISSION_COUNT__add_decayed(T8* a0, s32 a1, s32 a2) {
 // 001d4fa8 (from src/anon/tiny_auto80_solver.cpp)
 namespace n001d4fa8 {
 u32 YS__MISSION_COUNT__set(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__MISSION_COUNT__set");
-u32 YS__MISSION_COUNT__set_steps(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__MISSION_COUNT__set_steps");
-u32 YS__MISSION_COUNT__set_steps(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 YS__MISSION_COUNT__set_steps(u32 countObj, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__MISSION_COUNT__set_steps");
+u32 YS__MISSION_COUNT__set_steps(u32 countObj, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 offset = a1;
-    u32 stride = ((U1d4f40CountObj*)a0)->step;
-    u32 base = ((U1d4f40CountObj*)a0)->count;
+    u32 stride = ((U1d4f40CountObj*)countObj)->step;
+    u32 base = ((U1d4f40CountObj*)countObj)->count;
     offset *= stride;
     base += offset;
-    return YS__MISSION_COUNT__set(a0, base, a2, a3, a4, a5, a6, a7);
+    return YS__MISSION_COUNT__set(countObj, base, a2, a3, a4, a5, a6, a7);
 }
 } // n001d4fa8
 
 // 001d4fd0 (from src/anon/tiny_wrappers_more.cpp)
 namespace n001d4fd0 {
 u32 YS__MISSION_COUNT__set(u32, u32, u32, u32) asm("YS__MISSION_COUNT__set");
-u32 func_001d4fd0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d4fd0");
-u32 func_001d4fd0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return YS__MISSION_COUNT__set(a0, (u32)((U1d4f40CountObj*)a0)->count + (u32)((U1d4f40CountObj*)a0)->count_bias, a2, a3);
+u32 func_001d4fd0(u32 countObj, u32 a1, u32 a2, u32 a3) asm("func_001d4fd0");
+u32 func_001d4fd0(u32 countObj, u32 a1, u32 a2, u32 a3) {
+    return YS__MISSION_COUNT__set(countObj, (u32)((U1d4f40CountObj*)countObj)->count + (u32)((U1d4f40CountObj*)countObj)->count_bias, a2, a3);
 }
 } // n001d4fd0
 
@@ -384,13 +384,13 @@ void YS__SINGLETON_SE__exec(u32* a0, u32 a1) asm("YS__SINGLETON_SE__exec");
 void YS__SINGLETON_SE__exec(u32* a0, u32 a1) {
     U1d4f40SingletonSe* s16 = (U1d4f40SingletonSe*)a0;
     u32 s17 = a1;
-    u32 t6 = s16->req_se;
+    u32 req_se = s16->req_se;
 
-    if (t6 != 0) {
-        if (s16->cur_se != t6) {
+    if (req_se != 0) {
+        if (s16->cur_se != req_se) {
             YS__SINGLETON_SE__stop();
-            u32 v0 = sound_create_se_at_pos(s16->req_se, s17);
-            s16->handle = v0;
+            u32 handle = sound_create_se_at_pos(s16->req_se, s17);
+            s16->handle = handle;
             s16->cur_se = s16->req_se;
         }
 
@@ -463,7 +463,7 @@ u32 link_flag_set_is_reached(u32 a0) asm("link_flag_set_is_reached");
 u32 link_flag_set_is_reached(u32 a0) {
     s32 s17 = 12;
     s32 s18 = 0;
-    u32 s19 = a0;
+    u32 linkSet = a0;
     u32 s16 = a0 + 4;
 
     do {
@@ -476,8 +476,8 @@ u32 link_flag_set_is_reached(u32 a0) {
         }
     } while ((s32)s17 >= 0);
 
-    s32 v2 = ((U1d4f40LinkSet*)s19)->need;
-    u32 v = (s18 < v2);
+    s32 need = ((U1d4f40LinkSet*)linkSet)->need;
+    u32 v = (s18 < need);
     v = v ^ 1;
     return v;
 }
@@ -556,47 +556,47 @@ s32 YS__EVENT_SKIP__IsSkip(void* self, Blk36* out) {
 
 // 001d5af8 (from src/anon/auto80_199_queue.cpp)
 namespace n001d5af8 {
-u32 YS__SCORE__update(u8* a0, s32 a1, u32 a2) asm("YS__SCORE__update");
-u32 YS__SCORE__update(u8* a0, s32 a1, u32 a2) {
-    u32 v0 = 0;
-    s32 t6 = ((U1d4f40Score*)a0)->rank;
+u32 YS__SCORE__update(u8* score, s32 rank, u32 value) asm("YS__SCORE__update");
+u32 YS__SCORE__update(u8* score, s32 rank, u32 value) {
+    u32 result = 0;
+    s32 curRank = ((U1d4f40Score*)score)->rank;
     u32 t7;
-    if (a1 < t6) {
-        return v0;
+    if (rank < curRank) {
+        return result;
     }
 
-    if (a1 == 4 || a1 == 6) {
-        if (a1 != t6) {
-            ((U1d4f40Score*)a0)->value = a2;
+    if (rank == 4 || rank == 6) {
+        if (rank != curRank) {
+            ((U1d4f40Score*)score)->value = value;
             goto L_set;
         }
-        t7 = ((U1d4f40Score*)a0)->value;
-        v0 = 0;
-        t7 = (a2 < t7);
+        t7 = ((U1d4f40Score*)score)->value;
+        result = 0;
+        t7 = (value < t7);
         if (t7 == 0) {
             return 0;
         }
-        ((U1d4f40Score*)a0)->value = a2;
+        ((U1d4f40Score*)score)->value = value;
         goto L_set;
     }
 
-    if (a1 != t6) {
-        ((U1d4f40Score*)a0)->value = a2;
+    if (rank != curRank) {
+        ((U1d4f40Score*)score)->value = value;
         goto L_set;
     }
 
-    t7 = ((U1d4f40Score*)a0)->value;
-    v0 = 0;
-    t7 = (t7 < a2);
+    t7 = ((U1d4f40Score*)score)->value;
+    result = 0;
+    t7 = (t7 < value);
     if (t7 == 0) {
         return 0;
     }
-    ((U1d4f40Score*)a0)->value = a2;
+    ((U1d4f40Score*)score)->value = value;
 
 L_set:
-    v0 = 1;
-    ((U1d4f40Score*)a0)->rank = a1;
-    return v0;
+    result = 1;
+    ((U1d4f40Score*)score)->rank = rank;
+    return result;
 }
 } // n001d5af8
 
@@ -626,17 +626,17 @@ namespace n001d5bb8 {
 u32 YS__FORM_LEVEL__count_forms_plus2() asm("YS__FORM_LEVEL__count_forms_plus2");
 u32 YS__FORM_LEVEL__count_forms_plus2() {
     u32 s16 = 1;
-    u32 s17 = 2;
+    u32 result = 2;
 
     do {
         u32 v0 = func_001a36e0(s16);
         s16 = s16 + 1;
         s32 v1 = func_001a3570(v0);
         v0 = (0 < v1);
-        s17 = s17 + v0;
+        result = result + v0;
     } while ((s32)s16 < 6);
 
-    return s17;
+    return result;
 }
 } // n001d5bb8
 
@@ -656,27 +656,27 @@ u32 form_level_get_entry(u32 a0, u8* a1) {
 
 // 001d5c70 (from src/anon/auto80_199_queue.cpp)
 namespace n001d5c70 {
-u32 YS__FORM_LEVEL__get_total_exp(u32 a0, u8* a1) asm("YS__FORM_LEVEL__get_total_exp");
-u32 YS__FORM_LEVEL__get_total_exp(u32 a0, u8* a1) {
-    u8* s16 = a1;
-    u32 v0 = YS__FORM_LEVEL__find_entry(a0, 1);
-    u32 t4 = ((U1d4f40FormEntry*)s16)->field_2;
-    u32 t5 = 1;
-    u32 t6 = ((U1d4f40FormEntry*)s16)->exp;
+u32 YS__FORM_LEVEL__get_total_exp(u32 a0, u8* formEntryArg) asm("YS__FORM_LEVEL__get_total_exp");
+u32 YS__FORM_LEVEL__get_total_exp(u32 a0, u8* formEntryArg) {
+    u8* formEntry = formEntryArg;
+    u32 levelEntry = YS__FORM_LEVEL__find_entry(a0, 1);
+    u32 level = ((U1d4f40FormEntry*)formEntry)->field_2;
+    u32 remaining = 1;
+    u32 exp = ((U1d4f40FormEntry*)formEntry)->exp;
 
-    if ((s32)t5 < (s32)t4) {
-        t5 = t4 - 1;
+    if ((s32)remaining < (s32)level) {
+        remaining = level - 1;
         do {
-            u32 t7 = ((U1d4f40FormEntry*)v0)->exp;
-            t5 = t5 - 1;
-            t6 = t6 + t7;
-            if (t5 != 0) {
-                v0 = v0 + 8;
+            u32 levelExp = ((U1d4f40FormEntry*)levelEntry)->exp;
+            remaining = remaining - 1;
+            exp = exp + levelExp;
+            if (remaining != 0) {
+                levelEntry = levelEntry + 8;
             }
-        } while (t5 != 0);
+        } while (remaining != 0);
     }
 
-    return t6;
+    return exp;
 }
 } // n001d5c70
 
@@ -815,14 +815,14 @@ void YS__FORM_LEVEL__AddExp(u8* self, s32 add)
 namespace n001d6020 {
 void YS__FORM_LEVEL__CheckBrave(u32 a0, u32 a1) asm("YS__FORM_LEVEL__CheckBrave");
 void YS__FORM_LEVEL__CheckBrave(u32 a0, u32 a1) {
-    u32 s16 = a1;
-    U1d4f40Link* t7 = ((U1d4f40BraveArg*)s16)->link;
+    u32 braveArg = a1;
+    U1d4f40Link* t7 = ((U1d4f40BraveArg*)braveArg)->link;
     if (YS__OBJ__is_exist(t7->obj) == 0) {
         return;
     }
 
-    U1d4f40Link* t6 = ((U1d4f40BraveArg*)s16)->link;
-    u32 p = t6->obj;
+    U1d4f40Link* link = ((U1d4f40BraveArg*)braveArg)->link;
+    u32 p = link->obj;
     u32 t = ((U1b87a0Obj*)p)->flags_588 & 0x80;
     if (t == 0) {
         return;
@@ -858,12 +858,12 @@ void YS__FORM_LEVEL__CheckWisdomAndFinal(u32 id, u8* o) {
 // 001d6110 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d6110 {
 void YS__FORM_LEVEL__AddExp(...) asm("YS__FORM_LEVEL__AddExp");
-void func_001d6110(u32 a0, u8* a1) asm("func_001d6110");
-void func_001d6110(u32 a0, u8* a1) {
-    if (((U1b87a0Obj*)a1)->form_id != 4) {
+void func_001d6110(u32 a0, u8* obj) asm("func_001d6110");
+void func_001d6110(u32 a0, u8* obj) {
+    if (((U1b87a0Obj*)obj)->form_id != 4) {
         return;
     }
-    YS__FORM_LEVEL__AddExp((u32)a1, a0);
+    YS__FORM_LEVEL__AddExp((u32)obj, a0);
 }
 } // n001d6110
 

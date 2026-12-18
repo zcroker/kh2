@@ -1,3 +1,17 @@
+/*
+ * System overview: layout text, layout files and the memory card file layer.
+ * What it does in the game: sets the text of 2D layouts, loads layout files, and does the
+ * bookkeeping for save files on the memory card: file names and paths, the save icon (icon.sys)
+ * and title, copying between save RAM and the data buffer, directory and free space information,
+ * broken/usable data checks, and the save time.
+ * Main classes: Tz::LayMsg (SetLayNum/SetSeqNum/setMsg); Tz::LayFile (Init, getFileAddress);
+ * Tz::MCard (CreateBuffer/End, GetSystemMode, MakeFname/GetFname/GetFullPathFname,
+ * MakeIconsys/MakeTitle, CopySaveRam2DataBuff/CopyDataBuff2SaveRam, GetDirInfo/UpdateDirInfo,
+ * UpdateLocalInfo/ChkLocalInfo, SetFreeSize, SetFileInfo, isBrokenData/isEnableData/isFileUse,
+ * SetSaveTime, SetFindSystem/ResetFindSystem, CheckSystem).
+ * Connections: the save/load menus (unit_002588e8.cpp) and the save data block
+ * (src/common/saveram.cpp).
+ */
 // Linked unit 0x0023f5b8-0x00241c40: Tz::LayMsg, Tz::LayFile, Tz::MCard (gap functions written here).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

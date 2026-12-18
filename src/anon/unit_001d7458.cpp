@@ -1,3 +1,16 @@
+/*
+ * System overview: Colosseum prizes, the Stop status and the mission display.
+ * What it does in the game: drops prizes in Olympus Coliseum cups, starts a Coliseum match,
+ * freezes objects under Stop (and the star effect), keeps the enemy base class, and runs the
+ * mission 2D display: timers, counters, warnings and their sounds.
+ * Main classes: YS::PRIZE_COLOSSEUM (AppearTable), YS::HE_COLOSSEUM::Start; YS::STOP
+ * (start/end/end_all/exec/get_kind_data/is_damage_reaction); YS::MISSION_WATCH (init/set_param/
+ * activate/deactivate); YS::ENEMYBASE (_OVR_initialize/_OVR__dead); YS::MISSION (activate_2d/
+ * deactivate_2d/init_mission2d/start_timer/SetTimerParam/SetCountParam/AddCountForce/
+ * WarningCount/SetCountWarningSe).
+ * Connections: system tables sys_table_set_stop/sys_table_set_ptya; YS::MISSION's main part is in
+ * src/yasui/libys/mission.cpp; dk::INFORMATION draws the timers (unit_0014ecb8.cpp).
+ */
 #include "../yasui/libys/stop.hpp"
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

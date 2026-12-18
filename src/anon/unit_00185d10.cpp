@@ -1,3 +1,17 @@
+/*
+ * System overview: enemies, battle objects and the action (ACT) system.
+ * What it does in the game: the shared code of things that fight: picking the damage reaction
+ * (small, small in the air, at a spot, tornado, blow-away, large), hit-back, checking for damage
+ * and reflect motions, the enemy list (last attacker, stop all, push out), and the action queue
+ * and table that start, chain and replace an object's actions.
+ * Main classes: YS::ENEMY (Init, Each, GetLastAttacker, StopStartAll, push_out_all, _OVR__dead);
+ * YS::BTLOBJ (exec_damage, exec_damage_small/_spot/_air/_tornado, exec_damage_blow,
+ * exec_damage_large, set_hitback/exec_hitback, is_damage_motion, is_reflect_motion); YS::ACT
+ * (check_start, exec, start, queue_push/queue_push_front/child_push, damage, reflect, listen,
+ * TABLE::add/search/remove/clear).
+ * Connections: YS::DAMAGE (the damage record passed in), YS::SHEET (mpdrive), YS::OBJ and
+ * YS::MOTION.
+ */
 #include "../common/types.h"
 #include "unit_00185d10_obj.h"
 #include "../harata/libdk/sprite.hpp"

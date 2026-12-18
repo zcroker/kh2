@@ -587,12 +587,12 @@ u32 trap_obj_get_weight(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 00171998 from src/anon/auto80_199_queue.cpp
 namespace n00171998 {
-void func_00171998(u32 a0) asm("_Z13func_00171998j");
-void func_00171998(u32 a0) {
+void func_00171998(u32 bdValue) asm("_Z13func_00171998j");
+void func_00171998(u32 bdValue) {
     u8 local[32];
-    u32 s0 = a0;
+    u32 s0 = bdValue;
 
-    u32 t7a = ((BD_VALUE*)a0)[3].u;
+    u32 t7a = ((BD_VALUE*)bdValue)[3].u;
     u32 s1 = (u32)U170(t7a)->field_4;
 
     func_00190128(local);

@@ -1,3 +1,16 @@
+/*
+ * System overview: dk::Motion and the dk::Camera tasks (cross-fades and split cameras).
+ * What it does in the game: plays motions for dk objects (start, add time, bone matrices,
+ * bounding box), and runs camera tasks: single and multiple camera views, cross-fading from a
+ * stored screen image to the new view, screen blend alpha, and turning camera collision push
+ * ("kick") off.
+ * Main classes: dk::Motion (getMotionData, calc, start, addTime, get_anim_matrix,
+ * setBoundingBox); dk::Camera (createSingleCameraTask, createMultiCameraTask, crossFadeInit/
+ * crossFadeStartTask, storeImageTask, isCrossFade/isMultiCrossFade, after1CameraTask,
+ * multiAfter2CameraTask, draw2Camera, setNoKick, createEffectDestroyTask).
+ * Connections: the task manager (task groups 3 and 5 are killed here); other dk cameras are in
+ * src/harata/libdk/*camera.cpp.
+ */
 // Linked unit 0x001614a8-0x00163898.
 #include "../common/types.h"
 #include "../tozawa/cmenu_top.hpp"

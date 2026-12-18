@@ -144,11 +144,11 @@ extern void SOUND_systemSePlay(s32, s32) asm("_ZN5SOUND12systemSePlayEii");
 /*TARGET 00242618*/
 u32 MenuSound::PlaySE(s32 se, bool play) {
     u32 s0 = (u32)play & 0xFFu;
-    u32 s1 = GetSeId(se);
+    u32 seId = GetSeId(se);
     if (s0 != 0u) {
-        SOUND_systemSePlay((s32)s1, 0);
+        SOUND_systemSePlay((s32)seId, 0);
     }
-    return s1;
+    return seId;
 }
 }  // Tz
 
@@ -280,12 +280,12 @@ namespace Tz { // method 00242848
 /*TARGET 00242848*/
 extern s16 D_0035ecd0 asm("D_0035ecd0");
 u32 MenuSound::isBeep(s32 which) {
-    u32 r16 = (u32)which;
+    u32 result = (u32)which;
     u32 r4 = (u32)(s32)D_0035ecd0;
-    u32 r2 = GetSeId(r4);
-    r16 = (u32)(r16 ^ r2);
-    r16 = ((u32)r16 < 0x00000001u);
-    return r16;
+    u32 seId = GetSeId(r4);
+    result = (u32)(result ^ seId);
+    result = ((u32)result < 0x00000001u);
+    return result;
 }
 }  // Tz
 
@@ -372,10 +372,10 @@ namespace Tz { // method 00242a00
 u32 getSaveRam() asm("_Z10getSaveRamv");
 /*TARGET 00242a00*/
 u32 Config::isVibration() {
-    u32 r2 = getSaveRam();
-    r2 = ((McSaveBuf*)r2)->config.flags;
-    r2 = (u32)(r2 & 0x0001u);
-    return r2;
+    u32 saveRam = getSaveRam();
+    saveRam = ((McSaveBuf*)saveRam)->config.flags;
+    saveRam = (u32)(saveRam & 0x0001u);
+    return saveRam;
 }
 }  // Tz
 
@@ -428,11 +428,11 @@ namespace Tz { // method 00242ae8
 u32 getSaveRam() asm("_Z10getSaveRamv");
 /*TARGET 00242ae8*/
 u32 Config::isNaviOn() {
-    u32 r2 = getSaveRam();
-    r2 = ((McSaveBuf*)r2)->config.flags;
-    r2 = (u32)((s32)r2 >> 3);
-    r2 = (u32)(r2 & 0x0001u);
-    return r2;
+    u32 saveRam = getSaveRam();
+    saveRam = ((McSaveBuf*)saveRam)->config.flags;
+    saveRam = (u32)((s32)saveRam >> 3);
+    saveRam = (u32)(saveRam & 0x0001u);
+    return saveRam;
 }
 }  // Tz
 
@@ -453,12 +453,12 @@ namespace Tz { // method 00242b58
 u32 getSaveRam() asm("_Z10getSaveRamv");
 /*TARGET 00242b58*/
 u32 Config::isCameraAuto() {
-    u32 r2 = getSaveRam();
-    r2 = ((McSaveBuf*)r2)->config.flags;
-    r2 = (u32)((s32)r2 >> 4);
-    r2 = (u32)(r2 ^ 0x0001u);
-    r2 = (u32)(r2 & 0x0001u);
-    return r2;
+    u32 saveRam = getSaveRam();
+    saveRam = ((McSaveBuf*)saveRam)->config.flags;
+    saveRam = (u32)((s32)saveRam >> 4);
+    saveRam = (u32)(saveRam ^ 0x0001u);
+    saveRam = (u32)(saveRam & 0x0001u);
+    return saveRam;
 }
 }  // Tz
 
@@ -480,12 +480,12 @@ namespace Tz { // method 00242bd0
 u32 getSaveRam() asm("_Z10getSaveRamv");
 /*TARGET 00242bd0*/
 u32 Config::isRightStickCamera() {
-    u32 r2 = getSaveRam();
-    r2 = ((McSaveBuf*)r2)->config.flags;
-    r2 = (u32)((s32)r2 >> 5);
-    r2 = (u32)(r2 ^ 0x0001u);
-    r2 = (u32)(r2 & 0x0001u);
-    return r2;
+    u32 saveRam = getSaveRam();
+    saveRam = ((McSaveBuf*)saveRam)->config.flags;
+    saveRam = (u32)((s32)saveRam >> 5);
+    saveRam = (u32)(saveRam ^ 0x0001u);
+    saveRam = (u32)(saveRam & 0x0001u);
+    return saveRam;
 }
 }  // Tz
 
@@ -510,12 +510,12 @@ namespace Tz { // method 00242c70
 u32 getSaveRam() asm("_Z10getSaveRamv");
 /*TARGET 00242c70*/
 u32 Config::isCommandKH2() {
-    u32 r2 = getSaveRam();
-    r2 = ((McSaveBuf*)r2)->config.flags;
-    r2 = (u32)((s32)r2 >> 6);
-    r2 = (u32)(r2 ^ 0x0001u);
-    r2 = (u32)(r2 & 0x0001u);
-    return r2;
+    u32 saveRam = getSaveRam();
+    saveRam = ((McSaveBuf*)saveRam)->config.flags;
+    saveRam = (u32)((s32)saveRam >> 6);
+    saveRam = (u32)(saveRam ^ 0x0001u);
+    saveRam = (u32)(saveRam & 0x0001u);
+    return saveRam;
 }
 }  // Tz
 
@@ -777,8 +777,8 @@ extern u8 D_0035f3a8 asm("D_0035f3a8");
 /*TARGET 00242fc8*/
 u32 SubMenu::Exit(s32) {
     D_0035ece0 = -1;
-    u32 v0 = submenu_find_entry_by_id();
-    void (*fn)(void) = ((TzSubMenuEntry*)v0)->exit;
+    u32 subMenuEntry = submenu_find_entry_by_id();
+    void (*fn)(void) = ((TzSubMenuEntry*)subMenuEntry)->exit;
     fn();
     func_0028ca78();
     layfile_free_data((void*)&D_0035f3a8);
@@ -1101,9 +1101,9 @@ extern "C" u32 Tz__HEFT__Control() asm("Tz__HEFT__Control");
 void Tz__HEFT__Draw() asm("Tz__HEFT__Draw");
 /*TARGET 002436d0*/
 void HEFT::PauseThread(TASK* a0) {
-    u32 s16 = (u32)a0;
+    u32 task = (u32)a0;
     func_002430d8(D_0035ece4);
-    func_00102448(s16, 1);
+    func_00102448(task, 1);
     Tz__HEFT__Setup();
     while (1) {
         YI__IMAGE_CACHE__Clear();  // clear_64_entries_24
@@ -1111,7 +1111,7 @@ void HEFT::PauseThread(TASK* a0) {
             return;
         }
         Tz__HEFT__Draw();
-        func_00102448(s16, 0);
+        func_00102448(task, 0);
     }
 }
 }  // Tz
@@ -2167,14 +2167,14 @@ extern "C" u32 Tz__HECO__Control() asm("Tz__HECO__Control");
 void Tz__HECO__Draw() asm("Tz__HECO__Draw");
 /*TARGET 00245400*/
 void HECO::PauseThread(TASK* a0) {
-    u32 s0 = (u32)a0;
+    u32 task = (u32)a0;
     if (func_00246840((u32)a0) != 0) {
         func_002430d8(D_0035ed1c);
     } else {
         func_002430d8(D_0035ed18);
     }
 
-    func_00102448(s0, 1);
+    func_00102448(task, 1);
     Tz__HECO__Setup();
 
     while (1) {
@@ -2183,7 +2183,7 @@ void HECO::PauseThread(TASK* a0) {
             return;
         }
         Tz__HECO__Draw();
-        func_00102448(s0, 0);
+        func_00102448(task, 0);
     }
 }
 }  // Tz
@@ -2882,10 +2882,10 @@ namespace Tz { // method 00246840
 u32 func_002431c0(...) asm("func_002431c0");
 /*TARGET 00246840*/
 u32 SubMenu::GetCallSignal() {
-    u32 r2 = func_002431c0();
-    r2 = (u32)(r2 ^ 0x0016u);
-    r2 = ((u32)r2 < 0x00000001u);
-    return r2;
+    u32 result = func_002431c0();
+    result = (u32)(result ^ 0x0016u);
+    result = ((u32)result < 0x00000001u);
+    return result;
 }
 }  // Tz
 
@@ -2962,21 +2962,21 @@ namespace n002469a0 {
 /*TARGET 002469a0*/
 u32 heco_nth_enabled_index(u32 a0) asm("_Z22heco_nth_enabled_indexj");
 u32 heco_nth_enabled_index(u32 a0) {
-    s32 s0 = 0;
+    s32 result = 0;
     s32 s1 = 0;
 
-    while (s0 < 4) {
-        if (func_00246968(s0) != 0) {
+    while (result < 4) {
+        if (func_00246968(result) != 0) {
             if (s1 == a0) {
                 s1 = s1 + 1;
                 break;
             }
             s1 = s1 + 1;
         }
-        s0 = s0 + 1;
+        result = result + 1;
     }
 
-    return (u32)s0;
+    return (u32)result;
 }
 }  // namespace n002469a0
 
@@ -2989,7 +2989,7 @@ u32 func_00246a08(void) {
         return 1;
     }
 
-    u32 s3 = 0;
+    u32 result = 0;
     s32 s0 = 0;
     while (s0 < 4) {
         u32 a0;
@@ -3001,12 +3001,12 @@ u32 func_00246a08(void) {
 
         u8* p = func_001d56c8(a0);
         if ((u32)p[0] >= 2) {
-            s3 = 1;
+            result = 1;
             break;
         }
         s0 = s0 + 1;
     }
-    return s3;
+    return result;
 }
 }  // namespace n00246a08
 

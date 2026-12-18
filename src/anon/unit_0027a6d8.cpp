@@ -1,3 +1,14 @@
+/*
+ * System overview: the camp menu's Abilities page and the Config page logic.
+ * What it does in the game: lists each party member's abilities, probably turns them on and off,
+ * shows a gauge (probably AP) and the "new" marks, and updates help text; the Config part reads
+ * and writes the game settings.
+ * Main classes: Tz::CmAbility (UpdateIndiAbilityList, Cur2AbiltyType, CreateGauge/UpdateGauge,
+ * UpdateNew, GetTopSelMessage, UpdateHelpMess, DrawUpdate, FadeOutAbilityList/LeaveAbilityList);
+ * Tz::CmConfig (Setup/Ctrl/Exit/GetConfig/SetConfig).
+ * Connections: Tz::CmAbility::Init/SetupFromEquip are in unit_002748a0.cpp; the config screens
+ * are in unit_00242478.cpp.
+ */
 // Linked unit 0x0027a6d8-0x0027ccf8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include "auto80_199_queue_decls.hpp"

@@ -1,3 +1,17 @@
+/*
+ * System overview: the command menu's logic (what entries exist and what choosing them does).
+ * What it does in the game: builds Sora's command menu (Magic, Items, Drive, Summon,
+ * Limit, form and Genie entries, shortcuts), moves the cursor, decides a command, lets scripts
+ * override the top command (reaction-style special commands) and close submenus. It also holds
+ * treasure prize boxes (appear, open, drop items) and per-part colour work.
+ * Main classes: YS::COMMAND_SLOT (set, CanDrive); YS::COMMAND_MENU (make/make_by_table/add/exec/
+ * exec_shortcut/set_cursor/check_close); YS::PLAYER_COMMAND (open/close/exec/decide/override/
+ * force_override/set_special_command/hide/is_disable_item); YS::FIELD_COMMAND (init_field/
+ * init_area/collect_magic/make_item/make_form/make_limit_menu/make_shortcut/make_changein/
+ * make_genie_form/rebuild_menu); YS::PRIZEBOX, YS::ACTION_PRIZEBOX(_GET); YS::PARTS_COLOR.
+ * Connections: YS::COMMAND_ELEM, YS::OBJ, YS::MUTEX, YS::SACRIFICE (command status), YS::MISSION,
+ * YS::SUMMON_TABLE, YS::RECOM; drawn by dk::COMMAND_DRAW (unit_0013a8b8.cpp).
+ */
 #include "../common/types.h"
 #include "../yasui/libys/commandmenu.hpp"
 #include "auto80_199_queue_decls.hpp"
@@ -272,9 +286,9 @@ void YS__PLAYER_COMMAND__decide(YsCmdPlayer*) asm("YS__PLAYER_COMMAND__decide");
 extern u64 D_0036dc48[] asm("D_0036dc48");
 void YS__COMMAND_MENU__exec_shortcut(YsCmdMenu* p) asm("YS__COMMAND_MENU__exec_shortcut");
 void YS__COMMAND_MENU__exec_shortcut(YsCmdMenu* p) {
-    YsCmdPlayer* t1 = p->owner;
+    YsCmdPlayer* owner = p->owner;
     s32 n = p->count;
-    YsCmdPad* a3 = t1->pad;
+    YsCmdPad* a3 = owner->pad;
     p->cursor = -1;
     for (s32 i = 0; i < n; i++) {
         if (a3->trig & D_0036dc48[p->slot[i].field_6 - 1]) { p->cursor = i; break; }
@@ -284,14 +298,14 @@ void YS__COMMAND_MENU__exec_shortcut(YsCmdMenu* p) {
         YsCommandSlot* e = p->slot;
         u16 v = e[idx].id;
         if (v != 0) {
-            if (v == 454) { t1->req_flags |= 2; return; }
+            if (v == 454) { owner->req_flags |= 2; return; }
             YS__PLAYER_COMMAND__decide(p->owner);
             return;
         }
     }
     u64 fl = a3->trig;
-    if (fl & 0x100) t1->req_flags |= 2;
-    else if (fl & 0x200) t1->req_flags |= 8;
+    if (fl & 0x100) owner->req_flags |= 2;
+    else if (fl & 0x200) owner->req_flags |= 8;
 }
 }  // namespace n001bcc28
 
@@ -375,18 +389,18 @@ u32 func_001bcf18(u32* a0) asm("_Z13func_001bcf18Pj");
 u32 func_001bcf18(u32* a0) {
     u32 a = *a0;
     u32 t7 = 6;
-    u32 v0;
+    u32 result;
     if (a == 0) {
         goto yes;
     }
     if (a != t7) {
-        v0 = 0;
+        result = 0;
         goto out;
     }
 yes:
-    v0 = 1;
+    result = 1;
 out:
-    return v0;
+    return result;
 }
 }  // namespace n001bcf18
 
@@ -566,9 +580,9 @@ void func_001bd128(u8* p) {
 
 // ---- 001bd2d0 from src/anon/auto80_199_queue.cpp
 namespace n001bd2d0 {
-void func_001bd2d0(u32 a0, u32 a1, u32 a2) asm("_Z13func_001bd2d0jjj");
-void func_001bd2d0(u32 a0, u32 a1, u32 a2) {
-    YS_CMDPLAYER(a0)->obj = (YsCmdObj*)a1;
+void func_001bd2d0(u32 a0, u32 obj, u32 a2) asm("_Z13func_001bd2d0jjj");
+void func_001bd2d0(u32 a0, u32 obj, u32 a2) {
+    YS_CMDPLAYER(a0)->obj = (YsCmdObj*)obj;
     YS_CMDPLAYER(a0)->pad = (YsCmdPad*)a2;
     YS_CMDPLAYER(a0)->flags = 0;
     u32 s0 = (u32)&YS_CMDPLAYER(a0)->menu[11];
@@ -611,12 +625,12 @@ namespace n001bd3a0 {
 u32 YS__PLAYER_COMMAND__clear_override(...) asm("YS__PLAYER_COMMAND__clear_override");
 void player_command_clear_overrides(u8* a0) asm("_Z30player_command_clear_overridesPh");
 void player_command_clear_overrides(u8* a0) {
-    YsCmdOverride* s0 = YS_CMDPLAYER(a0)->over;
+    YsCmdOverride* over = YS_CMDPLAYER(a0)->over;
     s32 s1 = 6;
     do {
-        YS__PLAYER_COMMAND__clear_override(s0);
+        YS__PLAYER_COMMAND__clear_override(over);
         s1 = s1 - 1;
-        s0 = s0 + 1;
+        over = over + 1;
     } while (s1 >= 0);
 }
 }  // namespace n001bd3a0
@@ -871,19 +885,19 @@ void YS__PLAYER_COMMAND___decide(u8* p) {
 
 // ---- 001bd918 from src/anon/auto80_199_queue.cpp
 namespace n001bd918 {
-u32 YS__PLAYER_COMMAND__decide_command(u32 a0, u32 a1, u32 a2) asm("_Z34YS__PLAYER_COMMAND__decide_commandjjj");
-u32 YS__PLAYER_COMMAND__decide_command(u32 a0, u32 a1, u32 a2) {
-    u32 s2 = a1;
+u32 YS__PLAYER_COMMAND__decide_command(u32 a0, u32 commandElemArg, u32 a2) asm("_Z34YS__PLAYER_COMMAND__decide_commandjjj");
+u32 YS__PLAYER_COMMAND__decide_command(u32 a0, u32 commandElemArg, u32 a2) {
+    u32 commandElem = commandElemArg;
     u32 s0 = a2;
     u32 s1 = a0;
-    u32 v0 = YS__COMMAND_ELEM__can_decide(s2, (u32)YS_CMDPLAYER(a0)->obj);
-    u32 t6 = 0;
-    if (v0 != 0) {
-        YS__COMMAND__set(s1 + 4, ((YsCommandElem*)s2)->field_0, s0, 0);
-        YS_CMDPLAYER(s1)->field_9 = ((YsCommandElem*)s2)->field_1c;
-        t6 = 1;
+    u32 obj = YS__COMMAND_ELEM__can_decide(commandElem, (u32)YS_CMDPLAYER(a0)->obj);
+    u32 result = 0;
+    if (obj != 0) {
+        YS__COMMAND__set(s1 + 4, ((YsCommandElem*)commandElem)->field_0, s0, 0);
+        YS_CMDPLAYER(s1)->field_9 = ((YsCommandElem*)commandElem)->field_1c;
+        result = 1;
     }
-    return t6;
+    return result;
 }
 }  // namespace n001bd918
 
@@ -933,8 +947,8 @@ void YS__PLAYER_COMMAND__close_submenu(u32 a0) {
     if (t7 == 0) {
         return;
     }
-    u32 s1 = (u32)YS_CMDPLAYER(a0)->stack;
-    if (!(s1 < t7)) {
+    u32 stack = (u32)YS_CMDPLAYER(a0)->stack;
+    if (!(stack < t7)) {
         return;
     }
 
@@ -944,7 +958,7 @@ L001bdae0:
     if (t7 == 0) {
         return;
     }
-    if (s1 < t7) {
+    if (stack < t7) {
         goto L001bdae0;
     }
 }

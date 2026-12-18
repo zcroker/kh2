@@ -1,3 +1,12 @@
+/*
+ * System overview: shape packet builders, part 1 (draw/shape.c).
+ * What it does in the game: the first part of the shape drawing file. It builds GIF packets for
+ * model draw commands and for textured quads (a DMA header plus GIF packets with TEX0, A+D and
+ * four ST/RGBAQ/XYZ vertices, at 0x21c8c8).
+ * Main data: the model header, the 16-byte draw command header, the draw parameters copied to
+ * scratchpad 0x300; .rodata 0x370aa0-0x370b00 holds shape.c's assert strings in place.
+ * Connections: continued in unit_0020f118.cpp (part 2) and unit_00213ea8.cpp (part 3).
+ */
 // Linked unit 0x0021aee8-0x0021d048: first part of draw/shape.c (the shape packet builders before whole-asm 0x21d048).
 #include "../common/types.h"
 typedef unsigned int u128 __attribute__((mode(TI)));
