@@ -575,7 +575,7 @@ u32 is_halfword42_zero(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d4818 {
 struct B4 { u8 b[4]; };
 extern B4 ys_special_command_table[] asm("ys_special_command_table");
-extern B4 D_0036e4d0[] asm("D_0036e4d0");
+extern B4 ys_special_command_type3_init[] asm("ys_special_command_type3_init");
 void dk__COMMAND_DRAW__setSpecialCommandImage(u32, u32) asm("dk__COMMAND_DRAW__setSpecialCommandImage");
 // Sets the special (reaction) command and its picture; kind 3 also clears its sub slots.
 void YS__SPECIAL_COMMAND__set(u32* p, s32 a1, u32 a2, u32 a3, u32 a4) asm("YS__SPECIAL_COMMAND__set");
@@ -584,7 +584,7 @@ void YS__SPECIAL_COMMAND__set(u32* p, s32 a1, u32 a2, u32 a3, u32 a4) {
     dk__COMMAND_DRAW__setSpecialCommandImage(a2, a3);
     p[1] = a4;
     if (a1 == 3) {
-        for (u32 i = 0; i < 3; i++) ys_special_command_table[i] = D_0036e4d0[i];
+        for (u32 i = 0; i < 3; i++) ys_special_command_table[i] = ys_special_command_type3_init[i];
     }
 }
 } // n001d4818
@@ -627,14 +627,14 @@ u32 func_001d48e8(u32* a0) {
 
 // 001d4940 (from src/anon/batch_w1572.cpp)
 namespace n001d4940 {
-extern char D_0036e490[] asm("D_0036e490");
-extern char D_0036e4e0[] asm("D_0036e4e0");
-extern char D_0036e4e8[] asm("D_0036e4e8");
-extern char D_0036e4f8[] asm("D_0036e4f8");
-extern char D_0036e500[] asm("D_0036e500");
-extern char D_0036e508[] asm("D_0036e508");
-extern char D_0036e510[] asm("D_0036e510");
-extern char D_0036e520[] asm("D_0036e520");
+extern char ys_special_command_menu_type1[] asm("ys_special_command_menu_type1");
+extern char ys_special_command_menu_type4[] asm("ys_special_command_menu_type4");
+extern char ys_special_command_menu_type5[] asm("ys_special_command_menu_type5");
+extern char ys_special_command_menu_type6[] asm("ys_special_command_menu_type6");
+extern char ys_special_command_menu_type7[] asm("ys_special_command_menu_type7");
+extern char ys_special_command_menu_type8[] asm("ys_special_command_menu_type8");
+extern char ys_special_command_menu_type9[] asm("ys_special_command_menu_type9");
+extern char ys_special_command_menu_type12[] asm("ys_special_command_menu_type12");
 extern char ys_special_command_table[] asm("ys_special_command_table");
 void func_00190878(void*, s32, s32) asm("func_00190878");
 s32 YS__OBJ__is_exist(s32) asm("YS__OBJ__is_exist");
@@ -658,17 +658,17 @@ s32 YS__SPECIAL_COMMAND___check(S* p, void* a1, void* a2) {
     if (p->type == 10) return r;
     func_001bc778(a2);
     switch (p->type) {
-    case 1: YS__COMMAND_MENU__make_by_table(a2, D_0036e490, 3, 0); break;
+    case 1: YS__COMMAND_MENU__make_by_table(a2, ys_special_command_menu_type1, 3, 0); break;
     case 2: return YS__SPECIAL_COMMAND__make_skateboard_menu(p, a1, a2);
     case 3: YS__COMMAND_MENU__make_by_table(a2, ys_special_command_table, 3, 0); break;
-    case 4: YS__COMMAND_MENU__make_by_table(a2, D_0036e4e0, 2, 0); break;
-    case 5: YS__COMMAND_MENU__make_by_table(a2, D_0036e4e8, 3, 0); break;
-    case 6: YS__COMMAND_MENU__make_by_table(a2, D_0036e4f8, 1, 0); break;
-    case 7: YS__COMMAND_MENU__make_by_table(a2, D_0036e500, 1, 0); break;
-    case 8: YS__COMMAND_MENU__make_by_table(a2, D_0036e508, 1, 0); break;
-    case 9: YS__COMMAND_MENU__make_by_table(a2, D_0036e510, 3, 0); break;
+    case 4: YS__COMMAND_MENU__make_by_table(a2, ys_special_command_menu_type4, 2, 0); break;
+    case 5: YS__COMMAND_MENU__make_by_table(a2, ys_special_command_menu_type5, 3, 0); break;
+    case 6: YS__COMMAND_MENU__make_by_table(a2, ys_special_command_menu_type6, 1, 0); break;
+    case 7: YS__COMMAND_MENU__make_by_table(a2, ys_special_command_menu_type7, 1, 0); break;
+    case 8: YS__COMMAND_MENU__make_by_table(a2, ys_special_command_menu_type8, 1, 0); break;
+    case 9: YS__COMMAND_MENU__make_by_table(a2, ys_special_command_menu_type9, 3, 0); break;
     case 11: return func_001d4bd8(p, a1, a2);
-    case 12: func_00190878(p->buf, p->id, 0); YS__COMMAND_MENU__make_by_table(a2, D_0036e520, 3, p->buf); break;
+    case 12: func_00190878(p->buf, p->id, 0); YS__COMMAND_MENU__make_by_table(a2, ys_special_command_menu_type12, 3, p->buf); break;
     }
     return 1;
 }
@@ -676,9 +676,9 @@ s32 YS__SPECIAL_COMMAND___check(S* p, void* a1, void* a2) {
 
 // 001d4ae0 (from src/anon/batch_w77.cpp)
 namespace n001d4ae0 {
-extern char D_0036e4a0[] asm("D_0036e4a0");
-extern char D_0036e4b0[] asm("D_0036e4b0");
-extern char D_0036e4c0[] asm("D_0036e4c0");
+extern char ys_skateboard_command_menu1[] asm("ys_skateboard_command_menu1");
+extern char ys_skateboard_command_menu2[] asm("ys_skateboard_command_menu2");
+extern char ys_skateboard_command_menu3[] asm("ys_skateboard_command_menu3");
 void func_00190878(u8*, u32, s32) asm("func_00190878");
 void YS__COMMAND_MENU__make_by_table(u32, const char*, s32, u8*) asm("YS__COMMAND_MENU__make_by_table");
 // Builds the skateboard command menu (from one of the skateboard command tables) when
@@ -690,9 +690,9 @@ s32 YS__SPECIAL_COMMAND__make_skateboard_menu(u8* a, u8* b, u32 c)
     if (!(u->party.flags_160 & 0x4000) || !u->skate_cmd_table) return 0;
     func_00190878(a + 12, ((U1d3c08CmdMenu*)a)->field_4, 0);
     switch (u->skate_cmd_table) {
-    case 1: YS__COMMAND_MENU__make_by_table(c, D_0036e4a0, 3, a + 12); break;
-    case 2: YS__COMMAND_MENU__make_by_table(c, D_0036e4b0, 3, a + 12); break;
-    case 3: YS__COMMAND_MENU__make_by_table(c, D_0036e4c0, 3, a + 12); break;
+    case 1: YS__COMMAND_MENU__make_by_table(c, ys_skateboard_command_menu1, 3, a + 12); break;
+    case 2: YS__COMMAND_MENU__make_by_table(c, ys_skateboard_command_menu2, 3, a + 12); break;
+    case 3: YS__COMMAND_MENU__make_by_table(c, ys_skateboard_command_menu3, 3, a + 12); break;
     }
     return 1;
 }

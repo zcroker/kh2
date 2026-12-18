@@ -53,8 +53,8 @@ s32 Tz__JmNewInfo__isStoryNew(s32, s32) asm("Tz__JmNewInfo__isStoryNew");
 s32 Tz__JmNewInfo__isStoryHist(s32, s32) asm("Tz__JmNewInfo__isStoryHist");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern Hdr *jm_story_work asm("jm_story_work");
-extern s32 D_00374788 asm("D_00374788");
-extern s32 D_0037478c asm("D_0037478c");
+extern s32 jm_story_mark_seq_new asm("jm_story_mark_seq_new");
+extern s32 jm_story_mark_seq_hist asm("jm_story_mark_seq_hist");
 // Updates the new marks on the Journal story list: for each entry checks the story new
 // and history flags and shows or hides its mark.
 /*TARGET 00297b30*/
@@ -101,7 +101,7 @@ void Tz__JmStory__UpdateNewMark(void)
       }
       if (Tz__JmNewInfo__isStoryNew(c, id))
       {
-        func_00138c10((base + (off * 0x198)) + 0xa998, (Tz__JmNewInfo__isStoryHist(c, id)) ? (D_0037478c) : (D_00374788));
+        func_00138c10((base + (off * 0x198)) + 0xa998, (Tz__JmNewInfo__isStoryHist(c, id)) ? (jm_story_mark_seq_hist) : (jm_story_mark_seq_new));
       }
     }
     off += jm_story_work->e[i].n;

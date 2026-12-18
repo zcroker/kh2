@@ -28,8 +28,8 @@ extern u32 jiminy_list_sel;
 extern u32 jiminy_scroll_bar;
 extern u8* jm_mini_game_grid;
 extern LList* jm_mini_game_work;
-extern const s32 D_00374c2c;
-extern s32 D_00374c30;
+extern const s32 jm_mini_game_mark_seq_new;
+extern s32 jm_mini_game_mark_seq_hist;
 u8* func_002766d0(void);
 s32 func_0028b038(u32);
 void Tz__ScrollBar__SetPos(u32, s32);
@@ -124,8 +124,8 @@ void Tz__JmMiniGame__UpdateList(void)
         }
         w = Tz__JmNewInfo__isMiniGameNew(jm_mini_game_work->e[k].b);
         if (w) {
-            if (Tz__JmNewInfo__isMiniGameHist(jm_mini_game_work->e[k].b)) t = D_00374c30;
-            else t = D_00374c2c;
+            if (Tz__JmNewInfo__isMiniGameHist(jm_mini_game_work->e[k].b)) t = jm_mini_game_mark_seq_hist;
+            else t = jm_mini_game_mark_seq_new;
             func_00138c10(base + i * 408 + 0xa998, t);
         }
     }
@@ -133,4 +133,4 @@ void Tz__JmMiniGame__UpdateList(void)
 #undef it
 }
 
-extern "C" const s32 D_00374c2c = 0x39;
+extern "C" const s32 jm_mini_game_mark_seq_new = 0x39;

@@ -632,9 +632,9 @@ void func_00139598(u8*) asm("func_00139598");
 
 
 // --------------------
-s32 func_00155d80_r(u8*) asm("func_00155d80");extern s32 D_0034a8f0[] asm("D_0034a8f0");
-extern s32 D_0034a8a0[] asm("D_0034a8a0");
-extern s32 D_0034a8c8[] asm("D_0034a8c8");
+s32 func_00155d80_r(u8*) asm("func_00155d80");extern s32 dk_gauge_drive_counter_form2[] asm("dk_gauge_drive_counter_form2");
+extern s32 dk_gauge_drive_counter_form3[] asm("dk_gauge_drive_counter_form3");
+extern s32 dk_gauge_drive_counter_default[] asm("dk_gauge_drive_counter_default");
 s32 dk__GAUGE_PLAYER__getDriveCounter(u8* p) asm("dk__GAUGE_PLAYER__getDriveCounter");
 s32 gauge_player_get_panel_sq_num(u8* p) asm("gauge_player_get_panel_sq_num");
 
@@ -1667,16 +1667,16 @@ s32 dk__GAUGE_PLAYER__getDriveCounter(u8* p) {
         switch (DKG_SHEET(o)->drive_form) {
         case 2:
             func_00155d80_r(p);
-            return D_0034a8f0[func_00155d80_r(p)];
+            return dk_gauge_drive_counter_form2[func_00155d80_r(p)];
         case 0: case 1: case 4:
             break;
         case 3:
             func_00155d80_r(p);
-            return D_0034a8a0[func_00155d80_r(p)];
+            return dk_gauge_drive_counter_form3[func_00155d80_r(p)];
         }
     }
     func_00155d80_r(p);
-    return D_0034a8c8[func_00155d80_r(p)];
+    return dk_gauge_drive_counter_default[func_00155d80_r(p)];
 }
 }
 

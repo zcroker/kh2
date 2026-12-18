@@ -277,6 +277,9 @@ dk_face_clut_size_table	0034a7e8	unit_00153ea0.cpp dk_face_calc_image_buffer_add
 dk_face_vtable	0034a800	sure: vtable: deleting dtor dk__FACE::dtor_delete
 dk_gauge_enemy_vtable	0034a820	likely: vtable: dk::GAUGE_ENEMY::update over dk::INFO_BASE::destroy
 dk_gauge_friend_vtable	0034a848	likely: vtable: dk::GAUGE_FRIEND::update
+dk_gauge_drive_counter_form3	0034a8a0	unit_00153ea0.cpp dk__GAUGE_PLAYER__getDriveCounter: drive_form 3 returns X[level]; retail words 144..149
+dk_gauge_drive_counter_default	0034a8c8	unit_00153ea0.cpp dk__GAUGE_PLAYER__getDriveCounter: other forms return X[level]; retail words 28..33
+dk_gauge_drive_counter_form2	0034a8f0	unit_00153ea0.cpp dk__GAUGE_PLAYER__getDriveCounter: drive_form 2 returns X[level]; retail words 54..59
 dk_gauge_player_vtable	0034a920	likely: vtable: dk::GAUGE_PLAYER::reload/damageMiddle...
 dk_gauge_one_vtable	0034a958	sure: vtable: deleting dtor dk__GAUGE_ONE::dtor_delete
 dk_camera_config_button_masks	0034a970	harata/libdk/cameraconfig.cpp: u64[4] {0x40000,0x80000,0x100000,0x200000} pad masks (zoom in/out, left, right) tested by dk::CameraConfig
@@ -393,6 +396,7 @@ ys_system_data_file_name	0034f248	retail ELF pointer to "03system.bin" at the la
 ys_battle_data_file_name	0034f24c	retail ELF pointer to "00battle.bin" at the label; unit_00194790.cpp: ys_battle_data_file = func_001b1490(X)
 ys_unit_group_table	0034f250	unit_00199688.cpp (unit groups: who appears in a room): "Globals: the group table at 0x34f250 and the state at 0x350440"
 fieldobj_mark_history	0034fa78	unit_001a6a10.cpp FIELDOBJ_mark_history: f_history_set(&X, serial); FIELDOBJ_is_mark_history: f_history_test(&X, serial)
+ys_action_hang_vtable	003502a8	retail ELF words: YS::ACTION_HANG end (slot 1), control (slot 6); jump / jump_height base; installed in ys_action_singletons by YS__ACTION__static_init_destruct
 ys_savepoint_vtable	003502d8	sure: vtable: dtor YS__SAVEPOINT__dtor (slot 0); 8 uses
 ys_vmcommon_file_name	00350330	unit_00195d00.cpp YS__VMCOMMON__Init: data = YS__DATABUFF__Read(X); retail pointer to "00common.bdx"
 ys_worldpoint_file_name	00350334	unit_00195d00.cpp YS__WORLDPOINT__SysInit: data = YS__DATABUFF__Read(X); retail pointer to "00worldpoint.bin"
@@ -404,6 +408,7 @@ ys_unit_group_state	00350440	unit_00199688.cpp: "the state at 0x350440" of the u
 ys_lockon_instance	00350444	YS::LOCKON: YS__LOCKON__LOCKON sets X = X ? X : this; lockon_unregister / LOCKON_dtor clear X when X == this
 ys_blur_work	00350448	unit_0019ea10.cpp YS__BLUR__Init: func_0019ec88(X); YS__BLUR__stop(X)
 msg_place_path_fmt	00350470	retail ELF pointer to "msg/%s/place.bin" at the label; unit_0019ee80.cpp: sprintf(sp, X, region_data_language)
+ys_action_blow_vtable	00350480	retail ELF words: YS::ACTION_BLOW start / end / land / calc_movement / _land (slots 0, 1, 5, 7, 9); installed in ys_action_singletons by YS__ACTION__static_init_destruct
 bd_trap_table_4	003504e0	sure: struct BdMethod[60]: YS::trap_event_is_exec ... (event traps); entry 4 of D_0034dbf8
 ys_effect_bar_file_name	00350748	yasui/libys/effect.cpp const char* X = "00effect.bar"; EFFECT::Init: s_cache = func_001708f8(X, -1)
 ys_attack_obj_vtable	00350758	sure: vtable: dtor YS__ATTACK_OBJ__dtor (slot 1); 8 uses
@@ -446,10 +451,14 @@ ys_light_lights_off	00350e8c	unit_001b14d8.cpp (light/fog effects): "the \"light
 ys_zako_vtable	00350e98	sure: vtable: dtor YS__ZAKO__dtor (slot 0); 7 uses
 ys_itempic_image_state	00350f18	unit_001b1d20.cpp YS__ITEMPIC__ReadImageThread waits while X, sets X = 1 while loading, 0 after; GetImageData sets X = 2 (used); FreeImageData clears it
 ys_itempic_loaded_item	00350f1c	unit_001b1d20.cpp YS__ITEMPIC__ReadImageThread: "records which item is shown": X = item_no after the load; load skipped when id == X
+ys_action_hop_vtable	00350fb0	retail ELF words: YS::ACTION_HOP start (slot 0), calc_movement (slot 7); installed in ys_action_singletons by YS__ACTION__static_init_destruct
+ys_action_carpetjump_vtable	00351010	retail ELF words: YS::ACTION_CARPETJUMP start / jump_height / land (slots 0, 3, 5); installed in ys_action_singletons by YS__ACTION__static_init_destruct
+ys_action_carpet_vtable	00351040	retail ELF words: YS::ACTION_CARPET jump / jump_height / control / party_jump (slots 2, 3, 6, 8); installed in ys_action_singletons by YS__ACTION__static_init_destruct
 ys_btlnpc_vtable	00351078	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor YS__BTLNPC__dtor_delete (slot 1), the only .data table holding it
 ys_pierrot_vtable	00351100	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__PIERROT__dtor (slot 0), the only .data table holding it
 ys_changein_thread	00351180	unit_001b2780.cpp YS__CHANGEIN__Start: X.p = TASK_MANAGER__create_thread(..., YS__CHANGEIN__Thread, 8192); YS__CHANGEIN__Stop kills X when set
 ys_changeform_instance	00351184	YS__CHANGEFORM__CHANGEFORM: if X then YS__CHANGEFORM__End(); X = this; End / release / cleanup / begin use X
+ys_action_flyjump_vtable	00351190	retail ELF words: YS::ACTION_FLYJUMP start / land / control / calc_movement (slots 0, 5, 6, 7); installed in ys_action_singletons by YS__ACTION__static_init_destruct
 qwbuf_base	003511b8	qwbuf: RAM setup X = D_003a99f0, scratchpad setup X = 0x70000000; qwbuf_cur is reset to X
 qwbuf_end	003511bc	qwbuf: RAM setup X = base + 16384, scratchpad setup X = 0x70004000; qwbuf_alloc compares X < qwbuf_cur + n * 16
 qwbuf_sync_pending	003511c0	unit_001b6a50.cpp qwbuf_sync_reset: if (X) { sceGsSyncPath(0, 0); qwbuf_cur = qwbuf_base; X = 0 }
@@ -459,10 +468,12 @@ ys_libretto_filename_fmt_ptr	003511c4	YS::LIBRETTO (unit_001b82d8): extern const
 ys_task_manager	00351214	unit_001b87a0.cpp YS__OBJ__ExecAllTask: TASK_MANAGER__execAllTasks(X); summon.cpp / unit_001b2780.cpp TASK_MANAGER__create_thread(X, ...), to_1025f8(X, task) to stop
 ys_player_command_vtable	00351228	sure: vtable: deleting dtor YS__PLAYER_COMMAND::dtor_delete
 ys_field_command_vtable	00351260	sure: vtable: deleting dtor YS__FIELD_COMMAND::dtor_delete
+ys_action_prizebox_vtable	003512b8	retail ELF words: YS::ACTION_PRIZEBOX land (slot 5), rest YS::ACTION_JUMP end / control / party_jump; installed in ys_action_singletons by YS__ACTION__static_init_destruct
 ys_prizebox_vtable	003512e8	sure: vtable: dtor YS__PRIZEBOX__dtor (slot 0); 18 uses
 ys_shoppoint_vtable	003513a8	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__SHOPPOINT__dtor (slot 0), the only .data table holding it
 ys_massobj_vtable	00351408	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor YS__MASSOBJ__dtor_delete (slot 1), the only .data table holding it
 ys_objtype23_vtable	00351468	unit_001c2b58.cpp YS__OBJTYPE23__ctor(_base): *p = X after YS__ENEMYBASE__ENEMYBASE_base
+ys_action_glide_vtable	00351550	retail ELF words: YS::ACTION_GLIDE start / end / control / calc_movement (slots 0, 1, 6, 7); installed in ys_action_singletons by YS__ACTION__static_init_destruct
 ys_largezako_vtable	00351580	sure: vtable: dtor YS__LARGEZAKO__dtor (slot 0); 10 uses
 ys_deadrequest_count	00351600	unit_001c4120.cpp YS__DEADREQUEST__Add: for (i < X) compares list[i].f; YS__DEADREQUEST__Clear: X = 0
 ys_crowd_m_ex660_vtable	00351618	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own deleting dtor YS__CROWD_M_EX660__dtor_delete (slot 1), the only .data table holding it
@@ -474,6 +485,8 @@ ys_summon_appear_task	00351e08	yasui/libys/summon.cpp summon_begin ("start a sum
 ys_summon_vtable	00351e18	sure: vtable: dtor summon_obj_dtor (slot 0), summon_obj_delete (slot 1); summon.cpp overview "vtable D_00351e18"
 ys_mutex_1	00351ec0	mutex.cpp: second of the three global YS::MUTEX objects (0x351eb8, 0x351ec0, 0x351ec8), cleared by YS__MUTEX__Init
 ys_mutex_2	00351ec8	mutex.cpp: third of the three global YS::MUTEX objects, cleared by YS__MUTEX__Init
+ys_action_carpetblow_vtable	00351ed8	retail ELF words: YS::ACTION_CARPETBLOW jump / jump_height (slots 2, 3), YS::ACTION_BLOW end / _land; installed in ys_action_singletons by YS__ACTION__static_init_destruct
+ys_action_lkdash_vtable	00351f08	retail ELF words: YS::ACTION_LKDASH start / control / party_jump (slots 0, 6, 8); installed in ys_action_singletons by YS__ACTION__static_init_destruct
 ys_sacrifice_count	00351f30	yasui/libys/sacrifice.cpp YS__SACRIFICE__return_all / can_end_all / IsSacrifice: for (i < X) list[i]; return_all sets X = 0
 ys_lightcycle_pref	00351f34	YS::ACTION_LIGHTCYCLE unit overview: "the cached parameter pointer D_00351f34"; func_001c9ea0: if !X then X = YS__PREF__Party(54); reads X->f_4 / reach / b
 ys_prize_kind7_instance	00351f68	YS::PRIZE_KIND7: ctor (func_001ca638 and copy) stores X = this after ys_prize_kind7_vtable; dtors set X = 0 (unit_001ca638 overview: instance pointer 0x351f68)
@@ -489,6 +502,7 @@ ys_prize_tt_vtable	003520d0	sure: vtable: dtor YS__PRIZE_TT__dtor (slot 0); 18 u
 ys_pref_player	00352130	likely: pref record (->range, ->lockRange) read by YS::TARGET::search_lockon; set from YS::PREF::Get(2, ...)
 ys_pref_table	00352134	sure: YS::PREF::Get searches D_00352134 by kind
 ys_crowd_event_vtable	00352140	sure: vtable rule (notes/data_names.md): retail words at the label hold the class own dtor YS__CROWD_EVENT__dtor (slot 0), the only .data table holding it
+ys_action_lkdash_jump_vtable	003521a8	retail ELF words: YS::ACTION_LKDASH_JUMP jump / land (slots 2, 5); installed in ys_action_singletons by YS__ACTION__static_init_destruct
 ys_lightcycle_instance	003521d0	YS::LIGHTCYCLE::Init: X = new W2365_Obj; YS__LIGHTCYCLE__request / get_request_arg read X; exit deletes it and sets X = 0
 ys_trplayer_vtable	003521e0	sure: obj method table: YS::OBJ::VTABLE<TRPLAYER>::initialize, YS::TRPLAYER::_OVR_exec
 ys_nmplayer_vtable	00352288	sure: vtable: dtor YS__NMPLAYER__dtor (slot 0); 7 uses
@@ -1271,6 +1285,18 @@ str_tag_magi	0036e2d8	retail ELF string "magi" at the label (4-char bar entry ta
 str_tag_sstm	0036e2e0	retail ELF string "sstm" at the label (4-char bar entry tag), used as TAG()/name key in bar/pref lookups
 ys_lmplayer_minigame_commands	0036e3a8	unit_001d14e0.cpp YS__LMPLAYER__LMPLAYER_base: YS__FIELD_COMMAND__set_minigame(command, &X, 2)
 ys_limit_filename_fmt	0036e448	retail ELF string "limit/%s/%s"; YS__LIMIT_TABLE__get_filename sprintf format
+ys_special_command_menu_type1	0036e490	unit_001d3c08.cpp YS__SPECIAL_COMMAND___check: switch (p->type) case 1: YS__COMMAND_MENU__make_by_table(a2, X, 3, ..)
+ys_skateboard_command_menu1	0036e4a0	unit_001d3c08.cpp YS__SPECIAL_COMMAND__make_skateboard_menu: switch (u->skate_cmd_table) case 1: YS__COMMAND_MENU__make_by_table(c, X, 3, ..)
+ys_skateboard_command_menu2	0036e4b0	unit_001d3c08.cpp YS__SPECIAL_COMMAND__make_skateboard_menu: switch (u->skate_cmd_table) case 2: YS__COMMAND_MENU__make_by_table(c, X, 3, ..)
+ys_skateboard_command_menu3	0036e4c0	unit_001d3c08.cpp YS__SPECIAL_COMMAND__make_skateboard_menu: switch (u->skate_cmd_table) case 3: YS__COMMAND_MENU__make_by_table(c, X, 3, ..)
+ys_special_command_type3_init	0036e4d0	unit_001d3c08.cpp YS__SPECIAL_COMMAND__set: if (a1 == 3) ys_special_command_table[i] = X[i] for 3 entries (menu used by case 3 of _check)
+ys_special_command_menu_type4	0036e4e0	unit_001d3c08.cpp YS__SPECIAL_COMMAND___check: switch (p->type) case 4: YS__COMMAND_MENU__make_by_table(a2, X, 2, ..)
+ys_special_command_menu_type5	0036e4e8	unit_001d3c08.cpp YS__SPECIAL_COMMAND___check: switch (p->type) case 5: YS__COMMAND_MENU__make_by_table(a2, X, 3, ..)
+ys_special_command_menu_type6	0036e4f8	unit_001d3c08.cpp YS__SPECIAL_COMMAND___check: switch (p->type) case 6: YS__COMMAND_MENU__make_by_table(a2, X, 1, ..)
+ys_special_command_menu_type7	0036e500	unit_001d3c08.cpp YS__SPECIAL_COMMAND___check: switch (p->type) case 7: YS__COMMAND_MENU__make_by_table(a2, X, 1, ..)
+ys_special_command_menu_type8	0036e508	unit_001d3c08.cpp YS__SPECIAL_COMMAND___check: switch (p->type) case 8: YS__COMMAND_MENU__make_by_table(a2, X, 1, ..)
+ys_special_command_menu_type9	0036e510	unit_001d3c08.cpp YS__SPECIAL_COMMAND___check: switch (p->type) case 9: YS__COMMAND_MENU__make_by_table(a2, X, 3, ..)
+ys_special_command_menu_type12	0036e520	unit_001d3c08.cpp YS__SPECIAL_COMMAND___check: switch (p->type) case 12: YS__COMMAND_MENU__make_by_table(a2, X, 3, ..)
 ys_ca_ship_arrive_table	0036e538	unit_001d4f40.cpp YS__CA_SHIP__ArriveArea: for i < 4 if (X[i].key == p[1]) { *r = X[i].val; func_00181178(X[i].arg) }
 ys_ca_ship_progress_table	0036e548	unit_001d4f40.cpp YS__CA_SHIP__ProgressCallback: for (i < 4) if (X[i].id == id) *func_001ba158() = X[i].val
 ys_ca_ship_area_table	0036e568	unit_001d4f40.cpp YS__CA_SHIP__lookup_area: for (i < 4) if (func_00181500(X[i].id)) for j<3 if (X[i].v[j] == b) return X[i].res
@@ -1491,13 +1517,26 @@ str_d_percent_item_stat	00374498	retail ELF / source: Tz__ItemStat__Update / Upd
 str_d_item_stat	003744a0	retail ELF / source: Tz__ItemStat__Update: YS__MESSAGE__Sprintf(.., X, n)
 str_itempic_item_imd_fmt	00374578	retail ELF string 'itempic/item-%03d.imd' at the label (string start); used as the string in unit_00292e60
 unit_load_config_table	00374590	unit_00292620.cpp Tz__UnitLoad__Init(idx): unit_load_cache_count = X[idx][0]; slot size = X[idx][1] << 11
+jm_world_sel_mark_seq_new	003746b4	Tz__JmWorldSel__Setup: if isWorldNew: func_00138c10(.., isWorldHist ? jm_world_sel_mark_seq_hist : X); retail value 174
+jm_world_sel_mark_seq_hist	003746b8	Tz__JmWorldSel__Setup: if isWorldNew: func_00138c10(.., isWorldHist ? X : jm_world_sel_mark_seq_new); retail value 175
 jm_report_help_msg_ids	00374770	unit_00295d28.cpp JmReport::DrawUpdate: a0 = X[GetIndex(GetData(jiminy_list_sel))]; DrawMessage(a0, 0)
+jm_story_mark_seq_new	00374788	Tz__JmStory__UpdateNewMark: func_00138c10(new-mark sprite, isStoryHist ? jm_story_mark_seq_hist : X); retail value 57
+jm_story_mark_seq_hist	0037478c	Tz__JmStory__UpdateNewMark: func_00138c10(new-mark sprite, isStoryHist ? X : jm_story_mark_seq_new); retail value 58
+jm_album_mark_seq_hist	003747c0	Tz__JmAlbum__Setup: spr_num(cc, isAlbumHist ? X : other); retail value 93
 str_d_jm_dic	003749e8	retail ELF / source: Tz__JmDic__CreateCharaInfo: sprintf of a number
 jm_diagram_help_msg_mode6	00374b44	unit_002a1d38.cpp jmdiagram_draw_help_mess: a = X if func_00287bc0() == 6; func_00276c50(a, 0)
 jm_diagram_help_msg_default	00374b48	unit_002a1d38.cpp jmdiagram_draw_help_mess: a = X otherwise; func_00276c50(a, 0)
 str_d_slash_d_jm_treasure	00374b90	retail ELF / source: unit_002a40c8: YS__MESSAGE__Sprintf(jm_treasure_list + 0x981c, X, ...)
+jm_battle_mark_seq_new	00374bd8	Tz__JmBattle__UpdateTopList: v = isBattleHist ? jm_battle_mark_seq_hist : X; retail value 57
+jm_battle_mark_seq_hist	00374bdc	Tz__JmBattle__UpdateTopList: v = isBattleHist ? X : jm_battle_mark_seq_new; retail value 58
 str_d_jm_synthe	00374be0	retail ELF / source: Tz__JmSynthe__CreateList: sprintf of a number
 str_d_slash_d_jm_synthe	00374be8	retail ELF / source: Tz__JmSynthe__CreateList: fmtv_00192cc0(p, X, v, m)
+jm_synthe_seq_incomplete	00374bf0	Tz__JmSynthe__CreateList: col = isSynthesisComp(i) ? jm_synthe_seq_complete : X; retail value 106
+jm_synthe_seq_complete	00374bf4	Tz__JmSynthe__CreateList: col = isSynthesisComp(i) ? X : jm_synthe_seq_incomplete; retail value 107
+jm_mini_game_mark_seq_new	00374c2c	Tz__JmMiniGame__UpdateList: else branch t = X (not isMiniGameHist); retail value 57
+jm_mini_game_mark_seq_hist	00374c30	Tz__JmMiniGame__UpdateList: if isMiniGameHist t = X else t = jm_mini_game_mark_seq_new; retail value 58
+jm_quest_mark_seq_new	00374c38	unit_002a92a0.cpp Tz__JmQuest__UpdateList: if isQuestNew: h = isQuestHist ? jm_quest_mark_seq_hist : X; retail value 57
+jm_quest_mark_seq_hist	00374c3c	unit_002a92a0.cpp Tz__JmQuest__UpdateList: if isQuestNew: h = isQuestHist ? X : jm_quest_mark_seq_new; retail value 58
 jm_puzzle_help_msg_table	00374c68	unit_002b0950.cpp Tz__JmPuzzle__UpdateHelpMess: for (i; X[i].a) if (cur == X[i].b) r = X[i].a; func_00276c50(r, 0) shows the help message
 jm_puzzle_image_help_msg_flagged	00374ca4	unit_002b0950.cpp jmpuzzle_get_image_help_msg: return X if image info flag 0x10000000
 jm_puzzle_image_help_msg_default	00374ca8	unit_002b0950.cpp jmpuzzle_get_image_help_msg: return X when neither 0x04000000 nor 0x10000000 is set
@@ -1720,6 +1759,32 @@ ys_trap_obj_moved	01c5f500	unit_00171e58.cpp YS__trap_obj_get_moved: X = obj->fi
 ys_trap_obj_wish_movement_guard	01c5f510	unit_00171e58.cpp YS__trap_obj_get_wish_movement: if (!X) { X = 1; func_002fd188(...) } guard of the function-local static
 ys_trap_obj_wish_movement	01c5f520	unit_00171e58.cpp YS__trap_obj_get_wish_movement: X = obj->field_850 (qword copy) and returned through out
 ys_player_res	01c5f530	yasui/libys/player.cpp: static PlayerRes s_res asm("D_01c5f530"); YS::PLAYER FieldInit/AreaInit point command / indication at X and lockon at X + 0xac0
+ys_action_hang_singleton	01c60050	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ys_action_hang_vtable; retail ys_action_singletons word points at X
+ys_action_blow_singleton	01c60070	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ys_action_blow_vtable; retail ys_action_singletons word points at X
+ys_action_hop_singleton	01c600c0	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ys_action_hop_vtable; retail ys_action_singletons word points at X
+ys_action_carpet_singleton	01c600d0	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ys_action_carpet_vtable; retail ys_action_singletons word points at X
+ys_action_flyjump_singleton	01c600e0	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ys_action_flyjump_vtable; retail ys_action_singletons word points at X
+ys_action_prizebox_singleton	01c600f0	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ys_action_prizebox_vtable; retail ys_action_singletons word points at X
+ys_action_glide_singleton	01c60150	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ys_action_glide_vtable; retail ys_action_singletons word points at X
+ys_action_carpetjump_singleton	01c60170	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ys_action_carpetjump_vtable; retail ys_action_singletons word points at X
+ys_action_carpetblow_singleton	01c60180	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ys_action_carpetblow_vtable; retail ys_action_singletons word points at X
+ys_action_lkdash_singleton	01c60190	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ys_action_lkdash_vtable; retail ys_action_singletons word points at X
+ys_action_lkdash_jump_singleton	01c601d0	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ys_action_lkdash_jump_vtable; retail ys_action_singletons word points at X
+ti_action_po_jump_player_singleton	01c60220	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: Ti__ACTION_PO_JUMP_PLAYER ctor(&X); destruct resets X.vt = ti_action_po_jump_player_vtable; retail ys_action_singletons[30] = X
+ti_action_po_jump_tigger_singleton	01c602c0	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ti_action_po_jump_tigger_vtable; retail ys_action_singletons word points at X
+ti_action_po_jump_roo_singleton	01c60300	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ti_action_po_jump_roo_vtable; retail ys_action_singletons word points at X
+ts_action_tt_ball_blow_singleton	01c60340	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: Ts__ACTION_TT_BALL_BLOW__ctor(&X); retail ys_action_singletons[36] = X
+ts_action_dicejump_singleton	01c603c0	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ts_action_dicejump_vtable; retail ys_action_singletons word points at X
+ts_action_diceblow_singleton	01c603d0	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ts_action_diceblow_vtable; retail ys_action_singletons word points at X
+ts_action_skateboard_singleton	01c60400	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ts_action_skateboard_vtable; retail ys_action_singletons word points at X
+ts_action_skateboardjump_singleton	01c60410	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ts_action_skateboardjump_vtable; retail ys_action_singletons word points at X
+ts_action_skateboardedge_singleton	01c60430	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ts_action_skateboardedge_vtable; retail ys_action_singletons word points at X
+ts_action_limit_peterpan_singleton	01c60440	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ts_action_limit_peterpan_vtable; retail ys_action_singletons word points at X
+ti_action_po_oarashi_tornado_s_singleton	01c60470	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ti_action_po_oarashi_tornado_s_vtable; retail ys_action_singletons word points at X
+worldmap_action_warp_singleton	01c604a0	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = worldmap_action_warp_vtable; retail ys_action_singletons word points at X
+worldmap_action_dash_singleton	01c604b0	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = worldmap_action_dash_vtable; retail ys_action_singletons word points at X
+ts_action_skateboardrideedge_singleton	01c604d0	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = ts_action_skateboardrideedge_vtable; retail ys_action_singletons word points at X
+kn_action_chickenlittle_fps_jump_singleton	01c604f0	unit_0017a8f8.cpp YS__ACTION__static_init_destruct: X.vt = kn_action_chickenlittle_fps_jump_vtable; retail ys_action_singletons word points at X
 ys_action_zero_vector_guard	01c60500	unit_0017a8f8.cpp YS__ACTION__calc_movement: "Function-local static zero vector" - if (!X) { init vector; X = 1; } (guard 0x1c60500 per the unit header)
 ys_action_zero_vector	01c60510	unit_0017a8f8.cpp YS__ACTION__calc_movement: function-local static zero vector (x = y = z = w = 0), copied to out
 friend_table	01c60528	sure: FRIEND_Get(index) returns word index of this table

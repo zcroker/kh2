@@ -85,7 +85,7 @@ struct Album { u8 pad[8]; u16 msg; u8 pad2[2]; };
 struct List { s32 count; s16 ids[1]; };
 extern List* jm_album_id_list asm("jm_album_id_list");
 void msg_dup2(void*, void*) asm("_ZNK2YS7MESSAGE3dupEPc");
-extern s32 D_003747c0 asm("D_003747c0");
+extern s32 jm_album_mark_seq_hist asm("jm_album_mark_seq_hist");
 extern s32 D_bc asm("D_003747bc");
 // Sets up the Journal photo album: builds the list of owned photos with their
 // names and places the cursor.
@@ -147,7 +147,7 @@ void Tz__JmAlbum__Setup(void) {
             it->x198 = &seq->names[i];
             Fade* cc = (Fade*)((u8*)seq + 0xa998) + i;
             if (en && Tz__JmNewInfo__isAlbumNew(*jm_info(), id))
-                spr_num(cc, Tz__JmNewInfo__isAlbumHist(*jm_info(), id) ? D_003747c0 : D_bc);
+                spr_num(cc, Tz__JmNewInfo__isAlbumHist(*jm_info(), id) ? jm_album_mark_seq_hist : D_bc);
         }
     }
     Tz__Select__SetSelectMax(jiminy_list_sel, pg);

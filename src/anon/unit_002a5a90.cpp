@@ -197,8 +197,8 @@ extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern u8* jm_battle_work asm("jm_battle_work");
 extern u32 D_00374ba8 asm("D_00374ba8");
-extern s32 D_00374bd8 asm("D_00374bd8");
-extern s32 D_00374bdc asm("D_00374bdc");
+extern s32 jm_battle_mark_seq_new asm("jm_battle_mark_seq_new");
+extern s32 jm_battle_mark_seq_hist asm("jm_battle_mark_seq_hist");
 // Refreshes the top list of the Journal battle report page: fills each row's text and
 // values from the battle records and moves the scroll bar.
 /*TARGET 002a5df0*/
@@ -233,7 +233,7 @@ void Tz__JmBattle__UpdateTopList(void) {
         s32 len = func_00192b30(YS__MESSAGE__Sprintf(((W2408Name*)(jm_battle_work + 0x1f))[k].c, &D_00374ba8, v));
         func_00192c90(YS__MESSAGE__Get(19206), &((W2408Name*)(jm_battle_work + 0x1f))[k].c[len]);
         if (ok && Tz__JmNewInfo__isBattleNew(((s8*)jm_battle_work)[i + 6])) {
-            v = Tz__JmNewInfo__isBattleHist(((s8*)jm_battle_work)[i + 6]) ? D_00374bdc : D_00374bd8;
+            v = Tz__JmNewInfo__isBattleHist(((s8*)jm_battle_work)[i + 6]) ? jm_battle_mark_seq_hist : jm_battle_mark_seq_new;
             func_00138c10(w + k * 408 + 0xa998, v);
         }
         k++;
@@ -867,8 +867,8 @@ extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_layout asm("jiminy_layout");
-extern s32 D_00374bf0 asm("D_00374bf0");
-extern s32 D_00374bf4 asm("D_00374bf4");
+extern s32 jm_synthe_seq_incomplete asm("jm_synthe_seq_incomplete");
+extern s32 jm_synthe_seq_complete asm("jm_synthe_seq_complete");
 extern u16 D_00374bf8[] asm("D_00374bf8");
 extern u16 D_00374c00[] asm("D_00374c00");
 extern char str_d_jm_synthe[] asm("str_d_jm_synthe");
@@ -913,7 +913,7 @@ void Tz__JmSynthe__CreateList(void)
         else en = b;
         if (en || full) {
             o = Tb() + row * 872;
-            s32 col = Tz__JmComplete__isSynthesisComp(i) ? D_00374bf4 : D_00374bf0;
+            s32 col = Tz__JmComplete__isSynthesisComp(i) ? jm_synthe_seq_complete : jm_synthe_seq_incomplete;
             u8* q = o + 24;
             func_0028d980(o, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, col, -1, -1, 0);
             cr = func_0023aa78(q);

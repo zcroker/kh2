@@ -3248,9 +3248,9 @@ void dk__Fade__update(W14aaa8* p) asm("_Z16dk__Fade__updatejjjj");
 
 // --------------------
 s32 func_00155d80_r(u8*) asm("func_00155d80");
-extern s32 D_0034a8f0[];
-extern s32 D_0034a8a0[];
-extern s32 D_0034a8c8[];
+extern s32 dk_gauge_drive_counter_form2[];
+extern s32 dk_gauge_drive_counter_form3[];
+extern s32 dk_gauge_drive_counter_default[];
 // 00155e30: moved to src/anon/unit_00153ea0.cpp
 s32 dk__GAUGE_PLAYER__getDriveCounter(u8* p);
 

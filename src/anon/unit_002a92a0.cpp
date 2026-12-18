@@ -180,8 +180,8 @@ extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern W1610Slot *jm_quest_work_buffers asm("jm_quest_work_buffers");
 extern W1610Lst *jm_quest_work asm("jm_quest_work");
-extern s32 D_00374c38 asm("D_00374c38");
-extern s32 D_00374c3c asm("D_00374c3c");
+extern s32 jm_quest_mark_seq_new asm("jm_quest_mark_seq_new");
+extern s32 jm_quest_mark_seq_hist asm("jm_quest_mark_seq_hist");
 W1610Base *func_002766d0(void) asm("_ZN2Tz6Jiminy9GetSeqTblEv");
 s32 func_0028b038(s32) asm("_ZN2Tz6Select12GetSelectTopEv");
 void Tz__ScrollBar__SetPos(s32, s32) asm("Tz__ScrollBar__SetPos");
@@ -287,11 +287,11 @@ void Tz__JmQuest__UpdateList(void)
       {
         if (Tz__JmNewInfo__isQuestHist(jm_quest_work->e[idx + i].b))
         {
-          h = D_00374c3c;
+          h = jm_quest_mark_seq_hist;
         }
         else
         {
-          h = D_00374c38;
+          h = jm_quest_mark_seq_new;
         }
         func_00138c10(base->lay[i], h);
       }

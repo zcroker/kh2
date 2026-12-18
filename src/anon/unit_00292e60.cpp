@@ -1394,8 +1394,8 @@ extern u16 D150h asm("D_0035f150");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s32 D_003746b4 asm("D_003746b4");
-extern s32 D_003746b8 asm("D_003746b8");
+extern s32 jm_world_sel_mark_seq_new asm("jm_world_sel_mark_seq_new");
+extern s32 jm_world_sel_mark_seq_hist asm("jm_world_sel_mark_seq_hist");
 struct Sub208 { u8 pad[184]; s32 flags; };
 struct E408 { u8 pad[24]; Sub208 sub; u8 pad2[408 - 212]; };
 struct B408 { u8 pad[30360]; E408 e[64]; };
@@ -1463,7 +1463,7 @@ void Tz__JmWorldSel__Setup(void)
                     func_00138c10(func_002891b8(jiminy_list_sel, cnt), 173);
                     ((DkSprite*)func_002891b8(jiminy_list_sel, cnt))->sq_num = -1;
                     if (r) {
-                        if (Tz__JmNewInfo__isWorldNew(c)) func_00138c10((u8*)&bb->e[cnt + 32], Tz__JmNewInfo__isWorldHist(c) ? D_003746b8 : D_003746b4);
+                        if (Tz__JmNewInfo__isWorldNew(c)) func_00138c10((u8*)&bb->e[cnt + 32], Tz__JmNewInfo__isWorldHist(c) ? jm_world_sel_mark_seq_hist : jm_world_sel_mark_seq_new);
                         if (Tz__JmComplete__isWorldComp(c)) func_00138c10((u8*)&bb->e[cnt], 176);
                     }
                     cnt++;

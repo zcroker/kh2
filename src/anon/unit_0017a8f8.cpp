@@ -171,28 +171,28 @@ extern void* D_0034eb00[];
 extern void* D_0034eb30[];
 extern void* D_0034eb60[];
 extern void* D_0034eb90[];
-extern void* D_003502a8[];
-extern void* D_00350480[];
+extern void* ys_action_hang_vtable[];
+extern void* ys_action_blow_vtable[];
 extern void* D_003504b0[];
 extern void* D_003506c0[];
 extern void* D_003506f0[];
 extern void* D_00350720[];
-extern void* D_00350fb0[];
+extern void* ys_action_hop_vtable[];
 extern void* D_00350fe0[];
-extern void* D_00351010[];
-extern void* D_00351040[];
-extern void* D_00351190[];
+extern void* ys_action_carpetjump_vtable[];
+extern void* ys_action_carpet_vtable[];
+extern void* ys_action_flyjump_vtable[];
 extern void* D_00351288[];
-extern void* D_003512b8[];
+extern void* ys_action_prizebox_vtable[];
 extern void* D_00351348[];
 extern void* D_00351378[];
 extern void* D_003514f0[];
 extern void* D_00351520[];
-extern void* D_00351550[];
-extern void* D_00351ed8[];
-extern void* D_00351f08[];
+extern void* ys_action_glide_vtable[];
+extern void* ys_action_carpetblow_vtable[];
+extern void* ys_action_lkdash_vtable[];
 extern void* D_00351f40[];
-extern void* D_003521a8[];
+extern void* ys_action_lkdash_jump_vtable[];
 extern void* D_00352330[];
 extern void* D_00352610[];
 extern void* D_00352640[];
@@ -234,41 +234,41 @@ extern void* kn_action_chickenlittle_fps_jump_vtable[];
 extern void* D_00363a18[];
 extern Cmd D_01c60030;
 extern Cmd D_01c60040;
-extern Cmd D_01c60050;
+extern Cmd ys_action_hang_singleton;
 extern Cmd D_01c60060;
-extern Cmd D_01c60070;
+extern Cmd ys_action_blow_singleton;
 extern Cmd D_01c60080;
 extern Cmd D_01c60090;
 extern Cmd D_01c600a0;
 extern Cmd D_01c600b0;
-extern Cmd D_01c600c0;
-extern Cmd D_01c600d0;
-extern Cmd D_01c600e0;
-extern Cmd D_01c600f0;
+extern Cmd ys_action_hop_singleton;
+extern Cmd ys_action_carpet_singleton;
+extern Cmd ys_action_flyjump_singleton;
+extern Cmd ys_action_prizebox_singleton;
 extern Cmd D_01c60100;
 extern Cmd D_01c60110;
 extern Cmd D_01c60120;
 extern Cmd D_01c60130;
 extern Cmd D_01c60140;
-extern Cmd D_01c60150;
+extern Cmd ys_action_glide_singleton;
 extern Cmd D_01c60160;
-extern Cmd D_01c60170;
-extern Cmd D_01c60180;
-extern Cmd D_01c60190;
+extern Cmd ys_action_carpetjump_singleton;
+extern Cmd ys_action_carpetblow_singleton;
+extern Cmd ys_action_lkdash_singleton;
 extern Cmd D_01c601a0;
 extern Cmd D_01c601b0;
 extern Cmd D_01c601c0;
-extern Cmd D_01c601d0;
+extern Cmd ys_action_lkdash_jump_singleton;
 extern Cmd D_01c601e0;
 extern Cmd D_01c601f0;
 extern Cmd D_01c60200;
 extern Cmd D_01c60210;
-extern Big D_01c60220;
+extern Big ti_action_po_jump_player_singleton;
 extern Cmd D_01c602a0;
 extern Cmd D_01c602b0;
-extern Big D_01c602c0;
-extern Big D_01c60300;
-extern Big D_01c60340;
+extern Big ti_action_po_jump_tigger_singleton;
+extern Big ti_action_po_jump_roo_singleton;
+extern Big ts_action_tt_ball_blow_singleton;
 extern Cmd D_01c60350;
 extern Cmd D_01c60360;
 extern Cmd D_01c60370;
@@ -276,26 +276,26 @@ extern Cmd D_01c60380;
 extern Cmd D_01c60390;
 extern Cmd D_01c603a0;
 extern Cmd D_01c603b0;
-extern Cmd D_01c603c0;
-extern Cmd D_01c603d0;
+extern Cmd ts_action_dicejump_singleton;
+extern Cmd ts_action_diceblow_singleton;
 extern Cmd D_01c603e0;
 extern Cmd D_01c603f0;
-extern Cmd D_01c60400;
-extern Cmd D_01c60410;
+extern Cmd ts_action_skateboard_singleton;
+extern Cmd ts_action_skateboardjump_singleton;
 extern Cmd D_01c60420;
-extern Cmd D_01c60430;
-extern Cmd D_01c60440;
+extern Cmd ts_action_skateboardedge_singleton;
+extern Cmd ts_action_limit_peterpan_singleton;
 extern Cmd D_01c60450;
 extern Cmd D_01c60460;
-extern Cmd D_01c60470;
+extern Cmd ti_action_po_oarashi_tornado_s_singleton;
 extern Cmd D_01c60480;
 extern Cmd D_01c60490;
-extern Cmd D_01c604a0;
-extern Cmd D_01c604b0;
+extern Cmd worldmap_action_warp_singleton;
+extern Cmd worldmap_action_dash_singleton;
 extern Cmd D_01c604c0;
-extern Cmd D_01c604d0;
+extern Cmd ts_action_skateboardrideedge_singleton;
 extern Cmd D_01c604e0;
-extern Cmd D_01c604f0;
+extern Cmd kn_action_chickenlittle_fps_jump_singleton;
 
 static inline void cmd_set(Cmd* o, void** vt, u32 id, u32 fl) { *(u32*)&o->vt = (u32)vt; o->id = (CmdId)id; o->f.v = fl; }
 static inline void cmd_def(Cmd* o, void** vt, u32 id) { o->id = (CmdId)id; o->f.v = 0x100; *(u32*)&o->vt = (u32)vt; }
@@ -310,12 +310,12 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
     NoTail keep;
     if (prio == 0xffff && init == 1) cmd_set(&D_01c60030, D_0034eb60, 0, 0x180);
     if (prio == 0xffff && init == 1) cmd_set(&D_01c60040, D_0034eb90, 1, 0x181);
-    if (prio == 0xffff && init == 1) cmd_set(&D_01c60050, D_003502a8, 2, 0x105);
+    if (prio == 0xffff && init == 1) cmd_set(&ys_action_hang_singleton, ys_action_hang_vtable, 2, 0x105);
     if (prio == 0xffff && init == 1) cmd_def(&D_01c60060, D_0034eb30, 3);
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c60070, 4);
-        *(u32*)&D_01c60070.vt = (u32)D_00350480;
-        D_01c60070.f.v |= 0x1c1;
+        cmd_base(&ys_action_blow_singleton, 4);
+        *(u32*)&ys_action_blow_singleton.vt = (u32)ys_action_blow_vtable;
+        ys_action_blow_singleton.f.v |= 0x1c1;
     }
     if (prio == 0xffff && init == 1) cmd_set(&D_01c60080, D_003504b0, 5, 0x102);
     if (prio == 0xffff && init == 1) cmd_def(&D_01c60090, D_003506c0, 6);
@@ -330,24 +330,24 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         D_01c600b0.f.v |= 0x142;
     }
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c600c0, 9);
-        *(u32*)&D_01c600c0.vt = (u32)D_00350fb0;
-        D_01c600c0.f.v |= 0x101;
+        cmd_base(&ys_action_hop_singleton, 9);
+        *(u32*)&ys_action_hop_singleton.vt = (u32)ys_action_hop_vtable;
+        ys_action_hop_singleton.f.v |= 0x101;
     }
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c600d0, 10);
-        *(u32*)&D_01c600d0.vt = (u32)D_00351040;
-        D_01c600d0.f.v |= 0x4012a;
+        cmd_base(&ys_action_carpet_singleton, 10);
+        *(u32*)&ys_action_carpet_singleton.vt = (u32)ys_action_carpet_vtable;
+        ys_action_carpet_singleton.f.v |= 0x4012a;
     }
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c600e0, 11);
-        *(u32*)&D_01c600e0.vt = (u32)D_00351190;
-        D_01c600e0.f.v |= 0x103;
+        cmd_base(&ys_action_flyjump_singleton, 11);
+        *(u32*)&ys_action_flyjump_singleton.vt = (u32)ys_action_flyjump_vtable;
+        ys_action_flyjump_singleton.f.v |= 0x103;
     }
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c600f0, 12);
-        *(u32*)&D_01c600f0.vt = (u32)D_003512b8;
-        D_01c600f0.f.v |= 0x101;
+        cmd_base(&ys_action_prizebox_singleton, 12);
+        *(u32*)&ys_action_prizebox_singleton.vt = (u32)ys_action_prizebox_vtable;
+        ys_action_prizebox_singleton.f.v |= 0x101;
     }
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c60100, 13);
@@ -375,9 +375,9 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         D_01c60140.f.v |= 0x4101;
     }
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c60150, 18);
-        *(u32*)&D_01c60150.vt = (u32)D_00351550;
-        D_01c60150.f.v |= 0x4101;
+        cmd_base(&ys_action_glide_singleton, 18);
+        *(u32*)&ys_action_glide_singleton.vt = (u32)ys_action_glide_vtable;
+        ys_action_glide_singleton.f.v |= 0x4101;
     }
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c60160, 19);
@@ -385,19 +385,19 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         D_01c60160.f.v |= 0x902;
     }
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c60170, 20);
-        *(u32*)&D_01c60170.vt = (u32)D_00351010;
-        D_01c60170.f.v |= 0x40123;
+        cmd_base(&ys_action_carpetjump_singleton, 20);
+        *(u32*)&ys_action_carpetjump_singleton.vt = (u32)ys_action_carpetjump_vtable;
+        ys_action_carpetjump_singleton.f.v |= 0x40123;
     }
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c60180, 21);
-        *(u32*)&D_01c60180.vt = (u32)D_00351ed8;
-        D_01c60180.f.v |= 0x16b;
+        cmd_base(&ys_action_carpetblow_singleton, 21);
+        *(u32*)&ys_action_carpetblow_singleton.vt = (u32)ys_action_carpetblow_vtable;
+        ys_action_carpetblow_singleton.f.v |= 0x16b;
     }
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c60190, 22);
-        *(u32*)&D_01c60190.vt = (u32)D_00351f08;
-        D_01c60190.f.v |= 0x100;
+        cmd_base(&ys_action_lkdash_singleton, 22);
+        *(u32*)&ys_action_lkdash_singleton.vt = (u32)ys_action_lkdash_vtable;
+        ys_action_lkdash_singleton.f.v |= 0x100;
     }
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c601a0, 23);
@@ -416,9 +416,9 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         D_01c601c0.f.v |= 0x102;
     }
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c601d0, 26);
-        *(u32*)&D_01c601d0.vt = (u32)D_003521a8;
-        D_01c601d0.f.v |= 0x101;
+        cmd_base(&ys_action_lkdash_jump_singleton, 26);
+        *(u32*)&ys_action_lkdash_jump_singleton.vt = (u32)ys_action_lkdash_jump_vtable;
+        ys_action_lkdash_jump_singleton.f.v |= 0x101;
     }
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c601e0, 31);
@@ -440,7 +440,7 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         *(u32*)&D_01c60210.vt = (u32)D_00352610;
         D_01c60210.f.v |= 0x18a;
     }
-    if (prio == 0xffff && init == 1) Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER_2(&D_01c60220);
+    if (prio == 0xffff && init == 1) Ti__ACTION_PO_JUMP_PLAYER__ACTION_PO_JUMP_PLAYER_2(&ti_action_po_jump_player_singleton);
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c602a0, 32);
         *(u32*)&D_01c602a0.vt = (u32)D_00363958;
@@ -452,14 +452,14 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         D_01c602b0.f.v |= 0x542;
     }
     if (prio == 0xffff && init == 1) {
-        obj_init_with_floats(&D_01c602c0, 100.0f, 0.0f);
-        D_01c602c0.vt = ti_action_po_jump_tigger_vtable;
+        obj_init_with_floats(&ti_action_po_jump_tigger_singleton, 100.0f, 0.0f);
+        ti_action_po_jump_tigger_singleton.vt = ti_action_po_jump_tigger_vtable;
     }
     if (prio == 0xffff && init == 1) {
-        obj_init_with_floats(&D_01c60300, -100.0f, 0.0f);
-        D_01c60300.vt = ti_action_po_jump_roo_vtable;
+        obj_init_with_floats(&ti_action_po_jump_roo_singleton, -100.0f, 0.0f);
+        ti_action_po_jump_roo_singleton.vt = ti_action_po_jump_roo_vtable;
     }
-    if (prio == 0xffff && init == 1) Ts__ACTION_TT_BALL_BLOW__ctor(&D_01c60340);
+    if (prio == 0xffff && init == 1) Ts__ACTION_TT_BALL_BLOW__ctor(&ts_action_tt_ball_blow_singleton);
     if (prio == 0xffff && init == 1) cmd_set(&D_01c60350, D_00362548, 37, 0x102);
     if (prio == 0xffff && init == 1) cmd_set(&D_01c60360, D_003624b8, 38, 0x102);
     if (prio == 0xffff && init == 1) {
@@ -488,14 +488,14 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         D_01c603b0.f.v |= 0x1900;
     }
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c603c0, 44);
-        *(u32*)&D_01c603c0.vt = (u32)ts_action_dicejump_vtable;
-        D_01c603c0.f.v |= 0x1901;
+        cmd_base(&ts_action_dicejump_singleton, 44);
+        *(u32*)&ts_action_dicejump_singleton.vt = (u32)ts_action_dicejump_vtable;
+        ts_action_dicejump_singleton.f.v |= 0x1901;
     }
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c603d0, 45);
-        *(u32*)&D_01c603d0.vt = (u32)ts_action_diceblow_vtable;
-        D_01c603d0.f.v |= 0x1941;
+        cmd_base(&ts_action_diceblow_singleton, 45);
+        *(u32*)&ts_action_diceblow_singleton.vt = (u32)ts_action_diceblow_vtable;
+        ts_action_diceblow_singleton.f.v |= 0x1941;
     }
     if (prio == 0xffff && init == 1) cmd_set(&D_01c603e0, D_00363510, 46, 0x902);
     if (prio == 0xffff && init == 1) {
@@ -503,22 +503,22 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         *(u32*)&D_01c603f0.vt = (u32)D_00361950;
         D_01c603f0.f.v |= 0x900;
     }
-    if (prio == 0xffff && init == 1) cmd_def(&D_01c60400, ts_action_skateboard_vtable, 48);
+    if (prio == 0xffff && init == 1) cmd_def(&ts_action_skateboard_singleton, ts_action_skateboard_vtable, 48);
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c60410, 49);
-        *(u32*)&D_01c60410.vt = (u32)ts_action_skateboardjump_vtable;
-        D_01c60410.f.v |= 0x101;
+        cmd_base(&ts_action_skateboardjump_singleton, 49);
+        *(u32*)&ts_action_skateboardjump_singleton.vt = (u32)ts_action_skateboardjump_vtable;
+        ts_action_skateboardjump_singleton.f.v |= 0x101;
     }
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c60420, 50);
         *(u32*)&D_01c60420.vt = (u32)D_003636f0;
         D_01c60420.f.v |= 0x10a;
     }
-    if (prio == 0xffff && init == 1) cmd_set(&D_01c60430, ts_action_skateboardedge_vtable, 51, 0x101);
+    if (prio == 0xffff && init == 1) cmd_set(&ts_action_skateboardedge_singleton, ts_action_skateboardedge_vtable, 51, 0x101);
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c60440, 52);
-        *(u32*)&D_01c60440.vt = (u32)ts_action_limit_peterpan_vtable;
-        D_01c60440.f.v |= 0x10a;
+        cmd_base(&ts_action_limit_peterpan_singleton, 52);
+        *(u32*)&ts_action_limit_peterpan_singleton.vt = (u32)ts_action_limit_peterpan_vtable;
+        ts_action_limit_peterpan_singleton.f.v |= 0x10a;
     }
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c60450, 53);
@@ -531,7 +531,7 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         *(u32*)&D_01c60460.vt = (u32)D_00362ef0;
         D_01c60460.f.v |= 0x102;
     }
-    if (prio == 0xffff && init == 1) cmd_set(&D_01c60470, ti_action_po_oarashi_tornado_s_vtable, 55, 0x102);
+    if (prio == 0xffff && init == 1) cmd_set(&ti_action_po_oarashi_tornado_s_singleton, ti_action_po_oarashi_tornado_s_vtable, 55, 0x102);
     if (prio == 0xffff && init == 1) cmd_set(&D_01c60480, D_003624e8, 56, 0x102);
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c60490, 57);
@@ -539,40 +539,40 @@ void wt17aad0(u32 init, u32 prio, u32, u32)
         D_01c60490.f.v |= 0x10a;
     }
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c604a0, 58);
-        *(u32*)&D_01c604a0.vt = (u32)worldmap_action_warp_vtable;
-        D_01c604a0.f.v |= 0x902;
-        D_01c604a0.f.v &= ~0x100;
+        cmd_base(&worldmap_action_warp_singleton, 58);
+        *(u32*)&worldmap_action_warp_singleton.vt = (u32)worldmap_action_warp_vtable;
+        worldmap_action_warp_singleton.f.v |= 0x902;
+        worldmap_action_warp_singleton.f.v &= ~0x100;
     }
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c604b0, 59);
-        *(u32*)&D_01c604b0.vt = (u32)worldmap_action_dash_vtable;
-        D_01c604b0.f.v |= 0x8900;
+        cmd_base(&worldmap_action_dash_singleton, 59);
+        *(u32*)&worldmap_action_dash_singleton.vt = (u32)worldmap_action_dash_vtable;
+        worldmap_action_dash_singleton.f.v |= 0x8900;
     }
     if (prio == 0xffff && init == 1) cmd_set(&D_01c604c0, D_003639b8, 60, 0x900);
-    if (prio == 0xffff && init == 1) cmd_set(&D_01c604d0, ts_action_skateboardrideedge_vtable, 61, 0x2101);
+    if (prio == 0xffff && init == 1) cmd_set(&ts_action_skateboardrideedge_singleton, ts_action_skateboardrideedge_vtable, 61, 0x2101);
     if (prio == 0xffff && init == 1) {
         cmd_base(&D_01c604e0, 62);
         *(u32*)&D_01c604e0.vt = (u32)D_00363a18;
         D_01c604e0.f.v |= 0x900;
     }
     if (prio == 0xffff && init == 1) {
-        cmd_base(&D_01c604f0, 63);
-        *(u32*)&D_01c604f0.vt = (u32)kn_action_chickenlittle_fps_jump_vtable;
-        D_01c604f0.f.v |= 0x901;
+        cmd_base(&kn_action_chickenlittle_fps_jump_singleton, 63);
+        *(u32*)&kn_action_chickenlittle_fps_jump_singleton.vt = (u32)kn_action_chickenlittle_fps_jump_vtable;
+        kn_action_chickenlittle_fps_jump_singleton.f.v |= 0x901;
     }
-    if (prio == 0xffff && init == 0) D_01c60340.vt = D_00363410;
+    if (prio == 0xffff && init == 0) ts_action_tt_ball_blow_singleton.vt = D_00363410;
     if (prio == 0xffff && init == 0) {
-        D_01c60300.vt = ti_action_po_jump_roo_vtable;
-        set_vtbl_362d20(&D_01c60300);
-    }
-    if (prio == 0xffff && init == 0) {
-        D_01c602c0.vt = ti_action_po_jump_tigger_vtable;
-        set_vtbl_362d20(&D_01c602c0);
+        ti_action_po_jump_roo_singleton.vt = ti_action_po_jump_roo_vtable;
+        set_vtbl_362d20(&ti_action_po_jump_roo_singleton);
     }
     if (prio == 0xffff && init == 0) {
-        D_01c60220.vt = ti_action_po_jump_player_vtable;
-        set_vtbl_362d20(&D_01c60220);
+        ti_action_po_jump_tigger_singleton.vt = ti_action_po_jump_tigger_vtable;
+        set_vtbl_362d20(&ti_action_po_jump_tigger_singleton);
+    }
+    if (prio == 0xffff && init == 0) {
+        ti_action_po_jump_player_singleton.vt = ti_action_po_jump_player_vtable;
+        set_vtbl_362d20(&ti_action_po_jump_player_singleton);
     }
 }
 
