@@ -94,31 +94,25 @@ void ryj__EFFECT_DATA__Setup(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001dc140 from src/anon/batch_w3727.cpp
 namespace n001dc140 {
 struct WHdr_w3727 { u8 pad[12]; s32 count; };
+typedef WHdr_w3727 H;
 void dpd_shift(u32, s32) asm("dpd_shift");
-void ryj__EFFECT_DATA__Shift(u32* a0, u32 a1, u32 a2, u32 a3) asm("_Z23ryj__EFFECT_DATA__Shiftjjjj");
-void ryj__EFFECT_DATA__Shift(u32* a0, u32 a1, u32 a2, u32 a3) {
-    s32 d = (u32)a0 - a1;
-    WHdr_w3727* h = (WHdr_w3727*)a0;
-    register u32 base0 asm("$12") = (u32)a0;
-    asm("" : "+r"(base0));
-    s32 i = 0;
-    if (((WHdr_w3727*)a0)->count > 0) {
-        a0 += 4;
-        register u32* p asm("$13") = a0;
-        do {
-            if (*p) *p += d;
-            p += 8;
-            i++;
-        } while (i < h->count);
-        asm("" : "+r"(p));
-        a0 = p;
-    } else {
-        a0 += 4;
+// The delta goes back into a0 and the cursor p starts as a plain copy of a0 (stepped past the
+// header later); that gives retail's loop-1 cursor copy (t5) without pins or barriers.
+void ryj__EFFECT_DATA__Shift(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23ryj__EFFECT_DATA__Shiftjjjj");
+void ryj__EFFECT_DATA__Shift(u32 a0, u32 a1, u32 a2, u32 a3) {
+    u32 base = a0;
+    H* h = (H*)a0;
+    u32* p = (u32*)a0;
+    s32 d = a0 - a1;
+    p += 4;
+    a0 = d;
+    s32 i;
+    for (i = 0; i < h->count; i++) {
+        if (*p) *p += a0;
+        p += 8;
     }
-    s32 n = *a0++;
-    u32 base = base0;
-    asm("" : "+r"(base));
-    for (i = 0; i < n; i++) dpd_shift(*a0++ + base, d);
+    s32 n = *p++;
+    for (i = 0; i < n; i++) dpd_shift(*p++ + base, a0);
 }
 }  // namespace n001dc140
 
