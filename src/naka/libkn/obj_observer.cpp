@@ -94,6 +94,8 @@ void ObjObserver::update() {
     entryNum = n;
 }
 
+// Object observer: adds an object (making room in the full 32-entry list by dropping the
+// oldest).
 void ObjObserver::addEntry(u32 obj) {
     removeEntry(obj);
     s32 n = entryNum;

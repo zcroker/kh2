@@ -40,6 +40,7 @@ namespace n001614a8 {
 
 void func_00144450(void*) asm("func_00144450");
 void fmatrix_identity_thunk(void*) asm("fmatrix_identity_thunk");
+// Motion constructor copy: stores the owner and clears the animation, time and matrix.
 /*TARGET 001614e8*/
 void func_001614a8(u8* p, u32 v) asm("func_001614a8");
 void func_001614a8(u8* p, u32 v) {
@@ -60,6 +61,7 @@ namespace n001614e8 {
 
 void func_00144450(void*) asm("func_00144450");
 void fmatrix_identity_thunk(void*) asm("fmatrix_identity_thunk");
+// Motion constructor: stores the owner and clears the animation, time and matrix.
 /*TARGET 001614e8*/
 void dk__Motion__Motion(u8* p, u32 v) asm("dk__Motion__Motion");
 void dk__Motion__Motion(u8* p, u32 v) {
@@ -289,6 +291,8 @@ struct Blk64 {
 };
 struct VObj6 { s32 (**vt)(VObj6*, Blk64*); };
 void fmatrix_identity_thunk(Blk64*) asm("fmatrix_identity_thunk");
+// Motion: gets the current animation matrix, or identity when it has none or the call
+// fails.
 /*TARGET 001616f0*/
 void dk__Motion__get_anim_matrix(Blk64* p) asm("dk__Motion__get_anim_matrix");
 void dk__Motion__get_anim_matrix(Blk64* p) {
@@ -1246,6 +1250,7 @@ void f(u32 a0, u32 a1) {
 
 // 00162a20 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00162a20 {
+// Copies two 3D vectors into two 4D vectors.
 /*TARGET 00162a20*/
 void vec3pair_to_vec4pair(u32 a0, u32 a1) asm("_Z20vec3pair_to_vec4pairjj");
 void vec3pair_to_vec4pair(u32 a0, u32 a1) {
@@ -1283,6 +1288,8 @@ namespace n00162a88 {
 struct V4w1672 { f32 v[4]; } __attribute__((aligned(16)));
 void vec3pair_to_vec4pair(V4w1672*) asm("vec3pair_to_vec4pair");
 void dk__Aabbox__getCenter(u32, u8*) asm("dk__Aabbox__getCenter");
+// Builds a bounding sphere from an axis-aligned box: radius is half the box diagonal,
+// centre is the box centre.
 /*TARGET 00162a88*/
 void sphere_from_aabbox(u8* p, u32 b) asm("sphere_from_aabbox");
 void sphere_from_aabbox(u8* p, u32 b) {

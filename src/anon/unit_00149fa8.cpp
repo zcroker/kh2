@@ -70,6 +70,7 @@ u8* func_00103070(void) asm("func_00103070");
 struct FieldV { u8 pad_0[0xfc]; u32 f_fc; };
 struct TitleTaskV { u32 f_0; u8 f_4; };
 static inline bool ready_14a0a0() { return ((FieldV*)func_0014aba8())->f_fc == 4; }
+// Title task: waits for the fade and loading, then starts the title screen.
 void dk__Field__execTitle_task(u8* p) asm("dk__Field__execTitle_task");
 void dk__Field__execTitle_task(u8* p) {
     if (((TitleTaskV*)p)->f_4 == 0) {

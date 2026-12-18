@@ -415,6 +415,8 @@ struct Buf1b2 { u32 n; u32 f4; u32 f8; u32 fc; f32 f10; void* data; void* next; 
 struct List1b2 { void* head; void* tail; };
 extern List1b2 ys_path_buffer_list asm("ys_path_buffer_list");
 void* func_001050d8(u32) asm("func_001050d8");
+// Path buffer constructor: allocates room for `n` points and adds the buffer to the
+// global list.
 void path_buffer_ctor(Buf1b2* p, u32 n) asm("path_buffer_ctor");
 void path_buffer_ctor(Buf1b2* p, u32 n) {
     p->f4 = 0;

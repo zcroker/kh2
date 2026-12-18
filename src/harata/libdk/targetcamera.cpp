@@ -207,6 +207,8 @@ s32 targetcamera_set_yaw_offset_from_clip(TcCam*, u32 clip) {
     return 1;
 }
 
+// Target camera: moves the camera height up or down with the pitch inputs, inside its
+// limits.
 void targetcamera_pad_control(TcCam* b, TcPad* in, f32 dt) {
     if (cameraconfig_is_pitch_inc(in)) {
         dk_target_camera_height = b->f72 -= in->speed * 8.0f * dt;
@@ -340,6 +342,8 @@ void dk::TargetCamera::checkEyeCollision(TcCam* c) {
     c->eye = saved;
 }
 
+// Target camera update: keeps the player and target in view, takes pad input and checks
+// the eye collision.
 void dk::TargetCamera::update(TcCam* c) {
     u8 buf[16];
     YS__TARGET__get_camera_collision_pos(buf, &dk_target_camera_lock_target);
@@ -376,6 +380,8 @@ void TargetCamera::change(YS::TARGET* t) {
 
 }  // namespace dk
 
+// Target camera: turns it off and switches back to the normal camera when that is the
+// current mode.
 void dk::TargetCamera::destroy(void) {
     u8* o = func_00140df0();
     o[59] = 0;

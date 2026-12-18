@@ -269,6 +269,7 @@ struct w1736_S1 { u8 pad[0x1c]; s32 x1c; };
 struct w1736_S2 { u8 pad[0x26]; union { u16 h26; u8 b; }; };
 struct w1736_E { s32 x30; f32 f34; };
 struct w1736_S0 { u8 pad[0x30]; w1736_E e[4]; };
+// Attack check: records a hit in the first free of four slots, with its hit interval.
 void YS__ATTACK_CHECK__hit_interval_attack(w1736_S0* a, w1736_S1* b, w1736_S2* c) asm("YS__ATTACK_CHECK__hit_interval_attack");
 void YS__ATTACK_CHECK__hit_interval_attack(w1736_S0* a, w1736_S1* b, w1736_S2* c) {
     for (s32 i = 0; i < 4; i++) {
@@ -340,6 +341,7 @@ void unit_001bff88__static_init_destruct(u32, u32, u32, u32) asm("_Z35unit_001bf
 extern u32 D_01d49328[8] asm("D_01d49328");
 struct S1d49350 { u32 a, b; };
 extern S1d49350 ys_attack_check_list asm("ys_attack_check_list");
+// Clears the attack check slots and list at startup.
 void unit_001bff88__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {
         u32* p = D_01d49328;

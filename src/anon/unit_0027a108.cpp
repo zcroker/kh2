@@ -64,6 +64,7 @@ u32 func_0028acc8(...) asm("func_0028acc8");
 // 0x00262118: definition moved into src/anon/unit_0025f6b8.cpp
 
 extern "C" u32 cmtop_any_obj_exists(...) asm("cmtop_any_obj_exists");
+// Ability menu: returns true while the top menu objects or the list are still busy.
 /*TARGET 0027a1c8*/
 u32 Tz__CmAbility__isExistSelList() asm("_Z29Tz__CmAbility__isExistSelListv");
 u32 Tz__CmAbility__isExistSelList() {

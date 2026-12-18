@@ -118,6 +118,7 @@ s32 kn__Vif1__getUsedSize(void) asm("kn__Vif1__getUsedSize");
 void kn__Vif1__endAndFlip(void) asm("kn__Vif1__endAndFlip");
 void draw_reset_bound_texture(void) asm("draw_reset_bound_texture");
 void to_109450_zero(void) asm("to_109450_zero");
+// VU1 draw: sends or measures the packet, flips buffers and resets draw state.
 s32 kn__VU1Draw__kick(int a) asm("kn__VU1Draw__kick");
 s32 kn__VU1Draw__kick(int a) {
     s32 r;

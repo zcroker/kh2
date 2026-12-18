@@ -35,6 +35,8 @@ void YS__WEAPON__locus(u8*) asm("YS__WEAPON__locus");
 struct Flags72 { u16 lo : 7; u16 b7 : 1; u16 hi : 8; };
 static inline u8 B7(u8* p) { return ((Flags72*)p)->b7; }
 
+// Weapon leave: detaches it from its owner, unsyncs its motion and clears the owner's
+// weapon slot.
 void func_001855e0(u8* o) asm("func_001855e0");
 void func_001855e0(u8* o) {
     u8* m = o + 320;
@@ -224,6 +226,7 @@ namespace r9 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 _ZN2YS3OBJ9is_attachEv(...) asm("_ZN2YS3OBJ9is_attachEv");
 
+// Weapon: returns 1 unless it has a motion but is not attached.
 u32 YS__WEAPON__is_equip(u32 weapon) {
     s32 result = (u32)0u;
     if (*(u32*)((YsWeapon*)weapon)->motion == 0u) goto L1;
@@ -251,6 +254,7 @@ extern u8 ys_enemy_vtable[] asm("ys_enemy_vtable");
 s32 get_byte74(u8*) asm("get_byte74");  // get_byte74
 u32 dk__OctCollFile__getPolygon(u32 a0, u32 a1, u32, u32) asm("dk__OctCollFile__getPolygon");
 
+// Enemy base constructor: sets the enemy vtable, flags and defaults.
 void YS__ENEMY__ENEMY_base(u32 a0, u32, u32, u32) {
     u8* p = (u8*)a0;
     YS__ENEMYBASE__ENEMYBASE_base(p);

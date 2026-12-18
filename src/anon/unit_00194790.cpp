@@ -126,6 +126,7 @@ u32 YS__AREAINFO__IsKnown(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00194898 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00194898 {
 u32 _Z22YS__AREAINFO__test_bitjjjj(u32, u32, u32, u32) asm("_Z22YS__AREAINFO__test_bitjjjj");
+// Returns 1 if the current area is indoors.
 u32 YS__AREAINFO__IsIndoor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__AREAINFO__IsIndoorjjjj");
 u32 YS__AREAINFO__IsIndoor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -169,6 +170,7 @@ u32 _ZN2YS8AREAINFO10IsNoShadowEv(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00194908 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00194908 {
 u32 _Z22YS__AREAINFO__test_bitjjjj(u32, u32, u32, u32) asm("_Z22YS__AREAINFO__test_bitjjjj");
+// Returns 1 if the current area has the glow flag.
 u32 YS__AREAINFO__IsGlow(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20YS__AREAINFO__IsGlowjjjj");
 u32 YS__AREAINFO__IsGlow(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -481,6 +483,7 @@ void idset256_add(u32 a, u32 b, u32, u32) {
 // ---- 001954f8 from src/anon/tiny_auto80_queue.cpp
 namespace n001954f8 {
 u32 _Z13idset256_findjjjj(...) asm("_Z13idset256_findjjjj");
+// Removes an id from a 256-entry id set.
 void _Z15idset256_removejjjj(u32 a0, u32 a1) asm("_Z15idset256_removejj");
 void _Z15idset256_removejjjj(u32 a0, u32 a1) {
     u32 s0 = a0;

@@ -109,6 +109,7 @@ s32 func_0028acc8(u8*) asm("func_0028acc8");
 void func_0028abe0(u8*) asm("func_0028abe0");
 void hbte_leave_new_marks(void) asm("hbte_leave_new_marks");
 void func_0028ce38(void) asm("func_0028ce38");
+// HBTE menu: closes all its layouts and selection lists.
 /*TARGET 0024bcb8*/
 void hbte_leave_all(void) asm("hbte_leave_all");
 void hbte_leave_all(void)
@@ -450,6 +451,7 @@ extern void* hbte_sel asm("hbte_sel");
 s32 func_002892f8(void*) asm("func_002892f8");
 s32 func_0028acc8(void*) asm("func_0028acc8");
 void select_clear_items(void*) asm("select_clear_items");
+// HBTE menu: clears the items of both selection lists when they are not running.
 /*TARGET 0024c568*/
 void hbte_clear_select_items(void) asm("hbte_clear_select_items");
 void hbte_clear_select_items(void) {
@@ -586,6 +588,8 @@ s32 func_002891e8(u8*) asm("func_002891e8");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
+// HBTE menu: marks the selected entry as seen, changes its "new" mark animation and
+// clears the sub menu's new flag.
 /*TARGET 0024c898*/
 void hbte_mark_current_seen(void) asm("hbte_mark_current_seen");
 void hbte_mark_current_seen(void)

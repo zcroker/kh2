@@ -80,6 +80,7 @@ u32 YS__CURSOR__start(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace w1745 {
 void YI__SEQUENCE__Control(void*) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Draw(void*) asm("YI__SEQUENCE__Draw");
+// Draws a cursor sprite at its position.
 void YS__CURSOR__draw(YsCursor* a) asm("YS__CURSOR__draw");
 void YS__CURSOR__draw(YsCursor* a) {
     YiSequence* s = &a->seq;
@@ -289,6 +290,8 @@ void ys_window_tail_ctor(u8* p) {
 
 namespace w33 {
 void YI__SEQUENCE__SetNumber(u8*, u32) asm("YI__SEQUENCE__SetNumber");
+// Window tail: sets which side and kind of speech balloon tail to show and picks its
+// sequence number.
 void YS__WINDOW_BASE__set_tail(u32 a, u32 b, u32 c, u32 d) asm("_Z25YS__WINDOW_BASE__set_tailjjjj");
 void YS__WINDOW_BASE__set_tail(u32 a, u32 b, u32 c, u32 d) {
     YsWinTail* p = (YsWinTail*)a;
@@ -387,6 +390,8 @@ void ys_window_tutorial_part_set(u32 a, u32 b, u32 c, u32 d) {
 namespace w48 {
 void YI__SEQUENCE__Control(u8*) asm("YI__SEQUENCE__Control");
 void YI__SEQUENCE__Draw(u8*) asm("YI__SEQUENCE__Draw");
+// Draws one part of a tutorial window: steps its sequence animation and draws it at the
+// part's position.
 void ys_window_tutorial_part_draw(YsWinTutorialPart* o) asm("ys_window_tutorial_part_draw");
 void ys_window_tutorial_part_draw(YsWinTutorialPart* o) {
     if (o->on == 0) return;
@@ -902,6 +907,7 @@ void YS__WINDOW_BASE___draw(YsWindowBase* o, u32 a, u32 b, u32 c, u32 d, u32 e)
 
 namespace w41 {
 void YS__WINDOW_BASE___draw(YsWindow*, u32, u32, u32, u32, u32) asm("YS__WINDOW_BASE___draw");
+// Window: draws the window box (centred differently in draw mode 2).
 void YS__WINDOW_BASE__draw(YsWindow* r) asm("YS__WINDOW_BASE__draw");
 void YS__WINDOW_BASE__draw(YsWindow* r) {
     u32 dummy;  // dead store after the second call keeps it from being a tail call
@@ -1049,6 +1055,8 @@ void YS__WINDOW_BASE__ctor_base(u8*, u32, u32, u32, u32, u32, u32, u32) asm("YS_
 extern void* ys_window_talk_vtable[] asm("ys_window_talk_vtable");
 void YS__WINDOW_BASE__set_tail(void*, s32, s32, s32) asm("_Z25YS__WINDOW_BASE__set_tailjjjj");
 void YS__MESSAGEDRAW__set_page(void*, u32) asm("YS__MESSAGEDRAW__set_page");
+// Talk window constructor: sets up the base window, the draw mode, the speech balloon
+// tail and the first page.
 void YS__WINDOW_TALK__WINDOW_TALK(u8* p, u32 a) asm("YS__WINDOW_TALK__WINDOW_TALK");
 void YS__WINDOW_TALK__WINDOW_TALK(u8* p, u32 a) {
     YsWindowBase* w = (YsWindowBase*)p;
@@ -1067,6 +1075,8 @@ void YS__WINDOW_BASE__ctor_base(u8*, u32, u32, u32, u32, u32, u32, u32) asm("YS_
 extern u8 ys_window_talk_vtable[] asm("ys_window_talk_vtable");
 void YS__WINDOW_BASE__set_tail(void*, s32, s32, s32) asm("_Z25YS__WINDOW_BASE__set_tailjjjj");
 void YS__MESSAGEDRAW__set_page(void*, u32) asm("YS__MESSAGEDRAW__set_page");
+// Talk window constructor: sets up the base window, the draw mode, the speech balloon
+// tail and the first page.
 void YS__WINDOW_TALK__ctor_dup(u8* o, u32 a) asm("YS__WINDOW_TALK__ctor_dup");
 void YS__WINDOW_TALK__ctor_dup(u8* o, u32 a) {
     YsWindowBase* w = (YsWindowBase*)o;

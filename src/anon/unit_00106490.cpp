@@ -35,6 +35,7 @@ void kn__vrand(void* n) {
 // ---- 00106520 (from src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00106520 {
 u32 kn__vrand(u32, u32, u32, u32) asm("kn__vrand");
+// Returns a random integer in the range [a0, a1).
 u32 kn__vrand_range(u32 a0, u32 a1, u32 a2, u32 a3) asm("kn__vrand_range");
 u32 kn__vrand_range(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r16 = 0u;

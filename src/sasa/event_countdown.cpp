@@ -81,6 +81,7 @@ extern s32 sa_event_round_number;
 
 s32 D_0035e2f0[10] = { 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 };
 
+// Event countdown: creates the countdown sprite and image for the given mode.
 void func_0022bda0(u8* self, s32 mode, u32 flag) {
     flag &= 0xff;
     self[864] = flag;

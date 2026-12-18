@@ -32,6 +32,8 @@ namespace n0011a660 {
 extern u8 kn_chicken_little_vtable asm("kn_chicken_little_vtable");
 extern u8 D_00347880 asm("D_00347880");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Chicken Little ally constructor copy: runs the friend base constructor and sets his
+// vtable and settings.
 u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0011a660");
 u32 func_0011a660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     KnChickenLittle* chickenLittle = (KnChickenLittle*)a0;
@@ -50,6 +52,8 @@ namespace n0011a6b0 {
 extern u8 kn_chicken_little_vtable asm("kn_chicken_little_vtable");
 extern u8 D_00347880 asm("D_00347880");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Chicken Little ally constructor: runs the friend base constructor and sets his vtable
+// and settings.
 u32 kn__ChickenLittle__ChickenLittle(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z32kn__ChickenLittle__ChickenLittlejjjjjjjj");
 u32 kn__ChickenLittle__ChickenLittle(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32* p = (u32*)a0;

@@ -36,7 +36,7 @@ struct FriendObj10b978 : YsObj {
     u32 field_c50;               // 0xc50
     u32 action_history[3];       // 0xc54 newest first (kn_friend_push_action_history)
     u8 pad_0xc60[0x8];
-    u8* field_c68;               // 0xc68 command attack data
+    u8* cmd_atk;               // 0xc68 command attack data
 };
 typedef char check_f10b978_9f4[(offsetof(FriendObj10b978, target) == 0x9f4) ? 1 : -1];
 typedef char check_f10b978_b50[(offsetof(FriendObj10b978, magic) == 0xb50) ? 1 : -1];
@@ -51,5 +51,5 @@ typedef char check_f10b978_c35[(offsetof(FriendObj10b978, field_c35) == 0xc35) ?
 typedef char check_f10b978_c38[(offsetof(FriendObj10b978, cmd_target) == 0xc38) ? 1 : -1];
 typedef char check_f10b978_c4c[(offsetof(FriendObj10b978, field_c4c) == 0xc4c) ? 1 : -1];
 typedef char check_f10b978_c54[(offsetof(FriendObj10b978, action_history) == 0xc54) ? 1 : -1];
-typedef char check_f10b978_c68[(offsetof(FriendObj10b978, field_c68) == 0xc68) ? 1 : -1];
+typedef char check_f10b978_c68[(offsetof(FriendObj10b978, cmd_atk) == 0xc68) ? 1 : -1];
 #endif

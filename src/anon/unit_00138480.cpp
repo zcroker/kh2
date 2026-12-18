@@ -44,6 +44,7 @@ void Pause::disable(s32 a0) { using namespace ::n00138480;
 namespace n001384a0 {
 extern u8 D_00347e08 asm("D_00347e08");
 void func_001384a0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001384a0jjjjjjjj");
+// Clears pause-group bit `a0` (unpauses that group of 2D objects).
 void func_001384a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001384a0jjjjjjjj");
 void func_001384a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r13, r14, r15;
@@ -138,6 +139,7 @@ u32 func_0014a4f0() asm("_Z13func_0014a4f0v");
 u32 dk__createFadeTask() asm("_Z18dk__createFadeTaskv");
 u32 dk_boot_init_frame_task() asm("_Z23dk_boot_init_frame_taskv");
 u32 softreset_task_start() asm("_Z20softreset_task_startv");
+// Boot: starts the frame task, the fade task and one more system task.
 u32 dk_boot_start_tasks(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk_boot_start_tasksjjjj");
 u32 dk_boot_start_tasks(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -404,6 +406,7 @@ void dk__Sprite__draw(W1622Sprite* s) {
 // ---- 00138c10 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n00138c10 {
 u32 func_00239c38(u32, u32, u32, u32) asm("_Z13func_00239c38jjjj");
+// Sprite: sets its sequence number and restarts it.
 u32 func_00138c10(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00138c10jjjj");
 u32 func_00138c10(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;

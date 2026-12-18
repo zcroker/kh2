@@ -532,6 +532,7 @@ extern u32 ttmy_sel_item asm("ttmy_sel_item");
 // 0x002251c8: definition moved into src/anon/unit_00224780.cpp
 
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// TTMY menu: forgets the selected item if its object is gone.
 /*TARGET 0024f2d0*/
 void refresh_global_record() asm("_Z21refresh_global_recordv");
 void refresh_global_record() {

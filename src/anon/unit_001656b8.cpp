@@ -136,6 +136,8 @@ extern union { u32 v; u8 c; } D_0034c7a4 asm("D_0034c7a4");
 void clear_3words(Nd12*) asm("clear_3words");
 void* func_001063c0(u32, u32) asm("func_001063c0");
 void dk__OctCollFile__setup(void*, u32, s32) asm("dk__OctCollFile__setup");
+// Object occlusion setup: creates an octree collision file for the node and adds it to
+// the list.
 void dk__ObjOcc__setup(Nd12* n, u32 a1, u32 a2) asm("dk__ObjOcc__setup");
 void dk__ObjOcc__setup(Nd12* n, u32 a1, u32 a2) {
     clear_3words(n);

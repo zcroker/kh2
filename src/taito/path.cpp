@@ -196,6 +196,7 @@ Q128* copy_vec4_result(Q128* out, void* a, void* b) {
 
 // ---- 002cb800 from src/anon/tiny_auto80_queue.cpp
 namespace n002cb800 {
+// Path: reverses the direction of travel unless it is locked.
 u32 Ti__Path__reverse_way(Ti::Path* path) asm("_Z21Ti__Path__reverse_wayj");
 u32 Ti__Path__reverse_way(Ti::Path* path) {
     if (path->way_locked != 0) {
@@ -216,6 +217,7 @@ static inline void qcopy(void* d, const void* s) {
 }
 struct Ent2cb828 { Q128 v; u8 pad[16]; };
 struct Ring2cb828 { u32 f0; s32 head; s32 cnt; s32 cap; u8 pad[112]; Ent2cb828* buf; };
+// Path: adds a point to the speed ring buffer, dropping the oldest when full.
 Ent2cb828* Ti__Path__calc_curve_speed(Ring2cb828* r, Q128* src) asm("Ti__Path__calc_curve_speed");
 Ent2cb828* Ti__Path__calc_curve_speed(Ring2cb828* r, Q128* src) {                       
     s32 cnt = r->cnt;
@@ -1016,6 +1018,8 @@ namespace n002cd1d8 {
 u8* func_001050d8(u32) asm("func_001050d8");
 void Ti__Path__ctor(u8*, f32) asm("Ti__Path__ctor");
 void Ti__Path__reset_active_path(u8*, u32, u32) asm("Ti__Path__reset_active_path");
+// Creates a path object with a 32-point buffer that is built on the fly, and starts it
+// between `a` and `b`.
 u8* Ti__Path__CreateActivePath(u32 a, u32 b) asm("Ti__Path__CreateActivePath");
 u8* Ti__Path__CreateActivePath(u32 a, u32 b) {
     Ti::Path* o = (Ti::Path*)func_001050d8(160);
@@ -1051,6 +1055,7 @@ struct PoolI {
     PoolI() { LIGHTSET__init(this); }
     ~PoolI() {}
 } __attribute__((aligned(16)));
+// Path follower: stops following the current path and resets its progress.
 void Ti__Path__clear_active_path(u8* p) asm("Ti__Path__clear_active_path");
 void Ti__Path__clear_active_path(u8* p) {
     Ti::Path* q = (Ti::Path*)p;

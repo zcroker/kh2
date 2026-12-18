@@ -110,6 +110,7 @@ void YS__CROWD_N_MU060__CROWD_N_MU060(void** p) {
 
 // 001d6578 (from src/anon/auto80_199_queue.cpp)
 namespace n001d6578 {
+// Creates the MU060 crowd object and its crowd base.
 u32 YS__CROWD_N_MU060__Create(u32 a0, u32 a1, f32 a2) asm("YS__CROWD_N_MU060__Create");
 u32 YS__CROWD_N_MU060__Create(u32 a0, u32 a1, f32 a2) {
     f32 f20 = a2;

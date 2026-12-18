@@ -31,6 +31,7 @@
 
 // ---- 0013dfb8 from src/anon/auto80_199_queue.cpp
 namespace n0013dfb8 {
+// Lock-on mark constructor: sets up the four-point sprite size, centre and colour.
 void func_0013dfb8(u32 a0) asm("_Z13func_0013dfb8j");
 void func_0013dfb8(u32 a0) {
     func_001391c8(a0);
@@ -399,6 +400,8 @@ u32 dk__Ft4Base__Ft4Base(u32) asm("_Z20dk__Ft4Base__Ft4Basej");
 u32 dk__Ft4Base__createPacket(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z25dk__Ft4Base__createPacketjjjjjjjj");
 void obj_init_fields_14b150(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22obj_init_fields_14b150jjjjjjjj");
 extern u8 D_003486f0 asm("D_003486f0");
+// Four-point sprite base constructor: clears its rotation and centre and builds its draw
+// packet.
 u32 dk__Ft4Base__Ft4Base(u32 a0) asm("_Z20dk__Ft4Base__Ft4Basej");
 u32 dk__Ft4Base__Ft4Base(u32 a0) {
     u32 s0 = a0;

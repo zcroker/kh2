@@ -193,6 +193,8 @@ void func_00106420(void*) asm("func_00106420");
 extern u32 ti_mg_hachimitsu_vtable asm("ti_mg_hachimitsu_vtable");
 void Ti__Afp__dtor(void*) asm("Ti__Afp__dtor");
 void Ti__MiniGame__dtor_base(void*) asm("Ti__MiniGame__dtor_base");
+// Honey minigame destructor: frees its animation data and runs the minigame base
+// destructor.
 /*TARGET 002d7338*/
 void Ti__MGHachimitsu__dtor(u8* p) asm("Ti__MGHachimitsu__dtor");
 void Ti__MGHachimitsu__dtor(u8* p) {
@@ -209,6 +211,7 @@ void Ti__MGHachimitsu__dtor(u8* p) {
 
 // 002d7390 (was src/anon/auto80_199_queue.cpp)
 namespace n002d7390 {
+// Honey minigame destructor: frees its animation data and the object.
 /*TARGET 002d7390*/
 void Ti__MGHachimitsu__dtor_delete(u32 tiMgHachimitsu) asm("_Z29Ti__MGHachimitsu__dtor_deletej");
 void Ti__MGHachimitsu__dtor_delete(u32 tiMgHachimitsu) {
@@ -225,6 +228,7 @@ void Ti__MGHachimitsu__dtor_delete(u32 tiMgHachimitsu) {
 
 // 002d73f0 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n002d73f0 {
+// Honey minigame: returns the settings block for the current course.
 /*TARGET 002d73f0*/
 u32 func_002d73f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002d73f0jjjj");
 u32 func_002d73f0(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -986,6 +990,7 @@ static inline f32 w1779_vlen(const W1779Vec* v) {
         : "=f"(len) : "r"(v) : "$8", "memory");
     return len;
 }
+// Honey minigame: returns whether a mass object may appear (in range and flagged).
 /*TARGET 002d8910*/
 s32 Ti__MGHachimitsu__is_appear_mass_obj_ok(W1779A* a, W1779B* b) asm("Ti__MGHachimitsu__is_appear_mass_obj_ok");
 s32 Ti__MGHachimitsu__is_appear_mass_obj_ok(W1779A* a, W1779B* b) {
@@ -1033,6 +1038,8 @@ struct Pt4 {
     f32 x, y, z, w;
     Pt4(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
 } __attribute__((aligned(16)));
+// Honey minigame: returns whether an object may appear (two ids always may; others must
+// be in range of the centre).
 /*TARGET 002d89b0*/
 s32 Ti__MGHachimitsu__obj_appear_ok(u8* p, u8* a) asm("Ti__MGHachimitsu__obj_appear_ok");
 s32 Ti__MGHachimitsu__obj_appear_ok(u8* p, u8* a) {
@@ -1126,6 +1133,8 @@ struct V {
 TiMgHachimitsuConfig* config(u8*) asm("_ZN2kn7FMatrixaSERKS0_");
 u32 Ti__MiniGame__prize_is_visible(u8*, u8*) asm("Ti__MiniGame__prize_is_visible");
 void wt_002cf058(u8*, u8*) asm("_Z27Ti__MiniGame___prepare_zonejjjj");
+// Honey minigame: returns 1 when a prize should go away (out of range, or hidden too
+// long).
 u32 func_002d8b58(u8* o, u8* x) asm("func_002d8b58");
 u32 func_002d8b58(u8* o, u8* x)
 {
@@ -1136,6 +1145,7 @@ u32 func_002d8b58(u8* o, u8* x)
     else px->hidden_time += 2.0f;
     return 60.0f < px->hidden_time;
 }
+// Honey minigame: marks a zone as left when its target is out of range of the centre.
 void func_002d8c30(u8* o, u8* e) asm("func_002d8c30");
 void func_002d8c30(u8* o, u8* e)
 {

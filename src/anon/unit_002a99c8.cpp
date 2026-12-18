@@ -692,6 +692,8 @@ namespace n002aaa38 {
 extern JmSram* jm_new_info_flags asm("jm_new_info_flags");
 static inline bool Bit_002aaa38(u32* b, u32 i) { b += i >> 5; return (*b & (1 << (i & 31))) != 0; }
 bool f_002aaa38(s32 n) asm("Tz__JmNewInfo__isBattleNew");
+// Journal: with `n` < 0 returns true if any "new info" flag is set, otherwise returns
+// flag `n`.
 bool f_002aaa38(s32 n) asm("Tz__JmNewInfo__isBattleNew");
 bool f_002aaa38(s32 n) {
     if (n < 0) {
@@ -1436,6 +1438,7 @@ s32 Tz__JmNewInfo__isSynthesisHist(s32 x)
 // 002abdc8 (was src/anon/batch_w36.cpp)
 namespace n002abdc8 {
 JmSram* func_002a9d68(void) asm("func_002a9d68");
+// Journal: sets the four synthesis "new" flags.
 void Tz__JmNewInfo__SetSynthesisFlg(void) asm("Tz__JmNewInfo__SetSynthesisFlg");
 void Tz__JmNewInfo__SetSynthesisFlg(void) {
     u32* bits = func_002a9d68()->bits_140;
@@ -1604,6 +1607,7 @@ namespace n002ac268 {
 // 002ac268: set bit k in a per-index bit array (only if not already set)
 JmSram* func_002a9d68(s32, u32) asm("func_002a9d68");
 u32 Tz__JmNewInfo__GetStoryWorldIdx(s32, u32) asm("Tz__JmNewInfo__GetStoryWorldIdx");
+// Journal: sets the "new" story flag bit for a world entry if it is not already set.
 void Tz__JmNewInfo__SetStoryFlg(s32 a, u32 b) asm("Tz__JmNewInfo__SetStoryFlg");
 void Tz__JmNewInfo__SetStoryFlg(s32 a, u32 b)
 {
@@ -2650,6 +2654,8 @@ void Tz__JmComplete__CheckSynthesis(void)
 namespace n002adf60 {
 // 1 if bit a (or every bit 0..3 when a < 0) is set in the mask at +320.
 extern JmSram* jm_complete_flags asm("jm_complete_flags");
+// Journal completion: returns 1 if all four synthesis flags are set (or just flag `a`
+// when `a` is 0-3), else 0.
 s32 Tz__JmComplete__isSynthesisComp(s32 a) asm("Tz__JmComplete__isSynthesisComp");
 s32 Tz__JmComplete__isSynthesisComp(s32 a) {
     s32 r = 1;
@@ -2768,6 +2774,8 @@ struct E2ae280 { u8 b[12]; };
 struct T2ae280 { u8 pad[8]; s32 n; u8 pad2[4]; E2ae280 e[1]; };
 T2ae280* func_00294000_2ae280(s32) asm("func_00294000");
 s32 Tz__JmInfo__isEnableDiagramChara(E2ae280*) asm("Tz__JmInfo__isEnableDiagramChara");
+// Journal completion: adds the number of characters with a diagram entry and the total
+// to the counters.
 void Tz__JmComplete__CheckDiagram(s32* cnt, s32* total) asm("Tz__JmComplete__CheckDiagram");
 void Tz__JmComplete__CheckDiagram(s32* cnt, s32* total)
 {

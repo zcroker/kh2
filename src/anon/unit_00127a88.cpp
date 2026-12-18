@@ -161,6 +161,7 @@ u32 kn_motion_construct_by_type(u32, u32, u32, u32) asm("_Z27kn_motion_construct
 // set_vtbl_347940
 void kn__MotionPrototype0__ctor(u32, u32) asm("kn__MotionPrototype0__ctor");
 void kn__MotionRAW__ctor(u32, u32) asm("kn__MotionRAW__ctor");
+// Builds a motion of the type in its data (prototype or raw).
 /*TARGET 00127d40*/
 u32 kn_motion_construct_by_type(u32 a, u32, u32, u32) asm("_Z27kn_motion_construct_by_typejjjj");
 u32 kn_motion_construct_by_type(u32 a, u32, u32, u32) {

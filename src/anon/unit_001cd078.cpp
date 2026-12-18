@@ -105,6 +105,8 @@ void YS__RECOV__Exec(u32);
 void YS__WORLDWORK__Clear(void);  // to_2fd310_block
 void config_apply_vibration_sound(void);
 void YS__FieldInit(void);
+// Continue: restores the save data and world state from the continue copy and restarts
+// the field.
 void YS__CONTINUE__Load(void) {
     save_data = D_01d499b0b;
     D_0034f250m = D_01d5a97c;

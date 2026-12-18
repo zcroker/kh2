@@ -283,6 +283,7 @@ u32 Ti__MGOarashiBalloon__MGOarashiBalloon(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002d69c8 {
 u32 obj_init_field1416_bit800(u32, u32, u32, u32) asm("_Z25obj_init_field1416_bit800jjjj");
 extern u8 ti_mg_oarashi_balloon_vtable asm("ti_mg_oarashi_balloon_vtable");
+// Oarashi minigame balloon constructor: runs the base object setup and sets its vtable.
 /*TARGET 002d69c8*/
 u32 Ti__MGOarashiBalloon__MGOarashiBalloon_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z40Ti__MGOarashiBalloon__MGOarashiBalloon_2jjjj");
 u32 Ti__MGOarashiBalloon__MGOarashiBalloon_2(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -485,6 +486,8 @@ void Ti__MGOarashiPlayer__stop_tornado_attack(...) asm("Ti__MGOarashiPlayer__sto
 // 0x0018c458: definition moved into src/yasui/libys/npc.cpp
 
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Oarashi tornado action: counts its timer down and stops the player's tornado attack
+// when it runs out.
 /*TARGET 002d6d88*/
 void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 action, u32 a1) asm("_Z40Ti__ACTION_PO_OARASHI_TORNADO_S__controljj");
 void Ti__ACTION_PO_OARASHI_TORNADO_S__control(u32 action, u32 a1) {
@@ -534,6 +537,8 @@ void Ti__MGOarashiPlayer__stop_tornado_attack(...) asm("Ti__MGOarashiPlayer__sto
 // 0x0018c458: definition moved into src/yasui/libys/npc.cpp
 
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Oarashi minigame: counts the timed action down and stops the player's tornado attack
+// when it runs out.
 /*TARGET 002d6e60*/
 void ti_oarashi_timed_action_control(u32 action, u32 a1) asm("_Z31ti_oarashi_timed_action_controljj");
 void ti_oarashi_timed_action_control(u32 action, u32 a1) {

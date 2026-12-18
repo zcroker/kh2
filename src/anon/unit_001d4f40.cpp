@@ -160,6 +160,8 @@ u32* func_001ba158(void) asm("func_001ba158");
 void worldpoint_set_flag(u32) asm("worldpoint_set_flag");
 struct Pair { s32 id; u32 val; };
 extern Pair D_0036e548[4] asm("D_0036e548");
+// Gummi ship progress callback: stores the value for the story flag and sets world point
+// 13 for one flag.
 void YS__CA_SHIP__ProgressCallback(s32 id) asm("YS__CA_SHIP__ProgressCallback");
 void YS__CA_SHIP__ProgressCallback(s32 id) {
     for (u32 i = 0; i < 4; i++) {
@@ -189,6 +191,8 @@ namespace n001d52c0 {
 struct E8 { u16 id; u8 v[3]; u8 pad; u16 res; };
 extern E8 D_0036e568[4] asm("D_0036e568");
 s32 func_00181500(u16) asm("func_00181500");
+// Looks up a result value for area 16 (probably the Gummi ship area) from a table keyed
+// by story flag and value `b`; returns 0 if none.
 u32 YS__CA_SHIP__lookup_area(u32, u32, u32, u32) asm("_Z24YS__CA_SHIP__lookup_areajjjj");
 u32 YS__CA_SHIP__lookup_area(u32 a, u32 b, u32, u32)
 {
@@ -328,6 +332,7 @@ u32 mission_flag_test(u32 a0) {
 // 001d5698 (from src/anon/auto200_999.cpp)
 namespace n001d5698 {
 extern u8 D_0032fae4 asm("D_0032fae4");
+// Sets mission flag bit `a0`.
 void mission_flag_set(u32 a0) asm("mission_flag_set");
 void mission_flag_set(u32 a0) {
     u32 idx = a0 >> 5;

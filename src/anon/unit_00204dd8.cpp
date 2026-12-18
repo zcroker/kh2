@@ -84,6 +84,7 @@ void func_00204dd8(u8* base, PppMbMtxDef* d, CtxG* c) {
 
 // 00204fe0 (was src/anon/auto80_199_queue.cpp)
 namespace n00204fe0 {
+// Particle (mega birth): multiplies the work matrices unless turned off.
 /*TARGET 00204fe0*/
 void megabirth_mul_work_matrices(u32 a0, u32 a1, u32 pppMbMtxDefArg, u32 a3) asm("_Z27megabirth_mul_work_matricesjjjj");
 void megabirth_mul_work_matrices(u32 a0, u32 a1, u32 pppMbMtxDefArg, u32 a3) {

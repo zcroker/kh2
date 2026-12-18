@@ -222,6 +222,7 @@ u32 YS__BG__GetFootPrintPos(Vk* pos, Vk* out) {
     return 0;
 }
 
+// Returns 1 if the bounding box is outside the camera's view (should not be drawn).
 u32 YS__BG__IsCulling(u8* bbox) {
     Ob64 ob;
     Mc m(*func_00106ad0(kn__getProjection(1)));
@@ -245,6 +246,8 @@ V1a7da8 YS__BG__RandomPosAir(W1835Vec* center, f32 lo, f32 hi, s32 n, f32 min_he
 
 }  // extern "C"
 
+// Ground search setup: stores the centre and a random radius in range, and starts at the
+// next of eight search directions.
 SEARCH::SEARCH(W1835Vec* center, f32 lo_, f32 hi, s32 n_) {
     W1835Copy(&pos, center);
     lo = lo_;

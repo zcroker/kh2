@@ -81,6 +81,8 @@ u32 YI__LAYOUT__GetLoopMode(void* a0) {
 
 // 0023ca30 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023ca30 {
+// Menu layout: returns a field of animation record `a1` in the layout's current
+// animation set.
 /*TARGET 0023ca30*/
 u32 func_0023ca30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023ca30jjjjjjjj");
 u32 func_0023ca30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

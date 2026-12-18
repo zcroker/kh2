@@ -29,6 +29,7 @@ void slot8_store_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u3
 // 002b6118 (was src/anon/tiny_auto80_solver.cpp)
 namespace n002b6118 {
 extern u8 D_00374d30 asm("D_00374d30");
+// Returns table entry `a0` (12 bytes each).
 /*TARGET 002b6118*/
 u32 entry_ptr_12(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z12entry_ptr_12jjjjjjjj");
 u32 entry_ptr_12(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry_ptr_12
@@ -85,6 +86,7 @@ s32 entry16_get_flag_bit(s32) asm("entry16_get_flag_bit");
 s32 entry16_get_bit1(s32) asm("entry16_get_bit1");
 s32 func_00253918(void) asm("_ZN2Tz6CMData10isBackReadEv");
 s32 Tz__CMData__BackRead(s32, s32) asm("Tz__CMData__BackRead");
+// Save menu: returns whether the save data read check passes.
 s32 func_002b6238(void) asm("func_002b6238");
 s32 func_002b6238(void)
 {
@@ -155,6 +157,7 @@ void func_0023fa08(void*, u32) asm("func_0023fa08");
 void func_0028b8e0(void*, u32) asm("func_0028b8e0");
 extern void* D_0035f674 asm("D_0035f674");
 extern u8 lead_data_layfile asm("lead_data_layfile");
+// Save/load menu: creates the lead (header) data part and reads its layout.
 /*TARGET 002b63a8*/
 void CmSLBase_SetLeadData() asm("_ZN2Tz8CmSLBase11SetLeadDataEv");
 void CmSLBase_SetLeadData() {

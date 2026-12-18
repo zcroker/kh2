@@ -514,6 +514,7 @@ u32 Tz__Jiminy__isExistSeqTbl(void) asm("Tz__Jiminy__isExistSeqTbl");
 u32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 extern u32 jiminy_list_sel asm("jiminy_list_sel");
 extern u8* D_0035f5f0 asm("D_0035f5f0");
+// Journal battle records: returns early while any part of the screen is still shown.
 /*TARGET 002a6718*/
 void func_002a6718(void) asm("func_002a6718");
 void func_002a6718(void) {
@@ -601,6 +602,8 @@ extern s32 D_0035f5f4 asm("D_0035f5f4");
 extern s32 D_0035f5f8 asm("D_0035f5f8");
 extern s8 D_0035f5fc asm("D_0035f5fc");
 extern s8 D_0035f5fd asm("D_0035f5fd");
+// Journal synthesis screen setup: creates its message grid and list and resets its
+// selection.
 /*TARGET 002a68e8*/
 void Tz__JmSynthe__Init(void) asm("Tz__JmSynthe__Init");
 void Tz__JmSynthe__Init(void) {

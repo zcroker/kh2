@@ -242,6 +242,7 @@ extern u32* menu_cursor_type asm("menu_cursor_type");
 extern s16* menu_cursor_type_seqs asm("menu_cursor_type_seqs");
 extern u8* menu_cursor_objs asm("menu_cursor_objs");
 void func_00138c10(u8*, s32) asm("func_00138c10");
+// Menu cursor: sets cursor `i` to type `v` and changes its sprite sequence.
 void Tz__MenuCursor__SetType(s32 i, u32 v) asm("Tz__MenuCursor__SetType");
 void Tz__MenuCursor__SetType(s32 i, u32 v) {  // slot_set_and_refresh
     u32* p = (u32*)(i * 4 + (u32)menu_cursor_type);
@@ -460,6 +461,7 @@ void dk__Sprite__update(void) asm("dk__Sprite__update");
 double fptodp(f32) asm("fptodp");
 s32 dpcmp(double, double) asm("dpcmp");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Light cursor update: grows its glow timer up to 30 frames.
 void Tz__LightCur__update(u8* p) asm("Tz__LightCur__update");
 void Tz__LightCur__update(u8* p) {
     TzLightCur* o = (TzLightCur*)p;
@@ -770,6 +772,7 @@ namespace n0028dae0 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 func_0023f0c0(...) asm("func_0023f0c0");
 u32 func_0023f070(...) asm("func_0023f070");
+// Menu layout: switches it to state `value` if it is in another state.
 void func_0028dae0(u32 self, u32 value) asm("_ZN2Tz8MenuUtil10LayFadeOutEPNS_6LayoutEi");
 void func_0028dae0(u32 self, u32 value) {
     if (dk_obj2d_is_registered(self) != 0) {
@@ -805,6 +808,7 @@ u32 Tz__MenuUtil__SprtIsLoop(u32 self) {
 namespace n0028dba0 {
 u32 func_0028acc8(...) asm("func_0028acc8");
 u32 func_0028ae28(...) asm("func_0028ae28");
+// Menu list: returns true if it exists and its sequence is done.
 u32 select_is_created_and_seq_done(u32 self) asm("select_is_created_and_seq_done");
 u32 select_is_created_and_seq_done(u32 self) {
     u32 ret = 0;
@@ -912,6 +916,7 @@ s32 Tz__MenuUtil__GetAlignType(s32 x) {  // mod10_classify_012
 
 // 0028ddd8 (from src/tozawa/menu_util.cpp)
 namespace Tz {
+// Returns 1 if the tens digit of `value` (mod 100) is 1 (a font type check).
 u32 MenuUtil::GetFontType(s32 value) {
     s32 t6 = 100;
     s32 t7 = 10;
@@ -1004,6 +1009,7 @@ namespace n0028e000 {
 u32 Tz__MultiSeq__DeleteSeqArray(u32, u32, u32, u32) asm("Tz__MultiSeq__DeleteSeqArray");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 extern u8 tz_multi_seq_vtable asm("tz_multi_seq_vtable");
+// Multi-sequence menu part destructor: frees its sequence array.
 u32 Tz__MultiSeq__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__MultiSeq__dtor_base");
 u32 Tz__MultiSeq__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -1022,6 +1028,7 @@ namespace n0028e040 {
 u32 Tz__MultiSeq__DeleteSeqArray(u32, u32, u32, u32) asm("Tz__MultiSeq__DeleteSeqArray");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 extern u8 tz_multi_seq_vtable asm("tz_multi_seq_vtable");
+// Multi-sequence menu part destructor: frees its sequence array (and the object).
 u32 Tz__MultiSeq__dtor_complete(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__MultiSeq__dtor_complete");
 u32 Tz__MultiSeq__dtor_complete(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -1050,6 +1057,7 @@ static inline u32 addr_D_0035f440() {
 static inline u32 addr_D_00347f98() {
     return (u32)&dk_obj2d_vtable;
 }
+// Multi-sequence menu part destructor: frees its sequence array and the object.
 void Tz__MultiSeq__dtor_delete(u32 self) asm("Tz__MultiSeq__dtor_delete");
 void Tz__MultiSeq__dtor_delete(u32 self) {
     *(u32*)self = addr_D_0035f440();
@@ -1377,6 +1385,7 @@ u32 multiseq_get_seq(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 // 0028e7d8 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e7d8 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk_obj2d_is_registered");
+// Multi-sequence menu part: stores an x and y position.
 u32 multiseq_set_pos(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("multiseq_set_pos");
 u32 multiseq_set_pos(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16, r17, r18;
@@ -1412,6 +1421,7 @@ u32 multiseq_get_base_pos(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0028e870 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e870 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk_obj2d_is_registered");
+// Multi-sequence menu part: stores an x and y offset.
 u32 Tz__MultiSeq__setOffsetPos(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("Tz__MultiSeq__setOffsetPos");
 u32 Tz__MultiSeq__setOffsetPos(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16, r17, r18;
@@ -1434,6 +1444,7 @@ struct Obj_0028e8b8 {
 u32 field56;
 
 };
+// Multi-sequence menu part: sets two values of item `idx`.
 void multiseq_set_item_pair(Obj_0028e8b8* self, u32 idx, u32 v2, u32 v3) asm("multiseq_set_item_pair");
 void multiseq_set_item_pair(Obj_0028e8b8* self, u32 idx, u32 v2, u32 v3) {
     dk_obj2d_is_registered((u32)self);
@@ -1603,6 +1614,7 @@ extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// Multi-sequence menu part: sets a float value of sequence `index`.
 void multiseq_set_seq_field164(void* multiSeqArg, s32 index, f32 valueArg) asm("multiseq_set_seq_field164");
 void multiseq_set_seq_field164(void* multiSeqArg, s32 index, f32 valueArg) {
     u8* multiSeq = (u8*)multiSeqArg;

@@ -167,6 +167,7 @@ void YS__ANMATR__each_trigger(Hdr* h, KFn fn, void* arg, f32 lo, f32 hi)
 namespace n0018a100 {
 struct W2367Entry { u32 a; u8 id; u8 pad[15]; };
 struct W2367Table { s32 n; u8 pad[60]; W2367Entry e[1]; };
+// Returns the next collision data entry with the given id after `p` (id 22 matches any).
 W2367Entry* YS__COLLISION_DATA__next_elem(W2367Table* t, s32 id, W2367Entry* p) asm("YS__COLLISION_DATA__next_elem");
 W2367Entry* YS__COLLISION_DATA__next_elem(W2367Table* t, s32 id, W2367Entry* p) {
     W2367Entry* end;
@@ -198,6 +199,7 @@ Entry20* func_0018a160(Table20* t, s32 id, s32 kind) {
 // ---- 0018a1b8 from src/anon/batch_w42.cpp
 namespace n0018a1b8 {
 struct E20 { u32 a; u8 bit; u8 pad[15]; };
+// Returns the next collision data entry after `e` whose kind bit is in the mask, or 0.
 E20* YS__COLLISION_DATA__select(u8* p, u32 mask, E20* e) asm("YS__COLLISION_DATA__select");
 E20* YS__COLLISION_DATA__select(u8* p, u32 mask, E20* e)
 {
@@ -212,6 +214,7 @@ E20* YS__COLLISION_DATA__select(u8* p, u32 mask, E20* e)
 
 // ---- 0018a218 from src/anon/tiny_auto80_queue.cpp
 namespace n0018a218 {
+// Counts the entries whose kind byte equals `a1`.
 u32 func_0018a218(u32 a0, u32 a1) asm("_Z13func_0018a218jj");
 u32 func_0018a218(u32 a0, u32 a1) {
     s32 n = *(s32*)a0;
@@ -246,6 +249,8 @@ static inline f32 w1795_dot(const W1795V4& a, const W1795V4& b) {
     return r;
 }
 struct W1795Ob { f32 f0, y, z, w; W1795V4 p; };
+// Returns 1 if two body ellipsoids overlap (distance scaled by the summed radii is under
+// 1).
 s32 body_ellipsoid_overlap(W1795Ob* a, W1795Ob* b) asm("body_ellipsoid_overlap");
 s32 body_ellipsoid_overlap(W1795Ob* a, W1795Ob* b) {
     W1795V4 m;

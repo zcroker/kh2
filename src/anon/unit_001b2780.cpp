@@ -160,6 +160,8 @@ struct Vc {
 Vc YS__ACTION_IDLE__Jump(u8*, u32*, u8) asm("YS__ACTION_IDLE__Jump");
 void YS__OBJ__prepare_flyjump(u8*, Vc) asm("YS__OBJ__prepare_flyjump");
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
+// Carpet: starts a party member's jump from the carpet with its jump, fall and land
+// motions.
 /*TARGET 001b27f0*/
 void YS__ACTION_CARPET__party_jump(u32, u8* p, u8 f) asm("YS__ACTION_CARPET__party_jump");
 void YS__ACTION_CARPET__party_jump(u32, u8* p, u8 f) {
@@ -298,6 +300,7 @@ u32 YS__ACTION_CARPET__calc_movement(u8* a0) asm("_Z32YS__ACTION_CARPET__calc_mo
 // 001b2028: moved to src/anon/unit_001b1d20.cpp
 
 extern u32 D_00352130_b2b58 asm("ys_pref_player");
+// Carpet: returns 1 when its speed is at least the threshold.
 u32 YS__ACTION_CARPET__calc_movement(u8* obj) {
     f32 f1 = U1B_OBJ(obj)->field_f0;
     YsU1bPrefPlayer* p = (YsU1bPrefPlayer*)D_00352130_b2b58;
@@ -521,6 +524,8 @@ void* func_001050d8(s32) asm("func_001050d8");
 void dk__ObjOcc__disableWall(s32) asm("dk__ObjOcc__disableWall");
 s32 dk__ObjOcc__create(void*, s32) asm("dk__ObjOcc__create");
 extern s32 D_01d48c90 asm("D_01d48c90");
+// Object occlusion set: creates an occlusion collision for each entry of the data,
+// turning walls off unless flagged.
 /*TARGET 001b2f38*/
 void YS__OBJOCC__init(W1806Set* o, W1806Hdr* h, u8 flag) asm("YS__OBJOCC__init");
 void YS__OBJOCC__init(W1806Set* o, W1806Hdr* h, u8 flag) {
@@ -1063,6 +1068,8 @@ namespace n001b3cb0 {
 // 0x0018ffb8: definition moved into src/anon/unit_0018f140.cpp
 
 extern "C" u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
+// Records who attacked this object and, when the attacker is of a given kind, also keeps
+// it as the object to react to.
 /*TARGET 001b3cb0*/
 void YS__PIERROT__set_attacker(u8* selfArg, u32 attackerArg) asm("_Z25YS__PIERROT__set_attackerPhj");
 void YS__PIERROT__set_attacker(u8* selfArg, u32 attackerArg) {
@@ -1764,6 +1771,7 @@ void YS__LIMIT__set_image(u8* p, u32* out, s8* b) {
 
 // 001b4d10 (was src/anon/auto80_199_queue.cpp)
 namespace n001b4d10 {
+// Limit: starts a copy of the first member's script function 22 for this limit.
 /*TARGET 001b4d10*/
 void YS__LIMIT__dup_member_vm_func22(u32 limitArg) asm("_Z31YS__LIMIT__dup_member_vm_func22j");
 void YS__LIMIT__dup_member_vm_func22(u32 limitArg) {
@@ -1780,6 +1788,7 @@ void YS__LIMIT__dup_member_vm_func22(u32 limitArg) {
 
 // 001b4d70 (was src/anon/auto80_199_queue.cpp)
 namespace n001b4d70 {
+// Limit: starts a copy of the owner's script function 22 for this limit.
 /*TARGET 001b4d70*/
 void YS__LIMIT__dup_vm_func22(u32 limitArg) asm("_Z24YS__LIMIT__dup_vm_func22j");
 void YS__LIMIT__dup_vm_func22(u32 limitArg) {
@@ -2244,6 +2253,7 @@ void YS__PLAYER_COMMAND__set_special_command(void*, void*, void*, void*, s32) as
 static inline u32 packRgba(const Rgba8& c) { return c.r | (c.g << 8) | (c.b << 16) | (c.a << 24); }
 struct R8 { u8 pad[8]; void* p; };
 struct Obj1b5708 { u32 pad; void* d; };
+// Limit: gives the player the special command named in the limit data.
 /*TARGET 001b5708*/
 void YS__LIMIT__set_special_command(Obj1b5708* p, void* a) asm("YS__LIMIT__set_special_command");
 void YS__LIMIT__set_special_command(Obj1b5708* p, void* a) {
@@ -2260,6 +2270,8 @@ void YS__LIMIT__set_special_command(Obj1b5708* p, void* a) {
 
 // 001b57f8 (was src/anon/auto80_199_queue.cpp)
 namespace n001b57f8 {
+// Limit: if a special command was set, asks the owner's command menu to drop it and
+// lowers the special command count.
 /*TARGET 001b57f8*/
 void YS__LIMIT__reset_special_command(u32 limitArg) asm("_Z32YS__LIMIT__reset_special_commandj");
 void YS__LIMIT__reset_special_command(u32 limitArg) {

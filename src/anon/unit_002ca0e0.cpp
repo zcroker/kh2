@@ -579,6 +579,7 @@ extern "C" u32 func_002cab48(...) asm("func_002cab48");
 
 u32 func_002cab58() asm("func_002cab58");
 extern u32 D_00361e28_cab58 asm("dk_wm_glanding_instance");
+// Returns 1 if the Gummi route landing menu exists and passes its check.
 u32 func_002cab58() {
     u32 v = D_00361e28_cab58;
     if (v != 0) {

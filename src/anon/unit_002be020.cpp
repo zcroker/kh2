@@ -294,6 +294,8 @@ void worldmap__Libretto__flush(u32* p) {
 void YS__CACHE_BUFF__WaitFlush(...) asm("YS__CACHE_BUFF__WaitFlush");
 extern void* YS_CACHE_BUFF_Alloc(char const*, s32) asm("_ZN2YS10CACHE_BUFF5AllocEPKci");
 namespace worldmap {
+// World map script data (libretto): waits for its cache load, then loads its named file
+// if it has one.
 void Libretto::waitFlush() {
     Libretto* libretto = (Libretto*)((u8*)this);
     U2BE020_LibrettoSlot* t7 = (U2BE020_LibrettoSlot*)(((Libretto*)libretto)->slot);
@@ -343,6 +345,7 @@ u32 Libretto::isExistObj() {
 namespace n002be5f8 {
 extern u32 worldmap_libretto_current asm("worldmap_libretto_current");
 u32 func_002be5b8() asm("_Z13func_002be5b8v");
+// Returns true if a world map script is running and its check passes.
 u32 func_002be5f8() asm("_Z13func_002be5f8v");
 u32 func_002be5f8() {
     u32 t6 = worldmap_libretto_current;
@@ -399,6 +402,8 @@ extern u8 dk_wm_common_world_map asm("dk_wm_common_world_map");
 u32 func_002ba390() asm("_Z13func_002ba390v");
 u32 YS__LANDING__Init() asm("_Z17YS__LANDING__Initv");
 u32 menu_alloc_and_init() asm("_Z19menu_alloc_and_initv");
+// World map start: sets the world map flag, runs the world map and landing init, and
+// creates the menu heap.
 u32 func_002be6f0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_002be6f0jjjj");
 u32 func_002be6f0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
@@ -417,6 +422,8 @@ namespace n002be720 {
 extern u8 dk_wm_common_world_map asm("dk_wm_common_world_map");
 u32 func_002c2458() asm("_Z13func_002c2458v");
 u32 func_002f1850() asm("_Z13func_002f1850v");
+// World map exit: ends the landing and the world map systems and clears the world map
+// flag.
 u32 dk__WM_COMMON__exit(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__WM_COMMON__exitjjjj");
 u32 dk__WM_COMMON__exit(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;

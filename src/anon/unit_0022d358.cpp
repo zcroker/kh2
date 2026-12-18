@@ -802,6 +802,8 @@ struct E12 { u32 f0; s32 id; u32 f8; u32 fc; u8 node[36]; };
 union U12 { E12* p; s32 i; };
 extern U12 sa_event_effect_wk asm("sa_event_effect_wk");
 s32 func_001de568(void*) asm("func_001de568");
+// Cutscene: ends every running effect in the 96-entry event effect list and clears the
+// list.
 /*TARGET 0022e288*/
 void sa__EVENT__leaveAllEffect(void) asm("sa__EVENT__leaveAllEffect");
 void sa__EVENT__leaveAllEffect(void) {

@@ -16,6 +16,8 @@
 namespace n001c5168 {
 u32 YS__CROWDOBJ__CROWDOBJ_base(u32, u32, u32, u32) asm("_Z27YS__CROWDOBJ__CROWDOBJ_basejjjj");
 extern u8 ys_crowd_m_ex760_vtable asm("ys_crowd_m_ex760_vtable");
+// Crowd spawner constructor copy (EX760 kind): runs the base constructor and sets the
+// vtable.
 u32 func_001c5168(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001c5168");
 u32 func_001c5168(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r15 = 0u, r16 = 0u;
@@ -33,6 +35,7 @@ u32 func_001c5168(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c51a0 {
 u32 YS__CROWDOBJ__CROWDOBJ_base(u32, u32, u32, u32) asm("_Z27YS__CROWDOBJ__CROWDOBJ_basejjjj");
 extern u8 ys_crowd_m_ex760_vtable asm("ys_crowd_m_ex760_vtable");
+// Crowd spawner constructor (EX760 kind): runs the base constructor and sets the vtable.
 u32 YS__CROWD_M_EX760__CROWD_M_EX760(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32YS__CROWD_M_EX760__CROWD_M_EX760jjjj");
 u32 YS__CROWD_M_EX760__CROWD_M_EX760(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, result = 0u, r15 = 0u, r16 = 0u;

@@ -61,6 +61,8 @@ f32 kn__FriendPersonality__getLostTargetDistance(u32) asm("kn__FriendPersonality
 // get_float_at_ptr108
 f32 kn__FriendPersonality__getStayDistance(u32) asm("kn__FriendPersonality__getStayDistance");
 f32 kn__FriendPersonality__getAwayDistance(u32) asm("kn__FriendPersonality__getAwayDistance");
+// Ally AI: returns 1 if the ally should give up its target (attacked by another or the
+// target is too far).
 s32 func_0010cdd8(u8* o) asm("func_0010cdd8");
 s32 func_0010cdd8(u8* o)
 {
@@ -187,7 +189,7 @@ extern u32 kn_friend_party_chara asm("kn_friend_party_chara");
 s32 kn__Friend__checkLostTarget_far(u8* o) asm("kn__Friend__checkLostTarget_far");
 s32 kn__Friend__checkLostTarget_far(u8* o) {
     struct Lk { u32 on : 1; u32 rest : 31; };
-    Lk* lock = (Lk*)((kn::FriendLayout*)o)->field_c60;
+    Lk* lock = (Lk*)((kn::FriendLayout*)o)->lock_rec;
     if (lock && !lock->on) return 1;
     Vq d = vsubn(YS__TARGET__get_pos(o + 2548), *YS__OBJ__get_pos((u32)o));  // vec4_from_arg
     f32 r = kn__FriendPersonality__getLostTargetDistance(((kn::FriendLayout*)o)->personality);  // get_float_at_ptr108

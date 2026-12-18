@@ -92,6 +92,7 @@ void Setup(TASK* t) {
     func_01f18014(0, &title_mode);
 }
 
+// Title screen exit: stops the title overlay and frees its memory.
 void Ensure(TASK*) {
     func_003058a0(2);
     func_01f18014(1, &title_mode);

@@ -413,6 +413,7 @@ s32 Select::GetLast() {
 // 00289310 (was src/tozawa/select.cpp)
 namespace Tz { // method 00289310
 u32 func_0028b040(...) asm("func_0028b040");
+// Menu cursor: returns true if the cursor position differs from the last saved one.
 /*TARGET 00289310*/
 u32 Select::isCursorMove() {
     SelectData* selectData = (SelectData*)this;
@@ -997,6 +998,7 @@ s32 func_0028acc8(void*) asm("func_0028acc8");
 union ItemU1593 { Obj1593* p; s16 h; u8 c; };
 struct Sel1593 { u32 a; s16 n; u8 pad[0x22]; ItemU1593* items; };
 void sel_destroy1593(Sel1593* p) asm("_ZN2Tz6Select7DestroyEz");
+// Menu list: closes every item object of the list.
 /*TARGET 0028abe0*/
 void sel_destroy1593(Sel1593* p) asm("_ZN2Tz6Select7DestroyEz");
 void sel_destroy1593(Sel1593* p) {
@@ -1228,6 +1230,7 @@ namespace n0028b078 {
 void func_00288f48(u8*, u32, u32, u32, u32) asm("func_00288f48");
 void func_0028af18(u8*, u32) asm("func_0028af18");
 void func_0028b1b0(u8*, u32) asm("func_0028b1b0");
+// Menu list: sets up the list size and default settings.
 /*TARGET 0028b078*/
 void obj_setup_from_args(u8* a0, s32 a1, s32 a2) asm("obj_setup_from_args");
 void obj_setup_from_args(u8* selectData, s32 a1, s32 a2) {  // obj_setup_from_args
@@ -1485,6 +1488,7 @@ void Tz__LaySeq__update(u8* o) {
 
 // 0028b4c0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0028b4c0 {
+// Layout sequence: copies three sequence numbers.
 /*TARGET 0028b4c0*/
 void Tz__LaySeq__SetSeqNum(void* a0, void* a1) asm("_Z21Tz__LaySeq__SetSeqNumPvS_");
 void Tz__LaySeq__SetSeqNum(void* a0, void* a1) {  // copy_3halfwords_416
@@ -1762,6 +1766,7 @@ s32 func_0028b8d8(void* self) { return (s32)((LayFileData*)self)->field_20; }
 
 // 0028b8e0 (was src/anon/auto80_199_queue.cpp)
 namespace n0028b8e0 {
+// Menu bar part: reads the two entries of type 37 from its layout data.
 /*TARGET 0028b8e0*/
 void func_0028b8e0(Obj_0028b8e0* self) asm("_Z13func_0028b8e0P12Obj_0028b8e0");
 void func_0028b8e0(Obj_0028b8e0* self) {

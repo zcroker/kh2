@@ -165,6 +165,8 @@ void YS__STDOBJ___OVR_initialize(u8* p) {
     YS__OBJ___OVR_initialize(p);
 }
 
+// Standard object destroy: releases its motion, kills its effects and runs the base
+// destroy.
 s32 YS__STDOBJ___OVR__destroy(u8* stdObj) {
     u8* pax = (u8*)&((StdObj*)stdObj)->pax;
     motion_release(((StdObj*)stdObj)->motion);
@@ -308,6 +310,7 @@ void YS::STDOBJ::set_special_command(int cmd)
     ((StdObj*)self)->special_cmd_count += 1;
 }
 
+// Removes the special command this object gave the player and lowers its count.
 void YS__STDOBJ__reset_special_command(u8* p, u32, u32, u32)
 {
     if (((StdObj*)p)->flags_10c & 0x800) {

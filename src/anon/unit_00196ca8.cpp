@@ -145,6 +145,8 @@ void func_001384a0(s32) asm("func_001384a0");
 void func_002bc798(void) asm("func_002bc798");
 void sound_event_mode_off(void) asm("sound_event_mode_off");
 extern u32 ys_event_current asm("ys_event_current");
+// Event teardown copy: restores the camera, sound and pad states the event changed and
+// clears the current event.
 void YS__EVENT__dtor_2(u8* p) asm("YS__EVENT__dtor_2");
 void YS__EVENT__dtor_2(u8* p) {
     func_00226da8(p);
@@ -171,6 +173,8 @@ void func_001384a0(s32) asm("func_001384a0");
 void func_002bc798(void) asm("func_002bc798");
 void sound_event_mode_off(void) asm("sound_event_mode_off");
 extern u32 ys_event_current asm("ys_event_current");
+// Event teardown: restores the camera, sound and pad states the event changed, turns
+// event sound mode off if needed, and clears the current event.
 void YS__EVENT__dtor(O196* a) asm("YS__EVENT__dtor");
 void YS__EVENT__dtor(O196* a)
 {
@@ -405,6 +409,7 @@ struct PoolI {
 void func_00170320(u32) asm("func_00170320");
 void func_00196e88_7318(u32*, u32, u32, f32) asm("YS__EVENT__set_phase");
 union UH_00197318 { u16 h; u32 i; };
+// Event phase: flushes the cache, then goes to phase 3 or 4 depending on an event flag.
 void YS__EVENT__phase_clear_cache(u32* p) asm("YS__EVENT__phase_clear_cache");
 void YS__EVENT__phase_clear_cache(u32* p) {
     func_00170320(2000);
@@ -625,6 +630,7 @@ u32 YS__EVENT__IsExecPreEvent(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 // ---- 001977d8 from src/anon/auto200_999.cpp
 namespace n001977d8 {
 extern u32 ys_event_current asm("ys_event_current");
+// Returns 1 if an event is loaded and its flag bit 1 is set.
 u32 ys_event_current_flag1_set() asm("_Z26ys_event_current_flag1_setv");
 u32 ys_event_current_flag1_set() {
     u32 p = ys_event_current;
@@ -641,6 +647,7 @@ u32 ys_event_current_flag1_set() {
 // ---- 00197800 from src/anon/auto200_999.cpp
 namespace n00197800 {
 extern u32 ys_event_current asm("ys_event_current");
+// Returns 1 if an event is loaded and its "can start" flag is set.
 u32 YS__EVENT__CanStart() asm("_Z19YS__EVENT__CanStartv");
 u32 YS__EVENT__CanStart() {
     u32 p = ys_event_current;

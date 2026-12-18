@@ -64,6 +64,8 @@ void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
 u32 YS__ACTION_BLOW__GetLandMotion(u8*) asm("YS__ACTION_BLOW__GetLandMotion");
 void YS__ACTION_FLYBLOW__Break(u8*) asm("YS__ACTION_FLYBLOW__Break");
+// Fly-blow action: slows the flight each frame; when slow enough plays the landing
+// motion and ends the action.
 void YS__ACTION_FLYBLOW__control(u32, u8* o) asm("YS__ACTION_FLYBLOW__control");
 void YS__ACTION_FLYBLOW__control(u32, u8* o) {
     u8* v = o + 32;

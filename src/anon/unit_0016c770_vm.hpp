@@ -22,7 +22,7 @@ struct YsVm {
     u32 buf_18;     // 0x18 heap buffer, freed in the dtor
     u32 flags;      // 0x1c bit0 set by func_0016cf00, bit1 = stopped
     u32 tag;   // 0x20 tested against a mask in func_0016cff0
-    u32 field_24;   // 0x24
+    u32 exit_stream;   // 0x24
     u32 next;       // 0x28 next VM in a list
     u32 kids_head;  // 0x2c child VM list
     u32 kids_tail;  // 0x30

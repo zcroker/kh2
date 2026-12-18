@@ -85,6 +85,7 @@ u32 rgba_modulate(u32 c, u32 m) {
 // 002337d8 (was gap)
 namespace n002337d8 {
 u32 rgba_modulate(u32 c, u32 m) asm("rgba_modulate");
+// Multiplies two RGBA colours, then scales the alpha by `k` (capped at 255).
 u32 func_002337d8(u32 c, u32 m, f32 k) asm("func_002337d8");
 u32 func_002337d8(u32 c, u32 m, f32 k) {
     u32 r = rgba_modulate(c, m);
@@ -179,6 +180,7 @@ u32 rgba_average(u32 a0, u32 a1) {
 
 // 00233a90 (was gap)
 namespace n00233a90 {
+// Converts a BCD number (as used by the memory card clock) to binary.
 u32 func_00233a90(u32 x) asm("func_00233a90");
 u32 func_00233a90(u32 x) {
     u32 r = 0, m = 1;
@@ -1081,6 +1083,7 @@ u32 func_00234830(s32 i) { return D_01dae588[i]; }
 // 00234848 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00234848 {
 extern u8 yi_mcard_slot_info asm("yi_mcard_slot_info");
+// Memory card: returns the card type of the given port and slot.
 /*TARGET 00234848*/
 u32 YI__MCARD__GetCardType(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22YI__MCARD__GetCardTypejjjjjjjj");
 u32 YI__MCARD__GetCardType(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1097,6 +1100,7 @@ u32 YI__MCARD__GetCardType(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 // 00234868 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00234868 {
 extern u8 yi_mcard_slot_info asm("yi_mcard_slot_info");
+// Memory card: returns the format state of the given port and slot.
 /*TARGET 00234868*/
 u32 YI__MCARD__GetFormat(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20YI__MCARD__GetFormatjjjjjjjj");
 u32 YI__MCARD__GetFormat(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1113,6 +1117,7 @@ u32 YI__MCARD__GetFormat(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 // 00234888 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00234888 {
 extern u8 yi_mcard_slot_info asm("yi_mcard_slot_info");
+// Memory card: returns the free space of the given port and slot.
 /*TARGET 00234888*/
 u32 YI__MCARD__GetFreeCluster(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25YI__MCARD__GetFreeClusterjjjjjjjj");
 u32 YI__MCARD__GetFreeCluster(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry32_word
@@ -1130,6 +1135,8 @@ u32 YI__MCARD__GetFreeCluster(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 namespace YI { // method 002348a8
 extern u8 yi_mcard_slot_info[] asm("yi_mcard_slot_info");
 struct McSlotV { u32 f0, f4, f8, status; u32 ra, rb, rc; u32 max; };
+// Memory card: returns the connection status recorded for the given port and slot (card
+// present, changed, none).
 /*TARGET 002348a8*/
 u32 MCARD::GetConnectionStatus(s32 a0, s32 a1) {
     u32 r4 = (u32)a0;
@@ -1168,6 +1175,7 @@ void func_002349a8(s32 port, s32 slot) { yi_mcard_slot_info[port][slot].res.c = 
 // 002349c8 (was src/ishi/mcard.cpp)
 namespace YI { // method 002349c8
 extern u8 yi_mcard_slot_info[] asm("yi_mcard_slot_info");
+// Memory card: returns the file table size recorded for the given port and slot.
 /*TARGET 002349c8*/
 u32 MCARD::GetFileTableMax(s32 a0, s32 a1) {
     u32 r4 = (u32)a0;

@@ -676,6 +676,7 @@ namespace n0013b4b0 {
 void func_00139858(s32) asm("func_00139858");
 void dk__Obj2D__resetPauseGroup(s32) asm("dk__Obj2D__resetPauseGroup");
 extern u8* dk_command_draw_instance asm("dk_command_draw_instance");
+// Shows the battle command menu again and unpauses its groups.
 void dk__COMMAND_DRAW__on(u32, u32, u32, u32) asm("_Z20dk__COMMAND_DRAW__onjjjj");
 void dk__COMMAND_DRAW__on(u32, u32, u32, u32) {
     u8* p = dk_command_draw_instance;
@@ -952,6 +953,8 @@ extern u32 D_00348400[] asm("D_00348400");
 extern u32 D_00348410[] asm("D_00348410");
 s32 dk__COMMAND_DRAW__isMenuSwap0And6(s32, s32) asm("dk__COMMAND_DRAW__isMenuSwap0And6");
 s32 obj_state_is_5(s32) asm("obj_state_is_5");
+// Command menu: picks the title sequence numbers for a menu, swapping some for special
+// states.
 s32 dk__COMMAND_DRAW__getTitleSeq(s32 a0, s32 a1, s32 a2, u8* a3, s32 a4, u32* a5, u32* a6) asm("dk__COMMAND_DRAW__getTitleSeq");
 s32 dk__COMMAND_DRAW__getTitleSeq(s32 a0, s32 a1, s32 a2, u8* a3, s32 a4, u32* a5, u32* a6)
 {
@@ -1244,6 +1247,7 @@ u32 dk__COMMAND_DRAW__getPlayerCmdA24Value(u32 commandDrawArg, u32 a1, u32 a2, u
 
 // 0013c698 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0013c698 {
+// Returns 1 if the battle command menu's current player command has a sub menu element.
 u32 obj_has_sub(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("obj_has_sub");
 u32 obj_has_sub(u32 commandDrawArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {                
     u32 commandDraw = commandDrawArg, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
@@ -1749,6 +1753,7 @@ void func_00138c40(void*, u32, u32) asm("func_00138c40");
 f32 mul_float684_692(void*) asm("mul_float684_692");
 void func_00138d48(void*, f32, f32, f32, f32) asm("func_00138d48");
 void dk__COMMAND_DRAW__hideBGIfFlag8(void*) asm("dk__COMMAND_DRAW__hideBGIfFlag8");
+// Command menu: creates the background sprite.
 void dk__COMMAND_DRAW__createBGSprite_2(u8* p) asm("dk__COMMAND_DRAW__createBGSprite_2");
 void dk__COMMAND_DRAW__createBGSprite_2(u8* p) {
     u8* s = (u8*)&((DkCommandDraw*)p)->sprite;

@@ -146,14 +146,14 @@ void dk__WM_LANDING__update(u8* p) asm("dk__WM_LANDING__update");
 void dk__WM_LANDING__update(u8* p)
 {
     YI__IMAGE_CACHE__Clear();                        
-    switch ((s32)((WmLanding*)p)->field_2044) {
+    switch ((s32)((WmLanding*)p)->pending_action) {
     case 1:
         func_002c3368_3e58(p);
-        ((WmLanding*)p)->field_2044 = 0;
+        ((WmLanding*)p)->pending_action = 0;
         break;
     case 2:
         func_002c34d0_3e58(p);
-        ((WmLanding*)p)->field_2044 = 0;
+        ((WmLanding*)p)->pending_action = 0;
         break;
     case 0:
         break;
@@ -171,7 +171,7 @@ void dk__WM_LANDING__update(u8* p)
                 u8* o = p + 4776 + i * 432;
                 if (func_00139d78_3e58(o)) VCALL5_e58(o);
             }
-            if (((WmLanding*)p)->field_3050 && func_0028acc8(((WmLanding*)p)->select2)) func_0028abe0(((WmLanding*)p)->select2);
+            if (((WmLanding*)p)->has_select2 && func_0028acc8(((WmLanding*)p)->select2)) func_0028abe0(((WmLanding*)p)->select2);
             if (func_00139d78_3e58(p + 13648)) func_00139510(p + 13648);
         }
     }

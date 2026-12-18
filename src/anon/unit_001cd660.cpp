@@ -452,6 +452,8 @@ struct T1ce0a8 { s32 n; E1ce0a8 e[1]; };
 s32 find_slot_by_byte(T1ce0a8*, s32) asm("find_slot_by_byte");
 static inline u32 Bit1ce0a8(u32* b, u32 i) { return b[i >> 5] & (1 << (i & 31)); }
 #define TAB1ce0a8 (*(T1ce0a8**)&((YsChooseAttack*)p)->table)
+// Choose attack: picks the first enabled attack entry that is ready (linked or a
+// different id).
 E1ce0a8* YS__CHOOSE_ATTACK__select_entry(u8* p) asm("YS__CHOOSE_ATTACK__select_entry");
 E1ce0a8* YS__CHOOSE_ATTACK__select_entry(u8* p) {
     E1ce0a8* r = 0;

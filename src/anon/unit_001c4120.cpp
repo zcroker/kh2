@@ -95,6 +95,7 @@ namespace n001c4200 {
 struct ListEnt12 { u32 a; u32 b; f32 c; };
 extern ListEnt12 D_01d49658[30] asm("D_01d49658");
 extern s32 D_00351600 asm("D_00351600");
+// Crowd list: inserts an entry at `idx`, keeping at most 30.
 void crowd_ex660_list_insert(u32 a, s32 idx, f32 f) asm("crowd_ex660_list_insert");
 void crowd_ex660_list_insert(u32 a, s32 idx, f32 f) {
     for (s32 i = D_00351600 - 2; i >= idx; i--) D_01d49658[i + 1] = D_01d49658[i];

@@ -160,12 +160,12 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
     *(Init5_98*)((WmLanding*)p)->obj_3534 = *arg;
     u8 kind = (*(u8**)(arg->obj + 2808))[4];
     ((WmLanding*)p)->story_kind = kind;
-    if (dk__WM_LANDING_LIST__createLandingList((u8*)((WmLanding*)p)->img, kind, (u8*)&((WmLanding*)p)->field_2038)) ((WmLanding*)p)->state = 1;
+    if (dk__WM_LANDING_LIST__createLandingList((u8*)((WmLanding*)p)->img, kind, (u8*)&((WmLanding*)p)->max_slot)) ((WmLanding*)p)->state = 1;
     else ((WmLanding*)p)->state = 0;
     func_0023f800(&la);
     u8* lay = p + 28;
-    ((WmLanding*)p)->field_2028 = func_001708f8_4e98(res, -1);
-    func_0023fa08(&la, ((WmLanding*)p)->field_2028);
+    ((WmLanding*)p)->res_data = func_001708f8_4e98(res, -1);
+    func_0023fa08(&la, ((WmLanding*)p)->res_data);
     u32 w = func_0023f948(&la, 0);
     u32 h = func_0023f908(&la, 0);
     Tz__Layout__create(lay, 30001, w, h, func_002c3240_4e98(p, 0), 0);
@@ -233,6 +233,7 @@ namespace n002c5150 {
 u32 dk__WM_LANDING__get_jump_flag(...) asm("dk__WM_LANDING__get_jump_flag");
 u32 dk__WM_LANDING__is_jump() asm("_Z23dk__WM_LANDING__is_jumpv");
 extern u32 dk_wm_landing_instance asm("dk_wm_landing_instance");
+// Returns 1 if the world map landing exists and its jump flag is set.
 u32 dk__WM_LANDING__is_jump() {
     u32 v = dk_wm_landing_instance;
     if (v != 0) {
@@ -271,6 +272,7 @@ void func_002c5190(u32 a0) {
 
 // ---- 002c5238 from src/anon/batch_w40.cpp
 namespace n002c5238 {
+// Splits a number into `count` decimal digits; returns the count of digits used.
 s32 dk__WM_LANDING__makeNumber(s32 n, s32 count, s32* out) asm("dk__WM_LANDING__makeNumber");
 s32 dk__WM_LANDING__makeNumber(s32 n, s32 count, s32* out) {
     s32 nz = 0;

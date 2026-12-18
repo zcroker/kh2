@@ -68,6 +68,7 @@ s32 Tz__SimpleStat__isExist(void)
 
 // 0027ea78 (was src/anon/auto80_199_queue.cpp)
 namespace n0027ea78 {
+// Simple status: returns true if the sprite shows the sequence of the current entry.
 /*TARGET 0027ea78*/
 u32 simple_stat_anim_is_current(void) asm("_Z27simple_stat_anim_is_currentv");
 u32 simple_stat_anim_is_current(void) {
@@ -160,6 +161,7 @@ namespace n0027ed48 {
 struct U15_IdMap { s16 val; s16 key; };
 struct U15_IdMapTbl { U15_IdMap e[15]; };
 extern const U15_IdMapTbl D_00374008 asm("D_00374008");
+// Returns the value mapped to `key` in a static id table, or -1.
 /*TARGET 0027ed48*/
 s32 copy_static_data(s32 key) asm("copy_static_data");
 s32 copy_static_data(s32 key) {  // copy_static_data

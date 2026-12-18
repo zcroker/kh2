@@ -447,6 +447,8 @@ void func_001122a0() {
 namespace n00112388 {
 void kn__EffectObserver__Update(void) asm("kn__EffectObserver__Update");
 extern u8* kn_friend_party_chara[] asm("kn_friend_party_chara");
+// Ally per-frame hook: updates the effect observer and runs the personality update of
+// both allies.
 /*TARGET 00112388*/
 void kn__Friend__effect_observer_proc(void) asm("kn__Friend__effect_observer_proc");
 void kn__Friend__effect_observer_proc(void) {
@@ -544,6 +546,8 @@ extern s32 D_003417c4 asm("D_003417c4");
 extern s32 D_003417c8 asm("D_003417c8");
 void kn_position_buffer_reset(void*) asm("kn_position_buffer_reset");
 void friend_obj_list_clear(void) asm("friend_obj_list_clear");
+// Resets the ally helper globals (warp points, mode for two special areas, target
+// lists).
 /*TARGET 001124f8*/
 void kn__Friend__resetGlobals(u32, u32, u32, u32) asm("_Z24kn__Friend__resetGlobalsjjjj");
 void kn__Friend__resetGlobals(u32, u32, u32, u32) {
@@ -1224,6 +1228,7 @@ void* func_001050d8(u32) asm("func_001050d8");
 void YS__ATTACK__ATTACK_2(void*, u32, u32, u32, u32, s32, u32) asm("YS__ATTACK__ATTACK_2");
 s32 kn__Friend__strike(u128*, u32, void*, u32) asm("kn__Friend__strike");
 void func_0018f028(void*) asm("func_0018f028");
+// Ally: creates an attack at the position and strikes with it.
 /*TARGET 00113338*/
 s32 kn__Friend__strike_2(u32 a0, u128* a1, u32 a2, u32 a3, u32 a4, u32 a5) asm("kn__Friend__strike_2");
 s32 kn__Friend__strike_2(u32 a0, u128* a1, u32 a2, u32 a3, u32 a4, u32 a5) {

@@ -130,6 +130,8 @@ static inline f32 vlen2(const Vq& a) {
 // ---- 0010b568
 void kn__PositionBuffer__entry(u8*, Vq*) asm("kn__PositionBuffer__entry");
 void kn__PositionBuffer__invalidate(u8* a, Vq* b, f32 r) asm("_Z30kn__PositionBuffer__invalidatejjjj");
+// Position buffer: adds a point, then pulls all 32 stored points that are farther than
+// `r` to that point.
 /*TARGET 0010b568*/
 void kn__PositionBuffer__invalidate(u8* a, Vq* b, f32 r) asm("_Z30kn__PositionBuffer__invalidatejjjj");
 void kn__PositionBuffer__invalidate(u8* a, Vq* b, f32 r) {
@@ -172,6 +174,7 @@ static inline f32 Normalize(QWord* v)
 struct Obj { f32 f0; u32 pad[3]; QWord a; QWord b; };
 #define F(q,i) (((f32*)&(q))[i])
 void kn__VecSet__set(Obj* o, const QWord* p, const QWord* q) asm("kn__VecSet__set");
+// Sets a vector pair: the difference of two points and its flat part, both normalized.
 /*TARGET 0010b620*/
 /*NOSYM*/ void kn__VecSet__set(Obj* o, const QWord* p, const QWord* q);
 void kn__VecSet__set(Obj* o, const QWord* p, const QWord* q)

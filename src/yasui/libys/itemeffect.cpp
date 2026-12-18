@@ -119,6 +119,8 @@ void ITEM_EFFECT::hit(u32 item, u32 tgt) {
     ryj__PAX__start(func_001a3a78(), item, 1, 1, 10002, o);
 }
 
+// Item effect end: applies the item (special case for Mickey's Elixir) and logs it in
+// the battle report.
 void ITEM_EFFECT::end(void) {
     if (!id) return;
     if (kind == 4) { YS__MICKEY__recov_elixir(obj); id = 0; return; }
@@ -152,6 +154,7 @@ void ITEM_EFFECT::Init(void) {
     func_00102c18(1, 19000, Exec);
 }
 
+// Deletes every item effect in the list.
 void ITEM_EFFECT::ClearAll(void) {
     ITEM_EFFECT* p = s_list.head;
     if (!p) return;

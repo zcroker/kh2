@@ -497,6 +497,7 @@ namespace n001c36e8 {
 u32 table_find_short(u32, u32) asm("_Z16table_find_shortjj");
 extern u32 progress_epsd asm("progress_epsd");
 extern u32 D_0032fcb8[] asm("D_0032fcb8");
+// Clears a landing (episode) flag bit.
 void landing_flag_clear_second(u32 a0) asm("_Z25landing_flag_clear_secondj");
 void landing_flag_clear_second(u32 a0) {
     u32 s0 = a0;

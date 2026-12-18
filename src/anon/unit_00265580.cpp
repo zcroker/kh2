@@ -363,7 +363,7 @@ void Tz__CmStat__UpdateTopListNum(void) {
         else o = *(u8**)cm_stat_work;
         YsSheet* sh = (YsSheet*)o;
         YS__MESSAGE__Sprintf(cm_stat_work + 0x524, D_00373370, sh->partram_bytes[0xF]);
-        YS__MESSAGE__Sprintf(cm_stat_work + 0x544, D_00373370, ((YsSaveBattle*)sv)->field_11f0);
+        YS__MESSAGE__Sprintf(cm_stat_work + 0x544, D_00373370, ((YsSaveBattle*)sv)->exp);
         u32 y = sh->part_id;
         YS__MESSAGE__Sprintf(cm_stat_work + 0x564, D_00373370, YS__PARTRAM__get_next_exp((u32)sh->partram, y));
         { s32 b = sh->max_hp; YS__MESSAGE__Sprintf(cm_stat_work + 0x584, D_00373378, sh->hp, b); }
@@ -409,11 +409,11 @@ void Tz__CmStat__UpdateTopListNum(void) {
     case 6: {
         d = 0;
         func_00281180(cm_top_party_info, 0);
-        lv = ((YsSaveBattle*)sv)->field_1036;
+        lv = ((YsSaveBattle*)sv)->summon_level;
         YS__MESSAGE__Sprintf(cm_stat_work + 0x524, D_00373370, lv);
         YS__MESSAGE__Sprintf(cm_stat_work + 0x544, D_00373370, YS__FORM_LEVEL__GetSummonExp());
         nx = YS__FORM_LEVEL__GetSummonTable();
-        if (nx) d = ((YsFormLevelEntry*)nx)->exp - ((YsSaveBattle*)sv)->field_11f4;
+        if (nx) d = ((YsFormLevelEntry*)nx)->exp - ((YsSaveBattle*)sv)->summon_exp;
         YS__MESSAGE__Sprintf(cm_stat_work + 0x564, D_00373370, d);
         YS__MESSAGE__Sprintf(cm_stat_work + 0x584, D_00373370, lv + 2);
         break;
@@ -1304,6 +1304,8 @@ void Tz__CmEquip__Exit(BD_VALUE* bd) { cmequip_free_item_info(bd); }
 
 // 00267620 (was src/anon/auto80_199_queue.cpp)
 namespace n00267620 {
+// Equip menu: creates the item info window the first time and fills it for the party
+// member.
 /*TARGET 00267620*/
 u32 cmequip_alloc_item_info() asm("_Z23cmequip_alloc_item_infov");
 u32 cmequip_alloc_item_info() {
@@ -1319,6 +1321,7 @@ u32 cmequip_alloc_item_info() {
 
 // 00267690 (was src/anon/auto80_199_queue.cpp)
 namespace n00267690 {
+// Equip menu: frees the item info window.
 /*TARGET 00267690*/
 void cmequip_free_item_info() asm("_Z22cmequip_free_item_infov");
 void cmequip_free_item_info() {

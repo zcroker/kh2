@@ -429,6 +429,8 @@ struct Obj {
     u32 vt; Mgr* mgr; u8 pad[0x88]; V16 arr[8]; u8 m110[0xb0]; u32 h1c0;
 };
 
+// Background object destructor: releases its model and motion, destroys its parts and
+// frees it.
 void dk__BgObj__dtor(Obj* o) asm("dk__BgObj__dtor");
 void dk__BgObj__dtor(Obj* o) {
     o->vt = (u32)dk_bg_obj_vtable;
@@ -604,6 +606,8 @@ namespace w60 {
 void dk__Aabbox__getCenter(void*, void*) asm("dk__Aabbox__getCenter");
 void* func_0016b0d0(void) asm("func_0016b0d0");
 f32* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
+// Draws a background object: centres its position on its bounding box, moving the height
+// to the player's height when the player stands inside the box.
 void dk__BgObj__draw(BgObjData* bgobj) asm("dk__BgObj__draw");
 void dk__BgObj__draw(BgObjData* bgobj) {
     u32 tmp[4] __attribute__((aligned(16)));

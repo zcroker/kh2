@@ -297,6 +297,7 @@ s32 func_0028acc8(u32) asm("func_0028acc8");
 void func_0028abe0(u32) asm("func_0028abe0");
 void mumi_leave_new_marks(void) asm("mumi_leave_new_marks");
 void func_0028ce38(void) asm("func_0028ce38");
+// MUMI menu: closes all its layouts and selection lists.
 /*TARGET 00248828*/
 void mumi_leave_all(void) asm("mumi_leave_all");
 void mumi_leave_all(void) {
@@ -649,6 +650,7 @@ s32 func_0028acc8(u32) asm("func_0028acc8");
 void select_clear_items(u32) asm("select_clear_items");
 extern u32 mumi_top_sel asm("mumi_top_sel");
 extern u32 mumi_sel asm("mumi_sel");
+// MUMI menu: clears the items of both selection lists when they are not running.
 /*TARGET 00249098*/
 void mumi_clear_select_items(void) asm("mumi_clear_select_items");
 void mumi_clear_select_items(void) {
@@ -782,6 +784,8 @@ s32 func_002891e8(u8*) asm("func_002891e8");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
+// MUMI menu: marks the selected entry as seen, changes its "new" mark animation and
+// clears the sub menu's new flag.
 /*TARGET 002493c8*/
 void mumi_mark_current_seen(void) asm("mumi_mark_current_seen");
 void mumi_mark_current_seen(void)

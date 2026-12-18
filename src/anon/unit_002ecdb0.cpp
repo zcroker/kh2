@@ -32,7 +32,7 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 // 002ecd98 (gap): action method, clears the velocity and copies the base height
 extern "C" void func_002ecd98(u32, u8* o) {
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(o + 32) : "memory");
-    ((ActObj2ecdb0*)o)->field_f0 = ((ActObj2ecdb0*)o)->field_128;
+    ((ActObj2ecdb0*)o)->field_f0 = ((ActObj2ecdb0*)o)->base_height;
 }
 
 // 002ecdb0 (was src/anon/batch_w3.cpp)
@@ -118,7 +118,7 @@ void Ts__ACTION_LIMIT_PETERPAN__start(u32, u8* o) asm("Ts__ACTION_LIMIT_PETERPAN
 void Ts__ACTION_LIMIT_PETERPAN__start(u32, u8* o) {
     func_00195858(o + 272, 62);
     asm volatile("vsub.xyzw $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(o + 32) : "memory");
-    ((ActObj2ecdb0*)o)->field_f0 = ((ActObj2ecdb0*)o)->field_128;
+    ((ActObj2ecdb0*)o)->field_f0 = ((ActObj2ecdb0*)o)->base_height;
 }
 }  // namespace n002ece98
 
@@ -899,6 +899,8 @@ u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 s32 func_0016a070(u8*) asm("func_0016a070");
 s32 func_0016c008(u8*, s32) asm("func_0016c008");
 u8* Ts__XEMNAS__Get(u32, u32, u32, u32) asm("_Z15Ts__XEMNAS__Getjjjj");
+// Finds a Xemnas object (id 4007) in the level: with `want` 0 returns the one not in
+// mode 1, otherwise the one in mode 1.
 /*TARGET 002edbf8*/
 u8* Ts__XEMNAS__Get(u32 want, u32, u32, u32) asm("_Z15Ts__XEMNAS__Getjjjj");
 u8* Ts__XEMNAS__Get(u32 want, u32, u32, u32)

@@ -216,6 +216,8 @@ void Tz__JmPuzzle__CtrlGame() asm("Tz__JmPuzzle__CtrlGame");
 void Tz__JmPuzzle__CtrlTutorial() asm("Tz__JmPuzzle__CtrlTutorial");
 void Tz__JmPuzzle__CtrlItemGet() asm("Tz__JmPuzzle__CtrlItemGet");
 void Tz__JmTreasure__CtrlPieceInfo() asm("Tz__JmTreasure__CtrlPieceInfo");
+// Journal puzzle screen: runs the control function for the current menu mode (top,
+// select, game, tutorial, item get, piece info).
 void Tz__JmPuzzle__Control(void) asm("Tz__JmPuzzle__Control");
 void Tz__JmPuzzle__Control(void) {
     switch (func_00287bc0()) {

@@ -174,6 +174,7 @@ union Count293 { s16 n; u32 w; };
 union List293 { u32* p; u32 w; };
 extern Count293 unit_load_queue_count asm("unit_load_queue_count");
 extern List293 unit_load_queue asm("unit_load_queue");
+// Removes the first entry from the unit load queue.
 /*TARGET 002930d8*/
 void unitload_queue_pop_front(void) asm("unitload_queue_pop_front");
 void unitload_queue_pop_front(void)
@@ -524,6 +525,8 @@ extern W1590C4* chg_member_member asm("chg_member_member");
 extern u8 chg_party_request_flag asm("chg_party_request_flag");
 extern u8 D_0035f4f9 asm("D_0035f4f9");
 extern u8 D_0035f4fa asm("D_0035f4fa");
+// Party change menu setup: resets its flags and makes a copy of the current party member
+// list.
 /*TARGET 00293708*/
 void Tz__ChgMember__Init(void) asm("Tz__ChgMember__Init");
 void Tz__ChgMember__Init(void) {
@@ -626,6 +629,7 @@ u32 TASK_MANAGER__hasTask(...) asm("TASK_MANAGER__hasTask");
 extern "C" u32 func_00103eb0(...) asm("func_00103eb0");
 u32 YS__CACHE_BUFF__IsFlushing(...) asm("YS__CACHE_BUFF__IsFlushing");
 extern u8 D_00293848 asm("D_00293848");
+// Party change menu: returns true once its loading task and cache flush are done.
 /*TARGET 002938f0*/
 u32 ChgMember::isLoadFinish() {
     if (D_0035f4f9 == 0) {
@@ -1044,6 +1048,8 @@ void func_00294020(u32* bits)
 
 // 002941a8 (was src/tozawa/jm_info.cpp)
 namespace Tz { // method 002941a8
+// Journal: returns true if a world is open (worlds 16 and up always are, others need
+// their progress flag).
 /*TARGET 002941a8*/
 u32 JmInfo::isWorldOpen(JmWorldDataInfo const* info) {
     u32 world = (u32)(s32)info->world;
@@ -1077,6 +1083,7 @@ namespace n00294208 {
 
 u8* func_00294000(s32) asm("func_00294000");
 u8 func_002941d8(u8*) asm("func_002941d8");
+// Journal: returns the story log entry for an id, or 0.
 /*TARGET 00294208*/
 s32 Tz__JmInfo__GetStoryLog(s32 id) asm("Tz__JmInfo__GetStoryLog");
 s32 Tz__JmInfo__GetStoryLog(s32 id) {
@@ -1225,6 +1232,8 @@ namespace n00294480 {
 
 s32 func_00181500(u16) asm("func_00181500");
 s32 func_001a3570(u16) asm("func_001a3570");
+// Journal: returns 1 if a character diagram entry is unlocked (by a story flag or a
+// count).
 /*TARGET 00294480*/
 s32 Tz__JmInfo__isEnableDiagramChara(u16* o) asm("Tz__JmInfo__isEnableDiagramChara");
 s32 Tz__JmInfo__isEnableDiagramChara(u16* o) {  // record_lookup_success
@@ -1311,6 +1320,8 @@ namespace n002945a8 {
 u32 func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 u32 func_00287bc0(...) asm("func_00287bc0");
 u32 Tz__JmWorldSel__LeaveAll(...) asm("Tz__JmWorldSel__LeaveAll");
+// Journal world select: when no menu mode is running, closes all world select parts and
+// clears its state flag.
 /*TARGET 002945a8*/
 u32 jmworldsel_leave_on_mode0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25jmworldsel_leave_on_mode0jjjjjjjj");
 u32 jmworldsel_leave_on_mode0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1650,6 +1661,7 @@ void Tz__JmWorldSel__FileAlloc(void) {
 
 // 00294ea8 (was src/anon/auto80_199_queue.cpp)
 namespace n00294ea8 {
+// Journal world select: frees its layout file and data if loaded.
 /*TARGET 00294ea8*/
 void Tz__JmWorldSel__LeaveAll(void) asm("_Z24Tz__JmWorldSel__LeaveAllv");
 void Tz__JmWorldSel__LeaveAll(void) {
@@ -1966,6 +1978,7 @@ s32 func_0028afa8(void*) asm("func_0028afa8");
 s32 func_0028b040(void*) asm("func_0028b040");
 u8* func_002891b8(void*, s32) asm("func_002891b8");
 void func_00138c10(void*, s32) asm("func_00138c10");
+// Journal world select: marks only the selected row with the highlighted sequence.
 /*TARGET 002955a8*/
 void Tz__JmWorldSel__DrawUpdate(void) asm("Tz__JmWorldSel__DrawUpdate");
 void Tz__JmWorldSel__DrawUpdate(void) {
@@ -2063,6 +2076,7 @@ void func_0023f800(void*) asm("func_0023f800");
 extern u8 jm_report_file_requested asm("jm_report_file_requested");
 extern u8 D_0035f591 asm("D_0035f591");
 extern void* jm_report_layfile asm("jm_report_layfile");
+// Journal report setup: creates its layout file object.
 /*TARGET 002957b8*/
 void Tz__JmReport__Init(void) asm("Tz__JmReport__Init");
 void Tz__JmReport__Init(void)

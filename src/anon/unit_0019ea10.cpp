@@ -146,6 +146,7 @@ void dk__Blur__setBlurRot(f32, u32) asm("dk__Blur__setBlurRot");
 void dk__Blur__setEnable(s32) asm("dk__Blur__setEnable");
 void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
 struct BlurState { u32 started : 1; u32 rest : 31; void* on; u8 b8; u8 p9[3]; u16 x; u16 p0e; u16 y; u16 p12; f32 f20; u32 i24; u8 tail[4]; };
+// Starts a blur effect: sets its type, centre, rotation and fades it in over `t`.
 void blur_start(BlurState* self, f32 t) asm("_ZN2YS4BLUR5startEf");
 void blur_start(BlurState* self, f32 t)
 {
@@ -230,6 +231,7 @@ namespace n0019ee28 {
 union Cell00350448 { s32 i; f32 f; };
 extern Cell00350448 D_00350448[9] asm("D_00350448");
 extern f32 D_00350464 asm("D_00350464");
+// Clears the blur effect settings at startup.
 void YS__BLUR__static_init_destruct(u32, u32, u32, u32) asm("_Z30YS__BLUR__static_init_destructjjjj");
 void YS__BLUR__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {

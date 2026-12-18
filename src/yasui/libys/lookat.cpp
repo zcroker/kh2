@@ -196,6 +196,7 @@ void YS__FADE__start(void*, f32, f32, f32) asm("YS__FADE__start");
 
 // 1b0728
 namespace src5 {
+// Look-at: starts looking at a point, fading in over time `f`.
 void YS__LOOKAT__start(u8* o, Q16* q, u32 c, f32 f) asm("YS__LOOKAT__start");
 void YS__LOOKAT__start(u8* o, Q16* q, u32 c, f32 f) {
     if (((YsLookAt*)o)->field_c >= 0) {

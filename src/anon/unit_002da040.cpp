@@ -418,6 +418,7 @@ namespace n002da958 {
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void YS__MOTION__capture(u8*, u8*, s32, f32) asm("YS__MOTION__capture");
+// Honey minigame player: starts the special motion on the pod and Pooh objects.
 /*TARGET 002da958*/
 void Ti__MGHachimitsuPlayer__start_special_motion(u8* p) asm("Ti__MGHachimitsuPlayer__start_special_motion");
 void Ti__MGHachimitsuPlayer__start_special_motion(u8* p)
@@ -951,6 +952,7 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 
+// Honey minigame gopher leave: removes its balloon and runs the base leave.
 void func_002db188(u8* p) asm("func_002db188");
 void func_002db188(u8* p) {
     HmGopher* g = (HmGopher*)p;
@@ -1775,7 +1777,7 @@ f32 Ti__MGHachimitsuPo__get_horizontal_pos(u8* a0) {
     r.y = 0.0f;
     r.z = 0.0f;
     if (po->separate_blow) {
-        po->horizontal_pos = r.x + po->field_bd0 * dk_vsync_func_frame_time;
+        po->horizontal_pos = r.x + po->horizontal_vel * dk_vsync_func_frame_time;
     } else if (po->hit_timer > r.y) {
         f32 s = func_002d73f0(cam)->field_30;
         f32 dt = dk_vsync_func_frame_time;
@@ -1791,6 +1793,7 @@ f32 Ti__MGHachimitsuPo__get_horizontal_pos(u8* a0) {
 // 002dc100 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002dc100 {
 u32 func_001c0cd8(...) asm("func_001c0cd8");
+// Honey minigame: returns the separate blow value for Pooh when he is not attached.
 /*TARGET 002dc100*/
 f32 func_002dc100(u32 a0) asm("_Z13func_002dc100j");
 f32 func_002dc100(u32 hmPo) {

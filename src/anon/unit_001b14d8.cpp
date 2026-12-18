@@ -131,6 +131,7 @@ extern "C" {
 extern u1b14d8_list::List1b D_01d44100_l asm("ys_light_list");
 extern u1b14d8_list::Pool1b D_01d44108_l asm("ys_light_pool");
 void YS__LIGHT__destroy(u1b14d8_list::N1b* n);
+// Destroys every light effect in the list.
 void func_001b18e8() {
     using namespace u1b14d8_list;
     N1b* n = D_01d44100_l.head;

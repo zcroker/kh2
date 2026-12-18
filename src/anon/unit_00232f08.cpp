@@ -185,6 +185,7 @@ void sa__EVENT__motion_read_set(char* name, s32 type, s32 id, s32 d, s32 flag) {
 
 // 00233280 (was src/sasa/event.cpp)
 namespace sa { // method 00233280
+// Event: sets the actor flags on an object so the cutscene controls it.
 /*TARGET 00233280*/
 void EVENT::setActorParam(YS::OBJ* obj) {
     YsObj* o = (YsObj*)this;  // the flags written are YS::OBJ fields of this
@@ -258,6 +259,8 @@ u32* func_00227d10(s16) asm("func_00227d10");
 u32 YS__OBJENTRY__Appear(u32, void*, f32) asm("YS__OBJENTRY__Appear");
 void func_00233280(u32) asm("func_00233280");
 typedef unsigned int u128 __attribute__((mode(TI)));
+// Cutscene command: spawns the save point object for a sequence if it is not already
+// there.
 /*TARGET 00233410*/
 void sa__EVENT__set_seq_save_point(u8* p) asm("sa__EVENT__set_seq_save_point");
 void sa__EVENT__set_seq_save_point(u8* p) {

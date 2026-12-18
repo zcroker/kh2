@@ -807,6 +807,7 @@ void Tz__GumiPause__FadeOutAdvice(void) {
 
 // 00280290 (was src/anon/auto80_199_queue.cpp)
 namespace n00280290 {
+// Gummi pause menu: returns true while any of the three advice windows is shown.
 /*TARGET 00280290*/
 u32 Tz__GumiPause__isExistAdvice(void) asm("_Z28Tz__GumiPause__isExistAdvicev");
 u32 Tz__GumiPause__isExistAdvice(void) {
@@ -2101,6 +2102,7 @@ extern s16 D_0035f280 asm("D_0035f280");
 extern u32 itempicdraw_load_wait asm("itempicdraw_load_wait");
 extern u8 D_0035f298 asm("D_0035f298");
 void cmItemLeavePopup(void) asm("_ZN2Tz6CmItem10LeavePopupEv");
+// Gummi pause menu: closes the item pop-up and its picture and resets its state.
 /*TARGET 00281c50*/
 void cmItemLeavePopup(void) asm("_ZN2Tz6CmItem10LeavePopupEv");
 void cmItemLeavePopup(void)

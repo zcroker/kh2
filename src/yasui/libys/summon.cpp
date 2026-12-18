@@ -331,6 +331,7 @@ s32 YS__SUMMON__IsPlayEvent(u32 id, YsSumObj* o)
 
 }  // extern "C"
 
+// Summon: loads the files of the selected summon and its limit, optionally locking them.
 void SUMMON_Read(bool lock)
 {
     YsSumEntry* s = func_001d6d88();
@@ -343,6 +344,8 @@ void SUMMON_Read(bool lock)
 
 extern "C" {
 
+// Summon: creates the summon object at the position (only one at a time) and starts its
+// appear action.
 YsSumObj* YS__SUMMON__Appear(V4* pos, f32 ang)
 {
     YsSumEntry* e = func_001d6d88();
@@ -356,6 +359,7 @@ YsSumObj* YS__SUMMON__Appear(V4* pos, f32 ang)
 
 }  // extern "C"
 
+// Summon: starts the end (leave) thread and clears the saved summon id.
 void YS__SUMMON__start_end_thread(u32, u32, u32, u32) asm("_Z28YS__SUMMON__start_end_threadjjjj");
 void YS__SUMMON__start_end_thread(u32, u32, u32, u32)
 {
@@ -459,6 +463,7 @@ s32 SUMMON::MakeGenieFormList(char* list)
 
 extern "C" {
 
+// Summon: picks a random Genie form from the list of forms that can be used.
 s8 YS__SUMMON__pick_random_genie_form(void)
 {
     s8 buf[16];

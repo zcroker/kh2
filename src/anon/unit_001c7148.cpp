@@ -34,11 +34,12 @@ namespace n001c7148 {
 struct M1c7148 { Vq a, b; };
 extern M1c7148 ys_prize_effect_manager asm("ys_prize_effect_manager");
 void dk__Octree__collisionToMap(M1c7148*) asm("dk__Octree__collisionToMap");
+// Prize: runs a map collision test along the prize's movement.
 void collision_to_map_from_obj(u8* p) asm("collision_to_map_from_obj");
 void collision_to_map_from_obj(u8* p) {
     M1c7148* m = &ys_prize_effect_manager;
     m->a = *(Vq*)((YsPrizeEffect*)p)->pos;
-    m->a.y += ((YsPrizeEffect*)p)->field_4c[1];
+    m->a.y += ((YsPrizeEffect*)p)->prize_param[1];
     m->a.w = 1.0f;
     m->b = *(Vq*)((YsPrizeEffect*)p)->dir;
     m->b.w = 1.0f;
@@ -406,7 +407,7 @@ s32 YS__PRIZEEFFECT__can_get(u8* p, void* o) {  // copy_quad_if_flag
     if (!((F28*)p)->on) return 0;
     f32 v[4] __attribute__((aligned(16)));
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(v), "r"(p) : "$8", "memory");
-    v[1] += ((YsPrizeEffect*)p)->field_4c[1];
+    v[1] += ((YsPrizeEffect*)p)->prize_param[1];
     return YS__PRIZE__CanGet(o, v);
 }
 } // n001c7950

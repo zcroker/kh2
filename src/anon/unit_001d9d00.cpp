@@ -104,6 +104,7 @@ namespace n001d9dd0 {
 struct W1759Entry { u8 pad[4]; u8 a, b, c; u8 pad2[3]; };
 struct W1759Table { u32 x0; s32 n; W1759Entry e[1]; };
 extern W1759Table* D_01d5baa8 asm("D_01d5baa8");
+// Returns the jigsaw table entry that matches the three keys, or 0.
 /*TARGET 001d9dd0*/
 W1759Entry* YS__JIGSAW__GetTable(s32 a, s32 b, s32 c) asm("YS__JIGSAW__GetTable");
 W1759Entry* YS__JIGSAW__GetTable(s32 a, s32 b, s32 c) {
@@ -194,6 +195,8 @@ u32 YS__JIGSAW__GetTable(u8, u8, u32) asm("YS__JIGSAW__GetTable");
 s32 YS__JIGSAW__is_get(u32) asm("YS__JIGSAW__is_get");
 u32 YS__OBJ__start_pax(u8*, s32, s32, s32, s32) asm("YS__OBJ__start_pax");
 typedef void (*VFn)(u8*);
+// Jigsaw puzzle piece: finds its table entry; if not collected yet shows its effect,
+// otherwise removes it.
 /*TARGET 001d9f30*/
 void YS__JIGSAWPIECE___OVR_initialize(u8* p) asm("YS__JIGSAWPIECE___OVR_initialize");
 void YS__JIGSAWPIECE___OVR_initialize(u8* p)
@@ -359,6 +362,8 @@ namespace n001da248 {
 extern u8 ys_prize_kind16_instance asm("ys_prize_kind16_instance");
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 ys_prize_kind16_vtable asm("ys_prize_kind16_vtable");
+// Prize manager (kind 16) destructor: clears the instance pointer and runs the base
+// destructor.
 /*TARGET 001da248*/
 u32 YS__PRIZE_KIND16__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__PRIZE_KIND16__dtorjjjj");
 u32 YS__PRIZE_KIND16__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1427,6 +1432,7 @@ void YS__CROWDEFFECT__PreExec(void) asm("YS__CROWDEFFECT__PreExec");
 void func_001c2578(u32) asm("func_001c2578");
 extern u32 ys_player asm("ys_player");
 extern u8 D_00352a60[] asm("D_00352a60");
+// Crowd object per frame: stores the player position and runs the crowd effects.
 /*TARGET 001dbad0*/
 void YS__CROWDOBJ___OVR_exec(u32 a) asm("YS__CROWDOBJ___OVR_exec");
 void YS__CROWDOBJ___OVR_exec(u32 a) {
@@ -1445,6 +1451,7 @@ namespace n001dbb38 {
 typedef void (*VFn)(void*);
 void* YS__ENEMY__Each(void*) asm("YS__ENEMY__Each");
 int func_0019c410(void*) asm("func_0019c410");
+// Crowd: makes the first enemy that passes a check leave.
 /*TARGET 001dbb38*/
 void YS__CROWDOBJ__LeaveSomebody(void) asm("YS__CROWDOBJ__LeaveSomebody");
 void YS__CROWDOBJ__LeaveSomebody(void) {

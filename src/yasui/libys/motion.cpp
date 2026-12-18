@@ -89,6 +89,7 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 extern "C" u32 func_00170950(...) asm("func_00170950");
 
+// Motion: frees the motion set if it has one.
 void YS__MOTION__free_mset(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
     r16 = r4;
@@ -126,6 +127,8 @@ extern "C" u32 YS__MOTION__id_to_num(...) asm("YS__MOTION__id_to_num");
 extern "C" u32 YS__MOTION__set_hook(...) asm("YS__MOTION__set_hook");
 extern "C" u32 func_001a97b8(...) asm("func_001a97b8");
 
+// Motion: sets up the hook (attach point) data for the current animation if the motion
+// set has one.
 void YS__MOTION__hook(u32 motion) {
     u32 motion_copy = motion;
     u32 anim = YS__MOTION__id_to_num(motion);
@@ -484,6 +487,7 @@ struct W1752Ent { u32 a; f32 x; f32 y; s32 z; u32 w; };
 struct W1752Ring { s32 idx; u32 pad; W1752Ent e[4]; };
 struct W1752Q { u8 pad[0x3c]; W1752Ring r; };
 
+// Motion queue: adds an entry to the four-slot ring buffer and returns it.
 W1752Ent* w1752_wt_0017f3d8(W1752Q* q, u32 a, f32 x, f32 y, s32 z) asm("_Z22YS__MOTION__push_queuejjjj");
 W1752Ent* w1752_wt_0017f3d8(W1752Q* q, u32 a, f32 x, f32 y, s32 z) {
     W1752Ring* r = &q->r;
@@ -647,6 +651,7 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Motion: clears the queue and starts an animation.
 void func_0017f430(u32 motion, u32 anim, f32 blend_time, f32 start_frame) {
     f32 blend_copy = blend_time;
     f32 frame_copy = start_frame;

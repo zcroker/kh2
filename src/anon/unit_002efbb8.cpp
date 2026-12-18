@@ -20,6 +20,7 @@ struct SaveHeader2efbb8 {
 
 extern "C" {
 
+// Returns the region code for the save header (Japan, US or Europe).
 u16 save_region_code(void) {
     u16 r = 0x5355;
     switch (REGION_Get()) {

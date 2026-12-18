@@ -101,7 +101,7 @@ struct YsSheet {
     f32 hitback_add;             // 0x1c8 added to the hitback strength (BTLOBJ::set_hitback)
     YsPartyAbility ability;     // 0x1cc
     u8 pad_0x1e4[0x1fc - 0x1e4];
-    u8 field_1fc;               // 0x1fc subtracted from the damage when count_div4_compare(sheet) is set
+    u8 damage_reduce;               // 0x1fc subtracted from the damage when count_div4_compare(sheet) is set
     u8 pad_0x1fd[0x240 - 0x1fd];
     f32 low_hp_rate;            // 0x240 calc_damage: max_hp * this >= hp applies the low-HP damage scale
     union {
@@ -125,7 +125,7 @@ typedef char check_YsSheet_max_hp[(offsetof(YsSheet, max_hp) == 0x4) ? 1 : -1];
 typedef char check_YsSheet_field_12c[(offsetof(YsSheet, field_12c) == 0x12c) ? 1 : -1];
 typedef char check_YsSheet_gauge[(offsetof(YsSheet, gauge) == 0x0) ? 1 : -1];
 typedef char check_YsSheet_damage_max[(offsetof(YsSheet, damage_max) == 0x198) ? 1 : -1];
-typedef char check_YsSheet_field_1fc[(offsetof(YsSheet, field_1fc) == 0x1fc) ? 1 : -1];
+typedef char check_YsSheet_field_1fc[(offsetof(YsSheet, damage_reduce) == 0x1fc) ? 1 : -1];
 typedef char check_YsSheet_low_hp_rate[(offsetof(YsSheet, low_hp_rate) == 0x240) ? 1 : -1];
 typedef char check_YsSheet_extra_item[(offsetof(YsSheet, extra_item) == 0x248) ? 1 : -1];
 typedef char check_YsSheet_mp[(offsetof(YsSheet, mp) == 0x180) ? 1 : -1];

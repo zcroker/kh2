@@ -511,6 +511,7 @@ void Tz__JmReport__FileAlloc(void)
 
 // 00296ab0 (was src/anon/auto80_199_queue.cpp)
 namespace n00296ab0 {
+// Journal report: frees its layout file and data if loaded.
 /*TARGET 00296ab0*/
 void Tz__JmReport__LeaveAll(void) asm("_Z22Tz__JmReport__LeaveAllv");
 void Tz__JmReport__LeaveAll(void) {
@@ -692,6 +693,8 @@ namespace g00296f28 {
 s32 func_00287bc0(void) asm("func_00287bc0");
 void Tz__Jiminy__GetMainFrameLRMode(s32, s32*, s32*) asm("Tz__Jiminy__GetMainFrameLRMode");
 u32 func_00296da8(s32) asm("func_00296da8");
+// Journal story list callback: returns 1 for the two side keys (setting the L/R mode),
+// otherwise whether the entry is below 9.
 s32 cb(s32 a0) asm("D_00296f28");
 s32 cb(s32 a0) {
     s32 x, y;
@@ -750,6 +753,7 @@ u32 JmStory::Init() {
 namespace n00296fd0 {
 extern u32 jm_story_work asm("jm_story_work");
 u32 func_00106420(...) asm("func_00106420");
+// Journal story: frees its work memory.
 /*TARGET 00296fd0*/
 void Tz__JmStory__Exit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z17Tz__JmStory__Exitjjjjjjjj");
 void Tz__JmStory__Exit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

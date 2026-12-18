@@ -770,6 +770,7 @@ void YS__SELECTOR__SetPauseMode(s32) asm("YS__SELECTOR__SetPauseMode");
 void func_00197760(void) asm("func_00197760");
 void func_00197c90(void) asm("func_00197c90");
 void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
+// World map event start: stores its values, sets pause mode and hides the HUD group.
 void worldmap__Event__ctor(s32* a0, s32 a1, s32 a2) asm("worldmap__Event__ctor");
 void worldmap__Event__ctor(s32* a0, s32 a1, s32 a2) {
     a0[0] = a1; a0[1] = a2;
@@ -790,6 +791,7 @@ void func_001c11a8(u32) asm("func_001c11a8");
 void func_00197780(void) asm("func_00197780");
 void YS__EVENT__LayerOn(void) asm("YS__EVENT__LayerOn");
 void func_00139858(u32) asm("func_00139858");
+// World map event end: restores pause, camera, layers and the HUD group.
 void worldmap__Event__dtor(void) asm("worldmap__Event__dtor");
 void worldmap__Event__dtor(void) {
     D_00361a50 = 0;
@@ -810,6 +812,7 @@ void YS__EVENT__LayerOn(void) asm("YS__EVENT__LayerOn");
 void func_00139858(u32) asm("func_00139858");
 extern u32 D_00361a50 asm("D_00361a50");
 extern u8* ys_player asm("ys_player");
+// World map event end: restores pause, camera, layers and the HUD group.
 void worldmap__Event__dtor_2(void) asm("worldmap__Event__dtor_2");
 void worldmap__Event__dtor_2(void) {
     D_00361a50 = 0;
@@ -925,6 +928,7 @@ void func_002bfd90(void) asm("func_002bfd90");
 void func_002bfd90(void) {
     worldmap__Event__exec(D_00361a50);
 }
+// World map: shows all episode symbols and ends the current world map event.
 void func_002bfdb0(void) asm("func_002bfdb0");
 void func_002bfdb0(void) {
     worldmap__Symbol__appearEpisodeAll();

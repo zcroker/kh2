@@ -1055,6 +1055,7 @@ namespace n002d0b88 {
 void YS__OBJ__set_xyzrot(...) asm("YS__OBJ__set_xyzrot");
 void matrix_to_euler(...) asm("matrix_to_euler");
 u32 func_0016ace0(...) asm("func_0016ace0");
+// Minigame object: sets its position and rotation from a matrix.
 /*TARGET 002d0b88*/
 void Ti__MGObj__set_matrix(u32 a0, u32 a1) asm("_Z21Ti__MGObj__set_matrixjj");
 void Ti__MGObj__set_matrix(u32 a0, u32 a1) {
@@ -1073,6 +1074,7 @@ namespace n002d0bd8 {
 void YS__OBJ__set_xyzrot(...) asm("YS__OBJ__set_xyzrot");
 void matrix_to_euler(...) asm("matrix_to_euler");
 u32 func_0016ace0(...) asm("func_0016ace0");
+// Minigame object: sets its position and rotation from a matrix.
 /*TARGET 002d0bd8*/
 void Ti__MGObj__set_matrix_2(u32 a0, u32 a1) asm("_Z23Ti__MGObj__set_matrix_2jj");
 void Ti__MGObj__set_matrix_2(u32 a0, u32 a1) {
@@ -1122,6 +1124,7 @@ namespace n002d0cf0 {
 // 00109450: moved to src/anon/unit_001085a8.cpp
 
 void func_001dc818(u32) asm("func_001dc818");
+// Minigame object: hibernates it, freeing its effect and hiding it.
 /*TARGET 002d0cf0*/
 void Ti__MGObj__hibernate(u8* p) asm("Ti__MGObj__hibernate");
 void Ti__MGObj__hibernate(u8* p) {
@@ -1172,6 +1175,8 @@ struct Flags108 {
     u32 b10 : 1;
     u32 rest : 21;
 };
+// Minigame object: wakes it from hibernation, restoring its flags and running its wake
+// hook.
 /*TARGET 002d0d88*/
 void Ti__MGObj__awake_from_hibernation(u8* p) asm("Ti__MGObj__awake_from_hibernation");
 void Ti__MGObj__awake_from_hibernation(u8* p) {
@@ -1951,6 +1956,7 @@ inline static void v4set(V4 *v, f32 a, f32 b, f32 c, f32 d)
   v->z = c;
   v->w = d;
 }
+// Oarashi minigame: keeps a point inside the default screen area (70,5 to 70,240).
 /*TARGET 002d1b90*/
 void Ti__MGOarashi__clamp_to_view_default(u8 *a, u8 *b) asm("Ti__MGOarashi__clamp_to_view_default");
 void Ti__MGOarashi__clamp_to_view_default(u8 *a, u8 *b)
@@ -2257,6 +2263,7 @@ u32 Ti__MGOarashi___prepare_zone(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002d2158 {
 s32 func_002cf270(u8*, s32) asm("func_002cf270");
 u32 Ti__MiniGame__obj_is_visible(u8*, u32) asm("Ti__MiniGame__obj_is_visible");
+// Minigame: returns whether a zone entry is visible.
 u32 func_002d2158(u8* self, u8* e) asm("func_002d2158");
 u32 func_002d2158(u8* self, u8* e)
 {

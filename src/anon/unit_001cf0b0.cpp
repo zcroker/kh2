@@ -59,6 +59,7 @@ s32 func_001cefb0(Obj1cefb0* o, Msg1cefb0* m)
 
 // ---- 001cf0b0 from src/anon/tiny_auto80_queue.cpp
 namespace n001cf0b0 {
+// Mickey: returns 1 when the move input points left (negative x).
 u32 float2608_negative(u8* a0) asm("_Z18float2608_negativePh");
 u32 float2608_negative(u8* a0) {
     Ys1cfCommand* command = U1CF_PL(a0)->command;
@@ -272,6 +273,8 @@ namespace n001cf5b0 {
 void YS__PLAYER__ctor_b(void*, u32, s32, u32, u32) asm("YS__PLAYER__ctor_b");
 void func_00158a90(void*) asm("func_00158a90");
 extern u8 ys_nmplayer_vtable[] asm("ys_nmplayer_vtable");
+// Mickey as player base constructor: sets the base player, vtable and his camera
+// settings.
 void YS__NMPLAYER__NMPLAYER_base(W1807Cam* p, u32 a1, u32 a2, u32 a3) asm("YS__NMPLAYER__NMPLAYER_base");
 void YS__NMPLAYER__NMPLAYER_base(W1807Cam* p, u32 a1, u32 a2, u32 a3) {
     YS__PLAYER__ctor_b(p, a1, 11, a2, a3);
@@ -289,6 +292,7 @@ namespace n001cf698 {
 void YS__PLAYER__ctor_b(void*, u32, s32, u32, u32) asm("YS__PLAYER__ctor_b");
 void func_00158a90(void*) asm("func_00158a90");
 extern u8 ys_nmplayer_vtable[] asm("ys_nmplayer_vtable");
+// Mickey as player constructor: sets the base player, vtable and his camera settings.
 void YS__NMPLAYER__NMPLAYER(W1807Cam* p, u32 a1, u32 a2, u32 a3) asm("YS__NMPLAYER__NMPLAYER");
 void YS__NMPLAYER__NMPLAYER(W1807Cam* p, u32 a1, u32 a2, u32 a3) {
     YS__PLAYER__ctor_b(p, a1, 11, a2, a3);
@@ -309,6 +313,7 @@ void func_00198860(u8*, s32) asm("func_00198860");
 void func_0017a7d8(u8*) asm("func_0017a7d8");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 void YS__OBJ__set_xyzrot(u8*, Vq*) asm("YS__OBJ__set_xyzrot");
+// Mickey: resets his state and sets his rotation to zero.
 void func_001cf780(u8* p) asm("func_001cf780");
 void func_001cf780(u8* p) {
     func_001780d8(p);
@@ -491,6 +496,7 @@ static inline f32 W248Clamp(f32 v, f32 lim) {
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 W248V4* func_0016b0a0(W248Mv*) asm("func_0016b0a0");
 void YS__OBJ__set_xyzrot(W248Mv*, W248V4*) asm("YS__OBJ__set_xyzrot");
+// Gun action: turns the gun with the input while active, inside its limits.
 void YS__ACTION_NMGUN__control(void* self, W248Mv* m) asm("YS__ACTION_NMGUN__control");
 void YS__ACTION_NMGUN__control(void* self, W248Mv* m) {
     W248V4 v = *func_0016b0a0(m);
@@ -811,6 +817,8 @@ void w8008_wt1987a8(W8008Obj*, char*, W8008Obj*) asm("_Z24YS__STDOBJ__start_came
 s32 YS__TARGET__Replace(W8008Obj*, W8008Obj*) asm("YS__TARGET__Replace");
 void YS__MOTION__capture(void*, W8008Obj*, s32, f32) asm("YS__MOTION__capture");
 void YS__RECOV__Exec(s32) asm("YS__RECOV__Exec");
+// Mickey Holy Light recovery: stops the stun, switches the target, plays the recovery
+// motion and heals.
 void w8008_recov_holylight(W8008Obj* m) asm("_ZN2YS6MICKEY15recov_holylightEv");
 void w8008_recov_holylight(W8008Obj* m)
 {
@@ -833,6 +841,8 @@ void w8008_motion_push(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffP
 void w8008_wt1987a8(W8008Obj*, char*, W8008Obj*) asm("_Z24YS__STDOBJ__start_camerajjjj");
 s32 YS__TARGET__Replace(W8008Obj*, W8008Obj*) asm("YS__TARGET__Replace");
 void YS__MOTION__capture(void*, W8008Obj*, s32, f32) asm("YS__MOTION__capture");
+// Mickey Elixir recovery: stops the stun, switches the target, plays the recovery motion
+// and heals.
 s32 YS__MICKEY__recov_elixir(W8008Obj* self) asm("YS__MICKEY__recov_elixir");
 s32 YS__MICKEY__recov_elixir(W8008Obj* self)
 {

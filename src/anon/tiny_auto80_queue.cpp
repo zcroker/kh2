@@ -10516,7 +10516,7 @@ void duplicate_unplaced_00242368(u32 a0) {
 
 u32 duplicate_unplaced_002424c0(u32 a0) {
     u32 s0 = a0;
-    u32 t7 = ((Ta80Save*)func_001058e8())->field_2440;
+    u32 t7 = ((Ta80Save*)func_001058e8())->munny;
     u32 v0 = 0x000F423F;
     t7 += s0;
     return (u32)!((u32)(v0 < t7));

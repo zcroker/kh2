@@ -299,6 +299,8 @@ void func_001bb858(s32 a) {
     YS__SIGNAL__Call(15, a);
 }
 
+// Mission end cleanup: sets the mission end flags, stops the timer, restores pause and
+// camera states and aborts any game over.
 void YS__MISSION__PostEnd(void) {
     *(u32*)&MISSION_W->flags |= 4;
     *(u32*)&MISSION_W->flags |= 0x10;
@@ -493,6 +495,7 @@ void YS__MISSION__play_se_if(void* se) {
     }
 }
 
+// Sets the given bits in the current mission's flags.
 void YS__MISSION__set_flags528(u32 mask) {
     u32 bits = mask;
     if (func_001bb4a0() != 0) {
@@ -503,6 +506,7 @@ void YS__MISSION__set_flags528(u32 mask) {
     }
 }
 
+// Clears the given bits in the current mission's flags.
 void YS__MISSION__clear_flags528(u32 mask) {
     u32 bits = mask;
     if (func_001bb4a0() != 0) {
@@ -529,6 +533,7 @@ u32 YS__MISSION__info_flag_bit12(void) {
     return (v >> 12) & 1;
 }
 
+// Returns flag bit 1 of the current mission's info, or 0.
 u32 YS__MISSION__info_flag_bit1(void) {
     u32 r = 0;
     if (func_001bb4a0()) {
@@ -539,6 +544,7 @@ u32 YS__MISSION__info_flag_bit1(void) {
     return r;
 }
 
+// Returns the count warning sound of the current mission, or the given default.
 u32 YS__MISSION__get_count_warning_se(u32 defaultSe) {
     u32 se = defaultSe;
     if (func_001bb4a0() != 0) {
@@ -625,6 +631,7 @@ static inline __attribute__((always_inline)) void w246_h2(YsMission* self) {
 static inline __attribute__((always_inline)) void w246_h3(YsMission* self) {
     func_001ddd88(self->field_c);
 }
+// Sets up and tears down the mission work at startup and exit.
 void wt(u32 a, u32 b) asm("_Z33YS__MISSION__static_init_destructjjjj");
 void wt(u32 a, u32 b) {
     W246NoTail nt;

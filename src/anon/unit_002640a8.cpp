@@ -207,6 +207,7 @@ void Tz__CmStat__Init(void) {  // alloc_global_buffer
 // 002643d0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002643d0 {
 u32 func_00106420(...) asm("func_00106420");
+// Status menu exit: frees its work memory.
 /*TARGET 002643d0*/
 void Tz__CmStat__Exit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16Tz__CmStat__Exitjjjjjjjj");
 void Tz__CmStat__Exit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // release_global_buffer

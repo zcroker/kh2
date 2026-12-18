@@ -316,7 +316,7 @@ struct YsObj {
     u32 flags_588;                  // 0x588
     u32 flags_58c;                  // 0x58c
     union {
-        f32 field_590[4];           // 0x590
+        f32 detach_pos[4];           // 0x590
         u8 field_590_bytes[0x10];   // 0x590 passed to func_00319e90 (size unknown)
     };
     f32 field_5a0[4];               // 0x5a0

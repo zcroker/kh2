@@ -224,6 +224,7 @@ void func_001fa5f8(u8* self, PppPrgCtx* t) {
 
 // 001fa610 (was src/anon/batch_w1671.cpp)
 namespace n001fa610 {
+// Particle program (lens loop): adds the values passed in for this part.
 /*TARGET 001fa610*/
 void pppKeLnsLp(u8* pppPObj, PppPrmLnsLp* a1, PppPrgCtx* a2) asm("pppKeLnsLp");
 void pppKeLnsLp(u8* pppPObj, PppPrmLnsLp* a1, PppPrgCtx* a2) {

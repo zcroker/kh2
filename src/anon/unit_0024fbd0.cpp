@@ -118,6 +118,7 @@ s32 func_0028acc8(void*) asm("func_0028acc8");
 void func_0028abe0(void*) asm("func_0028abe0");
 void lmmu_leave_new_marks(void) asm("lmmu_leave_new_marks");
 void func_0028ce38(void) asm("func_0028ce38");
+// LMMU menu: closes all its layouts and selection lists.
 /*TARGET 0024fe30*/
 void lmmu_leave_all(void) asm("lmmu_leave_all");
 void lmmu_leave_all(void) {
@@ -572,6 +573,8 @@ s32 func_002891e8(u8*) asm("func_002891e8");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
+// Learn menu (LMMU): marks the selected entry as seen, setting its "new" mark sprite to
+// the seen animation and clearing the sub menu's new flag.
 /*TARGET 00250998*/
 void lmmu_mark_current_seen(void) asm("lmmu_mark_current_seen");
 void lmmu_mark_current_seen(void)

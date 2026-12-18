@@ -39,10 +39,10 @@ struct YsNpc : YsObj {
     u8 pad_0x9b4[0x4c];
     u8 lookat_after_fade;          // 0xa00
     u8 pad_0xa01[0x3];
-    f32 field_a04;         // 0xa04
-    f32 field_a08;         // 0xa08
+    f32 turn_base;         // 0xa04
+    f32 turn_delta;         // 0xa08
     u8 pad_0xa0c[0x4];
-    f32 field_a10[4];      // 0xa10
+    f32 lookat_target[4];      // 0xa10
     YsFade npc_fade;   // 0xa20 YS::FADE
     u8 pad_0xa28[0x8];
     s32 appeal_zone_id;         // 0xa30
@@ -66,7 +66,7 @@ YSNPC_CHECK(YsNpcRtnAction, timed, 0x31);
 YSNPC_CHECK(YsNpcRtnAction, timer, 0x50);
 typedef char check_YsNpcRtnAction_size[(sizeof(YsNpcRtnAction) == 0x60) ? 1 : -1];
 YSNPC_CHECK(YsNpc, lookat_after_fade, 0xa00);
-YSNPC_CHECK(YsNpc, field_a10, 0xa10);
+YSNPC_CHECK(YsNpc, lookat_target, 0xa10);
 YSNPC_CHECK(YsNpc, npc_fade, 0xa20);
 YSNPC_CHECK(YsNpc, appeal_zone_id, 0xa30);
 YSNPC_CHECK(YsNpc, rtn_action, 0xa40);

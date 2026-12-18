@@ -111,6 +111,7 @@ void sa__EVENT__layout_read_set(char* name) {
     func_00170518(sa__EVENT__getLayoutFileName(name), -200, 0);
 }
 
+// Cutscene command: shows a 2D layout file by name, unless skipping.
 void sa__EVENT__set_bin_seq_layout_noname(u8* a0) {
     EvCmdUH* c = (EvCmdUH*)a0;
     if (sa__EVENT__checkStart(c->start) != 0) {

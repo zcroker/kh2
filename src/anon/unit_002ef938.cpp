@@ -37,6 +37,7 @@ void SysDataKH2__Init(SaveHeader2ef938* h) {
     memset_w((u8*)h + 16, 0, 612);
 }
 
+// Returns the region code for the save header (Japan, US or Europe).
 u16 get_region_code(void) {
     u16 r = 0x5355;
     switch (REGION_Get()) {
@@ -54,6 +55,7 @@ s32 SysDataKH2__isValidHeader(SaveHeader2ef938* h) {
     return r;
 }
 
+// Returns 1 if the system save header is valid and the game clear flag is set.
 s32 SysDataKH2__isGameClear(SaveHeader2ef938* h) {
     s32 r = 0;
     if (SysDataKH2__isValidHeader(h))

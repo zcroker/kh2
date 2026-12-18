@@ -238,6 +238,7 @@ void func_0020b300(void) {
 // 0020b358 (was gap, written for the unit)
 namespace n0020b358 {
 extern u8* ppp_part_mng asm("ppp_part_mng");
+// Particle program: sets up an emitter work as on with counters cleared.
 void func_0020b358(u8* base, u8* c) asm("func_0020b358");
 void func_0020b358(u8* base, u8* c) {
     EmG* e = (EmG*)(base + (*(s32**)(c + 12))[2] + 160);
@@ -310,6 +311,8 @@ f32 vu0_rand01_b(void) {  // vu0_rand01_b
 
 // 0020b458 (was src/anon/auto80_199_queue.cpp)
 namespace n0020b458 {
+// Model particle filter: returns a random signed byte spread around 0 by the given
+// width.
 /*TARGET 0020b458*/
 s32 megabirth_model_filter_rand_spread_s8(u32 a0) asm("_Z37megabirth_model_filter_rand_spread_s8j");
 s32 megabirth_model_filter_rand_spread_s8(u32 a0) {
@@ -326,6 +329,7 @@ s32 megabirth_model_filter_rand_spread_s8(u32 a0) {
 
 // 0020b4b8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0020b4b8 {
+// Model particle filter: returns 1 if the emitter has parts and may emit now.
 /*TARGET 0020b4b8*/
 s32 megabirth_model_filter_can_emit(PppMbEmit* a0, PppMbFilterDef* a1) asm("_Z31megabirth_model_filter_can_emitPhS_");
 s32 megabirth_model_filter_can_emit(PppMbEmit* a0, PppMbFilterDef* a1) {

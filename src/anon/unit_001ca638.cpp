@@ -61,6 +61,8 @@ u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 ys_prize_kind7_vtable asm("ys_prize_kind7_vtable");
 u32 YS__PRIZE_KIND7__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26YS__PRIZE_KIND7__dtor_basejjjj");
 extern u32 ys_prize_kind7_instance asm("ys_prize_kind7_instance");
+// Prize manager (kind 7) destructor (base): clears the instance pointer and runs the
+// base destructor.
 u32 YS__PRIZE_KIND7__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&ys_prize_kind7_vtable;
@@ -78,6 +80,8 @@ u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 ys_prize_kind7_vtable asm("ys_prize_kind7_vtable");
 u32 YS__PRIZE_KIND7__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YS__PRIZE_KIND7__dtorjjjj");
 extern u32 ys_prize_kind7_instance asm("ys_prize_kind7_instance");
+// Prize manager (kind 7) destructor: clears the instance pointer and runs the base
+// destructor.
 u32 YS__PRIZE_KIND7__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
     r14 = (u32)&ys_prize_kind7_vtable;

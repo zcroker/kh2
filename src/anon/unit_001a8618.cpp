@@ -179,6 +179,7 @@ namespace n001a8908 {
 void sys_table_set_memt(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("sys_table_set_memt");
 extern u8 sys_memt asm("sys_memt");
 extern u8 sys_memt_part2 asm("sys_memt_part2");
+// Sets the system memory table pointers from a table header.
 void sys_table_set_memt(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
     *(u32*)((u32)&sys_memt) = r4;
@@ -264,6 +265,7 @@ u32 get_data_1c7cc10(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001a8b38 (from src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n001a8b38 {
 u32 get_data_1c7cc10(u32, u32, u32, u32) asm("get_data_1c7cc10");
+// Returns entry `a0` of a 16-bit table in the system data.
 u32 func_001a8b38(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a8b38");
 u32 func_001a8b38(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
@@ -394,6 +396,7 @@ s32 YS__MEMBER__is_fix(u8* p, s32 n) {
 // 001a8cd0 (from src/anon/batch_w42.cpp)
 namespace n001a8cd0 {
 s32 get_bits5_at(u32, s32) asm("get_bits5_at");
+// Returns the slot (0-3) whose 5-bit value equals `a1`, or -1 (value 18 never matches).
 s32 bits5_find_slot(u32 a0, u32 a1) asm("bits5_find_slot");
 s32 bits5_find_slot(u32 a0, u32 a1)
 {
@@ -501,6 +504,7 @@ void YS__MEMBER__swap(u32 a0, u32 a1, u32 a2) {
 
 // 001a9018 (from src/anon/auto80_199_queue.cpp)
 namespace n001a9018 {
+// Returns the party slot (0-3) that holds member `a1`, or -1 if not in the party.
 s32 YS__MEMBER__find_index(u32 a0, s32 a1) asm("YS__MEMBER__find_index");
 s32 YS__MEMBER__find_index(u32 a0, s32 a1) {
     s32 i = 0;

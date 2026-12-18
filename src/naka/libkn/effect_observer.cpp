@@ -119,6 +119,8 @@ void EffectObserver::addEntry(EFFECT* e) {
     entryNum++;
 }
 
+// Effect observer: removes the entry that points at effect `e` (matching id) and updates
+// the list.
 void EffectObserver::removeEntry(EFFECT* e) {
     for (s32 i = 0; i < entryNum; i++) {
         if (array[i].obj == e && array[i].id == ryj__EFFECT__get_data(e)) {

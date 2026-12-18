@@ -487,6 +487,7 @@ int cana_main_parts_exist(void) {
 
 // 00251a08 (was src/anon/auto80_199_queue.cpp)
 namespace n00251a08 {
+// CANA menu: closes its main layout and selection list.
 /*TARGET 00251a08*/
 void cana_leave_main_parts(void) asm("_Z21cana_leave_main_partsv");
 void cana_leave_main_parts(void) {
@@ -825,6 +826,7 @@ u32 cana_item_to_sel_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 // 00252180 (was src/anon/auto80_199_queue.cpp)
 namespace n00252180 {
 u32 func_00252098(u32 a0) asm("_Z13func_00252098j");
+// CANA menu: creates a layout sequence part when a check passes.
 /*TARGET 00252180*/
 void func_00252180(void) asm("_Z13func_00252180v");
 void func_00252180(void) {
@@ -1405,6 +1407,7 @@ u32 func_00287db0(...) asm("func_00287db0");
 // 0x002251c8: definition moved into src/anon/unit_00224780.cpp
 
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// Pause thread menu: closes a layout part when the menu is active.
 /*TARGET 00252f98*/
 void func_00252f98() asm("_Z13func_00252f98v");
 void func_00252f98() {

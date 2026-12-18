@@ -884,6 +884,7 @@ s32 dk__ObjOcc__intersectLine(s32, s32, s32*, s32, s32, s32, s32*, s32, s32) asm
 void func_00141c18(u32, s32, s32, s32, s32) asm("func_00141c18");
 s32 dk__OctCollFile__intersectLine(u32, s32, s32, s32*, s32) asm("dk__OctCollFile__intersectLine");
 extern u32 dk_octree_coll_file asm("dk_octree_coll_file");
+// Returns 1 if a line hits map or object geometry (used for IK checks).
 s32 dk__Octree__intersectLineIk(s32 a, s32 b) asm("dk__Octree__intersectLineIk");
 s32 dk__Octree__intersectLineIk(s32 a, s32 b)
 {
@@ -1004,6 +1005,7 @@ void dk__Octree__getAttr(u32 a0, u32 a1) {
 // ---- 00143f28 from src/anon/tiny_jal_wrappers.cpp
 namespace n00143f28 {
 u32 dk__Octree__getAttr(u32, u32, u32, u32) asm("_Z19dk__Octree__getAttrjjjj");
+// Returns the low 4 bits of an octree polygon attribute (probably the floor type).
 u32 func_00143f28(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00143f28jjjj");
 u32 func_00143f28(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u;
@@ -1075,6 +1077,8 @@ void dk__OctCollFile__selectOcclusionFrustum(void*, void*, void*, void*, void*) 
 extern u8* dk_octree_draw_file asm("dk_octree_draw_file");
 extern u32 dk_octree_owa_file asm("dk_octree_owa_file");
 extern u8 D_0034881f asm("D_0034881f");
+// Room: builds the occlusion frustum from the camera position when occlusion data
+// exists.
 void dk__Octree__buildOcclusionFrustum(void) asm("dk__Octree__buildOcclusionFrustum");
 void dk__Octree__buildOcclusionFrustum(void) {
     u8 buf[16];

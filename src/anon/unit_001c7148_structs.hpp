@@ -23,7 +23,7 @@ struct YsPrizeEffect {
     u8 countdown;       /* 0x45 */
     u8 pad_46[2];
     u32 target;         /* 0x48 object handle */
-    f32* field_4c;      /* 0x4c [1] is a height offset */
+    f32* prize_param;      /* 0x4c [1] is a height offset */
     void* owner;        /* 0x50 object with a vtable */
 };
 typedef char check_YsPrizeEffect_alpha[(offsetof(YsPrizeEffect, alpha) == 0x16) ? 1 : -1];

@@ -101,6 +101,7 @@ u32 jmsynthe_draw_help_mess(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002a7490 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002a7490 {
 u32 func_001058e8(...) asm("func_001058e8");
+// Synthesis: returns true if recipes are enabled (one of two save flags set).
 /*TARGET 002a7490*/
 u32 Tz__JmSynthe__isEnableRecipe() asm("_Z28Tz__JmSynthe__isEnableRecipev");
 u32 Tz__JmSynthe__isEnableRecipe() {

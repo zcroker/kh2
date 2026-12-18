@@ -441,6 +441,7 @@ s32 YS__COMMAND_ELEM__is_invalid(W1786Flags* o, s32 a1) {
 // 001b90a8 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n001b90a8 {
 extern u8 save_data asm("save_data");
+// Returns a saved 16-bit world value for this record's index.
 u32 halfword_table_3948(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19halfword_table_3948jjjj");
 u32 halfword_table_3948(u32 a0, u32 a1, u32 a2, u32 a3) {  // halfword_table_3948
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
@@ -569,6 +570,8 @@ static inline U1b87a0Obj* b9next(U1b87a0Obj* n) {
     if (!n) return (U1b87a0Obj*)ys_obj_list;
     return n->next;
 }
+// Object shutdown: detaches all objects, destroys limits and objects, and the object
+// task manager.
 void YS__OBJ__ExecAllTaskFinalizer(void) asm("YS__OBJ__ExecAllTaskFinalizer");
 void YS__OBJ__ExecAllTaskFinalizer(void) {
     YS__OBJ__DetachAll();

@@ -140,6 +140,8 @@ void func_00288370(void) asm("_ZN2Tz9MenuBasic5SetupEv");
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
 s32 func_00288400(void*) asm("func_00288400");
 void menubasic_leave_fade_obj(void*, s32) asm("menubasic_leave_fade_obj");
+// Basic menu thread: shows the lead message and runs the menu loop until it asks to
+// leave.
 void func_00288308(void* t) asm("func_00288308");
 void func_00288308(void* t) {
     menubasic_set_lead_mes();

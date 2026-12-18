@@ -1045,6 +1045,7 @@ union G31a6d0 { u8* p; u32 u; };
 extern G31a6d0 D_00347f80_31a6d0 asm("dk_obj2d_heap");
 extern u8 D_00347d70_31a6d0[] asm("dk_treasure_info_vtable");
 extern u8 D_00347f98_31a6d0[] asm("dk_obj2d_vtable");
+// Treasure info HUD destructor: frees its two parts and the object.
 /*TARGET 0031a6d0*/
 void dk__TREASURE_INFO__dtor_delete(O31a6d0* o) asm("dk__TREASURE_INFO__dtor_delete");
 void dk__TREASURE_INFO__dtor_delete(O31a6d0* o)
@@ -1319,6 +1320,7 @@ extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 static inline u32 addr_D_00347e60() { return (u32)&dk_sprite_vtable; }
 static inline u32 addr_D_00347f98() { return (u32)&dk_obj2d_vtable; }
+// Sprite destructor: frees its sequence and the object.
 /*TARGET 0031ac18*/
 void dk__Sprite__dtor_delete(u32 self) asm("_Z23dk__Sprite__dtor_deletej");
 void dk__Sprite__dtor_delete(u32 self) {
@@ -1379,6 +1381,7 @@ extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 static inline u32 addr_D_00347e60() { return (u32)&dk_sprite_vtable; }
 static inline u32 addr_D_00347f98() { return (u32)&dk_obj2d_vtable; }
+// Sprite destructor copy: frees its sequence and the object.
 /*TARGET 0031ad00*/
 void dk__Sprite__dtor_delete_2(u32 self) asm("_Z25dk__Sprite__dtor_delete_2j");
 void dk__Sprite__dtor_delete_2(u32 self) {
@@ -1423,6 +1426,7 @@ extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 static inline u32 addr_D_00347e60() { return (u32)&dk_sprite_vtable; }
 static inline u32 addr_D_00347f98() { return (u32)&dk_obj2d_vtable; }
+// 3D sprite destructor: frees its sequence and the object.
 /*TARGET 0031ada0*/
 void dk__Sprite3D__dtor_delete(u32 self) asm("_Z25dk__Sprite3D__dtor_deletej");
 void dk__Sprite3D__dtor_delete(u32 self) {
@@ -1598,6 +1602,7 @@ extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8* D_00347f80_p asm("dk_obj2d_heap");
 typedef void (*VFn2)(void*, void*);
+// Command menu entry destructor: frees its sequences and the object.
 /*TARGET 0031b000*/
 void dk__COMMAND_ONE__dtor_delete(u8* p) asm("dk__COMMAND_ONE__dtor_delete");
 void dk__COMMAND_ONE__dtor_delete(u8* p) {
@@ -1638,6 +1643,7 @@ extern u8 dk_command_draw_vtable[] asm("dk_command_draw_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern void* dk_obj2d_heap asm("dk_obj2d_heap");
+// Command menu destructor: frees its sprite and the object.
 /*TARGET 0031b0c0*/
 void dk__COMMAND_DRAW__dtor_delete(u8* o) asm("dk__COMMAND_DRAW__dtor_delete");
 void dk__COMMAND_DRAW__dtor_delete(u8* o) {
@@ -1886,6 +1892,7 @@ extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 void func_002361d0(void*) asm("func_002361d0");
 extern u8 dk_face_vtable[] asm("dk_face_vtable");
 extern u8 dk_gauge_party_vtable[] asm("dk_gauge_party_vtable");
+// Party HUD gauge destructor: frees its face image and sequence.
 /*TARGET 0031b648*/
 void dk__GAUGE_PARTY__dtor(DkWidgetHead* p) asm("dk__GAUGE_PARTY__dtor");
 void dk__GAUGE_PARTY__dtor(DkWidgetHead* p) {

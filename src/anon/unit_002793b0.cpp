@@ -213,6 +213,7 @@ struct W1589S { u8 pad[4]; u16 h4; u8 pad6; s8 n; u8 p8[4]; W1589En e[1]; };
 /* union with a u16 member: the original reloads the pointer after each u16 store */
 union W1589G { W1589S* p; void* v; u16 h; s8 c; };
 extern W1589G cm_ability_work asm("cm_ability_work");
+// Ability menu: adds up the AP cost of all equipped abilities.
 /*TARGET 002799b0*/
 void Tz__CmAbility__CalcEquipAp(void) asm("Tz__CmAbility__CalcEquipAp");
 void Tz__CmAbility__CalcEquipAp(void)

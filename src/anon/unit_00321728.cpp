@@ -1242,6 +1242,7 @@ u32 sa__MUSICAL_TARGET__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00322908 (was src/anon/auto80_199_queue.cpp)
 namespace n00322908 {
+// Musical (Atlantica) target destructor: frees its sequence and the object.
 /*TARGET 00322908*/
 void sa__MUSICAL_TARGET__dtor_delete(u32 self) asm("_Z31sa__MUSICAL_TARGET__dtor_deletej");
 void sa__MUSICAL_TARGET__dtor_delete(u32 self) {

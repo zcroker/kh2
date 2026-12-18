@@ -380,6 +380,7 @@ u32 func_001a9758(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001a9780 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001a9780 {
 u32 get_flag_bit0(u32, u32, u32, u32) asm("get_flag_bit0");
+// Text window bar: returns flag bit 0 of the header, or 0 when there is none.
 u32 get_flag_bit0(u32 a0, u32 a1, u32 a2, u32 a3) asm("get_flag_bit0");
 u32 get_flag_bit0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -394,6 +395,7 @@ u32 get_flag_bit0(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001a9798 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001a9798 {
+// Text window bar: returns 1 if the header exists and flag bit 2 is set.
 u32 func_001a9798(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001a9798");
 u32 func_001a9798(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -540,6 +542,8 @@ void YS__MESSAGEDRAW__set_font_size(char* t, int n) {
 
 // 001a9a28 (from src/anon/batch_w1793.cpp)
 namespace n001a9a28 {
+// Moves a point by a width and height so the text is aligned by mode (left, centre,
+// right, bottom).
 void align_point_by_mode(u32 m, u32* p, u32* x, u32* y) asm("align_point_by_mode");
 void align_point_by_mode(u32 m, u32* p, u32* x, u32* y) {
     switch (m) {
@@ -983,6 +987,7 @@ u32 YS__MESSAGEDRAW__set_window(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001aa688 {
 u32 message_next_page(...) asm("message_next_page");
 void YS__MESSAGEDRAW__set_page(...) asm("YS__MESSAGEDRAW__set_page");
+// Message window: goes to the next page if there is one; returns 1 if it moved.
 u32 messagedraw_try_next_page(u32 a0) asm("messagedraw_try_next_page");
 u32 messagedraw_try_next_page(u32 a0) {
     u32 r = message_next_page(((U1a9MessageDraw*)a0)->page);
@@ -1080,6 +1085,7 @@ void YS__MESSAGEDRAW__ENV__ENV(u32* p, u32 a) {
 
 // 001aa850 (from src/anon/auto80_199_queue.cpp)
 namespace n001aa850 {
+// Font: allocates the glyph packet buffer for `a1` glyphs.
 void font_packet_alloc(s32* a0, s32 a1) asm("font_packet_alloc");
 void font_packet_alloc(s32* a0, s32 a1) {
     qwbuf_alloc(a0 + 16, (((U1a9Font*)a0[0])->glyph_pkt_size * a1) + 1);

@@ -32,6 +32,8 @@ s32 dpcmp(double, double) asm("dpcmp");
 void obj_set_floats_pair(u32, s32, f32, f32) asm("obj_set_floats_pair");
 void multiseq_set_item_pair(u32, s32, s32, s32) asm("multiseq_set_item_pair");
 struct Bar28b { u32 h; u8 p4[28]; s32 cur; s32 max; u8 p40[4]; s32 a; s32 b; };
+// Scroll bar: sets the item count and resizes the bar handle to show the visible
+// fraction.
 /*TARGET 0028bfc0*/
 void Tz__ScrollBar__SetMax(Bar28b* o, s32 v) asm("Tz__ScrollBar__SetMax");
 void Tz__ScrollBar__SetMax(Bar28b* o, s32 v) {  // int_to_float_clamp

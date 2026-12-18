@@ -48,6 +48,7 @@ namespace n0015d4e8 {
 s32 dk__KeyHoleJumpEffect__jumpEffectOut_task() asm("dk__KeyHoleJumpEffect__jumpEffectOut_task");
 void func_00102448(u32, s32) asm("func_00102448");  // Tz::TaskYield
 void func_0014e098(s32) asm("func_0014e098");
+// Keyhole jump task: waits each frame until the keyhole fade-out has ended.
 /*TARGET 0015d4e8*/
 void func_0015d4e8(u32 task) asm("func_0015d4e8");
 void func_0015d4e8(u32 task) {

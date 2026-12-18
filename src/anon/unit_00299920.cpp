@@ -413,6 +413,7 @@ void JmCollection::FileAlloc() {
 
 // 0029a310 (was src/anon/auto80_199_queue.cpp)
 namespace n0029a310 {
+// Journal collection: frees its layout file and data if loaded.
 /*TARGET 0029a310*/
 void jmcollection_file_free(void) asm("_Z22jmcollection_file_freev");
 void jmcollection_file_free(void) {

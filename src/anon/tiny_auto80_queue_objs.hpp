@@ -115,7 +115,7 @@ struct Ta80SaveFlags {
 };
 struct Ta80Save {
     u8 pad_0x0[0x2440];
-    u32 field_2440;        // 0x2440 capped at 999999 by the caller
+    u32 munny;        // 0x2440 capped at 999999 by the caller
     u8 pad_0x2444[0x1d5c];
     Ta80SaveFlags opt;     // 0x41a0
 };
@@ -343,7 +343,7 @@ TA80_CHECK(Ta80ReadWk, buffer, 0x18);
 TA80_CHECK(Ta80Obj239cf0, table, 0xb4);
 TA80_CHECK(Ta80Obj239cf0, index, 0x114);
 TA80_CHECK(Ta80MCardEntry, flags, 0x8);
-TA80_CHECK(Ta80Save, field_2440, 0x2440);
+TA80_CHECK(Ta80Save, munny, 0x2440);
 TA80_CHECK(Ta80Save, opt, 0x41a0);
 TA80_CHECK(Ta80Obj167f18, field_8, 0x8);
 TA80_CHECK(Ta80Select, buf_30, 0x30);

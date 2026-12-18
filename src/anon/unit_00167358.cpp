@@ -625,6 +625,7 @@ void pad_init_ports(void) {
 // 00167bf0 (src/anon/tiny_auto80_solver.cpp)
 namespace p16 {
 extern u8 pad_ports asm("pad_ports");
+// Returns the data of pad port `a0`.
 u32 entry384_get(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry384_get
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r14 = (u32)((s32)0u + (384));
@@ -789,6 +790,7 @@ void pad_unlock_all(void) {
 // 00167f18 (src/anon/tiny_auto80_solver.cpp)
 namespace p27 {
 extern u8 pad_ports_logical asm("pad_ports_logical");
+// Returns the logical pad port data for pad `a0`.
 u32 func_00167f18(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
     r14 = (u32)((s32)0u + (96));

@@ -26,6 +26,8 @@ struct W3909Node { u8 pad[0x30]; W3909V v; u8 pad2[0x30]; u64 lo:34; u64 f:1; u6
 };
 void func_00144490(W3909Box*, f32, f32, f32, f32, f32, f32) asm("func_00144490");
 s32 dk__OctCollFile__collideWithWorld(void*, u16, W3909V*, W3909Box*, W3909V*, W3909Node*) asm("dk__OctCollFile__collideWithWorld");
+// Collides a sphere with the map and moves it out of polygons; probably gives up after
+// six tries.
 void dk__OctCollFile__collisionSphere(void* ctx, W3909Node* n, W3909V* v, u16 k, s32* cnt, W3909V t, f32 r) asm("dk__OctCollFile__collisionSphere");
 void dk__OctCollFile__collisionSphere(void* ctx, W3909Node* n, W3909V* v, u16 k, s32* cnt, W3909V t, f32 r) {
     W3909Box b;

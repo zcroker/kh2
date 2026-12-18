@@ -537,6 +537,7 @@ void YS__MISSION_COUNT__reset_warning(u8* mission2D) {
 // ---- 001d1c70 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1c70 {
 u32 func_0014fa08(...) asm("func_0014fa08");
+// Mission display: frees its gauge part if it has one.
 void func_001d1c70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001d1c70jjjjjjjj");
 void func_001d1c70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
@@ -914,6 +915,8 @@ u32 YS__COMBOCOUNTER__reset(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d21c0 {
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__COMBOCOUNTER__reset(void*) asm("YS__COMBOCOUNTER__reset");
+// Combo counter: counts its timer down and resets the combo when it runs out; returns 0
+// then.
 s32 YS__COMBOCOUNTER__tick_timer(u8* p) asm("YS__COMBOCOUNTER__tick_timer");
 s32 YS__COMBOCOUNTER__tick_timer(u8* p) {
     Mission2D* m = (Mission2D*)p;

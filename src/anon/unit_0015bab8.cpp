@@ -42,6 +42,7 @@ void dk__INFO_BASE__create(u8* p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) asm("d
 void func_0015b7c0(void*, s32) asm("func_0015b7c0");
 void dk__Radar__setImageSize(void*, s32) asm("dk__Radar__setImageSize");
 void tim2_load_and_store_back(u32) asm("tim2_load_and_store_back");
+// Radar (minimap) setup: loads its map image and sets the scale, alpha and on state.
 void dk__Radar__init(u8* p, s32 a1) asm("dk__Radar__init");
 void dk__Radar__init(u8* p, s32 a1) {
     dk__INFO_BASE__create(p, 18, 0, 5000, 0, 1);
@@ -223,6 +224,7 @@ void dk_radar_create(void* p) {
 // ---- 0x0015c1b0 (src/anon/tiny_auto80_queue.cpp)
 namespace n0015c1b0 {
 extern u8 D_0034ae80 asm("D_0034ae80");
+// Destroys the radar (minimap) object if there is one.
 void dk_radar_destroy(void) asm("_Z16dk_radar_destroyv");
 void dk_radar_destroy(void) {
     u32 s0 = (u32)&D_0034ae80;

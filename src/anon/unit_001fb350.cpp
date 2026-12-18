@@ -23,6 +23,8 @@ namespace n001fb350 {
 void pppKeLnsLp(u8*, u8*, u8*) asm("pppKeLnsLp");
 void func_001fb350(u8* a0, u8* a1, u8* a2) asm("func_001fb350");
 struct LpIn { u32 id; u8 pad_0x4[0xa]; u8 field_e; u8 field_f; u8 field_10; };
+// Particle program (lens loop): runs the loop update and copies the values passed in for
+// this part.
 void func_001fb350(u8* pppPObj, u8* a1, u8* pppCmd) {
     pppKeLnsLp(pppPObj, a1, pppCmd);
     KeLnsLpWork* q = (KeLnsLpWork*)(pppPObj + *((PppCmd*)pppCmd)->offs + 160);
@@ -108,6 +110,7 @@ namespace n001fb508 {
 struct W1746CallArg { void* obj; u32 v4; void* tbl; f32 f; void* sub; };
 extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void KeLnsArnd_Draw(W1746CallArg*, s32) asm("KeLnsArnd_Draw");
+// Particle program (lens around): draws its work.
 /*TARGET 001fb508*/
 void ke_lns_arnd_draw_work(u8* o) asm("ke_lns_arnd_draw_work");
 void ke_lns_arnd_draw_work(u8* o) {
@@ -250,6 +253,8 @@ extern f32 ppp_part_scale[] asm("ppp_part_scale");
 void sceVu0CopyVector(u8*, f32*) asm("sceVu0CopyVector");
 // memcpy16
 void ke_lns_clm_draw_work(u8*, u32, u32) asm("ke_lns_clm_draw_work");
+// Particle program (lens column draw): sets its colour from the input scaled by the
+// global colour scale.
 /*TARGET 001fb790*/
 void pppKeLnsClmTDraw(u8* base, PppIn* c, PppCmd* pppCmd) asm("pppKeLnsClmTDraw");
 void pppKeLnsClmTDraw(u8* base, PppIn* c, PppCmd* pppCmd) {
@@ -318,6 +323,8 @@ namespace n001fb928 {
 // ---------------------------------------------------------------------------
 union Word1fb928 { f32 f; u16 h[2]; u32 w; };
 void ke_lns_crn_update_shape(u8*, u32*, u8*) asm("ke_lns_crn_update_shape");
+// Particle program (lens corona): updates its shape and copies the values passed in for
+// this part.
 /*TARGET 001fb928*/
 void pppKeLnsCrnT(u8* p, u32* q, u8* r) asm("pppKeLnsCrnT");
 void pppKeLnsCrnT(u8* p, u32* q, u8* r) {
@@ -404,6 +411,8 @@ namespace n001fbb20 {
 struct Out1fbb20 { u8 pad[32]; f32 f32_; u32 f36; f32 f40; u16 f44; };
 struct In1fbb20 { u32 id; u8 pad[8]; f32 f12; u16 f16 : 16; u16 f18 : 16; };
 void ke_lns_fls_update_shape(u8*, In1fbb20*, u8*) asm("ke_lns_fls_update_shape");
+// Particle program (lens flash): updates its shape and copies the values passed in for
+// this part.
 /*TARGET 001fbb20*/
 void pppKeLnsFlsT(u8* p, In1fbb20* q, u8* r) asm("pppKeLnsFlsT");
 void pppKeLnsFlsT(u8* p, In1fbb20* q, u8* r) {

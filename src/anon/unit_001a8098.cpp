@@ -89,6 +89,7 @@ void sys_table_set_item(ITEM_FILE* f) {
     sys_table_set_item_stat(&f->e[f->n]);
 }
 
+// Returns the item table entry with the given id, or 0.
 YS::ITEM_TABLE* YS__ITEM_TABLE__Get(u32 id) {
     ITEM_FILE* t = s_item;
     s32 n = t->n;

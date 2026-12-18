@@ -181,6 +181,7 @@ extern E6 D_00347770[6] asm("D_00347770");
 void func_00194108(u32, s16) asm("func_00194108");
 void func_001940f0(u32, s16) asm("func_001940f0");
 void YS__SUMMON__set_tink_id(s32) asm("YS__SUMMON__set_tink_id");
+// Genie: changes his form and swaps the matching model parts and summon id.
 void kn__Genie__changeForm(KnGenie* p, s32 v) asm("kn__Genie__changeForm");
 void kn__Genie__changeForm(KnGenie* p, s32 v)
 {

@@ -222,6 +222,7 @@ extern u8 ys_changeform_instance asm("ys_changeform_instance");
 
 
 extern "C" u32 func_001c8ab0(...) asm("func_001c8ab0");
+// Returns 1 if no form change is active and another check passes.
 /*TARGET 001b6d40*/
 u32 func_001b6d40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b6d40jjjjjjjj");
 u32 func_001b6d40(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -540,6 +541,8 @@ void YS__LEVELUP__exec(u8* p, u32 b, u32 c, s32 idx)
 // 001b73e8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001b73e8 {
 extern u8 D_0032dfc8 asm("D_0032dfc8");
+// Level up: returns the AP gained at this level, times 1.5 for two stats in one game
+// mode (probably Critical mode).
 /*TARGET 001b73e8*/
 u32 YS__LEVELUP__get_ap(u8* a0, u32 a1) asm("_Z19YS__LEVELUP__get_apPhj");
 u32 YS__LEVELUP__get_ap(u8* a0, u32 a1) {  // compute_avg_state
@@ -867,6 +870,7 @@ struct W1531_E32 { u8 b[32]; };
 struct W1531_Lst { s32 n; W1531_Ob* o; s32 k; s32 pad; W1531_E32 arr[1]; };
 s32 func_0016bba8(W1531_Ob*, s32, s32) asm("func_0016bba8");
 void YS__COLLISION__set(W1531_E32*, W1531_Ob*, s32) asm("YS__COLLISION__set");
+// Fills a collision list with all collision shapes of the given kind on the object.
 /*TARGET 001b78d0*/
 void YS__OBJCLSN__set(W1531_Lst* l) asm("YS__OBJCLSN__set");
 void YS__OBJCLSN__set(W1531_Lst* l) {
@@ -1060,6 +1064,8 @@ struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 s32 YS__OBJ__is_heavy(u8*) asm("YS__OBJ__is_heavy");
 u8* YS__OBJCLSN__check_collision(u8*, u32) asm("YS__OBJCLSN__check_collision");
 void body_pushout_if_round(u8*, u32, Vec4*) asm("body_pushout_if_round");
+// Object collision: pushes the object out of a round body it overlaps, unless it is
+// heavy.
 /*TARGET 001b7df0*/
 void YS__OBJCLSN__push_out(u8* p, u32 b) asm("YS__OBJCLSN__push_out");
 void YS__OBJCLSN__push_out(u8* p, u32 b) {

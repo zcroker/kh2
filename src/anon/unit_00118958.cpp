@@ -212,6 +212,7 @@ void kn__Friend__setFlag(void*, u32) asm("kn__Friend__setFlag");
 // 8-byte constant (a member-function pointer) passed by value.
 struct Pmf8 { u64 v; } __attribute__((packed));
 extern const Pmf8 D_0036a840 asm("D_0036a840");
+// Stitch: works out where to move and starts the move action.
 /*TARGET 00118d10*/
 void kn__Stitch__move_request(u8* p) asm("kn__Stitch__move_request");
 void kn__Stitch__move_request(u8* p) {

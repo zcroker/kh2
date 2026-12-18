@@ -1027,6 +1027,7 @@ s32 YS__OBJ__check_step(W2042Obj* o, W2042Vec* dir, f32 s, f32 d, f32 e) {
 
 // 001849b8 YS::OBJ::get_ground (src/yasui/libys/obj.cpp)
 namespace o_49b8 {
+// Returns the ground type under an object (18 when it is in the air).
 u32 OBJ_get_ground(u8* self) asm("_ZN2YS3OBJ10get_groundEv");
 u32 OBJ_get_ground(u8* self) {
     YsMoveCtl* moveCtl = (YsMoveCtl*)((YsMoveObj*)self)->ctl_move;
@@ -1449,6 +1450,7 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 extern u8 D_0034ed0c asm("D_0034ed0c");
 
+// Sets a move value from a global when the object has a link, otherwise clears it.
 void func_00185118(u32 moveObj) {
     u32 t7 = ((YsMoveObj*)moveObj)->field_810;
     if (t7 != 0u) {
@@ -1603,7 +1605,7 @@ void ys_weapon_obj_ctor(u8* p, u32 a1, u8* owner, u32 a3, u32 a4, u32 a5) {
     o->field_3b0_u = 1;
     o->owner = owner;
     o->field_9f8 = 0;
-    o->field_9fc = a4;
+    o->weapon_slot = a4;
     o->field_a00 = a5;
     YS__OBJDATA__reset(o->objdata, a5);
     u32 v = YS__WEAPON_MSET__GetFilename(a3, a4, 0);
@@ -1641,7 +1643,7 @@ void YS__WEAPON__WEAPON(u8* p, u32 a1, u8* owner, u32 a3, u32 t0, u32 t1) {
     o->field_3b0_u = 1;
     o->owner = owner;
     o->field_9f8 = 0;
-    o->field_9fc = t0;
+    o->weapon_slot = t0;
     o->field_a00 = t1;
     YS__OBJDATA__reset(o->objdata, t1);
     u8* r = YS__WEAPON_MSET__GetFilename(a3, t0, 0);

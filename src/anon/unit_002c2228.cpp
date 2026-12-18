@@ -104,6 +104,7 @@ u8 worldmap__Key__get(u32 a) {
 // ---- 002c22f0 from src/anon/batch_w45.cpp
 namespace n002c22f0 {
 s32 func_00181500(u32) asm("func_00181500");
+// World map key: counts how many of its three story flags are set (opened routes).
 s32 worldmap__Key__getOpenNum(u8* wmKey) asm("worldmap__Key__getOpenNum");
 s32 worldmap__Key__getOpenNum(u8* wmKey) {
     s32 n = 0;
@@ -162,6 +163,7 @@ u32 func_002c23d8(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002c23f0 {
 extern "C" void func_00274ee8(u32) asm("_ZN2Tz6Jiminy6WMInitEP9ALLOCATOR");
 void func_00288b18(u32 a0) asm("_Z13func_00288b18j");
+// Creates the 1 MB menu heap and sets up the menu item, cursor and helper systems.
 void menu_alloc_and_init() asm("_Z19menu_alloc_and_initv");
 void menu_alloc_and_init() {
     u32 v0 = YS__CACHE_BUFF__FixAlloc(0x00100000u);
@@ -246,6 +248,7 @@ void wm_story_msg_lookup_second(u32 a0) {
 // ---- 002c2550 from src/anon/tiny_auto80_queue.cpp
 namespace n002c2550 {
 u32 landing_find_entry_by_kind(...) asm("landing_find_entry_by_kind");
+// World map landing: counts the landing entries of the given kind.
 u32 landing_entry_count(u32 a0) asm("_Z19landing_entry_countj");
 u32 landing_entry_count(u32 a0) {
     u32 count = 0;
@@ -263,6 +266,7 @@ u32 landing_entry_count(u32 a0) {
 namespace n002c2598 {
 u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 u8* landing_find_entry_by_kind(u32, u8*) asm("landing_find_entry_by_kind");
+// World map landing: returns the name of the n-th landing entry of a kind.
 u32 landing_nth_entry_name(u32 a, s32 n) asm("landing_nth_entry_name");
 u32 landing_nth_entry_name(u32 a, s32 n) {
     s32 i = 0;
@@ -279,6 +283,7 @@ u32 landing_nth_entry_name(u32 a, s32 n) {
 namespace n002c2610 {
 void* landing_find_entry_by_kind(s32, void*) asm("landing_find_entry_by_kind");
 s32 u_tail4(u32) asm("_Z16YS__MESSAGE__Getjjjj");
+// World map landing: returns the episode content of the n-th entry of a kind.
 s32 dk__get_episode_content(s32 a0, s32 n) asm("dk__get_episode_content");
 s32 dk__get_episode_content(s32 a0, s32 n) {
     s32 i = 0;
@@ -295,6 +300,7 @@ s32 dk__get_episode_content(s32 a0, s32 n) {
 namespace n002c2688 {
 u32 landing_find_entry_by_kind(u32, u32) asm("landing_find_entry_by_kind");
 u8 test_bit_by_halfword(u32) asm("test_bit_by_halfword");
+// World map landing: returns the flag of the n-th landing entry of a kind.
 u8 landing_nth_entry_flag(u32 a0, s32 a1) asm("landing_nth_entry_flag");
 u8 landing_nth_entry_flag(u32 a0, s32 a1) {
     u32 v = 0;
@@ -371,8 +377,8 @@ void func_002c26f8(WmLanding* t)
         *(u32*)e2 = (u32)tz_lay_seq_vtable;
         e2 += 432;
     }
-    t->field_2028 = 0; t->story_kind = 0; t->exit_kind = 0; t->state = 0;
-    t->field_2038 = 0; t->num_ent_a = 0; t->num_ent_b = 0; t->field_2044 = 0;
+    t->res_data = 0; t->story_kind = 0; t->exit_kind = 0; t->state = 0;
+    t->max_slot = 0; t->num_ent_a = 0; t->num_ent_b = 0; t->pending_action = 0;
     u8* e3 = t->img[0].b;
     for (s32 i = 7; i != -1; i--) {
         ((WmLandingImgView*)e3)->field_0 = 0; ((WmLandingImgView*)e3)->field_4 = 0; ((WmLandingImgView*)e3)->field_8 = 0;
@@ -464,8 +470,8 @@ void dk__WM_LANDING__WM_LANDING(WmLanding* t)
         *(u32*)e2 = (u32)tz_lay_seq_vtable;
         e2 += 432;
     }
-    t->field_2028 = 0; t->story_kind = 0; t->exit_kind = 0; t->state = 0;
-    t->field_2038 = 0; t->num_ent_a = 0; t->num_ent_b = 0; t->field_2044 = 0;
+    t->res_data = 0; t->story_kind = 0; t->exit_kind = 0; t->state = 0;
+    t->max_slot = 0; t->num_ent_a = 0; t->num_ent_b = 0; t->pending_action = 0;
     u8* e3 = t->img[0].b;
     for (s32 i = 7; i != -1; i--) {
         ((WmLandingImgView*)e3)->field_0 = 0; ((WmLandingImgView*)e3)->field_4 = 0; ((WmLandingImgView*)e3)->field_8 = 0;
@@ -670,7 +676,7 @@ void func_0014f2b0(void) asm("func_0014f2b0");
 void dk__WM_LANDING__destroy(WmLanding* p) asm("dk__WM_LANDING__destroy");
 void dk__WM_LANDING__destroy(WmLanding* p)
 {
-    func_00170950(p->field_2028);
+    func_00170950(p->res_data);
     func_002c5f60();
     worldmap__CameraManager__remove(func_002c6218(), 2);
     switch (p->exit_kind) {
@@ -678,7 +684,7 @@ void dk__WM_LANDING__destroy(WmLanding* p)
     case 1: dk__WM_EXIT__jumpField(p->exit_obj); break;
     }
     pad_set_button_map(1);
-    if (func_002c5120(p) && p->field_3050) delete (Obj*)p->select2;
+    if (func_002c5120(p) && p->has_select2) delete (Obj*)p->select2;
     delete (Obj*)p->select;
     if (p) ((DelFn)((Self*)p)->vt[4])((Self*)p);
     func_001384a0(0);

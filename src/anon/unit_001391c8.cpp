@@ -828,6 +828,7 @@ u8 dk_obj2d_is_registered(u32 a, u32, u32, u32) {
 namespace n00139dc0 {
 extern u8 dk_obj2d_managers asm("dk_obj2d_managers");
 extern u32 D_00347f80_139dc0 asm("dk_obj2d_heap");
+// Selects the 2D object manager to use and resets its position.
 void dk__Obj2D__selectManager(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z24dk__Obj2D__selectManagerjjjjjjjj");
 void dk__Obj2D__selectManager(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {                 
     u32 stride = 112;
@@ -969,6 +970,7 @@ void dk__Obj2D__init(G139f38* arg) {
 namespace n0013a178 {
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern s32 D_003b8b40[4] asm("D_003b8b40");
+// Projects a 3D point with the matrix to integer 2D screen coordinates.
 s32* dk__Obj2D__get2DPos(Vec4* v, Vec4* m) asm("dk__Obj2D__get2DPos");
 s32* dk__Obj2D__get2DPos(Vec4* v, Vec4* m) {             
     s32* d = D_003b8b40;

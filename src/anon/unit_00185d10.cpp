@@ -34,6 +34,7 @@ extern u8 saveram_battle[] asm("saveram_battle");
 
 // 185d10
 namespace src0 {
+// Enemy defeat: checks Drive form experience, counts the kill and runs the base defeat.
 void YS__ENEMY___OVR__dead(u8* a0) asm("YS__ENEMY___OVR__dead");
 void YS__ENEMY___OVR__dead(u8* a0) {
     if (YS__OBJ__is_exist((void*)YS_BTL(a0)->field_ae4)) {
@@ -289,6 +290,8 @@ namespace src9 {
 
 // 186110
 namespace src9 {
+// Returns 1 for damage kinds 0 and 2-5, else 0 (probably which reactions face the
+// attacker).
 s32 func_00186110(void*, u8* p) asm("func_00186110");
 s32 func_00186110(void*, u8* p) {
     switch (p[36]) {
@@ -428,6 +431,7 @@ extern const u16 ro_0036c970[2] asm("D_0036c970") __attribute__((aligned(8))) = 
 
 // 186378
 namespace src12 {
+// Battle object: sets the hit back and marks it in the hit data.
 u32 ys_btlobj_set_hitback_mark(u32 a0, u32 a1, u32 a2, u32 a3) asm("ys_btlobj_set_hitback_mark");
 u32 ys_btlobj_set_hitback_mark(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -489,6 +493,8 @@ extern u16 D_0034edf8[] asm("D_0034edf8");
 
 // 186478
 namespace src14 {
+// Battle object small hit on the spot: picks the front/back and left/right flinch motion
+// and plays it.
 void YS__BTLOBJ__exec_damage_small_spot(u8* a, u8* b) asm("YS__BTLOBJ__exec_damage_small_spot");
 void YS__BTLOBJ__exec_damage_small_spot(u8* a, u8* b) {
     s32 i;
@@ -662,6 +668,7 @@ void YS__BTLOBJ__exec_damage_small_tornado(u32 a0, u32 a1, f32 f12) {
 
 // 1866f0
 namespace src15 {
+// Battle object small air hit with knock back.
 void btlobj_exec_damage_small_air_hitback(u32 a0, u32 a1, f32 f12) asm("btlobj_exec_damage_small_air_hitback");
 void btlobj_exec_damage_small_air_hitback(u32 a0, u32 a1, f32 f12) {
     f32 f20 = f12;
@@ -1049,6 +1056,8 @@ extern u8* ys_pref_player asm("ys_pref_player");
 
 // 186c58
 namespace src23 {
+// Battle object: knocks it back along `v` with a speed scaled by the player settings, if
+// it can be knocked back.
 void YS__BTLOBJ__exec_damage_hitback(u8* o, Q16* v, f32 s) asm("YS__BTLOBJ__exec_damage_hitback");
 void YS__BTLOBJ__exec_damage_hitback(u8* o, Q16* v, f32 s) {
     if (!YS__OBJ__can_hitback(o)) return;
@@ -1323,6 +1332,7 @@ s32 YS__BTLOBJ___OVR_is_withstand(W1825Obj* o, W1825Oth* p)
 
 // 186fd8
 namespace src15 {
+// Battle object: calls script callback 19 when it bounces off the map.
 void YS__BTLOBJ___OVR_exec_reflect_bg(u32 a0, u32 a1) asm("YS__BTLOBJ___OVR_exec_reflect_bg");
 void YS__BTLOBJ___OVR_exec_reflect_bg(u32 a0, u32 a1) {
     u32 t6 = a1;
@@ -1483,6 +1493,7 @@ s32 YS__BTLOBJ___turn_to_target_range(W1816Ob* self, W1816Tg* t, f32 r) asm("_Z3
 
 // 187300
 namespace src30 {
+// Battle object: turns toward a valid target when it is more than 50 units away.
 s32 YS__BTLOBJ___turn_to_target_range(W1816Ob* self, W1816Tg* t, f32 r) asm("_Z33YS__BTLOBJ___turn_to_target_rangejjjj");
 s32 YS__BTLOBJ___turn_to_target_range(W1816Ob* self, W1816Tg* t, f32 r) {
     if (!_ZNK2YS6TARGET8is_validEv(t)) return 0;
@@ -1872,6 +1883,7 @@ void w1752_ct0_00187b90(W1752C0* c) asm("_Z17ctarget0_00187b90v");
 
 // 187b90
 namespace src41 {
+// Action: calls the end callback of a running action's script and frees the script.
 void w1752_ct0_00187b90(W1752C0* c) asm("_Z17ctarget0_00187b90v");
 void w1752_ct0_00187b90(W1752C0* c) {
     if (c->p94) {
@@ -2226,6 +2238,7 @@ void act_pri_start(Act* a) asm("_ZN2YS3ACT9pri_startEPc");
 
 // 188170
 namespace src47 {
+// Action: starts the action for the current priority entry if it is high enough.
 void act_pri_start(Act* a) asm("_ZN2YS3ACT9pri_startEPc");
 void act_pri_start(Act* a) {
     u32 m = a->f9c & 1;
@@ -2338,6 +2351,7 @@ void YS__VM__syscallback(void*, void*, void*, void*, s32) asm("YS__VM__syscallba
 
 // 188398
 namespace src50 {
+// Action: calls a script callback on the owner's script; returns 1 if it was called.
 s32 act_owner_vm_syscallback(u8* o, void* a, void* b, void* c) asm("act_owner_vm_syscallback");
 s32 act_owner_vm_syscallback(u8* o, void* a, void* b, void* c) {
     void* w;
@@ -2444,6 +2458,8 @@ void act_owner_vm_syscallback(u8*, u16, u32*, s32) asm("act_owner_vm_syscallback
 
 // 1884d0
 namespace src55 {
+// Passes an incoming action signal to the owner's script callback when the action table
+// has an entry for that signal id.
 void YS__ACT__listen(u8* a, u32* b) asm("YS__ACT__listen");
 void YS__ACT__listen(u8* a, u32* b)
 {

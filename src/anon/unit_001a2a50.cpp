@@ -340,6 +340,8 @@ namespace i8 {
 void YS__ITEM__ReduceBackyard(s32, s32) asm("YS__ITEM__ReduceBackyard");
 u8* YS__SAVERAM_BATTLE__get_partram(void*) asm("YS__SAVERAM_BATTLE__get_partram");
 extern u8 saveram_battle[] asm("saveram_battle");
+// Removes an item from the party's item slots (or from the stock when `b` is 100);
+// returns 1 if removed.
 s32 YS_ITEM_Reduce(s32 a, s32 b) asm("_ZN2YS4ITEM6ReduceEii");
 s32 YS_ITEM_Reduce(s32 a, s32 b) {
     if (b == 100) { YS__ITEM__ReduceBackyard(a, 1); return 1; }

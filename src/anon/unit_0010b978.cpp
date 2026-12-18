@@ -511,6 +511,7 @@ void kn__Friend__startHop(u8* p, f32 a, f32 b, f32 c, f32 d, f32 e) {
 
 // 0010cac8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0010cac8 {
+// Ally: queues a command value and time, and sets its command flag.
 /*TARGET 0010cac8*/
 void set_bit_and_fields(u8* a0, u32 a1, f32 f12) asm("_Z18set_bit_and_fieldsPhjf");
 void set_bit_and_fields(u8* a0, u32 a1, f32 f12) {  // set_bit_and_fields
@@ -531,12 +532,13 @@ struct W2031_V5 { s32 v[5]; };
 void kn__Friend__setCommandAttack(u8* a0, u8* a1) asm("kn__Friend__setCommandAttack");
 // Command attack data: the word at +8 is tested, then its low byte is kept.
 struct CmdAtk10b978 { u32 field_0; u32 field_4; union { s32 field_8; u8 field_8_b; }; };
+// Ally: sets an attack command on its current target.
 void kn__Friend__setCommandAttack(u8* a0, u8* a1) {
     FriendObj10b978* f = (FriendObj10b978*)a0;
     f->command_kind = 1;
     f->cmd_target = f->target;
     f->field_b78 = 0;
-    f->field_c68 = a1;
+    f->cmd_atk = a1;
     if (f->sheet_s != 0 && ((CmdAtk10b978*)a1)->field_8 != 0) f->field_c35 = ((CmdAtk10b978*)a1)->field_8_b;
     else f->field_c35 = 0;
 }

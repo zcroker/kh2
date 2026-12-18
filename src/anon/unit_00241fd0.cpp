@@ -148,6 +148,8 @@ void Tz__McSys__SetGameClear(u32 a0, u32 a1) {
 
 // 00242110 (was src/anon/auto80_199_queue.cpp)
 namespace n00242110 {
+// Memory card system data update: updates the header, random tail and the game clear
+// flag.
 /*TARGET 00242110*/
 void Tz__McSys__Update(u32 a0) asm("_Z17Tz__McSys__Updatej");
 void Tz__McSys__Update(u32 a0) {
@@ -232,6 +234,8 @@ u32 func_00242238(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00242258 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00242258 {
 u32 kn__vrand(...) asm("kn__vrand");
+// Memory card system data: fills 99 words of the tail with random values (probably
+// padding or a checksum seed).
 /*TARGET 00242258*/
 void Tz__McSys__randomize_tail(u32 a0) asm("_Z25Tz__McSys__randomize_tailj");
 void Tz__McSys__randomize_tail(u32 a0) {

@@ -363,6 +363,7 @@ namespace n001144e8 {
 typedef struct Key1762 { s32 a; s32 b; } Key1762;
 typedef struct E1762 { s32 x; s32 a; s32 b; u8 pad[24]; } E1762;
 typedef struct T1762 { u8 pad[12]; s32 n; E1762* e; } T1762;
+// Ally personality: returns the action entry that matches the key, or 0.
 /*TARGET 001144e8*/
 E1762* kn__FriendPersonality__proc2Action(T1762* p, Key1762 k) asm("kn__FriendPersonality__proc2Action");
 E1762* kn__FriendPersonality__proc2Action(T1762* p, Key1762 k) {

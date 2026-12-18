@@ -400,6 +400,8 @@ namespace n002c18e0 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 void YS__MOTION__start_2(u8*, u32, f32, f32) asm("YS__MOTION__start_2");
 void func_002c5f78(u8*) asm("func_002c5f78");
+// World map dash action start: sets the dash velocity from the direction and speed and
+// plays the dash motion.
 void worldmap__ActionDash__start(u32, WmActor* p) asm("worldmap__ActionDash__start");
 void worldmap__ActionDash__start(u32, WmActor* p) {
     Q16 tmp;

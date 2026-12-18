@@ -659,6 +659,7 @@ u32 pppDrawMatrixLoop(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001f0430 {
 struct V30 { u8 pad[8]; f32 f8; u8 pad2[8]; f32 f14; };
 struct R30 { V30* p; f32 a, b, c, d, e, f; };
+// Particle program: sets up the draw-model loop state from its parameters.
 /*TARGET 001f0430*/
 void ppp_draw_mdl_loop_init(V30* v, R30* r) asm("ppp_draw_mdl_loop_init");
 void ppp_draw_mdl_loop_init(V30* v, R30* r) {

@@ -242,6 +242,7 @@ struct Mq {
 // Copies the current frame's matrices into the destination's matrix buffer.
 void kn__Motion__clearIKAdjustResult(u32) asm("kn__Motion__clearIKAdjustResult");
 s32 kn__MotionRAW__getFrameIndex(u8*, f32) asm("kn__MotionRAW__getFrameIndex");
+// Raw motion: reads the baked bone matrices for time `t`.
 /*TARGET 00131810*/
 void kn__MotionRAW__calc(u8* p, u8* q, u32, u32, u32 x, f32 t) asm("kn__MotionRAW__calc");
 void kn__MotionRAW__calc(u8* p, u8* q, u32, u32, u32 x, f32 t) {
@@ -504,6 +505,7 @@ u8* entry_ptr_from_header(u8* p) {  // entry_ptr_from_header
 // 00132068 (was src/anon/batch_w15.cpp)
 namespace n00132068 {
 struct Chunk { s16 type; u16 _2; u32 _4; u32 offs[1]; };
+// Returns texture data `i` of a chunk (a table or the chunk itself), or 0.
 /*TARGET 00132068*/
 void* kn__getTextureData(Chunk* c, int i) asm("kn__getTextureData");
 void* kn__getTextureData(Chunk* c, int i) {  // entry_get_by_index
@@ -1255,6 +1257,8 @@ u32 kn__TEXAnmWork__getChunkData(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5,
 
 // 00132c98 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00132c98 {
+// Returns a pointer to the current member entry (144 bytes each) of a texture animation
+// work.
 /*TARGET 00132c98*/
 u32 entry144_sub_ptr(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16entry144_sub_ptrjjjjjjjj");
 u32 entry144_sub_ptr(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry144_sub_ptr
@@ -1289,6 +1293,7 @@ void kn__TEXAnmWork__swap(u32 texAnmWorkArg, u32 a1, u32 a2, u32 a3) {
 // 00132cd0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00132cd0 {
 extern "C" u32 kn__TEXAnmWork__getChunkData(...);
+// Texture animation: returns the x position of the chunk, or -1.
 /*TARGET 00132cd0*/
 u32 kn__TEXAnmWork__getX(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20kn__TEXAnmWork__getXjjjjjjjj");
 u32 kn__TEXAnmWork__getX(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1306,6 +1311,7 @@ u32 kn__TEXAnmWork__getX(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 // 00132d00 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00132d00 {
 extern "C" u32 kn__TEXAnmWork__getChunkData(...);
+// Texture animation: returns the y position of the chunk, or -1.
 /*TARGET 00132d00*/
 u32 kn__TEXAnmWork__getY(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20kn__TEXAnmWork__getYjjjjjjjj");
 u32 kn__TEXAnmWork__getY(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1323,6 +1329,7 @@ u32 kn__TEXAnmWork__getY(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 // 00132d30 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00132d30 {
 extern "C" u32 kn__TEXAnmWork__getChunkData(...);
+// Texture animation: returns the width of the chunk, or -1.
 /*TARGET 00132d30*/
 u32 kn__TEXAnmWork__getW(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20kn__TEXAnmWork__getWjjjjjjjj");
 u32 kn__TEXAnmWork__getW(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1340,6 +1347,7 @@ u32 kn__TEXAnmWork__getW(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 // 00132d60 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00132d60 {
 extern "C" u32 kn__TEXAnmWork__getChunkData(...);
+// Texture animation: returns the height of the chunk, or -1.
 /*TARGET 00132d60*/
 u32 kn__TEXAnmWork__getH(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20kn__TEXAnmWork__getHjjjjjjjj");
 u32 kn__TEXAnmWork__getH(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1414,6 +1422,7 @@ namespace n00132ec0 {
 // ---- 00132ec0
 u8* kn__TEXAnmWork__getChunkData(u8*, u32) asm("kn__TEXAnmWork__getChunkData");
 s32 kn__TEXAnmWork__getSequenceNo(u8*, u32, u32) asm("kn__TEXAnmWork__getSequenceNo");
+// Texture animation: sets the default sequence of a chunk.
 /*TARGET 00132ec0*/
 void kn__TEXAnmWork__setDefaultSequence(u8* p, u32 id) asm("kn__TEXAnmWork__setDefaultSequence");
 void kn__TEXAnmWork__setDefaultSequence(u8* p, u32 id) {
@@ -1659,6 +1668,7 @@ s32 func_001333a8(O* o) {
 // 001333c8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001333c8 {
 u32 kn__Chunk__getData(...) asm("kn__Chunk__getData");
+// Returns the data of a UV scroll animation's chunk, or 0 when it has no chunk.
 /*TARGET 001333c8*/
 u32 kn__UVScrollWork__getChunkData(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z30kn__UVScrollWork__getChunkDatajjjjjjjj");
 u32 kn__UVScrollWork__getChunkData(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -2130,6 +2140,7 @@ void kn__Vif1PacketBuffer__openGsRegisterPacket(W1784O2* o, u32, u32, u32) {
 // 00133ac8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00133ac8 {
 void kn__Vif1PacketBuffer__setGsRegisterPacket(u32, u64, u64, u32, u32, u32, u32, u32) asm("_Z41kn__Vif1PacketBuffer__setGsRegisterPacketjyyjjjjj");
+// Adds a GS register write to a VIF1 packet.
 /*TARGET 00133ac8*/
 void kn__Vif1PacketBuffer__setGsRegisterPacket(u32 a0, u64 a1, u64 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z41kn__Vif1PacketBuffer__setGsRegisterPacketjyyjjjjj");
 void kn__Vif1PacketBuffer__setGsRegisterPacket(u32 vif1PacketBufferArg, u64 reg, u64 data, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

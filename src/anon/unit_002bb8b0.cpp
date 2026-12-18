@@ -564,6 +564,7 @@ void SOUND__setPosSe(void* a, void* b) {
 // 002bc3f0 (from src/anon/tiny_auto80_queue.cpp)
 namespace n002bc3f0 {
 u32 se3d_find_node(...) asm("se3d_find_node");
+// 3D sound: finds a sound node and sets its volume-changed flag.
 u32 SOUND__setVolume0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("SOUND__setVolume0");
 u32 SOUND__setVolume0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
@@ -611,6 +612,7 @@ namespace n002bc470 {
 extern u8* sound_node_list asm("sound_node_list");
 void se3d_node_destroy(u8*, s32) asm("se3d_node_destroy");
 static inline u8* NextZ(u8* n) { if (!n) return sound_node_list; return (u8*)((Se3dNode*)n)->next; }
+// Sound: destroys every 3D sound node that uses the given bank.
 void SOUND__destroySeBank(u32 id) asm("SOUND__destroySeBank");
 void SOUND__destroySeBank(u32 id)
 {

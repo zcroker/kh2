@@ -41,6 +41,7 @@ u32 YS__DATABUFF__ReadBar(u32) asm("YS__DATABUFF__ReadBar");
 extern u32 D_0035043c asm("D_0035043c");
 extern u32 D_01c62148[19] asm("D_01c62148");
 static inline bool hasValue8(u8* r) { return r && ((BarEntry*)r)->data; }
+// Area sound info init: reads the 19 sound info entries of the area data into a table.
 void YS__SOUNDINFO__Init(void) asm("YS__SOUNDINFO__Init");
 void YS__SOUNDINFO__Init(void) {
     u32 o = YS__DATABUFF__ReadBar(D_0035043c);
@@ -129,6 +130,8 @@ void YS__HISTORY__set(u8*, u16) asm("YS__HISTORY__set");
 extern u8 ys_unit_group_table[] asm("ys_unit_group_table");
 typedef void (*Fn56)(u8*, u32, u8*);
 struct VObj56 { Fn56* vt; };  // vtable slot 14 (+0x38)
+// Spawns the object of an area group entry at its placed angle, runs its setup callback,
+// and records it in the history when the group has a level cost.
 u8* YS__UNIT_DATA_OBJ__appear(UgDefEntry* p, u32 a, u32 b) asm("YS__UNIT_DATA_OBJ__appear");
 u8* YS__UNIT_DATA_OBJ__appear(UgDefEntry* p, u32 a, u32 b)
 {
@@ -656,6 +659,7 @@ extern u8 area_current asm("area_current");
 s32 YS__SIGNAL__Call(u32, u32) asm("YS__SIGNAL__Call");
 void AREA__MapJump(void*, u32, u32, u32, u32) asm("AREA__MapJump");
 union Obj5b { struct { u32 f0, f4; u16* info; } s; s16 h[6]; };
+// Unit group: jumps to another map when its signal is not handled.
 void unit_group_map_jump(Obj5b* o, Rec5* src) asm("unit_group_map_jump");
 void unit_group_map_jump(Obj5b* o, Rec5* src) {
     D_0032bb00 = *src;
@@ -812,6 +816,8 @@ u32 func_0016bff0(u8*) asm("func_0016bff0");
 void idset_group_remove(u8*, u32) asm("idset_group_remove");
 s32 func_0016bf20(u8*) asm("func_0016bf20");
 void unit_group_dec_count(u8*) asm("unit_group_dec_count");
+// Removes a defeated enemy from its unit group (updating the counts and the level cost
+// record).
 void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) asm("YS__UNIT_GROUP__leave_enemy");
 void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) {
     if (e->flags_7f8 & 4) {
@@ -829,6 +835,8 @@ void YS__UNIT_GROUP__leave_enemy(UnitGroup* o, UgBtlObj* e) {
 namespace n0019ab30 {
 s32 idset_group_contains(void*) asm("idset_group_contains");
 extern u8 ys_unit_group_table asm("ys_unit_group_table");
+// Unit group: when the id set does not contain it, bumps the counter; returns 1 if
+// bumped.
 s32 func_0019ab30(s32* p) asm("func_0019ab30");
 s32 func_0019ab30(s32* p) {
     if (!idset_group_contains(&ys_unit_group_table)) {
@@ -898,6 +906,8 @@ namespace n0019ac30 {
 u32 idset_group_contains(...) asm("idset_group_contains");
 u32 YS__OBJ__SearchBySerial(...) asm("YS__OBJ__SearchBySerial");
 extern u8 ys_unit_group_table asm("ys_unit_group_table");
+// Unit group: returns 1 if the id is in the group set but its object is not in the
+// level.
 u32 func_0019ac30(u32 a0, u32 a1) asm("func_0019ac30");
 u32 func_0019ac30(u32 a0, u32 a1) {
     u32 s0 = a1;
@@ -915,6 +925,8 @@ namespace n0019ac80 {
 s32 func_0019ad58(u8*) asm("func_0019ad58");
 void YS__UNIT_GROUP__levelup(u8*) asm("YS__UNIT_GROUP__levelup");
 s32 unit_group_has_level_entry(u8*, u8) asm("unit_group_has_level_entry");
+// Unit group: raises the group level until it reaches a level with an entry; returns 0
+// at level 200 or when not allowed.
 s32 unit_group_levelup_to_entry(UnitGroup* p) asm("unit_group_levelup_to_entry");
 s32 unit_group_levelup_to_entry(UnitGroup* p) {
     if (p->level >= 200) return 0;
@@ -995,6 +1007,8 @@ struct Rec { u8 pad[30]; u16 id; u8 pad2[16]; u8 lv; u8 pad3[15]; };
 struct Def { u8 pad[72]; u8 kind; u8 pad2[63]; };
 struct Tbl { u8 pad[4]; u16 count; u8 pad2[2]; Def d[1]; };
 struct Own { u8 pad[8]; Tbl* tbl; u8 pad2[20]; u8 lv; u8 pad3[3]; Rec* recs; };
+// Unit group: removes members that are at or above the new level from the group's id set
+// and stores the level.
 void YS__UNIT_GROUP__check_levelup(Own* p, s32 lv) asm("YS__UNIT_GROUP__check_levelup");
 void YS__UNIT_GROUP__check_levelup(Own* p, s32 lv)
 {
@@ -1143,6 +1157,7 @@ void group_enable(void* g, s32 i) {
 
 // 0019b308 (from src/yasui/libys/unitgroup.cpp, YS::UNIT_GROUP::get_rtn_param)
 namespace n0019b308 {
+// Unit group: returns the routine parameter for groups of type 6, else 0.
 u32 UG_get_rtn_param(UnitGroup* self) asm("_ZN2YS10UNIT_GROUP13get_rtn_paramEv");
 u32 UG_get_rtn_param(UnitGroup* self) {
     UgDef* def = self->def;
@@ -1172,6 +1187,7 @@ u8* YS__UNIT_GROUP__get_path(UnitGroup* p, s32 id) {
 // 0019b380 (from src/anon/batch_w25.cpp)
 namespace n0019b380 {
 struct O19b { u8 pad[8]; u8* hdr; u8 pad2[32]; u8* first; };
+// Unit group: returns the path with the given id, or 0.
 u8* YS__UNIT_GROUP__get_path_by_id(O19b* o, u32 id) asm("YS__UNIT_GROUP__get_path_by_id");
 u8* YS__UNIT_GROUP__get_path_by_id(O19b* o, u32 id) {
     s32 i;
@@ -1258,6 +1274,7 @@ struct W78Sub { u8 pad[24]; u8 kind; u8 p25; u16 id; u8 pad2[12]; };
 s32 YS__OBJ__SearchBySerial(u16) asm("YS__OBJ__SearchBySerial");
 u8* func_00199938(UgDefEntry*, void*) asm("func_00199938");
 void YS__FADE__start(u8*, f32, f32, f32) asm("YS__FADE__start");
+// Spawns the NPCs of a unit group that are not already in the level.
 void YS__UNIT_GROUP__appear_npc(u8* o) asm("YS__UNIT_GROUP__appear_npc");
 void YS__UNIT_GROUP__appear_npc(u8* o) {
     for (s32 i = 0; i < ((UnitGroup*)o)->def->count; i++) {

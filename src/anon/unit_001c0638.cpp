@@ -34,6 +34,7 @@ void sys_table_set_bons(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001c0648 (from src/anon/batch_w65.cpp)
 namespace n001c0648 {
 extern u8* sys_bons asm("sys_bons");
+// Returns the bonus level entry for the key, or 0.
 u8* YS__BONUSLEVEL__find_entry(u32 key) asm("YS__BONUSLEVEL__find_entry");
 u8* YS__BONUSLEVEL__find_entry(u32 key) {
     SysTableU1c0* t = (SysTableU1c0*)sys_bons;
@@ -508,6 +509,7 @@ void sys_table_set_lvpm(u32 lvpm, u32 a1, u32 a2, u32 a3) {
 namespace n001c0c80 {
 extern SysTableLvpmRef D_01d4937c asm("D_01d4937c");
 u32 entry12_by_index(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z16entry12_by_indexjjjjjjjj");
+// Returns level table entry `a0` (12 bytes each, 1-based).
 u32 entry12_by_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16entry12_by_indexjjjjjjjj");
 u32 entry12_by_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
@@ -689,7 +691,7 @@ void YS::OBJ::detach() {
     s32 hit = YS__OBJ__is_hit_bg(o);
     QV* pos = (QV*)O->mtx_pos;
     if (hit) {
-        *(QV*)O->field_590 = p;
+        *(QV*)O->detach_pos = p;
         QV* dst = (QV*)O->field_5a0;
         QV t;
         QV* src; asm("addiu %0,%1,112" : "=r"(src) : "r"(o), "r"(dst));
@@ -697,7 +699,7 @@ void YS::OBJ::detach() {
         asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(tp), "r"(src), "r"(&p) : "memory");
         *dst = *tp;
         *(u64*)&O->flags_600 |= 1;
-        dk__Octree__collisionToMap((QV*)O->field_590, pos);
+        dk__Octree__collisionToMap((QV*)O->detach_pos, pos);
         func_0016ace0(o, (QV*)O->field_5c0);
     } else {
         func_0016ace0(o, pos);
@@ -830,6 +832,7 @@ namespace n001c1218 {
 u32 YS__STATUS__IsDisableCampMenu(...) asm("YS__STATUS__IsDisableCampMenu");
 u32 YS__SELECTOR__GetCurrent(...) asm("YS__SELECTOR__GetCurrent");
 u32 request_pool_block64(...) asm("request_pool_block64");
+// Returns the current selector, or requests a pool block when the camp menu is disabled.
 u32 func_001c1218() asm("_Z13func_001c1218v");
 u32 func_001c1218() {
     u32 result = YS__SELECTOR__GetCurrent();
@@ -1505,6 +1508,8 @@ static inline f32 Normalize(QWord* v)
 typedef QWord (*PosFn)(VObj*);
 QWord YS__OBJ__get_center_pos(u8*) asm("YS__OBJ__get_center_pos");
 void func_0016aef0(u8*, QWord*) asm("func_0016aef0");
+// Tornado action: turns the object toward (or, in one mode, away from) the tornado
+// target it is caught in.
 void YS__ACTION_TORNADO__SetDir(u8* p) asm("YS__ACTION_TORNADO__SetDir");
 void YS__ACTION_TORNADO__SetDir(u8* p)
 {
@@ -1641,6 +1646,8 @@ u32 ryj__PAX__start(void*, u32, s32, s32, s32, s32) asm("ryj__PAX__start");
 void to_1e34e0_field28(u32, u32) asm("to_1e34e0_field28");
 void* func_001050d8(u32) asm("func_001050d8");
 void YS__MASSEFFECT__MANAGER__MANAGER(void*, u32, u32, u32, u32) asm("YS__MASSEFFECT__MANAGER__MANAGER");
+// Mass object constructor: sets up the base object, starts its effect and allocates its
+// parts.
 void YS__MASSOBJ__MASSOBJ(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) asm("YS__MASSOBJ__MASSOBJ");
 void YS__MASSOBJ__MASSOBJ(u8* p, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
     func_001980d0x(p, a1, 4, D_01d49520, 0.0f);

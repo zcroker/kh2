@@ -161,6 +161,7 @@ f32 vu0_rand01_c(void) {  // vu0_rand01_c
 
 // 0020a000 (was src/anon/auto80_199_queue.cpp)
 namespace n0020a000 {
+// Particle filter: returns a random signed byte spread around 0 by the given width.
 /*TARGET 0020a000*/
 s32 megabirth_filter_rand_spread_s8(u32 a0) asm("_Z31megabirth_filter_rand_spread_s8j");
 s32 megabirth_filter_rand_spread_s8(u32 a0) {
@@ -177,6 +178,7 @@ s32 megabirth_filter_rand_spread_s8(u32 a0) {
 
 // 0020a060 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0020a060 {
+// Particle filter: returns 1 if the emitter has parts and may emit now.
 /*TARGET 0020a060*/
 s32 megabirth_filter_can_emit(u8* pppMbEmit, u8* pppMbBirthDef) asm("_Z25megabirth_filter_can_emitPhS_");
 s32 megabirth_filter_can_emit(u8* pppMbEmit, u8* pppMbBirthDef) {

@@ -32,6 +32,8 @@
 namespace n00113628 {
 void kn__FriendPersonality__FriendPersonality_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 extern u8 kn_friend_personality_vtable asm("kn_friend_personality_vtable");
+// Ally personality base constructor: sets the vtable, owner and parameters and clears
+// the action table.
 /*TARGET 00113628*/
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -48,6 +50,8 @@ void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a
 // 00113648 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00113648 {
 extern u8 kn_friend_personality_vtable asm("kn_friend_personality_vtable");
+// Ally personality constructor: sets the vtable, owner and parameters and clears the
+// action table.
 /*TARGET 00113648*/
 void kn__FriendPersonality__FriendPersonality(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z40kn__FriendPersonality__FriendPersonalityjjjjjjjj");
 void kn__FriendPersonality__FriendPersonality(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -198,6 +202,7 @@ s32 kn__FriendPersonality__getActionTable(void* self) { return ((KnFriendPersona
 
 // 001137f0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001137f0 {
+// Ally personality: returns the number of hop parameters, or 0.
 /*TARGET 001137f0*/
 u32 kn__FriendPersonality__getHopParamNum(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z37kn__FriendPersonality__getHopParamNumjjjjjjjj");
 u32 kn__FriendPersonality__getHopParamNum(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

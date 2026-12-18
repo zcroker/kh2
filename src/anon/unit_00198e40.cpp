@@ -157,6 +157,7 @@ void YS__SIGNAL_HOOK__exec(EVENT88* o) {
     o->a = -1;
 }
 
+// Signal hook: starts its event, or runs its jumper.
 s32 YS__SIGNAL_HOOK__SignalCall(EVENT88* e) {
     if (e->f30) return 1;
     if (e->f10) {

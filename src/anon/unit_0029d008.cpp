@@ -565,6 +565,7 @@ u32 func_00276638(u32) asm("func_00276638");
 u32 jmdic_info3_entry(u32) asm("jmdic_info3_entry");
 void unitload_add_ids(void*, u32) asm("unitload_add_ids");
 extern u32 jm_dic_work asm("jm_dic_work");
+// Journal characters: queues the picture of the selected character for loading.
 /*TARGET 0029dd60*/
 void JmDic::RequestGraLoad() {
     s16 load_unit;
@@ -918,6 +919,7 @@ void Tz_JMData_Destroy(s32) asm("_ZN2Tz6JMData7DestroyEi");
 extern void* D_0035f5bc asm("D_0035f5bc");
 extern s16 D_0035f5b6 asm("D_0035f5b6");
 extern s8 D_0035f228 asm("D_0035f228");
+// Journal characters: removes the character models and frees their data.
 /*TARGET 0029e430*/
 void Tz__JmDic__CrearCharaObj(void) asm("Tz__JmDic__CrearCharaObj");
 void Tz__JmDic__CrearCharaObj(void) {

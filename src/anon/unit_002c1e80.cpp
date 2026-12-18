@@ -147,6 +147,7 @@ static inline void cpq(void* d, const void* s) {
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory");
 }
 void YS__MATH__MakeMatrix(M4*, V4*, V4*) asm("YS__MATH__MakeMatrix");
+// World map: sets the camera point and rebuilds the view matrix from it.
 void func_002c20f8(V4* a) asm("func_002c20f8");
 void func_002c20f8(V4* a) {
     if (a != &D_01e2bca0) cpq(&D_01e2bca0, a);

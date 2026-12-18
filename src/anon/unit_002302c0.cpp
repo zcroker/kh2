@@ -229,6 +229,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 struct E230838 { s32 a; s32 b; };
 union U230838 { E230838* p; s32 i; };
 extern U230838 D_0035dce8_x10906 asm("D_0035dce8");
+// Cutscene: adds a value to the first free slot of the 64-entry spline list.
 /*TARGET 00230838*/
 void event_spline_list_add(s32 v) asm("event_spline_list_add");
 void event_spline_list_add(s32 v) {
@@ -636,6 +637,8 @@ void sa__EVENT__calcValue_enc(f32* out, H231* h, f32 t)
 // 00231390 (was src/anon/batch_w92.cpp)
 namespace n00231390 {
 f32 sa__EVENT__calcValue_2(u8*, s32, s32, f32) asm("sa__EVENT__calcValue_2");
+// Cutscene: reads an object's position and rotation keys at time `t` (some axes
+// flipped).
 /*TARGET 00231390*/
 void sa__EVENT__calcValue_objDefault(f32* out, u8* c, f32 t) asm("sa__EVENT__calcValue_objDefault");
 void sa__EVENT__calcValue_objDefault(f32* out, u8* c, f32 t) {

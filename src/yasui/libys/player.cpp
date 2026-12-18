@@ -928,6 +928,7 @@ s32 YS__PARTYATTACK__is_active(u8*, u8*) asm("YS__PARTYATTACK__is_active");
 s32 YS__OBJ__can_control(u8*) asm("YS__OBJ__can_control");  // vtable_call_slot64_flags
 void YS__PARTY__partyattack(u8*, u8*, u32) asm("YS__PARTY__partyattack");
 
+// Player ability: starts a party attack (team attack) when one is ready and allowed.
 s32 YS__PLAYER___OVR_ability_2(u8* player) {
     u8* partyAttack = func_00176fb0(player, 11);
     if (partyAttack && YS__PARTYATTACK__is_active(partyAttack, player) && YS__OBJ__can_control(player)) {
@@ -1187,6 +1188,7 @@ struct SaveDataQ30 {
 YS_CHECK_OFFSET(SaveDataQ30, field_e, 0xe);
 YS_CHECK_OFFSET(SaveDataQ30, flags_249c, 0x249c);
 
+// Save point: heals the party, stores the save point id and opens the save menu.
 void YS__PLAYER__savemenu(u32 a, u32 b) {
     YS__RECOV__Exec(7);
     func_00177710();
@@ -2220,6 +2222,7 @@ void YS__TARGET__search_auto_lockon(u8*, u8*, f32) asm("YS__TARGET__search_auto_
 void func_0019ca90(u32, u32, u8*) asm("func_0019ca90");
 void func_0019d358(u32) asm("func_0019d358");
 
+// Player magic: auto locks on to a target if none is locked yet.
 void YS__PLAYER__lockon_magic(u8* p) {
     u8* s = YS_PLAYER(p)->target;
     if (!func_00190140(s)) {

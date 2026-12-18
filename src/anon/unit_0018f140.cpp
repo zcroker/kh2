@@ -39,6 +39,7 @@ extern u32 D_0034d8a0_g asm("D_0034d8a0");
 namespace n0018f140 {
 u32 tgt_is_exist(u8*) asm("_ZNK2YS6TARGET8is_existEv");
 void tgt_set(u8*, s32, u8*) asm("YS__TARGET__search_by_kind");
+// Script built-in: gets the target of a trap's owner, setting it when needed.
 void func_0018f140(BD_VALUE* bd) asm("func_0018f140");
 void func_0018f140(BD_VALUE* bd) {
     YsBtlObj* o = ((YsTrapRef*)bd[0].p)->obj;
@@ -266,6 +267,7 @@ void func_0018f4b0(BD_VALUE* bd) {
 // ---- 0018f4c0 from src/anon/tiny_auto80_queue.cpp
 namespace n0018f4c0 {
 u32 func_0018ca48(...) asm("func_0018ca48");
+// Script built-in: returns 0 or 1 depending on a lookup of the object's value.
 void func_0018f4c0(u32 a0) asm("_Z13func_0018f4c0j");
 void func_0018f4c0(u32 a0) {
     u32 s0 = a0;
@@ -634,6 +636,7 @@ typedef void (*VFn1)(void*, u32);
 void YS__OBJ__is_valid(u32) asm("YS__OBJ__is_valid");
 u32 YS__ATTACK__strike(u32, void*, u32, u32) asm("YS__ATTACK__strike");
 void YS__DAMAGE__Free(u32) asm("YS__DAMAGE__Free");
+// Script built-in: makes an attack strike a trap's object and applies the damage.
 void YS__trap_attack_strike(u32* p) asm("YS__trap_attack_strike");
 void YS__trap_attack_strike(u32* p) {
     YS__OBJ__is_valid((u32)((YsTrapRef*)p[1])->obj);
@@ -882,6 +885,7 @@ namespace n0018fe80 {
 struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 u8* YS__LIMIT__start_effect(u32, u32, u32, u32) asm("YS__LIMIT__start_effect");
 Q16* func_001dc5f8(u8*) asm("func_001dc5f8");
+// Script built-in: starts a limit effect and sets its position.
 void YS__trap_limit_effect_start_pos(u32* p) asm("YS__trap_limit_effect_start_pos");
 void YS__trap_limit_effect_start_pos(u32* p) {
     u8* v = YS__LIMIT__start_effect(p[0], p[1], p[3], 0);

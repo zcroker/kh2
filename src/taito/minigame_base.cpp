@@ -213,6 +213,7 @@ u8 Ti::MiniGame::be_ready() {
     return g->active;
 }
 
+// Minigame shutdown: frees its data and destroys the current minigame.
 void Ti__MiniGame___finalizer(void) {
     if (!ti_mini_game_current) return;
     if (ti_mini_game_current->f60) {
@@ -263,6 +264,7 @@ void Ti__MiniGame__task_proc_view_info(MdlRef* view_ref) {
 
 u32 Ti::MiniGame::task_last(void* t) { return Ti__MGObj__check_all_leave(t); }
 
+// Minigame: creates a task for each entry and links them to the current game.
 void Ti__MiniGame__create_task(s32 n, E16* e) {
     for (s32 i = 0; i < n; i++, e++) {
         MGTask* o = func_00102788(func_00102c80()->field_4, 1, e->a, e->b);

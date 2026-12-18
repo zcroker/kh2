@@ -62,6 +62,7 @@ s32 ys_area_is_known_or_flagged(s32 a, u32 b) {
 // ---- 0019ef30 from src/anon/tiny_auto80_queue.cpp
 namespace n0019ef30 {
 extern u8 D_0032de28 asm("D_0032de28");
+// Clears the per-area flag words.
 void ys_area_flags_clear(void) asm("_Z19ys_area_flags_clearv");
 void ys_area_flags_clear(void) {
     u32 t7 = (u32)&D_0032de28;

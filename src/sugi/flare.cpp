@@ -251,6 +251,7 @@ FLARE_OBJ* Ts__FLARE__Alloc(void) {
     return obj;
 }
 
+// Returns a flare object to the free pool.
 void Ts__FLARE__Free(FLARE_OBJ* e) {
     FLARE_POOL* p = flare_pool;
     D_01e2bfa4--;

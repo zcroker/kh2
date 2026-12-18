@@ -200,6 +200,8 @@ void dk__FACE__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e)
 
 // 154048
 namespace src2 {
+// Face icon for a summon: loads the image (grey when the summon cannot be used) and
+// creates the sprite.
 void dk__FACE__createSummon(u8* p, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1) asm("dk__FACE__createSummon");
 void dk__FACE__createSummon(u8* p, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1)
 {
@@ -752,6 +754,7 @@ void func_00138c10(u8*, s32) asm("func_00138c10");
 
 // 154b98
 namespace src15 {
+// Enemy HP gauge: sets the HP to `n` (capped) and updates the extra HP bar icons.
 void dk__GAUGE_ENEMY__cure(u8* p, s32 n) asm("dk__GAUGE_ENEMY__cure");
 void dk__GAUGE_ENEMY__cure(u8* p, s32 n) {
     s32 m = ((DkGaugeEnemy*)p)->max_hp;
@@ -1382,6 +1385,8 @@ void dk__GAUGE_PLAYER__setCure(u8* p) asm("_Z25dk__GAUGE_PLAYER__setCurejjjj");
 
 // 155758
 namespace src27 {
+// HUD gauge ring: for segment `n` (0-59) works out its angle and colour values by
+// thirds; returns 1 when `n` is past the end.
 s32 gauge_player_calc_ring_params(s32 n, f32* a, s32* b, s32* c, s32* d, f32* ang) asm("gauge_player_calc_ring_params");
 s32 gauge_player_calc_ring_params(s32 n, f32* a, s32* b, s32* c, s32* d, f32* ang) {
     if (n >= 60) return 1;
@@ -1406,6 +1411,7 @@ void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 
 // 155830
 namespace src28 {
+// HUD gauge bar: works out the bar length for segments past 60.
 s32 gauge_player_calc_bar_params(s32 a0, f32* a1, f32* a2, f32* a3) asm("gauge_player_calc_bar_params");
 s32 gauge_player_calc_bar_params(s32 a0, f32* a1, f32* a2, f32* a3) {
     if (a0 < 60) return 1;
@@ -1541,6 +1547,7 @@ void dk__GAUGE_PLAYER__createDriveCircle(u8* p, s32 a)
 
 // 155cb0
 namespace src2 {
+// HUD: sets the Drive time circle angle from the time left.
 void dk__GAUGE_PLAYER__createDriveTimeCircle(u8* p, s32 a, s32 b) asm("dk__GAUGE_PLAYER__createDriveTimeCircle");
 void dk__GAUGE_PLAYER__createDriveTimeCircle(u8* p, s32 a, s32 b)
 {

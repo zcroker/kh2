@@ -283,6 +283,7 @@ void YS__VM__exec(u8*, s32) asm("YS__VM__exec");
 void YS__VM__dtor(u8*) asm("YS__VM__dtor");
 void func_0016c7d8(u8*) asm("func_0016c7d8");
 extern u32 D_01c61b00 asm("D_01c61b00");
+// Runs common script function 12 with an argument once, then frees the script.
 void vmcommon_exec_script(u32 a) asm("vmcommon_exec_script");
 void vmcommon_exec_script(u32 a) {
     u8* v = func_0016d080(D_01c61b00, 0);
@@ -400,6 +401,7 @@ struct S196430 {
 S196430 YS__WORLDPOINT__GetArea(u32) asm("YS__WORLDPOINT__GetArea");
 s32 worldpoint_lookup_state(u8, u8) asm("worldpoint_lookup_state");
 extern u32 D_0032da20[] asm("D_0032da20");
+// Returns the state of a world point: 0 not reached, 1 or 2 by its area state.
 s32 worldpoint_get_state(u32 x) asm("worldpoint_get_state");
 s32 worldpoint_get_state(u32 x) {
     S196430 s;
@@ -479,6 +481,7 @@ s32 find_record_by_pair(s32 a, s32 b) {
 // ---- 00196670 from src/anon/tiny_auto80_solver.cpp
 namespace n00196670 {
 extern u8 save_data asm("save_data");
+// Saves an area pair (two 16-bit values) for index `a0` in the save data.
 void save_data_set_area_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23save_data_set_area_pairjjjjjjjj");
 void save_data_set_area_pair(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
@@ -612,7 +615,7 @@ s32 YS__UNITSCRIPT__Start(u32 a) {
     e->f4 = v;
     func_0016cce8(v, 2, 0, 0, 0);
     func_0016cbc8(v, 3, 0, 0);
-    ((YsVm*)v)->field_24 = func_0016cb88(v, 4);
+    ((YsVm*)v)->exit_stream = func_0016cb88(v, 4);
     e->f0 = 0;
     return i;
 }
@@ -643,6 +646,7 @@ void YS__UNITSCRIPT__Stop(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6
 namespace n00196a08 {
 u32 YS__VM__list_delete_all(...) asm("YS__VM__list_delete_all");
 u32 YS__UNITSCRIPT__Stop(...) asm("YS__UNITSCRIPT__Stop");
+// Unit script shutdown: stops all eight unit scripts and deletes the script VM list.
 void YS__UNITSCRIPT__Finalizer(void) asm("_Z25YS__UNITSCRIPT__Finalizerv");
 void YS__UNITSCRIPT__Finalizer(void) {
     u32 s0 = 0u;

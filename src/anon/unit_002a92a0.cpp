@@ -85,6 +85,7 @@ s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 jiminy_is_exist_list_rows(void) asm("jiminy_is_exist_list_rows");
 void jiminy_is_exist_list_rows2(void) asm("jiminy_is_exist_list_rows2");
 extern u8* D_0035f60c asm("D_0035f60c");
+// Journal quest screen: closes the 10 list rows.
 s32 func_002a9470(void) asm("func_002a9470");
 s32 func_002a9470(void) {
     for (s32 i = 0; i < 10; i++) {

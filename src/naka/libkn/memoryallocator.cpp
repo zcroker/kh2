@@ -169,6 +169,7 @@ namespace n001062b8 {
 typedef kn::MemBlock Block;
 typedef kn::MemoryAllocator Alloc;
 void YS__FILE__walk_requests(void*, void*) asm("YS__FILE__walk_requests");
+// Memory allocator: frees a block, unlinking it and lowering the used size.
 void func_001062b8(Alloc* m, void* ptr) asm("func_001062b8");
 void func_001062b8(Alloc* m, void* ptr) {
     Block* b = (Block*)ptr - 1;

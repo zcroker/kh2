@@ -36,6 +36,7 @@ void sa__MUSICAL_CLEAR__destroy(u8* p) {
 }
 
 struct MusClearV { u8 p0[12]; u32 f_c; };
+// Musical (Atlantica): creates and shows the clear message sprite and plays its sound.
 void sa__MUSICAL_CLEAR__startClear(void) {
     u8* h = *(u8**)(*(u8**)(D_00340000 + 32640) + 20);
     u8* o = (**(AllocFn**)h)(h, 408, 0);

@@ -55,15 +55,15 @@ U265580_CHECK(TzCmStatMenu, text_b110, 0xb110);
 // Save RAM battle block (func_001058e8() + 0x24f0). Only the fields used here.
 struct YsSaveBattle {
     u8 pad_0x0[0x1036];
-    u8 field_1036;          // 0x1036 (summon level)
+    u8 summon_level;          // 0x1036 (summon level)
     u8 pad_0x1037[0x11f0 - 0x1037];
-    s32 field_11f0;         // 0x11f0
-    s32 field_11f4;         // 0x11f4 (summon exp)
+    s32 exp;         // 0x11f0
+    s32 summon_exp;         // 0x11f4 (summon exp)
     u8 pad_0x11f8[0x1210 - 0x11f8];
     u8 field_1210;          // 0x1210
 };
-U265580_CHECK(YsSaveBattle, field_1036, 0x1036);
-U265580_CHECK(YsSaveBattle, field_11f0, 0x11f0);
+U265580_CHECK(YsSaveBattle, summon_level, 0x1036);
+U265580_CHECK(YsSaveBattle, exp, 0x11f0);
 U265580_CHECK(YsSaveBattle, field_1210, 0x1210);
 
 // Drive form record (YS::SAVERAM_BATTLE::get_formram) and form level table entry.

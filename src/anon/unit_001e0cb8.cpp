@@ -358,6 +358,7 @@ void ryj_laser_state0_idle(void) {}
 namespace n001e0fe8 {
 extern s32 ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
 void* ryj_xlaser_slot_byte60_ptr(s32, s32) asm("ryj_xlaser_slot_byte60_ptr");
+// Laser: ramps the colour up; switches to state 2 when it is full.
 /*TARGET 001e0fe8*/
 void ryj_laser_state1_ramp_up(u8* p) asm("ryj_laser_state1_ramp_up");
 void ryj_laser_state1_ramp_up(u8* p) {
@@ -583,6 +584,7 @@ V4* entry64_by_field32_b(u8*) asm("entry64_by_field32_b");
 // entry64_by_field32_b
 void ryj_laser_set_matrix_pos(u8*, V4*) asm("ryj_laser_set_matrix_pos");
 static inline void VCp(V4* d, V4* s) { asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory"); }
+// Laser effect: moves the laser forward along its direction at 40 units per second.
 /*TARGET 001e1500*/
 void ryj__LASER__move(u8* p) asm("ryj__LASER__move");
 void ryj__LASER__move(u8* p)
@@ -1470,6 +1472,7 @@ void ryj__LAST_XEMNUS_LASER__clear(void*) asm("ryj__LAST_XEMNUS_LASER__clear");
 void ryj__LAST_XEMNUS_LASER__ExecTask(void) asm("ryj__LAST_XEMNUS_LASER__ExecTask");
 void ryj__LAST_XEMNUS_LASER__destroy_instance(void) asm("ryj__LAST_XEMNUS_LASER__destroy_instance");
 extern int ryj_last_xemnus_laser_instance asm("ryj_last_xemnus_laser_instance");
+// Final Xemnas laser: creates its task and manager and starts it.
 /*TARGET 001e29e0*/
 void ryj__LAST_XEMNUS_LASER__Start(int a) asm("ryj__LAST_XEMNUS_LASER__Start");
 void ryj__LAST_XEMNUS_LASER__Start(int a) {
@@ -1609,6 +1612,7 @@ namespace n001e2b90 {
 extern u32 D_01d9eaa8 asm("D_01d9eaa8");
 u32 func_0020df70(...) asm("func_0020df70");
 u32 dma_pri_list_send(...) asm("dma_pri_list_send");
+// Particle system: sends the queued priority draw lists if there are any.
 /*TARGET 001e2b90*/
 void ppp_send_pri_lists_if_any(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25ppp_send_pri_lists_if_anyjjjjjjjj");
 void ppp_send_pri_lists_if_any(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1984,6 +1988,7 @@ namespace n001e34e0 {
 /* Particle draw mode from a blend index (pppPart). Switch jump table at 0x36ead0 (first switch matched, 2026-10-11). */
 struct PartW { u8 pad[0xa8]; u8 mode; };
 void w_part_mode_odd(struct PartW* p, u32 k) asm("_Z15pppSetDrawFirstjjjj");
+// Particle part: sets an odd mode number from kind `k` (1, 3, 5, ..., 11).
 /*TARGET 001e34e0*/
 void w_part_mode_odd(struct PartW* p, u32 k) asm("_Z15pppSetDrawFirstjjjj");
 void w_part_mode_odd(struct PartW* p, u32 k) {
@@ -2265,6 +2270,8 @@ void* ppp_counted_list_items(void*) asm("ppp_counted_list_items") __attribute__(
 void* f_001e3660(void*, s32) asm("_Z21ppp_counted_list_skipji");
 void* dpd_set_shape_tex(void*, void*, s32, s32) asm("dpd_set_shape_tex");
 void* dpd_set_rsd_tex(void*, void*, s32, s32) asm("dpd_set_rsd_tex");
+// Particle draw: sets the texture of the shape and its other draw data for an effect
+// part.
 /*TARGET 001e3c18*/
 void dpd_set_object_tex(E1e3c18* p) asm("dpd_set_object_tex");
 void dpd_set_object_tex(E1e3c18* p) {
@@ -2439,6 +2446,7 @@ void* ppp_counted_list_skip(void*, s32) asm("ppp_counted_list_skip");
 void* dpd_set_shape_data(void*, void*) asm("dpd_set_shape_data");
 void* dpd_set_rsd_data(void*, void*) asm("dpd_set_rsd_data");
 u8 dpd_set_vsf_data(void*, void*) asm("dpd_set_vsf_data");
+// Particle draw: sets up the shape, RSD and VSF data of an effect part.
 /*TARGET 001e41e0*/
 s32 dpd_set_object_data(u8* p) asm("dpd_set_object_data");
 s32 dpd_set_object_data(u8* p) {
@@ -3483,6 +3491,7 @@ void ppp_dpd_load_cluts(u32) asm("ppp_dpd_load_cluts");
 void sceGsSyncPath(u32, u32) asm("sceGsSyncPath");
 void FlushCache(s32) asm("FlushCache");
 void sceDmaSend(u32, void*) asm("sceDmaSend");
+// Particle system: reloads effect textures and palettes into video memory.
 /*TARGET 001e65d0*/
 void ppp_vram_restore(void) asm("ppp_vram_restore");
 void ppp_vram_restore(void)

@@ -40,6 +40,7 @@ extern u32 D_0034a434_g asm("D_0034a434");
 namespace n0014ecb8 {
 extern u8 D_0034a400 asm("D_0034a400");
 extern u8 D_0034a408 asm("D_0034a408");
+// Area sound init: clears the count and marks the eight sound slots as unused.
 /*TARGET 0014ecb8*/
 void dk__POLYGONSE__init() asm("_Z19dk__POLYGONSE__initv");
 void dk__POLYGONSE__init() {
@@ -224,6 +225,7 @@ u32 value_approach_clamp(f32* p) {
 // 0014f0b0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014f0b0 {
 u32 value_approach_clamp(u32) asm("_Z20value_approach_clampj");
+// Moves a value by twice its step, then clamps it to its target.
 /*TARGET 0014f0b0*/
 u32 value_approach_step2(u32 a0) asm("value_approach_step2");
 u32 value_approach_step2(u32 a0) {
@@ -565,6 +567,7 @@ void dk__INFORMATION__exit(void*)
 namespace n0014f4d8 {
 void func_00139858(u32) asm("func_00139858");
 void dk__Obj2D__resetPauseGroup(u32) asm("dk__Obj2D__resetPauseGroup");
+// Shows the information HUD groups and unpauses them.
 /*TARGET 0014f4d8*/
 void dk__INFORMATION__on(void) asm("dk__INFORMATION__on");
 void dk__INFORMATION__on(void) {
@@ -583,6 +586,7 @@ void dk__INFORMATION__on(void) {
 namespace n0014f528 {
 void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
 void dk__Obj2D__setPauseGroup(s32) asm("dk__Obj2D__setPauseGroup");
+// Hides the information HUD groups and pauses them.
 /*TARGET 0014f528*/
 void dk__INFORMATION__off(void) asm("dk__INFORMATION__off");
 void dk__INFORMATION__off(void) {
@@ -1038,6 +1042,7 @@ void w2381_ctarget(u32 a0, u32, u32, u32)
 // 0014fdd0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0014fdd0 {
 extern u8 dk_info_obj_height_table asm("dk_info_obj_height_table");
+// Clears the slot in the info table that this info base object used.
 /*TARGET 0014fdd0*/
 void dk__INFO_BASE__destroy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22dk__INFO_BASE__destroyjjjjjjjj");
 void dk__INFO_BASE__destroy(u32 infoBase, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry_clear_by_fields
@@ -2255,6 +2260,7 @@ f32 scale_ratio_2888_2880(void*) asm("scale_ratio_2888_2880");
 void YI__SEQUENCE__SetScaleY(void*, f32) asm("YI__SEQUENCE__SetScaleY");
 // obj_set_float312_and_flags
 void func_00138c68(void*, s32, u32) asm("func_00138c68");
+// Mission gauge: updates the bar fill and the number from the current value.
 /*TARGET 001519f8*/
 void dk__MISSION_GAUGE__updateGauge(u8* p) asm("dk__MISSION_GAUGE__updateGauge");
 void dk__MISSION_GAUGE__updateGauge(u8* p) {
@@ -2509,6 +2515,8 @@ void dk__INFO_BASE__update(void*) asm("dk__INFO_BASE__update");
 s32 func_00139538(void*) asm("func_00139538");
 void func_00138c40(void*, s32, u32) asm("func_00138c40");
 void YI__SEQUENCE__Control(void*) asm("YI__SEQUENCE__Control");
+// Munny pickup HUD update: removes itself when its sprite ends, otherwise moves it and
+// steps each digit.
 /*TARGET 00151f40*/
 void dk__GET_MUNNY__update(u8* p) asm("dk__GET_MUNNY__update");
 void dk__GET_MUNNY__update(u8* p) {
@@ -2782,10 +2790,10 @@ void levelup_info_create_q0_entry(u8* p, s32 mode, u32 a, u32 b, u32 c, u32 d, u
     case 0: r = pair_get(p, e, c, D_0034a678); break;
     case 1: r = pair_get(p, e, c, D_0034a698); break;
     }
-    ((DkSpriteExLayout*)p)->field_1c0 = e;
-    ((DkSpriteExLayout*)p)->field_1bc = d;
-    ((DkSpriteExLayout*)p)->field_1b8 = c;
-    ((DkSpriteExLayout*)p)->field_1b4 = a;
+    ((DkSpriteExLayout*)p)->has_summon_pic = e;
+    ((DkSpriteExLayout*)p)->summon_pic = d;
+    ((DkSpriteExLayout*)p)->sub_msg = c;
+    ((DkSpriteExLayout*)p)->main_msg = a;
     levelup_info_create_message(p, r, a, b, f);
 }
 }  // namespace n001525b8
@@ -2801,7 +2809,7 @@ void dk__LEVEL_UP_SUMMON__draw(u8* a, void* b, void* c, void* d) asm("dk__LEVEL_
 void dk__LEVEL_UP_SUMMON__draw(u8* a, void* b, void* c, void* d) {
     char name[16];
     u8 obj[96];
-    void* r = YS__MESSAGE__Sprintf(name, D_0036b248, ((DkSpriteExLayout*)a)->field_1bc);
+    void* r = YS__MESSAGE__Sprintf(name, D_0036b248, ((DkSpriteExLayout*)a)->summon_pic);
     YS__MESSAGEDRAW__MESSAGEDRAW(obj, 1, r, ((DkSpriteExLayout*)a)->font_size, 0);
     YS__MESSAGEDRAW__draw(obj, b, c, d);
 }
@@ -2820,7 +2828,7 @@ void levelup_info_draw_sub_message(u32 spriteExLayout, u32 a1, u32 a2, u32 a3) {
     u32 s3 = a2;
     u32 s4 = a3;
 
-    u32 n = ((DkSpriteExLayout*)spriteExLayout)->field_1b8;
+    u32 n = ((DkSpriteExLayout*)spriteExLayout)->sub_msg;
     if (n == 0) {
         return;
     }
@@ -2838,6 +2846,7 @@ void levelup_info_draw_sub_message(u32 spriteExLayout, u32 a1, u32 a2, u32 a3) {
 
 // 001527b8 (was src/anon/auto80_199_queue.cpp)
 namespace n001527b8 {
+// Level up info: draws its main message text.
 /*TARGET 001527b8*/
 void levelup_info_draw_main_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30levelup_info_draw_main_messagejjjj");
 void levelup_info_draw_main_message(u32 spriteExLayout, u32 a1, u32 a2, u32 a3) {
@@ -2846,7 +2855,7 @@ void levelup_info_draw_main_message(u32 spriteExLayout, u32 a1, u32 a2, u32 a3) 
     u32 s0 = a1;
     u32 s1 = a2;
 
-    YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, ((DkSpriteExLayout*)spriteExLayout)->field_1b4, ((DkSpriteExLayout*)spriteExLayout)->font_size, 1);
+    YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, ((DkSpriteExLayout*)spriteExLayout)->main_msg, ((DkSpriteExLayout*)spriteExLayout)->font_size, 1);
     YS__MESSAGEDRAW__draw(buf, s0, s1, s2);
 }
 }  // namespace n001527b8
@@ -2910,15 +2919,16 @@ namespace n00152990 {
 extern u8 D_0034a6b8[] asm("D_0034a6b8");
 u32 pair_get(u8*, u32, u32, u8*) asm("pair_get");
 void levelup_info_create_message(u8*, u32, u32, u32, u32) asm("levelup_info_create_message");
+// Level up info: stores its values and creates the message of an entry.
 /*TARGET 00152990*/
 void levelup_info_create_q1_entry(u8* p, u32 a1, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) asm("levelup_info_create_q1_entry");
 void levelup_info_create_q1_entry(u8* p, u32 a1, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g)
 {
     u32 r = pair_get(p, f, d, D_0034a6b8);
-    ((DkSpriteExLayout*)p)->field_1c0 = f;
-    ((DkSpriteExLayout*)p)->field_1bc = e;
-    ((DkSpriteExLayout*)p)->field_1b8 = d;
-    ((DkSpriteExLayout*)p)->field_1b4 = b;
+    ((DkSpriteExLayout*)p)->has_summon_pic = f;
+    ((DkSpriteExLayout*)p)->summon_pic = e;
+    ((DkSpriteExLayout*)p)->sub_msg = d;
+    ((DkSpriteExLayout*)p)->main_msg = b;
     levelup_info_create_message(p, r, b, c, g);
 }
 }  // namespace n00152990
@@ -2943,7 +2953,7 @@ void levelup_info_draw_entry_opt_summon(u32 spriteExLayoutArg) {
     dk__LEVEL_UP__calcPos(spriteExLayout, (u32)&v0, (u32)&v1, (u32)&v2, (u32)&v3, (u32)&v4);
 
     levelup_info_draw_main_message(spriteExLayout, v0, v1, v4);
-    if (((DkSpriteExLayout*)spriteExLayout)->field_1c0 != 0) {
+    if (((DkSpriteExLayout*)spriteExLayout)->has_summon_pic != 0) {
         dk__LEVEL_UP_SUMMON__draw(spriteExLayout, v2, v3, v4);
     }
     levelup_info_draw_sub_message(spriteExLayout, v0, v1, v4);

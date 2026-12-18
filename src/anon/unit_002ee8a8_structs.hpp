@@ -41,7 +41,7 @@ struct MenuObjWidget {
     u32 vt;                  // 0x000 vtable (menu_obj_widget_vtable)
     u8 pad_0x4[0x20];
     u32 field_24;            // 0x024 cleared by the constructor
-    u32 field_28;            // 0x028 constructor argument a (passed to objdata vtable slots 9 and 10)
+    u32 model_no;            // 0x028 constructor argument a (passed to objdata vtable slots 9 and 10)
     u8 objdata[0x18];        // 0x02c YS::OBJDATA
     s32 model;               // 0x044 kn::ModelObj (made by objdata vtable slot 9)
     u8 pad_0x48[0x8];
@@ -50,7 +50,7 @@ struct MenuObjWidget {
     KnDrawParam draw;        // 0x190 kn::DrawParam
     Seq2ee8a8 motion;        // 0x1c8 menu::Motion
 };
-U2EE8A8_CHECK(MenuObjWidget, field_28, 0x28);
+U2EE8A8_CHECK(MenuObjWidget, model_no, 0x28);
 U2EE8A8_CHECK(MenuObjWidget, objdata, 0x2c);
 U2EE8A8_CHECK(MenuObjWidget, model, 0x44);
 U2EE8A8_CHECK(MenuObjWidget, projection, 0x50);

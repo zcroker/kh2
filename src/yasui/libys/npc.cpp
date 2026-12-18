@@ -136,6 +136,7 @@ void YS__NPC__set_option_flag(u32 flag_word, u32 flag, u32 a2, u32 a3, u32 a4, u
 
 // ---- 0018acd8 from src/anon/tiny_auto80_queue.cpp
 namespace n0018acd8 {
+// Copies an NPC's time parameter block (two 16-byte pairs and a word) from `src`.
 void YS__NPC__set_time_param(u32 dst, u32 src) asm("_Z23YS__NPC__set_time_paramjj");
 void YS__NPC__set_time_param(u32 dst, u32 src) {
     dst = (u32)((YsNpc*)dst)->time_param;
@@ -178,6 +179,8 @@ struct W22P {
         }
     }
 };
+// NPC setup: copies its option bits from the placement data and runs its init when bit 0
+// is set.
 void YS__NPC___OVR_initialize(W22P* p) asm("YS__NPC___OVR_initialize");
 void YS__NPC___OVR_initialize(W22P* p)
 {
@@ -303,14 +306,16 @@ s32 npc_is_turn_fading(void*) asm("npc_is_turn_fading");
 void YS__FADE__exec(void*) asm("YS__FADE__exec");
 void func_0016aeb8(void*, f32) asm("func_0016aeb8");
 void YS__LOOKAT__start(void*, void*, s32, f32) asm("YS__LOOKAT__start");
+// NPC turn: steps the turn fade, sets the facing from it, and when the turn ends starts
+// the queued look-at.
 void npc_exec_turn_fade(YsNpc* p) asm("npc_exec_turn_fade");
 void npc_exec_turn_fade(YsNpc* p) {
     if (!npc_is_turn_fading(p)) return;
     YS__FADE__exec(&p->npc_fade);
-    func_0016aeb8(p, p->field_a04 + p->field_a08 * p->npc_fade.field_0);
+    func_0016aeb8(p, p->turn_base + p->turn_delta * p->npc_fade.field_0);
     if (npc_is_turn_fading(p)) return;
     if (p->lookat_after_fade) {
-        YS__LOOKAT__start(p->lookat, p->field_a10, 0, 20.0f);
+        YS__LOOKAT__start(p->lookat, p->lookat_target, 0, 20.0f);
         p->lookat_after_fade = 0;
     }
 }
@@ -682,6 +687,7 @@ struct W1545H18 { u8 pad[8]; W1545Hd* hdr; };
 struct W1545O18 { u8 pad[0x818]; W1545H18* h; };
 s32 YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
 W1545E18* func_0019b308(W1545H18*) asm("func_0019b308");
+// NPC: returns the friendship entry for the given object, or 0.
 W1545E18* YS__NPC__check_friendship(W1545O18* self, s32 key) asm("YS__NPC__check_friendship");
 W1545E18* YS__NPC__check_friendship(W1545O18* self, s32 key) {
     W1545H18* a = self->h;
@@ -1058,6 +1064,7 @@ void npc_rtn_action_reset(YsNpcRtnAction* p) {
 
 // ---- 0018c458 from src/anon/tiny_auto80_queue.cpp
 namespace n0018c458 {
+// NPC routine action: returns 1 if it is timed or in a zone.
 u32 npc_rtn_action_is_active(u32 rtn_action) asm("_Z24npc_rtn_action_is_activej");
 u32 npc_rtn_action_is_active(u32 rtn_action) {
     u32 active = 0u;

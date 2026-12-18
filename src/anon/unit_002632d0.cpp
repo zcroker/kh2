@@ -239,6 +239,7 @@ namespace n002636b0 {
 // Returns 1 if the current id is in the -1-terminated list.
 u16* Tz__CmItem__isSoraOnly(void) asm("Tz__CmItem__isSoraOnly");
 extern s16 D_00373270[] asm("D_00373270");
+// Item menu: returns 1 if the selected item is in the "Sora only" item list.
 /*TARGET 002636b0*/
 s32 cmitem_id_in_list(void) asm("cmitem_id_in_list");
 s32 cmitem_id_in_list(void) {
@@ -296,6 +297,7 @@ namespace n002637e8 {
 u32 func_002570a0(u32) asm("func_002570a0");
 s32 func_002635d8(u32) asm("func_002635d8");
 s32 is_halfword14_set(u32) asm("is_halfword14_set");
+// Item menu: returns whether an item can be used (or -1 when it cannot be).
 /*TARGET 002637e8*/
 s32 func_002637e8(s32 a) asm("func_002637e8");
 s32 func_002637e8(s32 a) {
@@ -508,6 +510,7 @@ s32 Tz__CMenuHelp__isExist(void) asm("Tz__CMenuHelp__isExist");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 extern s16 D_0035f0d8 asm("D_0035f0d8");
 extern u8* cmenu_help_mess asm("cmenu_help_mess");
+// Camp menu help: updates the help message sprite to the current help text.
 /*TARGET 00263c60*/
 void Tz__CMenuHelp__FadeOut(void) asm("Tz__CMenuHelp__FadeOut");
 void Tz__CMenuHelp__FadeOut(void) {  // sync_global_index_if_changed

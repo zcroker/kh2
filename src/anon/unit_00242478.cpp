@@ -729,6 +729,8 @@ void Tz__MenuSound__SetCommonSE(s32) asm("Tz__MenuSound__SetCommonSE");
 void Tz__SubMenu__InitPriority() asm("Tz__SubMenu__InitPriority");
 struct VT242f00 { void* a; void (*b)(); };
 VT242f00* submenu_find_entry_by_id(s32) asm("submenu_find_entry_by_id");
+// Sub menu start: sets up input, sound, the cursor and priorities, picks the default
+// entry and calls its init function.
 /*TARGET 00242f00*/
 void Tz__SubMenu__Init(s32 n) asm("Tz__SubMenu__Init");
 void Tz__SubMenu__Init(s32 n) {
@@ -1982,6 +1984,7 @@ namespace n00244db8 {
 struct W41VO2 { void** vt; };
 extern u8* heft_new_marks asm("heft_new_marks");
 u32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
+// HEFT menu: closes the two "new" mark sprites.
 /*TARGET 00244db8*/
 void heft_leave_new_marks(void) asm("heft_leave_new_marks");
 void heft_leave_new_marks(void) {
@@ -2498,6 +2501,8 @@ void func_0028ab20(void*) asm("func_0028ab20");
 void* func_002891e8(void*) asm("func_002891e8");
 void* heco_nth_enabled_index(void*) asm("heco_nth_enabled_index");
 Info* heco_get_item_info(void*) asm("heco_get_item_info");
+// HECO menu per frame update: runs the top list cursor and updates the item info window
+// for the selected entry.
 /*TARGET 00245be8*/
 void Tz__HECO__LoopAll(void) asm("Tz__HECO__LoopAll");
 void Tz__HECO__LoopAll(void)
@@ -2527,6 +2532,7 @@ void func_00246f80(void) asm("func_00246f80");
 u32 func_00287dc0(void) asm("func_00287dc0");
 void Tz__MenuObj__DestroyObj(u32) asm("Tz__MenuObj__DestroyObj");
 void heco_leave_new_marks(void) asm("heco_leave_new_marks");
+// HECO menu: closes every layout and list of the menu that is still shown.
 /*TARGET 00245ce8*/
 void Tz__HECO__LeaveAll(void) asm("Tz__HECO__LeaveAll");
 void Tz__HECO__LeaveAll(void) {

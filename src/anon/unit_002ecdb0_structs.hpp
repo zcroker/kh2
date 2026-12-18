@@ -48,7 +48,7 @@ struct ActObj2ecdb0 {
     u8 pad_0x118[4];
     f32 field_11c;            // 0x11c
     u8 pad_0x120[8];
-    f32 field_128;            // 0x128 (copied to 0xf0)
+    f32 base_height;            // 0x128 (copied to 0xf0)
     f32* field_12c;           // 0x12c
 };
 U2ECDB0_CHECK(ActObj2ecdb0, vel, 0x20);
@@ -56,7 +56,7 @@ U2ECDB0_CHECK(ActObj2ecdb0, field_f0, 0xf0);
 U2ECDB0_CHECK(ActObj2ecdb0, field_110, 0x110);
 U2ECDB0_CHECK(ActObj2ecdb0, field_114, 0x114);
 U2ECDB0_CHECK(ActObj2ecdb0, field_11c, 0x11c);
-U2ECDB0_CHECK(ActObj2ecdb0, field_128, 0x128);
+U2ECDB0_CHECK(ActObj2ecdb0, base_height, 0x128);
 U2ECDB0_CHECK(ActObj2ecdb0, field_12c, 0x12c);
 
 // effect object set up by Ts__TRINITY_SHOT_EFFECT__setup/Ts__TRINITY_SHOT_EFFECT__setup_2 and Ts__TRINITY_SHOT_EFFECT__init

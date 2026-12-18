@@ -145,6 +145,8 @@ s32 cameraconfig_is_pitch_inc(void*) asm("cameraconfig_is_pitch_inc");
 s32 cameraconfig_is_pitch_dec(void*) asm("cameraconfig_is_pitch_dec");
 void obj_clamp_min(void*) asm("obj_clamp_min");
 void obj_clamp_max(void*) asm("obj_clamp_max");
+// Game camera: moves the camera nearer or farther when the pitch inputs are pressed,
+// inside its limits.
 void dk__ObjCamera__objectiveUpDown(ObjCamData* o, ObjCamInput* p, f32 s) asm("dk__ObjCamera__objectiveUpDown");
 void dk__ObjCamera__objectiveUpDown(ObjCamData* o, ObjCamInput* p, f32 s)
 {
@@ -162,6 +164,7 @@ void dk__ObjCamera__objectiveUpDown(ObjCamData* o, ObjCamInput* p, f32 s)
 namespace n0013fec0 {
 f32 dk__ObjCamera__getTargetYaw(void*) asm("dk__ObjCamera__getTargetYaw");
 void func_0013fd78(void*) asm("func_0013fd78");
+// Game camera: resets the camera behind the player to its home yaw and look point.
 void dk__ObjCamera__resetToHome(u8* p) asm("dk__ObjCamera__resetToHome");
 void dk__ObjCamera__resetToHome(u8* p) {
     ObjCamData* c = (ObjCamData*)p;
@@ -881,6 +884,7 @@ void dk__ObjCamera__setHome(u32 objCamData, u32 a1, u32 a2, u32 a3) {
 namespace n00140f30 {
 u32 dk__ObjCamera__setDefaultFovRoll(...) asm("dk__ObjCamera__setDefaultFovRoll");
 u32 dk__ObjCamera__resetVectors(...) asm("dk__ObjCamera__resetVectors");
+// Game camera: handles a warp request by resetting the camera.
 void func_00140f30(u32 objCamData) asm("_Z13func_00140f30j");
 void func_00140f30(u32 objCamData) {
     if (((ObjCamData*)objCamData)->warp_request == (u8)0u) {
@@ -922,6 +926,7 @@ s32 dk__ObjCamera__isSubjective(f32) asm("dk__ObjCamera__isSubjective");
 void YS__FADE__start(u32, f32, f32, f32) asm("YS__FADE__start");
 struct S348710 { u8 pad[64]; u32 f64; u32 f68; };
 extern S348710 dk_obj_camera_instance asm("dk_obj_camera_instance");
+// Game camera: leaves first-person view by fading the player back in.
 void dk__ObjCamera__cancelSubjective(f32 x) asm("dk__ObjCamera__cancelSubjective");
 void dk__ObjCamera__cancelSubjective(f32 x) {
     if (dk__ObjCamera__isSubjective(x)) {

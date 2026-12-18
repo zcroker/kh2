@@ -765,6 +765,7 @@ u32 func_00170cd0_ld(...) asm("YS__CACHE_BUFF__IsFlushing");
 void func_00170518_ld(...) asm("func_00170518");
 extern u8 D_00360000_ld asm("D_00360000");
 void YS_CACHE_BUFF_Flush_ld(TASK*) asm("_ZN2YS10CACHE_BUFF5FlushEP4TASK");
+// Starts loading a data file, flushing the cache first unless told not to.
 void LoadData::Request(const char* a0, s32 a1, bool a2) {
     u32 s16 = (u32)a0;
     u32 s17 = (u32)a1;

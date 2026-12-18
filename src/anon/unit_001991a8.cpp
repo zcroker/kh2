@@ -160,6 +160,8 @@ void event_watch_cancel(s32 event) {
     }
 }
 
+// Event watch: adds a watch that fires an event when the object's HP ratio drops to
+// `rate`.
 void event_watch_add_hp_ratio(u32 obj, s32 event, s32 arg, f32 rate) {
     WATCH* e = s_pool.alloc();
     e->event = event;

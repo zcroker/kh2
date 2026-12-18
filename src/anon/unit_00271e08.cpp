@@ -311,6 +311,7 @@ namespace n00272428 {
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 u32 cmcustom_any_obj_exists(...) asm("cmcustom_any_obj_exists");
 u32 func_0028be58(...) asm("func_0028be58");
+// Customize menu: returns true while any menu object or the scroll bar is still busy.
 /*TARGET 00272428*/
 /*NOSYM*/ u32 cmcustom_any_obj_or_scroll_busy();
 u32 cmcustom_any_obj_or_scroll_busy() {
@@ -480,6 +481,8 @@ s32 func_00257140(s32) asm("func_00257140");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 s32 YS__MESSAGE__Get(u16) asm("YS__MESSAGE__Get");
 extern u16 D_00373a78[] asm("D_00373a78");
+// Customize menu: fills the two fixed indicator sprites with their sequence and message
+// text.
 /*TARGET 002728c8*/
 void cmcustom_fill_indi_fixed() asm("cmcustom_fill_indi_fixed");
 void cmcustom_fill_indi_fixed()
@@ -791,6 +794,7 @@ void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, u32, u32, s32) asm("YS__MESSAGEDRA
 s32 func_0023aa98(void*) asm("func_0023aa98");
 u32 func_0023a918(void*) asm("func_0023a918");
 void YS__MESSAGEDRAW__draw(void*, u8*, u32, u32) asm("YS__MESSAGEDRAW__draw");
+// Customize menu: draws the AI level text next to a party member list entry.
 /*TARGET 00273078*/
 void Tz__CmCustom__DrawItemAILv(u8* base, u32 a1, u32 a2, u32 a3, u8* p) asm("Tz__CmCustom__DrawItemAILv");
 void Tz__CmCustom__DrawItemAILv(u8* base, u32 a1, u32 a2, u32 a3, u8* p) {
@@ -1102,6 +1106,8 @@ W1789Rec* func_00273140() asm("func_00273140");
 void YS__MAGIC__MpDriveEnable(s32) asm("YS__MAGIC__MpDriveEnable");
 void func_001a6548(s32) asm("func_001a6548");
 s32 func_001a6598(s32) asm("func_001a6598");
+// Customize menu: turns MP drive on or off for a party member and updates every list
+// entry for that member.
 /*TARGET 00273760*/
 void cmcustom_set_mp_drive(s32 idx, u8 on) asm("cmcustom_set_mp_drive");
 void cmcustom_set_mp_drive(s32 idx, u8 on) {

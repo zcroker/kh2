@@ -61,6 +61,7 @@ u32 dk__JumpEffect__outIsExist(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 0013ef90 from src/anon/auto80_199_queue.cpp
 namespace n0013ef90 {
+// Fade task: starts a fade in one of two ways by a flag, then kills itself.
 u32 func_0013ef90(u32 a0) asm("_Z13func_0013ef90j");
 u32 func_0013ef90(u32 a0) {
     func_0014df88(a0);
@@ -212,6 +213,7 @@ namespace n0013f1e8 {
 u32 TASK__kill(...) asm("TASK__kill");
 u32 func_0013f048(...) asm("func_0013f048");
 u32 func_0014aba8(...) asm("func_0014aba8");
+// Jump effect task: when the fade is done, kills itself and finishes the jump.
 void dk_jump_effect_wait_fade_task(u32 a0) asm("_Z29dk_jump_effect_wait_fade_taskj");
 void dk_jump_effect_wait_fade_task(u32 a0) {
     u32 s0 = a0;
@@ -227,6 +229,8 @@ void dk_jump_effect_wait_fade_task(u32 a0) {
 
 // ---- 0013f230 from src/anon/auto80_199_queue.cpp
 namespace n0013f230 {
+// Starts the area jump fade out: sets up the jump, adds the jump effect task and fades
+// the screen out.
 u32 dk__JumpEffect__out(void) asm("_Z19dk__JumpEffect__outv");
 u32 dk__JumpEffect__out(void) {
     dk__JumpEffect__outInit();
@@ -242,6 +246,7 @@ u32 dk__JumpEffect__out(void) {
 
 // ---- 0013f288 from src/anon/auto80_199_queue.cpp
 namespace n0013f288 {
+// Starts the area jump fade in: adds the wait task and fades the screen in.
 u32 dk__JumpEffect__in(void) asm("_Z18dk__JumpEffect__inv");
 u32 dk__JumpEffect__in(void) {
     func_0013f030();
@@ -275,6 +280,7 @@ namespace n0013f330 {
 u32 TASK__kill(...) asm("TASK__kill");
 u32 func_0013f048(...) asm("func_0013f048");
 u32 func_0014aba8(...) asm("func_0014aba8");
+// Fade-to-black jump task: when the fade is done, kills itself and finishes the jump.
 void dk__FadeBlackJumpEffect__jumpEffectIn_task(u32 a0) asm("_Z42dk__FadeBlackJumpEffect__jumpEffectIn_taskj");
 void dk__FadeBlackJumpEffect__jumpEffectIn_task(u32 a0) {
     u32 s0 = a0;
@@ -290,6 +296,8 @@ void dk__FadeBlackJumpEffect__jumpEffectIn_task(u32 a0) {
 
 // ---- 0013f378 from src/anon/auto80_199_queue.cpp
 namespace n0013f378 {
+// Starts the fade-to-black area jump: sets up the jump, adds the fade-out task and fades
+// the screen out.
 u32 dk__FadeBlackJumpEffect__out(void) asm("_Z28dk__FadeBlackJumpEffect__outv");
 u32 dk__FadeBlackJumpEffect__out(void) {
     dk__JumpEffect__outInit();
@@ -305,6 +313,8 @@ u32 dk__FadeBlackJumpEffect__out(void) {
 
 // ---- 0013f3d0 from src/anon/auto80_199_queue.cpp
 namespace n0013f3d0 {
+// Starts the fade-to-black area jump fade in: adds the wait task and fades the screen
+// in.
 u32 dk__FadeBlackJumpEffect__in(void) asm("_Z27dk__FadeBlackJumpEffect__inv");
 u32 dk__FadeBlackJumpEffect__in(void) {
     func_0013f030();

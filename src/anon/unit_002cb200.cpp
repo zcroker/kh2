@@ -85,6 +85,8 @@ extern WmGumiRow D_00361e70[9] asm("D_00361e70");
 extern u8 dk_wm_gumi_vtable asm("dk_wm_gumi_vtable");
 void wp_ctor_w1672(u8*, u32, u32, u32, u32) asm("dk__WM_OBJ__WM_OBJ_base");
 s32 get_part_num_w1672(u8*) asm("_ZN2YS3OBJ12get_part_numEv");
+// World map Gummi point constructor copy: sets up the world point and picks its value
+// from a table by part number.
 void func_002cb378(u8* p, u32 a1, u32 a2) asm("func_002cb378");
 void func_002cb378(u8* p, u32 a1, u32 a2) {
     wp_ctor_w1672(p, a1, 5, a2, 1);
@@ -103,6 +105,8 @@ extern WmGumiRow D_00361e70[9] asm("D_00361e70");
 extern u8 dk_wm_gumi_vtable asm("dk_wm_gumi_vtable");
 void wp_ctor_w1672(u8*, u32, u32, u32, u32) asm("dk__WM_OBJ__WM_OBJ_base");
 s32 get_part_num_w1672(u8*) asm("_ZN2YS3OBJ12get_part_numEv");
+// World map Gummi point constructor: sets up the world point and picks its value from a
+// table by part number.
 void dk__WM_GUMI__WM_GUMI(u8* p, u32 a1, u32 a2) asm("dk__WM_GUMI__WM_GUMI");
 void dk__WM_GUMI__WM_GUMI(u8* p, u32 a1, u32 a2) {
     wp_ctor_w1672(p, a1, 5, a2, 1);

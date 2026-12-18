@@ -14,6 +14,7 @@ void func_001ddd10(void*);
 void func_001ddd88(void*);
 extern u8 D_01c6cae0[];
 extern u32 D_01c6cb00[];
+// Sets up and tears down the effect system lists at startup and exit.
 void YS__EFFECT__static_init_destruct(u32 a0, u32 a1, u32, u32) {
     if (a1 == 0xffff && a0 == 1) func_001ddd10(D_01c6cae0);
     if (a1 == 0xffff && a0 == 1) {

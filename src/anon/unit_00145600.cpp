@@ -787,6 +787,7 @@ struct V33 {
     V33& operator=(const V33& o) { if (this != &o) QCOPY(this, &o); return *this; }
 } __attribute__((aligned(16)));
 V33 plane_from_points_2(const V33*, const V33*, const V33*) asm("plane_from_points_2");
+// Builds the six planes of a box from its eight corners (second copy).
 /*TARGET 00146788*/
 void box_corners_to_planes(V33* out, V33* p) asm("box_corners_to_planes");
 void box_corners_to_planes(V33* out, V33* p)
@@ -810,6 +811,7 @@ struct V33 {
 // 002e1f70: moved to src/anon/unit_002e1908.cpp
 
 V33 plane_from_points_2(const V33*, const V33*, const V33*) asm("plane_from_points_2");
+// Builds the six planes of a box from its eight corners.
 /*TARGET 001468f0*/
 void box_corners_to_planes_2(V33* out, V33* p) asm("box_corners_to_planes_2");
 void box_corners_to_planes_2(V33* out, V33* p)

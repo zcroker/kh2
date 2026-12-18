@@ -406,6 +406,8 @@ namespace n0023c5a0 {
 // find_entry_in_group
 extern "C" u32 YI__LAYOUT__GetAllFrame(...) asm("YI__LAYOUT__GetAllFrame");
 u32 func_0023ca30(...) asm("func_0023ca30");
+// Menu layout: returns the last frame of the layout, capped by its animation end if one
+// is set.
 /*TARGET 0023c5a0*/
 u32 yi_layout_get_last_frame(u32 a0) asm("_Z24yi_layout_get_last_framej");
 u32 yi_layout_get_last_frame(u32 a0) {
@@ -549,6 +551,7 @@ u32 YI__LAYOUT__isPlaying(u32 a0) {
 // 0023c940 (was gap): state 2 or 3 test (two separate case bodies keep retail's beq + bnel form).
 namespace n0023c940 {
 struct O { u8 pad[56]; s32 s; };
+// Returns 1 if the state is 2 or 3.
 s32 func_0023c940(O* o) asm("func_0023c940");
 s32 func_0023c940(O* o) {
     s32 r;

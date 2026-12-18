@@ -44,6 +44,7 @@ void func_00236180(u32 a0) {
 // 002361a0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n002361a0 {
 extern u8 yi_image_vtable asm("yi_image_vtable");
+// Image constructor: sets the vtable and clears the texture fields.
 /*TARGET 002361a0*/
 void func_002361a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002361a0jjjjjjjj");
 void func_002361a0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -486,6 +487,7 @@ void YI__IMAGE__ClutGray(u8* p, f32 x) {
 // 00236978 (was gap)
 namespace n00236978 {
 extern u8 yi_image_freeze_vtable asm("yi_image_freeze_vtable");
+// Frozen image list constructor: sets the vtable and clears the fields.
 void func_00236978(u32 a0) asm("func_00236978");
 void func_00236978(u32 a0) {
     u32 r4 = a0, r15;

@@ -45,6 +45,7 @@ namespace n0015cb78 {
 extern u8 dk_map_color_loaded asm("dk_map_color_loaded");
 void dk_MapColor_getOnColorTable(u32, u32) asm(
     "_ZN2dk8MapColor15getOnColorTableEPhi");
+// Copies the map colour table entry for index `a1`.
 void dk_MapColor_getOnColorTable(u32 a0, u32 a1) asm("_ZN2dk8MapColor15getOnColorTableEPhi");
 void dk_MapColor_getOnColorTable(u32 a0, u32 a1) {
     u8 *p = (u8 *)((u32)&dk_map_color_loaded + (a1 << 2));

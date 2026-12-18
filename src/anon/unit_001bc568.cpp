@@ -628,6 +628,7 @@ void func_001bd2d0(u32 a0, u32 obj, u32 a2) {
 
 // ---- 001bd370 from src/anon/tiny_auto80_queue.cpp
 namespace n001bd370 {
+// Clears Sora's command menu stack (four levels) and resets the stack depth.
 void YS__PLAYER_COMMAND__clear_menu(u8* a0) asm("_Z30YS__PLAYER_COMMAND__clear_menuPh");
 void YS__PLAYER_COMMAND__clear_menu(u8* a0) {
     s32 t6 = 3;
@@ -644,6 +645,7 @@ void YS__PLAYER_COMMAND__clear_menu(u8* a0) {
 // ---- 001bd3a0 from src/anon/tiny_auto80_queue.cpp
 namespace n001bd3a0 {
 u32 YS__PLAYER_COMMAND__clear_override(...) asm("YS__PLAYER_COMMAND__clear_override");
+// Command menu: clears all seven command overrides.
 void player_command_clear_overrides(u8* a0) asm("_Z30player_command_clear_overridesPh");
 void player_command_clear_overrides(u8* a0) {
     YsCmdOverride* over = YS_CMDPLAYER(a0)->over;
@@ -1022,6 +1024,7 @@ void YS__PLAYER_COMMAND__close_all(u8*) asm("YS__PLAYER_COMMAND__close_all");
 void YS__SPECIAL_COMMAND__set(u8*, u32, u32, u32, u32) asm("YS__SPECIAL_COMMAND__set");
 void func_001d48e8(u8*, u32, u8*) asm("func_001d48e8");
 void YS__PLAYER_COMMAND__open(u8*, s32, s32) asm("YS__PLAYER_COMMAND__open");
+// Command menu: sets a special command and opens the special command menu.
 void YS__PLAYER_COMMAND__set_special_command(u8* p, u32 a, u32 b, u32 c, u32 d) asm("YS__PLAYER_COMMAND__set_special_command");
 void YS__PLAYER_COMMAND__set_special_command(u8* p, u32 a, u32 b, u32 c, u32 d)
 {
@@ -1379,6 +1382,7 @@ s32 func_001818e8(void*) asm("func_001818e8");
 s32 func_001bd590(void*) asm("func_001bd590");
 s32 func_001bdb10(void*, s32) asm("func_001bdb10");
 void func_001bc720(u32) asm("func_001bc720");
+// Field command: handles the shortcut and menu buttons, opening the right command menu.
 void YS__FIELD_COMMAND__check_shortcut(u8* o) asm("YS__FIELD_COMMAND__check_shortcut");
 void YS__FIELD_COMMAND__check_shortcut(u8* o)
 {
@@ -1418,6 +1422,8 @@ struct S1be {
 void YS__COMMAND_MENU__set_cursor(Sub1be*, u32) asm("YS__COMMAND_MENU__set_cursor");
 void YS__PLAYER_COMMAND__close(S1be*, u32) asm("YS__PLAYER_COMMAND__close");
 void YS__PLAYER_COMMAND__open(S1be*, u32, u32) asm("YS__PLAYER_COMMAND__open");
+// Field command: switches to command side `a1`, moving the cursor and reopening the
+// menu.
 void YS__FIELD_COMMAND__set_side(u32, u32, u32, u32) asm("_Z27YS__FIELD_COMMAND__set_sidejjjj");
 void YS__FIELD_COMMAND__set_side(u32 a0, u32 a1, u32, u32) {
     S1be* s = (S1be*)a0;
@@ -1436,6 +1442,8 @@ extern u8 area_current asm("area_current");
 s32 func_001818a0(void*) asm("func_001818a0");
 s32 func_00177870(void*) asm("func_00177870");
 void YS__COMMAND_MENU__add(void*, s32, s32, s32) asm("YS__COMMAND_MENU__add");
+// Command menu: adds the first command (Attack, or a special replacement for some areas,
+// states or modes).
 void command_menu_add_first_command(u8* o, void* x) asm("command_menu_add_first_command");
 void command_menu_add_first_command(u8* o, void* x)
 {
@@ -1967,6 +1975,7 @@ void YS__PLAYER_COMMAND__mask_ab0_clear(u8* p, s32 b) {
 
 // ---- 001bf140 from src/anon/auto200_999.cpp
 namespace n001bf140 {
+// Command menu: returns 1 if command `a1` is masked (disabled).
 u32 YS__PLAYER_COMMAND__mask_ab0_test(u32 a0, u32 a1) asm("_Z33YS__PLAYER_COMMAND__mask_ab0_testjj");
 u32 YS__PLAYER_COMMAND__mask_ab0_test(u32 a0, u32 a1) {
     u32 ret = 0;
@@ -2185,6 +2194,8 @@ static inline QV ScaleQ(const QV& a, f32 k) {
     return r;
 }
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Prize motion: adds gravity (capped), slows the sideways speed, and returns this
+// frame's movement.
 QV func_001bf890(u32, u8* o) asm("func_001bf890");
 QV func_001bf890(u32, u8* o) {
     f32 v = YS_PRIZE(o)->vel[1];
@@ -2352,6 +2363,8 @@ namespace n001bfcc8 {
 void YS__OBJ__get_target_pos(void*, void*) asm("YS__OBJ__get_target_pos");
 void YS__OBJENTRY__Appear(s32, void*, f32) asm("YS__OBJENTRY__Appear");
 void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
+// Treasure box: drops up to `n` prizes at the box position, takes them off its prize
+// count, and signals when it was flagged to.
 void YS__PRIZEBOX__DropNmPresent(u8* p, s32 n) asm("YS__PRIZEBOX__DropNmPresent");
 void YS__PRIZEBOX__DropNmPresent(u8* p, s32 n) {
     u8 buf[16];
@@ -2368,6 +2381,7 @@ void YS__PRIZEBOX__DropNmPresent(u8* p, s32 n) {
 // ---- 001bfd60 from src/anon/batch_w1734.cpp
 namespace n001bfd60 {
 struct Slot_1bfd60 { int id; int pad[3]; };
+// Part colour: returns the work slot for id `v`, taking a free slot if it has none.
 Slot_1bfd60* YS__PARTS_COLOR__get_work(Slot_1bfd60* p, int v) asm("YS__PARTS_COLOR__get_work");
 Slot_1bfd60* YS__PARTS_COLOR__get_work(Slot_1bfd60* p, int v) {
     Slot_1bfd60* empty = 0;

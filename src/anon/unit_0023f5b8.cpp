@@ -478,6 +478,7 @@ void LayFile_alloc(LayFileObj* self, const char* name) {
 namespace n0023fad0 {
 u32 func_00170950(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00170950jjjjjjjj");
 u32 layfile_free_data(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z17layfile_free_datajjjjjjjj");
+// Layout file: frees its data and marks it not loaded.
 /*TARGET 0023fad0*/
 u32 layfile_free_data(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z17layfile_free_datajjjjjjjj");
 u32 layfile_free_data(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -695,6 +696,7 @@ u32 mcard_shutdown(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14mcard_shutdownjjjj")
 // 0x00236478: definition moved into src/anon/unit_00236180.cpp
 
 extern u32 mcard_allocator asm("mcard_allocator");
+// Memory card shutdown: ends the card system and the CRC helper.
 u32 mcard_shutdown(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     u32 (*fp_call0_00240000)() = Tz__MCard__End;
@@ -1647,6 +1649,7 @@ void strlen(...) asm("strlen");
 // strlen
 extern "C" void strcat(...) asm("strcat");
 u32 func_00234650(...) asm("func_00234650");
+// Memory card: creates the save directory named in the file name buffer.
 /*TARGET 002414c0*/
 u32 MCard::MakeDir() {
     strlen(mcard_fname_buf);  // strlen
@@ -1721,6 +1724,8 @@ void YI__MCARD__EntryWrite(s32, u32, u32, u32, u32) asm("YI__MCARD__EntryWrite")
 extern McWork* m_card_info asm("m_card_info");
 extern u32 mcard_fname_buf asm("mcard_fname_buf");
 extern u32 mcard_save_buf asm("mcard_save_buf");
+// Memory card: writes a save file (default name and buffer when none given) to the
+// current slot.
 /*TARGET 00241608*/
 void mcard_write_save_entry(u32 a, u32 b, u32 c) asm("mcard_write_save_entry");
 void mcard_write_save_entry(u32 a, u32 b, u32 c) {

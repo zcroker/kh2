@@ -76,6 +76,8 @@ void dk__KeyHoleJumpEffect__out(void) {
     c8006_239bf8(&dk_keyhole_jump_effect_seq, 1);
 }
 
+// Keyhole jump effect task: plays the keyhole sequence until it ends and the fade is
+// done, then kills itself.
 void dk__KeyHoleJumpEffect__jumpEffectIn_task(u32 a0) {
     if (!dk__JumpEffect__outIsExist(a0)) { TASK__kill(a0); func_0013f048(); }
     to_236830(&D_0034af40);

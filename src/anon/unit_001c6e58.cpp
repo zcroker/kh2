@@ -53,6 +53,7 @@ namespace n001c6f10 {
 struct SizeBlockV { u8 pad_0[8]; u32 f_8; };
 u32 YS__SIZEBLOCK__alloc(void*, u32, u32) asm("YS__SIZEBLOCK__alloc");
 u32 YS__PRIZEEFFECT__phase_land(u32, u32, u32, u32, u32) asm("YS__PRIZEEFFECT__phase_land");
+// Prize: allocates a prize effect from the pool and starts it in the landing phase.
 u32 YS__PRIZEOBJ__appear(u8* a0, void* a1, void* a2, void* a3) asm("YS__PRIZEOBJ__appear");
 u32 YS__PRIZEOBJ__appear(u8* a0, void* a1, void* a2, void* a3) {
     u32 out = 0;

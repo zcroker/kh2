@@ -936,6 +936,7 @@ void W270_SelDtor(W270Sel*) asm("_ZN2Tz6SelectD1Ev");
 void Tz__Select__Free(W270Sel*) asm("Tz__Select__Free");
 void W270_dela(void*) asm("_ZdaPv");
 u32 W270_SelExitImpl(...) asm("_ZN2Tz8Selector11SelExitImplEz");
+// Party selector exit: frees its layout, buffers and selection list.
 /*TARGET 0026db60*/
 u32 W270_SelExitImpl(...) asm("_ZN2Tz8Selector11SelExitImplEz");
 u32 W270_SelExitImpl(...) {
@@ -1609,6 +1610,7 @@ u32 cmcustom_exit_and_reset(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0026ed48 (was src/anon/auto80_199_queue.cpp)
 namespace n0026ed48 {
+// Customize menu setup: allocates and clears its work memory the first time.
 /*TARGET 0026ed48*/
 void Tz__CmCustom__Init() asm("_Z18Tz__CmCustom__Initv");
 void Tz__CmCustom__Init() {
@@ -1626,6 +1628,7 @@ void Tz__CmCustom__Init() {
 // 0026eda8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0026eda8 {
 u32 func_00106420(...) asm("func_00106420");
+// Customize menu exit: frees its work memory.
 /*TARGET 0026eda8*/
 void Tz__CmCustom__Exit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18Tz__CmCustom__Exitjjjjjjjj");
 void Tz__CmCustom__Exit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

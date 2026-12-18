@@ -61,6 +61,7 @@ void sa__MUSICAL_2D__leave(BD_VALUE* bd) { dk__Obj2D__leaveGroup(11); }
 
 u32 sa__MUSICAL_2D__free_layout(void) { return layfile_free_data(sa_musical_2d_work); }
 
+// Musical (Atlantica) 2D screen: frees its frozen images, layout and work memory.
 void func_0022b968(void) {
     u8* p = sa_musical_2d_work;
     if (p != 0) {

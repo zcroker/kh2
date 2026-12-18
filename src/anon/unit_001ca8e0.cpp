@@ -51,7 +51,7 @@ void YS__PRIZEEFFECT_PO__play_se(u8* prizeEffectArg) {
     u8 tmp[16];
     YsPrizeEffect* prizeEffect = (YsPrizeEffect*)prizeEffectArg;
     YS__OBJ__get_center_pos(tmp, *(u32*)&ys_player);
-    f32* t7 = prizeEffect->field_4c;
+    f32* t7 = prizeEffect->prize_param;
     sound_create_se_at_pos(*(u32*)&t7[3], tmp);
 }
 }  // namespace n001ca910
@@ -413,6 +413,7 @@ static inline __attribute__((always_inline)) void b0a8_add(B0a8V* d, B0a8V* a, B
 static inline __attribute__((always_inline)) void sub_B(B0a8V* a, B0a8V* b, B0a8V* d) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
+// Prize: moves toward the player by up to 6 units a step; returns 0 when it is close.
 bool prize_move_toward_player(B0a8V* self) asm("prize_move_toward_player");
 bool prize_move_toward_player(B0a8V* self) {
     B0a8V d;
@@ -929,6 +930,8 @@ u32 YS__PRIZE_PO__PRIZE_PO(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001cbb98 {
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 ys_prize_po_vtable asm("ys_prize_po_vtable");
+// Prize manager (100 Acre Wood) destructor (base): clears the instance pointer and runs
+// the base destructor.
 u32 YS__PRIZE_PO__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__PRIZE_PO__dtor_basejjjj");
 u32 YS__PRIZE_PO__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
@@ -945,6 +948,8 @@ u32 YS__PRIZE_PO__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001cbbc8 {
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 ys_prize_po_vtable asm("ys_prize_po_vtable");
+// Prize manager (100 Acre Wood) destructor: clears the instance pointer and runs the
+// base destructor.
 u32 YS__PRIZE_PO__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18YS__PRIZE_PO__dtorjjjj");
 u32 YS__PRIZE_PO__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;

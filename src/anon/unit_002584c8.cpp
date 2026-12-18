@@ -91,6 +91,7 @@ void pause_set_lead_mes(u32) asm("pause_set_lead_mes");
 void func_00102448(u32, s32) asm("func_00102448");
 void Tz__Pause__PauseThread(void) asm("Tz__Pause__PauseThread");
 s32 func_00258630(void) asm("func_00258630");
+// Pause menu thread: shows the lead message and runs the pause loop until it ends.
 void func_00258468(u32 t) asm("func_00258468");
 void func_00258468(u32 t) {
     pause_set_lead_mes(t);

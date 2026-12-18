@@ -77,6 +77,7 @@ u32 octdrawfile_draw_request_clear_flag4(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00147210 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00147210 {
 u32 dk__OctDrawFile__drawRequestOneObject(u32, u32, u32, u32) asm("_Z37dk__OctDrawFile__drawRequestOneObjectjjjj");
+// Room draw: requests drawing of one object and sets flag 4 on it.
 /*TARGET 00147210*/
 u32 octdrawfile_draw_request_set_flag4(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z34octdrawfile_draw_request_set_flag4jjjj");
 u32 octdrawfile_draw_request_set_flag4(u32 a0, u32 a1, u32 a2, u32 a3) {

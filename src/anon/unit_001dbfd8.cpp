@@ -217,6 +217,8 @@ void list_unlink_off40(void*, void*) asm("list_unlink_off40");
 extern EFFLIST ryj_effect_list asm("ryj_effect_list");
 extern s32 ryj_effect_count asm("ryj_effect_count");
 extern u8 ryj_effect_vtable[] asm("ryj_effect_vtable");
+// Effect destructor copy: frees its particle manager and unlinks it from the effect
+// list.
 void func_001dc2f8(EFF* o) asm("func_001dc2f8");
 void func_001dc2f8(EFF* o) {
     o->vt = ryj_effect_vtable;
@@ -227,6 +229,7 @@ void func_001dc2f8(EFF* o) {
     ryj_effect_list.Remove(o);
     ryj_effect_count--;
 }
+// Effect destructor: frees its particle manager and unlinks it from the effect list.
 void func_001dc3b0(RyjEffectObj* o) asm("func_001dc3b0");
 void func_001dc3b0(RyjEffectObj* o) {
     o->vt = (u32)ryj_effect_vtable;
@@ -248,6 +251,8 @@ void ryj__EFFECT__operator_delete(void*) asm("ryj__EFFECT__operator_delete");
 extern u8 ryj_effect_list[] asm("ryj_effect_list");
 extern s32 ryj_effect_count asm("ryj_effect_count");
 extern u8 ryj_effect_vtable[] asm("ryj_effect_vtable");
+// Effect destructor: frees its particle manager, unlinks it from the effect list and
+// frees it.
 void ryj__EFFECT__dtor(RyjEffectObj* o) asm("ryj__EFFECT__dtor");
 void ryj__EFFECT__dtor(RyjEffectObj* o) {
     o->vt = (u32)ryj_effect_vtable;
@@ -526,6 +531,7 @@ namespace n001dc920 {
 void EFFECT_kill(void*) asm("_ZN3ryj6EFFECT4killEv");
 void ppp_part_mng_free_checked(u32) asm("ppp_part_mng_free_checked");
 void pppDeleteMng(u32) asm("pppDeleteMng");
+// Kills an effect: marks it dead and frees its particle manager.
 void EFFECT_kill(void* e) {
     RyjEffectObj* p = (RyjEffectObj*)e;
     p->flags |= 0x10001;
@@ -605,6 +611,7 @@ u32 get_bit20_of_field8(u32 ryjEffectObjArg, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001dca30 from src/anon/tiny_leaf.cpp
 namespace n001dca30 {
+// Effect: sets the object and argument it follows and turns on the follow flag.
 void ryj__EFFECT__set_reference_pos(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30ryj__EFFECT__set_reference_posjjjj");
 void ryj__EFFECT__set_reference_pos(u32 ryjEffectObjArg, u32 a1, u32 a2, u32 a3) {
     u32 ryjEffectObj = ryjEffectObjArg, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
@@ -619,6 +626,7 @@ void ryj__EFFECT__set_reference_pos(u32 ryjEffectObjArg, u32 a1, u32 a2, u32 a3)
 
 // ---- 001dca50 from src/anon/tiny_leaf.cpp
 namespace n001dca50 {
+// Effect: sets the matrix it follows and turns on the follow-matrix flag.
 void ryj__EFFECT__set_reference_matrix(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z33ryj__EFFECT__set_reference_matrixjjjj");
 void ryj__EFFECT__set_reference_matrix(u32 ryjEffectObjArg, u32 a1, u32 a2, u32 a3) {
     u32 ryjEffectObj = ryjEffectObjArg, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
@@ -763,6 +771,7 @@ void func_001dcd20(RyjEffectObj* o) { o->flags |= 0x1000000; }
 
 // ---- 001dcd38 from src/anon/tiny_auto80_queue.cpp
 namespace n001dcd38 {
+// Effect: returns the id of the effect it is relative to, or 0.
 u32 ryj__EFFECT__get_relative_id(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z28ryj__EFFECT__get_relative_idjjjjjjjj");
 u32 ryj__EFFECT__get_relative_id(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 ryjEffectObj = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;

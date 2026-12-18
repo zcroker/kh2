@@ -26,7 +26,7 @@ struct YsMoveObj : YsObj {
     u8 pad_0x9b4[0x40];
     u8* owner;             // 0x9f4 YS::WEAPON owner
     u32 field_9f8;         // 0x9f8
-    u32 field_9fc;         // 0x9fc
+    u32 weapon_slot;         // 0x9fc
     u32 field_a00;         // 0xa00
 };
 YS_MOVE_CHECK(YsMoveObj, owner, 0x9f4);

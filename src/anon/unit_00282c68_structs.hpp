@@ -13,13 +13,13 @@
 // Tz::ItemInfo work (first argument of Tz::ItemInfo::MakeEmptyMsg).
 struct TzItemInfo283 {
     u8 pad_0x0[0x1004];
-    u32 field_1004;             // 0x1004 passed to func_002811b0
+    u32 party_info;             // 0x1004 passed to func_002811b0
     s32 use_equip_msg;             // 0x1008 flag tested by MakeMsgTbl (0: stock messages, else equip)
-    u32 field_100c;             // 0x100c passed to func_002811b0
+    u32 party_index;             // 0x100c passed to func_002811b0
 };
 typedef char check_TzItemInfo283_field_1008[(offsetof(TzItemInfo283, use_equip_msg) == 0x1008) ? 1 : -1];
-typedef char check_TzItemInfo283_field_1004[(offsetof(TzItemInfo283, field_1004) == 0x1004) ? 1 : -1];
-typedef char check_TzItemInfo283_field_100c[(offsetof(TzItemInfo283, field_100c) == 0x100c) ? 1 : -1];
+typedef char check_TzItemInfo283_field_1004[(offsetof(TzItemInfo283, party_info) == 0x1004) ? 1 : -1];
+typedef char check_TzItemInfo283_field_100c[(offsetof(TzItemInfo283, party_index) == 0x100c) ? 1 : -1];
 
 // Tz::CmTutorial work block (pointer at cm_tutorial_work): four dk sprites after a 0x1a0 head.
 struct CmTutorialWork {

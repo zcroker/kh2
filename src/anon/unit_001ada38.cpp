@@ -367,6 +367,7 @@ u32 idx_read_sectors(u32 fileId, u32 buf, u32 sectorOfs, u16 sectorCount)
 // ---- 001ae1b0 from src/anon/tiny_auto80_queue.cpp
 namespace n001ae1b0 {
 u32 idx_find_entry(...) asm("idx_find_entry");
+// Returns the length of a file from the index, or 0 if not found.
 u32 idx_get_file_length(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z19idx_get_file_lengthjjjjjjjj");
 u32 idx_get_file_length(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
@@ -383,6 +384,7 @@ u32 idx_get_file_length(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, 
 // ---- 001ae1e0 from src/anon/tiny_auto80_queue.cpp
 namespace n001ae1e0 {
 u32 idx_find_entry(...) asm("idx_find_entry");
+// Returns the block (start sector) of a file from the index, or 0 if not found.
 u32 idx_get_file_block(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18idx_get_file_blockjjjjjjjj");
 u32 idx_get_file_block(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
@@ -753,6 +755,7 @@ void ctarget_001ae9a0(U1ada38Obj* p) {
 namespace n001aea00 {
 extern void* D_00350ce0[] asm("D_00350ce0");
 void YS__ENEMY__ENEMY_base(U1ada38Obj*) asm("YS__ENEMY__ENEMY_base");
+// Enemy constructor (a game over related object): sets the base enemy, vtable and flags.
 void func_001aea00(U1ada38Obj* p) asm("func_001aea00");
 void func_001aea00(U1ada38Obj* p) {
     YS__ENEMY__ENEMY_base(p);
@@ -1544,6 +1547,7 @@ void sys_table_vtbl_reset_slots(u32, u32, u32, u32) {
 // ---- 001afa88 from src/anon/auto80_199_queue.cpp
 namespace n001afa88 {
 extern u32 ys_voice_read_end asm("ys_voice_read_end");
+// Waits until no other task is reading a voice, then takes the voice read lock.
 void voice_wait_acquire(u32 ownerArg) asm("_Z18voice_wait_acquirej");
 void voice_wait_acquire(u32 ownerArg) {
     u32 owner = ownerArg;

@@ -546,6 +546,7 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern f32 dk_vsync_game_speed asm("dk_vsync_game_speed");
 extern f32 dk_vsync_frame_time asm("dk_vsync_frame_time");
 extern f32 dk_vsync_inv_func_frame_time asm("dk_vsync_inv_func_frame_time");
+// Works out the frame time from the vsync count and game speed (and its inverse).
 /*TARGET 0014ce88*/
 void vsync_update_frame_time(void) asm("_Z23vsync_update_frame_timejjjj");
 void vsync_update_frame_time(void)

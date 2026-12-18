@@ -219,6 +219,7 @@ f32 Ti__MGJumpGimObj__get_top_pos(u32 obj) {
 
 // 002de738 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002de738 {
+// Pooh minigame: returns a 16-bit value from an attached object, or -1.
 /*TARGET 002de738*/
 u32 func_002de738(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002de738jjjjjjjj");
 u32 func_002de738(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -236,6 +237,8 @@ u32 func_002de738(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 namespace n002de750 {
 u32 obj_init_field1416_bit800(u32, u32, u32, u32) asm("_Z25obj_init_field1416_bit800jjjj");
 extern u8 ti_mg_jump_pooh_vtable asm("ti_mg_jump_pooh_vtable");
+// Pooh jump minigame object constructor copy: runs the base object setup and sets its
+// vtable.
 /*TARGET 002de750*/
 u32 Ti__MGJumpPooh__MGJumpPooh_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Ti__MGJumpPooh__MGJumpPooh_2jjjj");
 u32 Ti__MGJumpPooh__MGJumpPooh_2(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -254,6 +257,7 @@ u32 Ti__MGJumpPooh__MGJumpPooh_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n002de788 {
 u32 obj_init_field1416_bit800(u32, u32, u32, u32) asm("_Z25obj_init_field1416_bit800jjjj");
 extern u8 ti_mg_jump_pooh_vtable asm("ti_mg_jump_pooh_vtable");
+// Pooh jump minigame object constructor: runs the base object setup and sets its vtable.
 /*TARGET 002de788*/
 u32 obj_ctor_arg(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z12obj_ctor_argjjjj");
 u32 obj_ctor_arg(u32 a0, u32 a1, u32 a2, u32 a3) {  // obj_ctor_arg
@@ -605,6 +609,8 @@ Vec4* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 f32 ActPoJump_get_field24(u32) asm("ActPoJump_get_field24");
 void func_0016ace0(u32, Vec4*) asm("func_0016ace0");
 extern const f32 D_00375d40 asm("D_00375d40");
+// Pooh jump action start: resets the jump state and sets the jump height from the action
+// settings.
 /*TARGET 002deb18*/
 void Ti__ACTION_PO_JUMP__start(u32 action, u32 obj) asm("Ti__ACTION_PO_JUMP__start");
 void Ti__ACTION_PO_JUMP__start(u32 action, u32 obj) {
@@ -928,6 +934,8 @@ void func_002deda8(W2393Obj* self, W2393Ent* e) {
 
 // 002def70 (was src/anon/auto80_199_queue.cpp)
 namespace n002def70 {
+// Pooh jump action landing: starts the landing motion and the follow-up motion on the
+// object.
 /*TARGET 002def70*/
 void Ti__ACTION_PO_JUMP__on_land(u32 action, u32 obj) asm("_Z27Ti__ACTION_PO_JUMP__on_landjj");
 void Ti__ACTION_PO_JUMP__on_land(u32 action, u32 obj) {
@@ -1066,6 +1074,8 @@ namespace n002df0d8 {
 // 0x002bcbf0: definition moved into src/anon/unit_002bc978.cpp
 
 struct VObj { s32 (**vt)(VObj*); };
+// Pooh minigame: returns 1 if the object is not in the action's motion yet and its
+// motion time is at least 8.
 /*TARGET 002df0d8*/
 s32 func_002df0d8(VObj* o, u8* b) asm("func_002df0d8");
 s32 func_002df0d8(VObj* o, u8* b) {
@@ -1363,6 +1373,8 @@ void set_float24_scaled(u8*, f32, f32) asm("set_float24_scaled");
 // set_float24_scaled
 void Ti__ACTION_PO_JUMP__decide_way(u8*, u32, f32, f32) asm("Ti__ACTION_PO_JUMP__decide_way");
 extern u32 ti_mini_game_current asm("ti_mini_game_current");
+// Pooh jump onto Tigger: does the normal landing and sets the Tigger bounce values from
+// the minigame settings.
 /*TARGET 002df470*/
 void Ti__ACTION_PO_JUMP_TIGGER__on_land(u8* p, u32 b) asm("Ti__ACTION_PO_JUMP_TIGGER__on_land");
 void Ti__ACTION_PO_JUMP_TIGGER__on_land(u8* p, u32 b) {
@@ -2640,6 +2652,7 @@ u8 Ti__MG_ALEscape__dtor_2(u8* p) {
 
 // 002e0f20 (was src/anon/auto80_199_queue.cpp)
 namespace n002e0f20 {
+// Escape minigame destructor: frees its animation data and the object.
 /*TARGET 002e0f20*/
 void Ti__MG_ALEscape__dtor_delete(u32 a0) asm("_Z28Ti__MG_ALEscape__dtor_deletej");
 void Ti__MG_ALEscape__dtor_delete(u32 mgALEscape) {

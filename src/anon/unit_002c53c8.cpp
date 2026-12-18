@@ -144,6 +144,8 @@ u32 func_002c55a8(WmObj* p) {
 namespace n002c55b0 {
 u32 func_001dc9e0(...) asm("_ZN3ryj6EFFECT9is_activeEv");
 u32 YS__OBJ___OVR_pre_exec(...) asm("YS__OBJ___OVR_pre_exec");
+// World map object pre-update: drops its effect when it has finished, then runs the base
+// pre-update.
 void dk__WM_OBJ___OVR_pre_exec(u32 wmObj) asm("dk__WM_OBJ___OVR_pre_exec");
 void dk__WM_OBJ___OVR_pre_exec(u32 wmObj) {
     u32 v = ((WmObj*)wmObj)->effect;
@@ -167,6 +169,7 @@ u32 dk__WM_OBJ___OVR_post_exec(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002c5608 (from src/anon/tiny_leaf.cpp)
 namespace n002c5608 {
+// World map object: hides it.
 void dk__WM_OBJ__hide_obj(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__WM_OBJ__hide_obj");
 void dk__WM_OBJ__hide_obj(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
@@ -181,6 +184,7 @@ void dk__WM_OBJ__hide_obj(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 002c5628 (from src/anon/auto200_999.cpp)
 namespace n002c5628 {
+// World map object: makes it visible.
 void dk__WM_OBJ__show_obj(u32 wmObj) asm("dk__WM_OBJ__show_obj");
 void dk__WM_OBJ__show_obj(u32 wmObj) {
     u32 v1 = ((WmObj*)wmObj)->flags_108;
@@ -242,6 +246,7 @@ struct WObj1 {
 };
 asm("_ZN9n002c57105WObj3C1EPhjf = dk__WM_EXIT__WM_EXIT");
 asm("_ZN9n002c57105WObj1C1EPhjf = dk__WM_GUMI__WM_GUMI");
+// World map: creates the world map object of the kind in the entry (kinds 1 and 3 only).
 u8* func_002c5710(u8* e, u32 a, f32 f) asm("func_002c5710");
 u8* func_002c5710(u8* e, u32 a, f32 f) {
     u8* r = 0;
@@ -311,6 +316,8 @@ void func_001bc778(u8*) asm("_ZN2YS12COMMAND_MENU5clearEv");
 s32 func_00190140(u8*) asm("_ZNK2YS6TARGET8is_existEv");
 u8* YS__COMMAND_MENU__add(u8*, s32, s32, s32) asm("YS__COMMAND_MENU__add");
 void func_00178888(u8*) asm("_ZN2YS6PLAYER12_OVR_controlEv");
+// World map player control: sets up its command menu entries and runs the player
+// control.
 void worldmap__Player___OVR_control(u8* p) asm("worldmap__Player___OVR_control");
 void worldmap__Player___OVR_control(u8* p) {
     u8* s = (u8*)&((WmPlayer*)p)->field_cmd->menu[10];
@@ -593,6 +600,7 @@ namespace n002c5ed8 {
 u32 func_001050d8(...) asm("_ZN4AREA5AllocEj");
 u32 func_00167f18(...) asm("func_00167f18");
 void worldmap__Player__ctor(f32, u32, u32, u32, u32) asm("worldmap__Player__ctor");
+// Creates the world map player object.
 u32 func_002c5ed8(u32 a0, u32 a1, f32 a2) asm("func_002c5ed8");
 u32 func_002c5ed8(u32 a0, u32 a1, f32 a2) {
     u32 s1 = a0;

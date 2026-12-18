@@ -277,6 +277,8 @@ void dk__OctCollFile__checkAttrKind5(u32 a0) {
 namespace n00141850 {
 void mark_records_by_index(u8*, u8) asm("mark_records_by_index");
 struct E141 { u8 pad[16]; u8 f; u8 p2[3]; };
+// Map collision: clears all group flags then marks the groups whose bits are set in the
+// 64-bit mask.
 void dk__OctCollFile__setGroupMask(u8* p, u64 mask) asm("dk__OctCollFile__setGroupMask");
 void dk__OctCollFile__setGroupMask(u8* p, u64 mask) {
     s32 j;

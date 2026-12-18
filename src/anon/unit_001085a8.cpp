@@ -660,6 +660,7 @@ void kn__VU1Draw__setFogRange(f32, f32) asm("kn__VU1Draw__setFogRange");
 void kn__VU1Draw__setFogLimiter(f32, f32) asm("kn__VU1Draw__setFogLimiter");
 extern u64 D_003a8e10 asm("D_003a8e10");
 extern u8 D_00340eb0 asm("D_00340eb0");
+// VU1 draw setup: resets VIF1 and textures and sets the default fog colour and range.
 void kn__VU1Draw__init(void) asm("kn__VU1Draw__init");
 void kn__VU1Draw__init(void) {
     kn__Vif1__reset();
@@ -700,6 +701,7 @@ extern UG_001091c8 D_0033cc6c asm("D_0033cc6c");
 extern UG_001091c8 D_0033cc70 asm("D_0033cc70");
 void kn__Vif1__setPacketBuffer(void*, u32) asm("kn__Vif1__setPacketBuffer");
 void draw_buffers_reset() asm("draw_buffers_reset");
+// Allocates the draw buffers (packet buffer and per-model work) from the allocator.
 void draw_buffers_alloc(Al_001091c8* o, s32 n, u32 sz) asm("draw_buffers_alloc");
 void draw_buffers_alloc(Al_001091c8* o, s32 n, u32 sz) {
     D_0033cc68.i = n;
@@ -920,6 +922,7 @@ u64* forward_sub24_to_1337f0(u32, u32, u32) asm("forward_sub24_to_1337f0");
 
 // GIF tag (NLOOP=1, EOP, NREG=1, REGS=A+D) followed by one A+D pair (TEXFLUSH).
 struct W41GifTag { u64 nloop:15; u64 eop:1; u64 pad:30; u64 pre:1; u64 prim:11; u64 flg:2; u64 nreg:4; u64 r0:4; u64 rr:60; u64 data; u64 addr; };
+// Adds a GS TEXFLUSH register write to a draw packet.
 void gif_add_texflush(u32 a) asm("gif_add_texflush");
 void gif_add_texflush(u32 a) {
     W41GifTag* t = (W41GifTag*)forward_sub24_to_1337f0(a, 2, 0x13000000);  // forward_sub24_to_1337f0
@@ -941,6 +944,7 @@ u64* forward_sub24_to_1337f0(u32, u32, u32) asm("forward_sub24_to_1337f0");
 // GIF tag (NLOOP=1, EOP, NREG=1, REGS=A+D) followed by one A+D pair (TEX2_1). The 64-bit register value
 // is a literal: gcc keeps it in the constant pool (.rodata 0x36a288), it was never a global.
 struct GifTagAD { u64 nloop:15; u64 eop:1; u64 pad:30; u64 pre:1; u64 prim:11; u64 flg:2; u64 nreg:4; u64 r0:4; u64 rr:60; u64 data; u64 addr; };
+// Adds a GS TEX2 register write with default values to a draw packet.
 void gif_add_tex2_default(u32 a) asm("gif_add_tex2_default");
 void gif_add_tex2_default(u32 a) {
     GifTagAD* t = (GifTagAD*)forward_sub24_to_1337f0(a, 2, 0x13000000);

@@ -186,6 +186,7 @@ struct V9608 {
 void YS__OBJ__prepare_jump(u8*, V9608) asm("YS__OBJ__prepare_jump");
 void func_0016bd60(u8*, s32) asm("_ZN2YS3OBJ13change_actionENS_6ACTION2IDE");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
+// Party member: starts a jump with its horizontal velocity and plays the jump motion.
 void func_001c9608(void* self, u8* o) asm("func_001c9608");
 void func_001c9608(void* self, u8* o) {
     V9608 v;

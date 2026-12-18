@@ -994,6 +994,7 @@ struct W8007V4 {
 struct W8007Obj { u8 pad[0x30]; W8007V4 v; };
 void fmatrix_set_identity(void*) asm("fmatrix_set_identity");
 void func_0011b7b0(void*, u32) asm("func_0011b7b0");
+// Builds a matrix from a rotation and a position.
 W8007Obj* YS__MATH__MakeMatrix(W8007Obj* a0, W8007V4* v, W8007V4* a2) asm("YS__MATH__MakeMatrix");
 W8007Obj* YS__MATH__MakeMatrix(W8007Obj* a0, W8007V4* v, W8007V4* a2) {
     fmatrix_set_identity(a0);

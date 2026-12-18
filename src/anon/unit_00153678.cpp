@@ -106,6 +106,8 @@ namespace n00153840 {
 extern s32 pointlight_count asm("pointlight_count");
 extern u8* pointlight_work asm("pointlight_work");
 void pointlight_clear_flag_by_id(u8) asm("pointlight_clear_flag_by_id");
+// Point lights: marks all lights, then clears the flag of each light whose bit is in the
+// mask.
 /*TARGET 00153840*/
 void pointlight_apply_mask(u64 mask) asm("pointlight_apply_mask");
 void pointlight_apply_mask(u64 mask)

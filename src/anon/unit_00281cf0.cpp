@@ -70,6 +70,7 @@ s32 dpcmp(double, double) asm("dpcmp");
 s32 func_001688b8(void) asm("func_001688b8");
 s32 Tz__UnitLoad__isLoad(s16) asm("Tz__UnitLoad__isLoad");
 void unitload_add_ids(Snd281*, s32) asm("unitload_add_ids");
+// Item picture: counts down the load delay, then requests the next picture.
 /*TARGET 00281d48*/
 void Tz__ItemPicDraw__ChkLoadEntry(void) asm("Tz__ItemPicDraw__ChkLoadEntry");
 void Tz__ItemPicDraw__ChkLoadEntry(void) {

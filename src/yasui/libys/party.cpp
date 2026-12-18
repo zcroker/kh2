@@ -262,6 +262,7 @@ struct Obj {
 };
 u32 YS__STDOBJ___OVR_check_leave(u8*) asm("YS__STDOBJ___OVR_check_leave");
 
+// Party member leave check: the base check must pass and both attached parts must agree.
 u32 YS__PARTY___OVR_check_leave(u8* p) {
     if (!YS__STDOBJ___OVR_check_leave(p)) return 0;
     u32** a = (u32**)YS_PARTY(p)->field_af8;
@@ -840,6 +841,7 @@ void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, s32, f32, f32) asm("func_0017f5e0");
 void func_00176a60(Obj*, f32) asm("func_00176a60");
 
+// Party member hit back: faces the attack, gets pushed back and plays the hit motion.
 void YS__PARTY__hitback(Obj* s) {
     QW v;
     v = ys_attack_dir_xz();
@@ -1062,6 +1064,7 @@ u32 func_00176b20(s32) asm("func_00176b20");
 s32 func_0016a070(u32) asm("func_0016a070");
 u32 func_001d14a0(void) asm("func_001d14a0");
 
+// Returns the party member of the given kind, or 0.
 u32 YS__PARTY__GetByPart(s32 id) {
     s32 i;
     for (i = 0; i < 3; i++) {
@@ -1080,6 +1083,7 @@ s32 ryj__PAX__start(void*, s32, s32, s32, s32, void*) asm("ryj__PAX__start");  /
 void TASK_MANAGER__create_thread(u32, s32, u32, void (*)(), s32) asm("TASK_MANAGER__create_thread");
 u8* func_00102788(u32, s32, u32, void (*)()) asm("func_00102788");
 
+// Party member: starts the prize heal effect or extends its time.
 void YS__PARTY__prize_recov(u8* p, f32 v) {
     if (YS_PARTY(p)->prize_recov_effect == 0 && !(YS_PARTY(p)->flags_160 & 0x4000)) {
         s32 h = ryj__PAX__start(func_001a3a78(), 6, 0, 1, 10004, p);  // scan_list_by_half
@@ -1223,6 +1227,7 @@ s32 func_001b58a8() asm("func_001b58a8");
 u8* func_00177860(u8*) asm("_ZN2YS5PARTY11get_abilityEv");
 void sheet_add_mpdrive_time(u32, f32) asm("sheet_add_mpdrive_time");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Party member: counts the MP charge (MP drive) time down each frame while it is active.
 void YS__PARTY__exec_mpdrive(u8* p) asm("YS__PARTY__exec_mpdrive");
 void YS__PARTY__exec_mpdrive(u8* p) {
     if (!YS_PARTY(p)->sheet_p) return;
@@ -1579,6 +1584,7 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 extern "C" u32 YS__WEAPON__appear(...) asm("YS__WEAPON__appear");
 
+// Party member: makes both of its weapons appear.
 void func_001775a8(u32 party) {
     u32* weapon = (u32*)((u32)party + (s32)(2808));
     for (s32 i = 1; i >= 0; --i, ++weapon) {
@@ -1761,6 +1767,8 @@ typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 func_00177860(...) asm("func_00177860");
 extern "C" u32 YS__SHEET__is_mpdrive(...) asm("YS__SHEET__is_mpdrive");
 
+// Returns 1 if MP drive mode is on in the party settings and this member's sheet is in
+// MP drive.
 u32 func_00177870(u32 party) {
     u32 savedParty = party;
     u32 result = 0u;
@@ -1823,6 +1831,7 @@ namespace p53 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 func_001778c0(...) asm("func_001778c0");
 
+// Returns 1 if this party member passes a check and a field is 2 or more.
 u32 func_00177958(u32 party) {
     u32 savedParty = party;
     u32 result = 0u;
@@ -1839,6 +1848,7 @@ u32 func_00177958(u32 party) {
 namespace p54 {
 u32 YS__BTLOBJ__add_mp(u32, u32, u32, u32) asm("YS__BTLOBJ__add_mp");
 
+// Party member: pays the pending MP cost of a spell and clears it.
 u32 func_00177998(u32 party, u32 a1, u32 a2, u32 a3) {
     u32 callArg0 = party, mpDelta = a1, callArg2 = a2, callArg3 = a3, result = 0u, savedParty = 0u;
     callArg2 = 0u;

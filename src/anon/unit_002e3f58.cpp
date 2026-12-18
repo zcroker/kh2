@@ -329,6 +329,7 @@ f32* gap_002e44f8(f32* d, f32* s) {
     o[3] = w;
     return d;
 }
+// Returns the inverse of a quaternion.
 void gap_002e4520(f32* q) asm("gap_002e4520");
 void gap_002e4520(f32* q) {
     f32 w = q[3], x = q[0], y = q[1], z = q[2];

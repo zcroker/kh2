@@ -987,6 +987,7 @@ u32 event_motion_wk_find(u32 a0) {
 namespace n00232e60 {
 extern u32* sa_event_motion_ctrl_wk asm("sa_event_motion_ctrl_wk");
 extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
+// Cutscene: returns a free motion work entry, or 0.
 /*TARGET 00232e60*/
 u32* event_motion_wk_get_free(void) asm("event_motion_wk_get_free");
 u32* event_motion_wk_get_free(void) {
@@ -1003,6 +1004,8 @@ u32* event_motion_wk_get_free(void) {
 // 00232ea0 (was src/anon/batch_w220.cpp)
 namespace n00232ea0 {
 union U { u8 c; u16 h; s16 sh; u32 w; float f; };
+// Cutscene: fills a motion work entry from the event key data (position, timing, frame
+// range).
 /*TARGET 00232ea0*/
 void event_motion_wk_setup(U* a0, U* a1, U* a2, u32 a3) asm("event_motion_wk_setup");
 void event_motion_wk_setup(U* a0, U* a1, U* a2, u32 a3) {

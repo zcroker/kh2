@@ -545,6 +545,7 @@ void jiminy_message_init_once() asm("jiminy_message_init_once");
 void Tz__JmInfo__Init(u32) asm("Tz__JmInfo__Init");
 void Tz__JmInfo__SetLeadData() asm("Tz__JmInfo__SetLeadData");
 void func_00294020(u32) asm("func_00294020");
+// Journal on the world map: sets up its messages, info data and lead data once.
 /*TARGET 00274ee8*/
 void Tz_Jiminy_WMInit(ALLOCATOR* a0) asm("_ZN2Tz6Jiminy6WMInitEP9ALLOCATOR");
 void Tz_Jiminy_WMInit(ALLOCATOR* a0) {
@@ -1349,6 +1350,8 @@ namespace n00276300 {
 void Tz__Jiminy__SetParentSeqNum(...) asm("Tz__Jiminy__SetParentSeqNum");
 extern u8 jiminy_parent asm("jiminy_parent");
 u32 Tz__Jiminy__isExistParent(void) asm("_Z25Tz__Jiminy__isExistParentv");
+// Journal: puts the parent sequence back to its normal number if it is not already
+// there.
 /*TARGET 00276300*/
 void jiminy_restore_parent_seq() asm("_Z25jiminy_restore_parent_seqv");
 void jiminy_restore_parent_seq() {
@@ -1988,6 +1991,7 @@ extern u32 jiminy_layout asm("jiminy_layout");
 extern s8* jiminy_menu_info asm("jiminy_menu_info");
 extern u8* jiminy_seq_tbl asm("jiminy_seq_tbl");
 extern u16 D_00373d40[] asm("D_00373d40");
+// Journal: creates the cover sprite for the current page.
 /*TARGET 00276e78*/
 void Tz__Jiminy__CreateCover(void) asm("Tz__Jiminy__CreateCover");
 void Tz__Jiminy__CreateCover(void) {
@@ -2101,6 +2105,7 @@ void Tz__CmAbility__Init(void)
 namespace n00277070 {
 extern u32 cm_ability_work asm("cm_ability_work");
 u32 func_00106420(...) asm("func_00106420");
+// Ability menu exit: frees its work memory.
 /*TARGET 00277070*/
 void Tz__CmAbility__Exit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z19Tz__CmAbility__Exitjjjjjjjj");
 void Tz__CmAbility__Exit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

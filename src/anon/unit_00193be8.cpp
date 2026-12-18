@@ -288,6 +288,8 @@ s32 ryj__PAX__start(void*, s32, s32, s32, s32, W2368Obj*) asm("ryj__PAX__start")
 W2368Snd* func_001dc670(s32) asm("func_001dc670");
 void func_001dc920(s32) asm("func_001dc920");
 static inline W2368Slot* w2368_slot(W2368Obj* o, s32 i) { return (W2368Slot*)(i * 4 + (u32)o + 0x7b0); }
+// Sets a texture fade effect slot on an object: starts or scales it, or stops it when
+// the value is 0.
 void YS__OBJ__set_tex_fade(W2368Obj* o, s32 i, f32 v) asm("YS__OBJ__set_tex_fade");
 void YS__OBJ__set_tex_fade(W2368Obj* o, s32 i, f32 v) {
     if (v > 0.0f) {
@@ -335,6 +337,8 @@ void YS__OBJ__exec_pirate(u8* self)
 // ---- 001943e8 from src/anon/batch_w62.cpp
 namespace n001943e8 {
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
+// Returns 1 if the object is mirrored (an odd number of negative scale axes, including
+// its parent's when attached).
 s32 YS__OBJ__is_mirror(u8* p) asm("YS__OBJ__is_mirror");
 s32 YS__OBJ__is_mirror(u8* p) {
     s32 r = 0;
@@ -428,6 +432,8 @@ void YS__OBJ__detach_camera(u32 a0) {
 
 // ---- 00194690 from src/anon/auto80_199_queue.cpp
 namespace n00194690 {
+// Returns an object's fade alpha, multiplied by its parent's alpha when it is attached
+// and inherits the fade.
 f32 func_00194690(u32 a0) asm("_Z13func_00194690j");
 f32 func_00194690(u32 a0) {
     u32 s0 = a0;
@@ -443,6 +449,7 @@ f32 func_00194690(u32 a0) {
 
 // ---- 001946f0 from src/anon/auto200_999.cpp
 namespace n001946f0 {
+// Returns the draw colour block of an object (an alternate block when a flag is set).
 u32 YS_OBJ_get_draw_color(u32) asm("_ZN2YS3OBJ14get_draw_colorEv");
 u32 YS_OBJ_get_draw_color(u32 a0) {
     u32 flag = YS_PARTY(a0)->flags_588;

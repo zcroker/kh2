@@ -32,6 +32,7 @@
 
 // 0027d2e8 (was src/anon/auto80_199_queue.cpp)
 namespace n0027d2e8 {
+// Config menu: fades out all parts and hides the scroll bar if it is shown.
 /*TARGET 0027d2e8*/
 void Tz__CmConfig__FadeOutAll(void) asm("_Z24Tz__CmConfig__FadeOutAllv");
 void Tz__CmConfig__FadeOutAll(void) {
@@ -147,6 +148,8 @@ extern u8  D_00373ef8 asm("D_00373ef8");
 extern u8  D_00373f00 asm("D_00373f00");
 extern u8  D_00373f08 asm("D_00373f08");
 extern u8  D_00373f10 asm("D_00373f10");
+// Config menu: returns the value table for an option by its kind (two-choice, three-
+// choice or other).
 /*TARGET 0027d4f0*/
 u32 cmconfig_get_option_table(u32 option) asm("_Z25cmconfig_get_option_tablej");
 u32 cmconfig_get_option_table(u32 option) {
@@ -262,6 +265,7 @@ void Tz__CmConfig__UpdateActive(void)
 
 // 0027d810 (was src/anon/auto80_199_queue.cpp)
 namespace n0027d810 {
+// Config menu: turns two list buttons off for item 9 and on for others.
 /*TARGET 0027d810*/
 void cmconfig_update_enable_button(u32 item) asm("_Z29cmconfig_update_enable_buttonj");
 void cmconfig_update_enable_button(u32 item) {
@@ -441,6 +445,8 @@ namespace n0027dbd8 {
 extern u32 D_0035f238 asm("D_0035f238");
 u32 func_00287db0(...) asm("func_00287db0");
 u32 func_0028dac8(...) asm("func_0028dac8");
+// Config menu: when the menu is in its active state, sets a part of the config layout to
+// state 1.
 /*TARGET 0027dbd8*/
 u32 func_0027dbd8(u32 a0, u32 a1) asm("_Z13func_0027dbd8jj");
 u32 func_0027dbd8(u32 a0, u32 a1) {

@@ -956,6 +956,7 @@ struct Obj408 {
     u8 pad[404];
 };
 extern Obj408* ttpt_new_marks asm("ttpt_new_marks");
+// TTPT menu: closes all "new" mark sprites.
 /*TARGET 0024e530*/
 void ttpt_leave_new_marks(void) asm("ttpt_leave_new_marks");
 void ttpt_leave_new_marks(void) {
@@ -994,6 +995,8 @@ s32 func_002891e8(u32) asm("func_002891e8");
 s32 func_00139d78_e5b0(u8*) asm("dk_obj2d_is_registered");
 void func_00138c10_e5b0(u8*, u32) asm("func_00138c10");
 void Tz__SubMenu__SetNew(u32, s32) asm("Tz__SubMenu__SetNew");
+// TTPT menu: marks the selected entry as seen, changes its "new" mark animation and
+// clears the sub menu's new flag.
 /*TARGET 0024e5b0*/
 void ttpt_mark_current_seen() asm("ttpt_mark_current_seen");
 void ttpt_mark_current_seen() {

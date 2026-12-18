@@ -36,6 +36,8 @@ void sys_table_set_limt(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001d3c18 (from src/anon/auto80_199_queue.cpp)
 namespace n001d3c18 {
+// Limit or summon table: starts loading the file for this entry and, if it has an object
+// entry, that object's files too.
 void YS__LIMIT_TABLE__SummonRead(u32 limitDataArg) asm("YS__LIMIT_TABLE__SummonRead");
 void YS__LIMIT_TABLE__SummonRead(u32 limitDataArg) {
     u32 limitData = limitDataArg;
@@ -241,6 +243,8 @@ s32 YS__LIMIT_TABLE__can_exec(u8* self)
 
 // 001d3f38 (from src/anon/batch_w27.cpp)
 namespace n001d3f38 {
+// Limit table: returns 0 for three limit commands that do not change the idle pose, else
+// 1.
 s32 YS__LIMIT_TABLE__is_change_idle(u8* p) asm("YS__LIMIT_TABLE__is_change_idle");
 s32 YS__LIMIT_TABLE__is_change_idle(u8* p) {
     switch (((YsLimitData*)p)->command_id) {
@@ -462,6 +466,7 @@ u32 item_entry_is_owned(u8* p) { return YS__ITEM__GetNum(((YsLimitData*)p)->item
 // 001d4550 (from src/anon/tiny_auto80_fptr4.cpp)
 namespace n001d4550 {
 extern u8 save_data asm("save_data");
+// Limit or mission: returns the best score saved for this entry.
 u32 func_001d4550(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d4550");
 u32 func_001d4550(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;

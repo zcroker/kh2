@@ -84,6 +84,8 @@ GB_REC* SAVERAM_GUMIBATTLE::get_record(s32 course, s32 level, bool second_set) {
     return &((GB_REC*)this)[i];
 }
 
+// Gummi missions: returns the overall treasure completion percent over all 9 missions
+// and 3 ranks.
 f32 SAVERAM_GUMIBATTLE::get_all_treasure_complete(void) {
     f32 sum = 0.0f, cnt = 0.0f;
     s32 i, j;
@@ -99,6 +101,7 @@ bool SAVERAM_GUMIBATTLE::is_treasure_complete(void) {
     return (s32)get_all_treasure_complete() == 100;
 }
 
+// Script built-in: returns the target collision radius of an object.
 void trap_obj_target_radius(BD_VALUE* bd) {
     GB_TARGET spv;
     u32 obj = (u32)YS_BD_OBJ(bd[0]);

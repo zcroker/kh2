@@ -376,6 +376,7 @@ void func_0020cd50(void) {
 // 0020cda8 (was gap, written for the unit)
 namespace n0020cda8 {
 extern u8* ppp_part_mng asm("ppp_part_mng");
+// Model particle filter: sets up an emitter work as on with counters cleared.
 void func_0020cda8(u8* base, u8* c) asm("func_0020cda8");
 void func_0020cda8(u8* base, u8* c) {
     EmG* e = (EmG*)(base + (*(s32**)(c + 12))[2] + 160);
@@ -422,6 +423,7 @@ extern u8 D_00354680 asm("D_00354680");
 extern u8 D_00354684 asm("D_00354684");
 // vec3_length
 extern "C" void megabirth_user_ctrl_draw_shapes(...) asm("megabirth_user_ctrl_draw_shapes");
+// Particle user control: draws its shapes when enabled.
 /*TARGET 0020ce60*/
 void pppRyjDrawMegaBirthUserCtrl(u32 a0, u8* pppMbUserCtrlIn) asm("_Z27pppRyjDrawMegaBirthUserCtrljPh");
 void pppRyjDrawMegaBirthUserCtrl(u32 a0, u8* pppMbUserCtrlIn) {

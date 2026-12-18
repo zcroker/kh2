@@ -80,6 +80,7 @@ struct T2a1 { s16 a; s16 b; s16 c; };
 extern T2a1 D_00374b60[2] asm("D_00374b60");
 extern s8* jm_diagram_work asm("jm_diagram_work");
 void* func_002766d0(void) asm("func_002766d0");
+// Journal diagram: fades out all 32 list rows.
 /*TARGET 002a1ec8*/
 void jmdiagram_fade_out_list(void) asm("jmdiagram_fade_out_list");
 void jmdiagram_fade_out_list(void) {
@@ -143,6 +144,7 @@ void func_003241a0(void*) asm("func_003241a0");
 /* 002a1f88 */
 extern Big* jm_treasure_work asm("jm_treasure_work");
 extern void* jm_treasure_list asm("jm_treasure_list");
+// Journal treasure screen setup: allocates and clears its work and treasure list.
 /*TARGET 002a1f88*/
 void Tz__JmTreasure__Init(void) asm("Tz__JmTreasure__Init");
 void Tz__JmTreasure__Init(void) {

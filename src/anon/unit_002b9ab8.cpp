@@ -109,6 +109,8 @@ void sound_iop_buffer_init(void) asm("sound_iop_buffer_init");
 void func_00102788(u32, u32, u32, void (*)(void)) asm("func_00102788");
 void func_002b9c60(void) asm("func_002b9c60");
 extern u32 D_0032b91c asm("D_0032b91c");
+// Sound system setup: starts the sound library, 3D sound, transfers and common sounds,
+// and its task.
 /*TARGET 002b9bd0*/
 void sound_system_init(u32, u32, u32, u32) asm("_Z17sound_system_initjjjj");
 void sound_system_init(u32, u32, u32, u32) {
@@ -261,6 +263,8 @@ void SE_BANK__footStepClear(void*) asm("SE_BANK__footStepClear");
 void SE_BANK__footStepDestroy(void*) asm("SE_BANK__footStepDestroy");
 void SE_BANK__weaponClear(void*) asm("SE_BANK__weaponClear");
 void SE_BANK__weaponDestroy(void*) asm("SE_BANK__weaponDestroy");
+// Sound world init: clears the world sounds and the background, footstep and weapon
+// sound banks.
 /*TARGET 002b9ed0*/
 void SOUND__worldInit(void) asm("SOUND__worldInit");
 void SOUND__worldInit(void) {

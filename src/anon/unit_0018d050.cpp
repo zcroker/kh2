@@ -327,6 +327,7 @@ struct O18d { void** vt; u8 pad[188]; O18d* next; };
 extern O18d* ys_attack_list asm("ys_attack_list");
 extern u8 D_01c60ce0 asm("D_01c60ce0");
 static inline O18d* Next18d(O18d* n) { if (!n) return ys_attack_list; return n->next; }
+// Destroys every attack hit box in the list and clears the list head.
 void YS__ATTACK__Exit(void) {
     O18d* o = Next18d(0);
     O18d* it = o;
@@ -419,6 +420,8 @@ s32 YS__OBJ__is_hit_attack(w243_B*) asm("YS__OBJ__is_hit_attack");
 s32 YS__OBJ__is_exist(w243_B*) asm("YS__OBJ__is_exist");
 s32 YS__OBJ__is_stop(w243_B*) asm("YS__OBJ__is_stop");
 static inline bool w243_kind(w243_A* a) { return (u8)(a->t->kind - 5) < 2; }
+// Attack: returns 1 if the attack can hit this object (game over, strike check, team and
+// target mask tests).
 s32 w243_ctarget(w243_A* a, w243_B* b) asm("_Z21YS__ATTACK__is_strikejjjj");
 s32 w243_ctarget(w243_A* a, w243_B* b) {
     if (YS__GAMEOVER__IsExec(a, b)) return 0;
@@ -650,6 +653,8 @@ extern W1774Node* ys_attack_list asm("ys_attack_list");
 YsAtkBtlObj* YS__BTLOBJ__Each(YsAtkBtlObj*) asm("YS__BTLOBJ__Each");
 void YS__ATTACK_CHECK__unhit(void*, s32) asm("YS__ATTACK_CHECK__unhit");
 static inline W1774Node* w1774_next(W1774Node* q) { if (!q) return ys_attack_list; return q->next; }
+// Attack: removes attack id `a0` from every battle object's hit records so it can hit
+// again.
 void YS__ATTACK__refresh(s32 a0) asm("YS__ATTACK__refresh");
 void YS__ATTACK__refresh(s32 a0) {
     YsAtkBtlObj* p = 0;

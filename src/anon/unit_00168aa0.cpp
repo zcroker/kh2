@@ -298,6 +298,7 @@ u32 YS__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13YS__FieldInitjjjj");
 // 0x0014f2d8: definition moved into src/anon/unit_0014ecb8.cpp
 
 extern u32 D_004f6280 asm("D_004f6280");
+// Field start: resets a global and runs the player, jumper and event skip field init.
 u32 YS__FieldInit(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14;
     r14 = (u32)((s32)0u + (-1));

@@ -75,6 +75,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 struct F11c148 { u64 lo : 51; u64 b51 : 1; u64 b52 : 1; u64 b53 : 1; u64 hi : 10; };
 struct O11c148 { u8 pad[0x10]; F11c148 fl; f32 k; u16 h; u16 id; };
 u16 kn__Model__getHrcParent(u32, u32) asm("kn__Model__getHrcParent");
+// IK adjust: sets the bone id, its parent, strength and the two option flags.
 /*TARGET 0011c148*/
 void kn__IKAdjust__set(O11c148* o, u32 a, u32 id, u8 x, u8 y, f32 k) asm("kn__IKAdjust__set");
 void kn__IKAdjust__set(O11c148* o, u32 a, u32 id, u8 x, u8 y, f32 k)
@@ -1915,6 +1916,7 @@ void kn__Model__initModelObj(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a2; (void)a3; 
 namespace n0011eea8 {
 struct W211Node { W211Node* n0; W211Node* next; };
 struct W211List { u32 a; u32 b; W211Node* head; };
+// Removes a node from a single-linked list.
 /*TARGET 0011eea8*/
 void slist_remove_node(W211List* l, W211Node* x) asm("slist_remove_node");
 void slist_remove_node(W211List* l, W211Node* x) {

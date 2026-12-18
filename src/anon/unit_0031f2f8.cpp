@@ -765,6 +765,7 @@ namespace n0031fdb0 {
 
 struct LNode_w1671 { u8 pad[0x7c]; LNode_w1671* next; };
 struct LList_w1671 { LNode_w1671* head; LNode_w1671* tail; };
+// Inserts a node into a single-linked list after `after` (at the head when 0).
 /*TARGET 0031fdb0*/
 void slist_insert_after(LList_w1671* l, LNode_w1671* after, LNode_w1671* n) asm("slist_insert_after");
 void slist_insert_after(LList_w1671* l, LNode_w1671* after, LNode_w1671* n) {

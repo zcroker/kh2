@@ -345,6 +345,7 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 
 // 00247bb0: update the four active entries
 extern u8* heco_new_marks asm("heco_new_marks");
+// HECO menu: closes the four "new" mark sprites.
 /*TARGET 00247bb0*/
 void heco_leave_new_marks(void) asm("heco_leave_new_marks");
 void heco_leave_new_marks(void)

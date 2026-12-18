@@ -382,6 +382,7 @@ extern u32 YS__MASSEFFECT__MANAGER__clear(...) asm("YS__MASSEFFECT__MANAGER__cle
 extern u32 YS__PRIZE_MU__ClearAll(...) asm("YS__PRIZE_MU__ClearAll");
 u32 YS__PRIZE__ClearAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__PRIZE__ClearAll");
 extern u32 ys_prize_instance asm("ys_prize_instance");
+// Clears every prize in the level, including the MU prizes.
 u32 YS__PRIZE__ClearAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
     r15 = ys_prize_instance;
@@ -450,6 +451,7 @@ Ent* func_001c16f0(void*, Ent*) asm("_ZN2YS10MASSEFFECT7MANAGER4eachEPS0_");
 void YS__PRIZE__AladdinDrain(void*, u32, Ent*) asm("YS__PRIZE__AladdinDrain");
 extern u8* ys_prize_instance asm("ys_prize_instance");
 extern u32 ys_player asm("ys_player");
+// Prize: makes Aladdin drain (pull in) every active prize toward the player.
 void YS__PRIZE__aladdin_drain_all(void) asm("_Z28YS__PRIZE__aladdin_drain_allv");
 void YS__PRIZE__aladdin_drain_all(void) {
     Ent* p = 0;

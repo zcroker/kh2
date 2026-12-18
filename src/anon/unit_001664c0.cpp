@@ -343,6 +343,7 @@ u32 func_00166cc8(u32 frObj) {
 
 // ---- 00166cf0 from src/anon/tiny_auto80_fptr4.cpp
 namespace n00166cf0 {
+// Gauge status: returns 1 if the object exists and its dead flag is set.
 u32 dk__GAUGE_STATUS__isDead(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24dk__GAUGE_STATUS__isDeadjjjj");
 u32 dk__GAUGE_STATUS__isDead(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
@@ -368,6 +369,7 @@ f32 int_div_float(s32 a0, s32 a1) {
 // ---- 00166d38 from src/anon/tiny_auto80_queue.cpp
 namespace n00166d38 {
 f32 int_div_float(s32, s32) asm("_Z13int_div_floatii");
+// Gauge: returns current HP divided by max HP, or 0 with no object.
 f32 dk__GAUGE_STATUS__getHpRate(u32 frObj) asm("_Z27dk__GAUGE_STATUS__getHpRatej");
 f32 dk__GAUGE_STATUS__getHpRate(u32 frObj) {
     if (frObj == 0u) {
@@ -383,6 +385,7 @@ f32 dk__GAUGE_STATUS__getHpRate(u32 frObj) {
 // ---- 00166d70 from src/anon/tiny_auto80_queue.cpp
 namespace n00166d70 {
 f32 int_div_float(s32, s32) asm("_Z13int_div_floatii");
+// Gauge: returns current MP divided by max MP, or 0 with no object.
 f32 dk__GAUGE_STATUS__getMpRate(u32 frObj) asm("_Z27dk__GAUGE_STATUS__getMpRatej");
 f32 dk__GAUGE_STATUS__getMpRate(u32 frObj) {
     if (frObj == 0u) {

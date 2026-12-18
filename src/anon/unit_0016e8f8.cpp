@@ -199,6 +199,7 @@ u32 YS__OBJENTRY__ReadRequest(u32 id, u32 kind, u32 mode, u32) {
 namespace n0016ef28 {
 u32 func_001d1438(u32, u32, u32, u32) asm("func_001d1438");
 u32 YS__OBJENTRY__ReadRequestSub(u32, u32, u32, u32) asm("YS__OBJENTRY__ReadRequestSub");
+// Gets the object entry for the given id and queues a load request for its files.
 u32 func_0016ef28(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_0016ef28");
 u32 func_0016ef28(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -404,6 +405,7 @@ extern char D_004f63d8[] asm("D_004f63d8");
 extern char str_obj_a_ext_fmt[] asm("str_obj_a_ext_fmt");
 extern u32 region_language asm("region_language");
 void sprintf(char*, const char*, ...) asm("sprintf");
+// Builds the path of an object entry's language appendix file, or 0 when it has none.
 char* YS__OBJENTRY__make_apdx_path(YsObjEntry* p, char* buf) asm("YS__OBJENTRY__make_apdx_path");
 char* YS__OBJENTRY__make_apdx_path(YsObjEntry* p, char* buf) {
     s32 notSet = !(p->flags & 1);
@@ -496,6 +498,7 @@ u32 func_0016f6e0(s32 i) { return obj_entry_kind_names[i]; }
 // 0016f6f8 (from src/anon/batch_w43.cpp)
 namespace n0016f6f8 {
 u32 func_0016e920(u32) asm("func_0016e920");
+// Returns 1 if the object entry is an actor (some kinds are not).
 s32 YS__OBJENTRY__IsActor(u32 id) asm("YS__OBJENTRY__IsActor");
 s32 YS__OBJENTRY__IsActor(u32 id) {                         
     if (!(id & 0x40000000)) return 0;
@@ -510,6 +513,8 @@ s32 YS__OBJENTRY__IsActor(u32 id) {
 
 // 0016f770 (from src/anon/batch_w8.cpp)
 namespace n0016f770 {
+// Returns 1 if the object entry should get ally load priority (three fixed ids or a flag
+// bit).
 u32 YS__OBJENTRY__AllocFriendPriority(s32 x) asm("YS__OBJENTRY__AllocFriendPriority");
 u32 YS__OBJENTRY__AllocFriendPriority(s32 x) {                        
     switch ((u32)x) {
@@ -1006,6 +1011,7 @@ namespace n00170240 {
 extern YsCacheHeader* ys_cache_buff_list asm("ys_cache_buff_list");
 s32 strcmp(char*, u32) asm("strcmp");
 static inline YsCacheHeader* NextA(YsCacheHeader* n) { if (!n) return ys_cache_buff_list; return n->next; }
+// Returns the loaded cache file with the given name (and priority, unless -1), or 0.
 YsCacheHeader* YS__CACHE_BUFF__SearchByName(u32, u32, u32, u32) asm("_Z28YS__CACHE_BUFF__SearchByNamejjjj");
 YsCacheHeader* YS__CACHE_BUFF__SearchByName(u32 name, u32 id, u32, u32)
 {
@@ -1131,6 +1137,8 @@ YsCacheHeader* YS__CACHE_BUFF__ReadRequestApdx(u32 a, u32 b, s32 c, u32 d) {
 // 00170570 (from src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00170570 {
 u32 YS__CACHE_BUFF__ReadRequestSub(u32, u32, u32, u32) asm("YS__CACHE_BUFF__ReadRequestSub");
+// Queues a read request for a pack file into the cache (priority 5300) and tags its
+// header as a pack.
 u32 YS__CACHE_BUFF__ReadRequestPack(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__CACHE_BUFF__ReadRequestPack");
 u32 YS__CACHE_BUFF__ReadRequestPack(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -1408,6 +1416,7 @@ s32 strcmp(const char*, const char*) asm("strcmp");
 void YS__CACHE_BUFF__remove_header(YsCacheHeader*, s32) asm("YS__CACHE_BUFF__remove_header");
 static inline YsCacheHeader* Next170a90(YsCacheHeader* n) { if (n == 0) return ys_cache_buff_list; return n->next; }
 static inline bool Ok170a90(YsCacheHeader* n) { return n->priority >= 10000; }
+// Removes the first loaded cache file with the given name that is allowed to be removed.
 void YS__CACHE_BUFF__remove_by_name(const char* name) asm("YS__CACHE_BUFF__remove_by_name");
 void YS__CACHE_BUFF__remove_by_name(const char* name)
 {
@@ -1472,6 +1481,7 @@ void func_00170c00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 namespace n00170c38 {
 u32 func_00170c38(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00170c38");
 extern volatile u8 D_0034dcac_g asm("D_0034dcac");
+// Returns 1 if a cache global is not 1.
 u32 func_00170c38(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
     r2 = (u32)D_0034dcac_g;
@@ -1534,6 +1544,7 @@ u32 obj_get_payload(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00170d38 (from src/anon/batch_w40.cpp)
 namespace n00170d38 {
 extern s32 D_01c5f478 asm("D_01c5f478");
+// Returns the category of a cache priority value (fixed ids and ranges), or 0.
 s32 cache_priority_get_category(s32 x) asm("cache_priority_get_category");
 s32 cache_priority_get_category(s32 x) {
     if (x == 1010) return 1;
@@ -1647,6 +1658,7 @@ namespace n00170ee8 {
 struct Pair { u32 a, b; };
 extern Pair ys_cache_buff_list asm("ys_cache_buff_list");
 extern Pair D_0034dcb8 asm("D_0034dcb8");
+// Clears the cache buffer lists at startup.
 void unit_0016e8f8__static_init_and_destroy(s32 a, s32 b) asm("unit_0016e8f8__static_init_and_destroy");
 void unit_0016e8f8__static_init_and_destroy(s32 a, s32 b) {
     if (b == 0xffff && a == 1) {

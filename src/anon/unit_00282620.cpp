@@ -78,13 +78,13 @@ s32 func_00281420_x9060() asm("func_00281420");
 s32 Tz__ItemInfo__CalcEquipMax(u8* p, s32 a, s32 k) asm("Tz__ItemInfo__CalcEquipMax");
 s32 Tz__ItemInfo__CalcEquipMax(u8* p, s32 a, s32 k) {
     s32 r = 0;
-    u8* t = *(u8**)(func_00281180_x9057(((TzItemInfo283*)p)->field_1004) + 580);
+    u8* t = *(u8**)(func_00281180_x9057(((TzItemInfo283*)p)->party_info) + 580);
     switch (k) {
     case 0:
         r = 1;
         break;
     case 1:
-        if (func_00281480(((TzItemInfo283*)p)->field_1004, a)) {
+        if (func_00281480(((TzItemInfo283*)p)->party_info, a)) {
             s32 m = func_002813b8();
             m &= func_00281420_x9060();
             s32 i;

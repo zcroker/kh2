@@ -432,6 +432,7 @@ void YS__FORMRAM__FORMRAM(u32 a0) {
 // ---- 001891b8 from src/anon/batch_w24.cpp
 namespace n001891b8 {
 struct FormRam { u8 _0[8]; u16 ab[24]; };
+// Form RAM: adds an ability id to the first empty of 24 slots, marked as equipped.
 void formram_set_ability(FormRam*, int) asm("_ZN2YS7FORMRAM11set_abilityEi");
 void formram_set_ability(FormRam* self, int id) {
     id &= 0x7fff;

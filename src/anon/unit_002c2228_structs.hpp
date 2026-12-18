@@ -75,22 +75,22 @@ struct WmLanding {
     TzLightCur light_cur;         // 0x036c  Tz::LightCur (built by func_0028d140)
     TzLaySeq ent_a[8];        // 0x0528
     TzLaySeq ent_b[8];        // 0x12a8
-    u32 field_2028;               // 0x2028
+    u32 res_data;               // 0x2028
     u32 story_kind;               // 0x202c
     s32 exit_kind;                // 0x2030  0: none, 1: jump field (destroy)
     s32 state;                    // 0x2034
-    u32 field_2038;               // 0x2038
+    u32 max_slot;               // 0x2038
     s32 num_ent_a;                // 0x203c  used entries of ent_a
     s32 num_ent_b;                // 0x2040  used entries of ent_b
-    u32 field_2044;               // 0x2044
+    u32 pending_action;               // 0x2044
     u8 pad_0x2048[0x8];
     WmLandingImg img[8];          // 0x2050
     u8 pad_0x2e50[0x10];
     u8 obj_2e60[0x1b4];           // 0x2e60  vtable at +0, YI::SEQUENCE at +0x18, s32 at +0x188, word at +0x198
     u8 scroll_bar[0x34];          // 0x3014  Tz::ScrollBar
-    u32 select2;                  // 0x3048  Tz::Select object, deleted in destroy when field_3050 is set
+    u32 select2;                  // 0x3048  Tz::Select object, deleted in destroy when has_select2 is set
     u8 pad_0x304c[0x4];
-    u32 field_3050;               // 0x3050
+    u32 has_select2;               // 0x3050
     u8 pad_0x3054[0xc];
     DkSprite seq[3];          // 0x3060
     u8 exit_obj[0x4];             // 0x3528  colour triple (u8), passed to WM_EXIT::jumpField
@@ -107,17 +107,17 @@ U2C2228_CHECK(WmLanding, select, 0x368);
 U2C2228_CHECK(WmLanding, light_cur, 0x36c);
 U2C2228_CHECK(WmLanding, ent_a, 0x528);
 U2C2228_CHECK(WmLanding, ent_b, 0x12a8);
-U2C2228_CHECK(WmLanding, field_2028, 0x2028);
+U2C2228_CHECK(WmLanding, res_data, 0x2028);
 U2C2228_CHECK(WmLanding, exit_kind, 0x2030);
 U2C2228_CHECK(WmLanding, state, 0x2034);
 U2C2228_CHECK(WmLanding, num_ent_a, 0x203c);
 U2C2228_CHECK(WmLanding, num_ent_b, 0x2040);
-U2C2228_CHECK(WmLanding, field_2044, 0x2044);
+U2C2228_CHECK(WmLanding, pending_action, 0x2044);
 U2C2228_CHECK(WmLanding, img, 0x2050);
 U2C2228_CHECK(WmLanding, obj_2e60, 0x2e60);
 U2C2228_CHECK(WmLanding, scroll_bar, 0x3014);
 U2C2228_CHECK(WmLanding, select2, 0x3048);
-U2C2228_CHECK(WmLanding, field_3050, 0x3050);
+U2C2228_CHECK(WmLanding, has_select2, 0x3050);
 U2C2228_CHECK(WmLanding, seq, 0x3060);
 U2C2228_CHECK(WmLanding, exit_obj, 0x3528);
 U2C2228_CHECK(WmLanding, rgb16_352c, 0x352c);

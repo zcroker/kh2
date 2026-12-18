@@ -451,6 +451,7 @@ void SE_BANK__objectClear(u32 *a0) {
 namespace n002bcfa0 {
 extern u8 se_bank_field_slots asm("se_bank_field_slots");
 void SOUND__destroySeBank(...) asm("SOUND__destroySeBank");
+// Destroys the 14 field sound effect banks.
 void SE_BANK__objectDestroy() asm("_Z22SE_BANK__objectDestroyv");
 void SE_BANK__objectDestroy() {
     u32* base = (u32*)&se_bank_field_slots;
@@ -857,6 +858,8 @@ namespace n002bd680 {
 extern u32 D_003617e4 asm("D_003617e4");
 extern u8  D_003617e8 asm("D_003617e8");
 void ssl_rpc_set_pause(...) asm("ssl_rpc_set_pause");
+// Menu sound pause: pauses the sound system on the first request and counts nested
+// requests.
 void Tz__MenuSound__SetPauseImpl() asm("_Z27Tz__MenuSound__SetPauseImplv");
 void Tz__MenuSound__SetPauseImpl() {
     if (D_003617e8 != 1) {

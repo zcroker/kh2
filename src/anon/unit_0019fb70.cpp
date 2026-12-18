@@ -769,6 +769,8 @@ static inline f32 w1545_vnorm(W1545V4* v) {
 }
 #define W1545_VSCALE "lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
+// Makes an object hover: sets its velocity from the direction and length of `v`, its fly
+// speed, and flag 6.
 void YS__OBJ__hover(u8* self, W1545V4* v, f32 s) asm("YS__OBJ__hover");
 void YS__OBJ__hover(u8* self, W1545V4* v, f32 s) {
     f32 w = v->w;
@@ -815,6 +817,8 @@ static inline bool B1(Box16* b) { return b->b1; }
 static inline bool B3(Box16* b) { return b->b3; }
 static inline bool B4(Box16* b) { return b->b4; }
 f32 func_0016c4e8(u32) asm("func_0016c4e8");
+// Party attack: returns 1 if the point is inside the box, with the box height adjusted
+// by the given offsets.
 bool YS__PARTYATTACK__is_in(Box16* b, u32 w, f32* d, f32 x, f32 y, f32 z) asm("YS__PARTYATTACK__is_in");
 bool YS__PARTYATTACK__is_in(Box16* b, u32 w, f32* d, f32 x, f32 y, f32 z) {
     f32 top = b->top;
@@ -998,6 +1002,7 @@ void YS__SHEET__SHEET_C1(W1834Big* o) {
 
 // ---- 001a0e78 from src/anon/auto80_199_queue.cpp
 namespace n001a0e78 {
+// Takes a stat sheet from the free pool and constructs it.
 void* YS__SHEET__alloc() asm("_Z16YS__SHEET__allocv");
 void* YS__SHEET__alloc() {
     u8* base = ys_sheet_pool;
@@ -1626,6 +1631,8 @@ void YS__SHEET__set_mpdrive_time(u32 sheet, f32 f12) {
 // ---- 001a1d50 from src/anon/batch_w45.cpp
 namespace n001a1d50 {
 void sheet_refill_mp(u8*) asm("sheet_refill_mp");
+// Adds to the MP charge (MP drive) time inside its limits and refills MP when it reaches
+// 0.
 void sheet_add_mpdrive_time(u8* a0, f32 d) asm("sheet_add_mpdrive_time");
 void sheet_add_mpdrive_time(u8* sheet, f32 d) {
     f32 max = ((YsSheet*)sheet)->mpdrive_time_max;
@@ -1745,7 +1752,7 @@ s32 YS__SHEET__calc_damage(YsSheet* s, W1635Attack* a, W1635AttackData* ad, s32 
         break;
     default: {
         v -= s->defence;
-        if (count_div4_compare(s)) v -= s->field_1fc;
+        if (count_div4_compare(s)) v -= s->damage_reduce;
         s32 mx = lo < s->taken_max ? lo : s->taken_max;
         s32 mn = s->taken_min < hi ? hi : s->taken_min;
         v = v < mx ? v : mx;
@@ -1823,6 +1830,8 @@ s32 YS__SHEET__adjust_lose_count(u8* p, s32 n)
 namespace n001a22b0 {
 typedef struct P22 { u8 pad[0x210]; u16 r[3]; } P22;
 typedef struct Q22 { u8 pad[9]; u8 k; } Q22;
+// Adjusts a damage value by the element resistance percent from the sheet for elements
+// 1-3.
 s32 YS__SHEET__adjust_element_ability(s32 a0, s32 v, P22* p, Q22* q) asm("_Z33YS__SHEET__adjust_element_abilityiiP3P22P3Q22");
 s32 YS__SHEET__adjust_element_ability(s32 a0, s32 v, P22* p, Q22* q) {
     if (p) {
@@ -1917,6 +1926,7 @@ void YS__SHEET__apply_item(St1a2* o, u32 id) {
 
 // ---- 001a2578 from src/anon/batch_w32.cpp
 namespace n001a2578 {
+// Adds attack (strength) to a stat sheet, capping the bonus at 100.
 void YS__SHEET__add_attack(u8* p, s32 n) asm("YS__SHEET__add_attack");
 void YS__SHEET__add_attack(u8* p, s32 n) {
     u8* s = ((YsSheet*)p)->partram_bytes;
@@ -1946,6 +1956,7 @@ void YS__SHEET__add_wisdom(Obj1a2* o, s32 n) {
 
 // ---- 001a2618 from src/anon/batch_w34.cpp
 namespace n001a2618 {
+// Adds defence to a stat sheet, capping the bonus at 100.
 void YS__SHEET__add_defence(u8* p, s32 n) asm("YS__SHEET__add_defence");
 void YS__SHEET__add_defence(u8* p, s32 n) {
     u8* q = ((YsSheet*)p)->partram_bytes;
@@ -1960,6 +1971,7 @@ void YS__SHEET__add_defence(u8* p, s32 n) {
 
 // ---- 001a2668 from src/anon/batch_w35.cpp
 namespace n001a2668 {
+// Adds AP to a stat sheet, capping the bonus at 100.
 void YS__SHEET__add_ap(u8* p, s32 n) asm("YS__SHEET__add_ap");
 void YS__SHEET__add_ap(u8* p, s32 n) {
     u8* q = ((YsSheet*)p)->partram_bytes;
@@ -2074,6 +2086,7 @@ u32 YS__SHEET__is_ap_max(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6,
 
 // ---- 001a27d8 from src/anon/tiny_auto80_queue.cpp
 namespace n001a27d8 {
+// Returns the level stored in a stat sheet's party data, or 0.
 u32 YS__SHEET__get_level(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20YS__SHEET__get_leveljjjjjjjj");
 u32 YS__SHEET__get_level(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;

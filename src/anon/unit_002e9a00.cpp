@@ -96,6 +96,8 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 s32 YS__OBJ__attach_parent_is_player(u8*) asm("YS__OBJ__attach_parent_is_player");
+// Target searcher: returns whether an object is of search kind `k` (by its object
+// flags).
 s32 Ts__TARGET_SEARCHER__is_type(void* self, u8* o, s32 k) asm("Ts__TARGET_SEARCHER__is_type");
 s32 Ts__TARGET_SEARCHER__is_type(void* self, u8* o, s32 k) {
     if (func_001c0cd8(o) && YS__OBJ__attach_parent_is_player(o)) return 0;

@@ -405,6 +405,7 @@ void func_00138c10(u8*, u32) asm("func_00138c10");
 extern s16 D_00374410[][5] asm("D_00374410");
 u32 func_0023f9c8(u8*, s32) asm("func_0023f9c8");
 void dk__Sprite__create(u32, s32, u32, u32, s32, s32) asm("dk__Sprite__create");
+// Tron minigame 2D screen: creates or changes the sequence sprite for slot `a1`.
 /*TARGET 002877a0*/
 void Tz__Mg2DTron__CreateSeq(u8* a0, s32 a1, s32 a2) asm("Tz__Mg2DTron__CreateSeq");
 void Tz__Mg2DTron__CreateSeq(u8* a0, s32 a1, s32 a2)

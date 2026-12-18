@@ -76,6 +76,7 @@ void YS__PRIZE_MU__dtor_delete(void* p)
     func_00105110(p);
 }
 
+// Drops the prizes of a table with the prize manager (MU variant), scattered.
 void YS__PRIZE_MU__AppearTable(u32 a, u32 b)
 {
     f32 k = func_00191b70();
@@ -87,6 +88,7 @@ void YS__PRIZE_MU__AppearTable(u32 a, u32 b)
     }
 }
 
+// Prize MU: scatters prizes worth value `x`, largest kinds first.
 void YS__PRIZE_MU__Scatter(u32 a0, f32 x)
 {
     if (!ys_prize_mu_instance) return;

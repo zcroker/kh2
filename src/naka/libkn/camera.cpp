@@ -545,6 +545,7 @@ void func_00107288(kn::CameraLayout* p, u8* a, u8* b, u8* c) {
 
 // ---- 001072d0 (from src/anon/batch_w8.cpp)
 namespace n001072d0 {
+// Camera: sets the camera position and look-at point from two vectors.
 void kn__Camera__lookAt_2(kn::CameraLayout* c, u8* a, u8* b) asm("kn__Camera__lookAt_2");
 void kn__Camera__lookAt_2(kn::CameraLayout* c, u8* a, u8* b) {
     u8* d = (u8*)&c->positionX;
@@ -806,6 +807,7 @@ static inline f32 Length(const QWord& v)
                  : "=f"(len) : "r"(&v) : "$8", "memory");
     return len;
 }
+// Camera: zooms by moving the camera along its view line by factor `k`.
 void func_00107648(kn::CameraLayout* o, f32 k) asm("func_00107648");
 void func_00107648(kn::CameraLayout* o, f32 k)
 {

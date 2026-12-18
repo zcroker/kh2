@@ -226,6 +226,7 @@ static inline N102688* Next102688(M102688* m, N102688* p, u32 mask, u32 v)
     } while (p && (p->fl & mask) != v);
     return p;
 }
+// Removes every task that matches the mask and value.
 void TASK_MANAGER__killTasks(M102688* m, u32 mask, u32 value, u32) asm("_Z23TASK_MANAGER__killTasksjjjj");
 void TASK_MANAGER__killTasks(M102688* m, u32 mask, u32 value, u32)
 {

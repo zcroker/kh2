@@ -423,6 +423,8 @@ bool AREA::is_same_area(const AREA* a) const {
 
 extern "C" {
 
+// Returns a debug string with the area name, entrance and the layout/event/battle set
+// letters.
 char* AREA__getDebugString(AREA* p) {
     static char s_str[64];
     sprintf(s_str, "%s(%d) ", p->get_area_name(0), p->entrance);

@@ -440,6 +440,8 @@ u32 YS__COMMAND_ELEM__Get(s32) asm("YS__COMMAND_ELEM__Get");
 void func_00190128(void*) asm("func_00190128");
 void func_00190878(void*, u32, u32) asm("func_00190878");
 s32 YS__COMMAND_ELEM__can_decide(u32, u32, void*) asm("YS__COMMAND_ELEM__can_decide");
+// Script built-in: returns whether a command element can be chosen for an object and
+// target.
 void func_001716c0(BD_VALUE* bd) asm("func_001716c0");
 void func_001716c0(BD_VALUE* bd) {
     u8 t[32];

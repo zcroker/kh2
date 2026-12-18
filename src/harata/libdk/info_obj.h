@@ -31,16 +31,16 @@ struct DkSpriteExLayout {
     u32 font_size;          // 0x1a8
     u32 field_1ac;          // 0x1ac
     s32 field_1b0;          // 0x1b0
-    u32 field_1b4;          // 0x1b4
-    u32 field_1b8;          // 0x1b8
-    u32 field_1bc;          // 0x1bc
-    u32 field_1c0;          // 0x1c0
+    u32 main_msg;          // 0x1b4
+    u32 sub_msg;          // 0x1b8
+    u32 summon_pic;          // 0x1bc
+    u32 has_summon_pic;          // 0x1c0
 };
 DK_INFO_CHECK(DkSpriteExLayout, field_198, 0x198);
 DK_INFO_CHECK(DkSpriteExLayout, flags, 0x1a4);
 DK_INFO_CHECK(DkSpriteExLayout, field_1b0, 0x1b0);
-DK_INFO_CHECK(DkSpriteExLayout, field_1b4, 0x1b4);
-DK_INFO_CHECK(DkSpriteExLayout, field_1c0, 0x1c0);
+DK_INFO_CHECK(DkSpriteExLayout, main_msg, 0x1b4);
+DK_INFO_CHECK(DkSpriteExLayout, has_summon_pic, 0x1c0);
 
 // dk::INFO_BASE head, shared by all info panels (old DkInfoBaseLayout, DkPanelBase0).
 struct DkInfoBase {

@@ -256,6 +256,8 @@ namespace n002384f8 {
 struct Key44 { u8 pad[20]; f32 x, y; u8 pad2[16]; };
 struct Ref20 { u8 pad[16]; s32 idx; };
 struct Tbl { u32 pad; Key44* keys; Ref20* refs; u16* ranges; };
+// Sprite: returns 1 if any key of the given range has a non-zero scroll (the sprite
+// scrolls its UVs).
 /*TARGET 002384f8*/
 s32 YI__SPRITE___GetScrollMode(Tbl* t, s32 i) asm("YI__SPRITE___GetScrollMode");
 s32 YI__SPRITE___GetScrollMode(Tbl* t, s32 i) {

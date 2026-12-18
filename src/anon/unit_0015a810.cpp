@@ -173,6 +173,8 @@ void YI__IMAGE__InitLoadImage(u8*) asm("YI__IMAGE__InitLoadImage");
 s32 func_00105c30(void) asm("func_00105c30");
 s32 func_00241ed8(u8) asm("func_00241ed8");
 void dk__Sprite__create(u8*, u32, u32, s32, u32, u32) asm("dk__Sprite__create");
+// Billboard: loads its image and creates its sprite, skipping the area check in some
+// game modes.
 void dk__BILLBOARD__DrawPlace(u8* o, u32 a1, u32 a2) asm("dk__BILLBOARD__DrawPlace");
 void dk__BILLBOARD__DrawPlace(u8* o, u32 a1, u32 a2) {
     u8* s = ((DkBillboardPlace*)o)->image;

@@ -81,6 +81,8 @@ namespace n001d7498 {
 extern u32 ys_prize_colosseum_instance asm("ys_prize_colosseum_instance");
 u32 func_001a4e30(u32, u32, u32, u32) asm("func_001a4e30");
 extern u8 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
+// Coliseum prize manager destructor (base): clears the instance pointer and runs the
+// base destructor.
 u32 YS__PRIZE_COLOSSEUM__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE_COLOSSEUM__dtor_base");
 u32 YS__PRIZE_COLOSSEUM__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
@@ -99,6 +101,7 @@ namespace n001d74c8 {
 extern u32 ys_prize_colosseum_instance asm("ys_prize_colosseum_instance");
 u32 func_001a4e30(u32, u32, u32, u32) asm("func_001a4e30");
 extern u8 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
+// Coliseum prize manager destructor: clears the instance pointer and frees the manager.
 u32 YS__PRIZE_COLOSSEUM__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE_COLOSSEUM__dtor");
 u32 YS__PRIZE_COLOSSEUM__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
@@ -135,6 +138,8 @@ f32 func_00191b70(void) asm("func_00191b70");
 s32 func_001a5bd0(u8*, s32, f32) asm("func_001a5bd0");
 void colosseum_prize_appear(u8*, s32) asm("colosseum_prize_appear");
 s32 YS__MISSION__GetComboCounter(s32) asm("YS__MISSION__GetComboCounter");
+// Olympus Coliseum: drops the prizes of a match (doubled in one mode) plus extra prizes
+// for the combo count.
 void YS__PRIZE_COLOSSEUM__AppearTable(u8* p, u8* q) asm("YS__PRIZE_COLOSSEUM__AppearTable");
 void YS__PRIZE_COLOSSEUM__AppearTable(u8* p, u8* q) {
     if (!ys_prize_colosseum_instance) return;
@@ -159,6 +164,7 @@ u8* prize_appear_scattered(u32, void*, u32) asm("prize_appear_scattered");
 void prize_colosseum_phase_move_step(void) asm("prize_colosseum_phase_move_step");
 void YS__MISSION__AddCountForce(u32, s32) asm("YS__MISSION__AddCountForce");
 u8* func_001ba158(void) asm("func_001ba158");
+// Coliseum: drops a prize and counts it toward the mission count.
 void colosseum_prize_appear(u32 a0, s32 i) asm("colosseum_prize_appear");
 void colosseum_prize_appear(u32 a0, s32 i) {
     u8* r = prize_appear_scattered(ys_prize_colosseum_instance, &D_0036e600[i], a0);
@@ -187,6 +193,7 @@ u32 prize_colosseum_phase_move_step(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d76e8 {
 void YS__PRIZEEFFECT__get(...) asm("YS__PRIZEEFFECT__get");
 extern u8 ys_player asm("ys_player");
+// Coliseum prize: gives it to the player when it is active and moving upward.
 void YS__PRIZEOBJ__VTABLE_PRIZE_COLOSSEUM__check_get(u32 a0, u8* a1) asm("YS__PRIZEOBJ__VTABLE_PRIZE_COLOSSEUM__check_get");
 void YS__PRIZEOBJ__VTABLE_PRIZE_COLOSSEUM__check_get(u32 a0, u8* prizeEffect) {
     (void)a0;
@@ -237,6 +244,8 @@ s32 func_001a6d08(s32) asm("func_001a6d08");
 u8* YS__SAVERAM_BATTLE__get_formram(void*, s32) asm("YS__SAVERAM_BATTLE__get_formram");
 void YS__MENUFLAG__Set(s32) asm("YS__MENUFLAG__Set");
 extern u8 saveram_battle[] asm("saveram_battle");
+// Olympus Coliseum: unlocks menu flag 106 once flag 101 is set and four Drive forms
+// reach level 5.
 void YS__HE_COLOSSEUM__check_unlock_106(void) asm("_Z34YS__HE_COLOSSEUM__check_unlock_106v");
 void YS__HE_COLOSSEUM__check_unlock_106(void)
 {
@@ -276,6 +285,8 @@ u8* YS__SAVERAM_BATTLE__get_formram(u8*, s32) asm("YS__SAVERAM_BATTLE__get_formr
 extern u16 D_0036e628[] asm("D_0036e628");
 extern u8 saveram_battle asm("saveram_battle");
 extern u8 D_0032f056 asm("D_0032f056");
+// Olympus Coliseum: unlocks menu flag 104 once all 11 needed story flags are set and all
+// five Drive forms and one other value reach level 7.
 void YS__HE_COLOSSEUM__check_unlock_104(void) asm("_Z34YS__HE_COLOSSEUM__check_unlock_104v");
 void YS__HE_COLOSSEUM__check_unlock_104(void) {
     if (func_001a6d08(104)) return;
@@ -1071,6 +1082,7 @@ namespace n001d8718 {
 s32 func_001bb4a0(void) asm("func_001bb4a0");
 u8* func_001bbcb0(void) asm("func_001bbcb0");
 void YS__MISSION_COUNT__set(u8*, s32) asm("YS__MISSION_COUNT__set");
+// Mission: forces count display `i` to the given value when it is shown.
 void YS__MISSION__AddCountForce(s32 base, s32 i) asm("YS__MISSION__AddCountForce");
 void YS__MISSION__AddCountForce(s32 base, s32 i)
 {
@@ -1479,6 +1491,7 @@ struct VObj { void** vt; };
 typedef void (*VFn)(void*);
 s32 func_001bb4a0(void) asm("func_001bb4a0");
 u8* func_001bbcb0(void) asm("func_001bbcb0");
+// Mission: turns the warning on or off on mission gauge `i`.
 void YS__MISSION__WarningGauge(u8 on, s32 i) asm("YS__MISSION__WarningGauge");
 void YS__MISSION__WarningGauge(u8 on, s32 i) {
     if (!func_001bb4a0()) return;
@@ -1612,6 +1625,7 @@ namespace n001d9228 {
 u32 YS__MISSION__GetComboCounter(s32 i) asm("_Z28YS__MISSION__GetComboCounterjjjj");
 u32 func_001bb4a0(void) asm("func_001bb4a0");
 u8* func_001bbcb0(void) asm("func_001bbcb0");
+// Mission: returns combo counter `i`, or 0.
 u32 YS__MISSION__GetComboCounter(s32 i) {
     s32 o = i * 64;
     if (func_001bb4a0()) {
@@ -1808,6 +1822,7 @@ void party_remove_members_in(u32 a, u32* other) {
 // 001d9630 (from src/anon/batch_w60.cpp)
 namespace n001d9630 {
 void YS__ITEM__Get(u16, s32, s32) asm("YS__ITEM__Get");
+// Gives each item in a list to the player and clears it.
 void give_and_clear_items(u16* p, s32 n) asm("give_and_clear_items");
 void give_and_clear_items(u16* p, s32 n) {
     s32 i;
@@ -1844,6 +1859,7 @@ u32 battle_report_counter_inc(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001d96e8 {
 u32 battle_report_counter_get(u32 a0, u32 a1, u32 a2, u32 a3) asm("battle_report_counter_get");
 extern u32 ys_battle_report_counters_ptr asm("ys_battle_report_counters_ptr");
+// Battle report: returns the counter byte for row `a0`, column `a1`.
 u32 battle_report_counter_get(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r13 = 0u, r14 = 0u, r15 = 0u;
     r15 = (u32)(r4 << 1);
@@ -1927,6 +1943,7 @@ void YS__BATTLE_REPORT__IncrementSummonCount(s32 i) {
 // 001d9850 (from src/anon/tiny_auto80_queue.cpp)
 namespace n001d9850 {
 u32 func_00181500(...) asm("func_00181500");
+// Returns 1 if three story flags are all set.
 u32 func_001d9850() asm("func_001d9850");
 u32 func_001d9850() {
     u32 result = 0;

@@ -57,6 +57,7 @@ void trap_obj_action_lightcycle(BD_VALUE* bd) {
 namespace n00171ea8 {
 void YS__OBJ__get_lightcycle_movement(void*, u32, u32, f32) asm("YS__OBJ__get_lightcycle_movement");
 extern u8 D_01c5f480[16] asm("D_01c5f480");
+// Script built-in: returns the light cycle movement of an object.
 void trap_obj_lightcycle_movement(BD_VALUE* bd) asm("trap_obj_lightcycle_movement");
 void trap_obj_lightcycle_movement(BD_VALUE* bd) {
     u8 tmp[16] __attribute__((aligned(16)));
@@ -1018,6 +1019,8 @@ namespace g00173148 {
 extern Key D_0032bb00 asm("D_0032bb00");
 extern Key D_0032bb10 asm("D_0032bb10");
 extern u16 D_0032bb14 asm("D_0032bb14");
+// Script built-in: sets up a map jump to the stored destination, with fixed entrances
+// for some areas.
 void func_00173148(BD_VALUE* bd) asm("func_00173148");
 void func_00173148(BD_VALUE* bd) {
     u32 x = D_0032bb14;
@@ -1161,6 +1164,8 @@ struct W1757Timer {
 struct W1757V4 { f32 x, y, z, w; };
 extern W1757V4 D_00350990 asm("D_00350990");
 u32 TASK__kill(...) asm("TASK__kill");
+// Conveyor belt task: after a delay, sets the global belt movement vector and kills
+// itself.
 void YS__trap_bg_set_belt_conveyor_task(W1757Timer* o) asm("YS__trap_bg_set_belt_conveyor_task");
 void YS__trap_bg_set_belt_conveyor_task(W1757Timer* o) {
     if (o->cnt-- > 0) return;
@@ -1250,6 +1255,7 @@ void YS__trap_bg_set_uvscroll_speed(f32* p) {
 namespace n00173558 {
 extern u8 D_01c5f480[] asm("D_01c5f480");
 void func_001a7888(void*, u32, int, f32, f32) asm("func_001a7888");
+// Script built-in: returns a random position on the ground.
 void YS__trap_bg_get_random_pos(BD_VALUE* bd) asm("YS__trap_bg_get_random_pos");
 void YS__trap_bg_get_random_pos(BD_VALUE* bd) {
     u32 tmp[4] __attribute__((aligned(16)));
@@ -1266,6 +1272,7 @@ void YS__trap_bg_get_random_pos(BD_VALUE* bd) {
 namespace n001735b0 {
 extern u8 D_01c5f480[] asm("D_01c5f480");
 void* YS__BG__RandomPosAir(void*, u32, int, f32, f32, f32, f32) asm("YS__BG__RandomPosAir");
+// Script built-in: returns a random position in the air.
 void YS__trap_bg_get_random_pos_air(BD_VALUE* bd) asm("YS__trap_bg_get_random_pos_air");
 void YS__trap_bg_get_random_pos_air(BD_VALUE* bd) {
     u32 tmp[4] __attribute__((aligned(16)));
@@ -1818,6 +1825,7 @@ void YS__trap_obj_set_movement(Args00174168* p) {
 namespace n00174190 {
 u32 func_001796e8(...) asm("func_001796e8");
 extern u8 D_01c5f480 asm("D_01c5f480");
+// Script built-in: returns the player's movement from pad input.
 void func_00174190(u32 a0) asm("_Z13func_00174190j");
 void func_00174190(u32 a0) {
     u32 s0 = a0;
@@ -1876,6 +1884,7 @@ void func_00190128(void*) asm("func_00190128");
 void func_00190878(void*, u32, u32) asm("func_00190878");
 void func_001d6ab0(u32) asm("func_001d6ab0");
 void func_0019ca90(u32, u32, void*) asm("func_0019ca90");
+// Script built-in: makes the player lock on to an object.
 void YS__trap_player_lockon(BD_VALUE* bd) asm("YS__trap_player_lockon");
 void YS__trap_player_lockon(BD_VALUE* bd) {
     u8 buf[32];
@@ -2023,6 +2032,7 @@ void YS__trap_obj_check_step(P174* p) {
 namespace n00174558 {
 u32 YS__TARGET__get_pos(...) asm("YS__TARGET__get_pos");
 extern u8 D_01c5f480 asm("D_01c5f480");
+// Script built-in: returns the target position of an object.
 void func_00174558(u32 a0) asm("_Z13func_00174558j");
 void func_00174558(u32 a0) {
     u32 s0 = a0;
@@ -2111,6 +2121,7 @@ void func_001746c0(BD_VALUE* bd) {}
 // ---- 001746c8 from src/anon/tiny_auto80_queue.cpp
 namespace n001746c8 {
 void YS__FADE__start(u32, f32, f32, f32) asm("_Z15YS__FADE__startjfff");
+// Script built-in: sets an object's fade to a fixed value.
 void func_001746c8(u32 a0) asm("_Z13func_001746c8j");
 void func_001746c8(u32 a0) {
     f32 f12 = *(f32*)((u32)a0 + (s32)(4));

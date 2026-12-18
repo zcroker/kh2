@@ -170,8 +170,8 @@ static inline void Kill(u8* n) { if (n) { YS__VM__dtor(n); func_0016c7d8(n); } }
 void YS__VM__dtor_b(u8* o)
 {
     YsVm* vm = (YsVm*)o;
-    if (vm->field_24) {
-        stream_init_fields(o, vm->field_24, 0, 0);  // stream_init_fields
+    if (vm->exit_stream) {
+        stream_init_fields(o, vm->exit_stream, 0, 0);  // stream_init_fields
         func_001da558(o, &bd_trap_tables, 0, 0);
     }
     u8* n = (u8*)vm->kids_head;
@@ -754,6 +754,7 @@ typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 extern u8 ys_vm_allocator asm("ys_vm_allocator");
 
+// Script VM: allocates a block with a reference count.
 void vm_refcount_alloc(u32 a0) {
     u32 size = a0;
     u32 caller = (u32)__builtin_return_address(0);

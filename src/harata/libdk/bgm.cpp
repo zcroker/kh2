@@ -331,6 +331,7 @@ void func_00137250(TASK*) {
     D_00347d55 = b;
 }
 
+// Music: switches from field music to battle music.
 void dk__BGM__checkFieldBgm(void) {
     D_00347d50 = 1;
     if (D_00347d30_w != 0) {
@@ -342,6 +343,7 @@ void dk__BGM__checkFieldBgm(void) {
     }
 }
 
+// Music: switches from battle music back to field music.
 void dk__BGM__fadeToField(void) {
     D_00347d50 = 0;
     if (D_00347d40 != 0) {

@@ -74,6 +74,8 @@ s32 YS__MOTION__start_id(struct Obj180*, s32) asm("YS__MOTION__start_id");
 struct VObj* ys_motion_get_motion_data(struct Obj180*, s32) asm("ys_motion_get_motion_data");
 f32 to_2f9a38(f32, f32) asm("to_2f9a38");
 
+// Motion: when switching between walk and run, returns the matching time in the new
+// animation; otherwise `y`.
 f32 YS__MOTION__walk_to_run(struct Obj180* o, s32 n, f32 x, f32 y) {
     s32 ok = (u32)(n - 1) < 2;
     if ((u32)(o->mode - 1) < 2 && ok) {
@@ -300,6 +302,8 @@ typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef s32 (*Cb_0028d730)(u32);
 typedef u32 (*Method1)(u32);
 
+// Returns the motion data for animation id `a1`: the current one if it is already
+// playing, otherwise looks the id up in the motion list.
 u32 YS__MOTION__get_motion(u32 motion, s32 a1) {
     if (a1 >= 0) {
         if ((u32)a1 != (u32)((YsMotion*)motion)->cur) {
@@ -378,6 +382,7 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Motion: returns the length of animation `a1` (or the current one).
 float YS__MOTION__get_length(u32 motion, s32 a1) {
     if (a1 < 0 || (u32)a1 == (u32)((YsMotion*)motion)->cur) {
         return ((YsMotion*)motion)->length;
@@ -751,6 +756,7 @@ void TASK__init(void*, void*, int, int, void*) asm("TASK__init");
 void TASK_MANAGER__insertTask(void*, void*) asm("TASK_MANAGER__insertTask");
 void* func_001b9bc8p(void*) asm("YS__OBJ__Each");
 void func_002fd188(void (*)(void)) asm("func_002fd188");  // pool_alloc_block
+// Adds an effect id to the motion's disabled effect list unless it is already there.
 void YS__MOTION__disable_effect_add(u32 a, u32 b, u32 c, u32 d) {
     YsMotion* o = (YsMotion*)a;
     s32 idx = -1;
@@ -767,6 +773,7 @@ void YS__MOTION__disable_effect_add(u32 a, u32 b, u32 c, u32 d) {
 namespace g_d88 {
 struct Ids { u8 pad[12]; s32 t[16]; };
 struct T180 { u8 pad[320]; Ids ids; };
+// Removes id `b` from the motion's 16-entry id list.
 void func_00180d88(T180* o, s32 b) asm("func_00180d88");
 void func_00180d88(T180* o, s32 b) {
     Ids* p = &o->ids;
@@ -849,6 +856,7 @@ static inline __attribute__((always_inline)) LNode* LNext(LOwner* o, LNode* n) {
 }
 s32 func_001dc9d0(void*) asm("func_001dc9d0");
 
+// Motion: removes attached effects that have ended.
 void YS__MOTION__exec_effect(LOwner* p) {
     LNode* n = p->list.head;
     LNode* it = n;
@@ -864,6 +872,7 @@ void YS__MOTION__exec_effect(LOwner* p) {
 namespace g66 {
 struct Node2c { u32 _0; u32 _4; u32 flags; u8 _c[32]; Node2c* next; };
 
+// Motion: marks all attached effects as detached and clears the list.
 void motion_unlink_effects(u8* p) {
     Node2c* n = 0;
     YsMotion* m = (YsMotion*)p;

@@ -203,6 +203,7 @@ namespace n0019bdc8 {
 u8 has_entry12_flag_set(u8*, u32, u32) asm("has_entry12_flag_set");
 u8 has_entry12_flag_clear(u8*, u32, u32) asm("has_entry12_flag_clear");
 u8 YS__OBJ__is_enable_collision(u8*, u32) asm("YS__OBJ__is_enable_collision");
+// Returns whether collision is on for an object, checking two override lists first.
 u8 obj_is_collision_enabled_override(u8* o, u32 a, u32 b) asm("obj_is_collision_enabled_override");
 u8 obj_is_collision_enabled_override(u8* o, u32 a, u32 b)
 {
@@ -351,6 +352,7 @@ s32 YS__OBJ__is_jump(T10_1762* a0) {
 // ---- 0019c0f8 from src/anon/batch_w27.cpp
 namespace n0019c0f8 {
 s32 YS__OBJ__is_jump(void*) asm("YS__OBJ__is_jump");
+// Returns 1 if the object is in a jump and is allowed to land.
 s32 YS__OBJ__can_land(u8* p) asm("YS__OBJ__can_land");
 s32 YS__OBJ__can_land(u8* p) {
     s32 r = 0;
@@ -473,6 +475,7 @@ u32 OBJ::is_xyzrot() {
 // ---- 0019c410 from src/yasui/libys/obj.cpp
 namespace YS {  // n0019c410
 u32 YS__BG__IsCulling(...) asm("YS__BG__IsCulling");
+// Returns 1 if the object can be culled and its box is outside the view.
 u32 OBJ::is_culling() {
     u32 result = 0u;
     u32 r15 = YS_OBJ(this)->flags_7f8;
@@ -639,6 +642,8 @@ extern u32 ys_status_flags asm("ys_status_flags");
 s32 func_0019c590(void) asm("func_0019c590");
 s32 func_0019c768(u8*) asm("func_0019c768");
 s32 func_002be5f8(void) asm("func_002be5f8");
+// Lock-on: returns whether target lock is blocked (object flags, a global block, pause
+// and status flags).
 s32 func_0019c650(u8* p) asm("func_0019c650");
 s32 func_0019c650(u8* p)
 {
@@ -710,6 +715,8 @@ static inline f32 Dot82(const void* a, const void* b)
 }
 s32 YS__OBJ__can_control(u8*, u8*) asm("YS__OBJ__can_control");
 void YS__OBJ__get_dir(void*, u8*) asm("YS__OBJ__get_dir");
+// Returns 1 if the object can be controlled, is moving, and both its facing and movement
+// point within about 45 degrees of direction `a1` (used for jump-to areas).
 s32 YS__OBJ__is_jump_area(u8* a0, u8* a1) asm("YS__OBJ__is_jump_area");
 s32 YS__OBJ__is_jump_area(u8* a0, u8* a1)
 {
@@ -761,6 +768,7 @@ namespace n0019c8d0 {
 void func_00190128(void*) asm("func_00190128");
 void func_0019ca20(void*) asm("func_0019ca20");
 extern void* ys_lockon_instance asm("ys_lockon_instance");
+// Lock-on constructor: clears its state and registers it as the lock-on object if none.
 void YS__LOCKON__LOCKON(u32* p) asm("YS__LOCKON__LOCKON");
 void YS__LOCKON__LOCKON(u32* p) {
     p[0] = 0;
@@ -778,6 +786,8 @@ namespace n0019c920 {
 void func_00190128(void*) asm("func_00190128");
 void func_0019ca20(void*) asm("func_0019ca20");
 extern void* ys_lockon_instance asm("ys_lockon_instance");
+// Lock-on reset: clears the mode, target, mark and scan, and registers this as the lock-
+// on object if none.
 void YS__LOCKON__reset(u8* p) asm("YS__LOCKON__reset");
 void YS__LOCKON__reset(u8* p) {
     YS_LOCKON(p)->mode = 0;
@@ -941,6 +951,7 @@ void lockon_release_mark(void*) asm("lockon_release_mark");
 void lockon_release_libra(void*) asm("lockon_release_libra");
 void func_0019d480(void*) asm("func_0019d480");
 void func_00190128(void*) asm("func_00190128");
+// Lock-on: releases the target lock, its mark and its scan display.
 void YS__LOCKON__release(s32* p) asm("YS__LOCKON__release");
 void YS__LOCKON__release(s32* p) {
     if (*p) {
@@ -1168,6 +1179,7 @@ void YS__LOCKON__exec(u8* p) {
 // ---- 0019d228 from src/anon/tiny_auto80_queue.cpp
 namespace n0019d228 {
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
+// Lock-on: ends the lock mark effect if one is shown and forgets it.
 void lockon_release_mark(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z19lockon_release_markjjjjjjjj");
 void lockon_release_mark(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
@@ -1255,6 +1267,7 @@ s32 match_global_entry(s32 a, s32 b) {
 namespace n0019d3b8 {
 u32 dk__GAUGE_ENEMY__damage(...) asm("dk__GAUGE_ENEMY__damage");
 u32 match_global_entry(...) asm("match_global_entry");
+// Lock-on: tells the enemy HP gauge of the target that it took damage.
 void YS__LOCKON__Damage(u32 a0, u32 a1, u32 a2) asm("_Z18YS__LOCKON__Damagejjj");
 void YS__LOCKON__Damage(u32 a0, u32 a1, u32 a2) {
     u32 s0 = a2;
@@ -1272,6 +1285,7 @@ void YS__LOCKON__Damage(u32 a0, u32 a1, u32 a2) {
 namespace n0019d3f8 {
 u32 dk__GAUGE_ENEMY__cure(...) asm("dk__GAUGE_ENEMY__cure");
 u32 match_global_entry(...) asm("match_global_entry");
+// Lock-on: tells the enemy HP gauge of the target that it was healed.
 void YS__LOCKON__Cure(u32 a0, u32 a1, u32 a2) asm("_Z16YS__LOCKON__Curejjj");
 void YS__LOCKON__Cure(u32 a0, u32 a1, u32 a2) {
     u32 s0 = a2;
@@ -1407,6 +1421,8 @@ W260Z* w260_u_call4(int) asm("_Z21YS__COMMAND_ELEM__Getjjjj");
 int w260_is_same(void*, void*) asm("_ZNK2YS6TARGET7is_sameERKS0_");
 void recom_end_effect(W260Ent*) asm("recom_end_effect");
 void recom_set_id(W260Ent*, int) asm("recom_set_id");
+// Reaction command: starts or updates a reaction command entry from its header, ending
+// the old effect when it changed.
 void YS__RECOM__start(W260Ent* e, W260Hdr* h) asm("YS__RECOM__start");
 void YS__RECOM__start(W260Ent* e, W260Hdr* h)
 {
@@ -1555,6 +1571,8 @@ void YS__RECOM__exec(u8* self)
 namespace n0019d9d8 {
 void func_001bc688(void*) asm("func_001bc688");
 void func_00190128(void*) asm("func_00190128");
+// Reaction command release copy: releases the command slot and target and resets its
+// priority.
 void func_0019d9d8(u8* o, u32 a) asm("func_0019d9d8");
 void func_0019d9d8(u8* o, u32 a) {
     *(u32*)o = a;
@@ -1571,6 +1589,7 @@ void func_0019d9d8(u8* o, u32 a) {
 namespace n0019da20 {
 void func_001bc688(void*) asm("func_001bc688");
 void func_00190128(void*) asm("func_00190128");
+// Reaction command: releases the command slot and target and resets its priority.
 void YS__RECOM__release(u8* o, u32 a) asm("YS__RECOM__release");
 void YS__RECOM__release(u8* o, u32 a) {
     *(u32*)o = a;
@@ -1828,6 +1847,8 @@ s32 YS__RC_SEARCHER__get_dist(W1721Self* self, W1721Param* prm, W1721Target* tgt
 namespace n0019e170 {
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
 void YS__RC_SEARCHER__check_obj(u8**, u32) asm("YS__RC_SEARCHER__check_obj");
+// Reaction command search: checks the one fixed target when the owner has one, otherwise
+// checks every object.
 void YS__RC_SEARCHER__check_all_obj(u8** p) asm("YS__RC_SEARCHER__check_all_obj");
 void YS__RC_SEARCHER__check_all_obj(u8** p)
 {

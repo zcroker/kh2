@@ -71,6 +71,7 @@ void func_0023e5d0(void* a0, u32 a1, void* a2) {
 // 0023e660 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023e660 {
 u32 kn__ModelObj__setDefaultTexanm(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z30kn__ModelObj__setDefaultTexanmjjjjjjjj");
+// Menu 3D object: sets the default texture animation of the model in the first slot.
 /*TARGET 0023e660*/
 u32 func_0023e660(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023e660jjjjjjjj");
 u32 func_0023e660(u32 model, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -88,6 +89,7 @@ u32 func_0023e660(u32 model, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 // 0023e690 (was src/tozawa/menu_obj.cpp)
 namespace Tz { // method 0023e690
 u32 YS__OBJDATA__get_kna(...) asm("YS__OBJDATA__get_kna");
+// Menu 3D object: sets the motion (and next motion) of a slot.
 /*TARGET 0023e690*/
 void MenuObj::SetAction(s32 a1, s32 a2, s32 a3) {
     MenuObjLayout* o = (MenuObjLayout*)this;
@@ -275,6 +277,7 @@ void Tz__MenuObj__SetScale(u8* p, s32 i, f32 x, f32 y, f32 z) {
 
 // 0023e958 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023e958 {
+// Menu 3D object: sets the RGB colour of a slot, and the alpha when it is not negative.
 /*TARGET 0023e958*/
 void Tz__MenuObj__SetColor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21Tz__MenuObj__SetColorjjjjjjjj");
 void Tz__MenuObj__SetColor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -291,6 +294,7 @@ void Tz__MenuObj__SetColor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 
 // 0023e990 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0023e990 {
+// Menu 3D object: sets the alpha of the object's slot.
 /*TARGET 0023e990*/
 void menuobj_set_slot_alpha(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22menuobj_set_slot_alphajjjjjjjj");
 void menuobj_set_slot_alpha(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -431,6 +435,7 @@ void Tz__MenuObj__SetSyncPos(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0023ebe0 (was src/anon/tiny_leaf.cpp)
 namespace n0023ebe0 {
+// Menu 3D object: swaps the slots and extra bytes of two objects.
 /*TARGET 0023ebe0*/
 void Tz__MenuObj__SwapObj(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20Tz__MenuObj__SwapObjjjjj");
 void Tz__MenuObj__SwapObj(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -563,6 +568,8 @@ namespace n0023edb0 {
 extern u32 tz_menu_allocator asm("tz_menu_allocator");
 extern u32 D_0035eb8c asm("D_0035eb8c");
 extern u8 D_0035eb84 asm("D_0035eb84");
+// Menu: switches the menu allocator, remembering the old one (or counts nested calls
+// with the same one).
 /*TARGET 0023edb0*/
 void menu_set_allocator(u32 x) asm("menu_set_allocator");
 void menu_set_allocator(u32 x) {
@@ -763,6 +770,7 @@ s32 Layout::getNextNum() { return reinterpret_cast<TzLayout*>(this)->nextNum; }
 // 0023f108 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0023f108 {
 u32 Tz_Layout_setNum(u32, u32, u32, u32) asm("_ZN2Tz6Layout6setNumEii");
+// Menu layout: switches the layout to its queued next number and marks it changed.
 /*TARGET 0023f108*/
 u32 func_0023f108(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f108jjjj");
 u32 func_0023f108(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -794,6 +802,7 @@ u32 Tz__Layout__isChgNext(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0023f168 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023f168 {
 u32 YI__LAYOUT__SetNumber(...) asm("YI__LAYOUT__SetNumber");
+// Menu layout: shows the queued number once and clears the changed flag.
 /*TARGET 0023f168*/
 void Tz__Layout__update(u32 a0) asm("_Z18Tz__Layout__updatej");
 void Tz__Layout__update(u32 a0) {

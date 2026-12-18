@@ -248,6 +248,7 @@ s32 YS__MESSAGE__get_short(u8* p, s32 i) {
     return (s16)(p[i] | p[j] << 8);
 }
 
+// Counts the pages of a message (page break control codes plus one).
 s32 message_count_pages(u8* p) {
     s32 n = 1;
     while (p != 0) {

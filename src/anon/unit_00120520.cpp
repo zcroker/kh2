@@ -411,6 +411,8 @@ struct B120cf0
   U120cf0 mid;
 };
 u32 kn__ModelSKL__setDMATagBuffer(S120cf0 *, B120cf0 *, u32, u32, s32) asm("kn__ModelSKL__setDMATagBuffer");
+// Skeleton model: lays out the DMA tag buffers for the model's bones in the given
+// memory.
 /*TARGET 00120cf0*/
 void kn_modelskl_setup_dma_tag_buffers(S120cf0 *s, B120cf0 *b, u32 base) asm("kn_modelskl_setup_dma_tag_buffers");
 void kn_modelskl_setup_dma_tag_buffers(S120cf0 *s, B120cf0 *b, u32 base)

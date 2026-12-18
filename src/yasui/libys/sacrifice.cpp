@@ -64,6 +64,8 @@ s32 YS__OBJ__is_exist(void*) asm("YS__OBJ__is_exist");
 void* YS__MEMBER__PartToMemberPart(void*) asm("YS__MEMBER__PartToMemberPart");
 extern s32 D_00351f30 asm("D_00351f30");
 extern u32 D_01d49980[] asm("D_01d49980");
+// Starts fading out an ally part for a Drive or Summon (once per player) and records the
+// part so it can come back later.
 void YS__SACRIFICE__StartPart(void* part, f32 fade_time) asm("_Z24YS__SACRIFICE__StartPartPvf");
 void YS__SACRIFICE__StartPart(void* part, f32 fade_time) {
     YsObj* player = (YsObj*)func_0017e668();
@@ -96,6 +98,7 @@ void YS__SACRIFICE__StartForm(void* p) {
 
 // ---- 001c98f0 from src/anon/auto80_199_queue.cpp
 namespace n001c98f0 {
+// Starts the Drive or Summon fade-out for both allies that are present.
 void YS__SACRIFICE__start_for_friends(f32 fade_time) asm("_Z32YS__SACRIFICE__start_for_friendsf");
 void YS__SACRIFICE__start_for_friends(f32 fade_time) {
     s32 friend_idx = 0;
@@ -112,6 +115,7 @@ void YS__SACRIFICE__start_for_friends(f32 fade_time) {
 // ---- 001c9958 from src/anon/batch_w30.cpp
 namespace n001c9958 {
 static inline bool in_1_6(s32 a) { return a != 0 && a < 7; }
+// Returns whether a Drive form `a` is allowed with value `b` (forms 1-6 only).
 u8 YS__SACRIFICE__CheckForm(s32 a, s32 b) asm("YS__SACRIFICE__CheckForm");
 u8 YS__SACRIFICE__CheckForm(s32 a, s32 b) {                     
     if (!in_1_6(a)) return 0;
@@ -161,6 +165,8 @@ s32 YS__MISSION__info_flag_bit13(void) asm("YS__MISSION__info_flag_bit13");
 u32 func_0017df58(s32) asm("func_0017df58");
 s32 YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 s32 func_0017e3b8(u32) asm("func_0017e3b8");
+// Returns 1 if a Summon may start: always in missions with flag bit 13, otherwise only
+// when both allies are present and able to leave.
 s32 YS__SACRIFICE__CanSummon(void) asm("YS__SACRIFICE__CanSummon");
 s32 YS__SACRIFICE__CanSummon(void) {
     if (YS__MISSION__info_flag_bit13()) return 1;

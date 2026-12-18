@@ -343,6 +343,8 @@ extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
+// Particle program: adds the change passed in for this part to its vector; skipped while
+// effects are paused.
 void func_001e90d8(PObj* o, M* m, PDesc* d) asm("func_001e90d8");
 void func_001e90d8(PObj* o, M* m, PDesc* d)
 {
@@ -368,6 +370,8 @@ extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
+// Particle program: adds the velocity (plus the change passed in for this part) to the
+// position; skipped while effects are paused.
 void func_001e9188(PObj* o, M* m, PDesc* d) asm("func_001e9188");
 void func_001e9188(PObj* o, M* m, PDesc* d)
 {
@@ -393,6 +397,8 @@ extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
+// Particle program: adds the velocity (plus the change passed in for this part) to the
+// position; skipped while effects are paused.
 void func_001e9278(PObj* o, M* m, PDesc* d) asm("func_001e9278");
 void func_001e9278(PObj* o, M* m, PDesc* d)
 {
@@ -419,6 +425,8 @@ extern "C" PMng* ppp_part_mng;
 struct V { s32 x; s32 y; s32 z; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
+// Particle program: adds the change passed in for this part to its vector; skipped while
+// effects are paused.
 void func_001e9368(PObj* o, M* m, PDesc* d) asm("func_001e9368");
 void func_001e9368(PObj* o, M* m, PDesc* d)
 {
@@ -446,6 +454,8 @@ extern "C" PMng* ppp_part_mng;
 struct V { s32 x; s32 y; s32 z; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
+// Particle program: adds the velocity (plus the change passed in for this part) to the
+// position; skipped while effects are paused.
 void func_001e9410(PObj* o, M* m, PDesc* d) asm("func_001e9410");
 void func_001e9410(PObj* o, M* m, PDesc* d)
 {
@@ -473,6 +483,8 @@ extern "C" PMng* ppp_part_mng;
 struct V { s32 x; s32 y; s32 z; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
+// Particle program: adds the velocity (plus the change passed in for this part) to the
+// position; skipped while effects are paused.
 void func_001e94f8(PObj* o, M* m, PDesc* d) asm("func_001e94f8");
 void func_001e94f8(PObj* o, M* m, PDesc* d)
 {
@@ -499,6 +511,8 @@ extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
+// Particle program: adds the change passed in for this part to its vector; skipped while
+// effects are paused.
 void func_001e95e0(PObj* o, M* m, PDesc* d) asm("func_001e95e0");
 void func_001e95e0(PObj* o, M* m, PDesc* d)
 {
@@ -524,6 +538,8 @@ extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
+// Particle program: adds the velocity (plus the change passed in for this part) to the
+// position; skipped while effects are paused.
 void func_001e9690(PObj* o, M* m, PDesc* d) asm("func_001e9690");
 void func_001e9690(PObj* o, M* m, PDesc* d)
 {
@@ -549,6 +565,8 @@ extern "C" s32 ppp_stop;
 extern "C" PMng* ppp_part_mng;
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
+// Particle program: adds the velocity (plus the change passed in for this part) to the
+// position; skipped while effects are paused.
 void func_001e9780(PObj* o, M* m, PDesc* d) asm("func_001e9780");
 void func_001e9780(PObj* o, M* m, PDesc* d)
 {
@@ -618,6 +636,8 @@ extern "C" PMng* ppp_part_mng;
 struct V { u16 x; u16 y; u16 z; u16 w; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
+// Particle program: adds the velocity (plus the change passed in for this part) to the
+// position; skipped while effects are paused.
 void func_001e9a18(PObj* o, M* m, PDesc* d) asm("func_001e9a18");
 void func_001e9a18(PObj* o, M* m, PDesc* d)
 {
@@ -645,6 +665,8 @@ extern "C" PMng* ppp_part_mng;
 struct V { u16 x; u16 y; u16 z; u16 w; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; V d; };
+// Particle program: adds the velocity (plus the change passed in for this part) to the
+// position; skipped while effects are paused.
 void func_001e9b20(PObj* o, M* m, PDesc* d) asm("func_001e9b20");
 void func_001e9b20(PObj* o, M* m, PDesc* d)
 {
@@ -1017,6 +1039,8 @@ extern "C" PMng* ppp_part_mng;
 struct V { f32 x, v, a; };
 struct PP { u8 pad[160]; V v; };
 struct M { s32 id; s32 pad[2]; f32 x, v, a; };
+// Particle program: moves a value by its speed and acceleration, adding the values
+// passed in for this part; skipped while effects are paused.
 void func_001ea6c0(PObj* o, M* m, PDesc* d) asm("func_001ea6c0");
 void func_001ea6c0(PObj* o, M* m, PDesc* d)
 {
@@ -1367,6 +1391,7 @@ void pppMatrixScl(u8* base, u32, H1eaf50* h)
 namespace n001eb000 {
 extern u32 ppp_cur_pobj asm("ppp_cur_pobj");
 u32 sceVu0ApplyMatrix(u32, u32, u32, u32) asm("_Z17sceVu0ApplyMatrixjjjj");
+// Particle program: applies the owner's matrix to the part's position.
 /*TARGET 001eb000*/
 u32 pppParMatrix(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z12pppParMatrixjjjj");
 u32 pppParMatrix(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1444,6 +1469,7 @@ void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern PppPObj* ppp_cur_pobj asm("ppp_cur_pobj");
+// Particle program: scales the part matrix on Y by the part height, capped at a limit.
 /*TARGET 001eb140*/
 void pppChrSclYMatrix(void*, f32* v) asm("pppChrSclYMatrix");
 void pppChrSclYMatrix(void*, f32* v) {
@@ -1600,6 +1626,8 @@ void sceVu0MulMatrix(u8*, u8*, u8*) asm("sceVu0MulMatrix");
 void sceVu0ApplyMatrix(u8*, u8*, u8*) asm("sceVu0ApplyMatrix");
 union GPV { u8* p; V4 v; PppPObj* o; };
 extern GPV D_01d9e6e8u asm("ppp_cur_pobj");
+// Particle program: scales the part matrix by the part scale (wood model variant) and
+// draws it.
 /*TARGET 001eb460*/
 void pppDrawMatrixWood(void) asm("pppDrawMatrixWood");
 void pppDrawMatrixWood(void)

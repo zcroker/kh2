@@ -164,6 +164,7 @@ s32 func_001ccaa0(ObjH* effect) {
     s32 (*move)(ObjH*) = YS__PRIZEEFFECT__phase_ca_vacuum;
     return move(effect);
 }
+// Prize vacuum: gives the prize a random velocity and switches it to the pull-in phase.
 void YS__PRIZEEFFECT__vacuum_ca(u8* prizeEffect, u32 owner) {
     *(u32*)&((YsPrizeEffect*)prizeEffect)->phase = (u32)func_001ccaa0;
     *(u32*)&((YsPrizeEffect*)prizeEffect)->owner = owner;
@@ -191,6 +192,7 @@ s32 YS__PRIZEEFFECT__phase_ca_vacuum(ObjH* effect) {
 }  // namespace pac0
 
 extern "C" {
+// Returns how many prizes the CA prize holder has out, or 0.
 u32 GetAppearNum(void) asm("_ZN2YS8PRIZE_CA12GetAppearNumEv");
 u32 GetAppearNum(void) {
     u8* prizeHolder = ys_prize_ca_instance;
@@ -277,6 +279,7 @@ void YS__PRIZE_TT__dtor_delete(void* p) {
 
 extern u8 D_0036e278[][16];
 u8* prize_appear_scattered(void*, void*, void*);
+// Prize TT: scatters `n` prizes and flags them.
 void YS__PRIZE_TT__Scatter(void* a0, s32 a1, s32 n) {
     if (ys_prize_tt_effect) {
         s32 i;

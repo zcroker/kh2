@@ -184,6 +184,7 @@ void dk__TREASURE_BOX_INFO__update(u8* p)
 namespace n00137840 {
 void dk__TREASURE_INFO_BASE__init(...) asm("dk__TREASURE_INFO_BASE__init");
 u32 func_0023aa98(...) asm("func_0023aa98");
+// Treasure box info HUD: sets it up and picks its mode from the sequence.
 void dk_treasure_box_info_init(u32 a0, u32 a1) asm("_Z25dk_treasure_box_info_initjj");
 void dk_treasure_box_info_init(u32 a0, u32 a1) {
     u32 treasureObj = a0;
@@ -344,6 +345,7 @@ void func_00137b88(u8* p) {
 // ---- 00137c50 from src/anon/batch_w14.cpp
 namespace n00137c50 {
 void func_001391c8(void*, s32, s32) asm("func_001391c8");
+// Treasure info HUD manager setup: clears its prize list and creates its 2D object.
 void dk__TREASURE_INFO__create(u8* p) asm("dk__TREASURE_INFO__create");
 void dk__TREASURE_INFO__create(u8* p) {
     ((TreasureInfoMgr*)p)->prize_tail = 0;
@@ -503,6 +505,7 @@ void dk_treasure_info_create_manager(void) {
 namespace n001380e8 {
 void dk__TREASURE_INFO__exit(void) asm("_Z23dk__TREASURE_INFO__exitv");
 extern u32 D_00347d64_380e8 asm("dk_treasure_info_manager");
+// Treasure info HUD: destroys it if it exists.
 void dk__TREASURE_INFO__exit(void) {
     u32 t7 = D_00347d64_380e8;
     if (t7 != 0u) {

@@ -272,6 +272,7 @@ u32 Pause::isExistFade() {
 // 00258c48 (was src/tozawa/cmenu_pause.cpp)
 namespace Tz { // method 00258c48
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
+// Pause menu: returns true while the fade sprite is in its loop sequence.
 /*TARGET 00258c48*/
 u32 Pause::isLoopFade() {
     u32 r4 = *(u32*)((u32)&pause_fade_sprite);
@@ -492,6 +493,7 @@ void func_00259020(
 
 // 002590b0 (was src/anon/auto80_199_queue.cpp)
 namespace n002590b0 {
+// Save menu: creates a message layout with the current message and sets its draw flags.
 /*TARGET 002590b0*/
 void func_002590b0(u32 a0) asm("_Z13func_002590b0j");
 void func_002590b0(u32 a0) {
@@ -3488,6 +3490,7 @@ s32 func_0028d6e8(u32) asm("func_0028d6e8");
 void Tz__LightCur__setParent(u32, u32) asm("Tz__LightCur__setParent");
 void cmsave_update_help_mess(void) asm("cmsave_update_help_mess");
 extern u32 cm_sl_light_cur asm("cm_sl_light_cur");
+// Save menu: updates the slot list cursor and the message of the selected slot.
 /*TARGET 0025d3c8*/
 void cmsave_update_list_cursor(u32 a0, s32 a1, u32 a2) asm("cmsave_update_list_cursor");
 void cmsave_update_list_cursor(u32 a0, s32 a1, u32 a2) {

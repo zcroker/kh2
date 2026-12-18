@@ -621,6 +621,8 @@ void YS__OBJ___OVR_pre_exec(W1637Obj2* o)
 namespace n0016a950 {
 u32 YS__VM__exec(...) asm("YS__VM__exec");
 u32 YS__ACT__exec(...) asm("YS__ACT__exec");
+// Runs one step of an object's script VM; when the script yields it runs the object's
+// action.
 /*TARGET 0016a950*/
 void YS__OBJ__exec_vm(u32 objArg) asm("_Z16YS__OBJ__exec_vmj");
 void YS__OBJ__exec_vm(u32 objArg) {
@@ -776,6 +778,7 @@ namespace n0016ac80 {
 
 void* func_0016abf8(u32, u32, u32, u32) asm("func_0016abf8");
 void* func_001dc5f8(void*) asm("func_001dc5f8");
+// Starts an effect on an object and sets its position from `src`.
 /*TARGET 0016ac80*/
 void* YS__OBJ__start_effect_at(u32 a, u32 b, void* src, u32 c, u32 d) asm("YS__OBJ__start_effect_at");
 void* YS__OBJ__start_effect_at(u32 a, u32 b, void* src, u32 c, u32 d) {
@@ -913,6 +916,7 @@ f32 func_0016ae58(u8* objArg, f32 dirArg) {
 // 0016aeb8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0016aeb8 {
 f32 func_0016ae58(u32) asm("_Z13func_0016ae58j");
+// Updates an object's wish direction and clears its turn flag.
 /*TARGET 0016aeb8*/
 void func_0016aeb8(u32 objArg) asm("_Z13func_0016aeb8j");
 void func_0016aeb8(u32 objArg) {
@@ -981,6 +985,7 @@ W1545V4 YS__OBJ__get_dir(W1545OK* o) {  // obj_get_rotation
 namespace n0016afe0 {
 u32 YS__OBJ__get_dir(...) asm("YS__OBJ__get_dir");
 f32 func_002f8ad0(f32, f32) asm("_Z13func_002f8ad0ff");
+// Passes an object's direction to the 3D sound listener (probably).
 /*TARGET 0016afe0*/
 void func_0016afe0(u32 obj) asm("_Z13func_0016afe0j");
 void func_0016afe0(u32 obj) {
@@ -1332,6 +1337,7 @@ namespace n0016b740 {
 extern u32 ys_player asm("ys_player");
 u32 func_0016e920(u32) asm("func_0016e920");
 u8* YS__OBJ__Each(u8*) asm("YS__OBJ__Each");
+// Returns the first object made from the given object entry id (566 is the player).
 /*TARGET 0016b740*/
 u32 YS__OBJ__SearchByEntry(u32 id) asm("YS__OBJ__SearchByEntry");
 u32 YS__OBJ__SearchByEntry(u32 id) {
@@ -1957,6 +1963,7 @@ u32 YS__OBJ__search_collision(u32, s32, s32) asm("YS__OBJ__search_collision");
 Vr YS__OBJ__get_target_pos(u32) asm("YS__OBJ__get_target_pos");
 struct Lookup32 { u32 a, b, c, d; Vr v; Lookup32() { d = 0; } };
 void YS__COLLISION__set(Lookup32*, u32, u32) asm("YS__COLLISION__set");
+// Returns the aim position of an object (its aim collision, or its target position).
 /*TARGET 0016c2b0*/
 Vr ys_obj_get_aim_pos(u32 a) asm("ys_obj_get_aim_pos");
 Vr ys_obj_get_aim_pos(u32 a) {

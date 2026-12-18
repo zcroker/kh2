@@ -217,6 +217,7 @@ extern "C" u8 YS__DAMAGE__is_killboss(DamageRec* d) {
 
 namespace YS {
 
+// Damage: returns 1 for normal damage kinds (not special reactions).
 s32 DAMAGE::is_normal() const {
     switch (((const DamageRec*)this)->type) {
     case 0: case 1: case 3: case 4: case 6: case 7: case 15: case 16:
@@ -266,6 +267,8 @@ f32 YS__DAMAGE__get_hitback(DamageRec* self) {
     return r;
 }
 
+// Damage: returns the blow-away distance and height (from the damage data for reaction
+// type 4).
 void YS__DAMAGE__get_blow(DamageRec* d, f32* x, f32* y) {
     *x = ys_pref_player->blow_x;
     *y = ys_pref_player->blow_y;
@@ -311,6 +314,7 @@ extern "C" void YS__DAMAGE__set_dir(DamageRec* o) {
 
 namespace YS {
 
+// Damage: returns 1 if the attacker is the player.
 u32 DAMAGE::is_player_attack() const {
     u32 o = ((const DamageRec*)this)->owner;
     u32 r = 0;

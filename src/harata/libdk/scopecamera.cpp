@@ -74,6 +74,8 @@ void dk__ScopeCamera__update(C8708* o) {
     o->p0 = D_0034a9a0;
 }
 
+// Scope camera start: switches to first-person scope mode on the target at an eye
+// height.
 void dk__ScopeCamera__start(u8* obj, f32 f) {
     dk__ObjCamera__cancelSubjective(30.0f);
     ((dk::ObjCameraLayout*)func_00140df0())->cam_mode = 7;

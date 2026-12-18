@@ -142,6 +142,8 @@ struct Vq {
 // 002e3b88: moved to src/anon/unit_002e2f08.cpp
 
 void Ts__TARGET_SEARCHER__operator_call(u32, u32, const Vq&, const Vq&, s32, s32, s32) asm("Ts__TARGET_SEARCHER__operator_call");
+// Script built-in: runs the target searcher with the given centre, direction and
+// options.
 /*TARGET 002e7c18*/
 void Ts__trap_target_seracher_search(u32* o) asm("Ts__trap_target_seracher_search");
 void Ts__trap_target_seracher_search(u32* o) {
@@ -752,6 +754,7 @@ void YS__ACT__child_push(u32, u32) asm("YS__ACT__child_push");
 void gap_002e84e0(u32* v) asm("gap_002e84e0");
 void gap_002e84e0(u32* v) { YS__ACT__child_push((u32)((TsTrapRef*)v[0])->obj->act_300, v[1]); }
 u32 YS__BGHIT__check_line(u32, QV*, QV*, u32) asm("YS__BGHIT__check_line");
+// Script built-in: tests a line against the map.
 void gap_002e8508(u32* v) asm("gap_002e8508");
 void gap_002e8508(u32* v) {
     QV a;
@@ -768,6 +771,7 @@ void gap_002e8508(u32* v) {
 namespace n002e8578 {
 void func_001d3698(void*, u32) asm("func_001d3698");
 extern u8 D_01e2bf80[] asm("D_01e2bf80");
+// Script built-in: gets the normal of the last map hit.
 /*TARGET 002e8578*/
 void Ts__trap_bghit_get_normal(u8* p) asm("Ts__trap_bghit_get_normal");
 void Ts__trap_bghit_get_normal(u8* p) {
@@ -898,6 +902,7 @@ struct NoTail { ~NoTail() {} };
 u32 func_00190140(u8*) asm("func_00190140");
 u32 func_00176fb0(u8*, u32) asm("func_00176fb0");
 void YS__PARTY__partyattack(u8*, u32, u8*) asm("YS__PARTY__partyattack");
+// Script built-in: makes a party member start a party attack on its lock-on target.
 /*TARGET 002e8770*/
 void Ts__trap_obj_party_attack(u8** a) asm("Ts__trap_obj_party_attack");
 void Ts__trap_obj_party_attack(u8** a) {

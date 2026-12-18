@@ -95,6 +95,8 @@ s32 YS__STATUS__CheckBattleMode(void);
 void YS__STATUS__CheckEnemy(void);
 void YS__STATUS__update_battle_mode(void) asm("_Z30YS__STATUS__update_battle_modev");
 
+// Status reset: clears the status flags and sets the default battle hold time and
+// ratios.
 void YS__STATUS__Reset(void) {
     ys_status_flags.bits = 0;
     YS__STATUS__Init(0);
@@ -134,6 +136,7 @@ void YS__STATUS__update_battle_mode(void) {
     if (ys_status_mode == 0) func_001a3710();
 }
 
+// Returns 1 if the game should be in battle mode (forced, flag set, or an ally casting).
 s32 YS__STATUS__CheckBattleMode(void) {
     if (!YS__OBJ__is_exist(ys_player)) {
         ys_status_mode_switch_delay = 0;
@@ -224,6 +227,8 @@ void STATUS::SetPrizeRatio(f32 value) { ys_status_prize_ratio = value; }
 
 extern "C" {
 
+// Returns the prize drop ratio: the base value plus each party member's bonus from their
+// stat sheet.
 f32 func_00191b70() {
     s32 i = 0;
     f32 s = ys_status_prize_ratio;

@@ -142,6 +142,7 @@ namespace f3 {
 u32 YS__BTLOBJ___OVR__destroy(u32, u32, u32, u32) asm("YS__BTLOBJ___OVR__destroy");
 extern u8 friend_table asm("friend_table");
 
+// Ally destroy: clears its slot in the ally table and runs the base destroy.
 u32 YS__FRIEND___OVR__destroy(u32 self, u32 a1, u32 a2, u32 a3) {
     u32 r4 = self, r5 = a1, r6 = a2, r7 = a3, slot_entry, table;
     table = (u32)&friend_table;
@@ -160,6 +161,7 @@ void func_0017de70(u8*) asm("func_0017de70");
 void func_001dc818(void*) asm("func_001dc818");
 void YS__PARTY___OVR_leave_req(u8*) asm("YS__PARTY___OVR_leave_req");
 
+// Ally leaves: clears its HUD gauge, ends its effect and makes the leave request.
 void func_0017dc38(u8* o) asm("func_0017dc38");
 void func_0017dc38(u8* o) {
     gauge_global_clear_obj(YS_FRIEND(o)->slot + 1);
@@ -386,6 +388,8 @@ s32 func_0017df70(void) asm("func_0017df70");
 u8* func_0016e920(s32) asm("func_0016e920");
 u32 YS__OBJENTRY__GetCacheBuffStatus(s32, u8*) asm("YS__OBJENTRY__GetCacheBuffStatus");
 
+// Returns the menu entry id of the ally, or 0 when it is a part-8 entry whose files have
+// not finished loading.
 s32 YS__FRIEND__GetMenuEntryId(void) {
     s32 entry_id = func_0017df70();
     if (entry_id) {
@@ -684,6 +688,7 @@ namespace f17 {
 typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 YS__FRIEND__can_sacrifice_leave(...) asm("YS__FRIEND__can_sacrifice_leave");
 
+// Returns 1 if this ally may leave for a Drive or Summon and is not already dead.
 u32 func_0017e310(u32 obj) {
     u32 self = obj;
     u32 can_leave = 0u;

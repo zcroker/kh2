@@ -867,6 +867,7 @@ s32 cmtop_part_exists(s32) asm("cmtop_part_exists");
 u8* func_00256b68(s32) asm("func_00256b68");
 u32 func_00287dc0(void) asm("func_00287dc0");
 void Tz__MenuObj__DestroyObj(u32) asm("Tz__MenuObj__DestroyObj");
+// Top pause menu: fades out the top part and its 3D model when leaving.
 /*TARGET 00254e60*/
 void func_00254e60(void) asm("func_00254e60");
 void func_00254e60(void)
@@ -1800,6 +1801,7 @@ extern u32 camp_menu_lay_unit_image asm("camp_menu_lay_unit_image");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 // record884_type_index
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// Top pause menu: creates the shortcut info text sprite if it is not shown yet.
 /*TARGET 00256bb0*/
 void CmTop_CreateShortCutInfo(dk::Sprite* sprite) asm("_ZN2Tz5CmTop18CreateShortCutInfoEPN2dk6SpriteE");
 void CmTop_CreateShortCutInfo(dk::Sprite* sprite) {
@@ -2212,6 +2214,7 @@ extern u32 camp_menu_lay asm("camp_menu_lay");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_0028d980(u32, u32, u32, u32, u32, s32, s32, u32, u32) asm("func_0028d980");
 void func_00139620(u32) asm("func_00139620");
+// Top pause menu: creates the warning window with one of two messages.
 /*TARGET 00257388*/
 void Tz__CmTop__SetupWarningWin(u32 a0, s32 a1) asm("Tz__CmTop__SetupWarningWin");
 void Tz__CmTop__SetupWarningWin(u32 a0, s32 a1) {
@@ -2295,6 +2298,7 @@ extern u32 cm_top_seq asm("cm_top_seq");
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 func_0028acc8(...) asm("func_0028acc8");
 void func_0028abe0(...) asm("func_0028abe0");
+// Top pause menu: closes the warning window and its confirm list.
 /*TARGET 002575a8*/
 void CmTop_LeaveWarningWin() asm("_ZN2Tz5CmTop15LeaveWarningWinEv");
 void CmTop_LeaveWarningWin() {

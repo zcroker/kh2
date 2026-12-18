@@ -243,6 +243,8 @@ struct W1830Obj2 { u8 p0[0x20]; W1830QW v20; u8 p30[0xf0 - 0x30]; W1830Prm* prm;
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 W1830QW YS__OBJ__get_dir(void*) asm("YS__OBJ__get_dir");
 f32 YS__ACTION_GLIDEHOVER__calc_movement_y(void*, W1830Obj2*) asm("YS__ACTION_GLIDEHOVER__calc_movement_y");
+// Glide action: works out the glide movement for this frame (forward speed blend plus
+// the hover height).
 W1830QW YS__ACTION_GLIDE__calc_movement(void* a1, W1830Obj2* o) asm("YS__ACTION_GLIDE__calc_movement");
 W1830QW YS__ACTION_GLIDE__calc_movement(void* a1, W1830Obj2* o) {
     f32 k = o->prm->f30;

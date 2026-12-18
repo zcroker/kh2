@@ -308,6 +308,7 @@ struct Vec4 {
 
 // --- 002d4a30
 void func_0016aef0(u8*, f32*) asm("func_0016aef0");
+// Oarashi player: faces it forward and moves it to a position at its fixed depth.
 /*TARGET 002d4a30*/
 void func_002d4a30(u8* p, Vec4* v) asm("func_002d4a30");
 void func_002d4a30(u8* p, Vec4* v) {
@@ -790,6 +791,8 @@ void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
         if (((MGOPlayer*)o)->field_c18) { f32 z = 0.0f; \
             YS__MOTION__start_2(((MGOPlayer*)((MGOPlayer*)o)->field_c18)->motion, 151, z, z); \
             func_0017f5e0(((MGOPlayer*)((MGOPlayer*)o)->field_c18)->motion, 0, 0, z, z); }
+// Oarashi player attack: when moving to attack, sets a facing direction from the turn if
+// it has none.
 /*TARGET 002d54a8*/
 void Ti__MGOarashiPlayer___OVR_attack(u8* o) asm("Ti__MGOarashiPlayer___OVR_attack");
 void Ti__MGOarashiPlayer___OVR_attack(u8* o) {
@@ -893,6 +896,8 @@ static inline f32 vlen(const Vq& a) {
 u8* func_0016bc20p(u32, s32, s32) asm("YS__OBJ__search_collision");
 Vq* func_0016c028v(u32) asm("YS__OBJ__get_pos");
 struct CollV { u8 p0[16]; s16 f_10; };
+// Oarashi minigame: returns 1 if the player is within the contact radius of the Piglet
+// object.
 /*TARGET 002d56a0*/
 s32 Ti__MGOarashiPlayer__is_contact_piglet_ready(u8* p) asm("Ti__MGOarashiPlayer__is_contact_piglet_ready");
 s32 Ti__MGOarashiPlayer__is_contact_piglet_ready(u8* p) {
@@ -979,6 +984,8 @@ struct V {
 extern u8* ti_mini_game_current asm("ti_mini_game_current");
 u32 func_001c0cd8(u8*) asm("func_001c0cd8");
 u8* config(u8*) asm("_ZN2Ti9MGOarashi6configEv");
+// Oarashi minigame: returns true if the point is within the player's reach (a different
+// reach when holding an object).
 bool func_002d5890(u8* o, const V& p) asm("func_002d5890");
 bool func_002d5890(u8* o, const V& p)
 {

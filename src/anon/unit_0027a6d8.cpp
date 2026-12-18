@@ -291,6 +291,7 @@ extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 struct E6 { s16 a; s16 b; s16 c; };
 extern E6 D_00373e30[] asm("D_00373e30");
+// Ability menu: fades out the ability list, its scroll bar and list cursor.
 /*TARGET 0027ac38*/
 void Tz__CmAbility__FadeOutAbilityList(void) asm("Tz__CmAbility__FadeOutAbilityList");
 void Tz__CmAbility__FadeOutAbilityList(void) {
@@ -1325,6 +1326,7 @@ void Tz__CmConfig__Init(void) { cm_config_work = (u32)func_001063f0(10, func_001
 // 0027c508 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0027c508 {
 u32 func_00106450(...) asm("func_00106450");
+// Config menu exit: frees its work memory.
 /*TARGET 0027c508*/
 void Tz__CmConfig__Exit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18Tz__CmConfig__Exitjjjjjjjj");
 void Tz__CmConfig__Exit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // release_global_slots

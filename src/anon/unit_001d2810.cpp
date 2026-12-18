@@ -72,6 +72,8 @@ namespace n001d2890 {
 extern u8 ys_prize_tr_instance asm("ys_prize_tr_instance");
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 ys_prize_tr_vtable asm("ys_prize_tr_vtable");
+// Prize manager (TR) destructor (base): clears the instance pointer and runs the base
+// destructor.
 u32 YS__PRIZE_TR__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YS__PRIZE_TR__dtor_basejjjj");
 u32 YS__PRIZE_TR__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
@@ -89,6 +91,8 @@ namespace n001d28c0 {
 extern u8 ys_prize_tr_instance asm("ys_prize_tr_instance");
 u32 func_001a4e30(u32, u32, u32, u32) asm("_Z13func_001a4e30jjjj");
 extern u8 ys_prize_tr_vtable asm("ys_prize_tr_vtable");
+// Prize manager (TR) destructor: clears the instance pointer and runs the base
+// destructor.
 u32 YS__PRIZE_TR__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18YS__PRIZE_TR__dtorjjjj");
 u32 YS__PRIZE_TR__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14;
@@ -261,6 +265,8 @@ struct Obj1d2 { u8 p0[12]; u8* f12; u8 pp[12]; f32 f28; QW1d2 v32; u8 p1[340 - 4
 extern Cfg* ys_pref_player asm("ys_pref_player");
 QW1d2 v2e68(void*, Obj1d2*) asm("YS__ACTION_LM_DOLPHIN__GetNearVector");
 f32 lerp_param_clamped(void*, f32) asm("lerp_param_clamped");
+// Sets a homing velocity toward a target and a travel time clamped by the player
+// settings.
 void func_001d2bb0(void* a0, Obj1d2* o) asm("func_001d2bb0");
 void func_001d2bb0(void* a0, Obj1d2* o) {
     Cfg* c = ys_pref_player;

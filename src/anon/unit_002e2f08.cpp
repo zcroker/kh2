@@ -211,6 +211,7 @@ extern "C" Ent32* lookup_entry_by_half(u8* p, u32 key, u32 id) {
 
 // ---- 2e32c0
 struct Hd2e32c0 { u8 c0; u8 c1; u16 n; u32 it[1]; };
+// Finds the header with the given two codes in a sequence file, or 0.
 Hd2e32c0* find_2e32c0(u8* p, u32 c0, u32 c1) {
     s32 n = ((TiSeqFileHdr*)p)->count;
     if (!n) return 0;
@@ -389,6 +390,7 @@ extern "C" void Ti__trap_get_path_dir_r(BD_VALUE* bd) {
 
 namespace Ti {
 
+// Script built-in: sets the path of a trap object toward its position.
 void trap_set_path_way(BD_VALUE* bd) {
     u8* o = TOBJ(bd);
     if (PATH(o)) {

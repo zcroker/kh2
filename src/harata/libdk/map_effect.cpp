@@ -80,6 +80,7 @@ void func_0015f340(void)
     }
 }
 
+// Shows all map groups and the sky again, and restarts their map effects.
 void func_0015f3e8(void)
 {
     dk__Octree__releaseHideSky();
@@ -91,6 +92,7 @@ void func_0015f3e8(void)
     }
 }
 
+// Hides all map groups and the sky, and stops their map effects.
 void dk__Map__hideAll(void)
 {
     dk__Octree__forceHideSky();

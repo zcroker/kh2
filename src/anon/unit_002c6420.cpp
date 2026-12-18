@@ -126,6 +126,8 @@ static inline f32 VNormalize(V4* d, V4* s)
                  : "=f"(r) : "r"(d), "r"(s) : "$8", "memory");
     return r;
 }
+// Returns a step from `a` toward `b` with speed proportional to the distance, capped at
+// a limit.
 V4* vec3_toward_clamped_speed(V4* out, u32, V4* a, V4* b, f32 k, f32 lim) asm("vec3_toward_clamped_speed");
 V4* vec3_toward_clamped_speed(V4* out, u32, V4* a, V4* b, f32 k, f32 lim)
 {
@@ -336,6 +338,7 @@ u32 func_001050d8(...) asm("func_001050d8");
 u32 func_002c6218() asm("func_002c6218");
 u32 worldmap__CameraManager__append(...) asm("worldmap__CameraManager__append");
 void worldmap__ObjCamera__ctor_2(u32, u32, u32) asm("worldmap__ObjCamera__ctor_2");
+// Creates a world map camera target object and adds it to the world map camera manager.
 void worldmap__ObjCamera__create(u32 a0, u32 a1) asm("worldmap__ObjCamera__create");
 void worldmap__ObjCamera__create(u32 a0, u32 a1) {
     u32 s1 = a0;

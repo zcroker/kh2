@@ -176,6 +176,8 @@ void dk__BGSE__playBackGroundSe(void) {
 
 s32 dk__BGSE__getBackGroundSeBank(void) { return dk_bgse_back_ground_se_bank; }
 
+// Area sound effect init: resets the bank ids, field data and loaded info, and turns
+// area sounds off.
 void dk__BGSE__init(void) {
     dk__BGSE__resetBankIds();
     dk__BGSE__fieldInit();

@@ -101,6 +101,7 @@ namespace n002247e8 {
 extern s32 sa_event_frame asm("sa_event_frame");
 extern s32 sa_musical_success_frame asm("sa_musical_success_frame");
 extern s32 sa_musical_success_rest asm("sa_musical_success_rest");
+// Musical (Atlantica): counts a missed note once per frame, up to 5.
 /*TARGET 002247e8*/
 void sa__MUSICAL__setSuccessNg(void) asm("sa__MUSICAL__setSuccessNg");
 void sa__MUSICAL__setSuccessNg(void) {
@@ -179,6 +180,7 @@ u32 musical_max_combo_ptr(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00224890 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00224890 {
+// Musical (Atlantica): records a new max combo; returns 1 if it went up.
 /*TARGET 00224890*/
 s32 musical_update_max_combo() asm("_Z24musical_update_max_combov");
 s32 musical_update_max_combo() {
@@ -497,6 +499,8 @@ extern "C" u32 TASK__kill(...) asm("TASK__kill");
 // 0x0019ac30: definition moved into src/anon/unit_00199688.cpp
 
 extern "C" u32 YS__SIGNAL__Call(...) asm("YS__SIGNAL__Call");
+// Musical (Atlantica) task: signals success (18) or failure (99) from the result flag,
+// then kills itself.
 /*TARGET 00224b88*/
 void func_00224b88(u32 a0) asm("_Z13func_00224b88j");
 void func_00224b88(u32 a0) {
@@ -659,6 +663,8 @@ u32 func_00224e90(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00224ea0 (was src/anon/auto80_199_queue.cpp)
 namespace n00224ea0 {
+// Cutscene command: sets the jump mode for a musical (Atlantica) scene from the pending
+// combo value.
 /*TARGET 00224ea0*/
 void sa__EVENT__set_bin_musical_scene(u32 a0) asm("_Z32sa__EVENT__set_bin_musical_scenej");
 void sa__EVENT__set_bin_musical_scene(u32 evCmd) {
@@ -1243,6 +1249,8 @@ u32 func_00225a30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 00225a68 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00225a68 {
 u32 func_00225a30(...) asm("func_00225a30");
+// Cutscene: returns true when the cache is ready and the frame has reached the flush
+// point.
 /*TARGET 00225a68*/
 s32 sa__EVENT__is_waiting_cache_flush() asm("_Z33sa__EVENT__is_waiting_cache_flushv");
 s32 sa__EVENT__is_waiting_cache_flush() {
@@ -2468,6 +2476,7 @@ void sa__EVENT__Init(void)
 namespace n00227078 {
 extern u8* sa_event_read_wk asm("sa_event_read_wk");
 void event_read_wk_free(u8*) asm("event_read_wk_free");
+// Cutscene: frees every read buffer that has finished loading.
 /*TARGET 00227078*/
 void read_wk_free_all_state2(void) asm("read_wk_free_all_state2");
 void read_wk_free_all_state2(void) {
@@ -2779,6 +2788,7 @@ void sa__EVENT__event_ctrl(void* th) {
 namespace n00227818 {
 u32 func_001688c8(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001688c8jjjjjjjj");
 u32 func_00227818(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00227818jjjjjjjj");
+// Cutscene read: gets a file's size (at least 2048) and rounds it up to whole sectors.
 /*TARGET 00227818*/
 u32 func_00227818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00227818jjjjjjjj");
 u32 func_00227818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -2844,6 +2854,7 @@ void event_read_wk_free(u8* p) {
 // 00227930 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00227930 {
 void read_wk_clear(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13read_wk_clearjjjjjjjj");
+// Cutscene: resets a read buffer entry to empty.
 /*TARGET 00227930*/
 void read_wk_clear(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13read_wk_clearjjjjjjjj");
 void read_wk_clear(u32 readWkArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -2864,6 +2875,7 @@ struct E11 { s32 kind; s32 sub; u8 off; u8 pad[3]; s32 key; u8 rest[68]; };
 extern E11* sa_event_read_wk asm("sa_event_read_wk");
 void event_read_wk_free(E11*) asm("event_read_wk_free");
 void TASK__kill(void*) asm("TASK__kill");
+// Cutscene task: frees the matching read buffers, then kills itself.
 /*TARGET 00227950*/
 void event_free_read_wk_task(u8* p) asm("event_free_read_wk_task");
 void event_free_read_wk_task(u8* p) {
@@ -3231,6 +3243,8 @@ void func_00228058(void* t) {
 // 002280f8 (was src/anon/auto80_199_queue.cpp)
 namespace n002280f8 {
 void func_00224e28() asm("_Z13func_00224e28v");
+// Cutscene end cleanup: closes messages and effects, frees read buffers and resets the
+// event system.
 /*TARGET 002280f8*/
 void func_002280f8() asm("_Z13func_002280f8v");
 void func_002280f8() {
@@ -3356,6 +3370,7 @@ s32 sa__EVENT__checkStart(s32 a, u32 b) {
 namespace sa { // method 00228378
 u32 func_00197920(...) asm("_ZN2YS5EVENT6IsExecEv");
 u32 func_002ba620(...) asm("func_002ba620");
+// Returns 1 if a scene event is running and another event check passes.
 /*TARGET 00228378*/
 u32 EVENT_isSceneEventExec() asm("_ZN2sa5EVENT16isSceneEventExecEv");
 u32 EVENT_isSceneEventExec() {

@@ -440,6 +440,8 @@ extern void* dk_scis_sprite_message_vtable[] asm("dk_scis_sprite_message_vtable"
 void func_0031a838(u8*) asm("func_0031a838");
 void func_00239700(u8*) asm("func_00239700");
 void scis_init_packet(u8*) asm("scis_init_packet");
+// Scissored sprite message constructor: sets the vtables, clears the sequence and sets
+// up its scissor packets.
 /*TARGET 0031be70*/
 void dk__ScisSpriteMessage__ctor(DkSprite0034a440* p) asm("dk__ScisSpriteMessage__ctor");
 void dk__ScisSpriteMessage__ctor(DkSprite0034a440* p) {
@@ -486,6 +488,8 @@ struct VT31b { u32 a[4]; };
 extern VT31b dk_get_munny_vtable asm("dk_get_munny_vtable");
 extern VT31b dk_sprite_vtable asm("dk_sprite_vtable");
 void func_00239700(u8*) asm("func_00239700");
+// Munny pickup HUD constructor: sets the vtables and clears its sprite and seven
+// sequences.
 /*TARGET 0031bf50*/
 void dk__GET_MUNNY__ctor(DkInfoNumber* t) asm("dk__GET_MUNNY__ctor");
 void dk__GET_MUNNY__ctor(DkInfoNumber* t) {
@@ -1163,6 +1167,7 @@ DEL31ca70(DelC31ca70, MB31ca70, 4, levelup_info_no_sub_dtor)
 DEL31ca70(DelB31ca70, MB31ca70, 4, levelup_info_opt_summon_dtor)
 DEL31ca70(DelA31ca70, MA31ca70, 16, obj_dtor_parts_b)
 #undef DEL31ca70
+// Level up info HUD destructor: frees its three parts and the object.
 /*TARGET 0031ca70*/
 void dk__LEVELUP_INFO__dtor_delete(O31ca70* o) asm("dk__LEVELUP_INFO__dtor_delete");
 void dk__LEVELUP_INFO__dtor_delete(O31ca70* o)

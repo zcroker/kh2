@@ -60,7 +60,7 @@ struct HmPo : YsObj {
     u8 interval_voice[0x20];  // 0xba0, initialised by Ti__IntervalVoice__IntervalVoice
     u8 separate_blow;    // 0xbc0
     u8 pad_0xbc1[0xf];
-    f32 field_bd0;       // 0xbd0
+    f32 horizontal_vel;       // 0xbd0
     u8 pad_0xbd4[0x10];
     f32 field_be4;       // 0xbe4
     u8 pad_0xbe8[0x8];
@@ -73,7 +73,7 @@ HM_CHECK(HmPo, field_b20, 0xb20);
 HM_CHECK(HmPo, field_b60, 0xb60);
 HM_CHECK(HmPo, interval_voice, 0xba0);
 HM_CHECK(HmPo, separate_blow, 0xbc0);
-HM_CHECK(HmPo, field_bd0, 0xbd0);
+HM_CHECK(HmPo, horizontal_vel, 0xbd0);
 HM_CHECK(HmPo, field_be4, 0xbe4);
 HM_CHECK(HmPo, hit_timer, 0xbf0);
 

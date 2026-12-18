@@ -28,6 +28,7 @@ namespace REGION {
 
 const char** GetProductCode(s32 i);
 
+// Region setup: sets the region mode and picks the text and data language codes for it.
 void Init(s32 mode) {
     region_mode = mode;
     region_language = region_language_codes[mode - 1];

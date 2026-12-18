@@ -67,7 +67,7 @@ void menu__Motion__update(Seq2ee8a8* s, f32 dt);
 static inline void ViewInit(u8* p, u32 a, u32 b) {
     menu__Widget__ctor(p);
     MenuObjWidget* w = (MenuObjWidget*)p;
-    w->field_28 = a;
+    w->model_no = a;
     w->field_24 = 0;
     *(u32*)p = (u32)menu_obj_widget_vtable;
     YS__OBJDATA__clear(p + 44);
@@ -76,7 +76,7 @@ static inline void ViewInit(u8* p, u32 a, u32 b) {
     kn__DrawParam__DrawParam(p + 400);
     menu__Motion__ctor((Seq2ee8a8*)(p + 456), p);
     void** v = func_001a93e8(p + 44);
-    w->model = ((u32 (*)(void*, u32))(*(void***)v)[9])(v, w->field_28);
+    w->model = ((u32 (*)(void*, u32))(*(void***)v)[9])(v, w->model_no);
     u32 s = func_001a9420(p + 44);
     kn__ModelObj__setChunkList(w->model, s);
     w->draw.field_24 = s;
@@ -103,7 +103,7 @@ void menu__ObjWidget__ObjWidget(u8* p, u32 a, u32 b) {
 static inline void ViewFini(u8* p) {
     *(u32*)p = (u32)menu_obj_widget_vtable;
     void** v = func_001a93e8(p + 44);
-    ((void (*)(void*, u32, u32))(*(void***)v)[10])(v, ((MenuObjWidget*)p)->field_28, ((MenuObjWidget*)p)->model);
+    ((void (*)(void*, u32, u32))(*(void***)v)[10])(v, ((MenuObjWidget*)p)->model_no, ((MenuObjWidget*)p)->model);
     func_00106ac8(p + 80);
     func_001a9350(p + 44);
     *(u32*)p = (u32)menu_widget_vtable;
@@ -133,6 +133,8 @@ void menu__ObjWidget__pushMotion(u8* p, u32 id, f32 len) {
     menu__Motion__push_or_queue((Seq2ee8a8*)(p + 456), id, len);
 }
 
+// Menu model widget update: steps its motion, plays the model animation and calculates
+// its matrix.
 s32 menu__ObjWidget__update(u8* p) {
     f32 t = dk_vsync_func_frame_time;
     Seq2ee8a8* s = (Seq2ee8a8*)(p + 456);

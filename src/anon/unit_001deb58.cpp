@@ -717,6 +717,8 @@ namespace n001df9c8 {
 // ---- 001df9c8
 void func_001dc840(u32) asm("func_001dc840");
 void func_001dc978(u32, f32) asm("func_001dc978");
+// Effect manager: deletes an effect once, stopping it at once or fading it out by its
+// flags.
 /*TARGET 001df9c8*/
 void ryj__PAX__MANAGER__system_delete(RyjPaxObj* p) asm("ryj__PAX__MANAGER__system_delete");
 void ryj__PAX__MANAGER__system_delete(RyjPaxObj* p) {

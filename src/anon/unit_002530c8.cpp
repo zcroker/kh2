@@ -552,6 +552,7 @@ u32 CMData::isBackRead() {
 // 00253928 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00253928 {
 extern u8 cmdata_entries asm("cmdata_entries");
+// Camp menu data: returns bit 1 of entry `slot`.
 /*TARGET 00253928*/
 u32 entry16_get_bit1(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16entry16_get_bit1jjjjjjjj");
 u32 entry16_get_bit1(u32 slot, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry16_get_bit1

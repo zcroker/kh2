@@ -88,9 +88,9 @@ struct W1636Score {
     u8 pad68c[4];
     W1636Group grp[4];
     W1636Spr face;
-    s32 field_156c;     // 0x156c, gauge value
+    s32 gauge_value_2;     // 0x156c, gauge value
     s32 count;          // 0x1570, gauge value (gauge_max of face minus input, clamped at 0)
-    s32 field_1574;     // 0x1574, gauge value
+    s32 gauge_value_1;     // 0x1574, gauge value
     s32 type;           // 0x1578
     u8 pad157c[4];
 };
@@ -519,8 +519,8 @@ void sa__MUSICAL_INPUT__setFace(u8* p, u32 show) {
 }
 
 void func_0022ac30(u8* score, s32 v) { ((W1636Score*)score)->face.gauge_max = v; }
-void func_0022ac38(u8* score, s32 v) { ((W1636Score*)score)->field_156c = v; }
-void func_0022ac40(u8* score, s32 v) { ((W1636Score*)score)->field_1574 = v; }
+void func_0022ac38(u8* score, s32 v) { ((W1636Score*)score)->gauge_value_2 = v; }
+void func_0022ac40(u8* score, s32 v) { ((W1636Score*)score)->gauge_value_1 = v; }
 void func_0022ac48(u8* p, s32 v) {
     W1636Score* score = (W1636Score*)p;
     s32 d = score->face.gauge_max - v;
@@ -530,8 +530,8 @@ void func_0022ac48(u8* p, s32 v) {
 
 void sa__MUSICAL_INPUT__updateGauge(W1636Score* score) {
     sa__MUSICAL_INPUT__createCircle(score, 3, 200, 0, (f32)score->count);
-    sa__MUSICAL_INPUT__createCircle(score, 2, 600, 0, (f32)score->field_156c);
-    sa__MUSICAL_INPUT__createCircle(score, 1, 800, 0, (f32)score->field_1574);
+    sa__MUSICAL_INPUT__createCircle(score, 2, 600, 0, (f32)score->gauge_value_2);
+    sa__MUSICAL_INPUT__createCircle(score, 1, 800, 0, (f32)score->gauge_value_1);
 }
 
 void sa__MUSICAL_INPUT__update(void* p) {

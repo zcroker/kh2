@@ -34,6 +34,7 @@ namespace n001c5c08 {
 u32 YS__CROWDEFFECT__is_culling() asm("_Z27YS__CROWDEFFECT__is_cullingv");
 u32 crowd_particle_hide(void*) asm("_Z19crowd_particle_hidePv");
 extern s32 D_01d498a4 asm("D_01d498a4");
+// Crowd particle: hides it when it is culled (and few are shown); returns 1 if hidden.
 u32 crowd_particle_try_cull(void* a0) asm("_Z23crowd_particle_try_cullPv");
 u32 crowd_particle_try_cull(void* a0) {
     if (D_01d498a4 < 50) {
@@ -139,6 +140,7 @@ struct V {
 } __attribute__((aligned(16)));
 struct N { V pos; u8 pad0[5]; u8 alpha; u8 pad1[42]; V vel; u8 cnt; u8 pad2[3]; void* fn; };
 s32 YS__CROWDEFFECT__is_culling(N*) asm("YS__CROWDEFFECT__is_culling");
+// Crowd particle step: hides it when culled or done, otherwise moves it one step.
 void func_001c5e18(N* p) asm("func_001c5e18");
 void func_001c5e18(N* p) {
     if (YS__CROWDEFFECT__is_culling(p) != 0 || p->cnt == 0) {
@@ -430,6 +432,8 @@ struct Q16 { u32 w[4]; } __attribute__((aligned(16)));
 #define QCOPY(d, s) asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(d), "r"(s) : "$8", "memory")
 void crowd_particle_update_linear(void) asm("crowd_particle_update_linear");
 struct CrowdVelV { u8 pad_0[0x4c]; f32 f_4c; };
+// Crowd particle launch: sets its speed to 30 along `v`, sets a lifetime and switches it
+// to linear motion.
 void crowd_particle_launch(u8* p, Q16* v) asm("crowd_particle_launch");
 void crowd_particle_launch(u8* p, Q16* v) {
     Q16 t;
@@ -607,6 +611,8 @@ struct W1811V {
 } __attribute__((aligned(16)));
 struct W1811Part { W1811V pos; u8 pad[5]; u8 alpha; u8 pad2[0x2a]; W1811V vel; };
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
+// Crowd particle step: slows it with drag, adds gravity up to a limit, moves it and
+// fades it out near the end of its life.
 void crowd_particle_step_drag(W1811Part* o) asm("crowd_particle_step_drag");
 void crowd_particle_step_drag(W1811Part* o) {
     o->vel.x *= 0.95f;

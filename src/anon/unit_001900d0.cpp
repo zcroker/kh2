@@ -73,6 +73,7 @@ u32 target_is_exist(const u8* t) {
 // ---- 00190180 YS::TARGET::is_valid
 namespace YS {
 extern "C" u32 YS__OBJ__is_exist(u32);
+// Target: returns 1 if it has a fixed position or its object exists.
 u32 TARGET::is_valid() const {
     register u32 result = 0u;
     if (*(u32*)((u32)this + (s32)(8)) != 0u) goto Lset;
@@ -88,6 +89,7 @@ Lret:
 namespace n001901c0 {
 u32 func_00190140(...) asm("func_00190140");
 u32 YS__OBJ__can_lockon(...) asm("YS__OBJ__can_lockon");
+// Target: returns 1 if the target is valid and can be locked on.
 u32 func_001901c0(u32 a0) asm("_Z13func_001901c0j");
 u32 func_001901c0(u32 a0) {
     u32 s0 = a0;
@@ -273,6 +275,8 @@ void YS__OBJ__is_exist(u32) asm("YS__OBJ__is_exist");
 u32 YS__OBJ__search_collision(u32, u32, u32) asm("YS__OBJ__search_collision");
 void YS__COLLISION__set(void*, void*, u32) asm("YS__COLLISION__set");
 void YS__TARGET__make_collision(void*, void*) asm("YS__TARGET__make_collision");
+// Target: builds the talk camera collision of the target, falling back to the normal
+// target collision.
 void YS__TARGET__make_talk_camera_collision(u32* a, u8* b) asm("YS__TARGET__make_talk_camera_collision");
 void YS__TARGET__make_talk_camera_collision(u32* a, u8* b) {
     YS__OBJ__is_exist(a[0]);

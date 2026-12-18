@@ -60,6 +60,8 @@ s32 vsb_voice_stop(u32 a, u32 b) {
 namespace n002b9728 {
 s32 vsb_find_voice(u32, u32, u32*, u16*) asm("vsb_find_voice");
 s32 ssl_send_command(s32, s32, s32, s32, u32) asm("ssl_send_command");
+// Sets the volume of a playing voice (full when it is flagged); returns -1 if the voice
+// is not found.
 /*TARGET 002b9728*/
 s32 vsb_voice_set_volume(u32 a, u32 b, s32 c, u32 d) asm("vsb_voice_set_volume");
 s32 vsb_voice_set_volume(u32 a, u32 b, s32 c, u32 d)

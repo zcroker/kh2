@@ -37,6 +37,7 @@ namespace n001d68f8 {
 u32 YS__FIELD_COMMAND__init_area(u32, u32, u32, u32, u32, u32, u32, u32) asm("YS__FIELD_COMMAND__init_area");
 u32 YS__INDICATION__init_area(u32) asm("YS__INDICATION__init_area");
 u32 YS__INDICATION__release_lockon(u32) asm("YS__INDICATION__release_lockon");
+// Command indication: resets it for a new area and sets its counter to 15.
 u32 YS__INDICATION__init_area(u32 a0) asm("YS__INDICATION__init_area");
 u32 YS__INDICATION__init_area(u32 a0) {
     u32 s0 = a0;
@@ -56,6 +57,8 @@ void func_0019c9e0(void*) asm("func_0019c9e0");
 void dk__GAUGE__create(s32, void*) asm("dk__GAUGE__create");
 void YS__FIELD_COMMAND__initialize(void*, void*, u32) asm("YS__FIELD_COMMAND__initialize");
 void func_001d6ab0(void*) asm("func_001d6ab0");
+// Command indication start: sets up the lock-on, HUD gauge and field command for the
+// player.
 void YS__INDICATION__start(YsIndication* o, YsIndPlayer* p) asm("YS__INDICATION__start");
 void YS__INDICATION__start(YsIndication* o, YsIndPlayer* p) {
     D_003527e0 = o;
@@ -88,6 +91,7 @@ void YS__INDICATION__end(YsIndication* p) {
 
 // 001d6a28 (from src/anon/auto80_199_queue.cpp)
 namespace n001d6a28 {
+// Command indication: releases the reaction command and resets its flags and counter.
 void func_001d6a28(u32 a0) asm("func_001d6a28");
 void func_001d6a28(u32 a0) {
     YsIndication* s16 = (YsIndication*)a0;

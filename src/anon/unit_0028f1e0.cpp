@@ -263,6 +263,7 @@ extern "C" void Tz__SelHist__FadeOut(...) asm("Tz__SelHist__FadeOut");
 
 void func_0028f7a0() asm("_ZN2Tz7SelHist10FadeOutAllEv");
 extern s32 D_0035f480_g asm("sel_hist_entries");
+// Fades out the four menu selection-history entries when the history is active.
 void func_0028f7a0() {
     s32 s0 = 0;
     if (D_0035f480_g != 0) {
@@ -327,6 +328,7 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 extern u8* sel_hist_entries asm("sel_hist_entries");
 s32 func_0028d6e8(u8*) asm("func_0028d6e8");
+// Selection history: returns true if any (or the given) history entry is still shown.
 s32 Tz__SelHist__isExist(s32 k) asm("Tz__SelHist__isExist");
 s32 Tz__SelHist__isExist(s32 k)
 {
@@ -857,6 +859,7 @@ void func_00290420(BD_VALUE* bd) { Tz__CmComm__SetDrawTime(bd[1].i); }
 namespace n00290438 {
 void timedraw_is_exist(u8*) asm("timedraw_is_exist");
 void func_00138c10(u8*, s16) asm("func_00138c10");
+// Play time HUD: restores its sprite sequence.
 void timedraw_restore_seq(u8* p) asm("timedraw_restore_seq");
 void timedraw_restore_seq(u8* p) {
     timedraw_is_exist(p);
@@ -956,6 +959,7 @@ extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 u32 func_002361a0(...) asm("func_002361a0");
 u32 func_00290738(...) asm("func_00290738");
 extern u32 tz_help_gra_vtable asm("tz_help_gra_vtable");
+// Help picture sprite constructor copy: sets vtables, its image and sequence.
 void Tz__HelpGra__HelpGra_2(u32 self) asm("Tz__HelpGra__HelpGra_2");
 void Tz__HelpGra__HelpGra_2(u32 self) {
     TzHelpGraData* h = (TzHelpGraData*)self;
@@ -975,6 +979,7 @@ u32 func_00239700(...) asm("func_00239700");
 u32 func_00290738(...) asm("func_00290738");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u32 tz_help_gra_vtable asm("tz_help_gra_vtable");
+// Help picture sprite constructor: sets vtables, its image and sequence.
 void Tz__HelpGra__HelpGra(u32 self) asm("Tz__HelpGra__HelpGra");
 void Tz__HelpGra__HelpGra(u32 self) {
     TzHelpGraData* h = (TzHelpGraData*)self;
@@ -1048,6 +1053,7 @@ u32 func_00103570(...) asm("func_00103570");
 extern u32 tz_menu_file_vtable asm("tz_menu_file_vtable");
 u32 func_001063f0(u32, u32) asm("func_001063f0");
 void wordarray_clear(u32) asm("wordarray_clear");
+// Menu file word array constructor: allocates `count` words and clears them.
 void wordarray_construct(u32 self, u32 base, u32 count) asm("wordarray_construct");
 void wordarray_construct(u32 self, u32 base, u32 count) {
     *(u32*)self = (u32)&tz_menu_file_vtable;
@@ -1066,6 +1072,7 @@ u32 func_00103570(...) asm("func_00103570");
 extern u32 tz_menu_file_vtable asm("tz_menu_file_vtable");
 u32 func_001063f0(u32, u32) asm("func_001063f0");
 void wordarray_clear(u32) asm("wordarray_clear");
+// Menu file word array constructor: allocates `count` words and clears them.
 void func_002907c0(u32 self, u32 base, u32 count) asm("_ZN2Tz8MenuFileC1EP9ALLOCATORi");
 void func_002907c0(u32 self, u32 base, u32 count) {
     *(u32*)self = (u32)&tz_menu_file_vtable;

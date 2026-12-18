@@ -537,6 +537,8 @@ namespace n0024ac38 {
 extern u8  D_00371ee8 asm("D_00371ee8");
 extern u8  D_00371f30 asm("D_00371f30");
 u32 Tz__TRTE__GetSeqInfo(...) asm("Tz__TRTE__GetSeqInfo");
+// TRTE menu: returns the sequence info entry for an index, using another entry for index
+// 1 in one case.
 /*TARGET 0024ac38*/
 u32 entry36_by_index(u32 index) asm("_Z16entry36_by_indexj");
 u32 entry36_by_index(u32 index) {
@@ -737,6 +739,8 @@ s32 func_002891e8(u8*) asm("func_002891e8");
 u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
+// TRTE menu: marks the selected entry as seen, changes its "new" mark animation and
+// clears the sub menu's new flag.
 /*TARGET 0024b0e8*/
 void trte_mark_current_seen(void) asm("trte_mark_current_seen");
 void trte_mark_current_seen(void)

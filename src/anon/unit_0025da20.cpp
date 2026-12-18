@@ -1100,6 +1100,7 @@ void Tz__LightCur__setParent(u32, u32) asm("Tz__LightCur__setParent");
 void Tz__CmLoad__UpdateHelpMess(void) asm("Tz__CmLoad__UpdateHelpMess");
 extern u32 cm_sl_light_cur asm("cm_sl_light_cur");
 extern u32 cm_sl_list_sel asm("cm_sl_list_sel");
+// Load menu: updates the slot list cursor and the message of the selected slot.
 /*TARGET 0025f430*/
 void Tz__CmLoad__DrawSelector(u32 a0, s32 a1, u32 a2) asm("Tz__CmLoad__DrawSelector");
 void Tz__CmLoad__DrawSelector(u32 a0, s32 a1, u32 a2) {

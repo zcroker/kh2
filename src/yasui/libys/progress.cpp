@@ -375,6 +375,7 @@ void progress_set_flags_for_id(s32 id) {
 namespace g10 {
 u32 func_00181500(...) asm("_ZN2YS8PROGRESS9CheckFlagEi");
 
+// Returns 1 if reaction commands are allowed by story flags (not 2071 set without 2076).
 u32 YS__PROGRESS__CanRc(void) asm("YS__PROGRESS__CanRc");
 u32 YS__PROGRESS__CanRc(void) {
     s32 allowed = (u32)0u;
@@ -386,6 +387,7 @@ L0:
     return (u32)allowed;
 }
 
+// Returns 1 unless story flag 2071 is set and 2081 is not.
 u32 func_001818a0(void) asm("_ZN2YS8PROGRESS9CanBattleEv");
 u32 func_001818a0(void) {
     s32 allowed = (u32)0u;
@@ -397,6 +399,7 @@ L0:
     return (u32)allowed;
 }
 
+// Returns 1 unless story flag 2071 is set and 2121 is not.
 u32 func_001818e8(void) asm("_ZN2YS8PROGRESS17CanCommandControlEv");
 u32 func_001818e8(void) {
     s32 allowed = (u32)0u;
@@ -418,6 +421,7 @@ public:
     static u32 CanDrive() asm("_ZN2YS8PROGRESS8CanDriveEv");
 };
 
+// Returns 1 if the camp menu may open by story flags (not 2071 set without 2100).
 u32 PROGRESS::CanOpenCampMenu() {
     s32 allowed = 0u;
     if (func_00181500(2071u) == 0u) goto L1;
@@ -428,6 +432,7 @@ L0:
     return (u32)allowed;
 }
 
+// Returns 1 if Drive is allowed by story flags (not 2071 set without 2218).
 u32 PROGRESS::CanDrive() {
     s32 allowed = 0u;
     if (func_00181500(2071u) == 0u) goto L1;

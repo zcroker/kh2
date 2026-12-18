@@ -63,6 +63,7 @@ u32 WORLD__GetName(u32 world_id,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (voi
 namespace n00105f98 {
 u32 getGumiBattleStageNo(u32, u32, u32, u32) asm("getGumiBattleStageNo");
 extern u8 D_0036a070 asm("D_0036a070");
+// Returns the world map entrance of the current Gummi battle stage.
 u32 WORLDMAP__getGumiStageEntrance(u32 a0, u32 a1, u32 a2, u32 a3) asm("WORLDMAP__getGumiStageEntrance");
 u32 WORLDMAP__getGumiStageEntrance(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u;
@@ -108,6 +109,7 @@ struct VObj { void (**vt)(VObj*); };
 struct Col106 { u8 a, b, c; u8 pad; u16 d, e, f; };
 u8* func_001058e8(void) asm("func_001058e8");
 VObj* func_00102c80(void) asm("func_00102c80");
+// Sets up a jump from the field to the world map (map 15) and starts it.
 void field_jump_to_world_map(void) asm("field_jump_to_world_map");
 void field_jump_to_world_map(void) {
     Col106 c;

@@ -73,7 +73,7 @@ void Tz__ItemInfo__MakeEmptyMsg(u8* p, s32 n) {
         return;
     }
     s32 idx;
-    if (n == 0) idx = item_info_lookup_msg(func_002811b0(((TzItemInfo283*)p)->field_1004, ((TzItemInfo283*)p)->field_100c));
+    if (n == 0) idx = item_info_lookup_msg(func_002811b0(((TzItemInfo283*)p)->party_info, ((TzItemInfo283*)p)->party_index));
     else idx = D_00374240[n];
     cmcomm_item_font_icon(idx, p + 4132, 0, 1);
     func_002595e8(p + func_002595e0() + 4132, YS__MESSAGE__Get(0x8448));
@@ -676,6 +676,8 @@ s32 Tz__CmTutorial__isDrawType(s32) asm("Tz__CmTutorial__isDrawType");
 s32 func_00181500(u16) asm("func_00181500");
 struct W1595Rec { s32 a; u16 id; u16 b; };
 extern W1595Rec cm_tutorial_table[] asm("cm_tutorial_table");
+// Tutorial menu: returns whether there is a newly unlocked tutorial that has not been
+// seen.
 /*TARGET 00283b78*/
 s32 Tz__CmTutorial__isNewGet(void) asm("Tz__CmTutorial__isNewGet");
 s32 Tz__CmTutorial__isNewGet(void) {
@@ -776,6 +778,7 @@ extern E283 cm_tutorial_table[] asm("cm_tutorial_table");
 extern s8* D_0035f2b4 asm("D_0035f2b4");
 void cmtutorial_fade_out_list(void) asm("cmtutorial_fade_out_list");
 void cmtutorial_fade_out_page(u32) asm("cmtutorial_fade_out_page");
+// Tutorial menu: goes to the next page, or closes the list after the last one.
 /*TARGET 00283e48*/
 void cmtutorial_next_page(void) asm("cmtutorial_next_page");
 void cmtutorial_next_page(void) {

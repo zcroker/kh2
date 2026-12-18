@@ -178,6 +178,7 @@ u8 func_001041e0(void) { return D_0032ba88; }
 void setGumiBattleStageNo(u32 a) { gumi_battle_stage_no = a; }
 void gumibattle_set_mode_value(u32 a) { D_0032ba80 = a; }
 
+// Gummi battle: sets the mode (at least 1) and passes the matching value on.
 void func_00104210(s32 requested) {
     s32 mode = requested;
     if (mode <= 0) mode = 1;

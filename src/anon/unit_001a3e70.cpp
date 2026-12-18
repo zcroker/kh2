@@ -29,6 +29,8 @@ static inline u32 K1a3f08(u8* p)
     if (p != 0 && (q = ((YsAtkBtlObj*)p)->sheet) != 0) return q[0x24c];
     return 0;
 }
+// Attack track constructor copy: sets up the base attack, its owner slot and effect
+// list.
 void func_001a3e70(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z) asm("func_001a3e70");
 void func_001a3e70(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z)
 {
@@ -39,6 +41,7 @@ void func_001a3e70(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z)
     *(u32*)o = (u32)ys_attack_obj_vtable;
     if (!(t->base.info->flags_12 & 0xa)) t->base.effect_list = &t->base.field_10->effect_list;
 }
+// Attack track constructor: sets up the base attack, its owner slot and effect list.
 void YS__ATTACK_OBJ__ATTACK_OBJ(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z) asm("YS__ATTACK_OBJ__ATTACK_OBJ");
 void YS__ATTACK_OBJ__ATTACK_OBJ(u8* o, u8* p, u32 a2, u32 a3, u32 x, u32 y, u32 z)
 {
@@ -193,6 +196,7 @@ namespace n001a4388 {
 struct VObj { void** vt; };
 void* YS__BTLOBJ__Each(void*) asm("YS__BTLOBJ__Each");
 u8* func_0016bba8(void*, s32, u8*) asm("_ZN2YS3OBJ14each_collisionEiPKNS_14COLLISION_ELEME");
+// Attack objects per frame: runs the attack collision of every battle object.
 void YS__ATTACK_OBJ__Exec(void) asm("YS__ATTACK_OBJ__Exec");
 void YS__ATTACK_OBJ__Exec(void) {
     VObj* o = 0;
@@ -250,6 +254,7 @@ void YS__ATTACK_MAGIC__ATTACK_MAGIC(A1* p, s32 a, s32 b, s32 c, s32 d, s32 e) { 
 
 // 001a4530 (from anon/tiny_auto80_queue.cpp)
 namespace n001a4530 {
+// Clears an attack reaction's vector and state.
 void func_001a4510(YsAtkReaction* atkReaction) asm("func_001a4510");
 void func_001a4510(YsAtkReaction* atkReaction) {
     f32 z = 0.0f;
@@ -539,6 +544,8 @@ static inline QWord Dir(Obj1a4* o, u32 id)
     if (o->flags & 4) return Sub(o->pos, o->prev);
     return Sub(*YS__OBJ__get_pos(id), o->pos);
 }
+// Magic attack: returns the flat direction of a spell, using a back direction when it
+// has none.
 QWord YS__ATTACK_MAGIC__get_dir(Obj1a4* o, u32 id) asm("YS__ATTACK_MAGIC__get_dir");
 QWord YS__ATTACK_MAGIC__get_dir(Obj1a4* o, u32 id)
 {
