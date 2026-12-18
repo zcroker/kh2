@@ -1196,8 +1196,8 @@ void LOCKON::auto_lock() {
         return;
     }
     u32 target = (u32)YS_LOCKON(this)->player;
-    u32 obj = (u32)YS_OBJ(target)->field_130_ba60;
-    reinterpret_cast<LOCKONLayout*>(this)->lock_value = ((YsObjSub130*)obj)->field_68;
+    YsObjSub130* obj = (YsObjSub130*)YS_OBJ(target)->field_130_ba60;
+    reinterpret_cast<LOCKONLayout*>(this)->lock_value = obj->field_68;
 }
 }  // namespace YS (0019d358)
 

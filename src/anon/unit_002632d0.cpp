@@ -676,11 +676,11 @@ u32 get_global_36f1d0(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_global_36f1d0
 // 00263eb8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00263eb8 {
 /*TARGET 00263eb8*/
-u32 Tz__IShopInfo__ChkData(void* iShopInfoHeader) asm("_Z22Tz__IShopInfo__ChkDataPv");
-u32 Tz__IShopInfo__ChkData(void* iShopInfoHeader) {
+u32 Tz__IShopInfo__ChkData(IShopInfoHeader* iShopInfoHeader) asm("_Z22Tz__IShopInfo__ChkDataPv");
+u32 Tz__IShopInfo__ChkData(IShopInfoHeader* iShopInfoHeader) {
     u32 result = 0u;
-    if (((IShopInfoHeader*)iShopInfoHeader)->magic == 0x48535a54u) {
-        result = (u32)(((IShopInfoHeader*)iShopInfoHeader)->version == 7);
+    if (iShopInfoHeader->magic == 0x48535a54u) {
+        result = (u32)(iShopInfoHeader->version == 7);
     }
     return result;
 }

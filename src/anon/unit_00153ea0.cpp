@@ -406,8 +406,8 @@ u32 dk__GAUGE_ENEMY__setHP(u32 gaugeEnemy, u32 hpArg, u32 maxHp) {
     dk__GAUGE_ENEMY__start(enemyGauge);
     dk__GAUGE_ENEMY__cure(enemyGauge, hp);
 
-    u32 vtbl = *(u32*)enemyGauge;
-    u32 fn = ((GaugeVtbl*)vtbl)->f_4;
+    GaugeVtbl* vtbl = (GaugeVtbl*)(*(u32*)enemyGauge);
+    u32 fn = vtbl->f_4;
     ((void (*)(u32))fn)(enemyGauge);
 
     return enemyGauge;
@@ -1682,8 +1682,8 @@ u32 gauge_player_sheet_mode_is_zero(u32 gaugePlayer) {
     u32 gaugeOwner = (u32)((DkGaugePlayer*)gaugePlayer)->owner;
     u32 result = 0u;
     if (gaugeOwner != 0u) {
-        u32 p = ((DkGaugeOwner*)gaugeOwner)->sheet;
-        u32 drive_form = (u32)((YsSheet*)p)->drive_form;
+        YsSheet* p = (YsSheet*)((DkGaugeOwner*)gaugeOwner)->sheet;
+        u32 drive_form = (u32)p->drive_form;
         result = (u32)(drive_form < 1u);
     }
     return result;
@@ -2329,8 +2329,8 @@ u32 gauge_player_mode_entered_4(u8 *gaugePlayer) {
     u32 state = ((DkGaugePlayer *)gaugePlayer)->state;
     u32 result = 0;
     if (state != 4) {
-        u32 gaugeOwner = (u32)((DkGaugePlayer *)gaugePlayer)->owner;
-        u32 sheet = ((DkGaugeOwner *)gaugeOwner)->sheet;
+        DkGaugeOwner* gaugeOwner = (DkGaugeOwner*)((DkGaugePlayer *)gaugePlayer)->owner;
+        u32 sheet = gaugeOwner->sheet;
         if (((YsSheet *)sheet)->drive_form == 4) {
             return 1;
         }
@@ -2347,8 +2347,8 @@ u32 gauge_player_mode_left_4(u8* gaugePlayer) {
     u32 state = ((DkGaugePlayer*)gaugePlayer)->state;
     u32 result = 0;
     if (state == 4) {
-        u32 gaugeOwner = (u32)((DkGaugePlayer*)gaugePlayer)->owner;
-        u32 sheet = ((DkGaugeOwner*)gaugeOwner)->sheet;
+        DkGaugeOwner* gaugeOwner = (DkGaugeOwner*)((DkGaugePlayer*)gaugePlayer)->owner;
+        u32 sheet = gaugeOwner->sheet;
         if (((YsSheet*)sheet)->drive_form != state) {
             return 1;
         }
@@ -2365,8 +2365,8 @@ u32 gauge_player_mode_entered_3(u8* gaugePlayer) {
     u32 state = ((DkGaugePlayer*)gaugePlayer)->state;
     u32 result = 0;
     if (state != 3) {
-        u32 gaugeOwner = (u32)((DkGaugePlayer*)gaugePlayer)->owner;
-        u32 sheet = ((DkGaugeOwner*)gaugeOwner)->sheet;
+        DkGaugeOwner* gaugeOwner = (DkGaugeOwner*)((DkGaugePlayer*)gaugePlayer)->owner;
+        u32 sheet = gaugeOwner->sheet;
         if (((YsSheet*)sheet)->drive_form == 3) {
             return 1;
         }
@@ -2383,8 +2383,8 @@ u32 gauge_player_mode_left_3(u8* gaugePlayer) {
     u32 state = ((DkGaugePlayer*)gaugePlayer)->state;
     u32 result = 0;
     if (state == 3) {
-        u32 gaugeOwner = (u32)((DkGaugePlayer*)gaugePlayer)->owner;
-        u32 sheet = ((DkGaugeOwner*)gaugeOwner)->sheet;
+        DkGaugeOwner* gaugeOwner = (DkGaugeOwner*)((DkGaugePlayer*)gaugePlayer)->owner;
+        u32 sheet = gaugeOwner->sheet;
         if (((YsSheet*)sheet)->drive_form != state) {
             return 1;
         }

@@ -1211,12 +1211,12 @@ static inline void vscl91(u8* m, u32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(m), "r"(s) : "memory");
 }
 /*TARGET 001ead10*/
-void pppMatrixZXY(u8* base, u32, PppCmd* a2) asm("pppMatrixZXY");
-void pppMatrixZXY(u8* base, u32, PppCmd* a2) {
+void pppMatrixZXY(PppPObj* base, u32, PppCmd* a2) asm("pppMatrixZXY");
+void pppMatrixZXY(PppPObj* base, u32, PppCmd* a2) {
     u32* t = (u32*)a2->offs;
-    u8* m = ((PppPObj*)base)->work + t[1];
-    f32* tr = (f32*)(((PppPObj*)base)->work + t[0]);
-    u32* sc = (u32*)(((PppPObj*)base)->work + t[2]);
+    u8* m = base->work + t[1];
+    f32* tr = (f32*)(base->work + t[0]);
+    u32* sc = (u32*)(base->work + t[2]);
     ppp_rot_matrix_zxy((u8*)ppp_cur_pobj.o->mtx[0], m);
     vscl91((u8*)ppp_cur_pobj.o->mtx[0], sc[0]);
     vscl91((u8*)ppp_cur_pobj.o->mtx[1], sc[1]);
@@ -1594,12 +1594,12 @@ extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
 /*TARGET 001eb528*/
-void pppDrawMdlDraw(u8* base, Arg1* a, Arg2* b) asm("pppDrawMdlDraw");
-void pppDrawMdlDraw(u8* base, Arg1* a, Arg2* b) {
+void pppDrawMdlDraw(PppPObj* base, Arg1* a, Arg2* b) asm("pppDrawMdlDraw");
+void pppDrawMdlDraw(PppPObj* base, Arg1* a, Arg2* b) {
     Prm prm;
     s32 idx = a->idx;
     if (idx == 0xffff) return;
-    Col* c = (Col*)(((PppPObj*)base)->work + *b->off);
+    Col* c = (Col*)(base->work + *b->off);
     prm.c27 = c->a;
     if (prm.c27 == 0) return;
     Slot* s = &ppp_data_header->slots[idx];
@@ -1653,13 +1653,13 @@ extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 s32 ppp_model_make_packet(u32*, Prm1eb668*, s32) asm("ppp_model_make_packet");
 /*TARGET 001eb668*/
-void pppDrawMdlSemiDraw(u8* base, Arg11eb668* a, Arg21eb668* b) asm("pppDrawMdlSemiDraw");
-void pppDrawMdlSemiDraw(u8* base, Arg11eb668* a, Arg21eb668* b) {
+void pppDrawMdlSemiDraw(PppPObj* base, Arg11eb668* a, Arg21eb668* b) asm("pppDrawMdlSemiDraw");
+void pppDrawMdlSemiDraw(PppPObj* base, Arg11eb668* a, Arg21eb668* b) {
     Prm1eb668 prm;
     s32 idx = a->idx;
     if (idx == 0xffff) return;
-    u8* q = ((PppPObj*)base)->work + *b->off;
-    Pos1eb668* ps = (Pos1eb668*)q;
+    Pos1eb668* q = (Pos1eb668*)(((PppPObj*)base)->work + *b->off);
+    Pos1eb668* ps = q;
     prm.c27 = ps->v[3] >> 7;
     if (prm.c27 == 0) return;
     Slot1eb668* s = &ppp_data_header->slots[idx];
@@ -1676,7 +1676,7 @@ void pppDrawMdlSemiDraw(u8* base, Arg11eb668* a, Arg21eb668* b) {
     prm.w12 = 0;
     prm.d16 = 0;
     prm.w64 = 0;
-    prm.c24 = ((Pos1eb668*)q)->v[0] >> 7;
+    prm.c24 = q->v[0] >> 7;
     prm.c25 = ps->v[1] >> 7;
     prm.c26 = ps->v[2] >> 7;
     prm.p32 = g->a80;
@@ -1736,14 +1736,14 @@ extern u8 D_01d9e9c0[] asm("D_01d9e9c0");
 extern u8 D_01d9e980[] asm("D_01d9e980");
 s32 ppp_model_make_packet(u32*, Prm*, s32) asm("ppp_model_make_packet");
 /*TARGET 001eb8a8*/
-void pppDrawMdlTsDraw(u8* base, Arg1* a, Arg2* b) asm("pppDrawMdlTsDraw");
-void pppDrawMdlTsDraw(u8* base, Arg1* a, Arg2* b) {
+void pppDrawMdlTsDraw(PppPObj* base, Arg1* a, Arg2* b) asm("pppDrawMdlTsDraw");
+void pppDrawMdlTsDraw(PppPObj* base, Arg1* a, Arg2* b) {
     Prm prm;
     s32* off = b->off;
     s32 idx = a->idx;
-    Pos* ps = (Pos*)(((PppPObj*)base)->work + off[2]);
+    Pos* ps = (Pos*)(base->work + off[2]);
     if (idx == 0xffff) return;
-    Col* c = (Col*)(((PppPObj*)base)->work + off[0]);
+    Col* c = (Col*)(base->work + off[0]);
     prm.c27 = c->a;
     if (prm.c27 == 0) return;
     Slot* s = &ppp_data_header->slots[idx];
@@ -1835,10 +1835,10 @@ extern Oeb* ppp_data_header asm("ppp_data_header");
 extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 s32 func_0021d048(u8*, Peb*, s32) asm("func_0021d048");
 /*TARGET 001ebb30*/
-void pppDrawShapeDraw(u8* pppPObj, A1eb* a1, A2eb* a2) asm("pppDrawShapeDraw");
-void pppDrawShapeDraw(u8* pppPObj, A1eb* a1, A2eb* a2) {
-    u8* q = ((PppPObj*)pppPObj)->work + a2->fc->a;
-    u8* t = ((PppPObj*)pppPObj)->work + a2->fc->b;
+void pppDrawShapeDraw(PppPObj* pppPObj, A1eb* a1, A2eb* a2) asm("pppDrawShapeDraw");
+void pppDrawShapeDraw(PppPObj* pppPObj, A1eb* a1, A2eb* a2) {
+    PppQ4V* q = (PppQ4V*)(((PppPObj*)pppPObj)->work + a2->fc->a);
+    u8* t = pppPObj->work + a2->fc->b;
     if (a1->f4 != 0xffff) {
         Eeb* e = &ppp_data_header->f14[a1->f4];
         Peb p;
@@ -1850,7 +1850,7 @@ void pppDrawShapeDraw(u8* pppPObj, A1eb* a1, A2eb* a2) {
         if (a1->bd == 1) p.flags |= 0x10;
         s32 old = ppp_model_packet_last;
         p.c[0] = t[8]; p.c[1] = t[9]; p.c[2] = t[10]; p.c[3] = t[11];
-        s32 o = ((PppQ4V*)q)->f_4 * 8;
+        s32 o = q->f_4 * 8;
         u8* d = e->data;
         u8* a = d + ((PppDataOffV*)(d + o))->f_10;
         p.f14 = old;

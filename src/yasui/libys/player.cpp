@@ -2046,8 +2046,8 @@ void YS__PLAYER___OVR_add_hp(u32 obj, u32 amount, u32 hpArg2, u32 hpArg3) {
                 f32 driveGain = (f32)(s32)loss;
                 driveGain = driveGain / fDivisor;
 
-                u32 ability = func_00177860(savedObj);
-                fDivisor = ((YsAbility*)ability)->field_54;
+                YsAbility* ability = (YsAbility*)func_00177860(savedObj);
+                fDivisor = ability->field_54;
                 driveGain = driveGain * fDivisor;
                 YS__PLAYER__add_drive(savedObj, driveGain);
             }

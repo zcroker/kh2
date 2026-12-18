@@ -155,8 +155,8 @@ u32 YS__AREADATA__find_type22_by_tag(const s8 *tag) {
     tag_word |= byte3;
     u32 bar = ys_areadata_buffer;
     byte2 |= byte1;
-    u32 ret = bar_find_named(bar, 22, (u32)(tag_word | byte2), 0);  // find_entry16_by_half_word
-    return ((BarEntry*)ret)->data;
+    BarEntry* ret = (BarEntry*)bar_find_named(bar, 22, (u32)(tag_word | byte2), 0);  // find_entry16_by_half_word
+    return ret->data;
 }
 }  // namespace g2
 

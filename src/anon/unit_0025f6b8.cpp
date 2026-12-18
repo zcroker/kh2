@@ -1841,8 +1841,8 @@ void Tz__CmItem__UpdateListMess(void) {
     }
     if (cnt == 0) {
         func_00138c10(func_002891b8(camp_menu_list_sel, 0), 302);
-        u8* p = func_002891b8(camp_menu_list_sel, 0);
-        ((DkSpriteMessage*)p)->text = YS__MESSAGE__Get(0x845a);
+        DkSpriteMessage* p = (DkSpriteMessage*)func_002891b8(camp_menu_list_sel, 0);
+        p->text = YS__MESSAGE__Get(0x845a);
         ((DkSpriteMessage*)func_002891b8(camp_menu_list_sel, 0))->align_type = 2;
     } else {
         s32 sel = func_0028b038(camp_menu_list_sel);

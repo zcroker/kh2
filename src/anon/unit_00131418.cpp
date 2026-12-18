@@ -1166,11 +1166,11 @@ extern "C" u32 kn__TEXAnmWork__getChunkData(...);
 /*TARGET 00132a70*/
 u32 kn__TEXAnmWork__isBusy(u32 a0) asm("_Z22kn__TEXAnmWork__isBusyj");
 u32 kn__TEXAnmWork__isBusy(u32 a0) {
-    u32 texAnmWork = a0;
+    U131418_TEXAnmWork* texAnmWork = (U131418_TEXAnmWork*)a0;
     u32 chunkData = kn__TEXAnmWork__getChunkData(a0);
     s32 result = 1;
     if (chunkData == 0u) goto ZERO;
-    if ((u32)((U131418_TEXAnmWork*)texAnmWork)->busy != 0u) goto RET;
+    if ((u32)texAnmWork->busy != 0u) goto RET;
 ZERO:
     result = 0u;
 RET:

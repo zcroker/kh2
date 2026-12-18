@@ -1603,8 +1603,8 @@ class SHEET { public: void mpdrive(f32 ratio); };
 extern "C" void YS__SHEET__set_mpdrive_time(u32, f32);
 void YS::SHEET::mpdrive(f32 ratio) {
     f32 f0 = ratio;
-    u32 t7 = (u32)YS_SHEET(this)->field_12c;
-    f32 f12 = ((YsSheetSub12c*)t7)->field_1c;
+    YsSheetSub12c* t7 = (YsSheetSub12c*)YS_SHEET(this)->field_12c;
+    f32 f12 = t7->field_1c;
     u32 sheet = ((YsSheetMpdrive*)this)->sheet;
     f12 = (f32)(f12 * f0);
     YS__SHEET__set_mpdrive_time(sheet, f12);
@@ -1826,9 +1826,9 @@ namespace src41 {
 void w1752_ct0_00187b90(W1752C0* c) asm("_Z17ctarget0_00187b90v");
 void w1752_ct0_00187b90(W1752C0* c) {
     if (c->p94) {
-        u8* p = c->p90;
+        YsActDesc* p = (YsActDesc*)c->p90;
         u32 t = c->v88;
-        act_owner_vm_syscallback(c, ((YsActDesc*)p)->field_a, &t, 1);
+        act_owner_vm_syscallback(c, p->field_a, &t, 1);
         YS__VM__list_append(c->p94);
         c->p94 = 0;
         c->p90 = 0;
@@ -2274,8 +2274,8 @@ namespace src50 {
 s32 act_owner_vm_syscallback(u8* o, void* a, void* b, void* c) asm("act_owner_vm_syscallback");
 s32 act_owner_vm_syscallback(u8* o, void* a, void* b, void* c) {
     void* w;
-    u8* x = YS_ACT(o)->owner;
-    w = (void*)YS_BTL(((YsActOwner*)x)->obj)->vm_p;
+    YsActOwner* x = (YsActOwner*)YS_ACT(o)->owner;
+    w = (void*)YS_BTL(x->obj)->vm_p;
     if (w) {
         if (a) { YS__VM__syscallback(w, a, b, c, 0); return 1; }
     }

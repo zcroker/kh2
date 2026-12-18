@@ -469,9 +469,9 @@ typedef char check_MagicVm_obj[(offsetof(MagicVm, obj) == 0x38) ? 1 : -1];
 
 u32 YS__MAGIC__IsFriendCasting(void) {
     for (MAGIC* n = s_list.head; n; n = n->next) {
-        u8* o = (u8*)n->vm;
-        if (((MagicVm*)o)->flags & 4) continue;
-        u8* a = ((MagicVm*)o)->obj;
+        MagicVm* o = (MagicVm*)n->vm;
+        if (o->flags & 4) continue;
+        u8* a = o->obj;
         if (!YS__OBJ__is_exist(a)) continue;
         u32 fl = ((YsObj*)a)->flags_588;
         if (!(fl & 0x4000)) continue;

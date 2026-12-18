@@ -339,9 +339,9 @@ void dk::TargetCamera::update(TcCam* c) {
     u8 buf[16];
     YS__TARGET__get_camera_collision_pos(buf, &dk_target_camera_lock_target);
     updateTargetCamera(c, (TcVec*)buf, 0.3f);
-    u32 s = func_00167f18(0);
+    TcPad* s = (TcPad*)func_00167f18(0);
     void* o = (void*)c->target;
-    if ((*(s32 (**)(void*))(*(u8**)o + 64))(o)) control((TcPad*)s, c);
+    if ((*(s32 (**)(void*))(*(u8**)o + 64))(o)) control(s, c);
     checkEyeCollision(c);
 }
 

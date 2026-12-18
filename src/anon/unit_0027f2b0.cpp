@@ -1951,11 +1951,11 @@ void Tz__ItemPicDraw__Create(s32 arg0) {
         }
     }
     if (n <= 0) n = 100;
-    u8* s = item_pic_draw_sprite + 0x18;
-    ((YiSequence*)s)->flags.w |= 8;
+    YiSequence* s = (YiSequence*)(item_pic_draw_sprite + 0x18);
+    s->flags.w |= 8;
     u64 d = fptodp((f32)n);
-    u8* q = item_pic_draw_sprite;
-    ((DkSprite*)q)->scale = __truncdfsf2(dpdiv(d, 0x4059000000000000ULL));
+    DkSprite* q = (DkSprite*)item_pic_draw_sprite;
+    q->scale = __truncdfsf2(dpdiv(d, 0x4059000000000000ULL));
     ((DkSprite*)item_pic_draw_sprite)->field_195 = 1;
     dk__Obj2D__DoubleSuicideOn(item_pic_draw_sprite);
 }

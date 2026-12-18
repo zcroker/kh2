@@ -470,9 +470,9 @@ void YS__OBJ__VTABLE_TRPLAYER__initialize(u8* p) {
 
 // ---- 001cee80 gap (never-written function)
 namespace g001cee80 {
-void func_001cee80(u8* p) asm("func_001cee80");
-void func_001cee80(u8* p) {
-    YsObj1ce6e8* o = (YsObj1ce6e8*)p;
+void func_001cee80(YsObj1ce6e8* p) asm("func_001cee80");
+void func_001cee80(YsObj1ce6e8* p) {
+    YsObj1ce6e8* o = p;
     YsObj1ce6e8* q = o->field_b44;
     f32 v = q->field_a30 * q->field_a3c;
     if (v != 0.0f) {

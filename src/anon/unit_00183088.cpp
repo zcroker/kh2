@@ -1008,8 +1008,8 @@ s32 YS__OBJ__check_step(W2042Obj* o, W2042Vec* dir, f32 s, f32 d, f32 e) {
 namespace o_49b8 {
 u32 OBJ_get_ground(u8* self) asm("_ZN2YS3OBJ10get_groundEv");
 u32 OBJ_get_ground(u8* self) {
-    u32 moveCtl = (u32)((YsMoveObj*)self)->ctl_move;
-    u32 r15 = ((YsMoveCtl*)moveCtl)->flags_8;
+    YsMoveCtl* moveCtl = (YsMoveCtl*)((YsMoveObj*)self)->ctl_move;
+    u32 r15 = moveCtl->flags_8;
     r15 = (u32)(r15 & 0x0020u);
     u32 result = (u32)((s32)0u + 18);
     if (r15 == 0u) {
@@ -1050,8 +1050,8 @@ typedef u32  (*Fn_002cf1b8)(u32, u32);
 f32 YS__OBJ__get_shadow_height(u32) asm("YS__OBJ__get_shadow_height");
 
 f32 func_00184a90(u32 moveObj) {
-    u32 moveCtl = (u32)((YsMoveObj*)moveObj)->ctl_move;
-    u32 t6 = ((YsMoveCtl*)moveCtl)->flags_8;
+    YsMoveCtl* moveCtl = (YsMoveCtl*)((YsMoveObj*)moveObj)->ctl_move;
+    u32 t6 = moveCtl->flags_8;
     u32 t5 = (u32)(t6 & 1u);
     t6 = (u32)(t6 & 0x20u);
     if (t6 != 0u) {

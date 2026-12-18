@@ -152,9 +152,9 @@ void YS__CURSOR__ctor(u8*) asm("YS__CURSOR__ctor");
 u32 YS__FONT__GetSequence(void) asm("YS__FONT__GetSequence");
 u32 func_001ab800(void) asm("func_001ab800");
 void YI__SEQUENCE__Init(u8*, u32, u32) asm("YI__SEQUENCE__Init");
-void YS__TURNPAGE__ctor_base(u8* p) asm("YS__TURNPAGE__ctor_base");
-void YS__TURNPAGE__ctor_base(u8* p) {
-    YsTurnPage* t = (YsTurnPage*)p;
+void YS__TURNPAGE__ctor_base(YsTurnPage* p) asm("YS__TURNPAGE__ctor_base");
+void YS__TURNPAGE__ctor_base(YsTurnPage* p) {
+    YsTurnPage* t = p;
     t->mode = 0;
     func_00239700((u8*)&t->seq);
     YS__CURSOR__ctor((u8*)&t->cursor);

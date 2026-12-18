@@ -1064,9 +1064,9 @@ void YS__GAMEOVER__setup(YsGameOver* o)
 namespace n001af210 {
 extern u32 ys_gameover_instance asm("ys_gameover_instance");
 // 0x001af190: unwritten C2/D2 copy, same body
-void func_001af190(u32 gameOverAddr) asm("func_001af190");
-void func_001af190(u32 gameOverAddr) {
-    YsGameOver* gameOver = (YsGameOver*)gameOverAddr;
+void func_001af190(YsGameOver* gameOverAddr) asm("func_001af190");
+void func_001af190(YsGameOver* gameOverAddr) {
+    YsGameOver* gameOver = gameOverAddr;
     u32 field04 = (u32)gameOver->field_04;
     if (field04 != 0) {
         func_00170950(field04);

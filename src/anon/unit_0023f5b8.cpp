@@ -130,13 +130,13 @@ u32 func_0023a918(...) asm("func_0023a918");
 /*TARGET 0023f6f8*/
 u32 func_0023f6f8(u32 a0, u32 a1) asm("_Z13func_0023f6f8jj");
 u32 func_0023f6f8(u32 a0, u32 a1) {
-    u32 layBaseObj = a0;
+    LayBaseObj* layBaseObj = (LayBaseObj*)a0;
     u32 result = 0;
 
     if (dk_obj2d_is_registered(a0, a1) == 0) {
         return result;
     }
-    u32 t7 = ((LayBaseObj*)layBaseObj)->field_1c;
+    u32 t7 = layBaseObj->field_1c;
     if (t7 == 0) {
         return result;
     }

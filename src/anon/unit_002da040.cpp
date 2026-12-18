@@ -391,13 +391,13 @@ void func_002da8f0(u32 a0, u32 a1) asm("_Z13func_002da8f0jj");
 // 0x002d7630: definition moved into src/anon/unit_002d6f70.cpp
 
 void func_002da8f0(u32 hmPlayer, u32 a1) {
-    u32 s0 = hmPlayer;
+    HmPlayer* s0 = (HmPlayer*)hmPlayer;
     u32 s1 = a1;
     u32 t7 = (u32)((HmPlayer*)hmPlayer)->pod;
     if (t7 != 0) {
         Ti__MGHachimitsuPod__set_run_effect(t7);
     }
-    t7 = (u32)((HmPlayer*)s0)->po;
+    t7 = (u32)s0->po;
     if (t7 != 0) {
         Ti__MGHachimitsuPo__set_run_effect(t7, s1);
     }
@@ -2429,9 +2429,9 @@ u8* func_002dc7c8(u8*) asm("func_002dc7c8");
 struct MgJumpRatioV { u8 p0[0x68]; f32 f_68; };
 f32 Ti__MGJump__get_clamped_ratio(u8* p) asm("Ti__MGJump__get_clamped_ratio");
 f32 Ti__MGJump__get_clamped_ratio(u8* p) {
-    u8* q = p + 0x8000;
+    MgJumpRatioV* q = (MgJumpRatioV*)(p + 0x8000);
     TiMgJumpConfig* r = (TiMgJumpConfig*)func_002dc7c8(p);
-    f32 f = ((MgJumpRatioV*)q)->f_68 / r->field_a0;
+    f32 f = q->f_68 / r->field_a0;
     if (f > 1.0f) f = 1.0f;
     if (f < 0.0f) f = 0.0f;
     return f;
@@ -2506,11 +2506,11 @@ void func_002dcf90_i(u8* self) {
     ref.z = 0.0f;
     f32 y = v.y + 300.0f;
     ref.y = y - 80.0f;
-    u8* p1 = func_002dc7c8(self);
-    u8* tiMgJumpConfig = func_002dc7c8(self);
+    TiMgJumpConfig* p1 = (TiMgJumpConfig*)func_002dc7c8(self);
+    TiMgJumpConfig* tiMgJumpConfig = (TiMgJumpConfig*)func_002dc7c8(self);
     f32 t = Ti__MGJump__get_clamped_ratio(self);
-    f32 lo = ((TiMgJumpConfig*)tiMgJumpConfig)->cam_angle_start;
-    f32 ang = (((TiMgJumpConfig*)p1)->cam_angle_end - lo) * t + lo;
+    f32 lo = tiMgJumpConfig->cam_angle_start;
+    f32 ang = (p1->cam_angle_end - lo) * t + lo;
     pos.y = y - sinf(ang) * ((TiMgJump*)self)->cam_radius;
     pos.z = -cosf(ang) * ((TiMgJump*)self)->cam_radius;
     ref.x = pos.x = v.x * ((TiMgJump*)self)->cam_x_scale;
@@ -2648,8 +2648,8 @@ f32 Ti__MGJump__cfg_get_field10(u32 a0, u32 a1) asm("_Z27Ti__MGJump__cfg_get_fie
 f32 Ti__MGJump__cfg_get_field10(u32 a0, u32 a1) {
     (void)a0;
     u32 s0 = a1;
-    u32 p = func_002dc7c8();
-    return ((TiMgJumpConfig*)p)->field_10[s0];
+    TiMgJumpConfig* p = (TiMgJumpConfig*)func_002dc7c8();
+    return p->field_10[s0];
 }
 }  // namespace n002dd250
 
@@ -2661,8 +2661,8 @@ f32 get_float_indexed(u32 a0, u32 a1) asm("_Z17get_float_indexedjj");
 f32 get_float_indexed(u32 a0, u32 a1) {
     (void)a0;
     u32 s0 = a1;
-    u32 p = func_002dc7c8();
-    return ((TiMgJumpConfig*)p)->field_40[s0];
+    TiMgJumpConfig* p = (TiMgJumpConfig*)func_002dc7c8();
+    return p->field_40[s0];
 }
 }  // namespace n002dd280
 
@@ -2672,8 +2672,8 @@ u32 func_002dc7c8(...) asm("func_002dc7c8");
 /*TARGET 002dd2b0*/
 f32 Ti__MGJump__cfg_get_field74() asm("_Z27Ti__MGJump__cfg_get_field74v");
 f32 Ti__MGJump__cfg_get_field74() {
-    u32 p = func_002dc7c8();
-    return ((TiMgJumpConfig*)p)->field_74;
+    TiMgJumpConfig* p = (TiMgJumpConfig*)func_002dc7c8();
+    return p->field_74;
 }
 }  // namespace n002dd2b0
 
@@ -2804,11 +2804,11 @@ void YS__MISSION__AddComboCounter(u32, u32, f32) asm("_Z28YS__MISSION__AddComboC
 /*TARGET 002dd4a8*/
 void Ti__MGJump__add_combo_count(u32 a0, u32 a1) asm("_Z27Ti__MGJump__add_combo_countjj");
 void Ti__MGJump__add_combo_count(u32 tiMgJumpArg, u32 a1) {
-    u32 tiMgJump = tiMgJumpArg;
+    TiMgJump* tiMgJump = (TiMgJump*)tiMgJumpArg;
     u32 s1 = a1;
     YS__MISSION__AddComboCounter(s1, 0, 0.0f);
 
-    ((TiMgJump*)tiMgJump)->combo_count += s1;
+    tiMgJump->combo_count += s1;
 }
 }  // namespace n002dd4a8
 

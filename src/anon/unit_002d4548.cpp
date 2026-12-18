@@ -888,8 +888,8 @@ s32 Ti__MGOarashiPlayer__is_contact_piglet_ready(u8* p) {
     MGOPlayer* s = (MGOPlayer*)p;
     Vq* pos = (Vq*)s->pos;
     if (!s->field_c1c) return 0;
-    u8* v = func_0016bc20p(s->field_c1c, 5, -1);
-    f32 rad = ((CollV*)v)->f_10;
+    CollV* v = (CollV*)func_0016bc20p(s->field_c1c, 5, -1);
+    f32 rad = v->f_10;
     Vq* q = func_0016c028v(s->field_c1c);
     f32 l = vlen(vsub(*pos, *q));
     return l < rad ? 1 : 0;
@@ -1066,9 +1066,9 @@ namespace n002d5b48 {
 /*TARGET 002d5b48*/
 void Ti__MGOarashiPlayer__stop_tornado_attack(u32 a0) asm("_Z40Ti__MGOarashiPlayer__stop_tornado_attackj");
 void Ti__MGOarashiPlayer__stop_tornado_attack(u32 a0) {
-    u8* s0 = (u8*)a0;
+    MGOPlayer* s0 = (MGOPlayer*)a0;
     s32 t7 = -1;
-    MGOPlayer* s = (MGOPlayer*)s0;
+    MGOPlayer* s = s0;
     u32 tornado_obj = s->tornado_obj;
     if (tornado_obj != 0) {
         if (s->field_c3c >= 0) {
@@ -1132,12 +1132,12 @@ namespace n002d5c40 {
 /*TARGET 002d5c40*/
 u32 Ti__MGOarashiPlayer__get_current_attack_type(u32 a0) asm("_Z44Ti__MGOarashiPlayer__get_current_attack_typej");
 u32 Ti__MGOarashiPlayer__get_current_attack_type(u32 a0) {
-    u32 mgoPlayer = a0;
+    MGOPlayer* mgoPlayer = (MGOPlayer*)a0;
     u32 result;
     if (Ti__MGOarashiPlayer__is_attack_move(a0) != 0) {  // is_field340_eq151
         result = 1;
     } else {
-        u32 kind = ((MGOPlayer*)mgoPlayer)->ctl_mgo->kind;
+        u32 kind = mgoPlayer->ctl_mgo->kind;
         result = 2;
         if ((kind ^ 0x37) != 0) {
             u32 a0v = kind ^ 0x38;

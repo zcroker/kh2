@@ -54,10 +54,10 @@ void RectBase::setGsUV(u64 uv0, u64 uv1) {
     reinterpret_cast<RectBaseLayout*>(this)->gs_uv_e0 = uv1;
 }
 // 14b5f8 (never written before): the second UV register pair
-void func_0014b5f8(u8* p, u64 uv0, u64 uv1) asm("func_0014b5f8");
-void func_0014b5f8(u8* p, u64 uv0, u64 uv1) {
-    ((RectBaseLayout*)p)->gs_uv_d8 = uv0;
-    ((RectBaseLayout*)p)->gs_uv_e8 = uv1;
+void func_0014b5f8(RectBaseLayout* p, u64 uv0, u64 uv1) asm("func_0014b5f8");
+void func_0014b5f8(RectBaseLayout* p, u64 uv0, u64 uv1) {
+    p->gs_uv_d8 = uv0;
+    p->gs_uv_e8 = uv1;
 }
 void RectBase::setGsFrame(u64 frame) { reinterpret_cast<RectBaseLayout*>(this)->gs_frame = frame; }
 void RectBase::setGsZbuf(u64 zbuf) { reinterpret_cast<RectBaseLayout*>(this)->gs_zbuf = zbuf; }

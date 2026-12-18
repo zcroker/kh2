@@ -295,8 +295,8 @@ u32 YS__ACTION_CARPET__calc_movement(u8* a0) asm("_Z32YS__ACTION_CARPET__calc_mo
 extern u32 D_00352130_b2b58 asm("ys_pref_player");
 u32 YS__ACTION_CARPET__calc_movement(u8* obj) {
     f32 f1 = U1B_OBJ(obj)->field_f0;
-    u32 p = D_00352130_b2b58;
-    f32 f0 = ((YsU1bPrefPlayer*)p)->field_b0;
+    YsU1bPrefPlayer* p = (YsU1bPrefPlayer*)D_00352130_b2b58;
+    f32 f0 = p->field_b0;
     if (f0 <= f1) {
         return 1;
     }
@@ -325,8 +325,8 @@ u32 YS__ACTION_CARPETJUMP__start(u32 actionArg, u32 objArg) {
     u32 obj = objArg;
 
     if (YS__OBJ__is_jump(objArg) == 0) {  // obj_is_enabled
-        u32 u1bPos = YS__OBJ__get_pos(obj);  // obj_get_attach_or_alt
-        U1B_OBJ(obj)->jump_start_y = ((YsU1bPos*)u1bPos)->y;
+        YsU1bPos* u1bPos = (YsU1bPos*)YS__OBJ__get_pos(obj);  // obj_get_attach_or_alt
+        U1B_OBJ(obj)->jump_start_y = u1bPos->y;
     }
 
     return YS__ACTION_JUMP__start(action, obj);
@@ -1718,10 +1718,10 @@ static inline s32 rd4_1b4c48(s8* b) { return b[0] | (b[1] << 8) | (b[2] << 16) |
 /*TARGET 001b4c48*/
 void YS__LIMIT__set_image(u8* p, u32* out, s8* b) asm("YS__LIMIT__set_image");
 void YS__LIMIT__set_image(u8* p, u32* out, s8* b) {
-    u8* x = func_00168b88_4c48(U1B_LIMIT(p)->bar, 24, rd4_1b4c48(b), 0);
-    u8* y = func_00168b88_4c48(U1B_LIMIT(p)->bar, 25, rd4_1b4c48(b), 0);
-    u32 a = ((BarEntry*)x)->data;
-    u32 c = ((BarEntry*)y)->data;
+    BarEntry* x = (BarEntry*)func_00168b88_4c48(U1B_LIMIT(p)->bar, 24, rd4_1b4c48(b), 0);
+    BarEntry* y = (BarEntry*)func_00168b88_4c48(U1B_LIMIT(p)->bar, 25, rd4_1b4c48(b), 0);
+    u32 a = x->data;
+    u32 c = y->data;
     out[0] = a;
     out[1] = c;
 }
@@ -2542,11 +2542,11 @@ u32 func_001b5cb8(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 001b5cd8 (was gap, never written) (C2 copy of 0x1b5ce8)
 namespace n001b5cd8 {
-void func_001b5cd8(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001b5cd8");
-void func_001b5cd8(u32 changeIn, u32 a1, u32 obj, u32 a3) {
-    ((YsChangeIn*)changeIn)->field_0 = a1;
-    ((YsChangeIn*)changeIn)->obj = obj;
-    ((YsChangeIn*)changeIn)->field_8 = a3;
+void func_001b5cd8(YsChangeIn* a0, u32 a1, u32 a2, u32 a3) asm("func_001b5cd8");
+void func_001b5cd8(YsChangeIn* changeIn, u32 a1, u32 obj, u32 a3) {
+    changeIn->field_0 = a1;
+    changeIn->obj = obj;
+    changeIn->field_8 = a3;
 }
 }
 
@@ -2691,9 +2691,9 @@ namespace n001b5fe0 {
 /*TARGET 001b5fe0*/
 void func_001b5fe0(u32 a0) asm("_Z13func_001b5fe0j");
 void func_001b5fe0(u32 taskArg) {
-    u32 task = taskArg;
+    TASK* task = (TASK*)taskArg;
     u32 v0 = func_001a8bd0(-1);
-    party_move_member_to_last(v0, ((TASK*)task)->work);
+    party_move_member_to_last(v0, task->work);
     YS__VOICE__ReadEnd();
     func_001c8d98((u32)&D_00351ec0, 2);
     D_00351180 = 0;

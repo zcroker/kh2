@@ -490,9 +490,9 @@ namespace n0031f940 {
 
 typedef void (*VFn)(void*);
 /*TARGET 0031f940*/
-void YS__WINDOW_OBJ2D__draw(u8* p) asm("YS__WINDOW_OBJ2D__draw");
-void YS__WINDOW_OBJ2D__draw(u8* p) {
-    void* o = *(void**)&((YsWindowObj2d*)p)->child;
+void YS__WINDOW_OBJ2D__draw(YsWindowObj2d* p) asm("YS__WINDOW_OBJ2D__draw");
+void YS__WINDOW_OBJ2D__draw(YsWindowObj2d* p) {
+    void* o = *(void**)&p->child;
     (*(VFn*)((*(u8**)o) + 16))(o);
 }
 }  // namespace n0031f940

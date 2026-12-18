@@ -160,16 +160,16 @@ void jmreport_set_story_mess(void) asm("jmreport_set_story_mess");
 void jmreport_set_story_mess(void) {
     u8* s = GetSeqTbl_w1772();
     s8* q = GetMenuInfo_w1772();
-    u8* a = s + 1632;
-    u8* b = s + 2068;
-    u8* c = s + 2504;
-    u8* d = s + 2940;
+    DkSpriteMessage* a = (DkSpriteMessage*)(s + 1632);
+    DkSpriteMessage* b = (DkSpriteMessage*)(s + 2068);
+    DkSpriteMessage* c = (DkSpriteMessage*)(s + 2504);
+    DkSpriteMessage* d = (DkSpriteMessage*)(s + 2940);
     s32 x, y;
     jminfo_get_story_msg_ids(*q, &x, &y);
-    ((DkSpriteMessage*)a)->text = tail4_w1772(x);
-    ((DkSpriteMessage*)b)->text = tail4_w1772(12883);
-    ((DkSpriteMessage*)c)->text = tail4_w1772(y);
-    ((DkSpriteMessage*)d)->text = tail4_w1772(12884);
+    a->text = tail4_w1772(x);
+    b->text = tail4_w1772(12883);
+    c->text = tail4_w1772(y);
+    d->text = tail4_w1772(12884);
 }
 }  // namespace n002960d0
 
@@ -591,11 +591,11 @@ void Tz__JmReport__CreateGra(u8 flag) {
         }
         u8* ob = w + i * 0x198;
         u8* o = ob + 0x4398;
-        u8* o2 = ob + 0x43b0;
+        JmSpriteSeq* o2 = (JmSpriteSeq*)(ob + 0x43b0);
         dk__Sprite__create(o, id, c, w + i * 0x1a0 + 0xdca0, x, 0);
         ((DkSprite*)o)->sq_num = y;
         func_00139620(o);
-        ((JmSpriteSeq*)o2)->flags_b8 |= 8;
+        o2->flags_b8 |= 8;
         o[0x195] = 1;
         if (i == 0) {
             u8* p = w + 0x4398;

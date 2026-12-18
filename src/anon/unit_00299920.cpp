@@ -215,8 +215,8 @@ void Tz__JmCollection__SetupSelMess(void) {
             break;
         }
         }
-        u8* item = func_002891b8(jiminy_list_sel, n);
-        ((DkSpriteMessage*)item)->text = YS__MESSAGE__Get(D_00374910[i]);
+        DkSpriteMessage* item = (DkSpriteMessage*)func_002891b8(jiminy_list_sel, n);
+        item->text = YS__MESSAGE__Get(D_00374910[i]);
         if (show && a) {
             s32 v = b ? D_0037490c : D_00374908;
             func_00138c10(seq + n * 408 + 0xa998, v);

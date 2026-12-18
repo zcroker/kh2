@@ -1099,8 +1099,8 @@ void YS__SORA__SORA(u8* p, s32 a1, s32 a2) {
         }
     }
     if (a2 == 6) {
-        u8* q = YS__SELECTOR__SetPauseMode(0x1D);
-        ((Ys1cfPause*)q)->field_18 = YS__MESSAGE__Get(0xC44F);
+        Ys1cfPause* q = (Ys1cfPause*)YS__SELECTOR__SetPauseMode(0x1D);
+        q->field_18 = YS__MESSAGE__Get(0xC44F);
         return;
     }
     func_001c11a8(0x1D);

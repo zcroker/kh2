@@ -632,7 +632,7 @@ namespace n00115128 {
 /*TARGET 00115128*/
 void func_00115128(u32 param_1, u32 param_2) asm("_Z13func_00115128jj");
 void func_00115128(u32 param_1, u32 param_2) {
-    u32 friendPersonality = param_1;
+    KnFriendPersonality* friendPersonality = (KnFriendPersonality*)param_1;
     if (param_2 != 0) {
         u32 a1 = (u32)((Arg115128*)param_2)->sub;
         if (a1 != 0) {
@@ -640,7 +640,7 @@ void func_00115128(u32 param_1, u32 param_2) {
                 u32 s0 = (u32)&D_0036a698;
                 u32 obj = ((KnFriendPersonality*)param_1)->obj;
                 if (func_001883d8(obj + 0x300, s0) != 0) {
-                    func_00188170(((KnFriendPersonality*)friendPersonality)->obj + 0x300, s0);
+                    func_00188170(friendPersonality->obj + 0x300, s0);
                     return;
                 }
             }

@@ -162,11 +162,11 @@ f32 yi_sequence_get_total_time(u8* a0) asm("_Z26yi_sequence_get_total_timePh");
 // 0x00237a68: definition moved into src/anon/unit_00237068.cpp
 
 f32 yi_sequence_get_total_time(u8* a0) {
-    u8* sequence = a0;
+    YiSequence* sequence = (YiSequence*)a0;
     s32 allFrame = YI__SEQUENCE__GetAllFrame((u32)a0);  // find_entry_in_group
     f32 result = (f32)allFrame;
     f32 f1 = *(f32*)((u8*)&dk_vsync_frame_time);
-    f32 f2 = ((YiSequence*)sequence)->speed;
+    f32 f2 = sequence->speed;
     result = result * f1;
     result = result * f2;
     return result;
@@ -248,8 +248,8 @@ u32 yi_sequence_is_empty(u32 sequence) {
     s32 stride = 36;
     u32 base = (u32)((YiSequence*)sequence)->ranges;
     idx = idx * stride;
-    u32 p = idx + base;
-    u32 v = ((SeqRange*)p)->count;
+    SeqRange* p = (SeqRange*)(idx + base);
+    u32 v = p->count;
     return v < 1;
 }
 }  // namespace n00239cf0
@@ -375,11 +375,11 @@ patch_flags:
 
 // 00239e40 (was gap)
 namespace n00239e40 {
-void func_00239e40(u8* p, f32* x, f32* y, f32* z) asm("func_00239e40");
-void func_00239e40(u8* p, f32* x, f32* y, f32* z) {
-    *x = ((YiSequence*)p)->scale[0];
-    *y = ((YiSequence*)p)->scale[1];
-    *z = ((YiSequence*)p)->scale[2];
+void func_00239e40(YiSequence* p, f32* x, f32* y, f32* z) asm("func_00239e40");
+void func_00239e40(YiSequence* p, f32* x, f32* y, f32* z) {
+    *x = p->scale[0];
+    *y = p->scale[1];
+    *z = p->scale[2];
 }
 }  // namespace n00239e40
 
@@ -658,11 +658,11 @@ namespace n0023a8a8 {
 u32 YI__SEQUENCE__UpdateActive(...) asm("YI__SEQUENCE__UpdateActive");
 f32 func_0023a8a8(u8* a0) asm("func_0023a8a8");
 f32 func_0023a8a8(u8* sequence) {
-    u8* s0 = sequence;
+    YiSequence* s0 = (YiSequence*)sequence;
     if (((YiSequence*)sequence)->active_valid == 0) {
         YI__SEQUENCE__UpdateActive((u32)sequence);
     }
-    return ((YiSequence*)s0)->active_scale_x;
+    return s0->active_scale_x;
 }
 }  // namespace n0023a8a8
 
@@ -672,11 +672,11 @@ u32 YI__SEQUENCE__UpdateActive(...) asm("YI__SEQUENCE__UpdateActive");
 /*TARGET 0023a8e0*/
 f32 yi_sequence_get_active_scale_y(u8* a0) asm("_Z30yi_sequence_get_active_scale_yPh");
 f32 yi_sequence_get_active_scale_y(u8* sequence) {
-    u8* s0 = sequence;
+    YiSequence* s0 = (YiSequence*)sequence;
     if (((YiSequence*)sequence)->active_valid == 0) {
         YI__SEQUENCE__UpdateActive((u32)sequence);
     }
-    return ((YiSequence*)s0)->active_scale_y;
+    return s0->active_scale_y;
 }
 }  // namespace n0023a8e0
 

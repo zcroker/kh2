@@ -259,8 +259,8 @@ void Tz__TTPT__LoopAll(void) {
     SETANIM(ttpt_layout, 32);
     if (func_0028acc8(ttpt_top_sel)) {
         func_0028ab20(ttpt_top_sel);
-        u8* s = ttpt_get_item_info(func_002891e8(ttpt_top_sel));
-        SETANIM(ttpt_item_info_layout, ((TtptItemInfo*)s)->anim);
+        TtptItemInfo* s = (TtptItemInfo*)ttpt_get_item_info(func_002891e8(ttpt_top_sel));
+        SETANIM(ttpt_item_info_layout, s->anim);
     }
     SETANIM(D_0035edd8, 35);
     func_0028da70(D_0035ede0, 33);

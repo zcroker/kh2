@@ -683,8 +683,8 @@ u8* bar_find_nth(void*, u32, u32) asm("bar_find_nth");  // entry_array_find_nth
 s32 YS__MOTION__is_change(u8* motion) {
     void* anim = YS__MOTION__start_id(motion, YS__MOTION__id_to_num(motion));
     if (anim) {
-        u8* entry = bar_find_nth(anim, 9, 0);  // entry_array_find_nth
-        if ((u32)YS_MOTION(motion)->anim != ((BarEntry*)entry)->data) return 1;
+        BarEntry* entry = (BarEntry*)bar_find_nth(anim, 9, 0);  // entry_array_find_nth
+        if ((u32)YS_MOTION(motion)->anim != entry->data) return 1;
     }
     return 0;
 }

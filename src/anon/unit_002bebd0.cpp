@@ -34,10 +34,10 @@
 // ---- 002bebd0 from src/anon/batch_w44.cpp
 namespace n002bebd0 {
 void func_0017f540(void*, s32, f32, f32) asm("func_0017f540");
-void worldmap__ActionShip__control(void*, u8* o) asm("worldmap__ActionShip__control");
-void worldmap__ActionShip__control(void*, u8* o) {
+void worldmap__ActionShip__control(void*, WmActionShip* o) asm("worldmap__ActionShip__control");
+void worldmap__ActionShip__control(void*, WmActionShip* o) {
     s32 c = 0;
-    WmActionShip* s = (WmActionShip*)o;
+    WmActionShip* s = o;
     f32 f = s->field_1c;
     if (0.0f < f && !(f < (s->field_110 + s->field_114) * 0.5f)) c = 153;
     func_0017f540(s->motion, c, 8.0f, 0.0f);
@@ -57,9 +57,9 @@ void* worldmap__ActionShip__calc_movement(void* a, void*, u8* c) {
 
 // ---- 002bec70 gap
 namespace n002bec70 {
-void func_002bec70(void*, u8* o) asm("func_002bec70");
-void func_002bec70(void*, u8* o) {
-    ((WmActionShip*)o)->flags |= 0x4000000;
+void func_002bec70(void*, WmActionShip* o) asm("func_002bec70");
+void func_002bec70(void*, WmActionShip* o) {
+    o->flags |= 0x4000000;
 }
 }  // namespace n002bec70
 
@@ -139,9 +139,9 @@ namespace n002bee08 {
 extern u8 D_00361980[] asm("D_00361980");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 typedef void (*VFn)(void*);
-void func_002bee08(u8* p) asm("func_002bee08");
-void func_002bee08(u8* p) {
-    WmMessageWidget* w = (WmMessageWidget*)p;
+void func_002bee08(WmMessageWidget* p) asm("func_002bee08");
+void func_002bee08(WmMessageWidget* p) {
+    WmMessageWidget* w = p;
     w->vtbl = D_00361980;
     WmMsgBox* o = w->box;
     ((VFn*)o->vtbl)[3](o);
@@ -154,9 +154,9 @@ namespace n002bee58 {
 extern u8 D_00361980[] asm("D_00361980");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 typedef void (*VFn)(void*);
-void worldmap__MessageWidget__dtor(u8* p) asm("worldmap__MessageWidget__dtor");
-void worldmap__MessageWidget__dtor(u8* p) {
-    WmMessageWidget* w = (WmMessageWidget*)p;
+void worldmap__MessageWidget__dtor(WmMessageWidget* p) asm("worldmap__MessageWidget__dtor");
+void worldmap__MessageWidget__dtor(WmMessageWidget* p) {
+    WmMessageWidget* w = p;
     w->vtbl = D_00361980;
     WmMsgBox* o = w->box;
     ((VFn*)o->vtbl)[3](o);
@@ -184,9 +184,9 @@ void worldmap__MessageWidget__dtor_delete(u8* o) {
 
 // ---- 002beef8 from src/anon/auto80_199_queue.cpp
 namespace n002beef8 {
-u32 worldmap_msgwidget_update(u8* self) asm("_Z25worldmap_msgwidget_updatePh");
-u32 worldmap_msgwidget_update(u8* self) {
-    WmMessageWidget* w = (WmMessageWidget*)self;
+u32 worldmap_msgwidget_update(WmMessageWidget* self) asm("_Z25worldmap_msgwidget_updatePh");
+u32 worldmap_msgwidget_update(WmMessageWidget* self) {
+    WmMessageWidget* w = self;
     u32 a0 = (u32)w->box;
     u32 t7 = *(u32*)a0;
     ((void (*)(u32))((u32*)t7)[5])(a0);
@@ -319,9 +319,9 @@ extern u8 menu_widget_vtable asm("menu_widget_vtable");
 void func_00170950(u32) asm("_ZN2YS10CACHE_BUFF4FreeEPv");
 void YI__LAYOUT__dtor(void*) asm("YI__LAYOUT__dtor");
 void YI__IMAGE_FREEZE__dtor(void*) asm("YI__IMAGE_FREEZE__dtor");
-void func_002bf170(u8* self) asm("func_002bf170");
-void func_002bf170(u8* self) {
-    WmRootWindow* r = (WmRootWindow*)self;
+void func_002bf170(WmRootWindow* self) asm("func_002bf170");
+void func_002bf170(WmRootWindow* self) {
+    WmRootWindow* r = self;
     *(u32*)&r->vtbl = (u32)&worldmap_root_window_vtable;
     worldmap_root_window_instance = 0;
 
@@ -341,9 +341,9 @@ void func_002bf170(u8* self) {
 
 // ---- 002bf1f0 from src/anon/auto80_199_queue.cpp
 namespace n002bf1f0 {
-void worldmap__RootWindow__dtor(u8* self) asm("_Z26worldmap__RootWindow__dtorPh");
-void worldmap__RootWindow__dtor(u8* self) {
-    WmRootWindow* r = (WmRootWindow*)self;
+void worldmap__RootWindow__dtor(WmRootWindow* self) asm("_Z26worldmap__RootWindow__dtorPh");
+void worldmap__RootWindow__dtor(WmRootWindow* self) {
+    WmRootWindow* r = self;
     *(u32*)&r->vtbl = (u32)&worldmap_root_window_vtable;
     worldmap_root_window_instance = 0;
 

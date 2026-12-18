@@ -175,8 +175,8 @@ u32 cmequip_set_weapon(u32 a0) asm("_Z18cmequip_set_weaponj");
 u32 cmequip_set_weapon(u32 a0) {
     u32 s1 = a0;
     u32 s2 = func_00257070(1);
-    u32 v0 = func_00281180(cm_top_party_info, s2);
-    u16* member_rec = (u16*)((CmPartyInfo27*)v0)->member_rec;
+    CmPartyInfo27* v0 = (CmPartyInfo27*)func_00281180(cm_top_party_info, s2);
+    u16* member_rec = (u16*)v0->member_rec;
 
     u32 cur = member_rec[0];
     u32 r = 0;
@@ -246,10 +246,10 @@ u32 cmequip_set_armor(u32 a0, u32 a1) {
     u32 s1 = a1;
     u32 t = func_00257070(1);
 
-    u32 ptr = func_00281180(cm_top_party_info, t);
-    u32 base = ((CmPartyInfo27*)ptr)->member_rec;
+    CmPartyInfo27* ptr = (CmPartyInfo27*)func_00281180(cm_top_party_info, t);
+    CmEquipSlots26a* base = (CmEquipSlots26a*)((CmPartyInfo27*)ptr)->member_rec;
 
-    CmEquipSlots26a* m = (CmEquipSlots26a*)base;
+    CmEquipSlots26a* m = base;
 
     u32 cur = m->armor[s0];
     if (cur == s1) {
@@ -278,10 +278,10 @@ u32 cmequip_set_accessory(u32 a0, u32 a1) {
     u32 s1 = a1;
     u32 t = func_00257070(1);
 
-    u32 ptr = func_00281180(cm_top_party_info, t);
-    u32 base = ((CmPartyInfo27*)ptr)->member_rec;
+    CmPartyInfo27* ptr = (CmPartyInfo27*)func_00281180(cm_top_party_info, t);
+    CmEquipSlots26a* base = (CmEquipSlots26a*)((CmPartyInfo27*)ptr)->member_rec;
 
-    CmEquipSlots26a* m = (CmEquipSlots26a*)base;
+    CmEquipSlots26a* m = base;
 
     u32 cur = m->accessory[s0];
     if (cur == s1) {
@@ -318,8 +318,8 @@ struct Six { u8 b0, b1, b2, b3, b4, b5; };
 /*TARGET 0026af30*/
 s32 cmequip_set_item(s32 idx, u32 id) asm("cmequip_set_item");
 s32 cmequip_set_item(s32 idx, u32 id) {
-    u8* b = func_00281180(cm_top_party_info, func_00257070(1));
-    u16* e = (u16*)(idx * 2 + ((CmPartyInfo27*)b)->member_rec);
+    CmPartyInfo27* b = (CmPartyInfo27*)func_00281180(cm_top_party_info, func_00257070(1));
+    u16* e = (u16*)(idx * 2 + b->member_rec);
     if (e[26]) YS__ITEM__Get(e[26], 100, 0);
     Six* t = (Six*)func_00281f20(cm_equip_work);
     u32 n = func_0028b040(camp_menu_list_sel) - 1;

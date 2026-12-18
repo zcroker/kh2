@@ -206,7 +206,7 @@ void dk__DangleCamera__calcEyeTarget(BcCam* c) {
 }
 
 void dk__DangleCamera__update(BcCam* c) {
-    s32 mode = func_00167f18(0);
+    BcPad* mode = (BcPad*)func_00167f18(0);
     if (!c->target->vt->IsValid(c->target)) return;
     dk__BookCamera__saveState(c);
     if (dk_book_camera_first_update == 1) {
@@ -226,7 +226,7 @@ void dk__DangleCamera__update(BcCam* c) {
         c->out = dk__ObjCamera__getTargetYaw(c);
         dk_book_camera_first_update = 0;
     } else {
-        dk__DangleCamera__control((BcPad*)mode, c);
+        dk__DangleCamera__control(mode, c);
         if (dk__ObjCamera__collision_2(&c->v112, &c->v128, &c->v96, 1, 1)) {
             dk__BookCamera__restoreState(c);
             dk__DangleCamera__calcEyeTarget(c);
@@ -237,9 +237,9 @@ void dk__DangleCamera__update(BcCam* c) {
 
 void dk__DangleCamera__create(void) {
     dk__ObjCamera__cancelSubjective(30.0f);
-    u8* p = func_00140df0();
+    BcCam* p = (BcCam*)func_00140df0();
     func_00140dc0();
-    ((BcCam*)p)->mode = 6;
+    p->mode = 6;
     dk_book_camera_first_update = 1;
 }
 

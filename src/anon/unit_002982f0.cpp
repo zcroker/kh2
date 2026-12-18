@@ -575,11 +575,11 @@ void Tz__JmAlbum__UpdateMess(void) asm("Tz__JmAlbum__UpdateMess");
 void Tz__JmAlbum__UpdateMess(void) {
     if (func_00287bc0() != 5) return;
     u8* v;
-    u8* s = func_002766d0() + 3376;
+    DkSpriteMessage* s = (DkSpriteMessage*)(func_002766d0() + 3376);
     v = func_002983d8(D_0035f598[D_0035f5a0 + 2]);
-    ((DkSpriteMessage*)s)->text = YS__MESSAGE__Get(((JmAlbumEntry*)v)->msg_id);
-    u8* spriteMessage = func_002891b8(jiminy_list_sel, 0);
-    ((DkSpriteMessage*)spriteMessage)->text = YS__MESSAGE__Get(((JmAlbumEntry*)v)->field_a);
+    s->text = YS__MESSAGE__Get(((JmAlbumEntry*)v)->msg_id);
+    DkSpriteMessage* spriteMessage = (DkSpriteMessage*)func_002891b8(jiminy_list_sel, 0);
+    spriteMessage->text = YS__MESSAGE__Get(((JmAlbumEntry*)v)->field_a);
 }
 }  // namespace n00298e48
 

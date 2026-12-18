@@ -25,8 +25,8 @@ extern u8* D_0036e180 asm("D_0036e180");
 f32 YS__PRIZE_PO__table_field4(u32 a0) asm("_Z26YS__PRIZE_PO__table_field4j");
 f32 YS__PRIZE_PO__table_field4(u32 a0) {
     a0 = a0 << 4;
-    u8* p = (u8*)&D_0036e180 + a0;
-    return ((YsPoTableEntry*)p)->field_4;
+    YsPoTableEntry* p = (YsPoTableEntry*)((u8*)&D_0036e180 + a0);
+    return p->field_4;
 }
 }  // namespace n001ca8e0
 
@@ -49,9 +49,9 @@ void sound_create_se_at_pos(...) asm("sound_create_se_at_pos");
 void YS__PRIZEEFFECT_PO__play_se(u8* prizeEffectArg) asm("_Z27YS__PRIZEEFFECT_PO__play_sePh");
 void YS__PRIZEEFFECT_PO__play_se(u8* prizeEffectArg) {
     u8 tmp[16];
-    u8* prizeEffect = prizeEffectArg;
+    YsPrizeEffect* prizeEffect = (YsPrizeEffect*)prizeEffectArg;
     YS__OBJ__get_center_pos(tmp, *(u32*)&ys_player);
-    f32* t7 = ((YsPrizeEffect*)prizeEffect)->field_4c;
+    f32* t7 = prizeEffect->field_4c;
     sound_create_se_at_pos(*(u32*)&t7[3], tmp);
 }
 }  // namespace n001ca910

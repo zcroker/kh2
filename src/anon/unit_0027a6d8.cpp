@@ -1137,8 +1137,8 @@ void Tz__CmAbility__SetEquip(s32 i, u8 f) asm("Tz__CmAbility__SetEquip");
 void Tz__CmAbility__SetEquip(s32 i, u8 f) {
     s32 a, b;
     cmability_split_type_index(func_002570a0(15), &a, &b);
-    u8* v = func_00281180(cm_top_party_info, a ? 0 : b);
-    u8* t = (u8*)((CmPartyInfo27*)v)->member_rec;
+    CmPartyInfo27* v = (CmPartyInfo27*)func_00281180(cm_top_party_info, a ? 0 : b);
+    u8* t = (u8*)v->member_rec;
     ((E27d*)((u8*)cm_ability_work + i * 8))->b14 = f;
     ((W27c*)(t + ((E27d*)((u8*)cm_ability_work + i * 8))->b15 * 2 + 80))->h.flag = f != 0;
 }

@@ -1475,9 +1475,9 @@ static inline s32 tst_002abff0(s32 a0, s32 b) {
 s32 Tz__JmNewInfo__isStoryNew(s32 a0, s32 storyWorldIdx) asm("Tz__JmNewInfo__isStoryNew");
 s32 Tz__JmNewInfo__isStoryNew(s32 a0, s32 storyWorldIdx) {
     s32 res = 0;
-    u8* v = func_00294000(1);
+    JmDataHdr* v = (JmDataHdr*)func_00294000(1);
     if (storyWorldIdx < 0) {
-        for (s32 i = 0; i < ((JmDataHdr*)v)->count; i++) {
+        for (s32 i = 0; i < v->count; i++) {
             s32 b = Tz__JmNewInfo__GetStoryWorldIdx(a0, i);
             if (b >= 0) {
                 res = tst_002abff0(a0, b);
@@ -1501,10 +1501,10 @@ s32 Tz__JmNewInfo__isStoryHist(s32 a, s32 id) asm("Tz__JmNewInfo__isStoryHist");
 s32 Tz__JmNewInfo__isStoryHist(s32 a, s32 id) {
     s32 base = Jm_GetSram_w8028();
     s32 r = 1;
-    s32 t = Jm_GetData_w8028(1);
+    JmDataHdr* t = (JmDataHdr*)Jm_GetData_w8028(1);
     if (id < 0) {
         s32 i;
-        for (i = 0; i < ((JmDataHdr*)t)->count; i++) {
+        for (i = 0; i < t->count; i++) {
             s32 bit = Tz__JmNewInfo__GetStoryWorldIdx(a, i);
             if (bit >= 0) {
                 s32 q = jm_new_info_flags + a * 4;
@@ -2257,8 +2257,8 @@ extern JmSram* jm_complete_flags asm("jm_complete_flags");
 s32 Tz__JmComplete__isBattleComp(void) asm("Tz__JmComplete__isBattleComp");
 s32 Tz__JmComplete__isBattleComp(void) {
     s32 r = 1;
-    u8* v = func_00294000(6);
-    for (s32 i = 0; i < ((JmDataHdr*)v)->count; i++) {
+    JmDataHdr* v = (JmDataHdr*)func_00294000(6);
+    for (s32 i = 0; i < v->count; i++) {
         u32* bits = jm_complete_flags->bits_84;
         if (!(*(u32*)(((u32)i >> 5) * 4 + (u32)bits) & (1 << (i & 31)))) {
             r = 0;

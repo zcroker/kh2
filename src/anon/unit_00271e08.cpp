@@ -752,10 +752,10 @@ void func_00272f48(s32 a0, s32 a1, u32 a2, u32 a3, u8* o) {
     u8 buf[96];
     s32 x, y, w, h;
     s32 m = func_00287bc0();
-    u8* p = func_00257770();
+    TzCmStatMenu* p = (TzCmStatMenu*)func_00257770();
     s32 n = Tz__Select__GetPtr2Idx(camp_menu_list_sel, o);
     if ((u32)(m - 27) < 2 && n < func_0028afa8(camp_menu_list_sel) && Tz__CmCustom__CurPos2CustomType(n) != 3) {
-        YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, ((TzCmStatMenu*)p)->text_b110[n], ((DkSpriteMessage*)o)->font_size, 1);
+        YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, p->text_b110[n], ((DkSpriteMessage*)o)->font_size, 1);
         dk__Sprite__getPosAddOffset(o, &x, &y);
         func_00138cb8(o, &w, &h);
         w += func_0023aa18(o + 24) + x;
@@ -802,8 +802,8 @@ u32 YS__ITEM_TABLE__Get(...) asm("YS__ITEM_TABLE__Get");
 struct CmItemSlot { u8 pad_0[8]; s16 h; };  // h at 0x8 (same view as Ent8)
 u32 Tz_CmCustom_GetItemTbl(s32 index) asm("_ZN2Tz8CmCustom10GetItemTblEi");
 u32 Tz_CmCustom_GetItemTbl(s32 index) {
-    u32 p = ((u32)index << 3) + cm_custom_work;
-    s32 v = ((CmItemSlot*)p)->h;
+    CmItemSlot* p = (CmItemSlot*)(((u32)index << 3) + cm_custom_work);
+    s32 v = p->h;
     if (v != 0) {
         return YS__ITEM_TABLE__Get((u32)v);  // table24_find_by_id
     }
@@ -1257,8 +1257,8 @@ void cmcustom_cycle_selected(s32 a0);
 
 void cmcustom_cycle_selected(s32 value) {
     u32 selPos = (u32)Tz::CmTop::GetSelectPos(25);
-    u32 p = func_00281180(cm_top_party_info, selPos);
-    u8* b = ((CmFriendHolder*)p)->save;
+    CmFriendHolder* p = (CmFriendHolder*)func_00281180(cm_top_party_info, selPos);
+    u8* b = p->save;
 
     if (value < 0) {
         u32 n = (u32)b[244] + 1;

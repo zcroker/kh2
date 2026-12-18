@@ -457,8 +457,8 @@ void YS__FRIEND___OVR_exec_damage(u32 obj, u32 damage) {
     if (was_flagged == 0) {
         u32 now_flagged = count_div4_compare((u32)YS_FRIEND(self)->sheet);  // count_div4_compare
         if (now_flagged != 0) {
-            u32 vtable = YS_FRIEND(self)->vt;
-            u32 fn = ((YsFriendVt*)vtable)->slot_54;
+            YsFriendVt* vtable = (YsFriendVt*)YS_FRIEND(self)->vt;
+            u32 fn = vtable->slot_54;
             ((void(*)(u32, u32, u32))fn)(self, 9, 0);
         }
     }
@@ -537,10 +537,10 @@ void func_0017e0b0(u32 obj) {
 
     YS__PARTY___OVR__dead(self);
 
-    u32 friend_rec = (u32)YS_FRIEND(self)->param_friend;
+    YsFriendRec* friend_rec = (YsFriendRec*)YS_FRIEND(self)->param_friend;
     info = func_00177860(self);
 
-    f32 stun_time = ((YsFriendRec*)friend_rec)->stun_time;
+    f32 stun_time = friend_rec->stun_time;
     f32 stun_scale = ((YsFriendInfo*)info)->field_5c;
     stun_time = stun_time * stun_scale;
     YS_FRIEND(self)->stun_timer = stun_time;
@@ -642,8 +642,8 @@ void YS__FRIEND___OVR_force_destroy(u32 self) {
         weapon_slot += 4;
     } while (slots_left >= 0);
 
-    u32 vtable = YS_FRIEND(self_copy)->vt;
-    u32 fn = ((YsFriendVt*)vtable)->slot_28;
+    YsFriendVt* vtable = (YsFriendVt*)YS_FRIEND(self_copy)->vt;
+    u32 fn = vtable->slot_28;
     ((void(*)(u32))fn)(self_copy);
 
     YS__OBJ__destroy(self_copy);

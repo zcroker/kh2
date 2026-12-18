@@ -1122,8 +1122,8 @@ void Tz__Selector__CreateSeq(s32 i, u32 b, s32 c) {
     dk_obj2d_is_registered(D_0035f104 + i * 436);
     func_0028d980(D_0035f104 + i * 436, tz_menu_priority, 0, 0, selector_layout, b, -1, -1, 0);
     if (c >= 0) {
-        u8* e = D_0035f104 + i * 436;
-        ((DkSpriteMessage*)e)->text = YS__MESSAGE__Get(c);
+        DkSpriteMessage* e = (DkSpriteMessage*)(D_0035f104 + i * 436);
+        e->text = YS__MESSAGE__Get(c);
     }
 }
 }  // namespace n0026e140
@@ -1357,7 +1357,7 @@ void func_0028dac8(...) asm("func_0028dac8");
 /*TARGET 0026e8a0*/
 void Tz_Selector_Control(TASK*) asm("_ZN2Tz8Selector7ControlEP4TASK");
 void Tz_Selector_Control(TASK*) {
-    u32 inputState = MenuCursor::GetInputState(0);
+    TzInputState* inputState = (TzInputState*)(MenuCursor::GetInputState(0));
     u32 v = Selector::GetState();
     if (v == 2) {
         if (Selector::HelpGraDone(D_0035f124) == 0) {
@@ -1366,7 +1366,7 @@ void Tz_Selector_Control(TASK*) {
         }
         return;
     }
-    u64 f = ((TzInputState*)inputState)->field_8;
+    u64 f = inputState->field_8;
     if ((f & 0xC) == 0) {
         return;
     }

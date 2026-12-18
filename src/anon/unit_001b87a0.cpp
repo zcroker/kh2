@@ -225,7 +225,7 @@ void YS__WORLDFLAG__set_state_list(u32 a0, u32 a1) asm("_Z29YS__WORLDFLAG__set_s
 
 void YS__WORLDFLAG__set_state_list(u32 a0, u32 a1) {
     u32 index = 0;
-    u32 cmd = a0;
+    n001b89d0::Cmd_b* cmd = (n001b89d0::Cmd_b*)a0;
     u32 state = a1;
     if (((n001b89d0::Cmd_b*)a0)->n != 0) {
         u32 entry = a0 + 4;
@@ -234,7 +234,7 @@ void YS__WORLDFLAG__set_state_list(u32 a0, u32 a1) {
             index = index + 1;
             entry = entry + 4;
             flag_entry_set_state(flagEntry, state);
-        } while ((s32)index < (s32)((n001b89d0::Cmd_b*)cmd)->n);
+        } while ((s32)index < (s32)cmd->n);
     }
 }
 }  // namespace n001b8bf8
@@ -244,15 +244,15 @@ namespace n001b8c70 {
 void YS__WORLDFLAG__CodeParser(u32 a0, u32 a1) asm("_Z25YS__WORLDFLAG__CodeParserjj");
 void YS__WORLDFLAG__CodeParser(u32 a0, u32 a1) {
     u32 index = 0;
-    u32 cmd = a0;
+    n001b89d0::Cmd_b* cmd = (n001b89d0::Cmd_b*)a0;
     u32 value = a1;
     if (((n001b89d0::Cmd_b*)a0)->n != 0) {
         u32 entry = a0 + 4;
         do {
-            u32 flagObj = func_001c2b58(((n001b89d0::Ent_b*)entry)->id);
+            n001b89d0::Obj_b* flagObj = (n001b89d0::Obj_b*)func_001c2b58(((n001b89d0::Ent_b*)entry)->id);
             index = index + 1;
-            ((n001b89d0::Obj_b*)flagObj)->b0 = (u8)value;
-            if (!((s32)index < (s32)((n001b89d0::Cmd_b*)cmd)->n)) {
+            flagObj->b0 = (u8)value;
+            if (!((s32)index < (s32)cmd->n)) {
                 break;
             }
             entry = entry + 4;
@@ -457,8 +457,8 @@ void YS__COMMAND_ELEM__Get(u32) asm("YS__COMMAND_ELEM__Get");
 void command_elem_get_form(u32 a0) asm("_ZN2YS12COMMAND_ELEM7GetFormEi");
 void command_elem_get_form(u32 a0) asm("_ZN2YS12COMMAND_ELEM7GetFormEi");
 void command_elem_get_form(u32 a0) {
-    u32 p = YS__ITEM_TABLE__Get(func_001a36e0(a0));  // table24_find_by_id
-    YS__COMMAND_ELEM__Get(((U1b87a0ItemEntry*)p)->command_id);
+    U1b87a0ItemEntry* p = (U1b87a0ItemEntry*)YS__ITEM_TABLE__Get(func_001a36e0(a0));  // table24_find_by_id
+    YS__COMMAND_ELEM__Get(p->command_id);
 }
 }  // namespace n001b90c8
 
@@ -491,7 +491,7 @@ namespace n001b91d0 {
 u32 func_001b91d0(u32 a0, u32 a1) asm("_Z13func_001b91d0jj");
 u32 func_001b91d0(u32 a0, u32 a1) {
     u32 shift = a1;
-    u32 commandElem = a0;
+    YsCommandElem* commandElem = (YsCommandElem*)a0;
     YsCommandElem* e = (YsCommandElem*)a0;
     u16 kind = e->kind;
     u16 field0 = e->field_0;
@@ -501,7 +501,7 @@ u32 func_001b91d0(u32 a0, u32 a1) {
         u32 out = rec(elem, shift);
         return out;
     }
-    s32 bits = (u32)((YsCommandElem*)commandElem)->bits_2c;
+    s32 bits = (u32)commandElem->bits_2c;
     bits = bits >> shift;
     bits = bits & 1;
     u32 v = (u8)bits;

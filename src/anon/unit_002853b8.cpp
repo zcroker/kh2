@@ -146,8 +146,8 @@ void Tz__Ending__CreateWin(void* p, u8 flag) {
     ((DkSpriteMessage*)ending_win_msg.p)->align_type = 2;
     ending_win_msg.p[405] = 1;
     ((Sub297*)(ending_win_msg.p + 24))->Set8();
-    u8* q = ending_win_msg.p;
-    ((DkSpriteMessage*)q)->text = YS__MESSAGE__Get(p);
+    DkSpriteMessage* q = (DkSpriteMessage*)ending_win_msg.p;
+    q->text = YS__MESSAGE__Get(p);
     s32 x = func_0023aa18(ending_win_msg.p + 24);
     s32 y = func_0023aa38(ending_win_msg.p + 24);
     s32 n, m;

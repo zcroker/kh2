@@ -47,9 +47,9 @@ u32 kn__PartsColor__setPacket(u32 a0, const u8* a1) {
 namespace n00108600 {
 void kn__VU1Draw__getFogColor(u8*, u8*, u8*) asm("kn__VU1Draw__getFogColor");
 // copy_global_3bytes
-void kn__DrawParam__DrawParam_2(u8* p) asm("kn__DrawParam__DrawParam_2");
-void kn__DrawParam__DrawParam_2(u8* p) {
-    KnDrawParam* d = (KnDrawParam*)p;
+void kn__DrawParam__DrawParam_2(KnDrawParam* p) asm("kn__DrawParam__DrawParam_2");
+void kn__DrawParam__DrawParam_2(KnDrawParam* p) {
+    KnDrawParam* d = p;
     d->flags = 0;
     d->color[0] = d->color[1] = d->color[2] = d->color[3] = 0x80;
     kn__VU1Draw__getFogColor(&d->fog_color[0], &d->fog_color[1], &d->fog_color[2]);  // copy_global_3bytes
@@ -378,9 +378,9 @@ void kn__VU1DrawContext__setPacket(u64* vu1DrawContext, u32 a1, u64 a2, u64 a3, 
 namespace n00108d68 {
 void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket");
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
-u64 kn__VU1DrawContext__setFrame(u8* a0, u64 frameArg) asm("kn__VU1DrawContext__setFrame");
-u64 kn__VU1DrawContext__setFrame(u8* a0, u64 frameArg) {
-    KnVU1DrawContext* s0 = (KnVU1DrawContext*)a0;
+u64 kn__VU1DrawContext__setFrame(KnVU1DrawContext* a0, u64 frameArg) asm("kn__VU1DrawContext__setFrame");
+u64 kn__VU1DrawContext__setFrame(KnVU1DrawContext* a0, u64 frameArg) {
+    KnVU1DrawContext* s0 = a0;
     u64 s2 = s0->frame;
     u64 frame = frameArg;
 
@@ -424,9 +424,9 @@ u64 kn__VU1DrawContext__setZbuf(u8* a0, u64 zbufArg) {
 namespace n00108e48 {
 void kn__Vif1__openGsRegisterPacket(void*) asm("kn__Vif1__openGsRegisterPacket");
 void kn__Vif1__setGsRegisterPacket(u32, u64) asm("kn__Vif1__setGsRegisterPacket");
-u64 kn__VU1DrawContext__setTest(u8* a0, u64 testArg) asm("kn__VU1DrawContext__setTest");
-u64 kn__VU1DrawContext__setTest(u8* a0, u64 testArg) {
-    KnVU1DrawContext* s0 = (KnVU1DrawContext*)a0;
+u64 kn__VU1DrawContext__setTest(KnVU1DrawContext* a0, u64 testArg) asm("kn__VU1DrawContext__setTest");
+u64 kn__VU1DrawContext__setTest(KnVU1DrawContext* a0, u64 testArg) {
+    KnVU1DrawContext* s0 = a0;
     u64 s2 = s0->test;
     u64 test = testArg;
 

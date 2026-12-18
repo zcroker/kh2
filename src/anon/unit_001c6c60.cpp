@@ -11,10 +11,10 @@
 namespace n001c6c60 {
 struct CrowdV { u8 pad_0[0x15]; u8 alpha; u8 pad_16[0x3e]; u32 fn; };
 void func_001c6a28() asm("func_001c6a28");
-void crowd_particle_hide(u32 crowdV) asm("_Z19crowd_particle_hidej");
-void crowd_particle_hide(u32 crowdV) {
-    ((CrowdV*)crowdV)->alpha = 0;
-    ((CrowdV*)crowdV)->fn = (u32)func_001c6a28;
+void crowd_particle_hide(CrowdV* crowdV) asm("_Z19crowd_particle_hidej");
+void crowd_particle_hide(CrowdV* crowdV) {
+    crowdV->alpha = 0;
+    crowdV->fn = (u32)func_001c6a28;
 }
 }  // namespace n001c6c60
 

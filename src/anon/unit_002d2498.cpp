@@ -305,11 +305,11 @@ void func_002d2948(u8* a0) asm("_Z13func_002d2948Ph");
 // 0x002ce870: definition moved into src/taito/path.cpp
 
 void func_002d2948(u8* self) {
-    u8* obj = self;
+    MGOGimObj* obj = (MGOGimObj*)self;
 
     obj_init_field1416_bit800((u32)self);  // obj_init_field1416_bit800
 
-    MGOGimObj* g = (MGOGimObj*)obj;
+    MGOGimObj* g = obj;
     g->vtable = (u8*)(&ti_mg_oarashi_gim_obj_vtable);
     Ti__LFlag__set(g->lflag, 1, 0);
 
@@ -329,11 +329,11 @@ extern u8 ti_mg_oarashi_gim_obj_vtable asm("ti_mg_oarashi_gim_obj_vtable");
 /*TARGET 002d29a8*/
 void Ti__MGOarashiGimObj__MGOarashiGimObj(u8* self) asm("_Z36Ti__MGOarashiGimObj__MGOarashiGimObjPh");
 void Ti__MGOarashiGimObj__MGOarashiGimObj(u8* self) {
-    u8* obj = self;
+    MGOGimObj* obj = (MGOGimObj*)self;
 
     obj_init_field1416_bit800((u32)self);  // obj_init_field1416_bit800
 
-    MGOGimObj* g = (MGOGimObj*)obj;
+    MGOGimObj* g = obj;
     g->vtable = (u8*)(&ti_mg_oarashi_gim_obj_vtable);
     Ti__LFlag__set(g->lflag, 1, 0);
 

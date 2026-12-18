@@ -229,12 +229,12 @@ void YS__JIGSAWPIECE__dtor_delete(u32 self) {
 namespace n00321a60 {
 extern u32 D_00352a20 asm("D_00352a20");
 /*TARGET 00321a60*/
-void func_00321a60(u32 self, u32 a1, u32 a2, u32 a3) asm("func_00321a60");
-void func_00321a60(u32 self, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_d
+void func_00321a60(VObj321* self, u32 a1, u32 a2, u32 a3) asm("func_00321a60");
+void func_00321a60(VObj321* self, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_d
     (void)a1;
     (void)a2;
     (void)a3;
-    ((VObj321*)self)->vt = (u32)&D_00352a20;
+    self->vt = (u32)&D_00352a20;
 }
 }  // namespace n00321a60
 
@@ -258,12 +258,12 @@ u32 YS__ZONE_BOX__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00321a90 {
 extern u32 D_00352a20 asm("D_00352a20");
 /*TARGET 00321a90*/
-void func_00321a90(u32 self, u32 a1, u32 a2, u32 a3) asm("func_00321a90");
-void func_00321a90(u32 self, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_d
+void func_00321a90(VObj321* self, u32 a1, u32 a2, u32 a3) asm("func_00321a90");
+void func_00321a90(VObj321* self, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_d
     (void)a1;
     (void)a2;
     (void)a3;
-    ((VObj321*)self)->vt = (u32)&D_00352a20;
+    self->vt = (u32)&D_00352a20;
 }
 }  // namespace n00321a90
 
@@ -283,12 +283,12 @@ u32 YS__ZONE_INFINITY__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00321ac0 {
 extern u32 D_00352a20 asm("D_00352a20");
 /*TARGET 00321ac0*/
-void func_00321ac0(u32 self, u32 a1, u32 a2, u32 a3) asm("func_00321ac0");
-void func_00321ac0(u32 self, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_d
+void func_00321ac0(VObj321* self, u32 a1, u32 a2, u32 a3) asm("func_00321ac0");
+void func_00321ac0(VObj321* self, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_d
     (void)a1;
     (void)a2;
     (void)a3;
-    ((VObj321*)self)->vt = (u32)&D_00352a20;
+    self->vt = (u32)&D_00352a20;
 }
 }  // namespace n00321ac0
 
@@ -308,12 +308,12 @@ u32 YS__ZONE_CYLINDER__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00321af0 {
 extern u32 D_00352a20 asm("D_00352a20");
 /*TARGET 00321af0*/
-void func_00321af0(u32 self, u32 a1, u32 a2, u32 a3) asm("func_00321af0");
-void func_00321af0(u32 self, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_d
+void func_00321af0(VObj321* self, u32 a1, u32 a2, u32 a3) asm("func_00321af0");
+void func_00321af0(VObj321* self, u32 a1, u32 a2, u32 a3) {  // set_vtbl_3486a8_d
     (void)a1;
     (void)a2;
     (void)a3;
-    ((VObj321*)self)->vt = (u32)&D_00352a20;
+    self->vt = (u32)&D_00352a20;
 }
 }  // namespace n00321af0
 
@@ -529,8 +529,8 @@ void func_00321d48(u32 self) {
     ((VObj321*)s16)->vt = addr_D_00347e60();
     func_00239870(s16 + 24);
     ((VObj321*)s16)->vt = addr_D_00347f98();
-    u32 t = dk_obj2d_heap;
-    u32 obj = ((SysRoot*)t)->alloc_u;
+    SysRoot* t = (SysRoot*)dk_obj2d_heap;
+    u32 obj = t->alloc_u;
     Fn_00322908 fn = (Fn_00322908) ((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn(obj, s16);
 }
@@ -603,8 +603,8 @@ void sa__MUSICAL_GAUGE4__dtor_delete(u32 self) {
     }
 
     ((VObj321*)base)->vt = addr_D_00347f98();
-    u32 t = dk_obj2d_heap;
-    u32 obj = ((SysRoot*)t)->alloc_u;
+    SysRoot* t = (SysRoot*)dk_obj2d_heap;
+    u32 obj = t->alloc_u;
     Fn_00321e60_mgr fn2 = (Fn_00321e60_mgr)((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn2(obj, base);
 }
@@ -657,8 +657,8 @@ void sa__MUSICAL_GAUGE3__dtor_delete(u32 self) {
     }
 
     ((VObj321*)base)->vt = addr_D_00347f98();
-    u32 t = dk_obj2d_heap;
-    u32 obj = ((SysRoot*)t)->alloc_u;
+    SysRoot* t = (SysRoot*)dk_obj2d_heap;
+    u32 obj = t->alloc_u;
     Fn_00321f70_mgr fn2 = (Fn_00321f70_mgr)((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn2(obj, base);
 }
@@ -711,8 +711,8 @@ void sa__MUSICAL_SCORE1__dtor_delete(u32 self) {
     }
 
     ((VObj321*)base)->vt = addr_D_00347f98();
-    u32 t = dk_obj2d_heap;
-    u32 obj = ((SysRoot*)t)->alloc_u;
+    SysRoot* t = (SysRoot*)dk_obj2d_heap;
+    u32 obj = t->alloc_u;
     Fn_00322080_mgr fn2 = (Fn_00322080_mgr)((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn2(obj, base);
 }
@@ -740,8 +740,8 @@ void sa__MUSICAL_SCORE__dtor_delete(u32 self) {
     }
 
     ((VObj321*)base)->vt = addr_D_00347f98();
-    u32 t = dk_obj2d_heap;
-    u32 obj = ((SysRoot*)t)->alloc_u;
+    SysRoot* t = (SysRoot*)dk_obj2d_heap;
+    u32 obj = t->alloc_u;
     Fn_00322118_mgr fn2 = (Fn_00322118_mgr)((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn2(obj, base);
 }
@@ -1208,8 +1208,8 @@ void sa__MUSICAL_TARGET__dtor_delete(u32 self) {
     ((VObj321*)s16)->vt = addr_D_00347e60();
     func_00239870(s16 + 24);
     ((VObj321*)s16)->vt = addr_D_00347f98();
-    u32 t = dk_obj2d_heap;
-    u32 obj = ((SysRoot*)t)->alloc_u;
+    SysRoot* t = (SysRoot*)dk_obj2d_heap;
+    u32 obj = t->alloc_u;
     Fn_00322908 fn = (Fn_00322908)((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn(obj, s16);
 }
@@ -1291,8 +1291,8 @@ void sa__COUNTDOWN__dtor_delete(u32 self) {
     func_00239870(s16 + 24);
     ((VObj321*)s16)->vt = s17;
 
-    u32 t = dk_obj2d_heap;
-    u32 obj = ((SysRoot*)t)->alloc_u;
+    SysRoot* t = (SysRoot*)dk_obj2d_heap;
+    u32 obj = t->alloc_u;
     Fn_00322a10 fn = (Fn_00322a10)((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn(obj, s16);
 }
@@ -1345,8 +1345,8 @@ void sa__ROUND_NUMBER__dtor_delete(u32 self) {
     }
 
     ((VObj321*)base)->vt = addr_D_00347f98();
-    u32 t = dk_obj2d_heap;
-    u32 obj = ((SysRoot*)t)->alloc_u;
+    SysRoot* t = (SysRoot*)dk_obj2d_heap;
+    u32 obj = t->alloc_u;
     Fn_00322b10_mgr fn2 = (Fn_00322b10_mgr)((SysAllocatorVt*)((VObj321*)obj)->vt)->free;
     fn2(obj, base);
 }
@@ -1507,14 +1507,14 @@ extern u32 dk_obj2d_vtable asm("dk_obj2d_vtable");
 /*TARGET 00322e08*/
 // 0x00316e10: definition moved into src/libgcc/ee-gthr.c
 
-void func_00322e08(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_00322e08");
+void func_00322e08(VObj321* a0, u32 a1, u32 a2, u32 a3) asm("func_00322e08");
 // 0x00316e10: definition moved into src/libgcc/ee-gthr.c
 
-void func_00322e08(u32 self, u32 a1, u32 a2, u32 a3) {
+void func_00322e08(VObj321* self, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    ((VObj321*)self)->vt = (u32)&dk_obj2d_vtable;
+    self->vt = (u32)&dk_obj2d_vtable;
 }
 }  // namespace n00322e08
 

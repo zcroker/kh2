@@ -454,9 +454,9 @@ u32 func_001dc9e0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001dc9e0
 u32 pppLoopEnd(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z10pppLoopEndjjjjjjjj");
 u32 func_001dc818(u32 a0) asm("_Z13func_001dc818j");
 u32 func_001dc818(u32 a0) {
-    u32 ryjEffectObj = a0;
+    RyjEffectObj* ryjEffectObj = (RyjEffectObj*)a0;
     ((u32(*)(u32))func_001dc9e0)(a0);
-    return ((u32(*)(u32))pppLoopEnd)(((RyjEffectObj*)ryjEffectObj)->mng);
+    return ((u32(*)(u32))pppLoopEnd)(ryjEffectObj->mng);
 }
 }  // namespace n001dc818
 
@@ -466,10 +466,10 @@ u32 func_001dc9e0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001dc9e0
 u32 pppLoopEnd(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z10pppLoopEndjjjjjjjj");
 u32 func_001dc840(u32 a0) asm("_Z13func_001dc840j");
 u32 func_001dc840(u32 ryjEffectObj) {
-    u32 s0 = ryjEffectObj;
+    RyjEffectObj* s0 = (RyjEffectObj*)ryjEffectObj;
     ((RyjEffectObj*)ryjEffectObj)->flags |= 1;
     ((u32(*)(u32))func_001dc9e0)(ryjEffectObj);
-    return ((u32(*)(u32))pppLoopEnd)(((RyjEffectObj*)s0)->mng);
+    return ((u32(*)(u32))pppLoopEnd)(s0->mng);
 }
 }  // namespace n001dc840
 

@@ -756,9 +756,9 @@ void kn__Motion__dtor_base(u32 motion, u32 a1, u32 a2, u32 a3) {  // set_vtbl_34
 // 00124c18 (gap function, not written before)
 namespace g00124c18 {
 extern u32 kn_motion_vtable asm("kn_motion_vtable");
-void func_00124c18(u32 motion) asm("func_00124c18");
-void func_00124c18(u32 motion) {
-    ((KnMotion*)motion)->vtbl = (u32)&kn_motion_vtable;
+void func_00124c18(KnMotion* motion) asm("func_00124c18");
+void func_00124c18(KnMotion* motion) {
+    motion->vtbl = (u32)&kn_motion_vtable;
 }
 }  // namespace g00124c18
 

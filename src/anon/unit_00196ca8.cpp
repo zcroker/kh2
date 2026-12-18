@@ -351,8 +351,8 @@ void func_00197280(u32 a0) {
         ((YsEvent*)event)->field_34 = 1;
         return;
     }
-    u32 t = (u32)((YsEvent*)event)->info;
-    u32 f = (u32)((YsEventInfo*)t)->bits;
+    YsEventInfo* t = (YsEventInfo*)((YsEvent*)event)->info;
+    u32 f = (u32)t->bits;
     if ((u8)((f >> 1) & 1) == 0) {
         if (YS__EVENT__phase_wait_fade(event) != 0) {
             ((YsEvent*)event)->field_34 = 1;

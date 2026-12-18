@@ -96,8 +96,8 @@ extern u32* worldmap_key_table asm("worldmap_key_table");
 extern u8 D_00324bb0 asm("D_00324bb0");
 u8 worldmap__Key__get(u32 a) asm("worldmap__Key__get");
 u8 worldmap__Key__get(u32 a) {
-    u32* p = worldmap_key_table;
-    return bsearch(a, ((WmKeyTable*)p)->entries, ((WmKeyTable*)p)->count, 16, &D_00324bb0);
+    WmKeyTable* p = (WmKeyTable*)worldmap_key_table;
+    return bsearch(a, p->entries, p->count, 16, &D_00324bb0);
 }
 }  // namespace n002c22b8
 

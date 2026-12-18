@@ -190,10 +190,10 @@ void Tz__JmSynthe__GetMixData(void) asm("Tz__JmSynthe__GetMixData");
 void Tz__JmSynthe__GetMixData(void)
 {
     func_002b64d8(D_0035f5f8);
-    u8* t = func_00290948(D_0035f5f8, 0);
+    JmMixTable* t = (JmMixTable*)func_00290948(D_0035f5f8, 0);
     s32 c = 0;
-    JmMixEntry* e = ((JmMixTable*)t)->entries;
-    s32 n = ((JmMixTable*)t)->count;
+    JmMixEntry* e = t->entries;
+    s32 n = t->count;
     for (s32 i = 0; i < n; i++, e++) {
         c++;
         if (e->field_6) c++;

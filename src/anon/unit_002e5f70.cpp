@@ -792,9 +792,9 @@ void timer_decrement(u32 a0) {  // timer_decrement
         u32 count = kn__vrand(v->count);  // int_to_float_scaled
         u32 obj = v->obj;
         u32 t7 = v->table + count;
-        u32 vt = *(u32*)obj;
+        VFn73d8* vt = (VFn73d8*)(*(u32*)obj);
         u32 arg = v->arg;
-        VFn73d8 fn = ((VFn73d8*)vt)[21];  // vtable +0x54
+        VFn73d8 fn = vt[21];  // vtable +0x54
         fn(obj, *(u8*)t7, arg);
         Ti__IntervalVoice__reset_timer(a0);
     }

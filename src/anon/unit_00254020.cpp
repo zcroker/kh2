@@ -711,9 +711,9 @@ void Tz__CmTop__Setup(void) {
     Tz__CMenuHelp__Init(D_0035ef64, D_0035ef68, g_menuObj254, D_00372988, D_003729b8);  // store_globals_and_init
     func_002590b0(D_0035f040, 30003, g_menuObj254, D_00372988, D_00372990, -1, 0, 0);
     u32 seq = func_0023c4b8(GetLayout254(g_menuObj254), D_0035ef68);
-    u8* lay = GetLayout254(g_menuObj254);
+    TzLayoutHead* lay = (TzLayoutHead*)GetLayout254(g_menuObj254);
     u32 id = D_0035ef64;
-    u32 img = func_00236ca8((u32)((TzLayoutHead*)lay)->field_28, id);
+    u32 img = func_00236ca8((u32)lay->field_28, id);
     void* p = Alloc254(20);
     Tz__MunnyDraw__MunnyDraw(p, 31, 51, D_00372998);
     g_sel0_254 = p;
@@ -1997,8 +1997,8 @@ extern u32 cm_top_cur_pos asm("cm_top_cur_pos");
 /*TARGET 00257088*/
 s32 CmTop_GetCurTopPos(s32 index) asm("_ZN2Tz5CmTop12GetCurTopPosEi");
 s32 CmTop_GetCurTopPos(s32 index) {
-    u32 p = (u32)&cm_top_cur_pos + ((u32)index << 1);
-    return (s32)(((CmTopCurPos*)p)->top[0]);
+    CmTopCurPos* p = (CmTopCurPos*)((u32)&cm_top_cur_pos + ((u32)index << 1));
+    return (s32)(p->top[0]);
 }
 } }  // Tz
 
@@ -2187,8 +2187,8 @@ void Tz__CmTop__SetupWarningWin(u32 a0, s32 a1) {
     func_0028d980(cm_top_seq, 30022, D_0035ef68, D_0035ef64, camp_menu_lay, t->x, t->y, a0, 0);
     func_00139620(cm_top_seq);
     ((DkSpriteMessage*)cm_top_seq)->align_type = 2;
-    u32 s = cm_top_seq + 24;
-    ((YiSequence*)s)->flags.w |= 8;
+    YiSequence* s = (YiSequence*)(cm_top_seq + 24);
+    s->flags.w |= 8;
 }
 }  // namespace n00257388
 
@@ -2219,8 +2219,8 @@ void Tz__CmTop__SetupWarningWin_2(u32 a, s32 b) {
     ((DkSpriteMessage*)cm_top_seq)->text = a;
     func_00139620(cm_top_seq);
     ((DkSpriteMessage*)cm_top_seq)->align_type = 2;
-    u8* q = (u8*)cm_top_seq + 24;
-    ((YiSequence*)q)->flags.w |= 8;
+    YiSequence* q = (YiSequence*)((u8*)cm_top_seq + 24);
+    q->flags.w |= 8;
 }
 }  // namespace n00257458
 
@@ -2380,8 +2380,8 @@ void CmTop_DelCursor() {
     MenuCursor::DeleteAll();
     if (MenuCursor::isAlive(cm_top_light_cur) != 0) {
         u32 t7 = cm_top_light_cur;
-        u32 t6 = *(u32*)t7;
-        u32 t5 = ((Ta80Vtbl*)t6)->slot_14;
+        Ta80Vtbl* t6 = (Ta80Vtbl*)(*(u32*)t7);
+        u32 t5 = t6->slot_14;
         ((void(*)(u32))t5)(t7);
     }
 }
