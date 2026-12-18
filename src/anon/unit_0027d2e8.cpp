@@ -184,7 +184,7 @@ void cmconfig_on_select_change(void* p) {
 namespace n0027d5d8 {
 struct E1e21ef0 { s32 f0; s16 h4; };
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
@@ -222,7 +222,7 @@ void Tz__CmConfig__UpdateActive(void)
         s32 b = func_0028b038(camp_menu_list_sel);
         D_01e21ef0 = cmconfig_get_option_table(a + b);
         if (!dk_obj2d_is_registered(w)) {
-            func_0028d8c0(w, D_0035f3d4 + 1, D_0035ef68, D_0035ef64, camp_menu_lay, D_01e21ef0->h4, -1, 0);
+            func_0028d8c0(w, tz_menu_priority + 1, D_0035ef68, D_0035ef64, camp_menu_lay, D_01e21ef0->h4, -1, 0);
             func_0028dcc0(w, func_0027d488(a, b));
             return;
         }

@@ -6141,7 +6141,7 @@ D_01c60000	01c60000
 func_0033caf4	0033caf4
 D_0033cbb8	0033cbb8
 D_0033cc18	0033cc18
-D_0033cc44	0033cc44
+kn_camera_multi_view	0033cc44
 kn_camera_vtable	0033cc50
 D_00340000	00340000
 D_00340eac	00340eac
@@ -6171,8 +6171,8 @@ dk_obj2d_heap	00347f80
 D_00347f84	00347f84
 dk_obj2d_vtable	00347f98
 dk_field2dd_files	00347fb0
-D_00347fec	00347fec
-D_00347ff0	00347ff0
+dk_field2d_loaded_room	00347fec
+dk_field2d_loaded_chapter	00347ff0
 dk_monochrome_mode	00347ff8
 D_00347ffd	00347ffd
 dk_command_draw_instance	003484a0
@@ -6272,9 +6272,9 @@ sa_musical_clear_vtable	0035df98
 D_0035e028	0035e028
 D_0035e050	0035e050
 D_0035e168	0035e168
-D_0035e298	0035e298
+sa_musical_target_image	0035e298
 sa_musical_target_vtable	0035e2a8
-D_0035e2e8	0035e2e8
+sa_musical_2d_work	0035e2e8
 D_0035e370	0035e370
 yi_image_vtable	0035ead8
 yi_sprite_vtable	0035eae8
@@ -6290,7 +6290,7 @@ D_0035ecc4	0035ecc4
 D_0035ecc8	0035ecc8
 D_0035ecd8	0035ecd8
 D_0035eeb8	0035eeb8
-D_0035eee0	0035eee0
+cmdata_entries	0035eee0
 D_0035ef70	0035ef70
 cm_top_cur_pos	0035ef78
 D_0035f028	0035f028
@@ -6446,8 +6446,8 @@ D_01d48c40	01d48c40
 D_01d48c44	01d48c44
 D_01d48cb0	01d48cb0
 D_01d48dc0	01d48dc0
-D_01d48de8	01d48de8
-D_01d49320	01d49320
+ys_mission_work	01d48de8
+ys_mission_current	01d49320
 D_01d49324	01d49324
 D_01d49350	01d49350
 D_01d49388	01d49388

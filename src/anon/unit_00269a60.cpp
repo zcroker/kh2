@@ -436,7 +436,7 @@ namespace n0026a3b8 {
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 camp_menu_lay asm("camp_menu_lay");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s16 D_003737e8[] asm("D_003737e8");
 u8* func_00257770(void) asm("func_00257770");
@@ -469,7 +469,7 @@ void Tz__CmEquip__UpdateTopSelActive(void* target, u8 follow)
     if (Tz__MenuCursor__isExist(target)) {
         if (!active) {
             s32 id = 249;
-            s32 n = D_0035f3d4 + 2;
+            s32 n = tz_menu_priority + 2;
             if (mode != 2) {
                 kind = func_00269508(func_002570a0(2));
                 id = D_003737e8[kind + 5];

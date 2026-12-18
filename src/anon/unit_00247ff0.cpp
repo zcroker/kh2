@@ -688,7 +688,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 
 extern s8 D_0035ed69 asm("D_0035ed69");
 extern u8* D_0035ed64 asm("D_0035ed64");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 mumi_top_sel asm("mumi_top_sel");
 extern u32 D_0035ed54 asm("D_0035ed54");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
@@ -707,7 +707,7 @@ void Tz__MUMI__CreateNewMark(void)
 {
     if (!D_0035ed69) return;
     if (dk_obj2d_is_registered(D_0035ed64)) return;
-    s32 id = D_0035f3d4 + 1;
+    s32 id = tz_menu_priority + 1;
     s32 n = func_0028afa8(mumi_top_sel);
     for (s32 i = 0; i < n; i++) {
         u8* o = func_002891b8(mumi_top_sel, i);

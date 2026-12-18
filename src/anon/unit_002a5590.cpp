@@ -1,7 +1,7 @@
 // 002a5590 Tz__JmBattle__SetupInfo (was whole asm in src/anon/batch_w3950.s): Jiminy battle page setup: two fade
 // objects, the list item and the cursor objects, the limit entry text into jm_battle_work+31, then the list and
 // scroll bar. Same template as 0029f520 (unit_0029f220.cpp) and 002b01d8 (unit_002af748.cpp): one variable m holds
-// n-1 and the second read of D_0035f3d4, the item block is a one-iteration loop that starts with fl |= 8.
+// n-1 and the second read of tz_menu_priority, the item block is a one-iteration loop that starts with fl |= 8.
 #include "../common/types.h"
 extern "C" {
 u8* jm_parent(void) asm("func_00276348");
@@ -17,7 +17,7 @@ s32 yi_unit(void*, s32) asm("func_0023c4b8");
 s32 yi_img(void*, s32) asm("func_00236ca8");
 void func_0028bae0(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void sel_set(s32) asm("func_00287cc0");
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 extern s32 D_0035f14c;
 extern s32 D_0035f148;
 extern s32 D_0035f210 asm("jiminy_layout");
@@ -71,7 +71,7 @@ extern "C" void func_002a5590(void) {
     for (i = 0; i < 2; i++)
         for (s32 j = 0; j < 4; j++) h[i][j] = 2;
     fl = 0x60000000;
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     seq2 = seq + 1224;
     sb = seq + 3400;
     Tz__Jiminy__CreateCover();
@@ -124,7 +124,7 @@ extern "C" void func_002a5590(void) {
     Tz__Select__SetSelectMax(D_0035f200, pg);
     Tz__Select__SetCurrent(D_0035f200, 0, 0, -1, -1);
     func_0028afd0(D_0035f200, 0);
-    m = D_0035f3d4;
+    m = tz_menu_priority;
     s32 u = yi_unit(lay_get(D_0035f210), D_0035f14c);
     s32 im = yi_img(((Lay*)lay_get(D_0035f210))->img, D_0035f148);
     func_0028bae0(D_0035f214, m, u, im, jm_scrbar(), D_0035f5ec->x1, 9, seq2, 0);

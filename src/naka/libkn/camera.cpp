@@ -22,13 +22,13 @@
 // moves. The static initialiser (0x107d20) and its I/D stubs are plain functions; the .ctors/.dtors
 // entries and the Camera vtable (0x33cc50) stay retail data.
 
-s32 D_0033cc38_def asm("D_0033cc38") = 0;  // current camera number
-s32 D_0033cc3c_def asm("D_0033cc3c") = 0;  // previous camera number
-s32 D_0033cc40_def asm("D_0033cc40") = 0;  // camera index
-u8 D_0033cc44_def asm("D_0033cc44") = 0;   // multi view flag
+s32 D_0033cc38_def asm("kn_camera_number") = 0;  // current camera number
+s32 D_0033cc3c_def asm("kn_camera_number_prev") = 0;  // previous camera number
+s32 D_0033cc40_def asm("kn_camera_index") = 0;  // camera index
+u8 D_0033cc44_def asm("kn_camera_multi_view") = 0;   // multi view flag
 
 namespace kn {
-extern u32 D_0033cc44 asm("D_0033cc44");
+extern u32 kn_camera_multi_view asm("kn_camera_multi_view");
 extern u32 kn_camera_vtable asm("kn_camera_vtable");
 }  // namespace kn
 
@@ -67,16 +67,16 @@ struct W1966B {
     W1966Vec v50, v60, v70;
     f32 f80;
 };
-extern W1966A D_003a7b70[2] asm("D_003a7b70");
-extern W1966B D_003a7f70[2] asm("D_003a7f70");
-extern W1966A D_003a81b0[2] asm("D_003a81b0");
-extern W1966B D_003a83b0[2] asm("D_003a83b0");
+extern W1966A kn_projection_multi[2] asm("kn_projection_multi");
+extern W1966B kn_camera_multi[2] asm("kn_camera_multi");
+extern W1966A kn_projection_saved[2] asm("kn_projection_saved");
+extern W1966B kn_camera_saved[2] asm("kn_camera_saved");
 void kn__saveCameraState(void) asm("kn__saveCameraState");
 void kn__saveCameraState(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        D_003a81b0[i] = D_003a7b70[i];
-        D_003a83b0[i] = D_003a7f70[i];
+        kn_projection_saved[i] = kn_projection_multi[i];
+        kn_camera_saved[i] = kn_camera_multi[i];
     }
 }
 #undef W1966_QCOPY4
@@ -118,16 +118,16 @@ struct W1966B {
     W1966Vec v50, v60, v70;
     f32 f80;
 };
-extern W1966A D_003a7b70[2] asm("D_003a7b70");
-extern W1966B D_003a7f70[2] asm("D_003a7f70");
-extern W1966A D_003a81b0[2] asm("D_003a81b0");
-extern W1966B D_003a83b0[2] asm("D_003a83b0");
+extern W1966A kn_projection_multi[2] asm("kn_projection_multi");
+extern W1966B kn_camera_multi[2] asm("kn_camera_multi");
+extern W1966A kn_projection_saved[2] asm("kn_projection_saved");
+extern W1966B kn_camera_saved[2] asm("kn_camera_saved");
 void kn__restoreCameraState(void) asm("kn__restoreCameraState");
 void kn__restoreCameraState(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        D_003a7b70[i] = D_003a81b0[i];
-        D_003a7f70[i] = D_003a83b0[i];
+        kn_projection_multi[i] = kn_projection_saved[i];
+        kn_camera_multi[i] = kn_camera_saved[i];
     }
 }
 #undef W1966_QCOPY4
@@ -136,7 +136,7 @@ void kn__restoreCameraState(void) {
 
 // ---- 00106998 kn::setCameraMulti
 namespace kn {
-void setCameraMulti(bool value) { *(u8*)&D_0033cc44 = (u8)((u32)value & 0xffu); }
+void setCameraMulti(bool value) { *(u8*)&kn_camera_multi_view = (u8)((u32)value & 0xffu); }
 }  // namespace kn
 
 // ---- 001069a8 (from src/anon/tiny.cpp)
@@ -153,21 +153,21 @@ u32 kn__getCameraMulti(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001069b8 (from src/anon/probe.cpp)
 namespace n001069b8 {
-extern u32 D_0033cc38 asm("D_0033cc38");
-extern u32 D_0033cc3c asm("D_0033cc3c");
+extern u32 kn_camera_number asm("kn_camera_number");
+extern u32 kn_camera_number_prev asm("kn_camera_number_prev");
 void kn__pushCameraNumber(u32 v) asm("kn__pushCameraNumber");
 void kn__pushCameraNumber(u32 v) {
-    D_0033cc3c = D_0033cc38;
-    D_0033cc38 = v;
+    kn_camera_number_prev = kn_camera_number;
+    kn_camera_number = v;
 }
 }  // namespace n001069b8
 
 // ---- 001069d0 (gap: restores the previous camera number)
 namespace n001069d0 {
-extern u32 D_0033cc38 asm("D_0033cc38");
-extern u32 D_0033cc3c asm("D_0033cc3c");
+extern u32 kn_camera_number asm("kn_camera_number");
+extern u32 kn_camera_number_prev asm("kn_camera_number_prev");
 void func_001069d0(void) asm("func_001069d0");
-void func_001069d0(void) { D_0033cc38 = D_0033cc3c; }
+void func_001069d0(void) { kn_camera_number = kn_camera_number_prev; }
 }  // namespace n001069d0
 
 // ---- 001069e8 (from src/anon/tiny.cpp)
@@ -204,28 +204,28 @@ u32 kn__getCameraIndex(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 00106a18 (from src/anon/batch_w33.cpp)
 namespace n00106a18 {
 struct Buf256 { u8 b[256]; };
-extern Buf256 D_003a7b70[] asm("D_003a7b70");
-extern Buf256 D_003a7d70[] asm("D_003a7d70");
-extern s32 D_0033cc40 asm("D_0033cc40");
-extern u8 D_0033cc44 asm("D_0033cc44");
+extern Buf256 kn_projection_multi[] asm("kn_projection_multi");
+extern Buf256 kn_projection_single[] asm("kn_projection_single");
+extern s32 kn_camera_index asm("kn_camera_index");
+extern u8 kn_camera_multi_view asm("kn_camera_multi_view");
 void* kn__getProjection(u8 a) asm("kn__getProjection");
 void* kn__getProjection(u8 a) {
-    if (a || D_0033cc44) return &D_003a7b70[D_0033cc40];
-    return &D_003a7d70[D_0033cc40];
+    if (a || kn_camera_multi_view) return &kn_projection_multi[kn_camera_index];
+    return &kn_projection_single[kn_camera_index];
 }
 }  // namespace n00106a18
 
 // ---- 00106a60 (from src/anon/batch_w58.cpp)
 namespace n00106a60 {
-extern u8 D_0033cc44 asm("D_0033cc44");
-extern s32 D_0033cc40 asm("D_0033cc40");
+extern u8 kn_camera_multi_view asm("kn_camera_multi_view");
+extern s32 kn_camera_index asm("kn_camera_index");
 struct E144 { u8 pad[144]; };
-extern E144 D_003a7f70[] asm("D_003a7f70");
-extern E144 D_003a8090[] asm("D_003a8090");
+extern E144 kn_camera_multi[] asm("kn_camera_multi");
+extern E144 kn_camera_single[] asm("kn_camera_single");
 E144* kn__getCamera(u8 a) asm("kn__getCamera");
 E144* kn__getCamera(u8 a) {
-    if (a || D_0033cc44) return &D_003a7f70[D_0033cc40];
-    return &D_003a8090[D_0033cc40];
+    if (a || kn_camera_multi_view) return &kn_camera_multi[kn_camera_index];
+    return &kn_camera_single[kn_camera_index];
 }
 }  // namespace n00106a60
 
@@ -895,20 +895,20 @@ struct W2399B {
     W2399Vec v50, v60, v70;
     f32 f80;
 };
-extern W2399A D_003a7b70[2] asm("D_003a7b70");
-extern W2399B D_003a7f70[2] asm("D_003a7f70");
-extern W2399A D_003a7d70[2] asm("D_003a7d70");
-extern W2399B D_003a8090[2] asm("D_003a8090");
-extern s32 D_0033cc40 asm("D_0033cc40");
+extern W2399A kn_projection_multi[2] asm("kn_projection_multi");
+extern W2399B kn_camera_multi[2] asm("kn_camera_multi");
+extern W2399A kn_projection_single[2] asm("kn_projection_single");
+extern W2399B kn_camera_single[2] asm("kn_camera_single");
+extern s32 kn_camera_index asm("kn_camera_index");
 void kn__Projection__calcMatrix(W2399A*) asm("kn__Projection__calcMatrix");
 void kn__Camera__calcViewMatrix(W2399B*) asm("kn__Camera__calcViewMatrix");
 void kn__camera_task(void) asm("kn__camera_task");
 void kn__camera_task(void)
 {
-    D_003a7d70[D_0033cc40] = D_003a7b70[D_0033cc40];
-    D_003a8090[D_0033cc40] = D_003a7f70[D_0033cc40];
-    kn__Projection__calcMatrix(&D_003a7b70[D_0033cc40]);
-    kn__Camera__calcViewMatrix(&D_003a7f70[D_0033cc40]);
+    kn_projection_single[kn_camera_index] = kn_projection_multi[kn_camera_index];
+    kn_camera_single[kn_camera_index] = kn_camera_multi[kn_camera_index];
+    kn__Projection__calcMatrix(&kn_projection_multi[kn_camera_index]);
+    kn__Camera__calcViewMatrix(&kn_camera_multi[kn_camera_index]);
 }
 #undef W2399_QCOPY4
 #undef W2399_QCOPY1
@@ -916,8 +916,8 @@ void kn__camera_task(void)
 
 // ---- 00107a90 (from src/anon/batch_wcx2.cpp)
 namespace n00107a90 {
-extern u8 D_003a7b70[] asm("D_003a7b70");
-extern u8 D_003a7f70[] asm("D_003a7f70");
+extern u8 kn_projection_multi[] asm("kn_projection_multi");
+extern u8 kn_camera_multi[] asm("kn_camera_multi");
 void func_00106998(s32) asm("func_00106998");
 void kn__pushCameraNumber(s32) asm("kn__pushCameraNumber");
 void func_001069f8(s32) asm("func_001069f8");
@@ -932,18 +932,18 @@ void gb__PLAYER_CAMERA__exec(void) {
     func_00106998(0);
     kn__pushCameraNumber(0);
     func_001069f8(0);
-    kn__Projection__set(D_003a7b70, 512.0f, 0.7999999523162842f, 0.8666666150093079f, 2048.0f, 2048.0f, 1.0f, 16770000.0f, 1.0f, 4000000.0f, 256.0f, 208.0f);
-    kn__Projection__set(D_003a7b70 + 256, 512.0f, 0.7999999523162842f, 0.8666666150093079f, 2048.0f, 2048.0f, 1.0f, 16770000.0f, 1.0f, 4000000.0f, 256.0f, 208.0f);
-    func_00107330(D_003a7f70, 0.0f, -600.0f, -10000.0f);
-    func_00107340(D_003a7f70, 1000.0f, -1000.0f, 0.0f);
-    func_00107350(D_003a7f70, 0.0f, -1.0f, 0.0f);
-    func_00107360(D_003a7f70, 0.0f);
-    func_00107330(D_003a7f70 + 144, 0.0f, -600.0f, -10000.0f);
-    func_00107340(D_003a7f70 + 144, 1000.0f, -1000.0f, 0.0f);
-    func_00107350(D_003a7f70 + 144, 0.0f, -1.0f, 0.0f);
-    func_00107360(D_003a7f70 + 144, 0.0f);
-    kn__Projection__setFOV(D_003a7b70, 0, 1.5f);
-    kn__Projection__setFOV(D_003a7b70 + 256, 0, 1.5f);
+    kn__Projection__set(kn_projection_multi, 512.0f, 0.7999999523162842f, 0.8666666150093079f, 2048.0f, 2048.0f, 1.0f, 16770000.0f, 1.0f, 4000000.0f, 256.0f, 208.0f);
+    kn__Projection__set(kn_projection_multi + 256, 512.0f, 0.7999999523162842f, 0.8666666150093079f, 2048.0f, 2048.0f, 1.0f, 16770000.0f, 1.0f, 4000000.0f, 256.0f, 208.0f);
+    func_00107330(kn_camera_multi, 0.0f, -600.0f, -10000.0f);
+    func_00107340(kn_camera_multi, 1000.0f, -1000.0f, 0.0f);
+    func_00107350(kn_camera_multi, 0.0f, -1.0f, 0.0f);
+    func_00107360(kn_camera_multi, 0.0f);
+    func_00107330(kn_camera_multi + 144, 0.0f, -600.0f, -10000.0f);
+    func_00107340(kn_camera_multi + 144, 1000.0f, -1000.0f, 0.0f);
+    func_00107350(kn_camera_multi + 144, 0.0f, -1.0f, 0.0f);
+    func_00107360(kn_camera_multi + 144, 0.0f);
+    kn__Projection__setFOV(kn_projection_multi, 0, 1.5f);
+    kn__Projection__setFOV(kn_projection_multi + 256, 0, 1.5f);
 }
 void func_00106998(s32) asm("func_00106998");
 }  // namespace n00107a90
@@ -952,12 +952,12 @@ void func_00106998(s32) asm("func_00106998");
 namespace n00107d20 {
 struct W1633Big { u8 pad[256]; };
 struct W1633Virt { void (**vtbl)(W1633Virt*); u8 pad[140]; };
-extern W1633Big w1633_003a7b70[2] asm("D_003a7b70");
-extern W1633Big w1633_003a7d70[2] asm("D_003a7d70");
-extern W1633Virt w1633_003a7f70[2] asm("D_003a7f70");
-extern W1633Virt w1633_003a8090[2] asm("D_003a8090");
-extern W1633Big w1633_003a81b0[2] asm("D_003a81b0");
-extern W1633Virt w1633_003a83b0[2] asm("D_003a83b0");
+extern W1633Big w1633_003a7b70[2] asm("kn_projection_multi");
+extern W1633Big w1633_003a7d70[2] asm("kn_projection_single");
+extern W1633Virt w1633_003a7f70[2] asm("kn_camera_multi");
+extern W1633Virt w1633_003a8090[2] asm("kn_camera_single");
+extern W1633Big w1633_003a81b0[2] asm("kn_projection_saved");
+extern W1633Virt w1633_003a83b0[2] asm("kn_camera_saved");
 void w1633_00106ab8(W1633Big*) asm("kn__Projection__Projection");
 void w1633_00106ac8(W1633Big*) asm("func_00106ac8");
 void w1633_001070c8(W1633Virt*) asm("kn__Camera__Camera");

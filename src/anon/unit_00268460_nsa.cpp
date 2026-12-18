@@ -7,7 +7,7 @@ struct Lay268460 { u8 pad0[0x198]; s32 field_198; u8 pad19c[0x14]; s32 field_1b0
 struct Res268460 { u8 pad0[0x28]; s32 field_28; };
 extern s32 D_0035f010;
 extern s32 D_0035f0ec;
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 extern s32 D_0035ef68;
 extern s32 D_0035ef64;
 extern s32 D_0035f03c;
@@ -109,7 +109,7 @@ void func_00268460(void) {
     func_0028f4d8(2, -1, 0);
     six = 6;
     n = 8;
-    id = D_0035f3d4;
+    id = tz_menu_priority;
     func_0028d8c0(base, id, D_0035ef68, D_0035ef64, D_0035f03c, D_00373798[idx][0], D_00373798[idx][2], 0);
     u8* title = base + 0x660;
     id++;
@@ -170,7 +170,7 @@ void func_00268460(void) {
     s32 y = D_0035ef64;
     s32 b = func_00236ca8(((Res268460*)t)->field_28, y);
     func_0028bae0(D_0035f04c, id, a, b, func_002570f0(), cnt, n, base, 0);
-    id = D_0035f3d4;
+    id = tz_menu_priority;
     u8* help = base + 0xb350;
     func_0028d980(help, id, D_0035ef68, D_0035ef64, D_0035f03c, D_003737c8[idx][0], D_003737c8[idx][2], -1, 0);
     func_002817d8(30015, D_0035ef68, D_0035ef64, D_0035f03c, 0, 0, 0);

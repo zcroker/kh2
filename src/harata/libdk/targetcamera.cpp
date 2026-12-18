@@ -109,13 +109,13 @@ struct TcSpeed {
     ~TcSpeed() {}
 };
 
-s32 D_0034aa30[4] = {32, 480, 8, 408};  // on-screen box (x0, x1, y0, y1)
+s32 dk_target_camera_screen_box[4] = {32, 480, 8, 408};  // on-screen box (x0, x1, y0, y1)
 ChangeFlag D_0034aa40 = {1};
-f32 D_0034aa44 = 0.0f;                  // yaw offset
-TcPoint D_0034aa50[2];                  // target and player
+f32 dk_target_camera_yaw_offset = 0.0f;                  // yaw offset
+TcPoint dk_target_camera_points[2];                  // target and player
 static TcSpeed D_004f3604 __attribute__((aligned(4))) = TcSpeed(0.0523598753f);  // 3 degrees
-YS::TARGET D_0034aa70;                  // locked-on target
-f32 D_0034aa84 = 0.0f;                  // camera height
+YS::TARGET dk_target_camera_lock_target;                  // locked-on target
+f32 dk_target_camera_height = 0.0f;                  // camera height
 f32 D_0034aa88 = 10000.0f;
 
 extern "C" {
@@ -183,7 +183,7 @@ u32 dk::TargetCamera::checkVisibleObject(TcVec obj, s32* rc) {
 void targetcamera_save_eye_and_target(TcCam* c) {
     TcVec* src = &c->eye;
     TcVec* v = YS__OBJ__get_pos(c->target);
-    TcVec* d = (TcVec*)D_0034aa50;
+    TcVec* d = (TcVec*)dk_target_camera_points;
     *d = *src;
     d++;
     *d = *v;
@@ -201,18 +201,18 @@ u32 targetcamera_adjust_pitch_on_clip(TcCam* c, u32 clip) {
 }
 
 s32 targetcamera_set_yaw_offset_from_clip(TcCam*, u32 clip) {
-    D_0034aa44 = 0.0f;
-    if (clip & 4) D_0034aa44 = 0.34906584f;        // 20 degrees
-    else if (clip & 8) D_0034aa44 = -0.34906584f;
+    dk_target_camera_yaw_offset = 0.0f;
+    if (clip & 4) dk_target_camera_yaw_offset = 0.34906584f;        // 20 degrees
+    else if (clip & 8) dk_target_camera_yaw_offset = -0.34906584f;
     return 1;
 }
 
 void targetcamera_pad_control(TcCam* b, TcPad* in, f32 dt) {
     if (cameraconfig_is_pitch_inc(in)) {
-        D_0034aa84 = b->f72 -= in->speed * 8.0f * dt;
+        dk_target_camera_height = b->f72 -= in->speed * 8.0f * dt;
         obj_clamp_min(b);
     } else if (cameraconfig_is_pitch_dec(in)) {
-        D_0034aa84 = b->f72 += in->speed * 8.0f * dt;
+        dk_target_camera_height = b->f72 += in->speed * 8.0f * dt;
         obj_clamp_max(b);
     } else return;
     D_0034aa40.changed = 0;
@@ -239,7 +239,7 @@ extern "C" {
 // Yaw from the player to the target.
 f32 targetcamera_calc_saved_yaw(void) {
     TcVecC a, d;
-    TcVecC* p = (TcVecC*)D_0034aa50;
+    TcVecC* p = (TcVecC*)dk_target_camera_points;
     a = p[0];
     d = SubC(p[1], p[0]);
     d.w = 1.0f;
@@ -248,7 +248,7 @@ f32 targetcamera_calc_saved_yaw(void) {
 }
 
 void targetcamera_apply_saved_yaw(TcCam* c) {
-    c->f80 = func_0017ce10(targetcamera_calc_saved_yaw() + D_0034aa44);
+    c->f80 = func_0017ce10(targetcamera_calc_saved_yaw() + dk_target_camera_yaw_offset);
 }
 
 void dk::TargetCamera::control(TcPad* p, TcCam* o) {
@@ -265,7 +265,7 @@ void dk::TargetCamera::control(TcPad* p, TcCam* o) {
     if (p->f8 & 0x20000) {
         o->f80 = targetcamera_calc_saved_yaw();
         func_0013fd90(o);
-        D_0034aa84 = o->f72;
+        dk_target_camera_height = o->f72;
     }
 }
 
@@ -275,8 +275,8 @@ void dk::TargetCamera::updateTargetCamera(TcCam* self, TcVec* target, f32 t) {
     targetcamera_save_eye_and_target(self);
     TcVec pos = *YS__OBJ__get_pos(self->target);
     pos.y -= 100.0f;
-    s32 id0 = checkVisibleObject(*target, D_0034aa30);
-    s32 id1 = checkVisibleObject(pos, D_0034aa30);
+    s32 id0 = checkVisibleObject(*target, dk_target_camera_screen_box);
+    s32 id1 = checkVisibleObject(pos, dk_target_camera_screen_box);
     s32 vis0 = targetcamera_adjust_pitch_on_clip(self, id0);
     s32 vis1 = targetcamera_adjust_pitch_on_clip(self, id1);
     obj_clamp_min(self);
@@ -337,7 +337,7 @@ void dk::TargetCamera::checkEyeCollision(TcCam* c) {
 
 void dk::TargetCamera::update(TcCam* c) {
     u8 buf[16];
-    YS__TARGET__get_camera_collision_pos(buf, &D_0034aa70);
+    YS__TARGET__get_camera_collision_pos(buf, &dk_target_camera_lock_target);
     updateTargetCamera(c, (TcVec*)buf, 0.3f);
     u32 s = func_00167f18(0);
     void* o = (void*)c->target;
@@ -354,7 +354,7 @@ void dk::TargetCamera::create(YS::TARGET* t) {
     dk::ObjCameraLayout* oc = (dk::ObjCameraLayout*)o;
     f32 x = oc->radius;
     oc->field_40 = 2;
-    D_0034aa84 = x;
+    dk_target_camera_height = x;
     change(t);
 }
 
@@ -363,7 +363,7 @@ void dk::TargetCamera::create(YS::TARGET* t) {
 namespace dk {
 
 void TargetCamera::change(YS::TARGET* t) {
-    D_0034aa70 = *t;
+    dk_target_camera_lock_target = *t;
     D_0034aa40.changed = 1;
 }
 

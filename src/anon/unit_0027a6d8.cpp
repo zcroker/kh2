@@ -476,7 +476,7 @@ out:
 // 0027b0f8 (was src/anon/batch_w1881_g.cpp)
 namespace n0027b0f8 {
 struct H1881 { u16 a; s16 h2; s16 h4; u8 pad[646]; u8 body[1]; };
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
@@ -495,7 +495,7 @@ void Tz__CmAbility__CreateGauge(void) {
     u8* base = func_00257770();
     u8* w = base + 0xb350;
     if (!dk_obj2d_is_registered(w)) {
-        s32 id = D_0035f3d4;
+        s32 id = tz_menu_priority;
         func_0028d980(w, id, D_0035ef68, D_0035ef64, camp_menu_lay, 272, 273, -1, 0);
         H1881* h = cm_ability_work;
         s32 a2 = h->h4; s32 a3 = h->h2; ((DkSpriteMessage*)w)->text = YS__MESSAGE__Sprintf(h->body, D_00373de8, a2, a3);
@@ -981,7 +981,7 @@ void Tz__CmAbility__DrawUpdate(s32 a0, s32 a1) {
 namespace n0027bd40 {
 s32 chk_139d78(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void lv_139510(void*) asm("_ZN2dk5Obj2D5leaveEv");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 struct T373 { u8 pad[8]; s16 t[1]; };
 extern T373 D_00373e50 asm("D_00373e50");
 extern u32 D_0035ef64 asm("D_0035ef64"); extern u32 D_0035ef68 asm("D_0035ef68"); extern u32 camp_menu_lay asm("camp_menu_lay"); extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
@@ -1013,7 +1013,7 @@ void Tz__CmAbility__UpdateTopSelActive(void* p, u8 flag) {
   if (Tz__MenuCursor__isExist(p)) {
   if (!act) {
     s32 c = 249;
-    s32 s = D_0035f3d4 + 2;
+    s32 s = tz_menu_priority + 2;
     if (m != 16) c = D_00373e50.t[Tz__CmAbility__Cur2AbiltyType()];
     pz_cfo(o, s, D_0035ef68, D_0035ef64, camp_menu_lay, c, -1, 0);
     mc_as(o, w);
@@ -1345,7 +1345,7 @@ extern u32 camp_menu_lay asm("camp_menu_lay");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
-extern u32 D_0035f3d4 asm("D_0035f3d4");
+extern u32 tz_menu_priority asm("tz_menu_priority");
 /*TARGET 0027c5a0*/
 void Tz__CmConfig__Setup(void) asm("Tz__CmConfig__Setup");
 void Tz__CmConfig__Setup(void) {
@@ -1360,7 +1360,7 @@ void Tz__CmConfig__Setup(void) {
     set_field28_half(camp_menu_list_sel, 9);  // set_field28_half
     u32 b = func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68);
     u32 c = func_00236ca8(((YiLayout259*)func_0023f1b0(camp_menu_lay))->field_28, D_0035ef64);
-    u32 d = D_0035f3d4;
+    u32 d = tz_menu_priority;
     Tz__ScrollBar__Create(camp_menu_scroll_bar, d, b, c, func_002570f0(), 10, 9, a, 0);
     func_0028af28(camp_menu_list_sel, 16);
     cmconfig_update_enable_button(func_0028b040(camp_menu_list_sel));

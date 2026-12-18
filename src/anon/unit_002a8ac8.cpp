@@ -44,7 +44,7 @@ void Tz__JmQuest__UpdateNewMark(void) asm("Tz__JmQuest__UpdateNewMark");
 void Tz__JmQuest__UpdateList(void) asm("Tz__JmQuest__UpdateList");
 void jmquest_draw_help_mess(void) asm("jmquest_draw_help_mess");
 void func_00287cc0(s32) asm("func_00287cc0");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -63,7 +63,7 @@ void Tz__JmQuest__Setup(void) {
     if (!Tz__SelHist__isExist(0)) Tz__SelHist__Create(0, -1, 0);
     for (i = 0; i < 4; i++) arr[i] = 2;
     Tz__JmQuest__ChkQuestInfo();
-    n = D_0035f3d4 - 1;
+    n = tz_menu_priority - 1;
     c = b + 0x4c8;
     Tz__Jiminy__CreateCover();
     func_0028d8c0(b, n, D_0035f14c, D_0035f148, jiminy_layout, 101, -1, 0);
@@ -78,7 +78,7 @@ void Tz__JmQuest__Setup(void) {
     func_00139620(r0);
     func_0028dcc0(r0, b);
     Tz__JmQuest__CreateList();
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     lim = *D_0035f608;
     if (lim >= 11) v = lim;
     cnt = lim - 10;

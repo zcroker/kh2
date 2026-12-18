@@ -291,7 +291,7 @@ extern s8 D_0035ed44;
 extern u8* D_0035ed34;
 extern void* heco_top_sel;
 extern u32 heco_layout;
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 s32 func_0028afa8(void*);
 u8* func_002891b8(void*, s32);
 s32 heco_nth_enabled_index(s32);

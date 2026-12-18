@@ -26,7 +26,7 @@ extern u32 camp_menu_lay asm("camp_menu_lay");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern s32 D_0035ef6c asm("D_0035ef6c");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u8* cm_ability_work asm("cm_ability_work");
 extern s32 D_00373dfc asm("D_00373dfc");
 extern s32 D_00373e00 asm("D_00373e00");
@@ -84,8 +84,8 @@ void Tz__CmAbility__SetupTop(s32 arg)
     s32 i = 1;
     u8* base = func_00257770();
     Tz__SelHist__Create(0, -1, 0);
-    saved = D_0035f3d4;
-    D_0035f3d4 = 0x7541;
+    saved = tz_menu_priority;
+    tz_menu_priority = 0x7541;
     s32 a = func_00257100(0);
     s32 b = func_00257100(1);
     Tz__Select__SetItem(camp_menu_list_sel, 0, D_0035ef68, D_0035ef64, camp_menu_lay, -1, a, b);
@@ -115,7 +115,7 @@ void Tz__CmAbility__SetupTop(s32 arg)
         }
         i++;
     } while (i < 4);
-    D_0035f3d4 = saved;
+    tz_menu_priority = saved;
     cm_ability_work[6] = n;
     s32 sel = func_00257070(15);
     if (arg >= 0) {

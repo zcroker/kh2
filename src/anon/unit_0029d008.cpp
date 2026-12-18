@@ -225,7 +225,7 @@ s32 Tz__MenuUtil__MakeQuestionStr(s32, char*, s32) asm("Tz__MenuUtil__MakeQuesti
 extern W1650List* jm_dic_work asm("jm_dic_work");
 union W1650PanelPtr { W1650Panel* p; u8 c; };
 extern W1650PanelPtr jm_dic_chara_info asm("jm_dic_chara_info");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -253,7 +253,7 @@ void Tz__JmDic__CreateCharaInfo(void)
         s32 idx = func_00276638(15);
         e = jmdic_info3_entry(jm_dic_work->ids[idx]);
     }
-    base = D_0035f3d4;
+    base = tz_menu_priority;
     o = func_00276348();
     mode = func_00287bc0();
     s = &jm_dic_chara_info.p->a[0];
@@ -583,7 +583,7 @@ void Tz__JmDic__ChkGraLoad(void) {
 namespace n0029de18 {
 struct W1944S43 { u8 pad[0xb8]; u32 fl; };
 extern s32 jiminy_layout asm("jiminy_layout");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s16* jm_dic_work asm("jm_dic_work");
 void dk__Sprite__create(u8*, s32, s32, u8*, s32, s32) asm("dk__Sprite__create");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
@@ -612,7 +612,7 @@ void Tz__JmDic__UpdateGra(void) {
     if (Tz__UnitLoad__isLoad(kind) == 0) return;
     if (dk_obj2d_is_registered(obj) != 0) return;
     u8* s3 = w + 0x18;
-    s32 s1 = D_0035f3d4 + 2;
+    s32 s1 = tz_menu_priority + 2;
     s32 s2 = func_0023c4b8(func_0023f1b0(jiminy_layout), 0);
     u8* e = w + 0xDCA0;
     YI__IMAGE__Init(e, Tz__UnitLoad__GetAddr(kind));
@@ -748,7 +748,7 @@ void func_0028d8c0(void*, void*, u32, u32, u32, s32, s32, s32) asm("func_0028d8c
 void func_0028dcc0(void*, void*) asm("func_0028dcc0");
 void func_00138cb8(void*, s32*, s32*) asm("func_00138cb8");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
-extern u8* D_0035f3d4 asm("D_0035f3d4");
+extern u8* tz_menu_priority asm("tz_menu_priority");
 extern u32 D_0035f148 asm("D_0035f148");
 extern u32 D_0035f14c asm("D_0035f14c");
 extern u32 jiminy_layout asm("jiminy_layout");
@@ -759,7 +759,7 @@ void Tz__JmDic__CreateCharaBase(s32 a0)
     u8* w = func_002766d0();
     s32 n = a0 + 1;
     u8* o = w + n * 408 + 17304;
-    u8* h = D_0035f3d4 + 4;
+    u8* h = tz_menu_priority + 4;
     if (!dk_obj2d_is_registered(o)) {
         func_0028d8c0(o, h, D_0035f14c, D_0035f148, jiminy_layout, 7, 8, 0);
         func_0028dcc0(o, w);
@@ -1329,7 +1329,7 @@ extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 struct RD { s8 x0; s8 x1; s8 x2; s8 x3; u16 x4; s8 items[1]; };
 extern RD* jm_ansem_work asm("jm_ansem_work");
 struct Lay { u8 pad[40]; s32 img; };
@@ -1390,7 +1390,7 @@ void Tz__JmAnsem__SetupTop(void) {
     }
     s16* r1 = tab[1];
     w2 = w + 0x4C8;
-    id = D_0035f3d4 - 1;
+    id = tz_menu_priority - 1;
     Tz__Jiminy__CreateCover();
     pz_cfo(w, id, D_0035f14c, D_0035f148, jiminy_layout, 90, -1, 0);
     obj_xyoff(w);
@@ -1401,7 +1401,7 @@ void Tz__JmAnsem__SetupTop(void) {
     step = yi_cr(w + 0x18);
     s32 t = jm_ansem_work->x0;
     if (t < 10) n = t; else n = 10;
-    id = D_0035f3d4;
+    id = tz_menu_priority;
     for (i = 0; i < n; i++) {
         Tz__Select__SetItem(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, tab[0], r1);
         Obj* o = sel_item(jiminy_list_sel, i);
@@ -1425,7 +1425,7 @@ void Tz__JmAnsem__SetupTop(void) {
         Tz__Select__SetPageMode(jiminy_list_sel, 1);
         set_field28_half(jiminy_list_sel, 10);
     }
-    id = D_0035f3d4;
+    id = tz_menu_priority;
     if (cnt > 10) n = cnt; else n = 10;
     s32 a = yi_unit(lay_get(jiminy_layout), D_0035f14c);
     s32 b = yi_img(lay_get(jiminy_layout)->img, D_0035f148);

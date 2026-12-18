@@ -24,7 +24,7 @@ namespace Tz { class Select { public: u32 isCursorMove(); u32 isSelectTopMove();
 
 // ---- 002c4ca8 from src/anon/batch_w297.cpp
 namespace n002c4ca8 {
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u16 D_00375608[] asm("D_00375608");
 extern u16 D_003755d0[] asm("D_003755d0");
 extern u16 D_003755d8[] asm("D_003755d8");
@@ -50,7 +50,7 @@ void Tz__LightCur__setParent(void*, s32) asm("Tz__LightCur__setParent");
 void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void dk__WM_LANDING__createSelectDeparture(u8* p) asm("dk__WM_LANDING__createSelectDeparture");
 void dk__WM_LANDING__createSelectDeparture(u8* p) {
-    D_0035f3d4 = 30020;
+    tz_menu_priority = 30020;
     void* g = Tz__Select__Alloc(56);
     select_init_with_tables(g, 2, 1);
     ((WmLanding*)p)->select = (u32)g;

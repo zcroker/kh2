@@ -306,7 +306,7 @@ extern void* gumi_game_over_sel asm("gumi_game_over_sel");
 extern Win* D_0035f258 asm("D_0035f258");
 union UE { E* p; s32 i; };
 extern UE D_0035f25c asm("D_0035f25c");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u16 D_003740f8[2][9] asm("D_003740f8");
 extern u16 D_00374130[] asm("D_00374130");
 extern u16 D_00374158[][2] asm("D_00374158");
@@ -346,7 +346,7 @@ void func_0027f4a8(void) {
         func_00139620(func_002891b8(gumi_game_over_sel, i));
         func_002891b8(gumi_game_over_sel, i)->f432 = 2;
     }
-    s32 n = D_0035f3d4 + 1;
+    s32 n = tz_menu_priority + 1;
     s32 c = 0;
     for (i = 0; i < 9; i++) {
         if (D_00374168[i] >= 0) continue;

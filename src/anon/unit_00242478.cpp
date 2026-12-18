@@ -714,11 +714,11 @@ u32 Tz__SubMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25Tz__SubMe
 
 // 0022b9e0: moved to src/sasa/musical_2d.cpp (linked unit)
 
-extern u32 D_0035f3d4 asm("D_0035f3d4");
+extern u32 tz_menu_priority asm("tz_menu_priority");
 u32 Tz__SubMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u;
     r14 = (u32)((s32)0u + (30012));
-    D_0035f3d4 = r14;
+    tz_menu_priority = r14;
     r4 = (u32)((s32)0u + (30026));
     r5 = (u32)((s32)0u + (-1));
     return Tz__MenuCursor__SetPri(r4, r5, r6, r7);
@@ -751,7 +751,7 @@ u32 SubMenu::Exit(s32) {
 
 // 00243020 (was src/anon/batch_w51.cpp)
 namespace n00243020 {
-extern u8 D_0032bad8 asm("D_0032bad8");
+extern u8 area_running asm("area_running");
 s32 func_00103b38(void) asm("func_00103b38");
 u32 func_00103550(void) asm("func_00103550");
 s32 MENU__isPauseMenu(u32) asm("MENU__isPauseMenu");
@@ -761,7 +761,7 @@ void func_00253538(s16) asm("func_00253538");
 /*TARGET 00243020*/
 void submenu_request_menu_by_id(u32 a0) asm("submenu_request_menu_by_id");
 void submenu_request_menu_by_id(u32 a0) {
-    if (!D_0032bad8) return;
+    if (!area_running) return;
     if (func_00103b38()) {
         if (MENU__isPauseMenu(func_00103550())) menu_set_request_id(((TzSubMenuEntry*)submenu_find_entry_by_id(a0))->request_id);
     } else {
@@ -1886,7 +1886,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 extern s8 D_0035ed14 asm("D_0035ed14");
 extern u8* D_0035ed04 asm("D_0035ed04");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 heft_top_sel asm("heft_top_sel");
 extern u32 heft_layout asm("heft_layout");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
@@ -1905,7 +1905,7 @@ void Tz__HEFT__CreateNewMark(void)
 {
     if (!D_0035ed14) return;
     if (dk_obj2d_is_registered(D_0035ed04)) return;
-    s32 id = D_0035f3d4 + 1;
+    s32 id = tz_menu_priority + 1;
     s32 k = 0;
     for (s32 i = 0; i < 2; i++) {
         if (!func_00244938(i)) continue;
@@ -3019,7 +3019,7 @@ union U6ab8 { M6ab8* p; s32 i; u32 u; };
 extern U6ab8 heco_sel_info asm("heco_sel_info");
 extern void* heco_top_sel asm("heco_top_sel");
 extern s32 heco_layout asm("heco_layout");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s16 D_00371cc8[] asm("D_00371cc8");
 void memset(void*, s32, s32) asm("memset");
 s32 func_00246968(s32) asm("func_00246968");
@@ -3054,8 +3054,8 @@ void Tz__HECO__CleateSelInfo(void) {
     memset(&heco_sel_info.p->r[0], 0, 128);
     memset(&heco_sel_info.p->r[4], 0, 128);
     memset(&heco_sel_info.p->r[8], 0, 32);
-    a = D_0035f3d4 + 1;
-    b = D_0035f3d4 + 2;
+    a = tz_menu_priority + 1;
+    b = tz_menu_priority + 2;
     for (; i < 4; i++) {
         if (func_00246968(i)) {
             r32 = j * 32;

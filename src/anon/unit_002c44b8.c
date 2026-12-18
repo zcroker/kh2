@@ -7,7 +7,7 @@
 // One function-scope yy for both row offsets: it is not local to a block, so
 // local-alloc does not tie the multiply to the add result (no empty asm needed).
 // No register pins, no inline asm.
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 extern void* D_00361c0c;
 extern s32 D_01e2bd10;
 extern u8 D_003755a0[];
@@ -118,7 +118,7 @@ void dk__WM_LANDING__createSelect(P44b8* p)
     u8* lay;
     s32 hh;
     s32 yy;
-    D_0035f3d4 = 30020;
+    tz_menu_priority = 30020;
     s32 idx = 0;
     g = Tz__Select__Alloc(56);
     row = 0;
@@ -225,7 +225,7 @@ done:
     ((DkSpriteMsg44b8*)pg)->field_1a8 = func_0023aa98(pgb) ? func_0023aa98(pgb) : 15;
     Tz__ScrollBar__Create(p->scroll, 30034, res, p->f13644, D_003755f0, p->pages, p->shown, pg, 0);
     func_00138c10(pg, 1);
-    D_0035f3d4 = 30036;
+    tz_menu_priority = 30036;
     if (p->shown == 0) return;
     void* g2 = Tz__Select__Alloc(56);
     select_init_with_tables(g2, p->shown, 1);

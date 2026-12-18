@@ -295,7 +295,7 @@ extern E15c* D_0034af20 asm("D_0034af20");
 extern s32 D_0034af24 asm("D_0034af24");
 union U15c { u64 v; f32 f; };
 extern U15c D_0034af30 asm("D_0034af30");
-extern Alloc15c* D_0034c738 asm("D_0034c738");
+extern Alloc15c* dk_bgobj_allocator asm("dk_bgobj_allocator");
 void dk__BgObj__ctor_b(void*, E15c*, s32, V4w1574, V4w1574, V4w1574, s32, s32, s32, s32, s32) asm("dk__BgObj__ctor_b");
 void dk__ObjEntry__create(s32 base, u64 mask) asm("dk__ObjEntry__create");
 void dk__ObjEntry__create(s32 base, u64 mask) {
@@ -312,7 +312,7 @@ void dk__ObjEntry__create(s32 base, u64 mask) {
             a.x = e->m[0]; a.y = e->m[1]; a.z = e->m[2];
             b.x = e->m[3]; b.y = e->m[4]; b.z = e->m[5];
             c.x = e->m[6]; c.y = e->m[7]; c.z = e->m[8];
-            void* p = D_0034c738->vt[0](D_0034c738, 0x2f0, __builtin_return_address(0));
+            void* p = dk_bgobj_allocator->vt[0](dk_bgobj_allocator, 0x2f0, __builtin_return_address(0));
             dk__BgObj__ctor_b(p, e, base + e->off, a, b, c, i, e->a2c, e->a30, e->bit, e->a34);
         }
         i++; e++;

@@ -135,7 +135,7 @@ s32 yi_unit(void*, s32) asm("func_0023c4b8");
 s32 yi_img(void*, s32) asm("func_00236ca8");
 void Tz__ScrollBar__Create(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void sel_set(s32) asm("func_00287cc0");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -177,7 +177,7 @@ void Tz__JmAnsem__SetupInfo(void) {
     s16 h[2][4];
     for (i = 0; i < 2; i++)
         for (s32 j = 0; j < 4; j++) h[i][j] = 2;
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     m = n - 1;
     Tz__Jiminy__CreateCover();
     pz_cfo(seq, m, D_0035f14c, D_0035f148, jiminy_layout, 97, -1, 0);
@@ -218,7 +218,7 @@ void Tz__JmAnsem__SetupInfo(void) {
     Tz__Select__SetSelectMax(jiminy_list_sel, pg);
     Tz__Select__SetCurrent(jiminy_list_sel, 0, 0, -1, -1);
     Tz__Select__SetSelectTop(jiminy_list_sel, 0);
-    m = D_0035f3d4;
+    m = tz_menu_priority;
     s32 u = yi_unit(lay_get(jiminy_layout), D_0035f14c);
     s32 im = yi_img(((Lay*)lay_get(jiminy_layout))->img, D_0035f148);
     Tz__ScrollBar__Create(jiminy_scroll_bar, m, u, im, jm_scrbar(), jm_ansem_work->x1, 9, seq2, 0);

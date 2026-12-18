@@ -1,6 +1,6 @@
 // Tz__JmPuzzle__SetupSel: builds the ten list rows (two labels each), then counts the flagged entries.
 // Row flags: -G0 -g -fno-strict-aliasing. What the match needed: one variable `n` for both loads of
-// D_0035f3d4 (count - 1, then count), the row base as b + i * 0x198 at the loop top, the attribute
+// tz_menu_priority (count - 1, then count), the row base as b + i * 0x198 at the loop top, the attribute
 // word in a local set before the two stores, and the last loop written counting up.
 #include "../common/types.h"
 #include "../harata/libdk/sprite_obj.h"
@@ -33,7 +33,7 @@ void set_field28_half(s32, s32);
 void func_002b1a00(void);
 void func_002766b0(s32);
 void func_00287cc0(s32);
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 extern s32 D_0035f14c;
 extern s32 D_0035f148;
 extern s32 jiminy_layout;
@@ -49,13 +49,13 @@ void Tz__JmPuzzle__SetupSel(void) {
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) arr[i][j] = 2;
     }
-    n = D_0035f3d4 - 1;
+    n = tz_menu_priority - 1;
     func_00276e78();
     func_0028d8c0(b, n, D_0035f14c, D_0035f148, jiminy_layout, 90, -1, 0);
     func_00139620(b);
     func_0028dcc0(b, a);
     sz = func_0023aa78(b + 0x18);
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     off = 0;
     for (i = 0; i < 10; i++) {
         c = b + i * 0x198;

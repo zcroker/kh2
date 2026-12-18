@@ -63,7 +63,7 @@ extern u8 dk_sprite_image_vtable[];
 extern u8 dk_obj2d_vtable[];
 extern u8 D_0035e320[];
 extern u8 sa_countdown_vtable[];
-extern s32 D_0035de64;
+extern s32 sa_event_countdown_pending;
 extern u32 D_0035de68;
 extern s32 D_0035de6c;
 
@@ -109,11 +109,11 @@ void sa__EVENT__set_bin_countdown(Arg8* arg) {
     if (sa__EVENT__checkStart(arg->id)) return;
     if (sa__EVENT__isJumpMode(arg->id)) return;
     n = 1;
-    D_0035de64 = 1;
+    sa_event_countdown_pending = 1;
     switch (D_0035de68) {
     case 0: break;
     case 1: n = 1; break;
-    case 2: n = 2; D_0035de64 = 2; break;
+    case 2: n = 2; sa_event_countdown_pending = 2; break;
     case 3: n = 3; break;
     case 4: n = 4; break;
     case 5: n = 5; break;
@@ -160,13 +160,13 @@ static inline u8* alloc_obj(s32 size) {
 }
 
 void sa__EVENT__last_countdown(void) {
-    s32 m = D_0035de64;
+    s32 m = sa_event_countdown_pending;
     s32 mode;
     u8* v;
     if (m == 0) return;
     mode = 0;
     if (m != 1) mode = m == 2 ? 5 : 0;
-    D_0035de64 = 0;
+    sa_event_countdown_pending = 0;
     v = alloc_obj(880);
     *(u32*)v = (u32)dk_obj2d_vtable;
     func_0031a838(v + 12);

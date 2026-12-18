@@ -662,7 +662,7 @@ void func_0028af28(s32, s32) asm("func_0028af28");
 void Tz__JmSynthe__CreateList(void) asm("Tz__JmSynthe__CreateList");
 void jmsynthe_draw_help_mess(void) asm("jmsynthe_draw_help_mess");
 void func_00287cc0(s32) asm("func_00287cc0");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -681,7 +681,7 @@ void Tz__JmSynthe__Setup(void) {
     for (i = 0; i < 4; i++) {
         buf[i] = 2;
     }
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     Tz__Jiminy__CreateCover();
     func_0028d8c0(b, n - 1, D_0035f14c, D_0035f148, jiminy_layout, 101, -1, 0);
     func_00139620(b);
@@ -828,7 +828,7 @@ void fmtv_00192cc0(u8*, const void*, ...) asm("YS__MESSAGE__Sprintf");
 extern u8* D_0035f5f4 asm("D_0035f5f4");
 extern s8 D_0035f5fc asm("D_0035f5fc");
 extern s8 D_0035f5fd asm("D_0035f5fd");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -870,7 +870,7 @@ void Tz__JmSynthe__CreateList(void)
     i = 0;
     Tz__JmNewInfo__SetSynthesisFlg();
     row = 0;
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     do {
         if (i == 0 || i == 3) en = a;
         else en = b;

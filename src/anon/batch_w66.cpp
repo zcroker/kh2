@@ -54,7 +54,7 @@ void YS__FILE__ReadBackReserved(char*, s32, s32);
 s32 func_001688b8(void);
 void func_00102448(u32, s32);
 void func_003058a0(s32, s32);
-extern u8 D_0033cb80[];
+extern u8 shop_mode[];
 void func_01f18014(s32, void*);
 // 00105c68: moved to src/common/shop.cpp
 // ---- 0010a4d0
@@ -90,9 +90,9 @@ void dk__ObjCamera__cancelSubjective(f32);
 u8* func_00140df0(void);
 void to_161f48_arg1(f32);  // to_161f48_arg1
 struct S20 { u32 w[5]; };
-extern S20 D_0034aa18;
-extern u8 D_0034aa11;
-extern u8 D_0034aa10;
+extern S20 dk_talk_camera_target;
+extern u8 dk_talk_camera_mode;
+extern u8 dk_talk_camera_active;
 // 00159b40: moved to src/harata/libdk/talkcamera.cpp
 // ---- 00178100
 extern s32 D_0034ece8;
@@ -238,7 +238,7 @@ extern u32 cm_sl_confirm_sel;
 void Tz__CmSLBase__DeleteSelectorItem(void);  // 0x002b6418: definition moved into src/anon/unit_002b60e8.cpp
 // ---- 0026e140
 extern u8* D_0035f104;
-extern u32 D_0035f3d4;
+extern u32 tz_menu_priority;
 extern u32 D_0035f100;
 void func_0028d980(u8*, u32, s32, s32, u32, u32, s32, s32, s32);
 u32 func_00192048(s32);

@@ -3,7 +3,7 @@
 // YS::DATABUFF (0x1b13d8-0x1b14d8): a bump allocator over one 704 KB buffer for loaded files.
 // Alloc rounds each file size up to 64 bytes; Read/ReadBar load a file into a fresh block.
 
-u8* D_00350e88 = 0;  // next free byte (0 while closed)
+u8* ys_databuff_next = 0;  // next free byte (0 while closed)
 
 static u8 s_buff[0xb0000] __attribute__((aligned(64)));
 
@@ -18,9 +18,9 @@ public:
 extern "C" {
 u32 YS__FILE__Read(const char* name, void* buf);  // YS::FILE::Read
 
-void databuff_attach(void) { D_00350e88 = s_buff; }
+void databuff_attach(void) { ys_databuff_next = s_buff; }
 
-void databuff_detach(void) { D_00350e88 = 0; }
+void databuff_detach(void) { ys_databuff_next = 0; }
 }
 
 namespace YS {
@@ -29,9 +29,9 @@ u8* DATABUFF::Alloc(const char* name, int) {
     u32 size = (FILE::GetSize(name) + 63) & ~63;
     u8* p = 0;
     if (size) {
-        u8* cur = D_00350e88;
+        u8* cur = ys_databuff_next;
         u8* keep = cur;
-        D_00350e88 = cur + size;
+        ys_databuff_next = cur + size;
         p = keep;
     }
     return p;

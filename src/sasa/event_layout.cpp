@@ -92,19 +92,19 @@ void screen_effect_stop(void);
 }
 
 extern u32 D_0033caf4;
-extern W291W22* D_0035de84;
-extern s32 D_0035de88;
+extern W291W22* sa_event_mission_effect_pax;
+extern s32 sa_event_mission_effect;
 extern u32 D_0035de8c;
-extern Tbl* D_0035de50;
-extern s32 D_0035de20;
+extern Tbl* sa_event_light_table;
+extern s32 sa_event_frame;
 extern f32 dk_vsync_func_frame_time;
 
-static char D_01dad960[48] asm("D_01dad960");
+static char sa_event_layout_file_name[48] asm("sa_event_layout_file_name");
 
 char* sa__EVENT__getLayoutFileName(char* name) {
-    sprintf(D_01dad960, "event/layout/%s/%s.2ld", D_0033caf4, name);
-    func_002ff3fc(D_01dad960);
-    return D_01dad960;
+    sprintf(sa_event_layout_file_name, "event/layout/%s/%s.2ld", D_0033caf4, name);
+    func_002ff3fc(sa_event_layout_file_name);
+    return sa_event_layout_file_name;
 }
 
 void sa__EVENT__layout_read_set(char* name) {
@@ -127,32 +127,32 @@ s32 event_mission_effect_is_alive(void);
 void sa__EVENT__set_bin_seq_mission_effect(W291S22* s) {
     if (sa__EVENT__checkStart(s->a)) return;
     if (sa__EVENT__isJumpMode(s->a)) return;
-    W291W22* w = D_0035de84;
+    W291W22* w = sa_event_mission_effect_pax;
     if (!w) return;
     if (!w->x) return;
     switch (s->c) {
     case 0:
-        D_0035de88 = ryj__PAX__start(w, s->b, 1, 3, 0x9c41, 0);
+        sa_event_mission_effect = ryj__PAX__start(w, s->b, 1, 3, 0x9c41, 0);
         break;
     case 1:
-        if (D_0035de88 && event_mission_effect_is_alive() && func_001dc9d0(D_0035de88) && func_001dc9e0(D_0035de88) && func_001dc7e8(D_0035de88))
-            func_001dc840(D_0035de88);
+        if (sa_event_mission_effect && event_mission_effect_is_alive() && func_001dc9d0(sa_event_mission_effect) && func_001dc9e0(sa_event_mission_effect) && func_001dc7e8(sa_event_mission_effect))
+            func_001dc840(sa_event_mission_effect);
         break;
     case 2:
-        if (D_0035de88 && event_mission_effect_is_alive() && func_001dc9d0(D_0035de88) && func_001dc9e0(D_0035de88))
-            func_001dc978(D_0035de88, 8.0f);
+        if (sa_event_mission_effect && event_mission_effect_is_alive() && func_001dc9d0(sa_event_mission_effect) && func_001dc9e0(sa_event_mission_effect))
+            func_001dc978(sa_event_mission_effect, 8.0f);
         break;
     case 3:
-        if (D_0035de88 && event_mission_effect_is_alive() && func_001dc9d0(D_0035de88) && func_001dc9e0(D_0035de88))
-            func_001dc920(D_0035de88);
+        if (sa_event_mission_effect && event_mission_effect_is_alive() && func_001dc9d0(sa_event_mission_effect) && func_001dc9e0(sa_event_mission_effect))
+            func_001dc920(sa_event_mission_effect);
         break;
     }
 }
 
 s32 event_mission_effect_is_alive(void) {
     s32 v = 0;
-    while ((v = ryj__PAX__each_group(D_0035de84, 0, v)) != 0) {
-        if (D_0035de88 == v) return 1;
+    while ((v = ryj__PAX__each_group(sa_event_mission_effect_pax, 0, v)) != 0) {
+        if (sa_event_mission_effect == v) return 1;
     }
     return 0;
 }
@@ -216,12 +216,12 @@ void func_0022c998(u8* a0) {
     dk::TREASURE_INFO::openEventInfo(c->field_6);
 }
 
-void sa__EVENT__set_bin_light(u32 a0) { D_0035de50 = (Tbl*)a0; }
+void sa__EVENT__set_bin_light(u32 a0) { sa_event_light_table = (Tbl*)a0; }
 
 void sa__EVENT__light_ctrl(void) {
-    Tbl* t = D_0035de50;
+    Tbl* t = sa_event_light_table;
     if (!t) return;
-    s32 cur = D_0035de20;
+    s32 cur = sa_event_frame;
     Ent* e = t->e;
     s32 n = t->n;
     for (s32 i = 0; i < n; i++, e++) {

@@ -42,7 +42,7 @@ s8* jm_info(void) asm("_ZN2Tz6Jiminy11GetMenuInfoEv");
 u8* jmi_data(s32) asm("_ZN2Tz6JmInfo7GetDataEi");
 s32 jmi_album(void*) asm("_ZN2Tz6JmInfo13isEnableAlbumEPKNS_15JmAlbumDataInfoE");
 void sel_dis(s32, s32) asm("_ZN2Tz6Select16SetDisableButtonEj");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -92,13 +92,13 @@ void Tz__JmAlbum__Setup(void) {
     s32 i;
     for (i = 0; i < 2; i++)
         for (s32 j = 0; j < 4; j++) h[i][j] = 2;
-    s32 n = D_0035f3d4 - 1;
+    s32 n = tz_menu_priority - 1;
     Tz__Jiminy__CreateCover();
     pz_cfo(seq, n, D_0035f14c, D_0035f148, jiminy_layout, 90, -1, 0);
     obj_xyoff(seq);
     mc_as(seq, par);
     s32 cr = yi_cr((u8*)seq + 24);
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     for (i = 0; i < 8; i++) {
         Tz__Select__SetItem(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, h[0], h[1]);
         Obj* it = sel_item(jiminy_list_sel, i);
@@ -329,7 +329,7 @@ extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_layout asm("jiminy_layout");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s8 D_0035f5a0 asm("D_0035f5a0");
 extern Cnt* D_0035f598 asm("D_0035f598");
 /*TARGET 002986e0*/
@@ -347,7 +347,7 @@ void Tz__JmAlbum__PhotoSetup(void) {
         for (s32 j = 0; j < 4; j++) L.arr[i][j] = 87;
     }
     u8* c = b + 0xd30;
-    i = D_0035f3d4 - 1; asm("" : "+r"(i));
+    i = tz_menu_priority - 1; asm("" : "+r"(i));
     L.attr = 0x60000000;
     Tz__Jiminy__CreateCover();
     func_0028d8c0(b, i, D_0035f14c, D_0035f148, jiminy_layout, 86, -1, 0);
@@ -710,7 +710,7 @@ s32 func_0023aa18(void *) asm("_ZN2YI8SEQUENCE9GetParamXEv");
 s32 func_0023aa38(void *) asm("_ZN2YI8SEQUENCE9GetParamYEv");
 void func_00138c68(Ctl2990 *, s32, s32) asm("_ZN2dk6Sprite12setOffsetPosEii");
 extern s32 jiminy_layout asm("jiminy_layout");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f59c asm("D_0035f59c");
 extern s8 D_0035f5a1 asm("D_0035f5a1");
 extern u8 D_0035f5a3 asm("D_0035f5a3");
@@ -737,7 +737,7 @@ void Tz__JmAlbum__UpdateGra(void)
   Tz__JmAlbum__FileAlloc();
   Q2990 *q = &base->q;
   s32 f = jiminy_layout;
-  s32 x = D_0035f3d4;
+  s32 x = tz_menu_priority;
   void *s = base->s18;
   s32 r = func_0023c4b8(func_0023f1b0(f), 1);
   YI__IMAGE__Init(q, func_0023f988(D_0035f59c, 0));
@@ -751,7 +751,7 @@ void Tz__JmAlbum__UpdateGra(void)
   SetC(c, 1);
   func_0028dcc0(c, base);
   s32 a = func_0023aa18(s);
-  D_0035f3d4 += 0;
+  tz_menu_priority += 0;
   func_00138c68(c, a, func_0023aa38(s));
   D_0035f5a1 = -1;
   D_0035f5a3 = 0;
@@ -958,7 +958,7 @@ namespace n002995e8 {
 struct E { u8 pad[408]; };
 struct Obj { u8 pad[30360]; E a[32]; E b[12]; };
 extern void* jiminy_list_sel asm("jiminy_list_sel");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -1012,7 +1012,7 @@ void Tz__JmCollection__Setup(void) {
     for (; i < 2; i++) {
         for (j = 0; j < 4; j++) a[i][j] = 3;
     }
-    n = D_0035f3d4 - 1;
+    n = tz_menu_priority - 1;
     func_0028d8c0(o, n, D_0035f14c, D_0035f148, jiminy_layout, 155, -1, 0);
     func_00139620(o);
     func_0028dcc0(o, c);
@@ -1021,7 +1021,7 @@ void Tz__JmCollection__Setup(void) {
     func_00139620(o2);
     func_0028dcc0(o2, c);
     h = func_0023aa78((u8*)o + 24);
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     for (i = 0; i < 12; i++) {
         Tz__Select__SetItem(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, a[0], a[1]);
         u8* p = func_002891b8(jiminy_list_sel, i);

@@ -498,10 +498,10 @@ static inline Node139* Next139(Node139* n) {
     return n->next;
 }
 struct Node160 { u8 pad[128]; Node160* next; u8 pad2[292]; u32 id; };
-extern Node160* D_004f3b38 asm("D_004f3b38");
+extern Node160* dk_bgobj_list asm("dk_bgobj_list");
 void dk__BgObj__hide(Node160*) asm("dk__BgObj__hide");
 static inline Node160* Next160(Node160* n) {
-    if (!n) return D_004f3b38;
+    if (!n) return dk_bgobj_list;
     return n->next;
 }
 f32 to_2f9a38(f32, f32) asm("to_2f9a38");  // to_2f9a38

@@ -152,7 +152,7 @@ struct Ent { Obj* o; ClipRef* r; s32 w; };
 struct V4 { f32 x, y, z, w; };
 struct S2 { f32 a, b; };
 extern Ent* D_0035dcec asm("D_0035dcec");
-extern s32 D_0035de20 asm("D_0035de20");
+extern s32 sa_event_frame asm("sa_event_frame");
 extern f32 D_0035de1c asm("D_0035de1c");
 void YS__OBJ__is_valid(s32) asm("YS__OBJ__is_valid");
 void func_0016ace0(s32, V4*) asm("func_0016ace0");
@@ -167,10 +167,10 @@ void sa__EVENT__spline_ctrl(void) {
         for (i = 0; i < 64; i++) {
             Obj* o = D_0035dcec[i].o;
             if (o != 0) {
-                if (o->end < D_0035de20) {
+                if (o->end < sa_event_frame) {
                     D_0035dcec[i].o = 0;
                     D_0035dcec[i].r = 0;
-                } else if (D_0035de20 >= o->start) {
+                } else if (sa_event_frame >= o->start) {
                     V4 v; S2 s;
                     Clip* c = D_0035dcec[i].r->clip;
                     if (event_spline_path_eval(sa__EVENT__calcValue_2(D_0035de1c * 0.5f - (f32)o->start, c->data, c->n, 0),

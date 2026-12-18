@@ -30,9 +30,9 @@ struct ShopMode {
 
 struct S32b968 { u8 pad[28]; s32 f28; };
 
-ShopMode D_0033cb80;
-s32 D_0033cbac = -1;   // signal
-u8 D_0033cbb0 = 0;
+ShopMode shop_mode;
+s32 shop_signal = -1;   // signal
+u8 shop_start_pending = 0;
 
 extern "C" {
 extern S32b968 D_0032b968;
@@ -66,45 +66,45 @@ void Start(TASK* task) {
     YS__FILE__ReadBackReserved("ovl_shop.x", 0, 0);
     while (func_001688b8()) func_00102448(task, 0);
     func_003058a0(2, 0);
-    func_01f18014(0, &D_0033cb80);
+    func_01f18014(0, &shop_mode);
 }
 
 void Ensure(TASK* task) {
-    D_0033cbac = -1;
+    shop_signal = -1;
     zero_global_byte();
     func_0014c9f0(1);
     pad_unlock_all();
     D_0032b984 = 1;
-    D_0033cbb0 = 0;
+    shop_start_pending = 0;
 }
 
 void Init(void) {
-    D_0033cb80.setup = (void*)Start;
-    D_0033cb80.ensure = (void*)Ensure;
+    shop_mode.setup = (void*)Start;
+    shop_mode.ensure = (void*)Ensure;
 }
 
 u32 CreateTask(u32 a0, u32 a1, u32 a2) {
-    return func_00102788(D_0033cb80.manager, a0, a1, a2);
+    return func_00102788(shop_mode.manager, a0, a1, a2);
 }
 
 void CreateTaskThread(u32 a0, u32 a1, u32 a2, u32 a3) {
-    TASK_MANAGER__create_thread(D_0033cb80.manager, a0, a1, a2, a3);
+    TASK_MANAGER__create_thread(shop_mode.manager, a0, a1, a2, a3);
 }
 
 void StartMenu(s32 a) {
     if (func_00103b38(a) == 0 && (D_0032b984 ^ 2) != 0) {
-        D_0033cbb0 = 1;
-        D_0033cbac = a;
-        PROC__start(&D_0033cb80);
+        shop_start_pending = 1;
+        shop_signal = a;
+        PROC__start(&shop_mode);
     }
 }
 
 s32 GetSignal(void) {
-    return D_0033cbac;
+    return shop_signal;
 }
 
 ShopMode* GetMode(void) {
-    return &D_0033cb80;
+    return &shop_mode;
 }
 
 }  // namespace SHOP

@@ -75,7 +75,7 @@ namespace n0025f7f0 {
 struct E { u8 pad[408]; s32 f408; };
 struct F { u8 pad[408]; };
 struct Base { u8 pad[0x87d0]; F e[8]; };
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern void* cm_top_party_info asm("cm_top_party_info");
 extern void* camp_menu_list_sel asm("camp_menu_list_sel");
 extern s32 D_0035ef68 asm("D_0035ef68");
@@ -121,8 +121,8 @@ void cmitem_setup_top(s32 sel) {
     s32 save;
     Base* b = func_00257770();
     Tz__SelHist__Create(0, -1, 0);
-    save = D_0035f3d4;
-    D_0035f3d4 = 30017;
+    save = tz_menu_priority;
+    tz_menu_priority = 30017;
     k = 0;
     for (i = 0; i < 4; i++) {
         if (func_00281180(cm_top_party_info, i)) {
@@ -142,7 +142,7 @@ void cmitem_setup_top(s32 sel) {
     func_00139620(p);
     p->f408 = func_00192048(0x8455);
     func_001395f8(p);
-    i = D_0035f3d4 + 1;
+    i = tz_menu_priority + 1;
     if (Tz__CmNewFlg__isItemNew(-1)) {
         s32 t = Tz__CmNewFlg__isItemHist(-1) ? D_0037327c : D_00373278;
         F* e = &b->e[k];
@@ -151,7 +151,7 @@ void cmitem_setup_top(s32 sel) {
         s32 y = func_0023aa18((u8*)p + 24);
         func_00138c68(e, y, func_0023aa38((u8*)p + 24));
     }
-    D_0035f3d4 = save;
+    tz_menu_priority = save;
     s32 v = func_00257070(1);
     if (sel >= 0 && sel != v) {
         func_00257050(2, 0, 0);
@@ -355,7 +355,7 @@ extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern s32 D_0035ef6c asm("D_0035ef6c");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u8 D_00373280 asm("D_00373280");
 u8* func_00257770(void) asm("func_00257770");
 void Tz__SelHist__Create(s32, s32, s32) asm("Tz__SelHist__Create");
@@ -419,8 +419,8 @@ void Tz__CmItem__SetupStock(void)
     u8* t = h + 24;
     *(s32*)&((YiSequence*)t)->flags.w |= 8;
     Tz__ItemPicDraw__SetData(0x753f, D_0035ef68, D_0035ef64, camp_menu_lay, 0, &D_00373280, 0);
-    saved = D_0035f3d4;
-    D_0035f3d4 = 0x753e;
+    saved = tz_menu_priority;
+    tz_menu_priority = 0x753e;
     Tz__CmItem__GetItemInfo(-1);
     cnt = func_00281f18(func_00257130());
     u8* q = base + 0x87d0;
@@ -443,7 +443,7 @@ void Tz__CmItem__SetupStock(void)
         func_00138c68(q, x, y);
         q += 408;
     }
-    D_0035f3d4 = saved;
+    tz_menu_priority = saved;
     s32 n = cnt ? cnt : 1;
     h = func_00256b68(1);
     s32 c = func_0023c4b8(func_0023f1b0(camp_menu_lay), D_0035ef68);
@@ -651,7 +651,7 @@ void Tz__CmItem__UpdateHelpMess(void) asm("Tz__CmItem__UpdateHelpMess");
 s32 func_00281c30(void) asm("func_00281c30");
 void helpmess_set(u16) asm("helpmess_set");
 void func_00287cc0(s32) asm("func_00287cc0");
-extern "C" s32 D_0035f3d4;
+extern "C" s32 tz_menu_priority;
 /* The asm label only changes the symbol text gcse hashes: with it the three
    high-part pseudos get the original stack slot order (sp+32/36/40). */
 extern s32 D_0035ef68 asm("D_0035ef68");
@@ -694,7 +694,7 @@ void Tz__CmItem__SetupItemUse(void) {
     for (; i < 2; i++) {
         for (j = 0; j < 4; j++) tbl[i][j] = 0x123;
     }
-    lvl = D_0035f3d4;
+    lvl = tz_menu_priority;
     lm = lvl - 1;
     if (!dk_obj2d_is_registered(base)) func_0028d8c0(base, lm, D_0035ef68, D_0035ef64, camp_menu_lay, 296, 297, 0);
     p = base + 0xb350;
@@ -885,7 +885,7 @@ namespace n00261000 {
 s32 func_00192048(u32) asm("func_00192048");
 void func_00287cc0(s32) asm("func_00287cc0");
 // 0x00259998: definition moved into src/anon/unit_002588e8.cpp
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035ef68 asm("D_0035ef68");
 extern s32 D_0035ef64 asm("D_0035ef64");
 extern s32 camp_menu_lay asm("camp_menu_lay");
@@ -923,7 +923,7 @@ void Tz__CmItem__SetupItemUseParty(void)
     for (i = 0; i < 2; i++)
         for (j = 0; j < 4; j++)
             h[i][j] = 291;
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     u8* a = base + 408;
     u8* b = base + 2068;
     func_0028d8c0(a, n - 1, D_0035ef68, D_0035ef64, camp_menu_lay, 299, 300, 0);
@@ -1614,7 +1614,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed int s32;
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern u32 camp_menu_lay asm("camp_menu_lay");
@@ -1644,7 +1644,7 @@ void Tz__CmItem__CreateCategory(void)
   new_var = hdr;
   new_var2 = 241;
   u8 *e = p + 3376;
-  s32 id = D_0035f3d4;
+  s32 id = tz_menu_priority;
   func_0028d980(new_var, id++, D_0035ef68, D_0035ef64, camp_menu_lay, new_var2, 242, -1, 0);
   s32 step = func_0023aa98(p + 2528);
   s32 i = 4;
@@ -1774,7 +1774,7 @@ void func_00262768(void) {
     u32 s0 = s1 + 816;
 
     if (dk_obj2d_is_registered(s0) == 0) {
-        func_0028d8c0(s0, (u32)(D_0035f3d4 + 2), (u32)D_0035ef68, (u32)D_0035ef64, (u32)camp_menu_lay, 240, (u32)-1, 0);
+        func_0028d8c0(s0, (u32)(tz_menu_priority + 2), (u32)D_0035ef68, (u32)D_0035ef64, (u32)camp_menu_lay, 240, (u32)-1, 0);
     }
 
     func_0028dcc0(s0, s1 + 2504);

@@ -26,11 +26,11 @@ struct Flags16 { u16 lo:9; u16 bit9:1; u16 hi:6; };
 struct Flags1bc { u16 a : 14; u16 b : 1; u16 c : 1; };
 
 extern "C" {
-extern YsMission* D_01d49320;     // the current mission
-extern u32 D_01d49320_w asm("D_01d49320");  // same, as a word
+extern YsMission* ys_mission_current;     // the current mission
+extern u32 D_01d49320_w asm("ys_mission_current");  // same, as a word
 #define MISSION_W ((YsMission*)D_01d49320_w)  // stores go through (u32*) so the word is reloaded after each
 extern u8* D_01d49324;
-extern YsMission D_01d48de8;    // the mission object
+extern YsMission ys_mission_work;    // the mission object
 extern YsPartyObj* ys_player;
 extern u32 ys_status_flags;
 extern u8 D_00351ec8;
@@ -103,13 +103,13 @@ void YS__MISSION__Init(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    D_01d49320 = 0;
+    ys_mission_current = 0;
     D_01d49324 = 0;
 }
 
 u32 func_001bb288(s32 id, const char* name) {
-    u32 r = YS__MISSION__MISSION(&D_01d48de8, id, name);
-    D_01d49320 = &D_01d48de8;
+    u32 r = YS__MISSION__MISSION(&ys_mission_work, id, name);
+    ys_mission_current = &ys_mission_work;
     return r;
 }
 
@@ -165,25 +165,25 @@ s32 YS__MISSION__CodeParser(C1bb2c8* c, YsMission* x) {
 }
 
 void YS__MISSION__Activate(void) {
-    YsMission* p = D_01d49320;
+    YsMission* p = ys_mission_current;
     if (p) YS__MISSION__activate(p);
 }
 
 void func_001bb468(void) {
-    YsMission* p = D_01d49320;
+    YsMission* p = ys_mission_current;
     if (p) {
         func_001bb020(p);
-        D_01d49320 = 0;
+        ys_mission_current = 0;
     }
 }
 
 u32 func_001bb4a0(void) {
-    return D_01d49320 != 0;
+    return ys_mission_current != 0;
 }
 
 u32 YS__MISSION__is_exec_flag4_clear(void) {
     u32 r = 0;
-    if (func_001bb4a0()) { u32 m = D_01d49320->flags & 4; r = m == 0; }
+    if (func_001bb4a0()) { u32 m = ys_mission_current->flags & 4; r = m == 0; }
     return r;
 }
 
@@ -249,17 +249,17 @@ void func_001bb6d0(u32 a0) {
             u32 t6 = ((MissionSignalHook*)v0)->f_8;
             if (t6 != 0xffff) {
                 if (func_00181500(t6) != 0) {
-                    return YS__MISSION__complete(D_01d49320, 156, s0);
+                    return YS__MISSION__complete(ys_mission_current, 156, s0);
                 }
             }
         }
     }
 
-    return YS__MISSION__complete(D_01d49320, 7, s0);
+    return YS__MISSION__complete(ys_mission_current, 7, s0);
 }
 
 void func_001bb740(s32 a) {
-    YS__MISSION__complete(D_01d49320, 16, a);
+    YS__MISSION__complete(ys_mission_current, 16, a);
 }
 
 void func_001bb768(void) {
@@ -278,7 +278,7 @@ void func_001bb768(void) {
 
 s32 func_001bb7f8(void) {
     s32 r = 0;
-    if (func_001bb4a0() && (signal_hook_exists(8, -1) || D_01d49320->field_a0.field_c)) r = 1;
+    if (func_001bb4a0() && (signal_hook_exists(8, -1) || ys_mission_current->field_a0.field_c)) r = 1;
     return r;
 }
 
@@ -300,7 +300,7 @@ void YS__MISSION__PostEnd(void) {
 }
 
 void func_001bb8f0() {
-    YsMission* g = D_01d49320;
+    YsMission* g = ys_mission_current;
     g->flags &= 0xffffffef;
     YS__STATUS__ResetMode();
 
@@ -314,7 +314,7 @@ void func_001bb8f0() {
 void YS__MISSION__ShowInformation(s32 n) {
     if (n == 0) {
         if (!w1758_ys_mission_isexec()) return;
-        n = D_01d49320->info->information;
+        n = ys_mission_current->info->information;
     }
     if (n > 0) dk__INFORMATION__openInformationWindow(w1758_tail4_192048(n));
 }
@@ -322,7 +322,7 @@ void YS__MISSION__ShowInformation(s32 n) {
 s32 YS__MISSION__info_flag_bit4(void) {
     s32 r = 0;
     if (func_001bb4a0()) {
-        u32 h = D_01d49320->info->flags;
+        u32 h = ys_mission_current->info->flags;
         r = (h >> 4) & 1;
     }
     return r;
@@ -330,7 +330,7 @@ s32 YS__MISSION__info_flag_bit4(void) {
 
 u8 mission_info_flag_bit9(void) {
     u8 r = 0;
-    if (func_001bb4a0()) r = ((Flags16*)&D_01d49320->info->flags)->bit9;
+    if (func_001bb4a0()) r = ((Flags16*)&ys_mission_current->info->flags)->bit9;
     return r;
 }
 
@@ -347,32 +347,32 @@ s32 YS__MISSION__ShowHelp(YsMission* o) {
 }
 
 u8 mission_show_help_if_exec(void) {
-    if (func_001bb4a0()) return func_001bba30_u8(D_01d49320);
+    if (func_001bb4a0()) return func_001bba30_u8(ys_mission_current);
     return 0;
 }
 
 void func_001bbac0(void) {
     if (func_001bb4a0()) {
-        u8 c = D_01d49320->info->type;
+        u8 c = ys_mission_current->info->type;
         if (c) func_001c11a8(c);
     }
 }
 
 u32 YS__MISSION__GetCurrentId(void) {
-    YsMission* p = D_01d49320;
+    YsMission* p = ys_mission_current;
     if (p == 0) return 0;
     return p->id;
 }
 
 u32 YS__MISSION__IsNoExp(void) {
-    YsMission* p = D_01d49320;
+    YsMission* p = ys_mission_current;
     if (p == 0) return 0;
     if (p->info->flags & 0x400) return 1;
     return 0;
 }
 
 s32 type_is_2_or_25(void) {  // type_is_2_or_25
-    YsMission* p = D_01d49320;
+    YsMission* p = ys_mission_current;
     if (!p) return 0;
     switch (p->info->type) {
     case 2:
@@ -402,7 +402,7 @@ void YS__MISSION__Quit(s32 m) {
 }
 
 void mission_end_gameover(void) {
-    u8 k = D_01d49320->info->type;
+    u8 k = ys_mission_current->info->type;
     func_001bb468();
     switch (k) {
     case 2:
@@ -417,7 +417,7 @@ void mission_end_gameover(void) {
 }
 
 YsMission* func_001bbcb0(void) {
-    return D_01d49320;
+    return ys_mission_current;
 }
 
 s32 mission_get_info_field_e(void) {
@@ -605,11 +605,11 @@ static inline __attribute__((always_inline)) void w246_h3(YsMission* self) {
 void wt(u32 a, u32 b) asm("_Z33YS__MISSION__static_init_destructjjjj");
 void wt(u32 a, u32 b) {
     W246NoTail nt;
-    if (b == 0xffff && a == 1) __sti___11_mission_cpp_fcee223a(&D_01d48de8);
+    if (b == 0xffff && a == 1) __sti___11_mission_cpp_fcee223a(&ys_mission_work);
     if (b == 0xffff && a == 0) {
-        w246_h1(&D_01d48de8);
-        w246_h2(&D_01d48de8);
-        w246_h3(&D_01d48de8);
+        w246_h1(&ys_mission_work);
+        w246_h2(&ys_mission_work);
+        w246_h3(&ys_mission_work);
     }
 }
 void YS__MISSION__static_init(void) asm("YS__MISSION__static_init");

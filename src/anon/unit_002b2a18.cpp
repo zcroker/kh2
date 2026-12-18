@@ -17,7 +17,7 @@
 namespace n002b2a18 {
 struct St2b2a18 { u32 pad:27; u32 bit:1; u32 pad2:4; };
 extern u8* jm_puzzle_cursor asm("jm_puzzle_cursor");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -46,7 +46,7 @@ void Tz__JmPuzzle__CreateCursor(void) {
     u8* q;
     s32 w;
     dk_obj2d_is_registered(base);
-    s32 t = D_0035f3d4;
+    s32 t = tz_menu_priority;
     u32 h; asm("lui %0,%%hi(D_00374cd8)" : "=r"(h) : "r"(t));
     id = t + 3;
     s16* tbl; asm("addiu %0,%1,%%lo(D_00374cd8)" : "=r"(tbl) : "r"(h));

@@ -1101,7 +1101,7 @@ namespace n0026e140 {
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 // ---- 0026e140
 extern u8* D_0035f104 asm("D_0035f104");
-extern u32 D_0035f3d4 asm("D_0035f3d4");
+extern u32 tz_menu_priority asm("tz_menu_priority");
 extern u32 D_0035f100 asm("D_0035f100");
 void func_0028d980(u8*, u32, s32, s32, u32, u32, s32, s32, s32) asm("func_0028d980");
 u32 func_00192048(s32) asm("func_00192048");
@@ -1109,7 +1109,7 @@ u32 func_00192048(s32) asm("func_00192048");
 void Tz__Selector__CreateSeq(s32 i, u32 b, s32 c) asm("Tz__Selector__CreateSeq");
 void Tz__Selector__CreateSeq(s32 i, u32 b, s32 c) {
     dk_obj2d_is_registered(D_0035f104 + i * 436);
-    func_0028d980(D_0035f104 + i * 436, D_0035f3d4, 0, 0, D_0035f100, b, -1, -1, 0);
+    func_0028d980(D_0035f104 + i * 436, tz_menu_priority, 0, 0, D_0035f100, b, -1, -1, 0);
     if (c >= 0) {
         u8* e = D_0035f104 + i * 436;
         ((DkSpriteMessage*)e)->text = func_00192048(c);
@@ -1123,7 +1123,7 @@ struct Obj273;
 struct Obj273Vt { void* p[6]; void (*f6)(Obj273*, s32, u32, s32, s32, s32, s32); };
 struct Obj273 { Obj273Vt* vt; };
 struct Pair273 { u32 a; s32 b; };
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern Pair273* D_0035f11c asm("D_0035f11c");
 extern s32 D_0035f108 asm("D_0035f108");
 extern s32 D_0035f100 asm("D_0035f100");
@@ -1138,7 +1138,7 @@ void func_0023e9c8(Obj273*, s32, s32) asm("func_0023e9c8");
 /*TARGET 0026e1e0*/
 void Tz__Selector__CreateObj(void) asm("Tz__Selector__CreateObj");
 void Tz__Selector__CreateObj(void) {
-  s32 n = D_0035f3d4 - 1;
+  s32 n = tz_menu_priority - 1;
   if (D_0035f11c == 0 || D_0035f11c->a == 0 || D_0035f11c->b == 0) return;
   func_0028d8c0(D_0035f108, n, 0, 0, D_0035f100, 16, 17, 0);
   Obj273* o = func_00287dc0();

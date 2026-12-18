@@ -1,7 +1,7 @@
 #include "../common/types.h"
 #include "../harata/libdk/sprite_obj.h"
 extern "C" {
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 extern s32 D_0035ef68;
 extern s32 D_0035ef64;
 extern s32 D_0035ef6c;
@@ -28,7 +28,7 @@ void Tz__CmConfig__CreateList(void) {
     s16 arr[4];
     s32 h;
     u8* p = func_00257770();
-    s32 k = D_0035f3d4;
+    s32 k = tz_menu_priority;
     s32 n = k - 2;
     func_0028d8c0(p, n, D_0035ef68, D_0035ef64, camp_menu_lay, 233, 234, 0);
     n = k - 1;

@@ -333,7 +333,7 @@ extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_layout asm("jiminy_layout");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 void func_001395f8(u8*) asm("func_001395f8");
 void func_00139620(u8*) asm("func_00139620");
 u8* func_00276348() asm("func_00276348");
@@ -364,7 +364,7 @@ void Tz__JmReport__SetupRoxas(void)
     select_clear_items(jiminy_list_sel);
     Tz__JmReport__FileAlloc();
     for (s32 i = 0; i < 4; i++) tab[i] = 3;
-    base = D_0035f3d4;
+    base = tz_menu_priority;
     id = base - 1;
     func_0028d8c0(w, id, D_0035f14c, D_0035f148, jiminy_layout, 163, -1, 0);
     one = (u32)w + 0x330; asm("" : "+r"(one));
@@ -536,7 +536,7 @@ void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c68(u8*, s32, s32) asm("func_00138c68");
 extern u8 D_0035f590 asm("D_0035f590");
 extern u8 D_0035f591 asm("D_0035f591");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 D_0035f58c asm("D_0035f58c");
 extern s32 D_0037473c asm("D_0037473c");
@@ -564,7 +564,7 @@ void Tz__JmReport__CreateGra(u8 flag) {
     s32 a = func_0023aa18(q0);
     s32 b = func_0023aa38(q0);
     do {
-        s32* pd = &D_0035f3d4; s32* pa = &D_0037473c; s32* pb = &D_00374738; s32 d = *pd; s32 id = d + 2; s32 m; if (i == 0) { m = *pa; } else { id = d + 1; m = *pb; }
+        s32* pd = &tz_menu_priority; s32* pa = &D_0037473c; s32* pb = &D_00374738; s32 d = *pd; s32 id = d + 2; s32 m; if (i == 0) { m = *pa; } else { id = d + 1; m = *pb; }
         s32* pg = &jiminy_layout; u8 one = 1; s32 c = func_0023c4b8(func_0023f1b0(*pg), m);
         s32 e = func_0023f988(D_0035f58c, i);
         u8* q = w + i * 0x1a0 + 0xdca0;
@@ -763,7 +763,7 @@ namespace n00297050 {
 struct LE8 { s16 a; s16 b; s16 c; s16 x; };
 struct LL8 { s16 n; s16 pad[3]; LE8 e[1]; };
 extern LL8* D_0035f594 asm("D_0035f594");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -818,7 +818,7 @@ void Tz__JmStory__Setup(void)
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) c[i][j] = 2;
     }
-    s32 m = D_0035f3d4 - 1;
+    s32 m = tz_menu_priority - 1;
     u8* w2 = w + 1224;
     y = 0;
     Tz__Jiminy__CreateCover();
@@ -834,7 +834,7 @@ void Tz__JmStory__Setup(void)
     *(u32*)&func_002891b8_m7050(jiminy_list_sel, 0)->f436 = (u32)func_002978f0;
     *(u32*)&func_002891b8_m7050(jiminy_list_sel, 0)->f420 = 0x60000008;
     func_001395f8_m7050(func_002891b8_m7050(jiminy_list_sel, 0));
-    m = D_0035f3d4;
+    m = tz_menu_priority;
     s32 h = func_0023aa78(w + 24);
     for (i = 0; i < 10; i++) {
         u8* p = w + 0xa998 + i * 408;
@@ -856,7 +856,7 @@ void Tz__JmStory__Setup(void)
     s32 r1 = func_0023c4b8(func_0023f1b0(jiminy_layout), D_0035f14c);
     s32 r2 = func_00236ca8(((JmLayoutHead*)func_0023f1b0(jiminy_layout))->field_28, D_0035f148);
     s32 last2 = D_0035f594->e[D_0035f594->n - 1].x;
-    m = D_0035f3d4;
+    m = tz_menu_priority;
     s32 v = sum + 10;
     if (last2 >= 10) v = sum + last2;
     Tz__ScrollBar__Create(jiminy_scroll_bar, m, r1, r2, func_00276678(), v, 10, w2, 0);

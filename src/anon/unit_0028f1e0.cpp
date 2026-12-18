@@ -160,7 +160,7 @@ extern u32 D_0035f480 asm("D_0035f480");
 extern u32 D_0035f460 asm("D_0035f460");
 extern s32 D_0035f45c asm("D_0035f45c");
 extern s32 D_0035f458 asm("D_0035f458");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s16 D_0035f470[] asm("D_0035f470");
 extern s16 D_0035f468[] asm("D_0035f468");
 extern u8 D_0035f478[] asm("D_0035f478");
@@ -182,7 +182,7 @@ void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) {
     if (dk_obj2d_is_registered(e)) return;
     void* unit = yi_GetSequenceUnit(tz_getLayout((void*)D_0035f460), D_0035f45c);
     void* img = yi_GetImage(tz_getLayout((void*)D_0035f460)->f28, D_0035f458);
-    s32 id = D_0035f3d4;
+    s32 id = tz_menu_priority;
     s16* t = sel ? D_0035f470 : D_0035f468;
     dk_SpriteMessage_create(e, id, unit, img, t[0], 0, 0);
     ((SelHistEntry*)e)->spr.sprite.sq_num = t[2];
@@ -192,7 +192,7 @@ void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) {
     if (msg >= 0) tz_SetMsgId(idx, msg);
     s32 off = idx * 884;
     *(u32*)&((SelHistEntry*)e)->spr.text = ((SelHistEntry*)D_0035f480)[idx].msg;
-    Tz__LightCur__Create(BASE + off + 436, D_0035f3d4 + 1, D_0035f45c, D_0035f458, (void*)D_0035f460, D_0035f478, 0);
+    Tz__LightCur__Create(BASE + off + 436, tz_menu_priority + 1, D_0035f45c, D_0035f458, (void*)D_0035f460, D_0035f478, 0);
     Tz__LightCur__setParent(BASE + off + 436, e);  // record_set_value_refresh
 }
 }  // namespace n0028f4d8

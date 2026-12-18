@@ -486,7 +486,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 }
 extern s8 D_0035ee51 asm("D_0035ee51");
 extern u8* D_0035ee48 asm("D_0035ee48");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 lmmu_top_sel asm("lmmu_top_sel");
 extern u32 D_0035ee3c asm("D_0035ee3c");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
@@ -505,7 +505,7 @@ void Tz__LMMU__CreateNewMark(void)
 {
     if (!D_0035ee51) return;
     if (dk_obj2d_is_registered(D_0035ee48)) return;
-    s32 id = D_0035f3d4 + 1;
+    s32 id = tz_menu_priority + 1;
     s32 n = func_002892f8(lmmu_top_sel);
     for (s32 i = 0; i < n; i++) {
         u8* o = func_002891b8(lmmu_top_sel, i);

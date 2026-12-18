@@ -35,14 +35,14 @@
 
 // 002530c8 (was src/anon/tiny_wrappers_imp.cpp)
 namespace n002530c8 {
-extern u32 D_0035f3d4 asm("D_0035f3d4");
+extern u32 tz_menu_priority asm("tz_menu_priority");
 u32 Tz__MenuCursor__SetPri(u32, u32, u32, u32) asm("_Z22Tz__MenuCursor__SetPrijjjj");
 /*TARGET 002530c8*/
 u32 Tz__CampMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26Tz__CampMenu__InitPriorityjjjj");
 u32 Tz__CampMenu__InitPriority(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_state_30012
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
     r14 = (u32)((s32)0u + (30012));
-    D_0035f3d4 = r14;
+    tz_menu_priority = r14;
     r4 = (u32)((s32)0u + (30026));
     r5 = (u32)((s32)0u + (-1));
     return Tz__MenuCursor__SetPri(r4, r5, r6, r7);
@@ -57,8 +57,8 @@ namespace n002530f0 {
 struct Fn253 { u8 pad[8]; void (*fn)(void); };
 Fn253* campmenu_find_entry(s32) asm("campmenu_find_entry");
 extern s32 D_0035eeb4 asm("D_0035eeb4");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
-extern s16 D_01dae6a8[] asm("D_01dae6a8");
+extern s32 tz_menu_priority asm("tz_menu_priority");
+extern s16 campmenu_saved_priority[] asm("campmenu_saved_priority");
 void Tz__CmComm__ResetMunnyAndTime(void) asm("Tz__CmComm__ResetMunnyAndTime");
 void func_0028ca78(void) asm("func_0028ca78");
 void Tz__MenuBase__Exit(void) asm("Tz__MenuBase__Exit");
@@ -74,8 +74,8 @@ void Tz__CampMenu__Exit(s32 a)
     Tz__CmComm__ResetMunnyAndTime();
     func_0028ca78();
     Tz__MenuBase__Exit();
-    D_0035f3d4 = D_01dae6a8[0];
-    s32 v = D_01dae6a8[1];
+    tz_menu_priority = campmenu_saved_priority[0];
+    s32 v = campmenu_saved_priority[1];
     if (v >= 0) Tz__MenuCursor__SetPri(v, -1);
     if (a != 9) func_00242790();
     func_0023d368();
@@ -85,7 +85,7 @@ void Tz__CampMenu__Exit(s32 a)
 // 00253180 (was src/anon/batch_w287.cpp)
 namespace n00253180 {
 struct Ent253 { s16 a; s16 id; s32 pad[2]; s32* val; };
-extern u8 D_0033cbb0 asm("D_0033cbb0");
+extern u8 shop_start_pending asm("shop_start_pending");
 void func_00197c90(void) asm("func_00197c90");
 Ent253* campmenu_find_entry(u32) asm("campmenu_find_entry");
 s32 func_00103550(void) asm("func_00103550");
@@ -102,7 +102,7 @@ void Tz__CampMenu__Start(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19Tz__CampMenu__
 void Tz__CampMenu__Start(u32 a0, u32 a1, u32 a2, u32 a3) {
     s32 v1 = a1;
     s32 flag = 0;
-    if (D_0033cbb0) return;
+    if (shop_start_pending) return;
     if (a0 == 5) func_00197c90();
     Ent253* e = campmenu_find_entry(a0);
     s32 cur = func_00103550();
@@ -348,11 +348,11 @@ s32 func_002535d0(s32 a) {
 // 00253638 (was src/anon/batch_w3739.cpp)
 namespace n00253638 {
 struct Ent { s32 idx; s32 one; s32 v; u8* p; };
-extern Ent D_0035eee0[7] asm("D_0035eee0");
-extern s32 D_0035ef50 asm("D_0035ef50");
-extern s32 D_0035ef54 asm("D_0035ef54");
+extern Ent cmdata_entries[7] asm("cmdata_entries");
+extern s32 cmdata_used_size asm("cmdata_used_size");
+extern s32 cmdata_next_id asm("cmdata_next_id");
 extern u8 cm_data_back_read asm("cm_data_back_read");
-extern u8 D_01dae6c0[] asm("D_01dae6c0");
+extern u8 cmdata_buffer[] asm("cmdata_buffer");
 extern char* menu_2ld_file_names[] asm("menu_2ld_file_names");
 void memset(void*, s32, s32) asm("memset");
 s32 strlen(const char*) asm("strlen");
@@ -361,21 +361,21 @@ s32 func_00168328(char*, u8*) asm("func_00168328");
 s32 round_up_64(s32) asm("round_up_64");
 s32 func_001688b8(void) asm("func_001688b8");
 /*TARGET 00253638*/
-// Loads up to two entries (handles from menu_2ld_file_names) into the D_01dae6c0 buffer and records them.
+// Loads up to two entries (handles from menu_2ld_file_names) into the cmdata_buffer buffer and records them.
 void Tz__CMData__Init(void) asm("Tz__CMData__Init");
-// Loads up to two entries (handles from menu_2ld_file_names) into the D_01dae6c0 buffer and records them.
+// Loads up to two entries (handles from menu_2ld_file_names) into the cmdata_buffer buffer and records them.
 void Tz__CMData__Init(void) {
     char buf[128];
     s32 total = 0;
-    memset(D_0035eee0, 0, 0x70);
-    D_0035ef50 = 0;
-    D_0035ef54 = 0;
-    u8* dst = D_01dae6c0;
+    memset(cmdata_entries, 0, 0x70);
+    cmdata_used_size = 0;
+    cmdata_next_id = 0;
+    u8* dst = cmdata_buffer;
     s32 i;
     for (i = 0; i < 2; i++) {
         char* h = menu_2ld_file_names[i];
         if (h != 0 && strlen(h) != 0) {
-            Ent* e = &D_0035eee0[i];
+            Ent* e = &cmdata_entries[i];
             s32 v = func_00168328(func_00253b30(buf, h), dst);
             e->p = dst;
             e->idx = i;
@@ -386,8 +386,8 @@ void Tz__CMData__Init(void) {
             dst += n;
         }
     }
-    D_0035ef50 = total;
-    D_0035ef54 = 2;
+    cmdata_used_size = total;
+    cmdata_next_id = 2;
     if (cm_data_back_read != 0 && func_001688b8() == 0) {
         cm_data_back_read = 0;
     }
@@ -397,16 +397,16 @@ void Tz__CMData__Init(void) {
 // 00253768 (was src/tozawa/cmenu_data.cpp)
 namespace Tz { // method 00253768
 extern u8 cm_data_back_read asm("cm_data_back_read");
-extern u8 D_0035eee0 asm("D_0035eee0");
-extern u32 D_0035ef50 asm("D_0035ef50");
-extern u32 D_0035ef54 asm("D_0035ef54");
+extern u8 cmdata_entries asm("cmdata_entries");
+extern u32 cmdata_used_size asm("cmdata_used_size");
+extern u32 cmdata_next_id asm("cmdata_next_id");
 u32 func_001688b8(...) asm("func_001688b8");
 void memset(...) asm("memset");
 /*TARGET 00253768*/
 void CMData::Exit() {
-    memset((void*)&D_0035eee0, 0, 112);
-    D_0035ef50 = 0;
-    D_0035ef54 = 0;
+    memset((void*)&cmdata_entries, 0, 112);
+    cmdata_used_size = 0;
+    cmdata_next_id = 0;
     if (cm_data_back_read != 0) {
         if (func_001688b8() == 0) {
             cm_data_back_read = 0;
@@ -417,7 +417,7 @@ void CMData::Exit() {
 
 // 002537c8 (was src/anon/tiny_more3.cpp)
 namespace n002537c8 {
-extern u32 D_0035eee0 asm("D_0035eee0");
+extern u32 cmdata_entries asm("cmdata_entries");
 /*TARGET 002537c8*/
 // 0x0011ee98: definition moved into src/anon/unit_0011c128.cpp
 
@@ -428,18 +428,18 @@ u32 func_002537c8(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z13func_002537c8jjjj");
 
 // 00136b90: moved to src/harata/libdk/bgm.cpp
 
-u32 func_002537c8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 p=(u32)&D_0035eee0 + ((u32)a0 << 4); return ((Ta80Ent16*)p)->field_c; }
+u32 func_002537c8(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; u32 p=(u32)&cmdata_entries + ((u32)a0 << 4); return ((Ta80Ent16*)p)->field_c; }
 }  // namespace n002537c8
 
 // 002537e0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002537e0 {
 void cmdata_release_from_index(...) asm("cmdata_release_from_index");
-extern u8 D_0035eee0 asm("D_0035eee0");
+extern u8 cmdata_entries asm("cmdata_entries");
 /*TARGET 002537e0*/
 void cmdata_release_slot(u32 a0) asm("_Z19cmdata_release_slotj");
 void cmdata_release_slot(u32 a0) {
     a0 <<= 4;
-    u32 t7 = a0 + (u32)&D_0035eee0;
+    u32 t7 = a0 + (u32)&cmdata_entries;
     u32 t6 = ((Ta80Ent16*)t7)->field_c;
     if (t6 != 0) {
         cmdata_release_from_index(((Ta80Ent16*)t7)->field_0);
@@ -453,7 +453,7 @@ namespace n00253818 {
 void Tz__CMData__FreeDataIdx(s32 a0) asm("_Z23Tz__CMData__FreeDataIdxi");
 void Tz__CMData__FreeDataIdx(s32 a0) {  // entry16_find_free
     s32 s0 = 1;
-    u8* t7 = &D_0035eee0;
+    u8* t7 = &cmdata_entries;
     Entry00253818* s1 = (Entry00253818*)(t7 + 16);
     s32 s2 = a0;
 
@@ -477,15 +477,15 @@ void Tz__CMData__FreeDataIdx(s32 a0) {  // entry16_find_free
 // 00253888 (was src/anon/batch_w48.cpp)
 namespace n00253888 {
 struct E2538 { s32 a; s32 b; s32 c; u8* d; };
-extern E2538 D_0035eee0[7] asm("D_0035eee0");
-extern u8 D_01dae6c0[] asm("D_01dae6c0");
-extern s32 D_0035ef50 asm("D_0035ef50");
-extern s32 D_0035ef54 asm("D_0035ef54");
+extern E2538 cmdata_entries[7] asm("cmdata_entries");
+extern u8 cmdata_buffer[] asm("cmdata_buffer");
+extern s32 cmdata_used_size asm("cmdata_used_size");
+extern s32 cmdata_next_id asm("cmdata_next_id");
 /*TARGET 00253888*/
 void cmdata_release_from_index(s32 a) asm("cmdata_release_from_index");
 void cmdata_release_from_index(s32 a) {
-    u8* base = D_01dae6c0;
-    E2538* e = D_0035eee0;
+    u8* base = cmdata_buffer;
+    E2538* e = cmdata_entries;
     s32 r = 0;
     for (s32 i = 6; i >= 0; i--, e++) {
         if (e->d) {
@@ -498,14 +498,14 @@ void cmdata_release_from_index(s32 a) {
             }
         }
     }
-    D_0035ef50 = r;
-    D_0035ef54 = a;
+    cmdata_used_size = r;
+    cmdata_next_id = a;
 }
 }  // namespace n00253888
 
 // 002538f8 (was src/anon/auto200_999.cpp)
 namespace n002538f8 {
-extern u8 D_0035eee0 asm("D_0035eee0");
+extern u8 cmdata_entries asm("cmdata_entries");
 /*TARGET 002538f8*/
 // 0x00232718: definition moved into src/anon/unit_00231500.cpp
 
@@ -513,7 +513,7 @@ u32 entry16_get_flag_bit(u32 a0) asm("_Z20entry16_get_flag_bitj");
 // 0x00232718: definition moved into src/anon/unit_00231500.cpp
 
 u32 entry16_get_flag_bit(u32 a0) {
-    u32 base = (u32)&D_0035eee0;
+    u32 base = (u32)&cmdata_entries;
     a0 <<= 4;
     a0 += base;
     u32 v = ((Ta80Ent16*)a0)->flags;
@@ -532,12 +532,12 @@ u32 CMData::isBackRead() {
 
 // 00253928 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00253928 {
-extern u8 D_0035eee0 asm("D_0035eee0");
+extern u8 cmdata_entries asm("cmdata_entries");
 /*TARGET 00253928*/
 u32 entry16_get_bit1(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16entry16_get_bit1jjjjjjjj");
 u32 entry16_get_bit1(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry16_get_bit1
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
-    r15 = (u32)&D_0035eee0;
+    r15 = (u32)&cmdata_entries;
     r4 = (u32)(r4 << 4);    r4 = (u32)(r4 + r15);
     r2 = *(u32*)((u32)r4 + (s32)(4));
     r2 = (u32)((s32)r2 >> 1);
@@ -569,7 +569,7 @@ void Tz__CMData__ReadCallback(u32 a0, u32 a1, Entry00253978* a2) {
         if (a2->v12 != 0) {
             a2->v8 = a1;
             a2->v4 = 1;
-            u32* s0 = &D_0035ef50;
+            u32* s0 = &cmdata_used_size;
             u32 v0 = round_up_64(a1);
             *s0 = *s0 + v0;
         }
@@ -592,8 +592,8 @@ namespace n002539e8 {
 struct Slot { s32 id; s32 st; s32 c; s32 d; };
 extern u8 cm_data_back_read asm("cm_data_back_read");
 extern u32 menu_2ld_file_names[] asm("menu_2ld_file_names");
-extern Slot D_0035eee0[] asm("D_0035eee0");
-extern s32 D_0035ef54 asm("D_0035ef54");
+extern Slot cmdata_entries[] asm("cmdata_entries");
+extern s32 cmdata_next_id asm("cmdata_next_id");
 u8* func_00253b30(u8*, u32) asm("func_00253b30");
 void strcpy(u8*, u32) asm("strcpy");
 s32 get_global_ptr_1dae6c0() asm("get_global_ptr_1dae6c0");
@@ -617,15 +617,15 @@ s32 Tz__CMData__BackRead(s32 idx, u32 key0)
         strcpy(buf, key0);
         key = (u32)buf;
     }
-    Slot* s = &D_0035eee0[idx];
-    s->id = D_0035ef54++;
+    Slot* s = &cmdata_entries[idx];
+    s->id = cmdata_next_id++;
     s->st = 2;
     s->d = get_global_ptr_1dae6c0();
     s->c = 0;
     if (idx != 6) {
         YS__FILE__ReadBarBack((u8*)key, s->d, Tz__CMData__ReadCallback, s);
     } else {
-        Slot* q = &D_0035eee0[6]; YS__FILE__ReadBack((u8*)key, q->d, cmdata_bd_read_callback, q);
+        Slot* q = &cmdata_entries[6]; YS__FILE__ReadBack((u8*)key, q->d, cmdata_bd_read_callback, q);
     }
     cm_data_back_read = 1;
     return 0;
@@ -634,27 +634,27 @@ s32 Tz__CMData__BackRead(s32 idx, u32 key0)
 
 // 00253b00 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00253b00 {
-extern u32 D_0035ef50 asm("D_0035ef50");
-extern u8 D_01dae6c0 asm("D_01dae6c0");
+extern u32 cmdata_used_size asm("cmdata_used_size");
+extern u8 cmdata_buffer asm("cmdata_buffer");
 /*TARGET 00253b00*/
 u32 get_global_ptr_1dae6c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22get_global_ptr_1dae6c0jjjjjjjj");
 u32 get_global_ptr_1dae6c0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // get_global_ptr_1dae6c0
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
-    r14 = (u32)&D_01dae6c0;
-    r2 = D_0035ef50;    r2 = (u32)(r2 + r14);
+    r14 = (u32)&cmdata_buffer;
+    r2 = cmdata_used_size;    r2 = (u32)(r2 + r14);
     return r2;
 }
 }  // namespace n00253b00
 
 // 00253b18 (was src/anon/tiny_auto80_fptr4.cpp)
 namespace n00253b18 {
-extern u32 D_0035ef50 asm("D_0035ef50");
+extern u32 cmdata_used_size asm("cmdata_used_size");
 /*TARGET 00253b18*/
 u32 func_00253b18(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00253b18jjjj");
 u32 func_00253b18(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;
     r2 = (u32)(0x0007u << 16);
-    r14 = D_0035ef50;
+    r14 = cmdata_used_size;
     r2 = (u32)(r2 | 0x3800u);
     r2 = (u32)(r2 - r14);
     return r2;
@@ -674,7 +674,7 @@ u32 func_00253b30(u32 a0, u32 a1) {
         return s0;
     }
 
-    sprintf(s0, &D_00372868, D_0033caf0, s1);
+    sprintf(s0, &D_00372868, region_language, s1);
     return s0;
 }
 }  // namespace n00253b30

@@ -24,9 +24,9 @@ struct Table2DD {
 
 Table2DD<4> dk_field2dd_files;     // field demo images and sequences
 Table2DD<1> dk_field2dd_command_files;     // command demo
-u32 D_00347fe8 = (u32)-1;   // language of the loaded field files
-u32 D_00347fec = (u32)-1;   // room of the loaded command file
-s32 D_00347ff0 = -1;        // chapter of the loaded command file
+u32 dk_field2d_loaded_lang = (u32)-1;   // language of the loaded field files
+u32 dk_field2d_loaded_room = (u32)-1;   // room of the loaded command file
+s32 dk_field2d_loaded_chapter = -1;        // chapter of the loaded command file
 u8 dk_field2dd_read_config_command = 0;          // command demo pending
 
 extern "C" {
@@ -98,16 +98,16 @@ s32 dk__Field2DD__readCommand(void) {
     if (func_00242ea8()) return 0;
     if (func_0014a1f0()) return 0;
     if (!func_00242c70()) {
-        if (!D_00347fec) return 0;
-        D_00347fec = 0;
-        D_00347ff0 = -1;
+        if (!dk_field2d_loaded_room) return 0;
+        dk_field2d_loaded_room = 0;
+        dk_field2d_loaded_chapter = -1;
         sprintf(D_003b8ba0, "field2d/%s/zz0command.2dd", D_0033caf4);
     } else {
         u32 room = area_current;
         s32 n = ys_areainfo_current_byte52();
-        if (room == D_00347fec && n == D_00347ff0) return 0;
-        D_00347ff0 = n;
-        D_00347fec = room;
+        if (room == dk_field2d_loaded_room && n == dk_field2d_loaded_chapter) return 0;
+        dk_field2d_loaded_chapter = n;
+        dk_field2d_loaded_room = room;
         sprintf(D_003b8ba0, "field2d/%s/%s%1dcommand.2dd", D_0033caf4, func_00105ee8(room), n);
     }
     strlen(D_003b8ba0);
@@ -119,8 +119,8 @@ s32 dk__Field2DD__readCommand(void) {
 // Loads the field demo file for the current language when it changed.
 void dk__Field2DD__read(void) {
     u32 v = area_current;
-    if (v == D_00347fe8) return;
-    D_00347fe8 = v;
+    if (v == dk_field2d_loaded_lang) return;
+    dk_field2d_loaded_lang = v;
     sprintf((char*)D_003b8b80, "field2d/%s/%s0field.2dd", D_0033caf4, func_00105ee8(v));
     func_001688c8(D_003b8b80);
     YS__FILE__ReadBarBack(D_003b8b80, D_003b8bc0, 0, 0);
@@ -139,12 +139,12 @@ void Field2DD::ensureMonochrome() {
 extern "C" {
 
 void dk_field2dd_reset_command_ids(void) {
-    D_00347fec = (u32)-1;
-    D_00347ff0 = -1;
+    dk_field2d_loaded_room = (u32)-1;
+    dk_field2d_loaded_chapter = -1;
 }
 
 void dk__Field2DD__initField(void) {
-    D_00347fe8 = (u32)-1;
+    dk_field2d_loaded_lang = (u32)-1;
     dk_field2dd_reset_command_ids();
     dk_field2dd_clear_read_config_command();
 }

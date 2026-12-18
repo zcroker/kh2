@@ -187,7 +187,7 @@ struct Obj29be08
   u8 pad3[4];
   void *f436;
 };
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -245,7 +245,7 @@ void jmdic_setup_chara_info_page(void)
 
   }
 
-  m = D_0035f3d4 - 1;
+  m = tz_menu_priority - 1;
   func_00293d80(5101);
   jmdic_set_gra_fname();
   func_0029dd60();

@@ -24,7 +24,7 @@ s32 mb_mode(void) asm("_ZN2Tz8MenuBase7GetModeEv");
 s32 jm_curpos(s32) asm("_ZN2Tz6Jiminy9GetCurPosEi");
 s32 jm_curtop(s32) asm("_ZN2Tz6Jiminy12GetCurTopPosEi");
 void jm_hidel(s32) asm("_ZN2Tz6Jiminy18SetHideLightCursorEb");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -51,7 +51,7 @@ extern Obj* D_0035f5f0 asm("D_0035f5f0");
 /*TARGET 002a4e38*/
 // Builds the two frame objects, then one row per list entry (at most 10): the Select item, its MenuCursor and its
 // fade object, each row `cr` lower than the one before; then the page and scroll bar set-up.
-// Notes for matching: the draw priority is kept as `D_0035f3d4 - 1` and the rows use n + 1 and n + 2; the same
+// Notes for matching: the draw priority is kept as `tz_menu_priority - 1` and the rows use n + 1 and n + 2; the same
 // variable takes the fresh value for the scroll bar at the end. The row offset is `i * cr` and the fade object
 // `base + i` (the loop pass makes the stepping registers). The cursor address is taken at the top of the row
 // and again after the item is done: the first one only fixes the order in which the stepping registers are set up.
@@ -67,7 +67,7 @@ void Tz__JmBattle__SetupTop(void) {
     u8* seq2;
     for (i = 0; i < 2; i++)
         for (s32 j = 0; j < 4; j++) h[i][j] = 2;
-    s32 n = D_0035f3d4 - 1;
+    s32 n = tz_menu_priority - 1;
     Tz__Jiminy__CreateCover();
     seq2 = seq + 1224;
     pz_cfo(seq, n, D_0035f14c, D_0035f148, jiminy_layout, 110, -1, 0);
@@ -113,7 +113,7 @@ void Tz__JmBattle__SetupTop(void) {
         Tz__Select__SetPageMode(jiminy_list_sel, 1);
         set_field28_half(jiminy_list_sel, 10);
     }
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     if (num > 10) cnt = num; else cnt = 10;
     s32 u = yi_unit(lay_get(jiminy_layout), D_0035f14c);
     s32 im = yi_img(((Lay*)lay_get(jiminy_layout))->img, D_0035f148);

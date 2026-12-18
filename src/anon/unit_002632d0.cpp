@@ -70,7 +70,7 @@ void cmitem_on_select_change(u32 a0, u32 a1) {
 // 002633a8 (was src/anon/batch_w98.cpp)
 namespace n002633a8 {
 s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
-extern u32 D_0035f3d4 asm("D_0035f3d4");
+extern u32 tz_menu_priority asm("tz_menu_priority");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern u32 camp_menu_lay asm("camp_menu_lay");
@@ -92,7 +92,7 @@ void Tz__CmItem__UpdateTopSelActive(u32 id, u8 show) {
     s32 busy = dk_obj2d_is_registered(m);
     if (Tz__MenuCursor__isExist(id)) {
         if (!busy) {
-            func_0028d8c0(m, D_0035f3d4 + 2, D_0035ef68, D_0035ef64, camp_menu_lay, 290, -1, 0);
+            func_0028d8c0(m, tz_menu_priority + 2, D_0035ef68, D_0035ef64, camp_menu_lay, 290, -1, 0);
             func_0028dcc0(m, ((DkSprite*)func_0028d0e0(id))->parent);
         }
         if (show) func_0028dcc0(m, ((DkSprite*)func_0028d0e0(id))->parent);
@@ -416,7 +416,7 @@ u32 func_0023aa38(u32) asm("func_0023aa38");
 void func_00138c68(void*, u32, u32) asm("func_00138c68");
 void func_001395f8(void*) asm("func_001395f8");
 void func_00138c10(void*, s32) asm("func_00138c10");
-extern u32 D_0035f3d4 asm("D_0035f3d4");
+extern u32 tz_menu_priority asm("tz_menu_priority");
 extern u32 D_0035f0bc asm("D_0035f0bc");
 extern u32 D_0035f0b8 asm("D_0035f0b8");
 extern u32 D_0035f0c0 asm("D_0035f0c0");
@@ -430,7 +430,7 @@ extern UP D_0035f0dc asm("D_0035f0dc");
 void Tz__CMenuHelp__Create_2(u32 a0, u8 a1) asm("Tz__CMenuHelp__Create_2");
 void Tz__CMenuHelp__Create_2(u32 a0, u8 a1) {
     if (Tz__CMenuHelp__isExist() == 0) {
-        u32 p1 = D_0035f3d4;
+        u32 p1 = tz_menu_priority;
         Tz__LaySeqMess__create(G, p1, D_0035f0bc, D_0035f0b8, D_0035f0c0, &D_0035f0c8, &D_0035f0d0, D_0035f0d0.d, -1, 0);
         ((DkSpriteMessage*)G)->text = a0;
         if (a1) {

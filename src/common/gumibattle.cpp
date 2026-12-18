@@ -29,7 +29,7 @@ struct PauseParam {
 };
 
 GumiBattleMode gumi_battle_mode;
-u32 D_0032ba74 = 0;           // overlay memory allocator
+u32 gumi_battle_ovl_allocator = 0;           // overlay memory allocator
 PauseParam* pause_param = 0;   // pause parameters
 u32 gumi_battle_stage_no = 0;
 u32 D_0032ba80 = 1;
@@ -67,8 +67,8 @@ void Setup(TASK* t) {
     func_003058a0(2);
     YS__FILE__LoadGumiIndex();
     func_00170888(t);
-    D_0032ba74 = func_00106178(YS__CACHE_BUFF__FixAlloc(0xce0000), 0xce0000);
-    PauseParam* p = func_001063c0(8, D_0032ba74);
+    gumi_battle_ovl_allocator = func_00106178(YS__CACHE_BUFF__FixAlloc(0xce0000), 0xce0000);
+    PauseParam* p = func_001063c0(8, gumi_battle_ovl_allocator);
     p->a = 0;
     p->d = -1;
     p->b = 0;
@@ -82,11 +82,11 @@ void Ensure(TASK*) {
     func_003058a0(2);
     func_01f18014(1, &gumi_battle_mode);
     func_00106420(pause_param);
-    u32 v = D_0032ba74;
+    u32 v = gumi_battle_ovl_allocator;
     pause_param = 0;
     func_00170c00(v);
     func_00170320(0);
-    D_0032ba74 = 0;
+    gumi_battle_ovl_allocator = 0;
 }
 
 }  // namespace GUMIBATTLE
@@ -175,6 +175,6 @@ void func_00104210(s32 a) {
 }
 
 void func_00104278(u8 a) { D_0032ba88 = a; }
-u32 gumibattle_get_allocator(void) { return D_0032ba74; }
+u32 gumibattle_get_allocator(void) { return gumi_battle_ovl_allocator; }
 
 }

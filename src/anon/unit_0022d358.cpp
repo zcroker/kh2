@@ -1354,7 +1354,7 @@ struct T40 { s32 w0; s32 w4; u32 w8; u8 pad[28]; };
 struct T52 { s32 w0; s32 w4; u8 pad[38]; s16 h46; s16 h48; u8 pad2[2]; };
 extern T40* sa_event_entry_pool asm("sa_event_entry_pool");
 extern T52* D_0035dcf4 asm("D_0035dcf4");
-extern s32 D_0035de20 asm("D_0035de20");
+extern s32 sa_event_frame asm("sa_event_frame");
 s32 sa__EVENT__checkStart(s32) asm("sa__EVENT__checkStart");
 void ut_1c0d38(u32, u32, s32, s32) asm("_Z15YS__OBJ__attachjjjj");
 struct S { u8 pad[4]; s16 h4; u8 p6[2]; s16 h8; s16 h10; s16 h12; s16 h14; s16 h16; };
@@ -1374,7 +1374,7 @@ void sa__EVENT__set_attach_seq(S* s) {
   case 0: {
     T40* e = sa_event_entry_pool;
     for (i = 0; i < 96; i++, e++) { if (e->w0 != -1 && e->w4 == s->h8) { b = i; break; } }
-    s32 d = D_0035de20;
+    s32 d = sa_event_frame;
     T52* f = D_0035dcf4;
     for (i = 0; i < 96; i++, f++) {
       if (f->w4 != -1 && f->w4 == s->h10 && f->w0 == s->h14 && !(d < f->h46)) { a = i; break; }
@@ -1478,7 +1478,7 @@ namespace n0022f3a8 {
 struct Obj { u8 pad[943]; u8 a; };
 struct Ent { s32 id; s32 pad4; Obj* obj; s32 start; s32 end; u8 from; u8 to; u8 pad[18]; };
 extern Ent* sa_event_entry_pool asm("sa_event_entry_pool");
-extern s32 D_0035de20 asm("D_0035de20");
+extern s32 sa_event_frame asm("sa_event_frame");
 void YS__OBJ__is_valid(Obj*) asm("YS__OBJ__is_valid");
 /*TARGET 0022f3a8*/
 // Fade each live entry's object value from 'from' to 'to' over [start, end).
@@ -1491,7 +1491,7 @@ void sa__EVENT__entry_ctrl(void) asm("sa__EVENT__entry_ctrl");
 void sa__EVENT__entry_ctrl(void)
 {
     if (sa_event_entry_pool == 0) return;
-    s32 now = D_0035de20;
+    s32 now = sa_event_frame;
     for (s32 i = 0; i < 96; i++) {
         Ent* e = (Ent*)(i*40 + (u32)sa_event_entry_pool);
         if (e->id == -1 || e->obj == 0) continue;

@@ -39,7 +39,7 @@ s32 YS__MESSAGE__Sprintf(u8*, const void*, ...) asm("YS__MESSAGE__Sprintf");
 struct Obj { u8 pad[408]; u8* x198; u8 pad2[8]; u32 x1a4; u8 pad3[4]; s32 x1ac; s32 x1b0; };
 extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
 extern u8* jm_treasure_list asm("jm_treasure_list");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -60,7 +60,7 @@ void Tz__JmTreasure__CreateList(void)
     s32 y;
     s32 cr;
     seq = func_002766d0();
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     {
         o = jm_treasure_list + 0x77c0;
         func_0028d980(o, n, D_0035f14c, D_0035f148, jiminy_layout, func_00276c38(0), -1, -1, 0);
@@ -337,7 +337,7 @@ s32 Tz__JmTreasure__Cur2WorldId(s32) asm("Tz__JmTreasure__Cur2WorldId");
 void func_00138c10(u8*, u32) asm("func_00138c10");
 extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
 extern u8* jm_treasure_list asm("jm_treasure_list");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 D_0035f148 asm("D_0035f148");
 extern u32 D_0035f14c asm("D_0035f14c");
 extern u32 jiminy_layout asm("jiminy_layout");
@@ -351,7 +351,7 @@ void Tz__JmTreasure__CreateCursor(void) {
     u32 t0, t1;
     func_00138c78(o, &t0, &t1);
     o = jm_treasure_list + 29376;
-    func_0028d8c0(o, D_0035f3d4 + 1, D_0035f14c, D_0035f148, jiminy_layout, 65, -1, 0);
+    func_0028d8c0(o, tz_menu_priority + 1, D_0035f14c, D_0035f148, jiminy_layout, 65, -1, 0);
     func_00139620(o);
     func_0028dcc0(o, x);
     func_00138c68(o, t0, t1);

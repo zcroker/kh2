@@ -6,10 +6,13 @@ title_allocator	0032b9cc	sure: TITLE::GetAllocator returns it; TITLE::Alloc uses
 menu_task_manager	0032b9ec	likely: MENU::CreateThread passes it to TASK_MANAGER::create_thread
 menu_allocator	0032ba14	sure: MENU::CreateAllocator sets it (func_00106178(p, 0x40000)); Alloc254/Alloc259/new call D_0032ba14->vt->alloc
 gumi_battle_mode	0032ba48	sure: getGumiBattleMode returns &D_0032ba48
+gumi_battle_ovl_allocator	0032ba74	common/gumibattle.cpp: overlay memory allocator of the gumi battle mode
 pause_param	0032ba78	sure: GetPauseParam returns it
 gumi_battle_stage_no	0032ba7c	sure: getGumiBattleStageNo / setGumiBattleStageNo
 gumimenu_mode	0032ba90	sure: getGumiMenuMode returns &D_0032ba90; GUMIMENU::CreateTask uses .manager
+area_running	0032bad8	common/area.cpp: area thread sets X = 1 at start and 0 at exit (1 while an area runs)
 area_current	0032bae0	likely: u8 world + u8 area (D_0032bae1) of the current map: compared with 2056/781, passed to YS::AREAINFO::Get, AREA::setCurrent writes it
+area_next	0032baf0	AREA__MapJump copies *pos into X; area_start_thread(&X); dk::Area finalizer/Monochrome exit take &X
 area_allocator	0032bb1c	sure: AREA::GetAllocator returns it; AREA::Alloc uses it
 area_map_jump_exec	0032bb20	sure: AREA::IsMapJumpExec returns D_0032bb20 != 0
 save_data	0032bb30	likely: big save block: YS::LEVELUP::AddExp, set_flag_impl, SUMMON::LeaveTink (.field_3527) write into it; halfword table at +0x3948
@@ -18,7 +21,17 @@ saveflag_bits	0032df30	sure: YS::SAVEFLAG::Set sets bit n of D_0032df30[n>>5]
 jigsaw_bits	0032dfd0	sure: YS::JIGSAW::is_get tests D_0032dfd0[id].w bits
 saveram_battle	0032e020	likely: passed to YS::SAVERAM_BATTLE::inc_kill_count / get_partram / get_formram
 magic_mp_drive_bits	0032f274	sure: MAGIC::MpDriveEnable clears bit a
+region_language	0033caf0	common/region.cpp REGION::Init: X = region language table[mode-1]; used as the %s of "msg/%s/sys.bar" (YS::MESSAGE)
+region_mode	0033cafc	REGION::Init(mode) stores mode in X first
+region_language_codes	0033cb00	common/region.cpp: const char *X[8] = {"jp","us","uk","it","sp","gr","fr","fm"}; REGION::Init picks X[mode-1]
 region_product_codes	0033cb20	common/region.cpp: const char *X[8][3] = {"SLPM","662","33"}, {"SLUS","210","05"}...; GetProductCode returns X[i-1]
+shop_mode	0033cb80	common/shop.cpp SHOP: the PROC (setup = SHOP::Start, ensure = SHOP::Ensure); PROC__start(&X); the getter returns &X
+shop_signal	0033cbac	SHOP::StartMenu stores the request a in X; SHOP::GetSignal returns X; Ensure resets -1
+shop_start_pending	0033cbb0	SHOP::StartMenu sets 1 before PROC__start, SHOP::Ensure clears it; camp menu returns early while set
+kn_camera_number	0033cc38	naka/libkn/camera.cpp: current camera number; setter stores the old value in kn_camera_number_prev
+kn_camera_number_prev	0033cc3c	camera.cpp: previous camera number; func_001069d0 restores kn_camera_number = X
+kn_camera_index	0033cc40	kn__getProjection / kn__getCamera index their tables with X
+kn_camera_multi_view	0033cc44	setCameraMulti(value) stores X; kn__getProjection / kn__getCamera pick the multi tables when set
 kn_camera_vtable	0033cc50	sure: vtable: dtor _ZN2kn6CameraD1Ev (slot 0); 33 uses
 kn_friend_party_chara	00341708	sure: void*[6]: Friend::getPartyChara(index) returns D_00341708[index]; kn::Friend::setPartyCharaAddress fills it
 kn_friend_vtable	00345c08	sure: vtable: dtor kn__Friend__dtor (slot 0); 18 uses
@@ -63,6 +76,9 @@ dk_obj2d_heap	00347f80	likely: pointer: dk::Obj2D operator new allocates through
 dk_obj2d_vtable	00347f98	sure: vtable: deleting dtor dk__Obj2D::dtor_delete
 dk_field2dd_files	00347fb0	sure: Field2DD::getImd/getSqd(index) read D_00347fb0.e[index].imd/.sqd
 dk_field2dd_command_files	00347fd8	sure: Field2DD::getSqdCommand reads D_00347fd8.e[0].sqd
+dk_field2d_loaded_lang	00347fe8	harata/libdk/field2dd.cpp: language of the loaded field files (-1 = none); load skips when equal
+dk_field2d_loaded_room	00347fec	harata/libdk/field2dd.cpp: room of the loaded command file (-1 = none)
+dk_field2d_loaded_chapter	00347ff0	harata/libdk/field2dd.cpp: chapter of the loaded command file (-1 = none)
 dk_field2dd_read_config_command	00347ff4	sure: dk::Field2DD::isReadConfigCommand returns it
 dk_monochrome_mode	00347ff8	sure: Monochrome::isMonochrome returns D_00347ff8 == 1
 dk_command_draw_instance	003484a0	likely: pointer: dk::COMMAND_DRAW object (->sprite, ->special_image); set from dk::COMMAND_DRAW::create
@@ -91,6 +107,9 @@ dk_vsync_game_speed	00349e0c	sure: float: dk::Vsync::initGameSpeed sets 1.0f; se
 dk_vsync_func_frame_time	00349e10	sure: float (709 uses): dk::Vsync::getFuncFrameTime returns it; set to frame time * game speed, capped at 6.0f; timers subtract it each frame
 dk_vsync_frame_time	00349e14	likely: float: frame time before the game-speed multiply (same Vsync code)
 dk_vsync_inv_func_frame_time	00349e18	likely: float: set to 1.0f / D_00349e10
+dk_fps_camera_target	0034a3f0	harata/libdk/fpscamera.cpp: target object; YS__OBJ__get_pos(X) in dk::FPSCamera
+dk_fps_camera_eye	0034a3f4	harata/libdk/fpscamera.cpp: point the FPS camera looks from
+dk_fps_camera_height	0034a3f8	harata/libdk/fpscamera.cpp: height offset added to d[1]
 dk_scis_sprite_message_vtable	0034a440	sure: vtable: deleting dtor dk__ScisSpriteMessage::dtor_delete
 dk_counter_vtable	0034a548	sure: vtable: deleting dtor dk__COUNTER::dtor_delete
 dk_information_window_vtable	0034a568	sure: vtable: deleting dtor dk__INFORMATION_WINDOW::dtor_delete
@@ -109,8 +128,23 @@ dk_gauge_enemy_vtable	0034a820	likely: vtable: dk::GAUGE_ENEMY::update over dk::
 dk_gauge_friend_vtable	0034a848	likely: vtable: dk::GAUGE_FRIEND::update
 dk_gauge_player_vtable	0034a920	likely: vtable: dk::GAUGE_PLAYER::reload/damageMiddle...
 dk_gauge_one_vtable	0034a958	sure: vtable: deleting dtor dk__GAUGE_ONE::dtor_delete
+dk_camera_config_button_masks	0034a970	harata/libdk/cameraconfig.cpp: u64[4] {0x40000,0x80000,0x100000,0x200000} pad masks (zoom in/out, left, right) tested by dk::CameraConfig
 dk_light_fadeout	0034a998	sure: LIGHT::fadeout stores its value
 dk_light_fadein	0034a99c	sure: LIGHT::fadein stores its value
+dk_book_camera_center	0034a9b0	harata/libdk/bookcamera.cpp: orbit centre; set from octree hit or aim pos, copied into c->v128
+dk_book_camera_saved_v144	0034a9c0	dk__BookCamera__saveState saves c->v144 into X; restore copies it back
+dk_book_camera_saved_v112	0034a9d0	dk__BookCamera__saveState saves c->v112 into X
+dk_book_camera_saved_radius	0034a9e0	dk__BookCamera__saveState saves c->radius
+dk_book_camera_saved_out	0034a9e4	dk__BookCamera__saveState saves c->out
+dk_book_camera_first_update	0034a9e8	bookcamera.cpp: first update pending flag tested (== 1) in dk__DangleCamera__update
+dk_talk_camera_active	0034aa10	dk__TalkCamera__create sets X = 1; the update clears it after use
+dk_talk_camera_mode	0034aa11	dk__TalkCamera__create sets X = mode; calcCamera tests X == 1
+dk_talk_camera_target	0034aa18	dk__TalkCamera__create copies the YS::TARGET *t into X
+dk_target_camera_screen_box	0034aa30	harata/libdk/targetcamera.cpp: {32,480,8,408} on-screen box passed to checkVisibleObject
+dk_target_camera_yaw_offset	0034aa44	targetcamera.cpp: 0 or +-20 degrees from clip flags; added to the saved yaw
+dk_target_camera_points	0034aa50	targetcamera.cpp: TcPoint[2] target and player positions
+dk_target_camera_lock_target	0034aa70	targetcamera.cpp: locked-on YS::TARGET; YS__TARGET__get_camera_collision_pos(buf, &X)
+dk_target_camera_height	0034aa84	targetcamera.cpp: camera height (b->f72 +- speed*8*dt)
 dk_billboard_place_vtable	0034aad8	sure: vtable: deleting dtor dk__BILLBOARD_PLACE::dtor_delete
 dk_billboard_disable_reason_vtable	0034aaf8	sure: vtable: deleting dtor dk__BILLBOARD_DISABLE_REASON::dtor_delete
 dk_exp_vtable	0034ab80	sure: vtable: deleting dtor dk__Exp::dtor_delete
@@ -121,6 +155,8 @@ dk_map_pax	0034c6f0	sure: Map::getPax returns &D_0034c6f0
 dk_map_pax_exist	0034c70c	sure: Map::isPaxExist returns it
 dk_map_group_mask	0034c710	sure: dk::Map::isOnGroup(g) tests bit g
 dk_sky_vtable	0034c720	sure: vtable: deleting dtor dk__Sky::dtor_delete
+dk_bgobj_allocator	0034c738	harata/libdk/bgobj.cpp: set by dk::BgObj::init; dk map.cpp X->vt->alloc(X, 752, ra)
+dk_bgobj_map_file	0034c73c	harata/libdk/bgobj.cpp: the map file of dk::BgObj
 dk_bg_obj_vtable	0034c750	sure: vtable: dtor dk__BgObj::dtor
 pad_ports	0034d3c0	likely: pad_read_all_ports / pad_init_ports loop over it
 pad_ports_logical	0034d6c0	likely: pad_lock_all / pad_update_logical_all loop over it
@@ -163,6 +199,7 @@ ys_voice_read_end	00350df8	sure: YS::VOICE::ReadEnd clears it
 ys_voice_ee_vtable	00350e48	sure: vtable: dtor YS__VOICE_EE::dtor
 ys_voice_iop_vtable	00350e60	sure: vtable: deleting dtor YS__VOICE_IOP::dtor_delete
 ys_voice_vtable	00350e78	sure: vtable: deleting dtor YS__VOICE::dtor_delete
+ys_databuff_next	00350e88	yasui/libys/databuff.cpp YS::DATABUFF: next free byte of the data buffer (0 while closed)
 ys_zako_vtable	00350e98	sure: vtable: dtor YS__ZAKO__dtor (slot 0); 7 uses
 ys_player_command_vtable	00351228	sure: vtable: deleting dtor YS__PLAYER_COMMAND::dtor_delete
 ys_field_command_vtable	00351260	sure: vtable: deleting dtor YS__FIELD_COMMAND::dtor_delete
@@ -202,11 +239,18 @@ bd_trap_table_8	00352b88	sure: ryj::TRAP[9]: ryj::trap_obj_target_radius, ryj::t
 ppp_program_table	00354bf0	sure: PppProgram[244]: name string + up to 9 handlers per particle program (pppDummyFunc, pppKeThRes, ...). Comment in data_00354bd0.c says so
 ppp_sin_table	00359a20	sure: float table 0.0, 0.00153398 (= sin(2pi/4096)), ...; read as sin [(a>>4)&0xfff] and cos [((a+0x4000)>>4)&0xfff] in ppp_rot_matrix_x/y. 4096 entries; D_0035c288 is a label inside it (entry 2586) and should become ppp_sin_table+0x2868 or be dropped
 sa_event_entry_pool	0035dcfc	likely: new PoolH[96] in sa::EVENT; entry_ctrl, leaveAllActor/Obj
+sa_event_frame	0035de20	sa::EVENT: light_ctrl compares X with entry start frames; sa__EVENT__next_jump_point(&X, ...) moves it (current event frame)
+sa_event_light_table	0035de50	sa__EVENT__set_bin_light(a0) stores the table in X; sa__EVENT__light_ctrl walks X->e[0..n)
+sa_event_countdown_pending	0035de64	sa__EVENT__set_bin_countdown sets X = 1 or 2; sa__EVENT__last_countdown reads it (mode) and clears it
+sa_event_mission_effect_pax	0035de84	sa__EVENT__set_bin_seq_mission_effect: PAX data w = X; ryj__PAX__start(w, ...) / ryj__PAX__each_group(X, ...)
+sa_event_mission_effect	0035de88	sa__EVENT__set_bin_seq_mission_effect: X = ryj__PAX__start(...) (case 0); later cases stop it
 sa_event_channels	0035de90	likely: [8][32] W1696Chan; sa::EVENT::set_objcamera_event_in
 sa_musical_clear_vtable	0035df98	sure: vtable: dtor sa__MUSICAL_CLEAR::dtor
 sa_musical_score_vtable	0035e190	sure: vtable: sa::MUSICAL_SCORE::destroy/update
 sa_musical_combo_vtable	0035e1b8	sure: vtable: deleting dtor sa__MUSICAL_COMBO::dtor_delete
+sa_musical_target_image	0035e298	sa::MUSICAL_TARGET::init creates the dk sprite image object into X; getImage returns X + 32
 sa_musical_target_vtable	0035e2a8	sure: vtable: deleting dtor sa__MUSICAL_TARGET::dtor_delete
+sa_musical_2d_work	0035e2e8	sa::MUSICAL_2D::read allocates 144 bytes (layout at +28, image freeze at +120) into X; init/draw use X
 sa_countdown_vtable	0035e340	sure: vtable: deleting dtor sa__COUNTDOWN::dtor_delete
 yi_mcard_queue_head	0035e360	likely: (x + 1) & 63 ring index in YI::MCARD::queue_* functions
 yi_mcard_queue_tail	0035e364	likely: second (t + 1) & 63 ring index next to D_0035e360
@@ -257,6 +301,9 @@ cana_layout	0035ee60	Tz::CANA: X = new layout, Tz__Layout__SetImageCache(X), Tz_
 camp_menu_world_map_type	0035eeb0	sure: Tz::CampMenu::SetWorldMapType stores it
 camp_menu_jm_start_menu	0035eebc	sure: CampMenu::SetJmStartMenu stores it
 menu_2ld_file_names	0035eec0	contents: { "pause.2ld", "save.2ld", "camp.2ld", "jmemo.2ld", "itemshop.2ld", "gm_ps.2ld" }; loader at 0x2530c8 reads X[i]
+cmdata_entries	0035eee0	Tz::CMData::Init memset(X, 0, 0x70): 16-byte entries per menu_2ld_file_names index (p, idx, state, size)
+cmdata_used_size	0035ef50	Tz::CMData::Init: X = total rounded size loaded into cmdata_buffer; back reads load at buffer + X
+cmdata_next_id	0035ef54	Tz::CMData: Init sets 2; back read sets entry->id = X++
 cm_data_back_read	0035ef58	sure: CMData::isBackRead returns it
 cm_top_cur_pos	0035ef78	sure: CmTop_GetCurPos(index) reads s16 [index]
 cm_top_party_info	0035f010	sure: CmTop_GetPartyInfo returns it; CmTop_GetItemInfo returns word +4
@@ -301,6 +348,7 @@ menu_base_phase	0035f30c	sure: MenuBase::GetPhase / SetPhase
 menu_base_menu_obj	0035f31c	sure: MenuBase::GetMenuObj
 tz_lay_seq_vtable	0035f380	likely: vtable: Tz::LaySeq::update, dk::Sprite::draw
 tz_save_file_vtable	0035f3a0	sure: vtable: deleting dtor Tz__SaveFile::dtor_delete
+tz_menu_priority	0035f3d4	Tz::CampMenu::InitPriority sets X = 30012; menu pages set sprite priority X+1/X-1/X+2; CampMenu::Init saves it, Exit restores it
 menu_cursor_sel	0035f3f8	sure: MenuCursor::isInit returns D_0035f3f8 != 0
 menu_cursor_prio	0035f40c	sure: MenuCursor::GetPri(index) reads word [index]
 tz_light_cur_vtable	0035f420	sure: vtable: Tz::LightCur::update/draw
@@ -420,15 +468,28 @@ str_ryj_assertion_failed	0036e978	sure: rodata "RyjAssertion failed: %s\n"; prin
 str_assert_file_line	0036e998	sure: rodata "   File %s, Line %u\n"; printf'd after D_0036e978
 str_part_mng_c	0036e9d0	sure: rodata "partMng.c": file name passed to the ryj assert helper in ppp part code
 rpc210_sema	00378ae0	sifrpc_002f1b48.c: X = CreateSema in rpc210_client_bind; WaitSema(X) around rpc210 calls
+area_jump_in_thread	003a7b00	common/area.cpp: set 1 when a map jump happens inside the area thread, cleared after; AREA__MapJump checks it
+area_jump_in_thread_pos	003a7b08	common/area.cpp: X = area_current / *pos while area_jump_in_thread; AREA__setCurrent(&X) afterwards
+kn_projection_multi	003a7b70	kn__getProjection returns &X[kn_camera_index] in multi view; kn__saveCameraState copies X to kn_projection_saved
+kn_projection_single	003a7d70	kn__getProjection returns &X[kn_camera_index] when not multi view
+kn_camera_multi	003a7f70	kn__getCamera returns &X[kn_camera_index] in multi view; saved by kn__saveCameraState
+kn_camera_single	003a8090	kn__getCamera returns &X[kn_camera_index] when not multi view
+kn_projection_saved	003a81b0	kn__saveCameraState copies kn_projection_multi into X; kn__restoreCameraState copies it back
+kn_camera_saved	003a83b0	kn__saveCameraState copies kn_camera_multi into X; kn__restoreCameraState copies it back
 kn_friend_warp_points	003a9040	sure: kn::Friend::addWarpPoint / invalidateWarpPoint pass &D_003a9040 to kn::PositionBuffer
 dk_bgse_loaded_info	003b8b20	harata/libdk/bgse.cpp: dk::BGSE load functions return early when the new SE info equals X, then copy it into X
 dk_bgse_back_ground_se_bank	003b8b38	sure: dk::BGSE::getBackGroundSeBank returns it
 dk_fog_default	004f3694	sure: getFogDefault returns &D_004f3694
+dk_bgobj_task_manager	004f3b30	dk__BgObj__startTask: func_00102788(X, ...) creates the task; TASK_MANAGER__execAllTasks(X) / TASK_MANAGER__destroy(X)
+dk_bgobj_list	004f3b38	harata/libdk/bgobj.cpp: head/tail list; dk::BgObj create appends objects; YS motion walks it to hide BgObj
+dk_bgobj_draw_list	004f3b40	dk__BgObj__drawList walks then clears X.head/X.tail
 dk_obj_occ_list	004f41c0	dk::ObjOcc setup/destroy/init/each: head/tail list of occluder objects
 friend_table	01c60528	sure: FRIEND_Get(index) returns word index of this table
 ys_weapon_entry_table	01c60888	sure: YS::WEAPON_ENTRY::SysInit stores its argument
 ys_weapon_mset_table	01c6088c	sure: YS::WEAPON_MSET::SysInit stores its argument
 ys_status_mode	01c61958	sure: STATUS::GetMode returns it; IsBattleMode = != 0
+ys_status_battle_hold_time	01c6195c	yasui/libys/status.cpp static: battle hold time used by YS::STATUS mode logic
+ys_status_mode_switch_delay	01c61960	yasui/libys/status.cpp static: mode switch delay of YS::STATUS
 ys_status_prize_ratio	01c61964	sure: STATUS::SetPrizeRatio stores it
 ys_status_lock_on_ratio	01c61968	sure: STATUS::GetLockOnRatio returns it
 ys_status_lock_out_range	01c6196c	sure: STATUS::GetLockOutRange returns it
@@ -440,6 +501,8 @@ progress_wldf	01d48d90	sure: progress_table_set_wldf
 sys_cmd	01d48d98	sure: sys_table_set_cmd
 ys_obj_list	01d48da0	YS::OBJ::link / ExecAllTask / DestroyTask: head/tail list of all YS::OBJ objects
 ys_obj_exec_list	01d48db0	YS::OBJ::sys_exec / CalcMotion: head/tail list linked through exec_next
+ys_mission_work	01d48de8	YS__MISSION__MISSION(&X, id, name) constructs the mission object here, then ys_mission_current = &X
+ys_mission_current	01d49320	yasui/libys/mission.cpp: Init clears X; X = &ys_mission_work after YS::MISSION ctor; func_001bb4a0 returns X != 0; MISSION__complete(X, ...)
 sys_bons	01d49358	sure: sys_table_set_bons
 sys_btlv	01d49360	sure: sys_table_set_btlv
 sys_patn	01d49510	sure: sys_table_set_patn
@@ -465,11 +528,15 @@ ppp_view_matrix	01d9e840	likely: bss matrix: camera view matrix (comment on 0021
 ppp_proj_matrix	01d9e8c0	likely: bss matrix: projection (comment "D_01d9e8c0 projection"); FMTX
 ppp_stop	01d9ea9c	likely: bss int: getter GStop; ppp handlers return early when non-zero
 ppp_perf_counters	01da8cd0	likely: bss MdlCounters[]: used by pppPartDrawReady, ppp_format_performance, pppPrintPerformance
+sa_musical_2d_file_name	01dad938	sasa/musical_2d.cpp: sprintf(X, "file/%s/mg_lm_mu.2ld", ...) and returns X
+sa_event_layout_file_name	01dad960	sa__EVENT__getLayoutFileName: sprintf(X, "event/layout/%s/%s.2ld", ...) and returns X
 sa_event_message_slots	01dad9c0	sa::EVENT initMessage clears 32 slots; ensureMessage / set_bin_seq_wait_message / set_bin_seq_mes use X[i].obj
 mcard_result_info_root	01dae43c	sure: MCARD::GetResultInfoRoot returns it
 mcard_result_change_dir	01dae44c	sure: MCARD::GetResultChangeDir returns it
 mcard_port	01dae478	likely: passed as port to sceMcOpen/GetDir/GetInfo/Format in YI::MCARD commands
 mcard_slot	01dae47c	likely: paired with D_01dae478, set to the slot
+campmenu_saved_priority	01dae6a8	Tz::CampMenu::Init stores {tz_menu_priority, cursor pri} into X; CampMenu::Exit restores both
+cmdata_buffer	01dae6c0	Tz::CMData::Init loads the 2ld files into X (dst = X, entries point into it)
 se_bank_table	01e2a410	likely: used by SE_BANK::setFieldMode/clearField/backGroundClear/backGroundDestroy
 sound_node_list	01e2aa80	likely: list head walked by ct_next/nextA (SOUND::calcSe3D, se3d_node_destroy)
 ti_path_list	01e2be18	Ti::Path ctor appends this to X (head/tail), dtor unlinks, delete_all walks it

@@ -57,7 +57,7 @@ extern u32 camp_menu_sub_sel asm("camp_menu_sub_sel");
 extern u32 cm_stat_work asm("cm_stat_work");
 extern u32 D_0035ef6c asm("D_0035ef6c");
 extern u16 D_0035ef6c_h asm("D_0035ef6c");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s16 D_00373502 asm("D_00373502");
 extern u8 D_0035f0e8 asm("D_0035f0e8");
 struct Num { s16 n;  };
@@ -84,7 +84,7 @@ void Tz__CmStat__SetupHelp(void) {
     Tz__SelHist__Create(1, -1, 0);
     func_00266df8(func_00257070(0x17));
     { s16* p = &nums[0].n; while (i >= 0) { *p++ = D_0035ef6c_h; i--; } }
-    s32 top = D_0035f3d4;
+    s32 top = tz_menu_priority;
     func_0028d8c0(base, top - 1, D_0035ef68, D_0035ef64, camp_menu_lay, 320, 321, 0);
     curId = top + 1;
     fadeId = top + 2;

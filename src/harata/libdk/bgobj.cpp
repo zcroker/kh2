@@ -27,8 +27,8 @@
 
 // ---- file globals
 
-s32 D_0034c738 asm("D_0034c738");     // the allocator (dk::BgObj::init)
-s32 D_0034c73c asm("D_0034c73c");     // the map file
+s32 dk_bgobj_allocator asm("dk_bgobj_allocator");     // the allocator (dk::BgObj::init)
+s32 dk_bgobj_map_file asm("dk_bgobj_map_file");     // the map file
 u8 D_0034c740 asm("D_0034c740");
 // The object lists (static, .bss 0x4f3b30) are defined in unit_001611a8.cpp with the static init.
 
@@ -157,9 +157,9 @@ struct Obj {
 };
 
 extern u8 dk_bg_obj_vtable[] asm("dk_bg_obj_vtable");
-extern void* D_0034c73c asm("D_0034c73c");
-extern void* D_0034c738 asm("D_0034c738");
-extern ObjList D_004f3b38 asm("D_004f3b38");
+extern void* dk_bgobj_map_file asm("dk_bgobj_map_file");
+extern void* dk_bgobj_allocator asm("dk_bgobj_allocator");
+extern ObjList dk_bgobj_list asm("dk_bgobj_list");
 void dk__Motion__Motion(void*, Obj*) asm("dk__Motion__Motion");
 void obj_init_large(void*) asm("obj_init_large");
 Model* dk__MapFile__getBgObjModelAddress(void*, u32) asm("dk__MapFile__getBgObjModelAddress");
@@ -186,7 +186,7 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
 void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10) asm("dk__BgObj__ctor_b");
 
 // Model-object constructor (vtable dk_bg_obj_vtable): copies pos/rot/scale, binds the model of `kind`, sets up
-// bounds, colour, optional light and effect, then appends the object to the list at D_004f3b38.
+// bounds, colour, optional light and effect, then appends the object to the list at dk_bgobj_list.
 void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord scale, u32 t2, s32 t3, s32 a8, u32 a9, u32 a10)
 {
     *(u32*)o = (u32)dk_bg_obj_vtable;
@@ -206,10 +206,10 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     o->field_1ac = a10;
     o->field_1b0 = 0;
     obj_init_large(&o->gfx);
-    o->model = dk__MapFile__getBgObjModelAddress(D_0034c73c, kind);
-    o->gfx = ((void* (*)(Model*, void*))o->model->vt->f[9])(o->model, D_0034c738);
-    kn__ModelObj__setChunkList(o->gfx, get_entry12_field124(D_0034c73c, kind));
-    o->field_1ec = get_entry12_field124(D_0034c73c, kind);
+    o->model = dk__MapFile__getBgObjModelAddress(dk_bgobj_map_file, kind);
+    o->gfx = ((void* (*)(Model*, void*))o->model->vt->f[9])(o->model, dk_bgobj_allocator);
+    kn__ModelObj__setChunkList(o->gfx, get_entry12_field124(dk_bgobj_map_file, kind));
+    o->field_1ec = get_entry12_field124(dk_bgobj_map_file, kind);
     dk__BgObj__calcMatrix(o);
     o->mtx2 = o->mtx;
     o->pos2 = o->pos;
@@ -238,7 +238,7 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     }
     if (o->scale.f[0] * o->scale.f[1] * o->scale.f[2] < 0.0f) o->field_1c8 |= 8;
     if (t3 != -1) {
-        void* e = entry_get_80(D_0034c73c, kind);
+        void* e = entry_get_80(dk_bgobj_map_file, kind);
         if (e) {
             o->state |= 2;
             dk__Motion__set_field40(o->sub, e);
@@ -264,7 +264,7 @@ void dk__BgObj__ctor_a(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
         }
         o->ent[3].mask = 0;
     }
-    ObjList* L = &D_004f3b38;
+    ObjList* L = &dk_bgobj_list;
     if (!L->tail) {
         L->tail = o;
         L->head = o;
@@ -296,10 +296,10 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     o->field_1ac = a10;
     o->field_1b0 = 0;
     obj_init_large(&o->gfx);
-    o->model = dk__MapFile__getBgObjModelAddress(D_0034c73c, kind);
-    o->gfx = ((void* (*)(Model*, void*))o->model->vt->f[9])(o->model, D_0034c738);
-    kn__ModelObj__setChunkList(o->gfx, get_entry12_field124(D_0034c73c, kind));
-    o->field_1ec = get_entry12_field124(D_0034c73c, kind);
+    o->model = dk__MapFile__getBgObjModelAddress(dk_bgobj_map_file, kind);
+    o->gfx = ((void* (*)(Model*, void*))o->model->vt->f[9])(o->model, dk_bgobj_allocator);
+    kn__ModelObj__setChunkList(o->gfx, get_entry12_field124(dk_bgobj_map_file, kind));
+    o->field_1ec = get_entry12_field124(dk_bgobj_map_file, kind);
     dk__BgObj__calcMatrix(o);
     o->mtx2 = o->mtx;
     o->pos2 = o->pos;
@@ -328,7 +328,7 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
     }
     if (o->scale.f[0] * o->scale.f[1] * o->scale.f[2] < 0.0f) o->field_1c8 |= 8;
     if (t3 != -1) {
-        void* e = entry_get_80(D_0034c73c, kind);
+        void* e = entry_get_80(dk_bgobj_map_file, kind);
         if (e) {
             o->state |= 2;
             dk__Motion__set_field40(o->sub, e);
@@ -354,7 +354,7 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
         }
         o->ent[3].mask = 0;
     }
-    ObjList* L = &D_004f3b38;
+    ObjList* L = &dk_bgobj_list;
     if (!L->tail) {
         L->tail = o;
         L->head = o;
@@ -372,7 +372,7 @@ void dk__BgObj__ctor_b(Obj* o, u32 a1, u32 kind, QWord pos, QWord rot, QWord sca
 namespace w57 {
 void dk__Motion__dtor(void*) asm("dk__Motion__dtor");
 extern u8 dk_bg_obj_vtable asm("dk_bg_obj_vtable");
-extern u8 D_0034c738 asm("D_0034c738");
+extern u8 dk_bgobj_allocator asm("dk_bgobj_allocator");
 struct E16 { u8 d[16]; ~E16() {} };
 struct M272 { u8 d[8]; ~M272() { dk__Motion__dtor(this); } };
 typedef void (*VF160)(void*, void*, u32);
@@ -380,7 +380,7 @@ struct C160 {
     void* vt; void** owner; u8 p[0x88]; E16 arr[8]; M272 m;
     ~C160() {
         vt = &dk_bg_obj_vtable;
-        ((VF160*)*owner)[10](owner, *(void**)&D_0034c738, ((BgObjData*)this)->gfx);
+        ((VF160*)*owner)[10](owner, *(void**)&dk_bgobj_allocator, ((BgObjData*)this)->gfx);
     }
 };
 void dk__BgObj__dtor_a(C160* t) asm("dk__BgObj__dtor_a");
@@ -389,14 +389,14 @@ void dk__BgObj__dtor_a(C160* t) { t->~C160(); }
 
 namespace w1771 {
 extern u8 dk_bg_obj_vtable[] asm("dk_bg_obj_vtable");
-extern s32 D_0034c738 asm("D_0034c738");
+extern s32 dk_bgobj_allocator asm("dk_bgobj_allocator");
 void dk__Motion__dtor(void*) asm("dk__Motion__dtor");
 struct I1602 { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9(); virtual void fa(s32, s32); };
 struct E1602 { u8 pad[16]; ~E1602() {} } __attribute__((aligned(16)));
 struct M1602 { u8 pad[16]; ~M1602() { dk__Motion__dtor(this); } };
 struct O1602 {
     u32 vt; I1602* x; u8 pad[0x88]; E1602 arr[8]; M1602 m; u8 pad2[0xa0]; s32 v;
-    ~O1602() { vt = (u32)dk_bg_obj_vtable; x->fa(D_0034c738, v); }
+    ~O1602() { vt = (u32)dk_bg_obj_vtable; x->fa(dk_bgobj_allocator, v); }
 };
 void dk__BgObj__dtor_b(O1602* o) asm("dk__BgObj__dtor_b");
 void dk__BgObj__dtor_b(O1602* o) { o->~O1602(); }
@@ -406,7 +406,7 @@ namespace w1780 {
 struct Alloc;
 struct AllocVt { void* a; void (*free)(Alloc*, void*); };
 struct Alloc { AllocVt* vt; };
-extern Alloc* D_0034c738 asm("D_0034c738");
+extern Alloc* dk_bgobj_allocator asm("dk_bgobj_allocator");
 extern u8 dk_bg_obj_vtable[] asm("dk_bg_obj_vtable");
 struct Mgr;
 struct MgrVt { void* s[10]; void (*rel)(Mgr*, Alloc*, u32); };
@@ -420,13 +420,13 @@ struct Obj {
 void dk__BgObj__dtor(Obj* o) asm("dk__BgObj__dtor");
 void dk__BgObj__dtor(Obj* o) {
     o->vt = (u32)dk_bg_obj_vtable;
-    Mgr* m = o->mgr; m->vt->rel(m, D_0034c738, o->h1c0);
+    Mgr* m = o->mgr; m->vt->rel(m, dk_bgobj_allocator, o->h1c0);
     dk__Motion__dtor(o->m110);
     if (o->arr) {
         V16* p = o->arr + 8;
         for (;;) { p->~V16(); if (o->arr == p) break; --p; }  // gcc pads this empty dtor loop with nops
     }
-    D_0034c738->vt->free(D_0034c738, o);
+    dk_bgobj_allocator->vt->free(dk_bgobj_allocator, o);
 }
 }
 
@@ -645,7 +645,7 @@ struct ObjVt { void (*f0)(Obj*); void (*f1)(Obj*); };
 struct Obj { ObjVt* vt; u8 p4[124]; Obj* next; Obj* dnext; u8 p136[248]; u32 f384; };
 struct TASK { u8 p0[4]; Obj* obj; };
 struct List { Obj* head; Obj* tail; };
-extern List D_004f3b40 asm("D_004f3b40");
+extern List dk_bgobj_draw_list asm("dk_bgobj_draw_list");
 extern u32 ys_status_flags asm("ys_status_flags");
 extern u8 D_0034c740 asm("D_0034c740");
 void TASK__kill(TASK*) asm("TASK__kill");
@@ -664,7 +664,7 @@ void func_001609e0(TASK* t) {
         o->vt->f0(o);
         o->vt->f1(o);
     }
-    List* l = &D_004f3b40;
+    List* l = &dk_bgobj_draw_list;
     if (!l->tail) {
         l->tail = o;
         l->head = o;
@@ -688,13 +688,13 @@ namespace w50 {
 void* func_00102788(void*, s32, u32, void*) asm("func_00102788");
 void func_001609e0(void) asm("func_001609e0");
 void func_00160a90(void) asm("func_00160a90");
-extern void* D_004f3b30 asm("D_004f3b30");
+extern void* dk_bgobj_task_manager asm("dk_bgobj_task_manager");
 // The task made by func_00102788: the object at +4, the finalizer at +0x30.
 struct TaskData { u8 pad_0x0[4]; u32 obj; u8 pad_0x8[40]; void* fin; };
 typedef char check_TaskData_fin[((u32)&((TaskData*)0)->fin == 0x30) ? 1 : -1];
 void dk__BgObj__startTask(u32 a, u32 b) asm("dk__BgObj__startTask");
 void dk__BgObj__startTask(u32 a, u32 b) {
-    TaskData* v = (TaskData*)func_00102788(D_004f3b30, 0, b, (void*)func_001609e0);
+    TaskData* v = (TaskData*)func_00102788(dk_bgobj_task_manager, 0, b, (void*)func_001609e0);
     v->obj = a;
     v->fin = (void*)func_00160a90;
 }
@@ -703,9 +703,9 @@ void dk__BgObj__startTask(u32 a, u32 b) {
 namespace w37 {
 struct Obj160 { void** vt; u8 _4[128]; Obj160* next; u8 _88[248]; u32 flags; };
 struct L160 { Obj160* head; u32 tail; };
-extern L160 D_004f3b40 asm("D_004f3b40");
+extern L160 dk_bgobj_draw_list asm("dk_bgobj_draw_list");
 typedef void (*VFn0)(void*);
-static inline Obj160* nx160b(Obj160* o) { return !o ? D_004f3b40.head : o->next; }
+static inline Obj160* nx160b(Obj160* o) { return !o ? dk_bgobj_draw_list.head : o->next; }
 // Draw task: draw every object on the draw list, then empty it.
 void dk__BgObj__drawList(void) asm("dk__BgObj__drawList");
 void dk__BgObj__drawList(void) {
@@ -713,32 +713,32 @@ void dk__BgObj__drawList(void) {
     while ((o = nx160b(o)) != 0) {
         if (!(o->flags & 4)) ((VFn0)o->vt[2])(o);
     }
-    D_004f3b40.head = 0;
-    D_004f3b40.tail = 0;
+    dk_bgobj_draw_list.head = 0;
+    dk_bgobj_draw_list.tail = 0;
 }
 }
 
 namespace task2 {
 struct List { void* head; void* tail; };
-extern List D_004f3b40 asm("D_004f3b40");
-extern s32 D_004f3b30 asm("D_004f3b30");
+extern List dk_bgobj_draw_list asm("dk_bgobj_draw_list");
+extern s32 dk_bgobj_task_manager asm("dk_bgobj_task_manager");
 void TASK_MANAGER__execAllTasks(s32) asm("TASK_MANAGER__execAllTasks");
 void TASK_MANAGER__destroy(s32) asm("TASK_MANAGER__destroy");
 void func_00160b88(void) asm("func_00160b88");
 void func_00160b88(void) {
-    List* l = &D_004f3b40;
+    List* l = &dk_bgobj_draw_list;
     l->head = 0;
     l->tail = 0;
-    TASK_MANAGER__execAllTasks(D_004f3b30);
+    TASK_MANAGER__execAllTasks(dk_bgobj_task_manager);
 }
 void func_00160bb8(void) asm("func_00160bb8");
-void func_00160bb8(void) { TASK_MANAGER__destroy(D_004f3b30); }
+void func_00160bb8(void) { TASK_MANAGER__destroy(dk_bgobj_task_manager); }
 }
 
 namespace w1673 {
 struct O160bd8 { void** vt; u8 pad[0x7c]; O160bd8* next; u8 pad2[0xfc]; u32 flags : 1; };
 struct L160bd8 { O160bd8* head; O160bd8* tail; };
-extern L160bd8 D_004f3b38 asm("D_004f3b38");
+extern L160bd8 dk_bgobj_list asm("dk_bgobj_list");
 extern L160bd8 D_004f3b48 asm("D_004f3b48");
 // Destroy task: delete the objects on the destroy list, then move the stopped ones there.
 void dk__BgObj__reapStopped() asm("dk__BgObj__reapStopped");
@@ -751,7 +751,7 @@ void dk__BgObj__reapStopped() {
     }
     D_004f3b48.head = 0;
     D_004f3b48.tail = 0;
-    p = D_004f3b38.head;
+    p = dk_bgobj_list.head;
     if (p) {
         O160bd8* c;
         do {
@@ -759,15 +759,15 @@ void dk__BgObj__reapStopped() {
             c = c->next;
             if (p->flags) {
                 O160bd8* prev;
-                if (p == D_004f3b38.head) {
+                if (p == dk_bgobj_list.head) {
                     prev = 0;
-                    D_004f3b38.head = p->next;
+                    dk_bgobj_list.head = p->next;
                 } else {
-                    prev = D_004f3b38.head;
+                    prev = dk_bgobj_list.head;
                     while (prev->next != p) prev = prev->next;
                     prev->next = p->next;
                 }
-                if (p == D_004f3b38.tail) D_004f3b38.tail = prev;
+                if (p == dk_bgobj_list.tail) dk_bgobj_list.tail = prev;
                 p->next = 0;
                 if (!D_004f3b48.tail) {
                     D_004f3b48.tail = p;
@@ -818,9 +818,9 @@ bool isPartsLod(BgObjData* p) { u32 f = p->flags & 0x100; return f; }
 }
 
 namespace w1562 {
-extern BgObjData* D_004f3b38 asm("D_004f3b38");
+extern BgObjData* dk_bgobj_list asm("dk_bgobj_list");
 void dk__BgObj__stop(BgObjData*) asm("dk__BgObj__stop");
-static inline BgObjData* w1562_next(BgObjData* p) { if (!p) return D_004f3b38; return p->next; }
+static inline BgObjData* w1562_next(BgObjData* p) { if (!p) return dk_bgobj_list; return p->next; }
 void dk__BgObj__stopGroup(s32 k) asm("dk__BgObj__stopGroup");
 void dk__BgObj__stopGroup(s32 k) {
     BgObjData* p = 0;
@@ -832,10 +832,10 @@ void dk__BgObj__stopGroup(s32 k) {
 
 namespace w46 {
 struct Node160 { u8 pad[128]; Node160* next; u8 pad2[292]; u32 id; };
-extern Node160* D_004f3b38 asm("D_004f3b38");
+extern Node160* dk_bgobj_list asm("dk_bgobj_list");
 void dk__BgObj__hide(Node160*) asm("dk__BgObj__hide");
 static inline Node160* Next160(Node160* n) {
-    if (!n) return D_004f3b38;
+    if (!n) return dk_bgobj_list;
     return n->next;
 }
 void dk__BgObj__hideGroup(u32 id, u32, u32, u32) asm("_Z20dk__BgObj__hideGroupjjjj");
@@ -849,9 +849,9 @@ void dk__BgObj__hideGroup(u32 id, u32, u32, u32) {
 
 namespace w47 {
 struct N160 { u8 pad[128]; N160* next; u8 pad2[292]; s32 key; };
-extern N160* D_004f3b38 asm("D_004f3b38");
+extern N160* dk_bgobj_list asm("dk_bgobj_list");
 void dk__BgObj__show(N160*) asm("dk__BgObj__show");
-static inline N160* Next160(N160* n) { if (!n) return D_004f3b38; return n->next; }
+static inline N160* Next160(N160* n) { if (!n) return dk_bgobj_list; return n->next; }
 void dk__BgObj__showGroup(s32 k) asm("dk__BgObj__showGroup");
 void dk__BgObj__showGroup(s32 k) {
     N160* n = 0;
@@ -863,10 +863,10 @@ void dk__BgObj__showGroup(s32 k) {
 
 namespace all {
 struct N { u8 pad[128]; N* next; };
-extern N* D_004f3b38 asm("D_004f3b38");
+extern N* dk_bgobj_list asm("dk_bgobj_list");
 void dk__BgObj__hide(N*) asm("dk__BgObj__hide");
 void dk__BgObj__show(N*) asm("dk__BgObj__show");
-static inline N* Next(N* n) { if (!n) return D_004f3b38; return n->next; }
+static inline N* Next(N* n) { if (!n) return dk_bgobj_list; return n->next; }
 void func_00160ec0(void) asm("func_00160ec0");
 void func_00160ec0(void) {
     N* n = 0;
@@ -875,10 +875,10 @@ void func_00160ec0(void) {
 }
 
 namespace w48 {
-extern BgObjData* D_004f3b38 asm("D_004f3b38");
+extern BgObjData* dk_bgobj_list asm("dk_bgobj_list");
 void dk__BgObj__initMotionTime(BgObjData*) asm("dk__BgObj__initMotionTime");
 static inline BgObjData* next160(BgObjData* p) {
-    if (!p) return D_004f3b38;
+    if (!p) return dk_bgobj_list;
     return p->next;
 }
 void dk__BgObj__initMotionTimeGroup(s32 id) asm("dk__BgObj__initMotionTimeGroup");
@@ -929,9 +929,9 @@ struct O161030 {
     u8 pad2[0x1b0 - 0x84];
     s32 f1b0;
 };
-extern O161030* D_004f3b38 asm("D_004f3b38");
+extern O161030* dk_bgobj_list asm("dk_bgobj_list");
 static inline O161030* next_161030(O161030* p) {
-    if (p == 0) return D_004f3b38;
+    if (p == 0) return dk_bgobj_list;
     return p->next;
 }
 O161030* dk__BgObj__getNth(s32 n) asm("dk__BgObj__getNth");
@@ -951,8 +951,8 @@ O161030* dk__BgObj__getNth(s32 n) {
 namespace find {
 struct Pos { u8 pad[36]; s32 id; };
 struct N { u8 pad[128]; N* next; u8 pad2[592]; Pos* pos; };
-extern N* D_004f3b38 asm("D_004f3b38");
-static inline N* Next(N* n) { if (!n) return D_004f3b38; return n->next; }
+extern N* dk_bgobj_list asm("dk_bgobj_list");
+static inline N* Next(N* n) { if (!n) return dk_bgobj_list; return n->next; }
 // The object placed by this map position.
 N* func_00161078(s32 id) asm("func_00161078");
 N* func_00161078(s32 id) {

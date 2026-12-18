@@ -66,9 +66,9 @@ static inline f32 deg2rad(f32 d) { return d * 3.1415927f / 180.0f; }
 static f32 D_004f3600 = deg2rad(60.0f);   // view angle
 
 extern "C" {
-u8 D_0034aa10;            // active
-u8 D_0034aa11 = 1;          // mode
-YS::TARGET D_0034aa18;
+u8 dk_talk_camera_active;            // active
+u8 dk_talk_camera_mode = 1;          // mode
+YS::TARGET dk_talk_camera_target;
 }
 
 extern "C" {
@@ -100,9 +100,9 @@ extern "C" void dk__TalkCamera__calcCamera(C159790* c)
 {
     S159790 s;
     s.flag = 0;
-    YS__TARGET__make_talk_camera_collision(&D_0034aa18, &s);
+    YS__TARGET__make_talk_camera_collision(&dk_talk_camera_target, &s);
     c->v128 = s.pos;
-    if (D_0034aa11 == 1) {
+    if (dk_talk_camera_mode == 1) {
         V159790 a, b;
         V159790& t = *YS__OBJ__get_pos(c->target);
         V159790 d;
@@ -124,7 +124,7 @@ extern "C" void dk__TalkCamera__calcCamera(C159790* c)
         c->v96.y -= s.height;
     } else {
         M159790 m1; M159790 m2; V159790 p; V159790 q;
-        m1 = D_0034aa18.obj->mtx;
+        m1 = dk_talk_camera_target.obj->mtx;
         m2 = m1;
         V159790 u(0.0f, 0.0f, -s.dist, 0.0f);
         m2.invOrtho();
@@ -141,8 +141,8 @@ extern "C" void dk__TalkCamera__calcCamera(C159790* c)
 namespace dk {
 
 void TalkCamera::update(ObjCamera* cam) {
-    if (D_0034aa10 == 1) {
-        D_0034aa10 = 0;
+    if (dk_talk_camera_active == 1) {
+        dk_talk_camera_active = 0;
         dk__TalkCamera__calcCamera((C159790*)cam);
     }
     cam->collision();
@@ -153,10 +153,10 @@ void TalkCamera::update(ObjCamera* cam) {
 extern "C" void dk__TalkCamera__create(YS::TARGET* t, u8 mode) {
     dk__ObjCamera__cancelSubjective(30.0f);
     ((C159790*)dk::ObjCamera::getInstance())->field_40 = 4;
-    D_0034aa18 = *t;
+    dk_talk_camera_target = *t;
     to_161f48_arg1(8.0f);
-    D_0034aa10 = 1;
-    D_0034aa11 = mode;
+    dk_talk_camera_active = 1;
+    dk_talk_camera_mode = mode;
 }
 
 namespace dk {

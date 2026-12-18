@@ -289,7 +289,7 @@ extern s8 D_0035ed44 asm("D_0035ed44");
 extern u8* D_0035ed34 asm("D_0035ed34");
 extern void* heco_top_sel asm("heco_top_sel");
 extern u32 heco_layout asm("heco_layout");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 s32 func_0028afa8(void*) asm("func_0028afa8");
 u8* func_002891b8(void*, s32) asm("func_002891b8");
 s32 heco_nth_enabled_index(s32) asm("heco_nth_enabled_index");
@@ -306,7 +306,7 @@ void Tz__HECO__CreateNewMark(void) asm("Tz__HECO__CreateNewMark");
 void Tz__HECO__CreateNewMark(void) {
     if (!D_0035ed44) return;
     if (dk_obj2d_is_registered(D_0035ed34)) return;
-    s32 id = D_0035f3d4 + 1;
+    s32 id = tz_menu_priority + 1;
     s32 n = func_0028afa8(heco_top_sel);
     for (s32 i = 0; i < n; i++) {
         u8* nd = func_002891b8(heco_top_sel, i);

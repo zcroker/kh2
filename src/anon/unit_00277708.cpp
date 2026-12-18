@@ -255,7 +255,7 @@ extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s32 camp_menu_lay asm("camp_menu_lay");
 extern s32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern W1713Save* cm_ability_work asm("cm_ability_work");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s16 D_01e21ee0[2][4] asm("D_01e21ee0");
 W1713Menu* func_00257770(void) asm("func_00257770");
 s32 Tz__SelHist__isExist(s32) asm("Tz__SelHist__isExist");
@@ -332,12 +332,12 @@ void Tz__CmAbility__SetupSel(void) {
             D_01e21ee0[i][j] = D_0035ef6c;
         }
     }
-    base = D_0035f3d4;
+    base = tz_menu_priority;
     func_0028d8c0(menu, base, D_0035ef68, D_0035ef64, camp_menu_lay, 230, 231, 0);
     n = cm_ability_work->count < 10 ? cm_ability_work->count : 9;
     if (n == 0) n = 1;
     cmability_split_type_index(func_002570a0(15), &noSave, &hasData);
-    base = D_0035f3d4;
+    base = tz_menu_priority;
     for (i = 0; i < n; i++) {
         W1713Obj* obj;
         W1713Item* p;

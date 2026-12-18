@@ -89,9 +89,9 @@ struct Cam14e8b8 {
 struct W290Q { f32 x, y, z, w; } __attribute__((aligned(16)));
 
 extern "C" {
-u32 D_0034a3f0 = 0;      // the target object
-W290Q* D_0034a3f4 = 0;  // the point to look from
-f32 D_0034a3f8 = 0;      // height offset
+u32 dk_fps_camera_target = 0;      // the target object
+W290Q* dk_fps_camera_eye = 0;  // the point to look from
+f32 dk_fps_camera_height = 0;      // height offset
 extern f32 dk_vsync_func_frame_time;
 }
 static inline f32 Angle(f32 a) { return a; }
@@ -195,22 +195,22 @@ u8* ptr_add752(u8* p) { return p + 752; }
 // Yaw/pitch (atan2) of the offset from the target to the eye point.
 void fpscamera_calc_look_angles(Cam14e8b8* c) {
     f32 d[4] __attribute__((aligned(16)));
-    W290Q* a = D_0034a3f4;
-    W290Q* b = YS__OBJ__get_pos(D_0034a3f0);
+    W290Q* a = dk_fps_camera_eye;
+    W290Q* b = YS__OBJ__get_pos(dk_fps_camera_target);
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.xyzw $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)"
                  : : "r"(d), "r"(a), "r"(b) : "memory");
-    d[1] += D_0034a3f8;
+    d[1] += dk_fps_camera_height;
     c->yaw = func_002f8ad0(d[0], d[2]);
     c->pitch = -func_002f8ad0(d[1], __builtin_sqrtf(d[0] * d[0] + d[2] * d[2]));
 }
 
 // Clamps yaw and pitch to the field of view around the target.
 void dk__FPSCamera__clamp(Cam14e8b8* c) {
-    W290Q* a = D_0034a3f4;
-    W290Q* b = YS__OBJ__get_pos(D_0034a3f0);
+    W290Q* a = dk_fps_camera_eye;
+    W290Q* b = YS__OBJ__get_pos(dk_fps_camera_target);
     W290Q d;
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(&d), "r"(a), "r"(b) : "memory");
-    d.y += D_0034a3f8;
+    d.y += dk_fps_camera_height;
     f32 t = func_002f8ad0(d.x, d.z);
     f32 r = func_0017ce10(c->yaw - t);
     f32 lim = func_00106f30(kn__getProjection(1), 0) * 0.5f - 0.17453292f;
@@ -227,13 +227,13 @@ void dk__FPSCamera__clamp(Cam14e8b8* c) {
 
 void dk__FPSCamera__update(Cam14e8b8* c)
 {
-    if (!c14e8b8_19ba60((void*)D_0034a3f0)) {
+    if (!c14e8b8_19ba60((void*)dk_fps_camera_target)) {
         dk::FPSCamera::destroy();
         return;
     }
     dk__ObjCamera__setDefaultFovRoll(c);
-    c->tgt = *c14e8b8_16c028((void*)D_0034a3f0);
-    c->tgt.y -= D_0034a3f8;
+    c->tgt = *c14e8b8_16c028((void*)dk_fps_camera_target);
+    c->tgt.y -= dk_fps_camera_height;
     Pad14e8b8* pad = c14e8b8_167f18(0);
     if (pad->flags & 0x20000) {
         fpscamera_calc_look_angles(c);
@@ -264,9 +264,9 @@ void dk__FPSCamera__create(u32 target, W290Q* from, f32 height) {
     dk__ObjCamera__cancelSubjective(30.0f);
     Cam14e8b8* c = func_00140df0();
     c->field_40 = 9;
-    D_0034a3f0 = target;
-    D_0034a3f4 = from;
-    D_0034a3f8 = height;
+    dk_fps_camera_target = target;
+    dk_fps_camera_eye = from;
+    dk_fps_camera_height = height;
     fpscamera_calc_look_angles(c);
     dk__FPSCamera__clamp(c);
     dk__FPSCamera__update(c);

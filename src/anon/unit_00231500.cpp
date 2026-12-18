@@ -53,7 +53,7 @@ void* W1695_GetPlayer(void) asm("_ZN2YS3OBJ9GetPlayerEv");
 void W1695_setCameraNumber(s32) asm("_ZN2kn15setCameraNumberEi");
 extern void** D_0035dce0 asm("D_0035dce0");
 extern W1695Track* D_0035dce4 asm("D_0035dce4");
-extern s32 D_0035de20 asm("D_0035de20");
+extern s32 sa_event_frame asm("sa_event_frame");
 extern f32 D_0035de1c asm("D_0035de1c");
 extern u8 D_0035de0a asm("D_0035de0a");
 extern u8 D_0035de0b asm("D_0035de0b");
@@ -84,7 +84,7 @@ void sa__EVENT__camera_ctrl(void) {
             if (tr->id != -1) {
                 start = tr->start;
                 end = tr->end;
-                if (D_0035de20 >= start) count += D_0035de20 < end;
+                if (sa_event_frame >= start) count += sa_event_frame < end;
             }
         }
     }
@@ -95,7 +95,7 @@ void sa__EVENT__camera_ctrl(void) {
         start = D_0035dce4[i].start;
         end = D_0035dce4[i].end;
         if (sa__EVENT__isSceneEventExec_thunk()) end--;
-        if (D_0035de20 < start || end < D_0035de20) continue;
+        if (sa_event_frame < start || end < sa_event_frame) continue;
         f32 t = 0.0f;
         if (sa__EVENT__isSceneEventExec_thunk()) t = 0.5f;
         t = D_0035de1c * 0.5f + t - start;
@@ -468,7 +468,7 @@ u32 sa__EVENT__isSceneEventExec_thunk(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00232348 {
 s32 func_00105c30(void) asm("func_00105c30");
 s32 get_voice_language_flag(void) asm("get_voice_language_flag");
-extern u32 D_0033caf0 asm("D_0033caf0");
+extern u32 region_language asm("region_language");
 extern u32 D_0033caf4 asm("D_0033caf4");
 extern u8 D_003712d0 asm("D_003712d0");
 /*TARGET 00232348*/
@@ -481,7 +481,7 @@ u32 sa__EVENT__getVoiceLanguage(void) {
     u32 r;
     if (func_00105c30() == 8) {
         if (get_voice_language_flag()) r = (u32)&D_003712d0;
-        else r = D_0033caf0;
+        else r = region_language;
     } else r = D_0033caf4;
     return r;
 }
@@ -670,7 +670,7 @@ typedef struct Obj_w { s32 a; s32 type; u8 pad[0xc]; s32 h; } Obj_w;
 typedef struct Ent_w { Obj_w* obj; s16 time; s8 state; u8 pad[0x19]; } Ent_w;
 typedef struct Hdr_w { s32 a; s16 n; s16 b; Ent_w e[1]; } Hdr_w;
 extern Hdr_w* D_0035de4c asm("D_0035de4c");
-extern s32 D_0035de20 asm("D_0035de20");
+extern s32 sa_event_frame asm("sa_event_frame");
 extern s32 D_0035de2c asm("D_0035de2c");
 /*TARGET 00232738*/
 void sa__EVENT__audio_ctrl(void) asm("sa__EVENT__audio_ctrl");
@@ -678,7 +678,7 @@ void sa__EVENT__audio_ctrl(void)
 {
     Hdr_w* h = D_0035de4c;
     if (h == 0) return;
-    s32 now = D_0035de20;
+    s32 now = sa_event_frame;
     Ent_w* e = h->e;
     s16 n = h->n;
     for (s32 i = 0; i < n; i++, e++) {

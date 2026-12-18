@@ -621,7 +621,7 @@ extern void* g_sel0_254 asm("D_0035f044");
 extern void* g_sel1_254 asm("D_0035f048");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 D_0035f018 asm("D_0035f018");
 extern Holder254* dk_obj2d_heap asm("dk_obj2d_heap");
 extern AllocObj254* menu_allocator asm("menu_allocator");
@@ -689,7 +689,7 @@ void Tz__CmTop__Setup(void) {
     D_0035f040 = m;
     Tz__MenuUtil__CreateLay(g_menuObj254, 30002, 0, 0, 0, 1, 0, 0, 0);
     Tz__Layout__SetImageCache(g_menuObj254);
-    func_00290cf0(D_0035f018, g_menuObj254, D_0035ef68, D_0035ef64, D_0035f3d4 + 3, D_00372a18, D_00372978);
+    func_00290cf0(D_0035f018, g_menuObj254, D_0035ef68, D_0035ef64, tz_menu_priority + 3, D_00372a18, D_00372978);
     Tz__SelHist__Init(D_0035ef64, D_0035ef68, g_menuObj254, D_003729a8, D_003729b0);
     Tz__CMenuHelp__Init(D_0035ef64, D_0035ef68, g_menuObj254, D_00372988, D_003729b8);  // store_globals_and_init
     func_002590b0(D_0035f040, 30003, g_menuObj254, D_00372988, D_00372990, -1, 0, 0);
@@ -999,7 +999,7 @@ extern u32 camp_menu_sub_sel asm("camp_menu_sub_sel");
 extern u32 camp_menu_confirm_sel asm("camp_menu_confirm_sel");
 extern u8* cm_top_list_buffer asm("cm_top_list_buffer");
 extern u32 camp_menu_lay asm("camp_menu_lay");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern u16 D_0035ef70 asm("D_0035ef70");
@@ -1049,7 +1049,7 @@ void Tz__CmTop__SetupTop(void)
     s32 r;
     func_0028b1e8(camp_menu_confirm_sel, 0);
     D_0035ef70 = Tz__CmTop__GetEnbableSelector();
-    s32 k = D_0035f3d4 + 1;
+    s32 k = tz_menu_priority + 1;
     for (s32 i = 0; i < 8; i++) {
         if (((D_0035ef70 >> i) ^ 1) & 1 & 0xff) continue;
         r = -1;
@@ -1807,7 +1807,7 @@ namespace n00256cc0 {
 
 // --- 00256cc0
 extern u8 D_00372940[] asm("D_00372940");
-extern u32 D_0035f3d4 asm("D_0035f3d4");
+extern u32 tz_menu_priority asm("tz_menu_priority");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern u32 camp_menu_lay asm("camp_menu_lay");
@@ -1847,7 +1847,7 @@ void Tz__CmTop__CreatePadHelp(s32 a, s32 b, s32 c)
     }
     u8* o = base + 2940;
     if (!dk_obj2d_is_registered(o)) {
-        u32 x = D_0035f3d4;
+        u32 x = tz_menu_priority;
         func_0028d980(o, x, D_0035ef68, D_0035ef64, camp_menu_lay, 237, 238, -1, 0);
         ((DkSpriteMessage*)o)->text = (u32)buf;
         ((DkSpriteMessage*)o)->align_type = 1;

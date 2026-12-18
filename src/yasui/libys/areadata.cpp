@@ -246,7 +246,7 @@ extern W1639Bits D_01c60548 asm("D_01c60548");
 extern W1639Bits D_01c60550 asm("D_01c60550");
 extern s32 D_01c60558 asm("D_01c60558");
 extern char D_01c60560[] asm("D_01c60560");
-extern char* D_0033caf0 asm("D_0033caf0");
+extern char* region_language asm("region_language");
 extern char* D_0033caf4 asm("D_0033caf4");
 extern u8 area_current[] asm("area_current");
 extern u8 D_0032bae2 asm("D_0032bae2");
@@ -348,7 +348,7 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
     case 22: {
         const char* s = (const char*)code->arg;
         if (strncmp(s, D_0034ecf8, strlen(D_0034ecf8)) == 0)
-            sprintf(D_01c60560, s, D_0033caf0);
+            sprintf(D_01c60560, s, region_language);
         else
             sprintf(D_01c60560, s, D_0033caf4);
         func_00170518(D_01c60560, 950, 0);

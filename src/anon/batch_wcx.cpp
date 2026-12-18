@@ -1685,7 +1685,7 @@ f32 ppp_srand_up_fv_vrand2(u8 two);  // 0x001ee7a8: definition moved into src/an
 f32 ppp_srand_down_fv_vrand2(u8 two);  // 0x001ee988: definition moved into src/anon/unit_001ec098.cpp
 extern u8 D_0035de24, D_0035de25, D_0035de56;
 extern s32 D_0035de28, D_0035dd04;
-extern u32 D_0035de4c, D_0035de50, D_0035de2c;
+extern u32 D_0035de4c, sa_event_light_table, D_0035de2c;
 extern u32 D_0035dd08[64];
 extern V4 D_0035de70;
 void sa__EVENT__initWide(void);

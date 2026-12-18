@@ -22,7 +22,7 @@ extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_sprite_image_vtable[] asm("dk_sprite_image_vtable");
 extern u8 sa_musical_target_vtable[] asm("sa_musical_target_vtable");
 
-u8* D_0035e298 asm("D_0035e298");
+u8* sa_musical_target_image asm("sa_musical_target_image");
 
 void sa__MUSICAL_TARGET__start(u8* p, u32 a, u32 b) {
     dk__Sprite__create(p, 2500, func_0022b9e0(), b, a, 11);
@@ -59,13 +59,13 @@ u8* sa__MUSICAL_TARGET__create(u32 a) {
     ((SaMusicalTarget*)o)->s3d.field_1b0 = 0;
     ((SaMusicalTarget*)o)->started = 0;
     *(u8**)o = sa_musical_target_vtable;
-    sa__MUSICAL_TARGET__start(o, a, (u32)(D_0035e298 + 32));
+    sa__MUSICAL_TARGET__start(o, a, (u32)(sa_musical_target_image + 32));
     return o;
 }
 
 namespace sa {
 
-void* MUSICAL_TARGET::getImage() { return D_0035e298 + 32; }
+void* MUSICAL_TARGET::getImage() { return sa_musical_target_image + 32; }
 
 u32 MUSICAL_TARGET::init() {
     u8* h = *(u8**)(*(u8**)(D_00340000 + 32640) + 20);
@@ -73,16 +73,16 @@ u32 MUSICAL_TARGET::init() {
     ((Obj2DData*)o)->flags = 0;
     *(u8**)o = dk_sprite_image_vtable;
     func_002361a0(o + 32);
-    D_0035e298 = o;
+    sa_musical_target_image = o;
     u32 imd = sa__MUSICAL_2D__freeze_image();
-    return dk__SpriteImage__create(D_0035e298, 2000, imd, 11);
+    return dk__SpriteImage__create(sa_musical_target_image, 2000, imd, 11);
 }
 
 void MUSICAL_TARGET::free() {
-    u8* p = D_0035e298;
+    u8* p = sa_musical_target_image;
     if (p != 0) {
         (*(void (**)(u8*))(*(u8**)p + 16))(p);
-        D_0035e298 = 0;
+        sa_musical_target_image = 0;
     }
 }
 

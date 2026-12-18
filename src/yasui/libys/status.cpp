@@ -57,8 +57,8 @@ struct StatusFlags {
 StatusFlags ys_status_flags;  // status flags
 
 static u32 ys_status_mode __attribute__((aligned(4)));  // mode (0 field, 1 battle, 2 forced)
-static f32 D_01c6195c __attribute__((aligned(4)));  // battle hold time
-static f32 D_01c61960 __attribute__((aligned(4)));  // mode switch delay
+static f32 ys_status_battle_hold_time __attribute__((aligned(4)));  // battle hold time
+static f32 ys_status_mode_switch_delay __attribute__((aligned(4)));  // mode switch delay
 static f32 ys_status_prize_ratio __attribute__((aligned(4)));  // prize ratio
 static f32 ys_status_lock_on_ratio __attribute__((aligned(4)));  // lock-on ratio
 static f32 ys_status_lock_out_range __attribute__((aligned(4)));  // lock-out range
@@ -99,8 +99,8 @@ void YS__STATUS__Reset(void) {
     ys_status_flags.bits = 0;
     YS__STATUS__Init(0);
     f32 a = 1.0f;
-    D_01c61960 = 0;
-    D_01c6195c = 30.0f;
+    ys_status_mode_switch_delay = 0;
+    ys_status_battle_hold_time = 30.0f;
     ys_status_prize_ratio = a;
     YS__STATUS__SetLockOnRatio(a);
 }
@@ -121,20 +121,20 @@ void YS__STATUS__update_battle_mode(void) {
     YS__STATUS__CheckEnemy();
     if (ys_status_mode == 2) return;
     s32 n = YS__STATUS__CheckBattleMode();
-    if (0.0f < D_01c6195c) D_01c6195c -= dk_vsync_func_frame_time;
+    if (0.0f < ys_status_battle_hold_time) ys_status_battle_hold_time -= dk_vsync_func_frame_time;
     if (ys_status_mode != n) {
-        if (0.0f < D_01c6195c || (D_01c61960 -= dk_vsync_func_frame_time) <= 0.0f) YS__STATUS__Init(n);
+        if (0.0f < ys_status_battle_hold_time || (ys_status_mode_switch_delay -= dk_vsync_func_frame_time) <= 0.0f) YS__STATUS__Init(n);
     }
     if (ys_status_mode == n) {
-        if (n == 1) D_01c61960 = 120.0f;
-        else D_01c61960 = 45.0f;
+        if (n == 1) ys_status_mode_switch_delay = 120.0f;
+        else ys_status_mode_switch_delay = 45.0f;
     }
     if (ys_status_mode == 0) func_001a3710();
 }
 
 s32 YS__STATUS__CheckBattleMode(void) {
     if (!YS__OBJ__is_exist(ys_player)) {
-        D_01c61960 = 0;
+        ys_status_mode_switch_delay = 0;
         return 0;
     }
     if (func_001b58a8()) return 1;
@@ -162,7 +162,7 @@ extern "C" {
 
 void YS__STATUS__ResetMode(void) {
     YS__STATUS__Init(0);
-    D_01c61960 = 0;
+    ys_status_mode_switch_delay = 0;
     YS__STATUS__update_battle_mode();
 }
 

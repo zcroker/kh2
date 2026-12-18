@@ -33,9 +33,9 @@ void Tz__CampMenu__InitPriority() asm("Tz__CampMenu__InitPriority");
 void Tz__MenuSound__SetCommonSE(s32) asm("Tz__MenuSound__SetCommonSE");
 struct W1595Fns { void (*f0)(); void (*f4)(); };
 W1595Fns* campmenu_find_entry(s32) asm("campmenu_find_entry");
-extern volatile s32 D_0035f3d4v asm("D_0035f3d4");
+extern volatile s32 D_0035f3d4v asm("tz_menu_priority");
 struct W1595Pair { s16 a, b; };
-extern W1595Pair D_01dae6a8 asm("D_01dae6a8");
+extern W1595Pair campmenu_saved_priority asm("campmenu_saved_priority");
 /*TARGET 00252fe8*/
 void Tz__CampMenu__Init(s32 id) asm("Tz__CampMenu__Init");
 void Tz__CampMenu__Init(s32 id) {
@@ -43,8 +43,8 @@ void Tz__CampMenu__Init(s32 id) {
     s32 k = id;
     if (id == 10) k = func_002888c8();
     if (k != 9 && k != 15 && k != 8) Tz__MenuSound__SetPause(func_002535d0(k));
-    D_01dae6a8.a = D_0035f3d4v;
-    D_01dae6a8.b = !func_0028cbf8() ? -1 : func_0028d0c8(0);
+    campmenu_saved_priority.a = D_0035f3d4v;
+    campmenu_saved_priority.b = !func_0028cbf8() ? -1 : func_0028d0c8(0);
     Tz__MenuBase__Init(id, 4, 0);
     Tz__MenuCursor__Init(func_00103570(), 3);
     Tz__CampMenu__InitPriority();

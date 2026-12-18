@@ -379,14 +379,14 @@ char* YS__OBJENTRY__make_mdlx_path(u8* e, char* buf) {
 namespace n0016f4b8 {
 extern char D_004f63d8[] asm("D_004f63d8");
 extern char D_0036c450[] asm("D_0036c450");
-extern u32 D_0033caf0 asm("D_0033caf0");
+extern u32 region_language asm("region_language");
 void sprintf(char*, const char*, ...) asm("sprintf");
 char* YS__OBJENTRY__make_apdx_path(YsObjEntry* p, char* buf) asm("YS__OBJENTRY__make_apdx_path");
 char* YS__OBJENTRY__make_apdx_path(YsObjEntry* p, char* buf) {
     s32 notSet = !(p->flags & 1);
     if (notSet) {
         if (!buf) buf = D_004f63d8;
-        sprintf(buf, D_0036c450, p->name, D_0033caf0);
+        sprintf(buf, D_0036c450, p->name, region_language);
         return buf;
     }
     return 0;

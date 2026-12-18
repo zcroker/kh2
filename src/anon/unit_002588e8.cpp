@@ -487,7 +487,7 @@ void func_00139620(u8*) asm("func_00139620");
 void func_0028af28(s32, s32) asm("func_0028af28");
 void Tz__Select__SetCurrent(s32, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void Tz__Select__SetSelectMax(s32, s32) asm("Tz__Select__SetSelectMax");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u16 D_0035f098[2][4] asm("D_0035f098");
 extern u16 D_0035f0a8[] asm("D_0035f0a8");
 /*TARGET 00259108*/
@@ -497,8 +497,8 @@ void Tz__CmComm__CreateConfirmSelector(s32 o, s32 id, s32 a2, s32 a3, s32 a4, s3
     s32 sid = id;
     s32 b2 = a2;
     s32 b3 = a3;
-    s32 save = D_0035f3d4;
-    D_0035f3d4 = id < 0 ? save : id;
+    s32 save = tz_menu_priority;
+    tz_menu_priority = id < 0 ? save : id;
     s32 kind = 64;
     s32 n;
     s32 i;
@@ -531,7 +531,7 @@ void Tz__CmComm__CreateConfirmSelector(s32 o, s32 id, s32 a2, s32 a3, s32 a4, s3
     func_0028af28(o, kind);
     Tz__Select__SetCurrent(o, 0, 1, 0, 2);
     Tz__Select__SetSelectMax(o, -1);
-    if (sid >= 0) D_0035f3d4 = save;
+    if (sid >= 0) tz_menu_priority = save;
 }
 }  // namespace n00259108
 

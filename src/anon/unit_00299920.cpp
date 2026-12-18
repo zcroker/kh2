@@ -454,7 +454,7 @@ void func_0028dcc0(void*, void*) asm("func_0028dcc0");
 void func_00138c68(void*, s32, s32) asm("func_00138c68");
 extern u8 D_0035f5a8 asm("D_0035f5a8");
 extern u8 D_0035f5a9 asm("D_0035f5a9");
-extern u8* D_0035f3d4 asm("D_0035f3d4");
+extern u8* tz_menu_priority asm("tz_menu_priority");
 extern u32 D_0035f5a4 asm("D_0035f5a4");
 extern u32 D_003748f0 asm("D_003748f0");
 extern u32 D_003748f4 asm("D_003748f4");
@@ -475,7 +475,7 @@ void Tz__JmCollection__CreateGra(u8 flag) {
     Big3e0* b = func_002766d0();
     if (D_0035f5a8 && !D_0035f5a9) {
     s32 i;
-    u8* base = D_0035f3d4 + 4;
+    u8* base = tz_menu_priority + 4;
     s32 x = func_0023aa18((u8*)b + 24);
     s32 y = func_0023aa38((u8*)b + 24);
     Obj3e0* o = b->obj;

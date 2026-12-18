@@ -120,7 +120,7 @@ struct Ta80Ent6 {
     s16 field_4;           // 0x04
 };
 
-// 16-byte records at D_0035eee0.
+// 16-byte records at cmdata_entries.
 struct Ta80Ent16 {
     u32 field_0;           // 0x00
     u32 flags;             // 0x04

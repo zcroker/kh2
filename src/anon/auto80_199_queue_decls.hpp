@@ -35,7 +35,7 @@ void GAME_MODE__getExecMode(void*);
 
 extern u8 gumi_battle_mode;
 
-extern u32 D_0032ba74;
+extern u32 gumi_battle_ovl_allocator;
 
 extern u32 pause_param;
 
@@ -1645,7 +1645,7 @@ u32 YS__SIGNAL_HOOK__Search(u32 a0, u32 a1);
 
 void YS__MISSION__complete(u32 a0, u32 a1, u32 a2);
 
-extern u32 D_01d49320;
+extern u32 ys_mission_current;
 
 void YS__STATUS__ResetMode();
 
@@ -2259,7 +2259,7 @@ void event_end_finish();
 
 extern s32 D_0035de10;
 
-extern u32 D_0035de64;
+extern u32 sa_event_countdown_pending;
 
 extern u8 D_0035de55;
 
@@ -2319,7 +2319,7 @@ extern u32 D_0035de38;
 
 u32 to_1025f8(...);
 
-extern s32 D_0035de20;
+extern s32 sa_event_frame;
 
 u32 func_00225b50(u32);
 
@@ -2389,7 +2389,7 @@ u32 sa__MUSICAL_INPUT__scorePrint(s32, u32);
 
 extern u8 sa_musical_target_vtable;
 
-extern u32 D_0035e298;
+extern u32 sa_musical_target_image;
 
 u32 sa__MUSICAL_TARGET__start(u32, u32, u32);
 
@@ -2401,7 +2401,7 @@ u32 sa__MUSICAL_2D__freeze_image();
 
 u32 dk__SpriteImage__create(u32, u32, u32, u32);
 
-extern u32 D_0035e2e8;
+extern u32 sa_musical_2d_work;
 
 u32 YI__LAYOUT__LAYOUT(u32);
 
@@ -2793,11 +2793,11 @@ u32 Tz__CampMenu__Start(s32, s32);
 
 u32 func_001688b8(void);
 
-extern u8 D_0035eee0;
+extern u8 cmdata_entries;
 
-extern u32 D_0035ef50;
+extern u32 cmdata_used_size;
 
-extern u32 D_0035ef54;
+extern u32 cmdata_next_id;
 
 extern u8 cm_data_back_read;
 
@@ -2831,7 +2831,7 @@ u32 strcmp(...);
 
 extern u32 D_0035eed4;
 
-extern u32 D_0033caf0;
+extern u32 region_language;
 
 extern u8 D_00372858;
 
@@ -3190,7 +3190,7 @@ void func_00138c78(u32 a0, u32 a1, u32 a2);
 
 void func_00138c68(u32 a0, u32 a1, u32 a2) asm("_ZN2dk6Sprite12setOffsetPosEii");
 
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 
 
 

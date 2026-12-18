@@ -576,7 +576,7 @@ u32 jmpuzzle_get_image_help_msg(void) {
 // 002b1af0 (was src/anon/batch_w77.cpp)
 namespace n002b1af0 {
 extern u8* jm_puzzle_cursor asm("jm_puzzle_cursor");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 D_0035f14c asm("D_0035f14c");
 extern u32 D_0035f148 asm("D_0035f148");
 extern u32 jiminy_layout asm("jiminy_layout");
@@ -595,7 +595,7 @@ void func_002b1af0(void) asm("func_002b1af0");
 void func_002b1af0(void)
 {
     u32 r = func_002766d0();
-    s32 k = D_0035f3d4 + 2;
+    s32 k = tz_menu_priority + 2;
     u8* o = jm_puzzle_cursor + 24212;
     func_0028d980(o, k, D_0035f14c, D_0035f148, jiminy_layout, 131, -1, -1, 0);
     func_00139620(o);

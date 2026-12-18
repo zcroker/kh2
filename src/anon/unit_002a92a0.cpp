@@ -27,7 +27,7 @@ u8* obj_type8_entry(s32 i) {
 namespace n002a92d8 {
 // ---- f20.cpp
 extern u8* D_0035f60c asm("D_0035f60c");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -44,7 +44,7 @@ void func_00138c10(u8*, s32) asm("func_00138c10");
 void Tz__JmQuest__CreateList(void) asm("Tz__JmQuest__CreateList");
 void Tz__JmQuest__CreateList(void) {
     u8* g = func_002766d0();
-    s32 id = D_0035f3d4;
+    s32 id = tz_menu_priority;
     u8* q = g + 0xa998;
     for (s32 i = 0; i < 10; i++) {
         u8* p = D_0035f60c + i * 436;

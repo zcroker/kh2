@@ -8,7 +8,7 @@ extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32* jm_dic_work asm("jm_dic_work");
 extern u8 D_0035f5b4 asm("D_0035f5b4");
 struct Lay { u8 pad[40]; s32 img; };
@@ -68,7 +68,7 @@ void Tz__JmDic__SetupWorldSel(void) {
     }
     s16* r1 = tab[1];
     w2 = w + 0x4C8;
-    id = D_0035f3d4 - 1;
+    id = tz_menu_priority - 1;
     Tz__Jiminy__CreateCover();
     pz_cfo(w, id, D_0035f14c, D_0035f148, jiminy_layout, 90, -1, 0);
     obj_xyoff(w);
@@ -77,7 +77,7 @@ void Tz__JmDic__SetupWorldSel(void) {
     obj_xyoff(w2);
     mc_as(w2, cam);
     step = yi_cr(w + 0x18);
-    id = D_0035f3d4;
+    id = tz_menu_priority;
     for (i = 0; i < 10; i++) {
         Tz__Select__SetItem(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, tab[0], r1);
         Obj* o = sel_item(jiminy_list_sel, i);
@@ -125,7 +125,7 @@ void Tz__JmDic__SetupWorldSel(void) {
     Tz__Select__SetSelectTop(jiminy_list_sel, top);
     Tz__Select__SetPageMode(jiminy_list_sel, 1);
     set_field28_half(jiminy_list_sel, 10);
-    id = D_0035f3d4;
+    id = tz_menu_priority;
     if (cnt > 10) n = cnt; else n = 10;
     s32 a = yi_unit(lay_get(jiminy_layout), D_0035f14c);
     s32 b = yi_img(lay_get(jiminy_layout)->img, D_0035f148);
@@ -262,14 +262,14 @@ void Tz__JmDic__CtrlWorldSel(void)
 // 0029b698 (was whole asm in src/anon/batch_w3917.s): sets up a menu page (two windows, ten list rows each with
 // its frame, the scroll bar). Natural shapes that mattered: `w2` is assigned right before its own pz_cfo (after
 // mc_as(w, cam)), the second table row is passed as tab[1] (no local), `i * step` and the frame address are left
-// to the strength reducer, the attribute word is one expression, one `id` for all three reads of D_0035f3d4.
+// to the strength reducer, the attribute word is one expression, one `id` for all three reads of tz_menu_priority.
 namespace n0029b698 {
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 struct SelState { u32 f0; s8 f4; s8 cnt; };
 extern SelState* jm_dic_work asm("jm_dic_work");
 struct Lay { u8 pad[40]; s32 img; };
@@ -331,7 +331,7 @@ void Tz__JmDic__SetupCharaSel(void) {
             tab[i][j] = 2;
         }
     }
-    id = D_0035f3d4 - 1;
+    id = tz_menu_priority - 1;
     Tz__Jiminy__CreateCover();
     pz_cfo(w, id, D_0035f14c, D_0035f148, jiminy_layout, 90, -1, 0);
     obj_xyoff(w);
@@ -341,7 +341,7 @@ void Tz__JmDic__SetupCharaSel(void) {
     obj_xyoff(w2);
     mc_as(w2, cam);
     step = yi_cr(w + 0x18);
-    id = D_0035f3d4;
+    id = tz_menu_priority;
     for (i = 0; i < 10; i++) {
         Tz__Select__SetItem(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, tab[0], tab[1]);
         Obj* o = sel_item(jiminy_list_sel, i);
@@ -368,7 +368,7 @@ void Tz__JmDic__SetupCharaSel(void) {
         jm_x(1);
         func_0028af28(jiminy_list_sel, 16);
     }
-    id = D_0035f3d4;
+    id = tz_menu_priority;
     if (cnt > 10) n = cnt; else n = 10;
     s32 a = yi_unit(lay_get(jiminy_layout), D_0035f14c);
     s32 b = yi_img(lay_get(jiminy_layout)->img, D_0035f148);

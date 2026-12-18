@@ -878,7 +878,7 @@ void Tz__CmCustom__DrawUpdate(s32 a0, s32 a1)
 
 // 00273368 (was src/anon/batch_w114.cpp)
 namespace n00273368 {
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
 extern u32 camp_menu_lay asm("camp_menu_lay");
@@ -910,7 +910,7 @@ void Tz__CmCustom__UpdateTopSelActive(u8* p, u8 flag) {
     s32 x, y;
     if (Tz__MenuCursor__isExist(p)) {
         if (!busy) {
-            s32 id = D_0035f3d4 + 2;
+            s32 id = tz_menu_priority + 2;
             s32 c = 249;
             if ((u32)(mode - 26) >= 2) c = D_00373a60[Tz__CmCustom__CurPos2CustomType(func_002570a0(26)) + 5];
             func_0028d8c0(e, id, D_0035ef68, D_0035ef64, camp_menu_lay, c, -1, 0);
@@ -1435,7 +1435,7 @@ extern u8 D_0035f221 asm("D_0035f221");
 extern u8 D_0035f222 asm("D_0035f222");
 extern T32* D_0035f224 asm("D_0035f224");
 extern s8 D_0035f228 asm("D_0035f228");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern Hp* menu_allocator asm("menu_allocator");
 extern Sys* dk_obj2d_heap asm("dk_obj2d_heap");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
@@ -1554,7 +1554,7 @@ void func_00273fa0(void) {
     jiminy_menu_info[0] = -1;
     D_0035f228 = -1;
     if (isMonochrome()) D_0035f228 = dk__Monochrome__setType(0);
-    D_0035f3d4 = 30045;
+    tz_menu_priority = 30045;
     sel = Tz__CampMenu__GetJmStartMenu();
     if (sel < 0) sel = 0;
     jiminy_menu_info[2] = sel == 2;

@@ -136,7 +136,7 @@ void Tz__JmPuzzle__UpdateTopList(void) asm("Tz__JmPuzzle__UpdateTopList");
 void Tz__JmPuzzle__UpdateHelpMess(void) asm("Tz__JmPuzzle__UpdateHelpMess");
 void func_002766b0(s32) asm("func_002766b0");
 void func_00287cc0(s32) asm("func_00287cc0");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -157,14 +157,14 @@ void Tz__JmPuzzle__SetupTop(void) {
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) arr[i][j] = 2;
     }
-    n = D_0035f3d4 - 1;
+    n = tz_menu_priority - 1;
     Tz__Jiminy__CreateCover();
     {s32 z = D_0035f14c, y = D_0035f148, x = jiminy_layout;
     func_0028d8c0(b, n, z, y, x, 90, -1, 0);}
     func_00139620(b);
     func_0028dcc0(b, a);
     sz = func_0023aa78(b + 0x18);
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     n++;
     c = b + 0xa998;
     off = 0;

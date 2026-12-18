@@ -1320,7 +1320,7 @@ extern s32 D_0035f150 asm("D_0035f150");
 extern u16 D150h asm("D_0035f150");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_layout asm("jiminy_layout");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_003746b4 asm("D_003746b4");
 extern s32 D_003746b8 asm("D_003746b8");
 struct Sub208 { u8 pad[184]; s32 flags; };
@@ -1357,8 +1357,8 @@ void Tz__JmWorldSel__Setup(void)
     } while (i < 2);
     u8* q = base;
     i = 0;
-    s32 v2 = D_0035f3d4 + 2;
-    s32 v3 = D_0035f3d4 + 3;
+    s32 v2 = tz_menu_priority + 2;
+    s32 v3 = tz_menu_priority + 3;
     do {
         Tz__Select__SetItem(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, arr[0], arr[1]);
         u8* o = func_002891b8(jiminy_list_sel, i++);
@@ -1631,7 +1631,7 @@ void Tz__JmWorldSel__UpdateLoad() {
 namespace n00294f78 {
 extern u8 D_0035f580 asm("D_0035f580");
 extern u8 D_0035f581 asm("D_0035f581");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 D_0035f57c asm("D_0035f57c");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
@@ -1657,7 +1657,7 @@ void Tz__JmWorldSel__CreateGra(u8 flag) {
     s32 cnt = 0;
     u8* t = func_00294000(0);
     s32 n = ((Tz::JmDataTable*)t)->count;
-    v = D_0035f3d4 + 1;
+    v = tz_menu_priority + 1;
     u8* base = t + 16;
     if (n > 0) {
     u8* e = base;
@@ -2083,7 +2083,7 @@ s8* jm_info(void) asm("_ZN2Tz6Jiminy11GetMenuInfoEv");
 u32 sel_gen(s32) asm("_ZN2Tz6Select15GetEnableButtonEv");
 void sel_sen(s32, u32) asm("_ZN2Tz6Select15SetEnableButtonEj");
 void jr_draw(void) asm("_ZN2Tz8JmReport10DrawUpdateEPNS_6SelectEii");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -2119,7 +2119,7 @@ void Tz__JmReport__Setup(void) {
     jm_set_part_message(Tz__JmWorldSel__GetId2WorldName(*jm_info(), 0));
     for (i = 0; i < 2; i++)
         for (s32 j = 0; j < 4; j++) h[i][j] = 3;
-    s32 n = D_0035f3d4 - 1;
+    s32 n = tz_menu_priority - 1;
     pz_cfo(seq, n, D_0035f14c, D_0035f148, jiminy_layout, 159, -1, 0);
     i = 0;
     obj_xyoff(seq);
@@ -2147,7 +2147,7 @@ void Tz__JmReport__Setup(void) {
     mc_as(c3, c2);
     c3->x1b0 = 2;
     cr = yi_cr(seq + 24);
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     for (i = 0; i < 9; i++) {
         Tz__Select__SetItem(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, h[0], h[1]);
         Obj* it = sel_item(jiminy_list_sel, i);

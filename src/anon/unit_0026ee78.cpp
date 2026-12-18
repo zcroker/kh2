@@ -29,7 +29,7 @@ extern s32 camp_menu_list_sel;
 extern s32 camp_menu_lay;
 extern s32 D_0035ef64;
 extern s32 D_0035ef68;
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 extern s32 D_003739ec;
 extern s32 D_003739f0;
 struct PartyItemV { u8 p0[0x198]; s32 f_198; };
@@ -42,8 +42,8 @@ void Tz__CmCustom__SetupTop(void)
     u8* base = func_00257770();
     Tz__SelHist__Create(0, -1, 0);
     u8* w = base;
-    s32 save = D_0035f3d4;
-    D_0035f3d4 = 30017;
+    s32 save = tz_menu_priority;
+    tz_menu_priority = 30017;
     for (; i < 4; i++) {
         if (func_00281180(cm_top_party_info, i)) {
             s32 a = func_00257100(0);
@@ -56,7 +56,7 @@ void Tz__CmCustom__SetupTop(void)
             ((PartyItemV*)o)->f_198 = func_00281140(cm_top_party_info, i);
             func_001395f8(o);
             if (i == 0) {
-                s32 id = D_0035f3d4 + 1;
+                s32 id = tz_menu_priority + 1;
                 if (Tz__CmNewFlg__isMagicNew(-1)) {
                     s32 r = Tz__CmNewFlg__isMagicHist(-1);
                     u8* p;
@@ -76,7 +76,7 @@ void Tz__CmCustom__SetupTop(void)
     }
     func_002891f0(camp_menu_list_sel, func_00257070(25), 1, 0, 2);
     func_00287cc0(0);
-    D_0035f3d4 = save;
+    tz_menu_priority = save;
     func_00271900();
     func_00271b78();
 }

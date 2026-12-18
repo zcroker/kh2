@@ -45,13 +45,13 @@ typedef unsigned int u32;
 typedef signed int s32;
 void func_00138d60(void *, s32, s32, s32, s32, s32, s32) asm("func_00138d60");
 s32 func_00192048(s32) asm("func_00192048");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 /*TARGET 0028c0a0*/
 void Tz__MenuItem__start_2(u8 *p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) asm("Tz__MenuItem__start_2");
 void Tz__MenuItem__start_2(u8 *p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1)
 {
   int new_var;
-  func_00138d60(p, D_0035f3d4, a2, a3, a1, 0, t1);
+  func_00138d60(p, tz_menu_priority, a2, a3, a1, 0, t1);
   *((u32 *) (p + 0xc)) |= 8;
   new_var = 1;
   if (t0 >= 0)

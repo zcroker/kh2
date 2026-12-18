@@ -85,16 +85,16 @@ struct Allocator {
     }* vt;
 };
 
-u8 D_0032bad8;                // 1 while an area runs
+u8 area_running;                // 1 while an area runs
 AREA area_current;              // current area
-AREA D_0032baf0;              // next area
+AREA area_next;              // next area
 AREA D_0032bb00;
 AREA D_0032bb10;
 Allocator* area_allocator;        // area heap
 MAPJUMP_TASK* volatile area_map_jump_exec;
 
-static u8 D_003a7b00;         // a map jump happens inside the thread
-static AREA D_003a7b08;
+static u8 area_jump_in_thread;         // a map jump happens inside the thread
+static AREA area_jump_in_thread_pos;
 
 extern "C" {
 extern u8 save_data[];       // SAVERAM
@@ -195,7 +195,7 @@ void AREA__CreateAllocator(u32 size, u32 a1);
 }
 
 void AREA::start() {
-    D_0032bad8 = 1;
+    area_running = 1;
     GAME_MODE__enable();
     continue_save_if_allowed();
     dk__Fade__fadeIn(func_0014ac08(), 0, 0);
@@ -237,17 +237,17 @@ void AREA__mainThread(TASK* task) {
             func_001382b8(YS__TREASURE__GetInfoNum());
             func_00102448(task, 0);
         }
-        D_003a7b08 = area_current;
-        D_003a7b00 = 1;
+        area_jump_in_thread_pos = area_current;
+        area_jump_in_thread = 1;
         YS__JUMPER__exec(&j, 0);
         func_00102448(task, 0);
-        D_003a7b00 = 0;
+        area_jump_in_thread = 0;
         TASK_MANAGER__killTasks(D_0032b968[1], 8, 8);
         ryj__PAX__Ensure();
         AREA::DestroyAllocator();
         set_table_word(6, 0xc0000);
         func_00182d80();
-        AREA__setCurrent(&D_003a7b08);
+        AREA__setCurrent(&area_jump_in_thread_pos);
     }
     AREA__CreateAllocator(D_0034ecd0 + D_0034ecd4, D_0034ecd4);
     set_table_word(6, 0xc0000);
@@ -297,7 +297,7 @@ void AREA__set(AREA* d, AREA* s) {
 }
 
 void area_start_thread(AREA* a) {
-    D_003a7b00 = 0;
+    area_jump_in_thread = 0;
     AREA__setCurrent(a);
     TASK_MANAGER__create_thread(D_0032b96c, 1, 5000, AREA__mainThread, 0x2000);
 }
@@ -318,16 +318,16 @@ void area_start_by_entrance(u32 world, u32 area, u32 entrance) {
 }
 
 void AREA__Exit(void) {
-    D_0032bad8 = 0;
+    area_running = 0;
     pad_lock_all();
     func_00169308();
     kn__GSEnv__GSEnv();
     dk__Area__exit();
     TASK_MANAGER__killTasks(D_0032b96c, 1, 1);
     func_00169350();
-    dk__Area__finalizer(&D_0032baf0);
+    dk__Area__finalizer(&area_next);
     ryj__PAX__Ensure();
-    dk__Monochrome__exit(&D_0032baf0);
+    dk__Monochrome__exit(&area_next);
     func_00181ba0();
     AREA::DestroyAllocator();
 }
@@ -351,7 +351,7 @@ void AREA::MapJumpTask(TASK* t) {
         YS__CONTINUE__Load();
         D_0032bb10.world = 0xff;
     }
-    area_start_thread(&D_0032baf0);
+    area_start_thread(&area_next);
     AREA__ClearMapJumpExec();
     TASK__kill(t);
 }
@@ -359,9 +359,9 @@ void AREA::MapJumpTask(TASK* t) {
 extern "C" {
 
 void AREA__MapJump(const AREA* pos, u32 id, u32 mode, u8 flag, u32 snd) {
-    if (D_003a7b00) {
+    if (area_jump_in_thread) {
         dk__JumpEffect__outByType(id | 0x80000000);
-        D_003a7b08 = *pos;
+        area_jump_in_thread_pos = *pos;
         if (snd) YS__RECOV__Exec(snd);
         return;
     }
@@ -379,7 +379,7 @@ void AREA__MapJump(const AREA* pos, u32 id, u32 mode, u8 flag, u32 snd) {
         area_map_jump_exec->snd = 0;
     }
     func_001c8d80(D_00351ec8, 2);
-    D_0032baf0 = *pos;
+    area_next = *pos;
 }
 
 void AREA__ClearMapJumpExec(void) {

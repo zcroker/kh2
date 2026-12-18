@@ -261,8 +261,8 @@ static inline void Idle3(Obj3* p)
 void dk__Sprite__update(Obj3* p) asm("_Z18dk__Sprite__updatePv");
 void dk__Sprite__update(Obj3* p);  // 0x00138840: definition moved into src/anon/unit_00138480.cpp
 
-extern u32 D_00347fec;
-extern s32 D_00347ff0;
+extern u32 dk_field2d_loaded_room;
+extern s32 dk_field2d_loaded_chapter;
 extern char D_003b8ba0[];
 extern char D_0036acb0[];
 extern char D_0036acd0[];
@@ -735,7 +735,7 @@ void sa__EVENT__set_seq_blend_motion(Sn18* p);  // 0x002332a8: definition moved 
 
 extern s8 D_0035ed69;
 extern u8* D_0035ed64;
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 extern u32 mumi_top_sel;
 extern u32 D_0035ed54;
 s32 dk_obj2d_is_registered(void*);
@@ -752,7 +752,7 @@ void Tz__MUMI__CreateNewMark(void);  // 0x002491d0: definition moved into src/an
 
 extern s8 D_0035edfc;
 extern u8* D_0035ede8;
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 extern u32 ttpt_top_sel;
 extern u32 D_0035edd4;
 s32 dk_obj2d_is_registered(void*);
@@ -970,7 +970,7 @@ struct Obj48 { u8 pad[4]; s16 id; char name[1]; };
 extern char D_00371150[];
 extern char D_00371168[];
 extern char D_00371170[];
-extern u32 D_0033caf0;
+extern u32 region_language;
 extern u8 D_0035e2ec;
 s32 func_002282f0__77693(s32) asm("sa__EVENT__checkStart");
 s32 sa__EVENT__isJumpMode(s32);  // flag_query_by_index
@@ -1218,7 +1218,7 @@ void YS__MISSION__OptionStart(s32 k);  // 0x001d7218: definition moved into src/
 
 extern s8 D_0035ed9c;
 extern u8* D_0035ed8c;
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 extern u32 trte_top_sel;
 extern u32 trte_layout;
 s32 dk_obj2d_is_registered(void*);
@@ -1256,7 +1256,7 @@ void Tz__TTPT__UpdateScore(void);  // 0x0024e228: definition moved into src/anon
 
 extern s8 D_0035ee51;
 extern u8* D_0035ee48;
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 extern u32 lmmu_top_sel;
 extern u32 D_0035ee3c;
 s32 dk_obj2d_is_registered(void*);
@@ -1455,7 +1455,7 @@ void pppKeHitBorn(u8* o, Req100* r, Ctx100* c);  // 0x001fc1a0: definition moved
 
 extern s8 D_0035ed14;
 extern u8* D_0035ed04;
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 extern u32 heft_top_sel;
 extern u32 heft_layout;
 s32 dk_obj2d_is_registered(void*);
@@ -1472,7 +1472,7 @@ void Tz__HEFT__CreateNewMark(void);  // 0x00244c30: definition moved into src/an
 
 extern s8 D_0035edc5;
 extern u8* D_0035edbc;
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 extern u32 hbte_top_sel;
 extern u32 D_0035edb0;
 s32 dk_obj2d_is_registered(void*);
@@ -1506,7 +1506,7 @@ union UA96 { u8* p; u32 u; };
 union UB96 { s8* p; u32 u; };
 extern UA96 jm_diagram_layout;
 extern UB96 jm_diagram_work;
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 extern u32 D_0035f14c;
 extern u32 D_0035f148;
 extern u32 jiminy_layout;
@@ -1612,7 +1612,7 @@ extern void* g_sel0_254 asm("D_0035f044");
 extern void* g_sel1_254 asm("D_0035f048");
 extern u32 D_0035ef68;
 extern u32 D_0035ef64;
-extern s32 D_0035f3d4;
+extern s32 tz_menu_priority;
 extern u32 D_0035f018;
 extern Holder254* dk_obj2d_heap;
 extern AllocObj254* menu_allocator;
@@ -2510,8 +2510,8 @@ f32 powf_2f9e78(f32 x, f32 y);  // 0x002f9e78: definition moved into src/newlib/
 #undef dp_l
 
 // ---- 00107a90
-extern u8 D_003a7b70[];
-extern u8 D_003a7f70[];
+extern u8 kn_projection_multi[];
+extern u8 kn_camera_multi[];
 void func_00106998(s32);
 void kn__pushCameraNumber(s32);  // swap_global_word
 void func_001069f8(s32);
@@ -4401,7 +4401,7 @@ static inline V15a098 Sub15a098(const V15a098& a, const V15a098& b)
     return r;
 }
 f32 func_002f8ad0__15a098(f32, f32) asm("func_002f8ad0");
-extern V15a098 D_0034aa50[2];
+extern V15a098 dk_target_camera_points[2];
 static inline f32 Yaw15a098(V15a098 v) { return func_002f8ad0__15a098(v.x, v.z); }
 // 0015a098: moved to src/harata/libdk/targetcamera.cpp
 
@@ -6082,7 +6082,7 @@ static inline void Unit15eba8(V15eba8* v) { asm volatile("sqc2 $vf0, 0(%0)" : : 
 struct A15eba8;
 struct AV15eba8 { void* (*alloc)(A15eba8*, u32, void*); };
 struct A15eba8 { AV15eba8* vt; };
-extern A15eba8* D_0034c738;
+extern A15eba8* dk_bgobj_allocator;
 void dk__Map__changeColorEnable();
 void dk__BgObj__init(u8*, u8*);
 void dk__Octree__create(u8*, u8*, u8, u64);
@@ -7592,8 +7592,8 @@ struct Cam14e8b8 {
     f32 yaw;
     f32 pitch;
 };
-extern void* D_0034a3f0;
-extern f32 D_0034a3f8;
+extern void* dk_fps_camera_target;
+extern f32 dk_fps_camera_height;
 extern f32 dk_vsync_func_frame_time;
 s32 c14e8b8_19ba60(void*) asm("YS__OBJ__is_exist");
 void func_0014ebd8();
@@ -7617,12 +7617,12 @@ void c14e8b8_def(Cam14e8b8* c) asm("dk__FPSCamera__update");
 // Static init/destroy of six 2-element global arrays (gcc's __static_initialization_and_destruction_0).
 struct W1633Big { u8 pad[256]; };                       // ctor 00106ab8, dtor 00106ac8
 struct W1633Virt { void (**vtbl)(W1633Virt*); u8 pad[140]; }; // ctor 001070c8, virtual dtor
-extern W1633Big w1633_003a7b70[2] asm("D_003a7b70");
-extern W1633Big w1633_003a7d70[2] asm("D_003a7d70");
-extern W1633Virt w1633_003a7f70[2] asm("D_003a7f70");
-extern W1633Virt w1633_003a8090[2] asm("D_003a8090");
-extern W1633Big w1633_003a81b0[2] asm("D_003a81b0");
-extern W1633Virt w1633_003a83b0[2] asm("D_003a83b0");
+extern W1633Big w1633_003a7b70[2] asm("kn_projection_multi");
+extern W1633Big w1633_003a7d70[2] asm("kn_projection_single");
+extern W1633Virt w1633_003a7f70[2] asm("kn_camera_multi");
+extern W1633Virt w1633_003a8090[2] asm("kn_camera_single");
+extern W1633Big w1633_003a81b0[2] asm("kn_projection_saved");
+extern W1633Virt w1633_003a83b0[2] asm("kn_camera_saved");
 void w1633_00106ab8(W1633Big*) asm("kn__Projection__Projection");
 void w1633_00106ac8(W1633Big*) asm("func_00106ac8");
 void w1633_001070c8(W1633Virt*) asm("kn__Camera__Camera");

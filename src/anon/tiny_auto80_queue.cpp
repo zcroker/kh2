@@ -135,7 +135,7 @@ extern u8  D_0026dd40;
 extern u8  D_0032f064;
 extern u32 D_0032fae4[];
 extern u8  D_0032fcc9;
-extern u32 D_0033caf0;
+extern u32 region_language;
 extern u32 D_0033caf4;
 extern f32 D_00340ebc;
 extern f32 D_00340ec0;
@@ -300,8 +300,8 @@ extern u32 D_01d5ba68;
 extern u8* sys_sumn;
 extern u32 D_01d9e348;
 extern u32 ppp_data_header;
-extern u8* D_01dad938;
-extern u8* D_01dad960;
+extern u8* sa_musical_2d_file_name;
+extern u8* sa_event_layout_file_name;
 extern u32 D_01dae680;
 extern u8  D_01e2bda0;
 
@@ -1741,10 +1741,10 @@ extern u8 D_00371bc0;
 u32 heco_get_pos_table(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);  // 0x00246868: definition moved into src/anon/unit_00242478.cpp
 
 extern "C" u32 func_00246840(...);
-extern u8 D_0035eee0;
+extern u8 cmdata_entries;
 
 
-extern u8 D_01dae6c0;
+extern u8 cmdata_buffer;
 
 
 extern u8 cm_top_cur_pos;
@@ -4645,10 +4645,10 @@ extern "C" u32 TASK_MANAGER__create_thread(...);
 extern "C" u32 AREA__setCurrent(...);
 extern u8 D_00104a48;
 extern u8 D_0032b96c;
-extern u8 D_003a7b00;
+extern u8 area_jump_in_thread;
 
 u32 duplicate_unplaced_00104da0(u32 a0) {
-    *(volatile u8*)((u32)&D_003a7b00 + (s32)(0)) = (u8)0u;
+    *(volatile u8*)((u32)&area_jump_in_thread + (s32)(0)) = (u8)0u;
     ((u32(*)())AREA__setCurrent)();
     u32 r4 = *(volatile u32*)((u32)&D_0032b96c + (s32)(0));
     return ((u32(*)(u32, u32, u32, u32, u32))TASK_MANAGER__create_thread)(
@@ -4689,7 +4689,7 @@ extern u8 region_product_codes;
 
 extern u8 D_00105c68;
 extern u8 D_00105d08;
-extern u8 D_0033cb80;
+extern u8 shop_mode;
 
 
 extern "C" u32 kn__Vif1__closeGsRegisterPacket(...);
@@ -8507,12 +8507,12 @@ extern "C" u32 dk__TargetCamera__getTargetPos(...);
 // 0015a4e0: moved to src/harata/libdk/targetcamera.cpp
 
 extern u8 D_0034aa40;
-extern u8 D_0034aa70;
+extern u8 dk_target_camera_lock_target;
 
 void duplicate_unplaced_0015a6c8(u32 a0) {
     u32 t5 = *(volatile u32*)((u32)a0 + (s32)(0));
-    u32 t4 = (u32)&D_0034aa70;
-    *(volatile u32*)(u32)&D_0034aa70 = t5;
+    u32 t4 = (u32)&dk_target_camera_lock_target;
+    *(volatile u32*)(u32)&dk_target_camera_lock_target = t5;
     u32 t7 = *(volatile u32*)((u32)a0 + (s32)(4));
     *(volatile u32*)((u32)t4 + (s32)(4)) = t7;
     u32 t6 = *(volatile u32*)((u32)a0 + (s32)(8));
@@ -8621,13 +8621,13 @@ extern u8 dk_map_group_mask;
 extern "C" u32 func_00102788(...);
 extern u8 D_001609e0;
 extern u8 D_00160a90;
-extern u8 D_004f3b30;
+extern u8 dk_bgobj_task_manager;
 
 void duplicate_unplaced_00160ac0(u32 a0, u32 a1) {
     u32 s0 = a0;
     u32 a2 = a1;
     u32 a3 = (u32)&D_001609e0;
-    u32 v0 = func_00102788(*(volatile u32*)(u32)&D_004f3b30, 0u, a2, a3);
+    u32 v0 = func_00102788(*(volatile u32*)(u32)&dk_bgobj_task_manager, 0u, a2, a3);
     *(volatile u32*)((u32)v0 + (s32)(4)) = s0;
     *(volatile u32*)((u32)v0 + (s32)(48)) = (u32)&D_00160a90;
 }
@@ -9831,7 +9831,7 @@ extern u8 D_001ba6b0;
 
 
 extern "C" u32 YS__MISSION__activate(...);
-extern u8 D_01d49320;
+extern u8 ys_mission_current;
 
 // 001bb438: moved to src/yasui/libys/mission.cpp
 
@@ -9908,7 +9908,7 @@ extern "C" u32 dk_obj2d_is_registered(...);
 
 void func_0022b638(u32 a0, u32 a1);  // 0022b638: moved to src/sasa/musical_target.cpp (linked unit)
 
-extern u8 D_0035e298;
+extern u8 sa_musical_target_image;
 
 extern "C" u32 YS__MEMBER__MEMBER(...);  // obj_set_header_bytes
 extern u8 D_0035f060;
@@ -10204,7 +10204,7 @@ s32 sa__MUSICAL_INPUT__GoodScore(s32 a0);  // 0022afe8: moved to src/sasa/musica
 void sa__MUSICAL_TARGET__update(u8* a0);  // 0022b5f0: moved to src/sasa/musical_target.cpp (linked unit)
 
 u32 duplicate_unplaced_0022b7f0() {
-    u32 s0 = (u32)D_01dad938;
+    u32 s0 = (u32)sa_musical_2d_file_name;
     sprintf(s0, (u32)(((u8*)&D_003710d0 + 104)), *(u32*)&D_0033caf4);
     strlen(s0);  // strlen
     return s0;
@@ -10215,7 +10215,7 @@ void func_0022bbc8();  // 0022bbc8: moved to src/sasa/event_movie.cpp (linked un
 void func_0022beb0(u8* a0);  // 0022beb0: moved to src/sasa/event_countdown.cpp (linked unit)
 
 u32 duplicate_unplaced_0022c4b8(u32 a0) {
-    u32 s0 = (u32)D_01dad960;
+    u32 s0 = (u32)sa_event_layout_file_name;
     sprintf(s0, (u32)(((u8*)&D_003710d0 + 192)), *(u32*)&D_0033caf4, a0);
     strlen(s0);  // strlen
     return s0;
@@ -10646,7 +10646,7 @@ void cmdata_release_slot(u32 a0);  // 0x002537e0: definition moved into src/anon
 
 u32 duplicate_unplaced_002538f8(u32 a0) {
     a0 <<= 4;
-    u32 t7 = a0 + (u32)&D_0035eee0;
+    u32 t7 = a0 + (u32)&cmdata_entries;
     u32 v0 = ((Ta80Ent16*)t7)->flags;
     u8 b = (u8)(v0 & 1);
     return (u32)b;
@@ -12439,7 +12439,7 @@ void* YS__ACTION_LM_DOLPHIN__calc_movement(void* a0, u32 a1, u32 a2);  // 0x001d
 
 u32 duplicate_unplaced_001d3f98(u8* a0) {
     u8* s0 = D_01d5ba30;
-    u32 a2 = D_0033caf0;
+    u32 a2 = region_language;
     sprintf((u32)s0, (u32)D_0036e448, a2, (u32)(a0 + 4));
     return (u32)s0;
 }

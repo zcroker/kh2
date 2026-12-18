@@ -250,11 +250,11 @@ void YS__MISSION__prepare(u1baa58_prep::W93Fld* f)
 }
 
 // 0x1badd8: YS::MISSION::Prepare().
-extern u32 D_01d49320;
+extern u32 ys_mission_current;
 void func_001bacd0_u(u32) asm("YS__MISSION__prepare");
 void YS_MISSION_Prepare() asm("_ZN2YS7MISSION7PrepareEv");
 void YS_MISSION_Prepare() {
-    u32 p = D_01d49320;
+    u32 p = ys_mission_current;
     if (p != 0) {
         func_001bacd0_u(p);
     }
@@ -263,7 +263,7 @@ void YS_MISSION_Prepare() {
 // 0x1bae08
 void YS__MISSION__OptionRead(...);
 void YS__MISSION__ReadRequest() {
-    u32* p = (u32*)D_01d49320;
+    u32* p = (u32*)ys_mission_current;
     if (p != 0) {
         YS__MISSION__OptionRead(p[0]);
     }
@@ -436,7 +436,7 @@ s32 YS__MISSION__exec(u1baa58_exit::O_w1568_bb* o)
 }
 
 // 0x1bb220: the mission task: steps the exit sequence of the current mission, then ends the task.
-extern u8* D_01d49320_p asm("D_01d49320");
+extern u8* D_01d49320_p asm("ys_mission_current");
 void TASK__kill(void*);
 void func_001bb220(void* t)
 {

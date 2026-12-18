@@ -2257,14 +2257,14 @@ namespace n0031e110 {
 struct VObj { void (**vt)(...); };
 typedef void (*VFn)(void*, void*);
 extern u8 dk_sky_vtable asm("dk_sky_vtable");
-extern VObj* D_0034c738 asm("D_0034c738");
+extern VObj* dk_bgobj_allocator asm("dk_bgobj_allocator");
 void dk__BgObj__dtor_a(void*) asm("dk__BgObj__dtor_a");
 /*TARGET 0031e110*/
 void dk__Sky__dtor_delete(u32* o) asm("dk__Sky__dtor_delete");
 void dk__Sky__dtor_delete(u32* o) {
     o[0] = (u32)&dk_sky_vtable;
     dk__BgObj__dtor_a(o);
-    VObj* m = D_0034c738;
+    VObj* m = dk_bgobj_allocator;
     ((VFn)m->vt[1])(m, o);
 }
 }  // namespace n0031e110

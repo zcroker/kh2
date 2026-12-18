@@ -3,11 +3,11 @@
 // REGION (0x105af8-0x105c68): finds the disc's region from the product code in SYSTEM.CNF.
 
 extern "C" {
-const char* D_0033caf0;                        // language
+const char* region_language;                        // language
 const char* D_0033caf4;                        // voice language
 const char* D_0033caf8 = "\\SYSTEM.CNF;1";
-s32 D_0033cafc;                                // region (1-8)
-const char* D_0033cb00[8] = { "jp", "us", "uk", "it", "sp", "gr", "fr", "fm" };
+s32 region_mode;                                // region (1-8)
+const char* region_language_codes[8] = { "jp", "us", "uk", "it", "sp", "gr", "fr", "fm" };
 const char* region_product_codes[8][3] = {
     { "SLPM", "662", "33" },
     { "SLUS", "210", "05" },
@@ -29,12 +29,12 @@ namespace REGION {
 const char** GetProductCode(s32 i);
 
 void Init(s32 mode) {
-    D_0033cafc = mode;
-    D_0033caf0 = D_0033cb00[mode - 1];
+    region_mode = mode;
+    region_language = region_language_codes[mode - 1];
     switch (mode) {
-    case 3: D_0033caf4 = D_0033cb00[1]; break;
-    case 8: D_0033caf4 = D_0033cb00[0]; break;
-    default: D_0033caf4 = D_0033caf0; break;
+    case 3: D_0033caf4 = region_language_codes[1]; break;
+    case 8: D_0033caf4 = region_language_codes[0]; break;
+    default: D_0033caf4 = region_language; break;
     }
 }
 
@@ -56,7 +56,7 @@ void Detect(void) {
 }
 
 s32 Get(void) {
-    return D_0033cafc;
+    return region_mode;
 }
 
 s32 IsDebug(void) {

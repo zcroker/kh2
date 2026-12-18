@@ -190,7 +190,7 @@ void friend_pre_exec(YS::OBJ* o) {
 // 0017dcc0 (src/anon/batch_w287.cpp)
 namespace f5 {
 struct Ent253 { s16 a; s16 id; s32 pad[2]; s32* val; };
-extern u8 D_0033cbb0 asm("D_0033cbb0");
+extern u8 shop_start_pending asm("shop_start_pending");
 void func_00197c90(void) asm("func_00197c90");
 Ent253* campmenu_find_entry(u32) asm("campmenu_find_entry");
 s32 func_00103550(void) asm("func_00103550");

@@ -68,7 +68,7 @@ YS_CHECK_OFFSET(YsMissionGauge, value, 0x2c);
 YS_CHECK_OFFSET(YsMissionGauge, field_30, 0x30);
 typedef char check_YsMissionGauge_size[(sizeof(YsMissionGauge) == 0x34) ? 1 : -1];
 
-// Memory layout of a YS::MISSION object (the one at D_01d48de8) and of the mission table entry it
+// Memory layout of a YS::MISSION object (the one at ys_mission_work) and of the mission table entry it
 // points at, as seen from mission.cpp. Only the fields mission.cpp touches are named.
 
 // Mission table entry (YS::MISSION::info).

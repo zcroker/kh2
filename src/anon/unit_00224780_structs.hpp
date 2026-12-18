@@ -96,7 +96,7 @@ extern u8* sa_read_wk asm("D_0035dcf0");  // ReadWk table
 extern u8* sa_idx_tbl asm("D_0035dcfc");  // IdxEntry table
 extern u8* sa_idx_data asm("D_0035dd00");  // data for the index entries
 extern u8 sa_g_de08 asm("D_0035de08");
-extern s32 sa_frame asm("D_0035de20");  // current event frame
+extern s32 sa_frame asm("sa_event_frame");  // current event frame
 extern u8 sa_g_de27 asm("D_0035de27");
 extern s32 sa_end_frame asm("D_0035de28");  // -1 when none
 

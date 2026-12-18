@@ -37,7 +37,7 @@ struct AV15eba8 { void* (*alloc)(A15eba8*, u32, void*); };
 struct A15eba8 { AV15eba8* vt; };
 
 extern "C" {
-extern A15eba8* D_0034c738;
+extern A15eba8* dk_bgobj_allocator;
 void dk__Map__changeColorEnable();
 void dk__BgObj__init(u8*, u8*);
 void dk__Octree__create(u8*, u8*, u8, u64);
@@ -73,14 +73,14 @@ void dk__Map__create(u8* o, u8* x, u8 flag, u64 mask)
     s32 n0 = ((dk::MapFile*)o)->nSk0;
     s32 made = 0;
     if (n0 == 1) {
-        void* p = D_0034c738->vt->alloc(D_0034c738, 752, __builtin_return_address(0));
+        void* p = dk_bgobj_allocator->vt->alloc(dk_bgobj_allocator, 752, __builtin_return_address(0));
         V15eba8 ta(a), tb(b), tc(c);
         dk__Sky__Sky(p, 0, &ta, &tb, &tc, 0, 0);
         made = 1;
     }
     s32 n1 = ((dk::MapFile*)o)->nSk1;
     if (n1 == 1) {
-        void* p = D_0034c738->vt->alloc(D_0034c738, 752, __builtin_return_address(0));
+        void* p = dk_bgobj_allocator->vt->alloc(dk_bgobj_allocator, 752, __builtin_return_address(0));
         V15eba8 tc, tb, ta;
         ta.Set15eba8(a); tb.Set15eba8(b); tc.Set15eba8(c);
         dk__Sky__Sky(p, made, &ta, &tb, &tc, made, 1);

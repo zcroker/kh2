@@ -305,7 +305,7 @@ extern Sc* D_0035ee80 asm("D_0035ee80");
 extern s32 cana_layout asm("cana_layout");
 extern void* cana_sel asm("cana_sel");
 struct W { s32 v; };
-extern W D_0035f3d4 asm("D_0035f3d4");
+extern W tz_menu_priority asm("tz_menu_priority");
 extern s32 D_003725c0[] asm("D_003725c0");
 void func_0028d8c0(Sc*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 void Tz__Select__SetItem(void*, s32, s32, s32, s32, s32, s16*, s16*) asm("Tz__Select__SetItem");
@@ -331,8 +331,8 @@ void Tz__CANA__SetupSel(void) {
     func_0028d8c0(D_0035ee80, 30013, 2, 2, cana_layout, 7, 8, 0);
     D_0035ee80->f405 = 1;
     D_0035ee80->sub.set8();
-    s32 save = D_0035f3d4.v;
-    D_0035f3d4.v = 30014;
+    s32 save = tz_menu_priority.v;
+    tz_menu_priority.v = 30014;
     for (i = 0; i < 2; i++) {
         Tz__Select__SetItem(cana_sel, i, 2, 2, cana_layout, D_003725c0[i], a[0], a[1]);
         u8* o = func_002891b8(cana_sel, i);
@@ -341,7 +341,7 @@ void Tz__CANA__SetupSel(void) {
         ((DkSpriteMessage*)o)->align_type = 2;
         func_0028dcc0(o, D_0035ee80);
     }
-    D_0035f3d4.v = save;
+    tz_menu_priority.v = save;
     Tz__Select__SetCurrent(cana_sel, 1, 1, 0, 2);
     func_0028af28(cana_sel, 64);
     func_00287cc0(0);

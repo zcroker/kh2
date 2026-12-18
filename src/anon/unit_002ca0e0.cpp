@@ -417,7 +417,7 @@ void dk__WM_GLANDING__draw(WMGlanding* a0) {
 
 // ---- 002ca828 (from batch_w319.cpp)
 namespace n002ca828 {
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u16 D_00375850[] asm("D_00375850");
 extern u8 D_00375840[] asm("D_00375840");
 extern u8 D_00375848[] asm("D_00375848");
@@ -456,7 +456,7 @@ void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) {
     u32 s2;
     u32 s7;
     u32 s6;
-    D_0035f3d4 = 30020;
+    tz_menu_priority = 30020;
     s2 = Tz__Select__Alloc(56);
     ((W319C*)s2)->f(2, 1);
     p->select = s2;

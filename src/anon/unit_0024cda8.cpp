@@ -871,7 +871,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
 
 extern s8 D_0035edfc asm("D_0035edfc");
 extern u8* D_0035ede8 asm("D_0035ede8");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 ttpt_top_sel asm("ttpt_top_sel");
 extern u32 D_0035edd4 asm("D_0035edd4");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
@@ -890,7 +890,7 @@ void Tz__TTPT__CreateNewMark(void)
 {
     if (!D_0035edfc) return;
     if (dk_obj2d_is_registered(D_0035ede8)) return;
-    s32 id = D_0035f3d4 + 1;
+    s32 id = tz_menu_priority + 1;
     s32 n = func_0028afa8(ttpt_top_sel);
     for (s32 i = 0; i < n; i++) {
         u8* o = func_002891b8(ttpt_top_sel, i);

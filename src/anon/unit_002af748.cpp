@@ -170,7 +170,7 @@ void Tz__JmPuzzle__UpdateGra(void) asm("Tz__JmPuzzle__UpdateGra");
 void Tz__JmPuzzle__UpdateHelpMess(void) asm("Tz__JmPuzzle__UpdateHelpMess");
 void func_002766b0(s32) asm("func_002766b0");
 void func_00287cc0(s32) asm("func_00287cc0");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -198,7 +198,7 @@ void Tz__JmPuzzle__SetupGame(void) {
     jm_puzzle_work.p->flags &= ~0x800;
     jm_puzzle_work.p->flags &= ~0x3000;
     { S638* p = jm_puzzle_work.p; p->f44 = 0; p->f48 = 0; }
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     Tz__Jiminy__CreateCover();
     n1 = n - 1;
     func_0028d8c0(b, n1, D_0035f14c, D_0035f148, jiminy_layout, 112, -1, 0);
@@ -411,7 +411,7 @@ void jm_hide(s32) asm("_ZN2Tz6Jiminy13SetHideCursorEb");
 void jm_hidel(s32) asm("_ZN2Tz6Jiminy18SetHideLightCursorEb");
 void sel_set(s32) asm("_ZN2Tz8Selector8SetStateEi");
 void Tz__JmPuzzle__DrawMess(void) asm("Tz__JmPuzzle__DrawMess");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -432,7 +432,7 @@ void Tz__JmPuzzle__SetupTutorial(void) {
     for (i = 0; i < 2; i++)
         for (s32 j = 0; j < 4; j++) h[i][j] = 2;
     v = 1;
-    n = D_0035f3d4;
+    n = tz_menu_priority;
     m = n - 1;
     Tz__Jiminy__CreateCover();
     pz_cfo(seq, m, D_0035f14c, D_0035f148, jiminy_layout, 97, -1, 0);
@@ -469,7 +469,7 @@ void Tz__JmPuzzle__SetupTutorial(void) {
     Tz__Select__SetSelectMax(jiminy_list_sel, v);
     Tz__Select__SetCurrent(jiminy_list_sel, 0, 0, -1, -1);
     Tz__Select__SetSelectTop(jiminy_list_sel, 0);
-    m = D_0035f3d4;
+    m = tz_menu_priority;
     r1 = yi_unit(lay_get(jiminy_layout), D_0035f14c);
     r2 = yi_img(*(void**)((u8*)lay_get(jiminy_layout) + 40), D_0035f148);
     Tz__ScrollBar__Create(jiminy_scroll_bar, m, r1, r2, jm_scrbar(), jm_puzzle_work->b, 9, (s32)c, 0);

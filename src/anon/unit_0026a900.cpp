@@ -922,7 +922,7 @@ extern u32 cm_top_party_info asm("cm_top_party_info");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 extern u32 D_0035ef68 asm("D_0035ef68");
 extern u32 D_0035ef64 asm("D_0035ef64");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0037382c asm("D_0037382c");
 extern s32 D_00373830 asm("D_00373830");
 B4* func_00293bc0(void) asm("func_00293bc0");
@@ -975,8 +975,8 @@ void Tz__CmParty__Setup(void)
         for (s32 k = 0; k < 4; k++) cm_party_work->arr[i][k].h = (i != 3) ? 315 : 316;
     }
     n = 0;
-    saved = D_0035f3d4;
-    D_0035f3d4 = 0x753e;
+    saved = tz_menu_priority;
+    tz_menu_priority = 0x753e;
     for (i = 0; i < 4; i++) {
         if (func_00281180(cm_top_party_info, i)) {
             Tz__Select__SetItem(camp_menu_list_sel, n, D_0035ef68, D_0035ef64, camp_menu_lay, -1, cm_party_work->arr[n], cm_party_work->arr[n]);
@@ -999,7 +999,7 @@ void Tz__CmParty__Setup(void)
     }
     cnt = 0;
     sel = n >= 2;
-    D_0035f3d4 = saved;
+    tz_menu_priority = saved;
     /* the multi-player branch is the cold path */
     if (__builtin_expect(sel, 0)) {
         mask = 1;

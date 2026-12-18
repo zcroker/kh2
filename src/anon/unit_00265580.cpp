@@ -1415,7 +1415,7 @@ extern s32 D_0035ef64 asm("D_0035ef64");
 extern s32 camp_menu_lay asm("camp_menu_lay");
 extern s32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 cm_top_party_info asm("cm_top_party_info");
 /* 436-byte menu object (fields at +24, +392, +432). */
 struct Obj { u8 b[436]; };
@@ -1438,7 +1438,7 @@ void Tz__CmEquip__SetupTop(void) {
     for (; i < 4; i++) buf[i] = D_0035ef6c;
     if (!Tz__SelHist__isExist(0)) Tz__SelHist__Create(0, -1, 0);
     if (!Tz__SelHist__isExist(1)) Tz__SelHist__Create(1, -1, 0);
-    id = D_0035f3d4;
+    id = tz_menu_priority;
     func_0028d8c0(m, id, D_0035ef68, D_0035ef64, camp_menu_lay, 227, 228, 0);
     id++;
     i = 0;
@@ -1474,7 +1474,7 @@ void Tz__CmEquip__SetupTop(void) {
     if (v < 10) i = v;
     Tz__ScrollBar__Create(camp_menu_scroll_bar, id, lay, img, func_002570f0(), v, i, m, 0);
     w = m + 0xb350;
-    id = D_0035f3d4;
+    id = tz_menu_priority;
     func_0028d980(w, id, D_0035ef68, D_0035ef64, camp_menu_lay, 287, 288, -1, 0);
     Tz__ItemPicDraw__SetData(30015, D_0035ef68, D_0035ef64, camp_menu_lay, 0, 0, 0);
     store_global_and_clear_flag(w);

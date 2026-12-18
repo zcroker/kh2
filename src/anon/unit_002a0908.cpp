@@ -43,7 +43,7 @@ s32 Tz__JmNewInfo__isCharaHist(u16) asm("Tz__JmNewInfo__isCharaHist");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 jiminy_layout asm("jiminy_layout");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 union U5d4 { u8* p; s16 h; u8 c; };
 union U5d8 { u8* p; s32 i; };
 extern U5d4 jm_diagram_work asm("jm_diagram_work");
@@ -66,7 +66,7 @@ void Tz__JmDiagram__Setup(s32 sel)
     Tz__JmDiagram__GetCharaIdx(func_00287bc0() != 6, -1);
     func_002a1cd8();
     if (!Tz__SelHist__isExist(0)) Tz__SelHist__Create(0, -1, 0);
-    s32 z = D_0035f3d4;
+    s32 z = tz_menu_priority;
     s32 zm = z - 1;
     jm_diagram_work.p[1] = sel;
     if (sel < 0) {
@@ -90,7 +90,7 @@ void Tz__JmDiagram__Setup(s32 sel)
     ((JmDiagramLayout*)jm_diagram_layout.p)->name_sprite.field_1ac = 3;
     ((JmDiagramLayout*)jm_diagram_layout.p)->name_sprite.flags = 0x60000008;
     func_001395f8((u8*)&((JmDiagramLayout*)jm_diagram_layout.p)->name_sprite);
-    s32 y = D_0035f3d4;
+    s32 y = tz_menu_priority;
     zm = y + 2;
     s32 flag = ((s8*)jm_diagram_work.p)[2] == 16;
     if (i < ((s8*)jm_diagram_work.p)[0]) {
@@ -360,7 +360,7 @@ union UA96 { u8* p; u32 u; };
 union UB96 { s8* p; u32 u; };
 extern UA96 jm_diagram_layout asm("jm_diagram_layout");
 extern UB96 jm_diagram_work asm("jm_diagram_work");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 D_0035f14c asm("D_0035f14c");
 extern u32 D_0035f148 asm("D_0035f148");
 extern u32 jiminy_layout asm("jiminy_layout");
@@ -386,7 +386,7 @@ void Tz__JmDiagram__CreateActive(void)
     }
     if (!b) {
         if (jm_diagram_work.p[1] < 0) return;
-        s32 id = D_0035f3d4 + 4;
+        s32 id = tz_menu_priority + 4;
         u32 x = func_00287bc0() == 6 ? D_00374b3c : D_00374b40;
         func_0028d8c0_113723((u8*)&((JmDiagramLayout*)jm_diagram_layout.p)->active, id, D_0035f14c, D_0035f148, jiminy_layout, x, -1, 0);
         Flag96((u8*)&((JmDiagramLayout*)jm_diagram_layout.p)->active);

@@ -244,7 +244,7 @@ struct Sub2b2 { u8 pad[0xb8]; F2b2 f; };
 struct O2b2 { u8 pad[0x18]; Sub2b2 sub; u8 pad2[0x195 - 0x18 - 0xbc]; u8 b195; u8 pad3[2]; };
 extern S2b2* jm_puzzle_work asm("jm_puzzle_work");
 extern O2b2* jm_puzzle_cursor asm("jm_puzzle_cursor");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern const L2b2 D_00374cd0[] asm("D_00374cd0");
 void Tz__JmPuzzle__RequestGraLoad(s32) asm("Tz__JmPuzzle__RequestGraLoad");
@@ -296,7 +296,7 @@ void Tz__JmPuzzle__UpdateGra(void) {
         row = 0;
         info = Tz__JmPuzzle__GetImageInfo(-1);
         Tz__JmPuzzle__FileAlloc();
-        v = D_0035f3d4 + 2;
+        v = tz_menu_priority + 2;
         name = (u8*)jm_puzzle_cursor + 0x52e0;
         font = func_0023c4b8(func_0023f1b0(jiminy_layout), 6);
         s32 r = func_0023f988(jm_puzzle_work, 0);

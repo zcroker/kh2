@@ -285,7 +285,7 @@ s32 yi_unit(void*, s32) asm("_ZN2YI6LAYOUT15GetSequenceUnitEi");
 s32 yi_img(void*, s32) asm("_ZN2YI12IMAGE_FREEZE8GetImageEi");
 void Tz__ScrollBar__Create(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void sel_set(s32) asm("_ZN2Tz8Selector8SetStateEi");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -318,7 +318,7 @@ void Tz__JmMiniGame__Setup(void) {
     s16 h[4];
     for (s32 i = 0; i < 4; i++) h[i] = 2;
     Tz__JmMiniGame__ChkMGameInfo();
-    s32 n = D_0035f3d4 - 1;
+    s32 n = tz_menu_priority - 1;
     Tz__Jiminy__CreateCover();
     pz_cfo(seq, n, D_0035f14c, D_0035f148, jiminy_layout, 101, -1, 0);
     u8* seq2 = seq + 1224;
@@ -332,7 +332,7 @@ void Tz__JmMiniGame__Setup(void) {
     obj_xyoff(it);
     mc_as(it, seq);
     Tz__JmMiniGame__CreateList();
-    s32 n2 = D_0035f3d4;
+    s32 n2 = tz_menu_priority;
     s32 pg = *jm_mini_game_work - 10;
     if (pg > 0) pg = pg + 1; else pg = 1;
     s32 u = yi_unit(lay_get(jiminy_layout), D_0035f14c);
@@ -647,7 +647,7 @@ void func_0028dcc0(u8*, u8*) asm("func_0028dcc0");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 extern u8* D_0035f604 asm("D_0035f604");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s32 D_0035f148 asm("D_0035f148");
 extern s32 D_0035f14c asm("D_0035f14c");
 extern s32 jiminy_layout asm("jiminy_layout");
@@ -663,7 +663,7 @@ void Tz__JmMiniGame__CreateList(void) {
     u8* w = func_002766d0();
     u32 flags = 0x60000000; /* top bits 29-30 = 3 */
     memset(D_0035f604 + 8720, 0, 320);
-    s32 base = D_0035f3d4;
+    s32 base = tz_menu_priority;
     u8* q = w + 0xa998;
     u8* a;
     for (; i < 10; i++) {

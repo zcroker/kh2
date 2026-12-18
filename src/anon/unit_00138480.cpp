@@ -63,7 +63,7 @@ u32 dk__Pause__isDisable(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 001384d0 from src/anon/batch_w76.cpp
 namespace n001384d0 {
 s32 dk__Pause__isDisable(void) asm("dk__Pause__isDisable");
-extern u8 D_0032bad8 asm("D_0032bad8");
+extern u8 area_running asm("area_running");
 s32 func_00103b38(void) asm("func_00103b38");
 U138480Obj14aba8* func_0014aba8(void) asm("func_0014aba8");
 s32 func_002ee530(void) asm("func_002ee530");
@@ -79,7 +79,7 @@ void dk__Pause__pause_thread(u32 a) asm("dk__Pause__pause_thread");
 void dk__Pause__pause_thread(u32 a)
 {
     for (;;) {
-        if (!dk__Pause__isDisable() && D_0032bad8 && !func_00103b38()
+        if (!dk__Pause__isDisable() && area_running && !func_00103b38()
             && func_0014aba8()->field_fc == 0 && !func_002ee530()
             && (func_00167f18(0)->field_8 & 2)) {
             u32 v = func_001c1218();

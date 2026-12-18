@@ -254,10 +254,10 @@ namespace n001d3f98 {
 void sprintf(void*, const char*, u32, void*) asm("sprintf");
 extern u8 D_01d5ba30[] asm("D_01d5ba30");
 extern char D_0036e448[] asm("D_0036e448");
-extern u32 D_0033caf0 asm("D_0033caf0");
+extern u32 region_language asm("region_language");
 u8* YS__LIMIT_TABLE__get_filename(u8* p) asm("YS__LIMIT_TABLE__get_filename");
 u8* YS__LIMIT_TABLE__get_filename(u8* p) {
-    sprintf(D_01d5ba30, D_0036e448, D_0033caf0, p + 4);
+    sprintf(D_01d5ba30, D_0036e448, region_language, p + 4);
     return D_01d5ba30;
 }
 } // n001d3f98

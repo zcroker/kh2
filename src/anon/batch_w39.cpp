@@ -52,7 +52,7 @@ void func_00154408(u8*, u32);
 
 // --- 0015a768
 extern f32 D_004f3604;
-extern u8 D_0034aa70[];
+extern u8 dk_target_camera_lock_target[];
 void func_00190128(void*);
 void dk__TargetCamera__static_init_and_destroy(int a, int b) asm("_Z41dk__TargetCamera__static_init_and_destroyii");
 // 0015a768: static initialiser, now made by gcc in src/harata/libdk/targetcamera.cpp

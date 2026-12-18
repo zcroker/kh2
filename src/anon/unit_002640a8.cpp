@@ -253,7 +253,7 @@ namespace n002644a0 {
 struct Info28 { u8 pad[28]; u16 mask; };
 extern Info28* cm_stat_work asm("cm_stat_work");
 extern u8 D_0035f0e8 asm("D_0035f0e8");
-extern s32 D_0035f3d4 asm("D_0035f3d4");
+extern s32 tz_menu_priority asm("tz_menu_priority");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 camp_menu_lay asm("camp_menu_lay");
 extern u32 D_0035ef64 asm("D_0035ef64");
@@ -306,9 +306,9 @@ void Tz__CmStat__SetupTop(u8 flag)
     Tz__CmStat__GetTopSelector();
     s32 i;
     u8* o;
-    saved = D_0035f3d4;
+    saved = tz_menu_priority;
     u8* w = base + 0x87d0;
-    D_0035f3d4 = 30015;
+    tz_menu_priority = 30015;
     for (i = 0; i < 10; i++) {
         if (((cm_stat_work->mask >> i) ^ 1) & 1) continue;
         s32 t, b;
@@ -333,7 +333,7 @@ void Tz__CmStat__SetupTop(u8 flag)
         func_00138c68(w, x, func_0023aa38(o + 24));
         w += 408;
     }
-    D_0035f3d4 = saved;
+    tz_menu_priority = saved;
     n = func_0028afa8(camp_menu_list_sel);
     for (i = 0; i < n; i++) {
         o = func_002891b8(camp_menu_list_sel, i);

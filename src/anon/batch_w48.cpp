@@ -46,10 +46,10 @@ void func_00150b68(void*);
 extern void* D_0034a42c;
 void dk__INFORMATION__closeInformationWindow(s32 id);  // 0x0014f5d0: definition moved into src/anon/unit_0014ecb8.cpp
 
-extern u8* D_004f3b38;
+extern u8* dk_bgobj_list;
 void dk__BgObj__initMotionTime(u8*);
 static inline u8* next160(u8* p) {
-    if (!p) return D_004f3b38;
+    if (!p) return dk_bgobj_list;
     return *(u8**)(p + 128);
 }
 // 00160f10: moved to src/harata/libdk/bgobj.cpp
@@ -163,10 +163,10 @@ static inline u8 isOff253410(Obj253410* o) { return !o->active; }
 void Tz__CampMenu__StartSelector(Obj253410* o, s32 a1);  // 0x00253410: definition moved into src/anon/unit_002530c8.cpp
 
 struct E2538 { s32 a; s32 b; s32 c; u8* d; };
-extern E2538 D_0035eee0[7];
-extern u8 D_01dae6c0[];
-extern s32 D_0035ef50;
-extern s32 D_0035ef54;
+extern E2538 cmdata_entries[7];
+extern u8 cmdata_buffer[];
+extern s32 cmdata_used_size;
+extern s32 cmdata_next_id;
 void cmdata_release_from_index(s32 a);  // 0x00253888: definition moved into src/anon/unit_002530c8.cpp
 }
 
