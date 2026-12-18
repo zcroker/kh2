@@ -402,7 +402,7 @@ void dk__COMMAND_DRAW__COMMAND_DRAW(u8* p) {
     d->field_2a9 = 0;
     d->field_2ac = 1.0f;
     *(u32*)&d->field_2b0 = 0;
-    d->field_2b4 = 1.0f;
+    d->scale = 1.0f;
 }
 } // n0013b088
 
@@ -505,7 +505,7 @@ void dk__COMMAND_DRAW__setup(void* p) {
 namespace n0013b298 {
 f32 mul_float692_688(u32 a0) asm("mul_float692_688");
 f32 mul_float692_688(u32 a0) {
-    return ((DkCommandDraw*)a0)->field_2b4 * ((DkCommandDraw*)a0)->field_2b0;
+    return ((DkCommandDraw*)a0)->scale * ((DkCommandDraw*)a0)->field_2b0;
 }
 } // n0013b298
 
@@ -513,7 +513,7 @@ f32 mul_float692_688(u32 a0) {
 namespace n0013b2a8 {
 f32 mul_float684_692(u32 a0) asm("mul_float684_692");
 f32 mul_float684_692(u32 a0) {                     
-    return ((DkCommandDraw*)a0)->field_2b4 * ((DkCommandDraw*)a0)->field_2ac;
+    return ((DkCommandDraw*)a0)->scale * ((DkCommandDraw*)a0)->field_2ac;
 }
 } // n0013b2a8
 
@@ -521,7 +521,7 @@ f32 mul_float684_692(u32 a0) {
 namespace n0013b2b8 {
 extern u32 dk_command_draw_instance asm("dk_command_draw_instance");
 void command_draw_global_set_f2b4(f32 a0,u32 a1,u32 a2,u32 a3) asm("command_draw_global_set_f2b4");
-void command_draw_global_set_f2b4(f32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; ((DkCommandDraw*)dk_command_draw_instance)->field_2b4 = a0; }
+void command_draw_global_set_f2b4(f32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; ((DkCommandDraw*)dk_command_draw_instance)->scale = a0; }
 } // n0013b2b8
 
 // 0013b2c8 (never written before)

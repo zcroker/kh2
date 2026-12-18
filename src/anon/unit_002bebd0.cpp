@@ -35,8 +35,8 @@ void worldmap__ActionShip__control(void*, u8* o) {
 // ---- 002bec38 from src/anon/batch_w23.cpp
 namespace n002bec38 {
 void kn__MotionPrototype0__calcLimitValue(void*, void*, f32, f32) asm("kn__MotionPrototype0__calcLimitValue");
-void* func_002bec38(void* a, void*, u8* c) asm("func_002bec38");
-void* func_002bec38(void* a, void*, u8* c) {
+void* worldmap__ActionShip__calc_movement(void* a, void*, u8* c) asm("worldmap__ActionShip__calc_movement");
+void* worldmap__ActionShip__calc_movement(void* a, void*, u8* c) {
     WmMotionLimitParam* t = (WmMotionLimitParam*)((YsPartyObj*)c)->param;
     kn__MotionPrototype0__calcLimitValue(a, c, t->limit_min, t->limit_max);
     return a;

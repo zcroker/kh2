@@ -2119,7 +2119,7 @@ u8* func_002dc7c8(void*) asm("func_002dc7c8");
 /*TARGET 002dc808*/
 f32 func_002dc808(u8* p) asm("func_002dc808");
 f32 func_002dc808(u8* p) {
-    if (((TiMgJump*)p)->field_8070) return ((TiMgJumpConfig*)func_002dc7c8(p))->field_b4;
+    if (((TiMgJump*)p)->use_alt_config) return ((TiMgJumpConfig*)func_002dc7c8(p))->field_b4;
     return ((TiMgJumpConfig*)func_002dc7c8(p))->field_0;
 }
 }  // namespace n002dc808

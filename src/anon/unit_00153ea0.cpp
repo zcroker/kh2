@@ -171,7 +171,7 @@ namespace src2 {
 void dk__FACE__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e) asm("dk__FACE__create");
 void dk__FACE__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e)
 {
-    ((DkFace*)p)->field_340 = b;
+    ((DkFace*)p)->image_count = b;
     u32 v = 0;
     if (func_001541d8(p, &v, c) == 1) {
         dk__Sprite__create(p, a, v, p + 416, state_index_0_1_2(p, d, e), e);
@@ -187,7 +187,7 @@ namespace src2 {
 void dk__FACE__createSummon(u8* p, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1) asm("dk__FACE__createSummon");
 void dk__FACE__createSummon(u8* p, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1)
 {
-    ((DkFace*)p)->field_340 = 0;
+    ((DkFace*)p)->image_count = 0;
     u8* q = p + 416;
     YI__IMAGE__Init(q, a3);
     if (func_0013a9d0()) YI__IMAGE__ClutGray(q, 1.0f);
@@ -213,7 +213,7 @@ void dk_face_calc_image_buffer_addrs(u8* p, s32* a, s32* b) asm("dk_face_calc_im
 void dk_face_calc_image_buffer_addrs(u8* p, s32* a, s32* b) {
     *a = 0;
     *b = 0;
-    for (s32 i = 0; i < ((DkFace*)p)->field_340; i++) {
+    for (s32 i = 0; i < ((DkFace*)p)->image_count; i++) {
         *a += D_0034a7d8[i];
         *b += D_0034a7e8[i];
     }
@@ -387,8 +387,8 @@ u32 dk__GAUGE_ENEMY__setHP(u32 a0, u32 a1, u32 a2) {
     u32 s0 = a0;
     ((DkGaugeEnemy*)s0)->hp = a1;
     u32 s1 = a1;
-    ((DkGaugeEnemy*)s0)->field_3cc8 = a1;
-    ((DkGaugeEnemy*)s0)->field_3ccc = a1;
+    ((DkGaugeEnemy*)s0)->disp_hp = a1;
+    ((DkGaugeEnemy*)s0)->last_hp = a1;
 
     dk__GAUGE_ENEMY__start(s0);
     dk__GAUGE_ENEMY__cure(s0, s1);
@@ -412,7 +412,7 @@ void gauge_enemy_reset_bar_visibility(u8* p)
         for (s32 j = 0; j < 2; j++) func_00139598(q + 2496 + j * 408);
         q += 816;
     } while ((s32)q < (s32)end);
-    for (s32 i = 0; i < ((DkGaugeEnemy*)p)->field_3cd0; i++)
+    for (s32 i = 0; i < ((DkGaugeEnemy*)p)->bar_count; i++)
         if (i < 16) func_001395a8(p + 2496 + i * 816);
 }
 }
@@ -528,7 +528,7 @@ void func_001395a8(void*) asm("func_001395a8");
 namespace src9 {
 void gauge_enemy_show_bars(u8* p, s32 n) asm("gauge_enemy_show_bars");
 void gauge_enemy_show_bars(u8* p, s32 n) {
-    if (((DkGaugeEnemy*)p)->field_3cd0) {
+    if (((DkGaugeEnemy*)p)->bar_count) {
         for (s32 i = 0; i < n; i++) {
             if (i < 16) func_001395a8(p + 2904 + i * 816);
         }
@@ -550,7 +550,7 @@ u32 dk__GAUGE_ENEMY__getBarIndex(u32 a0) {
 namespace src6 {
 u32 dk__GAUGE_ENEMY__getDispBarIndex(u32 a0) asm("dk__GAUGE_ENEMY__getDispBarIndex");
 u32 dk__GAUGE_ENEMY__getDispBarIndex(u32 a0) {
-    u32 v0 = ((DkGaugeEnemy*)a0)->field_3cc8;
+    u32 v0 = ((DkGaugeEnemy*)a0)->disp_hp;
     v0 = (u32)((s32)v0 + (-1));
     return (u32)((s32)v0 / (s32)200);
 }
@@ -600,22 +600,22 @@ void dk__GAUGE_ENEMY__initBars(DkGaugeEnemy* p)
 {
     dk__Obj2D__localShowGroup(6);
     s32 c = p->max_hp;
-    p->field_3cd0 = (c - 1) / 200;
-    p->field_3cd4 = c - p->field_3cd0 * 200;
+    p->bar_count = (c - 1) / 200;
+    p->top_bar_hp = c - p->bar_count * 200;
     s32 a = dk__GAUGE_ENEMY__getBarIndex(p);
-    p->field_3cdc = p->hp - a * 200;
+    p->cur_bar_hp = p->hp - a * 200;
     s32 b = dk__GAUGE_ENEMY__getDispBarIndex(p);
-    p->field_3cd8 = p->field_3cc8 - b * 200;
-    if (p->field_3cdc > p->field_3cd4) p->field_3cd4 = 200;
-    if (p->field_3cd0 != a) p->field_3cd4 = 200;
-    if (b != a) p->field_3cd8 = 200;
-    p->field_3ce1 = 0;
-    if (a == p->field_3cd0 && a != 0) p->field_3ce1 = 1;
-    if (!p->field_3ce1) func_00139598((u8*)p + 456);
+    p->disp_bar_hp = p->disp_hp - b * 200;
+    if (p->cur_bar_hp > p->top_bar_hp) p->top_bar_hp = 200;
+    if (p->bar_count != a) p->top_bar_hp = 200;
+    if (b != a) p->disp_bar_hp = 200;
+    p->on_last_bar = 0;
+    if (a == p->bar_count && a != 0) p->on_last_bar = 1;
+    if (!p->on_last_bar) func_00139598((u8*)p + 456);
     gauge_enemy_reset_bar_visibility(p);
-    dk__GAUGE_ENEMY__updateHP(p, p->field_3cd4, 2);
-    dk__GAUGE_ENEMY__updateHP(p, p->field_3cd8, 4);
-    dk__GAUGE_ENEMY__updateHP(p, p->field_3cdc, 5);
+    dk__GAUGE_ENEMY__updateHP(p, p->top_bar_hp, 2);
+    dk__GAUGE_ENEMY__updateHP(p, p->disp_bar_hp, 4);
+    dk__GAUGE_ENEMY__updateHP(p, p->cur_bar_hp, 5);
     gauge_enemy_show_bars(p, b);
 }
 }
@@ -717,8 +717,8 @@ void dk__GAUGE_ENEMY__cure(u8* p, s32 n) {
     s32 m = ((DkGaugeEnemy*)p)->max_hp;
     if (m < n) n = m;
     ((DkGaugeEnemy*)p)->hp = n;
-    ((DkGaugeEnemy*)p)->field_3ccc = n;
-    ((DkGaugeEnemy*)p)->field_3cc8 = n;
+    ((DkGaugeEnemy*)p)->last_hp = n;
+    ((DkGaugeEnemy*)p)->disp_hp = n;
     s32 k = (n - 1) / 200;
     for (s32 i = 0; i < k; i++) func_00138c10(p + 2904 + i * 816, 44);
 }
@@ -742,8 +742,8 @@ void dk__GAUGE_ENEMY__damage(u8* p, s32 n) {
     if (n < 0) n = 0;
     DkGaugeEnemy* s = (DkGaugeEnemy*)p;
     s->hp = n;
-    s->field_3cc8 = s->field_3ccc;
-    s->field_3ccc = n;
+    s->disp_hp = s->last_hp;
+    s->last_hp = n;
     func_00138c10(p + 1680, 41);
     s32 a = dk__GAUGE_ENEMY__getBarIndex(p);
     s32 cnt = dk__GAUGE_ENEMY__getDispBarIndex(p);
@@ -2318,7 +2318,7 @@ namespace src38 {
 namespace src38 {
 u32 gauge_player_mode_entered_4(u8 *a0) asm("gauge_player_mode_entered_4");
 u32 gauge_player_mode_entered_4(u8 *a0) {
-    u32 t4 = ((DkGaugePlayer *)a0)->field_3cf0;
+    u32 t4 = ((DkGaugePlayer *)a0)->state;
     u32 v0 = 0;
     if (t4 != 4) {
         u32 p15 = (u32)((DkGaugePlayer *)a0)->owner;
@@ -2336,7 +2336,7 @@ u32 gauge_player_mode_entered_4(u8 *a0) {
 namespace src6 {
 u32 gauge_player_mode_left_4(u8* a0) asm("gauge_player_mode_left_4");
 u32 gauge_player_mode_left_4(u8* a0) {
-    u32 t4 = ((DkGaugePlayer*)a0)->field_3cf0;
+    u32 t4 = ((DkGaugePlayer*)a0)->state;
     u32 v0 = 0;
     if (t4 == 4) {
         u32 p15 = (u32)((DkGaugePlayer*)a0)->owner;
@@ -2354,7 +2354,7 @@ u32 gauge_player_mode_left_4(u8* a0) {
 namespace src6 {
 u32 gauge_player_mode_entered_3(u8* a0) asm("gauge_player_mode_entered_3");
 u32 gauge_player_mode_entered_3(u8* a0) {
-    u32 t4 = ((DkGaugePlayer*)a0)->field_3cf0;
+    u32 t4 = ((DkGaugePlayer*)a0)->state;
     u32 v0 = 0;
     if (t4 != 3) {
         u32 p15 = (u32)((DkGaugePlayer*)a0)->owner;
@@ -2372,7 +2372,7 @@ u32 gauge_player_mode_entered_3(u8* a0) {
 namespace src6 {
 u32 gauge_player_mode_left_3(u8* a0) asm("gauge_player_mode_left_3");
 u32 gauge_player_mode_left_3(u8* a0) {
-    u32 t4 = ((DkGaugePlayer*)a0)->field_3cf0;
+    u32 t4 = ((DkGaugePlayer*)a0)->state;
     u32 v0 = 0;
     if (t4 == 3) {
         u32 p15 = (u32)((DkGaugePlayer*)a0)->owner;

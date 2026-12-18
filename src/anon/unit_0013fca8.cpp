@@ -346,7 +346,7 @@ void dk__ObjCamera__updateObjective(u8* self)
     f32 dt = dk_vsync_func_frame_time;
     if (((VFn)o->vt[16])(o)) r = dk__ObjCamera__objective_control(self, g, dt);
     r = dk__ObjCamera__checkHomeRequest(self, r);
-    if (!r && ((ObjCamData*)self)->field_3a == 1) dk__ObjCamera__auto_camera(self, g, dt);
+    if (!r && ((ObjCamData*)self)->auto_camera == 1) dk__ObjCamera__auto_camera(self, g, dt);
     dk__ObjCamera__setTargetFromObj(self);
     dk__ObjCamera__calcEyeTarget(self, ((ObjCamData*)self)->field_80, r);
     func_0013fca8(self);

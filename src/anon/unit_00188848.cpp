@@ -689,7 +689,7 @@ void func_00189740(Cmd* cmd, Ctx* ctx)
         m.o = obj;
         m.a = cmd->a;
         m.b = cmd->b;
-        if (ANM(obj)->field_484) func_0016cce8(ANM(obj)->field_484, 17, &m, 3, 0);
+        if (ANM(obj)->msg_target) func_0016cce8(ANM(obj)->msg_target, 17, &m, 3, 0);
         func_001b5970(&m, 3);
         break;
     }

@@ -63,7 +63,7 @@ void YS__CONTINUE__Load();
 
 void area_start_thread(void*);
 
-void func_001050b8();
+void AREA__ClearMapJumpExec();
 
 u32 TASK__kill(...);
 
@@ -976,7 +976,7 @@ void ys_trap_player_detach(u32);
 
 extern u32 D_0034e94c;
 
-void func_00179f58(u32);
+void YS__PLAYER__reraise_attach(u32);
 
 void YS__PLAYER__set_command_phase(u32, u32);
 

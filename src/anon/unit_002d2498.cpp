@@ -1366,7 +1366,7 @@ void func_002d42d0(u8* o)
     v.x += w.x;
     d += v;
     t = m->angle;
-    t += m->field_b58 * dk_vsync_func_frame_time;
+    t += m->angle_speed * dk_vsync_func_frame_time;
     m->angle = angle_wrap_pi_b(t);
     f32 c = cos_(m->angle);
     V u(c, sin_(m->angle), 0.0f, 0.0f);

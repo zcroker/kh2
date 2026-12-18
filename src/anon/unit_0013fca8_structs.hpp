@@ -28,7 +28,7 @@ struct ObjCamData {
     f32 field_34;               // 0x34 set from field_e0 by dk__ObjCamera__setDefaultFovRoll
     u8 field_38;                // 0x38 set by func_00140f10, consumed by func_00140f30
     u8 home_request;            // 0x39 set by setHome, consumed by dk__ObjCamera__checkHomeRequest
-    u8 field_3a;                // 0x3a auto camera enabled when 1
+    u8 auto_camera;                // 0x3a auto camera enabled when 1
     u8 field_3b;                // 0x3b cleared by dk__ObjCamera__clearState and reset
     u32 preset;                 // 0x3c row index into the D_004573f8 table (6 floats per row)
     u32 mode;                   // 0x40 selects the update routine in dk__ObjCamera__update
@@ -60,7 +60,7 @@ U13FCA8_CHECK(ObjCamData, field_34, 0x34);
 U13FCA8_CHECK(ObjCamData, field_38, 0x38);
 U13FCA8_CHECK(ObjCamData, field_3b, 0x3b);
 U13FCA8_CHECK(ObjCamData, home_request, 0x39);
-U13FCA8_CHECK(ObjCamData, field_3a, 0x3a);
+U13FCA8_CHECK(ObjCamData, auto_camera, 0x3a);
 U13FCA8_CHECK(ObjCamData, preset, 0x3c);
 U13FCA8_CHECK(ObjCamData, mode, 0x40);
 U13FCA8_CHECK(ObjCamData, target, 0x44);

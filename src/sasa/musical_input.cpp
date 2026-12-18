@@ -62,7 +62,7 @@ struct W1636Group {
     W1636Rect r1;       // 0x140
     W1636Rect r2;       // 0x240
     struct W1636Score* owner; // 0x340, position source
-    s32 field_344;      // 0x344, 1 = r1/r2 are set up and drawn
+    s32 rings_active;      // 0x344, 1 = r1/r2 are set up and drawn
     u8 pad348[8];
     void setZ2(u32 z);
     void setRot(f32 a);
@@ -87,7 +87,7 @@ W1636_CHECK(W1636Spr, parent, 0x18c);
 W1636_CHECK(W1636Spr, field_198, 0x198);
 W1636_CHECK(W1636Group, r1, 0x140);
 W1636_CHECK(W1636Group, owner, 0x340);
-W1636_CHECK(W1636Group, field_344, 0x344);
+W1636_CHECK(W1636Group, rings_active, 0x344);
 W1636_CHECK(W1636Score, bar, 0x1b8);
 W1636_CHECK(W1636Score, grp, 0x690);
 W1636_CHECK(W1636Score, face, 0x13d0);
@@ -234,7 +234,7 @@ done:
 
 void sa__CIRCLE_MASK_INPUT__create(W1636Group* p, s32 a1, s32 a2, s32 a3) {
     c_create(p, a1, a3);
-    p->field_344 = a2;
+    p->rings_active = a2;
     c_ftGsPrim(&p->r0, 4);
     c_setRot(&p->r0, 0.0f);
     c_ftGsTest(&p->r0, 0x32001);
@@ -263,7 +263,7 @@ void func_0022a200(u8* a0) {
         s32 X = ox + x;
         s32 Y = oy + y;
         func_0014b1e0(&g->r0, X, Y);
-        if (g->field_344 == 1) {
+        if (g->rings_active == 1) {
             u16 rx, ry;
             dk__RectParamBase__getXY(&g->r1, &rx, &ry);
             func_0014b1e0(&g->r1, rx + X, ry + Y);
@@ -272,7 +272,7 @@ void func_0022a200(u8* a0) {
         }
     }
     dk__Ft4__drawPacket(&g->r0);
-    if (g->field_344 == 1) {
+    if (g->rings_active == 1) {
         dk__Rect__drawPacket(&g->r1);
         dk__Rect__drawPacket(&g->r2);
     }

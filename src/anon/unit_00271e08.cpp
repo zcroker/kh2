@@ -1463,7 +1463,7 @@ void obj_11320_ctor(void*) asm("obj_11320_ctor");
 u8* NewArr(u32, void*) asm("_Znaj");
 s32 isMonochrome(void) asm("_ZN2dk10Monochrome12isMonochromeEv");
 s8 dk__Monochrome__setType(s32) asm("dk__Monochrome__setType");
-s32 func_002535c0(void) asm("func_002535c0");
+s32 Tz__CampMenu__GetJmStartMenu(void) asm("Tz__CampMenu__GetJmStartMenu");
 s8 Tz__Jiminy__AreaWorld2JmWorld(u32) asm("Tz__Jiminy__AreaWorld2JmWorld");
 void Tz__JmInfo__Init(void*) asm("Tz__JmInfo__Init");
 void Tz__MenuBasic__StartFade(void (*)(void)) asm("Tz__MenuBasic__StartFade");
@@ -1555,7 +1555,7 @@ void func_00273fa0(void) {
     D_0035f228 = -1;
     if (isMonochrome()) D_0035f228 = dk__Monochrome__setType(0);
     D_0035f3d4 = 30045;
-    sel = func_002535c0();
+    sel = Tz__CampMenu__GetJmStartMenu();
     if (sel < 0) sel = 0;
     jiminy_menu_info[2] = sel == 2;
     if (sel != 2) {

@@ -174,7 +174,7 @@ void func_00170320(s32);
 void func_00104cc0(TASK* task);
 void area_start_thread(AREA* a);
 void AREA__Exit(void);
-void func_001050b8(void);
+void AREA__ClearMapJumpExec(void);
 void AREA__setCurrent(AREA* a);
 s32 area_is_skip_area(AREA* a, Jumper* j);
 void AREA__CreateAllocator(u32 size, u32 a1);
@@ -338,7 +338,7 @@ void AREA::MapJumpTask(TASK* t) {
         D_0032bb10.world = 0xff;
     }
     area_start_thread(&D_0032baf0);
-    func_001050b8();
+    AREA__ClearMapJumpExec();
     TASK__kill(t);
 }
 
@@ -368,7 +368,7 @@ void AREA__MapJump(const AREA* pos, u32 id, u32 mode, u8 flag, u32 snd) {
     D_0032baf0 = *pos;
 }
 
-void func_001050b8(void) {
+void AREA__ClearMapJumpExec(void) {
     area_map_jump_exec = 0;
 }
 

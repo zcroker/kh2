@@ -550,8 +550,8 @@ u32 sa__MUSICAL_CLEAR__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00321de8 (was src/anon/auto80_199_queue.cpp)
 namespace n00321de8 {
 /*TARGET 00321de8*/
-void func_00321de8(u32 self) asm("_Z13func_00321de8j");
-void func_00321de8(u32 self) {
+void sa__MUSICAL_GAUGE4__dtor(u32 self) asm("_Z24sa__MUSICAL_GAUGE4__dtorj");
+void sa__MUSICAL_GAUGE4__dtor(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_0035e028();
 
@@ -575,8 +575,8 @@ void func_00321de8(u32 self) {
 // 00321e60 (was src/anon/auto80_199_queue.cpp)
 namespace n00321e60 {
 /*TARGET 00321e60*/
-void func_00321e60(u32 self) asm("_Z13func_00321e60j");
-void func_00321e60(u32 self) {
+void sa__MUSICAL_GAUGE4__dtor_delete(u32 self) asm("_Z31sa__MUSICAL_GAUGE4__dtor_deletej");
+void sa__MUSICAL_GAUGE4__dtor_delete(u32 self) {
     u32 s18 = self;
     ((VObj321*)s18)->vt = addr_D_0035e028();
 

@@ -209,9 +209,9 @@ void summon_begin(YsSumObj* o, s32 id)
     save_data.summon_id = v;
     summon_mode = 2;
     if (id != 89) {
-        if (id == 306) save_data.field_3527 = 1;
+        if (id == 306) save_data.summon_form = 1;
     } else {
-        save_data.field_3527 = YS__SUMMON__pick_random_genie_form();
+        save_data.summon_form = YS__SUMMON__pick_random_genie_form();
     }
     *(u32*)&o->flags_108 |= 0x104;
     TASK* t = TASK_MANAGER__create_thread(D_00351214, 0, 3, (void*)func_001c83f8, 0x2000);
@@ -417,13 +417,13 @@ u8 SUMMON::IsTinkExist()
 {
     u8 r = 0;
     u32 id = YS__SUMMON_TABLE__find_index(306);
-    if (SUMMON_GetMode() && save_data.summon_id == id) r = save_data.field_3527 != 0;
+    if (SUMMON_GetMode() && save_data.summon_id == id) r = save_data.summon_form != 0;
     return r;
 }
 
 void SUMMON::LeaveTink()
 {
-    save_data.field_3527 = 0;
+    save_data.summon_form = 0;
 }
 
 s32 SUMMON::MakeGenieFormList(char* list)
@@ -458,12 +458,12 @@ u32 YS__SUMMON__get_tink_msg(u32 i)
 
 u32 YS__SUMMON__get_current_tink_msg(void)
 {
-    return YS__SUMMON__get_tink_msg(save_data.field_3527);
+    return YS__SUMMON__get_tink_msg(save_data.summon_form);
 }
 
 void YS__SUMMON__set_tink_id(u32 v)
 {
-    save_data.field_3527 = v;
+    save_data.summon_form = v;
 }
 
 void YS__SUMMON__Stop(void)

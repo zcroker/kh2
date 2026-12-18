@@ -166,10 +166,10 @@ u32 pause_get_bg_layout(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00258af0 (was src/tozawa/cmenu_pause.cpp)
 namespace Tz { // method 00258af0
-extern u32 D_0035f068 asm("D_0035f068");
+extern s16 D_0035f06e asm("D_0035f06e");  // pause next-menu id (u16 at D_0035f068 + 6)
 /*TARGET 00258af0*/
 void Pause::SetNextMenu(s32 nextMenu) {
-    *(u16*)((u32)&D_0035f068 + 6) = (u16)nextMenu;  // left raw: the struct form adds an instruction
+    D_0035f06e = (u16)nextMenu;
 }
 }  // Tz
 
@@ -206,10 +206,10 @@ void Pause::StartFade(void (*cb)()) {
     u32 s1 = (u32)cb;
     func_00139d78((u32)D_0035f088);
     CreateFadeObject((u32)D_0035f088, 30036, 0, 0, D_0035f078, 5, 1, 0);
-    u32 t6 = (u32)D_0035f088 + 24;  // the sprite's YI::SEQUENCE; left raw: field forms fold the +24
-    u32 t7 = *(u32*)(t6 + 184);
+    YiSequence* seq = &((DkSprite*)D_0035f088)->seq;  // the union member form (flags.w) costs 2 instructions
+    u32 t7 = *(u32*)&seq->flags;
     t7 |= 8u;
-    *(u32*)(t6 + 184) = t7;
+    *(u32*)&seq->flags = t7;
     ((DkSprite*)D_0035f088)->field_195 = 1;
     D_0035f08c = s1;
 }

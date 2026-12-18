@@ -172,7 +172,7 @@ void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_001c9608(void* self, u8* o) asm("func_001c9608");
 void func_001c9608(void* self, u8* o) {
     V9608 v;
-    v = *(V9608*)((YsPartyObj*)o)->field_860;
+    v = *(V9608*)((YsPartyObj*)o)->jump_vel;
     v.y = 0.0f;
     v.w = v.normalize();
     YS__OBJ__prepare_jump(o, v);

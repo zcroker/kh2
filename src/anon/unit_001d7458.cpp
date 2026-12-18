@@ -1267,7 +1267,7 @@ void YS__MISSION__SetGauge(u32 a0, f32 a1) {
     }
 
     u32 v0 = func_001bbcb0();
-    u32 t7 = ((YsMission*)v0)->field_528;
+    u32 t7 = ((YsMission*)v0)->mission_flags;
     if (t7 != 0) {
         return;
     }

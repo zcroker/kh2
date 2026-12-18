@@ -47,7 +47,7 @@ void dk__WM_LANDING__select(u8* a0) {
             func_002cac40(2);
             ((WmLanding*)a0)->exit_kind = 1;
             ((WmLanding*)a0)->field_18 |= 2;
-            *(W254S10*)((WmLanding*)a0)->exit_obj = *(W254S10*)wlds_find(((WmLanding*)a0)->field_202c);
+            *(W254S10*)((WmLanding*)a0)->exit_obj = *(W254S10*)wlds_find(((WmLanding*)a0)->story_kind);
             func_002c3da0(a0);
             func_002c8648();
         } else {
@@ -160,7 +160,7 @@ void dk__WM_LANDING__update(u8* p)
         VCALL5_e58(p);
         return;
     }
-    dk__WM_LANDING_INFO__start(((WmLanding*)p)->field_202c);
+    dk__WM_LANDING_INFO__start(((WmLanding*)p)->story_kind);
     if (func_0023f0c0_3e58(lay) != func_002c3240(p, 2)) return;
     if (func_002c5120(p)) dk__WM_LANDING__selectList(p);
     else dk__WM_LANDING__select(p);

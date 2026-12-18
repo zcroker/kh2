@@ -31,8 +31,8 @@ struct YsPlayerObj : YsObj {
     s32 field_b4c;              // 0xb4c
     s32 kind;                   // 0xb50 constructor argument
     void* barrier_effect;       // 0xb54 effect made by exec_barrier_effect
-    s32 field_b58;              // 0xb58
-    f32 field_b5c;              // 0xb5c timer
+    s32 applied_barrier_id;              // 0xb58
+    f32 barrier_timer;              // 0xb5c timer
     u32 lkdash_effect;          // 0xb60 effect made by exec_lkdash_effect
     u8 command_phase;           // 0xb64 set_command_phase
     u8 pad_0xb65[0x3];
@@ -43,7 +43,7 @@ YS_CHECK_OFFSET(YsPlayerObj, field_b28, 0xb28);
 YS_CHECK_OFFSET(YsPlayerObj, field_b38, 0xb38);
 YS_CHECK_OFFSET(YsPlayerObj, command, 0xb44);
 YS_CHECK_OFFSET(YsPlayerObj, kind, 0xb50);
-YS_CHECK_OFFSET(YsPlayerObj, field_b5c, 0xb5c);
+YS_CHECK_OFFSET(YsPlayerObj, barrier_timer, 0xb5c);
 YS_CHECK_OFFSET(YsPlayerObj, lkdash_effect, 0xb60);
 YS_CHECK_OFFSET(YsPlayerObj, command_phase, 0xb64);
 

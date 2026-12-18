@@ -418,6 +418,6 @@ void gauge_player_update_body(u8* p) {
     } else {
         dk__GAUGE_PLAYER__updateDrive(p);
     }
-    ((DkGaugePlayer*)p)->field_3cf0 = DKG_SHEET(((DkGaugeParty*)p)->owner)->drive_form;
+    ((DkGaugePlayer*)p)->state = DKG_SHEET(((DkGaugeParty*)p)->owner)->drive_form;
 }
 }  // namespace g9

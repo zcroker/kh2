@@ -1031,10 +1031,10 @@ namespace n00146e70 {
 void dk_octdrawfile_set_sky_object(u32 a0, u32 a1, u32 a2) asm("_Z29dk_octdrawfile_set_sky_objectjjj");
 void dk_octdrawfile_set_sky_object(u32 a0, u32 a1, u32 a2) {
     if (a2 == 0u) {
-        ((DkOctDrawFile*)a0)->field_5370 = (DkOctDrawObj*)a1;
+        ((DkOctDrawFile*)a0)->sky_obj = (DkOctDrawObj*)a1;
         return;
     }
-    ((DkOctDrawFile*)a0)->field_5374 = (DkOctDrawObj*)a1;
+    ((DkOctDrawFile*)a0)->sky_obj_alt = (DkOctDrawObj*)a1;
 }
 }  // namespace n00146e70
 

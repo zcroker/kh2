@@ -482,7 +482,7 @@ void YS__LEVELUP__Check(void* o, U2_Grow* g, U2_GrowOwn* own) {
 namespace n001b72c0 {
 struct Buf1b72 { u8 b[80]; };
 void func_001b74b8(Buf1b72*) asm("func_001b74b8");
-void func_001b7508(Buf1b72*, s32, s32) asm("func_001b7508");
+void YS__LEVELUP__INFO__add_message_if_positive(Buf1b72*, s32, s32) asm("YS__LEVELUP__INFO__add_message_if_positive");
 s32 YS__LEVELUP__get_ap(u8*, u32) asm("YS__LEVELUP__get_ap");
 // compute_avg_state
 void YS__ITEM__Get(u16, u32, s32) asm("YS__ITEM__Get");
@@ -496,12 +496,12 @@ void YS__LEVELUP__exec(u8* p, u32 b, u32 c, s32 idx)
 {
     Buf1b72 s;
     func_001b74b8(&s);
-    func_001b7508(&s, p[4] - p[-12], 0x8ade);
-    func_001b7508(&s, p[5] - p[-11], 0x8adf);
-    func_001b7508(&s, p[6] - p[-10], 0x8ae0);
+    YS__LEVELUP__INFO__add_message_if_positive(&s, p[4] - p[-12], 0x8ade);
+    YS__LEVELUP__INFO__add_message_if_positive(&s, p[5] - p[-11], 0x8adf);
+    YS__LEVELUP__INFO__add_message_if_positive(&s, p[6] - p[-10], 0x8ae0);
     s32 d = YS__LEVELUP__get_ap(p, b);  // compute_avg_state
     d -= YS__LEVELUP__get_ap(p - 16, b);  // compute_avg_state
-    func_001b7508(&s, d, 0x8ae1);
+    YS__LEVELUP__INFO__add_message_if_positive(&s, d, 0x8ae1);
     u16 id = ((YsLvupRec*)p)->item[idx];
     if (id) {
         YS__ITEM__Get(id, b, 0);
@@ -592,8 +592,8 @@ u32 func_001b74c8(u32 a0, u32 a1) {
 namespace n001b7508 {
 u32 func_001b74c8(u32 a0, u32 a1) asm("_Z13func_001b74c8jj");
 /*TARGET 001b7508*/
-void func_001b7508(u32 a0, s32 a1, u32 a2) asm("_Z13func_001b7508jij");
-void func_001b7508(u32 a0, s32 a1, u32 a2) {
+void YS__LEVELUP__INFO__add_message_if_positive(u32 a0, s32 a1, u32 a2) asm("_Z42YS__LEVELUP__INFO__add_message_if_positivejij");
+void YS__LEVELUP__INFO__add_message_if_positive(u32 a0, s32 a1, u32 a2) {
     if (a1 > 0) {
         func_001b74c8(a0, a2);
     }

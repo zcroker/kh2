@@ -527,7 +527,7 @@ s32 Tz__CmEquip__isApFull(void) {
         W279Slot x = *p++;
         if (x.b.id && (x.raw >> 15)) sum += YS__ITEM_TABLE__Get(x.b.id)[7];
     }
-    u16 cap = ((CmPartyInfo27*)party_get_sheet(cm_top_party_info, who))->field_18e;
+    u16 cap = ((CmPartyInfo27*)party_get_sheet(cm_top_party_info, who))->ap_max;
     s32 a;
     if (sel) a = YS__ITEM_TABLE__get_param(YS__ITEM_TABLE__Get(sel))[7];
     else a = 0;

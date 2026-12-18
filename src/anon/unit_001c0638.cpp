@@ -43,7 +43,7 @@ void YS__SHEET__add_hp(void*, s32, s32, s32) asm("YS__SHEET__add_hp");
 void YS__SHEET__add_mp(void*, s32, s32) asm("YS__SHEET__add_mp");
 void YS__SHEET__add_drive(void*, s32) asm("YS__SHEET__add_drive");
 void YS__PARTRAM__set_item_max(void*, s32) asm("YS__PARTRAM__set_item_max");
-void func_001b7508(void*, s32, s32) asm("func_001b7508");
+void YS__LEVELUP__INFO__add_message_if_positive(void*, s32, s32) asm("YS__LEVELUP__INFO__add_message_if_positive");
 void YS__ITEM__Get(s32, s32, s32) asm("YS__ITEM__Get");
 void func_001b7538(void*, s32) asm("func_001b7538");
 void YS__LEVELUP__ShowEffect(s32) asm("YS__LEVELUP__ShowEffect");
@@ -82,12 +82,12 @@ void YS__BONUSLEVEL__up(u8* p, Obj1c0* o) {
         o->f580->f17 += p[6];
         o->f580->f16 += p[7];
     }
-    func_001b7508(buf, a, 0x8ae2);
-    func_001b7508(buf, b, 0x8ae3);
-    func_001b7508(buf, p[4], 0x8ae4);
-    func_001b7508(buf, p[5], 0x8ae5);
-    func_001b7508(buf, p[6], 0x8ae6);
-    func_001b7508(buf, p[7], 0x8ae7);
+    YS__LEVELUP__INFO__add_message_if_positive(buf, a, 0x8ae2);
+    YS__LEVELUP__INFO__add_message_if_positive(buf, b, 0x8ae3);
+    YS__LEVELUP__INFO__add_message_if_positive(buf, p[4], 0x8ae4);
+    YS__LEVELUP__INFO__add_message_if_positive(buf, p[5], 0x8ae5);
+    YS__LEVELUP__INFO__add_message_if_positive(buf, p[6], 0x8ae6);
+    YS__LEVELUP__INFO__add_message_if_positive(buf, p[7], 0x8ae7);
     u8* q = p;
     s32 i = 1;
     do {

@@ -405,7 +405,7 @@ struct YsObj {
     f32 prev_pos[4];                // 0x840
     u8 field_850[0x10];             // 0x850
     union {
-        f32 field_860[4];           // 0x860 vector (jump direction source in YS::ACTION_LKDASH)
+        f32 jump_vel[4];           // 0x860 vector (jump direction source in YS::ACTION_LKDASH)
         u8 field_860_bytes[0x20];
     };
     f32 move_request[4];            // 0x880
@@ -498,7 +498,7 @@ YS_OBJ_CHECK(YsObj, unit_arg, 0x81c);
 YS_OBJ_CHECK(YsObj, clsn_828, 0x828);
 YS_OBJ_CHECK(YsObj, fade_82c, 0x82c);
 YS_OBJ_CHECK(YsObj, prev_pos, 0x840);
-YS_OBJ_CHECK(YsObj, field_860, 0x860);
+YS_OBJ_CHECK(YsObj, jump_vel, 0x860);
 YS_OBJ_CHECK(YsObj, field_8b0, 0x8b0);
 YS_OBJ_CHECK(YsObj, fade_8c0, 0x8c0);
 YS_OBJ_CHECK(YsObj, coll_data, 0x8d8);

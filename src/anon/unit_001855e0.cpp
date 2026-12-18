@@ -185,7 +185,7 @@ void YS__WEAPON__force_destroy(void* p) {
 namespace r7 {
 typedef void (*VFn4)(void*, u32, u32, void*);
 
-void func_00185a68(u8* p, u32 a, u32 b) {
+void YS__WEAPON__create_attack_obj(u8* p, u32 a, u32 b) {
     void* o = ((YsWeapon*)p)->owner;
     (*(VFn4*)((*(u8**)o) + 80))(o, a, b, p);
 }
@@ -195,7 +195,7 @@ void func_00185a68(u8* p, u32 a, u32 b) {
 namespace r8 {
 
 // Virtual call: (*(p+0x9f4))->vfunc[19]().
-void func_00185a98(u8* p) {
+void YS__WEAPON__attack_combo_start(u8* p) {
     void** o = (void**)((YsWeapon*)p)->owner;
     ((void (*)(void*))((void**)*o)[19])(o);
 }

@@ -27,7 +27,7 @@ struct TiMgJumpConfig {
     f32 field_a8;           // 0xa8, camera angle start
     f32 freeze_time;        // 0xac, copied into a gimmick object's timer by MGJumpGimObj::freeze
     u8 pad_0xb0[0x4];
-    f32 field_b4;           // 0xb4, used instead of field_0 when TiMgJump::field_8070 is set
+    f32 field_b4;           // 0xb4, used instead of field_0 when TiMgJump::use_alt_config is set
     f32 field_b8;           // 0xb8, stored to K::f92 when the flag is set
     f32 field_bc;           // 0xbc
     f32 field_c0;           // 0xc0
@@ -84,7 +84,7 @@ struct TiMgJump {
     f32 field_8068;         // 0x8068
     u8 field_806c;          // 0x806c
     u8 pad_0x806d[0x3];
-    s32 field_8070;         // 0x8070, flag: use field_b4 / field_b8 of the settings
+    s32 use_alt_config;         // 0x8070, flag: use field_b4 / field_b8 of the settings
     s32 combo_count;        // 0x8074
 };
 TI_MGJ_CHECK(TiMgJump, fov, 0x64);
@@ -93,7 +93,7 @@ TI_MGJ_CHECK(TiMgJump, field_80, 0x80);
 TI_MGJ_CHECK(TiMgJump, field_8060, 0x8060);
 TI_MGJ_CHECK(TiMgJump, field_8068, 0x8068);
 TI_MGJ_CHECK(TiMgJump, field_806c, 0x806c);
-TI_MGJ_CHECK(TiMgJump, field_8070, 0x8070);
+TI_MGJ_CHECK(TiMgJump, use_alt_config, 0x8070);
 TI_MGJ_CHECK(TiMgJump, combo_count, 0x8074);
 typedef char check_TiMgJump_size[(sizeof(TiMgJump) == 0x8078) ? 1 : -1];
 

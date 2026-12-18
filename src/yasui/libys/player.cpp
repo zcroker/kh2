@@ -37,7 +37,7 @@ void YS__PLAYER__ctor_b(u8* p, u32 res, s32 kind, u32 a3, u32 t0)
     YS_PLAYER(p)->field_b4c = -1;
     YS_PLAYER(p)->indication = (u32)D_01c5f530;
     YS_PLAYER(p)->field_b40 = D_01c5f530 + 2752;
-    YS_PLAYER(p)->field_b58 = 0xffff;
+    YS_PLAYER(p)->applied_barrier_id = 0xffff;
     YS_PLAYER(p)->flags_588 |= 0x80;
     YS_PLAYER(p)->field_b48 = 0;
     YS_PLAYER(p)->barrier_effect = 0;
@@ -93,7 +93,7 @@ void YS__PLAYER__PLAYER(u8* p, u32 res, s32 kind, u32 a3, u32 t0)
     YS_PLAYER(p)->field_b4c = -1;
     YS_PLAYER(p)->indication = (u32)D_01c5f530;
     YS_PLAYER(p)->field_b40 = D_01c5f530 + 2752;
-    YS_PLAYER(p)->field_b58 = 0xffff;
+    YS_PLAYER(p)->applied_barrier_id = 0xffff;
     YS_PLAYER(p)->flags_588 |= 0x80;
     YS_PLAYER(p)->field_b48 = 0;
     YS_PLAYER(p)->barrier_effect = 0;
@@ -1196,7 +1196,7 @@ void YS__PLAYER__exec_barrier_effect(u8* o) {
     }
     u32 id = YS_PLAYER(o)->barrier_id;
     if (id != 0xffff) {
-        if (YS_PLAYER(o)->barrier_effect == 0 && id != YS_PLAYER(o)->field_b58) {
+        if (YS_PLAYER(o)->barrier_effect == 0 && id != YS_PLAYER(o)->applied_barrier_id) {
             s32 k = pax_search_id(map_get_pax(), 1);
             if (k >= 0) {
                 void* h = ryj__PAX__start(map_get_pax(), k, 0, 2, 40000, 0);  // scan_list_by_half
@@ -1208,16 +1208,16 @@ void YS__PLAYER__exec_barrier_effect(u8* o) {
                 }
             }
             s32 v = YS_PLAYER(o)->barrier_id;
-            YS_PLAYER(o)->field_b58 = v;
+            YS_PLAYER(o)->applied_barrier_id = v;
             ((W279VFn1*)YS_PLAYER(o)->vt_bytes)[37](o, v);
         }
-        YS_PLAYER(o)->field_b5c = 30.0f;
+        YS_PLAYER(o)->barrier_timer = 30.0f;
     } else {
-        f32 t = YS_PLAYER(o)->field_b5c;
+        f32 t = YS_PLAYER(o)->barrier_timer;
         if (0.0f < t) {
             f32 t2 = t - dk_vsync_func_frame_time;
-            YS_PLAYER(o)->field_b5c = t2;
-            if (t2 <= 0.0f) YS_PLAYER(o)->field_b58 = id;
+            YS_PLAYER(o)->barrier_timer = t2;
+            if (t2 <= 0.0f) YS_PLAYER(o)->applied_barrier_id = id;
         }
     }
 }
@@ -1628,7 +1628,7 @@ typedef void (*VCall4)(Obj*, u32);
 extern u32 ys_player asm("ys_player");
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
 extern u32 D_0034e94c asm("D_0034e94c");
-void func_00179f58(u32) asm("func_00179f58");
+void YS__PLAYER__reraise_attach(u32) asm("YS__PLAYER__reraise_attach");
 typedef void (*FnA0)(u32);
 typedef void (*VirtCall)(u32 a0, u32 a1, u32 a2);
 typedef void (*VirtCall2)(u32 a0, u32 a1);
@@ -1687,7 +1687,7 @@ u32 func_00179eb8() {
     D_0034e94c = 0;
     ys_player = t7;
 
-    func_00179f58(t7);
+    YS__PLAYER__reraise_attach(t7);
 
     return ys_player;
 }
@@ -1716,7 +1716,7 @@ namespace q47 {
 void func_00179f10(void*) asm("func_00179f10");
 void YS__PLAYER__attach(void*) asm("YS__PLAYER__attach");
 
-void func_00179f58(void* p) {
+void YS__PLAYER__reraise_attach(void* p) {
     func_00179f10(p);
     YS__PLAYER__attach(p);
 }
@@ -1729,7 +1729,7 @@ void func_00179f10(void*) asm("func_00179f10");
 void func_001d6ab0(u32) asm("func_001d6ab0");
 typedef int (*VFn4)(void*, u32, int, int);
 
-int func_00179f80(u8* p) {
+int YS__PLAYER__reraise_full_hp(u8* p) {
     func_00179f10(p);
     func_001d6ab0(YS_PLAYER(p)->indication);
     u32 a = YS_PLAYER(p)->sheet->max_hp;

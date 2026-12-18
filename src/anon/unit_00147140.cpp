@@ -824,13 +824,13 @@ namespace n00148528 {
 /*TARGET 00148528*/
 void dk__OctDrawFile__showSky(u32 a0) asm("_Z24dk__OctDrawFile__showSkyj");
 void dk__OctDrawFile__showSky(u32 a0) {
-    u32 t6 = (u32)((DkOctDrawFile*)a0)->field_5370;
+    u32 t6 = (u32)((DkOctDrawFile*)a0)->sky_obj;
     if (t6 != 0u) {
         u32 t7 = ((DkOctDrawObj*)t6)->flags;
         t7 = (u32)(t7 | 0x0004u);
         ((DkOctDrawObj*)t6)->flags = t7;
     }
-    a0 = (u32)((DkOctDrawFile*)a0)->field_5374;
+    a0 = (u32)((DkOctDrawFile*)a0)->sky_obj_alt;
     if (a0 != 0u) {
         u32 t7 = ((DkOctDrawObj*)a0)->flags;
         t7 = (u32)(t7 | 0x0004u);
@@ -844,14 +844,14 @@ namespace n00148560 {
 /*TARGET 00148560*/
 void dk__OctDrawFile__hideSky(u32 a0) asm("_Z24dk__OctDrawFile__hideSkyj");
 void dk__OctDrawFile__hideSky(u32 a0) {
-    u32 t5 = (u32)((DkOctDrawFile*)a0)->field_5370;
+    u32 t5 = (u32)((DkOctDrawFile*)a0)->sky_obj;
     if (t5 != 0u) {
         u32 t6 = 0xfffffffbu;
         u32 t7 = ((DkOctDrawObj*)t5)->flags;
         t7 = (u32)(t7 & t6);
         ((DkOctDrawObj*)t5)->flags = t7;
     }
-    a0 = (u32)((DkOctDrawFile*)a0)->field_5374;
+    a0 = (u32)((DkOctDrawFile*)a0)->sky_obj_alt;
     if (a0 != 0u) {
         u32 t6 = 0xfffffffbu;
         u32 t7 = ((DkOctDrawObj*)a0)->flags;

@@ -46,7 +46,7 @@ struct YsSumGlobal {
     u8 pad_0x0[0x3525];
     u8 summon_id;               // 0x3525
     u8 field_3526;              // 0x3526
-    u8 field_3527;              // 0x3527 Tinker Bell present / Genie form
+    u8 summon_form;              // 0x3527 Tinker Bell present / Genie form
 };
 YS_CHECK_OFFSET(YsSumGlobal, summon_id, 0x3525);
-YS_CHECK_OFFSET(YsSumGlobal, field_3527, 0x3527);
+YS_CHECK_OFFSET(YsSumGlobal, summon_form, 0x3527);

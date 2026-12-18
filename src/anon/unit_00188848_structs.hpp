@@ -58,7 +58,7 @@ struct YsAnmObj {
     u8 pad_3b8[0xbc];
     u8 collision_flag_474[4]; // 0x474 YS::COLLISION_FLAG (size unknown)
     u8 pad_478[0xc];
-    u32 field_484;            // 0x484 message target
+    u32 msg_target;            // 0x484 message target
     u8 pad_488[0x8c];
     u8 field_514;             // 0x514 pending action, cleared by op 0
     u8 pad_515[0x3b];
@@ -89,7 +89,7 @@ U188848_CHECK(YsAnmObj, flags_160, 0x160);
 U188848_CHECK(YsAnmObj, field_300, 0x300);
 U188848_CHECK(YsAnmObj, recom_flag_3b4, 0x3b4);
 U188848_CHECK(YsAnmObj, collision_flag_474, 0x474);
-U188848_CHECK(YsAnmObj, field_484, 0x484);
+U188848_CHECK(YsAnmObj, msg_target, 0x484);
 U188848_CHECK(YsAnmObj, field_514, 0x514);
 U188848_CHECK(YsAnmObj, field_550, 0x550);
 U188848_CHECK(YsAnmObj, flags_588, 0x588);

@@ -99,7 +99,7 @@ _ZN4AREA5startEv	00104910
 area_start_thread	00104da0
 area_start_by_entrance	00104de0
 _ZN4AREA11MapJumpTaskEP4TASK	00104e98
-func_001050b8	001050b8
+AREA__ClearMapJumpExec	001050b8
 _ZN4AREA12GetAllocatorEv	001050c8
 _ZN4AREA5AllocEj	001050d8
 _ZN4AREA4FreeEPv	00105110
@@ -1748,7 +1748,7 @@ _ZN2YS5PARTY15_OVR_initializeEv	001758b0
 _ZN2YS5PARTY13_OVR_pre_execEv	00175af8
 YS__PARTY__ChangeWeapon	00175f68
 _ZN2YS5PARTY12hand_to_boneEi	001762c0
-func_00176760	00176760
+YS__PARTY___OVR_attack	00176760
 _ZN2YS5PARTY4starEf	00176a60
 YS__PARTY__update_star	00176a68
 _ZN2YS5PARTY3GetEi	00176b20
@@ -1793,8 +1793,8 @@ _ZN2YS6PLAYER4StunEv	00179e48
 ys_trap_player_detach	00179ea0
 _ZN2YS6PLAYER7StunEndEv	00179eb8
 _ZN2YS6PLAYER7reraiseEv	00179f10
-func_00179f58	00179f58
-func_00179f80	00179f80
+YS__PLAYER__reraise_attach	00179f58
+YS__PLAYER__reraise_full_hp	00179f80
 _ZN2YS6BTLOBJ6VTABLEINS_6PLAYEREE11exec_damageEPS0_PNS_6DAMAGEE	0017a1c8
 YS__PLAYER___OVR_menu_in	0017a230
 YS__PLAYER___OVR_is_wish_dir	0017a298
@@ -1928,7 +1928,7 @@ _ZN2YS3OBJ13move_to_spaceEfb	00185278
 YS__OBJ__VTABLE_WEAPON__leave_req	001855a0
 YS__WEAPON_ENTRY__SysInit	00185880
 YS__WEAPON_MSET__SysInit	00185910
-func_00185a98	00185a98
+YS__WEAPON__attack_combo_start	00185a98
 YS__WEAPON__is_equip	00185ac0
 YS__ENEMY__ENEMY_base	00185b00
 enemy_new	00185be0
@@ -2326,7 +2326,7 @@ YS__OBJ_ATTACK__combo_start	0019fb48
 YS__ACTION_BLOW__end	0019fbc8
 YS__ACTION_BLOW___land	0019fd00
 YS__ACTION_BLOW__GetLandMotion	0019fdb0
-func_0019fe48	0019fe48
+YS__ACTION__calc_movement_obj_limit	0019fe48
 sys_table_set_atkp	0019fe80
 _ZN2YS11ATTACKPARAM3GetEii	0019fe90
 YS__ATTACKPARAM__get_combo_param	0019fee8
@@ -2690,7 +2690,7 @@ YS__LEVELUP__ShowEffect	001b7428
 YS__LEVELUP__ShowEffectDrive	001b7468
 _ZN2YS7LEVELUP4INFOC1Ev	001b74b8
 _ZN2YS7LEVELUP4INFO11add_messageEi	001b74c8
-func_001b7508	001b7508
+YS__LEVELUP__INFO__add_message_if_positive	001b7508
 _ZN2YS7LEVELUP4INFO8add_itemEi	001b7538
 arg123_to_index	001b75b0
 _ZN2YS7LEVELUP4INFO4showEii	001b75e8
@@ -5922,8 +5922,8 @@ dk__ScisSpriteMessage__dtor_delete	0031bfc8
 dk__ScisSpriteMessage__dtor	0031c028
 _ZN2dk17ScisSpriteMessage4drawEv	0031c068
 obj_dtor_parts_b	0031c8e8
-func_0031c980	0031c980
-func_0031c9f8	0031c9f8
+levelup_info_opt_summon_dtor	0031c980
+levelup_info_no_sub_dtor	0031c9f8
 _ZN9W1637TabAIvE5ClearEv	0031cc28
 dk__Sprite__dtor_3	0031cd50
 dk__Layout__dtor	0031cd90
@@ -6048,8 +6048,8 @@ list_unlink_off40	00321c50
 _Z16u_call4_00321cb0jjjj	00321cb0
 list_unlink_node	00321ce8
 sa__MUSICAL_CLEAR__dtor	00321da8
-func_00321de8	00321de8
-func_00321e60	00321e60
+sa__MUSICAL_GAUGE4__dtor	00321de8
+sa__MUSICAL_GAUGE4__dtor_delete	00321e60
 sa__MUSICAL_GAUGE3__dtor	00321ef8
 sa__MUSICAL_GAUGE3__dtor_delete	00321f70
 sa__MUSICAL_SCORE1__dtor	00322008
@@ -6488,7 +6488,7 @@ YS__trap_light_fadein	00174b88
 YS__trap_prize_vacuum_range_ca	001752e0
 YS__trap_picture_set_pos	00175480
 YS__trap_magic_set_cost	0018fcc0
-func_0019fd88	0019fd88
+YS__ACTION_BLOW__land	0019fd88
 YS__TREASURE__Init	001a8498
 YS__MISSION__GetCurrentId	001bbb08
 pppAngMoveLoopCon	001efc28
@@ -6811,7 +6811,7 @@ MENU__startPauseTask	001037b8
 pad_push_button_map	00167fc8
 YS__OBJ__get_pos	0016c028
 YS__CACHE_BUFF__ReadRequestApdx	00170530
-func_00185a68	00185a68
+YS__WEAPON__create_attack_obj	00185a68
 YS__BTLOBJ__Each	00186078
 YS__ATTACK_MAGIC__set_line	001a49a0
 YS__TREASURE__GetInfoNum	001a8510
@@ -6909,7 +6909,7 @@ event_idx_find_by_id	00227cd8
 YI__SPRITE__SetGroupW	00237540
 round_up_64	00253948
 se3d_find_node	002bbda0
-func_002bec38	002bec38
+worldmap__ActionShip__calc_movement	002bec38
 sceVu0Normalize	002f3d98
 copysignf	002fb900
 YS__WINDOW_SYSTEM_TUTORIAL__page_end	0031fd78
@@ -6985,8 +6985,8 @@ se_bank_clear_slots_11_to_24	002bd1c0
 worldmap__Obj__checkStateAll	002be960
 Ti__MGObj__clear_fields	002cff50
 menu__Widget__ctor	002edf28
-func_0031c928	0031c928
-func_0031c9a8	0031c9a8
+levelup_info_dtor_delete	0031c928
+levelup_info_opt_summon_dtor_delete	0031c9a8
 dk__Sky__dtor_delete	0031e110
 rectbase_set_uv_point	0014b468
 drawbuf_set	0014db78
@@ -7044,7 +7044,7 @@ se3d_node_calc	002bbd58
 Ti__MGHachimitsu__dtor_2	002d72e0
 Ti__MGHachimitsuPlayer__MGHachimitsuPlayer	002d96d8
 __malloc_unlock	002fdf30
-func_0031ca20	0031ca20
+levelup_info_no_sub_dtor_delete	0031ca20
 obj_copy_48_bytes	00323af8
 LIGHT__LIGHT	00134d10
 dk__TREASURE_BOX_INFO__init	001375f0
@@ -7053,7 +7053,7 @@ targetcamera_set_yaw_offset_from_clip	00159f90
 YS__ACTION_JUMP__calc_movement	0017c8f0
 mission_get_field_530	001bbfd0
 lightcur_init_fields	0028d188
-func_002c1a18	002c1a18
+worldmap__ActionDash__calc_movement	002c1a18
 obj_init_floats_b	002e3f58
 obj_init_floats_a	002e3f78
 dk__Octree__findDrawObject	00143348
@@ -9552,7 +9552,7 @@ Tz__MenuItem__init	0028c3f0
 __multadd	00303c48
 body_cylinder_overlap	0018a318
 YS__PRIZEBOX__PRIZEBOX	001bf270
-func_0031dee8	0031dee8
+Panel_dtor_delete	0031dee8
 dk__EventCamera__lookAt	0015d2e8
 YS__BTLOBJ___exec_damage_small_air	00186590
 YS__TARGET__Replace	00190570
@@ -10574,7 +10574,7 @@ kn__Stitch__getPosition	001178b8
 dk__BGSE__clearOn	00136a40
 dk__Octree__setFlag140	001431d0
 bgobj_global_flag_set	00161238
-func_002535c0	002535c0
+Tz__CampMenu__GetJmStartMenu	002535c0
 func_00258b28	00258b28
 func_0025f568	0025f568
 func_0025f578	0025f578

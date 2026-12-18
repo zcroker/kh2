@@ -2258,10 +2258,10 @@ void func_002e0768(K* o, u8* p, s32 flag) {
     YS__MOTION__start_2(p + 320, v, 0.0f, 0.0f);
     u8* g = ti_mini_game_current;
     if (flag) {
-        ((TiMgJump*)g)->field_8070 = 1;
+        ((TiMgJump*)g)->use_alt_config = 1;
         o->f92 = ((TiMgJumpConfig*)config(g))->field_b8;
     } else {
-        ((TiMgJump*)g)->field_8070 = 0;
+        ((TiMgJump*)g)->use_alt_config = 0;
         o->f92 = ((TiMgJumpConfig*)config(g))->field_90;
     }
     if (o->b84) return;

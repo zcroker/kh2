@@ -134,7 +134,7 @@ struct YsMission {
     u32 score_bar[2];        // 0x2e8
     u32 score_flags;         // 0x2f0
     u8 pad_0x2f4[0x234];
-    u32 field_528;           // 0x528 bits set/cleared by YS__MISSION__set_flags528/YS__MISSION__clear_flags528
+    u32 mission_flags;           // 0x528 bits set/cleared by YS__MISSION__set_flags528/YS__MISSION__clear_flags528
     u32 count_warning_se;    // 0x52c
     f32 field_530;           // 0x530
 };
@@ -153,6 +153,6 @@ YS_CHECK_OFFSET(YsMission, complete_id, 0x2dc);
 YS_CHECK_OFFSET(YsMission, score, 0x2e4);
 YS_CHECK_OFFSET(YsMission, score_bar, 0x2e8);
 YS_CHECK_OFFSET(YsMission, score_flags, 0x2f0);
-YS_CHECK_OFFSET(YsMission, field_528, 0x528);
+YS_CHECK_OFFSET(YsMission, mission_flags, 0x528);
 YS_CHECK_OFFSET(YsMission, count_warning_se, 0x52c);
 YS_CHECK_OFFSET(YsMission, field_530, 0x530);

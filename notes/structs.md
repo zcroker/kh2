@@ -364,7 +364,7 @@ Shared offsets: 116 (names differ at 21, type or sign differs at 72). Offsets na
 | 0x300 | `struct YsAct act`: U170Obj<br>`u8[276] field_300`: YsTrapObj<br>`u8[176] act_300`: YsU1bObj<br>`u8[396] field_300`: YsSumObj<br>`u8[416] field_300`: YsNpc | TYPE DIFFERS | `act` |
 | 0x3b0 | `s32 field_3b0`: U170Obj, YsPartyObj, MGObjFields<br>`u32 field_3b0`: YsMoveObj, YsU1bObj | sign differs | `field_3b0` |
 | 0x47c | `u8[8] coll_flag_47c`: YsTrapObj<br>`u8[12] attack_bits`: StdObj | names differ | `attack_bits` |
-| 0x484 | `u32 vm`: U169Obj, YsU1bObj<br>`u32 field_484`: YsTrapObj, YsPartyObj<br>`u8 * field_484`: YsBtlObj | TYPE DIFFERS | `vm` |
+| 0x484 | `u32 vm`: U169Obj, YsU1bObj<br>`u32 msg_target`: YsTrapObj, YsPartyObj<br>`u8 * msg_target`: YsBtlObj | TYPE DIFFERS | `vm` |
 | 0x488 | `u32 field_488`: U169Obj<br>`s32 special_cmd_count`: StdObj | sign differs | `special_cmd_count` |
 | 0x48c | `u32 sheet`: U169Obj<br>`s32 field_48c`: YsTrapObj, FriendObj10b978<br>`u8 * sheet`: YsObj@0019ba60, YsCmdObj, YsBtlObj, YsU1bObj, YsPartyObj, YsFriendObj, YsSumObj<br>`YsPlayerSheet * sheet`: YsPlayerObj<br>`FrSheet * sheet`: FrObj<br>`Ys1cfSheet * sheet`: Ys1cfPlayer | TYPE DIFFERS | `sheet` |
 | 0x4a0 | `u8[352] lookat_4a0`: YsTrapObj<br>`u8[120] field_4a0`: YsPartyObj<br>`u8[232] field_4a0`: YsNpc | names differ | `lookat` |
@@ -392,7 +392,7 @@ Shared offsets: 116 (names differ at 21, type or sign differs at 72). Offsets na
 | 0x81c | `u32[3] unit_arg`: U169Obj<br>`u8 * field_81c`: YsNpc<br>`HmEntry * entry`: HmObj, HmPod, HmPo, HmGopher, HmPlayer, MgJumpGimObj | TYPE DIFFERS | `entry` |
 | 0x828 | `u32 clsn_828`: U169Obj<br>`u32 clsn`: YsMoveObj<br>`s32 * field_828`: YsObj@0019ba60<br>`u32 field_828`: YsBtlObj | TYPE DIFFERS | `clsn` |
 | 0x82c | `f32 field_82c`: U1b87a0Obj<br>`u8[636] fade`: UgBtlObj<br>`u8[392] fade_82c`: YsU1bObj<br>`struct YsNpcFade field_82c`: YsNpc | TYPE DIFFERS | `field_82c` |
-| 0x860 | `u8[104] field_860`: YsTrapObj<br>`f32[4] field_860`: YsMoveObj, TsSkateObj | TYPE DIFFERS | `field_860` |
+| 0x860 | `u8[104] jump_vel`: YsTrapObj<br>`f32[4] jump_vel`: YsMoveObj, TsSkateObj | TYPE DIFFERS | `jump_vel` |
 | 0x8b0 | `u32 field_8b0`: U169Obj, YsMoveObj | same | `field_8b0` |
 | 0x9b4 | `u32 item`: YsPrizeBox<br>`u8 * field_9b4`: YsU1bObj<br>`s16 * se_bank`: StdObj | TYPE DIFFERS | `item` |
 | 0x9b8 | `f32 scale_base`: YsPrizeBox<br>`u32 voice`: StdObj<br>`u8 * voice`: YsPartyObj | TYPE DIFFERS | `voice` |
@@ -444,10 +444,10 @@ Shared offsets: 116 (names differ at 21, type or sign differs at 72). Offsets na
 | 0xbd0 | `u32 dash_effect`: WmPlayer<br>`f32 field_bd0`: HmPo | TYPE DIFFERS | `dash_effect` |
 | 0xbf0 | `f32 field_bf0`: FrObj, MGOPlayer, HmPo<br>`HmPo * po`: HmPlayer | TYPE DIFFERS | `po` |
 | 0xbf4 | `HmPod * pod`: HmPlayer<br>`f32 freeze_time`: MgJumpGimObj | TYPE DIFFERS | `pod` |
-| 0xc20 | `u32[4] inertia`: FrObj<br>`f32[4] field_c20`: MGOPlayer | TYPE DIFFERS | `inertia` |
+| 0xc20 | `u32[4] inertia`: FrObj<br>`f32[4] face_dir`: MGOPlayer | TYPE DIFFERS | `inertia` |
 | 0xc30 | `s16 field_c30`: FriendObj10b978<br>`u32 field_c30`: MGOPlayer | TYPE DIFFERS | `field_c30` |
 | 0xc34 | `u8 field_c34`: FriendObj10b978<br>`u32 field_c34`: MGOPlayer | TYPE DIFFERS | `field_c34` |
-| 0xc38 | `struct FriendTarget10b978 cmd_target`: FriendObj10b978<br>`u32 field_c38`: MGOPlayer | TYPE DIFFERS | `cmd_target` |
+| 0xc38 | `struct FriendTarget10b978 cmd_target`: FriendObj10b978<br>`u32 tornado_obj`: MGOPlayer | TYPE DIFFERS | `cmd_target` |
 
 ### YS::OBJ entry record (object at YS::OBJ+0x08)
 
@@ -917,8 +917,8 @@ Shared offsets: 2 (names differ at 0, type or sign differs at 2). Offsets named 
 
 | Offset | Views (type name: views) | Status | Proposed name |
 |---|---|---|---|
-| 0x5370 | `u32 field_5370`: OctDrawFile@00145600<br>`OctDrawObj * field_5370`: OctDrawFile@00147140 | TYPE DIFFERS | `field_5370` |
-| 0x5374 | `u32 field_5374`: OctDrawFile@00145600<br>`OctDrawObj * field_5374`: OctDrawFile@00147140 | TYPE DIFFERS | `field_5374` |
+| 0x5370 | `u32 sky_obj`: OctDrawFile@00145600<br>`OctDrawObj * sky_obj`: OctDrawFile@00147140 | TYPE DIFFERS | `sky_obj` |
+| 0x5374 | `u32 sky_obj_alt`: OctDrawFile@00145600<br>`OctDrawObj * sky_obj_alt`: OctDrawFile@00147140 | TYPE DIFFERS | `sky_obj_alt` |
 
 ### dk::OctDrawFile draw object
 
@@ -971,7 +971,7 @@ Shared offsets: 3 (names differ at 0, type or sign differs at 1). Offsets named 
 | Offset | Views (type name: views) | Status | Proposed name |
 |---|---|---|---|
 | 0x80 | `s32 field_80`: MgJump, MgJumpObj | same | `field_80` |
-| 0x8070 | `u32 field_8070`: MgJump<br>`s32 field_8070`: MgJumpObj | sign differs | `field_8070` |
+| 0x8070 | `u32 use_alt_config`: MgJump<br>`s32 use_alt_config`: MgJumpObj | sign differs | `use_alt_config` |
 | 0x8074 | `s32 combo_count`: MgJump, MgJumpObj | same | `combo_count` |
 
 ### Ti::MGJump settings (func_002dc7c8)

@@ -6931,8 +6931,8 @@ addr	name	source	confidence	reason
 001c7c68	YS__PRIZE_MU__dtor_delete	opus-helper	likely	same as the dtor then frees the object (deleting dtor)
 001c8948	YS__SUMMON__start_end_thread	opus-helper	likely	when SUMMON::GetMode, sets end state, clears summon id and creates the YS::SUMMON::EndThread task; called by SUMMON::End and GAMEOVER::exec
 001c8cc0	YS__SUMMON__get_tink_msg	opus-helper	sure	returns s_tink_msg[i - 1]; called by FIELD_COMMAND::make_genie_form
-001c8cd8	YS__SUMMON__get_current_tink_msg	opus-helper	likely	returns get_tink_msg(save field_3527)
-001c8cf8	YS__SUMMON__set_tink_id	opus-helper	likely	stores the value read by get_current_tink_msg (save field_3527)
+001c8cd8	YS__SUMMON__get_current_tink_msg	opus-helper	likely	returns get_tink_msg(save summon_form)
+001c8cf8	YS__SUMMON__set_tink_id	opus-helper	likely	stores the value read by get_current_tink_msg (save summon_form)
 001c98f0	YS__SACRIFICE__start_for_friends	opus-helper	likely	for friends 0 and 1 that exist, calls YS::SACRIFICE::Start(friend, arg); called by GAMEOVER::exec
 001ca910	YS__PRIZEEFFECT_PO__play_se	opus-helper	likely	plays the effect's SE (descriptor +12) at the player's centre position; called by PRIZEEFFECT_PO phases
 001cbb18	YS__PRIZE_PO__PRIZE_PO_base	opus-helper	likely	same body as YS__PRIZE_PO__PRIZE_PO (PRIZE ctor 1280,192, vtable D_00351ff0); the gcc C2 copy
@@ -6989,7 +6989,7 @@ addr	name	source	confidence	reason
 001dcd38	ryj__EFFECT__get_relative_id	opus-helper	likely	returns effect->relative->id, or 0 when there is no relative; called by ryj::EFFECT::is_draw
 001e0348	unit_001deb58__static_init_destruct	opus-helper	sure	gcc static init/destruct shape (a==1 && b==0xffff) clearing D_01d9e348, beside ryj__PAX__MANAGER__static_init
 001e1ce0	ryj__LAST_XEMNUS_LASER__start	opus-helper	likely	LAST_XEMNUS_LASER::setup(p), then state=1, remaining count = number of lasers, timers cleared
-001e21f8	ryj__LAST_XEMNUS_LASER__stop_se	opus-helper	likely	if the SE handle field_e00 >= 0, SOUND::destroySe(handle, 120) and resets it
+001e21f8	ryj__LAST_XEMNUS_LASER__stop_se	opus-helper	likely	if the SE handle se_handle >= 0, SOUND::destroySe(handle, 120) and resets it
 001e2620	ryj__LAST_XEMNUS_LASER__sort_pos_list_10	opus-helper	likely	sort_pos_list(p, p, 10)
 001e2640	ryj__LAST_XEMNUS_LASER__sort_pos_list_200	opus-helper	likely	sort_pos_list(p, p + 320, 200)
 001bbf00	YS__MISSION__info_flag_bit12	opus-helper	likely	returns bit 12 of the current mission info flags when a mission runs, else 0
@@ -7295,8 +7295,8 @@ addr	name	source	confidence	reason
 00178220	player_arrive_area	opus-helper	likely	sets the area-visited bit, copies the current AREA D_0032bae0 to D_0032bb10, YS::CA_SHIP::ArriveArea
 0017a798	player_check_crown	opus-helper	likely	if the main player D_0034e948 exists, YS::PLAYER::CheckCrown on it
 0018b010	npc_face_point	opus-helper	likely	normalizes (point - YS::OBJ::get_pos) and passes the direction to the facing stub 0018b008
-0018b198	npc_is_turn_fading	opus-helper	likely	returns field_a20 (YS::FADE) remaining != 0; guards npc_exec_turn_fade
-0018b110	npc_exec_turn_fade	opus-helper	likely	YS::FADE::exec on field_a20 then YS::OBJ::set_rot(a04 + a08*fade); starts YS::LOOKAT when done
+0018b198	npc_is_turn_fading	opus-helper	likely	returns npc_fade (YS::FADE) remaining != 0; guards npc_exec_turn_fade
+0018b110	npc_exec_turn_fade	opus-helper	likely	YS::FADE::exec on npc_fade then YS::OBJ::set_rot(a04 + a08*fade); starts YS::LOOKAT when done
 0018b988	npc_check_give_way	opus-helper	likely	finds obj ahead (0018be00), checks YS::NPC::check_friendship both ways, then npc_start_give_way
 0018ba28	npc_start_give_way	opus-helper	likely	higher-priority npc gets rtn action 3 with sidestep dir (0018bfa0, 200.0), the other gets action 7, both 120-frame timers
 0018bfa0	npc_set_sidestep_dir	opus-helper	likely	direction from a to a point offset perpendicular (cross with up) from b by dist; stored at a+0xa80
@@ -7345,7 +7345,7 @@ addr	name	source	confidence	reason
 00187b68	YS__ACT__TABLE__remove	opus-helper	likely	YS__ACT__TABLE__search then clears the entry name
 00187ef0	YS__ACT__queue_push	opus-helper	likely	appends {v, cleared timer} to the 16-entry ring at head if not full
 001882a8	YS__ACT__queue_push_front	opus-helper	likely	TABLE search, then writes the entry at (wr+15)%16 (front of the 16-entry ring)
-00188398	act_owner_vm_syscallback	opus-helper	likely	YS::VM::syscallback on the owner btlobj VM (field_484) when a script is given
+00188398	act_owner_vm_syscallback	opus-helper	likely	YS::VM::syscallback on the owner btlobj VM (msg_target) when a script is given
 00188490	act_shout_list_add	opus-helper	likely	stores (a,b,c) in the first free 12-byte slot of D_01c608c0; called from 00188470 before YS::ACT::listen
 001993a0	event_watch_cancel	opus-helper	sure	removes every WATCH with this event from the list (unit comment: event watches); called first by YS::SIGNAL::Call
 00199468	event_watch_add_hp_ratio	opus-helper	sure	allocates a WATCH, type 0 (fire when hp ratio <= rate), pushes it on the list
@@ -8851,7 +8851,7 @@ addr	name	source	confidence	reason
 00239cf0	yi_sequence_is_empty	opus-helper	sure	returns 1 when the current range has no frames
 0023c5a0	yi_layout_get_last_frame	opus-helper	likely	YI__LAYOUT__GetAllFrame - 1, clamped by func_0023ca30
 00154100	dk_face_calc_image_buffer_addrs	opus-helper	likely	sums per-slot tex/clut sizes plus GAUGE_DRAW image sizes into two out params
-001544b0	gauge_enemy_reset_bar_visibility	opus-helper	likely	localHide all 16x2 bar sprites then localShow first field_3cd0
+001544b0	gauge_enemy_reset_bar_visibility	opus-helper	likely	localHide all 16x2 bar sprites then localShow first bar_count
 001548a8	gauge_enemy_show_bars	opus-helper	likely	Obj2D::localShow on up to n of 16 bar sprites
 00154cd0	gauge_friend_set_hp_ring	opus-helper	likely	rate t -> Ft4Base::setRot and RectParam XY/size for ring i
 00154de8	gauge_friend_set_mp_ring	opus-helper	likely	(1-t) -> Ft4Base::setRot and RectParam for the MP ring
@@ -8869,10 +8869,10 @@ addr	name	source	confidence	reason
 001564b0	gauge_player_create_overlay_sprite	opus-helper	likely	Sprite::create(7005, sq 27) at +1324 parented to bar sprite, then hides it
 00156540	gauge_player_show_overlay_sprite	opus-helper	likely	hide, setNum 27 on +1324 sprite, localShow when drive-in sq is 21
 001565a8	gauge_player_hide_overlay_sprite	opus-helper	likely	Obj2D::localHide on the +1324 sprite
-001570a0	gauge_player_mode_entered_4	opus-helper	sure	returns 1 when previous mode field_3cf0 != 4 and sheet field_1af == 4
-001570d0	gauge_player_mode_left_4	opus-helper	sure	returns 1 when previous mode field_3cf0 == 4 and sheet field_1af != 4
-00157100	gauge_player_mode_entered_3	opus-helper	sure	returns 1 when previous mode field_3cf0 != 3 and sheet field_1af == 3
-00157130	gauge_player_mode_left_3	opus-helper	sure	returns 1 when previous mode field_3cf0 == 3 and sheet field_1af != 3
+001570a0	gauge_player_mode_entered_4	opus-helper	sure	returns 1 when previous mode state != 4 and sheet field_1af == 4
+001570d0	gauge_player_mode_left_4	opus-helper	sure	returns 1 when previous mode state == 4 and sheet field_1af != 4
+00157100	gauge_player_mode_entered_3	opus-helper	sure	returns 1 when previous mode state != 3 and sheet field_1af == 3
+00157130	gauge_player_mode_left_3	opus-helper	sure	returns 1 when previous mode state == 3 and sheet field_1af != 3
 00154b80	gauge_enemy_end_thunk	opus-helper	sure	single call to dk__GAUGE_ENEMY__end
 001554a8	gauge_friend_cure_thunk	opus-helper	sure	single call to dk__GAUGE_FRIEND__cure
 0014f300	dk_information_alloc_layouts	opus-helper	likely	called by LAYER_MISSION::init; clearSlots then halloc+ctor TIMER, info window, NEXT_EXP, GET_MUNNY into globals
@@ -9431,3 +9431,23 @@ addr	name	source	confidence	reason
 001d8978	YS__MISSION__SetCountWarningSe	opus-fix	likely	was _ZN2YS7MISSION12DisableCountEi: (se, idx) stores se in count entry idx +0x28 when active; same shape as _ZN2YS7MISSION24SetComboCounterWarningSeEii 0x1d9388 for the combo entries
 001d8908	YS__MISSION__DisableCount	opus-fix	likely	was YS__MISSION__disable_count_part: one int, runs MISSION2D::disable on count entry idx; the count twin of DisableTimer(int) 0x1d84e0
 002e2d18	Ti__MG_EHSidecar__current_move_to_next_point	opus-fix	sure	was _ZN2Ti12MG_EHSidecar17MoveToBeforePointEv: runs Ti__MG_EHSidecar__MoveToNextPoint (0x2e26c0) on the current minigame; the previous-point twin is 0x2e2d50
+0031c928	levelup_info_dtor_delete	opus-helper	sure	vtable 0x34a760 slot 4 (draw slot = levelup_info_draw_entry, slot 3 = obj_dtor_parts_b): sets dk::Sprite vtable, SEQUENCE dtor, Obj2D dtor_base, frees via dk_obj2d_heap
+0031c980	levelup_info_opt_summon_dtor	opus-helper	sure	vtable 0x34a740 slot 3 (draw slot = levelup_info_draw_entry_opt_summon): sets dk::SpriteMessage vtable then dk::Sprite dtor
+0031c9a8	levelup_info_opt_summon_dtor_delete	opus-helper	sure	vtable 0x34a740 slot 4: same as slot-3 dtor then frees via dk_obj2d_heap
+0031c9f8	levelup_info_no_sub_dtor	opus-helper	sure	vtable 0x34a720 slot 3 (draw slot = levelup_info_draw_entry_no_sub): sets dk::SpriteMessage vtable then dk::Sprite dtor
+0031ca20	levelup_info_no_sub_dtor_delete	opus-helper	sure	vtable 0x34a720 slot 4: same as slot-3 dtor then frees via dk_obj2d_heap
+00185a68	YS__WEAPON__create_attack_obj	opus-helper	sure	YS::WEAPON vtable 0x34ed18 slot 20 (YS__PARTY__create_attack_obj in the BTLOBJ layout); forwards to owner's slot 20 with this
+00185a98	YS__WEAPON__attack_combo_start	opus-helper	sure	YS::WEAPON vtable 0x34ed18 slot 19 (YS__STDOBJ__attack_combo_start in the BTLOBJ layout); forwards to owner's slot 19
+0019fd88	YS__ACTION_BLOW__land	opus-helper	sure	YS::ACTION_BLOW vtable 0x350480 slot 5 (slot 5 = land in ACTION_FLYJUMP/PRIZEBOX vtables); calls slot 9 YS__ACTION_BLOW___land(o,a,0)
+002c1a18	worldmap__ActionDash__calc_movement	opus-helper	sure	worldmap::ActionDash vtable 0x361af0 slot 7 (slot 7 = calc_movement in all YS::ACTION vtables); returns calcLimitValue(0.95,0.95)
+002bec38	worldmap__ActionShip__calc_movement	opus-helper	sure	vtable 0x361950 slot 7 (calc_movement), slot 6 = worldmap__ActionShip__control; calcLimitValue with param limit_min/max
+0019fe48	YS__ACTION__calc_movement_obj_limit	opus-helper	likely	shared slot 7 (calc_movement) of 9 YS::ACTION-layout vtables; calcLimitValue with the object's field_f0 as both limits
+00176760	YS__PARTY___OVR_attack	opus-helper	likely	YS::PARTY vtable 0x34e8b8 slot 31 = YS__PLAYER___OVR_attack slot in PLAYER vtable (slot 29/30 attack_callback/add_hp agree); starts motion 151
+00321de8	sa__MUSICAL_GAUGE4__dtor	opus-helper	sure	vtable 0x35e028 slot 3 (Obj2D-layout dtor slot; slot 1 = sa__MUSICAL_GAUGE4__call_slot7_and_update): sets vtable, destroys member array
+00321e60	sa__MUSICAL_GAUGE4__dtor_delete	opus-helper	sure	vtable 0x35e028 slot 4: same body then frees via allocator
+0031dee8	Panel_dtor_delete	opus-helper	sure	Panel vtable 0x34b250 slot 3 (slot 1 = Panel_draw): sets Panel vtable, destroys member arrays, resets base vtable 0x34b268, frees via allocator
+00179f80	YS__PLAYER__reraise_full_hp	opus-helper	likely	calls YS::PLAYER::reraise then vtable slot 30 (YS__PLAYER___OVR_add_hp) with sheet->max_hp
+00179f58	YS__PLAYER__reraise_attach	opus-helper	likely	calls YS::PLAYER::reraise then YS::PLAYER::attach
+002535c0	Tz__CampMenu__GetJmStartMenu	opus-helper	sure	returns camp_menu_jm_start_menu, the global set by Tz::CampMenu::SetJmStartMenu (002535b0, the function before it)
+001050b8	AREA__ClearMapJumpExec	opus-helper	likely	clears area_map_jump_exec (read by AREA::IsMapJumpExec, set by AREA::MapJump); style of MENU__ClearMapJump
+001b7508	YS__LEVELUP__INFO__add_message_if_positive	opus-helper	likely	calls YS::LEVELUP::INFO::add_message(a0,a2) only when a1 > 0

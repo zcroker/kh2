@@ -1022,8 +1022,8 @@ extern SysRoot* dk_obj2d_heap asm("dk_obj2d_heap");
 void func_00239870(void*) asm("func_00239870");
 void dk__Obj2D__dtor_base(void*) asm("dk__Obj2D__dtor_base");
 /*TARGET 0031c928*/
-void func_0031c928(u32* o) asm("func_0031c928");
-void func_0031c928(u32* o) {
+void levelup_info_dtor_delete(u32* o) asm("levelup_info_dtor_delete");
+void levelup_info_dtor_delete(u32* o) {
     o[0] = (u32)&dk_sprite_vtable;
     func_00239870(o + 6);
     dk__Obj2D__dtor_base(o);
@@ -1038,8 +1038,8 @@ namespace n0031c980 {
 u32 dk__Sprite__dtor_3(u32, u32, u32, u32) asm("_Z18dk__Sprite__dtor_3jjjj");
 extern u8 dk_sprite_message_vtable asm("dk_sprite_message_vtable");
 /*TARGET 0031c980*/
-u32 func_0031c980(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031c980jjjj");
-u32 func_0031c980(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 levelup_info_opt_summon_dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28levelup_info_opt_summon_dtorjjjj");
+u32 levelup_info_opt_summon_dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&dk_sprite_message_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -1057,8 +1057,8 @@ extern u8 dk_sprite_message_vtable asm("dk_sprite_message_vtable");
 extern SysRoot* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__Sprite__dtor_3(void*) asm("dk__Sprite__dtor_3");
 /*TARGET 0031c9a8*/
-void func_0031c9a8(u32* o) asm("func_0031c9a8");
-void func_0031c9a8(u32* o) {
+void levelup_info_opt_summon_dtor_delete(u32* o) asm("levelup_info_opt_summon_dtor_delete");
+void levelup_info_opt_summon_dtor_delete(u32* o) {
     o[0] = (u32)&dk_sprite_message_vtable;
     dk__Sprite__dtor_3(o);
     SysAllocator* al = dk_obj2d_heap->alloc;
@@ -1072,8 +1072,8 @@ namespace n0031c9f8 {
 u32 dk__Sprite__dtor_3(u32, u32, u32, u32) asm("_Z18dk__Sprite__dtor_3jjjj");
 extern u8 dk_sprite_message_vtable asm("dk_sprite_message_vtable");
 /*TARGET 0031c9f8*/
-u32 func_0031c9f8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0031c9f8jjjj");
-u32 func_0031c9f8(u32 a0, u32 a1, u32 a2, u32 a3) {
+u32 levelup_info_no_sub_dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24levelup_info_no_sub_dtorjjjj");
+u32 levelup_info_no_sub_dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&dk_sprite_message_vtable;
     *(u32*)((u32)r4 + (s32)(0)) = r15;
@@ -1093,10 +1093,10 @@ struct Obj { void (**vt)(Obj*); };
 /*TARGET 0031ca20*/
 // 0x002fdf30: definition moved into src/newlib/libc/mlock.c
 
-void func_0031ca20(u8* o) asm("func_0031ca20");
+void levelup_info_no_sub_dtor_delete(u8* o) asm("levelup_info_no_sub_dtor_delete");
 // 0x002fdf30: definition moved into src/newlib/libc/mlock.c
 
-void func_0031ca20(u8* o) {
+void levelup_info_no_sub_dtor_delete(u8* o) {
     *(u8**)o = dk_sprite_message_vtable;
     dk__Sprite__dtor_3(o);
     SysAllocator* al = dk_obj2d_heap->alloc;
@@ -1114,8 +1114,8 @@ extern HU31ca70 D_00347f80_31ca70 asm("dk_obj2d_heap");
 extern u8 D_0034a700_31ca70[] asm("dk_levelup_info_vtable");
 extern u8 D_00347f98_31ca70[] asm("dk_obj2d_vtable");
 struct E31ca70 { u8 d[600]; };
-void func_0031c9f8(E31ca70*) asm("func_0031c9f8");
-void func_0031c980(E31ca70*) asm("func_0031c980");
+void levelup_info_no_sub_dtor(E31ca70*) asm("levelup_info_no_sub_dtor");
+void levelup_info_opt_summon_dtor(E31ca70*) asm("levelup_info_opt_summon_dtor");
 void obj_dtor_parts_b(E31ca70*) asm("obj_dtor_parts_b");
 struct MA31ca70 { u8 hdr[8]; E31ca70 e[16]; };
 struct MB31ca70 { u8 hdr[8]; E31ca70 e[4]; };
@@ -1125,8 +1125,8 @@ static inline __attribute__((always_inline)) void name(M* m) \
 { \
     if (m->e != 0) { E31ca70* p = m->e + n; E31ca70* b = m->e; for (;;) { if (b == p) break; --p; fn(p); } } \
 }
-DEL31ca70(DelC31ca70, MB31ca70, 4, func_0031c9f8)
-DEL31ca70(DelB31ca70, MB31ca70, 4, func_0031c980)
+DEL31ca70(DelC31ca70, MB31ca70, 4, levelup_info_no_sub_dtor)
+DEL31ca70(DelB31ca70, MB31ca70, 4, levelup_info_opt_summon_dtor)
 DEL31ca70(DelA31ca70, MA31ca70, 16, obj_dtor_parts_b)
 #undef DEL31ca70
 /*TARGET 0031ca70*/
@@ -1145,8 +1145,8 @@ void dk__LEVELUP_INFO__dtor_delete(O31ca70* o)
 
 // 0031cb58 (was src/anon/batch_w88.cpp)
 namespace n0031cb58 {
-void func_0031c9f8(u8*) asm("func_0031c9f8");
-void func_0031c980(u8*) asm("func_0031c980");
+void levelup_info_no_sub_dtor(u8*) asm("levelup_info_no_sub_dtor");
+void levelup_info_opt_summon_dtor(u8*) asm("levelup_info_opt_summon_dtor");
 void obj_dtor_parts_b(u8*) asm("obj_dtor_parts_b");
 extern u8 dk_levelup_info_vtable[] asm("dk_levelup_info_vtable");
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
@@ -1156,14 +1156,14 @@ static inline void Dtor1cb58a(u8* self) {
     if (self + 8 != 0) {
         u8* e = self + 2408;
     l:
-        if (self + 8 != e) { e -= 600; func_0031c9f8(e); goto l; }
+        if (self + 8 != e) { e -= 600; levelup_info_no_sub_dtor(e); goto l; }
     }
 }
 static inline void Dtor1cb58b(u8* self) {
     if (self + 8 != 0) {
         u8* e = self + 2408;
     l:
-        if (self + 8 != e) { e -= 600; func_0031c980(e); goto l; }
+        if (self + 8 != e) { e -= 600; levelup_info_opt_summon_dtor(e); goto l; }
     }
 }
 static inline void Dtor1cb58c(u8* self) {
@@ -2124,8 +2124,8 @@ extern u32 D_0034b278 asm("D_0034b278");
 struct VObj { void (**vt)(...); };
 typedef void (*DtorFn)(u8*);
 /*TARGET 0031dee8*/
-void func_0031dee8(u8* a0) asm("func_0031dee8");
-void func_0031dee8(u8* a0) {
+void Panel_dtor_delete(u8* a0) asm("Panel_dtor_delete");
+void Panel_dtor_delete(u8* a0) {
     *(u32*)a0 = (u32)&D_0034b250;
     u8* end = a0 + 4144;
     *(u32*)end = (u32)&D_00348698;

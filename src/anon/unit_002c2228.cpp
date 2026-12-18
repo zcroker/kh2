@@ -348,7 +348,7 @@ void func_002c26f8(WmLanding* t)
         *(u32*)e2 = (u32)tz_lay_seq_vtable;
         e2 += 432;
     }
-    t->field_2028 = 0; t->field_202c = 0; t->exit_kind = 0; t->state = 0;
+    t->field_2028 = 0; t->story_kind = 0; t->exit_kind = 0; t->state = 0;
     t->field_2038 = 0; t->num_ent_a = 0; t->num_ent_b = 0; t->field_2044 = 0;
     u8* e3 = t->img[0].b;
     for (s32 i = 7; i != -1; i--) {
@@ -441,7 +441,7 @@ void dk__WM_LANDING__WM_LANDING(WmLanding* t)
         *(u32*)e2 = (u32)tz_lay_seq_vtable;
         e2 += 432;
     }
-    t->field_2028 = 0; t->field_202c = 0; t->exit_kind = 0; t->state = 0;
+    t->field_2028 = 0; t->story_kind = 0; t->exit_kind = 0; t->state = 0;
     t->field_2038 = 0; t->num_ent_a = 0; t->num_ent_b = 0; t->field_2044 = 0;
     u8* e3 = t->img[0].b;
     for (s32 i = 7; i != -1; i--) {

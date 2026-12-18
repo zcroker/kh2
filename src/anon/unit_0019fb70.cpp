@@ -140,8 +140,8 @@ void YS__ACTION_BLOW___land(u32 a0, u32 a1, u32 a2) {
 
 // ---- 0019fd88 from src/anon/batch_w4.cpp
 namespace n0019fd88 {
-void func_0019fd88(void** o, u32 a) asm("func_0019fd88");
-void func_0019fd88(void** o, u32 a) {
+void YS__ACTION_BLOW__land(void** o, u32 a) asm("YS__ACTION_BLOW__land");
+void YS__ACTION_BLOW__land(void** o, u32 a) {
     ((void (*)(void*, u32, u32))((void**)*o)[9])(o, a, 0);
 }
 }  // namespace n0019fd88
@@ -187,8 +187,8 @@ void YS__OBJ__fly(u8* self, W1545V4* v, f32 s) {
 // ---- 0019fe48 from src/anon/tiny_auto80_queue.cpp
 namespace n0019fe48 {
 void kn__MotionPrototype0__calcLimitValue(u32, u32, f32, f32) asm("_Z36kn__MotionPrototype0__calcLimitValuejjff");
-u32 func_0019fe48(u32 a0, u32, u32 a2) asm("_Z13func_0019fe48jjj");
-u32 func_0019fe48(u32 a0, u32, u32 a2) {
+u32 YS__ACTION__calc_movement_obj_limit(u32 a0, u32, u32 a2) asm("_Z35YS__ACTION__calc_movement_obj_limitjjj");
+u32 YS__ACTION__calc_movement_obj_limit(u32 a0, u32, u32 a2) {
     f32 v = ((YsObj19fb70*)a2)->field_f0;
     kn__MotionPrototype0__calcLimitValue(a0, a2, v, v);
     return a0;

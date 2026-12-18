@@ -285,7 +285,7 @@ classes such as YS::OBJ, YS::STDOBJ, Ti::MGObj, dk::Obj2D). Tables whose entries
 | D_0032b9ec | MENU_taskManager (applied: `menu_task_manager`) | unsigned int[6] (data_00329790.c) | likely | 5 | MENU::CreateThread passes it to TASK_MANAGER::create_thread |
 | D_0032bb20 | AREA_mapJumpExec (applied: `area_map_jump_exec`) | defined in a unit or rodata | sure | 10 | AREA::IsMapJumpExec returns D_0032bb20 != 0 |
 | D_0032bae0 | area_current (applied: `area_current`) | defined in a unit or rodata | likely | 207 | u8 world + u8 area (D_0032bae1) of the current map: compared with 2056/781, passed to YS::AREAINFO::Get, AREA::setCurrent writes it |
-| D_0032bb30 | save_data (applied: `save_data`) | defined in a unit or rodata | likely | 187 | big save block: YS::LEVELUP::AddExp, set_flag_impl, SUMMON::LeaveTink (.field_3527) write into it; halfword table at +0x3948 |
+| D_0032bb30 | save_data (applied: `save_data`) | defined in a unit or rodata | likely | 187 | big save block: YS::LEVELUP::AddExp, set_flag_impl, SUMMON::LeaveTink (.summon_form) write into it; halfword table at +0x3948 |
 | D_0032e020 | saveram_battle (applied: `saveram_battle`) | defined in a unit or rodata | likely | 144 | passed to YS::SAVERAM_BATTLE::inc_kill_count / get_partram / get_formram |
 | D_0032dec0 | MENUFLAG_bits (applied: `menuflag_bits`) | defined in a unit or rodata | sure | 11 | MENUFLAG_Reset clears bit n of D_0032dec0[n>>5] |
 | D_0032df30 | SAVEFLAG_bits (applied: `saveflag_bits`) | defined in a unit or rodata | sure | 16 | YS::SAVEFLAG::Set sets bit n of D_0032df30[n>>5] |

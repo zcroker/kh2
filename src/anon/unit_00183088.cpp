@@ -878,12 +878,12 @@ void ys_obj_fly_to_jump(u8* self) asm("_ZN2YS3OBJ11fly_to_jumpEv");
 void ys_obj_fly_to_jump(u8* self) {
     YsMoveObj* o = (YsMoveObj*)self;
     func_0016bd60(self, 1);
-    f32 t = o->field_860[1] / 0.408163249f;
+    f32 t = o->jump_vel[1] / 0.408163249f;
     o->field_dc_u = 0;
     o->jump_up_time_u = 0;
     o->jump_time = t;
     o->field_d8 = o->pos[1] - t * 0.408163249f * t * 0.5f;
-    vcopy(o->vel, o->field_860);
+    vcopy(o->vel, o->jump_vel);
 }
 }  // namespace o_46f8
 

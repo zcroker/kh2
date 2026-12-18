@@ -146,7 +146,7 @@ void Tz__CmAbility__GetAbilityInfo(void) {
     n = 0;
     i = 0;
     src = (u16*)(((CmPartyInfo27*)func_00281180(cm_top_party_info, who))->field_244 + 80);
-    cm_ability_work->h2 = ((CmPartyInfo27*)func_00281180(cm_top_party_info, who))->field_18e;
+    cm_ability_work->h2 = ((CmPartyInfo27*)func_00281180(cm_top_party_info, who))->ap_max;
     for (i = 0; i < 80; i++, src++) {
         u16 id = src[2] & 0x7fff;
         u8* info;

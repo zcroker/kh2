@@ -430,8 +430,8 @@ void func_002c19b0(u32, WmActor* o) {
 // ---- 002c1a18 from src/anon/batch_wlit.cpp
 namespace n002c1a18 {
 void kn__MotionPrototype0__calcLimitValue(u8* p, u32 a, f32 x, f32 y) asm("kn__MotionPrototype0__calcLimitValue");
-u8* func_002c1a18(u8* p, u32 a, u32 b) asm("func_002c1a18");
-u8* func_002c1a18(u8* p, u32 a, u32 b) { f32 f = 0.95f; kn__MotionPrototype0__calcLimitValue(p, b, f, f); return p; }
+u8* worldmap__ActionDash__calc_movement(u8* p, u32 a, u32 b) asm("worldmap__ActionDash__calc_movement");
+u8* worldmap__ActionDash__calc_movement(u8* p, u32 a, u32 b) { f32 f = 0.95f; kn__MotionPrototype0__calcLimitValue(p, b, f, f); return p; }
 }  // namespace n002c1a18
 
 // .rodata tables of this file, emitted in place: worldmap::Gumi::getCourseName message ids

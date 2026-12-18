@@ -44,7 +44,7 @@ typedef char check_KnModelSKL_flags[(offsetof(KnModelSKL, flags) == 0x0c) ? 1 : 
 // Texture-fade parameters given to kn__ModelSKL__setTexfade.
 struct KnTexfadeParam {
     u8 pad_00[7];
-    u8 field_07;         // 0x07: blend argument
+    u8 blend_mode;         // 0x07: blend argument
     u8 pad_08[8];
     u64 field_10;        // 0x10: GS register value
     u64 field_18;        // 0x18: GS register value

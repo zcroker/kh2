@@ -29,12 +29,12 @@ struct DkFace {
     DkSprite spr;               // 0x000
     u8 pad_0x198[8];
     u8 image[0x1a0];            // 0x1a0 YI::IMAGE
-    s32 field_340;              // 0x340 number of entries summed in dk_face_calc_image_buffer_addrs
+    s32 image_count;              // 0x340 number of entries summed in dk_face_calc_image_buffer_addrs
     u8 has_image;               // 0x344 set when the face image was loaded
     u8 pad_0x345[0xb];
 };
 DKG_CHECK(DkFace, image, 0x1a0);
-DKG_CHECK(DkFace, field_340, 0x340);
+DKG_CHECK(DkFace, image_count, 0x340);
 DKG_CHECK(DkFace, has_image, 0x344);
 typedef char dkg_check_DkFace_size[(sizeof(DkFace) == 0x350) ? 1 : -1];
 
@@ -48,25 +48,25 @@ struct DkGaugeEnemy {
     u8 pad_0x28[0x3cc0 - 0x28];
     s32 hp;                     // 0x3cc0
     s32 max_hp;                 // 0x3cc4
-    s32 field_3cc8;             // 0x3cc8
-    s32 field_3ccc;             // 0x3ccc
-    s32 field_3cd0;             // 0x3cd0 (max_hp - 1) / 200, number of bars
-    s32 field_3cd4;             // 0x3cd4
-    s32 field_3cd8;             // 0x3cd8
-    s32 field_3cdc;             // 0x3cdc
+    s32 disp_hp;             // 0x3cc8
+    s32 last_hp;             // 0x3ccc
+    s32 bar_count;             // 0x3cd0 (max_hp - 1) / 200, number of bars
+    s32 top_bar_hp;             // 0x3cd4
+    s32 disp_bar_hp;             // 0x3cd8
+    s32 cur_bar_hp;             // 0x3cdc
     u8 field_3ce0;              // 0x3ce0
-    u8 field_3ce1;              // 0x3ce1
+    u8 on_last_bar;              // 0x3ce1
 };
 DKG_CHECK(DkGaugeEnemy, flags, 0xc);
 DKG_CHECK(DkGaugeEnemy, pos_x, 0x20);
 DKG_CHECK(DkGaugeEnemy, hp, 0x3cc0);
 DKG_CHECK(DkGaugeEnemy, max_hp, 0x3cc4);
-DKG_CHECK(DkGaugeEnemy, field_3cc8, 0x3cc8);
-DKG_CHECK(DkGaugeEnemy, field_3ccc, 0x3ccc);
-DKG_CHECK(DkGaugeEnemy, field_3cd0, 0x3cd0);
-DKG_CHECK(DkGaugeEnemy, field_3cdc, 0x3cdc);
+DKG_CHECK(DkGaugeEnemy, disp_hp, 0x3cc8);
+DKG_CHECK(DkGaugeEnemy, last_hp, 0x3ccc);
+DKG_CHECK(DkGaugeEnemy, bar_count, 0x3cd0);
+DKG_CHECK(DkGaugeEnemy, cur_bar_hp, 0x3cdc);
 DKG_CHECK(DkGaugeEnemy, field_3ce0, 0x3ce0);
-DKG_CHECK(DkGaugeEnemy, field_3ce1, 0x3ce1);
+DKG_CHECK(DkGaugeEnemy, on_last_bar, 0x3ce1);
 
 // Common head of dk::GAUGE_FRIEND and dk::GAUGE_PLAYER.
 struct DkGaugeParty {
@@ -110,7 +110,7 @@ DKG_CHECK(DkGaugeFriend, field_15a2, 0x15a2);
 // dk::GAUGE_PLAYER.
 struct DkGaugePlayer : DkGaugeParty {
     u8 pad_0x390[0x3cf0 - 0x390];
-    u32 field_3cf0;             // 0x3cf0 state code compared with YsSheet.field_1af
+    u32 state;             // 0x3cf0 state code compared with YsSheet.field_1af
     u8 field_3cf4;              // 0x3cf4
     u8 field_3cf5;              // 0x3cf5
     u8 field_3cf6;              // 0x3cf6
@@ -120,7 +120,7 @@ struct DkGaugePlayer : DkGaugeParty {
     u8 field_3cfa;              // 0x3cfa
     u8 field_3cfb;              // 0x3cfb
 };
-DKG_CHECK(DkGaugePlayer, field_3cf0, 0x3cf0);
+DKG_CHECK(DkGaugePlayer, state, 0x3cf0);
 DKG_CHECK(DkGaugePlayer, field_3cf4, 0x3cf4);
 DKG_CHECK(DkGaugePlayer, field_3cf8, 0x3cf8);
 DKG_CHECK(DkGaugePlayer, field_3cfa, 0x3cfa);

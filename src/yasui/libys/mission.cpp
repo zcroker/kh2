@@ -460,9 +460,9 @@ void YS__MISSION__set_flags528(u32 a0) {
     u32 s0 = a0;
     if (func_001bb4a0() != 0) {
         YsMission* v0 = func_001bbcb0();
-        u32 t7 = v0->field_528;
+        u32 t7 = v0->mission_flags;
         t7 |= s0;
-        v0->field_528 = t7;
+        v0->mission_flags = t7;
     }
 }
 
@@ -470,10 +470,10 @@ void YS__MISSION__clear_flags528(u32 a0) {
     u32 s0 = a0;
     if (func_001bb4a0() != 0) {
         YsMission* v0 = func_001bbcb0();
-        u32 t7 = v0->field_528;
+        u32 t7 = v0->mission_flags;
         u32 t6 = ~s0;
         t7 &= t6;
-        v0->field_528 = t7;
+        v0->mission_flags = t7;
     }
 }
 

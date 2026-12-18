@@ -41,7 +41,7 @@ struct DkCommandDraw {
     u8 pad_2aa[2];
     f32 field_2ac;             // 0x2ac
     f32 field_2b0;             // 0x2b0
-    f32 field_2b4;             // 0x2b4
+    f32 scale;             // 0x2b4
 };
 typedef char check_DkCommandDraw_flags[(offsetof(DkCommandDraw, flags) == 0xc) ? 1 : -1];
 typedef char check_DkCommandDraw_18[(offsetof(DkCommandDraw, field_18) == 0x18) ? 1 : -1];
@@ -55,7 +55,7 @@ typedef char check_DkCommandDraw_sprite[(offsetof(DkCommandDraw, sprite) == 0x10
 typedef char check_DkCommandDraw_29c[(offsetof(DkCommandDraw, player_cmd) == 0x29c) ? 1 : -1];
 typedef char check_DkCommandDraw_2a8[(offsetof(DkCommandDraw, on) == 0x2a8) ? 1 : -1];
 typedef char check_DkCommandDraw_2ac[(offsetof(DkCommandDraw, field_2ac) == 0x2ac) ? 1 : -1];
-typedef char check_DkCommandDraw_2b4[(offsetof(DkCommandDraw, field_2b4) == 0x2b4) ? 1 : -1];
+typedef char check_DkCommandDraw_2b4[(offsetof(DkCommandDraw, scale) == 0x2b4) ? 1 : -1];
 typedef char check_DkCommandDraw_size[(sizeof(DkCommandDraw) == 0x2b8) ? 1 : -1];
 
 // dk::COMMAND_ONE (vtable dk_command_one_vtable): a dk::Sprite followed by its own fields and a

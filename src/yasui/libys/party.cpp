@@ -849,7 +849,7 @@ typedef u32 (*VirtFn)(Obj*, Arg*);
 typedef u32 (*Func_001db610_cb)(u32, u32);
 typedef u32 (*Method1)(u32);
 
-u32 func_00176760(u32 a0) {
+u32 YS__PARTY___OVR_attack(u32 a0) {
     u32 s0 = (u32)YS_PARTY(a0)->motion;
     f32 f20 = 0.0f;
 

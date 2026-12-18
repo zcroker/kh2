@@ -861,7 +861,7 @@ void ryj__LAST_XEMNUS_LASER__start(u8* p) {
     ryj__LAST_XEMNUS_LASER__setup(p);
     RyjXLaserMng* m = (RyjXLaserMng*)p;
     m->state = 1;
-    m->field_dec = m->nlasers;
+    m->laser_countdown = m->nlasers;
     m->field_de8_i = 0;
     m->field_de4_i = 0;
 }
@@ -883,7 +883,7 @@ void ryj_xlaser_state1_activate_lasers(u8* a0)
     }
     if (0.25f <= o->field_de4) {
         do {
-            s32 n = o->field_dec;
+            s32 n = o->laser_countdown;
             if (n <= 0) {
                 o->field_de8 = 0;
                 o->field_de4 = 0;
@@ -892,7 +892,7 @@ void ryj_xlaser_state1_activate_lasers(u8* a0)
             }
             {
                 s32 m = n - 1;
-                o->field_dec = m;
+                o->laser_countdown = m;
                 ryj_laser_set_state1(o->lasers + m * 48);
             }
             o->field_de4 -= 0.25f;
@@ -1035,13 +1035,13 @@ void ryj__LAST_XEMNUS_LASER__stop_se(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32
 void ryj__LAST_XEMNUS_LASER__stop_se(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
     r16 = r4;
-    r15 = ((RyjXLaserMng*)r4)->field_e00;
+    r15 = ((RyjXLaserMng*)r4)->se_handle;
     r4 = r15;
     if ((s32)r15 >= 0) {
         r5 = (u32)((s32)0u + (120));
         ((void(*)(u32,u32,u32,u32,u32,u32,u32,u32))SOUND__destroySe)(r4, r5, r6, r7, r8, r9, r10, r11);
         r15 = (u32)((s32)0u + (-1));
-        ((RyjXLaserMng*)r16)->field_e00 = r15;
+        ((RyjXLaserMng*)r16)->se_handle = r15;
     }
 }
 }  // namespace n001e21f8
@@ -1308,8 +1308,8 @@ void ryj__LAST_XEMNUS_LASER__LAST_XEMNUS_LASER(u8* p) {
     m->nlasers = 0;
     m->obj = 0;
     m->field_de4_i = 0;
-    m->field_dec = 0;
-    m->field_e00 = -1;
+    m->laser_countdown = 0;
+    m->se_handle = -1;
     ryj__LAST_XEMNUS_LASER__init(p);
 }
 }  // namespace n001e2788
@@ -1322,12 +1322,12 @@ extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
 void ryj__LAST_XEMNUS_LASER__clear(u8* p) asm("ryj__LAST_XEMNUS_LASER__clear");
 void ryj__LAST_XEMNUS_LASER__clear(u8* p) {
     RyjXLaserMng* m = (RyjXLaserMng*)p;
-    m->field_e00 = -1;
+    m->se_handle = -1;
     m->slots = 0;
     m->nlasers = 0;
     m->obj = 0;
     m->field_de4_i = 0;
-    m->field_dec = 0;
+    m->laser_countdown = 0;
     m->state = 0;
     ryj__LAST_XEMNUS_LASER__init(p);
 }

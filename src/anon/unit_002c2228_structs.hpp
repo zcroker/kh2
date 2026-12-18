@@ -68,7 +68,7 @@ struct WmLanding {
     TzLaySeq ent_a[8];        // 0x0528
     TzLaySeq ent_b[8];        // 0x12a8
     u32 field_2028;               // 0x2028
-    u32 field_202c;               // 0x202c
+    u32 story_kind;               // 0x202c
     s32 exit_kind;                // 0x2030  0: none, 1: jump field (destroy)
     s32 state;                    // 0x2034
     u32 field_2038;               // 0x2038

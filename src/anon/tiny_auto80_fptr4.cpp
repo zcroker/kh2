@@ -672,9 +672,9 @@ u32 YS__VOICE_IOP__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x00319f88: definit
 
 u32 rect_sprite_2_dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031bab8: definition moved into src/anon/unit_0031b9e0.cpp
 
-u32 func_0031c980(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031c980: definition moved into src/anon/unit_0031b9e0.cpp
+u32 levelup_info_opt_summon_dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031c980: definition moved into src/anon/unit_0031b9e0.cpp
 
-u32 func_0031c9f8(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031c9f8: definition moved into src/anon/unit_0031b9e0.cpp
+u32 levelup_info_no_sub_dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031c9f8: definition moved into src/anon/unit_0031b9e0.cpp
 
 u32 YI__WIN_SEQ__dtor(u32 a0, u32 a1, u32 a2, u32 a3);  // 0x0031e668: definition moved into src/anon/unit_0031e268.cpp
 

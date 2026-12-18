@@ -27,16 +27,16 @@ void func_0018aac0(YsNpc* p) asm("func_0018aac0");
 void func_0018aac0(YsNpc* p) {
     YS__STDOBJ__STDOBJ_base(p);
     p->vtable = D_0034ee90;
-    p->field_a20.field_4 = p->field_a20.field_0 = 0.0f;
+    p->npc_fade.field_4 = p->npc_fade.field_0 = 0.0f;
     p->field_a30 = 0;
     npc_trap_rtn_action_clear(&p->rtn_action);
-    npc_trap_rtn_action_clear(&p->field_aa0);
+    npc_trap_rtn_action_clear(&p->saved_rtn_action);
     p->field_b00 = 0.0f;
     p->flags_588 |= 8;
     p->flags_600 = (p->flags_600 & ~0x78) | 0x18;
     p->field_b08 = 0;
     p->option_flags[0] = 0;
-    p->field_b0c = 0;
+    p->fade_wait = 0;
     p->time_param[0] = 360.0f;
     p->time_param[1] = 720.0f;
     p->time_param[2] = 60.0f;
@@ -58,16 +58,16 @@ void YS__NPC__NPC(YsNpc* p) asm("YS__NPC__NPC");
 void YS__NPC__NPC(YsNpc* p) {
     YS__STDOBJ__STDOBJ_base(p);
     p->vtable = D_0034ee90;
-    p->field_a20.field_4 = p->field_a20.field_0 = 0.0f;
+    p->npc_fade.field_4 = p->npc_fade.field_0 = 0.0f;
     p->field_a30 = 0;
     npc_trap_rtn_action_clear(&p->rtn_action);
-    npc_trap_rtn_action_clear(&p->field_aa0);
+    npc_trap_rtn_action_clear(&p->saved_rtn_action);
     p->field_b00 = 0.0f;
     p->flags_588 |= 8;
     p->flags_600 = (p->flags_600 & ~0x78) | 0x18;
     p->field_b08 = 0;
     p->option_flags[0] = 0;
-    p->field_b0c = 0;
+    p->fade_wait = 0;
     p->time_param[0] = 360.0f;
     p->time_param[1] = 720.0f;
     p->time_param[2] = 60.0f;
@@ -189,16 +189,16 @@ void func_0018ae30(YsNpc* p) {
     if (t && t[28] == 2) {
         YsFade* s = &p->fade;
         if (!nz(s->field_4) && !YS__STATUS__IsDisableZone() && !(((YsUnitGroup*)p->unit_group)->flags & 8)) {
-            if (++p->field_b0c >= 5) {
+            if (++p->fade_wait >= 5) {
                 if (!(p->flags_7f8 & 0x10)) {
                     f32 c = 10.0f;
                     YS__FADE__start(s, 1.0f, 0.0f, c);
                 }
                 p->flags_7f8 |= 0x10;
             }
-        } else p->field_b0c = 0;
+        } else p->fade_wait = 0;
     }
-    if (p->field_b0c || nz(p->fade.field_4)) p->flags_108 |= 0x40;
+    if (p->fade_wait || nz(p->fade.field_4)) p->flags_108 |= 0x40;
     else p->flags_108 &= ~0x40;
     YS__OBJ___OVR_pre_exec(p);
 }
@@ -285,8 +285,8 @@ void YS__LOOKAT__start(void*, void*, s32, f32) asm("YS__LOOKAT__start");
 void npc_exec_turn_fade(YsNpc* p) asm("npc_exec_turn_fade");
 void npc_exec_turn_fade(YsNpc* p) {
     if (!npc_is_turn_fading(p)) return;
-    YS__FADE__exec(&p->field_a20);
-    func_0016aeb8(p, p->field_a04 + p->field_a08 * p->field_a20.field_0);
+    YS__FADE__exec(&p->npc_fade);
+    func_0016aeb8(p, p->field_a04 + p->field_a08 * p->npc_fade.field_0);
     if (npc_is_turn_fading(p)) return;
     if (p->field_a00) {
         YS__LOOKAT__start(p->lookat, p->field_a10, 0, 20.0f);
@@ -300,7 +300,7 @@ namespace n0018b198 {
 u32 npc_is_turn_fading(u32 a0) asm("_Z18npc_is_turn_fadingj");
 u32 npc_is_turn_fading(u32 a0) {
     u32 r = 1u;
-    if (((YsNpc*)a0)->field_a20.field_4 == 0.0f) {
+    if (((YsNpc*)a0)->npc_fade.field_4 == 0.0f) {
         r = 0u;
     }
     return (u32)(r & 0xffu);
@@ -403,7 +403,7 @@ void YS__NPC__after_talk(Q265g* p, f32 x) {
     if (!p->b0) {
         q = (u8*)p + 1184;
         if (YS__LOOKAT__is_exec(q)) func_001b0700(q, 0.0f);                          
-        ((YsNpc*)p)->field_aa0.field_0 = 4;
+        ((YsNpc*)p)->saved_rtn_action.field_0 = 4;
         npc_rtn_action_reset((u8*)&((YsNpc*)p)->rtn_action);
         p->f2816 = ((YsNpc*)p)->time_param[2] + 60.0f;
     }
@@ -880,7 +880,7 @@ void npc_rtn_action_reset(W78St*) asm("npc_rtn_action_reset");
 void YS__NPC__end_rtn_action(YsNpc* p) asm("YS__NPC__end_rtn_action");
 void YS__NPC__end_rtn_action(YsNpc* p) {
     W78St* s = (W78St*)&p->rtn_action;
-    *(W78St*)&p->field_aa0 = *s;
+    *(W78St*)&p->saved_rtn_action = *s;
     func_0018c480(s, 0);
     npc_rtn_action_reset(s);
     s32 m = p->rtn_action.field_0;

@@ -18,22 +18,22 @@ struct MGOPlayer : YsObj {
     u8 field_9f4[0xbf0 - 0x9f4];    // 0x9f4 (passed to func_00190128)
     f32 field_bf0;          // 0xbf0
     u8 pad_0xbf4[0x20];
-    u8* field_c14;          // 0xc14 (object: target pos, collision)
+    u8* target_obj;          // 0xc14 (object: target pos, collision)
     u8* field_c18;          // 0xc18 (object: its +0x140 gets a motion)
     u32 field_c1c;          // 0xc1c (object handle; set by Ti__MGOarashiPiglet__set_field3100)
-    f32 field_c20[4];       // 0xc20 (direction; [0] set to +-1, [3] flag)
+    f32 face_dir[4];       // 0xc20 (direction; [0] set to +-1, [3] flag)
     u32 field_c30;          // 0xc30 (effect handle)
     u32 field_c34;          // 0xc34 (effect handle)
-    u32 field_c38;          // 0xc38 (MGOarashiGimObj for the tornado attack)
+    u32 tornado_obj;          // 0xc38 (MGOarashiGimObj for the tornado attack)
     s32 field_c3c;          // 0xc3c
 };
 U2D4548_CHECK(MGOPlayer, field_9f4, 0x9f4);
 U2D4548_CHECK(MGOPlayer, field_bf0, 0xbf0);
-U2D4548_CHECK(MGOPlayer, field_c14, 0xc14);
+U2D4548_CHECK(MGOPlayer, target_obj, 0xc14);
 U2D4548_CHECK(MGOPlayer, field_c1c, 0xc1c);
-U2D4548_CHECK(MGOPlayer, field_c20, 0xc20);
+U2D4548_CHECK(MGOPlayer, face_dir, 0xc20);
 U2D4548_CHECK(MGOPlayer, field_c30, 0xc30);
-U2D4548_CHECK(MGOPlayer, field_c38, 0xc38);
+U2D4548_CHECK(MGOPlayer, tornado_obj, 0xc38);
 U2D4548_CHECK(MGOPlayer, field_c3c, 0xc3c);
 
 // Ti::MGOarashiPiglet. Only the fields used in this unit.
@@ -175,7 +175,7 @@ struct MGOGimObj {
     f32 field_b40[4];       // 0xb40
     f32 angle;              // 0xb50 (wrapped to -pi..pi, fed to cos/sin)
     f32 field_b54;          // 0xb54 (scales the cos/sin offset)
-    f32 field_b58;          // 0xb58 (added to angle each frame)
+    f32 angle_speed;          // 0xb58 (added to angle each frame)
     u8 pad_0xb5c[0xb6c - 0xb5c];
     s32 field_b6c;          // 0xb6c
     u8 pad_0xb70[0xb7c - 0xb70];
@@ -199,7 +199,7 @@ U2D4548_CHECK(MGOGimObj, dir, 0xb30);
 U2D4548_CHECK(MGOGimObj, field_b3c, 0xb3c);
 U2D4548_CHECK(MGOGimObj, field_b40, 0xb40);
 U2D4548_CHECK(MGOGimObj, angle, 0xb50);
-U2D4548_CHECK(MGOGimObj, field_b58, 0xb58);
+U2D4548_CHECK(MGOGimObj, angle_speed, 0xb58);
 U2D4548_CHECK(MGOGimObj, field_b6c, 0xb6c);
 U2D4548_CHECK(MGOGimObj, timer, 0xb7c);
 U2D4548_CHECK(MGOGimObj, field_b80, 0xb80);

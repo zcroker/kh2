@@ -861,9 +861,9 @@ void trap_obj_recov_holylight(BD_VALUE* bd) { YS_MICKEY_recov_holylight(((YsTrap
 
 // ---- 00172ec8 gap
 namespace g00172ec8 {
-void func_00179f80(YsTrapObj*) asm("func_00179f80");
+void YS__PLAYER__reraise_full_hp(YsTrapObj*) asm("YS__PLAYER__reraise_full_hp");
 void func_00172ec8(BD_VALUE* bd) asm("func_00172ec8");
-void func_00172ec8(BD_VALUE* bd) { func_00179f80(((YsTrapRef*)bd[0].p)->obj); }
+void func_00172ec8(BD_VALUE* bd) { YS__PLAYER__reraise_full_hp(((YsTrapRef*)bd[0].p)->obj); }
 void YS__ACT__TABLE__clear(s32) asm("YS__ACT__TABLE__clear");
 void func_00172ee8(BD_VALUE* bd) asm("func_00172ee8");
 void func_00172ee8(BD_VALUE* bd) { YS__ACT__TABLE__clear(bd[0].i); }

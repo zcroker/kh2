@@ -13,7 +13,7 @@ void* func_00102508_r(void*, u32) asm("_ZN12TASK_MANAGER6CreateEPvj");
 extern u8 D_0038aa50[];
 struct FieldMode { u32 vt; void* manager; u8 pad8[24]; void* setup; void* ensure; u32 f28; };
 extern FieldMode D_0032b968_m asm("D_0032b968");
-void func_001050b8(void);
+void AREA__ClearMapJumpExec(void);
 void func_00102b68_v(void) asm("field_init_sound");
 void dk__Field__init(void);
 void gb__PLAYER_CAMERA__exec(void);
@@ -33,7 +33,7 @@ void dk__JumpEffect__outByType(s32);
 void func_00102a70(TASK* t) {
     pad_set_button_map(1);
     D_0032b968_m.manager = func_00102508_r(D_0038aa50, 0x14000);
-    func_001050b8();
+    AREA__ClearMapJumpExec();
     func_00102b68_v();
     dk__Field__init();
     gb__PLAYER_CAMERA__exec();

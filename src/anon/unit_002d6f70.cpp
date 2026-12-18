@@ -337,8 +337,8 @@ namespace n002d7630 {
 void clear_obj_fields(u32 a0) asm("_Z16clear_obj_fieldsj");
 void clear_obj_fields(u32 a0) {
     TiMgHachimitsu* o = (TiMgHachimitsu*)a0;
-    o->field_1d4 = 0;
-    o->field_1d8 = 0;
+    o->range_max = 0;
+    o->range_min = 0;
     o->field_90 = 0;
     TiMgHachimitsu* t5 = o;
     s32 t4 = 2;
@@ -1156,7 +1156,7 @@ void Ti__MGHachimitsu__task_post_exec(BD_VALUE* bd) { Ti__MGHachimitsu__post_exe
 namespace n002d8d40 {
 /*TARGET 002d8d40*/
 void Ti__MGHachimitsu__get_horizontal_range(u8* a, f32* b, f32* c) asm("Ti__MGHachimitsu__get_horizontal_range");
-void Ti__MGHachimitsu__get_horizontal_range(u8* a, f32* b, f32* c) { TiMgHachimitsu* o = (TiMgHachimitsu*)a; *b = *(f32*)&o->field_1d8 + 30.0f; *c = *(f32*)&o->field_1d4 - 30.0f; }
+void Ti__MGHachimitsu__get_horizontal_range(u8* a, f32* b, f32* c) { TiMgHachimitsu* o = (TiMgHachimitsu*)a; *b = *(f32*)&o->range_min + 30.0f; *c = *(f32*)&o->range_max - 30.0f; }
 }  // namespace n002d8d40
 
 // 002d8d68 (was src/anon/batch_w2463_nsa.cpp)

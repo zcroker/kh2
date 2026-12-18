@@ -6633,8 +6633,8 @@ extern HU31ca70 D_00347f80_31ca70 asm("dk_obj2d_heap");
 extern u8 D_0034a700_31ca70[] asm("dk_levelup_info_vtable");
 extern u8 D_00347f98_31ca70[] asm("dk_obj2d_vtable");
 struct E31ca70 { u8 d[600]; };
-void func_0031c9f8(E31ca70*);
-void func_0031c980(E31ca70*);
+void levelup_info_no_sub_dtor(E31ca70*);
+void levelup_info_opt_summon_dtor(E31ca70*);
 void obj_dtor_parts_b(E31ca70*);
 struct MA31ca70 { u8 hdr[8]; E31ca70 e[16]; };
 struct MB31ca70 { u8 hdr[8]; E31ca70 e[4]; };
@@ -6644,8 +6644,8 @@ static inline __attribute__((always_inline)) void name(M* m) \
 { \
     if (m->e != 0) { E31ca70* p = m->e + n; E31ca70* b = m->e; for (;;) { if (b == p) break; --p; fn(p); } } \
 }
-DEL31ca70(DelC31ca70, MB31ca70, 4, func_0031c9f8)
-DEL31ca70(DelB31ca70, MB31ca70, 4, func_0031c980)
+DEL31ca70(DelC31ca70, MB31ca70, 4, levelup_info_no_sub_dtor)
+DEL31ca70(DelB31ca70, MB31ca70, 4, levelup_info_opt_summon_dtor)
 DEL31ca70(DelA31ca70, MA31ca70, 16, obj_dtor_parts_b)
 void dk__LEVELUP_INFO__dtor_delete(O31ca70* o);  // 0x0031ca70: definition moved into src/anon/unit_0031b9e0.cpp
 

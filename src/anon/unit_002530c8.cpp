@@ -310,8 +310,8 @@ void CampMenu::SetJmStartMenu(s32 menu) {
 namespace n002535c0 {
 extern s32 camp_menu_jm_start_menu asm("camp_menu_jm_start_menu");
 /*TARGET 002535c0*/
-s32 func_002535c0(void) asm("func_002535c0");
-s32 func_002535c0(void) { return camp_menu_jm_start_menu; }
+s32 Tz__CampMenu__GetJmStartMenu(void) asm("Tz__CampMenu__GetJmStartMenu");
+s32 Tz__CampMenu__GetJmStartMenu(void) { return camp_menu_jm_start_menu; }
 }  // namespace n002535c0
 
 // 002535d0 (was src/anon/batch_w46.cpp)

@@ -11939,7 +11939,7 @@ u32 func_0019f880();  // 0x0019f880: definition moved into src/anon/unit_0019ee8
 
 u32 func_0019fa08(u8* a0, u32 a1, u32 a2);  // 0x0019fa08: definition moved into src/anon/unit_0019ee80.cpp
 
-u32 func_0019fe48(u32 a0, u32, u32 a2);  // 0x0019fe48: definition moved into src/anon/unit_0019fb70.cpp
+u32 YS__ACTION__calc_movement_obj_limit(u32 a0, u32, u32 a2);  // 0x0019fe48: definition moved into src/anon/unit_0019fb70.cpp
 
 void func_001a0400(u32* param_1);  // 0x001a0400: definition moved into src/anon/unit_0019fb70.cpp
 
@@ -12264,7 +12264,7 @@ u32 duplicate_unplaced_001b7468(u32 a0) {
 
 u32 func_001b74c8(u32 a0, u32 a1);  // 0x001b74c8: definition moved into src/anon/unit_001b6a50.cpp
 
-void func_001b7508(u32 a0, s32 a1, u32 a2);  // 0x001b7508: definition moved into src/anon/unit_001b6a50.cpp
+void YS__LEVELUP__INFO__add_message_if_positive(u32 a0, s32 a1, u32 a2);  // 0x001b7508: definition moved into src/anon/unit_001b6a50.cpp
 
 u32 arg123_to_index(u32 a0, s32 a1);  // 0x001b75b0: definition moved into src/anon/unit_001b6a50.cpp
 

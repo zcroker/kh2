@@ -484,7 +484,7 @@ void skate_2ebb08(void* c, u8* o) {
     ((TsSkateObj*)o)->jump_height = 385.0f;
     h_set_skateboard_mode(o, 1);
     HV v;
-    v = *(HV*)((TsSkateObj*)o)->field_860;
+    v = *(HV*)((TsSkateObj*)o)->jump_vel;
     v.y = 0.0f;
     f32 len;
     asm volatile("lqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tvsqrt Q, $vf1x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tmtc1 $8, %0"

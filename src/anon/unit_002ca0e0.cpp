@@ -57,8 +57,8 @@ void dk__WM_GLANDING__WM_GLANDING_2(WMGlanding* p) {
     p->select = 0;
     func_0028d140((u8*)&p->light_cur);
     p->field_27c = 0;
-    p->field_280 = 0;
-    p->field_284 = 0;
+    p->menu_no = 0;
+    p->jump_on_exit = 0;
     p->field_288 = 0;
     *(u32*)&D_00361e28 = (u32)p;
     pad_set_button_map(3);
@@ -98,8 +98,8 @@ void dk__WM_GLANDING__WM_GLANDING(WMGlanding* p) {
     p->select = 0;
     func_0028d140(&p->light_cur);
     p->field_27c = 0;
-    p->field_280 = 0;
-    p->field_284 = 0;
+    p->menu_no = 0;
+    p->jump_on_exit = 0;
     p->field_288 = 0;
     D_00361e28.v = p;
     pad_set_button_map(3);
@@ -242,10 +242,10 @@ void func_002ca410(WMGlanding* a0) {
     u32 v0 = func_002c6218();
     worldmap__CameraManager__remove(v0, 2);
 
-    u32 t6 = (u32)s1->field_284;
+    u32 t6 = (u32)s1->jump_on_exit;
     if (t6 != 0) {
         if (t6 == 1) {
-            u32 a = (u32)s1->field_280;
+            u32 a = (u32)s1->menu_no;
             dk__WM_EXIT__jumpGumiMenu(a - 1);
         }
     }
@@ -286,7 +286,7 @@ void dk__WM_GLANDING__select(WMGlanding* p) {
     switch (a) {
     case -2:
         func_002cac40(4);
-        p->field_284 = 0;
+        p->jump_on_exit = 0;
         func_002ca5b8(p);
         break;
     case -4:
@@ -295,13 +295,13 @@ void dk__WM_GLANDING__select(WMGlanding* p) {
     default:
         if (func_002891e8((void*)p->select) == 0) {
             func_002cac40(2);
-            p->field_284 = 1;
+            p->jump_on_exit = 1;
             p->flags |= 1;
             func_002ca5b8(p);
             func_002ca0a8();
         } else {
             func_002cac40(2);
-            p->field_284 = 0;
+            p->jump_on_exit = 0;
             func_002ca5b8(p);
         }
         break;
@@ -354,7 +354,7 @@ void func_002ca630(WMGlanding* a0) {
         return;
     }
 
-    dk__WM_GLANDING_INFO__start((u32)s0->field_280);
+    dk__WM_GLANDING_INFO__start((u32)s0->menu_no);
     u32 s2 = func_0023f0c0(s1);
     u32 v0 = func_002ca3d0((u32)s0, 2);
     if (s2 != v0) {
@@ -466,7 +466,7 @@ void dk__WM_GLANDING__createSelectDeparture(WMGlanding* p) {
         DkSpriteMessage* v;
         u8* o;
         s32 a, b;
-        v = (DkSpriteMessage*)menuitem_alloc_from_pool(s7, s6, 58, i ? 18564 : D_00375850[p->field_280 - 1], 0);
+        v = (DkSpriteMessage*)menuitem_alloc_from_pool(s7, s6, 58, i ? 18564 : D_00375850[p->menu_no - 1], 0);
         v->sprite.sq_num = 59;
         o = (u8*)&v->sprite.seq;
         func_00138c68(v, 0, func_0023aa98(o) * i);
@@ -509,7 +509,7 @@ void func_0023f848(T2caa50*) asm("func_0023f848");
 
 void dk__WM_GLANDING__create(WMGlanding* p, u32 a, u32 b) asm("dk__WM_GLANDING__create");
 void dk__WM_GLANDING__create(WMGlanding* p, u32 a, u32 b) {
-    p->field_280 = b;
+    p->menu_no = b;
     p->field_288 = 0;
     T2caa50 t;
     func_0023f800(&t);

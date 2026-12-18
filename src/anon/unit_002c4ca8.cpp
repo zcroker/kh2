@@ -56,7 +56,7 @@ void dk__WM_LANDING__createSelectDeparture(u8* p) {
     ((WmLanding*)p)->select = (u32)g;
     for (s32 i = 0; i < 2; i++) {
         s32 id = 18564;
-        if (i == 0) id = D_00375608[(s32)((WmLanding*)p)->field_202c];
+        if (i == 0) id = D_00375608[(s32)((WmLanding*)p)->story_kind];
         u8* o = menuitem_alloc_from_pool((s32)((WmLanding*)p)->field_3548, (s32)((WmLanding*)p)->field_354c, 58, id, 0);
         ((DkSpriteMessage*)o)->sprite.sq_num = 59;
         func_00138c68(o, 0, func_0023aa98(o + 24) * i);
@@ -144,7 +144,7 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
     La98 la;
     *(Init5_98*)((WmLanding*)p)->obj_3534 = *arg;
     u8 kind = (*(u8**)(arg->obj + 2808))[4];
-    ((WmLanding*)p)->field_202c = kind;
+    ((WmLanding*)p)->story_kind = kind;
     if (dk__WM_LANDING_LIST__createLandingList((u8*)((WmLanding*)p)->img, kind, (u8*)&((WmLanding*)p)->field_2038)) ((WmLanding*)p)->state = 1;
     else ((WmLanding*)p)->state = 0;
     func_0023f800(&la);
@@ -178,9 +178,9 @@ void dk__WM_LANDING__create(u8* p, u32 res, Init5_98* arg)
             o += 76;
             e++;
         }
-        func_0023f618(((WmLanding*)p)->lyt[7].b, wm_story_msg_lookup_first(((WmLanding*)p)->field_202c));
+        func_0023f618(((WmLanding*)p)->lyt[7].b, wm_story_msg_lookup_first(((WmLanding*)p)->story_kind));
         func_00139638_4e98(((WmLanding*)p)->lyt[7].b);
-        func_0023f618(((WmLanding*)p)->lyt[8].b, wm_story_msg_lookup_second(((WmLanding*)p)->field_202c));
+        func_0023f618(((WmLanding*)p)->lyt[8].b, wm_story_msg_lookup_second(((WmLanding*)p)->story_kind));
         func_00139638_4e98(((WmLanding*)p)->lyt[8].b);
     }
     func_001391c8_4e98(p, 30002, 0);

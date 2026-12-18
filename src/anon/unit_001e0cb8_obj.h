@@ -48,12 +48,12 @@ struct RyjXLaserMng {
     u32 field_de0;         // 0xde0 freed with func_001dc920
     union { f32 field_de4; s32 field_de4_i; };  // 0xde4 timer (+= dk_vsync_func_frame_time each frame)
     union { f32 field_de8; s32 field_de8_i; };  // 0xde8 timer (+= dk_vsync_func_frame_time each frame)
-    s32 field_dec;         // 0xdec countdown over lasers
+    s32 laser_countdown;         // 0xdec countdown over lasers
     s32 combo_group;       // 0xdf0 ATTACK_CHECK::NewComboGroup
     union { f32 field_df4; s32 field_df4_i; };  // 0xdf4
     f32 field_df8;         // 0xdf8
     union { f32 field_dfc; s32 field_dfc_i; };  // 0xdfc
-    s32 field_e00;         // 0xe00 handle, -1 = none (SOUND__createSe / SOUND__destroySe)
+    s32 se_handle;         // 0xe00 handle, -1 = none (SOUND__createSe / SOUND__destroySe)
     u8 pad_0xe04[0xc];
 };
 
@@ -66,7 +66,7 @@ RYJ_CHECK(RyjXLaserMng, state, 0xdc0);
 RYJ_CHECK(RyjXLaserMng, obj, 0xdd0);
 RYJ_CHECK(RyjXLaserMng, field_de4, 0xde4);
 RYJ_CHECK(RyjXLaserMng, combo_group, 0xdf0);
-RYJ_CHECK(RyjXLaserMng, field_e00, 0xe00);
+RYJ_CHECK(RyjXLaserMng, se_handle, 0xe00);
 typedef char check_RyjLaserSlot_size[(sizeof(RyjLaserSlot) == 64) ? 1 : -1];
 typedef char check_RyjLaser_size[(sizeof(RyjLaser) == 48) ? 1 : -1];
 typedef char check_RyjXLaserPart_size[(sizeof(RyjXLaserPart) == 16) ? 1 : -1];

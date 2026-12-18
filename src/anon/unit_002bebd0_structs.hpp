@@ -94,7 +94,7 @@ struct WmSys {
 };
 U2BEBD0_CHECK(WmSys, layer, 0xb40);
 
-// Parameter record at YsPartyObj.field_12c, as read by func_002bec38 (limits for calcLimitValue).
+// Parameter record at YsPartyObj.field_12c, as read by worldmap__ActionShip__calc_movement (limits for calcLimitValue).
 struct WmMotionLimitParam {
     u8 pad_0x0[0x28];
     f32 limit_min;          // 0x28 first limit passed to kn__MotionPrototype0__calcLimitValue

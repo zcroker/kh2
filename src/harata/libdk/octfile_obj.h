@@ -96,8 +96,8 @@ struct DkOctDrawFile {
     s32 hit_table_address;  // 0x5364
     s32 draw_map_model;     // 0x5368
     s32 idx;                // 0x536c selects DkOctDrawObj::state[]
-    DkOctDrawObj* field_5370; // 0x5370 sky object (dk_octdrawfile_set_sky_object, a2 == 0)
-    DkOctDrawObj* field_5374; // 0x5374 sky object (a2 != 0)
+    DkOctDrawObj* sky_obj; // 0x5370 sky object (dk_octdrawfile_set_sky_object, a2 == 0)
+    DkOctDrawObj* sky_obj_alt; // 0x5374 sky object (a2 != 0)
     u8 pad_0x5378[4];
     s32 table_count;        // 0x537c number of objects in the D_003a99f0 table
 };
@@ -117,7 +117,7 @@ typedef char check_odf_n_draw[(offsetof(DkOctDrawFile, n_draw) == 0x5360) ? 1 : 
 typedef char check_odf_hit[(offsetof(DkOctDrawFile, hit_table_address) == 0x5364) ? 1 : -1];
 typedef char check_odf_dmm[(offsetof(DkOctDrawFile, draw_map_model) == 0x5368) ? 1 : -1];
 typedef char check_odf_idx[(offsetof(DkOctDrawFile, idx) == 0x536c) ? 1 : -1];
-typedef char check_odf_5370[(offsetof(DkOctDrawFile, field_5370) == 0x5370) ? 1 : -1];
-typedef char check_odf_5374[(offsetof(DkOctDrawFile, field_5374) == 0x5374) ? 1 : -1];
+typedef char check_odf_5370[(offsetof(DkOctDrawFile, sky_obj) == 0x5370) ? 1 : -1];
+typedef char check_odf_5374[(offsetof(DkOctDrawFile, sky_obj_alt) == 0x5374) ? 1 : -1];
 typedef char check_odf_count[(offsetof(DkOctDrawFile, table_count) == 0x537c) ? 1 : -1];
 typedef char check_odf_size[(sizeof(DkOctDrawFile) == 0x5380) ? 1 : -1];

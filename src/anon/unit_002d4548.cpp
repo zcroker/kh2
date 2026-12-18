@@ -329,7 +329,7 @@ void Ti__MGOarashiPlayer___OVR_initialize(u8* p)
     asm volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(&a), "r"(Ti__MGOarashi__camera_matrix(ti_mini_game_current) + 48) : "$8", "memory");  // ptr_add160
     *(u32*)&a.z = 0;
     func_0016ace0(p, &a);
-    asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(((MGOPlayer*)p)->field_c20) : "memory");
+    asm volatile("vsub.wxyz $vf1, $vf0, $vf0\n\tsqc2 $vf1, 0(%0)" : : "r"(((MGOPlayer*)p)->face_dir) : "memory");
     f32 z = 0.0f;
     b.x = 1.0f;
     b.y = z;
@@ -481,7 +481,7 @@ void func_002d4e30(u8* o)
     }
     if (s->field_c34) {
         if (func_001dc9d0(s->field_c34)) {
-            *func_001dc5f8(s->field_c34) = YS__OBJ__get_target_pos(s->field_c14);
+            *func_001dc5f8(s->field_c34) = YS__OBJ__get_target_pos(s->target_obj);
         } else {
             func_001dc920(s->field_c34);
             s->field_c34 = 0;
@@ -607,7 +607,7 @@ void Ti__MGOarashiPlayer___OVR_make_movement(C5088* p) {
         b.w = z;
     } else {
         p->v3104 = b;
-        ((MGOPlayer*)p)->field_c20[3] = 1.0f;
+        ((MGOPlayer*)p)->face_dir[3] = 1.0f;
         if (oarashi_is_tornado_action(p)) b.w = ((MGOConfig*)func_002d1878(cfg))->field_cc;
         else b.w = ((MGOConfig*)func_002d1878(cfg))->field_4;
     }
@@ -767,9 +767,9 @@ void Ti__MGOarashiPlayer___OVR_attack(u8* o) asm("Ti__MGOarashiPlayer___OVR_atta
 void Ti__MGOarashiPlayer___OVR_attack(u8* o) {
     MGOPlayer* s = (MGOPlayer*)o;
     if (!Ti__MGOarashiPlayer__is_attack_move(o) || (s->flags_160 & 0x10)) {  // is_field340_eq151
-        if (s->field_c20[3] == 0.0f) {
-            if (0.0f <= s->xyzrot[0]) s->field_c20[0] = 1.0f;
-            else s->field_c20[0] = -1.0f;
+        if (s->face_dir[3] == 0.0f) {
+            if (0.0f <= s->xyzrot[0]) s->face_dir[0] = 1.0f;
+            else s->face_dir[0] = -1.0f;
         }
         TAIL
     }
@@ -822,16 +822,16 @@ s32 Ti__MGOarashiPlayer__is_combine_ready(u8* a0) asm("Ti__MGOarashiPlayer__is_c
 s32 Ti__MGOarashiPlayer__is_combine_ready(u8* a0) {
     s32 r = 0;
     if (ti_mini_game_current != 0) {
-        void* t = ((MGOPlayer*)a0)->field_c14;
+        void* t = ((MGOPlayer*)a0)->target_obj;
         if (t != 0) {
             if (func_001c0cd8(t) != 0) goto no;
             {
             W1809V2d5 d, a, b;
             W1809V2d5* pd = &d;
             f32 len;
-            f32 range = YS__OBJ__search_collision(((MGOPlayer*)a0)->field_c14, 5, -1)->h10;
+            f32 range = YS__OBJ__search_collision(((MGOPlayer*)a0)->target_obj, 5, -1)->h10;
             YS__OBJ__get_target_pos(&a, a0);
-            YS__OBJ__get_target_pos(&b, ((MGOPlayer*)a0)->field_c14);
+            YS__OBJ__get_target_pos(&b, ((MGOPlayer*)a0)->target_obj);
             asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)\n\t.set reorder" : : "r"(pd), "r"(&a), "r"(&b) : "memory");
             pd->z = 0.0f;
             asm volatile(".set noreorder\n\tlqc2 $vf1, 0(%1)\n\tvmul.xyz $vf1, $vf1, $vf1\n\tvaddy.x $vf1, $vf1, $vf1y\n\tvaddz.x $vf1, $vf1, $vf1z\n\tvsqrt Q, $vf1x\n\tvwaitq\n\tcfc2.ni $8, $vi22\n\tmtc1 $8, %0\n\t.set reorder" : "=f"(len) : "r"(pd) : "$8", "memory");
@@ -961,7 +961,7 @@ bool func_002d5890(u8* o, const V& p)
     u8* g = ti_mini_game_current;
     if (!g) return 0;
     f32 r;
-    u8* e = ((MGOPlayer*)o)->field_c14;
+    u8* e = ((MGOPlayer*)o)->target_obj;
     if (e && func_001c0cd8(e)) r = ((MGOConfig*)config(g))->field_1c;
     else r = ((MGOConfig*)config(g))->field_20;
     return (*(V*)((MGOPlayer*)o)->pos - p).length() <= r;
@@ -1039,9 +1039,9 @@ void func_002d5af0(u32 a0) asm("_Z13func_002d5af0j");
 void func_002d5af0(u32 a0) {
     u32 s0 = a0;
     MGOPlayer* s = (MGOPlayer*)s0;
-    u32 p = s->field_c38;
+    u32 p = s->tornado_obj;
     func_002cf2b0(p + 2800, 1);
-    Ti__MGOarashiGimObj__start_tornado_attack(s->field_c38);
+    Ti__MGOarashiGimObj__start_tornado_attack(s->tornado_obj);
     func_00190128((u32)s->field_9f4);
     u32 a1 = 56;
     if (s->field_c3c == 0) {
@@ -1059,7 +1059,7 @@ void Ti__MGOarashiPlayer__stop_tornado_attack(u32 a0) {
     u8* s0 = (u8*)a0;
     s32 t7 = -1;
     MGOPlayer* s = (MGOPlayer*)s0;
-    u32 v0 = s->field_c38;
+    u32 v0 = s->tornado_obj;
     if (v0 != 0) {
         if (s->field_c3c >= 0) {
             u32* vtbl = *(u32**)v0;
@@ -1067,7 +1067,7 @@ void Ti__MGOarashiPlayer__stop_tornado_attack(u32 a0) {
             t7 = -1;
         }
     }
-    s->field_c38 = 0;
+    s->tornado_obj = 0;
     s->field_c3c = t7;
     func_0016bd60(a0, 37);
 }
