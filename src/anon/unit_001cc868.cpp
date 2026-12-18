@@ -1,5 +1,5 @@
 /*
- * System overview: prize variants, second part: the prize vacuum (YS::PRIZE_CA) and the Twilight
+ * System overview: prize variants, second part: the Port Royal prize vacuum (YS::PRIZE_CA, world code "ca") and the Twilight
  *   Town prize manager (YS::PRIZE_TT).
  * What it does in the game: prizes can be scattered toward a point, fall back with gravity and be
  *   pulled in by an object within a radius (prize vacuum); the Twilight Town manager scatters prizes

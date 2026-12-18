@@ -2,7 +2,7 @@
  * System overview: Sora's object (YS::PLAYER), field layout only.
  * What it models: the YS::PARTY part plus the player fields from 0xb38: magic cast result, the
  * indication marker, YS::LOCKON and YS::PLAYER_COMMAND pointers, constructor kind, barrier effect
- * and timer, lock-on dash effect and the command phase.
+ * and timer, LK dash effect (Pride Lands lion dash) and the command phase.
  * Main structs: YsPlayerObj, YsAbility, YsPrefPlayer (player tuning values).
  * Connections: code in player.cpp; the command menu object is in playercommand_obj.h.
  */

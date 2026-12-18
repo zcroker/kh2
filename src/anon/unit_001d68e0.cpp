@@ -491,7 +491,7 @@ void YS__LIGHTCYCLE__Init(void) asm("YS__LIGHTCYCLE__Init");
 void Ti__MG_ALEscape__init(s32) asm("Ti__MG_ALEscape__init");
 void Ti__MG_EHSidecar__init(s32) asm("Ti__MG_EHSidecar__init");
 // Starts the minigame or special mode tied to mission option `k`: Hundred Acre Wood
-// games (three difficulty sets), the world map, Light Cycle, Atlantica escape and the
+// games (three difficulty sets), the world map, Light Cycle, Agrabah carpet escape and the
 // Sidecar game.
 void YS__MISSION__OptionStart(s32 k) asm("YS__MISSION__OptionStart");
 void YS__MISSION__OptionStart(s32 k)

@@ -3,7 +3,7 @@
  * libraries, one namespace per old matched source.
  * What it holds: a cache lookup that reuses the oldest entry on a miss (0x321728), the
  * sa::MUSICAL_COMBO constructor, sa::MUSICAL_TARGET::close and sa::MUSICAL_SCORE2::init (the
- * musical minigame, probably Atlantica), tz menu object and layout helpers, Tz::JmDic::Init,
+ * musical minigame of Atlantica), tz menu object and layout helpers, Tz::JmDic::Init,
  * kn::DrawParam and destructors of dk sprites and gauges.
  * Connections: the musical game code is in the sasa units; the menu code in the tz units.
  */

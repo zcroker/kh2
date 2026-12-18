@@ -1,5 +1,5 @@
 /*
- * System overview: the prize spawner of one world (YS::PRIZE_MU; "mu" is probably the Land
+ * System overview: the prize spawner of one world (YS::PRIZE_MU; "mu" is the Land
  *   of Dragons world code).
  * What it does in the game: one instance lives at a time (ys_prize_mu_instance); it scatters prizes
  *   worth a value (largest kinds first) or from a table through the prize manager, and clears all

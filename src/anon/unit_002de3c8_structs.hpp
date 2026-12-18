@@ -1,6 +1,6 @@
 /*
  * Objects of the 100 Acre Wood jumping game and the carpet escape minigame. The main view is
- * Ti::MG_ALEscape (probably the Agrabah carpet escape, file "al_14"), with its course info from
+ * Ti::MG_ALEscape (the Agrabah carpet escape, file "al_14"), with its course info from
  * Ti::MapPathOpt; Ti::MGJump itself is in ../taito/mg_jump_obj.h. Used by unit_002de3c8.cpp.
  */
 #ifndef UNIT_002DE3C8_STRUCTS_HPP

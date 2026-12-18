@@ -1,5 +1,5 @@
 /*
- * The LK dash action (YS::ACTION_LKDASH, probably the Pride Lands lion dash): the record with the dash speed and limit and the
+ * The LK dash action (YS::ACTION_LKDASH, the Pride Lands lion dash): the record with the dash speed and limit and the
  * global settings block ys_pref_player. The acting object is a YsPartyObj. Used by
  * unit_001c91c8.cpp.
  */

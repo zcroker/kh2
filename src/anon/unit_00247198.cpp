@@ -1,6 +1,6 @@
 /*
  * System overview: two pause-menu screens: the HECO minigame records screen (Tz::HECO) and the
- *   Land of Dragons world screen (Tz::MUMI, was smenu_mu; "mu" is probably that world's code).
+ *   Land of Dragons world screen (Tz::MUMI, was smenu_mu; "mu" is that world's code).
  * What it does in the game: the HECO screen lists the enabled entries with "new" marks, moves the
  *   selection and shows score, time and record numbers; Tz::MUMI opens and closes its screen
  *   with its two selections, help message and item info layout.

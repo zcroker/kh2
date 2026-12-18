@@ -64,7 +64,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | tz (anon unit) | `src/anon/unit_002588e8.cpp` | Save/Load menus, memory card, pause fades |
 | tz (anon unit) | `src/anon/unit_00242478.cpp` | Config menu and other camp menu screens |
 | ti (anon unit) | `src/anon/unit_002da040.cpp` | 100 Acre Wood honey hunt minigame |
-| ti (anon unit) | `src/anon/unit_002de3c8.cpp` | 100 Acre Wood jumping minigame and the carpet escape (MG_ALEscape, probably Agrabah) |
+| ti (anon unit) | `src/anon/unit_002de3c8.cpp` | 100 Acre Wood jumping minigame and the carpet escape (MG_ALEscape, Agrabah) |
 | naka/libkn (anon unit) | `src/anon/unit_00114a90.cpp` | Ally personalities per guest character (Auron, Mulan, Beast, ...) and Stitch |
 | naka/libkn (anon unit) | `src/anon/unit_0011c128.cpp` | Model objects: calc, draw, shadow, animation lists, part show/hide |
 | naka/libkn (anon unit) | `src/anon/unit_00128480.cpp` | Motion evaluation: f-curves, constraints, expressions, IK, joints |
@@ -406,7 +406,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_001c7148.cpp` | The prize effects (YS::PRIZEEFFECT), the flying orb and munny objects; this is the rest of the file that unit_001c6e58.cpp starts |
 | anon | `src/anon/unit_001c7bc8.cpp` | Effect-spawner object file (0x1c7b88-0x1c7f10). One instance lives at a time; its pointer is D_00351d98 and its ... |
 | anon | `src/anon/unit_001c8e80.cpp` | The file after mutex.cpp. Its vtable is at 0x351ed0 (gap methods 0x1c8f68 and 0x1c8fc0 written here). No .rodata ... |
-| anon | `src/anon/unit_001c91c8.cpp` | The LK dash action (YS::ACTION_LKDASH; probably the Pride Lands lion dash) |
+| anon | `src/anon/unit_001c91c8.cpp` | The LK dash action (YS::ACTION_LKDASH; the Pride Lands lion dash) |
 | anon | `src/anon/unit_001c9ea0.cpp` | First part of the file with the vtable at 0x351f40 and the cached parameter pointer D_00351f34 (gap method ...) |
 | anon | `src/anon/unit_001ca148.cpp` | Rest of the file that unit_001c9ea0.cpp starts ("dead_crash"). .rodata at 0x36e0d0 |
 | anon | `src/anon/unit_001ca638.cpp` | Effect class with vtable 0x351f78 and instance pointer 0x351f68 (C2 constructor copy 0x1ca638 written here). Its ... |
@@ -1026,7 +1026,7 @@ For address ranges see `notes/codemap/`. For structs see `notes/structs.md`.
 | anon | `src/anon/unit_001bff88.cpp` | Attack hit bookkeeping (YS::ATTACK_CHECK) |
 | anon | `src/anon/unit_001c2b58.cpp` | Abilities (YS::ABILITY), hit marks (YS::HITMARK), player parameters and landing point flags |
 | anon | `src/anon/unit_001c38c0.cpp` | The glide, glide hover and air slide actions of the player |
-| anon | `src/anon/unit_001d2810.cpp` | The prize manager of the TR world (YS::PRIZE_TR, probably Space Paranoids), the "dead Sora" action and the Atlantica dolphin ride action |
+| anon | `src/anon/unit_001d2810.cpp` | The prize manager of the TR world (YS::PRIZE_TR, Space Paranoids), the "dead Sora" action and the Atlantica dolphin ride action |
 | anon | `src/anon/unit_001d3c08.cpp` | The Limit and summon table (YS::LIMIT_TABLE) and the special (reaction) command slot (YS::SPECIAL_COMMAND) |
 | anon | `src/anon/unit_001d63a8.cpp` | Functions of YS::CROWD_N_MU060, YS::ANTI_FORM |
 | anon | `src/anon/unit_001d68e0.cpp` | The command indication (YS::INDICATION), the summon table and summon levels, and mission options (YS::MISSION) |

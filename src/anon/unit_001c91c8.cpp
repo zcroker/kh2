@@ -1,6 +1,6 @@
 /*
- * System overview: the LK dash action (YS::ACTION_LKDASH; "lk" is probably the Pride Lands world
- *   code, so probably lion Sora's dash, though the function comments read it as a lock-on dash).
+ * System overview: the LK dash action (YS::ACTION_LKDASH; "lk" is the Pride Lands world
+ *   code, so this is lion Sora's dash).
  * What it does in the game: the action sets the dash
  *   velocity and motion, steers the dash direction each frame and lets him (or a party member) jump
  *   out of the dash at dash speed.
@@ -84,7 +84,7 @@ void YS__ACTION_LKDASH__check_cancel(void*, Ob*) asm("YS__ACTION_LKDASH__check_c
 void func_0017f540(void*, s32, f32, f32) asm("func_0017f540");
 void func_0017f5e0(void*, s32, s32, f32, f32) asm("func_0017f5e0");
 void func_0016bd60(Ob*, s32) asm("func_0016bd60");
-// Control step of the Lock-on dash action: steers the dash toward the target (normalize,
+// Control step of the LK (Pride Lands lion) dash action: steers the dash toward the target (normalize,
 // cross and dot products), checks for cancel and ends the action when it arrives or is
 // cancelled.
 void YS__ACTION_LKDASH__control(void* x, Ob* o) asm("YS__ACTION_LKDASH__control");
@@ -229,7 +229,7 @@ struct Mtx {
 void YS__OBJ__prepare_jump(void*, Vec4) asm("YS__OBJ__prepare_jump");
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 Vec4 YS__ACTION_IDLE__Jump(u8*, s32*, u8) asm("YS__ACTION_IDLE__Jump");
-// Jump out of a lock-on dash: with the dash flag set it jumps at dash speed and sets
+// Jump out of an LK (Pride Lands lion) dash: with the dash flag set it jumps at dash speed and sets
 // jump state 5; otherwise it does a normal jump with its motion and the usual fall and
 // land motions.
 void YS__ACTION_LKDASH__party_jump(void* a, u8* o, u8 f) asm("YS__ACTION_LKDASH__party_jump");

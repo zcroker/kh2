@@ -90,7 +90,7 @@ namespace n001d64f8 {
 void YS__CROWD_EVENT__CROWD_EVENT_base(u8* p) asm("YS__CROWD_EVENT__CROWD_EVENT_base");
 extern u8 D_01d5ba78[] asm("D_01d5ba78");
 extern u8 ys_crowd_n_mu060_vtable[] asm("ys_crowd_n_mu060_vtable");
-// Builds the crowd event object of the mu060 scene (mu: probably Land of Dragons).
+// Builds the crowd event object of the mu060 scene (mu: Land of Dragons).
 void func_001d64f8(u8* p) asm("func_001d64f8");
 void func_001d64f8(u8* p) {
     YS__CROWD_EVENT__CROWD_EVENT_base(p);
@@ -104,7 +104,7 @@ namespace n001d6538 {
 void YS__CROWD_EVENT__CROWD_EVENT_base(void*) asm("YS__CROWD_EVENT__CROWD_EVENT_base");
 extern void* D_01d5ba78[] asm("D_01d5ba78");
 extern void* ys_crowd_n_mu060_vtable[] asm("ys_crowd_n_mu060_vtable");
-// Builds the crowd event object of the mu060 scene (mu: probably Land of Dragons).
+// Builds the crowd event object of the mu060 scene (mu: Land of Dragons).
 void YS__CROWD_N_MU060__CROWD_N_MU060(void** p) asm("YS__CROWD_N_MU060__CROWD_N_MU060");
 void YS__CROWD_N_MU060__CROWD_N_MU060(void** p) {
     YS__CROWD_EVENT__CROWD_EVENT_base(p);

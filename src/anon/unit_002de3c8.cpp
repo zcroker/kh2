@@ -2,7 +2,7 @@
  * System overview: the Hundred Acre Wood jumping game and the carpet escape minigame.
  * What it does in the game: a Pooh minigame where Pooh bounces from friend to friend (Tigger, Roo)
  * and on balloons along a course, hitting gimmick objects that burst and give prizes, and the
- * carpet escape (MG_ALEscape, probably Agrabah) with its own movement and camera control.
+ * carpet escape (MG_ALEscape, Agrabah, world code "al") with its own movement and camera control.
  * Main classes: Ti::ACTION_PO_JUMP and its variants ACTION_PO_JUMP_PLAYER/_TIGGER/_ROO (jump,
  * land, fall, balloon), Ti::MGJumpPooh, Ti::MGJumpGimObj (burst, freeze, prize),
  * Ti::MG_ALEscape (init, exec, movement, collision, matrices), Ti::MapPathOpt (course info),
@@ -2526,7 +2526,7 @@ struct S2e0 {
   u32 f108;
   void* f112;
 };
-// Constructor of the Atlantica escape minigame (Ti::MG_ALEscape): sets up the minigame
+// Constructor of the Agrabah carpet escape minigame (Ti::MG_ALEscape): sets up the minigame
 // base, the map path from the "al_14" bar and its work fields.
 /*TARGET 002e0be0*/
 void Ti__MG_ALEscape__MG_ALEscape_2(S2e0* p, u32 a1) asm("Ti__MG_ALEscape__MG_ALEscape_2");
@@ -2591,7 +2591,7 @@ void Ti__MG_ALEscape__init_control_params(u8*) asm("Ti__MG_ALEscape__init_contro
 void Ti__MiniGame__create_task(s32, void*) asm("Ti__MiniGame__create_task");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 u8* YS__OBJ__SearchByEntry(s32) asm("YS__OBJ__SearchByEntry");
-// Constructor of the Atlantica escape minigame (Ti::MG_ALEscape): sets up the minigame
+// Constructor of the Agrabah carpet escape minigame (Ti::MG_ALEscape): sets up the minigame
 // base, the map path from the "al_14" bar and its Afp data.
 /*TARGET 002e0d28*/
 void Ti__MG_ALEscape__MG_ALEscape(u8* p, u32 a) asm("Ti__MG_ALEscape__MG_ALEscape");
@@ -3008,7 +3008,7 @@ void YS__SIGNAL__Call(s32, s32) asm("YS__SIGNAL__Call");
 void Ti__MG_ALEscape__player_control_ok(NO269*, s32) asm("Ti__MG_ALEscape__player_control_ok");
 NM269 Ti__Afp__calc_node_world_matrix(s32, u8, s32) asm("Ti__Afp__calc_node_world_matrix");
 void wt269(NO269* a0, u32, u32, u32) asm("_Z26Ti__MG_ALEscape__post_execjjjj");
-// Atlantica escape minigame step: advances the path time by the speed (unless stopped);
+// Agrabah carpet escape minigame step: advances the path time by the speed (unless stopped);
 // at the end of a course moves to the next one (or calls signal 21 after the last) and
 // updates the path node matrix.
 /*TARGET 002e1288*/

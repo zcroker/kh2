@@ -2,7 +2,7 @@
  * System overview: story progress flags.
  * What it does in the game: remembers how far the story has gone in each world (which events
  * are done) and answers "can the player do X yet" questions: open the pause menu, battle, use
- * Drive, control commands, use Reaction Commands, the Pooh and "lm" (probably Atlantica) checks, and
+ * Drive, control commands, use Reaction Commands, the Pooh and "lm" (Atlantica) checks, and
  * whether the game is in the second visit of a world.
  * Main class: YS::PROGRESS (and YS::TEST_PROGRESS for debug set-up).
  * Key functions: Read (load 00progress.bin: per-world flag scripts and the progress tables),

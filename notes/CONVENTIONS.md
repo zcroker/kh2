@@ -130,8 +130,38 @@ How to convert a file into a unit: `notes/linking.md`.
   `u32 figure;  // 0x34 digit count, from YS__MATH__GetFigure(max)`. A `typedef char check_...`
   line after the struct checks each offset at compile time.
 - **Guesses.** Anything not proven by the code or data says `probably`
-  (`(probably Lion Sora)`). Text without that word is backed by the code, the data, or a named
+  (`(probably the windstorm game)`). Text without that word is backed by the code, the data, or a named
   caller.
+
+### World codes
+
+KH2 names worlds by two-letter codes, in file names (`al_14`, `mu060`), class names
+(`YS::PRIZE_TR`, `Ti::MG_ALEscape`) and strings. The retail table is `world_short_names`
+(`src/common/world.cpp`, .data 0x33cbb8, strings in .rodata from 0x369f60); the index is the
+world id. Read a code with this table, not as an English word (`lk` is not "lock", `tr` is not
+"treasure", `wi` is not "window").
+
+| Id | Code | World |
+|---:|------|-------|
+| 0 | zz | none / debug |
+| 1 | es | unused in the retail game |
+| 2 | tt | Twilight Town |
+| 3 | di | Destiny Islands |
+| 4 | hb | Hollow Bastion |
+| 5 | bb | Beast's Castle |
+| 6 | he | Olympus Coliseum |
+| 7 | al | Agrabah |
+| 8 | mu | The Land of Dragons |
+| 9 | po | 100 Acre Wood |
+| 10 | lk | Pride Lands |
+| 11 | lm | Atlantica |
+| 12 | dc | Disney Castle |
+| 13 | wi | Timeless River |
+| 14 | nm | Halloween Town |
+| 15 | wm | World Map |
+| 16 | ca | Port Royal |
+| 17 | tr | Space Paranoids |
+| 18 | eh | The World That Never Was |
 
 ## 4. Renaming safely
 

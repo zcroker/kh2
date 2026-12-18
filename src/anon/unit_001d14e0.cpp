@@ -36,7 +36,7 @@ extern u8 ys_lmplayer_vtable asm("ys_lmplayer_vtable");
 extern u8 D_0036e3a8 asm("D_0036e3a8");
 void YS__PLAYER__ctor_b(u8*, u32, u32, u32, u32) asm("YS__PLAYER__ctor_b");
 void YS__FIELD_COMMAND__set_minigame(u32, void*, u32) asm("YS__FIELD_COMMAND__set_minigame");
-// LM player base constructor (probably Lion Sora): builds a player of kind 8, sets flag 0x4000000
+// LM player base constructor (mermaid Sora in Atlantica, world code "lm"): builds a player of kind 8, sets flag 0x4000000
 // and gives it a two-entry minigame command set.
 void YS__LMPLAYER__LMPLAYER_base(u8* o, u32 a, u32 b, u32 c) asm("YS__LMPLAYER__LMPLAYER_base");
 void YS__LMPLAYER__LMPLAYER_base(u8* o, u32 a, u32 b, u32 c) {

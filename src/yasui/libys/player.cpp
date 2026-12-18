@@ -1524,7 +1524,7 @@ Vec4* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 Vec4* func_001dc648(u32) asm("func_001dc648");
 void YS__MATH__VectorToAngle(Vec4*, Vec4*) asm("YS__MATH__VectorToAngle");
 
-// Per-frame update of the lock-on dash effect: starts the PAX effect when a dash
+// Per-frame update of the LK dash effect (Pride Lands lion dash): starts the PAX effect when a dash
 // motion begins and keeps it at the player's position and facing.
 void YS__PLAYER__exec_lkdash_effect(u8* p)
 {
