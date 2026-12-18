@@ -346,9 +346,9 @@ namespace n00263960 {
 
 // --- 00263960
 // Store the parameters, then allocate and construct the 460-byte object.
-extern u32 D_0035f0b8 asm("D_0035f0b8");
-extern u32 D_0035f0bc asm("D_0035f0bc");
-extern u32 D_0035f0c0 asm("D_0035f0c0");
+extern u32 cmenu_help_image asm("cmenu_help_image");
+extern u32 cmenu_help_seq asm("cmenu_help_seq");
+extern u32 cmenu_help_layout asm("cmenu_help_layout");
 extern u8* dk_obj2d_heap asm("dk_obj2d_heap");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 D_0035f360[] asm("D_0035f360");
@@ -358,9 +358,9 @@ void func_00239700(u32*) asm("func_00239700");
 /*TARGET 00263960*/
 void Tz__CMenuHelp__Init(u32 a, u32 b, u32 c, u32 d, u32 e) asm("Tz__CMenuHelp__Init");
 void Tz__CMenuHelp__Init(u32 a, u32 b, u32 c, u32 d, u32 e) {  // store_globals_and_init
-    D_0035f0b8 = a;
-    D_0035f0bc = b;
-    D_0035f0c0 = c;
+    cmenu_help_image = a;
+    cmenu_help_seq = b;
+    cmenu_help_layout = c;
     Tz__CMenuHelp__SetLaySeqNum(d, e);
     u8* h = (u8*)((U250Root*)dk_obj2d_heap)->alloc;
     typedef u32* (*Fn)(u8*, u32, u32);
@@ -379,9 +379,9 @@ namespace n002639f8 {
 /*TARGET 002639f8*/
 void Tz__CMenuHelp__Exit(void) asm("_Z19Tz__CMenuHelp__Exitv");
 void Tz__CMenuHelp__Exit(void) {
-    D_0035f0bc = -1;
-    D_0035f0c0 = 0;
-    D_0035f0b8 = -1;
+    cmenu_help_seq = -1;
+    cmenu_help_layout = 0;
+    cmenu_help_image = -1;
 
     Obj_002639f8* obj = D_0035f0dc;
     if (obj != 0) {
@@ -417,9 +417,9 @@ void func_00138c68(void*, u32, u32) asm("func_00138c68");
 void func_001395f8(void*) asm("func_001395f8");
 void func_00138c10(void*, s32) asm("func_00138c10");
 extern u32 tz_menu_priority asm("tz_menu_priority");
-extern u32 D_0035f0bc asm("D_0035f0bc");
-extern u32 D_0035f0b8 asm("D_0035f0b8");
-extern u32 D_0035f0c0 asm("D_0035f0c0");
+extern u32 cmenu_help_seq asm("cmenu_help_seq");
+extern u32 cmenu_help_image asm("cmenu_help_image");
+extern u32 cmenu_help_layout asm("cmenu_help_layout");
 extern S8 D_0035f0c8 asm("D_0035f0c8");
 extern US8 D_0035f0d0_ asm("D_0035f0d0");
 #define D_0035f0d0 D_0035f0d0_.s
@@ -431,7 +431,7 @@ void Tz__CMenuHelp__Create_2(u32 a0, u8 a1) asm("Tz__CMenuHelp__Create_2");
 void Tz__CMenuHelp__Create_2(u32 a0, u8 a1) {
     if (Tz__CMenuHelp__isExist() == 0) {
         u32 p1 = tz_menu_priority;
-        Tz__LaySeqMess__create(G, p1, D_0035f0bc, D_0035f0b8, D_0035f0c0, &D_0035f0c8, &D_0035f0d0, D_0035f0d0.d, -1, 0);
+        Tz__LaySeqMess__create(G, p1, cmenu_help_seq, cmenu_help_image, cmenu_help_layout, &D_0035f0c8, &D_0035f0d0, D_0035f0d0.d, -1, 0);
         ((DkSpriteMessage*)G)->text = a0;
         if (a1) {
             u32 h = ((DkSpriteMessage*)G)->sprite.parent_seq;
@@ -498,13 +498,13 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 void menu_help_leave(void) asm("_ZN2Tz9CMenuHelp5LeaveEv");
 // 00263cc0
 extern u8* D_0035f0dc asm("D_0035f0dc");
-extern u8* D_0035f0c0 asm("D_0035f0c0");
+extern u8* cmenu_help_layout asm("cmenu_help_layout");
 /*TARGET 00263cc0*/
 u8 Tz__CMenuHelp__isExist(void) asm("Tz__CMenuHelp__isExist");
 u8 Tz__CMenuHelp__isExist(void)
 {
     if (!D_0035f0dc) return 0;
-    if (!dk_obj2d_is_registered(D_0035f0c0) && dk_obj2d_is_registered(D_0035f0dc)) menu_help_leave();
+    if (!dk_obj2d_is_registered(cmenu_help_layout) && dk_obj2d_is_registered(D_0035f0dc)) menu_help_leave();
     return dk_obj2d_is_registered(D_0035f0dc);
 }
 }  // namespace n00263cc0

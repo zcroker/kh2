@@ -45,12 +45,12 @@ void Tz__JmQuest__UpdateList(void) asm("Tz__JmQuest__UpdateList");
 void jmquest_draw_help_mess(void) asm("jmquest_draw_help_mess");
 void func_00287cc0(s32) asm("func_00287cc0");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s32 D_0035f14c asm("D_0035f14c");
-extern s32 D_0035f148 asm("D_0035f148");
+extern s32 jiminy_item_seq asm("jiminy_item_seq");
+extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
-extern s32* D_0035f608 asm("D_0035f608");
+extern s32* jm_quest_work asm("jm_quest_work");
 struct LayoutV { u8 p0[40]; s32 f_28; };
 /*TARGET 002a8ac8*/
 void Tz__JmQuest__Setup(void) asm("Tz__JmQuest__Setup");
@@ -66,25 +66,25 @@ void Tz__JmQuest__Setup(void) {
     n = tz_menu_priority - 1;
     c = b + 0x4c8;
     Tz__Jiminy__CreateCover();
-    func_0028d8c0(b, n, D_0035f14c, D_0035f148, jiminy_layout, 101, -1, 0);
+    func_0028d8c0(b, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, 101, -1, 0);
     v = 10;
     func_00139620(b);
     func_0028dcc0(b, a);
-    func_0028d8c0(c, n, D_0035f14c, D_0035f148, jiminy_layout, 109, -1, 0);
+    func_0028d8c0(c, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, 109, -1, 0);
     func_00139620(c);
     func_0028dcc0(c, a);
-    Tz__Select__SetItem(jiminy_list_sel, 0, D_0035f14c, D_0035f148, jiminy_layout, -1, arr, arr);
+    Tz__Select__SetItem(jiminy_list_sel, 0, jiminy_item_seq, jiminy_item_image, jiminy_layout, -1, arr, arr);
     r0 = func_002891b8(jiminy_list_sel, 0);
     func_00139620(r0);
     func_0028dcc0(r0, b);
     Tz__JmQuest__CreateList();
     n = tz_menu_priority;
-    lim = *D_0035f608;
+    lim = *jm_quest_work;
     if (lim >= 11) v = lim;
     cnt = lim - 10;
     if (cnt > 0) cnt = lim - 9; else cnt = 1;
-    r1 = func_0023c4b8(func_0023f1b0(jiminy_layout), D_0035f14c);
-    { void* o = func_0023f1b0(jiminy_layout); s32 k = D_0035f148;
+    r1 = func_0023c4b8(func_0023f1b0(jiminy_layout), jiminy_item_seq);
+    { void* o = func_0023f1b0(jiminy_layout); s32 k = jiminy_item_image;
     r2 = func_00236ca8(((LayoutV*)o)->f_28, k); }
     Tz__ScrollBar__Create(jiminy_scroll_bar, n, r1, r2, func_00276678(), v, 10, c, 0);
     Tz__Select__SetSelectMax(jiminy_list_sel, cnt);
@@ -240,7 +240,7 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 s8* func_00276568(void) asm("func_00276568");
 struct E18 { s8 id; s8 flag; u8 pad[2]; };
 struct T18 { s32 n; E18 e[1]; };
-extern T18* D_0035f608 asm("D_0035f608");
+extern T18* jm_quest_work asm("jm_quest_work");
 extern void* jiminy_list_sel asm("jiminy_list_sel");
 s32 func_0028afa8(void*) asm("func_0028afa8");
 void Tz__Select__SetSelectTop(void*, s32) asm("Tz__Select__SetSelectTop");
@@ -255,11 +255,11 @@ void Tz__JmQuest__AdjustPos(void) {
     if (func_00287bc0() == 35) {
         sel = 0;
     } else {
-        s32 n = D_0035f608->n;
+        s32 n = jm_quest_work->n;
         s32 k = *func_00276568();
         s32 i;
         for (i = 0; i < n; i++) {
-            if (k == D_0035f608->e[i].id && D_0035f608->e[i].flag < 0) break;
+            if (k == jm_quest_work->e[i].id && jm_quest_work->e[i].flag < 0) break;
         }
         sel = i;
         if (sel >= func_0028afa8(jiminy_list_sel)) sel = func_0028afa8(jiminy_list_sel) - 1;

@@ -21,8 +21,8 @@ void SetT2_COMP(int a) { SetT2(0xb0001020, a); }
 /* ---- 0x30f6c0 */
 typedef struct TBlk { struct TBlk *next; int pad[15]; } TBlk;
 typedef struct { unsigned long long x0; int handler; int xc; int count; TBlk *free; int x18; } TMgr;
-extern TMgr D_00367118_t asm("D_00367118");
-extern TBlk D_01e38f00[128];
+extern TMgr D_00367118_t asm("timer_mgr");
+extern TBlk timer_counter_pool[128];
 extern void timer_alarm_init(void);
 extern int func_00305310(int, void *, int, void *);
 extern int timer_intc_handler();
@@ -39,11 +39,11 @@ int InitTimer(int mode)
         return 0x80008001;
     D_00367118_t.x0 = 0;
     m->count = 0;
-    memset(D_01e38f00, 0, 8192);
-    m->free = D_01e38f00;
+    memset(timer_counter_pool, 0, 8192);
+    m->free = timer_counter_pool;
     for (i = 127; i >= 0; i--)
-        D_01e38f00[i].next = &D_01e38f00[i + 1];
-    D_01e38f00[127].next = 0;
+        timer_counter_pool[i].next = &timer_counter_pool[i + 1];
+    timer_counter_pool[127].next = 0;
     timer_alarm_init();
     h = func_00305310(11, timer_intc_handler, 0, 0);
     if (h < 0)
@@ -69,7 +69,7 @@ int InitTimer(int mode)
 extern int func_00305320(int, int);
 extern void DisableIntc(int);
 struct S1324 { long long a; int b; int pad; volatile int c; };
-extern struct S1324 D_00367118_s asm("D_00367118");
+extern struct S1324 D_00367118_s asm("timer_mgr");
 int EndTimer(void)
 {
     int s;
@@ -134,7 +134,7 @@ int StopTimerSystemTime(void)
 typedef unsigned long u_long;
 typedef struct Al { struct Al *next; int pad[3]; u_long a; u_long b; u_long c; } Al;
 typedef struct { int pad[6]; Al *head; int x1c; } AG;
-extern AG D_00367118_g asm("D_00367118");
+extern AG D_00367118_g asm("timer_mgr");
 void timer_set_next_compare(u_long now)
 {
     AG *g = &D_00367118_g;
@@ -178,7 +178,7 @@ done:
 /* ---- 0x30fba0 */
 typedef struct N { struct N *next; struct N *prev; int p8, pc; unsigned long long a; unsigned long long b; unsigned long long c; } N;
 typedef struct { int pad[6]; N *head; } NL;
-extern NL D_00367118_n asm("D_00367118");
+extern NL D_00367118_n asm("timer_mgr");
 void timer_alarm_insert(N *n)
 {
     N *prev = 0;

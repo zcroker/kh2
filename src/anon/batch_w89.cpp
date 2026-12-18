@@ -323,7 +323,7 @@ s32 Tz__GumiPause__Control(void);  // 0x0027f3d8: definition moved into src/anon
 // ---- 00283668
 namespace n00283668 {
 extern "C" {
-extern u8* D_0035f2b8;
+extern u8* cm_tutorial_work;
 s32 dk_obj2d_is_registered(void*);
 // True when every active sub-object is in its expected state.
 s32 cmtutorial_is_loop(void);  // 0x00283668: definition moved into src/anon/unit_00282c68.cpp

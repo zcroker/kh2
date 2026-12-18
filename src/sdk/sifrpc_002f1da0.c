@@ -11,7 +11,7 @@ extern int iSignalSema(int);
 extern int WaitSema(int);
 extern int sceSifCheckStatRpc(ClientData *);
 
-extern ClientData D_01e2d900;
+extern ClientData rpc210_client;
 
 extern int rpc210_sema;
 
@@ -23,7 +23,7 @@ int rpc210_sync(int mode)
         SignalSema(rpc210_sema);
         return 0;
     case 1:
-        return sceSifCheckStatRpc(&D_01e2d900);
+        return sceSifCheckStatRpc(&rpc210_client);
     }
     return -1;
 }

@@ -5,7 +5,7 @@
 namespace n00234f60 {
 /* 00234f60: small state machine (yi_mcard_cmd_step = step) that sets up a 2-entry table,
    waits on sceMcSync, then updates the current slot of a [N][4] slot grid
-   from the result code in D_01dae470. */
+   from the result code in yi_mcard_sync_result. */
 struct W1697Slot {
     s32 state;   /* 0x00 */
     s32 b;       /* 0x04 */
@@ -20,10 +20,10 @@ extern s32 yi_mcard_cmd_step asm("yi_mcard_cmd_step");
 extern s32 D_01dae400 asm("D_01dae400");
 extern s32 D_01dae404 asm("D_01dae404");
 extern s32 D_01dae438 asm("D_01dae438");
-extern s32 D_01dae470 asm("D_01dae470");
+extern s32 yi_mcard_sync_result asm("yi_mcard_sync_result");
 extern s32 mcard_port asm("mcard_port");
 extern s32 mcard_slot asm("mcard_slot");
-extern W1697Slot D_01dae480[][4] asm("D_01dae480");
+extern W1697Slot yi_mcard_slot_info[][4] asm("yi_mcard_slot_info");
 extern s32 D_01dae580[2] asm("D_01dae580");
 extern s32 D_01dae588[2] asm("D_01dae588");
 void func_002349e8(void) asm("func_002349e8");
@@ -40,27 +40,27 @@ void YI__MCARD__command_get_info(void) {
             D_01dae580[i] = 1;
             D_01dae588[i] = sceMcGetSlotMax(i);
         }
-        sceMcGetInfo(mcard_port, mcard_slot, &D_01dae480[mcard_port][mcard_slot].state,
-                      &D_01dae480[mcard_port][mcard_slot].c, &D_01dae480[mcard_port][mcard_slot].b);
+        sceMcGetInfo(mcard_port, mcard_slot, &yi_mcard_slot_info[mcard_port][mcard_slot].state,
+                      &yi_mcard_slot_info[mcard_port][mcard_slot].c, &yi_mcard_slot_info[mcard_port][mcard_slot].b);
         yi_mcard_cmd_step++;
         break;
     }
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) {
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) {
             yi_mcard_cmd_step++;
         }
         break;
     case 2:
-        if (D_01dae470 < -2 && D_01dae400 != 0) {
+        if (yi_mcard_sync_result < -2 && D_01dae400 != 0) {
             D_01dae400--;
             D_01dae404 = 1;
             yi_mcard_cmd_step = 3;
         } else {
-            W1697Slot* p = &D_01dae480[mcard_port][mcard_slot];
+            W1697Slot* p = &yi_mcard_slot_info[mcard_port][mcard_slot];
             if (p->state == 3) {
                 p->mode = 3;
             } else {
-                switch (D_01dae470) {
+                switch (yi_mcard_sync_result) {
                 case -1:
                     p->mode = 1;
                     D_01dae438 = 0;
@@ -78,7 +78,7 @@ void YI__MCARD__command_get_info(void) {
                     D_01dae438 = 0;
                     break;
                 default: {
-                    W1697Slot* q = &D_01dae480[mcard_port][mcard_slot];
+                    W1697Slot* q = &yi_mcard_slot_info[mcard_port][mcard_slot];
                     q->mode = 3;
                     if (D_01dae438 == 0) {
                         q->flag10 = 1;
@@ -128,11 +128,11 @@ extern s32 D_01dae45c asm("D_01dae45c");
 extern s32 D_01dae460 asm("D_01dae460");
 extern s32 D_01dae464 asm("D_01dae464");
 extern s32 D_01dae46c asm("D_01dae46c");
-extern s32 D_01dae470 asm("D_01dae470");
+extern s32 yi_mcard_sync_result asm("yi_mcard_sync_result");
 extern s32 D_01dae474 asm("D_01dae474");
 extern s32 mcard_port asm("mcard_port");
 extern s32 mcard_slot asm("mcard_slot");
-extern McSlotS D_01dae480[][4] asm("D_01dae480");
+extern McSlotS yi_mcard_slot_info[][4] asm("yi_mcard_slot_info");
 void func_002349e8(void) asm("func_002349e8");
 s32 sceMcSync(s32, s32, s32*) asm("sceMcSync");
 void sceMcGetDir(s32, s32, s32, s32, s32, s32) asm("sceMcGetDir");
@@ -156,21 +156,21 @@ void func_002351f8(void) {
         yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) yi_mcard_cmd_step++;
         break;
     case 2:
-        if (D_01dae470 >= 0) {
+        if (yi_mcard_sync_result >= 0) {
             mcard_result_info_root = 0;
-            D_01dae480[mcard_port][mcard_slot].f1c = D_01dae470;
-        } else if (D_01dae470 == -2) {
+            yi_mcard_slot_info[mcard_port][mcard_slot].f1c = yi_mcard_sync_result;
+        } else if (yi_mcard_sync_result == -2) {
             mcard_result_info_root = 3;
-            D_01dae480[mcard_port][mcard_slot].f1c = -1;
-        } else if (D_01dae470 == -4) {
+            yi_mcard_slot_info[mcard_port][mcard_slot].f1c = -1;
+        } else if (yi_mcard_sync_result == -4) {
             mcard_result_info_root = 1;
-            D_01dae480[mcard_port][mcard_slot].f1c = -1;
+            yi_mcard_slot_info[mcard_port][mcard_slot].f1c = -1;
         } else {
             mcard_result_info_root = 2;
-            D_01dae480[mcard_port][mcard_slot].f1c = -1;
+            yi_mcard_slot_info[mcard_port][mcard_slot].f1c = -1;
         }
         func_002349e8();
         break;
@@ -184,21 +184,21 @@ void func_00235398(void) {
         yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) yi_mcard_cmd_step++;
         break;
     case 2:
-        if (D_01dae470 >= 0) {
+        if (yi_mcard_sync_result >= 0) {
             D_01dae440 = 0;
-            D_01dae480[mcard_port][mcard_slot].f1c = D_01dae470;
-        } else if (D_01dae470 == -2) {
+            yi_mcard_slot_info[mcard_port][mcard_slot].f1c = yi_mcard_sync_result;
+        } else if (yi_mcard_sync_result == -2) {
             D_01dae440 = 4;
-            D_01dae480[mcard_port][mcard_slot].f1c = -1;
-        } else if (D_01dae470 == -4) {
+            yi_mcard_slot_info[mcard_port][mcard_slot].f1c = -1;
+        } else if (yi_mcard_sync_result == -4) {
             D_01dae440 = 2;
-            D_01dae480[mcard_port][mcard_slot].f1c = -1;
+            yi_mcard_slot_info[mcard_port][mcard_slot].f1c = -1;
         } else {
             D_01dae440 = 3;
-            D_01dae480[mcard_port][mcard_slot].f1c = -1;
+            yi_mcard_slot_info[mcard_port][mcard_slot].f1c = -1;
         }
         func_002349e8();
         break;
@@ -212,10 +212,10 @@ void func_00235528(void) {
         yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) yi_mcard_cmd_step++;
         break;
     case 2:
-        if (D_01dae470 != 0) {
+        if (yi_mcard_sync_result != 0) {
             if (D_01dae400 != 0) {
                 D_01dae400--;
                 D_01dae404 = 60;
@@ -243,10 +243,10 @@ void func_00235638(void) {
         yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) yi_mcard_cmd_step++;
         break;
     case 2:
-        if (D_01dae470 != 0) {
+        if (yi_mcard_sync_result != 0) {
             if (D_01dae400 != 0) {
                 D_01dae400--;
                 D_01dae404 = 60;
@@ -274,10 +274,10 @@ void func_00235748(void) {
         yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) yi_mcard_cmd_step++;
         break;
     case 2:
-        switch (D_01dae470) {
+        switch (yi_mcard_sync_result) {
         case 0: mcard_result_change_dir = 0; break;
         case -2: mcard_result_change_dir = 4; break;
         case -4: mcard_result_change_dir = 1; break;
@@ -296,10 +296,10 @@ void func_00235850(void) {
         yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) yi_mcard_cmd_step++;
         break;
     case 2:
-        switch (D_01dae470) {
+        switch (yi_mcard_sync_result) {
         case 0: D_01dae450 = 0; break;
         case -2: D_01dae450 = 4; break;
         case -3: D_01dae450 = 1; break;
@@ -319,18 +319,18 @@ void func_00235958(void) {
         break;
     case 1:
     case 4:
-        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) yi_mcard_cmd_step++;
         break;
     case 2:
-        if (D_01dae470 >= 0) {
-            D_01dae474 = D_01dae470;
+        if (yi_mcard_sync_result >= 0) {
+            D_01dae474 = yi_mcard_sync_result;
             yi_mcard_cmd_step++;
         } else {
-            if (D_01dae470 == -2) D_01dae454 = 6;
-            else if (D_01dae470 == -3) D_01dae454 = 1;
-            else if (D_01dae470 == -4) D_01dae454 = 2;
-            else if (D_01dae470 == -5) D_01dae454 = 3;
-            else if (D_01dae470 == -7) D_01dae454 = 7;
+            if (yi_mcard_sync_result == -2) D_01dae454 = 6;
+            else if (yi_mcard_sync_result == -3) D_01dae454 = 1;
+            else if (yi_mcard_sync_result == -4) D_01dae454 = 2;
+            else if (yi_mcard_sync_result == -5) D_01dae454 = 3;
+            else if (yi_mcard_sync_result == -7) D_01dae454 = 7;
             else D_01dae454 = 5;
             func_002349e8();
         }
@@ -340,15 +340,15 @@ void func_00235958(void) {
         yi_mcard_cmd_step++;
         break;
     case 5:
-        if (D_01dae470 >= 0) {
-            if (D_01dae470 == D_01dae414) D_01dae454 = 0;
+        if (yi_mcard_sync_result >= 0) {
+            if (yi_mcard_sync_result == D_01dae414) D_01dae454 = 0;
             else D_01dae454 = 4;
         } else {
-            if (D_01dae470 == -2) D_01dae454 = 6;
-            else if (D_01dae470 == -3) D_01dae454 = 1;
-            else if (D_01dae470 == -4) D_01dae454 = 7;
-            else if (D_01dae470 == -5) D_01dae454 = 3;
-            else if (D_01dae470 == -8) D_01dae454 = 4;
+            if (yi_mcard_sync_result == -2) D_01dae454 = 6;
+            else if (yi_mcard_sync_result == -3) D_01dae454 = 1;
+            else if (yi_mcard_sync_result == -4) D_01dae454 = 7;
+            else if (yi_mcard_sync_result == -5) D_01dae454 = 3;
+            else if (yi_mcard_sync_result == -8) D_01dae454 = 4;
             else D_01dae454 = 5;
         }
         yi_mcard_cmd_step++;
@@ -358,7 +358,7 @@ void func_00235958(void) {
         yi_mcard_cmd_step++;
         break;
     case 7:
-        if (sceMcSync(1, 0, &D_01dae470)) func_002349e8();
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) func_002349e8();
         break;
     }
 }
@@ -370,10 +370,10 @@ void func_00235b40(void) {
         yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) yi_mcard_cmd_step++;
         break;
     case 2:
-        switch (D_01dae470) {
+        switch (yi_mcard_sync_result) {
         case 0: D_01dae458 = 0; break;
         case -2: D_01dae458 = 4; break;
         case -4: D_01dae458 = 1; break;
@@ -394,18 +394,18 @@ void func_00235c50(void) {
         break;
     case 1:
     case 4:
-        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) yi_mcard_cmd_step++;
         break;
     case 2:
-        if (D_01dae470 >= 0) {
-            D_01dae474 = D_01dae470;
+        if (yi_mcard_sync_result >= 0) {
+            D_01dae474 = yi_mcard_sync_result;
             yi_mcard_cmd_step++;
         } else {
-            if (D_01dae470 == -2) D_01dae45c = 5;
-            else if (D_01dae470 == -3) D_01dae45c = 6;
-            else if (D_01dae470 == -4) D_01dae45c = 1;
-            else if (D_01dae470 == -5) D_01dae45c = 2;
-            else if (D_01dae470 == -7) D_01dae45c = 7;
+            if (yi_mcard_sync_result == -2) D_01dae45c = 5;
+            else if (yi_mcard_sync_result == -3) D_01dae45c = 6;
+            else if (yi_mcard_sync_result == -4) D_01dae45c = 1;
+            else if (yi_mcard_sync_result == -5) D_01dae45c = 2;
+            else if (yi_mcard_sync_result == -7) D_01dae45c = 7;
             else D_01dae45c = 4;
             func_002349e8();
         }
@@ -415,14 +415,14 @@ void func_00235c50(void) {
         yi_mcard_cmd_step++;
         break;
     case 5:
-        if (D_01dae470 >= 0) {
-            if (D_01dae470 == D_01dae414) D_01dae45c = 0;
+        if (yi_mcard_sync_result >= 0) {
+            if (yi_mcard_sync_result == D_01dae414) D_01dae45c = 0;
             else D_01dae45c = 3;
         } else {
-            if (D_01dae470 == -2) D_01dae45c = 5;
-            else if (D_01dae470 == -3) D_01dae45c = 3;
-            else if (D_01dae470 == -4) D_01dae45c = 7;
-            else if (D_01dae470 == -5) D_01dae45c = 2;
+            if (yi_mcard_sync_result == -2) D_01dae45c = 5;
+            else if (yi_mcard_sync_result == -3) D_01dae45c = 3;
+            else if (yi_mcard_sync_result == -4) D_01dae45c = 7;
+            else if (yi_mcard_sync_result == -5) D_01dae45c = 2;
             else D_01dae45c = 4;
         }
         yi_mcard_cmd_step++;
@@ -432,7 +432,7 @@ void func_00235c50(void) {
         yi_mcard_cmd_step++;
         break;
     case 7:
-        if (sceMcSync(1, 0, &D_01dae470)) func_002349e8();
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) func_002349e8();
         break;
     }
 }
@@ -445,18 +445,18 @@ void func_00235e28(void) {
         break;
     case 1:
     case 4:
-        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) yi_mcard_cmd_step++;
         break;
     case 2:
-        if (D_01dae470 >= 0) {
-            D_01dae474 = D_01dae470;
+        if (yi_mcard_sync_result >= 0) {
+            D_01dae474 = yi_mcard_sync_result;
             yi_mcard_cmd_step++;
         } else {
-            if (D_01dae470 == -2) D_01dae460 = 7;
-            else if (D_01dae470 == -3) D_01dae460 = 1;
-            else if (D_01dae470 == -4) D_01dae460 = 2;
-            else if (D_01dae470 == -5) D_01dae460 = 3;
-            else if (D_01dae470 == -7) D_01dae460 = 4;
+            if (yi_mcard_sync_result == -2) D_01dae460 = 7;
+            else if (yi_mcard_sync_result == -3) D_01dae460 = 1;
+            else if (yi_mcard_sync_result == -4) D_01dae460 = 2;
+            else if (yi_mcard_sync_result == -5) D_01dae460 = 3;
+            else if (yi_mcard_sync_result == -7) D_01dae460 = 4;
             else D_01dae460 = 6;
             func_002349e8();
         }
@@ -466,15 +466,15 @@ void func_00235e28(void) {
         yi_mcard_cmd_step++;
         break;
     case 5:
-        if (D_01dae470 >= 0) {
-            if (D_01dae470 == D_01dae414) D_01dae460 = 0;
+        if (yi_mcard_sync_result >= 0) {
+            if (yi_mcard_sync_result == D_01dae414) D_01dae460 = 0;
             else D_01dae460 = 5;
         } else {
-            if (D_01dae470 == -2) D_01dae460 = 7;
-            else if (D_01dae470 == -3) D_01dae460 = 1;
-            else if (D_01dae470 == -4) D_01dae460 = 4;
-            else if (D_01dae470 == -5) D_01dae460 = 3;
-            else if (D_01dae470 == -8) D_01dae460 = 5;
+            if (yi_mcard_sync_result == -2) D_01dae460 = 7;
+            else if (yi_mcard_sync_result == -3) D_01dae460 = 1;
+            else if (yi_mcard_sync_result == -4) D_01dae460 = 4;
+            else if (yi_mcard_sync_result == -5) D_01dae460 = 3;
+            else if (yi_mcard_sync_result == -8) D_01dae460 = 5;
             else D_01dae460 = 6;
         }
         yi_mcard_cmd_step++;
@@ -484,7 +484,7 @@ void func_00235e28(void) {
         yi_mcard_cmd_step++;
         break;
     case 7:
-        if (sceMcSync(1, 0, &D_01dae470)) func_002349e8();
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) func_002349e8();
         break;
     }
 }
@@ -496,10 +496,10 @@ void func_00236010(void) {
         yi_mcard_cmd_step++;
         break;
     case 1:
-        if (sceMcSync(1, 0, &D_01dae470)) yi_mcard_cmd_step++;
+        if (sceMcSync(1, 0, &yi_mcard_sync_result)) yi_mcard_cmd_step++;
         break;
     case 2:
-        switch (D_01dae470) {
+        switch (yi_mcard_sync_result) {
         case 0: D_01dae464 = 0; break;
         case -2: D_01dae464 = 3; break;
         case -4: D_01dae464 = 1; break;

@@ -267,8 +267,8 @@ void Tz__JmPuzzle__ChangeImage(u32 a) {
 // 002b12a0 (was src/anon/batch_w119.cpp)
 namespace n002b12a0 {
 extern u32 jm_puzzle_cursor asm("jm_puzzle_cursor");
-extern u32 D_0035f14c asm("D_0035f14c");
-extern u32 D_0035f148 asm("D_0035f148");
+extern u32 jiminy_item_seq asm("jiminy_item_seq");
+extern u32 jiminy_item_image asm("jiminy_item_image");
 extern u32 jiminy_layout asm("jiminy_layout");
 extern u8* jm_puzzle_work asm("jm_puzzle_work");
 extern u8 D_00374ce8[] asm("D_00374ce8");
@@ -305,15 +305,15 @@ void Tz__JmPuzzle__SetupItemGet(void)
     u16 id = *Tz__JmPuzzle__GetImageInfo(-1);  // list_entry_by_index_checked
     u8* info = YS__ITEM_TABLE__Get(id);  // table24_find_by_id
     helpmess_set(((JmItemEntry*)info)->field_14);
-    func_0028d8c0((u8*)jm_puzzle_cursor + 21624, 30061, D_0035f14c, D_0035f148, jiminy_layout, 125, 126, 0);
+    func_0028d8c0((u8*)jm_puzzle_cursor + 21624, 30061, jiminy_item_seq, jiminy_item_image, jiminy_layout, 125, 126, 0);
     u8* o = (u8*)jm_puzzle_cursor + 23776;
-    func_0028d980(o, 30061, D_0035f14c, D_0035f148, jiminy_layout, 122, 123, -1, 0);
+    func_0028d980(o, 30061, jiminy_item_seq, jiminy_item_image, jiminy_layout, 122, 123, -1, 0);
     func_00139620(o);
     ((DkSpriteMessage*)o)->align_type = 2;
     ((DkSpriteMessage*)o)->text = func_00192048(20689);
     o = (u8*)jm_puzzle_cursor + 22904;
     u8* sub = o + 24;
-    func_0028d980(o, 30061, D_0035f14c, D_0035f148, jiminy_layout, 128, 129, -1, 0);
+    func_0028d980(o, 30061, jiminy_item_seq, jiminy_item_image, jiminy_layout, 128, 129, -1, 0);
     ((DkSpriteMessage*)o)->align_type = 2;
     func_00139620(o);
     func_001395f8(o);
@@ -322,14 +322,14 @@ void Tz__JmPuzzle__SetupItemGet(void)
     s32 x = func_0023aa18(sub);
     s32 y = func_0023aa38(sub);
     o = (u8*)jm_puzzle_cursor + 23340;
-    func_0028d980(o, 30061, D_0035f14c, D_0035f148, jiminy_layout, 3, -1, -1, 0);
+    func_0028d980(o, 30061, jiminy_item_seq, jiminy_item_image, jiminy_layout, 3, -1, -1, 0);
     func_0028dcc0(o, (u8*)jm_puzzle_cursor + 22904);
     ((DkSpriteMessage*)o)->align_type = 2;
     func_00139620(o);
     func_00138c68(o, x, y);
     func_00139688(o);
     ((DkSpriteMessage*)o)->text = func_00192048(((JmItemEntry*)info)->msg_id);
-    Tz__ItemPicDraw__SetData(30062, D_0035f14c, D_0035f148, jiminy_layout, 0, 0, D_00374ce8);  // store_globals_quad
+    Tz__ItemPicDraw__SetData(30062, jiminy_item_seq, jiminy_item_image, jiminy_layout, 0, 0, D_00374ce8);  // store_globals_quad
     store_global_and_clear_flag((u8*)jm_puzzle_cursor + 21624);  // store_global_and_clear_flag
     func_00281e20();
     func_00242618(19, 1);
@@ -577,8 +577,8 @@ u32 jmpuzzle_get_image_help_msg(void) {
 namespace n002b1af0 {
 extern u8* jm_puzzle_cursor asm("jm_puzzle_cursor");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern u32 D_0035f14c asm("D_0035f14c");
-extern u32 D_0035f148 asm("D_0035f148");
+extern u32 jiminy_item_seq asm("jiminy_item_seq");
+extern u32 jiminy_item_image asm("jiminy_item_image");
 extern u32 jiminy_layout asm("jiminy_layout");
 extern u8* jm_puzzle_work asm("jm_puzzle_work");
 u32 func_002766d0(void) asm("func_002766d0");
@@ -597,7 +597,7 @@ void func_002b1af0(void)
     u32 r = func_002766d0();
     s32 k = tz_menu_priority + 2;
     u8* o = jm_puzzle_cursor + 24212;
-    func_0028d980(o, k, D_0035f14c, D_0035f148, jiminy_layout, 131, -1, -1, 0);
+    func_0028d980(o, k, jiminy_item_seq, jiminy_item_image, jiminy_layout, 131, -1, -1, 0);
     func_00139620(o);
     func_0028dcc0(o, r);
     ((DkSpriteMessage*)o)->align_type = 2;

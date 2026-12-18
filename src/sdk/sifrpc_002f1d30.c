@@ -11,12 +11,12 @@ extern int func_003094b8(ClientData *, int, int, void *, int, void *, int, void 
 void rpc210_end_callback(void *);
 
 extern int rpc210_sema;
-extern ClientData D_01e2d900;
-extern int D_01e2d940[16];
+extern ClientData rpc210_client;
+extern int rpc210_send_buf[16];
 
 int rpc210_call_cmd3(int a, void *r)
 {
     WaitSema(rpc210_sema);
-    D_01e2d940[0] = a;
-    return func_003094b8(&D_01e2d900, 3, 1, D_01e2d940, 32, r, 32, rpc210_end_callback, 0);
+    rpc210_send_buf[0] = a;
+    return func_003094b8(&rpc210_client, 3, 1, rpc210_send_buf, 32, r, 32, rpc210_end_callback, 0);
 }

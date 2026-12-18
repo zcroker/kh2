@@ -3252,11 +3252,11 @@ struct Obj_002639f8 {
 
 };
 
-extern s32 D_0035f0b8;
+extern s32 cmenu_help_image;
 
-extern s32 D_0035f0bc;
+extern s32 cmenu_help_seq;
 
-extern s32 D_0035f0c0;
+extern s32 cmenu_help_layout;
 
 extern Obj_002639f8* D_0035f0dc;
 
@@ -3454,9 +3454,9 @@ u32 Tz__JmInfo__SetLeadData(...);
 
 void func_00294020(u32 a0);
 
-extern u32 D_0035f14c;
+extern u32 jiminy_item_seq;
 
-extern u32 D_0035f148;
+extern u32 jiminy_item_image;
 
 extern u32 jiminy_layout;
 
@@ -3640,7 +3640,7 @@ u16 b;
 
 extern S00282ec0 D_00374230[];
 
-extern u32 D_0035f2b8;
+extern u32 cm_tutorial_work;
 
 extern u32 D_0035f2b4;
 
@@ -4071,7 +4071,7 @@ void func_00291ba8(u32, u32, u32, u32, u32, u32);
 
 void unitload_clear_table(void);
 
-extern u32 D_0035f4e4;
+extern u32 unit_load_fname;
 
 void Tz__ChgWeapon__ResetPause(void);
 
@@ -4113,11 +4113,11 @@ extern "C" u32 func_00293d80(...) asm("_ZN2Tz6JMData5ClearEi");
 
 extern u8 D_0035f580;
 
-extern u32 D_0035f57c;
+extern u32 jm_world_sel_layfile;
 
 extern u8 D_0035f590;
 
-extern u32 D_0035f58c;
+extern u32 jm_report_layfile;
 
 u32 func_00296da8(u32);
 
@@ -4198,7 +4198,7 @@ u32 Tz__JmSynthe__isEnableRecipe(void);
 
 u32 Tz__JmSynthe__isEnableMaterial(void);
 
-extern void* D_0035f608;
+extern void* jm_quest_work;
 
 extern void* D_0035f60c;
 

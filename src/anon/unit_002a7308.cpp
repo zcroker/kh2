@@ -286,8 +286,8 @@ s32 yi_img(void*, s32) asm("_ZN2YI12IMAGE_FREEZE8GetImageEi");
 void Tz__ScrollBar__Create(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void sel_set(s32) asm("_ZN2Tz8Selector8SetStateEi");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s32 D_0035f14c asm("D_0035f14c");
-extern s32 D_0035f148 asm("D_0035f148");
+extern s32 jiminy_item_seq asm("jiminy_item_seq");
+extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 struct Lay77 { u8 pad[40]; void* img; };
@@ -320,14 +320,14 @@ void Tz__JmMiniGame__Setup(void) {
     Tz__JmMiniGame__ChkMGameInfo();
     s32 n = tz_menu_priority - 1;
     Tz__Jiminy__CreateCover();
-    pz_cfo(seq, n, D_0035f14c, D_0035f148, jiminy_layout, 101, -1, 0);
+    pz_cfo(seq, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, 101, -1, 0);
     u8* seq2 = seq + 1224;
     obj_xyoff(seq);
     mc_as(seq, par);
-    pz_cfo(seq2, n, D_0035f14c, D_0035f148, jiminy_layout, 109, -1, 0);
+    pz_cfo(seq2, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, 109, -1, 0);
     obj_xyoff(seq2);
     mc_as(seq2, par);
-    Tz__Select__SetItem(jiminy_list_sel, 0, D_0035f14c, D_0035f148, jiminy_layout, -1, h, h);
+    Tz__Select__SetItem(jiminy_list_sel, 0, jiminy_item_seq, jiminy_item_image, jiminy_layout, -1, h, h);
     void* it = sel_item(jiminy_list_sel, 0);
     obj_xyoff(it);
     mc_as(it, seq);
@@ -335,9 +335,9 @@ void Tz__JmMiniGame__Setup(void) {
     s32 n2 = tz_menu_priority;
     s32 pg = *jm_mini_game_work - 10;
     if (pg > 0) pg = pg + 1; else pg = 1;
-    s32 u = yi_unit(lay_get(jiminy_layout), D_0035f14c);
+    s32 u = yi_unit(lay_get(jiminy_layout), jiminy_item_seq);
     Lay77* lay = (Lay77*)lay_get(jiminy_layout);
-    s32 im = GetImg77(D_0035f148, lay->img);
+    s32 im = GetImg77(jiminy_item_image, lay->img);
     Tz__ScrollBar__Create(jiminy_scroll_bar, n2, u, im, jm_scrbar(), *jm_mini_game_work, 10, seq2, 0);
     Tz__Select__SetSelectMax(jiminy_list_sel, pg);
     Tz__Select__SetCurrent(jiminy_list_sel, 0, 0, -1, -1);
@@ -648,8 +648,8 @@ void func_00138c10(u8*, s32) asm("func_00138c10");
 void func_0028d8c0(u8*, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d8c0");
 extern u8* D_0035f604 asm("D_0035f604");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s32 D_0035f148 asm("D_0035f148");
-extern s32 D_0035f14c asm("D_0035f14c");
+extern s32 jiminy_item_image asm("jiminy_item_image");
+extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_layout asm("jiminy_layout");
 /*TARGET 002a7f58*/
 /* 002a7f58: sets up 10 rows of three sprites (two 436-byte items in D_0035f604's table at 872 bytes per row,
@@ -668,7 +668,7 @@ void Tz__JmMiniGame__CreateList(void) {
     u8* a;
     for (; i < 10; i++) {
         a = D_0035f604 + off;
-        func_0028d980(a, base, D_0035f14c, D_0035f148, jiminy_layout, 108, -1, -1, 0);
+        func_0028d980(a, base, jiminy_item_seq, jiminy_item_image, jiminy_layout, 108, -1, -1, 0);
         s32 x = func_0023aa78(a + 24);
         s32 y = func_0023aa18(a + 24);
         s32 z = func_0023aa38(a + 24);
@@ -680,7 +680,7 @@ void Tz__JmMiniGame__CreateList(void) {
         ((DkSpriteMessage*)a)->color = f;
         func_00138c10(a, 2);
         a = D_0035f604 + off + 436;
-        func_0028d980(a, base + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, -1, 0);
+        func_0028d980(a, base + 1, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, -1, 0);
         func_00139620(a);
         func_00138c68(a, y, z);
         func_0028dcc0(a, D_0035f604 + off);
@@ -689,7 +689,7 @@ void Tz__JmMiniGame__CreateList(void) {
         ((DkSpriteMessage*)a)->color = f;
         ((DkSpriteMessage*)a)->align_type = 1;
         ((DkSpriteMessage*)a)->text = (u32)(D_0035f604 + i * 32 + 8720);
-        func_0028d8c0(q, base + 2, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
+        func_0028d8c0(q, base + 2, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, 0);
         func_0028dcc0(q, a);
         q += 408;
     }

@@ -315,6 +315,9 @@ cm_top_list_buffer	0035f038	sure: CmTop_GetListBuffer returns it
 camp_menu_lay	0035f03c	likely: layout object (vt->f10 to delete); used with D_0035ef64/D_0035ef68 by CmTop::Draw, CmAbility, CmEquip
 camp_menu_scroll_bar	0035f04c	likely: Tz::ScrollBar (new Obj52; Tz::ScrollBar::Create/SetPos)
 cm_top_light_cur	0035f050	likely: Tz::LightCur (new Obj444, Tz::LightCur::Create/setParent) in Tz::CmTop
+cmenu_help_image	0035f0b8	Tz::CMenuHelp: Init stores arg a; passed as image index to Tz__LaySeqMess__create next to cmenu_help_seq; Exit sets -1
+cmenu_help_seq	0035f0bc	Tz::CMenuHelp: Init stores arg b; passed as sequence index to Tz__LaySeqMess__create (same slot as sel_hist_seq for LightCur); Exit sets -1
+cmenu_help_layout	0035f0c0	Tz::CMenuHelp: Init stores it; Create_2 passes X as the layout of Tz__LaySeqMess__create; isExist tests dk_obj2d_is_registered(X)
 cm_stat_work	0035f0e4	likely: Tz::CmStat::UpdateTopListNum/GetTopSelector/UpdateHelpMess
 cm_equip_work	0035f0ec	likely: CmEquip_Init sets it; Tz::CmEquip reads it (getter Mnu)
 cm_party_work	0035f0f4	likely: Tz::CmParty::Setup/Exit/isExistList
@@ -322,6 +325,8 @@ selector_sel	0035f10c	likely: selector (new W1934X56(8,0)) in Tz::Selector / Pau
 cm_custom_work	0035f12c	likely: Tz::CmCustom::ChangeAutoReplenishment / SetIndiCustomDefaultPos
 jiminy_world_no	0035f138	sure: Tz_Jiminy_InitWorldNo stores it
 jiminy_parent_anim_mode	0035f144	sure: Tz_Jiminy_GetParentAnimMode returns it
+jiminy_item_image	0035f148	Jm* pages: image index passed next to jiminy_item_seq with jiminy_layout; set to 0 at init
+jiminy_item_seq	0035f14c	Jm* pages: sequence-unit index passed with jiminy_layout (Tz__JmPuzzle__CreateCursor, Tz__JmAlbum__Setup ...); set to 5 at init
 jiminy_cur_pos	0035f158	sure: Tz_Jiminy_GetCurPos(index) reads s16 [index]
 jiminy_menu_info	0035f1fc	sure: Tz_Jiminy_GetMenuInfo returns it
 jiminy_list_sel	0035f200	likely: Tz::Select (new Cur(18,1)) used by every Tz::Jm* page (JmBattle, JmAnsem, JmStory, JmPuzzle ...)
@@ -337,6 +342,7 @@ simple_stat_work	0035f248	likely: Tz::SimpleStat::Create/Leave/UpdateNum
 gumi_game_over_layout	0035f250	likely: layout (Tz::MenuUtil::CreateLay) in Tz::GumiGameOver / GumiPause
 gumi_game_over_sel	0035f254	likely: selector in Tz::GumiGameOver::Setup/Control
 gumi_pause_work	0035f260	likely: Tz::GumiPause (LoadDataAlloc(88))
+cm_tutorial_work	0035f2b8	Tz::CmTutorial: Init stores the work block in X; func_002830b8 clears it; CreateList uses X + 852
 ending_work	0035f2cc	likely: Tz::Ending (new Lay8360)
 ending_sel	0035f2dc	likely: Tz::Select (new Obj56(2,0)) in Tz::Ending
 cm_new_flg_bits	0035f2e4	likely: bit table for Tz::CmNewFlg::isAbilityNewMember/isItemNew
@@ -348,14 +354,20 @@ menu_base_phase	0035f30c	sure: MenuBase::GetPhase / SetPhase
 menu_base_menu_obj	0035f31c	sure: MenuBase::GetMenuObj
 tz_lay_seq_vtable	0035f380	likely: vtable: Tz::LaySeq::update, dk::Sprite::draw
 tz_save_file_vtable	0035f3a0	sure: vtable: deleting dtor Tz__SaveFile::dtor_delete
+tz_menu_item_pool	0035f3c4	Tz__MenuItem__start / menuitem_alloc_from_pool take X->free[--X->n] and use X + i*440 as the item; func_0028c120 pushes the index back
+tz_menu_item_count	0035f3cc	Tz__MenuItem__start / menuitem_alloc_from_pool increment X when they hand out an item from tz_menu_item_pool; func_0028c120 decrements it
 tz_menu_priority	0035f3d4	Tz::CampMenu::InitPriority sets X = 30012; menu pages set sprite priority X+1/X-1/X+2; CampMenu::Init saves it, Exit restores it
 menu_cursor_sel	0035f3f8	sure: MenuCursor::isInit returns D_0035f3f8 != 0
 menu_cursor_prio	0035f40c	sure: MenuCursor::GetPri(index) reads word [index]
 tz_light_cur_vtable	0035f420	sure: vtable: Tz::LightCur::update/draw
 tz_multi_seq_vtable	0035f440	sure: vtable: deleting dtor Tz__MultiSeq::dtor_delete
+sel_hist_image	0035f458	Tz::SelHist: Init stores arg a; Create yi_GetImage(tz_getLayout(sel_hist_layout)->f28, X); Exit sets -1
+sel_hist_seq	0035f45c	Tz::SelHist: Init stores arg b; Create yi_GetSequenceUnit(tz_getLayout(sel_hist_layout), X); Exit sets -1
+sel_hist_layout	0035f460	Tz::SelHist: Init stores it; Create calls tz_getLayout(X) and passes X as layout to Tz__LightCur__Create
 tz_help_gra_vtable	0035f490	sure: vtable: deleting dtor Tz__HelpGra::dtor_delete
 tz_menu_file_vtable	0035f4b0	sure: vtable: deleting dtor Tz__MenuFile::dtor_delete
 unit_load_cache	0035f4d4	likely: Tz::UnitLoad (alloc D_0035f4bc * 16)
+unit_load_fname	0035f4e4	Tz::UnitLoad: Init allocates 128 bytes into X; SetFname strcmp/strcpy the file name into X; BackReadFace reads the file named X
 chg_weapon_pause	0035f4f0	sure: Tz::ChgWeapon::SetPause sets 1
 chg_member_member	0035f4f4	sure: ChgMember::GetMember returns it
 jiminy_ext_2ld	0035f500	contents: pointer to ".2ld"; strcat into a Jiminy file name
@@ -363,6 +375,9 @@ jiminy_ext_bin	0035f504	contents: pointer to ".bin"; strcat into a Jiminy file n
 jiminy_bar_name	0035f508	contents: pointer to "jiminy.bar"
 jm_album_image_names	0035f520	sure: JmAlbum::GetImageName(index) returns word [index]
 jm_info_init	0035f570	sure: JmInfo::isInit returns D_0035f570 != 0
+jm_world_sel_layfile	0035f57c	Tz::JmWorldSel: Init stores the object; FileAlloc func_0023fa08(X, ...); LeaveAll layfile_free_data(X); Exit deletes it
+jm_report_layfile	0035f58c	Tz::JmReport: Init stores the object; FileAlloc func_0023fa08(X, ...); LeaveAll layfile_free_data(X); Exit deletes it
+jm_story_work	0035f594	Tz::JmStory: Init X = LoadDataAlloc(520); Exit clears it; Setup / GetStoryInfo read X->n / X->e[]
 jm_dic_work	0035f5ac	likely: Tz::JmDic::UpdateCharaSel / MovePage (->names, ->ids)
 jm_dic_chara_info	0035f5b0	likely: Tz::JmDic::CreateCharaInfo / ChkScrollMark
 jm_ansem_work	0035f5d0	likely: Tz::JmAnsem::MovePage / GetHaveReport (comment: up to 10 entries)
@@ -372,6 +387,7 @@ jm_treasure_work	0035f5e4	likely: Tz::JmTreasure::GetPieceList / GetTreasureList
 jm_treasure_list	0035f5e8	likely: Tz::JmTreasure::CreateList / LeaveList (9-row list, comment at 002a3ba8)
 jm_battle_work	0035f5ec	likely: Tz::JmBattle::MovePage / SetupInfo / UpdateTopList
 jm_mini_game_work	0035f600	likely: Tz::JmMiniGame / JmSynthe (0x104 bytes)
+jm_quest_work	0035f608	Tz::JmQuest: Init X = alloc(772); Exit frees X and clears it; Setup / UpdateList / AdjustPos use it
 jm_new_info_flags	0035f610	likely: JmSram* (0x968 bytes, comment: allocated by Tz::JmNewInfo::Init); is*New bit tests
 jm_complete_flags	0035f620	likely: JmSram* used by Tz::JmComplete::Check*; same layout as D_0035f610 (comment)
 jm_puzzle_cursor	0035f634	likely: Tz::JmPuzzle::ShowCursor / HideCursor / CreateCursor
@@ -446,17 +462,29 @@ rand_state	003638d0	sure: int: Rand/rnd do seed *= 69069 (0x10dcd) and return it
 ys_landing_list	00363c24	sure: YS::LANDING::GetList returns it
 sce_gs_gparam	00363c40	sure: sceGsGetGParam returns &D_00363c40 (libgraph)
 dbc_initialized	00363d10	sceDbcInit returns early if X == 1 and sets it to 1 at the end; sceDbcEnd checks it
+pad2_initialized	00363d28	libpad2: the socket-table reset sets X = 1; scePad2End sets X = 0
 pad2_state_names	00363d38	contents { "NOLINK", "STABLE", "EXECCMD", "ERROR" }; scePad2StateIntToStr copies X[state]
 cdvd_debug_level	00363d90	libcdvd: every scePrintf ("Libcdvd bind err CdSearchFile", "ee call cmd search") is guarded by X > 0
 cdvd_callback_thread_id	00363d94	sceCdInitEeCB: X = CreateThread(...); StartThread(X); cdvd_end_command_callback checks it
+cdvd_callback_sema	00363da0	cdvd_create_semaphores creates it with option "SceCdCallbackSema"; cdvd_end_command_callback signals it, the callback thread waits on it
 cdvd_ncmd_sema	00363da8	cdvd_create_semaphores creates it; cdvd_check_ncmd / sceCdSearchFile poll and signal it (N-command lock)
 cdvd_scmd_sema	00363dac	cdvd_create_semaphores creates it; cdvd_check_scmd polls and signals it (S-command lock)
 cdvd_disk_ready_sema	00363db0	cdvd_create_semaphores creates the third semaphore; sceCdDiskReady is its only other user
 cdvd_ncmd_num	00363db4	sceCdSync waits while X != 0 or the ncmd RPC is busy; cleared by cdvd_end_command_callback
+cdvd_ncmd_rpc_client	00364f50	libcdvd: sceSifBindRpc(&X, 0x80000595) (N-command server); sceCdGetReadPos calls sceSifCallRpc(X, 14, ...)
+cdvd_scmd_rpc_client	00365900	libcdvd: sceSifBindRpc(&X, 0x80000593) (S-command server)
 mc_cur_cmd	00365948	libmc: each sceMc* call stores its command number (20, 2, 11, 3...); sceMcSync returns it in *cmd and clears it
 mc_sema_regs	0036594c	sceMcInit creates it with SemaParam option string "sceMc_sema_regs"; sceMcEnd deletes it
 mc_sema_timer	00365950	sceMcInit creates it with option "sceMc_sema_timer"; mc_rpc_end_callback signals it
+deci2_tty_opened	003660c8	glue_write / glue_read call deci2_tty_open when X == 0 and set X = 1
 thread_top_id	003660d0	InitThread: X = CreateThread(top thread); StartThread(X, thread_top_arg)
+kprintf_deci2_len	003660d4	kprintf_deci2_putc: current length of kprintf_deci2_buf; flushes with kputs when X >= 126 or on newline
+fileio_initialized	00366164	fileio_init sets X = 1 after binding the 0x80000001 server; sceFsReset clears it; sceOpen/sceClose/fileio_rpc_cmd_* call fileio_init or fail while X == 0
+stdio_fio_sema	0036616c	fileio_init_sema creates it with option "SceStdioFioSema" (when X == -1); fileio_lock waits on it, fileio_unlock signals it
+stdio_iob_sema	00366170	stdio_init_semas creates it with option "SceStdioIobSema"; iob_count_used / iob_get / fileio_init lock the iob table with it
+stdio_que_sema	00366174	stdio_init_semas creates it with option "SceStdioQueSema" (second semaphore)
+iopheap_state	0036617c	sceSifInitIopHeap sets X = 0 once bound; sceSifAllocIopHeap / sceSifAllocSysMemory return 0 while X < 0
+timer_mgr	00367118	InitTimer: X.handler / count / free list (timer_counter_pool); AllocTimerCounter, FreeTimerCounter, StartTimerCounter, GetTimerCount use X
 vmi_class_type_info_vtable	003677b8	sure: vtable: dtor __vmi_class_type_info__dtor (slot 0); 8 uses
 si_class_type_info_vtable	003677e8	sure: vtable: dtor __si_class_type_info__dtor (slot 0); 8 uses
 class_type_info_vtable	00367818	sure: vtable: dtor __class_type_info__dtor (slot 0); 10 uses
@@ -467,6 +495,7 @@ ys_item_magic_to_item	0036d468	sure: YS::ITEM::MagicToItem returns D_0036d468[a0
 str_ryj_assertion_failed	0036e978	sure: rodata "RyjAssertion failed: %s\n"; printf'd by ryj_assert_fail_msg, pppLoopEnd
 str_assert_file_line	0036e998	sure: rodata "   File %s, Line %u\n"; printf'd after D_0036e978
 str_part_mng_c	0036e9d0	sure: rodata "partMng.c": file name passed to the ryj assert helper in ppp part code
+clz_tab	003784b0	libgcc udivmoddi4.h: count_leading_zeros reads X[__xr >> __a] (declared as __clz_tab)
 rpc210_sema	00378ae0	sifrpc_002f1b48.c: X = CreateSema in rpc210_client_bind; WaitSema(X) around rpc210 calls
 area_jump_in_thread	003a7b00	common/area.cpp: set 1 when a map jump happens inside the area thread, cleared after; AREA__MapJump checks it
 area_jump_in_thread_pos	003a7b08	common/area.cpp: X = area_current / *pos while area_jump_in_thread; AREA__setCurrent(&X) afterwards
@@ -531,26 +560,65 @@ ppp_perf_counters	01da8cd0	likely: bss MdlCounters[]: used by pppPartDrawReady, 
 sa_musical_2d_file_name	01dad938	sasa/musical_2d.cpp: sprintf(X, "file/%s/mg_lm_mu.2ld", ...) and returns X
 sa_event_layout_file_name	01dad960	sa__EVENT__getLayoutFileName: sprintf(X, "event/layout/%s/%s.2ld", ...) and returns X
 sa_event_message_slots	01dad9c0	sa::EVENT initMessage clears 32 slots; ensureMessage / set_bin_seq_wait_message / set_bin_seq_mes use X[i].obj
+yi_mcard_queue	01dadc00	YI::MCARD request queue: memcard_system_init clears 256 words of X; entries read at X[yi_mcard_queue_head], matched by request id
 mcard_result_info_root	01dae43c	sure: MCARD::GetResultInfoRoot returns it
 mcard_result_change_dir	01dae44c	sure: MCARD::GetResultChangeDir returns it
+yi_mcard_sync_result	01dae470	YI::MCARD::command_get_info etc.: sceMcSync(1, 0, &X); the following switch tests X
 mcard_port	01dae478	likely: passed as port to sceMcOpen/GetDir/GetInfo/Format in YI::MCARD commands
 mcard_slot	01dae47c	likely: paired with D_01dae478, set to the slot
+yi_mcard_slot_info	01dae480	YI::MCARD: [port][slot] table; sceMcGetInfo(mcard_port, mcard_slot, &X[port][slot].state, ...) fills it
 campmenu_saved_priority	01dae6a8	Tz::CampMenu::Init stores {tz_menu_priority, cursor pri} into X; CampMenu::Exit restores both
 cmdata_buffer	01dae6c0	Tz::CMData::Init loads the 2ld files into X (dst = X, entries point into it)
 se_bank_table	01e2a410	likely: used by SE_BANK::setFieldMode/clearField/backGroundClear/backGroundDestroy
 sound_node_list	01e2aa80	likely: list head walked by ct_next/nextA (SOUND::calcSe3D, se3d_node_destroy)
 ti_path_list	01e2be18	Ti::Path ctor appends this to X (head/tail), dtor unlinks, delete_all walks it
+rpc210_client	01e2d900	rpc210_client_bind: sceSifBindRpc(&X, 0x80000210); client of rpc210_call_cmd1
+rpc210_send_buf	01e2d940	rpc210_call_cmd1: 32-byte send buffer of sceSifCallRpc(&rpc210_client, 1, ...)
 dbc_rpc_client	01e2d980	sceDbcInit: sceSifBindRpc(&X, 0x80001300); client of libdbc sceSifCallRpc calls
 dbc_rpc_buf	01e2da80	libdbc: send and receive buffer (144 bytes) of sceSifCallRpc(dbc_rpc_client, ...)
+dbc_work_area	01e2fd80	libdbc: init prints "libdbc: SifDmaAddr %08x" with X and calls sceDbcSetWorkAddr(X); port state read after SyncDCache(&X, &X + 128)
 dbc_sema	01e2fe40	sceDbcInit creates it with option "sceDbc_sema"; sceDbcEnd deletes it
+pad2_socket_table	01e2fe48	libpad2: 16 socket entries; scePad2End calls scePad2DeleteSocket(i) for each used X[i]; reset clears all 16
 cdvd_user_callback	01e331c0	sceCdCallback stores the user callback here and returns the old one; cdvd_callback_thread calls it
+cdvd_sif_cb_func	01e331c8	cdvd_set_user_callback stores the callback here (returns the old one); cdvd_run_user_callback calls it
+cdvd_sif_cb_gp	01e331cc	cdvd_set_user_callback saves the caller's $gp here; cdvd_run_user_callback loads it around the call
+cdvd_sif_cb_arg	01e331d0	cdvd_set_user_callback stores the argument here; cdvd_run_user_callback passes it to the callback
+cdvd_callback_thread_param	01e331d8	cdvd thread setup: X.func/stack/size/prio, option "SceCdCallbackThread"; cdvd_callback_thread_id = CreateThread(&X)
+cdvd_search_file_buf	01e33240	sceCdSearchFile: copies the name into X.name[256], sends X (300 bytes) and copies the CdlFILE result out of X | 0x20000000
+cdvd_search_rpc_client	01e333c0	sceCdSearchFile: sceSifBindRpc(&X, 0x80000597); sceSifCallRpc(&X, 0, ...)
+cdvd_init_rpc_client	01e333e8	sceCdInit: sceSifBindRpc(&X, 0x80000592) (libcdvd init server); sceSifCallRpc(&X, 0, ...)
+cdvd_disk_ready_rpc_client	01e33410	sceCdDiskReady / cdvd_disk_ready_old: sceSifBindRpc(&X, 0x8000059c / 0x8000059a)
+cdvd_disk_ready_send_buf	01e33450	sceCdDiskReady / cdvd_disk_ready_old: X[0] = mode, sent with sceSifCallRpc(&cdvd_disk_ready_rpc_client, ...)
 mc_rpc_client	01e33480	libmc: sceSifBindRpc(&X, 0x80000400) in sceMcInit; client of every sceSifCallRpc in libmc
+mc_getinfo_type_ptr	01e334a8	sceMcGetInfo stores its type out-pointer here; mc_getinfo_end_callback writes p->type through it
+mc_getinfo_free_ptr	01e334ac	sceMcGetInfo stores its free out-pointer here; mc_getinfo_end_callback writes p->free through it
+mc_getinfo_format_ptr	01e334b0	sceMcGetInfo stores its format out-pointer here; mc_getinfo_end_callback writes p->format through it
+mc_rpc_info_buf	01e334c0	libmc: sceMcSetFileInfo copies *info into X and points the packet at it; sceMcRename puts the new name there
 mc_rpc_send_buf	01e33500	libmc: send buffer (48 bytes) of sceSifCallRpc(&mc_rpc_client, ...)
+mc_rpc_name_buf	01e33530	libmc: 1044-byte send packet for the name commands (sceMcOpen copies port/slot/mode/name into X; sceMcGetDir, sceMcChdir, sceMcSetFileInfo, sceMcRename)
+mc_rpc_data_buf	01e33980	libmc: 192-byte result buffer (rdata of the read call, buf of sceMcGetInfo; passed as end-callback data)
+mc_chdir_path_buf	01e33a40	libmc: sceMcChdir passes X (1024 bytes) as table; mc_chdir_end_callback copies the new path out of X
 mc_rpc_recv_buf	01e34a40	libmc: receive buffer of sceSifCallRpc; sceMcInit checks [1]/[2] versions, returns [0]
 thread_top_sema	01e34e80	InitThread: X = CreateSema(...); iRotateThreadReadyQueue signals it
 thread_top_arg	01e34e88	InitThread: argument block passed to StartThread(thread_top_id, X); iRotateThreadReadyQueue writes the request
+kprintf_deci2_buf	01e35680	kprintf_deci2_putc: 128-byte line buffer written at [kprintf_deci2_len], terminated at [127] and passed to kputs
 sif_cmd_data	01e357d8	sceSifInitCmd fills pktbuf/cmdbuf/iopbuf; the getter at 0x3081d0 returns &X (SIF command state)
+sif_cmd_sys_table	01e35800	sceSifInitCmd: sif_cmd_data.sys = X; clears X[i].func for every system command handler
 sce_sif_sreg	01e35980	sure: sceSifGetSreg(i) returns D_01e35980[i] (libkernl)
 sif_rpc_data	01e37200	sceSifInitRpc fills pkt/pktlen; used by sceSifBindRpc/sceSifCallRpc/sceSifGetOtherData (SIF RPC state)
+fileio_rpc_send_buf	01e37280	send packet of the fileio RPC calls (sceClose fills {sema, res, size, fd, idx} in X and passes it as send)
+fileio_rpc_recv_buf	01e37ec0	receive buffer of the fileio RPC calls; fileio_init reads the version words from X | 0x20000000; sceClose reads the result there
+stdio_iob_table	01e38780	32 file entries {fd, busy, ...}: iob_count_used / iob_get loop X..X+32; sceClose computes e - X as the slot index
+fileio_rpc_client	01e38980	fileio_init: sceSifBindRpc(&X, 0x80000001); client of every fileio_call_rpc_retry call (sceOpen, sceClose, sceLseek, ...)
+fileio_cb	01e38a00	func_0030a310 stores the new callback in X.func and returns the old one; fileio_init clears it and registers SIF cmd 0x80000013 with &X
+fileio_cb_gp	01e38a40	func_0030a310 stores the caller's $gp here next to fileio_cb; the 0x30a3b0 handler loads $gp from X before calling the callback
+iopheap_rpc_client	01e38a80	sceSifInitIopHeap: sceSifBindRpc(&X, 0x80000003); client of sceSifAllocIopHeap / sceSifAllocSysMemory / sceSifFreeSysMemory / sceSifLoadIopHeap
+iopheap_rpc_recv_buf	01e38ac0	receive buffer of the iopheap RPC calls; sceSifAllocIopHeap / sceSifAllocSysMemory return X
+iopheap_rpc_send_buf	01e38b00	send buffer of the iopheap RPC calls (sceSifAllocIopHeap stores the size, sceSifAllocSysMemory three args)
+loadfile_rpc_buf	01e38c40	eeloadfile.c: send and receive packet of the loadfile RPC calls (u_call4_0030df38 passes &X for both)
+loadfile_rpc_client	01e38e40	eeloadfile.c: func_0030dd70 binds sceSifBindRpc(&X, 0x80000006); client of every loadfile sceSifCallRpc (u_call4_0030df38 fno 6, sceSifStopModule, ...)
+timer_counter_pool	01e38f00	InitTimer: memset(X, 0, 8192), links X[0..127] as the free list of timer_mgr
+osd_config	80074700	kernel_load_osd_config copies the OSD configuration into X and tests its bit fields
 alarm_count	80076700	kernel_SetAlarm refuses when X >= 64 and increments it; kernel_alarm_handler / ReleaseAlarm loop i < X
+alarm_id_bitmap	80076708	kernel SetAlarm patch: alloc_id finds the first clear bit of the 64-bit X and sets it
 alarm_table	80076740	kernel_SetAlarm / kernel_alarm_handler / kernel_ReleaseAlarm: 64-entry alarm array indexed up to alarm_count

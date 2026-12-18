@@ -34,8 +34,8 @@ void func_002b1a00(void);
 void func_002766b0(s32);
 void func_00287cc0(s32);
 extern s32 tz_menu_priority;
-extern s32 D_0035f14c;
-extern s32 D_0035f148;
+extern s32 jiminy_item_seq;
+extern s32 jiminy_item_image;
 extern s32 jiminy_layout;
 extern s32 jiminy_list_sel;
 void Tz__JmPuzzle__SetupSel(void) {
@@ -51,7 +51,7 @@ void Tz__JmPuzzle__SetupSel(void) {
     }
     n = tz_menu_priority - 1;
     func_00276e78();
-    func_0028d8c0(b, n, D_0035f14c, D_0035f148, jiminy_layout, 90, -1, 0);
+    func_0028d8c0(b, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, 90, -1, 0);
     func_00139620(b);
     func_0028dcc0(b, a);
     sz = func_0023aa78(b + 0x18);
@@ -59,7 +59,7 @@ void Tz__JmPuzzle__SetupSel(void) {
     off = 0;
     for (i = 0; i < 10; i++) {
         c = b + i * 0x198;
-        func_00288d80(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, arr[0], arr[1]);
+        func_00288d80(jiminy_list_sel, i, jiminy_item_seq, jiminy_item_image, jiminy_layout, -1, arr[0], arr[1]);
         r = func_002891b8(jiminy_list_sel, i);
         func_00139620(r);
         func_0028dcc0(r, b);
@@ -70,10 +70,10 @@ void Tz__JmPuzzle__SetupSel(void) {
         ((DkSpriteMessage*)r)->color = w;
         func_001395f8(r);
         s32 d = c + 0xa998;
-        func_0028d8c0(d, n + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
+        func_0028d8c0(d, n + 1, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, 0);
         func_0028dcc0(d, r);
         d = c + 0x7698;
-        func_0028d8c0(d, n + 2, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
+        func_0028d8c0(d, n + 2, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, 0);
         func_0028dcc0(d, r);
     }
     cnt = 0;

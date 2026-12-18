@@ -14,9 +14,9 @@ fileio_callback_trampoline:
 	sd	$31,16($29)
 	beqz	$3,.L0030a3dc
 	sd	$16,0($29)
-	lui	$2,%hi(D_01e38a40)
+	lui	$2,%hi(fileio_cb_gp)
 	move	$16,$28
-	lw	$28,%lo(D_01e38a40)($2)
+	lw	$28,%lo(fileio_cb_gp)($2)
 	jalr	$3
 	lw	$4,4($5)
 	move	$28,$16

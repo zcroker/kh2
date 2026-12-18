@@ -10,11 +10,11 @@
 	.ent iGetTimerSystemTime
 iGetTimerSystemTime:
 	lui	$3,0x1000
-	lui	$4,%hi(D_00367118)
+	lui	$4,%hi(timer_mgr)
 	ori	$3,$3,0x1000
 	lwu	$2,0($3)
 	lw	$8,16($3)
-	ld	$10,%lo(D_00367118)($4)
+	ld	$10,%lo(timer_mgr)($4)
 	andi	$9,$8,0x800
 	beqz	$9,.L0030ff34
 	li	$9,2

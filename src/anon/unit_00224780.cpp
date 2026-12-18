@@ -637,9 +637,9 @@ u32 func_00224e90(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00224ea0 {
 /*TARGET 00224ea0*/
 void sa__EVENT__set_bin_musical_scene(u32 a0) asm("_Z32sa__EVENT__set_bin_musical_scenej");
-void sa__EVENT__set_bin_musical_scene(u32 a0) {
-    u32 s0 = a0;
-    if (sa__EVENT__checkStart(((EvCmd*)a0)->start_id) != 0) {
+void sa__EVENT__set_bin_musical_scene(u32 evCmd) {
+    u32 s0 = evCmd;
+    if (sa__EVENT__checkStart(((EvCmd*)evCmd)->start_id) != 0) {
         return;
     }
 
@@ -654,8 +654,8 @@ namespace n00224f08 {
 u32 func_00105110(...) asm("func_00105110");
 /*TARGET 00224f08*/
 void sa__printTaskFinalizer(u8* a0) asm("_Z22sa__printTaskFinalizerPh");
-void sa__printTaskFinalizer(u8* a0) {
-    u32 v = ((SaTask*)a0)->work;
+void sa__printTaskFinalizer(u8* task) {
+    u32 v = ((SaTask*)task)->work;
     if (v != 0) {
         func_00105110(v);
     }
@@ -1090,10 +1090,10 @@ void event_read_bgm_and_wave(S225* s, void* x) {
     r->kind.i = 6;
     setup225(r, SOUND__getBgmFileName(s->h6));
     while (func_001688b8()) func_00102448(x, 0);
-    R225* r2 = sa__EVENT__get_free_read_wk();
-    r2->kind.i = 5;
+    R225* free_read_wk = sa__EVENT__get_free_read_wk();
+    free_read_wk->kind.i = 5;
     u32 tmp = 0;
-    setup225(r2, sound_get_bgm_wave_filename_from_header(((ReadWk*)r)->buf, &tmp));
+    setup225(free_read_wk, sound_get_bgm_wave_filename_from_header(((ReadWk*)r)->buf, &tmp));
 }
 }  // namespace n00225788
 
@@ -1414,18 +1414,18 @@ u32 func_00225e68(u32* p) { return p[2]; }
 // 00225e70 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00225e70 {
 /*TARGET 00225e70*/
-void func_00225e70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00225e70jjjjjjjj");
-void func_00225e70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+void func_00225e70(u32 a0, u32 base, u32 size, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00225e70jjjjjjjj");
+void func_00225e70(u32 a0, u32 base, u32 size, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 mask = (u32)-64;
     HeapDesc* h = (HeapDesc*)a0;
-    h->base = a1;
-    u32 start = (a1 + 63) & mask;
-    h->size = a2;
+    h->base = base;
+    u32 start = (base + 63) & mask;
+    h->size = size;
     h->head = (HeapBlk*)start;
     ((HeapBlk*)start)->next = 0;
     h->head->prev = 0;
     h->head->used = 0;
-    u32 end = (h->base + a2) & mask;
+    u32 end = (h->base + size) & mask;
     h->head->size = end - (u32)h->head;
 }
 }  // namespace n00225e70
@@ -1514,11 +1514,11 @@ void event_heap_free(void* a0, void* p) {
 namespace n00226030 {
 /*TARGET 00226030*/
 void read_wk_loaded_cb(u32 a0, u32 a1, u8* a2) asm("_Z17read_wk_loaded_cbjjPh");
-void read_wk_loaded_cb(u32 a0, u32 a1, u8* a2) {
+void read_wk_loaded_cb(u32 a0, u32 a1, u8* readWk) {
     (void)a0;
     (void)a1;
     if (sa_read_wk != 0) {
-        ((ReadWk*)a2)->state = 3;
+        ((ReadWk*)readWk)->state = 3;
     }
 }
 }  // namespace n00226030
@@ -1736,7 +1736,7 @@ namespace n002263f0 {
 u32 sa__EVENT__next_jump_point(u32 a0, u32 a1) asm("_Z26sa__EVENT__next_jump_pointjj");
 u32 sa__EVENT__next_jump_point(u32 a0, u32 a1) {
     u32 t4;
-    s32 t5;
+    s32 end;
     u32 t7;
     u32 p;
     s32 n;
@@ -1747,13 +1747,13 @@ u32 sa__EVENT__next_jump_point(u32 a0, u32 a1) {
         goto FAIL;
     }
 
-    t5 = ((n00226090::W1966Hdr*)t4)->end;
+    end = ((n00226090::W1966Hdr*)t4)->end;
     t7 = D_0035de5c;
-    if ((s32)t7 < t5) {
+    if ((s32)t7 < end) {
         goto STORE_FAIL;
     }
 
-    *(u32*)a0 = (u32)t5;
+    *(u32*)a0 = (u32)end;
 
     p = D_0035dd08[D_0035de60];
 
@@ -2712,12 +2712,12 @@ u32 func_00227818(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00227818
 /*TARGET 00227818*/
 u32 func_00227818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00227818jjjjjjjj");
 u32 func_00227818(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 s0 = a1;
+    u32 readWk = a1;
     u32 v = func_001688c8(a0, a1, a2, a3, a4, a5, a6, a7);
     if (v == 0) {
         v = 2048;
     }
-    ((ReadWk*)s0)->size = v;
+    ((ReadWk*)readWk)->size = v;
     return (v + 2047) & -2048;
 }
 }  // namespace n00227818
@@ -2775,14 +2775,14 @@ namespace n00227930 {
 void read_wk_clear(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13read_wk_clearjjjjjjjj");
 /*TARGET 00227930*/
 void read_wk_clear(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13read_wk_clearjjjjjjjj");
-void read_wk_clear(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r15;
+void read_wk_clear(u32 readWkArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    u32 readWk = readWkArg, r15;
     r15 = (u32)((s32)0u + (-1));
-    ((ReadWk*)r4)->field_8 = (u8)0u;
-    ((ReadWk*)r4)->field_10 = r15;
-    ((ReadWk*)r4)->state = 0u;
-    ((ReadWk*)r4)->size = 0u;
-    ((ReadWk*)r4)->kind = r15;
+    ((ReadWk*)readWk)->field_8 = (u8)0u;
+    ((ReadWk*)readWk)->field_10 = r15;
+    ((ReadWk*)readWk)->state = 0u;
+    ((ReadWk*)readWk)->size = 0u;
+    ((ReadWk*)readWk)->kind = r15;
 }
 }  // namespace n00227930
 
@@ -2811,9 +2811,9 @@ namespace n00227a08 {
 u32 TASK__kill(u32, u32, u32, u32) asm("_Z10TASK__killjjjj");
 /*TARGET 00227a08*/
 u32 sa__EVENT__setDeleteMarkTask(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28sa__EVENT__setDeleteMarkTaskjjjj");
-u32 sa__EVENT__setDeleteMarkTask(u32 a0, u32 a1, u32 a2, u32 a3) {
-    ((ReadWk*)((SaTask*)a0)->work)->state = (u32)(0x00000004u);
-    return TASK__kill(a0, a1, a2, a3);
+u32 sa__EVENT__setDeleteMarkTask(u32 task, u32 a1, u32 a2, u32 a3) {
+    ((ReadWk*)((SaTask*)task)->work)->state = (u32)(0x00000004u);
+    return TASK__kill(task, a1, a2, a3);
 }
 }  // namespace n00227a08
 
@@ -3272,14 +3272,14 @@ u32 func_002ba620(...) asm("func_002ba620");
 /*TARGET 00228378*/
 u32 EVENT_isSceneEventExec() asm("_ZN2sa5EVENT16isSceneEventExecEv");
 u32 EVENT_isSceneEventExec() {
-    u32 r2 = ((u32(*)())func_00197920)();
+    u32 result = ((u32(*)())func_00197920)();
     u32 r15 = 0u;
-    if (r2 != 0u) {
-        r2 = ((u32(*)())func_002ba620)();
-        r15 = ((u32)0u < (u32)r2);
+    if (result != 0u) {
+        result = ((u32(*)())func_002ba620)();
+        r15 = ((u32)0u < (u32)result);
     }
-    r2 = r15;
-    return r2;
+    result = r15;
+    return result;
 }
 }  // sa
 

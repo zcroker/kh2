@@ -19,25 +19,25 @@ int sio_putc(int c)
     return c;
 }
 
-int D_003660d4 = 0;
-extern char D_01e35680[];
+int kprintf_deci2_len = 0;
+extern char kprintf_deci2_buf[];
 void kprintf_deci2_putc(int c)
 {
-    int n = D_003660d4;
+    int n = kprintf_deci2_len;
     if (n >= 126) {
-        D_003660d4 = 0;
-        D_01e35680[127] = 0;
-        kputs(D_01e35680);
-        n = D_003660d4;
+        kprintf_deci2_len = 0;
+        kprintf_deci2_buf[127] = 0;
+        kputs(kprintf_deci2_buf);
+        n = kprintf_deci2_len;
     }
     if (c == '\n') {
-        D_01e35680[n] = c;
-        D_003660d4 = 0;
-        D_01e35680[n + 1] = 0;
-        kputs(D_01e35680);
+        kprintf_deci2_buf[n] = c;
+        kprintf_deci2_len = 0;
+        kprintf_deci2_buf[n + 1] = 0;
+        kputs(kprintf_deci2_buf);
     } else {
-        D_003660d4 = n + 1;
-        D_01e35680[n] = c;
+        kprintf_deci2_len = n + 1;
+        kprintf_deci2_buf[n] = c;
     }
 }
 

@@ -27,10 +27,10 @@ extern void fileio_unlock(void);
 extern void fileio_init(void);
 extern int fileio_check_version(void);
 extern int fileio_call_rpc_retry(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp, int noretry);
-extern int D_00366164;
-extern int D_01e37280[];
-extern char D_01e37ec0[];
-extern char D_01e38980[];
+extern int fileio_initialized;
+extern int fileio_rpc_send_buf[];
+extern char fileio_rpc_recv_buf[];
+extern char fileio_rpc_client[];
 int fileio_rpc_cmd_fe(unsigned int addr, unsigned int size);  // 0x0030a6c8: definition moved into src/sdk/filestub.c
 
 typedef struct { int fd; int valid; } FioFile;
@@ -40,8 +40,8 @@ int sceDread(int fd, void *buf);  // 0x0030c388: definition moved into src/sdk/f
 /* libkernl timer: InitTimer */
 typedef struct TBlk { struct TBlk *next; int pad[15]; } TBlk;
 typedef struct { unsigned long long x0; int handler; int xc; int count; TBlk *free; int x18; } TMgr;
-extern TMgr D_00367118;
-extern TBlk D_01e38f00[128];
+extern TMgr timer_mgr;
+extern TBlk timer_counter_pool[128];
 extern void memset(void *, int, int);
 extern void timer_alarm_init(void);
 extern int func_00305310(int, void *, int, void *);
@@ -68,8 +68,8 @@ int sceSifResetIop(char *arg, int mode);  // 0x0030ead0: definition moved into s
 typedef struct { int pad[9]; int f; } McCd;
 typedef struct { int port; int slot; int mode; int maxent; void *table; char name[1024]; } McArg;
 extern McCd mc_rpc_client;
-extern McArg D_01e33530;
-extern char D_01e33a40[];
+extern McArg mc_rpc_name_buf;
+extern char mc_chdir_path_buf[];
 extern int mc_rpc_recv_buf[];
 extern int mc_sema_regs;
 extern int mc_cur_cmd;
@@ -86,7 +86,7 @@ int sceMcChdir(int port, int slot, const char *name, void *endp);  // 0x002fc868
 /* libpad2 */
 typedef union { struct { unsigned long a:14; unsigned long b:2; unsigned long c:8; unsigned long d:8; } s; int i; } PadCmd;
 typedef struct { int x0; int active; char pad[812]; } PadEnt;
-extern PadEnt D_01e2fe48[];
+extern PadEnt pad2_socket_table[];
 extern int pad2_update_dep_number(int);
 extern int pad2_has_new_data(int);
 extern unsigned char *pad2_newer_read_buffer_256(int);

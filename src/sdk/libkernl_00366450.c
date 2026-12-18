@@ -5,7 +5,7 @@
  * as=ee-as only so that the object's .text is padded to 8 bytes and covers the trailing nop (0x36656c).
  * Both copy up to 128 bytes of the kernel's extended OSD config buffer (0x800747b0). The 64-bit kernel
  * config word at 0x80074700 is the one kernel_load_osd_config (src/sdk/sdk_w2374.c) fills in. */
-extern unsigned long D_80074700;
+extern unsigned long osd_config;
 extern unsigned char D_800747b0[128];
 
 /* 00366450: returns field 44..47 of the config word when field 6..8 (version) is set, else 0. */
@@ -23,9 +23,9 @@ int GetOsdConfigParam2(unsigned char *config, unsigned int size, unsigned int of
     }
     for (i = 0, j = offset; j < size + offset; j++, i++)
         config[i] = D_800747b0[j];
-    if (((int)(D_80074700 >> 6) & 7) == 0)
+    if (((int)(osd_config >> 6) & 7) == 0)
         return 0;
-    return (int)(D_80074700 >> 44) & 0xf;
+    return (int)(osd_config >> 44) & 0xf;
 }
 
 /* 003664f8 */

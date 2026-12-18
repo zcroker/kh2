@@ -28,8 +28,8 @@ namespace n002a92d8 {
 // ---- f20.cpp
 extern u8* D_0035f60c asm("D_0035f60c");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s32 D_0035f148 asm("D_0035f148");
-extern s32 D_0035f14c asm("D_0035f14c");
+extern s32 jiminy_item_image asm("jiminy_item_image");
+extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_layout asm("jiminy_layout");
 u8* func_002766d0(void) asm("func_002766d0");
 void func_0028d980(u8*, s32, s32, s32, s32, s32, s32, s32, s32) asm("func_0028d980");
@@ -49,7 +49,7 @@ void Tz__JmQuest__CreateList(void) {
     for (s32 i = 0; i < 10; i++) {
         u8* p = D_0035f60c + i * 436;
         u8* b = p + 24;
-        func_0028d980(p, id, D_0035f14c, D_0035f148, jiminy_layout, 106, -1, -1, 0);
+        func_0028d980(p, id, jiminy_item_seq, jiminy_item_image, jiminy_layout, 106, -1, -1, 0);
         s32 h = func_0023aa78(b);
         s32 x = func_0023aa18(b);
         s32 y = func_0023aa38(b);
@@ -59,7 +59,7 @@ void Tz__JmQuest__CreateList(void) {
         ((DkSpriteMessage*)p)->color = 0x60000008;
         ((DkSpriteMessage*)p)->font_type = 3;
         func_00138c10(p, 2);
-        func_0028d8c0(q, id + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
+        func_0028d8c0(q, id + 1, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, 0);
         func_0028dcc0(q, p);
         func_00138c68(q, x, y);
         q += 408;
@@ -163,7 +163,7 @@ struct W1610Base
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern W1610Slot *D_0035f60c asm("D_0035f60c");
-extern W1610Lst *D_0035f608 asm("D_0035f608");
+extern W1610Lst *jm_quest_work asm("jm_quest_work");
 extern s32 D_00374c38 asm("D_00374c38");
 extern s32 D_00374c3c asm("D_00374c3c");
 W1610Base *func_002766d0(void) asm("_ZN2Tz6Jiminy9GetSeqTblEv");
@@ -198,18 +198,18 @@ void Tz__JmQuest__UpdateList(void)
     func_00138c10(base->lay[i], 2);
   }
 
-  s32 n = D_0035f608->cnt;
+  s32 n = jm_quest_work->cnt;
   if (n > 10)
   {
     n = 10;
   }
   for (i = 0; i < n; i++)
   {
-    s32 a = D_0035f608->e[idx + i].a;
+    s32 a = jm_quest_work->e[idx + i].a;
     W1610Slot *s = &D_0035f60c[i];
     u8 *buf = base->name[i];
     s32 h;
-    if ((D_0035f608->e[idx + i].b < 0) && (D_0035f608->e[idx + i].c == 0))
+    if ((jm_quest_work->e[idx + i].b < 0) && (jm_quest_work->e[idx + i].c == 0))
     {
       func_00138c10(s, 102);
       h = (new_var = Tz__JmWorldSel__GetId2WorldName(a, 1));
@@ -223,10 +223,10 @@ void Tz__JmQuest__UpdateList(void)
       }
     }
     else
-      if ((D_0035f608->e[idx + i].b < 0) && (D_0035f608->e[idx + i].c != 0))
+      if ((jm_quest_work->e[idx + i].b < 0) && (jm_quest_work->e[idx + i].c != 0))
     {
       func_00138c10(s, 104);
-      h = D_0035f608->e[idx + i].c;
+      h = jm_quest_work->e[idx + i].c;
       if (jmquest_is_quest_active(h))
       {
         s->h = func_00192048(h);
@@ -239,7 +239,7 @@ void Tz__JmQuest__UpdateList(void)
     else
     {
       h = 106;
-      W1610Rec *r = obj_type8_entry(D_0035f608->e[idx + i].b);
+      W1610Rec *r = obj_type8_entry(jm_quest_work->e[idx + i].b);
       new_var2 = 107;
       s32 v = Tz__JmQuest__GetQuestStat(r);
       if (v == 2)
@@ -265,9 +265,9 @@ void Tz__JmQuest__UpdateList(void)
       {
         s->h = Tz__MenuUtil__MakeQuestionStr(h, buf, 64);
       }
-      if (Tz__JmNewInfo__isQuestNew(D_0035f608->e[idx + i].b))
+      if (Tz__JmNewInfo__isQuestNew(jm_quest_work->e[idx + i].b))
       {
-        if (Tz__JmNewInfo__isQuestHist(D_0035f608->e[idx + i].b))
+        if (Tz__JmNewInfo__isQuestHist(jm_quest_work->e[idx + i].b))
         {
           h = D_00374c3c;
         }

@@ -71,14 +71,14 @@ typedef void (*MFn)(MI*);
 typedef void (*MCb)(s32, s32, s32, s32, MI*);
 struct MI { MFn* vt; u8 p4[8]; u32 f12; u8 p16[8]; MSub sub; u8 p212[396 - 212]; void* f396; void* f400; u8 p404[436 - 404]; MCb f436; };
 struct MP { u8 pad[14080]; s32 free[32]; s32 n; };
-extern MP* D_0035f3c4 asm("D_0035f3c4");
-extern s32 D_0035f3cc asm("D_0035f3cc");
+extern MP* tz_menu_item_pool asm("tz_menu_item_pool");
+extern s32 tz_menu_item_count asm("tz_menu_item_count");
 void func_0028c120(MI* w) asm("func_0028c120");
 void func_0028c120(MI* w) {
     w->f436 = 0;
-    MP* p = D_0035f3c4;
+    MP* p = tz_menu_item_pool;
     p->free[p->n++] = (MI*)w - (MI*)p;
-    D_0035f3cc--;
+    tz_menu_item_count--;
 }
 }  // namespace n0028c120
 
@@ -104,9 +104,9 @@ u8* func_0023f1b0(u32) asm("func_0023f1b0");
 struct S28c198 { u8 pad[184]; u32 flags; void Set() { flags |= 8; } void Clr() { flags &= ~8; } };
 struct W28c198 { u8 pad[24]; S28c198 sub; u8 pad2[436 - 24 - 188]; u32 f436; };
 struct P28c198 { u8 pad[14080]; s32 free[32]; s32 n; };
-extern P28c198* D_0035f3c4 asm("D_0035f3c4");
+extern P28c198* tz_menu_item_pool asm("tz_menu_item_pool");
 union C28c198 { s32 i; u32 u; };
-extern C28c198 D_0035f3cc asm("D_0035f3cc");
+extern C28c198 tz_menu_item_count asm("tz_menu_item_count");
 u32 func_0023c4b8_28c198(u8*, u32) asm("func_0023c4b8");
 u8* func_00236ca8_28c198(u32, u32) asm("func_00236ca8");
 void Tz__MenuItem__start_2(W28c198*, u32, u32, u8*, u32, u32) asm("Tz__MenuItem__start_2");
@@ -115,7 +115,7 @@ struct LayoutV { u8 p0[40]; u32 f_28; };
 W28c198* Tz__MenuItem__start(u32 id, u32 a, u32 b, u32 bank, u32 c, u32 d) asm("Tz__MenuItem__start");
 W28c198* Tz__MenuItem__start(u32 id, u32 a, u32 b, u32 bank, u32 c, u32 d)
 {
-    P28c198* p = D_0035f3c4;
+    P28c198* p = tz_menu_item_pool;
     p->n--;
     W28c198* w = (W28c198*)((u8*)p + p->free[p->n] * 440);
     u32 h = func_0023c4b8_28c198(func_0023f1b0(bank), a);
@@ -124,7 +124,7 @@ W28c198* Tz__MenuItem__start(u32 id, u32 a, u32 b, u32 bank, u32 c, u32 d)
     if (z[400]) w->sub.Set();
     else w->sub.Clr();
     w->f436 = 0;
-    D_0035f3cc.i++;
+    tz_menu_item_count.i++;
     return w;
 }
 }  // namespace n0028c198
@@ -135,22 +135,22 @@ namespace n0028c2c8 {
 struct S28c2c8 { u8 pad[184]; u32 flags; void Set() { flags |= 8; } void Clr() { flags &= ~8; } };
 struct W28c2c8 { u8 pad[24]; S28c2c8 sub; u8 pad2[436 - 24 - 188]; u32 f436; };
 struct P28c2c8 { u8 pad[14080]; s32 free[32]; s32 n; };
-extern P28c2c8* D_0035f3c4 asm("D_0035f3c4");
+extern P28c2c8* tz_menu_item_pool asm("tz_menu_item_pool");
 union C28c2c8 { s32 i; u32 u; };
-extern C28c2c8 D_0035f3cc asm("D_0035f3cc");
+extern C28c2c8 tz_menu_item_count asm("tz_menu_item_count");
 void Tz__MenuItem__start_2(W28c2c8*, u32, u32, u8*, u32, u32) asm("Tz__MenuItem__start_2");
 /*TARGET 0028c2c8*/
 W28c2c8* menuitem_alloc_from_pool(u32 h, u8* z, u32 id, u32 c, u32 d) asm("menuitem_alloc_from_pool");
 W28c2c8* menuitem_alloc_from_pool(u32 h, u8* z, u32 id, u32 c, u32 d)
 {
-    P28c2c8* p = D_0035f3c4;
+    P28c2c8* p = tz_menu_item_pool;
     p->n--;
     W28c2c8* w = (W28c2c8*)((u8*)p + p->free[p->n] * 440);
     Tz__MenuItem__start_2(w, id, h, z, c, d);
     if (z[400]) w->sub.Set();
     else w->sub.Clr();
     w->f436 = 0;
-    D_0035f3cc.i++;
+    tz_menu_item_count.i++;
     return w;
 }
 }  // namespace n0028c2c8
@@ -163,22 +163,22 @@ typedef void (*MFn)(MI*);
 typedef void (*MCb)(s32, s32, s32, s32, MI*);
 struct MI { MFn* vt; u8 p4[8]; u32 f12; u8 p16[8]; MSub sub; u8 p212[396 - 212]; void* f396; void* f400; u8 p404[436 - 404]; MCb f436; };
 struct MP { u8 pad[14080]; s32 free[32]; s32 n; };
-extern MP* D_0035f3c4 asm("D_0035f3c4");
-extern s32 D_0035f3cc asm("D_0035f3cc");
+extern MP* tz_menu_item_pool asm("tz_menu_item_pool");
+extern s32 tz_menu_item_count asm("tz_menu_item_count");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_0028c380(MI* w) asm("func_0028c380");
 void func_0028c380(MI* w) {
     if (dk_obj2d_is_registered(w)) w->vt[5](w);
-    MP* p = D_0035f3c4;
+    MP* p = tz_menu_item_pool;
     p->free[p->n++] = (MI*)w - (MI*)p;
 }
 }  // namespace n0028c380
 
 // 0028c3f0 (was src/anon/batch_w252.cpp)
 namespace n0028c3f0 {
-extern void* D_0035f3c4 asm("D_0035f3c4");
+extern void* tz_menu_item_pool asm("tz_menu_item_pool");
 extern void* D_0035f3c8 asm("D_0035f3c8");
-extern s32 D_0035f3cc asm("D_0035f3cc");
+extern s32 tz_menu_item_count asm("tz_menu_item_count");
 extern s32 D_0035f3d0 asm("D_0035f3d0");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 D_0035f3e0[] asm("D_0035f3e0");
@@ -207,12 +207,12 @@ inline W252Pool::W252Pool() { for (s32 i = 0; i < 32; i++) ids[i] = i; count = 3
 /*TARGET 0028c3f0*/
 void Tz__MenuItem__init(s32 h) asm("Tz__MenuItem__init");
 void Tz__MenuItem__init(s32 h) {
-    if (D_0035f3c4) {
-        D_0035f3c8 = D_0035f3c4;
-        D_0035f3d0 = D_0035f3cc;
+    if (tz_menu_item_pool) {
+        D_0035f3c8 = tz_menu_item_pool;
+        D_0035f3d0 = tz_menu_item_count;
     }
-    D_0035f3cc = 0;
-    *(s32*)&D_0035f3c4 = (s32)new (h) W252Pool;
+    tz_menu_item_count = 0;
+    *(s32*)&tz_menu_item_pool = (s32)new (h) W252Pool;
 }
 }  // namespace n0028c3f0
 
@@ -221,15 +221,15 @@ namespace n0028c4f8 {
 struct Elem;
 typedef void (*EFn)(Elem*);
 struct Elem { EFn* vt; u8 p4[436]; };
-extern Elem* D_0035f3c4 asm("D_0035f3c4");
+extern Elem* tz_menu_item_pool asm("tz_menu_item_pool");
 extern Elem* D_0035f3c8 asm("D_0035f3c8");
-extern s32 D_0035f3cc asm("D_0035f3cc");
+extern s32 tz_menu_item_count asm("tz_menu_item_count");
 extern s32 D_0035f3d0 asm("D_0035f3d0");
 void func_00106420(void*) asm("func_00106420");
 void menuitem_update(void) asm("_ZN2Tz8MenuItem6updateEv");
 static inline void Release()
 {
-    Elem* a = D_0035f3c4;
+    Elem* a = tz_menu_item_pool;
     if (a) {
         Elem* e = a + 32;
     next:
@@ -239,7 +239,7 @@ static inline void Release()
             goto next;
         }
         func_00106420(a);
-        D_0035f3c4 = 0;
+        tz_menu_item_pool = 0;
     }
 }
 /*TARGET 0028c4f8*/
@@ -248,13 +248,13 @@ void menuitem_update(void)
 {
     if (D_0035f3c8) {
         Release();
-        D_0035f3c4 = D_0035f3c8;
-        D_0035f3cc = D_0035f3d0;
+        tz_menu_item_pool = D_0035f3c8;
+        tz_menu_item_count = D_0035f3d0;
         D_0035f3c8 = 0;
         D_0035f3d0 = 0;
     } else {
         Release();
-        D_0035f3c4 = 0;
+        tz_menu_item_pool = 0;
     }
 }
 }  // namespace n0028c4f8
@@ -267,8 +267,8 @@ typedef void (*MFn)(MI*);
 typedef void (*MCb)(s32, s32, s32, s32, MI*);
 struct MI { MFn* vt; u8 p4[8]; u32 f12; u8 p16[8]; MSub sub; u8 p212[396 - 212]; void* f396; void* f400; u8 p404[436 - 404]; MCb f436; };
 struct MP { u8 pad[14080]; s32 free[32]; s32 n; };
-extern MP* D_0035f3c4 asm("D_0035f3c4");
-extern s32 D_0035f3cc asm("D_0035f3cc");
+extern MP* tz_menu_item_pool asm("tz_menu_item_pool");
+extern s32 tz_menu_item_count asm("tz_menu_item_count");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_00239d10(void*) asm("func_00239d10");
 void dk__SpriteMessage__update(void*) asm("dk__SpriteMessage__update");
@@ -292,8 +292,8 @@ typedef void (*MFn)(MI*);
 typedef void (*MCb)(s32, s32, s32, s32, MI*);
 struct MI { MFn* vt; u8 p4[8]; u32 f12; u8 p16[8]; MSub sub; u8 p212[396 - 212]; void* f396; void* f400; u8 p404[436 - 404]; MCb f436; };
 struct MP { u8 pad[14080]; s32 free[32]; s32 n; };
-extern MP* D_0035f3c4 asm("D_0035f3c4");
-extern s32 D_0035f3cc asm("D_0035f3cc");
+extern MP* tz_menu_item_pool asm("tz_menu_item_pool");
+extern s32 tz_menu_item_count asm("tz_menu_item_count");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_00239d10(void*) asm("func_00239d10");
 s32 Tz__MenuBase__GetLoadImage(void) asm("Tz__MenuBase__GetLoadImage");

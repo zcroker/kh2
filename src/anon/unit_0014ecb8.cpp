@@ -219,8 +219,8 @@ u32 value_approach_step2(u32 a0) {
     f1 = (f32)(f1 + f0);
     *(f32*)((u32)a0 + (s32)(0)) = f1;
     u32 (*fp)(u32) = value_approach_clamp;
-    u32 v0 = fp(a0);
-    return v0;
+    u32 result = fp(a0);
+    return result;
 }
 }  // namespace n0014f0b0
 
@@ -237,8 +237,8 @@ u32 value_approach_step_frame(u32 a0) {
     f1 = (f32)(f1 + f0);
     *(f32*)((u32)a0 + (s32)(0)) = f1;
     u32 (*fp)(u32) = value_approach_clamp;
-    u32 v0 = fp(a0);
-    return v0;
+    u32 result = fp(a0);
+    return result;
 }
 }  // namespace n0014f0e0
 
@@ -729,10 +729,10 @@ u32 dk__INFORMATION__openHiTimer(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     U250Root* t = dk_obj2d_heap;
     u32 obj = (u32)t->alloc;
     u32 fn = **(u32**)obj;
-    u32 s0 = ((u32 (*)(u32, u32, u32))fn)(obj, 6576, 0);
-    dk__TIMER__ctor(s0);
-    dk_timer_create_with_param(s0, s5, s2, s3, s4, s1);
-    return s0;
+    u32 result = ((u32 (*)(u32, u32, u32))fn)(obj, 6576, 0);
+    dk__TIMER__ctor(result);
+    dk_timer_create_with_param(result, s5, s2, s3, s4, s1);
+    return result;
 }
 }  // namespace n0014f788
 
@@ -915,23 +915,23 @@ namespace n0014fbf8 {
 extern u8 D_0034a458 asm("D_0034a458");
 /*TARGET 0014fbf8*/
 u32 sum_table_shorts(u32 a0) asm("_Z16sum_table_shortsj");
-u32 sum_table_shorts(u32 a0) {  // sum_table_shorts
-    s32 t7 = ((DkInfoBase*)a0)->table_row;
-    if (t7 <= 0) {
+u32 sum_table_shorts(u32 infoBase) {  // sum_table_shorts
+    s32 table_row = ((DkInfoBase*)infoBase)->table_row;
+    if (table_row <= 0) {
         return 0u;
     }
-    u32 t6 = ((DkInfoBase*)a0)->table_col;
-    s32 t5 = t7;
-    u32 v0 = 0u;
-    t6 = (u32)(t6 << 1);
-    u32 p = (u32)((u32)&D_0034a458 + t6);
+    u32 table_col = ((DkInfoBase*)infoBase)->table_col;
+    s32 t5 = table_row;
+    u32 result = 0u;
+    table_col = (u32)(table_col << 1);
+    u32 p = (u32)((u32)&D_0034a458 + table_col);
     do {
         s32 t = (s32)*(s16*)((u32)p + (s32)(0));
         t5 = (s32)(t5 + (-1));
-        v0 = (u32)(v0 + t);
+        result = (u32)(result + t);
         p = (u32)((s32)p + (6));
     } while (t5 != 0);
-    return v0;
+    return result;
 }
 }  // namespace n0014fbf8
 
@@ -948,12 +948,12 @@ s32 sum_table_shorts(void*) asm("sum_table_shorts");
 extern S16c D_0034a458[][3] asm("D_0034a458");
 /*TARGET 0014fc40*/
 void dk__INFO_BASE__create(u8* p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) asm("dk__INFO_BASE__create");
-void dk__INFO_BASE__create(u8* p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) {
+void dk__INFO_BASE__create(u8* p, s32 table_row, s32 a2, s32 a3, s32 t0, s32 table_col) {
     func_001391c8(p, a3, t0);
-    D_0034a458[a1][t1].v = a2;
+    D_0034a458[table_row][table_col].v = a2;
     DkInfoBase* o = (DkInfoBase*)p;
-    o->table_row = a1;
-    o->table_col = t1;
+    o->table_row = table_row;
+    o->table_col = table_col;
     s32 r = sum_table_shorts(p);
     o->pos_y = r;
     o->field_28 = o->field_2c = (f32)r;
@@ -1015,9 +1015,9 @@ namespace n0014fdd0 {
 extern u8 D_0034a458 asm("D_0034a458");
 /*TARGET 0014fdd0*/
 void dk__INFO_BASE__destroy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22dk__INFO_BASE__destroyjjjjjjjj");
-void dk__INFO_BASE__destroy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry_clear_by_fields
-    u32 x = ((DkInfoBase*)a0)->table_row;
-    u32 y = ((DkInfoBase*)a0)->table_col;
+void dk__INFO_BASE__destroy(u32 infoBase, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry_clear_by_fields
+    u32 x = ((DkInfoBase*)infoBase)->table_row;
+    u32 y = ((DkInfoBase*)infoBase)->table_col;
     u32 idx = x << 1;
     idx += x;
     idx += y;
@@ -1316,12 +1316,12 @@ void dk__COUNTER__releaseAlert(u32 a0) {
     u32 s1 = a0 + 840;
     func_00138c10(s1, 4);
 
-    s32 s2 = -1;
-    ((DkSprite*)s1)->sq_num = s2;
+    s32 sq_num = -1;
+    ((DkSprite*)s1)->sq_num = sq_num;
 
-    u32 s0 = a0 + 1248;
-    func_00138c10(s0, 10);
-    ((DkSprite*)s0)->sq_num = s2;
+    u32 sprite = a0 + 1248;
+    func_00138c10(sprite, 10);
+    ((DkSprite*)sprite)->sq_num = sq_num;
 }
 }  // namespace n001505b0
 
@@ -1350,28 +1350,28 @@ namespace n00150660 {
 /*TARGET 00150660*/
 // 0x0013c720: definition moved into src/anon/unit_0013a8b8.cpp
 
-void dk_counter_reset_sprite_loops(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z29dk_counter_reset_sprite_loopsjjjj");
+void dk_counter_reset_sprite_loops(u32 counter,u32 a1,u32 a2,u32 a3) asm("_Z29dk_counter_reset_sprite_loopsjjjj");
 // 0x0013c720: definition moved into src/anon/unit_0013a8b8.cpp
 
-void dk_counter_reset_sprite_loops(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; ((DkCounter*)a0)->sprites[0].sq_num = 4; ((DkCounter*)a0)->sprites[1].sq_num = 10; }
+void dk_counter_reset_sprite_loops(u32 counter,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; ((DkCounter*)counter)->sprites[0].sq_num = 4; ((DkCounter*)counter)->sprites[1].sq_num = 10; }
 }  // namespace n00150660
 
 // 00150678 (was src/anon/auto80_199_queue.cpp)
 namespace n00150678 {
 /*TARGET 00150678*/
-void dk__COUNTER__close(u32 a0) asm("_Z18dk__COUNTER__closej");
-void dk__COUNTER__close(u32 a0) {
-    ((DkCounter*)a0)->closing = 1;
+void dk__COUNTER__close(u32 counter) asm("_Z18dk__COUNTER__closej");
+void dk__COUNTER__close(u32 counter) {
+    ((DkCounter*)counter)->closing = 1;
 
-    u32 s1 = a0 + 840;
+    u32 s1 = counter + 840;
     func_00138c10(s1, 5);
 
-    s32 s2 = -1;
-    ((DkSprite*)s1)->sq_num = s2;
+    s32 sq_num = -1;
+    ((DkSprite*)s1)->sq_num = sq_num;
 
-    u32 s0 = a0 + 1248;
-    func_00138c10(s0, 11);
-    ((DkSprite*)s0)->sq_num = s2;
+    u32 sprite = counter + 1248;
+    func_00138c10(sprite, 11);
+    ((DkSprite*)sprite)->sq_num = sq_num;
 }
 }  // namespace n00150678
 
@@ -1591,14 +1591,14 @@ void func_00139598(u32) asm("func_00139598");
 void INFORMATION_WINDOW_close(INFORMATION_WINDOW* self) asm("_ZN2dk18INFORMATION_WINDOW5closeEv");
 void INFORMATION_WINDOW_close(INFORMATION_WINDOW* self) {
     u32 s0 = (u32)self;
-    u32 s1 = (u32)self + 48;
+    u32 spriteExLayout = (u32)self + 48;
 
     ((DkInfoWindow*)self)->flags = ((DkInfoWindow*)self)->flags | 1u;
-    ((DkSpriteExLayout*)s1)->field_198 = 0u;
+    ((DkSpriteExLayout*)spriteExLayout)->field_198 = 0u;
 
-    func_00138c10(s1, 3u);
+    func_00138c10(spriteExLayout, 3u);
 
-    ((DkSpriteExLayout*)s1)->sprite.sq_num = -1;
+    ((DkSpriteExLayout*)spriteExLayout)->sprite.sq_num = -1;
     func_00139598(s0 + 560);
 }
 }  // dk
@@ -1689,9 +1689,9 @@ namespace n00150dc0 {
 u32 dk__TIMER__create(u32, u32, u32, u32) asm("_Z17dk__TIMER__createjjjj");
 /*TARGET 00150dc0*/
 u32 func_00150dc0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00150dc0jjjj");
-u32 func_00150dc0(u32 a0, u32 a1, u32 a2, u32 a3) {
-    ((DkTimer*)a0)->field_19a0 = -1;
-    return dk__TIMER__create(a0, a1, a2, a3);
+u32 func_00150dc0(u32 timer, u32 a1, u32 a2, u32 a3) {
+    ((DkTimer*)timer)->field_19a0 = -1;
+    return dk__TIMER__create(timer, a1, a2, a3);
 }
 }  // namespace n00150dc0
 
@@ -2007,18 +2007,18 @@ void dk__TIMER__releaseAlert(u8* p) {
 namespace n00151528 {
 /*TARGET 00151528*/
 void dk__TIMER__close(u32 a0) asm("_Z16dk__TIMER__closej");
-void dk__TIMER__close(u32 a0) {
-    ((DkTimer*)a0)->closing = 1;
+void dk__TIMER__close(u32 timer) {
+    ((DkTimer*)timer)->closing = 1;
 
-    u32 s1 = a0 + 496;
+    u32 s1 = timer + 496;
     func_00138c10(s1, 5);
 
-    s32 s2 = -1;
-    ((DkSprite*)s1)->sq_num = s2;
+    s32 sq_num = -1;
+    ((DkSprite*)s1)->sq_num = sq_num;
 
-    u32 s0 = a0 + 904;
-    func_00138c10(s0, 11);
-    ((DkSprite*)s0)->sq_num = s2;
+    u32 sprite = timer + 904;
+    func_00138c10(sprite, 11);
+    ((DkSprite*)sprite)->sq_num = sq_num;
 }
 }  // namespace n00151528
 
@@ -2063,10 +2063,10 @@ void dk__TIMER__forceLeave(u8* p) {
 namespace n00151690 {
 /*TARGET 00151690*/
 f32 scale_ratio_2888_2880(u32 a0) asm("_Z21scale_ratio_2888_2880j");
-f32 scale_ratio_2888_2880(u32 a0) {  // scale_ratio_2888_2880
-    f32 f1 = *(volatile f32*)&((DkMissionGauge*)a0)->max_value;
-    f32 f0 = *(volatile f32*)&((DkMissionGauge*)a0)->cur;
-    return (f32)(f0 / f1);
+f32 scale_ratio_2888_2880(u32 missionGauge) {  // scale_ratio_2888_2880
+    f32 max_value = *(volatile f32*)&((DkMissionGauge*)missionGauge)->max_value;
+    f32 cur = *(volatile f32*)&((DkMissionGauge*)missionGauge)->cur;
+    return (f32)(cur / max_value);
 }
 }  // namespace n00151690
 
@@ -2271,12 +2271,12 @@ void dk__MISSION_GAUGE__releaseAlert(u32 a0) {
     u32 s1 = a0 + 840;
     func_00138c10(s1, 4);
 
-    s32 s2 = -1;
-    ((DkSprite*)s1)->sq_num = s2;
+    s32 sq_num = -1;
+    ((DkSprite*)s1)->sq_num = sq_num;
 
-    u32 s0 = a0 + 2472;
-    func_00138c10(s0, 10);
-    ((DkSprite*)s0)->sq_num = s2;
+    u32 sprite = a0 + 2472;
+    func_00138c10(sprite, 10);
+    ((DkSprite*)sprite)->sq_num = sq_num;
 }
 }  // namespace n00151b78
 
@@ -2284,25 +2284,25 @@ void dk__MISSION_GAUGE__releaseAlert(u32 a0) {
 namespace n00151bd8 {
 /*TARGET 00151bd8*/
 void dk_mission_gauge_reset_sprite_loops(u32 a0,u32 a1,u32 a2,u32 a3) asm("_Z35dk_mission_gauge_reset_sprite_loopsjjjj");
-void dk_mission_gauge_reset_sprite_loops(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; ((DkMissionGauge*)a0)->sprites[0].sq_num = 4; ((DkMissionGauge*)a0)->sprites[4].sq_num = 10; }
+void dk_mission_gauge_reset_sprite_loops(u32 missionGauge,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; ((DkMissionGauge*)missionGauge)->sprites[0].sq_num = 4; ((DkMissionGauge*)missionGauge)->sprites[4].sq_num = 10; }
 }  // namespace n00151bd8
 
 // 00151bf0 (was src/anon/auto80_199_queue.cpp)
 namespace n00151bf0 {
 /*TARGET 00151bf0*/
-void dk__MISSION_GAUGE__close(u32 a0) asm("_Z24dk__MISSION_GAUGE__closej");
-void dk__MISSION_GAUGE__close(u32 a0) {
-    ((DkMissionGauge*)a0)->closing = 1;
+void dk__MISSION_GAUGE__close(u32 missionGauge) asm("_Z24dk__MISSION_GAUGE__closej");
+void dk__MISSION_GAUGE__close(u32 missionGauge) {
+    ((DkMissionGauge*)missionGauge)->closing = 1;
 
-    u32 s0 = a0;
-    u32 s1 = a0 + 840;
+    u32 s0 = missionGauge;
+    u32 sprite = missionGauge + 840;
 
-    func_00138c10(s1, 5);
+    func_00138c10(sprite, 5);
     s0 = s0 + 2472;
     func_00138c10(s0, 11);
 
     s32 v = -1;
-    ((DkSprite*)s1)->sq_num = v;
+    ((DkSprite*)sprite)->sq_num = v;
     ((DkSprite*)s0)->sq_num = v;
 }
 }  // namespace n00151bf0
@@ -2742,19 +2742,19 @@ void dk__LEVEL_UP_SUMMON__draw(u8* a, void* b, void* c, void* d) {
 namespace n00152718 {
 /*TARGET 00152718*/
 void levelup_info_draw_sub_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29levelup_info_draw_sub_messagejjjj");
-void levelup_info_draw_sub_message(u32 a0, u32 a1, u32 a2, u32 a3) {
+void levelup_info_draw_sub_message(u32 spriteExLayout, u32 a1, u32 a2, u32 a3) {
     u8 buf[96];
-    u32 s1 = a0 + 24;
+    u32 s1 = spriteExLayout + 24;
     u32 s2 = a1;
     u32 s3 = a2;
     u32 s4 = a3;
 
-    u32 n = ((DkSpriteExLayout*)a0)->field_1b8;
+    u32 n = ((DkSpriteExLayout*)spriteExLayout)->field_1b8;
     if (n == 0) {
         return;
     }
 
-    volatile u32* vp = (u32*)a0;
+    volatile u32* vp = (u32*)spriteExLayout;
     u32 a1v = vp[107];
     u32 a3v = vp[106];
     YS__MESSAGEDRAW__MESSAGEDRAW(buf, a1v, n, a3v, 0);
@@ -2769,13 +2769,13 @@ void levelup_info_draw_sub_message(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001527b8 {
 /*TARGET 001527b8*/
 void levelup_info_draw_main_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30levelup_info_draw_main_messagejjjj");
-void levelup_info_draw_main_message(u32 a0, u32 a1, u32 a2, u32 a3) {
+void levelup_info_draw_main_message(u32 spriteExLayout, u32 a1, u32 a2, u32 a3) {
     u8 buf[96];
     u32 s2 = a3;
     u32 s0 = a1;
     u32 s1 = a2;
 
-    YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, ((DkSpriteExLayout*)a0)->field_1b4, ((DkSpriteExLayout*)a0)->field_1a8, 1);
+    YS__MESSAGEDRAW__MESSAGEDRAW(buf, 1, ((DkSpriteExLayout*)spriteExLayout)->field_1b4, ((DkSpriteExLayout*)spriteExLayout)->field_1a8, 1);
     YS__MESSAGEDRAW__draw(buf, s0, s1, s2);
 }
 }  // namespace n001527b8
@@ -2854,22 +2854,22 @@ void levelup_info_draw_sub_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29leve
 void levelup_info_draw_main_message(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30levelup_info_draw_main_messagejjjj");
 /*TARGET 00152a30*/
 void levelup_info_draw_entry_opt_summon(u32 a0) asm("_Z34levelup_info_draw_entry_opt_summonj");
-void levelup_info_draw_entry_opt_summon(u32 a0) {
-    u32 s0 = a0;
+void levelup_info_draw_entry_opt_summon(u32 spriteExLayoutArg) {
+    u32 spriteExLayout = spriteExLayoutArg;
     u32 v0;
     u32 v1;
     u32 v2;
     u32 v3;
     u32 v4;
 
-    func_001390c0(s0);
-    dk__LEVEL_UP__calcPos(s0, (u32)&v0, (u32)&v1, (u32)&v2, (u32)&v3, (u32)&v4);
+    func_001390c0(spriteExLayout);
+    dk__LEVEL_UP__calcPos(spriteExLayout, (u32)&v0, (u32)&v1, (u32)&v2, (u32)&v3, (u32)&v4);
 
-    levelup_info_draw_main_message(s0, v0, v1, v4);
-    if (((DkSpriteExLayout*)s0)->field_1c0 != 0) {
-        dk__LEVEL_UP_SUMMON__draw(s0, v2, v3, v4);
+    levelup_info_draw_main_message(spriteExLayout, v0, v1, v4);
+    if (((DkSpriteExLayout*)spriteExLayout)->field_1c0 != 0) {
+        dk__LEVEL_UP_SUMMON__draw(spriteExLayout, v2, v3, v4);
     }
-    levelup_info_draw_sub_message(s0, v0, v1, v4);
+    levelup_info_draw_sub_message(spriteExLayout, v0, v1, v4);
 }
 }  // namespace n00152a30
 

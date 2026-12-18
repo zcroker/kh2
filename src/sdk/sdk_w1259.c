@@ -36,18 +36,18 @@ extern int cdvd_check_ncmd(int);
 extern int cdvd_check_scmd(int);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
 extern void func_00305640(int);
-extern char D_00364f50[];
+extern char cdvd_ncmd_rpc_client[];
 extern char D_00363e00[];
 extern int cdvd_ncmd_sema;
 int sceCdGetReadPos(void);  // 0x002f7118: definition moved into src/sdk/libcdvd_002f6870.c
 
-extern char D_00365900[];
+extern char cdvd_scmd_rpc_client[];
 extern char D_00364f80[];
 extern int cdvd_scmd_sema;
 int sceCdGetError(void);  // 0x002f7dc8: definition moved into src/sdk/libcdvd_002f77b0.c
 
 typedef struct { int status; void *func; void *stack; int size; void *gp; int prio; int cur; u32 attr; void *option; } TP;
-extern TP D_01e331d8;
+extern TP cdvd_callback_thread_param;
 extern int cdvd_callback_thread_id;
 extern char D_002f67a0[];
 extern char D_00376b70[];

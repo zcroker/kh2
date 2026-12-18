@@ -9,17 +9,17 @@ extern int deci2_tty_read(int a, int b);
 extern int *__errno(void);
 extern unsigned int func_00305600(void);
 extern void thread_exit(int);
-extern int D_003660c8;
+extern int deci2_tty_opened;
 extern char *D_003660cc;
 
 int glue_write(int fd, int a, int b)
 {
     if (fd != 1 && fd != 2)
         goto fail;
-    if (D_003660c8 == 0) {
+    if (deci2_tty_opened == 0) {
         if (deci2_tty_open() == 0)
             goto fail;
-        D_003660c8 = 1;
+        deci2_tty_opened = 1;
     }
     return deci2_tty_write(a, b);
 fail:
@@ -30,10 +30,10 @@ int glue_read(int fd, int a, int b)
 {
     if (fd != 0)
         goto fail;
-    if (D_003660c8 == 0) {
+    if (deci2_tty_opened == 0) {
         if (deci2_tty_open() == 0)
             goto fail;
-        D_003660c8 = 1;
+        deci2_tty_opened = 1;
     }
     return deci2_tty_read(a, b);
 fail:

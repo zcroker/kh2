@@ -15,8 +15,8 @@ extern int sceSifBindRpc_0dd70(void *cd, unsigned int rpc, int mode) asm("sceSif
 struct CD_0dd70 { int pad[9]; void *serve; int pad2[2]; };
 struct B4_0dd70 { char b[4]; };
 extern int D_00366180_0dd70 asm("D_00366180");
-extern struct CD_0dd70 D_01e38e40_cd_0dd70 asm("D_01e38e40");
-extern struct B4_0dd70 D_01e38c40_b4_0dd70 asm("D_01e38c40");
+extern struct CD_0dd70 D_01e38e40_cd_0dd70 asm("loadfile_rpc_client");
+extern struct B4_0dd70 D_01e38c40_b4_0dd70 asm("loadfile_rpc_buf");
 extern struct B4_0dd70 D_01e38e68_0dd70 asm("D_01e38e68");
 int loadfile_bind(void)
 {
@@ -67,8 +67,8 @@ int sceSifLoadFileReset(void)
 /* 0030df38 _Z16u_call4_0030df38jjjj (was src/sdk/sdk_w1334.c) */
 typedef struct { char b[252]; } B252_0df38;
 typedef struct { int v; int len; char pad[252]; char data[252]; } MP_0df38;
-extern MP_0df38 D_01e38c40_0df38 asm("D_01e38c40");
-extern char D_01e38e40_0df38[] asm("D_01e38e40");
+extern MP_0df38 D_01e38c40_0df38 asm("loadfile_rpc_buf");
+extern char D_01e38e40_0df38[] asm("loadfile_rpc_client");
 extern int func_0030dd70_0df38(void) asm("loadfile_bind");
 extern int func_0030de70_0df38(void) asm("loadfile_check_version");
 extern int sceSifCallRpc_0df38(void *, int, int, void *, int, void *, int, void *, void *) asm("sceSifCallRpc");
@@ -101,8 +101,8 @@ int u_call4_0030df38(int a, int len, void *data, int *out)
 /* 0030e140 sceSifStopModule (was src/sdk/sdk_w1334.c) */
 typedef struct { char b[252]; } B252_0e140;
 typedef struct { int v; int len; char pad[252]; char data[252]; } MP_0e140;
-extern MP_0e140 D_01e38c40_0e140 asm("D_01e38c40");
-extern char D_01e38e40_0e140[] asm("D_01e38e40");
+extern MP_0e140 D_01e38c40_0e140 asm("loadfile_rpc_buf");
+extern char D_01e38e40_0e140[] asm("loadfile_rpc_client");
 extern int func_0030dd70_0e140(void) asm("loadfile_bind");
 extern int func_0030de70_0e140(void) asm("loadfile_check_version");
 extern int sceSifCallRpc_0e140(void *, int, int, void *, int, void *, int, void *, void *) asm("sceSifCallRpc");
@@ -133,8 +133,8 @@ int sceSifStopModule(int a, int len, void *data, int *out)
 /* 0030e348 sceSifUnloadModule (was src/sdk/sdk_w1057.c) */
 extern int func_0030dd70_0e348(void) asm("loadfile_bind");
 extern int sceSifCallRpc_0e348(void *, int, int, int *, int, int *, int, int, int) asm("sceSifCallRpc");
-extern int D_01e38c40_0e348 asm("D_01e38c40");
-extern char D_01e38e40_0e348[] asm("D_01e38e40");
+extern int D_01e38c40_0e348 asm("loadfile_rpc_buf");
+extern char D_01e38e40_0e348[] asm("loadfile_rpc_client");
 int sceSifUnloadModule(int a)
 {
     if (func_0030dd70_0e348() < 0) return 0xffff0000;
@@ -150,8 +150,8 @@ extern int func_0030de70_0e3d8(void) asm("loadfile_check_version");
 extern char* strncpy_0e3d8(char *d, const char *s, int n) asm("strncpy");
 extern int sceSifCallRpc_0e3d8(void *cd, unsigned int fno, unsigned int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp) asm("sceSifCallRpc");
 typedef struct { int ret; int pad; char name[252]; } Buf_w1260_0e3d8;
-extern Buf_w1260_0e3d8 D_01e38c40_0e3d8 asm("D_01e38c40");
-extern char D_01e38e40_0e3d8[] asm("D_01e38e40");
+extern Buf_w1260_0e3d8 D_01e38c40_0e3d8 asm("loadfile_rpc_buf");
+extern char D_01e38e40_0e3d8[] asm("loadfile_rpc_client");
 int sceSifSearchModuleByName(const char *name)
 {
     if (func_0030dd70_0e3d8() < 0)
@@ -168,8 +168,8 @@ int sceSifSearchModuleByName(const char *name)
 /* 0030e478 sceSifSearchModuleByAddress (was src/sdk/sdk_w1057.c) */
 extern int func_0030dd70_0e478(void) asm("loadfile_bind");
 extern int sceSifCallRpc_0e478(void *, int, int, int *, int, int *, int, int, int) asm("sceSifCallRpc");
-extern int D_01e38c40_0e478 asm("D_01e38c40");
-extern char D_01e38e40_0e478[] asm("D_01e38e40");
+extern int D_01e38c40_0e478 asm("loadfile_rpc_buf");
+extern char D_01e38e40_0e478[] asm("loadfile_rpc_client");
 int sceSifSearchModuleByAddress(int a)
 {
     if (func_0030dd70_0e478() < 0) return 0xffff0000;
@@ -197,8 +197,8 @@ int sceSifLoadStartModuleBuffer(const char *path, int args, const char *argp, in
 /* 0030e548 loadfile_load_module (was src/sdk/sdk_w1334.c) */
 typedef struct { char b[252]; } B252_0e548;
 typedef struct { int v; int len; char pad[252]; char data[252]; } MP_0e548;
-extern MP_0e548 D_01e38c40_0e548 asm("D_01e38c40");
-extern char D_01e38e40_0e548[] asm("D_01e38e40");
+extern MP_0e548 D_01e38c40_0e548 asm("loadfile_rpc_buf");
+extern char D_01e38e40_0e548[] asm("loadfile_rpc_client");
 extern int func_0030dd70_0e548(void) asm("loadfile_bind");
 extern int func_0030de70_0e548(void) asm("loadfile_check_version");
 extern int sceSifCallRpc_0e548(void *, int, int, void *, int, void *, int, void *, void *) asm("sceSifCallRpc");
@@ -249,12 +249,12 @@ int sceSifLoadStartModule(const char *path, int args, const char *argp, int *res
 /* 0030e7b0 _Z16u_call4_0030e7b0jjjj (was src/sdk/sdk_w1329.c) */
 extern int func_0030dd70_0e7b0(void) asm("loadfile_bind");
 extern int sceSifCallRpc_0e7b0(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp) asm("sceSifCallRpc");
-extern char D_01e38e40_0e7b0[] asm("D_01e38e40");
+extern char D_01e38e40_0e7b0[] asm("loadfile_rpc_client");
 extern int func_0030de70_0e7b0(void) asm("loadfile_check_version");
 extern char *strncpy_0e7b0(char *d, const char *s, int n) asm("strncpy");
 struct FB_0e7b0 { int r0; int r1; char a[252]; char b[252]; };
-extern struct FB_0e7b0 D_01e38c40_fb_0e7b0 asm("D_01e38c40");
-extern char D_01e38e40_0e7b0[] asm("D_01e38e40");
+extern struct FB_0e7b0 D_01e38c40_fb_0e7b0 asm("loadfile_rpc_buf");
+extern char D_01e38e40_0e7b0[] asm("loadfile_rpc_client");
 int u_call4_0030e7b0(const char *s1, const char *s2, int *out, int fno) asm("_Z16u_call4_0030e7b0jjjj");
 int u_call4_0030e7b0(const char *s1, const char *s2, int *out, int fno)
 {
@@ -292,8 +292,8 @@ int func_0030e8d8(const char *name, int *data)
 /* 0030e900 loadfile_iop_read (was src/sdk/sdk_w1329.c) */
 extern int func_0030dd70_0e900(void) asm("loadfile_bind");
 extern int sceSifCallRpc_0e900(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp) asm("sceSifCallRpc");
-extern unsigned int D_01e38c40_u_0e900[] asm("D_01e38c40");
-extern char D_01e38e40_0e900[] asm("D_01e38e40");
+extern unsigned int D_01e38c40_u_0e900[] asm("loadfile_rpc_buf");
+extern char D_01e38e40_0e900[] asm("loadfile_rpc_client");
 int loadfile_iop_read(unsigned int addr, void *data, unsigned int size)
 {
     if (func_0030dd70_0e900() < 0)
@@ -318,8 +318,8 @@ int loadfile_iop_read(unsigned int addr, void *data, unsigned int size)
 /* 0030e9f0 loadfile_iop_set_val (was src/sdk/sdk_w1328.c) */
 extern int sceSifCallRpc_0e9f0(void *cd, int fno, int mode, void *send, int ssize, void *recv, int rsize, void *end, void *endp) asm("sceSifCallRpc");
 typedef struct { int a; int type; union { unsigned char b; unsigned short h; int w; } v; } I1328_0e9f0;
-extern I1328_0e9f0 D_01e38c40_0e9f0 asm("D_01e38c40");
-extern char D_01e38e40_0e9f0[] asm("D_01e38e40");
+extern I1328_0e9f0 D_01e38c40_0e9f0 asm("loadfile_rpc_buf");
+extern char D_01e38e40_0e9f0[] asm("loadfile_rpc_client");
 extern int func_0030dd70_0e9f0(void) asm("loadfile_bind");
 extern int sceSifCallRpc_0e9f0(void *, int, int, void *, int, void *, int, void *, void *) asm("sceSifCallRpc");
 int loadfile_iop_set_val(int a, void *val, int type)

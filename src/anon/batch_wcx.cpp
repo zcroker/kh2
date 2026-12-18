@@ -708,7 +708,7 @@ void sa__shakeTask(void);
 void func_00102c18(s32, s32, void (*)(void));
 void sa__EVENT__set_bin_shake(s16* p);  // 0022cf60: moved to src/sasa/event_layout.cpp (linked unit)
 struct R32 { u32 a; u32 id; u8 pad[24]; };
-extern R32 D_01dadc00[64];
+extern R32 yi_mcard_queue[64];
 extern s32 yi_mcard_queue_tail;
 extern s32 yi_mcard_queue_head;
 extern u32 D_0035e370;
@@ -1417,7 +1417,7 @@ extern u16 D_0035f4d8, D_0035f4e0;
 extern u8 D_0035f4e2;
 extern void* unit_load_cache;
 extern void* D_0035f4dc;
-extern void* D_0035f4e4;
+extern void* unit_load_fname;
 void func_00106450(void*);
 void Tz__UnitLoad__Exit(void);  // 002927b8: moved to src/anon/unit_00292620.cpp
 extern u32 jm_info_init;

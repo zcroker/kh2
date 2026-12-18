@@ -5,7 +5,7 @@
  * this project's MIT License. */
 extern int DIntr(void);
 extern void EIntr(void);
-extern unsigned long D_00367118;
+extern unsigned long timer_mgr;
 unsigned long GetTimerSystemTime(void)
 {
     int s;
@@ -29,7 +29,7 @@ unsigned long GetTimerSystemTime(void)
         "dsllv $9,$9,$8\n\t"
         "dsllv %0,%0,$9\n\t"
         ".set reorder"
-        : "=&r"(r) : "r"((unsigned int *)0x10001000), "m"(D_00367118) : "$8", "$9", "$10");
+        : "=&r"(r) : "r"((unsigned int *)0x10001000), "m"(timer_mgr) : "$8", "$9", "$10");
     if (s) EIntr();
     return r;
 }

@@ -63,9 +63,9 @@ namespace n0028f280 {
 // ---- c4.cpp
 union UG_0028f280 { u8* p; u32 i; };
 extern UG_0028f280 D_0035f480 asm("D_0035f480");
-extern u32 D_0035f458 asm("D_0035f458");
-extern u32 D_0035f45c asm("D_0035f45c");
-extern u32 D_0035f460 asm("D_0035f460");
+extern u32 sel_hist_image asm("sel_hist_image");
+extern u32 sel_hist_seq asm("sel_hist_seq");
+extern u32 sel_hist_layout asm("sel_hist_layout");
 extern u16 D_0035f468[] asm("D_0035f468");
 extern u16 D_0035f470[] asm("D_0035f470");
 extern u16 D_0035f478[] asm("D_0035f478");
@@ -95,9 +95,9 @@ void Tz__SelHist__Init(u32 a, u32 b, u32 c, u16* d, u16* e) asm("Tz__SelHist__In
 void Tz__SelHist__Init(u32 a, u32 b, u32 c, u16* d, u16* e)
 {
     s32 k;
-    D_0035f458 = a;
-    D_0035f45c = b;
-    D_0035f460 = c;
+    sel_hist_image = a;
+    sel_hist_seq = b;
+    sel_hist_layout = c;
     D_0035f480.p = (u8*)new (func_00103570()) Rec0028f280[4];
     for (k = 0; k < 4; k++) ((Rec0028f280*)D_0035f480.p)[k].f880 = 0;
     for (k = 0; k < 3; k++) {
@@ -110,9 +110,9 @@ void Tz__SelHist__Init(u32 a, u32 b, u32 c, u16* d, u16* e)
 
 // 0028f3e8 (from src/anon/batch_w8023.cpp)
 namespace n0028f3e8 {
-extern s32 D_0035f458 asm("D_0035f458");
-extern s32 D_0035f45c asm("D_0035f45c");
-extern s32 D_0035f460 asm("D_0035f460");
+extern s32 sel_hist_image asm("sel_hist_image");
+extern s32 sel_hist_seq asm("sel_hist_seq");
+extern s32 sel_hist_layout asm("sel_hist_layout");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 void dk__Obj2D__dtor_base(void*) asm("dk__Obj2D__dtor_base");
 void Tz__LightCur__dtor(void*) asm("Tz__LightCur__dtor");
@@ -126,9 +126,9 @@ extern "C" C0_28f3e8* D_0035f480;
 extern C0_28f3e8* D_0035f480_b asm("D_0035f480");
 void Tz__SelHist__Exit(void) asm("Tz__SelHist__Exit");
 void Tz__SelHist__Exit(void) {
-    D_0035f458 = -1;
-    D_0035f45c = -1;
-    D_0035f460 = 0;
+    sel_hist_image = -1;
+    sel_hist_seq = -1;
+    sel_hist_layout = 0;
     if (D_0035f480) {
         C0_28f3e8* p = D_0035f480 + ((s32*)D_0035f480)[-1];
         for (;;) {
@@ -157,9 +157,9 @@ namespace n0028f4d8 {
 struct Lay { u8 p[40]; void* f28; };
 extern u32 D_0035f480 asm("D_0035f480");
 #define BASE ((u8*)D_0035f480)
-extern u32 D_0035f460 asm("D_0035f460");
-extern s32 D_0035f45c asm("D_0035f45c");
-extern s32 D_0035f458 asm("D_0035f458");
+extern u32 sel_hist_layout asm("sel_hist_layout");
+extern s32 sel_hist_seq asm("sel_hist_seq");
+extern s32 sel_hist_image asm("sel_hist_image");
 extern s32 tz_menu_priority asm("tz_menu_priority");
 extern s16 D_0035f470[] asm("D_0035f470");
 extern s16 D_0035f468[] asm("D_0035f468");
@@ -180,8 +180,8 @@ void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) asm("Tz__SelHist__Create");
 void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) {
     u8* e = BASE + idx * 884;
     if (dk_obj2d_is_registered(e)) return;
-    void* unit = yi_GetSequenceUnit(tz_getLayout((void*)D_0035f460), D_0035f45c);
-    void* img = yi_GetImage(tz_getLayout((void*)D_0035f460)->f28, D_0035f458);
+    void* unit = yi_GetSequenceUnit(tz_getLayout((void*)sel_hist_layout), sel_hist_seq);
+    void* img = yi_GetImage(tz_getLayout((void*)sel_hist_layout)->f28, sel_hist_image);
     s32 id = tz_menu_priority;
     s16* t = sel ? D_0035f470 : D_0035f468;
     dk_SpriteMessage_create(e, id, unit, img, t[0], 0, 0);
@@ -192,7 +192,7 @@ void Tz__SelHist__Create(s32 idx, s32 msg, u8 sel) {
     if (msg >= 0) tz_SetMsgId(idx, msg);
     s32 off = idx * 884;
     *(u32*)&((SelHistEntry*)e)->spr.text = ((SelHistEntry*)D_0035f480)[idx].msg;
-    Tz__LightCur__Create(BASE + off + 436, tz_menu_priority + 1, D_0035f45c, D_0035f458, (void*)D_0035f460, D_0035f478, 0);
+    Tz__LightCur__Create(BASE + off + 436, tz_menu_priority + 1, sel_hist_seq, sel_hist_image, (void*)sel_hist_layout, D_0035f478, 0);
     Tz__LightCur__setParent(BASE + off + 436, e);  // record_set_value_refresh
 }
 }  // namespace n0028f4d8

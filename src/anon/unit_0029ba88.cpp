@@ -188,8 +188,8 @@ struct Obj29be08
   void *f436;
 };
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s32 D_0035f14c asm("D_0035f14c");
-extern s32 D_0035f148 asm("D_0035f148");
+extern s32 jiminy_item_seq asm("jiminy_item_seq");
+extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 union G29be08
 {
@@ -251,10 +251,10 @@ void jmdic_setup_chara_info_page(void)
   func_0029dd60();
   Tz__Jiminy__CreateCover();
   n = 0;
-  func_0028d8c0(w, m, D_0035f14c, D_0035f148, jiminy_layout, 75, -1, 0);
+  func_0028d8c0(w, m, jiminy_item_seq, jiminy_item_image, jiminy_layout, 75, -1, 0);
   func_00139620(w);
   func_0028dcc0(w, o);
-  Tz__Select__SetItem(jiminy_list_sel.p, 0, D_0035f14c, D_0035f148, jiminy_layout, -1, c[0], c[1]);
+  Tz__Select__SetItem(jiminy_list_sel.p, 0, jiminy_item_seq, jiminy_item_image, jiminy_layout, -1, c[0], c[1]);
   func_00139620(func_002891b8(jiminy_list_sel.p, 0));
   func_0028dcc0(func_002891b8(jiminy_list_sel.p, 0), w);
   func_002891b8(jiminy_list_sel.p, 0)->f428 = 3;

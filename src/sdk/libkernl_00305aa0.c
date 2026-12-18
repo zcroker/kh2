@@ -9,9 +9,9 @@
 typedef unsigned int u32;
 extern int DIntr(void);
 extern int EIntr(void);
-extern int D_003660c8;
+extern int deci2_tty_opened;
 
-void tty_ready_flag_reset(void) { D_003660c8 = 0; }
+void tty_ready_flag_reset(void) { deci2_tty_opened = 0; }
 
 void vsync_wait_intc(void)
 {

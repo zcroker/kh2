@@ -5,7 +5,7 @@
 typedef void (*Fn)();
 typedef struct { unsigned short target; unsigned short time; int id; Fn callback; void *common; int gp; } Alarm;
 extern int alarm_count;
-extern unsigned long D_80076708;
+extern unsigned long alarm_id_bitmap;
 extern Alarm alarm_table[];
 extern int func_00076058(int, int);
 extern void func_00076460(int);
@@ -14,8 +14,8 @@ static __inline__ int alloc_id(void)
 {
     int i;
     for (i = 0; i < 64; i++) {
-        if (!((D_80076708 >> i) & 1)) {
-            D_80076708 |= 1UL << i;
+        if (!((alarm_id_bitmap >> i) & 1)) {
+            alarm_id_bitmap |= 1UL << i;
             return i;
         }
     }

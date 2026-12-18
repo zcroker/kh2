@@ -663,8 +663,8 @@ void Tz__JmSynthe__CreateList(void) asm("Tz__JmSynthe__CreateList");
 void jmsynthe_draw_help_mess(void) asm("jmsynthe_draw_help_mess");
 void func_00287cc0(s32) asm("func_00287cc0");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s32 D_0035f14c asm("D_0035f14c");
-extern s32 D_0035f148 asm("D_0035f148");
+extern s32 jiminy_item_seq asm("jiminy_item_seq");
+extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 /*TARGET 002a6a50*/
@@ -683,10 +683,10 @@ void Tz__JmSynthe__Setup(void) {
     }
     n = tz_menu_priority;
     Tz__Jiminy__CreateCover();
-    func_0028d8c0(b, n - 1, D_0035f14c, D_0035f148, jiminy_layout, 101, -1, 0);
+    func_0028d8c0(b, n - 1, jiminy_item_seq, jiminy_item_image, jiminy_layout, 101, -1, 0);
     func_00139620(b);
     func_0028dcc0(b, a);
-    Tz__Select__SetItem(jiminy_list_sel, 0, D_0035f14c, D_0035f148, jiminy_layout, -1, buf, buf);
+    Tz__Select__SetItem(jiminy_list_sel, 0, jiminy_item_seq, jiminy_item_image, jiminy_layout, -1, buf, buf);
     c = func_002891b8(jiminy_list_sel, 0);
     func_00139620(c);
     func_0028dcc0(c, b);
@@ -829,8 +829,8 @@ extern u8* D_0035f5f4 asm("D_0035f5f4");
 extern s8 D_0035f5fc asm("D_0035f5fc");
 extern s8 D_0035f5fd asm("D_0035f5fd");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s32 D_0035f148 asm("D_0035f148");
-extern s32 D_0035f14c asm("D_0035f14c");
+extern s32 jiminy_item_image asm("jiminy_item_image");
+extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 D_00374bf0 asm("D_00374bf0");
 extern s32 D_00374bf4 asm("D_00374bf4");
@@ -878,7 +878,7 @@ void Tz__JmSynthe__CreateList(void)
             o = Tb() + row * 872;
             s32 col = Tz__JmComplete__isSynthesisComp(i) ? D_00374bf4 : D_00374bf0;
             u8* q = o + 24;
-            func_0028d980(o, n, D_0035f14c, D_0035f148, jiminy_layout, col, -1, -1, 0);
+            func_0028d980(o, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, col, -1, -1, 0);
             cr = func_0023aa78(q);
             x = func_0023aa18(q);
             y = func_0023aa38(q);
@@ -897,7 +897,7 @@ void Tz__JmSynthe__CreateList(void)
                 }
                 s32 off = row * 872;
                 o = D_0035f5f4 + off + 436;
-                func_0028d980(o, n, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, -1, 0);
+                func_0028d980(o, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, -1, 0);
                 func_00139620(seq);
                 func_00138c68(o, x, y);
                 func_0028dcc0(o, D_0035f5f4 + off);
@@ -928,7 +928,7 @@ void Tz__JmSynthe__CreateList(void)
                 ((DkSpriteMessage*)o)->text = func_00192048(0x36f8);
             }
             p = seq + row * 408 + 0xa998;
-            func_0028d8c0(p, n + 2, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
+            func_0028d8c0(p, n + 2, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, 0);
             func_0028dcc0(p, o);
             if (en && Tz__JmNewInfo__isSynthesisNew(i)) func_00138c10(p, 58);
             row++;

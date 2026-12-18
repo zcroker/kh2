@@ -136,8 +136,8 @@ s32 yi_img(void*, s32) asm("func_00236ca8");
 void Tz__ScrollBar__Create(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void sel_set(s32) asm("func_00287cc0");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s32 D_0035f14c asm("D_0035f14c");
-extern s32 D_0035f148 asm("D_0035f148");
+extern s32 jiminy_item_seq asm("jiminy_item_seq");
+extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 struct Lay { u8 pad[40]; void* img; };
@@ -180,16 +180,16 @@ void Tz__JmAnsem__SetupInfo(void) {
     n = tz_menu_priority;
     m = n - 1;
     Tz__Jiminy__CreateCover();
-    pz_cfo(seq, m, D_0035f14c, D_0035f148, jiminy_layout, 97, -1, 0);
+    pz_cfo(seq, m, jiminy_item_seq, jiminy_item_image, jiminy_layout, 97, -1, 0);
     obj_xyoff(seq);
     mc_as(seq, par);
     seq2 = seq + 1224;
-    pz_cfo(seq2, m, D_0035f14c, D_0035f148, jiminy_layout, 100, -1, 0);
+    pz_cfo(seq2, m, jiminy_item_seq, jiminy_item_image, jiminy_layout, 100, -1, 0);
     c = (Obj*)(seq + 3376);
     obj_xyoff(seq2);
     mc_as(seq2, par);
     for (i = 0; i < 1; i++) {
-    Tz__Select__SetItem(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, h[0], h[1]);
+    Tz__Select__SetItem(jiminy_list_sel, i, jiminy_item_seq, jiminy_item_image, jiminy_layout, -1, h[0], h[1]);
     obj_xyoff(sel_item(jiminy_list_sel, i));
     mc_as(sel_item(jiminy_list_sel, i), seq);
     sel_item(jiminy_list_sel, i)->x1ac = 3;
@@ -199,7 +199,7 @@ void Tz__JmAnsem__SetupInfo(void) {
     sel_item(jiminy_list_sel, 0)->x1b4 = (void*)Tz__JmAnsem__DrawMess;
     pg = 1;
     for (i = 0; i < 1; i++) {
-    mc_create(c, n, D_0035f14c, D_0035f148, jiminy_layout, 98, -1, -1, 0);
+    mc_create(c, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, 98, -1, -1, 0);
     obj_xyoff(c);
     mc_as(c, par);
     c->x1a4 = 0x60000008;
@@ -219,8 +219,8 @@ void Tz__JmAnsem__SetupInfo(void) {
     Tz__Select__SetCurrent(jiminy_list_sel, 0, 0, -1, -1);
     Tz__Select__SetSelectTop(jiminy_list_sel, 0);
     m = tz_menu_priority;
-    s32 u = yi_unit(lay_get(jiminy_layout), D_0035f14c);
-    s32 im = yi_img(((Lay*)lay_get(jiminy_layout))->img, D_0035f148);
+    s32 u = yi_unit(lay_get(jiminy_layout), jiminy_item_seq);
+    s32 im = yi_img(((Lay*)lay_get(jiminy_layout))->img, jiminy_item_image);
     Tz__ScrollBar__Create(jiminy_scroll_bar, m, u, im, jm_scrbar(), jm_ansem_work->x1, 9, seq2, 0);
     Tz__ScrollBar__SetPos(jiminy_scroll_bar, 0);
     u32 en = sel_gen(jiminy_list_sel);

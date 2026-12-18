@@ -14,7 +14,7 @@ extern int D_00363de0;
 extern int D_00363de4;
 extern int cdvd_ncmd_num;
 extern int cdvd_ncmd_sema;
-extern int D_00363da0;
+extern int cdvd_callback_sema;
 extern int cdvd_callback_thread_id;
 extern int cdvd_debug_level;
 extern int D_01e331d4;
@@ -50,7 +50,7 @@ void cdvd_end_command_callback(int *p)
     }
     func_00305650(V(cdvd_ncmd_sema));
     if (V(cdvd_callback_thread_id) != 0 && V(cdvd_user_callback) != 0) {
-        func_00305650(V(D_00363da0));
+        func_00305650(V(cdvd_callback_sema));
     } else {
         V(cdvd_ncmd_num) = 0;
     }
@@ -64,7 +64,7 @@ void cdvd_callback_thread(void)
     void (*cb)(int);
     int old;
     while (1) {
-        func_00305660(D_00363da0);
+        func_00305660(cdvd_callback_sema);
         if (D_00363de0 == -1) {
             cdvd_ncmd_num = 0;
             asm volatile("");

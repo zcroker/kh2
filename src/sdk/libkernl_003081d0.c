@@ -98,7 +98,7 @@ int isifcmd_set_dma(int a, int b)
 /* ---- 0x3083d0: sceSifInitCmd. Field types matter: ee-gcc 2.9 -O2 uses type-based aliasing, so the
  * handler/data and cmdbuf/iopbuf types decide which stores the scheduler may move. */
 typedef struct { unsigned int size; unsigned int dest; int cid; unsigned int opt; void *buf; } CaPkt;
-extern SysCmd D_01e35800[];
+extern SysCmd sif_cmd_sys_table[];
 extern char D_01e35700[];
 extern char D_01e35780[];
 extern CaPkt D_01e357c0;
@@ -124,21 +124,21 @@ void sceSifInitCmd(void)
     sif_cmd_data.pktbuf = (unsigned int)D_01e35700 | 0x20000000;
     sif_cmd_data.cmdbuf = (void *)((unsigned int)D_01e35780 | 0x20000000);
     sif_cmd_data.iopbuf = 0;
-    sif_cmd_data.sys = D_01e35800;
+    sif_cmd_data.sys = sif_cmd_sys_table;
     sif_cmd_data.nsys = 32;
     sif_cmd_data.usr = 0;
     sif_cmd_data.nusr = 0;
     sif_cmd_data.sregs = sce_sif_sreg;
     for (i = 0; i < 32; i++) {
-        D_01e35800[i].func = 0;
-        D_01e35800[i].data = 0;
+        sif_cmd_sys_table[i].func = 0;
+        sif_cmd_sys_table[i].data = 0;
     }
     for (i = 0; i < 32; i++)
         sce_sif_sreg[i] = 0;
-    D_01e35800[0].func = (CmdHandler)func_003081f0;
-    D_01e35800[0].data = &sif_cmd_data;
-    D_01e35800[1].func = (CmdHandler)func_003081d0;
-    D_01e35800[1].data = &sif_cmd_data;
+    sif_cmd_sys_table[0].func = (CmdHandler)func_003081f0;
+    sif_cmd_sys_table[0].data = &sif_cmd_data;
+    sif_cmd_sys_table[1].func = (CmdHandler)func_003081d0;
+    sif_cmd_sys_table[1].data = &sif_cmd_data;
     EIntr();
     func_003058a0(0);
     if (*(volatile unsigned int *)0x1000e010 & 0x20)

@@ -40,8 +40,8 @@ struct Obj { u8 pad[408]; u8* x198; u8 pad2[8]; u32 x1a4; u8 pad3[4]; s32 x1ac; 
 extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
 extern u8* jm_treasure_list asm("jm_treasure_list");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s32 D_0035f148 asm("D_0035f148");
-extern s32 D_0035f14c asm("D_0035f14c");
+extern s32 jiminy_item_image asm("jiminy_item_image");
+extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern u32 D_00374b90 asm("D_00374b90");
 /*TARGET 002a3ba8*/
@@ -63,7 +63,7 @@ void Tz__JmTreasure__CreateList(void)
     n = tz_menu_priority;
     {
         o = jm_treasure_list + 0x77c0;
-        func_0028d980(o, n, D_0035f14c, D_0035f148, jiminy_layout, func_00276c38(0), -1, -1, 0);
+        func_0028d980(o, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, func_00276c38(0), -1, -1, 0);
         func_00139620(o);
         func_0028dcc0(o, seq);
         func_001395f8(o);
@@ -82,7 +82,7 @@ void Tz__JmTreasure__CreateList(void)
     for (; i < 9; i++) {
         u8* p = jm_treasure_list + off;
         o = p + 0x7974;
-        func_0028d980(o, n, D_0035f14c, D_0035f148, jiminy_layout, 72, -1, -1, 0);
+        func_0028d980(o, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, 72, -1, -1, 0);
         func_00139620(o);
         func_0028dcc0(o, seq);
         u8* q = p + 0x798c;
@@ -96,21 +96,21 @@ void Tz__JmTreasure__CreateList(void)
         func_00138c10(o, 2);
         s32 k = 0x88c8;
         o = jm_treasure_list + off + k;
-        func_0028d980(o, n, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, -1, 0);
+        func_0028d980(o, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, -1, 0);
         func_00139620(o);
         func_0028dcc0(o, jm_treasure_list + off + 0x7974);
         func_00138c68(o, x, h);
         u8* f = seq + i * 408 + 0xa998;
         ((Obj*)o)->x1ac = 3;
         ((Obj*)o)->x1a4 = fl;
-        func_0028d8c0(f, n1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
+        func_0028d8c0(f, n1, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, 0);
         func_0028dcc0(f, jm_treasure_list + off + 0x7974);
         off += 436;
     }
     if (func_00276c18()) {
         u8* p = jm_treasure_list;
         o = p + 0x7458;
-        func_0028d980(o, n, D_0035f14c, D_0035f148, jiminy_layout, 60, -1, -1, 0);
+        func_0028d980(o, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, 60, -1, -1, 0);
         func_00139620(o);
         func_0028dcc0(o, seq);
         u8* q = p + 0x7470;
@@ -120,7 +120,7 @@ void Tz__JmTreasure__CreateList(void)
         y = func_0023aa38(q);
         s32 col = func_00276c38(2);
         o = jm_treasure_list + 0x760c;
-        func_0028d980(o, n, D_0035f14c, D_0035f148, jiminy_layout, col, -1, -1, 0);
+        func_0028d980(o, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, col, -1, -1, 0);
         func_00139620(o);
         func_0028dcc0(o, jm_treasure_list + 0x7458);
         func_00138c68(o, x, y);
@@ -134,7 +134,7 @@ void Tz__JmTreasure__CreateList(void)
         s32 o2 = i * 0xcc0;
         for (j = 0; j < 8; j++) {
             u8* p = (u8*)(o2 + (u32)jm_treasure_list);
-            func_0028d8c0(p, n, D_0035f14c, D_0035f148, jiminy_layout, 74, -1, 0);
+            func_0028d8c0(p, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, 74, -1, 0);
             u8* q = p + 24;
             func_00139620(p);
             func_0028dcc0(p, seq);
@@ -338,8 +338,8 @@ void func_00138c10(u8*, u32) asm("func_00138c10");
 extern TzJmTreasureWork* jm_treasure_work asm("jm_treasure_work");
 extern u8* jm_treasure_list asm("jm_treasure_list");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern u32 D_0035f148 asm("D_0035f148");
-extern u32 D_0035f14c asm("D_0035f14c");
+extern u32 jiminy_item_image asm("jiminy_item_image");
+extern u32 jiminy_item_seq asm("jiminy_item_seq");
 extern u32 jiminy_layout asm("jiminy_layout");
 /*TARGET 002a4470*/
 void Tz__JmTreasure__CreateCursor(void) asm("Tz__JmTreasure__CreateCursor");
@@ -351,7 +351,7 @@ void Tz__JmTreasure__CreateCursor(void) {
     u32 t0, t1;
     func_00138c78(o, &t0, &t1);
     o = jm_treasure_list + 29376;
-    func_0028d8c0(o, tz_menu_priority + 1, D_0035f14c, D_0035f148, jiminy_layout, 65, -1, 0);
+    func_0028d8c0(o, tz_menu_priority + 1, jiminy_item_seq, jiminy_item_image, jiminy_layout, 65, -1, 0);
     func_00139620(o);
     func_0028dcc0(o, x);
     func_00138c68(o, t0, t1);

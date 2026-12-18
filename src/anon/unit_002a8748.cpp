@@ -108,7 +108,7 @@ namespace n002a8948 {
 s32 func_00103570(void) asm("func_00103570");
 u8* func_001063c0(s32, s32) asm("func_001063c0");
 void func_00239700(u8*) asm("func_00239700");
-extern u8* D_0035f608 asm("D_0035f608");
+extern u8* jm_quest_work asm("jm_quest_work");
 extern u8* D_0035f60c asm("D_0035f60c");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern u8 dk_sprite_message_vtable[] asm("dk_sprite_message_vtable");
@@ -118,7 +118,7 @@ void Tz__JmQuest__Init(void) asm("Tz__JmQuest__Init");
 // 002a8948: allocate the work buffers (ten 436-byte objects)
 void Tz__JmQuest__Init(void)
 {
-    D_0035f608 = func_001063c0(772, func_00103570());
+    jm_quest_work = func_001063c0(772, func_00103570());
     u8* arr = func_001063c0(4360, func_00103570());
     u8* p = arr;
     s32 i = 9;
@@ -142,9 +142,9 @@ void Tz__JmQuest__Exit(void) {
     u32 s0;
     u32 s1;
 
-    if (D_0035f608 != 0) {
-        func_00106420(D_0035f608);
-        D_0035f608 = 0;
+    if (jm_quest_work != 0) {
+        func_00106420(jm_quest_work);
+        jm_quest_work = 0;
     }
 
     s1 = (u32)D_0035f60c;

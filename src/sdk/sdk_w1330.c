@@ -25,7 +25,7 @@ typedef struct { int a[9]; void *server; int b[22]; } CD;
 typedef struct { int a; int b; int c; int size; int d; int e; void *buf; void *rdata; int pad[4]; } Send;
 extern CD mc_rpc_client;
 extern Send mc_rpc_send_buf;
-extern char D_01e33980[];
+extern char mc_rpc_data_buf[];
 extern char mc_rpc_recv_buf[];
 extern int mc_sema_regs;
 extern int mc_cur_cmd;
@@ -44,7 +44,7 @@ extern int strlen(const char *);
 int exec_copy_args(const char *name, int argc, char **argv);  // 0x0030f290: definition moved into src/sdk/libkernl_0030f290.c
 
 typedef struct { int port; int slot; int c; int d; int e; char name[1024]; } SendDir;
-extern SendDir D_01e33530;
+extern SendDir mc_rpc_name_buf;
 extern char *strncpy(char *, const char *, int);
 extern void mc_rpc_end_callback(void *);
 int sceMcDelete(int port, int slot, const char *name);  // 0x002fca78: definition moved into src/sdk/libmc.c

@@ -44,7 +44,7 @@ void Tz__JmNewInfo__SetStoryFlg(s32, s32) asm("Tz__JmNewInfo__SetStoryFlg");
 s32 Tz__JmNewInfo__isStoryNew(s32, s32) asm("Tz__JmNewInfo__isStoryNew");
 s32 Tz__JmNewInfo__isStoryHist(s32, s32) asm("Tz__JmNewInfo__isStoryHist");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
-extern Hdr *D_0035f594 asm("D_0035f594");
+extern Hdr *jm_story_work asm("jm_story_work");
 extern s32 D_00374788 asm("D_00374788");
 extern s32 D_0037478c asm("D_0037478c");
 /*TARGET 00297b30*/
@@ -68,23 +68,23 @@ void Tz__JmStory__UpdateNewMark(void)
   v = func_0028b040(jiminy_list_sel);
   new_var = (acc = 0);
   off = v;
-  for (i = 0, new_var; i < D_0035f594->count; i++)
+  for (i = 0, new_var; i < jm_story_work->count; i++)
   {
-    if ((v == acc) || (v < (acc + D_0035f594->e[i].n)))
+    if ((v == acc) || (v < (acc + jm_story_work->e[i].n)))
     {
       off = acc - v;
       sel = i;
       break;
     }
-    acc += D_0035f594->e[i].n;
+    acc += jm_story_work->e[i].n;
   }
 
   c = *func_00276568();
-  for (i = sel; i < D_0035f594->count; i++)
+  for (i = sel; i < jm_story_work->count; i++)
   {
     if (off >= 0)
     {
-      u16 id = D_0035f594->e[i].id;
+      u16 id = jm_story_work->e[i].id;
       if (off == 0)
       {
         Tz__JmNewInfo__SetStoryFlg(c, id);
@@ -94,7 +94,7 @@ void Tz__JmStory__UpdateNewMark(void)
         func_00138c10((base + (off * 0x198)) + 0xa998, (Tz__JmNewInfo__isStoryHist(c, id)) ? (D_0037478c) : (D_00374788));
       }
     }
-    off += D_0035f594->e[i].n;
+    off += jm_story_work->e[i].n;
     if (off >= 10)
     {
       break;

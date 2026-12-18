@@ -19,7 +19,7 @@ typedef struct {
     volatile int count;
     Blk_w30ffd8 *free;
 } Mgr_w30ffd8;
-extern Mgr_w30ffd8 D_00367118_c asm("D_00367118");
+extern Mgr_w30ffd8 D_00367118_c asm("timer_mgr");
 
 /* ---- 0x30ffd8 */
 int iAllocTimerCounter(void)

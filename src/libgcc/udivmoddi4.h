@@ -104,11 +104,11 @@ typedef union { struct DWstruct s; DItype ll; } DWunion;
 	  if (((__xr >> __a) & 0xff) != 0)				\
 	    break;							\
       }									\
-    (count) = W_TYPE_SIZE - (D_003784b0[__xr >> __a] + __a);		\
+    (count) = W_TYPE_SIZE - (clz_tab[__xr >> __a] + __a);		\
   } while (0)
 
 
-extern const unsigned char D_003784b0[]; /* __clz_tab */
+extern const unsigned char clz_tab[]; /* __clz_tab */
 
 #define UDIVMODDI4_BODY \
   DWunion ww;								\

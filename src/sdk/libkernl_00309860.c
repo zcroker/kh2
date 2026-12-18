@@ -137,17 +137,17 @@ void sceSifRpcLoop(int a)
 /* ---- 0x309be8 */
 typedef struct { int count, max_count, init_count, wait_threads; unsigned int attr, option; } SemaParam;
 extern int func_00305620(SemaParam *);
-extern int D_00366170, D_00366174;
+extern int stdio_iob_sema, stdio_que_sema;
 void stdio_init_semas(void)
 {
     SemaParam p;
-    if (D_00366170 == -1) {
+    if (stdio_iob_sema == -1) {
         p.init_count = 1;
         p.max_count = 1;
         p.option = (unsigned int)"SceStdioIobSema";
-        D_00366170 = func_00305620(&p);
+        stdio_iob_sema = func_00305620(&p);
         p.option = (unsigned int)"SceStdioQueSema";
-        D_00366174 = func_00305620(&p);
+        stdio_que_sema = func_00305620(&p);
     }
 }
 
@@ -155,16 +155,16 @@ void stdio_init_semas(void)
 extern int func_00305660(int);
 extern int func_00305640(int);
 typedef struct { int a; int b; int c; int d; } Ent;
-extern Ent D_01e38780[];
+extern Ent stdio_iob_table[];
 int iob_count_used(void)
 {
     int n = 0;
     Ent *p;
     stdio_init_semas();
-    func_00305660(D_00366170);
-    for (p = D_01e38780; p < D_01e38780 + 32; p++)
+    func_00305660(stdio_iob_sema);
+    for (p = stdio_iob_table; p < stdio_iob_table + 32; p++)
         if (p->b) n++;
-    func_00305640(D_00366170);
+    func_00305640(stdio_iob_sema);
     return n;
 }
 
@@ -173,17 +173,17 @@ Ent* iob_alloc(void)
 {
     Ent *e, *end;
     stdio_init_semas();
-    func_00305660(D_00366170);
-    e = D_01e38780;
+    func_00305660(stdio_iob_sema);
+    e = stdio_iob_table;
     end = e + 32;
     for (; e < end; e++) {
         if (e->b == 0) {
             e->b = 0x10000000;
-            func_00305640(D_00366170);
+            func_00305640(stdio_iob_sema);
             return e;
         }
     }
-    func_00305640(D_00366170);
+    func_00305640(stdio_iob_sema);
     return 0;
 }
 
@@ -215,13 +215,13 @@ Ent* iob_get(unsigned int n) {
     Ent* p;
     int r;
     r = func_00309be8_i();
-    func_00305660(D_00366170);
+    func_00305660(stdio_iob_sema);
     if (n >= 32) {
-        func_00305640(D_00366170);
+        func_00305640(stdio_iob_sema);
         return 0;
     }
-    p = &D_01e38780[n];
-    func_00305640(D_00366170);
+    p = &stdio_iob_table[n];
+    func_00305640(stdio_iob_sema);
     return p;
 }
 
@@ -314,45 +314,45 @@ void fileio_rpc_end_callback(int *arg)
 
 
 /* ---- 0x30a278 */
-extern int D_0036616c;
+extern int stdio_fio_sema;
 void fileio_init_sema(void)
 {
     SemaParam s;
-    if (D_0036616c == -1) {
+    if (stdio_fio_sema == -1) {
         s.init_count = 1;
         s.max_count = 1;
         s.option = (unsigned int)"SceStdioFioSema";
-        D_0036616c = func_00305620(&s);
+        stdio_fio_sema = func_00305620(&s);
     }
 }
 
 /* ---- 0x30a2d0 */
-int fileio_lock(void) { fileio_init_sema(); func_00305660(D_0036616c); return 0; }
+int fileio_lock(void) { fileio_init_sema(); func_00305660(stdio_fio_sema); return 0; }
 
 /* ---- 0x30a300 */
 extern int SignalSema(int sid);
-void fileio_unlock(void) { SignalSema(D_0036616c); }
+void fileio_unlock(void) { SignalSema(stdio_fio_sema); }
 
 /* ---- 0x30a310 (gap) */
 typedef struct { int func; int arg; } FioCb;
-extern FioCb D_01e38a00;
-extern int D_01e38a40;
-extern int D_00366164;
+extern FioCb fileio_cb;
+extern int fileio_cb_gp;
+extern int fileio_initialized;
 extern void fileio_init(void);
 extern int func_0030a2d0_i(int) asm("fileio_lock");
 int func_0030a310(int func, int arg)
 {
-    FioCb *cb = &D_01e38a00;
+    FioCb *cb = &fileio_cb;
     register int gp asm("$28");
     int st, old;
     func_0030a2d0_i(27);
-    if (D_00366164 == 0)
+    if (fileio_initialized == 0)
         fileio_init();
     st = DIntr();
-    old = D_01e38a00.func;
+    old = fileio_cb.func;
     cb->arg = arg;
-    D_01e38a00.func = func;
-    D_01e38a40 = gp;
+    fileio_cb.func = func;
+    fileio_cb_gp = gp;
     if (st)
         EIntr();
     fileio_unlock();

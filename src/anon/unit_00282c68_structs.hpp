@@ -15,7 +15,7 @@ typedef char check_TzItemInfo283_field_1008[(offsetof(TzItemInfo283, field_1008)
 typedef char check_TzItemInfo283_field_1004[(offsetof(TzItemInfo283, field_1004) == 0x1004) ? 1 : -1];
 typedef char check_TzItemInfo283_field_100c[(offsetof(TzItemInfo283, field_100c) == 0x100c) ? 1 : -1];
 
-// Tz::CmTutorial work block (pointer at D_0035f2b8): four dk sprites after a 0x1a0 head.
+// Tz::CmTutorial work block (pointer at cm_tutorial_work): four dk sprites after a 0x1a0 head.
 struct CmTutorialWork {
     u8 pad_0x0[0x1a0];
     DkSpriteMessage page;   // 0x1a0 page text (layout 15/16)

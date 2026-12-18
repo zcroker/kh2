@@ -18,8 +18,8 @@ s32 yi_img(void*, s32) asm("func_00236ca8");
 void func_0028bae0(s32, s32, s32, s32, u8*, s32, s32, u8*, s32) asm("Tz__ScrollBar__Create");
 void sel_set(s32) asm("func_00287cc0");
 extern s32 tz_menu_priority;
-extern s32 D_0035f14c;
-extern s32 D_0035f148;
+extern s32 jiminy_item_seq;
+extern s32 jiminy_item_image;
 extern s32 D_0035f210 asm("jiminy_layout");
 extern s32 D_0035f214 asm("jiminy_scroll_bar");
 struct Lay { u8 pad[40]; void* img; };
@@ -76,16 +76,16 @@ extern "C" void func_002a5590(void) {
     sb = seq + 3400;
     Tz__Jiminy__CreateCover();
     m = n - 1;
-    pz_cfo(seq, m, D_0035f14c, D_0035f148, D_0035f210, 97, -1, 0);
+    pz_cfo(seq, m, jiminy_item_seq, jiminy_item_image, D_0035f210, 97, -1, 0);
     obj_xyoff(seq);
     mc_as(seq, par);
     c = (Obj*)(seq + 3376);
-    pz_cfo(seq2, m, D_0035f14c, D_0035f148, D_0035f210, 100, -1, 0);
+    pz_cfo(seq2, m, jiminy_item_seq, jiminy_item_image, D_0035f210, 100, -1, 0);
     obj_xyoff(seq2);
     mc_as(seq2, par);
     for (i = 0; i < 1; i++) {
     fl |= 8;
-    Tz__Select__SetItem(D_0035f200, i, D_0035f14c, D_0035f148, D_0035f210, -1, h[0], h[1]);
+    Tz__Select__SetItem(D_0035f200, i, jiminy_item_seq, jiminy_item_image, D_0035f210, -1, h[0], h[1]);
     t = sel_item(D_0035f200, i);
     obj_xyoff(t);
     mc_as(t, seq);
@@ -95,14 +95,14 @@ extern "C" void func_002a5590(void) {
     t->x1b4 = (void*)Tz__JmBattle__DrawMess;
     }
     pg = 1;
-    mc_create(c, n, D_0035f14c, D_0035f148, D_0035f210, 99, -1, -1, 0);
+    mc_create(c, n, jiminy_item_seq, jiminy_item_image, D_0035f210, 99, -1, -1, 0);
     obj_xyoff(c);
     mc_as(c, par);
     c->x1ac = 3;
     c->x1a4 = fl;
     reset_alpha(c);
     d = D_0035f5f0;
-    mc_create(d, n + 1, D_0035f14c, D_0035f148, D_0035f210, 2, -1, -1, 0);
+    mc_create(d, n + 1, jiminy_item_seq, jiminy_item_image, D_0035f210, 2, -1, -1, 0);
     obj_xyoff(seq);
     mc_as(d, c);
     x = seq_px(sb);
@@ -125,8 +125,8 @@ extern "C" void func_002a5590(void) {
     Tz__Select__SetCurrent(D_0035f200, 0, 0, -1, -1);
     func_0028afd0(D_0035f200, 0);
     m = tz_menu_priority;
-    s32 u = yi_unit(lay_get(D_0035f210), D_0035f14c);
-    s32 im = yi_img(((Lay*)lay_get(D_0035f210))->img, D_0035f148);
+    s32 u = yi_unit(lay_get(D_0035f210), jiminy_item_seq);
+    s32 im = yi_img(((Lay*)lay_get(D_0035f210))->img, jiminy_item_image);
     func_0028bae0(D_0035f214, m, u, im, jm_scrbar(), D_0035f5ec->x1, 9, seq2, 0);
     Tz__ScrollBar__SetPos(D_0035f214, 0);
     u32 en = sel_gen(D_0035f200);

@@ -3,8 +3,8 @@
 
 // 0029af20 (was whole asm in src/anon/batch_w3941.s)
 namespace n0029af20 {
-extern s32 D_0035f148 asm("D_0035f148");
-extern s32 D_0035f14c asm("D_0035f14c");
+extern s32 jiminy_item_image asm("jiminy_item_image");
+extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
@@ -70,16 +70,16 @@ void Tz__JmDic__SetupWorldSel(void) {
     w2 = w + 0x4C8;
     id = tz_menu_priority - 1;
     Tz__Jiminy__CreateCover();
-    pz_cfo(w, id, D_0035f14c, D_0035f148, jiminy_layout, 90, -1, 0);
+    pz_cfo(w, id, jiminy_item_seq, jiminy_item_image, jiminy_layout, 90, -1, 0);
     obj_xyoff(w);
     mc_as(w, cam);
-    pz_cfo(w2, id, D_0035f14c, D_0035f148, jiminy_layout, 95, -1, 0);
+    pz_cfo(w2, id, jiminy_item_seq, jiminy_item_image, jiminy_layout, 95, -1, 0);
     obj_xyoff(w2);
     mc_as(w2, cam);
     step = yi_cr(w + 0x18);
     id = tz_menu_priority;
     for (i = 0; i < 10; i++) {
-        Tz__Select__SetItem(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, tab[0], r1);
+        Tz__Select__SetItem(jiminy_list_sel, i, jiminy_item_seq, jiminy_item_image, jiminy_layout, -1, tab[0], r1);
         Obj* o = sel_item(jiminy_list_sel, i);
         obj_xyoff(o);
         mc_as(o, w);
@@ -90,7 +90,7 @@ void Tz__JmDic__SetupWorldSel(void) {
         o->x1a4 = bf;
         reset_alpha(o);
         Cur* c = (Cur*)(w + 0xA998) + i;
-        pz_cfo(c, id + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
+        pz_cfo(c, id + 1, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, 0);
         mc_as(c, o);
     }
     jmdic_build_world_mask();
@@ -127,8 +127,8 @@ void Tz__JmDic__SetupWorldSel(void) {
     set_field28_half(jiminy_list_sel, 10);
     id = tz_menu_priority;
     if (cnt > 10) n = cnt; else n = 10;
-    s32 a = yi_unit(lay_get(jiminy_layout), D_0035f14c);
-    s32 b = yi_img(lay_get(jiminy_layout)->img, D_0035f148);
+    s32 a = yi_unit(lay_get(jiminy_layout), jiminy_item_seq);
+    s32 b = yi_img(lay_get(jiminy_layout)->img, jiminy_item_image);
     Tz__ScrollBar__Create(jiminy_scroll_bar, id, a, b, jm_scrbar(), n, 10, w2, 0);
     Tz__ScrollBar__SetPos(jiminy_scroll_bar, top);
     Tz__JmDic__UpdateWorldSel();
@@ -264,8 +264,8 @@ void Tz__JmDic__CtrlWorldSel(void)
 // mc_as(w, cam)), the second table row is passed as tab[1] (no local), `i * step` and the frame address are left
 // to the strength reducer, the attribute word is one expression, one `id` for all three reads of tz_menu_priority.
 namespace n0029b698 {
-extern s32 D_0035f148 asm("D_0035f148");
-extern s32 D_0035f14c asm("D_0035f14c");
+extern s32 jiminy_item_image asm("jiminy_item_image");
+extern s32 jiminy_item_seq asm("jiminy_item_seq");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
@@ -333,17 +333,17 @@ void Tz__JmDic__SetupCharaSel(void) {
     }
     id = tz_menu_priority - 1;
     Tz__Jiminy__CreateCover();
-    pz_cfo(w, id, D_0035f14c, D_0035f148, jiminy_layout, 90, -1, 0);
+    pz_cfo(w, id, jiminy_item_seq, jiminy_item_image, jiminy_layout, 90, -1, 0);
     obj_xyoff(w);
     mc_as(w, cam);
     w2 = w + 0x4C8;
-    pz_cfo(w2, id, D_0035f14c, D_0035f148, jiminy_layout, 95, -1, 0);
+    pz_cfo(w2, id, jiminy_item_seq, jiminy_item_image, jiminy_layout, 95, -1, 0);
     obj_xyoff(w2);
     mc_as(w2, cam);
     step = yi_cr(w + 0x18);
     id = tz_menu_priority;
     for (i = 0; i < 10; i++) {
-        Tz__Select__SetItem(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, tab[0], tab[1]);
+        Tz__Select__SetItem(jiminy_list_sel, i, jiminy_item_seq, jiminy_item_image, jiminy_layout, -1, tab[0], tab[1]);
         Obj* o = sel_item(jiminy_list_sel, i);
         obj_xyoff(o);
         mc_as(o, w);
@@ -352,7 +352,7 @@ void Tz__JmDic__SetupCharaSel(void) {
         o->x1a4 = (3u << 29) | 8;
         reset_alpha(o);
         Cur* c = (Cur*)(w + 0xA998) + i;
-        pz_cfo(c, id + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
+        pz_cfo(c, id + 1, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, 0);
         mc_as(c, o);
     }
     Tz__JmDic__GetCharaIdx();
@@ -370,8 +370,8 @@ void Tz__JmDic__SetupCharaSel(void) {
     }
     id = tz_menu_priority;
     if (cnt > 10) n = cnt; else n = 10;
-    s32 a = yi_unit(lay_get(jiminy_layout), D_0035f14c);
-    s32 b = yi_img(lay_get(jiminy_layout)->img, D_0035f148);
+    s32 a = yi_unit(lay_get(jiminy_layout), jiminy_item_seq);
+    s32 b = yi_img(lay_get(jiminy_layout)->img, jiminy_item_image);
     Tz__ScrollBar__Create(jiminy_scroll_bar, id, a, b, jm_scrbar(), n, 10, w2, 0);
     Tz__ScrollBar__SetPos(jiminy_scroll_bar, a1);
     Tz__JmDic__UpdateCharaSel();

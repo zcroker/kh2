@@ -8,7 +8,7 @@ typedef struct {
 } Alarm;
 
 extern int alarm_count;
-extern unsigned long D_80076708;
+extern unsigned long alarm_id_bitmap;
 extern Alarm alarm_table[];
 extern void func_00076460(int id);
 extern void func_00076680(int a0, int a1, int a2, int a3, int t0);
@@ -32,7 +32,7 @@ void kernel_alarm_handler(void)
             alarm_table[i] = alarm_table[i + 1];
         asm volatile("move %0,$gp" : "=r"(oldgp));
         asm volatile("move $gp,%0" : : "r"(e.gp));
-        D_80076708 &= ~(1UL << e.bit);
+        alarm_id_bitmap &= ~(1UL << e.bit);
         func_00076680(0x82000, e.arg, e.bit, e.id, e.arg2);
         asm volatile("move $gp,%0" : : "r"(oldgp));
     } while (alarm_count > 0 && e.id == alarm_table[0].id);

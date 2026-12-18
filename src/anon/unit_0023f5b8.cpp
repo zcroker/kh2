@@ -46,11 +46,11 @@ void Tz__LayMsg__setMsg_2(O24* o, s32 id) {
 namespace n0023f618 {
 /*TARGET 0023f618*/
 void func_0023f618(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f618jjjj");
-void func_0023f618(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15;
+void func_0023f618(u32 layBaseObjArg, u32 a1, u32 a2, u32 a3) {
+    u32 layBaseObj = layBaseObjArg, r5 = a1, r6 = a2, r7 = a3, r15;
     r15 = (u32)((s32)0u + (-1));
-    ((LayBaseObj*)r4)->field_20 = r5;
-    ((LayBaseObj*)r4)->field_24 = r15;
+    ((LayBaseObj*)layBaseObj)->field_20 = r5;
+    ((LayBaseObj*)layBaseObj)->field_24 = r15;
 }
 }  // namespace n0023f618
 
@@ -116,18 +116,18 @@ u32 func_0023a918(...) asm("func_0023a918");
 /*TARGET 0023f6f8*/
 u32 func_0023f6f8(u32 a0, u32 a1) asm("_Z13func_0023f6f8jj");
 u32 func_0023f6f8(u32 a0, u32 a1) {
-    u32 s0 = a0;
-    u32 t6 = 0;
+    u32 layBaseObj = a0;
+    u32 result = 0;
 
     if (dk_obj2d_is_registered(a0, a1) == 0) {
-        return t6;
+        return result;
     }
-    u32 t7 = ((LayBaseObj*)s0)->field_1c;
+    u32 t7 = ((LayBaseObj*)layBaseObj)->field_1c;
     if (t7 == 0) {
-        return t6;
+        return result;
     }
-    t6 = func_0023a918(t7) >> 24;
-    return t6;
+    result = func_0023a918(t7) >> 24;
+    return result;
 }
 }  // namespace n0023f6f8
 
@@ -199,10 +199,10 @@ namespace n0023f7e0 {
 u32 Tz__LayFile__Init(u32, u32, u32, u32) asm("_Z17Tz__LayFile__Initjjjj");
 extern u8 tz_lay_file_vtable asm("tz_lay_file_vtable");
 /*TARGET 0023f7e0*/
-u32 layfile_construct(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17layfile_constructjjjj");
-u32 layfile_construct(u32 a0, u32 a1, u32 a2, u32 a3) {
-    ((LayFileObj*)a0)->vtbl = (u32)&tz_lay_file_vtable;
-    return Tz__LayFile__Init(a0, a1, a2, a3);
+u32 layfile_construct(u32 layFileObj, u32 a1, u32 a2, u32 a3) asm("_Z17layfile_constructjjjj");
+u32 layfile_construct(u32 layFileObj, u32 a1, u32 a2, u32 a3) {
+    ((LayFileObj*)layFileObj)->vtbl = (u32)&tz_lay_file_vtable;
+    return Tz__LayFile__Init(layFileObj, a1, a2, a3);
 }
 }  // namespace n0023f7e0
 
@@ -212,9 +212,9 @@ u32 Tz__LayFile__Init(u32, u32, u32, u32) asm("_Z17Tz__LayFile__Initjjjj");
 extern u8 tz_lay_file_vtable asm("tz_lay_file_vtable");
 /*TARGET 0023f800*/
 u32 func_0023f800(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f800jjjj");
-u32 func_0023f800(u32 a0, u32 a1, u32 a2, u32 a3) {
-    ((LayFileObj*)a0)->vtbl = (u32)&tz_lay_file_vtable;
-    return Tz__LayFile__Init(a0, a1, a2, a3);
+u32 func_0023f800(u32 layFileObj, u32 a1, u32 a2, u32 a3) {
+    ((LayFileObj*)layFileObj)->vtbl = (u32)&tz_lay_file_vtable;
+    return Tz__LayFile__Init(layFileObj, a1, a2, a3);
 }
 }  // namespace n0023f800
 
@@ -224,12 +224,12 @@ u32 layfile_release(u32, u32, u32, u32) asm("_Z15layfile_releasejjjj");
 extern u8 tz_lay_file_vtable asm("tz_lay_file_vtable");
 /*TARGET 0023f820*/
 u32 Tz__LayFile__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Tz__LayFile__dtor_basejjjj");
-u32 Tz__LayFile__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
+u32 Tz__LayFile__dtor_base(u32 layFileObjArg, u32 a1, u32 a2, u32 a3) {
+    u32 layFileObj = layFileObjArg, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&tz_lay_file_vtable;
-    ((LayFileObj*)r4)->vtbl = r15;
+    ((LayFileObj*)layFileObj)->vtbl = r15;
     u32 (*fp_call4_0023f8c8)(u32, u32, u32, u32) = layfile_release;
-    r2 = fp_call4_0023f8c8(r4, r5, r6, r7);
+    r2 = fp_call4_0023f8c8(layFileObj, r5, r6, r7);
     return r2;
 }
 }  // namespace n0023f820
@@ -240,12 +240,12 @@ u32 layfile_release(u32, u32, u32, u32) asm("_Z15layfile_releasejjjj");
 extern u8 tz_lay_file_vtable asm("tz_lay_file_vtable");
 /*TARGET 0023f848*/
 u32 func_0023f848(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0023f848jjjj");
-u32 func_0023f848(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
+u32 func_0023f848(u32 layFileObjArg, u32 a1, u32 a2, u32 a3) {
+    u32 layFileObj = layFileObjArg, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&tz_lay_file_vtable;
-    ((LayFileObj*)r4)->vtbl = r15;
+    ((LayFileObj*)layFileObj)->vtbl = r15;
     u32 (*fp_call4_0023f8c8)(u32, u32, u32, u32) = layfile_release;
-    r2 = fp_call4_0023f8c8(r4, r5, r6, r7);
+    r2 = fp_call4_0023f8c8(layFileObj, r5, r6, r7);
     return r2;
 }
 }  // namespace n0023f848
@@ -546,12 +546,12 @@ extern SaveStackV D_0035ebe0 asm("D_0035ebe0");
 /*TARGET 0023fbc8*/
 u32 save_stack_alloc(void) asm("_Z16save_stack_allocv");
 u32 save_stack_alloc(void) {
-    u32 v0 = ((u32(*)(u32))global_heap_alloc_caller)(128);
-    *(u32*)((u8*)&D_0035ebf0) = v0;
-    v0 = ((u32(*)(u32))global_heap_alloc_caller)(256);
-    *(u32*)((u8*)&D_0035ebe8) = v0;
-    D_0035ebe0.f_4 = v0;
-    return v0;
+    u32 result = ((u32(*)(u32))global_heap_alloc_caller)(128);
+    *(u32*)((u8*)&D_0035ebf0) = result;
+    result = ((u32(*)(u32))global_heap_alloc_caller)(256);
+    *(u32*)((u8*)&D_0035ebe8) = result;
+    D_0035ebe0.f_4 = result;
+    return result;
 }
 }  // namespace n0023fbc8
 
@@ -567,9 +567,9 @@ extern u8 D_0035ebe8 asm("D_0035ebe8");
 u32 save_stack_free(void) asm("_Z15save_stack_freev");
 u32 save_stack_free(void) {
     ((u32(*)(u32))global_heap_free_if_set)(*(u32*)((u8*)&D_0035ebf0));
-    u32 v0 = ((u32(*)(u32))global_heap_free_if_set)(D_0035ebe0.f_4);
+    u32 result = ((u32(*)(u32))global_heap_free_if_set)(D_0035ebe0.f_4);
     *(u32*)((u8*)&D_0035ebe8) = 0;
-    return v0;
+    return result;
 }
 }  // namespace n0023fc08
 
@@ -583,29 +583,29 @@ struct SaveStackEnt {
 typedef char check_SaveStackEnt_size[(sizeof(SaveStackEnt) == 8) ? 1 : -1];
 /*TARGET 0023fc40*/
 u32 save_stack_push(u32 a0, u32 a1) asm("_Z15save_stack_pushjj");
-u32 save_stack_push(u32 a0, u32 a1) {
-    u32 s1 = a1;
+u32 save_stack_push(u32 a0, u32 sizeArg) {
+    u32 size = sizeArg;
     u32 t7 = D_0035ebe8;
-    u32 v0 = memcpy(t7, a0, s1);
+    u32 result = memcpy(t7, a0, size);
 
-    u32 t5 = D_0035ebe8;
+    u32 ptr = D_0035ebe8;
     u32 t6 = D_0035ebec;
     u32 t7a = D_0035ebf0;
     t6 = t6 << 3;
-    ((SaveStackEnt*)(t6 + t7a))->ptr = t5;
+    ((SaveStackEnt*)(t6 + t7a))->ptr = ptr;
 
     u32 t7b = D_0035ebec;
     u32 t6a = D_0035ebf0;
     t7b = t7b << 3;
-    ((SaveStackEnt*)(t7b + t6a))->size = s1;
+    ((SaveStackEnt*)(t7b + t6a))->size = size;
 
     u32 t6b = D_0035ebe8;
     u32 t7c = D_0035ebec;
-    t6b = t6b + s1;
+    t6b = t6b + size;
     D_0035ebe8 = t6b;
     t7c = t7c + 1;
     D_0035ebec = t7c;
-    return v0;
+    return result;
 }
 }  // namespace n0023fc40
 
@@ -1219,8 +1219,8 @@ namespace n00240bb0 {
 /*TARGET 00240bb0*/
 void Tz__MCard__SetFreeSize(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22Tz__MCard__SetFreeSizejjjj");
 extern McWork* m_card_info asm("m_card_info");
-void Tz__MCard__SetFreeSize(u32 a0, u32 a1, u32 a2, u32 a3) {  // global_store_half2
-    m_card_info->free_size = (u16)a0;
+void Tz__MCard__SetFreeSize(u32 free_size, u32 a1, u32 a2, u32 a3) {  // global_store_half2
+    m_card_info->free_size = (u16)free_size;
 }
 }  // namespace n00240bb0
 
@@ -1721,23 +1721,23 @@ namespace n002416d8 {
 /*TARGET 002416d8*/
 u32 mcard_data_size(u32 a0) asm("_Z15mcard_data_sizej");
 u32 mcard_data_size(u32 a0) {
-    u32 s16 = 964;
+    u32 result = 964;
     if (a0 != 0) {
         u32 s17 = 1;
-        s16 = 0x8A58;
+        result = 0x8A58;
         if (a0 != s17) {
-            s16 = 0x10FC0;
+            result = 0x10FC0;
             if (Tz__MCard__GetSystemMode() == s17) {  // get_global_36eb68
-                s16 = 1024;
+                result = 1024;
             } else {
-                u32 v0 = Tz__MCard__GetSystemMode();  // get_global_36eb68
-                if (v0 == 2) {
-                    s16 = 1024;
+                u32 systemMode = Tz__MCard__GetSystemMode();  // get_global_36eb68
+                if (systemMode == 2) {
+                    result = 1024;
                 }
             }
         }
     }
-    return s16;
+    return result;
 }
 }  // namespace n002416d8
 

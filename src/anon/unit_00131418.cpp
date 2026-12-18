@@ -133,12 +133,12 @@ u32 kn__Motion__dtor_base(u32, u32, u32, u32) asm("_Z21kn__Motion__dtor_basejjjj
 extern u8 kn_motion_raw_vtable asm("kn_motion_raw_vtable");
 /*TARGET 00131720*/
 u32 kn__MotionRAW__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24kn__MotionRAW__dtor_basejjjj");
-u32 kn__MotionRAW__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
+u32 kn__MotionRAW__dtor_base(u32 vObjArg, u32 a1, u32 a2, u32 a3) {
+    u32 vObj = vObjArg, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_motion_raw_vtable;
-    ((U131418_VObj*)r4)->vtbl = r15;
+    ((U131418_VObj*)vObj)->vtbl = r15;
     u32 (*fp_call4_00124c08)(u32, u32, u32, u32) = kn__Motion__dtor_base;
-    r2 = fp_call4_00124c08(r4, r5, r6, r7);
+    r2 = fp_call4_00124c08(vObj, r5, r6, r7);
     return r2;
 }
 }  // namespace n00131720
@@ -150,12 +150,12 @@ u32 kn__Motion__dtor_base(u32, u32, u32, u32) asm("_Z21kn__Motion__dtor_basejjjj
 extern u8 kn_motion_raw_vtable asm("kn_motion_raw_vtable");
 /*TARGET 00131748*/
 u32 kn__MotionRAW__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19kn__MotionRAW__dtorjjjj");
-u32 kn__MotionRAW__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
+u32 kn__MotionRAW__dtor(u32 vObjArg, u32 a1, u32 a2, u32 a3) {
+    u32 vObj = vObjArg, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_motion_raw_vtable;
-    ((U131418_VObj*)r4)->vtbl = r15;
+    ((U131418_VObj*)vObj)->vtbl = r15;
     u32 (*fp_call4_00124c08)(u32, u32, u32, u32) = kn__Motion__dtor_base;
-    r2 = fp_call4_00124c08(r4, r5, r6, r7);
+    r2 = fp_call4_00124c08(vObj, r5, r6, r7);
     return r2;
 }
 }  // namespace n00131748
@@ -505,10 +505,10 @@ void func_001320a8(void) {}
 // 001320b0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001320b0 {
 /*TARGET 001320b0*/
-u32 kn__Chunk__getTag(u32 a0) asm("_Z17kn__Chunk__getTagj");
-u32 kn__Chunk__getTag(u32 a0) {  // read_u32_be
-    if ((a0 & 3u)) {
-        u8* p = (u8*)(u32)a0;
+u32 kn__Chunk__getTag(u32 chunk) asm("_Z17kn__Chunk__getTagj");
+u32 kn__Chunk__getTag(u32 chunk) {  // read_u32_be
+    if ((chunk & 3u)) {
+        u8* p = (u8*)(u32)chunk;
         u32 r13 = (u32)p[2];
         u32 r14 = (u32)p[3];
         u32 r15 = (u32)p[1];
@@ -520,7 +520,7 @@ u32 kn__Chunk__getTag(u32 a0) {  // read_u32_be
         r15 = (u32)(r15 | r13);
         return (u32)(r14 | r15);
     }
-    return ((U131418_Chunk*)a0)->tag;
+    return ((U131418_Chunk*)chunk)->tag;
 }
 }  // namespace n001320b0
 
@@ -528,9 +528,9 @@ u32 kn__Chunk__getTag(u32 a0) {  // read_u32_be
 namespace n001320f0 {
 /*TARGET 001320f0*/
 u32 kn__Chunk__getSize(u32 a0) asm("_Z18kn__Chunk__getSizej");
-u32 kn__Chunk__getSize(u32 a0) {
-    if ((a0 & 3u)) {
-        u8* p = (u8*)(u32)a0;
+u32 kn__Chunk__getSize(u32 chunk) {
+    if ((chunk & 3u)) {
+        u8* p = (u8*)(u32)chunk;
         u32 r13 = (u32)p[6];
         u32 r14 = (u32)p[7];
         u32 r15 = (u32)p[5];
@@ -542,7 +542,7 @@ u32 kn__Chunk__getSize(u32 a0) {
         r15 = (u32)(r15 | r13);
         return (u32)(r14 | r15);
     }
-    return ((U131418_Chunk*)a0)->size;
+    return ((U131418_Chunk*)chunk)->size;
 }
 }  // namespace n001320f0
 
@@ -612,8 +612,8 @@ u32 kn__Chunk__isChunkData(u32 a0) asm("_Z22kn__Chunk__isChunkDataj");
 // 0x00129008: definition moved into src/anon/unit_00128480.cpp
 
 u32 kn__Chunk__isChunkData(u32 a0) {
-    u32 t5 = 0;
-    u32 v0;
+    u32 result = 0;
+    u32 tag;
     u32 t7;
     u32 t6;
 
@@ -621,14 +621,14 @@ u32 kn__Chunk__isChunkData(u32 a0) {
         goto L0013224c;
     }
 
-    v0 = kn__Chunk__getTag(a0);  // read_u32_be
+    tag = kn__Chunk__getTag(a0);  // read_u32_be
     t7 = 0x41584554;
-    t5 = 1;
-    if (v0 == t7) {
+    result = 1;
+    if (tag == t7) {
         goto L0013224c;
     }
 
-    t6 = (t7 < v0);
+    t6 = (t7 < tag);
     if (t6 != 0) {
         goto L0013225c;
     }
@@ -636,16 +636,16 @@ u32 kn__Chunk__isChunkData(u32 a0) {
     t7 = 0x354e4b5f;
 
 L00132244:
-    if (v0 != t7) {
-        t5 = 0;
+    if (tag != t7) {
+        result = 0;
     }
 
 L0013224c:
-    return t5;
+    return result;
 
 L0013225c:
     t7 = 0x43535655;
-    if (v0 == t7) {
+    if (tag == t7) {
         goto L0013224c;
     }
 
@@ -693,11 +693,11 @@ namespace n001322f0 {
 extern u32 kn_animation_work_vtable asm("kn_animation_work_vtable");
 /*TARGET 001322f0*/
 void kn__AnimationWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28kn__AnimationWork__dtor_basejjjj");
-void kn__AnimationWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {  // set_vtbl_347c00
+void kn__AnimationWork__dtor_base(u32 animationWork, u32 a1, u32 a2, u32 a3) {  // set_vtbl_347c00
     (void)a1;
     (void)a2;
     (void)a3;
-    ((U131418_AnimationWork*)a0)->vtbl = (u32)&kn_animation_work_vtable;
+    ((U131418_AnimationWork*)animationWork)->vtbl = (u32)&kn_animation_work_vtable;
 }
 }  // namespace n001322f0
 
@@ -719,9 +719,9 @@ u32 kn__AnimationWork__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a
 // 0x00124c28: definition moved into src/anon/unit_00123990.cpp
 
 u32 kn__AnimationWork__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
+    u32 animationWork = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15;
     r15 = (u32)&kn_animation_work_vtable;
-    ((U131418_AnimationWork*)r4)->vtbl = r15;
+    ((U131418_AnimationWork*)animationWork)->vtbl = r15;
     return ((u32(*)())func_00106420)();
 }
 }  // namespace n00132310
@@ -738,11 +738,11 @@ namespace n00132338 {
 /*TARGET 00132338*/
 // 0x001133f8: definition moved into src/anon/unit_001117d8.cpp
 
-u32 kn__AnimationWork__getType(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26kn__AnimationWork__getTypejjjj");
+u32 kn__AnimationWork__getType(u32 animationWork, u32 a1, u32 a2, u32 a3) asm("_Z26kn__AnimationWork__getTypejjjj");
 // 0x001133f8: definition moved into src/anon/unit_001117d8.cpp
 
-u32 kn__AnimationWork__getType(u32 a0, u32 a1, u32 a2, u32 a3) {  // get_field8
-    return (u32)((U131418_AnimationWork*)a0)->type;
+u32 kn__AnimationWork__getType(u32 animationWork, u32 a1, u32 a2, u32 a3) {  // get_field8
+    return (u32)((U131418_AnimationWork*)animationWork)->type;
 }
 }  // namespace n00132338
 
@@ -789,9 +789,9 @@ void kn__AnimationWork__setSync(void* self, s32 v) { ((U131418_AnimationWork*)se
 // 00132370 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00132370 {
 /*TARGET 00132370*/
-void kn__AnimationWork__setRatio(u32 a0, u32 a1, u32 a2, f32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z27kn__AnimationWork__setRatiojjjfjjjj");
-void kn__AnimationWork__setRatio(u32 a0, u32 a1, u32 a2, f32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    ((U131418_AnimationWork*)a0)->ratio = a3;
+void kn__AnimationWork__setRatio(u32 animationWork, u32 a1, u32 a2, f32 ratio, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z27kn__AnimationWork__setRatiojjjfjjjj");
+void kn__AnimationWork__setRatio(u32 animationWork, u32 a1, u32 a2, f32 ratio, u32 a4, u32 a5, u32 a6, u32 a7) {
+    ((U131418_AnimationWork*)animationWork)->ratio = ratio;
 }
 }  // namespace n00132370
 
@@ -895,12 +895,12 @@ u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32) asm("_Z28kn__AnimationWork_
 extern u8 kn_tex_anm_work_vtable asm("kn_tex_anm_work_vtable");
 /*TARGET 00132540*/
 u32 kn__TEXAnmWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25kn__TEXAnmWork__dtor_basejjjj");
-u32 kn__TEXAnmWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
+u32 kn__TEXAnmWork__dtor_base(u32 animationWorkArg, u32 a1, u32 a2, u32 a3) {
+    u32 animationWork = animationWorkArg, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_tex_anm_work_vtable;
-    ((U131418_AnimationWork*)r4)->vtbl = r15;
+    ((U131418_AnimationWork*)animationWork)->vtbl = r15;
     u32 (*fp_call4_001322f0)(u32, u32, u32, u32) = kn__AnimationWork__dtor_base;
-    r2 = fp_call4_001322f0(r4, r5, r6, r7);
+    r2 = fp_call4_001322f0(animationWork, r5, r6, r7);
     return r2;
 }
 }  // namespace n00132540
@@ -912,12 +912,12 @@ u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32) asm("_Z28kn__AnimationWork_
 extern u8 kn_tex_anm_work_vtable asm("kn_tex_anm_work_vtable");
 /*TARGET 00132568*/
 u32 kn__TEXAnmWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__TEXAnmWork__dtorjjjj");
-u32 kn__TEXAnmWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
+u32 kn__TEXAnmWork__dtor(u32 animationWorkArg, u32 a1, u32 a2, u32 a3) {
+    u32 animationWork = animationWorkArg, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_tex_anm_work_vtable;
-    ((U131418_AnimationWork*)r4)->vtbl = r15;
+    ((U131418_AnimationWork*)animationWork)->vtbl = r15;
     u32 (*fp_call4_001322f0)(u32, u32, u32, u32) = kn__AnimationWork__dtor_base;
-    r2 = fp_call4_001322f0(r4, r5, r6, r7);
+    r2 = fp_call4_001322f0(animationWork, r5, r6, r7);
     return r2;
 }
 }  // namespace n00132568
@@ -1152,15 +1152,15 @@ extern "C" u32 kn__TEXAnmWork__getChunkData(...);
 /*TARGET 00132a70*/
 u32 kn__TEXAnmWork__isBusy(u32 a0) asm("_Z22kn__TEXAnmWork__isBusyj");
 u32 kn__TEXAnmWork__isBusy(u32 a0) {
-    u32 s0 = a0;
-    u32 v0 = kn__TEXAnmWork__getChunkData(a0);
-    s32 r14 = 1;
-    if (v0 == 0u) goto ZERO;
-    if ((u32)((U131418_TEXAnmWork*)s0)->field_27c != 0u) goto RET;
+    u32 texAnmWork = a0;
+    u32 chunkData = kn__TEXAnmWork__getChunkData(a0);
+    s32 result = 1;
+    if (chunkData == 0u) goto ZERO;
+    if ((u32)((U131418_TEXAnmWork*)texAnmWork)->field_27c != 0u) goto RET;
 ZERO:
-    r14 = 0u;
+    result = 0u;
 RET:
-    return (u32)r14;
+    return (u32)result;
 }
 }  // namespace n00132a70
 
@@ -1246,12 +1246,12 @@ namespace n00132cb8 {
 void kn__TEXAnmWork__swap(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20kn__TEXAnmWork__swapjjjj");
 // 0x00120800: definition moved into src/anon/unit_00120520.cpp
 
-void kn__TEXAnmWork__swap(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
-    r14 = ((U131418_TEXAnmWork*)r4)->member_index;
+void kn__TEXAnmWork__swap(u32 texAnmWorkArg, u32 a1, u32 a2, u32 a3) {
+    u32 texAnmWork = texAnmWorkArg, r5 = a1, r6 = a2, r7 = a3, r14 = 0u, r15 = 0u;
+    r14 = ((U131418_TEXAnmWork*)texAnmWork)->member_index;
     r15 = (u32)((s32)0u + (2));
     if (r14 != 0u) r15 = 0u;
-    ((U131418_TEXAnmWork*)r4)->member_index = r15;
+    ((U131418_TEXAnmWork*)texAnmWork)->member_index = r15;
 }
 }  // namespace n00132cb8
 
@@ -1400,11 +1400,11 @@ u8* kn__TEXAnmWork__getChunkData(u8*) asm("kn__TEXAnmWork__getChunkData");
 s32 kn__TEXAnmWork__getSequenceNo(u8*, u32, u32) asm("kn__TEXAnmWork__getSequenceNo");
 /*TARGET 00132f38*/
 void kn__TEXAnmWork__resetDefaultSequence(u8* a0) asm("kn__TEXAnmWork__resetDefaultSequence");
-void kn__TEXAnmWork__resetDefaultSequence(u8* a0) {
-    u8* v = kn__TEXAnmWork__getChunkData(a0);
-    s32 r = kn__TEXAnmWork__getSequenceNo(a0, 0, ((U131418_TexAnmData*)v)->field_24);
+void kn__TEXAnmWork__resetDefaultSequence(u8* texAnmWork) {
+    u8* v = kn__TEXAnmWork__getChunkData(texAnmWork);
+    s32 r = kn__TEXAnmWork__getSequenceNo(texAnmWork, 0, ((U131418_TexAnmData*)v)->field_24);
     if (r >= 0) {
-        ((U131418_TEXAnmWork*)a0)->default_seq = v + *(s32*)(v + ((U131418_TexAnmData*)v)->seq_tab + r * 4);
+        ((U131418_TEXAnmWork*)texAnmWork)->default_seq = v + *(s32*)(v + ((U131418_TexAnmData*)v)->seq_tab + r * 4);
     }
 }
 }  // namespace n00132f38
@@ -1500,12 +1500,12 @@ u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32) asm("_Z28kn__AnimationWork_
 extern u8 kn_uv_scroll_work_vtable asm("kn_uv_scroll_work_vtable");
 /*TARGET 001331d8*/
 u32 kn__UVScrollWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27kn__UVScrollWork__dtor_basejjjj");
-u32 kn__UVScrollWork__dtor_base(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
+u32 kn__UVScrollWork__dtor_base(u32 animationWorkArg, u32 a1, u32 a2, u32 a3) {
+    u32 animationWork = animationWorkArg, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_uv_scroll_work_vtable;
-    ((U131418_AnimationWork*)r4)->vtbl = r15;
+    ((U131418_AnimationWork*)animationWork)->vtbl = r15;
     u32 (*fp_call4_001322f0)(u32, u32, u32, u32) = kn__AnimationWork__dtor_base;
-    r2 = fp_call4_001322f0(r4, r5, r6, r7);
+    r2 = fp_call4_001322f0(animationWork, r5, r6, r7);
     return r2;
 }
 }  // namespace n001331d8
@@ -1517,12 +1517,12 @@ u32 kn__AnimationWork__dtor_base(u32, u32, u32, u32) asm("_Z28kn__AnimationWork_
 extern u8 kn_uv_scroll_work_vtable asm("kn_uv_scroll_work_vtable");
 /*TARGET 00133200*/
 u32 kn__UVScrollWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22kn__UVScrollWork__dtorjjjj");
-u32 kn__UVScrollWork__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
+u32 kn__UVScrollWork__dtor(u32 vObjArg, u32 a1, u32 a2, u32 a3) {
+    u32 vObj = vObjArg, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     r15 = (u32)&kn_uv_scroll_work_vtable;
-    ((U131418_VObj*)r4)->vtbl = r15;
+    ((U131418_VObj*)vObj)->vtbl = r15;
     u32 (*fp_call4_001322f0)(u32, u32, u32, u32) = kn__AnimationWork__dtor_base;
-    r2 = fp_call4_001322f0(r4, r5, r6, r7);
+    r2 = fp_call4_001322f0(vObj, r5, r6, r7);
     return r2;
 }
 }  // namespace n00133200
@@ -1687,10 +1687,10 @@ void func_00133590(void) {}
 // 00133598 (was src/anon/auto80_199_queue.cpp)
 namespace n00133598 {
 /*TARGET 00133598*/
-void kn__Vif1PacketBuffer__setPacketBuffer(u32 a0, u32 a1, u32 a2) asm("_Z37kn__Vif1PacketBuffer__setPacketBufferjjj");
-void kn__Vif1PacketBuffer__setPacketBuffer(u32 a0, u32 a1, u32 a2) {
+void kn__Vif1PacketBuffer__setPacketBuffer(u32 vif1PacketBuffer, u32 a1, u32 a2) asm("_Z37kn__Vif1PacketBuffer__setPacketBufferjjj");
+void kn__Vif1PacketBuffer__setPacketBuffer(u32 vif1PacketBuffer, u32 a1, u32 a2) {
     u32 t6 = a1 + 15;
-    ((U131418_Vif1PacketBuffer*)a0)->buf_sel = 0;
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->buf_sel = 0;
     t6 = t6 & 0xFFFFFFF0;
 
     u32 a1n = a1 + a2;
@@ -1698,19 +1698,19 @@ void kn__Vif1PacketBuffer__setPacketBuffer(u32 a0, u32 a1, u32 a2) {
     a1n = a1n >> 1;
 
     u32 t7 = t6 + a1n;
-    (((U131418_Vif1PacketBuffer*)a0)->buf0 = t6, ((U131418_Vif1PacketBuffer*)a0)->buf1 = t7, ((U131418_Vif1PacketBuffer*)a0)->field_4 = t6);
-    ((U131418_Vif1PacketBuffer*)a0)->buf_size = a1n;
+    (((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->buf0 = t6, ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->buf1 = t7, ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->field_4 = t6);
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->buf_size = a1n;
 
-    u32 v0 = vif1_packet_buffer_get_current(a0);
-    ((U131418_Vif1PacketBuffer*)a0)->cur = v0;
+    u32 cur = vif1_packet_buffer_get_current(vif1PacketBuffer);
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->cur = cur;
 
-    ((U131418_Vif1PacketBuffer*)a0)->field_14 = 0;
-    ((U131418_Vif1PacketBuffer*)a0)->saved = 0;
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->field_14 = 0;
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->saved = 0;
 
-    forward_sub24_to_1338e8(a0, 0, 0, 0);  // forward_sub24_to_1338e8
-    kn__Vif1PacketBuffer__swapBuffer(a0);
-    forward_sub24_to_1338e8(a0, 0, 0, 0);  // forward_sub24_to_1338e8
-    kn__Vif1PacketBuffer__swapBuffer(a0);
+    forward_sub24_to_1338e8(vif1PacketBuffer, 0, 0, 0);  // forward_sub24_to_1338e8
+    kn__Vif1PacketBuffer__swapBuffer(vif1PacketBuffer);
+    forward_sub24_to_1338e8(vif1PacketBuffer, 0, 0, 0);  // forward_sub24_to_1338e8
+    kn__Vif1PacketBuffer__swapBuffer(vif1PacketBuffer);
 }
 }  // namespace n00133598
 
@@ -1722,17 +1722,17 @@ namespace n00133630 {
 void kn__Vif1PacketBuffer__releasePacketBuffer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z41kn__Vif1PacketBuffer__releasePacketBufferjjjj");
 // 0x00124828: definition moved into src/anon/unit_00123990.cpp
 
-void kn__Vif1PacketBuffer__releasePacketBuffer(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3;
-    *(volatile u32*)&((U131418_Vif1PacketBuffer*)r4)->saved = 0u;
-    ((U131418_Vif1PacketBuffer*)r4)->buf_sel = (u8)0u;
-    *(volatile u32*)&((U131418_Vif1PacketBuffer*)r4)->field_4 = 0u;
-    ((U131418_Vif1PacketBuffer*)r4)->buf0 = 0u;
-    *(volatile u32*)&((U131418_Vif1PacketBuffer*)r4)->buf1 = 0u;
-    ((U131418_Vif1PacketBuffer*)r4)->buf_size = 0u;
-    *(volatile u32*)&((U131418_Vif1PacketBuffer*)r4)->cur = 0u;
-    ((U131418_Vif1PacketBuffer*)r4)->top = 0u;
-    *(volatile u32*)&((U131418_Vif1PacketBuffer*)r4)->field_14 = 0u;
+void kn__Vif1PacketBuffer__releasePacketBuffer(u32 vif1PacketBufferArg, u32 a1, u32 a2, u32 a3) {
+    u32 vif1PacketBuffer = vif1PacketBufferArg, r5 = a1, r6 = a2, r7 = a3;
+    *(volatile u32*)&((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->saved = 0u;
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->buf_sel = (u8)0u;
+    *(volatile u32*)&((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->field_4 = 0u;
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->buf0 = 0u;
+    *(volatile u32*)&((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->buf1 = 0u;
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->buf_size = 0u;
+    *(volatile u32*)&((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->cur = 0u;
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->top = 0u;
+    *(volatile u32*)&((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->field_14 = 0u;
 }
 }  // namespace n00133630
 
@@ -1764,16 +1764,16 @@ u32 vif1_packet_buffer_get_current(u32 a0) asm("_Z30vif1_packet_buffer_get_curre
 void kn__Vif1PacketBuffer__swapBuffer(u32 a0) asm("_Z32kn__Vif1PacketBuffer__swapBufferj");
 // 0x00127cf8: definition moved into src/anon/unit_00127a88.cpp
 
-void kn__Vif1PacketBuffer__swapBuffer(u32 a0) {
-    u32 s0 = a0;
-    if (((U131418_Vif1PacketBuffer*)a0)->buf_sel != 0) {
-        ((U131418_Vif1PacketBuffer*)a0)->buf_sel = 0;
+void kn__Vif1PacketBuffer__swapBuffer(u32 vif1PacketBuffer) {
+    u32 s0 = vif1PacketBuffer;
+    if (((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->buf_sel != 0) {
+        ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->buf_sel = 0;
         goto call;
     }
-    ((U131418_Vif1PacketBuffer*)a0)->buf_sel = 1;
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->buf_sel = 1;
 call:
-    u32 v0 = vif1_packet_buffer_get_current(s0);
-    ((U131418_Vif1PacketBuffer*)s0)->cur = v0;
+    u32 cur = vif1_packet_buffer_get_current(s0);
+    ((U131418_Vif1PacketBuffer*)s0)->cur = cur;
     ((U131418_Vif1PacketBuffer*)s0)->field_14 = 0;
 }
 }  // namespace n00133690
@@ -1782,10 +1782,10 @@ call:
 namespace n001336d8 {
 /*TARGET 001336d8*/
 void kn__Vif1PacketBuffer__saveCurrent(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z33kn__Vif1PacketBuffer__saveCurrentjjjj");
-void kn__Vif1PacketBuffer__saveCurrent(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    r15 = ((U131418_Vif1PacketBuffer*)r4)->cur;
-    ((U131418_Vif1PacketBuffer*)r4)->saved = r15;
+void kn__Vif1PacketBuffer__saveCurrent(u32 vif1PacketBufferArg, u32 a1, u32 a2, u32 a3) {
+    u32 vif1PacketBuffer = vif1PacketBufferArg, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
+    r15 = ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->cur;
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->saved = r15;
 }
 }  // namespace n001336d8
 
@@ -1793,11 +1793,11 @@ void kn__Vif1PacketBuffer__saveCurrent(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001336e8 {
 /*TARGET 001336e8*/
 void kn__Vif1PacketBuffer__restoreCurrent(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z36kn__Vif1PacketBuffer__restoreCurrentjjjj");
-void kn__Vif1PacketBuffer__restoreCurrent(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    r15 = ((U131418_Vif1PacketBuffer*)r4)->saved;
-    ((U131418_Vif1PacketBuffer*)r4)->saved = 0u;
-    ((U131418_Vif1PacketBuffer*)r4)->cur = r15;
+void kn__Vif1PacketBuffer__restoreCurrent(u32 vif1PacketBufferArg, u32 a1, u32 a2, u32 a3) {
+    u32 vif1PacketBuffer = vif1PacketBufferArg, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
+    r15 = ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->saved;
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->saved = 0u;
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->cur = r15;
 }
 }  // namespace n001336e8
 
@@ -1805,10 +1805,10 @@ void kn__Vif1PacketBuffer__restoreCurrent(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001336f8 {
 /*TARGET 001336f8*/
 u32 vif1_packet_buffer_get_current(u32 a0) asm("_Z30vif1_packet_buffer_get_currentj");
-u32 vif1_packet_buffer_get_current(u32 a0) {
-    u32 t7 = (u32)((U131418_Vif1PacketBuffer*)a0)->buf_sel;
-    if (t7 == 0u) return ((U131418_Vif1PacketBuffer*)a0)->buf0;
-    return ((U131418_Vif1PacketBuffer*)a0)->buf1;
+u32 vif1_packet_buffer_get_current(u32 vif1PacketBuffer) {
+    u32 buf_sel = (u32)((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->buf_sel;
+    if (buf_sel == 0u) return ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->buf0;
+    return ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->buf1;
 }
 }  // namespace n001336f8
 
@@ -1827,10 +1827,10 @@ u32 kn__Vif1PacketBuffer__getUsedSize(u32) asm("_Z33kn__Vif1PacketBuffer__getUse
 /*TARGET 00133720*/
 u32 kn__Vif1PacketBuffer__getUsedSize(u32 a0) asm("_Z33kn__Vif1PacketBuffer__getUsedSizej");
 u32 kn__Vif1PacketBuffer__getUsedSize(u32 a0) {
-    u32 s1 = a0;
+    u32 vif1PacketBuffer = a0;
     u32 s0 = ((u32(*)(u32))kn__Vif1PacketBuffer__getCurrent)(a0);
-    u32 v0 = ((u32(*)(u32))vif1_packet_buffer_get_current)(s1);
-    return (s0 - v0) + ((U131418_Vif1PacketBuffer*)s1)->field_14;
+    u32 v0 = ((u32(*)(u32))vif1_packet_buffer_get_current)(vif1PacketBuffer);
+    return (s0 - v0) + ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->field_14;
 }
 }  // namespace n00133720
 
@@ -1864,18 +1864,18 @@ u8 func_00133798(u8* p) { return *p; }
 namespace n001337a0 {
 u32 kn__Vif1PacketBuffer__addGsDirectPacket_2(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z41kn__Vif1PacketBuffer__addGsDirectPacket_2jjjjjjjj");
 /*TARGET 001337a0*/
-u32 kn__Vif1PacketBuffer__addGsDirectPacket_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z41kn__Vif1PacketBuffer__addGsDirectPacket_2jjjjjjjj");
-u32 kn__Vif1PacketBuffer__addGsDirectPacket_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 kn__Vif1PacketBuffer__addGsDirectPacket_2(u32 a0, u32 result, u32 a2, u32 vif0, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z41kn__Vif1PacketBuffer__addGsDirectPacket_2jjjjjjjj");
+u32 kn__Vif1PacketBuffer__addGsDirectPacket_2(u32 a0, u32 result, u32 a2, u32 vif0, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32* pp = (u32*)a0;
     u32 x = 0x50000000u | a2;
     ((U131418_DmaTag*)*pp)->field_2 = 0;
-    ((U131418_DmaTag*)*pp)->vif0 = a3;
+    ((U131418_DmaTag*)*pp)->vif0 = vif0;
     ((U131418_DmaTag*)*pp)->vif1 = x;
     ((U131418_DmaTag*)*pp)->id = 48;
-    ((U131418_DmaTag*)*pp)->addr = a1;
+    ((U131418_DmaTag*)*pp)->addr = result;
     *(u16*)*pp = (u16)a2;
     *pp = *pp + 16;
-    return a1;
+    return result;
 }
 }  // namespace n001337a0
 
@@ -1909,11 +1909,11 @@ namespace n00133848 {
 u32 entry16_init_flag16(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z19entry16_init_flag16jjjjjjjj");
 /*TARGET 00133848*/
 u32 entry16_init_flag16(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z19entry16_init_flag16jjjjjjjj");
-u32 entry16_init_flag16(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry16_init_flag16
+u32 entry16_init_flag16(u32 a0, u32 a1, u32 vif0, u32 vif1, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry16_init_flag16
     u32* pp = (u32*)a0;
     ((U131418_DmaTag*)*pp)->field_2 = 0;
-    ((U131418_DmaTag*)*pp)->vif0 = a2;
-    ((U131418_DmaTag*)*pp)->vif1 = a3;
+    ((U131418_DmaTag*)*pp)->vif0 = vif0;
+    ((U131418_DmaTag*)*pp)->vif1 = vif1;
     ((U131418_DmaTag*)*pp)->id = 16;
     ((U131418_DmaTag*)*pp)->addr = 0;
     *(u16*)*pp = (u16)a1;
@@ -1930,11 +1930,11 @@ namespace n00133898 {
 u32 entry16_init_flag96(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z19entry16_init_flag96jjjjjjjj");
 /*TARGET 00133898*/
 u32 entry16_init_flag96(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z19entry16_init_flag96jjjjjjjj");
-u32 entry16_init_flag96(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry16_init_flag96
+u32 entry16_init_flag96(u32 a0, u32 a1, u32 vif0, u32 vif1, u32 a4, u32 a5, u32 a6, u32 a7) {  // entry16_init_flag96
     u32* pp = (u32*)a0;
     ((U131418_DmaTag*)*pp)->field_2 = 0;
-    ((U131418_DmaTag*)*pp)->vif0 = a2;
-    ((U131418_DmaTag*)*pp)->vif1 = a3;
+    ((U131418_DmaTag*)*pp)->vif0 = vif0;
+    ((U131418_DmaTag*)*pp)->vif1 = vif1;
     ((U131418_DmaTag*)*pp)->id = 96;
     ((U131418_DmaTag*)*pp)->addr = 0;
     *(u16*)*pp = (u16)a1;
@@ -1951,11 +1951,11 @@ namespace n001338e8 {
 u32 dmatag_add_end(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z14dmatag_add_endjjjjjjjj");
 /*TARGET 001338e8*/
 u32 dmatag_add_end(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z14dmatag_add_endjjjjjjjj");
-u32 dmatag_add_end(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+u32 dmatag_add_end(u32 a0, u32 a1, u32 vif0, u32 vif1, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32* pp = (u32*)a0;
     ((U131418_DmaTag*)*pp)->field_2 = 0;
-    ((U131418_DmaTag*)*pp)->vif0 = a2;
-    ((U131418_DmaTag*)*pp)->vif1 = a3;
+    ((U131418_DmaTag*)*pp)->vif0 = vif0;
+    ((U131418_DmaTag*)*pp)->vif1 = vif1;
     ((U131418_DmaTag*)*pp)->id = 112;
     ((U131418_DmaTag*)*pp)->addr = 0;
     *(u16*)*pp = (u16)a1;
@@ -2075,14 +2075,14 @@ namespace n00133ac8 {
 void kn__Vif1PacketBuffer__setGsRegisterPacket(u32, u64, u64, u32, u32, u32, u32, u32) asm("_Z41kn__Vif1PacketBuffer__setGsRegisterPacketjyyjjjjj");
 /*TARGET 00133ac8*/
 void kn__Vif1PacketBuffer__setGsRegisterPacket(u32 a0, u64 a1, u64 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z41kn__Vif1PacketBuffer__setGsRegisterPacketjyyjjjjj");
-void kn__Vif1PacketBuffer__setGsRegisterPacket(u32 a0, u64 a1, u64 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
-    r15 = ((U131418_Vif1PacketBuffer*)r4)->cur;
+void kn__Vif1PacketBuffer__setGsRegisterPacket(u32 vif1PacketBufferArg, u64 reg, u64 data, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    u32 vif1PacketBuffer = vif1PacketBufferArg, r5 = reg, r6 = data, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15;
+    r15 = ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->cur;
     r14 = r15;
     r15 = (u32)((s32)r15 + (16));
-    ((U131418_Vif1PacketBuffer*)r4)->cur = r15;
-    ((U131418_GsReg*)r14)->data = a2;
-    ((U131418_GsReg*)r14)->reg = a1;
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->cur = r15;
+    ((U131418_GsReg*)r14)->data = data;
+    ((U131418_GsReg*)r14)->reg = reg;
 }
 }  // namespace n00133ac8
 
@@ -2113,11 +2113,11 @@ void kn__Vif1PacketBuffer__closeGsRegisterPacket(u32 a0, u32 a1, u32, u32) {
 namespace n00133b78 {
 /*TARGET 00133b78*/
 void kn__Vif1PacketBuffer__restoreTop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z32kn__Vif1PacketBuffer__restoreTopjjjj");
-void kn__Vif1PacketBuffer__restoreTop(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
-    r15 = ((U131418_Vif1PacketBuffer*)r4)->top;
-    ((U131418_Vif1PacketBuffer*)r4)->top = 0u;
-    ((U131418_Vif1PacketBuffer*)r4)->cur = r15;
+void kn__Vif1PacketBuffer__restoreTop(u32 vif1PacketBufferArg, u32 a1, u32 a2, u32 a3) {
+    u32 vif1PacketBuffer = vif1PacketBufferArg, r5 = a1, r6 = a2, r7 = a3, r15 = 0u;
+    r15 = ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->top;
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->top = 0u;
+    ((U131418_Vif1PacketBuffer*)vif1PacketBuffer)->cur = r15;
 }
 }  // namespace n00133b78
 

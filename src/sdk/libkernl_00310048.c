@@ -25,7 +25,7 @@ int AllocTimerCounter(void)
 /* ---- 0x310090 */
 typedef struct Blk_w1260 { struct Blk_w1260 *next; int x4; volatile unsigned int id; int flags; } Blk_w1260;
 typedef struct { int x0, x4, x8, xc; int count; Blk_w1260 *free; int x18; unsigned int cur; } Mgr_w1260;
-extern Mgr_w1260 D_00367118_a asm("D_00367118");
+extern Mgr_w1260 D_00367118_a asm("timer_mgr");
 int iFreeTimerCounter(unsigned int id)
 {
     Blk_w1260 *b = (Blk_w1260 *)((id >> 10) << 6);
@@ -54,7 +54,7 @@ int FreeTimerCounter(int a)
 
 /* ---- 0x310180 */
 struct S7118 { int a, b, c, d, e; };
-extern struct S7118 D_00367118_b asm("D_00367118");
+extern struct S7118 D_00367118_b asm("timer_mgr");
 int iGetTimerUsedUnusedCounters(int *p, int *q)
 {
     volatile struct S7118 *s = &D_00367118_b;
@@ -77,7 +77,7 @@ int GetTimerUsedUnusedCounters(int *a, int *b)
 /* ---- 0x310230 */
 typedef struct { int x0, x4, x8, xc; long x10; } T_c;
 typedef struct { char pad[0x1c]; int x1c; } G_c;
-extern G_c D_00367118_c asm("D_00367118");
+extern G_c D_00367118_c asm("timer_mgr");
 int iStartTimerCounter(int id)
 {
     T_c *p = (T_c *)(((unsigned int)id >> 10) << 6);
@@ -110,7 +110,7 @@ int StartTimerCounter(int a)
 /* ---- 0x310330 */
 typedef struct { int x0, x4; unsigned int id; unsigned int flags; long start; long total; } Ctr;
 typedef struct { int x0, x4, x8, xc; int count; Ctr *free; int x18; volatile unsigned int cur; } Mgr;
-extern Mgr D_00367118_d asm("D_00367118");
+extern Mgr D_00367118_d asm("timer_mgr");
 int iStopTimerCounter(unsigned int id)
 {
     Ctr *c = (Ctr *)((id >> 10) << 6);
@@ -215,7 +215,7 @@ struct AL { int pad0[2]; int id; unsigned int flags; int pad1[4]; long long time
 extern int func_0030fa10_i(int) asm("timer_set_next_compare");
 extern int func_0030ff08_i(void) asm("iGetTimerSystemTime");
 struct KS { int pad[7]; int cur; };
-extern struct KS D_00367118_f asm("D_00367118");
+extern struct KS D_00367118_f asm("timer_mgr");
 int iSetTimerHandler(int id, long long time, void (*handler)(), void *arg)
 {
     struct AL *p = (struct AL *)(((unsigned int)id >> 10) << 6);

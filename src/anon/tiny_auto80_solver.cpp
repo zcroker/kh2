@@ -1050,7 +1050,7 @@ extern u8 ke_lns_default_head;
 extern u32 menu_base_s_mode;
 extern u32 D_0035f308;
 extern u8 D_01dac450;
-extern u8 D_01dae480;
+extern u8 yi_mcard_slot_info;
 extern u8 cmdata_buffer;
 extern u8 D_01e4c7a0;
 extern u8 D_01c94100;

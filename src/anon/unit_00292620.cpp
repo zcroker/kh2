@@ -53,7 +53,7 @@ extern s32 D_0035f4cc asm("D_0035f4cc");
 extern s32 D_0035f4d0 asm("D_0035f4d0");
 extern void* unit_load_cache asm("unit_load_cache");
 extern void* D_0035f4dc asm("D_0035f4dc");
-extern void* D_0035f4e4 asm("D_0035f4e4");
+extern void* unit_load_fname asm("unit_load_fname");
 extern "C" s8 D_00374590[][2];
 u32 func_00103570(void) asm("func_00103570");
 void* func_001063f0(s32, u32) asm("func_001063f0");
@@ -70,8 +70,8 @@ void Tz__UnitLoad__Init(s32 idx) {
     memset(unit_load_cache, 0, D_0035f4bc * 16);
     D_0035f4dc = func_001063f0(D_0035f4bc * 4, func_00103570());
     memset(D_0035f4dc, 0, D_0035f4bc * 4);
-    D_0035f4e4 = func_001063f0(128, func_00103570());
-    memset(D_0035f4e4, 0, 128);
+    unit_load_fname = func_001063f0(128, func_00103570());
+    memset(unit_load_fname, 0, 128);
 }
 }  // namespace n002926c0
 
@@ -82,7 +82,7 @@ extern u16 D_0035f4d8 asm("D_0035f4d8"); extern u16 D_0035f4e0 asm("D_0035f4e0")
 extern u8 D_0035f4e2 asm("D_0035f4e2");
 extern void* unit_load_cache asm("unit_load_cache");
 extern void* D_0035f4dc asm("D_0035f4dc");
-extern void* D_0035f4e4 asm("D_0035f4e4");
+extern void* unit_load_fname asm("unit_load_fname");
 void func_00106450(void*) asm("func_00106450");
 void Tz__UnitLoad__Exit(void) asm("Tz__UnitLoad__Exit");
 void Tz__UnitLoad__Exit(void)
@@ -98,7 +98,7 @@ void Tz__UnitLoad__Exit(void)
     D_0035f4e2 = 0;
     if (unit_load_cache) { func_00106450(unit_load_cache); unit_load_cache = 0; }
     if (D_0035f4dc) { func_00106450(D_0035f4dc); D_0035f4dc = 0; }
-    if (D_0035f4e4) { func_00106450(D_0035f4e4); D_0035f4e4 = 0; }
+    if (unit_load_fname) { func_00106450(unit_load_fname); unit_load_fname = 0; }
 }
 }  // namespace n002927b8
 

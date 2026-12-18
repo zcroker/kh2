@@ -58,9 +58,9 @@ void func_00283fb0(void) {
     func_00253b30((u32)work0, (u32)work1);
 
     Tz__MenuFile__alloc(D_0035f2b0, (u32)work0, 24);
-    YI__IMAGE__Init(D_0035f2b8, func_00290948(D_0035f2b0, 0));
+    YI__IMAGE__Init(cm_tutorial_work, func_00290948(D_0035f2b0, 0));
 
-    ((TutImageV*)D_0035f2b8)->f_190 = 1;
+    ((TutImageV*)cm_tutorial_work)->f_190 = 1;
 }
 }  // namespace n00283fb0
 

@@ -25,8 +25,8 @@ s32 jm_curpos(s32) asm("_ZN2Tz6Jiminy9GetCurPosEi");
 s32 jm_curtop(s32) asm("_ZN2Tz6Jiminy12GetCurTopPosEi");
 void jm_hidel(s32) asm("_ZN2Tz6Jiminy18SetHideLightCursorEb");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s32 D_0035f14c asm("D_0035f14c");
-extern s32 D_0035f148 asm("D_0035f148");
+extern s32 jiminy_item_seq asm("jiminy_item_seq");
+extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s32 jiminy_scroll_bar asm("jiminy_scroll_bar");
 extern s32 jiminy_list_sel asm("jiminy_list_sel");
@@ -70,10 +70,10 @@ void Tz__JmBattle__SetupTop(void) {
     s32 n = tz_menu_priority - 1;
     Tz__Jiminy__CreateCover();
     seq2 = seq + 1224;
-    pz_cfo(seq, n, D_0035f14c, D_0035f148, jiminy_layout, 110, -1, 0);
+    pz_cfo(seq, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, 110, -1, 0);
     obj_xyoff(seq);
     mc_as(seq, par);
-    pz_cfo(seq2, n, D_0035f14c, D_0035f148, jiminy_layout, 111, -1, 0);
+    pz_cfo(seq2, n, jiminy_item_seq, jiminy_item_image, jiminy_layout, 111, -1, 0);
     obj_xyoff(seq2);
     mc_as(seq2, par);
     cr = yi_cr(seq + 24);
@@ -84,7 +84,7 @@ void Tz__JmBattle__SetupTop(void) {
     if (t < 10) cnt = t;
     for (i = 0; i < cnt; i++) {
         Obj* p = &D_0035f5f0[i];
-        Tz__Select__SetItem(jiminy_list_sel, i, D_0035f14c, D_0035f148, jiminy_layout, -1, h[0], h[1]);
+        Tz__Select__SetItem(jiminy_list_sel, i, jiminy_item_seq, jiminy_item_image, jiminy_layout, -1, h[0], h[1]);
         Obj* it = sel_item(jiminy_list_sel, i);
         obj_xyoff(it);
         mc_as(it, seq);
@@ -93,7 +93,7 @@ void Tz__JmBattle__SetupTop(void) {
         it->x1a4 = 0x60000008;
         reset_alpha(it);
         p = &D_0035f5f0[i];
-        mc_create(p, n + 1, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, -1, 0);
+        mc_create(p, n + 1, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, -1, 0);
         obj_xyoff(seq);
         mc_as(p, seq);
         set_off(p, x, y + i * cr);
@@ -102,7 +102,7 @@ void Tz__JmBattle__SetupTop(void) {
         p->x1b0 = 1;
         p->x198 = jm_battle_work + i * 16 + 31;
         Fade* c = (Fade*)(seq + 0xa998) + i;
-        pz_cfo(c, n + 2, D_0035f14c, D_0035f148, jiminy_layout, 2, -1, 0);
+        pz_cfo(c, n + 2, jiminy_item_seq, jiminy_item_image, jiminy_layout, 2, -1, 0);
         mc_as(c, p);
     }
     s32 num = *(s8*)jm_battle_work;
@@ -115,8 +115,8 @@ void Tz__JmBattle__SetupTop(void) {
     }
     n = tz_menu_priority;
     if (num > 10) cnt = num; else cnt = 10;
-    s32 u = yi_unit(lay_get(jiminy_layout), D_0035f14c);
-    s32 im = yi_img(((Lay*)lay_get(jiminy_layout))->img, D_0035f148);
+    s32 u = yi_unit(lay_get(jiminy_layout), jiminy_item_seq);
+    s32 im = yi_img(((Lay*)lay_get(jiminy_layout))->img, jiminy_item_image);
     Tz__ScrollBar__Create(jiminy_scroll_bar, n, u, im, jm_scrbar(), cnt, 10, seq2, 0);
     Tz__JmBattle__UpdateTopList();
     Tz__JmBattle__UpdateNewMark();

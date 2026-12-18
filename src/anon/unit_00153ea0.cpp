@@ -226,29 +226,29 @@ void dk_face_calc_image_buffer_addrs(u8* p, s32* a, s32* b) {
 // 1541d8
 namespace src0 {
 u32 func_001541d8(u32 a0, u32 a1, u32 a2) asm("func_001541d8");
-u32 func_001541d8(u32 a0, u32 a1, u32 a2) {
-    ((DkFace*)a0)->has_image = 0;
+u32 func_001541d8(u32 face, u32 a1, u32 a2) {
+    ((DkFace*)face)->has_image = 0;
 
-    u32 s1 = a0;
+    u32 faceObj = face;
     u32 p = a1;
     u32 kind = a2;
 
-    u32 tmp0;
-    u32 tmp1;
-    u32 tmp2;
+    u32 imageData;
+    u32 texBp;
+    u32 clutBp;
 
     if (kind != 0) {
-        u32 s2 = YS__OBJ__get_face(kind, (u32)&tmp0, p);
-        u32 p1 = (u32)&tmp1;
-        u32 p2 = (u32)&tmp2;
-        if (s2 == 1) {
-            u32 s0 = s1 + 416;
-            dk_face_calc_image_buffer_addrs(s1, p1, p2);
-            YI__IMAGE__Init(s0, tmp0);
-            YI__IMAGE__SetTexBP(s0, tmp1);  // obj_set4_then_call
-            YI__IMAGE__SetClutBP(s0, tmp2);  // obj_set32_then_call
-            YI__IMAGE__InitLoadImage(s0);  // obj_dispatch_bitfield64
-            ((DkFace*)s1)->has_image = (u8)s2;
+        u32 faceStatus = YS__OBJ__get_face(kind, (u32)&imageData, p);
+        u32 texBpOut = (u32)&texBp;
+        u32 clutBpOut = (u32)&clutBp;
+        if (faceStatus == 1) {
+            u32 image = faceObj + 416;
+            dk_face_calc_image_buffer_addrs(faceObj, texBpOut, clutBpOut);
+            YI__IMAGE__Init(image, imageData);
+            YI__IMAGE__SetTexBP(image, texBp);  // obj_set4_then_call
+            YI__IMAGE__SetClutBP(image, clutBp);  // obj_set32_then_call
+            YI__IMAGE__InitLoadImage(image);  // obj_dispatch_bitfield64
+            ((DkFace*)faceObj)->has_image = (u8)faceStatus;
             return 1;
         }
     }
@@ -325,9 +325,9 @@ u32 gauge_player_mode_entered_3(u8* a0) asm("gauge_player_mode_entered_3");
 // 154330
 namespace src6 {
 void dk__FACE__update(u32 a0) asm("dk__FACE__update");
-void dk__FACE__update(u32 a0) {
-    if (((DkFace*)a0)->has_image != 0u) {
-        dk__Sprite__update(a0);
+void dk__FACE__update(u32 face) {
+    if (((DkFace*)face)->has_image != 0u) {
+        dk__Sprite__update(face);
         return;
     }
 }
@@ -337,10 +337,10 @@ void dk__FACE__update(u32 a0) {
 namespace src6 {
 void dk__FACE__draw(u32 a0) asm("dk__FACE__draw");
 void dk__FACE__draw(u32 a0) {
-    u32 s0 = a0;
-    if (((DkFace*)s0)->has_image != 0u) {
+    u32 face = a0;
+    if (((DkFace*)face)->has_image != 0u) {
         to_236830((u32)((s32)a0 + (416)));  // to_236830
-        dk__Sprite__draw(s0);
+        dk__Sprite__draw(face);
         return;
     }
 }
@@ -350,13 +350,13 @@ void dk__FACE__draw(u32 a0) {
 namespace src0 {
 void dk__FACE__setFaceType_2(u32 a0, u32 a1, u32 a2) asm("dk__FACE__setFaceType_2");
 void dk__FACE__setFaceType_2(u32 a0, u32 a1, u32 a2) {
-    u32 s0 = a0;
+    u32 face = a0;
     u32 s1 = a2;
 
     if (((DkFace*)a0)->has_image != 0) {
         if (a1 == 1) {
             func_00138c10(a0, a1);
-            ((DkFace*)s0)->spr.sq_num = state_index_0_1_2(s0, s1);
+            ((DkFace*)face)->spr.sq_num = state_index_0_1_2(face, s1);
             return;
         }
         func_00138c10(a0, a1);
@@ -367,10 +367,10 @@ void dk__FACE__setFaceType_2(u32 a0, u32 a1, u32 a2) {
 // 154408
 namespace src6 {
 void func_00154408(u32 a0, u32 a1) asm("func_00154408");
-void func_00154408(u32 a0, u32 a1) {
-    u32 s0 = a0;
-    if (((DkFace*)a0)->has_image != 0u) {
-        u32 v0 = state_index_0_1_2(a0, a1);  // state_index_0_1_2
+void func_00154408(u32 face, u32 a1) {
+    u32 s0 = face;
+    if (((DkFace*)face)->has_image != 0u) {
+        u32 v0 = state_index_0_1_2(face, a1);  // state_index_0_1_2
         func_00138c10(s0, v0);
         return;
     }
@@ -381,23 +381,23 @@ void func_00154408(u32 a0, u32 a1) {
 namespace src0 {
 struct GaugeVtbl { u32 f_0; u32 f_4; };
 u32 dk__GAUGE_ENEMY__setHP(u32 a0, u32 a1, u32 a2) asm("dk__GAUGE_ENEMY__setHP");
-u32 dk__GAUGE_ENEMY__setHP(u32 a0, u32 a1, u32 a2) {
-    ((DkGaugeEnemy*)a0)->max_hp = a2;
+u32 dk__GAUGE_ENEMY__setHP(u32 gaugeEnemy, u32 hpArg, u32 maxHp) {
+    ((DkGaugeEnemy*)gaugeEnemy)->max_hp = maxHp;
 
-    u32 s0 = a0;
-    ((DkGaugeEnemy*)s0)->hp = a1;
-    u32 s1 = a1;
-    ((DkGaugeEnemy*)s0)->disp_hp = a1;
-    ((DkGaugeEnemy*)s0)->last_hp = a1;
+    u32 enemyGauge = gaugeEnemy;
+    ((DkGaugeEnemy*)enemyGauge)->hp = hpArg;
+    u32 hp = hpArg;
+    ((DkGaugeEnemy*)enemyGauge)->disp_hp = hpArg;
+    ((DkGaugeEnemy*)enemyGauge)->last_hp = hpArg;
 
-    dk__GAUGE_ENEMY__start(s0);
-    dk__GAUGE_ENEMY__cure(s0, s1);
+    dk__GAUGE_ENEMY__start(enemyGauge);
+    dk__GAUGE_ENEMY__cure(enemyGauge, hp);
 
-    u32 vtbl = *(u32*)s0;
+    u32 vtbl = *(u32*)enemyGauge;
     u32 fn = ((GaugeVtbl*)vtbl)->f_4;
-    ((void (*)(u32))fn)(s0);
+    ((void (*)(u32))fn)(enemyGauge);
 
-    return s0;
+    return enemyGauge;
 }
 }
 
@@ -539,8 +539,8 @@ void gauge_enemy_show_bars(u8* p, s32 n) {
 // 154910
 namespace src6 {
 u32 dk__GAUGE_ENEMY__getBarIndex(u32 a0) asm("dk__GAUGE_ENEMY__getBarIndex");
-u32 dk__GAUGE_ENEMY__getBarIndex(u32 a0) {
-    u32 v0 = ((DkGaugeEnemy*)a0)->hp;
+u32 dk__GAUGE_ENEMY__getBarIndex(u32 gaugeEnemy) {
+    u32 v0 = ((DkGaugeEnemy*)gaugeEnemy)->hp;
     v0 = (u32)((s32)v0 + (-1));
     return (u32)((s32)v0 / (s32)200);
 }
@@ -549,8 +549,8 @@ u32 dk__GAUGE_ENEMY__getBarIndex(u32 a0) {
 // 154930
 namespace src6 {
 u32 dk__GAUGE_ENEMY__getDispBarIndex(u32 a0) asm("dk__GAUGE_ENEMY__getDispBarIndex");
-u32 dk__GAUGE_ENEMY__getDispBarIndex(u32 a0) {
-    u32 v0 = ((DkGaugeEnemy*)a0)->disp_hp;
+u32 dk__GAUGE_ENEMY__getDispBarIndex(u32 gaugeEnemy) {
+    u32 v0 = ((DkGaugeEnemy*)gaugeEnemy)->disp_hp;
     v0 = (u32)((s32)v0 + (-1));
     return (u32)((s32)v0 / (s32)200);
 }
@@ -623,12 +623,12 @@ void dk__GAUGE_ENEMY__initBars(DkGaugeEnemy* p)
 // 154a88
 namespace src0 {
 void dk__GAUGE_ENEMY__update(u32 a0) asm("dk__GAUGE_ENEMY__update");
-void dk__GAUGE_ENEMY__update(u32 a0) {
-    u32 s0 = a0;
+void dk__GAUGE_ENEMY__update(u32 gaugeEnemy) {
+    u32 s0 = gaugeEnemy;
 
-    if (((DkGaugeEnemy*)a0)->field_3ce0 != 0) {
-        if ((((DkGaugeEnemy*)a0)->flags & 0x100) == 0) {
-            dk__INFO_BASE__update(a0);
+    if (((DkGaugeEnemy*)gaugeEnemy)->field_3ce0 != 0) {
+        if ((((DkGaugeEnemy*)gaugeEnemy)->flags & 0x100) == 0) {
+            dk__INFO_BASE__update(gaugeEnemy);
             ((dk::Sprite*)(u32)(s0 + 48))->setPos(((DkGaugeEnemy*)s0)->pos_x, ((DkGaugeEnemy*)s0)->pos_y);
             dk__GAUGE_ENEMY__initBars(s0);
         }
@@ -1066,30 +1066,30 @@ void dk__GAUGE_FRIEND__create(W1632Party* self, u32 a1, u32 a2) {
 // 155300
 namespace src0 {
 void gauge_friend_bind_owner(u32 a0) asm("gauge_friend_bind_owner");
-void gauge_friend_bind_owner(u32 a0) {
-    u32 s0 = a0;
-    u32 s1 = func_0013dda0(((DkGaugeFriend*)s0)->field_30 + 1);
+void gauge_friend_bind_owner(u32 gaugeFriendArg) {
+    u32 gaugeFriend = gaugeFriendArg;
+    u32 owner = func_0013dda0(((DkGaugeFriend*)gaugeFriend)->field_30 + 1);
     u32 p;
-    ((DkGaugeFriend*)s0)->owner = (DkGaugeOwner*)s1;
+    ((DkGaugeFriend*)gaugeFriend)->owner = (DkGaugeOwner*)owner;
 
-    if (((DkGaugeFriend*)s0)->field_15a2 != 0) {
+    if (((DkGaugeFriend*)gaugeFriend)->field_15a2 != 0) {
         goto L_call_55528;
     }
-    ((DkGaugeFriend*)s0)->field_15a2 = 1;
+    ((DkGaugeFriend*)gaugeFriend)->field_15a2 = 1;
 L_after_flag:
-    dk__FACE__reload(s0 + 64, s1, ((DkGaugeFriend*)s0)->field_18);
-    ((DkGaugeFriend*)s0)->field_15a0 = 1;
+    dk__FACE__reload(gaugeFriend + 64, owner, ((DkGaugeFriend*)gaugeFriend)->field_18);
+    ((DkGaugeFriend*)gaugeFriend)->field_15a0 = 1;
 
-    p = (u32)((DkGaugeFriend*)s0)->owner;
+    p = (u32)((DkGaugeFriend*)gaugeFriend)->owner;
     if (p != 0) {
         u32 v = DKG_SHEET((DkGaugeOwner*)p)->hp;
-        ((DkGaugeFriend*)s0)->field_28 = v;
-        ((DkGaugeFriend*)s0)->field_24 = v;
+        ((DkGaugeFriend*)gaugeFriend)->field_28 = v;
+        ((DkGaugeFriend*)gaugeFriend)->field_24 = v;
     }
     return;
 
 L_call_55528:
-    func_00155528(s0);
+    func_00155528(gaugeFriend);
     goto L_after_flag;
 }
 }
@@ -1098,17 +1098,17 @@ L_call_55528:
 namespace src0 {
 void dk__GAUGE_FRIEND__setDamage(u32 a0, u32 a1) asm("dk__GAUGE_FRIEND__setDamage");
 void dk__GAUGE_FRIEND__setDamage(u32 a0, u32 a1) {
-    u32 s0 = a0;
-    u32 s1 = s0 + 916;
+    u32 gaugeFriend = a0;
+    u32 sprite = gaugeFriend + 916;
     u32 s2 = a1;
 
-    ((DkGaugeFriend*)s0)->field_24 = ((DkGaugeFriend*)a0)->field_28;
-    ((DkGaugeFriend*)s0)->field_28 = DKG_SHEET(((DkGaugeFriend*)s0)->owner)->hp;
+    ((DkGaugeFriend*)gaugeFriend)->field_24 = ((DkGaugeFriend*)a0)->field_28;
+    ((DkGaugeFriend*)gaugeFriend)->field_28 = DKG_SHEET(((DkGaugeFriend*)gaugeFriend)->owner)->hp;
 
     func_00138c10(a0 + 1328, 64);
-    func_00138c10(s1, s2);
-    ((DkSprite*)s1)->sq_num = dk__GAUGE_FRIEND__getBaseSqNum(s0);
-    dk__FACE__setFaceType_2(s0 + 64, 1, ((DkGaugeFriend*)s0)->field_18);
+    func_00138c10(sprite, s2);
+    ((DkSprite*)sprite)->sq_num = dk__GAUGE_FRIEND__getBaseSqNum(gaugeFriend);
+    dk__FACE__setFaceType_2(gaugeFriend + 64, 1, ((DkGaugeFriend*)gaugeFriend)->field_18);
 }
 }
 
@@ -1177,20 +1177,20 @@ void gauge_friend_cure_thunk(BD_VALUE* bd) { dk__GAUGE_FRIEND__cure(bd); }
 // 1554c0
 namespace src0 {
 void gauge_friend_wait_appear(u32 a0) asm("gauge_friend_wait_appear");
-void gauge_friend_wait_appear(u32 a0) {
-    u32 s0 = a0;
-    if (((DkGaugeFriend*)s0)->field_20 != 0) {
+void gauge_friend_wait_appear(u32 gaugeFriendArg) {
+    u32 gaugeFriend = gaugeFriendArg;
+    if (((DkGaugeFriend*)gaugeFriend)->field_20 != 0) {
         return;
     }
 
     if (dk__COMMAND_DRAW__isCommandSkip() != 0) {
-        func_00138c10(s0 + 916, dk__GAUGE_FRIEND__getBaseSqNum(s0));
-        ((DkGaugeFriend*)s0)->field_20 = 1;
+        func_00138c10(gaugeFriend + 916, dk__GAUGE_FRIEND__getBaseSqNum(gaugeFriend));
+        ((DkGaugeFriend*)gaugeFriend)->field_20 = 1;
         return;
     }
 
-    if (((DkGaugeFriend*)s0)->spr_394.field_194 != 0) {
-        ((DkGaugeFriend*)s0)->field_20 = 1;
+    if (((DkGaugeFriend*)gaugeFriend)->spr_394.field_194 != 0) {
+        ((DkGaugeFriend*)gaugeFriend)->field_20 = 1;
     }
 }
 }
@@ -1300,19 +1300,19 @@ void gauge_friend_update_mp_ring(u8* p) {
 // 1556f0
 namespace src0 {
 void dk__GAUGE_FRIEND__update(u32 a0) asm("dk__GAUGE_FRIEND__update");
-void dk__GAUGE_FRIEND__update(u32 a0) {
-    u32 s0 = a0;
-    dk_gauge_party_process_events(s0);
-    if (((DkGaugeFriend*)s0)->owner == 0) {
+void dk__GAUGE_FRIEND__update(u32 gaugeFriendArg) {
+    u32 gaugeFriend = gaugeFriendArg;
+    dk_gauge_party_process_events(gaugeFriend);
+    if (((DkGaugeFriend*)gaugeFriend)->owner == 0) {
         return;
     }
-    if ((((DkGaugeFriend*)s0)->flags & 0x100) != 0) {
+    if ((((DkGaugeFriend*)gaugeFriend)->flags & 0x100) != 0) {
         return;
     }
-    gauge_friend_wait_appear(s0);
-    dk__GAUGE_FRIEND__upDown(s0);
-    gauge_friend_update_hp_rings(s0);
-    return gauge_friend_update_mp_ring(s0);
+    gauge_friend_wait_appear(gaugeFriend);
+    dk__GAUGE_FRIEND__upDown(gaugeFriend);
+    gauge_friend_update_hp_rings(gaugeFriend);
+    return gauge_friend_update_mp_ring(gaugeFriend);
 }
 }
 
@@ -1508,9 +1508,9 @@ extern u8 D_0034a878 asm("D_0034a878");
 // 155d58
 namespace src31 {
 u32 table_word_indexed_by_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("table_word_indexed_by_3");
-u32 table_word_indexed_by_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // table_word_indexed_by_3
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
-    r14 = ((DkGaugePlayer*)r4)->field_18;
+u32 table_word_indexed_by_3(u32 gaugePlayerArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // table_word_indexed_by_3
+    u32 gaugePlayer = gaugePlayerArg, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
+    r14 = ((DkGaugePlayer*)gaugePlayer)->field_18;
     r15 = (u32)(r5 << 1);
     r15 = (u32)(r15 + r5);
     r15 = (u32)(r15 + r14);
@@ -1524,54 +1524,54 @@ u32 table_word_indexed_by_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 // 155d80
 namespace src0 {
 u32 func_00155d80(u32 a0) asm("func_00155d80");
-u32 func_00155d80(u32 a0) {
-    u32 s0 = a0;
+u32 func_00155d80(u32 gaugePlayerArg) {
+    u32 gaugePlayer = gaugePlayerArg;
     u32 sp0;
     u32 sp4;
-    u32 v0;
+    u32 result;
     u32 p;
     u32 cur;
     u32 old;
-    if (state_code_is_2(s0) != 0) {  // state_code_is_2
+    if (state_code_is_2(gaugePlayer) != 0) {  // state_code_is_2
         sp0 = 0;
         goto L_common;
     }
-    if (state_code_is_3(s0) == 0) {  // state_code_is_3
+    if (state_code_is_3(gaugePlayer) == 0) {  // state_code_is_3
         goto L_path2;
     }
     sp0 = 0;
 
 L_common:
     sp4 = 0;
-    v0 = gauge_player_calc_drive_bar_fill(s0, (u32)&sp0, (u32)&sp4);
-    old = (u32)((DkGaugePlayer*)s0)->field_3cf5;
-    if (old != v0) {
-        if (old < v0) {
-            ((DkGaugePlayer*)s0)->field_3cf8 = 1;
+    result = gauge_player_calc_drive_bar_fill(gaugePlayer, (u32)&sp0, (u32)&sp4);
+    old = (u32)((DkGaugePlayer*)gaugePlayer)->field_3cf5;
+    if (old != result) {
+        if (old < result) {
+            ((DkGaugePlayer*)gaugePlayer)->field_3cf8 = 1;
         }
-        ((DkGaugePlayer*)s0)->field_3cf5 = (u8)v0;
-        ((DkGaugePlayer*)s0)->field_3cf7 = 1;
+        ((DkGaugePlayer*)gaugePlayer)->field_3cf5 = (u8)result;
+        ((DkGaugePlayer*)gaugePlayer)->field_3cf7 = 1;
     }
     goto L_end;
 
 L_path2:
-    p = (u32)((DkGaugePlayer*)s0)->owner;
+    p = (u32)((DkGaugePlayer*)gaugePlayer)->owner;
     if (p == 0) {
-        v0 = 0;
+        result = 0;
         goto L_end;
     }
-    v0 = (u32)DKG_SHEET((DkGaugeOwner*)p)->drive_count;
-    cur = (u32)((DkGaugePlayer*)s0)->field_3cf4;
-    if (cur != v0) {
-        if (cur < v0) {
-            ((DkGaugePlayer*)s0)->field_3cf8 = 1;
+    result = (u32)DKG_SHEET((DkGaugeOwner*)p)->drive_count;
+    cur = (u32)((DkGaugePlayer*)gaugePlayer)->field_3cf4;
+    if (cur != result) {
+        if (cur < result) {
+            ((DkGaugePlayer*)gaugePlayer)->field_3cf8 = 1;
         }
-        ((DkGaugePlayer*)s0)->field_3cf4 = (u8)v0;
-        ((DkGaugePlayer*)s0)->field_3cf6 = 1;
+        ((DkGaugePlayer*)gaugePlayer)->field_3cf4 = (u8)result;
+        ((DkGaugePlayer*)gaugePlayer)->field_3cf6 = 1;
     }
 
 L_end:
-    return v0;
+    return result;
 }
 }
 
@@ -1664,24 +1664,24 @@ s32 gauge_player_get_panel_sq_num(u8* p) {
 // 156010
 namespace src6 {
 u32 gauge_player_sheet_mode_is_zero(u32 a0) asm("gauge_player_sheet_mode_is_zero");
-u32 gauge_player_sheet_mode_is_zero(u32 a0) {
-    u32 t7 = (u32)((DkGaugePlayer*)a0)->owner;
-    u32 v0 = 0u;
-    if (t7 != 0u) {
-        u32 p = ((DkGaugeOwner*)t7)->sheet;
-        u32 t6 = (u32)((YsSheet*)p)->drive_form;
-        v0 = (u32)(t6 < 1u);
+u32 gauge_player_sheet_mode_is_zero(u32 gaugePlayer) {
+    u32 gaugeOwner = (u32)((DkGaugePlayer*)gaugePlayer)->owner;
+    u32 result = 0u;
+    if (gaugeOwner != 0u) {
+        u32 p = ((DkGaugeOwner*)gaugeOwner)->sheet;
+        u32 drive_form = (u32)((YsSheet*)p)->drive_form;
+        result = (u32)(drive_form < 1u);
     }
-    return v0;
+    return result;
 }
 }
 
 // 156030
 namespace src6 {
 u32 gauge_player_sheet_mode_is_4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("gauge_player_sheet_mode_is_4");
-u32 gauge_player_sheet_mode_is_4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
-    r14 = (u32)((DkGaugePlayer*)r4)->owner;
+u32 gauge_player_sheet_mode_is_4(u32 gaugePlayerArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
+    u32 gaugePlayer = gaugePlayerArg, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
+    r14 = (u32)((DkGaugePlayer*)gaugePlayer)->owner;
     r2 = 0u;
     if (r14 != 0u) {
         r14 = ((DkGaugeOwner*)r14)->sheet;
@@ -1696,9 +1696,9 @@ u32 gauge_player_sheet_mode_is_4(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5,
 // 156058
 namespace src6 {
 u32 state_code_is_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("state_code_is_2");
-u32 state_code_is_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // state_code_is_2
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
-    r14 = (u32)((DkGaugePlayer*)r4)->owner;
+u32 state_code_is_2(u32 gaugePlayerArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // state_code_is_2
+    u32 gaugePlayer = gaugePlayerArg, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
+    r14 = (u32)((DkGaugePlayer*)gaugePlayer)->owner;
     r2 = 0u;
     if (r14 != 0u) {
         r14 = ((DkGaugeOwner*)r14)->sheet;
@@ -1713,9 +1713,9 @@ u32 state_code_is_2(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 
 // 156080
 namespace src6 {
 u32 state_code_is_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("state_code_is_3");
-u32 state_code_is_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // state_code_is_3
-    u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
-    r14 = (u32)((DkGaugePlayer*)r4)->owner;
+u32 state_code_is_3(u32 gaugePlayerArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // state_code_is_3
+    u32 gaugePlayer = gaugePlayerArg, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
+    r14 = (u32)((DkGaugePlayer*)gaugePlayer)->owner;
     r2 = 0u;
     if (r14 != 0u) {
         r14 = ((DkGaugeOwner*)r14)->sheet;
@@ -1798,18 +1798,18 @@ void dk__GAUGE_PLAYER__createDrive(W1632Panel* self, u32 tex, u32 img, u32 grp) 
 // 156408
 namespace src0 {
 void func_00156408(u32 a0) asm("func_00156408");
-void func_00156408(u32 a0) {
-    u32 s0 = a0;
-    s32 s1;
+void func_00156408(u32 gaugePlayer) {
+    u32 cursor = gaugePlayer;
+    s32 index;
 
-    if (gauge_player_sheet_mode_is_zero(s0) != 0) {
-        s1 = 12;
-        s0 = s0 + 11648;
+    if (gauge_player_sheet_mode_is_zero(cursor) != 0) {
+        index = 12;
+        cursor = cursor + 11648;
         do {
-            func_00139598(s0);
-            s1 = s1 + 1;
-            if (s1 < 15) {
-                s0 = s0 + 412;
+            func_00139598(cursor);
+            index = index + 1;
+            if (index < 15) {
+                cursor = cursor + 412;
             } else {
                 break;
             }
@@ -1817,17 +1817,17 @@ void func_00156408(u32 a0) {
         return;
     }
 
-    if (gauge_player_sheet_mode_is_4(s0) == 0) {
+    if (gauge_player_sheet_mode_is_4(cursor) == 0) {
         goto L_after_56030;
     }
-    s0 = s0 + 12060;
+    cursor = cursor + 12060;
     {
-        s1 = 13;
+        index = 13;
         do {
-            func_00139598(s0);
-            s1 = s1 + 1;
-            if (s1 < 15) {
-                s0 = s0 + 412;
+            func_00139598(cursor);
+            index = index + 1;
+            if (index < 15) {
+                cursor = cursor + 412;
             } else {
                 break;
             }
@@ -1836,13 +1836,13 @@ void func_00156408(u32 a0) {
     }
 
 L_after_56030:
-    s0 = s0 + 12060;
-    s1 = 1;
+    cursor = cursor + 12060;
+    index = 1;
     do {
-        func_001395a8(s0);
-        s1 = s1 - 1;
-        if (s1 >= 0) {
-            s0 = s0 + 412;
+        func_001395a8(cursor);
+        index = index - 1;
+        if (index >= 0) {
+            cursor = cursor + 412;
         } else {
             break;
         }
@@ -1854,18 +1854,18 @@ L_after_56030:
 namespace src0 {
 u32 gauge_player_create_overlay_sprite(u32 a0, u32 a1, u32 a2, u32 a3) asm("gauge_player_create_overlay_sprite");
 u32 gauge_player_create_overlay_sprite(u32 a0, u32 a1, u32 a2, u32 a3) {
-    u32 s16 = a0 + 1324;
+    u32 sprite = a0 + 1324;
     u32 s17 = a0;
 
-    dk__Sprite__create(s16, 7005, a1, a2, 27, a3);
-    ((DkSprite*)s16)->parent = (void*)(s17 + 6704);
-    dk__Obj2D__DoubleSuicideOn(s16);
+    dk__Sprite__create(sprite, 7005, a1, a2, 27, a3);
+    ((DkSprite*)sprite)->parent = (void*)(s17 + 6704);
+    dk__Obj2D__DoubleSuicideOn(sprite);
 
-    if (((DkSprite*)s16)->parent != 0) {
-        ((DkSprite*)s16)->parent_seq = 0;
-        dk__Obj2D__DoubleSuicideOn(s16);
-        if (((DkSprite*)s16)->parent_seq != 0) {
-            dk_sprite_set_parent(s16, 0);
+    if (((DkSprite*)sprite)->parent != 0) {
+        ((DkSprite*)sprite)->parent_seq = 0;
+        dk__Obj2D__DoubleSuicideOn(sprite);
+        if (((DkSprite*)sprite)->parent_seq != 0) {
+            dk_sprite_set_parent(sprite, 0);
         }
     }
 
@@ -1882,11 +1882,11 @@ u32 gauge_player_show_overlay_sprite(u32 a0) {
     gauge_player_hide_overlay_sprite(s0);
     s1 = s0 + 1324;
     func_00138c10(s1, 27);
-    u32 v0 = dk__GAUGE_PLAYER__getDriveInSqNum(s0);  // state_dispatch_0_4
-    if (v0 == 21) {
+    u32 driveInSqNum = dk__GAUGE_PLAYER__getDriveInSqNum(s0);  // state_dispatch_0_4
+    if (driveInSqNum == 21) {
         return func_001395a8(s1);
     }
-    return v0;
+    return driveInSqNum;
 }
 }
 
@@ -2261,8 +2261,8 @@ void dk__GAUGE_PLAYER__reload(u8* p) {
     if (gauge_player_sheet_mode_is_4(p)) goto out;
     k = (DkSprite*)(p + 11648);
     {
-    s32 v1 = k->anim;
-    if (v1 == dk__GAUGE_PLAYER__getDriveLoopSqNum(p)) goto out;
+    s32 anim = k->anim;
+    if (anim == dk__GAUGE_PLAYER__getDriveLoopSqNum(p)) goto out;
     }
     {
     s32 v2 = k->anim;
@@ -2317,72 +2317,72 @@ namespace src38 {
 // 1570a0
 namespace src38 {
 u32 gauge_player_mode_entered_4(u8 *a0) asm("gauge_player_mode_entered_4");
-u32 gauge_player_mode_entered_4(u8 *a0) {
-    u32 t4 = ((DkGaugePlayer *)a0)->state;
-    u32 v0 = 0;
-    if (t4 != 4) {
-        u32 p15 = (u32)((DkGaugePlayer *)a0)->owner;
-        u32 p14 = ((DkGaugeOwner *)p15)->sheet;
-        if (((YsSheet *)p14)->drive_form == 4) {
+u32 gauge_player_mode_entered_4(u8 *gaugePlayer) {
+    u32 state = ((DkGaugePlayer *)gaugePlayer)->state;
+    u32 result = 0;
+    if (state != 4) {
+        u32 gaugeOwner = (u32)((DkGaugePlayer *)gaugePlayer)->owner;
+        u32 sheet = ((DkGaugeOwner *)gaugeOwner)->sheet;
+        if (((YsSheet *)sheet)->drive_form == 4) {
             return 1;
         }
-        v0 = 0;
+        result = 0;
     }
-    return v0;
+    return result;
 }
 }
 
 // 1570d0
 namespace src6 {
 u32 gauge_player_mode_left_4(u8* a0) asm("gauge_player_mode_left_4");
-u32 gauge_player_mode_left_4(u8* a0) {
-    u32 t4 = ((DkGaugePlayer*)a0)->state;
-    u32 v0 = 0;
-    if (t4 == 4) {
-        u32 p15 = (u32)((DkGaugePlayer*)a0)->owner;
-        u32 p14 = ((DkGaugeOwner*)p15)->sheet;
-        if (((YsSheet*)p14)->drive_form != t4) {
+u32 gauge_player_mode_left_4(u8* gaugePlayer) {
+    u32 state = ((DkGaugePlayer*)gaugePlayer)->state;
+    u32 result = 0;
+    if (state == 4) {
+        u32 gaugeOwner = (u32)((DkGaugePlayer*)gaugePlayer)->owner;
+        u32 sheet = ((DkGaugeOwner*)gaugeOwner)->sheet;
+        if (((YsSheet*)sheet)->drive_form != state) {
             return 1;
         }
-        v0 = 0;
+        result = 0;
     }
-    return v0;
+    return result;
 }
 }
 
 // 157100
 namespace src6 {
 u32 gauge_player_mode_entered_3(u8* a0) asm("gauge_player_mode_entered_3");
-u32 gauge_player_mode_entered_3(u8* a0) {
-    u32 t4 = ((DkGaugePlayer*)a0)->state;
-    u32 v0 = 0;
-    if (t4 != 3) {
-        u32 p15 = (u32)((DkGaugePlayer*)a0)->owner;
-        u32 p14 = ((DkGaugeOwner*)p15)->sheet;
-        if (((YsSheet*)p14)->drive_form == 3) {
+u32 gauge_player_mode_entered_3(u8* gaugePlayer) {
+    u32 state = ((DkGaugePlayer*)gaugePlayer)->state;
+    u32 result = 0;
+    if (state != 3) {
+        u32 gaugeOwner = (u32)((DkGaugePlayer*)gaugePlayer)->owner;
+        u32 sheet = ((DkGaugeOwner*)gaugeOwner)->sheet;
+        if (((YsSheet*)sheet)->drive_form == 3) {
             return 1;
         }
-        v0 = 0;
+        result = 0;
     }
-    return v0;
+    return result;
 }
 }
 
 // 157130
 namespace src6 {
 u32 gauge_player_mode_left_3(u8* a0) asm("gauge_player_mode_left_3");
-u32 gauge_player_mode_left_3(u8* a0) {
-    u32 t4 = ((DkGaugePlayer*)a0)->state;
-    u32 v0 = 0;
-    if (t4 == 3) {
-        u32 p15 = (u32)((DkGaugePlayer*)a0)->owner;
-        u32 p14 = ((DkGaugeOwner*)p15)->sheet;
-        if (((YsSheet*)p14)->drive_form != t4) {
+u32 gauge_player_mode_left_3(u8* gaugePlayer) {
+    u32 state = ((DkGaugePlayer*)gaugePlayer)->state;
+    u32 result = 0;
+    if (state == 3) {
+        u32 gaugeOwner = (u32)((DkGaugePlayer*)gaugePlayer)->owner;
+        u32 sheet = ((DkGaugeOwner*)gaugeOwner)->sheet;
+        if (((YsSheet*)sheet)->drive_form != state) {
             return 1;
         }
-        v0 = 0;
+        result = 0;
     }
-    return v0;
+    return result;
 }
 }
 
@@ -2509,10 +2509,10 @@ void wt_001572e8(u8* p, u32 a, u32 b, u32) {
 // 1574a0
 namespace src6 {
 void dk__GAUGE_PLAYER__checkSummonFaceTask(u32 a0) asm("dk__GAUGE_PLAYER__checkSummonFaceTask");
-void dk__GAUGE_PLAYER__checkSummonFaceTask(u32 a0) {
-    if (((DkGaugePlayer*)a0)->field_3cfa != 1u) {
-        ((DkGaugePlayer*)a0)->field_3cfa = (u8)1u;
-        dk__GAUGE_PLAYER__setSummonFace(a0, 154u, 155u);
+void dk__GAUGE_PLAYER__checkSummonFaceTask(u32 gaugePlayer) {
+    if (((DkGaugePlayer*)gaugePlayer)->field_3cfa != 1u) {
+        ((DkGaugePlayer*)gaugePlayer)->field_3cfa = (u8)1u;
+        dk__GAUGE_PLAYER__setSummonFace(gaugePlayer, 154u, 155u);
         return;
     }
 }
@@ -2521,9 +2521,9 @@ void dk__GAUGE_PLAYER__checkSummonFaceTask(u32 a0) {
 // 1574d8
 namespace src22 {
 u32 dk__GAUGE_PLAYER__resetSummonFace(u32 a0, u32 a1, u32 a2, u32 a3) asm("dk__GAUGE_PLAYER__resetSummonFace");
-u32 dk__GAUGE_PLAYER__resetSummonFace(u32 a0, u32 a1, u32 a2, u32 a3) {
-    ((DkGaugePlayer*)a0)->field_3cfa = (u8)(0x00000000u);
-    return dk__GAUGE_PLAYER__setSummonFace(a0, 0x0000009cu, 0xffffffffu, a3);
+u32 dk__GAUGE_PLAYER__resetSummonFace(u32 gaugePlayer, u32 a1, u32 a2, u32 a3) {
+    ((DkGaugePlayer*)gaugePlayer)->field_3cfa = (u8)(0x00000000u);
+    return dk__GAUGE_PLAYER__setSummonFace(gaugePlayer, 0x0000009cu, 0xffffffffu, a3);
 }
 }
 

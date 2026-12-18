@@ -5,7 +5,7 @@
  * moves it into the jal delay slot, as in the original. */
 typedef struct { unsigned short target; unsigned short time; int id; void *callback; void *common; void *gp; } Alarm;
 extern int alarm_count;
-extern unsigned long D_80076708;
+extern unsigned long alarm_id_bitmap;
 extern Alarm alarm_table[];
 extern int func_00076038(int, int);
 extern void func_00076460(int);
@@ -27,7 +27,7 @@ int kernel_ReleaseAlarm(int id)
                 for (j = i; j < alarm_count - 1; j++)
                     alarm_table[j] = alarm_table[j + 1];
                 alarm_count--;
-                D_80076708 &= ~(1UL << id);
+                alarm_id_bitmap &= ~(1UL << id);
                 if (i == 0)
                     func_00076460(alarm_table[0].target);
                 if (alarm_count == 0)

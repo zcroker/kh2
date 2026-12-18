@@ -18,8 +18,8 @@ namespace n002b2a18 {
 struct St2b2a18 { u32 pad:27; u32 bit:1; u32 pad2:4; };
 extern u8* jm_puzzle_cursor asm("jm_puzzle_cursor");
 extern s32 tz_menu_priority asm("tz_menu_priority");
-extern s32 D_0035f14c asm("D_0035f14c");
-extern s32 D_0035f148 asm("D_0035f148");
+extern s32 jiminy_item_seq asm("jiminy_item_seq");
+extern s32 jiminy_item_image asm("jiminy_item_image");
 extern s32 jiminy_layout asm("jiminy_layout");
 extern s16 D_00374cc8[] asm("D_00374cc8");
 u8* func_002766d0(void) asm("func_002766d0");
@@ -72,7 +72,7 @@ void Tz__JmPuzzle__CreateCursor(void) {
         p = b + 19992;
         b += 20016;
         w = tbl[st->bit * 3 + (s32)i];
-        func_0028d8c0(p, id, D_0035f14c, D_0035f148, jiminy_layout, w, -1, 0);
+        func_0028d8c0(p, id, jiminy_item_seq, jiminy_item_image, jiminy_layout, w, -1, 0);
         i++;
         off += 408;
         func_00139620(p);
@@ -83,7 +83,7 @@ void Tz__JmPuzzle__CreateCursor(void) {
     } while ((s32)i < 2);
     b = jm_puzzle_cursor;
     p = b + 19584;
-    func_0028d8c0(p, 30058, D_0035f14c, D_0035f148, jiminy_layout, 115, -1, 0);
+    func_0028d8c0(p, 30058, jiminy_item_seq, jiminy_item_image, jiminy_layout, 115, -1, 0);
     q = b + 19608;
     func_00139620(p);
     ((YiSequence*)q)->flags.w |= 8;
