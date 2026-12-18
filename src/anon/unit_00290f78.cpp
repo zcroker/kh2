@@ -729,6 +729,7 @@ u8* find_or_default_offset(u8* p, u32 a) {  // find_or_default_offset
 
 // 00292520 (from src/anon/tiny_auto80_queue.cpp)
 namespace n00292520 {
+// Compares two integers: 2 when less, 1 when equal, 0 when greater.
 u32 int_compare_lt2_eq1_gt0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("int_compare_lt2_eq1_gt0");
 u32 int_compare_lt2_eq1_gt0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;

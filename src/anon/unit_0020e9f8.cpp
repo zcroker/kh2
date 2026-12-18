@@ -213,6 +213,8 @@ void spr_free(s32 v) {
 namespace n0020ec18 {
 extern s32 D_00359808 asm("D_00359808");
 extern s32 D_00359810[] asm("D_00359810");
+// Pops the last allocation of the packet stack allocator when its size is `v`; crashes
+// on purpose otherwise.
 void func_0020ec18(s32 v) asm("func_0020ec18");
 void func_0020ec18(s32 v) {
     s32 n = D_00359808;

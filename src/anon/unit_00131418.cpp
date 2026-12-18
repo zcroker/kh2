@@ -285,6 +285,8 @@ struct M64 {
 } __attribute__((aligned(16)));
 void fmatrix_set_identity(u8*) asm("fmatrix_set_identity");
 s32 kn__MotionRAW__getFrameIndex(void*) asm("kn__MotionRAW__getFrameIndex");
+// Gets the root position matrix of the current frame of a raw motion (identity when the
+// motion has none).
 /*TARGET 00131918*/
 s32 kn__MotionRAW__getPosition(u8** a0, M64* dst) asm("kn__MotionRAW__getPosition");
 s32 kn__MotionRAW__getPosition(u8** a0, M64* dst) {
@@ -1040,6 +1042,7 @@ struct Obj132 {
     u32 pos;
 };
 u32 kn__vrand_range(u32, u32) asm("kn__vrand_range");
+// Switches a texture animation to sequence `s` with a random length from its range.
 /*TARGET 00132720*/
 void kn__TEXAnmWork__setCurrentSequence(Obj132* p, Snd132* s) asm("kn__TEXAnmWork__setCurrentSequence");
 void kn__TEXAnmWork__setCurrentSequence(Obj132* p, Snd132* s) {
@@ -1172,6 +1175,8 @@ void func_00132a60(O* o) { o->b = 0; o->a = 0; }
 // 00132a70 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00132a70 {
 extern "C" u32 kn__TEXAnmWork__getChunkData(...);
+// Returns 1 while a texture animation is running (has data and is busy or has a current
+// sequence).
 /*TARGET 00132a70*/
 u32 kn__TEXAnmWork__isBusy(u32 a0) asm("_Z22kn__TEXAnmWork__isBusyj");
 u32 kn__TEXAnmWork__isBusy(u32 a0) {
@@ -1233,6 +1238,7 @@ s32 kn__TEXAnmWork__isSameTarget(W1575Obj* a, W1575Obj* b) {
 // 00132c68 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00132c68 {
 u32 kn__Chunk__getData(...) asm("kn__Chunk__getData");
+// Returns the chunk data of a texture animation, or 0.
 /*TARGET 00132c68*/
 extern "C" u32 kn__TEXAnmWork__getChunkData(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7);
 u32 kn__TEXAnmWork__getChunkData(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1353,6 +1359,8 @@ namespace n00132d90 {
 typedef struct H6 { u8 pad[6]; u16 x6; u8 pad2[0x14 - 8]; u16 x14; u16 x16; u8 pad3[8]; s32 x20; } H6;
 typedef struct O6 { u8 pad[0x27c]; u16* t; } O6;
 H6* kn__TEXAnmWork__getChunkData(O6*) asm("kn__TEXAnmWork__getChunkData");
+// Returns a pointer to the pixels of frame `i` of a texture animation, or 0 when the
+// chunk is missing or the frame table is not the plain kind.
 /*TARGET 00132d90*/
 u8* kn__TEXAnmWork__getPixelData(O6* o, s32 i) asm("kn__TEXAnmWork__getPixelData");
 u8* kn__TEXAnmWork__getPixelData(O6* o, s32 i) {
@@ -1382,6 +1390,7 @@ namespace n00132e28 {
 u8* kn__TEXAnmWork__getChunkData(void*, u32) asm("kn__TEXAnmWork__getChunkData");
 s32 kn__TEXAnmWork__getSequenceNo(void*, s32, u32) asm("kn__TEXAnmWork__getSequenceNo");
 void kn__TEXAnmWork__setCurrentSequence(void*, u8*) asm("kn__TEXAnmWork__setCurrentSequence");
+// Starts a texture animation: finds its default sequence and makes it the current one.
 /*TARGET 00132e28*/
 void kn__TEXAnmWork__set(u8* a, u32 b) asm("kn__TEXAnmWork__set");
 void kn__TEXAnmWork__set(u8* a, u32 b)
@@ -1488,6 +1497,8 @@ s32 kn__TEXAnmWork__getActiveTEXAnmWork_2(void* a, u32* tab, u32, u32 n, u32 x) 
 namespace n00133158 {
 u32 kn__AnimationWork__ctor(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23kn__AnimationWork__ctorjjjjjjjj");
 extern u8 kn_uv_scroll_work_vtable asm("kn_uv_scroll_work_vtable");
+// UV scroll animation base constructor: builds the base animation work and sets its
+// vtable.
 /*TARGET 00133158*/
 u32 kn__UVScrollWork__ctor_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z27kn__UVScrollWork__ctor_basejjjjjjjj");
 u32 kn__UVScrollWork__ctor_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1507,6 +1518,7 @@ u32 kn__UVScrollWork__ctor_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 namespace n00133198 {
 u32 kn__AnimationWork__ctor(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23kn__AnimationWork__ctorjjjjjjjj");
 extern u8 kn_uv_scroll_work_vtable asm("kn_uv_scroll_work_vtable");
+// UV scroll animation constructor: builds the base animation work and sets its vtable.
 /*TARGET 00133198*/
 u32 kn__UVScrollWork__ctor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22kn__UVScrollWork__ctorjjjjjjjj");
 u32 kn__UVScrollWork__ctor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1774,6 +1786,7 @@ void kn__Vif1PacketBuffer__releasePacketBuffer(u32 vif1PacketBufferArg, u32 a1, 
 namespace n00133658 {
 // set_vtbl_347c00
 u32 vif1_packet_buffer_get_current(u32, u32, u32, u32) asm("_Z30vif1_packet_buffer_get_currentjjjj");
+// Returns 1 when a VIF1 packet buffer has nothing written since its start.
 /*TARGET 00133658*/
 u32 kn__Vif1PacketBuffer__isEmpty(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z29kn__Vif1PacketBuffer__isEmptyjjjj");
 u32 kn__Vif1PacketBuffer__isEmpty(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2096,6 +2109,8 @@ struct W1784O2 {
 };
 void forward_sub24_to_1337f0(W1784O2*, s32, u32) asm("forward_sub24_to_1337f0");
 void kn__Vif1PacketBuffer__openGsRegisterPacket(W1784O2* o, u32, u32, u32) asm("_Z42kn__Vif1PacketBuffer__openGsRegisterPacketjjjj");
+// Opens a GS register packet in the VIF1 packet buffer (if none is open): writes a
+// DIRECT tag and a GIF tag with one A+D register per loop.
 /*TARGET 00133a18*/
 void kn__Vif1PacketBuffer__openGsRegisterPacket(W1784O2* o, u32, u32, u32) asm("_Z42kn__Vif1PacketBuffer__openGsRegisterPacketjjjj");
 void kn__Vif1PacketBuffer__openGsRegisterPacket(W1784O2* o, u32, u32, u32) {
@@ -2228,6 +2243,8 @@ u32 forward_sub24_to_133938(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00133c18 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n00133c18 {
 u32 dmatag_add_next(u32, u32, u32, u32) asm("_Z15dmatag_add_nextjjjj");
+// Adds a DMA "next" tag to a VIF1 packet buffer while skipping over `n` quadwords of
+// data already in place.
 /*TARGET 00133c18*/
 u32 kn__Vif1PacketBuffer__addNextPacketSkip(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z39kn__Vif1PacketBuffer__addNextPacketSkipjjjj");
 u32 kn__Vif1PacketBuffer__addNextPacketSkip(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2269,6 +2286,8 @@ u32 kn__Vif1PacketBuffer__addRefPacket(u32 a0, u32 a1, u32 a2, u32 a3) {
 // The end is summed in each branch (the tails are cross-jumped after reload) and `top` is updated in place.
 namespace n00133c90 {
 struct Q { u8 dbl; u8 pad[7]; u32 base0; u32 base1; u32 size; u32 used; u32 min; };
+// Takes `n` bytes (rounded to 16) from the top of a packet buffer; returns 0 when it
+// would go below the limit.
 u32 func_00133c90(Q* o, u32 n) asm("func_00133c90");
 u32 func_00133c90(Q* o, u32 n) {
     u32 top;

@@ -124,6 +124,7 @@ void* cam_sxfs(u32, u32) asm("_ZN2dk6Camera20singleCrossFadeStartEf");
 
 // 153f08
 namespace src1 {
+// Creates a HUD layout object (image freeze and layout parts) and loads its layout.
 void* cam_sxfs(u32, u32) asm("_ZN2dk6Camera20singleCrossFadeStartEf");
 void* cam_sxfs(u32 a0, u32 a1) {
     u8* p = (u8*)menu_alloc_caller(164);
@@ -181,6 +182,8 @@ void func_00139598(u8*) asm("func_00139598");
 
 // 153fa0
 namespace src2 {
+// Creates a face picture sprite on the HUD, falling back to an empty sprite when the
+// image is missing.
 void dk__FACE__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e) asm("dk__FACE__create");
 void dk__FACE__create(u8* p, u32 a, u32 b, u32 c, u32 d, u32 e)
 {
@@ -222,6 +225,8 @@ s32 YI__IMAGE__GetClutSize(u32) asm("YI__IMAGE__GetClutSize");
 
 // 154100
 namespace src3 {
+// Works out the image buffer addresses (two banks) for a face picture from its image
+// count and texture size.
 void dk_face_calc_image_buffer_addrs(u8* p, s32* a, s32* b) asm("dk_face_calc_image_buffer_addrs");
 void dk_face_calc_image_buffer_addrs(u8* p, s32* a, s32* b) {
     *a = 0;
@@ -421,6 +426,7 @@ u32 dk__GAUGE_ENEMY__setHP(u32 gaugeEnemy, u32 hpArg, u32 maxHp) {
 
 // 1544b0
 namespace src2 {
+// Resets the visibility of every enemy gauge bar (16 gauges) and shows the ones in use.
 void gauge_enemy_reset_bar_visibility(u8* p) asm("gauge_enemy_reset_bar_visibility");
 void gauge_enemy_reset_bar_visibility(u8* p)
 {
@@ -654,6 +660,8 @@ void dk__GAUGE_ENEMY__initBars(DkGaugeEnemy* p)
 
 // 154a88
 namespace src0 {
+// Enemy HP gauge update: updates the info base and its sprite position while the gauge
+// is shown.
 void dk__GAUGE_ENEMY__update(u32 a0) asm("dk__GAUGE_ENEMY__update");
 void dk__GAUGE_ENEMY__update(u32 gaugeEnemy) {
     u32 s0 = gaugeEnemy;
@@ -836,6 +844,8 @@ extern f32 D_0034a838 asm("D_0034a838");
 
 // 154de8
 namespace src18 {
+// Sets the MP ring of a party member's gauge to fraction `t`, switching its sprite set
+// below the threshold.
 void gauge_friend_set_mp_ring(u8* p, f32 t) asm("gauge_friend_set_mp_ring");
 void gauge_friend_set_mp_ring(u8* p, f32 t) {
     s32 w, h, x, y;
@@ -1551,6 +1561,8 @@ extern u8 D_0034a878 asm("D_0034a878");
 
 // 155d58
 namespace src31 {
+// Returns a word from the player gauge's table, indexed by face type and slot (three per
+// type).
 u32 table_word_indexed_by_3(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("table_word_indexed_by_3");
 u32 table_word_indexed_by_3(u32 gaugePlayerArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // table_word_indexed_by_3
     u32 gaugePlayer = gaugePlayerArg, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
@@ -1699,6 +1711,8 @@ s32 dk__GAUGE_PLAYER__getDriveLoopSqNum(u8* p) {
 
 // 155fc0
 namespace src10 {
+// Returns the HUD panel sequence number for Sora's current drive form (Valor, Wisdom or
+// default).
 s32 gauge_player_get_panel_sq_num(u8* p) asm("gauge_player_get_panel_sq_num");
 s32 gauge_player_get_panel_sq_num(u8* p) {
     DkGaugeOwner* o = ((DkGaugePlayer*)p)->owner;
@@ -1715,6 +1729,8 @@ s32 gauge_player_get_panel_sq_num(u8* p) {
 
 // 156010
 namespace src6 {
+// Returns 1 when the player gauge owner's status sheet is in drive mode 0 (no drive
+// form).
 u32 gauge_player_sheet_mode_is_zero(u32 a0) asm("gauge_player_sheet_mode_is_zero");
 u32 gauge_player_sheet_mode_is_zero(u32 gaugePlayer) {
     u32 gaugeOwner = (u32)((DkGaugePlayer*)gaugePlayer)->owner;
@@ -1939,6 +1955,8 @@ u32 gauge_player_create_overlay_sprite(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 156540
 namespace src0 {
+// Shows the Drive gauge overlay sprite on the player gauge, restarting its animation,
+// and returns the current drive-in sequence number.
 u32 gauge_player_show_overlay_sprite(u32 a0) asm("gauge_player_show_overlay_sprite");
 u32 gauge_player_show_overlay_sprite(u32 a0) {
     u32 s0 = a0;
@@ -2619,6 +2637,7 @@ void sound_se_alert_play_on(void) asm("sound_se_alert_play_on");
 
 // 1574f8
 namespace src42 {
+// Plays the HP damage animation on the player gauge, with sequences picked by face type.
 void dk__GAUGE_PLAYER__setDamage(u32 a, u32 b, u32, u32) asm("_Z27dk__GAUGE_PLAYER__setDamagejjjj");
 void dk__GAUGE_PLAYER__setDamage(u32 a, u32 b, u32, u32) {
     u32 o;

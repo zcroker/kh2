@@ -382,6 +382,8 @@ void select_set_flag(void*, s32) asm("dk_sprite_set_parent");
 s32 YS__ACT__can_control(void*) asm("YS__ACT__can_control");
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 
+// Enemy pre-update: counts down its timer while it can be controlled, then runs the
+// battle object pre-update.
 void YS__ENEMY___OVR_pre_exec(u8* p)
 {
     if (YS__ACT__can_control(((YsEnemy*)p)->act) && !(((YsEnemy*)p)->act_flags & 4)) {

@@ -204,6 +204,7 @@ void dk__RadarMap__ctor(void*) asm("dk__RadarMap__ctor");
 void* mapfile_get_radar_data(void*, s32) asm("mapfile_get_radar_data");
 void dk__Radar__init(void*, void*) asm("dk__Radar__init");
 void dk_radar_create(void* p) asm("_Z15dk_radar_createv");
+// Creates the radar (mini map) object and loads the radar data of the current map.
 void dk_radar_create(void* p) asm("_Z15dk_radar_createv");
 void dk_radar_create(void* p) {
     Alloc1* a = dk_obj2d_heap->alloc;
@@ -267,6 +268,7 @@ namespace n0015c228 {
 extern s32 D_0034af20 asm("D_0034af20");
 extern u32 D_0034af24 asm("D_0034af24");
 extern u64 D_0034af30 asm("D_0034af30");
+// Sets up the object entry table from loaded data (104-byte entries), or clears it.
 void dk__ObjEntry__setup(s32* p) asm("dk__ObjEntry__setup");
 void dk__ObjEntry__setup(s32* p)
 {
@@ -435,6 +437,8 @@ using namespace nfog;
 void set_global_rgba(s32, s32, s32, s32) asm("set_global_rgba");
 void mapcolor_apply_clear_color(void) asm("mapcolor_apply_clear_color");
 void dk__MapColor__setOnColorTable(s32, s32, s32, s32, s32) asm("dk__MapColor__setOnColorTable");
+// Resets the map colors: black clear color, neutral light color table and the default
+// fog range.
 void dk__MapColor__init(void) asm("dk__MapColor__init");
 void dk__MapColor__init(void) {
     s32 i;

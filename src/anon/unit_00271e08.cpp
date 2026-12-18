@@ -364,6 +364,8 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 u32 func_002570a0(s32) asm("func_002570a0");
 s32 Tz__CmCustom__CurPos2CustomType(u32) asm("Tz__CmCustom__CurPos2CustomType");
+// Returns 1 when the customize menu sprite shows the animation expected for the current
+// mode.
 /*TARGET 00272538*/
 s32 cmcustom_sel_anim_matches(void) asm("cmcustom_sel_anim_matches");
 s32 cmcustom_sel_anim_matches(void) {
@@ -1053,6 +1055,8 @@ typedef struct Q
   u8 pad[8];
   s16 a[8];
 } Q;
+// Customize menu: applies the selected item as the shortcut/custom command of the party
+// member.
 /*TARGET 00273678*/
 void Tz__CmCustom__ChangeCustomInfo(void) asm("Tz__CmCustom__ChangeCustomInfo");
 void Tz__CmCustom__ChangeCustomInfo(void)

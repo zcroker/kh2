@@ -248,6 +248,8 @@ void f_win_open_a(Win*, u32) asm("YS__WINDOW_CHECK__WINDOW_CHECK");
 void f_win_open_b(Win*, u32) asm("YS__WINDOW_TALK__ctor_dup");
 static inline bool w_IsOpen(Win* w) { return w->state != 3; }
 
+// Libretto test callback: on an open message, opens a message window, waits until it
+// closes or the wait ends, then closes it.
 s32 YS__TEST_LIBRETTO__Callback(WinMsg* m, WinTask* t) asm("YS__TEST_LIBRETTO__Callback");
 s32 YS__TEST_LIBRETTO__Callback(WinMsg* m, WinTask* t) {
     u32 task = t->task;

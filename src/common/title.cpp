@@ -78,6 +78,8 @@ u32 TASK_MANAGER__create_thread(u32, s32, s32, void*, u32);
 
 namespace TITLE {
 
+// Title screen setup task: clears the screen, locks the pad, gives the title overlay 4
+// MB and loads ovl_title.x.
 void Setup(TASK* t) {
     zero_global_byte();
     dbuf_set_clear_color(0, 0, 0);

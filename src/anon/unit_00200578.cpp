@@ -309,6 +309,8 @@ extern f32 ppp_part_rot[3] asm("ppp_part_rot");
 extern f32 D_00354bc0[3] asm("D_00354bc0");
 struct U5_Rot { u8 pad[48]; f32 f48, f52, f56; };
 void pppGetRotMatrixXYZ(U5_Rot*, s32*) asm("pppGetRotMatrixXYZ");
+// Particle matrix: converts the part's world X/Y/Z rotation to fixed point angles and
+// builds its matrix.
 /*TARGET 00200b78*/
 void pppRyjMatrixWorldXYZCon(u8* base, U5_PartRef* r) asm("pppRyjMatrixWorldXYZCon");
 void pppRyjMatrixWorldXYZCon(u8* base, U5_PartRef* r) {
@@ -380,6 +382,8 @@ struct V3_81 { f32 x, y, z; };
 extern V3_81 ppp_part_rot asm("ppp_part_rot");
 extern V3_81 D_00354bc0 asm("D_00354bc0");
 void ppp_rot_matrix_xzy(u8*, s32*) asm("ppp_rot_matrix_xzy");
+// Particle matrix: converts the part's world rotation to fixed point angles and builds
+// its matrix in X-Z-Y order.
 /*TARGET 00200da8*/
 void pppRyjMatrixWorldXZYCon(u8* o, Tbl200* t) asm("pppRyjMatrixWorldXZYCon");
 void pppRyjMatrixWorldXZYCon(u8* o, Tbl200* t) {
@@ -583,6 +587,8 @@ struct V3 { f32 x, y, z; };
 extern V3 ppp_part_rot asm("ppp_part_rot");
 extern V3 D_00354bc0 asm("D_00354bc0");
 void ppp_rot_matrix_yzx(void*, s32*) asm("ppp_rot_matrix_yzx");
+// Particle matrix: converts the part's world rotation to fixed point angles and builds
+// its matrix in Z-X-Y order.
 /*TARGET 00201438*/
 void pppRyjMatrixWorldZXYCon(u8* a, u8* c) asm("pppRyjMatrixWorldZXYCon");
 void pppRyjMatrixWorldZXYCon(u8* a, u8* c) {
@@ -722,6 +728,8 @@ void sceVu0InversMatrix(void*, void*) asm("sceVu0InversMatrix");
 static inline void ScaleRow(void* row, f32 s) {
     asm volatile("qmtc2 %1, $vf9\n\tlqc2 $vf10, 0(%0)\n\tvmulx.xyz $vf10, $vf10, $vf9x\n\tsqc2 $vf10, 0(%0)" : : "r"(row), "r"(s) : "memory");
 }
+// Particle matrix without rotation: builds a camera-facing (billboard) matrix scaled and
+// placed from the part's work data.
 /*TARGET 00201898*/
 void pppRyjMatrixNoRot(u8* o, u32 a1, u8* x) asm("pppRyjMatrixNoRot");
 void pppRyjMatrixNoRot(u8* o, u32 a1, u8* x) {

@@ -129,6 +129,7 @@ extern "C" {
 // 0x1024b0: builds the task manager (288 bytes) from the allocator.
 extern u8 D_0032b950[];
 struct Allocator { void* (**vt)(Allocator*, u32, void*); };
+// Allocates and sets up an empty task manager.
 u32* TASK_MANAGER__allocTask(Allocator* a) {
     TASK_MANAGER* p = (TASK_MANAGER*)a->vt[0](a, 288, __builtin_return_address(0));
     p->allocator = (u32)a;
@@ -264,6 +265,8 @@ void* create_task(void* self, int a, int b, void* fn) {
 // 0x102818: creates a coroutine task with its own stack of `size` bytes.
 u8* func_00102788(void*, u32, u32, u32);
 typedef u8* (*AllocFn)(void*, u32, void*);
+// Creates a task that runs as its own coroutine thread, allocating its stack together
+// with the task.
 u8* TASK_MANAGER__create_thread(void** heap, u32 flags, u32 priority, u32 fn, u32 size) {
     TASK_CO* blk = (TASK_CO*)(*(AllocFn*)*heap)(heap, size + 256, __builtin_return_address(0));
     TASK* task = (TASK*)func_00102788(heap, flags, priority, fn);

@@ -73,6 +73,8 @@ u32 func_001cc008(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
+// Prize manager constructor for the Caribbean world (CA): builds the base prize manager
+// and registers its instance.
 u32 YS__PRIZE_CA__PRIZE_CA(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (256));

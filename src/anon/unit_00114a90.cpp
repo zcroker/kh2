@@ -276,6 +276,8 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_003467f0 asm("D_003467f0");
 extern u8 kn_mulan_vtable asm("kn_mulan_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Guest ally AI constructor (another world): builds the base friend personality and sets
+// its action tables.
 /*TARGET 00114d48*/
 u32 func_00114d00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00114d00");
 u32 func_00114d00(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1094,6 +1096,8 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00347400 asm("D_00347400");
 extern u8 kn_riku_vtable asm("kn_riku_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Guest ally AI constructor: builds the base friend personality and sets this ally's
+// action tables.
 /*TARGET 00115738*/
 u32 func_001156f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_001156f0");
 u32 func_001156f0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

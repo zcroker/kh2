@@ -130,6 +130,7 @@ u32 rgba_scale_alpha(C23 c, f32 s) {
 
 // 00233920 (was gap)
 namespace n00233920 {
+// Blends two RGBA colors byte by byte at fraction `t`.
 u32 func_00233920(u32 a, u32 b, f32 t) asm("func_00233920");
 u32 func_00233920(u32 a, u32 b, f32 t) {
     u32 r;
@@ -688,6 +689,8 @@ struct Ev234 { s32 type; s32 seq; u32 a, b, c, d, e, f; };
 extern Ev234 yi_mcard_queue[64] asm("yi_mcard_queue");
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
+// Queues a memory card read request in the 64-entry request ring and returns its serial
+// number.
 /*TARGET 00234400*/
 s32 YI__MCARD__queue_read(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("YI__MCARD__queue_read");
 s32 YI__MCARD__queue_read(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
@@ -767,6 +770,8 @@ struct REnt234520 { u32 type, id, a, b, c, d; u32 pad[2]; };
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern u32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern REnt234520 yi_mcard_queue[] asm("yi_mcard_queue");
+// Queues a memory card request of type 13 in the request ring and returns its serial
+// number.
 u32 func_00234520(u32 a) asm("func_00234520");
 u32 func_00234520(u32 a) {
     s32 i = yi_mcard_queue_head;

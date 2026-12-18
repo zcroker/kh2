@@ -195,6 +195,8 @@ void sa__mu060Task(u8* p) {
     if (*(f32*)&((TASK*)p)->arg_f < z) TASK__kill(p);
 }
 
+// Runs a tagged event action: signals, the musical result, or starts the musical tasks
+// used by the Atlantica scenes.
 void sa__EVENT__callTag(s32 a) {
     switch (a) {
     case 101: YS__SIGNAL__Call(135, 0); break;
@@ -208,6 +210,7 @@ void sa__EVENT__callTag(s32 a) {
     }
 }
 
+// Event command: opens the treasure info window for an event (skipped in jump mode).
 void func_0022c998(u8* cmd) {
     EvCmdUH* c = (EvCmdUH*)cmd;
     if (sa__EVENT__checkStart(c->start) != 0) {
@@ -249,6 +252,8 @@ void sa__EVENT__light_ctrl(void) {
 void sa__EVENT__vibTask(u8* a0);
 void sa__EVENT__vibTaskFinalizer(u8* a0);
 
+// Event command: starts a controller vibration task with the command's data (skipped in
+// jump mode).
 void sa__EVENT__set_bin_vib_data(u8* p) {
     EvCmdH* c = (EvCmdH*)p;
     if (sa__EVENT__checkStart(c->start)) return;
@@ -261,6 +266,8 @@ void sa__EVENT__set_bin_vib_data(u8* p) {
     YI__VIBRATION__Create(c->data_8);
 }
 
+// Event vibration task: waits until the controller vibration ends, then releases its
+// object and kills itself.
 void sa__EVENT__vibTask(u8* task) {
     TASK* t = (TASK*)task;
     EvVObj* p = t->work_obj;
@@ -312,6 +319,7 @@ void sa__EVENT__set_bin_seq_blur(u8* o) {
     dk__Blur__setEnable(a);
 }
 
+// Event command: pauses or resumes objects.
 void sa__EVENT__set_bin_seq_obj_pause(u8* cmd) {
     EvCmdB* c = (EvCmdB*)cmd;
     if (sa__EVENT__checkStart(c->start) != 0) {
@@ -324,6 +332,7 @@ void sa__EVENT__set_bin_seq_obj_pause(u8* cmd) {
     }
 }
 
+// Event command: turns the glow effect on or off.
 void sa__EVENT__set_bin_seq_glow(u8* cmd) {
     EvCmdB* c = (EvCmdB*)cmd;
     if (sa__EVENT__checkStart(c->start) != 0) {
@@ -336,6 +345,7 @@ void sa__EVENT__set_bin_seq_glow(u8* cmd) {
     }
 }
 
+// Event command: starts or stops the focus (screen blur) effect of an event.
 void sa__EVENT__set_bin_seq_focus(S4* p) {
     int new_var;
     if (sa__EVENT__checkStart(p->h) == 0) {
@@ -440,6 +450,7 @@ void sa__EVENT__set_bin_fog(u8* p) {
     dk__MapColor__setFog(fog_color, c->u.b[0], c->u.b[1], c->u.b[2], c->field_6, c->field_7);
 }
 
+// Event command: hides or shows the map sky.
 void sa__EVENT__set_bin_sky_off(u8* cmd) {
     EvCmdH* c = (EvCmdH*)cmd;
     if (sa__EVENT__checkStart(c->start) != 0) {
@@ -452,6 +463,7 @@ void sa__EVENT__set_bin_sky_off(u8* cmd) {
     }
 }
 
+// Event command: hides or shows the field objects of group 2000.
 void sa__EVENT__set_bin_hide_fobj(u8* cmd) {
     EvCmdH* c = (EvCmdH*)cmd;
     if (sa__EVENT__checkStart(c->start) != 0) {

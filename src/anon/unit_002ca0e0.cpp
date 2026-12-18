@@ -225,6 +225,8 @@ namespace n002ca3d0 {
 extern u8 D_00375818 asm("D_00375818");
 
 
+// Gummi landing menu: returns a value from its fixed table for the current entry and
+// column `a1`.
 u32 func_002ca3d0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_002ca3d0");
 u32 func_002ca3d0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r14, r15;

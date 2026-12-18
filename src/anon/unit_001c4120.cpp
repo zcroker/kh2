@@ -16,6 +16,8 @@
 namespace n001c40e0 {
 extern u8 ys_largezako_vtable asm("ys_largezako_vtable");
 u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YS__ZAKO__ZAKO_basejjjj");
+// Large enemy constructor (second copy): builds the common enemy base and sets the large
+// enemy vtable.
 u32 func_001c40e0(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001c40e0");
 u32 func_001c40e0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -34,6 +36,7 @@ u32 func_001c40e0(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c4120 {
 extern u8 ys_largezako_vtable asm("ys_largezako_vtable");
 u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YS__ZAKO__ZAKO_basejjjj");
+// Large enemy constructor: builds the common enemy base and sets the large enemy vtable.
 u32 YS__LARGEZAKO__LARGEZAKO(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24YS__LARGEZAKO__LARGEZAKOjjjj");
 u32 YS__LARGEZAKO__LARGEZAKO(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;

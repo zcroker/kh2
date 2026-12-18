@@ -321,6 +321,8 @@ static inline f32 VDot(V4* a, V4* b)
 }
 struct B32 { f32 a, y, c; u32 d; V4 pos; };
 f32 fabsf(f32) asm("fabsf");
+// Cylinder overlap test between two collision shapes: fails when the height gap is too
+// big, else compares horizontal distance with the summed radii.
 s32 collision_cylinder_hit(B32* a, B32* b) asm("collision_cylinder_hit");
 s32 collision_cylinder_hit(B32* a, B32* b)
 {

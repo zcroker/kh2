@@ -73,6 +73,8 @@ s32 sifcmd_set_dma(void*, s32) asm("sifcmd_set_dma");
 void sceSifLoadModuleBuffer(void*, u32, u32) asm("sceSifLoadModuleBuffer");
 void sceSifFreeSysMemory(void*) asm("sceSifFreeSysMemory");
 struct DmaT { u32 src; void* dst; u32 size; u32 attr; };
+// Loads an IOP module from an EE memory buffer: copies it to IOP memory by DMA, loads
+// it, then frees the copy.
 void func_001672c8(u32 src, s32 n, u32 a, u32 b) asm("func_001672c8");
 void func_001672c8(u32 src, s32 n, u32 a, u32 b) {
     u32 size = n << 4;
@@ -215,6 +217,7 @@ void pad_set_repeat_timing(f32 x, f32 y, f32 z) {
 
 // 00167658 (src/anon/batch_w28.cpp)
 namespace p7 {
+// Clears a pad: masks its button words, zeroes its stick values and counters.
 void YS__PAD__clear(u32, u64, u32, u32) asm("_Z14YS__PAD__clearjjjj");
 void YS__PAD__clear(u32 a, u64 m, u32, u32) {
     u64* p = (u64*)a;
@@ -804,6 +807,7 @@ extern u32 D_0034d788[] asm("D_0034d788");
 extern u32 D_0034d7ac asm("D_0034d7ac");
 extern u8 pad_ports_logical[] asm("pad_ports_logical");
 extern s32 D_004f5250 asm("D_004f5250");
+// Switches the pad button map to layout `idx` and clears both logical pads.
 void pad_set_button_map(s32 idx) {
     D_0034d7ac = D_0034d788[idx];
     u8* p = pad_ports_logical;

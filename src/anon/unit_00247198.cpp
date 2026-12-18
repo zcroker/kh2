@@ -372,6 +372,7 @@ s32 heco_nth_enabled_index(s32) asm("heco_nth_enabled_index");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_00246840(void) asm("func_00246840");
 void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
+// Removes the "new" mark of the selected entry once it has been seen (HECO menu).
 /*TARGET 00247c20*/
 void heco_mark_current_seen(void) asm("heco_mark_current_seen");
 void heco_mark_current_seen(void) {

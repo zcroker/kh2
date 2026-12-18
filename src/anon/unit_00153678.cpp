@@ -318,6 +318,8 @@ void YI__LAYOUT__LAYOUT(u8*) asm("YI__LAYOUT__LAYOUT");
 void func_00153cc8(u8*, u32, s32, u32, s32) asm("func_00153cc8");
 s32 func_0013a9d0(void) asm("func_0013a9d0");
 void yi_image_freeze_clut_gray_all(u8*, f32) asm("yi_image_freeze_clut_gray_all");
+// Creates a menu layout object: allocates it, builds its image freeze and layout parts,
+// loads the layout and greys it out when the menu is disabled.
 /*TARGET 00153d70*/
 u8* dk__Layout__create(u32 a, u32 b) asm("dk__Layout__create");
 u8* dk__Layout__create(u32 a, u32 b)

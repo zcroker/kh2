@@ -676,6 +676,7 @@ void dk__Ft4Base__calcXYZ(Obj13eeb8*) asm("dk__Ft4Base__calcXYZ");
 void qwbuf_alloc(Pkt13eeb8*, s32) asm("qwbuf_alloc");
 void gif_packet_close(Pkt13eeb8*) asm("gif_packet_close");
 void cache_buff_handle_release(Pkt13eeb8*) asm("cache_buff_handle_release");
+// Draws a 2D flat colored quad: fills its color and screen points and sends the packet.
 void dk__Ft4__drawPacket(Obj13eeb8* o) asm("dk__Ft4__drawPacket");
 void dk__Ft4__drawPacket(Obj13eeb8* o) {
     o->t.tag = (u64)o->c[0] | ((u64)o->c[1] << 8) | ((u64)o->c[2] << 16) | ((u64)o->c[3] << 24) | ((u64)1 << 32);

@@ -110,6 +110,7 @@ u8* effect_start_pax_lookup(u32 pax, u32 effect_no, u32 e, u32 c, u32 d, u32 f) 
 
 namespace YS {
 
+// Effect manager update: forgets finished effects in the four deferred-kill slots.
 void EFFECT::Exec(void) {
     void** p = s_dead.e;
     s32 i = 3;

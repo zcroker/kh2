@@ -889,6 +889,8 @@ u32 YS__PRIZEOBJ__VTABLE_PRIZE_PO__check_get(Arg* a0) {
 namespace n001cbb18 {
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 ys_prize_po_vtable asm("ys_prize_po_vtable");
+// Prize manager base constructor for the 100 Acre Wood minigames: builds the base prize
+// manager and registers its instance.
 u32 YS__PRIZE_PO__PRIZE_PO_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YS__PRIZE_PO__PRIZE_PO_basejjjj");
 u32 YS__PRIZE_PO__PRIZE_PO_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -907,6 +909,8 @@ u32 YS__PRIZE_PO__PRIZE_PO_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001cbb58 {
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 ys_prize_po_vtable asm("ys_prize_po_vtable");
+// Prize manager constructor for the 100 Acre Wood minigames: builds the base prize
+// manager and registers its instance.
 u32 YS__PRIZE_PO__PRIZE_PO(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__PRIZE_PO__PRIZE_POjjjj");
 u32 YS__PRIZE_PO__PRIZE_PO(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -1084,6 +1088,8 @@ extern void* ys_prize_po_instance asm("ys_prize_po_instance");
 extern u8 D_0036e180[] asm("D_0036e180");
 u8* YS__PRIZE_PO__appear(void*, void*, void*, u32) asm("YS__PRIZE_PO__appear");
 void func_001cba90(void) asm("func_001cba90");
+// 100 Acre Wood minigame: makes prize `i` appear for minigame po_08 with its own phase
+// function.
 u8* YS__PRIZE_PO__AppearForPO08(void* a, s32 i) asm("YS__PRIZE_PO__AppearForPO08");
 u8* YS__PRIZE_PO__AppearForPO08(void* a, s32 i) {
     u8* r = 0;
@@ -1109,6 +1115,7 @@ void unit_001ca8e0__static_init_destruct(u32 a0, u32 a1) {
 
 // ---- 001cbf50 from src/anon/batch_w62.cpp
 namespace n001cbf50 {
+// Wraps an angle into the range -pi to pi.
 f32 float_bucket_index_c(f32 a) asm("float_bucket_index_c");
 f32 float_bucket_index_c(f32 a) {                         
     if (0.0f < a) {

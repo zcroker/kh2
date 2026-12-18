@@ -603,6 +603,7 @@ V58e* YS__ATTACK_MAGIC__get_reflect_vector(V58e* r, O58e* o) {
 
 // 001a4d40 (from anon/tiny_auto80_queue.cpp)
 namespace n001a4d40 {
+// Sets the reaction command of a magic attack and its target and parameters.
 void YS__ATTACK_MAGIC__set_reaction_command(f32 a0, f32 a1, u32 a2, u32 command, u32 a4) asm("YS__ATTACK_MAGIC__set_reaction_command");
 void YS__ATTACK_MAGIC__set_reaction_command(f32 a0, f32 a1, u32 a2, u32 command, u32 a4) {
     YsAttackMagic* m = (YsAttackMagic*)a2;

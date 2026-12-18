@@ -33,6 +33,8 @@ namespace n00321728 {
 
 // 00321728: cache lookup; on miss reuse the entry with the lowest age
 struct E4 { u8 a; u8 age; u16 key; };
+// Finds the entry with matching (a, key) in a 128-entry cache table; if none, reuses the
+// oldest entry for it and resets its age.
 /*TARGET 00321728*/
 E4* table_find_or_add(E4* e, u32 a, u32 k) asm("table_find_or_add");
 E4* table_find_or_add(E4* e, u32 a, u32 k)
@@ -553,6 +555,7 @@ namespace n00321da8 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// Atlantica musical clear sprite destructor: tears down its sprite sequence.
 /*TARGET 00321da8*/
 u32 sa__MUSICAL_CLEAR__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23sa__MUSICAL_CLEAR__dtorjjjj");
 u32 sa__MUSICAL_CLEAR__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1221,6 +1224,7 @@ namespace n003228c8 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// Atlantica musical target destructor: tears down its sprite sequence.
 /*TARGET 003228c8*/
 u32 sa__MUSICAL_TARGET__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z24sa__MUSICAL_TARGET__dtorjjjj");
 u32 sa__MUSICAL_TARGET__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1701,6 +1705,7 @@ struct W2417_Big {
     u8 gap[1344];
     W2417_T p;
 };
+// Atlantica musical score constructor: builds all of its sprite parts in place.
 /*TARGET 00323110*/
 void sa__MUSICAL_SCORE2__init(W2417_Big* p) asm("sa__MUSICAL_SCORE2__init");
 void sa__MUSICAL_SCORE2__init(W2417_Big* p)

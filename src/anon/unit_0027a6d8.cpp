@@ -94,6 +94,7 @@ s32 func_0028acb8(u32) asm("func_0028acb8");
 void func_0028aa40(u32) asm("func_0028aa40");
 extern u32 camp_menu_scroll_bar asm("camp_menu_scroll_bar");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
+// Abilities menu: fades out its list, sub window and scroll bar.
 /*TARGET 0027a7e0*/
 void cmability_fade_out_list(u8 a) asm("cmability_fade_out_list");
 void cmability_fade_out_list(u8 a) {
@@ -382,6 +383,7 @@ s32 cmability_count_type_bits(void) {
 // 0027ae78 (was src/anon/batch_w49.cpp)
 namespace n0027ae78 {
 extern s16* cm_ability_work asm("cm_ability_work");
+// Returns the index of the `n`-th set bit of the ability type mask (skipping type 6).
 /*TARGET 0027ae78*/
 s32 cmability_nth_type_bit(s32 n) asm("cmability_nth_type_bit");
 s32 cmability_nth_type_bit(s32 n) {

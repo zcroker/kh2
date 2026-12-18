@@ -15,6 +15,7 @@ PPP1FB_CHECK(PppSVec3, z, 0x4);
 // 001f5978 (gap, written for the unit)
 namespace n001f5978 {
 struct S { u64 a, b, c, d; s32 e, f, g, h; };
+// Particle program setup: clears its work data.
 void func_001f5978(PppPObj* self, PppCmd* t) asm("func_001f5978");
 void func_001f5978(PppPObj* self, PppCmd* t) {
     S* s = (S*)(self->work + *t->offs);
@@ -292,6 +293,8 @@ struct BornRnd3In {
 PPP1FB_CHECK(BornRnd3In, rand_mask, 0x7);
 PPP1FB_CHECK(BornRnd3In, field_c, 0xc);
 PPP1FB_CHECK(BornRnd3In, field_14, 0x14);
+// Particle program: emits a new particle with random chance from the part's settings
+// unless effects are stopped.
 void pppKeBornRnd3(u8* p, u8* e, PppCmd* c) asm("pppKeBornRnd3");
 void pppKeBornRnd3(u8* p, u8* e, PppCmd* c) {
     if (D_01d9eab4) return;

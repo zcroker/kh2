@@ -119,6 +119,7 @@ u32 func_0018ac80(u32 npc, u32 flag, u32 a2, u32 a3) {
 // ---- 0018aca8 from src/anon/tiny_auto80_solver.cpp
 namespace n0018aca8 {
 void YS__NPC__set_option_flag(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z24YS__NPC__set_option_flagjjjjjjjj");
+// Sets NPC option flag `flag` in its flag words.
 void YS__NPC__set_option_flag(u32 flag_word, u32 flag, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z24YS__NPC__set_option_flagjjjjjjjj");
 void YS__NPC__set_option_flag(u32 flag_word, u32 flag, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 word_offset = flag >> 5;
@@ -390,6 +391,8 @@ V4* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
 void func_0016aef0(void*, V4*) asm("func_0016aef0");
 s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
+// Before an NPC talks: turns it toward the speaker unless it is fixed, and plays its
+// talk motion for one entry type.
 void YS__NPC__before_talk(YsNpc* npc, V4* v, f32 x) asm("YS__NPC__before_talk");
 void YS__NPC__before_talk(YsNpc* npc, V4* v, f32 x)
 {
@@ -883,6 +886,8 @@ struct QV_b0a8 {
     QV_b0a8(const QV_b0a8& o) { QCOPY_b0a8(this, &o); }
 } __attribute__((aligned(16)));
 QV_bfa0* YS__OBJ__get_pos(void*) asm("YS__OBJ__get_pos");
+// Sets an NPC's sidestep target: a point to the side of the line to the other object, at
+// distance `dist`.
 void npc_set_sidestep_dir(Act_bfa0* a, void* b, f32 dist) asm("npc_set_sidestep_dir");
 void npc_set_sidestep_dir(Act_bfa0* a, void* b, f32 dist) {
   QV_bfa0 d = *YS__OBJ__get_pos(a) - *YS__OBJ__get_pos(b);                          
@@ -1104,6 +1109,7 @@ s32 npc_rtn_action_motion_reached(YsNpcRtnAction* rtn_action) {
 
 // ---- 0018c528 from src/anon/batch_w1744.cpp
 namespace n0018c528 {
+// Converts an NPC routine action parameter type to the motion id it plays.
 s32 YS__NPC__RTN_ACTION__param_type_to_motion_id(u32 param_type) asm("YS__NPC__RTN_ACTION__param_type_to_motion_id");
 s32 YS__NPC__RTN_ACTION__param_type_to_motion_id(u32 param_type) {
     s32 motion_id = 0;

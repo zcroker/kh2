@@ -273,6 +273,8 @@ struct ProjCam {
     f32 nearZ;
     f32 farZ;
 };
+// Builds a perspective projection matrix from the camera's near/far planes, scale and
+// aspect ratio for a `w` x `h` screen.
 void kn__Projection__makePerspective(ProjCam* c, f32* m, f32 w, f32 h) asm("kn__Projection__makePerspective");
 void kn__Projection__makePerspective(ProjCam* c, f32* m, f32 w, f32 h)
 {
@@ -393,6 +395,7 @@ namespace n00106f40 {
 f32 tanf(f32) asm("tanf");
 f32 atanf(f32) asm("atanf");
 struct W235A { u8 p[76]; f32 w; f32 h; };
+// Converts a horizontal field of view to a vertical one for the current screen size.
 f32 kn__Projection__fovXToFovY(W235A* o, f32 x) asm("kn__Projection__fovXToFovY");
 f32 kn__Projection__fovXToFovY(W235A* o, f32 x) {
     f32 a = 512.0f / o->w;
@@ -507,6 +510,8 @@ static inline void invortho(QM* m) {
 struct Cam { u8 pad[16]; QM m; QV eye; QV at; QV up; f32 roll; };
 void fmatrix_set_identity(QM*) asm("fmatrix_set_identity");
 void func_0011b768(QM*, f32) asm("func_0011b768");
+// Builds the camera view matrix from eye, look-at and up vectors, applies the roll, and
+// inverts it into a world-to-view matrix.
 void kn__Camera__calcViewMatrix(Cam* c) asm("kn__Camera__calcViewMatrix");
 void kn__Camera__calcViewMatrix(Cam* c) {
     QM* m = &c->m;

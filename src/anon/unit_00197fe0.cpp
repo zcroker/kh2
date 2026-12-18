@@ -259,6 +259,7 @@ s32 YS__STDOBJ__get_camera_data(u8* o, s8* b) {
 }
 }
 
+// Starts a camera event from a standard object's camera data.
 s32 YS__STDOBJ__start_camera(u8* stdObj, s8* a1, u32 a2, u32) asm("_Z24YS__STDOBJ__start_camerajjjj");
 s32 YS__STDOBJ__start_camera(u8* stdObj, s8* a1, u32 a2, u32) {
     s32 cameraData = YS__STDOBJ__get_camera_data(stdObj, a1);
@@ -317,6 +318,8 @@ void YS__STDOBJ__reset_special_command(u8* p, u32, u32, u32)
     }
 }
 
+// Hooks the command image of a standard object: finds its command image entry in the
+// object's BAR file and probably registers it.
 void YS::STDOBJ::hook_command_image()
 {
     u8* p = (u8*)this;
@@ -332,6 +335,8 @@ void YS::STDOBJ::hook_command_image()
 extern "C" {
 void YS__STDOBJ__reset_command_image(void) { dk__COMMAND_DRAW__resetCommandImage(); }
 
+// Sets sound effect `i` of a standard object to id*1000+v, using the object's own sound
+// bank when `id` is 0.
 void YS__STDOBJ__set_se(u8* o, s32 i, s32 v, s32 id) {
     s32 val;
     u8* e;

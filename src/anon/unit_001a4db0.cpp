@@ -49,6 +49,8 @@ u32 YS__PRIZEOBJ__PRIZEOBJ(u32, u32, u32, u32) asm("YS__PRIZEOBJ__PRIZEOBJ");
 extern u8 D_003507a0 asm("D_003507a0");
 u32 YS__PRIZE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE__ctor");
 extern u32 ys_prize_instance asm("ys_prize_instance");
+// Prize manager constructor: builds the prize object, sets the prize vtable and
+// registers it as the single prize instance if none exists.
 u32 YS__PRIZE__ctor(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r13, r14, r15, r16;
     r16 = r4;
@@ -257,6 +259,7 @@ void YS__PRIZEEFFECT__PhaseMove_thunk(void) asm("YS__PRIZEEFFECT__PhaseMove_thun
 struct V4 { f32 x, y, z, w; };
 static inline f32 frnd() { rand_state = rand_state * 0x10dcd; return (f32)rand_state * 2.3283064e-10f; }
 static inline f32 add8(f32 lo, f32 r) { return lo + r; }
+// Makes a prize appear with a random scatter velocity (upward and spread out sideways).
 u8* prize_appear_scattered(u32 a, u32 b, u32 c) asm("prize_appear_scattered");
 u8* prize_appear_scattered(u32 a, u32 b, u32 c) {
     u8* v = YS__PRIZEOBJ__appear(a, b, c, (void*)YS__PRIZEEFFECT__PhaseMove_thunk);

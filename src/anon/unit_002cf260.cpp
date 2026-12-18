@@ -340,6 +340,8 @@ union U2cf { u32 w; u16 h[2]; };
 struct S2cf { u32 a; u32 b; u32 c; u32 d; U2cf* e; u32 f; u32 pad[3]; u32 g; };
 extern S2cf* ti_mg_obj_members asm("ti_mg_obj_members");
 void Ti__LFlag__set(u32*, int, int) asm("Ti__LFlag__set");
+// Fills minigame member slot `idx` from a zone entry; members of kind 3 get an extra
+// flag.
 /*TARGET 002cf8c0*/
 S2cf* Ti__MGObj__append_member_from_zone(int idx, u32 a, u32 b, U2cf* c) asm("Ti__MGObj__append_member_from_zone");
 S2cf* Ti__MGObj__append_member_from_zone(int idx, u32 a, u32 b, U2cf* c) {
@@ -582,6 +584,7 @@ namespace n002cff50 {
 // 0x002be960: definition moved into src/anon/unit_002be020.cpp
 
 void func_002cf2d0(void*) asm("func_002cf2d0");
+// Clears the minigame object's flags and reference fields.
 /*TARGET 002cff50*/
 void Ti__MGObj__clear_fields(u8* o) asm("Ti__MGObj__clear_fields");
 void Ti__MGObj__clear_fields(u8* o) {
@@ -1323,6 +1326,8 @@ extern u8 ti_mg_player_vtable[] asm("ti_mg_player_vtable");
 extern void* D_00362050 asm("D_00362050");
 extern u8 ys_party_vtable[] asm("ys_party_vtable");
 extern u8 ys_btlobj_vtable[] asm("ys_btlobj_vtable");
+// Minigame player destructor: clears the minigame player globals and tears down the
+// party and battle parts.
 /*TARGET 002d1028*/
 void YS__OBJ__VTABLE_MGPlayer___delete(u8* o) asm("YS__OBJ__VTABLE_MGPlayer___delete");
 void YS__OBJ__VTABLE_MGPlayer___delete(u8* o) {
@@ -2009,6 +2014,8 @@ struct W78VecC2 {
         return *this;
     }
 } __attribute__((aligned(16)));
+// Oarashi minigame: converts a world position to a screen ratio position for the clamp
+// camera.
 /*TARGET 002d1d30*/
 W78VecC2* Ti__MGOarashi__to_screen_ratio_pos(W78VecC2* out, u8* cam, W78VecC2* pos) asm("Ti__MGOarashi__to_screen_ratio_pos");
 W78VecC2* Ti__MGOarashi__to_screen_ratio_pos(W78VecC2* out, u8* cam, W78VecC2* pos) {

@@ -81,6 +81,7 @@ u32 entry64_by_field32(u32 a0, u32 a1, u32 a2, u32 a3) {  // entry64_by_field32
 
 // 001e0ce8 (was src/anon/tiny_leaf.cpp)
 namespace n001e0ce8 {
+// Returns the 64-byte entry of a laser's slot from the laser table.
 /*TARGET 001e0ce8*/
 u32 entry64_by_field32_b(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20entry64_by_field32_bjjjj");
 u32 entry64_by_field32_b(u32 a0, u32 a1, u32 a2, u32 a3) {  // entry64_by_field32_b
@@ -686,6 +687,7 @@ void ryj__LASER__exec(u8*) asm("ryj__LASER__exec");
 void ryj_laser_state4_move_timed(u8*) asm("ryj_laser_state4_move_timed");
 void ryj_laser_state5_clear(u8*) asm("ryj_laser_state5_clear");
 void ryj_laser_state6_reset(u8*) asm("ryj_laser_state6_reset");
+// Runs the laser effect by its state (idle, ramp up, wait, fire, end).
 /*TARGET 001e1728*/
 void ryj__LASER__exec_state(u8* p) asm("ryj__LASER__exec_state");
 void ryj__LASER__exec_state(u8* p) {
@@ -1064,6 +1066,8 @@ void ryj_xlaser_state6_wait(void* self) {}
 // 001e21f8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001e21f8 {
 u32 SOUND__destroySe(...) asm("SOUND__destroySe");
+// Stops the laser sound effect of Xemnas's final laser attack with a fade out, then
+// clears the handle.
 /*TARGET 001e21f8*/
 void ryj__LAST_XEMNUS_LASER__stop_se(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z31ryj__LAST_XEMNUS_LASER__stop_sejjjjjjjj");
 void ryj__LAST_XEMNUS_LASER__stop_se(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1360,6 +1364,7 @@ void ryj__LAST_XEMNUS_LASER__LAST_XEMNUS_LASER(u8* p) {
 namespace n001e27c0 {
 void ryj__LAST_XEMNUS_LASER__init(void*) asm("ryj__LAST_XEMNUS_LASER__init");
 extern void (*yi_mcard_command_table[])(void) asm("yi_mcard_command_table");
+// Resets Xemnas's final laser manager and initializes it.
 /*TARGET 001e27c0*/
 void ryj__LAST_XEMNUS_LASER__clear(u8* p) asm("ryj__LAST_XEMNUS_LASER__clear");
 void ryj__LAST_XEMNUS_LASER__clear(u8* p) {
@@ -2844,6 +2849,7 @@ static inline void assert_fail_1e5610(const char* e, const char* f, s32 l) {
     printf(str_assert_file_line, f, l);  // device_vprintf_va
     asm volatile("break");
 }
+// Loads the textures listed in a particle data file, checking their alignment.
 /*TARGET 001e5610*/
 void ppp_dpd_load_textures(s32* p) asm("ppp_dpd_load_textures");
 void ppp_dpd_load_textures(s32* p) {
@@ -3122,6 +3128,8 @@ s32 ppp_vcache_alloc(VCache* pVcache, s32 nBlockMax, ParInfo* pPar, u8 nBlock)
 // 001e5f40 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001e5f40 {
 s32 ppp_vcache_alloc(...) asm("ppp_vcache_alloc");
+// Allocates VRAM for a particle effect's texture blocks and stores the resulting texture
+// base pointer (0 when the cache is full).
 /*TARGET 001e5f40*/
 void ppp_vcache_alloc_tex(u32 a0, u32 a1) asm("_Z20ppp_vcache_alloc_texjj");
 void ppp_vcache_alloc_tex(u32 a0, u32 a1) {
@@ -4464,6 +4472,7 @@ typedef struct PartVt { u8 pad[0x1c]; void (*f1c)(void*, void*); void (*f20)(voi
 typedef union { PartVt* v; s32 w[4]; } PartEnt;
 typedef struct { u8 pad[0x20]; s32 off; s32 x24:16; s32 n:16; PartEnt ent[1]; } PartHdr;
 typedef struct { s32 x0, x4; PartHdr** x8; } PartObj;
+// Particle part restart: resets each slot's work value and runs its restart handler.
 /*TARGET 001e7948*/
 void ppp_node_run_restart_handlers(PartObj* a) asm("ppp_node_run_restart_handlers");
 void ppp_node_run_restart_handlers(PartObj* a) {
@@ -4486,6 +4495,7 @@ typedef struct PartVt { u8 pad[0x1c]; void (*f1c)(void*, void*); void (*f20)(voi
 typedef union { PartVt* v; s32 w[4]; } PartEnt;
 typedef struct { u8 pad[0x20]; s32 off; s32 x24:16; s32 n:16; PartEnt ent[1]; } PartHdr;
 typedef struct { s32 x0, x4; PartHdr** x8; } PartObj;
+// Particle part add: resets each slot's work value and runs its add handler.
 /*TARGET 001e79f0*/
 void ppp_item_run_add_handlers(PartObj* a) asm("ppp_item_run_add_handlers");
 void ppp_item_run_add_handlers(PartObj* a) {
@@ -4579,6 +4589,8 @@ struct E7Obj { E7Def* def; void* cur; u32 f8; u16 refs; };
 struct E7Ctx { void* next; u32 f4; E7Obj* obj; };
 extern u32 ppp_data_header asm("ppp_data_header");
 void pppFree(u32, E7Ctx*) asm("pppFree");
+// Frees every part of a particle effect: runs each slot's free handler and unlinks it
+// from its owner.
 /*TARGET 001e7be0*/
 void pppAllFreePObject(E7Ctx* c) asm("pppAllFreePObject");
 void pppAllFreePObject(E7Ctx* c) {

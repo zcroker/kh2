@@ -183,6 +183,8 @@ u32 YS__STATUS__IsPeterpanPrizeDrain(void) {
 void YS__STATUS__StopStart(void) { ys_status_flags.bits |= 0x20; }
 void YS__STATUS__StopEnd(void) { ys_status_flags.bits &= ~0x20; }
 
+// Returns 1 when Sora is in a zone where commands are disabled (status flags, a special
+// state, or the zone mutex is locked).
 s32 YS__STATUS__IsDisableZone(void) {
     u32 f = ys_status_flags.bits;
     s32 r = 0;
@@ -262,6 +264,7 @@ u32 YS__STATUS__IsFreeAbility(void) {
     return r;
 }
 
+// Returns 1 when the radar should be hidden (status flag set or the status mode is 2).
 u32 YS__STATUS__is_radar_off(void) {
     u32 r = 0;
     if (!(ys_status_flags.bits & 0x8000)) {

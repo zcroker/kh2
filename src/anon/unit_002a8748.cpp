@@ -80,6 +80,7 @@ u8* func_001d56c8(u16) asm("func_001d56c8");
 s32 func_00276c18(void) asm("func_00276c18");
 static inline s32 ok2(u8* v) { return *v < 2; }
 static inline s32 bad2(u8* v) { return ok2(v) ^ 1; }
+// Returns 1 when a Journal minigame entry of kind `a` (any when negative) is unlocked.
 /*TARGET 002a8870*/
 s32 Tz__JmMiniGame__isEnable(s32 a) asm("Tz__JmMiniGame__isEnable");
 s32 Tz__JmMiniGame__isEnable(s32 a) {

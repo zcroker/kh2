@@ -325,6 +325,8 @@ void* func_001050d8(u32) asm("func_001050d8");
 void dk__WM_LANDING_INFO__WM_LANDING_INFO(void*, u32) asm("dk__WM_LANDING_INFO__WM_LANDING_INFO");
 extern u8* dk_wm_landing_info_instance asm("dk_wm_landing_info_instance");
 
+// Opens the world map landing info window for world `a`, replacing the one already shown
+// for another world.
 void dk__WM_LANDING_INFO__start(u32 a) asm("dk__WM_LANDING_INFO__start");
 void dk__WM_LANDING_INFO__start(u32 a)
 {

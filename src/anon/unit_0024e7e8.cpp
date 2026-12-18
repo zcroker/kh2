@@ -397,6 +397,7 @@ u32 Tz__MenuUtil__GetLaySeq(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23Tz_
 extern u8 ttmy_layout asm("ttmy_layout");
 extern u8 D_00372348 asm("D_00372348");
 extern u8 D_00372380 asm("D_00372380");
+// Twilight Town menu: probably creates a layout sequence from entry `a0` of its table.
 /*TARGET 0024efc0*/
 u32 to_28dbf8_entry6(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16to_28dbf8_entry6jjjjjjjj");
 u32 to_28dbf8_entry6(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {  // to_28dbf8_entry6

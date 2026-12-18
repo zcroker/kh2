@@ -310,6 +310,8 @@ void YS__MISSION__PostEnd(void) {
     YS__GAMEOVER__Abort();
 }
 
+// Ends a mission: clears its flag, resets the status mode and mission displays, and
+// unlocks the mission mutex.
 void func_001bb8f0() {
     YsMission* g = ys_mission_current;
     g->flags &= 0xffffffef;
@@ -345,6 +347,7 @@ u8 mission_info_flag_bit9(void) {
     return r;
 }
 
+// Shows a mission's help image from its BAR file; returns 0 when it has none.
 s32 YS__MISSION__ShowHelp(YsMission* o) {
     u32 buf[2];
     buf[0] = 0;
@@ -382,6 +385,8 @@ u32 YS__MISSION__IsNoExp(void) {
     return 0;
 }
 
+// Returns 1 when the current mission is of type 2, 25 or 32 (probably the kinds that use
+// a special display).
 s32 type_is_2_or_25(void) {  // type_is_2_or_25
     YsMission* p = ys_mission_current;
     if (!p) return 0;
@@ -575,6 +580,7 @@ s32 YS__MISSION__allows_control(void) {
     return r;
 }
 
+// Returns 1 when no mission is running or the mission asks for its 2D display.
 s32 YS__MISSION__IsActivate2d(void) {
     s32 r = 0;
     if (func_001bb4a0() == 0) goto yes;

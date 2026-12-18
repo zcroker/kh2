@@ -231,6 +231,8 @@ void func_001dc920(void*) asm("func_001dc920");
 void YS__PARTY___OVR_leave_req(void*) asm("YS__PARTY___OVR_leave_req");
 extern void* ys_player asm("ys_player");
 
+// Player leave request: clears the player pointer, detaches him, frees his dash effect,
+// then runs the party leave.
 void YS__PLAYER___OVR_leave_req(void*, u32, u32, u32) asm("_Z26YS__PLAYER___OVR_leave_reqjjjj");
 void YS__PLAYER___OVR_leave_req(void* player, u32, u32, u32) {
     u8* p = (u8*)player;
@@ -513,6 +515,8 @@ extern W41VObj2* D_00361f60_obj asm("ti_mini_game_current");
 extern u32 ti_mini_game_current asm("ti_mini_game_current");
 u32 get_global_361f60(void) asm("get_global_361f60");  // get_global_361f60
 
+// Builds the player's movement input from the pad (or from a minigame override object
+// when one is active).
 void player_make_movement_ctl_obj(u8* p) {
     Vec16 t;
     u8* d = p + 16;
@@ -670,6 +674,8 @@ typedef s32 (*IFn)(void*);
 s32 func_00190140(u8*) asm("func_00190140");
 void dk__ReactionCamera__create(u8*) asm("dk__ReactionCamera__create");
 
+// Moves the camera for a player command: starts the reaction camera or aims at the lock-
+// on target, by the command's camera type.
 void YS__PLAYER__exec_command_camera(u8* p, u8* q) {
     if (!func_00190140((u8*)&YS_PLAYER(p)->command->field_c)) return;
     switch (q[29]) {
@@ -1145,6 +1151,7 @@ static inline bool IsBusy(u8* o) {
 }
 static inline bool CanAct3(u8* o) { return !IsBusy(o); }
 
+// Dodge Roll ability: when owned and Sora can act, turns him and starts the roll motion.
 s32 YS__PLAYER__ability_dodgeroll(u8* o) {
     s32 n = YS__ABILITY__get_level(func_00177860(o), 4);
     if (n > 0 && CanAct3(o) && YS__OBJ__can_control(o)) {  // vtable_call_slot64_flags
@@ -1622,6 +1629,7 @@ typedef void (*Fn_00322b10_dtor)(u32);
 typedef void (*Fn_00322b10_mgr)(u32, u32);
 typedef void (*FnMgr)(u32, u32);
 
+// Hides Sora from the game temporarily: detaches him and saves the player pointer.
 u32 func_00179e48() {
     if (ys_player_saved == 0) {
         YS__OBJ__is_exist(ys_player);
@@ -1871,6 +1879,8 @@ extern "C" u32 dk__ObjCamera__isExist(...) asm("dk__ObjCamera__isExist");
 u32 dk__ObjCamera__isSubjective(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__ObjCamera__isSubjective");
 extern "C" u32 YS__PARTY___OVR_is_wish_dir(...) asm("YS__PARTY___OVR_is_wish_dir");
 
+// Player: returns 1 when the party wished-direction check passes and the player has a
+// wished direction.
 u32 YS__PLAYER___OVR_is_wish_dir(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, ret, wish;
     ret = ((u32(*)())YS__PARTY___OVR_is_wish_dir)();
@@ -1921,6 +1931,8 @@ s32 YS__OBJ__is_jump_area(u8*, Vq81*) asm("YS__OBJ__is_jump_area");
 u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void billboard_show_disable_reason(u32, f32) asm("billboard_show_disable_reason");
 
+// Message wall check: when Sora walks into a message wall, pushes him back and probably
+// shows its message.
 void YS__PLAYER__check_message_wall(u8* o) {
     u32 id = YS_PLAYER(o)->message_wall_id;
     if (id == 0xffff) return;

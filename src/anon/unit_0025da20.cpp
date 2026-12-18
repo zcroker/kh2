@@ -910,6 +910,7 @@ void cmload_start_fade_out(void) {
 // 0025ee88 (was src/anon/auto80_199_queue.cpp)
 namespace n0025ee88 {
 u32 cmsave_destroy_windows(void) asm("_Z22cmsave_destroy_windowsv");
+// Load menu: when the screen has faded out, closes the menu and destroys its windows.
 /*TARGET 0025ee88*/
 void func_0025ee88(void) asm("_Z13func_0025ee88v");
 void func_0025ee88(void) {

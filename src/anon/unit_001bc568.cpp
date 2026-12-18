@@ -684,6 +684,8 @@ struct W78Five { u32 w[5]; };
 struct W78Slot { u16 x0; u16 cnt; u8 pad[8]; W78Five v; u8 lvl; u8 pad2[3]; };
 u32 YS__COMMAND_ELEM__Get(u32) asm("YS__COMMAND_ELEM__Get");
 void YS__COMMAND_SLOT__set(W78Slot*, u32, u32, W78Five*, u32) asm("YS__COMMAND_SLOT__set");
+// Forces a command override on slot `idx` of Sora's command menu, unless a higher level
+// override is already there.
 W78Slot* YS__PLAYER_COMMAND__force_override(u8* o, s32 idx, u32 key, W78Five* src, u32 arg, s32 lvl) asm("YS__PLAYER_COMMAND__force_override");
 W78Slot* YS__PLAYER_COMMAND__force_override(u8* o, s32 idx, u32 key, W78Five* src, u32 arg, s32 lvl) {
     u8* base = o + idx * 36;
@@ -712,6 +714,7 @@ void YS__PLAYER_COMMAND__override_top(u8* o, u32* v, u32 c) {
 // ---- 001bd570 from src/anon/tiny_auto80_solver.cpp
 namespace n001bd570 {
 u32 func_001bd570(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_001bd570jjjjjjjj");
+// Command menu: returns entry `a1` of menu `a0` (36-byte entries).
 u32 func_001bd570(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001bd570jjjjjjjj");
 u32 func_001bd570(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
@@ -1045,6 +1048,8 @@ void reset_special_command(u8* c) {
 // ---- 001bdc48 from src/anon/tiny_auto80_queue.cpp
 namespace n001bdc48 {
 u32 command_draw_global_on(...) asm("command_draw_global_on");
+// Command menu step: probably runs the normal command update unless the menu is locked
+// (flag 0x40).
 void func_001bdc48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001bdc48jjjjjjjj");
 void func_001bdc48(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
@@ -1135,6 +1140,7 @@ void YS__PLAYER_COMMAND__clear_override(u8* p) {
 // ---- 001bde88 from src/anon/tiny_auto80_queue.cpp
 namespace n001bde88 {
 void func_001bc720(...) asm("func_001bc720");
+// Resets Sora's 19 field command menus and the current menu number.
 void YS__FIELD_COMMAND__init_field(u8* a0) asm("_Z29YS__FIELD_COMMAND__init_fieldPh");
 void YS__FIELD_COMMAND__init_field(u8* a0) {
     u8* s0 = a0 + 36;
@@ -1157,6 +1163,8 @@ void player_command_clear_overrides(u8*) asm("player_command_clear_overrides");
 void YS__FIELD_COMMAND__collect_magic(u8*) asm("YS__FIELD_COMMAND__collect_magic");
 void YS__FIELD_COMMAND__InitShortcut(void) asm("YS__FIELD_COMMAND__InitShortcut");
 void YS__SUMMON_TABLE__MakeList(u8*) asm("YS__SUMMON_TABLE__MakeList");
+// Resets Sora's field command menu for a new area: clears menus and overrides, collects
+// magic, sets up shortcuts and the summon list.
 void YS__FIELD_COMMAND__init_area(u8* p) asm("YS__FIELD_COMMAND__init_area");
 void YS__FIELD_COMMAND__init_area(u8* p) {
     YS__PLAYER_COMMAND__clear_menu(p);
@@ -1913,6 +1921,8 @@ void func_001bc778(u8*) asm("func_001bc778");
 s32 func_001c8bb8(s8*) asm("func_001c8bb8");
 u32 YS__SUMMON__get_tink_msg(s8) asm("YS__SUMMON__get_tink_msg");
 void YS__COMMAND_MENU__add(u8*, u32, u8*, s32) asm("YS__COMMAND_MENU__add");
+// Builds the command menu for Genie's form choice: adds a command for each available
+// form.
 u8* YS__FIELD_COMMAND__make_genie_form(u8* p) asm("YS__FIELD_COMMAND__make_genie_form");
 u8* YS__FIELD_COMMAND__make_genie_form(u8* p)
 {

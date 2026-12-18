@@ -241,6 +241,7 @@ u32 value_approach_step2(u32 a0) {
 // 0014f0e0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014f0e0 {
 u32 value_approach_clamp(u32) asm("_Z20value_approach_clampj");
+// Moves a value by its speed times the frame time, then clamps it to its target.
 /*TARGET 0014f0e0*/
 u32 value_approach_step_frame(u32 a0) asm("_Z25value_approach_step_framej");
 u32 value_approach_step_frame(u32 a0) {
@@ -967,6 +968,7 @@ union S16c {
 void func_001391c8(void*, s32, s32) asm("func_001391c8");
 s32 sum_table_shorts(void*) asm("sum_table_shorts");
 extern S16c D_0034a458[][3] asm("D_0034a458");
+// Creates an info base sprite and registers it in the info table slot (row, column).
 /*TARGET 0014fc40*/
 void dk__INFO_BASE__create(u8* p, s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) asm("dk__INFO_BASE__create");
 void dk__INFO_BASE__create(u8* p, s32 table_row, s32 a2, s32 a3, s32 t0, s32 table_col) {
@@ -1340,6 +1342,7 @@ void dk__COUNTER__alert(u8* p) {
 
 // 001505b0 (was src/anon/auto80_199_queue.cpp)
 namespace n001505b0 {
+// Turns off the alert animation of a HUD counter.
 /*TARGET 001505b0*/
 void dk__COUNTER__releaseAlert(u32 a0) asm("_Z25dk__COUNTER__releaseAlertj");
 void dk__COUNTER__releaseAlert(u32 a0) {
@@ -1629,6 +1632,7 @@ void dk__INFORMATION_WINDOW__update(u8* p)
 namespace dk { // method 00150b68
 void func_00138c10(u32, u32) asm("func_00138c10");
 void func_00139598(u32) asm("func_00139598");
+// Closes an information window: sets the closing flag and plays its close animation.
 /*TARGET 00150b68*/
 void INFORMATION_WINDOW_close(INFORMATION_WINDOW* self) asm("_ZN2dk18INFORMATION_WINDOW5closeEv");
 void INFORMATION_WINDOW_close(INFORMATION_WINDOW* self) {
@@ -1872,6 +1876,8 @@ void func_001510b0(u8* p) {
 namespace n00151100 {
 // set_vtbl_36eb28_then_call
 u32 func_0023aa98(u32, u32, u32, u32) asm("_Z13func_0023aa98jjjj");
+// Returns 1 when the timer sequence parameter check matches the given flag (probably
+// whether the timer is in its "one" state).
 /*TARGET 00151100*/
 u32 dk_timer_seq_param_is_one(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z25dk_timer_seq_param_is_onejjjj");
 u32 dk_timer_seq_param_is_one(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2315,6 +2321,7 @@ void dk__MISSION_GAUGE__alert(u8* p) {
 
 // 00151b78 (was src/anon/auto80_199_queue.cpp)
 namespace n00151b78 {
+// Turns off the alert animation of a mission gauge.
 /*TARGET 00151b78*/
 void dk__MISSION_GAUGE__releaseAlert(u32 a0) asm("_Z31dk__MISSION_GAUGE__releaseAlertj");
 void dk__MISSION_GAUGE__releaseAlert(u32 a0) {
@@ -2578,6 +2585,7 @@ s32 func_0023aa98(void*) asm("func_0023aa98");
 extern u8 D_0034a630[] asm("D_0034a630");
 struct E344 { u8 d[344]; };
 struct S151 { u8 pad[456]; E344 e[7]; s32 arr[7]; u32 key; s32 n; };
+// Sets up the digits of the "next EXP" display and the running width of each digit.
 /*TARGET 00152120*/
 void dk__NEXT_EXP__initNumber(S151* p) asm("dk__NEXT_EXP__initNumber");
 void dk__NEXT_EXP__initNumber(S151* p)
@@ -2764,6 +2772,8 @@ extern char D_0034a678[] asm("D_0034a678");
 extern char D_0034a698[] asm("D_0034a698");
 u32 pair_get(u8*, u32, u32, char*) asm("pair_get");
 void levelup_info_create_message(u8*, u32, u32, u32, u32) asm("levelup_info_create_message");
+// Creates a level up info entry, picking the sprite pair table by mode and storing its
+// arguments.
 /*TARGET 001525b8*/
 void levelup_info_create_q0_entry(u8* p, s32 mode, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("levelup_info_create_q0_entry");
 void levelup_info_create_q0_entry(u8* p, s32 mode, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {

@@ -203,6 +203,8 @@ struct VObj { s32 (**vt)(...); };
 void* dk__Motion__getMotionData(void*) asm("dk__Motion__getMotionData");
 void dk__Motion__setBoundingBox(void*) asm("dk__Motion__setBoundingBox");
 void fmatrix_identity_thunk(void*) asm("fmatrix_identity_thunk");
+// Starts a motion of a dk object at time `f`, storing its length and updating the
+// bounding box.
 /*TARGET 001615e8*/
 void dk__Motion__start(u8* p, f32 f) asm("dk__Motion__start");
 void dk__Motion__start(u8* p, f32 f) {
@@ -725,6 +727,8 @@ extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void TASK__kill(void*) asm("TASK__kill");
 void screen_blend_b_set_alpha(s32) asm("screen_blend_b_set_alpha");
 void screen_blend_a_set_alpha(s32) asm("screen_blend_a_set_alpha");
+// Camera crossfade task step: counts the fade timer down by the frame time, sets the two
+// screen blend alphas from it, and kills itself when the fade is done.
 void f(Fade* o) asm("func_00161d48");
 void f(Fade* o) {
     f32 t = o->t - dk_vsync_func_frame_time;

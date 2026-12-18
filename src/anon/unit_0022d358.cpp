@@ -40,6 +40,8 @@ extern "C" u32 func_00102448(...) asm("func_00102448");
 // 0022d238: moved to src/sasa/event_layout.cpp (linked unit)
 
 extern "C" u32 YS__EVENT__IsExecPreEvent(...) asm("YS__EVENT__IsExecPreEvent");
+// Event start task: waits until the pre-event has finished, then sets the event flag and
+// allocates event memory.
 /*TARGET 0022d358*/
 void func_0022d358(u32 a0) asm("_Z13func_0022d358j");
 void func_0022d358(u32 a0) {
@@ -116,6 +118,8 @@ struct W1781Ent40 { s32 a; s32 b; W1781VObj* obj; u8 pad[28]; };
 extern W1781Ent40* sa_event_entry_pool asm("sa_event_entry_pool");
 void YS__OBJ__is_valid(W1781VObj*) asm("YS__OBJ__is_valid");
 void sa__EVENT__clearMotionCtrlWk(s32) asm("sa__EVENT__clearMotionCtrlWk");
+// Removes every actor of an event: calls each entry object's leave method and clears its
+// motion control slot.
 /*TARGET 0022d440*/
 void sa__EVENT__leaveAllActor(void) asm("sa__EVENT__leaveAllActor");
 void sa__EVENT__leaveAllActor(void) {
@@ -137,6 +141,8 @@ namespace n0022d4e8 {
 extern void sa__EVENT__chara_read_set(void*, s32, s32) asm("sa__EVENT__chara_read_set");
 extern char* sa_event_entry_pool asm("sa_event_entry_pool");
 struct EE_22d4e8 { s32 a; s32 b; char pad[14]; u8 f; char z[17]; };
+// Reloads the actors of an event: re-reads the character file of each active entry
+// flagged in the list.
 /*TARGET 0022d4e8*/
 void sa__EVENT__reloadActor(char* a) asm("sa__EVENT__reloadActor");
 void sa__EVENT__reloadActor(char* a) {
@@ -244,6 +250,7 @@ namespace n0022d728 {
 u32 sa__EVENT__checkStart(...) asm("sa__EVENT__checkStart");
 void sa__EVENT__set_bin_wide_mask() asm("_Z28sa__EVENT__set_bin_wide_maskv");
 void func_0022d6d8() asm("_ZN2sa5EVENT7wide_onEv");
+// Event command: turns the widescreen (letterbox) mask on or off.
 /*TARGET 0022d728*/
 void sa__EVENT__set_bin_wide(u8* evCmd) asm("_Z23sa__EVENT__set_bin_widePh");
 void sa__EVENT__set_bin_wide(u8* evCmd) {
@@ -264,6 +271,7 @@ namespace n0022d778 {
 void dk__Octree__wallClipOn(...) asm("dk__Octree__wallClipOn");
 void dk__Octree__wallClipOff(...) asm("dk__Octree__wallClipOff");
 u32 sa__EVENT__checkStart(...) asm("sa__EVENT__checkStart");
+// Event command: turns map wall clipping on or off.
 /*TARGET 0022d778*/
 void sa__EVENT__set_bin_wall_clip(u8* evCmd) asm("_Z28sa__EVENT__set_bin_wall_clipPh");
 void sa__EVENT__set_bin_wall_clip(u8* evCmd) {
@@ -544,6 +552,8 @@ extern E84* sa_event_read_wk asm("sa_event_read_wk");
 u32 delChk(E52*) asm("func_0022e110");
 void event_read_wk_free(E84*) asm("event_read_wk_free");
 void TASK__kill(u8*) asm("TASK__kill");
+// Event cleanup task: waits until every event effect slot is freed and finished read
+// buffers are released, then kills itself.
 void func_0022dc30(u8* t) asm("func_0022dc30");
 void func_0022dc30(u8* t) {
     if (sa_event_effect_wk == 0) return;
@@ -766,6 +776,7 @@ u32 sa__EVENT__getPaxFileName(u32) asm("sa__EVENT__getPaxFileName");
 u32 func_00227870(u32, void*, u32) asm("func_00227870");
 void YS__FILE__ReadBack(u32, u32, void*, void*) asm("YS__FILE__ReadBack");
 void sa__EVENT__effectCallback(void) asm("sa__EVENT__effectCallback");
+// Event loader: requests an effect (.pax) file into a free read buffer.
 /*TARGET 0022e1f8*/
 void sa__EVENT__effect_read_set(u32 a0, u32 a1) asm("sa__EVENT__effect_read_set");
 void sa__EVENT__effect_read_set(u32 a0, u32 a1) {
@@ -841,6 +852,8 @@ union UA_0022e368 { s32 i; s16 s; u16 h; };
 struct E_0022e368 { UA_0022e368 a; UA_0022e368 b; UA_0022e368 c; UA_0022e368 d; u8 pad2[30]; u16 e; u8 pad3[4]; };
 union UG_0022e368 { E_0022e368* p; s32 i; u16 h; };
 extern UG_0022e368 D_0035dcf4_e368 asm("sa_event_effect_wk");
+// Event command: stores an effect entry (ids and frame) in the first free of 96 event
+// effect slots.
 /*TARGET 0022e368*/
 void sa__EVENT__set_effect_wk(UA_0022e368* a0) asm("sa__EVENT__set_effect_wk");
 void sa__EVENT__set_effect_wk(UA_0022e368* a0) {
@@ -1096,6 +1109,7 @@ void sa__EVENT__set_scale_seq(u8* s) {
 
 // 0022e998 (was src/anon/auto80_199_queue.cpp)
 namespace n0022e998 {
+// Event turn task: runs the turn until done, then frees its work data and kills itself.
 /*TARGET 0022e998*/
 void func_0022e998(u32 task) asm("_Z13func_0022e998j");
 void func_0022e998(u32 task) {
@@ -1500,6 +1514,8 @@ void sa__EVENT__clearMotionCtrlWk(s16) asm("sa__EVENT__clearMotionCtrlWk");
 void event_free_read_wk_task(void) asm("event_free_read_wk_task");
 u8* func_00102c18(s32, s32, void (*)(void)) asm("func_00102c18");
 union HP { s16 h[4]; u8* q; };
+// Event command: frees the memory sequence of an event entry, removes its object and
+// clears its motion control slot.
 /*TARGET 0022f308*/
 void sa__EVENT__set_bin_seq_mem(HP* hp) asm("sa__EVENT__set_bin_seq_mem");
 void sa__EVENT__set_bin_seq_mem(HP* hp)
@@ -1649,6 +1665,8 @@ static inline void DegToRad(u8* p, f32* v) {
     v[2] = -(v[2] * 0.0174532924f);
     YS__OBJ__set_xyzrot(p, v);
 }
+// Event command: sets an actor's rotation in degrees (only the Y angle when the other
+// two are zero).
 /*TARGET 0022f6b8*/
 void sa__EVENT__set_rot(u8* p, f32* v) asm("sa__EVENT__set_rot");
 void sa__EVENT__set_rot(u8* p, f32* v) {

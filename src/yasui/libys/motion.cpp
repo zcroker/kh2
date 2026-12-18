@@ -1140,6 +1140,7 @@ struct W2027List {
     W2027Node* nx(W2027Node* n) { return !n ? head : n->next; }
 };
 
+// Returns 1 when node `wanted` is in a motion's sync list.
 u8 YS__MOTION__sync_contains(u8* motion, W2027Node* wanted) {
     W2027List* l = (W2027List*)&YS_MOTION(motion)->sync;
     W2027Node* n = 0;

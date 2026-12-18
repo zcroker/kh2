@@ -422,6 +422,8 @@ extern Drw2bf3* worldmap_root_window_instance asm("worldmap_root_window_instance
 void TASK__kill(void) asm("TASK__kill");
 void YI__IMAGE_CACHE__Clear(void) asm("YI__IMAGE_CACHE__Clear");
 s32 menu__Widget__updateAll(Drw2bf3*) asm("menu__Widget__updateAll");
+// World map root window task: updates and draws all its widgets each frame; kills itself
+// when the window is gone.
 void worldmap__RootWindow__execTask(void) asm("worldmap__RootWindow__execTask");
 void worldmap__RootWindow__execTask(void) {
     if (worldmap_root_window_instance == 0) {
@@ -744,6 +746,8 @@ void YS__SELECTOR__SetPauseMode(s32) asm("YS__SELECTOR__SetPauseMode");
 void func_00197760(void) asm("func_00197760");
 void func_00197c90(void) asm("func_00197c90");
 void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
+// World map event constructor: stores its arguments, pauses the selector and hides the
+// HUD.
 void worldmap__Event__ctor_2(void** p, void* a, void* b) asm("worldmap__Event__ctor_2");
 void worldmap__Event__ctor_2(void** p, void* a, void* b)
 {

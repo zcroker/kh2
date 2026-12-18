@@ -237,6 +237,8 @@ void func_00177498(void*) asm("func_00177498");
 void YS__SHEET__save(void*) asm("YS__SHEET__save");
 void YS__BTLOBJ___OVR_leave_req(void*) asm("YS__BTLOBJ___OVR_leave_req");
 
+// Party member leave request: ends any form/link state, saves its status sheet and
+// releases its two attached objects before the base leave.
 void YS__PARTY___OVR_leave_req(u8* p) {
     if (YS_PARTY(p)->flags_108 & 0x10000000) return;
     if (func_001c0cd8(p)) func_001c0e60(p);
@@ -1185,6 +1187,8 @@ typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 func_0016a070(...) asm("func_0016a070");
 extern "C" u32 func_001a3458(...) asm("func_001a3458");
 
+// Returns 1 unless the party member is in a special state and the item `target` check
+// fails (probably whether it can use something).
 u32 func_00176e78(u32 party, u32 target, u32 check) {
     u32 result = 1u;
     u32 flags = YS_PARTY(party)->flags_588;
@@ -1396,6 +1400,8 @@ void YS__TARGET__make_collision(u32, P*) asm("YS__TARGET__make_collision");
 s32 YS__OBJ__search_collision(u32, s32, s32) asm("YS__OBJ__search_collision");
 void YS__COLLISION__set(P*, u32, s32) asm("YS__COLLISION__set");
 
+// Returns the combined collision radius of an object and its target and writes the
+// vector between their collision centers.
 f32 YS__PARTY__collision_offset_to_target(u32 a0, u32 a1, Vec* out) asm("YS__PARTY__collision_offset_to_target");
 f32 YS__PARTY__collision_offset_to_target(u32 obj, u32 target, Vec* out) {
     P p[2];
@@ -1646,6 +1652,7 @@ extern u8 ys_player asm("ys_player");
 extern "C" u32 func_0017df58(...) asm("func_0017df58");
 extern "C" u32 func_00176b20(...) asm("func_00176b20");
 
+// Calls the menu-closed method (vtable slot 35) on each of the three party members.
 void YS__PARTY__MenuOut(void) {
     u32 idx = 0u;
     do {
@@ -1686,6 +1693,7 @@ extern u8 ys_player asm("ys_player");
 extern "C" u32 func_0017df58(...) asm("func_0017df58");
 extern "C" u32 func_00176b20(...) asm("func_00176b20");
 
+// Calls the same update method (vtable slot 34) on each of the three party members.
 void func_00177710(void) {
     u32 idx = 0u;
     do {
@@ -1985,6 +1993,8 @@ u8* func_00177860(void*) asm("func_00177860");
 void YS__BTLOBJ__add_mp(void*, s32, s32) asm("YS__BTLOBJ__add_mp");
 void YS__BTLOBJ___OVR_add_hp(void*, s32, u32, u8) asm("YS__BTLOBJ___OVR_add_hp");
 
+// Party member HP change: scales incoming damage by the party damage ratio, then applies
+// the HP change.
 void YS__PARTY___OVR_add_hp(u8* o, s32 dmg, u32 c, u8 flag) {
     u32 st = (u32)YS_PARTY(o)->sheet_p;
     if (st && !YS__SHEET__is_mpdrive(st) && dmg < 0) {

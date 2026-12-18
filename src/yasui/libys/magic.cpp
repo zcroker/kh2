@@ -478,6 +478,7 @@ struct MagicVm {
 typedef char check_MagicVm_flags[(offsetof(MagicVm, flags) == 0x1c) ? 1 : -1];
 typedef char check_MagicVm_obj[(offsetof(MagicVm, obj) == 0x38) ? 1 : -1];
 
+// Returns 1 when a party member (not Sora) is casting a spell right now.
 u32 YS__MAGIC__IsFriendCasting(void) {
     for (MAGIC* n = s_list.head; n; n = n->next) {
         MagicVm* o = (MagicVm*)n->vm;

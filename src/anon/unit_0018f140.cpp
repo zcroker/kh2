@@ -216,6 +216,8 @@ void func_0018f410(BD_VALUE* bd) {
 // ---- 0018f428 from src/anon/tiny_auto80_queue.cpp
 namespace n0018f428 {
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
+// Script call: returns the object linked to a trap object, falling back to a default
+// object when it no longer exists.
 void func_0018f428(u32 a0) asm("_Z13func_0018f428j");
 void func_0018f428(u32 a0) {
     u32 s1 = a0;
@@ -387,6 +389,8 @@ void trap_damage_is_normal(BD_VALUE* bd) { bd->i = YS_DAMAGE_is_normal(bd->i); }
 
 // ---- 0018f6c0 from src/anon/auto80_199_queue.cpp
 namespace n0018f6c0 {
+// Script call: creates a magic attack object from the trap object with the call's
+// arguments.
 void func_0018f6c0(u32 a0) asm("_Z13func_0018f6c0j");
 void func_0018f6c0(u32 a0) {
     u32 s0 = a0;
@@ -752,6 +756,8 @@ void func_0018fc68(BD_VALUE* bd) {
 // ---- 0018fc80 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n0018fc80 {
 u32 YS__MAGIC__Start(u32, u32, u32, u32) asm("_Z16YS__MAGIC__Startjjjj");
+// Script call: starts a spell (magic) from the object in the slot with the given
+// arguments.
 u32 func_0018fc80(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_0018fc80jjjj");
 u32 func_0018fc80(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u;
@@ -958,6 +964,7 @@ void func_0018ffb8(u32 a0) {
 namespace n00190000 {
 u32 func_00105110(...) asm("func_00105110");
 u32 YS__VACUUM__dtor(...) asm("YS__VACUUM__dtor");
+// Frees the vacuum object held in a script slot, if any.
 void func_00190000(u32 a0) asm("_Z13func_00190000j");
 void func_00190000(u32 a0) {
     u32 r4 = a0, r16;

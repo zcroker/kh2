@@ -1621,6 +1621,8 @@ void strlen(...) asm("strlen");
 // strlen
 extern "C" void strcat(...) asm("strcat");
 u32 YI__MCARD__EntryChangedir(...) asm("YI__MCARD__EntryChangedir");
+// Changes the memory card directory to the game's save folder (root plus the save folder
+// name).
 /*TARGET 00241450*/
 u32 MCard::ChgDir(s32 doSync) {
     u32 t5 = D_0035ec8c;

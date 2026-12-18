@@ -473,6 +473,7 @@ u8* YS__ITEM_TABLE__Get(u32) asm("YS__ITEM_TABLE__Get");
 u32 YS__MESSAGE__Get(...) asm("YS__MESSAGE__Get");
 u32 func_00192c90(u32 a0, u32 a1) asm("func_00192c90");
 
+// Refills the used item slots of the four current party members from the item stock.
 void func_001a3710() asm("_ZN2YS4ITEM8RechargeEv");
 void func_001a3710() {
     s32 s0 = 0;
@@ -508,6 +509,7 @@ u32 YS__ITEM__MakeMessage(u8* a0, u32 a1, s32 a2) {
 // 001a37e8
 namespace i16 {
 u32 YS__ITEM__MakeMessage(u32, u32, u32, u32) asm("_Z21YS__ITEM__MakeMessagejjjj");
+// Builds an item message into a static buffer and returns it.
 u32 item_make_message_static(u32 a0, u32 a1, u32 a2, u32 a3) asm("item_make_message_static");
 u32 item_make_message_static(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r16 = 0u;
@@ -576,6 +578,8 @@ extern u8 saveram_battle asm("saveram_battle");
 W2368Ent* YS__SAVERAM_BATTLE__get_formram(void*, s32) asm("YS__SAVERAM_BATTLE__get_formram");
 W2368Info* YS__COMMAND_ELEM__Get(u16) asm("YS__COMMAND_ELEM__Get");
 u16 item_take_backyard_of_kind(s32) asm("item_take_backyard_of_kind");
+// Gets a form (or summon) from an item command: clears the form slot and fills the
+// matching form data.
 void YS__ITEM__GetForm(W2368Arg* a) asm("YS__ITEM__GetForm");
 void YS__ITEM__GetForm(W2368Arg* a) {
     W2368Ent* e = YS__SAVERAM_BATTLE__get_formram(&saveram_battle, 6);
@@ -595,6 +599,8 @@ namespace i21 {
 s32 has_ansem_entry(u32) asm("_ZN2Tz6JmInfo13HasAnsemEntryEj");
 u8* item_each(void*) asm("_ZN2YS10ITEM_TABLE4EachEPKS0_");
 void YS__ITEM__ReduceBackyard(u32, s32) asm("YS__ITEM__ReduceBackyard");
+// Takes one stocked item of kind `kind` from the backyard (stock) and returns its id, or
+// 0.
 u32 item_take_backyard_of_kind(u32 kind) asm("item_take_backyard_of_kind");
 u32 item_take_backyard_of_kind(u32 kind)
 {

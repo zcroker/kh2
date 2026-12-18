@@ -34,6 +34,7 @@
 namespace n0019ba60 {
 u32 YS__OBJ__is_valid(...) asm("YS__OBJ__is_valid");
 u32 func_0019baa8(...) asm("func_0019baa8");
+// Returns 1 when an object pointer is valid and the object is not being removed.
 u32 YS__OBJ__is_exist(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17YS__OBJ__is_existjjjj");
 u32 YS__OBJ__is_exist(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 s0 = a0;
@@ -833,6 +834,7 @@ void LOCKON::reset_player() { reinterpret_cast<LOCKONLayout*>(this)->player = 0;
 // ---- 0019ca28 from src/anon/batch_w43.cpp
 namespace n0019ca28 {
 void YS__TARGET__make_collision(void*, void*) asm("YS__TARGET__make_collision");
+// Sets the lock-on target and rebuilds its collision data.
 void lockon_set_target(u8* p, u32* s) asm("lockon_set_target");
 void lockon_set_target(u8* p, u32* s) {
     u32 buf[8];
@@ -919,6 +921,7 @@ void YS__LOCKON__libra(W231S* s) {
 // ---- 0019cbe8 from src/anon/tiny_auto80_queue.cpp
 namespace n0019cbe8 {
 u32 gauge_enemy_end_thunk(...) asm("gauge_enemy_end_thunk");
+// Releases the lock-on target's Libra (HP gauge) display.
 void lockon_release_libra(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20lockon_release_librajjjjjjjj");
 void lockon_release_libra(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
@@ -1362,6 +1365,7 @@ void recom_clear(u8* p) {
 // ---- 0019d548 from src/anon/tiny_auto80_queue.cpp
 namespace n0019d548 {
 u32 dk__LockOn__end(...) asm("dk__LockOn__end");
+// Ends the effect of a reaction command and clears it.
 void recom_end_effect(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z16recom_end_effectjjjjjjjj");
 void recom_end_effect(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;

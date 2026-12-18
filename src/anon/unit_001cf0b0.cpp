@@ -40,6 +40,8 @@ s32 YS__PLAYER__exec_reaction_command(Obj1cefb0*, Msg1cefb0*) asm("YS__PLAYER__e
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 s32 func_0017f5e0(void*, s32, f32, f32, void*) asm("_ZN2YS6MOTION4pushEiffPFvPNS_3OBJEE");
 
+// Mickey's message handler: plays his special reaction motions for messages 401/402,
+// else runs the normal reaction command.
 s32 func_001cefb0(Obj1cefb0* o, Msg1cefb0* m) asm("func_001cefb0");
 s32 func_001cefb0(Obj1cefb0* o, Msg1cefb0* m)
 {
@@ -1041,6 +1043,7 @@ void INDICATION_disable(u8* p) {
 namespace n001d0820 {
 extern u8 ys_player asm("ys_player");
 u32 YS__OBJ__is_exist(...) asm("YS__OBJ__is_exist");
+// Returns 1 when the player is Mickey (temporary player flag).
 u32 YS__MICKEY__IsExist() asm("_Z19YS__MICKEY__IsExistv");
 u32 YS__MICKEY__IsExist() {
     u32 result = 0;

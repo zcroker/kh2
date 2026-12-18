@@ -315,6 +315,8 @@ void YS__SUMMON__StartThreadFinalizer(void)
     YS__OBJ__StopEndAll(2);
 }
 
+// Returns 1 when a summon's call cutscene should play (by the summon effect setting:
+// always, or only the first time).
 s32 YS__SUMMON__IsPlayEvent(u32 id, YsSumObj* o)
 {
     if (o->field_810) return 0;

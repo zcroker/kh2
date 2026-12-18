@@ -60,6 +60,8 @@ extern s16 unit_load_queue_count asm("unit_load_queue_count");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
 void unitload_queue_pop_front(void) asm("unitload_queue_pop_front");
 s32 Tz__UnitLoad__ReadCallback(void) asm("Tz__UnitLoad__ReadCallback");
+// Unit load callback: marks a request as done, pops it from the queue and starts the
+// next read.
 void cb(u32 a0, u32 a1, u8* a2) asm("D_00292e60");
 void cb(u32 a0, u32 a1, u8* a2) {
     UnitLoadReq* r = (UnitLoadReq*)a2;
@@ -459,6 +461,8 @@ void Tz__ChgWeapon__LoadWeaponThread(void) asm("Tz__ChgWeapon__LoadWeaponThread"
 // 00292630: moved to src/anon/unit_00292620.cpp
 
 extern s16* chg_weapon_req_table asm("chg_weapon_req_table");
+// Returns 1 while a weapon change is pending (the loader task is running or a change
+// request is queued).
 /*TARGET 00293668*/
 s32 Tz__ChgWeapon__isExist(void) asm("Tz__ChgWeapon__isExist");
 s32 Tz__ChgWeapon__isExist(void) {
@@ -589,6 +593,8 @@ s32 get_bits5_at(void*, s32) asm("get_bits5_at");
 u32 func_002812c8(s32) asm("func_002812c8");
 void YS__OBJENTRY__ReadRequest(u32, u32, u32) asm("YS__OBJENTRY__ReadRequest");
 void func_00170888(u32) asm("func_00170888");
+// Loads the models of the four current party members (skipping empty slots) in a
+// background task.
 void task(u32 a0) asm("D_00293848");
 void task(u32 a0) {
     u32* m = func_001a8bd0(-1);
@@ -694,6 +700,8 @@ void YS__CHANGEIN__CHANGEIN(void*, s32, s32, s32) asm("YS__CHANGEIN__CHANGEIN");
 void YS__CHANGEIN__exec(void*, u8*) asm("YS__CHANGEIN__exec");
 void party_move_member_to_last(u32*, s32) asm("party_move_member_to_last");
 void func_00170888(u8*) asm("func_00170888");
+// Weapon change task: runs a form change or swaps a party member to the last slot, then
+// kills itself.
 void task(u8* p) asm("D_00293b08");
 void task(u8* p) {
     u8 buf[16];
@@ -766,6 +774,7 @@ void* ChgMember::GetMember() { return reinterpret_cast<void*>(chg_member_member)
 
 // 00293bd0 (was src/anon/auto80_199_queue.cpp)
 namespace n00293bd0 {
+// Loads a Journal image file (name built from `a0` and `a1`) into the menu image cache.
 /*TARGET 00293bd0*/
 /*AMBIG*/ void func_00293bd0(u32 a0, u32 a1, u32 a2);
 void func_00293bd0(u32 a0, u32 a1, u32 a2) {
@@ -789,6 +798,8 @@ u32 YS__OBJENTRY__make_mdlx_path(...) asm("YS__OBJENTRY__make_mdlx_path");
 void YS__CACHE_BUFF__remove_by_name(...) asm("YS__CACHE_BUFF__remove_by_name");
 void YS__OBJENTRY__ReadRequest(...) asm("YS__OBJENTRY__ReadRequest");
 extern u8 D_0035f4b8 asm("D_0035f4b8");
+// Journal: requests the model of object entry `a0`, removing its cached copy first when
+// asked.
 /*TARGET 00293c40*/
 void JMData::LoadObjRequest(s32 a0, bool a1) {
     u32 flag = (u32)a1 & 0xff;
@@ -1787,6 +1798,8 @@ typedef struct JmE { u16 a0, a2, a4, a6, a8, aa, ac, ae; } JmE;
 u8* func_00294000(s32) asm("func_00294000");
 s32 func_002941d8(JmE*) asm("func_002941d8");
 s32 Tz__JmWorldSel__GetCur2Idx(s32) asm("Tz__JmWorldSel__GetCur2Idx");
+// Returns the message id of a world's name in the Journal world list (two variants by
+// `b` and unlock state).
 /*TARGET 00295270*/
 u16 Tz__JmWorldSel__UpdateWorldName(s32 a, u8 b) asm("Tz__JmWorldSel__UpdateWorldName");
 u16 Tz__JmWorldSel__UpdateWorldName(s32 a, u8 b) {
@@ -1840,6 +1853,7 @@ namespace n002953c8 {
 
 u8* func_00294000(s32) asm("func_00294000");
 struct E2953 { s8 id; u8 pad[15]; };
+// Returns the Journal world list entry with id `id` (or the end of the list).
 /*TARGET 002953c8*/
 E2953* Tz__JmWorldSel__GetId2Info(s32 id) asm("Tz__JmWorldSel__GetId2Info");
 E2953* Tz__JmWorldSel__GetId2Info(s32 id) {

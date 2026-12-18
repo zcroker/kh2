@@ -107,6 +107,7 @@ void ObjCamera::initLockRadius() {
 
 // ---- 0013fda0 from src/anon/tiny_auto80_queue.cpp
 namespace n0013fda0 {
+// Clamps the camera distance to its minimum; returns 1 when it was clamped.
 u32 obj_clamp_min(u32 a0) asm("_Z13obj_clamp_minj");
 u32 obj_clamp_min(u32 a0) {                  
     ObjCamData* c = (ObjCamData*)a0;
@@ -123,6 +124,7 @@ u32 obj_clamp_min(u32 a0) {
 
 // ---- 0013fdc8 from src/anon/tiny_auto80_queue.cpp
 namespace n0013fdc8 {
+// Clamps the camera distance to its maximum; returns 1 when it was clamped.
 u32 obj_clamp_max(u32 a0) asm("_Z13obj_clamp_maxj");
 u32 obj_clamp_max(u32 a0) {                  
     ObjCamData* c = (ObjCamData*)a0;
@@ -255,6 +257,8 @@ namespace n001400b0 {
 f32 fabsf(f32) asm("fabsf");
 void obj_clamp_min(ObjCamData*) asm("obj_clamp_min");
 void obj_clamp_max(ObjCamData*) asm("obj_clamp_max");
+// Moves the camera distance toward the default lock-on distance by `x` each step,
+// clamped to the allowed range.
 void dk__ObjCamera__stepRadiusToDefaultLock(ObjCamData* p, f32 x) asm("dk__ObjCamera__stepRadiusToDefaultLock");
 void dk__ObjCamera__stepRadiusToDefaultLock(ObjCamData* p, f32 x)
 {
@@ -275,6 +279,8 @@ namespace n00140150 {
 f32 fabsf(f32) asm("fabsf");
 void obj_clamp_min(ObjCamData*) asm("obj_clamp_min");
 void obj_clamp_max(ObjCamData*) asm("obj_clamp_max");
+// Moves the camera distance halfway toward its default each step (by half of `x`),
+// clamped to the allowed range.
 void dk__ObjCamera__stepRadiusHalfToDefault(ObjCamData* p, f32 x) asm("dk__ObjCamera__stepRadiusHalfToDefault");
 void dk__ObjCamera__stepRadiusHalfToDefault(ObjCamData* p, f32 x)
 {
@@ -529,6 +535,8 @@ void eventcamera_get_saved_position(Q16*) asm("eventcamera_get_saved_position");
 f32 eventcamera_get_saved_fov(void) asm("eventcamera_get_saved_fov");
 f32 eventcamera_get_saved_roll(void) asm("eventcamera_get_saved_roll");
 void dk__EventCamera__resetEventInterpolation(void) asm("dk__EventCamera__resetEventInterpolation");
+// Copies the saved event camera (look-at point, position, field of view) into the game
+// camera while the event camera is blending back.
 void dk__ObjCamera__copyFromEventCamera(u8* p) asm("dk__ObjCamera__copyFromEventCamera");
 void dk__ObjCamera__copyFromEventCamera(u8* p) {
     if (!eventcamera_is_interpolating()) return;
@@ -892,6 +900,8 @@ extern u8 dk_obj_camera_instance[] asm("dk_obj_camera_instance");
 void func_0013fd78(ObjCamData*) asm("func_0013fd78");
 void dk__ObjCamera__reset(ObjCamData*) asm("dk__ObjCamera__reset");
 void dk__ObjCamera__update(ObjCamData*, u32) asm("dk__ObjCamera__update");
+// Computes the game camera's default view (resets and updates it once) and returns its
+// look-at point and position.
 void dk__ObjCamera__calcDefaultView(u8* a, u8* b) asm("dk__ObjCamera__calcDefaultView");
 void dk__ObjCamera__calcDefaultView(u8* a, u8* b) {
     u32 v = func_00140dc0();
@@ -974,6 +984,7 @@ u32 dk__ObjCamera__isExist(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001410c8 {
 u32 func_00140dc0(...) asm("func_00140dc0");
 u32 dk__ObjCamera__isExist(...) asm("dk__ObjCamera__isExist");
+// Returns 1 when the game camera exists and is in mode 7.
 u32 dk__ObjCamera__isMode7(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22dk__ObjCamera__isMode7jjjjjjjj");
 u32 dk__ObjCamera__isMode7(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;

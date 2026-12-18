@@ -178,6 +178,8 @@ f32 yi_sequence_get_total_time(u8* a0) {
 // 00239bf8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00239bf8 {
 u32 YI__SEQUENCE__ChangeNumber(...) asm("YI__SEQUENCE__ChangeNumber");
+// Sets the number shown by a sequence, rebuilding its digits only when the value
+// changes.
 /*TARGET 00239bf8*/
 void YI__SEQUENCE__SetNumber(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z23YI__SEQUENCE__SetNumberjjjjjjjj");
 void YI__SEQUENCE__SetNumber(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -276,6 +278,8 @@ u32 SEQUENCE::GetDrawMode() { return (((YiSequence*)this)->play_mode != 0); }
 // 00239d30 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00239d30 {
 u32 func_00239d30(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00239d30jjjjjjjj");
+// Returns the flags of key `a1` of a sequence (36-byte keys); bit 0 probably means
+// looping.
 /*TARGET 00239d30*/
 u32 func_00239d30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00239d30jjjjjjjj");
 u32 func_00239d30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -694,6 +698,7 @@ f32 yi_sequence_get_active_scale_y(u8* sequence) {
 // 0023a918 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023a918 {
 u32 YI__SEQUENCE__UpdateActive(...) asm("YI__SEQUENCE__UpdateActive");
+// Sequence query: probably returns a value of the active sequence when it is valid.
 /*TARGET 0023a918*/
 u32 func_0023a918(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023a918jjjjjjjj");
 u32 func_0023a918(u32 sequenceArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -711,6 +716,8 @@ u32 func_0023a918(u32 sequenceArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 // 0023a950 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0023a950 {
 u32 YI__SEQUENCE__UpdateActive(...) asm("YI__SEQUENCE__UpdateActive");
+// Sequence query: probably returns another value of the active sequence when it is
+// valid.
 /*TARGET 0023a950*/
 u32 func_0023a950(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_0023a950jjjjjjjj");
 u32 func_0023a950(u32 sequenceArg, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

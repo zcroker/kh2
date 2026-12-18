@@ -310,6 +310,7 @@ void YS__COLLISION_FLAG__clear(u32* p) {
 
 // ---- 0019f490 from src/anon/auto200_999.cpp
 namespace n0019f490 {
+// Sets collision flag `a1` in a flag word array.
 void YS__COLLISION_FLAG__enable(u32 a0, u32 a1) asm("_Z26YS__COLLISION_FLAG__enablejj");
 void YS__COLLISION_FLAG__enable(u32 a0, u32 a1) {
     u32 idx = a1 >> 5;
@@ -567,6 +568,7 @@ u32* YS__PLACE__GetElem(s32 idx, s32 id)
 namespace n0019f880 {
 u32 YS__PLACE__GetElem(...) asm("YS__PLACE__GetElem");
 u32 YS__MESSAGE__Get(...) asm("YS__MESSAGE__Get");
+// Returns the message text of the current place's name, or 0 when there is none.
 u32 func_0019f880() asm("_Z13func_0019f880v");
 u32 func_0019f880() {
     u32 elem = YS__PLACE__GetElem();
@@ -631,6 +633,7 @@ void YS__OBJ_ATTACK__OBJ_ATTACK(W1753S1* p, u32 v) {
 // ---- 0019f9a8 from src/anon/batch_w48.cpp
 namespace n0019f9a8 {
 void func_0018f028(void*) asm("func_0018f028");
+// Frees the eight attack slots of an object.
 void YS__OBJ_ATTACK__clear(u8* o) asm("YS__OBJ_ATTACK__clear");
 void YS__OBJ_ATTACK__clear(u8* o) {
     u8* p = o;

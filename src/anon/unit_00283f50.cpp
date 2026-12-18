@@ -33,6 +33,7 @@ namespace n00283f50 {
 
 void func_00170888(u32 a0) asm("_Z13func_00170888j");
 u32 func_00253b30(u32 a0, u32 a1) asm("_Z13func_00253b30jj");
+// Tutorial screen setup: loads the image file for the current tutorial page.
 /*TARGET 00283f50*/
 void Tz__CmTutorial__Setup(void) asm("_Z21Tz__CmTutorial__Setupv");
 void Tz__CmTutorial__Setup(void) {

@@ -422,6 +422,8 @@ struct VO { void (**vt)(VO*, s32, s32, VO*, s32); };
 void* func_0016abf8(VO*, s32, s32, s32) asm("func_0016abf8");
 QWord* func_001dc5f8(void*) asm("func_001dc5f8");
 QWord YS__OBJ__get_target_pos(VO*) asm("YS__OBJ__get_target_pos");
+// Oarashi breakable object: starts its tornado attack motion (two variants by state) and
+// places the attack effect at its target position.
 /*TARGET 002d2a90*/
 void Ti__MGOarashiGimObj__start_tornado_attack(VO* o) asm("Ti__MGOarashiGimObj__start_tornado_attack");
 void Ti__MGOarashiGimObj__start_tornado_attack(VO* o) {
@@ -780,6 +782,8 @@ namespace n002d34d8 {
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__STDOBJ___OVR_post_exec(u8*) asm("YS__STDOBJ___OVR_post_exec");
 u32 func_001c0cd8(u8*) asm("func_001c0cd8");
+// Oarashi breakable object post-update: counts down its timer and calls its break method
+// when it runs out.
 void func_002d34d8(u8* o) asm("func_002d34d8");
 void func_002d34d8(u8* o)
 {

@@ -55,6 +55,8 @@ typedef char check_ItemStatView_2b44[(offsetof(ItemStatView, field_2b44) == 0x2b
 
 // 0028f1e0 (from src/anon/batch_wcx.cpp)
 namespace n0028f1e0 {
+// Hermite interpolation between two animation keys at time `x`, using each key's value
+// and tangents.
 f32 hermite_key_interp(f32* a, f32* b, f32 x) asm("hermite_key_interp");
 f32 hermite_key_interp(f32* a, f32* b, f32 x)
 {
@@ -240,6 +242,7 @@ s32 func_00139d78_f6f0(u8*) asm("dk_obj2d_is_registered");
 s16* record884_type_index(s32) asm("record884_type_index");
 void func_00138c10_f6f0(u8*, s32) asm("func_00138c10");
 void func_0028d5d0(u8*) asm("func_0028d5d0");
+// Fades out the selection history entry `i` when it is on screen.
 void Tz__SelHist__FadeOut(s32 i) asm("Tz__SelHist__FadeOut");
 void Tz__SelHist__FadeOut(s32 i) {  // record884_refresh_by_index
     if (!sel_hist_entries.p) return;
@@ -547,6 +550,7 @@ void func_001386e0_fe38(u32, u32, u32, u32, s32, u32) asm("dk__Sprite__create");
 void func_00259020(u32, u32, u32, u32, u32, u16*, u32, u32) asm("func_00259020");
 void func_0028ff00(u8*) asm("func_0028ff00");
 union UH28f { u16 h; s32 i; };
+// Munny counter draw: sets its sprites and prints the digits of the value.
 void func_0028fe38_fe38(u8* p, u32 a1, u32 a2, u32 a3) asm("Tz__MunnyDraw__Create");
 void func_0028fe38_fe38(u8* p, u32 a1, u32 a2, u32 a3) {
     munnydraw_is_exist(p, a1, a2, a3);
@@ -1136,6 +1140,7 @@ namespace n002908f0 {
 void Tz__MenuFile__free(u32, u32, u32, u32) asm("_Z18Tz__MenuFile__freejjjj");
 void func_00290a60(void*) asm("func_00290a60");
 void func_00106450(void*) asm("func_00106450");
+// Frees a menu file: releases its data and its word table.
 void Tz__MenuFile__free(u32 a, u32, u32, u32) asm("_Z18Tz__MenuFile__freejjjj");
 void Tz__MenuFile__free(u32 a, u32, u32, u32) {
     u8* p = (u8*)a;

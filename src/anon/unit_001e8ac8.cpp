@@ -43,6 +43,8 @@ static inline void AssertFail(const char* expr, const char* file, u32 line)
     printf(str_ppp_part_file_line_fmt, file, line);  // device_vprintf_va
     asm volatile("break");
 }
+// Starts each particle emitter whose start time has been reached: creates its particle
+// object and marks the emitter as started.
 /*TARGET 001e8ac8*/
 void pppRunPartExec(PppMng* o) asm("pppRunPartExec");
 void pppRunPartExec(PppMng* o)
@@ -937,6 +939,8 @@ namespace n001ea458 {
 // --- 001ea458
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 PppPObj* pppCreatePObject(PppMng*, PppEmit*) asm("pppCreatePObject");
+// Creates a child particle object from an emitter and stores a 16-bit value in its work
+// data.
 /*TARGET 001ea458*/
 void ppp_create_child_pobject_u16(u32 a, PppPrmCreate8ac8* b, u16 c) asm("ppp_create_child_pobject_u16");
 void ppp_create_child_pobject_u16(u32 a, PppPrmCreate8ac8* b, u16 c) {
@@ -1414,6 +1418,8 @@ void sceVu0UnitMatrix(void*) asm("sceVu0UnitMatrix");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern PppPObj* ppp_cur_pobj asm("ppp_cur_pobj");
+// Particle matrix: scales a character effect part in X and Z from its settings, clamped
+// to a limit.
 /*TARGET 001eb0c8*/
 void pppChrSclXZMatrix(void* unused, f32* s) asm("pppChrSclXZMatrix");
 void pppChrSclXZMatrix(void* unused, f32* s) {
@@ -1461,6 +1467,8 @@ void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
 
 extern PppMng* ppp_part_mng asm("ppp_part_mng");
 extern PppPObj* ppp_cur_pobj asm("ppp_cur_pobj");
+// Particle matrix: scales a character effect part in Y (and X/Z to match) from its
+// settings, clamped to a limit.
 /*TARGET 001eb1b0*/
 void pppChrYSclXYZMatrix(void*, f32* v) asm("pppChrYSclXYZMatrix");
 void pppChrYSclXYZMatrix(void*, f32* v) {
@@ -1556,6 +1564,8 @@ void sceVu0ScaleVector(void*, void*, f32) asm("sceVu0ScaleVector");
 // vec_scale_by_f12
 void sceVu0MulVector(void*, void*, f32*) asm("sceVu0MulVector");
 void sceVu0MulMatrix(void*, void*, void*) asm("sceVu0MulMatrix");
+// Builds the current particle part's draw matrix without rotation: scales its axes and
+// applies the camera matrix.
 /*TARGET 001eb368*/
 void pppDrawMatrixNoRot(void) asm("pppDrawMatrixNoRot");
 void pppDrawMatrixNoRot(void)

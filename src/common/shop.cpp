@@ -57,6 +57,8 @@ void TASK_MANAGER__create_thread(u32, u32, u32, u32, u32);
 
 namespace SHOP {
 
+// Shop start task: locks the pad, stops field sounds, loads the shop overlay ovl_shop.x
+// and starts it.
 void Start(TASK* task) {
     pad_lock_all(task);
     func_0014c9d8(1);

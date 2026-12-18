@@ -238,6 +238,7 @@ s32 Afp::getCount(void* p) {
 
 // 002e64b8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002e64b8 {
+// Returns entry `a0` of an AFP animation data block by walking the entry sizes.
 /*TARGET 002e64b8*/
 u32 Ti__Afp__getData(s32 a0, u32 a1) asm("_Z16Ti__Afp__getDataij");
 u32 Ti__Afp__getData(s32 a0, u32 a1) {  // list_advance_count

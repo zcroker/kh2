@@ -169,6 +169,8 @@ s32 test_bit_field32(u8*, s32) asm("test_bit_field32");
 void Tz__Select__SetCurrent(u8*, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void func_00287cc0(s32) asm("func_00287cc0");
 void cmparty_update_help_mess(void) asm("cmparty_update_help_mess");
+// Sets up the second selection on the party screen: disables the current member, moves
+// the cursor to the next free slot and updates the help text.
 /*TARGET 0026c760*/
 void Tz__CmParty__Setup2ndSel(void) asm("Tz__CmParty__Setup2ndSel");
 void Tz__CmParty__Setup2ndSel(void)
@@ -317,6 +319,7 @@ L:
 
 // 0026cb38 (was src/anon/auto80_199_queue.cpp)
 namespace n0026cb38 {
+// Sets the help text of the party menu by mode and how many members are in the list.
 /*TARGET 0026cb38*/
 u32 cmparty_update_help_mess() asm("_Z24cmparty_update_help_messv");
 u32 cmparty_update_help_mess() {
@@ -545,6 +548,8 @@ namespace n0026d180 {
 s32 func_002576d0(void) asm("func_002576d0");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 extern u8* cm_party_work asm("cm_party_work");
+// Returns nonzero when the party menu has a warning on screen (the base check or any of
+// the five warning sprites).
 /*TARGET 0026d180*/
 s32 cmparty_is_exist_warning(void) asm("cmparty_is_exist_warning");
 s32 cmparty_is_exist_warning(void) {
@@ -644,6 +649,7 @@ void Tz__CmParty__MakeInOutMemberName(void) {
 
 // 0026d560 (was src/anon/auto80_199_queue.cpp)
 namespace n0026d560 {
+// Returns 1 when the party menu base sprite plays animation 313.
 /*TARGET 0026d560*/
 u32 cmparty_is_base_seq_313() asm("_Z23cmparty_is_base_seq_313v");
 u32 cmparty_is_base_seq_313() {
@@ -661,6 +667,7 @@ u32 cmparty_is_base_seq_313() {
 
 // 0026d5c0 (was src/anon/auto80_199_queue.cpp)
 namespace n0026d5c0 {
+// Sets the party menu base sprite to animation 313 if it is not already playing.
 /*TARGET 0026d5c0*/
 void cmparty_set_base_seq_313() asm("_Z24cmparty_set_base_seq_313v");
 void cmparty_set_base_seq_313() {
@@ -1192,6 +1199,7 @@ void Tz__Selector__CreateObj(void) {
 
 // 0026e340 (was src/anon/auto80_199_queue.cpp)
 namespace n0026e340 {
+// Party selector: calls leave on its menu object, then destroys it.
 /*TARGET 0026e340*/
 u32 selector_destroy_menu_obj() asm("_Z25selector_destroy_menu_objv");
 u32 selector_destroy_menu_obj() {
@@ -1265,6 +1273,8 @@ void MENU__pauseExit(void) asm("MENU__pauseExit");
 void Tz__Selector__CtrlSelector(void*) asm("Tz__Selector__CtrlSelector");
 void func_0026e8a0(void) asm("func_0026e8a0");
 s32 PauseTaskIsDone(void* a) asm("_ZN2Tz15PauseTaskIsDoneEz");
+// Party menu pause task step: exits the pause when finished, else runs the selector or
+// the confirm step by mode; returns 1 when done.
 /*TARGET 0026e5b8*/
 s32 PauseTaskIsDone(void* a) asm("_ZN2Tz15PauseTaskIsDoneEz");
 s32 PauseTaskIsDone(void* a) {
@@ -1517,6 +1527,8 @@ s32 func_0028d6e8(void*) asm("func_0028d6e8");
 extern Big1593* D_0035f104 asm("D_0035f104");
 extern void* selector_sel asm("selector_sel");
 extern Obj1593* D_0035f110 asm("D_0035f110");
+// Party selector: calls leave on its selection and the three member sprites still on
+// screen.
 /*TARGET 0026ebc0*/
 void Tz__Selector__LeaveAll(void) asm("Tz__Selector__LeaveAll");
 void Tz__Selector__LeaveAll(void) {
@@ -1636,6 +1648,7 @@ u32 func_00287bc0(...) asm("func_00287bc0");
 // 0x00263eb8: definition moved into src/anon/unit_002632d0.cpp
 
 extern "C" u32 func_00256e80(...) asm("func_00256e80");
+// Customize menu: fades out its windows when one of its modes is active.
 /*TARGET 0026ede0*/
 void cmcustom_fade_out_windows() asm("_Z25cmcustom_fade_out_windowsv");
 void cmcustom_fade_out_windows() {

@@ -260,6 +260,8 @@ extern u32 D_0035edd8 asm("D_0035edd8");
 extern u32 D_0035ede0 asm("D_0035ede0");
 extern u32 ttpt_score_msg asm("ttpt_score_msg");
 #define SETANIM(o, id) if (dk_obj2d_is_registered(o)) { if (func_0023f0c0(o) != (id)) func_0023f070(o, id, -1); }
+// Twilight Town menu: keeps its layouts looping and shows the info layout of the
+// selected entry.
 /*TARGET 0024d4a0*/
 void Tz__TTPT__LoopAll(void) asm("Tz__TTPT__LoopAll");
 void Tz__TTPT__LoopAll(void) {
@@ -291,6 +293,7 @@ s32 func_0028acc8(u32) asm("func_0028acc8");
 void func_0028abe0(u32) asm("func_0028abe0");
 void ttpt_leave_new_marks(void) asm("ttpt_leave_new_marks");
 void func_0028ce38(void) asm("func_0028ce38");
+// Twilight Town menu: calls leave on its layouts that are still on screen.
 void func_0024d5a8(void) asm("func_0024d5a8");
 void func_0024d5a8(void) {
     if (dk_obj2d_is_registered((u32)ttpt_layout)) ttpt_layout->vt[5](ttpt_layout);
@@ -659,6 +662,7 @@ extern u8* ttpt_sel asm("ttpt_sel");
 s32 func_002892f8(u8*) asm("func_002892f8");
 s32 func_0028acc8(u8*) asm("func_0028acc8");
 void select_clear_items(u8*) asm("select_clear_items");
+// Clears the items of the Twilight Town menu selections that are not active.
 /*TARGET 0024dea8*/
 void ttpt_clear_select_items(void) asm("ttpt_clear_select_items");
 void ttpt_clear_select_items(void)
@@ -802,6 +806,7 @@ extern u32 ttpt_layout asm("ttpt_layout");
 extern u32 ttpt_score_msg asm("ttpt_score_msg");
 extern u32 D_0035edf8 asm("D_0035edf8");
 static inline void Or8(u8* o) { *(u32*)&((YiSequence*)o)->flags.w |= 8; }
+// Creates the score cursor of the Twilight Town menu once its unlock flag is set.
 /*TARGET 0024e158*/
 void ttpt_create_score_cursor(void) asm("ttpt_create_score_cursor");
 void ttpt_create_score_cursor(void) {

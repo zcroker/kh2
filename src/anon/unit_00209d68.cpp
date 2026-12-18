@@ -46,6 +46,8 @@ void func_00209db8(void) {}
 namespace n00209dc0 {
 u32 sceVu0CopyMatrix(u32, u32, u32, u32) asm("_Z16sceVu0CopyMatrixjjjj");
 extern u8 ppp_part_matrix asm("ppp_part_matrix");
+// Particle draw matrix: builds the world matrix (with the part's rotation data) for
+// drawing.
 /*TARGET 00209dc0*/
 u32 pppRyjDrawMatrixWorldDttCon(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27pppRyjDrawMatrixWorldDttConjjjj");
 u32 pppRyjDrawMatrixWorldDttCon(u32 a0, u32 a1, u32 a2, u32 a3) {

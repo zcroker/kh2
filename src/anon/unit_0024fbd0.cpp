@@ -454,6 +454,7 @@ extern u8* lmmu_sel asm("lmmu_sel");
 s32 func_002892f8(u8*) asm("func_002892f8");
 s32 func_0028acc8(u8*) asm("func_0028acc8");
 void select_clear_items(u8*) asm("select_clear_items");
+// Clears the items of the LMMU menu selections that are not active.
 /*TARGET 00250698*/
 void lmmu_clear_select_items(void) asm("lmmu_clear_select_items");
 void lmmu_clear_select_items(void)

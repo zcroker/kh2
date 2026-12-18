@@ -191,6 +191,8 @@ namespace n0013f198 {
 u32 TASK__kill(...) asm("TASK__kill");
 u32 func_0013f020(...) asm("func_0013f020");
 u32 func_0014aba8(...) asm("func_0014aba8");
+// Fade-to-black jump effect task: waits for the fade out, then kills itself and runs the
+// jump.
 void dk__FadeBlackJumpEffect__jumpEffectOut_task(u32 a0) asm("_Z43dk__FadeBlackJumpEffect__jumpEffectOut_taskj");
 void dk__FadeBlackJumpEffect__jumpEffectOut_task(u32 a0) {
     u32 s0 = a0;

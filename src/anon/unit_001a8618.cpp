@@ -196,6 +196,8 @@ namespace n001a8930 {
 s32 func_00181500(u32) asm("func_00181500");
 u8* YS__AREAINFO__Get(u32, u32) asm("YS__AREAINFO__Get");
 struct Cond1a8 { u16 id, need, without; u8 lv; };
+// Returns 1 when a party member table entry applies to the area (id, required and
+// blocking story flags, level).
 s32 YS__MEMBER__TABLE__InitArea(Cond1a8* c, u32 id, u32 a2) asm("YS__MEMBER__TABLE__InitArea");
 s32 YS__MEMBER__TABLE__InitArea(Cond1a8* c, u32 id, u32 a2) {
     s32 r = 0;
@@ -468,6 +470,8 @@ namespace n001a8f68 {
 s32 YS__MEMBER__PartToMemberPart(void*) asm("YS__MEMBER__PartToMemberPart");
 s32 get_bits5_at(void*, s32) asm("get_bits5_at");
 void masked_byte_store(void*, s32, s32) asm("masked_byte_store");
+// Moves a party member to the last slot of the party order (swapping it with the one
+// there).
 void party_move_member_to_last(void* a0, void* a1) asm("party_move_member_to_last");
 void party_move_member_to_last(void* a0, void* a1) {
     s32 v = YS__MEMBER__PartToMemberPart(a1);

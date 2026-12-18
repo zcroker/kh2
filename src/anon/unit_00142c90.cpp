@@ -490,6 +490,8 @@ u32 state_set_slot(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // ---- 001433e8 from src/anon/auto80_199_queue.cpp
 namespace n001433e8 {
+// Room model update: clears the room's draw list, updates its model and plays its
+// animation by the frame time unless paused.
 void func_001433e8(void) asm("_Z13func_001433e8v");
 void func_001433e8(void) {
     dk__OctDrawFile__clearObjDrawList(dk_octree_draw_file);
@@ -570,6 +572,7 @@ struct PoolI {
 struct S_00143520 { u8 pad[48]; Vec4 pos; u8 pad2[32]; s16 h96, h98, h100; u8 pad3[6]; f32 f108; u8 pad4[8]; u32 w120; u8 pad5[20]; };
 void obj_reset_state_vectors(S_00143520*) asm("obj_reset_state_vectors");
 void dk__Octree__getOnPolygonInfo(S_00143520*, u32) asm("dk__Octree__getOnPolygonInfo");
+// Reads the map polygon info under a point with default search settings.
 void dk__Octree__getOnPolygonInfo_2(Vec4* v, u32 a1) asm("dk__Octree__getOnPolygonInfo_2");
 void dk__Octree__getOnPolygonInfo_2(Vec4* v, u32 a1) {
     S_00143520 s;
@@ -729,6 +732,8 @@ struct W78VecC { f32 x,y,z,w; W78VecC(const W78VecC& o) { asm volatile("lq $8, 0
 void pointlight_calc_color(void*, W78VecC) asm("pointlight_calc_color");
 extern u8* dk_octree_ocl_file asm("dk_octree_ocl_file");
 struct W78Hit { u8 pad[12]; u8* tbl; };
+// Reads the map color under a point: casts a line into the collision octree and uses the
+// hit polygon's color index (or 0).
 void* dk__Octree__getColorInfo(void* self, W78VecC* v) asm("dk__Octree__getColorInfo");
 void* dk__Octree__getColorInfo(void* self, W78VecC* v) {
     W78Vec a;
@@ -859,6 +864,7 @@ extern Word dk_octree_coll_file asm("dk_octree_coll_file");
 s32 dk__ObjOcc__intersectLine(u32, u32, u16*, u32, u32, u32, u32*, u32, u32) asm("dk__ObjOcc__intersectLine");
 void func_00141c18(void*, u32, u32, u32, u32) asm("func_00141c18");
 s32 dk__OctCollFile__intersectLine(void*, u32, u32, u16*, u32) asm("dk__OctCollFile__intersectLine");
+// Casts a line through the room octree and returns the hit polygon id and its flags.
 s32 dk__Octree__intersectLine(u32 a0, u32 a1, u16* out, Word* flag, u32 a4) asm("dk__Octree__intersectLine");
 s32 dk__Octree__intersectLine(u32 a0, u32 a1, u16* out, Word* flag, u32 a4)
 {
@@ -979,6 +985,8 @@ namespace n00143ee8 {
 extern u32 dk_octree_coll_file asm("dk_octree_coll_file");
 extern u32 dk_octree_och_file asm("dk_octree_och_file");
 u32* func_00142398(u32, u32) asm("_Z13func_00142398jj");
+// Reads the attribute of collision polygon `a0` from the extra collision file or the
+// main one.
 void dk__Octree__getAttr(u32 a0, u32 a1) asm("_Z19dk__Octree__getAttrjj");
 void dk__Octree__getAttr(u32 a0, u32 a1) {
     u32 t5 = a0 & 0xFFFFu;
@@ -1026,6 +1034,8 @@ extern u8  D_0034881f asm("D_0034881f");
 extern u32 D_00348820 asm("D_00348820");
 extern u32 D_00348830 asm("D_00348830");
 void dk__OctCollFile__selectOcclusionFrustum(...) asm("dk__OctCollFile__selectOcclusionFrustum");
+// Selects the occlusion data for the camera frustum, when the map has an occlusion file
+// and occlusion is on.
 void func_00143f78(u32 a0, u32 a1) asm("_Z13func_00143f78jj");
 void func_00143f78(u32 a0, u32 a1) {
     D_00348820 = 0;

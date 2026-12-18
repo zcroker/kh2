@@ -63,6 +63,8 @@ void cmcomm_item_font_icon(s32, void*, u32, u32) asm("cmcomm_item_font_icon");
 s32 func_002595e0(void) asm("func_002595e0");
 u32 YS__MESSAGE__Get(u32) asm("YS__MESSAGE__Get");
 void func_002595e8(void*, u32) asm("func_002595e8");
+// Item info window: shows the "empty" text for slot `n` (a generic message when
+// negative).
 /*TARGET 00282cb8*/
 void Tz__ItemInfo__MakeEmptyMsg(u8* p, s32 n) asm("Tz__ItemInfo__MakeEmptyMsg");
 void Tz__ItemInfo__MakeEmptyMsg(u8* p, s32 n) {
@@ -651,6 +653,7 @@ namespace n00283ab8 {
 struct U16_ShopEnt { u8 pad[4]; u16 id; u8 type; u8 pad2; };
 extern U16_ShopEnt cm_tutorial_table[] asm("cm_tutorial_table");
 s32 func_00181500(u32) asm("func_00181500");
+// Returns 1 when any tutorial of type `type` (any when -1) is unlocked.
 /*TARGET 00283ab8*/
 s32 Tz__CmTutorial__isDrawType(s32 type) asm("Tz__CmTutorial__isDrawType");
 s32 Tz__CmTutorial__isDrawType(s32 type) {
@@ -694,6 +697,8 @@ extern E8b283c50 cm_tutorial_table[] asm("cm_tutorial_table");
 s32 func_00181500(u16) asm("func_00181500");
 struct Sv283c50 { u8 pad[200]; u32 bits[1]; };
 Sv283c50* func_00258048() asm("func_00258048");
+// Copies cleared tutorial flags into save data: sets the save bit for each tutorial
+// whose story flag is already set.
 /*TARGET 00283c50*/
 void Tz__CmTutorial__UpdateSram(void) asm("Tz__CmTutorial__UpdateSram");
 void Tz__CmTutorial__UpdateSram(void) {

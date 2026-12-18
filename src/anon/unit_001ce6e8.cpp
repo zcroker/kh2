@@ -57,6 +57,8 @@ struct Vq { f32 x, y, z, w; Vq& operator=(const Vq& s) { if (this != &s) asm vol
 namespace g001ce740 {
 void YS__ACTION_JUMP__control(u32, u8*) asm("YS__ACTION_JUMP__control");
 Vq YS__OBJ__get_wish_dir() asm("YS__OBJ__get_wish_dir");
+// Move step: keeps the wished move direction while the move flag is set, else stops the
+// object's movement.
 void func_001ce740(u32 a, u8* o) asm("func_001ce740");
 void func_001ce740(u32 a, u8* o) {
     YsObj1ce6e8* ob = (YsObj1ce6e8*)o;
@@ -112,6 +114,7 @@ void func_001ce850(u32, u8* o) {
 // ---- 001ce880 from src/anon/tiny_auto80_solver.cpp
 namespace n001ce880 {
 u32 Tz__Mg2DTron__Mg2DTron(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22Tz__Mg2DTron__Mg2DTronjjjjjjjj");
+// Light cycle base constructor: resets its state and request and builds its parts.
 u32 YS__LIGHTCYCLE__LIGHTCYCLE_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z31YS__LIGHTCYCLE__LIGHTCYCLE_basejjjjjjjj");
 u32 YS__LIGHTCYCLE__LIGHTCYCLE_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
@@ -129,6 +132,7 @@ u32 YS__LIGHTCYCLE__LIGHTCYCLE_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 
 // ---- 001ce8b8 from src/anon/tiny_auto80_solver.cpp
 namespace n001ce8b8 {
 u32 Tz__Mg2DTron__Mg2DTron(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z22Tz__Mg2DTron__Mg2DTronjjjjjjjj");
+// Light cycle constructor: resets its state and request and builds its parts.
 u32 YS__LIGHTCYCLE__LIGHTCYCLE(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26YS__LIGHTCYCLE__LIGHTCYCLEjjjjjjjj");
 u32 YS__LIGHTCYCLE__LIGHTCYCLE(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
@@ -252,6 +256,8 @@ void YS__LIGHTCYCLE__check_turn(Cea* o, u8* e, u64* pad) {
 
 // ---- 001ceb40 from src/anon/auto80_199_queue.cpp
 namespace n001ceb40 {
+// Creates the light cycle trail sequences for each side flagged in the light cycle's
+// side mask.
 void YS__LIGHTCYCLE__create_seq_sides(u8* lightCycle, u32 a1) asm("_Z32YS__LIGHTCYCLE__create_seq_sidesPhj");
 void YS__LIGHTCYCLE__create_seq_sides(u8* lightCycle, u32 a1) {
     s32 i = 0;
@@ -505,6 +511,8 @@ void YS__OBJ__get_dir(W1789Vec*, W1789Obj*) asm("YS__OBJ__get_dir");
 void YS__MATH__VectorRotY(W1789Vec*, W1789Vec*, f32) asm("YS__MATH__VectorRotY");
 void func_0016aef0(W1789Obj*, W1789Vec*) asm("func_0016aef0");
 void YS__PLAYER___OVR_exec(W1789Obj*) asm("YS__PLAYER___OVR_exec");
+// Temporary player update: turns and moves by its current state (turn left, turn right,
+// ...) unless paused.
 void YS__TRPLAYER___OVR_exec(W1789Obj* p) asm("YS__TRPLAYER___OVR_exec");
 void YS__TRPLAYER___OVR_exec(W1789Obj* p) {
     if (p->flags & 4) return;

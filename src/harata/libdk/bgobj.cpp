@@ -947,6 +947,7 @@ static inline O161030* next_161030(O161030* p) {
     if (p == 0) return dk_bgobj_list;
     return p->next;
 }
+// Returns the `n`-th visible background object, or 0.
 O161030* dk__BgObj__getNth(s32 n) asm("dk__BgObj__getNth");
 O161030* dk__BgObj__getNth(s32 n) {
     O161030* p = 0;

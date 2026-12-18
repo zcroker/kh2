@@ -47,6 +47,7 @@ void sa__MUSICAL_CLEAR__startClear(void) {
     func_002251c8(12020);
 }
 
+// Atlantica musical: creates and shows the "failed" sprite.
 void sa__MUSICAL_CLEAR__startFailed(void) {
     u8* h = *(u8**)(*(u8**)(D_00340000 + 32640) + 20);
     u8* o = (**(AllocFn**)h)(h, 408, 0);

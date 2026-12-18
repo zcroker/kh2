@@ -287,6 +287,8 @@ static inline f32 Normalize(QWord* v)
                  : "=f"(r) : "r"(v) : "$8", "memory");
     return r;
 }
+// Builds an orthonormal basis from a forward and up vector (forward, up, side rows,
+// normalized, w zeroed).
 /*TARGET 00128d40*/
 void vec4_copy_normalize(const QWord* fwd, const QWord* up, QWord* out) asm("vec4_copy_normalize");
 void vec4_copy_normalize(const QWord* fwd, const QWord* up, QWord* out) {  // vec4_copy_normalize
@@ -347,6 +349,8 @@ static inline W1888eM* w1888eWorld(W1888eC* ctx, W1888eP* pose, s32 i) {
     if (i < m->boneCount) return &pose->world[i];
     return &ctx->worldX[i - m->boneCount];
 }
+// Gets a constraint position for a bone: the world position of bone `i`, or the midpoint
+// of bones `i` and `j`.
 /*TARGET 00128e98*/
 void kn__MotionPrototype0__getCnsPos(W1888eC* ctx, W1888eP* pose, s32 i, s32 j, W1888eV* out, W1888eM* m, W1888eV* out2) asm("kn__MotionPrototype0__getCnsPos");
 void kn__MotionPrototype0__getCnsPos(W1888eC* ctx, W1888eP* pose, s32 i, s32 j, W1888eV* out, W1888eM* m, W1888eV* out2)

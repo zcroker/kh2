@@ -753,6 +753,7 @@ struct VObj436 { void** vt; u8 pad[432]; };
 extern VObj436 (*jm_mini_game_grid)[2] asm("jm_mini_game_grid");
 void jiminy_leave_list_rows(void) asm("jiminy_leave_list_rows");
 void jiminy_leave_list_rows2(void) asm("jiminy_leave_list_rows2");
+// Hides the Journal minigame list grid (10 rows of 2 cells) and the list frames.
 /*TARGET 002a8258*/
 void jmminigame_leave_list(void) asm("jmminigame_leave_list");
 void jmminigame_leave_list(void) {

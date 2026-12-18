@@ -163,6 +163,7 @@ u32 func_0023f908(...) asm("func_0023f908");
 u32 func_00103570(...) asm("func_00103570");
 void func_00236a58(...) asm("func_00236a58");
 void func_0023c100(...) asm("func_0023c100");
+// Menu basic setup: loads the image freeze and layout of the basic menu screen.
 /*TARGET 00288370*/
 void MenuBasic::Setup() {
     u32 s2 = func_0023f948(D_0035f334, 0);
@@ -367,6 +368,8 @@ u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 void func_00138c10(u32, u32) asm("func_00138c10");
 u32 func_00258cd8(...) asm("func_00258cd8");
 void func_00258bc0(u32) asm("func_00258bc0");
+// Starts the menu fade out and remembers the callback to run when it ends (runs a
+// pending callback directly when there is one).
 /*TARGET 00288750*/
 void MenuBasic::EndFade(void (*cb)()) {
     u32 s1 = (u32)cb;
@@ -416,6 +419,7 @@ namespace Tz { // method 00288820
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 u32 func_00258cd8(...) asm("func_00258cd8");
 u32 func_00258c48(...) asm("func_00258c48");
+// Returns 1 when the menu fade has finished.
 /*TARGET 00288820*/
 u32 MenuBasic::CheckFade() {
     u32 result;

@@ -343,6 +343,7 @@ void sa__EVENT__set_objcamera_event_in(s16) asm("sa__EVENT__set_objcamera_event_
 extern u8 D_0035de0a[] asm("D_0035de0a");
 extern u8 D_0035de0c[] asm("D_0035de0c");
 extern s32 D_0035de10 asm("D_0035de10");
+// Event command: switches the game camera on or off during an event (camera mode 0/1).
 /*TARGET 00232070*/
 void sa__EVENT__set_bin_seq_objcamera(s16* p) asm("sa__EVENT__set_bin_seq_objcamera");
 void sa__EVENT__set_bin_seq_objcamera(s16* p) {
@@ -920,6 +921,7 @@ namespace n00232d60 {
 u32 sa__EVENT__checkStart(...) asm("sa__EVENT__checkStart");
 void SOUND__silentBgSeOn(...) asm("SOUND__silentBgSeOn");
 void SOUND__silentBgSeOff(...) asm("SOUND__silentBgSeOff");
+// Event command: silences or restores the background sound effects.
 /*TARGET 00232d60*/
 void sa__EVENT__set_bin_seq_bgse(u8* evCmdBU) asm("_Z27sa__EVENT__set_bin_seq_bgsePh");
 void sa__EVENT__set_bin_seq_bgse(u8* evCmdBU) {

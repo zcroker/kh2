@@ -1103,6 +1103,8 @@ u8* func_00257770(void) asm("func_00257770");
 u16 Tz__CmComm__GetItemIconMsgId(u8) asm("Tz__CmComm__GetItemIconMsgId");
 u8* Tz__CmItem__isSoraOnly(s32) asm("Tz__CmItem__isSoraOnly");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Item menu: builds the "cannot use this item" warning message for the selected item,
+// with its icon and name.
 /*TARGET 002615b0*/
 void Tz__CmItem__SetupItemUseWarning(void) asm("Tz__CmItem__SetupItemUseWarning");
 void Tz__CmItem__SetupItemUseWarning(void) {
@@ -1205,6 +1207,8 @@ u8* func_00257770(void) asm("func_00257770");
 u16 Tz__CmComm__GetItemIconMsgId(u8) asm("Tz__CmComm__GetItemIconMsgId");
 u8* Tz__CmItem__isSoraOnly(s32) asm("Tz__CmItem__isSoraOnly");
 void func_00287cc0(s32) asm("func_00287cc0");
+// Item menu: builds the "discard this item?" confirm message for the selected item, with
+// its icon and name.
 /*TARGET 00261820*/
 void Tz__CmItem__SetupItemDumpConfirm(void) asm("Tz__CmItem__SetupItemDumpConfirm");
 void Tz__CmItem__SetupItemDumpConfirm(void) {
@@ -1531,6 +1535,7 @@ namespace n00262160 {
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 u32 func_0028acc8(...) asm("func_0028acc8");
 u32 cmtop_any_obj_exists(...) asm("cmtop_any_obj_exists");
+// Returns 1 when the item menu top part is on screen or its list selection is active.
 /*TARGET 00262160*/
 u32 Tz__CmItem__isExistTop() asm("_Z22Tz__CmItem__isExistTopv");
 u32 Tz__CmItem__isExistTop() {
@@ -1753,6 +1758,8 @@ void LeaveStock(void*) {
 namespace n00262650 {
 u32 func_00257770() asm("func_00257770");
 u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
+// Returns nonzero when any of the item menu's stock sprites (the list, its five rows or
+// the header) is still on screen.
 /*TARGET 00262650*/
 u32 Tz__CmItem__isExistStock(void) asm("Tz__CmItem__isExistStock");
 u32 Tz__CmItem__isExistStock(void) {
@@ -1906,6 +1913,7 @@ void func_00138c10(u32, s32) asm("func_00138c10");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern s32 D_00373278 asm("D_00373278");
 extern s32 D_0037327c asm("D_0037327c");
+// Item menu: clears the "new" mark of the selected item once it is seen.
 /*TARGET 00262a30*/
 void Tz__CmItem__DrawUpdate(void) asm("Tz__CmItem__DrawUpdate");
 void Tz__CmItem__DrawUpdate(void) {

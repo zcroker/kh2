@@ -194,6 +194,8 @@ struct Q134668 {
 } __attribute__((aligned(16)));
 u8* kn__getCamera(s32) asm("kn__getCamera");
 V11a858 kn__Camera__getEyeFromMatrix(u8*) asm("kn__Camera__getEyeFromMatrix");
+// Chicken Little: returns a point in front of the camera eye along the view direction
+// (probably where the summon aims).
 V11a858 kn__ChickenLittle__calc_center(void) asm("kn__ChickenLittle__calc_center");
 V11a858 kn__ChickenLittle__calc_center(void) {
     u8* c = kn__getCamera(1);
@@ -462,6 +464,8 @@ s32 func_00111e38(s32) asm("func_00111e38");
 void kn__ChickenLittle__update_lockon(s32) asm("kn__ChickenLittle__update_lockon");
 u8* kn__getCamera(s32) asm("kn__getCamera");
 void func_0016aef0(s32, f32*) asm("func_0016aef0");
+// Chicken Little first-person view update: updates the lock-on and points the summon
+// along the camera's forward direction.
 void kn__ChickenLittle__exec_fps(s32 a) asm("kn__ChickenLittle__exec_fps");
 void kn__ChickenLittle__exec_fps(s32 a) {
     s32 h = func_00111e38(0);

@@ -46,6 +46,8 @@ void W1786_wtarget(W1786Vn*, void*, W1786Vn*) asm("_Z17sceVu0ApplyMatrixjjjj");
 void sceVu0ScaleVector(void*, W1786Vn*, f32) asm("sceVu0ScaleVector");
 void func_001faea8(void*, s32, s32) asm("func_001faea8");
 extern u8* ppp_cur_pobj asm("ppp_cur_pobj");
+// Draws the looping lens flare effect part, then places its glow at the part's projected
+// screen position.
 /*TARGET 001fb3c8*/
 void pppKeLnsLpTDraw(u8* a0, s32 a1, W1786A1fb* a2) asm("pppKeLnsLpTDraw");
 void pppKeLnsLpTDraw(u8* a0, s32 a1, W1786A1fb* a2) {
@@ -69,6 +71,7 @@ namespace n001fb478 {
 struct W1761S1 { u8 pad[0x8c]; u8 b8c; u8 b8d; u8 p2[0x9c - 0x8e]; s32 w9c; u8 p3[8]; s32 wa8; u8 p4[0xc0 - 0xac]; u8 bc0; u8 bc1; };
 void KeLnsLp_Init(void*) asm("KeLnsLp_Init");
 extern u8 D_003590b0 asm("D_003590b0");
+// Sets up the looping lens flare part and gives it the next flare id.
 /*TARGET 001fb478*/
 void pppKeLnsLpTCon(char* a0, s32** a1) asm("pppKeLnsLpTCon");
 void pppKeLnsLpTCon(char* a0, s32** a1) {
@@ -156,6 +159,8 @@ void sceVu0CopyVector(void*, void*) asm("sceVu0CopyVector");
 // memcpy16
 void ke_lns_arnd_draw_work(void*, s32, s32) asm("ke_lns_arnd_draw_work");
 extern u8 ppp_part_scale[] asm("ppp_part_scale");
+// Draws the "around" lens flare effect part with its color scaled by the effect
+// manager's color scale.
 /*TARGET 001fb5b8*/
 void pppKeLnsArndTDraw(u8* base, u8* c, u8* pppCmd) asm("pppKeLnsArndTDraw");
 void pppKeLnsArndTDraw(u8* base, u8* c, u8* pppCmd)
@@ -336,6 +341,8 @@ extern u8 ppp_part_scale[] asm("ppp_part_scale");
 void sceVu0CopyVector(u8*, void*) asm("sceVu0CopyVector");
 // memcpy16
 void ke_lns_crn_draw_work(u8*, s32, s32) asm("ke_lns_crn_draw_work");
+// Draws the corner lens flare effect part with its color scaled by the effect manager's
+// color scale.
 /*TARGET 001fb9a8*/
 void pppKeLnsCrnTDraw(u8* base, u8* in, u8* desc) asm("pppKeLnsCrnTDraw");
 void pppKeLnsCrnTDraw(u8* base, u8* in, u8* desc)
@@ -374,6 +381,7 @@ struct Arg2 { void* a; s32 b; void* c; f32 d; s16 e; u16 f; void* g; };
 extern u8 ppp_proj_matrix asm("ppp_proj_matrix");
 void KeLnsFls_Draw(Arg2*, s32) asm("KeLnsFls_Draw");
 struct T2 { u8 pad[0x20]; f32 f20; s32 w24; f32 f28; u16 h2c; };
+// Draws the lens flare work with the projection matrix.
 /*TARGET 001fbab8*/
 void ke_lns_fls_draw_work(T2* a0) asm("ke_lns_fls_draw_work");
 void ke_lns_fls_draw_work(T2* a0) {
@@ -416,6 +424,8 @@ extern u8 ppp_part_scale asm("ppp_part_scale");
 void sceVu0CopyVector(u8*, void*) asm("sceVu0CopyVector");
 // memcpy16
 void ke_lns_fls_draw_work(u8*, s32, s32) asm("ke_lns_fls_draw_work");
+// Draws the lens flare effect part with its color scaled by the effect manager's color
+// scale.
 /*TARGET 001fbb98*/
 void pppKeLnsFlsTDraw(u8* a, u8* col, u8* c) asm("pppKeLnsFlsTDraw");
 void pppKeLnsFlsTDraw(u8* a, u8* col, u8* c)

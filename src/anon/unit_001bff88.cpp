@@ -215,6 +215,8 @@ u32 YS__ATTACK_CHECK__is_strike(u32* bits, YsAttack* o) {
 // ---- 001c0298 from src/anon/batch_w56.cpp
 namespace n001c0298 {
 inline bool is_kind_5_or_6(u8 v) { return (u8)(v - 5) < 2; }
+// Returns 1 when an attack may hit this target: not already hit by this attack id and in
+// a compatible combo group.
 s32 YS__ATTACK_CHECK__is_hit(YsAttackCheck* a, YsAttack* b) asm("YS__ATTACK_CHECK__is_hit");
 s32 YS__ATTACK_CHECK__is_hit(YsAttackCheck* a, YsAttack* b)
 {

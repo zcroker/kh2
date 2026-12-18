@@ -503,6 +503,8 @@ void sa__MUSICAL_INPUT__initFace(W1636Score* score) {
     }
 }
 
+// Atlantica musical: shows Sebastian's (probably) face sprite on the score for type 4
+// scores.
 void sa__MUSICAL_INPUT__setFace(u8* p, u32 show) {
     W1636Score* score = (W1636Score*)p;
     if (musical_score_is_type4(score) == 0) {
@@ -616,6 +618,7 @@ void sa__MUSICAL_INPUT__ExcellentScore(s32 a) {
     sa__MUSICAL_INPUT__GoodScore((s32)((f32)a * 1.5f));
 }
 
+// Atlantica musical: adds a note's score (never negative in stage 5) and returns it.
 s32 func_0022afe8_impl(s32 a0) asm("sa__MUSICAL_INPUT__GoodScore");
 s32 func_0022afe8_impl(s32 a0) {
     s32 s0 = a0;
@@ -646,6 +649,8 @@ s32 func_0022b028_impl(s32 n) {
     return n;
 }
 
+// Atlantica musical: clears the combo and prints Excellent or Bad for a note, then
+// updates the score.
 void func_0022b0a0(s32 a0, void* a1) {
     sa__MUSICAL__clearCombo(a0);
     s32 n = func_0022b028_impl(a0);

@@ -84,6 +84,7 @@ void func_00242008(Q* q) {
 // 00242048 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00242048 {
 u32 func_00106450(...) asm("func_00106450");
+// Memory card system destructor: frees its work data.
 /*TARGET 00242048*/
 void Tz__McSys__dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z15Tz__McSys__dtorjjjjjjjj");
 void Tz__McSys__dtor(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

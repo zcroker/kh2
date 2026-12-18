@@ -1631,6 +1631,8 @@ Flags* func_002a9d68(void) asm("func_002a9d68");
 Ent* YS__JIGSAW__Each(Ent*) asm("YS__JIGSAW__Each");
 s32 YS__JIGSAW__is_get(Ent*) asm("YS__JIGSAW__is_get");
 s32 func_00181500(u16) asm("func_00181500");
+// Marks newly collected puzzle pieces in the Journal "new" flags (both the piece itself
+// and its completed picture).
 void Tz__JmNewInfo__CheckPuzzle(void) asm("Tz__JmNewInfo__CheckPuzzle");
 void Tz__JmNewInfo__CheckPuzzle(void) {
     Ent* e = 0;
@@ -2291,6 +2293,8 @@ struct w243_L4 { u8 pad[8]; s32 n; };
 w243_L4* func_00294000(s32) asm("func_00294000");
 s32 Tz__JmNewInfo__GetAlbumWorldIdx(s32, s32) asm("Tz__JmNewInfo__GetAlbumWorldIdx");
 extern JmSram* jm_complete_flags asm("jm_complete_flags");
+// Returns 1 when every album entry of world `a` in the Journal has its completed bit
+// set, else 0.
 s32 Tz__JmComplete__isAlbumComp(s32 a) asm("Tz__JmComplete__isAlbumComp");
 s32 Tz__JmComplete__isAlbumComp(s32 a) {
     s32 i; s32 ok = 1;
@@ -2342,6 +2346,8 @@ void Tz__JmComplete__CheckBattle()
 namespace n002ad660 {
 u8* func_00294000(u32) asm("func_00294000");
 extern JmSram* jm_complete_flags asm("jm_complete_flags");
+// Returns 1 when every battle (enemy) entry of the Journal has its completed bit set,
+// else 0.
 s32 Tz__JmComplete__isBattleComp(void) asm("Tz__JmComplete__isBattleComp");
 s32 Tz__JmComplete__isBattleComp(void) {
     s32 r = 1;

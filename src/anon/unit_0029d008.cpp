@@ -407,6 +407,7 @@ void Tz__JmDic__CreateCharaInfo(void)
 // 0029da68 (was src/anon/tiny_auto80_solver.cpp)
 namespace n0029da68 {
 u32 func_00294000(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00294000jjjjjjjj");
+// Returns the character entry for index `a0` from Journal data table 3.
 /*TARGET 0029da68*/
 u32 jmdic_info3_entry(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z17jmdic_info3_entryjjjjjjjj");
 u32 jmdic_info3_entry(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -676,6 +677,7 @@ void func_0028dcc0(u32, u32) asm("func_0028dcc0");
 extern u32 jiminy_item_seq asm("jiminy_item_seq");
 extern u32 jiminy_item_image asm("jiminy_item_image");
 extern u32 jiminy_layout asm("jiminy_layout");
+// Journal characters page: creates the character info sprite if it is not on screen.
 /*TARGET 0029dfc0*/
 void JmDic::SetupCharaInfo() {
     u32 s1 = func_002766d0();
@@ -849,6 +851,7 @@ u8 jmdic_is_exist_row_obj(s32 i) {
 
 // 0029e338 (was src/anon/auto80_199_queue.cpp)
 namespace n0029e338 {
+// Returns 1 when Journal character row `a0` is on screen and in state 8.
 /*TARGET 0029e338*/
 u32 jmdic_row_obj_is_state8(u32 a0) asm("_Z23jmdic_row_obj_is_state8j");
 u32 jmdic_row_obj_is_state8(u32 a0) {
@@ -1125,6 +1128,7 @@ u32 func_00103eb0() asm("func_00103eb0");
 void to_1025f8(u32, u32) asm("to_1025f8");
 // to_1025f8
 extern "C" void glow_destroy_panel() asm("glow_destroy_panel");
+// Destroys the Journal glow panel and its task, restoring the saved setting.
 /*TARGET 0029e9d0*/
 void Glow::menuDestroy() {
     if (D_0035f5c0 == 0) {

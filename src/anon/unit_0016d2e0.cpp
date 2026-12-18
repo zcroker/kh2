@@ -95,6 +95,7 @@ extern s8 D_004f62d0 asm("D_004f62d0");
 extern Vec4 D_004f62e0 asm("D_004f62e0");
 void func_002fd188(void (*)(void)) asm("atexit");
 void func_0016e880(void) asm("func_0016e880");
+// Script call: subtracts two vectors and returns the result in a static vector.
 void trap_vector_sub(Vec4** p) asm("trap_vector_sub");
 void trap_vector_sub(Vec4** p) {
     Vec4* a = p[0];
@@ -127,6 +128,8 @@ extern s8 D_004f62f0 asm("D_004f62f0");
 extern Vec4 D_004f6300 asm("D_004f6300");
 void func_0016e888(void) asm("func_0016e888");
 void func_002fd188(void*) asm("atexit");
+// Script call: multiplies a vector by a scalar and returns the result in a static
+// vector.
 void trap_vector_mul_scalar(Scaled* o) asm("trap_vector_mul_scalar");
 void trap_vector_mul_scalar(Scaled* o) {
     Vec4* v = o->v;
@@ -310,6 +313,7 @@ static inline void VAdd(V4* d, V4* a, V4* b)
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvadd.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 struct Mv { V4* pos; V4* dir; f32 speed; };
+// Script call: moves a position along a direction at a speed scaled by the frame time.
 void trap_vector_advance(Mv* m) asm("trap_vector_advance");
 void trap_vector_advance(Mv* m)
 {
@@ -878,6 +882,7 @@ void trap_effect_kill(BD_VALUE* bd) { ryj_EFFECT_kill(bd->i); }
 namespace n0016e338 {
 extern u32 func_001dc978(...) asm("_ZN3ryj6EFFECT12fadeout_killEf");
 extern u32 ryj__EFFECT__fadeout_free(...) asm("ryj__EFFECT__fadeout_free");
+// Script call: sets an effect's value (two variants by the third argument).
 void func_0016e338(u32 a0) asm("_ZN2YS19trap_effect_fadeoutEP8BD_VALUE");
 void func_0016e338(u32 a0) {
     u32 t7 = ((BD_VALUE*)a0)[2].u;

@@ -124,6 +124,8 @@ extern s8 D_0035f5a0 asm("D_0035f5a0");
 extern s8 D_0035f5a1 asm("D_0035f5a1");
 extern s8 D_0035f5a2 asm("D_0035f5a2");
 extern s8 D_0035f5a3 asm("D_0035f5a3");
+// Journal photo album setup: allocates its work data and layout file and resets the
+// selection.
 /*TARGET 00297cf8*/
 void Tz__JmAlbum__Init(void) asm("Tz__JmAlbum__Init");
 void Tz__JmAlbum__Init(void) {

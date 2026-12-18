@@ -785,6 +785,8 @@ u32 func_002520f0(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 00252110 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n00252110 {
 u32 func_002520f0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002520f0jjjjjjjj");
+// Converts a cursor position on the pirate map menu to an item index, skipping entries
+// that are not unlocked.
 /*TARGET 00252110*/
 u32 cana_sel_to_item_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22cana_sel_to_item_indexjjjjjjjj");
 u32 cana_sel_to_item_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -803,6 +805,8 @@ u32 cana_sel_to_item_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a
 // 00252148 (was src/anon/tiny_auto80_harvest8_force0.cpp)
 namespace n00252148 {
 u32 func_002520f0(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_002520f0jjjjjjjj");
+// Converts an item index on the pirate map menu back to the cursor position, skipping
+// entries not unlocked.
 /*TARGET 00252148*/
 u32 cana_item_to_sel_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22cana_item_to_sel_indexjjjjjjjj");
 u32 cana_item_to_sel_index(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -881,6 +885,8 @@ extern u16 D_003725d8[] asm("D_003725d8");
 extern const s16 D_00372638[] asm("D_00372638");
 s32 func_001a6d08(u32) asm("func_001a6d08");
 void Tz__LaySeq__create(W2446Obj*, s32, s32, s32, u32, u8*, u8*, s32, s32) asm("Tz__LaySeq__create");
+// Pirate map menu: creates the Black Pearl map markers for each of the four story points
+// already reached.
 /*TARGET 00252320*/
 void Tz__CANA__CreateMapBlackPerl(void) asm("Tz__CANA__CreateMapBlackPerl");
 void Tz__CANA__CreateMapBlackPerl(void)
@@ -947,6 +953,8 @@ s32 cana_sel_to_item_index(u32) asm("cana_sel_to_item_index");
 void func_0028da70(U14_CurObj*, s32) asm("func_0028da70");
 void func_0028d8c0(U14_CurObj*, u32, u32, u32, u32, s32, s32, u32) asm("func_0028d8c0");
 static inline void U14_w80_cur_setflag(U14_CurSub* s, u32 f) { s->f184 |= f; }
+// Pirate map menu: shows the picture of the selected entry, creating its sprite if
+// needed.
 /*TARGET 00252540*/
 void Tz__CANA__UpdateGra(void) asm("Tz__CANA__UpdateGra");
 void Tz__CANA__UpdateGra(void) {
@@ -1292,6 +1300,8 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 s32 func_0023f100(u8*) asm("func_0023f100");
 s32 func_0023f0c0(u8*) asm("func_0023f0c0");
 void Tz__Layout__setNextNum(u8*, s32) asm("Tz__Layout__setNextNum");
+// Alchemy (ALCA) menu: chains its layout to the next sequence from the layout list once
+// the current one ends.
 /*TARGET 00252ce0*/
 void Tz__ALCA__SetNextLay(void) asm("Tz__ALCA__SetNextLay");
 void Tz__ALCA__SetNextLay(void)

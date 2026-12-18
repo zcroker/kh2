@@ -135,6 +135,8 @@ namespace n001b6c20 {
 extern u8 D_0032f054 asm("D_0032f054");
 u32 func_001050d8(u32, u32, u32, u32) asm("_Z13func_001050d8jjjj");
 u32 YS__CHANGEFORM__begin(u32, u32, u32, u32) asm("_Z21YS__CHANGEFORM__beginjjjj");
+// Ends a form change capture: gets the target with the shared lookup, then begins the
+// change form with the current form id.
 /*TARGET 001b6c20*/
 u32 YS__CHANGEFORM__CaptureEnd(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z26YS__CHANGEFORM__CaptureEndjjjj");
 u32 YS__CHANGEFORM__CaptureEnd(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -390,6 +392,8 @@ struct W1531_Tab { s32 x; s32 count; s32 tab[1]; };
 
 extern W1531_Tab* sys_lvup asm("sys_lvup");
 s32 func_001b7818(void*) asm("func_001b7818");
+// Returns the level up table row of a character for level `a` (clamped to the table
+// length).
 /*TARGET 001b6fb0*/
 u8* YS__LEVELUP__Get(void* self, s32 a) asm("YS__LEVELUP__Get");
 u8* YS__LEVELUP__Get(void* self, s32 a) {
@@ -1108,6 +1112,8 @@ extern void (**D_0032b914)() asm("D_0032b914");
 void qwbuf_sync_reset(void) asm("qwbuf_sync_reset");
 void func_00170c00(void*) asm("func_00170c00");
 extern u8 D_003511c3 asm("D_003511c3");
+// Releases a cache buffer handle: frees its block (after syncing when needed) and clears
+// the handle.
 /*TARGET 001b7f30*/
 void cache_buff_handle_release(u32* t) asm("cache_buff_handle_release");
 void cache_buff_handle_release(u32* t) {

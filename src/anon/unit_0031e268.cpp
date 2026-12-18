@@ -450,6 +450,7 @@ u32 YS__VOICE_EE__dtor(u32 vtWordArg, u32 a1, u32 a2, u32 a3) {
 
 // 0031e820 (was src/anon/auto80_199_queue.cpp)
 namespace n0031e820 {
+// Player destructor: tears down voice, attack and battle parts.
 /*TARGET 0031e820*/
 void YS__PLAYER__dtor(u32 self) asm("_Z16YS__PLAYER__dtorj");
 void YS__PLAYER__dtor(u32 self) {
@@ -467,6 +468,8 @@ void YS__PLAYER__dtor(u32 self) {
 
 // 0031e878 (was src/anon/auto80_199_queue.cpp)
 namespace n0031e878 {
+// Player destructor (deleting): tears down voice, attack and battle parts, then frees
+// it.
 /*TARGET 0031e878*/
 void YS__PLAYER__dtor_delete(u32 self) asm("_Z23YS__PLAYER__dtor_deletej");
 void YS__PLAYER__dtor_delete(u32 self) {
@@ -619,6 +622,7 @@ void func_0031e940(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 0031e948 (was src/anon/auto80_199_queue.cpp)
 namespace n0031e948 {
+// Party member (friend) destructor: tears down voice, attack and battle parts.
 /*TARGET 0031e948*/
 void YS__FRIEND__dtor(u32 self) asm("_Z16YS__FRIEND__dtorj");
 void YS__FRIEND__dtor(u32 self) {
@@ -636,6 +640,8 @@ void YS__FRIEND__dtor(u32 self) {
 
 // 0031e9a0 (was src/anon/auto80_199_queue.cpp)
 namespace n0031e9a0 {
+// Party member (friend) destructor (deleting): tears down voice, attack and battle
+// parts, then frees it.
 /*TARGET 0031e9a0*/
 void YS__FRIEND__dtor_delete(u32 self) asm("_Z23YS__FRIEND__dtor_deletej");
 void YS__FRIEND__dtor_delete(u32 self) {
@@ -1225,6 +1231,8 @@ namespace n0031f168 {
 
 struct W1781Ent616 { u8 d[616]; };
 struct W1781Mgr616 { W1781Ent616 ent[64]; s32 list[64]; s32 count; };
+// Returns the next pool entry after `p` that is not listed in the manager's used list,
+// or 0 when none is left.
 /*TARGET 0031f168*/
 W1781Ent616* entry_pool_next_unused(W1781Mgr616* m, W1781Ent616* p) asm("entry_pool_next_unused");
 W1781Ent616* entry_pool_next_unused(W1781Mgr616* m, W1781Ent616* p) {

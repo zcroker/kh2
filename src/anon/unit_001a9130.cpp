@@ -446,6 +446,8 @@ s32 func_001a97f8(s32 a, s32* b) {
 
 // 001a9808 (from src/anon/auto80_199_queue.cpp)
 namespace n001a9808 {
+// Looks up a text entry by id in the system font settings table (binary search) and
+// returns the slot for area `a1` (the current area when negative).
 u32 func_001a9808(u32 a0, s32 a1) asm("func_001a9808");
 u32 func_001a9808(u32 a0, s32 a1) {
     s32 s0 = a1;

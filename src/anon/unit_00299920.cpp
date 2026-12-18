@@ -396,6 +396,7 @@ u32 func_00292630() asm("func_00292630");
 u32 Tz__JmWorldSel__GetId2Info(u32) asm("Tz__JmWorldSel__GetId2Info");
 u32 func_00293db8(u32, u32) asm("func_00293db8");
 void func_0023fa08(u32, u32) asm("func_0023fa08");
+// Journal collection page: requests its layout file and the world data file.
 /*TARGET 0029a2a0*/
 void JmCollection::FileAlloc() {
     func_0023f900(jm_collection_layfile);
@@ -732,6 +733,8 @@ s32 func_00287bc0(void) asm("func_00287bc0");
 void jmdic_seq_fade_out(void) asm("jmdic_seq_fade_out");
 void jmdic_fade_out_base_win(void) asm("jmdic_fade_out_base_win");
 void jmdic_row_fade_out(s32) asm("jmdic_row_fade_out");
+// Journal characters page: fades out its sequences and lists when one of its modes is
+// active.
 /*TARGET 0029aa30*/
 void Tz__JmDic__FadeOutAll(void) asm("Tz__JmDic__FadeOutAll");
 void Tz__JmDic__FadeOutAll(void) {

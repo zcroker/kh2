@@ -193,6 +193,7 @@ void jmalbum_build_id_list() {
 // 002983d8 (was src/anon/tiny_auto80_solver.cpp)
 namespace n002983d8 {
 u32 func_00294000(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00294000jjjjjjjj");
+// Returns the album entry for index `a0` from Journal data table 2.
 /*TARGET 002983d8*/
 u32 func_002983d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002983d8jjjjjjjj");
 u32 func_002983d8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -610,6 +611,8 @@ void strcpy(char*, const char*) asm("strcpy");
 void strcat(char*, const char*) asm("strcat");
 u32 func_00293db8(s32, char*) asm("func_00293db8");
 void func_0023fa08(u32, u32) asm("func_0023fa08");
+// Photo album page: requests its layout file and the image file of the current album
+// entry.
 /*TARGET 00298ee0*/
 void Tz__JmAlbum__FileAlloc(void) asm("Tz__JmAlbum__FileAlloc");
 void Tz__JmAlbum__FileAlloc(void)
@@ -968,6 +971,7 @@ namespace n002995a8 {
 u32 func_00274ac8(...) asm("_ZN2Tz6Jiminy13JmCommonLeaveEv");
 u32 func_00287bc0(...) asm("func_00287bc0");
 u32 jmcollection_file_free(...) asm("jmcollection_file_free");
+// Photo album: hides its list when the album page is active.
 /*TARGET 002995a8*/
 u32 Tz__JmCollection__LeaveAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26Tz__JmCollection__LeaveAlljjjjjjjj");
 u32 Tz__JmCollection__LeaveAll(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

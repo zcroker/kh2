@@ -35,6 +35,7 @@ void cache_buff_handle_release(u32) asm("cache_buff_handle_release");
 void YI__SPRITE__SetDrawZ(u32, u32) asm("YI__SPRITE__SetDrawZ");
 void dk__Sprite__draw(u32) asm("dk__Sprite__draw");
 
+// Sends a GS packet that sets the depth test to "always pass".
 void gauge_one_send_ztest_always() asm("gauge_one_send_ztest_always");
 void gauge_one_send_ztest_always() {
     u32 s[4];
@@ -48,6 +49,7 @@ void gauge_one_send_ztest_always() {
     cache_buff_handle_release(p);
 }
 
+// Draws a single gauge sprite, with the depth test turned off when asked.
 void dk__GAUGE_ONE__draw(u32 gaugeOneLayout) asm("dk__GAUGE_ONE__draw");
 void dk__GAUGE_ONE__draw(u32 gaugeOneLayout) {
     u32 s0 = gaugeOneLayout;
@@ -102,6 +104,7 @@ u32 func_00158138(u32 a0, u32 btlObj, u32 slot, u32 groupBase) {
     return func_001391c8(s0, 7000, v);
 }
 
+// Returns 1 on the frame a party gauge enters the low HP alert state.
 u32 isAlertStart(u8* p) asm("_ZN2dk11GAUGE_PARTY12isAlertStartEv");
 u32 isAlertStart(u8* p) {
     u32 prevHpStatus = ((DkGaugePartyLayout*)p)->prev_hp_status;
@@ -115,6 +118,7 @@ u32 isAlertStart(u8* p) {
     return result;
 }
 
+// Returns 1 on the frame a party gauge leaves the low HP alert state.
 u32 isAlertEnd(u8* p) asm("_ZN2dk11GAUGE_PARTY10isAlertEndEv");
 u32 isAlertEnd(u8* p) {
     u32 prevHpStatus = ((DkGaugePartyLayout*)p)->prev_hp_status;

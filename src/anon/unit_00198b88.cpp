@@ -78,6 +78,8 @@ EVENT88* signal_hook_get_or_add(s32 a, s32 b) {
     return fr;
 }
 
+// Runs the signal hook for (a, b) if it exists and returns its signal call result, else
+// 0.
 s32 signal_hook_call(s32 a, s32 b) {
     EVENT88* e = YS__SIGNAL_HOOK__Search(a, b);
     s32 r;

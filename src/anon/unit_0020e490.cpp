@@ -41,6 +41,7 @@ struct Tex {
     u32 data;
     u8 b24;
 };
+// Uploads a texture to GS memory; stops the program when the texture data is missing.
 /*TARGET 0020e490*/
 void op_oef2_texture_load(Tex* t, u32 flag) asm("op_oef2_texture_load");
 void op_oef2_texture_load(Tex* t, u32 flag) {

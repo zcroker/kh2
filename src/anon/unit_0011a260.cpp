@@ -32,6 +32,8 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_003477d8 asm("D_003477d8");
 extern u8 kn_peterpan_vtable asm("kn_peterpan_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Peter Pan party AI constructor (second copy): builds the base friend personality and
+// sets his action tables.
 u32 func_0011a260(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_0011a260");
 u32 func_0011a260(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 friendPersonality = a0;
@@ -52,6 +54,8 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_003477d8 asm("D_003477d8");
 extern u8 kn_peterpan_vtable asm("kn_peterpan_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Peter Pan party AI constructor: builds the base friend personality and sets Peter
+// Pan's action tables.
 u32 kn__Peterpan__Peterpan(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z22kn__Peterpan__Peterpanjjjjjjjj");
 u32 kn__Peterpan__Peterpan(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 friendPersonality = a0;

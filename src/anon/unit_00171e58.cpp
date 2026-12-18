@@ -133,6 +133,8 @@ namespace n00171fa8 {
 u32 func_0016cf00(u32, u32, u32, u32*, u32) asm("func_0016cf00");
 void func_00177460(u32, u32) asm("func_00177460");
 extern u32 D_0034d8a0 asm("D_0034d8a0");
+// Script call: hooks a script function onto an object (with one optional extra
+// argument).
 void YS__trap_obj_hook(u32* a0) asm("YS__trap_obj_hook");
 void YS__trap_obj_hook(u32* a0) {
     u32 buf[2];
@@ -240,6 +242,8 @@ struct Vr {
 } __attribute__((aligned(16)));
 void YS__OBJ__prepare_jump(void*, Vq*) asm("YS__OBJ__prepare_jump");
 void YS__MOTION__start_2(void*, u32, f32, f32) asm("YS__MOTION__start_2");
+// Script call: makes an object jump toward a point with a motion, optionally setting its
+// fall and land motions.
 void YS__method_obj_jump(u32* p) asm("YS__method_obj_jump");
 void YS__method_obj_jump(u32* p) {
     YsTrapObj* o = ((YsTrapRef*)p[0])->obj;
@@ -296,6 +300,8 @@ struct QWord {
 void YS__OBJ__prepare_hop(void*, void*, f32, f32) asm("YS__OBJ__prepare_hop");
 void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 struct Args172 { YsTrapRef* a; void* pos; f32 c; f32 d; s32 e; f32 f; s32 g; };
+// Script call: makes an object hop toward a point with a motion, optionally setting its
+// fall and land motions.
 void YS__trap_obj_hop(Args172* s) asm("YS__trap_obj_hop");
 void YS__trap_obj_hop(Args172* s) {
     YsTrapObj* o = s->a->obj;
@@ -318,6 +324,8 @@ struct Q16 { f32 x, y, z, w; } __attribute__((aligned(16)));
 struct S172 { YsTrapRef* o; Q16* v; u32 n; f32 f; u32 flag; };
 void YS__OBJ__prepare_flyjump(void*, void*) asm("YS__OBJ__prepare_flyjump");
 void YS__MOTION__start_2(void*, u32, f32, f32) asm("YS__MOTION__start_2");
+// Script call: makes an object do a fly jump toward a point with a motion, optionally
+// setting its fall and land motions.
 void YS__trap_obj_flyjump(S172* s) asm("YS__trap_obj_flyjump");
 void YS__trap_obj_flyjump(S172* s) {
     YsTrapObj* o = s->o->obj;
@@ -509,6 +517,7 @@ void func_00172738(BD_VALUE* bd) { ryj__PAX__kill_all(((YsTrapRef*)bd[0].p)->obj
 // ---- 00172758 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n00172758 {
 u32 YS__OBJ__can_look(u32, u32, u32, u32) asm("_Z17YS__OBJ__can_lookjjjj");
+// Script call: probably runs an object method with arguments from the call's value list.
 u32 func_00172758(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00172758jjjj");
 u32 func_00172758(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -1380,6 +1389,7 @@ extern s8 D_01c5f4f0 asm("D_01c5f4f0");
 extern u128 D_01c5f500 asm("D_01c5f500");
 void func_00175540(void) asm("func_00175540");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
+// Script call: returns how far the object moved this frame in a static vector.
 void YS__trap_obj_get_moved(u8** p) asm("YS__trap_obj_get_moved");
 void YS__trap_obj_get_moved(u8** p) {
 
@@ -1417,6 +1427,7 @@ extern s8 D_01c5f510 asm("D_01c5f510");
 extern u128 D_01c5f520 asm("D_01c5f520");
 extern u8 D_00175548[] asm("D_00175548");
 void func_002fd188(void*) asm("func_002fd188");
+// Script call: returns the object's wished movement vector in a static vector.
 void YS__trap_obj_get_wish_movement(u128** out) asm("YS__trap_obj_get_wish_movement");
 void YS__trap_obj_get_wish_movement(u128** out)
 {
@@ -1907,6 +1918,8 @@ void func_00174328(BD_VALUE* bd) {
 
 // ---- 00174388 from src/anon/auto80_199_queue.cpp
 namespace n00174388 {
+// Script call: overrides the top command of Sora's command menu with the trap object's
+// reaction command.
 void func_00174388(u32 a0) asm("_Z13func_00174388j");
 void func_00174388(u32 bdValueArg) {
     u8 local[32];
@@ -2544,6 +2557,7 @@ void func_00175010(BD_VALUE* bd) {
     s32 i = bd[1].i;
     bd->f = (f32)t[i].v / (f32)t[i].max;
 }
+// Script call: stores a value in an entry, clamped to the entry's min and max.
 void func_00175048(BD_VALUE* bd) asm("func_00175048");
 void func_00175048(BD_VALUE* bd) {
     E* e = &((E*)bd[0].p)[bd[2].i];
@@ -2670,6 +2684,7 @@ void func_00175260(BD_VALUE* bd) {
 // ---- 001752a0 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n001752a0 {
 u32 YS__PRIZE_CA__Vacuum(u32, u32, u32, u32) asm("_Z20YS__PRIZE_CA__Vacuumjjjj");
+// Script call: probably runs an object method with arguments from the call's value list.
 u32 func_001752a0(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001752a0jjjj");
 u32 func_001752a0(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;

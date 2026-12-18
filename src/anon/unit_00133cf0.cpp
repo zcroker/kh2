@@ -280,6 +280,7 @@ u32 kn__Vif1__getDmacHandlerId(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 001341f8 (was unwritten gap)
 namespace n001341f8 {
 extern volatile u8 D_00347cb4 asm("D_00347cb4");
+// Stops VIF1 DMA if it is running and returns 0.
 s32 func_001341f8(s32) asm("func_001341f8");
 s32 func_001341f8(s32) {
     volatile u32* chcr = (u32*)0x10009000;

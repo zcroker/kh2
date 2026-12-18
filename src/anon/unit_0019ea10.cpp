@@ -57,6 +57,8 @@ void func_00190128(void*) asm("func_00190128");
 void* YS__LIMIT_TABLE__GetAutoCommand(u32, u16) asm("YS__LIMIT_TABLE__GetAutoCommand");
 void func_00190878(void*, u32, u32) asm("func_00190878");
 void YS__RC_SEARCHER__set(u8*, void*, void*, u32, u32) asm("YS__RC_SEARCHER__set");
+// Sets the reaction command searcher to the automatic limit command of the target, if
+// there is one.
 u32 YS__RC_SEARCHER__set_limit_auto_command(u8* p, u32 b) asm("YS__RC_SEARCHER__set_limit_auto_command");
 u32 YS__RC_SEARCHER__set_limit_auto_command(u8* p, u32 b) {
     u8 buf[32];
@@ -160,6 +162,7 @@ void blur_start(BlurState* self, f32 t)
 // ---- 0019ed48 from src/anon/tiny_auto80_fptr4.cpp
 namespace n0019ed48 {
 u32 dk__Blur__setEnable(u32, u32, u32, u32) asm("_Z19dk__Blur__setEnablejjjj");
+// Stops a blur effect: clears its active flag and resets its state.
 u32 YS__BLUR__stop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z14YS__BLUR__stopjjjj");
 u32 YS__BLUR__stop(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13, r14, r15;

@@ -135,6 +135,7 @@ void func_00138d60(u8*, s32, u32, u32, u32, u32, u32) asm("func_00138d60");
 void func_00139620(u8*) asm("func_00139620");
 void YI__SEQUENCE__Init(u8*, u32, u32) asm("YI__SEQUENCE__Init");
 void func_0013ac60(u8*, u32, u32) asm("func_0013ac60");
+// Starts a command menu entry sprite with its fixed offsets.
 void dk__COMMAND_ONE__start(u8* p, u32 x, u32 y, u32 z, u32 w, u32 v, u32 u) asm("dk__COMMAND_ONE__start");
 void dk__COMMAND_ONE__start(u8* p, u32 x, u32 y, u32 z, u32 w, u32 v, u32 u)
 {
@@ -1301,6 +1302,8 @@ struct PadState { u8 pad_0x0[8]; u64 trig; };
 PadState* func_00167f18(s32) asm("func_00167f18");
 s32 obj_has_sub(u8*) asm("obj_has_sub");
 s32 func_0013c8b0(u8*) asm("func_0013c8b0");
+// Returns 1 when the command menu animation can be skipped (button pressed or a sub menu
+// is open); the first call returns 0.
 s32 dk__COMMAND_DRAW__is_Command_Skip(u8* p) asm("dk__COMMAND_DRAW__is_Command_Skip");
 s32 dk__COMMAND_DRAW__is_Command_Skip(u8* p) {
     if (!p[681]) {
@@ -1903,6 +1906,7 @@ void command_draw_global_set_f2b0(f32) asm("command_draw_global_set_f2b0");
 extern u32 dk_command_special_image asm("dk_command_special_image");
 extern u8* dk_command_draw_instance asm("dk_command_draw_instance");
 extern u32 D_00348578[2] asm("D_00348578");
+// Resets the special command image of the battle command menu to the default.
 void dk__COMMAND_DRAW__resetSpecialCommandImage(void) asm("dk__COMMAND_DRAW__resetSpecialCommandImage");
 void dk__COMMAND_DRAW__resetSpecialCommandImage(void) {
     func_00138698(dk_command_special_image, dk_field2dd_get_imd_command());
@@ -1928,6 +1932,8 @@ void command_draw_global_reset(void) asm("command_draw_global_reset");
 u8* get_global_358050(void) asm("get_global_358050");
 void dk__Sprite__initSqd(u8*, u32, u8*, u32) asm("dk__Sprite__initSqd");
 void command_draw_global_set_f2b0(f32) asm("command_draw_global_set_f2b0");
+// Sets the special command image of the battle command menu, creating the menu first if
+// needed.
 void dk__COMMAND_DRAW__setCommandImage(u32 a, u32 b) asm("dk__COMMAND_DRAW__setCommandImage");
 void dk__COMMAND_DRAW__setCommandImage(u32 a, u32 b)
 {
@@ -2160,6 +2166,7 @@ namespace n0013db60 {
 u32 dk__Obj2D__hideGroup(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__Obj2D__hideGroup");
 u32 dk__Obj2D__setLocalPauseGroup(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__Obj2D__setLocalPauseGroup");
 u32 dk__GAUGE_DRAW__off(void) asm("dk__GAUGE_DRAW__off");
+// Hides the HUD gauges (2D groups 3 to 6) and pauses them.
 u32 dk__GAUGE_DRAW__off(void) asm("dk__GAUGE_DRAW__off");
 u32 dk__GAUGE_DRAW__off(void) {
     ((u32(*)(u32))dk__Obj2D__hideGroup)(3);
@@ -2325,6 +2332,7 @@ u32 GAUGE_init_raw(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n0013dd48 {
 u32 dk__GAUGE__checkFlag(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__GAUGE__checkFlag");
 extern u8 dk_gauge_work asm("dk_gauge_work");
+// Checks a flag in the global gauge work.
 u32 gauge_global_check_flag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("gauge_global_check_flag");
 u32 gauge_global_check_flag(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;

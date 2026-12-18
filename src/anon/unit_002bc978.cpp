@@ -322,6 +322,7 @@ void se_bank_reset_entry(s32 seBankEntry, u32 a1) {
 
 // ---- 002bcde0 gap
 namespace n002bcde0 {
+// Clears the state of the sound effect bank slot that holds bank `a1` (27 slots).
 void func_002bcde0(u32* a0, u32 a1) asm("func_002bcde0");
 void func_002bcde0(u32* a0, u32 a1) {
     u32* end = (u32*)((u8*)a0 + 324);
@@ -404,6 +405,8 @@ void SE_BANK::setGumiMode() {
 namespace n002bcee8 {
 extern u32 se_bank_gumi_slots[] asm("se_bank_gumi_slots");
 void SOUND__destroySeBank(u32) asm("SOUND__destroySeBank");
+// Resets the Gummi sound effect bank slots (27) to their defaults and destroys the
+// loaded banks.
 void SE_BANK__clearGumi(u32* p) asm("SE_BANK__clearGumi");
 void SE_BANK__clearGumi(u32* p) {
     u32* s = se_bank_gumi_slots;
@@ -491,6 +494,8 @@ void SE_BANK__backGroundClear(u32* a0) {
 namespace n002bd030 {
 extern u8 se_bank_field_slots asm("se_bank_field_slots");
 void SOUND__destroySeBank(...) asm("SOUND__destroySeBank");
+// Destroys the background sound effect banks (the two bank slots kept for the background
+// set).
 void SE_BANK__backGroundDestroy() asm("_Z26SE_BANK__backGroundDestroyv");
 void SE_BANK__backGroundDestroy() {
     u32* base = (u32*)&se_bank_field_slots;
@@ -533,6 +538,7 @@ void SE_BANK__footStepClear(u32* a0) {
 namespace n002bd0b8 {
 extern u8 se_bank_field_slots asm("se_bank_field_slots");
 void SOUND__destroySeBank(...) asm("SOUND__destroySeBank");
+// Destroys the five footstep sound effect banks.
 void SE_BANK__footStepDestroy() asm("_Z24SE_BANK__footStepDestroyv");
 void SE_BANK__footStepDestroy() {
     u32* base = (u32*)&se_bank_field_slots;
@@ -575,6 +581,7 @@ void SE_BANK__weaponClear(u32* a0) {
 namespace n002bd140 {
 extern u8 se_bank_field_slots asm("se_bank_field_slots");
 void SOUND__destroySeBank(...) asm("SOUND__destroySeBank");
+// Destroys the four weapon sound effect banks.
 void SE_BANK__weaponDestroy() asm("_Z22SE_BANK__weaponDestroyv");
 void SE_BANK__weaponDestroy() {
     u32* base = (u32*)&se_bank_field_slots;

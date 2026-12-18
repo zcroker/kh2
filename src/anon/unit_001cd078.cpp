@@ -81,6 +81,7 @@ struct Ids81 {
 struct S1cd { u8 a, b, c, pad; Ids81 q; u8 pad2[2]; u8 s1[2088]; u8 s2[16]; };
 extern S1cd D_01d5a970s asm("D_01d5a970");
 void idset_group_init(u8*);
+// Saves the continue point: copies the save data and resets the continue record.
 void continue_save(void) {
     D_01d499b0 = save_data;
     S1cd* s = &D_01d5a970s;

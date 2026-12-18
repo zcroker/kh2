@@ -133,6 +133,7 @@ void func_001e0690(void) {
     D_00352b60.clear();
 }
 
+// Sets up the screen shake task for the current game mode (field or Gummi battle).
 void ryj__SHAKE__Init(void) {
     T6b8* m0 = func_00102c80();
     T6b8* m1 = getGumiBattleMode_6b8();

@@ -238,6 +238,8 @@ Save* func_002859a0(void) asm("func_002859a0");
 void* func_00258108(void) asm("func_00258108");
 void* func_002811b0(void*, s32) asm("func_002811b0");
 s32 func_001b7818(void*) asm("func_001b7818");
+// Sets the "new" flag for an ability, either Sora's (mode 0) or a party member's slot in
+// the save data.
 /*TARGET 00287358*/
 void Tz__CmNewFlg__SetAbilityFlgMember(s32 mode, u32 id) asm("Tz__CmNewFlg__SetAbilityFlgMember");
 void Tz__CmNewFlg__SetAbilityFlgMember(s32 mode, u32 id)
@@ -567,6 +569,7 @@ u32 reset_global_pair_0_m1() asm("_Z22reset_global_pair_0_m1v");
 /*TARGET 00287ad0*/
 u32 reset_globals_chain(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19reset_globals_chainjjjj");
 extern u8 D_0035f314 asm("D_0035f314");
+// Resets the menu base mode state and the related global pair.
 u32 reset_globals_chain(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r15;
     u32 (*fp_call0_00287b30)() = menubase_reset_mode_state;

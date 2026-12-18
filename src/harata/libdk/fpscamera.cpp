@@ -277,6 +277,7 @@ void dk__FPSCamera__update(Cam14e8b8* c)
 }
 
 
+// Starts the first person camera: looks from a point at a set height around the target.
 void dk__FPSCamera__create(u32 target, W290Q* from, f32 height) {
     dk__ObjCamera__cancelSubjective(30.0f);
     Cam14e8b8* c = func_00140df0();

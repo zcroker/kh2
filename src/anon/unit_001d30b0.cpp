@@ -153,6 +153,8 @@ void registry96_remove(u8* a) {
     *registry96_find_slot(&D_01d5ba10, a) = 0;
 }
 
+// Searches the three 96-byte entry tables for `key` (binary search) and returns the
+// first hit or 0.
 u32 registry96_bsearch(u32 key) {
     u8** pp = D_01d5ba10.slot;
     for (s32 i = 0; i < 3; i++) {
@@ -173,6 +175,8 @@ u8* table96_next(u8* p, u8* cur) {
 
 s32 table96_contains_ptr(u8* t, u8* p);
 
+// Returns the entry after `p` in the three 96-byte entry tables (the first entry when
+// `p` is 0), or 0.
 u8* registry96_next_entry(u8* p) {
     u8** t = D_01d5ba10.slot;
     s32 i;

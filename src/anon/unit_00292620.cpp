@@ -129,6 +129,8 @@ extern s16 unit_load_queue_count asm("unit_load_queue_count");
 extern s16 unit_load_cur_slot asm("unit_load_cur_slot");
 extern u8 D_0035f4e2 asm("D_0035f4e2");
 extern s32 unit_load_queue_max asm("unit_load_queue_max");
+// Sets up the unit load buffers: free size, queue length (capped by the cache count) and
+// slot pointers.
 void unitload_init_buffers(void) asm("unitload_init_buffers");
 void unitload_init_buffers(void) {
     D_0035f4c8 = get_global_ptr_1dae6c0();  // get_global_ptr_1dae6c0

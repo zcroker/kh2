@@ -30,6 +30,8 @@ struct Obj { u8 pad[0x40]; s32 m40; Info* m44; s32 m48; s32 m4c; f32 m50; s32 m5
 s32 pax_heap_alloc_2(s32) asm("pax_heap_alloc_2");
 void pax_ref_pos_init_nop(s32) asm("pax_ref_pos_init_nop");
 void ryj__EFFECT__set_reference_pos(s32, s32, s32) asm("ryj__EFFECT__set_reference_pos");
+// Particle effect manager base constructor: stores its owner, info and scale, and sets
+// up the reference position when the info asks for it.
 /*TARGET 001de9a8*/
 void ryj__PAX__MANAGER__MANAGER_base(Obj* o, s32 a1, Info* a2, s32 a3, f32 f) asm("ryj__PAX__MANAGER__MANAGER_base");
 void ryj__PAX__MANAGER__MANAGER_base(Obj* o, s32 a1, Info* a2, s32 a3, f32 f) {
@@ -53,6 +55,8 @@ struct Obj { u8 pad[0x40]; s32 m40; Info* m44; s32 m48; s32 m4c; f32 m50; s32 m5
 s32 pax_heap_alloc_2(s32) asm("pax_heap_alloc_2");
 void pax_ref_pos_init_nop(s32) asm("pax_ref_pos_init_nop");
 void ryj__EFFECT__set_reference_pos(s32, s32, s32) asm("ryj__EFFECT__set_reference_pos");
+// Particle effect manager constructor: stores its owner, info and scale, and sets up the
+// reference position when the info asks for it.
 /*TARGET 001dea80*/
 void ryj__PAX__MANAGER__MANAGER(Obj* o, s32 a1, Info* a2, s32 a3, f32 f) asm("ryj__PAX__MANAGER__MANAGER");
 void ryj__PAX__MANAGER__MANAGER(Obj* o, s32 a1, Info* a2, s32 a3, f32 f) {

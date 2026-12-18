@@ -23,6 +23,8 @@ extern u8 ti_mini_game_vtable[];
 extern u8 D_00361f40[];
 extern MG* ti_mini_game_current;
 
+// Minigame constructor: sets the minigame vtable, makes it the current minigame, creates
+// its tasks and allocates its work memory.
 MG::MG(s32 kind_, s32 arg_, s32 heap) : kind(kind_), arg(arg_) {
     vt = (MGVt*)ti_mini_game_vtable;
     drawn = 0;

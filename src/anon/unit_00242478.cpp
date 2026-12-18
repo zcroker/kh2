@@ -246,6 +246,7 @@ u32 func_00242708(u32, u32, u32, u32) asm("_Z13func_00242708jjjj");
 /*TARGET 002427d8*/
 u32 Tz__MenuSound__is_current_se(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28Tz__MenuSound__is_current_sejjjj");
 extern s16 D_0035eccc asm("D_0035eccc");
+// Returns 1 when sound `a1` is the menu sound currently playing.
 u32 Tz__MenuSound__is_current_se(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r16;
     r16 = r4;
@@ -265,6 +266,7 @@ u32 func_00242708(u32, u32, u32, u32) asm("_Z13func_00242708jjjj");
 /*TARGET 00242810*/
 u32 menusound_is_cur_se_id(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22menusound_is_cur_se_idjjjj");
 extern s16 D_0035ecce asm("D_0035ecce");
+// Returns 1 when sound `a1` is the current menu cursor sound.
 u32 menusound_is_cur_se_id(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r16;
     r16 = r4;
@@ -779,6 +781,8 @@ u32 func_00242790(...) asm("func_00242790");
 u32 func_0023d368(...) asm("func_0023d368");
 extern s32 D_0035ece0 asm("D_0035ece0");
 extern u8 lead_data_layfile asm("lead_data_layfile");
+// Leaves a camp sub menu: runs its exit handler, frees its layout file and returns to
+// the menu base.
 /*TARGET 00242fc8*/
 u32 SubMenu::Exit(s32) {
     D_0035ece0 = -1;
@@ -1413,6 +1417,8 @@ extern void* heft_top_sel asm("heft_top_sel");
 extern void* heft_sel asm("heft_sel");
 typedef void (*VFn243)(void*);
 #define VCALL20(o) (*(VFn243*)(*(u8**)(o) + 20))(o)
+// Coliseum (Hercules) menu: calls leave on its layouts and selections that are still on
+// screen.
 /*TARGET 00243f48*/
 void Tz__HEFT__LeaveAll(void) asm("Tz__HEFT__LeaveAll");
 void Tz__HEFT__LeaveAll(void) {
@@ -1760,6 +1766,7 @@ extern u8* heft_sel asm("heft_sel");
 s32 func_002892f8(u8*) asm("func_002892f8");
 s32 func_0028acc8(u8*) asm("func_0028acc8");
 void select_clear_items(u8*) asm("select_clear_items");
+// Clears the items of the Coliseum (Hercules) menu selections that are not active.
 /*TARGET 00244888*/
 void heft_clear_select_items(void) asm("heft_clear_select_items");
 void heft_clear_select_items(void)
@@ -1856,6 +1863,7 @@ void func_001395f8(U10_CurObj*) asm("func_001395f8");
 void memset(void*, s32, u32) asm("memset");
 void Tz__HEFT__UpdateScore(void) asm("Tz__HEFT__UpdateScore");
 static inline void U10_w80_cur_setflag(U10_CurSub* s, u32 f) { s->f184 |= f; }
+// Creates the score cursor of the Hercules (Coliseum) menu once its unlock flag is set.
 /*TARGET 00244a60*/
 void heft_create_score_cursor(void) asm("heft_create_score_cursor");
 void heft_create_score_cursor(void) {
@@ -1997,6 +2005,8 @@ s32 func_00244ee8(s32) asm("func_00244ee8");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 void func_00138c10(u8*, s32) asm("func_00138c10");
 void Tz__SubMenu__SetNew(s32, s32) asm("Tz__SubMenu__SetNew");
+// Coliseum (Hercules) menu: removes the "new" mark of the selected entry once it has
+// been seen.
 /*TARGET 00244e28*/
 void Tz__HEFT__UpdateNewMark(void) asm("Tz__HEFT__UpdateNewMark");
 void Tz__HEFT__UpdateNewMark(void) {
@@ -2015,6 +2025,8 @@ void Tz__HEFT__UpdateNewMark(void) {
 // 00244ee8 (was src/anon/tiny_auto80_harvest_force0.cpp)
 namespace n00244ee8 {
 u32 func_00244938(u32, u32, u32, u32) asm("_Z13func_00244938jjjj");
+// Converts a selection index to an entry id for the config page (or checks the first
+// entry when 0).
 /*TARGET 00244ee8*/
 u32 func_00244ee8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00244ee8jjjj");
 u32 func_00244ee8(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2871,6 +2883,7 @@ extern u8* heco_sel asm("heco_sel");
 s32 func_002892f8(u8*) asm("func_002892f8");
 s32 func_0028acc8(u8*) asm("func_0028acc8");
 void select_clear_items(u8*) asm("select_clear_items");
+// Clears the items of the HECO menu selections that are not active.
 /*TARGET 00246708*/
 void heco_clear_select_items(void) asm("heco_clear_select_items");
 void heco_clear_select_items(void)
@@ -2936,6 +2949,7 @@ namespace n00246868 {
 u32 func_00246840(...) asm("func_00246840");
 extern u8 D_00371b30 asm("D_00371b30");
 extern u8 D_00371bc0 asm("D_00371bc0");
+// HECO menu: returns the position table for the current page.
 /*TARGET 00246868*/
 u32 heco_get_pos_table(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18heco_get_pos_tablejjjjjjjj");
 u32 heco_get_pos_table(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

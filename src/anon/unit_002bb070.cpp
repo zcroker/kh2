@@ -264,6 +264,8 @@ u8 f73_u8(u32, u32, u32, s32, u32) asm("ssl_se_fade");
 s32 f7d_s(u32, u32, s32, u32) asm("ssl_cmd32");
 s32 f97_s(u32, u32, s32, u32) asm("vsb_voice_fade");
 static inline CT* ct_next(CT* p) { return p ? p->next : sound_node_list; }
+// Stops a 3D sound effect node that is in the active list, using the stop call that fits
+// its kind.
 s32 se3d_node_stop(CT* self, u32 a1, u32 a2, u32 a3) asm("_Z14se3d_node_stopjjjj");
 s32 se3d_node_stop(CT* self, u32 a1, u32 a2, u32 a3) {
     CT* p = 0;
@@ -305,6 +307,7 @@ u32 se3d_node_is_playing(u8* p) {
 namespace n002bb5a8 {
 extern u8  sound_node_list asm("sound_node_list");
 void list_contains_node(...) asm("list_contains_node");
+// Sets the position of a 3D sound effect node.
 void se3d_node_set_pos(void* a0, void* a1) asm("se3d_node_set_pos");
 void se3d_node_set_pos(void* a0, void* a1) {
     u32 s0 = (u32)a0;

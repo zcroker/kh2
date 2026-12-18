@@ -668,6 +668,8 @@ extern u8 D_00340000 asm("D_00340000");
 extern u8 D_00346220 asm("D_00346220");
 extern u8 kn_goofy_vtable asm("kn_goofy_vtable");
 void kn__FriendPersonality__FriendPersonality_base(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z45kn__FriendPersonality__FriendPersonality_basejjjjjjjj");
+// Donald or Goofy AI constructor: builds the base friend personality and sets the action
+// tables.
 /*TARGET 001148d0*/
 u32 func_00114888(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_00114888");
 u32 func_00114888(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

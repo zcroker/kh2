@@ -228,6 +228,8 @@ void CampMenu_RestartSelector(void*, const void*, const void*) {
 namespace Tz { // method 002534a0
 u32 Tz__CampMenu__Start(...) asm("Tz__CampMenu__Start");
 u32 func_00274f98(...) asm("func_00274f98");
+// Opens the Journal from the camp menu on the given page, using the direct entry for
+// page 1 and the normal start otherwise.
 /*TARGET 002534a0*/
 u32 CampMenu::StartJiminy(s32 page, s32 subPage) {
     u32 callArg0 = (u32)page, callArg1 = (u32)subPage, ret, one, savedPage;
@@ -415,6 +417,7 @@ extern u32 cmdata_used_size asm("cmdata_used_size");
 extern u32 cmdata_next_id asm("cmdata_next_id");
 u32 func_001688b8(...) asm("func_001688b8");
 void memset(...) asm("memset");
+// Clears the menu data table and stops the background file read when it has finished.
 /*TARGET 00253768*/
 void CMData::Exit() {
     memset((void*)&cmdata_entries, 0, 112);

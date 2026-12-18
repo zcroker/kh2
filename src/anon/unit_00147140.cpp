@@ -35,6 +35,8 @@ struct H147 { u32 x0; struct E30* tab; };
 struct O147 { u8 pad[0xd0]; u8 m[0x48]; u16 a; u16 b; };
 s32 dk__Aabbox__fitsInBox(void*, void*) asm("dk__Aabbox__fitsInBox");
 u16 dk__OctDrawFile__findDrawObject(struct H147*, u16, struct O147*, u16, s32*) asm("dk__OctDrawFile__findDrawObject");
+// Finds the draw object for a room object in the octree, starting from its cached node
+// when it still fits in that node's box, and updates the cache.
 /*TARGET 00147140*/
 void dk__OctDrawFile__cacheFindDrawObject(struct H147* h, struct O147* o) asm("dk__OctDrawFile__cacheFindDrawObject");
 void dk__OctDrawFile__cacheFindDrawObject(struct H147* h, struct O147* o) {
@@ -889,6 +891,8 @@ void copy_bytes_232_to_12(u8*, u8*) asm("copy_bytes_232_to_12");
 // copy_bytes_232_to_12
 void kn__ModelObj__drawWithDisplayFlag(u32, u8*, u8*, u8*, void*, u32) asm("kn__ModelObj__drawWithDisplayFlag");
 struct B148 { s16 a, b; u8 pad[12]; };
+// Draws a sky object of the room, once per frame, with fixed draw flags and depth
+// settings.
 /*TARGET 00148598*/
 void dk__OctDrawFile__drawSkyObject(DkOctDrawFile* a0, DkOctDrawObj* a1) asm("dk__OctDrawFile__drawSkyObject");
 void dk__OctDrawFile__drawSkyObject(DkOctDrawFile* a0, DkOctDrawObj* a1) {
@@ -1057,6 +1061,7 @@ f32 dk__OctDrawFile__calcObjZ(u8* o, Ent34* e, const V34* q)
 // 00148a08 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00148a08 {
 void dk__OctDrawFile__drawRequestOneObject(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__OctDrawFile__drawRequestOneObject");
+// Adds a room draw object to its draw list slot for this frame.
 /*TARGET 00148a08*/
 void dk__OctDrawFile__drawRequestOneObject(u32 octDrawFile, u32 octDrawObj, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__OctDrawFile__drawRequestOneObject");
 void dk__OctDrawFile__drawRequestOneObject(u32 octDrawFile, u32 octDrawObj, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1075,6 +1080,7 @@ void dk__OctDrawFile__drawRequestOneObject(u32 octDrawFile, u32 octDrawObj, u32 
 // 00148a30 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00148a30 {
 extern u8 D_003a99f0 asm("D_003a99f0");
+// Clears the room draw slot table (256 entries) and its count.
 /*TARGET 00148a30*/
 void octdrawfile_slot_table_clear(u32 octDrawFile) asm("_Z28octdrawfile_slot_table_clearj");
 void octdrawfile_slot_table_clear(u32 octDrawFile) {

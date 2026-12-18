@@ -328,6 +328,7 @@ struct E10a { u32 f0; u32 f4; u32 f8; u32 pad; u8 v16[64]; u8 v80[64]; u8 v144[6
 extern u32 D_0033cc68 asm("D_0033cc68");
 extern E10a* D_0033cc70 asm("D_0033cc70");
 void vu1draw_model_shadow(u32, void*, void*, u32, void*, void*, u32, u32) asm("vu1draw_model_shadow");
+// Draws every queued model shadow and empties the shadow queue.
 void vu1draw_flush_shadow_queue(void) asm("vu1draw_flush_shadow_queue");
 void vu1draw_flush_shadow_queue(void) {
     for (u32 i = 0; i < D_0033cc68; i++) {

@@ -277,6 +277,8 @@ s32 player_is_near_obj(void* o)
 namespace n001da158 {
 u32 YS__OBJ___OVR_leave_req(...) asm("YS__OBJ___OVR_leave_req");
 u32 func_001dc920(...) asm("func_001dc920");
+// Jigsaw piece leave request: frees its sparkle effect, then runs the base leave
+// request.
 /*TARGET 001da158*/
 u32 YS__OBJ__VTABLE_JIGSAWPIECE__leave_req(u32 a0) asm("_Z38YS__OBJ__VTABLE_JIGSAWPIECE__leave_reqj");
 u32 YS__OBJ__VTABLE_JIGSAWPIECE__leave_req(u32 a0) {
@@ -823,6 +825,8 @@ static inline __attribute__((always_inline)) void initv1881(QV1881* v, f32 a, f3
 }
 void fmatrix_set_identity(QM1881*) asm("fmatrix_set_identity");
 QM1881* func_0011b720(QM1881*, f32) asm("func_0011b720");
+// Zone object constructor: stores its source data, size and the matrix built from the
+// source position and rotation.
 /*TARGET 001daef8*/
 void YS__ZONE__ZONE(Obj1881* o, Src1881* s) asm("YS__ZONE__ZONE");
 void YS__ZONE__ZONE(Obj1881* o, Src1881* s) {

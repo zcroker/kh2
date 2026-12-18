@@ -207,6 +207,7 @@ static inline void call20(u8* a0) {
     (*(void (**)(u8*))(*(u8**)a0 + 20))(a0);
 }
 
+// Closes the Atlantica combo display: calls leave on its parts and the gauge.
 void sa__MUSICAL_COMBO__close(u8* combo) {
     u8* s = combo;
     call20(combo);

@@ -664,6 +664,8 @@ extern char D_0036e4b0[] asm("D_0036e4b0");
 extern char D_0036e4c0[] asm("D_0036e4c0");
 void func_00190878(u8*, u32, s32) asm("func_00190878");
 void YS__COMMAND_MENU__make_by_table(u32, const char*, s32, u8*) asm("YS__COMMAND_MENU__make_by_table");
+// Builds the skateboard command menu (from one of the skateboard command tables) when
+// the player is riding a board; returns 0 otherwise.
 s32 YS__SPECIAL_COMMAND__make_skateboard_menu(u8* a, u8* b, u32 c) asm("YS__SPECIAL_COMMAND__make_skateboard_menu");
 s32 YS__SPECIAL_COMMAND__make_skateboard_menu(u8* a, u8* b, u32 c)
 {

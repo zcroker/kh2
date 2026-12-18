@@ -161,6 +161,7 @@ struct Pkt20 { u128 tag; u8 pad[112]; u64 rgb; u64 reg; };
 extern Pkt20 D_01da8c40 asm("D_01da8c40");
 extern u8 D_00359150[] asm("D_00359150");
 extern void* D_003591c8 asm("D_003591c8");
+// Sends the fog color register to the GS with a one-off DMA packet.
 /*TARGET 0020dff0*/
 void gs_send_fogcol(void*) asm("_Z14gs_send_fogcolPv");
 void gs_send_fogcol(void*)

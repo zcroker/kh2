@@ -196,6 +196,8 @@ struct Hd { char a; char b; };
         printf(ssl_esc_reset); \
     }
 
+// Sends wave data to the sound IOP after checking its "WD" header; returns 0 on bad
+// data.
 s32 ssl_wave_transfer(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z17ssl_wave_transferjjjj");
 s32 ssl_wave_transfer(u32 a0, u32 a1, u32 a2, u32 a3) {
     char* s;
@@ -209,6 +211,8 @@ s32 ssl_wave_transfer(u32 a0, u32 a1, u32 a2, u32 a3) {
     }
 }
 
+// Sends background music data to the sound IOP after checking its "BG" header; returns 0
+// on bad data.
 s32 ssl_bgm_transfer(u32 a0, u32 a1, u32 a2) asm("_Z16ssl_bgm_transferPv");
 s32 ssl_bgm_transfer(u32 a0, u32 a1, u32 a2) {
     char* s;

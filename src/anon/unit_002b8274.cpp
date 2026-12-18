@@ -202,6 +202,8 @@ struct Ctl78 { s32 on; s32 f4, f8, f12, f16, f20; s32 f24; u32 a, b, c, d; s32 f
 struct Obj78 { u8 pad[0x48000]; Ctl78 ctl; };
 
 namespace n002b8824 {
+// Sets up a voice stream control block with its four arguments, full volume and the
+// playing flag.
 /*TARGET 002b8824*/
 void voice_stream_setup(Obj78* o, u32 a, u32 b, u32 c, u32 d) asm("voice_stream_setup");
 void voice_stream_setup(Obj78* o, u32 a, u32 b, u32 c, u32 d)

@@ -227,6 +227,7 @@ void cmstat_fade_out_list_all(...) asm("cmstat_fade_out_list_all");
 u32 func_00287db0(...) asm("func_00287db0");
 u32 func_00287bc0(...) asm("func_00287bc0");
 u32 func_00256e80(...) asm("func_00256e80");
+// Status menu: fades out its lists when one of its modes is active.
 /*TARGET 00264408*/
 void Tz__CmStat__FadeOutAll() asm("_Z22Tz__CmStat__FadeOutAllv");
 void Tz__CmStat__FadeOutAll() {

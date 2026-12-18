@@ -35,6 +35,8 @@ void databuff_detach(void) { ys_databuff_next = 0; }
 
 namespace YS {
 
+// Takes a block for file `name` from the shared data buffer (size rounded up to 64
+// bytes); returns 0 for an empty or missing file.
 u8* DATABUFF::Alloc(const char* name, int) {
     u32 size = (FILE::GetSize(name) + 63) & ~63;
     u8* p = 0;

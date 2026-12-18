@@ -186,6 +186,7 @@ void YS__OBJ__make_draw_matrix(u8* o)
 
 // ---- 00194010 from src/anon/auto80_199_queue.cpp
 namespace n00194010 {
+// Runs an object's color fades (body, effect and others) and applies the results.
 u32 YS__OBJ__exec_fades(u32 a0) asm("_Z19YS__OBJ__exec_fadesj");
 u32 YS__OBJ__exec_fades(u32 a0) {
     u32 s0 = a0;
@@ -314,6 +315,8 @@ void obj_set_effect_colors(u8* p) {
 // ---- 00194318 from src/anon/batch_w90.cpp
 namespace n00194318 {
 u8* YS__PARTS_COLOR__get_work(void*, u32) asm("YS__PARTS_COLOR__get_work");
+// Pirate curse effect update: fades the pirate's skeleton look in or out by moonlight
+// state and updates the part colors.
 void YS__OBJ__exec_pirate(u8* self) asm("YS__OBJ__exec_pirate");
 void YS__OBJ__exec_pirate(u8* self)
 {
@@ -409,6 +412,7 @@ void OBJ::attach_camera(kn::FMatrix* camera) {
 
 // ---- 00194668 from src/anon/auto200_999.cpp
 namespace n00194668 {
+// Detaches the camera from an object and clears its camera flags.
 void YS__OBJ__detach_camera(u32 a0) asm("_Z22YS__OBJ__detach_cameraj");
 void YS__OBJ__detach_camera(u32 a0) {
     YsPartyObj* o = YS_PARTY(a0);

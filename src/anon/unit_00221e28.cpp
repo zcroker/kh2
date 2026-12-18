@@ -109,6 +109,7 @@ void KeThBP_Quit(Node_w1796* n) {
 
 // 00221f98 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00221f98 {
+// Takes a node from a free list, or returns 0 when the list is empty.
 /*TARGET 00221f98*/
 u32 pop_free_node(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13pop_free_nodejjjjjjjj");
 u32 pop_free_node(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {

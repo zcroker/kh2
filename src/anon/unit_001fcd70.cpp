@@ -60,6 +60,8 @@ extern u8 ppp_proj_matrix[] asm("ppp_proj_matrix");
 void sceVu0MulMatrix(u8*, u8*, u8*) asm("sceVu0MulMatrix");
 void sceVu0ScaleVector(u8*, u8*, f32) asm("sceVu0ScaleVector");
 void sceVu0ApplyMatrix(u8*, u8*, u8*) asm("sceVu0ApplyMatrix");
+// Builds the current particle part's matrix from the saved axes scaled by the part
+// scale.
 void func_001fce30(void) asm("func_001fce30");
 void func_001fce30(void) {
     sceVu0ScaleVector(D_01dad890, D_01dad8d0, ppp_part_scale[0]);

@@ -28,6 +28,8 @@ namespace n001c38c0 {
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
+// Air slide action: counts its timer down while the move flag is held and ends the slide
+// when it runs out.
 void YS__ACTION_AIRSLIDE__control(u32, u8* p) asm("YS__ACTION_AIRSLIDE__control");
 void YS__ACTION_AIRSLIDE__control(u32, u8* p) {
     if (0.0f < YS_PLAYER(p)->field_f4) {

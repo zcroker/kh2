@@ -228,6 +228,7 @@ void* TASK_MANAGER__create_thread(u32, u32, u32, void*, u32) asm("TASK_MANAGER__
 Tk* func_00102818_t(u32, u32, u32, void*, u32) asm("TASK_MANAGER__create_thread");
 u8* YS__ACTION_IDLE__Jump(u8* out, u8* obj, void* a2, u8 flag) asm("YS__ACTION_IDLE__Jump");
 
+// Idle action: makes a party member jump (computes the jump and starts it).
 void YS__ACTION_IDLE__party_jump(u32 a0, u8* obj, u8 flag) {
     u8 tmp[16] __attribute__((aligned(16)));
     u8 v[16] __attribute__((aligned(16)));

@@ -60,6 +60,8 @@ static inline Obj* next_obj(Obj* n) {
     return n->next;
 }
 static inline void SetColor(Col* c, u8 r, u8 g, u8 b, u8 a) { c->r = r; c->g = g; c->b = b; c->a = a; }
+// Lights the background objects that use floor lighting: reads the color of the polygon
+// under each and stores it.
 void func_001610c0(void) asm("func_001610c0");
 void func_001610c0(void) {
     Obj* o = 0;

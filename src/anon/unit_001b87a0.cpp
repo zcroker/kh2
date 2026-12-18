@@ -45,6 +45,7 @@ void YS__WORLDFLAG__Set(s32) asm("YS__WORLDFLAG__Set");
 void YS__WORLDFLAG__exec_updated(void) asm("YS__WORLDFLAG__exec_updated");
 struct B288 { u32 w[8]; u8 _20[255]; u8 flag; };
 extern B288 ys_worldflag_bits asm("ys_worldflag_bits");
+// Clears all world flags, then sets flag 0 and runs the flag update handlers.
 void YS__WORLDFLAG__reset(void) asm("_Z20YS__WORLDFLAG__resetv");
 void YS__WORLDFLAG__reset(void) {
     B288* b = &ys_worldflag_bits;
@@ -305,6 +306,7 @@ u8 YS__WORLDFLAG__GetUpdateFlag(u8* dst) {
 
 // 001b8da0 (was src/anon/auto80_199_queue.cpp)
 namespace n001b8da0 {
+// Runs the handlers of every world flag changed since the last update.
 void YS__WORLDFLAG__exec_updated() asm("_Z27YS__WORLDFLAG__exec_updatedv");
 void YS__WORLDFLAG__exec_updated() {
     u8 buf[256];
@@ -405,6 +407,8 @@ s32 YS__COMMAND_ELEM__can_decide(W1795Ob2* o, s32 a, s32* p) {
 
 // 001b8fd8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001b8fd8 {
+// World flag record check: probably returns whether the record's id field is set (not
+// -1).
 u32 func_001b8fd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_001b8fd8jjjjjjjj");
 u32 func_001b8fd8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;

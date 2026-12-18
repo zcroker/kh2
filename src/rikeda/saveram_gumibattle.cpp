@@ -44,6 +44,8 @@ SAVERAM_GUMIBATTLE::SAVERAM_GUMIBATTLE() {
 extern "C" {
 
 struct Adj1e0 { s32 off; s32 add; };
+// Adds the starting Gummi Ship blocks to a new Gummi save (a fixed table of block ids
+// and counts).
 void saveram_gumibattle_add_initial(u8* p) {
     Adj1e0 t[10] = {
         { 3, 10 }, { 11, 1 }, { 20, 4 }, { 30, 4 }, { 35, 2 },

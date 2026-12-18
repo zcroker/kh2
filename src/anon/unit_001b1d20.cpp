@@ -41,6 +41,8 @@ namespace n001b1d20 {
 u32 YS__ENEMY__ENEMY_base(u32, u32, u32, u32) asm("YS__ENEMY__ENEMY_base");
 u32 YS__ZAKO__ZAKO_base(u32, u32, u32, u32) asm("YS__ZAKO__ZAKO_base");
 extern u8 ys_zako_vtable asm("ys_zako_vtable");
+// Common enemy (zako) base constructor: builds the enemy base and sets the zako vtable
+// and flags.
 u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ZAKO__ZAKO_base");
 u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -59,6 +61,8 @@ u32 YS__ZAKO__ZAKO_base(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001b1d60 {
 u32 YS__ENEMY__ENEMY_base(u32, u32, u32, u32) asm("YS__ENEMY__ENEMY_base");
 extern u8 ys_zako_vtable asm("ys_zako_vtable");
+// Common enemy (zako) constructor: builds the enemy base and sets the zako vtable and
+// flags.
 u32 YS__ZAKO__ZAKO(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__ZAKO__ZAKO");
 u32 YS__ZAKO__ZAKO(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -472,6 +476,7 @@ namespace n001b24c8 {
 extern u8* ys_path_buffer_list asm("ys_path_buffer_list");
 void path_buffer_free(u8*) asm("path_buffer_free");
 void func_00105110(void*) asm("func_00105110");
+// Frees every path buffer in the path buffer list.
 void path_buffer_free_all(void) asm("path_buffer_free_all");
 void path_buffer_free_all(void) {
     u8* n = ys_path_buffer_list;

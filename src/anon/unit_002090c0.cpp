@@ -161,6 +161,7 @@ void func_00208cb0(u8* base, ParD* d, CtxD* c)
 
 // 002090c0 (was gap, written for the unit)
 namespace n002090c0 {
+// Particle program setup: clears the work data of a model emitter.
 void func_002090c0(u8* base, PppCmd* c) asm("func_002090c0");
 void func_002090c0(u8* base, PppCmd* c) {
     PppPObj* b = (PppPObj*)(base + ((PppCmd*)c)->offs[2]);

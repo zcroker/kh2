@@ -605,6 +605,8 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 
+// Hunny pot object setup: runs the base setup and copies its rotation from the minigame
+// entry.
 void func_002dab68(u8* p) asm("func_002dab68");
 void func_002dab68(u8* p) {
     func_002d00a0(p);
@@ -1104,6 +1106,8 @@ u32 Ti__MGHachimitsuYukidama__MGHachimitsuYukidama(u32 a0, u32 a1, u32 a2, u32 a
 namespace n002db4f0 {
 extern u8 ti_mg_hachimitsu_yukidama_vtable asm("ti_mg_hachimitsu_yukidama_vtable");
 u32 obj_init_field1416_bit800(u32 a0) asm("_Z25obj_init_field1416_bit800j");
+// Hunny pot minigame object constructor: sets up the base object, its vtable and the
+// default fields.
 /*TARGET 002db4f0*/
 u32 Ti__MGHachimitsuPod__MGHachimitsuPod(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z36Ti__MGHachimitsuPod__MGHachimitsuPodjjjjjjjj");
 u32 Ti__MGHachimitsuPod__MGHachimitsuPod(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1205,6 +1209,8 @@ namespace n002db610 {
 
 void func_001dc818(u32) asm("func_001dc818");
 u32 YS__OBJ__start_pax(u8*, s32, u32, u32, u32) asm("YS__OBJ__start_pax");
+// Hunny pot minigame: switches the pot's running effect to effect `id` (or removes it
+// when negative).
 /*TARGET 002db610*/
 void Ti__MGHachimitsuPod__set_run_effect(u8* p, s32 id) asm("Ti__MGHachimitsuPod__set_run_effect");
 void Ti__MGHachimitsuPod__set_run_effect(u8* p, s32 id) {
@@ -1502,6 +1508,8 @@ void func_0016bd60(void*, s32) asm("func_0016bd60");
 void YS__OBJ__set_xyzrot(void*, void*) asm("YS__OBJ__set_xyzrot");
 void Ti__Afp__calc_local_matrix(void*, s32) asm("Ti__Afp__calc_local_matrix");
 extern u8 D_003628f0[] asm("D_003628f0");
+// Hunny pot minigame Pooh setup: sets the score limit by story progress, resets
+// rotation, hit timer and position on the path.
 /*TARGET 002dba40*/
 void Ti__MGHachimitsuPo___OVR_initialize(u8* p) asm("Ti__MGHachimitsuPo___OVR_initialize");
 void Ti__MGHachimitsuPo___OVR_initialize(u8* p) {

@@ -114,6 +114,7 @@ u32 TABLE::get_event() const {
 }  // namespace TREASURE
 }  // namespace YS
 
+// Returns 1 when a treasure box has already been opened (its flag is set).
 u32 call4_001a8450(TBOX* a) asm("_Z28YS__TREASURE__TABLE__IsTakenjjjj");
 u32 call4_001a8450(TBOX* a) {
     u32 r = 0;

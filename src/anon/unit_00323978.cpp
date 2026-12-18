@@ -106,6 +106,8 @@ namespace n00323b50 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// Layout sequence destructor: tears down the sequence and resets the vtables down to the
+// 2D object base.
 /*TARGET 00323b50*/
 u32 Tz__LaySeq__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16Tz__LaySeq__dtorjjjj");
 u32 Tz__LaySeq__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -123,6 +125,8 @@ u32 Tz__LaySeq__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00323b90 (was src/anon/auto80_199_queue.cpp)
 namespace n00323b90 {
+// Layout sequence destructor (deleting): tears down its sequence and frees it from the
+// 2D heap.
 /*TARGET 00323b90*/
 void Tz__LaySeq__dtor_delete(u32 self) asm("_Z23Tz__LaySeq__dtor_deletej");
 void Tz__LaySeq__dtor_delete(u32 self) {
@@ -143,6 +147,8 @@ namespace n00323bf0 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// Layout sequence message destructor: tears down the sequence and resets the vtables
+// down to the 2D object base.
 /*TARGET 00323bf0*/
 u32 Tz__LaySeqMess__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z20Tz__LaySeqMess__dtorjjjj");
 u32 Tz__LaySeqMess__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -160,6 +166,8 @@ u32 Tz__LaySeqMess__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00323c30 (was src/anon/auto80_199_queue.cpp)
 namespace n00323c30 {
+// Layout sequence message destructor (deleting): tears down its sequence and frees it
+// from the 2D heap.
 /*TARGET 00323c30*/
 void Tz__LaySeqMess__dtor_delete(u32 self) asm("_Z27Tz__LaySeqMess__dtor_deletej");
 void Tz__LaySeqMess__dtor_delete(u32 self) {
@@ -180,6 +188,8 @@ namespace n00323c90 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// Sprite destructor (fourth copy): tears down the sequence and resets the vtables down
+// to the 2D object base.
 /*TARGET 00323c90*/
 u32 dk__Sprite__dtor_4(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18dk__Sprite__dtor_4jjjj");
 u32 dk__Sprite__dtor_4(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -197,6 +207,8 @@ u32 dk__Sprite__dtor_4(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00323cd0 (was src/anon/auto80_199_queue.cpp)
 namespace n00323cd0 {
+// Sprite destructor (deleting, third copy): tears down its sequence and frees it from
+// the 2D heap.
 /*TARGET 00323cd0*/
 void dk__Sprite__dtor_delete_3(u32 self) asm("_Z25dk__Sprite__dtor_delete_3j");
 void dk__Sprite__dtor_delete_3(u32 self) {
@@ -217,6 +229,8 @@ namespace n00323d30 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// Light cursor destructor: tears down its sequence and resets the vtables down to the 2D
+// object base.
 /*TARGET 00323d30*/
 u32 Tz__LightCur__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18Tz__LightCur__dtorjjjj");
 u32 Tz__LightCur__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -234,6 +248,8 @@ u32 Tz__LightCur__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00323d70 (was src/anon/auto80_199_queue.cpp)
 namespace n00323d70 {
+// Light cursor destructor (deleting): tears down its sequence and frees it from the 2D
+// heap.
 /*TARGET 00323d70*/
 void Tz__LightCur__dtor_delete(u32 self) asm("_Z25Tz__LightCur__dtor_deletej");
 void Tz__LightCur__dtor_delete(u32 self) {

@@ -72,6 +72,8 @@ extern W290M D_01d49610 asm("D_01d49610");
 extern W290V D_00352a60 asm("D_00352a60");
 s32 get_global_byte_35d60c(W290Fx*) asm("get_global_byte_35d60c");
 void YS__DEADREQUEST__Add(W290Fx*, f32) asm("YS__DEADREQUEST__Add");
+// Crowd object idle action: follows its anchor position, despawns when far away, and
+// turns toward Sora when he is near.
 void YS__CROWD_M_EX660__ActionIdle(W290Fx* o) asm("YS__CROWD_M_EX660__ActionIdle");
 void YS__CROWD_M_EX660__ActionIdle(W290Fx* o) {
     W290V l;

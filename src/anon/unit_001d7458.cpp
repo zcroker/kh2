@@ -37,6 +37,8 @@ namespace n001d7418 {
 extern u32 ys_prize_colosseum_instance asm("ys_prize_colosseum_instance");
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("YS__PRIZE__PRIZE");
 extern u8 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
+// Coliseum prize manager constructor (second copy): builds the base prize manager and
+// registers it as the Coliseum prize instance.
 u32 func_001d7418(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001d7418");
 u32 func_001d7418(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -57,6 +59,8 @@ namespace n001d7458 {
 extern u32 ys_prize_colosseum_instance asm("ys_prize_colosseum_instance");
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("YS__PRIZE__PRIZE");
 extern u8 ys_prize_colosseum_vtable asm("ys_prize_colosseum_vtable");
+// Coliseum prize manager constructor: builds the base prize manager and registers itself
+// as the Coliseum prize instance.
 u32 YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(u32 a0, u32 a1, u32 a2, u32 a3) asm("YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM");
 u32 YS__PRIZE_COLOSSEUM__PRIZE_COLOSSEUM(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -247,6 +251,7 @@ void YS__HE_COLOSSEUM__check_unlock_106(void)
 
 // 001d7828 (from src/anon/auto80_199_queue.cpp)
 namespace n001d7828 {
+// Unlocks Coliseum menu flag 103 once flag 101 is set and the related counter reaches 5.
 void YS__HE_COLOSSEUM__check_unlock_103() asm("YS__HE_COLOSSEUM__check_unlock_103");
 void YS__HE_COLOSSEUM__check_unlock_103() {
     if (func_001a6d08(103) != 0) {
@@ -325,6 +330,8 @@ namespace n001d79b8 {
 struct E_001d79b8 { s32 key; f32 v; };
 struct P_001d79b8 { u32 x; E_001d79b8 e[4]; };
 void YS__STOP__update_flags(P_001d79b8*) asm("YS__STOP__update_flags");
+// Starts a stop (freeze) request with key `key` and value `v` in one of four slots, then
+// refreshes the stop flags.
 void YS__STOP__start(P_001d79b8* p, s32 key, f32 v) asm("YS__STOP__start");
 void YS__STOP__start(P_001d79b8* p, s32 key, f32 v) {
     E_001d79b8* r = 0;
@@ -342,6 +349,7 @@ void YS__STOP__start(P_001d79b8* p, s32 key, f32 v) {
 // 001d7a08 (from src/anon/batch_w30.cpp)
 namespace n001d7a08 {
 void YS__STOP__update_flags(u32, u32) asm("YS__STOP__update_flags");
+// Releases a stop request owned by `b` (one of four slots) and refreshes the stop flags.
 void YS__STOP__end(u32, u32, u32, u32) asm("_Z13YS__STOP__endjjjj");
 void YS__STOP__end(u32 a, u32 b, u32, u32) {
     u32* p = (u32*)a;
@@ -510,6 +518,7 @@ void YS__MISSION_WATCH__activate(u32 missionWatchArg) {
 namespace n001d7c90 {
 u32 dk__INFORMATION__closeHiTimer(...) asm("dk__INFORMATION__closeHiTimer");
 u32 YS__MISSION2D__clear_flag4(...) asm("YS__MISSION2D__clear_flag4");
+// Mission watch stop: closes the timer display, then clears the mission 2D display.
 u32 YS__MISSION_WATCH__deactivate(u32 a0) asm("YS__MISSION_WATCH__deactivate");
 u32 YS__MISSION_WATCH__deactivate(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
@@ -729,6 +738,7 @@ void YS__MISSION__Deactivate2d(u32 a0) {
 namespace n001d8158 {
 u32 func_001bb4a0(...) asm("func_001bb4a0");
 u32 func_001bbcb0(...) asm("func_001bbcb0");
+// Returns nonzero when the mission 2D display is active.
 u32 YS__MISSION__is_2d_active(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__MISSION__is_2d_active");
 u32 YS__MISSION__is_2d_active(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
@@ -1202,6 +1212,7 @@ s32 func_001bb4a0(void) asm("func_001bb4a0");
 u8* func_001bbcb0(void) asm("func_001bbcb0");
 void YS__MISSION_COUNT__set(void*, s32) asm("YS__MISSION_COUNT__set");
 static inline u32 dig1d8_on(YsMissionCount* e) { return e->flags.word & 1; }
+// Sets the value `val` on digit `digit` of mission counter `idx`.
 void YS__MISSION__SetCountFigureNum(s32 digit, s32 val, s32 idx) asm("YS__MISSION__SetCountFigureNum");
 void YS__MISSION__SetCountFigureNum(s32 digit, s32 val, s32 idx) {
     YsMissionCount* e;

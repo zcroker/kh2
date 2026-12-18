@@ -75,6 +75,7 @@ extern u8 dk_timer_frames asm("dk_timer_frames");
 extern u8 dk_timer_pause_flags asm("dk_timer_pause_flags");
 extern u8 dk_timer_count asm("dk_timer_count");
 extern u8 dk_timer_state asm("dk_timer_state");
+// Clears all timers and their pause flags.
 /*TARGET 0014c8e0*/
 void timer_clear_all(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z15timer_clear_alljjjjjjjj");
 void timer_clear_all(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -294,6 +295,7 @@ namespace n0014ca80 {
 // 0014ca80: split a 60 Hz frame counter into hours/minutes/seconds/hundredths.
 u32 s64_identity(u32) asm("s64_identity");
 s32 __fixunssfsi(f32) asm("__fixunssfsi");
+// Converts a frame count (60 per second) to hours, minutes, seconds and hundredths.
 /*TARGET 0014ca80*/
 void dk__Clock__vCountToHMSMS(u32 a0, u32* h, u32* m, u32* s, s32* cs) asm("dk__Clock__vCountToHMSMS");
 void dk__Clock__vCountToHMSMS(u32 a0, u32* h, u32* m, u32* s, s32* cs)
@@ -312,6 +314,8 @@ void dk__Clock__vCountToHMSMS(u32 a0, u32* h, u32* m, u32* s, s32* cs)
 // 0014cb58 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0014cb58 {
 u32 func_001058e8(...) asm("func_001058e8");
+// Resets the play clock for a new game (clears the play time and the per-world time
+// counters).
 /*TARGET 0014cb58*/
 void dk__Clock__newGame() asm("_Z18dk__Clock__newGamev");
 void dk__Clock__newGame() {
@@ -564,6 +568,8 @@ void timer_tick(void) asm("timer_tick");
 void worker_isignal_main(void) asm("worker_isignal_main");
 extern volatile s32 D_00349e04 asm("D_00349e04");
 extern volatile s32 D_00349e08 asm("D_00349e08");
+// Vsync interrupt handler: updates the play time and timers, counts frames and wakes the
+// main thread.
 /*TARGET 0014cf18*/
 s32 dk__Vsync__vSyncCallback(void) asm("dk__Vsync__vSyncCallback");
 s32 dk__Vsync__vSyncCallback(void) {

@@ -154,6 +154,7 @@ namespace n00188ac8 {
 s32 func_001a3570(u16) asm("func_001a3570");
 void YS__ITEM__ReduceBackyard(u16, u32) asm("YS__ITEM__ReduceBackyard");
 struct S188 { u8 pad[18]; bool n; };
+// Refills a character's used item slots from the item stock (one of each item set).
 void YS__PARTRAM__recharge(S188* p) asm("YS__PARTRAM__recharge");
 void YS__PARTRAM__recharge(S188* p) {
     s32 i;
@@ -171,6 +172,8 @@ void YS__PARTRAM__recharge(S188* p) {
 // ---- 00188b68 from src/anon/batch_w35.cpp
 namespace n00188b68 {
 struct AbilitySlot { u16 id : 15; u16 on : 1; };
+// Adds ability `id` to the first empty of 80 ability slots of a character, with its
+// equipped flag.
 void partram_add_ability(u8* self, s32 id, u8 on) asm("_ZN2YS7PARTRAM11add_abilityEib");
 void partram_add_ability(u8* self, s32 id, u8 on) {
     AbilitySlot* a = (AbilitySlot*)((YsPartRam*)self)->field_50;

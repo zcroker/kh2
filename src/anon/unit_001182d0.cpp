@@ -44,6 +44,8 @@ u32 kn__Friend__checkHpRatio(...) asm("kn__Friend__checkHpRatio");
 // count_reached_threshold
 extern "C" u32 func_00111e38(...) asm("func_00111e38");
 u32 kn_stitch_count_visible_enemies(...) asm("kn_stitch_count_visible_enemies");
+// Stitch condition: true when the party member's HP ratio check passes and enough
+// enemies are visible.
 /*TARGET 00118328*/
 u32 kn_stitch_cond_hp_ratio_with_enemies(u32 a0) asm("_Z36kn_stitch_cond_hp_ratio_with_enemiesj");
 u32 kn_stitch_cond_hp_ratio_with_enemies(u32 a0) {

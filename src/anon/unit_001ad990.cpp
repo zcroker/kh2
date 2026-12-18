@@ -11,6 +11,7 @@
 
 // ---- 001ad990 from src/anon/batch_w21.cpp
 namespace n001ad990 {
+// Starts a fade from `a` to `b` over time `t` (jumps to `b` when `t` is 0).
 void YS__FADE__start(u32, f32, f32, f32) asm("_Z15YS__FADE__startjfff");
 void YS__FADE__start(u32 p, f32 a, f32 b, f32 t) {
     f32* o = (f32*)p;

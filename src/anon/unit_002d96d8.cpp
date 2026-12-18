@@ -88,6 +88,7 @@ void func_0016bd60(O4*, s32) asm("_Z13func_0016bd60P2O4i");
 void YS__OBJ__set_xyzrot(O4*, V4*) asm("_Z19YS__OBJ__set_xyzrotP2O4P2V4");
 void func_0017a7d8(O4*) asm("_Z13func_0017a7d8P2O4");
 static inline void vset(V4* v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
+// Hunny pot minigame player setup: sets its state, flags and zero rotation.
 /*TARGET 002d9788*/
 void Ti__MGHachimitsuPlayer___OVR_initialize(O4* p) asm("_Z39Ti__MGHachimitsuPlayer___OVR_initializeP2O4");
 void Ti__MGHachimitsuPlayer___OVR_initialize(O4* p) {

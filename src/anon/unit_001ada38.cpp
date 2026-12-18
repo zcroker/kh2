@@ -302,6 +302,7 @@ struct P1ae { const char* a[2]; };
 extern P1ae D_0036d850 asm("D_0036d850");
 char* strrchr(const char*, s32) asm("strrchr");
 s32 strcmp(const char*, const char*) asm("strcmp");
+// Returns 1 when a file name has one of the two stream file extensions.
 s32 filename_is_stream(const char* s) asm("filename_is_stream");
 s32 filename_is_stream(const char* s)
 {
@@ -397,6 +398,8 @@ u32 idx_get_file_block(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u
 
 // ---- 001ae210 from src/anon/batch_w37.cpp
 namespace n001ae210 {
+// Computes a CRC-32 (MSB-first, polynomial 0x04C11DB7) of a file name for the index
+// lookup.
 u32 idx_name_crc32(const s8* s) asm("idx_name_crc32");
 u32 idx_name_crc32(const s8* s) {
     u32 c = 0xffffffff;
@@ -500,6 +503,7 @@ namespace n001ae460 {
 extern u32 D_01c6cfb0 asm("D_01c6cfb0");
 extern u32 D_01c6cfb4 asm("D_01c6cfb4");
 extern u32 D_01c6cfb8 asm("D_01c6cfb8");
+// Finds a file entry by id in the three file index tables (first match wins).
 u32 idx_find_entry(u32 fileIdArg) asm("_Z14idx_find_entryj");
 u32 idx_find_entry(u32 fileIdArg) {
     u32 fileId = fileIdArg;
@@ -531,6 +535,7 @@ s32 sceCdGetError(void) asm("sceCdGetError");
 void cd_break_and_sync(void) asm("cd_break_and_sync");
 extern u8 D_00350ca0[] asm("D_00350ca0");
 extern s32 idx_cd_error asm("idx_cd_error");
+// Reads sectors from the disc, retrying on every error until the read succeeds.
 void cd_read_retry(u32 a, u32 b, void* c) asm("cd_read_retry");
 void cd_read_retry(u32 a, u32 b, void* c) {
     for (;;) {
@@ -806,6 +811,8 @@ void enemy_dead_pax_globals_clear() {
 namespace n001aeb00 {
 u32 func_001ae9a0(u32, u32, u32, u32) asm("_Z13func_001ae9a0jjjj");
 extern u8 D_00350d68 asm("D_00350d68");
+// Constructor of a game over related object (second copy): builds the base object and
+// sets its vtable.
 u32 func_001aeb00(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001aeb00jjjj");
 u32 func_001aeb00(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -824,6 +831,7 @@ u32 func_001aeb00(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001aeb40 {
 u32 func_001ae9a0(u32, u32, u32, u32) asm("_Z13func_001ae9a0jjjj");
 extern u8 D_00350d68 asm("D_00350d68");
+// Constructor of a game over related object: builds the base object and sets its vtable.
 u32 func_001aeb40(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001aeb40jjjj");
 u32 func_001aeb40(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -1042,6 +1050,8 @@ s32 YS__OBJ__is_exist(u8*) asm("YS__OBJ__is_exist");
 s32 YS__FRIEND__can_sacrifice_leave(u8*) asm("YS__FRIEND__can_sacrifice_leave");
 f32 func_002f8b30(f32, f32) asm("func_002f8b30");
 #define MAX257(a, b) ((a) > (b) ? (a) : (b))
+// Game over: checks whether Mickey can rescue Sora (party members can leave and the HP
+// threshold is met).
 void YS__GAMEOVER__check_mickey(YsGameOver* gameOver) asm("YS__GAMEOVER__check_mickey");
 void YS__GAMEOVER__check_mickey(YsGameOver* gameOver) {
     for (s32 i = 0; i < 2; i++) {
@@ -1210,6 +1220,7 @@ u32 func_00105110(...) asm("func_00105110");
 u32 func_001af210(...) asm("func_001af210");
 void func_001af3e0(u32 a0) asm("_Z13func_001af3e0j");
 extern u32 ys_gameover_instance asm("ys_gameover_instance");
+// Destroys the game over manager instance if one exists: shuts it down, then frees it.
 void func_001af3e0(u32 a0) {
     u32 r4 = a0, r16;
     r16 = ys_gameover_instance;
@@ -1361,6 +1372,8 @@ struct Loc1af6f0 {
 void dk__BGM__resetFlags(void) asm("dk__BGM__resetFlags");
 Loc1af6f0 copy_map_jump_info(void) asm("copy_map_jump_info");
 void AREA__MapJump(Loc1af6f0*, s32, s32, s32, s32) asm("AREA__MapJump");
+// Game over choice handler: on "continue" resets music and jumps back to the saved map
+// point.
 void func_001af6f0(s32 ev) asm("func_001af6f0");
 void func_001af6f0(s32 ev) {
     Loc1af6f0 l;
@@ -1428,6 +1441,8 @@ s32 YS__GAMEOVER__get_motion(W8008Arg* a, u32 id)
 // ---- 001af8d8 from src/anon/auto80_199_queue.cpp
 namespace n001af8d8 {
 extern u32 D_00350dec asm("D_00350dec");
+// Game over: loads the game over files and the object entry needed for the continue
+// scene.
 u32 func_001af8d8(u32 gameOverAddr) asm("_Z13func_001af8d8j");
 u32 func_001af8d8(u32 gameOverAddr) {
     YsGameOver* gameOver = (YsGameOver*)gameOverAddr;
@@ -1455,6 +1470,7 @@ void dk__BGM__Continue(void) asm("dk__BGM__Continue");
 extern u32 ys_player asm("ys_player");
 extern u32 ys_status_flags asm("ys_status_flags");
 extern char str_act_reraise[] asm("str_act_reraise");
+// Game over rescue: makes Mickey (or the rescue summon) appear near Sora to revive him.
 void YS__GAMEOVER__Reraise(void) asm("YS__GAMEOVER__Reraise");
 void YS__GAMEOVER__Reraise(void) {
     W1578_YS_SUMMON_LeaveTink();
@@ -1706,6 +1722,7 @@ int voice_table_pick(u32 a, u32 b, u32 c, u32* out) {
 // ---- 001afee8 from src/anon/batch_wcx.cpp
 namespace n001afee8 {
 s32 func_00181500(s32) asm("func_00181500");
+// Returns the party voice slot for a pair of characters, or -1 (depends on story flags).
 s32 YS__VOICE__GetPartyNum(s32 a, s32 b) asm("YS__VOICE__GetPartyNum");
 s32 YS__VOICE__GetPartyNum(s32 a, s32 b)
 {

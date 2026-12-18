@@ -50,6 +50,7 @@ void func_0022b638(u8* p, u32 a) {
     }
 }
 
+// Creates the target sprite of the Atlantica musical minigame and resets its state.
 u8* sa__MUSICAL_TARGET__create(u32 a) {
     u8* h = *(u8**)(*(u8**)(D_00340000 + 32640) + 20);
     u8* o = (**(AllocFn**)h)(h, 448, 0);
@@ -67,6 +68,7 @@ namespace sa {
 
 void* MUSICAL_TARGET::getImage() { return sa_musical_target_image + 32; }
 
+// Atlantica musical: creates the target image sprite.
 u32 MUSICAL_TARGET::init() {
     u8* h = *(u8**)(*(u8**)(D_00340000 + 32640) + 20);
     u8* o = (**(AllocFn**)h)(h, 448, 0);

@@ -179,6 +179,8 @@ void select_clear_items(u32) asm("select_clear_items");
 // 0x00249098: definition moved into src/anon/unit_00247ff0.cpp
 extern u32 cm_sl_list_sel asm("cm_sl_list_sel");
 extern u32 cm_sl_confirm_sel asm("cm_sl_confirm_sel");
+// Camp list screen: clears the items of its list and confirm selections when they are
+// not active.
 /*TARGET 002b6418*/
 void Tz__CmSLBase__DeleteSelectorItem(void) asm("Tz__CmSLBase__DeleteSelectorItem");
 void Tz__CmSLBase__DeleteSelectorItem(void) {
@@ -210,6 +212,7 @@ void func_00253b30(u32, u32) asm("func_00253b30");
 void Tz__MenuFile__alloc(u32, u32, u32) asm("Tz__MenuFile__alloc");
 extern void* D_0035f6dc asm("D_0035f6dc");
 extern u8* synthe_data_mix_data_fname asm("synthe_data_mix_data_fname");
+// Loads the synthesis (moogle shop) recipe data file into the menu data buffer.
 /*TARGET 002b64d8*/
 void SyntheData_LeadData(void* a0) asm("_ZN2Tz10SyntheData8LeadDataEPNS_8MenuFileE");
 void SyntheData_LeadData(void* a0) {

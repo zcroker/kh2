@@ -328,6 +328,8 @@ u32 func_0028b038(u32) asm("func_0028b038");
 void Tz__ScrollBar__SetPos(u32, u32) asm("Tz__ScrollBar__SetPos");
 void Tz__JmBattle__UpdateTopList(void) asm("Tz__JmBattle__UpdateTopList");
 void Tz__JmBattle__UpdateNewMark(void) asm("Tz__JmBattle__UpdateNewMark");
+// Journal battle records page update: refreshes the top list and new marks, or moves the
+// scroll bar.
 /*TARGET 002a6308*/
 void Tz__JmBattle__DrawUpdate(u32, s32 m) asm("Tz__JmBattle__DrawUpdate");
 void Tz__JmBattle__DrawUpdate(u32, s32 m) {
@@ -572,6 +574,8 @@ extern u8* jm_battle_work asm("jm_battle_work");
 u32 jmbattle_get_entry(s32) asm("jmbattle_get_entry");
 s32 func_002944d0(u32) asm("func_002944d0");
 struct JmBattleWorkV { u8 p0[6]; s8 f_6; };
+// Battle records page: returns 1 when the selected record can be chosen (mode 37 needs
+// the entry unlocked, 38 always).
 /*TARGET 002a6878*/
 s32 Tz__JmBattle__SelCheck(s32 a0) asm("Tz__JmBattle__SelCheck");
 s32 Tz__JmBattle__SelCheck(s32 a0) {

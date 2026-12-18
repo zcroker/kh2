@@ -1251,6 +1251,7 @@ namespace n0031ab38 {
 u32 func_002361d0(u32, u32, u32, u32) asm("_Z13func_002361d0jjjj");
 extern u8 dk_sprite_image_vtable asm("dk_sprite_image_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// Sprite image destructor: tears down its sprite sequence.
 /*TARGET 0031ab38*/
 u32 dk__SpriteImage__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21dk__SpriteImage__dtorjjjj");
 u32 dk__SpriteImage__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1292,6 +1293,8 @@ namespace n0031abd8 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// Sprite destructor: tears down the sequence and resets the vtables down to the 2D
+// object base.
 /*TARGET 0031abd8*/
 u32 dk__Sprite__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z16dk__Sprite__dtorjjjj");
 u32 dk__Sprite__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1350,6 +1353,8 @@ namespace n0031acc0 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// Sprite destructor (copy): tears down the sequence and resets the vtables down to the
+// 2D object base.
 /*TARGET 0031acc0*/
 u32 dk__Sprite__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18dk__Sprite__dtor_2jjjj");
 u32 dk__Sprite__dtor_2(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1393,6 +1398,7 @@ namespace n0031ad60 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// 3D sprite destructor: tears down its sprite sequence.
 /*TARGET 0031ad60*/
 u32 dk__Sprite3D__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18dk__Sprite3D__dtorjjjj");
 u32 dk__Sprite3D__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1535,6 +1541,7 @@ namespace n0031af68 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// Reaction command decide sprite destructor: tears down its sprite sequence.
 /*TARGET 0031af68*/
 u32 dk__ReactionDecideSprite__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z30dk__ReactionDecideSprite__dtorjjjj");
 u32 dk__ReactionDecideSprite__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2090,6 +2097,7 @@ void func_00239870(void*) asm("func_00239870");
 struct Mgr { u8 pad[20]; VObj* f20; };
 extern u8 dk_lock_on_vtable[] asm("dk_lock_on_vtable");
 extern union { Mgr* p; u8 c; } dk_obj2d_heap asm("dk_obj2d_heap");
+// Lock-on mark destructor (deleting): tears down its two sprites and frees it.
 /*TARGET 0031b858*/
 void dk__LockOn__dtor_delete(u8* p) asm("dk__LockOn__dtor_delete");
 void dk__LockOn__dtor_delete(u8* p) {

@@ -263,6 +263,7 @@ struct E230878 { u8* a; u8* b; };
 union U230878 { E230878* p; s32 i; };
 extern U230878 D_0035dce8_878 asm("D_0035dce8");
 struct SplPtV { u8 p0[4]; s16 f_4; };
+// Event command: attaches spline point data to the spline entry with the same id.
 /*TARGET 00230878*/
 void sa__EVENT__set_spline_point_data_set(u8* q) asm("sa__EVENT__set_spline_point_data_set");
 void sa__EVENT__set_spline_point_data_set(u8* q) {
@@ -469,6 +470,8 @@ union SH230 { s16 s; u16 h; u8 c; };
 struct S230 { u8 pad[4]; SH230 id; SH230 a; SH230 b; };
 struct E230 { s32 id; u16 a; u16 b; };
 extern GU230 sa_event_camera_wk asm("sa_event_camera_wk");
+// Event command: stores a camera sequence entry in the first free of 128 event camera
+// slots.
 /*TARGET 00230d78*/
 void sa__EVENT__set_camera_seq(S230* s) asm("sa__EVENT__set_camera_seq");
 void sa__EVENT__set_camera_seq(S230* s) {
@@ -613,6 +616,8 @@ struct K231 { u8 b[16]; };
 struct H231 { u8 pad[6]; struct { u16 start, count; } ch[8]; u8 pad2[40 - 38]; K231 keys[1]; };
 extern u8 sa_event_channels[8][32] asm("sa_event_channels");
 f32 sa__EVENT__calcValue_2(K231*, s32, void*, f32) asm("sa__EVENT__calcValue_2");
+// Event key track: evaluates the X/Y/Z channels of an encoded key track at time `t` (Y
+// and Z flipped).
 /*TARGET 002311c0*/
 void sa__EVENT__calcValue_enc(f32* out, H231* h, f32 t) asm("sa__EVENT__calcValue_enc");
 void sa__EVENT__calcValue_enc(f32* out, H231* h, f32 t)

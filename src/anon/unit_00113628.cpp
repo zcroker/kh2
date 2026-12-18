@@ -343,6 +343,8 @@ struct Req { u8 pad[0x10]; s32 id; };
 u8 kn_friend_check_action_conditions(Inner*, Req*, s32, s32) asm("kn_friend_check_action_conditions");
 void func_00110630(Inner*) asm("func_00110630");
 void kn__Friend__setCommandAttack(Inner*, s32) asm("kn__Friend__setCommandAttack");
+// Party AI: checks (mode set) or starts (mode clear) a requested action; returns 0 when
+// there is no request.
 u8 func_00113a40(Owner* o, Req* a, St5* st, s32* out, u8 mode) asm("func_00113a40");
 u8 func_00113a40(Owner* o, Req* a, St5* st, s32* out, u8 mode) {
     if (!a || !a->id) return 0;

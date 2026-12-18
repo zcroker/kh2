@@ -21,6 +21,8 @@ void dk__TargetCamera__control(u32, O159070*);
 void dk__TargetCamera__checkEyeCollision(O159070*);
 void dk__ObjCamera__cancelSubjective(f32);
 
+// Reaction camera update: aims at the reaction target, or switches to the light cycle
+// camera when control returns.
 void dk__ReactionCamera__update(O159070* o) {
     if (YS__OBJ__can_control(o->c) || !D_0034a9f0.is_exist()) {
         dk::LightCycleCamera::create();

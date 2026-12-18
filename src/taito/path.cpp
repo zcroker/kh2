@@ -1490,6 +1490,8 @@ u32 Ti__Path__calc_curve_pos_2(u32 a0, u32 a1, s32 a2, f32 a3) {
 // ---- 002cdb00 from src/anon/auto80_199_queue.cpp
 namespace n002cdb00 {
 u32 Ti__Path__calc_curve_pos_2(u32 a0, u32 a1, s32 a2, f32 a3) asm("_Z26Ti__Path__calc_curve_pos_2jjif");
+// Returns a point on a path curve at position `t`: the integer part picks the segment
+// and the fraction is the position inside it.
 u32 Ti__Path__calc_curve_pos_at(u32 a0, u32 a1, f32 a2) asm("_Z27Ti__Path__calc_curve_pos_atjjf");
 u32 Ti__Path__calc_curve_pos_at(u32 a0, u32 a1, f32 a2) {
     f32 f20 = a2;

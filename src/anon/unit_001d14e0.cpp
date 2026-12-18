@@ -203,6 +203,8 @@ void YS__MISSION2D__send_signal(u8* missionArg, u32 signalIdArg) {
 // ---- 001d1760 from src/anon/batch_w2362.cpp
 namespace n001d1760 {
 struct Gauge { u8 pad[0x14]; s32 max; u32 p18; s32 cur; };
+// Returns 1 when a mission gauge value has passed warning level `n` (direction depends
+// on the gauge kind).
 s32 YS__MISSION_GAUGE__is_past_warning(Gauge* g, s32 n) asm("YS__MISSION_GAUGE__is_past_warning");
 s32 YS__MISSION_GAUGE__is_past_warning(Gauge* g, s32 n) {
     s32 cur = g->cur;
@@ -434,6 +436,7 @@ void func_001d1a50(u32 missionArg) {
 namespace n001d1ae8 {
 u32 dk__INFORMATION__closeCounter(...) asm("dk__INFORMATION__closeCounter");
 u32 YS__MISSION2D__clear_flag4(...) asm("YS__MISSION2D__clear_flag4");
+// Mission counter stop: closes the counter display, then clears the mission 2D display.
 u32 YS__MISSION_COUNT__deactivate(u32 a0) asm("_Z29YS__MISSION_COUNT__deactivatej");
 u32 YS__MISSION_COUNT__deactivate(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
@@ -453,6 +456,8 @@ u32 YS__MISSION_COUNT__deactivate(u32 a0) {
 namespace n001d1b28 {
 u32 dk__INFORMATION__closeCounter(...) asm("dk__INFORMATION__closeCounter");
 u32 YS__MISSION2D__clear_flag4(...) asm("YS__MISSION2D__clear_flag4");
+// Mission counter (limit variant) stop: closes the counter display, then clears the
+// mission 2D display.
 u32 YS__MISSION_COUNT__limit_deactivate(u32 a0) asm("_Z35YS__MISSION_COUNT__limit_deactivatej");
 u32 YS__MISSION_COUNT__limit_deactivate(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
@@ -514,6 +519,7 @@ void func_001d1bf0(u8* p) {
 // ---- 001d1c28 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1c28 {
 void dk__COUNTER__releaseAlert(...) asm("dk__COUNTER__releaseAlert");
+// Mission counter: turns off its alert animation and clears the warning flag.
 void YS__MISSION_COUNT__reset_warning(u8* a0) asm("_Z32YS__MISSION_COUNT__reset_warningPh");
 void YS__MISSION_COUNT__reset_warning(u8* mission2D) {
     Mission2D* missionSaved = (Mission2D*)mission2D;
@@ -547,6 +553,7 @@ void func_001d1c70(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 // ---- 001d1ca8 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1ca8 {
 u32 dk__INFORMATION__isOpenCounter(...) asm("dk__INFORMATION__isOpenCounter");
+// Returns 1 when the mission counter display is open.
 u32 YS__MISSION_COUNT__is_open(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26YS__MISSION_COUNT__is_openjjjjjjjj");
 u32 YS__MISSION_COUNT__is_open(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
@@ -608,6 +615,7 @@ void func_001d1d00(u32 missionArg) {
 namespace n001d1d68 {
 u32 dk__INFORMATION__closeMissionGauge(...) asm("dk__INFORMATION__closeMissionGauge");
 u32 YS__MISSION2D__clear_flag4(...) asm("YS__MISSION2D__clear_flag4");
+// Mission gauge stop: closes the gauge display, then clears the mission 2D display.
 u32 YS__MISSION_GAUGE__deactivate(u32 a0) asm("_Z29YS__MISSION_GAUGE__deactivatej");
 u32 YS__MISSION_GAUGE__deactivate(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
@@ -659,6 +667,7 @@ void func_001d1e50(u8* p) {
 // ---- 001d1e88 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1e88 {
 void dk__MISSION_GAUGE__releaseAlert(...) asm("dk__MISSION_GAUGE__releaseAlert");
+// Mission gauge: turns off its alert animation and clears the warning flag.
 void YS__MISSION_GAUGE__reset_warning(u8* a0) asm("_Z32YS__MISSION_GAUGE__reset_warningPh");
 void YS__MISSION_GAUGE__reset_warning(u8* mission2D) {
     Mission2D* missionSaved = (Mission2D*)mission2D;
@@ -676,6 +685,7 @@ void YS__MISSION_GAUGE__reset_warning(u8* mission2D) {
 // ---- 001d1ed0 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1ed0 {
 u32 func_0014fb60(...) asm("func_0014fb60");
+// Mission gauge destroy: closes the gauge display if it is open.
 void YS__MISSION_GAUGE__destroy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26YS__MISSION_GAUGE__destroyjjjjjjjj");
 void YS__MISSION_GAUGE__destroy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r15, r16;
@@ -692,6 +702,7 @@ void YS__MISSION_GAUGE__destroy(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 // ---- 001d1f08 from src/anon/tiny_auto80_queue.cpp
 namespace n001d1f08 {
 u32 dk__INFORMATION__isOpenMissionGauge(...) asm("dk__INFORMATION__isOpenMissionGauge");
+// Returns 1 when the mission gauge display is open.
 u32 YS__MISSION_GAUGE__is_open(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z26YS__MISSION_GAUGE__is_openjjjjjjjj");
 u32 YS__MISSION_GAUGE__is_open(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
@@ -1162,6 +1173,8 @@ struct Obj1d2 { u8 p0[12]; u8* f12; u8 pp[12]; f32 f28; QW1d2 v32; u8 p1[340 - 4
 extern Cfg* ys_pref_player asm("ys_pref_player");
 void func_0016bd60(Obj1d2*, s32) asm("func_0016bd60");
 void YS__OBJ__set_wish_dir(Obj1d2*, QW1d2*) asm("YS__OBJ__set_wish_dir");
+// Object step: runs its control unless it is in state 151, where it moves along its
+// stored direction.
 void func_001d2578(void*, Obj1d2* o) asm("func_001d2578");
 void func_001d2578(void*, Obj1d2* o) {
     if (o->f340 != 151) {

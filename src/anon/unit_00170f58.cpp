@@ -50,6 +50,8 @@ extern V4 D_01c5f4a0 asm("D_01c5f4a0");
 void func_00175528(void) asm("func_00175528");
 void func_002fd188(void (*)(void)) asm("func_002fd188");
 u32 YS__OBJENTRY__Appear(u32, V4*, f32) asm("YS__OBJENTRY__Appear");
+// Script call: makes a system object appear at the origin facing backward and stores it
+// in the slot.
 void YS__trap_sysobj_appear(u32* p) asm("YS__trap_sysobj_appear");
 void YS__trap_sysobj_appear(u32* p) {
     if (D_01c5f490 == 0) {
@@ -82,6 +84,7 @@ void trap_sysobj_moveto(BD_VALUE* bd) { bd->i = YS_OBJ_GetPlayer(); }
 // ---- 00171090 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n00171090 {
 u32 YS__OBJ__is_exist(u32, u32, u32, u32) asm("_Z17YS__OBJ__is_existjjjj");
+// Script call: returns a flag bit of the object in the slot, checking it exists first.
 u32 func_00171090(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00171090jjjj");
 u32 func_00171090(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -163,6 +166,8 @@ void func_001711e0(BD_VALUE* bd) { func_0017f5e0(U170(bd[0].p)->motion, bd[1].i,
 // ---- 00171210 from src/anon/tiny_jal_wrappers_flex.cpp
 namespace n00171210 {
 u32 YS__OBJ__is_exist(u32, u32, u32, u32) asm("_Z17YS__OBJ__is_existjjjj");
+// Script call: returns a flag bit of the object in the slot (probably whether it is in a
+// certain state).
 u32 func_00171210(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00171210jjjj");
 u32 func_00171210(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r15 = 0u, r16 = 0u, r17 = 0u;

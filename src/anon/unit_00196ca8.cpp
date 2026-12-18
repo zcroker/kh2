@@ -606,6 +606,8 @@ namespace n001977a0 {
 u32 ys_event_current_flag1_set(...) asm("ys_event_current_flag1_set");
 u32 YS__EVENT__CanStart(...) asm("YS__EVENT__CanStart");
 u32 YS__EVENT__IsExecPreEvent(...) asm("YS__EVENT__IsExecPreEvent");
+// Returns 1 when the event that runs before the current one is running (probably the
+// pre-event phase).
 u32 YS__EVENT__IsExecPreEvent(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("YS__EVENT__IsExecPreEvent");
 u32 YS__EVENT__IsExecPreEvent(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15;
@@ -800,6 +802,8 @@ u32 YS__EVENT__CanStart() asm("_Z19YS__EVENT__CanStartv");
 void func_0014e098(s32) asm("func_0014e098");
 void func_0014e0d8() asm("func_0014e0d8");
 void TASK__kill(u8*) asm("TASK__kill");
+// Event start task: waits for the event to be allowed to start, showing a wait icon
+// meanwhile, then kills itself.
 void func_00197af8(u8* t) asm("func_00197af8");
 void func_00197af8(u8* t) {
     if (ys_event_current != 0 && YS__EVENT__CanStart() == 0) {
@@ -868,6 +872,7 @@ u32 dk__LAYER_MAP__off() asm("_Z18dk__LAYER_MAP__offv");
 u32 dk__LAYER_MISSION__off() asm("_Z22dk__LAYER_MISSION__offv");
 u32 dk__LAYER_ETC__off() asm("_Z18dk__LAYER_ETC__offv");
 u32 func_0014f2d8() asm("_Z13func_0014f2d8v");
+// Event start: hides the mission layer and other HUD layers.
 u32 func_00197c90(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_00197c90jjjj");
 u32 func_00197c90(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -887,6 +892,7 @@ u32 dk__LAYER_MAP__on() asm("_Z17dk__LAYER_MAP__onv");
 u32 dk__LAYER_MISSION__on() asm("_Z21dk__LAYER_MISSION__onv");
 u32 dk__LAYER_ETC__on() asm("_Z17dk__LAYER_ETC__onv");
 u32 func_0014f2b0() asm("_Z13func_0014f2b0v");
+// Event end: shows the mission layer and other HUD layers again.
 u32 YS__EVENT__LayerOn(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18YS__EVENT__LayerOnjjjj");
 u32 YS__EVENT__LayerOn(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2;
@@ -976,6 +982,7 @@ void YS__EVENT__Replace(s32 a, s32 b) {
 namespace n00197e40 {
 u32 YS__EVENT__IsScene(void) asm("_Z18YS__EVENT__IsScenev");
 extern u32 ys_event_current asm("ys_event_current");
+// Returns 1 when the current event is a scene (flag bit 0 of its info).
 u32 YS__EVENT__IsScene(void) {
     u32 t6 = 0u;
     u32 t7 = ys_event_current;

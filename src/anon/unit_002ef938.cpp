@@ -68,6 +68,7 @@ void SysDataKH2__SetGameClear(SaveHeader2ef938* h) {
     h->flags |= 1;
 }
 
+// Fills the save header key with 8 random bytes and sets random flags (keeping bit 0).
 void SysDataKH2__MergeProgress(SaveHeader2ef938* h) {
     u8* k = h->key;
     s32 i = 7;

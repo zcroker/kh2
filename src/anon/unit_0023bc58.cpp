@@ -528,6 +528,8 @@ void YI__LAYOUT__ChangeNumber(Obj* o, s32 idx) {
 namespace n0023c900 {
 /*TARGET 0023c900*/
 struct L { u8 pad[56]; s32 f56; u8 pad2[4]; f32 f64; f32 f68; u8 pad3[8]; u8 f80; };
+// Returns 1 while a layout animation is playing (not stopped and not past its last
+// frame).
 u32 YI__LAYOUT__isPlaying(u32 a0) asm("_Z21YI__LAYOUT__isPlayingj");
 u32 YI__LAYOUT__isPlaying(u32 a0) {
     L* o = (L*)a0;

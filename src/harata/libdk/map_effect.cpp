@@ -52,6 +52,7 @@ u8 dk__Map__isChangeColorDisable(void) { return D_0034c70d; }
 void dk__Map__changeColorDisable(void) { D_0034c70d = 1; }
 void dk__Map__changeColorEnable(void) { D_0034c70d = 0; }
 
+// Clears the draw flag on the map octree, background objects and every map effect group.
 void dk__Map__clearFlag140(void)
 {
     u8* o = 0;
@@ -65,6 +66,7 @@ void dk__Map__clearFlag140(void)
     }
 }
 
+// Sets a draw flag on the map octree, background objects and every map effect group.
 void func_0015f340(void)
 {
     u8* o = 0;

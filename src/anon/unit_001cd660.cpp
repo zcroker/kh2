@@ -695,6 +695,8 @@ struct T1ce { u32 a; u32 b; u32 c; };
 struct F1ce { u32 a; u32 b; f32 c; };
 extern T1ce D_01d5b9e0 asm("D_01d5b9e0");
 extern F1ce D_01d5b9f0 asm("D_01d5b9f0");
+// Static init of the lock-on file: clears two global vector/angle records when called
+// for unit init.
 void unit_001cd660__static_init_destruct(u32 a, u32 b, u32, u32) asm("_Z35unit_001cd660__static_init_destructjjjj");
 void unit_001cd660__static_init_destruct(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {

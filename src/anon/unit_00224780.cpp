@@ -60,6 +60,7 @@ extern u32 D_0035dac8 asm("D_0035dac8");
 extern u32 sa_musical_success_frame asm("sa_musical_success_frame");
 void musical_combo_pending_clear(void) asm("musical_combo_pending_clear");
 void u_call4_00224780(u32, u32, u32, u32) asm("_Z16u_call4_00224780jjjj");
+// Resets the Atlantica musical state for a new song.
 /*TARGET 00224780*/
 void u_call4_00224780(u32 a0, u32, u32, u32) asm("_Z16u_call4_00224780jjjj");
 void u_call4_00224780(u32 a0, u32, u32, u32) {
@@ -115,6 +116,7 @@ void sa__MUSICAL__setSuccessNg(void) {
 
 // 00224828 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00224828 {
+// Atlantica musical: counts down the remaining successes, once per frame.
 /*TARGET 00224828*/
 void sa__MUSICAL__setSuccess() asm("_Z23sa__MUSICAL__setSuccessv");
 void sa__MUSICAL__setSuccess() {
@@ -448,6 +450,7 @@ void sa__MUSICAL__result(void) {
 
 // 00224b08 (was src/anon/auto80_199_queue.cpp)
 namespace n00224b08 {
+// Ends the Atlantica musical: sets the end flag and removes its 2D layout.
 /*TARGET 00224b08*/
 void func_00224b08(u32 a0) asm("_Z13func_00224b08j");
 void func_00224b08(u32 a0) {
@@ -992,6 +995,8 @@ union UP_00225550 { u32* p; u32 i; };
 extern u32 D_0035db18_5550 asm("sa_event_heap_size");
 extern UP_00225550 D_0035dae4 asm("D_0035dae4");
 extern u32 D_0035dae8 asm("D_0035dae8");
+// Allocates the 2 MB background music buffer used by events, unless it already exists or
+// memory mode does not allow it.
 /*TARGET 00225550*/
 void sa__EVENT__initBgmMemory() asm("sa__EVENT__initBgmMemory");
 void sa__EVENT__initBgmMemory() {
@@ -1104,6 +1109,8 @@ static inline void setup225(R225* r, u32 o) {
     sa__EVENT__read_bgm_data(r, o);
     YS__FILE__ReadBack(o, r->f20, read_wk_loaded_cb, r);
 }
+// Event loader: reads the event's background music file and its wave data into read
+// buffers.
 /*TARGET 00225788*/
 void event_read_bgm_and_wave(S225* s, void* x) asm("event_read_bgm_and_wave");
 void event_read_bgm_and_wave(S225* s, void* x) {
@@ -1216,6 +1223,8 @@ void sa__EVENT__waitMessageOff(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n00225a30 {
 u32 func_001688b8(...) asm("func_001688b8");
 u32 YS__CACHE_BUFF__IsFlushingList(...) asm("YS__CACHE_BUFF__IsFlushingList");
+// Returns 1 while event files are still loading (the file reader or the cache buffer is
+// busy).
 /*TARGET 00225a30*/
 u32 func_00225a30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_00225a30jjjjjjjj");
 u32 func_00225a30(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1344,6 +1353,8 @@ void sa__EVENT__checkEnd(void) {
 
 // 00225cd8 (was src/anon/auto80_199_queue.cpp)
 namespace n00225cd8 {
+// Ends the event when it is in the ending state: fades the screen out, restores music
+// volume and starts the event end.
 /*TARGET 00225cd8*/
 void func_00225cd8() asm("_Z13func_00225cd8v");
 void func_00225cd8() {

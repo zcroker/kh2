@@ -812,6 +812,7 @@ void YS__MEMBER__MEMBER(void*) asm("YS__MEMBER__MEMBER");
 extern u8 D_0035f0f0 asm("D_0035f0f0");
 extern void* cm_party_work asm("cm_party_work");
 extern void* D_0035f0fc asm("D_0035f0fc");
+// Party menu setup: allocates its work data and the member list.
 /*TARGET 0026ba48*/
 void Tz__CmParty__Init(void) asm("Tz__CmParty__Init");
 void Tz__CmParty__Init(void)

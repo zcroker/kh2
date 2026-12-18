@@ -183,6 +183,7 @@ struct Trig { f32 x, y, z; u8 pad[8]; u8 cnt; u8 pad2[2]; u8 flag; u8 pad3[68]; 
 void* func_0016e920(s32) asm("func_0016e920");
 u8* YS__CROWDOBJ__Search(void*) asm("YS__CROWDOBJ__Search");
 Trig* func_001c16f0(void*, Trig*) asm("func_001c16f0");
+// Crowd (Atlantica, probably): bows the crowd members that are inside the given box.
 void YS__CROWD_N_MU060__MakeBow(f32* box) asm("YS__CROWD_N_MU060__MakeBow");
 void YS__CROWD_N_MU060__MakeBow(f32* box) {
     void* list = *(void**)(YS__CROWDOBJ__Search(func_0016e920(2120)) + 2548);
@@ -202,6 +203,7 @@ namespace n001d6850 {
 struct W3w1672 { u32 a; u32 b; f32 c; };
 extern W3w1672 D_01d5ba78 asm("D_01d5ba78");
 extern W3w1672 D_01d5ba88 asm("D_01d5ba88");
+// Static init: fills two global records of crowd/form data when called for unit init.
 void wt_001d6850(u32 a, u32 b, u32, u32) asm("_Z35unit_001d63a8__static_init_destructjjjj");
 void wt_001d6850(u32 a, u32 b, u32, u32) {
     if (b == 0xffff && a == 1) {

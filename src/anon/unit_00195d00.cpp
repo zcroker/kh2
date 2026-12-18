@@ -44,6 +44,8 @@ void YS__MOTION__start_2(void*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(void*, s32, f32, f32, void (*)(void)) asm("func_0017f5e0");
 void func_00195c80(void) asm("func_00195c80");
 s32 dk__Octree__isExistPolygon(u16) asm("dk__Octree__isExistPolygon");
+// Hang (ledge grab) action: lets go and falls when the hang timer runs out, otherwise
+// keeps checking the ledge.
 void YS__ACTION_HANG__control(Obj* o, Ent* e) asm("YS__ACTION_HANG__control");
 void YS__ACTION_HANG__control(Obj* o, Ent* e)
 {
@@ -235,6 +237,7 @@ void func_0016c7d8(void*) asm("func_0016c7d8");
 void func_0016c770(void) asm("func_0016c770");
 extern u32 D_0032b91c asm("D_0032b91c");
 extern u32 D_01c61b00 asm("D_01c61b00");
+// Runs the new game common script once, then frees its VM.
 void YS__VMCOMMON__NewGame(void) asm("YS__VMCOMMON__NewGame");
 void YS__VMCOMMON__NewGame(void) {
     YS__VM__Init(D_0032b91c);
@@ -257,6 +260,7 @@ void func_0016cbc8(u8*, s32, void*, s32) asm("func_0016cbc8");
 void YS__VM__exec(u8*, s32) asm("YS__VM__exec");
 void YS__VM__dtor(u8*) asm("YS__VM__dtor");
 void func_0016c7d8(u8*) asm("func_0016c7d8");
+// Runs the common script's entry 8 once with argument `a`, then frees its VM.
 void func_00196210(u32 a) asm("func_00196210");
 void func_00196210(u32 a) {
     u32 arg[4];
@@ -413,6 +417,7 @@ namespace n001964d8 {
 struct S1964d8 { u8 a, b, c; u16 d, e, f; };
 S1964d8 YS__WORLDPOINT__GetArea(u32) asm("YS__WORLDPOINT__GetArea");
 void worldpoint_pair_get_message(u8, u8, s32) asm("worldpoint_pair_get_message");
+// Shows the message of a world point pair for area `x`.
 void func_001964d8(u32 x) asm("func_001964d8");
 void func_001964d8(u32 x) {
     S1964d8 s;
@@ -537,6 +542,8 @@ struct W1545S32 { u8 pad[0x1ef8]; W1545T32 arr[1]; };
 s32 find_record_by_pair() asm("find_record_by_pair");
 s32 YS__CA_SHIP__has_area(s32, s32) asm("YS__CA_SHIP__has_area");
 extern W1545S32 save_data asm("save_data");
+// Returns the state of a world point: 0, -1, or -2 when it is reached (or its area is
+// available on the ship).
 s32 worldpoint_lookup_state(s32 a, s32 b) asm("worldpoint_lookup_state");
 s32 worldpoint_lookup_state(s32 a, s32 b) {
     s32 idx = find_record_by_pair();
@@ -594,6 +601,8 @@ u8* func_0016d080(u32, s32) asm("func_0016d080");
 void func_0016cce8(u8*, s32, s32, s32, s32) asm("func_0016cce8");
 void func_0016cbc8(u8*, s32, s32, s32) asm("func_0016cbc8");
 u32 func_0016cb88(u8*, s32) asm("func_0016cb88");
+// Starts a unit script in the first free of 8 slots: creates the script VM, sets its
+// entry arguments and returns the slot index.
 s32 YS__UNITSCRIPT__Start(u32 a) asm("YS__UNITSCRIPT__Start");
 s32 YS__UNITSCRIPT__Start(u32 a) {
     s32 i;
@@ -710,6 +719,7 @@ extern u8 D_00350378 asm("D_00350378");
 extern u8 D_00350379 asm("D_00350379");
 extern u32 D_01c61b40 asm("D_01c61b40");
 u32 signal_hook_get_f14(int) asm("signal_hook_get_f14");
+// Sets up the event system flags from signal hook 0.
 void YS__EVENT__Init(void) asm("YS__EVENT__Init");
 void YS__EVENT__Init(void) {
     u32 v = signal_hook_get_f14(0);

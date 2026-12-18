@@ -217,6 +217,7 @@ namespace n00111d98 {
 /* 00111d98: look up a non-zero table entry after the matched one. */
 extern void* kn_friend_party_chara[] asm("kn_friend_party_chara");
 void* kn__Friend__getOtherPartyMember(void* a, u32 b, u32 c, u32 d) asm("_Z31kn__Friend__getOtherPartyMemberjjjj");
+// Returns another party member than `a` (Donald or Goofy slot), or 0 if there is none.
 /*TARGET 00111d98*/
 void* kn__Friend__getOtherPartyMember(void* a, u32 b, u32 c, u32 d) asm("_Z31kn__Friend__getOtherPartyMemberjjjj");
 void* kn__Friend__getOtherPartyMember(void* a, u32 b, u32 c, u32 d) {
@@ -606,6 +607,8 @@ static inline bool IsValid(S20* s) {
     if (func_00190140(s)) ok = s->w[0] != 0;
     return ok;
 }
+// Sets a party member's target by mode: keep, given target, the leader's target, or
+// searches an enemy.
 /*TARGET 001125d8*/
 void kn__Friend__setTarget(Obj* o, s32 mode, S20* src) asm("kn__Friend__setTarget");
 void kn__Friend__setTarget(Obj* o, s32 mode, S20* src) {
@@ -1197,6 +1200,7 @@ s32 kn__Friend__strike(V2040* pos, Ent2040** pe, Ctx2040* ctx, s32 id) {
 // 001132d8 (was src/anon/auto80_199_queue.cpp)
 namespace n001132d8 {
 struct Vtbl { u32 f_0; u32 f_4; u32 f_8; };
+// Party AI: strikes a target, getting its position from the target's vtable first.
 /*TARGET 001132d8*/
 void kn__Friend__strikeTarget(u32 a0, u32 a1, u32 a2) asm("_Z24kn__Friend__strikeTargetjjj");
 void kn__Friend__strikeTarget(u32 a0, u32 a1, u32 a2) {

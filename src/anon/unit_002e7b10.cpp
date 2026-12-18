@@ -714,6 +714,7 @@ s32 YS__OBJ__is_stop(u32) asm("YS__OBJ__is_stop");
 void YS__OBJ__stop(u8*, u32, f32) asm("YS__OBJ__stop");
 /*TARGET 002e8400*/
 struct StopAllArgs { TsTrapRef* a; u32 type; f32 time; TsTrapRef* b; };
+// Script call: stops every stoppable object except the two given ones.
 void Ts__trap_obj_rc_stop_all(StopAllArgs* p) asm("Ts__trap_obj_rc_stop_all");
 void Ts__trap_obj_rc_stop_all(StopAllArgs* p)
 {

@@ -660,6 +660,7 @@ s32 Tz__JmDiagram__GetNewInfo(void) {
 // 002a1bc0 (was src/anon/tiny_auto80_solver.cpp)
 namespace n002a1bc0 {
 u32 func_00294000(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z13func_00294000jjjjjjjj");
+// Returns the diagram entry for index `a0` from Journal data table 3.
 /*TARGET 002a1bc0*/
 u32 jmdiagram_info3_entry(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z21jmdiagram_info3_entryjjjjjjjj");
 u32 jmdiagram_info3_entry(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -735,6 +736,7 @@ u32 func_00293de8(u32) asm("func_00293de8");
 void func_00293bd0(u32, u32, u32) asm("func_00293bd0");
 void func_002925c0() asm("func_002925c0");
 extern u8 D_0035f5e1 asm("D_0035f5e1");
+// Journal diagram page: frees its files and requests the image of the current diagram.
 /*TARGET 002a1cd8*/
 void LayFile_free(void) asm("_ZN2Tz7LayFile4freeEv");
 void LayFile_free(void) {

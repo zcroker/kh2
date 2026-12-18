@@ -745,6 +745,8 @@ typedef void (*Fn_002ed478)(u32);
 typedef void (*Fn_002f0798)(u32);
 typedef void (*Fn_002f07c8)(u32);
 
+// Object fall step: calls the move controller's fall method, then updates the airborne
+// flags.
 void YS__OBJ___OVR_fall(u32 ctl_move) {
     f32 f12 = 0.0f;
     u32 moveObj = ctl_move;
@@ -787,6 +789,8 @@ void YS__MOTION__start_2(u8*, s32, f32, f32) asm("YS__MOTION__start_2");
 void func_0017f5e0(u8*, s32, s32, f32, f32) asm("func_0017f5e0");
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
 
+// Object landing step: plays the land motion (motion 5) when there is one and marks the
+// object as landed.
 void YS__OBJ___OVR_land(u8* p) {
     YsMoveObj* o = (YsMoveObj*)p;
     u8* m = o->motion;
@@ -1046,6 +1050,8 @@ void* YS__OBJ__get_pos(Ent3*) asm("YS__OBJ__get_pos");  // obj_get_attach_or_alt
 s32 YS__BG__GetGroundPos(void*, f32*, s32, f32, f32) asm("YS__BG__GetGroundPos");
 static inline bool clean3(Ent3* e) { return !e->u.b.dirty; }
 
+// Returns an object's ground height, reading it from the map collision when the cached
+// value is stale.
 f32 f_001849d8(Ent3* e) asm("_Z26YS__OBJ__get_shadow_heightj");
 f32 f_001849d8(Ent3* e) {
     if (!clean3(e)) {
@@ -1413,6 +1419,8 @@ void func_00133590(void*) asm("func_00133590");
 void vif1_static_init_destruct(s32 a, s32 b) asm("vif1_static_init_destruct");
 void Ti__Path__get_next_movement(Vec4*, u32, Vec4*, u8*) asm("Ti__Path__get_next_movement");
 
+// Returns an object's movement for this frame along its path, or zero when it has no
+// path.
 Vec4* YS__OBJ__get_path_movement(Vec4* out, u8* p) {
     YsMoveObj* o = (YsMoveObj*)p;
     if (!o->path) {
@@ -1652,6 +1660,7 @@ typedef u32  (*Fn_002cf1b8)(u32, u32);
 extern "C" u32 func_001dc920(...) asm("func_001dc920");
 extern "C" u32 YS__OBJ___OVR_leave_req(...) asm("YS__OBJ___OVR_leave_req");
 
+// Weapon object leave request: frees its effect, then runs the base leave request.
 u32 YS__OBJ__VTABLE_WEAPON__leave_req(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
     r16 = r4;

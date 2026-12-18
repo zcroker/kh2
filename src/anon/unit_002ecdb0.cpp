@@ -173,6 +173,8 @@ s32 dpcmp(u64, u64)  asm("dpcmp")__attribute__((const));
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 void YS__OBJ__set_wish_dir(W1831Body*, W1831QC) asm("YS__OBJ__set_wish_dir");
 W1831QC YS__OBJ__get_dir(W1831Body*) asm("YS__OBJ__get_dir");
+// Peter Pan Limit movement: moves along the wished direction at the limit's speed when
+// there is input.
 /*TARGET 002ecef8*/
 W1831QC Ts__ACTION_LIMIT_PETERPAN__calc_movement(void* self, W1831Body* o) asm("Ts__ACTION_LIMIT_PETERPAN__calc_movement");
 W1831QC Ts__ACTION_LIMIT_PETERPAN__calc_movement(void* self, W1831Body* o) {
@@ -299,6 +301,8 @@ struct Glob363 {
     f32 a, b;
 };
 extern Glob363 D_00363630 asm("D_00363630");
+// Starts the hover Limit movement: stores its two settings and the scaled direction,
+// then sets the move state.
 /*TARGET 002ed1d8*/
 void Ts__ACTION_LIMIT_HOVER__Start(u8* p, Q16* v, f32 a, f32 b) asm("Ts__ACTION_LIMIT_HOVER__Start");
 void Ts__ACTION_LIMIT_HOVER__Start(u8* p, Q16* v, f32 a, f32 b) {

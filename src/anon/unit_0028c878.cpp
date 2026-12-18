@@ -192,6 +192,7 @@ s32 func_0023c4b8(Obj*, s32) asm("func_0023c4b8");
 u8* func_00236ca8(s32, s32) asm("func_00236ca8");
 void dk__Sprite__create(Ent*, s32, s32, u8*, s32, s32) asm("dk__Sprite__create");
 static inline void setf(Sub* s) { s->flags |= 8; }
+// Creates menu cursor `idx` from a sprite and sequence of a layout.
 void Tz__MenuCursor__Create(s32 idx, s32 spriteNo, s32 sequenceNo, u8* sprInfoId, s32 a4, s32 a5) asm("Tz__MenuCursor__Create");
 void Tz__MenuCursor__Create(s32 idx, s32 spriteNo, s32 sequenceNo, u8* sprInfoId, s32 a4, s32 a5) {
     s32 sprite = func_0023c4b8(func_0023f1b0(sprInfoId), spriteNo);
@@ -272,6 +273,7 @@ namespace n0028cf28 {
 void select_begin_leave(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void select_set_flag(void*, s32) asm("dk_sprite_set_parent");
 extern u8* menu_cursor_objs asm("menu_cursor_objs");
+// Attaches menu cursor `i` to parent sprite `v` and refreshes its position.
 void Tz__MenuCursor__SetParent(s32 i, s32 v) asm("Tz__MenuCursor__SetParent");
 void Tz__MenuCursor__SetParent(s32 i, s32 v)
 {
@@ -292,6 +294,7 @@ extern u32 D_0035f3fc_sel asm("menu_cursor_objs");
 extern u32 D_0035f3f8_sel asm("menu_cursor_sel");
 extern u32 D_0035f40c_sel asm("menu_cursor_prio");
 void func_001396b0_sel(u32) asm("dk__Obj2D__DoubleSuicideOn");
+// Attaches menu cursor `index` to a parent sequence and refreshes its position.
 void MenuCursor::SetParentSeq(s32 index, YI::SEQUENCE* seq) {
     u32 p = D_0035f3fc_sel + (u32)index * 408;
     ((DkSprite*)p)->parent_seq = (u32)seq;
@@ -437,6 +440,7 @@ u32 func_0023c4b8(u8*, u32) asm("func_0023c4b8");
 u8* func_00236ca8_28d1c0(u32, u32) asm("func_00236ca8");
 void lightcur_init_fields(O28d1c0*) asm("lightcur_init_fields");
 void func_001386e0_28d1c0(O28d1c0*, s32, u32, u8*, s32, s32) asm("dk__Sprite__create");
+// Creates the glowing "light" cursor from a layout sprite and its sequence data.
 void Tz__LightCur__Create(O28d1c0* o, s32 id, u32 a, u32 b, u32 bank, s16* src) asm("Tz__LightCur__Create");
 void Tz__LightCur__Create(O28d1c0* o, s32 id, u32 a, u32 b, u32 bank, s16* src)
 {
@@ -575,6 +579,7 @@ void Tz__LightCur__draw(Obj28d* o)
 // 0028d5d0 (from src/tozawa/light_cur.cpp)
 namespace Tz {
 u32 func_00139d78_lc(...) asm("dk_obj2d_is_registered");
+// Fades out the glowing "light" cursor by switching it to its fade animation.
 void LightCur::FadeOut() {
     u8* lightCur = (u8*)this;
     if (((LightCur*)lightCur)->isExist() != 0u) {
@@ -781,6 +786,7 @@ void func_0028dae0(u32 self, u32 value) {
 namespace n0028db48 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 func_00239d30(...) asm("func_00239d30");
+// Returns 1 when a menu sprite's animation is looping.
 u32 Tz__MenuUtil__SprtIsLoop(u32 self) asm("Tz__MenuUtil__SprtIsLoop");
 u32 Tz__MenuUtil__SprtIsLoop(u32 self) {
     u32 ret = 0;
@@ -816,6 +822,8 @@ namespace n0028dbf8 {
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 u8* func_0023f1b0(void*) asm("func_0023f1b0");
 u32 YI__LAYOUT__SearchSequence(u8*, s32, s32) asm("YI__LAYOUT__SearchSequence");
+// Returns the layout sequence that maps from the sprite's current sequence through the
+// key/value tables, or 0.
 u32 Tz__MenuUtil__GetLaySeq(void* a, s16* keys, s16* vals) asm("Tz__MenuUtil__GetLaySeq");
 u32 Tz__MenuUtil__GetLaySeq(void* a, s16* keys, s16* vals)
 {
@@ -837,6 +845,7 @@ void dk__Obj2D__DoubleSuicideOn(void*) asm("dk__Obj2D__DoubleSuicideOn");
 void func_00139660(void*) asm("func_00139660");
 void func_00139688(void*) asm("func_00139688");
 void dk_sprite_set_parent(void*, s32) asm("dk_sprite_set_parent");
+// Attaches a menu cursor sprite to parent sprite `s` and refreshes its position.
 void MenuCursor_AttachSprite(u8* p, u32 s) {
     ((DkSprite*)p)->parent = s;
     dk__Obj2D__DoubleSuicideOn(p);
@@ -886,6 +895,8 @@ void func_0028dd28(Obj_0028dd28* self, u32 value) {
 
 // 0028dd90 (from src/anon/batch_w26.cpp)
 namespace n0028dd90 {
+// Returns the text alignment for a value from its last digit (0 left, 1 right, 2 center,
+// probably).
 s32 Tz__MenuUtil__GetAlignType(s32 x) asm("Tz__MenuUtil__GetAlignType");
 s32 Tz__MenuUtil__GetAlignType(s32 x) {  // mod10_classify_012
     s32 r = 0;
@@ -1193,6 +1204,8 @@ void func_0028e3b8(Obj_0028e3b8* self, u32 idx, u32 a2, u32 a3, u32 num) {
 namespace n0028e438 {
 u32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 void YI__SEQUENCE__SetNumber(u32, u32) asm("YI__SEQUENCE__SetNumber");
+// Sets the number shown by sequence `i` of a multi-sequence sprite (only when it
+// changes).
 void Tz__MultiSeq__setNum(u8* p, s32 i, u32 v, u32 w) asm("Tz__MultiSeq__setNum");
 void Tz__MultiSeq__setNum(u8* p, s32 i, u32 v, u32 w) {
     dk_obj2d_is_registered(p);
@@ -1284,6 +1297,7 @@ u32 multiseq_get_field18(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0028e678 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e678 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk_obj2d_is_registered");
+// Returns a byte (offset 160) of sequence `a1` of a multi-sequence sprite.
 u32 multiseq_get_seq_byte160(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("multiseq_get_seq_byte160");
 u32 multiseq_get_seq_byte160(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15, r16, r17;
@@ -1345,6 +1359,7 @@ u32 multiseq_set_seq_field178(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 // 0028e798 (from src/anon/tiny_auto80_solver.cpp)
 namespace n0028e798 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk_obj2d_is_registered");
+// Returns sequence `a1` of a multi-sequence sprite.
 u32 multiseq_get_seq(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("multiseq_get_seq");
 u32 multiseq_get_seq(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16, r17;
@@ -1378,6 +1393,7 @@ u32 multiseq_set_pos(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
 // 0028e820 (from src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0028e820 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("dk_obj2d_is_registered");
+// Copies the base position of a multi-sequence sprite into the output.
 u32 multiseq_get_base_pos(u32 a0, u32 a1, u32 a2, u32 a3) asm("multiseq_get_base_pos");
 u32 multiseq_get_base_pos(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u, r17 = 0u, r18 = 0u;
@@ -1433,6 +1449,7 @@ void multiseq_set_item_pair(Obj_0028e8b8* self, u32 idx, u32 v2, u32 v3) {
 // 0028e920 (from src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n0028e920 {
 u32 dk_obj2d_is_registered(u32, u32, u32, u32) asm("dk_obj2d_is_registered");
+// Copies the offset position of a multi-sequence sprite into the output.
 u32 Tz__MultiSeq__getOffsetPos(u32 a0, u32 a1, u32 a2, u32 a3) asm("Tz__MultiSeq__getOffsetPos");
 u32 Tz__MultiSeq__getOffsetPos(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u, r17 = 0u, r18 = 0u;

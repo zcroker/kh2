@@ -221,6 +221,7 @@ static inline f32 w1545_vnorm(W1545V4* v) {
 }
 #define W1545_VSCALE "lqc2 $vf1, 0(%1)\n\tmfc1 $8, %2\n\tqmtc2 $8, $vf2\n\tvmulx.xyzw $vf1, $vf1, $vf2x\n\tsqc2 $vf1, 0(%0)"
 void func_0016bd60(u8*, s32) asm("func_0016bd60");
+// Launches an object flying along a direction at speed `s` (sets its velocity).
 void YS__OBJ__fly(u8* self, W1545V4* v, f32 s) asm("YS__OBJ__fly");
 void YS__OBJ__fly(u8* self, W1545V4* v, f32 s) {                     
     f32 w = v->w;
@@ -1877,6 +1878,7 @@ void YS__SHEET__set_element_rate(u32 a0, u32 a1, s32 a2) {
 // ---- 001a2478 from src/anon/tiny_auto80_solver.cpp
 namespace n001a2478 {
 u32 count_div4_compare(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z18count_div4_comparejjjjjjjj");
+// Compares a counter (divided by 4, rounded toward zero) with its limit.
 u32 count_div4_compare(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z18count_div4_comparejjjjjjjj");
 u32 count_div4_compare(u32 countLimit, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {                       
     s32 value = ((YsCountLimit*)countLimit)->value;
@@ -2004,6 +2006,7 @@ void YS__SHEET__hide(Flag250* p) {
 
 // ---- 001a2758 from src/anon/tiny_auto80_queue.cpp
 namespace n001a2758 {
+// Returns 1 when the status sheet's strength (attack) is at its maximum.
 u32 YS__SHEET__is_attack_max(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z24YS__SHEET__is_attack_maxjjjjjjjj");
 u32 YS__SHEET__is_attack_max(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
@@ -2020,6 +2023,7 @@ u32 YS__SHEET__is_attack_max(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
 
 // ---- 001a2778 from src/anon/tiny_auto80_queue.cpp
 namespace n001a2778 {
+// Returns 1 when the status sheet's magic (wisdom) is at its maximum.
 u32 YS__SHEET__is_wisdom_max(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z24YS__SHEET__is_wisdom_maxjjjjjjjj");
 u32 YS__SHEET__is_wisdom_max(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
@@ -2036,6 +2040,7 @@ u32 YS__SHEET__is_wisdom_max(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32
 
 // ---- 001a2798 from src/anon/tiny_auto80_queue.cpp
 namespace n001a2798 {
+// Returns 1 when the status sheet's defense is at its maximum.
 u32 YS__SHEET__is_defence_max(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25YS__SHEET__is_defence_maxjjjjjjjj");
 u32 YS__SHEET__is_defence_max(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
@@ -2052,6 +2057,7 @@ u32 YS__SHEET__is_defence_max(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u3
 
 // ---- 001a27b8 from src/anon/tiny_auto80_queue.cpp
 namespace n001a27b8 {
+// Returns 1 when the status sheet's AP is at its maximum.
 u32 YS__SHEET__is_ap_max(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z20YS__SHEET__is_ap_maxjjjjjjjj");
 u32 YS__SHEET__is_ap_max(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;

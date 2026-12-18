@@ -30,6 +30,8 @@ namespace n002dd650 {
 struct W1530_E { s16 h; u8 pad[30]; };
 struct W1530_T { u8 pad[8]; s32 n; u8 pad2[4]; W1530_E e[1]; };
 struct W1530_B { u8 pad[0x74]; W1530_T* t[3]; u8 pad2[0x8000 - 0x80]; u8 p6c[0x6c]; u8 c6c; u8 pad3[7]; s32 v74; u8 pad4[0x18]; u8 c90; };
+// Jump minigame: returns the prize table row for the current score from one of three
+// tables.
 /*TARGET 002dd650*/
 W1530_E* Ti__MGJump__get_prize_data(W1530_B* b) asm("Ti__MGJump__get_prize_data");
 W1530_E* Ti__MGJump__get_prize_data(W1530_B* b) {
@@ -306,6 +308,7 @@ void obj_init_field1416_bit800(void*, void*, u32, u32) asm("obj_init_field1416_b
 // obj_init_field1416_bit800
 extern void* ti_mg_jump_gim_obj_vtable asm("ti_mg_jump_gim_obj_vtable");
 union U20 { u32 id; f32 f; };
+// Jump minigame object constructor: sets its vtable, height and settings by object id.
 /*TARGET 002dda88*/
 void Ti__MGJumpGimObj__MGJumpGimObj(u8* o, U20* a1, u32 a2) asm("Ti__MGJumpGimObj__MGJumpGimObj");
 void Ti__MGJumpGimObj__MGJumpGimObj(u8* o, U20* a1, u32 a2) {

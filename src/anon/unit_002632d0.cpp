@@ -399,6 +399,7 @@ void Tz__CMenuHelp__Init(u32 a, u32 b, u32 c, u32 d, u32 e) {  // store_globals_
 
 // 002639f8 (was src/anon/auto80_199_queue.cpp)
 namespace n002639f8 {
+// Closes the camp menu help display and destroys its message object.
 /*TARGET 002639f8*/
 void Tz__CMenuHelp__Exit(void) asm("_Z19Tz__CMenuHelp__Exitv");
 void Tz__CMenuHelp__Exit(void) {

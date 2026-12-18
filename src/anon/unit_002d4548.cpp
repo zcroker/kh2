@@ -1176,6 +1176,8 @@ u32 Ti__MGOarashiPlayer__get_current_attack_type(u32 a0) {
 // 002d5c98 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002d5c98 {
 u32 func_001c0cd8(...) asm("func_001c0cd8");
+// Oarashi minigame player: returns a value from its linked object, or 0 when it has
+// none.
 /*TARGET 002d5c98*/
 u32 func_002d5c98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z13func_002d5c98jjjjjjjj");
 u32 func_002d5c98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1194,6 +1196,7 @@ u32 func_002d5c98(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
 // 002d5cc8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002d5cc8 {
 u32 Ti__MGOarashiPlayer__is_attack_move(...) asm("Ti__MGOarashiPlayer__is_attack_move");
+// Oarashi player: returns 1 when it is in an attack move and flag bit 0 is set.
 /*TARGET 002d5cc8*/
 u32 Ti__MGOarashiPlayer__is_attack_move_bit0(u32 mgoPlayer) asm("_Z40Ti__MGOarashiPlayer__is_attack_move_bit0j");
 u32 Ti__MGOarashiPlayer__is_attack_move_bit0(u32 mgoPlayer) {

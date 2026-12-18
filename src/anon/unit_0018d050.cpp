@@ -226,6 +226,8 @@ void list_unlink_off192(void*, void*) asm("list_unlink_off192");
 void YS__ATTACK__refresh(void*) asm("YS__ATTACK__refresh");
 void YS__ATTACK_CHECK__FreeAttackId(u32) asm("YS__ATTACK_CHECK__FreeAttackId");
 void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
+// Attack destructor: drops its owner/target references, unlinks it from the attack list
+// and frees its attack id.
 void YS__ATTACK__dtor(YsAttack* p) asm("YS__ATTACK__dtor");
 void YS__ATTACK__dtor(YsAttack* p) {
     p->vt = ys_attack_vtable;
@@ -626,6 +628,7 @@ static inline void VSub(V4* d, V4* a, V4* b)
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf1, $vf1, $vf2\n\tsqc2 $vf1, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 typedef void (*PosFn)(V4*, u8*);
+// Returns the horizontal direction from a target to the attacker (normalized, Y zeroed).
 V4* ys_attack_dir_xz(V4* out, YsAttack* p, u8* o) asm("ys_attack_dir_xz");
 V4* ys_attack_dir_xz(V4* out, YsAttack* p, u8* o)
 {
@@ -893,6 +896,8 @@ struct W260Ctl { W260Own* own; };
 f32 cosf(f32) asm("cosf");
 W260V YS__OBJ__get_dir(int) asm("YS__OBJ__get_dir");
 W260V YS__MATH__VectorRotY(const W260V&, f32) asm("YS__MATH__VectorRotY");
+// Returns 1 when the target is outside the attacker's reflect angle range (so the attack
+// can be reflected), using the attack's angle and offset bytes.
 int YS__ATTACK_WORK__is_reflect_range(W260Ctl* c, W260Tgt** t) asm("YS__ATTACK_WORK__is_reflect_range");
 int YS__ATTACK_WORK__is_reflect_range(W260Ctl* c, W260Tgt** t)
 {

@@ -79,6 +79,8 @@ struct Obj1dbc58 {
 
 extern "C" s32 YS__CROWDEFFECT__run_callback(Obj1dbc58*);
 
+// Crowd effect member constructor: sets its run callback, position and the crowd data it
+// came from.
 Obj1dbc58::Obj1dbc58(u32 a1, const kn::FVector& p, u8* d) {
     obj_init_from_src(this, a1, &p, (s32 (*)(void*))YS__CROWDEFFECT__run_callback);
     kn::CopyVector(&pos, &p);
@@ -115,6 +117,8 @@ static inline f32 Rand1() { return (f32)Rand() * 2.3283064365386963e-10f; }
 static inline f32 RandR(f32 lo, f32 w) { return lo + Rand1() * w; }
 
 struct CrowdEntryV { u32 f_0; u32 obj_entry; f32 y_ofs; };
+// Crowd effect: makes one crowd member appear at the effect position (with height
+// offset) facing `dir` and links it to the effect.
 u8* YS__CROWDEFFECT__appear_obj(Obj1dbc58* o, kn::FVector* dir) {
     kn::FVector t;
     t = *(kn::FVector*)o;

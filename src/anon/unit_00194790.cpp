@@ -82,6 +82,8 @@ struct E194 { u16 n; u16 off; };
 struct T194 { u32 pad; s32 n; E194 e[1]; };
 extern u8 area_current asm("area_current");
 extern T194* sys_arif asm("sys_arif");
+// Returns the area info record of area `a` in world `b` (current area or world when
+// negative), or 0.
 u8* YS__AREAINFO__Get(s32 a, s32 b, u32, u32) {
     u8* g = &area_current;
     if (a < 0) a = g[1];
@@ -198,6 +200,8 @@ struct Entry2363 { u8 pad[50]; u16 id; };
 extern u8 D_01c61af4 asm("D_01c61af4");
 Entry2363* ctarget_001947c0_w2363(s32 a, s32 b) asm("_Z17YS__AREAINFO__Getjjjj");
 s32 has_ansem_entry_w2363(u32 id) asm("_ZN2Tz6JmInfo13HasAnsemEntryEj");
+// Checks whether any entry of the current table is owned and stores the result in a
+// global flag.
 void ctarget0_00194980(void) asm("_Z17ctarget0_00194980v");
 void ctarget0_00194980(void)
 {

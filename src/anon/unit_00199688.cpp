@@ -145,6 +145,7 @@ u8* YS__UNIT_DATA_OBJ__appear(UgDefEntry* p, u32 a, u32 b)
 // 00199938 (from src/anon/tiny_auto80_queue.cpp)
 namespace n00199938 {
 u32 YS__UNIT_DATA_OBJ__appear(...) asm("YS__UNIT_DATA_OBJ__appear");
+// Makes an enemy group entry appear at its stored position.
 void func_00199938(u32 ugDefEntry, u32 a1) asm("func_00199938");
 void func_00199938(u32 ugDefEntry, u32 a1) {
     V4_00199938 v;
@@ -281,6 +282,8 @@ struct O9b90 { u8 pad[8]; H9b90* h; u8 pad2[0x34-0xc]; E9b90* e; };
 s32 signal_hook_get_or_add(u16, s32) asm("signal_hook_get_or_add");
 void event_slot_add_entry0(s32, u16) asm("event_slot_add_entry0");
 void event_slot_add_entry1(s32, u16) asm("event_slot_add_entry1");
+// Registers the signal hooks for every entry of an enemy/NPC group, adding each one to
+// the event slot list of its kind.
 void unit_group_register_signal_hooks(O9b90* o) asm("unit_group_register_signal_hooks");
 void unit_group_register_signal_hooks(O9b90* o) {
     for (s32 i = 0; i < o->h->n; i++) {
@@ -298,6 +301,7 @@ void unit_group_register_signal_hooks(O9b90* o) {
 
 // 00199c68 (gap: twin of 0x199cd0)
 namespace n00199c68 {
+// Deletes every object of an enemy group and clears its list (second copy).
 void func_00199c68(P199* p) asm("func_00199c68");
 void func_00199c68(P199* p) {
     p->flag = 1;
@@ -314,6 +318,7 @@ void func_00199c68(P199* p) {
 
 // 00199cd0 (from src/anon/batch_w43.cpp)
 namespace n00199cd0 {
+// Deletes every object of an enemy group and clears its list.
 void unit_group_delete_objs(P199* p) asm("unit_group_delete_objs");
 void unit_group_delete_objs(P199* p) {
     p->flag = 1;
@@ -770,6 +775,7 @@ void YS__UNIT_GROUP__spawn_units(W1965cObj* o)
 
 // 0019a9e0 (from src/anon/tiny_auto80_queue.cpp)
 namespace n0019a9e0 {
+// Returns 1 when the object's linked data has a byte value of at least 100.
 u32 byte48_ge100(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("byte48_ge100");
 u32 byte48_ge100(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r14, r15;
@@ -1028,6 +1034,8 @@ const Vq* YS__OBJ__get_pos(u32) asm("YS__OBJ__get_pos");
 Unit19b* func_0016e920(u32) asm("func_0016e920");
 Vq YS__BG__RandomPosAir(const Vq*, u32, f32, f32, f32, f32) asm("YS__BG__RandomPosAir");
 Vq func_001a7888(const Vq*, u32, f32, f32) asm("func_001a7888");
+// Picks a random spawn position near Sora, in the air for big enemies and on the ground
+// otherwise.
 Vq YS__UNIT_GROUP__RandomPosPlayer(u32 u) asm("YS__UNIT_GROUP__RandomPosPlayer");
 Vq YS__UNIT_GROUP__RandomPosPlayer(u32 u) {
     Vq r;

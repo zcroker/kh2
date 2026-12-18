@@ -111,6 +111,7 @@ s32 func_0028acc8(u32) asm("func_0028acc8");
 void func_0028abe0(u32) asm("func_0028abe0");
 void trte_leave_new_marks(void) asm("trte_leave_new_marks");
 void func_0028ce38(void) asm("func_0028ce38");
+// TRTE menu: calls leave on its layouts that are still on screen.
 void func_0024a150(void) asm("func_0024a150");
 void func_0024a150(void) {
     if (dk_obj2d_is_registered((u32)trte_layout)) trte_layout->vt[5](trte_layout);

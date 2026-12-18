@@ -439,6 +439,7 @@ void list_unlink_node(void*, void*) asm("list_unlink_node");
 // list_unlink_node
 void func_001dc920(void*) asm("func_001dc920");
 void ryj__PAX__watch(void*) asm("ryj__PAX__watch");
+// Kills every effect group of a PAX effect set and unlinks them from its list.
 /*TARGET 001de450*/
 void ryj__PAX__kill_all(u8* p) asm("ryj__PAX__kill_all");
 void ryj__PAX__kill_all(u8* p) {

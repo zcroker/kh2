@@ -158,6 +158,8 @@ void func_001d6ae0(u32 a0) {
 
 // 001d6b40 (from src/anon/auto80_199_queue.cpp)
 namespace n001d6b40 {
+// Hides the player command menu and status sheet shown by an indication, if they are
+// shown.
 void YS__INDICATION__hide(u32 a0) asm("YS__INDICATION__hide");
 void YS__INDICATION__hide(u32 a0) {
     YsIndication* s16 = (YsIndication*)a0;

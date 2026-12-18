@@ -836,6 +836,8 @@ extern Pair1dc ryj_effect_list asm("ryj_effect_list");
 extern s32 ryj_effect_count asm("ryj_effect_count");
 void pppInitPartRender(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, u32 t3, u32 s0, u32 s1, u32 s2, u64 c,
                    u64 d0, u64 d1, u64 d2, u64 d3, u64 d4, u64 d5) asm("pppInitPartRender");
+// Sets up the effect system: stores the allocator, allocates the two effect heaps and
+// initializes the particle renderer.
 void ryj__EFFECT__Init(Obj1dc* o, s32 a, s32 b) asm("ryj__EFFECT__Init");
 void ryj__EFFECT__Init(Obj1dc* o, s32 a, s32 b) {
     ryj_effect_allocator = o;

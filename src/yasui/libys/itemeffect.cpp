@@ -136,6 +136,7 @@ void ITEM_EFFECT::Cast(OBJ* o) {
     new ITEM_EFFECT(o, YS_PARTY(p)->item_b2c, YS_PARTY(p)->field_b30);
 }
 
+// Runs every active item effect and deletes the ones that have finished.
 void ITEM_EFFECT::Exec(TASK*) {
     ITEM_EFFECT* p = s_list.head;
     if (!p) return;

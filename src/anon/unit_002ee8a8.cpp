@@ -186,6 +186,8 @@ void menu__Motion__start(Seq2ee8a8* s, u32 id, f32 len) {
     menu__Motion__push(s, id, len);
 }
 
+// Plays a model motion right away, or queues it (4-entry ring) when another motion is
+// already playing.
 void menu__Motion__push_or_queue(Seq2ee8a8* s, u32 id, f32 len) {
     SeqQ2ee8a8* q = &s->queue;
     if (!s->src) {

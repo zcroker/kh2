@@ -71,6 +71,8 @@ decided:
 // 00241ed8 (was src/tozawa/mcard.cpp)
 namespace Tz { // method 00241ed8
 u32 func_00181500(...) asm("func_00181500");
+// Returns 1 when world `world` is world 4 and its name has been revealed (story flag);
+// used to swap the world name on save files.
 /*TARGET 00241ed8*/
 u32 MCard::ChgWorldName(s32 world) {
     u32 r14 = (u32)world;

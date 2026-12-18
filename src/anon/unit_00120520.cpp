@@ -41,6 +41,7 @@ u32 func_00120520(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u8 a6, u32 a7)
 // 00120550 (was src/anon/tiny_auto80_solver.cpp)
 namespace n00120550 {
 u32 kn__ModelBG__drawCommon(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z23kn__ModelBG__drawCommonjjjjjjjj");
+// Draws a background model onto the shadow buffer.
 /*TARGET 00120550*/
 u32 kn__ModelBG__drawOnShadow(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z25kn__ModelBG__drawOnShadowjjjjjjjj");
 u32 kn__ModelBG__drawOnShadow(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -136,6 +137,8 @@ struct FlagHdr { u8 pad[28]; s32 n; FlagEnt e[1]; };
 void kn__Model__ctor(void*) asm("kn__Model__ctor");
 // obj_ctor_347940
 extern u8 kn_model_skl_vtable[] asm("kn_model_skl_vtable");
+// Skeleton model constructor: builds the base model, sets its vtable and collects two
+// flags from its bone flag table.
 /*TARGET 001206e0*/
 void kn__ModelSKL__ctor(u32* p) asm("kn__ModelSKL__ctor");
 void kn__ModelSKL__ctor(u32* p) {

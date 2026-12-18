@@ -367,6 +367,8 @@ void func_002de848(u8* p) {
 
 // 002de888 (was src/anon/auto80_199_queue.cpp)
 namespace n002de888 {
+// Pooh minigame object step: runs the base step and attaches it to Sora when it is not
+// linked.
 /*TARGET 002de888*/
 void func_002de888(u32 obj) asm("_Z13func_002de888j");
 void func_002de888(u32 obj) {
@@ -392,6 +394,8 @@ s32 func_001c0cd8(u8*) asm("func_001c0cd8");
 void YS__STDOBJ___OVR_post_exec(u8*) asm("YS__STDOBJ___OVR_post_exec");
 void YS__OBJ__set_xyzrot(u8*, f32*) asm("YS__OBJ__set_xyzrot");
 void func_0016ace0(u8*, f32*) asm("func_0016ace0");
+// Jump minigame Pooh post-update: runs the base post-update and lays Pooh flat when he
+// is linked.
 /*TARGET 002de8e8*/
 void YS__OBJ__VTABLE_MGJumpPooh__post_exec(u8* p) asm("YS__OBJ__VTABLE_MGJumpPooh__post_exec");
 void YS__OBJ__VTABLE_MGJumpPooh__post_exec(u8* p) {
@@ -2850,6 +2854,7 @@ u32 Ti__MG_ALEscape__calc_afp_matrix_1(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002e1108 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n002e1108 {
 u32 Ti__Afp__calc_node_world_matrix(u32, u32, u32, u32) asm("_Z31Ti__Afp__calc_node_world_matrixjjjj");
+// Gets an AFP animation matrix for the escape minigame course (node 2).
 /*TARGET 002e1108*/
 u32 Ti__MG_ALEscape__calc_afp_matrix_2(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z34Ti__MG_ALEscape__calc_afp_matrix_2jjjj");
 u32 Ti__MG_ALEscape__calc_afp_matrix_2(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -2868,6 +2873,7 @@ u32 Ti__MG_ALEscape__calc_afp_matrix_2(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 002e1140 (was src/anon/tiny_jal_wrappers_flex.cpp)
 namespace n002e1140 {
 u32 Ti__Afp__calc_node_world_matrix(u32, u32, u32, u32) asm("_Z31Ti__Afp__calc_node_world_matrixjjjj");
+// Gets an AFP animation matrix for the escape minigame course (node 3).
 /*TARGET 002e1140*/
 u32 Ti__MG_ALEscape__calc_afp_matrix_3(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z34Ti__MG_ALEscape__calc_afp_matrix_3jjjj");
 u32 Ti__MG_ALEscape__calc_afp_matrix_3(u32 a0, u32 a1, u32 a2, u32 a3) {

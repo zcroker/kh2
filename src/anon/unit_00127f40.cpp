@@ -21,6 +21,8 @@ void kn__Motion__ctor(void*) asm("kn__Motion__ctor");
 extern void* kn_motion_prototype0_vtable[] asm("kn_motion_prototype0_vtable");
 extern E64 D_003a99f0[] asm("D_003a99f0");
 void kn__ModelHRC__setHierarchy(u8*, s32) asm("kn__ModelHRC__setHierarchy");
+// Motion prototype constructor (second copy): builds the base motion and points its bone
+// buffers into the shared work area.
 void func_00127ec8(P3* p) asm("func_00127ec8");
 void func_00127ec8(P3* p) {
     kn__Motion__ctor(p);  // obj_ctor_347b88
@@ -42,6 +44,8 @@ void kn__Motion__ctor(void*) asm("kn__Motion__ctor");
 extern void* kn_motion_prototype0_vtable[] asm("kn_motion_prototype0_vtable");
 extern E64 D_003a99f0[] asm("D_003a99f0");
 void kn__ModelHRC__setHierarchy(u8*, s32) asm("kn__ModelHRC__setHierarchy");
+// Motion prototype constructor: builds the base motion, sets its vtable and points its
+// bone buffers into the shared work area.
 /*TARGET 00127f40*/
 void kn__MotionPrototype0__ctor(P3* p) asm("kn__MotionPrototype0__ctor");
 void kn__MotionPrototype0__ctor(P3* p) {

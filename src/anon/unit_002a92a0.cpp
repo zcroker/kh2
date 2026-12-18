@@ -105,6 +105,8 @@ s32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 extern u8* D_0035f60c asm("D_0035f60c");
 void jiminy_leave_list_rows(void) asm("jiminy_leave_list_rows");
 void jiminy_leave_list_rows2(void) asm("jiminy_leave_list_rows2");
+// Hides the Journal quest list: calls the leave method on each of the 10 rows still on
+// screen, then hides the list frames.
 void jmquest_rows_call_slot20(void) asm("jmquest_rows_call_slot20");
 void jmquest_rows_call_slot20(void) {
     u32 off = 0;

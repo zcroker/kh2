@@ -167,6 +167,7 @@ struct M64 { Q16 r[4]; };
 extern Q16 D_01e2bcb0 asm("D_01e2bcb0");
 extern Q16 D_01e2bca0 asm("D_01e2bca0");
 extern M64 D_01e2bcc0 asm("D_01e2bcc0");
+// Sets a model view's target and rebuilds its view matrix from it.
 void func_002c2168(Q16* q) asm("func_002c2168");
 void func_002c2168(Q16* q) {
     Q16* d = &D_01e2bcb0;

@@ -980,6 +980,7 @@ void YS__TRPLAYER__dtor_delete(u32 self) {
 
 // 003213a8 (was src/anon/auto80_199_queue.cpp)
 namespace n003213a8 {
+// Destructor of a minigame player object: tears down voice, attack and battle parts.
 /*TARGET 003213a8*/
 void YS__NMPLAYER__dtor(u32 self) asm("_Z18YS__NMPLAYER__dtorj");
 void YS__NMPLAYER__dtor(u32 self) {
@@ -997,6 +998,8 @@ void YS__NMPLAYER__dtor(u32 self) {
 
 // 00321400 (was src/anon/auto80_199_queue.cpp)
 namespace n00321400 {
+// Destructor (deleting) for a minigame player object: tears down voice, attack and
+// battle parts, then frees it.
 /*TARGET 00321400*/
 void YS__NMPLAYER__dtor_delete(u32 self) asm("_Z25YS__NMPLAYER__dtor_deletej");
 void YS__NMPLAYER__dtor_delete(u32 self) {
@@ -1054,6 +1057,7 @@ void func_00321490(u32 a0, u32 a1, u32 a2, u32 a3) {
 
 // 00321498 (was src/anon/auto80_199_queue.cpp)
 namespace n00321498 {
+// Sora destructor: tears down voice, attack and battle parts.
 /*TARGET 00321498*/
 void YS__SORA__dtor(u32 self) asm("_Z14YS__SORA__dtorj");
 void YS__SORA__dtor(u32 self) {
@@ -1071,6 +1075,7 @@ void YS__SORA__dtor(u32 self) {
 
 // 003214f0 (was src/anon/auto80_199_queue.cpp)
 namespace n003214f0 {
+// Sora destructor (deleting): tears down voice, attack and battle parts, then frees him.
 /*TARGET 003214f0*/
 void YS__SORA__dtor_delete(u32 self) asm("_Z21YS__SORA__dtor_deletej");
 void YS__SORA__dtor_delete(u32 self) {
@@ -1089,6 +1094,8 @@ void YS__SORA__dtor_delete(u32 self) {
 
 // 00321550 (gap; copy of 0x0031e820, was src/anon/auto80_199_queue.cpp)
 namespace n00321550 {
+// Destructor (deleting) of a player kind: tears down voice, attack and battle parts,
+// then frees it.
 /*TARGET 00321550*/
 void func_00321550(u32 self) asm("func_00321550");
 void func_00321550(u32 self) {
@@ -1106,6 +1113,8 @@ void func_00321550(u32 self) {
 
 // 003215a8 (was src/anon/auto80_199_queue.cpp)
 namespace n003215a8 {
+// Destructor (deleting) for the light/cycle player object: tears down voice, attack and
+// battle parts, then frees it.
 /*TARGET 003215a8*/
 void YS__LMPLAYER__dtor_delete(u32 self) asm("_Z25YS__LMPLAYER__dtor_deletej");
 void YS__LMPLAYER__dtor_delete(u32 self) {

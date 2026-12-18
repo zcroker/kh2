@@ -508,6 +508,8 @@ s32 func_002815b8() asm("func_002815b8");
 s32 func_00281388(s32) asm("func_00281388");
 u32 func_002814b0(s32) asm("func_002814b0");
 extern s32 cm_top_party_info asm("cm_top_party_info");
+// Pause top menu: remembers each party member's current weapon and equipment so changes
+// can be detected on exit.
 /*TARGET 00254568*/
 void Tz__CmTop__SaveOrgInfo(void) asm("Tz__CmTop__SaveOrgInfo");
 void Tz__CmTop__SaveOrgInfo(void) {
@@ -2240,6 +2242,7 @@ extern P257 D_00372a00 asm("D_00372a00");
 extern P257 D_00372a08 asm("D_00372a08");
 void func_0028d980(u32, u32, u32, u32, u32, s32, s32, s32, u32) asm("func_0028d980");
 void func_00139620(u32) asm("func_00139620");
+// Pause top menu: opens the warning window with one of two messages.
 /*TARGET 00257458*/
 void Tz__CmTop__SetupWarningWin_2(u32 a, s32 b) asm("Tz__CmTop__SetupWarningWin_2");
 void Tz__CmTop__SetupWarningWin_2(u32 a, s32 b) {

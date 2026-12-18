@@ -526,6 +526,7 @@ namespace n0031c028 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// Scissored sprite message destructor: tears down its sprite sequence.
 /*TARGET 0031c028*/
 u32 dk__ScisSpriteMessage__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27dk__ScisSpriteMessage__dtorjjjj");
 u32 dk__ScisSpriteMessage__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -675,6 +676,7 @@ extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 dk_information_window_vtable[] asm("dk_information_window_vtable");
 void func_00239870(void*) asm("func_00239870");
 void dk__Obj2D__dtor_base(void*) asm("dk__Obj2D__dtor_base");
+// Information window destructor: tears down the cursor and window sprites.
 /*TARGET 0031c248*/
 void dk__INFORMATION_WINDOW__dtor(DkInfoWindow* p) asm("dk__INFORMATION_WINDOW__dtor");
 void dk__INFORMATION_WINDOW__dtor(DkInfoWindow* p)
@@ -811,6 +813,7 @@ static inline __attribute__((always_inline)) void DelB31c450(O31c450* o)
         }
     }
 }
+// Timer display destructor: tears down its sequences and sprites.
 /*TARGET 0031c450*/
 void dk__TIMER__dtor(O31c450* o) asm("dk__TIMER__dtor");
 void dk__TIMER__dtor(O31c450* o)
@@ -1260,6 +1263,8 @@ namespace n0031cd50 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// Sprite destructor (third copy): tears down the sequence and resets the vtables down to
+// the 2D object base.
 /*TARGET 0031cd50*/
 u32 dk__Sprite__dtor_3(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z18dk__Sprite__dtor_3jjjj");
 u32 dk__Sprite__dtor_3(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1676,6 +1681,7 @@ namespace n0031d6c0 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// Single gauge destructor: tears down its sprite sequence.
 /*TARGET 0031d6c0*/
 u32 dk__GAUGE_ONE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19dk__GAUGE_ONE__dtorjjjj");
 u32 dk__GAUGE_ONE__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -1784,6 +1790,7 @@ namespace n0031d800 {
 u32 func_00239870(u32, u32, u32, u32) asm("_Z13func_00239870jjjj");
 extern u8 dk_sprite_vtable asm("dk_sprite_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
+// Billboard disable reason destructor: tears down its sprite sequence.
 /*TARGET 0031d800*/
 u32 dk__BILLBOARD_DISABLE_REASON__dtor(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z34dk__BILLBOARD_DISABLE_REASON__dtorjjjj");
 u32 dk__BILLBOARD_DISABLE_REASON__dtor(u32 a0, u32 a1, u32 a2, u32 a3) {

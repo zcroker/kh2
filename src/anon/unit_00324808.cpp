@@ -643,6 +643,7 @@ void YS__OBJ_ATTACK__clear(void*) asm("YS__OBJ_ATTACK__clear");
 void YS__ATTACK_CHECK__dtor(void*) asm("YS__ATTACK_CHECK__dtor");
 void big_obj_dtor(void*) asm("big_obj_dtor");
 void AREA_Free_25158(void*) asm("_ZN4AREA4FreeEPv");
+// World map player destructor (deleting): tears down its parts and frees it.
 /*TARGET 00325158*/
 void worldmap__Player__dtor_delete(u8* p) asm("worldmap__Player__dtor_delete");
 void worldmap__Player__dtor_delete(u8* p) {

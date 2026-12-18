@@ -91,6 +91,8 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 u8* func_00257770(void) asm("func_00257770");
 void func_0028acc8(u32) asm("func_0028acc8");
 extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
+// Status menu: returns early when any of the top list rows is still on screen, otherwise
+// refreshes the list selection.
 /*TARGET 002656c0*/
 void Tz__CmStat__isExistTopList(void) asm("Tz__CmStat__isExistTopList");
 void Tz__CmStat__isExistTopList(void)
@@ -276,6 +278,8 @@ extern u32 camp_menu_list_sel asm("camp_menu_list_sel");
 extern u32 camp_menu_sub_sel asm("camp_menu_sub_sel");
 s32 func_0028acc8(u32) asm("func_0028acc8");
 struct NoTail_00265b88 { ~NoTail_00265b88() {} };
+// Status menu: returns early when any list row is on screen, otherwise refreshes the
+// list.
 /*TARGET 00265b88*/
 void cmstat_is_exist_list_all() asm("cmstat_is_exist_list_all");
 void cmstat_is_exist_list_all() {
@@ -1097,6 +1101,8 @@ s32 func_0028afa8(u32) asm("func_0028afa8");
 s32 func_0028b040(u32) asm("func_0028b040");
 extern u8* cm_stat_work asm("cm_stat_work");
 extern u8 D_0035f0e8 asm("D_0035f0e8");
+// Status menu: switches between the two selectors and moves the cursor to the same row
+// (clamped to the new list's length).
 /*TARGET 00267280*/
 void cmstat_toggle_selector(void) asm("cmstat_toggle_selector");
 void cmstat_toggle_selector(void) {
@@ -1332,6 +1338,8 @@ u32 func_00287bc0() asm("func_00287bc0");
 u32 func_00287db0() asm("func_00287db0");
 void Tz__CmEquip__FadeOutList() asm("Tz__CmEquip__FadeOutList");
 void func_00281b30() asm("func_00281b30");
+// Equipment menu: fades out its list, shortcut info and party panel when one of its
+// modes is active.
 /*TARGET 002676e8*/
 void CmEquip_FadeOutAll() asm("_ZN2Tz7CmEquip10FadeOutAllEv");
 void CmEquip_FadeOutAll() {

@@ -1518,6 +1518,8 @@ extern u8* ys_player asm("ys_player");
 
 // 187420
 namespace src31 {
+// Turns an object toward Sora's lock-on target (updating auto lock first); returns 1 if
+// it turned.
 s32 YS__BTLOBJ__turn_to_lockon(s32 a, f32 f) asm("YS__BTLOBJ__turn_to_lockon");
 s32 YS__BTLOBJ__turn_to_lockon(s32 a, f32 f) {
     u8* s = ys_player;
@@ -1544,6 +1546,8 @@ s32 YS__BTLOBJ___turn_to_target_range(void*, void*, f32) asm("YS__BTLOBJ___turn_
 
 // 1874a0
 namespace src32 {
+// Turns an object toward Sora's lock-on target within a turn range; returns 0 when there
+// is no target.
 s32 YS__BTLOBJ__turn_to_lockon_range(void* a, f32 f) asm("YS__BTLOBJ__turn_to_lockon_range");
 s32 YS__BTLOBJ__turn_to_lockon_range(void* a, f32 f) {
     u8* o = ys_player;
@@ -1652,6 +1656,8 @@ void YS::SHEET::mpdrive(f32 ratio) {
 }
 // 187750
 namespace src15 {
+// Battle object pre-update: drops the hit mark effect once it has finished playing, then
+// runs the base object pre-update.
 void _ZN2YS6BTLOBJ13_OVR_pre_execEv(u32 a0) asm("_ZN2YS6BTLOBJ13_OVR_pre_execEv");
 void _ZN2YS6BTLOBJ13_OVR_pre_execEv(u32 a0) {
     u32 s0 = a0;
@@ -1788,6 +1794,7 @@ struct S187 { u32 f0; s16 lo; s16 hi; s16 d; u16 v[11]; };
 
 // 187a18
 namespace src39 {
+// Adds or updates an action table entry: finds or allocates it and copies its 11 values.
 void YS__ACT__TABLE__add(u32 a, u32 b, s32 c, s32 d, u32* src) asm("YS__ACT__TABLE__add");
 void YS__ACT__TABLE__add(u32 a, u32 b, s32 c, s32 d, u32* src) {
     S187* v = (S187*)_Z22YS__ACT__TABLE__searchjjjj(a, b);
@@ -2040,6 +2047,8 @@ void YS__ACT__exec(Obj187 *p)
 
 // 187e20
 namespace src36 {
+// Returns 1 when the action's owner object has the 0x40000 battle flag set (and the
+// action is not locked).
 u32 func_00187e20(u32 a0) asm("func_00187e20");
 u32 func_00187e20(u32 a0) {
     u32 t7 = YS_ACT(a0)->flags_9c;
@@ -2112,6 +2121,7 @@ void YS__ACT__queue_push(Ring16* r, s32 v) {
 
 // 187f90
 namespace src15 {
+// Clears an action's state and its target, unless the action is locked.
 void _ZN2YS3ACT5clearEv(u32 a0) asm("_ZN2YS3ACT5clearEv");
 void _ZN2YS3ACT5clearEv(u32 a0) {
     u32 t7 = YS_ACT(a0)->flags_9c;
@@ -2185,6 +2195,7 @@ void _ZN2YS3ACT4pushEPc(u32 a0, u32 a1) {
 
 // 188120
 namespace src15 {
+// Requests action `a1`: pushes it when it exists in the action table.
 void _ZN2YS3ACT7requestEPKc(u32 a0, u32 a1) asm("_ZN2YS3ACT7requestEPKc");
 void _ZN2YS3ACT7requestEPKc(u32 a0, u32 a1) {
     u32 s0 = a0;

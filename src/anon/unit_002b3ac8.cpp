@@ -46,6 +46,8 @@ void* YS__JIGSAW__Each(void*) asm("YS__JIGSAW__Each");
 // record_range_check_or_first
 s32 YS__JIGSAW__is_get(void*) asm("YS__JIGSAW__is_get");
 s32 func_00276c18(void) asm("func_00276c18");
+// Returns 1 when the Journal puzzle page is available (any puzzle piece owned or the
+// cheat check passes).
 /*TARGET 002b3ae8*/
 s32 Tz__JmPuzzle__isEnable(void) asm("Tz__JmPuzzle__isEnable");
 s32 Tz__JmPuzzle__isEnable(void) {
@@ -161,6 +163,8 @@ u8* Tz__JmPuzzle__GetImageInfo(s32) asm("Tz__JmPuzzle__GetImageInfo");
 u8* w78_9d68(void) asm("func_002a9d68");
 s32 jmpuzzle_grid_index(s16, s16) asm("jmpuzzle_grid_index");
 extern u8* jm_puzzle_work asm("jm_puzzle_work");
+// Journal puzzle game selection check: probably decides whether the selected puzzle
+// piece slot can be chosen given the mask of states.
 /*TARGET 002b3c38*/
 s32 Tz__JmPuzzle__GameSelCheck(u32 mask) asm("Tz__JmPuzzle__GameSelCheck");
 s32 Tz__JmPuzzle__GameSelCheck(u32 mask) {
@@ -1316,6 +1320,8 @@ u32 dk_obj2d_is_registered(u8*) asm("dk_obj2d_is_registered");
 // 0x002ad338: definition moved into src/anon/unit_002a99c8.cpp
 
 extern u8* cm_sl_list_item_sprites[4] asm("cm_sl_list_item_sprites");
+// Returns 1 when any of the four list item sprites of the camp list screen is still on
+// screen.
 /*TARGET 002b56e8*/
 u32 cmsl_any_obj_exists(void) asm("cmsl_any_obj_exists");
 u32 cmsl_any_obj_exists(void) {
@@ -1341,6 +1347,7 @@ struct VObj { void** vt; u8 pad[432]; VObj* f436; };
 extern VObj* cm_sl_list_item_sprites[4] asm("cm_sl_list_item_sprites");
 int func_00139d78_2b5(VObj*) asm("dk_obj2d_is_registered");
 void LeaveListItemImpl_impl(void) asm("_ZN2Tz8CmSLBase17LeaveListItemImplEv");
+// Camp list screen: calls leave on the four list item sprites still on screen.
 /*TARGET 002b5768*/
 void LeaveListItemImpl_impl(void) asm("_ZN2Tz8CmSLBase17LeaveListItemImplEv");
 void LeaveListItemImpl_impl(void) {
@@ -1516,6 +1523,8 @@ u8 dk_obj2d_is_registered(void*) asm("_Z22dk_obj2d_is_registeredjjjj");
 // Tz::CmSLBase::GetCurrentListItem: release every live item in the 3x4 slot grid
 extern u8* cm_sl_list_sprites[3][4] asm("cm_sl_list_sprites");
 void CmSLBase_GetCurrentListItem(void) asm("_ZN2Tz8CmSLBase18GetCurrentListItemEv");
+// Removes the list sprites of the camp list screen (3 lists of 4), calling their leave
+// method first if still on screen.
 /*TARGET 002b5a50*/
 void CmSLBase_GetCurrentListItem(void) asm("_ZN2Tz8CmSLBase18GetCurrentListItemEv");
 void CmSLBase_GetCurrentListItem(void)

@@ -133,6 +133,8 @@ u32 YS__ACT__is_damage_motion(void*) asm("YS__ACT__is_damage_motion");
 
 // 188758
 namespace src4 {
+// Returns 1 when a battle object can take player control: it has an action table, is not
+// locked, and is not in a damage motion (or has been in it long enough).
 u32 YS__ACT__can_control(B156* t) asm("YS__ACT__can_control");
 u32 YS__ACT__can_control(B156* t) {
     u32 r = 0;
@@ -156,6 +158,7 @@ extern u8 ys_act_shout_list asm("ys_act_shout_list");
 
 // 1887d8
 namespace src5 {
+// Static init of the action file: clears the 64-entry shout list.
 void YS__ACT__static_init_destruct(u32 a0, u32 a1) asm("YS__ACT__static_init_destruct");
 void YS__ACT__static_init_destruct(u32 a0, u32 a1) {
     if (a1 == 0xffffu) {

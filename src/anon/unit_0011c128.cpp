@@ -476,6 +476,8 @@ s32 kn__AnimationWork__getType(u8*) asm("kn__AnimationWork__getType");
 // get_field8
 void kn__TEXAnmWork__swap(u8*) asm("kn__TEXAnmWork__swap");
 u8* func_00132350(u8*) asm("func_00132350");
+// Draws a model object through its draw vtable entries (plus a second pass when
+// flagged), then advances its texture animations.
 /*TARGET 0011c8f8*/
 s32 kn__ModelObj__draw_(KnModelObj* p, u8* a1, u8 flag, Obj5* o, u32 a4, u32 a5) asm("kn__ModelObj__draw_");
 s32 kn__ModelObj__draw_(KnModelObj* p, u8* a1, u8 flag, Obj5* o, u32 a4, u32 a5)
@@ -939,6 +941,8 @@ void kn__ModelObj__getBoneTip(W1806Obj* o, s32 i, W1806Vec* out, f32 s) {
 // 0011d6c0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0011d6c0 {
 u32 kn__ModelObj__getGMatrix(...) asm("kn__ModelObj__getGMatrix");
+// Returns a part's matrix: gets the part's global matrix and its bone scale from the
+// model.
 /*TARGET 0011d6c0*/
 f32 kn__ModelObj__getPartMatrix(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("_Z27kn__ModelObj__getPartMatrixjjjjjjjj");
 f32 kn__ModelObj__getPartMatrix(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
@@ -1361,6 +1365,8 @@ void kn__ModelObj__setChunkList(ChunkUser* self, ChunkList* c)
 // 0011e350 (was src/anon/batch_w43.cpp)
 namespace n0011e350 {
 void* func_00132350(void*) asm("func_00132350");
+// Destroys every animation work in a model's list and gives its memory back to the
+// model's allocator.
 /*TARGET 0011e350*/
 void kn__ModelObj__destroyAnimationList(u32 a, u32 b, u32, u32) asm("_Z34kn__ModelObj__destroyAnimationListjjjj");
 void kn__ModelObj__destroyAnimationList(u32 a, u32 b, u32, u32) {
@@ -1524,6 +1530,7 @@ typedef s32 (*N1777Fn)(N1777*, s32, s32, s32);
 struct N1777 { N1777Fn* vt; };
 struct O1777 { u8 pad[0x38]; N1777* first; };
 N1777* anim_next_1777(N1777*) asm("_ZNK2kn13AnimationWork7getNextEv");
+// Finds the next animation work in a model's list (after `from`) that matches (a, b, c).
 /*TARGET 0011e7e0*/
 N1777* kn__ModelObj__findAnimation(O1777* o, N1777* from, s32 a, s32 b, s32 c) asm("kn__ModelObj__findAnimation");
 N1777* kn__ModelObj__findAnimation(O1777* o, N1777* from, s32 a, s32 b, s32 c) {
@@ -2010,6 +2017,8 @@ namespace n0011efe8 {
 struct O_0011efe8;
 struct Ovt_0011efe8 { u8 pad[0x30]; s32 (*fn)(struct O_0011efe8*); };
 struct O_0011efe8 { struct Ovt_0011efe8* vt; };
+// Clears the upper display flag bits of every part of a model (keeps the low 4 bits of
+// each flag byte).
 /*TARGET 0011efe8*/
 void kn__Model__clearDisplayFlag(struct O_0011efe8* o, u8* p) asm("kn__Model__clearDisplayFlag");
 void kn__Model__clearDisplayFlag(struct O_0011efe8* o, u8* p) {
@@ -2095,6 +2104,8 @@ namespace n0011f1a8 {
 struct O5_0011f1a8;
 struct O5vt_0011f1a8 { u8 pad[0x30]; s32 (*fn)(O5_0011f1a8*); };
 struct O5_0011f1a8 { O5vt_0011f1a8* vt; };
+// Pops the saved display flags of every model part (moves the high 4 bits of each flag
+// byte back to the low bits).
 /*TARGET 0011f1a8*/
 void kn__Model__popDisplayFlag(O5_0011f1a8* o, s8* p) asm("kn__Model__popDisplayFlag");
 void kn__Model__popDisplayFlag(O5_0011f1a8* o, s8* p) {
@@ -2232,6 +2243,8 @@ union UC_0011f4b8 { u16 h; u32 i; };
 void kn__Model__ctor(u8*) asm("kn__Model__ctor");
 // obj_ctor_347940
 extern u8 kn_model_bg_vtable[] asm("kn_model_bg_vtable");
+// Background model constructor: builds the base model and collects part flags from its
+// header.
 /*TARGET 0011f4b8*/
 void kn__ModelBG__ctor(KnModel* p) asm("kn__ModelBG__ctor");
 void kn__ModelBG__ctor(KnModel* p) {

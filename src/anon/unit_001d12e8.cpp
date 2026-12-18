@@ -122,6 +122,7 @@ extern "C" u32 func_001a8bd0(s32);
 extern "C" u32 get_bits5_at(u32, u32);  // get_bits5_at
 
 struct SoraData { u8 pad_0x0[0x10]; u16 field_10[3]; u16 field_16[1]; };
+// Returns the object entry id of Sora (current form) or of a party member slot.
 u32 SORA_GetEntryId(s32 a0) asm("_ZN2YS4SORA10GetEntryIdEi");
 u32 SORA_GetEntryId(s32 a0) {
     u32 s1 = get_data_1c7cc10();  // get_data_1c7cc10

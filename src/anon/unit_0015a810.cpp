@@ -277,6 +277,8 @@ void dk__BILLBOARD_DISABLE_REASON__update(u8* a) {
 // ---- 0x0015aea8 (src/anon/tiny_auto80_queue.cpp)
 namespace n0015aea8 {
 extern "C" u32 func_00138c10(...) asm("func_00138c10");
+// Sets the reason message on a billboard disable object, first resetting its animation
+// when it is at the default frame.
 void dk_billboard_disable_reason_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk_billboard_disable_reason_set");
 void dk_billboard_disable_reason_set(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r14, r15, r16, r17;

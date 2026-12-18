@@ -38,6 +38,7 @@ u32 func_001c2b58(u32 a0, u32 a1, u32 a2, u32 a3) {
 namespace n001c2b70 {
 extern s32 D_01d49530[8] asm("D_01d49530");
 extern s32 D_01d49550 asm("D_01d49550");
+// Clears the eight hit mark slots and their count.
 void YS__HITMARK__Init(void) asm("YS__HITMARK__Init");
 void YS__HITMARK__Init(void) {
     s32* p = D_01d49530;
@@ -403,6 +404,8 @@ struct YsAbilityBits {
     u8 level[5];      // 0x20
 };
 typedef char check_YsAbilityBits_level[((u32)&((YsAbilityBits*)0)->level == 0x20) ? 1 : -1];
+// Works out each of the five ability levels from the owned ability bits (highest owned
+// level wins).
 void YS__ABILITY__set_level(u32* bits) asm("YS__ABILITY__set_level");
 void YS__ABILITY__set_level(u32* bits)
 {
@@ -473,6 +476,7 @@ struct E_001c3670 { u16 id; u8 pad[6]; };
 struct T_001c3670 { u32 x; s32 n; E_001c3670 e[1]; };
 extern T_001c3670* progress_epsd asm("progress_epsd");
 extern u32 D_0032fca8[] asm("D_0032fca8");
+// Sets the landing point flag `id` in both landing flag tables.
 void landing_flag_set_both(u32 id) asm("landing_flag_set_both");
 void landing_flag_set_both(u32 id) {
     T_001c3670* t = progress_epsd;

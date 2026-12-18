@@ -350,6 +350,8 @@ s32 func_0028b038(void*) asm("func_0028b038");
 void Tz__ScrollBar__SetPos(void*, s32) asm("Tz__ScrollBar__SetPos");
 extern void* jiminy_list_sel asm("jiminy_list_sel");
 extern void* jiminy_scroll_bar asm("jiminy_scroll_bar");
+// Journal Ansem report page update: refreshes the top list and new marks, or moves the
+// scroll bar.
 /*TARGET 002a0168*/
 void Tz__JmAnsem__DrawUpdate(void* o, s32 msg) asm("Tz__JmAnsem__DrawUpdate");
 void Tz__JmAnsem__DrawUpdate(void* o, s32 msg) {

@@ -173,6 +173,8 @@ void YS__PRIZEEFFECT__vacuum_ca(u8* prizeEffect, u32 owner) {
     f32 z = rng(20.0f, -10.0f);
     v->x = x; v->y = y; v->z = z; v->w = 0;
 }
+// Prize pickup "vacuum" phase: pulls the prize toward its owner with smoothed speed and
+// collects it when close.
 s32 YS__PRIZEEFFECT__phase_ca_vacuum(ObjH* effect) {
     VH d = func_0016bda8h(effect->owner) - effect->pos;
     f32 len = d.Normalize();
@@ -232,6 +234,8 @@ u32 YS__PRIZE_TT__PRIZE_TT_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     return r2;
 }
 
+// Prize manager constructor for Twilight Town: builds the base prize manager and
+// registers its instance.
 u32 YS__PRIZE_TT__PRIZE_TT(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (256));

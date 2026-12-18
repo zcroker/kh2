@@ -30,6 +30,8 @@ namespace n001d2810 {
 extern u8 ys_prize_tr_instance asm("ys_prize_tr_instance");
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 ys_prize_tr_vtable asm("ys_prize_tr_vtable");
+// Prize manager base constructor (TR world): builds the base prize manager and registers
+// its instance.
 u32 YS__PRIZE_TR__PRIZE_TR_base(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z27YS__PRIZE_TR__PRIZE_TR_basejjjj");
 u32 YS__PRIZE_TR__PRIZE_TR_base(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
@@ -49,6 +51,8 @@ namespace n001d2850 {
 extern u8 ys_prize_tr_instance asm("ys_prize_tr_instance");
 u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 ys_prize_tr_vtable asm("ys_prize_tr_vtable");
+// Prize manager constructor for one world (TR): builds the base prize manager and
+// registers its instance.
 u32 YS__PRIZE_TR__PRIZE_TR(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z22YS__PRIZE_TR__PRIZE_TRjjjj");
 u32 YS__PRIZE_TR__PRIZE_TR(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;

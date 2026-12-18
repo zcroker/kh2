@@ -513,6 +513,7 @@ void YS__WINDOW_OBJ2D__draw(YsWindowObj2d* p) {
 
 // 0031f968 (was src/anon/auto80_199_queue.cpp)
 namespace n0031f968 {
+// Window 2D object destructor: destroys its child object first.
 /*TARGET 0031f968*/
 void YS__WINDOW_OBJ2D__dtor(u32 self) asm("_Z22YS__WINDOW_OBJ2D__dtorj");
 void YS__WINDOW_OBJ2D__dtor(u32 self) {

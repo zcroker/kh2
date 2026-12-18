@@ -19,6 +19,8 @@ u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 ys_prize_kind7_vtable asm("ys_prize_kind7_vtable");
 u32 func_001ca638(u32 a0, u32 a1, u32 a2, u32 a3) asm("func_001ca638");
 extern u32 ys_prize_kind7_instance asm("ys_prize_kind7_instance");
+// Prize manager constructor (one more world kind): builds the base prize manager and
+// registers its instance.
 u32 func_001ca638(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (256));
@@ -38,6 +40,8 @@ u32 YS__PRIZE__PRIZE(u32, u32, u32, u32) asm("_Z16YS__PRIZE__PRIZEjjjj");
 extern u8 ys_prize_kind7_vtable asm("ys_prize_kind7_vtable");
 u32 YS__PRIZE_KIND7__PRIZE_KIND7(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z28YS__PRIZE_KIND7__PRIZE_KIND7jjjj");
 extern u32 ys_prize_kind7_instance asm("ys_prize_kind7_instance");
+// Prize manager constructor (kind 7): builds the base prize manager and registers its
+// instance.
 u32 YS__PRIZE_KIND7__PRIZE_KIND7(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u, r16 = 0u;
     r6 = (u32)((s32)0u + (256));

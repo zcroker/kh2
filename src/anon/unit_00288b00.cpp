@@ -71,6 +71,8 @@ s32 func_00103b38(void) asm("func_00103b38");
 extern s8 D_0035f348 asm("D_0035f348");
 extern u32 D_0035f34c asm("D_0035f34c");
 extern u32 D_0035f350 asm("D_0035f350");
+// Selection end handler: restores the pad state, then pops one level of the nested
+// selection counter.
 /*TARGET 00288b78*/
 void Select_End(void*) asm("_ZN2Tz6Select3EndEv");
 void Select_End(void*) {
@@ -145,6 +147,8 @@ namespace n00288ce0 {
 union U1592W { u32 w; u8 c; };
 union U1592H { u16 h; u8 c; };
 struct S1592 { u8 p0[4]; s16 n; u8 p6[8]; s16 e; u8 p10[6]; s16 m; u8 p18[0x10]; U1592W* a; U1592H* b; U1592H* c; };
+// Sets entry `i` of a selection: its value and its four link (neighbor) indexes for the
+// cursor.
 /*TARGET 00288ce0*/
 void Tz__Select__Set(S1592* s, u32 x, s32 i, u16* p, u16* q) asm("Tz__Select__Set");
 void Tz__Select__Set(S1592* s, u32 x, s32 i, u16* p, u16* q) {  // anim_add_key
@@ -902,6 +906,7 @@ struct Obj { u8 p0[4]; N16 n; u8 p8[6]; s16 f14; u8 p16[24]; Spr** sprs; };
 Def* lookup_by_index_align(Obj*, s32) asm("lookup_by_index_align");
 // lookup_by_index_align
 void func_00138c10(Spr*, s32) asm("func_00138c10");
+// Resets every item sprite of a selection to its default animation and frame.
 /*TARGET 0028a980*/
 void select_reset_item_seqs(Obj* o) asm("select_reset_item_seqs");
 void select_reset_item_seqs(Obj* o)
@@ -964,6 +969,7 @@ u8* lookup_by_index_align(u8*, s32) asm("lookup_by_index_align");
 // lookup_by_index_align
 union Cnt81 { u16 v; u8 c; };
 void SelectLeave81(u8* o) asm("_ZN2Tz6Select5LeaveEz");
+// Hides a selection list: resets each item's sprite to its default animation.
 /*TARGET 0028ab20*/
 void SelectLeave81(u8* o) asm("_ZN2Tz6Select5LeaveEz");
 void SelectLeave81(u8* o) {
@@ -1052,6 +1058,7 @@ namespace n0028ad50 {
 s32 func_001396c0(u8*) asm("func_001396c0");
 s32 func_0028acc8p(u8*) asm("func_0028acc8");
 s32 func_00239d30i(u8*, u32) asm("func_00239d30");
+// Returns 1 when every item of a list selection has finished its loop animation.
 /*TARGET 0028ad50*/
 s32 select_is_all_items_loop(u8* p) asm("select_is_all_items_loop");
 s32 select_is_all_items_loop(u8* p) {

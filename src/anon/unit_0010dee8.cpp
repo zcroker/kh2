@@ -317,6 +317,7 @@ s32 kn_friend_check_step_3_heights(u8* p, s32 a, f32 x, f32 y, f32 z) {
 
 // 0010e7e0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0010e7e0 {
+// Returns the party member's move speed of kind 1 or 2 (0 otherwise).
 /*TARGET 0010e7e0*/
 f32 kn__Friend__getMoveSpeed(u8* a0, u32 a1) asm("_Z24kn__Friend__getMoveSpeedPhj");
 f32 kn__Friend__getMoveSpeed(u8* a0, u32 a1) {  // float2_get_by_index
@@ -547,6 +548,7 @@ void func_0010eed8(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0010eee8 (was src/anon/tiny_auto80_queue.cpp)
 namespace n0010eee8 {
 u32 func_0010eed8(...) asm("func_0010eed8");
+// Clears a party member's three action history slots.
 /*TARGET 0010eee8*/
 void kn_friend_clear_action_history(u8* a0) asm("_Z30kn_friend_clear_action_historyPh");
 void kn_friend_clear_action_history(u8* a0) {

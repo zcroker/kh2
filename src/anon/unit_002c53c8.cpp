@@ -64,6 +64,8 @@ void dk__WM_EXIT__jumpField(u32 a) {
 namespace n002c54c8 {
 extern u8 dk_wm_exit_vtable asm("dk_wm_exit_vtable");
 u32 dk__WM_OBJ__WM_OBJ_base(u32, u32, u32, u32, u32, u32, u32, u32) asm("dk__WM_OBJ__WM_OBJ_base");
+// World map object constructor (second copy): builds the base world map object with its
+// exit settings.
 u32 func_002c5488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("func_002c5488");
 u32 func_002c5488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
@@ -76,6 +78,8 @@ u32 func_002c5488(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7
     ((WmObj*)r16)->vt = r15;
     return r2;
 }
+// World map exit object constructor: builds the base world map object with its exit
+// settings.
 u32 dk__WM_EXIT__WM_EXIT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) asm("dk__WM_EXIT__WM_EXIT");
 u32 dk__WM_EXIT__WM_EXIT(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
@@ -205,6 +209,7 @@ void wm_obj_start_effect(u8* p, u32 a, u32 b) {
 namespace n002c56d0 {
 u32 YS__STDOBJ___OVR__destroy(...) asm("YS__STDOBJ___OVR__destroy");
 u32 func_001dc920(...) asm("_ZN3ryj6EFFECT4killEv");
+// World map object destroy: frees its effect, then runs the base destroy.
 u32 dk__WM_OBJ___OVR__destroy(u32 a0) asm("dk__WM_OBJ___OVR__destroy");
 u32 dk__WM_OBJ___OVR__destroy(u32 a0) {
     u32 r4 = a0, r2, r15, r16;
@@ -255,6 +260,8 @@ namespace n002c5850 {
 void YS__PLAYER__ctor_b(void*, u32, s32, u32, u32) asm("YS__PLAYER__ctor_b");
 extern void* worldmap_player_vtable[] asm("worldmap_player_vtable");
 void YS__FIELD_COMMAND__set_minigame(u32, s32, s32) asm("YS__FIELD_COMMAND__set_minigame");
+// World map player constructor (second copy): builds the Gummi ship player and clears
+// its dash and dark effects.
 void func_002c57d8(u8* p, u32 a, u32 b, u32 c) asm("func_002c57d8");
 void func_002c57d8(u8* p, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(p, a, 11, b, c);
@@ -268,6 +275,8 @@ void func_002c57d8(u8* p, u32 a, u32 b, u32 c) {
     YS__FIELD_COMMAND__set_minigame((u32)q->field_cmd, 0, 0);
     q->flags_abc |= 0x10;
 }
+// World map player constructor: builds Sora as a world map Gummi ship player, clears his
+// dash and dark effects and disables the field minigame commands.
 void worldmap__Player__ctor(u8* p, u32 a, u32 b, u32 c) asm("worldmap__Player__ctor");
 void worldmap__Player__ctor(u8* p, u32 a, u32 b, u32 c) {
     YS__PLAYER__ctor_b(p, a, 11, b, c);
@@ -320,6 +329,8 @@ void YS__PLAYER___OVR_exec(u8*) asm("YS__PLAYER___OVR_exec");
 u8* YS__COMMAND_ELEM__Get(u32) asm("_Z21YS__COMMAND_ELEM__Getjjjj");
 void worldmap__Player__update_landing_info(u8*, s32) asm("worldmap__Player__update_landing_info");
 struct CmdElemV { u16 field_0; u16 kind; };
+// World map player update: runs the player update and refreshes the command for the
+// targeted world.
 void func_002c5980(u8* p) asm("func_002c5980");
 void func_002c5980(u8* p) {
     s32 id = 0;
@@ -561,6 +572,7 @@ void func_002cb0e8(u32*, QV257*, f32) asm("func_002cb0e8");
 u32 func_002c1b48(u32) asm("func_002c1b48");
 void func_002cab98(u32) asm("func_002cab98");
 void func_002c17a0(void) asm("func_002c17a0");
+// World map player: stops the ship and turns it toward the target world before landing.
 void worldmap__Player__landingGumi(u8* a0, u32* a1) asm("worldmap__Player__landingGumi");
 void worldmap__Player__landingGumi(u8* a0, u32* a1) {
     YS__PLAYER__move_stop(a0);
@@ -646,6 +658,7 @@ void worldmap__Player___OVR_touch_barrier(u8* p, u32 a) {
 namespace n002c6050 {
 void YS__SINGLETON_EFFECT__start_bind(u8*, s32, u8*) asm("YS__SINGLETON_EFFECT__start_bind");
 void YS__SINGLETON_EFFECT__loop_end_kill(u8*) asm("YS__SINGLETON_EFFECT__loop_end_kill");
+// World map player: starts or ends the dark (corridor) effects by `k`.
 void worldmap__Player__checkDark(u8* p, s32 k) asm("worldmap__Player__checkDark");
 void worldmap__Player__checkDark(u8* p, s32 k)
 {

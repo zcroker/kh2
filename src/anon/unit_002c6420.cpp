@@ -25,6 +25,7 @@ void kn__Camera__getPosition(u8*, u8*) asm("kn__Camera__getPosition");  // vec_c
 void kn__Camera__getReference(u8*, u8*) asm("kn__Camera__getReference");  // vec_copy_at96_if_diff
 u8* kn__getProjection(u32) asm("kn__getProjection");  // buffer_get_256
 f32 func_00106f30(u8*, u32) asm("func_00106f30");
+// World map camera setup: copies the current camera position and look-at point.
 void worldmap__Camera__initialize(u8* p) asm("worldmap__Camera__initialize");
 void worldmap__Camera__initialize(u8* p) {
     WmCamera* c = (WmCamera*)p;

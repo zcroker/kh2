@@ -92,6 +92,7 @@ void Setup(TASK* t) {
     func_01f18014(0, &gumi_battle_mode);
 }
 
+// Gummi battle exit task: frees the pause data and the overlay allocator.
 void Ensure(TASK*) {
     func_003058a0(2);
     func_01f18014(1, &gumi_battle_mode);

@@ -94,6 +94,8 @@ void Ti__play_voice_rand(f32, s32, s32, void*) asm("Ti__play_voice_rand");
 extern s32 ti_mini_game_current asm("ti_mini_game_current");
 extern u8 D_00362380[8] asm("D_00362380");
 extern u8 D_00362388[8] asm("D_00362388");
+// Oarashi minigame: joins the Po object to the current minigame owner, attaches it and
+// plays a random voice, then copies the minigame settings.
 /*TARGET 002d6518*/
 void Ti__MGOarashiPo__combine(s32 obj) asm("Ti__MGOarashiPo__combine");
 void Ti__MGOarashiPo__combine(s32 obj) {

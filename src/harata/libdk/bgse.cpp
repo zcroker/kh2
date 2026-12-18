@@ -85,6 +85,7 @@ void dk__BGSE__loadAreaSe(u32 p) {
     dk::BGSE::free((void*)d0);
 }
 
+// Loads a sound effect bank file for an area and sends it to sound slot `slot`.
 void func_001364b8(u32 p, s32 id, u32 slot) {
     u32 size;
     u32 h = sound_get_seb_filename(id);

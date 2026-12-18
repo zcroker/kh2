@@ -1052,6 +1052,7 @@ static inline void vnorm(f32* v) {
 static inline void vouter(f32* d, f32* a, f32* b) {
     asm volatile("lqc2 $vf1, 0(%1)\n\tlqc2 $vf2, 0(%2)\n\tvsub.wxyz $vf3, $vf0, $vf0\n\tvopmula.xyz ACC, $vf1, $vf2\n\tvopmsub.xyz $vf3, $vf2, $vf1\n\tsqc2 $vf3, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
+// Blends two matrices at fraction `t` and re-orthonormalizes the result.
 /*TARGET 001256c0*/
 void matrix_lerp_orthonormal(f32 (*d)[4], f32 (*a)[4], f32 (*b)[4], f32 t) asm("matrix_lerp_orthonormal");
 void matrix_lerp_orthonormal(f32 (*d)[4], f32 (*a)[4], f32 (*b)[4], f32 t) {

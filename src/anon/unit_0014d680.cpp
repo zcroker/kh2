@@ -499,6 +499,7 @@ void func_0014df48(void);
 extern u8 dk_dbuf_instance[];
 extern u32 D_0032b91c;
 }
+// Boot setup task: sets the frame and draw buffers for a 512x448 screen.
 void dk_boot_init_frame_task() asm("_Z23dk_boot_init_frame_taskv");
 void dk_boot_init_frame_task() {
     void* a = ptr_add736(dk_dbuf_instance);

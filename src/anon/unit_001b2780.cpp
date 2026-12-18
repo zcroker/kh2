@@ -40,6 +40,7 @@ struct Obj1b2728 {
     u8 pad2[268 - 244]; u32 f268;
     u8 pad3[2808 - 272]; Obj1b2728* member[2];
 };
+// Object stop: zeroes its movement, sets a flag and stops its two member objects.
 void func_001b2728(void* self, Obj1b2728* o) asm("func_001b2728");
 void func_001b2728(void* self, Obj1b2728* o)
 {
@@ -412,6 +413,8 @@ struct V4 { f32 x, y, z, w; } __attribute__((aligned(16)));
 V4* YS__OBJ__get_pos(u8*) asm("YS__OBJ__get_pos");
 // obj_get_attach_or_alt
 f32 YS__OBJ__get_shadow_height(u8*) asm("YS__OBJ__get_shadow_height");
+// Magic carpet jump: returns 1 when the carpet has reached the ground below it (shadow
+// height).
 /*TARGET 001b2d10*/
 s32 YS__ACTION_CARPETJUMP__CheckLand(u8* p, f32* q) asm("YS__ACTION_CARPETJUMP__CheckLand");
 s32 YS__ACTION_CARPETJUMP__CheckLand(u8* p, f32* q)
@@ -937,6 +940,8 @@ void YS__BTLNPC__BTLNPC(u8* p, u32 a1, u32 a2) {
 
 // 001b3b10 (was src/anon/auto80_199_queue.cpp)
 namespace n001b3b10 {
+// Magic carpet setup: searches its target, runs the base setup and sets its starting
+// state for carpet entry 5008.
 /*TARGET 001b3b10*/
 u32 func_001b3b10(u32 objArg) asm("_Z13func_001b3b10j");
 u32 func_001b3b10(u32 objArg) {
@@ -1195,6 +1200,7 @@ void func_001b3f88(u8* self, O** po, u8** pk) {
 // 001b4098 (was src/anon/tiny_auto80_queue.cpp)
 namespace n001b4098 {
 u32 func_0016cce8(...) asm("func_0016cce8");
+// Pierrot attack callback: sends the attack arguments to the object's script VM.
 /*TARGET 001b4098*/
 void YS__PIERROT___OVR_attack_callback(u8* a0, u32 a1, u32 a2) asm("_Z33YS__PIERROT___OVR_attack_callbackPhjj");
 void YS__PIERROT___OVR_attack_callback(u8* a0, u32 a1, u32 a2) {
@@ -1324,6 +1330,8 @@ s32 YS__OBJ__is_exist(W1778Obj*) asm("YS__OBJ__is_exist");
 void YS__LIMIT__exec(s32, s32) asm("YS__LIMIT__exec");
 bool YS__MUTEX__is_lock(void*, s32) asm("YS__MUTEX__is_lock");
 void YS__LIMIT_TABLE__CheckRead(void) asm("YS__LIMIT_TABLE__CheckRead");
+// Limit task: loads the limit table when no limit is running and Sora is ready,
+// otherwise runs the active limit.
 /*TARGET 001b4340*/
 void YS__LIMIT__ExecTask(void) asm("YS__LIMIT__ExecTask");
 void YS__LIMIT__ExecTask(void) {
@@ -2379,6 +2387,7 @@ namespace n001b5970 {
 u32 func_0016cce8(...) asm("func_0016cce8");
 /*TARGET 001b5970*/
 extern u32 ys_limit_instance asm("ys_limit_instance");
+// Sends a limit target command to the running limit's script VM for a valid object.
 void func_001b5970(u32 objArg, u32 a1) asm("_Z13func_001b5970jj");
 void func_001b5970(u32 objArg, u32 a1) {
     u32* d = (u32*)ys_limit_instance;
@@ -2399,6 +2408,8 @@ namespace n001b59c0 {
 u32 func_0016cce8(...) asm("func_0016cce8");
 /*TARGET 001b59c0*/
 extern u32 ys_limit_instance asm("ys_limit_instance");
+// Sends a limit command (three arguments) to the running limit's script VM, if a limit
+// is active.
 void func_001b59c0(u32 a0, u32 a1, u32 a2) asm("_Z13func_001b59c0jjj");
 void func_001b59c0(u32 a0, u32 a1, u32 a2) {
     u32 t1 = a1;

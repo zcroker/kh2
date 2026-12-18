@@ -54,6 +54,7 @@ void tim2_load_and_store_back(u8* p) {
 namespace n001665d8 {
 u32 dk__Tim2__getWidthHeight(u32 a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 *a5,
                   u32 *a6) asm("_Z24dk__Tim2__getWidthHeightjPjS_S_S_S_S_");
+// Reads the size and header fields of a TIM2 image.
 u32 dk__Tim2__getWidthHeight(u32 a0, u32 *a1, u32 *a2, u32 *a3, u32 *a4, u32 *a5,
                   u32 *a6) {
     ImgHdr166* p = &((ImgFile166*)a0)->hdr;
@@ -163,6 +164,7 @@ u64 gs_make_tex0(GsRect166* t) {
 
 // ---- 001667d0 from src/anon/tiny_auto80_queue.cpp
 namespace n001667d0 {
+// Returns the smallest n such that 2^n is at least `a0`.
 u32 ceil_log2(u32 a0) asm("_Z9ceil_log2j");
 u32 ceil_log2(u32 a0) {
     u32 t6 = 1u;
@@ -499,6 +501,8 @@ namespace n00167228 {
 u32 screen_effect_draw(...) asm("screen_effect_draw");
 u32 screen_effect_stop(...) asm("screen_effect_stop");
 extern u8 screen_fade_state asm("screen_fade_state");
+// Screen effect task: stops the screen effect the first time, then probably waits for it
+// to finish.
 u32 screen_effect_task(u32 a0) asm("_Z18screen_effect_taskj");
 u32 screen_effect_task(u32 a0) {
     u32 r4 = a0, r2, r15, r16;

@@ -201,6 +201,7 @@ namespace n00137890 {
 extern u8* D_00347d5c asm("D_00347d5c");
 u32 func_0013a7e8(u32) asm("func_0013a7e8");
 void func_00138d60(void*, u32, u32, void*, u32, u32, u32) asm("func_00138d60");
+// Sets up the treasure event info window with its item and message ids.
 void dk__TREASURE_EVENT_INFO__init(u8* p, u32 a1, u32 itemId, u32 msgId) asm("dk__TREASURE_EVENT_INFO__init");
 void dk__TREASURE_EVENT_INFO__init(u8* p, u32 a1, u32 itemId, u32 msgId) {
     u8* base = D_00347d5c + 32;
@@ -224,6 +225,7 @@ extern VObj* D_00347d5c asm("D_00347d5c");
 extern s32 D_00347d58 asm("D_00347d58");
 extern u32 D_00347d60 asm("D_00347d60");
 void YS__ITEMPIC__FreeImageData(u32) asm("YS__ITEMPIC__FreeImageData");
+// Treasure event info destroy: hides its two sprites and frees the item image.
 void dk__TREASURE_EVENT_INFO__destroy(u8* p) asm("dk__TREASURE_EVENT_INFO__destroy");
 void dk__TREASURE_EVENT_INFO__destroy(u8* p) {
     u8* b = p + 896;
@@ -526,6 +528,7 @@ void dk__Obj2D__leaveGroup(u32) asm("dk__Obj2D__leaveGroup");
 struct G347 { u8 pad[0x20]; u32 f20; u8 p2[0xc]; u32 f30; u32 f34; u8 p3[0x29c0 - 0x38]; u32 f29c0; u32 f29c4; u32 f29c8; };
 union G347Ptr { G347* p; u32 w; };
 extern G347Ptr dk_treasure_info_manager asm("dk_treasure_info_manager");
+// Hides the treasure info display (2D group 13) and resets its two display states.
 void dk__TREASURE_INFO__off(void) asm("dk__TREASURE_INFO__off");
 void dk__TREASURE_INFO__off(void) {
     dk__Obj2D__hideGroup(13);
@@ -594,6 +597,7 @@ namespace n00138210 {
 extern u8* dk_treasure_info_manager asm("dk_treasure_info_manager");
 void func_00192c90(u32, void*) asm("func_00192c90");
 void func_00192b30(u32) asm("func_00192b30");
+// Queues a prize info message (16-entry ring) to show in the treasure info display.
 void dk__TREASURE_INFO__openPrizeInfo(u32 a) asm("dk__TREASURE_INFO__openPrizeInfo");
 void dk__TREASURE_INFO__openPrizeInfo(u32 a) {
     u8* q = (u8*)&((TreasureInfoMgr*)dk_treasure_info_manager)->prize_head;

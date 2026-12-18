@@ -33,6 +33,8 @@ void YS__MOTION__clear_queue(u8*) asm("YS__MOTION__clear_queue");  // obj_walk_c
 u32 YS__MOTION__id_to_num(u8*, u32) asm("YS__MOTION__id_to_num");
 u32 YS__MOTION__start_id(u8*, u32) asm("YS__MOTION__start_id");
 void YS__MOTION___Capture(u32, u32, u32, u8*, u32, f32) asm("YS__MOTION___Capture");
+// Captures a motion: clears the motion queue and starts motion `cur` at time `x` without
+// blending.
 void YS__MOTION__capture(u8* p, u8* obj, u32 cur, f32 x) asm("_Z19YS__MOTION__capturePhPhjf");
 void YS__MOTION__capture(u8* p, u8* obj, u32 cur, f32 x) {
     YS__MOTION__clear_queue((u8*)&((YsObj*)obj)->motion_obj);  // obj_walk_children
@@ -269,6 +271,8 @@ s32 Ti__MGUnitSeq__find_pair_value(u32, u32, u32, u32) asm("_Z30Ti__MGUnitSeq__f
 void TutorialWidgetCtor(u8*, s32) asm("_ZN4menu14TutorialWidgetC1Ei");
 const char* _setlocale_r(u32, u32, u32, u32) asm("_Z12_setlocale_rjjjj");
 
+// Returns 1 when a motion is past its loop point (not holding and time is beyond the
+// loop start).
 u32 YS__MOTION__is_in_loop(u8* p) {
     u32 r = 0;
     if (!func_00180cd0(p)) {
@@ -447,6 +451,7 @@ void func_001807d0(u32 a0) {
 // 00180800 (src/anon/tiny_auto80_fptr4.cpp)
 namespace g52 {
 
+// Sets a motion's loop or hold flag and updates the object's flags to match.
 void func_00180800(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r13, r14, r15;
     *(u32*)((u32)r4 + (s32)(28)) = r5;
@@ -481,6 +486,8 @@ u32 ys_motion_get_motion_data(void*, u32) asm("ys_motion_get_motion_data");
 extern s32 D_0036c5b8[] asm("D_0036c5b8");
 extern s32 D_0036c5cc[] asm("D_0036c5cc");
 
+// Returns the first motion of a motion set found from the default motion id list (raw or
+// normal list).
 u32 YS__MOTION__get_first_motion_data(u32 a0, u32, u32, u32) {
     u32* p = (u32*)a0;
     if (*p == 0) return 0;

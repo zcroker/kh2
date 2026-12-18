@@ -237,6 +237,8 @@ s32 func_00292630(void) asm("func_00292630");
 void Tz__JmPuzzle__LeaveAll(void) asm("Tz__JmPuzzle__LeaveAll");
 void func_00293bd0(s32, u8*, s32) asm("func_00293bd0");
 void func_002925c0(void) asm("func_002925c0");
+// Journal puzzle page: requests the image of the selected puzzle (does nothing when
+// files are not ready).
 /*TARGET 002b2428*/
 void Tz__JmPuzzle__RequestGraLoad(u32 v) asm("Tz__JmPuzzle__RequestGraLoad");
 void Tz__JmPuzzle__RequestGraLoad(u32 v)

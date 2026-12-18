@@ -1434,6 +1434,8 @@ void func_00281008_impl(void* p) {
 
 // 00281058 (was src/anon/auto80_199_queue.cpp)
 namespace n00281058 {
+// Reloads the status sheets of the Gummi pause menu party entries (all four, or only
+// entry `a1`).
 /*TARGET 00281058*/
 void Tz__PartyInfo__Reload(u32 partyInfoData, s32 a1) asm("_Z21Tz__PartyInfo__Reloadji");
 void Tz__PartyInfo__Reload(u32 partyInfoData, s32 a1) {
@@ -1533,6 +1535,8 @@ s32 PartyInfo::GetParty(s32 index) {
 
 // 002811b0 (was src/anon/tiny_auto80_queue.cpp)
 namespace n002811b0 {
+// Returns the object entry id of party info entry `a1`, or 0 when the index is out of
+// range.
 /*TARGET 002811b0*/
 u32 func_002811b0(u32 partyInfoData, s32 a1) asm("_Z13func_002811b0ji");
 u32 func_002811b0(u32 partyInfoData, s32 a1) {
@@ -1675,6 +1679,7 @@ u32 PartyInfo::isDoubleWeaponForm(s32 index) {
 // 002813b8 (was src/tz/ui_accessors.cpp)
 namespace Tz { // method 002813b8
 u32 func_00281340(...) asm("func_00281340");
+// Returns a bit mask of the drive forms the player owns (forms 1 to 6).
 /*TARGET 002813b8*/
 u32 PartyInfo::GetAllHaveForm() {
     u32 mask = 0;
@@ -1764,6 +1769,7 @@ u32 func_00281198(...) asm("func_00281198");
 u32 get_entry20_field16(...) asm("get_entry20_field16");
 // get_entry20_field16
 extern "C" u32 func_001a9758(...) asm("func_001a9758");
+// Returns 1 when the party entry `index` has its model loaded.
 /*TARGET 00281538*/
 u32 PartyInfo::isLoadObj(s32 index) {
     u32 ok = func_00281180((u32)this, (u32)index);
@@ -2028,6 +2034,7 @@ extern s16 D_0035f280 asm("D_0035f280");
 void func_0028dac8(u8*, s32) asm("func_0028dac8");
 s32 func_00281c30(void) asm("func_00281c30");
 void CmItem_FadeOutHelp(void) asm("_ZN2Tz6CmItem11FadeOutHelpEv");
+// Item menu: fades out the help text and item picture when they are showing.
 /*TARGET 00281b30*/
 void CmItem_FadeOutHelp(void) asm("_ZN2Tz6CmItem11FadeOutHelpEv");
 void CmItem_FadeOutHelp(void)

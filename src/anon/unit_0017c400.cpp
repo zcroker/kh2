@@ -278,6 +278,8 @@ void kn__MotionPrototype0__calcLimitValue(Q16*, u8*) asm("kn__MotionPrototype0__
 f32 YS__ACTION_JUMP__calc_movement_y(u8*, u8*) asm("YS__ACTION_JUMP__calc_movement_y");
 void crt0_exit(s32) asm("crt0_exit") __attribute__((noreturn));
 
+// Jump movement step: advances the jump time and computes the movement for this frame
+// (capped).
 Q16* action_jump_calc_movement_limit(Q16* ret, u8* a1, u8* a2) {
     union UF { u32 u; f32 f; };
     ((UF*)&((YsObj17c400*)a2)->jump_time)->f += dk_vsync_func_frame_time;
@@ -667,6 +669,7 @@ extern "C" u32 sinf(...) asm("sinf");
 
 struct Dir4 { f32 x; u32 y; f32 z; f32 angle; };  // x = sin(angle), y = 0, z = cos(angle)
 
+// Turns an angle into a direction: stores the angle and its sine/cosine as an XZ vector.
 u32 func_0017d0e8(u32 a0) {
     u32 s0 = a0;
     f32 angle = ((f32(*)(u32))func_0017ce10)(a0);

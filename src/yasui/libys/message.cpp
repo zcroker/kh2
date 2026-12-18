@@ -112,6 +112,8 @@ void YS__MESSAGE__format_six_numbers(u8* msg);
 }
 
 struct NoTail { ~NoTail() {} };
+// Returns the message text for id `id` from the three message files, with a fallback
+// message when not found.
 void YS__MESSAGE__Get(u32 id, u32, u32, u32) asm("_Z16YS__MESSAGE__Getjjjj");
 void YS__MESSAGE__Get(u32 id, u32, u32, u32)
 {
@@ -132,6 +134,7 @@ char* message_format(u8* s, char* out, s32 unused, ...);
 static char s_text[256];
 static char s_num[6][8];
 
+// Formats a message with six battle report counters (3 rows of 2).
 void YS__MESSAGE__format_six_numbers(u8* msg) {
     s32 i, j, k = 0;
     for (i = 0; i < 3; i++) {
@@ -208,6 +211,8 @@ u8* YS__MESSAGE__each(u8* p) {
 
 s32 YS__MESSAGE__is_control_code(u8* p, s32 i);
 
+// Returns the start of the next page of a message (after the next page break code), or
+// 0.
 u8* message_next_page(u8* p) {
     if (p == 0) return 0;
     while (1) {
@@ -373,6 +378,8 @@ void YS__MESSAGE__measure_line(u8* p, MsgFont* font, MsgStyle st, R192868* out) 
 
 struct P2 { u32 x, y; };
 typedef u8* (*LineFn)(u8*, MsgFont*, MsgStyle*, R192868*);
+// Measures a text block line by line with the given font and style and returns its
+// widest line and total height.
 void message_measure_text(u8* text, MsgFont* font, MsgStyle c, P2* out_size) {
     P2 l;
     l.x = 0; l.y = 0;
@@ -403,6 +410,7 @@ s32 YS__MESSAGE__get_line_length(u8* p) {
 }
 
 namespace YS {
+// Returns the size in bytes of a message string by walking its codes to the end.
 int MESSAGE::get_size() const {
     u8* cur = (u8*)this;
     u8* s = (u8*)this;

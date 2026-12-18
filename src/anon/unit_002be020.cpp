@@ -214,6 +214,7 @@ namespace n002be3c8 {
 extern u32 worldmap_libretto_current asm("worldmap_libretto_current");
 u32 func_00105110(...) asm("func_00105110");
 u32 worldmap__Libretto__dtor(...) asm("worldmap__Libretto__dtor");
+// Destroys the world map libretto instance if one exists.
 void func_002be3c8(u32 a0) asm("_Z13func_002be3c8j");
 void func_002be3c8(u32 a0) {
     u32 r4 = a0, r15, r16;
@@ -677,6 +678,8 @@ void worldmap__Manager__initialize(void) {
 
 // ---- 002beb28 from src/anon/auto80_199_queue.cpp
 namespace n002beb28 {
+// Closes the world map manager: removes its objects and shuts down the shared world map
+// code.
 void worldmap__Manager__exit() asm("_Z23worldmap__Manager__exitv");
 void worldmap__Manager__exit() {
     u32 v0 = func_002c6218();

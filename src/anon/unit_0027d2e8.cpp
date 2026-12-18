@@ -48,6 +48,7 @@ void Tz__CmConfig__FadeOutAll(void) {
 
 // 0027d350 (was src/anon/auto80_199_queue.cpp)
 namespace n0027d350 {
+// Config page: hides the list, its selection and scroll bar.
 /*TARGET 0027d350*/
 void cmconfig_leave_list(void) asm("_Z19cmconfig_leave_listv");
 void cmconfig_leave_list(void) {
@@ -90,6 +91,7 @@ u32 cmconfig_is_exist_list(void) {
 namespace Tz { // method 0027d408
 // record884_type_index
 extern "C" u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
+// Returns 1 when the pause top menu base sprite plays animation 234.
 /*TARGET 0027d408*/
 u32 CmTop_isExistListAll() asm("_Z13func_0027d408v");
 u32 CmTop_isExistListAll() {
@@ -123,6 +125,7 @@ void cmconfig_set_list_seq_234(void) {
 namespace Tz { // method 0027d488
 extern s8* cm_config_work asm("cm_config_work");
 u32 func_00257770(...) asm("func_00257770");
+// Config page: returns the sprite of the current setting of option `group`.
 /*TARGET 0027d488*/
 u32 CmConfig_GetSelSeq(s32 group, s32 item) asm("_Z13func_0027d4881a1b");
 u32 CmConfig_GetSelSeq(s32 group, s32 item) {
@@ -329,6 +332,7 @@ namespace n0027d9f0 {
 // Record returned by func_00103eb0; the word at 4 is passed to TASK_MANAGER__create_thread.
 struct Obj103eb0 { u32 field_0; u32 field_4; };
 void Tz__CmGra__PauseThread(u32 a0) asm("_Z22Tz__CmGra__PauseThreadj");
+// Creates the help image object for the camp menu.
 /*TARGET 0027d9f0*/
 void func_0027d9f0(void) asm("_Z13func_0027d9f0v");
 void func_0027d9f0(void) {

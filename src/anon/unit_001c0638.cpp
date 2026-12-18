@@ -714,6 +714,8 @@ void YS::OBJ::detach() {
 namespace n001c1020 {
 u32 func_001c0cd8(u32, u32, u32, u32) asm("_Z13func_001c0cd8jjjj");
 u32 YS__OBJ__attach(u32, u32, u32, u32) asm("_Z15YS__OBJ__attachjjjj");
+// Re-attaches a linked object using its stored attach arguments after checking it is
+// linked.
 u32 func_001c1020(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c1020jjjj");
 u32 func_001c1020(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2, r16, r17;
@@ -796,6 +798,7 @@ Blk64* YS__SELECTOR__SetPauseMode(void) {  // copy_record_block_to_table
 namespace n001c11a8 {
 u32 request_pool_block64(u32, u32, u32, u32) asm("_Z20request_pool_block64jjjj");
 extern u8 D_01d49388 asm("D_01d49388");
+// Takes a block from the request pool and returns a byte of it (probably its kind).
 u32 func_001c11a8(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z13func_001c11a8jjjj");
 u32 func_001c11a8(u32 a0, u32 a1, u32 a2, u32 a3) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r2 = 0u, r14 = 0u, r15 = 0u;
@@ -1134,6 +1137,8 @@ s32 YS__MASSEFFECT__ELEM__unlink_free(u8* p) {
 // 001c18d0 (from src/anon/batch_w36.cpp)
 namespace n001c18d0 {
 struct Fn18 { u8 pad[16]; s32 (*f)(Fn18*); u8 pad2[3]; u8 b23; u32 pad3; u32* f28; u8* f32; };
+// Runs a mass effect step through its callback; on success copies a byte from its data
+// block (chosen by the mode byte) into the effect.
 s32 YS__MASSEFFECT__exec(Fn18* p) asm("YS__MASSEFFECT__exec");
 s32 YS__MASSEFFECT__exec(Fn18* p) {
     if (!p->f(p)) return 0;
@@ -1337,6 +1342,8 @@ extern u32 rand_state asm("rand_state");
 void YS__ACTION_TORNADO__SetDir(u8*) asm("YS__ACTION_TORNADO__SetDir");
 void func_0017f540(u8*, s32, f32, f32) asm("func_0017f540");
 typedef void (*VF1cc8)(u8*, u8*, f32);
+// Tornado step: when there is no tornado target, moves the object by a random amount
+// through its controller.
 void func_001c1cc8(u32, u8* p) asm("func_001c1cc8");
 void func_001c1cc8(u32, u8* p) {
     if (((YsObjU1c0*)p)->tornado_target == 0) {
@@ -1609,6 +1616,8 @@ void* func_001de168b(void*, void*, s32, s32, s32, s32) asm("ryj__PAX__start");
 void to_1e34e0_field28(void*, void*) asm("to_1e34e0_field28");
 void* func_001050d8(u32) asm("func_001050d8");
 void YS__MASSEFFECT__MANAGER__MANAGER(void*, void*, void*, void*, void*) asm("YS__MASSEFFECT__MANAGER__MANAGER");
+// Mass object base constructor: builds the standard object base, sets the mass object
+// vtable and allocates its work data.
 void YS__MASSOBJ__MASSOBJ_base(u8* p, void* a1, void* a2, void* a3, void* t0, void* t1, void* t2) asm("YS__MASSOBJ__MASSOBJ_base");
 void YS__MASSOBJ__MASSOBJ_base(u8* p, void* a1, void* a2, void* a3, void* t0, void* t1, void* t2) {
     YS__STDOBJ__STDOBJ_base(p, a1, 4, D_01d49520, 0.0f);

@@ -223,6 +223,7 @@ u32 dk_obj2d_is_registered(u32) asm("dk_obj2d_is_registered");
 extern u32 pause_fade_sprite asm("pause_fade_sprite");
 extern u32 pause_layout asm("pause_layout");
 extern u32 D_0035f08c asm("D_0035f08c");
+// Starts the pause menu fade in and remembers the callback to run when it ends.
 /*TARGET 00258b38*/
 void Pause::StartFade(void (*cb)()) {
     u32 callback = (u32)cb;
@@ -285,6 +286,8 @@ u32 Pause::isLoopFade() {
 
 // 00258c80 (was src/anon/auto80_199_queue.cpp)
 namespace n00258c80 {
+// Runs the callback stored for the end of the pause fade, once the fade sprite has
+// finished.
 /*TARGET 00258c80*/
 void pause_run_end_fade_callback(void) asm("_Z27pause_run_end_fade_callbackv");
 void pause_run_end_fade_callback(void) {
@@ -589,6 +592,8 @@ s32 entry16_get_bit1(void*) asm("entry16_get_bit1");
 s32 func_00253918(void) asm("func_00253918");
 s32 Tz__CMData__BackRead(void*, s32) asm("Tz__CMData__BackRead");
 void func_00102448(void*, s32) asm("func_00102448");
+// Waits (yielding the task) until a menu data file has finished loading; returns 1 when
+// it is ready.
 /*TARGET 002593b8*/
 s32 Tz__CmComm__DataLoadWait(void* a, void* t) asm("Tz__CmComm__DataLoadWait");
 s32 Tz__CmComm__DataLoadWait(void* a, void* t) {
@@ -871,6 +876,8 @@ E32* func_00241f10() asm("func_00241f10");
 void func_002598b8(u32) asm("func_002598b8");
 void func_0025d7f8(u32) asm("func_0025d7f8");
 
+// Save screen setup: sets the layout units, sequences and confirm messages, then starts
+// the base list screen.
 void func_00259730() asm("func_00259730");
 void func_00259730() {
     Tz__CmSLBase__InitLayUnit(0, 0);
@@ -1242,6 +1249,7 @@ void func_00139620(u32) asm("func_00139620");
 void func_001395f8(u32) asm("func_001395f8");
 void Tz__Select__SetCurrent(void*, s32, s32, s32, s32) asm("Tz__Select__SetCurrent");
 void func_0028af18(void*, s32) asm("func_0028af18");
+// Save/load screen: sets up the slot list entries (one only on certain world map types).
 /*TARGET 00259e90*/
 void Tz__CmSLBase__SetupSlot(void) asm("Tz__CmSLBase__SetupSlot");
 void Tz__CmSLBase__SetupSlot(void) {
@@ -3238,6 +3246,7 @@ void func_002597f0(...) asm("func_002597f0");
 void func_00287da0(...) asm("_ZN2Tz8MenuBase7SetExitEv");
 u32 func_00287cc0(...) asm("func_00287cc0");
 u32 func_0014aba8(...) asm("func_0014aba8");
+// Save menu: when the screen has faded out, closes the menu and starts the map jump.
 /*TARGET 0025ccf0*/
 void cmsave_map_jump_when_faded() asm("_Z26cmsave_map_jump_when_fadedv");
 void cmsave_map_jump_when_faded() {

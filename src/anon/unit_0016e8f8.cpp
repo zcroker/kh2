@@ -557,6 +557,8 @@ s32 YS__OBJENTRY__IsActor(u32) asm("YS__OBJENTRY__IsActor");
 s32 YS__OBJENTRY__AllocFriendPriority(u32) asm("YS__OBJENTRY__AllocFriendPriority");
 s32 YS__OBJENTRY__is_exist_mset(u32) asm("YS__OBJENTRY__is_exist_mset");
 static inline s32 FlagOff0016(u32 a) { return !(((YsObjEntry*)a)->flags & 1); }
+// Returns a bit mask of the cache buffers that an object entry's files will use (model,
+// motions and extras).
 u32 YS__OBJENTRY__GetCacheBuffStatus(u32, u32, u32, u32) asm("_Z32YS__OBJENTRY__GetCacheBuffStatusjjjj");
 u32 YS__OBJENTRY__GetCacheBuffStatus(u32 a0, u32 a1, u32, u32)
 {
@@ -621,6 +623,8 @@ void func_003058a0(s32) asm("func_003058a0");
 void YS__CACHE_BUFF__flush_all(void) asm("YS__CACHE_BUFF__flush_all");
 void worker_wait_all(void) asm("worker_wait_all");
 extern volatile u8 D_0034dcac asm("D_0034dcac");
+// Cache buffer worker thread: loops forever, flushing all cache buffers whenever a flush
+// is requested.
 void YS__CACHE_BUFF__thread(void) asm("YS__CACHE_BUFF__thread");
 void YS__CACHE_BUFF__thread(void) {
     for (;;) {

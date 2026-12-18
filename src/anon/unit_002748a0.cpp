@@ -1093,6 +1093,7 @@ void Tz__Jiminy__FadeOutMainFrame(void) {
 
 // 00275cb8 (was src/anon/auto80_199_queue.cpp)
 namespace n00275cb8 {
+// Hides the parts of the Journal main frame that are still on screen.
 /*TARGET 00275cb8*/
 void Tz__Jiminy__LeaveMainFrame() asm("_Z26Tz__Jiminy__LeaveMainFramev");
 void Tz__Jiminy__LeaveMainFrame() {
@@ -1117,6 +1118,7 @@ extern u32 jiminy_item_seq asm("jiminy_item_seq");
 extern u32 jiminy_item_image asm("jiminy_item_image");
 extern u32 jiminy_layout asm("jiminy_layout");
 void func_0028d980(u8*, s32, u32, u32, u32, s32, s32, s32, s32) asm("func_0028d980");
+// Creates the left and right parts of the Journal main frame if they are not on screen.
 /*TARGET 00275d10*/
 void Tz__Jiminy__SetupMainFrameLR(void) asm("Tz__Jiminy__SetupMainFrameLR");
 void Tz__Jiminy__SetupMainFrameLR(void)
@@ -1423,6 +1425,7 @@ namespace n002763c8 {
 u32 dk_obj2d_is_registered(...) asm("dk_obj2d_is_registered");
 u32 Tz__MenuObj__DestroyObj(...) asm("Tz__MenuObj__DestroyObj");
 u32 func_00287dc0(...) asm("func_00287dc0");
+// Destroys the Journal's main menu object if it is still on screen.
 /*TARGET 002763c8*/
 u32 jiminy_destroy_menu_obj(u32 a0) asm("_Z23jiminy_destroy_menu_objj");
 u32 jiminy_destroy_menu_obj(u32 a0) {

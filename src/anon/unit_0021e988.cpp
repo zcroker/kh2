@@ -312,6 +312,8 @@ struct W1765Hd { u8* base; };
 struct W1765S3 { W1765Hd* a; u8* b; u8 pad8[8]; u8 p10[2]; u16 f12; u8 p14[4]; s32 f18; s16 f1c; u8 p1e[6]; s32 f24; u8 f28; };
 extern s32 ppp_model_packet_last asm("ppp_model_packet_last");
 s32 func_0021d048(u8*, void*, s32) asm("func_0021d048");
+// Particle model part setup: adds the part's model packet to the packet chain with its
+// draw flags.
 /*TARGET 0021f060*/
 void func_0021f060(W1765S3* p) asm("func_0021f060");
 void func_0021f060(W1765S3* p) {
@@ -893,6 +895,7 @@ void KeLnsFls_Init(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a
 
 // 00220088 (was src/anon/tiny_auto80_queue.cpp)
 namespace n00220088 {
+// Sets a flag on every node of a list (plus flag 8) and clears their counters.
 /*TARGET 00220088*/
 void list_set_flag_clear(u8* flagNodeOwner, u32 a1) asm("_Z19list_set_flag_clearPhj");
 void list_set_flag_clear(u8* flagNodeOwner, u32 a1) {  // list_set_flag_clear
