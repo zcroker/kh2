@@ -1,3 +1,17 @@
+/*
+ * System overview: the engine camera and projection.
+ * What it does in the game: the 3D camera everything is drawn through: position, look-at point,
+ * roll, field of view, the projection matrix, and the single-view and multi-view camera sets.
+ * Main classes: kn::Camera and kn::Projection.
+ * Key functions: Camera (ctor), setPosition/setReference/setUpVector/setRoll, lookAtRoll/
+ * lookAt, pan, rotateAroundReference, calcViewMatrix, getEyeFromMatrix; Projection::calcMatrix,
+ * getFOV, getScreenZ, getViewClipGsMatrix; getCamera/getProjection, setCameraNumber/
+ * setCameraMulti/getCameraMode, save/restoreCameraState.
+ * Globals: the camera/projection tables (two sets, single and multi view, plus a saved copy)
+ * and the Camera vtable at 0x33cc50.
+ * Connections: the game cameras (dk::TargetCamera, dk::ObjCamera, the player camera
+ * gb::PLAYER_CAMERA, worldmap::CameraManager) set it; dk::ViewFrustum culls against it.
+ */
 #include "../../common/types.h"
 #include "camera.hpp"
 #include "projection.hpp"

@@ -1,3 +1,17 @@
+/*
+ * System overview: magic spells (Fire, Blizzard, Thunder, Cure, Magnet, Reflect).
+ * What it does in the game: loads the scripts and effects of the equipped spells, casts them,
+ * tracks the spells being cast, MP costs and the MP-drive (MP charge) flags.
+ * Main class: YS::MAGIC. Six magic slots (scripts and PAX effects loaded from the magic table)
+ * and a list of magics being cast.
+ * Key functions: SysInit/Init/Reset/ClearAll, Read (load the slot data), Cast/Start/shot,
+ * Delete/Finalizer, GetTable/GetCommand, IsFriendCasting, MpDriveEnable/MpDriveDisable/
+ * GetMpDriveStatus, CanAddCost/magic_set_cost.
+ * Globals: the MAGIC object, built by magic_static_init at the end of the file.
+ * Connections: YS::PLAYER (player.cpp) calls Cast; spell behaviour runs on the YS::VM script
+ * machine; costs share the area cost pool of YS::AREADATA (areadata.cpp); YS::COMMAND supplies
+ * the menu commands; YS::MOTION plays the cast animations.
+ */
 #include "magic.hpp"
 #include "obj_obj.h"
 

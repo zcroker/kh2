@@ -1,3 +1,17 @@
+/*
+ * System overview: non-player characters (townspeople and other talkable characters).
+ * What it does in the game: NPCs that walk their routine routes ("routine actions"), turn to face
+ * Sora, react when he talks to them, step aside to give way, and stay inside their zones.
+ * Main class: YS::NPC (derived from YS::STDOBJ/YS::OBJ) and its nested RTN_ACTION (routine action).
+ * Key functions: NPC (ctor), _OVR_initialize, before_check/before_talk/after_talk/after_check
+ * (talk sequence), talk_eye (look at the speaker), get_rtn_action/end_rtn_action/check_run_action
+ * (routine actions), check_in_zone, check_friendship, npc_start_give_way/npc_check_give_way,
+ * npc_face_point/npc_face_target_pos.
+ * Globals: the file's static object (static_init/static_init_destruct at the end of the file).
+ * Connections: YS::COLLISION and YS::ZONE for movement limits, YS::MOTION for animations,
+ * YS::LOOKAT for head turns, YS::FADE for the turn fade, YS::STATUS for the battle state;
+ * npc_start_friend_rtn_action ties NPC routines to party friends.
+ */
 // YS::NPC (0x18aac0-0x18c8b8): constructor pair, update, routine actions, static init.
 // Flags -g -fno-strict-aliasing (from the _gnsa old copy 0x18c258).
 #include "../../common/types.h"

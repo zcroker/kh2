@@ -1,3 +1,15 @@
+/*
+ * System overview: damage records (one per hit).
+ * What it does in the game: describes a single hit: who hit whom, from which direction, with
+ * which attack, whether it is a finisher, counts toward a combo, causes knockback ("blow") or
+ * flinch ("hitback"), or kills a boss.
+ * Main class: YS::DAMAGE, allocated from a static pool of four.
+ * Key functions: Alloc/Free (damage_pool_alloc), set/set_dir, get_blow/get_hitback,
+ * GetReactionType, is_finish, is_normal, is_count_combo, is_player_attack, is_killboss.
+ * Globals: the four-entry pool, built by the static initialiser at the end of the file.
+ * Connections: filled by attacks of YS::OBJ/BTLOBJ objects and read by the damage handlers of
+ * YS::PARTY (party.cpp) and enemies; attack parameters come from YS::SHEET.
+ */
 #include "damage.hpp"
 
 // YS::DAMAGE (0x18c8b8-0x18d050): one hit's damage record (direction, attacker, target, attack

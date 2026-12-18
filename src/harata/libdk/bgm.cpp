@@ -1,3 +1,17 @@
+/*
+ * System overview: background music.
+ * What it does in the game: picks and plays the music of each area, with two slots (field music
+ * and battle music) that crossfade when a battle starts or ends; also the game over and
+ * continue music and loading the music wave data.
+ * Main class: dk::BGM.
+ * Key functions: init, areaRead/areaInit/areaStart (per area), checkFieldBgm, typeChange/
+ * typeHold (switch field/battle), fadeToField/fadeOutPending, fieldExit, GameOver, Continue,
+ * transferWaveFile, the bgm_slot_* helpers (id, volume, current slot).
+ * Globals: the two music slots (built by bgm_static_init) and the battle-mode watcher task.
+ * Connections: the watcher follows the battle mode of YS::STATUS (yasui/libys/status.cpp);
+ * loads through YS::FILE/YS::CACHE; dk::BGSE plays the area's ambient sound; AREA
+ * (src/common/area.cpp) calls it on map jumps.
+ */
 // dk::BGM (0x136a98-0x1374c8): the two background music slots (field music and battle music) and
 // the battle-mode watcher task that crossfades between them. The file was built with
 // -fno-strength-reduce: its two 2-element loops (the slot flag clear in 0x136fd0 and the slot

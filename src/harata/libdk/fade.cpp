@@ -1,3 +1,15 @@
+/*
+ * System overview: screen fades.
+ * What it does in the game: fade to/from black or white between areas and in events, the 3D
+ * fade, and the widescreen (letterbox) masks used in cutscenes.
+ * Main class: dk::Fade (seven global Fade rectangles at 0x3493a0, 0x110 bytes each).
+ * Key functions: Fade (ctor), fadeIn/fadeOut/fadeSetup, update, createFadeTask/
+ * createFieldFadeTask, allFadeEnable/allFadeDisable, getAllFade/get3DFade/
+ * getWideMaskBeforeFade, initWide.
+ * Globals: the Fade objects and the pause flag, defined at the end of the file.
+ * Connections: used by AREA (src/common/area.cpp) on map jumps, by event commands
+ * (sasa/event_layout.cpp) and by YS::FADE in the yasui object code.
+ */
 // dk::Fade (0x14a918-0x14b150): screen fades (7 global Fade rectangles at 0x3493a0, 0x110 bytes each).
 // Linked unit from the C2 copy of the ctor (0x14a918) to the static initialiser 0x14aed0 and its
 // _GLOBAL__I_/_GLOBAL__D_ stubs; the objects and the pause flag are defined at the end of the file.

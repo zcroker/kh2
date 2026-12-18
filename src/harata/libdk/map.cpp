@@ -1,3 +1,16 @@
+/*
+ * System overview: the level map (first part of the file).
+ * What it does in the game: loads and unloads the map model of an area, shows and hides map
+ * groups (parts of the level that appear or disappear), map animation speed and the colour/fog
+ * tint.
+ * Main class: dk::Map.
+ * Key functions: create/destroy, getModelObj, getPax/isPaxExist (the map's particle effects),
+ * setVisibleGroup/setHideGroup, setAnimationSpeedRatio, setColor.
+ * Connections: dk::MapFile holds the loaded file; dk::Octree for map drawing and collision;
+ * dk::BgObj (bgobj.cpp) and dk::Sky for background objects; kn::VU1Draw / kn::ModelObj (naka
+ * engine) draw it. The rest of the file (effects, the PAX itself and the static init) is
+ * map_effect.cpp.
+ */
 #include "map.hpp"
 #include "mapfile.hpp"
 

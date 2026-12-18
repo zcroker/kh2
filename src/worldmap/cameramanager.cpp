@@ -1,3 +1,13 @@
+/*
+ * System overview: world map camera manager.
+ * What it does in the game: keeps the list of cameras used on the world map screen (where the
+ * player picks a world for the Gummi Ship) and updates them each frame.
+ * Main class: worldmap::CameraManager.
+ * Key functions: ctor/initialize, append/remove/removeAll, update, get.
+ * Globals: the manager object (static_init at the end of the file).
+ * Connections: probably drives kn::Camera (naka/libkn/camera.cpp); the world map type is chosen
+ * by Tz::CampMenu (src/anon/unit_002530c8.cpp).
+ */
 // worldmap::CameraManager (0x2c6120-0x2c6420). Linked unit.
 #include "cameramanager.hpp"
 

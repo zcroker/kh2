@@ -1,3 +1,15 @@
+/*
+ * System overview: the lock-on camera.
+ * What it does in the game: when Sora locks on to an enemy, the camera keeps both Sora and the
+ * target on screen: it eases the eye toward the player, stays above the target, avoids walls,
+ * and can be turned with the pad.
+ * Main class: dk::TargetCamera (built on dk::ObjCamera, the camera collision code).
+ * Key functions: create/destroy, change (switch target), control/targetcamera_pad_control,
+ * updateTargetCamera, getTargetPos/lerpTargetPos, checkEyeCollision/updateCollision,
+ * checkVisibleObject, the saved-yaw helpers.
+ * Connections: reads the target from YS::TARGET (yasui), writes kn::Camera/kn::Projection
+ * (naka/libkn/camera.cpp); dk::Obj2D for on-screen checks.
+ */
 #include "../../common/types.h"
 #include "../../yasui/libys/target.hpp"
 #include "objcamera.hpp"

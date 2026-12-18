@@ -1,3 +1,17 @@
+/*
+ * System overview: the camp menu (the pause menu in the field).
+ * What it does in the game: starting and leaving the pause menu and its pages (the top menu,
+ * party, Jiminy's Journal), the world map type, help graphics, and background loading of the
+ * menu data files.
+ * Main classes: Tz::CampMenu (menu entry points), Tz::CMData (menu data loading), Tz::CmTop
+ * (top page), Tz::CmSLBase (selector base).
+ * Key functions: CampMenu::Start/StartBasic/StartParty/StartJiminy/StartSelector/
+ * RestartSelector/StartHelpGra/Exit/InitPriority, Get/SetWorldMapType, Get/SetJmStartMenu;
+ * CMData::Init/Exit/BackRead/isBackRead/ReadCallback/FreeDataIdx.
+ * Connections: opened from YS::PLAYER (savemenu, menu_in) and blocked by YS::MISSION,
+ * YS::STATUS (IsDisableCampMenu) and YS::PROGRESS (CanOpenCampMenu); files through YS::FILE;
+ * Tz::MenuCursor/Tz::MenuSound/Tz::MenuBase for the shared menu parts.
+ */
 // Linked unit 0x002530c8-0x00253ba8 (one namespace per old matched source; class methods in their own namespace).
 #include "../common/types.h"
 #include <stdarg.h>

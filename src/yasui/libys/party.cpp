@@ -1,3 +1,18 @@
+/*
+ * System overview: the shared base of every party member (Sora, Donald, Goofy and guest allies).
+ * What it does in the game: HP/MP changes, taking hits and being knocked back, combos, weapon
+ * display (drawing and hiding the Keyblade or staff), using items, MP-drive (MP charge), party
+ * voices and the "star" (invincible) state.
+ * Main class: YS::PARTY, derived from YS::BTLOBJ (battle object) and YS::OBJ. YS::PLAYER (player.cpp)
+ * and YS::FRIEND (friend.cpp) derive from it. PARTY vtable overrides (_OVR_exec_damage, _OVR_add_hp,
+ * _OVR_attack, _OVR_fall, _OVR_leave, _OVR_menu_in/_menu_out, _OVR_voice, ...) are the per-frame
+ * and event hooks.
+ * Key functions: PARTY (ctor), set_weapon/ChangeWeapon/appear_weapon/leave_weapon, add_combo/
+ * reset_combo/get_combo_num, exec_item, exec_mpdrive, hitback/blow_recov, GetByPart.
+ * Globals: the PARTY vtable at 0x34e8b0; the party parameter blocks are read through YS::SHEET.
+ * Connections: YS::MOTION for animations, dk::GAUGE for the HP/MP gauges, YS::VOICE for voice
+ * clips, YS::WEAPON and YS::ATTACK for weapon models and attack data, YS::TARGET for targeting.
+ */
 #include "../../common/types.h"
 #include "party_obj.h"
 

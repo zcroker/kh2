@@ -1,3 +1,17 @@
+/*
+ * System overview: background objects of the map (moving or animated scenery).
+ * What it does in the game: the parts of a level that are models but not characters, such as
+ * doors, platforms, machinery and the sky: their animation, colour, visibility and drawing.
+ * Main classes: dk::BgObj (one background object) and dk::Sky.
+ * Key functions: ctor/dtor, update/updateAnimation/initMotionTime, calcMatrix/move, setColor,
+ * setBoundingBox/calcMotionBoundingBox, show/hide/showGroup/hideGroup/showNth/hideNth/getNth,
+ * stop/stopGroup, draw/drawList, startTask, reapStopped (the destroy list).
+ * Globals: the object lists (all objects, the draw list, the destroy list).
+ * Connections: part of dk::Map (map.cpp): models come from dk::MapFile and are kn::ModelObj
+ * (naka engine); dk::Octree and dk::Aabbox for culling and collision boxes. Scripts and
+ * events show/hide groups (see sasa/event_layout.cpp). The file goes on in
+ * src/anon/unit_001611a8.cpp.
+ */
 // dk::BgObj (0x15f7f0-0x1610c0; the file goes on in unit_001611a8.cpp): the map's background objects. A small derived class (ctor
 // C2/C1 0x15f7f0/0x15f8d8, empty draw 0x15f9c0) and dk::BgObj itself: ctor C2/C1, dtor D2/D1/D0,
 // motion, bounding box, colour, the exec/draw/destroy tasks, the object lists (all objects,

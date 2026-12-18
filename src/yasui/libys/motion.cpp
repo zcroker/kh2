@@ -1,3 +1,18 @@
+/*
+ * System overview: animation playback for game objects (first part of the file).
+ * What it does in the game: plays, blends and queues the animations (motions) of characters and
+ * objects, fires the effects and sounds attached to animation frames, and keeps the object's
+ * bounding box and root movement in step with the animation.
+ * Main class: YS::MOTION (one per animated object), with YS::MOTIONSET (the loaded motion set) and
+ * YS::ANMATR (animation trigger data, "anmatr").
+ * Key functions: start/start_by_id/start_num/start_blend/change (start a motion), push_queue/
+ * clear_queue (request queue), exec/calc/add_time (per-frame update), set_hook/hook/clear_hook
+ * (callbacks), sync/unsync (follow another object's motion), Capture (motion capture), IK adjust.
+ * Globals: .data at 0x34ec60 and small .rodata tables (0x36c5b0, 0x36c5e0).
+ * Connections: drives kn::ModelObj/kn::Motion (naka engine models) and kn::IKAdjust; used by
+ * YS::PLAYER, YS::PARTY, YS::NPC and most other OBJ types; YS::LOOKAT turns heads toward targets.
+ * The rest of the file is src/anon/unit_00180408.cpp.
+ */
 #include "../../common/types.h"
 #include "motion_obj.h"
 #include "party_obj.h"

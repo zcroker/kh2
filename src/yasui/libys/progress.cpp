@@ -1,3 +1,18 @@
+/*
+ * System overview: story progress flags.
+ * What it does in the game: remembers how far the story has gone in each world (which events
+ * are done) and answers "can the player do X yet" questions: open the pause menu, battle, use
+ * Drive, control commands, use Reaction Commands, the Pooh and "lm" (probably Atlantica) checks, and
+ * whether the game is in the second visit of a world.
+ * Main class: YS::PROGRESS (and YS::TEST_PROGRESS for debug set-up).
+ * Key functions: Read (load 00progress.bin: per-world flag scripts and the progress tables),
+ * SetFlag/CheckFlag/CheckAndSet/progress_clear_flag, progress_set_flags_for_id, IsSecond,
+ * IsChapterSora, CanOpenCampMenu, CanBattle, CanDrive, CanCommandControl, CanRc, CheckPooh, CheckLM.
+ * Globals: .data at 0x34ec68; the flags themselves are probably part of the save block
+ * (SAVERAM, src/common/saveram.cpp).
+ * Connections: the flag scripts set YS::WORLDPOINT (world map points), YS::WORLDFLAG and
+ * YS::MENUFLAG; read through YS::DATABUFF.
+ */
 #include "../../common/types.h"
 
 // YS::PROGRESS (0x180f28-0x181ad0): the story progress flags. Loading 00progress.bin (the per-world

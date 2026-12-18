@@ -1,3 +1,16 @@
+/*
+ * System overview: movement paths (splines objects follow).
+ * What it does in the game: curved routes that objects follow, such as moving enemies, rides and
+ * minigame objects: stepping along the route, curve position and direction, nearest point,
+ * reversing, and slopes.
+ * Main class: Ti::Path (path objects in a global list).
+ * Key functions: Create/CreateActivePath, ctor/dtor/delete_all, check_data, hermite_pos/
+ * calc_curve_pos/calc_curve_speed (spline evaluation), get_next_pos/get_next_movement/get_dir,
+ * find_nearest_on_curve/search_near_point, reverse_way, reset_current/reset_active_path.
+ * Globals: the path list (static_init at the end of the file).
+ * Connections: path data comes from YS::UNIT_DATA_PATH (area unit data); moves YS::OBJ objects;
+ * used by the Ti minigames (minigame_base.cpp) and by several other object units.
+ */
 // Ti::Path (0x2cb538-0x2ce958): path objects in a global list, their ctor pair, point access,
 // spline evaluation, slope set-up and the static init of the list.
 #include "../common/types.h"

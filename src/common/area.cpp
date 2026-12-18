@@ -1,3 +1,17 @@
+/*
+ * System overview: areas and map jumps (moving between rooms and worlds).
+ * What it does in the game: keeps the current world, area and entrance, and runs the "map jump"
+ * when Sora walks through an exit: fade out, unload, load the new area, fade in.
+ * Main class: AREA (world/area/entrance plus the layout, event and battle id triple).
+ * Key functions: set/setCurrent, start/area_start_by_entrance, MapJump/MapJumpTask/mainThread
+ * (the jump task and thread), IsMapJumpExec/ClearMapJumpExec, Exit, Alloc/Free/CreateAllocator/
+ * GetAllocator/DestroyAllocator (the area heap), is_same_area, get_area_name, area_is_skip_area.
+ * Globals: the current and next AREA objects (built by the static initialiser).
+ * Connections: dk::Fade, dk::JumpEffect and dk::Monochrome for the transition, dk::BGM and
+ * dk::BGSE for music and ambient sound, sa::EVENT for events at the entrance, YS::TREASURE
+ * and YS::RECOV. The per-area data is loaded by YS::AREADATA (yasui/libys/areadata.cpp);
+ * world names come from WORLD (world.cpp).
+ */
 #include "./types.h"
 
 // AREA (0x104910-0x105550): the current world/area/entrance, the map jump task and thread,

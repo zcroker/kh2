@@ -1,3 +1,14 @@
+/*
+ * System overview: script "trap" functions for party friend and object AI.
+ * What it does in the game: small native functions that the ally and object AI scripts call
+ * ("traps"): friend action parameters, warp points, following enemies, leaving, ability checks,
+ * and world-specific allies (Stitch's shots and effects, Genie's form change, Chicken Little).
+ * Main entries: kn::trap_* functions taking a BD_VALUE argument (trap_friend_*, trap_obj_*,
+ * trap_btlobj_*, trap_stitch_*, trap_genie_change_form, trap_attack_is_finish, trap_empty_func).
+ * Globals: the trap table in .data at 0x363a40 and the result vector in .bss at 0x1e2c0c0.
+ * Connections: called by the kn::Friend AI script machine (naka party AI); acts on YS::OBJ,
+ * YS::BTLOBJ and YS::MOTION objects (yasui) and kn::EffectObserver for effects.
+ */
 #include "../../common/types.h"
 #include "../../yasui/libys/friend_obj.h"
 

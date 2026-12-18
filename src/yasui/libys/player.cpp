@@ -1,3 +1,20 @@
+/*
+ * System overview: the player character (Sora) in the field and in battle.
+ * What it does in the game: turns pad input into Sora's movement, runs his attacks, magic casts,
+ * reaction commands and movement abilities (dodge roll, glide, air slide,
+ * the "lkdash" dash), Drive gauge gain, auto-revive (reraise) and opening the save menu.
+ * Main class: YS::PLAYER, derived from YS::PARTY (party.cpp) and so from BTLOBJ/OBJ. Its vtable
+ * overrides (_OVR_exec, _OVR_pre_exec/_post_exec, _OVR_attack, _OVR_add_hp, _OVR__dead,
+ * _OVR_make_movement, _OVR_menu_in, ...) are the per-frame hooks the object system calls.
+ * Key functions: PLAYER (ctor), FieldInit/AreaInit (per-area set-up), PadToMovement,
+ * exec_reaction_command, cast_magic/lockon_magic, add_drive, ability_* (one per movement ability).
+ * Globals: the player resource object in .bss at 0x1c5f530 (static initialiser at the end of the file)
+ * and the PLAYER vtable at 0x34e950.
+ * Connections: calls YS::MAGIC (magic.cpp) to cast spells, YS::MISSION (mission.cpp) to score
+ * attacks, YS::INDICATION and YS::COMMAND for the command menu and lock-on display, YS::MOTION
+ * (motion.cpp) for animations, dk::ObjCamera for the player camera, and Tz::CampMenu (the pause
+ * menu) when the menu is opened. Minigame player classes (Ti::MG*Player) are probably built on it.
+ */
 #include "../../common/types.h"
 #include "motion_obj.h"
 #include "party_obj.h"

@@ -1,3 +1,18 @@
+/*
+ * System overview: missions (scored or timed objectives inside a battle or event).
+ * What it does in the game: starting and ending a mission, success and failure (Complete/Failed,
+ * game over), the mission score (attacks, steps), boss-defeat signals, the help and information
+ * messages, the countdown warning sound, and Colosseum checks.
+ * Main class: YS::MISSION (the current mission) and YS::MISSION_TABLE (one row per mission).
+ * Key functions: Start/End/Exit/Return/Quit, Complete/complete, Failed, DeadBoss, EndSignal,
+ * score_on_attack/score_on_exec/score_add_steps, ShowHelp/ShowInformation, Activate/Activate2d,
+ * GetCurrent/GetCurrentId, IsExec, IsNoExp, allows_control, MISSION_TABLE::is_colosseum.
+ * Globals: the mission object, built by the static initialiser at the end of the file.
+ * Connections: YS::PLAYER reports attacks here; uses YS::SIGNAL for event signals, dk::Timer and
+ * dk::INFORMATION for on-screen timers and messages, YS::GAMEOVER on failure, Tz::CampMenu to
+ * block the pause menu, YS::SELECTOR for choices. Only the accessor part (0x1bb270-0x1bc188) is in
+ * this file; the rest of the original file is not linked yet.
+ */
 #include "../../common/types.h"
 #include "party_obj.h"
 #include "mission_obj.h"

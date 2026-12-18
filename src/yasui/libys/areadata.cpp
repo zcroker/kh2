@@ -1,3 +1,16 @@
+/*
+ * System overview: the per-area data file (ard/<area>.ard).
+ * What it does in the game: when Sora enters an area, loads its .ard file and runs its set-up code:
+ * which enemies, treasure and event objects appear, which events can start, and the area's
+ * "cost" budget (how many enemies/magic effects can be active at once).
+ * Main class: YS::AREADATA, with the nested SETINDEX (the set-up code parser) and CODE records.
+ * Key functions: Init/InitSet/Destroy, GetUnitData (spawn data), GetEventData, SETINDEX::parse/
+ * parse_code/signal_hook (the event code dispatcher), AddCost/CanAddCost/GetCostRatio/GetCostRest.
+ * Globals: .data at 0x34ecc0, .bss at 0x1c60530 (the current area id starts as all -1).
+ * Connections: reads files through YS::FILE and YS::CACHE; spawns objects through YS::UNIT;
+ * YS::HISTORY and YS::RECOV for once-only events and recovery points; YS::MAGIC (magic.cpp) uses
+ * the cost pool. AREA (src/common/area.cpp) decides which area is current.
+ */
 #include "../../common/types.h"
 #include <stdarg.h>
 #include "areadata.h"

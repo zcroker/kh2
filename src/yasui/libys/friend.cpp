@@ -1,3 +1,18 @@
+/*
+ * System overview: party friends (Donald, Goofy and the guest allies of each world).
+ * What it does in the game: spawning the two allies next to Sora, their per-frame battle AI hooks,
+ * auto-heal, being stunned and recovering, Limit and summon checks, and leaving the party.
+ * Main class: YS::FRIEND, derived from YS::PARTY (party.cpp). Two friend slots exist
+ * (FRIEND::Get/GetByPart/GetEntryId pick one).
+ * Key functions: FRIEND (ctor), Init, Appear/AppearNearPlayer, AutoHeal, exec_stun/stun_recov,
+ * can_limit, can_sacrifice/can_summon_sacrifice (used by Limits and summons), GetMenuEntryId
+ * (the ally's command menu entry), _OVR_exec_damage/_OVR__dead/_OVR_force_destroy.
+ * Globals: .bss at 0x1c60520, the FRIEND vtable at 0x34ebc8 and the follow angle (20 degrees)
+ * set by the static initialiser.
+ * Connections: the friend AI itself lives in naka's kn::Friend (0x10b978-0x11b3f8) and the kn trap
+ * functions (trapfunctions.cpp); YS::SACRIFICE and YS::SUMMON for Limits and summons,
+ * YS::CHANGEIN for party swaps, dk::GAUGE for the ally HP gauges.
+ */
 #include "../../common/types.h"
 #include "friend_obj.h"
 

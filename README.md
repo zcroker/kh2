@@ -31,7 +31,7 @@ It builds the current executable:
 |---|---|
 | Functions that compile to the original bytes | **11,509 / 11,509 (100%)** |
 | Game code built from C/C++ source | **97.5%** |
-| Game code still kept as hand-copied assembly (`.s` files) | 2.5% (120 files) |
+| Game code still kept as hand-copied assembly (`.s` files) | 2.5% (119 files) |
 | Game data (tables, strings, constants) | taken from your own copy at build time (not in this repository) |
 | Functions with a real name | about 11,300 of 11,500 (about 95%) |
 
@@ -85,6 +85,7 @@ the game's real structs and classes, merging classes that have more than one vie
 * `notes/function_names.tsv` records where each name comes from and how sure it is.
 * `notes/e3/` holds name mappings from the E3 2014 PS3 debug build. They were used as evidence,
   checked against the code.
+* `notes/SYSTEMS.md` lists the main game systems and the source file of each.
 
 **4. Optional: a PC port.** Without a port, the rebuilt game runs only on a PS2 or a PS2 emulator.
 A port is a separate, later project. It needs steps 1 to 3 first, and it will still need your own

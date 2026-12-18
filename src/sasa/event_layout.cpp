@@ -1,3 +1,17 @@
+/*
+ * System overview: event (cutscene and script) commands for screen effects.
+ * What it does in the game: commands that cutscenes and scripted scenes run: show a 2D layout,
+ * light changes, fog and black fog, screen shake, pad vibration, blur, glow, focus, fades,
+ * hiding field objects, turning the sky off, pausing objects and mission effects; also the
+ * treasure sequence command.
+ * Main class: sa::EVENT (the event command set; set_bin_* reads one command record).
+ * Key functions: layout_read_set/getLayoutFileName, callTag/set_bin_tag, set_bin_light/light_ctrl,
+ * set_bin_fog/set_bin_black_fog/blackFogTask, set_bin_shake/shakeTask, set_bin_vib_data/vibTask,
+ * set_bin_seq_blur/glow/focus/fade, set_bin_hide_fobj, set_bin_sky_off, set_bin_seq_obj_pause,
+ * set_bin_seq_treasure, set_bin_seq_mission_effect.
+ * Connections: dk::Fade, dk::Blur, dk::Glow, dk::Shake, dk::MapColor and dk::Map (harata) do
+ * the work; YI::VIBRATION for the pad; YS::TREASURE, YS::STATUS and YS::OBJ for game state.
+ */
 // sa::EVENT layout, tag, treasure, light and screen commands. Linked unit 0x22c4b8-0x22cf18.
 #include "../common/types.h"
 #include "event_layout.hpp"

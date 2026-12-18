@@ -1,3 +1,14 @@
+/*
+ * System overview: the list of worlds.
+ * What it does in the game: maps world numbers to their two-letter codes (for example "tt" for
+ * Twilight Town, "hb" for Hollow Bastion) and names, and links the Gummi Ship stages to the
+ * world map.
+ * Main functions: WORLD::GetName, GetIdFromCode, WORLDMAP__gumiToWorldMap,
+ * WORLDMAP__getGumiStageEntrance, field_jump_to_world_map.
+ * Globals: the world id table.
+ * Connections: used by AREA (area.cpp) and by file name building in the area loaders; the Gummi
+ * code (gumimenu.cpp, gumibattle.cpp) and the world map use the Gummi helpers.
+ */
 #include "./types.h"
 
 // WORLD (0x105ee8-0x1060b8): the world id table (two-letter world names) and the area

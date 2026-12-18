@@ -1,3 +1,17 @@
+/*
+ * System overview: the player's battle state.
+ * What it does in the game: decides whether Sora is in field mode, battle mode or a boss fight
+ * (this switches the music, and probably the HUD), whether the pause menu or zones are
+ * disabled, the radar on/off state, lock-on range and ratio, and the prize (drop) drain rules.
+ * Main class: YS::STATUS (one global object).
+ * Key functions: Init/Reset/ResetMode, update_battle_mode/CheckBattleMode/IsBattleMode/GetMode,
+ * CheckEnemy, StopStart/StopEnd, CageOn, IsDisableCampMenu, IsDisableZone, is_radar_off,
+ * SetLockOnRatio/GetLockOnRatio, SetLockOutRange/GetLockOutRange, SetPrizeRatio, IsPrizeDrain.
+ * Globals: the STATUS object, built by the static initialiser at the end of the file.
+ * Connections: YS::ENEMY to count nearby enemies, YS::MAGIC and YS::WEAPON for state checks;
+ * the battle mode it computes is read by dk::BGM (harata/libdk/bgm.cpp, field/battle music),
+ * YS::NPC and YS::MISSION, and probably by the HUD.
+ */
 #include "status.hpp"
 #include "obj_obj.h"
 

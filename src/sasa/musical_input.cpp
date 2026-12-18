@@ -1,3 +1,16 @@
+/*
+ * System overview: the Atlantica musical minigame, note input and scoring.
+ * What it does in the game: in the Atlantica songs, the player presses buttons in time with the
+ * circles; this file draws the circles, judges each press as Excellent, Good or Bad, adds the
+ * score, fills the gauge and shows the four-part score display and the singers' faces.
+ * Main classes: sa::MUSICAL_INPUT, sa::CIRCLE_MASK_INPUT, sa::MUSICAL_COMBO.
+ * Key functions: create/close/update, createCircle/createCircleSize, ExcellentScore/
+ * GoodScore/BadScore and their *Print display functions, scorePrint, updateGauge,
+ * initFace/setFace, printTask.
+ * Globals: vtables at 0x35e238 and 0x35e280.
+ * Connections: sa::MUSICAL score data (musical_score.cpp), combos (musical_combo.cpp); drawn with
+ * dk::Sprite/dk::Sprite3D/dk::Rect/dk::GAUGE (harata 2D code).
+ */
 // sa::MUSICAL_INPUT: note input, judgement and the 4-part score display of the musical (Atlantica)
 // minigame (vtables 0x35e238, 0x35e280). Linked unit 0x229e58-0x22b558; the note task at 0x22b108
 // ends the file.

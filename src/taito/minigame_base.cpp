@@ -1,3 +1,17 @@
+/*
+ * System overview: the minigame framework.
+ * What it does in the game: the shared base of the minigames, such as the 100 Acre Wood games
+ * (Ti::MGHachimitsu, Ti::MGJump, Ti::MGOarashi, probably the honey, Pooh jump and blustery
+ * games): creating the game task, readiness, stopping, view culling of game objects and prizes,
+ * and data file paths.
+ * Main class: Ti::MiniGame (current game pointer at 0x361f60, vtable 0x361f70).
+ * Key functions: create_task/task_proc_view_info/task_last/_finalizer, be_ready, exec, stop,
+ * type, make_data_path, _prepare_zone, is_visible/bbox_is_visible/obj_is_visible/prize_is_visible,
+ * check_obj_collision_ok, is_enable_unit.
+ * Connections: game objects are Ti::MGObj; kn::getCamera/kn::getProjection and
+ * dk::ViewFrustum for culling; Ti::IntervalVoice for voice lines; Ti::Path (path.cpp) for routes.
+ * The constructor pair is in minigame_ctor.cpp.
+ */
 // Ti::MiniGame: the minigame base (current game in 0x361f60, vtable 0x361f70). Linked unit
 // 0x2cea28-0x2cf268; the constructor pair in front (0x2ce958) is in minigame_ctor.cpp (other flags).
 #include "../common/types.h"

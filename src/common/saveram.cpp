@@ -1,3 +1,16 @@
+/*
+ * System overview: the save data block.
+ * What it does in the game: everything that goes into a save file (0x10fc0 bytes): it is
+ * cleared and built again for a new game, holds the difficulty (game level) and the
+ * "game complete" flag.
+ * Main class: SAVERAM (the save block in .data at 0x32bb30).
+ * Key functions: Init (clear and rebuild the block), getSaveRam, GetGameLevel/SetGameLevel,
+ * isGameComplete, saveram_get_save_magic.
+ * Globals: the save block itself; its member objects are built by the static initialiser.
+ * Connections: member parts belong to other systems (YS::SAVERAM, YS::VMCOMMON script values,
+ * dk::Clock play time, Tz::MenuCommon menu state, Ts::EDITSAVE); story flags of YS::PROGRESS
+ * are probably stored here too. Memory card code (YI::MCARD) probably copies it.
+ */
 #include "./saveram.hpp"
 
 // SAVERAM (0x105748-0x105a10): the game's save block (0x10fc0 bytes of .data at 0x32bb30): its
