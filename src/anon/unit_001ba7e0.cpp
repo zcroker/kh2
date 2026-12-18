@@ -34,7 +34,7 @@ extern u8 D_00352588[];
 extern u8 ys_mission_gauge_vtable[];
 extern u8 D_00352858[];
 extern char str_msn_bar_fmt[];
-extern u32 D_0033caf4[];
+extern u32 region_data_language[];
 }
 
 // 0x1baa58: the mission object's constructor (sub-objects with vtables 3525a8/352588/352560/352858).
@@ -165,7 +165,7 @@ extern "C" u32 func_001ba7e0(u1baa58_ctor::CTarget* self, u32 arg, u32 a2, u32 a
     self->f528 = 0;
     self->f52c = 0;
     self->f530.f = 1.0f;
-    sprintf(self->res, str_msn_bar_fmt, D_0033caf4[0], a2);
+    sprintf(self->res, str_msn_bar_fmt, region_data_language[0], a2);
     func_00170518(self->res, 900, 0);
     return YS__MISSION__OptionInit(arg);
 }
@@ -224,7 +224,7 @@ extern "C" u32 YS__MISSION__MISSION(u1baa58_ctor::CTarget* self, u32 arg, u32 a2
     self->f528 = 0;
     self->f52c = 0;
     self->f530.f = 1.0f;
-    sprintf(self->res, str_msn_bar_fmt, D_0033caf4[0], a2);
+    sprintf(self->res, str_msn_bar_fmt, region_data_language[0], a2);
     func_00170518(self->res, 900, 0);
     return YS__MISSION__OptionInit(arg);
 }

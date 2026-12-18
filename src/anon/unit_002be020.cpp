@@ -277,10 +277,10 @@ void func_00170518(u32*, s32, u32) asm("func_00170518");
 void func_00170888(u32) asm("func_00170888");
 extern char D_00375000[] asm("D_00375000");
 extern char str_libretto_wm_bar_fmt[] asm("str_libretto_wm_bar_fmt");
-extern const char* D_0033caf4 asm("D_0033caf4");
+extern const char* region_data_language asm("region_data_language");
 void worldmap__Libretto__flush(u32* p) asm("worldmap__Libretto__flush");
 void worldmap__Libretto__flush(u32* p) {
-    const char* s = func_00105c30() == 8 ? D_00375000 : D_0033caf4;
+    const char* s = func_00105c30() == 8 ? D_00375000 : region_data_language;
     sprintf(p + 16, str_libretto_wm_bar_fmt, s, p[0]);
     func_00170518(p + 16, -200, 0);
     func_00170888(0);
@@ -445,11 +445,11 @@ void func_002be760(u32 a0, u32 a1, u32 a2, u32 a3) {
 // ---- 002be770 from src/anon/batch_w27.cpp
 namespace n002be770 {
 void YS__BTLOBJ__ctor_base(void*, u32, u32, u32) asm("YS__BTLOBJ__ctor_base");
-extern u32 D_00361810 asm("D_00361810");
+extern u32 worldmap_obj_vtable asm("worldmap_obj_vtable");
 void worldmap__Obj__ctor_2(u8* p, u32 a, u32 b) asm("worldmap__Obj__ctor_2");
 void worldmap__Obj__ctor_2(u8* p, u32 a, u32 b) {
     YS__BTLOBJ__ctor_base(p, a, 4, b);
-    *(void**)p = &D_00361810;
+    *(void**)p = &worldmap_obj_vtable;
     ((U2BE020_Obj*)p)->flags_588 |= 0x40000000;
 }
 }  // namespace n002be770
@@ -457,11 +457,11 @@ void worldmap__Obj__ctor_2(u8* p, u32 a, u32 b) {
 // ---- 002be7b8 from src/anon/batch_w28.cpp
 namespace n002be7b8 {
 void YS__BTLOBJ__ctor_base(void*, u32, u32, u32) asm("YS__BTLOBJ__ctor_base");
-extern u8 D_00361810[] asm("D_00361810");
+extern u8 worldmap_obj_vtable[] asm("worldmap_obj_vtable");
 void worldmap__Obj__ctor(u8* p, u32 a, u32 b) asm("worldmap__Obj__ctor");
 void worldmap__Obj__ctor(u8* p, u32 a, u32 b) {
     YS__BTLOBJ__ctor_base(p, a, 4, b);
-    *(void**)p = D_00361810;
+    *(void**)p = worldmap_obj_vtable;
     ((U2BE020_Obj*)p)->flags_588 |= 0x40000000;
 }
 }  // namespace n002be7b8
@@ -604,18 +604,18 @@ extern "C" const char D_00375380[] = "obj/WM_SYMBOL_NM.mset";
 extern "C" const char D_00375398[] = "obj/WM_SYMBOL_AL.mset";
 extern "C" const char D_003753b0[] = "obj/WM_SYMBOL_LK.mset";
 extern "C" const char D_003753c8[] = "obj/WM_SYMBOL_EH.mset";
-extern "C" const char D_003753e0[] = "npack/worldobj.bar";
+extern "C" const char worldmap_pack_path[] = "npack/worldobj.bar";
 
 // ---- 002bea20 from src/anon/tiny_auto80_queue.cpp
 namespace n002bea20 {
-extern u8  func_003618a0 asm("func_003618a0");
-extern u8  func_003753e0 asm("func_003753e0");
+extern u8  worldmap_pack_file_names asm("worldmap_pack_file_names");
+extern u8  worldmap_pack_path asm("worldmap_pack_path");
 extern u8  D_00361899 asm("D_00361899");
 void YS__CACHE_BUFF__ReadRequestPack(...) asm("YS__CACHE_BUFF__ReadRequestPack");
 void worldmap__Manager__readPack() asm("_Z27worldmap__Manager__readPackv");
 void worldmap__Manager__readPack() {
     if (D_00361899 != 1) {
-        YS__CACHE_BUFF__ReadRequestPack((u32)&func_003753e0, (u32)&func_003618a0, 0);
+        YS__CACHE_BUFF__ReadRequestPack((u32)&worldmap_pack_path, (u32)&worldmap_pack_file_names, 0);
     }
 }
 }  // namespace n002bea20
@@ -693,18 +693,18 @@ u8 func_002beb80(void) {
 }
 }  // namespace n002beb80
 
-extern "C" const char D_00375400[] = "file/%s/wm_ws.2ld";
+extern "C" const char wm_ws_path_fmt[] = "file/%s/wm_ws.2ld";
 
 // ---- 002beb90 from src/anon/batch_w23.cpp
 namespace n002beb90 {
-extern u8 D_01e2bc40[] asm("D_01e2bc40");
-extern u8 D_00375400[] asm("D_00375400");
-extern u32 D_0033caf4 asm("D_0033caf4");
+extern u8 wm_ws_path_buf[] asm("wm_ws_path_buf");
+extern u8 wm_ws_path_fmt[] asm("wm_ws_path_fmt");
+extern u32 region_data_language asm("region_data_language");
 void sprintf(void*, void*, u32) asm("sprintf");
 void* worldmap__Manager__get2ldFile(void) asm("worldmap__Manager__get2ldFile");
 void* worldmap__Manager__get2ldFile(void) {
-    sprintf(D_01e2bc40, D_00375400, D_0033caf4);
-    return D_01e2bc40;
+    sprintf(wm_ws_path_buf, wm_ws_path_fmt, region_data_language);
+    return wm_ws_path_buf;
 }
 }  // namespace n002beb90
 

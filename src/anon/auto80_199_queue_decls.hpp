@@ -2629,7 +2629,7 @@ extern "C" u32 func_00242790(void) asm("_ZN2Tz9MenuSound10ResetPauseEv");
 
 void func_0023d368(void);
 
-extern u32 D_0033caf4;
+extern u32 region_data_language;
 
 extern u8 D_00371830;
 

@@ -91,7 +91,7 @@ void screen_effect_start(s32, s32);
 void screen_effect_stop(void);
 }
 
-extern u32 D_0033caf4;
+extern u32 region_data_language;
 extern W291W22* sa_event_mission_effect_pax;
 extern s32 sa_event_mission_effect;
 extern u32 D_0035de8c;
@@ -102,7 +102,7 @@ extern f32 dk_vsync_func_frame_time;
 static char sa_event_layout_file_name[48] asm("sa_event_layout_file_name");
 
 char* sa__EVENT__getLayoutFileName(char* name) {
-    sprintf(sa_event_layout_file_name, "event/layout/%s/%s.2ld", D_0033caf4, name);
+    sprintf(sa_event_layout_file_name, "event/layout/%s/%s.2ld", region_data_language, name);
     func_002ff3fc(sa_event_layout_file_name);
     return sa_event_layout_file_name;
 }

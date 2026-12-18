@@ -1177,8 +1177,8 @@ extern u8 tz_light_cur_vtable;
 extern u32 sel_hist_entries;
 extern u8 tz_menu_file_vtable;
 extern u32 D_0035f660;
-extern u8 D_00361980;
-extern u8 D_00361b20;
+extern u8 worldmap_message_widget_vtable;
+extern u8 worldmap_gumi_vtable;
 extern u8 worldmap_obj_widget_vtable;
 extern u8 dk_wm_exit_vtable;
 extern u8 dk_wm_obj_vtable;
@@ -1227,9 +1227,9 @@ extern u8 D_00374928;
 extern u8 D_00374d30;
 extern u8 sound_seb_filename_fmt;
 extern u8 sound_wave_filename_fmt;
-extern u8 D_00374fa8;
-extern u8 D_00374fc0;
-extern u8 D_00375400;
+extern u8 bgm_music_path_fmt;
+extern u8 bgm_wave_path_fmt;
+extern u8 wm_ws_path_fmt;
 extern u8 D_003757e0;
 extern u8 D_004574b8;
 extern u8 D_004f5258;
@@ -1249,7 +1249,7 @@ extern u8 D_01d5ba10;
 extern u8 D_01e2a400;
 extern u8 sound_seb_filename_buf;
 extern u8 sound_wave_filename_buf;
-extern u8 D_01e2bba0;
+extern u8 bgm_music_path_buf;
 extern u8 D_01e2bbe0;
 extern u8 D_01e38e68;
 
@@ -12342,8 +12342,8 @@ u32 duplicate_unplaced_002bd230(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 u32 duplicate_unplaced_002bd260(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r16;
     r6 = r4;
-    r5 = (u32)&D_00374fa8;
-    r16 = (u32)&D_01e2bba0;
+    r5 = (u32)&bgm_music_path_fmt;
+    r16 = (u32)&bgm_music_path_buf;
     r4 = r16;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))sprintf)(r4, r5, r6, r7, r8, r9, r10, r11);
     r4 = r16;
@@ -12459,7 +12459,7 @@ u32 worldmap__Manager__read(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 
 u32 duplicate_unplaced_002beb90(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r15, r16;
     r15 = (u32)(0x0034u << 16);
-    r5 = (u32)&D_00375400;
+    r5 = (u32)&wm_ws_path_fmt;
     r16 = (u32)(0x01e3u << 16);
     r6 = *(volatile u32*)((u32)r15 + (s32)(-13580));
     r16 = (u32)((s32)r16 + (-17344));
@@ -12471,7 +12471,7 @@ u32 duplicate_unplaced_002beb90(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002bee58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15, r16;
-    r15 = (u32)&D_00361980;
+    r15 = (u32)&worldmap_message_widget_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r13 = *(volatile u32*)((u32)r4 + (s32)(36));
@@ -12486,7 +12486,7 @@ u32 duplicate_unplaced_002bee58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
 
 u32 duplicate_unplaced_002beea8(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7) {
     u32 r4 = a0, r5 = a1, r6 = a2, r7 = a3, r8 = a4, r9 = a5, r10 = a6, r11 = a7, r2, r13, r14, r15, r16;
-    r15 = (u32)&D_00361980;
+    r15 = (u32)&worldmap_message_widget_vtable;
     *(volatile u32*)((u32)r4 + (s32)(0)) = r15;
     r16 = r4;
     r13 = *(volatile u32*)((u32)r4 + (s32)(36));
@@ -12590,7 +12590,7 @@ u32 duplicate_unplaced_002c1a58(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))worldmap__Obj__ctor_2)(r4, r5, r6, r7, r8, r9, r10, r11);
     r14 = *(volatile u32*)((u32)r16 + (s32)(1420));
-    r15 = (u32)&D_00361b20;
+    r15 = (u32)&worldmap_gumi_vtable;
     *(volatile u32*)((u32)r16 + (s32)(2788)) = 0u;
     r14 = (u32)(r14 | 0x0001u);
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;
@@ -12604,7 +12604,7 @@ u32 duplicate_unplaced_002c1aa0(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     r16 = r4;
     r2 = ((u32(*)(u32,u32,u32,u32,u32,u32,u32,u32))worldmap__Obj__ctor_2)(r4, r5, r6, r7, r8, r9, r10, r11);
     r14 = *(volatile u32*)((u32)r16 + (s32)(1420));
-    r15 = (u32)&D_00361b20;
+    r15 = (u32)&worldmap_gumi_vtable;
     *(volatile u32*)((u32)r16 + (s32)(2788)) = 0u;
     r14 = (u32)(r14 | 0x0001u);
     *(volatile u32*)((u32)r16 + (s32)(0)) = r15;

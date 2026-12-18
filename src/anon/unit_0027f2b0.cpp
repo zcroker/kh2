@@ -866,13 +866,13 @@ void gumipause_set_advice_loop(void) {
 // 00280420 (was src/anon/tiny_wrappers_more80_reloc.cpp)
 namespace n00280420 {
 u32 sprintf(u32, u32, u32, u32) asm("_Z7sprintfjjjj");
-extern u8 D_0033caf4 asm("D_0033caf4");
+extern u8 region_data_language asm("region_data_language");
 extern u8 gumi_pause_work asm("gumi_pause_work");
 extern u8 D_003740c8 asm("D_003740c8");
 /*TARGET 00280420*/
 u32 format_gumi_advice_path(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23format_gumi_advice_pathjjjj");
 u32 format_gumi_advice_path(u32 a0, u32 a1, u32 a2, u32 a3) {
-    return sprintf(a0, (u32)&D_003740c8, ((u32)(*(u32*)((u32)((u32)&D_0033caf4)))), ((u32)(*(s8*)((u32)(((u32)(((u32)(*(u32*)((u32)((u32)&gumi_pause_work))))) + (u32)(a1))) + 8u))));
+    return sprintf(a0, (u32)&D_003740c8, ((u32)(*(u32*)((u32)((u32)&region_data_language)))), ((u32)(*(s8*)((u32)(((u32)(((u32)(*(u32*)((u32)((u32)&gumi_pause_work))))) + (u32)(a1))) + 8u))));
 }
 }  // namespace n00280420
 

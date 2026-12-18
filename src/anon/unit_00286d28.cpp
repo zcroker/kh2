@@ -271,7 +271,7 @@ void Tz__CmNewFlg__SetAbilityFlgForm(s32 a, s32 b) {
 namespace n002874b0 {
 // fabsf
 void sprintf(char*, const char*, ...) asm("sprintf");
-extern u32 D_0033caf4 asm("D_0033caf4");
+extern u32 region_data_language asm("region_data_language");
 void func_00239700(u32) asm("func_00239700");
 typedef u8* (*AllocFn_w96)(void*, u32, u32);
 extern u8* dk_obj2d_heap asm("dk_obj2d_heap");
@@ -306,7 +306,7 @@ void func_002874b0(u8* self) {
         func_00239700((u32)o + 24);
         ((u8**)(self + 4))[i] = o;
     }
-    sprintf(tr_cy_2ld_filename_buf, tr_cy_2ld_filename_fmt, D_0033caf4);
+    sprintf(tr_cy_2ld_filename_buf, tr_cy_2ld_filename_fmt, region_data_language);
     func_0023fa90((u32)self + 12, tr_cy_2ld_filename_buf);
     dk__SpriteImage__create(*(u8**)self, 26000, func_0023f988((u32)self + 12, 0), 0);
 }
@@ -323,7 +323,7 @@ extern u8 dk_sprite_image_vtable[] asm("dk_sprite_image_vtable");
 extern u8 dk_sprite_vtable[] asm("dk_sprite_vtable");
 extern char tr_cy_2ld_filename_buf[] asm("tr_cy_2ld_filename_buf");
 extern char tr_cy_2ld_filename_fmt[] asm("tr_cy_2ld_filename_fmt");
-extern u32 D_0033caf4 asm("D_0033caf4");
+extern u32 region_data_language asm("region_data_language");
 void func_002361a0(u8*) asm("func_002361a0");
 void func_0023f800(u8*) asm("func_0023f800");
 void func_00239700(u8*) asm("func_00239700");
@@ -350,7 +350,7 @@ void Tz__Mg2DTron__Mg2DTron(u8** o) {
         func_00239700(v + 24);
         *slot++ = v;
     }
-    sprintf(tr_cy_2ld_filename_buf, tr_cy_2ld_filename_fmt, D_0033caf4);
+    sprintf(tr_cy_2ld_filename_buf, tr_cy_2ld_filename_fmt, region_data_language);
     func_0023fa90((u8*)(o + 3), tr_cy_2ld_filename_buf);
     dk__SpriteImage__create(o[0], 26000, func_0023f988((u8*)(o + 3), 0), 0);
 }

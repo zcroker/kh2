@@ -274,7 +274,7 @@ extern s32 dk_field2d_loaded_chapter;
 extern char dk_field2dd_command_filename[];
 extern char str_field2d_zz0command_fmt[];
 extern char str_field2d_command_fmt[];
-extern char* D_0033caf4;
+extern char* region_data_language;
 extern u8 area_current;
 extern u8 dk_field2dd_command_buf[];
 s32 func_00242ea8(void);

@@ -104,29 +104,29 @@ extern "C" u32 func_002595e8(...);
 // ---- Non-function global symbols used as data/function-pointer values ----
 
 extern u8 D_003616f8;
-extern u32 func_003617e0;
-extern u32 func_003617e4;
-extern u8  func_003617e8;
-extern u32 func_003617ec;
-extern u32 func_003617f0;
-extern u32 func_003617f4;
-extern u8  func_003617f8;
+extern u32 D_003617e0;
+extern u32 D_003617e4;
+extern u8  D_003617e8;
+extern u32 D_003617ec;
+extern u32 D_003617f0;
+extern u32 D_003617f4;
+extern u8  D_003617f8;
 extern u32 worldmap_libretto_current;
-extern u8  func_00361810;
-extern u8  func_003618a0;
-extern u32 func_00361980;
-extern u32 func_00361a90;
-extern u8  func_00374fa8;
-extern u8  func_003753e0;
-extern u8  func_00375400;
+extern u8  worldmap_obj_vtable;
+extern u8  worldmap_pack_file_names;
+extern u32 worldmap_message_widget_vtable;
+extern u32 D_00361a90;
+extern u8  bgm_music_path_fmt;
+extern u8  worldmap_pack_path;
+extern u8  wm_ws_path_fmt;
 extern u8  se_bank_table;
 extern u8  D_01e2a5e8;
 extern u8  sound_node_list;
-extern u8  func_01e2bba0;
-extern u8  func_01e2bc40;
+extern u8  bgm_music_path_buf;
+extern u8  wm_ws_path_buf;
 extern u8  sound_stream_task;
-extern u8  func_0032b91c;
-extern u32 func_0033caf4;
+extern u8  D_0032b91c;
+extern u32 region_data_language;
 extern u8  D_001c6a28;
 extern "C" void func_00292608(...) asm("_ZN2Tz8LoadData9FlushTaskEP4TASK");
 extern u8  D_00292620;
@@ -143,7 +143,7 @@ extern u8  D_0032f064;
 extern u32 D_0032fae4[];
 extern u8  D_0032fcc9;
 extern u32 region_language;
-extern u32 D_0033caf4;
+extern u32 region_data_language;
 extern f32 D_00340ebc;
 extern f32 D_00340ec0;
 extern f32 D_00340ec8[];
@@ -10212,7 +10212,7 @@ void sa__MUSICAL_TARGET__update(u8* a0);  // 0022b5f0: moved to src/sasa/musical
 
 u32 duplicate_unplaced_0022b7f0() {
     u32 result = (u32)sa_musical_2d_file_name;
-    sprintf(result, (u32)(((u8*)&D_003710d0 + 104)), *(u32*)&D_0033caf4);
+    sprintf(result, (u32)(((u8*)&D_003710d0 + 104)), *(u32*)&region_data_language);
     strlen(result);  // strlen
     return result;
 }
@@ -10223,7 +10223,7 @@ void func_0022beb0(u8* a0);  // 0022beb0: moved to src/sasa/event_countdown.cpp 
 
 u32 duplicate_unplaced_0022c4b8(u32 a0) {
     u32 result = (u32)sa_event_layout_file_name;
-    sprintf(result, (u32)(((u8*)&D_003710d0 + 192)), *(u32*)&D_0033caf4, a0);
+    sprintf(result, (u32)(((u8*)&D_003710d0 + 192)), *(u32*)&region_data_language, a0);
     strlen(result);  // strlen
     return result;
 }
@@ -11193,35 +11193,35 @@ void SE_BANK__weaponDestroy();  // 0x002bd140: definition moved into src/anon/un
 u32 duplicate_unplaced_002bd260(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
-    u32 p = (u32)&func_01e2bba0;
-    u32 x = (u32)&func_00374fa8;
+    u32 p = (u32)&bgm_music_path_buf;
+    u32 x = (u32)&bgm_music_path_fmt;
     sprintf(p, x, a0, a3);
     strlen(p);  // strlen
     return p;
 }
 
 void duplicate_unplaced_002bd538() {
-    func_003617e4 = 0;
+    D_003617e4 = 0;
     u32 v = ssl_get_iop_buffer();
-    func_003617e0 = v;
-    func_003617e8 = 1;
+    D_003617e0 = v;
+    D_003617e8 = 1;
 }
 
 void Tz__MenuSound__SetPauseImpl();  // 0x002bd680: definition moved into src/anon/unit_002bc978.cpp
 
 u32 duplicate_unplaced_002bd730(u32 a0, u32 a1, u32 a2, u32 a3) {
-    func_003617f0 = a0;
-    return voice_stream_setup(func_003617ec, a1, 64, a2, a3);
+    D_003617f0 = a0;
+    return voice_stream_setup(D_003617ec, a1, 64, a2, a3);
 }
 
 void duplicate_unplaced_002bd788(u32 a0) {
-    u8* pf = &func_003617f8;
-    u32* pe = &func_003617ec;
+    u8* pf = &D_003617f8;
+    u32* pe = &D_003617ec;
     *pe = a0;
     *pf = 0;
     voice_stream_reset();
-    u32 v = func_00102788(func_0032b91c, 0, 0x0005cc60, (u32)&sound_stream_task);
-    func_003617f4 = v;
+    u32 v = func_00102788(D_0032b91c, 0, 0x0005cc60, (u32)&sound_stream_task);
+    D_003617f4 = v;
 }
 
 void sound_stream_read_done();  // 0x002bd838: definition moved into src/anon/unit_002bc978.cpp
@@ -11242,7 +11242,7 @@ void duplicate_unplaced_002be770(u32* a0, u32 a1, u32 a2) {
     u32* s0 = a0;
     YS__BTLOBJ__ctor_base((u32)s0, a1, 4, a2);
     u32 t5 = s0[0x588 / 4];
-    u32 t7 = (u32)&func_00361810;
+    u32 t7 = (u32)&worldmap_obj_vtable;
     t5 = t5 | 0x40000000;
     s0[0] = t7;
     s0[0x588 / 4] = t5;
@@ -11252,7 +11252,7 @@ void duplicate_unplaced_002be7b8(u32* a0, u32 a1, u32 a2) {
     u32* s0 = a0;
     YS__BTLOBJ__ctor_base((u32)s0, a1, 4, a2);
     u32 t5 = s0[0x588 / 4];
-    u32 t7 = (u32)&func_00361810;
+    u32 t7 = (u32)&worldmap_obj_vtable;
     t5 = t5 | 0x40000000;
     s0[0] = t7;
     s0[0x588 / 4] = t5;
@@ -11263,15 +11263,15 @@ void worldmap__Manager__readPack();  // 0x002bea20: definition moved into src/an
 u32 duplicate_unplaced_002beb90(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a0;
     (void)a1;
-    u32 p = (u32)&func_01e2bc40;
-    u32 s = (u32)&func_00375400;
-    a2 = func_0033caf4;
+    u32 p = (u32)&wm_ws_path_buf;
+    u32 s = (u32)&wm_ws_path_fmt;
+    a2 = region_data_language;
     sprintf(p, s, a2, a3);
     return p;
 }
 
 void duplicate_unplaced_002bee58(u32* a0) {
-    a0[0] = (u32)&func_00361980;
+    a0[0] = (u32)&worldmap_message_widget_vtable;
     u32 child = (u32)((Ta80Obj2bee58*)a0)->child;
     u32 t7 = *(u32*)child;
     void (*fn)(u32) = (void(*)(u32))(((Ta80Vtbl*)t7)->slot_0c);
@@ -11280,7 +11280,7 @@ void duplicate_unplaced_002bee58(u32* a0) {
 }
 
 void duplicate_unplaced_002beea8(u32* a0) {
-    a0[0] = (u32)&func_00361980;
+    a0[0] = (u32)&worldmap_message_widget_vtable;
     u32 child = (u32)((Ta80Obj2bee58*)a0)->child;
     u32 t7 = *(u32*)child;
     void (*fn)(u32) = (void(*)(u32))(((Ta80Vtbl*)t7)->slot_0c);

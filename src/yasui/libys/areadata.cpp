@@ -247,7 +247,7 @@ extern W1639Bits D_01c60550 asm("D_01c60550");
 extern s32 D_01c60558 asm("D_01c60558");
 extern char ys_areadata_path[] asm("ys_areadata_path");
 extern char* region_language asm("region_language");
-extern char* D_0033caf4 asm("D_0033caf4");
+extern char* region_data_language asm("region_data_language");
 extern u8 area_current[] asm("area_current");
 extern u8 D_0032bae2 asm("D_0032bae2");
 
@@ -354,7 +354,7 @@ s32 YS__AREADATA__SETINDEX__parse_code(void* self, W1639Code* code)
         if (strncmp(s, ys_areadata_menu_prefix, strlen(ys_areadata_menu_prefix)) == 0)
             sprintf(ys_areadata_path, s, region_language);
         else
-            sprintf(ys_areadata_path, s, D_0033caf4);
+            sprintf(ys_areadata_path, s, region_data_language);
         func_00170518(ys_areadata_path, 950, 0);
         break;
     }

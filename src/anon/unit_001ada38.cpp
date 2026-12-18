@@ -1570,7 +1570,7 @@ struct VT { u8 pad[76]; u16 id; };
 struct VO { u8 pad[48]; u16 sub; };
 struct Slot { u32 flags; u32 id; u32 sub; };
 extern Slot D_01c94090[3] asm("D_01c94090");
-extern char* D_0033caf4 asm("D_0033caf4");
+extern char* region_data_language asm("region_data_language");
 extern char D_0036d938[] asm("D_0036d938");
 extern char str_voice_battle_vsb_fmt[] asm("str_voice_battle_vsb_fmt");
 extern u8 area_current asm("area_current");
@@ -1607,7 +1607,7 @@ void YS__VOICE__ReadEntryId(u32 a, void* b)
     for (i = 0; i < 3; i++) {
         if ((D_01c94090[i].flags & 1) == 0) break;
     }
-    char* lang = D_0033caf4;
+    char* lang = region_data_language;
     D_01c94090[i].flags |= 1;
     D_01c94090[i].id = id;
     D_01c94090[i].sub = sub;

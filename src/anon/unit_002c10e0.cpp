@@ -321,12 +321,12 @@ void func_002c16e8(WmTotalInfo* self) {
 
 // ---- 002c1750 from src/anon/tiny_auto80_queue.cpp
 namespace n002c1750 {
-extern u32 func_00361a90 asm("func_00361a90");
+extern u32 D_00361a90 asm("D_00361a90");
 extern SysRoot* dk_obj2d_heap asm("dk_obj2d_heap");
 void dk__WM_TOTAL_INFO__WM_TOTAL_INFO(...) asm("dk__WM_TOTAL_INFO__WM_TOTAL_INFO");
 void dk__WM_TOTAL_INFO__start() asm("_Z24dk__WM_TOTAL_INFO__startv");
 void dk__WM_TOTAL_INFO__start() {
-    if (func_00361a90 != 0) {
+    if (D_00361a90 != 0) {
         return;
     }
     SysAllocator* alloc = dk_obj2d_heap->alloc;
@@ -468,12 +468,12 @@ extern const u8 R_00375518[9][3] asm("D_00375518") = {
 // ---- 002c1a58 from src/anon/batch_w58.cpp
 namespace n002c1a58 {
 void worldmap__Obj__ctor_2(u8*) asm("worldmap__Obj__ctor_2");
-extern u8 D_00361b20[] asm("D_00361b20");
+extern u8 worldmap_gumi_vtable[] asm("worldmap_gumi_vtable");
 void worldmap__Gumi__ctor_2(WmGumi* p) asm("worldmap__Gumi__ctor_2");
 void worldmap__Gumi__ctor_2(WmGumi* p) {
     worldmap__Obj__ctor_2((u8*)p);
     p->state = 0;
-    p->vt = D_00361b20;
+    p->vt = worldmap_gumi_vtable;
     p->flags_58c |= 1;
     p->bg_ids = 0;
 }
@@ -482,11 +482,11 @@ void worldmap__Gumi__ctor_2(WmGumi* p) {
 // ---- 002c1aa0 from src/anon/batch_w59.cpp
 namespace n002c1aa0 {
 void worldmap__Obj__ctor_2(u8*) asm("worldmap__Obj__ctor_2");
-extern u8 D_00361b20[] asm("D_00361b20");
+extern u8 worldmap_gumi_vtable[] asm("worldmap_gumi_vtable");
 void worldmap__Gumi__ctor(WmGumi* p) asm("worldmap__Gumi__ctor");
 void worldmap__Gumi__ctor(WmGumi* p) {
     worldmap__Obj__ctor_2((u8*)p);
-    p->vt = D_00361b20;
+    p->vt = worldmap_gumi_vtable;
     p->flags_58c |= 1;
     p->state = 0;
     p->bg_ids = 0;

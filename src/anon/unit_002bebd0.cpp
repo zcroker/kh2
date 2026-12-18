@@ -69,7 +69,7 @@ void menu__Widget__ctor(u8*) asm("menu__Widget__ctor");
 u8* func_001050d8(u32) asm("func_001050d8");
 void YS__WINDOW_BALLOON__ctor_dup(u8*, u32, s32) asm("YS__WINDOW_BALLOON__ctor_dup");
 void YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(u8*, u32) asm("YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL");
-extern u8 D_00361980[] asm("D_00361980");
+extern u8 worldmap_message_widget_vtable[] asm("worldmap_message_widget_vtable");
 union PtrS { u8* p; s32 i; };
 // Constructor of a world map message widget (second copy): makes a balloon or tutorial
 // window depending on `kind`.
@@ -79,7 +79,7 @@ void worldmap__MessageWidget__MessageWidget_2(u8* o, s32 kind, u32 arg)
     menu__Widget__ctor(o);
     WmMessageWidget* w = (WmMessageWidget*)o;
     w->flags = 0;
-    *(u32*)&w->vtbl = (u32)D_00361980;
+    *(u32*)&w->vtbl = (u32)worldmap_message_widget_vtable;
     switch (kind) {
     case 0: {
         u8* p = func_001050d8(2924);
@@ -103,7 +103,7 @@ void worldmap__MessageWidget__MessageWidget_2(u8* o, s32 kind, u32 arg)
 
 // ---- 002bed48 from src/anon/batch_w77.cpp
 namespace n002bed48 {
-extern u8 D_00361980[] asm("D_00361980");
+extern u8 worldmap_message_widget_vtable[] asm("worldmap_message_widget_vtable");
 void menu__Widget__ctor(u8*) asm("menu__Widget__ctor");
 u8* func_001050d8(s32) asm("func_001050d8");
 void YS__WINDOW_BALLOON__ctor_dup(u8*, u32, s32) asm("YS__WINDOW_BALLOON__ctor_dup");
@@ -116,7 +116,7 @@ void worldmap__MessageWidget__MessageWidget(u8* p, s32 kind, u32 c)
     menu__Widget__ctor(p);
     WmMessageWidget* w = (WmMessageWidget*)p;
     w->flags = 0;
-    *(u32*)&w->vtbl = (u32)D_00361980;
+    *(u32*)&w->vtbl = (u32)worldmap_message_widget_vtable;
     switch (kind) {
     case 0: {
         u8* o = func_001050d8(2924);
@@ -140,13 +140,13 @@ void worldmap__MessageWidget__MessageWidget(u8* p, s32 kind, u32 c)
 
 // ---- 002bee08 gap
 namespace n002bee08 {
-extern u8 D_00361980[] asm("D_00361980");
+extern u8 worldmap_message_widget_vtable[] asm("worldmap_message_widget_vtable");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 typedef void (*VFn)(void*);
 void func_002bee08(WmMessageWidget* p) asm("func_002bee08");
 void func_002bee08(WmMessageWidget* p) {
     WmMessageWidget* w = p;
-    w->vtbl = D_00361980;
+    w->vtbl = worldmap_message_widget_vtable;
     WmMsgBox* o = w->box;
     ((VFn*)o->vtbl)[3](o);
     w->vtbl = menu_widget_vtable;
@@ -155,13 +155,13 @@ void func_002bee08(WmMessageWidget* p) {
 
 // ---- 002bee58 from src/anon/batch_w35.cpp
 namespace n002bee58 {
-extern u8 D_00361980[] asm("D_00361980");
+extern u8 worldmap_message_widget_vtable[] asm("worldmap_message_widget_vtable");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 typedef void (*VFn)(void*);
 void worldmap__MessageWidget__dtor(WmMessageWidget* p) asm("worldmap__MessageWidget__dtor");
 void worldmap__MessageWidget__dtor(WmMessageWidget* p) {
     WmMessageWidget* w = p;
-    w->vtbl = D_00361980;
+    w->vtbl = worldmap_message_widget_vtable;
     WmMsgBox* o = w->box;
     ((VFn*)o->vtbl)[3](o);
     w->vtbl = menu_widget_vtable;
@@ -172,13 +172,13 @@ void worldmap__MessageWidget__dtor(WmMessageWidget* p) {
 namespace n002beea8 {
 inline void* operator new(unsigned int, void* p) { return p; }
 void area_free(void*) asm("_ZN4AREA4FreeEPv");
-extern u8 D_00361980[] asm("D_00361980");
+extern u8 worldmap_message_widget_vtable[] asm("worldmap_message_widget_vtable");
 extern u8 menu_widget_vtable[] asm("menu_widget_vtable");
 struct Obj { void (**vt)(Obj*); };
 void worldmap__MessageWidget__dtor_delete(u8* o) asm("worldmap__MessageWidget__dtor_delete");
 void worldmap__MessageWidget__dtor_delete(u8* o) {
     WmMessageWidget* w = (WmMessageWidget*)o;
-    w->vtbl = D_00361980;
+    w->vtbl = worldmap_message_widget_vtable;
     Obj* c = (Obj*)w->box;
     (*(void (**)(Obj*))((*(u8**)c) + 12))(c);
     w->vtbl = menu_widget_vtable;

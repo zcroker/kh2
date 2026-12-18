@@ -830,14 +830,14 @@ namespace Tz { // method 002430d8
 u32 sprintf(...) asm("sprintf");
 u32 func_0023fa90(...) asm("func_0023fa90");
 u32 func_0023f900(...) asm("func_0023f900");
-extern u32 D_0033caf4 asm("D_0033caf4");
+extern u32 region_data_language asm("region_data_language");
 extern u8 D_00371830 asm("D_00371830");
 extern u8 lead_data_layfile asm("lead_data_layfile");
 /*TARGET 002430d8*/
 void SubMenu::SetLeadData(const char* a0) {
     u8 spbuf[128];
     ((void (*)(void*, const void*, u32, const char*))(u32)&sprintf)(spbuf, &D_00371830,
-                                                                           D_0033caf4, a0);
+                                                                           region_data_language, a0);
     ((void (*)(void*, const void*))(u32)&func_0023fa90)(&lead_data_layfile, spbuf);
     ((void (*)(void*))(u32)&func_0023f900)(&lead_data_layfile);
 }

@@ -33,6 +33,7 @@ saveram_battle	0032e020	likely: passed to YS::SAVERAM_BATTLE::inc_kill_count / g
 magic_mp_drive_bits	0032f274	sure: MAGIC::MpDriveEnable clears bit a
 ys_worldflag_bits	0032fb68	YS::WORLDFLAG: WORLDFLAG_Check reads X.bits[code >> 5]; YS__WORLDFLAG__Set / GetUpdateFlag use &X
 region_language	0033caf0	common/region.cpp REGION::Init: X = region language table[mode-1]; used as the %s of "msg/%s/sys.bar" (YS::MESSAGE)
+region_data_language	0033caf4	common/region.cpp REGION::Init: X = region_language_codes[1] ("us") for mode 3, [0] ("jp") for mode 8, else region_language; used as the %s of file paths ("file/%s/wm_ws.2ld", ...). Was registered as func_0033caf4
 region_mode	0033cafc	REGION::Init(mode) stores mode in X first
 region_language_codes	0033cb00	common/region.cpp: const char *X[8] = {"jp","us","uk","it","sp","gr","fr","fm"}; REGION::Init picks X[mode-1]
 region_product_codes	0033cb20	common/region.cpp: const char *X[8][3] = {"SLPM","662","33"}, {"SLUS","210","05"}...; GetProductCode returns X[i-1]
@@ -608,12 +609,16 @@ se_alert_play	003616e4	sure: isSeAlertPlay returns it
 se3d_disabled	003616f0	sure: SE3DDisable sets 1, SE3DEnable sets 0
 worldmap_libretto_current	003617fc	sure: Libretto::isExec returns D_003617fc != 0
 dk_wm_common_world_map	00361800	sure: dk::WM_COMMON::isWorldMap returns D_00361800 != 0
+worldmap_obj_vtable	00361810	vtable: dtor worldmap__Obj__dtor, deleting dtor worldmap__Obj__dtor_delete; stored by the worldmap::Obj ctors 0x2be770 / 0x2be7b8. Was registered as func_00361810
+worldmap_pack_file_names	003618a0	contents: const char *X[] = {"obj/WM_CURSOR.mdlx", "obj/WM_SYMBOL_TT.mdlx", ...}; worldmap__Manager__readPack: YS__CACHE_BUFF__ReadRequestPack(worldmap_pack_path, X, 0). Was registered as func_003618a0
+worldmap_message_widget_vtable	00361980	vtable: dtor worldmap__MessageWidget__dtor, deleting dtor worldmap__MessageWidget__dtor_delete. Was registered as func_00361980
 worldmap_root_window_instance	00361998	sure: RootWindow::get returns it
 worldmap_root_window_vtable	003619a8	sure: vtable: dtor worldmap__RootWindow::dtor
 worldmap_symbol_vtable	003619c8	sure: vtable: dtor worldmap__Symbol__dtor (slot 0); 6 uses
 worldmap_event_camera_vtable	00361a60	sure: vtable: deleting dtor worldmap__EventCamera__dtor_delete (slot 1); 12 uses
 worldmap_lock_on_camera_vtable	00361a80	sure: vtable: deleting dtor worldmap__LockOnCamera::dtor_delete
 dk_wm_total_info_vtable	00361aa0	likely: vtable: dk::WM_TOTAL_INFO::update
+worldmap_gumi_vtable	00361b20	vtable: deleting dtor worldmap__Gumi__dtor_delete, worldmap__Gumi___OVR_initialize. Was registered as func_00361b20
 worldmap_obj_widget_vtable	00361bf0	likely: vtable: worldmap::ObjWidget::draw, menu::ObjWidget::update
 dk_wm_landing_instance	00361c10	dk::WM_LANDING ctor (unit_002c2228, comment "large constructor (vtable stores, member ctors, D_00361c10 = this)"); state functions read X
 dk_wm_landing_vtable	00361c20	likely: vtable: dk::WM_LANDING::destroy/update
@@ -777,7 +782,11 @@ tr_cy_2ld_filename_fmt	003743f8	retail ELF string "file/%s/tr_cy.2ld"
 debug_frame_prefix_fmt	00374dd8	vsb_owner1025_O0.cpp: const char X[] = "\x1b[44m%06d:\x1b[0m" (shared .rodata string), printf(X, main_frame_counter) before debug messages
 sound_seb_filename_fmt	00374f70	retail ELF string "se/se%03d.seb"; sound_get_seb_filename sprintf format
 sound_wave_filename_fmt	00374f80	retail ELF string "se/wave%04d.wd"; sound_get_wave_filename sprintf format
+bgm_music_path_fmt	00374fa8	contents: "bgm/music%03d.bgm"; 0x2bd260 sprintf(bgm_music_path_buf, X, n). Was registered as func_00374fa8
+bgm_wave_path_fmt	00374fc0	contents: "bgm/wave%04d.wd" (string after bgm_music_path_fmt). Was registered as func_00374fc0
 str_libretto_wm_bar_fmt	00374fe8	retail ELF string "libretto/%s/wm%d.bar"; unit_002be020 sprintf(p + 16, X, s, p[0])
+worldmap_pack_path	003753e0	contents: "npack/worldobj.bar"; worldmap__Manager__readPack passes it to YS__CACHE_BUFF__ReadRequestPack. Was registered as func_003753e0
+wm_ws_path_fmt	00375400	contents: "file/%s/wm_ws.2ld"; 0x2beb90 sprintf(wm_ws_path_buf, X, region_data_language). Was registered as func_00375400
 rem_pio2f_two_over_pi	003772b0	fdlibm __ieee754_rem_pio2f (batch_wcx2.cpp): comment "two_over_pi is D_003772b0"
 rem_pio2f_npio2_hw	003775c8	fdlibm __ieee754_rem_pio2f (batch_wcx2.cpp): comment "npio2_hw is D_003775c8"; extern const s32 table read by the rem_pio2f port
 str_libkernl_internal_error	00377e28	sdk libkernl_00306058.c: comment "## internel error in libkernl.a!\n" (retail string)
@@ -954,6 +963,8 @@ se_bank_table	01e2a410	likely: used by SE_BANK::setFieldMode/clearField/backGrou
 sound_seb_filename_buf	01e2a568	sound_get_seb_filename(a): sprintf(X, "se/se%03d.seb", a); returns X
 sound_wave_filename_buf	01e2a5a8	sound_get_wave_filename(x): sprintf(X, "se/wave%04d.wd", x); returns X
 sound_node_list	01e2aa80	likely: list head walked by ct_next/nextA (SOUND::calcSe3D, se3d_node_destroy)
+bgm_music_path_buf	01e2bba0	bss: 0x2bd260 sprintf(X, bgm_music_path_fmt, n) and returns X. Was registered as func_01e2bba0
+wm_ws_path_buf	01e2bc40	bss: 0x2beb90 sprintf(X, wm_ws_path_fmt, region_data_language) and returns X. Was registered as func_01e2bc40
 worldmap_key_table	01e2bd00	worldmap__Key__setTable(a0): X = a0; comment "Key table at D_01e2bd00: a header and 16-byte entries searched with bsearch"
 ti_path_list	01e2be18	Ti::Path ctor appends this to X (head/tail), dtor unlinks, delete_all walks it
 ti_interval_voice_list	01e2bf00	Ti::IntervalVoice: {head, tail} list; Ti__IntervalVoice__start appends the new node at X.tail; clear_all walks and empties it

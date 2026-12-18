@@ -46,7 +46,7 @@ extern u8 dk_field2dd_field_filename[];  // field file name
 extern char dk_field2dd_command_filename[];  // command file name
 extern u8 dk_field2dd_field_buf[];  // field file buffer
 extern u8 dk_field2dd_command_buf[];  // command file buffer
-extern char* D_0033caf4;
+extern char* region_data_language;
 extern u8 area_current;
 u32 bar_count_type(void*, s32);
 u8* bar_find_nth(void*, s32, s32);  // entry_array_find_nth
@@ -113,14 +113,14 @@ s32 dk__Field2DD__readCommand(void) {
         if (!dk_field2d_loaded_room) return 0;
         dk_field2d_loaded_room = 0;
         dk_field2d_loaded_chapter = -1;
-        sprintf(dk_field2dd_command_filename, "field2d/%s/zz0command.2dd", D_0033caf4);
+        sprintf(dk_field2dd_command_filename, "field2d/%s/zz0command.2dd", region_data_language);
     } else {
         u32 room = area_current;
         s32 n = ys_areainfo_current_byte52();
         if (room == dk_field2d_loaded_room && n == dk_field2d_loaded_chapter) return 0;
         dk_field2d_loaded_chapter = n;
         dk_field2d_loaded_room = room;
-        sprintf(dk_field2dd_command_filename, "field2d/%s/%s%1dcommand.2dd", D_0033caf4, func_00105ee8(room), n);
+        sprintf(dk_field2dd_command_filename, "field2d/%s/%s%1dcommand.2dd", region_data_language, func_00105ee8(room), n);
     }
     strlen(dk_field2dd_command_filename);
     func_001688c8(dk_field2dd_command_filename);
@@ -133,7 +133,7 @@ void dk__Field2DD__read(void) {
     u32 area = area_current;
     if (area == dk_field2d_loaded_lang) return;
     dk_field2d_loaded_lang = area;
-    sprintf((char*)dk_field2dd_field_filename, "field2d/%s/%s0field.2dd", D_0033caf4, func_00105ee8(area));
+    sprintf((char*)dk_field2dd_field_filename, "field2d/%s/%s0field.2dd", region_data_language, func_00105ee8(area));
     func_001688c8(dk_field2dd_field_filename);
     YS__FILE__ReadBarBack(dk_field2dd_field_filename, dk_field2dd_field_buf, 0, 0);
 }

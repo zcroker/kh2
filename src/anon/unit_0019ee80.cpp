@@ -511,7 +511,7 @@ s32 has_entry12_flag_clear(E19f740* e, u32 a, s32 b) {
 
 // ---- 0019f790 from src/anon/tiny_auto80_queue.cpp
 namespace n0019f790 {
-extern u32 D_0033caf4 asm("D_0033caf4");
+extern u32 region_data_language asm("region_data_language");
 extern u32 D_00350470 asm("D_00350470");
 extern u32 D_01c62fb0 asm("D_01c62fb0");
 u32 YS__DATABUFF__ReadBar(...) asm("YS__DATABUFF__ReadBar");
@@ -519,7 +519,7 @@ u32 sprintf(...) asm("sprintf");
 void func_0019f790() asm("_Z13func_0019f790v");
 void func_0019f790() {
     u8 sp[48];
-    sprintf(sp, D_00350470, D_0033caf4);
+    sprintf(sp, D_00350470, region_data_language);
     D_01c62fb0 = YS__DATABUFF__ReadBar(sp);
 }
 }  // namespace n0019f790

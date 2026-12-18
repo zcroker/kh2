@@ -18,7 +18,7 @@ struct BAR_ENT { u8 pad[8]; u32 data; };
 
 extern "C" {
 extern AREA area_current;          // the current area
-extern const char* D_0033caf4;   // the voice language ("jp", "us", ...)
+extern const char* region_data_language;   // the voice language ("jp", "us", ...)
 const char* func_00105140(const AREA*, s32);  // AREA::GetName
 void sprintf(char*, const char*, ...);  // sprintf
 u32 func_002ff3fc(const char*);              // strlen
@@ -96,7 +96,7 @@ void MapFile::setAreaName(char* buf) {
 }
 
 void MapFile::buildMapFileName(const AREA* area, char* buf) {
-    sprintf(buf, "map/%s/%s.map", D_0033caf4, func_00105140(area, 0));
+    sprintf(buf, "map/%s/%s.map", region_data_language, func_00105140(area, 0));
     func_002ff3fc(buf);
 }
 

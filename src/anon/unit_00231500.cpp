@@ -487,7 +487,7 @@ namespace n00232348 {
 s32 func_00105c30(void) asm("func_00105c30");
 s32 get_voice_language_flag(void) asm("get_voice_language_flag");
 extern u32 region_language asm("region_language");
-extern u32 D_0033caf4 asm("D_0033caf4");
+extern u32 region_data_language asm("region_data_language");
 extern u8 D_003712d0 asm("D_003712d0");
 /*TARGET 00232348*/
 // 0x001e6b00: definition moved into src/anon/unit_001e0cb8.cpp
@@ -500,7 +500,7 @@ u32 sa__EVENT__getVoiceLanguage(void) {
     if (func_00105c30() == 8) {
         if (get_voice_language_flag()) r = (u32)&D_003712d0;
         else r = region_language;
-    } else r = D_0033caf4;
+    } else r = region_data_language;
     return r;
 }
 }  // namespace n00232348

@@ -1,7 +1,7 @@
 # Proposed names for data labels (D_xxxxxxxx)
 
-Status: 366 of the 374 proposals are applied (marked `applied: name` in the tables, in snake_case);
-8 are skipped (marked `skipped`; reasons in "Apply names" at the end).
+Status: 367 of the 374 proposals are applied (marked `applied: name` in the tables, in snake_case);
+7 are skipped (marked `skipped`; reasons in "Apply names" at the end).
 
 ## How this list was made
 
@@ -65,7 +65,7 @@ classes such as YS::OBJ, YS::STDOBJ, Ti::MGObj, dk::Obj2D). Tables whose entries
 | D_00362eb8 | Ti_MG_EHSidecar_vtable (applied: `ti_mg_eh_sidecar_vtable`) | void *[14] (data_00361f64.c) | sure | 24 | vtable: deleting dtor Ti__MG_EHSidecar::dtor_delete |
 | D_00352a38 | YS_SIZEBLOCK_vtable (applied: `ys_sizeblock_vtable`) | void *[10] (data_003509b0.c) | sure | 23 | vtable: deleting dtor YS__SIZEBLOCK::dtor_delete |
 | D_0035f4b0 | Tz_MenuFile_vtable (applied: `tz_menu_file_vtable`) | void *[2] (data_0035ecc8.c) | sure | 23 | vtable: deleting dtor Tz__MenuFile::dtor_delete |
-| D_00361980 | worldmap_MessageWidget_vtable (skipped) | void *[6] (data_0035ecc8.c) | sure | 23 | vtable: deleting dtor worldmap__MessageWidget::dtor_delete |
+| D_00361980 | worldmap_MessageWidget_vtable (applied: `worldmap_message_widget_vtable`) | void *[6] (data_0035ecc8.c) | sure | 23 | vtable: deleting dtor worldmap__MessageWidget::dtor_delete |
 | D_00345cf8 | kn_FriendPersonality_vtable (applied: `kn_friend_personality_vtable`) | void *[14] (data_00344800.c) | sure | 23 | vtable: deleting dtor kn__FriendPersonality::dtor_delete |
 | D_0035eac8 | YI_IMAGE_FREEZE_vtable (applied: `yi_image_freeze_vtable`) | Fn[4] (data_0035e020.c) | sure | 23 | vtable: deleting dtor YI__IMAGE_FREEZE::dtor_delete |
 | D_0035eae8 | YI_SPRITE_vtable (applied: `yi_sprite_vtable`) | Fn[4] (data_0035e020.c) | sure | 23 | vtable: deleting dtor YI__SPRITE::dtor_delete |
@@ -520,7 +520,7 @@ coord/tools/variants.sh (one variant per label reverted) and pick another name.
 Names were converted to snake_case (`dk_Obj2D_vtable` -> `dk_obj2d_vtable`, `YS_VOICE_EE_vtable` ->
 `ys_voice_ee_vtable`). Skipped:
 
-- `D_00361980` (worldmap_MessageWidget_vtable): functions.tsv registers 0x00361980 as func_00361980 (also used under that name); needs a registry fix first
+- `D_00361980` (worldmap_MessageWidget_vtable): was registered as func_00361980; fixed and applied 2026-12-19 (experiments/misfiled_func_1219.md)
 - `D_00362230` (Ti_MGOarashiGimObj_vtable): vtable slot 1 is Ti::MGOarashi::dtor_delete; class unclear
 - `D_00349e08` (dk_Vsync_count): role guessed (cleared in an unnamed func, "used as frame time source")
 - `D_0035f2b8` (CmTutorial_work): evidence is only "Tz::CmTutorial"

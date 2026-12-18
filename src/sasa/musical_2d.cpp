@@ -30,11 +30,11 @@ u32 func_0023c4b8(u8*, u32);
 
 static char sa_musical_2d_file_name[40] asm("sa_musical_2d_file_name");
 
-extern u32 D_0033caf4;
+extern u32 region_data_language;
 u8* sa_musical_2d_work;
 
 char* musical_2d_file_name(void) {
-    sprintf(sa_musical_2d_file_name, "file/%s/mg_lm_mu.2ld", D_0033caf4);
+    sprintf(sa_musical_2d_file_name, "file/%s/mg_lm_mu.2ld", region_data_language);
     func_002ff3fc(sa_musical_2d_file_name);
     return sa_musical_2d_file_name;
 }

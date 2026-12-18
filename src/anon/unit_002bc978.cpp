@@ -637,35 +637,35 @@ u32 sound_global_pair_get_second(u32 a0, u32 a1, u32 a2, u32 a3) {
 }  // namespace n002bd250
 
 // .rodata 0x374fa8
-extern "C" const char D_00374fa8[] = "bgm/music%03d.bgm";
+extern "C" const char bgm_music_path_fmt[] = "bgm/music%03d.bgm";
 
 // ---- 002bd260 from src/anon/batch_w35.cpp
 namespace n002bd260 {
 void sprintf(char*, const char*, ...) asm("sprintf");
 void strlen(char*) asm("strlen");
-extern char D_01e2bba0[] asm("D_01e2bba0");
-extern char D_00374fa8[] asm("D_00374fa8");
+extern char bgm_music_path_buf[] asm("bgm_music_path_buf");
+extern char bgm_music_path_fmt[] asm("bgm_music_path_fmt");
 char* SOUND__getBgmFileName(u32 a) asm("SOUND__getBgmFileName");
 char* SOUND__getBgmFileName(u32 a) {
-    sprintf(D_01e2bba0, D_00374fa8, a);
-    strlen(D_01e2bba0);
-    return D_01e2bba0;
+    sprintf(bgm_music_path_buf, bgm_music_path_fmt, a);
+    strlen(bgm_music_path_buf);
+    return bgm_music_path_buf;
 }
 }  // namespace n002bd260
 
-extern "C" const char D_00374fc0[] = "bgm/wave%04d.wd";
+extern "C" const char bgm_wave_path_fmt[] = "bgm/wave%04d.wd";
 
 // ---- 002bd2a8 from src/anon/tiny_auto80_solver.cpp
 namespace n002bd2a8 {
 u32 sound_get_bgm_wave_filename(u32) asm("_Z27sound_get_bgm_wave_filenamej");
 u32 sprintf(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z7sprintfjjjjjjjj");
 u32 strlen(u32, u32, u32, u32, u32, u32, u32, u32) asm("_Z6strlenjjjjjjjj");
-extern u8 D_00374fc0 asm("D_00374fc0");
+extern u8 bgm_wave_path_fmt asm("bgm_wave_path_fmt");
 extern u8 D_01e2bbe0 asm("D_01e2bbe0");
 u32 sound_get_bgm_wave_filename(u32 a0) asm("_Z27sound_get_bgm_wave_filenamej");
 u32 sound_get_bgm_wave_filename(u32 a0) {
     u32 result = (u32)&D_01e2bbe0;
-    ((u32(*)(u32, u32, u32))sprintf)(result, (u32)&D_00374fc0, a0);
+    ((u32(*)(u32, u32, u32))sprintf)(result, (u32)&bgm_wave_path_fmt, a0);
     ((u32(*)(u32))strlen)(result);
     return result;
 }
@@ -823,18 +823,18 @@ u32 func_002bd668(void) {
 
 // ---- 002bd680 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd680 {
-extern u32 func_003617e4 asm("func_003617e4");
-extern u8  func_003617e8 asm("func_003617e8");
+extern u32 D_003617e4 asm("D_003617e4");
+extern u8  D_003617e8 asm("D_003617e8");
 void ssl_rpc_set_pause(...) asm("ssl_rpc_set_pause");
 void Tz__MenuSound__SetPauseImpl() asm("_Z27Tz__MenuSound__SetPauseImplv");
 void Tz__MenuSound__SetPauseImpl() {
-    if (func_003617e8 != 1) {
-        u32 t = func_003617e4;
+    if (D_003617e8 != 1) {
+        u32 t = D_003617e4;
         if (t == 0) {
             ssl_rpc_set_pause(1);
-            t = func_003617e4;
+            t = D_003617e4;
         }
-        func_003617e4 = t + 1;
+        D_003617e4 = t + 1;
     }
 }
 }  // namespace n002bd680
@@ -920,15 +920,15 @@ void global_cleanup(void) {
 
 // ---- 002bd838 from src/anon/tiny_auto80_queue.cpp
 namespace n002bd838 {
-extern u32 func_003617ec asm("func_003617ec");
-extern u8  func_003617f8 asm("func_003617f8");
+extern u32 D_003617ec asm("D_003617ec");
+extern u8  D_003617f8 asm("D_003617f8");
 void voice_stream_update(...) asm("voice_stream_update");
 void sound_stream_read_done() asm("_Z22sound_stream_read_donev");
 void sound_stream_read_done() {
-    u32 t = func_003617ec;
+    u32 t = D_003617ec;
     if (t != 0) {
         voice_stream_update(t);
-        func_003617f8 = 0;
+        D_003617f8 = 0;
     }
 }
 }  // namespace n002bd838

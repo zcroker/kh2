@@ -72,7 +72,7 @@ void YS__FONT__SetImage(u32);
 s32 battle_report_counter_get(s32, s32);
 char* func_00105ee8(void);
 s32 sprintf(char*, const char*, ...);
-extern s32 D_0033caf4;
+extern s32 region_data_language;
 void func_00170518(char*, s32, s32);
 u32 func_001708f8(char*, s32);
 void func_00170950(void*);
@@ -154,7 +154,7 @@ static inline const char* nm(s32 a) {
     }
     return func_00105ee8();
 }
-static inline void mk(const char* s, char* out) { sprintf(out, "msg/%s/%s.bar", D_0033caf4, s); }
+static inline void mk(const char* s, char* out) { sprintf(out, "msg/%s/%s.bar", region_data_language, s); }
 char* YS__MESSAGE__GetFilename(s32 a) {
     mk(nm(a), s_path);
     return s_path;
@@ -185,7 +185,7 @@ void YS__MESSAGE__Exit(s32 i) {
 void YS__MESSAGE__SysInit(void) {
     char buf[48];
     for (s32 i = 0; i < 3; i++) s_files[i].file = 0;
-    sprintf(buf, "msg/%s/sys.bar", D_0033caf4);
+    sprintf(buf, "msg/%s/sys.bar", region_data_language);
     YS__MESSAGE__Set(1, YS__DATABUFF__ReadBar(buf));
 }
 

@@ -4,7 +4,7 @@
 
 extern "C" {
 const char* region_language;                        // language
-const char* D_0033caf4;                        // voice language
+const char* region_data_language;                        // voice language
 const char* D_0033caf8 = "\\SYSTEM.CNF;1";
 s32 region_mode;                                // region (1-8)
 const char* region_language_codes[8] = { "jp", "us", "uk", "it", "sp", "gr", "fr", "fm" };
@@ -32,9 +32,9 @@ void Init(s32 mode) {
     region_mode = mode;
     region_language = region_language_codes[mode - 1];
     switch (mode) {
-    case 3: D_0033caf4 = region_language_codes[1]; break;
-    case 8: D_0033caf4 = region_language_codes[0]; break;
-    default: D_0033caf4 = region_language; break;
+    case 3: region_data_language = region_language_codes[1]; break;
+    case 8: region_data_language = region_language_codes[0]; break;
+    default: region_data_language = region_language; break;
     }
 }
 
