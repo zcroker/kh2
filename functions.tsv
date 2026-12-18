@@ -6278,7 +6278,7 @@ D_0035e2e8	0035e2e8
 D_0035e370	0035e370
 yi_image_vtable	0035ead8
 yi_sprite_vtable	0035eae8
-D_0035eb28	0035eb28
+yi_vibration_active	0035eb28
 D_0035eb34	0035eb34
 yi_vibration_vtable	0035eb40
 D_0035eb48	0035eb48

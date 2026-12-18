@@ -19,7 +19,7 @@ int sceSifCheckStatRpc(Ref *r)
 /* ---- 0x3096f8 */
 typedef struct L { int f0, f4, f8, fc, f10; struct L *next; } L;
 typedef struct { char pad[0x28]; L *head; } LH;
-extern LH D_01e37200_l asm("D_01e37200");
+extern LH D_01e37200_l asm("sif_rpc_data");
 void sceSifSetRpcQueue(L *a, int b)
 {
     L *p;

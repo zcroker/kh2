@@ -8,7 +8,7 @@ const char* D_0033caf4;                        // voice language
 const char* D_0033caf8 = "\\SYSTEM.CNF;1";
 s32 D_0033cafc;                                // region (1-8)
 const char* D_0033cb00[8] = { "jp", "us", "uk", "it", "sp", "gr", "fr", "fm" };
-const char* D_0033cb20[8][3] = {
+const char* region_product_codes[8][3] = {
     { "SLPM", "662", "33" },
     { "SLUS", "210", "05" },
     { "SLES", "541", "14" },
@@ -64,7 +64,7 @@ s32 IsDebug(void) {
 }
 
 const char** GetProductCode(s32 i) {
-    return D_0033cb20[i - 1];
+    return region_product_codes[i - 1];
 }
 
 }  // namespace REGION

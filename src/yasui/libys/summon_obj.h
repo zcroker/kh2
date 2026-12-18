@@ -8,7 +8,7 @@
 
 // Layouts as summon.cpp sees them. Only the fields summon.cpp touches are named.
 
-// A party / friend object: the summon objects (D_01d49960, 0xd00 bytes) and the player
+// A party / friend object: the summon objects (ys_summon_objs, 0xd00 bytes) and the player
 // (func_001d14a0, ys_player) share this layout.
 struct YsSumObj : YsObj {
     u8 pad_0x9b4[0x1b4];

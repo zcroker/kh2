@@ -3,7 +3,7 @@
 
 // YS::SUMMON (0x1c7f10-0x1c8d80): the summon object (C2/C1 ctor, D2/D1/D0 dtors; its vtable
 // D_00351e18 stays retail .data), the summon start / appear / leave threads and the summon
-// state: D_01d49960 (the two summon objects), summon_mode (mode), D_01d49970 (seen flags).
+// state: ys_summon_objs (the two summon objects), summon_mode (mode), D_01d49970 (seen flags).
 // The data stays where it is (no definitions here); the static initialiser 0x1c8d40 and its
 // _GLOBAL__I_ stub 0x1c8d60 are plain functions, so the retail .ctors entry stays.
 
@@ -24,7 +24,7 @@ extern "C" {
 extern u8 D_00351e18[];
 extern u8 kn_friend_vtable[];
 extern u8 ys_friend_vtable[];
-extern YsSumObj* D_01d49960[2];
+extern YsSumObj* ys_summon_objs[2];
 extern s32 summon_mode;
 extern u32 D_01d49970[];
 extern YsSumGlobal save_data;
@@ -117,9 +117,9 @@ void summon_obj_ctor(YsSumObj* o, u32 model, void* pos, f32 ang)
     o->flags_768 &= ~0x10;
     s32 i;
     for (i = 0; i < 2; i++) {
-        if (!D_01d49960[i]) { D_01d49960[i] = o; break; }
+        if (!ys_summon_objs[i]) { ys_summon_objs[i] = o; break; }
     }
-    if (i > 0) func_001e02a0(o->pax_80, D_01d49960[0]->pax_80);
+    if (i > 0) func_001e02a0(o->pax_80, ys_summon_objs[0]->pax_80);
     o->field_98 = 1;
     kn__Friend___OVR_initialize(o);
 }
@@ -132,9 +132,9 @@ void YS__SUMMON__SUMMON(YsSumObj* o, u32 model, void* pos, f32 ang)
     o->flags_768 &= ~0x10;
     s32 i;
     for (i = 0; i < 2; i++) {
-        if (!D_01d49960[i]) { D_01d49960[i] = o; break; }
+        if (!ys_summon_objs[i]) { ys_summon_objs[i] = o; break; }
     }
-    if (i > 0) func_001e02a0(o->pax_80, D_01d49960[0]->pax_80);
+    if (i > 0) func_001e02a0(o->pax_80, ys_summon_objs[0]->pax_80);
     o->field_98 = 1;
     kn__Friend___OVR_initialize(o);
 }
@@ -159,8 +159,8 @@ struct SumObj : SumBase2 {
         vt = (u32)D_00351e18;
         n = 0;
         for (i = 0; i < 2; i++) {
-            if (D_01d49960[i]) {
-                if (D_01d49960[i] == (YsSumObj*)this) D_01d49960[i] = 0;
+            if (ys_summon_objs[i]) {
+                if (ys_summon_objs[i] == (YsSumObj*)this) ys_summon_objs[i] = 0;
                 else n++;
             }
         }
@@ -270,7 +270,7 @@ void func_001c83f8(u32 th)
     *(u32*)&pl->flags_108 &= ~0x100;
     *(u32*)&pl->flags_108 &= ~4;
     for (s32 i = 0; i < 2; i++) {
-        if (D_01d49960[i]) D_01d49960[i]->flags_108 &= ~1;
+        if (ys_summon_objs[i]) ys_summon_objs[i]->flags_108 &= ~1;
     }
 }
 
@@ -326,7 +326,7 @@ extern "C" {
 YsSumObj* YS__SUMMON__Appear(V4* pos, f32 ang)
 {
     YsSumEntry* e = func_001d6d88();
-    if (D_01d49960[0]) return 0;
+    if (ys_summon_objs[0]) return 0;
     summon_mode = 2;
     YsSumObj* o = (YsSumObj*)func_001050d8(3328);
     YS__SUMMON__SUMMON(o, func_0016e920(e->model), pos, ang);
@@ -352,11 +352,11 @@ extern "C" {
 // 0x1c89a8: summon leave thread.
 void YS__SUMMON__EndThread(u32 t)
 {
-    if (YS__OBJ__is_exist(D_01d49960[0])) {
+    if (YS__OBJ__is_exist(ys_summon_objs[0])) {
         s32 i;
-        func_001880b0(D_01d49960[0]->act_bytes, "leave");
+        func_001880b0(ys_summon_objs[0]->act_bytes, "leave");
         for (i = 0; i < 2; i++) {
-            while (D_01d49960[i]) func_00102448(t, 0);
+            while (ys_summon_objs[i]) func_00102448(t, 0);
         }
     }
     func_00102448(t, 2);
@@ -372,8 +372,8 @@ void func_001c8a70(void)
 
 void YS__SUMMON__Init(void)
 {
-    D_01d49960[0] = 0;
-    D_01d49960[1] = 0;
+    ys_summon_objs[0] = 0;
+    ys_summon_objs[1] = 0;
     summon_mode = 0;
 }
 
@@ -404,7 +404,7 @@ u32 SUMMON_GetCurrent(void) asm("_ZN2YS6SUMMON10GetCurrentEv");
 u32 SUMMON_GetCurrent(void)
 {
     if (SUMMON_GetMode() != 0) {
-        if (YS__OBJ__is_exist(D_01d49960[0]) != 0) return func_0016a070(D_01d49960[0]);
+        if (YS__OBJ__is_exist(ys_summon_objs[0]) != 0) return func_0016a070(ys_summon_objs[0]);
     }
     return 0;
 }

@@ -288,7 +288,7 @@ void func_0028d8c0(u8*, s32, u32, u32, u32, s32, s32, s32) asm("func_0028d8c0");
 extern s8 D_0035ed44 asm("D_0035ed44");
 extern u8* D_0035ed34 asm("D_0035ed34");
 extern void* heco_top_sel asm("heco_top_sel");
-extern u32 D_0035ed28 asm("D_0035ed28");
+extern u32 heco_layout asm("heco_layout");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 s32 func_0028afa8(void*) asm("func_0028afa8");
 u8* func_002891b8(void*, s32) asm("func_002891b8");
@@ -314,7 +314,7 @@ void Tz__HECO__CreateNewMark(void) {
         s32 m = D_0035ed44;
         u8 on = (m >> heco_nth_enabled_index(i)) & 1;
         if (on) {
-            func_0028d8c0(D_0035ed34 + i * 408, id, 0, 0, D_0035ed28, 83, -1, 0);
+            func_0028d8c0(D_0035ed34 + i * 408, id, 0, 0, heco_layout, 83, -1, 0);
             func_0028dcc0(D_0035ed34 + i * 408, nd);
             func_00139648(D_0035ed34 + i * 408);
             s32 x = func_0023aa18(sub);

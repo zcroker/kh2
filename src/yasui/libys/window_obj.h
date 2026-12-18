@@ -67,7 +67,7 @@ YS_WIN_SIZE(YsMessageDraw, 0x50);
 
 union YsWord { u32 u; s32 s; f32 f; };
 
-// YS::WINDOW (0x84 bytes): on the priority-sorted list D_01c6ced0.
+// YS::WINDOW (0x84 bytes): on the priority-sorted list ys_window_list.
 struct YsWindow {
     union {              // 0x00
         void* vt;

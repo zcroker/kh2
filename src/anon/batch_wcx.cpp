@@ -396,8 +396,8 @@ void func_0016be00(u8*, u16);
 void YS__BTLOBJ___OVR__dead(u8*);
 void YS__PIERROT___OVR__dead(u8* p);  // 0x001b40e0: definition moved into src/anon/unit_001b2780.cpp
 
-extern u8* D_01d48da0;
-static inline u8* NextB(u8* n) { if (!n) return D_01d48da0; return *(u8**)(n + 2228); }
+extern u8* ys_obj_list;
+static inline u8* NextB(u8* n) { if (!n) return ys_obj_list; return *(u8**)(n + 2228); }
 typedef s32 (*Fn60)(u8*);
 void YS__OBJ__Show(s32 lv);  // 0x001b9f80: definition moved into src/anon/unit_001b9880.cpp
 
@@ -1663,7 +1663,7 @@ void YS__SPECIAL_COMMAND__set(u8*, u32, u32, u32, u32);
 void func_001d48e8(u8*, u32, u8*);
 void YS__PLAYER_COMMAND__open(u8*, s32, s32);
 void YS__PLAYER_COMMAND__set_special_command(u8* p, u32 a, u32 b, u32 c, u32 d);  // 0x001bdb70: definition moved into src/anon/unit_001bc568.cpp
-extern u32 D_01d49960;
+extern u32 ys_summon_objs;
 extern u32 summon_mode;
 extern u8 D_0036e068[];
 u8* func_001d6d88(void);

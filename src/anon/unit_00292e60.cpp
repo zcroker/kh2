@@ -780,28 +780,28 @@ void JMData::LoadObjRequest(s32 a0, bool a1) {
 
 // 00293cb8 (was src/anon/batch_w77.cpp)
 namespace n00293cb8 {
-extern const char* D_0035f508[] asm("D_0035f508");
-extern const char* D_0035f500 asm("D_0035f500");
-extern const char* D_0035f504 asm("D_0035f504");
+extern const char* jiminy_bar_name[] asm("jiminy_bar_name");
+extern const char* jiminy_ext_2ld asm("jiminy_ext_2ld");
+extern const char* jiminy_ext_bin asm("jiminy_ext_bin");
 void func_00253b30(char*, const char*) asm("func_00253b30");
 void strcat(char*, const char*) asm("strcat");
 /*TARGET 00293cb8*/
 void Tz__JMData__MakeFname(char* buf, s32 k, const char* s) asm("Tz__JMData__MakeFname");
 void Tz__JMData__MakeFname(char* buf, s32 k, const char* s)
 {
-    func_00253b30(buf, D_0035f508[k]);
+    func_00253b30(buf, jiminy_bar_name[k]);
     if (k == 2 && s) {
         strcat(buf, s);
-        strcat(buf, D_0035f500);
+        strcat(buf, jiminy_ext_2ld);
     } else if (k == 3) {
         strcat(buf, s);
-        strcat(buf, D_0035f504);
+        strcat(buf, jiminy_ext_bin);
     } else if (k == 4) {
         strcat(buf, s);
-        strcat(buf, D_0035f500);
+        strcat(buf, jiminy_ext_2ld);
     } else if (k == 5) {
         strcat(buf, s);
-        strcat(buf, D_0035f504);
+        strcat(buf, jiminy_ext_bin);
     }
 }
 }  // namespace n00293cb8

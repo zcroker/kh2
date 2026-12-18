@@ -5,7 +5,7 @@
  * the game links. It is not covered by this project's MIT License.
  * Linked unit (linked_units.tsv, cc=ee-gcc2.96 -G8), the first part of the object: 0x2f1b48-0x2f1cc0. 0x2f1cc0
  * and 0x2f1d30 are sifrpc_002f1cc0.c / sifrpc_002f1d30.c and 0x2f1da0-0x2f1e18 is sifrpc_002f1da0.c (all -G8 rows).
- * Its .rodata (the two error strings) is at 0x3762a0. The semaphore id D_00378ae0 is a small-data variable, read
+ * Its .rodata (the two error strings) is at 0x3762a0. The semaphore id rpc210_sema is a small-data variable, read
  * gp-relative (GPREL16 against kh2.ld's _gp, gp-0x1d20). The client data (0x1e2d900) and the send buffer
  * (0x1e2d940) by name. */
 typedef struct { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam;
@@ -21,7 +21,7 @@ extern int func_003094b8(ClientData *, int, int, void *, int, void *, int, void 
 extern ClientData D_01e2d900;
 extern int D_01e2d940[16];
 
-extern int D_00378ae0;
+extern int rpc210_sema;
 
 void rpc210_end_callback(void *);
 
@@ -31,8 +31,8 @@ int rpc210_client_bind(void)
     int i;
     s.initCount = 1;
     s.maxCount = 1;
-    D_00378ae0 = CreateSema(&s);
-    if (D_00378ae0 == -1) {
+    rpc210_sema = CreateSema(&s);
+    if (rpc210_sema == -1) {
         printf("CreateSema Error\n");
         while (1) ;
     }
@@ -51,6 +51,6 @@ int rpc210_client_bind(void)
 
 int rpc210_call_cmd1(void *r)
 {
-    WaitSema(D_00378ae0);
+    WaitSema(rpc210_sema);
     return func_003094b8(&D_01e2d900, 1, 1, D_01e2d940, 32, r, 32, rpc210_end_callback, 0);
 }

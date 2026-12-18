@@ -244,20 +244,20 @@ void ryj__EFFECT__dtor(RyjEffectObj* o) {
 // ---- 001dc488 from src/anon/batch_w8.cpp
 namespace n001dc488 {
 typedef u32 (*VR3)(void*, u32, u32);
-extern void** D_01d5bb00 asm("D_01d5bb00");
+extern void** ryj_effect_allocator asm("ryj_effect_allocator");
 u32 ryj__EFFECT__operator_new(u32 x) asm("ryj__EFFECT__operator_new");
 u32 ryj__EFFECT__operator_new(u32 x) {
-    void** o = D_01d5bb00;
+    void** o = ryj_effect_allocator;
     return ((VR3)(*(void***)o)[0])(o, x, 0);
 }
 }  // namespace n001dc488
 
 // ---- 001dc4b8 from src/anon/batch_w9.cpp
 namespace n001dc4b8 {
-extern void* D_01d5bb00 asm("D_01d5bb00");
+extern void* ryj_effect_allocator asm("ryj_effect_allocator");
 void ryj__EFFECT__operator_delete(u32 a) asm("ryj__EFFECT__operator_delete");
 void ryj__EFFECT__operator_delete(u32 a) {
-    void* o = D_01d5bb00;
+    void* o = ryj_effect_allocator;
     (*(void (**)(void*, u32))(*(u8**)o + 4))(o, a);
 }
 }  // namespace n001dc4b8
@@ -799,7 +799,7 @@ struct Obj1dc;
 struct Vt1dc { s32 (*f0)(Obj1dc*, s32, s32); };
 struct Obj1dc { Vt1dc* vt; };
 struct Pair1dc { s32 a; s32 b; };
-extern Obj1dc* D_01d5bb00 asm("D_01d5bb00");
+extern Obj1dc* ryj_effect_allocator asm("ryj_effect_allocator");
 extern s32 D_01d5bb04 asm("D_01d5bb04");
 extern s32 D_01d5bb08 asm("D_01d5bb08");
 extern Pair1dc ryj_effect_list asm("ryj_effect_list");
@@ -808,9 +808,9 @@ void pppInitPartRender(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, u
                    u64 d0, u64 d1, u64 d2, u64 d3, u64 d4, u64 d5) asm("pppInitPartRender");
 void ryj__EFFECT__Init(Obj1dc* o, s32 a, s32 b) asm("ryj__EFFECT__Init");
 void ryj__EFFECT__Init(Obj1dc* o, s32 a, s32 b) {
-    D_01d5bb00 = o;
+    ryj_effect_allocator = o;
     D_01d5bb04 = o->vt->f0(o, a, 0);
-    D_01d5bb08 = D_01d5bb00->vt->f0(D_01d5bb00, b, 0);
+    D_01d5bb08 = ryj_effect_allocator->vt->f0(ryj_effect_allocator, b, 0);
     pppInitPartRender(D_01d5bb04, a, D_01d5bb08, b, 512, 448, 512, 416, 112, 216, 0, 0x800d8, 0x31000070,
                   0x730000007000ULL, 0x19f000001ff0000ULL, 0x5000d, 0, 1);
     Pair1dc* p = &ryj_effect_list;
@@ -825,7 +825,7 @@ namespace n001dced0 {
 struct VObj { void** vt; };
 void ryj__EFFECT__free_all(void) asm("ryj__EFFECT__free_all");
 void ryj__EFFECT__Monochrome(s32) asm("ryj__EFFECT__Monochrome");
-extern VObj* D_01d5bb00 asm("D_01d5bb00");
+extern VObj* ryj_effect_allocator asm("ryj_effect_allocator");
 extern u32 D_01d5bb04 asm("D_01d5bb04");
 extern u32 D_01d5bb08 asm("D_01d5bb08");
 extern u8 D_00352af0 asm("D_00352af0");
@@ -833,11 +833,11 @@ void ryj__EFFECT__release_all(void) asm("ryj__EFFECT__release_all");
 void ryj__EFFECT__release_all(void) {
     ryj__EFFECT__free_all();
     if (D_01d5bb04) {
-        ((void (*)(void*, u32))D_01d5bb00->vt[1])(D_01d5bb00, D_01d5bb04);
+        ((void (*)(void*, u32))ryj_effect_allocator->vt[1])(ryj_effect_allocator, D_01d5bb04);
         D_01d5bb04 = 0;
     }
     if (D_01d5bb08) {
-        ((void (*)(void*, u32))D_01d5bb00->vt[1])(D_01d5bb00, D_01d5bb08);
+        ((void (*)(void*, u32))ryj_effect_allocator->vt[1])(ryj_effect_allocator, D_01d5bb08);
         D_01d5bb08 = 0;
     }
     ryj__EFFECT__Monochrome(0);
@@ -986,11 +986,11 @@ namespace n001dd220 {
 typedef RyjEffectObj EFF;  // next at 0x28
 extern EFF* ryj_effect_list[2] asm("ryj_effect_list");
 extern s32 D_00352ae8 asm("D_00352ae8");
-extern void* D_01d5bb00 asm("D_01d5bb00");
+extern void* ryj_effect_allocator asm("ryj_effect_allocator");
 s32 func_001dd220(void) asm("func_001dd220");
 s32 func_001dd220(void) { return D_00352ae8; }
 void* func_001dd230(void) asm("func_001dd230");
-void* func_001dd230(void) { return D_01d5bb00; }
+void* func_001dd230(void) { return ryj_effect_allocator; }
 EFF* func_001dd240(EFF* e) asm("func_001dd240");
 EFF* func_001dd240(EFF* e) {
     if (!e) e = ryj_effect_list[0];

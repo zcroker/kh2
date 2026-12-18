@@ -9,7 +9,7 @@ typedef struct { int count; int max_count; int init_count; int wait_threads; uns
 extern int func_00305620(SemaParam *);
 extern int func_00305630(int);
 extern int func_00305660(int);
-extern char D_01e37200[];
+extern char sif_rpc_data[];
 extern void sifrpc_free_packet(void *);
 
 /* ---- 0x308f00 */
@@ -52,7 +52,7 @@ extern RpcPkt *func_00308cf8_r(void *) asm("sifrpc_get_packet");
 int sceSifGetOtherData(RpcCmd *cd, int a, int b, int c, int mode)
 {
     SemaParam sp;
-    RpcPkt *p = func_00308cf8_r(D_01e37200);
+    RpcPkt *p = func_00308cf8_r(sif_rpc_data);
     if (p == 0)
         return -1;
     cd->pkt = p;
@@ -143,7 +143,7 @@ int sceSifBindRpc(RpcClient *cd, int sid, int mode)
     BindPkt *bind;
     cd->command = 0;
     cd->server = 0;
-    bind = func_00308cf8_b(D_01e37200);
+    bind = func_00308cf8_b(sif_rpc_data);
     if (bind == 0)
         return -1;
     cd->pkt_addr = bind;

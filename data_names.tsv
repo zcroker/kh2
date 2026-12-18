@@ -18,6 +18,7 @@ saveflag_bits	0032df30	sure: YS::SAVEFLAG::Set sets bit n of D_0032df30[n>>5]
 jigsaw_bits	0032dfd0	sure: YS::JIGSAW::is_get tests D_0032dfd0[id].w bits
 saveram_battle	0032e020	likely: passed to YS::SAVERAM_BATTLE::inc_kill_count / get_partram / get_formram
 magic_mp_drive_bits	0032f274	sure: MAGIC::MpDriveEnable clears bit a
+region_product_codes	0033cb20	common/region.cpp: const char *X[8][3] = {"SLPM","662","33"}, {"SLUS","210","05"}...; GetProductCode returns X[i-1]
 kn_camera_vtable	0033cc50	sure: vtable: dtor _ZN2kn6CameraD1Ev (slot 0); 33 uses
 kn_friend_party_chara	00341708	sure: void*[6]: Friend::getPartyChara(index) returns D_00341708[index]; kn::Friend::setPartyCharaAddress fills it
 kn_friend_vtable	00345c08	sure: vtable: dtor kn__Friend__dtor (slot 0); 18 uses
@@ -98,6 +99,9 @@ dk_mission_gauge_vtable	0034a5d0	sure: vtable: deleting dtor dk__MISSION_GAUGE::
 dk_get_munny_vtable	0034a618	sure: vtable: deleting dtor dk__GET_MUNNY::dtor_delete
 dk_next_exp_vtable	0034a660	sure: vtable: deleting dtor dk__NEXT_EXP::dtor_delete
 dk_levelup_info_vtable	0034a700	likely: vtable: dk::LEVELUP_INFO::update
+pointlight_src	0034a778	pointlight_init: X = file header + h->off (24-byte entries: id, x, y, z, w...); set/clear_flag_by_id match X[i].id
+pointlight_count	0034a77c	pointlight_init: X = h->size / 24; loop bound of every pointlight_* function
+pointlight_work	0034a790	pointlight_init allocates count*64 bytes into X; pointlight_calc_color / exit / set_flag use it
 dk_cache_buff_layout_vtable	0034a7a0	sure: vtable: deleting dtor dk__CacheBuffLayout::dtor_delete
 dk_layout_vtable	0034a7c0	sure: vtable: deleting dtor dk__Layout::dtor_delete
 dk_face_vtable	0034a800	sure: vtable: deleting dtor dk__FACE::dtor_delete
@@ -122,6 +126,7 @@ pad_ports	0034d3c0	likely: pad_read_all_ports / pad_init_ports loop over it
 pad_ports_logical	0034d6c0	likely: pad_lock_all / pad_update_logical_all loop over it
 bd_trap_table_0	0034d8b0	likely: struct BdMethod[105]; entry 0 of D_0034dbf8
 bd_trap_tables	0034dbf8	likely: void*[12] list of the trap tables above (index = trap table number); passed as &D_0034dbf8 to func_001da558 (BD VM setup)
+obj_entry_kind_names	0034dc30	contents: { "PLAYER", "FRIEND", "NPC", "BOSS", "ZAKO", "WEAPON", "E_WEAPON", "SP", "F_OBJ", "BTLNPC", ... } after "00objentry.bin"
 ys_cache_buff_list	0034dca0	likely: list header (.first/.last/.head/.tail) walked by YS::CACHE_BUFF::Link/clearLink/SearchByName/remove_header
 bd_trap_table_1	0034dd00	sure: struct BdMethod[369] {func, nargs}: script (BD) trap functions trap_obj_set_rot, trap_obj_set_wish_dir, YS::trap_sysobj_moveto ...; entry 1 of D_0034dbf8
 ys_tutorial_pause_vtable	0034e888	sure: vtable: deleting dtor YS__TUTORIAL_PAUSE__dtor_delete (slot 1); 9 uses
@@ -150,6 +155,10 @@ ys_window_base_vtable	00350bb0	likely: vtable: only YS::WINDOW_BASE / YS::WINDOW
 ys_window_credit_vtable	00350bf0	sure: vtable: dtor YS__WINDOW_CREDIT::dtor
 ys_window_obj2d_vtable	00350c30	sure: vtable: deleting dtor YS__WINDOW_OBJ2D::dtor_delete
 ys_window_vtable	00350c50	sure: vtable: dtor YS__WINDOW::dtor
+kh2_idx_path	00350c8c	contents: pointer to "\\KH2.IDX;1"; passed to cd_search_file_retry
+kh2_img_path	00350c90	contents: pointer to "\\KH2.IMG;1" (entry after kh2_idx_path)
+ovl_idx_path	00350c94	contents: pointer to "\\OVL.IDX;1"
+ovl_img_path	00350c98	contents: pointer to "\\OVL.IMG;1"
 ys_voice_read_end	00350df8	sure: YS::VOICE::ReadEnd clears it
 ys_voice_ee_vtable	00350e48	sure: vtable: dtor YS__VOICE_EE::dtor
 ys_voice_iop_vtable	00350e60	sure: vtable: deleting dtor YS__VOICE_IOP::dtor_delete
@@ -201,6 +210,7 @@ sa_musical_target_vtable	0035e2a8	sure: vtable: deleting dtor sa__MUSICAL_TARGET
 sa_countdown_vtable	0035e340	sure: vtable: deleting dtor sa__COUNTDOWN::dtor_delete
 yi_mcard_queue_head	0035e360	likely: (x + 1) & 63 ring index in YI::MCARD::queue_* functions
 yi_mcard_queue_tail	0035e364	likely: second (t + 1) & 63 ring index next to D_0035e360
+yi_mcard_queue_serial	0035e368	YI::MCARD::queue_*: request p->id = X; X = serial + 1 (set to 1 at init)
 yi_mcard_cmd_step	0035e374	likely: step of the command state machine (comment at 00234f60 "D_0035e374 = step")
 yi_mcard_command_table	0035e380	likely: Fn[16]: memory card command handlers, slot 1 = YI::MCARD::command_get_info
 yi_image_freeze_vtable	0035eac8	sure: vtable: deleting dtor YI__IMAGE_FREEZE::dtor_delete
@@ -208,22 +218,32 @@ yi_image_vtable	0035ead8	sure: vtable: deleting dtor YI__IMAGE::dtor_delete
 yi_sprite_vtable	0035eae8	sure: vtable: deleting dtor YI__SPRITE::dtor_delete
 yi_sequence_vtable	0035eaf8	sure: vtable: holds YI::SEQUENCE deleting dtor (_ZN2YI8SEQUENCED0Ev)
 yi_layout_vtable	0035eb08	sure: vtable: deleting dtor YI__LAYOUT::dtor_delete
+yi_vibration_active	0035eb28	YI::VIBRATION::Create sets 1, Reset sets 0; the vibration task kills itself when X == 0
 yi_vibration_vtable	0035eb40	sure: vtable: deleting dtor YI__VIBRATION::dtor_delete
 tz_menu_obj_vtable	0035eb60	sure: vtable: deleting dtor Tz__MenuObj::dtor_delete
 tz_layout_vtable	0035eb98	sure: vtable: deleting dtor Tz__Layout::dtor_delete
 tz_lay_file_vtable	0035ebd8	sure: vtable: deleting dtor Tz__LayFile::dtor_delete
+mcard_icon_sys_name	0035ebf8	contents: pointer to "icon.sys"; Tz::MCard compares save entry names with it
+mcard_icon_name	0035ebfc	contents: pointer to "kh2.ico" (memory-card file table with icon.sys)
+mcard_sys_icon_name	0035ec00	contents: pointer to "kh2sys.ico"
+mcard_sys_dir_name	0035ec04	contents: pointer to "SLPM-66676COM-SYS" (system save directory)
 m_card_info	0035ec94	sure: MCard::GetMCInfo returns it; Tz::MCard::SetFreeSize writes +2
 m_card_system_mode	0035eca8	sure: MCard::SetSystemMode stores it
 menu_sound_bg_se	0035ecd4	sure: MenuSound::PlayBgSE stores SOUND::createSe()
 heft_top_sel	0035ece8	likely: Tz::HEFT::Setup/CtrlTop selector
 heft_sel	0035ecec	likely: Tz::HEFT::SetupSel selector
+heft_layout	0035ecf0	Tz::HEFT: X = NewLayout(); heft_top_sel and heft_sel items are set on it; Exit deletes it
+heft_help_msg	0035ed08	Tz::HEFT: Tz__SmHelpMsg__Create(X, 30003, heft_layout, ...); Exit runs Tz__SmHelpMsg__dtor(X)
 heco_top_sel	0035ed20	likely: Tz::Select used by Tz::HECO::Setup/CtrlTop (Tz::Select::SetCurrent)
 heco_sel	0035ed24	likely: Tz::Select used by Tz::HECO::SetupSel
+heco_layout	0035ed28	Tz::HECO: X = NewLayout() + CreateLay(30002) in Setup; heco_top_sel items and the help message use it; Exit deletes it
+heco_help_msg	0035ed38	Tz::HECO: Tz__SmHelpMsg__Create(X, 30003, heco_layout, ...); Exit runs Tz__SmHelpMsg__dtor(X)
 heco_sel_info	0035ed40	likely: Tz::HECO::CleateSelInfo / UpdateScore
 mumi_top_sel	0035ed4c	likely: Tz::MUMI::Setup/CtrlTop selector
 mumi_sel	0035ed50	likely: Tz::MUMI::SetupSel selector
 trte_top_sel	0035ed70	likely: Tz::TRTE::Setup/CtrlTop selector
 trte_sel	0035ed74	likely: Tz::TRTE::SetupSel selector
+trte_layout	0035ed78	Tz::TRTE: trte_sel items set with Tz__Select__SetItem(trte_sel, ..., X, ...); all users Tz__TRTE__*
 hbte_top_sel	0035eda8	likely: Tz::HBTE::Setup/CtrlTop selector
 hbte_sel	0035edac	likely: Tz::HBTE::SetupSel selector
 ttpt_top_sel	0035edcc	likely: Tz::TTPT::Setup/CtrlTop selector
@@ -233,8 +253,10 @@ lmmu_top_sel	0035ee34	likely: Tz::LMMU::Setup/CtrlTop selector
 lmmu_sel	0035ee38	likely: Tz::LMMU::SetupSel selector
 cana_top_sel	0035ee58	likely: Tz::CANA::ControlMenu/Setup selector
 cana_sel	0035ee5c	likely: Tz::CANA::ControlSel/SetupSel selector
+cana_layout	0035ee60	Tz::CANA: X = new layout, Tz__Layout__SetImageCache(X), Tz__LayMsg__create(..., X, ...); all users Tz__CANA__*
 camp_menu_world_map_type	0035eeb0	sure: Tz::CampMenu::SetWorldMapType stores it
 camp_menu_jm_start_menu	0035eebc	sure: CampMenu::SetJmStartMenu stores it
+menu_2ld_file_names	0035eec0	contents: { "pause.2ld", "save.2ld", "camp.2ld", "jmemo.2ld", "itemshop.2ld", "gm_ps.2ld" }; loader at 0x2530c8 reads X[i]
 cm_data_back_read	0035ef58	sure: CMData::isBackRead returns it
 cm_top_cur_pos	0035ef78	sure: CmTop_GetCurPos(index) reads s16 [index]
 cm_top_party_info	0035f010	sure: CmTop_GetPartyInfo returns it; CmTop_GetItemInfo returns word +4
@@ -288,6 +310,9 @@ tz_menu_file_vtable	0035f4b0	sure: vtable: deleting dtor Tz__MenuFile::dtor_dele
 unit_load_cache	0035f4d4	likely: Tz::UnitLoad (alloc D_0035f4bc * 16)
 chg_weapon_pause	0035f4f0	sure: Tz::ChgWeapon::SetPause sets 1
 chg_member_member	0035f4f4	sure: ChgMember::GetMember returns it
+jiminy_ext_2ld	0035f500	contents: pointer to ".2ld"; strcat into a Jiminy file name
+jiminy_ext_bin	0035f504	contents: pointer to ".bin"; strcat into a Jiminy file name
+jiminy_bar_name	0035f508	contents: pointer to "jiminy.bar"
 jm_album_image_names	0035f520	sure: JmAlbum::GetImageName(index) returns word [index]
 jm_info_init	0035f570	sure: JmInfo::isInit returns D_0035f570 != 0
 jm_dic_work	0035f5ac	likely: Tz::JmDic::UpdateCharaSel / MovePage (->names, ->ids)
@@ -372,6 +397,18 @@ menu_sound_pause_active	003638c0	sure: MenuSound::isPauseActive returns it
 rand_state	003638d0	sure: int: Rand/rnd do seed *= 69069 (0x10dcd) and return it
 ys_landing_list	00363c24	sure: YS::LANDING::GetList returns it
 sce_gs_gparam	00363c40	sure: sceGsGetGParam returns &D_00363c40 (libgraph)
+dbc_initialized	00363d10	sceDbcInit returns early if X == 1 and sets it to 1 at the end; sceDbcEnd checks it
+pad2_state_names	00363d38	contents { "NOLINK", "STABLE", "EXECCMD", "ERROR" }; scePad2StateIntToStr copies X[state]
+cdvd_debug_level	00363d90	libcdvd: every scePrintf ("Libcdvd bind err CdSearchFile", "ee call cmd search") is guarded by X > 0
+cdvd_callback_thread_id	00363d94	sceCdInitEeCB: X = CreateThread(...); StartThread(X); cdvd_end_command_callback checks it
+cdvd_ncmd_sema	00363da8	cdvd_create_semaphores creates it; cdvd_check_ncmd / sceCdSearchFile poll and signal it (N-command lock)
+cdvd_scmd_sema	00363dac	cdvd_create_semaphores creates it; cdvd_check_scmd polls and signals it (S-command lock)
+cdvd_disk_ready_sema	00363db0	cdvd_create_semaphores creates the third semaphore; sceCdDiskReady is its only other user
+cdvd_ncmd_num	00363db4	sceCdSync waits while X != 0 or the ncmd RPC is busy; cleared by cdvd_end_command_callback
+mc_cur_cmd	00365948	libmc: each sceMc* call stores its command number (20, 2, 11, 3...); sceMcSync returns it in *cmd and clears it
+mc_sema_regs	0036594c	sceMcInit creates it with SemaParam option string "sceMc_sema_regs"; sceMcEnd deletes it
+mc_sema_timer	00365950	sceMcInit creates it with option "sceMc_sema_timer"; mc_rpc_end_callback signals it
+thread_top_id	003660d0	InitThread: X = CreateThread(top thread); StartThread(X, thread_top_arg)
 vmi_class_type_info_vtable	003677b8	sure: vtable: dtor __vmi_class_type_info__dtor (slot 0); 8 uses
 si_class_type_info_vtable	003677e8	sure: vtable: dtor __si_class_type_info__dtor (slot 0); 8 uses
 class_type_info_vtable	00367818	sure: vtable: dtor __class_type_info__dtor (slot 0); 10 uses
@@ -382,9 +419,12 @@ ys_item_magic_to_item	0036d468	sure: YS::ITEM::MagicToItem returns D_0036d468[a0
 str_ryj_assertion_failed	0036e978	sure: rodata "RyjAssertion failed: %s\n"; printf'd by ryj_assert_fail_msg, pppLoopEnd
 str_assert_file_line	0036e998	sure: rodata "   File %s, Line %u\n"; printf'd after D_0036e978
 str_part_mng_c	0036e9d0	sure: rodata "partMng.c": file name passed to the ryj assert helper in ppp part code
+rpc210_sema	00378ae0	sifrpc_002f1b48.c: X = CreateSema in rpc210_client_bind; WaitSema(X) around rpc210 calls
 kn_friend_warp_points	003a9040	sure: kn::Friend::addWarpPoint / invalidateWarpPoint pass &D_003a9040 to kn::PositionBuffer
+dk_bgse_loaded_info	003b8b20	harata/libdk/bgse.cpp: dk::BGSE load functions return early when the new SE info equals X, then copy it into X
 dk_bgse_back_ground_se_bank	003b8b38	sure: dk::BGSE::getBackGroundSeBank returns it
 dk_fog_default	004f3694	sure: getFogDefault returns &D_004f3694
+dk_obj_occ_list	004f41c0	dk::ObjOcc setup/destroy/init/each: head/tail list of occluder objects
 friend_table	01c60528	sure: FRIEND_Get(index) returns word index of this table
 ys_weapon_entry_table	01c60888	sure: YS::WEAPON_ENTRY::SysInit stores its argument
 ys_weapon_mset_table	01c6088c	sure: YS::WEAPON_MSET::SysInit stores its argument
@@ -394,9 +434,12 @@ ys_status_lock_on_ratio	01c61968	sure: STATUS::GetLockOnRatio returns it
 ys_status_lock_out_range	01c6196c	sure: STATUS::GetLockOutRange returns it
 sys_arif	01c61af0	sure: sys_table_set_arif
 sys_ftst	01c6cc50	sure: sys_table_set_ftst
+ys_window_list	01c6ced0	YS::WINDOW: list of all windows sorted by priority (head/tail, link at +124); WINDOW ctor/Init/dtor
 sys_lvup	01d48cb4	sure: sys_table_set_lvup
 progress_wldf	01d48d90	sure: progress_table_set_wldf
 sys_cmd	01d48d98	sure: sys_table_set_cmd
+ys_obj_list	01d48da0	YS::OBJ::link / ExecAllTask / DestroyTask: head/tail list of all YS::OBJ objects
+ys_obj_exec_list	01d48db0	YS::OBJ::sys_exec / CalcMotion: head/tail list linked through exec_next
 sys_bons	01d49358	sure: sys_table_set_bons
 sys_btlv	01d49360	sure: sys_table_set_btlv
 sys_patn	01d49510	sure: sys_table_set_patn
@@ -404,6 +447,7 @@ sys_sklt	01d49558	sure: sys_table_set_sklt
 sys_plrp	01d4955c	sure: sys_table_set_plrp
 progress_epsd	01d49560	sure: progress_table_set_epsd
 progress_wlds	01d49568	sure: progress_table_set_wlds
+ys_summon_objs	01d49960	yasui/libys/summon.cpp: the two summon objects; YS::SUMMON stores o in the first free X[i], summon_obj dtor clears it
 summon_mode	01d49968	sure: SUMMON_GetMode returns it
 sys_rcct	01d5ba04	sure: sys_table_set_rcct
 sys_evtp	01d5ba0c	sure: sys_table_set_evtp
@@ -412,6 +456,7 @@ progress_link	01d5ba6c	sure: progress_table_set_link
 sys_fmlv	01d5ba70	sure: sys_table_set_fmlv
 sys_sumn	01d5ba98	sure: sys_table_set_sumn
 sys_enmp	01d5baac	sure: sys_table_set_enmp
+ryj_effect_allocator	01d5bb00	ryj::EFFECT Init/SortEffect/operator new/delete: X->vt->alloc(X, n, 0) allocator object
 ke_lns_default_head	01d9e360	likely: bss: empty/default KeLns drawer head (KeLnsClm/Arnd/Crn/Fls _Init set obj = &D_01d9e360)
 ppp_part_mng	01d9e6e0	likely: bss pointer: current particle part manager (comment "Particle part manager (336 bytes; the current one is D_01d9e6e0)"); getter GDev
 ppp_data_header	01d9e6e4	likely: bss pointer: loaded ppp resource header (sets at +0x10, shapes at +0x14 per comments); set to &D_01d9e6b8
@@ -420,10 +465,25 @@ ppp_view_matrix	01d9e840	likely: bss matrix: camera view matrix (comment on 0021
 ppp_proj_matrix	01d9e8c0	likely: bss matrix: projection (comment "D_01d9e8c0 projection"); FMTX
 ppp_stop	01d9ea9c	likely: bss int: getter GStop; ppp handlers return early when non-zero
 ppp_perf_counters	01da8cd0	likely: bss MdlCounters[]: used by pppPartDrawReady, ppp_format_performance, pppPrintPerformance
+sa_event_message_slots	01dad9c0	sa::EVENT initMessage clears 32 slots; ensureMessage / set_bin_seq_wait_message / set_bin_seq_mes use X[i].obj
 mcard_result_info_root	01dae43c	sure: MCARD::GetResultInfoRoot returns it
 mcard_result_change_dir	01dae44c	sure: MCARD::GetResultChangeDir returns it
 mcard_port	01dae478	likely: passed as port to sceMcOpen/GetDir/GetInfo/Format in YI::MCARD commands
 mcard_slot	01dae47c	likely: paired with D_01dae478, set to the slot
 se_bank_table	01e2a410	likely: used by SE_BANK::setFieldMode/clearField/backGroundClear/backGroundDestroy
 sound_node_list	01e2aa80	likely: list head walked by ct_next/nextA (SOUND::calcSe3D, se3d_node_destroy)
+ti_path_list	01e2be18	Ti::Path ctor appends this to X (head/tail), dtor unlinks, delete_all walks it
+dbc_rpc_client	01e2d980	sceDbcInit: sceSifBindRpc(&X, 0x80001300); client of libdbc sceSifCallRpc calls
+dbc_rpc_buf	01e2da80	libdbc: send and receive buffer (144 bytes) of sceSifCallRpc(dbc_rpc_client, ...)
+dbc_sema	01e2fe40	sceDbcInit creates it with option "sceDbc_sema"; sceDbcEnd deletes it
+cdvd_user_callback	01e331c0	sceCdCallback stores the user callback here and returns the old one; cdvd_callback_thread calls it
+mc_rpc_client	01e33480	libmc: sceSifBindRpc(&X, 0x80000400) in sceMcInit; client of every sceSifCallRpc in libmc
+mc_rpc_send_buf	01e33500	libmc: send buffer (48 bytes) of sceSifCallRpc(&mc_rpc_client, ...)
+mc_rpc_recv_buf	01e34a40	libmc: receive buffer of sceSifCallRpc; sceMcInit checks [1]/[2] versions, returns [0]
+thread_top_sema	01e34e80	InitThread: X = CreateSema(...); iRotateThreadReadyQueue signals it
+thread_top_arg	01e34e88	InitThread: argument block passed to StartThread(thread_top_id, X); iRotateThreadReadyQueue writes the request
+sif_cmd_data	01e357d8	sceSifInitCmd fills pktbuf/cmdbuf/iopbuf; the getter at 0x3081d0 returns &X (SIF command state)
 sce_sif_sreg	01e35980	sure: sceSifGetSreg(i) returns D_01e35980[i] (libkernl)
+sif_rpc_data	01e37200	sceSifInitRpc fills pkt/pktlen; used by sceSifBindRpc/sceSifCallRpc/sceSifGetOtherData (SIF RPC state)
+alarm_count	80076700	kernel_SetAlarm refuses when X >= 64 and increments it; kernel_alarm_handler / ReleaseAlarm loop i < X
+alarm_table	80076740	kernel_SetAlarm / kernel_alarm_handler / kernel_ReleaseAlarm: 64-entry alarm array indexed up to alarm_count

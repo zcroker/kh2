@@ -4,9 +4,9 @@
  * Linked unit (linked_units.tsv, as=ee-as): the T3_COUNT read is a plain volatile load; the assembler
  * moves it into the jal delay slot, as in the original. */
 typedef struct { unsigned short target; unsigned short time; int id; void *callback; void *common; void *gp; } Alarm;
-extern int D_80076700;
+extern int alarm_count;
 extern unsigned long D_80076708;
-extern Alarm D_80076740[];
+extern Alarm alarm_table[];
 extern int func_00076038(int, int);
 extern void func_00076460(int);
 
@@ -16,21 +16,21 @@ int kernel_ReleaseAlarm(int id)
     int ret = -1;
     unsigned short time;
 
-    if (D_80076700 > 0) {
-        for (i = 0; i < D_80076700; i++) {
-            if (id == D_80076740[i].id) {
-                if (D_80076740[i].target == *(volatile int *)0xb0001820) {
+    if (alarm_count > 0) {
+        for (i = 0; i < alarm_count; i++) {
+            if (id == alarm_table[i].id) {
+                if (alarm_table[i].target == *(volatile int *)0xb0001820) {
                     if (*(volatile int *)0x1000f000 & 0x1000)
                         return -1;
                 }
-                time = D_80076740[i].time;
-                for (j = i; j < D_80076700 - 1; j++)
-                    D_80076740[j] = D_80076740[j + 1];
-                D_80076700--;
+                time = alarm_table[i].time;
+                for (j = i; j < alarm_count - 1; j++)
+                    alarm_table[j] = alarm_table[j + 1];
+                alarm_count--;
                 D_80076708 &= ~(1UL << id);
                 if (i == 0)
-                    func_00076460(D_80076740[0].target);
-                if (D_80076700 == 0)
+                    func_00076460(alarm_table[0].target);
+                if (alarm_count == 0)
                     *(volatile int *)0xb0001810 = 0x83;
                 ret = func_00076038(time, *(volatile int *)0xb0001800 /* T3_COUNT */) - time;
                 break;

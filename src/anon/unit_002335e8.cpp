@@ -241,7 +241,7 @@ extern s32 D_01dae580[2] asm("D_01dae580");
 extern s32 D_01dae588[2] asm("D_01dae588");
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
 extern s32 yi_mcard_queue_tail asm("yi_mcard_queue_tail");
-extern s32 D_0035e368 asm("D_0035e368");
+extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern s32 D_0035e36c asm("D_0035e36c");
 extern s32 D_0035e370 asm("D_0035e370");
 extern s32 yi_mcard_cmd_step asm("yi_mcard_cmd_step");
@@ -264,7 +264,7 @@ void YI__MCARD__Init(void) {
     D_01dae420.x4 = 300;
     yi_mcard_queue_head = 0;
     yi_mcard_queue_tail = 0;
-    D_0035e368 = 1;
+    yi_mcard_queue_serial = 1;
     D_01dae420.b = 0;
     mcard_port = 0;
     D_0035e36c = 1;
@@ -409,14 +409,14 @@ void func_00234080(s32 c, s32 d) { D_01dae420.c = c; D_01dae420.d = d; }
 // 00234098 (was src/anon/batch_w31.cpp)
 namespace n00234098 {
 extern u32 yi_mcard_queue_head asm("yi_mcard_queue_head");
-extern u32 D_0035e368 asm("D_0035e368");
+extern u32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 struct TargetEv { u32 active, serial, a, b, c, pad[3]; };
 extern TargetEv D_01dadc00[] asm("D_01dadc00");
 /*TARGET 00234098*/
 u32 YI__MCARD__queue_get_info(u32 a, u32 b, u32 c, u32 d) asm("_Z25YI__MCARD__queue_get_infojjjj");
 u32 YI__MCARD__queue_get_info(u32 a, u32 b, u32 c, u32 d) {
     u32 idx = yi_mcard_queue_head;
-    u32 serial = D_0035e368;
+    u32 serial = yi_mcard_queue_serial;
     TargetEv* e = &D_01dadc00[idx];
     e->active = 1;
     e->a = a;
@@ -424,7 +424,7 @@ u32 YI__MCARD__queue_get_info(u32 a, u32 b, u32 c, u32 d) {
     e->serial = serial;
     e->c = c;
     yi_mcard_queue_head = (idx + 1) & 63;
-    D_0035e368 = serial + 1;
+    yi_mcard_queue_serial = serial + 1;
     return serial;
 }
 }  // namespace n00234098
@@ -435,7 +435,7 @@ struct Sub { s32 c; s32 d; s32 e; };
 struct Ent { s32 type; s32 id; s32 a; s32 b; Sub s; s32 f; };
 extern Ent D_01dadc00[] asm("D_01dadc00");
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
-extern s32 D_0035e368 asm("D_0035e368");
+extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern s32 D_0035e378 asm("D_0035e378");
 /*TARGET 002340f0*/
 /* Queue push: fills the next ring entry (64 slots) and returns its id. */
@@ -450,13 +450,13 @@ s32 YI__MCARD__queue_get_dir_root(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     p->a = a;
     p->b = b;
     q->c = c;
-    p->id = D_0035e368;
+    p->id = yi_mcard_queue_serial;
     p->s.d = d;
     if (e) v = e; else v = D_0035e378;
     q->e = v;
     D_01dadc00[yi_mcard_queue_head].f = f;
     yi_mcard_queue_head = (yi_mcard_queue_head + 1) & 63;
-    return D_0035e368++;
+    return yi_mcard_queue_serial++;
 }
 }  // namespace n002340f0
 
@@ -464,13 +464,13 @@ s32 YI__MCARD__queue_get_dir_root(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
 namespace n00234188 {
 struct W1761Ev { s32 type; s32 id; s32 a[6]; };
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
-extern s32 D_0035e368 asm("D_0035e368");
+extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern W1761Ev D_01dadc00[64] asm("D_01dadc00");
 /*TARGET 00234188*/
 s32 YI__MCARD__queue_get_dir(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) asm("YI__MCARD__queue_get_dir");
 s32 YI__MCARD__queue_get_dir(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     W1761Ev* e = &D_01dadc00[yi_mcard_queue_head];
-    s32 id = D_0035e368;
+    s32 id = yi_mcard_queue_serial;
     e->type = 3;
     e->id = id;
     e->a[0] = p0;
@@ -480,7 +480,7 @@ s32 YI__MCARD__queue_get_dir(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     e->a[4] = p4;
     e->a[5] = p5;
     yi_mcard_queue_head = (yi_mcard_queue_head + 1) & 63;
-    D_0035e368 = id + 1;
+    yi_mcard_queue_serial = id + 1;
     return id;
 }
 }  // namespace n00234188
@@ -489,7 +489,7 @@ s32 YI__MCARD__queue_get_dir(s32 p0, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
 namespace n002341e8 {
 struct WTarget_w1756 { u32 type; u32 id; u32 a; u32 b; u32 c; u32 pad[3]; };
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
-extern s32 D_0035e368 asm("D_0035e368");
+extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern WTarget_w1756 D_01dadc00[] asm("D_01dadc00");
 u32 YI__MCARD__queue_format(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YI__MCARD__queue_formatjjjj");
 /*TARGET 002341e8*/
@@ -497,7 +497,7 @@ u32 YI__MCARD__queue_format(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z23YI__MCARD__
 u32 YI__MCARD__queue_format(u32 a0, u32 a1, u32 a2, u32 a3)
 {
     s32 i = yi_mcard_queue_head;
-    u32 id = D_0035e368;
+    u32 id = yi_mcard_queue_serial;
     WTarget_w1756* e = &D_01dadc00[i];
     e->type = 4;
     e->id = id;
@@ -505,7 +505,7 @@ u32 YI__MCARD__queue_format(u32 a0, u32 a1, u32 a2, u32 a3)
     e->b = a1;
     e->c = a2;
     yi_mcard_queue_head = (i + 1) & 63;
-    D_0035e368 = id + 1;
+    yi_mcard_queue_serial = id + 1;
     return id;
 }
 }  // namespace n002341e8
@@ -514,13 +514,13 @@ u32 YI__MCARD__queue_format(u32 a0, u32 a1, u32 a2, u32 a3)
 namespace n00234240 {
 struct RE_w1671 { s32 type; s32 id; s32 a; s32 b; s32 c; s32 pad[3]; };
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
-extern s32 D_0035e368 asm("D_0035e368");
+extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern RE_w1671 D_01dadc00[] asm("D_01dadc00");
 /*TARGET 00234240*/
 s32 YI__MCARD__queue_unformat(s32 a0, s32 a1, s32 a2) asm("YI__MCARD__queue_unformat");
 s32 YI__MCARD__queue_unformat(s32 a0, s32 a1, s32 a2) {
     s32 i = yi_mcard_queue_head;
-    s32 id = D_0035e368;
+    s32 id = yi_mcard_queue_serial;
     RE_w1671* e = &D_01dadc00[i];
     e->type = 5;
     e->a = a0;
@@ -528,7 +528,7 @@ s32 YI__MCARD__queue_unformat(s32 a0, s32 a1, s32 a2) {
     e->id = id;
     e->c = a2;
     yi_mcard_queue_head = (i + 1) & 0x3f;
-    D_0035e368 = id + 1;
+    yi_mcard_queue_serial = id + 1;
     return id;
 }
 }  // namespace n00234240
@@ -538,13 +538,13 @@ namespace n00234298 {
 struct Ev234 { s32 type; s32 id; u32 a, b, c, d; u32 pad[2]; };
 extern Ev234 D_01dadc00[] asm("D_01dadc00");
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
-extern s32 D_0035e368 asm("D_0035e368");
+extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 u32 YI__MCARD__queue_chdir(u32 a, u32 b, u32 c, u32 d) asm("_Z22YI__MCARD__queue_chdirjjjj");
 /*TARGET 00234298*/
 u32 YI__MCARD__queue_chdir(u32 a, u32 b, u32 c, u32 d) asm("_Z22YI__MCARD__queue_chdirjjjj");
 u32 YI__MCARD__queue_chdir(u32 a, u32 b, u32 c, u32 d) {
     s32 i = yi_mcard_queue_head;
-    s32 id = D_0035e368;
+    s32 id = yi_mcard_queue_serial;
     Ev234* e = &D_01dadc00[i];
     e->type = 6;
     e->a = a;
@@ -553,7 +553,7 @@ u32 YI__MCARD__queue_chdir(u32 a, u32 b, u32 c, u32 d) {
     e->id = id;
     e->d = d;
     yi_mcard_queue_head = (i + 1) & 63;
-    D_0035e368 = id + 1;
+    yi_mcard_queue_serial = id + 1;
     return id;
 }
 }  // namespace n00234298
@@ -562,7 +562,7 @@ u32 YI__MCARD__queue_chdir(u32 a, u32 b, u32 c, u32 d) {
 namespace n002342f0 {
 u32 YI__MCARD__queue_mkdir(u32, u32, u32, u32) asm("_Z22YI__MCARD__queue_mkdirjjjj");
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
-extern s32 D_0035e368 asm("D_0035e368");
+extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 struct Event32 {
     u32 type;
     u32 id;
@@ -578,7 +578,7 @@ u32 YI__MCARD__queue_mkdir(u32 a, u32 b, u32 c, u32 d) asm("_Z22YI__MCARD__queue
 
 u32 YI__MCARD__queue_mkdir(u32 a, u32 b, u32 c, u32 d) {
     s32 i = yi_mcard_queue_head;
-    s32 id = D_0035e368;
+    s32 id = yi_mcard_queue_serial;
     Event32* e = &D_01dadc00[i];
     e->type = 7;
     e->a = a;
@@ -587,7 +587,7 @@ u32 YI__MCARD__queue_mkdir(u32 a, u32 b, u32 c, u32 d) {
     e->id = id;
     e->d = d;
     yi_mcard_queue_head = (i + 1) & 63;
-    D_0035e368 = id + 1;
+    yi_mcard_queue_serial = id + 1;
     return id;
 }
 }  // namespace n002342f0
@@ -595,7 +595,7 @@ u32 YI__MCARD__queue_mkdir(u32 a, u32 b, u32 c, u32 d) {
 // 00234348 (was src/anon/batch_w36.cpp)
 namespace n00234348 {
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
-extern s32 D_0035e368 asm("D_0035e368");
+extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 struct Ev32 { s32 type, id, a, b, c, d, e, f; };
 extern Ev32 D_01dadc00[] asm("D_01dadc00");
 /*TARGET 00234348*/
@@ -608,7 +608,7 @@ s32 YI__MCARD__queue_make_file(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) asm("YI
 // Queues an event record in a 64-entry ring; returns its serial number.
 s32 YI__MCARD__queue_make_file(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     s32 idx = yi_mcard_queue_head;
-    s32 id = D_0035e368;
+    s32 id = yi_mcard_queue_serial;
     Ev32* ev = &D_01dadc00[idx];
     ev->type = 8;
     ev->id = id;
@@ -619,7 +619,7 @@ s32 YI__MCARD__queue_make_file(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     ev->e = e;
     ev->f = f;
     yi_mcard_queue_head = (idx + 1) & 63;
-    D_0035e368 = id + 1;
+    yi_mcard_queue_serial = id + 1;
     return id;
 }
 }  // namespace n00234348
@@ -631,14 +631,14 @@ namespace n002343a8 {
 // Appends a type-9 record to the 64-entry ring buffer; returns its serial.
 struct REnt { u32 type, id, a, b, c, d; u32 pad[2]; };
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
-extern u32 D_0035e368 asm("D_0035e368");
+extern u32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern REnt D_01dadc00[] asm("D_01dadc00");
 u32 YI__MCARD__queue_delete(u32 a, u32 b, u32 c, u32 d) asm("_Z23YI__MCARD__queue_deletejjjj");
 /*TARGET 002343a8*/
 u32 YI__MCARD__queue_delete(u32 a, u32 b, u32 c, u32 d) asm("_Z23YI__MCARD__queue_deletejjjj");
 u32 YI__MCARD__queue_delete(u32 a, u32 b, u32 c, u32 d) {
     s32 i = yi_mcard_queue_head;
-    u32 id = D_0035e368;
+    u32 id = yi_mcard_queue_serial;
     REnt* e = &D_01dadc00[i];
     e->type = 9;
     e->a = a;
@@ -647,7 +647,7 @@ u32 YI__MCARD__queue_delete(u32 a, u32 b, u32 c, u32 d) {
     e->id = id;
     e->d = d;
     yi_mcard_queue_head = (i + 1) & 63;
-    D_0035e368 = id + 1;
+    yi_mcard_queue_serial = id + 1;
     return id;
 }
 }  // namespace n002343a8
@@ -657,19 +657,19 @@ namespace n00234400 {
 struct Ev234 { s32 type; s32 seq; u32 a, b, c, d, e, f; };
 extern Ev234 D_01dadc00[64] asm("D_01dadc00");
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
-extern s32 D_0035e368 asm("D_0035e368");
+extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 /*TARGET 00234400*/
 s32 YI__MCARD__queue_read(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("YI__MCARD__queue_read");
 s32 YI__MCARD__queue_read(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
     s32 i = yi_mcard_queue_head;
-    s32 seq = D_0035e368;
+    s32 seq = yi_mcard_queue_serial;
     Ev234* ev = &D_01dadc00[i];
     ev->type = 10;
     ev->a = a; ev->b = b; ev->c = c; ev->d = d; ev->e = e;
     ev->seq = seq;
     ev->f = f;
     yi_mcard_queue_head = (i + 1) & 63;
-    D_0035e368 = seq + 1;
+    yi_mcard_queue_serial = seq + 1;
     return seq;
 }
 }  // namespace n00234400
@@ -681,13 +681,13 @@ namespace n00234460 {
 // Ring-buffered command queue (64 entries).
 struct Q234460 { s32 type; s32 id; u32 a[6]; };
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
-extern s32 D_0035e368 asm("D_0035e368");
+extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern Q234460 D_01dadc00[64] asm("D_01dadc00");
 /*TARGET 00234460*/
 s32 YI__MCARD__queue_write(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) asm("YI__MCARD__queue_write");
 s32 YI__MCARD__queue_write(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
     s32 i = yi_mcard_queue_head;
-    s32 id = D_0035e368;
+    s32 id = yi_mcard_queue_serial;
     Q234460* q = &D_01dadc00[i];
     q->type = 11;
     q->a[0] = a;
@@ -698,7 +698,7 @@ s32 YI__MCARD__queue_write(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
     q->id = id;
     q->a[5] = f;
     yi_mcard_queue_head = (i + 1) & 63;
-    D_0035e368 = id + 1;
+    yi_mcard_queue_serial = id + 1;
     return id;
 }
 }  // namespace n00234460
@@ -710,13 +710,13 @@ namespace n002344c0 {
 // Ring-buffered command queue (64 entries).
 struct Q234460 { s32 type; s32 id; u32 a[6]; };
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
-extern s32 D_0035e368 asm("D_0035e368");
+extern s32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern Q234460 D_01dadc00[64] asm("D_01dadc00");
 /*TARGET 002344c0*/
 s32 YI__MCARD__queue_delete_ex(u32 a, u32 b, u32 c, u32 d, u32 e) asm("YI__MCARD__queue_delete_ex");
 s32 YI__MCARD__queue_delete_ex(u32 a, u32 b, u32 c, u32 d, u32 e) {
     s32 i = yi_mcard_queue_head;
-    s32 id = D_0035e368;
+    s32 id = yi_mcard_queue_serial;
     Q234460* q = &D_01dadc00[i];
     q->type = 9;
     q->a[0] = a;
@@ -726,7 +726,7 @@ s32 YI__MCARD__queue_delete_ex(u32 a, u32 b, u32 c, u32 d, u32 e) {
     q->id = id;
     q->a[4] = e;
     yi_mcard_queue_head = (i + 1) & 63;
-    D_0035e368 = id + 1;
+    yi_mcard_queue_serial = id + 1;
     return id;
 }
 }  // namespace n002344c0
@@ -735,18 +735,18 @@ s32 YI__MCARD__queue_delete_ex(u32 a, u32 b, u32 c, u32 d, u32 e) {
 namespace n00234520 {
 struct REnt234520 { u32 type, id, a, b, c, d; u32 pad[2]; };
 extern s32 yi_mcard_queue_head asm("yi_mcard_queue_head");
-extern u32 D_0035e368 asm("D_0035e368");
+extern u32 yi_mcard_queue_serial asm("yi_mcard_queue_serial");
 extern REnt234520 D_01dadc00[] asm("D_01dadc00");
 u32 func_00234520(u32 a) asm("func_00234520");
 u32 func_00234520(u32 a) {
     s32 i = yi_mcard_queue_head;
-    u32 id = D_0035e368;
+    u32 id = yi_mcard_queue_serial;
     REnt234520* e = &D_01dadc00[i];
     e->type = 13;
     e->id = id;
     e->a = a;
     yi_mcard_queue_head = (i + 1) & 63;
-    D_0035e368 = id + 1;
+    yi_mcard_queue_serial = id + 1;
     return id;
 }
 }  // namespace n00234520

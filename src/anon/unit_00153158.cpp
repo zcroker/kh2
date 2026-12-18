@@ -273,12 +273,12 @@ namespace n001535b0 {
 // 0014a470: moved to src/anon/unit_00149fa8.cpp
 
 struct E24 { u8 pad[20]; u8 a, b, c, d; };
-extern E24* D_0034a778 asm("D_0034a778");
+extern E24* pointlight_src asm("pointlight_src");
 void rgba_to_vec4_normalized(void*, u32, u32, u32, u32) asm("rgba_to_vec4_normalized");
 /*TARGET 001535b0*/
 void pointlight_set_color_index(u8* p, s32 i) asm("pointlight_set_color_index");
 void pointlight_set_color_index(u8* p, s32 i) {
-    E24* e = (E24*)(i * 24 + (u32)D_0034a778);
+    E24* e = (E24*)(i * 24 + (u32)pointlight_src);
     rgba_to_vec4_normalized(p + 32, e->a, e->b, e->c, e->d);
 }
 }  // namespace n001535b0

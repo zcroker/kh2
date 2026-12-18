@@ -8,7 +8,7 @@ extern int sceSifSendCmd(unsigned int, void *, int, void *, void *, int);
 extern int CreateSema(SemaParam *);
 extern int DeleteSema(int);
 extern int WaitSema(int);
-extern char D_01e37200[];
+extern char sif_rpc_data[];
 extern void sifrpc_free_packet(void *);
 extern void sceSifWriteBackDCache(void *, int);
 
@@ -55,7 +55,7 @@ int sceSifCallRpc(ClientData *cd, unsigned int fno, unsigned int mode, void *sen
 {
     SemaParam sp;
     CallPkt *call;
-    call = sifrpc_get_packet(D_01e37200);
+    call = sifrpc_get_packet(sif_rpc_data);
     if (call == 0)
         return -1;
     cd->para = endp;

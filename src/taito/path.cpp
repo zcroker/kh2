@@ -31,7 +31,7 @@ struct W1779Node {
     W1779Node* next;
 };
 struct W1779List { W1779Node* head; W1779Node* tail; };
-extern W1779List D_01e2be18 asm("D_01e2be18");
+extern W1779List ti_path_list asm("ti_path_list");
 void func_002cb538(W1779Node* p, f32 f) asm("func_002cb538");
 void func_002cb538(W1779Node* p, f32 f) {
     p->m0 = 0; p->m4 = 0; p->m8 = 0; p->mc = 0; p->m10 = 0;
@@ -39,14 +39,14 @@ void func_002cb538(W1779Node* p, f32 f) {
     p->m1c = -2.0f; p->m20 = 0.5f; p->m24 = 20.0f;
     p->m80 = 0; p->m84 = 1; p->m85 = 0; p->m87 = 0;
     p->m88 = 0; p->m8c = -1; p->m90 = 0;
-    if (D_01e2be18.tail == 0) {
-        D_01e2be18.tail = p;
-        D_01e2be18.head = p;
+    if (ti_path_list.tail == 0) {
+        ti_path_list.tail = p;
+        ti_path_list.head = p;
         p->next = 0;
     } else {
-        D_01e2be18.tail->next = p;
+        ti_path_list.tail->next = p;
         p->next = 0;
-        D_01e2be18.tail = p;
+        ti_path_list.tail = p;
     }
 }
 }  // namespace n002cb538
@@ -67,7 +67,7 @@ struct W1779Node {
     W1779Node* next;
 };
 struct W1779List { W1779Node* head; W1779Node* tail; };
-extern W1779List D_01e2be18 asm("D_01e2be18");
+extern W1779List ti_path_list asm("ti_path_list");
 void Ti__Path__ctor(W1779Node* p, f32 f) asm("Ti__Path__ctor");
 void Ti__Path__ctor(W1779Node* p, f32 f) {
     p->m0 = 0; p->m4 = 0; p->m8 = 0; p->mc = 0; p->m10 = 0;
@@ -75,14 +75,14 @@ void Ti__Path__ctor(W1779Node* p, f32 f) {
     p->m1c = -2.0f; p->m20 = 0.5f; p->m24 = 20.0f;
     p->m80 = 0; p->m84 = 1; p->m85 = 0; p->m87 = 0;
     p->m88 = 0; p->m8c = -1; p->m90 = 0;
-    if (D_01e2be18.tail == 0) {
-        D_01e2be18.tail = p;
-        D_01e2be18.head = p;
+    if (ti_path_list.tail == 0) {
+        ti_path_list.tail = p;
+        ti_path_list.head = p;
         p->next = 0;
     } else {
-        D_01e2be18.tail->next = p;
+        ti_path_list.tail->next = p;
         p->next = 0;
-        D_01e2be18.tail = p;
+        ti_path_list.tail = p;
     }
 }
 }  // namespace n002cb5d8
@@ -92,20 +92,20 @@ namespace n002cb678 {
 void func_00105110(void*) asm("func_00105110");
 struct N2cb678 { u8 pad[0x80]; void* buf; u8 pad2[0x10]; N2cb678* next; };
 struct L2cb678 { N2cb678* head; N2cb678* tail; };
-extern L2cb678 D_01e2be18 asm("D_01e2be18");
+extern L2cb678 ti_path_list asm("ti_path_list");
 void Ti__Path__dtor(N2cb678* n) asm("Ti__Path__dtor");
 void Ti__Path__dtor(N2cb678* n) {
     func_00105110(n->buf);
     N2cb678* prev;
-    if (n == D_01e2be18.head) {
-        D_01e2be18.head = n->next;
+    if (n == ti_path_list.head) {
+        ti_path_list.head = n->next;
         prev = 0;
     } else {
-        prev = D_01e2be18.head;
+        prev = ti_path_list.head;
         while (prev->next != n) prev = prev->next;
         prev->next = n->next;
     }
-    if (n == D_01e2be18.tail) D_01e2be18.tail = prev;
+    if (n == ti_path_list.tail) ti_path_list.tail = prev;
     n->next = 0;
 }
 }  // namespace n002cb678
@@ -114,11 +114,11 @@ void Ti__Path__dtor(N2cb678* n) {
 namespace n002cb708 {
 void func_00105110(void*) asm("func_00105110");
 u8 list_remove_by_ptr(void*, void*) asm("list_remove_by_ptr");
-extern u8 D_01e2be18 asm("D_01e2be18");
+extern u8 ti_path_list asm("ti_path_list");
 s32 Ti__Path__dtor_delete(u8* p) asm("Ti__Path__dtor_delete");
 s32 Ti__Path__dtor_delete(u8* p) {
     func_00105110(((Ti::Path*)p)->points);
-    return list_remove_by_ptr(&D_01e2be18, p);
+    return list_remove_by_ptr(&ti_path_list, p);
 }
 }  // namespace n002cb708
 
@@ -133,7 +133,7 @@ void func_002cb740(void) {
 namespace n002cb748 {
 void Ti__Path__delete_all() asm("_Z20Ti__Path__delete_allv");
 void Ti__Path__delete_all() {
-    u32 s0 = D_01e2be18;
+    u32 s0 = ti_path_list;
     if (s0 == 0) {
         return;
     }
@@ -1845,10 +1845,10 @@ void func_002ce870(Ti::Path* a0, u32 a1) {
 // ---- 002ce910 from src/anon/batch_w1669.cpp
 namespace n002ce910 {
 struct W1669Pair { u32 a, b; };
-extern W1669Pair D_01e2be18 asm("D_01e2be18");
+extern W1669Pair ti_path_list asm("ti_path_list");
 void Ti__Path__static_init_body(u32 a0, u32 a1, u32, u32) asm("_Z26Ti__Path__static_init_bodyjjjj");
 void Ti__Path__static_init_body(u32 a0, u32 a1, u32, u32) {
-    if (a1 == 0xffff && a0 == 1) { D_01e2be18.b = 0; D_01e2be18.a = 0; }
+    if (a1 == 0xffff && a0 == 1) { ti_path_list.b = 0; ti_path_list.a = 0; }
 }
 }  // namespace n002ce910
 

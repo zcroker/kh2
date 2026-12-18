@@ -538,10 +538,10 @@ typedef void (*VFn)(void*);
 void YS__OBJ__DetachAll(void) asm("YS__OBJ__DetachAll");
 void func_001b5400(void) asm("func_001b5400");
 void TASK_MANAGER__destroy(u32) asm("TASK_MANAGER__destroy");
-extern u8* D_01d48da0 asm("D_01d48da0");
+extern u8* ys_obj_list asm("ys_obj_list");
 extern u32 D_00351214 asm("D_00351214");
 static inline U1b87a0Obj* b9next(U1b87a0Obj* n) {
-    if (!n) return (U1b87a0Obj*)D_01d48da0;
+    if (!n) return (U1b87a0Obj*)ys_obj_list;
     return n->next;
 }
 void YS__OBJ__ExecAllTaskFinalizer(void) asm("YS__OBJ__ExecAllTaskFinalizer");
@@ -562,8 +562,8 @@ namespace n001b9380 {
 // ---- 001b9380
 struct O1b9 { u8 pad[2228]; O1b9* next; u8 pad2[245]; u8 prio; };
 struct List1b9 { O1b9* head; O1b9* tail; };
-extern List1b9 D_01d48da0 asm("D_01d48da0");
-static inline O1b9* Next1b9(O1b9* n) { if (!n) return D_01d48da0.head; return n->next; }
+extern List1b9 ys_obj_list asm("ys_obj_list");
+static inline O1b9* Next1b9(O1b9* n) { if (!n) return ys_obj_list.head; return n->next; }
 void YS__OBJ__link(O1b9* o) asm("YS__OBJ__link");
 void YS__OBJ__link(O1b9* o) {
     O1b9* prev = 0;
@@ -573,18 +573,18 @@ void YS__OBJ__link(O1b9* o) {
         prev = n;
     }
     if (!prev) {
-        if (!D_01d48da0.head) {
-            D_01d48da0.tail = o;
-            D_01d48da0.head = o;
+        if (!ys_obj_list.head) {
+            ys_obj_list.tail = o;
+            ys_obj_list.head = o;
             o->next = 0;
         } else {
-            o->next = D_01d48da0.head;
-            D_01d48da0.head = o;
+            o->next = ys_obj_list.head;
+            ys_obj_list.head = o;
         }
-    } else if (prev == D_01d48da0.tail) {
+    } else if (prev == ys_obj_list.tail) {
         prev->next = o;
         o->next = 0;
-        D_01d48da0.tail = o;
+        ys_obj_list.tail = o;
     } else {
         o->next = prev->next;
         prev->next = o;
@@ -601,7 +601,7 @@ typedef void (*VV_)(void*);
 extern f32 dk_vsync_func_frame_time asm("dk_vsync_func_frame_time");
 extern u32 ys_status_flags asm("ys_status_flags");
 struct List1d4 { U1b87a0Obj* head; U1b87a0Obj* tail; };
-extern List1d4 D_01d48db0 asm("D_01d48db0");
+extern List1d4 ys_obj_exec_list asm("ys_obj_exec_list");
 s32 objIsLeave(void*) asm("_ZN2YS3OBJ8is_leaveEv");
 s32 objIsDummy(void*) asm("_ZN2YS3OBJ11is_dummyobjEv");
 s32 ctarget(void*) asm("_Z16YS__OBJ__is_stopjjjj");
@@ -643,14 +643,14 @@ void YS__OBJ__sys_exec(U1b87a0Obj* self) {
             if (!objIsDummy(self)) YS__MOTION__exec((u8*)self + 320);
         }
         if (!objIsLeave(self)) {
-            if (!D_01d48db0.tail) {
-                D_01d48db0.tail = self;
-                D_01d48db0.head = self;
+            if (!ys_obj_exec_list.tail) {
+                ys_obj_exec_list.tail = self;
+                ys_obj_exec_list.head = self;
                 self->exec_next = 0;
             } else {
-                D_01d48db0.tail->exec_next = self;
+                ys_obj_exec_list.tail->exec_next = self;
                 self->exec_next = 0;
-                D_01d48db0.tail = self;
+                ys_obj_exec_list.tail = self;
             }
         }
     }
@@ -674,7 +674,7 @@ struct M44 {
 } __attribute__((aligned(16)));
 struct CamBase { u8 pad[16]; };
 struct Cam : CamBase, M44 {};
-extern u8* D_01d48da0 asm("D_01d48da0");
+extern u8* ys_obj_list asm("ys_obj_list");
 extern u32 D_00351210 asm("D_00351210");
 extern M44 D_003511d0 asm("D_003511d0");
 void YS__STATUS__update_battle_mode(void) asm("YS__STATUS__update_battle_mode");
@@ -685,7 +685,7 @@ s32 func_0019baa8(U1b87a0Obj*) asm("func_0019baa8");
 void YS__OBJ__draw(U1b87a0Obj*) asm("YS__OBJ__draw");
 void YS__FRIEND__AutoHeal(void) asm("YS__FRIEND__AutoHeal");
 Cam* kn__getCamera(s32) asm("kn__getCamera");
-static inline U1b87a0Obj* Next(U1b87a0Obj* n) { if (!n) return (U1b87a0Obj*)D_01d48da0; return n->next; }
+static inline U1b87a0Obj* Next(U1b87a0Obj* n) { if (!n) return (U1b87a0Obj*)ys_obj_list; return n->next; }
 void func_001b9670(void) asm("func_001b9670");
 void func_001b9670(void) {
     U1b87a0Obj* o = 0;
@@ -732,10 +732,10 @@ void func_001b9670(void) {
 namespace n001b9880 {
 struct O1b9880 { void** vt; u8 pad[0x104]; u32 flags; u8 pad2[0x8b4-0x10c]; O1b9880* next; };
 struct L1b9880 { O1b9880* head; O1b9880* tail; };
-extern L1b9880 D_01d48da0 asm("D_01d48da0");
+extern L1b9880 ys_obj_list asm("ys_obj_list");
 extern L1b9880 D_01d48da8 asm("D_01d48da8");
 void YS__OBJ__destroy(O1b9880*) asm("YS__OBJ__destroy");
-static inline O1b9880* Next1b9880(O1b9880* o) { if (!o) return D_01d48da0.head; return o->next; }
+static inline O1b9880* Next1b9880(O1b9880* o) { if (!o) return ys_obj_list.head; return o->next; }
 void YS__OBJ__DestroyTask() asm("YS__OBJ__DestroyTask");
 void YS__OBJ__DestroyTask() {
     O1b9880* p = D_01d48da8.head;
@@ -751,15 +751,15 @@ void YS__OBJ__DestroyTask() {
         O1b9880* n = Next1b9880(p);
         if (p->flags & 0x80000) {
             O1b9880* prev;
-            if (p == D_01d48da0.head) {
+            if (p == ys_obj_list.head) {
                 prev = 0;
-                D_01d48da0.head = p->next;
+                ys_obj_list.head = p->next;
             } else {
-                prev = D_01d48da0.head;
+                prev = ys_obj_list.head;
                 while (prev->next != p) prev = prev->next;
                 prev->next = p->next;
             }
-            if (p == D_01d48da0.tail) D_01d48da0.tail = prev;
+            if (p == ys_obj_list.tail) ys_obj_list.tail = prev;
             p->next = 0;
             if (!D_01d48da8.tail) {
                 D_01d48da8.tail = p;
@@ -798,7 +798,7 @@ struct Nd2 {
     Nd2* next;
 };
 struct Nd2List { Nd2* head; Nd2* tail; };
-extern Nd2List D_01d48db0 asm("D_01d48db0");
+extern Nd2List ys_obj_exec_list asm("ys_obj_exec_list");
 void func_001b9b28(Nd2*) asm("func_001b9b28");
 s32 func_001c0cd8(Nd2*) asm("func_001c0cd8");
 void list_unlink_off2232(Nd2List*, Nd2*) asm("list_unlink_off2232");
@@ -810,7 +810,7 @@ void YS__OBJ__CalcMotion(void) asm("YS__OBJ__CalcMotion");
 // less-asm (shiftable step 5): this function is asm so that the list address in s5 is
 // %hi/%lo relocations, not the number 0x1d50000 (it moves when the build grows). The C
 // below matched only with that number: gcc hoists the constant's lui into the delay slot of
-// the first beqz. Plain C (while ((h = D_01d48db0.head) != 0)) gives lui t6 + move s5,t6
+// the first beqz. Plain C (while ((h = ys_obj_exec_list.head) != 0)) gives lui t6 + move s5,t6
 // (5 diffs, permuter did not fix it); an asm lui is never put in a delay slot (2 diffs).
 #if 0
 void YS__OBJ__CalcMotion(void)
@@ -821,32 +821,32 @@ void YS__OBJ__CalcMotion(void)
     Nd2* qn;
     Nd2* it;
     register Nd2* h asm("$15");
-    for (p = D_01d48db0.head; p; p = n) {
+    for (p = ys_obj_exec_list.head; p; p = n) {
         n = p->next;
         if (p->dead) {
             func_001b9b28(p);
             Nd2* prev;
-            if (p == D_01d48db0.head) {
-                D_01d48db0.head = p->next;
+            if (p == ys_obj_exec_list.head) {
+                ys_obj_exec_list.head = p->next;
                 prev = 0;
             } else {
-                prev = D_01d48db0.head;
+                prev = ys_obj_exec_list.head;
                 while (prev->next != p) prev = prev->next;
                 prev->next = p->next;
             }
-            if (p == D_01d48db0.tail) D_01d48db0.tail = prev;
+            if (p == ys_obj_exec_list.tail) ys_obj_exec_list.tail = prev;
             p->next = 0;
         }
     }
-    u32 hb = 0x1d50000; // %hi(D_01d48db0)
+    u32 hb = 0x1d50000; // %hi(ys_obj_exec_list)
     asm("" : "+r"(hb));
     while ((h = ((Nd2List*)(hb - 29264))->head) != 0) {
         for (it = q = h; q; q = qn) {
-            qn = !it ? D_01d48db0.head : it->next;
+            qn = !it ? ys_obj_exec_list.head : it->next;
             it = qn;
             if (!func_001c0cd8(q) || (q->sub->flags & 0x100)) {
                 func_001b9b28(q);
-                list_unlink_off2232(&D_01d48db0, q);
+                list_unlink_off2232(&ys_obj_exec_list, q);
             }
         }
     }
@@ -855,7 +855,7 @@ void YS__OBJ__CalcMotion(void)
 asm(".set push\n\t.set noreorder\n\t.set noat\n\t.globl YS__OBJ__CalcMotion\n\t.type YS__OBJ__CalcMotion, @function\n\t.ent YS__OBJ__CalcMotion\n"
     "YS__OBJ__CalcMotion:\n"
     "\taddiu\t$29,$29,-64\n"
-    "\tlui\t$15,%hi(D_01d48db0)\n"
+    "\tlui\t$15,%hi(ys_obj_exec_list)\n"
     "\tsd\t$16,0($29)\n"
     "\tsd\t$17,8($29)\n"
     "\tsd\t$18,16($29)\n"
@@ -863,9 +863,9 @@ asm(".set push\n\t.set noreorder\n\t.set noat\n\t.globl YS__OBJ__CalcMotion\n\t.
     "\tsd\t$20,32($29)\n"
     "\tsd\t$21,40($29)\n"
     "\tsd\t$31,48($29)\n"
-    "\tlw\t$17,%lo(D_01d48db0)($15)\n"
+    "\tlw\t$17,%lo(ys_obj_exec_list)($15)\n"
     "\tbeqz\t$17,.L_cm_12b4\n"
-    "\tlui\t$21,%hi(D_01d48db0)\n"
+    "\tlui\t$21,%hi(ys_obj_exec_list)\n"
     "\tmove\t$18,$15\n"
     ".L_cm_1264:\n"
     "\tlw\t$15,2048($17)\n"
@@ -873,15 +873,15 @@ asm(".set push\n\t.set noreorder\n\t.set noat\n\t.globl YS__OBJ__CalcMotion\n\t.
     "\tlw\t$16,2232($17)\n"
     "\tjal\tfunc_001b9b28\n"
     "\tmove\t$4,$17\n"
-    "\tlui\t$14,%hi(D_01d48db0)\n"
-    "\tlw\t$15,%lo(D_01d48db0)($14)\n"
+    "\tlui\t$14,%hi(ys_obj_exec_list)\n"
+    "\tlw\t$15,%lo(ys_obj_exec_list)($14)\n"
     "\tbnel\t$17,$15,.L_cm_1354\n"
     "\tlw\t$14,2232($15)\n"
     "\tlw\t$15,2232($17)\n"
     "\tmove\t$13,$0\n"
-    "\tsw\t$15,%lo(D_01d48db0)($14)\n"
+    "\tsw\t$15,%lo(ys_obj_exec_list)($14)\n"
     ".L_cm_1294:\n"
-    "\taddiu\t$14,$18,%lo(D_01d48db0)\n"
+    "\taddiu\t$14,$18,%lo(ys_obj_exec_list)\n"
     "\tlw\t$15,4($14)\n"
     "\tbeql\t$17,$15,.L_cm_12a4\n"
     "\tsw\t$13,4($14)\n"
@@ -890,21 +890,21 @@ asm(".set push\n\t.set noreorder\n\t.set noat\n\t.globl YS__OBJ__CalcMotion\n\t.
     ".L_cm_12a8:\n"
     "\tbnez\t$16,.L_cm_1264\n"
     "\tmove\t$17,$16\n"
-    "\tlui\t$21,%hi(D_01d48db0)\n"
+    "\tlui\t$21,%hi(ys_obj_exec_list)\n"
     ".L_cm_12b4:\n"
-    "\tlw\t$15,%lo(D_01d48db0)($21)\n"
+    "\tlw\t$15,%lo(ys_obj_exec_list)($21)\n"
     "\tbeqz\t$15,.L_cm_1334\n"
     "\tld\t$16,0($29)\n"
     "\tmove\t$17,$15\n"
     ".L_cm_12c4:\n"
     "\tbeqz\t$15,.L_cm_1324\n"
     "\tmove\t$18,$15\n"
-    "\tlui\t$19,%hi(D_01d48db0)\n"
+    "\tlui\t$19,%hi(ys_obj_exec_list)\n"
     "\tmove\t$20,$19\n"
     ".L_cm_12d4:\n"
     "\tbnezl\t$18,.L_cm_12e0\n"
     "\tlw\t$16,2232($18)\n"
-    "\tlw\t$16,%lo(D_01d48db0)($20)\n"
+    "\tlw\t$16,%lo(ys_obj_exec_list)($20)\n"
     ".L_cm_12e0:\n"
     "\tmove\t$4,$17\n"
     "\tjal\tfunc_001c0cd8\n"
@@ -921,12 +921,12 @@ asm(".set push\n\t.set noreorder\n\t.set noat\n\t.globl YS__OBJ__CalcMotion\n\t.
     "\tnop\n"
     "\tmove\t$5,$17\n"
     "\tjal\tlist_unlink_off2232\n"
-    "\taddiu\t$4,$19,%lo(D_01d48db0)\n"
+    "\taddiu\t$4,$19,%lo(ys_obj_exec_list)\n"
     ".L_cm_131c:\n"
     "\tbnez\t$16,.L_cm_12d4\n"
     "\tmove\t$17,$16\n"
     ".L_cm_1324:\n"
-    "\tlw\t$15,%lo(D_01d48db0)($21)\n"
+    "\tlw\t$15,%lo(ys_obj_exec_list)($21)\n"
     "\tbnez\t$15,.L_cm_12c4\n"
     "\tmove\t$17,$15\n"
     "\tld\t$16,0($29)\n"
@@ -994,9 +994,9 @@ void func_001b9b28(u32 a0) {
 // 001b9bc8 (was src/anon/batch_wcx2.cpp)
 namespace n001b9bc8 {
 // ---- 001b9bc8
-extern u8* D_01d48da0 asm("D_01d48da0");
+extern u8* ys_obj_list asm("ys_obj_list");
 s32 func_0019baa8(u8*) asm("func_0019baa8");
-static inline u8* Next_001b9bc8(u8* n) { if (!n) return D_01d48da0; return (u8*)((U1b87a0Obj*)n)->next; }
+static inline u8* Next_001b9bc8(u8* n) { if (!n) return ys_obj_list; return (u8*)((U1b87a0Obj*)n)->next; }
 u8* ct_001b9bc8(u8* p) asm("_Z13YS__OBJ__Eachjjjj");
 u8* ct_001b9bc8(u8* p) asm("_Z13YS__OBJ__Eachjjjj");
 u8* ct_001b9bc8(u8* p) {
@@ -1099,12 +1099,12 @@ void YS__MAGIC__ClearAll(void) asm("YS__MAGIC__ClearAll");
 void func_001ba740(void) asm("func_001ba740");
 void func_0018d790(void) asm("func_0018d790");
 void func_001d6c58(void) asm("func_001d6c58");
-extern W93Ob* D_01d48da0 asm("D_01d48da0");
+extern W93Ob* ys_obj_list asm("ys_obj_list");
 extern u8 D_0036dbd8[] asm("D_0036dbd8");
 void func_00188120(void*, void*) asm("func_00188120");
 s32 func_001c0cd8(W93Ob*) asm("func_001c0cd8");
 void YS__OBJ__reset_first_pos(W93Ob*) asm("YS__OBJ__reset_first_pos");
-static inline W93Ob* W93Next(W93Ob* o) { if (!o) return D_01d48da0; return o->next; }
+static inline W93Ob* W93Next(W93Ob* o) { if (!o) return ys_obj_list; return o->next; }
 // Runs the per-frame subsystem updates, then culls or refreshes every live object by priority.
 void YS__OBJ__LeaveAll(s32 lim) asm("YS__OBJ__LeaveAll");
 // Runs the per-frame subsystem updates, then culls or refreshes every live object by priority.
@@ -1129,9 +1129,9 @@ void YS__OBJ__LeaveAll(s32 lim)
 // 001b9ee8 (was src/anon/batch_w59.cpp)
 namespace n001b9ee8 {
 // --- 001b9ee8
-extern u8* D_01d48da0 asm("D_01d48da0");
+extern u8* ys_obj_list asm("ys_obj_list");
 static inline U1b87a0Obj* Next1b9(U1b87a0Obj* o) {
-    if (!o) return (U1b87a0Obj*)D_01d48da0;
+    if (!o) return (U1b87a0Obj*)ys_obj_list;
     return o->next;
 }
 void YS__OBJ__Hide(s32 lim) asm("YS__OBJ__Hide");
@@ -1147,8 +1147,8 @@ void YS__OBJ__Hide(s32 lim) {
 
 // 001b9f80 (was src/anon/batch_wcx.cpp)
 namespace n001b9f80 {
-extern u8* D_01d48da0 asm("D_01d48da0");
-static inline U1b87a0Obj* NextB(U1b87a0Obj* n) { if (!n) return (U1b87a0Obj*)D_01d48da0; return n->next; }
+extern u8* ys_obj_list asm("ys_obj_list");
+static inline U1b87a0Obj* NextB(U1b87a0Obj* n) { if (!n) return (U1b87a0Obj*)ys_obj_list; return n->next; }
 typedef s32 (*Fn60)(U1b87a0Obj*);
 void YS__OBJ__Show(s32 lv) asm("YS__OBJ__Show");
 void YS__OBJ__Show(s32 lv)
@@ -1172,8 +1172,8 @@ namespace n001ba028 {
 // 0x001af360: definition moved into src/anon/unit_001ada38.cpp
 
 struct L1b { u8 pad[2228]; L1b* next; };
-extern L1b* D_01d48da0 asm("D_01d48da0");
-static inline L1b* list1b_next(L1b* n) { if (!n) return D_01d48da0; return n->next; }
+extern L1b* ys_obj_list asm("ys_obj_list");
+static inline L1b* list1b_next(L1b* n) { if (!n) return ys_obj_list; return n->next; }
 static inline bool list1b_has(L1b* o) {
     L1b* n = 0;
     while ((n = list1b_next(n)) != 0) {
@@ -1202,8 +1202,8 @@ struct CtrlBits {
     u32 w;
     CtrlBits() { w = 0; }
 };
-static ObjList s_list0 asm("D_01d48da0");
+static ObjList s_list0 asm("ys_obj_list");
 static ObjList s_list1 asm("D_01d48da8");
-static ObjList s_list2 asm("D_01d48db0");
+static ObjList s_list2 asm("ys_obj_exec_list");
 static CtrlBits s_ctrl asm("D_01d48db8");
 }  // namespace nstatics

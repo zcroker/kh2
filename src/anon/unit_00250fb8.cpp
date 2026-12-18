@@ -27,7 +27,7 @@ struct NoTail_w256 { ~NoTail_w256() {} };
 /*AMBIG-MULTI*/ // 0017f268: moved to src/yasui/libys/motion.cpp
 
 
-extern "C" u32 D_0035ee60;
+extern "C" u32 cana_layout;
 extern "C" u32 D_0035ee68;
 extern "C" u32 D_0035ee6c;
 extern "C" u32 D_0035ee7c;
@@ -43,7 +43,7 @@ s32 iscreated_w256(u32) asm("_ZN2Tz6Select9isCreatedEz");
 void Tz__CANA__isExistAll(void) asm("Tz__CANA__isExistAll");
 void Tz__CANA__isExistAll(void) {
   NoTail_w256 nt;
-  if (call4_w256(D_0035ee60)) return;
+  if (call4_w256(cana_layout)) return;
   if (call4_w256(D_0035ee68)) return;
   if (call4_w256(D_0035ee6c)) return;
   if (call4_w256(D_0035ee7c)) return;
@@ -104,7 +104,7 @@ struct Sys251 {
 extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8 D_0035ebb8[] asm("D_0035ebb8");
-extern u8* D_0035ee60 asm("D_0035ee60");
+extern u8* cana_layout asm("cana_layout");
 extern u8* D_0035ee64 asm("D_0035ee64");
 extern u32 cana_top_sel asm("cana_top_sel");
 extern Sys251* dk_obj2d_heap asm("dk_obj2d_heap");
@@ -148,9 +148,9 @@ void Tz__CANA__Setup(void)
     *(u8**)o = tz_layout_vtable;
     YI__IMAGE_FREEZE__IMAGE_FREEZE(o + 24);  // obj_ctor_36eac8
     YI__LAYOUT__LAYOUT(o + 48);  // obj_ctor_36eae8
-    D_0035ee60 = o;
+    cana_layout = o;
     Tz__MenuUtil__CreateLay(o, 30002, 0, 0, 0, 1, 0, 0, 0);
-    Tz__Layout__SetImageCache(D_0035ee60);
+    Tz__Layout__SetImageCache(cana_layout);
     n = 0;
     for (i = 0; i < 4; i++) {
         if (func_00252098(i)) {
@@ -162,7 +162,7 @@ void Tz__CANA__Setup(void)
     ((DkSprite*)p)->flags = 0;
     *(u8**)p = D_0035ebb8;
     D_0035ee64 = p;
-    Tz__LayMsg__create(p, 30003, D_0035ee60, &D_00372608, &D_00372630, -1, 0, 0);
+    Tz__LayMsg__create(p, 30003, cana_layout, &D_00372608, &D_00372630, -1, 0, 0);
     laybase_set_field48(D_0035ee64, 2);
     func_00252180();
     sel = func_00252428();
@@ -223,7 +223,7 @@ static inline VA14 operator-(const VecD& a, const VecD& b)
                  : : "r"(&a), "r"(&b), "r"(&r) : "memory");
     return r;
 }
-extern u32 D_0035ee60 asm("D_0035ee60");
+extern u32 cana_layout asm("cana_layout");
 struct O2513b0;
 struct VT2513b0 { u8 pad[20]; void (*f20)(O2513b0*); };
 struct O2513b0 { VT2513b0* vt; };
@@ -257,15 +257,15 @@ void global_zero_4dwords() asm("global_zero_4dwords");
 void Tz__CANA__ControlMenu() asm("Tz__CANA__ControlMenu");
 void Tz__CANA__ControlMenu() {
     s32 a = func_00287cd0();
-    func_00139d78_x9577(D_0035ee60);
+    func_00139d78_x9577(cana_layout);
     s32 r = func_00289380_x9578(cana_top_sel);
     if (r != -1 || func_00289310_x9579(cana_top_sel)) {
-        if (func_0023f0c0_x9580(D_0035ee60) != 1) {
-            func_0023f070(D_0035ee60, 1, -1);
+        if (func_0023f0c0_x9580(cana_layout) != 1) {
+            func_0023f070(cana_layout, 1, -1);
             func_002426a0(0);
         }
     }
-    if (!a && func_0023f0c0_x9580(D_0035ee60) == 1) {
+    if (!a && func_0023f0c0_x9580(cana_layout) == 1) {
         func_00287c90(1);
         Tz__CANA__UpdateGra();
         cana_set_msg_by_index(cana_sel_to_item_index(func_002891e8_x9585(cana_top_sel)));
@@ -302,7 +302,7 @@ namespace n002515a0 {
 struct Sub { u8 pad[184]; u32 f184; void set8() { f184 |= 8; } };
 struct Sc { u8 pad[24]; Sub sub; u8 pad2[405-24-188]; u8 f405; };
 extern Sc* D_0035ee80 asm("D_0035ee80");
-extern s32 D_0035ee60 asm("D_0035ee60");
+extern s32 cana_layout asm("cana_layout");
 extern void* cana_sel asm("cana_sel");
 struct W { s32 v; };
 extern W D_0035f3d4 asm("D_0035f3d4");
@@ -328,13 +328,13 @@ void Tz__CANA__SetupSel(void) {
             else a[i][j] = 10;
         }
     }
-    func_0028d8c0(D_0035ee80, 30013, 2, 2, D_0035ee60, 7, 8, 0);
+    func_0028d8c0(D_0035ee80, 30013, 2, 2, cana_layout, 7, 8, 0);
     D_0035ee80->f405 = 1;
     D_0035ee80->sub.set8();
     s32 save = D_0035f3d4.v;
     D_0035f3d4.v = 30014;
     for (i = 0; i < 2; i++) {
-        Tz__Select__SetItem(cana_sel, i, 2, 2, D_0035ee60, D_003725c0[i], a[0], a[1]);
+        Tz__Select__SetItem(cana_sel, i, 2, 2, cana_layout, D_003725c0[i], a[0], a[1]);
         u8* o = func_002891b8(cana_sel, i);
         Tz__Select__SetExOffset(cana_sel, i, 0, func_0023aa78(o + 24));
         func_00139620(o);
@@ -484,7 +484,7 @@ s32 func_00287cd0(void) asm("func_00287cd0");
 struct VObj { void (**vt)(VObj*); };
 extern void* cana_top_sel asm("cana_top_sel");
 extern void* cana_sel asm("cana_sel");
-extern void* D_0035ee60 asm("D_0035ee60");
+extern void* cana_layout asm("cana_layout");
 extern VObj* D_0035ee64 asm("D_0035ee64");
 extern VObj* D_0035ee68 asm("D_0035ee68");
 void func_0023f070(void*, s32, s32) asm("func_0023f070");
@@ -520,10 +520,10 @@ void Tz__CANA__Draw(void) {
     s32 mode = func_00287bc0();
     s32 st = func_00287cd0();
     if (func_00287db0()) {
-        if (!dk_obj2d_is_registered(D_0035ee60)) return;
-        if (func_0023f0c0(D_0035ee60) == 2) return;
-        if (dk_obj2d_is_registered(D_0035ee60) && func_0023f0c0(D_0035ee60) != 2) {
-            func_0023f070(D_0035ee60, 2, -1);
+        if (!dk_obj2d_is_registered(cana_layout)) return;
+        if (func_0023f0c0(cana_layout) == 2) return;
+        if (dk_obj2d_is_registered(cana_layout) && func_0023f0c0(cana_layout) != 2) {
+            func_0023f070(cana_layout, 2, -1);
         }
         if (func_0028acc8(cana_top_sel) && !func_0028acb8(cana_top_sel)) {
             func_0028aa40(cana_top_sel);
@@ -547,15 +547,15 @@ void Tz__CANA__Draw(void) {
     s32 h = cana_sel_to_item_index(func_002891e8(cana_top_sel));
     void* obj = mode == 0 ? cana_top_sel : cana_sel;
     s32 idx = mode != 0;
-    if (dk_obj2d_is_registered(D_0035ee60) && func_0023f0c0(D_0035ee60) == 1) {
+    if (dk_obj2d_is_registered(cana_layout) && func_0023f0c0(cana_layout) == 1) {
         if (idx == 0) {
             if (!Tz__MenuCursor__isExist(idx)) {
-                Tz__MenuCursor__Create(idx, 2, 2, D_0035ee60, 4, 6);
+                Tz__MenuCursor__Create(idx, 2, 2, cana_layout, 4, 6);
                 func_0028cf98(idx, to_28dbf8_entry8_b(h));
             }
         } else {
             if (!Tz__MenuCursor__isExist(idx)) {
-                Tz__MenuCursor__Create(idx, 2, 2, D_0035ee60, 12, 12);
+                Tz__MenuCursor__Create(idx, 2, 2, cana_layout, 12, 12);
                 Tz__MenuCursor__SetParent(idx, func_002891d0(obj));
             }
         }
@@ -614,7 +614,7 @@ void func_00251d80(void* obj, s32 mode, s32 h)
 // 00251e90 (was src/anon/batch_w16.cpp)
 namespace n00251e90 {
 void Tz__MenuUtil__GetLaySeq(u32, void*, void*) asm("Tz__MenuUtil__GetLaySeq");
-extern u32 D_0035ee60 asm("D_0035ee60");
+extern u32 cana_layout asm("cana_layout");
 extern u8 D_00372608[8] asm("D_00372608");
 extern u8 D_00372610[][8] asm("D_00372610");
 /*TARGET 00251e90*/
@@ -624,7 +624,7 @@ void to_28dbf8_entry8_b(s32 i) asm("to_28dbf8_entry8_b");
 // 0x002424c0: definition moved into src/anon/unit_00242478.cpp
 
 void to_28dbf8_entry8_b(s32 i) {  // to_28dbf8_entry8_b
-    Tz__MenuUtil__GetLaySeq(D_0035ee60, D_00372608, D_00372610[i]);
+    Tz__MenuUtil__GetLaySeq(cana_layout, D_00372608, D_00372610[i]);
 }
 }  // namespace n00251e90
 
@@ -652,7 +652,7 @@ namespace n00251f40 {
 void cana_create_msg_cursor(void) asm("_Z22cana_create_msg_cursorv");
 void cana_create_msg_cursor(void) {
     if (dk_obj2d_is_registered(D_0035ee68) == 0) {
-        func_0028d980(D_0035ee68, 30022, 2, 2, D_0035ee60, 20, 21, -1, 0);
+        func_0028d980(D_0035ee68, 30022, 2, 2, cana_layout, 20, 21, -1, 0);
 
         u32 s0 = D_0035ee68;
         // Stores through u32 casts: the plain field form lets gcc keep D_0035ee68 in a register.
@@ -794,7 +794,7 @@ void func_00252180(void) asm("_Z13func_00252180v");
 void func_00252180(void) {
     dk_obj2d_is_registered(D_0035ee6c);
     if (func_00252098(1) != 0) {
-        Tz__LaySeq__create(D_0035ee6c, 30003, 1, 1, D_0035ee60, (u32)&D_00372608, (u32)&D_00372618, 26, 0);
+        Tz__LaySeq__create(D_0035ee6c, 30003, 1, 1, cana_layout, (u32)&D_00372608, (u32)&D_00372618, 26, 0);
         ((DkSprite*)D_0035ee6c)->field_195 = 1;
         u32 a = D_0035ee6c + 24;
         ((YiSequence*)a)->flags.w = ((YiSequence*)a)->flags.w | 8;
@@ -807,7 +807,7 @@ namespace n00252208 {
 struct Sub30 { u8 pad[184]; u32 flags; void SetF() { flags |= 8; } };
 struct Obj30 { u8 pad[24]; Sub30 sub; u8 pad2[405 - 24 - 188]; u8 on; u8 pad3[26]; void SetOn() { on = 1; } };
 extern Obj30* D_0035ee70 asm("D_0035ee70");
-extern u32 D_0035ee60 asm("D_0035ee60");
+extern u32 cana_layout asm("cana_layout");
 extern u8 D_00372608[] asm("D_00372608");
 extern u8 D_00372610[][8] asm("D_00372610");
 u8* func_001058e8(void) asm("func_001058e8");
@@ -822,7 +822,7 @@ void Tz__CANA__CreateNewMark(void)
         if (!func_00252098(i)) continue;
         u32 b = i + 8;
         if (bits[b >> 5] & (1 << (b & 31))) continue;
-        Tz__LaySeq__create(&D_0035ee70[i], 30012, 2, 2, D_0035ee60, D_00372608, D_00372610[i], 23, 0);
+        Tz__LaySeq__create(&D_0035ee70[i], 30012, 2, 2, cana_layout, D_00372608, D_00372610[i], 23, 0);
         D_0035ee70[i].SetOn();
         Sub30* sb = &D_0035ee70[i].sub;
         sb->SetF();
@@ -837,7 +837,7 @@ namespace n00252320 {
 struct W2446Sub { u8 pad[184]; u32 flags; void SetF() { flags |= 8; } };
 struct W2446Obj { u8 pad[24]; W2446Sub sub; u8 pad2[405 - 24 - 188]; u8 on; u8 pad3[26]; void SetOn() { on = 1; } };
 extern W2446Obj* D_0035ee74 asm("D_0035ee74");
-extern u32 D_0035ee60 asm("D_0035ee60");
+extern u32 cana_layout asm("cana_layout");
 extern u8 D_00372608[] asm("D_00372608");
 extern u8 D_00372610[][8] asm("D_00372610");
 extern u16 D_003725d8[] asm("D_003725d8");
@@ -850,7 +850,7 @@ void Tz__CANA__CreateMapBlackPerl(void)
 {
     for (s32 i = 0; i < 4; i++) {
         if (!func_001a6d08(D_003725d8[i])) continue;
-        u32 t = D_0035ee60;
+        u32 t = cana_layout;
         s32 v = D_00372638[i];
         Tz__LaySeq__create(&D_0035ee74[i], 30011, 2, 2, t, D_00372608, D_00372610[i], v, 0);
         D_0035ee74[i].SetOn();
@@ -866,7 +866,7 @@ struct Sub30 { u8 pad[184]; u32 flags; void SetF() { flags |= 8; } };
 struct Obj30 { u8 pad[24]; Sub30 sub; u8 pad2[405 - 24 - 188]; u8 on; u8 pad3[26]; void SetOn() { on = 1; } };
 struct Pair { u16 key; u16 val; };
 extern Obj30* D_0035ee78 asm("D_0035ee78");
-extern u32 D_0035ee60 asm("D_0035ee60");
+extern u32 cana_layout asm("cana_layout");
 extern u8 D_00372608[] asm("D_00372608");
 extern u8 D_00372610[][8] asm("D_00372610");
 extern Pair D_003725e8[] asm("D_003725e8");
@@ -888,7 +888,7 @@ s32 func_00252428(void)
     }
     s16 n;
     if (func_001a6d08(120)) n = D_00372640[r]; else n = D_00372648[r];
-    Tz__LaySeq__create(D_0035ee78, 30004, 1, 1, D_0035ee60, D_00372608, D_00372610[r], n, 0);
+    Tz__LaySeq__create(D_0035ee78, 30004, 1, 1, cana_layout, D_00372608, D_00372610[r], n, 0);
     D_0035ee78->SetOn();
     Sub30* sb = &D_0035ee78->sub;
     sb->SetF();
@@ -903,7 +903,7 @@ struct U14_CurSub { u8 pad[184]; u32 f184; };
 struct U14_CurObj { u8 pad[24]; U14_CurSub sub; u8 pad2[392 - 212]; s32 f392; u8 pad3[405 - 396]; u8 f405; };
 extern union { U14_CurObj* p; u32 u; } U14_D_0035ee7c_u asm("D_0035ee7c");
 extern u32 cana_top_sel asm("cana_top_sel");
-extern u32 D_0035ee60 asm("D_0035ee60");
+extern u32 cana_layout asm("cana_layout");
 struct U14_CurPos { s16 x, f2, y; };
 extern U14_CurPos D_00372650[] asm("D_00372650");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
@@ -917,7 +917,7 @@ void Tz__CANA__UpdateGra(void) asm("Tz__CANA__UpdateGra");
 void Tz__CANA__UpdateGra(void) {
     s32 i = cana_sel_to_item_index(func_002891e8(cana_top_sel));
     if (!dk_obj2d_is_registered(U14_D_0035ee7c_u.p)) {
-        func_0028d8c0(U14_D_0035ee7c_u.p, 30015, 3, 3, D_0035ee60, D_00372650[i].x, D_00372650[i].y, 0);
+        func_0028d8c0(U14_D_0035ee7c_u.p, 30015, 3, 3, cana_layout, D_00372650[i].x, D_00372650[i].y, 0);
         U14_D_0035ee7c_u.p->f405 = 1;
         U14_w80_cur_setflag(&U14_D_0035ee7c_u.p->sub, 8);
     } else {

@@ -54,7 +54,7 @@ void kn__MotionPrototype0__setConstraintActivation(u8* o, f32 t);  // 0x00130c18
 namespace n00136878 {
 struct Pos24 { s16 f0, f2, f4, f6, f8, f10; s16 r[6]; };
 extern "C" {
-extern Pos24 D_003b8b20;
+extern Pos24 dk_bgse_loaded_info;
 extern u32 dk_bgse_back_ground_se_bank;
 extern u32 D_00347d24;
 Pos24* get_global_1c9408c(void);  // get_global_1c9408c
@@ -217,7 +217,7 @@ void pppAllFreePObject(E7Ctx* c);  // 0x001e7be0: definition moved into src/anon
 namespace n00245ce8 {
 struct VObj { void (**vt)(VObj*); };
 extern "C" {
-extern VObj* D_0035ed28;
+extern VObj* heco_layout;
 extern VObj* D_0035ed2c;
 extern VObj* D_0035ed30;
 extern void* heco_top_sel;

@@ -8,7 +8,7 @@ extern int EIntr(void);
 
 /* ---- 0x308b30: sceSifInitRpc */
 typedef struct { int pid; void *pkt; int pktlen; int u0c; int u10; void *rdata; int rdlen; void *client; int cllen; int u24; } RD;
-extern RD D_01e37200;
+extern RD sif_rpc_data;
 extern char D_01e35a00[], D_01e36200[], D_01e36a00[];
 extern char D_00308e30[], D_00309208[], D_00309428[], D_00308f40[];
 extern int D_003660dc;
@@ -31,20 +31,20 @@ void sceSifInitRpc(void)
     EIntr();
     sceSifInitCmd();
     DIntr();
-    D_01e37200.pkt = UC(D_01e35a00);
-    D_01e37200.pktlen = 32;
-    D_01e37200.u0c = 0;
-    D_01e37200.u10 = 0;
-    D_01e37200.rdata = UC(D_01e36200);
-    D_01e37200.rdlen = 32;
-    D_01e37200.client = UC(D_01e36a00);
-    D_01e37200.cllen = 32;
-    D_01e37200.u24 = 0;
-    D_01e37200.pid = 1;
-    sceSifAddCmdHandler(0x80000008, D_00308e30, &D_01e37200);
-    sceSifAddCmdHandler(0x80000009, D_00309208, &D_01e37200);
-    sceSifAddCmdHandler(0x8000000a, D_00309428, &D_01e37200);
-    sceSifAddCmdHandler(0x8000000c, D_00308f40, &D_01e37200);
+    sif_rpc_data.pkt = UC(D_01e35a00);
+    sif_rpc_data.pktlen = 32;
+    sif_rpc_data.u0c = 0;
+    sif_rpc_data.u10 = 0;
+    sif_rpc_data.rdata = UC(D_01e36200);
+    sif_rpc_data.rdlen = 32;
+    sif_rpc_data.client = UC(D_01e36a00);
+    sif_rpc_data.cllen = 32;
+    sif_rpc_data.u24 = 0;
+    sif_rpc_data.pid = 1;
+    sceSifAddCmdHandler(0x80000008, D_00308e30, &sif_rpc_data);
+    sceSifAddCmdHandler(0x80000009, D_00309208, &sif_rpc_data);
+    sceSifAddCmdHandler(0x8000000a, D_00309428, &sif_rpc_data);
+    sceSifAddCmdHandler(0x8000000c, D_00308f40, &sif_rpc_data);
     EIntr();
     if (func_00305a30(0x80000002))
         return;

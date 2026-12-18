@@ -163,7 +163,7 @@ extern u32 D_0034a780;
 extern u32 D_0034a784;
 extern u32 D_0034a788;
 extern u32 D_0034a78c;
-extern u32 D_0034a790;
+extern u32 pointlight_work;
 extern u8  D_0034c770;
 extern u8  D_0034c771;
 extern u32 D_0034c774;
@@ -179,7 +179,7 @@ extern u32 ys_pref_player;
 extern u32 D_00352768;
 extern u8  ys_jigsawpiece_vtable;
 extern u8* D_00352bd0;
-extern u32 D_0035eb28;
+extern u32 yi_vibration_active;
 extern u32 D_0035eb34;
 extern u8  D_0035eb50;
 extern u32 D_0035eb54;
@@ -210,7 +210,7 @@ extern u32 D_0035edf4;
 extern u32 ttmy_sel;
 extern u32 D_0035ee10;
 extern u32 cana_top_sel;
-extern u32 D_0035ee60;
+extern u32 cana_layout;
 extern u32 D_0035ee7c;
 extern u32 D_0035eea4;
 extern u32 D_0035eea8;
@@ -294,7 +294,7 @@ extern u32 D_01c62fb0;
 extern u32 D_01c6cb20;
 extern u32 D_01c6cb90;
 extern u32 D_01c6cba0;
-extern u8  D_01c6ced0;
+extern u8  ys_window_list;
 extern u8* D_01d5ba30;
 extern u32 D_01d5ba68;
 extern u8* sys_sumn;
@@ -984,10 +984,10 @@ extern u8 kn_vif1_packet_buffer;
 extern "C" u32 func_00170c00(...);
 
 
-extern u8 D_003b8b20;
+extern u8 dk_bgse_loaded_info;
 
 
-extern u8 D_003b8b20;
+extern u8 dk_bgse_loaded_info;
 
 
 extern "C" u32 func_00239c38(...);
@@ -4684,7 +4684,7 @@ u32 duplicate_unplaced_001053c0(u32 a0) {
 extern u8 D_003a7b60;
 
 
-extern u8 D_0033cb20;
+extern u8 region_product_codes;
 
 
 extern u8 D_00105c68;
@@ -9859,11 +9859,11 @@ void duplicate_unplaced_001d9d00(void) {
     *(u32*)((u32)t7 + (s32)(-17752)) = v0;
 }
 
-extern u8 D_01d5bb00;
+extern u8 ryj_effect_allocator;
 
 void duplicate_unplaced_001dc4b8(u32 a0) {
     u32 a1 = a0;
-    u32 a0x = *(u32*)((u32)&D_01d5bb00 + (s32)(0));
+    u32 a0x = *(u32*)((u32)&ryj_effect_allocator + (s32)(0));
     u32 t6 = *(u32*)((u32)a0x + (s32)(0));
     u32 t7 = *(u32*)((u32)t6 + (s32)(4));
     ((void(*)(u32,u32))t7)(a0x, a1);
@@ -10323,7 +10323,7 @@ u32 YI__LAYOUT__isPlaying(u32 a0);  // 0x0023c900: definition moved into src/ano
 
 void duplicate_unplaced_0023cdb8() {
     D_0035eb34 = 1;
-    D_0035eb28 = 0;
+    yi_vibration_active = 0;
     D_01dae680 = 0;
 }
 
@@ -10621,7 +10621,7 @@ void ttmy_pop_cursor_pos();  // 0x0024f348: definition moved into src/anon/unit_
 void duplicate_unplaced_00251e90(u32 a0) {
     a0 <<= 3;
     u32 a2 = a0 + (u32)&D_00372610;
-    Tz__MenuUtil__GetLaySeq(D_0035ee60, (u32)&D_00372608, a2);
+    Tz__MenuUtil__GetLaySeq(cana_layout, (u32)&D_00372608, a2);
 }
 
 void duplicate_unplaced_00252618() {
@@ -12138,7 +12138,7 @@ void duplicate_unplaced_001ac258(u32* a0) {
 void duplicate_unplaced_001ac660(u32 a0) {
     u32 s0 = a0;
     *(u32*)s0 = (u32)&ys_window_vtable;
-    list_unlink_off124((u32)&D_01c6ced0, s0);
+    list_unlink_off124((u32)&ys_window_list, s0);
     func_00105110(s0);
 }
 
@@ -12526,7 +12526,7 @@ u32 player_exists_and_can_control();  // 0x001db200: definition moved into src/a
 
 u32 duplicate_unplaced_001dc488(u32 a0) {
     u32 a1 = a0;
-    u32 a0g = D_01d5bb00;
+    u32 a0g = ryj_effect_allocator;
     u32 t15 = (u32)((Ta80VObj*)a0g)->vt;
     u32 fn = ((Ta80Vtbl*)t15)->slot_00;
     return ((u32 (*)(u32, u32, u32))fn)(a0g, a1, 0);

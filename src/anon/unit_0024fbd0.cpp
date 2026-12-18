@@ -595,7 +595,7 @@ struct Y : Alloc {
 };
 extern void* cana_top_sel asm("cana_top_sel");
 extern void* cana_sel asm("cana_sel");
-extern s32 D_0035ee60 asm("D_0035ee60");
+extern s32 cana_layout asm("cana_layout");
 extern s32 D_0035ee64 asm("D_0035ee64");
 extern X* D_0035ee68 asm("D_0035ee68");
 extern Y* D_0035ee6c asm("D_0035ee6c");
@@ -628,7 +628,7 @@ void Tz__CANA__Init(void) {
     p = Tz__Select__Alloc(56);
     select_init_with_tables(p, 2, 0);
     r5c = p;
-    D_0035ee60 = 0;
+    cana_layout = 0;
     D_0035ee64 = 0;
     D_0035ee68 = new X;
     D_0035ee6c = new Y;
@@ -659,7 +659,7 @@ struct DV { void* a[4]; void (*del)(void*); };
 struct DO { DV* vt; };
 extern void* cana_sel asm("cana_sel");
 extern void* cana_top_sel asm("cana_top_sel");
-extern DO* D_0035ee60 asm("D_0035ee60");
+extern DO* cana_layout asm("cana_layout");
 extern DO* D_0035ee64 asm("D_0035ee64");
 extern DO* D_0035ee6c asm("D_0035ee6c");
 extern El3* D_0035ee70 asm("D_0035ee70");
@@ -674,7 +674,7 @@ void func_00250da8(void) {
     void* p;
     if ((p = cana_sel) != 0) { func_00288b00(p); Tz__Select__Free(p); cana_sel = 0; }
     if ((p = cana_top_sel) != 0) { func_00288b00(p); Tz__Select__Free(p); cana_top_sel = 0; }
-    if (D_0035ee60) { D_0035ee60->vt->del(D_0035ee60); D_0035ee60 = 0; }
+    if (cana_layout) { cana_layout->vt->del(cana_layout); cana_layout = 0; }
     if (D_0035ee64) { D_0035ee64->vt->del(D_0035ee64); D_0035ee64 = 0; }
     if (D_0035ee6c) { D_0035ee6c->vt->del(D_0035ee6c); D_0035ee6c = 0; }
     if (D_0035ee70) {

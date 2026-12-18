@@ -7,7 +7,7 @@
 #include "unit_001abb28_structs.hpp"
 
 struct WList { void* head; void* tail; WList() { tail = 0; head = 0; } };
-static WList D_01c6ced0 asm("D_01c6ced0");  // all windows, sorted by priority (+120), link at +124
+static WList ys_window_list asm("ys_window_list");  // all windows, sorted by priority (+120), link at +124
 
 namespace c {  // common callees
 void func_00239700(void*) asm("func_00239700");
@@ -388,12 +388,12 @@ namespace w1879 {
 struct Node { void* vt; s32 f4; s32 f8; u8 sub[0x58]; s32 f64; s32 pad68; s32 f6c; s32 f70; s32 f74; s32 f78; Node* next; s32 f80; };
 struct List { Node* head; Node* tail; };
 extern u8 ys_window_vtable[] asm("ys_window_vtable");
-extern List D_01c6ced0 asm("D_01c6ced0");
+extern List ys_window_list asm("ys_window_list");
 s32 func_00192048(s32) asm("func_00192048");
 void YS__MESSAGEDRAW__MESSAGEDRAW(void*, s32, s32, s32, s32) asm("YS__MESSAGEDRAW__MESSAGEDRAW");
 s32 func_001a9808(s32, s32) asm("func_001a9808");
 void slist_insert_after(List*, Node*, Node*) asm("slist_insert_after");
-static inline Node* nextOf(Node* p) { return p ? p->next : D_01c6ced0.head; }
+static inline Node* nextOf(Node* p) { return p ? p->next : ys_window_list.head; }
 void YS__WINDOW__WINDOW(Node* self, s32 a1, s32 a2, s32 a3, s32 pri, s32 b4, s32 b8) asm("YS__WINDOW__WINDOW");
 void YS__WINDOW__WINDOW(Node* self, s32 a1, s32 a2, s32 a3, s32 pri, s32 b4, s32 b8) {
     self->f4 = b4;
@@ -412,18 +412,18 @@ void YS__WINDOW__WINDOW(Node* self, s32 a1, s32 a2, s32 a3, s32 pri, s32 b4, s32
         if (pri < p->f78) break;
     }
     if (prev == 0) {
-        if (D_01c6ced0.head == 0) {
-            D_01c6ced0.tail = self;
-            D_01c6ced0.head = self;
+        if (ys_window_list.head == 0) {
+            ys_window_list.tail = self;
+            ys_window_list.head = self;
             self->next = 0;
         } else {
-            self->next = D_01c6ced0.head;
-            D_01c6ced0.head = self;
+            self->next = ys_window_list.head;
+            ys_window_list.head = self;
         }
-    } else if (prev == D_01c6ced0.tail) {
+    } else if (prev == ys_window_list.tail) {
         prev->next = self;
         self->next = 0;
-        D_01c6ced0.tail = self;
+        ys_window_list.tail = self;
     } else {
         self->next = prev->next;
         prev->next = self;
@@ -446,39 +446,39 @@ void func_001ac4c0(Node* self, s32 a1, s32 a2, s32 a3, s32 pri, s32 b4, s32 b8) 
     for (; (p = nextOf(p)) != 0; prev = p) {
         if (pri < p->f78) break;
     }
-    slist_insert_after(&D_01c6ced0, prev, self);
+    slist_insert_after(&ys_window_list, prev, self);
 }
 }
 
 namespace w1521 {
 struct W1521Node { void* vt; u8 pad[0x78]; W1521Node* next; };
 struct W1521NodeList { W1521Node* first; W1521Node* cur; };
-extern W1521NodeList D_01c6ced0 asm("D_01c6ced0");
+extern W1521NodeList ys_window_list asm("ys_window_list");
 extern u8 ys_window_vtable asm("ys_window_vtable");
 void YS__WINDOW__dtor_base(W1521Node* p) asm("YS__WINDOW__dtor_base");
 void YS__WINDOW__dtor_base(W1521Node* p) {
     W1521Node* prev;
     p->vt = &ys_window_vtable;
-    if (p == D_01c6ced0.first) {
+    if (p == ys_window_list.first) {
         prev = 0;
-        D_01c6ced0.first = p->next;
+        ys_window_list.first = p->next;
     } else {
         W1521Node* q; W1521Node* n;
-        prev = D_01c6ced0.first;
+        prev = ys_window_list.first;
         q = prev->next;
         if (q != p) {
             do { n = q->next; prev = q; q = n; } while (n != p);
         }
         prev->next = p->next;
     }
-    if (p == D_01c6ced0.cur) D_01c6ced0.cur = prev;
+    if (p == ys_window_list.cur) ys_window_list.cur = prev;
     p->next = 0;
 }
 }
 
 namespace w17 {
 extern u32 ys_window_vtable asm("ys_window_vtable");
-extern u8 D_01c6ced0 asm("D_01c6ced0");
+extern u8 ys_window_list asm("ys_window_list");
 void list_unlink_off124(void*, void*) asm("list_unlink_off124");
 void func_00105110(void*) asm("_ZN4AREA4FreeEPv");
 void func_001ac630(void** p) asm("func_001ac630");
@@ -486,12 +486,12 @@ struct NoTail { ~NoTail() {} };
 void func_001ac630(void** p) {
     NoTail keep_frame;
     *p = &ys_window_vtable;
-    list_unlink_off124(&D_01c6ced0, p);
+    list_unlink_off124(&ys_window_list, p);
 }
 void YS__WINDOW__dtor(void** p) asm("YS__WINDOW__dtor");
 void YS__WINDOW__dtor(void** p) {
     *p = &ys_window_vtable;
-    list_unlink_off124(&D_01c6ced0, p);
+    list_unlink_off124(&ys_window_list, p);
     func_00105110(p);
 }
 }
@@ -541,8 +541,8 @@ void func_001ac728(u32 a0) {
 namespace w1 {
 void YS__WINDOW__Init(void) asm("YS__WINDOW__Init");
 void YS__WINDOW__Init(void) {
-    D_01c6ced0.tail = 0;
-    D_01c6ced0.head = 0;
+    ys_window_list.tail = 0;
+    ys_window_list.head = 0;
 }
 }
 

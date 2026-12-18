@@ -26,12 +26,12 @@ extern char *strncpy(char *, const char *, int);
 extern unsigned int strlen(char *);
 extern char *memcpy(char *, char *, unsigned int);
 
-extern int D_00365948;
-extern int D_0036594c;
-extern int D_00365950;
-extern McCd D_01e33480;
-extern int D_01e33500[];
-extern int D_01e34a40[];
+extern int mc_cur_cmd;
+extern int mc_sema_regs;
+extern int mc_sema_timer;
+extern McCd mc_rpc_client;
+extern int mc_rpc_send_buf[];
+extern int mc_rpc_recv_buf[];
 extern char D_01e33980[];
 extern char D_01e33a40[];
 
@@ -44,34 +44,34 @@ int sceMcInit(void)
     struct SemaParam sp;
     int i, j, r;
     i = 0;
-    if (D_0036594c < 0) {
+    if (mc_sema_regs < 0) {
         sp.initCount = 1;
         sp.maxCount = 1;
         sp.option = (unsigned int)"sceMc_sema_regs";
-        D_0036594c = func_00305620(&sp);
-        if (D_0036594c == -1)
+        mc_sema_regs = func_00305620(&sp);
+        if (mc_sema_regs == -1)
             return -101;
         sp.maxCount = 1;
         sp.initCount = 0;
         sp.option = (unsigned int)"sceMc_sema_timer";
         r = func_00305620(&sp);
-        D_00365950 = r;
+        mc_sema_timer = r;
         if (r == -1) {
-            func_00305630(D_0036594c);
-            D_0036594c = r;
+            func_00305630(mc_sema_regs);
+            mc_sema_regs = r;
             return -101;
         }
     }
     sceMcSync(0, 0, 0);
-    func_00305660(D_0036594c);
+    func_00305660(mc_sema_regs);
     sceSifInitRpc(0);
     for (;;) {
-        if (sceSifBindRpc(&D_01e33480, 0x80000400, 0) < 0) {
+        if (sceSifBindRpc(&mc_rpc_client, 0x80000400, 0) < 0) {
             scePrintf("bind error libmc \n");
             while (1)
                 ;
         }
-        if (D_01e33480.server != 0)
+        if (mc_rpc_client.server != 0)
             break;
         for (j = 0; j < 0x100000; j++)
             ;
@@ -81,33 +81,33 @@ int sceMcInit(void)
             return -91;
         }
     }
-    r = sceSifCallRpc(&D_01e33480, 254, 0, D_01e33500, 48, D_01e34a40, 12, 0, 0);
-    func_00305640(D_0036594c);
+    r = sceSifCallRpc(&mc_rpc_client, 254, 0, mc_rpc_send_buf, 48, mc_rpc_recv_buf, 12, 0, 0);
+    func_00305640(mc_sema_regs);
     if (r < 0) {
-        D_01e33480.server = 0;
+        mc_rpc_client.server = 0;
         return -91;
     }
-    if (D_01e34a40[1] < 522) {
+    if (mc_rpc_recv_buf[1] < 522) {
         scePrintf("libmc: too old release of mcserv.irx\n");
-        D_01e33480.server = 0;
+        mc_rpc_client.server = 0;
         return -120;
     }
-    if (D_01e34a40[2] < 526) {
+    if (mc_rpc_recv_buf[2] < 526) {
         scePrintf("libmc: too old release of mcman.irx\n");
-        D_01e33480.server = 0;
+        mc_rpc_client.server = 0;
         return -121;
     }
-    return D_01e34a40[0];
+    return mc_rpc_recv_buf[0];
 }
 
 /* 0x2fbb50 sceMcEnd */
 int sceMcEnd(void)
 {
-    if (D_0036594c >= 0) {
+    if (mc_sema_regs >= 0) {
         sceMcSync(0, 0, 0);
-        func_00305630(D_0036594c);
-        D_0036594c = -1;
-        func_00305630(D_00365950);
+        func_00305630(mc_sema_regs);
+        mc_sema_regs = -1;
+        func_00305630(mc_sema_timer);
     }
     return 1;
 }
@@ -115,39 +115,39 @@ int sceMcEnd(void)
 /* 0x2fbba8 (gap) rpc end callback: wake sceMcSync */
 void mc_rpc_end_callback(void *p)
 {
-    func_00305650(D_00365950);
+    func_00305650(mc_sema_timer);
 }
 
 /* 0x2fbbb8 (gap) rpc 20 */
 typedef struct { int x0; int pad[3]; int x10; int x14; } K_fbbb8;
-extern K_fbbb8 D_01e33500_k asm("D_01e33500");
+extern K_fbbb8 D_01e33500_k asm("mc_rpc_send_buf");
 int sceMcChangeThreadPriority(int a)
 {
-    if (D_01e33480.server == 0) return -100;
-    if (func_00305670(D_0036594c) < 0) return -200;
+    if (mc_rpc_client.server == 0) return -100;
+    if (func_00305670(mc_sema_regs) < 0) return -200;
     D_01e33500_k.x14 = a;
-    if (sceSifCallRpc(&D_01e33480, 20, 1, &D_01e33500_k, 48, D_01e34a40, 4, mc_rpc_end_callback, 0) != 0) {
-        func_00305640(D_0036594c);
+    if (sceSifCallRpc(&mc_rpc_client, 20, 1, &D_01e33500_k, 48, mc_rpc_recv_buf, 4, mc_rpc_end_callback, 0) != 0) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 20;
+    mc_cur_cmd = 20;
     return 0;
 }
 
 /* 0x2fbc78 rpc 21 (synchronous) */
 int sceMcGetSlotMax(int x)
 {
-    if (!D_01e33480.server)
+    if (!mc_rpc_client.server)
         return -100;
-    if (func_00305670(D_0036594c) < 0)
+    if (func_00305670(mc_sema_regs) < 0)
         return -200;
-    D_01e33500[1] = x;
-    if (sceSifCallRpc(&D_01e33480, 21, 0, D_01e33500, 48, D_01e34a40, 4, 0, 0)) {
-        func_00305640(D_0036594c);
+    mc_rpc_send_buf[1] = x;
+    if (sceSifCallRpc(&mc_rpc_client, 21, 0, mc_rpc_send_buf, 48, mc_rpc_recv_buf, 4, 0, 0)) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    func_00305640(D_0036594c);
-    return D_01e34a40[0];
+    func_00305640(mc_sema_regs);
+    return mc_rpc_recv_buf[0];
 }
 
 /* 0x2fbd38 sceMcOpen */
@@ -155,12 +155,12 @@ typedef struct { int port; int slot; int c; int d; void *e; char name[1024]; } S
 extern SendDir D_01e33530;
 int sceMcOpen(int port, int slot, const char *name, int mode)
 {
-    if (D_01e33480.server == 0)
+    if (mc_rpc_client.server == 0)
         return -100;
-    if (func_00305670(D_0036594c) < 0)
+    if (func_00305670(mc_sema_regs) < 0)
         return -200;
     if (name == 0 || *name == 0) {
-        func_00305640(D_0036594c);
+        func_00305640(mc_sema_regs);
         return -210;
     }
     strncpy(D_01e33530.name, name, 1023);
@@ -168,11 +168,11 @@ int sceMcOpen(int port, int slot, const char *name, int mode)
     D_01e33530.c = mode;
     D_01e33530.slot = slot;
     D_01e33530.name[1023] = 0;
-    if (sceSifCallRpc(&D_01e33480, 2, 1, &D_01e33530, 1044, D_01e34a40, 4, mc_rpc_end_callback, 0)) {
-        func_00305640(D_0036594c);
+    if (sceSifCallRpc(&mc_rpc_client, 2, 1, &D_01e33530, 1044, mc_rpc_recv_buf, 4, mc_rpc_end_callback, 0)) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 2;
+    mc_cur_cmd = 2;
     return 0;
 }
 
@@ -182,39 +182,39 @@ int sceMcMkdir(int a, int b, int c)
 {
     int r = func_002fbd38_i(a, b, c, 64);
     if (!r)
-        D_00365948 = 11;
+        mc_cur_cmd = 11;
     return r;
 }
 
 /* 0x2fbe98 sceMcClose */
 int sceMcClose(int x)
 {
-    if (!D_01e33480.server)
+    if (!mc_rpc_client.server)
         return -100;
-    if (func_00305670(D_0036594c) < 0)
+    if (func_00305670(mc_sema_regs) < 0)
         return -200;
-    D_01e33500[0] = x;
-    if (sceSifCallRpc(&D_01e33480, 3, 1, D_01e33500, 48, D_01e34a40, 4, mc_rpc_end_callback, 0)) {
-        func_00305640(D_0036594c);
+    mc_rpc_send_buf[0] = x;
+    if (sceSifCallRpc(&mc_rpc_client, 3, 1, mc_rpc_send_buf, 48, mc_rpc_recv_buf, 4, mc_rpc_end_callback, 0)) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 3;
+    mc_cur_cmd = 3;
     return 0;
 }
 
 /* 0x2fbf58 sceMcSeek */
 int sceMcSeek(int a, int b, int c)
 {
-    if (D_01e33480.server == 0) return -100;
-    if (func_00305670(D_0036594c) < 0) return -200;
+    if (mc_rpc_client.server == 0) return -100;
+    if (func_00305670(mc_sema_regs) < 0) return -200;
     D_01e33500_k.x0 = a;
     D_01e33500_k.x10 = b;
     D_01e33500_k.x14 = c;
-    if (sceSifCallRpc(&D_01e33480, 4, 1, &D_01e33500_k, 48, D_01e34a40, 4, mc_rpc_end_callback, 0) != 0) {
-        func_00305640(D_0036594c);
+    if (sceSifCallRpc(&mc_rpc_client, 4, 1, &D_01e33500_k, 48, mc_rpc_recv_buf, 4, mc_rpc_end_callback, 0) != 0) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 4;
+    mc_cur_cmd = 4;
     return 0;
 }
 
@@ -238,17 +238,17 @@ void mc_read_end_callback(void *arg)
         for (i = 0; i < p->n2; i++)
             *u++ = *d++ = p->b2[i];
     }
-    func_00305650(D_00365950);
+    func_00305650(mc_sema_timer);
 }
 
 /* 0x2fc0e8 sceMcRead */
 typedef struct { int a; int b; int c; int size; int d; int e; void *buf; void *rdata; int pad[4]; } Send_c0e8;
-extern Send_c0e8 D_01e33500_s asm("D_01e33500");
+extern Send_c0e8 D_01e33500_s asm("mc_rpc_send_buf");
 int sceMcRead(int a, void *buf, int size)
 {
-    if (D_01e33480.server == 0)
+    if (mc_rpc_client.server == 0)
         return -100;
-    if (func_00305670(D_0036594c) < 0)
+    if (func_00305670(mc_sema_regs) < 0)
         return -200;
     D_01e33500_s.a = a;
     D_01e33500_s.buf = buf;
@@ -256,23 +256,23 @@ int sceMcRead(int a, void *buf, int size)
     D_01e33500_s.rdata = D_01e33980;
     sceSifWriteBackDCache(buf, size);
     sceSifWriteBackDCache(D_01e33980, 192);
-    if (sceSifCallRpc(&D_01e33480, 5, 1, &D_01e33500_s, 48, D_01e34a40, 4, mc_read_end_callback, D_01e33980)) {
-        func_00305640(D_0036594c);
+    if (sceSifCallRpc(&mc_rpc_client, 5, 1, &D_01e33500_s, 48, mc_rpc_recv_buf, 4, mc_read_end_callback, D_01e33980)) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 5;
+    mc_cur_cmd = 5;
     return 0;
 }
 
 /* 0x2fc200 sceMcWrite */
 struct StRq { int a; int x4; int x8; int rest; int x10; unsigned int n; u8 *ptr; int x1c; u8 data[16]; };
-extern struct StRq D_01e33500_q asm("D_01e33500");
+extern struct StRq D_01e33500_q asm("mc_rpc_send_buf");
 int sceMcWrite(int a, u8 *buf, int size)
 {
     unsigned int i;
     struct StRq *q;
-    if (D_01e33480.server == 0) return -100;
-    if (func_00305670(D_0036594c) < 0) return -200;
+    if (mc_rpc_client.server == 0) return -100;
+    if (func_00305670(mc_sema_regs) < 0) return -200;
     q = &D_01e33500_q;
     D_01e33500_q.a = a;
     if (size <= 16) {
@@ -288,11 +288,11 @@ int sceMcWrite(int a, u8 *buf, int size)
     for (i = 0; i < D_01e33500_q.n; i++)
         D_01e33500_q.data[i] = buf[i];
     func_003058a0(0);
-    if (sceSifCallRpc(&D_01e33480, 6, 1, &D_01e33500_q, 48, D_01e34a40, 4, mc_rpc_end_callback, 0) != 0) {
-        func_00305640(D_0036594c);
+    if (sceSifCallRpc(&mc_rpc_client, 6, 1, &D_01e33500_q, 48, mc_rpc_recv_buf, 4, mc_rpc_end_callback, 0) != 0) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 6;
+    mc_cur_cmd = 6;
     return 0;
 }
 
@@ -300,23 +300,23 @@ int sceMcWrite(int a, u8 *buf, int size)
 int sceMcSync(int mode, int *cmd, int *result)
 {
     int busy;
-    if (!D_00365948)
+    if (!mc_cur_cmd)
         return -1;
     busy = 0;
-    if (func_00305670(D_00365950) < 0)
+    if (func_00305670(mc_sema_timer) < 0)
         busy = 1;
     if (mode == 0 && busy) {
-        func_00305660(D_00365950);
+        func_00305660(mc_sema_timer);
         busy = 0;
     }
     busy = !busy;
     if (cmd)
-        *cmd = D_00365948;
+        *cmd = mc_cur_cmd;
     if (busy) {
-        D_00365948 = 0;
+        mc_cur_cmd = 0;
         if (result)
-            *result = D_01e34a40[0];
-        func_00305640(D_0036594c);
+            *result = mc_rpc_recv_buf[0];
+        func_00305640(mc_sema_regs);
     }
     return busy;
 }
@@ -332,20 +332,20 @@ void mc_getinfo_end_callback(McInfoRd *p)
     if (D_01e334a8) *D_01e334a8 = p->type;
     if (D_01e334ac) *D_01e334ac = p->free;
     if (D_01e334b0) *D_01e334b0 = p->format;
-    func_00305650(D_00365950);
+    func_00305650(mc_sema_timer);
 }
 
 /* 0x2fc498 sceMcGetInfo */
 typedef struct { int pad0; int a; int b; int c; int d; int e; int pad18; void *buf; } Rpc_c498;
-extern Rpc_c498 D_01e33500_r asm("D_01e33500");
+extern Rpc_c498 D_01e33500_r asm("mc_rpc_send_buf");
 extern int D_01e334a8_i asm("D_01e334a8");
 extern int D_01e334ac_i asm("D_01e334ac");
 extern int D_01e334b0_i asm("D_01e334b0");
 int sceMcGetInfo(int a0, int a1, int a2, int a3, int a4)
 {
-    if (D_01e33480.server == 0)
+    if (mc_rpc_client.server == 0)
         return -100;
-    if (func_00305670(D_0036594c) < 0)
+    if (func_00305670(mc_sema_regs) < 0)
         return -200;
     D_01e33500_r.a = a0;
     D_01e33500_r.b = a1;
@@ -357,22 +357,22 @@ int sceMcGetInfo(int a0, int a1, int a2, int a3, int a4)
     D_01e334ac_i = a3;
     D_01e334b0_i = a4;
     sceSifWriteBackDCache(D_01e33980, 192);
-    if (sceSifCallRpc(&D_01e33480, 1, 1, &D_01e33500_r, 48, D_01e34a40, 4, mc_getinfo_end_callback, D_01e33980) != 0) {
-        func_00305640(D_0036594c);
+    if (sceSifCallRpc(&mc_rpc_client, 1, 1, &D_01e33500_r, 48, mc_rpc_recv_buf, 4, mc_getinfo_end_callback, D_01e33980) != 0) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 1;
+    mc_cur_cmd = 1;
     return 0;
 }
 
 /* 0x2fc618 sceMcUdCheckNewCard */
 int sceMcUdCheckNewCard(void)
 {
-    if (sceSifCallRpc(&D_01e33480, 0x35, 0, D_01e33500, 0x30, D_01e34a40, 4, mc_rpc_end_callback, 0) != 0) {
+    if (sceSifCallRpc(&mc_rpc_client, 0x35, 0, mc_rpc_send_buf, 0x30, mc_rpc_recv_buf, 4, mc_rpc_end_callback, 0) != 0) {
         scePrintf("sceMcUdCheckNewCard RPC faild\n");
         return -91;
     }
-    return D_01e34a40[0];
+    return mc_rpc_recv_buf[0];
 }
 
 /* 0x2fc688 sceMcGetDir */
@@ -381,12 +381,12 @@ extern McArg D_01e33530_m asm("D_01e33530");
 extern void mc_chdir_end_callback(char *);
 int sceMcGetDir(int port, int slot, const char *name, int mode, int maxent, void *table)
 {
-    if (!D_01e33480.server)
+    if (!mc_rpc_client.server)
         return -100;
-    if (func_00305670(D_0036594c) < 0)
+    if (func_00305670(mc_sema_regs) < 0)
         return -200;
     if (name == 0 || *name == 0) {
-        func_00305640(D_0036594c);
+        func_00305640(mc_sema_regs);
         return -210;
     }
     D_01e33530_m.port = port;
@@ -398,11 +398,11 @@ int sceMcGetDir(int port, int slot, const char *name, int mode, int maxent, void
     D_01e33530_m.name[1023] = 0;
     if (maxent >= 0)
         sceSifWriteBackDCache(table, maxent << 6);
-    if (sceSifCallRpc(&D_01e33480, 13, 1, &D_01e33530_m, 1044, D_01e34a40, 4, mc_rpc_end_callback, 0)) {
-        func_00305640(D_0036594c);
+    if (sceSifCallRpc(&mc_rpc_client, 13, 1, &D_01e33530_m, 1044, mc_rpc_recv_buf, 4, mc_rpc_end_callback, 0)) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 13;
+    mc_cur_cmd = 13;
     return 0;
 }
 
@@ -416,18 +416,18 @@ void mc_chdir_end_callback(char *buf)
         memcpy(buf, (char *)((int)D_01e33a40 | 0x20000000), n);
         buf[n] = 0;
     }
-    func_00305650(D_00365950);
+    func_00305650(mc_sema_timer);
 }
 
 /* 0x2fc868 sceMcChdir */
 int sceMcChdir(int port, int slot, const char *name, void *endp)
 {
-    if (!D_01e33480.server)
+    if (!mc_rpc_client.server)
         return -100;
-    if (func_00305670(D_0036594c) < 0)
+    if (func_00305670(mc_sema_regs) < 0)
         return -200;
     if (name == 0 || *name == 0) {
-        func_00305640(D_0036594c);
+        func_00305640(mc_sema_regs);
         return -210;
     }
     D_01e33530_m.port = port;
@@ -436,42 +436,42 @@ int sceMcChdir(int port, int slot, const char *name, void *endp)
     strncpy(D_01e33530_m.name, name, 1023);
     D_01e33530_m.name[1023] = 0;
     sceSifWriteBackDCache(D_01e33a40, 1024);
-    if (sceSifCallRpc(&D_01e33480, 12, 1, &D_01e33530_m, 1044, D_01e34a40, 4, mc_chdir_end_callback, endp)) {
-        func_00305640(D_0036594c);
+    if (sceSifCallRpc(&mc_rpc_client, 12, 1, &D_01e33530_m, 1044, mc_rpc_recv_buf, 4, mc_chdir_end_callback, endp)) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 12;
+    mc_cur_cmd = 12;
     return 0;
 }
 
 /* 0x2fc9a8 sceMcFormat */
 typedef struct { int x0, a, b; int pad[9]; } McArgAB;
-extern McArgAB D_01e33500_ab asm("D_01e33500");
+extern McArgAB D_01e33500_ab asm("mc_rpc_send_buf");
 int sceMcFormat(int a, int b)
 {
-    if (D_01e33480.server == 0)
+    if (mc_rpc_client.server == 0)
         return -100;
-    if (func_00305670(D_0036594c) < 0)
+    if (func_00305670(mc_sema_regs) < 0)
         return -200;
     D_01e33500_ab.a = a;
     D_01e33500_ab.b = b;
-    if (sceSifCallRpc(&D_01e33480, 16, 1, &D_01e33500_ab, 48, D_01e34a40, 4, mc_rpc_end_callback, 0) != 0) {
-        func_00305640(D_0036594c);
+    if (sceSifCallRpc(&mc_rpc_client, 16, 1, &D_01e33500_ab, 48, mc_rpc_recv_buf, 4, mc_rpc_end_callback, 0) != 0) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 16;
+    mc_cur_cmd = 16;
     return 0;
 }
 
 /* 0x2fca78 sceMcDelete */
 int sceMcDelete(int port, int slot, const char *name)
 {
-    if (D_01e33480.server == 0)
+    if (mc_rpc_client.server == 0)
         return -100;
-    if (func_00305670(D_0036594c) < 0)
+    if (func_00305670(mc_sema_regs) < 0)
         return -200;
     if (name == 0 || *name == 0) {
-        func_00305640(D_0036594c);
+        func_00305640(mc_sema_regs);
         return -210;
     }
     strncpy(D_01e33530.name, name, 1023);
@@ -479,27 +479,27 @@ int sceMcDelete(int port, int slot, const char *name)
     D_01e33530.slot = slot;
     D_01e33530.name[1023] = 0;
     D_01e33530.c = 0;
-    if (sceSifCallRpc(&D_01e33480, 15, 1, &D_01e33530, 1044, D_01e34a40, 4, mc_rpc_end_callback, 0)) {
-        func_00305640(D_0036594c);
+    if (sceSifCallRpc(&mc_rpc_client, 15, 1, &D_01e33530, 1044, mc_rpc_recv_buf, 4, mc_rpc_end_callback, 0)) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 15;
+    mc_cur_cmd = 15;
     return 0;
 }
 
 /* 0x2fcb98 sceMcFlush */
 int sceMcFlush(int x)
 {
-    if (!D_01e33480.server)
+    if (!mc_rpc_client.server)
         return -100;
-    if (func_00305670(D_0036594c) < 0)
+    if (func_00305670(mc_sema_regs) < 0)
         return -200;
-    D_01e33500[0] = x;
-    if (sceSifCallRpc(&D_01e33480, 10, 1, D_01e33500, 48, D_01e34a40, 4, mc_rpc_end_callback, 0)) {
-        func_00305640(D_0036594c);
+    mc_rpc_send_buf[0] = x;
+    if (sceSifCallRpc(&mc_rpc_client, 10, 1, mc_rpc_send_buf, 48, mc_rpc_recv_buf, 4, mc_rpc_end_callback, 0)) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 10;
+    mc_cur_cmd = 10;
     return 0;
 }
 
@@ -508,12 +508,12 @@ typedef struct { char b[64]; } McInfo;
 extern McInfo D_01e334c0;
 int sceMcSetFileInfo(int port, int slot, const char *name, McInfo *info, unsigned int flags)
 {
-    if (D_01e33480.server == 0)
+    if (mc_rpc_client.server == 0)
         return -100;
-    if (func_00305670(D_0036594c) < 0)
+    if (func_00305670(mc_sema_regs) < 0)
         return -200;
     if (name == 0 || *name == 0) {
-        func_00305640(D_0036594c);
+        func_00305640(mc_sema_regs);
         return -210;
     }
     flags &= 7;
@@ -525,11 +525,11 @@ int sceMcSetFileInfo(int port, int slot, const char *name, McInfo *info, unsigne
     strncpy(D_01e33530.name, name, 1023);
     D_01e33530.name[1023] = 0;
     func_003058a0(0);
-    if (sceSifCallRpc(&D_01e33480, 14, 1, &D_01e33530, 1044, D_01e34a40, 4, mc_rpc_end_callback, 0)) {
-        func_00305640(D_0036594c);
+    if (sceSifCallRpc(&mc_rpc_client, 14, 1, &D_01e33530, 1044, mc_rpc_recv_buf, 4, mc_rpc_end_callback, 0)) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 14;
+    mc_cur_cmd = 14;
     return 0;
 }
 
@@ -540,11 +540,11 @@ extern struct RpcSend2 D_01e33530_r2 asm("D_01e33530");
 extern struct Name32 D_01e334c0_n asm("D_01e334c0");
 int sceMcRename(int a, int b, const char *name, const char *name2)
 {
-    McCd *cd = &D_01e33480;
+    McCd *cd = &mc_rpc_client;
     struct RpcSend2 *s;
     if (cd->server == 0) return -100;
-    if (func_00305670(D_0036594c) < 0) return -200;
-    if (name == 0 || *name == 0 || name2 == 0) { func_00305640(D_0036594c); return -210; }
+    if (func_00305670(mc_sema_regs) < 0) return -200;
+    if (name == 0 || *name == 0 || name2 == 0) { func_00305640(mc_sema_regs); return -210; }
     s = &D_01e33530_r2;
     D_01e33530_r2.a = a;
     s->b = b;
@@ -554,28 +554,28 @@ int sceMcRename(int a, int b, const char *name, const char *name2)
     strncpy(D_01e334c0_n.name, name2, 32);
     s->ptr = &D_01e334c0_n;
     func_003058a0(0);
-    if (sceSifCallRpc(cd, 14, 1, s, 1044, D_01e34a40, 4, mc_rpc_end_callback, 0) != 0) {
-        func_00305640(D_0036594c);
+    if (sceSifCallRpc(cd, 14, 1, s, 1044, mc_rpc_recv_buf, 4, mc_rpc_end_callback, 0) != 0) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 19;
+    mc_cur_cmd = 19;
     return 0;
 }
 
 /* 0x2fcf80 sceMcUnformat */
 int sceMcUnformat(int a, int b)
 {
-    if (D_01e33480.server == 0)
+    if (mc_rpc_client.server == 0)
         return -100;
-    if (func_00305670(D_0036594c) < 0)
+    if (func_00305670(mc_sema_regs) < 0)
         return -200;
     D_01e33500_ab.a = a;
     D_01e33500_ab.b = b;
-    if (sceSifCallRpc(&D_01e33480, 17, 1, &D_01e33500_ab, 48, D_01e34a40, 4, mc_rpc_end_callback, 0) != 0) {
-        func_00305640(D_0036594c);
+    if (sceSifCallRpc(&mc_rpc_client, 17, 1, &D_01e33500_ab, 48, mc_rpc_recv_buf, 4, mc_rpc_end_callback, 0) != 0) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 17;
+    mc_cur_cmd = 17;
     return 0;
 }
 
@@ -584,17 +584,17 @@ struct RpcSend { int a; int b; u8 pad[12]; char name[1024]; };
 extern struct RpcSend D_01e33530_e asm("D_01e33530");
 int sceMcGetEntSpace(int a, int b, const char *name)
 {
-    if (D_01e33480.server == 0) return -100;
-    if (func_00305670(D_0036594c) < 0) return -200;
-    if (name == 0 || *name == 0) { func_00305640(D_0036594c); return -210; }
+    if (mc_rpc_client.server == 0) return -100;
+    if (func_00305670(mc_sema_regs) < 0) return -200;
+    if (name == 0 || *name == 0) { func_00305640(mc_sema_regs); return -210; }
     D_01e33530_e.a = a;
     D_01e33530_e.b = b;
     strncpy(D_01e33530_e.name, name, 1023);
     D_01e33530_e.name[1023] = 0;
-    if (sceSifCallRpc(&D_01e33480, 18, 1, &D_01e33530_e, 1044, D_01e34a40, 4, mc_rpc_end_callback, 0) != 0) {
-        func_00305640(D_0036594c);
+    if (sceSifCallRpc(&mc_rpc_client, 18, 1, &D_01e33530_e, 1044, mc_rpc_recv_buf, 4, mc_rpc_end_callback, 0) != 0) {
+        func_00305640(mc_sema_regs);
         return -91;
     }
-    D_00365948 = 18;
+    mc_cur_cmd = 18;
     return 0;
 }

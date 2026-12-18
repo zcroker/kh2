@@ -16,7 +16,7 @@ extern void sifrpc_free_packet(void *);
 extern int sceSifSendCmd(unsigned int, void *, int, void *, void *, int);
 extern int func_00305630(int);
 extern int func_00305660(int);
-extern char D_01e37200[];
+extern char sif_rpc_data[];
 extern int func_00305620(SemaParam *);
 int sceSifBindRpc(RpcClient *cd, int sid, int mode);  // 0x003092d8: definition moved into src/sdk/libkernl_00308f00.c
 
@@ -67,12 +67,12 @@ int sceSifResetIop(char *arg, int mode);  // 0x0030ead0: definition moved into s
 /* libmc */
 typedef struct { int pad[9]; int f; } McCd;
 typedef struct { int port; int slot; int mode; int maxent; void *table; char name[1024]; } McArg;
-extern McCd D_01e33480;
+extern McCd mc_rpc_client;
 extern McArg D_01e33530;
 extern char D_01e33a40[];
-extern int D_01e34a40[];
-extern int D_0036594c;
-extern int D_00365948;
+extern int mc_rpc_recv_buf[];
+extern int mc_sema_regs;
+extern int mc_cur_cmd;
 extern int func_00305670(int);
 extern int func_00305640(int);
 extern char *strncpy(char *, const char *, int);

@@ -29,14 +29,14 @@ extern void sceSifInitRpc(int m);
 extern int sceSifWriteBackDCache(void *p, int n);
 extern int cdvd_end_command_callback(void *);
 
-extern int D_00363d90;
-extern int D_00363d94;
+extern int cdvd_debug_level;
+extern int cdvd_callback_thread_id;
 extern int D_00363d98;
 extern int D_00363d9c;
 extern int D_00363da4;
-extern int D_00363da8;
-extern int D_00363dac;
-extern int D_00363db4;
+extern int cdvd_ncmd_sema;
+extern int cdvd_scmd_sema;
+extern int cdvd_ncmd_num;
 extern int D_00363dbc;
 extern int D_00363dc8;
 extern int D_00363dcc;
@@ -57,17 +57,17 @@ int sceCdInitEeCB(int prio, void *stack, int size)
 {
     int r;
     r = 1;
-    if (D_00363d94 == 0) {
+    if (cdvd_callback_thread_id == 0) {
         D_01e331d8.size = size;
         D_01e331d8.func = D_002f67a0;
         D_01e331d8.stack = stack;
         D_01e331d8.prio = prio;
         D_01e331d8.option = "SceCdCallbackThread";
         D_01e331d8.gp = 0;
-        D_00363d94 = func_00305420(&D_01e331d8);
-        StartThread(D_00363d94, 0);
+        cdvd_callback_thread_id = func_00305420(&D_01e331d8);
+        StartThread(cdvd_callback_thread_id, 0);
     } else {
-        func_003054b0(D_00363d94, prio);
+        func_003054b0(cdvd_callback_thread_id, prio);
         r = 0;
     }
     return r;
@@ -99,11 +99,11 @@ void func_002f6910(RD *d)
 /* ---- Creates the N/S/R command and callback semaphores once. */
 typedef struct { int currentCount; int maxCount; int initCount; int numWaitThreads; unsigned int attr; unsigned int option; } SemaParam;
 extern int func_00305620(SemaParam *);
-extern int D_00363da8_v asm("D_00363da8");
-extern int D_00363dac_v asm("D_00363dac");
-extern volatile int D_00363db0_v asm("D_00363db0");
+extern int D_00363da8_v asm("cdvd_ncmd_sema");
+extern int D_00363dac_v asm("cdvd_scmd_sema");
+extern volatile int D_00363db0_v asm("cdvd_disk_ready_sema");
 extern volatile int D_00363da0_v asm("D_00363da0");
-extern volatile int D_00363db4_v asm("D_00363db4");
+extern volatile int D_00363db4_v asm("cdvd_ncmd_num");
 void cdvd_create_semaphores(void)
 {
     SemaParam s;
@@ -124,18 +124,18 @@ void cdvd_create_semaphores(void)
 
 /* ---- Deletes the semaphores and the callback handler. */
 extern int D_00363da0;
-extern int D_00363db0;
+extern int cdvd_disk_ready_sema;
 void cdvd_delete_semaphores(void)
 {
     int s;
-    if (D_00363d94 != 0) {
+    if (cdvd_callback_thread_id != 0) {
         D_00363de0 = -1;
         __asm__ volatile("" ::: "memory");
         func_00305640(D_00363da0);
     }
-    func_00305630(D_00363da8);
-    func_00305630(D_00363dac);
-    func_00305630(D_00363db0);
+    func_00305630(cdvd_ncmd_sema);
+    func_00305630(cdvd_scmd_sema);
+    func_00305630(cdvd_disk_ready_sema);
     func_00305630(D_00363da0);
     s = DIntr();
     sceSifRemoveCmdHandler(0x80000012);
@@ -195,7 +195,7 @@ typedef struct { int pad[9]; char name[256]; void *buf; int x128; } SearchArg;
 extern void scePrintf_v(const char *fmt, ...) asm("scePrintf");
 extern void func_002f69c8_v(void) asm("cdvd_create_semaphores");
 extern int sceCdSync(int m);
-extern volatile int D_00363da8_s asm("D_00363da8");
+extern volatile int D_00363da8_s asm("cdvd_ncmd_sema");
 extern SearchArg D_01e33240;
 extern int D_01e33380[4];
 extern CdClient D_01e333c0;
@@ -217,7 +217,7 @@ int sceCdSearchFile(CdlFILE *fp, const char *name, int x)
     if (D_00363dcc < 0) {
         while (1) {
             if (sceSifBindRpc(&D_01e333c0, 0x80000597, 0) < 0) {
-                if (D_00363d90 > 0)
+                if (cdvd_debug_level > 0)
                     scePrintf_v("Libcdvd bind err CdSearchFile\n");
                 j = 0x100000;
                 while (j--)
@@ -238,7 +238,7 @@ int sceCdSearchFile(CdlFILE *fp, const char *name, int x)
             break;
     if (i == 256)
         D_01e33240.name[255] = 0;
-    if (D_00363d90 > 0)
+    if (cdvd_debug_level > 0)
         scePrintf_v("ee call cmd search %s\n", D_01e33240.name);
     D_01e33240.x128 = x;
     D_01e33240.buf = &D_01e33240;
@@ -248,11 +248,11 @@ int sceCdSearchFile(CdlFILE *fp, const char *name, int x)
         return 0;
     }
     __builtin_memcpy(fp, (void *)((unsigned int)&D_01e33240 | 0x20000000), sizeof(CdlFILE));
-    if (D_00363d90 > 0)
+    if (cdvd_debug_level > 0)
         scePrintf_v("search name %s\n", fp->name);
-    if (D_00363d90 > 0)
+    if (cdvd_debug_level > 0)
         scePrintf_v("search size %d\n", fp->size);
-    if (D_00363d90 > 0)
+    if (cdvd_debug_level > 0)
         scePrintf_v("search loc lbn %d\n", fp->lsn);
     r = *(int *)((unsigned int)D_01e33380 | 0x20000000);
     func_00305640(D_00363da8_s);
@@ -266,13 +266,13 @@ int cdvd_search_file_layer0(CdlFILE *fp, const char *name)
 
 /* ---- N command check: waits for the N-command semaphore and binds the RPC server once. */
 extern CdRpc D_00364f50_r asm("D_00364f50");
-extern volatile int D_00363da8_n asm("D_00363da8");
+extern volatile int D_00363da8_n asm("cdvd_ncmd_sema");
 int cdvd_check_ncmd(int cmd)
 {
     int i;
     func_002f69c8_v();
     if (D_00363da8_n != func_00305670(D_00363da8_n)) {
-        if (D_00363d90 > 0)
+        if (cdvd_debug_level > 0)
             scePrintf("Ncmd fail sema cur_cmd:%d keep_cmd:%d\n", cmd, D_00363d9c);
         return 0;
     }
@@ -285,7 +285,7 @@ int cdvd_check_ncmd(int cmd)
     if (D_00363dbc < 0) {
         while (1) {
             if (sceSifBindRpc(&D_00364f50_r, 0x80000595, 0) < 0) {
-                if (D_00363d90 > 0) scePrintf("Libcdvd bind err N CMD\n");
+                if (cdvd_debug_level > 0) scePrintf("Libcdvd bind err N CMD\n");
                 i = 0x100000; while (i--) ;
                 continue;
             }
@@ -305,11 +305,11 @@ int sceCdGetReadPos(void)
     int r;
     if (!cdvd_check_ncmd(2)) return 0;
     if (sceSifCallRpc(D_00364f50, 14, 0, 0, 0, D_00363e00, 4, 0, 0) < 0) {
-        func_00305640_v(D_00363da8);
+        func_00305640_v(cdvd_ncmd_sema);
         return 0;
     }
     r = *(int *)((u32)D_00363e00 | 0x20000000);
-    func_00305640_v(D_00363da8);
+    func_00305640_v(cdvd_ncmd_sema);
     return r;
 }
 
@@ -318,13 +318,13 @@ extern void scePrintf_p(void *) asm("scePrintf");
 int sceCdSync(int mode)
 {
     if (mode == 0) {
-        if (D_00363d90 > 0)
+        if (cdvd_debug_level > 0)
             scePrintf_p("N cmd wait\n");
-        while (D_00363db4 != 0 || sceSifCheckStatRpc(D_00364f50) != 0)
+        while (cdvd_ncmd_num != 0 || sceSifCheckStatRpc(D_00364f50) != 0)
             DelayThread(4000);
         return 0;
     }
-    if (D_00363db4 || sceSifCheckStatRpc(D_00364f50))
+    if (cdvd_ncmd_num || sceSifCheckStatRpc(D_00364f50))
         return 1;
     return 0;
 }
@@ -336,7 +336,7 @@ extern int func_003096b8_i(int *) asm("sceSifCheckStatRpc");
 int sceCdSyncS(int a)
 {
     if (a == 0) {
-        if (D_00363d90 > 0)
+        if (cdvd_debug_level > 0)
             scePrintf_i("S cmd wait\n");
         while (func_003096b8_i(&D_00365900_i))
             DelayThread(4000);
@@ -347,13 +347,13 @@ int sceCdSyncS(int a)
 
 /* ---- S command check: waits for the S-command semaphore and binds the RPC server once. */
 extern CdRpc D_00365900_r asm("D_00365900");
-extern volatile int D_00363dac_n asm("D_00363dac");
+extern volatile int D_00363dac_n asm("cdvd_scmd_sema");
 int cdvd_check_scmd(int cmd)
 {
     int i;
     func_002f69c8_v();
     if (D_00363dac_n != func_00305670(D_00363dac_n)) {
-        if (D_00363d90 > 0)
+        if (cdvd_debug_level > 0)
             scePrintf("Scmd fail sema cur_cmd:%d keep_cmd:%d\n", cmd, D_00363d98);
         return 0;
     }
@@ -366,7 +366,7 @@ int cdvd_check_scmd(int cmd)
     if (D_00363dd4 < 0) {
         while (1) {
             if (sceSifBindRpc(&D_00365900_r, 0x80000593, 0) < 0) {
-                if (D_00363d90 > 0) scePrintf("Libcdvd bind err S cmd\n");
+                if (cdvd_debug_level > 0) scePrintf("Libcdvd bind err S cmd\n");
                 i = 0x100000; while (i--) ;
                 continue;
             }
@@ -379,8 +379,8 @@ int cdvd_check_scmd(int cmd)
 }
 
 /* 0x2f7418: maps an RPC function number to its result buffer; stores it through out. */
-extern int D_00363da8_p asm("D_00363da8");
-extern volatile int D_00363dac_p asm("D_00363dac");
+extern int D_00363da8_p asm("cdvd_ncmd_sema");
+extern volatile int D_00363dac_p asm("cdvd_scmd_sema");
 extern char D_00363e00_p[] asm("D_00363e00");
 extern char D_00363e80_p[] asm("D_00363e80");
 extern char D_00364f50_p[] asm("D_00364f50");
@@ -406,8 +406,8 @@ int func_002f7418(int fno, void **out)
  * last. Log: experiments/F41_002f74c8.md in the ledger. */
 extern volatile int D_00363da0_ci asm("D_00363da0");
 extern volatile int D_00363da4_ci asm("D_00363da4");
-extern volatile int D_00363da8_ci asm("D_00363da8");
-extern volatile int D_00363dac_ci asm("D_00363dac");
+extern volatile int D_00363da8_ci asm("cdvd_ncmd_sema");
+extern volatile int D_00363dac_ci asm("cdvd_scmd_sema");
 extern volatile int D_00363db8_ci asm("D_00363db8");
 extern int D_00363dbc_ci asm("D_00363dbc");
 extern int D_00363dc4_ci asm("D_00363dc4");
@@ -439,7 +439,7 @@ int sceCdInit(int mode)
     D_00363ddc_ci++;
     while (1) {
         if ((r = sceSifBindRpc(&D_01e333e8_ci, 0x80000592, 0)) < 0) {
-            if (D_00363d90 > 0)
+            if (cdvd_debug_level > 0)
                 scePrintf("Libcdvd bind err %d CD_Init %d\n", r, D_00363ddc_ci);
             i = 0x100000;
             while (i--)
@@ -468,7 +468,7 @@ int sceCdInit(int mode)
         ret = 1;
         if (c != 255) {
             if (c == 254)
-                D_00363d90 = 1;
+                cdvd_debug_level = 1;
             else if (a / 256 < 2 || b / 256 < 2)
                 ret = 2;
         }
@@ -482,7 +482,7 @@ int sceCdInit(int mode)
         D_00363dc4_ci = 1;
         break;
     case 5:
-        if (D_00363d90 > 0)
+        if (cdvd_debug_level > 0)
             scePrintf("Libcdvd Exit\n");
         cdvd_delete_semaphores();
         D_00363da8_ci = -1;

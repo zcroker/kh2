@@ -119,7 +119,7 @@ void clear_3words(u32 a0,u32 a1,u32 a2,u32 a3) { (void)a1; (void)a2; (void)a3; *
 namespace n001656d0 {
 struct Nd12 { u32 f0; void* f4; u32 f8; Nd12* next; };
 struct L12 { Nd12* head; Nd12* tail; };
-extern L12 D_004f41c0 asm("D_004f41c0");
+extern L12 dk_obj_occ_list asm("dk_obj_occ_list");
 extern union { u32 v; u8 c; } D_0034c7a4 asm("D_0034c7a4");
 void clear_3words(Nd12*) asm("clear_3words");
 void* func_001063c0(u32, u32) asm("func_001063c0");
@@ -132,8 +132,8 @@ void dk__ObjOcc__setup(Nd12* n, u32 a1, u32 a2) {
     dk__OctCollFile__setup(o, a1, -1);
     n->f4 = o;
 
-    if (!D_004f41c0.tail) { D_004f41c0.tail = n; D_004f41c0.head = n; n->next = 0; }
-    else { D_004f41c0.tail->next = n; n->next = 0; D_004f41c0.tail = n; }
+    if (!dk_obj_occ_list.tail) { dk_obj_occ_list.tail = n; dk_obj_occ_list.head = n; n->next = 0; }
+    else { dk_obj_occ_list.tail->next = n; n->next = 0; dk_obj_occ_list.tail = n; }
 }
 } // n001656d0
 
@@ -142,7 +142,7 @@ namespace n00165768 {
 struct U0_Link { u32 f0; void* buf; u32 f8; U0_Link* next; };
 struct U0_LinkList { U0_Link* head; U0_Link* tail; };
 struct U0_LinkPool { U0_Link e[64]; s32 freeIdx[64]; s32 nfree; };
-extern U0_LinkList D_004f41c0 asm("D_004f41c0");
+extern U0_LinkList dk_obj_occ_list asm("dk_obj_occ_list");
 extern U0_LinkPool* D_0034c7a0 asm("D_0034c7a0");
 void func_00106420(void*) asm("func_00106420");
 void dk__ObjOcc__destroy(U0_Link* n) asm("dk__ObjOcc__destroy");
@@ -150,14 +150,14 @@ void dk__ObjOcc__destroy(U0_Link* n) {
     U0_Link* prev;
     U0_LinkPool* pool;
     s32 k;
-    if (n == D_004f41c0.head) {
-        D_004f41c0.head = n->next;
+    if (n == dk_obj_occ_list.head) {
+        dk_obj_occ_list.head = n->next;
         prev = 0;
     } else {
-        for (prev = D_004f41c0.head; prev->next != n; prev = prev->next) ;
+        for (prev = dk_obj_occ_list.head; prev->next != n; prev = prev->next) ;
         prev->next = n->next;
     }
-    if (n == D_004f41c0.tail) D_004f41c0.tail = prev;
+    if (n == dk_obj_occ_list.tail) dk_obj_occ_list.tail = prev;
     n->next = 0;
     if (n->buf) func_00106420(n->buf);
     n->buf = 0;
@@ -208,14 +208,14 @@ struct Pool_165898 { Node_165898 n[64]; s32 idx[64]; s32 cnt; };
 struct Pair_165898 { s32 a, b; };
 void* tz_alloc_165898(u32, u32) asm("_ZN2Tz13LoadDataAllocEjj");
 void lst_165898(void*) asm("_Z13zero_one_wordPv");
-extern Pair_165898 D_004f41c0 asm("D_004f41c0");
+extern Pair_165898 dk_obj_occ_list asm("dk_obj_occ_list");
 extern s32 D_0034c7a4 asm("D_0034c7a4");
 extern Pool_165898* D_0034c7a0 asm("D_0034c7a0");
 void dk__ObjOcc__init(u32 arg) asm("dk__ObjOcc__init");
 void dk__ObjOcc__init(u32 arg) {
-    D_004f41c0.b = 0;
+    dk_obj_occ_list.b = 0;
     D_0034c7a4 = arg;
-    D_004f41c0.a = 0;
+    dk_obj_occ_list.a = 0;
     Pool_165898* p = (Pool_165898*)tz_alloc_165898(sizeof(Pool_165898), arg);
     Node_165898* n = p->n;
     for (s32 i = 63; i != -1; i--) {

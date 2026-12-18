@@ -186,7 +186,7 @@ void Tz__TTPT__SetupSel(void);  // 0x0024d348: definition moved into src/anon/un
 struct Sub30 { u8 pad[184]; u32 flags; void SetF() { flags |= 8; } };
 struct Obj30 { u8 pad[24]; Sub30 sub; u8 pad2[405 - 24 - 188]; u8 on; u8 pad3[26]; void SetOn() { on = 1; } };
 extern Obj30* D_0035ee70;
-extern u32 D_0035ee60;
+extern u32 cana_layout;
 extern u8 D_00372608[];
 extern u8 D_00372610[][8];
 u8* func_001058e8(void);
@@ -996,7 +996,7 @@ union U49 { Hdr49* p; u8 c; };
 extern U49 D_0035eb10;
 extern s32 D_0035eb20[2];
 extern s32 D_0035eb18[2];
-extern s32 D_0035eb28;
+extern s32 yi_vibration_active;
 extern s32 D_0035eb2c;
 extern s32 D_0035eb30;
 extern s32 D_01dae680;
@@ -1220,7 +1220,7 @@ extern s8 D_0035ed9c;
 extern u8* D_0035ed8c;
 extern s32 D_0035f3d4;
 extern u32 trte_top_sel;
-extern u32 D_0035ed78;
+extern u32 trte_layout;
 s32 dk_obj2d_is_registered(void*);
 s32 func_0028afa8(u32);
 u8* func_002891b8(u32, s32);
@@ -1457,7 +1457,7 @@ extern s8 D_0035ed14;
 extern u8* D_0035ed04;
 extern s32 D_0035f3d4;
 extern u32 heft_top_sel;
-extern u32 D_0035ecf0;
+extern u32 heft_layout;
 s32 dk_obj2d_is_registered(void*);
 s32 func_00244938(s32);
 u8* func_002891b8(u32, s32);
@@ -2829,9 +2829,9 @@ void wt_002e7518() asm("_Z29Ti__IntervalVoice__update_alljjjj");
 void wt_002e7518();  // 0x002e7518: definition moved into src/anon/unit_002e5f70.cpp
 
 // ---- 001b9bc8
-extern u8* D_01d48da0;
+extern u8* ys_obj_list;
 s32 func_0019baa8(u8*);
-static inline u8* Next_001b9bc8(u8* n) { if (!n) return D_01d48da0; return *(u8**)(n + 2228); }
+static inline u8* Next_001b9bc8(u8* n) { if (!n) return ys_obj_list; return *(u8**)(n + 2228); }
 u8* ct_001b9bc8(u8* p) asm("_Z13YS__OBJ__Eachjjjj");
 u8* ct_001b9bc8(u8* p);  // 0x001b9bc8: definition moved into src/anon/unit_001b9880.cpp
 
@@ -4191,7 +4191,7 @@ void Ti__Cord__Cord(V2e4a08* v);  // 0x002e4a08: definition moved into src/anon/
 struct S246070 { u8 b[26]; u16 h26; u8 c[8]; };
 extern s32 D_0035ed24_246 asm("heco_sel");
 extern s32 D_0035ed20_246 asm("heco_top_sel");
-extern s32 D_0035ed38_246 asm("D_0035ed38");
+extern s32 D_0035ed38_246 asm("heco_help_msg");
 extern u8* D_0035ed40_246 asm("heco_sel_info");
 extern u8 D_00371ca8[];
 extern u8 D_00371cb0[];
@@ -4464,7 +4464,7 @@ void YS__UNIT__static_init_destruct(s32 init, s32 prio, u32, u32) asm("_Z30YS__U
 extern u8 D_00351e18[];
 extern u8 kn_friend_vtable[];
 extern u8 ys_friend_vtable[];
-extern void* D_01d49960[2];
+extern void* ys_summon_objs[2];
 extern u32 summon_mode;
 struct L0_1c8118;
 void func_00320fa8__1c8118(L0_1c8118*) asm("func_00320fa8");
@@ -4485,8 +4485,8 @@ struct L3_1c8118 : L2_1c8118 {
         *(u32*)this = (u32)D_00351e18;
         n = 0;
         for (i = 0; i < 2; i++) {
-            if (D_01d49960[i]) {
-                if (D_01d49960[i] == this) D_01d49960[i] = 0;
+            if (ys_summon_objs[i]) {
+                if (ys_summon_objs[i] == this) ys_summon_objs[i] = 0;
                 else n++;
             }
         }
@@ -4517,7 +4517,7 @@ void bzero__1a6a20(void*, u32) asm("bzero");
 // 001a6a20: moved to src/anon/unit_001a6a10.cpp
 
 // --------------------
-extern u8* D_01d49960__1c89a8[2] asm("D_01d49960");
+extern u8* D_01d49960__1c89a8[2] asm("ys_summon_objs");
 extern char D_0036e080[];
 s32 func_0019ba60__1c89a8(u8*) asm("YS__OBJ__is_exist");
 void func_001880b0__1c89a8(u8*, char*) asm("func_001880b0");

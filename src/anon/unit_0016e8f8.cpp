@@ -461,9 +461,9 @@ void* get_weapon_entry(const void* self, s32 i) {
 
 // 0016f6e0 (never written before)
 namespace n0016f6e0 {
-extern u32 D_0034dc30[] asm("D_0034dc30");
+extern u32 obj_entry_kind_names[] asm("obj_entry_kind_names");
 u32 func_0016f6e0(s32 i) asm("func_0016f6e0");
-u32 func_0016f6e0(s32 i) { return D_0034dc30[i]; }
+u32 func_0016f6e0(s32 i) { return obj_entry_kind_names[i]; }
 } // n0016f6e0
 
 // 0016f6f8 (from src/anon/batch_w43.cpp)

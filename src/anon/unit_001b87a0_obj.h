@@ -1,6 +1,6 @@
 #ifndef UNIT_001B87A0_OBJ_H
 #define UNIT_001B87A0_OBJ_H
-// Fields of a YS::OBJ (any object on the D_01d48da0 list) as used in unit_001b87a0.cpp.
+// Fields of a YS::OBJ (any object on the ys_obj_list list) as used in unit_001b87a0.cpp.
 // Only the fields this unit touches are named; the rest is padding.
 #include "../global/task.h"
 #include "../common/types.h"

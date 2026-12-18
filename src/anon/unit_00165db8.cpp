@@ -52,11 +52,11 @@ s32 dk__ObjOcc__intersectLine(QWord* a0, QWord* out, u16* outId, s32 a3, s32 t0,
 // 00165ef0 (from src/anon/batch_w13.cpp)
 namespace n00165ef0 {
 struct ObjOccV { u32 f_0; u32 f_4; u32 f_8; };
-extern u8* D_004f41c0 asm("D_004f41c0");
+extern u8* dk_obj_occ_list asm("dk_obj_occ_list");
 u8* dk__ObjOcc__each(u8* p) asm("dk__ObjOcc__each");
 u8* dk__ObjOcc__each(u8* p) {
     do {
-        p = p ? *(u8**)(p + 12) : D_004f41c0;
+        p = p ? *(u8**)(p + 12) : dk_obj_occ_list;
     } while (p && (((ObjOccV*)p)->f_8 & 2));
     return p;
 }
@@ -65,13 +65,13 @@ u8* dk__ObjOcc__each(u8* p) {
 // 00165f28 (gap: static initialiser of the list head at 0x4f41c0, kept as a plain function)
 namespace n00165f28 {
 struct LIST2 { u32 head; u32 tail; void init() { head = 0; tail = 0; } };
-extern LIST2 D_004f41c0 asm("D_004f41c0");
+extern LIST2 dk_obj_occ_list asm("dk_obj_occ_list");
 void dk__ObjOcc__static_init_and_destroy(u32 init, u32 prio) asm("_Z35dk__ObjOcc__static_init_and_destroyjjjj");
 void dk__ObjOcc__static_init_and_destroy(u32 init, u32 prio) {
     if (prio == 0xffff && init == 1) {
-        LIST2* l = &D_004f41c0;
+        LIST2* l = &dk_obj_occ_list;
         l->tail = 0;
-        D_004f41c0.head = 0;
+        dk_obj_occ_list.head = 0;
     }
 }
 } // n00165f28

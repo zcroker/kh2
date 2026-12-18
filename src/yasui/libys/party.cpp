@@ -1614,7 +1614,7 @@ void YS__PARTY__hide_hilt(void* p) {
 namespace p46 {
 struct W1669Pair { u32 a, b; };
 struct W1669Tri { u32 a, b; f32 c; };
-extern W1669Pair D_01e2be18 asm("D_01e2be18");
+extern W1669Pair ti_path_list asm("ti_path_list");
 extern W1669Pair D_01e2bf00 asm("D_01e2bf00");
 extern W1669Pair D_01e2c080 asm("D_01e2c080");
 extern W1669Tri D_004574b8 asm("D_004574b8");

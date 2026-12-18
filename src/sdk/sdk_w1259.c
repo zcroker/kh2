@@ -12,7 +12,7 @@ int sceDmaPause(volatile u32 *p);  // 0x002f3c28: definition moved into src/sdk/
 
 typedef struct L { int f0, f4, f8, fc, f10; struct L *next; } L;
 typedef struct { char pad[0x28]; L *head; } LH;
-extern LH D_01e37200;
+extern LH sif_rpc_data;
 void sceSifSetRpcQueue(L *a, int b);  // 0x003096f8: definition moved into src/sdk/libkernl_003096b8.c
 
 typedef struct M { char pad[0x38]; struct M *next; } M;
@@ -38,17 +38,17 @@ extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, voi
 extern void func_00305640(int);
 extern char D_00364f50[];
 extern char D_00363e00[];
-extern int D_00363da8;
+extern int cdvd_ncmd_sema;
 int sceCdGetReadPos(void);  // 0x002f7118: definition moved into src/sdk/libcdvd_002f6870.c
 
 extern char D_00365900[];
 extern char D_00364f80[];
-extern int D_00363dac;
+extern int cdvd_scmd_sema;
 int sceCdGetError(void);  // 0x002f7dc8: definition moved into src/sdk/libcdvd_002f77b0.c
 
 typedef struct { int status; void *func; void *stack; int size; void *gp; int prio; int cur; u32 attr; void *option; } TP;
 extern TP D_01e331d8;
-extern int D_00363d94;
+extern int cdvd_callback_thread_id;
 extern char D_002f67a0[];
 extern char D_00376b70[];
 extern int func_00305420(TP *);

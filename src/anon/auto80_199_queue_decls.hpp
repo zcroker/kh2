@@ -1712,7 +1712,7 @@ u32 func_001c8d80(void*, u32);
 
 u32 func_001c8ab0();
 
-extern u32 D_01d49960;
+extern u32 ys_summon_objs;
 
 u32 func_001a3570(...);
 
@@ -2746,7 +2746,7 @@ u32 func_0028abe0(...);
 
 extern u32 D_0035ee68;
 
-extern u32 D_0035ee60;
+extern u32 cana_layout;
 
 u32 func_0028d980(...);
 
@@ -4506,7 +4506,7 @@ extern u8 D_00361e70;
 
 void Ti__Path__dtor_delete(u32);
 
-extern u32 D_01e2be18;
+extern u32 ti_path_list;
 
 void ti_path_add_obj_pos(u32, u32);
 

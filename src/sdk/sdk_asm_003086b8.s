@@ -15,9 +15,9 @@ sceSifAddCmdHandler:
 	lui	$3,0x7fff
 	li	$5,12
 	ori	$3,$3,0xffff
-	lui	$4,%hi(D_01e357d8)
+	lui	$4,%hi(sif_cmd_data)
 	and	$3,$2,$3
-	addiu	$4,$4,%lo(D_01e357d8)
+	addiu	$4,$4,%lo(sif_cmd_data)
 	mult	$3,$3,$5
 	lw	$2,12($4)
 	addu	$2,$3,$2
@@ -28,9 +28,9 @@ sceSifAddCmdHandler:
 	lw	$2,12($4)
 .L003086fc:
 	li	$3,12
-	lui	$4,%hi(D_01e357d8)
+	lui	$4,%hi(sif_cmd_data)
 	mult	$3,$2,$3
-	addiu	$4,$4,%lo(D_01e357d8)
+	addiu	$4,$4,%lo(sif_cmd_data)
 	lw	$2,20($4)
 	addu	$2,$3,$2
 	sw	$6,4($2)

@@ -13,7 +13,7 @@ namespace n00249ef0 {
 struct E249e { u8 pad[8]; u8 sub[8]; s8 on; u8 pad2; u16 id; u8 pad3[16]; };
 extern E249e D_00371f58[] asm("D_00371f58");
 extern u32 trte_sel asm("trte_sel");
-extern u32 D_0035ed78 asm("D_0035ed78");
+extern u32 trte_layout asm("trte_layout");
 extern u32 D_0035ed90 asm("D_0035ed90");
 void Tz__Select__SetItem(u32, s32, s32, s32, u32, u16, E249e*, void*) asm("Tz__Select__SetItem");
 u8* func_002891b8(u32, s32) asm("func_002891b8");
@@ -34,7 +34,7 @@ void Tz__TRTE__SetupSel(void)
     s32 sel = 0;
     for (i = 0; i < 2; i++) {
         if (D_00371f58[i].on) sel = i;
-        Tz__Select__SetItem(trte_sel, i, 0, 0, D_0035ed78, D_00371f58[i].id, &D_00371f58[i], D_00371f58[i].sub);
+        Tz__Select__SetItem(trte_sel, i, 0, 0, trte_layout, D_00371f58[i].id, &D_00371f58[i], D_00371f58[i].sub);
         u8* o = func_002891b8(trte_sel, i);
         Tz__Select__SetExOffset(trte_sel, i, func_0023aa78(o + 24), 0);
         u32 x = func_0023aa98(o + 24);
@@ -50,7 +50,7 @@ void Tz__TRTE__SetupSel(void)
 // 0024a048 (was src/anon/batch_w86.cpp)
 namespace n0024a048 {
 struct Info { u8 p0[4]; s16 anim; };
-extern void* D_0035ed78 asm("D_0035ed78");
+extern void* trte_layout asm("trte_layout");
 extern void* trte_top_sel asm("trte_top_sel");
 extern void* D_0035ed80 asm("D_0035ed80");
 extern void* D_0035ed7c asm("D_0035ed7c");
@@ -70,7 +70,7 @@ void Tz__TRTE__LoopAll(void) asm("Tz__TRTE__LoopAll");
 // 0x00245be8: definition moved into src/anon/unit_00242478.cpp
 void Tz__TRTE__LoopAll(void)
 {
-    if (dk_obj2d_is_registered(D_0035ed78) && func_0023f0c0(D_0035ed78) != 32) func_0023f070(D_0035ed78, 32, -1);
+    if (dk_obj2d_is_registered(trte_layout) && func_0023f0c0(trte_layout) != 32) func_0023f070(trte_layout, 32, -1);
     if (func_0028acc8(trte_top_sel)) {
         func_0028ab20(trte_top_sel);
         Info* in = trte_get_item_info(func_002891e8(trte_top_sel));
@@ -86,7 +86,7 @@ void Tz__TRTE__LoopAll(void)
 namespace n0024a150 {
 typedef void (*VFn)(...);
 struct VObj { VFn* vt; };
-extern VObj* D_0035ed78 asm("D_0035ed78");
+extern VObj* trte_layout asm("trte_layout");
 extern VObj* D_0035ed80 asm("D_0035ed80");
 extern VObj* D_0035ed7c asm("D_0035ed7c");
 extern VObj* D_0035ed84 asm("D_0035ed84");
@@ -100,7 +100,7 @@ void trte_leave_new_marks(void) asm("trte_leave_new_marks");
 void func_0028ce38(void) asm("func_0028ce38");
 void func_0024a150(void) asm("func_0024a150");
 void func_0024a150(void) {
-    if (dk_obj2d_is_registered((u32)D_0035ed78)) D_0035ed78->vt[5](D_0035ed78);
+    if (dk_obj2d_is_registered((u32)trte_layout)) trte_layout->vt[5](trte_layout);
     if (dk_obj2d_is_registered((u32)D_0035ed80)) D_0035ed80->vt[5](D_0035ed80);
     if (dk_obj2d_is_registered((u32)D_0035ed7c)) D_0035ed7c->vt[5](D_0035ed7c);
     if (func_0028acc8(trte_top_sel)) func_0028abe0(trte_top_sel);
@@ -132,7 +132,7 @@ void Tz__TRTE__CtrlTop(void) asm("Tz__TRTE__CtrlTop");
 void trte_ctrl_sel(void) asm("trte_ctrl_sel");
 extern u32 trte_top_sel asm("trte_top_sel");
 extern u32 trte_sel asm("trte_sel");
-extern u8* D_0035ed78 asm("D_0035ed78");
+extern u8* trte_layout asm("trte_layout");
 extern u8* D_0035ed7c asm("D_0035ed7c");
 extern u8* D_0035ed80 asm("D_0035ed80");
 /*TARGET 0024a270*/
@@ -141,7 +141,7 @@ u32 Tz__TRTE__Control(void) {
     s32 s = func_00287bc0();
     Tz__MenuBase__SaveMode();  // copy_globals_3words
     if (func_00287db0()) {
-        if (!func_0028acc8(trte_top_sel) && !func_0028acc8(trte_sel) && !dk_obj2d_is_registered(D_0035ed78) && !dk_obj2d_is_registered(D_0035ed7c) && !dk_obj2d_is_registered(D_0035ed80)) {
+        if (!func_0028acc8(trte_top_sel) && !func_0028acc8(trte_sel) && !dk_obj2d_is_registered(trte_layout) && !dk_obj2d_is_registered(D_0035ed7c) && !dk_obj2d_is_registered(D_0035ed80)) {
             MENU__pauseExit();
             return 1;
         }
@@ -313,7 +313,7 @@ namespace n0024a710 {
 struct Ta710 { s16 a; s16 b; s16 c; };
 extern s32 trte_top_sel asm("trte_top_sel");
 extern s32 trte_sel asm("trte_sel");
-extern s32 D_0035ed78 asm("D_0035ed78");
+extern s32 trte_layout asm("trte_layout");
 extern s32 D_0035ed7c asm("D_0035ed7c");
 extern s32 D_0035ed80 asm("D_0035ed80");
 extern s32 D_0035ed84 asm("D_0035ed84");
@@ -349,7 +349,7 @@ void Tz__TRTE__Draw(void) {
     s32 sub = func_00287cd0();
     if (func_00287db0() != 0) {
         if (func_002887c8() == 0) {
-            func_0028dae0(D_0035ed78, 31);
+            func_0028dae0(trte_layout, 31);
             if (func_0028acc8(trte_top_sel) != 0 && dk_obj2d_is_registered(D_0035ed80) != 0) {
                 func_0028dae0(D_0035ed80, trte_get_item_info(func_002891e8(trte_top_sel))->b);
             }
@@ -371,7 +371,7 @@ void Tz__TRTE__Draw(void) {
         s32 side = mode != 0;
         if (func_0028acc8(obj) != 0 && sub == 1) {
             if (Tz__MenuCursor__isExist(side) == 0) {
-                Tz__MenuCursor__Create(side, 0, 0, D_0035ed78, 15, 14);
+                Tz__MenuCursor__Create(side, 0, 0, trte_layout, 15, 14);
                 Tz__MenuCursor__SetParent(side, func_002891d0(obj));
             }
         } else if (sub == 2 && Tz__MenuCursor__isExist(side) != 0) {
@@ -576,7 +576,7 @@ struct Sub24a { u8 pad[184]; u32 flags; };
 struct Win24a { u8 pad[24]; Sub24a sub; u8 pad2[405 - 24 - 188]; u8 f405; u8 pad406[2]; u8* f408; u8 pad412[20]; u32 f432; };
 union WinPtr24a { Win24a* p; u32 u; u8 b; };
 extern WinPtr24a D_0035ed88 asm("D_0035ed88");
-extern u32 D_0035ed78 asm("D_0035ed78");
+extern u32 trte_layout asm("trte_layout");
 union BufPtr24a { u8* p; u32 u; };
 extern BufPtr24a D_0035ed98 asm("D_0035ed98");
 extern u32 trte_top_sel asm("trte_top_sel");
@@ -599,7 +599,7 @@ void dk__Obj2D__hideGroup(s32) asm("dk__Obj2D__hideGroup");
 void Tz__TRTE__CreateScore(void) asm("Tz__TRTE__CreateScore");
 void Tz__TRTE__CreateScore(void) {
     if (!func_001a6d08(9)) return;
-    func_0028d980(D_0035ed88.p, 30011, 0, 0, D_0035ed78, 39, 41, -1, 100);
+    func_0028d980(D_0035ed88.p, 30011, 0, 0, trte_layout, 39, 41, -1, 100);
     func_00139620(D_0035ed88.p);
     func_001395f8((u8*)D_0035ed88.p);
     D_0035ed88.p->f432 = 2;
@@ -642,7 +642,7 @@ extern s8 D_0035ed9c asm("D_0035ed9c");
 extern u8* D_0035ed8c asm("D_0035ed8c");
 extern s32 D_0035f3d4 asm("D_0035f3d4");
 extern u32 trte_top_sel asm("trte_top_sel");
-extern u32 D_0035ed78 asm("D_0035ed78");
+extern u32 trte_layout asm("trte_layout");
 s32 dk_obj2d_is_registered(void*) asm("dk_obj2d_is_registered");
 s32 func_0028afa8(u32) asm("func_0028afa8");
 u8* func_002891b8(u32, s32) asm("func_002891b8");
@@ -665,7 +665,7 @@ void Tz__TRTE__CreateNewMark(void)
         u8* o = func_002891b8(trte_top_sel, i);
         u8* a = o + 24;
         if ((u8)((D_0035ed9c >> i) & 1)) {
-            func_0028d8c0__93727(D_0035ed8c + i * 408, id, 0, 0, D_0035ed78, 38, -1, 0);
+            func_0028d8c0__93727(D_0035ed8c + i * 408, id, 0, 0, trte_layout, 38, -1, 0);
             func_0028dcc0__93727(D_0035ed8c + i * 408, o);
             func_00139648(D_0035ed8c + i * 408);
             u32 x = func_0023aa18(a);

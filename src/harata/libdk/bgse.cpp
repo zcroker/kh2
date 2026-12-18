@@ -32,7 +32,7 @@ extern u8 area_current;
 s32 D_00347d20 = -1;
 s32 D_00347d24 = -1;
 u8 D_00347d28;
-static SeInfo D_003b8b20;
+static SeInfo dk_bgse_loaded_info;
 static s32 dk_bgse_back_ground_se_bank;
 }
 
@@ -58,7 +58,7 @@ void dk__BGSE__clearIfRequested(void);
 void dk__BGSE__loadAreaSe(u32 p) {
     u32 sz[2];
     SeInfo* v = get_global_1c9408c(p);
-    if (v->f6 == D_003b8b20.f6 && v->f4 == D_003b8b20.f4) return;
+    if (v->f6 == dk_bgse_loaded_info.f6 && v->f4 == dk_bgse_loaded_info.f4) return;
     if (v->f6 == -1) return;
     if (v->f4 == -1) return;
     u32 h0 = sound_get_seb_filename(v->f6);
@@ -87,7 +87,7 @@ void func_001364b8(u32 p, s32 id, u32 slot) {
 
 void dk__BGSE__loadWave(u32 self) {
     SeInfo* v = get_global_1c9408c(self);
-    if (v->r[0] != D_003b8b20.r[0]) {
+    if (v->r[0] != dk_bgse_loaded_info.r[0]) {
         u32 a = sound_get_wave_filename(v->r[0]);
         u32 n;
         u32 b = dk::BGSE::alloc((char*)a, n);
@@ -98,11 +98,11 @@ void dk__BGSE__loadWave(u32 self) {
         }
         dk::BGSE::free((void*)b);
     }
-    if (v->r[1] != -1 && v->r[1] != D_003b8b20.r[1]) func_001364b8(self, v->r[1], 10);
-    if (v->r[2] != -1 && v->r[2] != D_003b8b20.r[2]) func_001364b8(self, v->r[2], 11);
-    if (v->r[3] != -1 && v->r[3] != D_003b8b20.r[3]) func_001364b8(self, v->r[3], 12);
-    if (v->r[4] != -1 && v->r[4] != D_003b8b20.r[4]) func_001364b8(self, v->r[4], 13);
-    if (v->r[5] != -1 && v->r[5] != D_003b8b20.r[5]) func_001364b8(self, v->r[5], 14);
+    if (v->r[1] != -1 && v->r[1] != dk_bgse_loaded_info.r[1]) func_001364b8(self, v->r[1], 10);
+    if (v->r[2] != -1 && v->r[2] != dk_bgse_loaded_info.r[2]) func_001364b8(self, v->r[2], 11);
+    if (v->r[3] != -1 && v->r[3] != dk_bgse_loaded_info.r[3]) func_001364b8(self, v->r[3], 12);
+    if (v->r[4] != -1 && v->r[4] != dk_bgse_loaded_info.r[4]) func_001364b8(self, v->r[4], 13);
+    if (v->r[5] != -1 && v->r[5] != dk_bgse_loaded_info.r[5]) func_001364b8(self, v->r[5], 14);
 }
 
 void dk__BGSE__areaRead(u32 a) {
@@ -149,12 +149,12 @@ void dk__BGSE__playBackGroundSe(void) {
     SeInfo* p = get_global_1c9408c();
     if (!p) return;
     if (p->f8 == -1) dk_bgse_stop_current();
-    else if (p->f8 == D_003b8b20.f8 && p->f4 == D_003b8b20.f4 && p->f6 == D_003b8b20.f6) {}
+    else if (p->f8 == dk_bgse_loaded_info.f8 && p->f4 == dk_bgse_loaded_info.f4 && p->f6 == dk_bgse_loaded_info.f6) {}
     else {
         dk_bgse_stop_current();
         D_00347d24 = SOUND__createBgLoopSe(se_make_id(p->f6, p->f8), dk_bgse_back_ground_se_bank);
     }
-    D_003b8b20 = *p;
+    dk_bgse_loaded_info = *p;
 }
 
 s32 dk__BGSE__getBackGroundSeBank(void) { return dk_bgse_back_ground_se_bank; }
@@ -163,8 +163,8 @@ void dk__BGSE__init(void) {
     dk__BGSE__resetBankIds();
     dk__BGSE__fieldInit();
     dk_bgse_back_ground_se_bank = -1;
-    D_003b8b20.f2 = -1;
-    D_003b8b20.f0 = -1;
+    dk_bgse_loaded_info.f2 = -1;
+    dk_bgse_loaded_info.f0 = -1;
     D_00347d24 = -1;
     D_00347d20 = -1;
     dk::BGSE::clearOff();
@@ -173,19 +173,19 @@ void dk__BGSE__init(void) {
 void dk__BGSE__fieldExit(void) { dk_bgse_stop_current(); }
 
 void dk__BGSE__resetBankIds(void) {
-    D_003b8b20.f10 = -1;
-    D_003b8b20.f8 = -1;
-    D_003b8b20.f6 = -1;
-    D_003b8b20.f4 = -1;
+    dk_bgse_loaded_info.f10 = -1;
+    dk_bgse_loaded_info.f8 = -1;
+    dk_bgse_loaded_info.f6 = -1;
+    dk_bgse_loaded_info.f4 = -1;
 }
 
 void dk__BGSE__fieldInit(void) {
-    D_003b8b20.r[5] = -1;
-    D_003b8b20.r[4] = -1;
-    D_003b8b20.r[3] = -1;
-    D_003b8b20.r[2] = -1;
-    D_003b8b20.r[1] = -1;
-    D_003b8b20.r[0] = -1;
+    dk_bgse_loaded_info.r[5] = -1;
+    dk_bgse_loaded_info.r[4] = -1;
+    dk_bgse_loaded_info.r[3] = -1;
+    dk_bgse_loaded_info.r[2] = -1;
+    dk_bgse_loaded_info.r[1] = -1;
+    dk_bgse_loaded_info.r[0] = -1;
 }
 
 void dk__BGSE__terminate(void) {

@@ -9,21 +9,21 @@ typedef char *va_list;
 extern int DIntr(void);
 extern int EIntr(void);
 
-extern int D_003660d0;
-extern int D_01e34e80;
+extern int thread_top_id;
+extern int thread_top_sema;
 typedef struct { int p0; u32 idx; struct { unsigned char a, b; } q[512]; } Ring;
-extern Ring D_01e34e88;
+extern Ring thread_top_arg;
 extern int func_00305650(int);
 int iRotateThreadReadyQueue(u32 c)
 {
     int i;
-    if (c >= 128 || D_003660d0 == 0)
+    if (c >= 128 || thread_top_id == 0)
         return -1;
-    i = D_01e34e88.idx & 0x1ff;
-    D_01e34e88.idx = i + 1;
-    D_01e34e88.q[i].a = 1;
-    D_01e34e88.q[i].b = c;
-    func_00305650(D_01e34e80);
+    i = thread_top_arg.idx & 0x1ff;
+    thread_top_arg.idx = i + 1;
+    thread_top_arg.q[i].a = 1;
+    thread_top_arg.q[i].b = c;
+    func_00305650(thread_top_sema);
     return c;
 }
 

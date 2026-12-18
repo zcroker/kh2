@@ -17,7 +17,7 @@ typedef struct {
 } AllocVt;
 typedef struct Alloc { AllocVt* vt; } Alloc;
 extern NodeList ryj_effect_list;
-extern Alloc* D_01d5bb00;
+extern Alloc* ryj_effect_allocator;
 u8* kn__getCamera(s32);
 f32* ryj__EFFECT__get_data(Node*);
 Vec* func_001dc5f8(Node*);
@@ -41,8 +41,8 @@ void ryj__EFFECT__SortEffect(void)
     farZ = 1000000.0f;
     n = 0;
     i = 0;
-    nodes = (Node**)D_01d5bb00->vt->alloc(D_01d5bb00, D_00352ae8 * 4, 0);
-    keys = (f32*)D_01d5bb00->vt->alloc(D_01d5bb00, D_00352ae8 * 4, 0);
+    nodes = (Node**)ryj_effect_allocator->vt->alloc(ryj_effect_allocator, D_00352ae8 * 4, 0);
+    keys = (f32*)ryj_effect_allocator->vt->alloc(ryj_effect_allocator, D_00352ae8 * 4, 0);
     view = (Vec*)(kn__getCamera(0) + 16);
     for (; (n = nextNode(n)) != 0; i++) {
         s32 v;
@@ -84,6 +84,6 @@ void ryj__EFFECT__SortEffect(void)
             ryj_effect_list.tail = p;
         }
     }
-    D_01d5bb00->vt->free(D_01d5bb00, nodes);
-    D_01d5bb00->vt->free(D_01d5bb00, keys);
+    ryj_effect_allocator->vt->free(ryj_effect_allocator, nodes);
+    ryj_effect_allocator->vt->free(ryj_effect_allocator, keys);
 }

@@ -26,11 +26,11 @@ extern int sceCdSyncS(int m);
 extern int cdvd_check_scmd(int);
 extern void func_002f6910(void *);
 
-extern int D_00363d90;
-extern volatile int D_00363da8;
-extern volatile int D_00363dac;
-extern volatile int D_00363db0;
-extern int D_00363db4;
+extern int cdvd_debug_level;
+extern volatile int cdvd_ncmd_sema;
+extern volatile int cdvd_scmd_sema;
+extern volatile int cdvd_disk_ready_sema;
+extern int cdvd_ncmd_num;
 extern int D_00363db8;
 extern int D_00363dc0;
 extern int D_00363dd0;
@@ -54,17 +54,17 @@ int cdvd_disk_ready_old(int mode)
 {
     int i;
     int r;
-    if (D_00363d90 > 0)
+    if (cdvd_debug_level > 0)
         scePrintf("OLD DiskReady Call\n");
     i = DIntr();
     D_00363dc0 = 1;
     if (i)
         EIntr();
     cdvd_create_semaphores();
-    if (D_00363dac != func_00305670(D_00363dac))
+    if (cdvd_scmd_sema != func_00305670(cdvd_scmd_sema))
         return 6;
     if (sceCdSyncS(1)) {
-        func_00305640(D_00363dac);
+        func_00305640(cdvd_scmd_sema);
         if (mode == 8)
             return -1;
         return 6;
@@ -73,7 +73,7 @@ int cdvd_disk_ready_old(int mode)
     if (D_00363dd0 < 0) {
         while (1) {
             if (sceSifBindRpc(&D_01e33410, 0x8000059a, 0) < 0) {
-                if (D_00363d90 > 0)
+                if (cdvd_debug_level > 0)
                     scePrintf("Libcdvd bind err CdDiskReady\n");
                 i = 0x100000;
                 while (i--)
@@ -92,15 +92,15 @@ int cdvd_disk_ready_old(int mode)
     D_01e33450[0] = mode;
     sceSifWriteBackDCache(D_01e33450, 4);
     if (sceSifCallRpc(&D_01e33410, 0, 0, D_01e33450, 4, D_00364f80, 4, 0, 0) < 0) {
-        func_00305640(D_00363dac);
+        func_00305640(cdvd_scmd_sema);
         if (mode == 8)
             return -1;
         return 6;
     }
-    if (D_00363d90 > 0)
+    if (cdvd_debug_level > 0)
         scePrintf("DiskReady ended\n");
     r = *(int *)((unsigned int)D_00364f80 | 0x20000000);
-    func_00305640(D_00363dac);
+    func_00305640(cdvd_scmd_sema);
     return r;
 }
 
@@ -110,10 +110,10 @@ int sceCdDiskReady(int mode)
 {
     int i, cnt;
     int r;
-    if (D_00363d90 > 0)
+    if (cdvd_debug_level > 0)
         scePrintf("NEW DiskReady Call\n");
     cdvd_create_semaphores();
-    if (D_00363db0 != func_00305670(D_00363db0)) {
+    if (cdvd_disk_ready_sema != func_00305670(cdvd_disk_ready_sema)) {
         if (mode == 8)
             return -1;
         return 6;
@@ -123,7 +123,7 @@ int sceCdDiskReady(int mode)
     if (D_00363dd0 < 0) {
         while (1) {
             if (sceSifBindRpc(&D_01e33410, 0x8000059c, 0) < 0) {
-                if (D_00363d90 > 0)
+                if (cdvd_debug_level > 0)
                     scePrintf("Libcdvd bind err CdDiskReady\n");
                 i = 0x100000;
                 while (i--)
@@ -135,7 +135,7 @@ int sceCdDiskReady(int mode)
                 break;
             }
             if (cnt >= 17) {
-                func_00305640(D_00363db0);
+                func_00305640(cdvd_disk_ready_sema);
                 return cdvd_disk_ready_old(mode);
             }
             i = 0x100000;
@@ -151,19 +151,19 @@ int sceCdDiskReady(int mode)
     D_01e33450[0] = mode;
     sceSifWriteBackDCache(D_01e33450, 4);
     if (sceSifCallRpc(&D_01e33410, 0, 0, D_01e33450, 4, D_00365800, 4, 0, 0) < 0) {
-        func_00305640(D_00363db0);
+        func_00305640(cdvd_disk_ready_sema);
         if (mode == 8)
             return -1;
         return 6;
     }
-    if (D_00363d90 > 0)
+    if (cdvd_debug_level > 0)
         scePrintf("DiskReady ended\n");
     r = *(int *)((unsigned int)D_00365800 | 0x20000000);
-    func_00305640(D_00363db0);
+    func_00305640(cdvd_disk_ready_sema);
     return r;
 }
 
-/* sceCdRead. The semaphore id D_00363da8 is volatile like the flags around it: its load on the failure path stays
+/* sceCdRead. The semaphore id cdvd_ncmd_sema is volatile like the flags around it: its load on the failure path stays
  * after both flag stores, and the assembler (as=ee-as row) moves it into the SignalSema jal delay slot. */
 int sceCdRead(unsigned int lsn, unsigned int sec, void *buf, RMode *mode)
 {
@@ -192,24 +192,24 @@ int sceCdRead(unsigned int lsn, unsigned int sec, void *buf, RMode *mode)
     sceSifWriteBackDCache(D_00364e80, 144);
     sceSifWriteBackDCache(p, 24);
     sceSifWriteBackDCache(&D_00364f40, 4);
-    if (D_00363d90 > 0)
+    if (cdvd_debug_level > 0)
         scePrintf("call cdread cmd\n");
     (*(volatile int*)&D_00363de0) = 1;
-    (*(volatile int*)&D_00363db4) = 1;
+    (*(volatile int*)&cdvd_ncmd_num) = 1;
     if (sceSifCallRpc(D_00364f50, 1, 1, p, 24, 0, 0, func_002f6910, D_00364e80) < 0) {
         (*(volatile int*)&D_00363de0) = 0;
-        (*(volatile int*)&D_00363db4) = 0;
-        func_00305640(D_00363da8);
+        (*(volatile int*)&cdvd_ncmd_num) = 0;
+        func_00305640(cdvd_ncmd_sema);
         return 0;
     }
-    if (D_00363d90 > 0)
+    if (cdvd_debug_level > 0)
         scePrintf("cdread end\n");
     return 1;
 }
 
 /* The old separate files declared some of the shared names differently; the code follows those types. */
 extern void func_00305640_v(int s) asm("func_00305640");
-extern int D_00363dac_nv asm("D_00363dac");
+extern int D_00363dac_nv asm("cdvd_scmd_sema");
 
 int sceCdGetError(void)
 {
@@ -231,13 +231,13 @@ int sceCdBreak(void)
         return 0;
     D_00363de0_v = 8;
     if (sceSifCallRpc(D_00365900, 22, 0, 0, 0, D_00364f80, 4, 0, 0) < 0) {
-        func_00305640(D_00363dac);
+        func_00305640(cdvd_scmd_sema);
         D_00363de0_v = 0;
         return 0;
     }
     D_00363de0_v = 0;
     r = *(int *)((int)D_00364f80 | 0x20000000);
-    func_00305640(D_00363dac);
+    func_00305640(cdvd_scmd_sema);
     return r;
 }
 

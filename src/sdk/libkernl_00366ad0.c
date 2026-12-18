@@ -4,9 +4,9 @@
  * Partial asm (one instruction): $gp is read through `move` as in libkernl_00310048.c. */
 typedef void (*Fn)();
 typedef struct { unsigned short target; unsigned short time; int id; Fn callback; void *common; int gp; } Alarm;
-extern int D_80076700;
+extern int alarm_count;
 extern unsigned long D_80076708;
-extern Alarm D_80076740[];
+extern Alarm alarm_table[];
 extern int func_00076058(int, int);
 extern void func_00076460(int);
 
@@ -31,20 +31,20 @@ int kernel_SetAlarm(unsigned short time, Fn callback, void *common)
     target = time;
     now = *(volatile int *)0xb0001800;
     target += now;
-    if (D_80076700 >= 64)
+    if (alarm_count >= 64)
         return -1;
     id = alloc_id();
     if (id < 0)
         return id;
     __asm__ volatile("move %0, $gp" : "=r"(gp));
     pos = func_00076058(now, target);
-    D_80076740[pos].callback = callback;
-    D_80076740[pos].target = target;
-    D_80076740[pos].time = now;
-    D_80076740[pos].common = common;
-    D_80076740[pos].id = id;
-    D_80076740[pos].gp = gp;
-    D_80076700++;
-    func_00076460(D_80076740[0].target);
-    return D_80076740[pos].id;
+    alarm_table[pos].callback = callback;
+    alarm_table[pos].target = target;
+    alarm_table[pos].time = now;
+    alarm_table[pos].common = common;
+    alarm_table[pos].id = id;
+    alarm_table[pos].gp = gp;
+    alarm_count++;
+    func_00076460(alarm_table[0].target);
+    return alarm_table[pos].id;
 }

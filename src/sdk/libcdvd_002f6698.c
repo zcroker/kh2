@@ -8,15 +8,15 @@ extern int DIntr(void);
 extern int EIntr(void);
 extern int func_00305650(int s);
 extern int sceCdSync(int);
-extern int D_01e331c0;
+extern int cdvd_user_callback;
 extern int D_01e331c4;
 extern int D_00363de0;
 extern int D_00363de4;
-extern int D_00363db4;
-extern int D_00363da8;
+extern int cdvd_ncmd_num;
+extern int cdvd_ncmd_sema;
 extern int D_00363da0;
-extern int D_00363d94;
-extern int D_00363d90;
+extern int cdvd_callback_thread_id;
+extern int cdvd_debug_level;
 extern int D_01e331d4;
 extern char D_00376b48[];
 extern int func_00305660(int);
@@ -30,8 +30,8 @@ int sceCdCallback(int a)
     if (sceCdSync(1) != 0)
         return 0;
     s = DIntr();
-    old = D_01e331c0;
-    D_01e331c0 = a;
+    old = cdvd_user_callback;
+    cdvd_user_callback = a;
     asm volatile("sw $gp, %0" : "=m"(D_01e331c4));
     if (s)
         EIntr();
@@ -45,14 +45,14 @@ void cdvd_end_command_callback(int *p)
     V(D_00363de4) = V(D_00363de0);
     if (V(D_00363de0) == 11) {
         V(D_00363de0) = 0;
-        V(D_00363db4) = 0;
+        V(cdvd_ncmd_num) = 0;
         return;
     }
-    func_00305650(V(D_00363da8));
-    if (V(D_00363d94) != 0 && V(D_01e331c0) != 0) {
+    func_00305650(V(cdvd_ncmd_sema));
+    if (V(cdvd_callback_thread_id) != 0 && V(cdvd_user_callback) != 0) {
         func_00305650(V(D_00363da0));
     } else {
-        V(D_00363db4) = 0;
+        V(cdvd_ncmd_num) = 0;
     }
     V(D_00363de0) = 0;
 }
@@ -66,21 +66,21 @@ void cdvd_callback_thread(void)
     while (1) {
         func_00305660(D_00363da0);
         if (D_00363de0 == -1) {
-            D_00363db4 = 0;
+            cdvd_ncmd_num = 0;
             asm volatile("");
             D_00363de0 = 0;
-            D_00363d94 = 0;
+            cdvd_callback_thread_id = 0;
             D_01e331d4 = 0;
             func_00305460();
         }
-        if (D_00363d90 > 0)
-            scePrintf(D_00376b48, D_01e331c0, D_00363de4);
-        cb = (void (*)(int))D_01e331c0;
+        if (cdvd_debug_level > 0)
+            scePrintf(D_00376b48, cdvd_user_callback, D_00363de4);
+        cb = (void (*)(int))cdvd_user_callback;
         if (cb && V(D_00363de4)) {
             asm volatile("move %0,$28\n\tlw $28,%1" : "=r"(old) : "m"(D_01e331c4) : "memory");
             cb(D_00363de4);
             asm volatile("move $28,%0" : : "r"(old));
         }
-        V(D_00363db4) = 0;
+        V(cdvd_ncmd_num) = 0;
     }
 }

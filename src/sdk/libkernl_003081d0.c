@@ -11,7 +11,7 @@ typedef void (*CmdHandler)(void *, void *);
 typedef struct { CmdHandler func; void *data; int x8; } SysCmd;
 typedef struct { unsigned int pktbuf; void *cmdbuf; void *iopbuf; SysCmd *sys; int nsys; SysCmd *usr; int nusr; int *sregs; } CmdData;
 typedef struct { unsigned int size; unsigned int dest; int cid; unsigned int opt; int a; int b; } CmdPkt;
-extern CmdData D_01e357d8;
+extern CmdData sif_cmd_data;
 extern int sce_sif_sreg[];
 
 /* ---- 0x3081d0 (gap) */
@@ -41,7 +41,7 @@ int func_00308218(int i, int v)
 /* ---- 0x308238 (gap) */
 CmdData *func_00308238(void)
 {
-    return &D_01e357d8;
+    return &sif_cmd_data;
 }
 
 /* ---- 0x308248 */
@@ -121,14 +121,14 @@ void sceSifInitCmd(void)
         return;
     }
     D_003660d8 = 1;
-    D_01e357d8.pktbuf = (unsigned int)D_01e35700 | 0x20000000;
-    D_01e357d8.cmdbuf = (void *)((unsigned int)D_01e35780 | 0x20000000);
-    D_01e357d8.iopbuf = 0;
-    D_01e357d8.sys = D_01e35800;
-    D_01e357d8.nsys = 32;
-    D_01e357d8.usr = 0;
-    D_01e357d8.nusr = 0;
-    D_01e357d8.sregs = sce_sif_sreg;
+    sif_cmd_data.pktbuf = (unsigned int)D_01e35700 | 0x20000000;
+    sif_cmd_data.cmdbuf = (void *)((unsigned int)D_01e35780 | 0x20000000);
+    sif_cmd_data.iopbuf = 0;
+    sif_cmd_data.sys = D_01e35800;
+    sif_cmd_data.nsys = 32;
+    sif_cmd_data.usr = 0;
+    sif_cmd_data.nusr = 0;
+    sif_cmd_data.sregs = sce_sif_sreg;
     for (i = 0; i < 32; i++) {
         D_01e35800[i].func = 0;
         D_01e35800[i].data = 0;
@@ -136,9 +136,9 @@ void sceSifInitCmd(void)
     for (i = 0; i < 32; i++)
         sce_sif_sreg[i] = 0;
     D_01e35800[0].func = (CmdHandler)func_003081f0;
-    D_01e35800[0].data = &D_01e357d8;
+    D_01e35800[0].data = &sif_cmd_data;
     D_01e35800[1].func = (CmdHandler)func_003081d0;
-    D_01e35800[1].data = &D_01e357d8;
+    D_01e35800[1].data = &sif_cmd_data;
     EIntr();
     func_003058a0(0);
     if (*(volatile unsigned int *)0x1000e010 & 0x20)
@@ -148,7 +148,7 @@ void sceSifInitCmd(void)
     D_01e357d4 = func_00305330(5, sifcmd_dmac_handler, 0);
     EnableDmac(5);
     r = func_00305a30(0x80000000);
-    D_01e357d8.iopbuf = (void *)r;
+    sif_cmd_data.iopbuf = (void *)r;
     if (r) {
         D_01e357c0.buf = D_01e35700;
         sceSifSendCmd(0x80000000, &D_01e357c0, 20, 0, 0, 0);
@@ -157,9 +157,9 @@ void sceSifInitCmd(void)
     while (!(func_00305a30(4) & 0x20000))
         ;
     r = func_00305a30(2);
-    D_01e357d8.iopbuf = (void *)r;
+    sif_cmd_data.iopbuf = (void *)r;
     func_00305a20(0x80000000, r);
-    func_00305a20(0x80000001, (unsigned int)&D_01e357d8);
+    func_00305a20(0x80000001, (unsigned int)&sif_cmd_data);
     {
     /* register pin: the original keeps the buffer address in v0 and the packet address in v1 */
     register void *b asm("$2") = D_01e35700;
@@ -182,17 +182,17 @@ void sceSifExitCmd(void)
 /* ---- 0x308688 (gap) */
 SysCmd *func_00308688(SysCmd *tbl, int n)
 {
-    SysCmd *old = D_01e357d8.usr;
-    D_01e357d8.usr = tbl;
-    D_01e357d8.nusr = n;
+    SysCmd *old = sif_cmd_data.usr;
+    sif_cmd_data.usr = tbl;
+    sif_cmd_data.nusr = n;
     return old;
 }
 
 /* ---- 0x3086a0 (gap) */
 SysCmd *func_003086a0(SysCmd *tbl, int n)
 {
-    SysCmd *old = D_01e357d8.sys;
-    D_01e357d8.sys = tbl;
-    D_01e357d8.nsys = n;
+    SysCmd *old = sif_cmd_data.sys;
+    sif_cmd_data.sys = tbl;
+    sif_cmd_data.nsys = n;
     return old;
 }

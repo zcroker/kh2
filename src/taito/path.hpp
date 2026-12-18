@@ -6,7 +6,7 @@
 namespace Ti {
 
     // Path object: 0xa0 bytes from func_001050d8(160), set up by Ti__Path__ctor,
-    // linked in the D_01e2be18 list through `next`. Points are a ring of
+    // linked in the ti_path_list list through `next`. Points are a ring of
     // 32-byte entries at `points` (head/count/capacity).
     class Path {
     public:

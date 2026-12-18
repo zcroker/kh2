@@ -29,7 +29,7 @@ M* sceSifRemoveRpc(M *a, MH *l)
 /* ---- 0x3098f8 */
 typedef struct L2 { int pad[5]; struct L2 *next; } L2;
 typedef struct { int pad[10]; L2 *head; } LH2;
-extern LH2 D_01e37200_m asm("D_01e37200");
+extern LH2 D_01e37200_m asm("sif_rpc_data");
 L2* sceSifRemoveRpcQueue(L2 *n)
 {
     L2 *p;
@@ -73,7 +73,7 @@ typedef struct SD_w3766 {
     void *cfunc; void *cbuff; int csize; void *client; void *paddr; int fno;
     void *receive; int rsize; int rmode; unsigned int rid;
 } SD_w3766;
-extern char D_01e37200_c[] asm("D_01e37200");
+extern char D_01e37200_c[] asm("sif_rpc_data");
 extern Rend_w3766 *func_00308df0_r(void *, int) asm("sifrpc_get_fpacket2");
 extern Rend_w3766 *func_00308dc0_r(void *) asm("sifrpc_get_fpacket");
 extern void sceSifWriteBackDCache(void *, int);

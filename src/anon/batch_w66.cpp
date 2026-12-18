@@ -157,8 +157,8 @@ extern List1b D_01d44100;
 // ---- 001b9380
 struct O1b9 { u8 pad[2228]; O1b9* next; u8 pad2[245]; u8 prio; };
 struct List1b9 { O1b9* head; O1b9* tail; };
-extern List1b9 D_01d48da0;
-static inline O1b9* Next1b9(O1b9* n) { if (!n) return D_01d48da0.head; return n->next; }
+extern List1b9 ys_obj_list;
+static inline O1b9* Next1b9(O1b9* n) { if (!n) return ys_obj_list.head; return n->next; }
 void YS__OBJ__link(O1b9* o);  // 0x001b9380: definition moved into src/anon/unit_001b87a0.cpp
 // ---- 001b9c90
 u32 func_0016a040(u8*);

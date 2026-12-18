@@ -796,7 +796,7 @@ extern u8 dk_sprite_message_vtable asm("dk_sprite_message_vtable");
 extern u8 dk_obj2d_vtable asm("dk_obj2d_vtable");
 extern s32 trte_top_sel asm("trte_top_sel");
 extern s32 trte_sel asm("trte_sel");
-extern s32 D_0035ed78 asm("D_0035ed78");
+extern s32 trte_layout asm("trte_layout");
 extern s32 D_0035ed7c asm("D_0035ed7c");
 extern s32 D_0035ed80 asm("D_0035ed80");
 extern void* D_0035ed84 asm("D_0035ed84");
@@ -836,7 +836,7 @@ void func_00249508(void) {
     select_init_with_tables(v, 2, 0);
     trte_sel = v;
     func_00288f48(v, 0x40, 0x80, 0, 0);
-    D_0035ed78 = 0;
+    trte_layout = 0;
     D_0035ed7c = 0;
     D_0035ed80 = 0;
     v = (s32)Al(12);
@@ -923,7 +923,7 @@ extern void* trte_top_sel asm("trte_top_sel");
 extern void* trte_sel asm("trte_sel");
 extern void* D_0035ed90 asm("D_0035ed90");
 extern void* D_0035ed98 asm("D_0035ed98");
-extern DO* D_0035ed78 asm("D_0035ed78");
+extern DO* trte_layout asm("trte_layout");
 extern DO* D_0035ed7c asm("D_0035ed7c");
 extern DO* D_0035ed80 asm("D_0035ed80");
 extern DO* D_0035ed84 asm("D_0035ed84");
@@ -939,7 +939,7 @@ void func_00249770(void) {
     void* p;
     if ((p = trte_top_sel) != 0) { func_00288b00(p); Tz__Select__Free(p); trte_top_sel = 0; }
     if ((p = trte_sel) != 0) { func_00288b00(p); Tz__Select__Free(p); trte_sel = 0; }
-    if (D_0035ed78) { D_0035ed78->vt->del(D_0035ed78); D_0035ed78 = 0; }
+    if (trte_layout) { trte_layout->vt->del(trte_layout); trte_layout = 0; }
     if (D_0035ed7c) { D_0035ed7c->vt->del(D_0035ed7c); D_0035ed7c = 0; }
     if (D_0035ed80) { D_0035ed80->vt->del(D_0035ed80); D_0035ed80 = 0; }
     if ((p = D_0035ed90) != 0) { Tz__SmHelpMsg__dtor(p); menu_allocator->vt->free(menu_allocator, p); D_0035ed90 = 0; }
@@ -1027,7 +1027,7 @@ extern u8 dk_obj2d_vtable[] asm("dk_obj2d_vtable");
 extern u8 tz_layout_vtable[] asm("tz_layout_vtable");
 extern u8 D_0035ed94 asm("D_0035ed94");
 extern u8 D_0035ed9c asm("D_0035ed9c");
-extern u8* D_0035ed78 asm("D_0035ed78");
+extern u8* trte_layout asm("trte_layout");
 extern u8* D_0035ed7c asm("D_0035ed7c");
 extern u8* D_0035ed80 asm("D_0035ed80");
 extern u8* D_0035ed84 asm("D_0035ed84");
@@ -1063,9 +1063,9 @@ void Tz__TRTE__Setup(void) {
     s32 p;
     sel = 0;
     D_0035ed94 = 0;
-    D_0035ed78 = NewLayout();
-    Tz__MenuUtil__CreateLay(D_0035ed78, 30002, 0, 0, 30, 32, 0, 0, 0);
-    Tz__Layout__SetImageCache(D_0035ed78);
+    trte_layout = NewLayout();
+    Tz__MenuUtil__CreateLay(trte_layout, 30002, 0, 0, 30, 32, 0, 0, 0);
+    Tz__Layout__SetImageCache(trte_layout);
     for (i = 0; i < 2; i++) {
         ok = 1;
         for (j = 0; j < 4; j++) {
@@ -1077,7 +1077,7 @@ void Tz__TRTE__Setup(void) {
             if (Tz__SubMenu__isSetNew(2, i) == 0) D_0035ed9c |= 1 << i;
             e = GetEnt(i);
             if (e->f10) sel = i;
-            Tz__Select__SetItem(trte_top_sel, i, 0, 0, D_0035ed78, e->f12, e, e->name);
+            Tz__Select__SetItem(trte_top_sel, i, 0, 0, trte_layout, e->f12, e, e->name);
             o = func_002891b8(trte_top_sel, i);
             p = func_0023aa98(o + 24);
             ((DkSpriteMessage*)o)->align_type = Tz__MenuUtil__GetAlignType(p);
@@ -1097,7 +1097,7 @@ void Tz__TRTE__Setup(void) {
     sel = func_002891e8(trte_top_sel);
     Tz__Select__SetCurrent(trte_top_sel, sel, 1, 0, 2);
     half = 0xcb96;
-    Tz__SmHelpMsg__Create(D_0035ed90, 30003, D_0035ed78, D_00371ea0, D_00371ec0, D_00371ec8, D_00371ed0, D_00371ed8, D_00371ee0, half, D_0035eda0, 0, 0);
+    Tz__SmHelpMsg__Create(D_0035ed90, 30003, trte_layout, D_00371ea0, D_00371ec0, D_00371ec8, D_00371ed0, D_00371ed8, D_00371ee0, half, D_0035eda0, 0, 0);
     D_0035ed80 = NewLayout();
     {
         s16* r = trte_get_item_info(sel);
@@ -1109,7 +1109,7 @@ void Tz__TRTE__Setup(void) {
     Tz__Layout__SetImageCache(D_0035ed7c);
     if (func_001a6d08(9) && trte_is_cleared()) {
         func_0028af40(trte_top_sel, 512);
-        func_0028d980(D_0035ed84, 30011, 0, 0, D_0035ed78, 31, 33, 1074, 0);
+        func_0028d980(D_0035ed84, 30011, 0, 0, trte_layout, 31, 33, 1074, 0);
         func_00139620(D_0035ed84);
         func_001395f8(D_0035ed84);
         ((DkSprite*)D_0035ed84)->field_195 = 1;

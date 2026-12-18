@@ -339,7 +339,7 @@ extern s32 D_0035ef50 asm("D_0035ef50");
 extern s32 D_0035ef54 asm("D_0035ef54");
 extern u8 cm_data_back_read asm("cm_data_back_read");
 extern u8 D_01dae6c0[] asm("D_01dae6c0");
-extern char* D_0035eec0[] asm("D_0035eec0");
+extern char* menu_2ld_file_names[] asm("menu_2ld_file_names");
 void memset(void*, s32, s32) asm("memset");
 s32 strlen(const char*) asm("strlen");
 char* func_00253b30(char*, const char*) asm("func_00253b30");
@@ -347,9 +347,9 @@ s32 func_00168328(char*, u8*) asm("func_00168328");
 s32 round_up_64(s32) asm("round_up_64");
 s32 func_001688b8(void) asm("func_001688b8");
 /*TARGET 00253638*/
-// Loads up to two entries (handles from D_0035eec0) into the D_01dae6c0 buffer and records them.
+// Loads up to two entries (handles from menu_2ld_file_names) into the D_01dae6c0 buffer and records them.
 void Tz__CMData__Init(void) asm("Tz__CMData__Init");
-// Loads up to two entries (handles from D_0035eec0) into the D_01dae6c0 buffer and records them.
+// Loads up to two entries (handles from menu_2ld_file_names) into the D_01dae6c0 buffer and records them.
 void Tz__CMData__Init(void) {
     char buf[128];
     s32 total = 0;
@@ -359,7 +359,7 @@ void Tz__CMData__Init(void) {
     u8* dst = D_01dae6c0;
     s32 i;
     for (i = 0; i < 2; i++) {
-        char* h = D_0035eec0[i];
+        char* h = menu_2ld_file_names[i];
         if (h != 0 && strlen(h) != 0) {
             Ent* e = &D_0035eee0[i];
             s32 v = func_00168328(func_00253b30(buf, h), dst);
@@ -577,7 +577,7 @@ void cmdata_bd_read_callback(BD_VALUE* bd) { Tz__CMData__ReadCallback(bd); }
 namespace n002539e8 {
 struct Slot { s32 id; s32 st; s32 c; s32 d; };
 extern u8 cm_data_back_read asm("cm_data_back_read");
-extern u32 D_0035eec0[] asm("D_0035eec0");
+extern u32 menu_2ld_file_names[] asm("menu_2ld_file_names");
 extern Slot D_0035eee0[] asm("D_0035eee0");
 extern s32 D_0035ef54 asm("D_0035ef54");
 u8* func_00253b30(u8*, u32) asm("func_00253b30");
@@ -596,7 +596,7 @@ s32 Tz__CMData__BackRead(s32 idx, u32 key0)
     u8 buf[128];
     if (cm_data_back_read) return -1;
     u32 key;
-    if (key0) key = key0; else key = D_0035eec0[idx];
+    if (key0) key = key0; else key = menu_2ld_file_names[idx];
     if (idx != 6) {
         key = (u32)func_00253b30(buf, key);
     } else {

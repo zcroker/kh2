@@ -717,7 +717,7 @@ extern u32 D_01dad918;
 extern u32 yi_image_vtable;
 extern u32 yi_sprite_vtable;
 extern u32 yi_vibration_vtable;
-extern u32 D_0035eb28;
+extern u32 yi_vibration_active;
 extern u32 D_00372a28;
 extern u32 D_003729c8;
 extern u32 D_0035f054;

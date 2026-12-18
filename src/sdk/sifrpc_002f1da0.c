@@ -2,7 +2,7 @@
  * sync/check entry and the end-of-call callback. Built with ee-gcc 2.96 -O2.
  * Third-party code notice: rebuilt to match Sony Computer Entertainment's PS2 SDK library code that
  * the game links. It is not covered by this project's MIT License.
- * Linked unit (linked_units.tsv, cc=ee-gcc2.96 -G8). The semaphore id D_00378ae0 is small data, read
+ * Linked unit (linked_units.tsv, cc=ee-gcc2.96 -G8). The semaphore id rpc210_sema is small data, read
  * gp-relative (gp-0x1d20), as in sifrpc_002f1b48.c. */
 typedef struct { int pad[9]; int serve; } ClientData;
 
@@ -13,14 +13,14 @@ extern int sceSifCheckStatRpc(ClientData *);
 
 extern ClientData D_01e2d900;
 
-extern int D_00378ae0;
+extern int rpc210_sema;
 
 int rpc210_sync(int mode)
 {
     switch (mode) {
     case 0:
-        WaitSema(D_00378ae0);
-        SignalSema(D_00378ae0);
+        WaitSema(rpc210_sema);
+        SignalSema(rpc210_sema);
         return 0;
     case 1:
         return sceSifCheckStatRpc(&D_01e2d900);
@@ -30,5 +30,5 @@ int rpc210_sync(int mode)
 
 void rpc210_end_callback(void *p)
 {
-    iSignalSema(D_00378ae0);
+    iSignalSema(rpc210_sema);
 }

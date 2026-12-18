@@ -1,14 +1,14 @@
 /* Sony PS2 Runtime Library 3.0.0: libkernl (kernel alarm-list patch, sceSifRebootIop). ee-gcc 2.9-991111 -O2 -G0. */
 typedef struct { unsigned short id; short pad; int a, b, c, d; } E20;
-extern int D_80076700;
-extern E20 D_80076740[];
+extern int alarm_count;
+extern E20 alarm_table[];
 extern int func_00076038(int, int);
 int alarm_find_insert_slot(int arg0, int arg1) {
     int i, j;
-    for (i = 0; i < D_80076700; i++) {
-        if (arg1 < func_00076038(arg0, D_80076740[i].id)) {
-            for (j = D_80076700 - 1; j >= i; j--)
-                D_80076740[j + 1] = D_80076740[j];
+    for (i = 0; i < alarm_count; i++) {
+        if (arg1 < func_00076038(arg0, alarm_table[i].id)) {
+            for (j = alarm_count - 1; j >= i; j--)
+                alarm_table[j + 1] = alarm_table[j];
             break;
         }
     }
@@ -23,12 +23,12 @@ int sceSifRebootIop(char *img);  // 0x0030eca0: definition moved into src/sdk/io
 
 typedef struct { int a[9]; void *server; int b[22]; } CD;
 typedef struct { int a; int b; int c; int size; int d; int e; void *buf; void *rdata; int pad[4]; } Send;
-extern CD D_01e33480;
-extern Send D_01e33500;
+extern CD mc_rpc_client;
+extern Send mc_rpc_send_buf;
 extern char D_01e33980[];
-extern char D_01e34a40[];
-extern int D_0036594c;
-extern int D_00365948;
+extern char mc_rpc_recv_buf[];
+extern int mc_sema_regs;
+extern int mc_cur_cmd;
 extern int func_00305670(int);
 extern int func_00305640(int);
 extern void sceSifWriteBackDCache(void *, int);
@@ -53,9 +53,9 @@ int sceMcOpen(int port, int slot, const char *name, int mode);  // 0x002fbd38: d
 
 /* libdbc */
 typedef struct { int a; int b; int size; unsigned char data[128]; int result; } DbcRecv;
-extern int D_01e2fe40;
-extern char D_01e2d980[];
-extern DbcRecv D_01e2da80;
+extern int dbc_sema;
+extern char dbc_rpc_client[];
+extern DbcRecv dbc_rpc_buf;
 extern int func_00305660(int);
 extern int func_00305640(int);
 extern int dbc_debug_printf(const char *, ...);

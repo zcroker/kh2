@@ -294,15 +294,15 @@ u32 sa__EVENT__isWide(u32 a0, u32 a1, u32 a2, u32 a3) {
 // 0022d7e8 (was src/anon/batch_w19.cpp)
 namespace n0022d7e8 {
 struct Slot8 { u32 a; s16 b, c; };
-extern Slot8 D_01dad9c0[32] asm("D_01dad9c0");
+extern Slot8 sa_event_message_slots[32] asm("sa_event_message_slots");
 /*TARGET 0022d7e8*/
 void sa__EVENT__initMessage(void) asm("sa__EVENT__initMessage");
 void sa__EVENT__initMessage(void) {
     s32 i;
     for (i = 0; i < 32; i++) {
-        D_01dad9c0[i].a = 0;
-        D_01dad9c0[i].b = -1;
-        D_01dad9c0[i].c = -1;
+        sa_event_message_slots[i].a = 0;
+        sa_event_message_slots[i].b = -1;
+        sa_event_message_slots[i].c = -1;
     }
 }
 }  // namespace n0022d7e8
@@ -314,14 +314,14 @@ extern void (**D_0032b914)() asm("D_0032b914");
 
 // Release every live entry of the 32-slot table.
 struct Ent22 { void** obj; u32 x; };
-extern Ent22 D_01dad9c0[32] asm("D_01dad9c0");
+extern Ent22 sa_event_message_slots[32] asm("sa_event_message_slots");
 /*TARGET 0022d820*/
 void sa__EVENT__ensureMessage(void) asm("sa__EVENT__ensureMessage");
 void sa__EVENT__ensureMessage(void) {
     for (s32 i = 0; i < 32; i++) {
-        if (D_01dad9c0[i].obj) {
-            (*(void (**)(void*))((u8*)*D_01dad9c0[i].obj + 32))(D_01dad9c0[i].obj);
-            D_01dad9c0[i].obj = 0;
+        if (sa_event_message_slots[i].obj) {
+            (*(void (**)(void*))((u8*)*sa_event_message_slots[i].obj + 32))(sa_event_message_slots[i].obj);
+            sa_event_message_slots[i].obj = 0;
         }
     }
 }
@@ -334,7 +334,7 @@ struct W1835VTbl { u8 pad[0x20]; void (*release)(W1835VObj*); };
 struct W1835VObj { W1835VTbl* vt; };
 struct W1835Slot { W1835VObj* p; s16 b; s16 a; };
 struct W1835Req { u8 pad[4]; s16 id; s16 a; s16 b; s16 mode; };
-extern W1835Slot D_01dad9c0[32] asm("D_01dad9c0");
+extern W1835Slot sa_event_message_slots[32] asm("sa_event_message_slots");
 s32 sa__EVENT__checkStart(s16) asm("sa__EVENT__checkStart");
 s32 sa__EVENT__isJumpMode(s16) asm("sa__EVENT__isJumpMode");
 W1835VObj* func_001050d8(s32) asm("func_001050d8");
@@ -352,7 +352,7 @@ void sa__EVENT__set_bin_seq_mes(W1835Req* a) {
     if (sa__EVENT__isJumpMode(a->id) != 0) return;
     if (a->mode == 0) {
         for (i = 0; i < 32; i++) {
-            W1835Slot* s = &D_01dad9c0[i];
+            W1835Slot* s = &sa_event_message_slots[i];
             if (s->p == 0) {
                 s16 v = a->b;
                 W1835VObj* o = func_001050d8(0x84);
@@ -366,7 +366,7 @@ void sa__EVENT__set_bin_seq_mes(W1835Req* a) {
         }
     } else {
         for (i = 0; i < 32; i++) {
-            W1835Slot* s = &D_01dad9c0[i];
+            W1835Slot* s = &sa_event_message_slots[i];
             if (s->p != 0 && s->a == a->a && s->b == a->b) {
                 s->p->vt->release(s->p);
                 s->p = 0;
@@ -389,7 +389,7 @@ struct WinSlot
   s16 id;
   s16 group;
 };
-extern WinSlot D_01dad9c0[32] asm("D_01dad9c0");
+extern WinSlot sa_event_message_slots[32] asm("sa_event_message_slots");
 struct WinReq
 {
   u32 _0;
@@ -431,7 +431,7 @@ void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task)
     case 0:
       for (; i < 32; i++)
     {
-      if (D_01dad9c0[i].obj == 0)
+      if (sa_event_message_slots[i].obj == 0)
       {
         switch (req->kind)
         {
@@ -441,7 +441,7 @@ void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task)
             void* w = W1688_area_alloc(0xb6c);
             YS__WINDOW_BALLOON__ctor_dup(w, id, 0);
             W1688_obj2d_ctor(W1688_area_alloc(0x1c), w);
-            D_01dad9c0[i].obj = (void **) w;
+            sa_event_message_slots[i].obj = (void **) w;
             break;
           }
 
@@ -452,7 +452,7 @@ void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task)
             void* w = W1688_area_alloc(0x1230);
             YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(w, id);
             W1688_obj2d_ctor(W1688_area_alloc(0x1c), w);
-            D_01dad9c0[i].obj = (void **) w;
+            sa_event_message_slots[i].obj = (void **) w;
             break;
           }
           else
@@ -461,14 +461,14 @@ void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task)
             void* w = W1688_area_alloc(0x1230);
             YS__WINDOW_TUTORIAL__WINDOW_TUTORIAL(w, id);
             W1688_obj2d_ctor(W1688_area_alloc(0x1c), w);
-            D_01dad9c0[i].obj = (void **) w;
+            sa_event_message_slots[i].obj = (void **) w;
             break;
           }
 
         }
 
-        D_01dad9c0[i].group = req->group;
-        D_01dad9c0[i].id = req->id;
+        sa_event_message_slots[i].group = req->group;
+        sa_event_message_slots[i].id = req->id;
         return;
       }
     }
@@ -477,7 +477,7 @@ void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task)
 
     case 1:
     {
-      WinSlot *e = D_01dad9c0;
+      WinSlot *e = sa_event_message_slots;
       for (; i < 32; i++, e++)
       {
         if ((e->obj && (e->group == req->group)) && (e->id == req->id))
@@ -493,13 +493,13 @@ void sa__EVENT__set_bin_seq_wait_message(WinReq *req, u32 task)
     case 2:
       for (i = 0; i < 32; i++)
     {
-      if ((D_01dad9c0[i].obj && (D_01dad9c0[i].group == req->group)) && (D_01dad9c0[i].id == req->id))
+      if ((sa_event_message_slots[i].obj && (sa_event_message_slots[i].group == req->group)) && (sa_event_message_slots[i].id == req->id))
       {
         if (sa__EVENT__isJumpMode(req->idx) != 0)
         {
           return;
         }
-        while (W1688_busy(D_01dad9c0[i].obj))
+        while (W1688_busy(sa_event_message_slots[i].obj))
         {
           sa__EVENT__waitMessageOn();
           func_00102448(task, 0);

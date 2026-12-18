@@ -914,7 +914,7 @@ extern u8 magic_mp_drive_bits;
 extern u8 D_0032fae4;
 extern u8 D_0032fb68;
 extern u8 D_0033cae8;
-extern u8 D_0033cb20;
+extern u8 region_product_codes;
 extern u8 D_0033cc18;
 extern u8 D_00345f10;
 extern u8 kn_donald_vtable;

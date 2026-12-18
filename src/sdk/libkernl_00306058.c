@@ -126,7 +126,7 @@ int iDisableDmac(int n)
 }
 /* Sony PS2 Runtime Library: libkernl request-queue service thread (00306320). Built with ee-gcc 2.9-991111 -O2 -G0. */
 typedef struct { unsigned int count; int pad; unsigned char type[1]; unsigned char arg[1]; } Queue_w3754;
-extern int D_01e34e80;
+extern int thread_top_sema;
 extern char D_00377e28[]; /* "## internel error in libkernl.a!\n" */
 extern void func_00305660(int);
 extern void func_003054d0(int);
@@ -143,7 +143,7 @@ void top_thread(Queue_w3754 *s)
     int t;
     unsigned char *p;
     for (;;) {
-        func_00305660(D_01e34e80);
+        func_00305660(thread_top_sema);
         i = s->count;
         i &= 0x1ff;
         j = i + 1;
@@ -173,22 +173,22 @@ extern int func_00305620(struct SemaParam *);
 extern int func_00305630(int);
 extern int StartThread(int, void *);
 extern void func_00306320_v(void *) asm("top_thread");
-extern int D_003660d0;
+extern int thread_top_id;
 extern char D_0037a800[];
-extern int D_01e34e80;
-extern int D_01e34e88[2];
+extern int thread_top_sema;
+extern int thread_top_arg[2];
 extern char D_01e34a80[];
 int InitThread(void)
 {
     struct ThreadParam tp;
     struct SemaParam sp;
-    if (D_003660d0 > 0)
+    if (thread_top_id > 0)
         return -1;
     sp.maxCount = 255;
     sp.initCount = 0;
     sp.option = (unsigned int)"SceKerneltopThread";
-    D_01e34e80 = func_00305620(&sp);
-    if (D_01e34e80 < 0)
+    thread_top_sema = func_00305620(&sp);
+    if (thread_top_sema < 0)
         return -1;
     tp.entry = func_00306320_v;
     tp.stack = D_01e34a80;
@@ -196,15 +196,15 @@ int InitThread(void)
     tp.gpReg = D_0037a800;
     tp.option = (unsigned int)"SceKerneltopThread";
     tp.initPriority = 0;
-    D_003660d0 = func_00305420(&tp);
-    if (D_003660d0 < 0) {
-        func_00305630(D_01e34e80);
+    thread_top_id = func_00305420(&tp);
+    if (thread_top_id < 0) {
+        func_00305630(thread_top_sema);
         return -1;
     }
-    D_01e34e88[0] = 0;
-    D_01e34e88[1] = 0;
-    StartThread(D_003660d0, D_01e34e88);
+    thread_top_arg[0] = 0;
+    thread_top_arg[1] = 0;
+    StartThread(thread_top_id, thread_top_arg);
     func_003054b0(func_00305510(), 1);
-    return D_003660d0;
+    return thread_top_id;
 }
 

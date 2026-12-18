@@ -274,7 +274,7 @@ u32 YI__VIBRATION__dtor_delete(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u
 // 0023cdb8 (was src/anon/batch_w1.cpp)
 namespace n0023cdb8 {
 extern s32 D_0035eb34 asm("D_0035eb34");
-extern s32 D_0035eb28 asm("D_0035eb28");
+extern s32 yi_vibration_active asm("yi_vibration_active");
 extern s32 D_01dae680 asm("D_01dae680");
 /*TARGET 0023cdb8*/
 // 0x002282d8: definition moved into src/anon/unit_00224780.cpp
@@ -284,7 +284,7 @@ void YI__VIBRATION__Reset(void) asm("YI__VIBRATION__Reset");
 
 void YI__VIBRATION__Reset(void) {
     D_0035eb34 = 1;
-    D_0035eb28 = 0;
+    yi_vibration_active = 0;
     D_01dae680 = 0;
 }
 }  // namespace n0023cdb8
@@ -320,7 +320,7 @@ union U49 { Hdr49* p; u8 c; };
 extern U49 D_0035eb10 asm("D_0035eb10");
 extern s32 D_0035eb20[2] asm("D_0035eb20");
 extern s32 D_0035eb18[2] asm("D_0035eb18");
-extern s32 D_0035eb28 asm("D_0035eb28");
+extern s32 yi_vibration_active asm("yi_vibration_active");
 extern s32 D_0035eb2c asm("D_0035eb2c");
 extern s32 D_0035eb30 asm("D_0035eb30");
 extern s32 D_01dae680 asm("D_01dae680");
@@ -340,7 +340,7 @@ s32 YI__VIBRATION__Create(Hdr49* h)
     D_0035eb20[1] = (s32)h + h->o1;
     D_0035eb18[0] = h->n0;
     D_0035eb18[1] = h->n1;
-    D_0035eb28 = 1;
+    yi_vibration_active = 1;
     D_0035eb2c = 0;
     D_0035eb30 = 0;
     for (s32 i = 0; i < 2; i++) {
@@ -366,13 +366,13 @@ s32 YI__VIBRATION__Create(Hdr49* h)
 // 0023cf60 (was gap)
 namespace n0023cf60 {
 extern s32 D_01dae680 asm("D_01dae680");
-extern s32 D_0035eb28 asm("D_0035eb28");
+extern s32 yi_vibration_active asm("yi_vibration_active");
 void YI__VIBRATION__Management(void*) asm("YI__VIBRATION__Management");
 void TASK__kill(void*) asm("TASK__kill");
 void func_0023cf60(void* p) asm("func_0023cf60");
 void func_0023cf60(void* p) {
     YI__VIBRATION__Management(p);
-    if (D_01dae680 == 2 || D_0035eb28 == 0) TASK__kill(p);
+    if (D_01dae680 == 2 || yi_vibration_active == 0) TASK__kill(p);
 }
 }  // namespace n0023cf60
 
@@ -383,7 +383,7 @@ typedef struct { u8 pad[0x40]; } W1985Obj;
 typedef struct { u8 pad[4]; u8 y; } W1985Byte;
 extern s32 D_0035eb18[2] asm("D_0035eb18");
 extern W1985Key* D_0035eb20[2] asm("D_0035eb20");
-extern s32 D_0035eb28 asm("D_0035eb28");
+extern s32 yi_vibration_active asm("yi_vibration_active");
 extern f32 D_0035eb2c asm("D_0035eb2c");
 extern s32 D_0035eb30 asm("D_0035eb30");
 extern s32 D_0035eb34 asm("D_0035eb34");
@@ -395,12 +395,12 @@ void YI__VIBRATION__Management(void) asm("YI__VIBRATION__Management");
 // Steps a two-track key animation and writes the interpolated values to bytes 0x44/0x45.
 void YI__VIBRATION__Management(void) {
     s32 i;
-    switch (D_0035eb28) {
-    case 1: D_0035eb28 = 2; D_0035eb2c = 0.0f; break;
+    switch (yi_vibration_active) {
+    case 1: yi_vibration_active = 2; D_0035eb2c = 0.0f; break;
     case 2: D_0035eb2c += dk_vsync_frame_time * 0.5f; break;
     case 0: default: return;
     }
-    if ((f32)D_0035eb30 <= D_0035eb2c) { D_0035eb28 = 0; D_0035eb2c = (f32)(D_0035eb30 - 1); }
+    if ((f32)D_0035eb30 <= D_0035eb2c) { yi_vibration_active = 0; D_0035eb2c = (f32)(D_0035eb30 - 1); }
     if (D_0035eb34 == 0) return;
     for (i = 0; i < 2; i++) {
         W1985Key* k = D_0035eb20[i] + 1;
@@ -427,9 +427,9 @@ void YI__VIBRATION__Management(void) {
 
 // 0023d1b0 (was gap)
 namespace n0023d1b0 {
-extern s32 D_0035eb28 asm("D_0035eb28");
+extern s32 yi_vibration_active asm("yi_vibration_active");
 void func_0023d1b0(void) asm("func_0023d1b0");
-void func_0023d1b0(void) { if (D_0035eb28 == 2) D_0035eb28 = 1; }
+void func_0023d1b0(void) { if (yi_vibration_active == 2) yi_vibration_active = 1; }
 }  // namespace n0023d1b0
 
 // 0023d1d0 (was src/anon/tiny.cpp)
@@ -466,26 +466,26 @@ void YI__VIBRATION__Disable(u32 a0, u32 a1, u32 a2, u32 a3) {  // zero_global_d
 
 // 0023d1f0 (was gap)
 namespace n0023d1f0 {
-extern s32 D_0035eb28 asm("D_0035eb28");
+extern s32 yi_vibration_active asm("yi_vibration_active");
 void func_0023d1f0(void) asm("func_0023d1f0");
-void func_0023d1f0(void) { if (D_0035eb28 != 0) D_0035eb28 = 3; }
+void func_0023d1f0(void) { if (yi_vibration_active != 0) yi_vibration_active = 3; }
 void func_0023d210(void) asm("func_0023d210");
-void func_0023d210(void) { if (D_0035eb28 != 0) D_0035eb28 = 2; }
+void func_0023d210(void) { if (yi_vibration_active != 0) yi_vibration_active = 2; }
 }  // namespace n0023d1f0
 
 // 0023d230 (was src/anon/tiny.cpp)
 namespace n0023d230 {
 /*TARGET 0023d230*/
 void YI__VIBRATION__Stop(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z19YI__VIBRATION__Stopjjjj");
-extern u32 D_0035eb28 asm("D_0035eb28");
+extern u32 yi_vibration_active asm("yi_vibration_active");
 void YI__VIBRATION__Stop(u32 a0, u32 a1, u32 a2, u32 a3) {
-    D_0035eb28 = 0;
+    yi_vibration_active = 0;
 }
 }  // namespace n0023d230
 
 // 0023d240 (was src/anon/tiny.cpp)
 namespace n0023d240 {
-extern u32 D_0035eb28 asm("D_0035eb28");
+extern u32 yi_vibration_active asm("yi_vibration_active");
 /*TARGET 0023d240*/
 u32 YI__VIBRATION__IsBusy(u32 a0, u32 a1, u32 a2, u32 a3) asm("_Z21YI__VIBRATION__IsBusyjjjj");
 u32 YI__VIBRATION__IsBusy(u32 a0, u32 a1, u32 a2, u32 a3) {
@@ -493,7 +493,7 @@ u32 YI__VIBRATION__IsBusy(u32 a0, u32 a1, u32 a2, u32 a3) {
     (void)a1;
     (void)a2;
     (void)a3;
-    return (D_0035eb28 != 0);
+    return (yi_vibration_active != 0);
 }
 }  // namespace n0023d240
 

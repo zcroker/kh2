@@ -339,11 +339,11 @@ int pad2_build_button_table(unsigned char *bits, Btn *e)
 }
 
 /* 0x2f64f0 (gap) scePad2StateIntToStr */
-char *D_00363d38[4] = { "NOLINK", "STABLE", "EXECCMD", "ERROR" };
+char *pad2_state_names[4] = { "NOLINK", "STABLE", "EXECCMD", "ERROR" };
 void scePad2StateIntToStr(unsigned int state, char *str)
 {
     if (state < 4)
-        strcpy(str, D_00363d38[state]);
+        strcpy(str, pad2_state_names[state]);
     else
         strcpy(str, "");
 }
